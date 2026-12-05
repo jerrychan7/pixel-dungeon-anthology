@@ -1,2 +1,8 @@
+# 以 .ignore 或 .ignore.扩展名 结尾的文件和目录只留在本地，不进版本库，例如 pd.ignore/ 下的上游仓库。
 *.ignore.*
 *.ignore
+
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo

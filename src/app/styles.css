@@ -1,0 +1,18 @@
+/*
+ * 全站共用的基础样式。现在只有一张占位页面，所以只定字体、行高和页面边距。
+ */
+
+html {
+  /* 用系统自带的字体，中西文都能直接显示，不用另外下载字体文件。 */
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+body {
+  margin: 0;
+  /* 文字区域最宽这么宽，并且在屏幕上居中，宽屏上一行不会长到读起来费劲。 */
+  max-width: 40rem;
+  margin-inline: auto;
+  /* 四周留出一点空白，手机上文字不会贴着屏幕边缘。 */
+  padding: 1rem;
+}

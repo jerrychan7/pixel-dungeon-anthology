@@ -1,0 +1,20 @@
+# 提交前必须过静态检查与格式检查。失败时说明下一步怎么做，然后拦下提交。
+
+fail() {
+  printf '\n提交被拦下了：%s\n\n%s\n\n' "$1" "$2"
+  exit 1
+}
+
+if ! pnpm run lint; then
+  fail "静态检查（oxlint）没通过" "下一步：
+  pnpm run lint --fix      自动修掉能修的部分（不要写成 -- --fix，pnpm 会把 -- 原样传给 oxlint）
+  改不掉的按上面报错里的 文件:行号 逐个处理
+  改完 git add <改过的文件>，再重新 git commit"
+fi
+
+if ! pnpm run fmt:check; then
+  fail "格式检查（oxfmt）没通过" "下一步：
+  pnpm run fmt             按 .oxfmtrc.json 就地重排，只动排版不改逻辑
+  git add <被重排的文件>，再重新 git commit
+  重排结果不是你要的样子时，先看 .oxfmtrc.json，再决定改代码还是改配置"
+fi

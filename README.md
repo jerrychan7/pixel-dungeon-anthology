@@ -12,7 +12,24 @@
 
 ## 状态
 
-项目刚起步，还没有可运行的代码。
+项目刚起步：开发用的工具链已经搭好，还没有可玩的内容。
+
+## 开发
+
+用到的工具是 TypeScript 7、Vite 8、Vitest 5、Solid 2、oxlint 和 oxfmt。
+
+需要 Node.js 22.12 或更高版本。测试框架不支持 23 和 25 这两个奇数版，请用 22、24 或 26。包管理器用 pnpm。
+
+```sh
+pnpm install      # 安装依赖
+pnpm dev          # 启动开发服务器，地址是 http://127.0.0.1:5173
+pnpm test         # 跑测试
+pnpm run lint     # 静态检查
+pnpm run fmt      # 按项目配置自动排版
+pnpm run build    # 类型检查加打包，产物在 dist/
+```
+
+提交时会自动跑静态检查和格式检查，推送前会自动跑类型检查和测试。
 
 ## 目录
 

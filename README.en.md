@@ -12,7 +12,24 @@ Pixel Dungeon Anthology: Web Edition brings Pixel Dungeon and its variants to th
 
 ## Status
 
-The project has just started. There is nothing to run yet.
+The project has just started: the development toolchain is set up, but there is nothing to play yet.
+
+## Development
+
+The project uses TypeScript 7, Vite 8, Vitest 5, Solid 2, oxlint, and oxfmt.
+
+Node.js 22.12 or newer is required. The test framework does not support the odd-numbered 23 and 25 releases; use 22, 24, or 26. The package manager is pnpm.
+
+```sh
+pnpm install      # install dependencies
+pnpm dev          # start the dev server at http://127.0.0.1:5173
+pnpm test         # run tests
+pnpm run lint     # lint
+pnpm run fmt      # reformat files to the project's style
+pnpm run build    # type-check, then bundle into dist/
+```
+
+Lint and format checks run automatically before each commit. The type check and tests run before each push.
 
 ## Directory layout
 

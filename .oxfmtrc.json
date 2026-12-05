@@ -1,0 +1,18 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "endOfLine": "lf",
+  "insertFinalNewline": true,
+  "tabWidth": 2,
+  "useTabs": false,
+  "semi": true,
+  "singleQuote": true,
+  "ignorePatterns": [
+    "**/*.md",
+    "**/*.yaml",
+    "*.ignore",
+    "*.ignore.*",
+    "node_modules",
+    "dist/**",
+    "coverage/**"
+  ]
+}

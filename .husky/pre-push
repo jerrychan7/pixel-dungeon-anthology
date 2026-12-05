@@ -1,0 +1,19 @@
+# 推送前跑一遍类型检查和测试。提交时只做快检（静态检查 + 格式），耗时的检查放在这里。
+
+fail() {
+  printf '\n推送被拦下了：%s\n\n%s\n\n' "$1" "$2"
+  exit 1
+}
+
+if ! pnpm run typecheck; then
+  fail "类型检查（tsc）没通过" "下一步：
+  按上面报错里的 文件:行号 排查，改完重新 git commit
+  只想复跑类型检查：pnpm run typecheck"
+fi
+
+if ! pnpm test; then
+  fail "测试没通过" "下一步：
+  按上面失败用例的 文件:行号 排查，改完重新 git commit
+  只想复跑一个文件：pnpm exec vitest run <测试文件路径>
+  确定要跳过：git push --no-verify（只在清楚后果时用）"
+fi
