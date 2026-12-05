@@ -1,0 +1,37 @@
+# Pixel Dungeon Anthology: Web Edition
+
+[English](README.en.md) | 简体中文
+
+像素地牢合集·网页版：把《像素地牢》（Pixel Dungeon）和它的各个变体搬到浏览器里，做成一个合集。
+
+## 这是什么
+
+- 把像素地牢及其变体都囊括进来，在浏览器里直接玩。
+- 游戏规则用 TypeScript 从零重写，不依赖原来的 Java 代码。
+- 希望支持插件和内置 wiki。
+
+## 状态
+
+项目刚起步，还没有可运行的代码。
+
+## 目录
+
+`pd.ignore/` 放参考用的上游仓库。它们不进版本库（已被 `.gitignore` 忽略），换机器时按下面的地址重新 clone：
+
+| 目录 | 上游 | 说明 |
+| --- | --- | --- |
+| `pixel-dungeon` | <https://github.com/watabou/pixel-dungeon> | 原版，引擎单独在 `PD-classes` |
+| `PD-classes` | <https://github.com/watabou/PD-classes> | 原版用的游戏库（Noosa） |
+| `SproutedPixelDungeon` | <https://github.com/dachhack/SproutedPixelDungeon> | Sprouted Pixel Dungeon，源码在分支 `v0.1.1`（`master` 是空壳） |
+| `YetAnotherPixelDungeon` | <https://github.com/ConsideredHamster/YetAnotherPixelDungeon> | Yet Another Pixel Dungeon |
+| `shattered-pixel-dungeon` | <https://github.com/00-Evan/shattered-pixel-dungeon> | Shattered Pixel Dungeon，libGDX 版 |
+| `remixed-dungeon` | <https://github.com/nyrds/remixed-dungeon> | Remixed Dungeon，libGDX 版 |
+| `espd` | <https://gitlab.com/K.W.W.T/espd> | Easier Sprouted PD（简单发芽），中文版 |
+
+## 许可证
+
+本项目以 GNU General Public License version 3 or later（GPL-3.0-or-later，GNU 通用公共许可证第 3 版或更新版本）发布，全文见 [LICENSE](LICENSE)。上面 7 个上游仓库也都以 GPL 第 3 版发布。
+
+## 声明
+
+这是非官方的粉丝作品，与原作作者 Watabou 及各变体作者无关。Pixel Dungeon 及各变体的名称归其各自作者所有。
