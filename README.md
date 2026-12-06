@@ -16,7 +16,7 @@
 
 ## 开发
 
-用到的工具是 TypeScript 7、Vite 8、Vitest 5、Solid 2、oxlint 和 oxfmt。
+用到的工具是 TypeScript 7、Vite 8、Vitest 5、Solid 2、oxlint、oxfmt 和 codegraph（给上游的 Java 仓库建代码索引）。
 
 需要 Node.js 22.12 或更高版本。测试框架不支持 23 和 25 这两个奇数版，请用 22、24 或 26。包管理器用 pnpm。
 
@@ -33,21 +33,34 @@ pnpm run build    # 类型检查加打包，产物在 dist/
 
 ## 目录
 
-`pd.ignore/` 放参考用的上游仓库。它们不进版本库（已被 `.gitignore` 忽略），换机器时按下面的地址重新 clone：
+`pd.ignore/` 放参考用的仓库。它们不进版本库（已被 `.gitignore` 忽略），换机器时按下面的地址 clone，再按表后的步骤准备。第一列是相对于 `pd.ignore/` 的目录。
 
 | 目录 | 上游 | 说明 |
 | --- | --- | --- |
-| `pixel-dungeon` | <https://github.com/watabou/pixel-dungeon> | 原版，引擎单独在 `PD-classes` |
-| `PD-classes` | <https://github.com/watabou/PD-classes> | 原版用的游戏库（Noosa） |
+| `original/pixel-dungeon` | <https://github.com/watabou/pixel-dungeon> | 原版的游戏代码，以 1.9.1 为准 |
+| `original/PD-classes` | <https://github.com/watabou/PD-classes> | 原版用的游戏库（Noosa），也就是引擎 |
 | `SproutedPixelDungeon` | <https://github.com/dachhack/SproutedPixelDungeon> | Sprouted Pixel Dungeon，源码在分支 `v0.1.1`（`master` 是空壳） |
 | `YetAnotherPixelDungeon` | <https://github.com/ConsideredHamster/YetAnotherPixelDungeon> | Yet Another Pixel Dungeon |
 | `shattered-pixel-dungeon` | <https://github.com/00-Evan/shattered-pixel-dungeon> | Shattered Pixel Dungeon，libGDX 版 |
 | `remixed-dungeon` | <https://github.com/nyrds/remixed-dungeon> | Remixed Dungeon，libGDX 版 |
 | `espd` | <https://gitlab.com/K.W.W.T/espd> | Easier Sprouted PD（简单发芽），中文版 |
+| `pixel-dungeon-gdx` | <https://github.com/gnojus/pixel-dungeon-gdx> | 第三方把原版搬到 libGDX 的移植，内容对应 1.9.2a。不是上游，只用来对照 1.9.2a 相对 1.9.1 改了什么 |
+
+准备步骤：
+
+1. 按上表的地址 clone 到第一列的目录，再切到 [`upstream.lock.json`](upstream.lock.json) 里记录的提交。
+2. 关掉 codegraph 的匿名使用统计。它默认开启，每台机器关一次：`pnpm exec codegraph telemetry off`。
+3. 建代码索引。读上游代码时靠这些索引，用法见 [AGENTS.md](AGENTS.md)。第一列的七个目录各建一个索引，原版的两个仓库共用 `original/` 下那一个。`--local-only` 让索引目录不进版本控制。
+
+   ```sh
+   for d in original SproutedPixelDungeon YetAnotherPixelDungeon shattered-pixel-dungeon remixed-dungeon espd pixel-dungeon-gdx; do
+     (cd "pd.ignore/$d" && pnpm exec codegraph init --yes --local-only)
+   done
+   ```
 
 ## 许可证
 
-本项目以 GNU General Public License version 3 or later（GPL-3.0-or-later，GNU 通用公共许可证第 3 版或更新版本）发布，全文见 [LICENSE](LICENSE)。上面 7 个上游仓库也都以 GPL 第 3 版发布。
+本项目以 GNU General Public License version 3 or later（GPL-3.0-or-later，GNU 通用公共许可证第 3 版或更新版本）发布，全文见 [LICENSE](LICENSE)。上面 7 个上游仓库也都以 GPL 第 3 版发布。`pixel-dungeon-gdx` 没有单独的许可证文件，它的源码大多保留原版的 GPL 头。
 
 ## 声明
 
