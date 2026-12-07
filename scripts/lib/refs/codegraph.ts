@@ -1,21 +1,6 @@
-// 用 CodeGraph 的索引核对 Java 符号：索引里的名字与行段来自语法树解析。
-// 打开索引时顺带增量同步，调用方要保证工作区已经在钉住提交上。
+// 用 CodeGraph 的索引核对 Java 符号：索引里的名字、行段与内容哈希来自语法树解析。
+// 只读打开：不写索引、不拿写锁；索引是否与钉住提交一致由调用方用内容哈希判断。
 import { createRequire } from 'node:module';
-import type { CodeGraph as CodeGraphInstance } from '@colbymchenry/codegraph';
-
-// 包是 CommonJS 的，ESM 的具名导入拿不到，用 createRequire 取。
-const require = createRequire(import.meta.url);
-// require 的返回值是 any，这里只取需要的两个成员；库是 CommonJS，具名导入在 ESM 里取不到。
-// oxlint-disable-next-line typescript/no-unsafe-type-assertion
-const { CodeGraph } = require('@colbymchenry/codegraph') as {
-  CodeGraph: {
-    isInitialized(projectRoot: string): boolean;
-    open(
-      projectRoot: string,
-      options?: { sync?: boolean; readOnly?: boolean },
-    ): Promise<CodeGraphInstance>;
-  };
-};
 
 // 只有这些种类的节点算「符号」，局部变量、参数、导入不算。
 const SYMBOL_KINDS = new Set([
@@ -30,6 +15,8 @@ const SYMBOL_KINDS = new Set([
   'type_alias',
   'namespace',
 ]);
+// CodeGraph 给 Lombok 生成的方法挂这个标记，它们没有对应的 Java 源码，不算符号。
+const LOMBOK = /^Lombok-generated/;
 
 export interface SymbolRange {
   readonly startLine: number;
@@ -38,30 +25,88 @@ export interface SymbolRange {
 
 export type SymbolMap = Map<string, SymbolRange[]>;
 
+export interface SymbolNode {
+  readonly kind: string;
+  readonly name: string;
+  readonly startLine: number;
+  readonly endLine: number;
+  readonly docstring?: string | null;
+}
+
 export interface SymbolIndex {
   /** 文件在索引里查到的符号；文件不在索引里时返回 undefined。 */
   symbolsIn(relativePath: string): SymbolMap | undefined;
+  /** 索引记录的该文件内容哈希；文件不在索引里时返回 undefined。 */
+  contentHash(relativePath: string): string | undefined;
   close(): void;
 }
 
+interface GraphLike {
+  getNodesInFile(relativePath: string): readonly SymbolNode[];
+  getFile(relativePath: string): { readonly contentHash?: string | null } | null;
+  close(): void;
+}
+
+/** CodeGraph 的静态接口：只用到建索引状态查询和打开。 */
+interface CodeGraphStatic {
+  isInitialized(projectRoot: string): boolean;
+  open(projectRoot: string, options?: { readonly readOnly?: boolean }): Promise<GraphLike>;
+}
+
 export async function openSymbolIndex(indexRoot: string): Promise<SymbolIndex> {
+  const { CodeGraph } = loadCodeGraphModule();
   if (!CodeGraph.isInitialized(indexRoot)) throw new Error('没有 .codegraph 索引');
-  const graph = await CodeGraph.open(indexRoot, { sync: true });
+  let graph: GraphLike;
+  try {
+    graph = await CodeGraph.open(indexRoot, { readOnly: true });
+  } catch (error) {
+    const text = error instanceof Error ? error.message : String(error);
+    if (/lock/i.test(text)) throw new Error('索引正被另一个进程使用（锁冲突）');
+    throw new Error(`打开索引失败：${text}`);
+  }
   return {
-    symbolsIn(relativePath: string): SymbolMap | undefined {
-      const nodes = graph.getNodesInFile(relativePath);
-      if (nodes.length === 0) return undefined;
-      const map: SymbolMap = new Map();
-      for (const node of nodes) {
-        if (!SYMBOL_KINDS.has(node.kind)) continue;
-        const list = map.get(node.name) ?? [];
-        list.push({ startLine: node.startLine, endLine: node.endLine });
-        map.set(node.name, list);
-      }
-      return map;
-    },
-    close(): void {
+    symbolsIn: (relativePath: string): SymbolMap | undefined => symbolsIn(graph, relativePath),
+    contentHash: (relativePath: string): string | undefined =>
+      graph.getFile(relativePath)?.contentHash ?? undefined,
+    close: (): void => {
       graph.close();
     },
   };
+}
+
+/** 把节点折成「名字 → 行段列表」，只留符号种类、跳过 Lombok 合成的方法。 */
+export function toSymbolMap(nodes: readonly SymbolNode[]): SymbolMap {
+  const map: SymbolMap = new Map();
+  for (const node of nodes) {
+    if (!SYMBOL_KINDS.has(node.kind)) continue;
+    if (node.docstring !== undefined && node.docstring !== null && LOMBOK.test(node.docstring))
+      continue;
+    const list = map.get(node.name) ?? [];
+    list.push({ startLine: node.startLine, endLine: node.endLine });
+    map.set(node.name, list);
+  }
+  return map;
+}
+
+function symbolsIn(graph: GraphLike, relativePath: string): SymbolMap | undefined {
+  const map = toSymbolMap(graph.getNodesInFile(relativePath));
+  // 既没有文件记录也没有符号：这个文件不在索引里。
+  if (map.size === 0 && graph.getFile(relativePath) === null) return undefined;
+  return map;
+}
+
+function loadCodeGraphModule(): { readonly CodeGraph: CodeGraphStatic } {
+  const require = createRequire(import.meta.url);
+  const loaded: unknown = require('@colbymchenry/codegraph');
+  if (!isModuleWithCodeGraph(loaded)) throw new Error('@colbymchenry/codegraph 的接口变了');
+  return { CodeGraph: loaded.CodeGraph };
+}
+
+function isModuleWithCodeGraph(value: unknown): value is { readonly CodeGraph: CodeGraphStatic } {
+  if (typeof value !== 'object' || value === null || !('CodeGraph' in value)) return false;
+  return isCodeGraphClass(value.CodeGraph);
+}
+
+function isCodeGraphClass(value: unknown): value is CodeGraphStatic {
+  return typeof value === 'function' && 'isInitialized' in value && 'open' in value;
 }
