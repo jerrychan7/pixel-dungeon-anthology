@@ -5,7 +5,7 @@ import { existsSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { analyzeMarkdown, anchorList, decode, matchLinks } from './lib/refs/markdown.ts';
 import { analyzeTs, positionOf } from './lib/refs/ts-comments.ts';
-import { javaSymbols } from './lib/refs/java-symbols.ts';
+import { openSymbolIndex } from './lib/refs/codegraph.ts';
 import { gitShow, loadLock, pinnedState, repoRootOf } from './lib/refs/lock.ts';
 import { listMarkdown, listSource } from './lib/refs/scan.ts';
 
@@ -38,6 +38,8 @@ interface Ctx {
   readonly missingRepos: Set<string>;
   readonly mdCache: Map<string, Set<string>>;
   readonly sourceCache: Map<string, SymbolMap>;
+  readonly symbols: Map<string, SymbolMap>;
+  readonly indexErrors: string[];
   readonly gitCache: Map<string, { head: string; dirtyTracked: boolean } | null>;
   docs: number;
   sources: number;
@@ -49,7 +51,7 @@ const EXTERNAL = /^(?:https?:\/\/|mailto:|tel:)/i;
 const LINE_ITEM = /^L(\d+)(?:-L(\d+))?$/;
 const SYMBOL_ITEM = /^([^:]+?)(?::(\d+)-(\d+))?$/;
 
-function main(): number {
+async function main(): Promise<number> {
   // pnpm run refs -- headings 会把 `--` 原样传过来，先去掉。
   const args = process.argv.slice(2);
   while (args[0] === '--') args.shift();
@@ -69,7 +71,7 @@ function main(): number {
 }
 
 try {
-  process.exitCode = main();
+  process.exitCode = await main();
 } catch (error) {
   console.error(error instanceof Error ? error.message : String(error));
   process.exitCode = 2;
@@ -84,7 +86,7 @@ function printHeadings(fileArg: string): number {
   return 0;
 }
 
-function checkAll(repoRoot: string): number {
+async function checkAll(repoRoot: string): Promise<number> {
   const ctx: Ctx = {
     repoRoot,
     lock: loadLock(repoRoot),
@@ -92,16 +94,19 @@ function checkAll(repoRoot: string): number {
     missingRepos: new Set(),
     mdCache: new Map(),
     sourceCache: new Map(),
+    symbols: new Map(),
+    indexErrors: [],
     gitCache: new Map(),
     docs: 0,
     sources: 0,
     links: 0,
     external: 0,
   };
+  await prepareSymbols(ctx);
   for (const file of listMarkdown(repoRoot)) checkMarkdown(ctx, file);
   for (const file of listSource(repoRoot)) checkSource(ctx, file);
   printReport(ctx);
-  return ctx.issues.length > 0 ? 1 : 0;
+  return ctx.issues.length + ctx.indexErrors.length > 0 ? 1 : 0;
 }
 
 function checkMarkdown(ctx: Ctx, fileAbs: string): void {
@@ -191,34 +196,113 @@ function checkAnchorItems(ctx: Ctx, where: Where, fragment: string, anchors: Set
   }
 }
 
-function checkPinned(ctx: Ctx, where: Where, repoRel: string, fragment: string): void {
+interface PinTarget {
+  readonly key: string;
+  readonly repoKey: string;
+  readonly repoPath: string;
+  readonly filePath: string;
+  readonly indexRoot: string;
+  readonly codegraphRel: string;
+}
+
+function pinTargetOf(ctx: Ctx, repoRel: string): PinTarget | undefined {
   const segments = repoRel.split('/');
+  if (segments[0] !== 'pd.ignore') return undefined;
   const insideOriginal = segments[1] === 'original';
-  const repoName = `${insideOriginal ? (segments[2] ?? '') : (segments[1] ?? '')}`;
-  const repoKey = insideOriginal ? `original/${repoName}` : repoName;
+  const repoName = insideOriginal ? (segments[2] ?? '') : (segments[1] ?? '');
   const filePath = segments.slice(insideOriginal ? 3 : 2).join('/');
-  const entry = ctx.lock.get(repoKey);
-  if (entry === undefined) {
-    fail(ctx, where, `upstream.lock.json 里没有 ${repoKey}`);
-    return;
-  }
+  if (repoName.length === 0 || filePath.length === 0) return undefined;
+  const repoKey = insideOriginal ? `original/${repoName}` : repoName;
   const repoPath = insideOriginal
     ? join(ctx.repoRoot, 'pd.ignore', 'original', repoName)
     : join(ctx.repoRoot, 'pd.ignore', repoName);
-  const state = gitState(ctx, repoPath);
+  return {
+    key: repoRel,
+    repoKey,
+    repoPath,
+    filePath,
+    indexRoot: insideOriginal ? join(ctx.repoRoot, 'pd.ignore', 'original') : repoPath,
+    codegraphRel: insideOriginal ? `${repoName}/${filePath}` : filePath,
+  };
+}
+
+function checkPinned(ctx: Ctx, where: Where, repoRel: string, fragment: string): void {
+  const pin = pinTargetOf(ctx, repoRel);
+  if (pin === undefined) {
+    fail(ctx, where, `无法解析 ${repoRel} 的仓库与路径`);
+    return;
+  }
+  const entry = ctx.lock.get(pin.repoKey);
+  if (entry === undefined) {
+    fail(ctx, where, `upstream.lock.json 里没有 ${pin.repoKey}`);
+    return;
+  }
+  const state = gitState(ctx, pin.repoPath);
   if (state === null) {
-    ctx.missingRepos.add(repoKey);
+    ctx.missingRepos.add(pin.repoKey);
     return;
   }
   if (state.head !== entry.commit)
-    fail(ctx, where, `${repoKey} 的 HEAD 是 ${state.head}，清单里钉的是 ${entry.commit}`);
-  if (state.dirtyTracked) fail(ctx, where, `${repoKey} 有未提交的已跟踪文件改动`);
-  const content = gitShow(repoPath, entry.commit, filePath);
+    fail(ctx, where, `${pin.repoKey} 的 HEAD 是 ${state.head}，清单里钉的是 ${entry.commit}`);
+  if (state.dirtyTracked) fail(ctx, where, `${pin.repoKey} 有未提交的已跟踪文件改动`);
+  const content = gitShow(pin.repoPath, entry.commit, pin.filePath);
   if (content === null) {
-    fail(ctx, where, `在 ${repoKey} 的 ${entry.commit} 里找不到 ${filePath}`);
+    fail(ctx, where, `在 ${pin.repoKey} 的 ${entry.commit} 里找不到 ${pin.filePath}`);
     return;
   }
-  checkContent(ctx, where, content, filePath, fragment);
+  checkContent(ctx, where, content, { rel: pin.filePath, symbolsRel: repoRel }, fragment);
+}
+
+function collectJavaTargets(ctx: Ctx): Map<string, PinTarget[]> {
+  const seen = new Set<string>();
+  const byRoot = new Map<string, PinTarget[]>();
+  const collect = (fileAbs: string, rawTarget: string): void => {
+    const target = stripAngleBrackets(rawTarget);
+    const hash = target.indexOf('#');
+    const pathPart = hash === -1 ? target : target.slice(0, hash);
+    if (pathPart.length === 0) return;
+    const repoRel = resolveRepoPath(ctx.repoRoot, fileAbs, decode(pathPart));
+    if (repoRel === undefined) return;
+    if (!repoRel.startsWith('pd.ignore/') || !repoRel.endsWith('.java')) return;
+    if (seen.has(repoRel)) return;
+    const pin = pinTargetOf(ctx, repoRel);
+    if (pin === undefined || !existsSync(pin.repoPath)) return;
+    seen.add(repoRel);
+    const list = byRoot.get(pin.indexRoot) ?? [];
+    list.push(pin);
+    byRoot.set(pin.indexRoot, list);
+  };
+  for (const file of listMarkdown(ctx.repoRoot)) {
+    const info = analyzeMarkdown(readFileSync(file, 'utf8'));
+    for (const link of info.links) collect(file, link.target);
+  }
+  for (const file of listSource(ctx.repoRoot)) {
+    const info = analyzeTs(file, readFileSync(file, 'utf8'));
+    for (const comment of info.comments)
+      for (const match of matchLinks(comment.text)) collect(file, match[1] ?? '');
+  }
+  return byRoot;
+}
+
+async function prepareSymbols(ctx: Ctx): Promise<void> {
+  const byRoot = collectJavaTargets(ctx);
+  const roots = [...byRoot.entries()].sort(([left], [right]) => (left < right ? -1 : 1));
+  for (const [indexRoot, targets] of roots) {
+    const label = relative(ctx.repoRoot, indexRoot).split(sep).join('/');
+    try {
+      const index = await openSymbolIndex(indexRoot);
+      for (const target of targets) {
+        const symbols = index.symbolsIn(target.codegraphRel);
+        if (symbols !== undefined) ctx.symbols.set(target.key, symbols);
+      }
+      index.close();
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      ctx.indexErrors.push(
+        `${label}：${message}。先按 README「目录」一节建索引：cd ${label} && pnpm exec codegraph init --yes --local-only`,
+      );
+    }
+  }
 }
 
 function checkLocal(ctx: Ctx, where: Where, repoRel: string, fragment: string): void {
@@ -231,16 +315,23 @@ function checkLocal(ctx: Ctx, where: Where, repoRel: string, fragment: string): 
     if (fragment.trim().length > 0) fail(ctx, where, `目录不能带片段：${repoRel}`);
     return;
   }
-  checkContent(ctx, where, readFileSync(abs, 'utf8'), repoRel, fragment);
+  checkContent(ctx, where, readFileSync(abs, 'utf8'), { rel: repoRel }, fragment);
+}
+
+interface ContentTarget {
+  readonly rel: string;
+  readonly symbolsRel?: string;
 }
 
 function checkContent(
   ctx: Ctx,
   where: Where,
   content: string,
-  targetRel: string,
+  target: ContentTarget,
   fragment: string,
 ): void {
+  const targetRel = target.rel;
+  const symbolsRel = target.symbolsRel ?? targetRel;
   const kind = kindOf(targetRel);
   if (fragment.trim().length === 0) return;
   if (kind === 'md') {
@@ -258,11 +349,19 @@ function checkContent(
     fail(ctx, where, `这类文件不能带片段：${targetRel}`);
     return;
   }
-  const target = {
-    lineCount: countLines(content),
-    symbols: kind === 'java' ? symbolsOf(content) : declarationsOf(ctx, targetRel, content),
-  };
-  for (const item of items) checkItem(ctx, where, item, target);
+  let symbols: SymbolMap;
+  if (kind === 'java') {
+    const map = ctx.symbols.get(symbolsRel);
+    if (map === undefined) {
+      fail(ctx, where, `Java 符号要靠 CodeGraph 索引核对，索引里没有 ${symbolsRel}`);
+      return;
+    }
+    symbols = map;
+  } else {
+    symbols = declarationsOf(ctx, targetRel, content);
+  }
+  const parsed = { lineCount: countLines(content), symbols };
+  for (const item of items) checkItem(ctx, where, item, parsed);
 }
 
 function checkItem(
@@ -336,16 +435,6 @@ function declarationsOf(ctx: Ctx, targetRel: string, content: string): SymbolMap
   return declarations;
 }
 
-function symbolsOf(content: string): SymbolMap {
-  const map: SymbolMap = new Map();
-  for (const symbol of javaSymbols(content)) {
-    const list = map.get(symbol.name) ?? [];
-    list.push({ startLine: symbol.startLine, endLine: symbol.endLine });
-    map.set(symbol.name, list);
-  }
-  return map;
-}
-
 function kindOf(targetRel: string): 'md' | 'java' | 'ts' | 'other' {
   if (targetRel.endsWith('.md')) return 'md';
   if (targetRel.endsWith('.java')) return 'java';
@@ -390,8 +479,9 @@ function printReport(ctx: Ctx): void {
     console.log(`${issue.file}:${issue.line}:${issue.col}  ${issue.message}  ← ${issue.source}`);
   for (const repo of [...ctx.missingRepos].sort())
     console.log(`警告：pd.ignore/${repo} 不存在，跳过该仓库的引用核对。`);
+  for (const error of ctx.indexErrors) console.log(`错误：${error}`);
   console.log('');
   console.log(
-    `检查了 ${ctx.docs} 份文档、${ctx.sources} 份源码，共 ${ctx.links} 条引用（跳过 ${ctx.external} 条外链）：${ctx.issues.length} 个错误，${ctx.missingRepos.size} 个警告。`,
+    `检查了 ${ctx.docs} 份文档、${ctx.sources} 份源码，共 ${ctx.links} 条引用（跳过 ${ctx.external} 条外链）：${ctx.issues.length + ctx.indexErrors.length} 个错误，${ctx.missingRepos.size} 个警告。`,
   );
 }
