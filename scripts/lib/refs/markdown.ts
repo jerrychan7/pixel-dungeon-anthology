@@ -18,15 +18,29 @@ export interface MdInfo {
   readonly acceptedAnchors: Set<string>;
 }
 
-const FENCE_LINE = /^\s{0,3}(?:```|~~~)/;
 const LINK = /\[[^[\]\n]*\]\(((?:[^()\n]|\([^()\n]*\))*)\)/g;
-const REF_DEF = /^ {0,3}\[[^\]\n]+\]:\s+(\S+)/;
+// 脚注定义（`[^1]: …`）不是引用式定义；角括号里的路径和普通路径都接。
+const REF_DEF = /^ {0,3}\[(?!\^)[^\]\n]+\]:\s*(?:<([^>\n]+)>|(\S+))/;
 const HEADING = /^(#{1,6})\s+(.+?)\s*$/;
 const INLINE_CODE = /`[^`\n]*`/;
 const HTML_COMMENT = /<!--[\s\S]*?-->/g;
+// 围栏：允许引用前缀和任意缩进（缩进 4 格以上按 CommonMark 是缩进代码块，同样不算正文）。
+const FENCE = /^[ \t]*(?:>[ \t]?)*(`{3,}|~{3,})(.*)$/;
 
 function blank(text: string): string {
   return ' '.repeat(text.length);
+}
+
+function blankKeepLines(text: string): string {
+  return text.replace(/[^\n]/g, ' ');
+}
+
+/** 去掉链接目标里的角括号和标题，留下可解析的路径。 */
+export function cleanLinkTarget(target: string): string {
+  const trimmed = target.trim();
+  const unwrapped =
+    trimmed.startsWith('<') && trimmed.endsWith('>') ? trimmed.slice(1, -1) : trimmed;
+  return unwrapped.replace(/\s+(?:"[^"]*"|'[^']*'|\([^()]*\))$/, '').trim();
 }
 
 /** 把 Markdown 里的链接写法全部找出来，位置按原文计算。 */
@@ -68,20 +82,31 @@ export function analyzeMarkdown(text: string): MdInfo {
 }
 
 function maskText(text: string): string[] {
+  // 先屏蔽 HTML 注释（保留换行，行号不变），免得注释里的 ``` 翻转围栏状态。
+  const withoutComments = text.replace(HTML_COMMENT, (match) => blankKeepLines(match));
   const masked: string[] = [];
-  let inFence = false;
-  for (const line of text.split(/\r\n|\r|\n/)) {
-    if (FENCE_LINE.test(line)) {
-      inFence = !inFence;
-      masked.push(blank(line));
-    } else {
-      masked.push(inFence ? blank(line) : line.replace(INLINE_CODE, (match) => blank(match)));
+  let fence: { readonly char: string; readonly length: number } | null = null;
+  for (const line of withoutComments.split(/\r\n|\r|\n/)) {
+    const mark = FENCE.exec(line);
+    if (fence === null) {
+      if (mark === null) {
+        masked.push(line.replace(INLINE_CODE, (match) => blank(match)));
+      } else {
+        const run = mark[1] ?? '';
+        fence = { char: run[0] ?? '`', length: run.length };
+        masked.push(blank(line));
+      }
+      continue;
     }
+    const closes =
+      mark !== null &&
+      (mark[1]?.[0] ?? '') === fence.char &&
+      (mark[1]?.length ?? 0) >= fence.length &&
+      (mark[2] ?? '').trim().length === 0;
+    if (closes) fence = null;
+    masked.push(blank(line));
   }
-  return masked
-    .join('\n')
-    .replace(HTML_COMMENT, (match) => blank(match))
-    .split('\n');
+  return masked;
 }
 
 function extractFrom(lines: readonly string[]): { links: LinkRef[]; headings: Heading[] } {
@@ -100,18 +125,13 @@ function collectFromLine(
   headings: Heading[],
 ): void {
   for (const match of matchLinks(line)) {
-    const target = match[1] ?? '';
+    const target = cleanLinkTarget(match[1] ?? '');
     if (target.length > 0) links.push({ line: lineNumber, col: (match.index ?? 0) + 1, target });
   }
   const definition = REF_DEF.exec(line);
   if (definition !== null) {
-    const target = definition[1] ?? '';
-    if (target.length > 0)
-      links.push({
-        line: lineNumber,
-        col: definition.index + line.indexOf(target) + 1,
-        target,
-      });
+    const target = cleanLinkTarget(definition[1] ?? definition[2] ?? '');
+    if (target.length > 0) links.push({ line: lineNumber, col: definition.index + 1, target });
   }
   const heading = HEADING.exec(line);
   if (heading !== null)
