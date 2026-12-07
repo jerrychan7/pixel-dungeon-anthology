@@ -18,3 +18,11 @@ if ! pnpm run fmt:check; then
   git add <被重排的文件>，再重新 git commit
   重排结果不是你要的样子时，先看 .oxfmtrc.json，再决定改代码还是改配置"
 fi
+
+if ! pnpm run refs; then
+  fail "引用核对（check-refs）没通过" "下一步：
+  按上面报错里的 文件:行号 修引用：路径不对就改路径，行号不对就改片段
+  标题锚点要用 pnpm run refs -- headings <md 文件> 生成，不要手算
+  pd.ignore/ 下仓库的提交或工作区不对时，先 git -C pd.ignore/<仓库> status 看，再按 upstream.lock.json 恢复
+  改完重新 git commit"
+fi
