@@ -18,7 +18,7 @@
 
 用到的工具是 TypeScript 7、Vite 8、Vitest 5、Solid 2、oxlint、oxfmt 和 codegraph（给上游的 Java 仓库建代码索引）。
 
-需要 Node.js 22.12 或更高版本。测试框架不支持 23 和 25 这两个奇数版，请用 22、24 或 26。包管理器用 pnpm。
+需要 Node.js 22.18 或更高版本（`scripts/check-refs.ts` 直接跑 TypeScript，22.18 起默认支持）。测试框架不支持 23 和 25 这两个奇数版，请用 22、24 或 26。包管理器用 pnpm。
 
 ```sh
 pnpm install      # 安装依赖
@@ -30,7 +30,7 @@ pnpm run refs     # 核对文档与源码注释里的引用
 pnpm run build    # 类型检查加打包，产物在 dist/
 ```
 
-提交时会自动跑静态检查、格式检查和引用核对，推送前会自动跑类型检查和测试。引用核对要用到 codegraph 的索引，没建索引时会报错并提示建法。
+提交时会自动跑静态检查、格式检查和引用核对，推送前会自动跑类型检查和测试。引用核对要用到 codegraph 的索引，没建索引时会报错并提示建法。引用核对只在暂存区里有文档、源码或 `upstream.lock.json` 变化时才跑。
 
 ## 目录
 
@@ -47,11 +47,13 @@ pnpm run build    # 类型检查加打包，产物在 dist/
 | `espd` | <https://gitlab.com/K.W.W.T/espd> | Easier Sprouted PD（简单发芽），中文版 |
 | `pixel-dungeon-gdx` | <https://github.com/gnojus/pixel-dungeon-gdx> | 第三方把原版搬到 libGDX 的移植，内容对应 1.9.2a。不是上游，只用来对照 1.9.2a 相对 1.9.1 改了什么 |
 
+下面的命令用 `pnpm exec`，先运行 `pnpm install` 装依赖。
+
 准备步骤：
 
 1. 按上表的地址 clone 到第一列的目录，再切到 [`upstream.lock.json`](upstream.lock.json) 里记录的提交。
 2. 关掉 codegraph 的匿名使用统计。它默认开启，每台机器关一次：`pnpm exec codegraph telemetry off`。
-3. 建代码索引。读上游代码时靠这些索引，用法见 [AGENTS.md](AGENTS.md)。第一列的七个目录各建一个索引，原版的两个仓库共用 `original/` 下那一个。`--local-only` 让索引目录不进版本控制。
+3. 建代码索引。读上游代码时靠这些索引，用法见 [AGENTS.md](AGENTS.md)。一共 7 个索引位置：`original/` 一个（原版的两个仓库共用），其余六款各一个。循环里的 `original` 指的是 `pd.ignore/original/` 这个目录。`--local-only` 让索引目录不进版本控制。
 
    ```sh
    for d in original SproutedPixelDungeon YetAnotherPixelDungeon shattered-pixel-dungeon remixed-dungeon espd pixel-dungeon-gdx; do

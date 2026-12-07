@@ -23,7 +23,7 @@
 例子：
 
 ```md
-见 [Hero.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/hero/Hero.java#ready:465-573)。
+见 [Hero.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/hero/Hero.java#ready:466-470)。
 见 [Dungeon.java](../../pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Dungeon.java#L412-L426)。
 见 [文档怎么写](documentation.md)。
 见 [片段规则](#片段)。
@@ -32,7 +32,7 @@
 TypeScript 注释里写法一样：
 
 ```ts
-/** 对应 [Hero.java](../../pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/hero/Hero.java#ready:465-573) 里的动作处理。 */
+/** 对应 [Hero.java](../../pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/hero/Hero.java#ready:466-470) 里的动作处理。 */
 ```
 
 ## 片段
@@ -44,18 +44,19 @@ TypeScript 注释里写法一样：
 
 规则：
 
-- 符号指目标文件里的声明：方法、函数、类、接口、枚举、类型别名、命名空间、字段、常量。函数内部的局部变量不算。
+- 符号指目标文件里的声明：方法、函数、类、接口、枚举、枚举常量、类型别名、命名空间、字段、常量。函数内部的局部变量不算。
 - 重载不区分参数：同名符号存在即可。
 - 只写名称：只查符号存在。
 - 名称带行段：符号要存在，且行段落在该符号的起始行与结束行之间。
 - 只写行号段：只查行号合法，不绑定符号。
-- 一个片段可以写多项，例如 `#ready:465-573,actInteract:502-515`。
+- 一个片段可以写多项，例如 `#ready:466-470,actInteract:506-511`。
 - 分开写的项互不绑定：`#L465-L573,getName` 里行段与名字各查各的。要把行段绑在名字上，写成 `名称:行段`。
 - 行号只写在片段里，不写成 `路径:465` 这种后缀。
 
 ## 各目标的片段
 
 - `.java`（`pd.ignore/` 下）、`.ts`、`.tsx`：片段可以是行号段和符号名。
+- 不在 `pd.ignore/` 下的 `.java`：只能写路径或行号段，不能写符号名（没有索引）。
 - `.md`：片段是标题锚点，见下一节；不接受行号段和符号名。
 - 其他文件（图片、配置等）：只查路径存在；带片段算错误。
 
@@ -70,7 +71,7 @@ TypeScript 注释里写法一样：
 
 ## 检查什么
 
-- 路径：目标存在，文件或目录都行。目录不能带片段。
+- 路径：目标存在，文件或目录都行。目标是目录时不能带片段（包括 `pd.ignore/` 下仓库的根目录和子目录）。
 - 行号段：起止都是正整数、起不大于止、止不超过目标文件的行数。
 - 符号：见「片段」一节。
 - 标题锚点：见「标题锚点」一节。
@@ -85,18 +86,18 @@ TypeScript 注释里写法一样：
 ## 钉住的第三方源码
 
 - 目标在 `pd.ignore/` 下时，目标仓库的 HEAD 必须等于 [upstream.lock.json](../../upstream.lock.json) 里对应条目的提交，且没有对已跟踪文件的改动；否则报错，写明仓库名、当前 HEAD、期望的提交。工具生成的未跟踪文件（例如各仓库里的 `.codegraph/`）不算。
-- `pd.ignore/` 下的对应仓库不存在时，按仓库汇总成警告，不算错误：没有原版源码的机器上无从核对。
+- `pd.ignore/` 下的对应仓库不存在时，按仓库汇总成警告，不算错误：没有原版源码的机器上无从核对。加 `--strict` 时，缺仓库算错误。
 - 核对时按清单里的提交读取文件内容（`git show <提交>:<路径>`），不读工作区。
 
 ## 工具
 
 - 检查范围：`docs/` 下全部 `.md`、仓库根级 `.md`、`src/` 下全部 `.ts` 与 `.tsx` 的注释。不查 `scripts/`（那里的注释在示范写法本身）、`node_modules/`、`dist/`。
-- 从当前目录往上找仓库根，在仓库里任意目录运行都行；只读，不改文件。
+- 从当前目录往上找仓库根，在仓库里任意目录运行都行。索引以只读方式打开，不建立也不更新索引（SQLite 的 `-shm` 辅助文件可能被读写一次）。
 - 源码文件解析失败时，每个文件报一条解析错误，不再核对该文件里的符号引用，避免把解析失败误报成符号缺失。
-- Java 符号的名字和起止行取自 CodeGraph 的索引（用语法树解析，不按行猜）。核对前会打开对应仓库的索引并增量同步一次；仓库没建索引时报错，提示先按 README「目录」一节建索引。索引跟着工作区走，工作区已在钉住提交上（见上一节），所以它核对的是钉住的状态。
-- `node scripts/check-refs.ts`：全量核对。报告格式 `文件:行:列  问题   ← 原文`；末尾给汇总（多少份文档、多少条引用、跳过多少外链）。有错误时退出码 1，接进提交前的钩子。
+- Java 符号的名字和起止行取自 CodeGraph 的索引（语法树解析，不按行猜）。核对时以只读方式打开对应仓库的索引，并按文件内容哈希（SHA-256，Secure Hash Algorithm 256 位）确认索引里的内容与钉住提交一致；对不上时报错并提示运行 `codegraph sync`。索引没建时报错，提示先按 README「目录」一节建索引。
+- `node scripts/check-refs.ts [--strict]`：全量核对。报告格式 `文件:行:列  问题   ← 原文`；末尾给汇总（多少份文档、多少条引用、跳过多少外链）。有错误时退出码 1，接进提交前的钩子。
 - `node scripts/check-refs.ts headings <md 文件>`：列出每个标题的层级、原文和生成的锚点。
-- 不联网，不落结果文件。
+- 不联网，不落结果文件。加 `--strict` 时，目标仓库缺失算错误；默认只警告。
 
 ## 书写习惯
 
