@@ -13,7 +13,7 @@ export default defineConfig({
     target: 'es2024',
   },
   test: {
-    include: ['src/**/*.test.ts'],
+    include: ['src/**/*.test.ts', 'scripts/**/*.test.ts'],
     // 测试在 Node 里跑，不开浏览器环境。以后要测界面，再给对应用例单独指定环境。
     environment: 'node',
   },

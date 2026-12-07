@@ -1,0 +1,397 @@
+// 引用核对：按 docs/conventions/references.md 检查 md 文档与 TS 注释里的 Markdown 链接。
+// 用法：node scripts/check-refs.ts                         全量核对
+//       node scripts/check-refs.ts headings <md 文件>      列出标题与锚点
+import { existsSync, readFileSync, statSync } from 'node:fs';
+import { dirname, join, relative, resolve, sep } from 'node:path';
+import { analyzeMarkdown, anchorList, decode, matchLinks } from './lib/refs/markdown.ts';
+import { analyzeTs, positionOf } from './lib/refs/ts-comments.ts';
+import { javaSymbols } from './lib/refs/java-symbols.ts';
+import { gitShow, loadLock, pinnedState, repoRootOf } from './lib/refs/lock.ts';
+import { listMarkdown, listSource } from './lib/refs/scan.ts';
+
+interface Where {
+  readonly fileAbs: string;
+  readonly line: number;
+  readonly col: number;
+  readonly source: string;
+}
+
+interface Issue {
+  readonly file: string;
+  readonly line: number;
+  readonly col: number;
+  readonly message: string;
+  readonly source: string;
+}
+
+interface SymbolRange {
+  readonly startLine: number;
+  readonly endLine: number;
+}
+
+type SymbolMap = Map<string, SymbolRange[]>;
+
+interface Ctx {
+  readonly repoRoot: string;
+  readonly lock: Map<string, { commit: string }>;
+  readonly issues: Issue[];
+  readonly missingRepos: Set<string>;
+  readonly mdCache: Map<string, Set<string>>;
+  readonly sourceCache: Map<string, SymbolMap>;
+  readonly gitCache: Map<string, { head: string; dirtyTracked: boolean } | null>;
+  docs: number;
+  sources: number;
+  links: number;
+  external: number;
+}
+
+const EXTERNAL = /^(?:https?:\/\/|mailto:|tel:)/i;
+const LINE_ITEM = /^L(\d+)(?:-L(\d+))?$/;
+const SYMBOL_ITEM = /^([^:]+?)(?::(\d+)-(\d+))?$/;
+
+function main(): number {
+  // pnpm run refs -- headings 会把 `--` 原样传过来，先去掉。
+  const args = process.argv.slice(2);
+  while (args[0] === '--') args.shift();
+  const repoRoot = repoRootOf(process.cwd());
+  if (args[0] === 'headings') {
+    if (args[1] === undefined) {
+      console.error('用法：node scripts/check-refs.ts headings <md 文件>');
+      return 2;
+    }
+    return printHeadings(args[1]);
+  }
+  if (args.length > 0) {
+    console.error('用法：node scripts/check-refs.ts [headings <md 文件>]');
+    return 2;
+  }
+  return checkAll(repoRoot);
+}
+
+try {
+  process.exitCode = main();
+} catch (error) {
+  console.error(error instanceof Error ? error.message : String(error));
+  process.exitCode = 2;
+}
+
+function printHeadings(fileArg: string): number {
+  const info = analyzeMarkdown(readFileSync(resolve(process.cwd(), fileArg), 'utf8'));
+  const anchors = anchorList(info.headings);
+  info.headings.forEach((heading, index) => {
+    console.log(`${heading.level}  ${heading.text}  ->  ${anchors[index] ?? ''}`);
+  });
+  return 0;
+}
+
+function checkAll(repoRoot: string): number {
+  const ctx: Ctx = {
+    repoRoot,
+    lock: loadLock(repoRoot),
+    issues: [],
+    missingRepos: new Set(),
+    mdCache: new Map(),
+    sourceCache: new Map(),
+    gitCache: new Map(),
+    docs: 0,
+    sources: 0,
+    links: 0,
+    external: 0,
+  };
+  for (const file of listMarkdown(repoRoot)) checkMarkdown(ctx, file);
+  for (const file of listSource(repoRoot)) checkSource(ctx, file);
+  printReport(ctx);
+  return ctx.issues.length > 0 ? 1 : 0;
+}
+
+function checkMarkdown(ctx: Ctx, fileAbs: string): void {
+  const text = readFileSync(fileAbs, 'utf8');
+  const info = analyzeMarkdown(text);
+  ctx.mdCache.set(fileAbs, info.acceptedAnchors);
+  ctx.docs += 1;
+  const rawLines = text.split(/\r\n|\r|\n/);
+  for (const link of info.links) {
+    const where: Where = {
+      fileAbs,
+      line: link.line,
+      col: link.col,
+      source: rawLines[link.line - 1] ?? '',
+    };
+    checkTarget(ctx, where, link.target);
+  }
+}
+
+function checkSource(ctx: Ctx, fileAbs: string): void {
+  const text = readFileSync(fileAbs, 'utf8');
+  const info = analyzeTs(fileAbs, text);
+  ctx.sources += 1;
+  if (info.diagnostics > 0) {
+    fail(ctx, { fileAbs, line: 1, col: 1, source: '' }, '源码解析失败，跳过该文件的引用核对');
+    return;
+  }
+  const rawLines = text.split(/\r\n|\r|\n/);
+  for (const comment of info.comments) {
+    for (const match of matchLinks(comment.text)) {
+      const position = positionOf(info.lineStarts, comment.start + (match.index ?? 0));
+      const where: Where = {
+        fileAbs,
+        line: position.line,
+        col: position.col,
+        source: rawLines[position.line - 1] ?? '',
+      };
+      checkTarget(ctx, where, match[1] ?? '');
+    }
+  }
+}
+
+function checkTarget(ctx: Ctx, where: Where, rawTarget: string): void {
+  ctx.links += 1;
+  if (EXTERNAL.test(rawTarget)) {
+    ctx.external += 1;
+    return;
+  }
+  const target = stripAngleBrackets(rawTarget);
+  const hash = target.indexOf('#');
+  const pathPart = hash === -1 ? target : target.slice(0, hash);
+  const fragment = hash === -1 ? '' : target.slice(hash + 1);
+  if (pathPart.length === 0) {
+    if (!where.fileAbs.endsWith('.md')) {
+      fail(ctx, where, '纯锚点只能用在 Markdown 文档里');
+      return;
+    }
+    checkAnchorInFile(ctx, where, fragment);
+    return;
+  }
+  const repoRel = resolveRepoPath(ctx.repoRoot, where.fileAbs, decode(pathPart));
+  if (repoRel === undefined) {
+    fail(ctx, where, `路径越出仓库：${pathPart}`);
+    return;
+  }
+  if (repoRel.split('/')[0] === 'pd.ignore') checkPinned(ctx, where, repoRel, fragment);
+  else checkLocal(ctx, where, repoRel, fragment);
+}
+
+function checkAnchorInFile(ctx: Ctx, where: Where, fragment: string): void {
+  const anchors =
+    ctx.mdCache.get(where.fileAbs) ??
+    analyzeMarkdown(readFileSync(where.fileAbs, 'utf8')).acceptedAnchors;
+  ctx.mdCache.set(where.fileAbs, anchors);
+  checkAnchorItems(ctx, where, fragment, anchors);
+}
+
+function checkAnchorItems(ctx: Ctx, where: Where, fragment: string, anchors: Set<string>): void {
+  const items = splitItems(fragment);
+  if (items.length === 0) {
+    fail(ctx, where, '空片段');
+    return;
+  }
+  for (const item of items) {
+    if (item.length === 0) fail(ctx, where, '片段里有空项');
+    else if (!anchors.has(item)) fail(ctx, where, `找不到标题锚点：${item}`);
+  }
+}
+
+function checkPinned(ctx: Ctx, where: Where, repoRel: string, fragment: string): void {
+  const segments = repoRel.split('/');
+  const insideOriginal = segments[1] === 'original';
+  const repoName = `${insideOriginal ? (segments[2] ?? '') : (segments[1] ?? '')}`;
+  const repoKey = insideOriginal ? `original/${repoName}` : repoName;
+  const filePath = segments.slice(insideOriginal ? 3 : 2).join('/');
+  const entry = ctx.lock.get(repoKey);
+  if (entry === undefined) {
+    fail(ctx, where, `upstream.lock.json 里没有 ${repoKey}`);
+    return;
+  }
+  const repoPath = insideOriginal
+    ? join(ctx.repoRoot, 'pd.ignore', 'original', repoName)
+    : join(ctx.repoRoot, 'pd.ignore', repoName);
+  const state = gitState(ctx, repoPath);
+  if (state === null) {
+    ctx.missingRepos.add(repoKey);
+    return;
+  }
+  if (state.head !== entry.commit)
+    fail(ctx, where, `${repoKey} 的 HEAD 是 ${state.head}，清单里钉的是 ${entry.commit}`);
+  if (state.dirtyTracked) fail(ctx, where, `${repoKey} 有未提交的已跟踪文件改动`);
+  const content = gitShow(repoPath, entry.commit, filePath);
+  if (content === null) {
+    fail(ctx, where, `在 ${repoKey} 的 ${entry.commit} 里找不到 ${filePath}`);
+    return;
+  }
+  checkContent(ctx, where, content, filePath, fragment);
+}
+
+function checkLocal(ctx: Ctx, where: Where, repoRel: string, fragment: string): void {
+  const abs = join(ctx.repoRoot, repoRel);
+  if (!existsSync(abs)) {
+    fail(ctx, where, `目标不存在：${repoRel}`);
+    return;
+  }
+  if (statSync(abs).isDirectory()) {
+    if (fragment.trim().length > 0) fail(ctx, where, `目录不能带片段：${repoRel}`);
+    return;
+  }
+  checkContent(ctx, where, readFileSync(abs, 'utf8'), repoRel, fragment);
+}
+
+function checkContent(
+  ctx: Ctx,
+  where: Where,
+  content: string,
+  targetRel: string,
+  fragment: string,
+): void {
+  const kind = kindOf(targetRel);
+  if (fragment.trim().length === 0) return;
+  if (kind === 'md') {
+    const anchors =
+      ctx.mdCache.get(join(ctx.repoRoot, targetRel)) ?? analyzeMarkdown(content).acceptedAnchors;
+    checkAnchorItems(ctx, where, fragment, anchors);
+    return;
+  }
+  const items = splitItems(fragment);
+  if (items.length === 0) {
+    fail(ctx, where, '空片段');
+    return;
+  }
+  if (kind === 'other') {
+    fail(ctx, where, `这类文件不能带片段：${targetRel}`);
+    return;
+  }
+  const target = {
+    lineCount: countLines(content),
+    symbols: kind === 'java' ? symbolsOf(content) : declarationsOf(ctx, targetRel, content),
+  };
+  for (const item of items) checkItem(ctx, where, item, target);
+}
+
+function checkItem(
+  ctx: Ctx,
+  where: Where,
+  item: string,
+  target: { readonly lineCount: number; readonly symbols: SymbolMap },
+): void {
+  if (item.length === 0) {
+    fail(ctx, where, '片段里有空项');
+    return;
+  }
+  const lineRange = LINE_ITEM.exec(item);
+  if (lineRange !== null) {
+    const start = Number(lineRange[1]);
+    const end = lineRange[2] === undefined ? start : Number(lineRange[2]);
+    if (start < 1 || end < start) fail(ctx, where, `行号段不合法：${item}`);
+    else if (end > target.lineCount)
+      fail(ctx, where, `行号超出文件（共 ${target.lineCount} 行）：${item}`);
+    return;
+  }
+  const symbol = SYMBOL_ITEM.exec(item);
+  if (symbol === null) {
+    fail(ctx, where, `片段项格式不对：${item}`);
+    return;
+  }
+  const name = symbol[1] ?? '';
+  const ranges = target.symbols.get(name);
+  if (ranges === undefined) {
+    fail(ctx, where, `找不到符号：${name}`);
+    return;
+  }
+  if (symbol[2] === undefined) return;
+  const rangeStart = Number(symbol[2]);
+  const rangeEnd = Number(symbol[3]);
+  if (!ranges.some((range) => range.startLine <= rangeStart && rangeEnd <= range.endLine)) {
+    fail(ctx, where, `行段不在符号 ${name} 内部：${item}`);
+  }
+}
+
+function resolveRepoPath(repoRoot: string, fileAbs: string, pathPart: string): string | undefined {
+  const base = relative(repoRoot, dirname(fileAbs)).split(sep).join('/');
+  const raw = pathPart.startsWith('/') ? pathPart.slice(1) : `${base}/${pathPart}`;
+  const stack: string[] = [];
+  for (const part of raw.split('/')) {
+    if (part === '' || part === '.') continue;
+    if (part === '..') {
+      if (stack.length === 0) return undefined;
+      stack.pop();
+      continue;
+    }
+    stack.push(part);
+  }
+  return stack.join('/');
+}
+
+function gitState(ctx: Ctx, repoPath: string): { head: string; dirtyTracked: boolean } | null {
+  const cached = ctx.gitCache.get(repoPath);
+  if (cached !== undefined) return cached;
+  const state = pinnedState(repoPath);
+  ctx.gitCache.set(repoPath, state);
+  return state;
+}
+
+function declarationsOf(ctx: Ctx, targetRel: string, content: string): SymbolMap {
+  const abs = join(ctx.repoRoot, targetRel);
+  const cached = ctx.sourceCache.get(abs);
+  if (cached !== undefined) return cached;
+  const declarations = analyzeTs(abs, content).declarations;
+  ctx.sourceCache.set(abs, declarations);
+  return declarations;
+}
+
+function symbolsOf(content: string): SymbolMap {
+  const map: SymbolMap = new Map();
+  for (const symbol of javaSymbols(content)) {
+    const list = map.get(symbol.name) ?? [];
+    list.push({ startLine: symbol.startLine, endLine: symbol.endLine });
+    map.set(symbol.name, list);
+  }
+  return map;
+}
+
+function kindOf(targetRel: string): 'md' | 'java' | 'ts' | 'other' {
+  if (targetRel.endsWith('.md')) return 'md';
+  if (targetRel.endsWith('.java')) return 'java';
+  if (targetRel.endsWith('.ts') || targetRel.endsWith('.tsx')) return 'ts';
+  return 'other';
+}
+
+function countLines(content: string): number {
+  if (content.length === 0) return 0;
+  const lines = content.split(/\r\n|\r|\n/);
+  if ((lines[lines.length - 1] ?? '') === '') lines.pop();
+  return lines.length;
+}
+
+function splitItems(fragment: string): string[] {
+  if (fragment.trim().length === 0) return [];
+  return fragment.split(',').map((part) => decode(part.trim()));
+}
+
+function stripAngleBrackets(target: string): string {
+  if (target.startsWith('<') && target.endsWith('>')) return target.slice(1, -1);
+  return target;
+}
+
+function fail(ctx: Ctx, where: Where, message: string): void {
+  ctx.issues.push({
+    file: relative(ctx.repoRoot, where.fileAbs).split(sep).join('/'),
+    line: where.line,
+    col: where.col,
+    message,
+    source: where.source,
+  });
+}
+
+function printReport(ctx: Ctx): void {
+  const sorted = [...ctx.issues].sort((left, right) => {
+    if (left.file !== right.file) return left.file < right.file ? -1 : 1;
+    if (left.line !== right.line) return left.line - right.line;
+    return left.col - right.col;
+  });
+  for (const issue of sorted)
+    console.log(`${issue.file}:${issue.line}:${issue.col}  ${issue.message}  ← ${issue.source}`);
+  for (const repo of [...ctx.missingRepos].sort())
+    console.log(`警告：pd.ignore/${repo} 不存在，跳过该仓库的引用核对。`);
+  console.log('');
+  console.log(
+    `检查了 ${ctx.docs} 份文档、${ctx.sources} 份源码，共 ${ctx.links} 条引用（跳过 ${ctx.external} 条外链）：${ctx.issues.length} 个错误，${ctx.missingRepos.size} 个警告。`,
+  );
+}

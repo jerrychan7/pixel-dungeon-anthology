@@ -11,6 +11,8 @@
     "verbatimModuleSyntax": true,
     "isolatedModules": true,
     "skipLibCheck": true,
+    // 脚本用 node 直接跑（Node 24 能直接执行 TypeScript），所以脚本里的相对导入带 .ts 扩展名。
+    "allowImportingTsExtensions": true,
     // 界面用 Solid 2 写。代码里直接嵌的页面结构（JSX）由 @solidjs/vite-plugin 在构建时转换，
     // 类型检查这边不转换（preserve），只按 @solidjs/web 提供的类型来检查。
     "jsx": "preserve",
@@ -18,5 +20,5 @@
     // 只做类型检查，不生成文件；生成文件交给 vite build。
     "noEmit": true
   },
-  "include": ["src", "vite.config.ts"]
+  "include": ["src", "scripts", "vite.config.ts"]
 }
