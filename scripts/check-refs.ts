@@ -491,7 +491,6 @@ function checkContent(
   fragment: string,
 ): void {
   const targetRel = target.rel;
-  const symbolsRel = target.symbolsRel ?? targetRel;
   const kind = kindOf(targetRel);
   if (fragment.trim().length === 0) return;
   if (kind === 'md') {
@@ -509,20 +508,33 @@ function checkContent(
     fail(ctx, where, `这类文件不能带片段：${targetRel}`);
     return;
   }
-  let symbols: SymbolMap;
-  if (kind === 'java') {
-    const map = ctx.symbols.get(symbolsRel);
-    if (map === undefined) {
-      fail(ctx, where, `Java 符号要靠 CodeGraph 索引核对，索引里没有 ${symbolsRel}`);
-      return;
-    }
-    symbols = map;
-  } else {
-    symbols = declarationsOf(ctx, targetRel, content);
-  }
+  // 只有片段里有符号项才需要索引；纯行号段按内容核对行号。
+  const symbols =
+    kind === 'java'
+      ? javaSymbolsOf(ctx, where, target, fragment)
+      : declarationsOf(ctx, targetRel, content);
+  if (symbols === undefined) return;
   const parsed = { lineCount: countLines(content), symbols };
   for (const item of items)
     checkItem(ctx, where, item, parsed, target.skipSymbols === true && kind === 'java');
+}
+
+/**
+ * Java 目标的符号表，取自 CodeGraph 索引。索引里没有这个文件时：片段里只有行号段就给一张空表，
+ * 行号照样按内容核对；片段里有符号项才报错并返回 undefined。pd.ignore/ 之外的 .java 没有索引，也是这条规则。
+ */
+function javaSymbolsOf(
+  ctx: Ctx,
+  where: Where,
+  target: ContentTarget,
+  fragment: string,
+): SymbolMap | undefined {
+  const symbolsRel = target.symbolsRel ?? target.rel;
+  const symbols = ctx.symbols.get(symbolsRel);
+  if (symbols !== undefined) return symbols;
+  if (!hasSymbolItems(fragment)) return new Map();
+  fail(ctx, where, `Java 符号要靠 CodeGraph 索引核对，索引里没有 ${symbolsRel}`);
+  return undefined;
 }
 
 function checkItem(
