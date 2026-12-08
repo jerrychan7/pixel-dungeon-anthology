@@ -32,4 +32,4 @@
 
 ## 引用
 
-引用一律写成 Markdown 链接，规则见 [references.md](references.md)：路径后跟 `#` 片段，片段里写行号段或符号名；标题锚点用 `node scripts/check-refs.ts headings <md 文件>` 生成。检查器会核对文档与源码注释里的引用（代码围栏、行内代码和 HTML 注释里的示例不查）。
+引用一律写成 Markdown 链接，规则见 [references.md](references.md)：路径后跟 `#` 片段，片段里写行号段或符号名；标题锚点用 `node scripts/check-refs.ts headings <md 文件>` 生成。检查器会核对文档与源码注释里的引用（代码围栏、行内代码和 HTML 注释里的示例不查）。查文档用 [references.md](references.md) 「查询」一节的命令。

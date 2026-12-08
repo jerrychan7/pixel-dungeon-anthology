@@ -1,6 +1,6 @@
 # 引用怎么写
 
-文档和源码注释里，引用仓库内的文件、原版 Java 源码、或另一个文档的某一节，都写成 Markdown 链接。本文件说明写法与核对规则；检查器按本文件实现，检查器的行为与本文件不一致时，改检查器。
+文档和源码注释里，引用仓库内的文件、原版 Java 源码、或另一个文档的某一节，都写成 Markdown 链接。本文件说明写法、核对规则和查询命令；检查器按本文件实现，检查器的行为与本文件不一致时，改检查器。
 
 ## 原则
 
@@ -99,6 +99,17 @@ TypeScript 注释里写法一样：
 - `node scripts/check-refs.ts [--strict]`：全量核对。报告格式 `文件:行:列  问题   ← 原文`；末尾给汇总（多少份文档、多少条引用、跳过多少外链）。有错误时退出码 1，接进提交前的钩子。
 - `node scripts/check-refs.ts headings <md 文件>`：列出每个标题的层级、原文和生成的锚点。
 - 不联网，不落结果文件。加 `--strict` 时，目标仓库缺失算错误；默认只警告。
+
+### 查询
+
+- `node scripts/check-refs.ts find <路径[#片段]> [--json]`：哪些地方引用了这个目标？路径按仓库根算（开头可带 `/`），片段按项匹配；列出全部位置，md 文档里的链接和 TS 注释里的链接都算。
+- `node scripts/check-refs.ts unused [--json]`：哪些文档没有被引用？[README.md](../../README.md)、[AGENTS.md](../../AGENTS.md)、[docs/README.md](../README.md)、[docs/roadmap.md](../roadmap.md) 是入口，不参与统计。
+- `node scripts/check-refs.ts coverage [--json]`：`pd.ignore/` 下各仓库有多少 Java 文件被文档引用过？Java 文件被文档引用过就算被文档覆盖。按仓库给出数量，并列出没被引用的包。
+- `node scripts/check-refs.ts explore <关键词> [--limit 10] [--json]`：文档里哪些小节讲到这个词？按小节搜；标题里有这个词的权重高，正文只算这一节自己的文字（不含子节）；`--limit` 限定输出的条数。
+- `node scripts/check-refs.ts outline <md 文件>`：这份文档分哪些小节？按层级列出小节树；文件路径按当前目录算。
+- `node scripts/check-refs.ts section <md 文件#锚点>`：这一节写了什么？打印这个标题下的内容（含子节）；文件路径按当前目录算，锚点的写法见[标题锚点](#标题锚点)。
+
+查询和核对用同一套解析，`find` 列出的位置就是核对时看到的链接。查询只读、现算，不建立也不更新索引，不落结果文件。加 `--json` 时输出结构化结果（JSON）。
 
 ## 书写习惯
 

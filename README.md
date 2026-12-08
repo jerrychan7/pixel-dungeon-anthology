@@ -27,10 +27,13 @@ pnpm test         # 跑测试
 pnpm run lint     # 静态检查（oxlint 与引用核对）
 pnpm run fmt      # 按项目配置自动排版
 pnpm run refs     # 核对文档与源码注释里的引用
+pnpm run refs -- coverage     # 查 Java 文件被文档覆盖的情况
 pnpm run build    # 类型检查加打包，产物在 dist/
 ```
 
 提交时会自动跑 lint（oxlint 与引用核对）和格式检查，推送前会自动跑类型检查和测试。引用核对要用到 codegraph 的索引，没建索引时会报错并提示建法。
+
+查文档用 `pnpm run refs -- find <路径>`、`pnpm run refs -- explore <关键词>`、`pnpm run refs -- unused`、`pnpm run refs -- coverage`，详细见 [references.md](docs/conventions/references.md)。
 
 ## 目录
 
