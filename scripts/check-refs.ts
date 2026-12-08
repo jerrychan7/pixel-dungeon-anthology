@@ -270,7 +270,7 @@ function pinTargetOf(ctx: Ctx, repoRel: string): PinTarget | undefined {
 
 function checkPinned(ctx: Ctx, where: Where, repoRel: string, fragment: string): void {
   if (repoRel === 'pd.ignore' || repoRel === 'pd.ignore/original') {
-    fail(ctx, where, `指向 pd.ignore 的引用只能指向文件，不能指向目录：${repoRel}`);
+    checkLocalDirectory(ctx, where, repoRel, fragment);
     return;
   }
   const pin = pinTargetOf(ctx, repoRel);
@@ -283,16 +283,23 @@ function checkPinned(ctx: Ctx, where: Where, repoRel: string, fragment: string):
     fail(ctx, where, `upstream.lock.json 里没有 ${pin.repoKey}`);
     return;
   }
-  if (!checkPinState(ctx, where, pin, entry.commit)) return;
-  if (pin.filePath.length === 0) {
-    if (fragment.trim().length > 0) fail(ctx, where, `仓库根目录不能带片段：${repoRel}`);
+  const state = gitState(ctx, pin.repoPath);
+  if (state.kind === 'missing') {
+    ctx.missingRepos.add(pin.repoKey);
     return;
   }
-  const type = gitType(pin.repoPath, entry.commit, pin.filePath);
+  if (state.kind === 'error') {
+    ctx.indexErrors.push(`${pin.repoKey}：读取 git 状态失败：${state.message}`);
+    return;
+  }
+  const type =
+    pin.filePath.length === 0 ? 'tree' : gitType(pin.repoPath, entry.commit, pin.filePath);
   if (type === 'tree' || type === 'commit') {
-    fail(ctx, where, `指向 pd.ignore 的引用只能指向文件，不能指向目录：${repoRel}`);
+    // 目录只检查存在，不要求提交状态；目录不能带片段。
+    requireNoFragment(ctx, where, repoRel, fragment);
     return;
   }
+  checkPinState(ctx, where, pin, entry.commit, state);
   if (type === null) {
     reportMissingPath(ctx, where, pin, entry.commit);
     return;
@@ -312,17 +319,14 @@ function checkPinned(ctx: Ctx, where: Where, repoRel: string, fragment: string):
   );
 }
 
-/** 仓库缺失、git 读不出来、HEAD 不对、工作区不干净：不通过时返回 false。 */
-function checkPinState(ctx: Ctx, where: Where, pin: PinTarget, commit: string): boolean {
-  const state = gitState(ctx, pin.repoPath);
-  if (state.kind === 'missing') {
-    ctx.missingRepos.add(pin.repoKey);
-    return false;
-  }
-  if (state.kind === 'error') {
-    ctx.indexErrors.push(`${pin.repoKey}：读取 git 状态失败：${state.message}`);
-    return false;
-  }
+/** 文件目标才核对 HEAD 与工作区；对不上时最多每个仓库报一次。 */
+function checkPinState(
+  ctx: Ctx,
+  where: Where,
+  pin: PinTarget,
+  commit: string,
+  state: Extract<PinnedState, { kind: 'ok' }>,
+): void {
   if (state.head !== commit && !ctx.reportedGit.has(`head:${pin.repoKey}`)) {
     fail(ctx, where, `${pin.repoKey} 的 HEAD 是 ${state.head}，清单里钉的是 ${commit}`);
     ctx.reportedGit.add(`head:${pin.repoKey}`);
@@ -331,14 +335,23 @@ function checkPinState(ctx: Ctx, where: Where, pin: PinTarget, commit: string): 
     fail(ctx, where, `${pin.repoKey} 有未提交的已跟踪文件改动`);
     ctx.reportedGit.add(`dirty:${pin.repoKey}`);
   }
-  return true;
+}
+
+function requireNoFragment(ctx: Ctx, where: Where, rel: string, fragment: string): void {
+  if (fragment.trim().length > 0) fail(ctx, where, `目录不能带片段：${rel}`);
+}
+
+function checkLocalDirectory(ctx: Ctx, where: Where, rel: string, fragment: string): void {
+  const abs = join(ctx.repoRoot, rel);
+  if (!existsSync(abs) || !statSync(abs).isDirectory()) {
+    fail(ctx, where, `目录不存在：${rel}`);
+    return;
+  }
+  requireNoFragment(ctx, where, rel, fragment);
 }
 
 function reportMissingPath(ctx: Ctx, where: Where, pin: PinTarget, commit: string): void {
-  const abs = join(pin.repoPath, pin.filePath);
-  if (existsSync(abs) && statSync(abs).isDirectory())
-    fail(ctx, where, `指向 pd.ignore 的引用只能指向文件，不能指向目录：${pin.key}`);
-  else fail(ctx, where, `在 ${pin.repoKey} 的 ${commit} 里找不到 ${pin.filePath}`);
+  fail(ctx, where, `在 ${pin.repoKey} 的 ${commit} 里找不到 ${pin.filePath}`);
 }
 
 /** 只对带符号项的 Java 引用比对内容哈希；返回是否跳过符号核对。 */
