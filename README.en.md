@@ -24,14 +24,13 @@ Node.js 22.18 or newer is required (`scripts/check-refs.ts` runs TypeScript dire
 pnpm install      # install dependencies
 pnpm dev          # start the dev server at http://127.0.0.1:5173
 pnpm test         # run tests
-pnpm run lint     # lint
+pnpm run lint     # lint (oxlint and reference checks)
 pnpm run fmt      # reformat files to the project's style
 pnpm run refs     # check references in docs and source comments
 pnpm run build    # type-check, then bundle into dist/
 ```
 
-Lint, format checks, and reference checks run automatically before each commit. The type check and tests run before each push. The reference check runs only when the staged changes include documentation, source code, or `upstream.lock.json`.
-The reference check needs the codegraph index; when it is missing, the check fails and prints how to build it.
+Lint (oxlint and reference checks) and format checks run automatically before each commit. The type check and tests run before each push. The reference check needs the codegraph index; when it is missing, the check fails and prints how to build it.
 
 ## Directory layout
 

@@ -24,13 +24,13 @@
 pnpm install      # 安装依赖
 pnpm dev          # 启动开发服务器，地址是 http://127.0.0.1:5173
 pnpm test         # 跑测试
-pnpm run lint     # 静态检查
+pnpm run lint     # 静态检查（oxlint 与引用核对）
 pnpm run fmt      # 按项目配置自动排版
 pnpm run refs     # 核对文档与源码注释里的引用
 pnpm run build    # 类型检查加打包，产物在 dist/
 ```
 
-提交时会自动跑静态检查、格式检查和引用核对，推送前会自动跑类型检查和测试。引用核对要用到 codegraph 的索引，没建索引时会报错并提示建法。引用核对只在暂存区里有文档、源码或 `upstream.lock.json` 变化时才跑。
+提交时会自动跑 lint（oxlint 与引用核对）和格式检查，推送前会自动跑类型检查和测试。引用核对要用到 codegraph 的索引，没建索引时会报错并提示建法。
 
 ## 目录
 

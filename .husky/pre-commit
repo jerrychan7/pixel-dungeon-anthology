@@ -1,4 +1,4 @@
-# 提交前必须过静态检查与格式检查；暂存区里有文档、源码或上游清单时，再跑引用核对。
+# 提交前必须过 lint（oxlint 与引用核对）和格式检查。
 # 失败时说明下一步怎么做，然后拦下提交。
 
 fail() {
@@ -7,9 +7,11 @@ fail() {
 }
 
 if ! pnpm run lint; then
-  fail "静态检查（oxlint）没通过" "下一步：
-  pnpm run lint --fix      自动修掉能修的部分（不要写成 -- --fix，pnpm 会把 -- 原样传给 oxlint）
-  改不掉的按上面报错里的 文件:行号 逐个处理
+  fail "lint 没通过（oxlint 或引用核对）" "下一步：
+  上面如果是 oxlint 报错：pnpm run lint:fix 自动修掉能修的部分，改不掉的按 文件:行号 逐个处理
+  上面如果是引用核对（check-refs）报错：按 文件:行号 修引用，标题锚点用 pnpm run refs -- headings <md 文件> 生成
+  pd.ignore/ 下仓库的提交或工作区不对时，先 git -C pd.ignore/<仓库> status 看，再按 upstream.lock.json 恢复
+  索引与钉住提交对不上时，按报错里给出的 codegraph sync 命令同步索引
   改完 git add <改过的文件>，再重新 git commit"
 fi
 
@@ -18,17 +20,4 @@ if ! pnpm run fmt:check; then
   pnpm run fmt             按 .oxfmtrc.json 就地重排，只动排版不改逻辑
   git add <被重排的文件>，再重新 git commit
   重排结果不是你要的样子时，先看 .oxfmtrc.json，再决定改代码还是改配置"
-fi
-
-if git diff --cached --name-only --diff-filter=ACMR | grep -Eq '^(.*\.md|src/.*\.(ts|tsx)|scripts/.*|upstream\.lock\.json)$'; then
-  if ! pnpm run refs; then
-    fail "引用核对（check-refs）没通过" "下一步：
-  按上面报错里的 文件:行号 修引用：路径不对就改路径，行号不对就改片段
-  标题锚点要用 pnpm run refs -- headings <md 文件> 生成，不要手算
-  pd.ignore/ 下仓库的提交或工作区不对时，先 git -C pd.ignore/<仓库> status 看，再按 upstream.lock.json 恢复
-  索引与钉住提交对不上时，按报错里给出的 codegraph sync 命令同步索引
-  改完重新 git commit"
-  fi
-else
-  echo '暂存区里没有文档、源码或 upstream.lock.json 的变化，跳过引用核对。'
 fi
