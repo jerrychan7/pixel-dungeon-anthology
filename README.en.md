@@ -27,13 +27,13 @@ pnpm test         # run tests
 pnpm run lint     # lint (oxlint and reference checks)
 pnpm run fmt      # reformat files to the project's style
 pnpm run refs     # check references in docs and source comments
-pnpm run refs -- coverage     # show how Java files are covered by the docs
+pnpm run refs -- coverage <repo>     # list the Java files in one repo not yet covered by research docs
 pnpm run build    # type-check, then bundle into dist/
 ```
 
 Lint (oxlint and reference checks) and format checks run automatically before each commit. The type check and tests run before each push. The reference check needs the codegraph index; when it is missing, the check fails and prints how to build it.
 
-To query the docs, use `pnpm run refs -- find <path>`, `pnpm run refs -- explore <keyword>`, `pnpm run refs -- unused`, or `pnpm run refs -- coverage`. See [references.md](docs/conventions/references.md) for details.
+To query the docs, use `pnpm run refs -- find <path>`, `pnpm run refs -- explore <keyword>`, `pnpm run refs -- unused`, or `pnpm run refs -- coverage <repo>`. See [references.md](docs/conventions/references.md) for details.
 
 ## Directory layout
 

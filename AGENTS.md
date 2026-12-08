@@ -6,7 +6,7 @@
 
 移植时的拆分只做不改变行为的改动，例如把一段代码抽成新函数，或把每个分支只是返回一个值的大段 `switch` 换成查表。不改变行为的意思是：同样的输入得到同样的结果。不要在拆分的同时修改逻辑。这样对照原版验证时出现了差异，就能确定是移植写错了，而不是有意改动的。发现原版的行为有问题想改，放到单独的提交里，并在提交信息里写明改了什么、为什么改。
 
-移植任何一部分之前，先在 `docs/research/` 里写好它的调研文档。覆盖统计是硬门槛：`pnpm run refs -- coverage` 列出还没有文档覆盖的 Java 文件，动手前先把要改的那部分补上。查文档用 `pnpm run refs -- find <路径>`、`pnpm run refs -- explore <关键词>`、`pnpm run refs -- outline <md 文件>`，各条命令见 [references.md](docs/conventions/references.md#查询)。
+移植任何一部分之前，先在 `docs/research/` 里写好它的调研文档。覆盖统计是硬门槛：`pnpm run refs -- coverage <仓库>` 列出该仓库还没有文档覆盖的 Java 文件，动手前先把要改的那部分补上。查文档用 `pnpm run refs -- find <路径>`、`pnpm run refs -- explore <关键词>`、`pnpm run refs -- outline <md 文件>`，各条命令见 [references.md](docs/conventions/references.md#查询)。
 
 查上游的 Java 代码时用 codegraph，不要用搜索加逐个读文件的办法。`pd.ignore/` 下的仓库都建了索引，只是项目根目录没有 `.codegraph/`，所以「仓库根目录没有 `.codegraph/` 就不用 codegraph」这条规则在本项目不成立。原版的两个仓库（游戏代码 `pixel-dungeon` 和引擎 `PD-classes`）放在 `pd.ignore/original/` 下，共用这个目录的索引；其余六个仓库各自用自己目录下的索引。用 codegraph 的工具时把 `projectPath` 指到对应的目录；用命令行时先进入那个目录。
 

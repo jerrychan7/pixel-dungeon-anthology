@@ -64,9 +64,9 @@ TypeScript 注释里写法一样：
 ## 标题锚点
 
 - 标题是行首一到六个 `#`、一个空格、再跟文字的行。代码围栏里的 `#` 不算标题。
-- 锚点取标题文字，归一化：URL 解码 → 去首尾空白 → 转小写 → 空白换成 `-`。
+- 锚点取标题文字，归一化：URL 解码 → 去首尾空白 → 转小写 → 去掉汉字、字母、数字、`-`、`_` 和空白以外的字符 → 空白换成 `-`。
 - 同一文档里标题文字重复时，第二个起追加 `-1`、`-2`，依次递增。
-- 比较时同时接受归一化后的形式和标题原文（原文带空格时）。
+- 比较时同时接受归一化后的形式和标题原文（原文带空格或标点时）。
 - 同一文档里的纯锚点 `[文字](#标题)` 按同样规则查。
 - 锚点用 `node scripts/check-refs.ts headings <md 文件>` 生成后抄，不要手算。
 
@@ -102,14 +102,14 @@ TypeScript 注释里写法一样：
 
 ### 查询
 
-- `node scripts/check-refs.ts find <路径[#片段]> [--json]`：哪些地方引用了这个目标？路径按仓库根算（开头可带 `/`），片段按项匹配；列出全部位置，md 文档里的链接和 TS 注释里的链接都算。
-- `node scripts/check-refs.ts unused [--json]`：哪些文档没有被引用？[README.md](../../README.md)、[AGENTS.md](../../AGENTS.md)、[docs/README.md](../README.md)、[docs/roadmap.md](../roadmap.md) 是入口，不参与统计。
-- `node scripts/check-refs.ts coverage [--json]`：`pd.ignore/` 下各仓库有多少 Java 文件被文档引用过？Java 文件被文档引用过就算被文档覆盖。按仓库给出数量，并列出没被引用的包。
-- `node scripts/check-refs.ts explore <关键词> [--limit 10] [--json]`：文档里哪些小节讲到这个词？按小节搜；标题里有这个词的权重高，正文只算这一节自己的文字（不含子节）；`--limit` 限定输出的条数。
+- `node scripts/check-refs.ts find <路径[#片段]> [--json]`：哪些地方引用了这个目标？路径按仓库根算（开头可带 `/`），URL 编码会先解码；片段按项匹配：写名字匹配 `名字` 与 `名字:行段` 两项，写行号段匹配有交集的行段。列出全部位置，md 文档里的链接和 TS 注释里的链接都算；没有引用时退出码 1。
+- `node scripts/check-refs.ts unused [--json]`：哪些文档没有被引用？[README.md](../../README.md)、[AGENTS.md](../../AGENTS.md)、[docs/README.md](../README.md)、[docs/roadmap.md](../roadmap.md) 是入口，不参与统计；指向目录的链接把目录下的文档都算作已被引用。
+- `node scripts/check-refs.ts coverage [仓库] [--json]`：`pd.ignore/` 下各仓库有多少 Java 文件被调研文档引用过？只统计 `docs/research/` 下的引用，别的文档和 TS 注释里的引用不算。不给仓库名时按仓库汇总，列出没被引用的包；给仓库名时列出该仓库没被引用的 Java 文件（路径从 `pd.ignore/` 起）。
+- `node scripts/check-refs.ts explore <关键词> [--limit 10] [--json]`：文档里哪些小节讲到这个词？按小节搜；标题里有这个词的权重高，正文只算这一节自己的文字（不含子节），围栏、行内代码和 HTML 注释里的字不算；第一个标题之前的内容和没有标题的整份文档也算一节。`--limit` 限定输出的条数，要正整数。
 - `node scripts/check-refs.ts outline <md 文件>`：这份文档分哪些小节？按层级列出小节树；文件路径按当前目录算。
-- `node scripts/check-refs.ts section <md 文件#锚点>`：这一节写了什么？打印这个标题下的内容（含子节）；文件路径按当前目录算，锚点的写法见[标题锚点](#标题锚点)。
+- `node scripts/check-refs.ts section <md 文件[#锚点]|#L起[-L止]>`：这一节、或这一段行写了什么？打印这个标题下的内容（含子节）；文件路径按当前目录算，锚点的写法见[标题锚点](#标题锚点)；找不到锚点退出码 1，不带锚点打印整份文件。
 
-查询和核对用同一套解析，`find` 列出的位置就是核对时看到的链接。查询只读、现算，不建立也不更新索引，不落结果文件。加 `--json` 时输出结构化结果（JSON）。
+查询和核对用同一套解析，`find` 列出的位置就是核对时看到的链接。查询只读、现算，不建立也不更新索引，不落结果文件。加 `--json` 时输出结构化结果（JSON）；`--json` 用于 `find`、`unused`、`coverage`、`explore`，`--limit` 只用于 `explore`，用在别处会报错（退出码 2）。退出码：0 表示查询正常结束，1 表示没找到目标或核对有错，2 表示用法不对。
 
 ## 书写习惯
 
