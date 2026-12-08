@@ -24,7 +24,8 @@ afterEach(() => {
   rmSync(root, { recursive: true, force: true });
 });
 
-function write(rel: string, text: string): void {
+/** text 也可以给字节：写不是合法 UTF-8 的文件时用。 */
+function write(rel: string, text: string | Uint8Array): void {
   const abs = join(root, rel);
   mkdirSync(dirname(abs), { recursive: true });
   writeFileSync(abs, text);
@@ -392,5 +393,123 @@ describe('exploreSections', () => {
     const hit = exploreSections(buildIndex(root), '关键词', 10)[0];
     expect(hit?.snippet.length).toBe(120);
     expect(hit?.snippet.startsWith('很很')).toBe(true);
+  });
+});
+
+describe('buildIndex 的坏输入', () => {
+  it('不是合法 UTF-8 的文档照常进索引，只是里面没有链接，也不影响别的文档', () => {
+    write('docs/bad.md', Buffer.from([0xff, 0xfe, 0x80, 0x0a]));
+    write('README.md', '[坏文档](docs/bad.md)\n');
+
+    const index = buildIndex(root);
+    expect([...index.docs.keys()]).toEqual(['README.md', 'docs/bad.md']);
+    expect(index.docs.get('docs/bad.md')?.links).toEqual([]);
+    expect(index.refs.map((ref) => ref.sourceRel)).toEqual(['README.md']);
+  });
+
+  it('坏编码的文档里有链接写法时，链接照样进 refs，坏字节换成替换字符', () => {
+    write('README.md', '# 首页\n');
+    write(
+      'docs/bad.md',
+      Buffer.concat([Buffer.from([0xff, 0xfe, 0x80]), Buffer.from(' 见 [首页](../README.md)\n')]),
+    );
+
+    const index = buildIndex(root);
+    expect(index.refs.map((ref) => [ref.sourceRel, ref.repoRel])).toEqual([
+      ['docs/bad.md', 'README.md'],
+    ]);
+  });
+
+  it('语法错误的源码不抛错，它的注释里即使有链接也不进 refs', () => {
+    write('README.md', '# 首页\n');
+    write('src/bad.ts', '// 见 [README](../README.md)\nconst = ;\n');
+    write('src/ok.ts', '// 见 [README](../README.md)\nexport const ok = 1;\n');
+
+    // 解析失败的文件一个链接也不给；同一份注释在能解析的文件里照常进 refs。
+    const index = buildIndex(root);
+    expect(index.refs.map((ref) => ref.sourceRel)).toEqual(['src/ok.ts']);
+  });
+
+  it('只有源码没有文档时 docs 是空的，源码注释里的引用照常进 refs', () => {
+    write('src/one.ts', '// 见 [x](../README.md)\n');
+
+    const index = buildIndex(root);
+    expect(index.docs.size).toBe(0);
+    expect(index.refs.map((ref) => [ref.sourceRel, ref.repoRel])).toEqual([
+      ['src/one.ts', 'README.md'],
+    ]);
+  });
+});
+
+describe('unusedDocs 的目录链接', () => {
+  /** 入口文档链到 docs/index.md，index.md 的第一个链接指向 link；sub/ 下的文档都没有被直接链接。 */
+  function writeLinkedDocs(link: string): void {
+    write('README.md', '# 首页\n[索引](docs/index.md)\n');
+    write('docs/index.md', `# 索引\n[目标](${link})\n[孤儿](./orphan.md)\n`);
+    write('docs/sub/b.md', '# b\n');
+    write('docs/sub/c.md', '# c\n');
+    write('docs/sub/deep/d.md', '# d\n');
+    write('docs/orphan.md', '# 孤儿\n');
+    write('docs/lonely.md', '# 没有人链接到这里\n');
+  }
+
+  it('链接指向目录时，目录下的文档（含更深的子目录）都算被引用', () => {
+    writeLinkedDocs('./sub/');
+
+    // 只剩 lonely.md：sub/ 下的文档经目录链接被引用，orphan.md 被直接链接，
+    // README.md 是入口文档，index.md 被 README.md 引用。
+    expect(unusedDocs(buildIndex(root), root)).toEqual(['docs/lonely.md']);
+  });
+
+  it('链接指向目录里的一个文件时，只有那个文件算被引用，同目录的其它文档不算', () => {
+    writeLinkedDocs('./sub/b.md');
+
+    expect(unusedDocs(buildIndex(root), root)).toEqual([
+      'docs/lonely.md',
+      'docs/sub/c.md',
+      'docs/sub/deep/d.md',
+    ]);
+  });
+
+  it.each(['./', '.', '././', '/docs/', '../docs/'])(
+    '链到文档自己所在的目录不算覆盖：%s 只是回到这一层',
+    (link) => {
+      write('README.md', '# 首页\n');
+      write('docs/index.md', `# 索引\n[本层](${link})\n`);
+      write('docs/lonely.md', '# 没有人链接到这里\n');
+      write('docs/sub/b.md', '# b\n');
+      expect(unusedDocs(buildIndex(root), root)).toEqual([
+        'docs/index.md',
+        'docs/lonely.md',
+        'docs/sub/b.md',
+      ]);
+    },
+  );
+
+  it('链到上一级目录不是链到自己所在的目录：上一层的文档都算被引用，仓库根下的不算', () => {
+    write('top.md', '# 根级的文档，没有人链接\n');
+    write('docs/index.md', '# 索引\n[下层](sub/)\n');
+    // docs/sub/index.md 不在 docs/ 这一层，它链到 ../ 就把 docs/ 下的文档都算作被引用。
+    write('docs/sub/index.md', '# 下层\n[上一层](../)\n');
+    write('docs/lonely.md', '# 没有人链接到这里\n');
+    expect(unusedDocs(buildIndex(root), root)).toEqual(['top.md']);
+  });
+
+  it('目录链接带片段时不算覆盖：核对会把它报成「目录不能带片段」', () => {
+    writeLinkedDocs('./sub/#b');
+
+    // README.md 链到 index.md、index.md 链到 orphan.md，这两份有入链；sub/ 下的文档没有被有效引用。
+    expect(unusedDocs(buildIndex(root), root)).toEqual([
+      'docs/lonely.md',
+      'docs/sub/b.md',
+      'docs/sub/c.md',
+      'docs/sub/deep/d.md',
+    ]);
+  });
+
+  it('目录链接的片段是空的（sub/#）时核对不报错，仍按目录链接算', () => {
+    writeLinkedDocs('./sub/#');
+
+    expect(unusedDocs(buildIndex(root), root)).toEqual(['docs/lonely.md']);
   });
 });

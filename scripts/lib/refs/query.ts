@@ -219,24 +219,76 @@ function byPosition(left: ResolvedRef, right: ResolvedRef): number {
 
 /**
  * 没被任何文档或源码注释引用的文档。引用自己的不算（文档里链到自己的小节很常见）；entries 里的入口文档也不算。
- * 链接指向目录时，目录下的文档都算被引用。
+ * 链接指向目录时，目录下的文档都算被引用；链到来源文件自己所在目录的不算，带片段的目录链接也不算。
+ * 路径都按小写比较。仓库可能放在不区分大小写的文件系统上（macOS、Windows），在那里链接写成 Docs/x.md
+ * 一样打得开 docs/x.md，这份文档其实有被引用；按原样比较会把它列成没被引用。所以这里宁可认得宽一点，
+ * 也不误报，大小写写错的链接留给核对去报。
  */
 export function unusedDocs(
   index: IndexData,
   repoRoot: string,
   entries: readonly string[] = ENTRY_DOCS,
 ): string[] {
-  const entryDocs = new Set(entries);
+  const entryDocs = new Set(entries.map((rel) => rel.toLowerCase()));
   const referenced = new Set<string>();
   const linkedDirs = new Set<string>();
   for (const ref of index.refs) {
-    if (ref.repoRel === undefined || ref.repoRel === ref.sourceRel) continue;
-    referenced.add(ref.repoRel);
-    if (isDirectory(join(repoRoot, ref.repoRel))) linkedDirs.add(ref.repoRel);
+    if (ref.repoRel === undefined) continue;
+    const target = ref.repoRel.toLowerCase();
+    // 链到自己时大小写也可能写错，所以这一项也按小写比。
+    if (target === ref.sourceRel.toLowerCase()) continue;
+    referenced.add(target);
+    if (linksDirectory(ref) && isDirectoryIgnoringCase(repoRoot, ref.repoRel))
+      linkedDirs.add(target);
   }
   for (const rel of index.docs.keys())
-    if ([...linkedDirs].some((dir) => rel.startsWith(`${dir}/`))) referenced.add(rel);
-  return [...index.docs.keys()].filter((rel) => !entryDocs.has(rel) && !referenced.has(rel)).sort();
+    if ([...linkedDirs].some((dir) => rel.toLowerCase().startsWith(`${dir}/`)))
+      referenced.add(rel.toLowerCase());
+  return [...index.docs.keys()]
+    .filter((rel) => {
+      const lower = rel.toLowerCase();
+      return !entryDocs.has(lower) && !referenced.has(lower);
+    })
+    .sort();
+}
+
+/**
+ * 这条引用是不是把一个目录下的文档都算作被引用的目录链接。两种目录链接不算：
+ * 链到来源文件自己所在的目录（[x](./) 只是回到这一层，不说明这一层的文档有谁引用）；
+ * 带片段的目录链接（核对会把它报成「目录不能带片段」，是无效引用；片段是空的 sub/# 核对不报，照算）。
+ */
+function linksDirectory(ref: ResolvedRef): boolean {
+  if ((ref.anchor ?? '').trim().length > 0) return false;
+  return ref.repoRel !== undefined && ref.repoRel.toLowerCase() !== ownDirectoryOf(ref.sourceRel);
+}
+
+/** 来源文件所在目录，相对仓库根，已转成小写；在仓库根下时是空串。 */
+function ownDirectoryOf(sourceRel: string): string {
+  const cut = sourceRel.lastIndexOf('/');
+  return (cut === -1 ? '' : sourceRel.slice(0, cut)).toLowerCase();
+}
+
+/**
+ * rel 指向的是不是目录，大小写不同也算同一个路径。
+ * 在区分大小写的文件系统上（Linux），按链接里写的路径去查是查不到的，而在不区分大小写的文件系统上
+ * 这个链接打得开。所以按原样查不到时，从仓库根开始一段一段往下找名字只差大小写的那一项；
+ * 能一路找到并且最后是目录，就按目录链接算。
+ */
+function isDirectoryIgnoringCase(repoRoot: string, rel: string): boolean {
+  const abs = join(repoRoot, rel);
+  if (isDirectory(abs)) return true;
+  try {
+    let dir = repoRoot;
+    for (const segment of rel.split('/')) {
+      const lower = segment.toLowerCase();
+      const actual = readDir(dir).find((entry) => entry.name.toLowerCase() === lower)?.name;
+      if (actual === undefined) return false;
+      dir = join(dir, actual);
+    }
+    return isDirectory(dir);
+  } catch {
+    return false;
+  }
 }
 
 function isDirectory(abs: string): boolean {
