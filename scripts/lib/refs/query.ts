@@ -1,21 +1,14 @@
 // Markdown 查询层：把文档与 TS 注释里的引用整理成可以提问的索引。
-// 解析复用核对用的 markdown.ts、ts-comments.ts、scan.ts，查询给出的答案就是核对认可的那些引用。
+// 解析复用核对用的 markdown.ts、scan.ts，链接目标的解释复用 links.ts，查询给出的答案就是核对认可的那些引用。
 // 结构改写自 stardew.edit 的 md-graph（语料、小节切分、反向查询、关键词搜索），按本仓库的规则重写：
 // 锚点按 markdown.ts 的规则算，小节范围算到「下一个层级不高于它的标题」，目标解析成相对仓库根的路径。
-import { readdirSync, readFileSync, type Dirent } from 'node:fs';
+import { readdirSync, readFileSync, statSync, type Dirent } from 'node:fs';
 import { dirname, join } from 'node:path';
-import {
-  analyzeMarkdown,
-  anchorList,
-  cleanLinkTarget,
-  decode,
-  matchLinks,
-  type Heading,
-  type LinkRef,
-} from './markdown.ts';
-import { repoRelOf, resolveRepoPath } from './paths.ts';
+import { analyzeMarkdown, anchorList, type Heading, type LinkRef } from './markdown.ts';
+import { resolveLinkTarget, scanSource } from './links.ts';
+import { repoRelOf } from './paths.ts';
+import { gitTree, type PinnedEntry } from './lock.ts';
 import { listMarkdown, listSource } from './scan.ts';
-import { analyzeTs, positionOf } from './ts-comments.ts';
 
 export interface DocSection {
   /** 归一化后的标题锚点，与 headings 子命令列出的相同。 */
@@ -33,6 +26,8 @@ export interface DocInfo {
   readonly rel: string;
   readonly abs: string;
   readonly text: string;
+  /** 屏蔽掉围栏、行内代码和 HTML 注释之后的正文，行号与长度都和原文一致。 */
+  readonly lines: readonly string[];
   readonly headings: readonly Heading[];
   readonly sections: readonly DocSection[];
   readonly links: readonly LinkRef[];
@@ -65,14 +60,22 @@ export interface CoverageRepo {
   readonly repoKey: string;
   readonly total: number;
   readonly covered: number;
-  /** 没被引用的 Java 文件按目录汇总，文件多的在前，一样多按目录路径排。目录相对各自仓库的根。 */
+  /** 没被调研文档引用的 Java 文件按目录汇总，文件多的在前，一样多按目录路径排。目录相对各自仓库的根。 */
   readonly uncoveredPackages: readonly UncoveredPackage[];
+  /** 没被调研文档引用过的文件，相对各自仓库的根。 */
+  readonly uncovered: readonly string[];
 }
 
 export interface Coverage {
   readonly repos: readonly CoverageRepo[];
-  /** knownRepos 里一个 Java 文件都没有的仓库。 */
+  /** 一个 Java 文件都没有的仓库。 */
   readonly missing: readonly string[];
+}
+
+/** 一个上游仓库的 Java 清单，路径相对仓库根；来自钉住的提交，读不到时退回工作区。 */
+export interface JavaTree {
+  readonly repoKey: string;
+  readonly files: readonly string[];
 }
 
 export interface ExploreHit {
@@ -88,8 +91,8 @@ export interface ExploreHit {
 /** 入口文档：本来就是读文档的起点，没有别的文档链过来也不算没被引用。 */
 export const ENTRY_DOCS = ['README.md', 'AGENTS.md', 'docs/README.md', 'docs/roadmap.md'] as const;
 
-// 与 check-refs.ts 跳过外链的条件相同：这几种目标不联网，也解析不成仓库里的路径。
-const EXTERNAL = /^(?:https?:\/\/|mailto:|tel:)/i;
+/** 只有调研文档里的引用才算「Java 文件被文档覆盖」；源码注释、草稿、规范里的示例都不算。 */
+const RESEARCH_PREFIX = 'docs/research/';
 // 上游仓库里生成物和工具自己的目录，里面的 Java 不是要对照的源码。
 const JAVA_SKIP_DIRS = new Set([
   '.git',
@@ -174,6 +177,7 @@ export function buildIndex(repoRoot: string): IndexData {
       rel,
       abs: fileAbs,
       text,
+      lines: info.lines,
       headings: info.headings,
       sections: sectionsFrom(info.headings, text),
       links: info.links,
@@ -188,35 +192,21 @@ export function buildIndex(repoRoot: string): IndexData {
 
 /** TS 注释里的链接。位置按链接在文件里的偏移换算成行列。 */
 function sourceRefs(repoRoot: string, fileAbs: string): ResolvedRef[] {
-  const text = readFileSync(fileAbs, 'utf8');
-  const info = analyzeTs(fileAbs, text);
   const sourceRel = repoRelOf(repoRoot, fileAbs);
-  const refs: ResolvedRef[] = [];
-  for (const comment of info.comments) {
-    for (const match of matchLinks(comment.text)) {
-      const position = positionOf(info.lineStarts, comment.start + (match.index ?? 0));
-      const raw = cleanLinkTarget(match[1] ?? '');
-      refs.push(resolveRef(sourceRel, position.line, position.col, raw));
-    }
-  }
-  return refs;
+  const scan = scanSource(fileAbs, readFileSync(fileAbs, 'utf8'));
+  return scan.links.map((link) => resolveRef(sourceRel, link.line, link.col, link.target));
 }
 
 function resolveRef(sourceRel: string, line: number, col: number, raw: string): ResolvedRef {
-  if (EXTERNAL.test(raw)) return { sourceRel, line, col, raw, external: true };
-  const hash = raw.indexOf('#');
-  const pathPart = hash === -1 ? raw : raw.slice(0, hash);
-  const anchor = hash === -1 ? '' : raw.slice(hash + 1);
-  const anchorPart = anchor.length > 0 ? { anchor } : {};
-  if (pathPart.length === 0)
-    return { sourceRel, line, col, raw, repoRel: sourceRel, ...anchorPart, external: false };
+  const target = resolveLinkTarget(sourceRel, raw);
+  if (target.external) return { sourceRel, line, col, raw, external: true };
   return {
     sourceRel,
     line,
     col,
     raw,
-    repoRel: resolveRepoPath(sourceRel, decode(pathPart)),
-    ...anchorPart,
+    ...(target.repoRel === undefined ? {} : { repoRel: target.repoRel }),
+    ...(target.anchor === undefined ? {} : { anchor: target.anchor }),
     external: false,
   };
 }
@@ -227,94 +217,138 @@ function byPosition(left: ResolvedRef, right: ResolvedRef): number {
   return left.col - right.col;
 }
 
-/** 没被任何文档或源码注释引用的文档。引用自己的不算（文档里链到自己的小节很常见）；entries 里的入口文档也不算。 */
-export function unusedDocs(index: IndexData, entries: readonly string[] = ENTRY_DOCS): string[] {
+/**
+ * 没被任何文档或源码注释引用的文档。引用自己的不算（文档里链到自己的小节很常见）；entries 里的入口文档也不算。
+ * 链接指向目录时，目录下的文档都算被引用。
+ */
+export function unusedDocs(
+  index: IndexData,
+  repoRoot: string,
+  entries: readonly string[] = ENTRY_DOCS,
+): string[] {
   const entryDocs = new Set(entries);
   const referenced = new Set<string>();
+  const linkedDirs = new Set<string>();
   for (const ref of index.refs) {
     if (ref.repoRel === undefined || ref.repoRel === ref.sourceRel) continue;
     referenced.add(ref.repoRel);
+    if (isDirectory(join(repoRoot, ref.repoRel))) linkedDirs.add(ref.repoRel);
   }
+  for (const rel of index.docs.keys())
+    if ([...linkedDirs].some((dir) => rel.startsWith(`${dir}/`))) referenced.add(rel);
   return [...index.docs.keys()].filter((rel) => !entryDocs.has(rel) && !referenced.has(rel)).sort();
 }
 
-/**
- * pd.ignore 下每个上游仓库的 Java 文件，路径相对各自仓库的根。
- * original/ 那层只是放原版两个仓库的容器，不算仓库，所以它的键带 original/ 前缀。键与 upstream.lock.json 的条目同名。
- * 不跟随目录符号链接：上游仓库里有指回自己上级的链接，跟进去会绕圈。
- */
-export function listJavaFiles(repoRoot: string): Map<string, string[]> {
-  const ignoreRoot = join(repoRoot, 'pd.ignore');
-  const repos = new Map<string, string[]>();
-  collectRepos(ignoreRoot, '', repos);
-  collectRepos(join(ignoreRoot, 'original'), 'original/', repos);
-  return repos;
-}
-
-function collectRepos(dir: string, prefix: string, repos: Map<string, string[]>): void {
-  // pd.ignore 或 original 不存在（没下载上游仓库的机器）就是没有仓库，不是错误。
-  const names = readDir(dir)
-    .filter(
-      (entry) =>
-        entry.isDirectory() &&
-        !entry.name.startsWith('.') &&
-        (prefix.length > 0 || entry.name !== 'original'),
-    )
-    .map((entry) => entry.name)
-    .sort();
-  for (const name of names) {
-    const files: string[] = [];
-    collectJava(join(dir, name), '', files);
-    files.sort();
-    repos.set(`${prefix}${name}`, files);
+function isDirectory(abs: string): boolean {
+  try {
+    return statSync(abs).isDirectory();
+  } catch {
+    return false;
   }
 }
 
-function collectJava(dir: string, prefix: string, files: string[]): void {
+/**
+ * pd.ignore 下每个上游仓库的 Java 清单。优先读 upstream.lock.json 钉住的提交的树，读不到时退回工作区。
+ * original/ 那层只是放原版两个仓库的容器，不算仓库，所以它的键带 original/ 前缀；键与 upstream.lock.json 的条目同名。
+ * 测试源码与生成文件（BuildConfig.java）不是要对照的源码，不计入分母。
+ */
+export function listJavaTrees(
+  repoRoot: string,
+  lock: ReadonlyMap<string, PinnedEntry>,
+): JavaTree[] {
+  const ignoreRoot = join(repoRoot, 'pd.ignore');
+  return repoKeys(ignoreRoot).map((key) => ({
+    repoKey: key,
+    files: javaFilesOf(join(ignoreRoot, key), key, lock),
+  }));
+}
+
+function repoKeys(ignoreRoot: string): string[] {
+  const keys: string[] = [];
+  for (const entry of readDir(ignoreRoot)) {
+    if (!entry.isDirectory() || entry.name.startsWith('.')) continue;
+    if (entry.name === 'original') {
+      for (const inner of readDir(join(ignoreRoot, 'original')))
+        if (inner.isDirectory() && !inner.name.startsWith('.')) keys.push(`original/${inner.name}`);
+    } else {
+      keys.push(entry.name);
+    }
+  }
+  return keys.sort();
+}
+
+function javaFilesOf(
+  repoPath: string,
+  repoKey: string,
+  lock: ReadonlyMap<string, PinnedEntry>,
+): string[] {
+  const commit = lock.get(repoKey)?.commit;
+  const pinned = commit === undefined ? null : gitTree(repoPath, commit);
+  const files = pinned ?? walkJavaFiles(repoPath);
+  return files.filter(isCountedJava).sort();
+}
+
+function walkJavaFiles(dir: string, prefix = ''): string[] {
+  const files: string[] = [];
   for (const entry of readDir(dir)) {
     if (entry.isDirectory()) {
       if (!JAVA_SKIP_DIRS.has(entry.name))
-        collectJava(join(dir, entry.name), `${prefix}${entry.name}/`, files);
+        files.push(...walkJavaFiles(join(dir, entry.name), `${prefix}${entry.name}/`));
     } else if (entry.name.endsWith('.java')) {
-      files.push(`${prefix}${entry.name}`);
+      files.push(prefix + entry.name);
     }
   }
+  return files;
+}
+
+function isCountedJava(file: string): boolean {
+  if (!file.endsWith('.java')) return false;
+  const segments = file.split('/');
+  if (segments.includes('test') || segments.includes('androidTest')) return false;
+  return segments[segments.length - 1] !== 'BuildConfig.java';
 }
 
 function readDir(dir: string): Dirent[] {
   try {
     return readdirSync(dir, { withFileTypes: true });
-  } catch {
-    return [];
+  } catch (error) {
+    const code = errorCode(error);
+    // pd.ignore 或某个仓库不存在（没下载上游仓库的机器）就是没有文件，不是错误。
+    if (code === 'ENOENT' || code === 'ENOTDIR') return [];
+    throw error;
   }
 }
 
-/** 各仓库 Java 文件被引用的情况。被引用指 refs 里有目标的 repoRel 是这个文件；只写行号段的引用也算。 */
-export function aggregateCoverage(
-  index: IndexData,
-  javaByRepo: ReadonlyMap<string, readonly string[]>,
-  knownRepos: readonly string[],
-): Coverage {
+function errorCode(error: unknown): string | undefined {
+  if (typeof error !== 'object' || error === null || !('code' in error)) return undefined;
+  return typeof error.code === 'string' ? error.code : undefined;
+}
+
+/** 各仓库 Java 文件被调研文档引用的情况：引用来自 docs/research/，只写行号段也算。 */
+export function aggregateCoverage(index: IndexData, trees: readonly JavaTree[]): Coverage {
   const covered = new Set<string>();
   for (const ref of index.refs) {
-    if (ref.repoRel !== undefined && ref.repoRel.endsWith('.java')) covered.add(ref.repoRel);
+    if (ref.repoRel === undefined || !ref.sourceRel.startsWith(RESEARCH_PREFIX)) continue;
+    if (ref.repoRel.endsWith('.java')) covered.add(ref.repoRel);
   }
   const repos: CoverageRepo[] = [];
-  for (const [repoKey, files] of javaByRepo) {
+  for (const tree of trees) {
     // 一个 Java 文件都没有的仓库没有可以算覆盖率的分母，只会在 missing 里出现。
-    if (files.length === 0) continue;
-    const prefix = `pd.ignore/${repoKey}/`;
-    const uncovered = files.filter((file) => !covered.has(prefix + file));
+    if (tree.files.length === 0) continue;
+    const prefix = `pd.ignore/${tree.repoKey}/`;
+    const uncovered = tree.files.filter((file) => !covered.has(prefix + file));
     repos.push({
-      repoKey,
-      total: files.length,
-      covered: files.length - uncovered.length,
+      repoKey: tree.repoKey,
+      total: tree.files.length,
+      covered: tree.files.length - uncovered.length,
       uncoveredPackages: packageCounts(uncovered),
+      uncovered,
     });
   }
   repos.sort((left, right) => (left.repoKey < right.repoKey ? -1 : 1));
-  const missing = knownRepos
-    .filter((repoKey) => (javaByRepo.get(repoKey)?.length ?? 0) === 0)
+  const missing = trees
+    .filter((tree) => tree.files.length === 0)
+    .map((tree) => tree.repoKey)
     .sort();
   return { repos, missing };
 }
@@ -330,10 +364,50 @@ function packageCounts(files: readonly string[]): UncoveredPackage[] {
     .sort((left, right) => right.files - left.files || (left.rel < right.rel ? -1 : 1));
 }
 
+interface SearchableSection {
+  readonly anchor: string;
+  readonly title: string;
+  readonly line: number;
+  /** 正文起点（0 起的行下标）。 */
+  readonly start: number;
+  /** 正文终点（0 起的行下标，不含）。 */
+  readonly end: number;
+}
+
+/** 可供搜索的小节：第一个标题之前的内容和一个标题都没有的整份文档也算一节（锚点为空）。 */
+function searchableSections(doc: DocInfo): SearchableSection[] {
+  const first = doc.sections[0];
+  if (first === undefined) {
+    const end = lastContentLine(doc.text);
+    return end >= 1 ? [{ anchor: '', title: '', line: 1, start: 0, end }] : [];
+  }
+  const sections: SearchableSection[] = [];
+  if (first.line > 1) {
+    const end = first.line - 1;
+    const hasText = splitLines(doc.text)
+      .slice(0, end)
+      .some((line) => line.trim().length > 0);
+    if (hasText) sections.push({ anchor: '', title: '', line: 1, start: 0, end });
+  }
+  doc.sections.forEach((section, position) => {
+    const next = doc.sections[position + 1];
+    const end = next === undefined ? lastContentLine(doc.text) : next.line - 1;
+    sections.push({
+      anchor: section.anchor,
+      title: section.title,
+      line: section.line,
+      start: section.line,
+      end,
+    });
+  });
+  return sections;
+}
+
 /**
  * 按关键词找小节。关键词按空白切开，不分大小写；标题里出现一个词加 10 分，正文里每出现一次加 1 分。
  * 正文只算这一节自己的文字：标题行之后、第一个下级标题之前。子节的正文不算，否则一级标题会把整份文档的
  * 命中都算到自己头上，长文档的父节永远压过子节；标题行也不算，标题的分量已经单独给了。
+ * 正文用屏蔽后的文本（围栏、行内代码、HTML 注释都是空格），注释内容不会进入计分和摘录。
  */
 export function exploreSections(index: IndexData, query: string, limit: number): ExploreHit[] {
   const words = query
@@ -343,18 +417,16 @@ export function exploreSections(index: IndexData, query: string, limit: number):
   if (words.length === 0) return [];
   const hits: ExploreHit[] = [];
   for (const doc of index.docs.values()) {
-    const lines = splitLines(doc.text);
-    const lower = lines.map((line) => line.toLowerCase());
-    doc.sections.forEach((section, position) => {
-      const end = ownBodyEnd(doc.sections, position, doc.text);
-      const bodyLines = lines.slice(section.line, end);
-      const bodyLower = lower.slice(section.line, end);
+    const lower = doc.lines.map((line) => line.toLowerCase());
+    for (const section of searchableSections(doc)) {
+      const bodyLines = doc.lines.slice(section.start, section.end);
+      const bodyLower = lower.slice(section.start, section.end);
       let score = words.reduce(
         (sum, word) => sum + (section.title.toLowerCase().includes(word) ? TITLE_HIT : 0),
         0,
       );
       for (const line of bodyLower) for (const word of words) score += occurrences(line, word);
-      if (score === 0) return;
+      if (score === 0) continue;
       hits.push({
         rel: doc.rel,
         anchor: section.anchor,
@@ -363,16 +435,10 @@ export function exploreSections(index: IndexData, query: string, limit: number):
         score,
         snippet: snippetOf(bodyLines, words),
       });
-    });
+    }
   }
   hits.sort((left, right) => right.score - left.score || byLocation(left, right));
   return hits.slice(0, Math.max(0, limit));
-}
-
-/** 这一节自己的正文结束行（1 起）：下一个标题的前一行；没有下一个标题就是最后一个非空行。子节的正文不算。 */
-function ownBodyEnd(sections: readonly DocSection[], position: number, text: string): number {
-  const next = sections[position + 1];
-  return next === undefined ? lastContentLine(text) : next.line - 1;
 }
 
 /** word 在 text 里不重叠地出现几次。两边都已经转成小写。 */

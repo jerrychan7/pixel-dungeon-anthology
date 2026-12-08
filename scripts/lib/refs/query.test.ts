@@ -7,7 +7,7 @@ import {
   aggregateCoverage,
   buildIndex,
   exploreSections,
-  listJavaFiles,
+  listJavaTrees,
   type DocSection,
   sectionText,
   sectionsOf,
@@ -207,12 +207,22 @@ describe('unusedDocs', () => {
   it('入口文档、被 md 或 TS 引用的文档、只引用自己的文档', () => {
     writeDocs();
     const index = buildIndex(root);
-    expect(unusedDocs(index)).toEqual(['docs/c.md', 'docs/e.md']);
-    expect(unusedDocs(index, ['README.md', 'docs/c.md', 'docs/e.md'])).toEqual([]);
+    expect(unusedDocs(index, root)).toEqual(['docs/c.md', 'docs/e.md']);
+    expect(unusedDocs(index, root, ['README.md', 'docs/c.md', 'docs/e.md'])).toEqual([]);
   });
 });
 
-describe('listJavaFiles 与 aggregateCoverage', () => {
+describe('listJavaTrees 与 aggregateCoverage', () => {
+  type Lock = Map<string, { commit: string }>;
+
+  // 测试目录不是 git 仓库，gitTree 读不到钉住的树，会退回工作区。
+  function lockOf(): Lock {
+    return new Map([
+      ['espd', { commit: 'test' }],
+      ['original/pixel-dungeon', { commit: 'test' }],
+    ]);
+  }
+
   function writeRepos(): void {
     for (const file of [
       'pd.ignore/espd/src/a/A.java',
@@ -233,46 +243,37 @@ describe('listJavaFiles 与 aggregateCoverage', () => {
   it('每个仓库的 Java 文件相对各自仓库的根，跳过 .git、build、.codegraph 等目录', () => {
     writeRepos();
     // 一个 Java 文件都没有的仓库也在表里，列表为空。
-    expect(listJavaFiles(root)).toEqual(
-      new Map([
-        ['empty', []],
-        [
-          'espd',
-          [
-            'src/a/A.java',
-            'src/a/B.java',
-            'src/b/C.java',
-            'src/b/D.java',
-            'src/b/E.java',
-            'src/c/F.java',
-          ],
+    expect(listJavaTrees(root, lockOf())).toEqual([
+      { repoKey: 'empty', files: [] },
+      {
+        repoKey: 'espd',
+        files: [
+          'src/a/A.java',
+          'src/a/B.java',
+          'src/b/C.java',
+          'src/b/D.java',
+          'src/b/E.java',
+          'src/c/F.java',
         ],
-        ['original/pixel-dungeon', ['X.java']],
-      ]),
-    );
+      },
+      { repoKey: 'original/pixel-dungeon', files: ['X.java'] },
+    ]);
   });
 
   it('pd.ignore 不存在时没有仓库', () => {
-    expect(listJavaFiles(root).size).toBe(0);
+    expect(listJavaTrees(root, new Map()).length).toBe(0);
   });
 
-  it('按仓库数覆盖，未覆盖的包按文件数降序，清单里没有源码的仓库算缺失', () => {
+  it('只统计 docs/research/ 下的引用，别的文档与 TS 注释里的引用不算', () => {
     writeRepos();
     write(
-      'docs/plan.md',
+      'docs/research/plan.md',
       '[A](/pd.ignore/espd/src/a/A.java) [C](/pd.ignore/espd/src/b/C.java#L1-L2)\n',
     );
-    write(
-      'README.md',
-      '[X](pd.ignore/original/pixel-dungeon/X.java#ready) [G](/pd.ignore/espd/build/generated/G.java)\n',
-    );
+    write('docs/plan.md', '[B](/pd.ignore/espd/src/a/B.java)\n');
+    write('src/x.ts', '// 见 [E](../pd.ignore/espd/src/b/E.java)\nconst x = 1;\n');
 
-    const coverage = aggregateCoverage(buildIndex(root), listJavaFiles(root), [
-      'original/pixel-dungeon',
-      'espd',
-      'ghost',
-      'empty',
-    ]);
+    const coverage = aggregateCoverage(buildIndex(root), listJavaTrees(root, lockOf()));
     expect(coverage.repos).toEqual([
       {
         repoKey: 'espd',
@@ -283,10 +284,17 @@ describe('listJavaFiles 与 aggregateCoverage', () => {
           { rel: 'src/a', files: 1 },
           { rel: 'src/c', files: 1 },
         ],
+        uncovered: ['src/a/B.java', 'src/b/D.java', 'src/b/E.java', 'src/c/F.java'],
       },
-      { repoKey: 'original/pixel-dungeon', total: 1, covered: 1, uncoveredPackages: [] },
+      {
+        repoKey: 'original/pixel-dungeon',
+        total: 1,
+        covered: 0,
+        uncoveredPackages: [{ rel: '.', files: 1 }],
+        uncovered: ['X.java'],
+      },
     ]);
-    expect(coverage.missing).toEqual(['empty', 'ghost']);
+    expect(coverage.missing).toEqual(['empty']);
   });
 });
 
@@ -340,6 +348,19 @@ describe('exploreSections', () => {
       ['苹果', 11],
       ['香蕉', 11],
       ['c', 1],
+    ]);
+  });
+
+  it('第一个标题之前的内容与没有标题的整份文档也能搜到', () => {
+    write('docs/pre.md', '前言里提到关键词。\n# 后记\n无关。\n');
+    write('docs/plain.md', '整份都没有标题，也提到关键词。\n');
+    const hits = exploreSections(buildIndex(root), '关键词', 10).map((hit) => [
+      hit.rel,
+      hit.anchor,
+    ]);
+    expect(hits).toEqual([
+      ['docs/plain.md', ''],
+      ['docs/pre.md', ''],
     ]);
   });
 

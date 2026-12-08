@@ -1,0 +1,311 @@
+// 查询命令：find / unused / coverage / explore / outline / section，以及它们的选项解析与输出。
+// 查询和核对用同一套解析（markdown.ts、scan.ts、links.ts），答案只来自核对认可的那些引用。
+// 查询结果不落文件；非 --json 时每行一条。
+import { existsSync, readFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { loadLock } from './lock.ts';
+import { analyzeMarkdown, anchorList, decode } from './markdown.ts';
+import { itemsMatch, lineItem } from './items.ts';
+import { repoRelOf, resolveRepoPath } from './paths.ts';
+import {
+  aggregateCoverage,
+  buildIndex,
+  type Coverage,
+  ENTRY_DOCS,
+  exploreSections,
+  listJavaTrees,
+  sectionText,
+  sectionsOf,
+  unusedDocs,
+} from './query.ts';
+
+export const USAGE = [
+  '用法：node scripts/check-refs.ts [--strict]                     全量核对',
+  '      node scripts/check-refs.ts headings <md 文件>              列出标题与锚点',
+  '      node scripts/check-refs.ts outline <md 文件>               小节树：缩进 = level-1 个两空格，行尾 (路径#锚点)',
+  '      node scripts/check-refs.ts section <md 文件[#锚点]|#L起[-L止]>   打印该节（含子节）或这一段行',
+  '      node scripts/check-refs.ts find <路径[#片段]> [--json]     引用该目标的所有位置（md 与 TS 注释）',
+  '      node scripts/check-refs.ts unused [--json]                 没被引用的文档，以及入口文档有哪些',
+  '      node scripts/check-refs.ts coverage [仓库] [--json]       各仓库 Java 覆盖；给仓库名时列出没被覆盖的文件',
+  '      node scripts/check-refs.ts explore <关键词> [--limit N] [--json]   按小节搜，默认 10 条',
+  '说明：find 的路径按仓库根算；outline、section 的路径按当前目录算；--json 用于 find、unused、coverage、explore；--limit 只用于 explore。',
+].join('\n');
+
+export const QUERY_COMMANDS: ReadonlySet<string> = new Set([
+  'headings',
+  'outline',
+  'section',
+  'find',
+  'unused',
+  'coverage',
+  'explore',
+]);
+
+const DEFAULT_LIMIT = 10;
+/** coverage 每个仓库列出多少个未覆盖最多的包。 */
+const PACKAGE_LIMIT = 10;
+
+const JSON_COMMANDS: ReadonlySet<string> = new Set(['find', 'unused', 'coverage', 'explore']);
+const LIMIT_COMMANDS: ReadonlySet<string> = new Set(['explore']);
+
+export interface QueryOptions {
+  readonly json: boolean;
+  readonly limit: number;
+}
+
+export type QueryParse =
+  | { readonly ok: true; readonly options: QueryOptions; readonly positional: readonly string[] }
+  | { readonly ok: false; readonly message: string };
+
+/** 子命令的选项：--json、--limit N 或 --limit=N。用在不支持它的子命令上时报错，不静默忽略。 */
+export function parseQueryArgs(command: string, args: readonly string[]): QueryParse {
+  let json = false;
+  let limit = DEFAULT_LIMIT;
+  const positional: string[] = [];
+  for (let index = 0; index < args.length; index += 1) {
+    const arg = args[index] ?? '';
+    if (arg === '--json') {
+      if (!JSON_COMMANDS.has(command)) return { ok: false, message: `${command} 不支持 --json。` };
+      json = true;
+    } else if (arg === '--limit' || arg.startsWith('--limit=')) {
+      if (!LIMIT_COMMANDS.has(command))
+        return { ok: false, message: `${command} 不支持 --limit。` };
+      const value = arg === '--limit' ? args[index + 1] : arg.slice('--limit='.length);
+      if (value === undefined || !/^\d+$/.test(value) || Number(value) < 1)
+        return { ok: false, message: '--limit 需要一个正整数。' };
+      limit = Number(value);
+      if (arg === '--limit') index += 1;
+    } else if (arg.startsWith('--')) {
+      return { ok: false, message: `不认识的选项：${arg}` };
+    } else {
+      positional.push(arg);
+    }
+  }
+  return { ok: true, options: { json, limit }, positional };
+}
+
+/** 执行查询子命令。参数不合法或目标找不到时返回非零退出码；查询通过时恒为 0。 */
+export function runQuery(repoRoot: string, command: string, args: readonly string[]): number {
+  const parsed = parseQueryArgs(command, args);
+  if (!parsed.ok) {
+    console.error(parsed.message);
+    return 2;
+  }
+  const [target, ...extra] = parsed.positional;
+  if (command === 'headings') {
+    if (target === undefined) return usageError();
+    return printHeadings(target);
+  }
+  if (command === 'unused') return printUnused(repoRoot, parsed.options.json);
+  if (command === 'coverage') return printCoverage(repoRoot, parsed.options.json, target);
+  if (target === undefined) return usageError();
+  if (extra.length > 0 && command !== 'explore') {
+    console.error(`${command} 只接受一个参数。`);
+    return 2;
+  }
+  switch (command) {
+    case 'outline':
+      return printOutline(repoRoot, target);
+    case 'section':
+      return printSection(repoRoot, target);
+    case 'find':
+      return findRefs(repoRoot, target, parsed.options.json);
+    case 'explore':
+      return exploreDocs(
+        repoRoot,
+        parsed.positional.join(' '),
+        parsed.options.limit,
+        parsed.options.json,
+      );
+    default:
+      return usageError();
+  }
+}
+
+function usageError(): number {
+  console.error(USAGE);
+  return 2;
+}
+
+function printJson(value: unknown): number {
+  console.log(JSON.stringify(value, null, 2));
+  return 0;
+}
+
+/** 命令行给的路径按当前目录找，输出改用相对仓库根的路径。 */
+function repoPathOf(repoRoot: string, fileArg: string): string | undefined {
+  return repoRelOf(repoRoot, resolve(process.cwd(), fileArg));
+}
+
+function printHeadings(fileArg: string): number {
+  const info = analyzeMarkdown(readFileSync(resolve(process.cwd(), fileArg), 'utf8'));
+  const anchors = anchorList(info.headings);
+  info.headings.forEach((heading, index) => {
+    console.log(`${heading.level}  ${heading.text}  ->  ${anchors[index] ?? ''}`);
+  });
+  return 0;
+}
+
+/** 读文档；文件不存在时报一句能看懂的错，退出码按「没找到目标」算 1。 */
+function readDocText(repoRoot: string, rel: string): string | undefined {
+  try {
+    return readFileSync(join(repoRoot, rel), 'utf8');
+  } catch (error) {
+    if (!(error instanceof Error) || !('code' in error)) throw error;
+    console.error(`文件不存在：${rel}`);
+    return undefined;
+  }
+}
+
+function printOutline(repoRoot: string, fileArg: string): number {
+  const rel = repoPathOf(repoRoot, fileArg);
+  if (rel === undefined) {
+    console.error(`路径越出仓库：${fileArg}`);
+    return 2;
+  }
+  const text = readDocText(repoRoot, rel);
+  if (text === undefined) return 1;
+  for (const section of sectionsOf(text))
+    console.log(`${'  '.repeat(section.level - 1)}${section.title}  (${rel}#${section.anchor})`);
+  return 0;
+}
+
+function printSection(repoRoot: string, target: string): number {
+  const hash = target.indexOf('#');
+  const pathPart = hash === -1 ? target : target.slice(0, hash);
+  const rawAnchor = hash === -1 ? '' : target.slice(hash + 1);
+  if (pathPart.length === 0) return usageError();
+  const rel = repoPathOf(repoRoot, pathPart);
+  if (rel === undefined) {
+    console.error(`路径越出仓库：${pathPart}`);
+    return 2;
+  }
+  const text = readDocText(repoRoot, rel);
+  if (text === undefined) return 1;
+  if (rawAnchor.length === 0) {
+    console.log(text);
+    return 0;
+  }
+  const range = lineItem(rawAnchor);
+  if (range !== null) return printLines(text, rel, range);
+  const sections = sectionsOf(text);
+  const section = sections.find(
+    (item) =>
+      item.anchor === rawAnchor || item.anchor === decode(rawAnchor) || item.title === rawAnchor,
+  );
+  if (section === undefined) {
+    console.error(`找不到标题锚点：${target}`);
+    console.error(`用 node scripts/check-refs.ts outline ${pathPart} 列出这份文档的小节。`);
+    return 1;
+  }
+  console.log(sectionText(text, section));
+  return 0;
+}
+
+function printLines(text: string, rel: string, range: readonly [number, number]): number {
+  const lines = text.split(/\r\n|\r|\n/);
+  const start = range[0];
+  const end = Math.min(range[1], lines.length);
+  if (start < 1 || start > lines.length) {
+    console.error(`行号超出文件（共 ${lines.length} 行）：${rel}`);
+    return 1;
+  }
+  console.log(lines.slice(start - 1, end).join('\n'));
+  return 0;
+}
+
+function findRefs(repoRoot: string, target: string, json: boolean): number {
+  const hash = target.indexOf('#');
+  const pathPart = decode((hash === -1 ? target : target.slice(0, hash)).replace(/^\/+/, ''));
+  const fragment = hash === -1 ? '' : target.slice(hash + 1);
+  // 站在仓库层面的查询，不以 / 开头的路径也按仓库根算，和链接里「相对所在文件」的写法不同。
+  const repoRel = pathPart.length === 0 ? undefined : resolveRepoPath('', pathPart);
+  const refs =
+    repoRel === undefined
+      ? []
+      : buildIndex(repoRoot).refs.filter(
+          (ref) =>
+            ref.repoRel === repoRel &&
+            (fragment.length === 0 ||
+              (ref.anchor !== undefined && itemsMatch(ref.anchor, fragment))),
+        );
+  const targetExists = repoRel !== undefined && existsSync(join(repoRoot, repoRel));
+  if (json) {
+    printJson({ target, targetExists, refs });
+    return refs.length === 0 ? 1 : 0;
+  }
+  for (const ref of refs) {
+    const anchor = ref.anchor === undefined ? '' : `#${ref.anchor}`;
+    console.log(`${ref.sourceRel}:${ref.line}:${ref.col}  ${ref.repoRel}${anchor}`);
+  }
+  if (refs.length === 0) {
+    console.error(`没有引用 ${target} 的位置。`);
+    if (repoRel === undefined) console.error('提示：路径越出了仓库。');
+    else if (!targetExists) console.error(`提示：工作区里没有 ${target}。`);
+    return 1;
+  }
+  if (!targetExists) console.error(`提示：工作区里没有 ${target}。`);
+  return 0;
+}
+
+function printUnused(repoRoot: string, json: boolean): number {
+  const index = buildIndex(repoRoot);
+  const unused = unusedDocs(index, repoRoot, ENTRY_DOCS);
+  if (json) return printJson({ docs: index.docs.size, entries: ENTRY_DOCS, unused });
+  for (const rel of unused) console.log(rel);
+  console.log(
+    `共 ${index.docs.size} 份文档，${unused.length} 份没被引用。入口文档没有入链也不算：${ENTRY_DOCS.join('、')}`,
+  );
+  return 0;
+}
+
+function printCoverage(repoRoot: string, json: boolean, repoKey?: string): number {
+  const coverage = aggregateCoverage(
+    buildIndex(repoRoot),
+    listJavaTrees(repoRoot, loadLock(repoRoot)),
+  );
+  if (json) return printJson(coverage);
+  if (repoKey !== undefined) return printRepoCoverage(coverage, repoKey);
+  for (const repo of coverage.repos) {
+    console.log(`${repo.repoKey}  ${repo.covered}/${repo.total}`);
+    for (const pkg of repo.uncoveredPackages.slice(0, PACKAGE_LIMIT))
+      console.log(`  ${pkg.rel}  ${pkg.files}`);
+    const hidden = repo.uncoveredPackages.length - PACKAGE_LIMIT;
+    if (hidden > 0) console.log(`  ……另有 ${hidden} 个包没列出`);
+  }
+  console.log(`缺失仓库：${coverage.missing.length === 0 ? '无' : coverage.missing.join('、')}`);
+  console.log('只统计 docs/research/ 下的引用；移植前要先补调研文档。');
+  return 0;
+}
+
+function printRepoCoverage(coverage: Coverage, repoKey: string): number {
+  const repo = coverage.repos.find((item) => item.repoKey === repoKey);
+  if (repo === undefined) {
+    if (coverage.missing.includes(repoKey)) {
+      console.error(`${repoKey} 的目录存在，但没有 Java 文件可算。`);
+      return 1;
+    }
+    const known = [...coverage.repos.map((item) => item.repoKey), ...coverage.missing];
+    console.error(`没有这个仓库：${repoKey}。清单里有：${known.join('、')}`);
+    return 1;
+  }
+  console.log(`${repo.repoKey}  ${repo.covered}/${repo.total}`);
+  for (const file of repo.uncovered) console.log(`pd.ignore/${repo.repoKey}/${file}`);
+  console.log(
+    `还有 ${repo.uncovered.length} 个文件没被调研文档引用（只统计 docs/research/ 下的引用）。`,
+  );
+  return 0;
+}
+
+function exploreDocs(repoRoot: string, query: string, limit: number, json: boolean): number {
+  const hits = exploreSections(buildIndex(repoRoot), query, limit);
+  if (json) return printJson(hits);
+  for (const hit of hits) {
+    const anchor = hit.anchor.length === 0 ? '' : `#${hit.anchor}`;
+    console.log(
+      `${hit.rel}:${hit.line}  ${hit.rel}${anchor}  ${hit.score}  ${hit.snippet}`.trimEnd(),
+    );
+  }
+  if (hits.length === 0) console.log(`没有命中「${query}」的小节。`);
+  return 0;
+}

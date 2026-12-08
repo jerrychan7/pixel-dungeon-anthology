@@ -15,8 +15,23 @@ export type PinnedState =
 const MAX_BUFFER = 64 * 1024 * 1024;
 
 export function loadLock(repoRoot: string): Map<string, PinnedEntry> {
-  const raw = readFileSync(join(repoRoot, 'upstream.lock.json'), 'utf8');
-  const parsed: unknown = JSON.parse(raw);
+  const file = join(repoRoot, 'upstream.lock.json');
+  let raw: string;
+  try {
+    raw = readFileSync(file, 'utf8');
+  } catch (error) {
+    throw new Error(
+      `读不了 upstream.lock.json：${error instanceof Error ? error.message : String(error)}`,
+    );
+  }
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(raw);
+  } catch (error) {
+    throw new Error(
+      `upstream.lock.json 不是合法的 JSON：${error instanceof Error ? error.message : String(error)}`,
+    );
+  }
   if (!isObject(parsed)) throw new Error('upstream.lock.json 不是对象');
   const entries = new Map<string, PinnedEntry>();
   for (const [key, value] of Object.entries(parsed)) {
@@ -71,6 +86,20 @@ export function gitType(repoPath: string, commit: string, filePath: string): str
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'ignore'],
     }).trim();
+  } catch {
+    return null;
+  }
+}
+
+/** 钉住提交里全部文件（含子目录）的路径；读不到时返回 null。 */
+export function gitTree(repoPath: string, commit: string): string[] | null {
+  try {
+    const output = execFileSync('git', ['-C', repoPath, 'ls-tree', '-r', '--name-only', commit], {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+      maxBuffer: MAX_BUFFER,
+    });
+    return output.split('\n').filter((line) => line.length > 0);
   } catch {
     return null;
   }
