@@ -31,11 +31,18 @@ export interface SymbolNode {
   readonly startLine: number;
   readonly endLine: number;
   readonly docstring?: string | null;
+  /** 索引记的限定名，形如 `com.watabou.pixeldungeon.actors.hero::Hero::ready`。 */
+  readonly qualifiedName?: string;
 }
 
 export interface SymbolIndex {
   /** 文件在索引里查到的符号；文件不在索引里时返回 undefined。 */
   symbolsIn(relativePath: string): SymbolMap | undefined;
+  /**
+   * 文件在索引里的全部节点，带种类（method、field、class……）与限定名，不做筛选；
+   * 文件不在索引里时返回 undefined。需要区分「方法」与「字段、类」的调用方用它。
+   */
+  nodesIn(relativePath: string): readonly SymbolNode[] | undefined;
   /** 索引记录的该文件内容哈希；文件不在索引里时返回 undefined。 */
   contentHash(relativePath: string): string | undefined;
   close(): void;
@@ -66,6 +73,8 @@ export async function openSymbolIndex(indexRoot: string): Promise<SymbolIndex> {
   }
   return {
     symbolsIn: (relativePath: string): SymbolMap | undefined => symbolsIn(graph, relativePath),
+    nodesIn: (relativePath: string): readonly SymbolNode[] | undefined =>
+      nodesIn(graph, relativePath),
     contentHash: (relativePath: string): string | undefined =>
       graph.getFile(relativePath)?.contentHash ?? undefined,
     close: (): void => {
@@ -93,6 +102,13 @@ function symbolsIn(graph: GraphLike, relativePath: string): SymbolMap | undefine
   // 既没有文件记录也没有符号：这个文件不在索引里。
   if (map.size === 0 && graph.getFile(relativePath) === null) return undefined;
   return map;
+}
+
+function nodesIn(graph: GraphLike, relativePath: string): readonly SymbolNode[] | undefined {
+  const nodes = graph.getNodesInFile(relativePath);
+  // 既没有文件记录也没有节点：这个文件不在索引里。
+  if (nodes.length === 0 && graph.getFile(relativePath) === null) return undefined;
+  return nodes;
 }
 
 function loadCodeGraphModule(): { readonly CodeGraph: CodeGraphStatic } {

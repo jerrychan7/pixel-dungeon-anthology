@@ -28,6 +28,7 @@ pnpm run lint     # 静态检查（oxlint 与引用核对）
 pnpm run fmt      # 按项目配置自动排版
 pnpm run refs     # 核对文档与源码注释里的引用
 pnpm run refs -- coverage <仓库>     # 列出某仓库还没被调研文档覆盖的 Java 文件
+pnpm run md-graph # 按小节查询文档（md-graph 子命令）
 pnpm run build    # 类型检查加打包，产物在 dist/
 ```
 

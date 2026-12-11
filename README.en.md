@@ -28,6 +28,7 @@ pnpm run lint     # lint (oxlint and reference checks)
 pnpm run fmt      # reformat files to the project's style
 pnpm run refs     # check references in docs and source comments
 pnpm run refs -- coverage <repo>     # list the Java files in one repo not yet covered by research docs
+pnpm run md-graph # query docs section by section (md-graph subcommands)
 pnpm run build    # type-check, then bundle into dist/
 ```
 

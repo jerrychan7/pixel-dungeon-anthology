@@ -17,6 +17,7 @@
     "fmt": "oxfmt",
     "fmt:check": "oxfmt --check",
     "prepare": "husky",
+    "md-graph": "node scripts/md-graph.ts",
     "refs": "node scripts/check-refs.ts"
   },
   "dependencies": {
