@@ -11,7 +11,7 @@
 //       node scripts/check-refs.ts explore <关键词> [--limit N] [--json]   按小节搜，默认 10 条
 // 查询结果不落文件。非 --json 时每行一条，位置写成 文件:行:列，文档的小节写成 路径#锚点。
 import { createHash } from 'node:crypto';
-import { existsSync, readFileSync, statSync } from 'node:fs';
+import { readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import {
   openSymbolIndex,
@@ -30,7 +30,7 @@ import {
   repoRootOf,
   type PinnedState,
 } from './lib/refs/lock.ts';
-import { repoRelOf } from './lib/refs/paths.ts';
+import { repoRelOf, resolveExistingPath } from './lib/refs/paths.ts';
 import { QUERY_COMMANDS, runQuery, USAGE } from './lib/refs/query-cli.ts';
 import { resolveLinkTarget, scanSource } from './lib/refs/links.ts';
 import { listMarkdown, listSource } from './lib/refs/scan.ts';
@@ -65,6 +65,8 @@ interface Ctx {
   readonly reportedGit: Set<string>;
   readonly hashCache: Map<string, HashState>;
   readonly hashProblems: Set<string>;
+  /** 按变体匹配到目标时的警告；不影响退出码。 */
+  readonly variantWarnings: Issue[];
   hashChecked: boolean;
   docs: number;
   sources: number;
@@ -125,6 +127,7 @@ async function checkAll(repoRoot: string, strict: boolean): Promise<number> {
     reportedGit: new Set(),
     hashCache: new Map(),
     hashProblems: new Set(),
+    variantWarnings: [],
     hashChecked: false,
     docs: 0,
     sources: 0,
@@ -339,12 +342,29 @@ function requireNoFragment(ctx: Ctx, where: Where, rel: string, fragment: string
 }
 
 function checkLocalDirectory(ctx: Ctx, where: Where, rel: string, fragment: string): void {
-  const abs = join(ctx.repoRoot, rel);
-  if (!existsSync(abs) || !statSync(abs).isDirectory()) {
-    fail(ctx, where, `目录不存在：${rel}`);
+  const found = resolveExistingPath(ctx.repoRoot, rel);
+  if (found === null || !statSync(join(ctx.repoRoot, found.repoRel)).isDirectory()) {
+    fail(ctx, where, `目录不存在：${rel}${parenHint(rel)}`);
     return;
   }
+  if (found.variant) warnVariant(ctx, where, found.repoRel);
   requireNoFragment(ctx, where, rel, fragment);
+}
+
+/** 路径里有括号时只加一句提示，不改判：括号在链接里要按 URL 编码写。 */
+function parenHint(repoRel: string): string {
+  return /[()]/.test(repoRel) ? '。路径里的括号要写成 %28 和 %29' : '';
+}
+
+/** 按变体匹配到目标只给警告，不算错误：写法与磁盘不一致，但目标找得到。 */
+function warnVariant(ctx: Ctx, where: Where, actual: string): void {
+  ctx.variantWarnings.push({
+    file: repoRelOf(ctx.repoRoot, where.fileAbs),
+    line: where.line,
+    col: where.col,
+    message: `文件名里的引号或空格写法与引用不一致，按变体匹配到了「${actual}」`,
+    source: where.source,
+  });
 }
 
 function reportMissingPath(ctx: Ctx, where: Where, pin: PinTarget, commit: string): void {
@@ -400,7 +420,13 @@ function collectJavaTargets(ctx: Ctx): Map<string, PinTarget[]> {
     if (!repoRel.startsWith('pd.ignore/') || !repoRel.endsWith('.java')) return;
     if (seen.has(repoRel)) return;
     const pin = pinTargetOf(ctx, repoRel);
-    if (pin === undefined || pin.filePath.length === 0 || !existsSync(pin.repoPath)) return;
+    // 这里只看上游仓库的检出目录在不在，不看仓库里的文件（文件按钉住提交核对，不读工作区）。
+    if (
+      pin === undefined ||
+      pin.filePath.length === 0 ||
+      resolveExistingPath(ctx.repoRoot, `pd.ignore/${pin.repoKey}`) === null
+    )
+      return;
     seen.add(repoRel);
     const list = byRoot.get(pin.indexRoot) ?? [];
     list.push(pin);
@@ -465,16 +491,18 @@ function indexLabel(ctx: Ctx, indexRoot: string): string {
 }
 
 function checkLocal(ctx: Ctx, where: Where, repoRel: string, fragment: string): void {
-  const abs = join(ctx.repoRoot, repoRel);
-  if (!existsSync(abs)) {
-    fail(ctx, where, `目标不存在：${repoRel}`);
+  const found = resolveExistingPath(ctx.repoRoot, repoRel);
+  if (found === null) {
+    fail(ctx, where, `目标不存在：${repoRel}${parenHint(repoRel)}`);
     return;
   }
+  if (found.variant) warnVariant(ctx, where, found.repoRel);
+  const abs = join(ctx.repoRoot, found.repoRel);
   if (statSync(abs).isDirectory()) {
     if (fragment.trim().length > 0) fail(ctx, where, `目录不能带片段：${repoRel}`);
     return;
   }
-  checkContent(ctx, where, readFileSync(abs, 'utf8'), { rel: repoRel }, fragment);
+  checkContent(ctx, where, readFileSync(abs, 'utf8'), { rel: found.repoRel }, fragment);
 }
 
 interface ContentTarget {
@@ -629,10 +657,15 @@ function printReport(ctx: Ctx): void {
     console.log(`${issue.file}:${issue.line}:${issue.col}  ${issue.message}  ← ${issue.source}`);
   for (const repo of [...ctx.missingRepos].sort())
     console.log(`警告：pd.ignore/${repo} 不存在，跳过该仓库的引用核对。`);
+  for (const warning of ctx.variantWarnings)
+    console.log(
+      `${warning.file}:${warning.line}:${warning.col}  警告：${warning.message}  ← ${warning.source}`,
+    );
   for (const error of ctx.indexErrors) console.log(`错误：${error}`);
   const missingErrors = ctx.strict ? ctx.missingRepos.size : 0;
+  const warnings = ctx.missingRepos.size + ctx.variantWarnings.length;
   console.log('');
   console.log(
-    `检查了 ${ctx.docs} 份文档、${ctx.sources} 份源码，共 ${ctx.links} 条引用（跳过 ${ctx.external} 条外链）：${ctx.issues.length + ctx.indexErrors.length + missingErrors} 个错误，${ctx.missingRepos.size} 个警告。`,
+    `检查了 ${ctx.docs} 份文档、${ctx.sources} 份源码，共 ${ctx.links} 条引用（跳过 ${ctx.external} 条外链）：${ctx.issues.length + ctx.indexErrors.length + missingErrors} 个错误，${warnings} 个警告。`,
   );
 }

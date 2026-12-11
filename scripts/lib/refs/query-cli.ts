@@ -1,12 +1,12 @@
 // 查询命令：find / unused / coverage / explore / outline / section，以及它们的选项解析与输出。
 // 查询和核对用同一套解析（markdown.ts、scan.ts、links.ts），答案只来自核对认可的那些引用。
 // 查询结果不落文件；非 --json 时每行一条。
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { loadLock } from './lock.ts';
 import { analyzeMarkdown, anchorList, decode } from './markdown.ts';
 import { itemsMatch, lineItem } from './items.ts';
-import { repoRelOf, resolveRepoPath } from './paths.ts';
+import { repoRelOf, resolveExistingPath, resolveRepoPath } from './paths.ts';
 import {
   aggregateCoverage,
   buildIndex,
@@ -229,7 +229,8 @@ function findRefs(repoRoot: string, target: string, json: boolean): number {
             (fragment.length === 0 ||
               (ref.anchor !== undefined && itemsMatch(ref.anchor, fragment))),
         );
-  const targetExists = repoRel !== undefined && existsSync(join(repoRoot, repoRel));
+  // 工作区里按变体（弯直引号、空格写法）匹配到也算存在，与核对的判断一致。
+  const targetExists = repoRel !== undefined && resolveExistingPath(repoRoot, repoRel) !== null;
   if (json) {
     printJson({ target, targetExists, refs });
     return refs.length === 0 ? 1 : 0;

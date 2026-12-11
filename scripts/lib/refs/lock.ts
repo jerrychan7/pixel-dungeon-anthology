@@ -14,6 +14,20 @@ export type PinnedState =
 
 const MAX_BUFFER = 64 * 1024 * 1024;
 
+/** git 钩子会把这些变量传给子进程，嵌套仓库的 git 调用必须用干净环境，否则会按外层仓库的索引读对象。 */
+export function gitEnv(): NodeJS.ProcessEnv {
+  const leaked = new Set([
+    'GIT_DIR',
+    'GIT_INDEX_FILE',
+    'GIT_WORK_TREE',
+    'GIT_COMMON_DIR',
+    'GIT_OBJECT_DIRECTORY',
+    'GIT_ALTERNATE_OBJECT_DIRECTORIES',
+    'GIT_NAMESPACE',
+  ]);
+  return Object.fromEntries(Object.entries(process.env).filter(([name]) => !leaked.has(name)));
+}
+
 export function loadLock(repoRoot: string): Map<string, PinnedEntry> {
   const file = join(repoRoot, 'upstream.lock.json');
   let raw: string;
@@ -45,6 +59,7 @@ export function loadLock(repoRoot: string): Map<string, PinnedEntry> {
 export function repoRootOf(cwd: string): string {
   return execFileSync('git', ['-C', cwd, 'rev-parse', '--show-toplevel'], {
     encoding: 'utf8',
+    env: gitEnv(),
   }).trim();
 }
 
@@ -63,6 +78,7 @@ export function pinnedState(repoPath: string): PinnedState {
 function gitText(repoPath: string, args: readonly string[]): string {
   return execFileSync('git', ['-C', repoPath, ...args], {
     encoding: 'utf8',
+    env: gitEnv(),
     stdio: ['ignore', 'pipe', 'pipe'],
   }).trim();
 }
@@ -84,6 +100,7 @@ export function gitType(repoPath: string, commit: string, filePath: string): str
   try {
     return execFileSync('git', ['-C', repoPath, 'cat-file', '-t', `${commit}:${filePath}`], {
       encoding: 'utf8',
+      env: gitEnv(),
       stdio: ['ignore', 'pipe', 'ignore'],
     }).trim();
   } catch {
@@ -96,6 +113,7 @@ export function gitTree(repoPath: string, commit: string): string[] | null {
   try {
     const output = execFileSync('git', ['-C', repoPath, 'ls-tree', '-r', '--name-only', commit], {
       encoding: 'utf8',
+      env: gitEnv(),
       stdio: ['ignore', 'pipe', 'ignore'],
       maxBuffer: MAX_BUFFER,
     });
@@ -109,6 +127,7 @@ export function gitShow(repoPath: string, commit: string, filePath: string): str
   try {
     return execFileSync('git', ['-C', repoPath, 'show', `${commit}:${filePath}`], {
       encoding: 'utf8',
+      env: gitEnv(),
       stdio: ['ignore', 'pipe', 'ignore'],
       maxBuffer: MAX_BUFFER,
     });
