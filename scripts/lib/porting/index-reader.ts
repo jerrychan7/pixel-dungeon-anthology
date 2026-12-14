@@ -1,0 +1,143 @@
+// 只读打开原版两个仓库共用的 CodeGraph 索引（pd.ignore/original），取文件列表、每个文件的声明节点和内容哈希。
+// 不写索引、不跑同步；索引与钉住提交是否一致由 generate 用内容哈希判断。
+import { createRequire } from 'node:module';
+
+/** 索引里的一个节点，只列清单用得到的字段。 */
+export interface IndexNode {
+  readonly kind: string;
+  readonly name: string;
+  /** 形如 com.watabou.pixeldungeon.actors.hero::Hero::ready；匿名类的名字形如 <Listener$anon@28>。 */
+  readonly qualifiedName: string;
+  readonly startLine: number;
+  readonly endLine: number;
+  /** 方法与构造器的签名；别的节点是空字符串。 */
+  readonly signature: string;
+}
+
+export interface IndexFileRecord {
+  /** 相对索引根的路径，第一段是仓库目录名。 */
+  readonly path: string;
+  readonly contentHash: string | null;
+}
+
+export interface OriginalIndex {
+  files(): readonly IndexFileRecord[];
+  /** 文件不在索引里时返回 null。 */
+  file(relativePath: string): IndexFileRecord | null;
+  nodesIn(relativePath: string): readonly IndexNode[];
+  close(): void;
+}
+
+interface GraphLike {
+  getFiles(): unknown;
+  getFile(relativePath: string): unknown;
+  getNodesInFile(relativePath: string): unknown;
+  close(): void;
+}
+
+/** CodeGraph 的静态接口：只用到建索引状态查询和打开。 */
+interface CodeGraphStatic {
+  isInitialized(projectRoot: string): boolean;
+  open(projectRoot: string, options?: { readonly readOnly?: boolean }): Promise<unknown>;
+}
+
+export async function openOriginalIndex(indexRoot: string): Promise<OriginalIndex> {
+  const { CodeGraph } = loadCodeGraphModule();
+  if (!CodeGraph.isInitialized(indexRoot)) throw new Error(`${indexRoot} 下没有 .codegraph 索引`);
+  let opened: unknown;
+  try {
+    opened = await CodeGraph.open(indexRoot, { readOnly: true });
+  } catch (error) {
+    const text = error instanceof Error ? error.message : String(error);
+    if (/lock/i.test(text)) throw new Error('索引正被另一个进程使用（锁冲突）');
+    throw new Error(`打开索引失败：${text}`);
+  }
+  if (!isGraphLike(opened)) throw new Error('@colbymchenry/codegraph 的接口变了');
+  const graph = opened;
+  return {
+    files: (): readonly IndexFileRecord[] => fileRecords(graph.getFiles()),
+    file: (relativePath: string): IndexFileRecord | null => fileRecord(graph.getFile(relativePath)),
+    nodesIn: (relativePath: string): readonly IndexNode[] =>
+      nodesOf(graph.getNodesInFile(relativePath)),
+    close: (): void => {
+      graph.close();
+    },
+  };
+}
+
+function fileRecords(value: unknown): readonly IndexFileRecord[] {
+  if (!Array.isArray(value)) throw new Error('@colbymchenry/codegraph 的接口变了：getFiles');
+  return value.map(fileRecord).filter((record): record is IndexFileRecord => record !== null);
+}
+
+function fileRecord(value: unknown): IndexFileRecord | null {
+  if (!isRecord(value) || typeof value.path !== 'string') return null;
+  return {
+    path: value.path,
+    contentHash: typeof value.contentHash === 'string' ? value.contentHash : null,
+  };
+}
+
+function nodesOf(value: unknown): readonly IndexNode[] {
+  if (!Array.isArray(value)) throw new Error('@colbymchenry/codegraph 的接口变了：getNodesInFile');
+  const nodes: IndexNode[] = [];
+  for (const node of value) if (isNodeShape(node)) nodes.push(nodeItem(node));
+  return nodes;
+}
+
+interface NodeShape {
+  readonly kind: string;
+  readonly name: string;
+  readonly qualifiedName: string;
+  readonly startLine: number;
+  readonly endLine: number;
+  readonly signature: unknown;
+}
+
+function isNodeShape(value: unknown): value is NodeShape {
+  return (
+    isRecord(value) &&
+    typeof value.kind === 'string' &&
+    typeof value.name === 'string' &&
+    typeof value.qualifiedName === 'string' &&
+    typeof value.startLine === 'number' &&
+    typeof value.endLine === 'number'
+  );
+}
+
+function nodeItem(node: NodeShape): IndexNode {
+  return {
+    kind: node.kind,
+    name: node.name,
+    qualifiedName: node.qualifiedName,
+    startLine: node.startLine,
+    endLine: node.endLine,
+    signature: typeof node.signature === 'string' ? node.signature : '',
+  };
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null;
+}
+
+function isGraphLike(value: unknown): value is GraphLike {
+  return (
+    isRecord(value) &&
+    typeof value.getFiles === 'function' &&
+    typeof value.getFile === 'function' &&
+    typeof value.getNodesInFile === 'function' &&
+    typeof value.close === 'function'
+  );
+}
+
+function loadCodeGraphModule(): { readonly CodeGraph: CodeGraphStatic } {
+  const require = createRequire(import.meta.url);
+  const loaded: unknown = require('@colbymchenry/codegraph');
+  if (!isRecord(loaded) || !isCodeGraphClass(loaded.CodeGraph))
+    throw new Error('@colbymchenry/codegraph 的接口变了');
+  return { CodeGraph: loaded.CodeGraph };
+}
+
+function isCodeGraphClass(value: unknown): value is CodeGraphStatic {
+  return typeof value === 'function' && 'isInitialized' in value && 'open' in value;
+}
