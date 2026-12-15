@@ -90,6 +90,253 @@
         "max-statements": ["error", 120],
         "max-lines-per-function": "off"
       }
+    },
+    {
+      "files": ["src/logic/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "@render",
+                  "@render/**",
+                  "**/../**/render",
+                  "**/../**/render/**",
+                  "**/src/render",
+                  "**/src/render/**"
+                ],
+                "message": "逻辑不能 import 画面（@render 或相对路径）：只能通过对外接口通知画面。"
+              },
+              {
+                "group": [
+                  "@ui",
+                  "@ui/**",
+                  "**/../**/ui",
+                  "**/../**/ui/**",
+                  "**/src/ui",
+                  "**/src/ui/**"
+                ],
+                "message": "逻辑不能 import 界面（@ui 或相对路径）：只能通过对外接口通知界面。"
+              },
+              {
+                "group": [
+                  "@platform",
+                  "@platform/**",
+                  "**/../**/platform",
+                  "**/../**/platform/**",
+                  "**/src/platform",
+                  "**/src/platform/**"
+                ],
+                "message": "逻辑不能 import 平台服务（@platform 或相对路径）：只能通过对外接口请求平台服务。"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/render/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "@ui",
+                  "@ui/**",
+                  "**/../**/ui",
+                  "**/../**/ui/**",
+                  "**/src/ui",
+                  "**/src/ui/**"
+                ],
+                "message": "画面不能 import 界面（@ui 或相对路径）：界面负责把画布摆到页面上并驱动画面。"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/platform/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "@logic",
+                  "@logic/**",
+                  "**/../**/logic",
+                  "**/../**/logic/**",
+                  "**/src/logic",
+                  "**/src/logic/**"
+                ],
+                "message": "平台服务不能 import 逻辑（@logic 或相对路径）：平台服务不依赖游戏规则。"
+              },
+              {
+                "group": [
+                  "@render",
+                  "@render/**",
+                  "**/../**/render",
+                  "**/../**/render/**",
+                  "**/src/render",
+                  "**/src/render/**"
+                ],
+                "message": "平台服务不能 import 画面（@render 或相对路径）：平台服务不管任何显示出来的东西。"
+              },
+              {
+                "group": [
+                  "@ui",
+                  "@ui/**",
+                  "**/../**/ui",
+                  "**/../**/ui/**",
+                  "**/src/ui",
+                  "**/src/ui/**"
+                ],
+                "message": "平台服务不能 import 界面（@ui 或相对路径）：平台服务不管任何显示出来的东西。"
+              },
+              {
+                "group": [
+                  "@content",
+                  "@content/**",
+                  "**/../**/content",
+                  "**/../**/content/**",
+                  "**/src/content",
+                  "**/src/content/**"
+                ],
+                "message": "平台服务不能 import 内容数据（@content 或相对路径）：平台服务不读内容数据。"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/content/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "@logic",
+                  "@logic/**",
+                  "**/../**/logic",
+                  "**/../**/logic/**",
+                  "**/src/logic",
+                  "**/src/logic/**"
+                ],
+                "message": "内容数据不能 import 逻辑（@logic 或相对路径）：内容数据是数据，不执行。"
+              },
+              {
+                "group": [
+                  "@render",
+                  "@render/**",
+                  "**/../**/render",
+                  "**/../**/render/**",
+                  "**/src/render",
+                  "**/src/render/**"
+                ],
+                "message": "内容数据不能 import 画面（@render 或相对路径）：内容数据是数据，不执行。"
+              },
+              {
+                "group": [
+                  "@ui",
+                  "@ui/**",
+                  "**/../**/ui",
+                  "**/../**/ui/**",
+                  "**/src/ui",
+                  "**/src/ui/**"
+                ],
+                "message": "内容数据不能 import 界面（@ui 或相对路径）：内容数据是数据，不执行。"
+              },
+              {
+                "group": [
+                  "@platform",
+                  "@platform/**",
+                  "**/../**/platform",
+                  "**/../**/platform/**",
+                  "**/src/platform",
+                  "**/src/platform/**"
+                ],
+                "message": "内容数据不能 import 平台服务（@platform 或相对路径）：内容数据是数据，不执行。"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/shared/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "@logic",
+                  "@logic/**",
+                  "**/../**/logic",
+                  "**/../**/logic/**",
+                  "**/src/logic",
+                  "**/src/logic/**"
+                ],
+                "message": "公共小工具不能 import 逻辑（@logic 或相对路径）：公共小工具自己不 import 任何一部分。"
+              },
+              {
+                "group": [
+                  "@render",
+                  "@render/**",
+                  "**/../**/render",
+                  "**/../**/render/**",
+                  "**/src/render",
+                  "**/src/render/**"
+                ],
+                "message": "公共小工具不能 import 画面（@render 或相对路径）：公共小工具自己不 import 任何一部分。"
+              },
+              {
+                "group": [
+                  "@ui",
+                  "@ui/**",
+                  "**/../**/ui",
+                  "**/../**/ui/**",
+                  "**/src/ui",
+                  "**/src/ui/**"
+                ],
+                "message": "公共小工具不能 import 界面（@ui 或相对路径）：公共小工具自己不 import 任何一部分。"
+              },
+              {
+                "group": [
+                  "@platform",
+                  "@platform/**",
+                  "**/../**/platform",
+                  "**/../**/platform/**",
+                  "**/src/platform",
+                  "**/src/platform/**"
+                ],
+                "message": "公共小工具不能 import 平台服务（@platform 或相对路径）：公共小工具自己不 import 任何一部分。"
+              },
+              {
+                "group": [
+                  "@content",
+                  "@content/**",
+                  "**/../**/content",
+                  "**/../**/content/**",
+                  "**/src/content",
+                  "**/src/content/**"
+                ],
+                "message": "公共小工具不能 import 内容数据（@content 或相对路径）：公共小工具自己不 import 任何一部分。"
+              }
+            ]
+          }
+        ]
+      }
     }
   ],
   "env": {
