@@ -18,7 +18,16 @@
     "jsx": "preserve",
     "jsxImportSource": "@solidjs/web",
     // 只做类型检查，不生成文件；生成文件交给 vite build。
-    "noEmit": true
+    "noEmit": true,
+    // 六个部分的导入别名。没有 baseUrl 时，路径相对本文件所在目录解析。
+    "paths": {
+      "@logic/*": ["./src/logic/*"],
+      "@render/*": ["./src/render/*"],
+      "@ui/*": ["./src/ui/*"],
+      "@platform/*": ["./src/platform/*"],
+      "@content/*": ["./src/content/*"],
+      "@shared/*": ["./src/shared/*"]
+    }
   },
   "include": ["src", "scripts", "vite.config.ts"]
 }

@@ -1,9 +1,21 @@
+import { fileURLToPath } from 'node:url';
 import solid from '@solidjs/vite-plugin';
 import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
   // 界面用 Solid 2 写，代码里嵌的页面结构由这个插件在构建时转换。
   plugins: [solid()],
+  resolve: {
+    // 六个部分的导入别名，和 tsconfig.json 的 compilerOptions.paths 保持一致。
+    alias: {
+      '@logic': fileURLToPath(new URL('./src/logic', import.meta.url)),
+      '@render': fileURLToPath(new URL('./src/render', import.meta.url)),
+      '@ui': fileURLToPath(new URL('./src/ui', import.meta.url)),
+      '@platform': fileURLToPath(new URL('./src/platform', import.meta.url)),
+      '@content': fileURLToPath(new URL('./src/content', import.meta.url)),
+      '@shared': fileURLToPath(new URL('./src/shared', import.meta.url)),
+    },
+  },
   server: {
     host: '127.0.0.1',
     port: 5173,
