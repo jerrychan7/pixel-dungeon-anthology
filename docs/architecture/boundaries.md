@@ -1,6 +1,6 @@
 # 架构骨架：分哪几部分、哪部分可以 import 哪部分、目录怎么分
 
-状态：草稿，待审，不是现状。文中的划分、调用规则和目录名都是提议；几条你还没有拍板的事单列在[待你确认的事](#待你确认的事)。
+状态：已定。这是现在的架构。
 
 ## 这份文档只定到包这一层
 
@@ -53,6 +53,8 @@
 
 可以写成表、不必写成代码的东西：切图表，界面和道具的文本，每种深度出什么怪的表，物品生成的概率表，物品和怪物的数值。它不含任何计算和流程。只改它，改变的是「游戏里有什么」，不改变「游戏怎么算」。
 
+每一项内容数据用稳定的编号标识（编号以后不改）；代码里保留一张编号到代码的注册表，不靠类名去查。存档里记编号，以后做插件也靠编号认东西。
+
 - 可以 import：谁也不 import。数据不执行。
 - 被谁 import：逻辑、画面、界面，只读。平台服务不读。
 - 原版里的位置：没有单独的包。图片和声音文件在原版的 [assets](/pd.ignore/original/pixel-dungeon/assets/) 目录里；表都写在类里，散在各个包：根包的 [Assets.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Assets.java)（资源文件名）、[Challenges.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Challenges.java)（挑战模式的编号和名字）、[ResultDescriptions.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ResultDescriptions.java)（死亡原因的文本），[sprites](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/sprites/) 包的 `ItemSpriteSheet`，[actors.mobs](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/) 包的 [Bestiary.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Bestiary.java)（按深度出怪的表），[items](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/) 包的 [Generator.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/Generator.java)（物品生成的概率表）。道具和地形的名字、说明这类文本也散在各自的规则类里。
@@ -67,7 +69,7 @@
 
 ## 哪部分可以 import 哪部分
 
-下表每一格都是提议。行是调用方，列是被调用方。「只走对外接口」是不允许直接 import，只允许调用逻辑自己声明的对外接口。
+行是调用方，列是被调用方。「只走对外接口」是不允许直接 import，只允许调用逻辑自己声明的对外接口。
 
 | 调用方 ↓ 被调用方 → | 游戏逻辑 | 游戏画面 | 界面 | 平台服务 | 内容数据 |
 | --- | --- | --- | --- | --- | --- |
@@ -106,7 +108,7 @@ flowchart LR
 
 关键的几格：
 
-- 逻辑 → 画面、界面：不允许。原版的规则代码直接改精灵、放特效、弹窗口；提议改成只通过对外接口说「发生了什么」「要问玩家什么」。对外接口有哪几个，等第一次搬运时按需要列出，写进那个单元的调研文档。
+- 逻辑 → 画面、界面：不允许。原版的规则代码直接改精灵、放特效、弹窗口；现在改成只通过对外接口说「发生了什么」「要问玩家什么」。对外接口里的命令和事件只用普通数据（能写成 JSON 的对象），不传函数，也不传界面对象。对外接口有哪几个，等第一次搬运时按需要列出，写进那个单元的调研文档。
 - 逻辑 → 平台服务：不允许直接 import，只走对外接口。随机数、时钟、存档的接口都由逻辑声明，启动时外面把实现交给逻辑。这样同一份规则既能接真的文件，也能接内存里的假存档和固定种子的随机数来测试。
 - 画面、界面 → 逻辑：允许，但只调逻辑对外公开的方法，不直接读写它内部的数据。画地牢要读地图和角色的状态；玩家点了画布或按钮，要把这一下变成给逻辑的命令。
 - 画面 → 界面：不允许。工具栏、状态栏是画布外面的 HTML，画布里的代码不去创建它们。
@@ -116,7 +118,7 @@ flowchart LR
 
 ## 目录骨架
 
-目录名是提议。每个目录只允许 import 表里右边那几列，和上面的调用规则一致。
+每个目录只允许 import 下表「只允许 import」一列列出的目录，和上面的调用规则一致。
 
 | 目录 | 放哪一部分 | 对应原版的包 | 只允许 import |
 | --- | --- | --- | --- |
@@ -129,22 +131,10 @@ flowchart LR
 
 - 测试文件挨着被测的代码放，文件名以 `.test.ts` 结尾，和现在的做法一样。
 - `scripts/` 放检查工具，已经有了，不动。
-- 现在的 `src/app/` 是把界面挂到网页上的入口，不在这六个目录里，怎么处置待你确认。
-
-## 待你确认的事
-
-下面几条你还没有拍板。本文先按推荐的做法写了，定稿时请逐条确认或否掉。
-
-- 立「平台服务」和「内容数据」这两个部分（第一版的[第 1 问](architecture-boundaries.md#一要不要立平台服务和内容数据这两个部分)）。
-- 逻辑不直接 import 平台服务（[第 2 问](architecture-boundaries.md#二逻辑能不能直接调平台服务)）：随机数和时钟的接口由逻辑声明，外面把实现交给逻辑；存档走对外接口。
-- 坐标和数学这类小工具不算一部分，放在 `src/shared/`，它自己不许 import 任何一部分（[第 6 问](architecture-boundaries.md#六表示坐标做数学运算的小工具算不算一部分)）。
-- 对外接口由界面那一层实现，启动时交给逻辑。这等于把「把各部分连起来的代码」算作界面的一部分（[第 5 问](architecture-boundaries.md#五把各部分连起来的代码算哪一部分)），第一版没有替你选。
-- 「对外接口」是按你的要求从「出口」改的名字；五部分的名字以本文为准。
-- 目录名是候选：`logic`、`render`、`ui`、`platform`、`content`、`shared`。现在的 `src/app/` 并进 `src/ui/`，还是留着只做启动，也一起定。
-- 名字要统一。本文用「游戏逻辑 / 游戏画面 / 界面」；[tech-stack.md](../architecture/tech-stack.md) 用「游戏逻辑」「页面和交互」；[roadmap.md](../roadmap.md) 里「逻辑」「游戏画面」「界面」和「画面」「页面」混着用。定稿前要统一成一套。
+- 启动入口（原来的 `src/app/`）并进 `src/ui/`：把界面挂到网页上的代码算界面的一部分。
 
 ## 本文不写的事
 
 文件一级的依赖、代码行号、逐个文件的清单、脚本统计出来的数字，都不写。它们留给各单元的调研文档和提交信息。
 
-逐个文件的划分和其余待拍板的问题在第一版 [architecture-boundaries.md](architecture-boundaries.md) 里。那一版没有逐行核对过，用之前要自己对一遍代码。
+文件一级的划分和其余细节问题，等写各单元的调研文档时再定；这份文档只定到包这一层。
