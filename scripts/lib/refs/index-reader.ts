@@ -1,5 +1,6 @@
 // 只读打开 pd.ignore/ 下一个仓库目录的 CodeGraph 索引，取文件列表、每个文件的声明节点和内容哈希。
-// 原版两个仓库共用 pd.ignore/original 下这一个索引，其余仓库各用自己目录下的索引；索引位置见 upstream.ts 的 indexRootOf。
+// 哪个仓库用哪个索引、文件在索引里的路径是什么，见 lock.ts 的 locateRepo 和 indexPathOf：
+// 原版两个仓库共用 pd.ignore/original 下这一个索引，文件在索引里的路径前面多出仓库目录名；其余仓库各用自己目录下的索引。
 // 不写索引、不跑同步；索引与钉住提交是否一致由 generate 用内容哈希判断。
 import { createRequire } from 'node:module';
 
@@ -26,6 +27,11 @@ export interface IndexReader {
   /** 文件不在索引里时返回 null。 */
   file(relativePath: string): IndexFileRecord | null;
   nodesIn(relativePath: string): readonly IndexNode[];
+  /**
+   * 一次取出多个文件的节点，按文件路径分组；没有节点的文件不在表里。
+   * 同一个文件里节点的先后可以和 nodesIn 给的不一样，所以要和清单逐个对照时用 nodesIn；只数个数时用这个。
+   */
+  nodesInFiles(relativePaths: readonly string[]): ReadonlyMap<string, readonly IndexNode[]>;
   close(): void;
 }
 
@@ -33,6 +39,7 @@ interface GraphLike {
   getFiles(): unknown;
   getFile(relativePath: string): unknown;
   getNodesInFile(relativePath: string): unknown;
+  getNodesInFiles(relativePaths: readonly string[]): unknown;
   close(): void;
 }
 
@@ -60,10 +67,26 @@ export async function openIndex(indexRoot: string): Promise<IndexReader> {
     file: (relativePath: string): IndexFileRecord | null => fileRecord(graph.getFile(relativePath)),
     nodesIn: (relativePath: string): readonly IndexNode[] =>
       nodesOf(graph.getNodesInFile(relativePath)),
+    nodesInFiles: (relativePaths: readonly string[]): ReadonlyMap<string, readonly IndexNode[]> =>
+      nodesByFile(graph.getNodesInFiles(relativePaths)),
     close: (): void => {
       graph.close();
     },
   };
+}
+
+/** getNodesInFiles 给的是一串带 filePath 的节点，按 filePath 归到各自的文件下。 */
+function nodesByFile(value: unknown): ReadonlyMap<string, readonly IndexNode[]> {
+  if (!Array.isArray(value)) throw new Error('@colbymchenry/codegraph 的接口变了：getNodesInFiles');
+  const grouped = new Map<string, IndexNode[]>();
+  for (const node of value) {
+    if (!isNodeShape(node) || !('filePath' in node) || typeof node.filePath !== 'string')
+      throw new Error('@colbymchenry/codegraph 的接口变了：getNodesInFiles 的节点没有 filePath');
+    const list = grouped.get(node.filePath) ?? [];
+    list.push(nodeItem(node));
+    grouped.set(node.filePath, list);
+  }
+  return grouped;
 }
 
 function fileRecords(value: unknown): readonly IndexFileRecord[] {
@@ -127,6 +150,7 @@ function isGraphLike(value: unknown): value is GraphLike {
     typeof value.getFiles === 'function' &&
     typeof value.getFile === 'function' &&
     typeof value.getNodesInFile === 'function' &&
+    typeof value.getNodesInFiles === 'function' &&
     typeof value.close === 'function'
   );
 }

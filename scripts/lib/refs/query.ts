@@ -3,11 +3,10 @@
 // 结构改写自 stardew.edit 的 md-graph（语料、小节切分、反向查询、关键词搜索），按本仓库的规则重写：
 // 锚点按 markdown.ts 的规则算，小节范围算到「下一个层级不高于它的标题」，目标解析成相对仓库根的路径。
 import { readdirSync, readFileSync, statSync, type Dirent } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { join } from 'node:path';
 import { analyzeMarkdown, anchorList, type Heading, type LinkRef } from './markdown.ts';
 import { resolveLinkTarget, scanSource } from './links.ts';
 import { repoRelOf } from './paths.ts';
-import { gitTree, type PinnedEntry } from './lock.ts';
 import { listMarkdown, listSource } from './scan.ts';
 
 export interface DocSection {
@@ -54,30 +53,6 @@ export interface IndexData {
   readonly refs: readonly ResolvedRef[];
 }
 
-type UncoveredPackage = { readonly rel: string; readonly files: number };
-
-export interface CoverageRepo {
-  readonly repoKey: string;
-  readonly total: number;
-  readonly covered: number;
-  /** 没被调研文档引用的 Java 文件按目录汇总，文件多的在前，一样多按目录路径排。目录相对各自仓库的根。 */
-  readonly uncoveredPackages: readonly UncoveredPackage[];
-  /** 没被调研文档引用过的文件，相对各自仓库的根。 */
-  readonly uncovered: readonly string[];
-}
-
-export interface Coverage {
-  readonly repos: readonly CoverageRepo[];
-  /** 一个 Java 文件都没有的仓库。 */
-  readonly missing: readonly string[];
-}
-
-/** 一个上游仓库的 Java 清单，路径相对仓库根；来自钉住的提交，读不到时退回工作区。 */
-export interface JavaTree {
-  readonly repoKey: string;
-  readonly files: readonly string[];
-}
-
 export interface ExploreHit {
   readonly rel: string;
   readonly anchor: string;
@@ -91,18 +66,6 @@ export interface ExploreHit {
 /** 入口文档：本来就是读文档的起点，没有别的文档链过来也不算没被引用。 */
 export const ENTRY_DOCS = ['README.md', 'AGENTS.md', 'docs/README.md', 'docs/roadmap.md'] as const;
 
-/** 只有调研文档里的引用才算「Java 文件被文档覆盖」；源码注释、草稿、规范里的示例都不算。 */
-const RESEARCH_PREFIX = 'docs/research/';
-// 上游仓库里生成物和工具自己的目录，里面的 Java 不是要对照的源码。
-const JAVA_SKIP_DIRS = new Set([
-  '.git',
-  '.codegraph',
-  'node_modules',
-  'dist',
-  'coverage',
-  'build',
-  '.gradle',
-]);
 // 标题里出现一次关键词，抵正文里出现十次：标题说明这一节讲什么，正文里的提到可能只是顺带。
 const TITLE_HIT = 10;
 const SNIPPET_LENGTH = 120;
@@ -291,76 +254,8 @@ function isDirectoryIgnoringCase(repoRoot: string, rel: string): boolean {
   }
 }
 
-function isDirectory(abs: string): boolean {
-  try {
-    return statSync(abs).isDirectory();
-  } catch {
-    return false;
-  }
-}
-
-/**
- * pd.ignore 下每个上游仓库的 Java 清单。优先读 upstream.lock.json 钉住的提交的树，读不到时退回工作区。
- * original/ 那层只是放原版两个仓库的容器，不算仓库，所以它的键带 original/ 前缀；键与 upstream.lock.json 的条目同名。
- * 测试源码与生成文件（BuildConfig.java）不是要对照的源码，不计入分母。
- */
-export function listJavaTrees(
-  repoRoot: string,
-  lock: ReadonlyMap<string, PinnedEntry>,
-): JavaTree[] {
-  const ignoreRoot = join(repoRoot, 'pd.ignore');
-  return repoKeys(ignoreRoot).map((key) => ({
-    repoKey: key,
-    files: javaFilesOf(join(ignoreRoot, key), key, lock),
-  }));
-}
-
-function repoKeys(ignoreRoot: string): string[] {
-  const keys: string[] = [];
-  for (const entry of readDir(ignoreRoot)) {
-    if (!entry.isDirectory() || entry.name.startsWith('.')) continue;
-    if (entry.name === 'original') {
-      for (const inner of readDir(join(ignoreRoot, 'original')))
-        if (inner.isDirectory() && !inner.name.startsWith('.')) keys.push(`original/${inner.name}`);
-    } else {
-      keys.push(entry.name);
-    }
-  }
-  return keys.sort();
-}
-
-function javaFilesOf(
-  repoPath: string,
-  repoKey: string,
-  lock: ReadonlyMap<string, PinnedEntry>,
-): string[] {
-  const commit = lock.get(repoKey)?.commit;
-  const pinned = commit === undefined ? null : gitTree(repoPath, commit);
-  const files = pinned ?? walkJavaFiles(repoPath);
-  return files.filter(isCountedJava).sort();
-}
-
-function walkJavaFiles(dir: string, prefix = ''): string[] {
-  const files: string[] = [];
-  for (const entry of readDir(dir)) {
-    if (entry.isDirectory()) {
-      if (!JAVA_SKIP_DIRS.has(entry.name))
-        files.push(...walkJavaFiles(join(dir, entry.name), `${prefix}${entry.name}/`));
-    } else if (entry.name.endsWith('.java')) {
-      files.push(prefix + entry.name);
-    }
-  }
-  return files;
-}
-
-function isCountedJava(file: string): boolean {
-  if (!file.endsWith('.java')) return false;
-  const segments = file.split('/');
-  if (segments.includes('test') || segments.includes('androidTest')) return false;
-  return segments[segments.length - 1] !== 'BuildConfig.java';
-}
-
-function readDir(dir: string): Dirent[] {
+/** 列一个目录；目录不存在（例如没下载上游仓库的机器）时就是空的，不算错误。 */
+export function readDir(dir: string): Dirent[] {
   try {
     return readdirSync(dir, { withFileTypes: true });
   } catch (error) {
@@ -376,44 +271,12 @@ function errorCode(error: unknown): string | undefined {
   return typeof error.code === 'string' ? error.code : undefined;
 }
 
-/** 各仓库 Java 文件被调研文档引用的情况：引用来自 docs/research/，只写行号段也算。 */
-export function aggregateCoverage(index: IndexData, trees: readonly JavaTree[]): Coverage {
-  const covered = new Set<string>();
-  for (const ref of index.refs) {
-    if (ref.repoRel === undefined || !ref.sourceRel.startsWith(RESEARCH_PREFIX)) continue;
-    if (ref.repoRel.endsWith('.java')) covered.add(ref.repoRel);
+function isDirectory(abs: string): boolean {
+  try {
+    return statSync(abs).isDirectory();
+  } catch {
+    return false;
   }
-  const repos: CoverageRepo[] = [];
-  for (const tree of trees) {
-    // 一个 Java 文件都没有的仓库没有可以算覆盖率的分母，只会在 missing 里出现。
-    if (tree.files.length === 0) continue;
-    const prefix = `pd.ignore/${tree.repoKey}/`;
-    const uncovered = tree.files.filter((file) => !covered.has(prefix + file));
-    repos.push({
-      repoKey: tree.repoKey,
-      total: tree.files.length,
-      covered: tree.files.length - uncovered.length,
-      uncoveredPackages: packageCounts(uncovered),
-      uncovered,
-    });
-  }
-  repos.sort((left, right) => (left.repoKey < right.repoKey ? -1 : 1));
-  const missing = trees
-    .filter((tree) => tree.files.length === 0)
-    .map((tree) => tree.repoKey)
-    .sort();
-  return { repos, missing };
-}
-
-function packageCounts(files: readonly string[]): UncoveredPackage[] {
-  const counts = new Map<string, number>();
-  for (const file of files) {
-    const rel = dirname(file);
-    counts.set(rel, (counts.get(rel) ?? 0) + 1);
-  }
-  return [...counts]
-    .map(([rel, count]): UncoveredPackage => ({ rel, files: count }))
-    .sort((left, right) => right.files - left.files || (left.rel < right.rel ? -1 : 1));
 }
 
 interface SearchableSection {

@@ -10,7 +10,7 @@ import type {
   TypeKind,
 } from './types.ts';
 import { packageOf } from './status.ts';
-import { UPSTREAM_DIR } from './upstream.ts';
+import { UPSTREAM_DIR } from '../refs/lock.ts';
 
 export function shortCommit(commit: string): string {
   return commit.slice(0, 7);

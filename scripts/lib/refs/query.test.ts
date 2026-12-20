@@ -4,10 +4,8 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import {
-  aggregateCoverage,
   buildIndex,
   exploreSections,
-  listJavaTrees,
   type DocSection,
   sectionText,
   sectionsOf,
@@ -210,92 +208,6 @@ describe('unusedDocs', () => {
     const index = buildIndex(root);
     expect(unusedDocs(index, root)).toEqual(['docs/c.md', 'docs/e.md']);
     expect(unusedDocs(index, root, ['README.md', 'docs/c.md', 'docs/e.md'])).toEqual([]);
-  });
-});
-
-describe('listJavaTrees 与 aggregateCoverage', () => {
-  type Lock = Map<string, { commit: string }>;
-
-  // 测试目录不是 git 仓库，gitTree 读不到钉住的树，会退回工作区。
-  function lockOf(): Lock {
-    return new Map([
-      ['espd', { commit: 'test' }],
-      ['original/pixel-dungeon', { commit: 'test' }],
-    ]);
-  }
-
-  function writeRepos(): void {
-    for (const file of [
-      'pd.ignore/espd/src/a/A.java',
-      'pd.ignore/espd/src/a/B.java',
-      'pd.ignore/espd/src/b/C.java',
-      'pd.ignore/espd/src/b/D.java',
-      'pd.ignore/espd/src/b/E.java',
-      'pd.ignore/espd/src/c/F.java',
-      'pd.ignore/espd/build/generated/G.java',
-      'pd.ignore/espd/.git/objects/H.java',
-      'pd.ignore/original/pixel-dungeon/X.java',
-      'pd.ignore/original/pixel-dungeon/.codegraph/Y.java',
-    ])
-      write(file, 'class X {}\n');
-    write('pd.ignore/empty/README.md', '# 没有源码的仓库\n');
-  }
-
-  it('每个仓库的 Java 文件相对各自仓库的根，跳过 .git、build、.codegraph 等目录', () => {
-    writeRepos();
-    // 一个 Java 文件都没有的仓库也在表里，列表为空。
-    expect(listJavaTrees(root, lockOf())).toEqual([
-      { repoKey: 'empty', files: [] },
-      {
-        repoKey: 'espd',
-        files: [
-          'src/a/A.java',
-          'src/a/B.java',
-          'src/b/C.java',
-          'src/b/D.java',
-          'src/b/E.java',
-          'src/c/F.java',
-        ],
-      },
-      { repoKey: 'original/pixel-dungeon', files: ['X.java'] },
-    ]);
-  });
-
-  it('pd.ignore 不存在时没有仓库', () => {
-    expect(listJavaTrees(root, new Map()).length).toBe(0);
-  });
-
-  it('只统计 docs/research/ 下的引用，别的文档与 TS 注释里的引用不算', () => {
-    writeRepos();
-    write(
-      'docs/research/plan.md',
-      '[A](/pd.ignore/espd/src/a/A.java) [C](/pd.ignore/espd/src/b/C.java#L1-L2)\n',
-    );
-    write('docs/plan.md', '[B](/pd.ignore/espd/src/a/B.java)\n');
-    write('src/x.ts', '// 见 [E](../pd.ignore/espd/src/b/E.java)\nconst x = 1;\n');
-
-    const coverage = aggregateCoverage(buildIndex(root), listJavaTrees(root, lockOf()));
-    expect(coverage.repos).toEqual([
-      {
-        repoKey: 'espd',
-        total: 6,
-        covered: 2,
-        uncoveredPackages: [
-          { rel: 'src/b', files: 2 },
-          { rel: 'src/a', files: 1 },
-          { rel: 'src/c', files: 1 },
-        ],
-        uncovered: ['src/a/B.java', 'src/b/D.java', 'src/b/E.java', 'src/c/F.java'],
-      },
-      {
-        repoKey: 'original/pixel-dungeon',
-        total: 1,
-        covered: 0,
-        uncoveredPackages: [{ rel: '.', files: 1 }],
-        uncovered: ['X.java'],
-      },
-    ]);
-    expect(coverage.missing).toEqual(['empty']);
   });
 });
 

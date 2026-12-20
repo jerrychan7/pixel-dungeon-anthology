@@ -21,10 +21,11 @@ import {
   OUTPUT_DIR,
 } from './load.ts';
 import { ledgerSummaryLines, renderLedgerMd } from './report.ts';
+import { originalIndexRoot } from '../refs/lock.ts';
 import { createLookup, type Lookup } from './resolve.ts';
 import { computeCoverage, type Hit } from './status.ts';
 import type { CoverageFile, ExcludeEntry, Issue, Ledger, RepoCommit } from './types.ts';
-import { lockProblems, originalIndexRoot, originalRepos } from './upstream.ts';
+import { lockProblems, originalRepos } from './upstream.ts';
 
 export type Write = (line: string) => void;
 

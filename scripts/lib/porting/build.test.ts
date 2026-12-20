@@ -1,7 +1,7 @@
 // generate 的主体：用一份手写的最小索引和一张只有一个 Java 文件的内容表，把生成清单的路径走一遍。
 // 打开索引（CodeGraph）和读 git 的几个函数换成测试里给定的返回值，只看 build.ts 自己怎么核对、怎么拼清单。
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { gitTree, pinnedState } from '../refs/lock.ts';
+import { gitBlobs, gitTree, pinnedState } from '../refs/lock.ts';
 import { buildLedger, type LedgerBuild } from './build.ts';
 import {
   openIndex,
@@ -9,16 +9,13 @@ import {
   type IndexNode,
   type IndexReader,
 } from '../refs/index-reader.ts';
-import { contentHash, gitBlobs, type RepoPin } from './upstream.ts';
+import { contentHash, type RepoPin } from './upstream.ts';
 
 vi.mock('../refs/index-reader.ts', () => ({ openIndex: vi.fn() }));
 vi.mock('../refs/lock.ts', async (loadOriginal) => ({
   ...(await loadOriginal<typeof import('../refs/lock.ts')>()),
   pinnedState: vi.fn(),
   gitTree: vi.fn(),
-}));
-vi.mock('./upstream.ts', async (loadOriginal) => ({
-  ...(await loadOriginal<typeof import('./upstream.ts')>()),
   gitBlobs: vi.fn(),
 }));
 
@@ -83,13 +80,15 @@ interface HandIndex extends IndexReader {
   isClosed(): boolean;
 }
 
-/** 手写的最小索引：文件列表就是 records，节点表只有 NODES 这一份。build.ts 只用到 files、nodesIn、close。 */
+/** 手写的最小索引：文件列表就是 records，节点表只有 NODES 这一份。 */
 function handIndex(records: readonly IndexFileRecord[]): HandIndex {
   let closed = false;
   return {
     files: () => records,
     file: (path) => records.find((record) => record.path === path) ?? null,
     nodesIn: (path) => (path === INDEXED ? NODES : []),
+    nodesInFiles: (paths) =>
+      new Map(paths.filter((path) => path === INDEXED).map((path) => [path, NODES])),
     close: () => {
       closed = true;
     },

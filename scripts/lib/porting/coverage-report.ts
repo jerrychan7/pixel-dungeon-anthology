@@ -16,7 +16,7 @@ import type {
   RepoSummary,
   Summary,
 } from './types.ts';
-import { UPSTREAM_DIR } from './upstream.ts';
+import { UPSTREAM_DIR } from '../refs/lock.ts';
 
 /** 终端汇总与 coverage.md 里这一节的标题：条目只有测试文件的「覆盖：」声明，没有任何源文件的「对应」声明。 */
 const TEST_ONLY_TITLE = '只有覆盖声明、没有对应声明的条目';

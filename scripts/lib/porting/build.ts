@@ -1,5 +1,5 @@
 // generate 的主体：核对索引与钉住提交的文件树，把每个 Java 文件的索引节点折成清单条目。
-import { gitTree, pinnedState, type PinnedState } from '../refs/lock.ts';
+import { gitBlobs, gitTree, indexPrefixOf, pinnedState, type PinnedState } from '../refs/lock.ts';
 import {
   openIndex,
   type IndexFileRecord,
@@ -7,14 +7,7 @@ import {
   type IndexReader,
 } from '../refs/index-reader.ts';
 import { javaFileOf } from './ledger.ts';
-import {
-  contentHash,
-  dirNameOf,
-  gitBlobs,
-  groupByExtension,
-  isJava,
-  type RepoPin,
-} from './upstream.ts';
+import { contentHash, groupByExtension, isJava, type RepoPin } from './upstream.ts';
 import type { Ledger, LedgerRepo } from './types.ts';
 
 export interface LedgerBuild {
@@ -43,7 +36,7 @@ function repoOf(pin: RepoPin, index: IndexReader, problems: string[]): LedgerRep
   const tree = readable ? gitTree(pin.repoPath, pin.commit) : null;
   const files = tree ?? [];
   const java = files.filter(isJava).sort();
-  const prefix = `${dirNameOf(pin.repo)}/`;
+  const prefix = indexPrefixOf(pin.repo);
   const indexed = indexedUnder(index, prefix);
   problems.push(...treeProblems(pin, state, tree));
   if (tree !== null) problems.push(...fileSetProblems(pin.repo, files, indexed));

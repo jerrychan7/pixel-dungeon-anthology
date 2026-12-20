@@ -1,4 +1,4 @@
-// 查询命令：find / unused / coverage / explore / outline / section，以及它们的选项解析与输出。
+// 查询命令：find / unused / coverage / explore / outline / section，以及它们的选项解析与输出。coverage 的算法在 coverage.ts。
 // 查询和核对用同一套解析（markdown.ts、scan.ts、links.ts），答案只来自核对认可的那些引用。
 // 查询结果不落文件；非 --json 时每行一条。
 import { readFileSync } from 'node:fs';
@@ -6,14 +6,20 @@ import { join, resolve } from 'node:path';
 import { loadLock } from './lock.ts';
 import { analyzeMarkdown, anchorList, decode } from './markdown.ts';
 import { itemsMatch, lineItem } from './items.ts';
-import { repoRelOf, resolveExistingPath, resolveRepoPath } from './paths.ts';
 import {
   aggregateCoverage,
-  buildIndex,
   type Coverage,
+  type CoverageRepo,
+  listJavaTrees,
+  type MemberCoverage,
+  type MissingMember,
+} from './coverage.ts';
+import { ATTRIBUTE_NAMES } from './kinds.ts';
+import { repoRelOf, resolveExistingPath, resolveRepoPath } from './paths.ts';
+import {
+  buildIndex,
   ENTRY_DOCS,
   exploreSections,
-  listJavaTrees,
   sectionText,
   sectionsOf,
   unusedDocs,
@@ -26,7 +32,7 @@ export const USAGE = [
   '      node scripts/check-refs.ts section <md 文件[#锚点]|#L起[-L止]>   打印该节（含子节）或这一段行',
   '      node scripts/check-refs.ts find <路径[#片段]> [--json]     引用该目标的所有位置（md 与 TS 注释）',
   '      node scripts/check-refs.ts unused [--json]                 没被引用的文档，以及入口文档有哪些',
-  '      node scripts/check-refs.ts coverage [仓库] [--json]       各仓库 Java 覆盖；给仓库名时列出没被覆盖的文件',
+  '      node scripts/check-refs.ts coverage [仓库] [--json]       各仓库的 Java 文件、成员被调研文档指到的情况；给仓库名时列出没被引用的文件和没被指到的成员',
   '      node scripts/check-refs.ts explore <关键词> [--limit N] [--json]   按小节搜，默认 10 条',
   '说明：find 的路径按仓库根算；outline、section 的路径按当前目录算；--json 用于 find、unused、coverage、explore；--limit 只用于 explore。',
 ].join('\n');
@@ -85,7 +91,11 @@ export function parseQueryArgs(command: string, args: readonly string[]): QueryP
 }
 
 /** 执行查询子命令。参数不合法或目标找不到时返回非零退出码；查询通过时恒为 0。 */
-export function runQuery(repoRoot: string, command: string, args: readonly string[]): number {
+export async function runQuery(
+  repoRoot: string,
+  command: string,
+  args: readonly string[],
+): Promise<number> {
   const parsed = parseQueryArgs(command, args);
   if (!parsed.ok) {
     console.error(parsed.message);
@@ -260,23 +270,38 @@ function printUnused(repoRoot: string, json: boolean): number {
   return 0;
 }
 
-function printCoverage(repoRoot: string, json: boolean, repoKey?: string): number {
-  const coverage = aggregateCoverage(
+async function printCoverage(repoRoot: string, json: boolean, repoKey?: string): Promise<number> {
+  const lock = loadLock(repoRoot);
+  const coverage = await aggregateCoverage(
+    repoRoot,
     buildIndex(repoRoot),
-    listJavaTrees(repoRoot, loadLock(repoRoot)),
+    listJavaTrees(repoRoot, lock),
+    lock,
   );
   if (json) return printJson(coverage);
   if (repoKey !== undefined) return printRepoCoverage(coverage, repoKey);
   for (const repo of coverage.repos) {
-    console.log(`${repo.repoKey}  ${repo.covered}/${repo.total}`);
+    console.log(`${repo.repoKey}  ${summaryOf(repo)}`);
     for (const pkg of repo.uncoveredPackages.slice(0, PACKAGE_LIMIT))
       console.log(`  ${pkg.rel}  ${pkg.files}`);
     const hidden = repo.uncoveredPackages.length - PACKAGE_LIMIT;
     if (hidden > 0) console.log(`  ……另有 ${hidden} 个包没列出`);
   }
   console.log(`缺失仓库：${coverage.missing.length === 0 ? '无' : coverage.missing.join('、')}`);
+  if (coverage.repos.some((repo) => repo.members.unavailable !== null))
+    console.log('成员数算不出来的仓库，按 README.md「目录」一节重建索引后再跑。');
   console.log('只统计 docs/research/ 下的引用；移植前要先补调研文档。');
   return 0;
+}
+
+/** 一个仓库的汇总：文件 已引用/总数，成员 已指到/总数。成员数算不出来时写明原因。 */
+function summaryOf(repo: CoverageRepo): string {
+  return `文件 ${repo.covered}/${repo.total}  ${memberCountText(repo.members)}`;
+}
+
+function memberCountText(members: MemberCoverage): string {
+  if (members.total === null) return `成员 算不出来（${members.unavailable}）`;
+  return `成员 ${members.pointed}/${members.total}`;
 }
 
 function printRepoCoverage(coverage: Coverage, repoKey: string): number {
@@ -290,12 +315,36 @@ function printRepoCoverage(coverage: Coverage, repoKey: string): number {
     console.error(`没有这个仓库：${repoKey}。清单里有：${known.join('、')}`);
     return 1;
   }
-  console.log(`${repo.repoKey}  ${repo.covered}/${repo.total}`);
+  console.log(`${repo.repoKey}  ${summaryOf(repo)}`);
   for (const file of repo.uncovered) console.log(`pd.ignore/${repo.repoKey}/${file}`);
+  for (const partial of repo.members.partial)
+    console.log(
+      `pd.ignore/${repo.repoKey}/${partial.file}  没指到 ${partial.missing.length} 个成员：${partial.missing.map(memberLabel).join('、')}`,
+    );
+  const missing = repo.members.partial.reduce((sum, partial) => sum + partial.missing.length, 0);
   console.log(
-    `还有 ${repo.uncovered.length} 个文件没被调研文档引用（只统计 docs/research/ 下的引用）。`,
+    repo.members.total === null
+      ? `还有 ${repo.uncovered.length} 个文件没被调研文档引用；成员数算不出来，按 README.md「目录」一节重建索引后再跑（只统计 docs/research/ 下的引用）。`
+      : `还有 ${repo.uncovered.length} 个文件没被调研文档引用；被引用的 ${repo.covered} 个文件里还有 ${missing} 个成员没被指到（只统计 docs/research/ 下的引用）。`,
   );
   return 0;
+}
+
+/** 一个没被指到的成员：种类的中文名、名字、行或行段，如「字段 x L20」「方法 scale L51–54」。 */
+function memberLabel(member: MissingMember): string {
+  const kind =
+    member.kind === 'method'
+      ? member.constructor
+        ? '构造器'
+        : '方法'
+      : member.kind === 'class'
+        ? '类'
+        : member.kind === 'interface'
+          ? '接口'
+          : member.kind === 'enum'
+            ? '枚举'
+            : ATTRIBUTE_NAMES[member.kind];
+  return `${kind} ${member.name} ${member.startLine === member.endLine ? `L${member.startLine}` : `L${member.startLine}–${member.endLine}`}`;
 }
 
 function exploreDocs(repoRoot: string, query: string, limit: number, json: boolean): number {

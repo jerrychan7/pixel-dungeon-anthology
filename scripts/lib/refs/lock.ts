@@ -1,7 +1,87 @@
 // 上游仓库的钉住信息和 git 查询。对应 docs/conventions/references.md 的「钉住的第三方源码」。
+// 哪个仓库键对应哪个仓库目录、用哪个索引、文件在索引里的路径是什么，也只在这里定（locateRepo、splitUpstreamPath）。
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+
+/** 上游仓库都放在仓库根的这个目录下。 */
+export const UPSTREAM_DIR = 'pd.ignore';
+/** 原版两个仓库放在 pd.ignore/ 下的这个目录里，共用这个目录的索引。 */
+export const ORIGINAL_DIR = 'original';
+/** upstream.lock.json 里以这个开头的键是原版仓库，也就是仓库目录在 pd.ignore/original/ 下。 */
+export const ORIGINAL_PREFIX = `${ORIGINAL_DIR}/`;
+
+/** 一个仓库键在磁盘上对应的几个目录。 */
+export interface RepoLocation {
+  /** upstream.lock.json 里的键，也就是仓库目录相对 pd.ignore/ 的路径。 */
+  readonly repoKey: string;
+  /** 仓库在本机的路径。 */
+  readonly repoPath: string;
+  /** 这个仓库用的 CodeGraph 索引所在的目录。 */
+  readonly indexRoot: string;
+  /**
+   * 仓库里的文件在索引里的路径前面多出的那一段。原版两个仓库共用 pd.ignore/original 的索引，
+   * 路径前面多出仓库目录名和一个斜杠；别的仓库用自己的索引，是空串。
+   */
+  readonly indexPrefix: string;
+}
+
+/** 原版仓库：upstream.lock.json 里的键以 original/ 开头。 */
+export function isOriginalRepo(repoKey: string): boolean {
+  return repoKey.startsWith(ORIGINAL_PREFIX);
+}
+
+/** 原版两个仓库共用的索引所在的目录。 */
+export function originalIndexRoot(repoRoot: string): string {
+  return join(repoRoot, UPSTREAM_DIR, ORIGINAL_DIR);
+}
+
+/** 仓库里的文件在索引里的路径前面多出的那一段：原版仓库是「仓库目录名/」，别的仓库是空串。 */
+export function indexPrefixOf(repoKey: string): string {
+  return isOriginalRepo(repoKey) ? `${repoKey.slice(ORIGINAL_PREFIX.length)}/` : '';
+}
+
+/** 仓库里的一个文件在它所用的索引里的路径。 */
+export function indexPathOf(location: RepoLocation, filePath: string): string {
+  return `${location.indexPrefix}${filePath}`;
+}
+
+/**
+ * 仓库键对应的几个目录：仓库目录、它用的索引、它的文件在索引里的路径前面多出的一段。
+ * 键就是仓库目录相对 pd.ignore/ 的路径，如 original/pixel-dungeon。
+ */
+export function locateRepo(repoRoot: string, repoKey: string): RepoLocation {
+  const repoPath = join(repoRoot, UPSTREAM_DIR, repoKey);
+  return {
+    repoKey,
+    repoPath,
+    indexRoot: isOriginalRepo(repoKey) ? originalIndexRoot(repoRoot) : repoPath,
+    indexPrefix: indexPrefixOf(repoKey),
+  };
+}
+
+/**
+ * 把 pd.ignore/ 下的一路路径拆成仓库键和仓库里的文件路径。
+ * 不在 pd.ignore/ 下，或者仓库目录名是空串（pd.ignore、pd.ignore/original 这两个目录自己）时是 null。
+ */
+export function splitUpstreamPath(repoRel: string): UpstreamPath | null {
+  const segments = repoRel.split('/');
+  if (segments[0] !== UPSTREAM_DIR) return null;
+  const insideOriginal = segments[1] === 'original';
+  const dirName = insideOriginal ? (segments[2] ?? '') : (segments[1] ?? '');
+  if (dirName.length === 0) return null;
+  return {
+    repoKey: insideOriginal ? `${ORIGINAL_PREFIX}${dirName}` : dirName,
+    filePath: segments.slice(insideOriginal ? 3 : 2).join('/'),
+  };
+}
+
+export interface UpstreamPath {
+  /** upstream.lock.json 里的键。 */
+  readonly repoKey: string;
+  /** 文件相对仓库根的路径；就是仓库目录自己时是空串。 */
+  readonly filePath: string;
+}
 
 export interface PinnedEntry {
   readonly commit: string;
@@ -13,6 +93,8 @@ export type PinnedState =
   | { readonly kind: 'missing' };
 
 const MAX_BUFFER = 64 * 1024 * 1024;
+/** 一次读多个文件的输出可能很大，上限单独给。 */
+const MAX_BATCH_BUFFER = 256 * 1024 * 1024;
 
 /** git 钩子会把这些变量传给子进程，嵌套仓库的 git 调用必须用干净环境，否则会按外层仓库的索引读对象。 */
 export function gitEnv(): NodeJS.ProcessEnv {
@@ -134,6 +216,49 @@ export function gitShow(repoPath: string, commit: string, filePath: string): str
   } catch {
     return null;
   }
+}
+
+/**
+ * 一次 git 进程读出钉住提交里多个文件的内容。提交里没有的文件，值是 null。
+ * paths 原样写进 `<提交>:<路径>`，所以不能是 git 转义过的路径（带引号的那种）。
+ */
+export function gitBlobs(
+  repoPath: string,
+  commit: string,
+  paths: readonly string[],
+): Map<string, string | null> {
+  const result = new Map<string, string | null>();
+  if (paths.length === 0) return result;
+  const output = execFileSync('git', ['-C', repoPath, 'cat-file', '--batch'], {
+    env: gitEnv(),
+    input: `${paths.map((path) => `${commit}:${path}`).join('\n')}\n`,
+    stdio: ['pipe', 'pipe', 'pipe'],
+    maxBuffer: MAX_BATCH_BUFFER,
+  });
+  for (const [path, content] of parseBatch(output, paths)) result.set(path, content);
+  return result;
+}
+
+/** cat-file --batch 的输出：每项一行 `<对象> <类型> <大小>`，然后是内容和换行；不存在时是 `<…> missing`。 */
+function parseBatch(output: Uint8Array, paths: readonly string[]): Map<string, string | null> {
+  const result = new Map<string, string | null>();
+  let offset = 0;
+  for (const path of paths) {
+    const lineEnd = output.indexOf(10, offset);
+    if (lineEnd === -1) throw new Error('git cat-file --batch 的输出不完整');
+    const header = new TextDecoder().decode(output.subarray(offset, lineEnd));
+    offset = lineEnd + 1;
+    if (header.endsWith(' missing')) {
+      result.set(path, null);
+      continue;
+    }
+    const size = Number(header.split(' ')[2]);
+    if (!Number.isInteger(size) || size < 0)
+      throw new Error(`git cat-file --batch 的输出看不懂：${header}`);
+    result.set(path, new TextDecoder().decode(output.subarray(offset, offset + size)));
+    offset += size + 1;
+  }
+  return result;
 }
 
 function isObject(value: unknown): value is Record<string, unknown> {

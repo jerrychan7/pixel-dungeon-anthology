@@ -141,6 +141,18 @@ describe('行号段：调研规则', () => {
     expect(ids(selectFragment(plain, 'L20-L24', 'research').selected)).toEqual(['field:cb']);
   });
 
+  it('字段初始化式里带匿名类时这个条目不止一行：行号段盖住它的行什么都不选，只写名字能选中', () => {
+    const fieldInit: MemberTable<TestMember> = {
+      members: [member('field:cb', 'field', 'cb', [20, 24])],
+      anonymousMethods: [[21, 23]],
+    };
+    expect(selectFragment(fieldInit, 'L20-L24', 'research')).toEqual({
+      selected: [],
+      problems: [],
+    });
+    expect(ids(selectFragment(fieldInit, 'cb', 'research').selected)).toEqual(['field:cb']);
+  });
+
   it('落在所有成员之外时不选，也不记问题', () => {
     expect(research('L1-L2')).toEqual({ selected: [], problems: [] });
     expect(research('L45-L50')).toEqual({ selected: [], problems: [] });

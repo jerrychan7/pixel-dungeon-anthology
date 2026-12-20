@@ -109,7 +109,7 @@ status 认的规则：
 
 ## 数据结构
 
-数据结构见 [types.ts](../../scripts/lib/porting/types.ts)，每个字段都有注释。
+数据结构见 [types.ts](../../scripts/lib/porting/types.ts)；条目（类型、方法、属性）的形状在 [members.ts](../../scripts/lib/refs/members.ts) 里说明，`types.ts` 原样再导出。每个字段都有注释。
 
 `ledger.json` 与 `coverage.json` 是 `generate` 与 `status` 按那里的类型写出来的：生成数据的代码改了字段而没改 `types.ts`，`pnpm run typecheck` 会在构造数据的地方报出来；`types.ts` 里有类型或字段缺了注释，`pnpm test` 会报出来。读这两个文件的命令只在最上面几层核对形状：顶层的键，每个仓库的 `repo`、`commit`、`java`，清单里每个条目的 `kind`（类型条目还要有 `declEndLine`，是数字或 null），覆盖率里每个条目的 `id`、`kind`、`status`。形状不对时退出码是 1，并说明先重新跑哪条命令。旧代码生成的清单在这里就被认出来：它没有属性条目，类型条目也没有 `declEndLine`。
 

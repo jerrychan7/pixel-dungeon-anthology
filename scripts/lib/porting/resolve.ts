@@ -4,12 +4,12 @@
 // 怎么挑在 scripts/lib/refs/select.ts 里。这里留着的只有两样：「含 a()、b()」这种写法的解析（见 headers.ts），
 // 以及把挑的时候记下的问题拼成报错的句子。
 import { resolveLinkTarget } from '../refs/links.ts';
+import { UPSTREAM_DIR } from '../refs/lock.ts';
 import { selectItems, selectLineRange, selectName } from '../refs/select.ts';
 import type { FragmentSelection, SelectionProblem } from '../refs/select.ts';
 import type { ParsedRef } from './headers.ts';
 import { itemLabel } from './report.ts';
 import type { Ledger, LedgerItem, LedgerJavaFile } from './types.ts';
-import { UPSTREAM_DIR } from './upstream.ts';
 
 export interface Located {
   readonly repo: string;

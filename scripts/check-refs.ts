@@ -23,11 +23,16 @@ import { hasSymbolItems, lineItem, splitItems, symbolItem } from './lib/refs/ite
 import { analyzeMarkdown, cleanLinkTarget } from './lib/refs/markdown.ts';
 import { analyzeTs } from './lib/refs/ts-comments.ts';
 import {
+  indexPathOf,
+  locateRepo,
   gitShow,
   gitType,
   loadLock,
+  ORIGINAL_DIR,
   pinnedState,
   repoRootOf,
+  splitUpstreamPath,
+  UPSTREAM_DIR,
   type PinnedState,
 } from './lib/refs/lock.ts';
 import { repoRelOf, resolveExistingPath } from './lib/refs/paths.ts';
@@ -246,30 +251,26 @@ interface PinTarget {
   readonly codegraphRel: string;
 }
 
-/** 解释 pd.ignore 下的相对路径。仓库根（filePath 为空）也算目标：只做钉住检查，不接受片段。 */
+/**
+ * 解释 pd.ignore 下的相对路径：仓库键、仓库里的文件路径，以及这个仓库的目录和索引在哪（后两样由 lock.ts 的 locateRepo 定）。
+ * 仓库根（filePath 为空）也算目标：只做钉住检查，不接受片段。
+ */
 function pinTargetOf(ctx: Ctx, repoRel: string): PinTarget | undefined {
-  const segments = repoRel.split('/');
-  if (segments[0] !== 'pd.ignore') return undefined;
-  const insideOriginal = segments[1] === 'original';
-  const repoName = insideOriginal ? (segments[2] ?? '') : (segments[1] ?? '');
-  const filePath = segments.slice(insideOriginal ? 3 : 2).join('/');
-  if (repoName.length === 0) return undefined;
-  const repoKey = insideOriginal ? `original/${repoName}` : repoName;
-  const repoPath = insideOriginal
-    ? join(ctx.repoRoot, 'pd.ignore', 'original', repoName)
-    : join(ctx.repoRoot, 'pd.ignore', repoName);
+  const split = splitUpstreamPath(repoRel);
+  if (split === null) return undefined;
+  const location = locateRepo(ctx.repoRoot, split.repoKey);
   return {
     key: repoRel,
-    repoKey,
-    repoPath,
-    filePath,
-    indexRoot: insideOriginal ? join(ctx.repoRoot, 'pd.ignore', 'original') : repoPath,
-    codegraphRel: insideOriginal ? `${repoName}/${filePath}` : filePath,
+    repoKey: split.repoKey,
+    repoPath: location.repoPath,
+    filePath: split.filePath,
+    indexRoot: location.indexRoot,
+    codegraphRel: indexPathOf(location, split.filePath),
   };
 }
 
 function checkPinned(ctx: Ctx, where: Where, repoRel: string, fragment: string): void {
-  if (repoRel === 'pd.ignore' || repoRel === 'pd.ignore/original') {
+  if (repoRel === UPSTREAM_DIR || repoRel === `${UPSTREAM_DIR}/${ORIGINAL_DIR}`) {
     checkLocalDirectory(ctx, where, repoRel, fragment);
     return;
   }
