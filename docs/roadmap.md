@@ -1,6 +1,6 @@
 # 接下来要做的事
 
-目标：用 TypeScript 重写像素地牢，第一款做原版 1.9.1。做法见 [architecture/tech-stack.md](architecture/tech-stack.md)。眼下要先定好规范、搭好骨架，再往里填内容。
+目标：用 TypeScript 重写像素地牢，第一款做原版 1.9.1。做法见 [architecture/tech-stack.md](architecture/tech-stack.md)。规范和骨架已经定好，现在开始往里填内容。
 
 ## 已定的做法
 
@@ -23,7 +23,8 @@
 4. 引用核对脚本。已完成：`scripts/check-refs.ts` 跑在提交前的钩子里，核对路径、行段、符号和标题锚点；`pd.ignore/` 下的引用顺带核对目标仓库钉住的提交。Java 符号取自 CodeGraph 的索引（只读打开，按内容哈希确认索引与钉住提交一致）；TS 注释用 `typescript6` 解析。
 5. 写文档检查与查询命令。已完成：`check-refs` 的查询命令（find、unused、coverage、explore、outline、section）、`scripts/md-graph.ts` 按小节查询、`scripts/porting.ts` 的清单与查询命令。剩下：一级标题检查、索引与文件列表一致。
 6. 整改已有文档：清理本文件里过时的条目。已完成。
-7. 按设计搭好目录骨架，再试点一小批：挑随机数和几何工具这类纯算法、不碰画面的类，完整走一遍调研、移植、测试、提交信息，看整套格式哪里不顺手。通过后写出操作步骤，开始批量。
+7. 搭好目录骨架，试点一小批，写出操作步骤。已完成：操作步骤见 [operations/porting-a-unit.md](operations/porting-a-unit.md)。
+8. 批量移植：按操作步骤一个单元一个单元地做，由子代理分批，lead 审。
 
 ## 还没定
 
