@@ -50,10 +50,19 @@ const LEDGER = {
               owner: null,
               startLine: 3,
               endLine: 36,
+              declEndLine: 3,
               fields: 1,
               constants: 0,
               enumMembers: 0,
               anonymous: 0,
+            },
+            {
+              id: `${PREFIX}#STR@4`,
+              kind: 'field',
+              name: 'STR',
+              owner: 'Hero',
+              startLine: 4,
+              endLine: 4,
             },
             ...[10, 14].map((line) => ({
               id: `${PREFIX}#ready@${line}`,
@@ -307,7 +316,7 @@ describe('status', () => {
     expect(result.status).toBe(0);
     expect(result.stdout).toContain('已移植 1');
     expect(result.stdout).toContain('已验证 1');
-    expect(result.stdout).toContain('未开始 2');
+    expect(result.stdout).toContain('未开始 3');
     expect(result.stdout).toContain('进行 1');
     // 源文件与测试文件的声明对得上：这一节是 0 处。
     expect(result.stdout).toContain(`${TEST_ONLY}：0 处`);
@@ -330,8 +339,8 @@ describe('status', () => {
     const clean = run('status');
     expect(clean.status).toBe(0);
     expect(clean.stdout).toContain('排除 1');
-    // 没开始的还有类自己 和 另一个 ready 重载。
-    expect(clean.stdout).toContain('未开始 2');
+    // 没开始的还有类自己、另一个 ready 重载和字段 STR。
+    expect(clean.stdout).toContain('未开始 3');
 
     write('src/hero/Hero.test.ts', HERO_TEST);
     const conflict = run('status');
@@ -339,6 +348,22 @@ describe('status', () => {
     expect(conflict.stdout).toContain('这个条目已经排除（不在移植范围内），这里又声明了它');
     // 这个条目也只有测试的声明：两处各报各的，去掉测试里的这条声明就都没有了。
     expect(conflict.stdout).toContain(`${TEST_ONLY}：1 处`);
+  });
+
+  it('字段也是条目：exclude.json 的 name 能排除它，「对应」写 #STR 接到它上面', () => {
+    write(
+      'docs/porting/exclude.json',
+      JSON.stringify([{ repo: REPO, file: FILE, name: 'STR', reason: '不移植' }]),
+    );
+    const excluded = run('status');
+    expect(excluded.status).toBe(0);
+    expect(excluded.stdout).toContain('排除 1');
+    // 没开始的还有类自己、两个 ready 重载和 actInteract。
+    expect(excluded.stdout).toContain('未开始 4');
+    write('src/hero/Hero.ts', `// 对应 [Hero.java](${LINK}#STR)。\nexport const STR = 1;\n`);
+    const conflict = run('status');
+    expect(conflict.status).toBe(1);
+    expect(conflict.stdout).toContain('这个条目已经排除（不移植），这里又声明了它');
   });
 
   it('接不上的引用逐条列出位置，退出 1', () => {
@@ -399,13 +424,14 @@ describe('status', () => {
     expect(summary.summary).toEqual({
       types: 1,
       methods: 3,
+      attributes: 1,
       started: 1,
       verified: 1,
       excluded: 0,
-      untouched: 2,
+      untouched: 3,
       classes: { untouched: 0, ongoing: 1, complete: 0, verified: 0, excluded: 0 },
-      portedRate: 0.5,
-      verifiedRate: 0.25,
+      portedRate: 0.4,
+      verifiedRate: 0.2,
     });
     expect(Array.isArray(summary.byRepo)).toBe(true);
     expect(summary.counts).toEqual({

@@ -93,6 +93,11 @@ describe('types.ts：每个类型、每个属性都有一句非空的 JSDoc', ()
         'Ledger',
         'LedgerRepo',
         'LedgerItem',
+        'TypeItem',
+        'MethodItem',
+        'AttributeKind',
+        'AttributeItem',
+        'ItemKind',
         'Coverage',
         'CoverageFile',
         'ItemStatus',
@@ -106,6 +111,10 @@ describe('types.ts：每个类型、每个属性都有一句非空的 JSDoc', ()
     expect(properties.map((property) => property.name)).toEqual(
       expect.arrayContaining([
         'TypeItem.owner',
+        'TypeItem.declEndLine',
+        'AttributeItem.owner',
+        'ItemCoverage.kind',
+        'Counts.attributes',
         'LedgerRepo.java',
         'Coverage.errors',
         'Coverage.testOnly',

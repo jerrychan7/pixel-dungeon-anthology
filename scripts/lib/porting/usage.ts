@@ -11,7 +11,7 @@ export const USAGE: readonly string[] = [
   '      pnpm run porting status [--json]',
   '          读清单与 src/ 下源文件、测试文件开头的声明，写 porting.ignore/coverage.json 与 coverage.md，并在终端打印汇总。',
   '      pnpm run porting show <路径> [--json]',
-  '          列出一个 Java 文件里的类型与方法；路径前面可以带仓库键（<仓库键>:<路径>）。',
+  '          列出一个 Java 文件里的类型、方法、字段、常量、枚举常量；路径前面可以带仓库键（<仓库键>:<路径>）。',
   '      pnpm run porting find <名字> [--limit <n>] [--json]',
   '          按名字找条目；没有精确匹配时列出名字包含它的条目。',
   '      pnpm run porting pending [--repo <仓库键>] [--pkg <路径前缀>] [--status 未开始|已移植] [--limit <n>] [--json]',

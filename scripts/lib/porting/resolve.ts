@@ -1,7 +1,10 @@
-// 把头注释里的引用接到清单条目上：先按引用里写的路径找到清单里的文件，再按片段、「含」里的名字或行号段挑出条目。
+// 把头注释里的引用接到清单条目上：先按引用里写的路径找到清单里的文件，有片段就按片段挑条目，
+// 没有片段就按「含」里的名字和行号段挑，两样都写了就合在一起。
+// 条目包括类型、方法和属性（字段、常量、枚举常量）：写名字时同名的都算，行号段落在字段的声明行里时选中最里层的条目。
 import { lineItem, symbolItem } from '../refs/items.ts';
 import { resolveLinkTarget } from '../refs/links.ts';
 import type { ParsedRef } from './headers.ts';
+import { isAttributeItem, isTypeItem } from './kinds.ts';
 import { itemLabel } from './report.ts';
 import type { Ledger, LedgerItem, LedgerJavaFile } from './types.ts';
 import { UPSTREAM_DIR } from './upstream.ts';
@@ -81,11 +84,20 @@ function locate(
     : { kind: 'missing', path: ref.path };
 }
 
+/**
+ * 片段优先。没有片段时按「含 a()、b()」里的名字和「第 N–M 行」的行号段挑：这两样取自引用后面同一段文字，可以同时有，
+ * 同时有就各算各的再合在一起，同一个条目只算一次，两边的错误也都报出来；两样都没有时是整个文件。
+ */
 function select(file: LedgerJavaFile, ref: ParsedRef): Selection {
   if (ref.items.length > 0) return byFragment(file, ref.items);
-  if (ref.names.length > 0) return byNames(file, ref.names);
-  if (ref.range !== null) return byRange(file, ref.range);
-  return { items: file.items, errors: [] };
+  const parts: Selection[] = [];
+  if (ref.names.length > 0) parts.push(byNames(file, ref.names));
+  if (ref.range !== null) parts.push(byRange(file, ref.range));
+  if (parts.length === 0) return { items: file.items, errors: [] };
+  const picked = new Set<LedgerItem>();
+  const errors: string[] = [];
+  for (const part of parts) merge(picked, errors, part);
+  return { items: [...picked], errors };
 }
 
 /** 链接片段里的项：行号段、条目名、带行段的条目名。 */
@@ -103,11 +115,25 @@ function byFragment(file: LedgerJavaFile, parts: readonly string[]): Selection {
   return { items: [...picked], errors };
 }
 
-/** 「含 a()、b()」里的名字：同名的方法全部重载都算。 */
+/**
+ * 「含 a()、b()」里的名字：只选方法和构造器，同名的重载都算；同名的类型、字段、常量、枚举常量不选。
+ * 这种写法名字后面带一对空括号（见 headers.ts），括号说明它指的是方法。
+ * 同名的里面一个方法都没有时报错，不悄悄返回空。
+ */
 function byNames(file: LedgerJavaFile, names: readonly string[]): Selection {
   const picked = new Set<LedgerItem>();
   const errors: string[] = [];
-  for (const name of names) merge(picked, errors, byName(file, name, null));
+  for (const name of names) {
+    // 既不是类型也不是属性的条目就是方法（含构造器）。
+    const methods = file.items.filter(
+      (item) => item.name === name && !isTypeItem(item) && !isAttributeItem(item),
+    );
+    if (methods.length === 0) {
+      errors.push(`${file.file} 里找不到方法：${name}()`);
+      continue;
+    }
+    for (const item of methods) picked.add(item);
+  }
   return { items: [...picked], errors };
 }
 
@@ -118,6 +144,8 @@ function byName(
 ): Selection {
   const name = raw.replace(/\(\s*\)$/, '');
   const sameName = file.items.filter((item) => item.name === name);
+  // 同名的类型、方法、字段、常量都算。字段和它的访问方法同名时（如 x 与 x()），链接片段里写 x 两个都选中；
+  // 「含 x()」只选方法，见 byNames。
   // 「名字:起-止」和 check-refs 是同一个意思：行段要落在符号的起始行与结束行之间，靠它挑出重载里的那一个。
   const found =
     range === null
@@ -135,10 +163,11 @@ function byName(
 
 /**
  * 行号段：整个落在行号段里的条目都算，覆盖整个文件就是全部条目。
- * 一个条目都没整个落在行号段里、也没有条目被盖住一部分时（例如写在某个方法中间的几行，或者只有几个字段），
+ * 字段、常量、枚举常量各有自己的声明行，行号段盖住它们就是选中它们。
+ * 一个条目都没整个落在行号段里、也没有条目被盖住一部分时（例如写在某个方法中间的几行），
  * 算包住它的最里层那个条目。
- * 只盖住一部分的方法算不准，不算进去，报出来让写的人改成条目名或把行号段拉全；
- * 行号段里已经有整个条目时，类型被盖住一部分不用报，类型的状态本来就跟着它的方法走。
+ * 只盖住一部分的方法和属性算不准，不算进去，报出来让写的人改成条目名或把行号段拉全；
+ * 行号段里已经有整个条目时，类型被盖住一部分不用报，类型的状态本来就跟着它的方法和属性走。
  */
 function byRange(file: LedgerJavaFile, range: readonly [number, number]): Selection {
   const lines = `第 ${range[0]}–${range[1]} 行`;
@@ -148,7 +177,7 @@ function byRange(file: LedgerJavaFile, range: readonly [number, number]): Select
     (item) => range[0] <= item.startLine && item.endLine <= range[1],
   );
   if (inside.length === 0) return insideOneItem(file, range, lines);
-  const partial = file.items.filter((item) => item.kind === 'method' && straddles(item, range));
+  const partial = file.items.filter((item) => !isTypeItem(item) && straddles(item, range));
   return {
     items: inside,
     errors: partial.map(
@@ -159,7 +188,7 @@ function byRange(file: LedgerJavaFile, range: readonly [number, number]): Select
 
 /**
  * 行号段里没有任何条目整个落在里面：有条目被盖住一部分就只报错；
- * 行号段整个在一个条目里面就算这个条目；都不沾就是没有条目。
+ * 行号段整个在一个条目里面就算这个条目（最里层的那个：落在字段的声明行里就是那个字段）；都不沾就是没有条目。
  */
 function insideOneItem(
   file: LedgerJavaFile,

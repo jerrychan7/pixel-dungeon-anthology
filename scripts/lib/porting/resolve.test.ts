@@ -1,8 +1,10 @@
 // 文件头里的引用怎么接到清单条目：先按路径找到清单里的文件，再按片段、「含」里的名字或行号段挑出条目。
+// 字段、常量、枚举常量也是条目：链接片段里写名字时选中同名的（「含 a()」只选方法），
+// 行号段落在声明行里时选中最里层的那个。
 import { describe, expect, it } from 'vitest';
 import type { IndexNode } from './index-reader.ts';
 import { javaFileOf } from './ledger.ts';
-import type { ParsedRef } from './headers.ts';
+import { parseRefs, type ParsedRef } from './headers.ts';
 import { createLookup, type Lookup, type Place, type Selection } from './resolve.ts';
 import type { Ledger, LedgerJavaFile, LedgerRepo } from './types.ts';
 
@@ -23,11 +25,14 @@ function node(
 
 /**
  * Hero.java 一个文件的条目与行号：
- * 类 3–36；构造器 7–8；ready 10–11 与 14–15（重载）；actInteract 18–24；Doom 26–30；onDeath 28–29；Kind 32–35。
+ * 类 3–36；字段 STR 4；常量 TXT 5；构造器 7–8；ready 10–11 与 14–15（重载）；
+ * actInteract 18–24；Doom 26–30；onDeath 28–29；Kind 32–35；枚举常量 FLAME 33、ICE 34。
  */
 const HERO_NODES: readonly IndexNode[] = [
   node('file', 'Hero.java', 'src/com/example/Hero.java', [1, 36]),
   node('class', 'Hero', 'com.example::Hero', [3, 36]),
+  node('field', 'STR', 'com.example::Hero::STR', [4, 4]),
+  node('constant', 'TXT', 'com.example::Hero::TXT', [5, 5]),
   node('method', 'Hero', 'com.example::Hero::Hero', [7, 8], '()'),
   node('method', 'ready', 'com.example::Hero::ready', [10, 11]),
   node('method', 'ready', 'com.example::Hero::ready', [14, 15]),
@@ -35,12 +40,17 @@ const HERO_NODES: readonly IndexNode[] = [
   node('class', 'Doom', 'com.example::Hero::Doom', [26, 30]),
   node('method', 'onDeath', 'com.example::Hero::Doom::onDeath', [28, 29]),
   node('enum', 'Kind', 'com.example::Hero::Kind', [32, 35]),
+  node('enum_member', 'FLAME', 'com.example::Hero::Kind::FLAME', [33, 33]),
+  node('enum_member', 'ICE', 'com.example::Hero::Kind::ICE', [34, 34]),
 ];
 
+/** Mob.java：一个方法、一个一行的字段和一个初始化表达式跨三行的字段。 */
 const MOB_NODES: readonly IndexNode[] = [
   node('file', 'Mob.java', 'src/com/example/Mob.java', [1, 10]),
   node('class', 'Mob', 'com.example::Mob', [1, 10]),
   node('method', 'act', 'com.example::Mob::act', [3, 4]),
+  node('field', 'name', 'com.example::Mob::name', [5, 5]),
+  node('field', 'pos', 'com.example::Mob::pos', [6, 8]),
 ];
 
 function repoOf(repo: string, commit: string, files: readonly LedgerJavaFile[]): LedgerRepo {
@@ -59,8 +69,8 @@ function ledgerOf(): Ledger {
   return {
     repos: [
       repoOf(GAME, 'aaaa1111', [
-        javaFileOf(HERO_PREFIX, HERO, HERO_NODES, 36).record,
-        javaFileOf(`${GAME}:src/com/example/Mob.java`, 'src/com/example/Mob.java', MOB_NODES, 10)
+        javaFileOf(HERO_PREFIX, HERO, HERO_NODES, null).record,
+        javaFileOf(`${GAME}:src/com/example/Mob.java`, 'src/com/example/Mob.java', MOB_NODES, null)
           .record,
       ]),
       repoOf(ENGINE, 'bbbb2222', [
@@ -72,10 +82,14 @@ function ledgerOf(): Ledger {
             node('class', 'Game', 'com::Game', [1, 10]),
             node('method', 'step', 'com::Game::step', [3, 4]),
           ],
-          10,
+          null,
         ).record,
-        javaFileOf(`${ENGINE}:src/com/example/Mob.java`, 'src/com/example/Mob.java', MOB_NODES, 10)
-          .record,
+        javaFileOf(
+          `${ENGINE}:src/com/example/Mob.java`,
+          'src/com/example/Mob.java',
+          MOB_NODES,
+          null,
+        ).record,
       ]),
     ],
   };
@@ -154,17 +168,18 @@ describe('locate：按引用里写的路径找清单里的文件', () => {
 });
 
 describe('select：从一个清单文件里挑出条目', () => {
-  const hero = javaFileOf(HERO_PREFIX, HERO, HERO_NODES, 36).record;
+  const hero = javaFileOf(HERO_PREFIX, HERO, HERO_NODES, null).record;
   const select = (items: readonly string[]): Selection => lookup.select(hero, ref(HERO, items));
 
   it('什么都没写就是整个文件', () => {
-    expect(select([]).items).toHaveLength(8);
+    expect(select([]).items).toHaveLength(12);
     expect(select([]).errors).toEqual([]);
   });
 
-  it('只写名字：同名的方法，重载都算', () => {
+  it('只写名字：同名的方法重载都算，字段、常量、枚举常量也按名字找', () => {
     expect(namesOf(select(['ready']))).toEqual(['ready', 'ready']);
     expect(select(['actInteract']).errors).toEqual([]);
+    expect(namesOf(select(['STR', 'TXT', 'ICE']))).toEqual(['STR', 'TXT', 'ICE']);
   });
 
   it('名字带行号段：只要行段落在它里面的那一个重载', () => {
@@ -172,6 +187,14 @@ describe('select：从一个清单文件里挑出条目', () => {
     expect(select(['ready:14-15']).items.map((item) => item.startLine)).toEqual([14]);
     expect(select(['ready:15-15']).items.map((item) => item.startLine)).toEqual([14]);
     expect(select(['actInteract:19-23']).items.map((item) => item.startLine)).toEqual([18]);
+  });
+
+  it('名字带行号段也认属性：行段落在声明行里就是它，落在外面就报找不到', () => {
+    expect(namesOf(select(['STR:4-4', 'ICE:34-34']))).toEqual(['STR', 'ICE']);
+    expect(select(['TXT:3-5'])).toEqual({
+      items: [],
+      errors: [`${HERO} 里找不到条目：TXT（第 3–5 行）`],
+    });
   });
 
   it('名字带了行号段，但行段不在任何一个同名条目里面时报错', () => {
@@ -211,21 +234,52 @@ describe('select：从一个清单文件里挑出条目', () => {
     expect(select(['L19']).items.map((item) => item.name)).toEqual(['actInteract']);
   });
 
-  it('行号段正好是一个类型：这个类型和它里面的条目都算', () => {
+  it('行号段正好是一个类型所在的几行：这个类型和它里面的条目都算（「对应」声明的规则）', () => {
     expect(namesOf(select(['L26-L30']))).toEqual(['Doom', 'onDeath']);
-    expect(select(['L3-L36']).items).toHaveLength(8);
+    expect(select(['L3-L36']).items).toHaveLength(12);
   });
 
-  it('行号段落在两个字段上，没有任何条目整个在里面：算包住它的类型', () => {
-    expect(namesOf(select(['L4-L5']))).toEqual(['Hero']);
+  it('行号段正好是两个字段：这两个字段', () => {
+    expect(namesOf(select(['L4-L5']))).toEqual(['STR', 'TXT']);
   });
 
-  it('行号段只盖住一个方法的一部分：不算进去，报出来；类型被盖住一部分不报', () => {
+  it('行号段落在字段的声明行里面（初始化表达式跨了几行）：算包住它的最里层那个，也就是这个字段；只被类型包住时算类型', () => {
+    const mob = mobFile();
+    const selection = lookup.select(mob, ref('src/com/example/Mob.java', ['L7']));
+    expect(namesOf(selection)).toEqual(['pos']);
+    expect(selection.errors).toEqual([]);
+    expect(namesOf(lookup.select(mob, ref('src/com/example/Mob.java', ['L9'])))).toEqual(['Mob']);
+  });
+
+  it('行号段只盖住一个方法或属性的一部分：不算进去，报出来；类型被盖住一部分不报', () => {
     const selection = select(['L22-L29']);
     expect(namesOf(selection)).toEqual(['onDeath']);
     expect(selection.errors).toEqual([
       `${HERO} 第 22–29 行只盖住了 \`actInteract\` L18–24 的一部分，没有算进去`,
     ]);
+    const mob = mobFile();
+    const cut = lookup.select(mob, ref('src/com/example/Mob.java', ['L5-L7']));
+    expect(namesOf(cut)).toEqual(['name']);
+    expect(cut.errors).toEqual([
+      'src/com/example/Mob.java 第 5–7 行只盖住了 字段 `pos` L6–8 的一部分，没有算进去',
+    ]);
+  });
+
+  it('同一个文件里同名的字段和方法，写名字时两个都选中', () => {
+    const nodes = [
+      node('class', 'Mob', 'com.example::Mob', [1, 9]),
+      node('field', 'sprite', 'com.example::Mob::sprite', [2, 2]),
+      node('method', 'sprite', 'com.example::Mob::sprite', [4, 6]),
+      node('method', 'sprite', 'com.example::Mob::sprite', [8, 8]),
+    ];
+    const file = javaFileOf('a:b.java', 'b.java', nodes, null).record;
+    const selection = lookup.select(file, ref('b.java', ['sprite']));
+    expect(selection.items.map((item) => [item.kind, item.startLine])).toEqual([
+      ['field', 2],
+      ['method', 4],
+      ['method', 8],
+    ]);
+    expect(selection.errors).toEqual([]);
   });
 
   it('行号段里没有任何条目：说没有，或者说出盖住了一部分的那一个', () => {
@@ -245,19 +299,75 @@ describe('select：从一个清单文件里挑出条目', () => {
   });
 });
 
-describe('select：反引号路径后面的名字与行号段', () => {
-  const hero = javaFileOf(HERO_PREFIX, HERO, HERO_NODES, 36).record;
+/** 游戏仓库的 Mob.java 在清单里的记录。 */
+function mobFile(): LedgerJavaFile {
+  return javaFileOf(`${GAME}:src/com/example/Mob.java`, 'src/com/example/Mob.java', MOB_NODES, null)
+    .record;
+}
 
-  it('「含 a()、b()」里的名字：同名的方法，重载都算', () => {
-    const selection = lookup.select(hero, {
-      form: 'code',
-      path: HERO,
-      items: [],
-      names: ['ready', 'Doom'],
-      range: null,
-    });
-    expect(namesOf(selection)).toEqual(['ready', 'ready', 'Doom']);
+/** b.java：字段 ready 在第 3 行，方法 ready() 有两个重载。同一个名字，对比「含 ready()」和链接片段 #ready 各选中什么。 */
+const READY_NODES: readonly IndexNode[] = [
+  node('class', 'Mob', 'com.example::Mob', [1, 12]),
+  node('field', 'ready', 'com.example::Mob::ready', [3, 3]),
+  node('method', 'ready', 'com.example::Mob::ready', [6, 7]),
+  node('method', 'ready', 'com.example::Mob::ready', [9, 10]),
+];
+
+describe('select：反引号路径后面的名字与行号段', () => {
+  const hero = javaFileOf(HERO_PREFIX, HERO, HERO_NODES, null).record;
+  /** 反引号路径后面「含 a()、b()」里的名字；headers.ts 把名字后面的空括号去掉了。 */
+  const codeWith = (path: string, names: readonly string[]): ParsedRef => ({
+    form: 'code',
+    path,
+    items: [],
+    names,
+    range: null,
+  });
+
+  it('「含 a()、b()」里的名字：同名的方法，重载都算；写了类型的名字就报错说找不到方法', () => {
+    const selection = lookup.select(hero, codeWith(HERO, ['ready', 'Doom']));
+    expect(selection.items.map((item) => [item.kind, item.startLine])).toEqual([
+      ['method', 10],
+      ['method', 14],
+    ]);
+    expect(selection.errors).toEqual([`${HERO} 里找不到方法：Doom()`]);
+  });
+
+  it('「含 Hero()」选中的是构造器，不是同名的类', () => {
+    const selection = lookup.select(hero, codeWith(HERO, ['Hero']));
+    expect(selection.items.map((item) => [item.kind, item.startLine])).toEqual([['method', 7]]);
     expect(selection.errors).toEqual([]);
+  });
+
+  it('同名的字段和方法都在时，「含 x()」只选中方法，不选字段', () => {
+    const file = javaFileOf('a:b.java', 'b.java', READY_NODES, null).record;
+    const selection = lookup.select(file, codeWith('b.java', ['ready']));
+    expect(selection.items.map((item) => [item.kind, item.startLine])).toEqual([
+      ['method', 6],
+      ['method', 9],
+    ]);
+    expect(selection.errors).toEqual([]);
+  });
+
+  it('同一份清单里，链接片段写 #x 时同名的字段和方法都选中', () => {
+    const file = javaFileOf('a:b.java', 'b.java', READY_NODES, null).record;
+    const selection = lookup.select(file, ref('b.java', ['ready']));
+    expect(selection.items.map((item) => [item.kind, item.startLine])).toEqual([
+      ['field', 3],
+      ['method', 6],
+      ['method', 9],
+    ]);
+    expect(selection.errors).toEqual([]);
+  });
+
+  it('只有同名的属性（字段、常量、枚举常量）、没有方法时，「含 x()」报错说找不到方法', () => {
+    const selection = lookup.select(hero, codeWith(HERO, ['STR', 'TXT', 'FLAME']));
+    expect(selection.items).toEqual([]);
+    expect(selection.errors).toEqual([
+      `${HERO} 里找不到方法：STR()`,
+      `${HERO} 里找不到方法：TXT()`,
+      `${HERO} 里找不到方法：FLAME()`,
+    ]);
   });
 
   it('「第 N–M 行」按行号段算', () => {
@@ -270,5 +380,74 @@ describe('select：反引号路径后面的名字与行号段', () => {
     });
     expect(namesOf(selection)).toEqual(['Hero']);
     expect(selection.items[0]?.startLine).toBe(7);
+  });
+});
+
+describe('select：同一段尾巴里既有名字又有行号段', () => {
+  const hero = javaFileOf(HERO_PREFIX, HERO, HERO_NODES, null).record;
+  /** 反引号路径后面「含 a()」和「第 N–M 行」同时写了：headers.ts 把两个都记在这一个引用上。 */
+  const codeWithBoth = (names: readonly string[], range: readonly [number, number]): ParsedRef => ({
+    form: 'code',
+    path: HERO,
+    items: [],
+    names,
+    range,
+  });
+
+  /** 选中的条目按（种类，起始行）排好序的样子：并集不依赖两边谁先算。 */
+  function sortedSpans(selection: Selection): [string, number][] {
+    return selection.items
+      .map((item): [string, number] => [item.kind, item.startLine])
+      .toSorted((left, right) => left[0].localeCompare(right[0]) || left[1] - right[1]);
+  }
+
+  it('两边各选各的，合在一起：名字选出 ready 的两个重载，行号段选出它盖住的字段和常量', () => {
+    const selection = lookup.select(hero, codeWithBoth(['ready'], [4, 5]));
+    expect(sortedSpans(selection)).toEqual([
+      ['constant', 5],
+      ['field', 4],
+      ['method', 10],
+      ['method', 14],
+    ]);
+    expect(selection.errors).toEqual([]);
+  });
+
+  it('两边有重叠时同一个条目只算一次', () => {
+    const selection = lookup.select(hero, codeWithBoth(['ready'], [10, 11]));
+    expect(sortedSpans(selection)).toEqual([
+      ['method', 10],
+      ['method', 14],
+    ]);
+    expect(selection.errors).toEqual([]);
+  });
+
+  it('两边的错误都报出来：名字找不到方法是一条，行号段里没有条目、只盖住一部分各是另一条', () => {
+    const none = lookup.select(hero, codeWithBoth(['nope', 'ready'], [1, 2]));
+    expect(none.errors).toEqual([
+      `${HERO} 里找不到方法：nope()`,
+      `${HERO} 第 1–2 行里没有清单条目`,
+    ]);
+    expect(none.items.map((item) => item.startLine)).toEqual([10, 14]);
+    const cut = lookup.select(hero, codeWithBoth(['nope'], [22, 29]));
+    expect(cut.errors).toEqual([
+      `${HERO} 里找不到方法：nope()`,
+      `${HERO} 第 22–29 行只盖住了 \`actInteract\` L18–24 的一部分，没有算进去`,
+    ]);
+    expect(namesOf(cut)).toEqual(['onDeath']);
+  });
+
+  it('声明里真的这样写时两边都算：「含 ready() 第 4–5 行」', () => {
+    const [ref] = parseRefs(`对应 \`${HERO}\` 含 ready() 第 4–5 行。`, 1).refs;
+    if (ref === undefined) throw new Error('这一行没有解析出引用');
+    expect(ref.names).toEqual(['ready']);
+    expect(ref.range).toEqual([4, 5]);
+    const selection = lookup.select(hero, ref);
+    expect(sortedSpans(selection)).toEqual([
+      ['constant', 5],
+      ['field', 4],
+      ['method', 10],
+      ['method', 14],
+    ]);
+    expect(selection.errors).toEqual([]);
   });
 });

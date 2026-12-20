@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os';
 import { delimiter, dirname, join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { excludeIds } from './exclude.ts';
+import { isTypeKind } from './kinds.ts';
 import { QUERY_COMMANDS, runQuery } from './query.ts';
 import { isLedger } from './shape.ts';
 import { computeCoverage, type Hit } from './status.ts';
@@ -41,11 +42,20 @@ interface TypeSpec {
   readonly name: string;
   readonly startLine: number;
   readonly endLine: number;
+  readonly declEndLine?: number;
   readonly kind?: string;
   readonly owner?: string;
   readonly fields?: number;
   readonly constants?: number;
   readonly enumMembers?: number;
+}
+
+interface AttributeSpec {
+  readonly name: string;
+  readonly kind: string;
+  readonly owner: string;
+  readonly startLine: number;
+  readonly endLine: number;
 }
 
 const method = (prefix: string, spec: MethodSpec): Entry => ({
@@ -67,10 +77,20 @@ const type = (prefix: string, spec: TypeSpec): Entry => ({
   owner: spec.owner ?? null,
   startLine: spec.startLine,
   endLine: spec.endLine,
+  declEndLine: spec.declEndLine ?? spec.startLine,
   fields: spec.fields ?? 0,
   constants: spec.constants ?? 0,
   enumMembers: spec.enumMembers ?? 0,
   anonymous: 0,
+});
+
+const attribute = (prefix: string, spec: AttributeSpec): Entry => ({
+  id: `${prefix}#${spec.name}@${spec.startLine}`,
+  kind: spec.kind,
+  name: spec.name,
+  owner: spec.owner,
+  startLine: spec.startLine,
+  endLine: spec.endLine,
 });
 
 const numberOf = (item: Entry, field: string): number => {
@@ -78,9 +98,12 @@ const numberOf = (item: Entry, field: string): number => {
   return typeof value === 'number' ? value : 0;
 };
 
+/** 样本里条目的种类；写错了就不是 string。 */
+const kindOf = (item: Entry): string => (typeof item.kind === 'string' ? item.kind : '');
+
 /** 一个 Java 文件在清单里的样子；各种计数从条目里数出来。 */
 const javaFile = (file: string, lines: number, items: readonly Entry[]): Entry => {
-  const types = items.filter((item) => item.kind !== 'method');
+  const types = items.filter((item) => isTypeKind(kindOf(item)));
   const total = (field: string): number =>
     types.reduce((sum, item) => sum + numberOf(item, field), 0);
   return {
@@ -88,7 +111,7 @@ const javaFile = (file: string, lines: number, items: readonly Entry[]): Entry =
     lines,
     parsed: items.length > 0,
     types: types.length,
-    methods: items.length - types.length,
+    methods: items.filter((item) => kindOf(item) === 'method').length,
     fields: total('fields'),
     constants: total('constants'),
     enumMembers: total('enumMembers'),
@@ -98,9 +121,21 @@ const javaFile = (file: string, lines: number, items: readonly Entry[]): Entry =
   };
 };
 
-/** Hero.java：一个类（带构造器和一个方法）、类里的一个枚举、枚举里的一个方法。 */
+/**
+ * Hero.java：一个类（带两个字段、一个常量、一个构造器和一个方法），
+ * 类里的一个枚举，枚举里的两个枚举常量和一个方法。
+ */
 const HERO_ITEMS: readonly Entry[] = [
   type(HERO_PREFIX, { name: 'Hero', startLine: 3, endLine: 40, fields: 2, constants: 1 }),
+  attribute(HERO_PREFIX, { name: 'x', kind: 'field', owner: 'Hero', startLine: 4, endLine: 4 }),
+  attribute(HERO_PREFIX, { name: 'y', kind: 'field', owner: 'Hero', startLine: 5, endLine: 5 }),
+  attribute(HERO_PREFIX, {
+    name: 'TXT',
+    kind: 'constant',
+    owner: 'Hero',
+    startLine: 6,
+    endLine: 6,
+  }),
   method(HERO_PREFIX, {
     name: 'Hero',
     owner: 'Hero',
@@ -124,11 +159,25 @@ const HERO_ITEMS: readonly Entry[] = [
     kind: 'enum',
     enumMembers: 2,
   }),
+  attribute(HERO_PREFIX, {
+    name: 'FLAME',
+    kind: 'enumMember',
+    owner: 'Hero.Kind',
+    startLine: 31,
+    endLine: 31,
+  }),
+  attribute(HERO_PREFIX, {
+    name: 'ICE',
+    kind: 'enumMember',
+    owner: 'Hero.Kind',
+    startLine: 32,
+    endLine: 32,
+  }),
   method(HERO_PREFIX, {
     name: 'label',
     owner: 'Hero.Kind',
-    startLine: 31,
-    endLine: 32,
+    startLine: 33,
+    endLine: 34,
     signature: 'public String label()',
   }),
 ];
@@ -167,7 +216,7 @@ const TESTED: ClaimSource = { file: 'src/hero/Kind.test.ts', line: 1, col: 5, ma
 const HITS: readonly Hit[] = [
   { id: `${HERO_PREFIX}#ready@12`, source: PORTED },
   { id: `${HERO_PREFIX}#Kind`, source: TESTED },
-  { id: `${HERO_PREFIX}#label@31`, source: TESTED },
+  { id: `${HERO_PREFIX}#label@33`, source: TESTED },
 ];
 const EXCLUDES: readonly ExcludeEntry[] = [
   { repo: GAME, file: SHARED, name: 'Shared', reason: '不做' },
@@ -198,27 +247,39 @@ const COVERAGE: unknown = JSON.parse(coverageJson());
 
 const HERO_HEAD = [
   'original/game（提交 aaaa111）',
-  'src/com/example/Hero.java：行数 40；类型 2、方法 3；字段 2、常量 1、枚举常量 2；匿名类 0、匿名方法 0。',
+  'src/com/example/Hero.java：行数 40；类型 2、方法 3、属性 5；字段 2、常量 1、枚举常量 2；匿名类 0、匿名方法 0。',
 ];
 const HERO_BODY = [
   '类 `Hero` L3–40；字段 2、常量 1',
+  '  字段 `x` L4',
+  '  字段 `y` L5',
+  '  常量 `TXT` L6',
   '  构造器 L8–10 `public Hero()`',
   '  `ready` L12–13 `public boolean ready()`',
   '  枚举 `Kind` L30–34；枚举常量 2',
-  '    `label` L31–32 `public String label()`',
+  '    枚举常量 `FLAME` L31',
+  '    枚举常量 `ICE` L32',
+  '    `label` L33–34 `public String label()`',
 ];
 const MOD_SHARED_LINES = [
   'original/mod（提交 bbbb222）',
-  'src/com/example/Shared.java：行数 9；类型 1、方法 0；字段 0、常量 0、枚举常量 0；匿名类 0、匿名方法 0。',
+  'src/com/example/Shared.java：行数 9；类型 1、方法 0、属性 0；字段 0、常量 0、枚举常量 0；匿名类 0、匿名方法 0。',
   '类 `Shared` L1–9',
 ];
 
-/** pending 默认列出的三条：状态还是「未开始」的条目，顺序和 coverage.json 里一样。 */
+/** pending 默认列出的条目：状态还是「未开始」的，顺序和 coverage.json 里一样；类自己的状态是未开始，字段、常量、枚举常量也在里面。 */
 const PENDING_DEFAULT = [
   `${GAME}  ${HERO}  类 \`Hero\` L3–40  未开始`,
+  `${GAME}  ${HERO}  字段 \`x\` L4  未开始`,
+  `${GAME}  ${HERO}  字段 \`y\` L5  未开始`,
+  `${GAME}  ${HERO}  常量 \`TXT\` L6  未开始`,
   `${GAME}  ${HERO}  构造器 L8–10 \`public Hero()\`  未开始`,
+  `${GAME}  ${HERO}  枚举常量 \`FLAME\` L31  未开始`,
+  `${GAME}  ${HERO}  枚举常量 \`ICE\` L32  未开始`,
   `${MOD}  ${SHARED}  类 \`Shared\` L1–9  未开始`,
 ];
+/** 其中 original/game 的 Hero.java 占前七条，original/mod 的 Shared.java 是最后一条。 */
+const HERO_PENDING = 7;
 
 let root: string;
 let env: NodeJS.ProcessEnv;
@@ -507,6 +568,12 @@ describe('find', () => {
     ]);
   });
 
+  it('字段、常量、枚举常量按名字找得到：种类写成中文（与 show 一致），所属类型、行号段都列出来', () => {
+    expect(query('find', ['x']).out).toEqual([`${GAME}  ${HERO}  字段  x  Hero  L4`]);
+    expect(query('find', ['TXT']).out).toEqual([`${GAME}  ${HERO}  常量  TXT  Hero  L6`]);
+    expect(query('find', ['ICE']).out).toEqual([`${GAME}  ${HERO}  枚举常量  ICE  Hero.Kind  L32`]);
+  });
+
   it('没有精确匹配时先说明一句，再列出名字包含它的条目', () => {
     const result = query('find', ['hare']);
     expect(result.code).toBe(0);
@@ -517,12 +584,13 @@ describe('find', () => {
     ]);
   });
 
-  it('没有结果时退出 1，stderr 上说明名字区分大小写', () => {
+  it('没有结果时退出 1，stderr 上说明名字区分大小写，方法和属性都只写自己的名字', () => {
     const result = query('find', ['zzz']);
     expect(result.code).toBe(1);
     expect(result.out).toEqual([]);
-    expect(result.err[0]).toContain('清单里没有名字是或包含「zzz」的条目。');
-    expect(result.err[0]).toContain('名字区分大小写');
+    expect(result.err).toEqual([
+      '清单里没有名字是或包含「zzz」的条目。名字区分大小写；方法、字段、常量、枚举常量只写自己的名字，不带所属的类型。',
+    ]);
     // Ready 和 ready 不一样：没有精确匹配，也没有包含它的名字。
     expect(query('find', ['Ready']).code).toBe(1);
   });
@@ -598,11 +666,13 @@ describe('pending', () => {
 
   it('--pkg 按文件路径前缀过滤；--repo 按仓库过滤', () => {
     expect(query('pending', ['--pkg', 'src/com/example/H']).out).toEqual(
-      PENDING_DEFAULT.slice(0, 2),
+      PENDING_DEFAULT.slice(0, HERO_PENDING),
     );
-    expect(query('pending', ['--pkg', `${SHARED}`]).out).toEqual(PENDING_DEFAULT.slice(2));
-    expect(query('pending', ['--repo', MOD]).out).toEqual(PENDING_DEFAULT.slice(2));
-    expect(query('pending', ['--repo', GAME]).out).toEqual(PENDING_DEFAULT.slice(0, 2));
+    expect(query('pending', ['--pkg', `${SHARED}`]).out).toEqual(
+      PENDING_DEFAULT.slice(HERO_PENDING),
+    );
+    expect(query('pending', ['--repo', MOD]).out).toEqual(PENDING_DEFAULT.slice(HERO_PENDING));
+    expect(query('pending', ['--repo', GAME]).out).toEqual(PENDING_DEFAULT.slice(0, HERO_PENDING));
     // 路径在范围内、但没有未开始的条目：original/game 的 Shared 已经排除。
     expect(query('pending', ['--repo', GAME, '--pkg', SHARED]).out).toEqual(['没有符合条件的条目']);
   });
@@ -618,15 +688,20 @@ describe('pending', () => {
     const result = query('pending', ['--limit', '2']);
     expect(result.code).toBe(0);
     expect(result.out).toEqual(PENDING_DEFAULT.slice(0, 2));
-    expect(result.err).toEqual(['还有 1 条没有列出，要列更多用 --limit。']);
+    expect(result.err).toEqual(['还有 6 条没有列出，要列更多用 --limit。']);
   });
 
   it('--json 输出总数和条目数组', () => {
     expect(jsonOf(query('pending', ['--json']))).toEqual({
-      total: 3,
+      total: 8,
       items: [
         { id: `${HERO_PREFIX}#Hero`, repo: GAME, file: HERO, name: 'Hero', status: '未开始' },
+        { id: `${HERO_PREFIX}#x@4`, repo: GAME, file: HERO, name: 'x', status: '未开始' },
+        { id: `${HERO_PREFIX}#y@5`, repo: GAME, file: HERO, name: 'y', status: '未开始' },
+        { id: `${HERO_PREFIX}#TXT@6`, repo: GAME, file: HERO, name: 'TXT', status: '未开始' },
         { id: `${HERO_PREFIX}#Hero@8`, repo: GAME, file: HERO, name: 'Hero', status: '未开始' },
+        { id: `${HERO_PREFIX}#FLAME@31`, repo: GAME, file: HERO, name: 'FLAME', status: '未开始' },
+        { id: `${HERO_PREFIX}#ICE@32`, repo: GAME, file: HERO, name: 'ICE', status: '未开始' },
         { id: `${MOD_SHARED}#Shared`, repo: MOD, file: SHARED, name: 'Shared', status: '未开始' },
       ],
     });
@@ -712,6 +787,21 @@ describe('pending', () => {
     expect(result.code).toBe(1);
     expect(result.err).toEqual([
       `coverage.json 里有清单里没有的条目：${orphan}。coverage.json 不是按现在这份清单算的，重新跑 pnpm run porting status。`,
+    ]);
+  });
+
+  it('coverage.json 里缺了清单里的条目（例如重新生成清单后多出来的字段）时退出 1', () => {
+    const field = `${HERO_PREFIX}#x@4`;
+    // x 在 coverage.json 的条目里排第二（第一是类 Hero 自己），把它删掉。
+    write(
+      'porting.ignore/coverage.json',
+      JSON.stringify(patched(COVERAGE, ['items', '1'], undefined)),
+    );
+    const result = query('pending');
+    expect(result.code).toBe(1);
+    expect(result.out).toEqual([]);
+    expect(result.err).toEqual([
+      `coverage.json 里没有清单里的条目：${field}。coverage.json 不是按现在这份清单算的，重新跑 pnpm run porting status。`,
     ]);
   });
 

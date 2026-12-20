@@ -39,7 +39,7 @@ export function summaryJsonOf(coverage: Coverage): CoverageSummaryJson {
 export function statusLines(coverage: Coverage): string[] {
   const summary = coverage.summary;
   return [
-    `条目：类型 ${summary.types}、方法 ${summary.methods}；排除 ${summary.excluded}。`,
+    `条目：类型 ${summary.types}、方法 ${summary.methods}、属性 ${summary.attributes}；排除 ${summary.excluded}。`,
     `已移植 ${summary.started}（${percent(summary.portedRate)}），已验证 ${summary.verified}（${percent(summary.verifiedRate)}），未开始 ${summary.untouched}。`,
     `类：${classText(summary.classes)}。`,
     ...coverage.byRepo.map(repoLine),
@@ -53,7 +53,7 @@ export function statusLines(coverage: Coverage): string[] {
 }
 
 function repoLine(repo: RepoSummary): string {
-  return `  ${repo.repo}（${shortCommit(repo.commit)}）：类型 ${repo.types}、方法 ${repo.methods}；已移植 ${repo.started}（${percent(repo.portedRate)}）、已验证 ${repo.verified}（${percent(repo.verifiedRate)}）、未开始 ${repo.untouched}、排除 ${repo.excluded}。`;
+  return `  ${repo.repo}（${shortCommit(repo.commit)}）：类型 ${repo.types}、方法 ${repo.methods}、属性 ${repo.attributes}；已移植 ${repo.started}（${percent(repo.portedRate)}）、已验证 ${repo.verified}（${percent(repo.verifiedRate)}）、未开始 ${repo.untouched}、排除 ${repo.excluded}。`;
 }
 
 function issueLines(title: string, issues: readonly Issue[]): string[] {
@@ -66,7 +66,7 @@ function issueLines(title: string, issues: readonly Issue[]): string[] {
 const INTRO = [
   '由 `pnpm run porting status` 生成，不要手改；这个文件不进版本库。',
   '依据 `porting.ignore/ledger.json` 的清单，统计我方源码与测试文件头的声明：源文件头的「对应」算已移植，测试文件头的「覆盖：」算已验证。移植率与验证率的分母不含排除的条目。',
-  '类的进度从它的方法推：一个都没开始是未开始，做了一部分是进行，全部移植了是完成，全部有测试是已验证。',
+  '类的进度从它直接声明的方法、字段、常量、枚举常量推：一个都没开始是未开始，做了一部分是进行，全部移植了是完成，全部有测试是已验证；一个方法和属性都没有的类用自己的状态。',
 ].join('\n\n');
 
 export function renderCoverageMd(coverage: Coverage, ledger: Ledger): string {
@@ -104,9 +104,21 @@ function summaryTable(coverage: Coverage): string[] {
     percent(row.verifiedRate),
   ]);
   return table(
-    ['范围', '提交', '类型', '方法', '已移植', '已验证', '未开始', '排除', '移植率', '验证率'],
+    [
+      '范围',
+      '提交',
+      '类型',
+      '方法',
+      '属性',
+      '已移植',
+      '已验证',
+      '未开始',
+      '排除',
+      '移植率',
+      '验证率',
+    ],
     rows,
-    [2, 3, 4, 5, 6, 7, 8, 9],
+    [2, 3, 4, 5, 6, 7, 8, 9, 10],
   );
 }
 
@@ -118,6 +130,7 @@ function countCells(row: Counts): string[] {
   return [
     String(row.types),
     String(row.methods),
+    String(row.attributes),
     String(row.started),
     String(row.verified),
     String(row.untouched),
@@ -159,9 +172,9 @@ function packageSections(coverage: Coverage): string[] {
 
 function packageTable(packages: readonly PackageSummary[]): string[] {
   return table(
-    ['包', 'Java 文件', '类型', '方法', '已移植', '已验证', '未开始', '排除'],
+    ['包', 'Java 文件', '类型', '方法', '属性', '已移植', '已验证', '未开始', '排除'],
     packages.map((pkg) => [pkg.pkg, String(pkg.files), ...countCells(pkg)]),
-    [1, 2, 3, 4, 5, 6, 7],
+    [1, 2, 3, 4, 5, 6, 7, 8],
   );
 }
 
@@ -189,11 +202,12 @@ function fileSection(
   ledgerItems: ReadonlyMap<string, LedgerItem>,
 ): string {
   const counts = classCountsOf(items);
+  const tally = countsOf(items);
   const lines = [
     `#### [${file.file}](/${UPSTREAM_DIR}/${repo}/${file.file})`,
     '',
     file.parsed
-      ? `类型 ${file.types}、方法 ${file.methods}：${progressText(countsOf(items))}。类的进度：${classText(counts)}。`
+      ? `类型 ${file.types}、方法 ${file.methods}、属性 ${tally.attributes}：${progressText(tally)}。类的进度：${classText(counts)}。`
       : '索引里有这个文件，但一个条目都解析不出来。',
   ];
   const touched = items.filter((item) => item.status !== '未开始');

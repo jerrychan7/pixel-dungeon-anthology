@@ -1,4 +1,5 @@
 // ledger.json 与 coverage.json 的形状守卫：只核对最上面几层，形状不对的每处记一句，写法带位置。
+// 另外认出旧代码生成的文件：清单里的类型条目没有 declEndLine，覆盖率里的条目没有 kind 或 kind 不认识。
 import { describe, expect, it } from 'vitest';
 import { describe as describeValue } from './shape.ts';
 import {
@@ -12,11 +13,15 @@ import type { CoverageFile, Ledger } from './types.ts';
 
 const COMMIT = 'aaaa1111bbbb2222cccc3333dddd4444eeee5555';
 const REPO = { repo: 'original/game', commit: COMMIT, java: [] };
+/** 一个类条目：kind 是类型，带 declEndLine。 */
+const CLASS_ITEM = { id: 'original/game:src/Hero.java#Hero', kind: 'class', declEndLine: 3 };
+const JAVA = [{ file: 'src/Hero.java', items: [CLASS_ITEM] }];
+const REPO_WITH_FILE = { ...REPO, java: JAVA };
 const LEDGER = { repos: [REPO] };
 const COVERAGE = {
   summary: {},
   byRepo: [],
-  items: [{ id: 'original/game:src/Hero.java#Hero', status: '已移植' }],
+  items: [{ id: 'original/game:src/Hero.java#Hero', kind: 'class', status: '已移植' }],
   excluded: [],
   unresolved: [],
   conflicts: [],
@@ -26,6 +31,8 @@ const COVERAGE = {
   repos: [{ repo: 'original/game', commit: COMMIT }],
 };
 const STATUSES = '「未开始」、「已移植」、「已验证」、「排除」之一';
+const KINDS =
+  '「class」、「interface」、「enum」、「method」、「field」、「constant」、「enumMember」之一';
 
 describe('ledgerShapeErrors：清单的形状', () => {
   it('形状对时没有问题；更深处的字段不在这里核对', () => {
@@ -35,6 +42,64 @@ describe('ledgerShapeErrors：清单的形状', () => {
     expect(ledgerShapeErrors({ repos: [{ ...REPO, java: [{ file: 5 }], extra: true }] })).toEqual(
       [],
     );
+    expect(ledgerShapeErrors({ repos: [REPO_WITH_FILE] })).toEqual([]);
+  });
+
+  it('类型条目要有 declEndLine：旧代码生成的清单没有这个键，不认', () => {
+    const withoutDeclEnd = Object.fromEntries(
+      Object.entries(CLASS_ITEM).filter(([key]) => key !== 'declEndLine'),
+    );
+    const legacy = {
+      repos: [
+        { ...REPO, java: [{ file: 'src/Hero.java', items: [withoutDeclEnd, { kind: 'method' }] }] },
+      ],
+    };
+    expect(ledgerShapeErrors(legacy)).toEqual([
+      'repos[0].java[0].items[0]: 缺少必填的属性 declEndLine',
+    ]);
+    expect(isLedger(legacy)).toBe(false);
+    // 方法、属性条目不用有 declEndLine；文件不是对象、items 不是数组时不往里看。
+    expect(ledgerShapeErrors({ repos: [{ ...REPO, java: [null, { items: 'x' }] }] })).toEqual([]);
+  });
+
+  it.each(['class', 'interface', 'enum', 'method', 'field', 'constant', 'enumMember'])(
+    '清单里条目的 kind 是「%s」时算对',
+    (kind) => {
+      expect(
+        ledgerShapeErrors({ repos: [{ ...REPO, java: [{ items: [{ ...CLASS_ITEM, kind }] }] }] }),
+      ).toEqual([]);
+    },
+  );
+
+  it('清单里条目的 kind 缺了或不是认识的种类：各记一句，写法与覆盖率的条目一样', () => {
+    const items = [
+      { id: 'x#A', name: 'A' },
+      { id: 'x#B', kind: '成员', name: 'B' },
+      { id: 'x#C', kind: 7, name: 'C' },
+      { id: 'x#D', kind: 'method', name: 'D' },
+    ];
+    const broken = { repos: [{ ...REPO, java: [{ items }] }] };
+    expect(ledgerShapeErrors(broken)).toEqual([
+      'repos[0].java[0].items[0]: 缺少必填的属性 kind',
+      `repos[0].java[0].items[1].kind: 必须是${KINDS}，现在是「成员」`,
+      `repos[0].java[0].items[2].kind: 必须是${KINDS}，现在是「7」`,
+    ]);
+    expect(isLedger(broken)).toBe(false);
+    // 条目不是对象时只说这一句。
+    expect(ledgerShapeErrors({ repos: [{ ...REPO, java: [{ items: ['x'] }] }] })).toEqual([
+      'repos[0].java[0].items[0]: 必须是对象，现在是「x」',
+    ]);
+  });
+
+  it('declEndLine 是数字或 null 都算对（null 是找不到类体的左花括号），别的值记一句', () => {
+    const withDeclEnd = (declEndLine: unknown): unknown => ({
+      repos: [{ ...REPO, java: [{ items: [{ ...CLASS_ITEM, declEndLine }] }] }],
+    });
+    expect(ledgerShapeErrors(withDeclEnd(3))).toEqual([]);
+    expect(ledgerShapeErrors(withDeclEnd(null))).toEqual([]);
+    expect(ledgerShapeErrors(withDeclEnd('3'))).toEqual([
+      'repos[0].java[0].items[0].declEndLine: 必须是数字或 null，现在是「3」',
+    ]);
   });
 
   it('根不是对象', () => {
@@ -108,22 +173,52 @@ describe('coverageShapeErrors：覆盖率的形状', () => {
     expect(isCoverageFile(legacy)).toBe(false);
   });
 
+  it.each(['class', 'interface', 'enum', 'method', 'field', 'constant', 'enumMember'])(
+    '条目的 kind 是「%s」时算对',
+    (kind) => {
+      expect(
+        coverageShapeErrors({ ...COVERAGE, items: [{ id: 'x#A', kind, status: '未开始' }] }),
+      ).toEqual([]);
+    },
+  );
+
   it.each(['未开始', '已移植', '已验证', '排除'])('条目的状态是「%s」时算对', (status) => {
-    expect(coverageShapeErrors({ ...COVERAGE, items: [{ id: 'x#A', status }] })).toEqual([]);
+    expect(
+      coverageShapeErrors({ ...COVERAGE, items: [{ id: 'x#A', kind: 'method', status }] }),
+    ).toEqual([]);
+  });
+
+  it('条目的 kind 缺了或不是认识的种类（旧代码生成的覆盖率没有 kind），各记一句', () => {
+    const items = [
+      { id: 'x#A', status: '未开始' },
+      { id: 'x#B', kind: '成员', status: '未开始' },
+      { id: 'x#C', kind: 7, status: '未开始' },
+    ];
+    expect(coverageShapeErrors({ ...COVERAGE, items })).toEqual([
+      'items[0]: 缺少必填的属性 kind',
+      `items[1].kind: 必须是${KINDS}，现在是「成员」`,
+      `items[2].kind: 必须是${KINDS}，现在是「7」`,
+    ]);
   });
 
   it('条目的状态不合法、id 不是字符串、缺 status，各记一句', () => {
     const items = [
-      { id: 'x#A', status: '完成' },
-      { id: 7, status: '排除' },
-      { id: 'x#C' },
-      { id: 'x#D', status: null },
+      { id: 'x#A', kind: 'method', status: '完成' },
+      { id: 7, kind: 'method', status: '排除' },
+      { id: 'x#C', kind: 'field' },
+      { id: 'x#D', kind: 'enumMember', status: null },
     ];
     expect(coverageShapeErrors({ ...COVERAGE, items })).toEqual([
       `items[0].status: 必须是${STATUSES}，现在是「完成」`,
       'items[1].id: 必须是字符串，现在是「7」',
       'items[2]: 缺少必填的属性 status',
       `items[3].status: 必须是${STATUSES}，现在是「null」`,
+    ]);
+    // 同一条上 id、kind、status 都不对时三句都记，顺序是 id、kind、status。
+    expect(coverageShapeErrors({ ...COVERAGE, items: [{ status: '完成' }] })).toEqual([
+      'items[0]: 缺少必填的属性 id',
+      'items[0]: 缺少必填的属性 kind',
+      `items[0].status: 必须是${STATUSES}，现在是「完成」`,
     ]);
   });
 

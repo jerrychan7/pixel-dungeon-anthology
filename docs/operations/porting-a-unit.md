@@ -9,7 +9,7 @@
     pnpm run porting pending [--repo <仓库键>] [--pkg <路径前缀>]
     pnpm run porting show <Java 文件的路径>
 
-`pending` 列出还没开始的条目，`show` 列出一个 Java 文件里有哪些条目（类型、方法、行号段）。两条命令的写法见[「查询」](../porting/README.md#查询)。
+`pending` 列出还没开始的条目，`show` 列出一个 Java 文件里有哪些条目（类型、方法、字段、常量、枚举常量，各带行号段）。两条命令的写法见[「查询」](../porting/README.md#查询)。
 
 - 选的时候看依赖：单元里的类用到、而还没有移植的类，要么一起划进这个单元，要么先做成前一个单元。
 - 不移植的条目（只在安卓上用、网页版没有对应东西的）写进 [exclude.json](../porting/exclude.json)，理由写进 [manual.md](../porting/manual.md#排除理由) 的「排除理由」。
@@ -18,7 +18,7 @@
 
 ## 2 写调研文档
 
-先有调研文档，才能动手移植。覆盖是硬门槛：单元里每个类的每个成员都要被调研文档指到。成员指类声明、字段、常量、枚举值、方法；怎样才算指到，见[调研文档怎样才算指到一个成员](../conventions/references.md#调研文档怎样才算指到一个成员)。写进 [exclude.json](../porting/exclude.json) 的条目不需要。
+先有调研文档，才能动手移植。覆盖是硬门槛：单元里每个类的每个成员都要被调研文档指到。成员指类声明、字段、常量、枚举常量、方法；怎样才算指到，见[调研文档怎样才算指到一个成员](../conventions/references.md#调研文档怎样才算指到一个成员)。写进 [exclude.json](../porting/exclude.json) 的条目不需要。
 
     pnpm run refs -- coverage <仓库>
 
@@ -49,7 +49,7 @@
 
 ## 4 写测试
 
-- 放置、命名、「覆盖：」声明怎么写，见[测试怎么写](../conventions/testing.md)。「覆盖：」写到方法级；里面写的每个条目，也要在源文件开头的「对应」里出现。
+- 放置、命名、「覆盖：」声明怎么写，见[测试怎么写](../conventions/testing.md)。「覆盖：」写到每个方法和每个属性（字段、常量、枚举常量）：它们在清单里各自是一个条目，链接要指到它；里面写的每个条目，也要在源文件开头的「对应」里出现。写进 [exclude.json](../porting/exclude.json) 的条目不写，写了会报错。
 - 每一处容易写错的地方至少有一条测试。预期值从原版推出来，不照着实现写。
 - 测试验证不了的行为（画面、操作流程、只能靠手工试的）记进 [manual.md](../porting/manual.md)对应的那一节：[交互与流程核对](../porting/manual.md#交互与流程核对)、[行为验证说明](../porting/manual.md#行为验证说明)；数据表逐项对照的结果记进[数据表 diff 记录](../porting/manual.md#数据表-diff-记录)。
 

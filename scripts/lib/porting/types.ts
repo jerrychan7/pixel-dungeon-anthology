@@ -6,7 +6,7 @@
 /** 清单里类型的种类。 */
 export type TypeKind = 'class' | 'interface' | 'enum';
 
-/** 一个有名类型。字段、常量、枚举常量不单列，记在所属类型上。 */
+/** 一个有名类型。直接声明在它里面的字段、常量、枚举常量各是一个属性条目，个数记在 fields、constants、enumMembers 上。 */
 export interface TypeItem {
   /** 条目的 id：<仓库键>:<仓库内路径>#<名字>；同一个文件里有同名的类型时带 @<起始行>。 */
   readonly id: string;
@@ -18,13 +18,18 @@ export interface TypeItem {
   readonly owner: string | null;
   /** 起始行，从 1 起。 */
   readonly startLine: number;
-  /** 结束行，从 1 起。 */
+  /** 类的结束行，从 1 起：类的右花括号所在的那一行。 */
   readonly endLine: number;
-  /** 直接声明在这个类型里的字段数；匿名类里的不算。 */
+  /**
+   * 类声明结束的那一行：从 startLine 的注解或声明行起，到类体左花括号所在的那一行。
+   * 类声明的范围是 startLine 到 declEndLine。读不到文件内容、或者找不到左花括号时是 null。
+   */
+  readonly declEndLine: number | null;
+  /** 直接声明在这个类型里的字段条目数；匿名类里声明的字段不是条目，不算。 */
   readonly fields: number;
-  /** 直接声明在这个类型里的常量数；匿名类里的不算。 */
+  /** 直接声明在这个类型里的常量条目数；匿名类里声明的常量不是条目，不算。 */
   readonly constants: number;
-  /** 直接声明在这个类型里的枚举常量数。 */
+  /** 直接声明在这个类型里的枚举常量条目数。 */
   readonly enumMembers: number;
   /** 归到这一项的匿名类和匿名类里的方法一共多少个：声明在这个类型里、不属于任何方法的。 */
   readonly anonymous: number;
@@ -52,8 +57,30 @@ export interface MethodItem {
   readonly anonymous: number;
 }
 
-/** 清单里的一个条目：一个类型，或者一个方法。 */
-export type LedgerItem = TypeItem | MethodItem;
+/** 属性条目的种类：字段、常量、枚举常量。索引里的 enum_member 记成 enumMember，其余与索引一致。 */
+export type AttributeKind = 'field' | 'constant' | 'enumMember';
+
+/** 一个有名的字段、常量或枚举常量。声明在有名类型里的才单列；匿名类里声明的只算进所在文件的计数。 */
+export interface AttributeItem {
+  /**
+   * 条目的 id：<仓库键>:<仓库内路径>#<名字>@<起始行>；与方法用同一个分配法，
+   * 和别的条目撞上时改带起止行。
+   */
+  readonly id: string;
+  /** 字段、常量还是枚举常量。 */
+  readonly kind: AttributeKind;
+  /** 名字，不带所属的类型。 */
+  readonly name: string;
+  /** 所属的类型，从外到内用点连起来（如 Room.Door），与方法的 owner 同一种写法。 */
+  readonly owner: string;
+  /** 声明的起始行，从 1 起，索引给的。 */
+  readonly startLine: number;
+  /** 声明的结束行，从 1 起；初始化表达式跨行、或者枚举常量带类体时不止一行。 */
+  readonly endLine: number;
+}
+
+/** 清单里的一个条目：一个类型、一个方法，或者一个属性（字段、常量、枚举常量）。 */
+export type LedgerItem = TypeItem | MethodItem | AttributeItem;
 
 /** 一个 Java 文件在清单里的记录：几种计数，加上它里面的条目。 */
 export interface LedgerJavaFile {
@@ -61,7 +88,7 @@ export interface LedgerJavaFile {
   readonly file: string;
   /** 文件的总行数。 */
   readonly lines: number;
-  /** 至少解析出一个类型或方法。 */
+  /** 至少解析出一个条目。 */
   readonly parsed: boolean;
   /** 类、接口、枚举的条目数。 */
   readonly types: number;
@@ -77,7 +104,7 @@ export interface LedgerJavaFile {
   readonly anonymousClasses: number;
   /** 匿名类里声明的方法个数。 */
   readonly anonymousMethods: number;
-  /** 文件里的条目，按起始行排序。 */
+  /** 文件里的条目，类型、方法、属性都在里面，按起始行排序。 */
   readonly items: readonly LedgerItem[];
 }
 
@@ -114,7 +141,7 @@ export interface Ledger {
 /** 条目状态：排除优先，其次看有没有「覆盖」声明，再看有没有「对应」声明。 */
 export type ItemStatus = '未开始' | '已移植' | '已验证' | '排除';
 
-/** 类型的状态，从它自己的状态和它的方法推出来。 */
+/** 类型的状态，从它直接声明的方法、字段、常量、枚举常量推出来；一个方法和属性都没有时用它自己的状态。 */
 export type ClassStatus = '未开始' | '进行' | '完成' | '已验证' | '排除';
 
 /** 声明用的标记：「对应」是移植过了，「覆盖」是有测试覆盖。 */
@@ -136,13 +163,18 @@ export interface ClaimSource {
 export interface ItemCoverage {
   /** 条目的 id，和 ledger.json 里的写法一样。 */
   readonly id: string;
+  /** 条目的种类，和 ledger.json 里一样：class、interface、enum、method、field、constant、enumMember。 */
+  readonly kind: ItemKind;
   /** 条目的状态。 */
   readonly status: ItemStatus;
-  /** 类型自己的进度，由它的状态和它的方法的状态推出来；只有类型有。 */
+  /** 类型自己的进度，由它直接声明的方法和属性的状态推出来；只有类型有。 */
   readonly classStatus?: ClassStatus;
   /** 声明这个条目的位置；未开始的条目没有这一项。 */
   readonly sources?: readonly ClaimSource[];
 }
+
+/** 条目的种类：类型、方法或属性的种类合在一起，和 LedgerItem 的 kind 一样。 */
+export type ItemKind = LedgerItem['kind'];
 
 /** 一批条目的各种计数。 */
 export interface Counts {
@@ -150,6 +182,8 @@ export interface Counts {
   readonly types: number;
   /** 方法的条目数，构造器也算方法。 */
   readonly methods: number;
+  /** 属性的条目数：字段、常量、枚举常量。 */
+  readonly attributes: number;
   /** 有「对应」声明、还没有「覆盖」声明的条目数。 */
   readonly started: number;
   /** 有「覆盖」声明的条目数。 */

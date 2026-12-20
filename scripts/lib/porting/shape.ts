@@ -2,7 +2,10 @@
 // 这两个文件是 generate 与 status 自己写出来的，只用来重新生成，不当成可以信的输入，所以只核对最上面几层：
 // 顶层的每个键是不是它该是的那种 JSON 值，清单里每个仓库有没有 repo、commit、java，
 // 覆盖率里每个条目的 id 和 status 对不对。更深处的字段由写文件那一头的类型检查保证，数据结构见 types.ts。
+// 另外核对两处：清单里的类型条目要有 declEndLine；清单和覆盖率里每个条目的 kind 都要是认识的种类。
+// 旧代码生成的文件缺这两样，命令照常退出 0、比例按旧的样子算，不会有人发现，所以在这里拦下来。
 // 不用 as：收窄靠类型守卫。形状不对时每处记一句，写法如「repos[0]: 缺少必填的属性 commit」。
+import { isAttributeKind, isTypeKind } from './kinds.ts';
 import type { CoverageFile, ItemStatus, Ledger } from './types.ts';
 
 /** 核对时用到的 JSON 值的种类。 */
@@ -40,6 +43,9 @@ const ITEM_STATUSES: ReadonlySet<string> = new Set<ItemStatus>([
   '排除',
 ]);
 const STATUS_WORDS = '「未开始」、「已移植」、「已验证」、「排除」';
+/** 条目的种类只有这几种：类型（类、接口、枚举）、方法（含构造器）、属性（字段、常量、枚举常量）。 */
+const ITEM_KINDS =
+  '「class」、「interface」、「enum」、「method」、「field」、「constant」、「enumMember」之一';
 
 // ---- 形状对不对 ----
 
@@ -56,11 +62,44 @@ function repoProblems(repo: unknown, index: number): readonly string[] {
   const where = `repos[${index}]`;
   if (!isRecord(repo)) return [`${where}: ${mustBe('object', repo)}`];
   const { repo: key, commit, java } = repo;
-  return [
+  const problems = [
     ...fieldProblems(where, 'repo', 'string', key),
     ...fieldProblems(where, 'commit', 'string', commit),
     ...fieldProblems(where, 'java', 'array', java),
   ];
+  if (isList(java))
+    for (const [fileIndex, file] of java.entries())
+      problems.push(...fileProblems(file, `${where}.java[${fileIndex}]`));
+  return problems;
+}
+
+/**
+ * 文件里的每个条目 kind 都要是认识的种类，类型条目还要有 declEndLine（类声明结束的那一行，找不到时是 null）。
+ * 文件不是对象、items 不是数组时不往里看。
+ */
+function fileProblems(file: unknown, where: string): readonly string[] {
+  if (!isRecord(file) || !isList(file.items)) return [];
+  return file.items.flatMap((item, index) => {
+    const at = `${where}.items[${index}]`;
+    if (!isRecord(item)) return [`${at}: ${mustBe('object', item)}`];
+    return [...kindProblems(item, at), ...declEndProblems(item, at)];
+  });
+}
+
+/**
+ * 类型条目缺 declEndLine 说明清单是旧代码生成的：没有属性条目，类声明的范围也算不出来。
+ * 调用前已经核对了条目是对象；kind 不是类型的条目不看 declEndLine。
+ */
+function declEndProblems(
+  item: Readonly<Record<string, unknown>>,
+  where: string,
+): readonly string[] {
+  const kind = item.kind;
+  if (typeof kind !== 'string' || !isTypeKind(kind)) return [];
+  const { declEndLine } = item;
+  if (declEndLine === undefined) return [`${where}: 缺少必填的属性 declEndLine`];
+  if (declEndLine === null || typeof declEndLine === 'number') return [];
+  return [`${where}.declEndLine: 必须是数字或 null，现在是${describe(declEndLine)}`];
 }
 
 /** 覆盖率的形状不对的地方，每处一句；形状对时是空数组。 */
@@ -75,16 +114,30 @@ export function coverageShapeErrors(value: unknown): readonly string[] {
   return problems;
 }
 
-/** items 里的一项要有字符串的 id，status 是四个状态之一。 */
+/** items 里的一项要有字符串的 id，status 是四个状态之一，kind 是认识的条目种类。 */
 function itemProblems(item: unknown, index: number): readonly string[] {
   const where = `items[${index}]`;
   if (!isRecord(item)) return [`${where}: ${mustBe('object', item)}`];
   const { id, status } = item;
-  const problems = [...fieldProblems(where, 'id', 'string', id)];
+  const problems = [...fieldProblems(where, 'id', 'string', id), ...kindProblems(item, where)];
   if (status === undefined) return [...problems, `${where}: 缺少必填的属性 status`];
   if (typeof status !== 'string' || !ITEM_STATUSES.has(status))
     problems.push(`${where}.status: 必须是${STATUS_WORDS}之一，现在是${describe(status)}`);
   return problems;
+}
+
+/** 条目的 kind 必须是认识的种类。清单的条目和覆盖率的条目核对的是同一件事，报错的写法只有这一份。 */
+function kindProblems(item: Readonly<Record<string, unknown>>, where: string): readonly string[] {
+  const { kind } = item;
+  if (kind === undefined) return [`${where}: 缺少必填的属性 kind`];
+  if (typeof kind !== 'string' || !knownItemKind(kind))
+    return [`${where}.kind: 必须是${ITEM_KINDS}，现在是${describe(kind)}`];
+  return [];
+}
+
+/** 种类是不是条目认识的那几种；判断种类用 kinds.ts 里的函数，不在别处再写一份。 */
+function knownItemKind(kind: string): boolean {
+  return kind === 'method' || isTypeKind(kind) || isAttributeKind(kind);
 }
 
 /** repos 里的一项要有字符串的 repo 与 commit。 */

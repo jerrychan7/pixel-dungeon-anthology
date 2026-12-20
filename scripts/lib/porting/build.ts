@@ -9,7 +9,6 @@ import {
 import { javaFileOf } from './ledger.ts';
 import {
   contentHash,
-  countLines,
   dirNameOf,
   gitBlobs,
   groupByExtension,
@@ -51,12 +50,11 @@ function repoOf(pin: RepoPin, index: OriginalIndex, problems: string[]): LedgerR
   // 索引记录的内容哈希要与钉住提交里文件内容的哈希一致，行号才是钉住提交的行号。
   const contents = tree === null ? null : loadContents(pin, java, indexed, problems);
   const built = java.map((file) => {
-    const content = contents?.get(file) ?? null;
     return javaFileOf(
       `${pin.repo}:${file}`,
       file,
       nodesFor(index, prefix, file, indexed),
-      content === null ? null : countLines(content),
+      contents?.get(file) ?? null,
     );
   });
   built.forEach((entry) =>
@@ -112,7 +110,8 @@ function fileSetProblems(
 }
 
 /**
- * 读出钉住提交里各 Java 文件的内容（索引里也有的那些），顺便核对哈希。返回文件路径到内容的表；
+ * 读出钉住提交里各 Java 文件的内容（索引里也有的那些），顺便核对哈希。返回文件路径到内容的表，
+ * 内容用来数行数、找类声明的结束行；
  * git 读不了时记一条问题并返回 null。
  */
 function loadContents(

@@ -169,7 +169,7 @@ function collectClaims(repoRoot: string, ledger: Ledger): Collected {
 
 /**
  * 只有测试文件的「覆盖：」声明接到、没有任何源文件的「对应」声明接到的条目，每个声明它的位置记一条。
- * 只凭「覆盖：」条目就算已验证，源文件漏了同一个方法时数字上看不出来，所以要在这里报出来。
+ * 只凭「覆盖：」条目就算已验证，源文件漏了同一个方法或字段时数字上看不出来，所以要在这里报出来。
  * 反过来不记：源文件声明了、测试没声明，是已移植、还没有验证的正常状态。
  */
 function testOnlyIssues(hits: readonly Hit[]): Issue[] {

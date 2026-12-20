@@ -1,7 +1,15 @@
 // 查询子命令：show、find、pending。读 ledger.json 与 coverage.json 时在 load.ts 里核对形状。
 // 参数解析在这里，分派在 scripts/porting.ts。打印都经过 io 传进来的函数：--json 时 stdout 上只有 JSON，其余的文字都到 stderr。
 import { loadCoverage, loadLedger } from './load.ts';
-import { itemDepth, itemLabel, itemText, lineRange, shortCommit } from './report.ts';
+import { ATTRIBUTE_NAMES, isAttributeItem } from './kinds.ts';
+import {
+  itemDepth,
+  itemLabel,
+  itemText,
+  lineRange,
+  attributeCount,
+  shortCommit,
+} from './report.ts';
 import type { CoverageFile, Ledger, LedgerItem, LedgerJavaFile, LedgerRepo } from './types.ts';
 import { USAGE } from './usage.ts';
 
@@ -212,11 +220,11 @@ function splitTarget(
 function showLines(repo: LedgerRepo, file: LedgerJavaFile): string[] {
   const counts = [
     `行数 ${file.lines}`,
-    `类型 ${file.types}、方法 ${file.methods}`,
+    `类型 ${file.types}、方法 ${file.methods}、属性 ${attributeCount(file)}`,
     `字段 ${file.fields}、常量 ${file.constants}、枚举常量 ${file.enumMembers}`,
     `匿名类 ${file.anonymousClasses}、匿名方法 ${file.anonymousMethods}`,
   ];
-  // 方法带上参数列表：重载的方法名字一样，靠参数列表和行号段区分。
+  // 方法带上参数列表：重载的方法名字一样，靠参数列表和行号段区分。字段、常量、枚举常量与所属类型差一级缩进。
   const line = (item: LedgerItem): string =>
     `${'  '.repeat(itemDepth(item))}${item.kind === 'method' && !item.constructor ? `${itemLabel(item)} \`${item.signature}\`` : itemText(item)}`;
   const body = file.parsed ? file.items.map(line) : ['索引里有这个文件，但一个条目都解析不出来。'];
@@ -244,7 +252,7 @@ function runFind(io: QueryIo, options: QueryOptions, name: string): number {
   const hits = exact.length > 0 ? exact : search(ledger, (item) => item.name.includes(name));
   if (hits.length === 0) {
     io.err(
-      `清单里没有名字是或包含「${name}」的条目。名字区分大小写；方法只写方法名，不带所属的类型。`,
+      `清单里没有名字是或包含「${name}」的条目。名字区分大小写；方法、字段、常量、枚举常量只写自己的名字，不带所属的类型。`,
     );
     return 1;
   }
@@ -289,12 +297,13 @@ function findJson(hit: Hit): Record<string, unknown> {
   };
 }
 
+/** 终端上的一行。属性的种类写成中文（字段、常量、枚举常量），与 show 一致；类型和方法照抄条目的种类。 */
 function findLine(hit: Hit): string {
   const { item } = hit;
   return [
     hit.repo,
     hit.file,
-    item.kind,
+    isAttributeItem(item) ? ATTRIBUTE_NAMES[item.kind] : item.kind,
     item.name,
     item.owner ?? '-',
     lineRange(item.startLine, item.endLine),
@@ -371,7 +380,10 @@ function indexOf(repos: readonly LedgerRepo[]): Map<string, Placed> {
   return index;
 }
 
-/** 覆盖率必须按现在这份清单算的：每个仓库的提交一样，条目都在清单里。不是的话返回原因，是的话返回 null。 */
+/**
+ * 覆盖率必须按现在这份清单算的：每个仓库的提交一样，两边的条目一一对应。
+ * 不是的话返回原因，是的话返回 null。
+ */
 function staleReason(coverage: CoverageFile, ledger: Ledger): string | null {
   const listed = new Map(coverage.repos.map((entry) => [entry.repo, entry.commit]));
   const moved = ledger.repos.find((repo) => listed.get(repo.repo) !== repo.commit);
@@ -380,7 +392,11 @@ function staleReason(coverage: CoverageFile, ledger: Ledger): string | null {
     ledger.repos.flatMap((repo) => repo.java.flatMap((file) => file.items.map((item) => item.id))),
   );
   const orphan = coverage.items.find((entry) => !known.has(entry.id));
-  return orphan === undefined ? null : `coverage.json 里有清单里没有的条目：${orphan.id}。`;
+  if (orphan !== undefined) return `coverage.json 里有清单里没有的条目：${orphan.id}。`;
+  // 清单里有、覆盖率里没有的条目在待办里列不出来，所以缺了也要报。
+  const covered = new Set(coverage.items.map((entry) => entry.id));
+  const missing = [...known].find((id) => !covered.has(id));
+  return missing === undefined ? null : `coverage.json 里没有清单里的条目：${missing}。`;
 }
 
 /** 清单里有没有以这个字符串开头的 Java 文件路径。 */

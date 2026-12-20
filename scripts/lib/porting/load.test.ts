@@ -39,6 +39,7 @@ const LEDGER = {
               owner: null,
               startLine: 1,
               endLine: 3,
+              declEndLine: 1,
               fields: 0,
               constants: 0,
               enumMembers: 0,
@@ -53,7 +54,7 @@ const LEDGER = {
 const COVERAGE = {
   summary: {},
   byRepo: [],
-  items: [{ id: `${PREFIX}#Hero`, status: '未开始', classStatus: '未开始' }],
+  items: [{ id: `${PREFIX}#Hero`, kind: 'class', status: '未开始', classStatus: '未开始' }],
   excluded: [],
   unresolved: [],
   conflicts: [],
@@ -63,6 +64,8 @@ const COVERAGE = {
   repos: [{ repo: REPO, commit: COMMIT }],
 };
 const STATUSES = '「未开始」、「已移植」、「已验证」、「排除」之一';
+const KINDS =
+  '「class」、「interface」、「enum」、「method」、「field」、「constant」、「enumMember」之一';
 const STALE = '清单过期了，重新跑 pnpm run porting generate。';
 
 let root: string;
@@ -120,6 +123,73 @@ describe('loadLedger', () => {
     ]);
   });
 
+  it('类型条目没有 declEndLine 的旧格式清单：算形状不对，说先重新跑 generate，返回 null', () => {
+    // 旧代码生成的清单：类型条目没有 declEndLine，也没有属性条目。读进来照常算比例不会有人发现，所以在这里拦下。
+    const legacy = {
+      repos: [
+        {
+          repo: REPO,
+          commit: COMMIT,
+          java: [
+            {
+              file: FILE,
+              items: [
+                { id: `${PREFIX}#Hero`, kind: 'class', name: 'Hero', startLine: 1, endLine: 3 },
+              ],
+            },
+          ],
+        },
+      ],
+    };
+    put(legacy);
+    expect(loadLedger(root, errors)).toBeNull();
+    expect(errors).toEqual([
+      'ledger.json 的形状不对：repos[0].java[0].items[0]: 缺少必填的属性 declEndLine',
+      'porting.ignore/ledger.json 的形状不对，先重新跑 pnpm run porting generate。',
+    ]);
+  });
+
+  it('清单里条目的 kind 缺了或不是认识的种类：算形状不对，说先重新跑 generate，返回 null', () => {
+    put({
+      repos: [
+        {
+          repo: REPO,
+          commit: COMMIT,
+          java: [
+            {
+              file: FILE,
+              items: [
+                { id: `${PREFIX}#Hero`, kind: 'class', declEndLine: 1 },
+                { id: `${PREFIX}#STR@2`, name: 'STR' },
+              ],
+            },
+          ],
+        },
+      ],
+    });
+    expect(loadLedger(root, errors)).toBeNull();
+    expect(errors).toEqual([
+      'ledger.json 的形状不对：repos[0].java[0].items[1]: 缺少必填的属性 kind',
+      'porting.ignore/ledger.json 的形状不对，先重新跑 pnpm run porting generate。',
+    ]);
+
+    errors = [];
+    put({
+      repos: [
+        {
+          repo: REPO,
+          commit: COMMIT,
+          java: [{ file: FILE, items: [{ id: `${PREFIX}#STR@2`, kind: '成员' }] }],
+        },
+      ],
+    });
+    expect(loadLedger(root, errors)).toBeNull();
+    expect(errors).toEqual([
+      `ledger.json 的形状不对：repos[0].java[0].items[0].kind: 必须是${KINDS}，现在是「成员」`,
+      'porting.ignore/ledger.json 的形状不对，先重新跑 pnpm run porting generate。',
+    ]);
+  });
+
   it('形状对：交回去的就是读进来的那个对象，多出来的字段也在；提交和锁里钉住的一样', () => {
     lock({ [REPO]: { commit: COMMIT } });
     const raw = {
@@ -165,12 +235,31 @@ describe('loadCoverage', () => {
   });
 
   it('条目的状态不合法：列出来，最后说先重新跑 status', () => {
-    put({ ...COVERAGE, items: [{ id: `${PREFIX}#Hero`, status: '完成' }] });
+    put({ ...COVERAGE, items: [{ id: `${PREFIX}#Hero`, kind: 'class', status: '完成' }] });
     expect(loadCoverage(root, errors)).toBeNull();
     expect(errors).toEqual([
       `coverage.json 的形状不对：items[0].status: 必须是${STATUSES}，现在是「完成」`,
       'porting.ignore/coverage.json 的形状不对，先重新跑 pnpm run porting status。',
     ]);
+  });
+
+  it('条目的 kind 缺了或不是认识的种类（旧代码生成的覆盖率）：算形状不对，说先重新跑 status，返回 null', () => {
+    put({ ...COVERAGE, items: [{ id: `${PREFIX}#Hero`, status: '未开始' }] });
+    expect(loadCoverage(root, errors)).toBeNull();
+    expect(errors).toEqual([
+      'coverage.json 的形状不对：items[0]: 缺少必填的属性 kind',
+      'porting.ignore/coverage.json 的形状不对，先重新跑 pnpm run porting status。',
+    ]);
+
+    errors = [];
+    put({
+      ...COVERAGE,
+      items: [{ id: `${PREFIX}#Hero`, kind: '成员', status: '未开始' }],
+    });
+    expect(loadCoverage(root, errors)).toBeNull();
+    expect(errors[0]).toBe(
+      'coverage.json 的形状不对：items[0].kind: 必须是「class」、「interface」、「enum」、「method」、「field」、「constant」、「enumMember」之一，现在是「成员」',
+    );
   });
 
   it('形状对：原样交出去，不看清单的提交', () => {

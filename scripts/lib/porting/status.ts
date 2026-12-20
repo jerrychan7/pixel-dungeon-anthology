@@ -1,5 +1,7 @@
 // 覆盖率：把头注释里的声明接到清单条目上，算出每个条目、每个类型、每个包和每个仓库的进度。
 // 条目的状态看声明：有「覆盖」是已验证，只有「对应」是已移植，在排除清单里是排除，都没有是未开始。
+// 类型的进度从它直接声明的方法、字段、常量、枚举常量推。
+import { isAttributeKind, isTypeItem, isTypeKind } from './kinds.ts';
 import type {
   ClassCounts,
   ClassStatus,
@@ -14,7 +16,6 @@ import type {
   LedgerJavaFile,
   LedgerItem,
   LedgerRepo,
-  MethodItem,
   PackageSummary,
   RepoSummary,
   Summary,
@@ -122,6 +123,10 @@ function coverageOfItem(work: RepoWork, item: LedgerItem, file: LedgerJavaFile):
   const id = item.id;
   const sources = work.claims.get(id) ?? [];
   const status = work.statuses.get(id) ?? '未开始';
+  // 种类记在条目上，汇总时方法和属性靠它分开数。类型另带类状态。
+  const coverage: ItemCoverage = isTypeItem(item)
+    ? { id, kind: item.kind, status, classStatus: classStatusOf(item, file, work.statuses) }
+    : { id, kind: item.kind, status };
   if (status === '排除') {
     const reason = work.excluded.get(id) ?? '';
     work.excludedItems.push({ id, reason });
@@ -130,13 +135,9 @@ function coverageOfItem(work: RepoWork, item: LedgerItem, file: LedgerJavaFile):
         ...source,
         message: `这个条目已经排除（${reason}），这里又声明了它`,
       });
-    // 排除的类型也带上类状态，汇总时才按类型数，不会数到方法里去。
-    return item.kind === 'method' ? { id, status } : { id, status, classStatus: '排除' };
+    // 被排除的条目不带声明它的位置：那些位置已经记成冲突了。
+    return coverage;
   }
-  const coverage: ItemCoverage =
-    item.kind === 'method'
-      ? { id, status }
-      : { id, status, classStatus: classStatusOf(item, file, work.statuses) };
   return withSources(coverage, sources);
 }
 
@@ -159,17 +160,17 @@ function itemStatus(id: string, claims: Claims, excluded: Excluded): ItemStatus 
 }
 
 /**
- * 类的状态从它的方法推：一个都没开始是未开始，做了一部分是进行，
- * 全部移植了是完成，全部有测试是已验证。没有方法的类型用自己的状态。
+ * 类的状态从它直接声明的条目推：方法、字段、常量、枚举常量都算，一个都没开始是未开始，做了一部分是进行，
+ * 全部移植了是完成，全部有测试是已验证。嵌套类型是独立的条目，推这个类型的状态时不算它。
+ * 一个方法和属性都没有的类型用自己的状态。
  */
 function classStatusOf(type: TypeItem, file: LedgerJavaFile, statuses: Statuses): ClassStatus {
   const own = statuses.get(type.id) ?? '未开始';
   if (own === '排除') return '排除';
-  const methods = file.items.filter(
-    (item): item is MethodItem =>
-      item.kind === 'method' && item.owner === ownerKey(type) && statuses.get(item.id) !== '排除',
-  );
-  const states = methods.map((item) => statuses.get(item.id) ?? '未开始');
+  const owner = ownerKey(type);
+  const states = file.items
+    .filter((item) => !isTypeItem(item) && item.owner === owner && statuses.get(item.id) !== '排除')
+    .map((item) => statuses.get(item.id) ?? '未开始');
   if (states.length === 0)
     return own === '已移植' ? '完成' : own === '已验证' ? '已验证' : '未开始';
   const done = states.filter((state) => state !== '未开始');
@@ -178,7 +179,7 @@ function classStatusOf(type: TypeItem, file: LedgerJavaFile, statuses: Statuses)
   return done.every((state) => state === '已验证') ? '已验证' : '完成';
 }
 
-/** 方法的 owner 是「外层类型.自己」，这里按同样的写法拼出类型的名字链。 */
+/** 方法和属性的 owner 是「外层类型.自己」，这里按同样的写法拼出类型的名字链。 */
 function ownerKey(type: TypeItem): string {
   return type.owner === null ? type.name : `${type.owner}.${type.name}`;
 }
@@ -186,7 +187,7 @@ function ownerKey(type: TypeItem): string {
 /** 汇总一批条目：数出各种状态各有多少，再算比例。比例的分母不含排除的条目。 */
 export function summaryOf(items: readonly ItemCoverage[]): Summary {
   const counts = countsOf(items);
-  const scope = counts.types + counts.methods - counts.excluded;
+  const scope = counts.types + counts.methods + counts.attributes - counts.excluded;
   return {
     ...counts,
     classes: classCountsOf(items),
@@ -199,14 +200,21 @@ export function countsOf(items: readonly ItemCoverage[]): Counts {
   const counts: Counters = {
     types: 0,
     methods: 0,
+    attributes: 0,
     started: 0,
     verified: 0,
     excluded: 0,
     untouched: 0,
   };
   for (const item of items) {
-    if (item.classStatus === undefined) counts.methods += 1;
-    else counts.types += 1;
+    // 按条目自己记的种类数：方法和属性都没有类状态，靠 classStatus 分不开它们。
+    // 种类不认识时报错，不把它悄悄数成属性。
+    if (isTypeKind(item.kind)) counts.types += 1;
+    else if (item.kind === 'method') counts.methods += 1;
+    else if (isAttributeKind(item.kind)) counts.attributes += 1;
+    // 从文件读进来的条目都先过了 shape.ts 的种类核对（清单的条目和覆盖率的条目都核对），走不到这一句；
+    // 留着是防止有人绕过核对直接调用这个函数。
+    else throw new Error(`条目 ${item.id} 的种类不认识：${String(item.kind)}`);
     countStatus(counts, item.status);
   }
   return counts;
