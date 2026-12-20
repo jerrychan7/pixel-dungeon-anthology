@@ -151,7 +151,8 @@ test('分派前调用 cancel 对下一次分派无效，因为分派开始时会
   const signal = new Signal<number>();
   const received: number[] = [];
   signal.add(record(received));
+  signal.add(record(received));
   signal.cancel();
   signal.dispatch(5);
-  expect(received).toEqual([5]);
+  expect(received).toEqual([5, 5]);
 });
