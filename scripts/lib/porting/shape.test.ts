@@ -20,6 +20,7 @@ const COVERAGE = {
   excluded: [],
   unresolved: [],
   conflicts: [],
+  testOnly: [],
   ignored: [],
   errors: [],
   repos: [{ repo: 'original/game', commit: COMMIT }],
@@ -78,13 +79,14 @@ describe('coverageShapeErrors：覆盖率的形状', () => {
     expect(coverageShapeErrors(COVERAGE)).toEqual([]);
   });
 
-  it('顶层九个键各是哪种 JSON 值：summary 是对象，其余是数组', () => {
+  it('顶层十个键各是哪种 JSON 值：summary 是对象，其余是数组', () => {
     const missing = [
       'byRepo',
       'items',
       'excluded',
       'unresolved',
       'conflicts',
+      'testOnly',
       'ignored',
       'errors',
       'repos',
@@ -96,6 +98,14 @@ describe('coverageShapeErrors：覆盖率的形状', () => {
     expect(coverageShapeErrors({ ...COVERAGE, summary: {}, errors: 'x' })).toEqual([
       'errors: 必须是数组，现在是「x」',
     ]);
+  });
+
+  it('少了 testOnly 这个键的旧覆盖率文件不认：说缺了哪个属性，先重新跑 status', () => {
+    const legacy = Object.fromEntries(
+      Object.entries(COVERAGE).filter(([key]) => key !== 'testOnly'),
+    );
+    expect(coverageShapeErrors(legacy)).toEqual(['(根): 缺少必填的属性 testOnly']);
+    expect(isCoverageFile(legacy)).toBe(false);
   });
 
   it.each(['未开始', '已移植', '已验证', '排除'])('条目的状态是「%s」时算对', (status) => {

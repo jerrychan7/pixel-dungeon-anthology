@@ -186,6 +186,7 @@ function coverageJson(): string {
     ...computeCoverage(ledger, HITS, excludeIds(ledger, EXCLUDES).ids),
     unresolved: [],
     ignored: [],
+    testOnly: [],
     conflicts: [],
     errors: [],
     repos: ledger.repos.map((repo) => ({ repo: repo.repo, commit: repo.commit })),

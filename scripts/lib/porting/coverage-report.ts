@@ -18,6 +18,9 @@ import type {
 } from './types.ts';
 import { UPSTREAM_DIR } from './upstream.ts';
 
+/** 终端汇总与 coverage.md 里这一节的标题：条目只有测试文件的「覆盖：」声明，没有任何源文件的「对应」声明。 */
+const TEST_ONLY_TITLE = '只有覆盖声明、没有对应声明的条目';
+
 export function summaryJsonOf(coverage: Coverage): CoverageSummaryJson {
   return {
     summary: coverage.summary,
@@ -25,6 +28,7 @@ export function summaryJsonOf(coverage: Coverage): CoverageSummaryJson {
     counts: {
       unresolved: coverage.unresolved.length,
       conflicts: coverage.conflicts.length,
+      testOnly: coverage.testOnly.length,
       ignored: coverage.ignored.length,
       errors: coverage.errors.length,
     },
@@ -41,6 +45,7 @@ export function statusLines(coverage: Coverage): string[] {
     ...coverage.byRepo.map(repoLine),
     ...issueLines('接不上的引用', coverage.unresolved),
     ...issueLines('被排除的条目又有声明', coverage.conflicts),
+    ...issueLines(TEST_ONLY_TITLE, coverage.testOnly),
     ...issueLines('文件头里没有采信的 Java 引用', coverage.ignored),
     `错误：${coverage.errors.length} 条`,
     ...coverage.errors.map((error) => `  ${error}`),
@@ -76,6 +81,7 @@ export function renderCoverageMd(coverage: Coverage, ledger: Ledger): string {
       ['## 排除的条目', ...excludedLines(coverage)],
       ['## 接不上的引用', ...issueList(coverage.unresolved)],
       ['## 被排除的条目又有声明', ...issueList(coverage.conflicts)],
+      [`## ${TEST_ONLY_TITLE}`, ...issueList(coverage.testOnly)],
       ['## 文件头里没有采信的 Java 引用', ...issueList(coverage.ignored)],
       [
         '## 错误',

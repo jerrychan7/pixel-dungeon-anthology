@@ -12,7 +12,15 @@ import {
   summaryOf,
   type Hit,
 } from './status.ts';
-import type { ClaimSource, ExcludeEntry, ItemStatus, Ledger, LedgerRepo, Marker } from './types.ts';
+import type {
+  ClaimSource,
+  ExcludeEntry,
+  Issue,
+  ItemStatus,
+  Ledger,
+  LedgerRepo,
+  Marker,
+} from './types.ts';
 
 const GAME = 'original/game';
 const P = `original/game:src/com/example/Hero.java#`;
@@ -330,12 +338,47 @@ describe('汇总', () => {
     expect(md).toContain('src/doom/Doom.test.ts');
   });
 
+  it('只有覆盖声明、没有对应声明的条目：终端汇总、coverage.md、--json 的 counts 里都有', () => {
+    const { coverage } = coverageOf([]);
+    const issue: Issue = {
+      file: 'src/doom/Doom.test.ts',
+      line: 1,
+      col: 7,
+      message: `条目 ${ON_DEATH} 只有测试的「覆盖：」声明，没有任何源文件的「对应」声明。在对应源文件开头的「对应」里补上它，或去掉测试里的这条。`,
+    };
+    const title = '只有覆盖声明、没有对应声明的条目';
+    const withIssue = { ...coverage, testOnly: [issue] };
+    expect(statusLines(withIssue).join('\n')).toContain(
+      `${title}：1 处\n  src/doom/Doom.test.ts:1:7 条目 ${ON_DEATH} 只有测试的「覆盖：」声明`,
+    );
+    const md = renderCoverageMd(withIssue, ledgerOf());
+    expect(md).toContain(
+      `## ${title}\n- \`src/doom/Doom.test.ts:1:7\`：条目 ${ON_DEATH} 只有测试的「覆盖：」声明`,
+    );
+    expect(summaryJsonOf(withIssue).counts).toEqual({
+      unresolved: 0,
+      conflicts: 0,
+      testOnly: 1,
+      ignored: 0,
+      errors: 0,
+    });
+    // 没有这样的条目时：终端写着 0 处，coverage.md 的这一节写着「没有。」。
+    expect(statusLines(coverage).join('\n')).toContain(`${title}：0 处`);
+    expect(renderCoverageMd(coverage, ledgerOf())).toContain(`## ${title}\n没有。`);
+  });
+
   it('--json 的汇总里有总数与各类问题的个数', () => {
     const { coverage } = coverageOf([hit(READY, 'src/hero/Hero.ts')]);
     const json = summaryJsonOf(coverage);
     expect(json.summary.started).toBe(1);
     expect(json.summary.classes.ongoing).toBe(1);
     expect(json.byRepo[0]?.repo).toBe(GAME);
-    expect(json.counts).toEqual({ unresolved: 0, conflicts: 0, ignored: 0, errors: 0 });
+    expect(json.counts).toEqual({
+      unresolved: 0,
+      conflicts: 0,
+      testOnly: 0,
+      ignored: 0,
+      errors: 0,
+    });
   });
 });

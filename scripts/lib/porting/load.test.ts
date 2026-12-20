@@ -57,6 +57,7 @@ const COVERAGE = {
   excluded: [],
   unresolved: [],
   conflicts: [],
+  testOnly: [],
   ignored: [],
   errors: [],
   repos: [{ repo: REPO, commit: COMMIT }],

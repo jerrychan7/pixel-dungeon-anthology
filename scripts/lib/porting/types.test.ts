@@ -108,8 +108,10 @@ describe('types.ts：每个类型、每个属性都有一句非空的 JSDoc', ()
         'TypeItem.owner',
         'LedgerRepo.java',
         'Coverage.errors',
+        'Coverage.testOnly',
         'CoverageFile.repos',
         'CoverageSummaryJson.counts.unresolved',
+        'CoverageSummaryJson.counts.testOnly',
       ]),
     );
     expect(properties.length).toBeGreaterThan(80);

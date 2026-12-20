@@ -248,6 +248,11 @@ export interface Coverage {
   readonly unresolved: readonly Issue[];
   /** 被排除的条目又有「对应」或「覆盖」声明。 */
   readonly conflicts: readonly Issue[];
+  /**
+   * 只有测试文件的「覆盖：」声明、没有任何源文件的「对应」声明接到的条目，每个声明它的位置一条。
+   * 反过来的不在这里：源文件声明了、测试没声明，是已移植、还没有验证的正常状态。
+   */
+  readonly testOnly: readonly Issue[];
   /** 文件头里有 Java 引用，但所在行不是以「对应」或「覆盖：」开头的声明行。 */
   readonly ignored: readonly Issue[];
   /** 其他错误：清单过期、exclude.json 不合法、源文件解析失败。 */
@@ -274,12 +279,14 @@ export interface CoverageSummaryJson {
   readonly summary: Summary;
   /** 每个仓库一项，按仓库键排序。 */
   readonly byRepo: readonly RepoSummary[];
-  /** 四类问题各有多少条。 */
+  /** 五类问题各有多少条。 */
   readonly counts: {
     /** 接不上的引用有多少条。 */
     readonly unresolved: number;
     /** 被排除的条目又有声明的冲突有多少条。 */
     readonly conflicts: number;
+    /** 只有测试的「覆盖：」声明、没有源文件的「对应」声明的条目有多少条。 */
+    readonly testOnly: number;
     /** 没有采信的行有多少条。 */
     readonly ignored: number;
     /** 其他错误有多少条。 */

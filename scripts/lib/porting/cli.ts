@@ -79,6 +79,7 @@ export function runStatus(
     ...computeCoverage(ledger, collected.hits, exclusion.ids),
     unresolved: collected.unresolved,
     ignored: collected.ignored,
+    testOnly: collected.testOnly,
     errors,
     repos: ledger.repos.map((repo): RepoCommit => ({ repo: repo.repo, commit: repo.commit })),
   };
@@ -88,7 +89,11 @@ export function runStatus(
   writeFileSync(join(out, COVERAGE_MD), renderCoverageMd(coverage, ledger));
   for (const line of statusLines(coverage)) log(line);
   log(`已写入 ${OUTPUT_DIR}/${COVERAGE_JSON} 与 ${OUTPUT_DIR}/${COVERAGE_MD}。`);
-  const bad = errors.length + coverage.unresolved.length + coverage.conflicts.length;
+  const bad =
+    errors.length +
+    coverage.unresolved.length +
+    coverage.conflicts.length +
+    coverage.testOnly.length;
   return { code: bad === 0 ? 0 : 1, coverage };
 }
 
@@ -118,13 +123,20 @@ interface Collected {
   readonly hits: Hit[];
   readonly unresolved: Issue[];
   readonly ignored: Issue[];
+  readonly testOnly: Issue[];
   readonly errors: string[];
 }
 
 /** 我方 src 下每个源文件与测试文件的文件头声明，接到清单条目上。 */
 function collectClaims(repoRoot: string, ledger: Ledger): Collected {
   const lookup = createLookup(ledger);
-  const collected: Collected = { hits: [], unresolved: [], ignored: [], errors: [] };
+  const collected: Collected = {
+    hits: [],
+    unresolved: [],
+    ignored: [],
+    testOnly: [],
+    errors: [],
+  };
   for (const fileAbs of listSource(repoRoot)) {
     const sourceRel = repoRelOf(repoRoot, fileAbs);
     let text: string;
@@ -150,7 +162,26 @@ function collectClaims(repoRoot: string, ledger: Ledger): Collected {
         message: `${skipped.reason}，没有采信`,
       });
   }
+  // 两份声明对不对得上要看全部文件：某个条目有没有源文件的「对应」，要把源文件都读完才知道。
+  collected.testOnly.push(...testOnlyIssues(collected.hits));
   return collected;
+}
+
+/**
+ * 只有测试文件的「覆盖：」声明接到、没有任何源文件的「对应」声明接到的条目，每个声明它的位置记一条。
+ * 只凭「覆盖：」条目就算已验证，源文件漏了同一个方法时数字上看不出来，所以要在这里报出来。
+ * 反过来不记：源文件声明了、测试没声明，是已移植、还没有验证的正常状态。
+ */
+function testOnlyIssues(hits: readonly Hit[]): Issue[] {
+  const ported = new Set(hits.filter((hit) => hit.source.marker === '对应').map((hit) => hit.id));
+  return hits
+    .filter((hit) => hit.source.marker === '覆盖' && !ported.has(hit.id))
+    .map((hit) => ({
+      file: hit.source.file,
+      line: hit.source.line,
+      col: hit.source.col,
+      message: `条目 ${hit.id} 只有测试的「覆盖：」声明，没有任何源文件的「对应」声明。在对应源文件开头的「对应」里补上它，或去掉测试里的这条。`,
+    }));
 }
 
 function claimHits(

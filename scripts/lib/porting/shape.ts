@@ -26,6 +26,7 @@ const COVERAGE_KEYS: Readonly<Record<string, JsonKind>> = {
   excluded: 'array',
   unresolved: 'array',
   conflicts: 'array',
+  testOnly: 'array',
   ignored: 'array',
   errors: 'array',
   repos: 'array',

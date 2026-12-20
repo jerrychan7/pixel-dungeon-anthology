@@ -134,6 +134,10 @@ function isJsonObject(value: unknown): value is Readonly<Record<string, unknown>
 const READY = `${LINK}#ready:10-11`;
 const HERO_SOURCE = `// 对应 [Hero.java](${READY})。\nexport const ready = true;\n`;
 const HERO_TEST = `// 覆盖：[Hero.java](${LINK}#actInteract)。\nimport { it } from 'vitest';\nit('ready', () => {});\n`;
+/** 源文件的「对应」里也有测试里那个 actInteract：源文件与测试文件的声明对得上。 */
+const HERO_SOURCE_ALL = `// 对应 [Hero.java](${LINK}#ready:10-11,actInteract)。\nexport const ready = true;\n`;
+const ACT = `${PREFIX}#actInteract@18`;
+const TEST_ONLY = '只有覆盖声明、没有对应声明的条目';
 
 describe('用法', () => {
   it('不带参数、子命令不认识、带多余的参数都打印用法并退出 2', () => {
@@ -297,7 +301,7 @@ describe('status', () => {
   });
 
   it('源文件头的「对应」算已移植，测试文件头的「覆盖：」算已验证；写出 coverage.json 与 coverage.md', () => {
-    write('src/hero/Hero.ts', HERO_SOURCE);
+    write('src/hero/Hero.ts', HERO_SOURCE_ALL);
     write('src/hero/Hero.test.ts', HERO_TEST);
     const result = run('status');
     expect(result.status).toBe(0);
@@ -305,6 +309,8 @@ describe('status', () => {
     expect(result.stdout).toContain('已验证 1');
     expect(result.stdout).toContain('未开始 2');
     expect(result.stdout).toContain('进行 1');
+    // 源文件与测试文件的声明对得上：这一节是 0 处。
+    expect(result.stdout).toContain(`${TEST_ONLY}：0 处`);
     expect(result.stdout).toContain(
       '已写入 porting.ignore/coverage.json 与 porting.ignore/coverage.md。',
     );
@@ -312,6 +318,7 @@ describe('status', () => {
     const md = readFileSync(join(root, 'porting.ignore/coverage.md'), 'utf8');
     expect(md).toContain('src/hero/Hero.ts');
     expect(md).toContain('src/hero/Hero.test.ts');
+    expect(md).toContain(`## ${TEST_ONLY}\n没有。`);
   });
 
   it('排除的条目不算进分母；排除的条目又有声明时退出 1', () => {
@@ -330,6 +337,8 @@ describe('status', () => {
     const conflict = run('status');
     expect(conflict.status).toBe(1);
     expect(conflict.stdout).toContain('这个条目已经排除（不在移植范围内），这里又声明了它');
+    // 这个条目也只有测试的声明：两处各报各的，去掉测试里的这条声明就都没有了。
+    expect(conflict.stdout).toContain(`${TEST_ONLY}：1 处`);
   });
 
   it('接不上的引用逐条列出位置，退出 1', () => {
@@ -346,6 +355,31 @@ describe('status', () => {
     );
   });
 
+  it('条目只有测试的「覆盖：」声明、没有任何源文件的「对应」声明时报出来，退出 1', () => {
+    write('src/hero/Hero.test.ts', HERO_TEST);
+    const result = run('status');
+    expect(result.status).toBe(1);
+    expect(result.stdout).toContain(`${TEST_ONLY}：1 处`);
+    expect(result.stdout).toContain(
+      `src/hero/Hero.test.ts:1:7 条目 ${ACT} 只有测试的「覆盖：」声明，没有任何源文件的「对应」声明。在对应源文件开头的「对应」里补上它，或去掉测试里的这条。`,
+    );
+    // 状态照样算已验证：这一条只报出来，不改状态的算法。
+    expect(result.stdout).toContain('已验证 1');
+    const md = readFileSync(join(root, 'porting.ignore/coverage.md'), 'utf8');
+    expect(md).toContain(
+      `## ${TEST_ONLY}\n- \`src/hero/Hero.test.ts:1:7\`：条目 ${ACT} 只有测试的「覆盖：」声明`,
+    );
+  });
+
+  it('源文件声明了、测试没声明不报：那是已移植、还没有验证，退出 0', () => {
+    write('src/hero/Hero.ts', HERO_SOURCE);
+    const result = run('status');
+    expect(result.status).toBe(0);
+    expect(result.stdout).toContain(`${TEST_ONLY}：0 处`);
+    expect(result.stdout).toContain('已移植 1');
+    expect(result.stdout).toContain('已验证 0');
+  });
+
   it('声明写在文件头之外的不采信，列出来但不影响退出码', () => {
     write('src/hero/Hero.ts', `export const ready = true;\n// 对应 [Hero.java](${LINK}#ready)。\n`);
     const result = run('status');
@@ -355,7 +389,7 @@ describe('status', () => {
   });
 
   it('--json：stdout 只有汇总的 JSON，文字汇总挪到 stderr', () => {
-    write('src/hero/Hero.ts', HERO_SOURCE);
+    write('src/hero/Hero.ts', HERO_SOURCE_ALL);
     write('src/hero/Hero.test.ts', HERO_TEST);
     const result = run('status', '--json');
     expect(result.status).toBe(0);
@@ -374,7 +408,13 @@ describe('status', () => {
       verifiedRate: 0.25,
     });
     expect(Array.isArray(summary.byRepo)).toBe(true);
-    expect(summary.counts).toEqual({ unresolved: 0, conflicts: 0, ignored: 0, errors: 0 });
+    expect(summary.counts).toEqual({
+      unresolved: 0,
+      conflicts: 0,
+      testOnly: 0,
+      ignored: 0,
+      errors: 0,
+    });
     // stdout 里除了 JSON 没有别的文字。
     expect(result.stderr).toContain('已移植 1');
   });

@@ -47,7 +47,10 @@ interface RepoWork {
   readonly javaFiles: Map<string, number>;
 }
 
-/** 声明全部当作已经接上清单的命中；找不到条目的引用不在这里，由调用它的地方另外报出来。 */
+/**
+ * 声明全部当作已经接上清单的命中；找不到条目的引用、只有测试声明而没有源文件声明的条目不在这里，
+ * 由调用它的地方另外报出来（这里留空数组）。
+ */
 export function computeCoverage(
   ledger: Ledger,
   hits: readonly Hit[],
@@ -63,6 +66,7 @@ export function computeCoverage(
     excluded: repos.flatMap((repo) => repo.excludedItems),
     unresolved: [],
     conflicts: repos.flatMap((repo) => repo.conflicts),
+    testOnly: [],
     ignored: [],
     errors: [],
   };
