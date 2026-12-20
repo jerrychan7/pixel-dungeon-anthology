@@ -10,6 +10,12 @@ export interface Node {
   edges(): Iterable<Node>;
 }
 
+// 检查 value 是不是 sample 所在类的实例（sample 的子类实例也算），查过了才把 value 当作 T 用。
+// 泛型在运行时不存在，能拿来比的只有起点。
+function sameTypeAs<T extends Node>(value: Node, sample: T): value is T {
+  return value instanceof sample.constructor;
+}
+
 export class Graph {
   static setPrice<T extends Node>(nodes: Iterable<T>, value: number): void {
     for (const node of nodes) {
@@ -42,9 +48,8 @@ export class Graph {
     }
   }
 
-  static buildPath<T extends Node>(nodes: Iterable<T>, from: T, to: T): T[] | null;
-  static buildPath(nodes: Iterable<Node>, from: Node, to: Node): Node[] | null {
-    const path: Node[] = [];
+  static buildPath<T extends Node>(nodes: Iterable<T>, from: T, to: T): T[] | null {
+    const path: T[] = [];
     let room: Node = from;
     while (room !== to) {
       let min = room.distance();
@@ -58,6 +63,13 @@ export class Graph {
       }
       if (next === null) {
         return null;
+      }
+      // 原版把边节点直接强转成 T，不检查实际类型，类型不对时要等到使用路径的地方才出错。
+      // 这里提前检查：路径里出现和起点不同类的节点就抛错。
+      if (!sameTypeAs(next, from)) {
+        throw new TypeError(
+          `Graph.buildPath：路径里有一个节点不是 ${from.constructor.name} 的实例（以起点的类型为准）。`,
+        );
       }
       path.push(next);
       room = next;

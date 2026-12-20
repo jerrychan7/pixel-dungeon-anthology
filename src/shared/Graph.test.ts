@@ -43,6 +43,39 @@ function connect(a: TestNode, b: TestNode, bidirectional = true): void {
   }
 }
 
+class SpecialTestNode extends TestNode {}
+
+// 和 TestNode 不同类的节点，用来验证 buildPath 会检查路径里节点的类型。
+class OtherNode implements Node {
+  private readonly inner: TestNode;
+
+  constructor(inner: TestNode) {
+    this.inner = inner;
+  }
+
+  distance(): number;
+  distance(value: number): void;
+  distance(value?: number): number | void {
+    if (value === undefined) {
+      return this.inner.distance();
+    }
+    this.inner.distance(value);
+  }
+
+  price(): number;
+  price(value: number): void;
+  price(value?: number): number | void {
+    if (value === undefined) {
+      return this.inner.price();
+    }
+    this.inner.price(value);
+  }
+
+  edges(): Iterable<Node> {
+    return this.inner.edges();
+  }
+}
+
 test('Node 接口暴露距离、价格和边集合', () => {
   const node: Node = new TestNode('a');
   expect(node.distance()).toBe(0);
@@ -225,4 +258,45 @@ test('buildPath 不使用 nodes 集合，只沿节点的 edges 查找', () => {
   expect(path).toHaveLength(2);
   expect(path?.[0]).toBe(b);
   expect(path?.[1]).toBe(c);
+});
+
+test('buildPath 在路径里出现与起点不同类的节点时抛 TypeError', () => {
+  const inner = new TestNode('inner');
+  const b = new TestNode('b');
+  connect(inner, b);
+  inner.distance(2);
+  b.distance(1);
+  const from = new OtherNode(inner);
+  const to = new OtherNode(new TestNode('to'));
+
+  expect(() => Graph.buildPath([], from, to)).toThrow(TypeError);
+  expect(() => Graph.buildPath([], from, to)).toThrow(
+    'Graph.buildPath：路径里有一个节点不是 OtherNode 的实例（以起点的类型为准）。',
+  );
+});
+
+test('buildPath 在路径里的节点是起点所在类的子类实例时照常返回', () => {
+  const a = new TestNode('a');
+  const special = new SpecialTestNode('special');
+  const c = new TestNode('c');
+  connect(a, special);
+  connect(special, c);
+  a.distance(2);
+  special.distance(1);
+  c.distance(0);
+
+  const path = Graph.buildPath([a, special, c], a, c);
+  expect(path).toHaveLength(2);
+  expect(path?.[0]).toBe(special);
+  expect(path?.[1]).toBe(c);
+});
+
+test('buildPath 以起点运行时的类为准：起点是子类实例时，路径里的父类实例也会抛错', () => {
+  const start = new SpecialTestNode('start');
+  const b = new TestNode('b');
+  connect(start, b);
+  start.distance(2);
+  b.distance(1);
+
+  expect(() => Graph.buildPath([], start, new SpecialTestNode('to'))).toThrow(TypeError);
 });
