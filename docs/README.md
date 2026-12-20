@@ -14,4 +14,5 @@
 | [operations/porting-a-unit.md](operations/porting-a-unit.md) | 移植一个单元的步骤：选单元、写调研文档、移植、写测试、审、汇报与提交 |
 | [architecture/tech-stack.md](architecture/tech-stack.md) | 用什么写，界面怎么分 |
 | [architecture/boundaries.md](architecture/boundaries.md) | 架构骨架：分哪几部分、哪部分可以 import 哪部分、目录怎么分（只定到包） |
+| [research/shared-tools.md](research/shared-tools.md) | 共享小工具的原版行为：`Point`、`PointF`、`Rect`、`Graph`、`Signal`、`Callback`、`BArray` 各成员做什么、容易写错的地方 |
 | [roadmap.md](roadmap.md) | 接下来要做的事 |
