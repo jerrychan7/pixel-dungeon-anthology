@@ -1,4 +1,4 @@
-// 对应 [Signal.java](/pd.ignore/original/PD-classes/com/watabou/utils/Signal.java#Signal,add,remove,removeAll,replace,numListeners,dispatch,cancel,Listener,onSignal)。
+// 对应 [Signal.java](/pd.ignore/original/PD-classes/com/watabou/utils/Signal.java#Signal,listeners,canceled,stackMode,add,remove,removeAll,replace,numListeners,dispatch,cancel,Listener,onSignal)。
 
 export interface Listener<T> {
   onSignal(t: T): void;

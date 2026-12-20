@@ -1,4 +1,4 @@
-// 覆盖： [Rect.java](/pd.ignore/original/PD-classes/com/watabou/utils/Rect.java#Rect,width,height,square,set,isEmpty,setEmpty,intersect,union,inside,shrink)。
+// 覆盖： [Rect.java](/pd.ignore/original/PD-classes/com/watabou/utils/Rect.java#Rect,left,top,right,bottom,width,height,square,set,isEmpty,setEmpty,intersect,union,inside,shrink)。
 
 import { expect, test } from 'vitest';
 import { Point } from './Point';

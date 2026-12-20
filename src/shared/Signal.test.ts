@@ -1,4 +1,4 @@
-// 覆盖： [Signal.java](/pd.ignore/original/PD-classes/com/watabou/utils/Signal.java#Signal,add,remove,removeAll,replace,numListeners,dispatch,cancel,Listener,onSignal)。
+// 覆盖： [Signal.java](/pd.ignore/original/PD-classes/com/watabou/utils/Signal.java#Signal,listeners,canceled,stackMode,add,remove,removeAll,replace,numListeners,dispatch,cancel,Listener,onSignal)。
 
 import { expect, test } from 'vitest';
 import { Signal, type Listener } from './Signal';

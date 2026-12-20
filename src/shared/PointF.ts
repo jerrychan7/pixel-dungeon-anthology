@@ -1,4 +1,4 @@
-// 对应 [PointF.java](/pd.ignore/original/PD-classes/com/watabou/utils/PointF.java#PointF,clone,scale,invScale,set,polar,offset,negate,normalize,floor,length,sum,diff,inter,distance,angle,toString)。
+// 对应 [PointF.java](/pd.ignore/original/PD-classes/com/watabou/utils/PointF.java#PointF,PI,PI2,G2R,x,y,clone,scale,invScale,set,polar,offset,negate,normalize,floor,length,sum,diff,inter,distance,angle,toString)。
 
 import { Point } from './Point';
 

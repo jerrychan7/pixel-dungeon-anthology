@@ -1,4 +1,4 @@
-// 对应 [Rect.java](/pd.ignore/original/PD-classes/com/watabou/utils/Rect.java#Rect,width,height,square,set,isEmpty,setEmpty,intersect,union,inside,shrink)。
+// 对应 [Rect.java](/pd.ignore/original/PD-classes/com/watabou/utils/Rect.java#Rect,left,top,right,bottom,width,height,square,set,isEmpty,setEmpty,intersect,union,inside,shrink)。
 
 import { Point } from './Point';
 

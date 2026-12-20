@@ -1,4 +1,4 @@
-// 覆盖： [Point.java](/pd.ignore/original/PD-classes/com/watabou/utils/Point.java#Point,set,clone,scale,offset,equals)。
+// 覆盖： [Point.java](/pd.ignore/original/PD-classes/com/watabou/utils/Point.java#Point,x,y,set,clone,scale,offset,equals)。
 
 import { expect, test } from 'vitest';
 import { Point } from './Point';
