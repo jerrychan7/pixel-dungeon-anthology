@@ -59,4 +59,4 @@
 ## 数值语义备注
 
 - 原版中 `Point`、`Rect` 等使用 Java `int` 运算，`Point.scale` 和 `PointF.floor` 通过显式/隐式强转截断到整数；Java 的整数加乘溢出按补码回绕。[Point.java](/pd.ignore/original/PD-classes/com/watabou/utils/Point.java#Point:54-58) [PointF.java](/pd.ignore/original/PD-classes/com/watabou/utils/PointF.java#PointF:116-118)
-- 原版 `PointF` 的坐标和多数几何计算基于 Java `float`，而 `angle` 先使用双精度 `atan2`；Android 的 `FloatMath` 是单精度数学方法。移植到 JavaScript 的 `number`（双精度）后，中间舍入和字符串格式可能与原版有最后一位差异，需作为待定项确认。[PointF.java](/pd.ignore/original/PD-classes/com/watabou/utils/PointF.java#L20-L21) [PointF.java](/pd.ignore/original/PD-classes/com/watabou/utils/PointF.java#PointF:85-89) [PointF.java](/pd.ignore/original/PD-classes/com/watabou/utils/PointF.java#PointF:142-149)
+- 原版 `PointF` 的坐标和多数几何计算基于 Java `float`（单精度），`angle` 先用双精度 `atan2` 再转回 `float`；Android 的 `FloatMath` 是单精度数学方法。[PointF.java](/pd.ignore/original/PD-classes/com/watabou/utils/PointF.java#L20-L21) [PointF.java](/pd.ignore/original/PD-classes/com/watabou/utils/PointF.java#PointF:85-89) [PointF.java](/pd.ignore/original/PD-classes/com/watabou/utils/PointF.java#PointF:142-149)
