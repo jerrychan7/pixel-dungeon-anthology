@@ -95,6 +95,78 @@ test('isNotOneOf 复用传入的 result 数组并保留长度以外的元素', (
   expect(result).toEqual([true, false, true]);
 });
 
+test('and 在 result 比 a 短时抛 RangeError', () => {
+  expect(() => BArray.and([true, false, true], [true, false, true], [true, false])).toThrow(
+    new RangeError('BArray.and：result 的长度是 2，比需要的长度 3 短。'),
+  );
+});
+
+test('and 在 b 比 a 短时抛 RangeError', () => {
+  expect(() => BArray.and([true, false, true], [true, false], null)).toThrow(
+    new RangeError('BArray.and：b 的长度是 2，比需要的长度 3 短。'),
+  );
+});
+
+test('and 在 b 比 a 长时不抛错，只按 a 的长度计算', () => {
+  expect(BArray.and([true, false], [false, true, true, true], null)).toEqual([false, false]);
+});
+
+test('or 在 result 比 a 短时抛 RangeError', () => {
+  expect(() => BArray.or([true, false, true], [true, false, true], [true, false])).toThrow(
+    new RangeError('BArray.or：result 的长度是 2，比需要的长度 3 短。'),
+  );
+});
+
+test('or 在 b 比 a 短时抛 RangeError', () => {
+  expect(() => BArray.or([true, false, true], [true, false], null)).toThrow(
+    new RangeError('BArray.or：b 的长度是 2，比需要的长度 3 短。'),
+  );
+});
+
+test('or 在 b 比 a 长时不抛错，只按 a 的长度计算', () => {
+  expect(BArray.or([true, false], [true, false, false, false], null)).toEqual([true, false]);
+});
+
+test('not 在 result 比 a 短时抛 RangeError', () => {
+  expect(() => BArray.not([true, false, true], [true, false])).toThrow(
+    new RangeError('BArray.not：result 的长度是 2，比需要的长度 3 短。'),
+  );
+});
+
+test('is 在 result 比 a 短时抛 RangeError', () => {
+  expect(() => BArray.is([1, 2, 3], [true, false], 2)).toThrow(
+    new RangeError('BArray.is：result 的长度是 2，比需要的长度 3 短。'),
+  );
+});
+
+test('isOneOf 在 result 比 a 短时抛 RangeError', () => {
+  expect(() => BArray.isOneOf([1, 2, 3], [true, false], 2, 3)).toThrow(
+    new RangeError('BArray.isOneOf：result 的长度是 2，比需要的长度 3 短。'),
+  );
+});
+
+test('isNot 在 result 比 a 短时抛 RangeError', () => {
+  expect(() => BArray.isNot([1, 2, 3], [true, false], 2)).toThrow(
+    new RangeError('BArray.isNot：result 的长度是 2，比需要的长度 3 短。'),
+  );
+});
+
+test('isNotOneOf 在 result 比 a 短时抛 RangeError', () => {
+  expect(() => BArray.isNotOneOf([1, 2, 3], [true, false], 2, 3)).toThrow(
+    new RangeError('BArray.isNotOneOf：result 的长度是 2，比需要的长度 3 短。'),
+  );
+});
+
+test('抛错时 result 没有被写入，内容和抛错前一样', () => {
+  const shortResult = [false, false];
+  expect(() => BArray.and([true, true, true], [true, true, true], shortResult)).toThrow(RangeError);
+  expect(shortResult).toEqual([false, false]);
+
+  const longEnoughResult = [false, false, false];
+  expect(() => BArray.or([true, true, true], [true], longEnoughResult)).toThrow(RangeError);
+  expect(longEnoughResult).toEqual([false, false, false]);
+});
+
 test('空输入数组对所有运算返回空结果', () => {
   expect(BArray.and([], [], null)).toEqual([]);
   expect(BArray.or([], [], null)).toEqual([]);
