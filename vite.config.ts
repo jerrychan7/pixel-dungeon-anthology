@@ -28,5 +28,9 @@ export default defineConfig({
     include: ['src/**/*.test.ts', 'scripts/**/*.test.ts'],
     // 测试在 Node 里跑，不开浏览器环境。以后要测界面，再给对应用例单独指定环境。
     environment: 'node',
+    // 每个用例、每个钩子最多 30 秒。scripts 下的测试常要启动 Node 子进程跑真实脚本，
+    // 机器忙时会超过默认的 5 秒和 10 秒。判定靠的是断言，放宽上限不会让检查变松。
+    testTimeout: 30_000,
+    hookTimeout: 30_000,
   },
 });

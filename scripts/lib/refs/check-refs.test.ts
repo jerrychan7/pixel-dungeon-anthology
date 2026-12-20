@@ -77,7 +77,7 @@ describe('check-refs.ts 的命令行入口', () => {
     expect(result.status).toBe(2);
     expect(result.stderr).toContain('用法：node scripts/check-refs.ts');
     expect(result.stdout).toBe('');
-  }, 30_000);
+  });
 
   it('不带参数是全量核对，不是用法错误：读不到 upstream.lock.json 时退出码 2 并说明原因', () => {
     const result = run();
@@ -85,7 +85,7 @@ describe('check-refs.ts 的命令行入口', () => {
     expect(result.stderr).toContain('读不了 upstream.lock.json');
     expect(result.stderr).not.toContain('用法');
     expect(result.stdout).toBe('');
-  }, 30_000);
+  });
 });
 
 describe('Java 引用要不要索引', () => {
@@ -117,7 +117,7 @@ describe('Java 引用要不要索引', () => {
     expect(result.status).toBe(1);
     expect(result.stdout).toContain('Java 符号要靠 CodeGraph 索引核对，索引里没有 x.java');
     expect(result.stdout).toContain('1 个错误');
-  }, 30_000);
+  });
 
   it('pd.ignore/ 下的 Java 钉在真实 git 仓库的提交上：只写行号段不报错，带符号项时报没有索引', () => {
     git('.', ['init', '-q']);
