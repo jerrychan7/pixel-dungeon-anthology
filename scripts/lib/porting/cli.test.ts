@@ -1,4 +1,6 @@
 // scripts/porting.ts 的命令行入口：用子进程跑真实的脚本。仓库是临时目录，清单是手写的小样本，不依赖真实的上游仓库。
+// 例外是 status 里有已移植或已验证条目的几条：status 从此还要互查调研文档，要开 pd.ignore/ 下的索引、读钉住提交里的文件内容，
+// 子进程里造不出这些，所以在进程内跑 runStatus，索引和 git 换成假的（见 statusInProcess）。
 import { type SpawnSyncReturns, spawnSync } from 'node:child_process';
 import {
   chmodSync,
@@ -11,7 +13,17 @@ import {
 } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { delimiter, dirname, join } from 'node:path';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { type IndexNode, openIndex } from '../refs/index-reader.ts';
+import { gitBlobs } from '../refs/lock.ts';
+import { runStatus, type Write } from './cli.ts';
+import { summaryJsonOf } from './coverage-report.ts';
+
+vi.mock('../refs/index-reader.ts', () => ({ openIndex: vi.fn() }));
+vi.mock('../refs/lock.ts', async (loadOriginal) => ({
+  ...(await loadOriginal<typeof import('../refs/lock.ts')>()),
+  gitBlobs: vi.fn(),
+}));
 
 const script = join(import.meta.dirname, '..', '..', 'porting.ts');
 
@@ -121,6 +133,8 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  vi.mocked(openIndex).mockReset();
+  vi.mocked(gitBlobs).mockReset();
   rmSync(root, { recursive: true, force: true });
 });
 
@@ -147,6 +161,92 @@ const HERO_TEST = `// 覆盖：[Hero.java](${LINK}#actInteract)。\nimport { it 
 const HERO_SOURCE_ALL = `// 对应 [Hero.java](${LINK}#ready:10-11,actInteract)。\nexport const ready = true;\n`;
 const ACT = `${PREFIX}#actInteract@18`;
 const TEST_ONLY = '只有覆盖声明、没有对应声明的条目';
+
+/** 和 LEDGER 对应的索引节点：互查时从它们现算成员表，再和清单逐项核对。原版两个仓库共用索引，路径前面多出仓库目录名。 */
+const HERO_NODES: readonly IndexNode[] = [
+  {
+    kind: 'file',
+    name: 'Hero.java',
+    qualifiedName: 'src/com/example/Hero.java',
+    startLine: 1,
+    endLine: 36,
+    signature: '',
+  },
+  {
+    kind: 'class',
+    name: 'Hero',
+    qualifiedName: 'com.example::Hero',
+    startLine: 3,
+    endLine: 36,
+    signature: '',
+  },
+  {
+    kind: 'field',
+    name: 'STR',
+    qualifiedName: 'com.example::Hero::STR',
+    startLine: 4,
+    endLine: 4,
+    signature: '',
+  },
+  ...[10, 14].map((line): IndexNode => ({
+    kind: 'method',
+    name: 'ready',
+    qualifiedName: 'com.example::Hero::ready',
+    startLine: line,
+    endLine: line + 1,
+    signature: 'public boolean ready()',
+  })),
+  {
+    kind: 'method',
+    name: 'actInteract',
+    qualifiedName: 'com.example::Hero::actInteract',
+    startLine: 18,
+    endLine: 24,
+    signature: 'public boolean actInteract()',
+  },
+];
+
+/** 钉住提交里的 Hero.java，36 行：互查找类声明结束的那一行时要读它，类体的左花括号在第 3 行。 */
+const HERO_JAVA = [
+  'package com.example;',
+  '',
+  'public class Hero {',
+  '\tpublic String STR;',
+  ...Array.from({ length: 31 }, (_, index) => `\t// 第 ${index + 5} 行`),
+  '}',
+].join('\n');
+
+/**
+ * 在进程内跑 status，输出按 scripts/porting.ts 的 status 拼：--json 时 stdout 只有汇总的 JSON，文字汇总在 stderr。
+ * 先把互查要的东西备好：pd.ignore/original/game 和索引的目录、一篇指到声明过的条目的调研文档、假的索引和 git。
+ */
+async function statusInProcess(
+  json = false,
+): Promise<{ status: number; stdout: string; stderr: string }> {
+  mkdirSync(join(root, 'pd.ignore/original/game'), { recursive: true });
+  mkdirSync(join(root, 'pd.ignore/original/.codegraph'), { recursive: true });
+  write('docs/research/hero.md', `# Hero\n\n见 [Hero.java](${LINK}#ready:10-11,actInteract)。\n`);
+  const indexed = `game/${FILE}`;
+  vi.mocked(openIndex).mockResolvedValue({
+    files: () => [{ path: indexed, contentHash: null }],
+    file: (path) => (path === indexed ? { path, contentHash: null } : null),
+    nodesIn: (path) => (path === indexed ? HERO_NODES : []),
+    nodesInFiles: (paths) =>
+      new Map(paths.map((path) => [path, path === indexed ? HERO_NODES : []])),
+    close: () => {},
+  });
+  vi.mocked(gitBlobs).mockImplementation(
+    (_repoPath, _commit, paths) =>
+      new Map(paths.map((path) => [path, path === FILE ? HERO_JAVA : null])),
+  );
+  const out: string[] = [];
+  const err: string[] = [];
+  const log: Write = json ? (line) => err.push(line) : (line) => out.push(line);
+  const result = await runStatus(root, log);
+  if (json && result.coverage !== null)
+    out.push(JSON.stringify(summaryJsonOf(result.coverage), null, 2));
+  return { status: result.code, stdout: `${out.join('\n')}\n`, stderr: `${err.join('\n')}\n` };
+}
 
 describe('用法', () => {
   it('不带参数、子命令不认识、带多余的参数都打印用法并退出 2', () => {
@@ -309,10 +409,10 @@ describe('status', () => {
     );
   });
 
-  it('源文件头的「对应」算已移植，测试文件头的「覆盖：」算已验证；写出 coverage.json 与 coverage.md', () => {
+  it('源文件头的「对应」算已移植，测试文件头的「覆盖：」算已验证；写出 coverage.json 与 coverage.md', async () => {
     write('src/hero/Hero.ts', HERO_SOURCE_ALL);
     write('src/hero/Hero.test.ts', HERO_TEST);
-    const result = run('status');
+    const result = await statusInProcess();
     expect(result.status).toBe(0);
     expect(result.stdout).toContain('已移植 1');
     expect(result.stdout).toContain('已验证 1');
@@ -330,20 +430,20 @@ describe('status', () => {
     expect(md).toContain(`## ${TEST_ONLY}\n没有。`);
   });
 
-  it('排除的条目不算进分母；排除的条目又有声明时退出 1', () => {
+  it('排除的条目不算进分母；排除的条目又有声明时退出 1', async () => {
     write(
       'docs/porting/exclude.json',
       JSON.stringify([{ repo: REPO, file: FILE, name: 'actInteract', reason: '不在移植范围内' }]),
     );
     write('src/hero/Hero.ts', HERO_SOURCE);
-    const clean = run('status');
+    const clean = await statusInProcess();
     expect(clean.status).toBe(0);
     expect(clean.stdout).toContain('排除 1');
     // 没开始的还有类自己、另一个 ready 重载和字段 STR。
     expect(clean.stdout).toContain('未开始 3');
 
     write('src/hero/Hero.test.ts', HERO_TEST);
-    const conflict = run('status');
+    const conflict = await statusInProcess();
     expect(conflict.status).toBe(1);
     expect(conflict.stdout).toContain('这个条目已经排除（不在移植范围内），这里又声明了它');
     // 这个条目也只有测试的声明：两处各报各的，去掉测试里的这条声明就都没有了。
@@ -396,9 +496,9 @@ describe('status', () => {
     );
   });
 
-  it('源文件声明了、测试没声明不报：那是已移植、还没有验证，退出 0', () => {
+  it('源文件声明了、测试没声明不报：那是已移植、还没有验证，退出 0', async () => {
     write('src/hero/Hero.ts', HERO_SOURCE);
-    const result = run('status');
+    const result = await statusInProcess();
     expect(result.status).toBe(0);
     expect(result.stdout).toContain(`${TEST_ONLY}：0 处`);
     expect(result.stdout).toContain('已移植 1');
@@ -413,10 +513,10 @@ describe('status', () => {
     expect(result.stdout).toContain('已移植 0');
   });
 
-  it('--json：stdout 只有汇总的 JSON，文字汇总挪到 stderr', () => {
+  it('--json：stdout 只有汇总的 JSON，文字汇总挪到 stderr', async () => {
     write('src/hero/Hero.ts', HERO_SOURCE_ALL);
     write('src/hero/Hero.test.ts', HERO_TEST);
-    const result = run('status', '--json');
+    const result = await statusInProcess(true);
     expect(result.status).toBe(0);
     const parsed: unknown = JSON.parse(result.stdout);
     if (!isJsonObject(parsed)) throw new Error(`stdout 不是 JSON 对象：${result.stdout}`);

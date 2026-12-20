@@ -14,7 +14,12 @@ import {
 } from './lock.ts';
 import type { AttributeKind, LedgerItem, TypeKind } from './members.ts';
 import { readDir, type IndexData } from './query.ts';
-import { unavailableMembers, type MemberLookup, openMemberSource } from './repo-members.ts';
+import {
+  unavailableMembers,
+  type FileMembers,
+  type MemberLookup,
+  openMemberSource,
+} from './repo-members.ts';
 import { selectFragment } from './select.ts';
 
 /** 一个上游仓库的 Java 清单，路径相对仓库根；来自钉住的提交，读不到时退回工作区。 */
@@ -184,10 +189,7 @@ export function memberCoverageOf(
   for (const [file, items] of fragments) {
     const members = lookup.membersOf(file);
     if (members === null) continue;
-    const table = { members: members.items, anonymousMethods: members.anonymousMethodSpans };
-    for (const fragment of items)
-      for (const member of selectFragment(table, fragment, 'research').selected)
-        pointed.add(member.id);
+    for (const id of pointedIdsOf(members, items)) pointed.add(id);
     const missing = members.items.filter((item) => !pointed.has(item.id)).map(missingOf);
     if (missing.length > 0) partial.push({ file, missing });
   }
@@ -199,6 +201,23 @@ export function memberCoverageOf(
     unavailable: lookup.unavailable,
     partial,
   };
+}
+
+/**
+ * 指向一个文件的链接按「调研」规则指到了这个文件的哪些成员：返回被指到的成员 id。
+ * 遇到问题不报错，选中了什么就算什么；没有片段的链接（原文是空串）什么都不选。
+ * memberCoverageOf 用它累计一个仓库里被指到的成员；porting status 的互查也用它，两处是同一份判断。
+ */
+export function pointedIdsOf(
+  members: FileMembers,
+  fragments: readonly string[],
+): ReadonlySet<string> {
+  const pointed = new Set<string>();
+  const table = { members: members.items, anonymousMethods: members.anonymousMethodSpans };
+  for (const fragment of fragments)
+    for (const member of selectFragment(table, fragment, 'research').selected)
+      pointed.add(member.id);
+  return pointed;
 }
 
 function missingOf(item: LedgerItem): MissingMember {

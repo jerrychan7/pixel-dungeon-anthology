@@ -1,4 +1,5 @@
 // 覆盖率的报告：porting.ignore/coverage.md、status 在终端打印的汇总、`status --json` 打到 stdout 的内容。
+import { crossCheckMdLines, type CrossCheckResult } from './crosscheck.ts';
 import { itemLabel, percent, shortCommit, table } from './report.ts';
 import { classCountsOf, countsOf } from './status.ts';
 import type {
@@ -69,7 +70,15 @@ const INTRO = [
   '类的进度从它直接声明的方法、字段、常量、枚举常量推：一个都没开始是未开始，做了一部分是进行，全部移植了是完成，全部有测试是已验证；一个方法和属性都没有的类用自己的状态。',
 ].join('\n\n');
 
-export function renderCoverageMd(coverage: Coverage, ledger: Ledger): string {
+/**
+ * coverage.md 的全文。check 是互查的结果：给了就在末尾加那一节（crossCheckMdLines），
+ * 终端上对应的段落是 crossCheckLines。
+ */
+export function renderCoverageMd(
+  coverage: Coverage,
+  ledger: Ledger,
+  check: CrossCheckResult | null = null,
+): string {
   const items = indexItems(ledger);
   return (
     [
@@ -89,6 +98,7 @@ export function renderCoverageMd(coverage: Coverage, ledger: Ledger): string {
           ? ['没有。']
           : coverage.errors.map((error) => `- ${error}`)),
       ],
+      ...(check === null ? [] : [crossCheckMdLines(check)]),
     ]
       .map((block) => block.join('\n'))
       .join('\n\n') + '\n'

@@ -57,7 +57,7 @@
     pnpm run porting status
     pnpm run porting pending --status 已移植 --pkg <路径前缀>
 
-`status` 把声明接到的条目标上状态；`pending --status 已移植` 列出已移植但还没有测试的条目。单元里剩下的这些条目是已知没测的，汇报时要点名。
+`status` 把声明接到的条目标上状态；`pending --status 已移植` 列出已移植但还没有测试的条目。单元里剩下的这些条目是已知没测的，汇报时要点名。`status` 末尾还会互查已移植或已验证的条目有没有被调研文档指到（见[「统计覆盖率」](../porting/README.md#统计覆盖率)）；互查不通过、列出了条目时，回到第 2 步补调研文档，不要绕过它。
 
 做完的标志：`pnpm test` 通过；`pnpm run porting status` 退出码是 0。
 
@@ -66,14 +66,14 @@
 lead 审这个单元：
 
 - 对照 Java 抽读几个文件：「对应」和「覆盖：」没有多报，声明了的条目确实都搬了、都测了。
-- 重跑全部检查：`pnpm run lint`、`pnpm run fmt:check`、`pnpm run typecheck`、`pnpm test`、`pnpm run porting status`。
+- 重跑全部检查：`pnpm run lint`、`pnpm run fmt:check`、`pnpm run typecheck`、`pnpm test`、`pnpm run porting status`。`status` 的互查不通过时（列出了没有调研文档指到的条目），回到第 2 步补调研文档，补完再从头重跑这些检查。
 - 挑几条新测试，把实现临时改错，确认测试会失败，再改回来。测试跟着实现一起写错时，只有这个办法能发现。
 
 做完的标志：审出的问题都改完，检查全部通过。
 
 ## 6 汇报与提交
 
-- 按[汇报](../conventions/workflow.md#汇报)的约定写清三件事：改了什么、验证结果、哪些还没提交。需要用户拍板的事写进汇报，例如第 3 步记下的「原版行为有问题」的那几处怎么处理。等用户同意再提交。
+- 按[汇报](../conventions/workflow.md#汇报)的约定写清三件事：改了什么、验证结果、哪些还没提交。验证结果里写上 `pnpm run porting status` 互查那一句（一共几个条目没有被调研文档指到）；互查不通过时先回到第 2 步补调研文档，补完再汇报。需要用户拍板的事写进汇报，例如第 3 步记下的「原版行为有问题」的那几处怎么处理。等用户同意再提交。
 - 按[提交与推送](../conventions/workflow.md#提交与推送)拆提交。一个单元通常是两笔：调研文档一笔，代码加测试一笔。对原版行为的改动每一处单独一笔，提交信息里写明改了什么、为什么改。
 - 用户没有授权就不推送。
 

@@ -10,9 +10,9 @@ import { repoRootOf } from './lib/refs/lock.ts';
 /** 看用法：这三个参数打到 stdout、退出 0；别的参数不对才打到 stderr、退出 2。 */
 const HELP_ARGS: ReadonlySet<string> = new Set(['help', '--help', '-h']);
 
-function runStatusCommand(repoRoot: string, json: boolean): number {
+async function runStatusCommand(repoRoot: string, json: boolean): Promise<number> {
   // --json 时 stdout 只放 JSON，汇总挪到 stderr。
-  const result = runStatus(repoRoot, json ? console.error : console.log);
+  const result = await runStatus(repoRoot, json ? console.error : console.log);
   if (json && result.coverage !== null)
     process.stdout.write(`${JSON.stringify(summaryJsonOf(result.coverage), null, 2)}\n`);
   return result.code;
@@ -41,8 +41,10 @@ async function main(): Promise<number> {
     const code = await runGenerate(repoRootOf(process.cwd()), console.log);
     return code;
   }
-  if (command === 'status' && (rest.length === 0 || (rest.length === 1 && rest[0] === '--json')))
-    return runStatusCommand(repoRootOf(process.cwd()), rest.length === 1);
+  if (command === 'status' && (rest.length === 0 || (rest.length === 1 && rest[0] === '--json'))) {
+    const code = await runStatusCommand(repoRootOf(process.cwd()), rest.length === 1);
+    return code;
+  }
   console.error(USAGE.join('\n'));
   return 2;
 }

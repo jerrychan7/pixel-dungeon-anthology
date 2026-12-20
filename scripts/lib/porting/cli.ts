@@ -8,6 +8,8 @@ import { loadLock } from '../refs/lock.ts';
 import { repoRelOf } from '../refs/paths.ts';
 import { listSource } from '../refs/scan.ts';
 import { buildLedger } from './build.ts';
+import { crossCheckOf } from './crosscheck-input.ts';
+import { crossCheckLines } from './crosscheck.ts';
 import { renderCoverageMd, statusLines } from './coverage-report.ts';
 import { EXCLUDE_FILE, excludeIds } from './exclude.ts';
 import { headerOf, type ClaimLine } from './headers.ts';
@@ -61,10 +63,12 @@ export async function runGenerate(repoRoot: string, log: Write): Promise<number>
 }
 
 /** 写覆盖率文件并在终端打印汇总；返回退出码和写下去的内容，调用方决定要不要把汇总另打成 JSON。 */
-export function runStatus(
+// 互查要开索引、读钉住提交里的文件内容，所以是异步的：已移植或已验证的条目都要被调研文档指到，
+// 算不了互查时问题记进错误，退出码是 1。汇总打印完以后再打印互查的那一段。
+export async function runStatus(
   repoRoot: string,
   log: Write,
-): { readonly code: number; readonly coverage: CoverageFile | null } {
+): Promise<{ readonly code: number; readonly coverage: CoverageFile | null }> {
   const errors: string[] = [];
   const ledger = loadLedger(repoRoot, errors);
   if (ledger === null) {
@@ -75,9 +79,13 @@ export function runStatus(
   errors.push(...exclusion.errors);
   const collected = collectClaims(repoRoot, ledger);
   errors.push(...collected.errors);
+  // 互查只看状态是已移植或已验证的条目，所以先算出每个条目的状态。
+  const computed = computeCoverage(ledger, collected.hits, exclusion.ids);
+  const check = await crossCheckOf(repoRoot, ledger, computed.items);
+  errors.push(...check.errors);
   // 这里标了 CoverageFile：多写、少写一个字段，typecheck 都会报在这一段上。
   const coverage: CoverageFile = {
-    ...computeCoverage(ledger, collected.hits, exclusion.ids),
+    ...computed,
     unresolved: collected.unresolved,
     ignored: collected.ignored,
     testOnly: collected.testOnly,
@@ -87,14 +95,17 @@ export function runStatus(
   const out = join(repoRoot, OUTPUT_DIR);
   mkdirSync(out, { recursive: true });
   writeFileSync(join(out, COVERAGE_JSON), `${JSON.stringify(coverage, null, 2)}\n`);
-  writeFileSync(join(out, COVERAGE_MD), renderCoverageMd(coverage, ledger));
+  writeFileSync(join(out, COVERAGE_MD), renderCoverageMd(coverage, ledger, check));
   for (const line of statusLines(coverage)) log(line);
   log(`已写入 ${OUTPUT_DIR}/${COVERAGE_JSON} 与 ${OUTPUT_DIR}/${COVERAGE_MD}。`);
+  for (const line of crossCheckLines(check)) log(line);
+  // 互查发现的问题已经推进了 errors；没有被调研文档指到的条目在这里算。
   const bad =
     errors.length +
     coverage.unresolved.length +
     coverage.conflicts.length +
-    coverage.testOnly.length;
+    coverage.testOnly.length +
+    check.unpointed.length;
   return { code: bad === 0 ? 0 : 1, coverage };
 }
 
