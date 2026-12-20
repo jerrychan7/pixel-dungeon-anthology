@@ -18,7 +18,7 @@ The project has just started: the development toolchain is set up, but there is 
 
 The project uses TypeScript 7, Vite 8, Vitest 5, Solid 2, oxlint, oxfmt, and codegraph (which builds code indexes for the upstream Java repositories).
 
-Node.js 22.18 or newer is required (`scripts/check-refs.ts` runs TypeScript directly, which is supported by default since 22.18). The test framework does not support the odd-numbered 23 and 25 releases; use 22, 24, or 26. The package manager is pnpm.
+Node.js 26 or newer is required, and the `engines` field in `package.json` requires the same (`scripts/check-refs.ts` runs TypeScript directly, which Node 26 supports by default). The package manager is pnpm.
 
 ```sh
 pnpm install      # install dependencies

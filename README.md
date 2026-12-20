@@ -18,7 +18,7 @@
 
 用到的工具是 TypeScript 7、Vite 8、Vitest 5、Solid 2、oxlint、oxfmt 和 codegraph（给上游的 Java 仓库建代码索引）。
 
-需要 Node.js 22.18 或更高版本（`scripts/check-refs.ts` 直接跑 TypeScript，22.18 起默认支持）。测试框架不支持 23 和 25 这两个奇数版，请用 22、24 或 26。包管理器用 pnpm。
+需要 Node.js 26 或更高版本，`package.json` 的 `engines` 字段也是这样要求的（`scripts/check-refs.ts` 直接跑 TypeScript，Node 26 默认支持）。包管理器用 pnpm。
 
 ```sh
 pnpm install      # 安装依赖
