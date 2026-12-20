@@ -4,14 +4,14 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { gitTree, pinnedState } from '../refs/lock.ts';
 import { buildLedger, type LedgerBuild } from './build.ts';
 import {
-  openOriginalIndex,
+  openIndex,
   type IndexFileRecord,
   type IndexNode,
-  type OriginalIndex,
-} from './index-reader.ts';
+  type IndexReader,
+} from '../refs/index-reader.ts';
 import { contentHash, gitBlobs, type RepoPin } from './upstream.ts';
 
-vi.mock('./index-reader.ts', () => ({ openOriginalIndex: vi.fn() }));
+vi.mock('../refs/index-reader.ts', () => ({ openIndex: vi.fn() }));
 vi.mock('../refs/lock.ts', async (loadOriginal) => ({
   ...(await loadOriginal<typeof import('../refs/lock.ts')>()),
   pinnedState: vi.fn(),
@@ -79,7 +79,7 @@ function node(
 }
 
 /** 手写的索引，另外记下自己关上了没有。 */
-interface HandIndex extends OriginalIndex {
+interface HandIndex extends IndexReader {
   isClosed(): boolean;
 }
 
@@ -112,14 +112,14 @@ describe('buildLedger', () => {
 
   beforeEach(() => {
     index = handIndex([{ path: INDEXED, contentHash: contentHash(SOURCE) }]);
-    vi.mocked(openOriginalIndex).mockResolvedValue(index);
+    vi.mocked(openIndex).mockResolvedValue(index);
     vi.mocked(pinnedState).mockReturnValue({ kind: 'ok', head: COMMIT, dirtyTracked: false });
     vi.mocked(gitTree).mockReturnValue([README, FILE]);
     vi.mocked(gitBlobs).mockImplementation(() => contentsOf([[FILE, SOURCE]]));
   });
 
   afterEach(() => {
-    vi.mocked(openOriginalIndex).mockReset();
+    vi.mocked(openIndex).mockReset();
     vi.mocked(pinnedState).mockReset();
     vi.mocked(gitTree).mockReset();
     vi.mocked(gitBlobs).mockReset();
@@ -128,7 +128,7 @@ describe('buildLedger', () => {
   it('索引与钉住提交对得上时什么问题都没有，类型的 declEndLine 是类体左花括号所在的那一行', async () => {
     const { ledger, problems } = await build();
     expect(problems).toEqual([]);
-    expect(openOriginalIndex).toHaveBeenCalledWith(INDEX_ROOT);
+    expect(openIndex).toHaveBeenCalledWith(INDEX_ROOT);
     expect(pinnedState).toHaveBeenCalledWith(PIN.repoPath);
     expect(gitTree).toHaveBeenCalledWith(PIN.repoPath, COMMIT);
     // 只读索引里也有的 Java 文件的内容；资源文件不读。
@@ -199,7 +199,7 @@ describe('buildLedger', () => {
       { path: INDEXED, contentHash: contentHash(SOURCE) },
       { path: `game/${REMOVED}`, contentHash: null },
     ]);
-    vi.mocked(openOriginalIndex).mockResolvedValue(index);
+    vi.mocked(openIndex).mockResolvedValue(index);
     vi.mocked(gitTree).mockReturnValue([README, OTHER, FILE]);
     const { ledger, problems } = await build();
     expect(problems).toEqual([

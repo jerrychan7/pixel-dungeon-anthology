@@ -1,9 +1,10 @@
-// 清单条目：条目 id 怎么定，一个 Java 文件的索引节点怎么折成条目（类型、方法、字段与常量），盘点汇总怎么数，排除清单怎么对上条目。
+// 清单里一个 Java 文件的记录怎么从成员拼出来（几种计数、解析不出条目时的问题），盘点汇总怎么数，排除清单怎么对上条目。
+// 成员本身怎么从索引节点里抽出来，见 scripts/lib/refs/java-members.test.ts；这里留下的是要用到清单记录的那些。
 import { describe, expect, it } from 'vitest';
 import { excludeIds } from './exclude.ts';
-import type { IndexNode } from './index-reader.ts';
-import { isAttributeItem } from './kinds.ts';
-import { chainOf, fileItemsOf, itemId, javaFileOf } from './ledger.ts';
+import type { IndexNode } from '../refs/index-reader.ts';
+import { fileItemsOf } from '../refs/java-members.ts';
+import { javaFileOf } from './ledger.ts';
 import { ledgerSummaryLines, renderLedgerMd, repoTotals, sumTotals } from './report.ts';
 import type { ExcludeEntry, Ledger, LedgerRepo } from './types.ts';
 import { groupByExtension } from './upstream.ts';
@@ -175,19 +176,6 @@ function ledgerOf(): Ledger {
   return { repos: [gameRepo(), engineRepo()] };
 }
 
-describe('itemId', () => {
-  it('类型不带行号，方法和属性带起始行', () => {
-    expect(itemId('a/b.java', 'Hero', 3, false)).toBe('a/b.java#Hero');
-    expect(itemId('a/b.java', 'ready', 10, true)).toBe('a/b.java#ready@10');
-    expect(itemId('a/b.java', 'x', 30, true)).toBe('a/b.java#x@30');
-  });
-
-  it('名字链去掉包名后按 :: 拆开', () => {
-    expect(chainOf('com.watabou.pixeldungeon::Room::Door::Type')).toEqual(['Room', 'Door', 'Type']);
-    expect(chainOf('NoPackage')).toEqual(['NoPackage']);
-  });
-});
-
 describe('fileItemsOf', () => {
   const hero = fileItemsOf(HERO_PREFIX, HERO_NODES, HERO_TEXT).items;
   const heroFile = javaFileOf(HERO_PREFIX, HERO, HERO_NODES, HERO_TEXT).record;
@@ -212,87 +200,6 @@ describe('fileItemsOf', () => {
     expect(heroFile.methods).toBe(5);
     expect(heroFile.parsed).toBe(true);
     expect(heroFile.lines).toBe(36);
-  });
-
-  it('属性条目：id 带起始行，owner 是所属类型，枚举常量的种类记成 enumMember', () => {
-    expect(
-      hero
-        .filter(isAttributeItem)
-        .map((item) => [item.kind, item.id.slice(HERO_PREFIX.length + 1), item.owner]),
-    ).toEqual([
-      ['field', 'STR@4', 'Hero'],
-      ['constant', 'TXT@5', 'Hero'],
-      ['enumMember', 'FLAME@33', 'Hero.Kind'],
-      ['enumMember', 'ICE@34', 'Hero.Kind'],
-    ]);
-    expect(hero.find((item) => item.id === `${HERO_PREFIX}#STR@4`)).toEqual({
-      id: `${HERO_PREFIX}#STR@4`,
-      kind: 'field',
-      name: 'STR',
-      owner: 'Hero',
-      startLine: 4,
-      endLine: 4,
-    });
-    expect(itemNamed('STR')).not.toHaveProperty('anonymous');
-    expect(itemNamed('STR')).not.toHaveProperty('declEndLine');
-  });
-
-  it('构造器：名字等于类名，签名以括号开头', () => {
-    expect(hero.find((item) => item.id === `${HERO_PREFIX}#Hero@7`)).toMatchObject({
-      kind: 'method',
-      name: 'Hero',
-      owner: 'Hero',
-      constructor: true,
-      signature: '()',
-      startLine: 7,
-      endLine: 8,
-    });
-    // 同名但不是构造器的那个是类型。
-    expect(hero[0]).toMatchObject({
-      id: `${HERO_PREFIX}#Hero`,
-      kind: 'class',
-      owner: null,
-    });
-    expect(hero[0]).not.toHaveProperty('constructor');
-  });
-
-  it('顶层类型的 owner 是 null，嵌套类型的 owner 是外层类型，方法和属性的 owner 是所属类型', () => {
-    expect(hero[0]).toMatchObject({
-      startLine: 3,
-      endLine: 36,
-      declEndLine: 3,
-      fields: 1,
-      constants: 1,
-      enumMembers: 0,
-    });
-    expect(itemNamed('Doom')).toMatchObject({
-      kind: 'class',
-      owner: 'Hero',
-      startLine: 26,
-      declEndLine: 27,
-    });
-    expect(itemNamed('onDeath')).toMatchObject({ owner: 'Hero.Doom' });
-    expect(itemNamed('Kind')).toMatchObject({
-      kind: 'enum',
-      owner: 'Hero',
-      enumMembers: 2,
-      declEndLine: 32,
-    });
-    expect(itemNamed('actInteract')).toMatchObject({ owner: 'Hero' });
-    expect(itemNamed('TXT')).toMatchObject({ owner: 'Hero' });
-  });
-
-  it('类型上的字段、常量、枚举常量数从它的属性条目数出来，嵌套类型的属性不算外层类型的', () => {
-    expect(hero[0]).toMatchObject({ fields: 1, constants: 1, enumMembers: 0 });
-    expect(itemNamed('Doom')).toMatchObject({ fields: 0, constants: 0, enumMembers: 0 });
-    expect(itemNamed('Kind')).toMatchObject({ enumMembers: 2 });
-  });
-
-  it('签名里的空白归一', () => {
-    const overload = hero.find((item) => item.id === `${HERO_PREFIX}#ready@14`);
-    expect(overload?.kind === 'method' && overload.signature).toBe(
-      'public void ready(boolean flag)',
-    );
   });
 
   it('匿名类和匿名方法不单列，个数记在包住它的方法上', () => {
@@ -320,48 +227,12 @@ describe('fileItemsOf', () => {
     expect(without.record.items.map((item) => item.id)).toEqual(hero.map((item) => item.id));
   });
 
-  it('同一行开始的条目按结束行排：枚举常量和枚举在同一行开始时，单行的常量排在跨多行的枚举前面', () => {
-    // `enum Color { RED, BLUE }` 的枚举跨三行，两个常量各占第 2 行。
-    const nodes: IndexNode[] = [
-      node('file', 'Color.java', 'src/com/example/Color.java', [1, 4]),
-      node('enum', 'Color', 'com.example::Color', [2, 4]),
-      node('enum_member', 'RED', 'com.example::Color::RED', [2, 2]),
-      node('enum_member', 'BLUE', 'com.example::Color::BLUE', [2, 2]),
-      node('method', 'label', 'com.example::Color::label', [3, 3]),
-    ];
-    const { items } = fileItemsOf('a:src/com/example/Color.java', nodes, null);
-    expect(items.map((item) => [item.name, item.startLine, item.endLine])).toEqual([
-      ['RED', 2, 2],
-      ['BLUE', 2, 2],
-      ['Color', 2, 4],
-      ['label', 3, 3],
-    ]);
-  });
-
   it('从类型的起始行起找不到左花括号时报一条问题', () => {
     const nodes = [node('file', 'b.java', 'b.java', [1, 1]), node('class', 'A', 'p::A', [1, 1])];
     const built = javaFileOf('a:b.java', 'b.java', nodes, 'class A');
     expect(built.record.parsed).toBe(true);
     expect(built.record.items[0]).toMatchObject({ declEndLine: null });
     expect(built.problems).toEqual(['b.java：找不到类声明的左花括号：A 第 1–1 行']);
-  });
-
-  it('id 撞上时改带起止行；再撞就记成问题', () => {
-    const doubled: IndexNode[] = [
-      node('class', 'A', 'p::A', [1, 9]),
-      node('field', 'x', 'p::A::x', [3, 3]),
-      node('field', 'x', 'p::A::x', [3, 4]),
-      node('field', 'x', 'p::A::x', [3, 4]),
-    ];
-    const built = fileItemsOf('a:b.java', doubled, 'class A {\n\tint x;\n}\n');
-    expect(built.items.map((item) => item.id)).toEqual([
-      'a:b.java#A',
-      'a:b.java#x@3',
-      'a:b.java#x@3-4',
-      'a:b.java#x@3-4',
-    ]);
-    // 第三个 x 的两种写法都被前面的占了：记一条问题，id 照旧发出去，由自检拦下。
-    expect(built.problems).toEqual(['条目 id 重复：a:b.java#x@3']);
   });
 
   it('一个条目都解析不出来时 parsed 是 false，并报一条问题', () => {

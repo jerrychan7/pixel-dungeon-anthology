@@ -1,7 +1,7 @@
 // 覆盖率：把头注释里的声明接到清单条目上，算出每个条目、每个类型、每个包和每个仓库的进度。
 // 条目的状态看声明：有「覆盖」是已验证，只有「对应」是已移植，在排除清单里是排除，都没有是未开始。
 // 类型的进度从它直接声明的方法、字段、常量、枚举常量推。
-import { isAttributeKind, isTypeItem, isTypeKind } from './kinds.ts';
+import { isAttributeKind, isTypeItem, isTypeKind } from '../refs/kinds.ts';
 import type {
   ClassCounts,
   ClassStatus,

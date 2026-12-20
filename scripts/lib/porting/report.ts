@@ -1,5 +1,5 @@
 // 清单的 Markdown 报告（porting.ignore/ledger.md），和 generate 在终端打印的汇总。
-import { ATTRIBUTE_NAMES, isAttributeItem, isTypeItem } from './kinds.ts';
+import { ATTRIBUTE_NAMES, isAttributeItem, isTypeItem } from '../refs/kinds.ts';
 import type {
   Ledger,
   LedgerItem,

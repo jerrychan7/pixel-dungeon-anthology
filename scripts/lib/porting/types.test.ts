@@ -1,5 +1,6 @@
-// types.ts 是 ledger.json 与 coverage.json 唯一的数据结构说明：这里用 typescript6 把它解析成语法树，
-// 逐个核对每个类型声明、每个属性签名上面都有一句非空的 JSDoc，包括类型字面量里嵌套的属性。
+// types.ts（加上 scripts/lib/refs/members.ts 里条目的形状）是 ledger.json 与 coverage.json 唯一的数据结构说明：
+// 这里用 typescript6 把这两个文件解析成语法树，逐个核对每个类型声明、每个属性签名上面都有一句非空的 JSDoc，
+// 包括类型字面量里嵌套的属性。
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import ts from 'typescript6';
@@ -20,6 +21,7 @@ interface Collected {
 }
 
 const FILE = join(import.meta.dirname, 'types.ts');
+const MEMBERS = join(import.meta.dirname, '..', 'refs', 'members.ts');
 
 /** JSDoc 的正文：去掉首尾的注释符号，每行开头的星号和空白也去掉。 */
 function bodyOf(comment: string): string {
@@ -84,8 +86,11 @@ function undocumented(docs: readonly Doc[]): string[] {
   return docs.filter((doc) => doc.doc === '').map((doc) => `${doc.name}（第 ${doc.line} 行）`);
 }
 
-describe('types.ts：每个类型、每个属性都有一句非空的 JSDoc', () => {
-  const { types, properties } = collect(FILE, readFileSync(FILE, 'utf8'));
+describe('types.ts 与 refs/members.ts：每个类型、每个属性都有一句非空的 JSDoc', () => {
+  const here = collect(FILE, readFileSync(FILE, 'utf8'));
+  const members = collect(MEMBERS, readFileSync(MEMBERS, 'utf8'));
+  const types = [...here.types, ...members.types];
+  const properties = [...here.properties, ...members.properties];
 
   it('每个 interface 与 type 别名上面都有说明', () => {
     expect(types.map((type) => type.name)).toEqual(

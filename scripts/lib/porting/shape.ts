@@ -5,7 +5,7 @@
 // 另外核对两处：清单里的类型条目要有 declEndLine；清单和覆盖率里每个条目的 kind 都要是认识的种类。
 // 旧代码生成的文件缺这两样，命令照常退出 0、比例按旧的样子算，不会有人发现，所以在这里拦下来。
 // 不用 as：收窄靠类型守卫。形状不对时每处记一句，写法如「repos[0]: 缺少必填的属性 commit」。
-import { isAttributeKind, isTypeKind } from './kinds.ts';
+import { isAttributeKind, isTypeKind } from '../refs/kinds.ts';
 import type { CoverageFile, ItemStatus, Ledger } from './types.ts';
 
 /** 核对时用到的 JSON 值的种类。 */

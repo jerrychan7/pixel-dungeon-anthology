@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { delimiter, dirname, join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { excludeIds } from './exclude.ts';
-import { isTypeKind } from './kinds.ts';
+import { isTypeKind } from '../refs/kinds.ts';
 import { QUERY_COMMANDS, runQuery } from './query.ts';
 import { isLedger } from './shape.ts';
 import { computeCoverage, type Hit } from './status.ts';

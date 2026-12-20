@@ -1,7 +1,7 @@
 // 查询子命令：show、find、pending。读 ledger.json 与 coverage.json 时在 load.ts 里核对形状。
 // 参数解析在这里，分派在 scripts/porting.ts。打印都经过 io 传进来的函数：--json 时 stdout 上只有 JSON，其余的文字都到 stderr。
 import { loadCoverage, loadLedger } from './load.ts';
-import { ATTRIBUTE_NAMES, isAttributeItem } from './kinds.ts';
+import { ATTRIBUTE_NAMES, isAttributeItem } from '../refs/kinds.ts';
 import {
   itemDepth,
   itemLabel,

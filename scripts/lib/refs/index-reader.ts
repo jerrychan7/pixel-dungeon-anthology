@@ -1,4 +1,5 @@
-// 只读打开原版两个仓库共用的 CodeGraph 索引（pd.ignore/original），取文件列表、每个文件的声明节点和内容哈希。
+// 只读打开 pd.ignore/ 下一个仓库目录的 CodeGraph 索引，取文件列表、每个文件的声明节点和内容哈希。
+// 原版两个仓库共用 pd.ignore/original 下这一个索引，其余仓库各用自己目录下的索引；索引位置见 upstream.ts 的 indexRootOf。
 // 不写索引、不跑同步；索引与钉住提交是否一致由 generate 用内容哈希判断。
 import { createRequire } from 'node:module';
 
@@ -20,7 +21,7 @@ export interface IndexFileRecord {
   readonly contentHash: string | null;
 }
 
-export interface OriginalIndex {
+export interface IndexReader {
   files(): readonly IndexFileRecord[];
   /** 文件不在索引里时返回 null。 */
   file(relativePath: string): IndexFileRecord | null;
@@ -41,7 +42,7 @@ interface CodeGraphStatic {
   open(projectRoot: string, options?: { readonly readOnly?: boolean }): Promise<unknown>;
 }
 
-export async function openOriginalIndex(indexRoot: string): Promise<OriginalIndex> {
+export async function openIndex(indexRoot: string): Promise<IndexReader> {
   const { CodeGraph } = loadCodeGraphModule();
   if (!CodeGraph.isInitialized(indexRoot)) throw new Error(`${indexRoot} 下没有 .codegraph 索引`);
   let opened: unknown;

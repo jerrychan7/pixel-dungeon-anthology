@@ -1,10 +1,10 @@
 // 覆盖率：声明接到条目上以后，条目、类型、包和仓库各是什么状态，比例怎么算；字段与常量和方法一样算条目。
 import { describe, expect, it } from 'vitest';
 import { summaryJsonOf, statusLines, renderCoverageMd } from './coverage-report.ts';
-import type { IndexNode } from './index-reader.ts';
+import type { IndexNode } from '../refs/index-reader.ts';
 import { excludeIds } from './exclude.ts';
 import { javaFileOf } from './ledger.ts';
-import { isAttributeItem } from './kinds.ts';
+import { isAttributeItem } from '../refs/kinds.ts';
 import {
   classCountsOf,
   computeCoverage,

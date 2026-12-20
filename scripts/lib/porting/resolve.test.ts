@@ -2,7 +2,7 @@
 // 字段、常量、枚举常量也是条目：链接片段里写名字时选中同名的（「含 a()」只选方法），
 // 行号段落在声明行里时选中最里层的那个。
 import { describe, expect, it } from 'vitest';
-import type { IndexNode } from './index-reader.ts';
+import type { IndexNode } from '../refs/index-reader.ts';
 import { javaFileOf } from './ledger.ts';
 import { parseRefs, type ParsedRef } from './headers.ts';
 import { createLookup, type Lookup, type Place, type Selection } from './resolve.ts';

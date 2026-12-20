@@ -1,5 +1,5 @@
-// 条目的种类：一个条目是类型、方法，还是属性（字段、常量、枚举常量）。建清单、算状态、打印的代码都靠这里分辨。
-import type { LedgerItem, AttributeItem, AttributeKind, TypeItem, TypeKind } from './types.ts';
+// 条目的种类：一个条目是类型、方法，还是属性（字段、常量、枚举常量）。建清单、算状态、算调研覆盖、打印的代码都靠这里分辨。
+import type { LedgerItem, AttributeItem, AttributeKind, TypeItem, TypeKind } from './members.ts';
 
 /** 索引里字段、常量、枚举常量的节点种类。 */
 export type IndexAttributeKind = 'field' | 'constant' | 'enum_member';

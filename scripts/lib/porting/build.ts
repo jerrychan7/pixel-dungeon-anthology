@@ -1,11 +1,11 @@
 // generate 的主体：核对索引与钉住提交的文件树，把每个 Java 文件的索引节点折成清单条目。
 import { gitTree, pinnedState, type PinnedState } from '../refs/lock.ts';
 import {
-  openOriginalIndex,
+  openIndex,
   type IndexFileRecord,
   type IndexNode,
-  type OriginalIndex,
-} from './index-reader.ts';
+  type IndexReader,
+} from '../refs/index-reader.ts';
 import { javaFileOf } from './ledger.ts';
 import {
   contentHash,
@@ -27,7 +27,7 @@ export async function buildLedger(
   pins: readonly RepoPin[],
   indexRoot: string,
 ): Promise<LedgerBuild> {
-  const index = await openOriginalIndex(indexRoot);
+  const index = await openIndex(indexRoot);
   try {
     const problems: string[] = [];
     const repos = pins.map((pin) => repoOf(pin, index, problems));
@@ -37,7 +37,7 @@ export async function buildLedger(
   }
 }
 
-function repoOf(pin: RepoPin, index: OriginalIndex, problems: string[]): LedgerRepo {
+function repoOf(pin: RepoPin, index: IndexReader, problems: string[]): LedgerRepo {
   const state = pinnedState(pin.repoPath);
   const readable = state.kind === 'ok';
   const tree = readable ? gitTree(pin.repoPath, pin.commit) : null;
@@ -70,7 +70,7 @@ function repoOf(pin: RepoPin, index: OriginalIndex, problems: string[]): LedgerR
   };
 }
 
-function indexedUnder(index: OriginalIndex, prefix: string): Map<string, IndexFileRecord> {
+function indexedUnder(index: IndexReader, prefix: string): Map<string, IndexFileRecord> {
   const indexed = new Map<string, IndexFileRecord>();
   for (const record of index.files())
     if (record.path.startsWith(prefix)) indexed.set(record.path.slice(prefix.length), record);
@@ -78,7 +78,7 @@ function indexedUnder(index: OriginalIndex, prefix: string): Map<string, IndexFi
 }
 
 function nodesFor(
-  index: OriginalIndex,
+  index: IndexReader,
   prefix: string,
   file: string,
   indexed: ReadonlyMap<string, IndexFileRecord>,
