@@ -27,7 +27,7 @@ pnpm test         # run tests
 pnpm run lint     # lint (oxlint and reference checks)
 pnpm run fmt      # reformat files to the project's style
 pnpm run refs     # check references in docs and source comments
-pnpm run refs -- coverage <repo>     # list the Java files in one repo not yet covered by research docs
+pnpm run refs -- coverage <repo>     # list the Java files in one repo not yet referenced by research docs, and the members of referenced files not yet pointed to
 pnpm run md-graph # query docs section by section (md-graph subcommands)
 pnpm run build    # type-check, then bundle into dist/
 ```
@@ -64,6 +64,8 @@ Setup steps:
      (cd "pd.ignore/$d" && pnpm exec codegraph init --yes --local-only)
    done
    ```
+
+   Each index lives in the `.codegraph/` directory inside the repository's own directory and records the file contents at the time it was built. After switching a repository to another commit, for example after updating [`upstream.lock.json`](upstream.lock.json), run `pnpm exec codegraph sync` in that same directory so the index catches up with the new content. `init` only builds an index the first time and does nothing to an index that already exists. If an index is broken, delete its `.codegraph/` directory and build it again with the command above.
 
 ## License
 

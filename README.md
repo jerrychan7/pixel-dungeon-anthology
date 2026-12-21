@@ -27,7 +27,7 @@ pnpm test         # 跑测试
 pnpm run lint     # 静态检查（oxlint 与引用核对）
 pnpm run fmt      # 按项目配置自动排版
 pnpm run refs     # 核对文档与源码注释里的引用
-pnpm run refs -- coverage <仓库>     # 列出某仓库还没被调研文档覆盖的 Java 文件
+pnpm run refs -- coverage <仓库>     # 列出某仓库里还没被调研文档引用的 Java 文件，和被引用的文件里还没被指到的成员
 pnpm run md-graph # 按小节查询文档（md-graph 子命令）
 pnpm run build    # 类型检查加打包，产物在 dist/
 ```
@@ -64,6 +64,8 @@ pnpm run build    # 类型检查加打包，产物在 dist/
      (cd "pd.ignore/$d" && pnpm exec codegraph init --yes --local-only)
    done
    ```
+
+   索引建在各仓库自己目录下的 `.codegraph/` 里，记的是建索引时文件的内容。以后把某个仓库切到别的提交，例如更新 [`upstream.lock.json`](upstream.lock.json) 之后，要在同一个目录里运行 `pnpm exec codegraph sync`，让索引跟上新的内容。`init` 只管第一次建索引，对已经建好的索引不做任何事。索引坏了就删掉那个 `.codegraph/` 目录，再按上面的命令建一次。
 
 ## 许可证
 
