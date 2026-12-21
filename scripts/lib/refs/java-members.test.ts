@@ -3,6 +3,7 @@
 import { describe, expect, it } from 'vitest';
 import type { IndexNode } from './index-reader.ts';
 import { isAttributeItem } from './kinds.ts';
+import type { MethodItem } from './members.ts';
 import { chainOf, fileItemsOf, itemId } from './java-members.ts';
 
 const GAME = 'original/game';
@@ -172,6 +173,36 @@ describe('fileItemsOf', () => {
     expect(hero[0]).not.toHaveProperty('constructor');
   });
 
+  it('与类型同名、但签名里有返回类型的方法不算构造器：只有签名以括号开头的才算', () => {
+    const nodes: readonly IndexNode[] = [
+      node('file', 'Hero.java', 'src/com/example/Hero.java', [1, 4]),
+      node('class', 'Hero', 'com.example::Hero', [1, 4], 'public class Hero'),
+      // 工厂方法：名字和类型相同，索引里记的签名带返回类型。
+      node('method', 'Hero', 'com.example::Hero::Hero', [2, 2], 'public static Hero()'),
+      // 真正的构造器：索引里记的签名只有括号部分。
+      node('method', 'Hero', 'com.example::Hero::Hero', [3, 3], '()'),
+    ];
+    const items = fileItemsOf(
+      HERO_PREFIX,
+      nodes,
+      [
+        'class Hero {',
+        '  public static Hero() { return new Hero(); }',
+        '  Hero() {}',
+        '}',
+        '',
+      ].join('\n'),
+    ).items;
+    expect(
+      items
+        .filter((item): item is MethodItem => item.kind === 'method')
+        .map((item) => [item.signature, item.constructor]),
+    ).toEqual([
+      ['public static Hero()', false],
+      ['()', true],
+    ]);
+  });
+
   it('顶层类型的 owner 是 null，嵌套类型的 owner 是外层类型，方法和属性的 owner 是所属类型', () => {
     expect(hero[0]).toMatchObject({
       startLine: 3,
@@ -208,6 +239,25 @@ describe('fileItemsOf', () => {
     const overload = hero.find((item) => item.id === `${HERO_PREFIX}#ready@14`);
     expect(overload?.kind === 'method' && overload.signature).toBe(
       'public void ready(boolean flag)',
+    );
+  });
+
+  it('签名里逗号前的空白去掉，逗号后的留一个空格；换行、制表符、连续空白都当一个空格', () => {
+    const [item] = fileItemsOf(
+      HERO_PREFIX,
+      [
+        node(
+          'method',
+          'act',
+          'com.example::Hero::act',
+          [40, 41],
+          'public void act( float x ,\tint y ,  boolean flag )',
+        ),
+      ],
+      null,
+    ).items;
+    expect(item?.kind === 'method' && item.signature).toBe(
+      'public void act(float x, int y, boolean flag)',
     );
   });
 

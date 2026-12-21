@@ -1,5 +1,7 @@
 // 清单的 Markdown 报告（porting.ignore/ledger.md），和 generate 在终端打印的汇总。
-import { ATTRIBUTE_NAMES, isAttributeItem, isTypeItem } from '../refs/kinds.ts';
+// 条目在句子里怎么写（itemLabel、lineRange）在 label.ts，这里原样再导出，原来从这里引它们的不用改。
+import { isAttributeItem, isTypeItem } from '../refs/kinds.ts';
+import { itemLabel } from './label.ts';
 import type {
   Ledger,
   LedgerItem,
@@ -7,10 +9,11 @@ import type {
   LedgerRepo,
   ResourceGroup,
   TypeItem,
-  TypeKind,
 } from './types.ts';
 import { packageOf } from './status.ts';
 import { UPSTREAM_DIR } from '../refs/lock.ts';
+
+export { itemLabel, lineRange } from './label.ts';
 
 export function shortCommit(commit: string): string {
   return commit.slice(0, 7);
@@ -19,11 +22,6 @@ export function shortCommit(commit: string): string {
 /** 0 到 1 的比例写成百分数，保留两位小数。 */
 export function percent(rate: number): string {
   return `${(rate * 100).toFixed(2)}%`;
-}
-
-/** 行号段的写法：起止相同只写一个数。 */
-export function lineRange(start: number, end: number): string {
-  return start === end ? `L${start}` : `L${start}–${end}`;
 }
 
 /** 指向上游文件的链接：路径从仓库根写起。 */
@@ -308,20 +306,6 @@ export function itemText(item: LedgerItem): string {
   const counts = isTypeItem(item) ? attributeParts(item) : [];
   const parts = [...counts, item.anonymous === 0 ? '' : `匿名类及方法 ${item.anonymous}`];
   return itemLabel(item) + suffix(parts, '；', '、');
-}
-
-/** 条目的名字与行号段：方法写名字，构造器写「构造器」，类型和属性前面带种类。 */
-export function itemLabel(item: LedgerItem): string {
-  const range = lineRange(item.startLine, item.endLine);
-  if (item.kind === 'method')
-    return item.constructor ? `构造器 ${range} \`${item.signature}\`` : `\`${item.name}\` ${range}`;
-  const label = isAttributeItem(item) ? ATTRIBUTE_NAMES[item.kind] : typeLabel(item.kind);
-  return `${label} \`${item.name}\` ${range}`;
-}
-
-/** 类型的种类名：类、接口、枚举。 */
-function typeLabel(kind: TypeKind): string {
-  return kind === 'class' ? '类' : kind === 'interface' ? '接口' : '枚举';
 }
 
 function attributeParts(item: TypeItem): string[] {

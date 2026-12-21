@@ -68,6 +68,17 @@ describe('行号段：调研规则', () => {
     expect(ids(selectFragment(nested, 'L13-L14', 'research').selected)).toEqual(['inner']);
   });
 
+  it('两个方法的起始行相同、都包住行号段时取行段小的那个，不管它在表里的先后', () => {
+    const wide = member('wide', 'method', 'foo', [10, 20]);
+    const narrow = member('narrow', 'method', 'bar', [10, 12]);
+    // 行段小的排在后面、和排在前面，都选行段小的。
+    for (const members of [
+      [wide, narrow],
+      [narrow, wide],
+    ])
+      expect(ids(selectLineRange({ members }, [11, 11], 'research').selected)).toEqual(['narrow']);
+  });
+
   it('比方法大（哪怕只多出一行）什么都不选，也不记问题', () => {
     // 第 10 行是 ready 前面的空行。
     expect(research('L10-L12')).toEqual({ selected: [], problems: [] });
@@ -108,6 +119,12 @@ describe('行号段：调研规则', () => {
     };
     expect(ids(selectFragment(unreadable, 'L40-L41', 'research').selected)).toEqual(['field:x']);
     expect(ids(selectFragment(unreadable, 'L40', 'research').selected)).toEqual([]);
+    // 盖住整个类型的行号段也不行，写成「名字:行号段」也不行：读不到类声明结束行，这个类型就没有可用的行段。
+    expect(ids(selectFragment(unreadable, 'L40-L44', 'research').selected)).toEqual(['field:x']);
+    expect(selectFragment(unreadable, 'Mob:40-44', 'research')).toEqual({
+      selected: [],
+      problems: [{ kind: 'nameNotFound', raw: 'Mob', range: [40, 44], methodsOnly: false }],
+    });
   });
 
   it('枚举声明和枚举常量各算各的', () => {
@@ -178,8 +195,29 @@ describe('名字：调研规则', () => {
     expect(research('ready').problems).toEqual([]);
   });
 
-  it('名字后面带一对空括号也算这个名字', () => {
-    expect(ids(research('ready()').selected)).toEqual(['method:ready#1', 'method:ready#2']);
+  it('名字后面带一对空括号不算这个名字：名字要和成员的名字一字不差', () => {
+    expect(research('ready()')).toEqual({
+      selected: [],
+      problems: [{ kind: 'nameNotFound', raw: 'ready()', range: null, methodsOnly: false }],
+    });
+    // 带行号段也一样。
+    expect(research('ready():15-16').problems).toEqual([
+      { kind: 'nameNotFound', raw: 'ready()', range: [15, 16], methodsOnly: false },
+    ]);
+  });
+
+  it('名字要整个相同：是别的成员名的前缀、或者大小写不同，都不算', () => {
+    const prefixed: MemberTable<TestMember> = {
+      members: [
+        member('method:scale', 'method', 'scale', [50, 52]),
+        member('method:scaleX', 'method', 'scaleX', [54, 56]),
+      ],
+    };
+    expect(ids(selectFragment(prefixed, 'scale', 'research').selected)).toEqual(['method:scale']);
+    expect(research('hero')).toEqual({
+      selected: [],
+      problems: [{ kind: 'nameNotFound', raw: 'hero', range: null, methodsOnly: false }],
+    });
   });
 
   it('字段、常量、枚举常量、类声明都一样按名字选', () => {
@@ -209,6 +247,21 @@ describe('名字：调研规则', () => {
       ],
     };
     expect(ids(selectFragment(nested, 'foo:13-14', 'research').selected)).toEqual(['inner']);
+  });
+
+  it('同名的成员起始行相同、都包含行号段时，调研规则取行段小的那个，不管它在表里的先后；声明规则同名的都要', () => {
+    const wide = member('wide', 'method', 'foo', [10, 20]);
+    const narrow = member('narrow', 'method', 'foo', [10, 12]);
+    for (const members of [
+      [wide, narrow],
+      [narrow, wide],
+    ])
+      expect(ids(selectName({ members }, 'foo', [11, 11], 'research').selected)).toEqual([
+        'narrow',
+      ]);
+    expect(
+      ids(selectName({ members: [wide, narrow] }, 'foo', [11, 11], 'declaration').selected),
+    ).toEqual(['wide', 'narrow']);
   });
 
   it('名字带行号段，没有同名成员的行段包含它时不选，记 nameNotFound', () => {
@@ -270,6 +323,18 @@ describe('片段', () => {
 });
 
 describe('声明规则（源文件头的「对应」「覆盖：」声明）', () => {
+  it('声明规则下名字后面带一对空括号算这个名字：「含 a()、b()」的写法', () => {
+    expect(ids(declaration('ready()').selected)).toEqual(['method:ready#1', 'method:ready#2']);
+    // 与类同名的构造器：去掉括号以后同名的类声明和构造器都算。
+    expect(ids(declaration('Hero()').selected)).toEqual(['class:Hero', 'method:Hero']);
+    // 「含」里的名字只选方法和构造器，括号照样去掉。
+    expect(
+      ids(selectName(TABLE, 'Hero()', null, 'declaration', { methodsOnly: true }).selected),
+    ).toEqual(['method:Hero']);
+    // 调研规则下同样的写法什么都选不到。
+    expect(research('ready()').selected).toEqual([]);
+  });
+
   it('整个落在行号段里的成员都算，类型的行段是整个类，不是只有类声明', () => {
     expect(ids(declaration('L5-L7').selected)).toEqual(['field:STR', 'constant:TXT', 'field:pos']);
     expect(ids(declaration('Hero:3-36').selected)).toEqual(['class:Hero']);
@@ -293,6 +358,17 @@ describe('声明规则（源文件头的「对应」「覆盖：」声明）', (
     expect(declaration('L29')).toEqual({ selected: [TABLE.members[8]], problems: [] });
     // 第 38 行是类体末尾的空行，整个在类 Hero 里面，算 Hero。
     expect(declaration('L38')).toEqual({ selected: [TABLE.members[0]], problems: [] });
+  });
+
+  it('两个成员的起始行相同、都包住行号段时，取排在表前面的那个，不看行段大小', () => {
+    const wide = member('wide', 'method', 'foo', [10, 20]);
+    const narrow = member('narrow', 'method', 'bar', [10, 12]);
+    const table = { members: [wide, narrow] };
+    expect(ids(selectLineRange(table, [11, 11], 'declaration').selected)).toEqual(['wide']);
+    // 调换先后：行段小的 narrow 排在前面也不因此选它，还是选排在表前面的那个。
+    expect(
+      ids(selectLineRange({ members: [narrow, wide] }, [11, 11], 'declaration').selected),
+    ).toEqual(['narrow']);
   });
 
   it('一个成员都没整个落在里面、但有成员被盖住一部分时只记 partlyCovered，不选；类型被盖住一部分也算', () => {

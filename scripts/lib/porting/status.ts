@@ -2,6 +2,7 @@
 // 条目的状态看声明：有「覆盖」是已验证，只有「对应」是已移植，在排除清单里是排除，都没有是未开始。
 // 类型的进度从它直接声明的方法、字段、常量、枚举常量推。
 import { isAttributeKind, isTypeItem, isTypeKind } from '../refs/kinds.ts';
+import { itemTitle } from './label.ts';
 import type {
   ClassCounts,
   ClassStatus,
@@ -133,7 +134,8 @@ function coverageOfItem(work: RepoWork, item: LedgerItem, file: LedgerJavaFile):
     for (const source of sources)
       work.conflicts.push({
         ...source,
-        message: `这个条目已经排除（${reason}），这里又声明了它`,
+        // 和「接不上」的报错一样，开头写明是哪个文件里的哪个条目。
+        message: `${file.file} ${itemTitle(item)} 已经排除（${reason}），这里又声明了它`,
       });
     // 被排除的条目不带声明它的位置：那些位置已经记成冲突了。
     return coverage;

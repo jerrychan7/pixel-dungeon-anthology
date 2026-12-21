@@ -1,7 +1,24 @@
 // 上游仓库的路径规则与 git 调用环境的测试：仓库键怎样对应仓库目录和索引；复现 git 钩子把 GIT_INDEX_FILE、GIT_DIR 传进来的场景，读钉住提交与看仓库状态都不能受外层仓库的索引影响。
-import { join } from 'node:path';
-import { describe, expect, it } from 'vitest';
-import { gitShow, indexPathOf, locateRepo, pinnedState, splitUpstreamPath } from './lock.ts';
+// 钉住提交的文件树和文件内容在临时目录里现建的一个 git 仓库上核对。
+import { execFileSync } from 'node:child_process';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { delimiter, dirname, join } from 'node:path';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import {
+  contentHash,
+  gitBlobs,
+  gitEnv,
+  gitShow,
+  gitType,
+  gitTree,
+  headOf,
+  indexPathOf,
+  locateRepo,
+  pinnedState,
+  repoRootOf,
+  splitUpstreamPath,
+} from './lock.ts';
 
 const repoRoot = join(import.meta.dirname, '..', '..', '..');
 const upstream = join(repoRoot, 'pd.ignore', 'original', 'pixel-dungeon');
@@ -16,12 +33,14 @@ describe('仓库键、仓库目录与索引', () => {
       repoKey: 'espd',
       repoPath: join(root, 'pd.ignore', 'espd'),
       indexRoot: join(root, 'pd.ignore', 'espd'),
+      indexDir: 'pd.ignore/espd',
       indexPrefix: '',
     });
     expect(locateRepo(root, 'original/PD-classes')).toEqual({
       repoKey: 'original/PD-classes',
       repoPath: join(root, 'pd.ignore', 'original', 'PD-classes'),
       indexRoot: join(root, 'pd.ignore', 'original'),
+      indexDir: 'pd.ignore/original',
       indexPrefix: 'PD-classes/',
     });
   });
@@ -31,6 +50,16 @@ describe('仓库键、仓库目录与索引', () => {
       'pixel-dungeon/X.java',
     );
     expect(indexPathOf(locateRepo(root, 'espd'), 'app/X.java')).toBe('app/X.java');
+  });
+
+  it('名字以 original 开头、但不是 original 这个目录的仓库按普通仓库算：索引在自己的目录下，路径前面不加目录名', () => {
+    expect(locateRepo(root, 'original-x')).toEqual({
+      repoKey: 'original-x',
+      repoPath: join(root, 'pd.ignore', 'original-x'),
+      indexRoot: join(root, 'pd.ignore', 'original-x'),
+      indexDir: 'pd.ignore/original-x',
+      indexPrefix: '',
+    });
   });
 
   it('pd.ignore/ 下的一路路径拆成仓库键和仓库里的路径；不在 pd.ignore/ 下，或者是 pd.ignore、pd.ignore/original 这两个目录自己时是 null', () => {
@@ -55,7 +84,159 @@ describe('仓库键、仓库目录与索引', () => {
   });
 });
 
-describe('嵌套仓库的 git 调用用干净环境', () => {
+/** 在临时目录里建一个 git 仓库并提交 files 里的文件；内容给字节时原样写进去。 */
+function gitRepo(files: readonly (readonly [string, string | Uint8Array])[]): {
+  dir: string;
+  commit: string;
+} {
+  const dir = mkdtempSync(join(tmpdir(), 'refs-lock-'));
+  const git = (...args: string[]): string =>
+    execFileSync(
+      'git',
+      [
+        '-C',
+        dir,
+        '-c',
+        'user.name=test',
+        '-c',
+        'user.email=test@example.com',
+        '-c',
+        'commit.gpgsign=false',
+        ...args,
+      ],
+      { encoding: 'utf8', env: gitEnv(), stdio: ['ignore', 'pipe', 'ignore'] },
+    ).trim();
+  git('init', '-q');
+  for (const [file, content] of files) {
+    mkdirSync(dirname(join(dir, file)), { recursive: true });
+    writeFileSync(join(dir, file), content);
+  }
+  git('add', '.');
+  git('commit', '-q', '-m', 'init');
+  return { dir, commit: git('rev-parse', 'HEAD') };
+}
+
+describe('钉住提交的文件树和文件内容（临时目录里现建的 git 仓库）', () => {
+  // Bad.java 的第 3、4 个字节不是合法的 UTF-8。
+  const BAD = new Uint8Array([0x63, 0x6c, 0xff, 0xfe, 0x0a]);
+  const NO_COMMIT = '0'.repeat(40);
+  let repo: { dir: string; commit: string };
+
+  beforeEach(() => {
+    repo = gitRepo([
+      ['src/A.java', 'class A {}\n'],
+      ['src/Bad.java', BAD],
+    ]);
+  });
+
+  afterEach(() => {
+    rmSync(repo.dir, { recursive: true, force: true });
+  });
+
+  it('文件清单来自提交里的树，不来自工作区：提交以后在工作区里删掉的照样列，没提交的不列', () => {
+    rmSync(join(repo.dir, 'src/A.java'));
+    mkdirSync(join(repo.dir, 'src/b'));
+    writeFileSync(join(repo.dir, 'src/b/B.java'), 'class B {}\n');
+    expect(gitTree(repo.dir, repo.commit)).toEqual(['src/A.java', 'src/Bad.java']);
+  });
+
+  it('一次读出几个文件：提交里没有的、内容不是 UTF-8 的都是 null，不按替换字符解析成别的内容', () => {
+    const blobs = gitBlobs(repo.dir, repo.commit, ['src/A.java', 'src/Bad.java', 'src/nope.java']);
+    expect(blobs).toEqual(
+      new Map([
+        ['src/A.java', 'class A {}\n'],
+        ['src/Bad.java', null],
+        ['src/nope.java', null],
+      ]),
+    );
+  });
+
+  it('内容里的中文按字节算长度，读出来不被截断', () => {
+    const chinese = gitRepo([['src/C.java', '// 说明\nclass C {}\n']]);
+    try {
+      expect(gitBlobs(chinese.dir, chinese.commit, ['src/C.java']).get('src/C.java')).toBe(
+        '// 说明\nclass C {}\n',
+      );
+    } finally {
+      rmSync(chinese.dir, { recursive: true, force: true });
+    }
+  });
+
+  it('仓库里没有这个提交：文件树是 null，文件内容都读不到', () => {
+    expect(gitTree(repo.dir, NO_COMMIT)).toBeNull();
+    expect(gitBlobs(repo.dir, NO_COMMIT, ['src/A.java']).get('src/A.java')).toBeNull();
+  });
+
+  it('工作区现在在哪个提交上：就是 HEAD 指向的那个提交', () => {
+    expect(headOf(repo.dir)).toBe(repo.commit);
+  });
+});
+
+describe('取不到 HEAD 时不抛错', () => {
+  it('目录不是 git 仓库、目录不存在时 headOf 返回 null', () => {
+    const plain = mkdtempSync(join(tmpdir(), 'refs-lock-plain-'));
+    try {
+      expect(headOf(plain)).toBeNull();
+      expect(headOf(join(plain, 'nope'))).toBeNull();
+    } finally {
+      rmSync(plain, { recursive: true, force: true });
+    }
+  });
+});
+
+describe('git 调用的参数', () => {
+  it('读钉住提交、看仓库状态的调用都带 --no-optional-locks，位置在 -C 前面：只读的调用不去写仓库的 index.lock', () => {
+    const repo = gitRepo([['src/A.java', 'class A {}\n']]);
+    const bin = mkdtempSync(join(tmpdir(), 'refs-lock-bin-'));
+    const log = join(bin, 'args.log');
+    const realGit = execFileSync('sh', ['-c', 'command -v git'], { encoding: 'utf8' }).trim();
+    // 假的 git：把每次收到的参数一行一个记下来，再交给真的 git。
+    writeFileSync(
+      join(bin, 'git'),
+      `#!/bin/sh\nprintf '%s\\n' "$@" >> '${log}'\nprintf '\\n' >> '${log}'\nexec '${realGit}' "$@"\n`,
+      { mode: 0o755 },
+    );
+    const savedPath = process.env.PATH;
+    process.env.PATH = `${bin}${delimiter}${savedPath}`;
+    try {
+      repoRootOf(repo.dir);
+      headOf(repo.dir);
+      pinnedState(repo.dir);
+      gitType(repo.dir, repo.commit, 'src/A.java');
+      gitTree(repo.dir, repo.commit);
+      gitShow(repo.dir, repo.commit, 'src/A.java');
+      gitBlobs(repo.dir, repo.commit, ['src/A.java']);
+    } finally {
+      process.env.PATH = savedPath;
+      rmSync(repo.dir, { recursive: true, force: true });
+    }
+    try {
+      const calls = readFileSync(log, 'utf8')
+        .trimEnd()
+        .split('\n\n')
+        .map((call) => call.split('\n'));
+      // 七个函数，pinnedState 调两次（rev-parse 和 status），一共八次。
+      expect(calls.length).toBe(8);
+      for (const args of calls) expect(args[0]).toBe('--no-optional-locks');
+      expect(calls[1]).toEqual(['--no-optional-locks', '-C', repo.dir, 'rev-parse', 'HEAD']);
+      expect(calls[2]).toEqual(['--no-optional-locks', '-C', repo.dir, 'rev-parse', 'HEAD']);
+      expect(calls[3]).toEqual([
+        '--no-optional-locks',
+        '-C',
+        repo.dir,
+        'status',
+        '--porcelain',
+        '--untracked-files=no',
+      ]);
+    } finally {
+      // 记参数的日志在这个目录里，断言做完才能删。
+      rmSync(bin, { recursive: true, force: true });
+    }
+  });
+});
+
+// 这一条要读工作区里原版仓库在钉住提交上的内容；没有 clone 上游仓库的机器上跳过。
+describe.skipIf(!existsSync(upstream))('嵌套仓库的 git 调用用干净环境', () => {
   it('外层的 GIT_INDEX_FILE 与 GIT_DIR 不影响读钉住提交', () => {
     const saved = {
       GIT_INDEX_FILE: process.env.GIT_INDEX_FILE,
@@ -74,5 +255,22 @@ describe('嵌套仓库的 git 调用用干净环境', () => {
       if (saved.GIT_DIR === undefined) delete process.env.GIT_DIR;
       else process.env.GIT_DIR = saved.GIT_DIR;
     }
+  });
+});
+
+describe('contentHash', () => {
+  it('换行统一成 LF 后算 sha256：CRLF 版本和 LF 版本的哈希相同，内容改了一个字符就不同', () => {
+    // 索引里按 LF 内容记的哈希，和钉住提交里 CRLF 版本的内容算出来的一样。
+    expect(contentHash('class X {\r\n  int f;\r\n}\r\n')).toBe(
+      contentHash('class X {\n  int f;\n}\n'),
+    );
+    // 算法钉死：是 LF 内容的 sha256，十六进制小写。
+    expect(contentHash('class X {\n  int f;\n}\n')).toBe(
+      '2e8a71ae4d52a6e7fd0b106b93fc1e84591991a2465d4431b3f2755d81667acf',
+    );
+    // 内容真的改了一个字符才算对不上。
+    expect(contentHash('class X {\r\n  int g;\r\n}\r\n')).not.toBe(
+      contentHash('class X {\n  int f;\n}\n'),
+    );
   });
 });

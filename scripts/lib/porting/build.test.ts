@@ -1,7 +1,7 @@
 // generate 的主体：用一份手写的最小索引和一张只有一个 Java 文件的内容表，把生成清单的路径走一遍。
 // 打开索引（CodeGraph）和读 git 的几个函数换成测试里给定的返回值，只看 build.ts 自己怎么核对、怎么拼清单。
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { gitBlobs, gitTree, pinnedState } from '../refs/lock.ts';
+import { contentHash, gitBlobs, gitTree, pinnedState } from '../refs/lock.ts';
 import { buildLedger, type LedgerBuild } from './build.ts';
 import {
   openIndex,
@@ -9,7 +9,7 @@ import {
   type IndexNode,
   type IndexReader,
 } from '../refs/index-reader.ts';
-import { contentHash, type RepoPin } from './upstream.ts';
+import type { RepoPin } from './upstream.ts';
 
 vi.mock('../refs/index-reader.ts', () => ({ openIndex: vi.fn() }));
 vi.mock('../refs/lock.ts', async (loadOriginal) => ({
@@ -23,6 +23,7 @@ const REPO = 'original/game';
 const COMMIT = '0123456789abcdef0123456789abcdef01234567';
 const PIN: RepoPin = { repo: REPO, commit: COMMIT, repoPath: '/repos/game' };
 const INDEX_ROOT = '/repos/pd.ignore/original';
+const REPO_ROOT = '/repos';
 const FILE = 'src/com/example/Hero.java';
 /** 条目 id 的前缀。 */
 const PREFIX = `${REPO}:${FILE}`;
@@ -98,7 +99,7 @@ function handIndex(records: readonly IndexFileRecord[]): HandIndex {
 
 /** 走一遍生成清单：只有这一个仓库，索引与钉住提交对得上。 */
 function build(): Promise<LedgerBuild> {
-  return buildLedger([PIN], INDEX_ROOT);
+  return buildLedger([PIN], INDEX_ROOT, REPO_ROOT);
 }
 
 /** 内容表：钉住提交里各 Java 文件的内容，读不到的是 null。 */
@@ -166,11 +167,41 @@ describe('buildLedger', () => {
   it('索引记的内容哈希与钉住提交里的内容对不上时报一条问题，清单照样生成', async () => {
     vi.mocked(gitBlobs).mockReturnValue(contentsOf([[FILE, `${SOURCE}// 多出来的一行\n`]]));
     const { ledger, problems } = await build();
+    // 索引旧了：同步索引就够（lib/refs/index-problems.ts）。
     expect(problems).toEqual([
-      `${REPO}：索引与钉住提交的内容不一致，先同步 pd.ignore/original 的索引：${FILE}`,
+      `${REPO}：索引与钉住提交的内容不一致，先同步索引：pd.ignore/original && pnpm exec codegraph sync：${FILE}`,
     ]);
     expect(ledger.repos[0]?.java[0]?.items[0]).toMatchObject({ kind: 'class', declEndLine: 4 });
     expect(index.isClosed()).toBe(true);
+  });
+
+  it('内容对不上的问题里写的是这次打开的索引目录（相对仓库根），不写死 pd.ignore/original', async () => {
+    // 打开的是 tool 自己目录下的索引；索引里记的哈希不是钉住提交里内容的哈希。
+    const file = 'src/Hero.java';
+    const pin: RepoPin = { repo: 'tool', commit: COMMIT, repoPath: '/repos/pd.ignore/tool' };
+    const toolIndex = handIndex([{ path: file, contentHash: '0'.repeat(64) }]);
+    vi.mocked(openIndex).mockResolvedValue(toolIndex);
+    vi.mocked(pinnedState).mockReturnValue({ kind: 'ok', head: COMMIT, dirtyTracked: false });
+    vi.mocked(gitTree).mockReturnValue([file]);
+    vi.mocked(gitBlobs).mockImplementation(() => contentsOf([[file, SOURCE]]));
+    const { problems } = await buildLedger([pin], '/repos/pd.ignore/tool', REPO_ROOT);
+    expect(problems).toEqual([
+      'tool：索引与钉住提交的内容不一致，先同步索引：pd.ignore/tool && pnpm exec codegraph sync：src/Hero.java',
+      // 这个替身索引里没有它的节点。
+      'tool 解析不出任何条目：src/Hero.java',
+    ]);
+  });
+
+  it('索引里没记内容哈希时报的是另一句问题：sync 补不上哈希，做法是删掉旧索引重建；清单照样生成', async () => {
+    // 索引里文件的记录没有 contentHash：和「对不上」不是一回事，各报各的。
+    const noHash = handIndex([{ path: INDEXED, contentHash: null }]);
+    vi.mocked(openIndex).mockResolvedValue(noHash);
+    const { ledger, problems } = await build();
+    expect(problems).toEqual([
+      `${REPO}：索引没有记录内容哈希，没法核对它是不是按钉住的提交建的，按 README.md「目录」一节重建索引后再跑：先删掉 pd.ignore/original/.codegraph，再 cd pd.ignore/original && pnpm exec codegraph init --yes --local-only：${FILE}`,
+    ]);
+    expect(ledger.repos[0]?.java[0]?.items[0]).toMatchObject({ kind: 'class', declEndLine: 4 });
+    expect(noHash.isClosed()).toBe(true);
   });
 
   it('钉住提交里读不到文件内容：报一条问题，declEndLine 记 null，不再每个类型各报一条找不到左花括号', async () => {

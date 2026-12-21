@@ -1,13 +1,23 @@
 // generate 的主体：核对索引与钉住提交的文件树，把每个 Java 文件的索引节点折成清单条目。
-import { gitBlobs, gitTree, indexPrefixOf, pinnedState, type PinnedState } from '../refs/lock.ts';
+import { errorText } from '../refs/errors.ts';
+import { recreateIndexRemedy } from '../refs/index-problems.ts';
+import {
+  contentHash,
+  gitBlobs,
+  gitTree,
+  indexPrefixOf,
+  pinnedState,
+  type PinnedState,
+} from '../refs/lock.ts';
 import {
   openIndex,
   type IndexFileRecord,
   type IndexNode,
   type IndexReader,
 } from '../refs/index-reader.ts';
+import { repoRelOf } from '../refs/paths.ts';
 import { javaFileOf } from './ledger.ts';
-import { contentHash, groupByExtension, isJava, type RepoPin } from './upstream.ts';
+import { groupByExtension, isJava, type RepoPin } from './upstream.ts';
 import type { Ledger, LedgerRepo } from './types.ts';
 
 export interface LedgerBuild {
@@ -19,18 +29,26 @@ export interface LedgerBuild {
 export async function buildLedger(
   pins: readonly RepoPin[],
   indexRoot: string,
+  repoRoot: string,
 ): Promise<LedgerBuild> {
   const index = await openIndex(indexRoot);
   try {
     const problems: string[] = [];
-    const repos = pins.map((pin) => repoOf(pin, index, problems));
+    // 提示里要写「先同步哪个目录的索引」：清单只从这一次打开的索引里读节点，所以写的就是它的目录，化成相对仓库根的路径。
+    const indexDir = repoRelOf(repoRoot, indexRoot);
+    const repos = pins.map((pin) => repoOf(pin, index, indexDir, problems));
     return { ledger: { repos }, problems };
   } finally {
     index.close();
   }
 }
 
-function repoOf(pin: RepoPin, index: IndexReader, problems: string[]): LedgerRepo {
+function repoOf(
+  pin: RepoPin,
+  index: IndexReader,
+  indexDir: string,
+  problems: string[],
+): LedgerRepo {
   const state = pinnedState(pin.repoPath);
   const readable = state.kind === 'ok';
   const tree = readable ? gitTree(pin.repoPath, pin.commit) : null;
@@ -41,7 +59,7 @@ function repoOf(pin: RepoPin, index: IndexReader, problems: string[]): LedgerRep
   problems.push(...treeProblems(pin, state, tree));
   if (tree !== null) problems.push(...fileSetProblems(pin.repo, files, indexed));
   // 索引记录的内容哈希要与钉住提交里文件内容的哈希一致，行号才是钉住提交的行号。
-  const contents = tree === null ? null : loadContents(pin, java, indexed, problems);
+  const contents = tree === null ? null : loadContents(pin, java, indexed, indexDir, problems);
   const built = java.map((file) => {
     return javaFileOf(
       `${pin.repo}:${file}`,
@@ -111,6 +129,7 @@ function loadContents(
   pin: RepoPin,
   java: readonly string[],
   indexed: ReadonlyMap<string, IndexFileRecord>,
+  indexDir: string,
   problems: string[],
 ): Map<string, string | null> | null {
   const common = java.filter((file) => indexed.has(file));
@@ -123,17 +142,20 @@ function loadContents(
   }
   for (const file of common) {
     const content = blobs.get(file) ?? null;
+    const recorded = indexed.get(file)?.contentHash ?? null;
+    // 索引没记内容哈希时没法比：这和「对不上」不是一回事，各报各的，做法也不同（lib/refs/index-problems.ts）：
+    // 对不上是索引旧了，同步索引；没记哈希的索引 sync 补不上，要删掉重建。
     if (content === null) problems.push(`${pin.repo}：钉住提交里读不到文件内容：${file}`);
-    else if (contentHash(content) !== (indexed.get(file)?.contentHash ?? null))
+    else if (recorded === null)
       problems.push(
-        `${pin.repo}：索引与钉住提交的内容不一致，先同步 pd.ignore/original 的索引：${file}`,
+        `${pin.repo}：索引没有记录内容哈希，没法核对它是不是按钉住的提交建的，${recreateIndexRemedy(indexDir)}：${file}`,
+      );
+    else if (contentHash(content) !== recorded)
+      problems.push(
+        `${pin.repo}：索引与钉住提交的内容不一致，先同步索引：${indexDir} && pnpm exec codegraph sync：${file}`,
       );
   }
   return blobs;
-}
-
-function errorText(error: unknown): string {
-  return error instanceof Error ? error.message : String(error);
 }
 
 function countsByExtension(files: readonly string[]): Readonly<Record<string, number>> {

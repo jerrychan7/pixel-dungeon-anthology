@@ -141,6 +141,22 @@ export function fileItemsOf(
   };
 }
 
+/**
+ * 一个文件的成员个数：有名的类型、方法、字段、常量的节点各算一个，和 fileItemsOf 给出的条目一样多。
+ * 只要个数时用这个，不用把条目完整折出来。
+ */
+export function memberCountOf(nodes: readonly IndexNode[]): number {
+  let count = 0;
+  for (const node of nodes) if (isMemberNode(node)) count += 1;
+  return count;
+}
+
+/** 这个节点是不是一个成员：类型、方法、字段或常量，而且有名。匿名类和它里面声明的都不算。 */
+function isMemberNode(node: IndexNode): boolean {
+  if (node.kind !== 'method' && !isTypeKind(node.kind) && !isAttributeNode(node.kind)) return false;
+  return isNamed(node);
+}
+
 /** 类型或方法带上归到它这里的匿名类与匿名方法的个数。 */
 function withAnonymous<Item extends TypeItem | MethodItem>(
   owned: Owned<Item>,

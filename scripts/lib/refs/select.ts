@@ -117,7 +117,9 @@ function selectItem<M extends MemberLike>(
 }
 
 /**
- * 只写名字：选中这个名字的全部成员，类型、方法（重载都算）、字段、常量、枚举常量都算；名字后面带一对空括号也算这个名字。
+ * 只写名字：选中这个名字的全部成员，类型、方法（重载都算）、字段、常量、枚举常量都算。
+ * 名字后面带一对空括号的写法（`ready()`）只在声明规则下当作这个名字：文件头「含 a()、b()」就是这样写的。
+ * 调研规则下名字要和成员的名字一字不差，带括号的一个都找不到，记 nameNotFound。
  * options.methodsOnly 时只选方法和构造器。
  * raw 是原文，报错时原样用；range 是名字后面带的行号段，没带时是 null。
  */
@@ -129,7 +131,7 @@ export function selectName<M extends MemberLike>(
   options: SelectOptions = {},
 ): FragmentSelection<M> {
   // 名字带行号段：在同名的成员里选行段包含它的；一个都没有时记 nameNotFound。
-  const name = raw.replace(/\(\s*\)$/, '');
+  const name = rule === 'declaration' ? raw.replace(/\(\s*\)$/, '') : raw;
   const sameName = table.members.filter(
     (member) => member.name === name && (options.methodsOnly !== true || member.kind === 'method'),
   );

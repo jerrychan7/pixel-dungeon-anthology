@@ -1,8 +1,16 @@
 // 上游仓库的钉住信息和 git 查询。对应 docs/conventions/references.md 的「钉住的第三方源码」。
 // 哪个仓库键对应哪个仓库目录、用哪个索引、文件在索引里的路径是什么，也只在这里定（locateRepo、splitUpstreamPath）。
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, relative, sep } from 'node:path';
+
+/**
+ * 这里的 git 调用都是只读的（rev-parse、status、cat-file、ls-tree、show），一律带 --no-optional-locks：
+ * 没有它，git status 会刷新 .git/index，顺带建了再删 .git/index.lock，pd.ignore/ 下仓库的 .git 目录的修改时间每跑一次都被改掉。
+ * 这个选项只能放在全局选项的位置，所以每次调用都写成 git --no-optional-locks -C <目录> …。
+ */
+const GIT_ARGS_HEAD = ['--no-optional-locks'] as const;
 
 /** 上游仓库都放在仓库根的这个目录下。 */
 export const UPSTREAM_DIR = 'pd.ignore';
@@ -19,6 +27,8 @@ export interface RepoLocation {
   readonly repoPath: string;
   /** 这个仓库用的 CodeGraph 索引所在的目录。 */
   readonly indexRoot: string;
+  /** 索引目录相对仓库根的路径，如 pd.ignore/original；做法句里告诉人到哪个目录下重建索引时写它。 */
+  readonly indexDir: string;
   /**
    * 仓库里的文件在索引里的路径前面多出的那一段。原版两个仓库共用 pd.ignore/original 的索引，
    * 路径前面多出仓库目录名和一个斜杠；别的仓库用自己的索引，是空串。
@@ -52,10 +62,12 @@ export function indexPathOf(location: RepoLocation, filePath: string): string {
  */
 export function locateRepo(repoRoot: string, repoKey: string): RepoLocation {
   const repoPath = join(repoRoot, UPSTREAM_DIR, repoKey);
+  const indexRoot = isOriginalRepo(repoKey) ? originalIndexRoot(repoRoot) : repoPath;
   return {
     repoKey,
     repoPath,
-    indexRoot: isOriginalRepo(repoKey) ? originalIndexRoot(repoRoot) : repoPath,
+    indexRoot,
+    indexDir: relative(repoRoot, indexRoot).split(sep).join('/'),
     indexPrefix: indexPrefixOf(repoKey),
   };
 }
@@ -95,6 +107,8 @@ export type PinnedState =
 const MAX_BUFFER = 64 * 1024 * 1024;
 /** 一次读多个文件的输出可能很大，上限单独给。 */
 const MAX_BATCH_BUFFER = 256 * 1024 * 1024;
+/** 读文件内容用严格模式：字节不是合法的 UTF-8 时解码报错，不悄悄换成替换字符；这样的文件按读不到内容算。 */
+const UTF8 = new TextDecoder('utf-8', { fatal: true });
 
 /** git 钩子会把这些变量传给子进程，嵌套仓库的 git 调用必须用干净环境，否则会按外层仓库的索引读对象。 */
 export function gitEnv(): NodeJS.ProcessEnv {
@@ -139,10 +153,22 @@ export function loadLock(repoRoot: string): Map<string, PinnedEntry> {
 }
 
 export function repoRootOf(cwd: string): string {
-  return execFileSync('git', ['-C', cwd, 'rev-parse', '--show-toplevel'], {
+  return execFileSync('git', [...GIT_ARGS_HEAD, '-C', cwd, 'rev-parse', '--show-toplevel'], {
     encoding: 'utf8',
     env: gitEnv(),
   }).trim();
+}
+
+/**
+ * 工作区现在在哪个提交上：git --no-optional-locks -C <仓库目录> rev-parse HEAD。
+ * 目录不是 git 仓库、git 跑不起来时返回 null，不抛错：调用方拿它和钉住的提交比，比不了就按「在钉住的提交上」给做法。
+ */
+export function headOf(repoPath: string): string | null {
+  try {
+    return gitText(repoPath, ['rev-parse', 'HEAD']);
+  } catch {
+    return null;
+  }
 }
 
 /** 仓库存在但 git 读取失败时返回 error，不能当成「仓库不存在」放行。 */
@@ -158,7 +184,7 @@ export function pinnedState(repoPath: string): PinnedState {
 }
 
 function gitText(repoPath: string, args: readonly string[]): string {
-  return execFileSync('git', ['-C', repoPath, ...args], {
+  return execFileSync('git', [...GIT_ARGS_HEAD, '-C', repoPath, ...args], {
     encoding: 'utf8',
     env: gitEnv(),
     stdio: ['ignore', 'pipe', 'pipe'],
@@ -180,11 +206,15 @@ function gitFailure(error: unknown): string {
 /** 钉住提交里某个路径的对象类型：blob（文件）、tree（目录）或 null（不存在）。 */
 export function gitType(repoPath: string, commit: string, filePath: string): string | null {
   try {
-    return execFileSync('git', ['-C', repoPath, 'cat-file', '-t', `${commit}:${filePath}`], {
-      encoding: 'utf8',
-      env: gitEnv(),
-      stdio: ['ignore', 'pipe', 'ignore'],
-    }).trim();
+    return execFileSync(
+      'git',
+      [...GIT_ARGS_HEAD, '-C', repoPath, 'cat-file', '-t', `${commit}:${filePath}`],
+      {
+        encoding: 'utf8',
+        env: gitEnv(),
+        stdio: ['ignore', 'pipe', 'ignore'],
+      },
+    ).trim();
   } catch {
     return null;
   }
@@ -193,12 +223,16 @@ export function gitType(repoPath: string, commit: string, filePath: string): str
 /** 钉住提交里全部文件（含子目录）的路径；读不到时返回 null。 */
 export function gitTree(repoPath: string, commit: string): string[] | null {
   try {
-    const output = execFileSync('git', ['-C', repoPath, 'ls-tree', '-r', '--name-only', commit], {
-      encoding: 'utf8',
-      env: gitEnv(),
-      stdio: ['ignore', 'pipe', 'ignore'],
-      maxBuffer: MAX_BUFFER,
-    });
+    const output = execFileSync(
+      'git',
+      [...GIT_ARGS_HEAD, '-C', repoPath, 'ls-tree', '-r', '--name-only', commit],
+      {
+        encoding: 'utf8',
+        env: gitEnv(),
+        stdio: ['ignore', 'pipe', 'ignore'],
+        maxBuffer: MAX_BUFFER,
+      },
+    );
     return output.split('\n').filter((line) => line.length > 0);
   } catch {
     return null;
@@ -207,19 +241,33 @@ export function gitTree(repoPath: string, commit: string): string[] | null {
 
 export function gitShow(repoPath: string, commit: string, filePath: string): string | null {
   try {
-    return execFileSync('git', ['-C', repoPath, 'show', `${commit}:${filePath}`], {
-      encoding: 'utf8',
-      env: gitEnv(),
-      stdio: ['ignore', 'pipe', 'ignore'],
-      maxBuffer: MAX_BUFFER,
-    });
+    return execFileSync(
+      'git',
+      [...GIT_ARGS_HEAD, '-C', repoPath, 'show', `${commit}:${filePath}`],
+      {
+        encoding: 'utf8',
+        env: gitEnv(),
+        stdio: ['ignore', 'pipe', 'ignore'],
+        maxBuffer: MAX_BUFFER,
+      },
+    );
   } catch {
     return null;
   }
 }
 
 /**
- * 一次 git 进程读出钉住提交里多个文件的内容。提交里没有的文件，值是 null。
+ * 钉住提交里一个文件内容的哈希：换行统一成 LF 后算 sha256。这个算法只在这里定义，别处要用都调这个函数。
+ * 索引里每个文件记的 contentHash 也是这个算法；移植清单的 generate、调研覆盖（repo-members.ts）、
+ * scripts/check-refs.ts 报告钉住状态时，都拿它核对索引是不是按钉住的提交建的。
+ */
+export function contentHash(content: string): string {
+  return createHash('sha256').update(content.replace(/\r\n/g, '\n'), 'utf8').digest('hex');
+}
+
+/**
+ * 一次 git 进程读出钉住提交里多个文件的内容。提交里没有的文件、内容不是合法 UTF-8 的文件，值是 null：
+ * 后一种不按替换字符解析成一个看着正常的内容，调用方按读不到内容处理。
  * paths 原样写进 `<提交>:<路径>`，所以不能是 git 转义过的路径（带引号的那种）。
  */
 export function gitBlobs(
@@ -229,7 +277,7 @@ export function gitBlobs(
 ): Map<string, string | null> {
   const result = new Map<string, string | null>();
   if (paths.length === 0) return result;
-  const output = execFileSync('git', ['-C', repoPath, 'cat-file', '--batch'], {
+  const output = execFileSync('git', [...GIT_ARGS_HEAD, '-C', repoPath, 'cat-file', '--batch'], {
     env: gitEnv(),
     input: `${paths.map((path) => `${commit}:${path}`).join('\n')}\n`,
     stdio: ['pipe', 'pipe', 'pipe'],
@@ -255,7 +303,11 @@ function parseBatch(output: Uint8Array, paths: readonly string[]): Map<string, s
     const size = Number(header.split(' ')[2]);
     if (!Number.isInteger(size) || size < 0)
       throw new Error(`git cat-file --batch 的输出看不懂：${header}`);
-    result.set(path, new TextDecoder().decode(output.subarray(offset, offset + size)));
+    try {
+      result.set(path, UTF8.decode(output.subarray(offset, offset + size)));
+    } catch {
+      result.set(path, null);
+    }
     offset += size + 1;
   }
   return result;

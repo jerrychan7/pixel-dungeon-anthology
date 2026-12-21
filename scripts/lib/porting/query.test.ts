@@ -286,7 +286,7 @@ let env: NodeJS.ProcessEnv;
 
 beforeEach(() => {
   root = mkdtempSync(join(tmpdir(), 'porting-query-'));
-  // 脚本用 `git -C <目录> rev-parse --show-toplevel` 找仓库根。测试目录不是 git 仓库，
+  // 脚本用 `git --no-optional-locks -C <目录> rev-parse --show-toplevel` 找仓库根。测试目录不是 git 仓库，
   // 所以在 PATH 前面放一个假的 git：只回答这一条命令，别的命令一律失败。
   mkdirSync(join(root, 'bin'));
   writeFileSync(
@@ -294,7 +294,7 @@ beforeEach(() => {
     [
       '#!/bin/sh',
       'case "$*" in',
-      '  *" rev-parse --show-toplevel") echo "$2"; exit 0 ;;',
+      '  *" rev-parse --show-toplevel") echo "$3"; exit 0 ;;',
       'esac',
       'echo "测试用的假 git 不支持这条命令：git $*" >&2',
       'exit 1',

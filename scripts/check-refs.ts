@@ -7,12 +7,20 @@
 //       node scripts/check-refs.ts section <md 文件[#锚点]|#L起[-L止]>   打印该节文本或这一段行
 //       node scripts/check-refs.ts find <路径[#片段]> [--json]     引用该目标的所有位置（md 与 TS 注释）
 //       node scripts/check-refs.ts unused [--json]                 没被引用的文档，以及入口文档有哪些
-//       node scripts/check-refs.ts coverage [仓库] [--json]         各仓库 Java 覆盖；给仓库名时列出没被覆盖的文件
+//       node scripts/check-refs.ts coverage [仓库] [--json]         pd.ignore/ 下各仓库有多少 Java 文件、文件里有多少成员被调研文档指到；给仓库名时列出没被引用的文件和没被指到的成员
 //       node scripts/check-refs.ts explore <关键词> [--limit N] [--json]   按小节搜，默认 10 条
 // 查询结果不落文件。非 --json 时每行一条，位置写成 文件:行:列，文档的小节写成 路径#锚点。
-import { createHash } from 'node:crypto';
 import { readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import {
+  headNote,
+  indexOpenFailureRemedy,
+  IndexNotBuiltError,
+  indexUnopenableNote,
+  noIndexSentence,
+  recreateIndexRemedy,
+  staleIndexRemedy,
+} from './lib/refs/index-problems.ts';
 import {
   openSymbolIndex,
   type SymbolIndex,
@@ -23,6 +31,7 @@ import { hasSymbolItems, lineItem, splitItems, symbolItem } from './lib/refs/ite
 import { analyzeMarkdown, cleanLinkTarget } from './lib/refs/markdown.ts';
 import { analyzeTs } from './lib/refs/ts-comments.ts';
 import {
+  contentHash,
   indexPathOf,
   locateRepo,
   gitShow,
@@ -217,7 +226,7 @@ function checkTarget(ctx: Ctx, where: Where, rawTarget: string): void {
     fail(ctx, where, `路径越出仓库：${target}`);
     return;
   }
-  if (resolved.repoRel.split('/')[0] === 'pd.ignore')
+  if (resolved.repoRel.split('/')[0] === UPSTREAM_DIR)
     checkPinned(ctx, where, resolved.repoRel, fragment);
   else checkLocal(ctx, where, resolved.repoRel, fragment);
 }
@@ -300,17 +309,21 @@ function checkPinned(ctx: Ctx, where: Where, repoRel: string, fragment: string):
     requireNoFragment(ctx, where, repoRel, fragment);
     return;
   }
-  checkPinState(ctx, where, pin, entry.commit, state);
   if (type === null) {
+    checkPinState(ctx, where, pin, entry.commit, state);
     reportMissingPath(ctx, where, pin, entry.commit);
     return;
   }
   const content = gitShow(pin.repoPath, entry.commit, pin.filePath);
   if (content === null) {
+    checkPinState(ctx, where, pin, entry.commit, state);
     reportMissingPath(ctx, where, pin, entry.commit);
     return;
   }
+  // 先核对索引，再核对 HEAD：索引不是按钉住的提交建的、工作区又不在钉住的提交上时，索引那一句的末尾已经写了
+  // 工作区现在在哪个提交，HEAD 这一句就不再另打一行（同一个仓库只说一次）。
   const skipSymbols = checkJavaHash(ctx, where, pin, entry.commit, fragment);
+  checkPinState(ctx, where, pin, entry.commit, state);
   checkContent(
     ctx,
     where,
@@ -320,7 +333,7 @@ function checkPinned(ctx: Ctx, where: Where, repoRel: string, fragment: string):
   );
 }
 
-/** 文件目标才核对 HEAD 与工作区；对不上时最多每个仓库报一次。 */
+/** 文件目标才核对 HEAD 与工作区；对不上时最多每个仓库报一次（索引那一句已经带过工作区现在的提交时，HEAD 不再另报）。 */
 function checkPinState(
   ctx: Ctx,
   where: Where,
@@ -392,18 +405,25 @@ function checkJavaHash(
 
 function reportHashProblem(ctx: Ctx, where: Where, pin: PinTarget, state: HashState): void {
   if (state === 'skip' || ctx.hashProblems.has(pin.key)) return;
-  const root = indexLabel(ctx, pin.indexRoot);
-  if (state === 'mismatch')
+  // 原因句和做法句与 pnpm run refs -- coverage、porting status 的互查是同一段文字（lib/refs/index-problems.ts）：
+  // 原因只说哪些文件对不上（工作区不在钉住的提交上时末尾多半句），做法只说怎么做。
+  const indexDir = indexLabel(ctx, pin.indexRoot);
+  const commit = ctx.lock.get(pin.repoKey)?.commit ?? '';
+  if (state === 'mismatch') {
+    // 工作区的 HEAD：checkPinned 已经读过这个仓库的 git 状态（gitState 有缓存），这里不另起 git 进程。
+    const pinned = gitState(ctx, pin.repoPath);
+    const head = pinned.kind === 'ok' ? pinned.head : null;
+    if (head !== null && head !== commit) ctx.reportedGit.add(`head:${pin.repoKey}`);
     fail(
       ctx,
       where,
-      `索引与钉住提交不一致（${pin.repoKey} 的 ${pin.filePath}），先同步索引：${root} && pnpm exec codegraph sync`,
+      `索引与钉住提交不一致：${pin.repoKey} 的 ${pin.filePath} 索引里记的内容与钉住提交 ${commit} 里的不一致${headNote(head, commit)}。${staleIndexRemedy({ repoKey: pin.repoKey, commit, head, indexDir })}`,
     );
-  else
+  } else
     fail(
       ctx,
       where,
-      `无法核对 ${pin.repoKey} 的 ${pin.filePath}：索引没有记录内容哈希，先同步索引：${root} && pnpm exec codegraph sync`,
+      `无法核对 ${pin.repoKey} 的 ${pin.filePath}：索引没有记录内容哈希，没法核对它是不是按钉住的提交建的。${recreateIndexRemedy(indexDir)}`,
     );
   ctx.hashProblems.add(pin.key);
 }
@@ -456,11 +476,15 @@ async function prepareSymbols(ctx: Ctx): Promise<void> {
       }
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
-      if (message === '没有 .codegraph 索引')
-        ctx.indexErrors.push(
-          `${indexLabel(ctx, indexRoot)}：没有 .codegraph 索引。先按 README「目录」一节建索引：cd ${indexLabel(ctx, indexRoot)} && pnpm exec codegraph init --yes --local-only`,
-        );
-      else ctx.indexErrors.push(`${indexLabel(ctx, indexRoot)}：${message}`);
+      const label = indexLabel(ctx, indexRoot);
+      // 原因和做法与 pnpm run refs -- coverage 报同样情况时是同一段文字（lib/refs/index-problems.ts），
+      // 按索引目录现在的样子分：.codegraph 目录不在、或者里面没有 codegraph.db 的，建索引就够；库文件在却打不开的，要删掉重建。
+      const remedy = indexOpenFailureRemedy(indexRoot, label);
+      if (error instanceof IndexNotBuiltError)
+        // .codegraph 目录在、里面没有建好的索引：原因是 index-problems.ts 里那句，不转述 codegraph 的「下没有 .codegraph 索引」。
+        // 索引目录写成相对仓库根的路径（index-problems.ts 的那句里带的是绝对路径），和别的错误行一样。
+        ctx.indexErrors.push(`${noIndexSentence(label)}。${remedy}`);
+      else ctx.indexErrors.push(`${label}：${message}${indexUnopenableNote(indexRoot)}。${remedy}`);
     }
   }
 }
@@ -477,14 +501,10 @@ function javaHashState(ctx: Ctx, pin: PinTarget, commit: string): HashState {
     const content = gitShow(pin.repoPath, commit, pin.filePath);
     const hash = index.contentHash(pin.codegraphRel);
     if (content === null || hash === undefined) state = 'unavailable';
-    else state = hashContent(content) === hash ? 'ok' : 'mismatch';
+    else state = contentHash(content) === hash ? 'ok' : 'mismatch';
   }
   ctx.hashCache.set(cacheKey, state);
   return state;
-}
-
-function hashContent(content: string): string {
-  return createHash('sha256').update(content.replace(/\r\n/g, '\n'), 'utf8').digest('hex');
 }
 
 function indexLabel(ctx: Ctx, indexRoot: string): string {

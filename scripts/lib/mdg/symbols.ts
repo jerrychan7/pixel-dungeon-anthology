@@ -27,8 +27,9 @@ export const NO_SYMBOLS: SymbolSource = {
 
 /**
  * 打开上游源码能用到的全部索引。索引根是 pd.ignore/ 下直接带 .codegraph 的目录：
- * pd.ignore/original/ 下两个仓库共用一个，pd.ignore/ 下其余仓库各用一个 —— 与 check-refs.ts
- * 核对时的换算一致。某个索引打不开不影响其余的，用到它时在结果里说明原因。
+ * pd.ignore/original/ 下两个仓库共用一个，pd.ignore/ 下其余仓库各用一个。哪个仓库用哪个索引、
+ * 钉住的提交是哪一个，都只在 scripts/lib/refs/lock.ts 里定（locateRepo、loadLock），这里与它一致。
+ * 某个索引打不开不影响其余的，用到它时在结果里说明原因。
  */
 export async function openSymbols(repoRoot: string): Promise<SymbolSource> {
   const root = join(repoRoot, SOURCE_ROOT);

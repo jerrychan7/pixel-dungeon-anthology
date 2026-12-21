@@ -46,10 +46,12 @@ export async function runGenerate(repoRoot: string, log: Write): Promise<number>
     log('upstream.lock.json 里没有 original/ 开头的仓库，没有东西可以盘点。');
     return 1;
   }
-  const build = await buildLedger(pins, originalIndexRoot(repoRoot)).catch((error: unknown) => {
-    log(`建不了清单：${errorText(error)}`);
-    return null;
-  });
+  const build = await buildLedger(pins, originalIndexRoot(repoRoot), repoRoot).catch(
+    (error: unknown) => {
+      log(`建不了清单：${errorText(error)}`);
+      return null;
+    },
+  );
   if (build === null) return 1;
   // 这里交出去写盘的清单是 Ledger 类型：buildLedger 的返回类型、repoOf 与 javaFileOf 里构造它的地方都标了类型（见 build.ts、ledger.ts）。
   const ledger: Ledger = build.ledger;

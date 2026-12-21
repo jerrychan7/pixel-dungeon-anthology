@@ -264,7 +264,8 @@ describe('条目的状态', () => {
     expect(coverage.conflicts).toEqual([
       {
         ...source('src/hero/Hero.ts', '对应'),
-        message: '这个条目已经排除（不做），这里又声明了它',
+        // 每条都写明是哪个条目（文件、种类、名字、行段），和「接不上」「冲突」两类问题的写法一致。
+        message: 'src/com/example/Hero.java 方法 `ready` L10–11 已经排除（不做），这里又声明了它',
       },
     ]);
     expect(coverage.summary.excluded).toBe(2);

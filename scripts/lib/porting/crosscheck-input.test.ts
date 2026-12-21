@@ -1,6 +1,7 @@
 // 互查里读文件、开索引的那一部分，连着 status 端到端跑：在临时目录里造最小的 upstream.lock.json、清单、调研文档和源码声明，
 // 索引和 git 换成假的（openIndex、gitBlobs），断言终端输出、coverage.md、coverage.json 和退出码。
 // 夹具照 cli.test.ts 的做法：清单是手写的小样本，不依赖真实的上游仓库和索引。
+// 假索引和真索引一样记着文件内容的哈希：refs 靠它核对索引是不是按钉住的提交建的，对不上就算不了互查。
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
@@ -11,30 +12,71 @@ import {
   type IndexNode,
   type IndexReader,
 } from '../refs/index-reader.ts';
-import { gitBlobs } from '../refs/lock.ts';
+import { rebuildIndexRemedy, recreateIndexRemedy } from '../refs/index-problems.ts';
+import { contentHash, gitBlobs, headOf } from '../refs/lock.ts';
+import { pointedIdsOf } from '../refs/coverage.ts';
+import {
+  REMEDIES,
+  openMemberSource,
+  unavailableMembers,
+  type MemberSource,
+  type UnavailableReason,
+} from '../refs/repo-members.ts';
+import { buildIndex } from '../refs/query.ts';
 import { runStatus, type Write } from './cli.ts';
 import { filesToCheck } from './crosscheck-input.ts';
 import { javaFileOf } from './ledger.ts';
 import { computeCoverage, type Hit } from './status.ts';
-import type { CoverageFile, Ledger, LedgerJavaFile } from './types.ts';
+import type { CoverageFile, Ledger, LedgerJavaFile, LedgerRepo } from './types.ts';
 
 vi.mock('../refs/index-reader.ts', () => ({ openIndex: vi.fn() }));
 vi.mock('../refs/lock.ts', async (loadOriginal) => ({
   ...(await loadOriginal<typeof import('../refs/lock.ts')>()),
   gitBlobs: vi.fn(),
+  // 默认取不到工作区的 HEAD：按「工作区在钉住的提交上」给做法；要看「工作区不在钉住的提交上」的用例自己设。
+  headOf: vi.fn(() => null),
 }));
+// 下面三个平时照原样工作，只有要让它们出错的用例才换掉实现。
+vi.mock('../refs/repo-members.ts', async (loadOriginal) => {
+  const actual = await loadOriginal<typeof import('../refs/repo-members.ts')>();
+  return { ...actual, openMemberSource: vi.fn(actual.openMemberSource) };
+});
+vi.mock('../refs/query.ts', async (loadOriginal) => {
+  const actual = await loadOriginal<typeof import('../refs/query.ts')>();
+  return { ...actual, buildIndex: vi.fn(actual.buildIndex) };
+});
+vi.mock('../refs/coverage.ts', async (loadOriginal) => {
+  const actual = await loadOriginal<typeof import('../refs/coverage.ts')>();
+  return { ...actual, pointedIdsOf: vi.fn(actual.pointedIdsOf) };
+});
 
 const COMMIT = 'aaaa1111bbbb2222cccc3333dddd4444eeee5555';
 const REPO = 'original/game';
+/** 索引不存在时建索引的做法一句（lib/refs/index-problems.ts），索引目录是 pd.ignore/original。 */
+const REBUILD = rebuildIndexRemedy('pd.ignore/original');
+/** 索引与钉住提交的内容不一致时同步索引的做法一句。已经建好的索引 codegraph init 不动，所以是 sync。 */
+const SYNC = '先同步索引：pd.ignore/original && pnpm exec codegraph sync';
+/** 索引打不开时删掉重建的做法一句（lib/refs/index-problems.ts），索引目录是 pd.ignore/original。 */
+const RECREATE = recreateIndexRemedy('pd.ignore/original');
+/** 工作区在钉住的提交上时，索引不是按钉住的提交建的的做法。 */
+const STALE_REMEDY = `索引不是按钉住的提交建的，${SYNC}`;
+/** 没有被换成假的那份 repo-members.ts：要让别的仓库照原样算的用例从这里拿真的 openMemberSource。 */
+const actualMembers =
+  await vi.importActual<typeof import('../refs/repo-members.ts')>('../refs/repo-members.ts');
+/** 和 original/game 共用 pd.ignore/original 索引的另一个仓库。 */
+const ENGINE = 'original/engine';
 const HERO = 'src/com/example/Hero.java';
 const MOB = 'src/com/example/Mob.java';
 const ITEM = 'src/com/example/Item.java';
 const LINK = `/pd.ignore/${REPO}/${HERO}`;
 const MOB_LINK = `/pd.ignore/${REPO}/${MOB}`;
+const ENGINE_LINK = `/pd.ignore/${ENGINE}/${MOB}`;
 const REPO_DIR = 'pd.ignore/original/game';
 const INDEX_DIR = 'pd.ignore/original/.codegraph';
 /** 原版两个仓库共用 pd.ignore/original 的索引，文件在索引里的路径前面多出仓库目录名。 */
-const indexed = (file: string): string => `game/${file}`;
+const indexed = (file: string, dir = 'game'): string => `${dir}/${file}`;
+/** 「清单和索引对不上」后面接的做法。 */
+const REGENERATE = '清单比索引旧，或者不是用这个索引生成的，先跑 pnpm run porting generate。';
 
 function node(
   kind: string,
@@ -94,6 +136,7 @@ const HERO_TEXT = [
   '',
   '',
   '',
+  '',
   '}',
 ].join('\n');
 
@@ -128,20 +171,22 @@ const ACT_INTERACT = `${P}actInteract@18`;
 const heroFile = javaFileOf(`${REPO}:${HERO}`, HERO, HERO_NODES, HERO_TEXT).record;
 const mobFile = javaFileOf(`${REPO}:${MOB}`, MOB, MOB_NODES, MOB_TEXT).record;
 const itemFile = javaFileOf(`${REPO}:${ITEM}`, ITEM, ITEM_NODES, ITEM_TEXT).record;
+/** original/engine 里的 Mob.java：和 original/game 的 Mob.java 同名同内容，但是另一个仓库的条目。 */
+const engineMobFile = javaFileOf(`${ENGINE}:${MOB}`, MOB, MOB_NODES, MOB_TEXT).record;
 
-function ledgerOf(java: readonly LedgerJavaFile[]): Ledger {
+function repoOf(java: readonly LedgerJavaFile[], repo = REPO): LedgerRepo {
   return {
-    repos: [
-      {
-        repo: REPO,
-        commit: COMMIT,
-        files: java.length,
-        byExtension: { java: java.length },
-        resources: [],
-        java,
-      },
-    ],
+    repo,
+    commit: COMMIT,
+    files: java.length,
+    byExtension: { java: java.length },
+    resources: [],
+    java,
   };
+}
+
+function ledgerOf(java: readonly LedgerJavaFile[], ...extra: readonly LedgerRepo[]): Ledger {
+  return { repos: [repoOf(java), ...extra] };
 }
 
 function hitsOf(marker: '对应' | '覆盖', ...ids: string[]): Hit[] {
@@ -168,6 +213,12 @@ describe('filesToCheck', () => {
     expect(filesToCheck(ledger, items, links)).toEqual(new Map([[REPO, new Set([HERO, MOB])]]));
   });
 
+  it('文件里只有已验证的条目、没有已移植的条目时也要查', () => {
+    const ledger = ledgerOf([heroFile, itemFile]);
+    const items = computeCoverage(ledger, hitsOf('覆盖', ACT_INTERACT), new Map()).items;
+    expect(filesToCheck(ledger, items, new Map())).toEqual(new Map([[REPO, new Set([HERO])]]));
+  });
+
   it('没有已移植或已验证条目、也没有调研链接的仓库没有要算的文件', () => {
     const ledger = ledgerOf([heroFile, itemFile]);
     expect(filesToCheck(ledger, computeCoverage(ledger, [], new Map()).items, new Map())).toEqual(
@@ -176,17 +227,32 @@ describe('filesToCheck', () => {
   });
 });
 
-/** 假的索引：只记每个文件在索引里的节点；另外记下 nodesInFiles 被问过哪些文件、有没有关。 */
+/** 假的索引：只记每个文件在索引里的节点和内容哈希；另外记下 nodesInFiles 被问过哪些文件、有没有关。 */
 interface HandIndex extends IndexReader {
   readonly asked: string[][];
   closed: boolean;
 }
 
-function handIndex(nodes: Record<string, readonly IndexNode[]>): HandIndex {
-  const records: readonly IndexFileRecord[] = Object.keys(nodes).map((path) => ({
-    path,
-    contentHash: null,
-  }));
+/**
+ * recorded 是索引里记的内容哈希（键是索引里的路径）；没记的路径按 contents 里这个文件的内容算，和真索引一样，
+ * contents 里也没有的文件记 null（真索引在老版本里不记哈希，null 的意思是没有哈希可比）。
+ */
+function handIndex(
+  nodes: Record<string, readonly IndexNode[]>,
+  recorded: Readonly<Record<string, string | null>> = {},
+  contents: Readonly<Record<string, string>> = {},
+): HandIndex {
+  const records: readonly IndexFileRecord[] = Object.keys(nodes).map((path) => {
+    const text = contents[path.replace(/^[^/]+\//, '')];
+    return {
+      path,
+      contentHash: Object.hasOwn(recorded, path)
+        ? (recorded[path] ?? null)
+        : text === undefined
+          ? null
+          : contentHash(text),
+    };
+  });
   const index: HandIndex = {
     asked: [],
     closed: false,
@@ -210,22 +276,32 @@ interface Upstream {
   readonly gitAsked: string[][];
 }
 
+interface UpstreamOptions {
+  /** 索引里记的内容哈希，键是索引里的路径；没给的按 contents 算。 */
+  readonly recorded?: Readonly<Record<string, string | null>>;
+  /** gitBlobs 的实现；默认按 contents 回答，contents 里没有的文件回 null（钉住的提交里没有这个文件）。 */
+  readonly git?: (paths: readonly string[]) => Map<string, string | null>;
+}
+
 /** 让 openIndex 回到假的索引、gitBlobs 回到给定的文件内容（键是相对仓库根的文件路径）。 */
 function upstream(
   nodes: Record<string, readonly IndexNode[]>,
   contents: Record<string, string>,
+  options: UpstreamOptions = {},
 ): Upstream {
-  const index = handIndex(nodes);
+  const index = handIndex(nodes, options.recorded, contents);
   const gitAsked: string[][] = [];
   vi.mocked(openIndex).mockResolvedValue(index);
   vi.mocked(gitBlobs).mockImplementation((_repoPath, _commit, paths) => {
     gitAsked.push([...paths]);
-    return new Map(paths.map((path) => [path, contents[path] ?? null]));
+    return options.git
+      ? options.git(paths)
+      : new Map(paths.map((path) => [path, contents[path] ?? null]));
   });
   return { index, gitAsked };
 }
 
-/** 一切正常的上游：三个文件都在索引里、内容都读得到。 */
+/** 一切正常的上游：三个文件都在索引里、索引记的哈希和内容一致、内容都读得到。 */
 const normal = (): Upstream =>
   upstream(
     { [indexed(HERO)]: HERO_NODES, [indexed(MOB)]: MOB_NODES, [indexed(ITEM)]: ITEM_NODES },
@@ -233,8 +309,10 @@ const normal = (): Upstream =>
   );
 
 interface Fixture {
-  /** 清单里的 Java 文件；默认是 Hero、Mob、Item 三个。 */
+  /** 清单里 original/game 的 Java 文件；默认是 Hero、Mob、Item 三个。 */
   readonly java?: readonly LedgerJavaFile[];
+  /** 清单里排在 original/game 后面的别的仓库；会在 pd.ignore/ 下建它们的目录。 */
+  readonly repos?: readonly LedgerRepo[];
   /** docs/research/ 下的文档：文件名 → 内容。 */
   readonly research?: Record<string, string>;
   /** src/ 下的源文件与测试文件：路径 → 内容。 */
@@ -245,6 +323,8 @@ interface Fixture {
   readonly repoDir?: boolean;
   /** pd.ignore/original/.codegraph 目录在不在；默认在。 */
   readonly indexDir?: boolean;
+  /** pd.ignore/original/.codegraph/codegraph.db 在不在；默认在（一个空文件，真的索引不会去开它）。 */
+  readonly indexDb?: boolean;
 }
 
 const roots: string[] = [];
@@ -259,22 +339,43 @@ function write(root: string, rel: string, text: string): void {
 function fixture(options: Fixture = {}): string {
   const root = mkdtempSync(join(tmpdir(), 'porting-crosscheck-'));
   roots.push(root);
-  const java = options.java ?? [heroFile, mobFile, itemFile];
-  write(root, 'upstream.lock.json', JSON.stringify({ [REPO]: { commit: COMMIT } }));
-  write(root, 'porting.ignore/ledger.json', JSON.stringify(ledgerOf(java)));
+  const extra = options.repos ?? [];
+  write(
+    root,
+    'upstream.lock.json',
+    JSON.stringify(
+      Object.fromEntries(
+        [REPO, ...extra.map((repo) => repo.repo)].map((repo) => [repo, { commit: COMMIT }]),
+      ),
+    ),
+  );
+  write(
+    root,
+    'porting.ignore/ledger.json',
+    JSON.stringify(ledgerOf(options.java ?? [heroFile, mobFile, itemFile], ...extra)),
+  );
   write(root, 'docs/porting/exclude.json', options.exclude ?? '[]');
   for (const [name, text] of Object.entries(options.research ?? {}))
     write(root, `docs/research/${name}`, text);
   for (const [path, text] of Object.entries(options.sources ?? {}))
     write(root, `src/${path}`, text);
   if (options.repoDir !== false) mkdirSync(join(root, REPO_DIR), { recursive: true });
-  if (options.indexDir !== false) mkdirSync(join(root, INDEX_DIR), { recursive: true });
+  for (const repo of extra) mkdirSync(join(root, 'pd.ignore', repo.repo), { recursive: true });
+  if (options.indexDir !== false) {
+    mkdirSync(join(root, INDEX_DIR), { recursive: true });
+    // 打开索引以前会先看库文件在不在：目录在、库文件不在按「没有建好的索引」处理，所以替身索引也要有这个文件。
+    if (options.indexDb !== false) writeFileSync(join(root, INDEX_DIR, 'codegraph.db'), '');
+  }
   return root;
 }
 
 afterEach(() => {
   vi.mocked(openIndex).mockReset();
   vi.mocked(gitBlobs).mockReset();
+  vi.mocked(headOf).mockReset();
+  // 这三个是 vi.fn(原来的实现)，mockReset 回到原来的实现，也清掉没用的 mockImplementationOnce。
+  for (const mock of [vi.mocked(openMemberSource), vi.mocked(buildIndex), vi.mocked(pointedIdsOf)])
+    mock.mockReset();
   for (const root of roots.splice(0)) rmSync(root, { recursive: true, force: true });
 });
 
@@ -309,13 +410,19 @@ const READY_SOURCE = `// 对应 [Hero.java](${LINK}#ready:10-11)。\nexport cons
 /** 调研文档里指向 Hero.java 的一条链接。 */
 const heroResearch = (fragment: string): string =>
   `# Hero\n\n见 [Hero.java](${LINK}#${fragment})。\n`;
+/**
+ * 调研文档里既指到类声明、又指到成员的链接。类的成员有已移植的时，类声明自己也要被指到
+ * （docs/porting/README.md「统计覆盖率」），所以「都被指到」的用例要多一条指向类的链接。
+ */
+const heroResearchWithClass = (fragment: string): string =>
+  `# Hero\n\n见 [Hero.java](${LINK}#Hero)、[成员](${LINK}#${fragment})。\n`;
 const ROW = `  ${REPO}  ${HERO}  `;
 
 describe('status 的互查：能算的时候', () => {
   it('已移植或已验证的条目都被调研文档指到时互查通过，退出 0；终端和 coverage.md 末尾各有一段', async () => {
     normal();
     const root = fixture({
-      research: { 'hero.md': heroResearch('ready:10-11,actInteract') },
+      research: { 'hero.md': heroResearchWithClass('ready:10-11,actInteract') },
       sources: {
         'hero/Hero.ts': HERO_SOURCE,
         'hero/Hero.test.ts': `// 覆盖：[Hero.java](${LINK}#actInteract)。\n`,
@@ -334,7 +441,7 @@ describe('status 的互查：能算的时候', () => {
     expect(run.text).toContain('已验证 1');
   });
 
-  it('没有调研文档指到时条目列出来，退出 1；coverage.md 里也有这一段，已验证的写已验证', async () => {
+  it('没有调研文档指到时条目列出来，退出 1；类自己未开始、但成员有已移植的，类声明也列；coverage.md 里也有这一段，已验证的写已验证', async () => {
     normal();
     const root = fixture({
       sources: {
@@ -344,15 +451,16 @@ describe('status 的互查：能算的时候', () => {
     });
     const run = await status(root);
     expect(run.code).toBe(1);
-    expect(run.lines.slice(-4)).toEqual([
-      `${TITLE}：2 个`,
+    expect(run.lines.slice(-5)).toEqual([
+      `${TITLE}：3 个`,
+      `${ROW}类 \`Hero\` L3–36  未开始`,
       `${ROW}方法 \`ready\` L10–11  已移植`,
       `  ${REPO}  ${HERO}  方法 \`actInteract\` L18–24  已验证`,
-      '共 2 个条目没有被调研文档指到，互查不通过。',
+      '共 3 个条目没有被调研文档指到，互查不通过。',
     ]);
-    // 没有声明的条目（类自己、字段、另一个重载）不列。
+    // 没有声明的条目（字段、另一个重载）不列；类自己虽然未开始，成员有已移植的，所以也列。
     expect(run.md).toContain(
-      `## ${TITLE}\n\n共 2 个条目没有被调研文档指到，互查不通过。\n\n- ${REPO}  ${HERO}  方法 \`ready\` L10–11  已移植\n- ${REPO}  ${HERO}  方法 \`actInteract\` L18–24  已验证`,
+      `## ${TITLE}\n\n共 3 个条目没有被调研文档指到，互查不通过。\n\n- ${REPO}  ${HERO}  类 \`Hero\` L3–36  未开始\n- ${REPO}  ${HERO}  方法 \`ready\` L10–11  已移植\n- ${REPO}  ${HERO}  方法 \`actInteract\` L18–24  已验证`,
     );
     // 没被指到的条目不是错误：coverage.json 的 errors 里没有它们，退出码由 status 自己按条数定。
     expect(run.coverage?.errors).toEqual([]);
@@ -361,7 +469,7 @@ describe('status 的互查：能算的时候', () => {
   it('指到的是同名成员里的哪一个按 id 分：链接指到 ready 的第二个重载，不算指到第一个', async () => {
     normal();
     const root = fixture({
-      research: { 'hero.md': heroResearch('ready:14-15') },
+      research: { 'hero.md': heroResearchWithClass('ready:14-15') },
       sources: { 'hero/Hero.ts': READY_SOURCE },
     });
     const run = await status(root);
@@ -378,15 +486,19 @@ describe('status 的互查：能算的时候', () => {
       exclude: JSON.stringify([
         { repo: REPO, file: HERO, name: 'actInteract', reason: '不在移植范围内' },
       ]),
-      research: { 'hero.md': heroResearch('ready:10-11') },
+      research: { 'hero.md': heroResearchWithClass('ready:10-11') },
       sources: { 'hero/Hero.ts': HERO_SOURCE },
     });
     const run = await status(root);
     // actInteract 被排除了：它的「对应」声明是冲突，报在冲突里，互查不列它。
     expect(run.code).toBe(1);
     expect(run.text).toContain('排除 1');
-    expect(run.text).toContain('这个条目已经排除（不在移植范围内），这里又声明了它');
-    expect(run.text).not.toContain('actInteract` L18–24');
+    // 每行开头写明是哪个条目（文件、种类、名字、行段），和「接不上」「冲突」两类问题的写法一致。
+    expect(run.text).toContain(
+      `  src/hero/Hero.ts:1:7 ${HERO} 方法 \`actInteract\` L18–24 已经排除（不在移植范围内），这里又声明了它`,
+    );
+    // 互查那一节不列它。
+    expect(run.text).not.toContain(`  ${REPO}  ${HERO}  方法 \`actInteract\``);
     expect(run.lines.slice(-2)).toEqual([
       `${TITLE}：0 个`,
       '共 0 个条目没有被调研文档指到，互查通过。',
@@ -408,12 +520,12 @@ describe('status 的互查：能算的时候', () => {
   });
 });
 
-describe('status 的互查：只对需要的文件算成员表', () => {
+describe('status 的互查：只对需要的文件从索引算成员', () => {
   it('进了索引和 git 的只有有已移植条目的文件和被调研链接指到的文件，一次问完，用完关掉索引', async () => {
     const fake = normal();
     const root = fixture({
       research: {
-        'hero.md': heroResearch('ready:10-11'),
+        'hero.md': heroResearchWithClass('ready:10-11'),
         'mob.md': `# Mob\n\n[Mob.java](${MOB_LINK}#act)。\n`,
       },
       sources: { 'hero/Hero.ts': READY_SOURCE },
@@ -425,7 +537,7 @@ describe('status 的互查：只对需要的文件算成员表', () => {
     expect(fake.index.closed).toBe(true);
   });
 
-  it('被调研链接指到、但没有已移植条目的文件照样核对清单和成员表：对不上时退出 1', async () => {
+  it('被调研链接指到、但没有已移植条目的文件照样核对清单和索引：对不上时退出 1', async () => {
     upstream(
       {
         [indexed(HERO)]: HERO_NODES,
@@ -435,7 +547,7 @@ describe('status 的互查：只对需要的文件算成员表', () => {
     );
     const root = fixture({
       research: {
-        'hero.md': heroResearch('ready:10-11'),
+        'hero.md': heroResearchWithClass('ready:10-11'),
         'mob.md': `# Mob\n\n[Mob.java](${MOB_LINK}#act)。\n`,
       },
       sources: { 'hero/Hero.ts': READY_SOURCE },
@@ -443,18 +555,18 @@ describe('status 的互查：只对需要的文件算成员表', () => {
     const run = await status(root);
     expect(run.code).toBe(1);
     expect(run.text).toContain(
-      `  清单和索引对不上：${REPO} 的 ${MOB} 第 1 个条目（类 \`Mob\` L3–7）行号段不同：清单里是 L3–7，索引里是 L3–6。先跑 pnpm run porting generate。`,
+      `  清单和索引对不上：${REPO} 的 ${MOB} 第 1 个条目（类 \`Mob\` L3–7）行号段不同：清单里是 L3–7，索引里是 L3–6。${REGENERATE}`,
     );
     expect(run.lines.at(-1)).toBe(
       '共 0 个条目没有被调研文档指到；清单和索引对不上，或者算不了互查，见上面的错误，互查不通过。',
     );
     expect(run.coverage?.errors).toEqual([
-      `清单和索引对不上：${REPO} 的 ${MOB} 第 1 个条目（类 \`Mob\` L3–7）行号段不同：清单里是 L3–7，索引里是 L3–6。先跑 pnpm run porting generate。`,
+      `清单和索引对不上：${REPO} 的 ${MOB} 第 1 个条目（类 \`Mob\` L3–7）行号段不同：清单里是 L3–7，索引里是 L3–6。${REGENERATE}`,
     ]);
   });
 });
 
-describe('status 的互查：算不了的时候退出 1，错误里写明哪个仓库、缺什么、按 README「目录」一节该怎么办', () => {
+describe('status 的互查：算不了的时候退出 1，错误里写明哪个仓库、什么原因、该怎么做', () => {
   const FAILING =
     '共 0 个条目没有被调研文档指到；清单和索引对不上，或者算不了互查，见上面的错误，互查不通过。';
 
@@ -464,7 +576,7 @@ describe('status 的互查：算不了的时候退出 1，错误里写明哪个�
     const run = await status(root);
     expect(run.code).toBe(1);
     expect(run.text).toContain(
-      `  算不了互查：${REPO} 的仓库目录 pd.ignore/${REPO} 不存在。先按 README「目录」一节把它 clone 到这个目录、切到 upstream.lock.json 记的提交，再建索引：cd pd.ignore/original && pnpm exec codegraph init --yes --local-only。`,
+      `  算不了互查：${REPO} 的仓库目录 pd.ignore/${REPO} 不存在。按 README「目录」一节准备它。`,
     );
     expect(run.lines.at(-1)).toBe(FAILING);
     // 目录都没有，不去开索引。
@@ -477,24 +589,38 @@ describe('status 的互查：算不了的时候退出 1，错误里写明哪个�
     const run = await status(root);
     expect(run.code).toBe(1);
     expect(run.text).toContain(
-      `  算不了互查：${REPO} 用的索引 pd.ignore/original/.codegraph 不存在。先按 README「目录」一节建索引：cd pd.ignore/original && pnpm exec codegraph init --yes --local-only。`,
+      `  算不了互查：${REPO} 用的索引 pd.ignore/original/.codegraph 不存在。${REBUILD}。`,
     );
     expect(run.lines.at(-1)).toBe(FAILING);
     expect(vi.mocked(openIndex)).not.toHaveBeenCalled();
   });
 
-  it('索引打不开', async () => {
+  it('.codegraph 目录在、里面没有 codegraph.db：不去开索引，原因是我们自己的一句话，做法里带着重建索引的命令', async () => {
+    normal();
+    const root = fixture({ sources: { 'hero/Hero.ts': READY_SOURCE }, indexDb: false });
+    const run = await status(root);
+    expect(run.code).toBe(1);
+    const error = `算不了互查：pd.ignore/original 的 .codegraph 目录里没有建好的索引（缺 codegraph.db）。${REBUILD}。`;
+    expect(run.text).toContain(`  ${error}`);
+    expect(run.coverage?.errors).toEqual([error]);
+    // 没有转述 codegraph 自己的话（「… 下没有 .codegraph 索引」）。
+    expect(run.text).not.toContain('codegraph 索引');
+    expect(run.lines.at(-1)).toBe(FAILING);
+    expect(vi.mocked(openIndex)).not.toHaveBeenCalled();
+  });
+
+  it('索引打不开：库文件在，光建索引不会重建，做法是删掉旧索引再重建', async () => {
     vi.mocked(openIndex).mockRejectedValue(new Error('坏了'));
     const root = fixture({ sources: { 'hero/Hero.ts': READY_SOURCE } });
     const run = await status(root);
     expect(run.code).toBe(1);
     expect(run.text).toContain(
-      `  算不了互查：${REPO} 的成员表算不出来：${join(root, 'pd.ignore/original')} 的索引打不开：坏了。先按 README「目录」一节核对 pd.ignore/ 下的仓库和索引：仓库在 upstream.lock.json 记的提交上，索引按这个提交建（cd pd.ignore/original && pnpm exec codegraph init --yes --local-only）。`,
+      `  算不了互查：${REPO}：${join(root, 'pd.ignore/original')} 的索引打不开（.codegraph 目录和 codegraph.db 都在）：坏了。${RECREATE}。`,
     );
     expect(run.lines.at(-1)).toBe(FAILING);
   });
 
-  it('清单里的文件不在索引里', async () => {
+  it('清单里的文件不在索引里：索引不是按钉住的提交建的，做法是同步索引', async () => {
     // 索引里没有 Mob.java：files() 不报它，节点也取不到。
     const fake = upstream(
       { [indexed(HERO)]: HERO_NODES, [indexed(ITEM)]: ITEM_NODES },
@@ -507,14 +633,58 @@ describe('status 的互查：算不了的时候退出 1，错误里写明哪个�
     const run = await status(root);
     expect(run.code).toBe(1);
     expect(run.text).toContain(
-      `  算不了互查：${REPO} 的成员表算不出来：1 个 Java 文件不在索引里（${join(root, 'pd.ignore/original')}），如 ${MOB}。`,
+      `  算不了互查：${REPO}：1 个 Java 文件不在索引里（${join(root, 'pd.ignore/original')}），如 ${MOB}。${STALE_REMEDY}。`,
     );
     expect(run.lines.at(-1)).toBe(FAILING);
     // 不在索引里的文件不去 git 里读；在索引里的照常读。
     expect(fake.gitAsked).toEqual([[HERO]]);
   });
 
-  it('钉住的提交读不到文件内容', async () => {
+  it('索引不是按钉住的提交建的、工作区又不在钉住的提交上：原因句末尾写工作区现在在哪个提交，做法先检出再同步索引', async () => {
+    // 索引里没有 Mob.java。
+    upstream(
+      { [indexed(HERO)]: HERO_NODES, [indexed(ITEM)]: ITEM_NODES },
+      { [HERO]: HERO_TEXT, [ITEM]: ITEM_TEXT },
+    );
+    const root = fixture({
+      research: { 'mob.md': `# Mob\n\n[Mob.java](${MOB_LINK}#act)。\n` },
+      sources: { 'hero/Hero.ts': READY_SOURCE },
+    });
+    // 工作区的 HEAD 是另一个提交。
+    const head = 'fedcba9876543210fedcba9876543210fedcba98';
+    vi.mocked(headOf).mockReturnValue(head);
+    const run = await status(root);
+    expect(run.code).toBe(1);
+    expect(run.text).toContain(
+      `  算不了互查：${REPO}：1 个 Java 文件不在索引里（${join(root, 'pd.ignore/original')}），如 ${MOB}；工作区现在在 ${head.slice(0, 7)}。先到 pd.ignore/${REPO} 下执行 git checkout ${COMMIT}，再同步索引：pd.ignore/original && pnpm exec codegraph sync。`,
+    );
+    expect(run.lines.at(-1)).toBe(FAILING);
+    // 取不到 HEAD（不是 git 仓库）时不提工作区：只说同步索引。
+    vi.mocked(headOf).mockReturnValue(null);
+    const again = await status(root);
+    expect(again.text).toContain(
+      `  算不了互查：${REPO}：1 个 Java 文件不在索引里（${join(root, 'pd.ignore/original')}），如 ${MOB}。${STALE_REMEDY}。`,
+    );
+    expect(again.text).not.toContain('工作区现在在');
+  });
+
+  it('索引里记的文件内容哈希和钉住提交里的内容对不上：索引过期，做法是同步索引，不提示先跑 generate', async () => {
+    upstream(
+      { [indexed(HERO)]: HERO_NODES },
+      { [HERO]: HERO_TEXT },
+      { recorded: { [indexed(HERO)]: contentHash(`${HERO_TEXT}\n// 另一个提交里多出来的一行`) } },
+    );
+    const root = fixture({ sources: { 'hero/Hero.ts': READY_SOURCE }, java: [heroFile] });
+    const run = await status(root);
+    expect(run.code).toBe(1);
+    expect(run.text).toContain(
+      `  算不了互查：${REPO}：索引里记的文件内容与钉住提交 ${COMMIT} 里的不一致：1 个文件，如 ${HERO}。${STALE_REMEDY}。`,
+    );
+    expect(run.text).not.toContain('先跑 pnpm run porting generate');
+    expect(run.lines.at(-1)).toBe(FAILING);
+  });
+
+  it('读钉住提交里的内容时 git 出错：做法是检出仓库', async () => {
     vi.mocked(openIndex).mockResolvedValue(handIndex({ [indexed(HERO)]: HERO_NODES }));
     vi.mocked(gitBlobs).mockImplementation(() => {
       throw new Error('坏了的仓库');
@@ -523,12 +693,160 @@ describe('status 的互查：算不了的时候退出 1，错误里写明哪个�
     const run = await status(root);
     expect(run.code).toBe(1);
     expect(run.text).toContain(
-      `  算不了互查：${REPO} 的成员表算不出来：读不到钉住提交 ${COMMIT} 里的文件内容：坏了的仓库。先按 README「目录」一节核对 pd.ignore/ 下的仓库和索引`,
+      `  算不了互查：${REPO}：读不到钉住提交 ${COMMIT} 里的文件内容：坏了的仓库。${REMEDIES.content}。`,
     );
     expect(run.lines.at(-1)).toBe(FAILING);
   });
 
-  it('清单和成员表对不上：提示先跑 generate，这个文件的条目不判断有没有被指到', async () => {
+  it('钉住的提交里的文件不是 UTF-8 编码（gitBlobs 回 null，不抛错）：也报算不了互查，原因写明不是 UTF-8 编码，做法说重新检出解决不了', async () => {
+    // 索引记的哈希和清单一致，问题只在 git 那边读不到内容。
+    upstream(
+      { [indexed(HERO)]: HERO_NODES },
+      { [HERO]: HERO_TEXT },
+      { git: (paths) => new Map(paths.map((path) => [path, null])) },
+    );
+    const root = fixture({ sources: { 'hero/Hero.ts': READY_SOURCE }, java: [heroFile] });
+    const run = await status(root);
+    expect(run.code).toBe(1);
+    const error = `算不了互查：${REPO}：钉住提交 ${COMMIT} 里读不到 1 个文件的内容（不是 UTF-8 编码）：${HERO}。${REMEDIES.encoding}。`;
+    expect(run.text).toContain(`  ${error}`);
+    expect(run.coverage?.errors).toEqual([error]);
+    expect(REMEDIES.encoding).toBe(
+      '重新检出解决不了：这些文件不是 UTF-8 编码。不移植它们就整份写进 exclude.json 并写明理由；要移植就先让上游把编码改成 UTF-8，再更新 upstream.lock.json',
+    );
+    // 没有说清单和索引对不上：那会让人去跑 generate，跑了也没有用。
+    expect(run.text).not.toContain('  清单和索引对不上：');
+    // 也没有让人去重新检出：那解决不了编码的问题。
+    expect(run.text).not.toContain('检出到钉住的提交');
+    expect(run.lines.at(-1)).toBe(FAILING);
+  });
+
+  it('成员算不出来的六种原因各接成员数据给的做法（做法照抄，不由 status 自己配）；原因的文字以句号结尾时不出现「.。」', async () => {
+    const reasons = ['index', 'staleIndex', 'noCommit', 'tree', 'content', 'encoding'] as const;
+    for (const reason of reasons) {
+      vi.mocked(openIndex).mockReset();
+      const remedy = `做法：${reason}`;
+      vi.mocked(openMemberSource).mockImplementationOnce(async (): Promise<MemberSource> => ({
+        repo: async () => unavailableMembers(REPO, [HERO], reason, '模拟的原因.', remedy),
+        release: () => {},
+        close: () => {},
+      }));
+      const root = fixture({ sources: { 'hero/Hero.ts': READY_SOURCE }, java: [heroFile] });
+      const run = await status(root);
+      expect(run.code, reason).toBe(1);
+      expect(run.coverage?.errors, reason).toEqual([
+        `算不了互查：${REPO}：模拟的原因。${remedy}。`,
+      ]);
+      expect(run.lines.at(-1), reason).toBe(FAILING);
+    }
+  });
+
+  it('打开索引、读钉住提交时出了错：这个仓库报算不了互查，别的仓库照算，退出 1', async () => {
+    upstream(
+      { [indexed(HERO)]: HERO_NODES, [indexed(MOB, 'engine')]: MOB_NODES },
+      { [HERO]: HERO_TEXT, [MOB]: MOB_TEXT },
+    );
+    const real = await actualMembers.openMemberSource();
+    const failing: MemberSource = {
+      repo: (location, commit, files, linked) =>
+        location.repoKey === REPO
+          ? Promise.reject(new Error('读不了 codegraph.db.'))
+          : real.repo(location, commit, files, linked),
+      release: (indexRoot) => {
+        real.release(indexRoot);
+      },
+      close: () => {
+        real.close();
+      },
+    };
+    vi.mocked(openMemberSource).mockImplementationOnce(async () => failing);
+    const root = fixture({
+      java: [heroFile],
+      repos: [repoOf([engineMobFile], ENGINE)],
+      sources: {
+        'hero/Hero.ts': READY_SOURCE,
+        'mob/Mob.ts': `// 对应 [Mob.java](${ENGINE_LINK}#act)。\nexport const act = () => {};\n`,
+      },
+    });
+    const run = await status(root);
+    expect(run.code).toBe(1);
+    // 兜底的错误也带着做法：这不是准备仓库或索引能解决的，要原样反馈。
+    const error = `算不了互查：${REPO}：读索引或钉住提交时出错：读不了 codegraph.db。这不是准备仓库或索引能解决的问题：把这条错误原样记下来，反馈给维护这套脚本的人。`;
+    expect(run.coverage?.errors).toEqual([error]);
+    // original/engine 照算：它的 act 已移植、没有调研文档指到，类 Mob 的成员有已移植的、类声明也没被指到，
+    // 都数在标题的个数里（结果丢了的话是 0 个）。有问题时这一段只有标题和最后一句，不列条目。
+    const verdict =
+      '共 2 个条目没有被调研文档指到；清单和索引对不上，或者算不了互查，见上面的错误，互查不通过。';
+    expect(run.lines.slice(-2)).toEqual([`${TITLE}：2 个`, verdict]);
+    expect(run.md).toContain(`## ${TITLE}\n\n${verdict}\n`);
+  });
+
+  it('refs 没有事先读完、到问 membersOf 时才发现读不到内容：也算不了互查，不说成清单和索引对不上', async () => {
+    // MemberSource 允许 repo() 返回时还什么都没读（refs 的注释：不先 preload 也可以问 membersOf，只是每个文件各起一次 git 进程），
+    // 读不到内容的原因要到 membersOf 被问到时才记下。互查要把要查的文件都问一遍，原因才记全。
+    const reason = `读不到钉住提交 ${COMMIT} 里的文件内容：坏了的仓库`;
+    let unavailable: string | null = null;
+    vi.mocked(openMemberSource).mockImplementationOnce(async (): Promise<MemberSource> => ({
+      repo: async () => ({
+        repoKey: REPO,
+        files: [HERO],
+        total: null,
+        get unavailable(): string | null {
+          return unavailable;
+        },
+        get reason(): UnavailableReason | null {
+          return unavailable === null ? null : 'content';
+        },
+        get remedy(): string | null {
+          return unavailable === null ? null : REMEDIES.content;
+        },
+        memberCountOf: () => 0,
+        membersOf: () => {
+          unavailable ??= reason;
+          return null;
+        },
+        preload: () => {},
+      }),
+      release: () => {},
+      close: () => {},
+    }));
+    const root = fixture({ sources: { 'hero/Hero.ts': READY_SOURCE }, java: [heroFile] });
+    const run = await status(root);
+    expect(run.code).toBe(1);
+    expect(run.coverage?.errors).toEqual([`算不了互查：${REPO}：${reason}。${REMEDIES.content}。`]);
+    // 不说成清单和索引对不上：那会让人去跑 generate，跑了也没有用。
+    expect(run.text).not.toContain('  清单和索引对不上：');
+    expect(run.lines.at(-1)).toBe(FAILING);
+  });
+
+  it('refs 没有事先读完、问 membersOf 时读索引或钉住提交出了错：也记成这个仓库算不了互查', async () => {
+    vi.mocked(openMemberSource).mockImplementationOnce(async (): Promise<MemberSource> => ({
+      repo: async () => ({
+        repoKey: REPO,
+        files: [HERO],
+        total: 0,
+        unavailable: null,
+        reason: null,
+        remedy: null,
+        memberCountOf: () => 0,
+        membersOf: () => {
+          throw new Error('cat-file 进程起不来');
+        },
+        preload: () => {},
+      }),
+      release: () => {},
+      close: () => {},
+    }));
+    const root = fixture({ sources: { 'hero/Hero.ts': READY_SOURCE }, java: [heroFile] });
+    const run = await status(root);
+    expect(run.code).toBe(1);
+    expect(run.coverage?.errors).toEqual([
+      `算不了互查：${REPO}：读索引或钉住提交时出错：cat-file 进程起不来。这不是准备仓库或索引能解决的问题：把这条错误原样记下来，反馈给维护这套脚本的人。`,
+    ]);
+    expect(run.lines.at(-1)).toBe(FAILING);
+  });
+
+  it('清单和索引对不上：提示说清单比索引旧、或者不是用这个索引生成的，这个文件的条目不判断有没有被指到', async () => {
     const shifted = HERO_NODES.map((entry) =>
       entry.name === 'ready' && entry.startLine === 10 ? { ...entry, endLine: 12 } : entry,
     );
@@ -536,12 +854,35 @@ describe('status 的互查：算不了的时候退出 1，错误里写明哪个�
     const root = fixture({ sources: { 'hero/Hero.ts': READY_SOURCE }, java: [heroFile] });
     const run = await status(root);
     expect(run.code).toBe(1);
-    const error = `清单和索引对不上：${REPO} 的 ${HERO} 第 4 个条目（\`ready\` L10–11）行号段不同：清单里是 L10–11，索引里是 L10–12。先跑 pnpm run porting generate。`;
+    const error = `清单和索引对不上：${REPO} 的 ${HERO} 第 4 个条目（\`ready\` L10–11）行号段不同：清单里是 L10–11，索引里是 L10–12。${REGENERATE}`;
     expect(run.text).toContain(`  ${error}`);
     // 对不上的文件一个条目也不列：互查那一段只有标题和最后一句。
     expect(run.lines.slice(-2)).toEqual([`${TITLE}：0 个`, FAILING]);
     expect(run.text).not.toContain('  已移植');
     expect(run.md).toContain(`## ${TITLE}\n\n${FAILING}\n`);
     expect(run.coverage?.errors).toEqual([error]);
+  });
+});
+
+describe('status 的互查：不是读索引、读钉住提交时出的错原样抛出', () => {
+  it('建不起本仓库文档的索引（读不了文档，或者工具自己的缺陷）时不记成算不了互查', async () => {
+    normal();
+    const root = fixture({ sources: { 'hero/Hero.ts': READY_SOURCE } });
+    vi.mocked(buildIndex).mockImplementationOnce(() => {
+      throw new TypeError('工具自己的缺陷');
+    });
+    await expect(runStatus(root, () => {})).rejects.toThrow('工具自己的缺陷');
+  });
+
+  it('判断调研链接指到了谁时出的错也原样抛出', async () => {
+    normal();
+    const root = fixture({
+      research: { 'hero.md': heroResearch('ready:10-11') },
+      sources: { 'hero/Hero.ts': READY_SOURCE },
+    });
+    vi.mocked(pointedIdsOf).mockImplementationOnce(() => {
+      throw new TypeError('判断链接时出错');
+    });
+    await expect(runStatus(root, () => {})).rejects.toThrow('判断链接时出错');
   });
 });

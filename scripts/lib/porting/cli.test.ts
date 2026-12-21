@@ -14,16 +14,28 @@ import {
 import { tmpdir } from 'node:os';
 import { delimiter, dirname, join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { type IndexNode, openIndex } from '../refs/index-reader.ts';
-import { gitBlobs } from '../refs/lock.ts';
-import { runStatus, type Write } from './cli.ts';
+import {
+  type IndexFileRecord,
+  type IndexNode,
+  type IndexReader,
+  openIndex,
+} from '../refs/index-reader.ts';
+import { contentHash, gitBlobs, gitTree, pinnedState } from '../refs/lock.ts';
+import { recreateIndexRemedy } from '../refs/index-problems.ts';
+import { runGenerate, runStatus, type Write } from './cli.ts';
 import { summaryJsonOf } from './coverage-report.ts';
 
 vi.mock('../refs/index-reader.ts', () => ({ openIndex: vi.fn() }));
-vi.mock('../refs/lock.ts', async (loadOriginal) => ({
-  ...(await loadOriginal<typeof import('../refs/lock.ts')>()),
-  gitBlobs: vi.fn(),
-}));
+vi.mock('../refs/lock.ts', async (loadOriginal) => {
+  const actual = await loadOriginal<typeof import('../refs/lock.ts')>();
+  return {
+    ...actual,
+    gitBlobs: vi.fn(),
+    // 这两个默认照原来的做（真的去跑 git）；generate 的几条用例把它们换成假的，好把问题清单断言准。
+    gitTree: vi.fn(actual.gitTree),
+    pinnedState: vi.fn(actual.pinnedState),
+  };
+});
 
 const script = join(import.meta.dirname, '..', '..', 'porting.ts');
 
@@ -110,7 +122,7 @@ let env: NodeJS.ProcessEnv;
 
 beforeEach(() => {
   root = mkdtempSync(join(tmpdir(), 'porting-cli-'));
-  // 脚本用 `git -C <目录> rev-parse --show-toplevel` 找仓库根。测试目录不是 git 仓库，
+  // 脚本用 `git --no-optional-locks -C <目录> rev-parse --show-toplevel` 找仓库根。测试目录不是 git 仓库，
   // 所以在 PATH 前面放一个假的 git：只回答这一条命令，别的命令一律失败。
   mkdirSync(join(root, 'bin'));
   writeFileSync(
@@ -118,7 +130,7 @@ beforeEach(() => {
     [
       '#!/bin/sh',
       'case "$*" in',
-      '  *" rev-parse --show-toplevel") echo "$2"; exit 0 ;;',
+      '  *" rev-parse --show-toplevel") echo "$3"; exit 0 ;;',
       'esac',
       'echo "测试用的假 git 不支持这条命令：git $*" >&2',
       'exit 1',
@@ -135,6 +147,8 @@ beforeEach(() => {
 afterEach(() => {
   vi.mocked(openIndex).mockReset();
   vi.mocked(gitBlobs).mockReset();
+  vi.mocked(gitTree).mockReset();
+  vi.mocked(pinnedState).mockReset();
   rmSync(root, { recursive: true, force: true });
 });
 
@@ -225,7 +239,13 @@ async function statusInProcess(
 ): Promise<{ status: number; stdout: string; stderr: string }> {
   mkdirSync(join(root, 'pd.ignore/original/game'), { recursive: true });
   mkdirSync(join(root, 'pd.ignore/original/.codegraph'), { recursive: true });
-  write('docs/research/hero.md', `# Hero\n\n见 [Hero.java](${LINK}#ready:10-11,actInteract)。\n`);
+  // 打开索引之前先看 .codegraph/codegraph.db 在不在；索引是假的，库文件放一个空的就行。
+  writeFileSync(join(root, 'pd.ignore/original/.codegraph/codegraph.db'), '');
+  // 类的成员有已移植的，类声明自己也要被指到（docs/porting/README.md「统计覆盖率」）。
+  write(
+    'docs/research/hero.md',
+    `# Hero\n\n见 [Hero.java](${LINK}#Hero)、[方法](${LINK}#ready:10-11,actInteract)。\n`,
+  );
   const indexed = `game/${FILE}`;
   vi.mocked(openIndex).mockResolvedValue({
     files: () => [{ path: indexed, contentHash: null }],
@@ -287,6 +307,17 @@ describe('用法', () => {
     expect(lines.at(-1)).toBe('说明见 docs/porting/README.md。');
   });
 
+  it('用法里写着 status 会互查已移植或已验证的条目有没有被调研文档指到；退出码 1 的那行写着互查不通过的几种情况', () => {
+    const lines = run('help').stdout.trimEnd().split('\n');
+    // 两条说明各占一行，没有折成两行。
+    expect(lines).toContain(
+      '          读清单与 src/ 下源文件、测试文件开头的声明，写 porting.ignore/coverage.json 与 coverage.md，在终端打印汇总，并互查已移植或已验证的条目有没有被 docs/research/ 下的调研文档指到。',
+    );
+    expect(lines).toContain(
+      '  1  有错误：找不到文件或条目；读不了数据（清单、覆盖率文件缺失或形状不对）；status 的汇总里有错误（清单过期、接不上的声明等），或者互查不通过（有已移植或已验证的条目没被调研文档指到、清单和索引对不上、算不了互查）。',
+    );
+  });
+
   it('只是看用法的时候不跑 git：在不是仓库的目录里也能看', () => {
     const bare = mkdtempSync(join(tmpdir(), 'porting-help-bare-'));
     try {
@@ -326,7 +357,56 @@ describe('generate', () => {
     committed: '2020-01-01',
   });
 
+  /** 钉住提交里有、索引里没有的另一个 Java 文件。 */
+  const OTHER = 'src/com/example/Other.java';
+
+  /**
+   * 清单的两个文件（ledger.json、ledger.md）各在不在。status 的用例一开始就备好了一份清单，
+   * 所以 generate 的用例先把它删掉：generate 没写清单时两个都不该在。
+   */
+  function ledgerWritten(): boolean[] {
+    return ['ledger.json', 'ledger.md'].map((name) =>
+      existsSync(join(root, 'porting.ignore', name)),
+    );
+  }
+
+  function forgetLedger(): void {
+    rmSync(join(root, 'porting.ignore'), { recursive: true, force: true });
+  }
+
+  /**
+   * 在进程内跑 generate，upstream.lock.json 里是一个合格的条目。索引和 git 可以换成假的（子进程里换不了），
+   * 输出逐行收进数组。
+   */
+  async function generateInProcess(): Promise<{ status: number; lines: string[] }> {
+    write('upstream.lock.json', JSON.stringify({ [REPO]: entry(COMMIT) }));
+    const lines: string[] = [];
+    const status = await runGenerate(root, (line) => lines.push(line));
+    return { status, lines };
+  }
+
+  /** 备好一次能跑到底的 generate：索引目录里有库文件，工作区在钉住的提交上，钉住提交里只有 Hero.java。 */
+  function pinnedClean(): void {
+    write('pd.ignore/original/.codegraph/codegraph.db', '');
+    vi.mocked(pinnedState).mockReturnValue({ kind: 'ok', head: COMMIT, dirtyTracked: false });
+    vi.mocked(gitTree).mockReturnValue([FILE]);
+    vi.mocked(gitBlobs).mockReturnValue(new Map([[FILE, HERO_JAVA]]));
+  }
+
+  /** 假的索引：只有记录表和 Hero.java 的节点，够 generate 走完一遍。 */
+  function standInIndex(records: readonly IndexFileRecord[]): IndexReader {
+    return {
+      files: () => records,
+      file: (path) => records.find((record) => record.path === path) ?? null,
+      nodesIn: (path) => (path === `game/${FILE}` ? HERO_NODES : []),
+      nodesInFiles: (paths) =>
+        new Map(paths.map((path) => [path, path === `game/${FILE}` ? HERO_NODES : []])),
+      close: () => {},
+    };
+  }
+
   it('upstream.lock.json 的 commit 不是 40 位小写十六进制时退出 1，报错里带着条目的键，不写清单', () => {
+    forgetLedger();
     for (const commit of ['aaaa1111bbbb2222cccc3333dddd4444eeee555', COMMIT.toUpperCase()]) {
       write('upstream.lock.json', JSON.stringify({ [REPO]: entry(commit) }));
       const result = run('generate');
@@ -335,8 +415,75 @@ describe('generate', () => {
         `upstream.lock.json 的 ${REPO}：commit 必须是 40 位小写十六进制`,
       );
       expect(result.stdout).toContain('没有生成清单');
-      expect(existsSync(join(root, 'porting.ignore', 'ledger.md'))).toBe(false);
+      expect(ledgerWritten()).toEqual([false, false]);
     }
+  });
+
+  it('upstream.lock.json 里没有 original/ 开头的仓库时退出 1，不写清单', () => {
+    forgetLedger();
+    write('upstream.lock.json', JSON.stringify({ 'remastered/game': entry(COMMIT) }));
+    const result = run('generate');
+    expect(result.status).toBe(1);
+    expect(result.stdout).toContain(
+      'upstream.lock.json 里没有 original/ 开头的仓库，没有东西可以盘点。',
+    );
+    expect(ledgerWritten()).toEqual([false, false]);
+  });
+
+  it('索引目录不存在、建不了清单时退出 1，不写清单', async () => {
+    forgetLedger();
+    // 这里要用真的 openIndex：索引目录不在时它抛错，generate 停在这里。
+    const actual =
+      await vi.importActual<typeof import('../refs/index-reader.ts')>('../refs/index-reader.ts');
+    vi.mocked(openIndex).mockImplementation(actual.openIndex);
+    const { status, lines } = await generateInProcess();
+    expect(status).toBe(1);
+    expect(lines).toEqual([
+      `建不了清单：${join(root, 'pd.ignore/original')} 下没有 .codegraph 索引`,
+    ]);
+    expect(ledgerWritten()).toEqual([false, false]);
+  });
+
+  it('索引与钉住提交的内容不一致：退出 1，问题逐条打印，清单照样写出', async () => {
+    // 索引里 Hero.java 的内容哈希是「多一行」的哈希，钉住提交里没有 Other.java。
+    pinnedClean();
+    vi.mocked(gitTree).mockReturnValue([FILE, OTHER]);
+    vi.mocked(openIndex).mockResolvedValue(
+      standInIndex([
+        { path: `game/${FILE}`, contentHash: contentHash(`${HERO_JAVA}\n// 多出来的一行\n`) },
+      ]),
+    );
+    const { status, lines } = await generateInProcess();
+    expect(status).toBe(1);
+    const from = lines.indexOf('问题：3 条');
+    expect(lines.slice(from, from + 4)).toEqual([
+      '问题：3 条',
+      `  ${REPO}：钉住提交里的 Java 文件不在索引里：${OTHER}`,
+      `  ${REPO}：索引与钉住提交的内容不一致，先同步索引：pd.ignore/original && pnpm exec codegraph sync：${FILE}`,
+      `  ${REPO} 解析不出任何条目：${OTHER}`,
+    ]);
+    expect(lines.at(-1)).toBe('已写入 porting.ignore/ledger.json 与 porting.ignore/ledger.md。');
+    expect(ledgerWritten()).toEqual([true, true]);
+    expect(
+      JSON.parse(readFileSync(join(root, 'porting.ignore', 'ledger.json'), 'utf8')),
+    ).toMatchObject({
+      repos: [{ repo: REPO, commit: COMMIT }],
+    });
+  });
+
+  it('索引没有记录内容哈希：单独报一条，退出 1，清单照样写出', async () => {
+    pinnedClean();
+    vi.mocked(openIndex).mockResolvedValue(
+      standInIndex([{ path: `game/${FILE}`, contentHash: null }]),
+    );
+    const { status, lines } = await generateInProcess();
+    expect(status).toBe(1);
+    const from = lines.indexOf('问题：1 条');
+    expect(lines.slice(from, from + 2)).toEqual([
+      '问题：1 条',
+      `  ${REPO}：索引没有记录内容哈希，没法核对它是不是按钉住的提交建的，${recreateIndexRemedy('pd.ignore/original')}：${FILE}`,
+    ]);
+    expect(ledgerWritten()).toEqual([true, true]);
   });
 });
 
@@ -445,7 +592,10 @@ describe('status', () => {
     write('src/hero/Hero.test.ts', HERO_TEST);
     const conflict = await statusInProcess();
     expect(conflict.status).toBe(1);
-    expect(conflict.stdout).toContain('这个条目已经排除（不在移植范围内），这里又声明了它');
+    // 每行开头写明是哪个条目（文件、种类、名字、行段），和「接不上」「冲突」两类问题的写法一致。
+    expect(conflict.stdout).toContain(
+      'src/hero/Hero.test.ts:1:7 src/com/example/Hero.java 方法 `actInteract` L18–24 已经排除（不在移植范围内），这里又声明了它',
+    );
     // 这个条目也只有测试的声明：两处各报各的，去掉测试里的这条声明就都没有了。
     expect(conflict.stdout).toContain(`${TEST_ONLY}：1 处`);
   });
@@ -463,7 +613,9 @@ describe('status', () => {
     write('src/hero/Hero.ts', `// 对应 [Hero.java](${LINK}#STR)。\nexport const STR = 1;\n`);
     const conflict = run('status');
     expect(conflict.status).toBe(1);
-    expect(conflict.stdout).toContain('这个条目已经排除（不移植），这里又声明了它');
+    expect(conflict.stdout).toContain(
+      'src/hero/Hero.ts:1:7 src/com/example/Hero.java 字段 `STR` L4 已经排除（不移植），这里又声明了它',
+    );
   });
 
   it('接不上的引用逐条列出位置，退出 1', () => {
@@ -544,4 +696,70 @@ describe('status', () => {
     // stdout 里除了 JSON 没有别的文字。
     expect(result.stderr).toContain('已移植 1');
   });
+
+  it('条目只有测试的「覆盖：」声明、别的都没有时：--json 的 counts 里只有 testOnly 是 1，退出码 1', async () => {
+    write('src/hero/Hero.test.ts', HERO_TEST);
+    const result = await statusInProcess(true);
+    expect(result.status).toBe(1);
+    expect(countsOf(result.stdout)).toEqual({
+      unresolved: 0,
+      conflicts: 0,
+      testOnly: 1,
+      ignored: 0,
+      errors: 0,
+    });
+  });
+
+  it('接不上、冲突、只有覆盖声明、没采信、错误各有一条时：汇总里每个数都是 1，「错误：1 条」，--json 的 counts 里五个数都是 1，退出码 1', async () => {
+    // 接不上：源文件的文件头引用了清单里没有的条目。
+    write('src/hero/Hero.ts', `// 对应 [Hero.java](${LINK}#nope)。\nexport const ready = true;\n`);
+    // 冲突、只有覆盖声明：actInteract 被排除，测试文件的文件头又声明了它（两处各报各的）。
+    //    错误：第二条排除在清单里命中不了任何条目。
+    write(
+      'docs/porting/exclude.json',
+      JSON.stringify([
+        { repo: REPO, file: FILE, name: 'actInteract', reason: '不移植' },
+        { repo: REPO, file: FILE, name: 'nope', reason: '写错了' },
+      ]),
+    );
+    write('src/hero/Hero.test.ts', HERO_TEST);
+    // 没采信：声明写在文件头之外。
+    write('src/hero/Other.ts', `export const other = 1;\n// 对应 [Hero.java](${LINK}#ready)。\n`);
+
+    const text = await statusInProcess();
+    expect(text.status).toBe(1);
+    for (const line of [
+      '接不上的引用：1 处',
+      '被排除的条目又有声明：1 处',
+      `${TEST_ONLY}：1 处`,
+      '文件头里没有采信的 Java 引用：1 处',
+      '错误：1 条',
+      `  docs/porting/exclude.json 第 2 条没有命中任何条目：${REPO}/${FILE} 的 nope`,
+    ])
+      expect(text.stdout).toContain(line);
+
+    const json = await statusInProcess(true);
+    expect(json.status).toBe(1);
+    expect(countsOf(json.stdout)).toEqual({
+      unresolved: 1,
+      conflicts: 1,
+      testOnly: 1,
+      ignored: 1,
+      errors: 1,
+    });
+    // 写出去的 coverage.json 里错误也是这一条。
+    const written: unknown = JSON.parse(
+      readFileSync(join(root, 'porting.ignore', 'coverage.json'), 'utf8'),
+    );
+    expect(isJsonObject(written) && written.errors).toEqual([
+      `docs/porting/exclude.json 第 2 条没有命中任何条目：${REPO}/${FILE} 的 nope`,
+    ]);
+  });
+
+  /** --json 的 stdout 里的 counts。 */
+  function countsOf(stdout: string): unknown {
+    const parsed: unknown = JSON.parse(stdout);
+    if (!isJsonObject(parsed)) throw new Error(`stdout 不是 JSON 对象：${stdout}`);
+    return parsed.counts;
+  }
 });

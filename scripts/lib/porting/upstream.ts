@@ -1,6 +1,5 @@
 // 上游来源：钉住提交的文件树与文件内容。只读 git 对象和 upstream.lock.json，不碰工作区。
 // 仓库目录和索引在哪由 ../refs/lock.ts 的 locateRepo 定，这里只挑出原版仓库。
-import { createHash } from 'node:crypto';
 import { isOriginalRepo, locateRepo, type PinnedEntry } from '../refs/lock.ts';
 import { join } from 'node:path';
 import { readJson } from './json.ts';
@@ -71,11 +70,6 @@ export function originalRepos(lock: ReadonlyMap<string, PinnedEntry>, repoRoot: 
       commit: entry.commit,
       repoPath: locateRepo(repoRoot, repo).repoPath,
     }));
-}
-
-/** 内容哈希，算法与 scripts/check-refs.ts 一致：换行统一成 LF 后算 sha256。 */
-export function contentHash(content: string): string {
-  return createHash('sha256').update(content.replace(/\r\n/g, '\n'), 'utf8').digest('hex');
 }
 
 /** 没有扩展名的文件归在这一组。 */

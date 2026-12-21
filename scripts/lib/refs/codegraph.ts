@@ -1,6 +1,7 @@
 // 用 CodeGraph 的索引核对 Java 符号：索引里的名字、行段与内容哈希来自语法树解析。
 // 只读打开：不写索引、不拿写锁；索引是否与钉住提交一致由调用方用内容哈希判断。
 import { createRequire } from 'node:module';
+import { IndexNotBuiltError, indexStateOf } from './index-problems.ts';
 
 // 只有这些种类的节点算「符号」，局部变量、参数、导入不算。
 const SYMBOL_KINDS = new Set([
@@ -61,6 +62,8 @@ interface CodeGraphStatic {
 }
 
 export async function openSymbolIndex(indexRoot: string): Promise<SymbolIndex> {
+  // 和 index-reader.ts 的 openIndex 一样：目录在、库文件不在时用我们自己的话说，不转述 codegraph 的。
+  if (indexStateOf(indexRoot) === 'noDatabase') throw new IndexNotBuiltError(indexRoot);
   const { CodeGraph } = loadCodeGraphModule();
   if (!CodeGraph.isInitialized(indexRoot)) throw new Error('没有 .codegraph 索引');
   let graph: GraphLike;

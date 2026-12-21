@@ -3,6 +3,7 @@
 // 原版两个仓库共用 pd.ignore/original 下这一个索引，文件在索引里的路径前面多出仓库目录名；其余仓库各用自己目录下的索引。
 // 不写索引、不跑同步；索引与钉住提交是否一致由 generate 用内容哈希判断。
 import { createRequire } from 'node:module';
+import { IndexNotBuiltError, indexStateOf } from './index-problems.ts';
 
 /** 索引里的一个节点，只列清单用得到的字段。 */
 export interface IndexNode {
@@ -50,6 +51,9 @@ interface CodeGraphStatic {
 }
 
 export async function openIndex(indexRoot: string): Promise<IndexReader> {
+  // 先看 .codegraph 目录里有没有 codegraph.db：目录在、库文件不在时用我们自己的话说（index-problems.ts），
+  // 不转述 codegraph 的「下没有 .codegraph 索引」。库文件在、索引没建完的才交给 codegraph 判断。
+  if (indexStateOf(indexRoot) === 'noDatabase') throw new IndexNotBuiltError(indexRoot);
   const { CodeGraph } = loadCodeGraphModule();
   if (!CodeGraph.isInitialized(indexRoot)) throw new Error(`${indexRoot} 下没有 .codegraph 索引`);
   let opened: unknown;
