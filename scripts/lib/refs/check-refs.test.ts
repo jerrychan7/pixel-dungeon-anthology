@@ -140,3 +140,123 @@ describe('Java 引用要不要索引', () => {
     expect(symbol.stdout).toContain('没有 .codegraph 索引');
   }, 60_000);
 });
+
+describe('文档整篇检查', () => {
+  /** 只写 upstream.lock.json，不做任何钉住核对。 */
+  function writeBase(): void {
+    write('upstream.lock.json', '{}\n');
+  }
+
+  /** 一份完整合法的文档仓库：docs/a.md 和列出它的 docs/README.md。 */
+  function writeIndexedDocs(): void {
+    writeBase();
+    write('docs/a.md', '# a\n');
+    write(
+      'docs/README.md',
+      ['# 文档', '', '| 文件 | 一句话 |', '|---|---|', '| [a.md](a.md) | 甲 |', ''].join('\n'),
+    );
+  }
+
+  it('docs/ 下的文档缺一级标题时报错', () => {
+    writeBase();
+    write('docs/n.md', '## 只有二级标题\n正文\n');
+    const result = run();
+    expect(result.status).toBe(1);
+    expect(result.stdout).toContain('docs/n.md:1:1  文档缺少一级标题  ← ## 只有二级标题');
+  }, 60_000);
+
+  it('docs/ 下的文档有多个一级标题时，报在每一条多出来的标题所在行', () => {
+    writeBase();
+    write('docs/n.md', ['# 第一个', '', '正文', '', '# 第二个', ''].join('\n'));
+    const result = run();
+    expect(result.status).toBe(1);
+    expect(result.stdout).toContain('docs/n.md:5:1  文档有多个一级标题：第二个  ← # 第二个');
+    expect(result.stdout).not.toContain('文档缺少一级标题');
+    expect(result.stdout).not.toContain('# 第一个  ←');
+  }, 60_000);
+
+  it('围栏代码和 HTML 注释里的 # 不算标题', () => {
+    writeBase();
+    write(
+      'docs/n.md',
+      ['# 标题', '', '```md', '# 围栏里', '```', '', '<!--', '# 注释里', '-->', ''].join('\n'),
+    );
+    const valid = run();
+    expect(valid.status).toBe(0);
+    expect(valid.stdout).toContain('0 个错误');
+
+    write('docs/m.md', ['```md', '# 只有围栏里', '```', ''].join('\n'));
+    const missing = run();
+    expect(missing.status).toBe(1);
+    expect(missing.stdout).toContain('docs/m.md:1:1  文档缺少一级标题');
+  }, 60_000);
+
+  it('docs/ 下多出一份没列入索引的文档时报错', () => {
+    writeIndexedDocs();
+    write('docs/extra.md', '# extra\n');
+    const result = run();
+    expect(result.status).toBe(1);
+    expect(result.stdout).toContain('docs/README.md:3:1  索引表缺少：docs/extra.md');
+  }, 60_000);
+
+  it('索引表的行指向 docs/ 之外的文件时报错', () => {
+    writeBase();
+    write('other.md', '# 别的文档\n');
+    write(
+      'docs/README.md',
+      ['# 文档', '', '| 文件 | 一句话 |', '|---|---|', '| [别的](../other.md) | 乙 |', ''].join(
+        '\n',
+      ),
+    );
+    const result = run();
+    expect(result.status).toBe(1);
+    expect(result.stdout).toContain(
+      'docs/README.md:5:3  索引表的链接不是 docs/ 下的 .md 文档：../other.md',
+    );
+    expect(result.stdout).not.toContain('目标不存在');
+  }, 60_000);
+
+  it('索引表列了不存在的 docs/ 文档时只报目标不存在，不重复报索引问题', () => {
+    writeBase();
+    write(
+      'docs/README.md',
+      ['# 文档', '', '| 文件 | 一句话 |', '|---|---|', '| [没有](missing.md) | 丙 |', ''].join(
+        '\n',
+      ),
+    );
+    const result = run();
+    expect(result.status).toBe(1);
+    expect(result.stdout).toContain('docs/README.md:5:3  目标不存在：docs/missing.md');
+    expect(result.stdout).not.toContain('索引表');
+    expect(result.stdout).toContain('1 个错误');
+  }, 60_000);
+
+  it('合法仓库通过：索引表完整且 docs/ 下每份文档恰好一个一级标题（./、URL 编码、锚点都认）', () => {
+    writeBase();
+    write('docs/a.md', '# a\n');
+    write('docs/sub/b c.md', '# b\n');
+    write(
+      'docs/README.md',
+      [
+        '# 文档',
+        '',
+        '| 文件 | 一句话 |',
+        '|---|---|',
+        '| [a.md](./a.md) | 甲 |',
+        '| [b.md](sub/b%20c.md#b) | 乙 |',
+        '',
+      ].join('\n'),
+    );
+    const result = run();
+    expect(result.status).toBe(0);
+    expect(result.stdout).toContain('0 个错误');
+  }, 60_000);
+
+  it('仓库根目录的文档没有一级标题时不报错', () => {
+    writeIndexedDocs();
+    write('AGENTS.md', '根目录的说明，没有一级标题。\n');
+    const result = run();
+    expect(result.status).toBe(0);
+    expect(result.stdout).toContain('0 个错误');
+  }, 60_000);
+});

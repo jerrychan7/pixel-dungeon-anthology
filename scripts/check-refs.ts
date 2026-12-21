@@ -10,8 +10,9 @@
 //       node scripts/check-refs.ts coverage [仓库] [--json]         pd.ignore/ 下各仓库有多少 Java 文件、文件里有多少成员被调研文档指到；给仓库名时列出没被引用的文件和没被指到的成员
 //       node scripts/check-refs.ts explore <关键词> [--limit N] [--json]   按小节搜，默认 10 条
 // 查询结果不落文件。非 --json 时每行一条，位置写成 文件:行:列，文档的小节写成 路径#锚点。
-import { readFileSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { headingProblems, indexProblems, type DocProblem } from './lib/refs/doc-checks.ts';
 import {
   headNote,
   indexOpenFailureRemedy,
@@ -150,7 +151,9 @@ async function checkAll(repoRoot: string, strict: boolean): Promise<number> {
   };
   await prepareSymbols(ctx);
   try {
-    for (const file of listMarkdown(repoRoot)) checkMarkdown(ctx, file);
+    const markdown = listMarkdown(repoRoot);
+    for (const file of markdown) checkMarkdown(ctx, file);
+    checkDocIndex(ctx, markdown);
     for (const file of listSource(repoRoot)) checkSource(ctx, file);
   } finally {
     for (const index of ctx.indexes.values()) {
@@ -172,6 +175,8 @@ function checkMarkdown(ctx: Ctx, fileAbs: string): void {
   ctx.mdCache.set(fileAbs, info.acceptedAnchors);
   ctx.docs += 1;
   const rawLines = text.split(/\r\n|\r|\n/);
+  if (repoRelOf(ctx.repoRoot, fileAbs).startsWith('docs/'))
+    reportProblems(ctx, fileAbs, rawLines, headingProblems(info));
   for (const link of info.links) {
     const where: Where = {
       fileAbs,
@@ -181,6 +186,37 @@ function checkMarkdown(ctx: Ctx, fileAbs: string): void {
     };
     checkTarget(ctx, where, link.target);
   }
+}
+
+function checkDocIndex(ctx: Ctx, markdown: readonly string[]): void {
+  const readme = join(ctx.repoRoot, 'docs', 'README.md');
+  if (!existsSync(readme)) return;
+  const text = readFileSync(readme, 'utf8');
+  const rawLines = text.split(/\r\n|\r|\n/);
+  const docsFiles = markdown
+    .map((file) => repoRelOf(ctx.repoRoot, file))
+    .filter((rel) => rel.startsWith('docs/') && rel !== 'docs/README.md')
+    .sort();
+  reportProblems(ctx, readme, rawLines, indexProblems(text, docsFiles));
+}
+
+function reportProblems(
+  ctx: Ctx,
+  fileAbs: string,
+  rawLines: readonly string[],
+  problems: readonly DocProblem[],
+): void {
+  for (const problem of problems)
+    fail(
+      ctx,
+      {
+        fileAbs,
+        line: problem.line,
+        col: problem.col,
+        source: rawLines[problem.line - 1] ?? '',
+      },
+      problem.message,
+    );
 }
 
 function checkSource(ctx: Ctx, fileAbs: string): void {
