@@ -20,7 +20,7 @@
 1. 做架构设计。已完成：[architecture/boundaries.md](architecture/boundaries.md)。
 2. 定文档结构。已完成：目录划分与写法，见本目录和 [conventions/documentation.md](conventions/documentation.md)。剩下：AGENTS.md 精简成几条必须一直在上下文里的规则，其余指向文档。
 3. 定引用的写法。已完成，见 [conventions/references.md](conventions/references.md)；核对工具用 TypeScript 写，结果只打印、不落文件。上游提交清单是仓库根目录的 [upstream.lock.json](../upstream.lock.json)，引用按这份清单解析。
-4. 引用核对脚本。已完成：`scripts/check-refs.ts` 跑在提交前的钩子里，核对路径、行段、符号和标题锚点；`pd.ignore/` 下的引用顺带核对目标仓库钉住的提交。Java 符号取自 CodeGraph 的索引（只读打开，按内容哈希确认索引与钉住提交一致）；TS 注释用 `typescript6` 解析。
+4. 引用核对脚本。已完成：`scripts/check-refs.ts` 跑在提交前的钩子里，核对路径、行段、符号和标题锚点；`pd.ignore/` 下的引用顺带核对目标仓库钉住的提交。Java 符号取自 CodeGraph 的索引（只读打开，按内容哈希确认索引与钉住提交一致）；TS 注释用 TypeScript 7 的同步 API 解析。
 5. 写文档检查与查询命令。已完成：`check-refs` 的查询命令（find、unused、coverage、explore、outline、section）、`scripts/md-graph.ts` 按小节查询、`scripts/porting.ts` 的清单与查询命令。剩下：一级标题检查、索引与文件列表一致。
 6. 整改已有文档：清理本文件里过时的条目。已完成。
 7. 搭好目录骨架，试点一小批，写出操作步骤。已完成：操作步骤见 [operations/porting-a-unit.md](operations/porting-a-unit.md)。

@@ -1,9 +1,17 @@
 // types.ts（加上 scripts/lib/refs/members.ts 里条目的形状）是 ledger.json 与 coverage.json 唯一的数据结构说明：
-// 这里用 typescript6 把这两个文件解析成语法树，逐个核对每个类型声明、每个属性签名上面都有一句非空的 JSDoc，
+// 这里用 TypeScript 7 的同步 API 把这两个文件解析成语法树，逐个核对每个类型声明、每个属性签名上面都有一句非空的 JSDoc，
 // 包括类型字面量里嵌套的属性。
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import ts from 'typescript6';
+import type { Node } from 'typescript/ast';
+import {
+  getLeadingCommentRanges,
+  isInterfaceDeclaration,
+  isMethodSignatureDeclaration,
+  isPropertySignatureDeclaration,
+  isTypeAliasDeclaration,
+} from 'typescript/ast';
+import { API, ScriptKind } from 'typescript/sync';
 import { describe, expect, it } from 'vitest';
 
 /** 一处该有说明的地方：全名（如 TypeItem.owner）、在第几行、JSDoc 的正文。 */
@@ -34,8 +42,8 @@ function bodyOf(comment: string): string {
 }
 
 /** 节点前面的 JSDoc 合起来的正文；只有普通注释（双斜杠的、或者单个星号的）时是空的。 */
-function jsdocOf(node: ts.Node, text: string): string {
-  const ranges = ts.getLeadingCommentRanges(text, node.getFullStart()) ?? [];
+function jsdocOf(node: Node, text: string): string {
+  const ranges = getLeadingCommentRanges(text, node.getFullStart()) ?? [];
   return ranges
     .map((range) => text.slice(range.pos, range.end))
     .filter((comment) => comment.startsWith('/**'))
@@ -46,39 +54,49 @@ function jsdocOf(node: ts.Node, text: string): string {
 
 /** 收下每个类型声明和每个属性签名，连同它的 JSDoc 正文。属性的全名从外层的类型名写起。 */
 function collect(fileName: string, text: string): Collected {
-  const sourceFile = ts.createSourceFile(fileName, text, ts.ScriptTarget.Latest, true);
-  const types: Doc[] = [];
-  const properties: Doc[] = [];
-  const record = (node: ts.Node, name: string, into: Doc[]): void => {
-    into.push({
-      name,
-      line: sourceFile.getLineAndCharacterOfPosition(node.getStart(sourceFile)).line + 1,
-      doc: jsdocOf(node, text),
-    });
-  };
-  const visit = (node: ts.Node, path: string): void => {
-    if (ts.isInterfaceDeclaration(node) || ts.isTypeAliasDeclaration(node)) {
-      const name = node.name.text;
-      record(node, name, types);
-      ts.forEachChild(node, (child): void => {
-        visit(child, name);
-      });
-      return;
+  const api = new API();
+  try {
+    const lease = api.createSourceFile(fileName, text, { scriptKind: ScriptKind.TS });
+    try {
+      const sourceFile = lease.sourceFile;
+      const types: Doc[] = [];
+      const properties: Doc[] = [];
+      const record = (node: Node, name: string, into: Doc[]): void => {
+        into.push({
+          name,
+          line: sourceFile.getLineAndCharacterOfPosition(node.getStart(sourceFile)).line + 1,
+          doc: jsdocOf(node, text),
+        });
+      };
+      const visit = (node: Node, path: string): void => {
+        if (isInterfaceDeclaration(node) || isTypeAliasDeclaration(node)) {
+          const name = node.name.text;
+          record(node, name, types);
+          node.forEachChild((child): void => {
+            visit(child, name);
+          });
+          return;
+        }
+        if (isPropertySignatureDeclaration(node) || isMethodSignatureDeclaration(node)) {
+          const name = `${path}.${node.name.getText(sourceFile)}`;
+          record(node, name, properties);
+          node.forEachChild((child): void => {
+            visit(child, name);
+          });
+          return;
+        }
+        node.forEachChild((child): void => {
+          visit(child, path);
+        });
+      };
+      visit(sourceFile, '');
+      return { types, properties };
+    } finally {
+      lease.dispose();
     }
-    if (ts.isPropertySignature(node) || ts.isMethodSignature(node)) {
-      const name = `${path}.${node.name.getText(sourceFile)}`;
-      record(node, name, properties);
-      ts.forEachChild(node, (child): void => {
-        visit(child, name);
-      });
-      return;
-    }
-    ts.forEachChild(node, (child): void => {
-      visit(child, path);
-    });
-  };
-  visit(sourceFile, '');
-  return { types, properties };
+  } finally {
+    api.close();
+  }
 }
 
 /** 说明是空的那些，写成「名字（第 N 行）」。 */

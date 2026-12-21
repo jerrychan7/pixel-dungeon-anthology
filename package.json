@@ -35,7 +35,6 @@
     "oxlint-plugin-eslint": "1.98.0",
     "oxlint-tsgolint": "7.1.2000",
     "typescript": "7.1.2",
-    "typescript6": "npm:typescript@6.0.3",
     "vite": "8.4.4",
     "vitest": "5.1.2"
   },

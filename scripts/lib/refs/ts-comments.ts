@@ -1,5 +1,34 @@
-// 用 typescript6（JavaScript 实现）提出 TS/TSX 文件里的注释和声明名。
-import ts from 'typescript6';
+// 用 TypeScript 7 的同步 API 提出 TS/TSX 文件里的注释和声明名。
+import type { Node, SourceFile } from 'typescript/ast';
+import {
+  getLeadingCommentRanges,
+  isClassDeclaration,
+  isClassExpression,
+  isComputedPropertyName,
+  isEnumDeclaration,
+  isEnumMember,
+  isFunctionDeclaration,
+  isFunctionExpression,
+  isGetAccessorDeclaration,
+  isIdentifier,
+  isInterfaceDeclaration,
+  isMethodDeclaration,
+  isMethodSignatureDeclaration,
+  isModuleDeclaration,
+  isNumericLiteral,
+  isParameterDeclaration,
+  isParameterPropertyDeclaration,
+  isPrivateIdentifier,
+  isPropertyDeclaration,
+  isPropertySignatureDeclaration,
+  isSetAccessorDeclaration,
+  isStringLiteralLikeNode,
+  isTypeAliasDeclaration,
+  isVariableDeclaration,
+  SyntaxKind,
+} from 'typescript/ast';
+import { createFileSystem } from 'typescript/fs';
+import { API } from 'typescript/sync';
 
 export interface TsComment {
   readonly start: number;
@@ -18,15 +47,47 @@ export interface TsInfo {
   readonly declarations: Map<string, DeclRange[]>;
 }
 
+const VIRTUAL_TS = '/__ts_analysis__/input.ts';
+const VIRTUAL_TSX = '/__ts_analysis__/input.tsx';
+
+let sharedApi: API | undefined;
+
+function typescriptApi(): API {
+  if (sharedApi !== undefined) return sharedApi;
+  const api = new API();
+  sharedApi = api;
+  process.once('exit', () => {
+    api.close();
+  });
+  return api;
+}
+
 export function analyzeTs(fileName: string, text: string): TsInfo {
-  const kind = fileName.endsWith('.tsx') ? ts.ScriptKind.TSX : ts.ScriptKind.TS;
-  const sourceFile = ts.createSourceFile(fileName, text, ts.ScriptTarget.Latest, true, kind);
-  return {
-    comments: commentsOf(sourceFile, text),
-    diagnostics: diagnosticsOf(sourceFile),
-    lineStarts: lineStartsOf(text),
-    declarations: declarationsOf(sourceFile),
-  };
+  const virtualName = fileName.endsWith('.tsx') ? VIRTUAL_TSX : VIRTUAL_TS;
+  const snapshot = typescriptApi().createSnapshot({
+    fileSystem: createFileSystem([[virtualName, text]]),
+    createPrograms: [
+      {
+        rootFiles: [virtualName],
+        compilerOptions: { noLib: true, noResolve: true },
+      },
+    ],
+  });
+  try {
+    const [project] = snapshot.getProjects();
+    const sourceFile = project?.program.getSourceFile(virtualName);
+    if (project === undefined || sourceFile === undefined) {
+      throw new Error(`TypeScript 7 没有解析 ${fileName}`);
+    }
+    return {
+      comments: commentsOf(sourceFile, text),
+      diagnostics: project.program.getSyntacticDiagnostics(virtualName).length,
+      lineStarts: lineStartsOf(text),
+      declarations: declarationsOf(sourceFile),
+    };
+  } finally {
+    snapshot.dispose();
+  }
 }
 
 export function lineStartsOf(text: string): number[] {
@@ -51,23 +112,23 @@ export function positionOf(
   return { line: low + 1, col: offset - (lineStarts[low] ?? 0) + 1 };
 }
 
-const FUNCTION_LIKE = new Set<ts.SyntaxKind>([
-  ts.SyntaxKind.FunctionDeclaration,
-  ts.SyntaxKind.FunctionExpression,
-  ts.SyntaxKind.ArrowFunction,
-  ts.SyntaxKind.MethodDeclaration,
-  ts.SyntaxKind.Constructor,
-  ts.SyntaxKind.GetAccessor,
-  ts.SyntaxKind.SetAccessor,
+const FUNCTION_LIKE = new Set<SyntaxKind>([
+  SyntaxKind.FunctionDeclaration,
+  SyntaxKind.FunctionExpression,
+  SyntaxKind.ArrowFunction,
+  SyntaxKind.MethodDeclaration,
+  SyntaxKind.Constructor,
+  SyntaxKind.GetAccessor,
+  SyntaxKind.SetAccessor,
 ]);
 
-function commentsOf(sourceFile: ts.SourceFile, text: string): TsComment[] {
+function commentsOf(sourceFile: SourceFile, text: string): TsComment[] {
   const comments: TsComment[] = [];
-  const visit = (node: ts.Node): void => {
-    if (node.kind === ts.SyntaxKind.JSDoc) return;
+  const visit = (node: Node): void => {
+    if (node.kind === SyntaxKind.JSDoc) return;
     if (isLeaf(node)) {
       const trivia = text.slice(node.pos, node.getStart(sourceFile));
-      for (const range of ts.getLeadingCommentRanges(trivia, 0) ?? []) {
+      for (const range of getLeadingCommentRanges(trivia, 0) ?? []) {
         comments.push({ start: node.pos + range.pos, text: trivia.slice(range.pos, range.end) });
       }
       return;
@@ -78,19 +139,12 @@ function commentsOf(sourceFile: ts.SourceFile, text: string): TsComment[] {
   return comments;
 }
 
-function isLeaf(node: ts.Node): boolean {
-  if (node.kind > ts.SyntaxKind.LastToken) return false;
-  return node.kind !== ts.SyntaxKind.JsxText && node.kind !== ts.SyntaxKind.JsxTextAllWhiteSpaces;
+function isLeaf(node: Node): boolean {
+  if (node.kind > SyntaxKind.LastToken) return false;
+  return node.kind !== SyntaxKind.JsxText && node.kind !== SyntaxKind.JsxTextAllWhiteSpaces;
 }
 
-function diagnosticsOf(sourceFile: ts.SourceFile): number {
-  // parseDiagnostics 不在公开类型里，用 in 做类型守卫，不靠 as unknown as 关掉类型检查。
-  if (!('parseDiagnostics' in sourceFile)) return 0;
-  const diagnostics = sourceFile.parseDiagnostics;
-  return Array.isArray(diagnostics) ? diagnostics.length : 0;
-}
-
-function declarationsOf(sourceFile: ts.SourceFile): Map<string, DeclRange[]> {
+function declarationsOf(sourceFile: SourceFile): Map<string, DeclRange[]> {
   const declarations = new Map<string, DeclRange[]>();
   const add = (name: string, startLine: number, endLine: number): void => {
     const list = declarations.get(name) ?? [];
@@ -99,59 +153,59 @@ function declarationsOf(sourceFile: ts.SourceFile): Map<string, DeclRange[]> {
   };
   const lineAt = (position: number): number =>
     sourceFile.getLineAndCharacterOfPosition(position).line + 1;
-  const record = (node: ts.Node, name: ts.Node | undefined, isMember: boolean): void => {
+  const record = (node: Node, name: Node | undefined, isMember: boolean): void => {
     if (name === undefined) return;
     const text = nameText(name);
     if (text === undefined) return;
     if (inFunction(node, isMember)) return;
     add(text, lineAt(name.getStart(sourceFile)), lineAt(node.end - 1));
   };
-  const visit = (node: ts.Node): void => {
-    if (ts.isParameter(node) && ts.isParameterPropertyDeclaration(node, node.parent))
+  const visit = (node: Node): void => {
+    if (isParameterDeclaration(node) && isParameterPropertyDeclaration(node, node.parent))
       record(node, node.name, true);
     else if (isDeclarationName(node)) record(node, node.name, false);
-    ts.forEachChild(node, visit);
+    node.forEachChild(visit);
   };
   visit(sourceFile);
   return declarations;
 }
 
-function isDeclarationName(node: ts.Node): node is ts.Node & { name?: ts.Node } {
+function isDeclarationName(node: Node): node is Node & { name?: Node } {
   return isTypeDeclaration(node) || isMemberDeclaration(node);
 }
 
-function isTypeDeclaration(node: ts.Node): node is ts.Node & { name?: ts.Node } {
+function isTypeDeclaration(node: Node): node is Node & { name?: Node } {
   return (
-    ts.isClassDeclaration(node) ||
-    ts.isClassExpression(node) ||
-    ts.isInterfaceDeclaration(node) ||
-    ts.isTypeAliasDeclaration(node) ||
-    ts.isEnumDeclaration(node) ||
-    ts.isEnumMember(node) ||
-    ts.isModuleDeclaration(node)
+    isClassDeclaration(node) ||
+    isClassExpression(node) ||
+    isInterfaceDeclaration(node) ||
+    isTypeAliasDeclaration(node) ||
+    isEnumDeclaration(node) ||
+    isEnumMember(node) ||
+    isModuleDeclaration(node)
   );
 }
 
-function isMemberDeclaration(node: ts.Node): node is ts.Node & { name?: ts.Node } {
+function isMemberDeclaration(node: Node): node is Node & { name?: Node } {
   return (
-    ts.isFunctionDeclaration(node) ||
-    ts.isFunctionExpression(node) ||
-    ts.isVariableDeclaration(node) ||
-    ts.isPropertyDeclaration(node) ||
-    ts.isPropertySignature(node) ||
-    ts.isMethodDeclaration(node) ||
-    ts.isMethodSignature(node) ||
-    ts.isGetAccessor(node) ||
-    ts.isSetAccessor(node)
+    isFunctionDeclaration(node) ||
+    isFunctionExpression(node) ||
+    isVariableDeclaration(node) ||
+    isPropertyDeclaration(node) ||
+    isPropertySignatureDeclaration(node) ||
+    isMethodDeclaration(node) ||
+    isMethodSignatureDeclaration(node) ||
+    isGetAccessorDeclaration(node) ||
+    isSetAccessorDeclaration(node)
   );
 }
 
-function parentOf(node: ts.Node | undefined): ts.Node | undefined {
-  // ts.Node 的类型声明里 parent 不是可选的，但根节点在运行时没有 parent。
+function parentOf(node: Node | undefined): Node | undefined {
+  // Node 的类型声明里 parent 不是可选的，但根节点在运行时没有 parent。
   return node === undefined ? undefined : node.parent;
 }
 
-function inFunction(node: ts.Node, isMember: boolean): boolean {
+function inFunction(node: Node, isMember: boolean): boolean {
   let current = isMember ? parentOf(parentOf(node)) : parentOf(node);
   while (current !== undefined) {
     if (FUNCTION_LIKE.has(current.kind)) return true;
@@ -160,18 +214,17 @@ function inFunction(node: ts.Node, isMember: boolean): boolean {
   return false;
 }
 
-function nameText(name: ts.Node): string | undefined {
+function nameText(name: Node): string | undefined {
   if (
-    ts.isIdentifier(name) ||
-    ts.isPrivateIdentifier(name) ||
-    ts.isStringLiteralLike(name) ||
-    ts.isNumericLiteral(name)
+    isIdentifier(name) ||
+    isPrivateIdentifier(name) ||
+    isStringLiteralLikeNode(name) ||
+    isNumericLiteral(name)
   )
     return name.text;
-  if (ts.isComputedPropertyName(name)) {
+  if (isComputedPropertyName(name)) {
     const { expression } = name;
-    if (ts.isStringLiteralLike(expression) || ts.isNumericLiteral(expression))
-      return expression.text;
+    if (isStringLiteralLikeNode(expression) || isNumericLiteral(expression)) return expression.text;
     return expression.getText();
   }
   return undefined;
