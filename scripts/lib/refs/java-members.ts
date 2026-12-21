@@ -3,7 +3,8 @@
 // 匿名类和匿名类里的方法不单列，只计个数并归到包含它的方法或类型上；
 // 匿名类里声明的字段与常量不单列，只算进所在文件的计数。
 import type { IndexNode } from './index-reader.ts';
-import { declEndLine } from './java-source.ts';
+import { isLombokGenerated } from './codegraph.ts';
+import { annotationStartLine, declEndLine } from './java-source.ts';
 import { isAttributeNode, isTypeKind, attributeKindOf } from './kinds.ts';
 import type { LedgerItem, AttributeItem, AttributeKind, MethodItem, TypeItem } from './members.ts';
 
@@ -83,7 +84,8 @@ interface Collected {
 
 /**
  * 一个文件里的全部清单条目。prefix 是 `<仓库键>:<仓库内路径>`。
- * content 是钉住提交里这个文件的内容，用来找类声明的结束行；给 null 时结束行记 null。
+ * content 是钉住提交里这个文件的内容，用来找类声明的结束行和属性前面注解的起始行；
+ * 给 null 时结束行记 null，属性从声明行算起。
  */
 export function fileItemsOf(
   prefix: string,
@@ -95,7 +97,7 @@ export function fileItemsOf(
   const ids = idAllocator(prefix);
   const typeNames = countBy(collected.types.map((decl) => decl.name));
   const attributes: Owned<AttributeItem>[] = collected.attributes.map((decl) =>
-    attributeItemOf(decl, ids),
+    attributeItemOf(decl, textLines, ids),
   );
   const attributeCounts = countAttributes(attributes);
   const types: Owned<TypeItem>[] = collected.types.map((decl) =>
@@ -153,6 +155,7 @@ export function memberCountOf(nodes: readonly IndexNode[]): number {
 
 /** 这个节点是不是一个成员：类型、方法、字段或常量，而且有名。匿名类和它里面声明的都不算。 */
 function isMemberNode(node: IndexNode): boolean {
+  if (isLombokGenerated(node.docstring)) return false;
   if (node.kind !== 'method' && !isTypeKind(node.kind) && !isAttributeNode(node.kind)) return false;
   return isNamed(node);
 }
@@ -176,6 +179,7 @@ function collect(nodes: readonly IndexNode[]): Collected {
   };
   for (const node of nodes) {
     if (node.kind === 'file') collected.lines = Math.max(collected.lines, node.endLine);
+    else if (isLombokGenerated(node.docstring)) continue;
     else bucketOf(node, collected)?.push(declOf(node));
   }
   return collected;
@@ -313,15 +317,23 @@ function methodItemOf(decl: Decl, ids: IdAllocator): Owned<MethodItem> {
   return { chain: owner, item };
 }
 
-/** 属性条目：id 与方法一样带起始行，所属类型是名字链去掉最后一段。 */
-function attributeItemOf(decl: Decl, ids: IdAllocator): Owned<AttributeItem> {
+/**
+ * 属性条目：id 与方法一样带起始行，所属类型是名字链去掉最后一段。
+ * 有文件内容时起始行从紧挨着的注解行算起；没有内容时保持索引给的声明行。
+ */
+function attributeItemOf(
+  decl: Decl,
+  lines: readonly string[] | null,
+  ids: IdAllocator,
+): Owned<AttributeItem> {
   const owner = chainKey(decl.chain.slice(0, -1));
+  const startLine = lines === null ? decl.startLine : annotationStartLine(lines, decl.startLine);
   const item: AttributeItem = {
-    id: ids.next(decl.name, decl.startLine, decl.endLine, true),
+    id: ids.next(decl.name, startLine, decl.endLine, true),
     kind: attributeKindOf(decl.kind),
     name: decl.name,
     owner,
-    startLine: decl.startLine,
+    startLine,
     endLine: decl.endLine,
   };
   return { chain: owner, item };

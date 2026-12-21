@@ -73,7 +73,7 @@ export interface AttributeItem {
   readonly name: string;
   /** 所属的类型，从外到内用点连起来（如 Room.Door），与方法的 owner 同一种写法。 */
   readonly owner: string;
-  /** 声明的起始行，从 1 起，索引给的。 */
+  /** 起始行，从 1 起：索引给的是声明行，有文件内容时从紧挨着声明前面的注解行算起；读不到内容时是声明行。 */
   readonly startLine: number;
   /** 声明的结束行，从 1 起；初始化表达式跨行、或者枚举常量带类体时不止一行。 */
   readonly endLine: number;

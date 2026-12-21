@@ -15,6 +15,8 @@ export interface IndexNode {
   readonly endLine: number;
   /** 方法与构造器的签名；别的节点是空字符串。 */
   readonly signature: string;
+  /** 节点的文档字符串；CodeGraph 给 Lombok 合成的方法挂的标记也在这里，没有时是 null。 */
+  readonly docstring?: string | null;
 }
 
 export interface IndexFileRecord {
@@ -120,6 +122,7 @@ interface NodeShape {
   readonly startLine: number;
   readonly endLine: number;
   readonly signature: unknown;
+  readonly docstring?: unknown;
 }
 
 function isNodeShape(value: unknown): value is NodeShape {
@@ -141,6 +144,7 @@ function nodeItem(node: NodeShape): IndexNode {
     startLine: node.startLine,
     endLine: node.endLine,
     signature: typeof node.signature === 'string' ? node.signature : '',
+    docstring: typeof node.docstring === 'string' ? node.docstring : null,
   };
 }
 

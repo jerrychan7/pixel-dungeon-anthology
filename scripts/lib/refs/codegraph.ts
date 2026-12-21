@@ -16,8 +16,13 @@ const SYMBOL_KINDS = new Set([
   'type_alias',
   'namespace',
 ]);
-// CodeGraph 给 Lombok 生成的方法挂这个标记，它们没有对应的 Java 源码，不算符号。
+// CodeGraph 给 Lombok 生成的方法挂这个标记，它们没有对应的 Java 源码，不算符号，也不算成员。
 const LOMBOK = /^Lombok-generated/;
+
+/** 节点的 docstring 带没带 Lombok 合成的标记；toSymbolMap 和成员模型共用这一处判断。 */
+export function isLombokGenerated(docstring: string | null | undefined): boolean {
+  return typeof docstring === 'string' && LOMBOK.test(docstring);
+}
 
 export interface SymbolRange {
   readonly startLine: number;
@@ -91,8 +96,7 @@ export function toSymbolMap(nodes: readonly SymbolNode[]): SymbolMap {
   const map: SymbolMap = new Map();
   for (const node of nodes) {
     if (!SYMBOL_KINDS.has(node.kind)) continue;
-    if (node.docstring !== undefined && node.docstring !== null && LOMBOK.test(node.docstring))
-      continue;
+    if (isLombokGenerated(node.docstring)) continue;
     const list = map.get(node.name) ?? [];
     list.push({ startLine: node.startLine, endLine: node.endLine });
     map.set(node.name, list);

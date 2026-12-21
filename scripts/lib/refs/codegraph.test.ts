@@ -1,6 +1,6 @@
 // 把 CodeGraph 的节点折成符号表：只收符号种类，跳过 Lombok 合成的方法。
 import { describe, expect, it } from 'vitest';
-import { toSymbolMap, type SymbolNode } from './codegraph.ts';
+import { isLombokGenerated, toSymbolMap, type SymbolNode } from './codegraph.ts';
 
 const node = (
   kind: string,
@@ -23,6 +23,14 @@ describe('toSymbolMap', () => {
   it('跳过 Lombok 合成的方法', () => {
     const map = toSymbolMap([node('method', 'getInput', 11, 13, 'Lombok-generated getter')]);
     expect(map.size).toBe(0);
+  });
+
+  it('Lombok 合成标记的识别：没有 docstring 或者不是以该标记开头都不算', () => {
+    expect(isLombokGenerated('Lombok-generated (@Getter)')).toBe(true);
+    expect(isLombokGenerated('普通注释')).toBe(false);
+    expect(isLombokGenerated('不是 Lombok-generated')).toBe(false);
+    expect(isLombokGenerated(null)).toBe(false);
+    expect(isLombokGenerated(undefined)).toBe(false);
   });
 
   it('同名重载保留多个行段', () => {

@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import type { IndexNode } from './index-reader.ts';
 import { isAttributeItem } from './kinds.ts';
 import type { MethodItem } from './members.ts';
-import { chainOf, fileItemsOf, itemId } from './java-members.ts';
+import { chainOf, fileItemsOf, itemId, memberCountOf } from './java-members.ts';
 
 const GAME = 'original/game';
 const HERO = 'src/com/example/Hero.java';
@@ -19,6 +19,17 @@ function node(
   signature = '',
 ): IndexNode {
   return { kind, name, qualifiedName, startLine: lines[0], endLine: lines[1], signature };
+}
+
+/** 造一个带 Lombok 合成标记的索引节点：种类、名字、全名、起止行、标记文字。 */
+function lombokNode(
+  kind: string,
+  name: string,
+  qualifiedName: string,
+  lines: readonly [number, number],
+  docstring = 'Lombok-generated',
+): IndexNode {
+  return { ...node(kind, name, qualifiedName, lines), docstring };
 }
 
 /** 一个 Java 文件的索引节点：顶层类、重载的方法、带匿名类的方法、嵌套类与枚举、字段与常量。 */
@@ -304,5 +315,155 @@ describe('fileItemsOf', () => {
     expect(itemNamed('onClick')).toBeUndefined();
     const plain = fileItemsOf('a:b.java', [node('file', 'b.java', 'b.java', [1, 1])], null);
     expect(plain.anonymousMethodSpans).toEqual([]);
+  });
+});
+
+describe('属性前面的注解', () => {
+  const ITEM_PREFIX = 'original/game:src/com/example/Item.java';
+  const ITEM_NODES: readonly IndexNode[] = [
+    node('file', 'Item.java', 'src/com/example/Item.java', [1, 20]),
+    node('class', 'Item', 'com.example::Item', [1, 20], 'public class Item'),
+    node('field', 'single', 'com.example::Item::single', [3, 3]),
+    node('field', 'stacked', 'com.example::Item::stacked', [8, 8]),
+    node('constant', 'MULTI', 'com.example::Item::MULTI', [13, 13]),
+    node('field', 'plain', 'com.example::Item::plain', [14, 14]),
+    node('enum', 'Kind', 'com.example::Item::Kind', [15, 19], 'public enum Kind'),
+    node('enum_member', 'OLD', 'com.example::Item::Kind::OLD', [17, 17]),
+    node('enum_member', 'NEW', 'com.example::Item::Kind::NEW', [18, 18]),
+  ];
+  const ITEM_TEXT = [
+    'public class Item {',
+    '    @Deprecated',
+    '    int single;',
+    '',
+    '    @Getter',
+    '    @Setter',
+    '    @Packable(defaultValue = "x")',
+    '    int stacked;',
+    '',
+    '    @Anno(',
+    '        value = 1',
+    '    )',
+    '    static final int MULTI = 1;',
+    '    int plain;',
+    '    enum Kind {',
+    '        @Deprecated',
+    '        OLD,',
+    '        NEW',
+    '    }',
+    '}',
+  ].join('\n');
+
+  it('有文件内容时属性的起始行从紧挨着的注解行算起，条目 id 和排序跟着它', () => {
+    const built = fileItemsOf(ITEM_PREFIX, ITEM_NODES, ITEM_TEXT);
+    expect(built.problems).toEqual([]);
+    expect(
+      built.items.map((item) => [
+        item.name,
+        item.startLine,
+        item.endLine,
+        item.id.slice(ITEM_PREFIX.length + 1),
+      ]),
+    ).toEqual([
+      ['Item', 1, 20, 'Item'],
+      ['single', 2, 3, 'single@2'],
+      ['stacked', 5, 8, 'stacked@5'],
+      ['MULTI', 10, 13, 'MULTI@10'],
+      ['plain', 14, 14, 'plain@14'],
+      ['Kind', 15, 19, 'Kind'],
+      ['OLD', 16, 17, 'OLD@16'],
+      ['NEW', 18, 18, 'NEW@18'],
+    ]);
+  });
+
+  it('读不到文件内容时属性的起始行仍是索引给的声明行', () => {
+    const built = fileItemsOf(ITEM_PREFIX, ITEM_NODES, null);
+    expect(
+      built.items.map((item) => [item.name, item.startLine, item.id.slice(ITEM_PREFIX.length + 1)]),
+    ).toEqual([
+      ['Item', 1, 'Item'],
+      ['single', 3, 'single@3'],
+      ['stacked', 8, 'stacked@8'],
+      ['MULTI', 13, 'MULTI@13'],
+      ['plain', 14, 'plain@14'],
+      ['Kind', 15, 'Kind'],
+      ['OLD', 17, 'OLD@17'],
+      ['NEW', 18, 'NEW@18'],
+    ]);
+  });
+
+  it('没有注解的属性保持声明行', () => {
+    const nodes: readonly IndexNode[] = [
+      node('file', 'A.java', 'p/A.java', [1, 3]),
+      node('class', 'A', 'p::A', [1, 3]),
+      node('field', 'x', 'p::A::x', [2, 2]),
+      node('field', 'y', 'p::A::y', [3, 3]),
+    ];
+    const items = fileItemsOf('a:A.java', nodes, 'class A {\n    int x;\n    int y;\n}').items;
+    expect(items.map((item) => [item.name, item.startLine])).toEqual([
+      ['A', 1],
+      ['x', 2],
+      ['y', 3],
+    ]);
+  });
+});
+
+describe('Lombok 合成的方法', () => {
+  it('不进条目，也不计进成员个数', () => {
+    const nodes: readonly IndexNode[] = [
+      node('file', 'Recipe.java', 'src/com/example/Recipe.java', [1, 6]),
+      node('class', 'Recipe', 'com.example::Recipe', [1, 6], 'public class Recipe'),
+      node('field', 'input', 'com.example::Recipe::input', [3, 3]),
+      lombokNode(
+        'method',
+        'getInput',
+        'com.example::Recipe::getInput',
+        [3, 3],
+        'Lombok-generated (@Getter)',
+      ),
+      node('method', 'run', 'com.example::Recipe::run', [5, 5], 'public void run()'),
+    ];
+    const built = fileItemsOf('a:src/com/example/Recipe.java', nodes, null);
+    expect(built.items.map((item) => item.name)).toEqual(['Recipe', 'input', 'run']);
+    expect(memberCountOf(nodes)).toBe(3);
+    expect(memberCountOf(nodes)).toBe(built.items.length);
+  });
+
+  it('类型、属性、匿名类和匿名类里的方法、匿名类里的字段都不进清单，也不计数', () => {
+    const nodes: readonly IndexNode[] = [
+      node('file', 'A.java', 'p/A.java', [1, 20]),
+      node('class', 'A', 'p::A', [1, 20], 'public class A'),
+      lombokNode('field', 'lombokField', 'p::A::lombokField', [2, 2]),
+      lombokNode(
+        'method',
+        'lombokMethod',
+        'p::A::lombokMethod',
+        [3, 3],
+        'Lombok-generated (@Getter)',
+      ),
+      lombokNode(
+        'method',
+        'lombokLoose',
+        'p::A::<R$anon@4>::lombokLoose',
+        [4, 4],
+        'Lombok-generated (@Getter)',
+      ),
+      lombokNode('field', 'lombokLooseField', 'p::A::<R$anon@4>::lombokLooseField', [4, 4]),
+      lombokNode('class', '<Lombok$anon@5>', 'p::A::<Lombok$anon@5>', [5, 6]),
+      lombokNode('class', 'LombokType', 'p::A::LombokType', [7, 8]),
+      node('enum', 'E', 'p::A::E', [10, 12], 'public enum E'),
+      lombokNode('enum_member', 'L', 'p::A::E::L', [11, 11], 'Lombok-generated (@Getter)'),
+      node('method', 'real', 'p::A::real', [14, 14], 'public void real()'),
+    ];
+    const built = fileItemsOf('a:p/A.java', nodes, null);
+    expect(built.items.map((item) => item.name)).toEqual(['A', 'E', 'real']);
+    expect(built.fields).toBe(0);
+    expect(built.constants).toBe(0);
+    expect(built.enumMembers).toBe(0);
+    expect(built.anonymousClasses).toBe(0);
+    expect(built.anonymousMethods).toBe(0);
+    expect(built.anonymousMethodSpans).toEqual([]);
+    expect(built.problems).toEqual([]);
+    expect(memberCountOf(nodes)).toBe(3);
   });
 });
