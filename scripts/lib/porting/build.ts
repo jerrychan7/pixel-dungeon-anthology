@@ -22,7 +22,7 @@ import type { Ledger, LedgerRepo } from './types.ts';
 
 export interface LedgerBuild {
   readonly ledger: Ledger;
-  /** 发现的问题。有问题时清单照样生成，但 generate 退出码是 1。 */
+  /** 发现的问题。buildLedger 照常算出 ledger 和 problems，写不写文件由 generate 决定：有问题时不写清单，退出码是 1。 */
   readonly problems: readonly string[];
 }
 

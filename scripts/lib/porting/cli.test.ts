@@ -362,7 +362,8 @@ describe('generate', () => {
 
   /**
    * 清单的两个文件（ledger.json、ledger.md）各在不在。status 的用例一开始就备好了一份清单，
-   * 所以 generate 的用例先把它删掉：generate 没写清单时两个都不该在。
+   * 所以检查「没有写出清单」的 generate 用例先把它删掉：generate 没写清单时两个都不该在；
+   * 要验证上一次生成的清单没被覆盖的用例则先放一份哨兵清单。
    */
   function ledgerWritten(): boolean[] {
     return ['ledger.json', 'ledger.md'].map((name) =>
@@ -444,7 +445,12 @@ describe('generate', () => {
     expect(ledgerWritten()).toEqual([false, false]);
   });
 
-  it('索引与钉住提交的内容不一致：退出 1，问题逐条打印，清单照样写出', async () => {
+  it('索引与钉住提交的内容不一致：退出 1，问题逐条打印，不写清单，上一次生成的清单原样留着', async () => {
+    // 先放一份上一次生成的清单，哨兵内容用来确认这次没有覆盖它。
+    const oldJson = '{"repos":[]}\n';
+    const oldMd = '# 上一次生成的清单\n';
+    write('porting.ignore/ledger.json', oldJson);
+    write('porting.ignore/ledger.md', oldMd);
     // 索引里 Hero.java 的内容哈希是「多一行」的哈希，钉住提交里没有 Other.java。
     pinnedClean();
     vi.mocked(gitTree).mockReturnValue([FILE, OTHER]);
@@ -462,16 +468,23 @@ describe('generate', () => {
       `  ${REPO}：索引与钉住提交的内容不一致，先同步索引：pd.ignore/original && pnpm exec codegraph sync：${FILE}`,
       `  ${REPO} 解析不出任何条目：${OTHER}`,
     ]);
-    expect(lines.at(-1)).toBe('已写入 porting.ignore/ledger.json 与 porting.ignore/ledger.md。');
-    expect(ledgerWritten()).toEqual([true, true]);
-    expect(
-      JSON.parse(readFileSync(join(root, 'porting.ignore', 'ledger.json'), 'utf8')),
-    ).toMatchObject({
-      repos: [{ repo: REPO, commit: COMMIT }],
-    });
+    expect(lines.at(-1)).toBe('清单有上面这些问题，没有生成清单。');
+    expect(readFileSync(join(root, 'porting.ignore', 'ledger.json'), 'utf8')).toBe(oldJson);
+    expect(readFileSync(join(root, 'porting.ignore', 'ledger.md'), 'utf8')).toBe(oldMd);
+
+    // 没有上一次的清单时也不新建这两个文件。
+    forgetLedger();
+    const fresh = await generateInProcess();
+    expect(fresh.status).toBe(1);
+    expect(fresh.lines.at(-1)).toBe('清单有上面这些问题，没有生成清单。');
+    expect(ledgerWritten()).toEqual([false, false]);
   });
 
-  it('索引没有记录内容哈希：单独报一条，退出 1，清单照样写出', async () => {
+  it('索引没有记录内容哈希：单独报一条，退出 1，不写清单，上一次生成的清单原样留着', async () => {
+    const oldJson = '{"repos":[]}\n';
+    const oldMd = '# 上一次生成的清单\n';
+    write('porting.ignore/ledger.json', oldJson);
+    write('porting.ignore/ledger.md', oldMd);
     pinnedClean();
     vi.mocked(openIndex).mockResolvedValue(
       standInIndex([{ path: `game/${FILE}`, contentHash: null }]),
@@ -483,7 +496,32 @@ describe('generate', () => {
       '问题：1 条',
       `  ${REPO}：索引没有记录内容哈希，没法核对它是不是按钉住的提交建的，${recreateIndexRemedy('pd.ignore/original')}：${FILE}`,
     ]);
+    expect(lines.at(-1)).toBe('清单有上面这些问题，没有生成清单。');
+    expect(readFileSync(join(root, 'porting.ignore', 'ledger.json'), 'utf8')).toBe(oldJson);
+    expect(readFileSync(join(root, 'porting.ignore', 'ledger.md'), 'utf8')).toBe(oldMd);
+
+    forgetLedger();
+    const fresh = await generateInProcess();
+    expect(fresh.status).toBe(1);
+    expect(ledgerWritten()).toEqual([false, false]);
+  });
+
+  it('没有问题时写入 ledger.json 与 ledger.md，退出 0', async () => {
+    forgetLedger();
+    pinnedClean();
+    vi.mocked(openIndex).mockResolvedValue(
+      standInIndex([{ path: `game/${FILE}`, contentHash: contentHash(HERO_JAVA) }]),
+    );
+    const { status, lines } = await generateInProcess();
+    expect(status).toBe(0);
+    expect(lines).toContain('问题：0 条');
+    expect(lines.at(-1)).toBe('已写入 porting.ignore/ledger.json 与 porting.ignore/ledger.md。');
     expect(ledgerWritten()).toEqual([true, true]);
+    expect(
+      JSON.parse(readFileSync(join(root, 'porting.ignore', 'ledger.json'), 'utf8')),
+    ).toMatchObject({
+      repos: [{ repo: REPO, commit: COMMIT }],
+    });
   });
 });
 

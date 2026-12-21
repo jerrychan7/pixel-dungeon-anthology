@@ -15,7 +15,7 @@
 
     pnpm run porting generate
 
-它读钉住提交的文件树和索引，在仓库根的 `porting.ignore/` 下写两个文件：
+它读钉住提交的文件树和索引；没有发现问题时，在仓库根的 `porting.ignore/` 下写两个文件：
 
 - `ledger.json`：清单的数据，`status` 读它。
 - `ledger.md`：同一份清单，给人看：汇总、按扩展名的文件数、每个仓库里 Java 以外的文件路径、按包（Java 文件所在的目录）的统计、每个文件里的条目和行号段。
@@ -24,7 +24,7 @@
 
 开始之前先核对 [upstream.lock.json](../../upstream.lock.json) 的每个条目：`commit` 是 40 位小写十六进制，`url`、`committed` 是字符串，`version` 是字符串或 null，条目的键是 `pd.ignore/` 下的目录名（从 `pd.ignore/` 算起的相对路径，如 `original/pixel-dungeon`）。有问题时逐条打印，每条带着条目的键，退出码是 1，不写文件。这个核对只有 `generate` 做，别的命令不重复做。
 
-发现下面的问题时照样写出清单，但退出码是 1，问题逐条打印；和索引有关的三条，每条后面带着该怎么做：
+发现下面的问题时，不写清单，上一次生成的 `ledger.json` 与 `ledger.md` 原样留着；退出码是 1，问题逐条打印；和索引有关的三条，每条后面带着该怎么做：
 
 - 有 Java 文件在索引里解析不出任何条目；
 - 索引里有、钉住提交里没有的文件，或者钉住提交里有、索引里没有的 Java 文件；

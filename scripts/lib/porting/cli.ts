@@ -55,13 +55,18 @@ export async function runGenerate(repoRoot: string, log: Write): Promise<number>
   if (build === null) return 1;
   // 这里交出去写盘的清单是 Ledger 类型：buildLedger 的返回类型、repoOf 与 javaFileOf 里构造它的地方都标了类型（见 build.ts、ledger.ts）。
   const ledger: Ledger = build.ledger;
+  // 汇总与问题照样逐条打印；有问题时不写清单，上一次生成的两个文件原样留着，退出码是 1。
+  for (const line of ledgerSummaryLines(ledger, build.problems)) log(line);
+  if (build.problems.length > 0) {
+    log('清单有上面这些问题，没有生成清单。');
+    return 1;
+  }
   const out = join(repoRoot, OUTPUT_DIR);
   mkdirSync(out, { recursive: true });
   writeFileSync(join(out, LEDGER_JSON), `${JSON.stringify(ledger, null, 2)}\n`);
   writeFileSync(join(out, LEDGER_MD), renderLedgerMd(ledger));
-  for (const line of ledgerSummaryLines(ledger, build.problems)) log(line);
   log(`已写入 ${OUTPUT_DIR}/${LEDGER_JSON} 与 ${OUTPUT_DIR}/${LEDGER_MD}。`);
-  return build.problems.length === 0 ? 0 : 1;
+  return 0;
 }
 
 /** 写覆盖率文件并在终端打印汇总；返回退出码和写下去的内容，调用方决定要不要把汇总另打成 JSON。 */

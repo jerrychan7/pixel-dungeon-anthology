@@ -164,7 +164,7 @@ describe('buildLedger', () => {
     expect(hero?.items[0]).toMatchObject({ kind: 'class', declEndLine: 4 });
   });
 
-  it('索引记的内容哈希与钉住提交里的内容对不上时报一条问题，清单照样生成', async () => {
+  it('索引记的内容哈希与钉住提交里的内容对不上时报一条问题，buildLedger 仍算出清单（写不写文件由 generate 决定）', async () => {
     vi.mocked(gitBlobs).mockReturnValue(contentsOf([[FILE, `${SOURCE}// 多出来的一行\n`]]));
     const { ledger, problems } = await build();
     // 索引旧了：同步索引就够（lib/refs/index-problems.ts）。
@@ -192,7 +192,7 @@ describe('buildLedger', () => {
     ]);
   });
 
-  it('索引里没记内容哈希时报的是另一句问题：sync 补不上哈希，做法是删掉旧索引重建；清单照样生成', async () => {
+  it('索引里没记内容哈希时报的是另一句问题：sync 补不上哈希，做法是删掉旧索引重建；buildLedger 仍算出清单（写不写文件由 generate 决定）', async () => {
     // 索引里文件的记录没有 contentHash：和「对不上」不是一回事，各报各的。
     const noHash = handIndex([{ path: INDEXED, contentHash: null }]);
     vi.mocked(openIndex).mockResolvedValue(noHash);
