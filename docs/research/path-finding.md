@@ -73,7 +73,7 @@
 
 - `Level` 生成标记时，把最外一圈的 `passable` 和 `avoid` 都改成 `false`，角色因此走不到边上，用这两个数组计算时不会跨行，也不会越界。[Level.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/Level.java#buildFlagMaps:432-440)
 - `losBlocking` 和 `solid` 没有这样处理，要看最外一圈是什么地形。一般的楼层先用墙填满，最外一圈一直是墙，不会跨行。
-- 裂谷楼层（`Feeling.CHASM`）先用裂谷填满，没有画上墙的地方，最外一圈就留下裂谷。[Level.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/Level.java#create:176-196) [RegularLevel.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/RegularLevel.java#paint:385-394) 裂谷不挡视线，也不是实心的，用这两个数组算范围时会从地图的一边跨到另一边。
+- 裂谷楼层（`LevelFeeling.CHASM`）先用裂谷填满，没有画上墙的地方，最外一圈就留下裂谷。[Level.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/Level.java#create:176-196) [RegularLevel.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/RegularLevel.java#paint:385-394) 裂谷不挡视线，也不是实心的，用这两个数组算范围时会从地图的一边跨到另一边。
 - 跨行以后先到对面的最外一圈，那里没有角色；再往里一格才可能有，从最靠边的角色能站的格子算起是第三步。药水和冰冠花最多算两步，到不了。雪崩法杖等级够高时算得到，会伤到地图另一边的角色。[WandOfAvalanche.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/WandOfAvalanche.java#onZap:59-60) 网页版照原样保留。
 - `water` 在最外一圈总是 `false`，因为那里只会是墙或裂谷，食人鱼不会跨行。
 

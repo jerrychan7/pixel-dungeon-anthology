@@ -17,6 +17,22 @@ describe('parseExclude：exclude.json 的形状', () => {
     expect(parseExclude([entry])).toEqual({ value: [entry], errors: [] });
   });
 
+  it('lines 写成「起-止」，并且要和 name 一起写', () => {
+    const { name: _name, ...whole } = entry;
+    const parsed = parseExclude([
+      { ...entry, lines: '12-34' },
+      { ...entry, lines: 'L12-L34' },
+      { ...entry, lines: 12 },
+      { ...whole, lines: '12-34' },
+    ]);
+    expect(parsed.errors).toEqual([
+      '第 2 条的 lines 应该写成「起-止」，例如 12-34，现在是「L12-L34」',
+      '第 3 条的 lines 应该是非空的字符串，现在是12',
+      '第 4 条写了 lines，就要同时写 name',
+    ]);
+    expect(parsed.value[0]).toEqual({ ...entry, lines: '12-34' });
+  });
+
   it('不写名字表示整个文件', () => {
     const { repo, file, reason } = entry;
     const parsed = parseExclude([{ repo, file, reason }]);
@@ -62,8 +78,8 @@ describe('parseExclude：exclude.json 的形状', () => {
       entry,
     ]);
     expect(parsed.errors).toEqual([
-      '第 1 条 有不认识的字段 pattern，只认 repo、file、name、reason',
-      '第 2 条 有不认识的字段 kind，只认 repo、file、name、reason',
+      '第 1 条 有不认识的字段 pattern，只认 repo、file、name、lines、reason',
+      '第 2 条 有不认识的字段 kind，只认 repo、file、name、lines、reason',
     ]);
     // 形状对的那一条照常交出去。
     expect(parsed.value[2]).toEqual(entry);
@@ -72,8 +88,8 @@ describe('parseExclude：exclude.json 的形状', () => {
   it('同一条里多出来的字段按写下的顺序都报出来，这一条认识的字段照样读出来', () => {
     const parsed = parseExclude([{ ...entry, first: 1, second: 2 }]);
     expect(parsed.errors).toEqual([
-      '第 1 条 有不认识的字段 first，只认 repo、file、name、reason',
-      '第 1 条 有不认识的字段 second，只认 repo、file、name、reason',
+      '第 1 条 有不认识的字段 first，只认 repo、file、name、lines、reason',
+      '第 1 条 有不认识的字段 second，只认 repo、file、name、lines、reason',
     ]);
     expect(parsed.value).toEqual([entry]);
   });

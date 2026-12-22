@@ -25,7 +25,7 @@ function checkLength(
 }
 
 export class BArray {
-  static and(a: boolean[], b: boolean[], result: boolean[] | null): boolean[] {
+  static and(a: readonly boolean[], b: readonly boolean[], result: boolean[] | null): boolean[] {
     const length = a.length;
     checkLength('and', 'b', length, b.length);
     checkLength('and', 'result', length, result?.length);
@@ -36,7 +36,7 @@ export class BArray {
     return output;
   }
 
-  static or(a: boolean[], b: boolean[], result: boolean[] | null): boolean[] {
+  static or(a: readonly boolean[], b: readonly boolean[], result: boolean[] | null): boolean[] {
     const length = a.length;
     checkLength('or', 'b', length, b.length);
     checkLength('or', 'result', length, result?.length);
@@ -47,7 +47,7 @@ export class BArray {
     return output;
   }
 
-  static not(a: boolean[], result: boolean[] | null): boolean[] {
+  static not(a: readonly boolean[], result: boolean[] | null): boolean[] {
     const length = a.length;
     checkLength('not', 'result', length, result?.length);
     const output = result ?? newBooleanArray(length);
@@ -57,7 +57,7 @@ export class BArray {
     return output;
   }
 
-  static is(a: number[], result: boolean[] | null, v1: number): boolean[] {
+  static is(a: readonly number[], result: boolean[] | null, v1: number): boolean[] {
     const length = a.length;
     checkLength('is', 'result', length, result?.length);
     const output = result ?? newBooleanArray(length);
@@ -67,7 +67,7 @@ export class BArray {
     return output;
   }
 
-  static isOneOf(a: number[], result: boolean[] | null, ...values: number[]): boolean[] {
+  static isOneOf(a: readonly number[], result: boolean[] | null, ...values: number[]): boolean[] {
     const length = a.length;
     checkLength('isOneOf', 'result', length, result?.length);
     const output = result ?? newBooleanArray(length);
@@ -83,7 +83,7 @@ export class BArray {
     return output;
   }
 
-  static isNot(a: number[], result: boolean[] | null, v1: number): boolean[] {
+  static isNot(a: readonly number[], result: boolean[] | null, v1: number): boolean[] {
     const length = a.length;
     checkLength('isNot', 'result', length, result?.length);
     const output = result ?? newBooleanArray(length);
@@ -93,7 +93,11 @@ export class BArray {
     return output;
   }
 
-  static isNotOneOf(a: number[], result: boolean[] | null, ...values: number[]): boolean[] {
+  static isNotOneOf(
+    a: readonly number[],
+    result: boolean[] | null,
+    ...values: number[]
+  ): boolean[] {
     const length = a.length;
     checkLength('isNotOneOf', 'result', length, result?.length);
     const output = result ?? newBooleanArray(length);

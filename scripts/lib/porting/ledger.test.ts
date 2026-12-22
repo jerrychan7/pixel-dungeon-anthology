@@ -370,6 +370,33 @@ describe('excludeIds', () => {
     expect(ids.get(`${HERO_PREFIX}#ready@10`)).toBe('不用');
   });
 
+  it('写了行号段时，只命中同名里的那一个', () => {
+    const second = ledger.repos
+      .flatMap((repo) => repo.java)
+      .flatMap((file) => file.items)
+      .find((item) => item.id === `${HERO_PREFIX}#ready@14`);
+    const lines = `${second?.startLine}-${second?.endLine}`;
+    const entry = { ...heroFile, name: 'ready', reason: '不用' };
+    const { ids, errors } = excludeIds(ledger, [{ ...entry, lines }]);
+    expect(errors).toEqual([]);
+    expect([...ids.keys()]).toEqual([`${HERO_PREFIX}#ready@14`]);
+  });
+
+  it('行号段对不上任何条目，或者名字没有重复却写了行号段，都报错，也不排除', () => {
+    const { ids, errors } = excludeIds(ledger, [
+      { ...heroFile, name: 'ready', lines: '14-99', reason: 'x' },
+      { ...heroFile, name: 'STR', lines: '4-4', reason: 'x' },
+      { ...heroFile, name: 'nope', lines: '4-4', reason: 'x' },
+    ]);
+    expect(errors).toHaveLength(3);
+    expect(errors[0]).toMatch(
+      /第 1 条的 lines 是 14-99，对不上任何条目，同名的条目在 10-\d+、14-\d+：/,
+    );
+    expect(errors[1]).toContain('第 2 条的 lines 不用写，这个名字只有一个条目：');
+    expect(errors[2]).toContain('第 3 条没有命中任何条目：');
+    expect(ids.size).toBe(0);
+  });
+
   it('字段、常量、枚举常量按名字命中', () => {
     const { ids, errors } = excludeIds(ledger, [
       { ...heroFile, name: 'STR', reason: '不用' },

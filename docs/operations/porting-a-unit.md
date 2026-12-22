@@ -63,6 +63,7 @@
 
 ## 3 移植
 
+- 移植 `src/logic/` 下的文件之前，先读[游戏逻辑的代码怎么写](../architecture/logic-core.md)：循环 import、通知画面、随机数、全局状态、命名都按它写。第 2 步给逻辑定接口和文件划分时也按它。
 - 按 AGENTS.md 的规则写源文件：文件头写「对应」；只做不改变行为的改动；用 codegraph 查 Java，不凭印象写。
 - 数值和出错处理按[技术选型](../architecture/tech-stack.md)：`float` 和 `int` 都用 `number`；原版在运行时会报错的地方，移植后也抛错。
 - 目录之间能 import 什么，按[目录骨架](../architecture/boundaries.md#目录骨架)；越界的导入 lint 会拦下。

@@ -26,15 +26,16 @@ pnpm dev          # start the dev server at http://127.0.0.1:5173
 pnpm test         # run all tests
 pnpm run test:src # run only the tests under src/; test:scripts runs only those under scripts/
 pnpm run mutate <source file> <mutations file>  # break the implementation one edit at a time and see whether the tests fail
-pnpm run lint     # lint (oxlint and reference checks)
+pnpm run lint     # lint (oxlint, import checks for the game logic, and reference checks)
 pnpm run fmt      # reformat files to the project's style
+pnpm run logic-imports # check how the files under src/logic/ import each other
 pnpm run refs     # check references in docs and source comments
 pnpm run refs -- coverage <repo>     # list the Java files in one repo not yet referenced by research docs, and the members of referenced files not yet pointed to
 pnpm run md-graph # query docs section by section (md-graph subcommands)
 pnpm run build    # type-check, then bundle into dist/
 ```
 
-Lint (oxlint and reference checks) and format checks run automatically before each commit. The type check and tests run before each push. The reference check needs the codegraph index; when it is missing, the check fails and prints how to build it.
+Lint (oxlint, import checks for the game logic, and reference checks) and format checks run automatically before each commit. The type check and tests run before each push. The reference check needs the codegraph index; when it is missing, the check fails and prints how to build it.
 
 To query the docs, use `pnpm run refs -- find <path>`, `pnpm run refs -- explore <keyword>`, `pnpm run refs -- unused`, or `pnpm run refs -- coverage <repo>`. See [references.md](docs/conventions/references.md) for details.
 

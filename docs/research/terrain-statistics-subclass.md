@@ -100,7 +100,7 @@
 
 - `Terrain` 的编号和标志位写成静态只读常量。`flags` 从公开的数组改成方法，调用处把 `Terrain.flags[terr]` 写成 `Terrain.flags(terr)`。原因是数组下标越界时 Java 抛错，JavaScript 得到 `undefined`，和标志位做与运算得到 0，不会报错；改成方法以后只在一个地方检查。原版没有代码遍历或修改这个数组，方法够用。
 - `Statistics` 保持静态可变字段，规则代码照原版的写法读写。界面里有一处写：复活窗口给 `ankhsUsed` 加一。[WndResurrect.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndResurrect.java#L69) 界面不能直接改逻辑内部的数据，移植那个窗口时，把这一行移进逻辑里处理复活的方法。
-- `HeroSubClass` 的名字和说明和枚举放在同一个文件里，它们和枚举常量一一对应，类型检查能保证不漏。这类文本放在哪里，统一按 `docs/architecture/logic-core.md` 的规则。
+- `HeroSubClass` 的名字和说明和枚举放在同一个文件里，它们和枚举常量一一对应，类型检查能保证不漏。按[名字和说明](../architecture/logic-core.md#名字和说明)的规则，文本先留在规则类里。
 
 ### 枚举怎么写
 
@@ -111,7 +111,7 @@
 1. 一个 `names` 对象，每个常量一行，键和值都是名字，按原版的声明次序排列，末尾加 `as const`。
 2. 同名的类型，`export type HeroSubClass = keyof typeof names`。
 3. `values` 数组，`Object.values(names)`，对应原版的 `values()`。
-4. 常量带数据的，写一张以枚举值为键的 `Record` 表。漏写或者多写一个常量，类型检查都会报错。表里只放普通数据和函数。数据是类的，例如房间类型对应的画法、物品种类对应的父类，不能在加载文件时直接引用那个类：几个文件互相 import 时，那个类可能还没有定义。写成函数，用到时再取。[Room.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/Room.java#L44-L69) [Generator.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/Generator.java#L41-L51)
+4. 常量带数据的，写一张以枚举值为键的 `Record` 表。漏写或者多写一个常量，类型检查都会报错。表里只放普通数据，和不引到具体类的函数。数据是类的，或者要用到具体类的，不放进表，包在函数里也不行：枚举的文件仍然要 import 那个类，会绕成循环。这种数据按[类表和编号](../architecture/logic-core.md#类表和编号)登记：枚举的文件里不出现那些类，由用到它们的类提供 `register`，收一张以枚举值为键的 `Record`，启动时填进来，漏登记一个，类型检查就报错。例如房间类型的枚举只留名字，每种房间用哪个画师由启动时登记。[Room.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/Room.java#L44-L69)
 5. 原版枚举里的方法写成普通函数，常量自己的方法把枚举值当第一个参数。
 6. 同名的对象，`export const HeroSubClass = { ...names, values, title, … }`，把上面这些合在一起导出。原版有的才放进去。
 

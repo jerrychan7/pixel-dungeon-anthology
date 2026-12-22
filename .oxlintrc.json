@@ -92,6 +92,17 @@
       }
     },
     {
+      "files": ["src/**"],
+      "rules": {
+        "typescript/require-array-sort-compare": [
+          "error",
+          {
+            "ignoreStringArrays": false
+          }
+        ]
+      }
+    },
+    {
       "files": ["src/logic/**"],
       "rules": {
         "no-restricted-imports": [
@@ -130,6 +141,44 @@
                   "**/src/platform/**"
                 ],
                 "message": "逻辑不能 import 平台服务（@platform 或相对路径）：只能通过对外接口请求平台服务。"
+              },
+              {
+                "group": ["**/testing", "**/testing/**"],
+                "message": "src/logic/testing/ 只给测试用：测试以外的文件不能 import 它。"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/logic/**/*.test.ts", "src/logic/testing/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "@render",
+                  "@render/**",
+                  "**/../**/render",
+                  "**/../**/render/**",
+                  "**/src/render",
+                  "**/src/render/**"
+                ],
+                "message": "逻辑不能 import 画面（@render 或相对路径）：只能通过对外接口通知画面。"
+              },
+              {
+                "group": [
+                  "@ui",
+                  "@ui/**",
+                  "**/../**/ui",
+                  "**/../**/ui/**",
+                  "**/src/ui",
+                  "**/src/ui/**"
+                ],
+                "message": "逻辑不能 import 界面（@ui 或相对路径）：只能通过对外接口通知界面。"
               }
             ]
           }
@@ -153,10 +202,59 @@
                   "**/src/ui/**"
                 ],
                 "message": "画面不能 import 界面（@ui 或相对路径）：界面负责把画布摆到页面上并驱动画面。"
+              },
+              {
+                "group": ["**/testing", "**/testing/**"],
+                "message": "src/logic/testing/ 只给测试用：测试以外的文件不能 import 它。"
               }
             ]
           }
         ]
+      }
+    },
+    {
+      "files": ["src/render/**/*.test.ts"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "@ui",
+                  "@ui/**",
+                  "**/../**/ui",
+                  "**/../**/ui/**",
+                  "**/src/ui",
+                  "**/src/ui/**"
+                ],
+                "message": "画面不能 import 界面（@ui 或相对路径）：界面负责把画布摆到页面上并驱动画面。"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/ui/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["**/testing", "**/testing/**"],
+                "message": "src/logic/testing/ 只给测试用：测试以外的文件不能 import 它。"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/ui/**/*.test.ts", "src/ui/**/*.test.tsx"],
+      "rules": {
+        "no-restricted-imports": "off"
       }
     },
     {

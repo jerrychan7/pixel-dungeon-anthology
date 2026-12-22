@@ -1,4 +1,4 @@
-# 提交前必须过 lint（oxlint 与引用核对）和格式检查。
+# 提交前必须过 lint（oxlint、规则代码的 import 检查与引用核对）和格式检查。
 # 失败时说明下一步怎么做，然后拦下提交。
 
 fail() {
@@ -7,8 +7,9 @@ fail() {
 }
 
 if ! pnpm run lint; then
-  fail "lint 没通过（oxlint 或引用核对）" "下一步：
+  fail "lint 没通过（oxlint、规则代码的 import 检查或引用核对）" "下一步：
   上面如果是 oxlint 报错：pnpm run lint:fix 自动修掉能修的部分，改不掉的按 文件:行号 逐个处理
+  上面如果是 import 检查（logic-imports）报错：按 docs/architecture/logic-core.md 的「循环 import」和「模块顶层和静态字段」改
   上面如果是引用核对（check-refs）报错：按 文件:行号 修引用，标题锚点用 pnpm run refs -- headings <md 文件> 生成
   pd.ignore/ 下仓库的提交或工作区不对时，先 git -C pd.ignore/<仓库> status 看，再按 upstream.lock.json 恢复
   索引与钉住提交对不上时，按报错里给出的 codegraph sync 命令同步索引

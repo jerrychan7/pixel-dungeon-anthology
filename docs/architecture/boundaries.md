@@ -12,7 +12,7 @@
 
 ## 五个部分各管什么
 
-先说两个词。「调用」就是 import：一部分 import 了另一部分，就算调用了它。「对外接口」是逻辑自己声明的一组接口，逻辑用它们通知画面和界面「发生了什么」、请玩家做选择、请求平台服务（存档、随机数、时钟、声音这些依赖运行环境的代码，下面单独说）。接口里只说发生了什么，不说怎么画、怎么响、窗口长什么样。对外接口由界面那一层实现，启动时交给逻辑；只通知、不需要回答的，也可以是逻辑公开的一个 `Signal`，由界面登记监听者。
+先说两个词。「调用」就是 import：一部分 import 了另一部分，就算调用了它。「对外接口」是逻辑自己声明的一组接口，逻辑用它们通知画面和界面「发生了什么」、请玩家做选择、请求平台服务（存档、随机数、时钟、声音这些依赖运行环境的代码，下面单独说）。接口里只说发生了什么，不说怎么画、怎么响、窗口长什么样；事件可以带粒子个数、颜色、音量这类表现用的参数，照原版的数值给，规则不读它们。对外接口由界面那一层实现，启动时交给逻辑；只通知、不需要回答的，也可以是逻辑公开的一个 `Signal`，由界面登记监听者。
 
 原版的代码不是按这些边界写的。规则包里到处是直接改精灵（角色和物品在画面上的形象）、放特效、弹窗口、读写文件的代码；画面的包里有切图表（记录一张拼起来的大图里哪个位置是哪个小图）；界面的包里有规则和存档。所以下面「原版里的包」说的是一个包主要归哪一部分，不是说包里的每个类都干净。哪个类里有哪种越界、怎么拆，留给各单元的调研文档。
 
@@ -58,6 +58,7 @@
 - 可以 import：谁也不 import。数据不执行。
 - 被谁 import：逻辑、画面、界面，只读。平台服务不读。
 - 原版里的位置：没有单独的包。图片和声音文件在原版的 [assets](/pd.ignore/original/pixel-dungeon/assets/) 目录里；表都写在类里，散在各个包：根包的 [Assets.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Assets.java)（资源文件名）、[Challenges.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Challenges.java)（挑战模式的编号和名字）、[ResultDescriptions.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ResultDescriptions.java)（死亡原因的文本），[sprites](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/sprites/) 包的 `ItemSpriteSheet`，[actors.mobs](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/) 包的 [Bestiary.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Bestiary.java)（按深度出怪的表），[items](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/) 包的 [Generator.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/Generator.java)（物品生成的概率表）。道具和地形的名字、说明这类文本也散在各自的规则类里。
+- 物品、怪物、状态、地形的名字和说明，还有怪物和物品的数值，暂时例外：名字和说明移植时先跟规则类放在一起，原因见[名字和说明](logic-core.md#名字和说明)，以后做多语言时再搬到 `src/content/`；数值照原版写在类里。原版已经集中成一张表的文本，和出怪、物品生成这类概率表，仍然归内容数据。
 
 ### 不归任何一部分的小工具
 
@@ -109,7 +110,7 @@ flowchart LR
 关键的几格：
 
 - 逻辑 → 画面、界面：不允许。原版的规则代码直接改精灵、放特效、弹窗口；现在改成只通过对外接口说「发生了什么」「要问玩家什么」。对外接口里的命令和事件只用普通数据（能写成 JSON 的对象），不传函数，也不传界面对象。对外接口有哪几个，等第一次搬运时按需要列出，写进那个单元的调研文档。
-- 逻辑 → 平台服务：不允许直接 import，只走对外接口。随机数、时钟、存档的接口都由逻辑声明，启动时外面把实现交给逻辑。这样同一份规则既能接真的文件，也能接内存里的假存档和固定种子的随机数来测试。
+- 逻辑 → 平台服务：不允许直接 import，只走对外接口。随机数、时钟、存档的接口都由逻辑声明，启动时外面把实现交给逻辑。这样同一份规则既能接真的文件，也能接内存里的假存档和固定种子的随机数来测试。逻辑的测试文件和 `src/logic/testing/` 可以直接 import 平台服务，因为它们和启动入口一样，要把实现交给逻辑。
 - 画面、界面 → 逻辑：允许，但只调逻辑对外公开的方法，不直接读写它内部的数据。画地牢要读地图和角色的状态；玩家点了画布或按钮，要把这一下变成给逻辑的命令。
 - 画面 → 界面：不允许。工具栏、状态栏是画布外面的 HTML，画布里的代码不去创建它们。
 - 界面 → 画面：允许。界面把画布摆到页面上，需要时调它的方法。
@@ -130,6 +131,7 @@ flowchart LR
 | `src/shared/` | 公共小工具，不算一部分 | 引擎和游戏两个 utils 包里的小工具 | 谁也不 import |
 
 - 测试文件挨着被测的代码放，文件名以 `.test.ts` 结尾，和现在的做法一样。
+- 逻辑的测试文件和 `src/logic/testing/` 还可以 import `src/platform/`。`src/logic/testing/` 放测试共用的代码，只有测试文件和它自己可以 import 它。
 - `scripts/` 放检查工具，已经有了，不动。
 - 启动入口（原来的 `src/app/`）并进 `src/ui/`：把界面挂到网页上的代码算界面的一部分。
 

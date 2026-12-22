@@ -178,6 +178,8 @@ export interface ExcludeEntry {
   readonly file: string;
   /** 条目的名字；省略时表示这个文件的全部条目。 */
   readonly name?: string;
+  /** 条目的起始行和结束行，写成「起-止」。只在这个文件里有几个同名的条目时写，用来指明是哪一个。 */
+  readonly lines?: string;
   /** 不移植的原因，不能是空的。 */
   readonly reason: string;
 }

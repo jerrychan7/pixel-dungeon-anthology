@@ -41,7 +41,7 @@
 
 ## 质量门
 
-- 提交前：钩子跑 `pnpm run lint`（oxlint 加引用核对）与 `pnpm run fmt:check`，任一不过就拦下。
+- 提交前：钩子跑 `pnpm run lint`（oxlint、规则代码的 import 检查、引用核对）与 `pnpm run fmt:check`，任一不过就拦下。
 - 推送前：钩子跑 `pnpm run typecheck` 与 `pnpm test`。
 - 平时改 `src/` 跑 `pnpm run test:src`，改 `scripts/` 跑 `pnpm run test:scripts`。`scripts/` 的测试要起很多子进程，改 `src/` 时不用每次都跑；全部测试由推送前的钩子跑。
 - 命令表见仓库根的 [README.md](../../README.md)。

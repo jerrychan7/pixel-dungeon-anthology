@@ -25,7 +25,7 @@ export function readJson(file: string): unknown {
 }
 
 /** exclude.json 的一条里认得的字段；写别的名字多半是写错了，报出来。 */
-const ENTRY_FIELDS: readonly string[] = ['repo', 'file', 'name', 'reason'];
+const ENTRY_FIELDS: readonly string[] = ['repo', 'file', 'name', 'lines', 'reason'];
 
 /** 把 exclude.json 的内容当成排除清单；每一项的形状不对都记进 errors。 */
 export function parseExclude(value: unknown): Parsed<readonly ExcludeEntry[]> {
@@ -51,8 +51,23 @@ function parseEntry(entry: unknown, reader: Reader, where: string): ExcludeEntry
     repo: reader.text(entry.repo, `${where}的 repo`),
     file: reader.text(entry.file, `${where}的 file`),
     name: name === undefined ? undefined : reader.text(name, `${where}的 name`),
+    lines: linesOf(entry, reader, where),
     reason: reader.text(entry.reason, `${where}的 reason`),
   };
+}
+
+/** lines 写成「起-止」，而且要和 name 一起写。 */
+function linesOf(
+  entry: Readonly<Record<string, unknown>>,
+  reader: Reader,
+  where: string,
+): string | undefined {
+  if (entry.lines === undefined) return undefined;
+  const lines = reader.text(entry.lines, `${where}的 lines`);
+  if (lines !== '' && !/^\d+-\d+$/.test(lines))
+    reader.errors.push(`${where}的 lines 应该写成「起-止」，例如 12-34，现在是「${lines}」`);
+  if (entry.name === undefined) reader.errors.push(`${where}写了 lines，就要同时写 name`);
+  return lines;
 }
 
 /** 逐个字段核对；出错记一句并给一个空值，后面的字段接着核对。 */

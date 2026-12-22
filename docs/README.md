@@ -23,4 +23,28 @@
 | [research/content-tables.md](research/content-tables.md) | 资源文件名、挑战模式、结局文本、物品切图编号四张表：`Assets`、`Challenges`、`ResultDescriptions`、`ItemSpriteSheet`，谁在用、哪些值不能改 |
 | [research/path-finding.md](research/path-finding.md) | 寻路：算步数、选下一步、逃跑，`PathFinder` 谁在用、怎么用 |
 | [research/terrain-statistics-subclass.md](research/terrain-statistics-subclass.md) | 地形编号和标志位、本局统计、子职业：`Terrain`、`Statistics`、`HeroSubClass`，以及 Java 枚举在 TypeScript 里怎么写 |
+| [architecture/logic-core.md](architecture/logic-core.md) | 规则代码的共同写法：导入的先后、通知画面、全局状态、命名、编号 |
+| [research/actors-and-buffs.md](research/actors-and-buffs.md) | 回合调度、角色和状态：`Actor`、`Char`、`Buff`、`FlavourBuff`、`Burning`、`Frost` |
+| [research/blobs-and-plants.md](research/blobs-and-plants.md) | 气体、火、井水和植物：`Blob`、`Fire`、`WellWater`、`Plant` |
+| [research/blobs-plants-traps-list.md](research/blobs-plants-traps-list.md) | 具体的气体、植物、陷阱和门、草丛、深渊等地物 |
+| [research/bosses.md](research/bosses.md) | 五个首领和它们的部件，以及和首领关卡的配合 |
+| [research/buffs-list.md](research/buffs-list.md) | 除基类以外的全部具体状态：怎样叠加、每回合做什么、存什么 |
+| [research/dungeon-and-badges.md](research/dungeon-and-badges.md) | 一局游戏的状态、换层、存档和徽章：`Dungeon`、`Badges` |
+| [research/enchantments-and-glyphs.md](research/enchantments-and-glyphs.md) | 全部武器附魔和护甲刻印 |
+| [research/hero.md](research/hero.md) | 英雄的行动、每回合流程和职业：`Hero`、`HeroClass` |
+| [research/items-base.md](research/items-base.md) | 物品基类、背包、地上的物品堆、按概率造物品：`Item`、`EquipableItem`、`Heap`、`Dewdrop`、`Generator`、`Bag`、`Key`、`Food` |
+| [research/levels-and-rooms.md](research/levels-and-rooms.md) | 关卡、房间与画房间的工具：`Level`、`RegularLevel`、`PrisonLevel`、`Room`、`Painter`，生成次序、标志数组、视野、存档 |
+| [research/levels-list.md](research/levels-list.md) | 各层、首领层和特殊楼层，以及 `Patch` |
+| [research/logic-to-view-calls.md](research/logic-to-view-calls.md) | 原版的规则代码怎样调用画面、界面和平台，网页版用哪组对外接口代替 |
+| [research/mobs-and-npcs.md](research/mobs-and-npcs.md) | 怪物的行为和任务角色：`Mob`、`Bestiary`、`NPC`、`Ghost`、`Imp` |
+| [research/mobs-list.md](research/mobs-list.md) | 普通怪物各自和基类不同的行为 |
+| [research/npcs-list.md](research/npcs-list.md) | 店主、铁匠、魔杖匠、镜像、鼠王、蜜蜂等角色和任务 |
+| [research/painters-list.md](research/painters-list.md) | 全部房间画师和取随机数的次序 |
+| [research/rings-list.md](research/rings-list.md) | 具体的戒指，以及外观分配 `ItemStatusHandler` |
+| [research/rules-in-windows-and-scenes.md](research/rules-in-windows-and-scenes.md) | 藏在窗口、场景和界面控件里、要搬进逻辑的规则 |
+| [research/scrolls-potions-list.md](research/scrolls-potions-list.md) | 具体的卷轴和药水 |
+| [research/wands-list.md](research/wands-list.md) | 具体的法杖，以及弹道 `Ballistica` 和视野 `ShadowCaster` |
+| [research/wands-rings-scrolls-potions.md](research/wands-rings-scrolls-potions.md) | 法杖、戒指、卷轴、药水的基类：`Wand`、`Ring`、`RingOfElements`、`Scroll`、`InventoryScroll`、`Potion` |
+| [research/weapons-and-armor.md](research/weapons-and-armor.md) | 武器和护甲的基类：`KindOfWeapon`、`Weapon`、`MeleeWeapon`、`MissileWeapon`、`Armor`、`ClassArmor` |
+| [research/weapons-armor-list.md](research/weapons-armor-list.md) | 具体的近战武器、投掷武器和护甲 |
 | [roadmap.md](roadmap.md) | 接下来要做的事 |

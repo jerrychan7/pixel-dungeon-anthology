@@ -26,15 +26,16 @@ pnpm dev          # 启动开发服务器，地址是 http://127.0.0.1:5173
 pnpm test         # 跑全部测试
 pnpm run test:src # 只跑 src/ 的测试；test:scripts 只跑 scripts/ 的
 pnpm run mutate <源文件> <改法文件>  # 逐条把实现改错，看测试会不会失败
-pnpm run lint     # 静态检查（oxlint 与引用核对）
+pnpm run lint     # 静态检查（oxlint、规则代码的 import 检查与引用核对）
 pnpm run fmt      # 按项目配置自动排版
+pnpm run logic-imports # 检查 src/logic/ 的文件怎么互相 import
 pnpm run refs     # 核对文档与源码注释里的引用
 pnpm run refs -- coverage <仓库>     # 列出某仓库里还没被调研文档引用的 Java 文件，和被引用的文件里还没被指到的成员
 pnpm run md-graph # 按小节查询文档（md-graph 子命令）
 pnpm run build    # 类型检查加打包，产物在 dist/
 ```
 
-提交时会自动跑 lint（oxlint 与引用核对）和格式检查，推送前会自动跑类型检查和测试。引用核对要用到 codegraph 的索引，没建索引时会报错并提示建法。
+提交时会自动跑 lint（oxlint、规则代码的 import 检查与引用核对）和格式检查，推送前会自动跑类型检查和测试。引用核对要用到 codegraph 的索引，没建索引时会报错并提示建法。
 
 查文档用 `pnpm run refs -- find <路径>`、`pnpm run refs -- explore <关键词>`、`pnpm run refs -- unused`、`pnpm run refs -- coverage <仓库>`，详细见 [references.md](docs/conventions/references.md)。
 

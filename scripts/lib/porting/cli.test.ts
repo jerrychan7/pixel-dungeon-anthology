@@ -590,7 +590,7 @@ describe('status', () => {
     const result = run('status');
     expect(result.status).toBe(1);
     expect(result.stdout).toContain(
-      'docs/porting/exclude.json 形状不对：第 1 条 有不认识的字段 patten，只认 repo、file、name、reason',
+      'docs/porting/exclude.json 形状不对：第 1 条 有不认识的字段 patten，只认 repo、file、name、lines、reason',
     );
   });
 
