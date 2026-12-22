@@ -601,7 +601,8 @@ interface UsedFromTrap { trigger(cell: number, ch: Char | null): void } // 八�
 | `Level` 的尺寸、相邻格子、`distance`、`adjacent`、标志数组和 `fieldOfView` | `src/logic/levels/LevelGrid.ts` | 逻辑 |
 | `Level` 其余部分 | `src/logic/levels/Level.ts` | 逻辑 |
 | `RegularLevel`、`PrisonLevel` | `src/logic/levels/` 下同名文件 | 逻辑 |
-| `Room`、`Room.Door` 和两个枚举 | `src/logic/levels/Room.ts` | 逻辑 |
+| `Room`、`Room.Door`、`Room.Door.Type` | `src/logic/levels/Room.ts` | 逻辑 |
+| `Room.Type` 的名字 | `src/logic/levels/RoomType.ts`，加载时就要用到名字的文件不用为此引用 `Room` | 逻辑 |
 | `Room.Type` 的画师和 `paint` | `src/logic/levels/painters/roomPainters.ts` | 逻辑 |
 | `Painter` | `src/logic/levels/painters/Painter.ts` | 逻辑 |
 | 各关卡的 `addVisuals`、`Torch` | `src/render/levels/` | 画面 |

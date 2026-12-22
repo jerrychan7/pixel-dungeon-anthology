@@ -54,7 +54,7 @@
 
 - **烧过的房间** `paintBurned`：里面每一格取 1 次，逐行从左到右，五种地形机会相等：空地、火焰陷阱、隐藏的火焰陷阱、已触发的陷阱、灰烬。它直接写 `level.map`。[StandardPainter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/StandardPainter.java#paintBurned)
 - **墓地** `paintGraveyard`：里面铺草，墓的个数由长边决定。先取 1 次决定哪一座放真正的随机物品，再取 1 次决定整排偏移 0 还是 1。[StandardPainter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/StandardPainter.java#paintGraveyard:116-124) 然后每座墓：先取 1 次定位置，再造物品。选中的那座随机造一件，不指定大类；其余的放一枚金币，不取随机数。[StandardPainter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/StandardPainter.java#paintGraveyard:125-130) 宽大于高时墓横着排，否则竖着排，宽高相等时竖着排。每座墓在不同的列或行，不会重叠。
-- **条纹** `paintStriped`：隔一行或一列铺高草，宽大于高时是竖条，否则是横条。不取随机数。[StandardPainter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/StandardPainter.java#paintStriped)
+- **条纹** `paintStriped`：先全部填 `EMPTY_SP`，再隔一行或一列铺高草，宽大于高时是竖条，否则是横条。不取随机数。[StandardPainter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/StandardPainter.java#paintStriped)
 - **书房** `paintStudy`：靠墙一圈书架，中间是 `EMPTY_SP`，每个门里面的一格改成空地，中心放台座。只有取中心时取随机数。[StandardPainter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/StandardPainter.java#paintStudy)
 - **桥** `paintBridge`：里面填深坑或水。下一层不是首领层时取 1 次，三分之一是深坑；下一层是首领层时不取，一定是水。[StandardPainter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/StandardPainter.java#paintBridge:168-171) 然后按两个门的位置铺 `EMPTY_SP`：
   - 左右相对或上下相对：两边各铺到一半，再在中心用一条横的或竖的连起来。[StandardPainter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/StandardPainter.java#paintBridge:183-200) 这里调用一次 `center()`，只用其中一个坐标，但列和行的随机数都会取。
@@ -119,7 +119,7 @@
 
 摆货物：[ShopPainter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/ShopPainter.java#paint:59-80)
 
-- 沿着墙里面的一圈摆，起点让门在这一排的正中间。编号的规则和走廊相同，两个方法、两个静态字段都是照抄的一份。[ShopPainter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/ShopPainter.java#xy2p,p2xy,pasWidth,pasHeight)
+- 沿着墙里面的一圈摆，起点是门的编号加上“一圈的格子数减去货物数”的一半：从门往前空出一半的空格才开始摆，所以货物集中在门的对面，空格在门的两边。编号的规则和走廊相同，两个方法、两个静态字段都是照抄的一份。[ShopPainter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/ShopPainter.java#xy2p,p2xy,pasWidth,pasHeight)
 - 起点可能是负数，所以用 `(pos + per) % per` 取编号。货物比一圈的格子多时，`(per - range.length) / 2` 是负数，要向零截断。[ShopPainter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/ShopPainter.java#paint:65-68)
 - 那一格已经有货物时，随机取一格，直到没有货物。货物比一圈的格子多时才会发生。[ShopPainter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/ShopPainter.java#paint:71-75)
 - 门不止一个时，按 `connected` 的第一个门算。[ShopPainter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/ShopPainter.java#paint:65-65)
@@ -154,7 +154,7 @@
 
 `addChest` 放一个箱子：和门上下左右相邻的格子不放，这时一次随机数也不取。[RatKingPainter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/RatKingPainter.java#addChest:67-72) 否则取 1 次，十分之一是武器，十分之一是护甲，其余是几枚金币，金币再取 1 次。武器是投掷武器时数量改成 1，不再取；别的武器和护甲再取 1 次决定降几级。[RatKingPainter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/RatKingPainter.java#addChest:74-92)
 
-只有下水道首领层有鼠王房间，那里挑房间时不检查大小，最小可以是边长 3。[SewerBossLevel.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/SewerBossLevel.java#build:119-130) 这时里面是两格乘两格，至少有一个箱子，找箱子的循环会停。鼠王可能站在箱子上。
+只有下水道首领层有鼠王房间，那里挑房间时不检查大小，最小可以是边长 3。[SewerBossLevel.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/SewerBossLevel.java#build:119-130) 这时里面是两格乘两格，至少有一个箱子，找箱子的循环会停。房间有一边是 3 时，`room.random(1)` 只会取到贴墙的那一列或一行，鼠王可能站在箱子上；两边都不小于 4 时它取的都是里面的格子，不会。
 
 ### PitPainter：接住掉落者的房间
 
@@ -187,7 +187,7 @@
 
 - 里面填深坑；下一层是首领层时填高草，因为首领层不接住掉下来的东西。[AltarPainter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/AltarPainter.java#paint:31-32)
 - 取中心，0 到 2 次。没有别的随机数。[AltarPainter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/AltarPainter.java#paint:34-34)
-- 从门往里铺 `EMPTY_SP`，到离中心两格为止，再转弯走到和中心同一行或同一列。[AltarPainter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/AltarPainter.java#paint:35-46) 离中心不到两格时，步数是负数或 0，`drawInside` 一格也不写，但仍然返回门里面的一格。
+- 从门往里铺 `EMPTY_SP`，一直到离中心两格的那一格，再在离中心一格的那一列或行转弯，走到和中心对齐。[AltarPainter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/AltarPainter.java#paint:35-46) 门离中心最少两格，这时步数是 0，`drawInside` 一格也不写，但仍然返回门里面的一格。
 - 以中心为准的九格填灰烬，中心放台座。[AltarPainter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/AltarPainter.java#paint:48-49)
 - 祭火取已有的或新建，在中心放上由深度决定的量，再放回 `blobs`。[AltarPainter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/AltarPainter.java#paint:51-56) `SacrificialFire.seed` 是直接设定，不是累加，见[子类覆盖了哪些](blobs-and-plants.md#子类覆盖了哪些)。
 - 门提高到 `EMPTY`，也就是没有门板。[AltarPainter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/AltarPainter.java#paint:58-58)
@@ -317,26 +317,27 @@
 ## 这些类之外的规则
 
 - 怪物、店主、铁匠的行为不在画师里，见[怪物与任务角色调研](mobs-and-npcs.md)。
-- 从 `itemsToSpawn` 拿奖品的有坑底房间、图书馆、实验室、水池、储藏室、陷阱房间六个。[PitPainter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/PitPainter.java#prize) [LibraryPainter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/LibraryPainter.java#prize) [LaboratoryPainter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/LaboratoryPainter.java#prize) [PoolPainter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/PoolPainter.java#prize) [StoragePainter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/StoragePainter.java#prize) [TrapsPainter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/TrapsPainter.java#prize) 前面画的房间放进去的钥匙和药水，后面画的房间也可能抽到当奖品，例如一个房间的铁钥匙可能在另一个上锁的房间里。
-- 下一层是首领层时，五处都不造深坑：祭坛、陷阱房间、标准房间的桥和裂缝，以及不分配薄地板房间。[AltarPainter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/AltarPainter.java#paint:32-32) [TrapsPainter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/TrapsPainter.java#paint:37-37) [StandardPainter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/StandardPainter.java#paint:80-81,paintBridge:169-169) [RegularLevel.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/RegularLevel.java#build:135-137) 首领层的 `randomRespawnCell` 总是返回 -1，而接住掉落物品的代码不检查 -1。[GameScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/GameScene.java#create:274-287)
+- 从 `itemsToSpawn` 拿奖品的有坑底房间、图书馆、实验室、水池、储藏室、陷阱房间六个。[PitPainter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/PitPainter.java#prize) [LibraryPainter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/LibraryPainter.java#prize) [LaboratoryPainter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/LaboratoryPainter.java#prize) [PoolPainter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/PoolPainter.java#prize) [StoragePainter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/StoragePainter.java#prize) [TrapsPainter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/TrapsPainter.java#prize) 前面画的房间放进去的钥匙和药水，后面画的房间也可能抽到当奖品。铁钥匙只可能成为水池、陷阱房间、储藏室的奖品：图书馆和实验室会把它放回去；有坑底房间的层，其余上锁的房间都不会出现。[RegularLevel.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/RegularLevel.java#assignRoomType:179-191) 所以钥匙不会锁在另一个上锁的房间里。
+- 下一层是首领层时，画师里的四处和分配房间的一处都不造深坑：祭坛、陷阱房间、标准房间的桥和裂缝，以及不分配薄地板房间。[AltarPainter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/AltarPainter.java#paint:32-32) [TrapsPainter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/TrapsPainter.java#paint:37-37) [StandardPainter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/StandardPainter.java#paint:80-81,paintBridge:169-169) [RegularLevel.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/RegularLevel.java#build:135-137) 首领层的 `randomRespawnCell` 总是返回 -1，而接住掉落物品的代码不检查 -1。[GameScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/GameScene.java#create:274-287)
+- 同样的判断在画师之外还有两处：`Level.create` 抽到深坑层时不算，洞穴层不在房间之间开深坑。[Level.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/Level.java#create:178-182) [CavesLevel.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/CavesLevel.java#decorate:152-154)
 - 挑战模式换物品发生在 `drop` 里，画师已经取过的随机数不变。[Level.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/Level.java#drop:541-559)
 
 ## 网页版要处理的地方
 
-只列事实，写法由统一的约定决定。
+写法照[画师](../architecture/logic-core.md#画师)一节：每个画师一个文件，导出函数 `paint`，私有的方法写成同一个文件里不导出的函数，在 `src/logic/register/levels-painters.ts` 里登记。几个画师里完全相同的片段合成一份：走廊和商店的一圈格子在 `perimeter.ts`，选门对面角落在 `far-corner.ts`，造几件留最好的在 `best-of.ts`，奖品放在正中哪一格在 `far-middle.ts`。
 
 - 没有一处要等画面或玩家。
 - 用到画面的地方都在被调用的方法里：`drop` 和 `plant` 会通知画面，生成期间没有场景，不通知。[Level.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/Level.java#drop:574-579,plant:609-609)
-- `ShopPainter` import `LastShopLevel` 来判断类型，`LastShopLevel` 又通过 `Room` 用到画师，成环。[ShopPainter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/ShopPainter.java#placeShopkeeper:161-165)
+- `ShopPainter` import `LastShopLevel` 来判断类型，`LastShopLevel` 又通过 `Room` 用到画师，成环。网页版的画师在启动时登记，`Room` 和 `RegularLevel` 都不 import 画师，所以不成环。[ShopPainter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/ShopPainter.java#placeShopkeeper:161-165)
 - 会引回怪物或物品基类的 import：`BlacksmithPainter`、`PoolPainter`、`RatKingPainter`、`ShopPainter`、`StatuePainter` 要造角色；造具体物品的有军械库、墓室、花园、实验室、图书馆、坑底、水池、鼠王、商店、标准、雕像、储藏室、陷阱、宝库、珍品室。
-- `MagicWellPainter.WATERS` 在加载时取三个井水类。[MagicWellPainter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/MagicWellPainter.java#WATERS)
+- `MagicWellPainter.WATERS` 在加载时取三个井水类，网页版写在函数里。[MagicWellPainter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/MagicWellPainter.java#WATERS)
 - 按类判断的地方：图书馆判断 `Scroll`，实验室判断 `Potion`，鼠王判断 `MissileWeapon`，珍品室比较两件物品的具体类。[LibraryPainter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/LibraryPainter.java#prize:81-81) [LaboratoryPainter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/LaboratoryPainter.java#prize:74-74) [RatKingPainter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/RatKingPainter.java#addChest:78-78) [VaultPainter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/VaultPainter.java#paint:54-54)
 - `blobs` 的键是类：祭坛、花园、实验室、魔法井。[AltarPainter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/AltarPainter.java#paint:51-56) [GardenPainter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/GardenPainter.java#paint:49-58) [LaboratoryPainter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/LaboratoryPainter.java#paint:52-54) [MagicWellPainter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/MagicWellPainter.java#paint:47-56)
 - 可变的静态字段只有走廊和商店的 `pasWidth`、`pasHeight`，每次 `paint` 都先写后读，不跨调用保存数据，改成参数不影响行为。
 
 ## 可以并行移植的小组
 
-画师之间互不依赖，都只依赖 `Painter`、`Room`、`Level`、`Terrain` 和随机数。[Painter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/Painter.java#Painter) 按还需要别的什么分组：
+画师之间互不依赖，都依赖 `Painter`、`Room`、`Level`、`Terrain` 和随机数。祭坛、商店、标准房间、陷阱房间另外读 `Dungeon` 的深度；造物品的都要 `Generator`，除了花园和宝库；铁匠、水池、雕像房间用 `Actor` 登记占格，水池还用它查角色。[Painter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/Painter.java#Painter) 按还需要别的什么分组：
 
 | 组 | 画师 | 另外需要 |
 |---|---|---|
@@ -349,7 +350,8 @@
 
 ## 容易写错的地方
 
-- 不要省掉“看起来没用”的随机数：墓室、雕像房间和桥都调用 `center()` 只用一半；`Int(n)` 的范围只剩一个值时也取。[CryptPainter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/CryptPainter.java#paint:36-38) [StatuePainter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/StatuePainter.java#paint:35-37) [StandardPainter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/StandardPainter.java#paintBridge:190-190,paintBridge:200-200)
+- 不要省掉“看起来没用”的随机数：墓室、雕像房间、桥和通道都调用 `center()`，但不是两个坐标都有用；`Int(n)` 的范围只剩一个值时也取。[CryptPainter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/CryptPainter.java#paint:36-38) [StatuePainter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/StatuePainter.java#paint:35-37) [StandardPainter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/StandardPainter.java#paintBridge:190-190,paintBridge:200-200)
+- 陷阱房间先取“放箱子还是台座”，再造奖品；水池先造奖品，再取“箱子还是普通的一堆”。两处次序相反，不能写成一样。[TrapsPainter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/TrapsPainter.java#paint:67-75) [PoolPainter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/PoolPainter.java#paint:68-69)
 - 不要多取：通道只有宽高相等时才取方向；裂缝中间的格子不取；首领层的标准房间一次也不取。[TunnelPainter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/TunnelPainter.java#paint:33-33) [StandardPainter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/StandardPainter.java#paintFissure:234-234,paint:39-39) 原因都是 `&&`、`||` 前面的条件已经决定了结果，条件的次序不能换。
 - `Collections.sort` 按数值排序；JavaScript 的 `sort` 不给比较函数时按字符串排，12 会排在 2 前面。[PassagePainter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/PassagePainter.java#paint:43-43)
 - 走廊的循环是先做后判断，写成先判断的 `while`，只有一个门时会少铺一整圈。[PassagePainter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/PassagePainter.java#paint:60-64)
@@ -362,6 +364,6 @@
 
 ## 原版行为的问题
 
-- 开了挑战时，商店的一部分货物会被 `drop` 换成等价的金币，这一堆仍然标成出售。金币的价格是 0，所以玩家可以直接捡走，不用花钱。[ShopPainter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/ShopPainter.java#paint:77-77) [Level.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/Level.java#drop:541-559) [Hero.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/hero/Hero.java#handle:988-992) [Item.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/Item.java#price)
-- 鼠王可能站在箱子上，因为取格子时没有检查。[RatKingPainter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/RatKingPainter.java#paint:60-62)
+- 开了五种挑战之一时，商店的一部分货物会被 `drop` 换成金币，数量是 `item.price()`，这一堆仍然标成出售：不许吃东西时换掉两份口粮，不许穿护甲时换掉护甲，不许治疗时换掉治疗药水，不许用草药时换掉种子袋，不许用卷轴时换掉全部卷轴和卷轴筒。[Challenges.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Challenges.java#NO_FOOD,NO_ARMOR,NO_HEALING,NO_HERBALISM,NO_SCROLLS)金币的价格是 0，所以玩家可以直接捡走，不用花钱。[ShopPainter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/ShopPainter.java#paint:77-77) [Level.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/Level.java#drop:541-559) [Hero.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/hero/Hero.java#handle:988-992) [Item.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/Item.java#price)
+- 房间有一边是 3 时，鼠王可能站在箱子上，因为取格子时没有检查。[RatKingPainter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/RatKingPainter.java#paint:60-62)
 - 花园两株植物抽到同一格时没有光照效果，见[原版行为的问题](levels-and-rooms.md#原版行为的问题)。
