@@ -263,7 +263,7 @@ interface ItemView {
   readonly ref: ItemRef;
   readonly look: ItemLook;
   readonly name: string;              // toString()，带等级和数量
-  readonly plainName: string;         // name()，不带等级和数量，排行榜第二页用
+  readonly plainName: string;         // name()，不带等级和数量，排行榜第二页用（query-types.ts 里还没有这一项）
   readonly topLeft: string | null;    // status()
   readonly strength: { readonly text: string; readonly tone: 'normal' | 'degraded' | 'warning' } | null;
   readonly level: { readonly text: string; readonly tone: 'upgraded' | 'warning' | 'degraded' } | null;
@@ -315,7 +315,7 @@ interface ItemDetails {
 
 | 方法 | 做什么 |
 |---|---|
-| `openRanking(文件名)` | 用不完整读取把那一局读进来，再返回要显示的内容：统计、装备和快捷栏的 `ItemDetails`、那一局的徽章。读不出来时抛错。它会盖掉 `Dungeon`，所以不是查询 |
+| `openRanking(文件名)` | 用不完整读取把那一局读进来，再返回要显示的内容：统计、装备和快捷栏里还在身上的物品编号（点开一个时用 `itemDetails(编号)` 取内容）、那一局的徽章。读不出来时抛错。它会盖掉 `Dungeon`，所以不是查询 |
 | `reachSurface()` | 给走出地牢的徽章。收到去向是 `surface` 的 `leave` 以后，下一帧开头先调用它，再调用 `closeLevel()`。次序反过来，`badge` 事件发不出来，横幅就没了；`closeLevel()` 会保存徽章 |
 
 ## 设置要存哪些

@@ -1,0 +1,28 @@
+// 对应 [CheckBox.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/CheckBox.java#CheckBox,checked:24-24,layout,checked:47-49,checked:51-56,onClick)。
+// 用浏览器自己的勾选框，外观换成图标。
+
+import { Icons } from '@content/Icons';
+import { Icon } from './Icon';
+
+export function Checkbox(props: {
+  label: string;
+  checked: boolean;
+  disabled?: boolean;
+  onChange: (checked: boolean) => void;
+}) {
+  return (
+    <label class="pd-checkbox frame--button">
+      <span>{props.label}</span>
+      <input
+        type="checkbox"
+        class="pd-visually-hidden"
+        checked={props.checked}
+        disabled={props.disabled}
+        onChange={(event) => {
+          props.onChange(event.currentTarget.checked);
+        }}
+      />
+      <Icon rect={props.checked ? Icons.CHECKED : Icons.UNCHECKED} />
+    </label>
+  );
+}

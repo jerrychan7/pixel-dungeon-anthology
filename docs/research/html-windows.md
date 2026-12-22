@@ -105,7 +105,7 @@
 - 标题是铁匠的图和名字（问题里只带图，名字由界面写 `Troll blacksmith`），下面一段话、两个物品格、一个重铸按钮。[WndBlacksmith.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBlacksmith.java#WndBlacksmith,BTN_SIZE,GAP,BTN_GAP,WIDTH,btnPressed,btnItem1,btnItem2,btnReforge,TXT_PROMPT,TXT_SELECT,TXT_REFORGE) 物品格是一个带外框的 `ItemSlot`。[WndBlacksmith.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBlacksmith.java#ItemButton,bg,slot,item:132-132,createChildren,onClick:159-159,layout,item:172-174)
 - 点物品格，界面自己打开背包，范围是 `upgradeable`，不经过 `ask`；选好以后填进格子。没选就关掉时格子不变。[WndBlacksmith.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBlacksmith.java#itemSelector)
 - 两格都有以后调用 `GameQueries.verifyReforge`：返回原因就再弹一个消息窗口，按钮不能点；返回 `null` 就能点。
-- 点重铸，先收起窗口，再用两件物品回答，和别的窗口一样。按钮只在 `verifyReforge` 返回 `null` 时能点，所以回答一定合格；逻辑仍然再检查一次，不合格时问题保留，见[两边各实现什么](logic-to-view-calls.md#两边各实现什么)。
+- 点重铸，先收起窗口，再用两件物品回答，和别的窗口一样。按钮只在 `verifyReforge` 返回 `null` 时能点，所以回答一定合格；逻辑仍然再检查一次，不合格时问题保留，窗口栈把窗口放回原处，见[两边各实现什么](logic-to-view-calls.md#两边各实现什么)。
 
 ## 背包 WndBag
 

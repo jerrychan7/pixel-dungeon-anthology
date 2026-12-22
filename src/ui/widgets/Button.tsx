@@ -1,0 +1,45 @@
+// 对应 [RedButton.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/RedButton.java#RedButton,bg,text:32-32,icon:33-33,createChildren,layout,onTouchDown,onTouchUp,enable,text:87-91,textColor,icon:97-106)。
+// 按下变亮、不能点时文字变淡写在 widgets.css。点击声还没有接。
+
+import type { SheetRect } from '@content/sheets';
+import type { JSX } from '@solidjs/web';
+import { Show } from 'solid-js';
+import { Icon } from './Icon';
+import { pressHandlers } from './press-handlers';
+
+export interface ButtonProps {
+  readonly onClick: () => void;
+  /** 返回有没有处理；没处理的松开时仍算点击 */
+  readonly onLongPress?: () => boolean;
+  readonly disabled?: boolean;
+  readonly icon?: SheetRect;
+  /** 按钮里没有文字时必须给 */
+  readonly label?: string;
+  readonly tone?: 'highlighted';
+  readonly autofocus?: boolean;
+  readonly children?: JSX.Element;
+}
+
+export function Button(props: ButtonProps) {
+  const handlers = pressHandlers(
+    () => {
+      props.onClick();
+    },
+    // 按钮有没有长按在建出来时就定了。
+    props.onLongPress === undefined ? undefined : () => props.onLongPress?.() ?? false,
+  );
+  return (
+    <button
+      type="button"
+      class={['pd-button', 'frame--button', { 'pd-highlighted': props.tone === 'highlighted' }]}
+      disabled={props.disabled}
+      autofocus={props.autofocus}
+      aria-label={props.label}
+      aria-keyshortcuts={props.onLongPress === undefined ? undefined : 'Shift+Enter'}
+      {...handlers}
+    >
+      <Show when={props.icon}>{(icon) => <Icon rect={icon()} />}</Show>
+      {props.children}
+    </button>
+  );
+}

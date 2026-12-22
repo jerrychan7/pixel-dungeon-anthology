@@ -1,0 +1,344 @@
+/*
+ * 像素风部件的样式。长度都是 --px 的倍数，--px 是一个原版像素在页面上的长度，见 scale.ts。
+ * 外框的九种边由 chrome.ts 生成。
+ */
+
+:root {
+  --px: 3px;
+  --title-color: #ffff44;
+}
+
+.pd-sprite,
+.pd-glow,
+[class*='frame--'] {
+  image-rendering: pixelated;
+}
+
+.pd-sprite {
+  display: inline-block;
+  flex: none;
+  background-repeat: no-repeat;
+}
+
+.pd-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* 窗口：<dialog> 本身不画东西，外框是里面的 div，点到 dialog 自己就是点在外框外面。 */
+.pd-window {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  font:
+    calc(var(--px) * 6) / 1.4 system-ui,
+    sans-serif;
+  max-width: 100vw;
+  max-height: 100dvh;
+  overflow: visible;
+}
+
+.pd-window::backdrop {
+  background: rgb(0 0 0 / 50%);
+}
+
+.pd-window-frame {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--px) * 3);
+  box-sizing: border-box;
+  width: min(calc(var(--px) * var(--window-width, 130)), 100vw);
+  max-height: 100dvh;
+  overflow: auto;
+}
+
+/* 带标签页时标签挂在外框下面，外框不能裁掉它们。 */
+.pd-window-frame.frame--tab-set {
+  overflow: visible;
+  max-height: calc(100dvh - var(--px) * 20);
+}
+
+/* 横幅一类盖在窗口上面的层：铺满屏幕，不挡点击。 */
+.pd-top-layer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  pointer-events: none;
+}
+
+.pd-button,
+.pd-checkbox,
+.pd-tab,
+.pd-slot {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.pd-button,
+.pd-checkbox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--px) * 2);
+  padding: 0 calc(var(--px) * 2);
+  min-height: calc(var(--px) * 16);
+  background: none;
+}
+
+.pd-button:active:enabled,
+.pd-tab:active,
+.pd-checkbox:active {
+  filter: brightness(1.2);
+}
+
+.pd-button:disabled,
+.pd-checkbox:has(:disabled) {
+  color: rgb(255 255 255 / 30%);
+  cursor: default;
+}
+
+.pd-button.pd-highlighted {
+  color: var(--title-color);
+}
+
+.pd-checkbox {
+  justify-content: space-between;
+}
+
+.pd-button:focus-visible,
+.pd-tab:focus-visible,
+.pd-slot:focus-visible,
+.pd-scroll:focus-visible,
+.pd-checkbox:has(:focus-visible) {
+  outline: var(--px) solid var(--title-color);
+  /* 画在里面，滚动区域才不会把它裁掉。 */
+  outline-offset: calc(var(--px) * -1);
+}
+
+.pd-slot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: calc(var(--px) * 28);
+  height: calc(var(--px) * 28);
+  padding: 0;
+  border: 0;
+  background-color: #4a4d44;
+  font-size: calc(var(--px) * 5);
+  line-height: 1;
+}
+
+.pd-slot.pd-equipped {
+  background-color: #63665b;
+}
+
+.pd-slot.pd-cursed {
+  background-color: #7d3344;
+}
+
+.pd-slot.pd-unidentified {
+  background-color: #634d5d;
+}
+
+/* 偏色是加在底色上的，穿着的底色更亮。 */
+.pd-slot.pd-equipped.pd-cursed {
+  background-color: #964c5b;
+}
+
+.pd-slot.pd-equipped.pd-unidentified {
+  background-color: #7c6675;
+}
+
+.pd-slot.pd-no-background {
+  background: none;
+}
+
+.pd-slot:active:enabled {
+  filter: brightness(1.5);
+}
+
+.pd-slot:disabled {
+  cursor: default;
+}
+
+/* 不能点的格子只把内容变淡，底色不变。占位图同样变淡。pd-dimmed 只变淡，仍能点。 */
+.pd-slot:disabled > span,
+.pd-slot.pd-dimmed > span {
+  opacity: 0.3;
+}
+
+.pd-slot-icon {
+  display: grid;
+}
+
+.pd-slot-icon > * {
+  grid-area: 1 / 1;
+}
+
+.pd-glow {
+  width: calc(var(--px) * 16);
+  height: calc(var(--px) * 16);
+  mask-repeat: no-repeat;
+  opacity: 0;
+  animation: pd-glow linear infinite alternate;
+}
+
+@keyframes pd-glow {
+  to {
+    opacity: 0.6;
+  }
+}
+
+.pd-slot-top-left,
+.pd-slot-top-right,
+.pd-slot-bottom-right {
+  position: absolute;
+}
+
+.pd-slot-top-left {
+  top: 0;
+  left: 0;
+}
+
+.pd-slot-top-right {
+  top: 0;
+  right: 0;
+}
+
+.pd-slot-bottom-right {
+  right: 0;
+  bottom: 0;
+}
+
+.pd-tone-degraded {
+  color: #ff4444;
+}
+
+.pd-tone-upgraded {
+  color: #44ff44;
+}
+
+.pd-tone-warning {
+  color: #ff8800;
+}
+
+.pd-slot-durability {
+  position: absolute;
+  bottom: var(--px);
+  left: var(--px);
+  display: flex;
+  gap: var(--px);
+}
+
+.pd-slot-durability i {
+  width: calc(var(--px) * 2);
+  height: calc(var(--px) * 2);
+  background: #00ee00;
+}
+
+.pd-slot-durability i.pd-worn {
+  background: #cc0000;
+}
+
+.pd-bar {
+  height: calc(var(--px) * 2);
+  background: #cc0000;
+}
+
+.pd-bar > div {
+  height: 100%;
+  background: #00ee00;
+}
+
+.pd-icon-title {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--px) * 2);
+}
+
+.pd-icon-title > div {
+  flex: 1;
+}
+
+.pd-title {
+  margin: 0;
+  font-size: calc(var(--px) * 7);
+  color: var(--title-color);
+}
+
+.pd-title-degraded {
+  color: #ff8800;
+}
+
+.pd-title-upgraded {
+  color: #44ff44;
+}
+
+.pd-title-broken {
+  color: #ff4444;
+}
+
+.pd-text {
+  margin: 0;
+  white-space: pre-line;
+}
+
+.pd-text em {
+  color: var(--title-color);
+  font-style: normal;
+}
+
+.pd-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(255 255 255 / 50%) transparent;
+  overflow: auto;
+  overscroll-behavior: contain;
+  max-height: calc(var(--px) * 100);
+}
+
+.pd-tab-panel {
+  /* 窗口放不下时内容在这里滚动，下面的标签不动。 */
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--px) * 3);
+}
+
+.pd-tabs {
+  display: flex;
+  height: calc(var(--px) * 18);
+  margin-bottom: calc(var(--px) * -21);
+  margin-top: calc(var(--px) * 3);
+}
+
+.pd-tab {
+  display: grid;
+  place-items: center;
+  min-width: calc(var(--px) * 24);
+  padding: 0 var(--px);
+  background: none;
+}
+
+.pd-tab.frame--tab-unselected {
+  height: calc(var(--px) * 16);
+  color: rgb(255 255 255 / 60%);
+}
+
+.pd-tab.frame--tab-unselected .pd-sprite {
+  opacity: 0.6;
+}
