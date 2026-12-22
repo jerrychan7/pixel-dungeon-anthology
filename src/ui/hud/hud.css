@@ -1,0 +1,396 @@
+/* 地牢界面。长度都是 --px 的倍数。空白处不挡点击，点得到画布。 */
+.pd-hud {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.pd-hud button,
+.pd-toast {
+  pointer-events: auto;
+}
+
+.pd-status {
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(var(--px) * 32);
+  font-size: calc(var(--px) * 6);
+}
+.pd-status-frame {
+  position: absolute;
+  inset: 0;
+  height: calc(var(--px) * 64);
+  border-style: solid;
+  border-width: 0 calc(var(--px) * 48) 0 calc(var(--px) * 80);
+  border-image: var(--status-sheet) 0 48 0 80 fill / 1 stretch;
+  image-rendering: pixelated;
+}
+.pd-status > *:not(.pd-status-frame) {
+  position: absolute;
+}
+.pd-status button,
+.pd-tool {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+.pd-avatar {
+  left: 0;
+  top: 0;
+  width: calc(var(--px) * 30);
+  height: calc(var(--px) * 32);
+  display: grid;
+  place-items: center;
+}
+.pd-portrait-dead {
+  filter: brightness(0.4);
+}
+.pd-portrait-bleeding {
+  filter: sepia(1) saturate(5) hue-rotate(-40deg);
+  animation: pd-bleed 0.6s ease-in-out infinite alternate;
+}
+.pd-compass {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+/* 指针画在离头像中心一段距离的地方，整个元素绕中心转。 */
+.pd-compass > .pd-sprite {
+  translate: 0 calc(var(--px) * -9.5);
+}
+.pd-hp {
+  left: calc(var(--px) * 30);
+  top: calc(var(--px) * 3);
+  width: calc(var(--px) * 64);
+  height: calc(var(--px) * 4);
+}
+.pd-hp > div {
+  height: 100%;
+  background: #c0302b;
+}
+.pd-exp {
+  left: 0;
+  top: 0;
+  height: var(--px);
+  background: #e8e060;
+}
+.pd-level {
+  left: calc(var(--px) * 24);
+  top: calc(var(--px) * 22);
+  color: #ffeba4;
+}
+.pd-level-star {
+  left: calc(var(--px) * 24);
+  top: calc(var(--px) * 18);
+  color: #ffeba4;
+  animation: pd-star 1s forwards;
+}
+.pd-depth,
+.pd-keys {
+  right: calc(var(--px) * 42);
+  top: calc(var(--px) * 5);
+  color: #cacfc2;
+}
+.pd-keys {
+  right: calc(var(--px) * 26);
+}
+.pd-menu {
+  right: 0;
+  top: var(--px);
+  width: calc(var(--px) * 16);
+  height: calc(var(--px) * 14);
+}
+.pd-buffs {
+  left: calc(var(--px) * 32);
+  top: calc(var(--px) * 11);
+  display: flex;
+  gap: calc(var(--px) * 2);
+}
+.pd-buff-faded {
+  position: absolute;
+  left: calc(var(--px) * 9 * var(--index));
+  top: 0;
+  animation: pd-buff-out 0.6s forwards;
+}
+.pd-busy {
+  position: absolute;
+  left: var(--px);
+  top: calc(var(--px) * 33);
+  animation: pd-spin 0.5s linear infinite;
+}
+
+.pd-tags {
+  position: absolute;
+  right: 0;
+  top: calc(var(--px) * 18);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--px);
+}
+.pd-tag {
+  position: relative;
+  width: calc(var(--px) * 24);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--px);
+  padding: 0;
+  color: #fff;
+  font-size: calc(var(--px) * 6);
+}
+.pd-tag > :not(.pd-tag-flash) {
+  position: relative;
+  z-index: 1;
+}
+/* 原版给外框染色，这里盖一层相乘的颜色。 */
+.pd-tag::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--tag-color);
+  mix-blend-mode: multiply;
+}
+/* 不能点时外框不变：攻击只淡目标的图，捡取只淡物品和它的数字，继续按钮不淡。 */
+.pd-tag[aria-disabled='true'] > :is(.pd-tag-target, .pd-item-icon, .pd-tag-count) {
+  opacity: 0.3;
+}
+.pd-tag-flash {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  /* 盖在染色层上面，先是白的，淡掉以后露出标签色。 */
+  z-index: 1;
+  animation: pd-flash 0.5s linear forwards;
+}
+.pd-tag-count {
+  position: absolute !important;
+  left: 0;
+  top: 0;
+}
+
+.pd-bottom {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  flex-direction: column;
+}
+.pd-above-toolbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  position: relative;
+  /* 攻击按钮不管在不在，日志都给它留位。 */
+  padding-right: calc(var(--px) * 24);
+}
+.pd-above-toolbar > .pd-tag {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+}
+.pd-log {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  padding-left: var(--px);
+  font-size: calc(var(--px) * 6);
+  line-height: 1.2;
+  text-shadow: 0 var(--px) 0 #000;
+}
+.pd-log p {
+  margin: 0;
+}
+.pd-log .pd-log-probe {
+  position: absolute;
+  left: var(--px);
+  right: 0;
+  bottom: 0;
+  visibility: hidden;
+}
+.pd-log-info {
+  color: #fff;
+}
+.pd-log-positive {
+  color: #0f0;
+}
+.pd-log-negative {
+  color: #f00;
+}
+.pd-log-warning {
+  color: #f80;
+}
+.pd-log-highlight {
+  color: #ff0;
+}
+.pd-toast {
+  align-self: center;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--px) * 2);
+  font-size: calc(var(--px) * 8);
+}
+.pd-toast button {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.pd-toolbar {
+  display: flex;
+  align-items: flex-end;
+}
+.pd-tool {
+  display: block;
+}
+.pd-tool:active {
+  filter: brightness(1.4);
+}
+.pd-tool[aria-disabled='true'],
+.pd-quickslot[aria-disabled='true'] > .pd-quickslot-base {
+  filter: grayscale(1) brightness(0.8);
+}
+.pd-toolbar-gap {
+  flex: 1;
+}
+.pd-inventory,
+.pd-quickslot {
+  position: relative;
+}
+.pd-quickslot {
+  display: block;
+}
+.pd-quickslot-base {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.pd-quickslot .pd-slot {
+  position: relative;
+  background: none;
+  border: 0;
+  width: calc(var(--px) * 22);
+  height: calc(var(--px) * 25);
+}
+.pd-quickslot[aria-disabled='true'] .pd-slot:enabled {
+  cursor: default;
+  filter: none;
+}
+.pd-quickslot[aria-disabled='true'] .pd-slot > span:not(.pd-slot-durability) {
+  opacity: 0.3;
+}
+.pd-crosshair {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.pd-gold {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #ff0;
+  font-size: calc(var(--px) * 6);
+  pointer-events: none;
+  animation: pd-gold 2s forwards;
+}
+/* 图标 16 见方，停下时中心在背包按钮中心。 */
+.pd-picked-up {
+  position: absolute;
+  left: calc(50% - var(--px) * 8);
+  top: calc(50% - var(--px) * 8);
+  pointer-events: none;
+  animation: pd-pickup 0.2s linear forwards;
+}
+
+.pd-banner {
+  position: fixed;
+  left: 50%;
+  top: 35%;
+  translate: -50% -50%;
+  pointer-events: none;
+}
+.pd-banner-bossSlain {
+  animation: pd-banner 5.6s forwards;
+}
+.pd-banner-gameOver {
+  animation: pd-banner-in 1s forwards;
+}
+
+@keyframes pd-bleed {
+  to {
+    filter: sepia(1) saturate(8) hue-rotate(-50deg) brightness(0.7);
+  }
+}
+@keyframes pd-star {
+  to {
+    transform: scale(3);
+    opacity: 0;
+  }
+}
+@keyframes pd-buff-out {
+  to {
+    scale: 6;
+    opacity: 0;
+  }
+}
+@keyframes pd-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes pd-flash {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes pd-gold {
+  50% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes pd-pickup {
+  from {
+    translate: calc(var(--px) * -16) calc(var(--px) * -16);
+  }
+  50% {
+    translate: calc(var(--px) * -8) calc(var(--px) * -8);
+    scale: 0.71;
+  }
+  75% {
+    translate: calc(var(--px) * -4) calc(var(--px) * -4);
+    scale: 0.5;
+  }
+  to {
+    translate: 0 0;
+    scale: 0;
+  }
+}
+@keyframes pd-banner-in {
+  from {
+    opacity: 0;
+    filter: brightness(0);
+  }
+}
+@keyframes pd-banner {
+  0% {
+    opacity: 0;
+    filter: brightness(10);
+  }
+  5%,
+  90% {
+    opacity: 1;
+    filter: none;
+  }
+  100% {
+    opacity: 0;
+    filter: brightness(10);
+  }
+}

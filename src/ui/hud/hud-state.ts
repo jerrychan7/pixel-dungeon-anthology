@@ -1,0 +1,208 @@
+// 地牢界面要显示的东西：每帧读一次 hud()，事件来了再读对应的查询；点界面件做什么。
+// 对应 [AttackIndicator.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/AttackIndicator.java#lastTarget,candidates,checkEnemies,target,updateState,update,enabled,enable)、
+// [DangerIndicator.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/DangerIndicator.java#enemyIndex,onClick)、
+// [StatusPane.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/StatusPane.java#L74-L83)。
+// 建一次地牢画面建一个。窗口不在这里开，见 Hud.tsx 的回调。
+
+import type { CharLook, CharRef, GameEvent, ItemLook } from '@logic/GameEvent';
+import type { GameInput } from '@logic/GameInput';
+import type { GameQueries } from '@logic/GameQueries';
+import type { HudView } from '@logic/queries/hud';
+import { createSignal } from 'solid-js';
+import type { BannerShown } from './Banner';
+import { compassAngle, fadedBuffs, pickTarget, type BuffSlot } from './hud-data';
+import { newLogLine } from './log-store';
+
+interface Point {
+  readonly x: number;
+  readonly y: number;
+}
+
+/** 画面给界面的入口。 */
+export interface HudScene {
+  focusHeroIfHidden(): void;
+  focusOnChar(char: CharRef): void;
+  readonly targetChar: CharRef | null;
+  setTargetChar(char: CharRef | null): void;
+  cameraCenter(): Point;
+  /** 一格中心的位置，和 cameraCenter 用同一套坐标 */
+  cellCenter(cell: number): Point;
+}
+
+export interface HudDeps {
+  readonly queries: Pick<
+    typeof GameQueries,
+    'hud' | 'heroBuffs' | 'quickslots' | 'adjacentEnemies' | 'visibleEnemy'
+  >;
+  readonly input: Pick<GameInput, 'rest' | 'search' | 'resume' | 'tapCell' | 'tapQuickslot'>;
+  readonly scene: HudScene;
+  /** 界面自己的随机数，返回 [0, 1)。不能用逻辑的，否则固定种子的结果会变。 */
+  readonly random: () => number;
+}
+
+interface Target {
+  readonly char: CharRef;
+  readonly look: CharLook;
+  readonly cell: number;
+}
+
+// 目标跨楼层保留。角色编号在一次页面运行里不重复。
+let lastTarget: CharRef | null = null;
+
+export function createHud(deps: HudDeps) {
+  const { queries, input, scene } = deps;
+  let current: HudView = queries.hud();
+  let buffList = queries.heroBuffs();
+  let loot = current.loot;
+  let target: Target | null = null;
+  let armed = false;
+  let enemyIndex = 0;
+  let exitKnown = current.exit.known;
+  let level = current.level;
+
+  const [view, setView] = createSignal(current);
+  const [shownLoot, setLoot] = createSignal(loot);
+  const [buffs, setBuffs] = createSignal(buffList);
+  const [faded, setFaded] = createSignal<readonly BuffSlot[]>([]);
+  const [quickslots, setQuickslots] = createSignal(queries.quickslots());
+  const [attack, setAttack] = createSignal<{ target: Target | null; armed: boolean }>({
+    target: null,
+    armed: false,
+  });
+  const [compass, setCompass] = createSignal<number | null>(null);
+  const [aim, setAim] = createSignal<1 | 2 | null>(null);
+  const [pickup, setPickup] = createSignal<{ readonly look: ItemLook } | null>(null);
+  const [banner, setBanner] = createSignal<BannerShown | null>(null);
+  const [levelUps, setLevelUps] = createSignal(0);
+
+  const showAttack = () => {
+    setAttack(() => ({ target, armed }));
+  };
+
+  return {
+    view,
+    loot: shownLoot,
+    buffs,
+    faded,
+    quickslots,
+    attack,
+    compass,
+    aim,
+    pickup,
+    banner,
+    levelUps,
+
+    /** 每帧 GameInput.process() 返回以后调用。 */
+    refresh(): void {
+      const next = queries.hud();
+      const changed = JSON.stringify(next) !== JSON.stringify(current);
+      current = next;
+      if (next.ready && !next.paralysed) {
+        newLogLine();
+      }
+      exitKnown ||= next.exit.known;
+      if (exitKnown) {
+        setCompass(compassAngle(scene.cameraCenter(), scene.cellCenter(next.exit.cell)));
+      }
+      if (next.level !== level) {
+        level = next.level;
+        setLevelUps((count) => count + 1);
+      }
+      // 英雄没准备好时，脚下的物品保持原样。
+      if (next.ready) {
+        loot = next.loot;
+        setLoot(() => loot);
+      } else if (armed) {
+        armed = false;
+        showAttack();
+      }
+      if (changed) {
+        setView(() => next);
+      }
+    },
+
+    /** notify 里调用。这里只读查询，不调用 GameInput。 */
+    handle(event: GameEvent): void {
+      if (event.kind === 'heroTurn') {
+        target = pickTarget(lastTarget, queries.adjacentEnemies(), deps.random);
+        // 没有相邻敌人时忘掉旧目标，它再走过来时和别的敌人一样随机挑。
+        lastTarget = target?.char ?? null;
+        armed = target !== null;
+        showAttack();
+      } else if (event.kind === 'target') {
+        if (event.by === 'attack' && event.char !== null) {
+          lastTarget = event.char;
+          const found = queries.adjacentEnemies().find((enemy) => enemy.char === event.char);
+          if (found !== undefined) {
+            target = found;
+            showAttack();
+          }
+        }
+      } else if (event.kind === 'heroBuffsChanged') {
+        const next = queries.heroBuffs();
+        const gone = fadedBuffs(buffList, next);
+        buffList = next;
+        setBuffs(() => next);
+        setFaded(() => gone);
+      } else if (event.kind === 'quickslotChanged') {
+        setQuickslots(() => queries.quickslots());
+      } else if (event.kind === 'aim') {
+        setAim(event.char === null ? null : event.slot);
+      } else if (event.kind === 'pickedUp') {
+        setPickup(() => ({ look: event.look }));
+      } else if (event.kind === 'bossSlain' || event.kind === 'gameOver') {
+        const { kind } = event;
+        setBanner(() => ({ kind }));
+      }
+    },
+
+    /** showSecondQuickslot 不发事件，调用它的地方之后调这个。 */
+    reloadQuickslots(): void {
+      setQuickslots(() => queries.quickslots());
+    },
+
+    /** 离开这一层时调用。 */
+    clearAim(): void {
+      setAim(null);
+    },
+
+    wait: () => {
+      input.rest(false);
+    },
+    rest: () => {
+      input.rest(true);
+    },
+    search: () => {
+      input.search();
+    },
+    resume: () => {
+      input.resume();
+    },
+    pickUp: () => {
+      input.tapCell(current.pos);
+    },
+    attackTarget: () => {
+      if (target !== null) {
+        input.tapCell(target.cell);
+      }
+    },
+    useQuickslot: (slot: 1 | 2) => {
+      input.tapQuickslot(slot);
+    },
+    /** 轮到下一个敌人，敌人变少了也不从头数。 */
+    nextEnemy: () => {
+      const char = queries.visibleEnemy(enemyIndex);
+      enemyIndex += 1;
+      if (char === null) {
+        return;
+      }
+      scene.setTargetChar(scene.targetChar === char ? null : char);
+      scene.focusOnChar(char);
+    },
+    focusHero: () => {
+      scene.focusHeroIfHidden();
+    },
+  };
+}
+
+export type HudState = ReturnType<typeof createHud>;
