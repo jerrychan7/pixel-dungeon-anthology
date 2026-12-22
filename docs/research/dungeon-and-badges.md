@@ -519,6 +519,7 @@ export interface SaveStorage extends SaveFiles {
 
 - 平台服务记住哪些文件改过、还没写成功，删除也算。每次写的时候，把这些文件的最新内容和删除放进同一个事务，全部成功才从名单里去掉；失败就留着。下一次写入、`flush`、页面变成隐藏时重试。
 - 放进同一个事务，是为了让游戏文件和关卡文件要么都是新的，要么都是旧的。一次只写其中一个，读档后同一件物品可能既在背包里又在地上，或者两边都没有。
+- 下楼、坠落、上楼、用信标返回时，换层开头写当前层的关卡文件，同时写游戏文件，层数和英雄的位置都是离开之前的。这一处有意和原版不同：原版这时只写关卡文件。[InterlevelScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/InterlevelScene.java#descend,fall,ascend,returnTo) 网页在换层途中可能被刷新，只写关卡文件的话，读档得到离开时的关卡和进这一层时的英雄：丢在地上的物品多出一份，刚捡的物品没有了。两个文件都写以后，刷新再读档回到离开之前的那一刻；坠落途中刷新，英雄站在深渊的格子上，没有掉下去。英雄已经死了时不写游戏文件，那时它已经删掉了。开新局时没有上一层，两个文件都不写。
 - 浏览器可能中途断开数据库连接。开事务时发现断开了，重新打开，再试一次。重新打开时发现数据库是新建的，说明存档在玩的途中被清掉了，这一次把内存里的全部文件写进去。
 - 一个事务很久没有结果时提示玩家，但不另开事务：两个事务同时写，先后会乱。
 - 写失败，例如空间不够，要过一会儿才知道，不会从 `write` 抛出来。所以 `write` 返回只表示内存里已经是新内容，不表示已经存好。`saveGame` 照常更新摘要，`saveGlobal` 照常清掉 `saveNeeded`，重试由平台服务负责，界面要提示玩家。原版写失败时没有提示。
@@ -526,7 +527,7 @@ export interface SaveStorage extends SaveFiles {
 ### 什么时候调用 saveAll
 
 - 页面变成隐藏时（`visibilitychange`），画面的 `GameScene.pause` 调用 `GameInput.save()`，由它调用 `saveAll` 和 `saveGlobal`；从菜单退出时由界面调用它。不要等到页面关闭的事件才写，那时异步的写入多半来不及完成。
-- 每次进入地牢页，坠落伤害、落地物品这些处理都做完以后，也就是 `GameInput.enterLevel()` 的末尾，英雄活着时调用一次 `saveAll`。坠落摔死时不存，也不影响正在问的复活：身上有十字章时，问题刚刚提出来，不能被这次存档当成放弃。原版换层只存关卡文件，靠转到后台时补上游戏文件；网页可能直接崩溃或者被关掉，那时关卡文件比游戏文件新。
+- 每次进入地牢页，坠落伤害、落地物品这些处理都做完以后，也就是 `GameInput.enterLevel()` 的末尾，英雄活着时调用一次 `saveAll`。坠落摔死时不存，也不影响正在问的复活：身上有十字章时，问题刚刚提出来，不能被这次存档当成放弃。原版换层只存关卡文件，靠转到后台时补上游戏文件；网页可能直接崩溃或者被关掉。换层开头的那次写入见[写进浏览器存储](#写进浏览器存储)。
 - 十字章复活后也走上面这一步，不能省：死的时候游戏文件已经删掉了，[Hero.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/hero/Hero.java#die:1161-1161) 复活后不存，页面一崩溃，整局都没有了。
 
 **`saveAll` 要先看有没有正在进行的一局。** 原版只有地牢页会在转到后台时存档，[GameScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/GameScene.java#pause) 网页上任何时候都可能变成隐藏，`Dungeon.hero` 不是 `null` 不表示正在玩：
@@ -550,7 +551,7 @@ export interface SaveStorage extends SaveFiles {
 
 标志是假，或者英雄已经死了，`saveAll` 就什么也不做。原版 `saveAll` 里放弃复活的那个分支不放在这里，放在 `GameInput.save()` 里：只有切到后台和从菜单退出才算放弃，进入一层时的那次存档不算。[Dungeon.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Dungeon.java#saveAll:440-445) `GameInput.closeLevel()` 另外调用一次 `Badges.saveGlobal`，原版离开地牢页时也保存徽章。[GameScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/GameScene.java#destroy)
 
-只有 `saveAll` 看这个标志，换层时的 `saveLevel`、提交排行榜时的 `saveGame` 不看。从游戏菜单回标题页、打开护身符页时，原版先存档再切换页面，次序要保持，否则离开时标志已经是假的。
+只有 `saveAll` 看这个标志，换层时的 `saveLevel` 和 `saveGame`、提交排行榜时的 `saveGame` 不看。从游戏菜单回标题页、打开护身符页时，原版先存档再切换页面，次序要保持，否则离开时标志已经是假的。
 
 ### 文件坏了
 

@@ -460,6 +460,104 @@ describe('存档和读档', () => {
   });
 });
 
+describe('换层途中刷新页面', () => {
+  beforeEach(() => {
+    play.start();
+    toughen();
+    descend();
+    toughen();
+  });
+
+  // 现在的局面，加上地上每一堆里的物品。
+  function everything(): unknown {
+    return {
+      state: snapshot(),
+      onFloor: [...Dungeon.level.heaps.values()]
+        .map((heap) => `${heap.pos} ${heap.items.map((item) => item.toString()).join()}`)
+        .toSorted((a, b) => a.localeCompare(b)),
+    };
+  }
+
+  // 走到 changeLevel 为止，不 enterLevel，然后像刷新页面以后那样从存储读档。
+  function reloadWhileLeaving(leave: () => void): void {
+    leave();
+    GameInput.closeLevel();
+    GameInput.changeLevel();
+    GameInput.closeLevel();
+    GameInput.loadGame('WARRIOR');
+    play.enter();
+  }
+
+  function dropItem(): void {
+    const { belongings, pos } = Dungeon.hero;
+    const gold = new Gold(7);
+    gold.collect(belongings.backpack);
+    GameInput.save();
+    gold.detachAll(belongings.backpack);
+    Dungeon.level.drop(gold, pos);
+  }
+
+  function pickUp(): void {
+    const potion = new PotionOfHealing();
+    Dungeon.level.drop(potion, Dungeon.hero.pos);
+    GameInput.save();
+    Dungeon.level.heaps.get(Dungeon.hero.pos)?.pickUp().collect(Dungeon.hero.belongings.backpack);
+  }
+
+  test.each([
+    [
+      '丢东西后下楼',
+      dropItem,
+      () => {
+        leaveLevel('descend');
+      },
+    ],
+    [
+      '捡东西后下楼',
+      pickUp,
+      () => {
+        leaveLevel('descend');
+      },
+    ],
+    [
+      '坠落',
+      pickUp,
+      () => {
+        leaveByFall(false);
+      },
+    ],
+    [
+      '上楼',
+      dropItem,
+      () => {
+        leaveLevel('ascend');
+      },
+    ],
+    [
+      '信标返回',
+      pickUp,
+      () => {
+        leaveByReturning(1, Dungeon.level.entrance);
+      },
+    ],
+  ])('%s：读档回到离开之前，物品不多不少', (_name, act, leave) => {
+    act();
+    const before = everything();
+    reloadWhileLeaving(leave);
+    expect(everything()).toEqual(before);
+  });
+
+  test('死了以后换层，不把删掉的游戏文件写回来', () => {
+    Dungeon.hero.HP = 0;
+    Dungeon.hero.die(null);
+    expect(files.read('warrior.dat')).toBeNull();
+    leaveLevel('descend');
+    GameInput.closeLevel();
+    GameInput.changeLevel();
+    expect(files.read('warrior.dat')).toBeNull();
+  });
+});
+
 describe('护身符、地面、排行榜', () => {
   beforeEach(() => {
     play.start();

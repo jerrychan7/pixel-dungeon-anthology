@@ -127,28 +127,41 @@ function resurrect(): void {
   }
 }
 
+// 有意和原版不同：原版换层时只写关卡文件，这里把同一时刻的游戏文件也写进去。网页换层途中可能被刷新，
+// 只写关卡文件的话，读档得到新的关卡和旧的英雄，丢在地上的物品多出一份，刚捡的物品没有了。
+// 两次写之间不能有 await，这样它们进浏览器存储的同一个事务。
+// 见 [写进浏览器存储](/docs/research/dungeon-and-badges.md#写进浏览器存储)。
+function saveBeforeLeaving(): void {
+  DungeonSaves.saveLevel();
+  const { hero } = Dungeon;
+  // 英雄死的时候游戏文件已经删掉了，不能写回来。
+  if (hero.isAlive()) {
+    DungeonSaves.saveGame(DungeonSaves.gameFile(hero.heroClass));
+  }
+}
+
 function changeBy(way: LeaveWay): void {
   switch (way.kind) {
     case 'descend':
-      // 存当前层要在改层数之前：文件名里有层数。
-      DungeonSaves.saveLevel();
+      // 存当前层要在改层数之前：关卡文件名里有层数，游戏文件里也记着层数。
+      saveBeforeLeaving();
       descend();
       break;
     case 'fall': {
-      DungeonSaves.saveLevel();
+      saveBeforeLeaving();
       const level = nextLevel();
       DungeonSetup.switchLevel(level, way.intoPit ? level.pitCell() : level.randomRespawnCell());
       break;
     }
     case 'ascend': {
-      DungeonSaves.saveLevel();
+      saveBeforeLeaving();
       Dungeon.depth -= 1;
       const level = DungeonSaves.loadLevel(Dungeon.hero.heroClass);
       DungeonSetup.switchLevel(level, level.exit);
       break;
     }
     case 'return':
-      DungeonSaves.saveLevel();
+      saveBeforeLeaving();
       Dungeon.depth = way.depth;
       DungeonSetup.switchLevel(DungeonSaves.loadLevel(Dungeon.hero.heroClass), way.pos);
       break;
