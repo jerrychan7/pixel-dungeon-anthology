@@ -1,7 +1,7 @@
 /**
  * 应用的最外层：启动过程中显示进度和失败原因，启动完成后放上画布。
  *
- * 地牢场景和各个页面还没写好，画布里现在是占位场景。
+ * 各个页面和界面还没接上，画布里直接开一局新的地牢，见 game-view.ts。
  */
 import { createSignal, Match, onSettled, Switch } from 'solid-js';
 import { decodeImage, readPixels } from '@platform/browser-images';
@@ -17,6 +17,7 @@ import { createStartup, failed, type StartupState } from './startup';
 export default function App() {
   const [state, setState] = createSignal<StartupState>({ phase: 'opening' });
   const [saveWarning, setSaveWarning] = createSignal(false);
+  const [notice, setNotice] = createSignal('');
 
   const images = new ImageStore<ImageBitmap>({
     decode: (name) => decodeImage(`${import.meta.env.BASE_URL}${ASSET_PATH}${name}`),
@@ -54,9 +55,14 @@ export default function App() {
       }
       try {
         // 运行中的错误由 runGame 照常抛给浏览器，控制台里有，这里不再打印。
-        return startGame(canvas, images, (error) => {
-          setState(failed('画面出错，请刷新页面。', error, false));
-        });
+        return startGame(
+          canvas,
+          images,
+          (error) => {
+            setState(failed('画面出错，请刷新页面。', error, false));
+          },
+          setNotice,
+        );
       } catch (error) {
         console.error(error);
         setState(failed('画面启动失败。', error, false));
@@ -119,6 +125,9 @@ export default function App() {
       </Switch>
       <p class="slow-hint" role="status" hidden={!slow()}>
         用了很久还没有结果。可以接着等，或者刷新页面。
+      </p>
+      <p class="save-warning" role="alert" hidden={notice() === ''}>
+        {notice()}
       </p>
       <p class="save-warning" role="alert" hidden={!saveWarning()}>
         存档没有写成功，现在关掉页面会丢进度。

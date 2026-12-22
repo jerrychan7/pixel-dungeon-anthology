@@ -279,6 +279,8 @@ export interface DungeonViewOptions {
   readonly zoomOffset: number;
   readonly scaleUp: boolean;
   readonly brightness: boolean;
+  /** 按名字取已经载入的图的像素，打碎药水时从物品图里取颜色 */
+  readonly bitmap: (name: string) => Bitmap;
 }
 
 export interface DungeonView {

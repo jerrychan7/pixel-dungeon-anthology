@@ -3,6 +3,7 @@
 
 import type { CharRef, GameEvent } from '@logic/GameEvent';
 import type { PointF } from '@shared/PointF';
+import type { Bitmap } from '../textures/Bitmap';
 
 /** 建地牢画面时由界面传进来。 */
 export interface DungeonViewOptions {
@@ -16,6 +17,8 @@ export interface DungeonViewOptions {
   readonly scaleUp: boolean;
   /** 设置里的高亮模式。 */
   readonly brightness: boolean;
+  /** 按名字取已经载入的图的像素，打碎药水时从物品图里取颜色。 */
+  readonly bitmap: (name: string) => Bitmap;
 }
 
 export interface DungeonView {
