@@ -424,7 +424,7 @@
 - 不杀怪过层的徽章只在下楼时检查，掉下去不检查。[GameScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/GameScene.java#create:246-270)
 - 快捷栏恢复在恢复英雄之前清空，整理在之后。[Dungeon.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Dungeon.java#loadGame:511-519)
 - 整理的条件里，两个都是 `null` 也算相同，结果仍然是两个 `null`。[QuickSlot.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/QuickSlot.java#compress)
-- 攻击按钮挑目标时可能取一次随机数，在英雄的 `act` 里、处理当前动作之前：相邻有敌人、原来的目标不在其中时取，只有一个候选也取。[Hero.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/hero/Hero.java#act:383-384) [AttackIndicator.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/AttackIndicator.java#checkEnemies) 原版它和规则共用同一个随机数来源，所以这次取数是规则的一部分：由逻辑里的 `Hero.act` 在 `checkVisibleMobs` 之后做，用逻辑的 `Random`，并记住目标，再通知界面；界面不能自己另取。
+- 攻击按钮挑目标时可能取一次随机数：相邻有敌人、原来的目标不在其中时取，只有一个候选也取。原版在 `Hero.act` 里、处理当前动作之前取。[Hero.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/hero/Hero.java#act:383-384) [AttackIndicator.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/AttackIndicator.java#checkEnemies) 网页版有意把它挪到界面，用界面自己的随机数，见[告诉界面更新](logic-to-view-calls.md#告诉界面更新)。它只决定按钮指着谁，不影响规则；原版的随机数没有种子，规则少取这一次，各种结果的机会不变。所以逻辑的 `Hero.act` 里不能补上这次取数。
 - 取消时先看英雄的动作，有动作就不取消选格子。[GameScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/GameScene.java#cancel)
 
 ## 原版的行为问题

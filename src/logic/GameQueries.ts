@@ -1,0 +1,91 @@
+// 给界面查询用，不改变任何东西，不取随机数，返回普通数据。各组查询在 queries/ 下。约定见 [两边各实现什么](/docs/research/logic-to-view-calls.md#两边各实现什么)。
+
+import type { Badge } from '@content/Badge';
+import type { HeroClass } from '@logic/actors/hero/HeroClass';
+import type { CharRef, ItemRef } from '@logic/GameEvent';
+import type { BagMode } from '@logic/questions';
+import type { ItemDetails } from '@logic/queries/item-view';
+import { Blacksmith } from '@logic/actors/mobs/npcs/Blacksmith';
+import { itemOf } from '@logic/item-refs';
+import { isSelectable } from '@logic/items/bag-mode';
+import * as cells from '@logic/queries/describe-cell';
+import * as huds from '@logic/queries/hud';
+import { detailsOf } from '@logic/queries/item-view';
+import * as records from '@logic/queries/records';
+import * as windows from '@logic/queries/windows';
+
+// 每一项都写成方法，加载这个文件时不取别的文件里的东西。
+export const GameQueries = {
+  hud(): huds.HudView {
+    return huds.hud();
+  },
+  heroBuffs(): huds.BuffView[] {
+    return huds.heroBuffs();
+  },
+  // 看得见又相邻的敌人，次序和 visibleEnemies 一样。
+  adjacentEnemies(): huds.EnemyView[] {
+    return huds.adjacentEnemies();
+  },
+  // 第几个看得见的敌人，按个数取余；没有敌人时返回 null。
+  visibleEnemy(index: number): CharRef | null {
+    return huds.visibleEnemy(index);
+  },
+  quickslots(): ReturnType<typeof huds.quickslots> {
+    return huds.quickslots();
+  },
+  bags(): windows.BagsView {
+    return windows.bags();
+  },
+  describeCell(cell: number): cells.CellView {
+    return cells.describeCell(cell);
+  },
+  heroSheet(): windows.HeroSheetView {
+    return windows.heroSheet();
+  },
+  catalogue(kind: 'potions' | 'scrolls'): windows.CatalogueEntry[] {
+    return windows.catalogue(kind);
+  },
+  journal(): windows.JournalEntry[] {
+    return windows.journal();
+  },
+  currentGame(): windows.CurrentGameView {
+    return windows.currentGame();
+  },
+  savedGame(heroClass: HeroClass): records.SavedGameView | null {
+    return records.savedGame(heroClass);
+  },
+  classInfo(heroClass: HeroClass): records.ClassInfoView {
+    return records.classInfo(heroClass);
+  },
+  isBadgeUnlocked(badge: Badge): boolean {
+    return records.isBadgeUnlocked(badge);
+  },
+  badges(which: 'global' | 'local'): records.BadgeView[] {
+    return records.badges(which);
+  },
+  rankings(): records.RankingsView {
+    return records.rankings();
+  },
+
+  // 编号已经失效时返回 null。
+  itemDetails(ref: ItemRef): ItemDetails | null {
+    const item = itemOf(ref);
+    return item === null ? null : detailsOf(item);
+  },
+
+  // 这件物品在选物品的窗口里能不能选；编号已经失效时返回 false。
+  isSelectable(ref: ItemRef, mode: BagMode): boolean {
+    const item = itemOf(ref);
+    return item !== null && isSelectable(item, mode);
+  },
+
+  // 两件物品能不能重铸：不能时返回原因，能时返回 null。
+  verifyReforge(first: ItemRef, second: ItemRef): string | null {
+    const item1 = itemOf(first);
+    const item2 = itemOf(second);
+    if (item1 === null || item2 === null) {
+      return 'The item is gone';
+    }
+    return Blacksmith.verify(item1, item2);
+  },
+};

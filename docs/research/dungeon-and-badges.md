@@ -334,7 +334,7 @@ export declare class DungeonSetup {
 
 // src/logic/DungeonSaves.ts
 export declare class DungeonSaves {
-  // 有没有正在进行的一局。是假，或者英雄死了，saveAll 就什么也不做。
+  // 有没有正在进行的一局。是假时 saveAll 不存档。英雄死了、正在问要不要复活时，saveAll 当作放弃复活。
   static playing: boolean;
 
   static gameFile(cl: HeroClass): string;
@@ -446,7 +446,7 @@ export declare class Badges {
 | 位置 | 原版做什么 | 改成什么 | 等结果吗 |
 |---|---|---|---|
 | [Dungeon.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Dungeon.java#observe:613-613) | 让游戏画面重画迷雾，更新怪物是否显示。[GameScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/GameScene.java#afterObserve) | 事件 `observed`，画面自己读 `visible`、`visited`、`mapped` | 不等 |
-| [Dungeon.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Dungeon.java#saveAll:440-445) | 查复活窗口在不在，关掉它，取出窗口里记的死因。[WndResurrect.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndResurrect.java#instance,causeOfDeath) | 移到 `GameInput.save()`，调用 `HeroDeath.ts` 的 `abandonResurrect()`，由它判断是不是正在问、收回问题、取出死因；以后单独去掉，见[「有意和原版不同的地方」](#有意和原版不同的地方) | 不等 |
+| [Dungeon.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Dungeon.java#saveAll:440-445) | 查复活窗口在不在，关掉它，取出窗口里记的死因。[WndResurrect.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndResurrect.java#instance,causeOfDeath) | 留在 `DungeonSaves.saveAll`（`GameInput.save()` 会走到它），调用 `HeroDeath.ts` 的 `abandonResurrect()`，由它判断是不是正在问、收回问题、取出死因；以后单独去掉，见[「有意和原版不同的地方」](#有意和原版不同的地方) | 不等 |
 | [Hero.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/hero/Hero.java#die:1162-1162) | 弹出复活窗口 | 用 `ask` 提一个不能直接关掉的 `dialog`；`HeroDeath.ts` 记住问题的编号和死因，回答以后调用同一个文件里的 `acceptResurrect` 或者 `declineResurrect`。`reallyDie` 也是那里的函数，不是 `Hero` 的静态方法，见[英雄的调研](hero.md) | 等玩家；这期间英雄已经死了，行动不再继续 |
 | [Dungeon.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Dungeon.java#init:101-101,init:142-142) | 读设置里的挑战、选职业页选中的职业 | `init` 的参数 | 不适用 |
 | [Dungeon.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Dungeon.java#saveGame:367-367) | 读应用版本号 | 启动时传入 | 不适用 |
