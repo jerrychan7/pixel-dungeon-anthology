@@ -433,12 +433,24 @@ describe('存档和读档', () => {
     expect(files.read('warrior1.dat')).not.toBeNull();
   });
 
-  test('死了以后问要不要复活，切到后台当作放弃', () => {
+  test('死了以后问要不要复活，切到后台问题留着，不写存档', () => {
     new Ankh().collect(Dungeon.hero.belongings.backpack);
     Dungeon.hero.HP = 0;
     Dungeon.hero.die(null);
-    expect(play.view.questions.at(-1)?.kind).toBe('dialog');
+    const question = play.view.questions.at(-1);
+    expect(question?.kind).toBe('dialog');
     GameInput.save();
+    expect(play.view.withdrawn).toHaveLength(0);
+    expect(files.read('warrior.dat')).toBeNull();
+    GameInput.answer(question?.id ?? -1, { option: 0 });
+    expect(Statistics.ankhsUsed).toBe(1);
+  });
+
+  test('复活窗口开着时从菜单退出算放弃', () => {
+    new Ankh().collect(Dungeon.hero.belongings.backpack);
+    Dungeon.hero.HP = 0;
+    Dungeon.hero.die(null);
+    GameInput.saveBeforeQuit();
     expect(play.view.withdrawn).toHaveLength(1);
     expect(files.read('warrior.dat')).toBeNull();
     expect(files.read('warrior1.dat')).toBeNull();

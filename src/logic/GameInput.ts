@@ -8,6 +8,7 @@ import type { ItemRef, QuestionId, WaitId } from '@logic/GameEvent';
 import type { Item } from '@logic/items/Item';
 import type { Answer } from '@logic/questions';
 import { Actor } from '@logic/actors/Actor';
+import { abandonResurrect } from '@logic/actors/hero/HeroDeath';
 import { Badges } from '@logic/Badges';
 import { Dungeon } from '@logic/Dungeon';
 import { DungeonSaves } from '@logic/DungeonSaves';
@@ -96,8 +97,10 @@ export interface GameInput {
   endWithAmulet(): void;
   /** 画面按新的一层建好以后调用 */
   enterLevel(): void;
-  /** 切到后台、从菜单退出时调用 */
+  /** 切到后台时调用。正在问要不要复活时问题留着，不写存档 */
   save(): void;
+  /** 从菜单退出时调用，代替 save。正在问要不要复活时当作放弃 */
+  saveBeforeQuit(): void;
   /** 走到地面。收到去向是 surface 的 leave 以后，在 closeLevel 之前调用，否则徽章的事件发不出去 */
   reachSurface(): void;
   /** 从排行榜打开一局。会盖掉当前这一局的数据；读不出来时抛错 */
@@ -265,6 +268,13 @@ function openRanking(fileName: string): RankingView {
   };
 }
 
+function save(): void {
+  if (Dungeon.heroOrNull !== null) {
+    DungeonSaves.saveAll();
+  }
+  Badges.saveGlobal();
+}
+
 export const GameInput: GameInput = {
   process() {
     assertNotSending();
@@ -384,10 +394,13 @@ export const GameInput: GameInput = {
 
   save() {
     assertNotSending();
-    if (Dungeon.heroOrNull !== null) {
-      DungeonSaves.saveAll();
-    }
-    Badges.saveGlobal();
+    save();
+  },
+
+  saveBeforeQuit() {
+    assertNotSending();
+    abandonResurrect();
+    save();
   },
 
   reachSurface() {

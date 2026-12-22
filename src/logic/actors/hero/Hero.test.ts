@@ -500,7 +500,7 @@ describe('死亡和复活', () => {
     expect(events(scene.view.events, 'gameOver')).toHaveLength(1);
   });
 
-  test('切到后台时放弃复活', () => {
+  test('放弃复活', () => {
     new Ankh().collect(hero.belongings.backpack);
     hero.damage(100, {});
     abandonResurrect();

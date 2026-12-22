@@ -334,7 +334,7 @@ export declare class DungeonSetup {
 
 // src/logic/DungeonSaves.ts
 export declare class DungeonSaves {
-  // 有没有正在进行的一局。是假时 saveAll 不存档。英雄死了、正在问要不要复活时，saveAll 当作放弃复活。
+  // 有没有正在进行的一局。是假时 saveAll 不存档。英雄死了时 saveAll 什么也不做。
   static playing: boolean;
 
   static gameFile(cl: HeroClass): string;
@@ -446,7 +446,7 @@ export declare class Badges {
 | 位置 | 原版做什么 | 改成什么 | 等结果吗 |
 |---|---|---|---|
 | [Dungeon.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Dungeon.java#observe:613-613) | 让游戏画面重画迷雾，更新怪物是否显示。[GameScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/GameScene.java#afterObserve) | 事件 `observed`，画面自己读 `visible`、`visited`、`mapped` | 不等 |
-| [Dungeon.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Dungeon.java#saveAll:440-445) | 查复活窗口在不在，关掉它，取出窗口里记的死因。[WndResurrect.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndResurrect.java#instance,causeOfDeath) | 留在 `DungeonSaves.saveAll`（`GameInput.save()` 会走到它），调用 `HeroDeath.ts` 的 `abandonResurrect()`，由它判断是不是正在问、收回问题、取出死因；以后单独去掉，见[「有意和原版不同的地方」](#有意和原版不同的地方) | 不等 |
+| [Dungeon.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Dungeon.java#saveAll:440-445) | 查复活窗口在不在，关掉它，取出窗口里记的死因。[WndResurrect.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndResurrect.java#instance,causeOfDeath) | 只在 `GameInput.saveBeforeQuit()`（从菜单退出）里调用 `HeroDeath.ts` 的 `abandonResurrect()`，由它判断是不是正在问、收回问题、取出死因；切到后台不调用，见[「有意和原版不同的地方」](#有意和原版不同的地方) | 不等 |
 | [Hero.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/hero/Hero.java#die:1162-1162) | 弹出复活窗口 | 用 `ask` 提一个不能直接关掉的 `dialog`；`HeroDeath.ts` 记住问题的编号和死因，回答以后调用同一个文件里的 `acceptResurrect` 或者 `declineResurrect`。`reallyDie` 也是那里的函数，不是 `Hero` 的静态方法，见[英雄的调研](hero.md) | 等玩家；这期间英雄已经死了，行动不再继续 |
 | [Dungeon.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Dungeon.java#init:101-101,init:142-142) | 读设置里的挑战、选职业页选中的职业 | `init` 的参数 | 不适用 |
 | [Dungeon.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Dungeon.java#saveGame:367-367) | 读应用版本号 | 启动时传入 | 不适用 |
@@ -526,8 +526,8 @@ export interface SaveStorage extends SaveFiles {
 
 ### 什么时候调用 saveAll
 
-- 页面变成隐藏时（`visibilitychange`），画面的 `GameScene.pause` 调用 `GameInput.save()`，由它调用 `saveAll` 和 `saveGlobal`；从菜单退出时由界面调用它。不要等到页面关闭的事件才写，那时异步的写入多半来不及完成。
-- 每次进入地牢页，坠落伤害、落地物品这些处理都做完以后，也就是 `GameInput.enterLevel()` 的末尾，英雄活着时调用一次 `saveAll`。坠落摔死时不存，也不影响正在问的复活：身上有十字章时，问题刚刚提出来，不能被这次存档当成放弃。原版换层只存关卡文件，靠转到后台时补上游戏文件；网页可能直接崩溃或者被关掉。换层开头的那次写入见[写进浏览器存储](#写进浏览器存储)。
+- 页面变成隐藏时（`visibilitychange`），画面的 `GameScene.pause` 调用 `GameInput.save()`，由它调用 `saveAll` 和 `saveGlobal`；从菜单退出时由界面调用 `GameInput.saveBeforeQuit()`。不要等到页面关闭的事件才写，那时异步的写入多半来不及完成。
+- 每次进入地牢页，坠落伤害、落地物品这些处理都做完以后，也就是 `GameInput.enterLevel()` 的末尾，英雄活着时调用一次 `saveAll`。坠落摔死时不存：游戏文件已经删掉，身上有十字章、正在问要不要复活时也不能写回来。原版换层只存关卡文件，靠转到后台时补上游戏文件；网页可能直接崩溃或者被关掉。换层开头的那次写入见[写进浏览器存储](#写进浏览器存储)。
 - 十字章复活后也走上面这一步，不能省：死的时候游戏文件已经删掉了，[Hero.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/hero/Hero.java#die:1161-1161) 复活后不存，页面一崩溃，整局都没有了。
 
 **`saveAll` 要先看有没有正在进行的一局。** 原版只有地牢页会在转到后台时存档，[GameScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/GameScene.java#pause) 网页上任何时候都可能变成隐藏，`Dungeon.hero` 不是 `null` 不表示正在玩：
@@ -549,7 +549,7 @@ export interface SaveStorage extends SaveFiles {
 - 不能在 `switchLevel` 做完时就设：坠落以后、受伤之前切到后台，会存下没有受伤的状态，再读档就逃过了坠落伤害。
 - 英雄摔死时不能设：`deleteGame` 刚把它设成假，改回真以后再存档，就把删掉的存档写回来了。
 
-标志是假，或者英雄已经死了，`saveAll` 就什么也不做。原版 `saveAll` 里放弃复活的那个分支不放在这里，放在 `GameInput.save()` 里：只有切到后台和从菜单退出才算放弃，进入一层时的那次存档不算。[Dungeon.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Dungeon.java#saveAll:440-445) `GameInput.closeLevel()` 另外调用一次 `Badges.saveGlobal`，原版离开地牢页时也保存徽章。[GameScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/GameScene.java#destroy)
+标志是假，或者英雄已经死了，`saveAll` 就什么也不做。原版 `saveAll` 里放弃复活的那个分支不放在这里，放在 `GameInput.saveBeforeQuit()` 里：只有从菜单退出才算放弃，切到后台和进入一层时的那次存档都不算。[Dungeon.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Dungeon.java#saveAll:440-445) `GameInput.closeLevel()` 另外调用一次 `Badges.saveGlobal`，原版离开地牢页时也保存徽章。[GameScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/GameScene.java#destroy)
 
 只有 `saveAll` 看这个标志，换层时的 `saveLevel` 和 `saveGame`、提交排行榜时的 `saveGame` 不看。从游戏菜单回标题页、打开护身符页时，原版先存档再切换页面，次序要保持，否则离开时标志已经是假的。
 
@@ -615,7 +615,7 @@ export interface SaveStorage extends SaveFiles {
 
 这几处是定下来要改的，提交时和移植分开，各作一笔。
 
-- **转到后台不算放弃复活。** 原版在复活窗口开着时转到后台，就当作玩家放弃。[Dungeon.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Dungeon.java#saveAll:440-445) 网页上切换标签页就会触发，太容易误触。移植时 `GameInput.save()` 照原版调用 `abandonResurrect()`，接着用单独的一笔提交去掉这个调用；去掉以后窗口留着等玩家回答。这时游戏文件已经删掉，关掉页面仍然等于这一局结束。
+- **转到后台不算放弃复活。** 原版在复活窗口开着时转到后台，就当作玩家放弃。[Dungeon.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Dungeon.java#saveAll:440-445) 网页上切换标签页就会触发，太容易误触。网页版切到后台时调用的 `GameInput.save()` 不放弃复活，窗口留着等玩家回答，也不写存档。从菜单退出调用 `GameInput.saveBeforeQuit()`，仍然算放弃。这时游戏文件已经删掉，关掉页面仍然等于这一局结束。
 - **多存几次。** 每次进入地牢页都存一次，见[「什么时候调用 saveAll」](#什么时候调用-saveall)。
 - **坏掉的徽章文件和排行榜文件先另存一份，再新建。** 原版徽章文件坏了时抛空指针；[Badges.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Badges.java#loadGlobal) 排行榜文件坏了时直接当成空的，下次提交就把它盖掉。[Rankings.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Rankings.java#load:131-156)
 - **写失败会重试，并且提示玩家。** 原版两样都没有。

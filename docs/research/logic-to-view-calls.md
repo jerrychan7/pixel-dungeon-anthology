@@ -484,8 +484,10 @@ export interface GameInput {
   endWithAmulet(): void;
   /** 画面按新的一层建好以后调用 */
   enterLevel(): void;
-  /** 切到后台、从菜单退出时调用 */
+  /** 切到后台时调用。正在问要不要复活时问题留着，不写存档 */
   save(): void;
+  /** 从菜单退出时调用，代替 save。正在问要不要复活时当作放弃 */
+  saveBeforeQuit(): void;
   /** 走到地面。收到去向是 surface 的 leave 以后，在 closeLevel 之前调用，否则徽章的事件发不出去 */
   reachSurface(): void;
   /** 从排行榜打开一局。会盖掉当前这一局的数据；读不出来时抛错 */
@@ -558,7 +560,7 @@ export interface GameQueries {
    3. 从上一层掉下来的物品逐个落地，药水会摔碎，种子会种下。
    4. 层数和环境的日志。所在层不浅于到过的最深层时，日志写「欢迎」，并放下楼的声音；否则写「欢迎回来」，不放声音。这和是不是第一次到无关：在最深那一层读档、复活、用信标返回也会放。[GameScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/GameScene.java#create:291-297)
    5. 清掉记下的换层方式。英雄活着时，把 `DungeonSaves.playing` 设成真，再调用一次 `saveAll`。原版没有这次存档，是有意加的，原因见上面的链接。
-      - 英雄这时已经死了，就两件事都不做。坠落摔死而身上有 `Ankh`（能复活一次的物品）时，逻辑正在问要不要复活，调用 `saveAll` 会走到放弃复活的分支。
+      - 英雄这时已经死了，就两件事都不做。坠落摔死时游戏文件已经删掉，不能被这次存档写回来。
       - 标志等到这时才设成真，所以第 3 步到这里之间转到后台，不会存下没有结算的状态。
 6. 恢复每帧调用 `process()`。第一次 `process()` 返回之前，玩家的操作仍然不起作用：原版的选格子一开始是关着的，第一次更新以后才按英雄有没有准备好来开关。[CellSelector.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/CellSelector.java#enabled) [GameScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/GameScene.java#update:358-358) 这由 `GameInput` 里的一个标志控制，不改 `hero.ready`。窗口的回答从第 5 步起就照常处理，因为落地时就可能问要不要复活。
 
@@ -569,8 +571,9 @@ export interface GameQueries {
 - `leave` 的去向是 `surface` 或 `amulet` 时，只做第 1、2 步，不调用 `changeLevel()`。到地面时，算通关和删存档在发 `leave` 之前已经做完。[Hero.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/hero/Hero.java#actAscend:741-743) 在护身符页：
   - 选择留下，等于重新读档，调用 `loadGame()`，不是回到原来的画面。[AmuletScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/AmuletScene.java#onBackPressed)
   - 选择结束，调用 `endWithAmulet()`，然后 `noText` 是真时去主菜单，是假时去排行榜。[AmuletScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/AmuletScene.java#create:67-74)
-- 不是逻辑要求的离开，也要调用 `closeLevel()`。从菜单回主菜单：先 `save()`，再 `closeLevel()`，次序不能反，因为 `closeLevel()` 以后不再存档。[WndGame.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndGame.java#WndGame:95-105) 死后重新开始，或者去排行榜：直接 `closeLevel()`，重新开始时接着调用 `startGame()`，跳过第一章故事。[WndGame.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndGame.java#WndGame:71-92)
-- `save()` 先调用 `DungeonSaves.saveAll`，再调用 `Badges.saveGlobal`，和原版转到后台时一样。[GameScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/GameScene.java#pause) `saveAll` 在英雄活着时存档；正在问要不要复活时，作废那个问题，按真的死了处理。[Dungeon.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Dungeon.java#saveAll) 后一种先照原版写，以后用单独一笔提交去掉，因为切换标签页不算放弃，见[有意和原版不同的地方](dungeon-and-badges.md#有意和原版不同的地方)。`save()` 不清等待表，存完可以接着玩。
+- 不是逻辑要求的离开，也要调用 `closeLevel()`。从菜单回主菜单：先 `saveBeforeQuit()`，再 `closeLevel()`，次序不能反，因为 `closeLevel()` 以后不再存档。[WndGame.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndGame.java#WndGame:95-105) 死后重新开始，或者去排行榜：直接 `closeLevel()`，重新开始时接着调用 `startGame()`，跳过第一章故事。[WndGame.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndGame.java#WndGame:71-92)
+- `save()` 先调用 `DungeonSaves.saveAll`，再调用 `Badges.saveGlobal`，和原版转到后台时一样。[GameScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/GameScene.java#pause) `saveAll` 只在英雄活着时存档。`save()` 不清等待表，存完可以接着玩。
+- `saveBeforeQuit()` 在正在问要不要复活时作废那个问题，按真的死了处理，然后做 `save()` 做的事。[Dungeon.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Dungeon.java#saveAll) 原版转到后台也这样放弃复活，网页版有意只在从菜单退出时放弃，见[有意和原版不同的地方](dungeon-and-badges.md#有意和原版不同的地方)。
 
 ### 不容易只传普通数据的地方
 

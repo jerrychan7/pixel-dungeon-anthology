@@ -77,7 +77,7 @@ function declineResurrect(cause: object | null): void {
   reallyDie(cause);
 }
 
-// 切到后台时用：正在问要不要复活，就收回问题，直接死去，不进排行榜；没在问时什么也不做。
+// 从菜单退出时用：正在问要不要复活，就收回问题，直接死去，不进排行榜；没在问时什么也不做。
 export function abandonResurrect(): void {
   if (pending !== null) {
     const { question, cause } = pending;

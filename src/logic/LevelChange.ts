@@ -315,7 +315,7 @@ export function enterLevel(): void {
   landDropped();
   welcome();
 
-  // 摔死时 deleteGame 刚把标志设成假，不能改回真。正在问要不要复活时调用 saveAll，会当成放弃。
+  // 摔死时 deleteGame 刚把标志设成假，不能改回真。英雄死了时游戏文件已经删掉，不能写回来。
   if (hero.isAlive()) {
     DungeonSaves.playing = true;
     DungeonSaves.saveAll();

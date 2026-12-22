@@ -6,7 +6,6 @@ import type { GamesInProgressInfo } from '@logic/GamesInProgress';
 import { Actor } from '@logic/actors/Actor';
 import { Hero } from '@logic/actors/hero/Hero';
 import { HeroClass } from '@logic/actors/hero/HeroClass';
-import { abandonResurrect } from '@logic/actors/hero/HeroDeath';
 import { BlacksmithQuest } from '@logic/actors/mobs/npcs/Blacksmith';
 import { GhostQuest } from '@logic/actors/mobs/npcs/Ghost';
 import { ImpQuest } from '@logic/actors/mobs/npcs/Imp';
@@ -157,7 +156,7 @@ export class DungeonSaves {
     files.write(depthFile(Dungeon.hero.heroClass, Dungeon.depth), bundle);
   }
 
-  // 英雄死了、正在问要不要复活时，当作放弃复活。进入一层时的那次存档不能走到这里，由调用方先判断。
+  // 英雄死了就什么也不做：死亡时游戏文件已经删掉，不能写回来。原版在这里放弃复活，改到了 GameInput.saveBeforeQuit。
   static saveAll(): void {
     const { hero } = Dungeon;
     if (hero.isAlive()) {
@@ -168,8 +167,6 @@ export class DungeonSaves {
 
         GamesInProgress.set(hero.heroClass, Dungeon.depth, hero.lvl, Dungeon.challenges !== 0);
       }
-    } else {
-      abandonResurrect();
     }
   }
 
