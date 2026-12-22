@@ -4,5 +4,305 @@
     "file": "src/com/watabou/pixeldungeon/utils/GLog.java",
     "name": "TAG",
     "reason": "安卓系统日志的标签，网页版不写安卓系统日志"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/Badges.java",
+    "name": "loadingListener",
+    "reason": "两个页面设置了它，但没有任何地方调用它"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/Badges.java",
+    "name": "validateSupporter",
+    "reason": "没有调用处"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/Badges.java",
+    "name": "disown",
+    "reason": "没有调用处"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/levels/Level.java",
+    "name": "resizingNeeded",
+    "reason": "只用来换算 1.6.3 以前地图更小的存档，网页版没有这样的存档"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/levels/Level.java",
+    "name": "loadedMapSize",
+    "reason": "只用来换算 1.6.3 以前地图更小的存档，网页版没有这样的存档"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/levels/Level.java",
+    "name": "adjustMapSize",
+    "reason": "只用来换算 1.6.3 以前地图更小的存档，网页版没有这样的存档"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/levels/Level.java",
+    "name": "adjustPos",
+    "reason": "只用来换算 1.6.3 以前地图更小的存档，网页版没有这样的存档"
+  },
+  {
+    "repo": "original/PD-classes",
+    "file": "com/watabou/noosa/NinePatch.java",
+    "reason": "只画窗口边框、阴影和状态栏底图，这些在界面里用 CSS 做"
+  },
+  {
+    "repo": "original/PD-classes",
+    "file": "com/watabou/noosa/BitmapTextMultiline.java",
+    "reason": "只用在窗口和界面页面，换成 HTML 文字"
+  },
+  {
+    "repo": "original/PD-classes",
+    "file": "com/watabou/noosa/particles/BitmaskEmitter.java",
+    "reason": "只用在状态栏头像和选人页，都在界面里"
+  },
+  {
+    "repo": "original/PD-classes",
+    "file": "com/watabou/noosa/tweeners/CameraScrollTweener.java",
+    "reason": "原版游戏代码没有使用处"
+  },
+  {
+    "repo": "original/PD-classes",
+    "file": "com/watabou/noosa/tweeners/Delayer.java",
+    "reason": "原版游戏代码没有使用处"
+  },
+  {
+    "repo": "original/PD-classes",
+    "file": "com/watabou/noosa/Resizable.java",
+    "reason": "没有代码把它当类型用"
+  },
+  {
+    "repo": "original/PD-classes",
+    "file": "com/watabou/utils/BitmapFilm.java",
+    "reason": "原版游戏代码没有使用处"
+  },
+  {
+    "repo": "original/PD-classes",
+    "file": "com/watabou/gltextures/Atlas.java",
+    "reason": "原版游戏代码没有使用处"
+  },
+  {
+    "repo": "original/PD-classes",
+    "file": "com/watabou/input/Touchscreen.java",
+    "name": "x",
+    "reason": "声明以后没有任何地方读写"
+  },
+  {
+    "repo": "original/PD-classes",
+    "file": "com/watabou/input/Touchscreen.java",
+    "name": "y",
+    "reason": "声明以后没有任何地方读写"
+  },
+  {
+    "repo": "original/PD-classes",
+    "file": "com/watabou/input/Touchscreen.java",
+    "name": "touched",
+    "reason": "只在处理触摸时赋值，没有读取处"
+  },
+  {
+    "repo": "original/PD-classes",
+    "file": "com/watabou/gltextures/SmartTexture.java",
+    "name": "atlas",
+    "reason": "只由不移植的 Atlas 赋值，没有读取处"
+  },
+  {
+    "repo": "original/PD-classes",
+    "file": "com/watabou/gltextures/TextureCache.java",
+    "name": "createGradient",
+    "reason": "没有调用处"
+  },
+  {
+    "repo": "original/PD-classes",
+    "file": "com/watabou/gltextures/TextureCache.java",
+    "name": "clear",
+    "reason": "没有调用处"
+  },
+  {
+    "repo": "original/PD-classes",
+    "file": "com/watabou/noosa/Scene.java",
+    "name": "resume",
+    "reason": "没有调用处"
+  },
+  {
+    "repo": "original/PD-classes",
+    "file": "com/watabou/noosa/Scene.java",
+    "name": "keyListener",
+    "reason": "返回键和菜单键由界面处理"
+  },
+  {
+    "repo": "original/PD-classes",
+    "file": "com/watabou/noosa/Scene.java",
+    "name": "onBackPressed",
+    "reason": "返回键和菜单键由界面处理"
+  },
+  {
+    "repo": "original/PD-classes",
+    "file": "com/watabou/noosa/Scene.java",
+    "name": "onMenuPressed",
+    "reason": "返回键和菜单键由界面处理"
+  },
+  {
+    "repo": "original/PD-classes",
+    "file": "com/watabou/noosa/Camera.java",
+    "name": "invW2",
+    "reason": "镜头矩阵改用屏幕像素坐标，换算成显卡用的坐标由 src/render/Renderer.ts 的实现代替"
+  },
+  {
+    "repo": "original/PD-classes",
+    "file": "com/watabou/noosa/Camera.java",
+    "name": "invH2",
+    "reason": "镜头矩阵改用屏幕像素坐标，换算成显卡用的坐标由 src/render/Renderer.ts 的实现代替"
+  },
+  {
+    "repo": "original/PD-classes",
+    "file": "com/watabou/glwrap/Matrix.java",
+    "name": "clone",
+    "reason": "没有调用处"
+  },
+  {
+    "repo": "original/PD-classes",
+    "file": "com/watabou/glwrap/Matrix.java",
+    "name": "copy",
+    "reason": "没有调用处"
+  },
+  {
+    "repo": "original/PD-classes",
+    "file": "com/watabou/glwrap/Matrix.java",
+    "name": "skewY",
+    "reason": "没有调用处"
+  },
+  {
+    "repo": "original/PD-classes",
+    "file": "com/watabou/glwrap/Matrix.java",
+    "name": "multiply",
+    "reason": "没有调用处"
+  },
+  {
+    "repo": "original/PD-classes",
+    "file": "com/watabou/glwrap/Matrix.java",
+    "name": "skewX",
+    "reason": "只有结局页用，结局页由界面代替"
+  },
+  {
+    "repo": "original/PD-classes",
+    "file": "com/watabou/noosa/Game.java",
+    "name": "instance",
+    "reason": "安卓的应用对象，由平台服务、界面和 src/render/scene-loop.ts 代替"
+  },
+  {
+    "repo": "original/PD-classes",
+    "file": "com/watabou/noosa/Game.java",
+    "name": "version",
+    "reason": "从安卓的安装包读版本号，由应用入口在启动时传入代替"
+  },
+  {
+    "repo": "original/PD-classes",
+    "file": "com/watabou/noosa/Game.java",
+    "name": "view",
+    "reason": "安卓的画布，由网页的画布和 src/platform/game-host.ts 代替"
+  },
+  {
+    "repo": "original/PD-classes",
+    "file": "com/watabou/noosa/Game.java",
+    "name": "holder",
+    "reason": "声明以后没有任何地方读写"
+  },
+  {
+    "repo": "original/PD-classes",
+    "file": "com/watabou/noosa/Game.java",
+    "name": "onCreate",
+    "reason": "安卓的启动通知，由应用入口和 src/platform/game-host.ts 代替"
+  },
+  {
+    "repo": "original/PD-classes",
+    "file": "com/watabou/noosa/Game.java",
+    "name": "onDestroy",
+    "reason": "安卓的退出通知，由 src/platform/game-host.ts 返回的停止函数和 src/render/scene-loop.ts 的 destroyGame 代替"
+  },
+  {
+    "repo": "original/PD-classes",
+    "file": "com/watabou/noosa/Game.java",
+    "name": "onSurfaceCreated",
+    "reason": "设置显卡和重新上传贴图，由 src/render/Renderer.ts 的实现代替"
+  },
+  {
+    "repo": "original/PD-classes",
+    "file": "com/watabou/noosa/Game.java",
+    "name": "vibrate",
+    "reason": "只有按钮长按时用，按钮由界面代替"
+  },
+  {
+    "repo": "original/PD-classes",
+    "file": "com/watabou/input/Keys.java",
+    "name": "VOLUME_UP",
+    "reason": "浏览器不把音量键交给页面处理"
+  },
+  {
+    "repo": "original/PD-classes",
+    "file": "com/watabou/input/Keys.java",
+    "name": "VOLUME_DOWN",
+    "reason": "浏览器不把音量键交给页面处理"
+  },
+  {
+    "repo": "original/PD-classes",
+    "file": "com/watabou/gltextures/SmartTexture.java",
+    "name": "bitmap",
+    "reason": "上传贴图由 src/render/Renderer.ts 的实现代替，读像素由 src/render/textures/Bitmap.ts 代替"
+  },
+  {
+    "repo": "original/PD-classes",
+    "file": "com/watabou/gltextures/SmartTexture.java",
+    "name": "reload",
+    "reason": "重新上传贴图，由 src/render/Renderer.ts 的实现代替"
+  },
+  {
+    "repo": "original/PD-classes",
+    "file": "com/watabou/gltextures/SmartTexture.java",
+    "name": "delete",
+    "reason": "只由没有调用处的 clear 调用"
+  },
+  {
+    "repo": "original/PD-classes",
+    "file": "com/watabou/gltextures/TextureCache.java",
+    "name": "context",
+    "reason": "安卓的读图和解码由浏览器代替，src/render/textures/TextureCache.ts 只登记载入好的贴图"
+  },
+  {
+    "repo": "original/PD-classes",
+    "file": "com/watabou/gltextures/TextureCache.java",
+    "name": "bitmapOptions",
+    "reason": "安卓的读图和解码由浏览器代替，src/render/textures/TextureCache.ts 只登记载入好的贴图"
+  },
+  {
+    "repo": "original/PD-classes",
+    "file": "com/watabou/gltextures/TextureCache.java",
+    "name": "getBitmap",
+    "reason": "安卓的读图和解码由浏览器代替，src/render/textures/TextureCache.ts 只登记载入好的贴图"
+  },
+  {
+    "repo": "original/PD-classes",
+    "file": "com/watabou/gltextures/TextureCache.java",
+    "name": "reload",
+    "reason": "重新上传全部贴图，由 src/render/Renderer.ts 的实现代替"
+  },
+  {
+    "repo": "original/PD-classes",
+    "file": "com/watabou/noosa/BitmapText.java",
+    "name": "Font",
+    "lines": "232-234",
+    "reason": "按固定宽度切字的公开构造，没有调用处"
+  },
+  {
+    "repo": "original/PD-classes",
+    "file": "com/watabou/noosa/BitmapText.java",
+    "name": "Font",
+    "lines": "236-263",
+    "reason": "按固定宽度切字的公开构造，没有调用处"
   }
 ]

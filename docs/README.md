@@ -47,4 +47,6 @@
 | [research/wands-rings-scrolls-potions.md](research/wands-rings-scrolls-potions.md) | 法杖、戒指、卷轴、药水的基类：`Wand`、`Ring`、`RingOfElements`、`Scroll`、`InventoryScroll`、`Potion` |
 | [research/weapons-and-armor.md](research/weapons-and-armor.md) | 武器和护甲的基类：`KindOfWeapon`、`Weapon`、`MeleeWeapon`、`MissileWeapon`、`Armor`、`ClassArmor` |
 | [research/weapons-armor-list.md](research/weapons-armor-list.md) | 具体的近战武器、投掷武器和护甲 |
+| [research/input.md](research/input.md) | 按键和触摸事件怎样排队、分发 |
+| [research/noosa-scene-graph.md](research/noosa-scene-graph.md) | 引擎的场景树、动画、镜头和粒子怎样工作 |
 | [roadmap.md](roadmap.md) | 接下来要做的事 |
