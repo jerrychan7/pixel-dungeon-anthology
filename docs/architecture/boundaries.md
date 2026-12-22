@@ -12,7 +12,7 @@
 
 ## 五个部分各管什么
 
-先说两个词。「调用」就是 import：一部分 import 了另一部分，就算调用了它。「对外接口」是逻辑自己声明的一组接口，逻辑用它们通知画面和界面「发生了什么」、请玩家做选择、请求平台服务（存档、随机数、时钟、声音这些依赖运行环境的代码，下面单独说）。接口里只说发生了什么，不说怎么画、怎么响、窗口长什么样。对外接口由界面那一层实现，启动时交给逻辑。
+先说两个词。「调用」就是 import：一部分 import 了另一部分，就算调用了它。「对外接口」是逻辑自己声明的一组接口，逻辑用它们通知画面和界面「发生了什么」、请玩家做选择、请求平台服务（存档、随机数、时钟、声音这些依赖运行环境的代码，下面单独说）。接口里只说发生了什么，不说怎么画、怎么响、窗口长什么样。对外接口由界面那一层实现，启动时交给逻辑；只通知、不需要回答的，也可以是逻辑公开的一个 `Signal`，由界面登记监听者。
 
 原版的代码不是按这些边界写的。规则包里到处是直接改精灵（角色和物品在画面上的形象）、放特效、弹窗口、读写文件的代码；画面的包里有切图表（记录一张拼起来的大图里哪个位置是哪个小图）；界面的包里有规则和存档。所以下面「原版里的包」说的是一个包主要归哪一部分，不是说包里的每个类都干净。哪个类里有哪种越界、怎么拆，留给各单元的调研文档。
 
@@ -43,7 +43,7 @@
 
 ### 平台服务
 
-把依赖运行环境的能力包起来的代码：存档文件的读写、随机数、时钟、声音、触摸和按键、图片解码、写系统日志。它不管游戏规则，也不管任何显示出来的东西长什么样。换一个运行环境就得重写的代码，属于平台服务。
+把依赖运行环境的能力包起来的代码：存档文件的读写、随机数、时钟、声音、触摸和按键、图片解码。它不管游戏规则，也不管任何显示出来的东西长什么样。换一个运行环境就得重写的代码，属于平台服务。
 
 - 可以 import：只 import 自己。不 import 逻辑、画面、界面，也不读内容数据。
 - 被谁 import：画面和界面直接 import；逻辑不直接 import，只通过对外接口。
@@ -65,7 +65,7 @@
 
 - 引擎的 [utils](/pd.ignore/original/PD-classes/com/watabou/utils/)：[Point.java](/pd.ignore/original/PD-classes/com/watabou/utils/Point.java)、[PointF.java](/pd.ignore/original/PD-classes/com/watabou/utils/PointF.java)、[Rect.java](/pd.ignore/original/PD-classes/com/watabou/utils/Rect.java)、[GameMath.java](/pd.ignore/original/PD-classes/com/watabou/utils/GameMath.java)、[ColorMath.java](/pd.ignore/original/PD-classes/com/watabou/utils/ColorMath.java)、[SparseArray.java](/pd.ignore/original/PD-classes/com/watabou/utils/SparseArray.java)、[Graph.java](/pd.ignore/original/PD-classes/com/watabou/utils/Graph.java)、[Callback.java](/pd.ignore/original/PD-classes/com/watabou/utils/Callback.java)、[Signal.java](/pd.ignore/original/PD-classes/com/watabou/utils/Signal.java)。
 - 游戏的 [utils](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/utils/)：[Utils.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/utils/Utils.java)、[BArray.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/utils/BArray.java)。
-- 同在这两个包里、但不属于小工具的几个类，各归各的：引擎的 `PathFinder`、`Bundle`、`Random`、`SystemTime`、`BitmapCache`，游戏的 `GLog` 两头都沾，写系统日志的那一半对应平台服务，把文字发给文字日志窗口的那一半由对外接口代替；引擎的 [BitmapFilm.java](/pd.ignore/original/PD-classes/com/watabou/utils/BitmapFilm.java) 对应画面，[Highlighter.java](/pd.ignore/original/PD-classes/com/watabou/utils/Highlighter.java) 对应界面。
+- 同在这两个包里、但不属于小工具的几个类，各归各的：引擎的 `PathFinder`、`Bundle`、`Random`、`SystemTime`、`BitmapCache`，游戏的 `GLog` 两头都沾，写安卓系统日志的那一半不移植，把文字发给文字日志窗口的那一半由对外接口代替；引擎的 [BitmapFilm.java](/pd.ignore/original/PD-classes/com/watabou/utils/BitmapFilm.java) 对应画面，[Highlighter.java](/pd.ignore/original/PD-classes/com/watabou/utils/Highlighter.java) 对应界面。
 
 ## 哪部分可以 import 哪部分
 

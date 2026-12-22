@@ -1,1 +1,8 @@
-[]
+[
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/utils/GLog.java",
+    "name": "TAG",
+    "reason": "安卓系统日志的标签，网页版不写安卓系统日志"
+  }
+]

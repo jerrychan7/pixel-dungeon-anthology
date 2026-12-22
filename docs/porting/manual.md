@@ -4,9 +4,9 @@
 
 ## 排除理由
 
-还没有记录。
-
 [exclude.json](exclude.json) 里每排除一个条目，在这里写明是哪个条目、为什么不移植。
+
+- [GLog.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/utils/GLog.java#TAG)：`TAG` 是写安卓系统日志时用的标签。网页版没有安卓系统日志，`GLog` 只把消息发给监听者。
 
 ## 数据表 diff 记录
 
