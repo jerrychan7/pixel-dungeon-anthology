@@ -1,107 +1,68 @@
-# 交接：像素地牢重写项目（pixel-dungeon-anthology）
+# 交接：像素地牢重写项目
 
-这份文件给接手的新会话用。它记录的是当前进度和接下来的做法，不是项目文档（项目文档只写现在成立的事实和规则），交接完可以删掉。
+给接手的新会话用，记录当前进度和接下来的做法。项目的规则和事实在 `docs/` 里，这里只写进度。最后更新：2026-12-23 02:08。
 
-## 起点
+## 现在到哪了
 
-- 仓库 `jerrychan7/pixel-dungeon-anthology`，分支 `main`，最新代码提交是 `1cd80f0`（本文件紧随其后提交并推送），工作区干净。所有路径都按仓库根目录写，不依赖某一台设备上的位置。
-- 远端 `origin` 是 `git@github.com:jerrychan7/pixel-dungeon-anthology.git`。不要自行推送，用户明确同意后才推。
-- 先读仓库根目录的 `AGENTS.md`（会自动加载）和这些文档：
-  - `docs/roadmap.md`
-  - `docs/operations/porting-a-unit.md`（移植一个单元的完整步骤）
-  - `docs/porting/README.md`（移植清单与覆盖率命令、声明怎么写）
-  - `docs/conventions/references.md`（调研文档怎样才算指到一个成员、引用怎么写）
-  - `docs/conventions/workflow.md`、`docs/conventions/testing.md`
-  - `docs/architecture/tech-stack.md`、`docs/architecture/boundaries.md`
-  - `docs/research/shared-tools.md`（已移植的共享小工具的调研）
+目标：用 TypeScript 从零重写像素地牢，先做原版 1.9.1 的网页版。路线图在第 8 步「批量移植」。
 
-## 当前进度
+| 部分 | 状态 |
+|---|---|
+| 引擎（场景树、图片动画、地图文字、粒子、输入、主循环） | 已推送，在真实浏览器里验证过 |
+| WebGL2 画图模块（独立模块，换画法看 `docs/architecture/renderer.md`） | 已推送，浏览器里核对过像素 |
+| 存档（IndexedDB）、声音、素材载入、应用入口 | 已推送。声音没在浏览器里听过 |
+| 全部规则代码（英雄、怪物、首领、物品、关卡、状态、换层、徽章） | 已推送，和 Java 逐行对照审过 |
+| 整局测试 | 四个职业走完第 1 到 6 层，能打怪、捡物、存读档。英雄设成打不死，没有打首领 |
+| 地牢画面：镜头、地砖、迷雾、等待编号 | 已推送 |
+| 全部精灵和特效 | 写完审过，等地牢场景一起提交 |
+| 地牢场景 `GameScene`、点格子、血条 | 正在接，没审 |
+| HTML 界面：基础部件和窗口栈 | 已推送 |
+| HTML 界面：第 1、2 组窗口（对话框、背包、物品详情、重铸等） | 写完，在审 |
+| HTML 界面：其余窗口、状态栏、工具栏、各页面、接线 | 没写 |
 
-- 目标：用 TypeScript 从零重写像素地牢，第一款做原版 1.9.1，先做网页版。
-- 路线图第 1–7 步都已完成，现在处于第 8 步「批量移植」的最开头。
-- 已移植并验证的是 `src/shared/` 下的 7 个共享小工具：`Point`、`PointF`、`Rect`、`Graph`、`Signal`、`Callback`、`BArray`。它们的调研文档是 `docs/research/shared-tools.md`。
-- 移植清单共 7,378 条，已验证 98 条（1.33%），已验证类 9 个。覆盖率：
-  - `original/PD-classes`：文件 6/66，成员 90/962
-  - `original/pixel-dungeon`：文件 1/505，成员 8/6416
-  - 六个变体仓库都是 0
-- 最近一次全套检查都通过：`pnpm run typecheck`、`pnpm test`（50 个测试文件、899 条测试）、`pnpm run lint`（oxlint 0 警告 0 错误，`refs` 核对 281 条引用 0 错误）、`pnpm run fmt:check`；`pnpm run porting status` 0 错误。
-- 上几轮做完的三项改动（按可审核单元提交）：
-  - `c4bb0bb`：`check-refs` 补上 `docs/` 文档一级标题检查与 `docs/README.md` 索引表检查
-  - `117a48f`：`porting generate` 发现问题时不写清单（保留上一次的），退出码 1
-  - `1cd80f0`：成员模型去掉 Lombok 合成方法，属性行段从注解行算起；`references.md`、`porting/README.md` 同步更新
+清单上的成员已移植 81%，有测试声明的 42%（`pnpm run porting status`，2026-12-23）。原版的文件和成员全部有调研文档指到。
 
-## 已知欠账
+现在打开页面看到的是占位场景：画出战士和一行字，还不能玩。
 
-- **初始化块还不算成员**：原版有 195 个实例初始化块，怪物、物品的数据都在里面。已经和用户说定：不单独开一轮，到第一个带实例初始化块的单元时，用一次小改动补上（改 `scripts/lib/refs/java-members.ts`、`java-source.ts` 一带）。
-- `docs/roadmap.md` 第 2 步还留着「AGENTS.md 精简成几条必须一直在上下文里的规则，其余指向文档」，没做，优先级低。
-- 旧会话里还有两件没有用户答复的事，需要时先问用户：是否克隆 gnojus 的 1.9.2a 重建版当参考；原版 1.9.2a 要不要做（路线图已定先做 1.9.1，补丁以后再说）。
+## 接下来按这个次序做
 
-## 接下来推荐做：第二批共享小工具
+1. **地牢场景收尾**：`src/render/scenes/GameScene.ts` 接上精灵、特效和逻辑事件，`src/ui/game-view.ts` 换掉占位场景。规定在 `docs/research/game-scene.md`。
+2. **界面**：分组和依赖在 `docs/research/html-ui.md`「可以并行移植的小组」，窗口的内容在 `html-windows.md`。各组只发回调，由第 10 组接起来。还缺故事章节的文字表和徽章窗口的星光。
+3. **在浏览器里玩通一局**：开局、换层、打首领、死亡、复活、读档、通关。
+4. **补声明**：188 个成员只有测试写了「覆盖：」，源文件开头漏写「对应」。跑 `pnpm run porting status` 会逐条列出，`EquipableItem`、`Dewdrop` 等最多。
+5. **补改错检查**：物品基类、装备、英雄与怪物基类、怪物、`LevelChange`、`GameInput`、界面查询这几块没跑完 `pnpm run mutate`。
+6. **切换标签页不算放弃复活**：已经定了要改，还没做，单独一笔提交。现在 `GameInput.save()` 里照原版会算放弃。
 
-9 个类，约 796 行：
+## 等用户决定
 
-| 仓库 | 路径 | 行数 |
-|---|---|---:|
-| `PD-classes` | `com/watabou/utils/Random.java` | 150 |
-| `PD-classes` | `com/watabou/utils/Bundle.java` | 347 |
-| `PD-classes` | `com/watabou/utils/ColorMath.java` | 61 |
-| `PD-classes` | `com/watabou/utils/SparseArray.java` | 42 |
-| `PD-classes` | `com/watabou/utils/GameMath.java` | 42 |
-| `PD-classes` | `com/watabou/utils/SystemTime.java` | 28 |
-| `PD-classes` | `com/watabou/utils/Bundlable.java` | 25 |
-| `pixel-dungeon` | `src/com/watabou/pixeldungeon/utils/GLog.java` | 60 |
-| `pixel-dungeon` | `src/com/watabou/pixeldungeon/utils/Utils.java` | 41 |
+- 原版素材能不能进版本库。现在开发时从 `pd.ignore/` 读，打包出来缺图片和声音。
+- 原版的行为问题要改哪些。都先照原版移植，记在各调研文档「原版行为的问题」里，还没有汇总成一张表。最要紧的几条：
+  - 漂浮结束坠落的同一回合里英雄死了，会带着 0 点生命到下一层继续玩，有十字章也不能选复活。
+  - 读档后在第 7、8 层用十字章复活，法杖匠正好要出现时会出错，整局丢失。
+  - 尤格的拳头计数读档后不清零，伤害会越来越低。
+  - 软泥怪跳到看不见的格子时，游戏会停住。
+- 名字和说明要不要为中文版提前分开放。
+- 有没有原版截图，可以核对迷雾的颜色。
 
-为什么先做它们：这些是几乎所有类都会用到的底层工具（之前查过引用次数：`Random` 被 177 个文件用到，`Bundle` 68，`GLog` 93，`Utils` 60 等），先做完后面的单元就少一层依赖；规模也适合当作批量移植的第一批。
+## 怎么做事（用户定的）
 
-已经看到的依赖和平台差异，写调研文档时要定好网页版的对应做法：
+- 我只协调，不写具体代码。方案和实现派 Sonnet 5.6、medium；审核派 Opus 5.6、low，每个单元 1 到 2 个，最多 1 到 2 轮。
+- 按可以审核的单元边做边提交，提交后可以推送，可以用 worktree。
+- 留意周额度，每周三 03:00 重置。快用完时先收尾，不开新任务。
+- 移植不改变行为；要改原版行为就单独提交，写明改了什么、为什么。
+- 不查安卓和 Java 标准库的源码。查原版用 codegraph，见 `AGENTS.md`。
+- 移植步骤看 `docs/operations/porting-a-unit.md`，规则代码的写法看 `docs/architecture/logic-core.md`，逻辑和画面怎样配合看 `docs/research/logic-to-view-calls.md`。
 
-- `GameMath` 用到 `com.watabou.noosa.Game`
-- `GLog` 用到 `com.watabou.utils.Signal` 和 `android.util.Log`
-- `Bundle` 用到 `org.json`（`JSONObject`、`JSONArray`、`JSONTokener` 等）
-- 其余主要只用 `java.util`
+## 几个坑
 
-### 做法
+- 推送前的钩子检查整个工作区。工作区里有写到一半的代码时，从只含已提交内容的 worktree 推送，检查照样跑。
+- 规则代码的各个单元互相引用，不能单独拿出一个提交，静态检查会因为缺文件报错。要把整批文件都放好，再分笔 `git add`。
+- 子代理说「写好了」不等于文件在磁盘上，派下一步之前先用 `ls` 核对。
+- 临时目录里不要把 `node_modules` 链接到仓库，pnpm 会改写主仓库的脚本。
+- 本机的协调文件在 `plans.ignore/`（不进版本库）：`STATUS.md`、`brief.md`（给子代理的共同说明）、`decisions.md`，以及提交脚本 `commit-batch.py`、推送脚本 `push.sh`。换机器后没有这些，按上面两条自己做。
 
-按 `docs/operations/porting-a-unit.md` 走：
+## 换一台机器
 
-1. **先写调研文档**（例如 `docs/research/shared-tools-2.md`）。覆盖是硬门槛：每个类的每个成员都要被调研文档指到。用 `pnpm run refs -- coverage original/PD-classes` 和 `pnpm run refs -- coverage original/pixel-dungeon` 检查这些文件还有哪些成员没被指到。查上游 Java 用 codegraph（见下面「环境」）。
-2. **按依赖拆成几个单元**，每个单元能单独审阅和提交。例如：`Random`/`ColorMath`/`SparseArray`/`SystemTime` 一批，`Bundle`/`Bundlable` 一批，`GameMath`/`GLog`/`Utils` 一批。实际以调研出来的依赖为准。
-3. **派子代理写实现和测试**；我（lead）审 diff、核对测试；按可审核单元提交。源文件头写「对应 `pd.ignore/...` 的 ...，含 ...」声明，测试文件头写「覆盖：」声明（`docs/porting/README.md` 有格式），`porting status` 才把条目算成已移植/已验证。
-4. **拆分只做不改变行为的改动**；发现原版行为有问题想改，另开提交，并在提交信息里写清改了什么、为什么改。
-5. 每个单元跑：`pnpm run typecheck`、`pnpm test`、`pnpm run lint`、`pnpm run fmt:check`、`pnpm run porting status`、`pnpm run refs -- coverage <仓库>`。
-6. 遇到带实例初始化块的类时，先补上「初始化块算不算成员」这个小改动，再继续。
-
-## 环境与命令备忘
-
-所有命令都在仓库根目录里跑。
-
-- 上游源码在 `pd.ignore/` 下（不进版本库）：
-  - `pd.ignore/original/pixel-dungeon`（原版游戏，钉住提交见 `upstream.lock.json`）
-  - `pd.ignore/original/PD-classes`（原版引擎基础类）
-  - `pd.ignore/remixed-dungeon`、`shattered-pixel-dungeon`、`SproutedPixelDungeon`、`YetAnotherPixelDungeon`、`espd`、`pixel-dungeon-gdx`
-- **查上游 Java 用 codegraph**，不要用搜索加逐个读文件：
-  - 原版两个仓库共用 `pd.ignore/original/.codegraph`，其余仓库各自目录下有 `.codegraph`。项目根目录没有 `.codegraph/` 不代表不能用（AGENTS.md 里有这条）。
-  - 用 codegraph 工具时 `projectPath` 指到对应仓库目录；同名类多（`Hero`、`Level` 等），不同仓库行号不能混用。
-- 提交前钩子跑 `pnpm run lint` 和 `pnpm run fmt:check`；推送前钩子跑 typecheck 和 test。提交信息用多行简体中文：首行 `type: 概述`（必要时 `type(scope): 概述`），空一行后写根因、改了什么、影响范围，不要只写一行标题。
-- 提交只带本任务的文件，用 `git add -- <路径...>` 点名，不要顺手带其他改动。不推远端，除非用户明说。
-- 子代理：用户最新要求是**用 deepseek 模型、不要 GLM-5.4**（上一轮用的是 `provider=company, model=deepseek-v4-flash, reasoning_effort=max`，要显式传）。不要再派 qwen4。失败或 429 时给同一个子代理发「继续」，不要立刻换路由或重开。子代理按阶段派活，不要一个子代理长跑到底。
-- 用户偏好：一律简体中文；不要用提问式工具，直接文字回答；解答技术内容时缩写首次出现给完整英文与中文释义；不主动做宏观计划，等用户下指令。
-- 项目文档规则：`docs/` 只写现在成立的事实和规则，改动历史和量出来的数字写进提交信息；不要造词；对话里提到文件路径时按当前工作目录相对写。
-- 两个踩过的坑：
-  - pnpm 12 有 `minimumReleaseAge`，装发布不满约一天的包时会自动写 `pnpm-workspace.yaml`（这个仓库有意不带它）；升依赖时不要升发布不满一天的版本，撞上了先停下问用户。
-  - 给子代理建拷贝时不要把 `node_modules` 软链到主仓库，pnpm 会改写主仓库的软链。
-
-## 在其他设备上继续
-
-1. clone 仓库（地址见上面「起点」），切到 `main` 的最新提交。
-2. 在仓库根目录跑 `pnpm install`（pnpm 12 的注意点见上面「环境与命令备忘」）。
-3. 按仓库 `README.md` 的「目录」一节在 `pd.ignore/` 下准备七个上游仓库，钉住的提交在 `upstream.lock.json`；codegraph 索引不进版本库，按同一节重建（`pd.ignore/original` 共用一份索引，其余仓库各一份）。
-4. `pd.ignore/`、`porting.ignore/` 不进版本库：按 README 和 `pnpm run porting generate`、`pnpm run porting status` 重建。
-5. 跑一遍 `pnpm run typecheck`、`pnpm test`、`pnpm run lint`、`pnpm run fmt:check`、`pnpm run porting status`，确认和这里的进度一致后，从「建议的第一步」开始做。
-
-## 建议的第一步
-
-先跟用户确认从第二批共享小工具开始，然后：
-1. 派子代理（或自己）为这 9 个类写调研文档，补到成员覆盖全绿；
-2. 按依赖拆单元，先做最底层的 `Random`/`ColorMath`/`SparseArray`/`SystemTime`，逐单元实现、测试、审阅、提交。
+1. 克隆 `git@github.com:jerrychan7/pixel-dungeon-anthology.git`，用 `.nvmrc` 里的 Node 版本，跑 `pnpm install`。
+2. 按 `README.md`「目录」一节在 `pd.ignore/` 下准备上游仓库，提交钉在 `upstream.lock.json`，codegraph 索引要重建。
+3. 跑 `pnpm run typecheck`、`pnpm test`、`pnpm run lint`、`pnpm run fmt:check`，都通过再开始。
