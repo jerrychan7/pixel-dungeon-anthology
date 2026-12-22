@@ -36,6 +36,8 @@ async function serve(
     return;
   }
   response.setHeader('Content-Type', file.type);
+  // 素材不会改，缓存下来刷新页面就不用再传。
+  response.setHeader('Cache-Control', 'max-age=86400');
   response.end(content);
 }
 

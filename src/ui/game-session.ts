@@ -4,7 +4,7 @@
 // [WndBag.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBag.java#lastBag,lastMode,seedPouch)、
 // [WndBlacksmith.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBlacksmith.java#WndBlacksmith)。
 
-import { Badge } from '@content/Badge';
+import { CHAPTERS } from '@content/story-texts';
 import type { GameEvent, ItemRef, QuestionId } from '@logic/GameEvent';
 import type { GameInput } from '@logic/GameInput';
 import type { GameQueries } from '@logic/GameQueries';
@@ -51,7 +51,7 @@ export type WindowData =
       readonly reforge: (first: ItemRef, second: ItemRef) => void;
     }
   | { readonly kind: 'message'; readonly text: string }
-  | { readonly kind: 'badge'; readonly image: number; readonly description: string };
+  | { readonly kind: 'story'; readonly text: string; readonly onClose: () => void };
 
 export interface SessionDeps<C> {
   readonly queries: Pick<
@@ -124,6 +124,24 @@ function createBagSpec<C>(deps: SessionDeps<C>): (options: BagOptions) => Window
   return bagSpec;
 }
 
+function openStory<C>(stack: WindowStack<C>, deps: SessionDeps<C>, chapter: number): void {
+  const text = CHAPTERS.get(chapter);
+  if (text === undefined) {
+    return;
+  }
+  const key: number = stack.open({
+    label: 'Story',
+    frame: 'scroll',
+    content: deps.content({
+      kind: 'story',
+      text,
+      onClose: () => {
+        stack.close(key);
+      },
+    }),
+  });
+}
+
 export function createSession<C>(deps: SessionDeps<C>) {
   const { queries, input } = deps;
   const stack = new WindowStack<C>((question, given) => {
@@ -159,15 +177,30 @@ export function createSession<C>(deps: SessionDeps<C>) {
     );
   };
 
+  // 打开别的窗口以前，正在问的格子先回答「没选」。notify 途中不能调这个。
+  const dropCellQuestion = (): void => {
+    if (cellQuestion !== null) {
+      const { id } = cellQuestion;
+      setCellQuestion(null);
+      input.answer(id, null);
+    }
+  };
+
   const openBag = (bag?: BagKind): void => {
+    dropCellQuestion();
     let bagKey = 0;
     // 动作按钮和长按都要先收起窗口，再用物品：用的过程中可能接着开新窗口。
     const use = (ref: ItemRef, action: string): void => {
-      stack.close(bagKey);
-      input.useItem(ref, action);
+      if (stack.close(bagKey)) {
+        input.useItem(ref, action);
+      }
     };
-    bagKey = stack.open(
-      bagSpec({
+    bagKey = stack.open({
+      // 自己打开的背包按菜单键收起。
+      onMenu: () => {
+        stack.close(bagKey);
+      },
+      ...bagSpec({
         mode: 'all',
         ...(bag === undefined ? {} : { bag }),
         onItem: (item) => {
@@ -196,7 +229,7 @@ export function createSession<C>(deps: SessionDeps<C>) {
           }
         },
       }),
-    );
+    });
   };
 
   const ask = (question: Question): void => {
@@ -270,6 +303,10 @@ export function createSession<C>(deps: SessionDeps<C>) {
 
     /** 画面点到了一格，-1 是地图外。 */
     cell(cell: number): void {
+      // 弹出窗口时手指可能还按着地牢，松开以后不能算点了一格。
+      if (stack.top !== null) {
+        return;
+      }
       if (cellQuestion === null) {
         input.tapCell(cell);
         return;
@@ -284,6 +321,7 @@ export function createSession<C>(deps: SessionDeps<C>) {
     },
 
     selectQuickslot(slot: 1 | 2): void {
+      dropCellQuestion();
       pickItem('quickslot', QUICKSLOT_TITLE, (item) => {
         input.setQuickslot(slot, item.ref);
       });
@@ -309,24 +347,16 @@ export function createSession<C>(deps: SessionDeps<C>) {
       } else if (event.kind === 'bagOpened') {
         const bag = queries.bags().bags.find((one) => one.ref === event.bag);
         if (bag !== undefined) {
-          openBag(bag.kind);
+          // 打开背包可能要回答正在问的格子，notify 途中不能回答，等事件处理完。
+          queueMicrotask(() => {
+            openBag(bag.kind);
+          });
         }
-      } else if (event.kind === 'badge') {
-        const data = badgeData(event.badge);
-        if (data !== null) {
-          open(data.description, data);
-        }
+      } else if (event.kind === 'story') {
+        openStory(stack, deps, event.chapter);
       }
     },
   };
-}
-
-// 不显示的徽章和不认识的名字返回 null。
-function badgeData(name: string): Extract<WindowData, { readonly kind: 'badge' }> | null {
-  const badge = Badge.values.find((value) => value === name);
-  return badge === undefined || Badge.image(badge) < 0
-    ? null
-    : { kind: 'badge', image: Badge.image(badge), description: Badge.description(badge) };
 }
 
 export type Session<C> = ReturnType<typeof createSession<C>>;

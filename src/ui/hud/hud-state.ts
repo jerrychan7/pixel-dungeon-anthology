@@ -6,9 +6,11 @@
 
 import type { CharLook, CharRef, GameEvent, ItemLook } from '@logic/GameEvent';
 import type { GameInput } from '@logic/GameInput';
+import { Badge } from '@content/Badge';
 import type { GameQueries } from '@logic/GameQueries';
 import type { HudView } from '@logic/queries/hud';
 import { createSignal } from 'solid-js';
+import type { BadgeShown } from './BadgeBanner';
 import type { BannerShown } from './Banner';
 import { compassAngle, fadedBuffs, pickTarget, type BuffSlot } from './hud-data';
 import { newLogLine } from './log-store';
@@ -49,6 +51,14 @@ interface Target {
 // 目标跨楼层保留。角色编号在一次页面运行里不重复。
 let lastTarget: CharRef | null = null;
 
+// 不显示的徽章和不认识的名字返回 null。
+export function badgeShown(name: string): BadgeShown | null {
+  const badge = Badge.values.find((value) => value === name);
+  return badge === undefined || Badge.image(badge) < 0
+    ? null
+    : { image: Badge.image(badge), description: Badge.description(badge) };
+}
+
 export function createHud(deps: HudDeps) {
   const { queries, input, scene } = deps;
   let current: HudView = queries.hud();
@@ -73,10 +83,23 @@ export function createHud(deps: HudDeps) {
   const [aim, setAim] = createSignal<1 | 2 | null>(null);
   const [pickup, setPickup] = createSignal<{ readonly look: ItemLook } | null>(null);
   const [banner, setBanner] = createSignal<BannerShown | null>(null);
+  const [badge, setBadge] = createSignal<BadgeShown | null>(null);
   const [levelUps, setLevelUps] = createSignal(0);
 
   const showAttack = () => {
     setAttack(() => ({ target, armed }));
+  };
+
+  const showBanners = (event: GameEvent) => {
+    if (event.kind === 'bossSlain' || event.kind === 'gameOver') {
+      const { kind } = event;
+      setBanner(() => ({ kind }));
+    } else if (event.kind === 'badge') {
+      const shown = badgeShown(event.badge);
+      if (shown !== null) {
+        setBadge(() => shown);
+      }
+    }
   };
 
   return {
@@ -90,6 +113,7 @@ export function createHud(deps: HudDeps) {
     aim,
     pickup,
     banner,
+    badge,
     levelUps,
 
     /** 每帧 GameInput.process() 返回以后调用。 */
@@ -150,9 +174,8 @@ export function createHud(deps: HudDeps) {
         setAim(event.char === null ? null : event.slot);
       } else if (event.kind === 'pickedUp') {
         setPickup(() => ({ look: event.look }));
-      } else if (event.kind === 'bossSlain' || event.kind === 'gameOver') {
-        const { kind } = event;
-        setBanner(() => ({ kind }));
+      } else {
+        showBanners(event);
       }
     },
 

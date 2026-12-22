@@ -6,6 +6,7 @@ import type { CharLook } from '@logic/GameEvent';
 import { Show } from 'solid-js';
 import { TopLayer } from '../widgets/TopLayer';
 import { AttackIndicator } from './AttackIndicator';
+import { BadgeBanner } from './BadgeBanner';
 import { Banner } from './Banner';
 import { BuffIndicator } from './BuffIndicator';
 import { BusyIndicator } from './BusyIndicator';
@@ -36,6 +37,7 @@ export interface HudProps {
   readonly onCatalogue: () => void;
   readonly onExamine: () => void;
   readonly onSelectQuickslot: (slot: 1 | 2) => void;
+  readonly onRestart: () => void;
   readonly portrait?: ((look: CharLook) => JSX.Element) | undefined;
 }
 
@@ -129,7 +131,14 @@ export function Hud(props: HudProps) {
       </div>
       <TopLayer windows={props.windows}>
         <Banner banner={props.hud.banner()} />
+        <BadgeBanner badge={props.hud.badge()} />
       </TopLayer>
+      {/* 菜单还没有，死了以后先在这里重新开始。 */}
+      <Show when={props.hud.banner()?.kind === 'gameOver'}>
+        <button type="button" class="pd-button pd-restart frame--button" onClick={props.onRestart}>
+          重新开始
+        </button>
+      </Show>
     </div>
   );
 }

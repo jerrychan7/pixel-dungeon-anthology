@@ -60,7 +60,7 @@
 /* 带标签页时标签挂在外框下面，外框不能裁掉它们。 */
 .pd-window-frame.frame--tab-set {
   overflow: visible;
-  max-height: calc(100dvh - var(--px) * 20);
+  max-height: calc(100dvh - var(--px) * 28);
 }
 
 /* 横幅一类盖在窗口上面的层：铺满屏幕，不挡点击。 */
@@ -328,6 +328,7 @@
 }
 
 .pd-tab {
+  position: relative;
   display: grid;
   place-items: center;
   min-width: calc(var(--px) * 24);
@@ -340,6 +341,16 @@
   color: rgb(255 255 255 / 60%);
 }
 
+/* 图标按原版位置放：选中的顶边在标签里的 3 处，没选中的顶上裁掉 3。外框上边宽 7。 */
+.pd-tab .pd-sprite {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--px) * -4);
+  translate: -50% 0;
+}
+
 .pd-tab.frame--tab-unselected .pd-sprite {
+  top: calc(var(--px) * -7);
+  clip-path: inset(calc(var(--px) * 3) 0 0);
   opacity: 0.6;
 }

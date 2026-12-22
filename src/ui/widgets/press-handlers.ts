@@ -1,10 +1,17 @@
 // 把长按接到一个 <button> 上。键盘用 Shift 加 Enter，鼠标也可以用右键。
 
+import { getOwner, onCleanup } from 'solid-js';
 import { keyAction } from './key-action';
 import { createLongPress } from './long-press';
 
 export function pressHandlers(onClick: () => void, onLongPress?: () => boolean) {
   const press = createLongPress({ onClick, onLongPress });
+  // 按钮在长按中途被拿掉时收不到抬起事件，定时器要在这里取消。
+  if (getOwner() !== null) {
+    onCleanup(() => {
+      press.release();
+    });
+  }
   return {
     onPointerDown: (event: PointerEvent) => {
       if (event.button === 0) {

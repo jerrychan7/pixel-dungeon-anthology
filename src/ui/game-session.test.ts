@@ -79,9 +79,10 @@ describe('背包', () => {
     expect(count()).toBe(0);
   });
 
-  test('bagOpened 打开对应的小包，选种子时先看种子袋', () => {
+  test('bagOpened 打开对应的小包，选种子时先看种子袋', async () => {
     make(['backpack', 'seedPouch']);
     session.handle({ kind: 'bagOpened', bag: 101 });
+    await Promise.resolve();
     expect(top('bag').initialBag).toBe('seedPouch');
     session.stack.clear();
     session.ask({ kind: 'item', id: 1, mode: 'seed', title: 't' });
@@ -93,6 +94,50 @@ describe('背包', () => {
     session.selectQuickslot(2);
     top('bag').onItem(item(5));
     expect(input.setQuickslot).toHaveBeenCalledWith(2, 5);
+    expect(count()).toBe(0);
+  });
+});
+
+describe('窗口和选格子', () => {
+  test('开背包前先回答正在问的格子；bagOpened 不在 notify 途中回答', async () => {
+    const input = make(['backpack', 'seedPouch']);
+    session.ask({ kind: 'cell', id: 1, prompt: 'p' });
+    session.openBag();
+    expect(input.answer).toHaveBeenLastCalledWith(1, null);
+    session.stack.clear();
+    session.ask({ kind: 'cell', id: 2, prompt: 'p' });
+    session.selectQuickslot(1);
+    expect(input.answer).toHaveBeenLastCalledWith(2, null);
+    session.stack.clear();
+    session.ask({ kind: 'cell', id: 3, prompt: 'p' });
+    session.handle({ kind: 'bagOpened', bag: 101 });
+    expect(input.answer).toHaveBeenCalledTimes(2);
+    await Promise.resolve();
+    expect(input.answer).toHaveBeenLastCalledWith(3, null);
+  });
+
+  test('有窗口时点格子不算，菜单键收起自己打开的背包', () => {
+    const input = make();
+    session.openBag();
+    session.cell(3);
+    expect(input.tapCell).not.toHaveBeenCalled();
+    session.stack.menu();
+    expect(count()).toBe(0);
+  });
+
+  test('背包已经收起时不用物品', () => {
+    const input = make();
+    session.openBag();
+    const bag = top('bag');
+    session.stack.clear();
+    bag.onLongPress?.(item(3));
+    expect(input.useItem).not.toHaveBeenCalled();
+  });
+
+  test('章节故事开窗口，关掉就没了', () => {
+    make();
+    session.handle({ kind: 'story', chapter: 0 });
+    top('story').onClose();
     expect(count()).toBe(0);
   });
 });

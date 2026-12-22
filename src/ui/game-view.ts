@@ -19,6 +19,7 @@ import { SceneLoop } from '@render/scene-loop';
 import { createWebGL2Renderer } from '@render/webgl2';
 import { playSoundEvent, startAudio } from './audio';
 import { windowContent, type WindowContent } from './DungeonUi';
+import { reportThrows } from './report-throws';
 import { setGameOutput } from './game-output';
 import { createSession, type Session } from './game-session';
 import { createHud, type HudState } from './hud/hud-state';
@@ -28,6 +29,8 @@ import { applyUiScale } from './widgets/scale';
 /** 画面跑起来以后交给页面的界面部分。 */
 export interface UiSink {
   onSession(session: Session<WindowContent>): void;
+  /** 给出重新开一局的办法 */
+  onRestart(restart: () => void): void;
   /** 每建一层地牢给一个新的 */
   onHud(hud: HudState): void;
 }
@@ -42,9 +45,17 @@ function startDungeon(
 ) {
   let hud: HudState | null = null;
   let stopLog = () => {};
+  // 报告推迟一步：停游戏要等点击里的代码走完。
+  const report = (error: unknown): void => {
+    queueMicrotask(() => {
+      onError(error);
+    });
+  };
+  const queries = reportThrows(GameQueries, report);
+  const input = reportThrows(GameInput, report);
   const session = createSession<WindowContent>({
-    queries: GameQueries,
-    input: GameInput,
+    queries,
+    input,
     content: windowContent,
     wide: () => window.innerWidth > window.innerHeight,
   });
@@ -56,6 +67,8 @@ function startDungeon(
   let scene: GameScene | null = null;
   // 收到了 leave，下一帧建新场景之前换层。
   let leaving = false;
+  // 玩家点了重新开始，下一帧建新场景之前开新局。
+  let restarting = false;
   let stopped = false;
   // 走到了还没做的页面，地牢不再推进。
   let halted = false;
@@ -77,6 +90,11 @@ function startDungeon(
         leaving = false;
         GameInput.closeLevel();
         GameInput.changeLevel();
+      } else if (restarting) {
+        restarting = false;
+        GameInput.closeLevel();
+        wipeLog();
+        GameInput.startGame('WARRIOR', 0, true);
       }
     }
 
@@ -88,8 +106,8 @@ function startDungeon(
       stopLog();
       stopLog = listenToLog();
       hud = createHud({
-        queries: GameQueries,
-        input: GameInput,
+        queries,
+        input,
         scene: this,
         random: Math.random,
       });
@@ -153,6 +171,11 @@ function startDungeon(
   };
   // 窗口开着时它登记的监听者排在后面登记，先收到按键。
   Keys.event.add(keys);
+  ui.onRestart(() => {
+    restarting = true;
+    session.stack.clear();
+    resetScene();
+  });
   ui.onSession(session);
 
   try {

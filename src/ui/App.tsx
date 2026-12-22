@@ -21,7 +21,19 @@ import { installChrome } from './widgets/chrome';
 import { WindowHost } from './windows/WindowHost';
 
 const assetUrlOf = (name: string) => `${import.meta.env.BASE_URL}${ASSET_PATH}${name}`;
-provideAssets(assetUrlOf);
+// 载入过的图片转成内存里的地址，界面画图时不再请求一次。
+const loadedUrls = new Map<string, string>();
+provideAssets((name) => loadedUrls.get(name) ?? assetUrlOf(name));
+
+function decodeAndKeep(name: string): Promise<ImageBitmap> {
+  return decodeImage(assetUrlOf(name), {
+    fetch: (url) => fetch(url),
+    createImageBitmap: (blob, options) => {
+      loadedUrls.set(name, URL.createObjectURL(blob));
+      return createImageBitmap(blob, options);
+    },
+  });
+}
 
 export default function App() {
   const [state, setState] = createSignal<StartupState>({ phase: 'opening' });
@@ -29,7 +41,7 @@ export default function App() {
   const [notice, setNotice] = createSignal('');
 
   const images = new ImageStore<ImageBitmap>({
-    decode: (name) => decodeImage(assetUrlOf(name)),
+    decode: decodeAndKeep,
     readPixels,
   });
   const start = createStartup<SaveStorage>(
@@ -63,6 +75,7 @@ export default function App() {
     const [session, setSession] = createSignal<Session<WindowContent> | null>(null);
     const [hud, setHud] = createSignal<HudState | null>(null);
     let canvas: HTMLCanvasElement | undefined;
+    let restart = () => {};
     onSettled(() => {
       if (canvas === undefined) {
         return undefined;
@@ -77,6 +90,9 @@ export default function App() {
           },
           setNotice,
           {
+            onRestart: (next) => {
+              restart = next;
+            },
             onSession: (next) => {
               setSession(() => next);
             },
@@ -103,7 +119,16 @@ export default function App() {
           {(current) => (
             <>
               <Show when={hud()} keyed>
-                {(state) => <DungeonHud session={current()} hud={state} />}
+                {(state) => (
+                  <DungeonHud
+                    session={current()}
+                    hud={state}
+                    sheetSize={images.lookup}
+                    onRestart={() => {
+                      restart();
+                    }}
+                  />
+                )}
               </Show>
               <WindowHost stack={current().stack} />
             </>

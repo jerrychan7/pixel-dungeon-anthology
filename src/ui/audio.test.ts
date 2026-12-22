@@ -37,8 +37,17 @@ describe('声音的接线', () => {
     vi.spyOn(console, 'warn').mockImplementation(() => {});
     const page = Object.assign(new EventTarget(), { visibilityState: 'visible' });
 
+    const frames: (() => void)[] = [];
+    const target = Object.assign(new EventTarget(), {
+      requestAnimationFrame: (run: () => void) => frames.push(run),
+      cancelAnimationFrame: () => {},
+    });
+
     // oxlint-disable-next-line typescript/no-unsafe-type-assertion, eslint-js/no-restricted-syntax -- Node 里没有页面，只用到监听事件的部分。
-    const stop = startAudio(new EventTarget() as Window, page as unknown as Document);
+    const stop = startAudio(target as unknown as Window, page as unknown as Document);
+    expect(load).not.toHaveBeenCalled();
+    frames.shift()?.();
+    frames.shift()?.();
     expect(load).toHaveBeenCalledWith(...soundNames());
     expect(theme).toHaveBeenCalledWith(Assets.THEME, true);
     playSound('a', 0.1, 0.2, 1.2);

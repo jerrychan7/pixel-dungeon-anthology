@@ -8,12 +8,14 @@ import { createSignal, onSettled } from 'solid-js';
 import type { Session, WindowData } from './game-session';
 import { Hud } from './hud/Hud';
 import type { HudState } from './hud/hud-state';
+import { MobPortrait } from './hud/MobPortrait';
+import type { SheetSize } from './hud/mob-frame';
 import { ItemIcon } from './widgets/ItemIcon';
-import { WndBadge } from './windows/WndBadge';
 import { WndBag } from './windows/WndBag';
 import { WndBlacksmith } from './windows/WndBlacksmith';
 import { WndDialog } from './windows/WndDialog';
 import { WndItem } from './windows/WndItem';
+import { WndStory } from './windows/WndStory';
 import './widgets/widgets.css';
 
 export type WindowContent = () => JSX.Element;
@@ -94,15 +96,21 @@ export function windowContent(data: WindowData): WindowContent {
       return () => <Reforge data={data} />;
     case 'message':
       return () => <WndDialog title="" text={data.text} />;
-    case 'badge':
-      return () => <WndBadge image={data.image} description={data.description} />;
+    case 'story':
+      return () => <WndStory text={data.text} delayed onClose={data.onClose} />;
   }
 }
 
 // 还没有的窗口和页面点了不反应。
 const notYet = () => {};
 
-export function DungeonHud(props: { session: Session<WindowContent>; hud: HudState }) {
+export function DungeonHud(props: {
+  session: Session<WindowContent>;
+  hud: HudState;
+  /** 已经载入的图片的大小 */
+  sheetSize: (name: string) => SheetSize | undefined;
+  onRestart: () => void;
+}) {
   const [prompt, setPrompt] = createSignal<string | null>(null);
   onSettled(() =>
     props.session.subscribePrompt((text) => {
@@ -127,8 +135,8 @@ export function DungeonHud(props: { session: Session<WindowContent>; hud: HudSta
       onSelectQuickslot={(slot) => {
         props.session.selectQuickslot(slot);
       }}
-      // 怪物的小图还没有部件，先写种类名。
-      portrait={(look) => look.kind.replace(/Sprite$/, '')}
+      portrait={(look) => <MobPortrait kind={look.kind} sheetSize={props.sheetSize} />}
+      onRestart={props.onRestart}
     />
   );
 }

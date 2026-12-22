@@ -44,17 +44,25 @@ export function playSoundEvent(event: Extract<GameEvent, { kind: 'sound' }>): vo
   );
 }
 
-/** 返回停止的函数。声音文件在后台载入，不等它。 */
+/** 返回停止的函数。第一帧画出来以后才载入声音文件，不让它和画面抢。 */
 export function startAudio(target: Window, page: Document): () => void {
   const stopListening = output.listen(target, page);
   setSoundPlayer((name, left, right, rate) => {
     sample.play(name, left, right, rate);
   });
-  void sample.load(...soundNames());
-  // 标题页写好以后由标题页放主题曲。
-  music.play(Assets.THEME, true);
+  let loading = 0;
+  const load = () => {
+    void sample.load(...soundNames());
+    // 标题页写好以后由标题页放主题曲。
+    music.play(Assets.THEME, true);
+  };
+  // 第二次回调时第一帧已经画出来了。
+  loading = target.requestAnimationFrame(() => {
+    loading = target.requestAnimationFrame(load);
+  });
 
   return () => {
+    target.cancelAnimationFrame(loading);
     setSoundPlayer(() => {});
     music.mute();
     sample.reset();
