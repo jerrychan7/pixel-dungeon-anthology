@@ -1,7 +1,6 @@
 // 启动流程：打开存档，让规则代码能用起来，载入图片。页面上显示什么由 StartupState 决定，
 // 画布建好以后的部分在 [game-view.ts](/src/ui/game-view.ts)。
-// 对应原版的 [PixelDungeon.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/PixelDungeon.java#PixelDungeon,onCreate)
-// 里启动时做的事，但存档和图片在浏览器里要异步读，步骤是重新写的。
+// 对应 [PixelDungeon.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/PixelDungeon.java#PixelDungeon,onCreate)里启动时做的事，但存档和图片在浏览器里要异步读，步骤是重新写的。
 
 import { UnsupportedBrowserError } from '@platform/SaveOpener';
 
