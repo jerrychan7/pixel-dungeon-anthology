@@ -11,7 +11,7 @@
 - 规则代码向画面和界面报告哪些事件，不预先定全表，从试点和第一批画面单元里长出来；对外接口里的命令和事件只用普通数据。
 - 内容数据用稳定编号和注册表（见架构文档），为以后的插件留好接法。
 - 文档怎么写、什么进文档什么进提交信息，见 [conventions/documentation.md](conventions/documentation.md)。
-- 批量移植由子代理分批做，每批是一个可以单独审的单元，不让一个代理长时间跑到底。
+- 批量移植一个单元一个单元地做，每个单元可以单独审；谁写、谁审见 [conventions/workflow.md](conventions/workflow.md#分工)。
 - 移植以调研文档先行——每个单元先写 `docs/research/` 的调研文档，覆盖统计（`pnpm run refs -- coverage`）是硬门槛。
 - 原版贴图、音效沿用（GPL-3.0），移植时保留原作者版权与许可证。
 
@@ -24,7 +24,7 @@
 5. 写文档检查与查询命令。已完成：`check-refs` 的查询命令（find、unused、coverage、explore、outline、section）、`scripts/md-graph.ts` 按小节查询、`scripts/porting.ts` 的清单与查询命令。全量核对检查 `docs/` 下每份 `.md` 文档恰好有一个一级标题，并检查 `docs/README.md` 的索引表列出 `docs/` 下其余每份 `.md` 文档、每行都指向 `docs/` 下的 `.md` 文档。
 6. 整改已有文档：清理本文件里过时的条目。已完成。
 7. 搭好目录骨架，试点一小批，写出操作步骤。已完成：操作步骤见 [operations/porting-a-unit.md](operations/porting-a-unit.md)。
-8. 批量移植：按操作步骤一个单元一个单元地做，由子代理分批，lead 审。
+8. 批量移植：按操作步骤一个单元一个单元地做。
 
 ## 还没定
 

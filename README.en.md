@@ -18,12 +18,14 @@ The project has just started: the development toolchain is set up, but there is 
 
 The project uses TypeScript 7, Vite 8, Vitest 5, Solid 2, oxlint, oxfmt, and codegraph (which builds code indexes for the upstream Java repositories).
 
-Node.js 26 or newer is required, and the `engines` field in `package.json` requires the same (`scripts/check-refs.ts` runs TypeScript directly, which Node 26 supports by default). The package manager is pnpm.
+Node.js 26 or newer is required, and the `engines` field in `package.json` requires the same (`scripts/check-refs.ts` runs TypeScript directly, which Node 26 supports by default). The package manager is pnpm. With nvm, run `nvm install` in the repository root to install and switch to the version in `.nvmrc`; after that, `nvm use` switches to it.
 
 ```sh
 pnpm install      # install dependencies
 pnpm dev          # start the dev server at http://127.0.0.1:5173
-pnpm test         # run tests
+pnpm test         # run all tests
+pnpm run test:src # run only the tests under src/; test:scripts runs only those under scripts/
+pnpm run mutate <source file> <mutations file>  # break the implementation one edit at a time and see whether the tests fail
 pnpm run lint     # lint (oxlint and reference checks)
 pnpm run fmt      # reformat files to the project's style
 pnpm run refs     # check references in docs and source comments

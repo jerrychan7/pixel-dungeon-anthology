@@ -18,12 +18,14 @@
 
 用到的工具是 TypeScript 7、Vite 8、Vitest 5、Solid 2、oxlint、oxfmt 和 codegraph（给上游的 Java 仓库建代码索引）。
 
-需要 Node.js 26 或更高版本，`package.json` 的 `engines` 字段也是这样要求的（`scripts/check-refs.ts` 直接跑 TypeScript，Node 26 默认支持）。包管理器用 pnpm。
+需要 Node.js 26 或更高版本，`package.json` 的 `engines` 字段也是这样要求的（`scripts/check-refs.ts` 直接跑 TypeScript，Node 26 默认支持）。包管理器用 pnpm。用 nvm 的话，在仓库根目录运行 `nvm install` 会按 `.nvmrc` 装好并切到合适的版本，以后用 `nvm use` 切换。
 
 ```sh
 pnpm install      # 安装依赖
 pnpm dev          # 启动开发服务器，地址是 http://127.0.0.1:5173
-pnpm test         # 跑测试
+pnpm test         # 跑全部测试
+pnpm run test:src # 只跑 src/ 的测试；test:scripts 只跑 scripts/ 的
+pnpm run mutate <源文件> <改法文件>  # 逐条把实现改错，看测试会不会失败
 pnpm run lint     # 静态检查（oxlint 与引用核对）
 pnpm run fmt      # 按项目配置自动排版
 pnpm run refs     # 核对文档与源码注释里的引用

@@ -2,6 +2,7 @@
 
 - 用 Vitest。测试文件放在被测代码旁边，命名 `*.test.ts`；`src/**/*.test.ts` 与 `scripts/**/*.test.ts` 都会被执行。
 - 测试适应代码：不要为了测试给实现单独加导出或开口子。需要内部类型时从真实导出推导（例如 `Parameters<typeof apply>[0]`），或在测试里就地声明最小接口。
+- 确认测试真的能发现错误：用 `pnpm run mutate` 逐条把实现改错，看测试会不会失败，用法见[移植一个单元的步骤](../operations/porting-a-unit.md#4-写测试)。
 - 覆盖声明：移植代码的测试文件在文件开头写一行注释，声明它覆盖哪些 Java 方法和属性（属性指字段、常量、枚举常量，定义见[移植清单怎么写](../porting/README.md)），写法和源文件的「对应」注释相同（见 [references.md](references.md)）。例如：
 
   `// 覆盖：[Hero.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/hero/Hero.java#ready,actInteract)。`
