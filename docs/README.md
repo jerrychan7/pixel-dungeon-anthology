@@ -36,6 +36,8 @@
 | [research/items-base.md](research/items-base.md) | 物品基类、背包、地上的物品堆、按概率造物品：`Item`、`EquipableItem`、`Heap`、`Dewdrop`、`Generator`、`Bag`、`Key`、`Food` |
 | [research/levels-and-rooms.md](research/levels-and-rooms.md) | 关卡、房间与画房间的工具：`Level`、`RegularLevel`、`PrisonLevel`、`Room`、`Painter`，生成次序、标志数组、视野、存档 |
 | [research/levels-list.md](research/levels-list.md) | 各层、首领层和特殊楼层，以及 `Patch` |
+| [research/misc-items-list.md](research/misc-items-list.md) | 其余物品：任务物品、食物、钥匙、背包和各种工具 |
+| [research/belongings-and-records.md](research/belongings-and-records.md) | 随身物品 `Belongings` 和遗骨、排行榜、存档摘要、日志的记录 |
 | [research/logic-to-view-calls.md](research/logic-to-view-calls.md) | 原版的规则代码怎样调用画面、界面和平台，网页版用哪组对外接口代替 |
 | [research/mobs-and-npcs.md](research/mobs-and-npcs.md) | 怪物的行为和任务角色：`Mob`、`Bestiary`、`NPC`、`Ghost`、`Imp` |
 | [research/mobs-list.md](research/mobs-list.md) | 普通怪物各自和基类不同的行为 |
@@ -49,5 +51,10 @@
 | [research/weapons-and-armor.md](research/weapons-and-armor.md) | 武器和护甲的基类：`KindOfWeapon`、`Weapon`、`MeleeWeapon`、`MissileWeapon`、`Armor`、`ClassArmor` |
 | [research/weapons-armor-list.md](research/weapons-armor-list.md) | 具体的近战武器、投掷武器和护甲 |
 | [research/input.md](research/input.md) | 按键和触摸事件怎样排队、分发 |
+| [research/sprites-and-effects.md](research/sprites-and-effects.md) | 角色和物品的精灵、各种特效、关卡装饰粒子和气体的画法 |
+| [research/html-ui.md](research/html-ui.md) | HTML 界面：各个页面和界面件显示什么、读哪些数据、调用哪些入口 |
+| [research/html-windows.md](research/html-windows.md) | HTML 界面：全部窗口 |
+| [research/game-scene.md](research/game-scene.md) | 地牢画面：镜头、图层、点格子、地砖、迷雾、血条，事件由谁处理 |
+| [research/common-logic-parts.md](research/common-logic-parts.md) | 各类共用的逻辑文件：登记表、事件、等待、问题、重置，对应原版哪些代码 |
 | [research/noosa-scene-graph.md](research/noosa-scene-graph.md) | 引擎的场景树、动画、镜头和粒子怎样工作 |
 | [roadmap.md](roadmap.md) | 接下来要做的事 |

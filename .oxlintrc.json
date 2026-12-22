@@ -84,6 +84,10 @@
   },
   "overrides": [
     {
+      "files": ["src/logic/actors/mobs/DM300.ts", "src/logic/actors/mobs/npcs/NPC.ts"],
+      "rules": { "unicorn/filename-case": "off" }
+    },
+    {
       "files": ["**/*.test.ts", "**/*.test.tsx"],
       "rules": {
         "max-lines": ["error", { "max": 1200, "skipBlankLines": true, "skipComments": true }],

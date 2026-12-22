@@ -1,6 +1,7 @@
 // 对应 [Statistics.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Statistics.java#Statistics,goldCollected,deepestFloor,enemiesSlain,foodEaten,potionsCooked,piranhasKilled,nightHunt,ankhsUsed,duration,qualifiedForNoKilling,completedWithNoKilling,amuletObtained,reset,GOLD,DEEPEST,SLAIN,FOOD,ALCHEMY,PIRANHAS,NIGHT,ANKHS,DURATION,AMULET,storeInBundle,restoreFromBundle)。
 
 import type { Bundle } from '@logic/Bundlable';
+import { onReset } from '@logic/reset';
 
 // 当前这一局的统计，全局只有一份。
 export class Statistics {
@@ -77,3 +78,8 @@ export class Statistics {
     Statistics.amuletObtained = bundle.getBoolean(Statistics.AMULET);
   }
 }
+
+onReset(() => {
+  Statistics.reset();
+  Statistics.completedWithNoKilling = false;
+});

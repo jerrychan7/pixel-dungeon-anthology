@@ -486,6 +486,10 @@ export interface GameInput {
   enterLevel(): void;
   /** 切到后台、从菜单退出时调用 */
   save(): void;
+  /** 走到地面。收到去向是 surface 的 leave 以后，在 closeLevel 之前调用，否则徽章的事件发不出去 */
+  reachSurface(): void;
+  /** 从排行榜打开一局。会盖掉当前这一局的数据；读不出来时抛错 */
+  openRanking(fileName: string): RankingView;
 }
 
 /** 给界面查询用，不改变任何东西，什么时候都可以调用。 */

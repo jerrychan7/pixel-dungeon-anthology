@@ -1,6 +1,7 @@
 // 对应 [GLog.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/utils/GLog.java#GLog,POSITIVE,NEGATIVE,WARNING,HIGHLIGHT,update,i,p,n,w,h)。
 // 原版把消息种类写成文本前面的前缀，由日志窗口拆出来；这里种类和文本分开放。
 
+import { onReset } from '@logic/reset';
 import { Signal } from '@shared/Signal';
 import { Utils, type FormatArgument } from '@shared/Utils';
 
@@ -45,3 +46,7 @@ export class GLog {
     send(GLog.HIGHLIGHT, text, args);
   }
 }
+
+onReset(() => {
+  GLog.update.removeAll();
+});
