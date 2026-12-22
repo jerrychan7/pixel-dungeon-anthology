@@ -114,7 +114,7 @@
 
 [RingOfHaggler.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/rings/RingOfHaggler.java#RingOfHaggler,buff,desc,Haggling)
 
-- 只来自疯狂小偷的掉落。那里记的是类，掉落时才造对象，再调用 `random`。[Thief.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Thief.java#L41-L55) [Mob.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Mob.java#dropLoot:382-384) 随机生成的权重是 0。[Generator.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/Generator.java#L164-L177)
+- 只来自疯狂小偷和它的子类 `Bandit` 的掉落。[Bandit.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Bandit.java#Bandit) 那里记的是类，掉落时才造对象，再调用 `random`。[Thief.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Thief.java#L41-L55) [Mob.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Mob.java#dropLoot:382-384) 随机生成的权重是 0。[Generator.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/Generator.java#L164-L177)
 - `random` 直接把等级设成 1，不经过 `upgrade`，不取随机数。[RingOfHaggler.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/rings/RingOfHaggler.java#random)
 - `doPickUp` 先鉴定，再检查两个徽章，最后才调用父类放进背包。[RingOfHaggler.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/rings/RingOfHaggler.java#doPickUp) 背包满了没捡起来，也已经鉴定、发了徽章。徽章的检查另造一个同类的戒指，问它认不认识。[Badges.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Badges.java#validateRingOfHaggler)
 - 不能升级，也不消耗耐久。[RingOfHaggler.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/rings/RingOfHaggler.java#isUpgradable,use) 不能升级带来的结果：升级卷轴选不了它；铁匠不收；存档不写耐久；从遗骨里得到时不降级，但仍会带诅咒。[Blacksmith.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/npcs/Blacksmith.java#L186) [Item.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/Item.java#storeInBundle:515-517) [Bones.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Bones.java#get:103-113)
@@ -127,7 +127,7 @@
 
 - `random`、`doPickUp`、`isUpgradable`、`use` 和议价之戒写法相同，徽章换成自己的。[RingOfThorns.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/rings/RingOfThorns.java#random,doPickUp,isUpgradable,use) [Badges.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Badges.java#validateRingOfThorns)
 - 只来自 DM-300 的掉落。那里在造怪物时就造好了戒指对象，不管最后掉不掉。[DM300.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/DM300.java#L50-L60) 所以造 DM-300 之前，戒指的外观必须已经分配好。
-- 英雄被打中时，取一个随机数，在 0 到这次伤害之间，大于 0 就反伤给对方，伤害来源是这个效果对象。它在土根护甲和护甲效果之前，用的是减免之前的伤害；英雄自己受的伤害不变。[Hero.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/hero/Hero.java#defenseProc:848-863)
+- 英雄被打中时，取一个随机数，在 0 到这次伤害之间，大于 0 就反伤给对方，伤害来源是这个效果对象。这时的伤害已经减过防御值，也经过了对方的 `attackProc`，但还没有经过土根护甲和护甲刻印；英雄自己受的伤害不变。只有走 `Char.attack` 的攻击才会反伤，术士的远程攻击和眼魔的射线直接调用 `damage`，不反伤。[Char.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/Char.java#attack:140-149) [Warlock.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Warlock.java#zap) [Eye.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Eye.java#attack:126-127)[Hero.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/hero/Hero.java#defenseProc:848-863)
 
 ## 容易写错的地方
 
@@ -150,6 +150,8 @@
 
 ## 网页版要处理的地方
 
+写法照[游戏逻辑的代码怎么写](../architecture/logic-core.md)。
+
 **已经定下的接口：** `ItemStatusHandler` 新增 `has(item)`，返回这件物品的类有没有登记。魔弹法杖不参加外观分配，`Wand` 的构造函数先用它判断，没有登记就不查外观，不再靠捕获异常。[Wand.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/Wand.java#Wand:131-136) 登记过的类查不到时，`image` 和 `label` 照样抛错。
 
 **要等画面或玩家的：** 这些类自己没有。两格都满时的窗口在基类里。
@@ -165,7 +167,7 @@
 
 **规则藏在界面里的：** 议价之戒的折扣写在交易窗口的 `price` 里。升级卷轴能选哪些物品写在背包窗口里，靠 `isUpgradable` 排除这两种戒指。[WndBag.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBag.java#item:387-387)
 
-**存档里的名字：** 11 种戒指的类名会写进存档，回复和力量各有一个旧名。效果的类名也会写进去，但读回来是 `null`，原因见[存档容器调研](bundle.md#bundlable能存进存档的对象)。`ItemStatusHandler` 的键里有类的文本。
+**存档里的名字：** 11 种戒指的类名会写进存档，回复和力量各有一个旧名。效果的类名也会写进去，但读回来是 `null`，原因见[存档容器调研](bundle.md#bundlable能存进存档的对象)。`ItemStatusHandler` 的键里有类的文本，网页版改用 `idOfClass` 查到的编号。`RingOfShadows.Shadows` 在网页版叫 `RingShadows`。
 
 ## 可以并行移植的小组
 

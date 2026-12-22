@@ -43,7 +43,7 @@
 - 第一步就被挡住：`distance` 是 1，返回 `from`。施放法杖的人朝紧挨着的墙施放时，打到的是自己，各种法杖的“打到自己”都由此而来。
 - `from` 等于 `to`、`magic` 为假：循环不执行，`trace` 前两项都是 `from`，`distance` 是 2。
 - `from` 等于 `to`、`magic` 为真：两个方向都取 -1，`err` 总是大于等于 `dA`，于是向左上方斜着走到被挡住。`Wand` 先排除了自己的格子，所以法杖不会走到这里。[Wand.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/Wand.java#onSelect:417-420)
-- 地图最外一圈的 `passable` 和 `avoid` 在建标志时都设成假，所以弹道在出界、跨行之前就停下。[Level.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/Level.java#buildFlagMaps:432-440) `cast` 自己不检查边界。
+- 地图最外一圈的 `passable` 和 `avoid` 在建标志时都设成假，所以弹道在出界、跨行之前就停下。前提是游戏进行中也没有把最外一圈改成能走的地形，各种关卡都不这样做。[Level.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/Level.java#buildFlagMaps:432-440) `cast` 自己不检查边界。
 
 ### 谁在用
 
@@ -71,7 +71,7 @@
 
 `rounding` 在加载类时算好，`rounding[i][j]` 表示看得见的距离是 `i` 时，离中心第 `j` 行最多看到第几格。[ShadowCaster.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/mechanics/ShadowCaster.java#rounding) 距离上限是 `MAX_DISTANCE`。[ShadowCaster.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/mechanics/ShadowCaster.java#MAX_DISTANCE)
 
-- `i` 从 1 到上限，`j` 从 1 到 `i`：先算 `asin( j / (i + 0.5) )`，取余弦，乘以 `i`，四舍五入，再和 `j` 取较小的。[ShadowCaster.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/mechanics/ShadowCaster.java#L39-L45) 全部用双精度算，这里的数都不为负，也都不接近一半，所以 `Math.round` 直接可用。
+- `i` 从 1 到上限，`j` 从 1 到 `i`：先算 `asin( j / (i + 0.5) )`，取余弦，乘以 `i`，四舍五入，再和 `j` 取较小的。[ShadowCaster.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/mechanics/ShadowCaster.java#L39-L45) 全部用双精度算，这里的数都不为负，也没有正好是一半的，所以 `Math.round` 直接可用；离一半最近的约是 2.513，双精度足够分清。
 - 每一行的第 0 项没有赋值，保持 0；循环从第 1 行开始，读不到它。
 - 和 `j` 取较小的，保证每个扇区只算到对角线。`j` 接近 `i` 时值反而变小，这样外缘是圆的。
 - 第 0 行是 `null`。距离是 0 时循环一次也不执行，不会读到它。距离大于上限时，原版读越界抛错。各处设的 `viewDistance` 都没有超过上限。[Level.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/Level.java#viewDistance) [Char.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/Char.java#viewDistance) [HallsLevel.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/HallsLevel.java#L40) [Light.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/buffs/Light.java#attachTo:33-33)
@@ -142,7 +142,7 @@
 2. 范围是 1 加强度除以 3 取整，以打到的格子为中心，在不是实心的格子上算步数。[WandOfAvalanche.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/WandOfAvalanche.java#onZap:59-60)
 3. 按编号从小到大遍历全图，直接读 `PathFinder.distance`。遍历途中它可能被重算，见[按范围起作用](path-finding.md#按范围起作用)。[WandOfAvalanche.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/WandOfAvalanche.java#onZap:63-67)
 4. 有步数的格子上有角色：先取一个随机数算伤害，离中心越近上限越高；还活着时再取一个随机数决定要不要麻痹，越近越容易；要麻痹时再取一个随机数作时长，用 `Buff.prolong`，不累加。[WandOfAvalanche.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/WandOfAvalanche.java#onZap:69-78)
-5. 然后踩一次这个格子：活着的怪物用 `mobPress`，英雄用 `press`，没有角色或角色已经死了用不带角色的 `press`。[WandOfAvalanche.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/WandOfAvalanche.java#onZap:80-88) 不看角色会不会飞，所以会飞的怪物也触发陷阱；英雄飘浮在裂谷上被波及时会掉下去。[Level.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/Level.java#press:624-627)
+5. 然后踩一次这个格子：活着的怪物用 `mobPress`，英雄用 `press`，没有角色或角色已经死了用不带角色的 `press`。[WandOfAvalanche.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/WandOfAvalanche.java#onZap:80-88) 不看角色会不会飞，所以会飞的怪物也触发陷阱；英雄飘浮在裂谷上被波及时会掉下去。[Level.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/Level.java#press:624-627) 不带角色的 `press` 也不只触发陷阱：炼金锅当场炼成，井水作用于井里的物品，还会踩倒高草、开门、触发植物。[Level.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/Level.java#press:689-720) [Alchemy.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/blobs/Alchemy.java#transmute) [WellWater.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/blobs/WellWater.java#affectCell)
 6. 看得见的格子放碎石，是水时加涟漪，并更新震屏的强度。震屏写在循环里，每个格子都调用一次，只有最后一次起作用。[WandOfAvalanche.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/WandOfAvalanche.java#onZap:90-101)
 7. 遍历完以后，英雄死了就记录死因。英雄中途死了，循环照样跑完。[WandOfAvalanche.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/WandOfAvalanche.java#onZap:104-107)
 
@@ -160,6 +160,7 @@
   - 怪物：[King.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/King.java#summon:183-183) [Succubus.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Succubus.java#blink:101-101) [SummoningTrap.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/traps/SummoningTrap.java#trigger:79-84)
   - 镜像：[ScrollOfMirrorImage.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/scrolls/ScrollOfMirrorImage.java#L59) [Multiplicity.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/armor/glyphs/Multiplicity.java#L61)
   - 英雄或护甲的主人：[ScrollOfTeleportation.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/scrolls/ScrollOfTeleportation.java#teleportHero:69-71) [LloydsBeacon.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/LloydsBeacon.java#execute:134-136) [RogueArmor.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/armor/RogueArmor.java#L101) [Displacement.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/armor/glyphs/Displacement.java#L50-L52)
+  - 传送卷轴、返回信标、盗贼护甲、位移刻印这四处，在 `appear` 之后又对落点显式调用一次 `press`，所以角色飘浮时也触发陷阱，不飘浮的英雄会踩两次。`WandOfBlink.onZap` 没有这第二次。[ScrollOfTeleportation.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/scrolls/ScrollOfTeleportation.java#teleportHero:70-70) [LloydsBeacon.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/LloydsBeacon.java#execute:135-135) [RogueArmor.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/armor/RogueArmor.java#L104) [Displacement.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/armor/glyphs/Displacement.java#L51)
   - 进入场景时，复活和返回两种情况：[GameScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/GameScene.java#create:239-245)
 
 ### WandOfDisintegration：瓦解
@@ -179,7 +180,7 @@
 
 1. 沿途的格子，不含起点和最后一格，可燃的就放一点火。[WandOfFirebolt.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/WandOfFirebolt.java#onZap:51-56)
 2. 打到的格子不管可不可燃都放火。[WandOfFirebolt.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/WandOfFirebolt.java#onZap:58-58) 朝紧挨着的墙施放时，火放在自己脚下。`Fire` 覆盖了 `seed`，已经有火的格子不会叠加。[Fire.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/blobs/Fire.java#seed)
-3. 格子上有角色：取一个随机数算伤害，上限按强度的平方增长；然后挂上燃烧并重设时长，放粒子。[WandOfFirebolt.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/WandOfFirebolt.java#onZap:60-66) 角色已经被这一下打死，也会挂上燃烧，等燃烧自己行动时再去掉。[Burning.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/buffs/Burning.java#act:106-108)
+3. 格子上有角色：取一个随机数算伤害，上限按强度的平方增长；然后挂上燃烧并重设时长，放粒子。[WandOfFirebolt.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/WandOfFirebolt.java#onZap:60-66) 角色已经被这一下打死，也会挂上燃烧，等燃烧自己行动时再去掉。[Burning.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/buffs/Burning.java#act:106-108) 那一次行动在去掉以后没有返回，后面的在脚下放火、花时间照样执行。[Burning.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/buffs/Burning.java#act:110-124)
 4. 打到的是自己而且死了，记录死因。[WandOfFirebolt.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/WandOfFirebolt.java#onZap:68-71)
 
 火焰元素免疫这根法杖，伤害是 0；它也免疫燃烧，状态挂不上，不会因此回血。[Elemental.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Elemental.java#immunities) [Buff.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/buffs/Buff.java#attachTo:30-32)
@@ -250,7 +251,7 @@
 
 1. 有角色：加入一个 `Swap`，和英雄换位，延迟是 -1，让它最先行动。换位在动画之后才发生。[WandOfReach.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/WandOfReach.java#onZap:64-68) [Swap.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/effects/Swap.java#finish) 商人、首领也照样换。
 2. 有物品堆：普通的堆取走最上面一件；箱子、伪装的箱子、坟墓、骨堆直接打开；出售的、上锁的、水晶的、隐藏的什么也不做。不论哪种都结束。[WandOfReach.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/WandOfReach.java#onZap:70-86)
-3. 都没有：用不带角色的 `press` 踩一次，触发陷阱、踩倒高草、开门。这一格原来是开着的门，就关上；否则是水就放涟漪。[WandOfReach.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/WandOfReach.java#onZap:88-94)
+3. 都没有：用不带角色的 `press` 踩一次，触发陷阱和植物、踩倒高草、开门。这一格原来是开着的门，就关上；否则是水就放涟漪。[WandOfReach.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/WandOfReach.java#onZap:88-94)
 4. 记下地形变没变，变过就在最后重算视野。[WandOfReach.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/WandOfReach.java#onZap:96-101) `before` 是在 `press` 之前读的。
 
 `transport` 取走物品：调用 `doPickUp`；成功时提示，露珠不提示，已知的升级、附魔、力量、神力用醒目的颜色；失败就掉在英雄脚下。[WandOfReach.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/WandOfReach.java#transport,TXT_YOU_NOW_HAVE) `doPickUp` 花一次捡起的时间，之后 `wandUsed` 再花一次施放的时间，两次都会结束回合。
@@ -293,7 +294,7 @@
 先照原版移植，要改的话单独提交。
 
 - 雪崩改小了 `Ballistica.distance` 却没有用它，看起来是想限制射程。[WandOfAvalanche.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/WandOfAvalanche.java#onZap:57-57)
-- 雪崩触发闪电陷阱把英雄电死时，陷阱记录一次死因，雪崩最后又记录一次，没有安卡时排行榜会多出一条。[LightningTrap.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/traps/LightningTrap.java#trigger:47-49) [WandOfAvalanche.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/WandOfAvalanche.java#onZap:104-107) [Dungeon.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Dungeon.java#fail) [Rankings.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Rankings.java#submit)
+- 雪崩触发闪电陷阱把英雄电死时，陷阱记录一次死因，雪崩最后又记录一次，没有安卡时排行榜会多出一条。这个陷阱的伤害总比当前血量小，只有英雄挨过雪崩以后正好剩 1 点血时才会被电死。[LightningTrap.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/traps/LightningTrap.java#trigger:47-49) [WandOfAvalanche.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/WandOfAvalanche.java#onZap:104-107) [Dungeon.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Dungeon.java#fail) [Rankings.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Rankings.java#submit)
 - 英雄飘浮时被自己的雪崩波及，脚下是裂谷就会掉下去。[Level.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/Level.java#press:624-627)
 - 眩晕时闪现到相邻的格子，`move` 会改走随机的一格，或者不动，精灵却放在原定的落点，画面和实际位置不一致。[Char.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/Char.java#move:476-481) [WandOfBlink.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/WandOfBlink.java#appear:64-65)
 - 装备着的魔弹法杖拆掉以后，充能的效果还留在英雄身上。[WandOfMagicMissile.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/WandOfMagicMissile.java#execute:88-91)
@@ -301,6 +302,8 @@
 - 羊的寿命不存档。[WandOfFlock.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/WandOfFlock.java#lifespan,initialized)
 
 ## 网页版要处理的地方
+
+写法照[游戏逻辑的代码怎么写](../architecture/logic-core.md)。
 
 **已经定下的接口：**
 
@@ -318,7 +321,7 @@
 **会引回父类的 import：**
 
 - `Wand` 的表列出 12 个子类，子类又继承 `Wand`。[Wand.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/Wand.java#wands)
-- `WandOfBlink.appear` 是静态的通用方法，怪物、陷阱、护甲刻印、卷轴、场景都因此 import `WandOfBlink`，连带引入 `Wand`、`Item`。它不依赖法杖的任何成员。
+- `WandOfBlink.appear` 是静态的通用方法，怪物、陷阱、护甲刻印、卷轴、场景都因此 import `WandOfBlink`，连带引入 `Wand`、`Item`。它不依赖法杖的任何成员，网页版仍然留在 `WandOfBlink` 里；底层文件用 `classOf('WandOfBlink')` 取。
 - `WandOfTeleportation` 用 `ScrollOfTeleportation` 的方法和文字，后者又用 `WandOfBlink`。[ScrollOfTeleportation.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/scrolls/ScrollOfTeleportation.java#TXT_NO_TELEPORT,teleportHero)
 - `WandOfReach` 按类判断露珠和四种卷轴、药水；`WandOfMagicMissile` 用 `ScrollOfUpgrade` 的静态方法放粒子。[ScrollOfUpgrade.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/scrolls/ScrollOfUpgrade.java#upgrade)
 - `Ballistica` 用 `Actor.findChar` 和 `Level` 的数组，`Actor`、`Level` 又经过别的类用到它；`ShadowCaster` 和 `Level` 互相引用。
@@ -326,26 +329,26 @@
 **加载时就取别的类或值的静态字段：**
 
 - 火焰元素、眼魔、矮人国王的免疫和抗性集合，加载时就取法杖的类。
-- `Ballistica.trace`、`ShadowCaster` 的尺寸，加载时就读 `Level` 的常量。
+- `Ballistica.trace`、`ShadowCaster` 的尺寸，加载时就读 `Level` 的常量。网页版从 `LevelGrid` 取。
 
 **规则和画面混在一起的：**
 
 - 闪电的伤害写在 `fx` 里；闪现在 `fx` 里藏起精灵。
-- 瓦解的粒子个数在规则里取随机数，每格一次、每个角色一次。
+- 瓦解的粒子个数在规则里取随机数，每格一次、每个角色一次。网页版在事件里写范围，由画面取，规则的随机数因此比原版少取这几次。
 - 选法杖的条件写在背包窗口里。[WndBag.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBag.java#item:392-392)
 
 **存档里的类名：** 13 种法杖和 `Sheep` 都会写进存档；触及法杖有两个旧名。
 
 ## 可以并行移植的小组
 
-各组之间没有依赖，都要等 `Wand`、`Actor`、`Char`、`Level` 的接口定好。
+各组都要等 `Wand`、`Actor`、`Char`、`Level` 的接口定好。雪崩、闪现、瓦解、火焰、羊群、触及、再生直接读 `Ballistica` 的 `trace` 或 `distance`，所以弹道最先做；除此以外各组之间没有依赖。
 
 | 组 | 文件 | 另外要先有的 |
 | --- | --- | --- |
-| 弹道和视野 | `Ballistica`、`ShadowCaster`，2 个 | 地图尺寸和 `Level` 的标志数组。要最先做，其他组的测试都用到弹道 |
+| 弹道和视野 | `Ballistica`、`ShadowCaster`，2 个 | 地图尺寸和标志数组、`Actor.findChar` |
 | 只加状态 | `WandOfAmok`、`WandOfPoison`、`WandOfSlowness`，3 个 | 对应的四种状态 |
-| 直接伤害 | `WandOfMagicMissile`、`WandOfFirebolt`、`WandOfLightning`、`WandOfDisintegration`，4 个 | 燃烧、火、闪电陷阱的伤害来源 |
+| 直接伤害 | `WandOfMagicMissile`、`WandOfFirebolt`、`WandOfLightning`、`WandOfDisintegration`，4 个 | 燃烧、火、闪电陷阱的伤害来源、`ScrollOfUpgrade.upgrade`、`Badges` |
 | 按范围 | `WandOfAvalanche`、`WandOfFlock`（含 `Sheep`）、`WandOfRegrowth`，3 个 | `PathFinder`、`NPC`、再生气体 |
-| 移动 | `WandOfBlink`、`WandOfTeleportation`、`WandOfReach`，3 个 | 传送卷轴、`Swap`、`Heap` |
+| 移动 | `WandOfBlink`、`WandOfTeleportation`、`WandOfReach`，3 个 | 传送卷轴、`Swap`、`Heap`、`Dewdrop`、升级和附魔卷轴、力量和神力药水 |
 
-`WandOfBlink.appear` 有十几处调用，移动这一组里要先做它。
+移动这一组有先后：先做 `WandOfBlink.appear`，它有十几处调用；再做传送卷轴，它调用 `appear`；最后做 `WandOfTeleportation`，它调用传送卷轴的方法。

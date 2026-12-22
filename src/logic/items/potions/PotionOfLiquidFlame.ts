@@ -1,0 +1,43 @@
+// 对应 [PotionOfLiquidFlame.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/potions/PotionOfLiquidFlame.java#PotionOfLiquidFlame,shatter,desc,price)。
+
+import { Assets } from '@content/Assets';
+import { Blob } from '@logic/actors/blobs/Blob';
+import { Fire } from '@logic/actors/blobs/Fire';
+import { Dungeon } from '@logic/Dungeon';
+import { GameScene } from '@logic/GameScene';
+import { Potion } from '@logic/items/potions/Potion';
+import { notify } from '@logic/outside';
+import { at } from '@shared/at';
+
+export class PotionOfLiquidFlame extends Potion {
+  constructor() {
+    super();
+    this.nameValue = 'Potion of Liquid Flame';
+  }
+
+  protected override isHarmful(): boolean {
+    return true;
+  }
+
+  override shatter(cell: number): void {
+    if (at(Dungeon.visible, cell)) {
+      this.setKnown();
+
+      this.splash(cell);
+      notify({ kind: 'sound', name: Assets.SND_SHATTER });
+    }
+
+    GameScene.addBlob(Blob.seed(cell, 2, Fire));
+  }
+
+  override desc(): string {
+    return (
+      'This flask contains an unstable compound which will burst ' +
+      'violently into flame upon exposure to open air.'
+    );
+  }
+
+  override price(): number {
+    return this.isKnown() ? 40 * this.quantityValue : super.price();
+  }
+}
