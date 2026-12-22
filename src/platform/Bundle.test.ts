@@ -1,6 +1,7 @@
 // 覆盖：[Bundle.java](/pd.ignore/original/PD-classes/com/watabou/utils/Bundle.java#Bundle,CLASS_NAME,aliases,data,toString,isNull,fields,contains,getBoolean,getInt,getFloat,getString,getBundle,get,getEnum,getIntArray,getBooleanArray,getStringArray,getCollection,put,read,write,addAlias)。
 
 import { expect, test } from 'vitest';
+import { NotRegisteredError } from '@shared/NotRegisteredError';
 import { Bundle, type StoredObject } from './Bundle';
 
 class Item implements StoredObject {
@@ -51,6 +52,22 @@ class Effect implements StoredObject {
   }
 }
 
+// 恢复时要用到一个漏登记的类
+class NeedsRegistration extends Item {
+  override restoreFromBundle(): void {
+    throw new NotRegisteredError('漏登记');
+  }
+}
+
+// 恢复自己时一起恢复里面的对象
+class HoldsNested extends Item {
+  override restoreFromBundle(bundle: Bundle): void {
+    bundle.get('inner');
+  }
+}
+
+Bundle.addClass(NeedsRegistration, 'needs-registration');
+Bundle.addClass(HoldsNested, 'holds-nested');
 Bundle.addClass(Item, 'item');
 Bundle.addAlias(Item, 'old-item');
 Bundle.addClass(Bag, 'bag');
@@ -317,6 +334,14 @@ test('get 遇到不认识的编号，或者恢复时抛错，都返回 null', ()
   expect(bundle.get('b')).toBeNull();
   expect(bundle.get('c')).toBeNull();
   expect(bundle.get('d')).toBeNull();
+});
+
+test('恢复时遇到漏登记的错误继续往外抛，不当成恢复不了的对象', () => {
+  const broken = { __className: 'needs-registration' };
+  const nested = { __className: 'holds-nested', inner: broken };
+  expect(() => parse({ a: broken }).get('a')).toThrow(NotRegisteredError);
+  expect(() => parse({ a: [broken] }).getCollection('a')).toThrow(NotRegisteredError);
+  expect(() => parse({ a: nested }).get('a')).toThrow(NotRegisteredError);
 });
 
 test('getCollection 保留恢复失败的位置，遇到不是对象的项就停下', () => {

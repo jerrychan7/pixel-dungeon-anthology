@@ -82,6 +82,6 @@
 - 原版写 `null` 有三种不同的结果：字符串是删掉键，`Bundlable` 对象和枚举是什么也不做，数组和集合是抛错。网页版只有对象和枚举接受 `null`。[Bundle.java](/pd.ignore/original/PD-classes/com/watabou/utils/Bundle.java#put:212-218) [Bundle.java](/pd.ignore/original/PD-classes/com/watabou/utils/Bundle.java#put:228-238,put:240-247) [Bundle.java](/pd.ignore/original/PD-classes/com/watabou/utils/Bundle.java#put:249-259,put:261-271,put:273-283,put:285-298)
 - `put` 要先判断是不是单个对象，再判断能不能遍历。背包类物品两样都是，小偷偷走一个袋子时，袋子是当成单个对象写的。[Bag.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/bags/Bag.java#Bag) [Thief.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Thief.java#storeInBundle)
 - `getBundle` 找不到时返回 `isNull` 为真的容器，不返回 `null`；对它读写要抛错。[Bundle.java](/pd.ignore/original/PD-classes/com/watabou/utils/Bundle.java#getBundle,isNull)
-- 对象的 `restoreFromBundle` 抛错时，`get` 返回 `null`，不让错误继续往外抛。[Bundle.java](/pd.ignore/original/PD-classes/com/watabou/utils/Bundle.java#get:112-115)
+- 对象的 `restoreFromBundle` 抛错时，`get` 返回 `null`，不让错误继续往外抛。例外是漏登记类的错误 [NotRegisteredError.ts](/src/shared/NotRegisteredError.ts)，它继续往外抛：这是程序写错，不是存档坏了，返回 `null` 会让这个对象不声不响地从存档里消失。原版没有登记这一步，不会遇到。[Bundle.java](/pd.ignore/original/PD-classes/com/watabou/utils/Bundle.java#get:112-115)
 - `getCollection` 要保留 `null` 的位置；只在某一项不是 JSON 对象时停下。[Bundle.java](/pd.ignore/original/PD-classes/com/watabou/utils/Bundle.java#getCollection:176-183)
 - `getEnum` 遇到不认识的名字要抛错，只有键不存在时才返回第一个。[Bundle.java](/pd.ignore/original/PD-classes/com/watabou/utils/Bundle.java#getEnum:123-127)

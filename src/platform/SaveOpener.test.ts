@@ -1,0 +1,473 @@
+import { expect, test } from 'vitest';
+import { Bundle } from './Bundle';
+import type { DatabaseFactory } from './IndexedDbBackend';
+import { SaveOpener, UnsupportedBrowserError } from './SaveOpener';
+import type { LockRequester } from './save-lock';
+import type { SaveStorage } from './SaveStorage';
+
+// 内存里的假数据库，只照 IndexedDB 的规则做用得到的部分：
+// 事件都在以后才发出；事务里的改动先记着，完成时才一起生效，作废时全部丢掉。
+class Events {
+  private readonly listeners = new Map<string, (() => void)[]>();
+
+  addEventListener(type: string, listener: () => void): void {
+    this.listeners.set(type, [...(this.listeners.get(type) ?? []), listener]);
+  }
+
+  emit(type: string): void {
+    for (const listener of this.listeners.get(type) ?? []) {
+      listener();
+    }
+  }
+}
+
+class FakeRequest<T> extends Events {
+  error: Error | null = null;
+  readonly result: T;
+
+  constructor(result: T) {
+    super();
+    this.result = result;
+  }
+}
+
+type Row = readonly [key: unknown, value: unknown];
+
+class FakeTransaction extends Events {
+  error: Error | null = null;
+  committed = false;
+  private state: 'open' | 'done' = 'open';
+  private readonly server: FakeServer;
+  private readonly mode: string;
+  private readonly draft: Map<unknown, unknown>;
+
+  constructor(server: FakeServer, mode: string) {
+    super();
+    this.server = server;
+    this.mode = mode;
+    this.draft = new Map(server.rows);
+  }
+
+  objectStore(): {
+    openCursor: () => FakeRequest<{ key: unknown; value: unknown; continue: () => void } | null>;
+    put: (text: string, name: string) => void;
+    delete: (name: string) => void;
+  } {
+    // 没有主动提交的写事务，发现没有后续请求以后自己完成，比主动提交晚一些。
+    if (this.mode === 'readwrite') {
+      setTimeout(() => {
+        if (!this.committed) {
+          this.complete();
+        }
+      }, 5);
+    }
+    return {
+      openCursor: () => this.openCursor(),
+      put: (text, name) => {
+        if (this.server.putError?.name === name) {
+          throw this.server.putError.error;
+        }
+        this.draft.set(name, text);
+      },
+      delete: (name) => {
+        this.draft.delete(name);
+      },
+    };
+  }
+
+  commit(): void {
+    this.committed = true;
+    setTimeout(() => {
+      if (this.server.commitError !== null) {
+        this.error = this.server.commitError;
+        this.abort();
+      } else {
+        this.complete();
+      }
+    }, 0);
+  }
+
+  abort(): void {
+    if (this.state === 'open') {
+      this.state = 'done';
+      setTimeout(() => {
+        this.emit('abort');
+      }, 0);
+    }
+  }
+
+  private complete(): void {
+    if (this.state === 'open') {
+      this.state = 'done';
+      this.server.rows = this.draft;
+      this.emit('complete');
+    }
+  }
+
+  private openCursor(): FakeRequest<{
+    key: unknown;
+    value: unknown;
+    continue: () => void;
+  } | null> {
+    const rows: Row[] = [...this.draft];
+    let index = 0;
+    // 回调里有没有要求读下一项。没有要求时，事务自己完成。
+    let continues = 0;
+    class CursorRequest extends Events {
+      error = null;
+      get result(): { key: unknown; value: unknown; continue: () => void } | null {
+        const row = rows[index];
+        return row === undefined
+          ? null
+          : {
+              key: row[0],
+              value: row[1],
+              continue: () => {
+                continues += 1;
+                index += 1;
+                setTimeout(step, 0);
+              },
+            };
+      }
+    }
+    const request = new CursorRequest();
+    const step = (): void => {
+      const before = continues;
+      try {
+        request.emit('success');
+      } catch {
+        // 浏览器不把回调里抛的错误交给事务，只给一个笼统的 AbortError。
+        this.error = new DOMException('Uncaught exception in event handler.', 'AbortError');
+        this.abort();
+        return;
+      }
+      if (continues === before) {
+        this.complete();
+      }
+    };
+    setTimeout(step, 0);
+    return request;
+  }
+}
+
+class FakeDatabase extends Events {
+  closed = false;
+  private readonly server: FakeServer;
+
+  constructor(server: FakeServer) {
+    super();
+    this.server = server;
+  }
+
+  createObjectStore(): void {
+    this.server.exists = true;
+    this.server.rows = new Map();
+  }
+
+  transaction(_store: string, mode: string): FakeTransaction {
+    if (this.server.transactionError !== null) {
+      throw this.server.transactionError;
+    }
+    if (this.closed) {
+      throw new DOMException('The database connection is closing.', 'InvalidStateError');
+    }
+    const transaction = new FakeTransaction(this.server, mode);
+    this.server.transactions.push(transaction);
+    return transaction;
+  }
+
+  close(): void {
+    this.closed = true;
+  }
+}
+
+class FakeServer implements DatabaseFactory {
+  exists = false;
+  rows = new Map<unknown, unknown>();
+  openError: Error | null = null;
+  transactionError: Error | null = null;
+  commitError: Error | null = null;
+  putError: { name: string; error: Error } | null = null;
+  // 打开以后马上断开，模拟一直连不上。
+  closeOnOpen = false;
+  readonly connections: FakeDatabase[] = [];
+  readonly transactions: FakeTransaction[] = [];
+
+  open(): FakeRequest<FakeDatabase> {
+    const database = new FakeDatabase(this);
+    const request = new FakeRequest(database);
+    setTimeout(() => {
+      if (this.openError !== null) {
+        request.error = this.openError;
+        request.emit('error');
+        return;
+      }
+      if (!this.exists) {
+        request.emit('upgradeneeded');
+      }
+      this.connections.push(database);
+      database.closed = this.closeOnOpen;
+      request.emit('success');
+    }, 0);
+    return request;
+  }
+
+  // 浏览器断开连接。notify 是假时不发事件，只有下一次开事务时才会发现。
+  disconnect(notify: boolean): void {
+    const database = this.connections.at(-1);
+    if (database !== undefined) {
+      database.closed = true;
+      if (notify) {
+        database.emit('close');
+      }
+    }
+  }
+}
+
+class FakeLocks implements LockRequester {
+  taken = false;
+  requests = 0;
+
+  async request(
+    _name: string,
+    _options: { ifAvailable: true },
+    callback: (lock: object | null) => Promise<void> | undefined,
+  ): Promise<void> {
+    this.requests += 1;
+    await callback(this.taken ? null : {});
+  }
+}
+
+interface Setup {
+  server: FakeServer;
+  locks: FakeLocks;
+  opened: SaveStorage[];
+  opener: SaveOpener;
+}
+
+function setUp(files: Record<string, unknown> | null = null): Setup {
+  const server = new FakeServer();
+  if (files !== null) {
+    server.exists = true;
+    server.rows = new Map(Object.entries(files));
+  }
+  const locks = new FakeLocks();
+  const opened: SaveStorage[] = [];
+  const opener = new SaveOpener({
+    locks,
+    indexedDB: server,
+    onOpened: (saves) => opened.push(saves),
+  });
+  return { server, locks, opened, opener };
+}
+
+async function openSaves(opener: SaveOpener): Promise<SaveStorage> {
+  const saves = await opener.open();
+  if (saves === null) {
+    throw new Error('没有拿到锁');
+  }
+  return saves;
+}
+
+function bundleOf(value: number): Bundle {
+  const bundle = new Bundle();
+  bundle.put('value', value);
+  return bundle;
+}
+
+function textOf(value: number): string {
+  return Bundle.write(bundleOf(value));
+}
+
+test('读入已有的文件', async () => {
+  const { opener } = setUp({ a: textOf(1), b: textOf(2) });
+  const saves = await openSaves(opener);
+  expect(saves.read('a')?.getInt('value')).toBe(1);
+  expect(saves.read('b')?.getInt('value')).toBe(2);
+});
+
+test('同时打开两次、打开以后再打开，都得到同一个，只申请一次锁', async () => {
+  const { opener, locks, opened, server } = setUp();
+  const [first, second] = await Promise.all([opener.open(), opener.open()]);
+  expect(first).not.toBeNull();
+  expect(second).toBe(first);
+  expect(await opener.open()).toBe(first);
+  expect(locks.requests).toBe(1);
+  expect(opened).toEqual([first]);
+  expect(server.connections).toHaveLength(1);
+});
+
+test('读入失败时抛错，马上重试能成功，不重新申请锁', async () => {
+  const { opener, locks, opened, server } = setUp({ a: textOf(1) });
+  server.openError = new Error('磁盘坏了');
+  await expect(opener.open()).rejects.toThrow('打不开存档的数据库：磁盘坏了');
+  expect(opened).toEqual([]);
+  server.openError = null;
+  const saves = await openSaves(opener);
+  expect(saves.read('a')?.getInt('value')).toBe(1);
+  expect(locks.requests).toBe(1);
+  expect(opened).toHaveLength(1);
+});
+
+test('没拿到锁时返回 null，不碰数据库，以后可以再申请', async () => {
+  const { opener, locks, server } = setUp();
+  locks.taken = true;
+  expect(await opener.open()).toBeNull();
+  expect(server.connections).toHaveLength(0);
+  locks.taken = false;
+  expect(await opener.open()).not.toBeNull();
+  expect(locks.requests).toBe(2);
+});
+
+test('浏览器缺少接口时抛单独的错误，写明局域网的 http 地址也会这样', async () => {
+  const server = new FakeServer();
+  const locks = new FakeLocks();
+  const onOpened = (): void => {};
+  const noLocks = new SaveOpener({ locks: undefined, indexedDB: server, onOpened }).open();
+  await expect(noLocks).rejects.toBeInstanceOf(UnsupportedBrowserError);
+  await expect(noLocks).rejects.toThrow('局域网');
+  const noDatabase = new SaveOpener({ locks, indexedDB: undefined, onOpened }).open();
+  await expect(noDatabase).rejects.toBeInstanceOf(UnsupportedBrowserError);
+  expect(locks.requests).toBe(0);
+});
+
+test('数据库里有不是文本的内容时读入失败，错误写明原因，连接关掉', async () => {
+  const { opener, server } = setUp({ a: textOf(1), b: 5, c: textOf(2) });
+  await expect(opener.open()).rejects.toThrow('不是文本');
+  expect(server.connections[0]?.closed).toBe(true);
+});
+
+test('写和删都进数据库，写完主动提交', async () => {
+  const { opener, server } = setUp({ old: textOf(0) });
+  const saves = await openSaves(opener);
+  expect(server.transactions[0]?.committed).toBe(false);
+  saves.write('a', bundleOf(1));
+  saves.delete('old');
+  await saves.flush();
+  expect(server.rows).toEqual(new Map([['a', textOf(1)]]));
+  expect(server.transactions).toHaveLength(2);
+  expect(server.transactions[1]?.committed).toBe(true);
+  expect(server.connections).toHaveLength(1);
+});
+
+test.each([true, false])('空闲时断开，下一次写就成功；断开时有没有事件：%s', async (notify) => {
+  const { opener, server } = setUp({ old: textOf(0) });
+  const saves = await openSaves(opener);
+  const failures: unknown[] = [];
+  saves.failure.add({ onSignal: (error) => failures.push(error) });
+  server.disconnect(notify);
+  saves.write('a', bundleOf(1));
+  await saves.flush();
+  expect(server.rows.get('a')).toBe(textOf(1));
+  expect(failures).toEqual([]);
+  expect(server.connections).toHaveLength(2);
+});
+
+test('断开以后收到事件就不再用旧连接', async () => {
+  const { opener, server } = setUp();
+  const saves = await openSaves(opener);
+  const old = server.connections[0];
+  server.disconnect(true);
+  // 就算旧连接还能用，也要重新打开。
+  if (old !== undefined) {
+    old.closed = false;
+  }
+  saves.write('a', bundleOf(1));
+  await saves.flush();
+  expect(server.connections).toHaveLength(2);
+  // 旧连接的事件来晚了，不影响新连接。
+  old?.emit('close');
+  saves.write('a', bundleOf(2));
+  await saves.flush();
+  expect(server.connections).toHaveLength(2);
+});
+
+test('只重新打开一次，还是断开就算失败', async () => {
+  const { opener, server } = setUp({});
+  const saves = await openSaves(opener);
+  server.disconnect(true);
+  server.closeOnOpen = true;
+  saves.write('a', bundleOf(1));
+  await expect(saves.flush()).rejects.toThrow('刚打开就断开');
+  expect(server.connections).toHaveLength(3);
+});
+
+test('开事务时的别的错误不重试', async () => {
+  const { opener, server } = setUp({});
+  const saves = await openSaves(opener);
+  server.transactionError = new DOMException('没有这个表', 'NotFoundError');
+  saves.write('a', bundleOf(1));
+  await expect(saves.flush()).rejects.toThrow('没有这个表');
+  expect(server.connections).toHaveLength(1);
+});
+
+test('事务最后作废时算失败，换一个连接重试能成功', async () => {
+  const { opener, server } = setUp({ a: textOf(0) });
+  const saves = await openSaves(opener);
+  server.commitError = new Error('空间不够');
+  saves.write('a', bundleOf(1));
+  await expect(saves.flush()).rejects.toThrow('存档的事务失败：空间不够');
+  expect(server.rows.get('a')).toBe(textOf(0));
+  expect(server.connections[0]?.closed).toBe(true);
+
+  server.commitError = null;
+  await saves.flush();
+  expect(server.rows.get('a')).toBe(textOf(1));
+  expect(server.connections).toHaveLength(2);
+});
+
+test('发请求途中抛错时整个事务作废，前面的 put 不生效', async () => {
+  const { opener, server } = setUp({ a: textOf(0) });
+  const saves = await openSaves(opener);
+  server.putError = { name: 'b', error: new Error('放不进去') };
+  saves.write('a', bundleOf(1));
+  saves.write('b', bundleOf(2));
+  await expect(saves.flush()).rejects.toThrow('放不进去');
+  // 等到没有作废的事务也该自己完成了，再看数据库。
+  await new Promise((resolve) => {
+    setTimeout(resolve, 30);
+  });
+  expect(server.rows).toEqual(new Map([['a', textOf(0)]]));
+  server.putError = null;
+  await saves.flush();
+  expect(server.rows.size).toBe(2);
+});
+
+test('玩的途中数据库被清掉，下一次写把内存里的全部文件一起写回去；失败了下次仍然写全部', async () => {
+  const { opener, server } = setUp({ game: textOf(1), depth1: textOf(2) });
+  const saves = await openSaves(opener);
+  server.exists = false;
+  server.rows = new Map();
+  server.disconnect(true);
+
+  server.commitError = new Error('空间不够');
+  saves.write('game', bundleOf(3));
+  await expect(saves.flush()).rejects.toThrow('空间不够');
+  await expect(saves.flush()).rejects.toThrow('空间不够');
+  expect(server.rows.size).toBe(0);
+
+  server.commitError = null;
+  await saves.flush();
+  const everything = new Map([
+    ['game', textOf(3)],
+    ['depth1', textOf(2)],
+  ]);
+  expect(server.rows).toEqual(everything);
+
+  // 写回去以后又只写改过的。
+  server.rows.delete('depth1');
+  saves.write('game', bundleOf(4));
+  await saves.flush();
+  expect(server.rows).toEqual(new Map([['game', textOf(4)]]));
+});
+
+test('第一次玩时数据库是新建的，读入以后只写改过的', async () => {
+  const { opener, server } = setUp();
+  const saves = await openSaves(opener);
+  saves.write('a', bundleOf(1));
+  await saves.flush();
+  server.rows.delete('a');
+  saves.write('b', bundleOf(2));
+  await saves.flush();
+  expect(server.rows).toEqual(new Map([['b', textOf(2)]]));
+});

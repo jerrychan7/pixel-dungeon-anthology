@@ -1,0 +1,203 @@
+// 用 IndexedDB 存取存档文件。数据库由构造时传入，测试时换成内存里的假实现。
+
+import type { SaveBackend } from './SaveStorage';
+
+const STORE = 'files';
+
+// 下面几个接口只列出 IndexedDB 里用到的部分，浏览器自带的对象都对得上。
+interface EventSource {
+  addEventListener(type: string, listener: () => void): void;
+}
+
+interface DatabaseRequest<T> extends EventSource {
+  readonly result: T;
+  readonly error: Error | null;
+}
+
+interface FileCursor {
+  readonly key: unknown;
+  readonly value: unknown;
+  continue(): void;
+}
+
+interface FileStore {
+  openCursor(): DatabaseRequest<FileCursor | null>;
+  put(text: string, name: string): unknown;
+  delete(name: string): unknown;
+}
+
+interface Transaction extends EventSource {
+  readonly error: Error | null;
+  objectStore(name: string): FileStore;
+  commit(): void;
+  abort(): void;
+}
+
+type Mode = 'readonly' | 'readwrite';
+
+interface Database extends EventSource {
+  createObjectStore(name: string): unknown;
+  transaction(store: string, mode: Mode, options: { durability: 'strict' }): Transaction;
+  close(): void;
+}
+
+export interface DatabaseFactory {
+  open(name: string, version: number): DatabaseRequest<Database>;
+}
+
+function toError(error: Error | null, text: string): Error {
+  return new Error(`${text}：${error?.message ?? '原因不明'}`, { cause: error });
+}
+
+// 连接已经断开时返回 null。
+function begin(database: Database, mode: Mode): Transaction | null {
+  try {
+    // strict：真正写到磁盘才算完成。
+    return database.transaction(STORE, mode, { durability: 'strict' });
+  } catch (error) {
+    if (error instanceof Error && error.name === 'InvalidStateError') {
+      return null;
+    }
+    throw error;
+  }
+}
+
+// 事务整个完成才算成功。单个请求成功以后，事务仍然可能因为空间不够而作废。
+function finish(transaction: Transaction, use: (store: FileStore) => void): Promise<void> {
+  return new Promise((resolve, reject) => {
+    transaction.addEventListener('complete', () => {
+      resolve();
+    });
+    transaction.addEventListener('abort', () => {
+      reject(toError(transaction.error, '存档的事务失败'));
+    });
+    try {
+      use(transaction.objectStore(STORE));
+    } catch (error) {
+      // 当场抛错时事务不会自己作废，前面已经发出的改动照样会生效，所以要主动作废。
+      transaction.abort();
+      reject(error instanceof Error ? error : new Error(String(error)));
+    }
+  });
+}
+
+export class IndexedDbBackend implements SaveBackend {
+  private readonly factory: DatabaseFactory;
+  private readonly name: string;
+  private database: Database | null = null;
+  // 数据库是新建的，里面还什么都没有。读入以后又变成真，说明存档在玩的途中被清掉了。
+  private empty = false;
+
+  constructor(factory: DatabaseFactory, name: string) {
+    this.factory = factory;
+    this.name = name;
+  }
+
+  async loadAll(): Promise<ReadonlyMap<string, string>> {
+    const files = new Map<string, string>();
+    await this.transaction('readonly', async (transaction) => {
+      const invalid: unknown[] = [];
+      await finish(transaction, (store) => {
+        const request = store.openCursor();
+        request.addEventListener('success', () => {
+          const cursor = request.result;
+          if (cursor !== null) {
+            const { key: name, value: text } = cursor;
+            if (typeof name !== 'string' || typeof text !== 'string') {
+              // 不在这里抛错：浏览器只会说事件回调里有没接住的错误，原来的说明传不出去。
+              invalid.push(name);
+              return;
+            }
+            files.set(name, text);
+            cursor.continue();
+          }
+        });
+      });
+      if (invalid.length > 0) {
+        throw new TypeError('存档的数据库里有不是文本的内容。');
+      }
+    });
+    this.empty = false;
+    return files;
+  }
+
+  async commit(
+    changes: ReadonlyMap<string, string | null>,
+    everything: () => ReadonlyMap<string, string>,
+  ): Promise<void> {
+    await this.transaction('readwrite', (transaction) => {
+      return finish(transaction, (store) => {
+        for (const [name, text] of this.empty ? everything() : changes) {
+          if (text === null) {
+            store.delete(name);
+          } else {
+            store.put(text, name);
+          }
+        }
+        // 不等浏览器发现没有后续请求再提交：切到后台时，那一步可能一直轮不到。
+        transaction.commit();
+      });
+    });
+    // 事务没有成功时不能改，下一次还要写全部文件。
+    this.empty = false;
+  }
+
+  private async transaction(
+    mode: Mode,
+    run: (transaction: Transaction) => Promise<void>,
+  ): Promise<void> {
+    let database = await this.connect();
+    try {
+      let transaction = begin(database, mode);
+      if (transaction === null) {
+        this.forget(database);
+        database = await this.connect();
+        transaction = begin(database, mode);
+      }
+      if (transaction === null) {
+        throw new Error('存档的数据库刚打开就断开了。');
+      }
+      // 从 begin 到发出请求之间不能有 await，否则事务可能已经自己结束。
+      await run(transaction);
+    } catch (error) {
+      // 出错以后不再用这个连接，下一次重新打开。
+      this.forget(database);
+      database.close();
+      throw error;
+    }
+  }
+
+  private async connect(): Promise<Database> {
+    if (this.database === null) {
+      const database = await this.open();
+      this.database = database;
+      // 浏览器自己断开连接时才有这个事件，例如用户清掉了网站数据。
+      database.addEventListener('close', () => {
+        this.forget(database);
+      });
+    }
+    return this.database;
+  }
+
+  private forget(database: Database): void {
+    if (this.database === database) {
+      this.database = null;
+    }
+  }
+
+  private open(): Promise<Database> {
+    return new Promise((resolve, reject) => {
+      const request = this.factory.open(this.name, 1);
+      request.addEventListener('upgradeneeded', () => {
+        this.empty = true;
+        request.result.createObjectStore(STORE);
+      });
+      request.addEventListener('success', () => {
+        resolve(request.result);
+      });
+      request.addEventListener('error', () => {
+        reject(toError(request.error, '打不开存档的数据库'));
+      });
+    });
+  }
+}

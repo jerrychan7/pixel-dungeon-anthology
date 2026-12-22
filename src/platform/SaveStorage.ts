@@ -1,0 +1,175 @@
+// 存档文件。启动时把全部文件读进内存，之后读、写、删都在内存里同步完成，再写进浏览器存储。
+// 做法和原因见 [存取文件](/docs/research/dungeon-and-badges.md#存取文件)。
+// 这个文件不碰浏览器的接口，真正的存取由构造时传入的 SaveBackend 做，浏览器里用的是 IndexedDbBackend.ts。
+
+import { Signal } from '@shared/Signal';
+import { Bundle } from './Bundle';
+
+export interface SaveBackend {
+  // 读出全部文件：文件名和内容。
+  loadAll(): Promise<ReadonlyMap<string, string>>;
+  // 在一个事务里写进这些文件，值是 null 的删掉。要么全部成功，要么一个都没改并且抛错。
+  // 浏览器存储在读入以后被清空过时，改成写进 everything 返回的全部文件。
+  commit(
+    changes: ReadonlyMap<string, string | null>,
+    everything: () => ReadonlyMap<string, string>,
+  ): Promise<void>;
+}
+
+// 一个事务过了这么久还没有结果，就提示玩家。
+const SLOW_MS = 10_000;
+
+export class SaveStorage {
+  // 写进浏览器存储失败，或者很久没有结果时发出错误，以后又写成功时发出 null。界面用它提示玩家。
+  readonly failure = new Signal<Error | null>();
+
+  private readonly backend: SaveBackend;
+  // loadAll 成功以前是 null。
+  private files: Map<string, string> | null = null;
+  // 改过或者删掉、还没有写成功的文件名。内容在写的那一刻从 files 里取，所以总是最新的。
+  private readonly unsaved = new Set<string>();
+  private lastError: Error | null = null;
+
+  // 正在写的那一轮。同一时间只有一个事务，先后才不会乱。
+  private running: Promise<void> | null = null;
+  // 这一轮写完以后要不要再写一次。
+  private again = false;
+
+  constructor(backend: SaveBackend) {
+    this.backend = backend;
+  }
+
+  // 失败时抛错，可以再调用一次重试。成功以后不能再调用：再读会盖掉内存里还没写成功的内容。
+  async loadAll(): Promise<void> {
+    const loaded = await this.backend.loadAll();
+    if (this.files !== null) {
+      throw new Error('SaveStorage.loadAll：已经读过了。');
+    }
+    this.files = new Map(loaded);
+  }
+
+  newBundle(): Bundle {
+    return new Bundle();
+  }
+
+  // 只有文件不存在时返回 null，内容坏了时抛错。
+  read(name: string): Bundle | null {
+    const text = this.loadedFiles().get(name);
+    if (text === undefined) {
+      return null;
+    }
+    const bundle = Bundle.read(text);
+    if (bundle === null) {
+      throw new Error(`SaveStorage.read：文件 ${name} 的内容坏了。`);
+    }
+    return bundle;
+  }
+
+  // 返回只表示内存里已经更新，不表示已经写进浏览器存储。
+  write(name: string, bundle: Bundle): void {
+    const files = this.loadedFiles();
+    files.set(name, Bundle.write(bundle));
+    this.changed(name);
+  }
+
+  // 返回文件原来在不在。
+  delete(name: string): boolean {
+    const existed = this.loadedFiles().delete(name);
+    if (existed) {
+      this.changed(name);
+    }
+    return existed;
+  }
+
+  // 把读不出来的文件原样另存一份，再删掉原来的。
+  setAside(name: string): void {
+    const files = this.loadedFiles();
+    const text = files.get(name);
+    if (text === undefined) {
+      throw new Error(`SaveStorage.setAside：没有文件 ${name}。`);
+    }
+    let number = 1;
+    while (files.has(`${name}.damaged-${number}`)) {
+      number += 1;
+    }
+    const copy = `${name}.damaged-${number}`;
+    files.set(copy, text);
+    files.delete(name);
+    this.changed(copy);
+    this.changed(name);
+  }
+
+  // 等所有还没写成功的文件写完，包括以前失败的。仍然写不进去时抛错。
+  async flush(): Promise<void> {
+    // 写成功的通知里可能又写了文件，那不是失败，接着等。
+    do {
+      await this.save();
+    } while (this.lastError === null && this.unsaved.size > 0);
+    if (this.lastError !== null) {
+      throw this.lastError;
+    }
+  }
+
+  private loadedFiles(): Map<string, string> {
+    if (this.files === null) {
+      throw new Error('SaveStorage：还没有读入存档，不能读写。');
+    }
+    return this.files;
+  }
+
+  private changed(name: string): void {
+    this.unsaved.add(name);
+    void this.save();
+  }
+
+  private save(): Promise<void> {
+    this.again = true;
+    this.running ??= this.run();
+    return this.running;
+  }
+
+  // 不会抛错：失败记在 lastError 里，没写成功的文件名放回 unsaved，等下一次 save 重试。
+  private async run(): Promise<void> {
+    // 等当前这段同步代码执行完，这样接连写的游戏文件和关卡文件会进同一个事务。
+    await Promise.resolve();
+    while (this.again && this.unsaved.size > 0) {
+      this.again = false;
+      const names = [...this.unsaved];
+      this.unsaved.clear();
+      // 只提示，不另开事务：这一个以后仍然可能写成功，两个事务同时写，先后就乱了。
+      const slow = setTimeout(() => {
+        this.report(new Error('存档很久没有写完。'));
+      }, SLOW_MS);
+      try {
+        // 必须一个事务写完再开始下一个。
+        await this.backend.commit(this.latest(names), () => this.loadedFiles());
+        this.report(null);
+      } catch (error) {
+        for (const name of names) {
+          this.unsaved.add(name);
+        }
+        this.report(error instanceof Error ? error : new Error(String(error)));
+      } finally {
+        clearTimeout(slow);
+      }
+    }
+    // 和上面的判断之间不能有 await，否则中间调用的 save 会以为还在写，而实际没有人写。
+    this.running = null;
+  }
+
+  private latest(names: readonly string[]): Map<string, string | null> {
+    const files = this.loadedFiles();
+    return new Map(names.map((name) => [name, files.get(name) ?? null]));
+  }
+
+  private report(error: Error | null): void {
+    const recovered = error === null && this.lastError !== null;
+    this.lastError = error;
+    if (error !== null || recovered) {
+      // 放到外面执行：监听者抛错时，不能打断写存档。
+      queueMicrotask(() => {
+        this.failure.dispatch(error);
+      });
+    }
+  }
+}

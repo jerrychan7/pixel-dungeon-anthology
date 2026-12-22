@@ -2,6 +2,8 @@
 // 和原版写法不同的地方：对象的类型存登记过的编号，不存类名；私有的 get() 是静态方法 restore；
 // put(String, Enum) 叫 putEnum，因为枚举值在 TypeScript 里也是字符串；read 和 write 接受、返回文本，不接受流。
 
+import { NotRegisteredError } from '@shared/NotRegisteredError';
+
 // 和逻辑里的 Bundlable 方法相同，原版见 [Bundlable.java](/pd.ignore/original/PD-classes/com/watabou/utils/Bundlable.java)。
 // 平台服务不能 import 逻辑，所以在这里再声明一份。
 export interface StoredObject {
@@ -143,6 +145,7 @@ export class Bundle {
   }
 
   // 任何一步出错都返回 null，包括对象自己的 restoreFromBundle 抛出的错误，和原版一样。
+  // 漏登记的错误除外，继续往外抛：那是程序写错，返回 null 会让对象不声不响地从存档里消失。
   private static restore(bundle: Bundle): StoredObject | null {
     try {
       const id = bundle.getString(Bundle.CLASS_NAME);
@@ -153,7 +156,10 @@ export class Bundle {
       const object = new cl();
       object.restoreFromBundle(bundle);
       return object;
-    } catch {
+    } catch (error) {
+      if (error instanceof NotRegisteredError) {
+        throw error;
+      }
       return null;
     }
   }
