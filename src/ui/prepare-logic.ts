@@ -1,0 +1,45 @@
+// 打开存档以后、进游戏以前，让规则代码能用起来。
+
+import { Badges } from '@logic/Badges';
+import { DungeonSaves } from '@logic/DungeonSaves';
+import { connect } from '@logic/outside';
+import { registerAll, storedClasses } from '@logic/register-all';
+import { Bundle } from '@platform/Bundle';
+import { Random } from '@platform/Random';
+import type { SaveStorage } from '@platform/SaveStorage';
+import { version } from '../../package.json';
+import { gameOutput } from './game-output';
+
+// 和 Badges.ts 里的文件名一致。
+const BADGES_FILE = 'badges.dat';
+
+// 徽章文件坏了时先另存一份，再从空的开始，见 [文件坏了](/docs/research/dungeon-and-badges.md#文件坏了)。
+function loadBadges(saves: SaveStorage): void {
+  try {
+    Badges.loadGlobal();
+  } catch (error) {
+    console.error('徽章文件读不出来，另存一份以后重新开始', error);
+    saves.setAside(BADGES_FILE);
+    Badges.loadGlobal();
+  }
+}
+
+/** 整个页面只能调用一次：类的编号登记两次会抛错。 */
+export function prepareLogic(saves: SaveStorage): void {
+  registerAll();
+  for (const entry of storedClasses()) {
+    if (entry.restorable) {
+      Bundle.addClass(entry.cl, entry.id);
+    } else {
+      Bundle.addClassWithoutRestore(entry.cl, entry.id);
+    }
+  }
+  connect({
+    random: new Random(),
+    clock: { now: () => Date.now(), hour: () => new Date().getHours() },
+    files: saves,
+    output: gameOutput,
+  });
+  DungeonSaves.version = version;
+  loadBadges(saves);
+}

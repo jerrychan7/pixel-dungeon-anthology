@@ -1,0 +1,122 @@
+import { beforeEach, expect, test, vi, type Mock } from 'vitest';
+import { UnsupportedBrowserError } from '@platform/SaveOpener';
+import { createStartup, SLOW_MS, type StartupState, type StartupSteps } from './startup';
+
+let states: StartupState[];
+type Progress = (done: number, total: number) => void;
+
+let openSaves: Mock<() => Promise<string | null>>;
+let prepare: Mock<(saves: string) => void>;
+let loadImages: Mock<(onProgress: Progress) => Promise<void>>;
+let steps: StartupSteps<string>;
+
+beforeEach(() => {
+  states = [];
+  openSaves = vi.fn(() => Promise.resolve<string | null>('saves'));
+  prepare = vi.fn();
+  loadImages = vi.fn((onProgress: Progress) => {
+    onProgress(1, 2);
+    return Promise.resolve();
+  });
+  steps = { openSaves, prepare, loadImages };
+  vi.spyOn(console, 'error').mockImplementation(() => {});
+});
+
+const start = () => createStartup(steps, (state) => states.push(state));
+const last = () => states.at(-1);
+
+test('依次打开存档、准备、载入图片', async () => {
+  await start()();
+
+  expect(states).toEqual([
+    { phase: 'opening' },
+    { phase: 'loading', done: 1, total: 2 },
+    { phase: 'ready' },
+  ]);
+  expect(prepare).toHaveBeenCalledExactlyOnceWith('saves');
+});
+
+test('另一个标签页开着时可以重试，不往下做', async () => {
+  openSaves.mockResolvedValueOnce(null);
+  const run = start();
+
+  await run();
+
+  expect(last()).toMatchObject({ phase: 'failed', retry: true });
+  expect(prepare).not.toHaveBeenCalled();
+
+  await run();
+  expect(last()).toEqual({ phase: 'ready' });
+});
+
+test.each([
+  ['浏览器不支持', new UnsupportedBrowserError('缺接口'), false],
+  ['读入失败', new Error('磁盘坏了'), true],
+])('%s', async (_, error, retry) => {
+  openSaves.mockRejectedValueOnce(error);
+
+  await start()();
+
+  expect(last()).toMatchObject({ phase: 'failed', retry, detail: error.message });
+});
+
+test('准备失败时不能重试', async () => {
+  prepare.mockImplementationOnce(() => {
+    throw new Error('漏登记');
+  });
+
+  await start()();
+
+  expect(last()).toMatchObject({ phase: 'failed', retry: false });
+  expect(loadImages).not.toHaveBeenCalled();
+});
+
+test('图片失败后重试，不重复准备', async () => {
+  loadImages.mockRejectedValueOnce(new Error('404'));
+  const run = start();
+
+  await run();
+  expect(last()).toMatchObject({ phase: 'failed', retry: true, detail: '404' });
+
+  await run();
+  expect(last()).toEqual({ phase: 'ready' });
+  expect(prepare).toHaveBeenCalledOnce();
+});
+
+test('正在启动时再调用什么也不做', async () => {
+  const run = start();
+
+  await Promise.all([run(), run()]);
+
+  expect(openSaves).toHaveBeenCalledOnce();
+});
+
+test('很久没有结果时提示，不另开一次读取，有结果以后照常往下', async () => {
+  vi.useFakeTimers();
+  const opened = Promise.withResolvers<string | null>();
+  openSaves.mockReturnValueOnce(opened.promise);
+  const loaded = Promise.withResolvers<undefined>();
+  loadImages.mockImplementationOnce((onProgress) => {
+    onProgress(0, 2);
+    return loaded.promise;
+  });
+  const run = start();
+  const done = run();
+
+  await vi.advanceTimersByTimeAsync(SLOW_MS);
+  expect(last()).toEqual({ phase: 'opening', slow: true });
+  await run();
+  expect(openSaves).toHaveBeenCalledOnce();
+
+  opened.resolve('saves');
+  await vi.advanceTimersByTimeAsync(SLOW_MS - 1);
+  expect(last()).toEqual({ phase: 'loading', done: 0, total: 2 });
+  await vi.advanceTimersByTimeAsync(1);
+  expect(last()).toEqual({ phase: 'loading', done: 0, total: 2, slow: true });
+
+  loaded.resolve(undefined);
+  await done;
+  expect(last()).toEqual({ phase: 'ready' });
+  expect(vi.getTimerCount()).toBe(0);
+  vi.useRealTimers();
+});

@@ -37,12 +37,16 @@ function observe(observer: ResizeObserver, canvas: HTMLCanvasElement): void {
 
 /**
  * 开始每帧调用 game.onDrawFrame，返回停止的函数。
- * 页面在后台时不画；一帧里抛了错就停下，不再画后面的帧，错误照常报给浏览器。
+ * 页面在后台时不画；一帧里抛了错就停下，不再画后面的帧，调用 onError，错误照常报给浏览器。
  *
  * 画布在页面上占的宽高必须由 CSS 定，不能让它跟着画布自己的 width、height 走：
  * 这里按显示的大小改那两个属性，密度大于 1 时，改完显示得更大，又会再改，越变越大。
  */
-export function runGame(game: Game, canvas: HTMLCanvasElement): () => void {
+export function runGame(
+  game: Game,
+  canvas: HTMLCanvasElement,
+  onError: (error: unknown) => void = () => {},
+): () => void {
   let frame: number | null = null;
   let stopped = false;
   // 浏览器最近一次通知的尺寸，和已经用上的尺寸。
@@ -98,6 +102,7 @@ export function runGame(game: Game, canvas: HTMLCanvasElement): () => void {
       }
     } catch (error) {
       stop();
+      onError(error);
       throw error;
     }
     // 这一帧里可能已经调用了停止。

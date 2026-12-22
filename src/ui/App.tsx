@@ -1,14 +1,128 @@
 /**
- * 占位页面。
+ * 应用的最外层：启动过程中显示进度和失败原因，启动完成后放上画布。
  *
- * 项目还没有可玩的内容，这里先只显示名字和一句说明，用来确认整条链路是通的：
- * 开发服务器能编译，页面能显示。
+ * 地牢场景和各个页面还没写好，画布里现在是占位场景。
  */
+import { createSignal, Match, onSettled, Switch } from 'solid-js';
+import { decodeImage, readPixels } from '@platform/browser-images';
+import { openBrowserSaves } from '@platform/browser-saves';
+import type { SaveStorage } from '@platform/SaveStorage';
+import { ImageStore } from '@render/textures/ImageStore';
+import { ASSET_PATH } from './asset-path';
+import { startGame } from './game-view';
+import { imageNames } from './image-names';
+import { prepareLogic } from './prepare-logic';
+import { createStartup, failed, type StartupState } from './startup';
+
 export default function App() {
+  const [state, setState] = createSignal<StartupState>({ phase: 'opening' });
+  const [saveWarning, setSaveWarning] = createSignal(false);
+
+  const images = new ImageStore<ImageBitmap>({
+    decode: (name) => decodeImage(`${import.meta.env.BASE_URL}${ASSET_PATH}${name}`),
+    readPixels,
+  });
+  const start = createStartup<SaveStorage>(
+    {
+      openSaves: openBrowserSaves,
+      prepare: (saves) => {
+        // 参数是 null 表示以前没写成功的内容已经写进去了。
+        saves.failure.add({
+          onSignal: (error) => {
+            setSaveWarning(error !== null);
+          },
+        });
+        prepareLogic(saves);
+      },
+      loadImages: (onProgress) => images.load(imageNames(), onProgress),
+    },
+    setState,
+  );
+  const begin = () => {
+    start().catch((error: unknown) => {
+      console.error(error);
+      setState(failed('游戏启动失败，请刷新页面。', error, false));
+    });
+  };
+  onSettled(begin);
+
+  function GameCanvas() {
+    let canvas: HTMLCanvasElement | undefined;
+    onSettled(() => {
+      if (canvas === undefined) {
+        return undefined;
+      }
+      try {
+        // 运行中的错误由 runGame 照常抛给浏览器，控制台里有，这里不再打印。
+        return startGame(canvas, images, (error) => {
+          setState(failed('画面出错，请刷新页面。', error, false));
+        });
+      } catch (error) {
+        console.error(error);
+        setState(failed('画面启动失败。', error, false));
+        return undefined;
+      }
+    });
+    return (
+      <canvas
+        class="game-canvas"
+        ref={(element: HTMLCanvasElement) => {
+          canvas = element;
+        }}
+      />
+    );
+  }
+
+  const slow = () => {
+    const current = state();
+    return (current.phase === 'opening' || current.phase === 'loading') && current.slow === true;
+  };
+  const failure = () => {
+    const current = state();
+    return current.phase === 'failed' ? current : null;
+  };
+  const progress = () => {
+    const current = state();
+    return current.phase === 'loading' ? current : null;
+  };
+
   return (
-    <main>
-      <h1>Pixel Dungeon Anthology: Web Edition</h1>
-      <p>像素地牢合集·网页版。项目还在搭建中，暂时没有可玩的内容。</p>
-    </main>
+    <>
+      <Switch>
+        <Match when={state().phase === 'ready'}>
+          <GameCanvas />
+        </Match>
+        <Match when={state().phase === 'opening'}>
+          <main>
+            <p role="status">正在读存档……</p>
+          </main>
+        </Match>
+        <Match when={progress()}>
+          {(current) => (
+            <main>
+              <p role="status">正在载入图片</p>
+              <progress value={current().done} max={current().total} aria-label="载入图片的进度" />
+            </main>
+          )}
+        </Match>
+        <Match when={failure()}>
+          {(current) => (
+            <main>
+              <p role="alert">{current().message}</p>
+              <p>{current().detail}</p>
+              <button type="button" hidden={!current().retry} onClick={begin}>
+                重试
+              </button>
+            </main>
+          )}
+        </Match>
+      </Switch>
+      <p class="slow-hint" role="status" hidden={!slow()}>
+        用了很久还没有结果。可以接着等，或者刷新页面。
+      </p>
+      <p class="save-warning" role="alert" hidden={!saveWarning()}>
+        存档没有写成功，现在关掉页面会丢进度。
+      </p>
+    </>
   );
 }

@@ -1,10 +1,19 @@
 import { fileURLToPath } from 'node:url';
 import solid from '@solidjs/vite-plugin';
 import { defineConfig } from 'vitest/config';
+import { fullReload } from './scripts/full-reload.ts';
+import { originalAssets } from './scripts/original-assets.ts';
 
 export default defineConfig({
   // 界面用 Solid 2 写，代码里嵌的页面结构由这个插件在构建时转换。
-  plugins: [solid()],
+  // originalAssets 在开发服务器上提供原版的图片和声音；fullReload 让一部分改动整页刷新。
+  plugins: [
+    solid(),
+    fullReload(),
+    originalAssets(
+      fileURLToPath(new URL('./pd.ignore/original/pixel-dungeon/assets', import.meta.url)),
+    ),
+  ],
   resolve: {
     // 六个部分的导入别名，和 tsconfig.json 的 compilerOptions.paths 保持一致。
     alias: {

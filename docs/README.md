@@ -56,5 +56,6 @@
 | [research/html-windows.md](research/html-windows.md) | HTML 界面：全部窗口 |
 | [research/game-scene.md](research/game-scene.md) | 地牢画面：镜头、图层、点格子、地砖、迷雾、血条，事件由谁处理 |
 | [research/common-logic-parts.md](research/common-logic-parts.md) | 各类共用的逻辑文件：登记表、事件、等待、问题、重置，对应原版哪些代码 |
+| [research/audio.md](research/audio.md) | 声音和背景音乐：在哪里放，音量、音高和左右声道，网页版怎样放 |
 | [research/noosa-scene-graph.md](research/noosa-scene-graph.md) | 引擎的场景树、动画、镜头和粒子怎样工作 |
 | [roadmap.md](roadmap.md) | 接下来要做的事 |

@@ -63,7 +63,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-function start(): () => void {
+function start(onError?: (error: unknown) => void): () => void {
   const game = new Game({
     switchRequestedScene: () => {},
     update: () => {
@@ -82,7 +82,7 @@ function start(): () => void {
     log.push('resume');
     resume();
   });
-  return runGame(game, canvas);
+  return runGame(game, canvas, onError);
 }
 
 function runFrame(): void {
@@ -251,15 +251,18 @@ test('在一帧里调用停止，后面不再画', () => {
   expect(frames.size).toBe(0);
 });
 
-test('一帧里抛了错就停下，错误照常抛出', () => {
-  start();
+test('一帧里抛了错就停下，告诉调用方，错误照常抛出', () => {
+  const onError = vi.fn<(error: unknown) => void>();
+  start(onError);
   giveSize(1, 1);
+  const broken = new Error('坏的');
   onUpdate = () => {
-    throw new Error('坏的');
+    throw broken;
   };
   expect(() => {
     runFrame();
   }).toThrow('坏的');
+  expect(onError).toHaveBeenCalledExactlyOnceWith(broken);
   expect(frames.size).toBe(0);
   expect(disconnected).toBe(true);
   setVisibility('visible');
