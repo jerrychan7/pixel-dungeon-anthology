@@ -260,3 +260,59 @@ describe('文档整篇检查', () => {
     expect(result.stdout).toContain('0 个错误');
   }, 60_000);
 });
+
+describe('check：只核对给定的几个文件', () => {
+  beforeEach(() => {
+    write('upstream.lock.json', '{}\n');
+    write('docs/README.md', '# 文档\n\n| 文件 | 一句话 |\n|---|---|\n');
+    write('docs/a.md', '# a\n[没有](nope.md)\n');
+    write('docs/b.md', '# b\n[锚点](a.md#a)\n');
+    write('src/x.ts', '// [没有](/docs/gone.md)\nexport const x = 1;\n');
+  });
+
+  it('只报给定文件里的问题，每一行都和全量核对里的相同；没给的文件和索引表不报', () => {
+    const all = run();
+    const some = run('check', 'docs/a.md', 'src/x.ts');
+    expect(some.status).toBe(1);
+    const lines = some.stdout.split('\n').filter((line) => line.includes('  ← '));
+    expect(lines).toEqual([
+      'docs/a.md:2:1  目标不存在：docs/nope.md  ← [没有](nope.md)',
+      'src/x.ts:1:4  目标不存在：docs/gone.md  ← // [没有](/docs/gone.md)',
+    ]);
+    for (const line of lines) expect(all.stdout).toContain(line);
+    expect(all.stdout).toContain('索引表缺少：docs/a.md');
+    expect(some.stdout).toContain(
+      '检查了 1 份文档、1 份源码，共 2 条引用（跳过 0 条外链）：2 个错误',
+    );
+  }, 60_000);
+
+  it('给定的文件没有问题时退出码 0，别的文件有错也不影响；同一个文件写两次只核对一次', () => {
+    const result = run('--', 'check', 'docs/b.md', './docs/b.md');
+    expect(result.status).toBe(0);
+    expect(result.stdout).toContain('检查了 1 份文档、0 份源码，共 1 条引用');
+  }, 60_000);
+
+  it('给的是 docs/README.md 时，索引表按仓库里的全部文档核对', () => {
+    const result = run('check', 'docs/README.md');
+    expect(result.status).toBe(1);
+    expect(result.stdout).toContain('索引表缺少：docs/a.md');
+    expect(result.stdout).toContain('索引表缺少：docs/b.md');
+    expect(result.stdout).not.toContain('目标不存在');
+  }, 60_000);
+
+  it('文件不存在或不在检查范围里：每个都说明，什么都不核对，退出码 1', () => {
+    write('scripts/y.ts', 'export {};\n');
+    const result = run('check', 'docs/a.md', 'docs/none.md', 'scripts/y.ts', 'docs');
+    expect(result.status).toBe(1);
+    expect(result.stdout).toBe('');
+    expect(result.stderr).toContain('文件不存在：docs/none.md');
+    expect(result.stderr).toContain('不在检查范围里：scripts/y.ts');
+    expect(result.stderr).toContain('不在检查范围里：docs。');
+  }, 60_000);
+
+  it('不给文件、给了 --strict 或不支持的选项：用法不对，退出码 2', () => {
+    expect(run('check').stderr).toContain('用法：');
+    for (const args of [[], ['docs/a.md', '--strict'], ['docs/a.md', '--json']])
+      expect(run('check', ...args).status).toBe(2);
+  }, 60_000);
+});

@@ -29,6 +29,7 @@ import {
 
 export const USAGE = [
   '用法：node scripts/check-refs.ts [--strict]                     全量核对',
+  '      node scripts/check-refs.ts check <文件…>                   只核对给定的几个文件，报告格式和全量核对相同',
   '      node scripts/check-refs.ts headings <md 文件>              列出标题与锚点',
   '      node scripts/check-refs.ts outline <md 文件>               小节树：缩进 = level-1 个两空格，行尾 (路径#锚点)',
   '      node scripts/check-refs.ts section <md 文件[#锚点]|#L起[-L止]>   打印该节（含子节）或这一段行',
@@ -36,7 +37,7 @@ export const USAGE = [
   '      node scripts/check-refs.ts unused [--json]                 没被引用的文档，以及入口文档有哪些',
   '      node scripts/check-refs.ts coverage [仓库] [--json]       pd.ignore/ 下各仓库有多少 Java 文件、文件里有多少成员被调研文档指到；给仓库名时列出没被引用的文件和没被指到的成员',
   '      node scripts/check-refs.ts explore <关键词> [--limit N] [--json]   按小节搜，默认 10 条',
-  '说明：find 的路径按仓库根算；outline、section 的路径按当前目录算；--json 用于 find、unused、coverage、explore；--limit 只用于 explore。',
+  '说明：find 的路径按仓库根算；check、outline、section 的路径按当前目录算；--json 用于 find、unused、coverage、explore；--limit 只用于 explore。',
 ].join('\n');
 
 export const QUERY_COMMANDS: ReadonlySet<string> = new Set([

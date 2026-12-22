@@ -2,6 +2,7 @@
 // 查询子命令用同一套解析回答「谁引用了它」「哪份文档没人引用」「上游 Java 被引用了多少」。
 // 子命令的入口与参数解析改写自 stardew.edit 的 md-graph，输出格式按本仓库的约定。
 // 用法：node scripts/check-refs.ts [--strict]                     全量核对
+//       node scripts/check-refs.ts check <文件…>                   只核对给定的几个文件，报告格式和全量核对相同
 //       node scripts/check-refs.ts headings <md 文件>              列出标题与锚点
 //       node scripts/check-refs.ts outline <md 文件>               小节树：缩进 = level-1 个两空格，行尾 (路径#锚点)
 //       node scripts/check-refs.ts section <md 文件[#锚点]|#L起[-L止]>   打印该节文本或这一段行
@@ -10,8 +11,8 @@
 //       node scripts/check-refs.ts coverage [仓库] [--json]         pd.ignore/ 下各仓库有多少 Java 文件、文件里有多少成员被调研文档指到；给仓库名时列出没被引用的文件和没被指到的成员
 //       node scripts/check-refs.ts explore <关键词> [--limit N] [--json]   按小节搜，默认 10 条
 // 查询结果不落文件。非 --json 时每行一条，位置写成 文件:行:列，文档的小节写成 路径#锚点。
-import { existsSync, readFileSync, statSync } from 'node:fs';
-import { join } from 'node:path';
+import { existsSync, readFileSync, realpathSync, statSync } from 'node:fs';
+import { join, resolve } from 'node:path';
 import { headingProblems, indexProblems, type DocProblem } from './lib/refs/doc-checks.ts';
 import {
   headNote,
@@ -29,14 +30,15 @@ import {
   type SymbolRange,
 } from './lib/refs/codegraph.ts';
 import { hasSymbolItems, lineItem, splitItems, symbolItem } from './lib/refs/items.ts';
-import { analyzeMarkdown, cleanLinkTarget } from './lib/refs/markdown.ts';
+import { analyzeMarkdown, cleanLinkTarget, type MdInfo } from './lib/refs/markdown.ts';
 import { analyzeTs } from './lib/refs/ts-comments.ts';
 import {
   contentHash,
   indexPathOf,
   locateRepo,
-  gitShow,
-  gitType,
+  type GitObject,
+  gitObject,
+  gitObjects,
   loadLock,
   ORIGINAL_DIR,
   pinnedState,
@@ -46,8 +48,8 @@ import {
   type PinnedState,
 } from './lib/refs/lock.ts';
 import { repoRelOf, resolveExistingPath } from './lib/refs/paths.ts';
-import { QUERY_COMMANDS, runQuery, USAGE } from './lib/refs/query-cli.ts';
-import { resolveLinkTarget, scanSource } from './lib/refs/links.ts';
+import { parseQueryArgs, QUERY_COMMANDS, runQuery, USAGE } from './lib/refs/query-cli.ts';
+import { resolveLinkTarget, scanSource, type SourceScan } from './lib/refs/links.ts';
 import { listMarkdown, listSource } from './lib/refs/scan.ts';
 
 interface Where {
@@ -78,6 +80,15 @@ interface Ctx {
   readonly indexErrors: string[];
   readonly gitCache: Map<string, PinnedState>;
   readonly reportedGit: Set<string>;
+  /** 引用到的上游文件，按仓库键分组：第一次查一个仓库时，用一个 git 进程把这些路径一起查完。 */
+  readonly pinnedPaths: Map<string, Set<string>>;
+  /** 查过的钉住提交里的对象：仓库键 → 仓库里的路径 → 对象。 */
+  readonly pinnedObjects: Map<string, Map<string, GitObject>>;
+  /** 读过的本仓库文件，键是绝对路径。 */
+  readonly localTexts: Map<string, string>;
+  /** 文件内容对应的行数和标题锚点。同一份文件常被引用几百次，只算一次。 */
+  readonly lineCounts: Map<string, number>;
+  readonly anchorsByText: Map<string, Set<string>>;
   readonly hashCache: Map<string, HashState>;
   readonly hashProblems: Set<string>;
   /** 按变体匹配到目标时的警告；不影响退出码。 */
@@ -87,6 +98,20 @@ interface Ctx {
   sources: number;
   links: number;
   external: number;
+}
+
+/** 一份要核对的文档，已经读出来并解析过。 */
+interface MarkdownFile {
+  readonly fileAbs: string;
+  readonly text: string;
+  readonly info: MdInfo;
+}
+
+/** 一份要核对的源码，已经读出来并解析过。 */
+interface SourceCode {
+  readonly fileAbs: string;
+  readonly text: string;
+  readonly scan: SourceScan;
 }
 
 /** 索引与钉住提交的内容是否一致。skip 表示索引打不开，已经按根记过错误。 */
@@ -102,6 +127,7 @@ async function runCommand(repoRoot: string, args: readonly string[]): Promise<nu
     console.error('--strict 只用于全量核对，不能和查询命令一起用。');
     return 2;
   }
+  if (command === 'check') return checkFiles(repoRoot, rest);
   if (QUERY_COMMANDS.has(command)) return runQuery(repoRoot, command, rest);
   return usageError();
 }
@@ -127,6 +153,56 @@ try {
 }
 
 async function checkAll(repoRoot: string, strict: boolean): Promise<number> {
+  const markdown = listMarkdown(repoRoot);
+  return runCheck(repoRoot, strict, markdown, markdown, listSource(repoRoot));
+}
+
+/**
+ * 只核对给定的几个文件。路径按当前目录算，只收全量核对会检查的文件。
+ * 有一个文件找不到或不在检查范围里就什么都不核对，退出码 1，免得漏看了那一个还以为都核对过了。
+ */
+async function checkFiles(repoRoot: string, args: readonly string[]): Promise<number> {
+  const parsed = parseQueryArgs('check', args);
+  if (!parsed.ok) {
+    console.error(parsed.message);
+    return 2;
+  }
+  if (parsed.positional.length === 0) return usageError();
+  const markdown = listMarkdown(repoRoot);
+  const source = listSource(repoRoot);
+  // 扫描按真实路径收文件，这里也按真实路径比，给的是符号链接时照样对得上。
+  const inScope = new Set([...markdown, ...source].map((file) => realpathSync(file)));
+  const wanted = new Set<string>();
+  let rejected = false;
+  for (const arg of parsed.positional) {
+    const abs = resolve(process.cwd(), arg);
+    if (!existsSync(abs)) {
+      console.error(`文件不存在：${arg}`);
+      rejected = true;
+      continue;
+    }
+    const real = realpathSync(abs);
+    if (inScope.has(real)) wanted.add(real);
+    else {
+      console.error(
+        `不在检查范围里：${arg}。只核对 docs/ 下和仓库根级的 .md、src/ 下的 .ts 与 .tsx。`,
+      );
+      rejected = true;
+    }
+  }
+  if (rejected) return 1;
+  const isWanted = (file: string): boolean => wanted.has(realpathSync(file));
+  return runCheck(repoRoot, false, markdown, markdown.filter(isWanted), source.filter(isWanted));
+}
+
+/** 核对 markdownFiles 和 sourceFiles 并打印报告。allMarkdown 是仓库里的全部文档，核对 docs/README.md 的索引表要用。 */
+async function runCheck(
+  repoRoot: string,
+  strict: boolean,
+  allMarkdown: readonly string[],
+  markdownFiles: readonly string[],
+  sourceFiles: readonly string[],
+): Promise<number> {
   const ctx: Ctx = {
     repoRoot,
     strict,
@@ -140,6 +216,11 @@ async function checkAll(repoRoot: string, strict: boolean): Promise<number> {
     indexErrors: [],
     gitCache: new Map(),
     reportedGit: new Set(),
+    pinnedPaths: new Map(),
+    pinnedObjects: new Map(),
+    localTexts: new Map(),
+    lineCounts: new Map(),
+    anchorsByText: new Map(),
     hashCache: new Map(),
     hashProblems: new Set(),
     variantWarnings: [],
@@ -149,12 +230,22 @@ async function checkAll(repoRoot: string, strict: boolean): Promise<number> {
     links: 0,
     external: 0,
   };
-  await prepareSymbols(ctx);
+  // 每个文件只读一次、只解析一次：先收集要用哪些索引、要查哪些上游文件，再逐条核对，两步用的是同一份内容。
+  const markdown = markdownFiles.map((fileAbs): MarkdownFile => {
+    const text = readFileSync(fileAbs, 'utf8');
+    return { fileAbs, text, info: analyzeMarkdown(text) };
+  });
+  const sources = sourceFiles.map((fileAbs): SourceCode => {
+    const text = readFileSync(fileAbs, 'utf8');
+    return { fileAbs, text, scan: scanSource(fileAbs, text) };
+  });
+  await prepareSymbols(ctx, markdown, sources);
   try {
-    const markdown = listMarkdown(repoRoot);
     for (const file of markdown) checkMarkdown(ctx, file);
-    checkDocIndex(ctx, markdown);
-    for (const file of listSource(repoRoot)) checkSource(ctx, file);
+    const readme = join(repoRoot, 'docs', 'README.md');
+    if (markdownFiles === allMarkdown || markdownFiles.includes(readme))
+      checkDocIndex(ctx, allMarkdown);
+    for (const file of sources) checkSource(ctx, file);
   } finally {
     for (const index of ctx.indexes.values()) {
       try {
@@ -169,9 +260,7 @@ async function checkAll(repoRoot: string, strict: boolean): Promise<number> {
   return strict && ctx.missingRepos.size > 0 ? 1 : 0;
 }
 
-function checkMarkdown(ctx: Ctx, fileAbs: string): void {
-  const text = readFileSync(fileAbs, 'utf8');
-  const info = analyzeMarkdown(text);
+function checkMarkdown(ctx: Ctx, { fileAbs, text, info }: MarkdownFile): void {
   ctx.mdCache.set(fileAbs, info.acceptedAnchors);
   ctx.docs += 1;
   const rawLines = text.split(/\r\n|\r|\n/);
@@ -219,9 +308,7 @@ function reportProblems(
     );
 }
 
-function checkSource(ctx: Ctx, fileAbs: string): void {
-  const text = readFileSync(fileAbs, 'utf8');
-  const scan = scanSource(fileAbs, text);
+function checkSource(ctx: Ctx, { fileAbs, text, scan }: SourceCode): void {
   ctx.sources += 1;
   if (scan.diagnostics > 0) {
     fail(ctx, { fileAbs, line: 1, col: 1, source: '' }, '源码解析失败，跳过该文件的引用核对');
@@ -338,19 +425,15 @@ function checkPinned(ctx: Ctx, where: Where, repoRel: string, fragment: string):
     ctx.indexErrors.push(`${pin.repoKey}：读取 git 状态失败：${state.message}`);
     return;
   }
-  const type =
-    pin.filePath.length === 0 ? 'tree' : gitType(pin.repoPath, entry.commit, pin.filePath);
+  const { type, content } =
+    pin.filePath.length === 0
+      ? { type: 'tree', content: null }
+      : pinnedObject(ctx, pin, entry.commit);
   if (type === 'tree' || type === 'commit') {
     // 目录只检查存在，不要求提交状态；目录不能带片段。
     requireNoFragment(ctx, where, repoRel, fragment);
     return;
   }
-  if (type === null) {
-    checkPinState(ctx, where, pin, entry.commit, state);
-    reportMissingPath(ctx, where, pin, entry.commit);
-    return;
-  }
-  const content = gitShow(pin.repoPath, entry.commit, pin.filePath);
   if (content === null) {
     checkPinState(ctx, where, pin, entry.commit, state);
     reportMissingPath(ctx, where, pin, entry.commit);
@@ -367,6 +450,21 @@ function checkPinned(ctx: Ctx, where: Where, repoRel: string, fragment: string):
     { rel: pin.filePath, symbolsRel: repoRel, skipSymbols },
     fragment,
   );
+}
+
+/** 钉住提交里这个目标是什么、内容是什么。第一次查一个仓库时，把这次核对引用到的该仓库的文件一起查完。 */
+function pinnedObject(ctx: Ctx, pin: PinTarget, commit: string): GitObject {
+  let objects = ctx.pinnedObjects.get(pin.repoKey);
+  if (objects === undefined) {
+    objects = gitObjects(pin.repoPath, commit, [...(ctx.pinnedPaths.get(pin.repoKey) ?? [])]);
+    ctx.pinnedObjects.set(pin.repoKey, objects);
+  }
+  let object = objects.get(pin.filePath);
+  if (object === undefined) {
+    object = gitObject(pin.repoPath, commit, pin.filePath);
+    objects.set(pin.filePath, object);
+  }
+  return object;
 }
 
 /** 文件目标才核对 HEAD 与工作区；对不上时最多每个仓库报一次（索引那一句已经带过工作区现在的提交时，HEAD 不再另报）。 */
@@ -464,12 +562,27 @@ function reportHashProblem(ctx: Ctx, where: Where, pin: PinTarget, state: HashSt
   ctx.hashProblems.add(pin.key);
 }
 
-function collectJavaTargets(ctx: Ctx): Map<string, PinTarget[]> {
+/** 目标是上游仓库里的文件或目录时，记进 ctx.pinnedPaths。 */
+function addPinnedPath(ctx: Ctx, repoRel: string | undefined): void {
+  const upstream = splitUpstreamPath(repoRel ?? '');
+  if (upstream === null || upstream.filePath.length === 0) return;
+  const paths = ctx.pinnedPaths.get(upstream.repoKey) ?? new Set();
+  paths.add(upstream.filePath);
+  ctx.pinnedPaths.set(upstream.repoKey, paths);
+}
+
+/** 按索引目录分组列出要查符号的 Java 文件；顺带把引用到的上游文件都记进 ctx.pinnedPaths。 */
+function collectTargets(
+  ctx: Ctx,
+  markdown: readonly MarkdownFile[],
+  sources: readonly SourceCode[],
+): Map<string, PinTarget[]> {
   const seen = new Set<string>();
   const byRoot = new Map<string, PinTarget[]>();
   const collect = (fileAbs: string, rawTarget: string): void => {
     const resolved = resolveLinkTarget(repoRelOf(ctx.repoRoot, fileAbs), rawTarget);
     if (resolved.external) return;
+    addPinnedPath(ctx, resolved.repoRel);
     // 只有带符号项的 Java 引用才需要索引；纯行号段的引用只按钉住提交的文本核对。
     if (!hasSymbolItems(resolved.anchor ?? '')) return;
     const repoRel = resolved.repoRel;
@@ -489,18 +602,19 @@ function collectJavaTargets(ctx: Ctx): Map<string, PinTarget[]> {
     list.push(pin);
     byRoot.set(pin.indexRoot, list);
   };
-  for (const file of listMarkdown(ctx.repoRoot)) {
-    const info = analyzeMarkdown(readFileSync(file, 'utf8'));
-    for (const link of info.links) collect(file, link.target);
-  }
-  for (const file of listSource(ctx.repoRoot))
-    for (const link of scanSource(file, readFileSync(file, 'utf8')).links)
-      collect(file, link.target);
+  for (const file of markdown)
+    for (const link of file.info.links) collect(file.fileAbs, link.target);
+  for (const file of sources)
+    for (const link of file.scan.links) collect(file.fileAbs, link.target);
   return byRoot;
 }
 
-async function prepareSymbols(ctx: Ctx): Promise<void> {
-  const byRoot = collectJavaTargets(ctx);
+async function prepareSymbols(
+  ctx: Ctx,
+  markdown: readonly MarkdownFile[],
+  sources: readonly SourceCode[],
+): Promise<void> {
+  const byRoot = collectTargets(ctx, markdown, sources);
   const roots = [...byRoot.entries()].sort(([left], [right]) => (left < right ? -1 : 1));
   for (const [indexRoot, targets] of roots) {
     try {
@@ -534,7 +648,7 @@ function javaHashState(ctx: Ctx, pin: PinTarget, commit: string): HashState {
   if (index === undefined) {
     state = 'skip';
   } else {
-    const content = gitShow(pin.repoPath, commit, pin.filePath);
+    const { content } = pinnedObject(ctx, pin, commit);
     const hash = index.contentHash(pin.codegraphRel);
     if (content === null || hash === undefined) state = 'unavailable';
     else state = contentHash(content) === hash ? 'ok' : 'mismatch';
@@ -559,7 +673,15 @@ function checkLocal(ctx: Ctx, where: Where, repoRel: string, fragment: string): 
     if (fragment.trim().length > 0) fail(ctx, where, `目录不能带片段：${repoRel}`);
     return;
   }
-  checkContent(ctx, where, readFileSync(abs, 'utf8'), { rel: found.repoRel }, fragment);
+  checkContent(ctx, where, localText(ctx, abs), { rel: found.repoRel }, fragment);
+}
+
+function localText(ctx: Ctx, abs: string): string {
+  const cached = ctx.localTexts.get(abs);
+  if (cached !== undefined) return cached;
+  const text = readFileSync(abs, 'utf8');
+  ctx.localTexts.set(abs, text);
+  return text;
 }
 
 interface ContentTarget {
@@ -579,8 +701,7 @@ function checkContent(
   const kind = kindOf(targetRel);
   if (fragment.trim().length === 0) return;
   if (kind === 'md') {
-    const anchors =
-      ctx.mdCache.get(join(ctx.repoRoot, targetRel)) ?? analyzeMarkdown(content).acceptedAnchors;
+    const anchors = ctx.mdCache.get(join(ctx.repoRoot, targetRel)) ?? anchorsOf(ctx, content);
     checkAnchorItems(ctx, where, fragment, anchors);
     return;
   }
@@ -599,7 +720,7 @@ function checkContent(
       ? javaSymbolsOf(ctx, where, target, fragment)
       : declarationsOf(ctx, targetRel, content);
   if (symbols === undefined) return;
-  const parsed = { lineCount: countLines(content), symbols };
+  const parsed = { lineCount: lineCountOf(ctx, content), symbols };
   for (const item of items)
     checkItem(ctx, where, item, parsed, target.skipSymbols === true && kind === 'java');
 }
@@ -685,6 +806,22 @@ function kindOf(targetRel: string): 'md' | 'java' | 'ts' | 'other' {
   if (targetRel.endsWith('.java')) return 'java';
   if (targetRel.endsWith('.ts') || targetRel.endsWith('.tsx')) return 'ts';
   return 'other';
+}
+
+function anchorsOf(ctx: Ctx, content: string): Set<string> {
+  const cached = ctx.anchorsByText.get(content);
+  if (cached !== undefined) return cached;
+  const anchors = analyzeMarkdown(content).acceptedAnchors;
+  ctx.anchorsByText.set(content, anchors);
+  return anchors;
+}
+
+function lineCountOf(ctx: Ctx, content: string): number {
+  const cached = ctx.lineCounts.get(content);
+  if (cached !== undefined) return cached;
+  const count = countLines(content);
+  ctx.lineCounts.set(content, count);
+  return count;
 }
 
 function countLines(content: string): number {

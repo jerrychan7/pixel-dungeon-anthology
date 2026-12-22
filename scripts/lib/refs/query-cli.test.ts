@@ -21,6 +21,11 @@ describe('parseQueryArgs', () => {
       expect(failureMessage(parseQueryArgs(command, ['--json']))).toContain('不支持 --json');
     });
 
+    it('check 不支持 --json 和 --limit', () => {
+      expect(failureMessage(parseQueryArgs('check', ['--json']))).toContain('不支持 --json');
+      expect(failureMessage(parseQueryArgs('check', ['--limit', '3']))).toContain('不支持 --limit');
+    });
+
     it('不给 --json 时 json 是 false', () => {
       expect(parseQueryArgs('find', ['docs/x.md'])).toMatchObject({
         ok: true,

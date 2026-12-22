@@ -313,6 +313,73 @@ function parseBatch(output: Uint8Array, paths: readonly string[]): Map<string, s
   return result;
 }
 
+/** 钉住提交里一个路径上的对象。 */
+export interface GitObject {
+  /** blob（文件）、tree（目录）、commit（子模块）；提交里没有这个路径时是 null。 */
+  readonly type: string | null;
+  /** 文件内容；不是文件、或者读不出来时是 null。 */
+  readonly content: string | null;
+}
+
+/** 分两次 git 进程查一个路径：先查类型，是文件再读内容。 */
+export function gitObject(repoPath: string, commit: string, filePath: string): GitObject {
+  const type = gitType(repoPath, commit, filePath);
+  return { type, content: type === 'blob' ? gitShow(repoPath, commit, filePath) : null };
+}
+
+/**
+ * 一次 git 进程查出钉住提交里多个路径的类型和文件内容，每一项都和 gitObject 逐个查的结果相同。
+ * 内容的解码方式也和 gitShow 相同：坏字节换成替换字符，开头的 BOM 保留。gitBlobs 对这两样的处理不同，所以不能代替它。
+ * 结果里可能缺一些路径，缺的由调用方用 gitObject 逐个查：路径里有换行、回车或空字符的没法按行传给 git；
+ * git 跑不起来或者输出看不懂时，一项都不给。
+ */
+export function gitObjects(
+  repoPath: string,
+  commit: string,
+  paths: readonly string[],
+): Map<string, GitObject> {
+  const asked = [...new Set(paths)].filter((path) => !/[\n\r\0]/.test(path));
+  if (asked.length === 0) return new Map();
+  try {
+    const output = execFileSync('git', [...GIT_ARGS_HEAD, '-C', repoPath, 'cat-file', '--batch'], {
+      env: gitEnv(),
+      input: `${asked.map((path) => `${commit}:${path}`).join('\n')}\n`,
+      stdio: ['pipe', 'pipe', 'ignore'],
+      maxBuffer: MAX_BATCH_BUFFER,
+    });
+    return parseObjects(output, asked);
+  } catch {
+    return new Map();
+  }
+}
+
+function parseObjects(output: Buffer, paths: readonly string[]): Map<string, GitObject> {
+  const result = new Map<string, GitObject>();
+  let offset = 0;
+  for (const path of paths) {
+    const lineEnd = output.indexOf(10, offset);
+    if (lineEnd === -1) throw new Error('git cat-file --batch 的输出不完整');
+    const header = output.toString('utf8', offset, lineEnd);
+    offset = lineEnd + 1;
+    if (header.endsWith(' missing')) {
+      result.set(path, { type: null, content: null });
+      continue;
+    }
+    const match = /^[0-9a-f]+ ([a-z]+) (\d+)$/.exec(header);
+    if (match === null) throw new Error(`git cat-file --batch 的输出看不懂：${header}`);
+    const type = match[1] ?? '';
+    const size = Number(match[2]);
+    // 超过 MAX_BUFFER 的文件 gitShow 读不出来，这里也按读不出来算。
+    const readable = type === 'blob' && size <= MAX_BUFFER;
+    result.set(path, {
+      type,
+      content: readable ? output.toString('utf8', offset, offset + size) : null,
+    });
+    offset += size + 1;
+  }
+  return result;
+}
+
 function isObject(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }

@@ -9,6 +9,8 @@ import {
   contentHash,
   gitBlobs,
   gitEnv,
+  gitObject,
+  gitObjects,
   gitShow,
   gitType,
   gitTree,
@@ -167,6 +169,44 @@ describe('钉住提交的文件树和文件内容（临时目录里现建的 git
     expect(gitBlobs(repo.dir, NO_COMMIT, ['src/A.java']).get('src/A.java')).toBeNull();
   });
 
+  it('一次查多个路径，和逐个查的结果相同：文件、目录、不存在的路径、坏字节、BOM、空文件', () => {
+    const mixed = gitRepo([
+      ['src/A.java', '// 说明\r\nclass A {}\r\n'],
+      ['src/Bad.java', BAD],
+      ['src/Bom.java', '\u{FEFF}class Bom {}\n'],
+      ['src/Empty.java', ''],
+      ['src/带 空格.java', 'class S {}'],
+    ]);
+    try {
+      const paths = [
+        'src/A.java',
+        'src',
+        'src/nope.java',
+        'src/Bad.java',
+        'src/Bom.java',
+        'src/Empty.java',
+        'src/带 空格.java',
+      ];
+      const objects = gitObjects(mixed.dir, mixed.commit, paths);
+      expect([...objects.keys()]).toEqual(paths);
+      for (const path of paths)
+        expect(objects.get(path)).toEqual(gitObject(mixed.dir, mixed.commit, path));
+      expect(objects.get('src')).toEqual({ type: 'tree', content: null });
+      expect(objects.get('src/nope.java')).toEqual({ type: null, content: null });
+      expect(objects.get('src/Bad.java')?.content).toBe('cl\u{FFFD}\u{FFFD}\n');
+      expect(objects.get('src/Bom.java')?.content).toBe('\u{FEFF}class Bom {}\n');
+      expect(objects.get('src/Empty.java')).toEqual({ type: 'blob', content: '' });
+    } finally {
+      rmSync(mixed.dir, { recursive: true, force: true });
+    }
+  });
+
+  it('路径里有换行、回车、空字符的不一起查，也不影响别的路径；git 跑不成时一项都不给', () => {
+    const objects = gitObjects(repo.dir, repo.commit, ['a\nb', 'a\r', 'a\0b', 'src/A.java']);
+    expect([...objects.keys()]).toEqual(['src/A.java']);
+    expect(gitObjects(join(repo.dir, 'nope'), repo.commit, ['src/A.java']).size).toBe(0);
+  });
+
   it('工作区现在在哪个提交上：就是 HEAD 指向的那个提交', () => {
     expect(headOf(repo.dir)).toBe(repo.commit);
   });
@@ -206,6 +246,7 @@ describe('git 调用的参数', () => {
       gitTree(repo.dir, repo.commit);
       gitShow(repo.dir, repo.commit, 'src/A.java');
       gitBlobs(repo.dir, repo.commit, ['src/A.java']);
+      gitObjects(repo.dir, repo.commit, ['src/A.java']);
     } finally {
       process.env.PATH = savedPath;
       rmSync(repo.dir, { recursive: true, force: true });
@@ -215,8 +256,8 @@ describe('git 调用的参数', () => {
         .trimEnd()
         .split('\n\n')
         .map((call) => call.split('\n'));
-      // 七个函数，pinnedState 调两次（rev-parse 和 status），一共八次。
-      expect(calls.length).toBe(8);
+      // 八个函数，pinnedState 调两次（rev-parse 和 status），一共九次。
+      expect(calls.length).toBe(9);
       for (const args of calls) expect(args[0]).toBe('--no-optional-locks');
       expect(calls[1]).toEqual(['--no-optional-locks', '-C', repo.dir, 'rev-parse', 'HEAD']);
       expect(calls[2]).toEqual(['--no-optional-locks', '-C', repo.dir, 'rev-parse', 'HEAD']);
