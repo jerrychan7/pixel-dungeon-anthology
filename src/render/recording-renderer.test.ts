@@ -382,3 +382,16 @@ test('改记录里的 uvs 不影响下一次的核对', () => {
   r.drawTiles(tiles(g));
   expect(r.draws).toHaveLength(2);
 });
+
+test.each(['x', 'y', 'screenWidth', 'screenHeight'] as const)(
+  '镜头的 %s 不是整数时抛错',
+  (field) => {
+    const renderer = new RecordingRenderer();
+    renderer.beginFrame(10, 10);
+    for (const value of [1.5, Number.NaN]) {
+      expect(() => {
+        renderer.setCamera({ ...camera, [field]: value });
+      }).toThrow('整数');
+    }
+  },
+);

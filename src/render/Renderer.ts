@@ -12,6 +12,7 @@
 // 传进来的对象和数组由调用方反复使用：实现在方法返回以后不能再读它们，要留下的内容自己复制。
 // 只有 Texture 和 TileGrid 这两个对象本身可以留着当缓存的键。
 // 用法、每种画面效果怎样用它表达，见 [场景树调研](/docs/research/noosa-scene-graph.md)。
+// 模块边界、换一种画法要做什么，见 [画图接口和它的实现](/docs/architecture/renderer.md)。
 
 /**
  * 混合方式。源颜色先按 ColorTransform 算好，每个分量截到 0 到 1，再混合：
@@ -63,7 +64,7 @@ export interface Edges {
 
 /**
  * 贴图的内容从哪里来。
- * - image：图片文件，name 是资源文件名。怎样载入由实现决定，画之前必须已经载入，否则抛错。
+ * - image：图片文件，name 是资源文件名。实现用创建它时收到的 ImageLookup 取解码好的图片，画之前必须已经载入，否则抛错。
  *   原图里透明度是 0 的像素，颜色也要当成 0。
  * - solid：1×1 的纯色，color 是 0xAARRGGBB。
  * - pixels：程序算出来的像素，每个像素依次是红、绿、蓝、透明度四个字节，颜色没有预先乘透明度。
@@ -73,6 +74,13 @@ export type TextureSource =
   | { readonly kind: 'image'; readonly name: string }
   | { readonly kind: 'solid'; readonly color: number }
   | { readonly kind: 'pixels'; readonly data: Uint8ClampedArray; readonly version: number };
+
+/**
+ * 按资源文件名取解码好的图片，还没有载入时返回 undefined。创建画图实现时传进去。
+ * 画图实现销毁以前，取到过的名字要一直能取到，位图不能 close：实现会在任何一帧重新读它，例如显存丢失以后。
+ * 图片要用 createImageBitmap 的 premultiplyAlpha: 'none' 和 colorSpaceConversion: 'none' 解码。
+ */
+export type ImageLookup = (name: string) => ImageBitmap | undefined;
 
 /** 贴图。实现按对象本身缓存，不按内容比较。filter 和 wrap 以每次画的时候的值为准。 */
 export interface Texture {
@@ -88,7 +96,10 @@ export interface Texture {
   readonly source: TextureSource;
 }
 
-/** 镜头：matrix 把地牢坐标换算成画布像素；画出来的东西裁剪在后四个数给出的矩形里，单位是画布像素。 */
+/**
+ * 镜头：matrix 把地牢坐标换算成画布像素；画出来的东西裁剪在后四个数给出的矩形里，单位是画布像素。
+ * 这四个数是整数。x、y 可以是负数，矩形可以比画布大。
+ */
 export interface CameraView {
   readonly matrix: AffineMatrix;
   readonly x: number;
@@ -147,6 +158,8 @@ export interface RaysDraw {
 
 /**
  * 每帧的次序：beginFrame，然后任意次 setCamera、setBlend 和各个 draw 方法，最后 endFrame。
+ * 次序不对要抛错：一帧没有结束又 beginFrame；不在一帧里调 setCamera、setBlend、各个 draw 或 endFrame；
+ * 这一帧还没有 setCamera 就调 draw。
  * 先画的在下面，后画的盖在上面；实现可以合并或调换绘制，但结果要和逐个画的一样。
  */
 export interface Renderer {
@@ -160,4 +173,6 @@ export interface Renderer {
   drawTiles(tiles: TilesDraw): void;
   drawRays(rays: RaysDraw): void;
   endFrame(): void;
+  /** 释放实现占用的资源。之后只能再调 destroy，它什么也不做；别的方法都抛错。 */
+  destroy(): void;
 }

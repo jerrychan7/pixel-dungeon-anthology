@@ -193,6 +193,10 @@
           {
             "patterns": [
               {
+                "group": ["**/webgl2", "**/webgl2/**"],
+                "message": "只有创建画图实现的 src/ui/game-view.ts 能 import @render/webgl2，别处只依赖 @render/Renderer 的接口。"
+              },
+              {
                 "group": [
                   "@ui",
                   "@ui/**",
@@ -220,6 +224,10 @@
           {
             "patterns": [
               {
+                "group": ["**/webgl2", "**/webgl2/**"],
+                "message": "只有创建画图实现的 src/ui/game-view.ts 能 import @render/webgl2，别处只依赖 @render/Renderer 的接口。"
+              },
+              {
                 "group": [
                   "@ui",
                   "@ui/**",
@@ -236,12 +244,32 @@
       }
     },
     {
+      "files": ["src/render/webgl2/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["../**", "./../**", "/**", "@*/**", "!../Renderer"],
+                "message": "画图实现在自己的目录以外只能 import ../Renderer。确实要用别的（例如 @shared 里的小工具），在这里单独放行。"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
       "files": ["src/ui/**"],
       "rules": {
         "no-restricted-imports": [
           "error",
           {
             "patterns": [
+              {
+                "group": ["**/webgl2", "**/webgl2/**"],
+                "message": "只有创建画图实现的 src/ui/game-view.ts 能 import @render/webgl2，别处只依赖 @render/Renderer 的接口。"
+              },
               {
                 "group": ["**/testing", "**/testing/**"],
                 "message": "src/logic/testing/ 只给测试用：测试以外的文件不能 import 它。"
@@ -254,7 +282,37 @@
     {
       "files": ["src/ui/**/*.test.ts", "src/ui/**/*.test.tsx"],
       "rules": {
-        "no-restricted-imports": "off"
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["**/webgl2", "**/webgl2/**"],
+                "message": "只有创建画图实现的 src/ui/game-view.ts 能 import @render/webgl2，别处只依赖 @render/Renderer 的接口。"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/ui/game-view.ts"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["**/webgl2/**", "!**/webgl2/index"],
+                "message": "只能 import @render/webgl2（它的入口文件），不能 import 目录里面的文件。"
+              },
+              {
+                "group": ["**/testing", "**/testing/**"],
+                "message": "src/logic/testing/ 只给测试用：测试以外的文件不能 import 它。"
+              }
+            ]
+          }
+        ]
       }
     },
     {

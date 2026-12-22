@@ -99,6 +99,7 @@ export class RecordingRenderer implements Renderer {
   /** 上一次 beginFrame 收到的画布尺寸；还没有开始过是 null。 */
   public size: { readonly width: number; readonly height: number } | null = null;
 
+  private destroyed = false;
   private inFrame = false;
   private camera: CameraView | null = null;
   private blend: BlendMode = 'normal';
@@ -106,6 +107,7 @@ export class RecordingRenderer implements Renderer {
   private readonly drawnUvs = new WeakMap<TileGrid, Float32Array>();
 
   beginFrame(width: number, height: number): void {
+    this.checkAlive();
     if (this.inFrame) {
       throw new Error('RecordingRenderer：上一帧还没有 endFrame。');
     }
@@ -118,7 +120,10 @@ export class RecordingRenderer implements Renderer {
 
   setCamera(camera: CameraView): void {
     this.checkInFrame();
-    checkFinite('镜头', [camera.x, camera.y, camera.screenWidth, camera.screenHeight]);
+    const clip = [camera.x, camera.y, camera.screenWidth, camera.screenHeight];
+    if (!clip.every((value) => Number.isInteger(value))) {
+      throw new RangeError(`RecordingRenderer：镜头的裁剪矩形要是整数，收到 ${clip.join('、')}。`);
+    }
     this.camera = {
       matrix: copyMatrix(camera.matrix),
       x: camera.x,
@@ -196,7 +201,19 @@ export class RecordingRenderer implements Renderer {
     }
   }
 
+  destroy(): void {
+    this.destroyed = true;
+    this.inFrame = false;
+  }
+
+  private checkAlive(): void {
+    if (this.destroyed) {
+      throw new Error('RecordingRenderer：已经销毁了。');
+    }
+  }
+
   private checkInFrame(): void {
+    this.checkAlive();
     if (!this.inFrame) {
       throw new Error('RecordingRenderer：要先调用 beginFrame。');
     }
