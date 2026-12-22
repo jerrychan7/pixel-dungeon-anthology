@@ -11,6 +11,9 @@ export class Scene extends Group {
   /** 建立场景的内容。换场景时，主镜头设好、旧场景销毁以后才调用。 */
   create(): void {}
 
+  /** 画布的大小或屏幕密度变了时调用，由场景改自己的镜头和布局。原版没有：原版这时整个场景重建。 */
+  fitCanvas(): void {}
+
   /** 页面切到后台时调用。 */
   pause(): void {}
 

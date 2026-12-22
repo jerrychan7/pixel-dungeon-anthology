@@ -280,3 +280,43 @@ test('在新场景的构造函数里销毁：不再创建它，也不重设镜�
   expect(scenes.scene).toBeNull();
   expect(Camera.main).toBe(camera);
 });
+
+class SizedScene extends LoggedScene {
+  override fitCanvas(): void {
+    log.push(`fit ${Game.width}×${Game.height}@${Game.density}`);
+  }
+}
+
+test('画布的宽、高、密度变了才通知场景，在处理触摸之前，只通知一次', () => {
+  const scenes = loop(SizedScene);
+  frame(scenes);
+  for (const [width, height, density] of [
+    [200, 60, 1],
+    [200, 80, 1],
+    [200, 80, 2],
+  ] as const) {
+    [Game.width, Game.height, Game.density] = [width, height, density];
+    log = [];
+    frame(scenes);
+    expect(log).toEqual([`fit ${width}×${height}@${density}`, 'touch', '甲 update', '甲 draw']);
+    log = [];
+    frame(scenes);
+    expect(log).toEqual(['touch', '甲 update', '甲 draw']);
+  }
+  Game.density = 1;
+});
+
+test('宽或高是 0 时不通知；恢复成原来的大小也不通知', () => {
+  const scenes = loop(SizedScene);
+  frame(scenes);
+  log = [];
+  for (const [width, height] of [
+    [0, 60],
+    [100, 0],
+    [100, 60],
+  ] as const) {
+    [Game.width, Game.height] = [width, height];
+    frame(scenes);
+  }
+  expect(log.filter((line) => line.startsWith('fit'))).toEqual([]);
+});

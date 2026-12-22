@@ -16,6 +16,9 @@ export class SceneLoop implements FrameHandlers {
   private current: Scene | null = null;
   private destroyed = false;
 
+  // 现在这个场景是按什么样的画布建的，变了要通知它。原版没有。
+  private fitted = { width: 0, height: 0, density: 0 };
+
   /**
    * 第一帧就换到 sceneClass。
    * processInput 处理这一帧之前攒下的触摸和按键，在换场景之后、场景更新之前调用，见 [input-queue.ts](/src/platform/input-queue.ts)。
@@ -57,6 +60,7 @@ export class SceneLoop implements FrameHandlers {
     Camera.reset();
     this.current?.destroy();
     this.current = requested;
+    this.fitted = { width: Game.width, height: Game.height, density: Game.density };
     requested.create();
 
     Game.elapsed = 0;
@@ -68,9 +72,26 @@ export class SceneLoop implements FrameHandlers {
     if (this.activeScene() === null) {
       return;
     }
+    // 要在处理输入之前：点到哪一格按新的镜头算。
+    this.fitScene();
     this.processInput();
     this.activeScene()?.update();
     Camera.updateAll();
+  }
+
+  // 宽或高是 0 时不通知：画布藏起来了，按 0 算不出镜头。
+  private fitScene(): void {
+    const { width, height, density } = Game;
+    const { fitted } = this;
+    if (
+      width === 0 ||
+      height === 0 ||
+      (width === fitted.width && height === fitted.height && density === fitted.density)
+    ) {
+      return;
+    }
+    this.fitted = { width, height, density };
+    this.current?.fitCanvas();
   }
 
   draw(): void {
