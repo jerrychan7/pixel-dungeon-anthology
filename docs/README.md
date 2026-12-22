@@ -20,4 +20,5 @@
 | [research/random-and-math.md](research/random-and-math.md) | 随机数、颜色与数学运算、稀疏数组、时钟的原版行为：`Random`、`ColorMath`、`GameMath`、`SparseArray`、`SystemTime`，以及网页版怎么放、怎么拆 |
 | [research/bundle.md](research/bundle.md) | 存档容器的原版行为：`Bundle`、`Bundlable` 怎么读写各种数据、怎么恢复对象、出错时返回什么，以及网页版怎么放、怎么拆 |
 | [research/log-and-text.md](research/log-and-text.md) | 文字日志与字符串工具的原版行为：`GLog`、`Utils`，以及网页版怎么放、怎么拆 |
+| [research/content-tables.md](research/content-tables.md) | 资源文件名、挑战模式、结局文本、物品切图编号四张表：`Assets`、`Challenges`、`ResultDescriptions`、`ItemSpriteSheet`，谁在用、哪些值不能改 |
 | [roadmap.md](roadmap.md) | 接下来要做的事 |
