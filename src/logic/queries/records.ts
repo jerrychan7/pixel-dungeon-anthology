@@ -1,5 +1,5 @@
-// 地牢以外的页面要的数据。对应 [StartScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/StartScene.java#updateClass)、
-// [WndClass.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndClass.java#WndClass,PerksTab,MasteryTab)、[RankingsScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/RankingsScene.java#create)。
+// 地牢以外的页面要的数据。
+// 对应 [StartScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/StartScene.java#updateClass)、[WndClass.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndClass.java#WndClass,PerksTab,MasteryTab)、[RankingsScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/RankingsScene.java#create)。
 // 这里的查询第一次调用时可能读文件，读到的内容记在内存里，不影响规则。
 
 import type { HeroClass as HeroClassName } from '@logic/actors/hero/HeroClass';

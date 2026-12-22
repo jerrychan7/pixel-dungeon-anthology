@@ -1,7 +1,5 @@
 // 离开一层、换层、进入一层，每一步做什么见 [离开和进入一层](/docs/research/logic-to-view-calls.md#离开和进入一层)。只由 GameInput 调用。
-// 对应 [InterlevelScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/InterlevelScene.java#descend,fall,ascend,returnTo,restore,resurrect) 和
-// [GameScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/GameScene.java#TXT_WELCOME,TXT_WELCOME_BACK,TXT_NIGHT_MODE,TXT_CHASM,TXT_WATER,TXT_GRASS,TXT_SECRETS)：create 里换层以后结算的那部分（168-174、238-316 行），
-// 以及 [WndStory.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndStory.java#showChapter,ID_SEWERS,ID_PRISON,ID_CAVES,ID_METROPOLIS,ID_HALLS)。
+// 对应 [InterlevelScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/InterlevelScene.java#descend,fall,ascend,returnTo,restore,resurrect) 和 [GameScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/GameScene.java#TXT_WELCOME,TXT_WELCOME_BACK,TXT_NIGHT_MODE,TXT_CHASM,TXT_WATER,TXT_GRASS,TXT_SECRETS)：create 里换层以后结算的那部分（168-174、238-316 行），以及 [WndStory.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndStory.java#showChapter,ID_SEWERS,ID_PRISON,ID_CAVES,ID_METROPOLIS,ID_HALLS)。
 // 换层的方式和参数在 leaving.ts。
 
 import type { HeroClass } from '@logic/actors/hero/HeroClass';

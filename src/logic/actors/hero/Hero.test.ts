@@ -1,5 +1,4 @@
-// 覆盖：[Hero.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/hero/Hero.java#act,handle,actMove,actInteract,actBuy,actCook,actPickUp,actOpenChest,actUnlock,actDescend,actAscend,actAttack,rest,search,interrupt,resume,damage,defenseSkill,attackSkill,dr,damageRoll,speed,attackProc,add,earnExp,die,reallyDie,resurrect,checkVisibleMobs,getCloser,onOperateComplete,onAttackComplete,storeInBundle,restoreFromBundle)
-// 和 [HeroClass.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/hero/HeroClass.java#initHero)。
+// 覆盖：[Hero.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/hero/Hero.java#act,handle,actMove,actInteract,actBuy,actCook,actPickUp,actOpenChest,actUnlock,actDescend,actAscend,actAttack,rest,search,interrupt,resume,damage,defenseSkill,attackSkill,dr,damageRoll,speed,attackProc,add,earnExp,die,reallyDie,resurrect,checkVisibleMobs,getCloser,onOperateComplete,onAttackComplete,storeInBundle,restoreFromBundle)和 [HeroClass.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/hero/HeroClass.java#initHero)。
 
 import type { GameEvent } from '@logic/GameEvent';
 import type { SmallScene } from '@logic/testing/small-level';

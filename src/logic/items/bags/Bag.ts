@@ -1,4 +1,4 @@
-// 对应 [Bag.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/bags/Bag.java#Bag) 的全部成员，除了 ItemIterator 的 remove，没有代码用到它。
+// 对应 [Bag.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/bags/Bag.java#Bag,AC_OPEN,owner,items,size,actions,execute,collect,onDetach,isUpgradable,isIdentified,clear,ITEMS,storeInBundle,restoreFromBundle,contains,grab,iterator,index,nested,hasNext,next,ItemIterator) 的全部成员，除了 ItemIterator 的 remove，没有代码用到它。
 // ItemIterator 写成生成器方法。
 
 import type { Char } from '@logic/actors/Char';

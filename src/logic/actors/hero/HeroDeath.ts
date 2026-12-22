@@ -1,5 +1,4 @@
-// 对应 [Hero.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/hero/Hero.java#reallyDie,Doom,onDeath) 和
-// [WndResurrect.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndResurrect.java#instance,causeOfDeath,TXT_MESSAGE,TXT_YES,TXT_NO)：窗口两个按钮里的规则。
+// 对应 [Hero.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/hero/Hero.java#reallyDie,Doom,onDeath) 和 [WndResurrect.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndResurrect.java#instance,causeOfDeath,TXT_MESSAGE,TXT_YES,TXT_NO)：窗口两个按钮里的规则。
 // 原版的 Hero.die 打开复活窗口那一步在这里是 askToResurrect，窗口记的死因和「还没有回答」也存在这里。
 
 import type { QuestionId } from '@logic/GameEvent';

@@ -1,4 +1,4 @@
-// 对应 [Goo.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Goo.java#Goo,PUMP_UP_DELAY,pumpedUp,jumped,damageRoll,attackSkill,dr,act,canAttack,attackProc,doAttack,call,attack,getCloser,move,die,notice,description,RESISTANCES,resistances)。
+// 对应 [Goo.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Goo.java#Goo,PUMP_UP_DELAY,pumpedUp,jumped,damageRoll,attackSkill,dr,act,canAttack,attackProc,doAttack,attack,getCloser,move,die,notice,description,RESISTANCES,resistances)。
 
 import type { Char } from '@logic/actors/Char';
 import { ToxicGas } from '@logic/actors/blobs/ToxicGas';

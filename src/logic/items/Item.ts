@@ -1,4 +1,4 @@
-// 对应 [Item.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/Item.java#Item) 的全部成员。
+// 对应 [Item.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/Item.java) 的全部成员。
 // cast 里和投掷武器有关的 [Item.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/Item.java#cast:556-567) 移到 MissileWeapon 覆盖的 throwDelay 里；
 // use 里判断是哪种装备的 [Item.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/Item.java#use:314-322) 改成各种装备覆盖的 degradationKind；
 // 静态的 thrower 改成 doThrow 里交给 ask 的后续函数。

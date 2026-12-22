@@ -1,4 +1,4 @@
-// 对应 [Food.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/food/Food.java#Food) 的全部成员。
+// 对应 [Food.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/food/Food.java) 的全部成员。
 
 import type { Hero } from '@logic/actors/hero/Hero';
 import { Assets } from '@content/Assets';

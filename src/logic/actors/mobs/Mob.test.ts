@@ -1,5 +1,4 @@
-// 覆盖：[Mob.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Mob.java#act,chooseEnemy,moveSprite,add,remove,canAttack,getCloser,getFurther,doAttack,onAttackComplete,defenseSkill,defenseProc,aggro,damage,destroy,die,dropLoot,reset,beckon,exp,storeInBundle,restoreFromBundle,Sleeping,Wandering,Hunting,Fleeing,Passive)
-// 和 [Bestiary.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Bestiary.java#mob,mutable,mobClass)。
+// 覆盖：[Mob.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Mob.java#act,chooseEnemy,moveSprite,add,remove,canAttack,getCloser,getFurther,doAttack,onAttackComplete,defenseSkill,defenseProc,aggro,damage,destroy,die,dropLoot,reset,beckon,exp,storeInBundle,restoreFromBundle,Sleeping,Wandering,Hunting,Fleeing,Passive)和 [Bestiary.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Bestiary.java#mob,mutable,mobClass)。
 
 import type { GameEvent } from '@logic/GameEvent';
 import type { Loot } from '@logic/actors/mobs/Mob';

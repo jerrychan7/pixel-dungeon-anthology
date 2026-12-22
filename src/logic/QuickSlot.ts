@@ -1,5 +1,4 @@
-// 对应 [QuickSlot.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/QuickSlot.java#primaryValue,secondaryValue,lastTarget,targeting,select,onSelect,enableSlot,useTargeting,refresh,target,cancel,destroy,QUICKSLOT1,QUICKSLOT2,save,restore,compress)
-// 和 [Toolbar.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/Toolbar.java#secondQuickslot) 里的规则。按钮和准星在界面和画面里。
+// 对应 [QuickSlot.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/QuickSlot.java#primaryValue,secondaryValue,lastTarget,targeting,select,onSelect,enableSlot,useTargeting,refresh,target,cancel,destroy,QUICKSLOT1,QUICKSLOT2,save,restore,compress)和 [Toolbar.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/Toolbar.java#secondQuickslot) 里的规则。按钮和准星在界面和画面里。
 
 import type { Char } from '@logic/actors/Char';
 import type { Bundle } from '@logic/Bundlable';

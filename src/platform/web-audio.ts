@@ -1,6 +1,6 @@
 // [audio-output.ts](/src/platform/audio-output.ts) 用 Web Audio 的实现。代替原版里安卓的 SoundPool、MediaPlayer，
-// 以及应用暂停和恢复时对两者的通知。对应 [Game.java](/pd.ignore/original/PD-classes/com/watabou/noosa/Game.java#onResume,onPause)
-// 里和声音有关的部分。
+// 以及应用暂停和恢复时对两者的通知。
+// 对应 [Game.java](/pd.ignore/original/PD-classes/com/watabou/noosa/Game.java#onResume,onPause)里和声音有关的部分。
 
 import { AudioUnsupportedError } from './audio-output';
 import type { AudioOutput, PlayOptions, Voice } from './audio-output';

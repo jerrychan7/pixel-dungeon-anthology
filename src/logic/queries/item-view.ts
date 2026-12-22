@@ -1,5 +1,5 @@
-// 把一件物品换成界面要的普通数据。对应 [ItemSlot.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/ItemSlot.java#item,TXT_STRENGTH,TXT_TYPICAL_STR,TXT_LEVEL,TXT_CURSED)、
-// [WndBag.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBag.java#item:313-313,item:354-400) 和 [WndItem.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndItem.java#WndItem)。
+// 把一件物品换成界面要的普通数据。
+// 对应 [ItemSlot.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/ItemSlot.java#item,TXT_STRENGTH,TXT_TYPICAL_STR,TXT_LEVEL,TXT_CURSED)、[WndBag.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBag.java#item:313-313,item:354-400) 和 [WndItem.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndItem.java#WndItem)。
 
 import type { ItemLook, ItemRef } from '@logic/GameEvent';
 import type { Item } from '@logic/items/Item';

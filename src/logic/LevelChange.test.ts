@@ -1,7 +1,4 @@
-// 覆盖：[InterlevelScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/InterlevelScene.java#descend,fall,ascend,returnTo,restore,resurrect)、
-// [GameScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/GameScene.java#create,pause,handleCell,cancel)、
-// [Dungeon.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Dungeon.java#init,newLevel,resetLevel,switchLevel,saveGame,saveLevel,saveAll,loadGame,loadLevel,deleteGame,gameBundle,preview) 和
-// [WndRanking.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndRanking.java#StatsTab,ItemsTab,getQuickslot)。
+// 覆盖：[InterlevelScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/InterlevelScene.java#descend,fall,ascend,returnTo,restore,resurrect)、[GameScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/GameScene.java#create,pause,handleCell,cancel)、[Dungeon.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Dungeon.java#init,newLevel,resetLevel,switchLevel,saveGame,saveLevel,saveAll,loadGame,loadLevel,deleteGame,gameBundle,preview) 和 [WndRanking.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndRanking.java#StatsTab,ItemsTab,getQuickslot)。
 // 全部单元接起来测，因为换层和存读档要用到真的关卡、英雄和物品。
 
 import type { GameEvent } from './GameEvent';

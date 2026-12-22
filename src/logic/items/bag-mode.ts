@@ -1,4 +1,4 @@
-// 对应 [WndBag.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBag.java#item:384-395)：背包窗口里哪些物品能选。
+// 对应 [WndBag.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBag.java#ALL,UNIDENTIFED,UPGRADEABLE,QUICKSLOT,FOR_SALE,WEAPON,ARMOR,ENCHANTABLE,WAND,SEED,item:384-395)：背包窗口里哪些物品能选。
 
 import type { Item } from '@logic/items/Item';
 import type { BagMode } from '@logic/questions';

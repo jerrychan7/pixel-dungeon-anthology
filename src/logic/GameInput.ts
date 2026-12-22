@@ -1,9 +1,6 @@
 // 画面和界面只通过这里的方法操作逻辑，约定见 [两边各实现什么](/docs/research/logic-to-view-calls.md#两边各实现什么)。
 // 每个方法先检查是不是正在 notify、ask 或 withdraw。
-// 对应 [GameScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/GameScene.java#pause,handleCell,cancel,ready,defaultCellListener) 和 update 里推进行动者的一步，
-// [CellSelector.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/CellSelector.java#enabled,select,cancel)，
-// [SurfaceScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/SurfaceScene.java#create) 给徽章的那一步，
-// [WndRanking.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndRanking.java#WndRanking,StatsTab,ItemsTab,getQuickslot) 读出一局并取要显示的数据。
+// 对应 [GameScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/GameScene.java#pause,handleCell,cancel,ready,defaultCellListener) 和 update 里推进行动者的一步，[CellSelector.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/CellSelector.java#enabled,select,cancel)，[SurfaceScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/SurfaceScene.java#create) 给徽章的那一步，[WndRanking.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndRanking.java#WndRanking,StatsTab,ItemsTab,getQuickslot) 读出一局并取要显示的数据。
 
 import type { Badge } from '@content/Badge';
 import type { HeroClass } from '@logic/actors/hero/HeroClass';

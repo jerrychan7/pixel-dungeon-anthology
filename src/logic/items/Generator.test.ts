@@ -1,4 +1,4 @@
-// 覆盖：[Generator.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/Generator.java#categoryProbs,reset,random,randomArmor,randomWeapon,Category,superClass)。
+// 覆盖：[Generator.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/Generator.java#categoryProbs,reset,random,randomArmor,randomWeapon,Category)。
 
 import type { GeneratedClasses } from '@logic/items/Generator';
 import type { ItemClass } from '@logic/items/Item';

@@ -1,4 +1,4 @@
-// 对应 [Heap.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/Heap.java#Heap) 的全部成员，类型的枚举在 HeapType.ts。
+// 对应 [Heap.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/Heap.java#Heap,TXT_MIMIC,SEEDS_TO_POTION,FADE_TIME,HEAP,FOR_SALE,CHEST,LOCKED_CHEST,CRYSTAL_CHEST,TOMB,SKELETON,MIMIC,HIDDEN,type,pos,items,image,glowing,open,size,pickUp,peek,drop,replace,burn,freeze,transmute,burnFX,evaporateFX,isEmpty,destroy,POS,TYPE,ITEMS,restoreFromBundle,storeInBundle) 的全部成员，类型的枚举在 HeapType.ts。
 // 原版的 sprite 不保留，换成 dropped 和 changed 两个方法。
 
 import type { Hero } from '@logic/actors/hero/Hero';

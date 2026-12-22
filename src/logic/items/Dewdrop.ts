@@ -1,4 +1,4 @@
-// 对应 [Dewdrop.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/Dewdrop.java#Dewdrop) 的全部成员。
+// 对应 [Dewdrop.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/Dewdrop.java) 的全部成员。
 
 import type { Hero } from '@logic/actors/hero/Hero';
 import { Assets } from '@content/Assets';

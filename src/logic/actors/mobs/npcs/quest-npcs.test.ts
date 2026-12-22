@@ -1,6 +1,4 @@
-// 覆盖：[NPC.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/npcs/NPC.java#throwItem,beckon)、
-// [Ghost.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/npcs/Ghost.java#interact,spawn,processSewersKill,complete,storeInBundle,restoreFromBundle,reset,relocate)
-// 和 [Imp.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/npcs/Imp.java#act,interact,flee,spawn,process,complete,storeInBundle,restoreFromBundle,reset)。
+// 覆盖：[NPC.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/npcs/NPC.java#throwItem,beckon)、[Ghost.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/npcs/Ghost.java#interact,spawn,processSewersKill,complete,storeInBundle,restoreFromBundle,reset,relocate)和 [Imp.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/npcs/Imp.java#act,interact,flee,spawn,process,complete,storeInBundle,restoreFromBundle,reset)。
 
 import type { RegularLevel } from '@logic/levels/RegularLevel';
 import type { SmallScene } from '@logic/testing/small-level';

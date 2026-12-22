@@ -1,4 +1,4 @@
-// 对应 [Key.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/keys/Key.java#Key) 的全部成员。
+// 对应 [Key.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/keys/Key.java) 的全部成员。
 
 import type { Bundle } from '@logic/Bundlable';
 import { Dungeon } from '@logic/Dungeon';

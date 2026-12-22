@@ -1,5 +1,4 @@
-// 对应 [WndTradeItem.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndTradeItem.java#WndTradeItem,hide,createDescription,sell,sellOne,price,buy)
-// 和 [Shopkeeper.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/npcs/Shopkeeper.java#sell,itemSelector)。先后次序见 [卖](/docs/research/rules-in-windows-and-scenes.md#卖) 和
+// 对应 [WndTradeItem.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndTradeItem.java#WndTradeItem,hide,createDescription,sell,sellOne,price,buy,TXT_SALE,TXT_BUY,TXT_SELL,TXT_SELL_1,TXT_SELL_ALL,TXT_CANCEL,TXT_SOLD,TXT_BOUGHT)和 [Shopkeeper.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/npcs/Shopkeeper.java#sell,itemSelector)。先后次序见 [卖](/docs/research/rules-in-windows-and-scenes.md#卖) 和
 // [买](/docs/research/rules-in-windows-and-scenes.md#买)。查看货物时没有按钮的那种窗口由界面自己显示，价格用 buyPrice。
 
 import type { QuestionId } from '@logic/GameEvent';

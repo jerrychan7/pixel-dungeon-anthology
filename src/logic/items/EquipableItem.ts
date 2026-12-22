@@ -1,4 +1,4 @@
-// 对应 [EquipableItem.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/EquipableItem.java#EquipableItem) 的全部成员。doUnequip 的两个重载合成一个，第三个参数默认是 true。
+// 对应 [EquipableItem.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/EquipableItem.java) 的全部成员。doUnequip 的两个重载合成一个，第三个参数默认是 true。
 
 import type { Hero } from '@logic/actors/hero/Hero';
 import { Assets } from '@content/Assets';

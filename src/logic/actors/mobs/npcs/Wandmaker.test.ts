@@ -1,5 +1,4 @@
-// 覆盖：[Wandmaker.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/npcs/Wandmaker.java#interact,tell,act,defenseSkill,defenseVerb,damage,add,reset,type,spawned,given,wand1,wand2,SPAWNED,TYPE,GIVEN,WAND1,WAND2,NODE,ILLEGAL,ALTERNATIVE,storeInBundle,restoreFromBundle,spawn,complete,txtQuest1,txtQuest2,checkItem,placeItem)、
-// [WndWandmaker.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndWandmaker.java#TXT_MESSAGE,TXT_BATTLE,TXT_NON_BATTLE,TXT_FARAWELL,onSelect)。
+// 覆盖：[Wandmaker.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/npcs/Wandmaker.java#interact,tell,act,defenseSkill,defenseVerb,damage,add,reset,type,spawned,given,wand1,wand2,SPAWNED,TYPE,GIVEN,WAND1,WAND2,NODE,ILLEGAL,ALTERNATIVE,storeInBundle,restoreFromBundle,spawn,complete,txtQuest1,txtQuest2,checkItem,placeItem)、[WndWandmaker.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndWandmaker.java#TXT_MESSAGE,TXT_BATTLE,TXT_NON_BATTLE,TXT_FARAWELL,onSelect)。
 
 import type { WandmakerQuestType } from '@logic/actors/mobs/npcs/Wandmaker';
 import type { ItemScene } from '@logic/testing/item-scene';
