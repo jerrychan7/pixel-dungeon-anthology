@@ -1,0 +1,130 @@
+// 对应 [Generator.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/Generator.java#prob,classes,probs)，以及 [Generator.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/Generator.java#L77-L194) 静态初始化块里的赋值。
+// 原版的类和权重是两个数组，按位置对应；这里把编号和权重写在一起。编号就是存进存档的那套编号。
+// 权重是 0 的不会随机出现，照样留着，和原版逐项对照。
+
+import type { ItemCategory } from '@content/ItemCategory';
+
+export interface ItemChance {
+  readonly id: string;
+  readonly chance: number;
+}
+
+export const categoryChances: Readonly<Record<ItemCategory, number>> = {
+  WEAPON: 15,
+  ARMOR: 10,
+  POTION: 50,
+  SCROLL: 40,
+  WAND: 4,
+  RING: 2,
+  SEED: 5,
+  FOOD: 0,
+  GOLD: 50,
+  MISC: 5,
+};
+
+export const itemChances = {
+  WEAPON: [
+    { id: 'items.weapon.melee.Dagger', chance: 1 },
+    { id: 'items.weapon.melee.Knuckles', chance: 1 },
+    { id: 'items.weapon.melee.Quarterstaff', chance: 1 },
+    { id: 'items.weapon.melee.Spear', chance: 1 },
+    { id: 'items.weapon.melee.Mace', chance: 1 },
+    { id: 'items.weapon.melee.Sword', chance: 1 },
+    { id: 'items.weapon.melee.Longsword', chance: 1 },
+    { id: 'items.weapon.melee.BattleAxe', chance: 1 },
+    { id: 'items.weapon.melee.WarHammer', chance: 1 },
+    { id: 'items.weapon.melee.Glaive', chance: 1 },
+    { id: 'items.weapon.melee.ShortSword', chance: 0 },
+    { id: 'items.weapon.missiles.Dart', chance: 0 },
+    { id: 'items.weapon.missiles.Javelin', chance: 1 },
+    { id: 'items.weapon.missiles.IncendiaryDart', chance: 1 },
+    { id: 'items.weapon.missiles.CurareDart', chance: 1 },
+    { id: 'items.weapon.missiles.Shuriken', chance: 1 },
+    { id: 'items.weapon.missiles.Boomerang', chance: 0 },
+    { id: 'items.weapon.missiles.Tamahawk', chance: 1 },
+  ],
+  ARMOR: [
+    { id: 'items.armor.ClothArmor', chance: 1 },
+    { id: 'items.armor.LeatherArmor', chance: 1 },
+    { id: 'items.armor.MailArmor', chance: 1 },
+    { id: 'items.armor.ScaleArmor', chance: 1 },
+    { id: 'items.armor.PlateArmor', chance: 1 },
+  ],
+  POTION: [
+    { id: 'items.potions.PotionOfHealing', chance: 45 },
+    { id: 'items.potions.PotionOfExperience', chance: 4 },
+    { id: 'items.potions.PotionOfToxicGas', chance: 15 },
+    { id: 'items.potions.PotionOfParalyticGas', chance: 10 },
+    { id: 'items.potions.PotionOfLiquidFlame', chance: 15 },
+    { id: 'items.potions.PotionOfLevitation', chance: 10 },
+    { id: 'items.potions.PotionOfStrength', chance: 0 },
+    { id: 'items.potions.PotionOfMindVision', chance: 20 },
+    { id: 'items.potions.PotionOfPurity', chance: 12 },
+    { id: 'items.potions.PotionOfInvisibility', chance: 10 },
+    { id: 'items.potions.PotionOfMight', chance: 0 },
+    { id: 'items.potions.PotionOfFrost', chance: 10 },
+  ],
+  SCROLL: [
+    { id: 'items.scrolls.ScrollOfIdentify', chance: 30 },
+    { id: 'items.scrolls.ScrollOfTeleportation', chance: 10 },
+    { id: 'items.scrolls.ScrollOfRemoveCurse', chance: 15 },
+    { id: 'items.scrolls.ScrollOfRecharging', chance: 10 },
+    { id: 'items.scrolls.ScrollOfMagicMapping', chance: 15 },
+    { id: 'items.scrolls.ScrollOfChallenge', chance: 12 },
+    { id: 'items.scrolls.ScrollOfTerror', chance: 8 },
+    { id: 'items.scrolls.ScrollOfLullaby', chance: 8 },
+    { id: 'items.scrolls.ScrollOfPsionicBlast', chance: 4 },
+    { id: 'items.scrolls.ScrollOfMirrorImage', chance: 6 },
+    { id: 'items.scrolls.ScrollOfUpgrade', chance: 0 },
+    { id: 'items.scrolls.ScrollOfEnchantment', chance: 1 },
+  ],
+  WAND: [
+    { id: 'items.wands.WandOfTeleportation', chance: 10 },
+    { id: 'items.wands.WandOfSlowness', chance: 10 },
+    { id: 'items.wands.WandOfFirebolt', chance: 15 },
+    { id: 'items.wands.WandOfRegrowth', chance: 6 },
+    { id: 'items.wands.WandOfPoison', chance: 10 },
+    { id: 'items.wands.WandOfBlink', chance: 11 },
+    { id: 'items.wands.WandOfLightning', chance: 15 },
+    { id: 'items.wands.WandOfAmok', chance: 10 },
+    { id: 'items.wands.WandOfReach', chance: 6 },
+    { id: 'items.wands.WandOfFlock', chance: 10 },
+    { id: 'items.wands.WandOfMagicMissile', chance: 0 },
+    { id: 'items.wands.WandOfDisintegration', chance: 5 },
+    { id: 'items.wands.WandOfAvalanche', chance: 5 },
+  ],
+  RING: [
+    { id: 'items.rings.RingOfMending', chance: 1 },
+    { id: 'items.rings.RingOfDetection', chance: 1 },
+    { id: 'items.rings.RingOfShadows', chance: 1 },
+    { id: 'items.rings.RingOfPower', chance: 1 },
+    { id: 'items.rings.RingOfHerbalism', chance: 1 },
+    { id: 'items.rings.RingOfAccuracy', chance: 1 },
+    { id: 'items.rings.RingOfEvasion', chance: 1 },
+    { id: 'items.rings.RingOfSatiety', chance: 1 },
+    { id: 'items.rings.RingOfHaste', chance: 1 },
+    { id: 'items.rings.RingOfElements', chance: 1 },
+    { id: 'items.rings.RingOfHaggler', chance: 0 },
+    { id: 'items.rings.RingOfThorns', chance: 0 },
+  ],
+  SEED: [
+    { id: 'plants.Firebloom.Seed', chance: 1 },
+    { id: 'plants.Icecap.Seed', chance: 1 },
+    { id: 'plants.Sorrowmoss.Seed', chance: 1 },
+    { id: 'plants.Dreamweed.Seed', chance: 1 },
+    { id: 'plants.Sungrass.Seed', chance: 1 },
+    { id: 'plants.Earthroot.Seed', chance: 1 },
+    { id: 'plants.Fadeleaf.Seed', chance: 1 },
+    { id: 'plants.Rotberry.Seed', chance: 0 },
+  ],
+  FOOD: [
+    { id: 'items.food.Food', chance: 4 },
+    { id: 'items.food.Pasty', chance: 1 },
+    { id: 'items.food.MysteryMeat', chance: 0 },
+  ],
+  GOLD: [{ id: 'items.Gold', chance: 1 }],
+  MISC: [
+    { id: 'items.Bomb', chance: 2 },
+    { id: 'items.Honeypot', chance: 1 },
+  ],
+} as const satisfies Readonly<Record<ItemCategory, readonly ItemChance[]>>;
