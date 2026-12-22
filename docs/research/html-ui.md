@@ -263,7 +263,7 @@ interface ItemView {
   readonly ref: ItemRef;
   readonly look: ItemLook;
   readonly name: string;              // toString()，带等级和数量
-  readonly plainName: string;         // name()，不带等级和数量，排行榜第二页用（query-types.ts 里还没有这一项）
+  readonly plainName: string;         // name()，不带等级和数量，排行榜第二页用，类型定义在 `src/logic/queries/item-view.ts`
   readonly topLeft: string | null;    // status()
   readonly strength: { readonly text: string; readonly tone: 'normal' | 'degraded' | 'warning' } | null;
   readonly level: { readonly text: string; readonly tone: 'upgraded' | 'warning' | 'degraded' } | null;

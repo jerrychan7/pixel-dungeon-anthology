@@ -163,7 +163,7 @@
   background-color: #7c6675;
 }
 
-.pd-slot.pd-no-background {
+.pd-slot.pd-plain {
   background: none;
 }
 
@@ -175,17 +175,18 @@
   cursor: default;
 }
 
-/* 不能点的格子只把内容变淡，底色不变。占位图同样变淡。pd-dimmed 只变淡，仍能点。 */
-.pd-slot:disabled > span,
-.pd-slot.pd-dimmed > span {
+/* 不能点的格子只把图标和三个角的文字变淡，底色和耐久方块不变。占位图同样变淡。pd-dimmed 只变淡，仍能点。 */
+.pd-slot:disabled > span:not(.pd-slot-durability),
+.pd-slot.pd-dimmed > span:not(.pd-slot-durability) {
   opacity: 0.3;
 }
 
-.pd-slot-icon {
+.pd-item-icon {
   display: grid;
+  flex: none;
 }
 
-.pd-slot-icon > * {
+.pd-item-icon > * {
   grid-area: 1 / 1;
 }
 
@@ -281,7 +282,7 @@
 }
 
 .pd-title-degraded {
-  color: #ff8800;
+  color: #ff4444;
 }
 
 .pd-title-upgraded {
@@ -289,7 +290,7 @@
 }
 
 .pd-title-broken {
-  color: #ff4444;
+  color: #ff8800;
 }
 
 .pd-text {

@@ -1,7 +1,7 @@
 // 对应 [WndBag.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBag.java#NBARS) 里耐久方块个数的算法，
-// 和新写的物品格可读名称。
+// 和 [WndBag.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBag.java#EQUIPPED,Placeholder) 里底色的选法，以及新写的物品格可读名称。
 
-import type { ItemView } from '@logic/query-types';
+import type { ItemView } from '@logic/queries/item-view';
 
 export const DURABILITY_BARS = 3;
 
@@ -45,4 +45,23 @@ export function slotLabel(item: ItemView): string {
     parts.push(`durability ${greenBars(item.durability)} of ${DURABILITY_BARS}`);
   }
   return parts.join(', ');
+}
+
+/** 格子底色和变淡用的类名。占位格用穿着的底色，原版的占位物品算穿着。 */
+export function slotClasses(slot: {
+  readonly item: ItemView | null;
+  readonly placeholder?: number | undefined;
+  readonly plain?: boolean | undefined;
+  readonly dimmed?: boolean | undefined;
+}): Record<string, boolean> {
+  const plain = slot.plain === true;
+  const { item } = slot;
+  return {
+    'pd-equipped':
+      !plain && (item === null ? slot.placeholder !== undefined : item.equipped === true),
+    'pd-cursed': !plain && item?.mark === 'cursed',
+    'pd-unidentified': !plain && item?.mark === 'unidentified',
+    'pd-plain': plain,
+    'pd-dimmed': slot.dimmed === true,
+  };
 }

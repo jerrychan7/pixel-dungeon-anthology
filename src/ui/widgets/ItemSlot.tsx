@@ -2,64 +2,35 @@
 // 和 [WndBag.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBag.java#NORMAL,EQUIPPED,bg,durability) 里格子的底色和耐久方块。
 // 三个角的文字和颜色由查询算好，这里只显示。空格子和占位格不造假物品：item 是 null，可以给一张占位图。
 
-import { Assets } from '@content/Assets';
 import { Icons } from '@content/Icons';
-import { gridRect } from '@content/sheets';
-import type { ItemView } from '@logic/query-types';
-import { Repeat, Show } from 'solid-js';
-import { assetUrl } from './assets';
+import type { ItemView } from '@logic/queries/item-view';
+import { Repeat, Show, untrack } from 'solid-js';
 import { Icon } from './Icon';
-import { DURABILITY_BARS, greenBars, slotLabel, splitDepthMark } from './item-slot';
+import { ItemIcon, itemRect } from './ItemIcon';
+import { DURABILITY_BARS, greenBars, slotClasses, slotLabel, splitDepthMark } from './item-slot';
 import { pressHandlers } from './press-handlers';
-import { spriteStyle } from './sprite-style';
 
 export interface ItemSlotProps {
   readonly item: ItemView | null;
   /** 空格子上画的图的编号 */
-  readonly placeholder?: number;
+  readonly placeholder?: number | undefined;
   /** 空格子的名称 */
-  readonly label?: string;
+  readonly label?: string | undefined;
   readonly disabled?: boolean;
   /** 只变淡，仍能点。快捷栏里用完的格子用。 */
   readonly dimmed?: boolean;
   /** 捡东西的按钮只显示左上角 */
   readonly hideParams?: boolean;
-  /** 金币没有底色 */
-  readonly noBackground?: boolean;
+  /** 没有底色、偏色和耐久方块：金币和铁匠的两格 */
+  readonly plain?: boolean;
   readonly onClick: () => void;
-  readonly onLongClick?: () => boolean;
+  readonly onLongClick?: (() => boolean) | undefined;
 }
 
-const itemRect = (image: number) => gridRect(Assets.ITEMS, 16, image);
-
-const rgb = (color: number): string => `#${color.toString(16).padStart(6, '0')}`;
-
-// 发光：盖一层和图标同样形状的纯色，不透明度在 0 和 0.6 之间来回，单程用时是 period 秒。
-function Glow(props: { image: number; color: number; period: number }) {
-  const style = () => {
-    const sprite = spriteStyle(itemRect(props.image), assetUrl(Assets.ITEMS));
-    return {
-      'mask-image': sprite['background-image'],
-      'mask-position': sprite['background-position'],
-      'mask-size': sprite['background-size'],
-      'background-color': rgb(props.color),
-      'animation-duration': `${props.period}s`,
-    };
-  };
-  return <span class="pd-glow" style={style()} aria-hidden="true" />;
-}
-
-function Contents(props: { item: ItemView; hideParams: boolean }) {
+function Contents(props: { item: ItemView; hideParams: boolean; plain: boolean }) {
   return (
     <>
-      <span class="pd-slot-icon">
-        <Icon rect={itemRect(props.item.look.image)} />
-        <Show when={props.item.look.glowing}>
-          {(glowing) => (
-            <Glow image={props.item.look.image} color={glowing().color} period={glowing().period} />
-          )}
-        </Show>
-      </span>
+      <ItemIcon class="pd-slot-icon" look={props.item.look} />
       <span class="pd-slot-top-left">
         {splitDepthMark(props.item.topLeft).text}
         <Show when={splitDepthMark(props.item.topLeft).depth}>
@@ -74,7 +45,7 @@ function Contents(props: { item: ItemView; hideParams: boolean }) {
           {props.item.level?.text}
         </span>
       </Show>
-      <Show when={props.item.durability !== null}>
+      <Show when={!props.plain && props.item.durability !== null}>
         <span class="pd-slot-durability" aria-hidden="true">
           <Repeat count={DURABILITY_BARS}>
             {(i) => <i class={{ 'pd-worn': i >= greenBars(props.item.durability ?? 0) }} />}
@@ -90,21 +61,14 @@ export function ItemSlot(props: ItemSlotProps) {
     () => {
       props.onClick();
     },
-    props.onLongClick === undefined ? undefined : () => props.onLongClick?.() ?? false,
+    untrack(() => props.onLongClick) === undefined
+      ? undefined
+      : () => props.onLongClick?.() ?? false,
   );
   return (
     <button
       type="button"
-      class={[
-        'pd-slot',
-        {
-          'pd-equipped': props.item?.equipped === true,
-          'pd-cursed': props.item?.mark === 'cursed',
-          'pd-unidentified': props.item?.mark === 'unidentified',
-          'pd-no-background': props.noBackground === true,
-          'pd-dimmed': props.dimmed === true,
-        },
-      ]}
+      class={['pd-slot', slotClasses(props)]}
       disabled={props.disabled === true || (props.item === null && props.label === undefined)}
       aria-label={props.item === null ? (props.label ?? 'empty') : slotLabel(props.item)}
       aria-keyshortcuts={props.onLongClick === undefined ? undefined : 'Shift+Enter'}
@@ -120,7 +84,13 @@ export function ItemSlot(props: ItemSlotProps) {
           </Show>
         }
       >
-        {(item) => <Contents item={item()} hideParams={props.hideParams === true} />}
+        {(item) => (
+          <Contents
+            item={item()}
+            hideParams={props.hideParams === true}
+            plain={props.plain === true}
+          />
+        )}
       </Show>
     </button>
   );

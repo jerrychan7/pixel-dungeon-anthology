@@ -1,0 +1,80 @@
+/* 各个窗口内容的样式。长度都是 --px 的倍数。 */
+
+.pd-bag {
+  display: grid;
+  grid-template-columns: repeat(var(--columns, 4), calc(var(--px) * 28));
+  justify-content: center;
+  gap: var(--px);
+}
+
+.pd-bag-new-row {
+  grid-column-start: 1;
+}
+
+/* 金币固定在最后一列。 */
+.pd-bag-gold {
+  grid-column-end: -1;
+}
+
+.pd-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--px);
+}
+
+.pd-actions > .pd-button {
+  flex: 1 0 calc(var(--px) * 36);
+}
+
+.pd-reforge {
+  display: flex;
+  justify-content: center;
+  gap: calc(var(--px) * 10);
+}
+
+.pd-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--px) * 4);
+  text-align: center;
+}
+
+.pd-badge-large {
+  zoom: 2;
+}
+
+.pd-badges {
+  display: flex;
+  flex-direction: column;
+}
+
+.pd-badges > .pd-button {
+  justify-content: flex-start;
+  text-align: start;
+}
+
+.pd-window-frame.frame--scroll {
+  cursor: pointer;
+}
+
+.pd-story {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: #2a2418;
+  text-align: start;
+  cursor: pointer;
+}
+
+/* 藏着的时候外框也看不见，点下去落在 <dialog> 上，当作点在窗口外面。 */
+.pd-window-frame:has(.pd-story-delayed) {
+  animation: pd-appear 0s 0.6s backwards;
+}
+
+@keyframes pd-appear {
+  from {
+    visibility: hidden;
+  }
+}

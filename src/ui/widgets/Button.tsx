@@ -15,7 +15,7 @@ export interface ButtonProps {
   readonly icon?: SheetRect;
   /** 按钮里没有文字时必须给 */
   readonly label?: string;
-  readonly tone?: 'highlighted';
+  readonly tone?: 'highlighted' | undefined;
   readonly autofocus?: boolean;
   readonly children?: JSX.Element;
 }

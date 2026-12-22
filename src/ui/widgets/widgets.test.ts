@@ -1,13 +1,13 @@
 // 覆盖：[Chrome.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Chrome.java#get)、[Button.java](/pd.ignore/original/PD-classes/com/watabou/noosa/ui/Button.java#longClick,processed,onLongClick)、[Highlighter.java](/pd.ignore/original/PD-classes/com/watabou/utils/Highlighter.java#text)。
 
 import { Icons } from '@content/Icons';
-import type { ItemView } from '@logic/query-types';
+import type { ItemView } from '@logic/queries/item-view';
 import { describe, expect, test } from 'vitest';
 import { assetUrl, provideAssets } from './assets';
 import { Chrome, chromeCss } from './chrome';
 import { splitHighlighted } from './highlight';
 import { keyAction } from './key-action';
-import { greenBars, slotLabel, splitDepthMark } from './item-slot';
+import { greenBars, slotClasses, slotLabel, splitDepthMark } from './item-slot';
 import { createLongPress, LONG_PRESS_MS } from './long-press';
 import { applyUiScale, uiPixel } from './scale';
 import { spriteStyle } from './sprite-style';
@@ -145,6 +145,7 @@ test('物品格的名称把画出来的信息写全', () => {
     ref: 1,
     look: { image: 2, glowing: null },
     name: 'short sword',
+    plainName: 'x',
     topLeft: null,
     strength: { text: ':11', tone: 'degraded' },
     level: { text: '+1', tone: 'upgraded' },
@@ -223,4 +224,28 @@ test('钥匙左上角的层数记号从文字里拿掉', () => {
   expect(splitDepthMark('7\u007F')).toEqual({ text: '7', depth: true });
   expect(splitDepthMark('2/3')).toEqual({ text: '2/3', depth: false });
   expect(splitDepthMark(null)).toEqual({ text: null, depth: false });
+});
+
+test('占位格用穿着的底色，plain 的格子不要底色和偏色', () => {
+  const item: ItemView = {
+    ref: 1,
+    look: { image: 2, glowing: null },
+    name: 'ring',
+    plainName: 'ring',
+    topLeft: null,
+    strength: null,
+    level: null,
+    equipped: true,
+    mark: 'cursed',
+    durability: 1,
+    hasDefaultAction: false,
+  };
+  expect(slotClasses({ item: null, placeholder: 0 })['pd-equipped']).toBe(true);
+  expect(slotClasses({ item: null })['pd-equipped']).toBe(false);
+  expect(slotClasses({ item })).toMatchObject({ 'pd-equipped': true, 'pd-cursed': true });
+  expect(slotClasses({ item, plain: true })).toMatchObject({
+    'pd-equipped': false,
+    'pd-cursed': false,
+    'pd-plain': true,
+  });
 });
