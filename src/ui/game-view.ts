@@ -1,12 +1,13 @@
-// 在一块画布上把画面跑起来：画图实现、字体、场景循环、输入、声音、每帧的回调，和地牢场景。
+// 在一块画布上把画面跑起来：画图实现、字体、场景循环、输入、声音、每帧的回调、地牢场景，
+// 和把逻辑的事件、提问接给界面。
 //
-// HTML 界面还没接上，这里先用最简单的办法顶着：进来就接着玩战士的存档，没有存档才开新局；
-// 提问在控制台里提示并自动回答；界面类事件里只处理离开这一层。
+// 进来就接着玩战士的存档，没有存档才开新局。
 
 import { DungeonSaves } from '@logic/DungeonSaves';
 import { GameInput } from '@logic/GameInput';
+import { GameQueries } from '@logic/GameQueries';
 import { files } from '@logic/outside';
-import type { Answer, Question } from '@logic/questions';
+import { type Key, Keys } from '@platform/Keys';
 import { Game } from '@platform/Game';
 import { listenToKeys, listenToPointers } from '@platform/browser-input';
 import { runGame } from '@platform/game-host';
@@ -17,23 +18,18 @@ import { GameScene } from '@render/scenes/GameScene';
 import { SceneLoop } from '@render/scene-loop';
 import { createWebGL2Renderer } from '@render/webgl2';
 import { playSoundEvent, startAudio } from './audio';
+import { windowContent, type WindowContent } from './DungeonUi';
 import { setGameOutput } from './game-output';
+import { createSession, type Session } from './game-session';
+import { createHud, type HudState } from './hud/hud-state';
+import { listenToLog, wipeLog } from './hud/log-store';
+import { applyUiScale } from './widgets/scale';
 
-// 同一类问题在这么久以内又来，算作上一次的回答没让它结束。
-const REPEAT_MS = 500;
-const MAX_REPEATS = 3;
-
-// 复活的问题不能直接关掉，选最后一个按钮「不」。别的问题一律当作没有选。
-// 同一类问题连续用这个办法答了 3 次还回来，对话框改选另一头的按钮。
-function simplestAnswer(question: Question, repeats: number): Answer {
-  if (question.kind !== 'dialog') {
-    return null;
-  }
-  const usual = question.closable ? null : { option: question.options.length - 1 };
-  if (repeats < MAX_REPEATS) {
-    return usual;
-  }
-  return { option: usual === null ? question.options.length - 1 : 0 };
+/** 画面跑起来以后交给页面的界面部分。 */
+export interface UiSink {
+  onSession(session: Session<WindowContent>): void;
+  /** 每建一层地牢给一个新的 */
+  onHud(hud: HudState): void;
 }
 
 /** 接上逻辑的事件和提问，开一局新的，返回地牢场景的类和撤销的办法。 */
@@ -42,20 +38,33 @@ function startDungeon(
   resetScene: () => void,
   onError: (error: unknown) => void,
   onNotice: (message: string) => void,
+  ui: UiSink,
 ) {
+  let hud: HudState | null = null;
+  let stopLog = () => {};
+  const session = createSession<WindowContent>({
+    queries: GameQueries,
+    input: GameInput,
+    content: windowContent,
+    wide: () => window.innerWidth > window.innerHeight,
+  });
+  const keys = {
+    onSignal: (key: Key): void => {
+      session.key(key);
+    },
+  };
   let scene: GameScene | null = null;
   // 收到了 leave，下一帧建新场景之前换层。
   let leaving = false;
   let stopped = false;
   // 走到了还没做的页面，地牢不再推进。
   let halted = false;
-  let asked = { kind: '', at: 0, repeats: 0 };
 
   class DungeonScene extends GameScene {
     constructor() {
       super({
         onCell: (cell) => {
-          GameInput.tapCell(cell);
+          session.cell(cell);
         },
         // 设置还没接，缩放不保存。
         onZoomChanged: () => {},
@@ -75,12 +84,25 @@ function startDungeon(
       // create 的最后会调用 enterLevel，它马上发事件，要先接上。
       // oxlint-disable-next-line typescript/no-this-alias -- 事件要交给现在的场景，场景由 SceneLoop 建，外面拿不到
       scene = this;
+      // 每层重新登记，换层后的第一条消息才接在上一段后面。
+      stopLog();
+      stopLog = listenToLog();
+      hud = createHud({
+        queries: GameQueries,
+        input: GameInput,
+        scene: this,
+        random: Math.random,
+      });
       super.create();
+      // 界面的像素和画面默认倍数下的一样大。
+      applyUiScale(document.documentElement, this.defaultZoom, window.devicePixelRatio);
+      ui.onHud(hud);
     }
 
     override update(): void {
       if (!halted) {
         super.update();
+        hud?.refresh();
       }
     }
   }
@@ -88,6 +110,8 @@ function startDungeon(
   setGameOutput({
     notify: (event) => {
       scene?.handleEvent(event);
+      hud?.handle(event);
+      session.handle(event);
       if (event.kind === 'sound') {
         playSoundEvent(event);
       }
@@ -114,29 +138,25 @@ function startDungeon(
       }
     },
     ask: (question) => {
-      console.warn('提问的界面还没做，自动回答：', question);
-      const now = performance.now();
-      const again = question.kind === asked.kind && now - asked.at < REPEAT_MS;
-      const repeats = again ? asked.repeats + 1 : 0;
-      asked = { kind: question.kind, at: now, repeats };
-      // ask 执行期间不能调用 GameInput。隔一帧再答：问题马上又回来时页面不会卡死。
-      requestAnimationFrame(() => {
-        if (stopped) {
-          return;
-        }
-        asked.at = performance.now();
-        try {
-          GameInput.answer(question.id, simplestAnswer(question, repeats));
-        } catch (error) {
-          onError(error);
-          throw error;
-        }
-      });
+      session.ask(question);
     },
-    withdraw: () => {},
+    withdraw: (question) => {
+      session.withdraw(question);
+    },
   });
 
+  const stopUi = (): void => {
+    setGameOutput();
+    stopLog();
+    Keys.event.remove(keys);
+    session.stack.clear();
+  };
+  // 窗口开着时它登记的监听者排在后面登记，先收到按键。
+  Keys.event.add(keys);
+  ui.onSession(session);
+
   try {
+    wipeLog();
     // 只有文件不存在时 read 返回 null；内容坏了时抛错，不能开新局盖掉它。
     if (files.read(DungeonSaves.gameFile('WARRIOR')) === null) {
       GameInput.startGame('WARRIOR', 0, true);
@@ -144,7 +164,7 @@ function startDungeon(
       GameInput.loadGame('WARRIOR');
     }
   } catch (error) {
-    setGameOutput();
+    stopUi();
     throw error;
   }
 
@@ -152,7 +172,7 @@ function startDungeon(
     Scene: DungeonScene,
     stop: (): void => {
       stopped = true;
-      setGameOutput();
+      stopUi();
     },
   };
 }
@@ -167,6 +187,7 @@ export function startGame(
   images: ImageStore<ImageBitmap>,
   onError: (error: unknown) => void,
   onNotice: (message: string) => void,
+  ui: UiSink,
 ): () => void {
   const renderer = createWebGL2Renderer(canvas, images.lookup);
   // 启动到一半抛错时，已经做了的也要撤掉，所以每做一步记一个撤销的办法，撤销时从后往前。
@@ -194,6 +215,7 @@ export function startGame(
         onError(error);
       },
       onNotice,
+      ui,
     );
     undo.push(dungeon.stop);
     const created = new SceneLoop(renderer, dungeon.Scene, processInput);

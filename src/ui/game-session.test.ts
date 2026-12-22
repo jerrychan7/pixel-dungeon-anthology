@@ -1,0 +1,172 @@
+// oxlint-disable typescript/consistent-type-assertions, typescript/no-unsafe-type-assertion -- 假的查询结果只给用到的字段
+import type { ItemView } from '@logic/queries/item-view';
+import type { BagKind, BagsView } from '@logic/queries/windows';
+import type { Question } from '@logic/questions';
+import { Key, Keys } from '@platform/Keys';
+import { afterEach, describe, expect, test, vi } from 'vitest';
+import { createSession, type Session, type WindowData } from './game-session';
+
+const item = (ref: number) => ({ ref }) as ItemView;
+
+const view = (kinds: readonly BagKind[]) => {
+  const bags = {
+    bags: kinds.map((kind, index) => ({ kind, ref: 100 + index })),
+    goldDetails: { title: 'Gold' },
+  };
+  // oxlint-disable-next-line eslint-js/no-restricted-syntax -- 只给用到的字段
+  return bags as unknown as BagsView;
+};
+
+let session: Session<WindowData>;
+
+function make(kinds: readonly BagKind[] = ['backpack']) {
+  const input = {
+    answer: vi.fn(),
+    cancel: vi.fn(() => false),
+    tapCell: vi.fn(),
+    useItem: vi.fn(),
+    setQuickslot: vi.fn(),
+  };
+  session = createSession<WindowData>({
+    queries: {
+      bags: () => view(kinds),
+      itemDetails: () =>
+        ({ title: 'Ration', defaultAction: 'EAT' }) as ReturnType<
+          Parameters<typeof createSession>[0]['queries']['itemDetails']
+        >,
+      isSelectable: () => true,
+      verifyReforge: () => 'no',
+      hud: () => ({ ready: true }) as never,
+    },
+    input,
+    content: (data) => data,
+    wide: () => false,
+  });
+  return input;
+}
+
+function top<K extends WindowData['kind']>(kind: K): Extract<WindowData, { kind: K }> {
+  const data = session.stack.top?.content;
+  if (data?.kind !== kind) {
+    throw new Error(`最上面不是 ${kind}`);
+  }
+  return data as Extract<WindowData, { kind: K }>;
+}
+
+const count = () => session.stack.entries.length;
+
+afterEach(() => {
+  session.stack.clear();
+});
+
+describe('背包', () => {
+  test('点物品开详情，点动作按钮先收起两个窗口再用', () => {
+    const input = make();
+    session.openBag();
+    top('bag').onItem(item(3));
+    input.useItem.mockImplementation(() => {
+      expect(count()).toBe(0);
+    });
+    top('item').onAction?.('DROP');
+    expect(input.useItem).toHaveBeenCalledWith(3, 'DROP');
+  });
+
+  test('长按做默认动作', () => {
+    const input = make();
+    session.openBag();
+    top('bag').onLongPress?.(item(3));
+    expect(input.useItem).toHaveBeenCalledWith(3, 'EAT');
+    expect(count()).toBe(0);
+  });
+
+  test('bagOpened 打开对应的小包，选种子时先看种子袋', () => {
+    make(['backpack', 'seedPouch']);
+    session.handle({ kind: 'bagOpened', bag: 101 });
+    expect(top('bag').initialBag).toBe('seedPouch');
+    session.stack.clear();
+    session.ask({ kind: 'item', id: 1, mode: 'seed', title: 't' });
+    expect(top('bag').initialBag).toBe('seedPouch');
+  });
+
+  test('快捷栏选物品', () => {
+    const input = make();
+    session.selectQuickslot(2);
+    top('bag').onItem(item(5));
+    expect(input.setQuickslot).toHaveBeenCalledWith(2, 5);
+    expect(count()).toBe(0);
+  });
+});
+
+describe('提问', () => {
+  const dialog: Question = {
+    kind: 'dialog',
+    id: 1,
+    icon: null,
+    title: '',
+    text: 'x',
+    options: [{ label: 'a', enabled: true }],
+    closable: true,
+  };
+
+  test('选项和关窗口都回答，withdraw 只收窗口', () => {
+    const input = make();
+    session.ask(dialog);
+    top('dialog').onOption(0);
+    session.ask({ ...dialog, id: 2 });
+    session.stack.back();
+    session.ask({ ...dialog, id: 3 });
+    session.withdraw(3);
+    expect(input.answer.mock.calls).toEqual([
+      [1, { option: 0 }],
+      [2, null],
+    ]);
+    expect(count()).toBe(0);
+  });
+
+  test('选格子不开窗口，点到的格子回答它', () => {
+    const input = make();
+    const prompts: (string | null)[] = [];
+    session.subscribePrompt((prompt) => prompts.push(prompt));
+    session.ask({ kind: 'cell', id: 4, prompt: 'where' });
+    session.cell(7);
+    session.ask({ kind: 'cell', id: 5, prompt: 'again' });
+    session.cell(-1);
+    session.cell(8);
+    expect(input.answer.mock.calls).toEqual([
+      [4, { cell: 7 }],
+      [5, null],
+    ]);
+    expect(input.tapCell).toHaveBeenCalledWith(8);
+    expect(prompts).toEqual([null, 'where', null, 'again', null]);
+  });
+
+  test('重铸：不能重铸时弹出原因', () => {
+    const input = make();
+    session.ask({ kind: 'reforge', id: 6, char: { kind: 'x' } });
+    const data = top('blacksmith');
+    expect(data.verify(1, 2)).toBe(false);
+    expect(top('message').text).toBe('no');
+    data.reforge(1, 2);
+    expect(input.answer).toHaveBeenCalledWith(6, { items: [1, 2] });
+  });
+
+  test('换层时收起全部窗口和提示，不回答', () => {
+    const input = make();
+    session.ask(dialog);
+    session.openBag();
+    session.handle({ kind: 'leave', to: 'descend' });
+    expect(count()).toBe(0);
+    expect(input.answer).not.toHaveBeenCalled();
+  });
+});
+
+describe('按键', () => {
+  test('没有窗口时返回键取消、菜单键开背包；有窗口时不管', () => {
+    const input = make();
+    session.key(new Key(Keys.BACK, true));
+    session.key(new Key(Keys.MENU, true));
+    session.key(new Key(Keys.BACK, true));
+    expect(input.cancel).toHaveBeenCalledTimes(1);
+    expect(top('bag').initialBag).toBe('backpack');
+  });
+});

@@ -516,6 +516,10 @@ export class GameScene extends PixelScene implements DungeonView {
     return camera.center().offset(camera.scroll);
   }
 
+  cellCenter(cell: number): PointF {
+    return DungeonTilemap.tileCenterToWorld(cell);
+  }
+
   focusHeroIfHidden(): void {
     const { sprite } = this.registry.char(Dungeon.hero.sprite.ref);
     if (!sprite.isVisible()) {

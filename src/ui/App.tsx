@@ -1,18 +1,27 @@
 /**
  * 应用的最外层：启动过程中显示进度和失败原因，启动完成后放上画布。
  *
- * 各个页面和界面还没接上，画布里直接开一局新的地牢，见 game-view.ts。
+ * 别的页面还没做，进来直接是地牢，见 game-view.ts。
  */
-import { createSignal, Match, onSettled, Switch } from 'solid-js';
+import { createSignal, Match, onSettled, Show, Switch } from 'solid-js';
 import { decodeImage, readPixels } from '@platform/browser-images';
 import { openBrowserSaves } from '@platform/browser-saves';
 import type { SaveStorage } from '@platform/SaveStorage';
 import { ImageStore } from '@render/textures/ImageStore';
 import { ASSET_PATH } from './asset-path';
 import { startGame } from './game-view';
+import { DungeonHud, type WindowContent } from './DungeonUi';
+import type { Session } from './game-session';
+import type { HudState } from './hud/hud-state';
 import { imageNames } from './image-names';
 import { prepareLogic } from './prepare-logic';
 import { createStartup, failed, type StartupState } from './startup';
+import { provideAssets } from './widgets/assets';
+import { installChrome } from './widgets/chrome';
+import { WindowHost } from './windows/WindowHost';
+
+const assetUrlOf = (name: string) => `${import.meta.env.BASE_URL}${ASSET_PATH}${name}`;
+provideAssets(assetUrlOf);
 
 export default function App() {
   const [state, setState] = createSignal<StartupState>({ phase: 'opening' });
@@ -20,7 +29,7 @@ export default function App() {
   const [notice, setNotice] = createSignal('');
 
   const images = new ImageStore<ImageBitmap>({
-    decode: (name) => decodeImage(`${import.meta.env.BASE_URL}${ASSET_PATH}${name}`),
+    decode: (name) => decodeImage(assetUrlOf(name)),
     readPixels,
   });
   const start = createStartup<SaveStorage>(
@@ -35,7 +44,10 @@ export default function App() {
         });
         prepareLogic(saves);
       },
-      loadImages: (onProgress) => images.load(imageNames(), onProgress),
+      loadImages: async (onProgress) => {
+        await images.load(imageNames(), onProgress);
+        await installChrome(document);
+      },
     },
     setState,
   );
@@ -48,6 +60,8 @@ export default function App() {
   onSettled(begin);
 
   function GameCanvas() {
+    const [session, setSession] = createSignal<Session<WindowContent> | null>(null);
+    const [hud, setHud] = createSignal<HudState | null>(null);
     let canvas: HTMLCanvasElement | undefined;
     onSettled(() => {
       if (canvas === undefined) {
@@ -62,6 +76,14 @@ export default function App() {
             setState(failed('画面出错，请刷新页面。', error, false));
           },
           setNotice,
+          {
+            onSession: (next) => {
+              setSession(() => next);
+            },
+            onHud: (next) => {
+              setHud(() => next);
+            },
+          },
         );
       } catch (error) {
         console.error(error);
@@ -70,12 +92,24 @@ export default function App() {
       }
     });
     return (
-      <canvas
-        class="game-canvas"
-        ref={(element: HTMLCanvasElement) => {
-          canvas = element;
-        }}
-      />
+      <>
+        <canvas
+          class="game-canvas"
+          ref={(element: HTMLCanvasElement) => {
+            canvas = element;
+          }}
+        />
+        <Show when={session()}>
+          {(current) => (
+            <>
+              <Show when={hud()} keyed>
+                {(state) => <DungeonHud session={current()} hud={state} />}
+              </Show>
+              <WindowHost stack={current().stack} />
+            </>
+          )}
+        </Show>
+      </>
     );
   }
 

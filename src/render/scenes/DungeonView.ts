@@ -36,6 +36,8 @@ export interface DungeonView {
 
   /** 镜头中心对着的地牢坐标，不算震动。 */
   cameraCenter(): PointF;
+  /** 一格中心的位置，和 cameraCenter 用同一套坐标。 */
+  cellCenter(cell: number): PointF;
   /** 英雄不在画面里时对准他一次，不改变是不是在跟随。 */
   focusHeroIfHidden(): void;
   /** 对准一个角色一次，并且不再跟随英雄。 */
