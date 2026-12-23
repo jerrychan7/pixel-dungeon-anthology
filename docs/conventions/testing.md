@@ -6,6 +6,18 @@
 - 逻辑的测试文件和 `src/logic/testing/` 可以 import `@platform`，用真的随机数和存档容器；`src/logic/` 下的其他文件不能。`src/logic/testing/` 只给测试用，测试以外的文件不能 import 它。这两条由 lint 检查。
 - 确认测试真的能发现错误：用 `pnpm run mutate` 逐条把实现改错，看测试会不会失败，用法见[移植一个单元的步骤](../operations/porting-a-unit.md#4-写测试)。
 - 看哪些移植过来的方法没有被任何测试执行：先跑 `pnpm run porting status`，再跑 `pnpm run untested`。它跑 `src/` 下的全部测试，用 Node 自带的 V8 块覆盖量每个函数有没有执行、函数里哪些语句没执行，把状态是「已移植」的成员分类写到 `porting.ignore/untested.md`（可以在命令后面写别的输出路径），同名的 `.json` 是同一份数据。执行过不等于断言过：一个方法被测试执行到了，不说明它的结果错了测试会失败，写「覆盖：」仍然按下一条的标准判断。原版的成员按名字对到声明它的源文件里的函数上，改了名字的单列在「对不上」。
+- 有三个统计，回答的问题不同：
+
+  | 命令 | 回答什么 |
+  |---|---|
+  | `pnpm run coverage` | 我们的代码里哪些语句、分支、函数、行没有被任何测试执行到 |
+  | `pnpm run porting status` | 原版的方法和属性里，哪些已经有测试文件写了覆盖声明 |
+  | `pnpm run untested` | 已经移植过来、却没有被任何测试执行到的原版方法 |
+
+  `coverage` 和 `untested` 量的是执行过没有。执行过不等于断言过：结果错了测试未必失败。
+
+- `pnpm run coverage` 只跑 `src/` 下的测试并统计 `src/` 下的代码，没有被任何测试载入的文件按 0% 列出；测试文件、`src/logic/testing/` 和只声明类型的文件不计，名单在 `vite.config.ts` 的 `test.coverage`。终端里打印四项总比例，细节看 `coverage/index.html`（在 macOS 上 `open coverage/index.html`）：按目录点进文件，没执行到的语句和分支在源码上有底色标记，行号旁是执行次数。不设最低线，`pnpm test` 和推送钩子不做这项统计。
+  - `src/ui` 和 `src/render` 里有要在浏览器里才能运行的代码（页面组件、WebGL2 画图等），测试在 Node 里跑，这些文件的比例低不说明逻辑部分缺测试。看 `src/logic`、`src/platform` 时按目录分开看，不要只看总数。
 - 覆盖声明：移植代码的测试文件在文件开头写一行注释，声明它覆盖哪些 Java 方法和属性（属性指字段、常量、枚举常量，定义见[移植清单怎么写](../porting/README.md)），写法和源文件的「对应」注释相同（见 [references.md](references.md)）。例如：
 
   `// 覆盖：[Hero.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/hero/Hero.java#ready,actInteract)。`

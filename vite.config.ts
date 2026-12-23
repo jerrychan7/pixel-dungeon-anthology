@@ -28,6 +28,8 @@ export default defineConfig({
   server: {
     host: '127.0.0.1',
     port: 5173,
+    // 覆盖率报告是 pnpm run coverage 生成的网页，重新生成时不该让开发中的页面跟着刷新。
+    watch: { ignored: ['**/coverage/**'] },
   },
   build: {
     // 产物只保留 ES2024 及以后的语法，更老的语法不再转译。
@@ -44,5 +46,25 @@ export default defineConfig({
     // 机器忙时会超过默认的 5 秒和 10 秒。判定靠的是断言，放宽上限不会让检查变松。
     testTimeout: 30_000,
     hookTimeout: 30_000,
+    // 只在 pnpm run coverage 时统计，pnpm test 不受影响。不设最低线。
+    coverage: {
+      provider: 'v8',
+      // 写了 include，没有被任何测试载入的文件也会按 0% 列出来。
+      include: ['src/**/*.{ts,tsx}'],
+      exclude: [
+        'src/**/*.test.{ts,tsx}',
+        'src/logic/testing/**',
+        // 下面这些文件只声明类型，没有可以执行的代码。
+        'src/**/*.d.ts',
+        'src/logic/Bundlable.ts',
+        'src/logic/GameEvent.ts',
+        'src/render/Renderer.ts',
+        'src/render/scenes/DungeonView.ts',
+        'src/shared/Callback.ts',
+        'src/ui/pages/pages.ts',
+      ],
+      reporter: ['text-summary', 'html'],
+      reportsDirectory: 'coverage',
+    },
   },
 });
