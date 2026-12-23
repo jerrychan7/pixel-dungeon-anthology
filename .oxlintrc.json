@@ -289,7 +289,8 @@
       }
     },
     {
-      "files": ["src/ui/**/*.test.ts", "src/ui/**/*.test.tsx"],
+      // src/ui/testing/ 和 src/logic/testing/ 一样只给测试用。
+      "files": ["src/ui/**/*.test.ts", "src/ui/**/*.test.tsx", "src/ui/testing/**"],
       "rules": {
         "no-restricted-imports": [
           "error",

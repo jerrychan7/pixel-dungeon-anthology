@@ -1,0 +1,277 @@
+// 以前出过的界面问题，一个问题一条。第 10 条要量真字体，在 button-text.font.test.tsx。
+// 怎样加界面测试见 docs/conventions/ui-testing.md。新写的。
+// 元素找不到时让测试抛错就行。
+/* oxlint-disable typescript/no-non-null-assertion, typescript/unbound-method */
+
+import { createSignal, flush } from 'solid-js';
+import { describe, expect, test, vi } from 'vitest';
+import { GameInput } from '@logic/GameInput';
+import { GameQueries } from '@logic/GameQueries';
+import { Dungeon } from '@logic/Dungeon';
+import { WandOfMagicMissile } from '@logic/items/wands/WandOfMagicMissile';
+import type { LanguageCode } from '@shared/languages';
+import { appSettings } from './app-settings';
+import { BottomNotices } from './BottomNotices';
+import type { WindowData } from './game-session';
+import { windowContent } from './DungeonUi';
+import { t as hudText } from './hud/i18n';
+import { LootIndicator } from './hud/LootIndicator';
+import { StartScene } from './pages/StartScene';
+import { covered, scrollbars } from './testing/checks';
+import { onCleanUp, press, setUp, settle, show, showHud, startGame } from './testing/env';
+import type { Viewport } from './testing/viewports';
+
+const PHONE: Viewport = { width: 360, height: 640, density: 2 };
+const DESKTOP: Viewport = { width: 1280, height: 720, density: 1 };
+
+const none = () => {};
+const rect = (selector: string) => document.querySelector(selector)!.getBoundingClientRect();
+
+async function dungeon(
+  viewport: Viewport,
+  code: LanguageCode = 'en',
+  prompt: string | null = null,
+) {
+  const game = startGame();
+  setUp(viewport, code);
+  showHud(game.hud, { prompt, windows: game.session.stack });
+  await settle();
+  return game;
+}
+
+test('背包里长按物品只放进快捷栏，不把它用掉', async () => {
+  const game = await dungeon(PHONE);
+  game.session.openBag('backpack');
+  await settle();
+  const items = () =>
+    JSON.stringify(GameQueries.bags().bags[0]!.items.map((i) => [i.name, i.topLeft]));
+  const before = items();
+  const dart = [...document.querySelectorAll('.pd-bag button')].find(
+    (button) => button.getAttribute('aria-label')?.includes('dart') === true,
+  )!;
+  const quickslot = vi.spyOn(GameInput, 'setQuickslot');
+  const use = vi.spyOn(GameInput, 'useItem');
+  onCleanUp(() => {
+    quickslot.mockRestore();
+    use.mockRestore();
+  });
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+  press(dart, () => {
+    vi.advanceTimersByTime(1100);
+  });
+  vi.useRealTimers();
+  game.play.settle();
+  expect(use).not.toHaveBeenCalled();
+  expect(quickslot).toHaveBeenCalled();
+  expect(items()).toBe(before);
+});
+
+test('丢掉装备着的法杖以后快捷栏格子跟着变灰', async () => {
+  const game = await dungeon(PHONE);
+  const weapon = new WandOfMagicMissile();
+  weapon.identify();
+  weapon.collect(Dungeon.hero.belongings.backpack);
+  const name = weapon.toString();
+  const ref = () => {
+    const bags = GameQueries.bags();
+    const all = [...bags.equipped, ...bags.bags.flatMap((bag) => bag.items)];
+    return all.find((item) => item?.name === name)!.ref;
+  };
+  let seen = game.play.view.events.length;
+  // 操作在两帧之间生效，之后每帧先交还动画编号再推进规则，和画面循环一样。
+  const act = (operate: () => void) => {
+    operate();
+    for (let n = 0; n < 5000 && (n < 5 || !GameQueries.hud().ready); n += 1) {
+      game.frame(() => {
+        for (const event of game.play.view.events.slice(seen)) {
+          seen += 1;
+          if ('wait' in event && event.wait !== undefined) {
+            GameInput.finish(event.wait);
+          }
+        }
+        GameInput.process();
+      });
+    }
+  };
+  const bright = () =>
+    ![...document.querySelectorAll('.pd-quickslot .pd-slot')]
+      .at(-1)!
+      .classList.contains('pd-dimmed');
+  act(() => {
+    GameInput.useItem(ref(), 'EQUIP');
+  });
+  act(() => {
+    GameInput.setQuickslot(1, ref());
+  });
+  expect(bright(), '前提：装备着时是亮的').toBe(true);
+  act(() => {
+    GameInput.useItem(ref(), 'DROP');
+  });
+  expect(GameQueries.quickslots().first.usable, '前提：规则说不能用了').toBe(false);
+  expect(bright()).toBe(false);
+});
+
+test('按下时不能点的按钮，松手时能点了这一次也不算', () => {
+  setUp(PHONE, 'en');
+  const [disabled, setDisabled] = createSignal(true);
+  const onClick = vi.fn();
+  const root = show(() => (
+    <LootIndicator
+      loot={{ key: 'k', topLeft: null, look: { image: 0, glowing: null } }}
+      disabled={disabled()}
+      onClick={onClick}
+    />
+  ));
+  press(root.querySelector('button')!, () => {
+    setDisabled(false);
+  });
+  expect(onClick).not.toHaveBeenCalled();
+  press(root.querySelector('button')!);
+  expect(onClick).toHaveBeenCalledOnce();
+});
+
+test('工具栏按钮和图标一样高，工具栏贴着屏幕底', async () => {
+  await dungeon(DESKTOP);
+  const tools = [...document.querySelectorAll('.pd-tool')];
+  expect(tools.length, '前提').toBeGreaterThan(2);
+  for (const tool of tools) {
+    expect(tool.getBoundingClientRect().height).toBe(
+      tool.firstElementChild!.getBoundingClientRect().height,
+    );
+    expect(tool.getBoundingClientRect().bottom).toBe(window.innerHeight);
+  }
+});
+
+// 看不到画面，只能守住写法：box-shadow 画不到元素自己底下，外框图透明的边缘会露出亮边。
+test('窗口的影子不画在外框上', async () => {
+  const game = await dungeon(PHONE);
+  game.session.openMenu();
+  await settle();
+  expect(getComputedStyle(document.querySelector('.pd-window-frame')!).boxShadow).toBe('none');
+});
+
+test('横屏选职业页的内容高 124、底下的按钮区宽 224（原版的数）', async () => {
+  setUp(DESKTOP, 'en');
+  startGame();
+  setUp(DESKTOP, 'en');
+  show(() => <StartScene settings={appSettings} error={null} onLaunch={none} onBack={none} />);
+  await settle();
+  const px = Number.parseFloat(document.documentElement.style.getPropertyValue('--px'));
+  const actions = rect('.pd-start-actions');
+  expect((actions.bottom - rect('.pd-start-title').top) / px).toBeCloseTo(124, 0);
+  expect(actions.width / px).toBeCloseTo(224, 0);
+});
+
+describe('文字对齐把元素挪动以后', () => {
+  async function scrollProblems(viewport: Viewport): Promise<string[]> {
+    const game = await dungeon(viewport);
+    const found: string[] = [];
+    const look = async () => {
+      await settle();
+      found.push(...scrollbars().map((p) => `${p.element} ${p.detail}`));
+      game.session.stack.clear();
+      await settle();
+    };
+    const open = (data: WindowData) => {
+      game.session.stack.open({ label: 'x', content: windowContent(data) });
+    };
+    game.session.openBag('backpack');
+    await look();
+    game.session.openHero();
+    await look();
+    game.session.openCatalogue();
+    await look();
+    for (const text of ['Hi', 'You see nothing here.']) {
+      open({ kind: 'message', text });
+      await look();
+    }
+    return found;
+  }
+
+  test.each([
+    DESKTOP,
+    { width: 844, height: 390, density: 3 },
+    { width: 641, height: 361, density: 2 },
+  ])('$width×$height 的窗口没有多出来的滚动条', async (viewport) => {
+    expect(await scrollProblems(viewport)).toEqual([]);
+  });
+});
+
+// 模态窗口开着时，它外面的东西都点不到，用点某个位置的办法看不出横幅在上还是在下；
+// 改记谁最后进浏览器的最上层，后进的画在上面。
+test('横幅出来以后再开的菜单盖住横幅', async () => {
+  const order: string[] = [];
+  const element = HTMLElement.prototype;
+  const dialog = HTMLDialogElement.prototype;
+  const showPopover = element.showPopover;
+  const showModal = dialog.showModal;
+  element.showPopover = function (this: HTMLElement) {
+    order.push('横幅');
+    showPopover.call(this);
+  };
+  dialog.showModal = function (this: HTMLDialogElement) {
+    order.push('窗口');
+    showModal.call(this);
+  };
+  onCleanUp(() => {
+    element.showPopover = showPopover;
+    dialog.showModal = showModal;
+  });
+  const game = await dungeon(PHONE);
+  game.frame(() => {
+    game.hud.handle({ kind: 'bossSlain' });
+  });
+  await settle();
+  game.session.openMenu();
+  await settle();
+  // 有过一版在开关窗口后的下一帧把横幅重新提到最上面。
+  await new Promise((resolve) => requestAnimationFrame(resolve));
+  expect(order, '前提：两样都出现过').toEqual(expect.arrayContaining(['横幅', '窗口']));
+  expect(order.at(-1)).toBe('窗口');
+});
+
+test('提示条和存档失败的提示不盖住按钮', async () => {
+  const small: Viewport = { width: 320, height: 568, density: 2 };
+  const game = startGame();
+  setUp(small, 'de');
+  showHud(game.hud, { prompt: hudText('Toolbar.examinePrompt') });
+  show(() => (
+    <BottomNotices
+      notice=""
+      saveWarning
+      languageFailed={null}
+      onCloseNotice={none}
+      onCloseSaveWarning={none}
+      onCloseLanguage={none}
+    />
+  ));
+  await settle();
+  expect(document.querySelectorAll('.pd-tool').length, '前提').toBeGreaterThan(2);
+  // 这个开局没有敌人，攻击按钮不在（原版的提示条盖住它一角，见 testing/exceptions.ts）。
+  expect(covered()).toEqual([]);
+});
+
+test('存档失败的提示能关掉，再失败一次还会出现', async () => {
+  setUp(PHONE, 'en');
+  const [warning, setWarning] = createSignal(true);
+  show(() => (
+    <BottomNotices
+      notice=""
+      saveWarning={warning()}
+      languageFailed={null}
+      onCloseNotice={none}
+      onCloseSaveWarning={() => setWarning(false)}
+      onCloseLanguage={none}
+    />
+  ));
+  await settle();
+  const line = () => document.querySelectorAll<HTMLElement>('.save-warning')[1]!;
+  expect(line().getBoundingClientRect().height).toBeGreaterThan(0);
+  press(line().querySelector('button')!);
+  flush();
+  expect(line().getBoundingClientRect().height).toBe(0);
+  // App 在每次写失败时重新设成 true。
+  setWarning(true);
+  flush();
+  expect(line().getBoundingClientRect().height).toBeGreaterThan(0);
+});
