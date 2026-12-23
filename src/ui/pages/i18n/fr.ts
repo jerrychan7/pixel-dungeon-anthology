@@ -9,7 +9,7 @@ export default {
     title: 'À propos',
     text: "Code et graphismes : Watabou\nMusique : Cube_Code\n\nCe jeu s'inspire de Brogue, de Brian Walker. Essayez-le sous Windows, Mac OS ou Linux, il est génial ! ;)\n\nPlus d'infos sur le site officiel :",
     edition:
-      'Cette version est une réécriture complète de Pixel Dungeon en TypeScript, publiée sous GPLv3.',
+      'Cette version est une réécriture complète de Pixel Dungeon en TypeScript, publiée sous GPLv3. Les images proviennent de Pixel Dungeon de Watabou (GPLv3), réunies en une seule image et converties en WebP.',
     translations:
       'Les traductions proviennent de Shattered Pixel Dungeon, Easier Sprouted PD et Remixed Dungeon, avec des modifications et des ajouts.',
   },
