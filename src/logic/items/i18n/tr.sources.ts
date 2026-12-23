@@ -111,15 +111,15 @@ export default {
   },
   'LloydsBeacon.preventing': {
     from: ['shattered', 'items.artifacts.lloydsbeacon.preventing'],
-    edits: [["sel atmosfer lloyd'un feneri", " aurası Lloyd'un feneri'"]],
+    edits: [['sel atmosfer l', ' aurası L']],
     reason: '对照英文通读后改正术语、后缀接参数、人称和语法；未经母语者审校',
   },
   'LloydsBeacon.creatures': {
     from: ['shattered', 'items.artifacts.lloydsbeacon.creatures'],
     edits: [
       [
-        "Komşu yaratıkların ruhsal varlığı şu anda lloyd'un feneri",
-        "Yakındaki yaratıkların psişik aurası şu anda Lloyd'un feneri'",
+        'Komşu yaratıkların ruhsal varlığı şu anda l',
+        'Yakındaki yaratıkların psişik aurası şu anda L',
       ],
     ],
     reason: '对照英文通读后改正术语、后缀接参数、人称和语法；未经母语者审校',
@@ -146,7 +146,7 @@ export default {
   },
   'LloydsBeacon.setAt': {
     from: ['shattered', 'items.artifacts.lloydsbeacon.desc_set'],
-    edits: [['%d. katında bir yere kurulmu', '{depth}. katında bir yere ayarlanmı']],
+    edits: [['un %d. katında bir yere kurulmu', 'ın {depth}. katında bir yere ayarlanmı']],
     reason: '对照英文通读后改正术语、后缀接参数、人称和语法；未经母语者审校',
   },
   'LloydsBeacon.name': {

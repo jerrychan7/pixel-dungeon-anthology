@@ -11,7 +11,7 @@ export default {
   Instability: { name: 'dengesiz {item}' },
   Leech: { name: 'vampirik {item}' },
   Luck: { name: 'şanslı {item}' },
-  Paralysis: { name: 'sersemleten {item}' },
+  Paralysis: { name: 'felç eden {item}' },
   Poison: { name: 'zehirli {item}' },
   Shock: { name: 'şok edici {item}' },
   Slow: { name: 'buz gibi {item}' },

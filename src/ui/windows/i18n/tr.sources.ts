@@ -104,10 +104,18 @@ export default {
   'WndRanking.health': { own: '自译，未经母语者审校' },
   'WndRanking.gameDuration': ['shattered', 'windows.wndranking$statstab.duration'],
   'WndRanking.maximumDepth': ['shattered', 'windows.wndgameinprogress.depth'],
-  'WndRanking.mobsKilled': ['shattered', 'windows.wndranking$statstab.enemies'],
+  'WndRanking.mobsKilled': {
+    from: ['shattered', 'windows.wndranking$statstab.enemies'],
+    edits: [['Yaratık', 'Canavar']],
+    reason: '对照英文通读后改正术语、后缀接参数、人称和语法；未经母语者审校',
+  },
   'WndRanking.goldCollected': ['shattered', 'windows.wndgameinprogress.gold'],
   'WndRanking.foodEaten': ['shattered', 'windows.wndranking$statstab.food'],
-  'WndRanking.potionsCooked': ['remixed', 'WndRanking_StaAlchemy'],
+  'WndRanking.potionsCooked': {
+    from: ['remixed', 'WndRanking_StaAlchemy'],
+    edits: [['Pişirile', 'Yapıla']],
+    reason: '对照英文通读后改正术语、后缀接参数、人称和语法；未经母语者审校',
+  },
   'WndRanking.ankhsUsed': {
     from: ['remixed', 'WndRanking_StaAnkhs'],
     edits: [['lar', '']],
@@ -118,8 +126,16 @@ export default {
   'WndSettings.zoomOut': { own: '自译，未经母语者审校' },
   'WndSettings.defaultZoom': ['remixed', 'WndSettings_ZoomDef'],
   'WndSettings.zoomIn': { own: '自译，未经母语者审校' },
-  'WndSettings.scaleUp': ['remixed', 'WndSettings_ScaleUp'],
-  'WndSettings.immersive': ['remixed', 'WndSettings_Immersive'],
+  'WndSettings.scaleUp': {
+    from: ['remixed', 'WndSettings_ScaleUp'],
+    edits: [['ölçeklendir', 'büyüt']],
+    reason: '对照英文通读后改正术语、后缀接参数、人称和语法；未经母语者审校',
+  },
+  'WndSettings.immersive': {
+    from: ['remixed', 'WndSettings_Immersive'],
+    edits: [['Sürükleyici mod', 'Tam ekran']],
+    reason: '对照英文通读后改正术语、后缀接参数、人称和语法；未经母语者审校',
+  },
   'WndSettings.brightness': ['shattered', 'windows.wndsettings$displaytab.brightness'],
   'WndSettings.quickslot': {
     from: ['remixed', 'WndSettings_SecondQuickslot'],

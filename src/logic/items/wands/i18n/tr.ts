@@ -39,7 +39,7 @@ export default {
   WandOfAvalanche: {
     name: 'Çığ Asası',
     killed: 'Kendi Çığ Asan yüzünden öldün...',
-    info: 'Bu asanın boşalımı bir duvara (veya başka bir katı engele) çarptığında taş çığı başlatır ve etkilenen alandaki tüm yaratıklara hasar verip sersemletir.',
+    info: 'Bu asanın atışı bir duvara (veya başka bir katı engele) çarptığında taş çığı başlatır ve etkilenen alandaki tüm yaratıklara hasar verip onları felç eder.',
   },
   WandOfBlink: {
     name: 'Sıçrama Asası',
@@ -50,8 +50,8 @@ export default {
     info: 'Bu asa yoluna çıkan tüm yaratıkları delip geçen yıkıcı bir enerji ışını yayar. Ne kadar çok hedefe değerse her birine o kadar çok hasar verir.',
   },
   WandOfFirebolt: {
-    name: 'Ateştopu Asası',
-    killed: 'Kendi Ateştopu Asan yüzünden öldün...',
+    name: 'Ateş Topu Asası',
+    killed: 'Kendi Ateş Topu Asan yüzünden öldün...',
     info: 'Bu asa sihirli ateş püskürtür. Yanıcı zemini tutuşturur, vurduğu yaratığa hasar verip onu yakar.',
   },
   WandOfFlock: {

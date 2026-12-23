@@ -9,7 +9,7 @@ export default {
     died: 'Uzakta bir şeyin öldüğünü duydun',
     description: 'Gerçek açıklama yakında gelecek!',
     yell: '{name}: "{line}" ',
-    exp: '{exp}DP',
+    exp: '{exp} XP',
   },
   Sleeping: { status: '{name} uyuyor' },
   Wandering: { status: '{name} geziniyor' },
@@ -100,7 +100,7 @@ export default {
     name: 'cüce keşiş',
     defenseVerb: 'savuşturma',
     desc: 'Bu keşişler kendilerini şehirlerinin sırlarını tüm yabancılardan korumaya adamış fanatiklerdir. Zırh da silah da kullanmaz, yalnızca yakın dövüş sanatına güvenirler.',
-    disarm: '{name} silahını elinden düşürdü: {weapon}!',
+    disarm: '{name} seni silahsız bıraktı: {weapon}!',
   },
   Piranha: {
     name: 'dev pirana',
@@ -120,7 +120,7 @@ export default {
     desc: 'En zeki gnoller şaman büyüsünde ustalaşabilir. Gnoll şamanları güç eksikliğini telafi etmek için savaş büyülerini yeğler ve kabiledeki konumlarını sorgulayanlara karşı kullanmaktan çekinmez.',
     lightning: '{name} yıldırımı seni öldürdü...',
   },
-  Shielded: { name: 'zırhlı zorba', defenseVerb: 'engelleme' },
+  Shielded: { name: 'kalkanlı zorba', defenseVerb: 'engelleme' },
   Skeleton: {
     name: 'iskelet',
     defenseVerb: 'engelleme',
@@ -146,7 +146,7 @@ export default {
   },
   Tengu: {
     name: 'Tengu',
-    desc: "Tengu'lar, yine Tengu adını taşıyan kadim bir suikastçı klanının üyeleridir. Bu suikastçılar bol bol şuriken ve tuzak kullanmalarıyla tanınır.",
+    desc: 'Tengular, yine Tengu adını taşıyan kadim bir suikastçı klanının üyeleridir. Bu suikastçılar bol bol şuriken ve tuzak kullanmalarıyla tanınır.',
     otherName: "Tengu'nun anısı",
     freeAtLast: 'Sonunda özgürüm...',
     gotcha: 'Yakaladım seni, {hero}!',
@@ -165,7 +165,7 @@ export default {
   Wraith: {
     name: 'hayalet',
     defenseVerb: 'kaçınma',
-    desc: 'Hayaletimsi intikam ruhu, mezarı veya kabri rahatsız edilmiş bir günahkârın kindar ruhudur. Cisimsiz bir varlık olduğundan sıradan bir silahla vurmak çok zordur.',
+    desc: 'Hayalet, mezarı veya lahdi rahatsız edilmiş bir günahkârın kindar ruhudur. Cisimsiz bir varlık olduğundan sıradan bir silahla vurmak çok zordur.',
   },
   Yog: {
     name: 'Yog-Dzewa',

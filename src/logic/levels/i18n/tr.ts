@@ -30,7 +30,7 @@ export default {
     toxicTrapName: 'Zehirli gaz tuzağı',
     fireTrapName: 'Ateş tuzağı',
     paralyticTrapName: 'Felç gazı tuzağı',
-    poisonTrapName: 'Zehirli ok tuzağı',
+    poisonTrapName: 'Zehirli dart tuzağı',
     alarmTrapName: 'Alarm tuzağı',
     lightningTrapName: 'Yıldırım tuzağı',
     grippingTrapName: 'Yakalayıcı tuzak',
@@ -91,7 +91,7 @@ export default {
   },
   CityLevel: {
     waterName: 'Şüpheli renkli su',
-    highGrassName: 'Büyük açan çiçekler',
+    highGrassName: 'Uzun boylu çiçekler',
     entranceDesc: 'Üst kata çıkan bir rampa.',
     exitDesc: 'Alt kata inen bir rampa.',
     decoDesc: 'Burada birkaç karo eksik.',
@@ -101,7 +101,7 @@ export default {
   },
   CityBossLevel: {
     waterName: 'Şüpheli renkli su',
-    highGrassName: 'Büyük açan çiçekler',
+    highGrassName: 'Uzun boylu çiçekler',
     entranceDesc: 'Üst kata çıkan bir rampa.',
     exitDesc: 'Alt kata inen bir rampa.',
     decoDesc: 'Burada birkaç karo eksik.',
@@ -111,7 +111,7 @@ export default {
   },
   LastShopLevel: {
     waterName: 'Şüpheli renkli su',
-    highGrassName: 'Büyük açan çiçekler',
+    highGrassName: 'Uzun boylu çiçekler',
     entranceDesc: 'Üst kata çıkan bir rampa.',
     exitDesc: 'Cehenneme inen bir rampa.',
     decoDesc: 'Burada birkaç karo eksik.',
@@ -123,7 +123,7 @@ export default {
     highGrassName: 'Ateşmantarı',
     statueName: 'Sütun',
     waterDesc: 'Lav gibi gözüküyor, ama soğuk ve muhtemelen güvenle dokunulabilir.',
-    statueDesc: 'Bu sütun gerçek insan kafataslarından yapılmış. Harika.',
+    statueDesc: 'Bu sütun gerçek insansı kafataslarından yapılmış. Harika.',
     bookshelfDesc: 'Antik dillerdeki kitaplar kitaplıkta için için yanıyor.',
   },
   HallsBossLevel: {
@@ -132,7 +132,7 @@ export default {
     highGrassName: 'Ateşmantarı',
     statueName: 'Sütun',
     waterDesc: 'Lav gibi gözüküyor, ama soğuk ve muhtemelen güvenle dokunulabilir.',
-    statueDesc: 'Bu sütun gerçek insan kafataslarından yapılmış. Harika.',
+    statueDesc: 'Bu sütun gerçek insansı kafataslarından yapılmış. Harika.',
   },
   LastLevel: {
     waterName: 'Soğuk lav',
@@ -140,6 +140,6 @@ export default {
     highGrassName: 'Ateşmantarı',
     statueName: 'Sütun',
     waterDesc: 'Lav gibi gözüküyor, ama soğuk ve muhtemelen güvenle dokunulabilir.',
-    statueDesc: 'Bu sütun gerçek insan kafataslarından yapılmış. Harika.',
+    statueDesc: 'Bu sütun gerçek insansı kafataslarından yapılmış. Harika.',
   },
 } satisfies Translation<typeof en, 'tr'>;

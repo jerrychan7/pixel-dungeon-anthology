@@ -13,7 +13,7 @@ export default {
   },
   Amulet: {
     name: "Yendor'un Muskası",
-    info: 'Yendor\'un Muskası, kökeni bilinmeyen en güçlü eserdir. Söylenene göre sahibinin iradesi onu "ikna edecek" kadar güçlüyse muska her dileği yerine getirebilir.',
+    info: 'Yendor\'un Muskası, kökeni bilinmeyen, bilinen en güçlü eserdir. Söylenene göre sahibinin iradesi onu "ikna edecek" kadar güçlüyse muska her dileği yerine getirebilir.',
   },
   Ankh: {
     name: 'ankh',
@@ -55,12 +55,12 @@ export default {
     equipCursed: 'Elin istemsizce eşyanın etrafında kasılınca yüzünü buruşturuyorsun: {item}',
   },
   LloydsBeacon: {
-    preventing: "Buradaki güçlü büyü aurası Lloyd'un feneri'ni kullanmanı engelliyor!",
+    preventing: "Buradaki güçlü büyü aurası Lloyd'un fenerini kullanmanı engelliyor!",
     creatures:
-      "Yakındaki yaratıkların psişik aurası şu anda Lloyd'un feneri'ni kullanmana izin vermiyor.",
+      "Yakındaki yaratıkların psişik aurası şu anda Lloyd'un fenerini kullanmana izin vermiyor.",
     set: "Lloyd'un feneri bulunduğun yere ayarlandı; artık istediğin zaman buraya dönebilirsin.",
     info: "Lloyd'un feneri, daha önce bulunduğun bir yere dönmeni sağlayan karmaşık bir sihirli aygıttır.",
-    setAt: "\n\nBu fener Pixel Dungeon'un {depth}. katında bir yere ayarlanmış.",
+    setAt: "\n\nBu fener Pixel Dungeon'ın {depth}. katında bir yere ayarlanmış.",
     name: "Lloyd'un feneri",
   },
   TomeOfMastery: {

@@ -10,16 +10,16 @@ export default {
     info: 'Düşmana atılan bu yassı, eğri tahta silah, atanın eline geri döner.',
   },
   CurareDart: {
-    name: 'küraralı ok',
-    info: 'Bu küçük hain oklar pek hasar vermez, ama hedefi felç edip bir süre çaresiz ve hareketsiz bırakabilir.',
+    name: 'küraralı dart',
+    info: 'Bu küçük hain dartlar pek hasar vermez, ama hedefi felç edip bir süre çaresiz ve hareketsiz bırakabilir.',
   },
   Dart: {
-    name: 'ok',
+    name: 'dart',
     info: 'Bu basit metal dikenler düz uçacak şekilde ağırlıklandırılmıştır ve bir bilek hareketiyle avına saplanır.',
   },
   IncendiaryDart: {
-    name: 'yakıcı ok',
-    info: 'Bu okların her birindeki sivri uç onu hedefe saplamak için tasarlanmış; gövdesine bağlı kararsız bileşikler ise parlak alevlerle patlar.',
+    name: 'yakıcı dart',
+    info: 'Bu dartların her birindeki sivri uç onu hedefe saplamak için tasarlanmış; gövdesine bağlı kararsız bileşikler ise parlak alevlerle patlar.',
   },
   Javelin: {
     name: 'cirit',
@@ -37,10 +37,10 @@ export default {
   },
   Shuriken: {
     name: 'şuriken',
-    info: 'Ustura gibi keskin, yıldız biçimli metal parçaları isabet edince ciddi hasar verir. Çok yüksek hızda atılabilirler.',
+    info: 'Ustura gibi keskin, yıldız biçimli metal parçaları isabet edince ciddi hasar verir. Art arda çok hızlı atılabilirler.',
   },
   Tamahawk: {
-    name: 'savaş baltacığı',
+    name: 'tomahawk',
     info: 'Bu fırlatma baltası o kadar ağır değil, ama etkili kullanmak için yine de ciddi güç ister.',
   },
 } satisfies Translation<typeof en, 'tr'>;

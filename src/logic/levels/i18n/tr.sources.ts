@@ -46,7 +46,7 @@ export default {
   },
   'Level.poisonTrapName': {
     from: ['shattered', 'levels.traps.poisondarttrap.name'],
-    edits: [['zehirli dart', 'Zehirli ok']],
+    edits: [['z', 'Z']],
     reason: '对照英文通读后改正术语、后缀接参数、人称和语法；未经母语者审校',
   },
   'Level.alarmTrapName': {
@@ -156,7 +156,7 @@ export default {
   'CityLevel.waterName': ['shattered', 'levels.citylevel.water_name'],
   'CityLevel.highGrassName': {
     from: ['shattered', 'levels.citylevel.high_grass_name'],
-    edits: [['Yükse', 'Büyü']],
+    edits: [['Yüksek açan', 'Uzun boylu']],
     reason: '对照英文通读后改正术语、后缀接参数、人称和语法；未经母语者审校',
   },
   'CityLevel.entranceDesc': ['shattered', 'levels.citylevel.entrance_desc'],
@@ -180,7 +180,7 @@ export default {
   'CityBossLevel.waterName': ['shattered', 'levels.citylevel.water_name'],
   'CityBossLevel.highGrassName': {
     from: ['shattered', 'levels.citylevel.high_grass_name'],
-    edits: [['Yükse', 'Büyü']],
+    edits: [['Yüksek açan', 'Uzun boylu']],
     reason: '对照英文通读后改正术语、后缀接参数、人称和语法；未经母语者审校',
   },
   'CityBossLevel.entranceDesc': ['shattered', 'levels.citylevel.entrance_desc'],
@@ -204,7 +204,7 @@ export default {
   'LastShopLevel.waterName': ['shattered', 'levels.citylevel.water_name'],
   'LastShopLevel.highGrassName': {
     from: ['shattered', 'levels.citylevel.high_grass_name'],
-    edits: [['Yükse', 'Büyü']],
+    edits: [['Yüksek açan', 'Uzun boylu']],
     reason: '对照英文通读后改正术语、后缀接参数、人称和语法；未经母语者审校',
   },
   'LastShopLevel.entranceDesc': ['shattered', 'levels.citylevel.entrance_desc'],
@@ -228,18 +228,30 @@ export default {
   'HallsLevel.highGrassName': ['shattered', 'levels.hallslevel.high_grass_name'],
   'HallsLevel.statueName': ['shattered', 'levels.hallslevel.statue_name'],
   'HallsLevel.waterDesc': ['shattered', 'levels.hallslevel.water_desc'],
-  'HallsLevel.statueDesc': ['shattered', 'levels.hallslevel.statue_desc'],
+  'HallsLevel.statueDesc': {
+    from: ['shattered', 'levels.hallslevel.statue_desc'],
+    edits: [['an', 'ansı']],
+    reason: '对照英文通读后改正术语、后缀接参数、人称和语法；未经母语者审校',
+  },
   'HallsLevel.bookshelfDesc': ['shattered', 'levels.hallslevel.bookshelf_desc'],
   'HallsBossLevel.waterName': ['shattered', 'levels.hallslevel.water_name'],
   'HallsBossLevel.grassName': ['shattered', 'levels.hallslevel.grass_name'],
   'HallsBossLevel.highGrassName': ['shattered', 'levels.hallslevel.high_grass_name'],
   'HallsBossLevel.statueName': ['shattered', 'levels.hallslevel.statue_name'],
   'HallsBossLevel.waterDesc': ['shattered', 'levels.hallslevel.water_desc'],
-  'HallsBossLevel.statueDesc': ['shattered', 'levels.hallslevel.statue_desc'],
+  'HallsBossLevel.statueDesc': {
+    from: ['shattered', 'levels.hallslevel.statue_desc'],
+    edits: [['an', 'ansı']],
+    reason: '对照英文通读后改正术语、后缀接参数、人称和语法；未经母语者审校',
+  },
   'LastLevel.waterName': ['shattered', 'levels.hallslevel.water_name'],
   'LastLevel.grassName': ['shattered', 'levels.hallslevel.grass_name'],
   'LastLevel.highGrassName': ['shattered', 'levels.hallslevel.high_grass_name'],
   'LastLevel.statueName': ['shattered', 'levels.hallslevel.statue_name'],
   'LastLevel.waterDesc': ['shattered', 'levels.hallslevel.water_desc'],
-  'LastLevel.statueDesc': ['shattered', 'levels.hallslevel.statue_desc'],
+  'LastLevel.statueDesc': {
+    from: ['shattered', 'levels.hallslevel.statue_desc'],
+    edits: [['an', 'ansı']],
+    reason: '对照英文通读后改正术语、后缀接参数、人称和语法；未经母语者审校',
+  },
 } satisfies TranslationSources<typeof en>;

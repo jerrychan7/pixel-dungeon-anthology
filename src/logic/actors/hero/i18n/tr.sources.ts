@@ -15,14 +15,18 @@ export default {
   'Hero.poisoned': ['shattered', 'actors.buffs.poison.heromsg'],
   'Hero.ooze': { own: '自译，未经母语者审校' },
   'Hero.cantMove': ['shattered', 'actors.buffs.roots.heromsg'],
-  'Hero.weakened': ['shattered', 'actors.buffs.weakness.heromsg'],
+  'Hero.weakened': {
+    from: ['shattered', 'actors.buffs.weakness.heromsg'],
+    edits: [['Zayıflamış', 'Güçsüz']],
+    reason: '对照英文通读后改正术语、后缀接参数、人称和语法；未经母语者审校',
+  },
   'Hero.blinded': ['shattered', 'actors.buffs.blindness.heromsg'],
   'Hero.furious': ['shattered', 'actors.buffs.fury.heromsg'],
   'Hero.furiousStatus': ['shattered', 'actors.buffs.fury.name'],
   'Hero.charmed': {
     from: ['shattered', 'actors.buffs.charm.heromsg'],
     edits: [['Tutuldu', 'Büyülendi']],
-    reason: '原译文意思错、漏译或占位接错，对照英文改正；未经母语者审校',
+    reason: '对照英文通读后改正术语、后缀接参数、人称和语法；未经母语者审校',
   },
   'Hero.crippled': ['shattered', 'actors.buffs.cripple.heromsg'],
   'Hero.bleeding': ['shattered', 'actors.buffs.bleeding.heromsg'],
@@ -190,7 +194,7 @@ export default {
     edits: [
       [
         'kasına gizlenmiş olsalar bile komşu canavarları hissederl',
-        'dına saklanmış olsalar bile yakındaki canavarları sez',
+        'dına saklanmış yakındaki canavarları bile sez',
       ],
     ],
     reason: '对照英文通读后改正术语、后缀接参数、人称和语法；未经母语者审校',

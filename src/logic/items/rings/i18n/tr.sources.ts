@@ -133,11 +133,7 @@ export default {
     ],
     reason: '对照英文通读后改正术语、后缀接参数、人称和语法；未经母语者审校',
   },
-  'RingOfHerbalism.name': {
-    from: ['remixed', 'RingOfHerbalism_Name'],
-    edits: [['Şifalı Bitkiler', 'Otçuluk']],
-    reason: '对照英文通读后改正术语、后缀接参数、人称和语法；未经母语者审校',
-  },
+  'RingOfHerbalism.name': ['remixed', 'RingOfHerbalism_Name'],
   'RingOfHerbalism.info': {
     from: ['remixed', 'RingOfHerbalism_Info'],
     edits: [
@@ -145,7 +141,11 @@ export default {
     ],
     reason: '对照英文通读后改正术语、后缀接参数、人称和语法；未经母语者审校',
   },
-  'RingOfMending.name': ['remixed', 'RingOfMending_Name'],
+  'RingOfMending.name': {
+    from: ['remixed', 'RingOfMending_Name'],
+    edits: [['Onarım', 'Şifa']],
+    reason: '对照英文通读后改正术语、后缀接参数、人称和语法；未经母语者审校',
+  },
   'RingOfMending.info': {
     from: ['remixed', 'RingOfMending_Info'],
     edits: [

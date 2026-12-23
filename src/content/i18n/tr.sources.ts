@@ -168,7 +168,12 @@ export default {
   'ResultDescriptions.bomb': { own: '自译，未经母语者审校' },
   'ResultDescriptions.trap': {
     from: ['remixed', 'ResultDescriptions_Trap'],
-    edits: [['%2$d. seviyede %1$s deşarj olması ile', '{depth}. katta {trap} boşalmasıyla']],
+    edits: [
+      [
+        '%2$d. seviyede %1$s deşarj olması ile öldün',
+        '{depth}. katta bir tuzak yüzünden öldün: {trap}',
+      ],
+    ],
     reason: '对照英文通读后改正术语、后缀接参数、人称和语法；未经母语者审校',
   },
   'ResultDescriptions.burning': {

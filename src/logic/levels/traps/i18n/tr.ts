@@ -6,5 +6,5 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   AlarmTrap: { trigger: 'Tuzak, zindanın her yanında yankılanan tiz bir ses çıkarıyor!' },
-  LightningTrap: { name: 'yıldırım tuzağı', onDeath: 'Yıldırım tuzağının boşalmasıyla öldün...' },
+  LightningTrap: { name: 'yıldırım tuzağı', onDeath: 'Bir yıldırım tuzağına çarpılıp öldün...' },
 } satisfies Translation<typeof en, 'tr'>;

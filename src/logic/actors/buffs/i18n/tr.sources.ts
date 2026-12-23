@@ -20,7 +20,11 @@ export default {
   'Burning.burnsUp': ['shattered', 'actors.buffs.burning.burnsup'],
   'Burning.death': ['shattered', 'actors.buffs.burning.ondeath'],
   'Burning.name': ['shattered', 'actors.buffs.burning.name'],
-  'Charm.name': ['shattered', 'actors.buffs.charm.name'],
+  'Charm.name': {
+    from: ['shattered', 'actors.buffs.charm.name'],
+    edits: [['tutulmu', 'büyülenmi']],
+    reason: '对照英文通读后改正术语、后缀接参数、人称和语法；未经母语者审校',
+  },
   'Combo.hit': ['shattered', 'actors.buffs.combo.combo'],
   'Combo.name': ['shattered', 'actors.buffs.combo.name'],
   'Cripple.name': ['shattered', 'actors.buffs.cripple.name'],
@@ -37,7 +41,11 @@ export default {
   'Hunger.hungryName': ['shattered', 'actors.buffs.hunger.hungry'],
   'Hunger.starvingName': ['shattered', 'actors.buffs.hunger.starving'],
   'Invisibility.name': ['shattered', 'actors.buffs.invisibility.name'],
-  'Levitation.name': ['shattered', 'actors.buffs.levitation.name'],
+  'Levitation.name': {
+    from: ['shattered', 'actors.buffs.levitation.name'],
+    edits: [['lanmak', 'da']],
+    reason: '对照英文通读后改正术语、后缀接参数、人称和语法；未经母语者审校',
+  },
   'Light.name': {
     from: ['shattered', 'actors.buffs.light.name'],
     edits: [['tıl', 'n']],

@@ -84,8 +84,8 @@ export default {
     from: ['remixed', 'WandOfAvalanche_Info'],
     edits: [
       [
-        'ir deşarjı bir duvara (veya başka bir katı engele) çarptığında, etkilenen alandaki tüm yaratıklara zarar veren ve sersemleten bir taş çığına neden olu',
-        'oşalımı bir duvara (veya başka bir katı engele) çarptığında taş çığı başlatır ve etkilenen alandaki tüm yaratıklara hasar verip sersemleti',
+        'bir deşarjı bir duvara (veya başka bir katı engele) çarptığında, etkilenen alandaki tüm yaratıklara zarar veren ve sersemleten bir taş çığına neden olu',
+        'atışı bir duvara (veya başka bir katı engele) çarptığında taş çığı başlatır ve etkilenen alandaki tüm yaratıklara hasar verip onları felç ede',
       ],
     ],
     reason: '对照英文通读后改正术语、后缀接参数、人称和语法；未经母语者审校',
@@ -120,7 +120,11 @@ export default {
     ],
     reason: '对照英文通读后改正术语、后缀接参数、人称和语法；未经母语者审校',
   },
-  'WandOfFirebolt.name': ['remixed', 'WandOfFirebolt_Name'],
+  'WandOfFirebolt.name': {
+    from: ['remixed', 'WandOfFirebolt_Name'],
+    edits: [['şt', 'ş T']],
+    reason: '对照英文通读后改正术语、后缀接参数、人称和语法；未经母语者审校',
+  },
   'WandOfFirebolt.killed': { own: '自译，未经母语者审校' },
   'WandOfFirebolt.info': {
     from: ['remixed', 'WandOfFirebolt_Info'],

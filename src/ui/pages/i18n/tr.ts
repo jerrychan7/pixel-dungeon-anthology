@@ -9,7 +9,7 @@ export default {
     title: 'Hakkında',
     text: "Kod ve grafikler: Watabou\nMüzik: Cube_Code\n\nBu oyun Brian Walker'ın Brogue oyunundan esinlendi. Windows, Mac OS veya Linux'ta dene, harika! ;)\n\nEk bilgi için lütfen resmî siteyi ziyaret et:",
     edition:
-      "Bu sürüm, Pixel Dungeon'un TypeScript ile baştan yazılmış halidir ve GPLv3 ile yayımlanmıştır. Grafikler Watabou'nun Pixel Dungeon'undan (GPLv3) alınıp tek görselde birleştirilmiş ve WebP'ye dönüştürülmüştür.",
+      "Bu sürüm, Pixel Dungeon'ın TypeScript ile baştan yazılmış halidir ve GPLv3 ile yayımlanmıştır. Grafikler Watabou'nun Pixel Dungeon'ından (GPLv3) alınıp tek görselde birleştirilmiş ve WebP'ye dönüştürülmüştür.",
     translations:
       "Çeviriler Shattered Pixel Dungeon, Easier Sprouted PD ve Remixed Dungeon'dan alınmış, değişiklik ve eklemeler yapılmıştır.",
   },

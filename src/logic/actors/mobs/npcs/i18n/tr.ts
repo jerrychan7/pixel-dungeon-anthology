@@ -61,7 +61,7 @@ export default {
       'Maceracı mısın? Maceracılara bayılırım! Bir şeyin öldürülmesi gerekiyorsa onlara her zaman güvenebilirsin. Haksız mıyım? Ödül karşılığında tabii ;)\nBu sefer öldürülmesi gerekenler _keşişler_. Burada küçük bir iş kuracağım, ama bu kaçıklar kendileri hiçbir şey almadığı gibi diğer müşterileri de korkutup kaçıracak. Lütfen, diyelim ki _8 tanesini_ öldür, ödül senindir.',
     golems2: 'Golem safarin nasıl gidiyor?',
     monks2:
-      "Oo, hâlâ hayattasın! Kung-fu'nun daha güçlü olduğunu biliyordum ;) Yalnız şu keşişlerin nişanlarını almayı unutma.",
+      'Oo, hâlâ hayattasın! Kung-funun daha güçlü olduğunu biliyordum ;) Yalnız şu keşişlerin nişanlarını almayı unutma.',
     cya: 'Görüşürüz, {hero}!',
     hey: 'Şşşt, {hero}!',
     message:
@@ -78,18 +78,18 @@ export default {
     desc: 'Bu yanılsama sana çok benziyor, ama daha soluk ve hafifçe titriyor.',
   },
   RatKing: {
-    name: 'fare kralı',
+    name: 'sıçan kralı',
     notSleeping: 'Uyumuyorum!',
     nonsense: 'Bu da ne? Bu saçmalık için zamanım yok. Krallığım kendi kendini yönetmeyecek!',
     desc: 'Bu sıçan sıradan bir keseli sıçandan biraz daha büyük ve başında minicik bir taç var.',
   },
   Shopkeeper: {
-    name: 'tezgâhtar',
+    name: 'dükkâncı',
     desc: 'Bu tıknaz adam bir zindandan çok büyük bir şehrin çarşısına yakışır gibi. Fiyatlarına bakınca neden burada iş yaptığı anlaşılıyor.',
   },
   Wandmaker: {
     name: 'yaşlı asa ustası',
-    defenseVerb: 'emme',
+    defenseVerb: 'soğurma',
     desc: 'Bu yaşlı ama dinç beyefendinin yüzünde hafif şaşkın bir ifade var. Sihirli bir kalkanla korunuyor.',
     message:
       'Oo, görüyorum ki başarılı olmuşsun! Umarım çok sıkıntılı geçmemiştir. Söz verdiğim gibi, yüksek kaliteli asalarımdan birini seçebilirsin.',

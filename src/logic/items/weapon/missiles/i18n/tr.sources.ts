@@ -17,7 +17,7 @@ export default {
   },
   'CurareDart.name': {
     from: ['remixed', 'CurareDart_Name'],
-    edits: [['zehirli', 'küraralı']],
+    edits: [['zehirli ok', 'küraralı dart']],
     reason: '对照英文通读后改正术语、后缀接参数、人称和语法；未经母语者审校',
   },
   'CurareDart.info': { own: '自译，未经母语者审校' },
@@ -25,15 +25,15 @@ export default {
   'Dart.info': { own: '自译，未经母语者审校' },
   'IncendiaryDart.name': {
     from: ['shattered', 'items.weapon.missiles.darts.incendiarydart.name'],
-    edits: [['nıcı dart', 'kıcı ok']],
+    edits: [['n', 'k']],
     reason: '对照英文通读后改正术语、后缀接参数、人称和语法；未经母语者审校',
   },
   'IncendiaryDart.info': {
     from: ['remixed', 'IncendiaryDart_Info'],
     edits: [
       [
-        'dartların her birinin üzerindeki sivri uç, uzunluğuna bağlı dengesiz bileşikler parlak alevlere dönüşürken onu hedefine sabitlemek için tasarlanmıştı',
-        'okların her birindeki sivri uç onu hedefe saplamak için tasarlanmış; gövdesine bağlı kararsız bileşikler ise parlak alevlerle patla',
+        'in üzerindeki sivri uç, uzunluğuna bağlı dengesiz bileşikler parlak alevlere dönüşürken onu hedefine sabitlemek için tasarlanmıştı',
+        'deki sivri uç onu hedefe saplamak için tasarlanmış; gövdesine bağlı kararsız bileşikler ise parlak alevlerle patla',
       ],
     ],
     reason: '对照英文通读后改正术语、后缀接参数、人称和语法；未经母语者审校',
@@ -87,7 +87,7 @@ export default {
   'Shuriken.info': { own: '自译，未经母语者审校' },
   'Tamahawk.name': {
     from: ['remixed', 'Tamahawk_Name'],
-    edits: [['Kızılderili baltas', 'savaş baltacığ']],
+    edits: [['Kızılderili baltası', 'tomahawk']],
     reason: '对照英文通读后改正术语、后缀接参数、人称和语法；未经母语者审校',
   },
   'Tamahawk.info': { own: '自译，未经母语者审校' },

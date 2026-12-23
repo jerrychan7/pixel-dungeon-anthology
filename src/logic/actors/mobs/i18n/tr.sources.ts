@@ -231,7 +231,7 @@ export default {
   },
   'Monk.disarm': {
     from: ['remixed', 'Monk_Disarm'],
-    edits: [['%1$s, %2$s eşyasını elinden aldı', '{name} silahını elinden düşürdü: {weapon}']],
+    edits: [['%1$s, %2$s eşyasını elinden aldı', '{name} seni silahsız bıraktı: {weapon}']],
     reason: '对照英文通读后改正术语、后缀接参数、人称和语法；未经母语者审校',
   },
   'Piranha.name': ['shattered', 'actors.mobs.piranha.name'],
@@ -286,7 +286,7 @@ export default {
   },
   'Shielded.name': {
     from: ['remixed', 'Shielded_Name'],
-    edits: [['vahşi', 'zorba']],
+    edits: [['zırhlı vahşi', 'kalkanlı zorba']],
     reason: '对照英文通读后改正术语、后缀接参数、人称和语法；未经母语者审校',
   },
   'Shielded.defenseVerb': {
@@ -415,8 +415,8 @@ export default {
     from: ['shattered', 'actors.mobs.wraith.desc'],
     edits: [
       [
-        ', günahkar birisinin mezarlarını veya mezar taşlarını rahatsız edenlere karşı intikam isteğiyle dolu ruhudur. Tam somut bir varlık olmadığından sıradan bir silahla on',
-        'imsi intikam ruhu, mezarı veya kabri rahatsız edilmiş bir günahkârın kindar ruhudur. Cisimsiz bir varlık olduğundan sıradan bir silahl',
+        'günahkar birisinin mezarlarını veya mezar taşlarını rahatsız edenlere karşı intikam isteğiyle dolu ruhudur. Tam somut bir varlık olmadığından sıradan bir silahla on',
+        'mezarı veya lahdi rahatsız edilmiş bir günahkârın kindar ruhudur. Cisimsiz bir varlık olduğundan sıradan bir silahl',
       ],
     ],
     reason: '原译文意思错、漏译或占位接错，对照英文改正；未经母语者审校',

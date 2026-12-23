@@ -66,6 +66,6 @@ export default {
     notWarrior: 'Sadece savaşçılar bu zırhı kullanabilir!',
     name: 'savaşçı zırhı',
     prompt: 'Atlayacağın yönü seç',
-    info: 'Bu zırh ağır görünse de savaşçının seçtiği yere kahramanca atılmasını ve yere sertçe inerek çevredeki tüm düşmanları sersemletmesini sağlar.',
+    info: 'Bu zırh ağır görünse de savaşçının seçtiği yere kahramanca atılmasını ve yere sertçe inerek çevredeki tüm düşmanları felç etmesini sağlar.',
   },
 } satisfies Translation<typeof en, 'tr'>;

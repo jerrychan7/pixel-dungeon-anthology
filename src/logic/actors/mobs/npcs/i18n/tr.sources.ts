@@ -183,7 +183,7 @@ export default {
     edits: [
       [
         "o, hala hayattasın. Senin Kung-fu'nun kuvvetli olduğunu biliyordum ;) Keşiş simgelerini topla",
-        ", hâlâ hayattasın! Kung-fu'nun daha güçlü olduğunu biliyordum ;) Yalnız şu keşişlerin nişanlarını al",
+        ', hâlâ hayattasın! Kung-funun daha güçlü olduğunu biliyordum ;) Yalnız şu keşişlerin nişanlarını al',
       ],
     ],
     reason: '对照英文通读后改正术语、后缀接参数、人称和语法；未经母语者审校',
@@ -232,7 +232,11 @@ export default {
     ],
     reason: '对照英文通读后改正术语、后缀接参数、人称和语法；未经母语者审校',
   },
-  'RatKing.name': ['shattered', 'actors.mobs.npcs.ratking.name'],
+  'RatKing.name': {
+    from: ['shattered', 'actors.mobs.npcs.ratking.name'],
+    edits: [['fare', 'sıçan']],
+    reason: '对照英文通读后改正术语、后缀接参数、人称和语法；未经母语者审校',
+  },
   'RatKing.notSleeping': ['shattered', 'actors.mobs.npcs.ratking.not_sleeping'],
   'RatKing.nonsense': ['shattered', 'actors.mobs.npcs.ratking.what_is_it'],
   'RatKing.desc': {
@@ -245,7 +249,11 @@ export default {
     ],
     reason: '对照英文通读后改正术语、后缀接参数、人称和语法；未经母语者审校',
   },
-  'Shopkeeper.name': ['shattered', 'actors.mobs.npcs.shopkeeper.name'],
+  'Shopkeeper.name': {
+    from: ['shattered', 'actors.mobs.npcs.shopkeeper.name'],
+    edits: [['tezgâhtar', 'dükkâncı']],
+    reason: '对照英文通读后改正术语、后缀接参数、人称和语法；未经母语者审校',
+  },
   'Shopkeeper.desc': {
     from: ['shattered', 'actors.mobs.npcs.shopkeeper.desc'],
     edits: [
@@ -263,7 +271,7 @@ export default {
   },
   'Wandmaker.defenseVerb': {
     from: ['remixed', 'WandMaker_Defense'],
-    edits: [['absorbe edildi', 'emme']],
+    edits: [['absorbe edildi', 'soğurma']],
     reason: '对照英文通读后改正术语、后缀接参数、人称和语法；未经母语者审校',
   },
   'Wandmaker.desc': {

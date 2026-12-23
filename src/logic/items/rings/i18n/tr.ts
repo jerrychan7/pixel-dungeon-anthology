@@ -55,11 +55,11 @@ export default {
     info: 'Bu yüzük takanın zaman akışını hızlandırır ve tüm eylemleri biraz daha çabuk yapmasını sağlar.',
   },
   RingOfHerbalism: {
-    name: 'Otçuluk Yüzüğü',
+    name: 'Şifalı Bitkiler Yüzüğü',
     info: 'Bu yüzük çiğnenen çimenden çiy ve tohum toplama şansını artırır.',
   },
   RingOfMending: {
-    name: 'Onarım Yüzüğü',
+    name: 'Şifa Yüzüğü',
     info: 'Bu yüzük bedenin kendini yenileme gücünü artırır ve yitirilen canın daha hızlı geri kazanılmasını sağlar. Yıpranmış yüzükler doğal yenilenmeyi azaltır, hatta durdurur.',
   },
   RingOfPower: {

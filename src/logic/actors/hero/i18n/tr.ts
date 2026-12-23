@@ -13,7 +13,7 @@ export default {
     poisoned: 'Zehirlendin!',
     ooze: 'Aşındırıcı sıvı etini yiyor. Yıkayıp temizle!',
     cantMove: 'Hareket edemiyorsun!',
-    weakened: 'Zayıflamış hissediyorsun!',
+    weakened: 'Güçsüz hissediyorsun!',
     blinded: 'Kör oldun!',
     furious: 'Öfkelendin!',
     furiousStatus: 'öfkeli',
@@ -64,7 +64,7 @@ export default {
     huntressPerk3:
       'Avcılar menzilli silahlarda ustadır ve bunları kullanırken fazla güçleri ek hasar kazandırır.',
     huntressPerk4: 'Avcılar çiy damlalarından daha fazla can kazanır.',
-    huntressPerk5: 'Avcılar, engellerin ardına saklanmış olsalar bile yakındaki canavarları sezer.',
+    huntressPerk5: 'Avcılar, engellerin ardına saklanmış yakındaki canavarları bile sezer.',
   },
   HeroSubClass: {
     gladiator: 'gladyatör',

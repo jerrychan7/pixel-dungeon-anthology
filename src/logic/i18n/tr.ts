@@ -25,8 +25,8 @@ export default {
     imp: 'Hırslı küçük şeytan',
   },
   LevelChange: {
-    welcome: "Pixel Dungeon'un {depth}. katına hoş geldin!",
-    welcomeBack: "Pixel Dungeon'un {depth}. katına yeniden hoş geldin!",
+    welcome: "Pixel Dungeon'ın {depth}. katına hoş geldin!",
+    welcomeBack: "Pixel Dungeon'ın {depth}. katına yeniden hoş geldin!",
     nightMode: 'Dikkatli ol, zindan geceleri daha da tehlikelidir!',
     chasm: 'Adımların zindan boyunca yankılanıyor.',
     water: 'Etrafındaki su şarıltılarını duyuyorsun.',

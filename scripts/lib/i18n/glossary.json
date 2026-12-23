@@ -1257,7 +1257,7 @@
         "fr": ["fléchette paralysante"],
         "es": ["dardo paralizante"],
         "pt-BR": ["dardo envenenado"],
-        "tr": ["küraralı ok"],
+        "tr": ["küraralı dart"],
         "el": ["παραλυτικό βελάκι"]
       }
     },
@@ -1308,7 +1308,7 @@
         "fr": ["fléchette"],
         "es": ["dardo"],
         "pt-BR": ["dardo"],
-        "tr": ["ok"],
+        "tr": ["dart"],
         "el": ["βελάκι"]
       },
       "sentences": false
@@ -1534,7 +1534,7 @@
         "fr": ["fléchette incendiaire"],
         "es": ["dardo incendiario"],
         "pt-BR": ["dardo incendiário"],
-        "tr": ["yakıcı ok"],
+        "tr": ["yakıcı dart"],
         "el": ["εμπρηστικό βελάκι"]
       }
     },
@@ -2220,7 +2220,7 @@
         "fr": ["Anneau d'herboriste"],
         "es": ["Anillo del Herbalismo"],
         "pt-BR": ["Anel das Ervas"],
-        "tr": ["otçuluk yüzüğü"],
+        "tr": ["şifalı bitkiler yüzüğü"],
         "el": ["δαχτυλίδι βοτανικής"]
       },
       "from": {
@@ -2240,7 +2240,7 @@
         "fr": ["Anneau de régénération"],
         "es": ["Anillo de Remendadura"],
         "pt-BR": ["Anel da Regeneração"],
-        "tr": ["onarım yüzüğü"],
+        "tr": ["şifa yüzüğü"],
         "el": ["δαχτυλίδι επούλωσης"]
       },
       "from": {
@@ -2784,7 +2784,7 @@
         "de": ["Tomahawk"],
         "es": ["hacha arrojadiza"],
         "pt-BR": ["machadinha"],
-        "tr": ["savaş baltacığı"],
+        "tr": ["tomahawk"],
         "el": ["τόμαχωκ"]
       }
     },
@@ -2940,7 +2940,7 @@
         "fr": ["Baguette de feu"],
         "es": ["Varita de Fuego"],
         "pt-BR": ["Varinha de Fogo"],
-        "tr": ["ateştopu asası"],
+        "tr": ["ateş topu asası"],
         "el": ["ραβδί πύρινου βλήματος"]
       }
     },
@@ -3716,7 +3716,7 @@
         "fr": ["brute en armure"],
         "es": ["bruto blindado"],
         "pt-BR": ["brutamonte blindado"],
-        "tr": ["zırhlı zorba"],
+        "tr": ["kalkanlı zorba"],
         "el": ["πάνοπλο κτήνος"]
       }
     },
@@ -3968,7 +3968,7 @@
         "fr": ["roi des rats"],
         "es": ["rey rata"],
         "pt-BR": ["rei rato"],
-        "tr": ["fare kralı"],
+        "tr": ["sıçan kralı"],
         "el": ["αρουραίος βασιλιάς"]
       }
     },
@@ -4002,7 +4002,7 @@
         "fr": ["marchand"],
         "es": ["tendero"],
         "pt-BR": ["vendedor"],
-        "tr": ["tezgâhtar"],
+        "tr": ["dükkâncı"],
         "el": ["μαγαζάτορας"]
       }
     },

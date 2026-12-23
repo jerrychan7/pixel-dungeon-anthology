@@ -49,7 +49,11 @@ export default {
     ],
     reason: '对照英文通读后改正术语、后缀接参数、人称和语法；未经母语者审校',
   },
-  'Sign.tip8': ['remixed', 'Dungeon_Tips_7'],
+  'Sign.tip8': {
+    from: ['remixed', 'Dungeon_Tips_7'],
+    edits: [['acı vermez ama açlıktan ölmek acı', 'zarar vermez, ama çok aç olmak zarar']],
+    reason: '对照英文通读后改正术语、后缀接参数、人称和语法；未经母语者审校',
+  },
   'Sign.tip9': { own: '自译，未经母语者审校' },
   'Sign.tip10': {
     from: ['remixed', 'Dungeon_Tips_9'],

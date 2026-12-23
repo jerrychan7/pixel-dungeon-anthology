@@ -14,7 +14,7 @@ export default {
     tip5: "Goo'ya dikkat!",
     tip6: 'Pixel-Mart: başarılı bir macera için gereken her şey!',
     tip7: 'İksirlerini ve parşömenlerini olabildiğince çabuk tanımla. Gerçekten ihtiyaç duyduğun âna bırakma.',
-    tip8: 'Aç olmak acı vermez ama açlıktan ölmek acı verir.',
+    tip8: 'Aç olmak zarar vermez, ama çok aç olmak zarar verir.',
     tip9: 'Sürpriz saldırının isabet şansı daha yüksektir. Örneğin düşmanının yaklaştığını biliyorsan kapalı bir kapının ardında pusu kurabilirsin.',
     tip10: "Tengu'yu dışarı salma!",
     tip11: 'Pixel-Mart. Para harca. Daha uzun yaşa.',

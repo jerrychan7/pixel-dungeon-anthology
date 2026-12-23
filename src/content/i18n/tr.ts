@@ -87,7 +87,7 @@ export default {
     wand: '{depth}. katta kendi asan yüzünden öldün: {wand}',
     glyph: '{depth}. katta {glyph} tarafından öldürüldün',
     bomb: '{depth}. katta bir bomba patlamasıyla öldürüldün',
-    trap: '{depth}. katta {trap} boşalmasıyla öldün',
+    trap: '{depth}. katta bir tuzak yüzünden öldün: {trap}',
     burning: '{depth}. katta yanarak öldün',
     hunger: '{depth}. katta açlıktan öldün',
     poison: '{depth}. katta zehirden öldün',
