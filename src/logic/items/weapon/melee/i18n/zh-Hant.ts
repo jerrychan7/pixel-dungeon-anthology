@@ -54,20 +54,20 @@ export default {
   },
   Longsword: {
     name: '長劍',
-    info: '擎天巨刃，擊擊鏗鏘，削鐵如泥。',
+    info: '這把高聳的利刃將自身的重量灌注於每一次揮砍，造成沉重的傷害。',
   },
   Mace: {
     name: '硬頭錘',
-    info: '鐵頭在上，腦袋開花。',
+    info: '這件武器的鐵製頭部能造成可觀的傷害。',
   },
   Quarterstaff: {
     name: '鐵頭棍',
     info: '以鐵包覆兩端的硬木棍。',
   },
   ShortSword: {
-    selectWeapon: '選擇你要強化的武器',
+    selectWeapon: '選擇你要升級的武器',
     reforged: '您將您的短劍重鑄以升級你的{item}',
-    notBoomerang: '您不能以這個方式為回力鏢升級',
+    notBoomerang: '你不能用這種方式升級迴力鏢',
     name: '短劍',
     info: '它確實十分短，只比匕首長幾英寸。',
   },
@@ -77,6 +77,7 @@ export default {
   },
   Sword: {
     name: '單手劍',
+    info: '鋒利如剃刀的鋼刃閃著令人安心的光芒。',
   },
   WarHammer: {
     name: '戰錘',

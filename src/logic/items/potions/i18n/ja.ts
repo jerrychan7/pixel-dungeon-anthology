@@ -33,7 +33,7 @@ export default {
   },
   PotionOfExperience: {
     name: '経験値のポーション',
-    desc: '無数の戦いのエッセンスを絞り出したこの液体を飲むと、経験値が一気に上がっていくだろう。',
+    desc: '無数の戦いのエッセンスを絞り出したこの液体を飲むと、レベルが一気に上がっていくだろう。',
   },
   PotionOfFrost: {
     name: '凍結のポーション',
@@ -41,7 +41,7 @@ export default {
   },
   PotionOfHealing: {
     name: '治癒のポーション',
-    desc: '即座に完全な健康状態に戻し、毒を治す万能薬。',
+    desc: '即座に完全な体力に戻し、毒を治す万能薬。',
     apply: 'あなたの傷は完全に癒やされた。',
   },
   PotionOfInvisibility: {

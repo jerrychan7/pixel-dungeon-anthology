@@ -39,6 +39,9 @@ export default {
   Fury: {
     name: '暴怒',
   },
+  GasesImmunity: {
+    name: '氣體免疫',
+  },
   Hunger: {
     hungry: '你有點餓了。',
     starving: '你已經飢腸轆轆!',
@@ -69,6 +72,9 @@ export default {
     name: '中毒',
     death: '你被毒死了……',
   },
+  Rage: {
+    name: '狂怒致盲',
+  },
   Roots: {
     name: '束縛',
   },
@@ -77,6 +83,12 @@ export default {
   },
   Slow: {
     name: '遲緩',
+  },
+  SnipersMark: {
+    name: '狙擊標記',
+  },
+  Terror: {
+    name: '恐懼',
   },
   Vertigo: {
     name: '暈眩',

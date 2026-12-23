@@ -7,5 +7,15 @@ import type { Translation } from '@shared/i18n';
 export default {
   ItemSlot: {
     empty: '無',
+    depth: '第{depth}層',
+    strength: '力量{strength}',
+    strengthTypical: '力量{strength}（通常值）',
+    tooHeavy: '太重',
+    level: '等級{level}',
+    equipped: '已裝備',
+    cursed: '受詛咒',
+    unidentified: '未鑑定',
+    durability: '耐久{green}/{total}',
+    separator: '，',
   },
 } satisfies Translation<typeof en, 'zh-Hant'>;

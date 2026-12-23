@@ -18,8 +18,10 @@ export default {
   FrozenCarpaccio: {
     name: '冷凍生肉片',
     invisible: '你看到自己的手隱形了!',
+    harden: '你感到皮膚變硬了!',
     refresh: '神清氣爽!',
     better: '你感覺好多了!',
+    info: '這是一片冰凍生肉。只能切片取食，這調理方法也使其意外地好吃。',
   },
   MysteryMeat: {
     name: '神祕的肉',
@@ -37,5 +39,6 @@ export default {
   },
   Pasty: {
     name: '肉餡餅',
+    info: '這是個正宗康瓦爾肉餡餅，裡面填滿了傳統的牛肉和馬鈴薯餡料。',
   },
 } satisfies Translation<typeof en, 'zh-Hant'>;

@@ -8,7 +8,7 @@ import type { Translation } from '@shared/i18n';
 export default {
   Keyring: {
     name: '鑰匙環',
-    info: '這是一個銅鑰匙圈，它能讓你將你的鑰匙和其他物品分開存放。',
+    info: '這是一個銅鑰匙環，它能讓你將你的鑰匙和其他物品分開存放。',
   },
   ScrollHolder: {
     name: '卷軸筒',

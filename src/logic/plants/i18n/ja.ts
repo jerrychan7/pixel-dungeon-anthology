@@ -5,13 +5,17 @@ import type { en } from './en';
 import type { Translation } from '@shared/i18n';
 
 export default {
+  Plant: {
+    info: '{plant}を育てたい場所に、この種を投げよう。\n\n{desc}',
+    seedOf: '{plant}の種',
+  },
   Dreamweed: {
     name: 'ドリームウィード',
     desc: 'ドリームウィードに触れると、混乱させるガスのきらめく雲を分泌する。',
   },
   Earthroot: {
     name: '大地根',
-    desc: '生き物がアースルートに触れると、その根はその周囲に自然の鎧のようなものを作り出す。',
+    desc: '生き物が大地根に触れると、その根はその周囲に自然の鎧のようなものを作り出す。',
   },
   EarthrootArmor: {
     name: '草木の鎧',
@@ -26,7 +30,7 @@ export default {
   },
   Icecap: {
     name: '氷結茸',
-    desc: 'アイスキャップは触れると花粉を吐き出し、周囲のものを凍らせる。',
+    desc: '氷結茸は触れると花粉を吐き出し、周囲のものを凍らせる。',
   },
   Rotberry: {
     name: 'ロットベリー',
@@ -39,12 +43,9 @@ export default {
   },
   Sungrass: {
     name: '太陽草',
-    desc: 'サングラスは、その樹液にヒーリング効果があることで有名だ。',
+    desc: '太陽草は、その樹液にヒー指輪効果があることで有名だ。',
   },
   SungrassHealth: {
     name: '草木の治癒',
-  },
-  Plant: {
-    seedOf: '{plant}の種',
   },
 } satisfies Translation<typeof en, 'ja'>;

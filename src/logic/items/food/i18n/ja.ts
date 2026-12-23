@@ -18,8 +18,10 @@ export default {
   FrozenCarpaccio: {
     name: '冷凍カルパッチョ',
     invisible: '手が見えなくなってきた！',
+    harden: '皮膚が硬くなったようだ！',
     refresh: '爽快だ！',
     better: '元気になった！',
+    info: '冷凍の生肉だ。食べるには薄く切る必要があるが、意外とおいしい。',
   },
   MysteryMeat: {
     name: '得体の知れない肉',
@@ -37,5 +39,6 @@ export default {
   },
   Pasty: {
     name: 'パスティ',
+    info: '伝統的なビーフとポテトのフィ指輪が入った本格的なコーニッシュパスティ。',
   },
 } satisfies Translation<typeof en, 'ja'>;

@@ -24,4 +24,5 @@ export default {
   'Char.bleeding': ['shattered', 'actors.buffs.bleeding.name'],
   'Char.dizzy': ['remixed', 'Char_StaDizzy'],
   'Char.invisible': ['shattered', 'actors.buffs.invisibility.name'],
+  'Char.poisoned': { own: '自译，未经母语者审校' },
 } satisfies TranslationSources<typeof en>;

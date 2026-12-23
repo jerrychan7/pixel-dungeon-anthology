@@ -12,9 +12,11 @@ export default {
   },
   CurareDart: {
     name: '麻痹飛鏢',
+    info: '這些邪門的小飛鏢傷害不高，卻能讓目標麻痹，一時間動彈不得、任人宰割。',
   },
   Dart: {
     name: '飛鏢',
+    info: '這些簡單的金屬尖刺經過配重，手腕一抖就能直飛目標、刺中獵物。',
   },
   IncendiaryDart: {
     name: '燃燒飛鏢',
@@ -22,12 +24,13 @@ export default {
   },
   Javelin: {
     name: '標槍',
+    info: '這根金屬長桿經過配重，飛行時槍尖始終朝前。',
   },
   MissileWeapon: {
     title: '投擲武器',
     yes: '是的，我知道我在做什麼',
     no: '不，我改主意了',
-    sure: '您確定要將其用作近戰武器？',
+    sure: '你確定要把它當作近戰武器裝備嗎？',
     average: '\n\n這件武器平均能造成{damage}點傷害。',
     encumbered: '因為你的力量不足，您在使用這把{name}攻擊時，精準度和攻速因而下降。',
     strong: '因為您的力量已遠遠高過武器所需，您在使用這把{name}攻擊時傷害會增加。',
@@ -35,8 +38,10 @@ export default {
   },
   Shuriken: {
     name: '手裏劍',
+    info: '刃口鋒利如剃刀的星形金屬片，擊中目標時傷害可觀，還能以極快的速度投擲。',
   },
   Tamahawk: {
     name: '飛斧',
+    info: '看上去這飛斧並不重，但它依然需要足夠的力量來能有效發揮作用。',
   },
 } satisfies Translation<typeof en, 'zh-Hant'>;

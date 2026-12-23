@@ -7,6 +7,10 @@ import type { Translation } from '@shared/i18n';
 export default {
   AboutScene: {
     title: '資訊',
+    text: '程式與美術：Watabou\n音樂：Cube_Code\n\n本遊戲受 Brian Walker 的 Brogue 啟發。歡迎在 Windows、Mac OS 或 Linux 上試玩——非常棒！;)\n\n更多資訊請造訪官方網站：',
+    edition: '本版本是用 TypeScript 從零重寫的像素地牢，以 GPLv3 授權釋出。',
+    translations:
+      '譯文取自 Shattered Pixel Dungeon、Easier Sprouted PD 和 Remixed Dungeon，並有修改與補譯。',
   },
   AmuletScene: {
     amulet: 'Yendor護符',
@@ -16,6 +20,7 @@ export default {
   },
   BadgesScene: {
     title: '你的徽章',
+    locked: '未解鎖的徽章',
   },
   ExitButton: {
     back: '返回',
@@ -35,21 +40,29 @@ export default {
     noGames: '目前為止還沒有已經結束的遊戲。',
     total: '遊戲次數:',
     noInfo: '沒有額外資訊',
+    unreadable: '無法讀取排行榜。',
   },
   StartScene: {
+    selectHero: '選擇你的英雄',
+    challenges: '挑戰',
+    unlock: '要解鎖這個職業，請用任一其他職業擊敗第3個首領',
     load: '讀取進度',
     newGame: '新遊戲',
     erase: '清除進度',
+    depthLevel: '層數：{depth}，等級：{level}',
     really: '確定要重新開始？',
     warning: '您當前的所有進度會被清除。',
     yes: '是的，重新開始',
     no: '不，返回主目錄',
     winTheGame: '使用任意角色完成遊戲來解鎖「挑戰」。',
+    damagedSave: '這個職業的存檔無法讀取。開始新遊戲時會另存一份副本。',
   },
   SurfaceScene: {
+    pet: '寵物',
     gameOver: '結束遊戲',
   },
   TitleScene: {
+    name: '像素地牢',
     play: '開始',
     rankings: '排行榜',
     badges: '徽章',

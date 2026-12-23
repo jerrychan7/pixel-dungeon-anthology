@@ -6,8 +6,11 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   describeCell: {
+    crystalChest: '水晶の宝箱',
+    inside: '中に{item}が見えるが、宝箱を開けるには金の鍵が必要だ。',
     unknown: 'そこに何があるか知らない。',
     nothing: 'ここには何もない。',
+    sale: '販売中：{item} - {price}G',
     chest: '宝箱',
     lockedChest: '鍵がかかった宝箱',
     tomb: '墓',
@@ -17,6 +20,7 @@ export default {
       'この古の墓の中には何か有用な物が入っているかもしれないが、所有者はその確認を妨害してくるに違いない。',
     remains:
       '前任者の成れの果てがこれだ。何か有用な物を持っているかもしれないから確認するといいだろう。',
+    needKey: '開けるまで中身はわからない！開けるには金の鍵が必要だ。',
     mobStatus: '{status}。',
   },
   heroSheet: {

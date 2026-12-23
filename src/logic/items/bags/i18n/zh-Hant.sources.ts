@@ -6,7 +6,11 @@ import type { en } from './en';
 // 第三项是取用时去掉的后缀。own 是没照抄的原因。
 export default {
   'Keyring.name': ['remixed', 'Keyring_Name'],
-  'Keyring.info': ['remixed', 'Keyring_Info'],
+  'Keyring.info': {
+    from: ['remixed', 'Keyring_Info'],
+    edits: [['鑰匙圈', '鑰匙環']],
+    reason: '按术语表统一称呼和写法',
+  },
   'ScrollHolder.name': ['shattered', 'items.bags.scrollholder.name'],
   'ScrollHolder.info': ['remixed', 'ScrollHolder_Info'],
   'SeedPouch.name': ['remixed', 'SeedPouch_Name'],

@@ -47,6 +47,7 @@ export default {
     lockedDoorDesc: '這門被鎖上了，你需要匹配的鑰匙來打開。',
     lockedExitDesc: '沉重的鐵欄杆封鎖住了下樓樓梯。',
     barricadeDesc: '木柵欄依然堅固，但早已風乾多年。燒了怎麼樣?',
+    signDesc: '從這裡看不清上面的字。',
     trapDesc: '踩到隱藏的壓力板會啟動這個陷阱。',
     inactiveTrapDesc: '這個陷阱已經被觸發過了，現在一點也不危險。',
     statueDesc: '有人想裝飾一下這裡，但很顯然這裝飾實在是爛透了。',
@@ -58,13 +59,19 @@ export default {
     emptyDecoDesc: '潮濕的黃綠色苔蘚覆蓋著地板。',
     bookshelfDesc: '這個書架塞滿了沒用的成功學書籍。燒掉怎麼樣?',
   },
-  SewerBossLevel: { waterName: '渾濁水潭', emptyDecoDesc: '潮濕的黃綠色苔蘚覆蓋著地板。' },
+  SewerBossLevel: {
+    waterName: '渾濁水潭',
+    emptyDecoDesc: '潮濕的黃綠色苔蘚覆蓋著地板。',
+  },
   PrisonLevel: {
     waterName: '陰冷水潭',
     emptyDecoDesc: '這裡的地板上有乾涸的血跡。',
     bookshelfDesc: '這個書架可能是監獄圖書館的殘留物。燒掉怎麼樣?',
   },
-  PrisonBossLevel: { waterName: '陰冷水潭', emptyDecoDesc: '這裡的地板上有乾涸的血跡。' },
+  PrisonBossLevel: {
+    waterName: '陰冷水潭',
+    emptyDecoDesc: '這裡的地板上有乾涸的血跡。',
+  },
   CavesLevel: {
     grassName: '螢光苔蘚',
     highGrassName: '螢光蘑菇',
@@ -73,7 +80,7 @@ export default {
     exitDesc: '通向下一層的梯子。',
     highGrassDesc: '龐大的蘑菇阻擋了視線。',
     wallDecoDesc: '一些礦脈在牆上清晰可見。那是黃金嗎?',
-    bookshelfDesc: '誰會需要在礦洞裡使用書籍?',
+    bookshelfDesc: '誰會需要在礦洞裡擺書架？',
   },
   CavesBossLevel: {
     grassName: '螢光苔蘚',

@@ -28,4 +28,15 @@ export default {
     reason: '更高次序仓库里同一句英文用在别的东西上，不套用',
   },
   'Pasty.name': ['shattered', 'items.food.pasty.name'],
+  'FrozenCarpaccio.harden': ['shattered', 'items.food.frozencarpaccio.hard'],
+  'FrozenCarpaccio.info': ['shattered', 'items.food.frozencarpaccio.desc'],
+  'Pasty.info': {
+    from: ['remixed', 'Pasty_Info'],
+    edits: [
+      ['康沃爾餡餅', '康瓦爾肉餡餅'],
+      ['裏面', '裡面'],
+      ['土豆', '馬鈴薯'],
+    ],
+    reason: '按术语表统一称呼和写法',
+  },
 } satisfies TranslationSources<typeof en>;

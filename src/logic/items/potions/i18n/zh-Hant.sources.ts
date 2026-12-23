@@ -13,7 +13,11 @@ export default {
     edits: [['變', '']],
     reason: '通用句全項目統一說法',
   },
-  'Potion.sureDrink': ['shattered', 'items.potions.potion.sure_drink'],
+  'Potion.sureDrink': {
+    from: ['shattered', 'items.potions.potion.sure_drink'],
+    edits: [['飲用它', '飲用這瓶藥劑']],
+    reason: '按术语表统一称呼和写法',
+  },
   'Potion.sureThrow': ['shattered', 'items.potions.potion.sure_throw'],
   'Potion.shatter': ['remixed', 'Potion_Shatter'],
   'Potion.unknownName': ['remixed', 'Potion_Name'],

@@ -7,6 +7,7 @@ import type { Translation } from '@shared/i18n';
 export default {
   Toolbar: {
     examinePrompt: '選擇檢查一個區域',
+    label: '工具列',
     wait: '等待',
     search: '搜尋',
     examine: '搜查',
@@ -14,14 +15,29 @@ export default {
   },
   QuickSlot: {
     selectItem: '選取加入快速使用欄的物品',
+    empty: '空的快速使用欄',
+  },
+  AttackIndicator: {
+    attack: '攻擊 {name}',
   },
   Banner: {
     gameOver: '結束遊戲',
+    bossSlain: '首領已擊敗',
+  },
+  BusyIndicator: {
+    busy: '忙碌中',
+  },
+  DangerIndicator: {
+    visibleEnemies: '視野內有{count}個敵人',
   },
   LootIndicator: {
     pickUp: '拿起',
   },
+  ResumeButton: {
+    resume: '繼續行動',
+  },
   StatusPane: {
+    hero: '英雄',
     health: '生命值',
     menu: '選單',
   },

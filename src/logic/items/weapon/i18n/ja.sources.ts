@@ -7,4 +7,5 @@ import type { en } from './en';
 export default {
   'Weapon.identify': ['remixed', 'Weapon_Identify'],
   'Weapon.incompatible': ['shattered', 'items.weapon.weapon.incompatible'],
+  'Weapon.broken': { own: '自译，未经母语者审校' },
 } satisfies TranslationSources<typeof en>;

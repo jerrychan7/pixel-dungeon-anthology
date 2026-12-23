@@ -12,7 +12,11 @@ export default {
   'IncendiaryDart.name': ['shattered', 'items.weapon.missiles.darts.incendiarydart.name'],
   'IncendiaryDart.info': ['remixed', 'IncendiaryDart_Info'],
   'Javelin.name': ['shattered', 'items.weapon.missiles.javelin.name'],
-  'MissileWeapon.title': ['remixed', 'MissileWeapon_Missiles'],
+  'MissileWeapon.title': {
+    from: ['remixed', 'MissileWeapon_Missiles'],
+    edits: [['飛び道具', '投擲武器']],
+    reason: '按术语表统一称呼和写法',
+  },
   'MissileWeapon.yes': {
     from: ['remixed', 'MissileWeapon_Yes'],
     reason: '更高次序仓库里同一句英文用在别的东西上，不套用',
@@ -31,4 +35,9 @@ export default {
   'MissileWeapon.held': { from: ['remixed', 'MissileWeapon_Info4'], reason: '只差引号和空白' },
   'Shuriken.name': ['shattered', 'items.weapon.missiles.shuriken.name'],
   'Tamahawk.name': ['remixed', 'Tamahawk_Name'],
+  'CurareDart.info': ['remixed', 'CurareDart_Info'],
+  'Dart.info': { own: '自译，未经母语者审校' },
+  'Javelin.info': { own: '自译，未经母语者审校' },
+  'Shuriken.info': ['remixed', 'Shuriken_Info'],
+  'Tamahawk.info': ['remixed', 'Tamahawk_Info'],
 } satisfies TranslationSources<typeof en>;

@@ -6,7 +6,16 @@ import type { en } from './en';
 // 第三项是取用时去掉的后缀。own 是没照抄的原因。
 export default {
   'Wand.wood': ['remixed', 'Wand_Wood'],
-  'Wand.damage': ['remixed', 'Wand_Damage'],
+  'Wand.damage': {
+    from: ['remixed', 'Wand_Damage'],
+    edits: [
+      [
+        '當這根法杖用於近戰時，它的平均傷害是%d點。',
+        '當這根法杖當作近戰武器使用時，它的平均傷害是{damage}點。',
+      ],
+    ],
+    reason: '按术语表统一称呼和写法',
+  },
   'Wand.weapon': ['remixed', 'Wand_Weapon'],
   'Wand.fizzles': ['remixed', 'Wand_Fizzles'],
   'Wand.selfTarget': ['shattered', 'items.wands.wand.self_target'],
@@ -88,8 +97,21 @@ export default {
   'WandOfFlock.sheep': ['shattered', 'actors.mobs.npcs.sheep.name'],
   'WandOfLightning.name': ['shattered', 'items.wands.wandoflightning.name'],
   'WandOfLightning.killed': ['shattered', 'items.wands.wandoflightning.ondeath'],
-  'WandOfMagicMissile.selectWand': ['remixed', 'WandOfMagicMissile_SelectWand'],
-  'WandOfMagicMissile.disenchanted': ['remixed', 'WandOfMagicMissile_Desinchanted'],
+  'WandOfMagicMissile.selectWand': {
+    from: ['remixed', 'WandOfMagicMissile_SelectWand'],
+    edits: [['強化', '升級']],
+    reason: '按术语表统一称呼和写法',
+  },
+  'WandOfMagicMissile.disenchanted': {
+    from: ['remixed', 'WandOfMagicMissile_Desinchanted'],
+    edits: [
+      [
+        '您抽取了魔彈法杖的強化，並將其轉移到了您的%s上',
+        '你解除了魔彈法杖的附魔，用它的精華升級了你的{item}',
+      ],
+    ],
+    reason: '按术语表统一称呼和写法',
+  },
   'WandOfMagicMissile.name': ['shattered', 'items.wands.wandofmagicmissile.name'],
   'WandOfPoison.name': ['remixed', 'WandOfPoison_Name'],
   'WandOfPoison.nothing': ['remixed', 'WandOfAmok_Info1'],
@@ -104,4 +126,26 @@ export default {
   'WandOfTeleportation.teleported': ['remixed', 'WandOfTeleportation_Info1'],
   'WandOfTeleportation.nothing': ['remixed', 'WandOfAmok_Info1'],
   'WandOfTeleportation.info': ['remixed', 'WandOfTeleportation_Info'],
+  'Wand.identify': { own: '自译，未经母语者审校' },
+  'Wand.broken': { own: '自译，未经母语者审校' },
+  'WandOfAmok.info': ['remixed', 'WandOfAmok_Info'],
+  'WandOfAvalanche.killed': { own: '自译，未经母语者审校' },
+  'WandOfFirebolt.killed': { own: '自译，未经母语者审校' },
+  'WandOfFlock.baa4': { own: '自译，未经母语者审校' },
+  'WandOfFlock.info': ['remixed', 'WandOfFlock_Info'],
+  'WandOfFlock.sheepInfo': ['shattered', 'actors.mobs.npcs.sheep.desc'],
+  'WandOfLightning.info': {
+    from: ['remixed', 'WandOfLightning_Info'],
+    edits: [['的的', '的']],
+    reason: '去掉衍字',
+  },
+  'WandOfMagicMissile.killed': { own: '自译，未经母语者审校' },
+  'WandOfMagicMissile.info': ['remixed', 'WandOfMagicMissile_Info'],
+  'WandOfPoison.info': {
+    from: ['remixed', 'WandOfPoison_Info'],
+    edits: [['灌註', '灌注']],
+    reason: '改错别字',
+  },
+  'WandOfReach.name': { own: '自译，未经母语者审校' },
+  'WandOfReach.info': { own: '自译，未经母语者审校' },
 } satisfies TranslationSources<typeof en>;

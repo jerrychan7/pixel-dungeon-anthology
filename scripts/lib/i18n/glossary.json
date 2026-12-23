@@ -161,7 +161,7 @@
       "category": "职业与英雄",
       "tr": {
         "zh-Hans": ["女猎手"],
-        "zh-Hant": ["獵人", "獵手"],
+        "zh-Hant": ["獵人"],
         "ja": ["女猟師"],
         "ko": ["사냥꾼"],
         "ru": ["охотница"],
@@ -450,7 +450,19 @@
         "fr": "现有译文通行",
         "es": "现有译文通行",
         "pt-BR": "现有译文通行"
-      }
+      },
+      "except": [
+        {
+          "lang": "zh-Hant",
+          "where": "logic/actors/mobs/npcs:Ghost.curse2",
+          "reason": "这里是诅咒被解除，不是物品损坏"
+        },
+        {
+          "lang": "ja",
+          "where": "logic/actors/mobs/npcs:Ghost.curse2",
+          "reason": "这里是诅咒被解除，不是物品损坏"
+        }
+      ]
     },
     {
       "en": "character level",
@@ -590,7 +602,44 @@
         "fr": "现有译文通行",
         "es": "现有译文通行",
         "pt-BR": "现有译文通行"
-      }
+      },
+      "except": [
+        {
+          "lang": "ja",
+          "where": "logic/actors/hero:Hero.leave",
+          "reason": "游戏名 Pixel Dungeon 保留原文或只是作品名的一部分"
+        },
+        {
+          "lang": "ja",
+          "where": "logic:LevelChange.welcome*",
+          "reason": "游戏名 Pixel Dungeon 保留原文或只是作品名的一部分"
+        },
+        {
+          "lang": "ja",
+          "where": "ui:App.pageTitle",
+          "reason": "游戏名 Pixel Dungeon 保留原文或只是作品名的一部分"
+        },
+        {
+          "lang": "ja",
+          "where": "ui/pages:AboutScene.edition",
+          "reason": "游戏名 Pixel Dungeon 保留原文或只是作品名的一部分"
+        },
+        {
+          "lang": "ja",
+          "where": "ui/pages:AboutScene.translations",
+          "reason": "游戏名 Pixel Dungeon 保留原文或只是作品名的一部分"
+        },
+        {
+          "lang": "ja",
+          "where": "ui/pages:TitleScene.name",
+          "reason": "游戏名 Pixel Dungeon 保留原文或只是作品名的一部分"
+        },
+        {
+          "lang": "zh-Hant",
+          "where": "ui/pages:AboutScene.translations",
+          "reason": "游戏名 Pixel Dungeon 保留原文或只是作品名的一部分"
+        }
+      ]
     },
     {
       "en": "enchant",
@@ -618,7 +667,29 @@
         "fr": "现有译文通行",
         "es": "现有译文通行",
         "pt-BR": "现有译文通行"
-      }
+      },
+      "except": [
+        {
+          "lang": "zh-Hant",
+          "where": "content:ResultDescriptions.viscosity",
+          "reason": "护甲上的附魔叫刻印"
+        },
+        {
+          "lang": "zh-Hant",
+          "where": "logic/items/armor/glyphs:Viscosity.killed",
+          "reason": "护甲上的附魔叫刻印"
+        },
+        {
+          "lang": "ja",
+          "where": "content:ResultDescriptions.viscosity",
+          "reason": "护甲上的附魔叫刻印"
+        },
+        {
+          "lang": "ja",
+          "where": "logic/items/armor/glyphs:Viscosity.killed",
+          "reason": "护甲上的附魔叫刻印"
+        }
+      ]
     },
     {
       "en": "equip",
@@ -646,7 +717,24 @@
         "fr": "现有译文通行",
         "es": "现有译文通行",
         "pt-BR": "现有译文通行"
-      }
+      },
+      "except": [
+        {
+          "lang": "zh-Hant",
+          "where": "logic/items/rings:Ring.unequipTitle",
+          "reason": "英文是 unequip，译作取下／外す"
+        },
+        {
+          "lang": "ja",
+          "where": "logic/items/rings:Ring.unequipTitle",
+          "reason": "英文是 unequip，译作取下／外す"
+        },
+        {
+          "lang": "zh-Hant",
+          "where": "ui:ActionLabel.unequip",
+          "reason": "按钮上的 UNEQUIP 是取下"
+        }
+      ]
     },
     {
       "en": "evasion",
@@ -758,7 +846,19 @@
         "fr": "现有译文通行",
         "es": "现有译文通行",
         "pt-BR": "现有译文通行"
-      }
+      },
+      "except": [
+        {
+          "lang": "ja",
+          "where": "logic:Journal.wellOfHealth",
+          "reason": "回复之泉的名字"
+        },
+        {
+          "lang": "ja",
+          "where": "logic/actors/blobs:WaterOfHealth.tileDesc",
+          "reason": "指井水的治愈力量，不是体力数值"
+        }
+      ]
     },
     {
       "en": "hunger",
@@ -908,7 +1008,7 @@
       "tr": {
         "zh-Hans": ["戒"],
         "zh-Hant": ["戒"],
-        "ja": ["リング", "指輪"],
+        "ja": ["指輪"],
         "ko": ["반지"],
         "ru": ["кольцо", "кольц"],
         "de": ["Ring"],
@@ -919,7 +1019,7 @@
       "from": {
         "zh-Hans": "现有译文通行",
         "zh-Hant": "现有译文通行",
-        "ja": "现有译文通行",
+        "ja": "自译",
         "ko": "现有译文通行",
         "ru": "现有译文通行",
         "de": "现有译文通行",
@@ -936,7 +1036,7 @@
       "tr": {
         "zh-Hans": ["卷轴"],
         "zh-Hant": ["卷軸"],
-        "ja": ["スクロール", "巻物"],
+        "ja": ["巻物"],
         "ko": ["주문서", "두루마리"],
         "ru": ["свиток", "свит"],
         "de": ["Schriftrolle"],
@@ -947,7 +1047,7 @@
       "from": {
         "zh-Hans": "现有译文通行",
         "zh-Hant": "现有译文通行",
-        "ja": "现有译文通行",
+        "ja": "自译",
         "ko": "现有译文通行",
         "ru": "现有译文通行",
         "de": "现有译文通行",
@@ -1010,7 +1110,19 @@
         "fr": "现有译文通行",
         "es": "现有译文通行",
         "pt-BR": "现有译文通行"
-      }
+      },
+      "except": [
+        {
+          "lang": "ja",
+          "where": "logic/actors/mobs/npcs:Imp.desc",
+          "reason": "指小恶魔的强弱，不是力量属性"
+        },
+        {
+          "lang": "ja",
+          "where": "logic/actors/mobs/npcs:ImpShopkeeper.desc",
+          "reason": "指小恶魔的强弱，不是力量属性"
+        }
+      ]
     },
     {
       "en": "trap",
@@ -1739,7 +1851,7 @@
       "tr": {
         "zh-Hans": ["猎手披风"],
         "zh-Hant": ["獵人鬥篷"],
-        "ja": ["ハントレスのマント"],
+        "ja": ["女猟師のマント"],
         "ko": ["사냥꾼의 망토"],
         "ru": ["охотничий плащ"],
         "de": ["Seidenhülle der Jägerin"],
@@ -1750,7 +1862,7 @@
       "from": {
         "zh-Hans": "espd:items.armor.huntressarmor.name",
         "zh-Hant": "remixed:HuntressArmor_Name",
-        "ja": "remixed:HuntressArmor_Name",
+        "ja": "自译",
         "ko": "remixed:HuntressArmor_Name",
         "ru": "remixed:HuntressArmor_Name",
         "de": "remixed:HuntressArmor_Name",
@@ -2128,10 +2240,14 @@
       "en": "phantom fish",
       "category": "物品",
       "tr": {
-        "zh-Hans": ["幻影鱼"]
+        "zh-Hans": ["幻影鱼"],
+        "zh-Hant": ["幻影魚"],
+        "ja": ["幻の魚"]
       },
       "from": {
-        "zh-Hans": "自译"
+        "zh-Hans": "自译",
+        "zh-Hant": "自译",
+        "ja": "自译"
       }
     },
     {
@@ -2582,7 +2698,7 @@
       "tr": {
         "zh-Hans": ["侦测戒指"],
         "zh-Hant": ["探查之戒"],
-        "ja": ["探知のリング"],
+        "ja": ["探知の指輪"],
         "ko": ["감지의 반지"],
         "ru": ["Кольцо Обнаружения"],
         "de": ["Ring der Entdeckung"],
@@ -2593,7 +2709,7 @@
       "from": {
         "zh-Hans": "remixed:RingOfDetection_Name",
         "zh-Hant": "remixed:RingOfDetection_Name",
-        "ja": "remixed:RingOfDetection_Name",
+        "ja": "自译",
         "ko": "remixed:RingOfDetection_Name",
         "ru": "remixed:RingOfDetection_Name",
         "de": "remixed:RingOfDetection_Name",
@@ -2662,8 +2778,8 @@
       "category": "物品",
       "tr": {
         "zh-Hans": ["还价戒指"],
-        "zh-Hant": ["哈格勒戒指"],
-        "ja": ["値切りのリング"],
+        "zh-Hant": ["哈格勒之戒"],
+        "ja": ["値切りの指輪"],
         "ko": ["흥정꾼의 반지"],
         "ru": ["Кольцо Торгаша"],
         "de": ["Ring des Feilschers"],
@@ -2673,8 +2789,8 @@
       },
       "from": {
         "zh-Hans": "remixed:RingOfHaggler_Name",
-        "zh-Hant": "remixed:RingOfHaggler_Name",
-        "ja": "remixed:RingOfHaggler_Name",
+        "zh-Hant": "自译",
+        "ja": "自译",
         "ko": "remixed:RingOfHaggler_Name",
         "ru": "remixed:RingOfHaggler_Name",
         "de": "remixed:RingOfHaggler_Name",
@@ -2715,7 +2831,7 @@
       "tr": {
         "zh-Hans": ["草药戒指"],
         "zh-Hant": ["藥草之戒"],
-        "ja": ["草学のリング"],
+        "ja": ["草学の指輪"],
         "ko": ["약초의 반지"],
         "ru": ["Кольцо Травничества"],
         "de": ["Ring der Kräuterkunde"],
@@ -2726,7 +2842,7 @@
       "from": {
         "zh-Hans": "remixed:RingOfHerbalism_Name",
         "zh-Hant": "remixed:RingOfHerbalism_Name",
-        "ja": "remixed:RingOfHerbalism_Name",
+        "ja": "自译",
         "ko": "remixed:RingOfHerbalism_Name",
         "ru": "remixed:RingOfHerbalism_Name",
         "de": "remixed:RingOfHerbalism_Name",
@@ -2741,7 +2857,7 @@
       "tr": {
         "zh-Hans": ["代谢戒指"],
         "zh-Hant": ["愈合之戒"],
-        "ja": ["再生のリング"],
+        "ja": ["再生の指輪"],
         "ko": ["회복의 반지"],
         "ru": ["Кольцо Заживления"],
         "de": ["Ring der Heilung"],
@@ -2752,7 +2868,7 @@
       "from": {
         "zh-Hans": "remixed:RingOfMending_Name",
         "zh-Hant": "remixed:RingOfMending_Name",
-        "ja": "remixed:RingOfMending_Name",
+        "ja": "自译",
         "ko": "remixed:RingOfMending_Name",
         "ru": "remixed:RingOfMending_Name",
         "de": "remixed:RingOfMending_Name",
@@ -2770,7 +2886,7 @@
       "tr": {
         "zh-Hans": ["力量戒指"],
         "zh-Hant": ["威能之戒"],
-        "ja": ["威力のリング"],
+        "ja": ["威力の指輪"],
         "ko": ["힘의 반지"],
         "ru": ["Кольцо Власти"],
         "de": ["Ring der Kraft"],
@@ -2781,7 +2897,7 @@
       "from": {
         "zh-Hans": "remixed:RingOfPower_Name",
         "zh-Hant": "remixed:RingOfPower_Name",
-        "ja": "remixed:RingOfPower_Name",
+        "ja": "自译",
         "ko": "remixed:RingOfPower_Name",
         "ru": "remixed:RingOfPower_Name",
         "de": "remixed:RingOfPower_Name",
@@ -2796,7 +2912,7 @@
       "tr": {
         "zh-Hans": ["饱腹戒指"],
         "zh-Hant": ["飽足之戒"],
-        "ja": ["満腹のリング"],
+        "ja": ["満腹の指輪"],
         "ko": ["포만의 반지"],
         "ru": ["Кольцо Сытости"],
         "de": ["Ring der Sättigung"],
@@ -2807,7 +2923,7 @@
       "from": {
         "zh-Hans": "remixed:RingOfSatiety_Name",
         "zh-Hant": "remixed:RingOfSatiety_Name",
-        "ja": "remixed:RingOfSatiety_Name",
+        "ja": "自译",
         "ko": "remixed:RingOfSatiety_Name",
         "ru": "remixed:RingOfSatiety_Name",
         "de": "remixed:RingOfSatiety_Name",
@@ -2822,7 +2938,7 @@
       "tr": {
         "zh-Hans": ["暗影戒指"],
         "zh-Hant": ["暗影之戒"],
-        "ja": ["影のリング"],
+        "ja": ["影の指輪"],
         "ko": ["은신의 반지"],
         "ru": ["Кольцо Теней"],
         "de": ["Ring der Schatten"],
@@ -2833,7 +2949,7 @@
       "from": {
         "zh-Hans": "remixed:RingOfShadows_Name",
         "zh-Hant": "remixed:RingOfShadows_Name",
-        "ja": "remixed:RingOfShadows_Name",
+        "ja": "自译",
         "ko": "remixed:RingOfShadows_Name",
         "ru": "remixed:RingOfShadows_Name",
         "de": "remixed:RingOfShadows_Name",
@@ -2848,7 +2964,7 @@
       "tr": {
         "zh-Hans": ["荆棘戒指"],
         "zh-Hant": ["荊棘之戒"],
-        "ja": ["いばらのリング"],
+        "ja": ["いばらの指輪"],
         "ko": ["가시의 반지"],
         "ru": ["Кольцо Шипов"],
         "de": ["Rind der Dornen"],
@@ -2859,7 +2975,7 @@
       "from": {
         "zh-Hans": "remixed:RingOfThorns_Name",
         "zh-Hant": "remixed:RingOfThorns_Name",
-        "ja": "remixed:RingOfThorns_Name",
+        "ja": "自译",
         "ko": "remixed:RingOfThorns_Name",
         "ru": "remixed:RingOfThorns_Name",
         "de": "remixed:RingOfThorns_Name",
@@ -2874,7 +2990,7 @@
       "tr": {
         "zh-Hans": ["盗贼风衣"],
         "zh-Hant": ["盜賊外套"],
-        "ja": ["ローグの服"],
+        "ja": ["盗賊の服"],
         "ko": ["도적의 의복"],
         "ru": ["разбойничий комбинезон"],
         "de": ["Schurkentracht"],
@@ -2885,7 +3001,7 @@
       "from": {
         "zh-Hans": "espd:items.armor.roguearmor.name",
         "zh-Hant": "remixed:RogueArmor_Name",
-        "ja": "remixed:RogueArmor_Name",
+        "ja": "自译",
         "ko": "remixed:RogueArmor_Name",
         "ru": "remixed:RogueArmor_Name",
         "de": "remixed:RogueArmor_Name",
@@ -2952,7 +3068,7 @@
       "tr": {
         "zh-Hans": ["挑战卷轴"],
         "zh-Hant": ["挑戰卷軸"],
-        "ja": ["挑戦のスクロール"],
+        "ja": ["挑戦の巻物"],
         "ko": ["도전의 두루마리"],
         "ru": ["Свиток Вызова"],
         "de": ["Schriftrolle der Herausforderung"],
@@ -2963,7 +3079,7 @@
       "from": {
         "zh-Hans": "remixed:ScrollOfChallenge_Name（改过）",
         "zh-Hant": "remixed:ScrollOfChallenge_Name（改过）",
-        "ja": "remixed:ScrollOfChallenge_Name（改过）",
+        "ja": "自译",
         "ko": "remixed:ScrollOfChallenge_Name（改过）",
         "ru": "remixed:ScrollOfChallenge_Name（改过）",
         "de": "remixed:ScrollOfChallenge_Name",
@@ -2976,10 +3092,14 @@
       "en": "Scroll of Enchantment",
       "category": "物品",
       "tr": {
-        "zh-Hans": ["注魔卷轴"]
+        "zh-Hans": ["注魔卷轴"],
+        "zh-Hant": ["附魔卷軸"],
+        "ja": ["エンチャントの巻物"]
       },
       "from": {
-        "zh-Hans": "shattered:items.scrolls.exotic.scrollofenchantment.name（改过）"
+        "zh-Hans": "shattered:items.scrolls.exotic.scrollofenchantment.name（改过）",
+        "zh-Hant": "自译",
+        "ja": "自译"
       }
     },
     {
@@ -3095,7 +3215,7 @@
       "tr": {
         "zh-Hans": ["灵能震爆卷轴"],
         "zh-Hant": ["靈能爆破卷軸"],
-        "ja": ["精神のスクロール"],
+        "ja": ["精神の巻物"],
         "ko": ["정신 폭발의 두루마리"],
         "ru": ["Свиток Ментального Удара"],
         "de": ["Schriftrolle der psionischen Zersprengung"],
@@ -3106,7 +3226,7 @@
       "from": {
         "zh-Hans": "espd:items.scrolls.scrollofpsionicblast.name（改过）",
         "zh-Hant": "remixed:ScrollOfPsionicBlast_Name（改过）",
-        "ja": "remixed:ScrollOfPsionicBlast_Name（改过）",
+        "ja": "自译",
         "ko": "remixed:ScrollOfPsionicBlast_Name（改过）",
         "ru": "remixed:ScrollOfPsionicBlast_Name（改过）",
         "de": "remixed:ScrollOfPsionicBlast_Name（改过）",
@@ -3249,10 +3369,14 @@
       "en": "Scroll of Wipe Out",
       "category": "物品",
       "tr": {
-        "zh-Hans": ["灭绝卷轴"]
+        "zh-Hans": ["灭绝卷轴"],
+        "zh-Hant": ["滅絕卷軸"],
+        "ja": ["殲滅の巻物"]
       },
       "from": {
-        "zh-Hans": "自译"
+        "zh-Hans": "自译",
+        "zh-Hant": "自译",
+        "ja": "自译"
       },
       "replaces": {
         "zh-Hans": ["遗忘卷轴"]
@@ -3877,7 +4001,7 @@
       "tr": {
         "zh-Hans": ["战士套装"],
         "zh-Hant": ["戰士裝甲"],
-        "ja": ["ウォリアーの鎧"],
+        "ja": ["戦士の鎧"],
         "ko": ["전사의 갑주"],
         "ru": ["боевой доспех"],
         "de": ["Kriegerrüstung"],
@@ -3888,7 +4012,7 @@
       "from": {
         "zh-Hans": "espd:items.armor.warriorarmor.name",
         "zh-Hant": "remixed:WarriorArmor_Name",
-        "ja": "remixed:WarriorArmor_Name",
+        "ja": "自译",
         "ko": "remixed:WarriorArmor_Name",
         "ru": "remixed:WarriorArmor_Name",
         "de": "remixed:WarriorArmor_Name",
@@ -4978,7 +5102,7 @@
       "category": "角色",
       "tr": {
         "zh-Hans": ["金色蜜蜂"],
-        "zh-Hant": ["金黄蜜蜂"],
+        "zh-Hant": ["金黃蜜蜂"],
         "ja": ["金の蜂"],
         "ko": ["황금 벌"],
         "ru": ["золотая пчела"],
@@ -4989,7 +5113,7 @@
       },
       "from": {
         "zh-Hans": "shattered:actors.mobs.bee.name",
-        "zh-Hant": "shattered:actors.mobs.bee.name",
+        "zh-Hant": "自译",
         "ja": "shattered:actors.mobs.bee.name",
         "ko": "shattered:actors.mobs.bee.name",
         "ru": "shattered:actors.mobs.bee.name",
@@ -7155,9 +7279,14 @@
       "en": "amulet",
       "category": "其他名词",
       "tr": {
-        "zh-Hans": ["护符"]
+        "zh-Hans": ["护符"],
+        "zh-Hant": ["護符"],
+        "ja": ["魔除け"]
       },
-      "from": {},
+      "from": {
+        "zh-Hant": "自译",
+        "ja": "自译"
+      },
       "replaces": {
         "zh-Hans": ["护身符"]
       }

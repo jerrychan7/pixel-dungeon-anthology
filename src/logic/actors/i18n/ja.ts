@@ -14,6 +14,7 @@ export default {
     kill: '{name}に殺された…',
     defeat: '{attacker} は {defender} を倒した',
     dodged: '避けた',
+    poisoned: '毒',
     amok: '熱狂',
     slowed: 'スロー',
     mind: '精神',

@@ -24,7 +24,11 @@ export default {
   'Firebloom.name': ['shattered', 'plants.firebloom.name'],
   'Firebloom.desc': ['shattered', 'plants.firebloom.desc'],
   'Icecap.name': ['shattered', 'plants.icecap.name'],
-  'Icecap.desc': ['remixed', 'Icecap_Desc'],
+  'Icecap.desc': {
+    from: ['remixed', 'Icecap_Desc'],
+    edits: [['冰冠花', '霜冰冠']],
+    reason: '按术语表统一称呼和写法',
+  },
   'Rotberry.name': ['shattered', 'plants.rotberry.name'],
   'Rotberry.desc': ['remixed', 'WandMaker_RotberryDesc'],
   'Rotberry.roar': ['remixed', 'WandMaker_RotberryInfo'],

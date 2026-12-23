@@ -16,4 +16,12 @@ export default {
   'Toolbar.search': ['shattered', 'actors.hero.hero.search'],
   'Toolbar.examine': ['shattered', 'scenes.gamescene.examine'],
   'Toolbar.inventory': ['shattered', 'windows.wndkeybindings.inventory'],
+  'Toolbar.label': { own: '自译，未经母语者审校' },
+  'QuickSlot.empty': { own: '自译，未经母语者审校' },
+  'AttackIndicator.attack': { own: '自译，未经母语者审校' },
+  'Banner.bossSlain': { own: '自译，未经母语者审校' },
+  'BusyIndicator.busy': { own: '自译，未经母语者审校' },
+  'DangerIndicator.visibleEnemies': { own: '自译，未经母语者审校' },
+  'ResumeButton.resume': { own: '自译，未经母语者审校' },
+  'StatusPane.hero': { own: '自译，未经母语者审校' },
 } satisfies TranslationSources<typeof en>;

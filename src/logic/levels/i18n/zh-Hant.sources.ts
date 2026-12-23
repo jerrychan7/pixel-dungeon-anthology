@@ -75,7 +75,11 @@ export default {
   'CavesBossLevel.exitDesc': ['shattered', 'levels.caveslevel.exit_desc'],
   'CavesBossLevel.highGrassDesc': ['shattered', 'levels.caveslevel.high_grass_desc'],
   'CavesBossLevel.wallDecoDesc': ['shattered', 'levels.caveslevel.wall_deco_desc'],
-  'CavesLevel.bookshelfDesc': ['shattered', 'levels.caveslevel.bookshelf_desc'],
+  'CavesLevel.bookshelfDesc': {
+    from: ['shattered', 'levels.caveslevel.bookshelf_desc'],
+    edits: [['誰會需要在礦洞裡使用書籍?', '誰會需要在礦洞裡擺書架？']],
+    reason: '按术语表统一称呼和写法',
+  },
   'CityLevel.waterName': ['shattered', 'levels.citylevel.water_name'],
   'CityLevel.highGrassName': ['shattered', 'levels.citylevel.high_grass_name'],
   'CityLevel.entranceDesc': ['shattered', 'levels.citylevel.entrance_desc'],
@@ -117,4 +121,5 @@ export default {
   'LastLevel.waterDesc': ['shattered', 'levels.hallslevel.water_desc'],
   'LastLevel.statueDesc': ['shattered', 'levels.hallslevel.statue_desc'],
   'HallsLevel.bookshelfDesc': ['shattered', 'levels.hallslevel.bookshelf_desc'],
+  'Level.signDesc': { own: '自译，未经母语者审校' },
 } satisfies TranslationSources<typeof en>;

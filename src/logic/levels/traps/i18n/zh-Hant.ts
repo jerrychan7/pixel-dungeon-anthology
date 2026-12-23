@@ -5,6 +5,11 @@ import type { en } from './en';
 import type { Translation } from '@shared/i18n';
 
 export default {
-  AlarmTrap: { trigger: '陷阱產生的尖銳的警報聲在地下城裡迴盪!' },
-  LightningTrap: { name: '閃電陷阱', onDeath: '你被閃電陷阱的電擊殺死了……' },
+  AlarmTrap: {
+    trigger: '陷阱產生的尖銳的警報聲在地牢裡迴盪!',
+  },
+  LightningTrap: {
+    name: '閃電陷阱',
+    onDeath: '你被閃電陷阱的電擊殺死了……',
+  },
 } satisfies Translation<typeof en, 'zh-Hant'>;

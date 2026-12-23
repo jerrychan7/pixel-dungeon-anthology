@@ -6,7 +6,16 @@ import type { en } from './en';
 // 第三项是取用时去掉的后缀。own 是没照抄的原因。
 export default {
   'Armor.equipCursed': ['remixed', 'Armor_EquipCursed'],
-  'Armor.identify': ['remixed', 'Armor_Identify'],
+  'Armor.identify': {
+    from: ['remixed', 'Armor_Identify'],
+    edits: [
+      [
+        '你現在已經熟悉了%1$s的性質，以致能夠自行鑒定它。這件裝備是%2$s',
+        '你現在已經熟悉了{item}的性質，以致能夠自行鑑定它。這件裝備是{result}',
+      ],
+    ],
+    reason: '按术语表统一称呼和写法',
+  },
   'Armor.incompatible': ['shattered', 'items.armor.armor.incompatible'],
   'Armor.enchanted': ['remixed', 'MeleeWeapon_Info5'],
   'Armor.absorb': { own: '照简体对应句写：来源由几段拼成的句子不通顺，或意思和原版不符' },
@@ -32,11 +41,26 @@ export default {
   'ClothArmor.name': ['shattered', 'items.armor.clotharmor.name'],
   'ClothArmor.info': ['shattered', 'items.armor.clotharmor.desc'],
   'HuntressArmor.noEnemies': ['shattered', 'items.armor.huntressarmor.no_enemies'],
-  'HuntressArmor.notHuntress': ['remixed', 'HuntressArmor_NotHuntress'],
+  'HuntressArmor.notHuntress': {
+    from: ['remixed', 'HuntressArmor_NotHuntress'],
+    edits: [['女獵手', '獵人']],
+    reason: '按术语表统一称呼和写法',
+  },
   'HuntressArmor.name': ['remixed', 'HuntressArmor_Name'],
-  'HuntressArmor.info': ['remixed', 'HuntressArmor_Desc'],
+  'HuntressArmor.info': {
+    from: ['remixed', 'HuntressArmor_Desc'],
+    edits: [
+      ['女獵手', '獵人'],
+      ['女獵手', '獵人'],
+    ],
+    reason: '按术语表统一称呼和写法',
+  },
   'LeatherArmor.name': ['shattered', 'items.armor.leatherarmor.name'],
-  'LeatherArmor.info': ['shattered', 'items.armor.leatherarmor.desc'],
+  'LeatherArmor.info': {
+    from: ['shattered', 'items.armor.leatherarmor.desc'],
+    edits: [['獸皮', '怪物皮']],
+    reason: '按术语表统一称呼和写法',
+  },
   'MageArmor.notMage': ['remixed', 'MageArmor_NotMage'],
   'MageArmor.name': ['remixed', 'MageArmor_Name'],
   'MailArmor.name': ['shattered', 'items.armor.mailarmor.name'],
@@ -61,4 +85,8 @@ export default {
     from: ['remixed', 'WarriorArmor_Prompt'],
     reason: '更高次序仓库里同一句英文用在别的东西上，不套用',
   },
+  'Armor.broken': { own: '自译，未经母语者审校' },
+  'MageArmor.info': { own: '自译，未经母语者审校' },
+  'RogueArmor.info': { own: '自译，未经母语者审校' },
+  'WarriorArmor.info': { own: '自译，未经母语者审校' },
 } satisfies TranslationSources<typeof en>;

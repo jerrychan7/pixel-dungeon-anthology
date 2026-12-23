@@ -9,5 +9,6 @@ export default {
   Weapon: {
     identify: 'あなたは今 {item} を識別するために十分精通している。これは {result} だ。',
     incompatible: '異なる魔法の相互作用によってエンチャントは武器から消え去ってしまった！',
+    broken: '壊れた{item} :{str}',
   },
 } satisfies Translation<typeof en, 'ja'>;

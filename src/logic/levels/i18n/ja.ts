@@ -48,9 +48,11 @@ export default {
     lockedExitDesc: '重たい突っ張り棒によって下に降りることができない。',
     barricadeDesc:
       '木製の障害物が行く手を阻んでいるが、年月が過ぎてとても乾燥している。もしかしたら燃えるかも？',
+    signDesc: 'ここからでは文字が読めない。',
     trapDesc: '隠された感圧板を踏むと、罠が作動する。',
     inactiveTrapDesc: 'この罠は既に作動しており、これ以上危害を加えることはない。',
     statueDesc: '誰かがこの場所を飾り立てようとしたようだが、見ての通り、失敗したようだ。',
+    alchemyDesc: 'ここに種を入れると、ポーションを調合できる。',
     emptyWellDesc: 'この井戸は乾ききっている。',
   },
   SewerLevel: {
@@ -58,13 +60,19 @@ export default {
     emptyDecoDesc: '湿った黄色い苔が階を覆っている。',
     bookshelfDesc: 'この本棚は低俗で役に立たない本で一杯だ。もしかしたら燃えるかも？',
   },
-  SewerBossLevel: { waterName: '濁った水', emptyDecoDesc: '湿った黄色い苔が階を覆っている。' },
+  SewerBossLevel: {
+    waterName: '濁った水',
+    emptyDecoDesc: '湿った黄色い苔が階を覆っている。',
+  },
   PrisonLevel: {
     waterName: '暗く冷たい水',
     emptyDecoDesc: '古い血痕が染み付いている。',
     bookshelfDesc: 'ここは牢獄の図書室だったのかもしれない。もしかしたら燃えるかも？',
   },
-  PrisonBossLevel: { waterName: '暗く冷たい水', emptyDecoDesc: '古い血痕が染み付いている。' },
+  PrisonBossLevel: {
+    waterName: '暗く冷たい水',
+    emptyDecoDesc: '古い血痕が染み付いている。',
+  },
   CavesLevel: {
     grassName: '蛍光苔',
     highGrassName: '蛍光茸',

@@ -36,4 +36,7 @@ export default {
   Slow: {
     name: '冷却の{item}',
   },
+  Tempering: {
+    name: '焼き戻しの{item}',
+  },
 } satisfies Translation<typeof en, 'ja'>;

@@ -41,4 +41,8 @@ export default {
   'Slow.name': ['shattered', 'actors.buffs.slow.name'],
   'Vertigo.name': ['shattered', 'actors.buffs.vertigo.name'],
   'Weakness.name': ['shattered', 'actors.buffs.weakness.name'],
+  'GasesImmunity.name': { own: '自译，未经母语者审校' },
+  'Rage.name': { own: '自译，未经母语者审校' },
+  'SnipersMark.name': ['shattered', 'actors.buffs.snipersmark.name'],
+  'Terror.name': ['shattered', 'actors.buffs.terror.name'],
 } satisfies TranslationSources<typeof en>;

@@ -81,14 +81,35 @@ export default {
   'Knuckles.name': ['remixed', 'Knuckles_Name'],
   'Knuckles.info': ['remixed', 'Knuckles_Info'],
   'Longsword.name': ['shattered', 'items.weapon.melee.longsword.name'],
-  'Longsword.info': ['remixed', 'Longsword_Info'],
+  'Longsword.info': {
+    from: ['remixed', 'Longsword_Info'],
+    edits: [
+      [
+        '擎天巨刃，擊擊鏗鏘，削鐵如泥。',
+        '這把高聳的利刃將自身的重量灌注於每一次揮砍，造成沉重的傷害。',
+      ],
+    ],
+    reason: '按术语表统一称呼和写法',
+  },
   'Mace.name': ['shattered', 'items.weapon.melee.mace.name'],
-  'Mace.info': ['remixed', 'Mace_Info'],
+  'Mace.info': {
+    from: ['remixed', 'Mace_Info'],
+    edits: [['鐵頭在上，腦袋開花。', '這件武器的鐵製頭部能造成可觀的傷害。']],
+    reason: '按术语表统一称呼和写法',
+  },
   'Quarterstaff.name': ['shattered', 'items.weapon.melee.quarterstaff.name'],
   'Quarterstaff.info': ['shattered', 'items.weapon.melee.quarterstaff.desc'],
-  'ShortSword.selectWeapon': ['remixed', 'ShortSword_Select'],
+  'ShortSword.selectWeapon': {
+    from: ['remixed', 'ShortSword_Select'],
+    edits: [['強化', '升級']],
+    reason: '按术语表统一称呼和写法',
+  },
   'ShortSword.reforged': ['remixed', 'ShortSword_Reforged'],
-  'ShortSword.notBoomerang': ['remixed', 'ShortSword_NotBoomerang'],
+  'ShortSword.notBoomerang': {
+    from: ['remixed', 'ShortSword_NotBoomerang'],
+    edits: [['您不能以這個方式為回力鏢升級', '你不能用這種方式升級迴力鏢']],
+    reason: '按术语表统一称呼和写法',
+  },
   'ShortSword.name': ['remixed', 'ShortSword_Name'],
   'ShortSword.info': ['remixed', 'ShortSword_Info'],
   'Spear.name': ['shattered', 'items.weapon.melee.spear.name'],
@@ -96,4 +117,5 @@ export default {
   'Sword.name': ['shattered', 'items.weapon.melee.sword.name'],
   'WarHammer.name': ['shattered', 'items.weapon.melee.warhammer.name'],
   'WarHammer.info': ['remixed', 'WarHammer_Info'],
+  'Sword.info': { own: '自译，未经母语者审校' },
 } satisfies TranslationSources<typeof en>;

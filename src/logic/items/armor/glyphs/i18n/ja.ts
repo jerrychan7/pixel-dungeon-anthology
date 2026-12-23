@@ -12,6 +12,9 @@ export default {
   AntiEntropy: {
     name: '反エントロピーの{item}',
   },
+  AutoRepair: {
+    name: '自動修復の{item}',
+  },
   Bounce: {
     name: '弾性の {item}',
   },
@@ -36,5 +39,7 @@ export default {
   Viscosity: {
     name: '遅延の{item}',
     status: '{damage}ダメージ遅延された',
+    deferred: '遅延ダメージ（{damage}）',
+    killed: '粘着の刻印に殺された...',
   },
 } satisfies Translation<typeof en, 'ja'>;

@@ -116,4 +116,6 @@ export default {
   'LastLevel.waterDesc': ['shattered', 'levels.hallslevel.water_desc'],
   'LastLevel.statueDesc': ['shattered', 'levels.hallslevel.statue_desc'],
   'HallsLevel.bookshelfDesc': ['shattered', 'levels.hallslevel.bookshelf_desc'],
+  'Level.signDesc': { own: '自译，未经母语者审校' },
+  'Level.alchemyDesc': { own: '自译，未经母语者审校' },
 } satisfies TranslationSources<typeof en>;

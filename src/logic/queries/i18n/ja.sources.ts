@@ -16,4 +16,8 @@ export default {
   'describeCell.remains': ['shattered', 'items.heap.remains_desc'],
   'heroSheet.title': ['shattered', 'windows.wndgameinprogress.title'],
   'describeCell.mobStatus': { own: '原版在代码里接的句点，这种文字用全角句号' },
+  'describeCell.crystalChest': { own: '自译，未经母语者审校' },
+  'describeCell.inside': { own: '自译，未经母语者审校' },
+  'describeCell.sale': { own: '自译，未经母语者审校' },
+  'describeCell.needKey': { own: '自译，未经母语者审校' },
 } satisfies TranslationSources<typeof en>;

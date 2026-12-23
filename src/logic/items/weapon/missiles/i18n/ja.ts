@@ -12,9 +12,11 @@ export default {
   },
   CurareDart: {
     name: 'クラーレダーツ',
+    info: 'この邪悪な小さなダーツは大したダメージは与えないが、標的を麻痺させ、しばらくの間無力化することができる。',
   },
   Dart: {
     name: '投矢',
+    info: '真っ直ぐ飛ぶように重心を整えた簡素な金属の針で、手首の一振りで獲物を刺す。',
   },
   IncendiaryDart: {
     name: '焼夷の投矢',
@@ -22,9 +24,10 @@ export default {
   },
   Javelin: {
     name: 'ジャベリン',
+    info: '重心が調整された金属の槍で、宙を飛ぶ間も穂先が常に前を向く。',
   },
   MissileWeapon: {
-    title: '飛び道具',
+    title: '投擲武器',
     yes: 'ああ、自分が何をしているかは分かっている',
     no: 'いや、気が変わった',
     sure: '本当にそれを近接武器として装備するのか？',
@@ -35,8 +38,10 @@ export default {
   },
   Shuriken: {
     name: '手裏剣',
+    info: 'カミソリのような鋭い刃を持つ星形の金属片で、標的に大きなダメージを与える。非常に高い速度で投げることができる。',
   },
   Tamahawk: {
     name: 'トマホーク',
+    info: 'この投げ斧はそれほど重くはないが、それでも効果的に使うにはかなりの力が必要だ。',
   },
 } satisfies Translation<typeof en, 'ja'>;

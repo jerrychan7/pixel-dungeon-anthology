@@ -10,7 +10,7 @@ export default {
     beneficialTitle: '有益藥劑',
     yes: '是的，我知道我在做什麼',
     no: '不，我改主意了',
-    sureDrink: '你確定要飲用它嗎? 大多數情況下你該把它扔向敵人的。',
+    sureDrink: '你確定要飲用這瓶藥劑嗎? 大多數情況下你該把它扔向敵人的。',
     sureThrow: '你確定要投擲它嗎? 大多數情況下把它喝下去會更有用。',
     shatter: '瓶子碎裂開來，{color}色液體無害地濺出了。',
     unknownName: '{color}藥水',

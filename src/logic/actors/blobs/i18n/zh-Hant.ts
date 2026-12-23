@@ -17,11 +17,27 @@ export default {
   ParalyticGas: {
     tileDesc: '此處充斥著麻痹氣體。',
   },
+  SacrificialFire: {
+    worthy: '「你的祭品值得肯定……」',
+    unworthy: '「你的祭品不配……」',
+    reward: '「你的祭品值得肯定，你也一樣！」',
+    tileDesc: '祭火在此燃燒。任何碰到這團火焰的生物都會被標記為獻給地牢之靈的祭品。',
+  },
+  Marked: {
+    name: '獻祭標記',
+  },
   ToxicGas: {
     tileDesc: '此處充斥著青綠色的毒氣。',
+    died: '你被毒氣毒死了……',
+  },
+  WaterOfAwareness: {
+    procced:
+      '在您小酌一口時，您感覺到知識湧入了您的頭腦。現在您對已裝備的物品瞭如指掌。同時，您察覺到了這一層所有的道具，並且掌握了它們的秘密。',
+    tileDesc: '智慧的力量正從這口井的水裏湧出。喝下井水能揭示所有已裝備物品的秘密。',
   },
   WaterOfHealth: {
     procced: '當你小酌一口時，你感覺到你身上的痛苦完全消除了。',
+    tileDesc: '生命的力量正從這口井的水裏湧出。飲下井水能治療您的傷口並消除您的飢餓。',
   },
   WaterOfTransmutation: {
     tileDesc: '變化的力量正在從這口井的水裏湧出。扔進一件物品以將其轉化為其他物品。',

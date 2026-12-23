@@ -7,6 +7,11 @@ import type { Translation } from '@shared/i18n';
 export default {
   AboutScene: {
     title: '情報',
+    text: 'プログラムとグラフィック：Watabou\n音楽：Cube_Code\n\nこのゲームは Brian Walker の Brogue に影響を受けています。Windows、Mac OS、Linux でぜひ遊んでみてください。最高です！;)\n\n詳しくは公式サイトへ：',
+    edition:
+      'この版は Pixel Dungeon を TypeScript で一から書き直したもので、GPLv3 で公開されています。',
+    translations:
+      '翻訳は Shattered Pixel Dungeon、Easier Sprouted PD、Remixed Dungeon のものを使い、修正と追加をしています。',
   },
   AmuletScene: {
     amulet: 'イェンダーの魔除け',
@@ -16,6 +21,7 @@ export default {
   },
   BadgesScene: {
     title: '獲得したバッジ',
+    locked: '未解除のバッジ',
   },
   ExitButton: {
     back: '戻る',
@@ -35,22 +41,30 @@ export default {
     noGames: 'ゲームを一回も遊んでいません。',
     total: '遊んだ回数：',
     noInfo: '追加情報なし',
+    unreadable: 'ランキングを読み込めませんでした。',
   },
   StartScene: {
+    selectHero: 'ヒーローを選択',
     challenges: '挑戦',
+    unlock: 'この職業を解放するには、他の職業で3体目のボスを倒そう',
+    load: 'ゲームを読み込む',
     newGame: '新しいゲーム',
     erase: '進行中のゲームを消去',
+    depthLevel: '階：{depth}、レベル：{level}',
     really: '本当に新しいゲームを始めたいですか？',
     warning: '現在進行中のゲームが消去されます。',
     yes: 'はい、新しいゲームを始めます',
     no: 'いいえ、メインメニューに戻ります',
     winTheGame:
       '"挑戦"をアンロックするには、いずれかのキャラクタークラスでゲームをクリアする必要があります。',
+    damagedSave: 'この職業のセーブデータは読み込めません。新しく始めるときにコピーを残します。',
   },
   SurfaceScene: {
+    pet: 'ペット',
     gameOver: 'ゲームオーバー',
   },
   TitleScene: {
+    name: 'Pixel Dungeon',
     play: 'プレイ',
     rankings: 'ランキング',
     badges: 'バッジ',

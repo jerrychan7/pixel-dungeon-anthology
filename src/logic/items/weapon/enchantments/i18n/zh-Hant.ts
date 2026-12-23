@@ -36,4 +36,7 @@ export default {
   Slow: {
     name: '寒霜{item}',
   },
+  Tempering: {
+    name: '回火{item}',
+  },
 } satisfies Translation<typeof en, 'zh-Hant'>;

@@ -9,24 +9,31 @@ export default {
   Item: {
     packFull: '您的背包滿了，沒法裝下{item}',
     throwPrompt: '選擇丟出的方位',
+    broken: '使用太頻繁，你的{item}壞掉了。',
+    goingToBreak: '使用太頻繁，你的{item}快要壞掉了。',
   },
   Amulet: {
     name: 'Yendor護符',
+    info: 'Yendor護符是來歷不明的神器中，已知最強大的一件。據說只要持有者的意志力足以「說服」它，它就能實現任何願望。',
   },
   Ankh: {
     name: '重生十字架',
+    info: '這個象徵不朽的古老信物能讓你死後復活。復活時，所有未裝備的物品都會遺失。',
   },
   ArmorKit: {
     selectArmor: '選擇升級一件護甲',
-    upgraded: '您將護甲升級包用以提升您的{item}',
+    upgraded: '您將護甲改造包用以升級您的{item}',
     name: '護甲改造包',
+    info: '使用這配件包裡的工具和材料，任何人都能將任意防具打造成 "史詩護甲"，它會繼承原護甲的所有屬性，並依據職業為穿戴者提供一個特殊能力。完全無需裁縫、製皮或打鐵。',
   },
   Bomb: {
     name: '炸彈',
+    killed: '你用炸彈把自己炸死了……',
+    info: '這是一顆裝滿黑火藥的小型炸彈。扔出去時引信會自動點燃，很方便。',
   },
   DewVial: {
     autoDrink: '露珠瓶裡的露珠全部用來治療了你的傷口。',
-    collected: '您將露水收集到了露水瓶裏。',
+    collected: '你將一滴露珠收進了露珠瓶。',
     full: '您的露珠瓶滿了！',
     empty: '您的露珠瓶空了！',
     name: '露珠瓶',
@@ -42,12 +49,15 @@ export default {
   Gold: {
     name: '金幣',
     collect: '收集的金幣能在商店裏消費',
+    pile: '一堆金幣，共{amount}枚。{hint}',
+    one: '一枚金幣。{hint}',
   },
   Heap: {
-    mimic: '它是擬型怪！',
+    mimic: '它是寶箱怪！',
   },
   Honeypot: {
     name: '蜂蜜罐',
+    info: '這個小蜂蜜罐裡沒剩多少蜂蜜了，但裡面有一隻金黃蜜蜂，它不想離開。',
   },
   KindOfWeapon: {
     equipCursed: '您不由自主地握緊了您的{item}',
@@ -56,14 +66,18 @@ export default {
     preventing: '這強大的魔力流使你無法使用時空道標!',
     creatures: '鄰近生物的心靈信號正在干擾你的時空道標並使其無法被使用。',
     set: '時空道標被成功設置在了你的當前位置，現在你可以隨時返回這裡。',
-    info: '萊德傳送信標是一個複雜的魔法裝置，可以讓您返回到過往遊經之處。',
-    setAt: '\n\n信標被設置在了像素地城第{depth}層的某處。',
+    info: '時空道標是一種精巧的魔法裝置，能讓你返回曾經到過的地方。',
+    setAt: '\n\n信標被設置在了像素地牢第{depth}層的某處。',
     name: '時空道標',
   },
   TomeOfMastery: {
     blinded: '你在失明時無法閱讀',
     mastery: '您選擇步上哪條路？',
     decideLater: '稍後決定',
+    remastery: '你想改修為{way}嗎？',
+    ok: '是的，我要改修',
+    maybeLater: '以後再說',
+    remasteryName: '改修之書',
     name: '精通之書',
     info: '這本皮封典籍不算厚, 但您隱約感覺到自己能從中獲益良多。 不過記住：要閱畢這本典籍需要一段相當長的時間。',
     chosen: '您選擇了{way}的道路！',
@@ -75,7 +89,7 @@ export default {
   Weightstone: {
     selectWeapon: '選擇一件武器來強化',
     fast: '經過強化後，您的{item}變得更加輕盈',
-    accurate: '經過強化後，您的{item}變得更加順手',
+    accurate: '你調整了{item}的平衡，使它的命中更高。',
     choice: '您希望怎樣強化這件{item}?',
     forSpeed: '速度',
     forAccuracy: '命中',
@@ -84,6 +98,7 @@ export default {
     info: '使用強化石能令您的近戰武器攻速更快或者更精準。',
   },
   Trade: {
+    sale: '出售：{item} - {price}金幣',
     buy: '花{price}金幣購買',
     sell: '賣出以獲得{price}金幣',
     sellOne: '賣出1個以獲得{price}金幣',

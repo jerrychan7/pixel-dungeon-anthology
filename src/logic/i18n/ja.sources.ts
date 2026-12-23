@@ -23,4 +23,8 @@ export default {
   'LevelChange.water': ['remixed', 'GameScene_Water'],
   'LevelChange.grass': ['shattered', 'levels.level$feeling.grass_desc'],
   'LevelChange.secrets': ['shattered', 'levels.level$feeling.secrets_desc'],
+  'GameQueries.itemGone': { own: '自译，未经母语者审校' },
+  'Journal.sacrificialFire': { own: '自译，未经母语者审校' },
+  'LevelChange.welcome': { own: '自译，未经母语者审校' },
+  'LevelChange.welcomeBack': { own: '自译，未经母语者审校' },
 } satisfies TranslationSources<typeof en>;
