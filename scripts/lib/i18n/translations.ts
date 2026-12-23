@@ -56,7 +56,8 @@ function xml(file: string): Map<string, string> {
   for (const [, key = '', body = ''] of text.matchAll(
     /<string name="([^"]+)"[^>]*>([\s\S]*?)<\/string>/g,
   )) {
-    found.set(key, unescape(body.replaceAll(/^"|"$/g, '')));
+    const raw = body.replaceAll(/^"|"$/g, '').replaceAll('&quot;', '"').replaceAll('&amp;', '&');
+    found.set(key, unescape(raw));
   }
   return found;
 }
