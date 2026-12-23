@@ -57,7 +57,7 @@ const SKIPPED_ATTRIBUTES = new Set([
   'click',
 ]);
 const TEXT_METHODS = new Set(['name', 'desc', 'info', 'description', 'defenseVerb']);
-const TEXT_CALLS = /^GLog\.[inpwh]$|\.showStatus$/;
+const TEXT_CALLS = /^GLog\.[inpwh]$|\.(showStatus|yell)$|(^|\.)(tell|talk)$/;
 const SKIPPED_CALLS = /^(console\.\w+|classOf|onReset)$/;
 /** 这些文件里的字符串是存进存档的标识，不是给玩家看的文字，不计数。 */
 // upstream-table.ts 只给测试用，里面的字符串是拿来切 Java 源码的关键字。
