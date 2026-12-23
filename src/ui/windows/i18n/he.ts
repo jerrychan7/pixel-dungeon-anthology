@@ -88,7 +88,7 @@ export default {
     goldCollected: 'זהב שנאסף',
     foodEaten: 'אוכל שנאכל',
     potionsCooked: 'שיקויים שבושלו',
-    ankhsUsed: "צלבי ענח' שנוצלו",
+    ankhsUsed: "שימושים בענח'",
     error: 'לא ניתן לטעון מידע נוסף',
   },
   WndSettings: {

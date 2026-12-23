@@ -85,7 +85,7 @@ export default {
     name: 'تباطؤ',
   },
   SnipersMark: {
-    name: 'تحت مرمى القناصة',
+    name: 'في مرمى القناصة',
   },
   Terror: {
     name: 'رعب',
