@@ -179,6 +179,12 @@ export class IndexedDbBackend implements SaveBackend {
       database.addEventListener('close', () => {
         this.forget(database);
       });
+      // 别的页面或脚本要删掉这个数据库时发这个事件。这个连接不关，删除就一直等着，之后的打开
+      // 也排在它后面。关掉以后，下一次写和 close 事件之后一样：重新打开，库是新建的就写回全部文件。
+      database.addEventListener('versionchange', () => {
+        this.forget(database);
+        database.close();
+      });
     }
     return this.database;
   }

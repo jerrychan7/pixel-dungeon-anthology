@@ -214,6 +214,21 @@ class FakeServer implements DatabaseFactory {
     return request;
   }
 
+  // 别的页面要删掉数据库：先通知开着的连接，全都关了才删。
+  deleteDatabase(): boolean {
+    for (const database of this.connections) {
+      if (!database.closed) {
+        database.emit('versionchange');
+      }
+    }
+    if (this.connections.some(({ closed }) => !closed)) {
+      return false;
+    }
+    this.exists = false;
+    this.rows = new Map();
+    return true;
+  }
+
   // 浏览器断开连接。notify 是假时不发事件，只有下一次开事务时才会发现。
   disconnect(notify: boolean): void {
     const database = this.connections.at(-1);
@@ -461,6 +476,22 @@ test('玩的途中数据库被清掉，下一次写把内存里的全部文件�
   saves.write('game', bundleOf(4));
   await saves.flush();
   expect(server.rows).toEqual(new Map([['game', textOf(4)]]));
+});
+
+test('别处要删数据库时关掉连接让它删完，下一次写把全部文件写回去', async () => {
+  const { opener, server } = setUp({ game: textOf(1), depth1: textOf(2) });
+  const saves = await openSaves(opener);
+  expect(server.deleteDatabase()).toBe(true);
+
+  saves.write('game', bundleOf(3));
+  await saves.flush();
+  expect(server.connections).toHaveLength(2);
+  expect(server.rows).toEqual(
+    new Map([
+      ['game', textOf(3)],
+      ['depth1', textOf(2)],
+    ]),
+  );
 });
 
 test('第一次玩时数据库是新建的，读入以后只写改过的', async () => {
