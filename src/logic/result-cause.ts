@@ -6,10 +6,11 @@ import { t as contentText } from '@content/i18n';
 import { en as contentEnglish } from '@content/i18n/en';
 import { idOfClass } from '@logic/class-ids';
 import { t } from '@logic/i18n';
+import { en as subjects } from '@logic/i18n/en';
 import { t as trapText } from '@logic/levels/traps/i18n';
 import { en as trapEnglish } from '@logic/levels/traps/i18n/en';
 import { onReset } from '@logic/reset';
-import { language, withEnglish } from '@shared/i18n';
+import { fullyTranslated, language, withEnglish } from '@shared/i18n';
 import { NotRegisteredError } from '@shared/NotRegisteredError';
 import { Utils } from '@shared/Utils';
 
@@ -37,6 +38,8 @@ export interface ResultCause {
   readonly depth: number;
   // 主语的类编号。死因本身已经说明主语的（陷阱、炸弹、中毒这些）是空字符串。
   readonly subject: string;
+  // 首领不在到过的最深层生成时用另一个名字，类编号相同，所以另记用的是哪一个。
+  readonly otherName: boolean;
 }
 
 export function isResultKind(value: string): value is ResultKind {
@@ -88,6 +91,31 @@ export const SUBJECTS: ReadonlyMap<string, () => string> = new Map([
   ['items.wands.WandOfFirebolt', () => t('DeathSubject.wandOfFirebolt')],
 ]);
 
+interface OtherName {
+  readonly english: string;
+  readonly name: () => string;
+}
+
+// 有两个名字的首领：类编号 → 另一个名字。
+export const OTHER_NAMES: ReadonlyMap<string, OtherName> = new Map([
+  [
+    'actors.mobs.Goo',
+    { english: subjects.DeathSubject.spawnOfGoo, name: () => t('DeathSubject.spawnOfGoo') },
+  ],
+  [
+    'actors.mobs.Tengu',
+    { english: subjects.DeathSubject.memoryOfTengu, name: () => t('DeathSubject.memoryOfTengu') },
+  ],
+  [
+    'actors.mobs.DM300',
+    { english: subjects.DeathSubject.dm350, name: () => t('DeathSubject.dm350') },
+  ],
+  [
+    'actors.mobs.King',
+    { english: subjects.DeathSubject.undeadKing, name: () => t('DeathSubject.undeadKing') },
+  ],
+]);
+
 const VISCOSITY = 'items.armor.glyphs.Viscosity';
 
 // 最近一次带主语的死因，等 Dungeon.fail 收到同一句话时认领。
@@ -116,9 +144,15 @@ function withSubject(
   name: () => string,
   depth: number,
 ): string {
-  const reason = withEnglish(() => Utils.format(template, name(), depth));
+  const english = withEnglish(name);
+  const reason = Utils.format(template, english, depth);
   const id = classId(subject);
-  pending = id === null ? null : { reason, cause: { kind, depth, subject: id } };
+  if (id === null) {
+    pending = null;
+    return reason;
+  }
+  const otherName = OTHER_NAMES.get(id)?.english === english;
+  pending = { reason, cause: { kind, depth, subject: id, otherName } };
   return reason;
 }
 
@@ -153,7 +187,10 @@ function fixedCause(reason: string, depth: number): ResultCause | null {
     ['win', ResultDescriptions.WIN],
   ];
   const found = sentences.find(([, sentence]) => sentence === reason);
-  return found === undefined ? null : { kind: found[0], depth, subject: found[2] ?? '' };
+  if (found === undefined) {
+    return null;
+  }
+  return { kind: found[0], depth, subject: found[2] ?? '', otherName: false };
 }
 
 // reason 是这次死亡或胜利的英文整句。认不出来时返回 null，以后原样显示它。
@@ -163,21 +200,15 @@ export function causeOf(reason: string, depth: number): ResultCause | null {
   return cause;
 }
 
-function subjectName(reason: string, subject: string): string | null {
-  // 回到浅层时遇到的矮人国王叫另一个名字，类编号相同，从英文整句里认。
-  if (subject === 'actors.mobs.King' && reason.includes('undead ')) {
-    return t('DeathSubject.undeadKing');
-  }
-  return SUBJECTS.get(subject)?.() ?? null;
+function subjectName({ subject, otherName }: ResultCause): string | null {
+  const name = otherName ? OTHER_NAMES.get(subject)?.name : SUBJECTS.get(subject);
+  return name?.() ?? null;
 }
 
 // 主语是怪物或法杖的几种。编号不认识时返回 null。
-function composeWithSubject(
-  reason: string,
-  kind: 'mob' | 'boss' | 'wand',
-  { depth, subject }: ResultCause,
-): string | null {
-  const name = subjectName(reason, subject);
+function composeWithSubject(kind: 'mob' | 'boss' | 'wand', cause: ResultCause): string | null {
+  const { depth } = cause;
+  const name = subjectName(cause);
   if (name === null) {
     return null;
   }
@@ -197,13 +228,13 @@ function composeGlyph({ depth, subject }: ResultCause): string | null {
   return contentText('ResultDescriptions.glyph', { glyph, depth });
 }
 
-function compose(reason: string, cause: ResultCause): string | null {
+function compose(cause: ResultCause): string | null {
   const { kind, depth } = cause;
   switch (kind) {
     case 'mob':
     case 'boss':
     case 'wand':
-      return composeWithSubject(reason, kind, cause);
+      return composeWithSubject(kind, cause);
     case 'glyph':
       return composeGlyph(cause);
     case 'trap':
@@ -225,10 +256,11 @@ function compose(reason: string, cause: ResultCause): string | null {
   }
 }
 
-// 按当前语言写一条记录的死因。英文、旧记录（cause 是 null）和不认识的编号都原样用 reason。
+// 按当前语言写一条记录的死因。英文、旧记录（cause 是 null）、不认识的编号，
+// 以及模板或名字在当前语言里缺译文时，都原样用 reason。
 export function describeResult(reason: string, cause: ResultCause | null): string {
   if (cause === null || language() === 'en') {
     return reason;
   }
-  return compose(reason, cause) ?? reason;
+  return fullyTranslated(() => compose(cause)) ?? reason;
 }

@@ -76,5 +76,8 @@ export default {
     wandOfLightning: '雷霆法杖',
     wandOfAvalanche: '落石法杖',
     wandOfFirebolt: '火球法杖',
+    spawnOfGoo: '粘咕的子嗣',
+    memoryOfTengu: '天狗的残影',
+    dm350: 'DM-350',
   },
 } satisfies Translation<typeof en, 'zh-Hans'>;

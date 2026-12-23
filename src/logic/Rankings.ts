@@ -23,10 +23,11 @@ const WIN = 'win';
 const SCORE = 'score';
 const TIER = 'tier';
 const GAME = 'gameFile';
-// 原版没有这三个键：reason 的标识和参数，换语言时按它们重新拼。
+// 原版没有这四个键：reason 的标识和参数，换语言时按它们重新拼。
 const CAUSE = 'cause';
 const CAUSE_DEPTH = 'causeDepth';
 const CAUSE_SUBJECT = 'causeSubject';
+const CAUSE_OTHER = 'causeOtherName';
 
 export class RankingsRecord implements Bundlable {
   // 死因或者胜利的文字。没有登记过死因时是 null，存过再读回来是空字符串。
@@ -47,9 +48,17 @@ export class RankingsRecord implements Bundlable {
     this.info = bundle.getString(REASON);
     const kind = bundle.getString(CAUSE);
     // 更新版本写的、这一版不认识的死因当成没有。
-    this.cause = isResultKind(kind)
-      ? { kind, depth: bundle.getInt(CAUSE_DEPTH), subject: bundle.getString(CAUSE_SUBJECT) }
-      : null;
+    const depth = bundle.getInt(CAUSE_DEPTH);
+    // 除了通关都要有层数（读不到时是 0），缺了也当成没有。
+    this.cause =
+      isResultKind(kind) && (kind === 'win' || depth > 0)
+        ? {
+            kind,
+            depth,
+            subject: bundle.getString(CAUSE_SUBJECT),
+            otherName: bundle.getBoolean(CAUSE_OTHER),
+          }
+        : null;
     this.win = bundle.getBoolean(WIN);
     this.score = bundle.getInt(SCORE);
 
@@ -68,6 +77,7 @@ export class RankingsRecord implements Bundlable {
       bundle.put(CAUSE, this.cause.kind);
       bundle.put(CAUSE_DEPTH, this.cause.depth);
       bundle.put(CAUSE_SUBJECT, this.cause.subject);
+      bundle.put(CAUSE_OTHER, this.cause.otherName);
     }
     bundle.put(WIN, this.win);
     bundle.put(SCORE, this.score);

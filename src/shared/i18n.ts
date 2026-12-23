@@ -54,6 +54,19 @@ export function withEnglish<T>(run: () => T): T {
   }
 }
 
+// 因为缺译文退回英文的次数。
+let misses = 0;
+
+/**
+ * 按当前语言拼一句话。用到的任何一条文字缺译文时返回 null，调用处整句改用别的办法，
+ * 免得英文句子里夹着译出来的名字。
+ */
+export function fullyTranslated<T>(run: () => T): T | null {
+  const before = misses;
+  const result = run();
+  return misses === before ? result : null;
+}
+
 /** 去掉隔离符。画布按位图字体一个字一个字地画，字体里没有它们。 */
 export function stripIsolates(text: string): string {
   return text.replaceAll(/[\u2066-\u2069]/g, '');
@@ -228,6 +241,9 @@ export function translator<const E extends object>(
       if (translated !== undefined && fits(translated, params)) {
         return fill(key, translated, params, LANGUAGES[current].direction === 'rtl');
       }
+    }
+    if (current !== 'en' && current !== 'test') {
+      misses += 1;
     }
     const english = template(lookup(en, key), 'en', params);
     if (english === undefined) {

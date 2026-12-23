@@ -23,7 +23,7 @@ export default {
   'Sign.tip21': ['remixed', 'Dungeon_Tips_20'],
   'Chasm.title': ['shattered', 'levels.features.chasm.chasm'],
   'Chasm.yes': ['shattered', 'levels.features.chasm.yes'],
-  'Chasm.no': ['shattered', 'levels.features.chasm.no'],
+  'Chasm.no': { own: '取自 shattered 的 levels.features.chasm.no，去掉多出的一个空格' },
   'Chasm.jump': ['remixed', 'Chasm_Jump'],
   'Chasm.onDeath': ['shattered', 'levels.features.chasm.ondeath'],
   'AlchemyPot.selectSeed': ['remixed', 'AlchemyPot_SelectSeed'],

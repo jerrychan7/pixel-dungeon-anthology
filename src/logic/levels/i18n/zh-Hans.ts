@@ -48,7 +48,7 @@ export default {
     lockedExitDesc: '沉重的铁栏杆封锁住了通往下一层的楼梯。',
     barricadeDesc: '木栅栏依然坚固，但早已风干多年。或许可以点燃烧掉？',
     signDesc: '从这里看不清上面的字。',
-    trapDesc: '踩到隐藏的压力计会激活陷阱。',
+    trapDesc: '踩到隐藏的压力板会激活陷阱。',
     inactiveTrapDesc: '这个陷阱已经被触发过了，现在一点也不危险。',
     statueDesc: '有人想装饰一下这里，很显然，它没能成功...',
     alchemyDesc: '往这里投入一些种子来酿造药水。',
@@ -120,7 +120,7 @@ export default {
     statueName: '台柱',
     waterDesc: '看起来如同岩浆一般，不过没有感受到热度，应该可以碰触。',
     statueDesc: '这个柱子由货真价实的人形生物头骨垒成。酷毙了。',
-    bookshelfDesc: '用远古语言写就的书籍堆积在书架里。',
+    bookshelfDesc: '用远古语言写就的书籍在书架里闷烧。',
   },
   HallsBossLevel: {
     waterName: '低温岩浆',

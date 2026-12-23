@@ -69,4 +69,7 @@ export default {
   'DeathSubject.wandOfLightning': ['shattered', 'items.wands.wandoflightning.name'],
   'DeathSubject.wandOfAvalanche': ['espd', 'items.wands.wandofavalanche.name'],
   'DeathSubject.wandOfFirebolt': ['espd', 'items.wands.wandoffirebolt.name'],
+  'DeathSubject.spawnOfGoo': { own: '三家仓库没有对得上的中文，自译' },
+  'DeathSubject.memoryOfTengu': { own: '三家仓库没有对得上的中文，自译' },
+  'DeathSubject.dm350': { own: '型号照英文' },
 } satisfies TranslationSources<typeof en>;

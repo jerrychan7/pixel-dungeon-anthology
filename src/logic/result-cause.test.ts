@@ -21,12 +21,15 @@ import {
   killedByMob,
   killedByWand,
   causeOf,
+  OTHER_NAMES,
   SUBJECTS,
+  type ResultCause,
 } from '@logic/result-cause';
 import { registerStored } from '@logic/testing/register-stored';
 import { FakeView } from '@logic/testing/FakeView';
 import { resetLogic } from '@logic/testing/reset-logic';
 import { useTestLanguage } from '@logic/testing/use-language';
+import { Statistics } from '@logic/Statistics';
 import { present } from '@shared/at';
 
 const DEPTH = 3;
@@ -88,6 +91,24 @@ function record(reason: string): RankingsRecord {
   return present(Rankings.records[0], '记录');
 }
 
+/** 同一句英文的 cause。 */
+function causeFor(reason: string): ResultCause | null {
+  const found = causeOf(reason, DEPTH);
+  if (found !== null) {
+    return found;
+  }
+  const subjects = [
+    ['mob', 'actors.mobs.Gnoll', 'gnoll'],
+    ['boss', 'actors.mobs.Goo', 'Goo'],
+    ['wand', 'items.wands.WandOfLightning', 'Wand of Lightning'],
+  ] as const;
+  const [kind, subject] = present(
+    subjects.find(([, , name]) => reason.includes(name)),
+    reason,
+  );
+  return { kind, depth: DEPTH, subject, otherName: false };
+}
+
 function shown(rec: RankingsRecord): string {
   return describeResult(present(rec.info, 'info'), rec.cause);
 }
@@ -131,20 +152,84 @@ describe('中英切换', () => {
     expect(shown(rec)).toBe('在第 3 层被豺狼巡查杀死了');
   });
 
-  test('回到浅层遇到的矮人国王', () => {
+  test.each([
+    ['actors.mobs.Goo', 'spawn of Goo', '粘咕的子嗣'],
+    ['actors.mobs.Tengu', 'memory of Tengu', '天狗的残影'],
+    ['actors.mobs.DM300', 'DM-350', 'DM-350'],
+    ['actors.mobs.King', 'undead King of Dwarves', '亡灵矮人国王'],
+  ])('不在最深层生成的首领 %s 显示另一个名字', (id, english, chinese) => {
+    Potion.initColors();
+    Dungeon.depth = DEPTH;
+    Statistics.deepestFloor = DEPTH + 1;
+    const rec = record(killedByBoss(mob(id), DEPTH));
+    expect(rec.info).toBe(`Killed by the ${english} on level 3`);
+    expect(rec.cause?.otherName).toBe(true);
+    expect(OTHER_NAMES.get(id)?.english).toBe(english);
     useTestLanguage('zh-Hans');
-    const reason = 'Killed by the undead King of Dwarves on level 3';
-    const cause = { kind: 'boss', depth: DEPTH, subject: 'actors.mobs.King' } as const;
-    expect(describeResult(reason, cause)).toContain('亡灵矮人国王');
+    expect(shown(rec)).toBe(`在第 3 层被${chinese}杀死`);
+
+    setLanguage('en');
+    Statistics.deepestFloor = DEPTH;
+    Dungeon.depth = DEPTH;
+    expect(record(killedByBoss(mob(id), DEPTH)).cause?.otherName).toBe(false);
+  });
+
+  test.each(['zh-Hant', 'ja', 'ko', 'ru', 'de', 'fr', 'es', 'pt-BR'] as const)(
+    '%s 缺译文时整句用英文，不夹着别的语言',
+    (code) => {
+      const reasons = [
+        killedByMob(mob('actors.mobs.Gnoll'), DEPTH),
+        killedByBoss(mob('actors.mobs.Goo'), DEPTH),
+        killedByWand(new WandOfLightning(), DEPTH),
+        'Killed by discharge of lightning trap on level 3',
+        'Fell to death on level 3',
+        'Obtained the Amulet of Yendor',
+      ];
+      for (const reason of reasons) {
+        // 带主语的几句要重新生成一次才认得出来，这里直接按种类写 cause。
+        const cause = causeFor(reason);
+        useTestLanguage(code);
+        const text = describeResult(reason, cause);
+        setLanguage('en');
+        if (text !== reason) {
+          expect(text).not.toMatch(/Killed|on level|Fell|Obtained|scout|discharge/);
+        }
+      }
+    },
+  );
+
+  test('繁体还没有怪物死因的模板', () => {
+    const rec = record(killedByMob(mob('actors.mobs.Gnoll'), DEPTH));
+    useTestLanguage('zh-Hant');
+    expect(shown(rec)).toBe(rec.info);
+  });
+
+  test('除了通关，没有层数的 cause 当成没有', () => {
+    const rec = new RankingsRecord();
+    rec.info = 'Fell to death on level 3';
+    rec.cause = { kind: 'fall', depth: 0, subject: '', otherName: false };
+    const win = new RankingsRecord();
+    win.info = 'Obtained the Amulet of Yendor';
+    win.cause = { kind: 'win', depth: 0, subject: '', otherName: false };
+    Rankings.recordsOrNull = [rec, win];
+    Rankings.save();
+    Rankings.recordsOrNull = null;
+    Rankings.load();
+    expect(Rankings.records.map((r) => r.cause?.kind)).toEqual([undefined, 'win']);
   });
 
   test('旧记录、不认识的死因和主语原样显示', () => {
     useTestLanguage('zh-Hans');
     const reason = 'Killed by a gnoll scout on level 3';
     expect(describeResult(reason, null)).toBe(reason);
-    expect(describeResult(reason, { kind: 'mob', depth: 3, subject: 'actors.mobs.Later' })).toBe(
-      reason,
-    );
+    expect(
+      describeResult(reason, {
+        kind: 'mob',
+        depth: 3,
+        subject: 'actors.mobs.Later',
+        otherName: false,
+      }),
+    ).toBe(reason);
 
     const bundle = new RankingsRecord();
     bundle.info = reason;
@@ -166,6 +251,7 @@ describe('中英切换', () => {
       kind: 'mob',
       depth: DEPTH,
       subject: idOfClass(make('actors.mobs.Gnoll').constructor),
+      otherName: false,
     });
     useTestLanguage('zh-Hans');
     expect(Dungeon.resultDescription).toBe('在第 3 层被豺狼巡查杀死了');

@@ -14,8 +14,12 @@ export default {
   'Badge.goldCollected3': ['remixed', 'Badges_GoldColleted3'],
   'Badge.goldCollected4': ['remixed', 'Badges_GoldColleted4'],
   'Badge.levelReached1': ['remixed', 'Badges_LevelReached1'],
-  'Badge.levelReached2': ['remixed', 'Badges_LevelReached2'],
-  'Badge.levelReached3': ['remixed', 'Badges_LevelReached3'],
+  'Badge.levelReached2': {
+    own: 'remixed 的 Badges_LevelReached2 和另外两级说法不一，统一成「到达N级」',
+  },
+  'Badge.levelReached3': {
+    own: 'remixed 的 Badges_LevelReached3 和另外两级说法不一，统一成「到达N级」',
+  },
   'Badge.levelReached4': ['remixed', 'Badges_LevelReached4'],
   'Badge.allPotionsIdentified': ['remixed', 'Badges_AllPotions'],
   'Badge.allScrollsIdentified': ['remixed', 'Badges_AllScrolls'],
@@ -29,7 +33,7 @@ export default {
   'Badge.deathFromHunger': ['remixed', 'Badges_DeathHunger'],
   'Badge.deathFromGlyph': { own: '三家都没有对得上的英文，自译' },
   'Badge.deathFromFalling': ['remixed', 'Badges_DeathFalling'],
-  'Badge.yasd': ['remixed', 'Badges_Yasd'],
+  'Badge.yasd': { own: 'remixed 的 Badges_Yasd 只写「花式作死」，补出达成条件' },
   'Badge.bossSlain1': { own: '三家都没有对得上的英文，自译' },
   'Badge.bossSlain2': { own: '三家都没有对得上的英文，自译' },
   'Badge.bossSlain3': { own: '三家都没有对得上的英文，自译' },

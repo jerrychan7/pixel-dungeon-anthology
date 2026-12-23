@@ -68,4 +68,7 @@ export const sources = {
   'DeathSubject.wandOfLightning': ['items/wands/WandOfLightning', 'name'],
   'DeathSubject.wandOfAvalanche': ['items/wands/WandOfAvalanche', 'name'],
   'DeathSubject.wandOfFirebolt': ['items/wands/WandOfFirebolt', 'name'],
+  'DeathSubject.spawnOfGoo': ['actors/mobs/Goo', 'name', 1],
+  'DeathSubject.memoryOfTengu': ['actors/mobs/Tengu', 'name', 1],
+  'DeathSubject.dm350': ['actors/mobs/DM300', 'name', 1],
 } satisfies JavaSources<typeof en>;

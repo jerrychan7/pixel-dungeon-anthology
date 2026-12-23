@@ -112,5 +112,8 @@ export const en = {
     wandOfLightning: 'Wand of Lightning',
     wandOfAvalanche: 'Wand of Avalanche',
     wandOfFirebolt: 'Wand of Firebolt',
+    spawnOfGoo: 'spawn of Goo',
+    memoryOfTengu: 'memory of Tengu',
+    dm350: 'DM-350',
   },
 } as const;
