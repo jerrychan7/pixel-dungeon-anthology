@@ -24,7 +24,13 @@ export default {
   },
   'MeleeWeapon.strong': {
     from: ['remixed', 'MeleeWeapon_Info6b'],
-    reason: '把 MeleeWeapon_Info6b 几段拼成整句',
+    edits: [
+      [
+        'あなたの力が十分なので、この %s のダメージが増加する。',
+        '\n\nあなたの力が有り余っているため、この {name} のダメージが増加する。',
+      ],
+    ],
+    reason: '把 MeleeWeapon_Info6b 几段拼成整句；对着英文复读后改正，统一用字、标点和术语',
   },
   'MeleeWeapon.lurking': {
     from: ['remixed', 'MeleeWeapon_Info7c'],
@@ -33,8 +39,16 @@ export default {
   'BattleAxe.name': ['shattered', 'items.weapon.melee.battleaxe.name'],
   'BattleAxe.info': {
     from: ['remixed', 'BattleAxe_Info'],
-    edits: [['バトルアックス', '戦斧']],
-    reason: '只差引号和空白；按术语表统一称呼和写法',
+    edits: [
+      ['バトルアックス', '戦斧'],
+      ['この', 'この戦斧の'],
+      ['の戦斧は', 'の頭部は'],
+      ['、攻', '、一'],
+      ['後のスキが大きく', '一撃に相当'],
+      ['なる', 'な重みを加える'],
+      ['だろう', ''],
+    ],
+    reason: '只差引号和空白；按术语表统一称呼和写法；对着英文复读后改正，统一用字、标点和术语',
   },
   'Dagger.name': ['shattered', 'items.weapon.melee.dagger.name'],
   'Dagger.info': {
@@ -61,8 +75,19 @@ export default {
   'Spear.info': ['shattered', 'items.weapon.melee.spear.desc'],
   'Sword.name': ['shattered', 'items.weapon.melee.sword.name'],
   'WarHammer.name': ['shattered', 'items.weapon.melee.warhammer.name'],
-  'WarHammer.info': ['remixed', 'WarHammer_Info'],
-  'Sword.info': ['remixed', 'Sword_Info'],
+  'WarHammer.info': {
+    from: ['remixed', 'WarHammer_Info'],
+    edits: [
+      ['鉛と', 'そびえ立つ鉛と'],
+      ['がそびえ立つこ', 'による粉砕'],
+    ],
+    reason: '对着英文复读后改正，统一用字、标点和术语',
+  },
+  'Sword.info': {
+    from: ['remixed', 'Sword_Info'],
+    edits: [['いる', 'いる。']],
+    reason: '对着英文复读后改正，统一用字、标点和术语',
+  },
   'MeleeWeapon.intro.plain': { own: '自译，未经母语者审校' },
   'MeleeWeapon.intro.upgraded': { own: '自译，未经母语者审校' },
   'MeleeWeapon.intro.degraded': { own: '自译，未经母语者审校' },

@@ -15,7 +15,7 @@ export default {
     tileDesc: '光柱劃破了地下花園中的黑暗。',
   },
   ParalyticGas: {
-    tileDesc: '此處充斥著麻痹氣體。',
+    tileDesc: '此處充斥著麻痺氣體。',
   },
   SacrificialFire: {
     worthy: '「你的祭品值得肯定……」',
@@ -32,17 +32,17 @@ export default {
   },
   WaterOfAwareness: {
     procced:
-      '在您小酌一口時，您感覺到知識湧入了您的頭腦。現在您對已裝備的物品瞭如指掌。同時，您察覺到了這一層所有的道具，並且掌握了它們的秘密。',
-    tileDesc: '智慧的力量正從這口井的水裏湧出。喝下井水能揭示所有已裝備物品的秘密。',
+      '在你小酌一口時，你感覺到知識湧入了你的頭腦。現在你對已裝備的物品瞭如指掌。同時，你察覺到了這一層所有的道具，並且掌握了它們的秘密。',
+    tileDesc: '智慧的力量正從這口井的水裡湧出。喝下井水能揭示所有已裝備物品的秘密。',
   },
   WaterOfHealth: {
-    procced: '當你小酌一口時，你感覺到你身上的痛苦完全消除了。',
-    tileDesc: '生命的力量正從這口井的水裏湧出。飲下井水能治療您的傷口並消除您的飢餓。',
+    procced: '當你小酌一口時，你感覺到傷口完全癒合了。',
+    tileDesc: '生命的力量正從這口井的水裡湧出。飲下井水能治療你的傷口並消除你的飢餓。',
   },
   WaterOfTransmutation: {
-    tileDesc: '變化的力量正在從這口井的水裏湧出。扔進一件物品以將其轉化為其他物品。',
+    tileDesc: '變化的力量正在從這口井的水裡湧出。扔進一件物品以將其轉化為其他物品。',
   },
   Web: {
-    tileDesc: '這兒蓋滿了粘膩的網。',
+    tileDesc: '這兒蓋滿了黏膩的網。',
   },
 } satisfies Translation<typeof en, 'zh-Hant'>;

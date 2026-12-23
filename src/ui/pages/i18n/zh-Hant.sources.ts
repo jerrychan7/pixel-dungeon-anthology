@@ -12,8 +12,13 @@ export default {
     edits: [
       ['尼德羅', 'Yendor'],
       ['，揭開真正的陰謀', ''],
+      [
+        '你終於把Yendor護符握在手中。通過它的“力量”，你可以征服世界，也可以為人們帶來“和平”，或是其他任何事。無論如何，你的命運將永遠改變，遊戲也將要終結。或者，你也可以作為一個凡人再在這裏逗留一會。',
+        '你終於把Yendor護符握在手中。藉由它的力量，你可以征服世界，也可以為人們帶來和平與繁榮，或是做任何事。無論如何，你的命運將永遠改變，這場遊戲也將在此終結。或者，你也可以作為一個凡人再多逗留一會。',
+      ],
     ],
-    reason: '改自 remixed:AmuletScene_Txt：按译名表换护符名，删掉原版英文里没有的一句',
+    reason:
+      '改自 remixed:AmuletScene_Txt：按译名表换护符名，删掉原版英文里没有的一句；对着英文复读后改正，统一用字、标点和术语',
   },
   'AmuletScene.exit': ['shattered', 'scenes.amuletscene.exit'],
   'AmuletScene.stay': ['shattered', 'scenes.amuletscene.stay'],
@@ -26,20 +31,34 @@ export default {
   'InterlevelScene.returning': ['shattered', 'scenes.interlevelscene$mode.return'],
   'InterlevelScene.falling': {
     from: ['shattered', 'scenes.interlevelscene$mode.fall'],
-    edits: [['墬', '墜']],
-    reason: '改自 shattered:scenes.interlevelscene$mode.fall：像素字体里没有「墬」，换成「墜」',
+    edits: [
+      ['墬', '墜'],
+      ['下墜', '墜'],
+      ['墜中', '墜落中'],
+      ['!!!', '！'],
+    ],
+    reason:
+      '改自 shattered:scenes.interlevelscene$mode.fall：像素字体里没有「墬」，换成「墜」；对着英文复读后改正，统一用字、标点和术语',
   },
   'InterlevelScene.fileNotFound': ['remixed', 'InterLevelScene_FileNotFound'],
   'InterlevelScene.error': ['remixed', 'InterLevelScene_ErrorGeneric'],
   'RankingsScene.title': ['remixed', 'RankingsScene_Title'],
   'RankingsScene.noGames': ['shattered', 'scenes.rankingsscene.no_games'],
-  'RankingsScene.total': ['shattered', 'scenes.rankingsscene.total'],
+  'RankingsScene.total': {
+    from: ['shattered', 'scenes.rankingsscene.total'],
+    edits: [['數:', '數：']],
+    reason: '对着英文复读后改正，统一用字、标点和术语',
+  },
   'RankingsScene.noInfo': ['shattered', 'scenes.rankingsscene.no_info'],
   'StartScene.load': ['remixed', 'StartScene_Load'],
   'StartScene.newGame': ['shattered', 'scenes.startscene.new'],
   'StartScene.erase': ['remixed', 'StartScene_Erase'],
   'StartScene.really': ['remixed', 'StartScene_Really'],
-  'StartScene.warning': ['remixed', 'StartScene_Warning'],
+  'StartScene.warning': {
+    from: ['remixed', 'StartScene_Warning'],
+    edits: [['您當', '你當']],
+    reason: '对着英文复读后改正，统一用字、标点和术语',
+  },
   'StartScene.yes': ['remixed', 'StartScene_Yes'],
   'StartScene.no': ['remixed', 'StartScene_No'],
   'StartScene.winTheGame': ['remixed', 'StartScene_WinGame'],

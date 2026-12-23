@@ -6,7 +6,7 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   Plant: {
-    info: '將這個{plant}種子扔到你想種植的地方。\n\n{desc}',
+    info: '把這顆種子扔到你想種{plant}的地方。\n\n{desc}',
     seedOf: '{plant}種子',
   },
   Dreamweed: {
@@ -15,7 +15,7 @@ export default {
   },
   Earthroot: {
     name: '地縛根',
-    desc: '當碰到地縛根後，它的根系會在你周邊形成某種無法移動的天然護甲。',
+    desc: '當生物碰到地縛根時，它的根會在該生物周圍形成天然護甲。',
   },
   EarthrootArmor: {
     name: '植被護甲',
@@ -33,9 +33,9 @@ export default {
     desc: '霜冰冠在被接觸到時會噴射出一團能夠冰凍周圍任何東西的花粉。',
   },
   Rotberry: {
-    name: '腐莓叢',
-    desc: '這種漿果攜帶者死亡的甜蜜。',
-    roar: '種子發出的悲鳴聲回蕩在地牢中！',
+    name: '腐莓',
+    desc: '這種灌木的漿果嚐起來像甜美的死亡。',
+    roar: '種子發出的咆哮聲迴盪在地牢中！',
   },
   Sorrowmoss: {
     name: '斷腸苔',

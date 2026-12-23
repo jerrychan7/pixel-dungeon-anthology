@@ -41,7 +41,7 @@ export default {
   },
   WndBlacksmith: {
     name: '巨魔鐵匠',
-    prompt: '好吧，交易要一諾千金，我能幫你把2件相同的物品合成為一件更好品質的。',
+    prompt: '好吧，說話算話，俺能幫你做的是：把2件物品重鑄成1件品質更好的。',
     select: '選擇一件物品重鑄',
     firstItem: '第一件物品',
     secondItem: '第二件物品',
@@ -92,10 +92,10 @@ export default {
   WndSettings: {
     label: '設定',
     zoomOut: '縮小',
-    defaultZoom: '默認縮放級別',
+    defaultZoom: '預設縮放級別',
     zoomIn: '放大',
     scaleUp: '放大介面',
-    immersive: '沈浸模式',
+    immersive: '沉浸模式',
     brightness: '亮度',
     quickslot: '第二快捷欄',
     music: '音樂',

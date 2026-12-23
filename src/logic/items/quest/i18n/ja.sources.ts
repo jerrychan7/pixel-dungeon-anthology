@@ -17,7 +17,11 @@ export default {
   'DwarfToken.name': ['shattered', 'items.quest.dwarftoken.name'],
   'DwarfToken.info': ['shattered', 'items.quest.dwarftoken.desc_old'],
   'PhantomFish.invisible': ['shattered', 'items.food.frozencarpaccio.invis'],
-  'Pickaxe.noVein': ['remixed', 'Pickaxe_NoVein'],
+  'Pickaxe.noVein': {
+    from: ['remixed', 'Pickaxe_NoVein'],
+    edits: [['る影', 'る幽']],
+    reason: '对着英文复读后改正，统一用字、标点和术语',
+  },
   'Pickaxe.name': ['shattered', 'items.quest.pickaxe.name'],
   'RatSkull.name': ['remixed', 'RatSkull_Name'],
   'RatSkull.info': ['remixed', 'RatSkull_Info'],

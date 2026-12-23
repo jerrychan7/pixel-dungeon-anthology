@@ -5,7 +5,11 @@ import type { en } from './en';
 
 // 每条取自哪个仓库的哪一条；第三项是取用时去掉的后缀。own 是没照抄的原因。
 export default {
-  'Badges.endorsed': ['shattered', 'badges.endorsed'],
+  'Badges.endorsed': {
+    from: ['shattered', 'badges.endorsed'],
+    edits: [['取得徽章:%s', '取得徽章：{badge}']],
+    reason: '对着英文复读后改正，统一用字、标点和术语',
+  },
   'Journal.wellOfHealth': ['shattered', 'journal.notes$landmark.well_of_health'],
   'Journal.wellOfAwareness': ['shattered', 'journal.notes$landmark.well_of_awareness'],
   'Journal.wellOfTransmutation': ['remixed', 'Journal_WellTransmut'],

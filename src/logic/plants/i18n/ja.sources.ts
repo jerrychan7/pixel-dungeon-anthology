@@ -32,11 +32,8 @@ export default {
   'Sungrass.name': ['shattered', 'plants.sungrass.name'],
   'Sungrass.desc': {
     from: ['remixed', 'Sungrass_Desc'],
-    edits: [
-      ['サングラス', '太陽草'],
-      ['リング', '指輪'],
-    ],
-    reason: '按术语表统一称呼和写法；按术语表统一称呼和写法',
+    edits: [['サングラス', '太陽草']],
+    reason: '按术语表统一称呼和写法',
   },
   'SungrassHealth.name': ['shattered', 'plants.sungrass$health.name'],
   'Plant.seedOf': ['shattered', 'plants.plant$seed.seed_of'],

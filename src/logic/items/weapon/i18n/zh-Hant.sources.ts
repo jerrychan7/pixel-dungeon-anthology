@@ -15,6 +15,13 @@ export default {
     ],
     reason: '按术语表统一称呼和写法',
   },
-  'Weapon.incompatible': ['shattered', 'items.weapon.weapon.incompatible'],
+  'Weapon.incompatible': {
+    from: ['shattered', 'items.weapon.weapon.incompatible'],
+    edits: [
+      ['相沖', '相衝'],
+      ['魔!', '魔！'],
+    ],
+    reason: '对着英文复读后改正，统一用字、标点和术语',
+  },
   'Weapon.broken': { own: '自译，未经母语者审校' },
 } satisfies TranslationSources<typeof en>;

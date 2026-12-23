@@ -110,7 +110,7 @@
       "tr": {
         "zh-Hans": ["疾行者"],
         "zh-Hant": ["疾行者"],
-        "ja": ["忍者"],
+        "ja": ["フリーランナー"],
         "ko": ["프리러너"],
         "ru": ["бродяга"],
         "de": ["Freiläufer"],
@@ -121,7 +121,7 @@
       "from": {
         "zh-Hans": "shattered:actors.hero.herosubclass.freerunner",
         "zh-Hant": "shattered:actors.hero.herosubclass.freerunner",
-        "ja": "shattered:actors.hero.herosubclass.freerunner",
+        "ja": "自译",
         "ko": "shattered:actors.hero.herosubclass.freerunner",
         "ru": "shattered:actors.hero.herosubclass.freerunner",
         "de": "shattered:actors.hero.herosubclass.freerunner",
@@ -867,7 +867,7 @@
       "pattern": "\\bhung(?:er|ry)\\b",
       "tr": {
         "zh-Hans": ["饥饿", "饿"],
-        "zh-Hant": ["飢餓", "餓", "饑"],
+        "zh-Hant": ["飢餓", "餓", "飢"],
         "ja": ["空腹", "飢", "餓", "腹"],
         "ko": ["배고", "굶", "허기"],
         "ru": ["голод"],
@@ -878,7 +878,7 @@
       },
       "from": {
         "zh-Hans": "现有译文通行",
-        "zh-Hant": "现有译文通行",
+        "zh-Hant": "现有译文通行（改过）",
         "ja": "现有译文通行",
         "ko": "现有译文通行",
         "ru": "现有译文通行",
@@ -895,7 +895,7 @@
       "pattern": "\\bidentif(?:y|ied|ies|ying|ication)\\b",
       "tr": {
         "zh-Hans": ["鉴定"],
-        "zh-Hant": ["鑑定", "鑒定"],
+        "zh-Hant": ["鑑定"],
         "ja": ["識別", "鑑定"],
         "ko": ["감정", "식별"],
         "ru": ["распознать", "распозна", "опозна", "идентифи"],
@@ -906,7 +906,7 @@
       },
       "from": {
         "zh-Hans": "现有译文通行",
-        "zh-Hant": "现有译文通行",
+        "zh-Hant": "现有译文通行（改过）",
         "ja": "现有译文通行",
         "ko": "现有译文通行",
         "ru": "现有译文通行",
@@ -979,7 +979,7 @@
       "pattern": "\\bpotions?\\b",
       "tr": {
         "zh-Hans": ["药剂"],
-        "zh-Hant": ["藥劑", "藥水"],
+        "zh-Hant": ["藥劑"],
         "ja": ["ポーション"],
         "ko": ["물약"],
         "ru": ["зелье", "зель"],
@@ -990,7 +990,7 @@
       },
       "from": {
         "zh-Hans": "现有译文通行",
-        "zh-Hant": "现有译文通行",
+        "zh-Hant": "现有译文通行（改过）",
         "ja": "现有译文通行",
         "ko": "现有译文通行",
         "ru": "现有译文通行",
@@ -1484,7 +1484,7 @@
       "category": "物品",
       "tr": {
         "zh-Hans": ["麻痹毒镖"],
-        "zh-Hant": ["麻痹飛鏢"],
+        "zh-Hant": ["麻痺飛鏢"],
         "ja": ["クラーレダーツ"],
         "ko": ["큐라레 다트"],
         "ru": ["дротик с кураре"],
@@ -1495,7 +1495,7 @@
       },
       "from": {
         "zh-Hans": "espd:items.weapon.missiles.curaredart.name",
-        "zh-Hant": "remixed:CurareDart_Name",
+        "zh-Hant": "remixed:CurareDart_Name（改过）",
         "ja": "remixed:CurareDart_Name",
         "ko": "remixed:CurareDart_Name",
         "ru": "remixed:CurareDart_Name",
@@ -2463,7 +2463,7 @@
       "category": "物品",
       "tr": {
         "zh-Hans": ["根骨药剂"],
-        "zh-Hant": ["根骨藥水"],
+        "zh-Hant": ["根骨藥劑"],
         "ja": ["強靭のポーション"],
         "ko": ["용력의 물약"],
         "ru": ["Зелье Могущества"],
@@ -2474,7 +2474,7 @@
       },
       "from": {
         "zh-Hans": "espd:items.potions.potionofmight.name",
-        "zh-Hant": "remixed:PotionOfMight_Name",
+        "zh-Hant": "remixed:PotionOfMight_Name（改过）",
         "ja": "remixed:PotionOfMight_Name",
         "ko": "remixed:PotionOfMight_Name",
         "ru": "remixed:PotionOfMight_Name",
@@ -2515,7 +2515,7 @@
       "category": "物品",
       "tr": {
         "zh-Hans": ["麻痹药剂"],
-        "zh-Hant": ["麻痹藥劑"],
+        "zh-Hant": ["麻痺藥劑"],
         "ja": ["麻痺ガスのポーション"],
         "ko": ["마비 가스의 물약"],
         "ru": ["зелье Парализующего газа"],
@@ -2526,7 +2526,7 @@
       },
       "from": {
         "zh-Hans": "shattered:items.potions.potionofparalyticgas.name",
-        "zh-Hant": "shattered:items.potions.potionofparalyticgas.name",
+        "zh-Hant": "shattered:items.potions.potionofparalyticgas.name（改过）",
         "ja": "shattered:items.potions.potionofparalyticgas.name",
         "ko": "shattered:items.potions.potionofparalyticgas.name",
         "ru": "shattered:items.potions.potionofparalyticgas.name",
@@ -2541,7 +2541,7 @@
       "category": "物品",
       "tr": {
         "zh-Hans": ["净化药剂"],
-        "zh-Hant": ["凈化藥水"],
+        "zh-Hant": ["淨化藥劑"],
         "ja": ["浄化のポーション"],
         "ko": ["정화의 물약"],
         "ru": ["Зелье Очищения"],
@@ -2552,7 +2552,7 @@
       },
       "from": {
         "zh-Hans": "espd:items.potions.potionofpurity.name",
-        "zh-Hant": "remixed:PotionOfPurity_Name",
+        "zh-Hant": "remixed:PotionOfPurity_Name（改过）",
         "ja": "remixed:PotionOfPurity_Name",
         "ko": "remixed:PotionOfPurity_Name",
         "ru": "remixed:PotionOfPurity_Name",
@@ -2778,7 +2778,7 @@
       "category": "物品",
       "tr": {
         "zh-Hans": ["还价戒指"],
-        "zh-Hant": ["哈格勒之戒"],
+        "zh-Hant": ["議價之戒"],
         "ja": ["値切りの指輪"],
         "ko": ["흥정꾼의 반지"],
         "ru": ["Кольцо Торгаша"],
@@ -2856,7 +2856,7 @@
       "category": "物品",
       "tr": {
         "zh-Hans": ["代谢戒指"],
-        "zh-Hant": ["愈合之戒"],
+        "zh-Hant": ["癒合之戒"],
         "ja": ["再生の指輪"],
         "ko": ["회복의 반지"],
         "ru": ["Кольцо Заживления"],
@@ -2867,7 +2867,7 @@
       },
       "from": {
         "zh-Hans": "remixed:RingOfMending_Name",
-        "zh-Hant": "remixed:RingOfMending_Name",
+        "zh-Hant": "remixed:RingOfMending_Name（改过）",
         "ja": "自译",
         "ko": "remixed:RingOfMending_Name",
         "ru": "remixed:RingOfMending_Name",
@@ -3439,7 +3439,7 @@
       "category": "物品",
       "tr": {
         "zh-Hans": ["手里剑"],
-        "zh-Hant": ["手裏劍"],
+        "zh-Hant": ["手裡劍"],
         "ja": ["手裏剣"],
         "ko": ["수리검"],
         "ru": ["сюрикен"],
@@ -3447,7 +3447,7 @@
       },
       "from": {
         "zh-Hans": "shattered:items.weapon.missiles.shuriken.name",
-        "zh-Hant": "shattered:items.weapon.missiles.shuriken.name",
+        "zh-Hant": "shattered:items.weapon.missiles.shuriken.name（改过）",
         "ja": "shattered:items.weapon.missiles.shuriken.name",
         "ko": "shattered:items.weapon.missiles.shuriken.name",
         "ru": "shattered:items.weapon.missiles.shuriken.name",
@@ -4632,7 +4632,7 @@
       "tr": {
         "zh-Hans": ["啮齿小鼠", "老鼠"],
         "zh-Hant": ["老鼠"],
-        "ja": ["袋鼠"],
+        "ja": ["フクロネズミ"],
         "ko": ["주머니쥐"],
         "ru": ["сумчатая крыса"],
         "de": ["Beutelratte"],
@@ -4643,7 +4643,7 @@
       "from": {
         "zh-Hans": "shattered:actors.mobs.rat.name",
         "zh-Hant": "shattered:actors.mobs.rat.name",
-        "ja": "shattered:actors.mobs.rat.name",
+        "ja": "自译",
         "ko": "shattered:actors.mobs.rat.name",
         "ru": "shattered:actors.mobs.rat.name",
         "de": "shattered:actors.mobs.rat.name",
@@ -5727,7 +5727,7 @@
       "category": "状态",
       "tr": {
         "zh-Hans": ["麻痹"],
-        "zh-Hant": ["麻痹"],
+        "zh-Hant": ["麻痺"],
         "ja": ["麻痺"],
         "ko": ["마비"],
         "ru": ["парализован"],
@@ -5738,7 +5738,7 @@
       },
       "from": {
         "zh-Hans": "shattered:actors.buffs.paralysis.name",
-        "zh-Hant": "shattered:actors.buffs.paralysis.name",
+        "zh-Hant": "shattered:actors.buffs.paralysis.name（改过）",
         "ja": "shattered:actors.buffs.paralysis.name",
         "ko": "shattered:actors.buffs.paralysis.name",
         "ru": "shattered:actors.buffs.paralysis.name",
@@ -6654,7 +6654,7 @@
       "category": "地形",
       "tr": {
         "zh-Hans": ["麻痹陷阱"],
-        "zh-Hant": ["麻痹氣體陷阱"],
+        "zh-Hant": ["麻痺氣體陷阱"],
         "ja": ["麻痺ガスの罠"],
         "ko": ["마비가스 함정"],
         "ru": ["Ловушка с паралитическим газом"],
@@ -6665,7 +6665,7 @@
       },
       "from": {
         "zh-Hans": "espd:levels.traps.paralytictrap.name",
-        "zh-Hant": "remixed:Level_TileParalyticTrap",
+        "zh-Hant": "remixed:Level_TileParalyticTrap（改过）",
         "ja": "remixed:Level_TileParalyticTrap",
         "ko": "remixed:Level_TileParalyticTrap",
         "ru": "remixed:Level_TileParalyticTrap",
@@ -7202,7 +7202,7 @@
       "category": "植物",
       "tr": {
         "zh-Hans": ["腐莓"],
-        "zh-Hant": ["腐莓叢"],
+        "zh-Hant": ["腐莓"],
         "ja": ["ロットベリー"],
         "ko": ["썩은열매"],
         "ru": ["Гнилоягода"],
@@ -7213,7 +7213,7 @@
       },
       "from": {
         "zh-Hans": "shattered:plants.rotberry.name",
-        "zh-Hant": "shattered:plants.rotberry.name",
+        "zh-Hant": "自译",
         "ja": "shattered:plants.rotberry.name",
         "ko": "shattered:plants.rotberry.name",
         "ru": "shattered:plants.rotberry.name",

@@ -10,7 +10,9 @@ export default {
   'ActionLabel.endTheGame': ['shattered', 'items.amulet.ac_end'],
   'ActionLabel.apply': {
     from: ['remixed', 'ArmorKit_ACAplly'],
-    reason: '更高次序仓库里同一句英文用在别的东西上，不套用',
+    edits: [['適応する', '使う']],
+    reason:
+      '更高次序仓库里同一句英文用在别的东西上，不套用；对着英文复读后改正，统一用字、标点和术语',
   },
   'ActionLabel.equip': ['shattered', 'items.equipableitem.ac_equip'],
   'ActionLabel.unequip': ['shattered', 'items.equipableitem.ac_unequip'],
@@ -23,7 +25,14 @@ export default {
     from: ['remixed', 'HuntressArmor_ACSpecial'],
     reason: '更高次序仓库里同一句英文用在别的东西上，不套用',
   },
-  'ActionLabel.moltenEarth': ['remixed', 'MageArmor_ACSpecial'],
+  'ActionLabel.moltenEarth': {
+    from: ['remixed', 'MageArmor_ACSpecial'],
+    edits: [
+      ['大地', '溶けた大地'],
+      ['の怒り', ''],
+    ],
+    reason: '对着英文复读后改正，统一用字、标点和术语',
+  },
   'ActionLabel.smokeBomb': {
     from: ['remixed', 'RogueArmor_ACSpecial'],
     reason: '更高次序仓库里同一句英文用在别的东西上，不套用',

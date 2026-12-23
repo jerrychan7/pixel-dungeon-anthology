@@ -19,7 +19,7 @@ export default {
     name: '盲目',
   },
   Burning: {
-    burnsUp: '{item}が燃えだした!',
+    burnsUp: '{item}が燃え尽きた！',
     death: '燃え尽きて死んでしまった…',
     name: '燃焼',
   },
@@ -44,7 +44,7 @@ export default {
   },
   Hunger: {
     hungry: '空腹だ。',
-    starving: '飢えてきた！',
+    starving: '飢えている！',
     death: '餓えて死んでしまった…',
     hungryName: '空腹',
     starvingName: '飢餓',

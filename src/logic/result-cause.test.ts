@@ -28,7 +28,7 @@ import {
 import { registerStored } from '@logic/testing/register-stored';
 import { FakeView } from '@logic/testing/FakeView';
 import { resetLogic } from '@logic/testing/reset-logic';
-import { useTestLanguage } from '@logic/testing/use-language';
+import { useTestLanguage, messagesOf } from '@logic/testing/use-language';
 import { Statistics } from '@logic/Statistics';
 import { present } from '@shared/at';
 
@@ -198,9 +198,13 @@ describe('中英切换', () => {
     },
   );
 
-  test('繁体还没有怪物死因的模板', () => {
+  test('语言缺怪物死因的模板时原样显示', () => {
     const rec = record(killedByMob(mob('actors.mobs.Gnoll'), DEPTH));
-    useTestLanguage('zh-Hant');
+    const table = messagesOf('zh-Hant');
+    const content = Object.fromEntries(
+      Object.entries(table['content'] ?? {}).filter(([name]) => name !== 'ResultDescriptions'),
+    );
+    setLanguage('zh-Hant', { ...table, content });
     expect(shown(rec)).toBe(rec.info);
   });
 

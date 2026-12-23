@@ -28,7 +28,7 @@ import {
 } from './lib/i18n/tables.ts';
 import { glossaryOf } from './lib/i18n/glossary.ts';
 import { compareBaseline, readBaseline, translatedLines } from './lib/i18n/glossary-lines.ts';
-import { punctuationProblems } from './lib/i18n/punctuation.ts';
+import { hantProblems, punctuationProblems } from './lib/i18n/punctuation.ts';
 import { LANGUAGES, type LanguageCode } from '../src/shared/languages.ts';
 
 const root = process.cwd();
@@ -134,11 +134,16 @@ for (const dir of i18nDirs(root)) {
             ...missingForms(translation, code).map((key) => `缺复数形式 ${key}`),
           ]
         : []),
-      ...(code === 'zh-Hans'
+      ...(code === 'zh-Hans' || code === 'zh-Hant'
         ? leaves(translation).flatMap(([key, text]) =>
             punctuationProblems(scopeOf(dir), key, text).map(
               (mark) => `${key} 里有半角标点或单个省略号 ${mark}`,
             ),
+          )
+        : []),
+      ...(code === 'zh-Hant'
+        ? leaves(translation).flatMap(([key, text]) =>
+            hantProblems(text).map((word) => `${key} 里有繁体中文不用的写法 ${word}`),
           )
         : []),
     ];

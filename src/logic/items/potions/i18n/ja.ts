@@ -13,7 +13,7 @@ export default {
     sureDrink: '本当に飲みたいのか？大抵の場合、こんなポーションは敵に向かって投げつけるものだ。',
     sureThrow: '本当に投げたいのか？大抵の場合、これは飲んだほうが役に立つ。',
     shatter: 'フラスコが砕け、{color}の液体が無害に飛び散る。',
-    unknownName: '{color} のポーション',
+    unknownName: '{color}のポーション',
     unknownInfo:
       'このフラスコには渦巻く{color}の液体が入っている。飲んだり投げたりしてどうなるかは誰にもわからない。',
     colors: {

@@ -25,7 +25,7 @@ export default {
     name: '強運の{item}',
   },
   Paralysis: {
-    name: '衝撃の {item}',
+    name: '衝撃の{item}',
   },
   Poison: {
     name: '毒液の{item}',

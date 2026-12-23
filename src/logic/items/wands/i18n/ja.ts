@@ -7,15 +7,15 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   Wand: {
-    wood: 'この細い {wood} の杖は触れると温かい。使ったらどうなるかは誰にもわからない。',
+    wood: 'この細い{wood}の杖は触れると温かい。使ったらどうなるかは誰にもわからない。',
     damage: 'この杖を近接武器として使用する場合、その平均ダメージは1ヒットにつき{damage}である。',
     weapon: 'あなたは近接武器としてこの杖を使用することができる。',
-    fizzles: 'あなたの杖はプシューと鳴った; 今は充填しなければならない',
+    fizzles: '杖はプシュッと不発に終わった。今はチャージ切れのようだ。',
     selfTarget: '自分自身は狙えない！',
     identify: '{item}の扱いにすっかり慣れた。',
     prompt: '振る方向を選ぶ',
     broken: '壊れた{item}',
-    unknownName: '{wood} の杖',
+    unknownName: '{wood}の杖',
     woods: {
       holly: '柊',
       yew: 'イチイ',
@@ -57,7 +57,7 @@ export default {
   WandOfFlock: {
     baa1: 'メェ～！',
     baa2: 'メェ～？',
-    baa3: 'メェ～！',
+    baa3: 'メェ。',
     baa4: 'メェ...',
     name: '群集の杖',
     info: 'この杖を一振りすると、魔法の羊の群れが召喚され、一時的に侵入不可能な障害物を作り出す。',
@@ -83,14 +83,14 @@ export default {
     info: 'このねじれた木片からの下劣な爆風は、対象を致命的な毒で覆う。毒に冒された生き物は効果が終了するまで持続ダメージを受け続ける。効果時間は杖のレベルに応じて増加する。',
   },
   WandOfReach: {
-    transported: 'あなたは {item} を荷物の中に魔法のように運びこんだ。',
+    transported: '魔法の力で{item}を荷物の中に運び込んだ。',
     name: '念動の杖',
     info: 'この便利な杖は、離れた場所の物をつかんだり、敵と位置を入れ替えたりできる。放たれる魔力の波は通り道のすべてのマスに影響し、罠を作動させ、高い草を踏み倒し、閉じている扉を開け、開いた扉を閉める。',
   },
   WandOfRegrowth: {
     name: '再萌芽の杖',
     nothing: '何も起こらなかった',
-    info: '"生命が絶えるとき、常に新しい生命が芽生え始める...。永遠のサイクルは常に続いている"',
+    info: '「生命が絶えるとき、常に新しい生命が芽生え始める...。永遠のサイクルは常に続いている」',
   },
   WandOfSlowness: {
     name: '鈍化の杖',
@@ -99,7 +99,7 @@ export default {
   },
   WandOfTeleportation: {
     name: '追放の杖',
-    teleported: '{name} は {target} をどこかへテレポートさせた',
+    teleported: '{name}は{target}をどこかへテレポートさせた',
     nothing: '何も起こらなかった',
     info: 'この杖からの一吹きは、生き物の意思を無視して、現在の階層のランダムな場所へテレポートさせる。',
   },

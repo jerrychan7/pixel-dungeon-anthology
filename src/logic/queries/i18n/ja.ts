@@ -10,7 +10,7 @@ export default {
     inside: '中に{item}が見えるが、宝箱を開けるには金の鍵が必要だ。',
     unknown: 'そこに何があるか知らない。',
     nothing: 'ここには何もない。',
-    sale: '販売中：{item} - {price}G',
+    sale: '販売中：{item} - {price}g',
     chest: '宝箱',
     lockedChest: '鍵がかかった宝箱',
     tomb: '墓',
@@ -24,6 +24,6 @@ export default {
     mobStatus: '{status}。',
   },
   heroSheet: {
-    title: 'レベル　{level}　{className}',
+    title: 'レベル{level} {className}',
   },
 } satisfies Translation<typeof en, 'ja'>;

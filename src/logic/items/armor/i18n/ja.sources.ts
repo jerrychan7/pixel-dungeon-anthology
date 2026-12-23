@@ -32,7 +32,14 @@ export default {
     reason: '按术语表统一称呼和写法',
   },
   'ClassArmor.notEquipped': ['shattered', 'items.armor.classarmor.not_equipped'],
-  'ClassArmor.info': ['remixed', 'ClassArmor_Desc'],
+  'ClassArmor.info': {
+    from: ['remixed', 'ClassArmor_Desc'],
+    edits: [
+      ['アイテムがよく', 'これは実にすごい'],
+      ['える', 'た目だ'],
+    ],
+    reason: '对着英文复读后改正，统一用字、标点和术语',
+  },
   'ClothArmor.name': ['shattered', 'items.armor.clotharmor.name'],
   'ClothArmor.info': ['shattered', 'items.armor.clotharmor.desc'],
   'HuntressArmor.noEnemies': ['shattered', 'items.armor.huntressarmor.no_enemies'],
@@ -48,8 +55,11 @@ export default {
   },
   'HuntressArmor.info': {
     from: ['remixed', 'HuntressArmor_Desc'],
-    edits: [['ハントレス', '女猟師']],
-    reason: '按术语表统一称呼和写法',
+    edits: [
+      ['ハントレス', '女猟師'],
+      ['スペクトラルブレード', 'スペクトルブレード'],
+    ],
+    reason: '按术语表统一称呼和写法；对着英文复读后改正，统一用字、标点和术语',
   },
   'LeatherArmor.name': ['shattered', 'items.armor.leatherarmor.name'],
   'LeatherArmor.info': ['shattered', 'items.armor.leatherarmor.desc'],
@@ -66,8 +76,12 @@ export default {
   'RogueArmor.fov': ['shattered', 'actors.hero.abilities.rogue.smokebomb.fov'],
   'RogueArmor.notRogue': {
     from: ['remixed', 'RogueArmor_NotRogue'],
-    edits: [['ローグ', '盗賊']],
-    reason: '按术语表统一称呼和写法',
+    edits: [
+      ['ローグ', '盗賊'],
+      ['盗賊だけが', ''],
+      ['うことができます', 'えるのは盗賊だけだ'],
+    ],
+    reason: '按术语表统一称呼和写法；对着英文复读后改正，统一用字、标点和术语',
   },
   'RogueArmor.name': {
     from: ['remixed', 'RogueArmor_Name'],
@@ -97,7 +111,11 @@ export default {
   'Armor.broken': { own: '自译，未经母语者审校' },
   'MageArmor.info': { own: '自译，未经母语者审校' },
   'RogueArmor.info': { own: '自译，未经母语者审校' },
-  'WarriorArmor.info': ['remixed', 'WarriorArmor_Desc'],
+  'WarriorArmor.info': {
+    from: ['remixed', 'WarriorArmor_Desc'],
+    edits: [['に向かって勇壮なる', 'へ英雄の']],
+    reason: '对着英文复读后改正，统一用字、标点和术语',
+  },
   'Armor.wearing': { own: '自译，未经母语者审校' },
   'Armor.wearingCursed': { own: '自译，未经母语者审校' },
 } satisfies TranslationSources<typeof en>;

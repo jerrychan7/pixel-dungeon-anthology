@@ -9,7 +9,7 @@ export default {
     examinePrompt: '調べる場所を選択',
     label: 'ツールバー',
     wait: '待機',
-    search: '探索中',
+    search: '探索',
     examine: '調べる',
     inventory: '荷物',
   },

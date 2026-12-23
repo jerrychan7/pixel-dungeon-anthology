@@ -20,7 +20,15 @@ export default {
   'Journal.imp': ['shattered', 'actors.mobs.npcs.imp.name'],
   'LevelChange.nightMode': ['remixed', 'GameScene_NightMode'],
   'LevelChange.chasm': ['shattered', 'levels.level$feeling.chasm_desc'],
-  'LevelChange.water': ['remixed', 'GameScene_Water'],
+  'LevelChange.water': {
+    from: ['remixed', 'GameScene_Water'],
+    edits: [
+      ['あなたは', '周りで'],
+      ['の撥', 'の跳'],
+      ['を聞いた', 'がする'],
+    ],
+    reason: '对着英文复读后改正，统一用字、标点和术语',
+  },
   'LevelChange.grass': ['shattered', 'levels.level$feeling.grass_desc'],
   'LevelChange.secrets': ['shattered', 'levels.level$feeling.secrets_desc'],
   'GameQueries.itemGone': { own: '自译，未经母语者审校' },

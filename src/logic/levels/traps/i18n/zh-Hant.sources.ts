@@ -7,8 +7,11 @@ import type { en } from './en';
 export default {
   'AlarmTrap.trigger': {
     from: ['shattered', 'levels.traps.alarmtrap.alarm'],
-    edits: [['地下城', '地牢']],
-    reason: '按术语表统一称呼和写法',
+    edits: [
+      ['地下城', '地牢'],
+      ['盪!', '盪！'],
+    ],
+    reason: '按术语表统一称呼和写法；对着英文复读后改正，统一用字、标点和术语',
   },
   'LightningTrap.name': ['remixed', 'LightningTrap_Name'],
   'LightningTrap.onDeath': ['remixed', 'LightningTrap_Desc'],

@@ -33,7 +33,12 @@ export default {
   'StartScene.no': ['remixed', 'StartScene_No'],
   'StartScene.winTheGame': {
     from: ['remixed', 'StartScene_WinGame'],
-    reason: '改自 remixed:StartScene_WinGame：只整理了文件里转义的引号或多余的空格',
+    edits: [
+      ['"挑', '「挑'],
+      ['戦"', '戦」'],
+    ],
+    reason:
+      '改自 remixed:StartScene_WinGame：只整理了文件里转义的引号或多余的空格；对着英文复读后改正，统一用字、标点和术语',
   },
   'SurfaceScene.gameOver': ['shattered', 'scenes.surfacescene.exit'],
   'TitleScene.play': ['shattered', 'scenes.titlescene.play'],

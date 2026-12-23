@@ -31,7 +31,7 @@ export default {
     welcomeBack: 'Pixel Dungeonの{depth}階へおかえりなさい！',
     nightMode: '夜のダンジョンはさらに危険なので、用心すること！',
     chasm: 'あなたの足音がダンジョンに響き渡る。',
-    water: 'あなたは水の撥ねる音を聞いた。',
+    water: '周りで水の跳ねる音がする。',
     grass: '植物の濃い匂いが漂っている。',
     secrets: 'この階は多くの秘密が隠されていそうな雰囲気だ。',
   },

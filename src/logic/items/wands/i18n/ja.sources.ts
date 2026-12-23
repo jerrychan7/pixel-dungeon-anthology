@@ -5,13 +5,37 @@ import type { en } from './en';
 
 // 第三项是取用时去掉的后缀。own 是没照抄的原因。
 export default {
-  'Wand.wood': ['remixed', 'Wand_Wood'],
+  'Wand.wood': {
+    from: ['remixed', 'Wand_Wood'],
+    edits: [
+      [
+        'この細い %s の杖は触れると温かい。使ったらどうなるかは誰にもわからない。',
+        'この細い{wood}の杖は触れると温かい。使ったらどうなるかは誰にもわからない。',
+      ],
+    ],
+    reason: '对着英文复读后改正，统一用字、标点和术语',
+  },
   'Wand.damage': ['remixed', 'Wand_Damage'],
   'Wand.weapon': ['remixed', 'Wand_Weapon'],
-  'Wand.fizzles': ['remixed', 'Wand_Fizzles'],
+  'Wand.fizzles': {
+    from: ['remixed', 'Wand_Fizzles'],
+    edits: [
+      ['あなたの', ''],
+      ['プシュー', 'プシュッ'],
+      ['と鳴', 'と不発に終わ'],
+      ['; ', '。'],
+      ['充填しなけ', 'チャージ切'],
+      ['ばならない', 'のようだ。'],
+    ],
+    reason: '对着英文复读后改正，统一用字、标点和术语',
+  },
   'Wand.selfTarget': ['shattered', 'items.wands.wand.self_target'],
   'Wand.prompt': ['remixed', 'Wand_Prompt'],
-  'Wand.unknownName': ['remixed', 'Wand_Name'],
+  'Wand.unknownName': {
+    from: ['remixed', 'Wand_Name'],
+    edits: [['%s の杖', '{wood}の杖']],
+    reason: '对着英文复读后改正，统一用字、标点和术语',
+  },
   'Wand.woods.holly': ['remixed', 'Wand_Wood_Types_0'],
   'Wand.woods.yew': ['remixed', 'Wand_Wood_Types_1'],
   'Wand.woods.ebony': ['remixed', 'Wand_Wood_Types_2'],
@@ -36,7 +60,11 @@ export default {
   'WandOfFirebolt.info': ['remixed', 'WandOfFirebolt_Info'],
   'WandOfFlock.baa1': ['shattered', 'actors.mobs.npcs.sheep.baa!'],
   'WandOfFlock.baa2': ['shattered', 'actors.mobs.npcs.sheep.baa?'],
-  'WandOfFlock.baa3': ['shattered', 'actors.mobs.npcs.sheep.baa!'],
+  'WandOfFlock.baa3': {
+    from: ['shattered', 'actors.mobs.npcs.sheep.baa!'],
+    edits: [['～！', '。']],
+    reason: '对着英文复读后改正，统一用字、标点和术语',
+  },
   'WandOfFlock.name': ['remixed', 'WandOfFlock_Name'],
   'WandOfFlock.sheep': ['shattered', 'actors.mobs.npcs.sheep.name'],
   'WandOfLightning.name': ['shattered', 'items.wands.wandoflightning.name'],
@@ -69,15 +97,37 @@ export default {
   },
   'WandOfPoison.name': ['remixed', 'WandOfPoison_Name'],
   'WandOfPoison.nothing': ['remixed', 'WandOfAmok_Info1'],
-  'WandOfReach.transported': ['remixed', 'WandOfTelekinesis_YouNowHave'],
+  'WandOfReach.transported': {
+    from: ['remixed', 'WandOfTelekinesis_YouNowHave'],
+    edits: [
+      [
+        'あなたは %s を荷物の中に魔法のように運びこんだ。',
+        '魔法の力で{item}を荷物の中に運び込んだ。',
+      ],
+    ],
+    reason: '对着英文复读后改正，统一用字、标点和术语',
+  },
   'WandOfRegrowth.name': ['shattered', 'items.wands.wandofregrowth.name'],
   'WandOfRegrowth.nothing': ['remixed', 'WandOfAmok_Info1'],
-  'WandOfRegrowth.info': { from: ['remixed', 'WandOfRegrowth_Info'], reason: '只差引号和空白' },
+  'WandOfRegrowth.info': {
+    from: ['remixed', 'WandOfRegrowth_Info'],
+    edits: [
+      ['"生', '「生'],
+      ['る"', 'る」'],
+    ],
+    reason: '只差引号和空白；对着英文复读后改正，统一用字、标点和术语',
+  },
   'WandOfSlowness.name': ['remixed', 'WandOfSlowness_Name'],
   'WandOfSlowness.nothing': ['remixed', 'WandOfAmok_Info1'],
   'WandOfSlowness.info': ['remixed', 'WandOfSlowness_Info'],
   'WandOfTeleportation.name': ['remixed', 'WandOfTeleportation_Name'],
-  'WandOfTeleportation.teleported': ['remixed', 'WandOfTeleportation_Info1'],
+  'WandOfTeleportation.teleported': {
+    from: ['remixed', 'WandOfTeleportation_Info1'],
+    edits: [
+      ['%1$s は %2$s をどこかへテレポートさせた', '{name}は{target}をどこかへテレポートさせた'],
+    ],
+    reason: '对着英文复读后改正，统一用字、标点和术语',
+  },
   'WandOfTeleportation.nothing': ['remixed', 'WandOfAmok_Info1'],
   'WandOfTeleportation.info': ['remixed', 'WandOfTeleportation_Info'],
   'Wand.identify': { own: '自译，未经母语者审校' },

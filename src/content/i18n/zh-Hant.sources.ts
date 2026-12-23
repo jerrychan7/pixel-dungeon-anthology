@@ -16,11 +16,27 @@ export default {
   'Challenges.swarmIntelligence': ['shattered', 'challenges.swarm_intelligence'],
   'Challenges.darkness': ['shattered', 'challenges.darkness'],
   'Challenges.noScrolls': ['shattered', 'challenges.no_scrolls'],
-  'WndStory.prison': ['remixed', 'WndStory_Prision'],
+  'WndStory.prison': {
+    from: ['remixed', 'WndStory_Prision'],
+    edits: [
+      [
+        '為了收納最具威脅的罪犯，此地下監獄於多年前建立。因為要逃出此地極之困難，起初大家都覺得此為上策，但不久之後從地底更深處散發出的黑暗瘴氣在獄中彌漫開去，令該處的罪犯和守衛喪失理智。監獄裏變成一片混亂。秩序、服從、法則、人性通通崩潰。於是城市封鎖了整個監獄，然而尚有些人仍然被鎖上，不能重見天日。',
+        '多年前，這裡建了一座地下監獄，用來關押最危險的罪犯。當時看來這是個非常聰明的主意，因為要逃出此地確實極為困難。但不久，黑暗的瘴氣開始從地底滲出，使囚犯和守衛陷入瘋狂。最後監獄遭到廢棄，然而仍有一些囚犯被鎖在裡面。',
+      ],
+    ],
+    reason: '对着英文复读后改正，统一用字、标点和术语',
+  },
   'IntroScene.text': {
     from: ['remixed', 'IntroScene_Txt'],
-    edits: [['尼德羅', 'Yendor']],
-    reason: '取自 remixed 的 IntroScene_Txt，专名按译名表替换',
+    edits: [
+      ['尼德羅', 'Yendor'],
+      [
+        '在您之前，已經有許多英雄向地牢進發。有些人攜著財寶和魔法物品滿足載而歸，可是他們大部分人卻杳無音訊。然而，從未有人成功取回Yendor護符——那個據說被藏在地牢深處的東西。 您認為您已經準備好面對這個挑戰了，更重要的是，你感覺到命運女神正向您投以一絲微笑。現在，是時候展開屬於您的冒險了！',
+        '在你之前，已經有許多英雄向地牢進發。有些人攜著財寶和魔法物品滿載而歸，可是他們大部分人卻杳無音訊。然而，從未有人成功取回Yendor護符——那個據說被藏在地牢深處的東西。\n\n你認為你已經準備好面對這個挑戰了，更重要的是，你感覺到命運女神正向你投以一絲微笑。現在，是時候展開屬於你的冒險了！',
+      ],
+    ],
+    reason:
+      '取自 remixed 的 IntroScene_Txt，专名按译名表替换；对着英文复读后改正，统一用字、标点和术语',
   },
   'Badge.monstersSlain1': { own: '自译，未经母语者审校' },
   'Badge.monstersSlain2': { own: '自译，未经母语者审校' },
@@ -101,7 +117,14 @@ export default {
   'ResultDescriptions.fall': { own: '自译，未经母语者审校' },
   'ResultDescriptions.win': { own: '自译，未经母语者审校' },
   'ResultDescriptions.viscosity': { own: '自译，未经母语者审校' },
-  'WndStory.sewers': ['remixed', 'WndStory_Sewers'],
+  'WndStory.sewers': {
+    from: ['remixed', 'WndStory_Sewers'],
+    edits: [
+      ['這裏', '這裡'],
+      ['少您', '少你'],
+    ],
+    reason: '对着英文复读后改正，统一用字、标点和术语',
+  },
   'WndStory.caves': { own: '自译，未经母语者审校' },
   'WndStory.metropolis': ['remixed', 'WndStory_Metropolis'],
   'WndStory.halls': { own: '自译，未经母语者审校' },

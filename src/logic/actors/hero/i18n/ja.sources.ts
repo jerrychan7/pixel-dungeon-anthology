@@ -135,7 +135,11 @@ export default {
   'HeroSubClass.warlock': ['shattered', 'actors.hero.herosubclass.warlock'],
   'HeroSubClass.battlemage': ['shattered', 'actors.hero.herosubclass.battlemage'],
   'HeroSubClass.assassin': ['shattered', 'actors.hero.herosubclass.assassin'],
-  'HeroSubClass.freerunner': ['shattered', 'actors.hero.herosubclass.freerunner'],
+  'HeroSubClass.freerunner': {
+    from: ['shattered', 'actors.hero.herosubclass.freerunner'],
+    edits: [['忍者', 'フリーランナー']],
+    reason: '对着英文复读后改正，统一用字、标点和术语',
+  },
   'HeroSubClass.sniper': ['shattered', 'actors.hero.herosubclass.sniper'],
   'HeroSubClass.warden': ['shattered', 'actors.hero.herosubclass.warden'],
   'Backpack.name': ['shattered', 'items.bags.bag.name'],

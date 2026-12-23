@@ -13,7 +13,11 @@ export default {
   'StatusPane.menu': ['shattered', 'windows.wndkeybindings.menu'],
   'Toast.close': ['shattered', 'windows.wndsupportprompt.close'],
   'Toolbar.wait': ['shattered', 'windows.wndkeybindings.wait'],
-  'Toolbar.search': ['shattered', 'actors.hero.hero.search'],
+  'Toolbar.search': {
+    from: ['shattered', 'actors.hero.hero.search'],
+    edits: [['索中', '索']],
+    reason: '对着英文复读后改正，统一用字、标点和术语',
+  },
   'Toolbar.examine': ['shattered', 'scenes.gamescene.examine'],
   'Toolbar.inventory': ['shattered', 'windows.wndkeybindings.inventory'],
   'Toolbar.label': { own: '自译，未经母语者审校' },

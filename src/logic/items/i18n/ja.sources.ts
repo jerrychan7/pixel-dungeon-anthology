@@ -31,8 +31,25 @@ export default {
   'Heap.mimic': ['remixed', 'Heap_Mimic'],
   'Honeypot.name': ['shattered', 'items.honeypot.name'],
   'KindOfWeapon.equipCursed': ['remixed', 'KindOfWeapon_EquipCursed'],
-  'LloydsBeacon.preventing': ['shattered', 'items.artifacts.lloydsbeacon.preventing'],
-  'LloydsBeacon.creatures': ['shattered', 'items.artifacts.lloydsbeacon.creatures'],
+  'LloydsBeacon.preventing': {
+    from: ['shattered', 'items.artifacts.lloydsbeacon.preventing'],
+    edits: [
+      ['保険標識を使って', ''],
+      ['こから戻ろうとしたが、', 'の場所の'],
+      ['力な', 'い'],
+      ['に阻害された', 'のせいで、保険標識が使えない'],
+    ],
+    reason: '对着英文复读后改正，统一用字、标点和术语',
+  },
+  'LloydsBeacon.creatures': {
+    from: ['shattered', 'items.artifacts.lloydsbeacon.creatures'],
+    edits: [
+      ['保険標識を使ってここから戻ろうとしたが、', ''],
+      ['超常的な', '精神の'],
+      ['に阻害された', 'のせいで、今は保険標識が使えない'],
+    ],
+    reason: '对着英文复读后改正，统一用字、标点和术语',
+  },
   'LloydsBeacon.set': ['shattered', 'items.artifacts.lloydsbeacon.return'],
   'LloydsBeacon.info': {
     from: ['remixed', 'LloidsBeacon_Info'],
@@ -46,7 +63,14 @@ export default {
   },
   'LloydsBeacon.setAt': {
     from: ['shattered', 'items.artifacts.lloydsbeacon.desc_set'],
-    reason: '只差引号和空白',
+    edits: [
+      [
+        '標識はダンジョンの第%d階層のどこかに設定されている。',
+        '\n\nこの標識はPixel Dungeonの{depth}階のどこかに設定されている。',
+      ],
+      ['はPixel Dungeonの', 'はダンジョンの'],
+    ],
+    reason: '只差引号和空白；对着英文复读后改正，统一用字、标点和术语',
   },
   'LloydsBeacon.name': ['shattered', 'items.artifacts.lloydsbeacon.name'],
   'TomeOfMastery.blinded': ['remixed', 'TomeOfMastery_Blinded'],
@@ -65,7 +89,9 @@ export default {
   'Weightstone.forAccuracy': ['remixed', 'Weightstone_WndAccuracy'],
   'Weightstone.cancel': {
     from: ['remixed', 'Weightstone_WndCancel'],
-    reason: '更高次序仓库里同一句英文用在别的东西上，不套用',
+    edits: [['なにも重視しない', 'やめておく']],
+    reason:
+      '更高次序仓库里同一句英文用在别的东西上，不套用；对着英文复读后改正，统一用字、标点和术语',
   },
   'Weightstone.name': ['remixed', 'Weightstone_Name'],
   'Weightstone.info': ['remixed', 'Weightstone_Info'],
@@ -81,7 +107,16 @@ export default {
   'Item.goingToBreak': { own: '自译，未经母语者审校' },
   'Amulet.info': ['remixed', 'Amulet_Info'],
   'Ankh.info': ['remixed', 'Ankh_Info'],
-  'ArmorKit.info': ['remixed', 'ArmorKit_Info'],
+  'ArmorKit.info': {
+    from: ['remixed', 'ArmorKit_Info'],
+    edits: [
+      [
+        'この小さなツールと材料キットを使えば、誰でもどんな鎧でも "エピック・アーマー "に作り変えることができる。"エピック・アーマー "は元の鎧の特性はそのままに、着用者のクラスに応じて特別な能力を発揮する。仕立てや革細工、鍛冶の技術は必要ない。',
+        'この小さな道具と材料のキットを使えば、誰でもどんな鎧でも「エピックアーマー」に作り変えることができる。元の鎧の特性はそのままに、着用者の職業に応じた特別な能力が付く。仕立てや革細工、鍛冶の技術は必要ない。',
+      ],
+    ],
+    reason: '对着英文复读后改正，统一用字、标点和术语',
+  },
   'Bomb.killed': { own: '自译，未经母语者审校' },
   'Bomb.info': { own: '自译，未经母语者审校' },
   'Gold.pile': { own: '自译，未经母语者审校' },

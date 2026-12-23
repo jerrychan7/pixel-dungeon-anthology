@@ -21,7 +21,8 @@ export default {
   'MeleeWeapon.typicalDamage': ['remixed', 'MeleeWeapon_Info2b'],
   'MeleeWeapon.tooHeavy': {
     from: ['remixed', 'MeleeWeapon_Info2c'],
-    reason: '把 MeleeWeapon_Info2c 几段拼成整句',
+    edits: [['對您', '對你']],
+    reason: '把 MeleeWeapon_Info2c 几段拼成整句；对着英文复读后改正，统一用字、标点和术语',
   },
   'MeleeWeapon.balance.fast': {
     from: ['shattered', 'items.weapon.melee.scimitar.stats_desc'],
@@ -56,11 +57,23 @@ export default {
   'MeleeWeapon.enchanted': ['remixed', 'MeleeWeapon_Info5'],
   'MeleeWeapon.encumbered': {
     from: ['remixed', 'MeleeWeapon_Info6a'],
-    reason: '把 MeleeWeapon_Info6a 几段拼成整句',
+    edits: [
+      [
+        '因為你的力量不足，您在使用這把%s攻擊時，精準度和攻速因而下降。',
+        '\n\n因為你的力量不足，你在使用這把{name}攻擊時，精準度和攻速因而下降。',
+      ],
+    ],
+    reason: '把 MeleeWeapon_Info6a 几段拼成整句；对着英文复读后改正，统一用字、标点和术语',
   },
   'MeleeWeapon.strong': {
     from: ['remixed', 'MeleeWeapon_Info6b'],
-    reason: '把 MeleeWeapon_Info6b 几段拼成整句',
+    edits: [
+      [
+        '因為您的力量已遠遠高過武器所需，您在使用這把%s攻擊時傷害會增加。',
+        '\n\n因為你的力量已遠遠高過武器所需，你在使用這把{name}攻擊時傷害會增加。',
+      ],
+    ],
+    reason: '把 MeleeWeapon_Info6b 几段拼成整句；对着英文复读后改正，统一用字、标点和术语',
   },
   'MeleeWeapon.held': {
     from: ['remixed', 'MissileWeapon_Info4'],
@@ -70,10 +83,24 @@ export default {
   'MeleeWeapon.heldCursed': { own: '照简体对应句写：来源由几段拼成的句子不通顺，或意思和原版不符' },
   'MeleeWeapon.lurking': {
     from: ['remixed', 'MeleeWeapon_Info7c'],
-    reason: '把 MeleeWeapon_Info7c 几段拼成整句',
+    edits: [
+      ['您能感受到%s中潛伏著一股惡意的魔力。', '\n\n你能感受到{name}中潛伏著一股惡意的魔力。'],
+    ],
+    reason: '把 MeleeWeapon_Info7c 几段拼成整句；对着英文复读后改正，统一用字、标点和术语',
   },
   'BattleAxe.name': ['shattered', 'items.weapon.melee.battleaxe.name'],
-  'BattleAxe.info': ['remixed', 'BattleAxe_Info'],
+  'BattleAxe.info': {
+    from: ['remixed', 'BattleAxe_Info'],
+    edits: [
+      ['把有', '把戰斧有'],
+      ['大鋼', '大的鋼'],
+      ['製頭', '製斧頭'],
+      ['部的戰斧', '，'],
+      ['將龐大的力量傾註在', '為'],
+      ['之中', '增添相當的重量'],
+    ],
+    reason: '对着英文复读后改正，统一用字、标点和术语',
+  },
   'Dagger.name': ['shattered', 'items.weapon.melee.dagger.name'],
   'Dagger.info': ['remixed', 'Dagger_Info'],
   'Glaive.name': ['shattered', 'items.weapon.melee.glaive.name'],
@@ -88,8 +115,12 @@ export default {
         '擎天巨刃，擊擊鏗鏘，削鐵如泥。',
         '這把高聳的利刃將自身的重量灌注於每一次揮砍，造成沉重的傷害。',
       ],
+      ['高聳', '巨大'],
+      ['的利', '的長'],
+      ['身的', '身'],
+      ['重的', '重'],
     ],
-    reason: '按术语表统一称呼和写法',
+    reason: '按术语表统一称呼和写法；对着英文复读后改正，统一用字、标点和术语',
   },
   'Mace.name': ['shattered', 'items.weapon.melee.mace.name'],
   'Mace.info': {
@@ -104,7 +135,11 @@ export default {
     edits: [['強化', '升級']],
     reason: '按术语表统一称呼和写法',
   },
-  'ShortSword.reforged': ['remixed', 'ShortSword_Reforged'],
+  'ShortSword.reforged': {
+    from: ['remixed', 'ShortSword_Reforged'],
+    edits: [['您將您的短劍重鑄以升級你的%s', '你將你的短劍重鑄以升級你的{item}']],
+    reason: '对着英文复读后改正，统一用字、标点和术语',
+  },
   'ShortSword.notBoomerang': {
     from: ['remixed', 'ShortSword_NotBoomerang'],
     edits: [['您不能以這個方式為回力鏢升級', '你不能用這種方式升級迴力鏢']],
@@ -116,6 +151,15 @@ export default {
   'Spear.info': ['shattered', 'items.weapon.melee.spear.desc'],
   'Sword.name': ['shattered', 'items.weapon.melee.sword.name'],
   'WarHammer.name': ['shattered', 'items.weapon.melee.warhammer.name'],
-  'WarHammer.info': ['remixed', 'WarHammer_Info'],
+  'WarHammer.info': {
+    from: ['remixed', 'WarHammer_Info'],
+    edits: [
+      [
+        '沒有多少生物可以承受這種武器的碾壓，但只有少數強者才可以精通它。',
+        '很少有生物能承受這座鉛與鋼的巨塊的粉碎一擊，但只有最強壯的冒險家才能有效運用它。',
+      ],
+    ],
+    reason: '对着英文复读后改正，统一用字、标点和术语',
+  },
   'Sword.info': { own: '自译，未经母语者审校' },
 } satisfies TranslationSources<typeof en>;

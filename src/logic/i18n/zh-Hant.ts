@@ -6,7 +6,7 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   Badges: {
-    endorsed: '取得徽章:{badge}',
+    endorsed: '取得徽章：{badge}',
     newSuper: '新的超級徽章：{badge}',
     new: '新徽章：{badge}',
   },

@@ -12,11 +12,18 @@ export default {
         '你現在對於你的%1$s已經足夠熟悉到可以鑑識它。它是%2$s',
         '你現在對於你的{item}已經足夠熟悉到可以鑑定它。它是{result}',
       ],
+      ['t}', 't}。'],
     ],
-    reason: '按术语表统一称呼和写法',
+    reason: '按术语表统一称呼和写法；对着英文复读后改正，统一用字、标点和术语',
   },
   'Ring.known': ['shattered', 'items.rings.ring.known'],
-  'Ring.tightens': ['remixed', 'Ring_Info2'],
+  'Ring.tightens': {
+    from: ['remixed', 'Ring_Info2'],
+    edits: [
+      ['您的%s緊緊箍著您的手指，使您疼痛無比！', '你的{item}緊緊箍著你的手指，使你疼痛無比！'],
+    ],
+    reason: '对着英文复读后改正，统一用字、标点和术语',
+  },
   'Ring.unknownName': ['remixed', 'Ring_Name'],
   'Ring.unknownInfo': ['remixed', 'Ring_Info'],
   'Ring.onFinger': { own: '照简体对应句写：来源由几段拼成的句子不通顺，或意思和原版不符' },
@@ -47,12 +54,22 @@ export default {
   'Ring.gems.quartz': ['remixed', 'Ring_Gems_10'],
   'Ring.gems.agate': ['remixed', 'Ring_Gems_11'],
   'RingOfAccuracy.name': ['shattered', 'items.rings.ringofaccuracy.name'],
-  'RingOfAccuracy.info': ['remixed', 'RingOfAccuracy_Info'],
+  'RingOfAccuracy.info': {
+    from: ['remixed', 'RingOfAccuracy_Info'],
+    edits: [['加您', '加你']],
+    reason: '对着英文复读后改正，统一用字、标点和术语',
+  },
   'RingOfDetection.name': ['remixed', 'RingOfDetection_Name'],
   'RingOfDetection.info': {
     from: ['remixed', 'RingOfDetection_Info'],
-    edits: [['偵查戒指', '探查之戒']],
-    reason: '按术语表统一称呼和写法',
+    edits: [
+      ['偵查戒指', '探查之戒'],
+      [
+        '戴上這枚戒指，佩戴者就可更容易發現隱藏陷阱和密室之門無需花費額外時間進行搜索。當探查之戒降級會使您的感覺變鈍，即使主動搜索秘密也很難發現它們。',
+        '戴上這枚戒指，佩戴者無需花時間搜索就能發現隱藏的秘密——陷阱和暗門。降級的探查之戒會讓感官變遲鈍，即使主動搜索也更難發現秘密。',
+      ],
+    ],
+    reason: '按术语表统一称呼和写法；对着英文复读后改正，统一用字、标点和术语',
   },
   'RingOfElements.name': ['shattered', 'items.rings.ringofelements.name'],
   'RingOfElements.info': ['remixed', 'RingOfElements_Info'],
@@ -60,8 +77,11 @@ export default {
   'RingOfEvasion.info': ['remixed', 'RingOfEvasion_Info'],
   'RingOfHaggler.name': {
     from: ['remixed', 'RingOfHaggler_Name'],
-    edits: [['哈格勒戒指', '哈格勒之戒']],
-    reason: '按术语表统一称呼和写法',
+    edits: [
+      ['哈格勒戒指', '哈格勒之戒'],
+      ['哈格勒', '議價'],
+    ],
+    reason: '按术语表统一称呼和写法；对着英文复读后改正，统一用字、标点和术语',
   },
   'RingOfHaggler.info': {
     from: ['remixed', 'RingOfHaggler_Info'],
@@ -71,8 +91,16 @@ export default {
   'RingOfHaste.name': ['shattered', 'items.rings.ringofhaste.name'],
   'RingOfHaste.info': ['remixed', 'RingOfHaste_Info'],
   'RingOfHerbalism.name': ['remixed', 'RingOfHerbalism_Name'],
-  'RingOfHerbalism.info': ['remixed', 'RingOfHerbalism_Info'],
-  'RingOfMending.name': ['remixed', 'RingOfMending_Name'],
+  'RingOfHerbalism.info': {
+    from: ['remixed', 'RingOfHerbalism_Info'],
+    edits: [['了您', '了你']],
+    reason: '对着英文复读后改正，统一用字、标点和术语',
+  },
+  'RingOfMending.name': {
+    from: ['remixed', 'RingOfMending_Name'],
+    edits: [['愈合', '癒合']],
+    reason: '对着英文复读后改正，统一用字、标点和术语',
+  },
   'RingOfMending.info': {
     from: ['remixed', 'RingOfMending_Info'],
     edits: [['健康', '生命']],
@@ -85,8 +113,13 @@ export default {
   'RingOfShadows.name': ['remixed', 'RingOfShadows_Name'],
   'RingOfShadows.info': {
     from: ['remixed', 'RingOfShadows_Info'],
-    edits: [['暗影戒指', '暗影之戒']],
-    reason: '按术语表统一称呼和写法',
+    edits: [
+      ['暗影戒指', '暗影之戒'],
+      ['果您', '果你'],
+      ['到您', '到你'],
+      ['到您', '到你'],
+    ],
+    reason: '按术语表统一称呼和写法；对着英文复读后改正，统一用字、标点和术语',
   },
   'RingOfThorns.name': ['remixed', 'RingOfThorns_Name'],
   'RingOfThorns.info': ['remixed', 'RingOfThorns_Info'],

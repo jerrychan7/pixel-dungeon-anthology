@@ -19,7 +19,7 @@ export default {
     name: '失明',
   },
   Burning: {
-    burnsUp: '{item}被燒毀了!',
+    burnsUp: '{item}被燒毀了！',
     death: '你被燒死了……',
     name: '燃燒',
   },
@@ -27,7 +27,7 @@ export default {
     name: '魅惑',
   },
   Combo: {
-    hit: '{count}連擊!',
+    hit: '{count}連擊！',
     name: '連擊數',
   },
   Cripple: {
@@ -44,8 +44,8 @@ export default {
   },
   Hunger: {
     hungry: '你有點餓了。',
-    starving: '你已經飢腸轆轆!',
-    death: '你餓昏了……',
+    starving: '你已經飢腸轆轆！',
+    death: '你餓死了……',
     hungryName: '飢餓',
     starvingName: '極度飢餓',
   },
@@ -66,7 +66,7 @@ export default {
     name: '腐蝕淤泥',
   },
   Paralysis: {
-    name: '麻痹',
+    name: '麻痺',
   },
   Poison: {
     name: '中毒',

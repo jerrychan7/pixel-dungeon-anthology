@@ -12,7 +12,11 @@ export default {
   'Potion.sureDrink': ['shattered', 'items.potions.potion.sure_drink'],
   'Potion.sureThrow': ['shattered', 'items.potions.potion.sure_throw'],
   'Potion.shatter': ['remixed', 'Potion_Shatter'],
-  'Potion.unknownName': ['remixed', 'Potion_Name'],
+  'Potion.unknownName': {
+    from: ['remixed', 'Potion_Name'],
+    edits: [['%s のポーション', '{color}のポーション']],
+    reason: '对着英文复读后改正，统一用字、标点和术语',
+  },
   'Potion.unknownInfo': ['remixed', 'Potion_Info'],
   'Potion.colors.turquoise': ['remixed', 'Potion_Colors_0'],
   'Potion.colors.crimson': ['remixed', 'Potion_Colors_1'],

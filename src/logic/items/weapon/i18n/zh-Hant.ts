@@ -8,7 +8,7 @@ import type { Translation } from '@shared/i18n';
 export default {
   Weapon: {
     identify: '你現在對於你的{item}足夠熟悉以鑑定它。它是{result}。',
-    incompatible: '不同屬性的魔法相沖突，消除了武器上的附魔!',
+    incompatible: '不同屬性的魔法相衝突，消除了武器上的附魔！',
     broken: '損壞的{item} :{str}',
   },
 } satisfies Translation<typeof en, 'zh-Hant'>;

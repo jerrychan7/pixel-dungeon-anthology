@@ -6,7 +6,7 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   AlarmTrap: {
-    trigger: '陷阱產生的尖銳的警報聲在地牢裡迴盪!',
+    trigger: '陷阱產生的尖銳的警報聲在地牢裡迴盪！',
   },
   LightningTrap: {
     name: '閃電陷阱',

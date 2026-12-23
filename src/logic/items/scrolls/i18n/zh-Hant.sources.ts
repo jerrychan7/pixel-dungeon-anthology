@@ -10,9 +10,33 @@ export default {
     edits: [['連卷軸的標題都看不到', '在失明時無法閱讀卷軸']],
     reason: '通用句全項目統一說法',
   },
-  'Scroll.unknownName': { from: ['remixed', 'Scroll_Name'], reason: '只差引号和空白' },
-  'Scroll.unknownInfo': ['remixed', 'Scroll_Info'],
-  'InventoryScroll.warning': ['remixed', 'InventoryScroll_Warning'],
+  'Scroll.unknownName': {
+    from: ['remixed', 'Scroll_Name'],
+    edits: [['"%s"卷軸', '「{rune}」卷軸']],
+    reason: '只差引号和空白；对着英文复读后改正，统一用字、标点和术语',
+  },
+  'Scroll.unknownInfo': {
+    from: ['remixed', 'Scroll_Info'],
+    edits: [
+      [
+        '這張羊皮紙上寫滿了難以破譯的文字，並帶有%s的符文。高聲朗誦它時不知會有甚麼神奇的事發生呢？',
+        '這張羊皮紙上寫滿了難以辨認的文字，標題是符文{rune}。誰知道大聲念出來會發生什麼事？',
+      ],
+    ],
+    reason: '对着英文复读后改正，统一用字、标点和术语',
+  },
+  'InventoryScroll.warning': {
+    from: ['remixed', 'InventoryScroll_Warning'],
+    edits: [
+      ['您確', '確'],
+      ['定您', '定'],
+      ['打斷此', '取消使用這張'],
+      ['的法術', ''],
+      ['反正它早晚', '即使取消，卷軸'],
+      ['被用掉', '消耗'],
+    ],
+    reason: '对着英文复读后改正，统一用字、标点和术语',
+  },
   'InventoryScroll.yes': ['shattered', 'items.scrolls.inventoryscroll.yes'],
   'InventoryScroll.no': ['shattered', 'items.scrolls.inventoryscroll.no'],
   'InventoryScroll.title': {
@@ -43,12 +67,33 @@ export default {
   'ScrollOfIdentify.info': ['remixed', 'ScrollOfIdentify_Info'],
   'ScrollOfLullaby.name': ['shattered', 'items.scrolls.scrolloflullaby.name'],
   'ScrollOfLullaby.melody': ['remixed', 'ScrollOfLullaby_Info1'],
-  'ScrollOfLullaby.one': ['remixed', 'ScrollOfLullaby_Info2'],
-  'ScrollOfLullaby.many': ['remixed', 'ScrollOfLullaby_Info3'],
-  'ScrollOfLullaby.info': ['remixed', 'ScrollOfLullaby_Info'],
+  'ScrollOfLullaby.one': {
+    from: ['remixed', 'ScrollOfLullaby_Info2'],
+    edits: [
+      [
+        '這張卷軸發出了一種舒緩的旋律使%s陷入了沈睡！',
+        '這張卷軸發出了一種舒緩的旋律使{name}陷入了沉睡！',
+      ],
+    ],
+    reason: '对着英文复读后改正，统一用字、标点和术语',
+  },
+  'ScrollOfLullaby.many': {
+    from: ['remixed', 'ScrollOfLullaby_Info3'],
+    edits: [['了沈', '了沉']],
+    reason: '对着英文复读后改正，统一用字、标点和术语',
+  },
+  'ScrollOfLullaby.info': {
+    from: ['remixed', 'ScrollOfLullaby_Info'],
+    edits: [['入沈', '入沉']],
+    reason: '对着英文复读后改正，统一用字、标点和术语',
+  },
   'ScrollOfMagicMapping.layout': ['shattered', 'items.scrolls.scrollofmagicmapping.layout'],
   'ScrollOfMagicMapping.name': ['shattered', 'items.scrolls.scrollofmagicmapping.name'],
-  'ScrollOfMagicMapping.info': ['shattered', 'items.scrolls.scrollofmagicmapping.desc'],
+  'ScrollOfMagicMapping.info': {
+    from: ['shattered', 'items.scrolls.scrollofmagicmapping.desc'],
+    edits: [['一副', '一幅']],
+    reason: '对着英文复读后改正，统一用字、标点和术语',
+  },
   'ScrollOfMirrorImage.name': ['shattered', 'items.scrolls.scrollofmirrorimage.name'],
   'ScrollOfMirrorImage.info': {
     from: ['remixed', 'ScrollOfMirrorImage_Info'],
@@ -77,15 +122,41 @@ export default {
   },
   'ScrollOfRecharging.info': {
     from: ['remixed', 'ScrollOfRecharging_Info'],
-    reason: '只差引号和空白',
+    edits: [
+      ['閱讀', '這張羊皮紙中封存的原始魔力一旦釋放，就會為閱讀'],
+      ['後將你', '者'],
+      ['的法', '的所有法'],
+    ],
+    reason: '只差引号和空白；对着英文复读后改正，统一用字、标点和术语',
   },
   'ScrollOfRecharging.charged.one': ['remixed', 'ScrollOfRecharging_Info1a'],
-  'ScrollOfRecharging.charged.other': ['remixed', 'ScrollOfRecharging_Info1b'],
-  'ScrollOfRemoveCurse.cleansed': ['remixed', 'ScrollOfRemoveCurse_Proced'],
+  'ScrollOfRecharging.charged.other': {
+    from: ['remixed', 'ScrollOfRecharging_Info1b'],
+    edits: [
+      ['杖們', '杖全都充滿了'],
+      ['量滿了', '量'],
+    ],
+    reason: '对着英文复读后改正，统一用字、标点和术语',
+  },
+  'ScrollOfRemoveCurse.cleansed': {
+    from: ['remixed', 'ScrollOfRemoveCurse_Proced'],
+    edits: [
+      ['包中', '包'],
+      ['潔凈', '淨化的光芒，邪惡'],
+      ['，而邪惡的力量', ''],
+      ['消失', '消散'],
+    ],
+    reason: '对着英文复读后改正，统一用字、标点和术语',
+  },
   'ScrollOfRemoveCurse.notCleansed': {
     from: ['remixed', 'ScrollOfRemoveCurse_NoProced'],
-    edits: [['也沒', '事也沒有']],
-    reason: '通用句全項目統一說法',
+    edits: [
+      ['也沒', '事也沒有'],
+      ['包中', '包'],
+      ['潔凈', '淨化'],
+      ['能量', '光芒'],
+    ],
+    reason: '通用句全項目統一說法；对着英文复读后改正，统一用字、标点和术语',
   },
   'ScrollOfRemoveCurse.name': ['shattered', 'items.scrolls.scrollofremovecurse.name'],
   'ScrollOfRemoveCurse.info': {
@@ -108,12 +179,43 @@ export default {
   },
   'ScrollOfTerror.name': ['shattered', 'items.scrolls.scrollofterror.name'],
   'ScrollOfTerror.flash': ['shattered', 'items.scrolls.scrollofterror.none'],
-  'ScrollOfTerror.one': ['shattered', 'items.scrolls.scrollofterror.one'],
-  'ScrollOfTerror.many': ['shattered', 'items.scrolls.scrollofterror.many'],
-  'ScrollOfTerror.info': ['remixed', 'ScrollOfTerror_Info'],
+  'ScrollOfTerror.one': {
+    from: ['shattered', 'items.scrolls.scrollofterror.one'],
+    edits: [
+      [
+        '這張卷軸產生的明亮的紅色閃光使得%s逃跑了!',
+        '這張卷軸產生的明亮的紅色閃光使得{name}逃跑了！',
+      ],
+    ],
+    reason: '对着英文复读后改正，统一用字、标点和术语',
+  },
+  'ScrollOfTerror.many': {
+    from: ['shattered', 'items.scrolls.scrollofterror.many'],
+    edits: [['了!', '了！']],
+    reason: '对着英文复读后改正，统一用字、标点和术语',
+  },
+  'ScrollOfTerror.info': {
+    from: ['remixed', 'ScrollOfTerror_Info'],
+    edits: [
+      ['發出', '一道'],
+      ['光，', '光會讓視野內的所有生物陷入'],
+      ['敵人', '，使它們轉身逃跑'],
+      ['擊它們', '擊逃跑中的敵人'],
+      ['使恐懼失', '解除'],
+      ['效。', '效果。'],
+    ],
+    reason: '对着英文复读后改正，统一用字、标点和术语',
+  },
   'ScrollOfUpgrade.looksBetter': ['remixed', 'ScrollOfUpgrade_LooksBetter'],
   'ScrollOfUpgrade.name': ['shattered', 'items.scrolls.scrollofupgrade.name'],
-  'ScrollOfUpgrade.title': ['remixed', 'ScrollOfUpgrade_InvTitle'],
+  'ScrollOfUpgrade.title': {
+    from: ['remixed', 'ScrollOfUpgrade_InvTitle'],
+    edits: [
+      ['擇升', '擇要升'],
+      ['一件裝備', '的物品'],
+    ],
+    reason: '对着英文复读后改正，统一用字、标点和术语',
+  },
   'ScrollOfUpgrade.info': {
     from: ['remixed', 'ScrollOfUpgrade_Info'],
     edits: [

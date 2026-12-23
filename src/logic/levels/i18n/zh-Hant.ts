@@ -29,7 +29,7 @@ export default {
     statueName: '雕像',
     toxicTrapName: '毒氣陷阱',
     fireTrapName: '烈焰陷阱',
-    paralyticTrapName: '麻痹氣體陷阱',
+    paralyticTrapName: '麻痺氣體陷阱',
     poisonTrapName: '毒鏢陷阱',
     alarmTrapName: '警報陷阱',
     lightningTrapName: '閃電陷阱',
@@ -46,18 +46,18 @@ export default {
     highGrassDesc: '茂密的植被阻擋了視線。',
     lockedDoorDesc: '這門被鎖上了，你需要匹配的鑰匙來打開。',
     lockedExitDesc: '沉重的鐵欄杆封鎖住了下樓樓梯。',
-    barricadeDesc: '木柵欄依然堅固，但早已風乾多年。燒了怎麼樣?',
+    barricadeDesc: '木柵欄依然堅固，但早已風乾多年。燒了怎麼樣？',
     signDesc: '從這裡看不清上面的字。',
     trapDesc: '踩到隱藏的壓力板會啟動這個陷阱。',
     inactiveTrapDesc: '這個陷阱已經被觸發過了，現在一點也不危險。',
     statueDesc: '有人想裝飾一下這裡，但很顯然這裝飾實在是爛透了。',
-    alchemyDesc: '將一些種子投入這裏來煉制藥水。',
+    alchemyDesc: '將一些種子投入這裡來煉製藥劑。',
     emptyWellDesc: '這座井已經枯竭了。',
   },
   SewerLevel: {
     waterName: '渾濁水潭',
     emptyDecoDesc: '潮濕的黃綠色苔蘚覆蓋著地板。',
-    bookshelfDesc: '這個書架塞滿了沒用的成功學書籍。燒掉怎麼樣?',
+    bookshelfDesc: '這個書架塞滿了廉價無用的書。能燒掉嗎？',
   },
   SewerBossLevel: {
     waterName: '渾濁水潭',
@@ -66,7 +66,7 @@ export default {
   PrisonLevel: {
     waterName: '陰冷水潭',
     emptyDecoDesc: '這裡的地板上有乾涸的血跡。',
-    bookshelfDesc: '這個書架可能是監獄圖書館的殘留物。燒掉怎麼樣?',
+    bookshelfDesc: '這個書架可能是監獄圖書館的殘留物。燒掉怎麼樣？',
   },
   PrisonBossLevel: {
     waterName: '陰冷水潭',
@@ -79,7 +79,7 @@ export default {
     entranceDesc: '通向上一層的梯子。',
     exitDesc: '通向下一層的梯子。',
     highGrassDesc: '龐大的蘑菇阻擋了視線。',
-    wallDecoDesc: '一些礦脈在牆上清晰可見。那是黃金嗎?',
+    wallDecoDesc: '一些礦脈在牆上清晰可見。那是黃金嗎？',
     bookshelfDesc: '誰會需要在礦洞裡擺書架？',
   },
   CavesBossLevel: {
@@ -89,7 +89,7 @@ export default {
     entranceDesc: '通向上一層的梯子。',
     exitDesc: '通向下一層的梯子。',
     highGrassDesc: '龐大的蘑菇阻擋了視線。',
-    wallDecoDesc: '一些礦脈在牆上清晰可見。那是黃金嗎?',
+    wallDecoDesc: '一些礦脈在牆上清晰可見。那是黃金嗎？',
   },
   CityLevel: {
     waterName: '異色水潭',
@@ -125,7 +125,7 @@ export default {
     highGrassName: '灰燼真菌',
     statueName: '支柱',
     waterDesc: '看起來像是岩漿，不過卻是冰涼的，應該可以碰。',
-    statueDesc: '這根柱子由類人生物頭骨堆成。棒死了。',
+    statueDesc: '這根柱子由真正的類人生物頭骨堆成。真是「了不起」。',
     bookshelfDesc: '用遠古語言寫就的書籍堆積在書架裡。',
   },
   HallsBossLevel: {
@@ -134,7 +134,7 @@ export default {
     highGrassName: '灰燼真菌',
     statueName: '支柱',
     waterDesc: '看起來像是岩漿，不過卻是冰涼的，應該可以碰。',
-    statueDesc: '這根柱子由類人生物頭骨堆成。棒死了。',
+    statueDesc: '這根柱子由真正的類人生物頭骨堆成。真是「了不起」。',
   },
   LastLevel: {
     waterName: '低溫岩漿',
@@ -142,6 +142,6 @@ export default {
     highGrassName: '灰燼真菌',
     statueName: '支柱',
     waterDesc: '看起來像是岩漿，不過卻是冰涼的，應該可以碰。',
-    statueDesc: '這根柱子由類人生物頭骨堆成。棒死了。',
+    statueDesc: '這根柱子由真正的類人生物頭骨堆成。真是「了不起」。',
   },
 } satisfies Translation<typeof en, 'zh-Hant'>;

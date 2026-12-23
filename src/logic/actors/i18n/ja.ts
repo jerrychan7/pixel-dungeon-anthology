@@ -7,12 +7,12 @@ import type { Translation } from '@shared/i18n';
 export default {
   Char: {
     name: '敵',
-    youMissed: '{enemy} {verb}あなたの攻撃',
-    smbMissed: '{enemy} {verb} {attacker} の攻撃',
+    youMissed: '{enemy}はあなたの攻撃を{verb}',
+    smbMissed: '{enemy}は{attacker}の攻撃を{verb}',
     outOfParalysis: '痛みが{name}を麻痺から解き放った',
-    hit: '{attacker} は {defender} を攻撃した',
+    hit: '{attacker}は{defender}を攻撃した',
     kill: '{name}に殺された…',
-    defeat: '{attacker} は {defender} を倒した',
+    defeat: '{attacker}は{defender}を倒した',
     dodged: '避けた',
     poisoned: '毒',
     amok: '熱狂',

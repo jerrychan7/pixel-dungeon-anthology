@@ -45,7 +45,7 @@ export default {
     embersDesc: '燃えかすが床を覆っている。',
     highGrassDesc: '密な植生が視界を遮っている。',
     lockedDoorDesc: '扉は施錠されており、開けるには扉に合う鍵が必要だ。',
-    lockedExitDesc: '重たい突っ張り棒によって下に降りることができない。',
+    lockedExitDesc: '重い鉄格子が下への階段を塞いでいる。',
     barricadeDesc:
       '木製の障害物が行く手を阻んでいるが、年月が過ぎてとても乾燥している。もしかしたら燃えるかも？',
     signDesc: 'ここからでは文字が読めない。',
@@ -57,17 +57,17 @@ export default {
   },
   SewerLevel: {
     waterName: '濁った水',
-    emptyDecoDesc: '湿った黄色い苔が階を覆っている。',
+    emptyDecoDesc: '湿った黄色い苔が床を覆っている。',
     bookshelfDesc: 'この本棚は低俗で役に立たない本で一杯だ。もしかしたら燃えるかも？',
   },
   SewerBossLevel: {
     waterName: '濁った水',
-    emptyDecoDesc: '湿った黄色い苔が階を覆っている。',
+    emptyDecoDesc: '湿った黄色い苔が床を覆っている。',
   },
   PrisonLevel: {
     waterName: '暗く冷たい水',
     emptyDecoDesc: '古い血痕が染み付いている。',
-    bookshelfDesc: 'ここは牢獄の図書室だったのかもしれない。もしかしたら燃えるかも？',
+    bookshelfDesc: 'これは牢獄の図書室の名残らしい。もしかしたら燃えるかも？',
   },
   PrisonBossLevel: {
     waterName: '暗く冷たい水',
@@ -97,7 +97,7 @@ export default {
     highGrassName: '草花',
     entranceDesc: 'この傾斜路は上の階へ繋がっている。',
     exitDesc: 'この傾斜路は下の階へ繋がっている。',
-    decoDesc: 'ここではいくつかの地形は見つけられない。',
+    decoDesc: 'ここはタイルが何枚か剥がれている。',
     carpetDesc: '厚手のカーペットが床を覆っている。',
     statueDesc: 'この彫像は勇壮な構えで佇んでいるドワーフを描写している。',
     bookshelfDesc: '本棚には様々な分野の本が並んでいる。',
@@ -107,7 +107,7 @@ export default {
     highGrassName: '草花',
     entranceDesc: 'この傾斜路は上の階へ繋がっている。',
     exitDesc: 'この傾斜路は下の階へ繋がっている。',
-    decoDesc: 'ここではいくつかの地形は見つけられない。',
+    decoDesc: 'ここはタイルが何枚か剥がれている。',
     carpetDesc: '厚手のカーペットが床を覆っている。',
     statueDesc: 'この彫像は勇壮な構えで佇んでいるドワーフを描写している。',
     bookshelfDesc: '本棚には様々な分野の本が並んでいる。',
@@ -117,7 +117,7 @@ export default {
     highGrassName: '草花',
     entranceDesc: 'この傾斜路は上の階へ繋がっている。',
     exitDesc: 'スロープが焦熱地獄まで続いている。',
-    decoDesc: 'ここではいくつかの地形は見つけられない。',
+    decoDesc: 'ここはタイルが何枚か剥がれている。',
     carpetDesc: '厚手のカーペットが床を覆っている。',
   },
   HallsLevel: {
@@ -126,7 +126,7 @@ export default {
     highGrassName: '余炎茸',
     statueName: '柱',
     waterDesc: '一見溶岩のようだが、冷たく、触れても安全のようだ。',
-    statueDesc: 'この柱は本物の頭蓋骨でできている。信じられない。',
+    statueDesc: 'この柱は本物の人型生物の頭蓋骨でできている。素晴らしい。',
     bookshelfDesc: '古代言語で記述された本が本棚で燻っている。',
   },
   HallsBossLevel: {
@@ -135,7 +135,7 @@ export default {
     highGrassName: '余炎茸',
     statueName: '柱',
     waterDesc: '一見溶岩のようだが、冷たく、触れても安全のようだ。',
-    statueDesc: 'この柱は本物の頭蓋骨でできている。信じられない。',
+    statueDesc: 'この柱は本物の人型生物の頭蓋骨でできている。素晴らしい。',
   },
   LastLevel: {
     waterName: '冷たい溶岩',
@@ -143,6 +143,6 @@ export default {
     highGrassName: '余炎茸',
     statueName: '柱',
     waterDesc: '一見溶岩のようだが、冷たく、触れても安全のようだ。',
-    statueDesc: 'この柱は本物の頭蓋骨でできている。信じられない。',
+    statueDesc: 'この柱は本物の人型生物の頭蓋骨でできている。素晴らしい。',
   },
 } satisfies Translation<typeof en, 'ja'>;

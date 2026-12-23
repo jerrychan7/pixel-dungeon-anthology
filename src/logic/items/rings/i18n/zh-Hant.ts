@@ -7,11 +7,11 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   Ring: {
-    identify: '你現在對於你的{item}已經足夠熟悉到可以鑑定它。它是{result}',
+    identify: '你現在對於你的{item}已經足夠熟悉到可以鑑定它。它是{result}。',
     unequipTitle: '取下一枚戒指',
     unequipMessage: '你一次只能戴兩枚戒指。請取下一枚已裝備的戒指。',
     known: '這是個{item}。',
-    tightens: '您的{item}緊緊箍著您的手指，使您疼痛無比！',
+    tightens: '你的{item}緊緊箍著你的手指，使你疼痛無比！',
     broken: '損壞的{item}',
     unknownName: '{gem}戒指',
     unknownInfo: '這金屬環裝飾著一塊巨大的{gem}寶石，在黑暗中熠熠生輝。誰知道佩戴時有什麼作用？',
@@ -35,11 +35,11 @@ export default {
   },
   RingOfAccuracy: {
     name: '精準之戒',
-    info: '這枚戒指會增加您擊中敵人的機會。',
+    info: '這枚戒指會增加你擊中敵人的機會。',
   },
   RingOfDetection: {
     name: '探查之戒',
-    info: '戴上這枚戒指，佩戴者就可更容易發現隱藏陷阱和密室之門無需花費額外時間進行搜索。當探查之戒降級會使您的感覺變鈍，即使主動搜索秘密也很難發現它們。',
+    info: '戴上這枚戒指，佩戴者無需花時間搜索就能發現隱藏的秘密——陷阱和暗門。降級的探查之戒會讓感官變遲鈍，即使主動搜索也更難發現秘密。',
   },
   RingOfElements: {
     name: '元素之戒',
@@ -50,7 +50,7 @@ export default {
     info: '這枚戒指增加了閃避敵人攻擊的機會。',
   },
   RingOfHaggler: {
-    name: '哈格勒之戒',
+    name: '議價之戒',
     info: '事實上這枚戒指不提供任何魔法效果，但它是盜賊工會成員的證明。通常店主們十分樂意為臨時的保護提供折扣。升級這枚戒指並不會帶來額外加成。',
   },
   RingOfHaste: {
@@ -59,10 +59,10 @@ export default {
   },
   RingOfHerbalism: {
     name: '藥草之戒',
-    info: '這枚戒指增加了您從踐踏過的高草叢中收集露水和種子的機會。',
+    info: '這枚戒指增加了你從踐踏過的高草叢中收集露水和種子的機會。',
   },
   RingOfMending: {
-    name: '愈合之戒',
+    name: '癒合之戒',
     info: '這枚戒指增強了人體的再生特性，使人們能夠以更快的速度恢復失去的生命。退化的戒指會減少甚至停止一個人的自然再生。',
   },
   RingOfPower: {
@@ -75,7 +75,7 @@ export default {
   },
   RingOfShadows: {
     name: '暗影之戒',
-    info: '如果您戴上這枚戒指，敵人將更難注意到您。退化的暗影之戒會警告那些沒有意識到您存在的敵人。',
+    info: '如果你戴上這枚戒指，敵人將更難注意到你。退化的暗影之戒會警告那些沒有意識到你存在的敵人。',
   },
   RingOfThorns: {
     name: '荊棘之戒',

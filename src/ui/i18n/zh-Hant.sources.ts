@@ -10,12 +10,18 @@ export default {
   'ActionLabel.endTheGame': ['shattered', 'items.amulet.ac_end'],
   'ActionLabel.apply': {
     from: ['remixed', 'ArmorKit_ACAplly'],
-    reason: '更高次序仓库里同一句英文用在别的东西上，不套用',
+    edits: [['添上', '使用']],
+    reason:
+      '更高次序仓库里同一句英文用在别的东西上，不套用；对着英文复读后改正，统一用字、标点和术语',
   },
   'ActionLabel.equip': ['shattered', 'items.equipableitem.ac_equip'],
   'ActionLabel.unequip': ['shattered', 'items.equipableitem.ac_unequip'],
   'ActionLabel.shatter': ['shattered', 'items.honeypot.ac_shatter'],
-  'ActionLabel.set': ['shattered', 'items.artifacts.lloydsbeacon.ac_set'],
+  'ActionLabel.set': {
+    from: ['shattered', 'items.artifacts.lloydsbeacon.ac_set'],
+    edits: [['設置', '設定']],
+    reason: '对着英文复读后改正，统一用字、标点和术语',
+  },
   'ActionLabel.return': ['shattered', 'items.artifacts.lloydsbeacon.ac_return'],
   'ActionLabel.read': ['shattered', 'items.scrolls.scroll.ac_read'],
   'ActionLabel.light': ['shattered', 'items.torch.ac_light'],

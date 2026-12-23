@@ -137,6 +137,19 @@ function isEdits(value: unknown): value is readonly (readonly [string, string])[
   );
 }
 
+const KATAKANA = /[ァ-ヺー]/;
+
+/** 要改的字是不是从一个更长的片假名词里截出来的（拿「リング」换字会改坏「フィリング」）。 */
+function cutsKatakana(text: string, part: string): boolean {
+  const at = text.indexOf(part);
+  const joined = (inside: string, outside: string): boolean =>
+    KATAKANA.test(inside) && KATAKANA.test(outside);
+  return (
+    joined(part.charAt(0), text.charAt(at - 1)) ||
+    joined(part.charAt(part.length - 1), text.charAt(at + part.length))
+  );
+}
+
 /** 取来改过字的译文：照 edits 改原译文，结果要和词条一致。 */
 function editedProblem(text: string, source: object, upstream: Upstream): string | null {
   const from: unknown = Reflect.get(source, 'from');
@@ -156,6 +169,9 @@ function editedProblem(text: string, source: object, upstream: Upstream): string
   for (const [before, after] of edits) {
     if (!changed.includes(before)) {
       return `${String(key)} 的原译文里没有要改的「${before}」：${changed}`;
+    }
+    if (cutsKatakana(changed, before)) {
+      return `${String(key)} 要改的「${before}」是更长的片假名词的一部分：${changed}`;
     }
     changed = changed.replace(before, () => after);
   }

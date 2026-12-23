@@ -13,7 +13,7 @@ export default {
     known: 'これは{item}だ。',
     tightens: '{item} があなたの指を痛いくらい締め付けた',
     broken: '壊れた{item}',
-    unknownName: '{gem} 指輪',
+    unknownName: '{gem}の指輪',
     unknownInfo:
       'この金属の環は暗闇で輝く大きな {gem} の宝石で飾られている。身につけるとどんな効果があるのかは、誰にもわからない。',
     onFinger: '{desc}\n\n{name}を指にはめている。',

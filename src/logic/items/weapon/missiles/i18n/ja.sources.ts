@@ -31,7 +31,16 @@ export default {
     reason: '把 MissileWeapon_Info1 几段拼成整句',
   },
   'MissileWeapon.encumbered': ['remixed', 'MissileWeapon_Info2'],
-  'MissileWeapon.strong': ['remixed', 'MissileWeapon_Info3'],
+  'MissileWeapon.strong': {
+    from: ['remixed', 'MissileWeapon_Info3'],
+    edits: [
+      [
+        'あなたの力が十分なので、この %s のダメージが増加する。',
+        'あなたの力が有り余っているため、この {name} のダメージが増加する。',
+      ],
+    ],
+    reason: '对着英文复读后改正，统一用字、标点和术语',
+  },
   'MissileWeapon.held': { from: ['remixed', 'MissileWeapon_Info4'], reason: '只差引号和空白' },
   'Shuriken.name': ['shattered', 'items.weapon.missiles.shuriken.name'],
   'Tamahawk.name': ['remixed', 'Tamahawk_Name'],

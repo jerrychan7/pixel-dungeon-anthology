@@ -43,7 +43,7 @@ export default {
   },
   Sungrass: {
     name: '太陽草',
-    desc: '太陽草は、その樹液にヒー指輪効果があることで有名だ。',
+    desc: '太陽草は、その樹液にヒーリング効果があることで有名だ。',
   },
   SungrassHealth: {
     name: '草木の治癒',

@@ -8,7 +8,16 @@ export default {
   'BadgesList.title': ['shattered', 'windows.wndjournal$badgestab.title'],
   'WndBag.backpack': ['shattered', 'items.bags.bag.name'],
   'WndBlacksmith.name': ['remixed', 'Journal_Troll'],
-  'WndBlacksmith.prompt': ['remixed', 'WndBlacksmith_Prompt'],
+  'WndBlacksmith.prompt': {
+    from: ['remixed', 'WndBlacksmith_Prompt'],
+    edits: [
+      [
+        '好吧，交易要一諾千金，我能幫你把2件相同的物品合成為一件更好品質的。',
+        '好吧，說話算話，俺能幫你做的是：把2件物品重鑄成1件品質更好的。',
+      ],
+    ],
+    reason: '对着英文复读后改正，统一用字、标点和术语',
+  },
   'WndBlacksmith.select': ['remixed', 'WndBlacksmith_Select'],
   'WndBlacksmith.reforge': ['shattered', 'windows.wndblacksmith$wndreforge.reforge'],
   'WndChallenges.title': ['shattered', 'windows.wndchallenges.title'],
@@ -58,11 +67,19 @@ export default {
   },
   'WndRanking.error': ['shattered', 'windows.wndranking.error'],
   'WndSettings.label': ['shattered', 'scenes.titlescene.settings'],
-  'WndSettings.defaultZoom': ['remixed', 'WndSettings_ZoomDef'],
+  'WndSettings.defaultZoom': {
+    from: ['remixed', 'WndSettings_ZoomDef'],
+    edits: [['默認', '預設']],
+    reason: '对着英文复读后改正，统一用字、标点和术语',
+  },
   'WndSettings.scaleUp': {
     own: '本项目自写的文字：remixed 的「平滑界面」和这个开关的效果（把界面放大）不符',
   },
-  'WndSettings.immersive': ['remixed', 'WndSettings_Immersive'],
+  'WndSettings.immersive': {
+    from: ['remixed', 'WndSettings_Immersive'],
+    edits: [['沈浸', '沉浸']],
+    reason: '对着英文复读后改正，统一用字、标点和术语',
+  },
   'WndSettings.brightness': ['shattered', 'windows.wndsettings$displaytab.brightness'],
   'WndSettings.quickslot': ['remixed', 'WndSettings_SecondQuickslot'],
   'WndSettings.music': ['remixed', 'WndSettings_Music'],

@@ -19,7 +19,7 @@ export default {
     name: '弾性の {item}',
   },
   Displacement: {
-    name: '退去する{item}',
+    name: '転移の{item}',
   },
   Entanglement: {
     name: '絡み根の{item}',
@@ -38,7 +38,7 @@ export default {
   },
   Viscosity: {
     name: '遅延の{item}',
-    status: '{damage}ダメージ遅延された',
+    status: '遅延ダメージ{damage}',
     deferred: '遅延ダメージ（{damage}）',
     killed: '粘着の刻印に殺された...',
   },

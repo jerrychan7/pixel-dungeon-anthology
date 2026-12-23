@@ -10,8 +10,11 @@ export default {
   'Ring.tightens': ['remixed', 'Ring_Info2'],
   'Ring.unknownName': {
     from: ['remixed', 'Ring_Name'],
-    edits: [['%s リング', '{gem} 指輪']],
-    reason: '按术语表统一称呼和写法',
+    edits: [
+      ['%s リング', '{gem} 指輪'],
+      ['} ', '}の'],
+    ],
+    reason: '按术语表统一称呼和写法；对着英文复读后改正，统一用字、标点和术语',
   },
   'Ring.unknownInfo': ['remixed', 'Ring_Info'],
   'Ring.lurking': {
