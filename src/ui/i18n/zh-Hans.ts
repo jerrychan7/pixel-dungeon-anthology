@@ -59,6 +59,7 @@ export default {
     unsupported: '这个浏览器玩不了。',
     unsupportedDetail:
       '浏览器不支持存档要用的功能（navigator.locks 和 IndexedDB）。浏览器太旧，或者网址是局域网里的 http 地址时会这样：要用 https 或者 localhost 打开。',
+    tooOldDetail: '浏览器太旧了，请更新，或者换一个浏览器。',
     readSaves: '读存档失败。',
     openElsewhere: '游戏已经在另一个标签页里打开。关掉那一个，再点重试。',
     images: '图片没有载入成功。重试不行的话，请刷新页面。',

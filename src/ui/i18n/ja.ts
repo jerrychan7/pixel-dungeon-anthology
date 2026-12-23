@@ -59,6 +59,7 @@ export default {
     unsupported: 'このブラウザではゲームを実行できません。',
     unsupportedDetail:
       '保存に必要な機能（navigator.locks と IndexedDB）がブラウザにありません。ブラウザが古い場合や、LAN内の http アドレスから開いた場合に起こります。https か localhost を使ってください。',
+    tooOldDetail: 'ブラウザが古すぎます。更新するか、別のブラウザを使ってください。',
     readSaves: 'セーブデータを読み込めませんでした。',
     openElsewhere:
       'ゲームは別のタブで開かれています。そのタブを閉じてから「再試行」を押してください。',

@@ -70,6 +70,7 @@ export default {
   'Failure.startFailed': { own: '自译，未经母语者审校' },
   'Failure.unsupported': { own: '自译，未经母语者审校' },
   'Failure.unsupportedDetail': { own: '自译，未经母语者审校' },
+  'Failure.tooOldDetail': { own: '自译，未经母语者审校' },
   'Failure.readSaves': { own: '自译，未经母语者审校' },
   'Failure.openElsewhere': { own: '自译，未经母语者审校' },
   'Failure.images': { own: '自译，未经母语者审校' },

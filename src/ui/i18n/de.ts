@@ -60,6 +60,7 @@ export default {
     unsupported: 'Dieser Browser kann das Spiel nicht ausführen.',
     unsupportedDetail:
       'Dem Browser fehlen Funktionen, die das Speichern braucht (navigator.locks und IndexedDB). Das passiert, wenn der Browser zu alt ist oder das Spiel über eine http-Adresse im lokalen Netz geöffnet wird: Nutze https oder localhost.',
+    tooOldDetail: 'Dieser Browser ist zu alt. Bitte aktualisiere ihn oder nutze einen anderen.',
     readSaves: 'Spielstände konnten nicht gelesen werden.',
     openElsewhere:
       'Das Spiel ist schon in einem anderen Tab geöffnet. Schließe diesen und drücke „Erneut versuchen“.',

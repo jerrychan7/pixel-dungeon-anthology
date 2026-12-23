@@ -3,6 +3,7 @@
 import { AtlasError } from '@platform/atlas-images';
 import { UnsupportedBrowserError } from '@platform/SaveOpener';
 import { SaveOpenError, SaveSlowError } from '@platform/SaveStorage';
+import { NoCompressionError } from '@shared/encode-png';
 import { RendererUnavailableError } from '@render/Renderer';
 import { ImageLoadError } from '@render/textures/ImageStore';
 import { t } from './i18n';
@@ -31,6 +32,9 @@ const seeConsole = () => t('Failure.seeConsole');
 export function errorDetail(error: unknown): Text | null {
   if (error instanceof UnsupportedBrowserError) {
     return () => t('Failure.unsupportedDetail');
+  }
+  if (error instanceof NoCompressionError) {
+    return () => t('Failure.tooOldDetail');
   }
   if (error instanceof RendererUnavailableError) {
     return () => t('Failure.webgl2');

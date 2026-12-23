@@ -60,6 +60,8 @@ export default {
     unsupported: 'Ce navigateur ne peut pas lancer le jeu.',
     unsupportedDetail:
       'Il manque au navigateur des fonctions nécessaires à la sauvegarde (navigator.locks et IndexedDB). Cela arrive quand le navigateur est trop ancien, ou quand le jeu est ouvert depuis une adresse http sur un réseau local : utilisez https ou localhost.',
+    tooOldDetail:
+      'Ce navigateur est trop ancien. Veuillez le mettre à jour ou en utiliser un autre.',
     readSaves: 'Impossible de lire les sauvegardes.',
     openElsewhere:
       'Le jeu est déjà ouvert dans un autre onglet. Fermez-le, puis appuyez sur « Réessayer ».',

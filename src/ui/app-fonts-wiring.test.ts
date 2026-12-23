@@ -1,6 +1,8 @@
-// App.tsx 里载字体要等语言定下来，按定下来的语言载。这里拿到它交给启动流程的 loadImages 直接调用。新写的。
+// App.tsx 交给启动流程的几个步骤：这里拿到以后直接调用。载字体要等语言定下来，按定下来的语言载；
+// 打开存档以前要检查浏览器。新写的。
 
 import { expect, test, vi } from 'vitest';
+import { NoCompressionError } from '@shared/encode-png';
 import type { StartupSteps } from './startup';
 
 const mocks = vi.hoisted(() => {
@@ -17,6 +19,7 @@ const mocks = vi.hoisted(() => {
       settle(code);
     },
     steps,
+    openBrowserSaves: vi.fn(() => Promise.resolve(null)),
     loadUiFonts: vi.fn(() => () => Promise.resolve()),
   };
 });
@@ -29,6 +32,7 @@ vi.mock('./startup', () => ({
   },
   failed: () => null,
 }));
+vi.mock('@platform/browser-saves', () => ({ openBrowserSaves: mocks.openBrowserSaves }));
 vi.mock('./language-session', () => ({
   languageReady: () => mocks.ready,
   setSaveFlush: () => {},
@@ -71,5 +75,14 @@ test('语言定下来就载字体，按定下来的语言载，不等图片', { 
   // 图片重试时不再下一遍字体。
   await mocks.steps[0]?.loadImages(() => {});
   expect(mocks.loadUiFonts).toHaveBeenCalledOnce();
+  vi.unstubAllGlobals();
+});
+
+test('没有 CompressionStream 时打开存档这一步就抛错，不碰存档', async () => {
+  vi.stubGlobal('CompressionStream', undefined);
+
+  await expect(mocks.steps[0]?.openSaves()).rejects.toBeInstanceOf(NoCompressionError);
+
+  expect(mocks.openBrowserSaves).not.toHaveBeenCalled();
   vi.unstubAllGlobals();
 });

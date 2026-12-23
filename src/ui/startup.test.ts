@@ -1,6 +1,6 @@
 import { beforeEach, expect, test, vi, type Mock } from 'vitest';
 import { UnsupportedBrowserError } from '@platform/SaveOpener';
-import { NoCompressionError, requireCompression } from '@shared/encode-png';
+import { NoCompressionError } from '@shared/encode-png';
 import { createStartup, SLOW_MS, type StartupState, type StartupSteps } from './startup';
 
 let states: StartupState[];
@@ -129,19 +129,13 @@ test('很久没有结果时提示，不另开一次读取，有结果以后照�
 });
 
 test('浏览器没有 CompressionStream 时归到浏览器不支持，不能重试', async () => {
-  vi.stubGlobal('CompressionStream', undefined);
-  openSaves.mockImplementationOnce(async () => {
-    requireCompression();
-    return 'saves';
-  });
+  openSaves.mockRejectedValueOnce(new NoCompressionError('缺接口'));
 
   await start()();
 
-  expect(openSaves).toHaveBeenCalledOnce();
-  await expect(openSaves.mock.results[0]?.value).rejects.toBeInstanceOf(NoCompressionError);
   const state = last();
   expect(state).toMatchObject({ phase: 'failed', retry: false });
   expect(state?.phase === 'failed' ? state.message() : '').toContain("can't run");
+  expect(state?.phase === 'failed' ? state.detail?.() : '').toContain('too old');
   expect(loadImages).not.toHaveBeenCalled();
-  vi.unstubAllGlobals();
 });
