@@ -20,6 +20,14 @@ const fetchUrl = async (url: string): Promise<ArrayBuffer> => {
 const load = createSoundFetcher({
   inline: {},
   fetchFile: (name) => fetchUrl(`${import.meta.env.BASE_URL}${ASSET_PATH}${name}`),
+  fetchStream: async (name) => {
+    const url = `${import.meta.env.BASE_URL}${ASSET_PATH}${name}`;
+    const response = await fetch(url, { cache: 'no-store' });
+    if (!response.ok || response.body === null) {
+      throw new Error(`取不到 ${url}：${response.status}`);
+    }
+    return response.body;
+  },
   beforeRetry: () => Promise.resolve(),
 });
 
@@ -33,6 +41,43 @@ const report = (line: string): void => {
 };
 
 const context = new AudioContext();
+
+/** 解码期间主线程上一个接一个排任务，返回两次之间最长的间隔。画面要在这些间隔里画。 */
+async function longestStall<T>(work: Promise<T>): Promise<[T, number]> {
+  let running = true;
+  let longest = 0;
+  let last = performance.now();
+  const channel = new MessageChannel();
+  channel.port1.addEventListener('message', () => {
+    const now = performance.now();
+    longest = Math.max(longest, now - last);
+    last = now;
+    if (running) {
+      channel.port2.postMessage(null);
+    }
+  });
+  channel.port1.start();
+  channel.port2.postMessage(null);
+  const result = await work;
+  running = false;
+  return [result, Math.max(longest, performance.now() - last)];
+}
+
+// 第一件事：和页面一样一次全部解码，量时间、主线程停顿和解出来占的内存。
+{
+  const names = Object.keys(SOURCES).map((path) => path.slice(path.lastIndexOf('/') + 1));
+  const contents = await Promise.all(names.map((name) => load(name)));
+  const started = performance.now();
+  const [buffers, stall] = await longestStall(
+    Promise.all(contents.map((content) => context.decodeAudioData(content))),
+  );
+  const elapsed = performance.now() - started;
+  const memory = buffers.reduce((sum, b) => sum + b.length * b.numberOfChannels * 4, 0);
+  report(
+    `${names.length} 个声音；全部解码 ${elapsed.toFixed(0)} ms，主线程最长停顿 ${stall.toFixed(0)} ms，` +
+      `采样占 ${(memory / 1024 / 1024).toFixed(2)} MiB（${context.sampleRate} Hz）`,
+  );
+}
 
 function same(a: AudioBuffer, b: AudioBuffer): boolean {
   if (
@@ -53,26 +98,13 @@ function same(a: AudioBuffer, b: AudioBuffer): boolean {
   return true;
 }
 
-const names: string[] = [];
 let failed = 0;
 for (const [path, url] of Object.entries(SOURCES)) {
   const name = path.slice(path.lastIndexOf('/') + 1);
-  names.push(name);
   const whole = await context.decodeAudioData(await fetchUrl(url));
   if (!same(whole, await context.decodeAudioData(await load(name)))) {
     failed += 1;
     report(`不同：${name}`);
   }
 }
-
-// 和页面一样一次全部解码，量时间和解出来占的内存。
-const contents = await Promise.all(names.map((name) => load(name)));
-const started = performance.now();
-const buffers = await Promise.all(contents.map((content) => context.decodeAudioData(content)));
-const elapsed = performance.now() - started;
-const memory = buffers.reduce((sum, b) => sum + b.length * b.numberOfChannels * 4, 0);
-report(
-  `${names.length} 个声音；全部解码 ${elapsed.toFixed(0)} ms，` +
-    `采样占 ${(memory / 1024 / 1024).toFixed(2)} MiB（${context.sampleRate} Hz）`,
-);
 report(`失败 ${failed} 项`);

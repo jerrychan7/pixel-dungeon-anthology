@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, test } from 'vitest';
 import { Assets } from '../../../src/content/Assets.ts';
-import { readSoundPack, SOUND_PACK } from '../../../src/shared/sound-pack.ts';
+import { PACK_ORDER, readSoundPack, SOUND_PACK } from '../../../src/shared/sound-pack.ts';
 import { looseSounds, soundPack } from './audio.ts';
 import { ORIGINAL_ASSETS } from './original.ts';
 
@@ -11,12 +11,15 @@ test('46 个短声音拼成一个包，每一段和源文件逐字节相同', as
 
   expect([...outputs.keys()]).toEqual([`original-assets/${SOUND_PACK}`]);
   const pack = outputs.get(`original-assets/${SOUND_PACK}`) ?? Buffer.alloc(0);
-  const entries = readSoundPack(Uint8Array.from(pack).buffer);
-  expect(entries.size).toBe(46);
-  for (const [name, [start, length]] of entries) {
+  const names: string[] = [];
+  await readSoundPack(new Blob([Uint8Array.from(pack)]).stream(), (name, content) => {
+    names.push(name);
     const source = readFileSync(join(ORIGINAL_ASSETS, name));
-    expect(pack.subarray(start, start + length).equals(source), name).toBe(true);
-  }
+    expect(Buffer.from(content).equals(source), name).toBe(true);
+  });
+  expect(names).toHaveLength(46);
+  // 排序表里的名字写错了会悄悄排到后面去。
+  expect(names.slice(0, PACK_ORDER.length)).toEqual(PACK_ORDER);
   await expect(soundPack().generate()).resolves.toEqual(outputs);
 });
 

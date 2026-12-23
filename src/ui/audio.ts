@@ -23,16 +23,31 @@ import clickSound from '../../assets/original/pixel-dungeon/snd_click.mp3?inline
 const RETRY_MS = 2000;
 const INLINE = { [Assets.SND_CLICK]: clickSound };
 
+async function request(name: string): Promise<Response> {
+  const response = await fetch(`${import.meta.env.BASE_URL}${ASSET_PATH}${name}`);
+  if (!response.ok) {
+    throw new Error(`取不到 ${name}：${response.status}`);
+  }
+  return response;
+}
+
+// 短声音还没下完时，单独下载的曲子等它下完或失败再下：网速慢时两边抢带宽，声音和曲子都晚。
+// 只耽误还没开始下的曲子，正在放的不受影响。
+let soundsSettled: Promise<unknown> = Promise.resolve();
+// 页面启动时还没开始下声音包，先拦住曲子，下完由它放行。
+let releaseMusic: () => void = () => {};
+
 const output = new WebAudioOutput({
   createContext: () => new AudioContext(),
   fetchFile: createSoundFetcher({
     inline: INLINE,
     fetchFile: async (name) => {
-      const response = await fetch(`${import.meta.env.BASE_URL}${ASSET_PATH}${name}`);
-      if (!response.ok) {
-        throw new Error(`取不到 ${name}：${response.status}`);
-      }
-      return response.arrayBuffer();
+      await soundsSettled;
+      return (await request(name)).arrayBuffer();
+    },
+    fetchStream: async (name) => {
+      const response = await request(name);
+      return response.body ?? new Blob([await response.arrayBuffer()]).stream();
     },
     beforeRetry: () => new Promise((resolve) => setTimeout(resolve, RETRY_MS)),
   }),
@@ -52,7 +67,7 @@ export function soundNames(): string[] {
 export function setSoundEffects(on: boolean): void {
   sample.enable(on);
   if (on) {
-    void sample.load(...soundNames());
+    soundsSettled = Promise.all([soundsSettled, sample.load(...soundNames())]);
   }
 }
 
@@ -84,7 +99,7 @@ export function playSceneMusic(scene: keyof typeof SCENE_MUSIC): void {
 /**
  * 页面启动时调用一次，返回停止的函数。先按设置开关两样声音，再放标题页的音乐；
  * 短声音的文件等第一帧画出来以后才下载，不和画面抢，音效关着时不下载。内嵌的点击声不用下载，
- * 马上解码，第一次点击就能响。
+ * 马上解码，第一次点击就能响。开着音效时，曲子等短声音下完才下。
  */
 export function startAudio(
   target: Window,
@@ -93,15 +108,19 @@ export function startAudio(
 ): () => void {
   music.enable(settings.music());
   sample.enable(settings.soundFx());
+  if (settings.soundFx()) {
+    soundsSettled = new Promise<void>((resolve) => {
+      releaseMusic = resolve;
+    });
+  }
   const stopListening = output.listen(target, page);
   setSoundPlayer((name, left, right, rate) => sample.play(name, left, right, rate));
   playSceneMusic('title');
   void sample.load(...Object.keys(INLINE));
   let loading = 0;
   const load = () => {
-    if (sample.isEnabled()) {
-      void sample.load(...soundNames());
-    }
+    const loaded = sample.isEnabled() ? sample.load(...soundNames()) : Promise.resolve();
+    void loaded.then(releaseMusic);
   };
   // 第二次回调时第一帧已经画出来了。
   loading = target.requestAnimationFrame(() => {
@@ -111,6 +130,7 @@ export function startAudio(
   return () => {
     target.cancelAnimationFrame(loading);
     setSoundPlayer(() => {});
+    releaseMusic();
     music.mute();
     sample.reset();
     stopListening();

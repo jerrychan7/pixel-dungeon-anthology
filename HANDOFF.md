@@ -51,7 +51,7 @@
 
 ## 声音包
 
-46 个短声音打包时拼成 `original-assets/sounds.pack`，做法、核对页和量到的时间见 `docs/architecture/tech-stack.md`「声音」。在分支 `audio-pack` 上（从 `assets-source` 开出），写这份时还没有合并。慢速网络下音效可用的时间没有变短，想改善可以让主题曲等声音包下完再下。
+46 个短声音打包时拼成 `original-assets/sounds.pack`，做法、核对页和量到的时间见 `docs/architecture/tech-stack.md`「声音」。在分支 `audio-pack` 上（从 `assets-source` 开出），写这份时还没有合并。走路声和攻击声在量过的各种网络下都比拼包前早能放。
 
 ## 原版素材和大图
 
