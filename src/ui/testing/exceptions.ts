@@ -1,65 +1,106 @@
-// 通用检查报出来、但本来就该这样的地方。每一条写清楚原因；是毛病的要修，不往这里加。新写的。
+// 通用检查报出来、但本来就该这样的地方。是毛病的要修，不往这里加。
+// 每一条写到具体的屏、尺寸、语言、元素，被盖住的还要写盖住它的是什么。新写的。
 
+import type { LanguageCode } from '@shared/languages';
 import type { CheckName, Problem } from './checks';
 
 export interface Where {
   readonly screen: string;
   readonly size: string;
-  readonly code: string;
+  readonly code: LanguageCode;
 }
 
 interface Exception {
   readonly check: CheckName;
-  readonly screen: RegExp;
-  readonly element: RegExp;
-  readonly size?: RegExp;
-  readonly code?: RegExp;
+  readonly screens: readonly string[];
+  readonly sizes: readonly string[];
+  /** 'any' 只给和文字无关的装饰图 */
+  readonly codes: readonly LanguageCode[] | 'any';
+  /** 出问题的元素要匹配的 CSS 选择器 */
+  readonly element: string;
+  /** 元素上的文字 */
+  readonly text?: RegExp;
+  /** 被盖住时：盖住它的元素要匹配的选择器 */
+  readonly by?: string;
+  /** 横向放不下时：伸出去的是什么，整个匹配 */
+  readonly sticking?: string;
   readonly reason: string;
 }
+
+const PHONES = ['320×568@2', '390×844@3'];
+const TITLE_SCREENS = ['标题页', '标题页加语言没载到的提示', '标题页加离开地牢带回的话'];
 
 const EXCEPTIONS: readonly Exception[] = [
   {
     check: 'covered',
-    screen: /选格子的提示/,
-    element: /^button\.pd-tag/,
-    size: /^(320×568|390×844)/,
+    screens: ['地牢界面加选格子的提示'],
+    sizes: PHONES,
+    codes: ['de', 'en', 'es', 'fr', 'ko', 'pt-BR', 'ru'],
+    element: 'button.pd-tag:has(.pd-tag-target)',
+    by: '.pd-toast',
     reason:
       '原版 GameScene.prompt 把提示条放在离屏幕底 60 处，最后加进场景，本来就盖在 AttackIndicator 上面。' +
       '手机竖屏上提示条宽到右边时盖住攻击按钮一角。',
   },
   {
     check: 'text',
-    screen: /^标题页/,
-    element: /^button\.pd-dashboard-item/,
-    reason:
-      '原版 DashboardItem 的名字居中在图下面，没有外框，比图宽的名字伸到两边。叠到旁边名字上会另外报。',
+    screens: TITLE_SCREENS,
+    sizes: ['390×844@3', '844×390@3'],
+    codes: ['es', 'pt-BR'],
+    element: 'button.pd-dashboard-item',
+    text: /^(Clasificación|Classificação)$/,
+    reason: '原版 DashboardItem 的名字居中在图下面，没有外框，比图宽的名字伸到两边。',
   },
   {
     check: 'text',
-    screen: /^选职业页/,
-    element: /^button\.pd-shield/,
-    reason:
-      '原版 ClassShield 的职业名居中在头像下面，没有外框，长名字伸到两边。叠到旁边名字上会另外报。',
+    screens: ['选职业页，没有存档', '选职业页，有存档', '选职业页，职业没解锁'],
+    sizes: ['390×844@3'],
+    codes: ['fr'],
+    element: 'button.pd-shield',
+    text: /^CHASSERESSE$/,
+    reason: '原版 ClassShield 的职业名居中在头像下面，没有外框，长名字伸到两边。',
   },
   {
     check: 'covered',
-    screen: /^标题页加离开地牢带回的话$/,
-    element: /^button\.pd-dashboard-item/,
-    size: /^320×568/,
+    screens: ['标题页加离开地牢带回的话'],
+    sizes: ['320×568@2'],
+    codes: ['de', 'fr'],
+    element: 'button.pd-dashboard-item',
+    by: 'p.save-warning',
     reason: '最小的屏幕上这句话很高，盖住下面一排图标的上沿。它只在存档失败后出现，可以关掉。',
+  },
+  {
+    check: 'scroll',
+    screens: [...TITLE_SCREENS, '标题页的设置', '语言列表'],
+    sizes: PHONES,
+    codes: 'any',
+    element: '.pd-title-page',
+    sticking: 'span.pd-torches>canvas.pd-torch-canvas',
+    reason: '画火焰的画布比火把大一圈，让火星飞出去；窄屏上画布伸出屏幕两边，页面裁掉它。',
+  },
+  {
+    check: 'scroll',
+    screens: ['排行榜', '排行榜里的数据页', '排行榜里的物品页', '排行榜里的徽章页'],
+    sizes: PHONES,
+    codes: 'any',
+    element: '.pd-page',
+    sticking: 'span.pd-record-shield>span.pd-flare.pd-flare-record',
+    reason: '原版排行榜在每一行的盾牌后面转一圈光芒，靠屏幕左边的那部分在屏幕外面。',
   },
 ];
 
-export function unexpected(at: Where, problems: readonly Problem[]): Problem[] {
-  return problems.filter(
-    (problem) =>
-      !EXCEPTIONS.some(
-        (e) =>
-          e.check === problem.check &&
-          e.screen.test(at.screen) &&
-          e.element.test(problem.element) &&
-          (e.size?.test(at.size) ?? true) &&
-          (e.code?.test(at.code) ?? true),
-      ),
+function matches(e: Exception, at: Where, problem: Problem): boolean {
+  return (
+    e.check === problem.check &&
+    e.screens.includes(at.screen) &&
+    e.sizes.includes(at.size) &&
+    (e.codes === 'any' || e.codes.includes(at.code)) &&
+    problem.target.matches(e.element) &&
+    (e.text?.test(problem.target.textContent) ?? true) &&
+    (e.by === undefined || problem.by?.closest(e.by) != null) &&
+    (e.sticking === undefined || problem.sticking === e.sticking)
   );
 }
+
+export const unexpected = (at: Where, problems: readonly Problem[]): Problem[] =>
+  problems.filter((problem) => !EXCEPTIONS.some((e) => matches(e, at, problem)));

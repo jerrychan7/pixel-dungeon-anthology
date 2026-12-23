@@ -13,6 +13,7 @@ import { windowContent } from '../DungeonUi';
 import { setFontLanguage } from '../font-language';
 import { createSession } from '../game-session';
 import { createHud } from '../hud/hud-state';
+import { listenToLog, wipeLog } from '../hud/log-store';
 import { Hud } from '../hud/Hud';
 import { fitPageScale } from '../page-scale';
 import { keepTextSharp } from '../snap-text';
@@ -78,6 +79,10 @@ function prepare(): void {
   style.textContent = chromeCss();
   document.head.append(style);
   keepTextSharp();
+  // 转动和淡入淡出停在起点：查的时候转到哪个角度不固定，结果会时好时坏。
+  const still = document.createElement('style');
+  still.textContent = '*, *::before, *::after { animation: none !important; }';
+  document.head.append(still);
 }
 
 /**
@@ -118,6 +123,8 @@ export function show(ui: () => JSX.Element): HTMLElement {
 export function startGame() {
   const play = new Play(1);
   play.start('WARRIOR');
+  wipeLog();
+  onCleanUp(listenToLog());
   const session = createSession({
     queries: GameQueries,
     input: GameInput,

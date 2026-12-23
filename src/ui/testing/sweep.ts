@@ -6,6 +6,7 @@ import type { LanguageCode } from '@shared/languages';
 import type { Problem } from './checks';
 import { cleanUp, COMPLETE_LANGUAGES } from './env';
 import { unexpected } from './exceptions';
+import { COMPONENTS } from './components';
 import { SCREENS } from './screens';
 import { sizeName, type Viewport } from './viewports';
 
@@ -26,10 +27,25 @@ export function sweep(
     await prepare(code);
     const found: string[] = [];
     for (const screen of SCREENS) {
-      await screen.show(viewport, code);
-      const at = { screen: screen.name, size, code };
-      found.push(...unexpected(at, check()).map((p) => `${screen.name}｜${p.element} ${p.detail}`));
-      cleanUp();
+      // 一屏摆不出来不挡住后面的屏，和查出的问题一起报。
+      try {
+        await screen.show(viewport, code);
+        for (const name of screen.covers) {
+          if (document.querySelector(COMPONENTS[name]) === null) {
+            found.push(`${screen.name}｜没有摆出 ${name}：页面上找不到 ${COMPONENTS[name]}`);
+          }
+        }
+        const at = { screen: screen.name, size, code };
+        found.push(
+          ...unexpected(at, check()).map(
+            (p) => `${screen.name}｜${p.check}｜${p.element} ${p.detail}`,
+          ),
+        );
+      } catch (error) {
+        found.push(`${screen.name}｜摆这一屏时抛错：${String(error)}`);
+      } finally {
+        cleanUp();
+      }
     }
     expect(found).toEqual([]);
   });

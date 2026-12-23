@@ -1,12 +1,18 @@
 // 不针对某个旧问题的版面检查：任何页面、窗口摆出来以后都能跑。返回发现的问题，空数组就是没有。新写的。
 
-export type CheckName = 'scroll' | 'covered' | 'outside' | 'text' | 'word';
+export type CheckName = 'scroll' | 'covered' | 'outside' | 'text' | 'overlap' | 'clipped' | 'word';
 
 export interface Problem {
   readonly check: CheckName;
   /** 出问题的元素，写成 标签.类名「开头的文字」 */
   readonly element: string;
   readonly detail: string;
+  /** 出问题的元素本身，例外按它匹配 */
+  readonly target: Element;
+  /** 被盖住时，点到的那个元素 */
+  readonly by?: Element;
+  /** 横向放不下时，伸出去的是什么 */
+  readonly sticking?: string;
 }
 
 const shown = (element: Element): boolean => {
@@ -23,11 +29,12 @@ export function describeElement(element: Element): string {
 const box = ({ x, y, width, height }: DOMRect): string =>
   [x, y, width, height].map((v) => +v.toFixed(1)).join(',');
 
-const problem = (check: CheckName, element: Element, detail: string): Problem => ({
-  check,
-  element: describeElement(element),
-  detail,
-});
+const problem = (
+  check: CheckName,
+  target: Element,
+  detail: string,
+  more: Pick<Problem, 'by' | 'sticking'> = {},
+): Problem => ({ check, element: describeElement(target), detail, target, ...more });
 
 function textNodes(element: Element): Text[] {
   const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
@@ -47,24 +54,80 @@ function rectsOf(node: Text, start = 0, end = node.length): DOMRect[] {
   return [...range.getClientRects()];
 }
 
+// 只给读屏软件的文字和量日志行数用的元素本来就看不见，不查。
+const UNSEEN = '.pd-visually-hidden, .pd-log-probe';
+
+// 画布、图片、输入框里面的东西不是页面内容，它们的固有大小比显示大小大不算。
+const REPLACED = 'canvas, img, input, svg, video';
+
+// 元素自己画不画东西：有字、是画布或图，或者有背景、边框。只用来摆放别的元素的空盒子伸出去看不见。
+function paints(element: Element): boolean {
+  if (element.matches(REPLACED)) {
+    return true;
+  }
+  if ([...element.childNodes].some((n) => n instanceof Text && n.data.trim() !== '')) {
+    return true;
+  }
+  const style = getComputedStyle(element);
+  return (
+    style.backgroundImage !== 'none' ||
+    !/^(transparent|rgba\(0, 0, 0, 0\))?$/.test(style.backgroundColor) ||
+    !/^(none)?$/.test(style.borderStyle)
+  );
+}
+
+const plainName = (element: Element): string => describeElement(element).replace(/「.*/su, '');
+
+// 左右伸到区域外面的最外层的画得出东西的元素，写成 父元素>它自己（各是 标签.类名）；没有时返回空字符串。按画出来的位置算，
+// 里面另有一层裁掉或滚动的，归那一层管。
+// 不能只比 scrollWidth 和 clientWidth：这个引擎算 scrollWidth 时不计 translate，居中用
+// translate: -50% 的元素会被当成伸出去半个。
+function sticking(area: Element): string {
+  // 内容区从左边框里面算起。
+  const left = area.getBoundingClientRect().left + area.clientLeft;
+  const limit = left + area.clientWidth;
+  const names: string[] = [];
+  const walk = (element: Element): void => {
+    for (const child of element.children) {
+      const r = child.getBoundingClientRect();
+      // 超出不到 1 像素的是文字对齐挪出来的。
+      const out = r.width > 0 && (r.left < left - 1 || r.right > limit + 1);
+      if (out && child.closest(UNSEEN) === null && paints(child)) {
+        names.push(`${plainName(element)}>${plainName(child)}`);
+      } else if (getComputedStyle(child).overflowX === 'visible') {
+        walk(child);
+      }
+    }
+  };
+  walk(area);
+  return [...new Set(names)].toSorted((a, b) => a.localeCompare(b)).join(' ');
+}
+
 /**
- * 不该出现的滚动条：任何能滚动的区域都不应当能横向滚动；竖向只多出一两个像素也算，那是排版误差，
- * 不是内容真的放不下。
+ * 横向放不下：能滚动的区域出现横向滚动条，裁掉超出部分的区域把内容裁掉了，都算。
+ * 竖向只查滚动条：只多出一两个像素的是排版误差，不是内容真的放不下。
  */
 export function scrollbars(root: Element = document.body): Problem[] {
-  return [...root.querySelectorAll('*')].filter(shown).flatMap((element) => {
-    const { overflowX, overflowY } = getComputedStyle(element);
-    const found: Problem[] = [];
-    if (/auto|scroll/.test(overflowX) && element.scrollWidth > element.clientWidth) {
-      const detail = `能横向滚动：内容宽 ${element.scrollWidth}，可见 ${element.clientWidth}`;
-      found.push(problem('scroll', element, detail));
-    }
-    const extra = element.scrollHeight - element.clientHeight;
-    if (/auto|scroll/.test(overflowY) && extra > 0 && extra <= 2) {
-      found.push(problem('scroll', element, `竖向只多出 ${extra} 像素也出滚动条`));
-    }
-    return found;
-  });
+  return [...root.querySelectorAll('*')]
+    .filter(
+      (element) => shown(element) && !element.matches(REPLACED) && element.closest(UNSEEN) === null,
+    )
+    .flatMap((element) => {
+      const { overflowX, overflowY } = getComputedStyle(element);
+      const found: Problem[] = [];
+      const wider = element.scrollWidth > element.clientWidth;
+      const out = overflowX === 'visible' ? '' : sticking(element);
+      // 能滚动的区域另外还看有没有滚动条（裸文字撑宽的没有伸出的元素）。
+      if (out !== '' || (/auto|scroll/.test(overflowX) && wider)) {
+        const detail = `横向放不下：内容宽 ${element.scrollWidth}，可见 ${element.clientWidth}`;
+        found.push(problem('scroll', element, `${detail}，伸出的是 ${out}`, { sticking: out }));
+      }
+      const extra = element.scrollHeight - element.clientHeight;
+      if (/auto|scroll/.test(overflowY) && extra > 0 && extra <= 2) {
+        found.push(problem('scroll', element, `竖向只多出 ${extra} 像素也出滚动条`));
+      }
+      return found;
+    });
 }
 
 // 有模态窗口开着时，只有最上面那个窗口里的东西能点。
@@ -72,33 +135,37 @@ function reachable(root: Element): Element {
   return [...root.querySelectorAll('dialog')].findLast((dialog) => dialog.open) ?? root;
 }
 
-// 可以滚动的区域里滚到看不见的部分不算超出屏幕。
-function scrolledAway(element: Element): boolean {
+// 元素现在看得到的部分：和每一层能竖向滚动的祖先求交。完全滚出去时返回 null。
+// 只裁掉、不能滚动的祖先不算：被它裁掉是毛病。
+function visiblePart(element: Element): DOMRect | null {
+  let { left, top, right, bottom } = element.getBoundingClientRect();
   for (let at = element.parentElement; at !== null; at = at.parentElement) {
-    const { overflowY } = getComputedStyle(at);
-    if (/auto|scroll/.test(overflowY) && at.scrollHeight > at.clientHeight + 2) {
-      return true;
+    if (/auto|scroll/.test(getComputedStyle(at).overflowY) && at.scrollHeight > at.clientHeight) {
+      const clip = at.getBoundingClientRect();
+      top = Math.max(top, clip.top);
+      bottom = Math.min(bottom, clip.bottom);
     }
   }
-  return false;
+  return bottom - top > 0.5 ? new DOMRect(left, top, right - left, bottom - top) : null;
 }
 
 // 可点的东西：按钮、链接和整行可点的勾选框。
 const CLICKABLE = 'button, a[href], .pd-checkbox';
 
-/** 可点的东西不超出屏幕；要滚动才看得到的不算。 */
+/** 可点的东西看得到的部分不超出屏幕。 */
 export function outside(root: Element = document.body): Problem[] {
-  return [...reachable(root).querySelectorAll(CLICKABLE)]
-    .filter((element) => shown(element) && !scrolledAway(element))
-    .flatMap((element) => {
-      const r = element.getBoundingClientRect();
-      const out =
-        r.left < -0.5 ||
-        r.top < -0.5 ||
-        r.right > window.innerWidth + 0.5 ||
-        r.bottom > window.innerHeight + 0.5;
-      return out ? [problem('outside', element, `超出屏幕 ${box(r)}`)] : [];
-    });
+  return [...reachable(root).querySelectorAll(CLICKABLE)].filter(shown).flatMap((element) => {
+    const r = visiblePart(element);
+    if (r === null) {
+      return [];
+    }
+    const out =
+      r.left < -0.5 ||
+      r.top < -0.5 ||
+      r.right > window.innerWidth + 0.5 ||
+      r.bottom > window.innerHeight + 0.5;
+    return out ? [problem('outside', element, `超出屏幕 ${box(r)}`)] : [];
+  });
 }
 
 // 正中，以及四角往里四分之一处。
@@ -115,7 +182,10 @@ export function covered(root: Element = document.body): Problem[] {
   return [...reachable(root).querySelectorAll(CLICKABLE)]
     .filter((element) => shown(element) && !element.matches(':disabled'))
     .flatMap((element) => {
-      const r = element.getBoundingClientRect();
+      const r = visiblePart(element);
+      if (r === null) {
+        return [];
+      }
       for (const [u, v] of POINTS) {
         const x = r.x + r.width * u;
         const y = r.y + r.height * v;
@@ -126,23 +196,64 @@ export function covered(root: Element = document.body): Problem[] {
         if (hit === null || element.contains(hit)) {
           continue;
         }
-        // 滚动区域里滚到外面的部分，点到的是滚动区域外面的东西。
-        if (scrolledAway(element)) {
-          continue;
-        }
-        return [problem('covered', element, `被 ${describeElement(hit)} 盖住`)];
+        return [problem('covered', element, `被 ${describeElement(hit)} 盖住`, { by: hit })];
       }
       return [];
     });
 }
 
 // 一段一段量不含空白的文字：整段量的话，换行处留在行末的空格也算进宽度，会比看得到的字宽。
-function inkRects(element: Element): DOMRect[] {
-  return textNodes(element).flatMap((node) =>
-    [...node.data.matchAll(/\S+/g)].flatMap((match) =>
-      rectsOf(node, match.index, match.index + match[0].length),
-    ),
+function wordRects(node: Text): DOMRect[] {
+  return [...node.data.matchAll(/\S+/g)].flatMap((match) =>
+    rectsOf(node, match.index, match.index + match[0].length),
   );
+}
+
+const inkRects = (element: Element): DOMRect[] => textNodes(element).flatMap(wordRects);
+
+// 页面上现在画出来的文字节点。
+function visibleText(root: Element): Text[] {
+  return textNodes(reachable(root)).filter((node) => {
+    const parent = node.parentElement;
+    return parent !== null && shown(parent) && parent.closest(UNSEEN) === null;
+  });
+}
+
+// 文字能画到哪里：屏幕以内；横向再和每一层裁掉超出部分或能滚动的祖先求交，竖向只和裁掉的求交。
+function clipOf(element: Element): { left: number; top: number; right: number; bottom: number } {
+  const clip = { left: 0, top: -Infinity, right: window.innerWidth, bottom: Infinity };
+  for (let at: Element | null = element; at !== null; at = at.parentElement) {
+    const { overflowX, overflowY } = getComputedStyle(at);
+    const r = at.getBoundingClientRect();
+    if (overflowX !== 'visible') {
+      clip.left = Math.max(clip.left, r.left);
+      clip.right = Math.min(clip.right, r.right);
+    }
+    if (/hidden|clip/.test(overflowY)) {
+      clip.top = Math.max(clip.top, r.top);
+      clip.bottom = Math.min(clip.bottom, r.bottom);
+    }
+  }
+  return clip;
+}
+
+/** 标题、正文、提示、按钮里的字都不被裁掉，也不伸出屏幕两边。 */
+export function clippedText(root: Element = document.body, slack = 1): Problem[] {
+  return visibleText(root).flatMap((node) => {
+    const parent = node.parentElement;
+    if (parent === null) {
+      return [];
+    }
+    const clip = clipOf(parent);
+    const out = wordRects(node).find(
+      (r) =>
+        r.left < clip.left - slack ||
+        r.right > clip.right + slack ||
+        r.top < clip.top - slack ||
+        r.bottom > clip.bottom + slack,
+    );
+    return out === undefined ? [] : [problem('clipped', parent, `文字 ${box(out)} 被裁掉`)];
+  });
 }
 
 /** 按钮里的文字不伸到按钮外面，两个按钮的文字不叠在一起。slack 是容许的像素数。 */
@@ -179,7 +290,7 @@ export function buttonText(root: Element = document.body, slack = 1): Problem[] 
         ),
       );
       if (overlap) {
-        found.push(problem('text', a.element, `和 ${describeElement(b.element)} 的文字重叠`));
+        found.push(problem('overlap', a.element, `和 ${describeElement(b.element)} 的文字重叠`));
       }
     }
   }
@@ -190,25 +301,24 @@ export function buttonText(root: Element = document.body, slack = 1): Problem[] 
 const WORD =
   /(?:(?![\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ー々])[\p{L}\p{M}\p{N}'’])+/gu;
 
-/** 按钮里的词不从中间断成两行。 */
+/** 词不从中间断成两行，标题和正文也一样。 */
 export function brokenWords(root: Element = document.body): Problem[] {
-  return [...reachable(root).querySelectorAll('button, .pd-checkbox')]
-    .filter(shown)
-    .flatMap((element) =>
-      textNodes(element).flatMap((node) =>
-        [...node.data.matchAll(WORD)].flatMap((match) => {
-          const rects = rectsOf(node, match.index, match.index + match[0].length).filter(
-            (r) => r.width > 0,
-          );
-          const lines = new Set(rects.map((r) => Math.round(r.top)));
-          return lines.size > 1 ? [problem('word', element, `「${match[0]}」断成两行`)] : [];
-        }),
-      ),
-    );
+  return visibleText(root).flatMap((node) =>
+    [...node.data.matchAll(WORD)].flatMap((match) => {
+      const rects = rectsOf(node, match.index, match.index + match[0].length).filter(
+        (r) => r.width > 0,
+      );
+      const lines = new Set(rects.map((r) => Math.round(r.top)));
+      const parent = node.parentElement;
+      return lines.size > 1 && parent !== null
+        ? [problem('word', parent, `「${match[0]}」断成两行`)]
+        : [];
+    }),
+  );
 }
 
-/** 版面检查：滚动条、超出屏幕、被盖住。 */
+/** 版面检查：横向放不下和滚动条、超出屏幕、被盖住。 */
 export const layoutProblems = (): Problem[] => [...scrollbars(), ...outside(), ...covered()];
 
-/** 文字检查：伸出按钮、重叠、词中间断开。要载入了项目字体才准。 */
-export const textProblems = (): Problem[] => [...buttonText(), ...brokenWords()];
+/** 文字检查：伸出按钮、重叠、被裁掉、词中间断开。要载入了项目字体才准。 */
+export const textProblems = (): Problem[] => [...buttonText(), ...clippedText(), ...brokenWords()];

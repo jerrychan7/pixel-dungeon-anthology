@@ -6,6 +6,7 @@ import { chapterText, introText } from '@content/story-texts';
 import { Badges } from '@logic/Badges';
 import { HeroSubClass } from '@logic/actors/hero/HeroSubClass';
 import { Dungeon } from '@logic/Dungeon';
+import { GLog } from '@logic/GLog';
 import { GameInput } from '@logic/GameInput';
 import { GameQueries } from '@logic/GameQueries';
 import { Journal } from '@logic/Journal';
@@ -36,12 +37,13 @@ import { SurfaceScene } from '../pages/SurfaceScene';
 import { TitleScene } from '../pages/TitleScene';
 import { setSettingsGame } from '../windows/settings-game';
 import { type Game, onCleanUp, press, setUp, settle, show, showHud, startGame } from './env';
+import type { Component } from './components';
 import type { Viewport } from './viewports';
 
 export interface Screen {
   readonly name: string;
-  /** 这一屏摆出了哪些页面、窗口组件，写源文件名去掉扩展名 */
-  readonly covers: readonly string[];
+  /** 这一屏摆出了哪些组件，见 components.ts。扫描时逐个核对页面上真的有 */
+  readonly covers: readonly Component[];
   readonly show: (viewport: Viewport, code: LanguageCode) => Promise<void> | void;
 }
 
@@ -88,13 +90,13 @@ function unlockBadges(): void {
 
 function page(
   name: string,
-  covers: string,
+  covers: Component | readonly Component[],
   ui: () => JSX.Element,
   options: { prepare?: () => void; after?: () => Promise<void> } = {},
 ): Screen {
   return {
     name,
-    covers: [covers],
+    covers: [covers].flat(),
     async show(viewport, code) {
       (options.prepare ?? outsideDungeon)();
       setUp(viewport, code);
@@ -136,7 +138,7 @@ function rankedGames(): void {
 const rankings = () => <RankingsScene onBack={none} />;
 
 function startScreens(): Screen[] {
-  const open = (name: string, covers: string, after: () => Promise<void>) =>
+  const open = (name: string, covers: Component, after: () => Promise<void>) =>
     page(name, covers, startPage, { prepare: noSave('WARRIOR'), after });
   return [
     page('选职业页，没有存档', 'StartScene', startPage, { prepare: noSave('WARRIOR') }),
@@ -180,8 +182,8 @@ function startScreens(): Screen[] {
 }
 
 function rankingScreens(): Screen[] {
-  const tab = (name: string, index: number): Screen =>
-    page(name, 'WndRanking', rankings, {
+  const tab = (name: string, index: number, more: Component[] = []): Screen =>
+    page(name, ['WndRanking', ...more], rankings, {
       prepare: rankedGames,
       after: async () => {
         await click('.pd-record');
@@ -193,7 +195,7 @@ function rankingScreens(): Screen[] {
     page('排行榜', 'RankingsScene', rankings, { prepare: rankedGames }),
     tab('排行榜里的数据页', 0),
     tab('排行榜里的物品页', 1),
-    tab('排行榜里的徽章页', 2),
+    tab('排行榜里的徽章页', 2, ['BadgesList']),
   ];
 }
 
@@ -212,7 +214,7 @@ function otherPages(): Screen[] {
         await click('.pd-settings button', -1);
       },
     }),
-    page('徽章页', 'BadgesScene', badges, { prepare: earned }),
+    page('徽章页', ['BadgesScene', 'ExitButton'], badges, { prepare: earned }),
     page('徽章说明', 'WndBadge', badges, {
       prepare: earned,
       after: () => click('button.pd-badge-cell'),
@@ -267,23 +269,32 @@ function crowdedHud(game: Game): Game['hud'] {
     hp: 4,
     visibleEnemies: 2,
     canResume: true,
+    gold: 123456,
+    exit: { ...GameQueries.hud().exit, known: true },
     loot: { key: 'item:1', look: { image: 5, glowing: null }, topLeft: '3' },
   };
   const real = { ...GameQueries };
   GameQueries.hud = () => view;
+  GameQueries.heroBuffs = () => [
+    { icon: 1, name: 'buff' },
+    { icon: 2, name: 'buff' },
+  ];
   GameQueries.adjacentEnemies = () => [{ char: 3, look: { kind: 'rat' }, cell: 2 }];
   onCleanUp(() => {
     Object.assign(GameQueries, real);
   });
   frame(() => {
     play.view.notify({ kind: 'heroTurn' });
+    play.view.notify({ kind: 'heroBuffsChanged' });
+    play.view.notify({ kind: 'pickedUp', look: { image: 5, glowing: null } });
+    GLog.w(uiText('App.saveFailed'));
   });
   return hud;
 }
 
 function inDungeon(
   name: string,
-  covers: readonly string[],
+  covers: readonly Component[],
   open: (game: Game, session: Session<WindowContent>) => Promise<void> | void,
   { hud = false }: { hud?: boolean } = {},
 ): Screen {
@@ -300,8 +311,8 @@ function inDungeon(
   };
 }
 
-function window_(name: string, covers: string, data: (game: Game) => WindowData): Screen {
-  return inDungeon(name, [covers], (game, session) => {
+function window_(name: string, covers: Component, data: (game: Game) => WindowData): Screen {
+  return inDungeon(name, [covers, 'WindowHost', 'GameWindow'], (game, session) => {
     const content = data(game);
     session.stack.open({
       label: name,
@@ -495,7 +506,7 @@ function withSettingsGame(): void {
 function menuScreens(): Screen[] {
   const menu = (
     name: string,
-    covers: readonly string[],
+    covers: readonly Component[],
     after: () => Promise<void> = async () => {},
   ) =>
     inDungeon(name, covers, async (_, session) => {
@@ -519,10 +530,36 @@ function menuScreens(): Screen[] {
   ];
 }
 
+// crowdedHud 摆出来的地牢界面上有的组件。
+const CROWDED: readonly Component[] = [
+  'Hud',
+  'StatusPane',
+  'Toolbar',
+  'QuickSlot',
+  'Tag',
+  'AttackIndicator',
+  'DangerIndicator',
+  'LootIndicator',
+  'ResumeButton',
+  'BuffIndicator',
+  'Compass',
+  'GameLog',
+  'GoldIndicator',
+  'PickedUpItem',
+  'status-particles',
+  'hud-sprite',
+];
+
+function die({ hud, frame }: Game): void {
+  frame(() => {
+    hud.handle({ kind: 'gameOver' });
+  });
+}
+
 function hudScreens(): Screen[] {
   const prompt = (name: string, text: () => string): Screen => ({
     name,
-    covers: ['Hud'],
+    covers: ['Hud', 'Toast'],
     async show(viewport, code) {
       const game = startGame();
       setUp(viewport, code);
@@ -531,15 +568,32 @@ function hudScreens(): Screen[] {
     },
   });
   return [
-    inDungeon('地牢界面', ['Hud'], none, { hud: true }),
+    inDungeon('地牢界面', CROWDED, none, { hud: true }),
     prompt('地牢界面加选格子的提示', () => hudText('Toolbar.examinePrompt')),
-    inDungeon('死后的地牢界面', ['Hud'], ({ hud, frame }) => {
-      frame(() => {
-        hud.handle({ kind: 'gameOver' });
+    inDungeon('地牢界面，动作进行中', ['BusyIndicator'], ({ hud, frame }) => {
+      const view = { ...GameQueries.hud(), ready: false };
+      const real = { ...GameQueries };
+      GameQueries.hud = () => view;
+      onCleanUp(() => {
+        Object.assign(GameQueries, real);
       });
+      frame(() => {
+        hud.handle({ kind: 'heroTurn' });
+      });
+    }),
+    inDungeon('得到徽章的横幅', ['BadgeBanner'], ({ hud, frame }) => {
+      frame(() => {
+        hud.handle({ kind: 'badge', badge: 'DEATH_FROM_FIRE' });
+      });
+    }),
+    inDungeon('死后的地牢界面', ['Hud', 'Banner'], die),
+    inDungeon('死后的地牢界面加存档失败的提示', ['Banner', 'BottomNotices'], (game) => {
+      die(game);
+      showNotices({ saveWarning: true });
     }),
     notices('地牢里存档失败的提示', { saveWarning: true }),
     notices('地牢里语言没载到的提示', { languageFailed: 'Deutsch' }),
+    notices('地牢里两条提示同时出现', { saveWarning: true, languageFailed: 'Deutsch' }),
   ];
 }
 
@@ -547,7 +601,8 @@ function hudScreens(): Screen[] {
 function notices(name: string, shown: Parameters<typeof showNotices>[0]): Screen {
   return {
     name,
-    covers: ['BottomNotices'],
+    covers:
+      shown.languageFailed === undefined ? ['BottomNotices'] : ['BottomNotices', 'LanguageNotice'],
     async show(viewport, code) {
       const game = startGame();
       setUp(viewport, code);
