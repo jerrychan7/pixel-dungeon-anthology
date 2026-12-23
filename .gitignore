@@ -9,3 +9,6 @@ coverage/
 
 # Vitest 的 json 报告产物。
 .vitest/
+
+# 各人自己的编辑器设置
+.vscode/settings.json
