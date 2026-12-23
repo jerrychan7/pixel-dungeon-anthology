@@ -8,6 +8,7 @@ import { FAILURE } from './failure-messages';
 import { t } from './i18n';
 import { createSignal, Errored, Match, onSettled, Show, Switch } from 'solid-js';
 import { GameInput } from '@logic/GameInput';
+import { requireCompression } from '@shared/encode-png';
 import { AtlasImages } from '@platform/atlas-images';
 import { browserAtlas, readPixels } from '@platform/browser-images';
 import { openBrowserSaves } from '@platform/browser-saves';
@@ -43,6 +44,12 @@ const assetUrlOf = (name: string) => deployUrl(`${ASSET_PATH}${name}`);
 // 图片从一张大图里裁出来，界面画图用裁出的图的内存地址。
 const atlas = new AtlasImages(assetUrlOf, browserAtlas);
 provideAssets((name) => atlas.url(name));
+
+// 缺了切图要用的接口时不往下走，归到浏览器不支持。
+async function openSaves(): Promise<SaveStorage | null> {
+  requireCompression();
+  return openBrowserSaves();
+}
 
 function loadFonts(): Promise<void> {
   return loadInterfaceFonts(languageReady, (code) =>
@@ -99,7 +106,7 @@ export default function App() {
   });
   const start = createStartup<SaveStorage>(
     {
-      openSaves: openBrowserSaves,
+      openSaves,
       prepare: (saves) => {
         // 参数是 null 表示以前没写成功的内容已经写进去了。
         saves.failure.add({

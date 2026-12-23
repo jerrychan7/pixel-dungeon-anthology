@@ -4,6 +4,7 @@
 
 import { errorDetail, FAILURE, type Text } from './failure-messages';
 import { UnsupportedBrowserError } from '@platform/SaveOpener';
+import { NoCompressionError } from '@shared/encode-png';
 
 /** 这么久没有进展就提示玩家。 */
 export const SLOW_MS = 10_000;
@@ -71,7 +72,7 @@ async function run<S>(
   } catch (error) {
     stop();
     report(
-      error instanceof UnsupportedBrowserError
+      error instanceof UnsupportedBrowserError || error instanceof NoCompressionError
         ? failed(FAILURE.unsupported, error, false)
         : failed(FAILURE.readSaves, error, true),
     );

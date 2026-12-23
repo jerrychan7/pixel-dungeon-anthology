@@ -10,6 +10,18 @@ export interface RawImage {
   readonly data: Uint8Array;
 }
 
+/** 浏览器没有 CompressionStream。encodePng 用不了，重试没有用。 */
+export class NoCompressionError extends Error {
+  override readonly name = 'NoCompressionError';
+}
+
+/** 启动时调用，缺了就不往下载图片。 */
+export function requireCompression(): void {
+  if (typeof CompressionStream === 'undefined') {
+    throw new NoCompressionError('浏览器不支持 CompressionStream，图片切不出来。');
+  }
+}
+
 const CRC = Uint32Array.from({ length: 256 }, (_, byte) => {
   let value = byte;
   for (let bit = 0; bit < 8; bit += 1) {
