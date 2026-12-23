@@ -51,7 +51,7 @@ async function openSaves(): Promise<SaveStorage | null> {
   return openBrowserSaves();
 }
 
-function loadFonts(): Promise<void> {
+function loadFonts(): Promise<() => Promise<void>> {
   return loadInterfaceFonts(languageReady, (code) =>
     loadUiFonts(
       document.fonts,
@@ -66,6 +66,13 @@ function loadFonts(): Promise<void> {
       { urlOf: deployUrl, code },
     ),
   );
+}
+
+// 字体整个页面只下一次，图片重试时不重来。返回的 Promise 给出「等字体载好」的函数。
+let fonts: ReturnType<typeof loadFonts> | null = null;
+function startFonts(): ReturnType<typeof loadFonts> {
+  fonts ??= loadFonts();
+  return fonts;
 }
 
 // 语言定下来没有。定下来以前页面上不写字：读存档时语言文件可能还没下载完，先写英文再换掉不好看。
@@ -119,15 +126,15 @@ export default function App() {
       },
       loadImages: async (onProgress) => {
         // 语言、字体和图片同时下载；字体等语言定下来就开始。
-        await Promise.all([
+        const [, , waitFonts] = await Promise.all([
           images.load(imageNames(), onProgress).finally(() => {
             atlas.release();
           }),
           languageFailure.load(),
-          // 字体在进页面以前载好，页面第一次画出来就是它。
-          loadFonts(),
+          startFonts(),
         ]);
-        await installChrome(document);
+        // 字体在进页面以前载好，页面第一次画出来就是它。
+        await Promise.all([installChrome(document), waitFonts()]);
       },
     },
     setState,

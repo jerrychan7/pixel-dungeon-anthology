@@ -17,7 +17,7 @@ const mocks = vi.hoisted(() => {
       settle(code);
     },
     steps,
-    loadUiFonts: vi.fn(() => Promise.resolve()),
+    loadUiFonts: vi.fn(() => () => Promise.resolve()),
   };
 });
 
@@ -68,5 +68,8 @@ test('语言定下来就载字体，按定下来的语言载，不等图片', { 
   expect(JSON.stringify(mocks.loadUiFonts.mock.calls[0])).toContain('"code":"ja"');
   mocks.images.resolve(undefined);
   await loading;
+  // 图片重试时不再下一遍字体。
+  await mocks.steps[0]?.loadImages(() => {});
+  expect(mocks.loadUiFonts).toHaveBeenCalledOnce();
   vi.unstubAllGlobals();
 });
