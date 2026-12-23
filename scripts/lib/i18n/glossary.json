@@ -86,6 +86,10 @@
         "nl": ["strijdmagiër"],
         "id": ["penyihir tarung"],
         "ms": ["ahli sihir perang"]
+      },
+      "from": {
+        "be": "自译",
+        "it": "自译"
       }
     },
     {
@@ -209,7 +213,10 @@
         "id": ["pemburu"],
         "ms": ["pemburu"]
       },
-      "note": "四个职业之一"
+      "note": "四个职业之一",
+      "from": {
+        "nl": "自译"
+      }
     },
     {
       "en": "mage",
@@ -297,6 +304,9 @@
         "nl": ["sluipschutter", "sluipschutters"],
         "id": ["penembak jitu"],
         "ms": ["penembak hendap"]
+      },
+      "from": {
+        "be": "自译"
       }
     },
     {
@@ -326,6 +336,9 @@
         "nl": ["wachter", "wachters"],
         "id": ["penjaga"],
         "ms": ["pelindung"]
+      },
+      "from": {
+        "nl": "自译"
       }
     },
     {
@@ -355,6 +368,9 @@
         "nl": ["heksenmeester", "heksenmeesters"],
         "id": ["dukun"],
         "ms": ["dukun"]
+      },
+      "from": {
+        "nl": "自译"
       }
     },
     {
@@ -413,7 +429,9 @@
         "it": ["precisione"],
         "nl": ["nauwkeurigheid"],
         "id": ["akurasi", "akurat"],
-        "ms": ["ketepatan", "tepat"]
+        "ms": ["ketepatan", "tepat"],
+        "tr": ["isabet"],
+        "el": ["ακρίβεια", "ακριβ"]
       }
     },
     {
@@ -554,7 +572,9 @@
         "it": ["rotto", "fuori uso", "rotta"],
         "nl": ["kapot"],
         "id": ["rusak", "patah"],
-        "ms": ["rosak"]
+        "ms": ["rosak"],
+        "tr": ["kırık"],
+        "el": ["σπασμένο", "σπασμέν", "εκτός χρήσης"]
       },
       "except": [
         {
@@ -988,7 +1008,10 @@
           "where": "ui:ActionLabel.unequip",
           "reason": "按钮用“取下”"
         }
-      ]
+      ],
+      "from": {
+        "nl": "自译"
+      }
     },
     {
       "en": "evasion",
@@ -1016,7 +1039,9 @@
         "it": ["evasione", "schivat", "schivar"],
         "nl": ["ontwijking", "ontwijken"],
         "id": ["hindar", "elak"],
-        "ms": ["elak"]
+        "ms": ["elak"],
+        "tr": ["sıyrılma", "kaçınma"],
+        "el": ["αποφυγή"]
       }
     },
     {
@@ -1122,7 +1147,11 @@
           "where": "logic/actors/blobs:WaterOfHealth.tileDesc",
           "reason": "指井水的治愈力量，不是体力数值"
         }
-      ]
+      ],
+      "from": {
+        "tr": "自译",
+        "pl": "自译"
+      }
     },
     {
       "en": "hunger",
@@ -1609,6 +1638,11 @@
       "replaces": {
         "zh-Hans": ["Yendor护身符"],
         "zh-Hant": ["Yendor護身符"]
+      },
+      "from": {
+        "pl": "自译",
+        "it": "自译",
+        "nl": "自译"
       }
     },
     {
@@ -1641,6 +1675,11 @@
       },
       "replaces": {
         "zh-Hans": ["复活十字架", "十字架"]
+      },
+      "from": {
+        "uk": "自译",
+        "it": "自译",
+        "nl": "自译"
       }
     },
     {
@@ -1670,6 +1709,14 @@
         "nl": ["harnasset"],
         "id": ["perangkat zirah"],
         "ms": ["kit zirah"]
+      },
+      "from": {
+        "cs": "自译",
+        "sv": "自译",
+        "be": "自译",
+        "eo": "自译",
+        "uk": "自译",
+        "nl": "自译"
       }
     },
     {
@@ -1699,6 +1746,10 @@
         "nl": ["strijdbijl"],
         "id": ["kapak perang"],
         "ms": ["kapak perang"]
+      },
+      "from": {
+        "uk": "自译",
+        "it": "自译"
       }
     },
     {
@@ -1729,7 +1780,11 @@
         "id": ["bom"],
         "ms": ["bom"]
       },
-      "sentences": false
+      "sentences": false,
+      "from": {
+        "uk": "自译",
+        "ms": "自译"
+      }
     },
     {
       "en": "boomerang",
@@ -1760,6 +1815,11 @@
       },
       "replaces": {
         "zh-Hans": ["回力镖"]
+      },
+      "from": {
+        "sv": "自译",
+        "uk": "自译",
+        "vi": "自译"
       }
     },
     {
@@ -1789,6 +1849,9 @@
         "nl": ["gegrild vlees"],
         "id": ["daging panggang"],
         "ms": ["daging dibakar dengan arang"]
+      },
+      "from": {
+        "nl": "自译"
       }
     },
     {
@@ -1825,7 +1888,11 @@
           "where": "logic/items/armor:LeatherArmor.info",
           "reason": "承前省略 броня"
         }
-      ]
+      ],
+      "from": {
+        "uk": "自译",
+        "nl": "自译"
+      }
     },
     {
       "en": "corpse dust",
@@ -1854,6 +1921,10 @@
         "nl": ["lijkenstof"],
         "id": ["debu mayat"],
         "ms": ["debu mayat"]
+      },
+      "from": {
+        "pl": "自译",
+        "nl": "自译"
       }
     },
     {
@@ -1883,6 +1954,15 @@
         "nl": ["curarepijltje"],
         "id": ["anak panah curare"],
         "ms": ["damak kurare"]
+      },
+      "from": {
+        "cs": "自译",
+        "sv": "自译",
+        "be": "自译",
+        "eo": "自译",
+        "pl": "自译",
+        "it": "自译",
+        "nl": "自译"
       }
     },
     {
@@ -1912,6 +1992,9 @@
         "nl": ["dolk"],
         "id": ["belati"],
         "ms": ["pisau"]
+      },
+      "from": {
+        "sv": "自译"
       }
     },
     {
@@ -1971,7 +2054,13 @@
         "id": ["anak panah"],
         "ms": ["damak"]
       },
-      "sentences": false
+      "sentences": false,
+      "from": {
+        "tr": "自译",
+        "sv": "自译",
+        "be": "自译",
+        "uk": "自译"
+      }
     },
     {
       "en": "dew vial",
@@ -2007,7 +2096,14 @@
           "where": "logic/items:DewVial.collected",
           "reason": "前半句已经说了“露水”，只说小瓶"
         }
-      ]
+      ],
+      "from": {
+        "cs": "自译",
+        "sv": "自译",
+        "be": "自译",
+        "eo": "自译",
+        "pl": "自译"
+      }
     },
     {
       "en": "dewdrop",
@@ -2036,6 +2132,9 @@
         "nl": ["dauwdruppel"],
         "id": ["tetesan embun", "setetes embun"],
         "ms": ["titisan embun"]
+      },
+      "from": {
+        "uk": "自译"
       }
     },
     {
@@ -2094,6 +2193,9 @@
         "nl": ["dwergfiche"],
         "id": ["token kurcaci"],
         "ms": ["token orang kerdil"]
+      },
+      "from": {
+        "sv": "自译"
       }
     },
     {
@@ -2152,6 +2254,14 @@
         "nl": ["schedel van een reuzenrat"],
         "id": ["tengkorak tikus raksasa"],
         "ms": ["tengkorak tikus gergasi"]
+      },
+      "from": {
+        "cs": "自译",
+        "sv": "自译",
+        "be": "自译",
+        "eo": "自译",
+        "pl": "自译",
+        "nl": "自译"
       }
     },
     {
@@ -2181,6 +2291,11 @@
         "nl": ["glaive"],
         "id": ["glaive"],
         "ms": ["glaive"]
+      },
+      "from": {
+        "sv": "自译",
+        "vi": "自译",
+        "nl": "自译"
       }
     },
     {
@@ -2279,6 +2394,10 @@
         "nl": ["honingpot"],
         "id": ["pot madu"],
         "ms": ["pot madu"]
+      },
+      "from": {
+        "sv": "自译",
+        "ms": "自译"
       }
     },
     {
@@ -2310,7 +2429,12 @@
         "ms": ["selubung pemburu"]
       },
       "from": {
-        "ja": "自译"
+        "ja": "自译",
+        "cs": "自译",
+        "sv": "自译",
+        "be": "自译",
+        "eo": "自译",
+        "nl": "自译"
       }
     },
     {
@@ -2340,6 +2464,10 @@
         "nl": ["brandend pijltje"],
         "id": ["anak panah pembakar"],
         "ms": ["damak pembakar"]
+      },
+      "from": {
+        "pl": "自译",
+        "uk": "自译"
       }
     },
     {
@@ -2371,7 +2499,8 @@
         "ms": ["kunci besi"]
       },
       "from": {
-        "fr": "自译"
+        "fr": "自译",
+        "pl": "自译"
       },
       "except": [
         {
@@ -2408,6 +2537,9 @@
         "nl": ["werpspies"],
         "id": ["lembing"],
         "ms": ["lembing"]
+      },
+      "from": {
+        "uk": "自译"
       }
     },
     {
@@ -2437,6 +2569,14 @@
         "nl": ["sleutelring"],
         "id": ["gantungan kunci"],
         "ms": ["gelang kunci"]
+      },
+      "from": {
+        "cs": "自译",
+        "sv": "自译",
+        "be": "自译",
+        "eo": "自译",
+        "pl": "自译",
+        "vi": "自译"
       }
     },
     {
@@ -2466,6 +2606,12 @@
         "nl": ["boksbeugel"],
         "id": ["buku jari besi"],
         "ms": ["buku lima besi"]
+      },
+      "from": {
+        "cs": "自译",
+        "sv": "自译",
+        "be": "自译",
+        "eo": "自译"
       }
     },
     {
@@ -2526,7 +2672,10 @@
         "ms": ["suar Lloyd"]
       },
       "from": {
-        "de": "自译"
+        "de": "自译",
+        "el": "自译",
+        "uk": "自译",
+        "nl": "自译"
       }
     },
     {
@@ -2615,6 +2764,15 @@
         "nl": ["magiërsgewaad"],
         "id": ["jubah penyihir"],
         "ms": ["jubah ahli sihir"]
+      },
+      "from": {
+        "cs": "自译",
+        "sv": "自译",
+        "be": "自译",
+        "eo": "自译",
+        "uk": "自译",
+        "vi": "自译",
+        "nl": "自译"
       }
     },
     {
@@ -2702,6 +2860,16 @@
         "nl": ["te duur voedselrantsoen"],
         "id": ["jatah makanan kemahalan"],
         "ms": ["bekalan makanan terlalu mahal"]
+      },
+      "from": {
+        "cs": "自译",
+        "sv": "自译",
+        "be": "自译",
+        "eo": "自译",
+        "pl": "自译",
+        "uk": "自译",
+        "it": "自译",
+        "nl": "自译"
       }
     },
     {
@@ -2731,6 +2899,11 @@
         "nl": ["pastei"],
         "id": ["pastel"],
         "ms": ["pai"]
+      },
+      "from": {
+        "sv": "自译",
+        "uk": "自译",
+        "it": "自译"
       }
     },
     {
@@ -2770,7 +2943,21 @@
         "zh-Hant": "自译",
         "ja": "自译",
         "ko": "自译",
-        "ru": "自译"
+        "ru": "自译",
+        "tr": "自译",
+        "el": "自译",
+        "cs": "自译",
+        "sv": "自译",
+        "be": "自译",
+        "eo": "自译",
+        "pl": "自译",
+        "uk": "自译",
+        "hu": "自译",
+        "vi": "自译",
+        "it": "自译",
+        "nl": "自译",
+        "id": "自译",
+        "ms": "自译"
       }
     },
     {
@@ -2800,6 +2987,11 @@
         "nl": ["houweel"],
         "id": ["beliung"],
         "ms": ["beliung"]
+      },
+      "from": {
+        "sv": "自译",
+        "uk": "自译",
+        "nl": "自译"
       }
     },
     {
@@ -2829,6 +3021,10 @@
         "nl": ["plaatharnas"],
         "id": ["zirah pelat"],
         "ms": ["zirah plat"]
+      },
+      "from": {
+        "be": "自译",
+        "uk": "自译"
       }
     },
     {
@@ -2858,6 +3054,9 @@
         "nl": ["Toverdrank van ervaring"],
         "id": ["Ramuan Pengalaman"],
         "ms": ["Posyen Pengalaman"]
+      },
+      "from": {
+        "uk": "自译"
       }
     },
     {
@@ -3003,6 +3202,9 @@
         "nl": ["Toverdrank van vloeibare vlam"],
         "id": ["Ramuan Api Cair"],
         "ms": ["Posyen Cecair Berapi"]
+      },
+      "from": {
+        "it": "自译"
       }
     },
     {
@@ -3032,6 +3234,15 @@
         "nl": ["Toverdrank van macht"],
         "id": ["Ramuan Kehebatan"],
         "ms": ["Posyen Keperkasaan"]
+      },
+      "from": {
+        "cs": "自译",
+        "sv": "自译",
+        "be": "自译",
+        "eo": "自译",
+        "pl": "自译",
+        "uk": "自译",
+        "nl": "自译"
       }
     },
     {
@@ -3061,6 +3272,10 @@
         "nl": ["Toverdrank van geestzicht"],
         "id": ["Ramuan Penglihatan Pikiran"],
         "ms": ["Posyen Penglihatan Minda"]
+      },
+      "from": {
+        "it": "自译",
+        "nl": "自译"
       }
     },
     {
@@ -3119,6 +3334,14 @@
         "nl": ["Toverdrank van zuivering"],
         "id": ["Ramuan Pemurnian"],
         "ms": ["Posyen Pembersihan"]
+      },
+      "from": {
+        "cs": "自译",
+        "sv": "自译",
+        "pl": "自译",
+        "uk": "自译",
+        "vi": "自译",
+        "nl": "自译"
       }
     },
     {
@@ -3148,6 +3371,9 @@
         "nl": ["Toverdrank van kracht"],
         "id": ["Ramuan Kekuatan"],
         "ms": ["Posyen Kekuatan"]
+      },
+      "from": {
+        "it": "自译"
       }
     },
     {
@@ -3177,6 +3403,9 @@
         "nl": ["Toverdrank van giftig gas"],
         "id": ["Ramuan Gas Beracun"],
         "ms": ["Posyen Gas Toksik"]
+      },
+      "from": {
+        "it": "自译"
       }
     },
     {
@@ -3208,7 +3437,9 @@
         "ms": ["tongkat panjang"]
       },
       "from": {
-        "es": "自译"
+        "es": "自译",
+        "it": "自译",
+        "nl": "自译"
       }
     },
     {
@@ -3269,7 +3500,8 @@
         "ms": ["Cincin Ketepatan"]
       },
       "from": {
-        "fr": "自译"
+        "fr": "自译",
+        "uk": "自译"
       }
     },
     {
@@ -3301,7 +3533,12 @@
         "ms": ["Cincin Pengesanan"]
       },
       "from": {
-        "ja": "自译"
+        "ja": "自译",
+        "cs": "自译",
+        "sv": "自译",
+        "be": "自译",
+        "eo": "自译",
+        "pl": "自译"
       },
       "replaces": {
         "zh-Hans": ["探查戒指", "探查指环"]
@@ -3343,7 +3580,9 @@
         "ms": ["Cincin Unsur"]
       },
       "from": {
-        "fr": "自译"
+        "fr": "自译",
+        "uk": "自译",
+        "nl": "自译"
       }
     },
     {
@@ -3375,7 +3614,9 @@
         "ms": ["Cincin Pengelakan"]
       },
       "from": {
-        "fr": "自译"
+        "fr": "自译",
+        "uk": "自译",
+        "it": "自译"
       }
     },
     {
@@ -3408,7 +3649,15 @@
       },
       "from": {
         "zh-Hant": "自译",
-        "ja": "自译"
+        "ja": "自译",
+        "cs": "自译",
+        "sv": "自译",
+        "be": "自译",
+        "eo": "自译",
+        "pl": "自译",
+        "uk": "自译",
+        "it": "自译",
+        "nl": "自译"
       }
     },
     {
@@ -3472,7 +3721,14 @@
         "ms": ["Cincin Herba"]
       },
       "from": {
-        "ja": "自译"
+        "ja": "自译",
+        "cs": "自译",
+        "sv": "自译",
+        "be": "自译",
+        "eo": "自译",
+        "pl": "自译",
+        "uk": "自译",
+        "vi": "自译"
       }
     },
     {
@@ -3504,7 +3760,14 @@
         "ms": ["Cincin Membaiki"]
       },
       "from": {
-        "ja": "自译"
+        "ja": "自译",
+        "cs": "自译",
+        "sv": "自译",
+        "be": "自译",
+        "eo": "自译",
+        "pl": "自译",
+        "it": "自译",
+        "nl": "自译"
       },
       "replaces": {
         "zh-Hans": ["愈合之戒", "愈合戒指"]
@@ -3539,7 +3802,13 @@
         "ms": ["Cincin Kuasa"]
       },
       "from": {
-        "ja": "自译"
+        "ja": "自译",
+        "cs": "自译",
+        "sv": "自译",
+        "be": "自译",
+        "eo": "自译",
+        "pl": "自译",
+        "uk": "自译"
       },
       "except": [
         {
@@ -3583,7 +3852,14 @@
         "ms": ["Cincin Kekenyangan"]
       },
       "from": {
-        "ja": "自译"
+        "ja": "自译",
+        "cs": "自译",
+        "sv": "自译",
+        "be": "自译",
+        "eo": "自译",
+        "pl": "自译",
+        "uk": "自译",
+        "nl": "自译"
       },
       "except": [
         {
@@ -3627,7 +3903,13 @@
         "ms": ["Cincin Bayang"]
       },
       "from": {
-        "ja": "自译"
+        "ja": "自译",
+        "cs": "自译",
+        "sv": "自译",
+        "be": "自译",
+        "eo": "自译",
+        "pl": "自译",
+        "uk": "自译"
       },
       "except": [
         {
@@ -3672,7 +3954,16 @@
       },
       "from": {
         "ja": "自译",
-        "de": "自译"
+        "de": "自译",
+        "cs": "自译",
+        "sv": "自译",
+        "be": "自译",
+        "eo": "自译",
+        "pl": "自译",
+        "uk": "自译",
+        "vi": "自译",
+        "it": "自译",
+        "nl": "自译"
       }
     },
     {
@@ -3704,7 +3995,14 @@
         "ms": ["pakaian pengembara"]
       },
       "from": {
-        "ja": "自译"
+        "ja": "自译",
+        "cs": "自译",
+        "sv": "自译",
+        "be": "自译",
+        "eo": "自译",
+        "pl": "自译",
+        "uk": "自译",
+        "it": "自译"
       }
     },
     {
@@ -3734,6 +4032,11 @@
         "nl": ["schubbenharnas"],
         "id": ["zirah sisik"],
         "ms": ["zirah sisik"]
+      },
+      "from": {
+        "be": "自译",
+        "uk": "自译",
+        "nl": "自译"
       }
     },
     {
@@ -3763,6 +4066,9 @@
         "nl": ["rollenkoker"],
         "id": ["tabung gulungan"],
         "ms": ["pemegang skrol"]
+      },
+      "from": {
+        "nl": "自译"
       }
     },
     {
@@ -3794,7 +4100,11 @@
         "ms": ["Skrol Cabaran"]
       },
       "from": {
-        "ja": "自译"
+        "ja": "自译",
+        "be": "自译",
+        "eo": "自译",
+        "pl": "自译",
+        "nl": "自译"
       }
     },
     {
@@ -3825,7 +4135,20 @@
         "zh-Hant": "自译",
         "ja": "自译",
         "ko": "自译",
-        "ru": "自译"
+        "ru": "自译",
+        "tr": "自译",
+        "el": "自译",
+        "cs": "自译",
+        "sv": "自译",
+        "be": "自译",
+        "eo": "自译",
+        "pl": "自译",
+        "uk": "自译",
+        "hu": "自译",
+        "vi": "自译",
+        "it": "自译",
+        "nl": "自译",
+        "ms": "自译"
       }
     },
     {
@@ -3884,6 +4207,9 @@
         "nl": ["Rol van het slaaplied"],
         "id": ["Gulungan Nina Bobo"],
         "ms": ["Skrol Dodoi"]
+      },
+      "from": {
+        "nl": "自译"
       }
     },
     {
@@ -3916,6 +4242,9 @@
       },
       "replaces": {
         "zh-Hans": ["魔法地图卷轴"]
+      },
+      "from": {
+        "it": "自译"
       }
     },
     {
@@ -3945,6 +4274,9 @@
         "nl": ["Rol van het spiegelbeeld"],
         "id": ["Gulungan Bayangan Cermin"],
         "ms": ["Skrol Imej Cermin"]
+      },
+      "from": {
+        "nl": "自译"
       }
     },
     {
@@ -3976,7 +4308,14 @@
         "ms": ["Skrol Ledakan Psionik"]
       },
       "from": {
-        "ja": "自译"
+        "ja": "自译",
+        "sv": "自译",
+        "be": "自译",
+        "eo": "自译",
+        "pl": "自译",
+        "vi": "自译",
+        "it": "自译",
+        "nl": "自译"
       }
     },
     {
@@ -4006,6 +4345,9 @@
         "nl": ["Rol van opladen"],
         "id": ["Gulungan Isi Ulang"],
         "ms": ["Skrol Pengecasan Semula"]
+      },
+      "from": {
+        "pl": "自译"
       }
     },
     {
@@ -4035,6 +4377,9 @@
         "nl": ["Rol van vloekverwijdering"],
         "id": ["Gulungan Penghapus Kutukan"],
         "ms": ["Skrol Pembatalan Sumpahan"]
+      },
+      "from": {
+        "it": "自译"
       }
     },
     {
@@ -4093,6 +4438,9 @@
         "nl": ["Rol van terreur"],
         "id": ["Gulungan Teror"],
         "ms": ["Skrol Ketakutan"]
+      },
+      "from": {
+        "pl": "自译"
       }
     },
     {
@@ -4122,6 +4470,9 @@
         "nl": ["Rol van verbetering"],
         "id": ["Gulungan Peningkatan"],
         "ms": ["Skrol Naik Taraf"]
+      },
+      "from": {
+        "nl": "自译"
       }
     },
     {
@@ -4161,7 +4512,21 @@
         "zh-Hant": "自译",
         "ja": "自译",
         "ko": "自译",
-        "ru": "自译"
+        "ru": "自译",
+        "tr": "自译",
+        "el": "自译",
+        "cs": "自译",
+        "sv": "自译",
+        "be": "自译",
+        "eo": "自译",
+        "pl": "自译",
+        "uk": "自译",
+        "hu": "自译",
+        "vi": "自译",
+        "it": "自译",
+        "nl": "自译",
+        "id": "自译",
+        "ms": "自译"
       },
       "replaces": {
         "zh-Hans": ["遗忘卷轴"]
@@ -4194,6 +4559,13 @@
         "nl": ["zadenbuidel"],
         "id": ["kantong benih"],
         "ms": ["kantung benih"]
+      },
+      "from": {
+        "cs": "自译",
+        "sv": "自译",
+        "be": "自译",
+        "eo": "自译",
+        "nl": "自译"
       }
     },
     {
@@ -4223,6 +4595,10 @@
         "nl": ["kort zwaard", "korte zwaard"],
         "id": ["pedang pendek"],
         "ms": ["pedang pendek"]
+      },
+      "from": {
+        "cs": "自译",
+        "sv": "自译"
       }
     },
     {
@@ -4249,6 +4625,9 @@
         "nl": ["werpster"],
         "id": ["shuriken"],
         "ms": ["shuriken"]
+      },
+      "from": {
+        "vi": "自译"
       }
     },
     {
@@ -4281,7 +4660,9 @@
       },
       "from": {
         "fr": "自译",
-        "pt-BR": "自译"
+        "pt-BR": "自译",
+        "it": "自译",
+        "nl": "自译"
       }
     },
     {
@@ -4342,7 +4723,10 @@
         "id": ["pedang"],
         "ms": ["pedang"]
       },
-      "sentences": false
+      "sentences": false,
+      "from": {
+        "uk": "自译"
+      }
     },
     {
       "en": "tomahawk",
@@ -4399,6 +4783,12 @@
         "nl": ["Boek van Meesterschap"],
         "id": ["Buku Penguasaan", "Buku tentang Penguasaan"],
         "ms": ["Buku Besar Kepakaran"]
+      },
+      "from": {
+        "cs": "自译",
+        "sv": "自译",
+        "be": "自译",
+        "eo": "自译"
       }
     },
     {
@@ -4426,7 +4816,21 @@
       "from": {
         "zh-Hans": "自译",
         "ko": "自译",
-        "ru": "自译"
+        "ru": "自译",
+        "tr": "自译",
+        "el": "自译",
+        "cs": "自译",
+        "sv": "自译",
+        "be": "自译",
+        "eo": "自译",
+        "pl": "自译",
+        "uk": "自译",
+        "hu": "自译",
+        "vi": "自译",
+        "it": "自译",
+        "nl": "自译",
+        "id": "自译",
+        "ms": "自译"
       }
     },
     {
@@ -4457,7 +4861,10 @@
         "id": ["obor"],
         "ms": ["obor"]
       },
-      "sentences": false
+      "sentences": false,
+      "from": {
+        "uk": "自译"
+      }
     },
     {
       "en": "wand holster",
@@ -4488,7 +4895,14 @@
         "ms": ["sarung tongkat sakti"]
       },
       "from": {
-        "fr": "自译"
+        "fr": "自译",
+        "cs": "自译",
+        "sv": "自译",
+        "be": "自译",
+        "eo": "自译",
+        "pl": "自译",
+        "vi": "自译",
+        "nl": "自译"
       }
     },
     {
@@ -4518,6 +4932,15 @@
         "nl": ["Toverstaf van razernij"],
         "id": ["Tongkat Amuk"],
         "ms": ["Tongkat Sakti Amuk"]
+      },
+      "from": {
+        "cs": "自译",
+        "sv": "自译",
+        "be": "自译",
+        "eo": "自译",
+        "pl": "自译",
+        "uk": "自译",
+        "nl": "自译"
       }
     },
     {
@@ -4547,6 +4970,14 @@
         "nl": ["Toverstaf van de lawine"],
         "id": ["Tongkat Longsor"],
         "ms": ["Tongkat Sakti Runtuhan"]
+      },
+      "from": {
+        "cs": "自译",
+        "sv": "自译",
+        "be": "自译",
+        "eo": "自译",
+        "pl": "自译",
+        "uk": "自译"
       }
     },
     {
@@ -4576,6 +5007,16 @@
         "nl": ["Toverstaf van de flitssprong"],
         "id": ["Tongkat Kedip"],
         "ms": ["Tongkat Sakti Kerdipan"]
+      },
+      "from": {
+        "cs": "自译",
+        "sv": "自译",
+        "be": "自译",
+        "eo": "自译",
+        "pl": "自译",
+        "uk": "自译",
+        "it": "自译",
+        "nl": "自译"
       }
     },
     {
@@ -4605,6 +5046,9 @@
         "nl": ["Toverstaf van desintegratie"],
         "id": ["Tongkat Penghancur"],
         "ms": ["Tongkat Sakti Penguraian"]
+      },
+      "from": {
+        "nl": "自译"
       }
     },
     {
@@ -4634,6 +5078,15 @@
         "nl": ["Toverstaf van de vuurschicht"],
         "id": ["Tongkat Api"],
         "ms": ["Tongkat Sakti Bebola Api"]
+      },
+      "from": {
+        "sv": "自译",
+        "be": "自译",
+        "eo": "自译",
+        "pl": "自译",
+        "uk": "自译",
+        "it": "自译",
+        "nl": "自译"
       }
     },
     {
@@ -4663,6 +5116,14 @@
         "nl": ["Toverstaf van de kudde"],
         "id": ["Tongkat Kawanan"],
         "ms": ["Tongkat Sakti Kawanan"]
+      },
+      "from": {
+        "cs": "自译",
+        "sv": "自译",
+        "be": "自译",
+        "eo": "自译",
+        "pl": "自译",
+        "uk": "自译"
       }
     },
     {
@@ -4699,7 +5160,10 @@
           "where": "logic/items/wands:WandOfLightning.killed",
           "reason": "死亡提示只说闪电"
         }
-      ]
+      ],
+      "from": {
+        "nl": "自译"
+      }
     },
     {
       "en": "Wand of Magic Missile",
@@ -4732,6 +5196,9 @@
         "nl": ["Toverstaf van het magische projectiel"],
         "id": ["Tongkat Misil Sihir"],
         "ms": ["Tongkat Sakti Misil Magik"]
+      },
+      "from": {
+        "nl": "自译"
       }
     },
     {
@@ -4761,6 +5228,15 @@
         "nl": ["Toverstaf van gif"],
         "id": ["Tongkat Racun"],
         "ms": ["Tongkat Sakti Beracun"]
+      },
+      "from": {
+        "cs": "自译",
+        "sv": "自译",
+        "be": "自译",
+        "eo": "自译",
+        "pl": "自译",
+        "uk": "自译",
+        "nl": "自译"
       }
     },
     {
@@ -4788,7 +5264,21 @@
       "from": {
         "zh-Hans": "自译",
         "ko": "自译",
-        "ru": "自译"
+        "ru": "自译",
+        "tr": "自译",
+        "el": "自译",
+        "cs": "自译",
+        "sv": "自译",
+        "be": "自译",
+        "eo": "自译",
+        "pl": "自译",
+        "uk": "自译",
+        "hu": "自译",
+        "vi": "自译",
+        "it": "自译",
+        "nl": "自译",
+        "id": "自译",
+        "ms": "自译"
       }
     },
     {
@@ -4818,6 +5308,9 @@
         "nl": ["Toverstaf van hergroei"],
         "id": ["Tongkat Pertumbuhan"],
         "ms": ["Tongkat Sakti Pertumbuhan Semula"]
+      },
+      "from": {
+        "nl": "自译"
       }
     },
     {
@@ -4847,6 +5340,13 @@
         "nl": ["Toverstaf van vertraging"],
         "id": ["Tongkat Pelambat"],
         "ms": ["Tongkat Sakti Kelembapan"]
+      },
+      "from": {
+        "cs": "自译",
+        "sv": "自译",
+        "be": "自译",
+        "eo": "自译",
+        "pl": "自译"
       }
     },
     {
@@ -4876,6 +5376,14 @@
         "nl": ["Toverstaf van teleportatie"],
         "id": ["Tongkat Teleportasi"],
         "ms": ["Tongkat Sakti Teleportasi"]
+      },
+      "from": {
+        "cs": "自译",
+        "sv": "自译",
+        "be": "自译",
+        "eo": "自译",
+        "pl": "自译",
+        "uk": "自译"
       }
     },
     {
@@ -4931,10 +5439,18 @@
         "it": ["armatura del guerriero"],
         "nl": ["krijgersharnas"],
         "id": ["setelan zirah pejuang"],
-        "ms": ["suit zirah satria"]
+        "ms": ["suit zirah satria"],
+        "tr": ["savaşçı zırhı"],
+        "el": ["πανοπλία πολεμιστών"]
       },
       "from": {
-        "ja": "自译"
+        "ja": "自译",
+        "cs": "自译",
+        "sv": "自译",
+        "be": "自译",
+        "eo": "自译",
+        "uk": "自译",
+        "nl": "自译"
       }
     },
     {
@@ -4967,6 +5483,15 @@
       },
       "replaces": {
         "zh-Hans": ["强化石"]
+      },
+      "from": {
+        "cs": "自译",
+        "sv": "自译",
+        "be": "自译",
+        "eo": "自译",
+        "pl": "自译",
+        "uk": "自译",
+        "it": "自译"
       }
     },
     {
@@ -4996,6 +5521,11 @@
         "nl": ["zure schorpioen"],
         "id": ["kalajengking asam"],
         "ms": ["jengking berasid"]
+      },
+      "from": {
+        "pl": "自译",
+        "uk": "自译",
+        "nl": "自译"
       }
     },
     {
@@ -5025,6 +5555,9 @@
         "nl": ["albinorat"],
         "id": ["tikus albino"],
         "ms": ["tikus balar"]
+      },
+      "from": {
+        "uk": "自译"
       }
     },
     {
@@ -5083,6 +5616,9 @@
         "nl": ["brandende vuist"],
         "id": ["tinju api"],
         "ms": ["tinju api"]
+      },
+      "from": {
+        "uk": "自译"
       }
     },
     {
@@ -5112,6 +5648,10 @@
         "nl": ["grotspinner"],
         "id": ["laba-laba gua"],
         "ms": ["pemintal gua"]
+      },
+      "from": {
+        "uk": "自译",
+        "it": "自译"
       }
     },
     {
@@ -5141,6 +5681,9 @@
         "nl": ["krankzinnige bandiet"],
         "id": ["bandit gila"],
         "ms": ["perompak gila"]
+      },
+      "from": {
+        "uk": "自译"
       }
     },
     {
@@ -5170,6 +5713,9 @@
         "nl": ["krankzinnige dief"],
         "id": ["pencuri gila"],
         "ms": ["pencuri gila"]
+      },
+      "from": {
+        "uk": "自译"
       }
     },
     {
@@ -5197,7 +5743,21 @@
       "from": {
         "zh-Hans": "自译",
         "ko": "自译",
-        "ru": "自译"
+        "ru": "自译",
+        "tr": "自译",
+        "el": "自译",
+        "cs": "自译",
+        "sv": "自译",
+        "be": "自译",
+        "eo": "自译",
+        "pl": "自译",
+        "uk": "自译",
+        "hu": "自译",
+        "vi": "自译",
+        "it": "自译",
+        "nl": "自译",
+        "id": "自译",
+        "ms": "自译"
       }
     },
     {
@@ -5224,7 +5784,16 @@
         "it": ["DM-300"],
         "nl": ["DM-300"],
         "id": ["DM-300"],
-        "ms": ["DM-300"]
+        "ms": ["DM-300"],
+        "tr": ["DM-300"],
+        "el": ["DM-300"]
+      },
+      "from": {
+        "tr": "自译",
+        "el": "自译",
+        "uk": "自译",
+        "hu": "自译",
+        "vi": "自译"
       }
     },
     {
@@ -5245,12 +5814,28 @@
         "it": ["DM-350"],
         "nl": ["DM-350"],
         "id": ["DM-350"],
-        "ms": ["DM-350"]
+        "ms": ["DM-350"],
+        "tr": ["DM-350"],
+        "el": ["DM-350"]
       },
       "from": {
         "zh-Hans": "自译",
         "ko": "自译",
-        "ru": "自译"
+        "ru": "自译",
+        "tr": "自译",
+        "el": "自译",
+        "cs": "自译",
+        "sv": "自译",
+        "be": "自译",
+        "eo": "自译",
+        "pl": "自译",
+        "uk": "自译",
+        "hu": "自译",
+        "vi": "自译",
+        "it": "自译",
+        "nl": "自译",
+        "id": "自译",
+        "ms": "自译"
       }
     },
     {
@@ -5280,6 +5865,9 @@
         "nl": ["dwergenmonnik"],
         "id": ["biksu kurcaci"],
         "ms": ["sami orang kerdil"]
+      },
+      "from": {
+        "uk": "自译"
       }
     },
     {
@@ -5309,6 +5897,10 @@
         "nl": ["dwergheksenmeester"],
         "id": ["penyihir kurcaci"],
         "ms": ["dukun orang kerdil"]
+      },
+      "from": {
+        "uk": "自译",
+        "nl": "自译"
       }
     },
     {
@@ -5336,7 +5928,21 @@
       "from": {
         "zh-Hans": "自译",
         "ko": "自译",
-        "ru": "自译"
+        "ru": "自译",
+        "tr": "自译",
+        "el": "自译",
+        "cs": "自译",
+        "sv": "自译",
+        "be": "自译",
+        "eo": "自译",
+        "pl": "自译",
+        "uk": "自译",
+        "hu": "自译",
+        "vi": "自译",
+        "it": "自译",
+        "nl": "自译",
+        "id": "自译",
+        "ms": "自译"
       }
     },
     {
@@ -5366,6 +5972,10 @@
         "nl": ["kwaadaardig oog"],
         "id": ["mata jahat"],
         "ms": ["mata jahat"]
+      },
+      "from": {
+        "sv": "自译",
+        "uk": "自译"
       }
     },
     {
@@ -5395,6 +6005,9 @@
         "nl": ["stinkende rat"],
         "id": ["tikus busuk"],
         "ms": ["tikus kohong"]
+      },
+      "from": {
+        "uk": "自译"
       }
     },
     {
@@ -5485,6 +6098,9 @@
         "nl": ["gnollbruut"],
         "id": ["gnoll brutal"],
         "ms": ["gnoll ganas"]
+      },
+      "from": {
+        "it": "自译"
       }
     },
     {
@@ -5514,6 +6130,10 @@
         "nl": ["gnollverkenner"],
         "id": ["gnoll pengintai"],
         "ms": ["peninjau gnoll"]
+      },
+      "from": {
+        "uk": "自译",
+        "nl": "自译"
       }
     },
     {
@@ -5543,6 +6163,11 @@
         "nl": ["gnollsjamaan"],
         "id": ["dukun gnoll"],
         "ms": ["pawang gnoll"]
+      },
+      "from": {
+        "sv": "自译",
+        "uk": "自译",
+        "nl": "自译"
       }
     },
     {
@@ -5572,6 +6197,11 @@
         "nl": ["larve van de god"],
         "id": ["larva dewa"],
         "ms": ["larva dewa"]
+      },
+      "from": {
+        "pl": "自译",
+        "uk": "自译",
+        "nl": "自译"
       }
     },
     {
@@ -5603,7 +6233,9 @@
       },
       "from": {
         "es": "自译",
-        "pt-BR": "自译"
+        "pt-BR": "自译",
+        "tr": "自译",
+        "vi": "自译"
       }
     },
     {
@@ -5630,7 +6262,9 @@
         "it": ["Goo"],
         "nl": ["Smurrie"],
         "id": ["Goo"],
-        "ms": ["Goo"]
+        "ms": ["Goo"],
+        "tr": ["Goo"],
+        "el": ["Γκου"]
       },
       "replaces": {
         "zh-Hans": ["黏咕"]
@@ -5706,7 +6340,9 @@
         "ms": ["tikus marsupial"]
       },
       "from": {
-        "ja": "自译"
+        "ja": "自译",
+        "pl": "自译",
+        "uk": "自译"
       }
     },
     {
@@ -5734,7 +6370,21 @@
       "from": {
         "zh-Hans": "自译",
         "ko": "自译",
-        "ru": "自译"
+        "ru": "自译",
+        "tr": "自译",
+        "el": "自译",
+        "cs": "自译",
+        "sv": "自译",
+        "be": "自译",
+        "eo": "自译",
+        "pl": "自译",
+        "uk": "自译",
+        "hu": "自译",
+        "vi": "自译",
+        "it": "自译",
+        "nl": "自译",
+        "id": "自译",
+        "ms": "自译"
       }
     },
     {
@@ -5764,6 +6414,10 @@
         "nl": ["mimic"],
         "id": ["mimik"],
         "ms": ["mimik"]
+      },
+      "from": {
+        "it": "自译",
+        "nl": "自译"
       }
     },
     {
@@ -5793,7 +6447,15 @@
         "id": ["monster"],
         "ms": ["raksasa"]
       },
-      "sentences": false
+      "sentences": false,
+      "from": {
+        "cs": "自译",
+        "sv": "自译",
+        "be": "自译",
+        "eo": "自译",
+        "it": "自译",
+        "nl": "自译"
+      }
     },
     {
       "en": "rotting fist",
@@ -5822,6 +6484,11 @@
         "nl": ["rottende vuist"],
         "id": ["tinju busuk"],
         "ms": ["tinju reput"]
+      },
+      "from": {
+        "be": "自译",
+        "uk": "自译",
+        "it": "自译"
       }
     },
     {
@@ -5851,6 +6518,9 @@
         "nl": ["schorpioen"],
         "id": ["kalajengking"],
         "ms": ["jengking"]
+      },
+      "from": {
+        "uk": "自译"
       }
     },
     {
@@ -5880,6 +6550,11 @@
         "nl": ["seniormonnik"],
         "id": ["biksu senior"],
         "ms": ["sami kanan"]
+      },
+      "from": {
+        "pl": "自译",
+        "uk": "自译",
+        "it": "自译"
       }
     },
     {
@@ -5909,6 +6584,9 @@
         "nl": ["rioolkrab"],
         "id": ["kepiting selokan"],
         "ms": ["ketam pembentung"]
+      },
+      "from": {
+        "uk": "自译"
       }
     },
     {
@@ -5938,6 +6616,16 @@
         "nl": ["bruut met schild"],
         "id": ["gnoll brutal berperisai"],
         "ms": ["gnoll ganas berperisai"]
+      },
+      "from": {
+        "cs": "自译",
+        "sv": "自译",
+        "be": "自译",
+        "eo": "自译",
+        "pl": "自译",
+        "uk": "自译",
+        "it": "自译",
+        "nl": "自译"
       }
     },
     {
@@ -5967,6 +6655,9 @@
         "nl": ["skelet"],
         "id": ["kerangka"],
         "ms": ["rangka"]
+      },
+      "from": {
+        "uk": "自译"
       }
     },
     {
@@ -5994,7 +6685,21 @@
       "from": {
         "zh-Hans": "自译",
         "ko": "自译",
-        "ru": "自译"
+        "ru": "自译",
+        "tr": "自译",
+        "el": "自译",
+        "cs": "自译",
+        "sv": "自译",
+        "be": "自译",
+        "eo": "自译",
+        "pl": "自译",
+        "uk": "自译",
+        "hu": "自译",
+        "vi": "自译",
+        "it": "自译",
+        "nl": "自译",
+        "id": "自译",
+        "ms": "自译"
       }
     },
     {
@@ -6024,6 +6729,10 @@
         "nl": ["succubus"],
         "id": ["succubus"],
         "ms": ["succubus"]
+      },
+      "from": {
+        "uk": "自译",
+        "vi": "自译"
       }
     },
     {
@@ -6053,6 +6762,9 @@
         "nl": ["zwerm vliegen"],
         "id": ["gerombolan lalat"],
         "ms": ["kawanan lalat"]
+      },
+      "from": {
+        "uk": "自译"
       }
     },
     {
@@ -6079,7 +6791,9 @@
         "it": ["Tengu"],
         "nl": ["Tengu"],
         "id": ["Tengu"],
-        "ms": ["Tengu"]
+        "ms": ["Tengu"],
+        "tr": ["Tengu"],
+        "el": ["Τένγκου"]
       }
     },
     {
@@ -6109,6 +6823,14 @@
         "nl": ["ondode dwerg"],
         "id": ["kurcaci mayat hidup"],
         "ms": ["orang kerdil hidup semula"]
+      },
+      "from": {
+        "cs": "自译",
+        "sv": "自译",
+        "be": "自译",
+        "eo": "自译",
+        "uk": "自译",
+        "it": "自译"
       }
     },
     {
@@ -6136,7 +6858,18 @@
       "from": {
         "zh-Hans": "自译",
         "ko": "自译",
-        "ru": "自译"
+        "ru": "自译",
+        "tr": "自译",
+        "el": "自译",
+        "cs": "自译",
+        "sv": "自译",
+        "be": "自译",
+        "eo": "自译",
+        "pl": "自译",
+        "hu": "自译",
+        "vi": "自译",
+        "it": "自译",
+        "nl": "自译"
       }
     },
     {
@@ -6166,6 +6899,10 @@
         "nl": ["vampiervleermuis"],
         "id": ["kelelawar vampir"],
         "ms": ["kelawar pontianak"]
+      },
+      "from": {
+        "be": "自译",
+        "uk": "自译"
       }
     },
     {
@@ -6195,6 +6932,9 @@
         "nl": ["schim"],
         "id": ["hantu"],
         "ms": ["hantu"]
+      },
+      "from": {
+        "be": "自译"
       }
     },
     {
@@ -6221,7 +6961,16 @@
         "it": ["Yog-Dzewa"],
         "nl": ["Yog-Dzewa"],
         "id": ["Yog-Dzewa"],
-        "ms": ["Yog-Dzewa"]
+        "ms": ["Yog-Dzewa"],
+        "tr": ["Yog-Dzewa"],
+        "el": ["Yog-Dzewa"]
+      },
+      "from": {
+        "tr": "自译",
+        "el": "自译",
+        "uk": "自译",
+        "hu": "自译",
+        "vi": "自译"
       }
     },
     {
@@ -6251,6 +7000,11 @@
         "nl": ["ambitieuze imp"],
         "id": ["imp ambisius"],
         "ms": ["momok bercita-cita tinggi"]
+      },
+      "from": {
+        "uk": "自译",
+        "it": "自译",
+        "nl": "自译"
       }
     },
     {
@@ -6282,7 +7036,8 @@
         "ms": ["lebah"]
       },
       "from": {
-        "zh-Hant": "自译"
+        "zh-Hant": "自译",
+        "sv": "自译"
       }
     },
     {
@@ -6312,6 +7067,9 @@
         "nl": ["spiegelbeeld"],
         "id": ["bayangan cermin"],
         "ms": ["imej cermin"]
+      },
+      "from": {
+        "uk": "自译"
       }
     },
     {
@@ -6341,6 +7099,9 @@
         "nl": ["oude toverstafmaker"],
         "id": ["pembuat tongkat tua"],
         "ms": ["pembuat tongkat sakti tua"]
+      },
+      "from": {
+        "nl": "自译"
       }
     },
     {
@@ -6370,6 +7131,9 @@
         "nl": ["rattenkoning"],
         "id": ["raja tikus"],
         "ms": ["raja tikus"]
+      },
+      "from": {
+        "uk": "自译"
       }
     },
     {
@@ -6483,9 +7247,14 @@
         "it": ["frenesia"],
         "nl": ["razend"],
         "id": ["amuk"],
-        "ms": ["mengamok", "amuk"]
+        "ms": ["mengamok", "amuk"],
+        "tr": ["cinnet"],
+        "el": ["αμόκ"]
       },
-      "sentences": false
+      "sentences": false,
+      "from": {
+        "pl": "自译"
+      }
     },
     {
       "en": "Barkskin",
@@ -6511,7 +7280,9 @@
         "it": ["pelle coriacea"],
         "nl": ["schorshuid"],
         "id": ["kulit kayu"],
-        "ms": ["kulit kayu"]
+        "ms": ["kulit kayu"],
+        "tr": ["kabuk derili"],
+        "el": ["φλοιώδες δέρμα"]
       },
       "sentences": false
     },
@@ -6539,9 +7310,14 @@
         "it": ["sanguinante"],
         "nl": ["bloedend"],
         "id": ["berdarah"],
-        "ms": ["berdarah"]
+        "ms": ["berdarah"],
+        "tr": ["kanama"],
+        "el": ["αιμορραγία"]
       },
-      "sentences": false
+      "sentences": false,
+      "from": {
+        "pl": "自译"
+      }
     },
     {
       "en": "Blinded",
@@ -6567,10 +7343,13 @@
         "it": ["accecato"],
         "nl": ["verblind"],
         "id": ["buta"],
-        "ms": ["buta"]
+        "ms": ["buta"],
+        "tr": ["kör"],
+        "el": ["τύφλωση"]
       },
       "from": {
-        "pt-BR": "自译"
+        "pt-BR": "自译",
+        "uk": "自译"
       },
       "sentences": false
     },
@@ -6592,12 +7371,28 @@
         "it": ["accecato dall'ira"],
         "nl": ["verblind van woede"],
         "id": ["buta karena amarah"],
-        "ms": ["buta kerana berang"]
+        "ms": ["buta kerana berang"],
+        "tr": ["öfkeden kör"],
+        "el": ["τυφλή οργή"]
       },
       "from": {
         "zh-Hans": "自译",
         "ko": "自译",
-        "ru": "自译"
+        "ru": "自译",
+        "tr": "自译",
+        "el": "自译",
+        "cs": "自译",
+        "sv": "自译",
+        "be": "自译",
+        "eo": "自译",
+        "pl": "自译",
+        "uk": "自译",
+        "hu": "自译",
+        "vi": "自译",
+        "it": "自译",
+        "nl": "自译",
+        "id": "自译",
+        "ms": "自译"
       },
       "sentences": false
     },
@@ -6625,9 +7420,14 @@
         "it": ["in fiamme"],
         "nl": ["brandend"],
         "id": ["terbakar"],
-        "ms": ["terbakar"]
+        "ms": ["terbakar"],
+        "tr": ["yanıyor"],
+        "el": ["κάψιμο"]
       },
-      "sentences": false
+      "sentences": false,
+      "from": {
+        "uk": "自译"
+      }
     },
     {
       "en": "Caustic ooze",
@@ -6653,9 +7453,14 @@
         "it": ["melma caustica"],
         "nl": ["bijtend slijm"],
         "id": ["cairan kaustik"],
-        "ms": ["lendir kaustik", "lendir kakisan"]
+        "ms": ["lendir kaustik", "lendir kakisan"],
+        "tr": ["aşındırıcı sıvı"],
+        "el": ["καυστική γλίτσα"]
       },
-      "sentences": false
+      "sentences": false,
+      "from": {
+        "uk": "自译"
+      }
     },
     {
       "en": "Charmed",
@@ -6681,9 +7486,14 @@
         "it": ["ammaliato"],
         "nl": ["bekoord"],
         "id": ["terpesona"],
-        "ms": ["terpukau", "dipukau"]
+        "ms": ["terpukau", "dipukau"],
+        "tr": ["büyülenmiş"],
+        "el": ["γοητεία"]
       },
-      "sentences": false
+      "sentences": false,
+      "from": {
+        "uk": "自译"
+      }
     },
     {
       "en": "Combo",
@@ -6706,7 +7516,9 @@
         "it": ["combo"],
         "nl": ["combo"],
         "id": ["kombo"],
-        "ms": ["kombo"]
+        "ms": ["kombo"],
+        "tr": ["kombo"],
+        "el": ["διαδοχή χτυπημάτων"]
       },
       "sentences": false
     },
@@ -6734,9 +7546,14 @@
         "it": ["azzoppato"],
         "nl": ["kreupel"],
         "id": ["pincang"],
-        "ms": ["tempang"]
+        "ms": ["tempang"],
+        "tr": ["sakatlanmış"],
+        "el": ["σακάτεμα"]
       },
-      "sentences": false
+      "sentences": false,
+      "from": {
+        "uk": "自译"
+      }
     },
     {
       "en": "Frozen",
@@ -6762,9 +7579,15 @@
         "it": ["congelato"],
         "nl": ["bevroren"],
         "id": ["membeku"],
-        "ms": ["membeku"]
+        "ms": ["membeku"],
+        "tr": ["donmuş"],
+        "el": ["πάγωμα"]
       },
-      "sentences": false
+      "sentences": false,
+      "from": {
+        "pl": "自译",
+        "uk": "自译"
+      }
     },
     {
       "en": "Fury",
@@ -6790,9 +7613,15 @@
         "it": ["furia"],
         "nl": ["woede"],
         "id": ["kemarahan", "murka"],
-        "ms": ["berang"]
+        "ms": ["berang"],
+        "tr": ["öfkeli"],
+        "el": ["μανία"]
       },
-      "sentences": false
+      "sentences": false,
+      "from": {
+        "pl": "自译",
+        "uk": "自译"
+      }
     },
     {
       "en": "Hungry",
@@ -6818,9 +7647,14 @@
         "it": ["affamato"],
         "nl": ["hongerig"],
         "id": ["lapar"],
-        "ms": ["lapar"]
+        "ms": ["lapar"],
+        "tr": ["aç"],
+        "el": ["πείνα"]
       },
-      "sentences": false
+      "sentences": false,
+      "from": {
+        "uk": "自译"
+      }
     },
     {
       "en": "Illuminated",
@@ -6846,9 +7680,15 @@
         "it": ["illuminato"],
         "nl": ["verlicht"],
         "id": ["diterangi cahaya"],
-        "ms": ["bercahaya"]
+        "ms": ["bercahaya"],
+        "tr": ["aydınlanmış"],
+        "el": ["φωτισμός"]
       },
-      "sentences": false
+      "sentences": false,
+      "from": {
+        "uk": "自译",
+        "nl": "自译"
+      }
     },
     {
       "en": "Immune to gases",
@@ -6868,11 +7708,27 @@
         "it": ["immune ai gas"],
         "nl": ["immuun voor gas"],
         "id": ["kebal gas"],
-        "ms": ["kebal gas"]
+        "ms": ["kebal gas"],
+        "tr": ["gazlara bağışık"],
+        "el": ["ανοσία στα αέρια"]
       },
       "from": {
         "ko": "自译",
-        "ru": "自译"
+        "ru": "自译",
+        "tr": "自译",
+        "el": "自译",
+        "cs": "自译",
+        "sv": "自译",
+        "be": "自译",
+        "eo": "自译",
+        "pl": "自译",
+        "uk": "自译",
+        "hu": "自译",
+        "vi": "自译",
+        "it": "自译",
+        "nl": "自译",
+        "id": "自译",
+        "ms": "自译"
       },
       "sentences": false
     },
@@ -6898,9 +7754,14 @@
         "it": ["invisibile"],
         "nl": ["onzichtbaar"],
         "id": ["tak terlihat"],
-        "ms": ["halimunan"]
+        "ms": ["halimunan"],
+        "tr": ["görünmez"],
+        "el": ["αορατότητα"]
       },
-      "sentences": false
+      "sentences": false,
+      "from": {
+        "uk": "自译"
+      }
     },
     {
       "en": "Levitating",
@@ -6926,9 +7787,14 @@
         "it": ["in levitazione"],
         "nl": ["zwevend"],
         "id": ["melayang"],
-        "ms": ["terapung"]
+        "ms": ["terapung"],
+        "tr": ["havada"],
+        "el": ["αιώρηση"]
       },
-      "sentences": false
+      "sentences": false,
+      "from": {
+        "uk": "自译"
+      }
     },
     {
       "en": "Mind vision",
@@ -6954,7 +7820,12 @@
         "it": ["visione mentale"],
         "nl": ["geestzicht"],
         "id": ["penglihatan pikiran"],
-        "ms": ["penglihatan batin"]
+        "ms": ["penglihatan batin"],
+        "tr": ["zihin görüşü"],
+        "el": ["ενόραση"]
+      },
+      "from": {
+        "nl": "自译"
       }
     },
     {
@@ -6981,9 +7852,14 @@
         "it": ["paralizzato"],
         "nl": ["verlamd"],
         "id": ["lumpuh"],
-        "ms": ["lumpuh"]
+        "ms": ["lumpuh"],
+        "tr": ["felç olmuş"],
+        "el": ["παράλυση"]
       },
-      "sentences": false
+      "sentences": false,
+      "from": {
+        "uk": "自译"
+      }
     },
     {
       "en": "Poisoned",
@@ -7009,9 +7885,14 @@
         "it": ["avvelenato"],
         "nl": ["vergiftigd"],
         "id": ["keracunan"],
-        "ms": ["keracunan", "Terkena Racun", "diracun"]
+        "ms": ["keracunan", "Terkena Racun", "diracun"],
+        "tr": ["zehirlenmiş"],
+        "el": ["δηλητηρίαση"]
       },
-      "sentences": false
+      "sentences": false,
+      "from": {
+        "uk": "自译"
+      }
     },
     {
       "en": "Rooted",
@@ -7037,9 +7918,14 @@
         "it": ["radicato"],
         "nl": ["geworteld"],
         "id": ["berakar"],
-        "ms": ["diakarkan"]
+        "ms": ["diakarkan"],
+        "tr": ["köklenmiş"],
+        "el": ["ρίζωμα"]
       },
-      "sentences": false
+      "sentences": false,
+      "from": {
+        "uk": "自译"
+      }
     },
     {
       "en": "Shadowmelded",
@@ -7065,9 +7951,14 @@
         "it": ["fuso con le ombre"],
         "nl": ["versmolten met schaduw"],
         "id": ["menyatu dengan bayangan"],
-        "ms": ["menyatu dengan bayang"]
+        "ms": ["menyatu dengan bayang"],
+        "tr": ["gölgeye karışmış"],
+        "el": ["ένα με τις σκιές"]
       },
-      "sentences": false
+      "sentences": false,
+      "from": {
+        "uk": "自译"
+      }
     },
     {
       "en": "Slowed",
@@ -7093,9 +7984,14 @@
         "it": ["rallentato"],
         "nl": ["vertraagd"],
         "id": ["melambat"],
-        "ms": ["lembab", "lembap"]
+        "ms": ["lembab", "lembap"],
+        "tr": ["yavaşlamış"],
+        "el": ["επιβράδυνση"]
       },
-      "sentences": false
+      "sentences": false,
+      "from": {
+        "uk": "自译"
+      }
     },
     {
       "en": "Starving",
@@ -7121,9 +8017,15 @@
         "it": ["morendo di fame"],
         "nl": ["uitgehongerd"],
         "id": ["kelaparan"],
-        "ms": ["kebuluran"]
+        "ms": ["kebuluran"],
+        "tr": ["çok aç"],
+        "el": ["λιμοκτονία"]
       },
-      "sentences": false
+      "sentences": false,
+      "from": {
+        "uk": "自译",
+        "nl": "自译"
+      }
     },
     {
       "en": "Terror",
@@ -7143,11 +8045,26 @@
         "it": ["terrore"],
         "nl": ["doodsangst"],
         "id": ["teror"],
-        "ms": ["ketakutan"]
+        "ms": ["ketakutan"],
+        "tr": ["dehşet"],
+        "el": ["τρόμος"]
       },
       "from": {
         "ko": "自译",
-        "ru": "自译"
+        "ru": "自译",
+        "tr": "自译",
+        "el": "自译",
+        "cs": "自译",
+        "sv": "自译",
+        "be": "自译",
+        "eo": "自译",
+        "uk": "自译",
+        "hu": "自译",
+        "vi": "自译",
+        "it": "自译",
+        "nl": "自译",
+        "id": "自译",
+        "ms": "自译"
       },
       "sentences": false
     },
@@ -7175,9 +8092,15 @@
         "it": ["vertigini"],
         "nl": ["duizelig"],
         "id": ["pusing"],
-        "ms": ["pening"]
+        "ms": ["pening"],
+        "tr": ["baş dönmesi"],
+        "el": ["ζαλάδα"]
       },
-      "sentences": false
+      "sentences": false,
+      "from": {
+        "eo": "自译",
+        "it": "自译"
+      }
     },
     {
       "en": "Weakened",
@@ -7203,9 +8126,14 @@
         "it": ["indebolito"],
         "nl": ["verzwakt"],
         "id": ["melemah"],
-        "ms": ["lemah"]
+        "ms": ["lemah"],
+        "tr": ["güçsüzleşmiş"],
+        "el": ["αποδυνάμωση"]
       },
-      "sentences": false
+      "sentences": false,
+      "from": {
+        "uk": "自译"
+      }
     },
     {
       "en": "Zeroed in",
@@ -7225,11 +8153,27 @@
         "it": ["nel mirino"],
         "nl": ["in het vizier"],
         "id": ["dibidik"],
-        "ms": ["disasarkan"]
+        "ms": ["disasarkan"],
+        "tr": ["hedef alınmış"],
+        "el": ["στο στόχαστρο"]
       },
       "from": {
         "ko": "自译",
-        "ru": "自译"
+        "ru": "自译",
+        "tr": "自译",
+        "el": "自译",
+        "cs": "自译",
+        "sv": "自译",
+        "be": "自译",
+        "eo": "自译",
+        "pl": "自译",
+        "uk": "自译",
+        "hu": "自译",
+        "vi": "自译",
+        "it": "自译",
+        "nl": "自译",
+        "id": "自译",
+        "ms": "自译"
       },
       "sentences": false
     },
@@ -7251,12 +8195,28 @@
         "it": ["destinato al sacrificio"],
         "nl": ["gemerkt"],
         "id": ["ditandai untuk dipersembahkan"],
-        "ms": ["ditanda untuk dikorbankan"]
+        "ms": ["ditanda untuk dikorbankan"],
+        "tr": ["kurban olarak işaretli"],
+        "el": ["σημάδι θυσίας"]
       },
       "from": {
         "zh-Hans": "自译",
         "ko": "自译",
-        "ru": "自译"
+        "ru": "自译",
+        "tr": "自译",
+        "el": "自译",
+        "cs": "自译",
+        "sv": "自译",
+        "be": "自译",
+        "eo": "自译",
+        "pl": "自译",
+        "uk": "自译",
+        "hu": "自译",
+        "vi": "自译",
+        "it": "自译",
+        "nl": "自译",
+        "id": "自译",
+        "ms": "自译"
       }
     },
     {
@@ -7283,14 +8243,18 @@
         "it": ["trappola d'allarme"],
         "nl": ["Alarmval"],
         "id": ["jebakan alarm"],
-        "ms": ["perangkap penggera"]
+        "ms": ["perangkap penggera"],
+        "tr": ["Alarm tuzağı"],
+        "el": ["Παγίδα συναγερμού"]
       },
       "from": {
         "ja": "自译",
         "ru": "自译",
         "fr": "自译",
         "es": "自译",
-        "pt-BR": "自译"
+        "pt-BR": "自译",
+        "uk": "自译",
+        "it": "自译"
       }
     },
     {
@@ -7317,13 +8281,17 @@
         "it": ["calderone alchemico"],
         "nl": ["Alchemieketel"],
         "id": ["panci peracik"],
-        "ms": ["periuk alkimia"]
+        "ms": ["periuk alkimia"],
+        "tr": ["Simya kazanı"],
+        "el": ["Αλχημικό τσουκάλι"]
       },
       "from": {
         "zh-Hant": "自译",
         "ja": "自译",
         "ru": "自译",
-        "es": "自译"
+        "es": "自译",
+        "it": "自译",
+        "nl": "自译"
       }
     },
     {
@@ -7349,7 +8317,9 @@
         "it": ["barricata"],
         "nl": ["Barricade"],
         "id": ["barikade"],
-        "ms": ["sekatan"]
+        "ms": ["sekatan"],
+        "tr": ["Barikat"],
+        "el": ["Οχύρωμα"]
       },
       "sentences": false
     },
@@ -7377,7 +8347,9 @@
         "it": ["libreria"],
         "nl": ["Boekenkast"],
         "id": ["rak buku"],
-        "ms": ["rak buku"]
+        "ms": ["rak buku"],
+        "tr": ["Kitaplık"],
+        "el": ["Βιβλιοθήκη"]
       },
       "except": [
         {
@@ -7400,7 +8372,10 @@
           "where": "logic/levels:*",
           "reason": "句子里单说 полка"
         }
-      ]
+      ],
+      "from": {
+        "nl": "自译"
+      }
     },
     {
       "en": "Chasm",
@@ -7426,9 +8401,14 @@
         "it": ["baratro"],
         "nl": ["Afgrond"],
         "id": ["jurang"],
-        "ms": ["jurang"]
+        "ms": ["jurang"],
+        "tr": ["Uçurum"],
+        "el": ["Χάσμα"]
       },
-      "sentences": false
+      "sentences": false,
+      "from": {
+        "pl": "自译"
+      }
     },
     {
       "en": "Closed door",
@@ -7454,7 +8434,9 @@
         "it": ["porta chiusa"],
         "nl": ["Gesloten deur"],
         "id": ["pintu tertutup"],
-        "ms": ["pintu tertutup"]
+        "ms": ["pintu tertutup"],
+        "tr": ["Kapalı kapı"],
+        "el": ["Κλειστή πόρτα"]
       }
     },
     {
@@ -7481,7 +8463,9 @@
         "it": ["lava fredda"],
         "nl": ["Koude lava"],
         "id": ["lava dingin"],
-        "ms": ["lahar sejuk"]
+        "ms": ["lahar sejuk"],
+        "tr": ["Soğuk lav"],
+        "el": ["Ψυχρή λάβα"]
       }
     },
     {
@@ -7508,7 +8492,14 @@
         "it": ["ingresso del piano"],
         "nl": ["Ingang van de verdieping"],
         "id": ["pintu masuk lantai"],
-        "ms": ["pintu masuk aras"]
+        "ms": ["pintu masuk aras"],
+        "tr": ["Kat girişi"],
+        "el": ["Είσοδος ορόφου"]
+      },
+      "from": {
+        "pl": "自译",
+        "it": "自译",
+        "nl": "自译"
       }
     },
     {
@@ -7535,7 +8526,14 @@
         "it": ["uscita del piano"],
         "nl": ["Uitgang van de verdieping"],
         "id": ["pintu keluar lantai"],
-        "ms": ["pintu keluar aras"]
+        "ms": ["pintu keluar aras"],
+        "tr": ["Kat çıkışı"],
+        "el": ["Έξοδος ορόφου"]
+      },
+      "from": {
+        "pl": "自译",
+        "it": "自译",
+        "nl": "自译"
       }
     },
     {
@@ -7562,7 +8560,9 @@
         "it": ["fungobrace"],
         "nl": ["Sintelfungi"],
         "id": ["jamur bara"],
-        "ms": ["kulat bara"]
+        "ms": ["kulat bara"],
+        "tr": ["Ateşmantarı"],
+        "el": ["Καρβουνομύκητες"]
       }
     },
     {
@@ -7589,7 +8589,9 @@
         "it": ["muschiobrace"],
         "nl": ["Sintelmos"],
         "id": ["lumut bara"],
-        "ms": ["lumut bara"]
+        "ms": ["lumut bara"],
+        "tr": ["Ateşyosunu"],
+        "el": ["Καρβουνόβρυα"]
       }
     },
     {
@@ -7616,9 +8618,14 @@
         "it": ["braci"],
         "nl": ["Sintels"],
         "id": ["bara"],
-        "ms": ["bara"]
+        "ms": ["bara"],
+        "tr": ["Közler"],
+        "el": ["Κάρβουνα"]
       },
-      "sentences": false
+      "sentences": false,
+      "from": {
+        "sv": "自译"
+      }
     },
     {
       "en": "Empty well",
@@ -7644,7 +8651,9 @@
         "it": ["pozzo vuoto"],
         "nl": ["Lege put"],
         "id": ["sumur kosong"],
-        "ms": ["perigi kering"]
+        "ms": ["perigi kering"],
+        "tr": ["Boş kuyu"],
+        "el": ["Άδειο πηγάδι"]
       }
     },
     {
@@ -7671,7 +8680,15 @@
         "it": ["trappola di fuoco"],
         "nl": ["Vuurval"],
         "id": ["jebakan api"],
-        "ms": ["perangkap api"]
+        "ms": ["perangkap api"],
+        "tr": ["Ateş tuzağı"],
+        "el": ["Παγίδα φωτιάς"]
+      },
+      "from": {
+        "cs": "自译",
+        "sv": "自译",
+        "be": "自译",
+        "eo": "自译"
       }
     },
     {
@@ -7698,7 +8715,9 @@
         "it": ["pavimento"],
         "nl": ["Vloer"],
         "id": ["lantai"],
-        "ms": ["lantai"]
+        "ms": ["lantai"],
+        "tr": ["Zemin"],
+        "el": ["Πάτωμα"]
       },
       "from": {
         "de": "自译"
@@ -7729,7 +8748,9 @@
         "it": ["muschio fluorescente"],
         "nl": ["Fluorescerend mos"],
         "id": ["lumut berpijar"],
-        "ms": ["lumut berpendar"]
+        "ms": ["lumut berpendar"],
+        "tr": ["Floresan yosun"],
+        "el": ["Φωσφορίζοντα βρύα"]
       }
     },
     {
@@ -7756,7 +8777,12 @@
         "it": ["funghi fluorescenti"],
         "nl": ["Fluorescerende paddenstoelen"],
         "id": ["jamur berpijar"],
-        "ms": ["cendawan berpendar"]
+        "ms": ["cendawan berpendar"],
+        "tr": ["Floresan mantarlar"],
+        "el": ["Φωσφορίζοντα μανιτάρια"]
+      },
+      "from": {
+        "nl": "自译"
       }
     },
     {
@@ -7783,7 +8809,9 @@
         "it": ["erba"],
         "nl": ["Gras"],
         "id": ["rumput"],
-        "ms": ["rumput"]
+        "ms": ["rumput"],
+        "tr": ["Çimen"],
+        "el": ["Γρασίδι"]
       },
       "sentences": false
     },
@@ -7811,7 +8839,16 @@
         "it": ["trappola a tagliola"],
         "nl": ["Klemval"],
         "id": ["jebakan pengait"],
-        "ms": ["perangkap sepit"]
+        "ms": ["perangkap sepit"],
+        "tr": ["Yakalayıcı tuzak"],
+        "el": ["Παγίδα ακινητοποίησης"]
+      },
+      "from": {
+        "be": "自译",
+        "pl": "自译",
+        "uk": "自译",
+        "it": "自译",
+        "nl": "自译"
       }
     },
     {
@@ -7838,7 +8875,12 @@
         "it": ["alti fiori sbocciati"],
         "nl": ["Hoge bloeiende bloemen"],
         "id": ["bunga mekar tinggi"],
-        "ms": ["bunga berkembang mekar"]
+        "ms": ["bunga berkembang mekar"],
+        "tr": ["Uzun boylu çiçekler"],
+        "el": ["Ψηλά ανθισμένα λουλούδια"]
+      },
+      "from": {
+        "nl": "自译"
       }
     },
     {
@@ -7865,7 +8907,9 @@
         "it": ["erba alta"],
         "nl": ["Hoog gras"],
         "id": ["rumput tinggi"],
-        "ms": ["lalang"]
+        "ms": ["lalang"],
+        "tr": ["Uzun çimen"],
+        "el": ["Ψηλό γρασίδι"]
       }
     },
     {
@@ -7892,7 +8936,16 @@
         "it": ["trappola fulminante"],
         "nl": ["Bliksemval"],
         "id": ["jebakan petir"],
-        "ms": ["perangkap panahan kilat"]
+        "ms": ["perangkap panahan kilat"],
+        "tr": ["Yıldırım tuzağı"],
+        "el": ["Παγίδα αστραπής"]
+      },
+      "from": {
+        "cs": "自译",
+        "sv": "自译",
+        "be": "自译",
+        "eo": "自译",
+        "pl": "自译"
       }
     },
     {
@@ -7919,7 +8972,14 @@
         "it": ["uscita del piano bloccata"],
         "nl": ["Afgesloten uitgang van de verdieping"],
         "id": ["pintu keluar terkunci"],
-        "ms": ["pintu keluar aras berkunci"]
+        "ms": ["pintu keluar aras berkunci"],
+        "tr": ["Kilitli kat çıkışı"],
+        "el": ["Κλειδωμένη έξοδος ορόφου"]
+      },
+      "from": {
+        "pl": "自译",
+        "it": "自译",
+        "nl": "自译"
       }
     },
     {
@@ -7946,7 +9006,9 @@
         "it": ["porta chiusa a chiave"],
         "nl": ["Afgesloten deur"],
         "id": ["pintu terkunci"],
-        "ms": ["pintu terkunci"]
+        "ms": ["pintu terkunci"],
+        "tr": ["Kilitli kapı"],
+        "el": ["Κλειδωμένη πόρτα"]
       }
     },
     {
@@ -7973,7 +9035,9 @@
         "it": ["acqua torbida"],
         "nl": ["Troebel water"],
         "id": ["air kotor"],
-        "ms": ["air keruh"]
+        "ms": ["air keruh"],
+        "tr": ["Bulanık su"],
+        "el": ["Θολό νερό"]
       }
     },
     {
@@ -8000,7 +9064,9 @@
         "it": ["porta aperta"],
         "nl": ["Open deur"],
         "id": ["pintu terbuka"],
-        "ms": ["pintu terbuka"]
+        "ms": ["pintu terbuka"],
+        "tr": ["Açık kapı"],
+        "el": ["Ανοιχτή πόρτα"]
       }
     },
     {
@@ -8027,7 +9093,17 @@
         "it": ["trappola a gas paralizzante"],
         "nl": ["Val met verlammend gas"],
         "id": ["jebakan gas pelumpuh"],
-        "ms": ["perangkap gas kelumpuhan"]
+        "ms": ["perangkap gas kelumpuhan"],
+        "tr": ["Felç gazı tuzağı"],
+        "el": ["Παγίδα παραλυτικού αερίου"]
+      },
+      "from": {
+        "cs": "自译",
+        "sv": "自译",
+        "be": "自译",
+        "eo": "自译",
+        "it": "自译",
+        "nl": "自译"
       }
     },
     {
@@ -8052,9 +9128,14 @@
         "it": ["piedistallo"],
         "nl": ["Voetstuk"],
         "id": ["alas"],
-        "ms": ["kekaki"]
+        "ms": ["kekaki"],
+        "tr": ["Kaide"],
+        "el": ["Βάθρο"]
       },
-      "sentences": false
+      "sentences": false,
+      "from": {
+        "uk": "自译"
+      }
     },
     {
       "en": "Pillar",
@@ -8080,7 +9161,9 @@
         "it": ["pilastro"],
         "nl": ["Pilaar"],
         "id": ["pilar"],
-        "ms": ["tiang"]
+        "ms": ["tiang"],
+        "tr": ["Sütun"],
+        "el": ["Στύλος"]
       },
       "sentences": false
     },
@@ -8108,7 +9191,9 @@
         "it": ["trappola a dardi avvelenati"],
         "nl": ["Val met gifpijlen"],
         "id": ["jebakan anak panah beracun"],
-        "ms": ["perangkap damak beracun"]
+        "ms": ["perangkap damak beracun"],
+        "tr": ["Zehirli dart tuzağı"],
+        "el": ["Παγίδα βελών δηλητηρίου"]
       },
       "from": {
         "ja": "自译",
@@ -8116,7 +9201,9 @@
         "ru": "自译",
         "fr": "自译",
         "es": "自译",
-        "pt-BR": "自译"
+        "pt-BR": "自译",
+        "uk": "自译",
+        "nl": "自译"
       }
     },
     {
@@ -8143,9 +9230,19 @@
         "it": ["cartello"],
         "nl": ["Bord"],
         "id": ["papan petunjuk"],
-        "ms": ["papan tanda"]
+        "ms": ["papan tanda"],
+        "tr": ["Tabela"],
+        "el": ["Επιγραφή"]
       },
-      "sentences": false
+      "sentences": false,
+      "from": {
+        "cs": "自译",
+        "sv": "自译",
+        "be": "自译",
+        "eo": "自译",
+        "uk": "自译",
+        "nl": "自译"
+      }
     },
     {
       "en": "Statue",
@@ -8169,7 +9266,9 @@
         "it": ["statua"],
         "nl": ["Standbeeld"],
         "id": ["patung"],
-        "ms": ["patung"]
+        "ms": ["patung"],
+        "tr": ["Heykel"],
+        "el": ["Άγαλμα"]
       },
       "sentences": false
     },
@@ -8197,12 +9296,15 @@
         "it": ["trappola evocatrice"],
         "nl": ["Oproepval"],
         "id": ["jebakan pemanggil"],
-        "ms": ["perangkap penyeruan"]
+        "ms": ["perangkap penyeruan"],
+        "tr": ["Yaratık çağırma tuzağı"],
+        "el": ["Παγίδα επίκλησης"]
       },
       "from": {
         "ru": "自译",
         "es": "自译",
-        "pt-BR": "自译"
+        "pt-BR": "自译",
+        "nl": "自译"
       }
     },
     {
@@ -8229,7 +9331,9 @@
         "it": ["acqua colorata sospetta"],
         "nl": ["Verdacht gekleurd water"],
         "id": ["air berwarna yang mencurigakan"],
-        "ms": ["air berwarna yang pelik"]
+        "ms": ["air berwarna yang pelik"],
+        "tr": ["Şüpheli renkli su"],
+        "el": ["Νερό με ύποπτο χρώμα"]
       }
     },
     {
@@ -8256,14 +9360,18 @@
         "it": ["trappola a gas tossico"],
         "nl": ["Val met giftig gas"],
         "id": ["jebakan gas beracun"],
-        "ms": ["perangkap gas toksik"]
+        "ms": ["perangkap gas toksik"],
+        "tr": ["Zehirli gaz tuzağı"],
+        "el": ["Παγίδα τοξικού αερίου"]
       },
       "from": {
         "ru": "自译",
         "de": "自译",
         "fr": "自译",
         "es": "自译",
-        "pt-BR": "自译"
+        "pt-BR": "自译",
+        "it": "自译",
+        "nl": "自译"
       }
     },
     {
@@ -8290,7 +9398,12 @@
         "it": ["trappola scattata"],
         "nl": ["Geactiveerde val"],
         "id": ["jebakan yang sudah terpicu"],
-        "ms": ["perangkap yang sudah dicetuskan"]
+        "ms": ["perangkap yang sudah dicetuskan"],
+        "tr": ["Tetiklenmiş tuzak"],
+        "el": ["Πυροδοτημένη παγίδα"]
+      },
+      "from": {
+        "uk": "自译"
       }
     },
     {
@@ -8317,7 +9430,14 @@
         "it": ["uscita del piano sbloccata"],
         "nl": ["Geopende uitgang van de verdieping"],
         "id": ["pintu keluar terbuka"],
-        "ms": ["pintu keluar aras tidak berkunci"]
+        "ms": ["pintu keluar aras tidak berkunci"],
+        "tr": ["Açık kat çıkışı"],
+        "el": ["Ξεκλείδωτη έξοδος ορόφου"]
+      },
+      "from": {
+        "pl": "自译",
+        "it": "自译",
+        "nl": "自译"
       }
     },
     {
@@ -8344,7 +9464,9 @@
         "it": ["muro"],
         "nl": ["Muur"],
         "id": ["tembok"],
-        "ms": ["dinding"]
+        "ms": ["dinding"],
+        "tr": ["Duvar"],
+        "el": ["Τοίχος"]
       },
       "sentences": false
     },
@@ -8372,7 +9494,9 @@
         "it": ["acqua"],
         "nl": ["Water"],
         "id": ["air"],
-        "ms": ["air"]
+        "ms": ["air"],
+        "tr": ["Su"],
+        "el": ["Νερό"]
       },
       "sentences": false
     },
@@ -8400,7 +9524,9 @@
         "it": ["pozzo"],
         "nl": ["Put"],
         "id": ["sumur"],
-        "ms": ["perigi"]
+        "ms": ["perigi"],
+        "tr": ["Kuyu"],
+        "el": ["Πηγάδι"]
       },
       "sentences": false
     },
@@ -8428,7 +9554,17 @@
         "it": ["erbasogno"],
         "nl": ["Droomkruid"],
         "id": ["rumput mimpi"],
-        "ms": ["Rumpai Mimpi"]
+        "ms": ["Rumpai Mimpi"],
+        "tr": ["rüya otu"],
+        "el": ["ονειρόχορτο"]
+      },
+      "from": {
+        "cs": "自译",
+        "sv": "自译",
+        "be": "自译",
+        "eo": "自译",
+        "pl": "自译",
+        "uk": "自译"
       }
     },
     {
@@ -8455,10 +9591,15 @@
         "it": ["radicaterra"],
         "nl": ["Aardwortel"],
         "id": ["akar tanah"],
-        "ms": ["Akar Tanah"]
+        "ms": ["Akar Tanah"],
+        "tr": ["doğakökü"],
+        "el": ["γαιόριζα"]
       },
       "replaces": {
         "zh-Hans": ["地缚种"]
+      },
+      "from": {
+        "pl": "自译"
       }
     },
     {
@@ -8485,7 +9626,9 @@
         "it": ["fiocafoglia"],
         "nl": ["Vaagblad"],
         "id": ["daun hilang"],
-        "ms": ["Daun Lenyap"]
+        "ms": ["Daun Lenyap"],
+        "tr": ["solukyaprak"],
+        "el": ["αχνόφυλλο"]
       }
     },
     {
@@ -8512,7 +9655,13 @@
         "it": ["fuocofiore"],
         "nl": ["Vuurbloem"],
         "id": ["bunga api"],
-        "ms": ["Bebunga Api"]
+        "ms": ["Bebunga Api"],
+        "tr": ["ateşçiçeği"],
+        "el": ["φλογανθός"]
+      },
+      "from": {
+        "it": "自译",
+        "nl": "自译"
       }
     },
     {
@@ -8539,7 +9688,13 @@
         "it": ["armatura vegetale"],
         "nl": ["plantenharnas"],
         "id": ["zirah herbal"],
-        "ms": ["Zirah Herba"]
+        "ms": ["Zirah Herba"],
+        "tr": ["bitkisel zırh"],
+        "el": ["φυτική πανοπλία"]
+      },
+      "from": {
+        "be": "自译",
+        "it": "自译"
       }
     },
     {
@@ -8566,7 +9721,12 @@
         "it": ["guarigione erboristica"],
         "nl": ["kruidengenezing"],
         "id": ["penyembuhan herbal"],
-        "ms": ["penyembuhan herba"]
+        "ms": ["penyembuhan herba"],
+        "tr": ["bitkisel şifa"],
+        "el": ["φυτική ίαση"]
+      },
+      "from": {
+        "uk": "自译"
       }
     },
     {
@@ -8593,7 +9753,9 @@
         "it": ["calotta glaciale"],
         "nl": ["IJsklokje"],
         "id": ["tudung es"],
-        "ms": ["Kulat Ais"]
+        "ms": ["Kulat Ais"],
+        "tr": ["buzbaşı"],
+        "el": ["παγολούλουδο"]
       }
     },
     {
@@ -8620,10 +9782,14 @@
         "it": ["baccamarcia"],
         "nl": ["Rotbes"],
         "id": ["Rotberry"],
-        "ms": ["Rotberi"]
+        "ms": ["Rotberi"],
+        "tr": ["çürükdut"],
+        "el": ["σαπιόμουρο"]
       },
       "from": {
-        "zh-Hant": "自译"
+        "zh-Hant": "自译",
+        "pl": "自译",
+        "nl": "自译"
       }
     },
     {
@@ -8650,7 +9816,12 @@
         "it": ["tristemuschio"],
         "nl": ["Treurmos"],
         "id": ["lumut kesedihan"],
-        "ms": ["Lumut Duka"]
+        "ms": ["Lumut Duka"],
+        "tr": ["üzüntüyosunu"],
+        "el": ["οδυνόβρυο"]
+      },
+      "from": {
+        "nl": "自译"
       }
     },
     {
@@ -8677,7 +9848,12 @@
         "it": ["erbasole"],
         "nl": ["Zonnegras"],
         "id": ["rumput matahari"],
-        "ms": ["Rumput Suria"]
+        "ms": ["Rumput Suria"],
+        "tr": ["güneşçimi"],
+        "el": ["ηλιόχορτο"]
+      },
+      "from": {
+        "pl": "自译"
       }
     },
     {
@@ -8696,7 +9872,9 @@
         "it": ["amuleto"],
         "nl": ["amulet"],
         "id": ["jimat"],
-        "ms": ["azimat"]
+        "ms": ["azimat"],
+        "tr": ["muska"],
+        "el": ["φυλακτό"]
       },
       "from": {
         "zh-Hant": "自译",
@@ -8720,10 +9898,18 @@
         "it": ["balzo eroico"],
         "nl": ["heldensprong"],
         "id": ["lompatan heroik"],
-        "ms": ["lompatan adiwira", "lompatan wira"]
+        "ms": ["lompatan adiwira", "lompatan wira"],
+        "tr": ["kahramanca atılma"],
+        "el": ["ηρωικό άλμα"]
       },
       "replaces": {
         "zh-Hans": ["英勇跳跃"]
+      },
+      "from": {
+        "be": "自译",
+        "eo": "自译",
+        "it": "自译",
+        "nl": "自译"
       }
     },
     {
@@ -8740,10 +9926,18 @@
         "it": ["lame spettrali"],
         "nl": ["spookklingen"],
         "id": ["bilah spektral"],
-        "ms": ["bilah spektrum"]
+        "ms": ["bilah spektrum"],
+        "tr": ["hayalet bıçaklar"],
+        "el": ["φασματικές λεπίδες"]
       },
       "replaces": {
         "zh-Hans": ["幻影之刃", "幻影飞刀", "幻影飞刃"]
+      },
+      "from": {
+        "be": "自译",
+        "eo": "自译",
+        "it": "自译",
+        "nl": "自译"
       }
     },
     {
@@ -8760,7 +9954,9 @@
         "it": ["sciame intelligente"],
         "nl": ["Zwermintelligentie"],
         "id": ["kecerdasan gerombolan"],
-        "ms": ["kepintaran kerumun"]
+        "ms": ["kepintaran kerumun"],
+        "tr": ["Sürü aklı"],
+        "el": ["Ευφυΐα σμήνους"]
       }
     }
   ]
