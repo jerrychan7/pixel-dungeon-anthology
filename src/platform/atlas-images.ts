@@ -14,6 +14,7 @@ import {
   parseAtlasManifest,
 } from '@shared/atlas';
 import { encodePng, type RawImage } from '@shared/encode-png';
+import { bodyOf, retryOnce, watched } from './download';
 
 /** 解码时带这两个选项，否则浏览器会改掉半透明像素的颜色。见 [ImageLookup](/src/render/Renderer.ts#ImageLookup)。 */
 const EXACT: ImageBitmapOptions = { premultiplyAlpha: 'none', colorSpaceConversion: 'none' };
@@ -28,7 +29,11 @@ export class AtlasError extends Error {
 }
 
 export interface AtlasEnvironment<T> {
-  fetch(url: string): Promise<Response>;
+  fetch(url: string, signal: AbortSignal): Promise<Response>;
+  /** 下载时这么多毫秒没有收到新数据，就中止，当作失败。 */
+  readonly stallMs: number;
+  /** 下载失败后，返回的 Promise 完成时再试一次。 */
+  readonly beforeRetry: () => Promise<void>;
   decode(file: Blob, options: ImageBitmapOptions): Promise<T>;
   /** 解出大图的全部像素原值。 */
   pixels(file: Blob): Promise<RawImage>;
@@ -105,26 +110,33 @@ export class AtlasImages<T> {
     return this.loading;
   }
 
+  // 下载一个文件，失败了再试一次。
   // 静态服务器对没有的路径常常返回首页和状态 200，所以类型也要看。
-  private async get(url: string, type: string): Promise<Response> {
-    let response: Response;
+  private async get(url: string, type: string): Promise<Blob> {
+    const { stallMs, beforeRetry } = this.environment;
+    const download = async (): Promise<Blob> => {
+      const stream = await watched(async (signal) => {
+        const response = await this.environment.fetch(url, signal);
+        const got = response.headers.get('Content-Type') ?? '';
+        if (!response.ok || !got.includes(type)) {
+          throw new AtlasError(url, `HTTP ${response.status} ${got}`);
+        }
+        return bodyOf(response);
+      }, stallMs);
+      return new Response(stream).blob();
+    };
     try {
-      response = await this.environment.fetch(url);
+      return await retryOnce(download, beforeRetry);
     } catch (error) {
-      throw new AtlasError(url, String(error));
+      throw error instanceof AtlasError ? error : new AtlasError(url, String(error));
     }
-    const got = response.headers.get('Content-Type') ?? '';
-    if (!response.ok || !got.includes(type)) {
-      throw new AtlasError(url, `HTTP ${response.status} ${got}`);
-    }
-    return response;
   }
 
   private async fetchManifest(): Promise<AtlasManifest> {
     const url = this.urlOf(ATLAS_MANIFEST);
-    const response = await this.get(url, 'json');
+    const file = await this.get(url, 'json');
     try {
-      return parseAtlasManifest(await response.json());
+      return parseAtlasManifest(JSON.parse(await file.text()));
     } catch (error) {
       console.error(error);
       throw new AtlasError(url, 'bad manifest');
@@ -134,10 +146,10 @@ export class AtlasImages<T> {
   private async fetchAtlas(): Promise<Loaded> {
     const manifest = await this.fetchManifest();
     const url = this.urlOf(manifest.image);
-    const response = await this.get(url, 'image/');
+    const file = await this.get(url, 'image/');
     let sheet: RawImage;
     try {
-      sheet = await this.environment.pixels(await response.blob());
+      sheet = await this.environment.pixels(file);
     } catch (error) {
       console.error(error);
       throw new AtlasError(url, String(error));

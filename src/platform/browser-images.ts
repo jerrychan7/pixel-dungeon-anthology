@@ -4,9 +4,12 @@
 
 import { decodeWebp } from '@shared/webp';
 import type { AtlasEnvironment } from './atlas-images';
+import { STALL_MS, waitBeforeRetry } from './download';
 
 export const browserAtlas: AtlasEnvironment<ImageBitmap> = {
-  fetch: (url) => fetch(url),
+  fetch: (url, signal) => fetch(url, { signal }),
+  stallMs: STALL_MS,
+  beforeRetry: waitBeforeRetry,
   decode: (file, options) => createImageBitmap(file, options),
   pixels: async (file) => decodeWebp(new Uint8Array(await file.arrayBuffer())),
   createUrl: (blob) => URL.createObjectURL(blob),

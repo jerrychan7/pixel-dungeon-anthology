@@ -98,7 +98,7 @@ describe('按文件名取声音的字节', () => {
     expect([signals.length, signals[0]?.aborted, done]).toEqual([2, true, false]);
     await vi.advanceTimersByTimeAsync(1000);
     expect([signals[1]?.aborted, done]).toEqual([true, true]);
-    await expect(rest).resolves.toContain('没有收到');
+    await expect(rest).resolves.toContain('no data');
     vi.useRealTimers();
   });
 
@@ -114,7 +114,7 @@ describe('按文件名取声音的字节', () => {
     });
     const result = load('snd_a').catch((error: unknown) => String(error));
     await vi.advanceTimersByTimeAsync(2000);
-    await expect(result).resolves.toContain('没有收到');
+    await expect(result).resolves.toContain('no data');
     expect(fetchStream).toHaveBeenCalledTimes(2);
     vi.useRealTimers();
   });

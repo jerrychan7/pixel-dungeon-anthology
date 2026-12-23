@@ -56,7 +56,7 @@
 
 ### 页面怎样从大图切图
 
-[atlas-images.ts](/src/platform/atlas-images.ts)：取坐标表和大图，大图用脚本解码器 [webp.ts](/src/shared/webp.ts) 解出全部原值，按坐标表切出每张小图，写成 PNG（[encode-png.ts](/src/shared/encode-png.ts)），再像单独的图片文件一样用 `createImageBitmap` 解码（带 `premultiplyAlpha: 'none'` 和 `colorSpaceConversion: 'none'`），CSS 用同一个 PNG 的内存地址。整张大图的像素在图片都载入后丢掉；切出的小图一直留着，显卡上下文丢失后重新上传用的是它们。坐标表或大图取不到时，失败页写网址和状态。
+[atlas-images.ts](/src/platform/atlas-images.ts)：取坐标表和大图，大图用脚本解码器 [webp.ts](/src/shared/webp.ts) 解出全部原值，按坐标表切出每张小图，写成 PNG（[encode-png.ts](/src/shared/encode-png.ts)），再像单独的图片文件一样用 `createImageBitmap` 解码（带 `premultiplyAlpha: 'none'` 和 `colorSpaceConversion: 'none'`），CSS 用同一个 PNG 的内存地址。整张大图的像素在图片都载入后丢掉；切出的小图一直留着，显卡上下文丢失后重新上传用的是它们。下载这两个文件时 10 秒没有新数据就中止，失败后隔 2 秒再试一次，声音包也照这样做（[download.ts](/src/platform/download.ts)）；还是取不到时，失败页写网址和原因。
 
 大图不交给浏览器解码：要读回像素就得经过画布，实测 Firefox 159 用 `createImageBitmap(大图, x, y, 宽, 高)` 裁出来的像素是错的，WebKit 27.2 从画布导出的半透明像素和原来的不一样，防指纹的浏览器设置还会改读回的值。
 

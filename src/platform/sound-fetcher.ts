@@ -1,6 +1,7 @@
 // 页面怎样取一个声音文件的字节：内嵌在主程序里的直接解开；进了声音包的，整包只下载一次，
 // 那一段一到齐就给；别的单独下载。交出去的字节不再留着，再要时重新下载整包（一般从浏览器缓存里读）。包的格式见 [sound-pack.ts](/src/shared/sound-pack.ts)。新写的。
 
+import { retryOnce, watched } from './download';
 import { isPacked, readSoundPack, SOUND_PACK } from '../shared/sound-pack';
 
 export interface SoundFetcherOptions {
@@ -30,44 +31,6 @@ function fromDataUrl(url: string): ArrayBuffer {
 
 const asError = (error: unknown): Error =>
   error instanceof Error ? error : new Error(String(error));
-
-/** 打开一个下载流。等应答和等下一块数据超过 stallMs 时中止下载，流以错误结束。 */
-async function watched(
-  open: (signal: AbortSignal) => Promise<ReadableStream<Uint8Array>>,
-  stallMs: number,
-): Promise<ReadableStream<Uint8Array>> {
-  const controller = new AbortController();
-  const inTime = <T>(work: Promise<T>): Promise<T> =>
-    new Promise((resolve, reject) => {
-      const timer = setTimeout(() => {
-        const error = new Error(`${stallMs / 1000} 秒没有收到声音包的新数据`);
-        controller.abort(error);
-        reject(error);
-      }, stallMs);
-      work.then(
-        (value) => {
-          clearTimeout(timer);
-          resolve(value);
-        },
-        (error: unknown) => {
-          clearTimeout(timer);
-          reject(asError(error));
-        },
-      );
-    });
-  const reader = (await inTime(open(controller.signal))).getReader();
-  return new ReadableStream({
-    async pull(stream) {
-      const { done, value } = await inTime(reader.read());
-      if (done) {
-        stream.close();
-      } else {
-        stream.enqueue(value);
-      }
-    },
-    cancel: () => reader.cancel(),
-  });
-}
 
 interface Waiter {
   resolve(content: ArrayBuffer): void;
@@ -113,10 +76,7 @@ export function createSoundFetcher(options: SoundFetcherOptions): SoundFetcher {
       );
     };
     try {
-      await read().catch(async () => {
-        await beforeRetry();
-        await read();
-      });
+      await retryOnce(read, beforeRetry);
       known = seen;
     } catch (error) {
       failure = asError(error);
