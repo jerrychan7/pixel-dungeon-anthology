@@ -6,6 +6,7 @@
 // 对应 [BitmapText.java](/pd.ignore/original/PD-classes/com/watabou/noosa/BitmapText.java#measure)。
 
 import { FONT_SHEETS } from '@shared/bitmap-font';
+import { pixelFontFamily, type PixelSize } from '@shared/pixel-font';
 import { bitmapFontFamily } from './bitmap-font-css';
 
 /** 从 position 挪到最近的整数个屏幕像素要加多少。单位是 CSS 像素。 */
@@ -17,7 +18,12 @@ export function snapOffset(position: number, density: number): number {
 export function overhang(fontFamily: string, fontSize: number): number {
   const first = fontFamily.split(',')[0]?.replaceAll('"', '').trim();
   const sheet = Object.values(FONT_SHEETS).find(({ name }) => bitmapFontFamily(name) === first);
-  return sheet === undefined ? 0 : (-sheet.tracking * fontSize) / sheet.base;
+  if (sheet !== undefined) {
+    return (-sheet.tracking * fontSize) / sheet.base;
+  }
+  // 像素字体的字距是 0，但描边让每个字比步进宽 1 个像素。
+  const size = ([8, 10, 12] satisfies PixelSize[]).find((s) => pixelFontFamily(s) === first);
+  return size === undefined ? 0 : fontSize / size;
 }
 
 /** 直接带着文字、能用 transform 挪动的元素，按文档里的先后。 */

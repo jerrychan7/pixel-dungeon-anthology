@@ -2,6 +2,7 @@
 
 import { PixelScene } from '@render/scenes/PixelScene';
 import { applyUiFonts } from './bitmap-font-css';
+import { fontLanguage } from './font-language';
 import { applyUiScale } from './widgets/scale';
 
 export function fitPageScale(scaleUp: boolean): void {
@@ -13,5 +14,5 @@ export function fitPageScale(scaleUp: boolean): void {
     scaleUp,
   );
   applyUiScale(document.documentElement, zoom, density);
-  applyUiFonts(document.documentElement, zoom, density);
+  applyUiFonts(document.documentElement, zoom, density, fontLanguage());
 }

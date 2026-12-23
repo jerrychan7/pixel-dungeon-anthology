@@ -2,10 +2,13 @@
 // 原版第一次建页面时才读字体图；浏览器只能异步载入，所以由载入图片的代码在建场景之前调用 createFonts。
 // 五张图的尺寸和按字号分档的判断在 src/shared/bitmap-font.ts。
 // 原版的 chooseFont 把结果写进静态字段 font、scale，这里直接返回。
+// 界面语言要用别的字体时画布上的字现画（GlyphFont.ts），这一部分是新写的。
 
 import { Assets } from '@content/Assets';
 import { chooseFontSheet, FONT_SHEETS, type FontSheet } from '@shared/bitmap-font';
+import { choosePixelFont, pixelLanguage, type PixelSize } from '@shared/pixel-font';
 import { Font } from '../noosa/Font';
+import { GlyphFont, type Rasterize } from '../noosa/GlyphFont';
 import type { Bitmap } from '../textures/Bitmap';
 
 interface Fonts {
@@ -44,6 +47,40 @@ export function createFonts(bitmapOf: (name: string) => Bitmap): void {
   };
 }
 
+/** 按像素字号画字的办法。outline 是真时自己描黑边：像素字体的描边在字体里，系统字体没有。 */
+export type RasterizerOf = (size: PixelSize, outline: boolean) => Rasterize;
+
+interface GlyphFonts {
+  readonly sizes: readonly PixelSize[];
+  readonly wholeLine: boolean;
+  readonly rasterizerOf: RasterizerOf;
+  readonly made: Map<PixelSize, GlyphFont>;
+}
+
+let glyphs: GlyphFonts | null = null;
+
+/**
+ * 按界面语言定画布上用哪种字体，一种语言的全部文字用同一种。英文和查漏用的 test 用原版位图字体；
+ * 有像素字体的语言用像素字体；别的语言（阿拉伯语、希伯来语）整段用系统字体画，不清晰。
+ */
+export function useCanvasFonts(code: string, rasterizerOf: RasterizerOf): void {
+  const pixel = pixelLanguage(code);
+  glyphs =
+    code === 'en' || code === 'test'
+      ? null
+      : {
+          sizes: pixel?.sizes ?? [10, 12],
+          wholeLine: pixel === null,
+          rasterizerOf,
+          made: new Map(),
+        };
+}
+
+/** 丢掉画过的字，下次重新画。字体晚到时调用：之前是用系统字体画的。 */
+export function resetGlyphFonts(): void {
+  glyphs?.made.clear();
+}
+
 /** 选中的字体，和文字物体要设的缩放。 */
 export interface ChosenFont {
   readonly font: Font;
@@ -55,6 +92,16 @@ export function chooseFont(size: number, zoom: number): ChosenFont {
   if (fonts === null) {
     throw new Error('chooseFont：还没有调用 createFonts。');
   }
-  const { sheet, times } = chooseFontSheet(size * zoom);
-  return { font: fonts[sheet.name], scale: times / zoom };
+  const choice = chooseFontSheet(size * zoom);
+  if (glyphs === null) {
+    return { font: fonts[choice.sheet.name], scale: choice.times / zoom };
+  }
+  const chosen = choosePixelFont(choice, glyphs.sizes);
+  let font = glyphs.made.get(chosen.size);
+  if (font === undefined || font.nearlyFull) {
+    const { rasterizerOf, wholeLine } = glyphs;
+    font = new GlyphFont(chosen.size, rasterizerOf(chosen.size, wholeLine), wholeLine);
+    glyphs.made.set(chosen.size, font);
+  }
+  return { font, scale: chosen.times / zoom };
 }

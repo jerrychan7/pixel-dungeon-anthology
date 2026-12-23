@@ -61,4 +61,5 @@
 | [research/audio.md](research/audio.md) | 声音和背景音乐：在哪里放，音量、音高和左右声道，网页版怎样放 |
 | [research/original-behavior-issues.md](research/original-behavior-issues.md) | 原版行为的问题汇总：按后果分三张表，编号供用户决定改不改 |
 | [research/i18n.md](research/i18n.md) | 多语言调研：现状、上游仓库的做法和现成译文、类型推导耗时、中文字体 |
+| [licenses.md](licenses.md) | 发布物里别人的代码、素材、译文、字体和依赖各用什么许可，发布时要一起给出什么 |
 | [roadmap.md](roadmap.md) | 接下来要做的事 |

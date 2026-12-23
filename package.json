@@ -26,7 +26,8 @@
     "md-graph": "node scripts/md-graph.ts",
     "logic-imports": "node scripts/check-logic-imports.ts",
     "refs": "node scripts/check-refs.ts",
-    "i18n": "node scripts/check-i18n.ts"
+    "i18n": "node scripts/check-i18n.ts",
+    "fonts": "node scripts/build-fonts.ts"
   },
   "dependencies": {
     "@solidjs/web": "2.0.6",

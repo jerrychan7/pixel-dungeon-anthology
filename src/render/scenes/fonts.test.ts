@@ -6,7 +6,13 @@ import { Font } from '../noosa/Font';
 import { Bitmap } from '../textures/Bitmap';
 import { SmartTexture } from '../textures/SmartTexture';
 import { TextureCache } from '../textures/TextureCache';
-import { chooseFont, createFonts } from './fonts';
+import {
+  chooseFont,
+  createFonts,
+  type RasterizerOf,
+  resetGlyphFonts,
+  useCanvasFonts,
+} from './fonts';
 
 // 每个字一列，中间隔一列。高度和真的字体图一样。
 function bitmap(height: number): Bitmap {
@@ -101,4 +107,23 @@ test('放大的倍数截断成整数，再除以镜头倍数', () => {
 
 test('最小一档至少放大一倍', () => {
   expect(choose(8, 0.5)).toEqual([Assets.FONTS1X, 2]);
+});
+
+const blank: RasterizerOf = () => () => ({ width: 1, data: new Uint8ClampedArray(100) });
+
+test('一种语言在画布上只用一种字体，英文用原版', () => {
+  const original = chooseFont(9, 3).font;
+  useCanvasFonts('zh-Hans', blank);
+  // 字号 9 镜头 3 倍原版选 font3x×1，一行 22 像素：10 像素字放两倍。
+  const chosen = chooseFont(9, 3);
+  expect(chosen.scale).toBe(2 / 3);
+  expect(chosen.font).not.toBe(original);
+  expect(chosen.font.pieces('-5')).toEqual(['-', '5']);
+  expect(chooseFont(9, 3).font).toBe(chosen.font);
+  resetGlyphFonts();
+  expect(chooseFont(9, 3).font).not.toBe(chosen.font);
+  useCanvasFonts('he', blank);
+  expect(chooseFont(9, 3).font.pieces('-5')).toEqual(['-5']);
+  useCanvasFonts('en', blank);
+  expect(chooseFont(9, 3).font).toBe(original);
 });

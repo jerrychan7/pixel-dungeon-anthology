@@ -2,6 +2,12 @@ import { chooseFontSheet } from '@shared/bitmap-font';
 import { expect, test } from 'vitest';
 import { applyUiFonts, uiFont, uiFont1x } from './bitmap-font-css';
 
+function written(zoom: number, density: number, code: string): Map<string, string> {
+  const set = new Map<string, string>();
+  applyUiFonts({ style: { setProperty: (n, v) => set.set(n, v) } }, zoom, density, code);
+  return set;
+}
+
 // 行是界面倍数 1 到 6，列是字号 5 到 9；「字体×放大倍数」。这张表是拆分前的 chooseFont 给出的结果。
 test('每个倍数和字号选中的字体', () => {
   const table = [1, 2, 3, 4, 5, 6].map((zoom) =>
@@ -37,7 +43,7 @@ test('直接用 font1x 的地方按界面倍数放大', () => {
 
 test('写成 font 简写的 CSS 变量', () => {
   const set: [string, string][] = [];
-  applyUiFonts({ style: { setProperty: (name, value) => set.push([name, value]) } }, 2, 1);
+  applyUiFonts({ style: { setProperty: (name, value) => set.push([name, value]) } }, 2, 1, 'en');
   expect(set.map(([name]) => name)).toEqual([
     '--font-6',
     '--font-7',
@@ -47,4 +53,21 @@ test('写成 font 简写的 CSS 变量', () => {
   ]);
   expect(set.at(-1)).toEqual(['--font-1x', '14px/16px pd-font1x, system-ui, sans-serif']);
   expect(set[0]).toEqual(['--font-6', '12px/14px pd-font2x, system-ui, sans-serif']);
+});
+
+test('要用像素字体的语言换掉正文字号，角上的数字照旧用原版字体', () => {
+  const zh = written(3, 1, 'zh-Hans');
+  // 字号 6 倍数 3 原版选 font25x×1，一行 17 像素：12 像素字一倍，行高照原版。
+  expect(zh.get('--font-6')).toBe('12px/17px pd-pixel-12, system-ui, sans-serif');
+  expect(zh.get('--font-1x')).toBe(written(3, 1, 'en').get('--font-1x'));
+  // 倍数 1 时原版一行 8 像素：俄语没有 8 像素的字，用 10 像素，行高按字号加 1；越南语加 4。
+  expect(written(1, 1, 'ru').get('--font-6')).toBe('10px/11px pd-pixel-10, system-ui, sans-serif');
+  expect(written(1, 1, 'vi').get('--font-6')).toBe('10px/14px pd-pixel-10, system-ui, sans-serif');
+  // 倍数 4 时俄语放两倍，行高和原版的 22 一样。
+  expect(written(4, 1, 'ru').get('--font-6')).toBe('20px/22px pd-pixel-10, system-ui, sans-serif');
+  expect(written(1, 1, 'zh').get('--font-6')).toBe('8px/10px pd-pixel-8, system-ui, sans-serif');
+});
+
+test.each(['en', 'test', 'ar', 'he'])('%s 只用原版字体', (code) => {
+  expect(written(3, 2, code).get('--font-9')).toMatch(/pd-font/);
 });

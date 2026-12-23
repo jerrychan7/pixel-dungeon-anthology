@@ -74,3 +74,18 @@ html {
   font-family: pd-font3x;
   override-colors: 0 rgb(196 186 158);
 }
+
+@font-palette-values --pd-parchment {
+  font-family: pd-pixel-8;
+  override-colors: 0 rgb(196 186 158);
+}
+
+@font-palette-values --pd-parchment {
+  font-family: pd-pixel-10;
+  override-colors: 0 rgb(196 186 158);
+}
+
+@font-palette-values --pd-parchment {
+  font-family: pd-pixel-12;
+  override-colors: 0 rgb(196 186 158);
+}

@@ -137,9 +137,9 @@ export class BitmapText extends Visual {
     // 从右往左的语言给参数加的隔离符不画。
     const text = stripIsolates(this.currentText);
 
-    for (let i = 0; i < text.length; i += 1) {
+    // 文字是空的时不碰字体。
+    for (const char of text.length > 0 ? this.fontOrThrow().pieces(text) : []) {
       const font = this.fontOrThrow();
-      const char = text.charAt(i);
       const rect = present(font.get(char), `BitmapText：字体里的「${char}」字`);
       const w = font.width(rect);
       const h = font.height(rect);

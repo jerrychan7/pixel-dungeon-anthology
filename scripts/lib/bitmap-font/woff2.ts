@@ -9,14 +9,14 @@ import { at, present } from '../../../src/shared/at.ts';
 import { type FontSheet, LATIN_FULL, splitColumns } from '../../../src/shared/bitmap-font.ts';
 import { decodePng, type Image } from './png.ts';
 
-const UNIT = 100;
+export const UNIT = 100;
 
 /** WebKit 把控制字符 U+007F 画成空白，它的字形另外放一份在这里。 */
 const KEY_ALIAS = { from: 0x7f, to: 0xe000 };
 
-type Contour = [number, number][];
+export type Contour = [number, number][];
 
-interface Glyph {
+export interface Glyph {
   readonly contours: Contour[];
   readonly advance: number;
 }
@@ -71,7 +71,7 @@ function corners(path: Contour): Contour {
 }
 
 /** 沿着涂了的像素的外沿走，返回各条闭合轮廓，只在拐弯处留点。坐标以字体单位计，y 向上。 */
-function trace(
+export function trace(
   on: (x: number, y: number) => boolean,
   width: number,
   height: number,
@@ -87,7 +87,7 @@ function trace(
   return contours;
 }
 
-interface ColorGlyphs {
+export interface ColorGlyphs {
   /** 第 0 个是缺字时用的空字形，接着按 LATIN_FULL 的顺序一个字一个，分层用的排在最后。 */
   readonly glyphs: Glyph[];
   /** 调色板里黑色的几种不透明度。 */
@@ -220,9 +220,13 @@ function pad(buffer: Buffer): Buffer {
 }
 
 function bounds(points: Contour): [number, number, number, number] {
-  const xs = points.map(([x]) => x);
-  const ys = points.map(([, y]) => y);
-  return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+  // 不把整个数组展开传给 Math.min：几千个汉字的点数超过调用参数的上限。
+  let [left, bottom, right, top] = [Infinity, Infinity, -Infinity, -Infinity];
+  for (const [x, y] of points) {
+    [left, bottom] = [Math.min(left, x), Math.min(bottom, y)];
+    [right, top] = [Math.max(right, x), Math.max(top, y)];
+  }
+  return [left, bottom, right, top];
 }
 
 /** glyf 表里的一个字形。 */
@@ -289,13 +293,21 @@ function nameTable(family: string): Buffer {
   return Buffer.concat([u16(0, names.length, 6 + names.length * 12), ...records, ...strings]);
 }
 
+/** 整个字体的几个数。长度以字体单位计。 */
+export interface FontMetrics {
+  readonly name: string;
+  readonly em: number;
+  /** 基线以上、以下各多高，都是正数。 */
+  readonly ascent: number;
+  readonly descent: number;
+  /** 字符编码和字形编号，编码从小到大，只能在 U+FFFF 以内。 */
+  readonly codes: readonly (readonly [number, number])[];
+}
+
 function fontTables(
   { glyphs, alphas, layered }: ColorGlyphs,
-  sheet: FontSheet,
+  { name, em, ascent, descent, codes }: FontMetrics,
 ): Map<string, Buffer> {
-  const em = sheet.base * UNIT;
-  const ascent = sheet.baseLine * UNIT;
-  const descent = (sheet.height - sheet.baseLine) * UNIT;
   const data = glyphs.map(glyfEntry);
   const loca = [0];
   for (const entry of data) loca.push(at(loca, loca.length - 1) + entry.length);
@@ -307,16 +319,6 @@ function fontTables(
       .filter((g) => g.contours.length > 0)
       .map((g) => g.advance - bounds(g.contours.flat())[2]),
   );
-
-  const codes = Array.from({ length: LATIN_FULL.length }, (_, i): [number, number] => [
-    LATIN_FULL.charCodeAt(i),
-    i + 1,
-  ]);
-  const alias = present(
-    codes.find(([code]) => code === KEY_ALIAS.from),
-    '钥匙符号',
-  );
-  codes.push([KEY_ALIAS.to, alias[1]]);
 
   const layers = layered.flatMap((l) => l.layers);
   let first = 0;
@@ -354,7 +356,7 @@ function fontTables(
         Buffer.alloc(10),
         u32(1, 0, 0, 0),
         Buffer.from('NONE'),
-        u16(0xc0, LATIN_FULL.charCodeAt(0), KEY_ALIAS.to),
+        u16(0xc0, at(codes, 0)[0], at(codes, codes.length - 1)[0]),
         u16(ascent, -descent, 0, ascent, descent),
         u32(1, 0),
         u16(5 * UNIT, 7 * UNIT, 0, 32, 1),
@@ -369,7 +371,7 @@ function fontTables(
         u32(0x10000, 0x10000, 0, 0x5f0f3cf5),
         u16(0b1011, em),
         Buffer.alloc(16),
-        u16(...box, 0, sheet.base, 2, 1, 0),
+        u16(...box, 0, em / UNIT, 2, 1, 0),
       ]),
     ],
     [
@@ -399,7 +401,7 @@ function fontTables(
         u16(0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0),
       ]),
     ],
-    ['name', nameTable(`Pixel Dungeon ${sheet.name}`)],
+    ['name', nameTable(name)],
     ['post', Buffer.concat([u32(0x30000, 0), u16(-UNIT, UNIT), u32(0, 0, 0, 0, 0)])],
   ]);
 }
@@ -488,11 +490,37 @@ function woff2(tables: [string, Buffer][]): Buffer {
   );
 }
 
-/** png 是 sheet 对应的那张字体图的文件内容。同样的输入得到同样的字节。 */
-export function buildWoff2(png: Buffer, sheet: FontSheet): Buffer {
-  const tables = fontTables(buildGlyphs(decodePng(png), sheet), sheet);
+/** 把字形写成一个 woff2 字体。同样的输入得到同样的字节。 */
+export function encodeColorFont(glyphs: ColorGlyphs, metrics: FontMetrics): Buffer {
+  const tables = fontTables(glyphs, metrics);
   const sorted = [...tables].toSorted(([a], [b]) => (a < b ? -1 : 1));
   const head = present(tables.get('head'), 'head 表');
   head.writeUInt32BE((0xb1b0afba - checksum(sfnt(sorted)) + 2 ** 32) % 2 ** 32, 8);
   return woff2(sorted);
+}
+
+/** 原版字体图的字：按 LATIN_FULL 的次序编号，钥匙符号另外多一个编码。 */
+function sheetCodes(): [number, number][] {
+  const codes = Array.from({ length: LATIN_FULL.length }, (_, i): [number, number] => [
+    LATIN_FULL.charCodeAt(i),
+    i + 1,
+  ]);
+  const alias = present(
+    codes.find(([code]) => code === KEY_ALIAS.from),
+    '钥匙符号',
+  );
+  codes.push([KEY_ALIAS.to, alias[1]]);
+
+  return codes;
+}
+
+/** png 是 sheet 对应的那张字体图的文件内容。同样的输入得到同样的字节。 */
+export function buildWoff2(png: Buffer, sheet: FontSheet): Buffer {
+  return encodeColorFont(buildGlyphs(decodePng(png), sheet), {
+    name: `Pixel Dungeon ${sheet.name}`,
+    em: sheet.base * UNIT,
+    ascent: sheet.baseLine * UNIT,
+    descent: (sheet.height - sheet.baseLine) * UNIT,
+    codes: sheetCodes(),
+  });
 }

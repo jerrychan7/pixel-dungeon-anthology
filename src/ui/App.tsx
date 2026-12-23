@@ -16,8 +16,10 @@ import { BottomNotices } from './BottomNotices';
 import { imageNames } from './image-names';
 import { keepUrl } from './keep-url';
 import { createLanguageFailure } from './language-failure';
-import { setSaveFlush } from './language-session';
+import { languageReady, setSaveFlush } from './language-session';
+import { loadInterfaceFonts } from './load-interface-fonts';
 import { loadUiFonts } from './load-fonts';
+import { resetGlyphFonts } from '@render/scenes/fonts';
 import { stopOnCrash } from './leave-dungeon';
 import { AboutScene } from './pages/AboutScene';
 import { Archs } from './pages/Archs';
@@ -55,6 +57,23 @@ function decodeAndKeep(name: string): Promise<ImageBitmap> {
   );
 }
 
+function loadFonts(): Promise<void> {
+  return loadInterfaceFonts(languageReady, (code) =>
+    loadUiFonts(
+      document.fonts,
+      assetUrlOf,
+      FontFace,
+      () => {
+        // 画布上用系统字体画过的字丢掉重画。
+        resetGlyphFonts();
+        // 字体晚到时文字重新排版，让按窗口大小调整的地方都再走一遍。
+        window.dispatchEvent(new Event('resize'));
+      },
+      { urlOf: (file) => `${import.meta.env.BASE_URL}${file}`, code },
+    ),
+  );
+}
+
 export default function App() {
   const [state, setState] = createSignal<StartupState>({ phase: 'opening' });
   const [saveWarning, setSaveWarning] = createSignal(false);
@@ -81,15 +100,8 @@ export default function App() {
       loadImages: async (onProgress) => {
         // 语言和图片同时下载。
         await Promise.all([images.load(imageNames(), onProgress), languageFailure.load()]);
-        // 到这里语言已经定了（别处用 languageReady() 等它）。按语言选字体要在这之后。
-        // 字体在进页面以前载好，页面第一次画出来就是它。
-        await Promise.all([
-          installChrome(document),
-          loadUiFonts(document.fonts, assetUrlOf, FontFace, () => {
-            // 字体晚到时文字重新排版，让按窗口大小调整的地方都再走一遍。
-            window.dispatchEvent(new Event('resize'));
-          }),
-        ]);
+        // 字体在进页面以前载好，页面第一次画出来就是它。按语言选字体要在语言定下来之后。
+        await Promise.all([installChrome(document), loadFonts()]);
       },
     },
     setState,

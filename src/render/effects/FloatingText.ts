@@ -17,8 +17,6 @@ export class FloatingText extends BitmapText {
 
   private key = -1;
 
-  private cameraZoom = -1;
-
   private static readonly stacks = new Map<number, FloatingText[]>();
 
   constructor() {
@@ -60,14 +58,10 @@ export class FloatingText extends BitmapText {
   reset(x: number, y: number, text: string, color: number): void {
     this.revive();
 
-    const zoom = Camera.orMain(null).zoom;
-    if (this.cameraZoom !== zoom) {
-      this.cameraZoom = zoom;
-
-      const chosen = chooseFont(9, zoom);
-      this.font(chosen.font);
-      this.scale.set(chosen.scale);
-    }
+    // 原版只在镜头倍数变了时重新选字体；这里现画的字体放满或丢掉以后会换一个，每次都取。
+    const chosen = chooseFont(9, Camera.orMain(null).zoom);
+    this.font(chosen.font);
+    this.scale.set(chosen.scale);
 
     this.text(text);
     this.hardlight(color);

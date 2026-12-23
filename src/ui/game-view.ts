@@ -14,7 +14,9 @@ import { listenToKeys, listenToPointers } from '@platform/browser-input';
 import { runGame } from '@platform/game-host';
 import { clearInput, processInput } from '@platform/input-queue';
 import type { ImageStore } from '@render/textures/ImageStore';
-import { createFonts } from '@render/scenes/fonts';
+import { createFonts, useCanvasFonts } from '@render/scenes/fonts';
+import { rasterizer } from '@platform/browser-glyphs';
+import { pixelFontFamily } from '@shared/pixel-font';
 import { GameScene } from '@render/scenes/GameScene';
 import { Scene } from '@render/noosa/Scene';
 import { SceneLoop } from '@render/scene-loop';
@@ -38,6 +40,7 @@ import { setSettingsGame } from './windows/settings-game';
 import { createHud, type HudState } from './hud/hud-state';
 import { listenToLog, wipeLog } from './hud/log-store';
 import { applyUiFonts } from './bitmap-font-css';
+import { fontLanguage } from './font-language';
 import { applyUiScale } from './widgets/scale';
 
 /** 画面跑起来以后交给页面的界面部分。 */
@@ -194,7 +197,12 @@ function startDungeon({ images, launch, switchScene, exit, onError, ui }: Dungeo
       ui.onEnter(queries.currentGame().heroClass);
       // 界面的像素和画面默认倍数下的一样大。
       applyUiScale(document.documentElement, this.defaultZoom, window.devicePixelRatio);
-      applyUiFonts(document.documentElement, this.defaultZoom, window.devicePixelRatio);
+      applyUiFonts(
+        document.documentElement,
+        this.defaultZoom,
+        window.devicePixelRatio,
+        fontLanguage(),
+      );
       ui.onHud(hud);
     }
 
@@ -340,6 +348,9 @@ export function startGame({ canvas, images, launch, onError, ui }: GameOptions):
 
   try {
     createFonts(images.bitmap);
+    useCanvasFonts(fontLanguage(), (size, outline) =>
+      rasterizer(pixelFontFamily(size), size, outline),
+    );
     let loop: SceneLoop | null = null;
     const dungeon = startDungeon({
       images,

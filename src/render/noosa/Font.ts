@@ -57,6 +57,11 @@ export class Font extends TextureFilm {
     return font;
   }
 
+  /** 一段文字分成哪些块来取贴图，从左到右。原版字体一个字一块；整段画的字体只有一块。 */
+  pieces(text: string): string[] {
+    return Array.from({ length: text.length }, (_, i) => text.charAt(i));
+  }
+
   /** 取一个字的矩形；字体里没有这个字时返回 null。 */
   override get(char: FrameKey): RectF | null {
     return super.get(this.autoUppercase && typeof char === 'string' ? char.toUpperCase() : char);

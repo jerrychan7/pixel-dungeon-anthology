@@ -4,15 +4,14 @@
 
 import { For, Show } from 'solid-js';
 import { splitHighlighted } from './highlight';
+import { splitWords } from './split-words';
 import './widgets.css';
 
 function Spans(props: { text: string }) {
-  // 捕获组让空白留在奇数位置，原样放回去，换行照旧。
+  // 空白原样放回去，换行照旧。
   return (
-    <For each={props.text.split(/(\s+)/)}>
-      {(part, index) =>
-        index() % 2 === 1 || part === '' ? part : <span class="pd-word">{part}</span>
-      }
+    <For each={splitWords(props.text)}>
+      {(part) => (/^\s+$/.test(part) ? part : <span class="pd-word">{part}</span>)}
     </For>
   );
 }

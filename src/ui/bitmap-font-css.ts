@@ -1,8 +1,15 @@
 // 界面里怎样用原版的字体：按界面倍数给每个原版字号选一种字体，写成 CSS 变量。新写的。
 // 字体文件按「部署的根路径 + ASSET_PATH + bitmapFontFile(名字)」取，做法见
-// docs/architecture/tech-stack.md 的「界面文字用的字体」一节。字体在 load-fonts.ts 里载入。
+// docs/architecture/tech-stack.md 的「界面文字用的字体」和「原版字体里没有的文字」两节。字体在 load-fonts.ts 里载入。
 
 import { chooseFontSheet, FONT_SHEETS, type FontSheet } from '@shared/bitmap-font';
+import {
+  choosePixelFont,
+  lineExtra,
+  type PixelLanguage,
+  pixelFontFamily,
+  pixelLanguage,
+} from '@shared/pixel-font';
 
 /** 原版传给 createText、createMultiline 的字号。 */
 export const UI_FONT_SIZES = [6, 7, 8, 9] as const;
@@ -54,21 +61,49 @@ export function uiFont1x(zoom: number, density: number): UiFont {
   };
 }
 
+function css(fontSize: number, lineHeight: number, family: string): string {
+  return `${fontSize}px/${lineHeight}px ${family}, system-ui, sans-serif`;
+}
+
 function shorthand({ name, fontSize, lineHeight }: UiFont): string {
-  return `${fontSize}px/${lineHeight}px ${bitmapFontFamily(name)}, system-ui, sans-serif`;
+  return css(fontSize, lineHeight, bitmapFontFamily(name));
+}
+
+/** 像素字体的字号和行高，参数同 uiFont。行高和原版同一档一样，放不下时按 lineExtra 加高。 */
+export function pixelShorthand(
+  size: number,
+  zoom: number,
+  density: number,
+  pixel: PixelLanguage,
+): string {
+  const original = chooseFontSheet(size * Math.max(1, Math.round(zoom)));
+  const choice = choosePixelFont(original, pixel.sizes);
+  const line = Math.max(
+    original.sheet.height * original.times,
+    (choice.size + lineExtra(pixel)) * choice.times,
+  );
+  return css((choice.size * choice.times) / density, line / density, pixelFontFamily(choice.size));
 }
 
 /**
  * 写 `--font-6` 到 `--font-9` 和 `--font-1x`，样式里用 `font: var(--font-6)`。
- * `--font-1x` 给原版直接用 font1x 的那些地方。
+ * `--font-1x` 给原版直接用 font1x 的那些地方，只写数字和版本号，所有语言都用原版字体。
+ * code 是界面语言；要用像素字体的语言，--font-6 到 --font-9 整个换成像素字体。
  */
 export function applyUiFonts(
   root: { readonly style: { setProperty(name: string, value: string): void } },
   zoom: number,
   density: number,
+  code: string,
 ): void {
+  const pixel = pixelLanguage(code);
   for (const size of UI_FONT_SIZES) {
-    root.style.setProperty(`--font-${size}`, shorthand(uiFont(size, zoom, density)));
+    root.style.setProperty(
+      `--font-${size}`,
+      pixel === null
+        ? shorthand(uiFont(size, zoom, density))
+        : pixelShorthand(size, zoom, density, pixel),
+    );
   }
   root.style.setProperty('--font-1x', shorthand(uiFont1x(zoom, density)));
 }

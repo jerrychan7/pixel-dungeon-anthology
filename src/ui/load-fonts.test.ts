@@ -23,6 +23,7 @@ test('载入五个字体，一个失败时报告并照常完成', async () => {
     (file) => `/assets/${file}`,
     Face,
     () => {},
+    { urlOf: (file) => file, code: 'en' },
   );
   expect(made).toHaveLength(5);
   expect(made[0]).toEqual({ family: 'pd-font1x', source: 'url("/assets/font1x.woff2")' });
@@ -55,6 +56,7 @@ test('一直不返回的字体到时间就放行，晚到了再换上', async ()
     () => {
       lateCalls += 1;
     },
+    { urlOf: (file) => file, code: 'en' },
   ).then(() => {
     done = true;
   });
@@ -71,4 +73,31 @@ test('一直不返回的字体到时间就放行，晚到了再换上', async ()
   expect(lateCalls).toBe(1);
   report.mockRestore();
   vi.useRealTimers();
+});
+
+test.each([
+  ['en', []],
+  ['zh', ['/r/fonts/zh-Hans-8.woff2', '/r/fonts/zh-Hans-10.woff2', '/r/fonts/zh-Hans-12.woff2']],
+  ['ru', ['/r/fonts/ru-10.woff2', '/r/fonts/ru-12.woff2']],
+])('%s 只取自己那一份像素字体', async (code, files) => {
+  const sources: string[] = [];
+  class Face {
+    constructor(_family: string, source: string) {
+      sources.push(source);
+    }
+    load(): Promise<string> {
+      return Promise.resolve('');
+    }
+  }
+  await loadUiFonts(
+    { add: () => {} },
+    (file) => file,
+    Face,
+    () => {},
+    {
+      urlOf: (file) => `/r/${file}`,
+      code,
+    },
+  );
+  expect(sources.slice(5)).toEqual(files.map((file) => `url("${file}")`));
 });
