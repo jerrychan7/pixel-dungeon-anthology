@@ -10,6 +10,7 @@ import {
   leaveToAmulet,
   markChanged,
   markEntered,
+  markLeft,
   takeArrival,
   takeChange,
 } from './leaving';
@@ -79,4 +80,41 @@ test('从要求离开到进入下一层，都算正在离开', () => {
   expect(isLeaving()).toBe(false);
   markChanged({ kind: 'continue' });
   expect(isLeaving()).toBe(true);
+});
+
+test.each([
+  [
+    '用信标返回',
+    () => {
+      leaveByReturning(3, 77);
+    },
+  ],
+  [
+    '坠落',
+    () => {
+      leaveByFall(false);
+    },
+  ],
+  [
+    '去护身符页',
+    () => {
+      leaveToAmulet(false);
+    },
+  ],
+  [
+    '界面拆掉地牢画面',
+    () => {
+      markLeft();
+    },
+  ],
+])('%s以后算正在离开', (_name, leave) => {
+  markEntered();
+  leave();
+  expect(isLeaving()).toBe(true);
+});
+
+test('去护身符页作废之前记下的换层方式', () => {
+  leaveLevel('descend');
+  leaveToAmulet(false);
+  expect(takeChange).toThrow('没有记下');
 });
