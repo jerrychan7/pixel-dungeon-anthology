@@ -37,21 +37,15 @@ function Contents(props: { item: ItemView; hideParams: boolean; plain: boolean }
   return (
     <>
       <ItemIcon class="pd-slot-icon" look={props.item.look} />
-      <span class="pd-slot-top-left" dir="ltr">
-        {shownText(props.item.topLeft)}
+      <span class="pd-slot-top-left">
+        <bdi dir="ltr">{shownText(props.item.topLeft)}</bdi>
       </span>
       <Show when={!props.hideParams}>
-        <span
-          dir="ltr"
-          class={['pd-slot-top-right', `pd-tone-${props.item.strength?.tone ?? 'normal'}`]}
-        >
-          {props.item.strength?.text}
+        <span class={['pd-slot-top-right', `pd-tone-${props.item.strength?.tone ?? 'normal'}`]}>
+          <bdi dir="ltr">{props.item.strength?.text}</bdi>
         </span>
-        <span
-          dir="ltr"
-          class={['pd-slot-bottom-right', `pd-tone-${props.item.level?.tone ?? 'normal'}`]}
-        >
-          {props.item.level?.text}
+        <span class={['pd-slot-bottom-right', `pd-tone-${props.item.level?.tone ?? 'normal'}`]}>
+          <bdi dir="ltr">{props.item.level?.text}</bdi>
         </span>
       </Show>
       <Show when={!props.plain && props.item.durability !== null}>

@@ -90,7 +90,9 @@ export function WndRanking(props: {
                     {(row) => (
                       <>
                         <dt>{row.label}</dt>
-                        <dd dir="ltr">{row.value}</dd>
+                        <dd>
+                          <bdi dir="ltr">{row.value}</bdi>
+                        </dd>
                       </>
                     )}
                   </For>

@@ -57,16 +57,19 @@ test('横幅顶边在屏幕和横幅高度之差的三分之一处，重开按�
 
 // 对应 DangerIndicator、LootIndicator、ResumeButton 的 layout。边框宽 3，样式里的数是原版的减 3。
 test('标签里各部件在原版的位置', () => {
+  // 样式写的是逻辑属性：从左往右时 start 是左，end 是右。
   const css = read('hud/hud.css');
   const at = (part: string, property: string) =>
     units(rule(css, `\n.pd-tag > .pd-tag-${part}`), property) + 3;
-  expect([at('skull', 'left'), 24 - at('number', 'right')]).toEqual([14, 13]);
-  expect([at('item', 'left'), at('count', 'left')]).toEqual([5, 2]);
-  expect([at('resume', 'left'), at('resume', 'top')]).toEqual([7, 5.5]);
+  expect([at('skull', 'inset-inline-start'), 24 - at('number', 'inset-inline-end')]).toEqual([
+    14, 13,
+  ]);
+  expect([at('item', 'inset-inline-start'), at('count', 'inset-inline-start')]).toEqual([5, 2]);
+  expect([at('resume', 'inset-inline-start'), at('resume', 'top')]).toEqual([7, 5.5]);
   expect([at('skull', 'top'), at('number', 'top')]).toEqual([4, 5]);
   // 边框里面的 0 就是原版的 3。
   expect(rule(css, '\n.pd-tag > .pd-tag-item')).toContain('top: 0;');
   expect(rule(css, '\n.pd-tag > .pd-tag-count')).toContain('top: 0;');
   // 目标本来居中，再往右 1。
-  expect(units(rule(css, '\n.pd-tag > .pd-tag-target'), 'left')).toBe(1);
+  expect(units(rule(css, '\n.pd-tag > .pd-tag-target'), 'inset-inline-start')).toBe(1);
 });

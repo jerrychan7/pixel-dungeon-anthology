@@ -78,17 +78,17 @@ export function StatusPane(props: {
           'background-image': `url("${assetUrl(Assets.XP_BAR)}")`,
         }}
       />
-      <span class="pd-level" dir="ltr">
-        {props.view.level}
+      <span class="pd-level">
+        <bdi dir="ltr">{props.view.level}</bdi>
       </span>
       <Show when={props.levelUps > 0}>
         <For each={[props.levelUps]}>{() => <LevelStars />}</For>
       </Show>
-      <span class="pd-depth" dir="ltr">
-        {props.view.depth}
+      <span class="pd-depth">
+        <bdi dir="ltr">{props.view.depth}</bdi>
       </span>
-      <span class="pd-keys" dir="ltr">
-        {props.view.keys}
+      <span class="pd-keys">
+        <bdi dir="ltr">{props.view.keys}</bdi>
       </span>
       {props.buffs}
       <button

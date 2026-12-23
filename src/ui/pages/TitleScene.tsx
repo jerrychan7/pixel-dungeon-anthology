@@ -90,8 +90,8 @@ export function TitleScene(props: {
       >
         <Icon rect={Icons.PREFS} />
       </button>
-      <p class="pd-version" dir="ltr">
-        {VERSION}
+      <p class="pd-version">
+        <bdi dir="ltr">{VERSION}</bdi>
       </p>
       <WindowHost stack={stack} />
     </div>

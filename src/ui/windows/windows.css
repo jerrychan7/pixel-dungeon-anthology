@@ -134,7 +134,7 @@
 .pd-perks li::before {
   content: '\e000';
   position: absolute;
-  right: calc(100% + var(--px) * 2);
+  inset-inline-end: calc(100% + var(--px) * 2);
 }
 
 .pd-perks li + li {

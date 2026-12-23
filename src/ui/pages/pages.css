@@ -291,11 +291,11 @@
 }
 
 .pd-exit {
-  right: 0;
+  inset-inline-end: 0;
 }
 
 .pd-prefs {
-  left: 0;
+  inset-inline-start: 0;
 }
 
 .pd-page-title {
@@ -397,7 +397,7 @@
 
 .pd-version {
   position: fixed;
-  right: 0;
+  inset-inline-end: 0;
   bottom: 0;
   margin: 0;
   font: var(--text-number);
