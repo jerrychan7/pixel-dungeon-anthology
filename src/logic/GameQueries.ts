@@ -1,5 +1,6 @@
 // 给界面查询用，不改变任何东西，不取随机数，返回普通数据。各组查询在 queries/ 下。约定见 [两边各实现什么](/docs/research/logic-to-view-calls.md#两边各实现什么)。
 
+import { t } from '@logic/i18n';
 import type { Badge } from '@content/Badge';
 import type { HeroClass } from '@logic/actors/hero/HeroClass';
 import type { CharRef, ItemRef } from '@logic/GameEvent';
@@ -88,7 +89,7 @@ export const GameQueries = {
     const item1 = itemOf(first);
     const item2 = itemOf(second);
     if (item1 === null || item2 === null) {
-      return 'The item is gone';
+      return t('GameQueries.itemGone');
     }
     return Blacksmith.verify(item1, item2);
   },

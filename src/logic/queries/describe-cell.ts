@@ -20,20 +20,6 @@ import { titleToneOf } from '@logic/queries/item-view';
 import { at, present } from '@shared/at';
 import { Utils } from '@shared/Utils';
 
-const TXT_UNKNOWN = "You don't know what is there.";
-const TXT_NOTHING = 'There is nothing here.';
-
-const TXT_SALE = 'FOR SALE: %s - %dg';
-
-const TXT_WONT_KNOW = "You won't know what's inside until you open it!";
-const TXT_NEED_KEY = `${TXT_WONT_KNOW} But to open it you need a golden key.`;
-const TXT_OWNER =
-  'This ancient tomb may contain something useful, ' +
-  'but its owner will most certainly object to checking.';
-const TXT_REMAINS =
-  "This is all that's left from one of your predecessors. " +
-  "Maybe it's worth checking for any valuables.";
-
 export type CellView =
   | { readonly kind: 'unknown'; readonly text: string }
   | {
@@ -94,7 +80,7 @@ function terrain(cell: number): CellView {
     tiles: level.tilesTex(),
     water: tile === Terrain.WATER ? level.waterTex() : null,
     title: level.tileName(tile),
-    text: text === '' ? TXT_NOTHING : text,
+    text: text === '' ? t('describeCell.nothing') : text,
   };
 }
 
@@ -114,11 +100,11 @@ function containerTexts(heap: Heap): readonly [title: string, text: string] {
   switch (heap.type) {
     case HeapType.CHEST:
     case HeapType.MIMIC:
-      return ['Chest', TXT_WONT_KNOW];
+      return [t('describeCell.chest'), t('describeCell.wontKnow')];
     case HeapType.TOMB:
-      return ['Tomb', TXT_OWNER];
+      return [t('describeCell.tomb'), t('describeCell.owner')];
     case HeapType.SKELETON:
-      return ['Skeletal remains', TXT_REMAINS];
+      return [t('describeCell.skeleton'), t('describeCell.remains')];
     case HeapType.CRYSTAL_CHEST: {
       const item = present(heap.peek(), '水晶箱里的物品');
       return [
@@ -131,7 +117,7 @@ function containerTexts(heap: Heap): readonly [title: string, text: string] {
     case HeapType.FOR_SALE:
     case HeapType.HIDDEN:
       // 后三种不会走到这里。
-      return ['Locked chest', TXT_NEED_KEY];
+      return [t('describeCell.lockedChest'), t('describeCell.needKey')];
   }
 }
 
@@ -147,7 +133,7 @@ function heapView(heap: Heap): CellView {
     kind: forSale ? 'forSale' : 'heap',
     look: item.look(),
     title: forSale
-      ? Utils.format(TXT_SALE, item.toString(), buyPrice(item))
+      ? t('describeCell.sale', { item: item.toString(), price: buyPrice(item) })
       : Utils.capitalize(item.toString()),
     titleTone: titleToneOf(item),
     text: item.info(),
@@ -162,7 +148,7 @@ export function describeCell(cell: number): CellView {
     cell >= LevelGrid.LENGTH ||
     (!at(level.visited, cell) && !at(level.mapped, cell))
   ) {
-    return { kind: 'unknown', text: TXT_UNKNOWN };
+    return { kind: 'unknown', text: t('describeCell.unknown') };
   }
 
   if (!at(visible, cell)) {

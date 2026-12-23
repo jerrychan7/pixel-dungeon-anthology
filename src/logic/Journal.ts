@@ -1,6 +1,7 @@
 // 对应 [Journal.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Journal.java#Journal,Feature,WELL_OF_HEALTH,WELL_OF_AWARENESS,WELL_OF_TRANSMUTATION,SACRIFICIAL_FIRE,ALCHEMY,GARDEN,STATUE,GHOST,WANDMAKER,TROLL,IMP,desc,Record,FEATURE,DEPTH,feature,depth,compareTo,restoreFromBundle,storeInBundle,records,reset,JOURNAL,add,remove)。
 // 原版的内部类 Feature、Record 在这里叫 JournalFeature、JournalRecord。
 
+import { t } from '@logic/i18n';
 import type { Bundlable, Bundle } from '@logic/Bundlable';
 import { Dungeon } from '@logic/Dungeon';
 import { onReset } from '@logic/reset';
@@ -25,23 +26,23 @@ export type JournalFeature = keyof typeof names;
 
 const values: readonly JournalFeature[] = Object.values(names);
 
-const descriptions: Readonly<Record<JournalFeature, string>> = {
-  WELL_OF_HEALTH: 'Well of Health',
-  WELL_OF_AWARENESS: 'Well of Awareness',
-  WELL_OF_TRANSMUTATION: 'Well of Transmutation',
-  SACRIFICIAL_FIRE: 'Sacrificial chamber',
-  ALCHEMY: 'Alchemy pot',
-  GARDEN: 'Garden',
-  STATUE: 'Animated statue',
+const descriptions: Readonly<Record<JournalFeature, () => string>> = {
+  WELL_OF_HEALTH: () => t('Journal.wellOfHealth'),
+  WELL_OF_AWARENESS: () => t('Journal.wellOfAwareness'),
+  WELL_OF_TRANSMUTATION: () => t('Journal.wellOfTransmutation'),
+  SACRIFICIAL_FIRE: () => t('Journal.sacrificialFire'),
+  ALCHEMY: () => t('Journal.alchemy'),
+  GARDEN: () => t('Journal.garden'),
+  STATUE: () => t('Journal.statue'),
 
-  GHOST: 'Sad ghost',
-  WANDMAKER: 'Old wandmaker',
-  TROLL: 'Troll blacksmith',
-  IMP: 'Ambitious imp',
+  GHOST: () => t('Journal.ghost'),
+  WANDMAKER: () => t('Journal.wandmaker'),
+  TROLL: () => t('Journal.troll'),
+  IMP: () => t('Journal.imp'),
 };
 
 function desc(feature: JournalFeature): string {
-  return descriptions[feature];
+  return descriptions[feature]();
 }
 
 export const JournalFeature = { ...names, values, desc };

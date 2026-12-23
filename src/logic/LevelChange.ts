@@ -2,6 +2,7 @@
 // 对应 [InterlevelScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/InterlevelScene.java#descend,fall,ascend,returnTo,restore,resurrect) 和 [GameScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/GameScene.java#TXT_WELCOME,TXT_WELCOME_BACK,TXT_NIGHT_MODE,TXT_CHASM,TXT_WATER,TXT_GRASS,TXT_SECRETS)：create 里换层以后结算的那部分（168-174、238-316 行），以及 [WndStory.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndStory.java#showChapter,ID_SEWERS,ID_PRISON,ID_CAVES,ID_METROPOLIS,ID_HALLS)。
 // 换层的方式和参数在 leaving.ts。
 
+import { t } from '@logic/i18n';
 import type { HeroClass } from '@logic/actors/hero/HeroClass';
 import type { LeaveWay } from '@logic/leaving';
 import type { Level } from '@logic/levels/Level';
@@ -36,15 +37,6 @@ import { clearQuestions } from '@logic/questions';
 import { QuickSlot } from '@logic/QuickSlot';
 import { Statistics } from '@logic/Statistics';
 import { clearWaits } from '@logic/waits';
-
-const TXT_WELCOME = 'Welcome to the level %d of Pixel Dungeon!';
-const TXT_WELCOME_BACK = 'Welcome back to the level %d of Pixel Dungeon!';
-const TXT_NIGHT_MODE = 'Be cautious, since the dungeon is even more dangerous at night!';
-
-const TXT_CHASM = 'Your steps echo across the dungeon.';
-const TXT_WATER = 'You hear the water splashing around you.';
-const TXT_GRASS = 'The smell of vegetation is thick in the air.';
-const TXT_SECRETS = 'The atmosphere hints that this floor hides many secrets.';
 
 // 章节的编号会存进存档，不能改。
 const ID_SEWERS = 0;
@@ -281,21 +273,21 @@ function welcome(): void {
   const { depth, level } = Dungeon;
 
   if (depth < Statistics.deepestFloor) {
-    GLog.h(TXT_WELCOME_BACK, depth);
+    GLog.h(t('LevelChange.welcomeBack', { depth }));
   } else {
-    GLog.h(TXT_WELCOME, depth);
+    GLog.h(t('LevelChange.welcome', { depth }));
     notify({ kind: 'sound', name: Assets.SND_DESCEND });
   }
 
   switch (level.feeling) {
     case 'CHASM':
-      GLog.w(TXT_CHASM);
+      GLog.w(t('LevelChange.chasm'));
       break;
     case 'WATER':
-      GLog.w(TXT_WATER);
+      GLog.w(t('LevelChange.water'));
       break;
     case 'GRASS':
-      GLog.w(TXT_GRASS);
+      GLog.w(t('LevelChange.grass'));
       break;
     case 'NONE':
       break;
@@ -303,11 +295,11 @@ function welcome(): void {
 
   // 只要是这种关卡就取一次随机数，读档出来的暗门数是 0 也取。
   if (level instanceof RegularLevel && level.secretDoors > Random.IntRange(3, 4)) {
-    GLog.w(TXT_SECRETS);
+    GLog.w(t('LevelChange.secrets'));
   }
 
   if (Dungeon.nightMode && !Dungeon.bossLevel()) {
-    GLog.w(TXT_NIGHT_MODE);
+    GLog.w(t('LevelChange.nightMode'));
   }
 }
 

@@ -1,6 +1,7 @@
 // 背包、英雄、图鉴、日志簿窗口要的数据。
 // 对应 [WndBag.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBag.java#WndBag,placeItems)、[WndHero.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndHero.java#StatsTab,TXT_TITLE)、[WndCatalogus.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndCatalogus.java#updateList,ListItem)、[WndJournal.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndJournal.java#WndJournal)。
 
+import { t } from '@logic/queries/i18n';
 import type { HeroClass } from '@logic/actors/hero/HeroClass';
 import type { ItemRef } from '@logic/GameEvent';
 import type { Bag } from '@logic/items/bags/Bag';
@@ -109,7 +110,7 @@ export function bags(): BagsView {
 export function heroSheet(): HeroSheetView {
   const { hero } = Dungeon;
   return {
-    title: `Level ${hero.lvl} ${hero.className()}`.toUpperCase(),
+    title: t('heroSheet.title', { level: hero.lvl, className: hero.className() }).toUpperCase(),
     strength: hero.STR(),
     hp: hero.HP,
     ht: hero.HT,
