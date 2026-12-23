@@ -17,6 +17,67 @@ let messages: Messages = {};
 export function setLanguage(language: Language, table: Messages = {}): void {
   current = language;
   messages = table;
+  produced.clear();
+}
+
+// 未完成的语言里，取过的短译文 → 同一条的英文。整句退回英文时用它把填进去的名字换回英文。
+// 同一个译文对应几个英文时记最后一次取的：名字一般就在拼句子之前取。
+const produced = new Map<string, string>();
+
+/** 名字不会比这更长；更长的是说明和整句，不记。 */
+const LONGEST_NAME = 80;
+
+/** 填进去的是名字或一个词的参数。别的参数是数字或整句，原样填。 */
+const NAME_PARAMS: ReadonlySet<string> = new Set([
+  'attacker',
+  'badge',
+  'boss',
+  'className',
+  'color',
+  'defender',
+  'enemy',
+  'gem',
+  'glyph',
+  'hero',
+  'item',
+  'mob',
+  'name',
+  'plant',
+  'result',
+  'rune',
+  'status',
+  'target',
+  'trap',
+  'verb',
+  'wand',
+  'way',
+  'weapon',
+  'wood',
+]);
+
+// 物品名后面的强化等级、数量和力量要求。
+const ITEM_SUFFIX = /(?:[+-]\d+)?(?: x\d+)?(?: :\d+\??)?$/;
+
+/** 找不到对应的英文时原样返回。 */
+function englishName(text: string): string {
+  const suffix = ITEM_SUFFIX.exec(text)?.[0] ?? '';
+  const name = text.slice(0, text.length - suffix.length);
+  const exact = produced.get(name);
+  if (exact !== undefined) {
+    return exact + suffix;
+  }
+  // 句首或标题里的名字改过首字母大写。
+  const lower = produced.get(name.charAt(0).toLowerCase() + name.slice(1));
+  return lower === undefined ? text : Utils.capitalize(lower) + suffix;
+}
+
+function englishParams(params: Values): Values {
+  return Object.fromEntries(
+    Object.entries(params).map(([name, value]) => [
+      name,
+      typeof value === 'string' && NAME_PARAMS.has(name) ? englishName(value) : value,
+    ]),
+  );
 }
 
 export function language(): Language {
@@ -252,7 +313,14 @@ export function translator<const E extends object>(
       const table = Object.hasOwn(messages, scope) ? messages[scope] : undefined;
       const translated = template(lookup(table, key), current, params);
       if (translated !== undefined && fits(translated, params)) {
-        return fill(key, translated, params, LANGUAGES[current].direction === 'rtl');
+        const result = fill(key, translated, params, LANGUAGES[current].direction === 'rtl');
+        if (!LANGUAGES[current].complete && result.length <= LONGEST_NAME) {
+          const original = template(lookup(en, key), 'en', params);
+          if (original !== undefined) {
+            produced.set(result, fill(key, original, englishParams(params), false));
+          }
+        }
+        return result;
       }
     }
     if (current !== 'en' && current !== 'test') {
@@ -262,7 +330,7 @@ export function translator<const E extends object>(
     if (english === undefined) {
       throw new RangeError(`t：没有「${key}」这条文字。`);
     }
-    const filled = fill(key, english, params, false);
+    const filled = fill(key, english, current === 'test' ? params : englishParams(params), false);
     // 记号用方括号：画布的位图字体里有它，飘字不会抛错。
     return current === 'test' ? `[[${filled}]]` : filled;
   };

@@ -150,3 +150,42 @@ test('缺参数时运行也抛错', () => {
   Reflect.deleteProperty(params, 'item');
   expect(() => t('Item.full', params)).toThrow('缺参数 item');
 });
+
+const named = translator('n', {
+  Name: {
+    armor: 'cloth armor',
+    broken: 'broken {item}',
+    crippled: 'Crippled',
+    slowed: 'Slowed',
+    wearing: 'You are wearing the {item}.',
+    found: '{name} found.',
+  },
+} as const);
+const japanese = {
+  n: { Name: { armor: '布の鎧', broken: '壊れた{item}', crippled: 'Ralenti', slowed: 'Ralenti' } },
+};
+
+test('整句退回英文时，填进去的名字也用英文', () => {
+  setLanguage('ja', japanese);
+  expect(named('Name.wearing', { item: named('Name.armor') })).toBe(
+    'You are wearing the cloth armor.',
+  );
+  // 套了两层、后面带强化等级和数量。
+  const item = `${named('Name.broken', { item: named('Name.armor') })}+1 x2 :10`;
+  expect(named('Name.wearing', { item })).toBe('You are wearing the broken cloth armor+1 x2 :10.');
+});
+
+test('首字母改过大写的名字也换得回来；译文相同的两个英文按最后一次取的换', () => {
+  setLanguage('fr', { n: { Name: { ...japanese.n.Name, armor: 'armure' } } });
+  named('Name.armor');
+  expect(named('Name.found', { name: 'Armure' })).toBe('Cloth armor found.');
+  expect(named('Name.found', { name: named('Name.crippled') })).toBe('Crippled found.');
+  expect(named('Name.found', { name: named('Name.slowed') })).toBe('Slowed found.');
+});
+
+test('译出来的整句和简体中文不换名字', () => {
+  setLanguage('ja', { n: { Name: { armor: '布の鎧', found: '{name}を見つけた。' } } });
+  expect(named('Name.found', { name: named('Name.armor') })).toBe('布の鎧を見つけた。');
+  setLanguage('zh-Hans', { n: { Name: { armor: '布甲' } } });
+  expect(named('Name.found', { name: named('Name.armor') })).toBe('布甲 found.');
+});
