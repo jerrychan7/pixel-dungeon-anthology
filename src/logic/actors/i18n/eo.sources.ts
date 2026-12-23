@@ -11,7 +11,11 @@ export default {
   'Char.hit': { own: '自译，未经母语者审校' },
   'Char.kill': ['shattered', 'actors.char.kill'],
   'Char.defeat': { own: '自译，未经母语者审校' },
-  'Char.dodged': ['shattered', 'actors.char.def_verb'],
+  'Char.dodged': {
+    from: ['shattered', 'actors.char.def_verb'],
+    edits: [['te', 'ta']],
+    reason: '对照英文复查后修改：术语、语法或正字法',
+  },
   'Char.poisoned': ['shattered', 'actors.buffs.poison.name'],
   'Char.amok': ['shattered', 'actors.buffs.amok.name'],
   'Char.slowed': ['shattered', 'actors.buffs.slow.name'],

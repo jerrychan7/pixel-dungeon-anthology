@@ -18,17 +18,17 @@ export default {
       'Ĝia tipa averaĝa damaĝo estas {damage} poentoj por bato, kaj kutime ĝi postulas {str} poentojn de povo. ',
     tooHeavy: 'Probable tiu ĉi armilo estas tro peza por vi. ',
     balance: {
-      fast: 'Ĝi estas ja rapida armilo. ',
+      fast: 'Ĝi estas sufiĉe rapida armilo. ',
       slow: 'Ĝi estas sufiĉe malrapida armilo. ',
-      accurate: 'Ĝi estas ja preciza armilo. ',
-      inaccurate: 'Ĝi estas ja malpreciza armilo. ',
+      accurate: 'Ĝi estas sufiĉe preciza armilo. ',
+      inaccurate: 'Ĝi estas sufiĉe malpreciza armilo. ',
       fastAccurate: 'Ĝi estas sufiĉe rapida kaj preciza armilo. ',
       fastInaccurate: 'Ĝi estas sufiĉe rapida, sed malpreciza armilo. ',
       slowAccurate: 'Ĝi estas sufiĉe malrapida, sed preciza armilo. ',
       slowInaccurate: 'Ĝi estas sufiĉe malrapida kaj malpreciza armilo. ',
     },
-    balancedSpeed: 'Ĝi estis balancita por esti pli rapida. ',
-    balancedAccuracy: 'Ĝi estis balancita por esti pli preciza. ',
+    balancedSpeed: 'Ĝi estis ekvilibrigita por esti pli rapida. ',
+    balancedAccuracy: 'Ĝi estis ekvilibrigita por esti pli preciza. ',
     enchanted: 'Ĝi estas ensorĉita.',
     encumbered:
       '\n\nPro via nesufiĉa povo la precizo kaj rapido de via atako per ĉi tiu armilo ({name}) estas malpliigitaj.',
@@ -52,7 +52,7 @@ export default {
     info: 'Stangarmilo: glava klingo sur la fino de stango.',
   },
   Knuckles: {
-    name: 'boksringo',
+    name: 'pugningo',
     info: 'Peco da fero, formita por sidi ĉirkaŭ la fingroartikoj.',
   },
   Longsword: {

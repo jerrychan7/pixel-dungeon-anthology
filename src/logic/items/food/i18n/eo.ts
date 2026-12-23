@@ -28,7 +28,7 @@ export default {
     eaten: 'Tiu ĉi manĝaĵo gustis… kurioze.',
     hot: 'Ho ve, ĝi varmegas!',
     legs: 'Vi ne sentas viajn gambojn!',
-    notWell: 'Vi ne sentiĝas bone.',
+    notWell: 'Vi ne fartas bone.',
     stuffed: 'Vi estas satega.',
     info: 'Manĝu ĝin nur sub via risko!',
   },

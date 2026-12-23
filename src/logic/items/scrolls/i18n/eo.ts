@@ -7,7 +7,7 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   Scroll: {
-    blinded: 'Vi ne povas legi skribrulaĵon dum blindumita.',
+    blinded: 'Vi ne povas legi skribrulaĵon dum vi estas blindumita.',
     unknownName: 'skribrulaĵo “{rune}”',
     unknownInfo:
       'Ĉi tiun pergamenon kovras nedeĉifrebla skribo, kaj ĝia titolo estas la runo {rune}. Kiu scias, kio okazos, se oni voĉlegos ĝin?',
@@ -15,7 +15,7 @@ export default {
   InventoryScroll: {
     warning: 'Ĉu vi vere volas nuligi la uzon de ĉi tiu skribrulaĵo? Ĝi ĉiuokaze estos konsumita.',
     yes: 'Jes, mi certas',
-    no: 'Ne, mi ŝanĝis mian volon',
+    no: 'Ne, mi ŝanĝis mian opinion',
     title: 'Elektu aĵon',
   },
   ScrollOfChallenge: {
@@ -90,7 +90,7 @@ export default {
     info: 'Ĉi tiu skribrulaĵo plibonigos unu aĵon, altigante ĝian kvaliton. Vergo gajnos potencon kaj nombron da ŝargoj; armilo kaŭzos pli da damaĝo aŭ pli ofte trafos; defendaĵo deturnos pliajn batojn; la efiko de ringo al ĝia portanto intensiĝos. Armiloj kaj defendaĵoj ankaŭ postulos malpli da povo, kaj ĉiuj malbenoj de la aĵo estos forigitaj.',
   },
   ScrollOfWipeOut: {
-    blinded: 'Vi ne povas legi skribrulaĵon dum blindumita.',
+    blinded: 'Vi ne povas legi skribrulaĵon dum vi estas blindumita.',
     name: 'skribrulaĵo de ekstermo',
     info: 'Legu ĉi tiun skribrulaĵon por liberigi la koleregon de la spiritoj de la labirinto, kiu mortigos ĉion en la nuna keletaĝo. Nu, preskaŭ ĉion. Kelkaj el la pli potencaj kreaĵoj eble ne estos trafitaj.',
   },

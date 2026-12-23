@@ -7,7 +7,11 @@ export default {
   'CorpseDust.name': ['shattered', 'items.quest.corpsedust.name'],
   'CorpseDust.info': { own: '自译，未经母语者审校' },
   'DarkGold.name': ['shattered', 'items.quest.darkgold.name'],
-  'DarkGold.info': ['shattered', 'items.quest.darkgold.desc'],
+  'DarkGold.info': {
+    from: ['shattered', 'items.quest.darkgold.desc'],
+    edits: [[' en', ' sur']],
+    reason: '对照英文复查后修改：术语、语法或正字法',
+  },
   'DriedRose.name': ['shattered', 'items.artifacts.driedrose.name'],
   'DriedRose.info': { own: '自译，未经母语者审校' },
   'DwarfToken.name': ['shattered', 'items.quest.dwarftoken.name'],

@@ -23,7 +23,11 @@ export default {
     edits: [['pied', 'gamb']],
     reason: '对照英文复查后修改：legs 译成了脚（piedoj）',
   },
-  'MysteryMeat.notWell': ['shattered', 'items.food.mysterymeat.not_well'],
+  'MysteryMeat.notWell': {
+    from: ['shattered', 'items.food.mysterymeat.not_well'],
+    edits: [['sentiĝ', 'fart']],
+    reason: '对照英文复查后修改：sentiĝi 是被感觉到',
+  },
   'MysteryMeat.stuffed': { own: '自译，未经母语者审校；旧译文不用：「sentiĝas pufe」不是 stuffed' },
   'MysteryMeat.info': ['shattered', 'items.food.mysterymeat.desc'],
   'OverpricedRation.name': { own: '自译，未经母语者审校' },

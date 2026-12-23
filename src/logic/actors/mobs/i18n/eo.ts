@@ -38,7 +38,7 @@ export default {
   },
   Bat: {
     name: 'vampira vesperto',
-    defenseVerb: 'evitite',
+    defenseVerb: 'evitita',
     desc: 'Ĉi tiuj viglaj kaj obstinaj loĝantoj de kavernaj volboj povas venki multe pli grandajn kontraŭulojn, restarigante sian sanon per ĉiu sukcesa atako.',
   },
   Brute: {
@@ -75,12 +75,12 @@ export default {
   },
   FetidRat: {
     name: 'haladza rataĉo',
-    defenseVerb: 'evitite',
+    defenseVerb: 'evitita',
     desc: 'Ĉi tiu kangureca rato estas multe pli granda ol ordinara. Ĝin ĉirkaŭas fetora nubo.',
   },
   Gnoll: {
     name: 'skolta gnolo',
-    desc: 'Gnoloj estas hienaj kvazaŭ-homaj bestoj. Ili loĝas en kloakaro kaj subteraĵo, hazarde riskas surprizataki la supraĵon. Skoltaj gnoloj estas ordinaraj anoj de gnolaroj, ili estas nek tiel fortaj kiel brutuloj nek tiel inteligentaj kiel ŝamanoj.',
+    desc: 'Gnoloj estas hienaj kvazaŭ-homaj bestoj. Ili loĝas en kloakaro kaj subteraĵo, de tempo al tempo ili riskas ataki la supraĵon. Skoltaj gnoloj estas ordinaraj anoj de gnolaroj, ili estas nek tiel fortaj kiel brutuloj nek tiel inteligentaj kiel ŝamanoj.',
   },
   Golem: {
     name: 'golemo',
@@ -89,7 +89,7 @@ export default {
   },
   Goo: {
     name: 'Ŝmiraĵego',
-    desc: 'Malmulto estas konata pri Ŝmiraĵego. Tre eblas, ke ĝi eĉ ne estas kreaĵo, sed prefere amasiĝo de substancoj el la kloakaro, kiu akiris rudimentojn de libera volo.',
+    desc: 'Malmulto estas konata pri Ŝmiraĵego. Tre eblas, ke ĝi eĉ ne estas kreaĵo, sed pli ĝuste amasiĝo de substancoj el la kloakaro, kiu akiris rudimentojn de libera volo.',
     spawnName: 'ido de Ŝmiraĵego',
     pumping: 'Ŝmiraĵego pumpas sin mem!',
     glurp: 'kluk… kluk…',
@@ -163,7 +163,7 @@ export default {
   },
   Swarm: {
     name: 'muŝaro',
-    defenseVerb: 'evitite',
+    defenseVerb: 'evitita',
     desc: 'La minaca araĉo da muŝoj zumas furioze. Ĉiu ne-magia atako disigos ĝin al du malpli nombraj sed egale danĝeraj muŝaroj.',
   },
   Tengu: {
@@ -186,8 +186,8 @@ export default {
   },
   Wraith: {
     name: 'fifantomo',
-    defenseVerb: 'evitite',
-    desc: 'Fifantomo estas venĝema spirito de pekinto, kies tombo estis profanita. Estante ekstertera estaĵo, estas ege malfacile frapi ĝin per ordinara armilo.',
+    defenseVerb: 'evitita',
+    desc: 'Fifantomo estas venĝema spirito de pekinto, kies tombo estis profanita. Ĉar ĝi estas etereca estaĵo, estas ege malfacile frapi ĝin per ordinara armilo.',
   },
   Yog: {
     name: 'Jog-Dzeva',
@@ -196,7 +196,7 @@ export default {
     hope: 'Espero estas iluzio…',
   },
   RottingFist: {
-    name: 'putriga pugno',
+    name: 'putranta pugno',
   },
   BurningFist: {
     name: 'flamiga pugno',

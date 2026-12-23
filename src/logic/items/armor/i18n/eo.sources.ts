@@ -38,7 +38,7 @@ export default {
   'MailArmor.name': ['shattered', 'items.armor.mailarmor.name'],
   'MailArmor.info': ['shattered', 'items.armor.mailarmor.desc'],
   'PlateArmor.name': ['shattered', 'items.armor.platearmor.name'],
-  'PlateArmor.info': ['shattered', 'items.armor.platearmor.desc'],
+  'PlateArmor.info': { own: '自译，未经母语者审校；旧译文不用：整句没有谓语' },
   'RogueArmor.fov': ['shattered', 'actors.hero.abilities.rogue.smokebomb.fov'],
   'RogueArmor.notRogue': { own: '自译，未经母语者审校' },
   'RogueArmor.name': { own: '自译，未经母语者审校' },

@@ -10,7 +10,7 @@ export default {
     harmfulTitle: 'Danĝera eliksiro!',
     beneficialTitle: 'Bonutila eliksiro',
     yes: 'Jes, mi certas pri tio',
-    no: 'Ne, mi ŝanĝis mian volon',
+    no: 'Ne, mi ŝanĝis mian opinion',
     sureDrink:
       'Ĉu vi certe volas trinki ĝin? Plejofte vi devas ĵeti tiajn eliksirojn al viaj kontraŭuloj.',
     sureThrow: 'Ĉu vi certe volas ĵeti ĝin? Plej ofte estas utile trinki ĝin.',
@@ -43,7 +43,7 @@ export default {
   },
   PotionOfHealing: {
     name: 'eliksiro de sano',
-    desc: 'Eliksiro, kiu tuj redonos al vi la plenan sanon kaj kuracos venenon.',
+    desc: 'Eliksiro, kiu tuj redonos al vi la plenan sanon kaj kuracos veneniĝon.',
     apply: 'Viaj vundoj tute saniĝas.',
   },
   PotionOfInvisibility: {
@@ -84,12 +84,12 @@ export default {
   },
   PotionOfStrength: {
     name: 'eliksiro de povo',
-    desc: 'Tiu ĉi potenca eliksiro trafluos tra viajn muskolojn kaj daŭre pliigos vian povon je unu poento.',
+    desc: 'Tiu ĉi potenca eliksiro trafluos tra viajn muskolojn kaj por ĉiam pliigos vian povon je unu poento.',
     apply: 'Nova povo ŝvelas tra via korpo.',
     status: '+1 povo',
   },
   PotionOfToxicGas: {
     name: 'eliksiro de toksa gaso',
-    desc: 'Malkorkado aŭ dispecigado de tiu ĉi kunprema ujo kaŭzos, ke ĝia enhavo eksplodos formante nubeton de mortiga venena verdeta gaso. Vi eble devus disverŝi tiun ĉi eliksiron al foraj kontraŭuloj anstataŭ malkorki ĝin permane.',
+    desc: 'Malkorkado aŭ dispecigado de tiu ĉi premplena ujo kaŭzos, ke ĝia enhavo eksplodos formante nubeton de mortiga venena verdeta gaso. Vi eble devus ĵeti tiun ĉi eliksiron al foraj kontraŭuloj anstataŭ malkorki ĝin permane.',
   },
 } satisfies Translation<typeof en, 'eo'>;

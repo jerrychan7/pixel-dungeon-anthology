@@ -12,7 +12,7 @@ export default {
     unreviewed: 'Parte ne kontrolita de denaska parolanto',
   },
   WndItem: {
-    durability: 'Firmeco',
+    durability: 'Fortikeco',
   },
   WndHero: {
     catalogus: 'Katalogo',
@@ -90,7 +90,7 @@ export default {
     foodEaten: 'Manĝaĵoj manĝitaj',
     potionsCooked: 'Kuiritaj eliksiroj',
     ankhsUsed: 'Uzitaj anĥoj',
-    error: 'Ne povas legi pliajn informojn',
+    error: 'Ne eblas legi pliajn informojn',
   },
   WndSettings: {
     label: 'Agordoj',

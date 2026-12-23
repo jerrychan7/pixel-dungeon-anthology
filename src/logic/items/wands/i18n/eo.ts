@@ -40,7 +40,7 @@ export default {
   WandOfAvalanche: {
     name: 'vergo de lavango',
     killed: 'Vi mortigis vin mem per via vergo de lavango…',
-    info: 'Kiam malŝargo de ĉi tiu vergo trafas muron (aŭ alian solidan obstaklon), ĝi kaŭzas lavangon de ŝtonoj, kiu vundas kaj konsternas ĉiujn kreaĵojn en la trafita areo.',
+    info: 'Kiam malŝargo de ĉi tiu vergo trafas muron (aŭ alian solidan obstaklon), ĝi kaŭzas lavangon de ŝtonoj, kiu vundas kaj paralizas ĉiujn kreaĵojn en la trafita areo.',
   },
   WandOfBlink: {
     name: 'vergo de transsalto',

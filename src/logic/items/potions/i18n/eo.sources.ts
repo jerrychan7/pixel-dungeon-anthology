@@ -7,7 +7,11 @@ export default {
   'Potion.harmfulTitle': ['shattered', 'items.potions.potion.harmful'],
   'Potion.beneficialTitle': ['shattered', 'items.potions.potion.beneficial'],
   'Potion.yes': ['shattered', 'items.potions.potion.yes'],
-  'Potion.no': ['shattered', 'items.potions.potion.no'],
+  'Potion.no': {
+    from: ['shattered', 'items.potions.potion.no'],
+    edits: [['vol', 'opini']],
+    reason: '对照英文复查后修改：术语、语法或正字法',
+  },
   'Potion.sureDrink': ['shattered', 'items.potions.potion.sure_drink'],
   'Potion.sureThrow': ['shattered', 'items.potions.potion.sure_throw'],
   'Potion.shatter': { own: '自译，未经母语者审校' },
@@ -57,9 +61,22 @@ export default {
   'PotionOfPurity.freshness': ['shattered', 'items.potions.potionofpurity.freshness'],
   'PotionOfPurity.noSmell': { own: '自译，未经母语者审校' },
   'PotionOfStrength.name': ['shattered', 'items.potions.potionofstrength.name'],
-  'PotionOfStrength.desc': ['shattered', 'items.potions.potionofstrength.desc'],
+  'PotionOfStrength.desc': {
+    from: ['shattered', 'items.potions.potionofstrength.desc'],
+    edits: [['daŭre', 'por ĉiam']],
+    reason: '对照英文复查后修改：daŭre 是持续不断，不是永久',
+  },
   'PotionOfStrength.apply': { own: '自译，未经母语者审校' },
   'PotionOfStrength.status': { own: '自译，未经母语者审校' },
   'PotionOfToxicGas.name': ['shattered', 'items.potions.potionoftoxicgas.name'],
-  'PotionOfToxicGas.desc': ['shattered', 'items.potions.potionoftoxicgas.desc'],
+  'PotionOfToxicGas.desc': {
+    from: ['shattered', 'items.potions.potionoftoxicgas.desc'],
+    edits: [
+      [
+        'kunprema ujo kaŭzos, ke ĝia enhavo eksplodos formante nubeton de mortiga venena verdeta gaso. Vi eble devus disverŝ',
+        'premplena ujo kaŭzos, ke ĝia enhavo eksplodos formante nubeton de mortiga venena verdeta gaso. Vi eble devus ĵet',
+      ],
+    ],
+    reason: '对照英文复查后修改：disverŝi 是泼洒，kunprema 不是加压的',
+  },
 } satisfies TranslationSources<typeof en>;

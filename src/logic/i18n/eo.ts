@@ -7,7 +7,7 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   Badges: {
-    endorsed: 'Ordeno akirita: {badge}.',
+    endorsed: 'Ordeno konfirmita: {badge}.',
     newSuper: 'Nova superordeno: {badge}',
     new: 'Nova ordeno: {badge}',
   },

@@ -16,7 +16,7 @@ export default {
   },
   Dart: {
     name: 'sageto',
-    info: 'Ĉi tiuj simplaj metalaj pikiloj estas pezbalancitaj por flugi rekte kaj piki la predon per unu pojnomovo.',
+    info: 'Ĉi tiuj simplaj metalaj pikiloj estas ekvilibrigitaj por flugi rekte kaj piki la predon per unu pojnomovo.',
   },
   IncendiaryDart: {
     name: 'bruliga sageto',
@@ -24,12 +24,12 @@ export default {
   },
   Javelin: {
     name: 'ĵetlancego',
-    info: 'Ĉi tiu metala stango estas pezbalancita tiel, ke la pinto restas antaŭe dum ĝi flugas tra la aero.',
+    info: 'Ĉi tiu metala stango estas ekvilibrigita tiel, ke la pinto restas antaŭe dum ĝi flugas tra la aero.',
   },
   MissileWeapon: {
     title: 'Ĵetarmilo',
     yes: 'Jes, mi certas pri tio',
-    no: 'Ne, mi ŝanĝis mian volon',
+    no: 'Ne, mi ŝanĝis mian opinion',
     sure: 'Ĉu vi vere volas surmeti ĝin kiel proksimbatalan armilon?',
     average: '\n\nLa averaĝa damaĝo de ĉi tiu armilo estas {damage} poentoj por bato. ',
     encumbered:

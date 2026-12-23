@@ -12,7 +12,7 @@ export default {
   },
   DarkGold: {
     name: 'ombra oro',
-    info: 'Tiu ĉi metalo estas nomata ombra ne pro sia koloro (ĝi ne diferencas de norma oro), sed ĉar ĝi fandiĝas sub influo de la taglumo, tio faras ĝin senutila en la supraĵo.',
+    info: 'Tiu ĉi metalo estas nomata ombra ne pro sia koloro (ĝi ne diferencas de norma oro), sed ĉar ĝi fandiĝas sub influo de la taglumo, tio faras ĝin senutila sur la supraĵo.',
   },
   DriedRose: {
     name: 'sekigita rozo',

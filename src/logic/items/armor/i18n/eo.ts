@@ -54,7 +54,7 @@ export default {
   },
   PlateArmor: {
     name: 'plateta kiraso',
-    info: 'Grandetaj metalaj platetoj kunligitaj formante kirason, kiu peras nekompareblan protekton por iu ajn aventuristo kiu estas sufiĉe forta por porti ĝian pezegon.',
+    info: 'Grandegaj metalaj platoj estas kunigitaj en kirason, kiu donas nekompareblan protekton al ĉiu aventuristo, sufiĉe forta por porti ĝian pezegon.',
   },
   RogueArmor: {
     fov: 'Vi nur povas salti al malplena loko en via vidatingo.',
@@ -71,6 +71,6 @@ export default {
     notWarrior: 'Nur batalistoj povas uzi ĉi tiun defendaĵon!',
     name: 'kiraso de batalisto',
     prompt: 'Elektu kiadirekten salti',
-    info: 'Kvankam ĉi tiu kiraso aspektas peza, ĝi permesas al batalisto fari heroan salton al celita loko, frapante la teron por konsterni ĉiujn apudajn malamikojn.',
+    info: 'Kvankam ĉi tiu kiraso aspektas peza, ĝi permesas al batalisto fari heroan salton al celita loko, frapante la teron por paralizi ĉiujn apudajn malamikojn.',
   },
 } satisfies Translation<typeof en, 'eo'>;

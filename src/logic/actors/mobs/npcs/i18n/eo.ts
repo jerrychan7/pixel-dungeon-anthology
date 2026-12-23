@@ -24,7 +24,7 @@ export default {
     looksBetter: 'via aĵo nun certe aspektas pli bone: {item}',
     differentItems: 'Elektu 2 malsamajn aĵojn, ne la saman aĵon dufoje!',
     sameType: 'Elektu 2 aĵojn de la sama speco!',
-    identify: 'Mi devas scii, per kio mi laboras, unue identigu ilin!',
+    identify: 'Mi devas scii, pri kio mi laboras, unue identigu ilin!',
     cursed: 'Mi ne laboras pri malbenitaj aĵoj!',
     junk: 'Ĝi estas rubaĵo, la kvalito estas tro malbona!',
     cannotReforge: 'Mi ne povas reforĝi ĉi tiujn aĵojn!',
@@ -32,7 +32,7 @@ export default {
   },
   Ghost: {
     name: 'trista fantomino',
-    defenseVerb: 'evitite',
+    defenseVerb: 'evitita',
     desc: 'La fantomino estas preskaŭ nevidebla. Ŝi aspektas kiel senforma punkto de lumeto kun ĉagrenplena vizaĝo.',
     rose1:
       'Saluton, aventuristo… Iam mi estis kiel vi – forta kaj memfida… Kaj nun mi estas morta… Sed mi ne povas forlasi ĉi tiun lokon… Ne antaŭ ol mi rehavos mian _sekigitan rozon_… Ĝi estas tre grava por mi… Iu monstro ŝtelis ĝin de mia korpo…',
@@ -54,7 +54,7 @@ export default {
   },
   Imp: {
     name: 'ambicia koboldo',
-    defenseVerb: 'evitite',
+    defenseVerb: 'evitita',
     desc: 'Koboldoj estas malgrandaj demonoj. Ili elstaras nek pro sia forto nek pro magia talento, sed ili estas sufiĉe inteligentaj kaj societemaj. Multaj koboldoj preferas vivi inter ne-demonoj.',
     golems1:
       'Ĉu vi estas aventuristo? Mi amas aventuristojn! Oni ĉiam povas fidi ilin, se io devas esti mortigita. Ĉu ne? Kontraŭ rekompenco, kompreneble ;)\nMiakaze mortigendaj estas _golemoj_. Vidu, mi intencas komenci etan komercon ĉi tie, sed tiuj stultaj golemoj estas malbonaj por la komerco! Estas tre malfacile negoci kun vagantaj buloj de granito, fulmo ilin frapu! Do bonvolu mortigi… ni diru _6 el ili_, kaj la rekompenco estas via.',
@@ -91,7 +91,7 @@ export default {
   },
   Wandmaker: {
     name: 'maljuna vergisto',
-    defenseVerb: 'sorbite',
+    defenseVerb: 'sorbita',
     desc: 'Ĉi tiu maljuna sed ankoraŭ vigla sinjoro havas iom konfuzitan mienon. Lin protektas magia ŝildo.',
     message:
       'Ho, mi vidas, ke vi sukcesis! Mi esperas, ke tio ne tro ĝenis vin. Kiel mi promesis, vi povas elekti unu el miaj altkvalitaj vergoj.',

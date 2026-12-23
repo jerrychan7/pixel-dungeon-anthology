@@ -10,7 +10,7 @@ export default {
     examinePrompt: 'Elektu ĉelon por ekzameni',
     label: 'Ilobreto',
     wait: 'Atendi',
-    search: 'priserĉi',
+    search: 'Priserĉi',
     examine: 'Ekzameni',
     inventory: 'Dorsosako',
   },

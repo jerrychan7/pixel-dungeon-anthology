@@ -7,7 +7,11 @@ export default {
   'Toolbar.examinePrompt': { own: '自译，未经母语者审校' },
   'Toolbar.label': { own: '自译，未经母语者审校' },
   'Toolbar.wait': ['shattered', 'windows.wndkeybindings.wait'],
-  'Toolbar.search': ['shattered', 'actors.hero.hero.search'],
+  'Toolbar.search': {
+    from: ['shattered', 'actors.hero.hero.search'],
+    edits: [['p', 'P']],
+    reason: '对照英文复查后修改：术语、语法或正字法',
+  },
   'Toolbar.examine': ['shattered', 'scenes.gamescene.examine'],
   'Toolbar.inventory': ['shattered', 'windows.wndkeybindings.inventory'],
   'QuickSlot.selectItem': { own: '自译，未经母语者审校' },

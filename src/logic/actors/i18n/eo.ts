@@ -14,7 +14,7 @@ export default {
     hit: '{attacker} → {defender}: trafo',
     kill: '{name} mortigis vin…',
     defeat: '{attacker} → {defender}: venko',
-    dodged: 'evitite',
+    dodged: 'evitita',
     poisoned: 'venenita',
     amok: 'murdemo',
     slowed: 'malrapidigata',

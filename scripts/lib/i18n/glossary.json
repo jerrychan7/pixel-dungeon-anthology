@@ -1619,7 +1619,7 @@
         "es": ["nudillera"],
         "pt-BR": ["Soco Inglês"],
         "be": ["кастэт"],
-        "eo": ["boksringo"]
+        "eo": ["pugningo"]
       }
     },
     {
@@ -3147,7 +3147,7 @@
         "es": ["piedra pesada"],
         "pt-BR": ["pedra de amolar"],
         "be": ["грузік"],
-        "eo": ["balancoŝtono"]
+        "eo": ["ekvilibroŝtono"]
       },
       "replaces": {
         "zh-Hans": ["强化石"]
@@ -3663,7 +3663,7 @@
         "es": ["puño podrido"],
         "pt-BR": ["punho pútrido"],
         "be": ["гнілы кулак"],
-        "eo": ["putriga pugno"]
+        "eo": ["putranta pugno"]
       }
     },
     {

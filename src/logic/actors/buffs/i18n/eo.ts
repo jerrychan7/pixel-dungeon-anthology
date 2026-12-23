@@ -20,7 +20,7 @@ export default {
     name: 'blindumita',
   },
   Burning: {
-    burnsUp: '{item} ekflamis!',
+    burnsUp: '{item} forbrulis!',
     death: 'Vi flamadis ĝis la morto…',
     name: 'brulanta',
   },
@@ -63,7 +63,7 @@ export default {
     name: 'mensvido',
   },
   Ooze: {
-    killed: '{name} mortigis vin…',
+    killed: 'Vi mortis {name}…',
     name: 'mordata per acido',
   },
   Paralysis: {

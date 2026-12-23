@@ -35,7 +35,7 @@ export default {
     returning: 'Revenado',
     falling: 'Falado!',
     fileNotFound: 'Dosiero ne trovita. Ial.',
-    error: 'Io misiris...',
+    error: 'Io misiris…',
   },
   RankingsScene: {
     title: 'Plej bonaj rezultoj',

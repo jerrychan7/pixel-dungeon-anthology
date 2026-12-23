@@ -4,12 +4,20 @@ import type { TranslationSources } from '@shared/i18n';
 import type { en } from './en';
 
 export default {
-  'Scroll.blinded': ['shattered', 'items.scrolls.scroll.blinded'],
+  'Scroll.blinded': {
+    from: ['shattered', 'items.scrolls.scroll.blinded'],
+    edits: [['m ', 'm vi estas ']],
+    reason: '对照英文复查后修改：dum 后面要接从句',
+  },
   'Scroll.unknownName': { own: '自译，未经母语者审校' },
   'Scroll.unknownInfo': { own: '自译，未经母语者审校' },
   'InventoryScroll.warning': { own: '自译，未经母语者审校' },
   'InventoryScroll.yes': ['shattered', 'items.scrolls.inventoryscroll.yes'],
-  'InventoryScroll.no': ['shattered', 'items.scrolls.inventoryscroll.no'],
+  'InventoryScroll.no': {
+    from: ['shattered', 'items.scrolls.inventoryscroll.no'],
+    edits: [['vol', 'opini']],
+    reason: '对照英文复查后修改：术语、语法或正字法',
+  },
   'InventoryScroll.title': ['shattered', 'items.quest.escapecrystal.prompt'],
   'ScrollOfChallenge.name': { own: '自译，未经母语者审校' },
   'ScrollOfChallenge.roar': { own: '自译，未经母语者审校' },
@@ -60,7 +68,11 @@ export default {
   'ScrollOfUpgrade.name': ['shattered', 'items.scrolls.scrollofupgrade.name'],
   'ScrollOfUpgrade.title': { own: '自译，未经母语者审校' },
   'ScrollOfUpgrade.info': { own: '自译，未经母语者审校' },
-  'ScrollOfWipeOut.blinded': ['shattered', 'items.scrolls.scroll.blinded'],
+  'ScrollOfWipeOut.blinded': {
+    from: ['shattered', 'items.scrolls.scroll.blinded'],
+    edits: [['m ', 'm vi estas ']],
+    reason: '对照英文复查后修改：dum 后面要接从句',
+  },
   'ScrollOfWipeOut.name': { own: '自译，未经母语者审校' },
   'ScrollOfWipeOut.info': { own: '自译，未经母语者审校' },
 } satisfies TranslationSources<typeof en>;
