@@ -2,7 +2,7 @@ import { fileURLToPath } from 'node:url';
 import solid from '@solidjs/vite-plugin';
 import { defineConfig } from 'vitest/config';
 import { fullReload } from './scripts/full-reload.ts';
-import { lanAccess } from './scripts/lan-access.plugin.ts';
+import { deniedPaths, lanAccess } from './scripts/lan-access.plugin.ts';
 import { languages } from './scripts/languages.ts';
 import { generatedAssets } from './scripts/generated-assets.plugin.ts';
 import { atlas } from './scripts/lib/generated-assets/atlas.ts';
@@ -46,6 +46,8 @@ export default defineConfig({
     port: 5173,
     // 覆盖率报告是 pnpm run coverage 生成的网页，重新生成时不该让开发中的页面跟着刷新。
     watch: { ignored: ['**/coverage/**'] },
+    // 局域网里的设备也能打开开发服务器，不进版本库的文件不给它读。
+    fs: { deny: deniedPaths(fileURLToPath(new URL('.', import.meta.url))) },
   },
   build: {
     // 产物只保留 ES2024 及以后的语法，更老的语法不再转译。

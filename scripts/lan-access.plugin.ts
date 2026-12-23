@@ -1,4 +1,4 @@
-// 开发服务器和预览服务器启动后，在本机每个局域网 IPv4 地址的同一端口上接 https，原样转给本机的 http 服务。新写的。
+// 开发服务器和预览服务器启动后，在本机每个局域网 IPv4 地址的同一端口上接 https，原样转给本机的 http 服务。
 //
 // 为什么要 https：存档要用 navigator.locks，http 的局域网网址不是安全环境，浏览器不提供它。
 // 为什么不让 Vite 自己开 https：玩家的存档跟着网址走，本机的 http://localhost:5173 不能换。
@@ -7,8 +7,16 @@
 
 import { execFileSync } from 'node:child_process';
 import { createPrivateKey, X509Certificate } from 'node:crypto';
-import { chmodSync, mkdirSync, mkdtempSync, readFileSync, renameSync } from 'node:fs';
-import { rmSync, writeFileSync } from 'node:fs';
+import {
+  chmodSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  realpathSync,
+  renameSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
 import { connect, type AddressInfo, type Socket } from 'node:net';
 import { networkInterfaces, type NetworkInterfaceInfo } from 'node:os';
 import { join } from 'node:path';
@@ -18,7 +26,53 @@ import type { Logger, Plugin } from 'vite';
 /** 证书和私钥放在项目根目录下的这个目录里，.gitignore 的 *.ignore 让它不进版本库。 */
 export const CERT_DIRECTORY = '.lan-cert.ignore';
 
+/** Vite 8.4.4 默认不给读的文件。设置 server.fs.deny 会整个换掉默认值，所以要一起写上。 */
+export const VITE_DEFAULT_DENY = [
+  '.env',
+  '.env.*',
+  '*.{crt,pem,key,p12,pfx,cer,der}',
+  '.npmrc',
+  '.yarnrc.yml',
+  '**/.git/**',
+];
+
+/**
+ * server.fs.deny 的值：Vite 默认的几条，加上项目里不进版本库的文件和目录（node_modules 要经网址读，不挡）。
+ * 这几条从项目根目录起匹配：项目本身放在名字以 .ignore 结尾的目录里时（例如 plans.ignore/ 下的独立检出），
+ * 不会把整个项目挡掉。
+ */
+export function deniedPaths(root: string): string[] {
+  // Vite 按解析掉符号链接以后的根目录找文件，匹配串也要用它。
+  const base = realpathSync(root)
+    .replaceAll('\\', '/')
+    .replace(/\/$/, '')
+    .replace(/[()[\]{}*?!+@|]/g, '\\$&');
+  return [
+    ...VITE_DEFAULT_DENY,
+    ...[
+      '**/*.ignore',
+      '**/*.ignore/**',
+      '**/*.ignore.*',
+      '**/*.ignore.*/**',
+      '**/.claude/**',
+      '**/.vitest/**',
+      '**/*.tsbuildinfo',
+      '.vscode/settings.json',
+      'coverage/**',
+      'dist/**',
+    ].map((pattern) => `${base}/${pattern}`),
+  ];
+}
+
 type Interfaces = NodeJS.Dict<NetworkInterfaceInfo[]>;
+
+/** 10/8、172.16/12、192.168/16。 */
+function isPrivate(address: string): boolean {
+  return /^(?:10\.|192\.168\.|172\.(?:1[6-9]|2\d|3[01])\.)/.test(address);
+}
+
+/** 重新生成证书时，连同以前的地址最多写这么多个。 */
+const MAX_ADDRESSES = 8;
 
 /** 10/8、172.16/12、192.168/16 三个私有网段里的 IPv4 地址。 */
 export function privateAddresses(interfaces: Interfaces): string[] {
@@ -26,7 +80,7 @@ export function privateAddresses(interfaces: Interfaces): string[] {
     .flatMap((list) => list ?? [])
     .filter((info) => info.family === 'IPv4' && !info.internal)
     .map((info) => info.address)
-    .filter((address) => /^(?:10\.|192\.168\.|172\.(?:1[6-9]|2\d|3[01])\.)/.test(address));
+    .filter(isPrivate);
   return [...new Set(found)].toSorted();
 }
 
@@ -51,14 +105,35 @@ function readCertificate(directory: string, addresses: string[]): Certificate | 
   }
 }
 
-/** 读出能用的证书，没有就用 openssl 生成一份。失败时抛错。 */
+/** 已有证书里写着的私有网段地址，不管证书还能不能用。 */
+function previousAddresses(directory: string): string[] | null {
+  try {
+    const { subjectAltName } = new X509Certificate(readFileSync(join(directory, 'cert.pem')));
+    return [...(subjectAltName ?? '').matchAll(/IP Address:([\d.]+)/g)]
+      .map((match) => match[1] ?? '')
+      .filter(isPrivate);
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * 读出能用的证书，没有就用 openssl 生成一份。失败时抛错。
+ * replaced 表示原来有一份证书、这次换掉了，浏览器要重新选一次“继续访问”。
+ * 新证书连旧证书里的私有地址一起写，在几个网络之间来回换时不用每次重新生成。
+ */
 export function ensureCertificate(
   directory: string,
   addresses: string[],
   openssl = 'openssl',
-): Certificate {
+): Certificate & { readonly replaced: boolean } {
   const existing = readCertificate(directory, addresses);
-  if (existing !== null) return existing;
+  if (existing !== null) return { ...existing, replaced: false };
+  const previous = previousAddresses(directory);
+  const listed = [...new Set([...addresses, ...(previous ?? [])])].slice(
+    0,
+    Math.max(MAX_ADDRESSES, addresses.length),
+  );
 
   mkdirSync(directory, { recursive: true, mode: 0o700 });
   chmodSync(directory, 0o700);
@@ -79,7 +154,7 @@ export function ensureCertificate(
         '[extensions]',
         'basicConstraints = critical, CA:FALSE',
         'extendedKeyUsage = serverAuth',
-        `subjectAltName = ${addresses.map((address) => `IP:${address}`).join(', ')}`,
+        `subjectAltName = ${listed.map((address) => `IP:${address}`).join(', ')}`,
         '',
       ].join('\n'),
     );
@@ -88,21 +163,29 @@ export function ensureCertificate(
     writeFileSync(key, '', { mode: 0o600 });
     execFileSync(
       openssl,
-      ['req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-sha256', '-days', '825'].concat([
+      [
+        'req',
+        '-x509',
+        '-newkey',
+        'rsa:2048',
+        '-nodes',
+        '-sha256',
+        '-days',
+        '825',
         '-config',
         config,
         '-keyout',
         key,
         '-out',
         cert,
-      ]),
+      ],
       { stdio: 'pipe', timeout: 30_000 },
     );
     chmodSync(key, 0o600);
     const result = { key: readFileSync(key), cert: readFileSync(cert) };
     renameSync(key, join(directory, 'key.pem'));
     renameSync(cert, join(directory, 'cert.pem'));
-    return result;
+    return { ...result, replaced: previous !== null };
   } finally {
     rmSync(temporary, { recursive: true, force: true });
   }
@@ -142,15 +225,22 @@ interface Listener {
   listening: boolean;
 }
 
+export interface LanEvents {
+  /** 收到要告诉使用者的话。 */
+  report(message: string): void;
+  /** 地址后来变化、多出新网址时调用。 */
+  announce?(url: string): void;
+  /** 为局域网来的连接向本机服务开了一条连接，localPort 是这条连接在本机这一头的端口。 */
+  connected?(localPort: number): void;
+}
+
 /**
  * 把局域网地址上 target.port 端口的 https 连接转给 target。
- * report 收到要告诉使用者的话；announce 在地址后来变化、多出新网址时调用。
  */
 export function forwardFromLan(
   target: { host: string; port: number },
   options: LanOptions,
-  report: (message: string) => void,
-  announce: (url: string) => void = () => {},
+  events: LanEvents,
 ): LanForwarder {
   const read = options.addresses ?? (() => privateAddresses(networkInterfaces()));
   const listeners = new Map<string, Listener>();
@@ -159,7 +249,7 @@ export function forwardFromLan(
   const say = (message: string): void => {
     if (said.has(message)) return;
     said.add(message);
-    report(message);
+    events.report(message);
   };
   const url = (address: string): string =>
     `https://${address.includes(':') ? `[${address}]` : address}:${target.port}/`;
@@ -180,6 +270,8 @@ export function forwardFromLan(
     const sockets = new Set<Socket>();
     const server = createServer({ key, cert }, (client) => {
       const upstream = connect(target.port, target.host);
+      // 这个回调比下面 pipe 写入的数据先处理，本机服务读到请求时端口已经记下。
+      upstream.once('connect', () => events.connected?.(upstream.localPort ?? 0));
       client.on('error', () => upstream.destroy());
       upstream.on('error', () => client.destroy());
       client.on('close', () => upstream.destroy());
@@ -205,7 +297,7 @@ export function forwardFromLan(
       });
       server.listen(target.port, address, () => {
         listener.listening = true;
-        if (started) announce(url(address));
+        if (started) events.announce?.(url(address));
         resolve();
       });
     });
@@ -225,7 +317,7 @@ export function forwardFromLan(
     if (addresses.every((address) => listeners.has(address))) return Promise.resolve();
     if (failed === addresses.join()) return Promise.resolve();
 
-    let next: Certificate;
+    let next: Certificate & { readonly replaced: boolean };
     try {
       next = ensureCertificate(options.directory, addresses, options.openssl);
     } catch (error) {
@@ -237,9 +329,12 @@ export function forwardFromLan(
       );
       return Promise.resolve();
     }
+    failed = null;
     if (certificate !== null && !certificate.cert.equals(next.cert)) {
       for (const { server } of listeners.values()) server.setSecureContext(next);
-      report('本机地址变了，证书已重新生成，浏览器会再提示一次证书不受信任。');
+    }
+    if (next.replaced) {
+      events.report('本机地址变了或旧证书不能用了，证书已重新生成，浏览器会再提示一次不受信任。');
     }
     certificate = next;
     return Promise.all(
@@ -266,12 +361,19 @@ export function forwardFromLan(
 interface ViteServer {
   readonly httpServer: {
     address(): AddressInfo | string | null;
+    on(event: 'connection', listener: (socket: Socket) => void): unknown;
     once(event: 'listening' | 'close', listener: () => void): unknown;
   } | null;
   printUrls(): void;
 }
 
-function attach(server: ViteServer, logger: Logger, options: LanOptions): void {
+/** fromLan 里放局域网转来的连接在本机这一头的端口。 */
+function attach(
+  server: ViteServer,
+  logger: Logger,
+  options: LanOptions,
+  fromLan: Set<number>,
+): void {
   const { httpServer } = server;
   if (httpServer === null) return;
   const line = (url: string): string => `  ➜  Network: ${url}`;
@@ -282,20 +384,30 @@ function attach(server: ViteServer, logger: Logger, options: LanOptions): void {
     if (printed) logger.warn(`  ${message}`);
     else pending.push(message);
   };
+  const flush = (): void => {
+    printed = true;
+    for (const message of pending.splice(0)) report(message);
+  };
   let forwarder: LanForwarder | null = null;
+  // 端口要等本机服务这一头的连接关掉才删：局域网那一头可能发完请求立刻断开。
+  httpServer.on('connection', (socket) => {
+    const { remotePort } = socket;
+    socket.once('close', () => fromLan.delete(remotePort ?? 0));
+  });
   httpServer.once('listening', () => {
     const address = httpServer.address();
     // 只在 Vite 监听本机回环地址时开。用了 --host 时 Vite 自己已经对外了。
     if (address === null || typeof address === 'string') return;
     if (address.address !== '127.0.0.1' && address.address !== '::1') return;
-    forwarder = forwardFromLan(
-      { host: address.address, port: address.port },
-      options,
+    forwarder = forwardFromLan({ host: address.address, port: address.port }, options, {
       report,
-      (url) => {
+      announce: (url) => {
         logger.info(line(url));
       },
-    );
+      connected: (port) => fromLan.add(port),
+    });
+    // 改配置或按 r 重启后网址没变时，Vite 不再打印地址列表，存着的话过一会自己说出来。
+    void forwarder.ready.then(() => setTimeout(flush, 100));
   });
   httpServer.once('close', () => forwarder?.close());
 
@@ -310,28 +422,39 @@ function attach(server: ViteServer, logger: Logger, options: LanOptions): void {
           '     局域网地址第一次打开会提示证书不受信任，选“继续访问”。不想开放时设环境变量 PD_LAN=off。',
         );
       }
-      printed = true;
-      for (const message of pending.splice(0)) report(message);
+      flush();
     });
   };
 }
 
-/** root 是项目根目录。 */
-export function lanAccess(root: string): Plugin {
-  const options = { directory: join(root, CERT_DIRECTORY) };
+/** root 是项目根目录。overrides 给测试用。 */
+export function lanAccess(root: string, overrides: Partial<LanOptions> = {}): Plugin {
+  const options = { directory: join(root, CERT_DIRECTORY), ...overrides };
   // 测试工具也用 Vite 的服务器，不该因此对局域网开放。
   const enabled = (): boolean => process.env.PD_LAN !== 'off' && process.env.VITEST === undefined;
   return {
     name: 'lan-access',
     configureServer(server) {
       // Vite 配了 https 时，转过去的明文它不认。
-      if (enabled() && server.config.server.https === undefined) {
-        attach(server, server.config.logger, options);
-      }
+      if (!enabled() || server.config.server.https !== undefined) return;
+      const fromLan = new Set<number>();
+      // /__open-in-editor 能让这台电脑的编辑器打开任意文件，局域网来的请求一律不给。
+      // 按连接的端口认，不按 Host 请求头认（可以伪造）。这里挂的中间件排在 Vite 自带的那个前面。
+      server.middlewares.use((request, response, next) => {
+        const port = request.socket.remotePort;
+        const lan = port === undefined || fromLan.has(port);
+        if (lan && /__open-in-editor/i.test(request.url ?? '')) {
+          response.statusCode = 403;
+          response.end('局域网访问不能打开本机的编辑器。');
+          return;
+        }
+        next();
+      });
+      attach(server, server.config.logger, options, fromLan);
     },
     configurePreviewServer(server) {
       if (enabled() && server.config.preview.https === undefined) {
-        attach(server, server.config.logger, options);
+        attach(server, server.config.logger, options, new Set());
       }
     },
   };
