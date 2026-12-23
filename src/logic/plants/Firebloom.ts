@@ -1,5 +1,6 @@
 // 对应 [Firebloom.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/plants/Firebloom.java#Firebloom,TXT_DESC,activate,desc,Seed)。
 
+import { t } from '@logic/plants/i18n';
 import type { Char } from '@logic/actors/Char';
 import { ItemSpriteSheet } from '@content/ItemSpriteSheet';
 import { Blob } from '@logic/actors/blobs/Blob';
@@ -11,13 +12,14 @@ import { notify } from '@logic/outside';
 import { Plant, PlantSeed } from '@logic/plants/Plant';
 import { at } from '@shared/at';
 
-const TXT_DESC = 'When something touches a Firebloom, it bursts into flames.';
+const NAME = () => t('Firebloom.name');
+const SEED_NAME = () => t('Plant.seedOf', { plant: NAME() });
 
 export class Firebloom extends Plant {
   constructor() {
     super();
     this.image = 0;
-    this.plantName = 'Firebloom';
+    this.plantNameText = NAME;
   }
 
   override activate(ch: Char | null): void {
@@ -37,16 +39,16 @@ export class Firebloom extends Plant {
   }
 
   override desc(): string {
-    return TXT_DESC;
+    return t('Firebloom.desc');
   }
 }
 
 export class FirebloomSeed extends PlantSeed {
   constructor() {
     super();
-    this.plantName = 'Firebloom';
+    this.plantNameText = NAME;
 
-    this.nameValue = `seed of ${this.plantName}`;
+    this.nameText = SEED_NAME;
     this.imageValue = ItemSpriteSheet.SEED_FIREBLOOM;
 
     this.plantClass = Firebloom;
@@ -54,6 +56,6 @@ export class FirebloomSeed extends PlantSeed {
   }
 
   override desc(): string {
-    return TXT_DESC;
+    return t('Firebloom.desc');
   }
 }

@@ -1,5 +1,6 @@
 // 对应 [Icecap.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/plants/Icecap.java#Icecap,TXT_DESC,activate,desc,Seed)。
 
+import { t } from '@logic/plants/i18n';
 import type { Char } from '@logic/actors/Char';
 import { ItemSpriteSheet } from '@content/ItemSpriteSheet';
 import { Fire } from '@logic/actors/blobs/Fire';
@@ -12,14 +13,14 @@ import { Plant, PlantSeed } from '@logic/plants/Plant';
 import { at } from '@shared/at';
 import { BArray } from '@shared/BArray';
 
-const TXT_DESC =
-  'Upon touching an Icecap excretes a pollen, which freezes everything in its vicinity.';
+const NAME = () => t('Icecap.name');
+const SEED_NAME = () => t('Plant.seedOf', { plant: NAME() });
 
 export class Icecap extends Plant {
   constructor() {
     super();
     this.image = 1;
-    this.plantName = 'Icecap';
+    this.plantNameText = NAME;
   }
 
   override activate(ch: Char | null): void {
@@ -38,16 +39,16 @@ export class Icecap extends Plant {
   }
 
   override desc(): string {
-    return TXT_DESC;
+    return t('Icecap.desc');
   }
 }
 
 export class IcecapSeed extends PlantSeed {
   constructor() {
     super();
-    this.plantName = 'Icecap';
+    this.plantNameText = NAME;
 
-    this.nameValue = `seed of ${this.plantName}`;
+    this.nameText = SEED_NAME;
     this.imageValue = ItemSpriteSheet.SEED_ICECAP;
 
     this.plantClass = Icecap;
@@ -55,6 +56,6 @@ export class IcecapSeed extends PlantSeed {
   }
 
   override desc(): string {
-    return TXT_DESC;
+    return t('Icecap.desc');
   }
 }

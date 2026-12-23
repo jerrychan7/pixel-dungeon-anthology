@@ -1,5 +1,6 @@
 // 对应 [Earthroot.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/plants/Earthroot.java#Earthroot,TXT_DESC,activate,desc,Seed,Armor,STEP,pos,level,attachTo,act,absorb,icon,toString,POS,LEVEL,storeInBundle,restoreFromBundle)。
 
+import { t } from '@logic/plants/i18n';
 import type { Char } from '@logic/actors/Char';
 import type { Bundle } from '@logic/Bundlable';
 import { BuffIcon } from '@content/BuffIcon';
@@ -11,14 +12,14 @@ import { notify } from '@logic/outside';
 import { Plant, PlantSeed } from '@logic/plants/Plant';
 import { at } from '@shared/at';
 
-const TXT_DESC =
-  'When a creature touches an Earthroot, its roots create a kind of natural armor around it.';
+const NAME = () => t('Earthroot.name');
+const SEED_NAME = () => t('Plant.seedOf', { plant: NAME() });
 
 export class Earthroot extends Plant {
   constructor() {
     super();
     this.image = 5;
-    this.plantName = 'Earthroot';
+    this.plantNameText = NAME;
   }
 
   override activate(ch: Char | null): void {
@@ -42,16 +43,16 @@ export class Earthroot extends Plant {
   }
 
   override desc(): string {
-    return TXT_DESC;
+    return t('Earthroot.desc');
   }
 }
 
 export class EarthrootSeed extends PlantSeed {
   constructor() {
     super();
-    this.plantName = 'Earthroot';
+    this.plantNameText = NAME;
 
-    this.nameValue = `seed of ${this.plantName}`;
+    this.nameText = SEED_NAME;
     this.imageValue = ItemSpriteSheet.SEED_EARTHROOT;
 
     this.plantClass = Earthroot;
@@ -59,7 +60,7 @@ export class EarthrootSeed extends PlantSeed {
   }
 
   override desc(): string {
-    return TXT_DESC;
+    return t('Earthroot.desc');
   }
 }
 
@@ -108,7 +109,7 @@ export class EarthrootArmor extends Buff {
   }
 
   override toString(): string {
-    return 'Herbal armor';
+    return t('EarthrootArmor.name');
   }
 
   override storeInBundle(bundle: Bundle): void {

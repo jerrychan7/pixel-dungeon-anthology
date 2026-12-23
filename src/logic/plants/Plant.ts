@@ -1,6 +1,8 @@
 // 对应 [Plant.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/plants/Plant.java#Plant,plantName,image,pos,activate,wither,POS,restoreFromBundle,storeInBundle,desc,Seed,AC_PLANT,TXT_INFO,TIME_TO_PLANT,plantClass,alchemyClass,actions,onThrow,execute,couch,isUpgradable,isIdentified,price,info)。
 // 原版的 Plant.Seed 在这里叫 PlantSeed。
 
+import { indefinite } from '@shared/i18n';
+import { t } from '@logic/plants/i18n';
 import type { ItemCategory } from '@content/ItemCategory';
 import type { Char } from '@logic/actors/Char';
 import type { Hero } from '@logic/actors/hero/Hero';
@@ -16,12 +18,22 @@ import { LevelGrid } from '@logic/levels/LevelGrid';
 import { Terrain } from '@logic/levels/Terrain';
 import { notify, Random } from '@logic/outside';
 import { at, present } from '@shared/at';
-import { Utils } from '@shared/Utils';
 
 const POS = 'pos';
 
 export abstract class Plant implements Bundlable {
-  plantName = '';
+  // 和 Char 的名字一样：plantNameText 不是 null 时读的时候调用它取词。
+  private plantNameValue = '';
+  protected plantNameText: (() => string) | null = null;
+
+  get plantName(): string {
+    return this.plantNameText === null ? this.plantNameValue : this.plantNameText();
+  }
+
+  set plantName(value: string) {
+    this.plantNameValue = value;
+    this.plantNameText = null;
+  }
 
   // 图标编号。
   image = 0;
@@ -68,15 +80,24 @@ export abstract class Plant implements Bundlable {
   }
 }
 
-const TXT_INFO = 'Throw this seed to the place where you want to grow %s.\n\n%s';
-
 const TIME_TO_PLANT = 1;
 
 export abstract class PlantSeed extends Item {
   static readonly AC_PLANT = 'PLANT';
 
   protected plantClass: (new () => Plant) | null = null;
-  protected plantName = '';
+  // 同 Plant。
+  private plantNameValue = '';
+  protected plantNameText: (() => string) | null = null;
+
+  protected get plantName(): string {
+    return this.plantNameText === null ? this.plantNameValue : this.plantNameText();
+  }
+
+  protected set plantName(value: string) {
+    this.plantNameValue = value;
+    this.plantNameText = null;
+  }
 
   // 炼金得到的药水。null 表示随机一种。
   alchemyClass: (new () => Item) | null = null;
@@ -140,6 +161,6 @@ export abstract class PlantSeed extends Item {
   }
 
   override info(): string {
-    return Utils.format(TXT_INFO, Utils.indefinite(this.plantName), this.desc());
+    return t('Plant.info', { plant: indefinite(this.plantName), desc: String(this.desc()) });
   }
 }

@@ -1,5 +1,6 @@
 // 对应 [Rotberry.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/plants/Rotberry.java#Rotberry,TXT_DESC,activate,desc,Seed,collect)。
 
+import { t } from '@logic/plants/i18n';
 import type { Char } from '@logic/actors/Char';
 import type { Bag } from '@logic/items/bags/Bag';
 import { Assets } from '@content/Assets';
@@ -16,13 +17,14 @@ import { PotionOfStrength } from '@logic/items/potions/PotionOfStrength';
 import { notify } from '@logic/outside';
 import { Plant, PlantSeed } from '@logic/plants/Plant';
 
-const TXT_DESC = 'Berries of this shrub taste like sweet, sweet death.';
+const NAME = () => t('Rotberry.name');
+const SEED_NAME = () => t('Plant.seedOf', { plant: NAME() });
 
 export class Rotberry extends Plant {
   constructor() {
     super();
     this.image = 7;
-    this.plantName = 'Rotberry';
+    this.plantNameText = NAME;
   }
 
   override activate(ch: Char | null): void {
@@ -38,16 +40,16 @@ export class Rotberry extends Plant {
   }
 
   override desc(): string {
-    return TXT_DESC;
+    return t('Rotberry.desc');
   }
 }
 
 export class RotberrySeed extends PlantSeed {
   constructor() {
     super();
-    this.plantName = 'Rotberry';
+    this.plantNameText = NAME;
 
-    this.nameValue = `seed of ${this.plantName}`;
+    this.nameText = SEED_NAME;
     this.imageValue = ItemSpriteSheet.SEED_ROTBERRY;
 
     this.plantClass = Rotberry;
@@ -65,7 +67,7 @@ export class RotberrySeed extends PlantSeed {
         mob.beckon(Dungeon.hero.pos);
       }
 
-      GLog.w('The seed emits a roar that echoes throughout the dungeon!');
+      GLog.w(t('Rotberry.roar'));
       notify({
         kind: 'particles',
         at: { cell: Dungeon.hero.pos, part: 'center' },
@@ -80,6 +82,6 @@ export class RotberrySeed extends PlantSeed {
   }
 
   override desc(): string {
-    return TXT_DESC;
+    return t('Rotberry.desc');
   }
 }

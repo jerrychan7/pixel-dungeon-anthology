@@ -1,5 +1,6 @@
 // 对应 [Sungrass.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/plants/Sungrass.java#Sungrass,TXT_DESC,activate,desc,Seed,Health,STEP,pos,attachTo,act,icon,toString,POS,storeInBundle,restoreFromBundle)。
 
+import { t } from '@logic/plants/i18n';
 import type { Char } from '@logic/actors/Char';
 import type { Bundle } from '@logic/Bundlable';
 import { BuffIcon } from '@content/BuffIcon';
@@ -11,13 +12,14 @@ import { notify } from '@logic/outside';
 import { Plant, PlantSeed } from '@logic/plants/Plant';
 import { at } from '@shared/at';
 
-const TXT_DESC = "Sungrass is renowned for its sap's healing properties.";
+const NAME = () => t('Sungrass.name');
+const SEED_NAME = () => t('Plant.seedOf', { plant: NAME() });
 
 export class Sungrass extends Plant {
   constructor() {
     super();
     this.image = 4;
-    this.plantName = 'Sungrass';
+    this.plantNameText = NAME;
   }
 
   override activate(ch: Char | null): void {
@@ -39,16 +41,16 @@ export class Sungrass extends Plant {
   }
 
   override desc(): string {
-    return TXT_DESC;
+    return t('Sungrass.desc');
   }
 }
 
 export class SungrassSeed extends PlantSeed {
   constructor() {
     super();
-    this.plantName = 'Sungrass';
+    this.plantNameText = NAME;
 
-    this.nameValue = `seed of ${this.plantName}`;
+    this.nameText = SEED_NAME;
     this.imageValue = ItemSpriteSheet.SEED_SUNGRASS;
 
     this.plantClass = Sungrass;
@@ -56,7 +58,7 @@ export class SungrassSeed extends PlantSeed {
   }
 
   override desc(): string {
-    return TXT_DESC;
+    return t('Sungrass.desc');
   }
 }
 
@@ -89,7 +91,7 @@ export class SungrassHealth extends Buff {
   }
 
   override toString(): string {
-    return 'Herbal healing';
+    return t('SungrassHealth.name');
   }
 
   override storeInBundle(bundle: Bundle): void {

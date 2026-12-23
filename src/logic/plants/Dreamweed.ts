@@ -1,5 +1,6 @@
 // 对应 [Dreamweed.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/plants/Dreamweed.java#Dreamweed,TXT_DESC,activate,desc,Seed)。
 
+import { t } from '@logic/plants/i18n';
 import type { Char } from '@logic/actors/Char';
 import { ItemSpriteSheet } from '@content/ItemSpriteSheet';
 import { Blob } from '@logic/actors/blobs/Blob';
@@ -8,13 +9,14 @@ import { GameScene } from '@logic/GameScene';
 import { PotionOfInvisibility } from '@logic/items/potions/PotionOfInvisibility';
 import { Plant, PlantSeed } from '@logic/plants/Plant';
 
-const TXT_DESC = 'Upon touching a Dreamweed it secretes a glittering cloud of confusing gas.';
+const NAME = () => t('Dreamweed.name');
+const SEED_NAME = () => t('Plant.seedOf', { plant: NAME() });
 
 export class Dreamweed extends Plant {
   constructor() {
     super();
     this.image = 3;
-    this.plantName = 'Dreamweed';
+    this.plantNameText = NAME;
   }
 
   override activate(ch: Char | null): void {
@@ -26,16 +28,16 @@ export class Dreamweed extends Plant {
   }
 
   override desc(): string {
-    return TXT_DESC;
+    return t('Dreamweed.desc');
   }
 }
 
 export class DreamweedSeed extends PlantSeed {
   constructor() {
     super();
-    this.plantName = 'Dreamweed';
+    this.plantNameText = NAME;
 
-    this.nameValue = `seed of ${this.plantName}`;
+    this.nameText = SEED_NAME;
     this.imageValue = ItemSpriteSheet.SEED_DREAMWEED;
 
     this.plantClass = Dreamweed;
@@ -43,6 +45,6 @@ export class DreamweedSeed extends PlantSeed {
   }
 
   override desc(): string {
-    return TXT_DESC;
+    return t('Dreamweed.desc');
   }
 }

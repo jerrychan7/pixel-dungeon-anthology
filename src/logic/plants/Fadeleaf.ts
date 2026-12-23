@@ -1,5 +1,6 @@
 // 对应 [Fadeleaf.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/plants/Fadeleaf.java#Fadeleaf,TXT_DESC,activate,desc,Seed)。
 
+import { t } from '@logic/plants/i18n';
 import type { Char } from '@logic/actors/Char';
 import { ItemSpriteSheet } from '@content/ItemSpriteSheet';
 import { Dungeon } from '@logic/Dungeon';
@@ -9,14 +10,14 @@ import { notify } from '@logic/outside';
 import { Plant, PlantSeed } from '@logic/plants/Plant';
 import { at } from '@shared/at';
 
-const TXT_DESC =
-  'Touching a Fadeleaf will teleport any creature to a random place on the current level.';
+const NAME = () => t('Fadeleaf.name');
+const SEED_NAME = () => t('Plant.seedOf', { plant: NAME() });
 
 export class Fadeleaf extends Plant {
   constructor() {
     super();
     this.image = 6;
-    this.plantName = 'Fadeleaf';
+    this.plantNameText = NAME;
   }
 
   override activate(ch: Char | null): void {
@@ -46,16 +47,16 @@ export class Fadeleaf extends Plant {
   }
 
   override desc(): string {
-    return TXT_DESC;
+    return t('Fadeleaf.desc');
   }
 }
 
 export class FadeleafSeed extends PlantSeed {
   constructor() {
     super();
-    this.plantName = 'Fadeleaf';
+    this.plantNameText = NAME;
 
-    this.nameValue = `seed of ${this.plantName}`;
+    this.nameText = SEED_NAME;
     this.imageValue = ItemSpriteSheet.SEED_FADELEAF;
 
     this.plantClass = Fadeleaf;
@@ -63,7 +64,7 @@ export class FadeleafSeed extends PlantSeed {
   }
 
   override desc(): string {
-    return TXT_DESC;
+    return t('Fadeleaf.desc');
   }
 }
 

@@ -1,5 +1,6 @@
 // 对应 [Sorrowmoss.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/plants/Sorrowmoss.java#Sorrowmoss,TXT_DESC,activate,desc,Seed)。
 
+import { t } from '@logic/plants/i18n';
 import type { Char } from '@logic/actors/Char';
 import { ItemSpriteSheet } from '@content/ItemSpriteSheet';
 import { Buff } from '@logic/actors/buffs/Buff';
@@ -10,14 +11,14 @@ import { notify } from '@logic/outside';
 import { Plant, PlantSeed } from '@logic/plants/Plant';
 import { at } from '@shared/at';
 
-const TXT_DESC =
-  'A Sorrowmoss is a flower (not a moss) with razor-sharp petals, coated with a deadly venom.';
+const NAME = () => t('Sorrowmoss.name');
+const SEED_NAME = () => t('Plant.seedOf', { plant: NAME() });
 
 export class Sorrowmoss extends Plant {
   constructor() {
     super();
     this.image = 2;
-    this.plantName = 'Sorrowmoss';
+    this.plantNameText = NAME;
   }
 
   override activate(ch: Char | null): void {
@@ -39,16 +40,16 @@ export class Sorrowmoss extends Plant {
   }
 
   override desc(): string {
-    return TXT_DESC;
+    return t('Sorrowmoss.desc');
   }
 }
 
 export class SorrowmossSeed extends PlantSeed {
   constructor() {
     super();
-    this.plantName = 'Sorrowmoss';
+    this.plantNameText = NAME;
 
-    this.nameValue = `seed of ${this.plantName}`;
+    this.nameText = SEED_NAME;
     this.imageValue = ItemSpriteSheet.SEED_SORROWMOSS;
 
     this.plantClass = Sorrowmoss;
@@ -56,6 +57,6 @@ export class SorrowmossSeed extends PlantSeed {
   }
 
   override desc(): string {
-    return TXT_DESC;
+    return t('Sorrowmoss.desc');
   }
 }
