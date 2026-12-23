@@ -318,6 +318,8 @@
   top: calc(100% - var(--px) * 60);
   translate: -50% 0;
   width: max-content;
+  /* 内边距和边框算在宽度里面，长提示换行，不伸出屏幕两边。 */
+  box-sizing: border-box;
   max-width: 100%;
   display: flex;
   align-items: center;
