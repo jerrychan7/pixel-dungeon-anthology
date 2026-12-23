@@ -4,7 +4,11 @@ import type { TranslationSources } from '@shared/i18n';
 import type { en } from './en';
 
 export default {
-  'Hero.name': ['remixed', 'Hero_Name'],
+  'Hero.name': {
+    from: ['remixed', 'Hero_Name'],
+    edits: [['אתה', 'הדמות שלך']],
+    reason: '对照英文通读后改正语法和用词',
+  },
   'Hero.levelUp': { own: '自译，未经母语者审校' },
   'Hero.catchFire': {
     from: ['remixed', 'Hero_StaBurning'],
@@ -13,7 +17,7 @@ export default {
   },
   'Hero.paralysed': {
     from: ['remixed', 'Hero_StaParalysis'],
-    edits: [['אתה משותק!', 'שותקת!']],
+    edits: [['אתה משותק!', 'נתקפת שיתוק!']],
     reason: '改成不分性别、通顺的说法',
   },
   'Hero.poisoned': {
@@ -38,7 +42,7 @@ export default {
   'Hero.charmed': { own: '自译，未经母语者审校' },
   'Hero.crippled': {
     from: ['remixed', 'Hero_StaCripple'],
-    edits: [['אתה נכה!', 'הפכת לנכה!']],
+    edits: [['אתה נכה!', 'נפגעת ברגל, קשה לך ללכת!']],
     reason: '改成不分性别、通顺的说法',
   },
   'Hero.bleeding': {
@@ -46,7 +50,11 @@ export default {
     edits: [['אתה מדמם!', 'התחלת לדמם!']],
     reason: '改成不分性别、通顺的说法',
   },
-  'Hero.spinning': ['remixed', 'Hero_StaVertigo'],
+  'Hero.spinning': {
+    from: ['remixed', 'Hero_StaVertigo'],
+    edits: [['הכל מסתובב סביבך!', 'הכול מסתובב סביבך!']],
+    reason: '对照英文通读后改正语法和用词',
+  },
   'Hero.leave': { own: '自译，未经母语者审校' },
   'Hero.somethingElse': { own: '自译，未经母语者审校' },
   'Hero.lockedChest': { own: '自译，未经母语者审校' },

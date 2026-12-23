@@ -6,8 +6,8 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   Weapon: {
-    identify: 'صرت على دراية كافية بهذا الغرض ({item}) للتعرف عليه. إنه {result}.',
+    identify: 'صرت على دراية كافية بهذا الغرض ({item}) للتعرف عليه. النتيجة: {result}.',
     incompatible: 'تفاعل أنواع مختلفة من السحر أبطل التعويذة الموجودة على هذا السلاح!',
-    broken: '{item} (تالف) ⁦:{str}⁩',
+    broken: '{item} (تلف) ⁦:{str}⁩',
   },
 } satisfies Translation<typeof en, 'ar'>;

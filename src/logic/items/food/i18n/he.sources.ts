@@ -8,7 +8,16 @@ export default {
   'ChargrilledMeat.info': { own: '自译，未经母语者审校' },
   'Food.eaten': ['remixed', 'Food_Message'],
   'Food.name': { own: '自译，未经母语者审校' },
-  'Food.info': ['remixed', 'Ration_Info'],
+  'Food.info': {
+    from: ['remixed', 'Ration_Info'],
+    edits: [
+      [
+        'אין כאן שום דבר מפואר: בשר מיובש, כמה ביסקוויטים — דברים כאלה.',
+        'אין כאן שום דבר מפואר: בשר מיובש, כמה ביסקוויטים - דברים כאלה.',
+      ],
+    ],
+    reason: '对照英文改正拼写、标点和写法',
+  },
   'FrozenCarpaccio.name': { own: '自译，未经母语者审校' },
   'FrozenCarpaccio.invisible': { own: '自译，未经母语者审校' },
   'FrozenCarpaccio.harden': { own: '自译，未经母语者审校' },

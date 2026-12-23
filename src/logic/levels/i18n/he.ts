@@ -18,7 +18,7 @@ export default {
     exitName: 'יציאה מהקומה',
     embersName: 'גחלים',
     lockedDoorName: 'דלת נעולה',
-    pedestalName: 'כן',
+    pedestalName: 'הדום',
     barricadeName: 'מתרס',
     highGrassName: 'עשב גבוה',
     lockedExitName: 'יציאה נעולה מהקומה',
@@ -56,12 +56,12 @@ export default {
   },
   SewerLevel: {
     waterName: 'מים עכורים',
-    emptyDecoDesc: 'אזוב צהבהב ולח מכסה את הרצפה.',
+    emptyDecoDesc: 'טחב צהבהב ולח מכסה את הרצפה.',
     bookshelfDesc: 'כוננית הספרים גדושה בספרים זולים וחסרי תועלת. אולי היא תעלה באש?',
   },
   SewerBossLevel: {
     waterName: 'מים עכורים',
-    emptyDecoDesc: 'אזוב צהבהב ולח מכסה את הרצפה.',
+    emptyDecoDesc: 'טחב צהבהב ולח מכסה את הרצפה.',
   },
   PrisonLevel: {
     waterName: 'מים כהים וקרים.',
@@ -73,7 +73,7 @@ export default {
     emptyDecoDesc: 'יש כתמי דם ישנים על הרצפה.',
   },
   CavesLevel: {
-    grassName: 'אזוב זוהר',
+    grassName: 'טחב זוהר',
     highGrassName: 'פטריות זוהרות',
     waterName: 'מים קרים כקרח.',
     entranceDesc: 'הסולם מוליך למעלה, אל הקומה שמעל.',
@@ -83,7 +83,7 @@ export default {
     bookshelfDesc: 'מי צריך כוננית ספרים במערה?',
   },
   CavesBossLevel: {
-    grassName: 'אזוב זוהר',
+    grassName: 'טחב זוהר',
     highGrassName: 'פטריות זוהרות',
     waterName: 'מים קרים כקרח.',
     entranceDesc: 'הסולם מוליך למעלה, אל הקומה שמעל.',

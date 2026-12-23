@@ -62,7 +62,7 @@ export default {
     edits: [
       [
         'אאורה קסומה חזקה הנמצאת כאן מונעת ממך להשתמש במגדלור של לויד!',
-        'הילה קסומה חזקה במקום הזה מונעת את השימוש במגדלור של לויד!',
+        'הילה קסומה חזקה במקום הזה מונעת את השימוש במשואה של לויד!',
       ],
     ],
     reason: '对照英文通读后改正语法和用词',
@@ -102,12 +102,16 @@ export default {
   'Weightstone.accurate': { own: '自译，未经母语者审校' },
   'Weightstone.choice': {
     from: ['remixed', 'Weightstone_WndChoice'],
-    edits: [['איך תרצה לאזן את ה-%s שלך?', 'איך לאזן את {item}?']],
+    edits: [['איך תרצה לאזן את ה-%s שלך?', 'איך לאזן את הנשק? ({item})']],
     reason: '改成不分性别、通顺的说法',
   },
   'Weightstone.forSpeed': { own: '自译，未经母语者审校' },
   'Weightstone.forAccuracy': { own: '自译，未经母语者审校' },
-  'Weightstone.cancel': ['remixed', 'Weightstone_WndCancel'],
+  'Weightstone.cancel': {
+    from: ['remixed', 'Weightstone_WndCancel'],
+    edits: [['לא נורא', 'לא משנה']],
+    reason: 'לא נורא 是“没什么大不了”，不是取消',
+  },
   'Weightstone.name': ['remixed', 'Weightstone_Name'],
   'Weightstone.info': {
     from: ['remixed', 'Weightstone_Info'],
@@ -124,7 +128,11 @@ export default {
   'Trade.sell': { own: '自译，未经母语者审校' },
   'Trade.sellOne': { own: '自译，未经母语者审校' },
   'Trade.sellAll': { own: '自译，未经母语者审校' },
-  'Trade.cancel': ['remixed', 'Weightstone_WndCancel'],
+  'Trade.cancel': {
+    from: ['remixed', 'Weightstone_WndCancel'],
+    edits: [['לא נורא', 'לא משנה']],
+    reason: 'לא נורא 是“没什么大不了”，不是取消',
+  },
   'Trade.sold': { own: '自译，未经母语者审校' },
   'Trade.bought': { own: '自译，未经母语者审校' },
   'Trade.selectItem': { own: '自译，未经母语者审校' },

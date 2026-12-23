@@ -19,7 +19,7 @@ export default {
     name: 'عمى',
   },
   Burning: {
-    burnsUp: '{item}: يحترق!',
+    burnsUp: 'التهمت النار غرضًا: {item}!',
     death: 'احترقت حتى الموت...',
     name: 'احتراق',
   },
@@ -27,11 +27,11 @@ export default {
     name: 'افتتان',
   },
   Combo: {
-    hit: 'سلسلة من {count} ضربة!',
+    hit: 'ضربات متتالية: {count}!',
     name: 'سلسلة ضربات',
   },
   Cripple: {
-    name: 'إعاقة',
+    name: 'عرج',
   },
   Frost: {
     name: 'تجمد',
@@ -85,7 +85,7 @@ export default {
     name: 'تباطؤ',
   },
   SnipersMark: {
-    name: 'تحت مرمى القناص',
+    name: 'تحت مرمى القناصة',
   },
   Terror: {
     name: 'رعب',

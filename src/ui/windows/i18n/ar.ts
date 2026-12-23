@@ -99,7 +99,7 @@ export default {
     scaleUp: 'تكبير واجهة المستخدم',
     immersive: 'وضع الغمر',
     brightness: 'الإضاءة',
-    quickslot: 'الفتحة السريعة الثانية',
+    quickslot: 'الخانة السريعة الثانية',
     music: 'الموسيقى',
     sound: 'المؤثرات الصوتية',
   },

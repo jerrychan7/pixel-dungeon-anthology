@@ -19,7 +19,11 @@ export default {
     reason: '对照英文通读后改正语法和用词',
   },
   'Combo.name': ['remixed', 'ComboBuff_Name'],
-  'Cripple.name': ['remixed', 'CrippleBuff_Name'],
+  'Cripple.name': {
+    from: ['remixed', 'CrippleBuff_Name'],
+    edits: [['נכה', 'צליעה']],
+    reason: 'נכה 是“残疾人”，冒犯，实际只是减速',
+  },
   'Frost.name': ['remixed', 'FrostBuff_Name'],
   'Fury.name': ['remixed', 'FuryBuff_Name'],
   'GasesImmunity.name': { own: '自译，未经母语者审校' },
@@ -48,5 +52,9 @@ export default {
   'SnipersMark.name': { own: '自译，未经母语者审校' },
   'Terror.name': { own: '自译，未经母语者审校' },
   'Vertigo.name': { own: '自译，未经母语者审校' },
-  'Weakness.name': ['remixed', 'WeaknessBuff_Name'],
+  'Weakness.name': {
+    from: ['remixed', 'WeaknessBuff_Name'],
+    edits: [['נחלש', 'מוחלש']],
+    reason: '对照英文通读后改正语法和用词',
+  },
 } satisfies TranslationSources<typeof en>;

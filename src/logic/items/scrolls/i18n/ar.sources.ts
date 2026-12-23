@@ -14,7 +14,7 @@ export default {
   'InventoryScroll.warning': { own: '自译，未经母语者审校' },
   'InventoryScroll.yes': {
     from: ['shattered', 'items.scrolls.inventoryscroll.yes'],
-    edits: [['نعم, أنا متأكد', 'نعم، أنا متأكد']],
+    edits: [['نعم, أنا متأكد', 'نعم، بكل تأكيد']],
     reason: '对照英文改正拼写、标点和写法',
   },
   'InventoryScroll.no': {
@@ -83,7 +83,11 @@ export default {
     ],
     reason: '术语统一',
   },
-  'ScrollOfMirrorImage.name': ['shattered', 'items.scrolls.scrollofmirrorimage.name'],
+  'ScrollOfMirrorImage.name': {
+    from: ['shattered', 'items.scrolls.scrollofmirrorimage.name'],
+    edits: [['لفافة الصورة المعكوسة', 'لفافة الصورة المرآتية']],
+    reason: '对照英文通读后改正语法和用词',
+  },
   'ScrollOfMirrorImage.info': {
     from: ['remixed', 'ScrollOfMirrorImage_Info'],
     edits: [
@@ -94,7 +98,7 @@ export default {
     ],
     reason: '对照英文通读后改正语法和用词',
   },
-  'ScrollOfPsionicBlast.name': { own: '自译，未经母语者审校' },
+  'ScrollOfPsionicBlast.name': ['shattered', 'items.scrolls.exotic.scrollofpsionicblast.name'],
   'ScrollOfPsionicBlast.info': {
     from: ['remixed', 'ScrollOfPsionicBlast_Info'],
     edits: [
@@ -151,7 +155,7 @@ export default {
     edits: [
       [
         'تصدر اللفافة ومضة ساطعة من الضوء الأحمر ويهرب %s!',
-        'تصدر اللفافة ومضة ساطعة من الضوء الأحمر ويفرّ {name}!',
+        'تصدر اللفافة ومضة ساطعة من الضوء الأحمر، ونتيجتها فرار {name}!',
       ],
     ],
     reason: '对照英文改正拼写、标点和写法',
@@ -169,7 +173,7 @@ export default {
   'ScrollOfTerror.info': { own: '自译，未经母语者审校' },
   'ScrollOfUpgrade.looksBetter': {
     from: ['remixed', 'ScrollOfUpgrade_LooksBetter'],
-    edits: [['أصبح %s بالتأكيد يبدو أفضل الآن', 'صار {item} يبدو أفضل بلا شك']],
+    edits: [['أصبح %s بالتأكيد يبدو أفضل الآن', 'صار غرضك ({item}) يبدو أفضل بلا شك']],
     reason: '对照英文通读后改正语法和用词',
   },
   'ScrollOfUpgrade.name': ['shattered', 'items.scrolls.scrollofupgrade.name'],

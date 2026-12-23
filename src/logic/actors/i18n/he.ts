@@ -22,7 +22,7 @@ export default {
     paralysed: 'משותק',
     frightened: 'מבוהל',
     rooted: 'מושרש',
-    crippled: 'נכה',
+    crippled: 'צליעה',
     bleeding: 'מדמם',
     dizzy: 'מסוחרר',
     invisible: 'בלתי נראה',

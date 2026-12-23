@@ -31,7 +31,7 @@ export default {
     visibleEnemies: 'أعداء في مرمى البصر: {count}',
   },
   LootIndicator: {
-    pickUp: 'التقط',
+    pickUp: 'التقاط',
   },
   ResumeButton: {
     resume: 'متابعة',

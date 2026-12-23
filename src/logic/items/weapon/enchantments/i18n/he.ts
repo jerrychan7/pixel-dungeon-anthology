@@ -9,33 +9,33 @@ export default {
     name: '{item} של מוות',
   },
   Fire: {
-    name: '{item} לוהט',
+    name: '{item} של להבות',
   },
   Horror: {
-    name: '{item} מעולם אחר',
+    name: '{item} של בעתה',
   },
   Instability: {
-    name: '{item} לא יציב',
+    name: '{item} של אי־יציבות',
   },
   Leech: {
-    name: '{item} ערפדי',
+    name: '{item} של ערפד',
   },
   Luck: {
-    name: '{item} בר מזל',
+    name: '{item} של מזל',
   },
   Paralysis: {
-    name: '{item} מהמם',
+    name: '{item} של הלם',
   },
   Poison: {
-    name: '{item} ארסי',
+    name: '{item} של ארס',
   },
   Shock: {
-    name: '{item} מחשמל',
+    name: '{item} של חשמל',
   },
   Slow: {
-    name: '{item} מצנן',
+    name: '{item} של צינה',
   },
   Tempering: {
-    name: '{item} מחוסם',
+    name: '{item} של חיסום',
   },
 } satisfies Translation<typeof en, 'he'>;

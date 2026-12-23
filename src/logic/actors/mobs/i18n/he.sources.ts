@@ -75,13 +75,17 @@ export default {
   'DM300.repairs': ['remixed', 'DM300_Info1'],
   'DM300.missionFailed': ['remixed', 'DM300_Info2'],
   'DM300.unauthorised': { own: '自译，未经母语者审校' },
-  'Elemental.name': ['remixed', 'FireElemental_Name'],
+  'Elemental.name': {
+    from: ['remixed', 'FireElemental_Name'],
+    edits: [['יסוד האש', 'אלמנטל אש']],
+    reason: '对照英文通读后改正语法和用词',
+  },
   'Elemental.desc': {
     from: ['remixed', 'FireElemental_Desc'],
     edits: [
       [
         'אלמנטלי אש נודדים הם תוצר לוואי של זימון ישויות גדולות. הם יותר מדי כאוטיים באופיים כדי להיות נשלטים אפילו על ידי הדמונולוג החזק ביותר.',
-        'יסודות אש נודדים הם תוצר לוואי של זימון ישויות גדולות יותר. טבעם כאוטי מכדי שאפילו הדמונולוג החזק ביותר יוכל לשלוט בהם.',
+        'אלמנטלי אש נודדים הם תוצר לוואי של זימון ישויות גדולות יותר. טבעם כאוטי מכדי שאפילו הדמונולוג החזק ביותר יוכל לשלוט בהם.',
       ],
     ],
     reason: '对照英文通读后改正语法和用词',
@@ -127,7 +131,11 @@ export default {
     reason: '术语统一',
   },
   'Goo.glurp': { own: '自译，未经母语者审校' },
-  'Goo.glurpGlurp': ['remixed', 'Goo_Info3'],
+  'Goo.glurpGlurp': {
+    from: ['remixed', 'Goo_Info3'],
+    edits: [['גלורפ-גלורפ!', 'גלורפ־גלורפ!']],
+    reason: '对照英文改正拼写、标点和写法',
+  },
   'King.name': { own: '自译，未经母语者审校' },
   'King.defenseVerb': {
     from: ['remixed', 'King_Defense'],

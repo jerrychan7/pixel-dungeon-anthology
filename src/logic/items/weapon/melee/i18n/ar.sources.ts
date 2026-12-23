@@ -10,15 +10,15 @@ export default {
   'MeleeWeapon.intro.broken': { own: '自译，未经母语者审校' },
   'MeleeWeapon.damage': {
     from: ['remixed', 'MeleeWeapon_Info2a'],
-    edits: [],
-    reason: '首尾空白照英文',
+    edits: [['متوسط ضرره %d نقطة لكل ضربة.', 'متوسط ضرره في كل ضربة: {damage}. ']],
+    reason: '对照英文通读后改正语法和用词',
   },
   'MeleeWeapon.typicalDamage': {
     from: ['remixed', 'MeleeWeapon_Info2b'],
     edits: [
       [
         'متوسط ضرره المعتاد هو %1$d نقطة لكل ضربة وعادة ما يتطلب %2$d نقطة قوة.',
-        'متوسط ضرره المعتاد {damage} نقطة لكل ضربة، ويتطلب عادةً {str} من نقاط القوة. ',
+        'متوسط ضرره المعتاد في كل ضربة: {damage}، ويتطلب عادةً {str} من نقاط القوة. ',
       ],
     ],
     reason: '对照英文通读后改正语法和用词',

@@ -7,7 +7,7 @@ export default {
   'ActionLabel.drink': { own: '自译，未经母语者审校' },
   'ActionLabel.drop': {
     from: ['remixed', 'Item_ACDrop'],
-    edits: [['להפיל', 'הפלה']],
+    edits: [['להפיל', 'להניח']],
     reason: '改成不分性别、通顺的说法',
   },
   'ActionLabel.throw': { own: '自译，未经母语者审校' },

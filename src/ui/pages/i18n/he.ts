@@ -7,11 +7,11 @@ import type { Translation } from '@shared/i18n';
 export default {
   AboutScene: {
     title: 'אודות',
-    text: 'קוד וגרפיקה: Watabou\nמוזיקה: Cube_Code\n\nהמשחק הזה נוצר בהשראת Brogue של Brian Walker. כדאי לנסות אותו ב-Windows, ב-Mac OS או ב-Linux - הוא נהדר! ;)\n\nמידע נוסף באתר הרשמי:',
+    text: 'קוד וגרפיקה: Watabou\nמוזיקה: Cube_Code\n\nהמשחק הזה נוצר בהשראת Brogue של Brian Walker. כדאי לנסות אותו ב־Windows, ב־Mac OS או ב־Linux - הוא נהדר! ;)\n\nמידע נוסף באתר הרשמי:',
     edition:
-      'המהדורה הזו היא שכתוב מאפס ב-TypeScript של Pixel Dungeon, המופץ ברישיון GPLv3. הגרפיקה היא מ-Pixel Dungeon של Watabou (GPLv3), ארוזה בתמונה אחת ומומרת ל-WebP.',
+      'המהדורה הזו היא שכתוב מאפס ב־TypeScript של Pixel Dungeon, המופץ ברישיון GPLv3. הגרפיקה היא מ־Pixel Dungeon של Watabou (GPLv3), ארוזה בתמונה אחת ומומרת ל־WebP.',
     translations:
-      'התרגומים לקוחים מ-Shattered Pixel Dungeon, מ-Easier Sprouted PD ומ-Remixed Dungeon, בשינויים ובתוספות.',
+      'התרגומים לקוחים מ־Shattered Pixel Dungeon, מ־Easier Sprouted PD ומ־Remixed Dungeon, בשינויים ובתוספות.',
   },
   AmuletScene: {
     amulet: 'קמע ינדור',
@@ -29,9 +29,9 @@ export default {
   InterlevelScene: {
     descending: 'יורדים...',
     ascending: 'עולים...',
-    loading: 'טוען...',
+    loading: 'טוענים...',
     resurrecting: 'קמים לתחייה...',
-    returning: 'חוזר...',
+    returning: 'חוזרים...',
     falling: 'נופלים...',
     fileNotFound: 'הקובץ לא נמצא. מסיבה כלשהי.',
     error: 'משהו השתבש...',
@@ -46,7 +46,7 @@ export default {
   StartScene: {
     selectHero: 'בחירת גיבור',
     challenges: 'אתגרים',
-    unlock: 'כדי לפתוח את המקצוע הזה, יש להביס את הבוס השלישי עם כל מקצוע אחר',
+    unlock: 'כדי לפתוח את המקצוע הזה, יש להביס את הבוס השלישי עם מקצוע אחר כלשהו',
     load: 'טעינת משחק',
     newGame: 'משחק חדש',
     erase: 'מחיקת המשחק הנוכחי',
@@ -55,7 +55,7 @@ export default {
     warning: 'ההתקדמות הנוכחית שלך במשחק תימחק.',
     yes: 'כן, להתחיל משחק חדש',
     no: 'לא, חזרה לתפריט הראשי',
-    winTheGame: 'כדי לפתוח את «אתגרים», יש לנצח במשחק עם מקצוע כלשהו.',
+    winTheGame: 'כדי לפתוח את "אתגרים", יש לנצח במשחק עם מקצוע כלשהו.',
     damagedSave: 'לא ניתן לקרוא את המשחק השמור של המקצוע הזה. עותק שלו יישמר כשיתחיל משחק חדש.',
   },
   SurfaceScene: {

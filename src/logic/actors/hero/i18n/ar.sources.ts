@@ -49,12 +49,12 @@ export default {
   },
   'Hero.charmed': {
     from: ['shattered', 'actors.buffs.charm.heromsg'],
-    edits: [['أنت مفتون!', 'وقعت تحت تأثير السحر!']],
+    edits: [['أنت مفتون!', 'أصابك الافتتان!']],
     reason: '改成不分性别、通顺的说法',
   },
   'Hero.crippled': {
     from: ['shattered', 'actors.buffs.cripple.heromsg'],
-    edits: [['أنت معطّل الحركة!', 'أصابتك إعاقة!']],
+    edits: [['أنت معطّل الحركة!', 'أصابك العرج!']],
     reason: '对照英文通读后改正语法和用词',
   },
   'Hero.bleeding': {
@@ -156,7 +156,11 @@ export default {
   },
   'HeroSubClass.gladiator': ['shattered', 'actors.hero.herosubclass.gladiator'],
   'HeroSubClass.gladiatorDesc': { own: '自译，未经母语者审校' },
-  'HeroSubClass.berserker': ['shattered', 'actors.hero.herosubclass.berserker'],
+  'HeroSubClass.berserker': {
+    from: ['shattered', 'actors.hero.herosubclass.berserker'],
+    edits: [['بربري', 'هائج']],
+    reason: 'بربري 同时是柏柏尔人的族称，有冒犯性',
+  },
   'HeroSubClass.berserkerDesc': { own: '自译，未经母语者审校' },
   'HeroSubClass.warlock': {
     from: ['shattered', 'actors.hero.herosubclass.warlock'],
@@ -179,15 +183,23 @@ export default {
   'HeroSubClass.assassinDesc': { own: '自译，未经母语者审校' },
   'HeroSubClass.freerunner': { own: '自译，未经母语者审校' },
   'HeroSubClass.freerunnerDesc': { own: '自译，未经母语者审校' },
-  'HeroSubClass.sniper': ['shattered', 'actors.hero.herosubclass.sniper'],
+  'HeroSubClass.sniper': {
+    from: ['shattered', 'actors.hero.herosubclass.sniper'],
+    edits: [['قناص', 'قناصة']],
+    reason: '对照英文通读后改正语法和用词',
+  },
   'HeroSubClass.sniperDesc': { own: '自译，未经母语者审校' },
-  'HeroSubClass.warden': ['shattered', 'actors.hero.herosubclass.warden'],
+  'HeroSubClass.warden': {
+    from: ['shattered', 'actors.hero.herosubclass.warden'],
+    edits: [['حارس', 'حارسة']],
+    reason: '对照英文通读后改正语法和用词',
+  },
   'HeroSubClass.wardenDesc': {
     from: ['remixed', 'HeroSubClass_DescWard'],
     edits: [
       [
         'بفضل ارتباطها القوي بقوى الطبيعة، تتمكن _الحارسة_ من جمع قطرات الندى والبذور من النباتات. كما أن المشي عبر العشب الطويل يمنحها تعزيزاً مؤقتاً للدروع.',
-        'صلة _الحارس_ القوية بقوى الطبيعة تمنحه القدرة على جمع قطرات الندى والبذور من النباتات. كما أن دوس العشب الطويل يمنحه درعًا إضافية مؤقتة.',
+        'صلة _الحارسة_ القوية بقوى الطبيعة تمنحها القدرة على جمع قطرات الندى والبذور من النباتات. كما أن دوس العشب الطويل يمنحها درعًا إضافيًا مؤقتًا.',
       ],
     ],
     reason:

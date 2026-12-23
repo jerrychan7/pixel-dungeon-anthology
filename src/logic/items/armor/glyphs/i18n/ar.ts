@@ -39,6 +39,6 @@ export default {
     name: '{item} بنقش اللزوجة',
     status: 'ضرر مؤجل: {damage}',
     deferred: 'ضرر مؤجل ({damage})',
-    killed: 'لقيت حتفك بتعويذة اللزوجة...',
+    killed: 'لقيت حتفك بنقش اللزوجة...',
   },
 } satisfies Translation<typeof en, 'ar'>;

@@ -42,7 +42,7 @@ export default {
   'Pickaxe.info': { own: '自译，未经母语者审校' },
   'RatSkull.name': {
     from: ['shattered', 'items.trinkets.ratskull.name'],
-    edits: [['جمجمة فأر', 'جمجمة فأر عملاق']],
+    edits: [['جمجمة فأر', 'جمجمة جرذ عملاق']],
     reason: '原译意思有误，按英文改正',
   },
   'RatSkull.info': {

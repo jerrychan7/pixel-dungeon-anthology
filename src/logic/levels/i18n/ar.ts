@@ -19,7 +19,7 @@ export default {
     embersName: 'جمر',
     lockedDoorName: 'باب مقفل',
     pedestalName: 'قاعدة',
-    barricadeName: 'متاريس',
+    barricadeName: 'متراس',
     highGrassName: 'عشب طويل',
     lockedExitName: 'مخرج طابق مقفل',
     unlockedExitName: 'مخرج طابق مفتوح',
@@ -52,7 +52,7 @@ export default {
     inactiveTrapDesc: 'تم تفعيل هذا الفخ من قبل ولم يعد خطيرًا.',
     statueDesc: 'أراد أحدهم تزيين هذا المكان، لكنه فشل كما هو واضح.',
     alchemyDesc: 'ألقِ بعض البذور هنا لطهي جرعة.',
-    emptyWellDesc: 'جفّ البئر.',
+    emptyWellDesc: 'جفّت البئر.',
   },
   SewerLevel: {
     waterName: 'ماء عكر',

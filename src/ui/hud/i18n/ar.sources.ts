@@ -33,7 +33,11 @@ export default {
   'Banner.bossSlain': { own: '自译，未经母语者审校' },
   'BusyIndicator.busy': { own: '自译，未经母语者审校' },
   'DangerIndicator.visibleEnemies': { own: '自译，未经母语者审校' },
-  'LootIndicator.pickUp': ['shattered', 'scenes.gamescene.pick_up'],
+  'LootIndicator.pickUp': {
+    from: ['shattered', 'scenes.gamescene.pick_up'],
+    edits: [['التقط', 'التقاط']],
+    reason: '对照英文通读后改正语法和用词',
+  },
   'ResumeButton.resume': { own: '自译，未经母语者审校' },
   'StatusPane.hero': { own: '自译，未经母语者审校' },
   'StatusPane.health': {

@@ -36,7 +36,11 @@ export default {
   },
   'Wand.woods.holly': { own: '自译，未经母语者审校' },
   'Wand.woods.yew': { own: '自译，未经母语者审校' },
-  'Wand.woods.ebony': ['remixed', 'Wand_Wood_Types_2'],
+  'Wand.woods.ebony': {
+    from: ['remixed', 'Wand_Wood_Types_2'],
+    edits: [['أبنوس', 'الأبنوس']],
+    reason: '对照英文通读后改正语法和用词',
+  },
   'Wand.woods.cherry': {
     from: ['remixed', 'Wand_Wood_Types_3'],
     edits: [['كرز', 'الكرز']],

@@ -9,7 +9,7 @@ export default {
     name: 'טירוף',
   },
   Barkskin: {
-    name: 'עור קליפה',
+    name: 'עור קליפת עץ',
   },
   Bleeding: {
     name: 'מדמם',
@@ -19,7 +19,7 @@ export default {
     name: 'עיוור',
   },
   Burning: {
-    burnsUp: '{item}: נשרף!',
+    burnsUp: 'האש כילתה: {item}',
     death: 'נשרפת למוות...',
     name: 'בוער',
   },
@@ -31,7 +31,7 @@ export default {
     name: 'קומבו',
   },
   Cripple: {
-    name: 'נכה',
+    name: 'צליעה',
   },
   Frost: {
     name: 'קפוא',
@@ -94,6 +94,6 @@ export default {
     name: 'סחרחורת',
   },
   Weakness: {
-    name: 'נחלש',
+    name: 'מוחלש',
   },
 } satisfies Translation<typeof en, 'he'>;

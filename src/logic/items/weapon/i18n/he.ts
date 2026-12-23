@@ -8,6 +8,6 @@ export default {
   Weapon: {
     identify: 'כעת ההיכרות שלך עם {item} מספיקה לזיהוי. מדובר ב: {result}.',
     incompatible: 'המפגש בין סוגי קסם שונים ביטל את הכישוף שעל הנשק הזה!',
-    broken: '{item} (שבור) ⁦:{str}⁩',
+    broken: '{item} (במצב שבור) ⁦:{str}⁩',
   },
 } satisfies Translation<typeof en, 'he'>;

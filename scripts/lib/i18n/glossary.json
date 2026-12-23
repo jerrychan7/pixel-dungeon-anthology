@@ -125,7 +125,7 @@
         "nl": ["berserker"],
         "id": ["berserker"],
         "ms": ["berserker"],
-        "ar": ["بربري"],
+        "ar": ["هائج"],
         "he": ["ברזרקר"]
       },
       "from": {
@@ -159,7 +159,7 @@
         "nl": ["freerunner"],
         "id": ["pelari bebas"],
         "ms": ["pelari bebas"],
-        "ar": ["العدّاء الحر", "عدّاء"],
+        "ar": ["عدّاء حر", "العدّاء الحر"],
         "he": ["רץ חופשי", "רץ החופשי"]
       },
       "from": {
@@ -322,8 +322,8 @@
         "nl": ["sluipschutter", "sluipschutters"],
         "id": ["penembak jitu"],
         "ms": ["penembak hendap"],
-        "ar": ["قناص"],
-        "he": ["צלף", "צלפים"]
+        "ar": ["قناصة"],
+        "he": ["צלפית", "צלפיות"]
       },
       "from": {
         "be": "自译"
@@ -356,7 +356,7 @@
         "nl": ["wachter", "wachters"],
         "id": ["penjaga"],
         "ms": ["pelindung"],
-        "ar": ["حارس"],
+        "ar": ["حارسة"],
         "he": ["שומרת"]
       },
       "from": {
@@ -1759,7 +1759,7 @@
         "id": ["Ankh"],
         "ms": ["Ankh"],
         "ar": ["مفتاح الحياة", "مفاتيح الحياة"],
-        "he": ["אנקה"]
+        "he": ["ענח'"]
       },
       "replaces": {
         "zh-Hans": ["复活十字架", "十字架"]
@@ -1797,7 +1797,7 @@
         "nl": ["harnasset"],
         "id": ["perangkat zirah"],
         "ms": ["kit zirah"],
-        "ar": ["مجموعة دروع", "مجموعة الدروع"],
+        "ar": ["عدة الدروع"],
         "he": ["ערכת שריון", "ערכת השריון"]
       },
       "from": {
@@ -2374,7 +2374,7 @@
         "nl": ["schedel van een reuzenrat"],
         "id": ["tengkorak tikus raksasa"],
         "ms": ["tengkorak tikus gergasi"],
-        "ar": ["جمجمة فأر عملاق"],
+        "ar": ["جمجمة جرذ عملاق"],
         "he": ["גולגולת של חולדה ענקית"]
       },
       "from": {
@@ -2558,7 +2558,7 @@
         "id": ["jubah pemburu"],
         "ms": ["selubung pemburu"],
         "ar": ["عباءة الصيادة"],
-        "he": ["גלימת הציידת"]
+        "he": ["גלימת ציידת"]
       },
       "from": {
         "ja": "自译",
@@ -2815,7 +2815,7 @@
         "id": ["suar Lloyd"],
         "ms": ["suar Lloyd"],
         "ar": ["منارة لويد"],
-        "he": ["המגדלור של לויד", "מגדלור של לויד"]
+        "he": ["המשואה של לויד", "משואה של לויד"]
       },
       "from": {
         "de": "自译",
@@ -3966,7 +3966,7 @@
         "nl": ["Ring van herstel"],
         "id": ["Cincin Pemulihan"],
         "ms": ["Cincin Membaiki"],
-        "ar": ["خاتم الإبلال"],
+        "ar": ["خاتم التعافي"],
         "he": ["טבעת ריפוי"]
       },
       "from": {
@@ -4010,7 +4010,7 @@
         "nl": ["Ring van macht"],
         "id": ["Cincin Daya"],
         "ms": ["Cincin Kuasa"],
-        "ar": ["خاتم القوة", "خواتم القوة"],
+        "ar": ["خاتم الطاقة"],
         "he": ["טבעת עוצמה"]
       },
       "from": {
@@ -4472,7 +4472,7 @@
         "id": ["Gulungan Pemetaan Sihir"],
         "ms": ["Skrol Pemetaan Ajaib"],
         "ar": ["لفافة رسم الخرائط السحرية"],
-        "he": ["מגילת מיפוי הקסם", "מגילות מיפוי הקסם"]
+        "he": ["מגילת מיפוי קסם", "מגילות מיפוי קסם"]
       },
       "replaces": {
         "zh-Hans": ["魔法地图卷轴"]
@@ -4508,7 +4508,7 @@
         "nl": ["Rol van het spiegelbeeld"],
         "id": ["Gulungan Bayangan Cermin"],
         "ms": ["Skrol Imej Cermin"],
-        "ar": ["لفافة الصورة المعكوسة"],
+        "ar": ["لفافة الصورة المرآتية"],
         "he": ["מגילת בבואה"]
       },
       "from": {
@@ -4542,7 +4542,7 @@
         "nl": ["Rol van de psionische schok"],
         "id": ["Gulungan Ledakan Psionik"],
         "ms": ["Skrol Ledakan Psionik"],
-        "ar": ["لفافة العصف الذهني"],
+        "ar": ["لفافة الانفجار الذهني"],
         "he": ["מגילת פיצוץ פסיוני"]
       },
       "from": {
@@ -5284,7 +5284,7 @@
         "id": ["Tongkat Kedip"],
         "ms": ["Tongkat Sakti Kerdipan"],
         "ar": ["عصا الومض"],
-        "he": ["שרביט קפיצה"]
+        "he": ["שרביט הבזק"]
       },
       "from": {
         "cs": "自译",
@@ -5399,7 +5399,7 @@
         "id": ["Tongkat Kawanan"],
         "ms": ["Tongkat Sakti Kawanan"],
         "ar": ["عصا القطيع"],
-        "he": ["שרביט העדר"]
+        "he": ["שרביט כבשים"]
       },
       "from": {
         "cs": "自译",
@@ -5551,7 +5551,7 @@
         "id": ["Tongkat Jangkau"],
         "ms": ["Tongkat Sakti Jangkauan"],
         "ar": ["عصا المدى"],
-        "he": ["שרביט השגה"]
+        "he": ["שרביט הישג יד"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -6223,7 +6223,7 @@
         "nl": ["dwergheksenmeester"],
         "id": ["penyihir kurcaci"],
         "ms": ["dukun orang kerdil"],
-        "ar": ["ساحر قزم", "مشعوذ"],
+        "ar": ["مشعوذ قزم"],
         "he": ["וורלוק גמד"]
       },
       "from": {
@@ -6302,7 +6302,7 @@
         "nl": ["kwaadaardig oog"],
         "id": ["mata jahat"],
         "ms": ["mata jahat"],
-        "ar": ["العين الشريرة", "عين شريرة"],
+        "ar": ["عين شريرة", "العين الشريرة"],
         "he": ["עין הרוע"]
       },
       "from": {
@@ -6372,7 +6372,7 @@
         "id": ["elemental api"],
         "ms": ["elemental api"],
         "ar": ["عنصر النار"],
-        "he": ["יסוד האש", "יסודות אש"]
+        "he": ["אלמנטל אש", "אלמנטלי אש"]
       },
       "replaces": {
         "zh-Hans": ["火元素"]
@@ -6405,7 +6405,7 @@
         "nl": ["gigantische piranha"],
         "id": ["piranha raksasa"],
         "ms": ["pirana gergasi"],
-        "ar": ["بايرانا عملاقة"],
+        "ar": ["بيرانا عملاقة", "بيرانا"],
         "he": ["פיראנה ענקית", "פיראנה"]
       }
     },
@@ -6505,7 +6505,7 @@
         "nl": ["gnollsjamaan"],
         "id": ["dukun gnoll"],
         "ms": ["pawang gnoll"],
-        "ar": ["شامان الغنول", "الشامان"],
+        "ar": ["شامان غنول", "شامانات الغنول"],
         "he": ["שמאן גנול"]
       },
       "from": {
@@ -6541,7 +6541,7 @@
         "nl": ["larve van de god"],
         "id": ["larva dewa"],
         "ms": ["larva dewa"],
-        "ar": ["يرقة الإله"],
+        "ar": ["يرقة يوج"],
         "he": ["רימת האל"]
       },
       "from": {
@@ -6914,7 +6914,7 @@
         "nl": ["seniormonnik"],
         "id": ["biksu senior"],
         "ms": ["sami kanan"],
-        "ar": ["الراهب الأكبر"],
+        "ar": ["راهب أكبر"],
         "he": ["נזיר בכיר"]
       },
       "from": {
@@ -6984,7 +6984,7 @@
         "nl": ["bruut met schild"],
         "id": ["gnoll brutal berperisai"],
         "ms": ["gnoll ganas berperisai"],
-        "ar": ["غنول بدرع ثقيلة"],
+        "ar": ["غنول ضخم مدرّع"],
         "he": ["בריון עם מגן"]
       },
       "from": {
@@ -7103,7 +7103,7 @@
         "nl": ["succubus"],
         "id": ["succubus"],
         "ms": ["succubus"],
-        "ar": ["شيطان الإغواء", "شياطين الإغواء"],
+        "ar": ["شيطانة إغواء", "شياطين الإغواء"],
         "he": ["סוקובוס"]
       },
       "from": {
@@ -7138,7 +7138,7 @@
         "nl": ["zwerm vliegen"],
         "id": ["gerombolan lalat"],
         "ms": ["kawanan lalat"],
-        "ar": ["سرب الذباب"],
+        "ar": ["سرب ذباب"],
         "he": ["נחיל זבובים", "נחיל הזבובים"]
       },
       "from": {
@@ -7236,7 +7236,7 @@
         "nl": ["ondode Koning der Dwergen"],
         "id": ["Raja Kurcaci mayat hidup"],
         "ms": ["Raja Orang Kerdil mayat hidup"],
-        "ar": ["ملك الأقزام الأحياء الأموات"],
+        "ar": ["ملك الأقزام الميت الحي"],
         "he": ["מלך הגמדים המת־חי"]
       },
       "from": {
@@ -7529,7 +7529,7 @@
         "nl": ["rattenkoning"],
         "id": ["raja tikus"],
         "ms": ["raja tikus"],
-        "ar": ["ملك الفئران"],
+        "ar": ["ملك الجرذان"],
         "he": ["מלך החולדות"]
       },
       "from": {
@@ -7594,7 +7594,7 @@
         "nl": ["winkelier"],
         "id": ["penjaga toko"],
         "ms": ["pekedai"],
-        "ar": ["التاجر"],
+        "ar": ["تاجر"],
         "he": ["סוחר"]
       }
     },
@@ -7692,7 +7692,7 @@
         "tr": ["kabuk derili"],
         "el": ["φλοιώδες δέρμα"],
         "ar": ["جلد اللحاء"],
-        "he": ["עור קליפה"]
+        "he": ["עור קליפת עץ"]
       },
       "sentences": false
     },
@@ -7973,8 +7973,8 @@
         "ms": ["tempang"],
         "tr": ["sakatlanmış"],
         "el": ["σακάτεμα"],
-        "ar": ["إعاقة"],
-        "he": ["נכה"]
+        "ar": ["عرج", "العرج"],
+        "he": ["צליעה"]
       },
       "sentences": false,
       "from": {
@@ -8588,7 +8588,7 @@
         "tr": ["güçsüzleşmiş"],
         "el": ["αποδυνάμωση"],
         "ar": ["وهن"],
-        "he": ["נחלש"]
+        "he": ["מוחלש"]
       },
       "sentences": false,
       "from": {
@@ -8788,7 +8788,7 @@
         "ms": ["sekatan"],
         "tr": ["Barikat"],
         "el": ["Οχύρωμα"],
-        "ar": ["متاريس", "متراس"],
+        "ar": ["متراس"],
         "he": ["מתרס"]
       },
       "sentences": false
@@ -9246,7 +9246,7 @@
         "tr": ["Floresan yosun"],
         "el": ["Φωσφορίζοντα βρύα"],
         "ar": ["طحلب متوهج"],
-        "he": ["אזוב זוהר"]
+        "he": ["טחב זוהר"]
       }
     },
     {
@@ -9650,7 +9650,7 @@
         "tr": ["Kaide"],
         "el": ["Βάθρο"],
         "ar": ["قاعدة"],
-        "he": ["כן"]
+        "he": ["הדום"]
       },
       "sentences": false,
       "from": {
@@ -10344,7 +10344,7 @@
         "tr": ["çürükdut"],
         "el": ["σαπιόμουρο"],
         "ar": ["توت العفن"],
-        "he": ["ענב ריקבון"]
+        "he": ["גרגר ריקבון"]
       },
       "from": {
         "zh-Hant": "自译",
@@ -10380,7 +10380,7 @@
         "tr": ["üzüntüyosunu"],
         "el": ["οδυνόβρυο"],
         "ar": ["طحلب الحزن"],
-        "he": ["אזוב צער"]
+        "he": ["טחב צער"]
       },
       "from": {
         "nl": "自译"

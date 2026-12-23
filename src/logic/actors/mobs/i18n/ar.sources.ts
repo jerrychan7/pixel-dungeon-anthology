@@ -30,14 +30,23 @@ export default {
     edits: [['تهرب', 'تهرّب']],
     reason: '对照英文通读后改正语法和用词',
   },
-  'Bat.desc': ['remixed', 'Bat_Desc'],
+  'Bat.desc': {
+    from: ['remixed', 'Bat_Desc'],
+    edits: [
+      [
+        'هؤلاء السكان السريعون والعنيدون في قباب الكهوف قد يهزمون خصوماً أكبر بكثير من خلال تجديد صحتهم مع كل ضربة ناجحة.',
+        'هؤلاء السكان السريعون والعنيدون في قباب الكهوف قد يهزمون خصومًا أكبر بكثير من خلال تجديد صحتهم مع كل ضربة ناجحة.',
+      ],
+    ],
+    reason: '对照英文通读后改正语法和用词',
+  },
   'Brute.name': ['shattered', 'actors.mobs.brute.name'],
   'Brute.desc': {
     from: ['remixed', 'Brute_Desc'],
     edits: [
       [
         'الغوغاء هم الأكبر والأقوى والأكثر صلابة بين جميع الغنول. عندما يُصابون بجروح بالغة، يفقدون السيطرة ويلحقون ضرراً أكبر بأعدائهم.',
-        'الغنول الضخام هم الأكبر والأقوى والأصلب بين جميع الغنول. وعندما يصابون بجروح خطيرة يدخلون في هياج يُلحقون فيه ضررًا أكبر بأعدائهم.',
+        'الغنول الضخام هم الأكبر والأقوى والأصلب بين جميع الغنول. وعندما يصابون بجروح خطيرة يدخلون في نوبة غضب يُلحقون فيه ضررًا أكبر بأعدائهم.',
       ],
     ],
     reason: 'brutes 译成“الغوغاء”（暴民），不是豺狼暴徒',
@@ -67,13 +76,13 @@ export default {
   'Elemental.desc': ['remixed', 'FireElemental_Desc'],
   'Eye.name': {
     from: ['shattered', 'actors.mobs.eye.name'],
-    edits: [['العين الشريره', 'العين الشريرة']],
+    edits: [['العين الشريره', 'عين شريرة']],
     reason: '对照英文改正拼写、标点和写法',
   },
   'Eye.desc': { own: '自译，未经母语者审校' },
   'Eye.deathgaze': {
     from: ['remixed', 'Eye_Kill'],
-    edits: [['نظر الموت من %s قتلك...', 'لقيت حتفك بنظرة قاتلة أطلقها {name}...']],
+    edits: [['نظر الموت من %s قتلك...', 'لقيت حتفك بنظرة قاتلة من {name}...']],
     reason: '对照英文通读后改正语法和用词',
   },
   'FetidRat.name': ['shattered', 'actors.mobs.fetidrat.name'],
@@ -120,10 +129,14 @@ export default {
   'Goo.spawnName': { own: '自译，未经母语者审校' },
   'Goo.pumping': {
     from: ['shattered', 'actors.mobs.goo.pumpup'],
-    edits: [['يبدأ غو بضخ نفسه!', 'غوو يملأ نفسه بالضغط!']],
+    edits: [['يبدأ غو بضخ نفسه!', 'غوو ينتفخ!']],
     reason: '术语统一',
   },
-  'Goo.glurp': ['shattered', 'actors.mobs.goo.defeated'],
+  'Goo.glurp': {
+    from: ['shattered', 'actors.mobs.goo.defeated'],
+    edits: [['غلرب... غلرب...', 'غلورب... غلورب...']],
+    reason: '对照英文通读后改正语法和用词',
+  },
   'Goo.glurpGlurp': {
     from: ['shattered', 'actors.mobs.goo.notice'],
     edits: [['غلورب غلرب', 'غلورب-غلورب!']],
@@ -154,7 +167,11 @@ export default {
   'Monk.defenseVerb': { own: '自译，未经母语者审校' },
   'Monk.desc': { own: '自译，未经母语者审校' },
   'Monk.disarm': { own: '自译，未经母语者审校' },
-  'Piranha.name': ['shattered', 'actors.mobs.piranha.name'],
+  'Piranha.name': {
+    from: ['shattered', 'actors.mobs.piranha.name'],
+    edits: [['بايرانا عملاقة', 'بيرانا عملاقة']],
+    reason: '对照英文通读后改正语法和用词',
+  },
   'Piranha.desc': { own: '自译，未经母语者审校' },
   'Rat.name': ['shattered', 'actors.mobs.rat.name'],
   'Rat.desc': { own: '自译，未经母语者审校' },
@@ -168,22 +185,35 @@ export default {
     edits: [
       [
         'تتجنب هذه المخلوقات الشيطانية الشبيهة بالعنكبوت العملاقة القتال القريب بكل وسيلة، مطلقة أشواكًا مسننة مشلولة من مسافات بعيدة.',
-        'تتجنب هذه المخلوقات الشيطانية الضخمة الشبيهة بالعنكبوتيات القتال القريب بكل وسيلة، وتطلق من مسافات بعيدة أشواكًا مسننة تسبب الإعاقة.',
+        'تتجنب هذه المخلوقات الشيطانية الضخمة الشبيهة بالعنكبوتيات القتال القريب بكل وسيلة، وتطلق من مسافات بعيدة أشواكًا مسننة تسبب العرج.',
       ],
     ],
     reason: 'crippling 译成“مشلولة”（瘫痪的刺）',
   },
-  'Senior.name': ['shattered', 'actors.mobs.senior.name'],
+  'Senior.name': {
+    from: ['shattered', 'actors.mobs.senior.name'],
+    edits: [['الراهب الأكبر', 'راهب أكبر']],
+    reason: '对照英文通读后改正语法和用词',
+  },
   'Shaman.name': {
     from: ['shattered', 'actors.mobs.shaman.name'],
-    edits: [['جنول شامان', 'شامان الغنول']],
+    edits: [['جنول شامان', 'شامان غنول']],
     reason: '术语统一',
   },
-  'Shaman.desc': ['remixed', 'Shaman_Desc'],
+  'Shaman.desc': {
+    from: ['remixed', 'Shaman_Desc'],
+    edits: [
+      [
+        'يمكن لأذكى الغنول إتقان السحر الشاماني. يفضل الشامان الغنول تعويذات المعركة للتعويض عن نقص القوة، دون تردد في استخدامها على من يشككون في مكانتهم في القبيلة.',
+        'يستطيع أذكى الغنول إتقان السحر الشاماني. ويفضل شامانات الغنول تعويذات القتال لتعويض نقص قوتهم، ولا يترددون في استخدامها على من يشكك في مكانتهم في القبيلة.',
+      ],
+    ],
+    reason: '单复数和修饰关系都不通',
+  },
   'Shaman.lightning': { own: '自译，未经母语者审校' },
   'Shielded.name': {
     from: ['remixed', 'Shielded_Name'],
-    edits: [['الغريم المحمي بالدرع', 'غنول بدرع ثقيلة']],
+    edits: [['الغريم المحمي بالدرع', 'غنول ضخم مدرّع']],
     reason: '对照英文通读后改正语法和用词',
   },
   'Shielded.defenseVerb': { own: '自译，未经母语者审校' },
@@ -210,7 +240,7 @@ export default {
   },
   'Succubus.name': {
     from: ['shattered', 'actors.mobs.succubus.name'],
-    edits: [['شيطان الاغواء', 'شيطان الإغواء']],
+    edits: [['شيطان الاغواء', 'شيطانة إغواء']],
     reason: '术语统一',
   },
   'Succubus.desc': {
@@ -223,7 +253,11 @@ export default {
     ],
     reason: 'succubi 译成“الشياطين المارقة”（叛逆恶魔），漏掉魅魔之名',
   },
-  'Swarm.name': ['shattered', 'actors.mobs.swarm.name'],
+  'Swarm.name': {
+    from: ['shattered', 'actors.mobs.swarm.name'],
+    edits: [['سرب الذباب', 'سرب ذباب']],
+    reason: '对照英文通读后改正语法和用词',
+  },
   'Swarm.defenseVerb': {
     from: ['remixed', 'Ghost_Defense'],
     edits: [['تهرب', 'تهرّب']],
@@ -254,10 +288,10 @@ export default {
     edits: [
       [
         'المستويات الأعمق من الزنزانة كانت دائماً ملاذاً لجميع أنواع المجرمين. ليس كل منهم استطاع الحفاظ على عقله أثناء فترات طويلة بعيدة عن ضوء النهار. منذ زمن بعيد، نسي هؤلاء اللصوص وقطاع الطرق المجانين من هم ولماذا يسرقون.',
-        'كانت الطوابق العميقة من الزنزانة دائمًا مخبأ لكل أنواع المجرمين. ولم يستطع جميعهم الحفاظ على صفاء عقولهم خلال المدد الطويلة بعيدًا عن ضوء النهار. ومنذ زمن بعيد نسي هؤلاء اللصوص وقطاع الطرق المجانين من هم ولماذا يسرقون.',
+        'كانت الطوابق العميقة من الزنزانة دائمًا مخبأ لكل أنواع المجرمين. وقد عجز بعضهم عن الحفاظ على صفاء ذهنه خلال المدد الطويلة بعيدًا عن ضوء النهار. ومنذ زمن بعيد نسي هؤلاء اللصوص وقطاع الطرق المجانين من هم ولماذا يسرقون.',
       ],
     ],
-    reason: '对照英文通读后改正语法和用词',
+    reason: '“不是所有人都能”译成了“全都没能”',
   },
   'Thief.stole': {
     from: ['remixed', 'Thief_Stole'],
@@ -265,7 +299,11 @@ export default {
     reason: '对照英文通读后改正语法和用词',
   },
   'Thief.carries': { own: '自译，未经母语者审校' },
-  'Warlock.name': ['shattered', 'actors.mobs.warlock.name'],
+  'Warlock.name': {
+    from: ['shattered', 'actors.mobs.warlock.name'],
+    edits: [['ساحر قزم', 'مشعوذ قزم']],
+    reason: '对照英文通读后改正语法和用词',
+  },
   'Warlock.desc': { own: '自译，未经母语者审校' },
   'Warlock.shadowBolt': {
     from: ['remixed', 'Warlock_Killed'],
@@ -294,5 +332,9 @@ export default {
   'Yog.hope': { own: '自译，未经母语者审校' },
   'RottingFist.name': ['shattered', 'actors.mobs.yogfist$rottingfist.name'],
   'BurningFist.name': ['shattered', 'actors.mobs.yogfist$burningfist.name'],
-  'Larva.name': ['shattered', 'actors.mobs.yogdzewa$larva.name'],
+  'Larva.name': {
+    from: ['shattered', 'actors.mobs.yogdzewa$larva.name'],
+    edits: [['يرقة الإله', 'يرقة يوج']],
+    reason: '用确指的 الإله 指怪物，对穆斯林玩家冒犯',
+  },
 } satisfies TranslationSources<typeof en>;

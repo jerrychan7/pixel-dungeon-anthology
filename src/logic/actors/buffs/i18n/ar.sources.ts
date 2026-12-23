@@ -19,7 +19,7 @@ export default {
   },
   'Burning.burnsUp': {
     from: ['shattered', 'actors.buffs.burning.burnsup'],
-    edits: [['%s يحترق!', '{item}: يحترق!']],
+    edits: [['%s يحترق!', 'التهمت النار غرضًا: {item}!']],
     reason: '对照英文通读后改正语法和用词',
   },
   'Burning.death': ['shattered', 'actors.buffs.burning.ondeath'],
@@ -33,7 +33,11 @@ export default {
     edits: [['سحر الفتن', 'افتتان']],
     reason: '对照英文通读后改正语法和用词',
   },
-  'Combo.hit': ['shattered', 'actors.buffs.combo.combo'],
+  'Combo.hit': {
+    from: ['shattered', 'actors.buffs.combo.combo'],
+    edits: [['سلسلة من %d ضربة!', 'ضربات متتالية: {count}!']],
+    reason: '对照英文改正拼写、标点和写法',
+  },
   'Combo.name': {
     from: ['shattered', 'actors.buffs.combo.name'],
     edits: [['كومبو', 'سلسلة ضربات']],
@@ -41,7 +45,7 @@ export default {
   },
   'Cripple.name': {
     from: ['shattered', 'actors.buffs.cripple.name'],
-    edits: [['شلل', 'إعاقة']],
+    edits: [['شلل', 'عرج']],
     reason: '对照英文通读后改正语法和用词',
   },
   'Frost.name': {

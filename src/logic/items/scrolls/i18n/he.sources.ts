@@ -62,11 +62,7 @@ export default {
   'ScrollOfLullaby.many': ['remixed', 'ScrollOfLullaby_Info3'],
   'ScrollOfLullaby.info': { own: '自译，未经母语者审校' },
   'ScrollOfMagicMapping.layout': { own: '自译，未经母语者审校' },
-  'ScrollOfMagicMapping.name': {
-    from: ['remixed', 'ScrollOfMagicMapping_Name'],
-    edits: [['מגילת מיפוי קסם', 'מגילת מיפוי הקסם']],
-    reason: '对照英文通读后改正语法和用词',
-  },
+  'ScrollOfMagicMapping.name': ['remixed', 'ScrollOfMagicMapping_Name'],
   'ScrollOfMagicMapping.info': { own: '自译，未经母语者审校' },
   'ScrollOfMirrorImage.name': { own: '自译，未经母语者审校' },
   'ScrollOfMirrorImage.info': {
@@ -147,7 +143,7 @@ export default {
   },
   'ScrollOfUpgrade.looksBetter': {
     from: ['remixed', 'Blacksmith_LooksBetter'],
-    edits: [['ה%s שלך נראה הרבה יותר טוב עכשיו', '{item} בהחלט נראה טוב יותר עכשיו']],
+    edits: [['ה%s שלך נראה הרבה יותר טוב עכשיו', 'הפריט בהחלט נראה טוב יותר עכשיו: {item}']],
     reason: '对照英文通读后改正语法和用词',
   },
   'ScrollOfUpgrade.name': ['remixed', 'ScrollOfUpgrade_Name'],

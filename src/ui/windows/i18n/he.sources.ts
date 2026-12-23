@@ -78,7 +78,11 @@ export default {
   },
   'WndSettings.zoomIn': { own: '自译，未经母语者审校' },
   'WndSettings.scaleUp': { own: '自译，未经母语者审校' },
-  'WndSettings.immersive': ['remixed', 'WndSettings_Immersive'],
+  'WndSettings.immersive': {
+    from: ['remixed', 'WndSettings_Immersive'],
+    edits: [['מצב סוחף', 'מסך מלא']],
+    reason: '对照英文通读后改正语法和用词',
+  },
   'WndSettings.brightness': ['remixed', 'WndSettings_Brightness'],
   'WndSettings.quickslot': {
     from: ['remixed', 'WndSettings_SecondQuickslot'],

@@ -7,7 +7,7 @@ import type { Translation } from '@shared/i18n';
 export default {
   ActionLabel: {
     drink: 'שתייה',
-    drop: 'הפלה',
+    drop: 'להניח',
     throw: 'הטלה',
     endTheGame: 'סיום המשחק',
     apply: 'הפעלה',
@@ -59,10 +59,10 @@ export default {
     startFailed: 'הפעלת המשחק נכשלה. יש לרענן את הדף.',
     unsupported: 'הדפדפן הזה לא יכול להריץ את המשחק.',
     unsupportedDetail:
-      'בדפדפן חסרות יכולות שהשמירה זקוקה להן (navigator.locks ו-IndexedDB). זה קורה כשהדפדפן ישן מדי, או כשהמשחק נפתח מכתובת http ברשת מקומית: יש להשתמש ב-https או ב-localhost.',
+      'בדפדפן חסרות יכולות שהשמירה זקוקה להן (navigator.locks ו־IndexedDB). זה קורה כשהדפדפן ישן מדי, או כשהמשחק נפתח מכתובת http ברשת מקומית: יש להשתמש ב־https או ב־localhost.',
     tooOldDetail: 'הדפדפן הזה ישן מדי. יש לעדכן אותו או להשתמש בדפדפן אחר.',
     readSaves: 'לא ניתן לקרוא את המשחקים השמורים.',
-    openElsewhere: 'המשחק כבר פתוח בלשונית אחרת. יש לסגור אותה, ואז ללחוץ על «ניסיון נוסף».',
+    openElsewhere: 'המשחק כבר פתוח בלשונית אחרת. יש לסגור אותה, ואז ללחוץ על "ניסיון נוסף".',
     images: 'לא ניתן לטעון את התמונות. אם ניסיון נוסף לא עוזר, יש לרענן את הדף.',
     imagesDetail: 'תמונות שלא נטענו: {count} ({names}).',
     crashed: 'משהו השתבש במשחק. יש לרענן את הדף.',

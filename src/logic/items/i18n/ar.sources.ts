@@ -19,10 +19,14 @@ export default {
   'ArmorKit.selectArmor': ['remixed', 'ArmorKit_SelectArmor'],
   'ArmorKit.upgraded': {
     from: ['remixed', 'ArmorKit_Upgraded'],
-    edits: [['لقد قمت بتطبيق مجموعة الدروع لترقية %s', 'استخدمت مجموعة الدروع لترقية {item}']],
+    edits: [['لقد قمت بتطبيق مجموعة الدروع لترقية %s', 'استخدمت عدة الدروع لترقية {item}']],
     reason: '对照英文通读后改正语法和用词',
   },
-  'ArmorKit.name': ['remixed', 'ArmorKit_Name'],
+  'ArmorKit.name': {
+    from: ['remixed', 'ArmorKit_Name'],
+    edits: [['مجموعة دروع', 'عدة الدروع']],
+    reason: '对照英文通读后改正语法和用词',
+  },
   'ArmorKit.info': { own: '自译，未经母语者审校' },
   'Bomb.name': {
     from: ['shattered', 'items.bombs.bomb.name'],

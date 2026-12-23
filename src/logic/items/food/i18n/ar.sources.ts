@@ -72,7 +72,11 @@ export default {
     edits: [['حصة طعام باهظة الثمن', 'حصة غذائية باهظة الثمن']],
     reason: '术语统一',
   },
-  'OverpricedRation.eaten': ['shattered', 'items.food.pasty$fishleftover.eat_msg'],
+  'OverpricedRation.eaten': {
+    from: ['shattered', 'items.food.pasty$fishleftover.eat_msg'],
+    edits: [['كان مذاق هذا الطعام مقبولاً.', 'كان مذاق هذا الطعام مقبولًا.']],
+    reason: '对照英文通读后改正语法和用词',
+  },
   'OverpricedRation.info': {
     from: ['shattered', 'items.food.smallration.desc'],
     edits: [

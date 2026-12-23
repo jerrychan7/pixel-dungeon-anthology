@@ -18,7 +18,7 @@ export default {
     empty: 'משבצת מהירה ריקה',
   },
   AttackIndicator: {
-    attack: 'לתקוף את {name}',
+    attack: 'לתקוף: {name}',
   },
   Banner: {
     gameOver: 'המשחק נגמר',

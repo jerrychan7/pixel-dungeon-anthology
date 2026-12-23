@@ -88,7 +88,7 @@ export default {
     goldCollected: 'זהב שנאסף',
     foodEaten: 'אוכל שנאכל',
     potionsCooked: 'שיקויים שבושלו',
-    ankhsUsed: 'אנקות בשימוש',
+    ankhsUsed: "צלבי ענח' שנוצלו",
     error: 'לא ניתן לטעון מידע נוסף',
   },
   WndSettings: {
@@ -97,7 +97,7 @@ export default {
     defaultZoom: 'תקריב ברירת מחדל',
     zoomIn: 'הגדלת התצוגה',
     scaleUp: 'ממשק מוגדל',
-    immersive: 'מצב סוחף',
+    immersive: 'מסך מלא',
     brightness: 'בהירות',
     quickslot: 'משבצת מהירה שנייה',
     music: 'מוזיקה',

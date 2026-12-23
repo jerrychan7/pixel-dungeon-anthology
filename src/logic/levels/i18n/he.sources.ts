@@ -77,18 +77,10 @@ export default {
   },
   'Level.emptyWellDesc': { own: '自译，未经母语者审校' },
   'SewerLevel.waterName': { own: '自译，未经母语者审校' },
-  'SewerLevel.emptyDecoDesc': {
-    from: ['remixed', 'Sewer_TileDescDeco'],
-    edits: [['טחב צהבהב ולח מכסה את הרצפה.', 'אזוב צהבהב ולח מכסה את הרצפה.']],
-    reason: '对照英文通读后改正语法和用词',
-  },
+  'SewerLevel.emptyDecoDesc': ['remixed', 'Sewer_TileDescDeco'],
   'SewerLevel.bookshelfDesc': { own: '自译，未经母语者审校' },
   'SewerBossLevel.waterName': { own: '自译，未经母语者审校' },
-  'SewerBossLevel.emptyDecoDesc': {
-    from: ['remixed', 'Sewer_TileDescDeco'],
-    edits: [['טחב צהבהב ולח מכסה את הרצפה.', 'אזוב צהבהב ולח מכסה את הרצפה.']],
-    reason: '对照英文通读后改正语法和用词',
-  },
+  'SewerBossLevel.emptyDecoDesc': ['remixed', 'Sewer_TileDescDeco'],
   'PrisonLevel.waterName': ['remixed', 'Prison_TileWater'],
   'PrisonLevel.emptyDecoDesc': ['remixed', 'Prison_TileDescDeco'],
   'PrisonLevel.bookshelfDesc': {

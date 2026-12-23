@@ -36,7 +36,11 @@ export default {
   'Char.paralysed': ['remixed', 'Char_StaParalysed'],
   'Char.frightened': ['remixed', 'Char_StaFrightened'],
   'Char.rooted': ['remixed', 'Char_StaRooted'],
-  'Char.crippled': ['remixed', 'CrippleBuff_Name'],
+  'Char.crippled': {
+    from: ['remixed', 'CrippleBuff_Name'],
+    edits: [['נכה', 'צליעה']],
+    reason: 'נכה 是“残疾人”，冒犯，实际只是减速',
+  },
   'Char.bleeding': ['remixed', 'BleedingBuff_Name'],
   'Char.dizzy': { own: '自译，未经母语者审校' },
   'Char.invisible': { own: '自译，未经母语者审校' },

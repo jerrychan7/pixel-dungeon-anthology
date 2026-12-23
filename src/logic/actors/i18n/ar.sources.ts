@@ -9,7 +9,7 @@ export default {
   'Char.smbMissed': { own: '自译，未经母语者审校' },
   'Char.outOfParalysis': {
     from: ['remixed', 'Char_OutParalysis'],
-    edits: [['كسر الألم شلل %s', 'أخرج الألم {name} من حالة الشلل']],
+    edits: [['كسر الألم شلل %s', '{name}: زال الشلل بفعل الألم']],
     reason: '对照英文通读后改正语法和用词',
   },
   'Char.hit': { own: '自译，未经母语者审校' },
@@ -19,7 +19,11 @@ export default {
     reason: '对照英文通读后改正语法和用词',
   },
   'Char.defeat': { own: '自译，未经母语者审校' },
-  'Char.dodged': ['shattered', 'actors.char.def_verb'],
+  'Char.dodged': {
+    from: ['shattered', 'actors.char.def_verb'],
+    edits: [['تفادي', 'تفادٍ']],
+    reason: '对照英文通读后改正语法和用词',
+  },
   'Char.poisoned': {
     from: ['shattered', 'actors.buffs.poison.name'],
     edits: [['مسموم', 'تسمم']],
@@ -46,7 +50,7 @@ export default {
   },
   'Char.crippled': {
     from: ['shattered', 'actors.buffs.cripple.name'],
-    edits: [['شلل', 'إعاقة']],
+    edits: [['شلل', 'عرج']],
     reason: '对照英文通读后改正语法和用词',
   },
   'Char.bleeding': ['shattered', 'actors.buffs.bleeding.name'],

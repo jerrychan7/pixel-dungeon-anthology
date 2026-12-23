@@ -31,11 +31,15 @@ export default {
   'InterlevelScene.ascending': { own: '自译，未经母语者审校' },
   'InterlevelScene.loading': {
     from: ['remixed', 'InterLevelScene_Loading'],
-    edits: [['נטען...', 'טוען...']],
+    edits: [['נטען...', 'טוענים...']],
     reason: '对照英文通读后改正语法和用词',
   },
   'InterlevelScene.resurrecting': { own: '自译，未经母语者审校' },
-  'InterlevelScene.returning': ['remixed', 'InterLevelScene_Returning'],
+  'InterlevelScene.returning': {
+    from: ['remixed', 'InterLevelScene_Returning'],
+    edits: [['חוזר...', 'חוזרים...']],
+    reason: '对照英文通读后改正语法和用词',
+  },
   'InterlevelScene.falling': ['remixed', 'InterLevelScene_Falling'],
   'InterlevelScene.fileNotFound': {
     from: ['remixed', 'InterLevelScene_FileNotFound'],
@@ -72,10 +76,10 @@ export default {
     edits: [
       [
         'כדי לפתוח "אתגרים", נצח את המשחק עם כל סוג דמות.',
-        'כדי לפתוח את «אתגרים», יש לנצח במשחק עם מקצוע כלשהו.',
+        'כדי לפתוח את "אתגרים", יש לנצח במשחק עם מקצוע כלשהו.',
       ],
     ],
-    reason: '改成不分性别、通顺的说法',
+    reason: '对照英文改正拼写、标点和写法',
   },
   'StartScene.damagedSave': { own: '自译，未经母语者审校' },
   'SurfaceScene.pet': { own: '自译，未经母语者审校' },

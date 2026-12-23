@@ -192,7 +192,11 @@ export default {
     edits: [['الاضائه', 'الإضاءة']],
     reason: '对照英文改正拼写、标点和写法',
   },
-  'WndSettings.quickslot': ['remixed', 'WndSettings_SecondQuickslot'],
+  'WndSettings.quickslot': {
+    from: ['remixed', 'WndSettings_SecondQuickslot'],
+    edits: [['الفتحة السريعة الثانية', 'الخانة السريعة الثانية']],
+    reason: '对照英文通读后改正语法和用词',
+  },
   'WndSettings.music': ['remixed', 'WndSettings_Music'],
   'WndSettings.sound': ['remixed', 'WndSettings_Sound'],
 } satisfies TranslationSources<typeof en>;

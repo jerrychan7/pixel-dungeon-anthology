@@ -6,7 +6,13 @@ import type { en } from './en';
 export default {
   'ConfusionGas.tileDesc': ['remixed', 'ConfusionGas_Info'],
   'Fire.tileDesc': ['remixed', 'Fire_Info'],
-  'Foliage.tileDesc': ['remixed', 'Foliage_Info'],
+  'Foliage.tileDesc': {
+    from: ['remixed', 'Foliage_Info'],
+    edits: [
+      ['קרני אור חודרות את אפלוליות הגן התת-קרקעי.', 'קרני אור חודרות את אפלוליות הגן התת־קרקעי.'],
+    ],
+    reason: '对照英文改正拼写、标点和写法',
+  },
   'ParalyticGas.tileDesc': { own: '自译，未经母语者审校' },
   'SacrificialFire.worthy': { own: '自译，未经母语者审校' },
   'SacrificialFire.unworthy': { own: '自译，未经母语者审校' },

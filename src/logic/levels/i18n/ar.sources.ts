@@ -29,7 +29,11 @@ export default {
   'Level.embersName': ['shattered', 'levels.level.embers_name'],
   'Level.lockedDoorName': ['shattered', 'levels.level.locked_door_name'],
   'Level.pedestalName': ['shattered', 'levels.level.pedestal_name'],
-  'Level.barricadeName': ['shattered', 'levels.level.barricade_name'],
+  'Level.barricadeName': {
+    from: ['shattered', 'levels.level.barricade_name'],
+    edits: [['متاريس', 'متراس']],
+    reason: '对照英文通读后改正语法和用词',
+  },
   'Level.highGrassName': ['shattered', 'levels.level.high_grass_name'],
   'Level.lockedExitName': {
     from: ['shattered', 'levels.level.locked_exit_name'],
@@ -133,7 +137,11 @@ export default {
     reason: '对照英文改正拼写、标点和写法',
   },
   'Level.alchemyDesc': { own: '自译，未经母语者审校' },
-  'Level.emptyWellDesc': ['shattered', 'levels.level.empty_well_desc'],
+  'Level.emptyWellDesc': {
+    from: ['shattered', 'levels.level.empty_well_desc'],
+    edits: [['جفّ البئر.', 'جفّت البئر.']],
+    reason: 'بئر 是阴性，动词用了阳性',
+  },
   'SewerLevel.waterName': ['shattered', 'levels.sewerlevel.water_name'],
   'SewerLevel.emptyDecoDesc': ['shattered', 'levels.sewerlevel.empty_deco_desc'],
   'SewerLevel.bookshelfDesc': {

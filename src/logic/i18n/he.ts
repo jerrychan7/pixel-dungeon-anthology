@@ -17,7 +17,7 @@ export default {
     wellOfHealth: 'באר הבריאות',
     wellOfAwareness: 'באר המודעות',
     wellOfTransmutation: 'באר ההמרה',
-    sacrificialFire: 'חדר הקורבנות',
+    sacrificialFire: 'חדר ההקרבה',
     alchemy: 'קדרת אלכימיה',
     garden: 'גן',
     statue: 'פסל מונפש',
