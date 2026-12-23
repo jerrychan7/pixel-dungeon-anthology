@@ -5,6 +5,7 @@ import { Hero } from '@logic/actors/hero/Hero';
 import { HeroClass } from '@logic/actors/hero/HeroClass';
 import { Badges } from '@logic/Badges';
 import { Bones } from '@logic/Bones';
+import { Hunger } from '@logic/actors/buffs/Hunger';
 import { Dungeon } from '@logic/Dungeon';
 import { DungeonSaves } from '@logic/DungeonSaves';
 import { GamesInProgress } from '@logic/GamesInProgress';
@@ -381,5 +382,36 @@ describe('进行中的游戏', () => {
       level: 8,
       challenges: true,
     });
+  });
+});
+
+describe('遗骨文件', () => {
+  test('取过一次没有以后又留下遗骨，同一个英雄当场能取到', () => {
+    world.hero.belongings.weapon = new Dagger();
+    Dungeon.depth = 4;
+    expect(Bones.get()).toBeNull();
+    useRolls(world.view, [pick(0, 4)]);
+    Bones.leave();
+    expect(Bones.get()).toBeInstanceOf(Dagger);
+  });
+
+  test('里面不是物品时报错', () => {
+    const bundle = files.newBundle();
+    bundle.put('level', 1);
+    bundle.put('item', new Hunger());
+    files.write('bones.dat', bundle);
+    expect(() => Bones.get()).toThrow('不是物品');
+  });
+
+  test('等级没超过上限的装备耐久保持原样', () => {
+    const dagger = new Dagger();
+    dagger.upgradeBy(4);
+    dagger.use();
+    dagger.use();
+    world.hero.belongings.weapon = dagger;
+    Dungeon.depth = 6;
+    useRolls(world.view, [pick(0, 4)]);
+    Bones.leave();
+    expect(present(Bones.get(), '遗骨').durability()).toBe(dagger.durability());
   });
 });
