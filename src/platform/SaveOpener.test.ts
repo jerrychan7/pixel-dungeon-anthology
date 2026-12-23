@@ -1,9 +1,9 @@
-import { expect, test } from 'vitest';
+import { afterEach, expect, test, vi } from 'vitest';
 import { Bundle } from './Bundle';
-import type { DatabaseFactory } from './IndexedDbBackend';
+import { type DatabaseFactory, OPEN_TIMEOUT_MS } from './IndexedDbBackend';
 import { SaveOpener, UnsupportedBrowserError } from './SaveOpener';
 import type { LockRequester } from './save-lock';
-import type { SaveStorage } from './SaveStorage';
+import { SaveOpenError, type SaveStorage } from './SaveStorage';
 
 // 内存里的假数据库，只照 IndexedDB 的规则做用得到的部分：
 // 事件都在以后才发出；事务里的改动先记着，完成时才一起生效，作废时全部丢掉。
@@ -190,6 +190,8 @@ class FakeServer implements DatabaseFactory {
   putError: { name: string; error: Error } | null = null;
   // 打开以后马上断开，模拟一直连不上。
   closeOnOpen = false;
+  // 打开的请求过这么久才有结果。
+  openDelay = 0;
   readonly connections: FakeDatabase[] = [];
   readonly transactions: FakeTransaction[] = [];
 
@@ -208,7 +210,7 @@ class FakeServer implements DatabaseFactory {
       this.connections.push(database);
       database.closed = this.closeOnOpen;
       request.emit('success');
-    }, 0);
+    }, this.openDelay);
     return request;
   }
 
@@ -470,4 +472,71 @@ test('第一次玩时数据库是新建的，读入以后只写改过的', async
   saves.write('b', bundleOf(2));
   await saves.flush();
   expect(server.rows).toEqual(new Map([['b', textOf(2)]]));
+});
+
+afterEach(() => {
+  vi.useRealTimers();
+});
+
+test('打开一直没有结果时报错，不当成空存档；迟到的连接关掉，重试能读到原来的存档', async () => {
+  vi.useFakeTimers();
+  const { opener, server, opened } = setUp({ a: textOf(1) });
+  server.openDelay = 60_000;
+  const first = expect(opener.open()).rejects.toBeInstanceOf(SaveOpenError);
+  await vi.advanceTimersByTimeAsync(OPEN_TIMEOUT_MS);
+  await first;
+  expect(opened).toEqual([]);
+  expect(server.transactions).toEqual([]);
+
+  await vi.advanceTimersByTimeAsync(60_000);
+  expect(server.connections.map(({ closed }) => closed)).toEqual([true]);
+
+  server.openDelay = 0;
+  const second = openSaves(opener);
+  await vi.advanceTimersByTimeAsync(100);
+  expect((await second).read('a')?.getInt('value')).toBe(1);
+  expect(server.rows).toEqual(new Map([['a', textOf(1)]]));
+});
+
+test('每次打开都要很久时，重试等得更久，能成功', async () => {
+  vi.useFakeTimers();
+  const { opener, server } = setUp({ a: textOf(1) });
+  server.openDelay = OPEN_TIMEOUT_MS * 1.5;
+  const first = expect(opener.open()).rejects.toThrow('没有结果');
+  await vi.advanceTimersByTimeAsync(OPEN_TIMEOUT_MS);
+  await first;
+
+  const second = openSaves(opener);
+  await vi.advanceTimersByTimeAsync(OPEN_TIMEOUT_MS * 2);
+  expect((await second).read('a')?.getInt('value')).toBe(1);
+  expect(server.connections.map(({ closed }) => closed)).toEqual([true, false]);
+});
+
+test('玩的途中重新打开超时算写失败；数据库是迟到的请求新建的，下一次仍然写全部', async () => {
+  const { opener, server } = setUp({ game: textOf(1), depth1: textOf(2) });
+  const saves = await openSaves(opener);
+  vi.useFakeTimers();
+  server.exists = false;
+  server.rows = new Map();
+  server.disconnect(true);
+  server.openDelay = 60_000;
+
+  saves.write('game', bundleOf(3));
+  const failed = expect(saves.flush()).rejects.toThrow('没有结果');
+  await vi.advanceTimersByTimeAsync(OPEN_TIMEOUT_MS);
+  await failed;
+  await vi.advanceTimersByTimeAsync(60_000);
+  expect(server.connections.at(-1)?.closed).toBe(true);
+  expect(server.rows.size).toBe(0);
+
+  server.openDelay = 0;
+  const written = saves.flush();
+  await vi.advanceTimersByTimeAsync(100);
+  await written;
+  expect(server.rows).toEqual(
+    new Map([
+      ['game', textOf(3)],
+      ['depth1', textOf(2)],
+    ]),
+  );
 });
