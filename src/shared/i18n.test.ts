@@ -7,6 +7,7 @@ import {
   setLanguage,
   translator,
   type Shape,
+  type PartialShape,
   type Translation,
   type TranslationSources,
   capitalizeShown,
@@ -77,13 +78,17 @@ test('按语言取词、填参数', () => {
   expect(t('Item.prompt')).toBe('[[Choose]]');
 });
 
-export const partial = { Color: { red: '赤' } } satisfies Translation<typeof en, 'he'>;
+// 语言表里现在没有未完成的语言，这里直接用未完成的语言要满足的类型。
+export const partial = { Color: { red: '赤' } } satisfies PartialShape<typeof en>;
 export const partialExtra = {
   // @ts-expect-error 未完成的语言也不能多键
   Color: { pink: '桃' },
-} satisfies Translation<typeof en, 'he'>;
+} satisfies PartialShape<typeof en>;
+// @ts-expect-error 语言表里标了完整的语言缺键
+export const completeMissing = { Color: { red: '赤' } } satisfies Translation<typeof en, 'he'>;
 
 test('未完成的语言缺的键显示英文', () => {
+  asIncomplete('he');
   setLanguage('he', { x: partial });
   expect([t('Color.red'), t('Color.blue'), t('Item.full', { item: '剣' })]).toEqual([
     '赤',
@@ -169,7 +174,7 @@ const japanese = {
 };
 
 /** 下面几条测的是没译完的语言：语言表里哪些语言没译完会变，这里临时定下来。 */
-function asIncomplete(...codes: readonly ('it' | 'nl')[]): void {
+function asIncomplete(...codes: readonly ('he' | 'it' | 'nl')[]): void {
   for (const code of codes) {
     const before = LANGUAGES[code].complete;
     Object.assign(LANGUAGES[code], { complete: false });
@@ -188,6 +193,16 @@ test('整句退回英文时，填进去的名字也用英文', () => {
   // 套了两层、后面带强化等级和数量。
   const item = `${named('Name.broken', { item: named('Name.armor') })}+1 x2 :10`;
   expect(named('Name.wearing', { item })).toBe('You are wearing the broken cloth armor+1 x2 :10.');
+});
+
+test('名字里套着带隔离符的后缀时，退回英文的句子仍换得回英文', () => {
+  asIncomplete('he');
+  setLanguage('he', { n: { Name: { armor: 'שריון', broken: '{item} שבור' } } });
+  const armor = `${named('Name.armor')}\u2066+1\u2069`;
+  const item = named('Name.broken', { item: armor });
+  expect(named('Name.wearing', { item })).toBe(
+    '\u2068You are wearing the broken cloth armor+1.\u2069',
+  );
 });
 
 test('首字母改过大写的名字也换得回来；译文相同的两个英文按最后一次取的换', () => {
@@ -218,4 +233,22 @@ test('给玩家看的大写按当前语言转，英文和首字母带重音的�
   setLanguage('en');
   expect(both()).toEqual(['IKSIR', 'Iksir']);
   expect(capitalizeShown('')).toBe('');
+});
+
+test('从右往左的语言里退回英文的整句加隔离符，名字不加；句首大写越过隔离符', () => {
+  const t = translator('test/rtl', {
+    Item: { name: 'potion', done: 'You are healed.\n\n{name} is gone!', title: 'Healing' },
+    About: { text: 'Try it! ;)\nVisit the website:' },
+  });
+  setLanguage('ar');
+  expect(t('Item.name')).toBe('potion');
+  expect(t('Item.title')).toBe('Healing');
+  expect(t('Item.done', { name: 'x' })).toBe(
+    '\u2068You are healed.\u2069\n\n\u2068x is gone!\u2069',
+  );
+  expect(t('About.text')).toBe('\u2068Try it! ;)\u2069\n\u2068Visit the website:\u2069');
+  expect(capitalizeShown('\u2068potion\u2069 x')).toBe('\u2068Potion\u2069 x');
+  setLanguage('de');
+  expect(t('Item.done', { name: 'x' })).toBe('You are healed.\n\nx is gone!');
+  setLanguage('en');
 });

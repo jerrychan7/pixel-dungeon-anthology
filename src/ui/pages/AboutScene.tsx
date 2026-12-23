@@ -7,6 +7,7 @@ import { LICENSES_PATH, SOURCE_URL } from '@shared/project-url';
 import { onSettled } from 'solid-js';
 import { t as uiText } from '../i18n';
 import { Icon } from '../widgets/Icon';
+import { Isolated } from '../widgets/Isolated';
 import { ExitButton } from './ExitButton';
 import { fitScale, focusPage, listenEscape } from './page-frame';
 import '../widgets/widgets.css';
@@ -37,7 +38,7 @@ export function AboutScene(props: { onBack: () => void }) {
       <div class="pd-about-text">
         <p>{t('AboutScene.text')}</p>
         <a href={`http://${LINK}`} target="_blank" rel="noopener">
-          {LINK}
+          <Isolated text={LINK} />
         </a>
         <p>{t('AboutScene.edition')}</p>
         <p>{t('AboutScene.translations')}</p>

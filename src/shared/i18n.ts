@@ -2,7 +2,13 @@
 // 英文词条随代码打进主程序；别的语言在运行时整份交进来（见 setLanguage）。
 
 import { Utils } from '@shared/Utils';
-import { isPlural, LANGUAGES, type Direction, type LanguageCode } from '@shared/languages';
+import {
+  isPlural,
+  LANGUAGES,
+  type Direction,
+  type LanguageCode,
+  languageInfo,
+} from '@shared/languages';
 
 /** 'test' 是查漏用的：英文原文两边加记号，页面上没有记号的文字就是没迁的。 */
 export type Language = LanguageCode | 'test';
@@ -58,10 +64,26 @@ const NAME_PARAMS: ReadonlySet<string> = new Set([
 // 物品名后面的强化等级、数量和力量要求。
 const ITEM_SUFFIX = /(?:[+-]\d+)?(?: x\d+)?(?: :\d+\??)?$/;
 
+/**
+ * full 是 name 后面接了强化等级、数量、力量要求的整个物品名。从右往左时把接上去的每一段固定成
+ * 从左往右，不然 +1、:11 显示成 1+、11:。别的语言和按英文拼的名字原样返回。
+ */
+export function keepSuffixLtr(full: string, name: string): string {
+  return textDirection() === 'rtl'
+    ? name + full.slice(name.length).replaceAll(/\S+/g, '\u2066$&\u2069')
+    : full;
+}
+
+// 隔离符只管显示：查英文用的键和要查的名字都去掉它们，按英文拼的整句里也不留。
+function withoutIsolates(text: string): string {
+  return text.replaceAll(/[\u2066-\u2069]/g, '');
+}
+
 /** 找不到对应的英文时原样返回。 */
 function englishName(text: string): string {
-  const suffix = ITEM_SUFFIX.exec(text)?.[0] ?? '';
-  const name = text.slice(0, text.length - suffix.length);
+  const shown = withoutIsolates(text);
+  const suffix = ITEM_SUFFIX.exec(shown)?.[0] ?? '';
+  const name = shown.slice(0, shown.length - suffix.length);
   const exact = produced.get(name);
   if (exact !== undefined) {
     return exact + suffix;
@@ -69,7 +91,7 @@ function englishName(text: string): string {
   // 句首或标题里的名字改过首字母大写。
   const first = name.charAt(0).toLocaleLowerCase(current === 'test' ? 'en' : current);
   const lower = produced.get(first + name.slice(1));
-  return lower === undefined ? text : Utils.capitalize(lower) + suffix;
+  return lower === undefined ? shown : Utils.capitalize(lower) + suffix;
 }
 
 function englishParams(params: Values): Values {
@@ -103,18 +125,27 @@ export function capitalizeShown(text: string): string {
   if (text === '') {
     return text;
   }
+  // 从右往左的语言里开头可能是隔离符，要大写的是它后面的字。
+  const isolates = /^[\u2066-\u2068]+/.exec(text)?.[0] ?? '';
+  if (isolates !== '') {
+    return isolates + capitalizeShown(text.slice(isolates.length));
+  }
   if (current === 'nl' && text.startsWith('ij')) {
     return `IJ${text.slice(2)}`;
   }
   return current === 'tr' && text.startsWith('i') ? `İ${text.slice(1)}` : Utils.capitalize(text);
 }
 
-/**
- * 当前语言的书写方向。页面根元素一直是 ltr；显示文字的容器（窗口、页面、日志、提示条）
- * 要跟随语言时，自己把 dir 设成它。
- */
+// 查漏用的 test 语言按哪个方向排版。地址里写 ?lang=test&dir=rtl 时是 rtl，只用来看版面。
+let testDirection: Direction = 'ltr';
+
+export function setTestDirection(direction: Direction): void {
+  testDirection = direction;
+}
+
+/** 当前语言的书写方向。页面根元素的 dir 跟着它，见 apply-language.ts。 */
 export function textDirection(): Direction {
-  return current === 'test' ? 'ltr' : LANGUAGES[current].direction;
+  return current === 'test' ? testDirection : LANGUAGES[current].direction;
 }
 
 /**
@@ -168,7 +199,7 @@ export function indefinite(noun: string): string {
  * 用于填进句子中间、英文里要大写而别的语言按词条写法的名字。
  */
 export function capitalizeInEnglish(text: string): string {
-  return current === 'test' || current === 'en' || !LANGUAGES[current].complete
+  return current === 'test' || current === 'en' || !languageInfo(current).complete
     ? capitalizeShown(text)
     : text;
 }
@@ -205,7 +236,8 @@ export type Shape<T, C extends LanguageCode = 'zh-Hans'> = {
       : Shape<T[K], C>;
 };
 
-type PartialShape<T> = {
+/** 没译完的语言可以缺键，不能多键。语言表里现在没有这样的语言，加新语言时会有。 */
+export type PartialShape<T> = {
   [K in keyof T]?: T[K] extends string
     ? string
     : T[K] extends PluralForms
@@ -338,6 +370,30 @@ function fill(key: string, text: string, params: Values, isolate: boolean): stri
   });
 }
 
+// 整句以句末标点结尾。后面可能跟着引号或括号。
+// `;)` 和 `:` 是关于页里两行的结尾。
+const SENTENCE_END = /(?:[.!?…]["'”)\]]*|;\)|:)$/;
+
+/**
+ * 从右往左的语言里退回英文的整句，每一行两边加隔离符：拼在译文旁边时，它行末的标点仍在
+ * 英文的右端。名字和词不加，它们还要拿来拼别的句子。
+ */
+function isolateLines(text: string): string {
+  return text
+    .split('\n')
+    .map((line) => (SENTENCE_END.test(line) ? `\u2068${line}\u2069` : line))
+    .join('\n');
+}
+
+/** 退回英文或查漏用的语言里，交出去的样子。 */
+function fallback(filled: string): string {
+  // 记号用方括号：画布的位图字体里有它，飘字不会抛错。
+  if (current === 'test') {
+    return `[[${filled}]]`;
+  }
+  return current !== 'en' && LANGUAGES[current].direction === 'rtl' ? isolateLines(filled) : filled;
+}
+
 /** scope 是这个词条目录从 src/ 起、不带 /i18n 的路径，译文按它查。 */
 export function translator<const E extends object>(
   scope: string,
@@ -349,10 +405,13 @@ export function translator<const E extends object>(
       const translated = template(lookup(table, key), current, params);
       if (translated !== undefined && fits(translated, params)) {
         const result = fill(key, translated, params, LANGUAGES[current].direction === 'rtl');
-        if (!LANGUAGES[current].complete && result.length <= LONGEST_NAME) {
+        if (!languageInfo(current).complete && result.length <= LONGEST_NAME) {
           const original = template(lookup(en, key), 'en', params);
           if (original !== undefined) {
-            produced.set(result, fill(key, original, englishParams(params), false));
+            produced.set(
+              withoutIsolates(result),
+              fill(key, original, englishParams(params), false),
+            );
           }
         }
         return result;
@@ -366,7 +425,6 @@ export function translator<const E extends object>(
       throw new RangeError(`t：没有「${key}」这条文字。`);
     }
     const filled = fill(key, english, current === 'test' ? params : englishParams(params), false);
-    // 记号用方括号：画布的位图字体里有它，飘字不会抛错。
-    return current === 'test' ? `[[${filled}]]` : filled;
+    return fallback(filled);
   };
 }

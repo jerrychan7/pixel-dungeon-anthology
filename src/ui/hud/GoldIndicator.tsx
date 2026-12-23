@@ -12,8 +12,8 @@ export function GoldIndicator(props: { gold: number }) {
       {(gold) => {
         held ||= gold > 0;
         return held ? (
-          <span class="pd-gold" dir="ltr">
-            {gold}
+          <span class="pd-gold">
+            <bdi dir="ltr">{gold}</bdi>
           </span>
         ) : null;
       }}

@@ -291,11 +291,11 @@
 }
 
 .pd-exit {
-  right: 0;
+  inset-inline-end: 0;
 }
 
 .pd-prefs {
-  left: 0;
+  inset-inline-start: 0;
 }
 
 .pd-page-title {
@@ -397,7 +397,7 @@
 
 .pd-version {
   position: fixed;
-  right: 0;
+  inset-inline-end: 0;
   bottom: 0;
   margin: 0;
   font: var(--text-number);
@@ -637,5 +637,18 @@
 
   .pd-fading .pd-page::after {
     content: none;
+  }
+}
+
+/* 门和向右的箭头，从右往左时翻过来。 */
+[dir='rtl'] .pd-exit > .pd-sprite {
+  transform: scaleX(-1);
+}
+
+/* 阿拉伯语、希伯来语的行高大一些，最小的手机竖屏上选职业页会多出一两像素的滚动条，间距收小一点。 */
+@media (orientation: portrait) {
+  :root:lang(ar) .pd-start,
+  :root:lang(he) .pd-start {
+    gap: calc(var(--px) * 5);
   }
 }

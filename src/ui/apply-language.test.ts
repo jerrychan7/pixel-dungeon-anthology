@@ -6,7 +6,7 @@ import { actionLabel } from './action-label';
 import { chooseLanguage, useLanguage } from './apply-language';
 import { sentence } from './hud/log-lines';
 
-const root = { lang: '' };
+const root = { lang: '', dir: '' };
 
 afterEach(() => {
   useLanguage('en', {}, root);
@@ -52,7 +52,18 @@ test('手动可以选未完成的语言；没有译文的语言不认、不记',
   expect(settings.language()).toBe('ja');
 });
 
-test('根元素标语言；书写方向由 textDirection 给', () => {
+test('dir=rtl 只让测试语言从右往左', () => {
+  choose('?lang=test&dir=rtl');
+  useLanguage('test', {}, root);
+  expect([root.lang, root.dir]).toEqual(['en', 'rtl']);
+  useLanguage('zh-Hans', {}, root);
+  expect(root.dir).toBe('ltr');
+  choose('?lang=test');
+  useLanguage('test', {}, root);
+  expect(root.dir).toBe('ltr');
+});
+
+test('根元素标语言和书写方向', () => {
   useLanguage('zh-Hans', messagesOf('zh-Hans'), root);
   expect([
     language(),
@@ -61,8 +72,9 @@ test('根元素标语言；书写方向由 textDirection 给', () => {
     actionLabel('DRINK'),
     actionLabel('WAVE'),
   ]).toEqual(['zh-Hans', 'zh-Hans', 'ltr', '饮用', 'WAVE']);
+  expect(root.dir).toBe('ltr');
   useLanguage('he', {}, root);
-  expect([root.lang, textDirection(), actionLabel('DRINK')]).toEqual(['he', 'rtl', 'DRINK']);
+  expect([root.lang, root.dir, actionLabel('DRINK')]).toEqual(['he', 'rtl', 'DRINK']);
 });
 
 test('按语言补句末标点，已经有标点的不补', () => {
@@ -73,4 +85,35 @@ test('按语言补句末标点，已经有标点的不补', () => {
   expect(sentence('你现在有了力量药水')).toBe('你现在有了力量药水。');
   expect(sentence('你漂浮到了空中！')).toBe('你漂浮到了空中！');
   expect(sentence('You float into the air!')).toBe('You float into the air!');
+  useLanguage('ar', {}, root);
+  for (const ending of ['؟', '،', '؛', '۔', '.', '.\u2069', '؟\u2069\u2069']) {
+    expect(sentence(`علاج${ending}`)).toBe(`علاج${ending}`);
+  }
+  expect(sentence('\u2068علاج\u2069')).toBe('\u2068علاج\u2069.');
+});
+
+test('希伯来语直引号前面有句末标点时算收尾，别的语言不认直引号', () => {
+  useLanguage('he', {}, root);
+  const quoted = '"הקורבן שלך ראוי, וראויה גם נשמתך!"';
+  expect(sentence(quoted)).toBe(quoted);
+  expect(sentence('"טוב.\u2069"')).toBe('"טוב.\u2069"');
+  expect(sentence('קראת "שלום"')).toBe('קראת "שלום".');
+  for (const code of ['en', 'ar', 'de'] as const) {
+    useLanguage(code, {}, root);
+    expect(sentence('He said "no!"')).toContain('He said "no!".');
+  }
+});
+
+test('从右往左时整句是英文的日志两边加隔离符，句点留在英文右端', () => {
+  useLanguage('he', {}, root);
+  expect(sentence('you die')).toBe('\u2068You die.\u2069');
+  expect(sentence('You die...')).toBe('\u2068You die...\u2069');
+  // 已经加过的不再加；有本地文字的句子按页面方向排。
+  expect(sentence('\u2068You die.\u2069')).toBe('\u2068You die.\u2069');
+  expect(sentence('DM-300 מתקן את עצמו!')).toBe('DM-300 מתקן את עצמו!');
+  expect(sentence('\u2068גיבור\u2069: "\u2068שלום\u2069" ')).toBe(
+    '\u2068גיבור\u2069: "\u2068שלום\u2069" ',
+  );
+  useLanguage('de', {}, root);
+  expect(sentence('you die')).toBe('You die.');
 });

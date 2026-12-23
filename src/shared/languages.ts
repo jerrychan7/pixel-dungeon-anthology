@@ -256,16 +256,18 @@ export const LANGUAGES = {
   },
   ar: {
     name: 'العربية',
-    complete: false,
-    autoSelect: false,
+    complete: true,
+    autoSelect: true,
+    unreviewed: true,
     direction: 'rtl',
     plurals: ['zero', 'one', 'two', 'few', 'many', 'other'],
     upstream: { shattered: 'ar', remixed: 'ar' },
   },
   he: {
     name: 'עברית',
-    complete: false,
-    autoSelect: false,
+    complete: true,
+    autoSelect: true,
+    unreviewed: true,
     direction: 'rtl',
     plurals: ['one', 'two', 'other'],
     upstream: { remixed: 'he' },
@@ -281,6 +283,15 @@ export function isLanguageCode(value: string): value is LanguageCode {
 export const LANGUAGE_CODES: readonly LanguageCode[] = Object.keys(LANGUAGES).filter((code) =>
   isLanguageCode(code),
 );
+
+/**
+ * 一种语言的资料，各项按 LanguageInfo 里声明的类型读。直接读 LANGUAGES 时类型是表里写的那个值，
+ * 现在各种语言的 complete、autoSelect 都是 true，判断它们会被类型检查当成多余；加新语言时会先
+ * 标 false。
+ */
+export function languageInfo(code: LanguageCode): LanguageInfo {
+  return LANGUAGES[code];
+}
 
 /**
  * 把浏览器或地址里的语言标记归到语言表里的一种；表里没有返回 null。

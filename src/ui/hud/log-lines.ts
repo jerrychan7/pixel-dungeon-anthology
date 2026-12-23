@@ -1,7 +1,7 @@
 // 日志怎样合并和丢掉旧段落。
 // 对应 [GameLog.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/GameLog.java#MAX_LINES,PUNCTUATION,recreateLines,lastEntry,lastColor,entries,onSignal,newLine,wipe,Entry,text,color)。
 
-import { language, capitalizeShown } from '@shared/i18n';
+import { language, capitalizeShown, textDirection } from '@shared/i18n';
 import type { LogKind, LogMessage } from '@logic/GLog';
 
 export const MAX_LINES = 3;
@@ -19,6 +19,12 @@ export interface LogState {
 
 export const EMPTY_LOG: LogState = { entries: [], open: false };
 
+// 希伯来语用直引号。引号前面已经有句末标点才算收尾；别的语言不认直引号。
+const HEBREW_QUOTE_END = /[.?!…]\u2069*"\u2069*$/;
+
+// 阿拉伯语、希伯来语的字母。
+const OWN_LETTER = /[\p{Script=Arabic}\p{Script=Hebrew}]/u;
+
 /** 结尾不是标点或空格就补一个句点。 */
 export function sentence(text: string): string {
   // 中文、日文界面里还没迁的英文句子仍用英文句号。
@@ -27,7 +33,15 @@ export function sentence(text: string): string {
     /\p{Script=Han}|\p{Script=Hiragana}|\p{Script=Katakana}/u.test(text)
       ? '。'
       : '.';
-  return capitalizeShown(text) + (/[.,;?! 。，！？；…”“»」』]$/.test(text) ? '' : stop);
+  // ؟ ، ؛ ۔ 是阿拉伯语的问号、逗号、分号、句号。从右往左的语言里标点后面可能还有隔离符。
+  const ended =
+    /[.,;?! 。，！？；…”“»」』؟،؛۔]\u2069*$/.test(text) ||
+    (language() === 'he' && HEBREW_QUOTE_END.test(text));
+  const shown = capitalizeShown(text) + (ended ? '' : stop);
+  // 从右往左时整句是英文的，两边加隔离符，句末标点才在英文的右端。
+  return textDirection() === 'rtl' && !OWN_LETTER.test(shown) && !shown.startsWith('\u2068')
+    ? `\u2068${shown}\u2069`
+    : shown;
 }
 
 // ” 和 … 别的语言也用来收尾，只有跟在中文、日文的字和标点后面时才不加空格。

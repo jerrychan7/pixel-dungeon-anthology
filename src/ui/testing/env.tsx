@@ -8,7 +8,8 @@ import { Play } from '@logic/testing/play';
 import { useTestLanguage } from '@logic/testing/use-language';
 import { GameInput } from '@logic/GameInput';
 import { GameQueries } from '@logic/GameQueries';
-import { LANGUAGES, LANGUAGE_CODES, type LanguageCode } from '@shared/languages';
+import { setLanguage, setTestDirection, textDirection } from '@shared/i18n';
+import { LANGUAGE_CODES, type LanguageCode, languageInfo } from '@shared/languages';
 import { windowContent } from '../DungeonUi';
 import { setFontLanguage } from '../font-language';
 import { createSession } from '../game-session';
@@ -26,10 +27,42 @@ import '../pages/pages.css';
 import '../pages/scenes.css';
 import '../windows/windows.css';
 import '../hud/hud.css';
+import { longMessages } from './rtl-text';
 import type { Viewport } from './viewports';
 
 /** 语言表里标为完整的全部语言，新加的语言不用改测试。 */
-export const COMPLETE_LANGUAGES = LANGUAGE_CODES.filter((code) => LANGUAGES[code].complete);
+export const COMPLETE_LANGUAGES = LANGUAGE_CODES.filter((code) => languageInfo(code).complete);
+
+/**
+ * 扫描和界面测试能用的语言。'mirror-ltr'、'mirror-rtl' 是同一种测试语言分别从左往右、从右往左排，
+ * 'ar-long'、'he-long' 是 rtl-text.ts 的阿拉伯语、希伯来语长句子。
+ */
+export type TestedLanguage = LanguageCode | 'mirror-ltr' | 'mirror-rtl' | 'ar-long' | 'he-long';
+
+export const RTL_LANGUAGES = ['mirror-rtl', 'ar-long', 'he-long'] as const;
+
+/** 这种语言在根元素上写的语言代码，选字体也按它。 */
+export function rootLanguage(code: TestedLanguage): LanguageCode {
+  if (code === 'mirror-ltr' || code === 'mirror-rtl') {
+    return 'en';
+  }
+  if (code === 'ar-long') {
+    return 'ar';
+  }
+  return code === 'he-long' ? 'he' : code;
+}
+
+function useTested(code: TestedLanguage): void {
+  setTestDirection(code === 'mirror-rtl' ? 'rtl' : 'ltr');
+  if (code === 'mirror-ltr' || code === 'mirror-rtl') {
+    setLanguage('test');
+  } else if (code === 'ar-long' || code === 'he-long') {
+    const real = code === 'ar-long' ? 'ar' : 'he';
+    setLanguage(real, longMessages(real));
+  } else {
+    useTestLanguage(code);
+  }
+}
 
 const disposers: (() => void)[] = [];
 
@@ -78,6 +111,10 @@ function prepare(): void {
   const style = document.createElement('style');
   style.textContent = chromeCss();
   document.head.append(style);
+  document.documentElement.style.setProperty(
+    '--status-sheet-rtl',
+    'url("data:image/png;base64,iVBORw0KGgo=")',
+  );
   keepTextSharp();
   // 转动和淡入淡出停在起点：查的时候转到哪个角度不固定，结果会时好时坏。
   const still = document.createElement('style');
@@ -88,12 +125,14 @@ function prepare(): void {
 /**
  * 换语言和界面倍数。倍数用游戏自己的默认倍数。开局会把语言改回英文，所以要在 startGame 之后调用。
  */
-export function setUp(viewport: Viewport, code: LanguageCode): void {
+export function setUp(viewport: Viewport, code: TestedLanguage): void {
   resize(viewport);
   prepare();
-  useTestLanguage(code);
-  setFontLanguage(code);
-  document.documentElement.lang = code;
+  useTested(code);
+  const shown = rootLanguage(code);
+  setFontLanguage(shown);
+  document.documentElement.lang = shown;
+  document.documentElement.dir = textDirection();
   fitPageScale(false);
 }
 

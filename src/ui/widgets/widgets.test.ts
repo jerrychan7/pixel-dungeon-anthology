@@ -204,6 +204,10 @@ test('标签页的按键', () => {
   expect(nextTab(1, 3, 'End')).toBe(2);
   expect(nextTab(1, 3, 'a')).toBeNull();
   expect(nextTab(0, 0, 'Home')).toBeNull();
+  // 从右往左时标签从右排起，左右键对调，别的键不变。
+  expect(nextTab(0, 3, 'ArrowLeft', 'rtl')).toBe(1);
+  expect(nextTab(0, 3, 'ArrowRight', 'rtl')).toBe(2);
+  expect(nextTab(1, 3, 'End', 'rtl')).toBe(2);
 });
 
 test('按住 Enter 的重复按键拦掉，Shift 加 Enter 只长按一次', () => {

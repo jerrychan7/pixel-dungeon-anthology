@@ -6,6 +6,7 @@ import { capitalizeShown } from '@shared/i18n';
 import { t } from '@ui/windows/i18n';
 import type { CatalogueEntry } from '@logic/queries/windows';
 import { createSignal, For, Show } from 'solid-js';
+import { Isolated } from '../widgets/Isolated';
 import { ItemIcon } from '../widgets/ItemIcon';
 import { ScrollList } from '../widgets/ScrollList';
 import { Tabs } from '../widgets/Tabs';
@@ -22,7 +23,7 @@ function Entry(props: { entry: CatalogueEntry; onSelect: (entry: CatalogueEntry)
       fallback={
         <span class="pd-unknown">
           {icon()}
-          {props.entry.name}
+          <Isolated text={props.entry.name} />
         </span>
       }
     >
@@ -35,7 +36,7 @@ function Entry(props: { entry: CatalogueEntry; onSelect: (entry: CatalogueEntry)
         }}
       >
         {icon()}
-        {props.entry.name}
+        <Isolated text={props.entry.name} />
       </button>
     </Show>
   );

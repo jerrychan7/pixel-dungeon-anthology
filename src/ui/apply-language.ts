@@ -1,8 +1,14 @@
 // 启动时定要用哪种语言：地址里的 ?lang= 记进设置以后从地址里去掉；之后用设置里的；
 // 从没选过时按浏览器的语言挑。?lang=test 是查漏用的测试语言，不记进设置。新写的。
 
-import { setLanguage, type Language, type Messages } from '@shared/i18n';
-import { autoLanguage, LANGUAGES, matchLanguage, type LanguageCode } from '@shared/languages';
+import {
+  setLanguage,
+  setTestDirection,
+  textDirection,
+  type Language,
+  type Messages,
+} from '@shared/i18n';
+import { autoLanguage, matchLanguage, type LanguageCode, languageInfo } from '@shared/languages';
 
 export interface LanguageSettings {
   language(): string | null;
@@ -33,13 +39,15 @@ export function chooseLanguage(
     settings.setLanguage(wanted);
   }
   if (asked === 'test') {
+    // dir 只对查漏用的 test 语言生效：不用译文就能看从右往左的版面。
+    setTestDirection(params.get('dir') === 'rtl' ? 'rtl' : 'ltr');
     return { language: 'test', search: null };
   }
   const language =
     usable(settings.language()) ??
     autoLanguage(
       preferred,
-      translated.filter((code) => LANGUAGES[code].autoSelect),
+      translated.filter((code) => languageInfo(code).autoSelect),
     );
   if (asked === null) {
     return { language, search: null };
@@ -51,13 +59,15 @@ export function chooseLanguage(
 
 export interface LanguageRoot {
   lang: string;
+  dir: string;
 }
 
 /**
- * 切到这种语言：取词从这里开始用它，页面根元素标上语言。根元素的书写方向一直是 ltr，
- * 要跟随语言的容器用 textDirection()。
+ * 切到这种语言：取词从这里开始用它，页面根元素标上语言和书写方向。整个界面跟着根元素的
+ * 方向排，地牢画布不受它影响。
  */
 export function useLanguage(language: Language, messages: Messages, root: LanguageRoot): void {
   setLanguage(language, messages);
   root.lang = language === 'test' ? 'en' : language;
+  root.dir = textDirection();
 }

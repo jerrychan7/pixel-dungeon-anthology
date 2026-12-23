@@ -5,12 +5,15 @@
 import { t } from '@ui/hud/i18n';
 import { Icons } from '@content/Icons';
 import { Icon } from '../widgets/Icon';
+import { Isolated } from '../widgets/Isolated';
 import './hud.css';
 
 export function Toast(props: { text: string; onClose: () => void }) {
   return (
     <div class="pd-toast frame--toast-tr" role="status">
-      <span>{props.text}</span>
+      <span>
+        <Isolated text={props.text} />
+      </span>
       <button
         type="button"
         aria-label={t('Toast.close')}

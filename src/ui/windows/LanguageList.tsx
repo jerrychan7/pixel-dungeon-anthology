@@ -58,7 +58,7 @@ export function LanguageList(props: {
                 choose(code);
               }}
             >
-              <span lang={code}>{languageLabel(code, percent)}</span>
+              <bdi lang={code}>{languageLabel(code, percent)}</bdi>
               <Show when={isUnreviewed(code)}>
                 <small>{t('Language.unreviewed')}</small>
               </Show>

@@ -63,3 +63,8 @@ body:has(.pd-hud) .bottom-notices {
 .slow-hint {
   margin-block: 1rem;
 }
+
+/* 提示条用系统配色的底，不要描边。 */
+[dir='rtl'] .save-warning {
+  -webkit-text-stroke: 0;
+}

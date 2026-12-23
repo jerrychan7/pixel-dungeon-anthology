@@ -12,6 +12,7 @@ import type { JSX } from '@solidjs/web';
 import { For, onSettled, Show } from 'solid-js';
 import { playSceneMusic } from '../audio';
 import { Icon } from '../widgets/Icon';
+import { Isolated } from '../widgets/Isolated';
 import { itemRect } from '../widgets/ItemIcon';
 import { WindowStack } from '../windows/window-stack';
 import { WindowHost } from '../windows/WindowHost';
@@ -101,11 +102,13 @@ export function RankingsScene(props: { onBack: () => void }) {
                             record.win ? ItemSpriteSheet.AMULET : ItemSpriteSheet.TOMB,
                           )}
                         />
-                        <span class="pd-record-position" dir="ltr">
-                          {index() + 1}
+                        <span class="pd-record-position">
+                          <bdi dir="ltr">{index() + 1}</bdi>
                         </span>
                       </span>
-                      <span class="pd-record-text">{record.info}</span>
+                      <span class="pd-record-text">
+                        <Isolated text={record.info} />
+                      </span>
                       <Icon
                         rect={heroIcon(record.heroClass)}
                         label={capitalizeShown(HeroClass.title(record.heroClass))}
@@ -118,9 +121,9 @@ export function RankingsScene(props: { onBack: () => void }) {
             <Show when={shown().showTotal}>
               <p class="pd-total">
                 {t('RankingsScene.total').trimEnd()}{' '}
-                <span dir="ltr">
+                <bdi dir="ltr">
                   <em>{shown().won}</em>/{shown().total}
-                </span>
+                </bdi>
               </p>
             </Show>
           </Show>

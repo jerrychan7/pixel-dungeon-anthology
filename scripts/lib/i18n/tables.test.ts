@@ -20,6 +20,7 @@ import {
   typingProblems,
   duplicateNames,
   exceptedName,
+  mirroredSymbols,
 } from './tables.ts';
 import { hasTranslations, readUpstream, translationProblems } from './translations.ts';
 
@@ -249,4 +250,46 @@ test('外观名按给的键查；记了例外的同名只放过那种语言的�
     exceptedName('fr', same, excepts),
     exceptedName('de', [...same, 'Potion.colors.gold'], excepts),
   ]).toEqual([true, false, false]);
+});
+
+test('从右往左的语言里，紧挨参数、会错位的符号报出来', () => {
+  const table = {
+    plus: '+{n}',
+    percent: '{n}%',
+    slash: '{n}/{m}',
+    colon: ':{n}',
+    range: '{n}-{m}',
+    after: '{n}- x',
+    isolated: 'x \u2066+{n}\u2069',
+    label: '{name}: x',
+    prefix: 'ה-{item}',
+    spaced: '{n} - {m}',
+  };
+  expect(mirroredSymbols(table, 'he')).toEqual([
+    'plus',
+    'percent',
+    'slash',
+    'colon',
+    'range',
+    'after',
+  ]);
+  expect(mirroredSymbols(table, 'de')).toEqual([]);
+});
+
+test('前缀乘号、区间、带空格的斜线和写死的数字符号也报，冒号紧跟着字母的不报', () => {
+  const table = {
+    times: 'x{n}',
+    cross: '×{n}',
+    dash: '{a}–{b}',
+    slash: '{a} / {b}',
+    plus: 'קיבלת +1',
+    percent: 'زيادة 5%',
+    colon: 'السعر:{n}',
+    word: 'box{n}',
+    isolated: '\u2066+1 5%\u2069',
+  };
+  const both = ['times', 'cross', 'dash', 'slash', 'plus'];
+  expect(mirroredSymbols(table, 'ar')).toEqual([...both, 'percent']);
+  // 希伯来语里数字后面的百分号跟着数字走，不错位。
+  expect(mirroredSymbols(table, 'he')).toEqual(both);
 });

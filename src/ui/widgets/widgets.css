@@ -256,16 +256,16 @@
 
 .pd-slot-top-left {
   top: 0;
-  left: 0;
+  inset-inline-start: 0;
 }
 
 .pd-slot-top-right {
   top: 0;
-  right: 0;
+  inset-inline-end: 0;
 }
 
 .pd-slot-bottom-right {
-  right: 0;
+  inset-inline-end: 0;
   bottom: 0;
 }
 
@@ -284,7 +284,7 @@
 .pd-slot-durability {
   position: absolute;
   bottom: var(--px);
-  left: var(--px);
+  inset-inline-start: var(--px);
   display: flex;
   gap: var(--px);
 }

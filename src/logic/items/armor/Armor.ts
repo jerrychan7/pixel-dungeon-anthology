@@ -16,6 +16,7 @@ import { Random } from '@logic/outside';
 import { onReset } from '@logic/reset';
 import { at } from '@shared/at';
 import { NotRegisteredError } from '@shared/NotRegisteredError';
+import { keepSuffixLtr } from '@shared/i18n';
 import { Utils } from '@shared/Utils';
 import { t } from '@logic/items/armor/i18n';
 
@@ -232,9 +233,10 @@ export abstract class Armor extends EquipableItem {
     if (!this.levelKnown) {
       return super.toString();
     }
+    const item = super.toString();
     return this.isBroken()
-      ? t('Armor.broken', { item: super.toString(), str: this.STR })
-      : Utils.format(TXT_TO_STRING, super.toString(), this.STR);
+      ? t('Armor.broken', { item, str: this.STR })
+      : keepSuffixLtr(Utils.format(TXT_TO_STRING, item, this.STR), item);
   }
 
   override name(): string {

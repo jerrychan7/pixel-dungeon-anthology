@@ -134,7 +134,7 @@
 .pd-perks li::before {
   content: '\e000';
   position: absolute;
-  right: calc(100% + var(--px) * 2);
+  inset-inline-end: calc(100% + var(--px) * 2);
 }
 
 .pd-perks li + li {
@@ -289,4 +289,9 @@
   /* 裁掉超出宽度的字时，上下留出余地，带重音符号的大写字母不被切掉。 */
   padding-block: calc(var(--px) * 2);
   margin-block: calc(var(--px) * -2);
+}
+
+/* 故事是黑字写在羊皮纸上，系统字体补的描边换成纸的颜色。 */
+[dir='rtl'] .pd-story {
+  -webkit-text-stroke-color: rgb(196 186 158);
 }

@@ -17,7 +17,6 @@ import { t as itemText } from '@logic/items/i18n';
 import { t as wandText } from '@logic/items/wands/i18n';
 import { t as featureText } from '@logic/levels/features/i18n';
 import { Play } from '@logic/testing/play';
-import type { LanguageCode } from '@shared/languages';
 import { Utils } from '@shared/Utils';
 import { capitalizeShown } from '@shared/i18n';
 import type { JSX } from '@solidjs/web';
@@ -37,7 +36,17 @@ import { StartScene } from '../pages/StartScene';
 import { SurfaceScene } from '../pages/SurfaceScene';
 import { TitleScene } from '../pages/TitleScene';
 import { setSettingsGame } from '../windows/settings-game';
-import { type Game, onCleanUp, press, setUp, settle, show, showHud, startGame } from './env';
+import {
+  type Game,
+  onCleanUp,
+  press,
+  setUp,
+  settle,
+  show,
+  showHud,
+  startGame,
+  type TestedLanguage,
+} from './env';
 import type { Component } from './components';
 import type { Viewport } from './viewports';
 
@@ -45,7 +54,7 @@ export interface Screen {
   readonly name: string;
   /** 这一屏摆出了哪些组件，见 components.ts。扫描时逐个核对页面上真的有 */
   readonly covers: readonly Component[];
-  readonly show: (viewport: Viewport, code: LanguageCode) => Promise<void> | void;
+  readonly show: (viewport: Viewport, code: TestedLanguage) => Promise<void> | void;
 }
 
 // 画布上画什么这里查不了，没有 WebGL 时组件只会往控制台报错，换成什么也不画。

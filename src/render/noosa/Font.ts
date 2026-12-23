@@ -3,6 +3,7 @@
 // 字符表和切字的循环在 src/shared/bitmap-font.ts。
 // 原版用位图对象当键取贴图，顺便量字宽；这里贴图和读像素的 Bitmap 分成两个参数。
 
+import { stripIsolates } from '@shared/i18n';
 import { LATIN_FULL, LATIN_UPPER, splitColumns } from '@shared/bitmap-font';
 import { RectF } from '@shared/RectF';
 import type { Bitmap } from '../textures/Bitmap';
@@ -59,7 +60,9 @@ export class Font extends TextureFilm {
 
   /** 一段文字分成哪些块来取贴图，从左到右。原版字体一个字一块；整段画的字体只有一块。 */
   pieces(text: string): string[] {
-    return Array.from({ length: text.length }, (_, i) => text.charAt(i));
+    // 从右往左的语言给参数加的隔离符不画：位图字体里没有它们。整段画的字体另外处理。
+    const shown = stripIsolates(text);
+    return Array.from({ length: shown.length }, (_, i) => shown.charAt(i));
   }
 
   /** 取一个字的矩形；字体里没有这个字时返回 null。 */

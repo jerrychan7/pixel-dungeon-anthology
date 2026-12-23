@@ -7,6 +7,13 @@
   color: var(--color-text);
   font: var(--text-body);
 }
+/* 左右位移乘的数：从右往左时反过来。 */
+.pd-hud {
+  --mirror: 1;
+}
+[dir='rtl'] .pd-hud {
+  --mirror: -1;
+}
 .pd-hud button,
 .pd-toast {
   pointer-events: auto;
@@ -27,6 +34,11 @@
   border-image: var(--status-sheet) 0 48 0 80 fill / 1 stretch;
   image-rendering: pixelated;
 }
+/* 从右往左时用 widgets/status-rtl.ts 生成的底图，左右两个切分宽度对调。 */
+[dir='rtl'] .pd-status-frame {
+  border-width: 0 calc(var(--px) * 80) 0 calc(var(--px) * 48);
+  border-image: var(--status-sheet-rtl) 0 80 0 48 fill / 1 stretch;
+}
 .pd-status > *:not(.pd-status-frame) {
   position: absolute;
 }
@@ -39,7 +51,7 @@
   font: inherit;
 }
 .pd-avatar {
-  left: 0;
+  inset-inline-start: 0;
   top: 0;
   width: calc(var(--px) * 30);
   height: calc(var(--px) * 32);
@@ -70,7 +82,7 @@
   translate: 0 calc(var(--px) * -9.5);
 }
 .pd-hp {
-  left: calc(var(--px) * 30);
+  inset-inline-start: calc(var(--px) * 30);
   top: calc(var(--px) * 3);
   width: calc(var(--px) * 64);
   height: calc(var(--px) * 4);
@@ -82,7 +94,7 @@
   image-rendering: pixelated;
 }
 .pd-exp {
-  left: 0;
+  inset-inline-start: 0;
   top: 0;
   height: var(--px);
   background-size: 100% 100%;
@@ -90,9 +102,9 @@
 }
 .pd-level {
   /* 水平中心在 27.5 处。 */
-  left: calc(var(--px) * 27.5);
+  inset-inline-start: calc(var(--px) * 27.5);
   top: calc(var(--px) * 25);
-  translate: -50% 0;
+  translate: calc(-50% * var(--mirror)) 0;
   color: #ffeba4;
 }
 /* 头像那么大的一块，和头像叠在一起。 */
@@ -112,7 +124,7 @@
 }
 /* 星星从等级数字上飞出去，只放一次。 */
 .pd-level-stars {
-  left: calc(var(--px) * 27);
+  inset-inline-start: calc(var(--px) * 27);
   top: calc(var(--px) * 27);
   pointer-events: none;
 }
@@ -135,16 +147,16 @@
 }
 .pd-depth,
 .pd-keys {
-  right: calc(var(--px) * 42);
+  inset-inline-end: calc(var(--px) * 42);
   top: calc(var(--px) * 6);
   color: var(--color-pale);
 }
 .pd-keys {
-  right: calc(var(--px) * 26);
+  inset-inline-end: calc(var(--px) * 26);
 }
 /* 图在按钮里左上各空 2。 */
 .pd-menu {
-  right: 0;
+  inset-inline-end: 0;
   top: var(--px);
   width: calc(var(--px) * 16);
   height: calc(var(--px) * 15);
@@ -158,27 +170,27 @@
   filter: brightness(1.5);
 }
 .pd-buffs {
-  left: calc(var(--px) * 32);
+  inset-inline-start: calc(var(--px) * 32);
   top: calc(var(--px) * 11);
   display: flex;
   gap: calc(var(--px) * 2);
 }
 .pd-buff-faded {
   position: absolute;
-  left: calc(var(--px) * 9 * var(--index));
+  inset-inline-start: calc(var(--px) * 9 * var(--index));
   top: 0;
   animation: pd-buff-out 0.6s forwards;
 }
 .pd-busy {
   position: absolute;
-  left: var(--px);
+  inset-inline-start: var(--px);
   top: calc(var(--px) * 33);
   animation: pd-spin 0.5s linear infinite;
 }
 
 .pd-tags {
   position: absolute;
-  right: 0;
+  inset-inline-end: 0;
   top: calc(var(--px) * 18);
   display: flex;
   flex-direction: column;
@@ -225,37 +237,37 @@
 /* 敌人数：DangerIndicator 里图在 (14, 4)，数字右边在 13 处、顶边在 5 处。 */
 .pd-tag > .pd-tag-number {
   position: absolute;
-  right: calc(var(--px) * 8);
+  inset-inline-end: calc(var(--px) * 8);
   top: calc(var(--px) * 2);
 }
 
 .pd-tag > .pd-tag-skull {
   position: absolute;
-  left: calc(var(--px) * 11);
+  inset-inline-start: calc(var(--px) * 11);
   top: var(--px);
 }
 
 /* 捡东西：物品格放在 (2, 3)、宽 22 高 16，图在格子里居中，数量在格子左上角。 */
 .pd-tag > .pd-tag-item {
   position: absolute;
-  left: calc(var(--px) * 2);
+  inset-inline-start: calc(var(--px) * 2);
   top: 0;
 }
 
 .pd-tag > .pd-tag-count {
   position: absolute;
-  left: calc(var(--px) * -1);
+  inset-inline-start: calc(var(--px) * -1);
   top: 0;
 }
 
 /* 攻击目标：居中以后往右 1。继续：图在 (7, 5.5)。 */
 .pd-tag > .pd-tag-target {
-  left: var(--px);
+  inset-inline-start: var(--px);
 }
 
 .pd-tag > .pd-tag-resume {
   position: absolute;
-  left: calc(var(--px) * 4);
+  inset-inline-start: calc(var(--px) * 4);
   top: calc(var(--px) * 2.5);
 }
 
@@ -271,26 +283,26 @@
   justify-content: flex-end;
   position: relative;
   /* 攻击按钮不管在不在，日志都给它留位。 */
-  padding-right: calc(var(--px) * 24);
+  padding-inline-end: calc(var(--px) * 24);
 }
 .pd-above-toolbar > .pd-tag {
   position: absolute;
-  right: 0;
+  inset-inline-end: 0;
   bottom: 0;
 }
 .pd-log {
   flex: 1;
   min-width: 0;
   position: relative;
-  padding-left: var(--px);
+  padding-inline-start: var(--px);
 }
 .pd-log p {
   margin: 0;
 }
 .pd-log .pd-log-probe {
   position: absolute;
-  left: var(--px);
-  right: 0;
+  inset-inline-start: var(--px);
+  inset-inline-end: 0;
   bottom: 0;
   visibility: hidden;
 }
@@ -363,7 +375,7 @@
 }
 .pd-quickslot-base {
   position: absolute;
-  left: 0;
+  inset-inline-start: 0;
   top: 0;
 }
 /* 原版的格子比外框左右各小 1、上下各小 1 个像素，往下偏 1 个，三个角的文字才不会贴到屏幕边上。 */
@@ -572,14 +584,14 @@
 }
 @keyframes pd-pickup {
   from {
-    translate: calc(var(--px) * -16) calc(var(--px) * -16);
+    translate: calc(var(--px) * -16 * var(--mirror)) calc(var(--px) * -16);
   }
   50% {
-    translate: calc(var(--px) * -8) calc(var(--px) * -8);
+    translate: calc(var(--px) * -8 * var(--mirror)) calc(var(--px) * -8);
     scale: 0.71;
   }
   75% {
-    translate: calc(var(--px) * -4) calc(var(--px) * -4);
+    translate: calc(var(--px) * -4 * var(--mirror)) calc(var(--px) * -4);
     scale: 0.5;
   }
   to {
@@ -607,4 +619,11 @@
     opacity: 0;
     filter: brightness(10);
   }
+}
+
+/* 血条和经验条从右往左长，图整个翻过来；继续图标是向右的三角，也翻。 */
+[dir='rtl'] .pd-hp > div,
+[dir='rtl'] .pd-exp,
+[dir='rtl'] .pd-tag-resume {
+  transform: scaleX(-1);
 }

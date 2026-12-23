@@ -1,0 +1,202 @@
+// 每条العربية出自哪个仓库的哪一条，测试按它逐条核对。新写的。
+
+import type { TranslationSources } from '@shared/i18n';
+import type { en } from './en';
+
+export default {
+  'Language.label': { own: '自译，未经母语者审校' },
+  'Language.saveFailed': { own: '自译，未经母语者审校' },
+  'Language.unreviewed': { own: '自译，未经母语者审校' },
+  'WndItem.durability': {
+    from: ['shattered', 'windows.wndupgrade.durability'],
+    edits: [['المتانه', 'المتانة']],
+    reason: '对照英文改正拼写、标点和写法',
+  },
+  'WndHero.catalogus': { own: '自译，未经母语者审校' },
+  'WndHero.hero': { own: '自译，未经母语者审校' },
+  'WndHero.stats': {
+    from: ['shattered', 'windows.wndhero.stats'],
+    edits: [['الحاله', 'الإحصائيات']],
+    reason: '对照英文通读后改正语法和用词',
+  },
+  'WndHero.buffs': {
+    from: ['shattered', 'windows.wndhero.buffs'],
+    edits: [['تقويات', 'التأثيرات']],
+    reason: '术语统一',
+  },
+  'WndHero.journal': {
+    from: ['shattered', 'scenes.journalscene.title'],
+    edits: [['رحله', 'اليوميات']],
+    reason: 'Journal 译成“رحله”（旅行）',
+  },
+  'WndHero.strength': {
+    from: ['shattered', 'journal.document.adventurers_guide.strength.title'],
+    edits: [['قوه', 'القوة']],
+    reason: '对照英文改正拼写、标点和写法',
+  },
+  'WndHero.health': {
+    from: ['shattered', 'windows.wndgameinprogress.health'],
+    edits: [['صحه', 'الصحة']],
+    reason: '对照英文改正拼写、标点和写法',
+  },
+  'WndHero.experience': {
+    from: ['shattered', 'windows.wndgameinprogress.exp'],
+    edits: [['خبره', 'الخبرة']],
+    reason: '对照英文改正拼写、标点和写法',
+  },
+  'WndHero.goldCollected': {
+    from: ['shattered', 'windows.wndgameinprogress.gold'],
+    edits: [['تم جمع الذهب', 'الذهب المجموع']],
+    reason: '对照英文通读后改正语法和用词',
+  },
+  'WndHero.maximumDepth': {
+    from: ['shattered', 'windows.wndgameinprogress.depth'],
+    edits: [['أقصى عمق', 'أعمق طابق']],
+    reason: '术语统一',
+  },
+  'WndCatalogus.title': { own: '自译，未经母语者审校' },
+  'WndCatalogus.potions': {
+    from: ['shattered', 'journal.catalog.potions.title'],
+    edits: [['مشروب سحري', 'الجرعات']],
+    reason: '术语统一',
+  },
+  'WndCatalogus.scrolls': {
+    from: ['shattered', 'journal.catalog.scrolls.title'],
+    edits: [['التعاويذ', 'اللفائف']],
+    reason: 'scroll 译成“التعاويذ”（咒语），和卷轴不一致',
+  },
+  'BadgesList.title': {
+    from: ['shattered', 'windows.wndjournal$badgestab.title'],
+    edits: [['شاره', 'الشارات']],
+    reason: '对照英文通读后改正语法和用词',
+  },
+  'WndBag.bags': { own: '自译，未经母语者审校' },
+  'WndBag.backpack': {
+    from: ['shattered', 'items.bags.bag.name'],
+    edits: [['حقيبه ظهر', 'حقيبة الظهر']],
+    reason: '对照英文改正拼写、标点和写法',
+  },
+  'WndBag.noWeapon': { own: '自译，未经母语者审校' },
+  'WndBag.noArmor': { own: '自译，未经母语者审校' },
+  'WndBag.noRing': { own: '自译，未经母语者审校' },
+  'WndBlacksmith.name': ['shattered', 'actors.mobs.npcs.blacksmith.name'],
+  'WndBlacksmith.prompt': { own: '自译，未经母语者审校' },
+  'WndBlacksmith.select': { own: '自译，未经母语者审校' },
+  'WndBlacksmith.firstItem': { own: '自译，未经母语者审校' },
+  'WndBlacksmith.secondItem': { own: '自译，未经母语者审校' },
+  'WndBlacksmith.reforge': {
+    from: ['shattered', 'windows.wndblacksmith$wndreforge.reforge'],
+    edits: [['أعد صياغتهما', 'أعد صهرهما']],
+    reason: '术语统一',
+  },
+  'WndChallenges.title': ['shattered', 'windows.wndchallenges.title'],
+  'WndClass.mastery': {
+    from: ['shattered', 'windows.wndclass.mastery'],
+    edits: [['الاتقان', 'الإتقان']],
+    reason: '对照英文改正拼写、标点和写法',
+  },
+  'WndError.title': {
+    from: ['shattered', 'windows.wnderror.title'],
+    edits: [['خطا', 'خطأ']],
+    reason: '对照英文改正拼写、标点和写法',
+  },
+  'WndGame.menuLabel': {
+    from: ['shattered', 'windows.wndkeybindings.menu'],
+    edits: [['قائمه', 'القائمة']],
+    reason: '对照英文改正拼写、标点和写法',
+  },
+  'WndGame.settings': ['shattered', 'windows.wndgame.settings'],
+  'WndGame.challenges': ['shattered', 'windows.wndgame.challenges'],
+  'WndGame.start': {
+    from: ['shattered', 'windows.wndgame.start'],
+    edits: [['ابدا مرحله جديده', 'ابدأ لعبة جديدة']],
+    reason: '对照英文改正拼写、标点和写法',
+  },
+  'WndGame.rankings': ['shattered', 'windows.wndgame.rankings'],
+  'WndGame.mainMenu': {
+    from: ['shattered', 'windows.wndgame.menu'],
+    edits: [['الفصفحه الرئيسيه', 'القائمة الرئيسية']],
+    reason: '对照英文改正拼写、标点和写法',
+  },
+  'WndGame.return': ['shattered', 'windows.wndgame.return'],
+  'WndJournal.title': {
+    from: ['shattered', 'scenes.journalscene.title'],
+    edits: [['رحله', 'اليوميات']],
+    reason: 'Journal 译成“رحله”（旅行）',
+  },
+  'WndStory.label': { own: '自译，未经母语者审校' },
+  'WndRanking.label': { own: '自译，未经母语者审校' },
+  'WndRanking.stats': {
+    from: ['shattered', 'windows.wndranking.stats'],
+    edits: [['الحاله', 'الإحصائيات']],
+    reason: '对照英文通读后改正语法和用词',
+  },
+  'WndRanking.items': {
+    from: ['shattered', 'windows.wndranking.items'],
+    edits: [['اغراض', 'الأغراض']],
+    reason: '对照英文改正拼写、标点和写法',
+  },
+  'WndRanking.badges': {
+    from: ['shattered', 'windows.wndranking.badges'],
+    edits: [['شاره', 'الشارات']],
+    reason: '对照英文通读后改正语法和用词',
+  },
+  'WndRanking.levelTitle': {
+    from: ['shattered', 'windows.wndgameinprogress.title'],
+    edits: [['المستوى %1$d %2$s', '{className}، المستوى {level}']],
+    reason: '对照英文通读后改正语法和用词',
+  },
+  'WndRanking.challenges': ['shattered', 'scenes.heroselectscene.randomize_chals_title'],
+  'WndRanking.strength': {
+    from: ['shattered', 'journal.document.adventurers_guide.strength.title'],
+    edits: [['قوه', 'القوة']],
+    reason: '对照英文改正拼写、标点和写法',
+  },
+  'WndRanking.health': {
+    from: ['shattered', 'windows.wndgameinprogress.health'],
+    edits: [['صحه', 'الصحة']],
+    reason: '对照英文改正拼写、标点和写法',
+  },
+  'WndRanking.gameDuration': ['shattered', 'windows.wndranking$statstab.duration'],
+  'WndRanking.maximumDepth': {
+    from: ['shattered', 'windows.wndgameinprogress.depth'],
+    edits: [['أقصى عمق', 'أعمق طابق']],
+    reason: '术语统一',
+  },
+  'WndRanking.mobsKilled': {
+    from: ['shattered', 'windows.wndranking$statstab.enemies'],
+    edits: [['مخلوقات قتلت', 'المخلوقات المقتولة']],
+    reason: '对照英文通读后改正语法和用词',
+  },
+  'WndRanking.goldCollected': {
+    from: ['shattered', 'windows.wndgameinprogress.gold'],
+    edits: [['تم جمع الذهب', 'الذهب المجموع']],
+    reason: '对照英文通读后改正语法和用词',
+  },
+  'WndRanking.foodEaten': {
+    from: ['shattered', 'windows.wndranking$statstab.food'],
+    edits: [['تم تناول الطعام', 'الطعام المأكول']],
+    reason: '对照英文通读后改正语法和用词',
+  },
+  'WndRanking.potionsCooked': ['remixed', 'WndRanking_StaAlchemy'],
+  'WndRanking.ankhsUsed': { own: '自译，未经母语者审校' },
+  'WndRanking.error': ['shattered', 'windows.wndranking.error'],
+  'WndSettings.label': ['shattered', 'scenes.titlescene.settings'],
+  'WndSettings.zoomOut': { own: '自译，未经母语者审校' },
+  'WndSettings.defaultZoom': { own: '自译，未经母语者审校' },
+  'WndSettings.zoomIn': { own: '自译，未经母语者审校' },
+  'WndSettings.scaleUp': { own: '自译，未经母语者审校' },
+  'WndSettings.immersive': ['remixed', 'WndSettings_Immersive'],
+  'WndSettings.brightness': {
+    from: ['shattered', 'windows.wndsettings$displaytab.brightness'],
+    edits: [['الاضائه', 'الإضاءة']],
+    reason: '对照英文改正拼写、标点和写法',
+  },
+  'WndSettings.quickslot': {
+    from: ['remixed', 'WndSettings_SecondQuickslot'],
+    edits: [['الفتحة السريعة الثانية', 'الخانة السريعة الثانية']],
+    reason: '对照英文通读后改正语法和用词',
+  },
+  'WndSettings.music': ['remixed', 'WndSettings_Music'],
+  'WndSettings.sound': ['remixed', 'WndSettings_Sound'],
+} satisfies TranslationSources<typeof en>;
