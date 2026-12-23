@@ -58,7 +58,7 @@
 
 ## 别的版本的译文
 
-简体中文、繁体中文、日语、韩语、俄语、德语、法语、西班牙语、巴西葡萄牙语这九种语言的译文取自下面三个仓库：简体中文三个都用，其余八种用 Shattered Pixel Dungeon 和 Remixed Dungeon。提交见 [upstream.lock.json](../upstream.lock.json)；每个译文文件开头写来源和整理日期，同目录的 `<代码>.sources.ts` 写每一条取自哪里、哪些是改过或自己写的。
+简体中文、繁体中文、日语、韩语、俄语、德语、法语、西班牙语、巴西葡萄牙语的译文取自下面三个仓库：简体中文三个都用，其余语言用 Shattered Pixel Dungeon 和 Remixed Dungeon。取来的译文有改动，没有可用来源的由本项目自译；除简体中文外，这些改动和自译没有经过母语者审校。提交见 [upstream.lock.json](../upstream.lock.json)；每个译文文件开头写来源和整理日期，同目录的 `<代码>.sources.ts` 写每一条取自哪里、哪些是改过或自己写的。
 
 | 仓库 | 许可 |
 |---|---|
