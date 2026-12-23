@@ -23,6 +23,7 @@ export const en = {
       "This is all that's left from one of your predecessors. Maybe it's worth checking for any valuables.",
     needKey:
       "You won't know what's inside until you open it! But to open it you need a golden key.",
+    mobStatus: '{status}.',
   },
   heroSheet: { title: 'Level {level} {className}' },
 } as const;

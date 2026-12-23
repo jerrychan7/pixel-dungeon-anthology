@@ -17,6 +17,9 @@ export default {
       'この古の墓の中には何か有用な物が入っているかもしれないが、所有者はその確認を妨害してくるに違いない。',
     remains:
       '前任者の成れの果てがこれだ。何か有用な物を持っているかもしれないから確認するといいだろう。',
+    mobStatus: '{status}。',
   },
-  heroSheet: { title: 'レベル　{level}　{className}' },
+  heroSheet: {
+    title: 'レベル　{level}　{className}',
+  },
 } satisfies Translation<typeof en, 'ja'>;

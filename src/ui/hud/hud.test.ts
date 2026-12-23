@@ -1,5 +1,6 @@
 import type { EnemyView } from '@logic/queries/hud';
 import { describe, expect, it, vi } from 'vitest';
+import { setLanguage } from '@shared/i18n';
 import {
   avatarFrame,
   compassAngle,
@@ -68,6 +69,16 @@ describe('日志合并', () => {
   it('首字母大写，没有标点就补句点', () => {
     expect(sentence('hello')).toBe('Hello.');
     expect(sentence('hello!')).toBe('Hello!');
+  });
+
+  it('中文喊话以引号结尾时不补句号，后面的句子直接接上', () => {
+    setLanguage('zh-Hans');
+    for (const quote of ['“我可不是在睡觉！”', '「走开。」', '『走开』']) {
+      expect(sentence(`鼠王：${quote}`)).toBe(`鼠王：${quote}`);
+    }
+    const one = add(EMPTY_LOG, '鼠王：“走开！”');
+    expect(add(one, '你走开了').entries.map((e) => e.text)).toEqual(['鼠王：“走开！”你走开了。']);
+    setLanguage('en');
   });
 
   it('颜色相同接在后面，颜色不同或断开后另起一段', () => {

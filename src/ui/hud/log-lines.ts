@@ -28,12 +28,12 @@ export function sentence(text: string): string {
     /\p{Script=Han}|\p{Script=Hiragana}|\p{Script=Katakana}/u.test(text)
       ? '。'
       : '.';
-  return Utils.capitalize(text) + (/[.,;?! 。，！？；…]$/.test(text) ? '' : stop);
+  return Utils.capitalize(text) + (/[.,;?! 。，！？；…”」』]$/.test(text) ? '' : stop);
 }
 
 /** 中文句子之间不加空格。 */
 function join(before: string, after: string): string {
-  return `${before}${/[。！？…]$/.test(before) ? '' : ' '}${after}`.trimStart();
+  return `${before}${/[。！？…”」』]$/.test(before) ? '' : ' '}${after}`.trimStart();
 }
 
 /** linesOf 返回这段文字在现在的宽度下占几行。 */

@@ -19,5 +19,6 @@ export const sources = {
   'describeCell.needKey': {
     own: '原版 WndInfoItem.TXT_NEED_KEY 是 TXT_WONT_KNOW 接上后半句，这里写成整句',
   },
+  'describeCell.mobStatus': { own: '原版 WndInfoMob 在代码里把句点接在状态后面，这里写成整句' },
   'heroSheet.title': ['windows/WndHero', 'TXT_TITLE', 0, ['level', 'className']],
 } satisfies JavaSources<typeof en>;

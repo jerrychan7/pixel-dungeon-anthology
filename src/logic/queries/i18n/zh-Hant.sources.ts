@@ -15,4 +15,5 @@ export default {
   'describeCell.owner': ['shattered', 'items.heap.tomb_desc'],
   'describeCell.remains': ['shattered', 'items.heap.remains_desc'],
   'heroSheet.title': ['shattered', 'windows.wndgameinprogress.title'],
+  'describeCell.mobStatus': { own: '原版在代码里接的句点，这种文字用全角句号' },
 } satisfies TranslationSources<typeof en>;

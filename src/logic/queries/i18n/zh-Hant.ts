@@ -15,6 +15,9 @@ export default {
     wontKnow: '打開前你是看不見裡面有什麼的!',
     owner: '這個墳墓裡或許埋葬著一些有用的東西，但墓主肯定是不會讓你拿走的。',
     remains: '你的某個先輩存在過的唯一證明。或許能找到點什麼值錢的東西。',
+    mobStatus: '{status}。',
   },
-  heroSheet: { title: '{level}級{className}' },
+  heroSheet: {
+    title: '{level}級{className}',
+  },
 } satisfies Translation<typeof en, 'zh-Hant'>;

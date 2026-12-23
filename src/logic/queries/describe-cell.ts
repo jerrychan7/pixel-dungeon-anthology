@@ -89,7 +89,7 @@ function mobView(mob: Mob): CellView {
     kind: 'mob',
     look: mob.look(),
     title: Utils.capitalize(mob.name),
-    text: `${mob.description()}\n\n${mob.state.status()}.`,
+    text: `${mob.description()}\n\n${t('describeCell.mobStatus', { status: mob.state.status() })}`,
     health: mob.HP / mob.HT,
     buffs: buffsOfChar(mob),
   };
