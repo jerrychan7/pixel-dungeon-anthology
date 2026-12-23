@@ -25,7 +25,7 @@ export async function bodyOf(response: Response): Promise<ReadableStream<Uint8Ar
   return response.body ?? new Blob([await response.arrayBuffer()]).stream();
 }
 
-const asError = (error: unknown): Error =>
+export const asError = (error: unknown): Error =>
   error instanceof Error ? error : new Error(String(error));
 
 /** 打开一个下载流。等应答和等下一块数据超过 stallMs 时中止下载，流以错误结束。 */

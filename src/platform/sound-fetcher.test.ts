@@ -162,6 +162,18 @@ describe('按文件名取声音的字节', () => {
     expect(fetchStream).toHaveBeenCalledTimes(3);
   });
 
+  it('又下一遍整包时，以前交出过的段也不再存', async () => {
+    // 整个包一次到齐。
+    const once = () => chunked(PACK, PACK.length);
+    const { load, fetchStream } = create([once(), once(), once()]);
+    await load('snd_a');
+    await load('snd_b');
+    // 第二遍：要的是 snd_a，snd_b 以前交出过。
+    await load('snd_a');
+    await load('snd_b');
+    expect(fetchStream).toHaveBeenCalledTimes(3);
+  });
+
   it('两次都失败以后不再请求，已经到齐的段照样给', async () => {
     const { load, fetchStream } = create([chunked(PACK.slice(0, -1), 4), new Error('又断了')]);
     await expect(load('snd_b')).rejects.toThrow('又断了');
