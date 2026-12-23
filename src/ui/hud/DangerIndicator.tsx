@@ -14,8 +14,8 @@ export function DangerIndicator(props: { count: number; onClick: () => void }) {
       height={16}
       onClick={props.onClick}
     >
-      <span>{props.count}</span>
-      <Icon rect={Icons.SKULL} />
+      <span class="pd-tag-number">{props.count}</span>
+      <Icon rect={Icons.SKULL} class="pd-tag-skull" />
     </Tag>
   );
 }

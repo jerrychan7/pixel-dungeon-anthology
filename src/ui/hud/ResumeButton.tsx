@@ -13,7 +13,7 @@ export function ResumeButton(props: { disabled: boolean; onClick: () => void }) 
       disabled={props.disabled}
       onClick={props.onClick}
     >
-      <Icon rect={Icons.RESUME} />
+      <Icon rect={Icons.RESUME} class="pd-tag-resume" />
     </Tag>
   );
 }

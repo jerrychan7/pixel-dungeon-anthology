@@ -36,6 +36,11 @@
   }
 }
 
+/* 标题图宽 128，窗口比它和左右内边距窄时照原版裁掉两边，不横向滚动。 */
+.pd-start {
+  overflow-x: hidden;
+}
+
 .pd-start-title {
   margin: 0;
   line-height: 0;
@@ -116,11 +121,20 @@
   display: flex;
   gap: calc(var(--px) * 2);
   width: calc(var(--px) * 116);
-  min-height: calc(var(--px) * 24);
+  height: calc(var(--px) * 24);
 }
 
+/* 两个按钮一样宽。不清掉最小宽度和内边距的话，第二行字长的那个会更宽。 */
 .pd-start-actions > .pd-button {
   flex: 1;
+  min-width: 0;
+  padding: 0;
+}
+
+/* 解锁说明在按钮的位置上居中，比按钮高时上下伸出去，不挤动别的部件。 */
+.pd-start-actions > .pd-unlock {
+  flex: 1;
+  align-self: center;
 }
 
 .pd-two-lines {
@@ -147,16 +161,31 @@
   color: var(--color-highlight);
 }
 
+/* 横屏照原版 StartScene：内容高 124，标题高 21，四个职业是高 56 的一排，顶边在 32.5 处，
+   底下高 24 的按钮顶边在 100 处、和内容一样宽 224。 */
 @media (orientation: landscape) {
-  .pd-shields {
-    grid-template-columns: repeat(4, calc(var(--px) * 56));
-    padding-bottom: calc(var(--px) * 12);
+  .pd-start {
+    gap: calc(var(--px) * 11.5);
   }
 
+  .pd-shields {
+    grid-template-columns: repeat(4, calc(var(--px) * 56));
+    grid-template-rows: calc(var(--px) * 56);
+  }
+
+  /* 头像和名字合起来在这一排里居中，比这一排高，上下等量伸出去。原版居中时不算两者之间的 2。 */
+  .pd-shield {
+    justify-content: center;
+    padding: 0;
+  }
+
+  .pd-shield > span:last-child {
+    margin-bottom: calc(var(--px) * -2);
+  }
+
+  /* 中心在这一排的底边上。 */
   .pd-challenge {
-    top: auto;
-    bottom: 0;
-    translate: -50% 25%;
+    top: 100%;
   }
 
   .pd-start-actions {

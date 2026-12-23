@@ -220,10 +220,43 @@
   z-index: 1;
   animation: pd-flash 0.5s linear forwards;
 }
-.pd-tag-count {
-  position: absolute !important;
-  left: 0;
+/* 标签里各部件照原版的位置摆。原版的坐标从外框左上角算起，这里从 3 宽的边框里面算起，所以
+   每个数都是原版的减 3。 */
+/* 敌人数：DangerIndicator 里图在 (14, 4)，数字右边在 13 处、顶边在 5 处。 */
+.pd-tag > .pd-tag-number {
+  position: absolute;
+  right: calc(var(--px) * 8);
+  top: calc(var(--px) * 2);
+}
+
+.pd-tag > .pd-tag-skull {
+  position: absolute;
+  left: calc(var(--px) * 11);
+  top: var(--px);
+}
+
+/* 捡东西：物品格放在 (2, 3)、宽 22 高 16，图在格子里居中，数量在格子左上角。 */
+.pd-tag > .pd-tag-item {
+  position: absolute;
+  left: calc(var(--px) * 2);
   top: 0;
+}
+
+.pd-tag > .pd-tag-count {
+  position: absolute;
+  left: calc(var(--px) * -1);
+  top: 0;
+}
+
+/* 攻击目标：居中以后往右 1。继续：图在 (7, 5.5)。 */
+.pd-tag > .pd-tag-target {
+  left: var(--px);
+}
+
+.pd-tag > .pd-tag-resume {
+  position: absolute;
+  left: calc(var(--px) * 4);
+  top: calc(var(--px) * 2.5);
 }
 
 .pd-bottom {
@@ -289,6 +322,8 @@
   display: flex;
   align-items: center;
   gap: calc(var(--px) * 2);
+  /* 原版 Toast 的 MARGIN_HOR、MARGIN_VER：外框里面四边各空 2。 */
+  padding: calc(var(--px) * 2);
   font: var(--text-paragraph);
 }
 .pd-toast button {
@@ -382,11 +417,12 @@
   animation: pd-pickup 0.2s linear forwards;
 }
 
+/* 原版 GameScene.showBanner：横向居中，顶边在屏幕和横幅高度之差的三分之一处。 */
 .pd-banner {
   position: fixed;
   left: 50%;
-  top: 35%;
-  translate: -50% -50%;
+  top: calc(100% / 3);
+  translate: -50% calc(-100% / 3);
   pointer-events: none;
 }
 .pd-banner-bossSlain {
@@ -438,8 +474,11 @@
 .pd-restart {
   position: absolute;
   left: 50%;
-  top: calc(35% + var(--px) * 28);
+  /* 在 Game Over 横幅（高 35）下面空 11。 */
+  top: calc((100% - var(--px) * 35) / 3 + var(--px) * 46);
   translate: -50% 0;
+  /* 从中间往右只剩半个屏幕，不写的话文字会折行。 */
+  width: max-content;
   padding: 0 calc(var(--px) * 6);
 }
 
