@@ -1,6 +1,7 @@
 // 对应 [Toolbar.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/Toolbar.java#Toolbar,btnWait,btnSearch,btnInfo,btnInventory,btnQuick1,btnQuick2,createChildren:71-126,layout:129-140,Tool,BGCOLOR,base,createChildren:247-252,layout:255-260,enable:276-285,update:143-159,secondQuickslot:167-169,secondQuickslot:171-176)。
 // 对应 [Toolbar.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/Toolbar.java#onTouchDown,onTouchUp)。
 
+import { t } from '@ui/hud/i18n';
 import { Assets } from '@content/Assets';
 import type { JSX } from '@solidjs/web';
 import { pressHandlers } from '../widgets/press-handlers';
@@ -69,7 +70,7 @@ export function Toolbar(props: {
 }) {
   const enabled = () => toolsEnabled(props.ready, props.alive);
   return (
-    <nav class="pd-toolbar" aria-label="Toolbar">
+    <nav class="pd-toolbar" aria-label={t('Toolbar.label')}>
       {/* 原版不能点时 tint(0x7B8073, 0.7)；快捷栏按下时把物品图标 lightness(0.7)。 */}
       <svg class="pd-filters" aria-hidden="true">
         <filter id="pd-tool-off" color-interpolation-filters="sRGB">
@@ -82,7 +83,7 @@ export function Toolbar(props: {
       <Tool
         x={0}
         width={20}
-        label="Wait"
+        label={t('Toolbar.wait')}
         disabled={!enabled().actions}
         onClick={props.onWait}
         onLongPress={props.onRest}
@@ -90,14 +91,14 @@ export function Toolbar(props: {
       <Tool
         x={20}
         width={20}
-        label="Search"
+        label={t('Toolbar.search')}
         disabled={!enabled().actions}
         onClick={props.onSearch}
       />
       <Tool
         x={40}
         width={21}
-        label="Examine"
+        label={t('Toolbar.examine')}
         disabled={!enabled().actions}
         onClick={props.onInfo}
       />
@@ -106,7 +107,7 @@ export function Toolbar(props: {
         <Tool
           x={60}
           width={23}
-          label="Inventory"
+          label={t('Toolbar.inventory')}
           disabled={!enabled().inventory}
           onClick={props.onInventory}
           onLongPress={props.onCatalogue}

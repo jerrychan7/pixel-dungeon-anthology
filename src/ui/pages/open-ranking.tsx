@@ -2,6 +2,8 @@
 // 对应 [WndRanking.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndRanking.java#TXT_ERROR,thread,error,update,onClick:372-374)
 // 对应 [RankingsScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/RankingsScene.java#TXT_NO_INFO,onClick)。
 
+import { t } from '@ui/pages/i18n';
+import { t as windowText } from '@ui/windows/i18n';
 import { GameInput } from '@logic/GameInput';
 import { GameQueries } from '@logic/GameQueries';
 import type { ItemRef } from '@logic/GameEvent';
@@ -17,7 +19,10 @@ import type { WindowStack } from '../windows/window-stack';
 type Stack = WindowStack<() => JSX.Element>;
 
 function openError(stack: Stack, message: string): void {
-  stack.open({ label: 'ERROR', content: () => <WndError message={message} /> });
+  stack.open({
+    label: windowText('WndError.title'),
+    content: () => <WndError message={message} />,
+  });
 }
 
 function load(gameFile: string) {
@@ -34,7 +39,7 @@ function load(gameFile: string) {
 
 export function openRanking(stack: Stack, gameFile: string): void {
   if (gameFile === '') {
-    openError(stack, 'No additional information');
+    openError(stack, t('RankingsScene.noInfo'));
     return;
   }
   let loaded: ReturnType<typeof load>;
@@ -42,12 +47,12 @@ export function openRanking(stack: Stack, gameFile: string): void {
     loaded = load(gameFile);
   } catch (error) {
     console.error(error);
-    openError(stack, 'Unable to load additional information');
+    openError(stack, windowText('WndRanking.error'));
     return;
   }
   const { ranking, items, badges } = loaded;
   stack.open({
-    label: 'Ranking',
+    label: windowText('WndRanking.label'),
     frame: 'tab-set',
     content: () => (
       <WndRanking
@@ -56,7 +61,7 @@ export function openRanking(stack: Stack, gameFile: string): void {
         badges={badges}
         onChallenges={() => {
           stack.open({
-            label: 'Challenges',
+            label: windowText('WndRanking.challenges'),
             content: () => <WndChallenges checked={ranking.challenges} />,
           });
         }}

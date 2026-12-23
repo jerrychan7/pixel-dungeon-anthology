@@ -7,6 +7,8 @@
 // 点格子算什么在 cell-selection.ts，英雄、图鉴、日志簿、查看的窗口在 info-windows.ts。
 // 对应 [QuickSlot.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/QuickSlot.java#TXT_SELECT_ITEM)、[WndBag.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBag.java#onMenuPressed,onBackPressed)、[WndBlacksmith.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBlacksmith.java#TXT_SELECT)。
 
+import { t as hudText } from '@ui/hud/i18n';
+import { t as windowText } from '@ui/windows/i18n';
 import { CHAPTERS } from '@content/story-texts';
 import type { HeroClass } from '@logic/actors/hero/HeroClass';
 import type { GameEvent, ItemLook, ItemRef, QuestionId } from '@logic/GameEvent';
@@ -132,9 +134,6 @@ interface BagOptions {
   readonly onLongPress?: (item: ItemView) => void;
 }
 
-const QUICKSLOT_TITLE = 'Select an item for the quickslot';
-const REFORGE_TITLE = 'Select an item to reforge';
-
 // 返回做背包窗口的函数。上次看的包记在里面。
 function createBagSpec<C>(deps: SessionDeps<C>): (options: BagOptions) => WindowSpec<C> {
   const { queries } = deps;
@@ -158,7 +157,10 @@ function createBagSpec<C>(deps: SessionDeps<C>): (options: BagOptions) => Window
     const wide = deps.wide();
     lastBag = { kind: initialBag, mode };
     return {
-      label: options.title === undefined || options.title === '' ? 'Backpack' : options.title,
+      label:
+        options.title === undefined || options.title === ''
+          ? windowText('WndBag.backpack')
+          : options.title,
       frame: 'tab-set',
       width: bagWindowWidth(wide),
       content: deps.content({
@@ -188,7 +190,7 @@ function openStory<C>(stack: WindowStack<C>, deps: SessionDeps<C>, chapter: numb
     return;
   }
   const key: number = stack.open({
-    label: 'Story',
+    label: windowText('WndStory.label'),
     frame: 'scroll',
     content: deps.content({
       kind: 'story',
@@ -219,13 +221,13 @@ function createMenu<C>(stack: WindowStack<C>, deps: SessionDeps<C>) {
         run();
       }
     };
-    key = open('Menu', {
+    key = open(windowText('WndGame.menuLabel'), {
       kind: 'menu',
       heroClass: game.heroClass,
       challenged: game.challenges > 0,
       alive: game.alive,
       onChallenges: then(() => {
-        open('Challenges', { kind: 'challenges', checked: game.challenges });
+        open(windowText('WndChallenges.title'), { kind: 'challenges', checked: game.challenges });
       }),
       onRestart: then(restart),
       onRankings: then(() => {
@@ -254,12 +256,12 @@ function blacksmithSpec<C>(
   resolve: (answer: Answer) => void,
 ): WindowSpec<C> {
   return {
-    label: 'Troll blacksmith',
+    label: windowText('WndBlacksmith.name'),
     content: deps.content({
       kind: 'blacksmith',
       question,
       pick: (picked) => {
-        windows.pickItem('upgradeable', REFORGE_TITLE, picked);
+        windows.pickItem('upgradeable', windowText('WndBlacksmith.select'), picked);
       },
       verify: (first, second) => {
         const reason = deps.queries.verifyReforge(first, second);
@@ -438,7 +440,7 @@ export function createSession<C>(deps: SessionDeps<C>) {
 
     selectQuickslot(slot: 1 | 2): void {
       selection.drop();
-      pickItem('quickslot', QUICKSLOT_TITLE, (item) => {
+      pickItem('quickslot', hudText('QuickSlot.selectItem'), (item) => {
         input.setQuickslot(slot, item.ref);
       });
     },

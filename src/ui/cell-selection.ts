@@ -3,10 +3,9 @@
 // 对应 [Toolbar.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/Toolbar.java#informer)。
 // 对应 [CellSelector.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/CellSelector.java#listener,Listener,onSelect,prompt)。
 
+import { t } from '@ui/hud/i18n';
 import type { QuestionId } from '@logic/GameEvent';
 import type { GameInput } from '@logic/GameInput';
-
-const EXAMINE_PROMPT = 'Select a cell to examine';
 
 export function createCellSelection(
   input: Pick<GameInput, 'answer' | 'cancel'>,
@@ -17,7 +16,8 @@ export function createCellSelection(
   let asked: { readonly id: QuestionId; readonly prompt: string } | null = null;
   let examining = false;
 
-  const prompt = (): string | null => asked?.prompt ?? (examining ? EXAMINE_PROMPT : null);
+  const prompt = (): string | null =>
+    asked?.prompt ?? (examining ? t('Toolbar.examinePrompt') : null);
 
   const set = (question: typeof asked, examine: boolean): void => {
     asked = question;

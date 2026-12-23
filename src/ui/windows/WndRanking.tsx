@@ -3,6 +3,7 @@
 // 对应 [WndRanking.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndRanking.java#WndRanking,TXT_STATS,TXT_ITEMS,TXT_BADGES,WIDTH,HEIGHT,TAB_WIDTH,createControls,RankingTab,page,select,StatsTab,GAP,TXT_TITLE,TXT_CHALLENGES,TXT_HEALTH,TXT_STR,TXT_DURATION,TXT_DEPTH,TXT_ENEMIES,TXT_GOLD,TXT_FOOD,TXT_ALCHEMY,TXT_ANKHS,statSlot,ItemsTab,count,pos,addItem,getQuickslot,BadgesTab,ItemButton,SIZE,item,slot,bg,createChildren:340-349,layout:352-359,onClick:372-374,LabelledItemButton,name,createChildren:385-390,layout:393-410)。
 // 对应 [WndRanking.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndRanking.java#onTouchDown,onTouchUp)。
 
+import { t } from '@ui/windows/i18n';
 import { Assets } from '@content/Assets';
 import type { RankingView } from '@logic/GameInput';
 import type { ItemRef } from '@logic/GameEvent';
@@ -19,7 +20,11 @@ import { Tabs } from '../widgets/Tabs';
 import { BadgesList } from './BadgesList';
 import './windows.css';
 
-const TABS = [{ label: 'Stats' }, { label: 'Items' }, { label: 'Badges' }];
+const tabs = () => [
+  { label: t('WndRanking.stats') },
+  { label: t('WndRanking.items') },
+  { label: t('WndRanking.badges') },
+];
 
 export function WndRanking(props: {
   ranking: RankingView;
@@ -47,7 +52,7 @@ export function WndRanking(props: {
     </Show>
   );
   return (
-    <Tabs label="Ranking" tabs={TABS} selected={selected()} onSelect={setSelected}>
+    <Tabs label={t('WndRanking.label')} tabs={tabs()} selected={selected()} onSelect={setSelected}>
       <div class="pd-ranking">
         <Switch>
           <Match when={selected() === 0}>
@@ -59,7 +64,10 @@ export function WndRanking(props: {
                   {...avatarFrame(props.ranking.tier)}
                 />
               }
-              title={`Level ${props.ranking.level} ${props.ranking.className}`.toUpperCase()}
+              title={t('WndRanking.levelTitle', {
+                level: props.ranking.level,
+                className: props.ranking.className,
+              }).toUpperCase()}
             />
             <Show when={props.ranking.challenges > 0}>
               <div>
@@ -68,7 +76,7 @@ export function WndRanking(props: {
                     props.onChallenges();
                   }}
                 >
-                  Challenges
+                  {t('WndRanking.challenges')}
                 </Button>
               </div>
             </Show>

@@ -1,6 +1,7 @@
 // 对应 [WndBag.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBag.java#COLS_P,COLS_L,placeItems,Placeholder,icon:271-283) 里格子的排法和标签的图标。
 // 对应 [WndBag.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBag.java#nCols,placeItem,BagTab,icon,bag)。
 
+import { t } from '@ui/windows/i18n';
 import { Icons } from '@content/Icons';
 import { ItemSpriteSheet } from '@content/ItemSpriteSheet';
 import type { ItemView } from '@logic/queries/item-view';
@@ -23,11 +24,11 @@ export type BagSlot =
     }
   | { readonly type: 'gold'; readonly item: ItemView };
 
-const EQUIPMENT: readonly (readonly [number, string])[] = [
-  [ItemSpriteSheet.WEAPON, 'no weapon'],
-  [ItemSpriteSheet.ARMOR, 'no armor'],
-  [ItemSpriteSheet.RING, 'no ring'],
-  [ItemSpriteSheet.RING, 'no ring'],
+const EQUIPMENT: readonly (readonly [number, () => string])[] = [
+  [ItemSpriteSheet.WEAPON, () => t('WndBag.noWeapon')],
+  [ItemSpriteSheet.ARMOR, () => t('WndBag.noArmor')],
+  [ItemSpriteSheet.RING, () => t('WndBag.noRing')],
+  [ItemSpriteSheet.RING, () => t('WndBag.noRing')],
 ];
 
 /** 要看的包不在身上时看背包。 */
@@ -45,7 +46,9 @@ export function bagSlots(view: BagsView, kind: BagKind): BagSlot[] {
   const backpack = bag.kind === 'backpack';
   const slots: BagSlot[] = EQUIPMENT.map(([placeholder, label], index) => {
     const item = view.equipped[index] ?? null;
-    return item === null ? { type: 'item', item, placeholder, label } : { type: 'item', item };
+    return item === null
+      ? { type: 'item', item, placeholder, label: label() }
+      : { type: 'item', item };
   });
   const count = Math.max(bag.size, bag.items.length);
   for (let index = 0; index < count; index += 1) {

@@ -3,6 +3,7 @@
 // 三个角的文字和颜色由查询算好，这里只显示。空格子和占位格不造假物品：item 是 null，可以给一张占位图。
 // 对应 [WndBag.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBag.java#ItemButton,createChildren,layout:338-351,onTouchDown,onTouchUp)。
 
+import { t } from '@ui/widgets/i18n';
 import type { ItemView } from '@logic/queries/item-view';
 import { Repeat, Show, untrack } from 'solid-js';
 import { Icon } from './Icon';
@@ -72,7 +73,9 @@ export function ItemSlot(props: ItemSlotProps) {
       type="button"
       class={['pd-slot', slotClasses(props)]}
       disabled={props.disabled === true || (props.item === null && props.label === undefined)}
-      aria-label={props.item === null ? (props.label ?? 'empty') : slotLabel(props.item)}
+      aria-label={
+        props.item === null ? (props.label ?? t('ItemSlot.empty')) : slotLabel(props.item)
+      }
       aria-keyshortcuts={props.onLongClick === undefined ? undefined : 'Shift+Enter'}
       {...handlers}
     >

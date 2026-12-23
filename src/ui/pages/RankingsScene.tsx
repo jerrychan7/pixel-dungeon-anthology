@@ -1,6 +1,7 @@
 // 排行榜页。
 // 对应 [RankingsScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/RankingsScene.java#RankingsScene,DEFAULT_COLOR,TXT_TITLE,TXT_TOTAL,TXT_NO_GAMES,ROW_HEIGHT_L,ROW_HEIGHT_P,MAX_ROW_WIDTH,GAP,create,onBackPressed,Record,TEXT_WIN,TEXT_LOSE,FLARE_WIN,FLARE_LOSE,rec,shield,flare,position,desc,classIcon,createChildren,layout)。
 
+import { t } from '@ui/pages/i18n';
 import { heroIcon } from '@content/Icons';
 import { ItemSpriteSheet } from '@content/ItemSpriteSheet';
 import { HeroClass } from '@logic/actors/hero/HeroClass';
@@ -62,7 +63,7 @@ export function RankingsScene(props: { onBack: () => void }) {
         when={view}
         fallback={
           <>
-            <h1 class="pd-page-title">Top Rankings</h1>
+            <h1 class="pd-page-title">{t('RankingsScene.title')}</h1>
             <p class="pd-no-games" role="alert">
               排行榜读不出来。
             </p>
@@ -74,12 +75,12 @@ export function RankingsScene(props: { onBack: () => void }) {
             when={shown().records.length > 0}
             fallback={
               <>
-                <h1 class="pd-visually-hidden">Top Rankings</h1>
-                <p class="pd-no-games">No games have been played yet.</p>
+                <h1 class="pd-visually-hidden">{t('RankingsScene.title')}</h1>
+                <p class="pd-no-games">{t('RankingsScene.noGames')}</p>
               </>
             }
           >
-            <h1 class="pd-page-title">Top Rankings</h1>
+            <h1 class="pd-page-title">{t('RankingsScene.title')}</h1>
             <ol class="pd-records">
               <For each={shown().records}>
                 {(record, index) => (
@@ -114,7 +115,7 @@ export function RankingsScene(props: { onBack: () => void }) {
             </ol>
             <Show when={shown().showTotal}>
               <p class="pd-total">
-                Games played: <em>{shown().won}</em>/{shown().total}
+                {t('RankingsScene.total').trimEnd()} <em>{shown().won}</em>/{shown().total}
               </p>
             </Show>
           </Show>

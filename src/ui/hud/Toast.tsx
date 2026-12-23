@@ -2,6 +2,7 @@
 // 同时只有一条由给它文字的一方保证。
 // 对应 [SimpleButton.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/SimpleButton.java#SimpleButton,createChildren,image,layout,onClick)。
 
+import { t } from '@ui/hud/i18n';
 import { Icons } from '@content/Icons';
 import { Icon } from '../widgets/Icon';
 import './hud.css';
@@ -12,7 +13,7 @@ export function Toast(props: { text: string; onClose: () => void }) {
       <span>{props.text}</span>
       <button
         type="button"
-        aria-label="Close"
+        aria-label={t('Toast.close')}
         onClick={() => {
           props.onClose();
         }}

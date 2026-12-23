@@ -2,6 +2,7 @@
 // 对应 [WndBag.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBag.java#EQUIPPED,Placeholder) 里底色的选法，以及新写的物品格可读名称。
 // 对应 [WndBag.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBag.java#isIdentified,isEquipped)。
 
+import { t } from '@ui/widgets/i18n';
 import type { ItemView } from '@logic/queries/item-view';
 
 export const DURABILITY_BARS = 3;
@@ -24,27 +25,38 @@ export function slotLabel(item: ItemView): string {
   const parts = [item.name];
   if (item.topLeft !== null && item.topLeft !== '') {
     const { topLeft } = item;
-    parts.push(topLeft.includes(DEPTH_MARK) ? `depth ${topLeft.replace(DEPTH_MARK, '')}` : topLeft);
+    parts.push(
+      topLeft.includes(DEPTH_MARK)
+        ? t('ItemSlot.depth', { depth: topLeft.replace(DEPTH_MARK, '') })
+        : topLeft,
+    );
   }
   if (item.strength !== null) {
     const strength = item.strength.text.replace(/[:?]/g, '');
-    const typical = item.strength.text.endsWith('?') ? ' (typical)' : '';
-    const tooWeak = item.strength.tone === 'degraded' ? ', too heavy' : '';
-    parts.push(`strength ${strength}${typical}${tooWeak}`);
+    parts.push(
+      item.strength.text.endsWith('?')
+        ? t('ItemSlot.strengthTypical', { strength })
+        : t('ItemSlot.strength', { strength }),
+    );
+    if (item.strength.tone === 'degraded') {
+      parts.push(t('ItemSlot.tooHeavy'));
+    }
   }
   if (item.level !== null && item.level.text !== '') {
-    parts.push(`level ${item.level.text}`);
+    parts.push(t('ItemSlot.level', { level: item.level.text }));
   }
   if (item.equipped) {
-    parts.push('equipped');
+    parts.push(t('ItemSlot.equipped'));
   }
   if (item.mark !== null) {
-    parts.push(item.mark);
+    parts.push(item.mark === 'cursed' ? t('ItemSlot.cursed') : t('ItemSlot.unidentified'));
   }
   if (item.durability !== null) {
-    parts.push(`durability ${greenBars(item.durability)} of ${DURABILITY_BARS}`);
+    parts.push(
+      t('ItemSlot.durability', { green: greenBars(item.durability), total: DURABILITY_BARS }),
+    );
   }
-  return parts.join(', ');
+  return parts.join(t('ItemSlot.separator'));
 }
 
 /** 格子底色和变淡用的类名。占位格用穿着的底色，原版的占位物品算穿着。 */

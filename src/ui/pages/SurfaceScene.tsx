@@ -4,6 +4,7 @@
 // 进这一页以前要先调用 GameInput.reachSurface()，走出地牢的徽章由它给。
 // 对应 [SurfaceScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/SurfaceScene.java#SurfaceScene)。
 
+import { t } from '@ui/pages/i18n';
 import type { HeroClass } from '@logic/actors/hero/HeroClass';
 import type { ImageStore } from '@render/textures/ImageStore';
 import { onSettled } from 'solid-js';
@@ -71,7 +72,7 @@ export function SurfaceScene(props: {
         <button
           type="button"
           class="pd-surface-sky"
-          aria-label="Pet"
+          aria-label={t('SurfaceScene.pet')}
           onClick={() => {
             surface?.jump();
           }}
@@ -83,7 +84,7 @@ export function SurfaceScene(props: {
             props.onGameOver();
           }}
         >
-          Game Over
+          {t('SurfaceScene.gameOver')}
         </Button>
       </div>
       <BadgeBanner badge={props.badge === null ? null : badgeShown(props.badge)} />

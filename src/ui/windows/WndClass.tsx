@@ -2,6 +2,7 @@
 // 打开时 frame 给 'tab-set'。
 // 对应 [WndClass.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndClass.java#cl,tabPerks,tabMastery,page,select,GAP,DOT)。
 
+import { t } from '@ui/windows/i18n';
 import { createSignal, For, Show } from 'solid-js';
 import { HighlightedText } from '../widgets/HighlightedText';
 import { TabPage, TabPages } from '../widgets/TabPages';
@@ -18,7 +19,10 @@ export function WndClass(props: {
   return (
     <Tabs
       label={props.title}
-      tabs={[{ label: props.title }, ...(props.mastery === null ? [] : [{ label: 'Mastery' }])]}
+      tabs={[
+        { label: props.title },
+        ...(props.mastery === null ? [] : [{ label: t('WndClass.mastery') }]),
+      ]}
       selected={selected()}
       onSelect={setSelected}
     >

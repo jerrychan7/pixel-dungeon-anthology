@@ -2,6 +2,7 @@
 // 对应 [AmuletScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/AmuletScene.java#WIDTH,BTN_HEIGHT,SMALL_GAP,LARGE_GAP,amulet,create,onBackPressed,timer,update)。
 // 对应 [AmuletScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/AmuletScene.java#AmuletScene,noText)。
 
+import { t } from '@ui/pages/i18n';
 import { Assets } from '@content/Assets';
 import { gridRect } from '@content/sheets';
 import { createSignal, For, onSettled, Show } from 'solid-js';
@@ -9,7 +10,6 @@ import { assetUrl } from '../widgets/assets';
 import { Button } from '../widgets/Button';
 import { Icon } from '../widgets/Icon';
 import { fitScale, listenEscape } from './page-frame';
-import { AMULET_EXIT, AMULET_STAY, AMULET_TEXT } from './scene-data';
 import '../widgets/widgets.css';
 import './pages.css';
 import '../widgets/badge-star.css';
@@ -43,7 +43,7 @@ export function AmuletScene(props: { noText: boolean; onExit: () => void; onStay
     <div class="pd-page pd-black pd-amulet-page">
       <span class="pd-amulet">
         <span class="pd-flare pd-flare-amulet" aria-hidden="true" />
-        <img src={assetUrl(Assets.AMULET)} alt="Amulet of Yendor" />
+        <img src={assetUrl(Assets.AMULET)} alt={t('AmuletScene.amulet')} />
         <For each={spark() === 0 ? [] : [spark()]}>
           {() => (
             <span
@@ -57,7 +57,7 @@ export function AmuletScene(props: { noText: boolean; onExit: () => void; onStay
         </For>
       </span>
       <Show when={!props.noText}>
-        <p class="pd-amulet-text">{AMULET_TEXT}</p>
+        <p class="pd-amulet-text">{t('AmuletScene.text')}</p>
       </Show>
       <div class="pd-amulet-buttons">
         <Button
@@ -65,14 +65,14 @@ export function AmuletScene(props: { noText: boolean; onExit: () => void; onStay
             props.onExit();
           }}
         >
-          {AMULET_EXIT}
+          {t('AmuletScene.exit')}
         </Button>
         <Button
           onClick={() => {
             props.onStay();
           }}
         >
-          {AMULET_STAY}
+          {t('AmuletScene.stay')}
         </Button>
       </div>
     </div>

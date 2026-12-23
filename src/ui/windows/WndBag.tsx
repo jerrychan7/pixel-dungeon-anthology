@@ -2,6 +2,7 @@
 // 打开时 frame 给 'tab-set'，width 给 bagWindowWidth(wide)。点了什么只发回调；换标签页只换内容，不回答任何问题。
 // 对应 [WndBag.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBag.java#SLOT_SIZE,SLOT_MARGIN,Listener,onSelect)。
 
+import { t } from '@ui/windows/i18n';
 import type { ItemRef } from '@logic/GameEvent';
 import type { ItemView } from '@logic/queries/item-view';
 import type { BagKind, BagsView } from '@logic/queries/windows';
@@ -42,7 +43,7 @@ export function WndBag(props: WndBagProps) {
         };
   return (
     <Tabs
-      label="Bags"
+      label={t('WndBag.bags')}
       tabs={bagTabs(props.view)}
       selected={props.view.bags.indexOf(bag())}
       onSelect={(index) => {

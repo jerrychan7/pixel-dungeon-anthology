@@ -61,14 +61,14 @@ export function createInfoWindows<C>(stack: WindowStack<C>, deps: InfoDeps<C>) {
       }
     };
     key = open(
-      'Hero',
+      windowText('WndHero.hero'),
       {
         kind: 'hero',
         sheet: queries.heroSheet(),
         buffs: queries.heroBuffs(),
         onCatalogue: then(catalogue),
         onJournal: then(() => {
-          open('Journal', { kind: 'journal', entries: queries.journal() });
+          open(windowText('WndJournal.title'), { kind: 'journal', entries: queries.journal() });
         }),
       },
       'tab-set',

@@ -1,0 +1,79 @@
+// ja 的译文。取自 pd.ignore 下几个仓库的译文（均为 GPLv3）：shattered-pixel-dungeon（提交 0fbf411d7）、
+// espd（提交 a370e2d7）、remixed-dungeon（提交 b2a2e03d4）。每一条取自哪里见同目录的 ja.sources.ts。2026-12-23 整理。
+
+import type { en } from './en';
+import type { Translation } from '@shared/i18n';
+
+export default {
+  BadgesList: {
+    title: 'バッジ',
+  },
+  WndBag: {
+    backpack: '背嚢',
+  },
+  WndBlacksmith: {
+    name: 'トロールの鍛冶屋',
+    prompt:
+      'いいだろう、契約は契約だ。では、2つのアイテムを鍛え直して、より良い品質の物に変えてやろう。',
+    select: '鍛え直すアイテムを選択',
+    reforge: 'それらを鍛え直す',
+  },
+  WndChallenges: {
+    title: '挑戦',
+  },
+  WndClass: {
+    mastery: '熟達',
+  },
+  WndError: {
+    title: 'エラー',
+  },
+  WndGame: {
+    menuLabel: 'メニュー',
+    settings: '設定',
+    challenges: '挑戦',
+    start: '新しいゲームを始める',
+    rankings: 'ランキング',
+    mainMenu: 'タイトル',
+    return: 'ゲームに戻る',
+  },
+  WndHero: {
+    stats: '統計',
+    buffs: '追加効果',
+    journal: '日誌',
+    strength: '筋力',
+    health: '体力',
+    experience: '経験値',
+    goldCollected: '集めたゴールド',
+    maximumDepth: '最深到達階',
+  },
+  WndJournal: {
+    title: '日誌',
+  },
+  WndRanking: {
+    stats: '統計',
+    items: 'アイテム',
+    badges: 'バッジ',
+    levelTitle: 'レベル　{level}　{className}',
+    challenges: '挑戦',
+    strength: '筋力',
+    health: '体力',
+    gameDuration: '経過ターン',
+    maximumDepth: '最深到達階',
+    mobsKilled: '殺した敵',
+    goldCollected: '集めたゴールド',
+    foodEaten: '食べた食料',
+    potionsCooked: '作ったポーション',
+    ankhsUsed: '使ったアンク',
+    error: '追加情報が読み込めません',
+  },
+  WndSettings: {
+    label: '設定',
+    defaultZoom: '既定の拡大率',
+    scaleUp: 'UIを拡大',
+    immersive: '没入モード',
+    brightness: '輝度',
+    quickslot: '二番目のクイックスロット',
+    music: '音楽',
+    sound: '効果音',
+  },
+} satisfies Translation<typeof en, 'ja'>;

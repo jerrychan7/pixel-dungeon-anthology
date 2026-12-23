@@ -3,6 +3,8 @@
 // 对应 [TitleScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/TitleScene.java#TitleScene,TXT_PLAY,TXT_HIGHSCORES,TXT_BADGES,TXT_ABOUT,create,placeTorch,DashboardItem,SIZE,IMAGE_SIZE,image,label,createChildren,layout,onTouchDown,onTouchUp)。
 // 对应 [PrefsButton.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/PrefsButton.java#PrefsButton,image,createChildren,layout,onTouchDown,onTouchUp,onClick)。
 
+import { t } from '@ui/pages/i18n';
+import { t as windowText } from '@ui/windows/i18n';
 import { Assets } from '@content/Assets';
 import { BannerSprites } from '@content/BannerSprites';
 import { Icons } from '@content/Icons';
@@ -22,14 +24,16 @@ import { Torches } from './Torches';
 import '../widgets/widgets.css';
 import './pages.css';
 
+const VERSION = `v ${version}`;
+
 export type TitleTarget = 'start' | 'rankings' | 'badges' | 'about';
 
 // image 是 dashboard.png 里的第几格。次序是横屏时从左到右的次序，竖屏排成两行两列。
-const ITEMS: readonly { label: string; target: TitleTarget; image: number }[] = [
-  { label: 'Play', target: 'start', image: 0 },
-  { label: 'Rankings', target: 'rankings', image: 2 },
-  { label: 'Badges', target: 'badges', image: 3 },
-  { label: 'About', target: 'about', image: 1 },
+const ITEMS: readonly { label: () => string; target: TitleTarget; image: number }[] = [
+  { label: () => t('TitleScene.play'), target: 'start', image: 0 },
+  { label: () => t('TitleScene.rankings'), target: 'rankings', image: 2 },
+  { label: () => t('TitleScene.badges'), target: 'badges', image: 3 },
+  { label: () => t('TitleScene.about'), target: 'about', image: 1 },
 ];
 
 export function TitleScene(props: {
@@ -56,7 +60,7 @@ export function TitleScene(props: {
   return (
     <div class="pd-page pd-title-page">
       <h1 class="pd-logo">
-        <Icon rect={BannerSprites.PIXEL_DUNGEON} label="Pixel Dungeon" />
+        <Icon rect={BannerSprites.PIXEL_DUNGEON} label={t('TitleScene.name')} />
         <Icon rect={BannerSprites.PIXEL_DUNGEON_SIGNS} class="pd-signs" />
         <Torches images={props.images} />
       </h1>
@@ -71,7 +75,7 @@ export function TitleScene(props: {
               }, 'title')}
             >
               <Icon rect={gridRect(Assets.DASHBOARD, 32, item.image)} />
-              <span>{item.label}</span>
+              <span>{item.label()}</span>
             </button>
           )}
         </For>
@@ -79,14 +83,16 @@ export function TitleScene(props: {
       <button
         type="button"
         class="pd-prefs"
-        aria-label="Settings"
+        aria-label={t('TitleScene.settings')}
         {...clickOnPress(() => {
-          stack.open({ label: 'Settings', content: () => <WndSettings /> });
+          stack.open({ label: windowText('WndSettings.label'), content: () => <WndSettings /> });
         })}
       >
         <Icon rect={Icons.PREFS} />
       </button>
-      <p class="pd-version">v {version}</p>
+      <p class="pd-version" dir="ltr">
+        {VERSION}
+      </p>
       <WindowHost stack={stack} />
     </div>
   );
