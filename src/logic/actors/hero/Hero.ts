@@ -68,8 +68,6 @@ import { QuickSlot } from '@logic/QuickSlot';
 import { Assets } from '@content/Assets';
 import { at, present } from '@shared/at';
 
-const TXT_LEVEL_UP = 'level up!';
-
 const TXT_WAIT = '...';
 
 const TIME_TO_REST = 1;
@@ -91,43 +89,45 @@ function totalLevel(buffs: Iterable<{ readonly level: number }>): number {
 // 加上某种状态时报告的话，interrupts 是真的还会打断正在做的事。按原版判断的先后排列。
 function reportFor(buff: Buff): { readonly text: string; readonly interrupts: boolean } | null {
   if (buff instanceof Burning) {
-    return { text: 'You catch fire!', interrupts: true };
+    return { text: t('Hero.catchFire'), interrupts: true };
   }
   if (buff instanceof Paralysis) {
-    return { text: 'You are paralysed!', interrupts: true };
+    return { text: t('Hero.paralysed'), interrupts: true };
   }
   if (buff instanceof Poison) {
-    return { text: 'You are poisoned!', interrupts: true };
+    return { text: t('Hero.poisoned'), interrupts: true };
   }
   if (buff instanceof Ooze) {
-    return { text: 'Caustic ooze eats your flesh. Wash away it!', interrupts: false };
+    return { text: t('Hero.ooze'), interrupts: false };
   }
   if (buff instanceof Roots) {
-    return { text: "You can't move!", interrupts: false };
+    return { text: t('Hero.cantMove'), interrupts: false };
   }
   if (buff instanceof Weakness) {
-    return { text: 'You feel weakened!', interrupts: false };
+    return { text: t('Hero.weakened'), interrupts: false };
   }
   if (buff instanceof Blindness) {
-    return { text: 'You are blinded!', interrupts: false };
+    return { text: t('Hero.blinded'), interrupts: false };
   }
   if (buff instanceof Fury) {
-    return { text: 'You become furious!', interrupts: false };
+    return { text: t('Hero.furious'), interrupts: false };
   }
   if (buff instanceof Charm) {
-    return { text: 'You are charmed!', interrupts: false };
+    return { text: t('Hero.charmed'), interrupts: false };
   }
   if (buff instanceof Cripple) {
-    return { text: 'You are crippled!', interrupts: false };
+    return { text: t('Hero.crippled'), interrupts: false };
   }
   if (buff instanceof Bleeding) {
-    return { text: 'You are bleeding!', interrupts: false };
+    return { text: t('Hero.bleeding'), interrupts: false };
   }
   if (buff instanceof Vertigo) {
-    return { text: 'Everything is spinning around you!', interrupts: true };
+    return { text: t('Hero.spinning'), interrupts: true };
   }
   return null;
 }
+
+const NAME = () => t('Hero.name');
 
 export class Hero extends Char {
   static readonly STARTING_STR = 10;
@@ -172,7 +172,7 @@ export class Hero extends Char {
 
   constructor() {
     super();
-    this.name = 'you';
+    this.nameText = NAME;
 
     this.HP = this.HT = 20;
     this.STRValue = Hero.STARTING_STR;
@@ -600,7 +600,7 @@ export class Hero extends Char {
 
     if (levelUp) {
       GLog.p(t('Hero.newLevel', { level: this.lvl }));
-      this.sprite.showStatus('positive', TXT_LEVEL_UP);
+      this.sprite.showStatus('positive', t('Hero.levelUp'));
       notify({ kind: 'sound', name: Assets.SND_LEVELUP });
 
       Badges.validateLevelReached();
@@ -643,7 +643,7 @@ export class Hero extends Char {
       if (report !== null) {
         GLog.w(report.text);
         if (buff instanceof Fury) {
-          this.sprite.showStatus('positive', 'furious');
+          this.sprite.showStatus('positive', t('Hero.furiousStatus'));
         }
         if (report.interrupts) {
           this.interrupt();

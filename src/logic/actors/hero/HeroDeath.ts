@@ -2,6 +2,7 @@
 // 原版的 Hero.die 打开复活窗口那一步在这里是 askToResurrect，窗口记的死因和「还没有回答」也存在这里。
 // 对应 [WndResurrect.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndResurrect.java#onBackPressed)。
 
+import { t } from '@logic/actors/hero/i18n';
 import type { QuestionId } from '@logic/GameEvent';
 import type { Ankh } from '@logic/items/Ankh';
 import { Bones } from '@logic/Bones';
@@ -27,11 +28,6 @@ export function isDoom(cause: object | null): cause is Doom {
   return cause !== null && 'onDeath' in cause && typeof cause.onDeath === 'function';
 }
 
-const TXT_MESSAGE =
-  'You died, but you were given another chance to win this dungeon. Will you take it?';
-const TXT_YES = 'Yes, I will fight!';
-const TXT_NO = 'No, I give up';
-
 // 正在问要不要复活时，记着问题的编号和死因。
 let pending: { readonly question: QuestionId; readonly cause: object | null } | null = null;
 
@@ -45,10 +41,10 @@ export function askToResurrect(ankh: Ankh, cause: object | null): void {
       kind: 'dialog',
       icon: { item: { image: ankh.image(), glowing: null } },
       title: ankh.name(),
-      text: TXT_MESSAGE,
+      text: t('WndResurrect.message'),
       options: [
-        { label: TXT_YES, enabled: true },
-        { label: TXT_NO, enabled: true },
+        { label: t('WndResurrect.yes'), enabled: true },
+        { label: t('WndResurrect.no'), enabled: true },
       ],
       closable: false,
     },

@@ -48,12 +48,6 @@ import { Assets } from '@content/Assets';
 import { ResultDescriptions } from '@content/ResultDescriptions';
 import { at } from '@shared/at';
 
-const TXT_LEAVE = 'One does not simply leave Pixel Dungeon.';
-
-const TXT_SOMETHING_ELSE = 'There is something else here';
-const TXT_LOCKED_CHEST = "This chest is locked and you don't have matching key";
-const TXT_LOCKED_DOOR = "You don't have a matching key";
-
 // 走近一步。走不动就准备好，等玩家的下一个操作。
 function comeCloser(hero: Hero, target: number): boolean {
   if (hero.getCloser(target)) {
@@ -183,7 +177,7 @@ function actPickUp(hero: Hero, action: HeroActionPickUp): boolean {
     }
 
     if (!heap.isEmpty()) {
-      GLog.i(TXT_SOMETHING_ELSE);
+      GLog.i(t('Hero.somethingElse'));
     }
     hero.curAction = null;
   } else {
@@ -221,7 +215,7 @@ function actOpenChest(hero: Hero, action: HeroActionOpenChest): boolean {
     hero.theKey = hero.belongings.getKey(GoldenKey, Dungeon.depth);
 
     if (hero.theKey === null) {
-      GLog.w(TXT_LOCKED_CHEST);
+      GLog.w(t('Hero.lockedChest'));
       hero.becomeReady();
       return false;
     }
@@ -251,7 +245,7 @@ function actUnlock(hero: Hero, action: HeroActionUnlock): boolean {
   }
 
   if (hero.theKey === null) {
-    GLog.w(TXT_LOCKED_DOOR);
+    GLog.w(t('Hero.lockedDoor'));
     hero.becomeReady();
   } else {
     hero.spend(Key.TIME_TO_UNLOCK);
@@ -294,7 +288,7 @@ function actAscend(hero: Hero, action: HeroActionAscend): boolean {
     leaveLevel('ascend');
   } else if (hero.belongings.getItem(Amulet) === null) {
     ask(
-      { kind: 'dialog', icon: null, title: '', text: TXT_LEAVE, options: [], closable: true },
+      { kind: 'dialog', icon: null, title: '', text: t('Hero.leave'), options: [], closable: true },
       () => {
         // 只是提示，关掉就算了。
       },

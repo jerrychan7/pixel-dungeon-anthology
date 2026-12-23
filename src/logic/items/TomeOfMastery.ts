@@ -1,6 +1,7 @@
 // 对应 [TomeOfMastery.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/TomeOfMastery.java#TomeOfMastery,TXT_BLINDED,TIME_TO_READ,AC_READ,actions,execute,doPickUp,isUpgradable,isIdentified,info,read,choose)。
 // 对应 [WndChooseWay.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndChooseWay.java#createCommonStuff)。
 
+import { indefinite } from '@shared/i18n';
 import type { Hero } from '@logic/actors/hero/Hero';
 import { Assets } from '@content/Assets';
 import { ItemSpriteSheet } from '@content/ItemSpriteSheet';
@@ -30,11 +31,12 @@ const TXT_MAYBE_LATER = 'Maybe later';
 
 type Way = Exclude<HeroSubClass, 'NONE'>;
 
+// 加载时就要用，写字面量：HeroClass 和 HeroSubClass 的文件 import 了词条。
 const WAYS: Readonly<Record<HeroClass, readonly [Way, Way]>> = {
-  [HeroClass.WARRIOR]: [HeroSubClass.GLADIATOR, HeroSubClass.BERSERKER],
-  [HeroClass.MAGE]: [HeroSubClass.BATTLEMAGE, HeroSubClass.WARLOCK],
-  [HeroClass.ROGUE]: [HeroSubClass.ASSASSIN, HeroSubClass.FREERUNNER],
-  [HeroClass.HUNTRESS]: [HeroSubClass.SNIPER, HeroSubClass.WARDEN],
+  WARRIOR: ['GLADIATOR', 'BERSERKER'],
+  MAGE: ['BATTLEMAGE', 'WARLOCK'],
+  ROGUE: ['ASSASSIN', 'FREERUNNER'],
+  HUNTRESS: ['SNIPER', 'WARDEN'],
 };
 
 export class TomeOfMastery extends Item {
@@ -113,7 +115,7 @@ export class TomeOfMastery extends Item {
   }
 
   private askRespec(way: Way): void {
-    const question = Utils.format(TXT_REMASTERY, Utils.indefinite(HeroSubClass.title(way)));
+    const question = Utils.format(TXT_REMASTERY, indefinite(HeroSubClass.title(way)));
     this.askWay(`${HeroSubClass.desc(way)}\n\n${question}`, [way], [TXT_OK], TXT_MAYBE_LATER);
   }
 

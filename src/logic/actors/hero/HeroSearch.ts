@@ -1,5 +1,6 @@
 // 对应 [Hero.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/hero/Hero.java#search,TXT_NOTICED_SMTH,TXT_SEARCH,TIME_TO_SEARCH)。
 
+import { t } from '@logic/actors/hero/i18n';
 import type { Hero } from '@logic/actors/hero/Hero';
 import { Dungeon } from '@logic/Dungeon';
 import { GameScene } from '@logic/GameScene';
@@ -12,9 +13,6 @@ import { Terrain } from '@logic/levels/Terrain';
 import { notify, Random } from '@logic/outside';
 import { Assets } from '@content/Assets';
 import { at } from '@shared/at';
-
-const TXT_NOTICED_SMTH = 'You noticed something';
-const TXT_SEARCH = 'search';
 
 const TIME_TO_SEARCH = 2;
 
@@ -57,7 +55,7 @@ export function search(hero: Hero, intentional: boolean): boolean {
   }
 
   if (intentional) {
-    hero.sprite.showStatus('default', TXT_SEARCH);
+    hero.sprite.showStatus('default', t('Hero.search'));
     hero.sprite.operateWithoutWaiting(hero.pos);
     if (smthFound) {
       hero.spendAndNext(Random.Float() < level ? TIME_TO_SEARCH : TIME_TO_SEARCH * 2);
@@ -67,7 +65,7 @@ export function search(hero: Hero, intentional: boolean): boolean {
   }
 
   if (smthFound) {
-    GLog.w(TXT_NOTICED_SMTH);
+    GLog.w(t('Hero.noticed'));
     notify({ kind: 'sound', name: Assets.SND_SECRET });
     hero.interrupt();
   }
