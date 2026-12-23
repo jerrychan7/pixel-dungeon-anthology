@@ -79,6 +79,8 @@ function result(outcome: Outcome, reason = ''): RunResult {
   return { outcome, reason };
 }
 
+const THREE = [...TWO, { from: 'value > max', to: 'value >= max' }];
+
 describe('汇总', () => {
   it('不改的时候测试就没通过，退出 2，不再往下跑', async () => {
     let runs = 0;
@@ -112,7 +114,7 @@ describe('汇总', () => {
   it('一条跑完才跑下一条，改错的每次都带着时限', async () => {
     let running = 0;
     const limits: number[] = [];
-    await mutate([source, mutationsFile(TWO)], async ({ timeoutMs }) => {
+    await mutate([source, mutationsFile(TWO), '--parallel=1'], async ({ timeoutMs }) => {
       running += 1;
       expect(running).toBe(1);
       limits.push(timeoutMs);
@@ -121,6 +123,69 @@ describe('汇总', () => {
       return result('passed');
     });
     expect(limits).toEqual([300_000, 15_000, 15_000]);
+  });
+});
+
+describe('同时跑几条', () => {
+  it.each<[string[], number]>([
+    [[], 2],
+    [['--parallel=1'], 1],
+    [['--parallel=8'], 3],
+  ])('参数是 %j 时最多同时跑 %i 条', async (flags, expected) => {
+    let running = 0;
+    let most = 0;
+    await mutate([source, mutationsFile(THREE), ...flags], async () => {
+      running += 1;
+      most = Math.max(most, running);
+      await new Promise((resolve) => setTimeout(resolve, 20));
+      running -= 1;
+      return result('passed');
+    });
+    expect(most).toBe(expected);
+  });
+
+  it('后面的先跑完时，仍然按改法文件里的顺序打印', async () => {
+    await mutate([source, mutationsFile(THREE)], async ({ mutation }) => {
+      const wait = mutation?.to === 'value < max' ? 50 : 1;
+      await new Promise((resolve) => setTimeout(resolve, wait));
+      return result('passed');
+    });
+    expect(out.slice(0, 3).map((line) => line.split(' → ')[1])).toEqual(
+      THREE.map(({ to }) => JSON.stringify(to)),
+    );
+  });
+
+  it('--parallel= 后面不是正整数时退出 2', async () => {
+    expect(await mutate([source, mutationsFile(TWO), '--parallel=0'])).toBe(2);
+    expect(err).toEqual(['--parallel= 后面要写正整数。']);
+  });
+});
+
+describe('中途文件被人改了', () => {
+  function copy(name: string): string {
+    const path = join(dir, name);
+    writeFileSync(path, readFileSync(source, 'utf8'));
+    return path;
+  }
+
+  it.each(['源文件', '测试文件', '载入过的别的文件'])('%s被改过就停下，退出 2', async (which) => {
+    const file = copy('a.ts');
+    const test = copy('a.test.ts');
+    const other = copy('b.ts');
+    const changed = { 源文件: file, 测试文件: test, 载入过的别的文件: other }[which] ?? '';
+    let runs = 0;
+    const code = await mutate([file, mutationsFile(THREE), '--parallel=1'], async () => {
+      runs += 1;
+      // 不改时一次、第一条改法一次以后，有人改了文件
+      if (runs === 3) writeFileSync(changed, '改过了');
+      return Promise.resolve({ ...result('passed'), files: [other] });
+    });
+    expect(code).toBe(2);
+    expect(runs).toBe(3);
+    // 改之前跑完的那条照常打印，改之后的不打印，也没有汇总
+    expect(out).toHaveLength(1);
+    expect(err[0]).toContain('被改过');
+    expect(err[1]).toContain(changed.slice(dir.length));
   });
 });
 
@@ -152,7 +217,8 @@ describe('resultOf', () => {
   });
 });
 
-describe('真的跑 Vitest', () => {
+// 每条都要起 Vitest，机器忙时超过默认的 30 秒，整组放宽时限。
+describe('真的跑 Vitest', { timeout: 180_000 }, () => {
   const labels = (): string[] =>
     out.filter((line) => line.includes(' → ')).map((line) => line.split(' ')[0]?.trim() ?? '');
 
@@ -164,8 +230,9 @@ describe('真的跑 Vitest', () => {
       { from: 'value > max', to: 'value >= max' },
       { from: ': value;', to: ': (;' },
     ]);
-    expect(await mutate([source, file])).toBe(1);
-    expect(labels()).toEqual(['发现了', '没发现', '跑不起来']);
+    const code = await mutate([source, file]);
+    expect(code, out.join('\n')).toBe(1);
+    expect(labels(), out.join('\n')).toEqual(['发现了', '没发现', '跑不起来']);
     expect(readFileSync(source, 'utf8')).toBe(before);
   });
 
@@ -177,14 +244,16 @@ describe('真的跑 Vitest', () => {
       { from, to: 'break; return value' },
       { from, to: 'if (/(/.test("")) return 1; return value' },
     ]);
-    expect(await mutate([source, file, join(fixtures, 'dynamic.test.ts')])).toBe(1);
-    expect(labels()).toEqual(['跑不起来', '跑不起来', '跑不起来', '跑不起来']);
+    const code = await mutate([source, file, join(fixtures, 'dynamic.test.ts')]);
+    expect(code, out.join('\n')).toBe(1);
+    expect(labels(), out.join('\n')).toEqual(['跑不起来', '跑不起来', '跑不起来', '跑不起来']);
   });
 
   it('没有加载源文件时，测试失败也不算发现', async () => {
     const file = mutationsFile([{ from: 'value > max', to: 'value < max' }]);
-    expect(await mutate([source, file, join(fixtures, 'unrelated.test.ts')])).toBe(1);
-    expect(labels()).toEqual(['没加载源文件']);
+    const code = await mutate([source, file, join(fixtures, 'unrelated.test.ts')]);
+    expect(code, out.join('\n')).toBe(1);
+    expect(labels(), out.join('\n')).toEqual(['没加载源文件']);
   });
 
   it('界面源文件按转换之前的原文改', async () => {
@@ -192,34 +261,48 @@ describe('真的跑 Vitest', () => {
       { from: "? 'big'", to: "? 'huge'" },
       { from: `<div class="a">{big ? 'x' : 'y'}</div>`, to: 'null' },
     ]);
-    expect(await mutate([join(fixtures, 'view.tsx'), file])).toBe(0);
-    expect(labels()).toEqual(['发现了', '发现了']);
+    const code = await mutate([join(fixtures, 'view.tsx'), file]);
+    expect(code, out.join('\n')).toBe(0);
+    expect(labels(), out.join('\n')).toEqual(['发现了', '发现了']);
   });
 
   it('源文件写成软链接时，改的是它指向的文件', async () => {
     const link = join(dir, 'link.ts');
     symlinkSync(source, link);
     const file = mutationsFile([{ from: 'value > max', to: 'value < max' }]);
-    expect(await mutate([link, file, join(fixtures, 'sample.test.ts')])).toBe(0);
+    const code = await mutate([link, file, join(fixtures, 'sample.test.ts')]);
+    expect(code, out.join('\n')).toBe(0);
   });
 
   it('死循环到时间就停，工作进程也一起停掉', async () => {
     const pidFile = join(dir, 'pid');
-    const { outcome } = await runTests({
+    const { outcome, reason } = await runTests({
       repoRoot,
       file: source,
       tests: [join(fixtures, 'sample.test.ts')],
-      timeoutMs: 8000,
+      timeoutMs: 20_000,
       mutation: {
         from: 'return value > max',
         to: `process.getBuiltinModule('node:fs').writeFileSync(${JSON.stringify(pidFile)}, String(process.pid)); for (;;) {}\n  return value > max`,
       },
     });
-    expect(outcome).toBe('timeout');
+    expect(outcome, reason).toBe('timeout');
     const pid = Number(readFileSync(pidFile, 'utf8'));
     // 进程收到信号以后，机器忙时系统要过一会儿才收走它
     await vi.waitFor(() => {
       expect(() => process.kill(pid, 0)).toThrow('ESRCH');
     }, 10_000);
+  });
+
+  it('改法没有生效时认得出来，接着跑的几条也一样', async () => {
+    const file = mutationsFile([
+      { from: 'value > max', to: 'value < max' },
+      { from: ': value;', to: ': max;' },
+      { from: 'value > max', to: 'value >= max' },
+    ]);
+    const unrelated = join(fixtures, 'unrelated.test.ts');
+    const code = await mutate([source, file, unrelated, '--parallel=1']);
+    expect(code, out.join('\n')).toBe(1);
+    expect(labels(), out.join('\n')).toEqual(['没加载源文件', '没加载源文件', '没加载源文件']);
   });
 });

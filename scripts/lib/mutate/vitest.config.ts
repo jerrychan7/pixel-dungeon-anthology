@@ -1,16 +1,12 @@
 // 只给 pnpm run mutate 用的 Vitest 配置：在项目配置上加一个插件，加载指定的源文件时用上一条改法。
-// 改哪个文件、怎么改由环境变量 MUTATE_FILE 和 MUTATE_MUTATION 传进来；没有传时不改任何文件。
+// 改哪个文件、怎么改由环境变量 MUTATE_FILE 和 MUTATE_MUTATION 给出；没有时不改任何文件。
+// host.ts 让同一个 Vitest 连着跑很多条改法，每条之前改一次环境变量，所以每次转换时现读。
 // 改法用上以后写一个空文件 MUTATE_MARK；改完有语法错误时写 MUTATE_MARK 加 .syntax。外面靠它们知道改法有没有生效。
 import { spawnSync } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
 import { transformWithOxc, type Plugin } from 'vite';
 import projectConfig from '../../../vite.config.ts';
 import { applyMutation, mutationProblem, parseMutations } from './mutations.ts';
-
-const file = process.env['MUTATE_FILE'];
-const mark = process.env['MUTATE_MARK'];
-const text = process.env['MUTATE_MUTATION'];
-const mutation = text === undefined ? undefined : parseMutations(text)[0];
 
 /**
  * 改完的代码有没有语法错误。先转换成 JavaScript，再让 Node 只检查不执行：
@@ -34,8 +30,13 @@ const plugin: Plugin = {
   name: 'mutate',
   enforce: 'pre',
   async transform(code, id) {
-    if (file === undefined || mark === undefined || mutation === undefined) return null;
+    const file = process.env['MUTATE_FILE'];
+    const mark = process.env['MUTATE_MARK'];
+    const text = process.env['MUTATE_MUTATION'];
+    if (file === undefined || mark === undefined || text === undefined) return null;
     if (id.split('?')[0] !== file) return null;
+    const mutation = parseMutations(text)[0];
+    if (mutation === undefined) return null;
     // 拿到的要是没有转换过的源码；对不上说明排在了别的插件后面，这时不能当成改过了。
     const problem = mutationProblem(code, mutation);
     if (problem !== null) throw new Error(`改法用不上：${problem}。`);
