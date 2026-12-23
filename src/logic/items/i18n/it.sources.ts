@@ -77,7 +77,11 @@ export default {
   'TomeOfMastery.info': { own: '原译文不能直接用；自译，未经母语者审校' },
   'TomeOfMastery.chosen': { own: '原译文不能直接用；自译，未经母语者审校' },
   'Torch.name': ['shattered', 'items.torch.name'],
-  'Torch.info': ['remixed', 'Torch_Info'],
+  'Torch.info': {
+    from: ['remixed', 'Torch_Info'],
+    edits: [["E'", 'È']],
+    reason: '按术语对照表、标点和语法，订正原译文',
+  },
   'Weightstone.selectWeapon': ['remixed', 'Weightstone_Select'],
   'Weightstone.fast': { own: '原译文不能直接用；自译，未经母语者审校' },
   'Weightstone.accurate': { own: '原译文不能直接用；自译，未经母语者审校' },

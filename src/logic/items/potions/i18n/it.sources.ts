@@ -9,7 +9,7 @@ export default {
   'Potion.yes': ['shattered', 'items.potions.potion.yes'],
   'Potion.no': ['shattered', 'items.potions.potion.no'],
   'Potion.sureDrink': { own: '原译文不能直接用；自译，未经母语者审校' },
-  'Potion.sureThrow': ['shattered', 'items.potions.potion.sure_throw'],
+  'Potion.sureThrow': { own: '原译文不能直接用；自译，未经母语者审校' },
   'Potion.shatter': { own: '原译文不能直接用；自译，未经母语者审校' },
   'Potion.unknownName': { from: ['remixed', 'Potion_Name'], edits: [], reason: '首尾空白照英文' },
   'Potion.unknownInfo': { own: '原译文不能直接用；自译，未经母语者审校' },
@@ -63,7 +63,9 @@ export default {
   'PotionOfLevitation.desc': { own: '原译文不能直接用；自译，未经母语者审校' },
   'PotionOfLevitation.apply': { own: '原译文不能直接用；自译，未经母语者审校' },
   'PotionOfLiquidFlame.name': { own: '原译文不能直接用；自译，未经母语者审校' },
-  'PotionOfLiquidFlame.desc': ['shattered', 'items.potions.potionofliquidflame.desc'],
+  'PotionOfLiquidFlame.desc': {
+    own: '原译文不能直接用（原译把化合物译成了部件）；自译，未经母语者审校',
+  },
   'PotionOfMight.name': {
     from: ['remixed', 'PotionOfMight_Name'],
     edits: [['di Vigore', 'del vigore']],
@@ -77,7 +79,11 @@ export default {
   'PotionOfMight.desc': { own: '原译文不能直接用；自译，未经母语者审校' },
   'PotionOfMight.status': { own: '自译，未经母语者审校' },
   'PotionOfMindVision.name': { own: '原译文不能直接用；自译，未经母语者审校' },
-  'PotionOfMindVision.desc': ['shattered', 'items.potions.potionofmindvision.desc'],
+  'PotionOfMindVision.desc': {
+    from: ['shattered', 'items.potions.potionofmindvision.desc'],
+    edits: [['vicine.', 'vicini.']],
+    reason: '按术语对照表、标点和语法，订正原译文',
+  },
   'PotionOfMindVision.others': ['shattered', 'items.potions.potionofmindvision.see_mobs'],
   'PotionOfMindVision.alone': { own: '原译文不能直接用；自译，未经母语者审校' },
   'PotionOfParalyticGas.name': {

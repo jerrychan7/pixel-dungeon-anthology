@@ -13,7 +13,7 @@ export default {
   },
   InventoryScroll: {
     warning: "Vuoi davvero annullare l'uso di questa pergamena? Sarà consumata comunque.",
-    yes: 'Si, sono sicuro.',
+    yes: 'Sì, procedi',
     no: 'No, ho cambiato idea',
     title: 'Seleziona un oggetto',
   },
@@ -44,7 +44,7 @@ export default {
   ScrollOfMagicMapping: {
     layout: 'Ora conosci la struttura del piano.',
     name: 'Pergamena della mappatura magica',
-    info: "Quando questa pergamena viene letta, un'immagine limpida si imprimerà nella tua memoria  rendendoti consapevole della struttura del piano, e rivelando tutti i segreti nascosti. La posizione di oggetti e creature rimarrà sconosciuta.",
+    info: "Quando questa pergamena viene letta, un'immagine limpida si imprimerà nella tua memoria, rendendoti consapevole della struttura del piano e rivelando tutti i segreti nascosti. La posizione di oggetti e creature rimarrà sconosciuta.",
   },
   ScrollOfMirrorImage: {
     name: "Pergamena dell'immagine speculare",
@@ -52,13 +52,12 @@ export default {
   },
   ScrollOfPsionicBlast: {
     name: "Pergamena dell'esplosione psionica",
-    info: "Questa pergamena contiene un'energia distruttiva che può essere incanalata con la mente per infliggere danni enormi a tutte le creature nel campo visivo. Il lampo di luce che la accompagna acceca per un po' tutti quelli nell'area d'effetto, compreso chi legge. !sgrammaticato e incomprensibile",
+    info: "Questa pergamena contiene un'energia distruttiva che può essere incanalata con la mente per infliggere danni enormi a tutte le creature nel campo visivo. Il lampo di luce che la accompagna acceca per un po' tutti quelli nell'area d'effetto, compreso chi legge.",
   },
   ScrollOfRecharging: {
     name: 'Pergamena della ricarica',
-    nothing:
-      "un'ondata di energia attraversa il tuo zaino, ma non succede nulla !traduzione incomprensibile",
-    info: 'Il puro potere magico racchiuso in questa pergamena, una volta liberato, ricarica completamente tutte le bacchette di chi legge. !sgrammaticato',
+    nothing: "un'ondata di energia attraversa il tuo zaino, ma non succede nulla",
+    info: 'Il puro potere magico racchiuso in questa pergamena, una volta liberato, ricarica completamente tutte le bacchette di chi legge.',
     charged: {
       one: "un'ondata di energia attraversa il tuo zaino e ricarica la bacchetta",
       other: "un'ondata di energia attraversa il tuo zaino e ricarica le bacchette",

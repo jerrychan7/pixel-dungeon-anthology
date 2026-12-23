@@ -65,8 +65,8 @@ export default {
   },
   'TitleScene.name': { own: '自译，未经母语者审校' },
   'TitleScene.play': ['shattered', 'scenes.titlescene.play'],
-  'TitleScene.rankings': ['shattered', 'scenes.titlescene.rankings'],
+  'TitleScene.rankings': { own: '原译文不能直接用；自译，未经母语者审校' },
   'TitleScene.badges': { own: '按术语对照表统一用词，和上游译法不同；自译，未经母语者审校' },
   'TitleScene.about': ['shattered', 'scenes.titlescene.about'],
-  'TitleScene.settings': ['shattered', 'scenes.titlescene.settings'],
+  'TitleScene.settings': ['shattered', 'windows.wndgame.settings'],
 } satisfies TranslationSources<typeof en>;

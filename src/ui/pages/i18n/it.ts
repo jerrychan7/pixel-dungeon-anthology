@@ -66,9 +66,9 @@ export default {
   TitleScene: {
     name: 'Pixel Dungeon',
     play: 'Gioca',
-    rankings: 'Risultati',
+    rankings: 'Classifica',
     badges: 'Medaglie',
     about: 'Info',
-    settings: 'Opzioni',
+    settings: 'Impostazioni',
   },
 } satisfies Translation<typeof en, 'it'>;

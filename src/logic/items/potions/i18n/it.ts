@@ -11,8 +11,7 @@ export default {
     yes: 'Sì, so quel che sto facendo',
     no: 'No, ho cambiato idea',
     sureDrink: 'Vuoi davvero berla? Di solito conviene lanciare queste pozioni sui nemici.',
-    sureThrow:
-      'Sei sicuro di volerla lanciare? Nella maggior parte dei casi avrebbe più senso berla.',
+    sureThrow: 'Vuoi davvero lanciarla? Nella maggior parte dei casi avrebbe più senso berla.',
     shatter: 'La boccetta va in frantumi e un liquido {color} si sparge senza fare danni',
     unknownName: 'pozione {color}',
     unknownInfo:
@@ -57,7 +56,7 @@ export default {
   },
   PotionOfLiquidFlame: {
     name: 'Pozione della fiamma liquida',
-    desc: "La boccetta contiene un componente instabile che arderà con vampate violente se esposta all'aria.",
+    desc: "La boccetta contiene un composto instabile che arderà con vampate violente se esposta all'aria.",
   },
   PotionOfMight: {
     name: 'Pozione del vigore',
@@ -67,7 +66,7 @@ export default {
   },
   PotionOfMindVision: {
     name: 'Pozione della visione mentale',
-    desc: 'Dopo aver bevuto questa pozione, la tua mente si sintonizzerà sulla frequenza psichica di creature lontane, permettendoti di sentirne la presenza biologica attraverso le pareti. Ti permetterà anche di vedere attraverso muri e porte vicine.',
+    desc: 'Dopo aver bevuto questa pozione, la tua mente si sintonizzerà sulla frequenza psichica di creature lontane, permettendoti di sentirne la presenza biologica attraverso le pareti. Ti permetterà anche di vedere attraverso muri e porte vicini.',
     others: 'Riesci in un qualche modo a sentire la presenza delle menti delle altre creature!',
     alone: "In qualche modo senti che al momento su questo piano non c'è nessun altro.",
   },

@@ -47,6 +47,6 @@ export default {
     edits: [['erbasole', 'Erbasole']],
     reason: '按术语对照表、标点和语法，订正原译文',
   },
-  'Sungrass.desc': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'Sungrass.desc': { own: '原译文不能直接用（原译语法错误）；自译，未经母语者审校' },
   'SungrassHealth.name': ['shattered', 'plants.sungrass$health.name'],
 } satisfies TranslationSources<typeof en>;

@@ -28,7 +28,7 @@ export default {
   },
   Combo: {
     hit: 'Combo da {count} colpi!',
-    name: 'Combo',
+    name: 'combo',
   },
   Cripple: {
     name: 'azzoppato',
@@ -37,7 +37,7 @@ export default {
     name: 'congelato',
   },
   Fury: {
-    name: 'Furia',
+    name: 'furia',
   },
   GasesImmunity: {
     name: 'immune ai gas',

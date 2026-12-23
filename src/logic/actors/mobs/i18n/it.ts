@@ -60,7 +60,7 @@ export default {
     desc: 'Questa macchina fu creata dai Nani parecchi secoli fa. Più tardi, i Nani hanno cominciato a rimpiazzare i macchinari con golem, elementali e persino demoni. Alla fine ciò ha portato il declino della loro civiltà. La DM-300 e altre simili macchine erano tipicamente usate per la costruzione e lo scavo e, in alcuni casi, per la difesa della città.',
     otherName: 'DM-350',
     repairs: 'DM-300 si autoripara!',
-    missionFailed: 'Missione fallita. Arresto in corso.',
+    missionFailed: 'Missione fallita. Spegnimento in corso.',
     unauthorised: 'Rilevato personale non autorizzato.',
   },
   Elemental: {
@@ -106,7 +106,7 @@ export default {
   Undead: {
     name: 'nano non-morto',
     defenseVerb: 'bloccato',
-    desc: 'Questi nani non-morti, risorti dalla volontà del Re dei Nani, furono membri della sua corte. Appaiono ora come scheletri, dotati di una sorprendente barba.',
+    desc: 'Questi nani non-morti, risorti per volontà del Re dei Nani, furono membri della sua corte. Appaiono ora come scheletri, dotati di una sorprendente barba.',
   },
   Mimic: {
     name: 'mimic',
@@ -115,7 +115,7 @@ export default {
   Monk: {
     name: 'nano monaco',
     defenseVerb: 'parato',
-    desc: "Questi monaci sono dei fanatici, che hanno dedicato loro stessi nel proteggere i segreti della loro città da tutti gli stranieri. Non usano alcuna armatura o arma, affidandosi solamente all'arte del combattimento corpo a corpo.",
+    desc: 'Questi monaci sono fanatici che si sono votati a proteggere i segreti della loro città da tutti gli stranieri.',
     disarm: "{name} ti ha fatto cadere di mano l'arma: {weapon}!",
   },
   Piranha: {
@@ -124,7 +124,7 @@ export default {
   },
   Rat: {
     name: 'ratto marsupiale',
-    desc: 'I ratti marsupiali sono abitanti delle fogne aggressivi ma piuttosto deboli. Sono pericolosi solo in gran numero. !aggiunge un testo sul ratto albino',
+    desc: 'I ratti marsupiali sono abitanti delle fogne aggressivi ma piuttosto deboli. Sono pericolosi solo in gran numero.',
   },
   Scorpio: {
     name: 'scorpione',
@@ -170,13 +170,13 @@ export default {
     desc: "I Tengu sono membri di un antico clan di assassini, chiamato anch'esso Tengu. Questi assassini sono noti per il largo uso di shuriken e trappole.",
     otherName: 'ricordo di Tengu',
     freeAtLast: 'Finalmente libero...',
-    gotcha: 'Beccato, {hero}!',
+    gotcha: 'Ti ho in pugno, {hero}!',
   },
   Thief: {
     name: 'ladro pazzo',
     desc: 'I piani più profondi del dungeon sono da sempre il nascondiglio di criminali di ogni sorta. Non tutti sono riusciti a mantenere la mente lucida così a lungo lontano dalla luce del sole. Da molto tempo questi ladri e banditi pazzi hanno dimenticato chi sono e perché rubano.',
     stole: '{name} ti ha rubato: {item}!',
-    carries: '\n\n{name} ha con sé: _{item}_. Rubato, ovviamente.',
+    carries: '\n\n{name} ha con sé: _{item}_. Refurtiva, ovviamente.',
   },
   Warlock: {
     name: 'nano stregone',
@@ -191,7 +191,7 @@ export default {
   Yog: {
     name: 'Yog-Dzewa',
     otherName: 'eco di Yog-Dzewa',
-    desc: "Yog-Dzewa è un Vecchio Dio, una potente entità dei regni del caos. Un secolo fa gli antichi nani vinsero a stento la guerra contro il suo esercito di demoni, ma non riuscirono a uccidere il dio. Lo imprigionarono invece nelle sale sotto la loro città, credendolo troppo debole per risorgere. !negazione invertita nell'ultima frase",
+    desc: 'Yog-Dzewa è un Vecchio Dio, una potente entità dei regni del caos. Un secolo fa gli antichi nani vinsero a stento la guerra contro il suo esercito di demoni, ma non riuscirono a uccidere il dio. Lo imprigionarono invece nelle sale sotto la loro città, credendolo troppo debole per risorgere.',
     hope: "La speranza è un'illusione...",
   },
   RottingFist: {

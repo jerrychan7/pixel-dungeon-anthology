@@ -28,7 +28,7 @@ export default {
     hot: 'Oh, è caldo!',
     legs: 'Non ti senti più le gambe!',
     notWell: 'Non ti senti bene.',
-    stuffed: 'Sei pieno da scoppiare.',
+    stuffed: 'Hai la pancia piena.',
     info: 'Mangia a tuo rischio e pericolo!',
   },
   OverpricedRation: {

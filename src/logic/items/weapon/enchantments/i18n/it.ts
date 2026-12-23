@@ -33,7 +33,7 @@ export default {
     name: '{item} folgorante',
   },
   Slow: {
-    name: '{item} agghiacciante',
+    name: '{item} del gelo',
   },
   Tempering: {
     name: '{item} di tempra',

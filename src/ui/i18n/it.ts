@@ -25,7 +25,7 @@ export default {
     open: 'APRI',
     eat: 'MANGIA',
     mine: 'ESTRAI',
-    zap: 'LANCIA MAGIA',
+    zap: 'COLPISCI',
     disenchant: 'DISINCANTA',
     reforge: 'RIFORGIA',
     plant: 'PIANTA',

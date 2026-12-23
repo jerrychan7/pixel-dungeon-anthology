@@ -14,11 +14,11 @@ export default {
     gold1:
       "Ehi, umano! Vuoi renderti utile, eh? Prendi 'sto piccone e scavami un po' di _minerale d'oro oscuro_, _15 pezzi_ dovrebbero bastare. Come sarebbe, con cosa ti pago? Che avidità...\nOk, ok, soldi non ne ho, ma posso farti qualche lavoretto da fabbro. Ritieniti fortunato, sono l'unico fabbro in giro.",
     blood1:
-      "Ehi, umano! Vuoi renderti utile, eh? Prendi 'sto piccone e _uccidici un pipistrello_, mi serve il suo sangue sulla punta. Come sarebbe, con cosa ti pago? Che avidità...\nOk, ok, soldi non ne ho, ma posso farti qualche lavoretto da fabbro. Ritieniti fortunato, sono l'unico fabbro in giro. !traduzione sgrammaticata con sottolineatura rotta",
+      "Ehi, umano! Vuoi renderti utile, eh? Prendi 'sto piccone e _uccidici un pipistrello_, mi serve il suo sangue sulla punta. Come sarebbe, con cosa ti pago? Che avidità...\nOk, ok, soldi non ne ho, ma posso farti qualche lavoretto da fabbro. Ritieniti fortunato, sono l'unico fabbro in giro.",
     noPickaxe: "Mi prendi in giro? Dov'è il mio piccone?!",
     gold2: "Minerale d'oro oscuro. 15 pezzi. Sul serio, è così difficile?",
     blood2: 'Ho detto che mi serve sangue di pipistrello sul piccone. Sbrigati!',
-    completed: 'Oh, sei tornato... Meglio tardi che mai.',
+    completed: 'Oh, rieccoti... Meglio tardi che mai.',
     getLost: 'Sono occupato. Vattene!',
     looksBetter: 'ora ha decisamente un aspetto migliore: {item}',
     differentItems: 'Scegli 2 oggetti diversi, non due volte lo stesso!',
@@ -34,38 +34,38 @@ export default {
     defenseVerb: 'eluso',
     desc: "Il fantasma è appena visibile. Assomiglia ad un'informe macchia di luce tenue con una faccia dolente.",
     rose1:
-      "Salve, avventuriero... Un tempo ero come te: forte e sicuro di me... E ora ho perso la vita... Ma non posso lasciare questo posto... Non finché non riavrò la mia _rosa essiccata_... È molto importante per me... Un mostro l'ha rubata dal mio corpo...",
+      "Salve a te che vai all'avventura... Un tempo ero come te: forte e sicuro di me... E ora ho perso la vita... Ma non posso lasciare questo posto... Non finché non riavrò la mia _rosa essiccata_... È molto importante per me... Un mostro l'ha rubata dal mio corpo...",
     rose2: 'Ti prego... Aiutami... _Trova la rosa_...',
     rose3:
       'Sì! Sì!!! È proprio lei! Dammela, ti prego! E puoi prendere uno di questi oggetti, forse ti saranno utili nel tuo viaggio...',
-    rat1: 'Salve, avventuriero... Un tempo ero come te: forte e sicuro di me... E ora ho perso la vita... Ma non posso lasciare questo posto... Non finché non avrò la mia vendetta... Uccidi il _ratto fetido_ che mi ha tolto la vita...',
+    rat1: "Salve a te che vai all'avventura... Un tempo ero come te: forte e sicuro di me... E ora ho perso la vita... Ma non posso lasciare questo posto... Non finché non avrò la mia vendetta... Uccidi il _ratto fetido_ che mi ha tolto la vita...",
     rat2: "Ti prego... Aiutami... _Uccidi quell'abominio_...",
     rat3: "Sì! L'orrida creatura è stata uccisa e posso finalmente riposare... Ti prego, prendi uno di questi oggetti, forse ti saranno utili nel tuo viaggio...",
     curse1:
-      "Salve, avventuriero... Un tempo ero come te: forte e sicuro di me... E ora ho perso la vita... Ma non posso lasciare questo posto, perché mi lega un'orribile maledizione... Ti prego... Aiutami... _Distruggi la maledizione_...",
+      "Salve a te che vai all'avventura... Un tempo ero come te: forte e sicuro di me... E ora ho perso la vita... Ma non posso lasciare questo posto, perché mi lega un'orribile maledizione... Ti prego... Aiutami... _Distruggi la maledizione_...",
     curse2:
       'Grazie, {hero}! La maledizione è spezzata e posso finalmente riposare... Ti prego, prendi uno di questi oggetti, forse ti saranno utili nel tuo viaggio...',
     yes: 'Sì, lo farò per te',
     no: 'No, non posso aiutarti',
     weapon: 'Arma del fantasma',
     armor: 'Armatura del fantasma',
-    farewell: 'Addio, avventuriero!',
+    farewell: 'Addio e buona avventura!',
   },
   Imp: {
     name: 'diavoletto ambizioso',
     defenseVerb: 'eluso',
     desc: 'I diavoletti sono demoni minori. Non si distinguono né per forza né per talento magico, ma sono piuttosto svegli e socievoli. Molti diavoletti preferiscono vivere tra i non demoni.',
     golems1:
-      "Sei un avventuriero? Adoro gli avventurieri! Puoi sempre contare su di loro se c'è qualcosa da uccidere. Dico bene? Per una ricompensa, naturalmente ;)\nNel mio caso sono i _golem_ che vanno uccisi. Vedi, sto per avviare una piccola attività qui, ma questi stupidi golem fanno male agli affari! È difficilissimo trattare con dei massi di granito ambulanti, accidenti a loro! Quindi, ti prego, uccidine... diciamo _6_ e la ricompensa è tua.",
+      "Vai all'avventura? Adoro chi va all'avventura! Si può sempre contare su gente così se c'è qualcosa da uccidere. Dico bene? Per una ricompensa, naturalmente ;)\nNel mio caso sono i _golem_ che vanno uccisi. Vedi, sto per avviare una piccola attività qui, ma questi stupidi golem fanno male agli affari! È difficilissimo trattare con dei massi di granito ambulanti, accidenti a loro! Quindi, ti prego, uccidine... diciamo _6_ e la ricompensa è tua.",
     monks1:
-      "Sei un avventuriero? Adoro gli avventurieri! Puoi sempre contare su di loro se c'è qualcosa da uccidere. Dico bene? Per una ricompensa, naturalmente ;)\nNel mio caso sono i _monaci_ che vanno uccisi. Vedi, sto per avviare una piccola attività qui, ma quei pazzi non comprano niente e faranno scappare gli altri clienti. Quindi, ti prego, uccidine... diciamo _8_ e la ricompensa è tua.",
+      "Vai all'avventura? Adoro chi va all'avventura! Si può sempre contare su gente così se c'è qualcosa da uccidere. Dico bene? Per una ricompensa, naturalmente ;)\nNel mio caso sono i _monaci_ che vanno uccisi. Vedi, sto per avviare una piccola attività qui, ma quei pazzi non comprano niente e faranno scappare gli altri clienti. Quindi, ti prego, uccidine... diciamo _8_ e la ricompensa è tua.",
     golems2: 'Come va il safari ai golem?',
     monks2:
-      'Oh, sei ancora vivo! Sapevo che il tuo kung-fu era più forte ;) Non dimenticare di prendere i gettoni di quei monaci.',
+      'Oh, vivi ancora! Sapevo che il tuo kung-fu era più forte ;) Non dimenticare di prendere i gettoni di quei monaci.',
     cya: 'Ci vediamo, {hero}!',
     hey: 'Psst, {hero}!',
     message:
-      'Oh sì! Sei il mio eroe!\nQuanto alla ricompensa, al momento non ho contanti con me, ma ho qualcosa di meglio. Questo è un anello di famiglia: mio nonno lo sfilò dal dito di un paladino morto.',
+      "Oh sì! Hai compiuto un'impresa da leggenda!\nQuanto alla ricompensa, al momento non ho contanti con me, ma ho qualcosa di meglio. Questo è un anello di famiglia: mio nonno lo sfilò dal dito di un paladino morto.",
     reward: "Prendi l'anello",
   },
   ImpShopkeeper: {

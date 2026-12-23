@@ -27,8 +27,8 @@ export default {
     imp: 'Diavoletto ambizioso',
   },
   LevelChange: {
-    welcome: 'Benvenuto al piano {depth} di Pixel Dungeon!',
-    welcomeBack: 'Bentornato al piano {depth} di Pixel Dungeon!',
+    welcome: 'Ti trovi al piano {depth} di Pixel Dungeon!',
+    welcomeBack: 'Di nuovo al piano {depth} di Pixel Dungeon!',
     nightMode: 'Fai attenzione, il Dungeon è ancora più pericoloso di notte!',
     chasm: 'I tuoi passi rimbombano nel dungeon.',
     water: "Puoi udire l'acqua intorno a te.",

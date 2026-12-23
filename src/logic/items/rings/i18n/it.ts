@@ -12,13 +12,12 @@ export default {
     known: 'Questo è un {item}',
     tightens: "l'anello si stringe dolorosamente attorno al tuo dito: {item}",
     broken: '{item} fuori uso',
-    unknownName: "anello di {gem} !ordine delle parole all'inglese",
+    unknownName: 'anello di {gem}',
     unknownInfo:
-      "Questa fascia di metallo è ornata da una grande gemma ({gem}) che brilla nell'oscurità. Chissà che effetto ha quando lo si indossa?",
+      "Questa fascia di metallo è ornata da una grande gemma ({gem}) che brilla nell'oscurità. Chissà che effetto ha quando la si indossa?",
     onFinger: '{desc}\n\nHai al dito: {name}.',
     onFingerCursed: "{desc}\n\nHai al dito: {name}. L'anello è maledetto e non riesci a toglierlo.",
-    lurking:
-      '{desc}\n\nSenti una magia malevola in agguato in questo anello: {name}. !inizio troncato e sgrammaticato',
+    lurking: '{desc}\n\nSenti una magia malevola in agguato in questo anello: {name}.',
     gems: {
       diamond: 'diamante',
       opal: 'opale',
@@ -40,19 +39,19 @@ export default {
   },
   RingOfDetection: {
     name: 'Anello del rilevamento',
-    info: 'Chi indossa questo anello nota i segreti nascosti, come trappole e porte segrete, senza perdere tempo a cercare. Gli anelli del rilevamento deteriorati intorpidiscono i sensi e rendono più difficile notare i segreti anche cercandoli. !significato stravolto',
+    info: 'Chi indossa questo anello nota i segreti nascosti, come trappole e porte segrete, senza perdere tempo a cercare. Gli anelli del rilevamento deteriorati intorpidiscono i sensi e rendono più difficile notare i segreti anche cercandoli.',
   },
   RingOfElements: {
     name: 'Anello degli elementi',
-    info: 'Questo anello fornisce la resistenza a diversi elementi, come il fuoco, elettricità, gas ecc...Inoltre diminuisce la durata degli effetti negativi.',
+    info: 'Questo anello fornisce resistenza a diversi elementi, come fuoco, elettricità, gas ecc. Inoltre diminuisce la durata degli effetti negativi.',
   },
   RingOfEvasion: {
     name: "Anello dell'evasione",
     info: "Questo anello aumenta la possibilità di schivare l'attacco nemico.",
   },
   RingOfHaggler: {
-    name: 'Anello del mercanteggio !Haggler non tradotto',
-    info: 'In realtà questo anello non ha alcun effetto magico, ma mostra a negozianti e venditori che il suo proprietario è un membro della Gilda dei Ladri. Di solito sono felici di fare uno sconto in cambio di una garanzia di immunità temporanea. Migliorare questo anello non dà alcun bonus aggiuntivo. !manca la Gilda dei Ladri',
+    name: 'Anello del mercanteggio',
+    info: 'In realtà questo anello non ha alcun effetto magico, ma mostra a negozianti e venditori che il suo proprietario è un membro della Gilda dei Ladri. Di solito sono felici di fare uno sconto in cambio di una garanzia di immunità temporanea. Migliorare questo anello non dà alcun bonus aggiuntivo.',
   },
   RingOfHaste: {
     name: 'Anello della fretta',
@@ -63,7 +62,7 @@ export default {
     info: "Questo anello aumenta la probabilità di raccogliere rugiada e semi dall'erba calpestata.",
   },
   RingOfMending: {
-    name: 'Anello della rigenerazione !Mending non tradotto',
+    name: 'Anello della rigenerazione',
     info: 'Questo anello aumenta le capacità rigenerative del corpo, permettendo di recuperare più in fretta la salute perduta. Gli anelli deteriorati riducono o addirittura fermano la rigenerazione naturale.',
   },
   RingOfPower: {

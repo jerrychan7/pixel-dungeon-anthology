@@ -38,7 +38,7 @@ export default {
     lurking: "\n\nSenti una magia malevola in agguato in quest'arma: {name}.",
   },
   BattleAxe: {
-    name: 'Ascia da battaglia',
+    name: 'ascia da battaglia',
     info: "L'enorme testa d'acciaio di quest'ascia da battaglia dà un peso considerevole a ogni colpo.",
   },
   Dagger: {
@@ -55,7 +55,7 @@ export default {
   },
   Longsword: {
     name: 'spadone',
-    info: 'Questa lama imponente infligge danni pesanti scaricando tutto il suo peso in ogni fendente. !traduzione troncata a una parola',
+    info: 'Questa lama imponente infligge danni pesanti scaricando tutto il suo peso in ogni fendente.',
   },
   Mace: {
     name: 'mazza',

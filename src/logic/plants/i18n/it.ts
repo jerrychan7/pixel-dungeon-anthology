@@ -43,7 +43,7 @@ export default {
   },
   Sungrass: {
     name: 'Erbasole',
-    desc: "L'erbasole è rinomata per le proprietà curative della sua linfa. !errori grammaticali",
+    desc: "L'erbasole è rinomata per le proprietà curative della sua linfa.",
   },
   SungrassHealth: {
     name: 'guarigione erboristica',

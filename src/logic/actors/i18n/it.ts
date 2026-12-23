@@ -7,8 +7,7 @@ import type { Translation } from '@shared/i18n';
 export default {
   Char: {
     name: 'mostro',
-    youMissed:
-      '{enemy}: il tuo attacco è stato {verb} !con il verbo al participio la frase inglese non regge',
+    youMissed: '{enemy}: il tuo attacco è stato {verb}',
     smbMissed: '{enemy}: attacco di {attacker} {verb}',
     outOfParalysis: '{name}: il dolore interrompe la paralisi',
     hit: '{attacker} colpisce {defender}',
@@ -25,7 +24,7 @@ export default {
     rooted: 'radicato',
     crippled: 'azzoppato',
     bleeding: 'sanguinante',
-    dizzy: 'stordito',
+    dizzy: 'vertigini',
     invisible: 'invisibile',
   },
 } satisfies Translation<typeof en, 'it'>;

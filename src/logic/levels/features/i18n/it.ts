@@ -24,7 +24,8 @@ export default {
     tip15:
       'PERICOLO! I macchinari pesanti possono causare infortuni, perdita di arti o addirittura morte!',
     tip16: 'Pixel-Mart. Una vita più tranquilla nel dungeon.',
-    tip17: "Quando migliori un'arma incantata c'è la possibilità che l'incantesimo venga spezzato.",
+    tip17:
+      "Quando migliori un'arma incantata c'è la possibilità che l'incantamento venga distrutto.",
     tip18:
       'Armi e armature si deteriorano più in fretta di bacchette e anelli, ma ci sono più modi per ripararle.',
     tip19:

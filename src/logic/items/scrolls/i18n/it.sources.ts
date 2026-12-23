@@ -8,7 +8,7 @@ export default {
   'Scroll.unknownName': { own: '自译，未经母语者审校' },
   'Scroll.unknownInfo': { own: '原译文不能直接用；自译，未经母语者审校' },
   'InventoryScroll.warning': { own: '原译文不能直接用；自译，未经母语者审校' },
-  'InventoryScroll.yes': ['shattered', 'items.scrolls.inventoryscroll.yes'],
+  'InventoryScroll.yes': { own: '原译文不能直接用；自译，未经母语者审校' },
   'InventoryScroll.no': ['shattered', 'items.scrolls.inventoryscroll.no'],
   'InventoryScroll.title': ['shattered', 'items.quest.escapecrystal.prompt'],
   'ScrollOfChallenge.name': {
@@ -45,7 +45,16 @@ export default {
   'ScrollOfLullaby.info': { own: '原译文不能直接用；自译，未经母语者审校' },
   'ScrollOfMagicMapping.layout': ['shattered', 'items.scrolls.scrollofmagicmapping.layout'],
   'ScrollOfMagicMapping.name': { own: '原译文不能直接用；自译，未经母语者审校' },
-  'ScrollOfMagicMapping.info': ['shattered', 'items.scrolls.scrollofmagicmapping.desc'],
+  'ScrollOfMagicMapping.info': {
+    from: ['shattered', 'items.scrolls.scrollofmagicmapping.desc'],
+    edits: [
+      [
+        'memoria rendendoti consapevole della struttura del piano,',
+        'memoria, rendendoti consapevole della struttura del piano',
+      ],
+    ],
+    reason: '按术语对照表、标点和语法，订正原译文',
+  },
   'ScrollOfMirrorImage.name': {
     from: ['shattered', 'items.scrolls.scrollofmirrorimage.name'],
     edits: [['pergamena', 'Pergamena']],
@@ -53,14 +62,16 @@ export default {
   },
   'ScrollOfMirrorImage.info': { own: '原译文不能直接用；自译，未经母语者审校' },
   'ScrollOfPsionicBlast.name': { own: '原译文不能直接用；自译，未经母语者审校' },
-  'ScrollOfPsionicBlast.info': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'ScrollOfPsionicBlast.info': {
+    own: '原译文不能直接用（原译语法错误，读不懂）；自译，未经母语者审校',
+  },
   'ScrollOfRecharging.name': {
     from: ['shattered', 'items.scrolls.scrollofrecharging.name'],
     edits: [['pergamena', 'Pergamena']],
     reason: '按术语对照表、标点和语法，订正原译文',
   },
-  'ScrollOfRecharging.nothing': { own: '原译文不能直接用；自译，未经母语者审校' },
-  'ScrollOfRecharging.info': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'ScrollOfRecharging.nothing': { own: '原译文不能直接用（原译读不懂）；自译，未经母语者审校' },
+  'ScrollOfRecharging.info': { own: '原译文不能直接用（原译语法错误）；自译，未经母语者审校' },
   'ScrollOfRecharging.charged.one': { own: '自译，未经母语者审校' },
   'ScrollOfRecharging.charged.other': { own: '自译，未经母语者审校' },
   'ScrollOfRemoveCurse.cleansed': { own: '原译文不能直接用；自译，未经母语者审校' },

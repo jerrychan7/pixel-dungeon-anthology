@@ -21,7 +21,11 @@ export default {
   'Sign.tip14': { own: '原译文不能直接用；自译，未经母语者审校' },
   'Sign.tip15': ['remixed', 'Dungeon_Tips_14'],
   'Sign.tip16': ['remixed', 'Dungeon_Tips_15'],
-  'Sign.tip17': ['remixed', 'Dungeon_Tips_16'],
+  'Sign.tip17': {
+    from: ['remixed', 'Dungeon_Tips_16'],
+    edits: [["l'incantesimo venga spezzato.", "l'incantamento venga distrutto."]],
+    reason: '按术语对照表、标点和语法，订正原译文',
+  },
   'Sign.tip18': { own: '自译，未经母语者审校' },
   'Sign.tip19': { own: '自译，未经母语者审校' },
   'Sign.tip20': { own: '原译文不能直接用；自译，未经母语者审校' },

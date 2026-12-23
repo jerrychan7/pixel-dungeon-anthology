@@ -32,13 +32,13 @@ export default {
     },
   },
   WandOfAmok: {
-    name: 'Bacchetta della follia',
+    name: 'Bacchetta della frenesia',
     nothing: 'non succede niente',
     info: 'La luce viola di questa bacchetta fa perdere il senno al bersaglio, che attaccherà creature a caso nei paraggi.',
   },
   WandOfAvalanche: {
     name: 'Bacchetta della valanga',
-    killed: 'Ti sei ucciso con la tua stessa bacchetta della valanga...',
+    killed: 'La tua stessa bacchetta della valanga ti ha ucciso...',
     info: "Quando una scarica di questa bacchetta colpisce un muro (o un altro ostacolo solido) provoca una frana di pietre che ferisce e stordisce tutte le creature nell'area.",
   },
   WandOfBlink: {
@@ -51,7 +51,7 @@ export default {
   },
   WandOfFirebolt: {
     name: 'Bacchetta del dardo di fuoco',
-    killed: 'Ti sei ucciso con la tua stessa bacchetta del dardo di fuoco...',
+    killed: 'La tua stessa bacchetta del dardo di fuoco ti ha ucciso...',
     info: 'Questa bacchetta scatena vampate di fuoco magico. Incendia il terreno infiammabile e ferisce e brucia la creatura colpita.',
   },
   WandOfFlock: {
@@ -67,7 +67,7 @@ export default {
   },
   WandOfLightning: {
     name: 'Bacchetta del fulmine',
-    killed: 'Ti sei ucciso con la tua stessa bacchetta del fulmine...',
+    killed: 'La tua stessa bacchetta del fulmine ti ha ucciso...',
     info: 'Questa bacchetta evoca micidiali archi elettrici che feriscono diverse creature vicine tra loro.',
   },
   WandOfMagicMissile: {
@@ -75,7 +75,7 @@ export default {
     disenchanted:
       'hai disincantato la bacchetta del missile magico e usato la sua essenza per migliorare: {item}',
     name: 'Bacchetta del missile magico',
-    killed: 'Ti sei ucciso con la tua stessa bacchetta del missile magico...',
+    killed: 'La tua stessa bacchetta del missile magico ti ha ucciso...',
     info: 'Questa bacchetta lancia missili di pura energia magica che infliggono danni moderati alla creatura bersaglio.',
   },
   WandOfPoison: {
@@ -96,7 +96,7 @@ export default {
   WandOfSlowness: {
     name: 'Bacchetta della lentezza',
     nothing: 'non è successo nulla',
-    info: "Questa bacchetta fa muovere e attaccare una creatura a metà della sua velocità normale fino al termine dell'effetto !negazione inventata",
+    info: "Questa bacchetta fa muovere e attaccare una creatura a metà della sua velocità normale fino al termine dell'effetto",
   },
   WandOfTeleportation: {
     name: 'Bacchetta del teletrasporto',

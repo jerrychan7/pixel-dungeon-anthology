@@ -27,7 +27,7 @@ export default {
   },
   Bomb: {
     name: 'bomba',
-    killed: 'Ti sei ucciso con una bomba...',
+    killed: 'La tua stessa bomba ti ha ucciso...',
     info: 'È una bomba piuttosto piccola, piena di polvere nera. Comodamente, la miccia si accende da sola quando la bomba viene lanciata.',
   },
   DewVial: {
@@ -67,7 +67,7 @@ export default {
     creatures:
       "L'aura psichica delle creature vicine non ti permette di usare il faro di Lloyd in questo momento.",
     set: 'Il faro di Lloyd è stato impostato nel punto in cui sei: ora puoi tornarci quando vuoi.',
-    info: 'Il faro di Lloyd è un complesso congegno magico che ti permette di tornare in un posto in cui sei già stato.',
+    info: 'Il faro di Lloyd è un complesso congegno magico che ti permette di tornare in un posto che hai già visitato.',
     setAt: '\n\nQuesto faro è stato impostato da qualche parte al piano {depth} di Pixel Dungeon.',
     name: 'faro di Lloyd',
   },
@@ -78,14 +78,14 @@ export default {
     remastery: 'Vuoi cambiare specializzazione: {way}?',
     ok: 'Sì, voglio cambiare',
     maybeLater: 'Forse più tardi',
-    remasteryName: 'Tomo della Rimaestria',
+    remasteryName: 'Tomo della Nuova Maestria',
     name: 'Tomo della Maestria',
     info: 'Questo logoro libro di pelle non è molto spesso, ma senti che puoi ricavarne tanto. Ricorda però che leggere questo tomo può richiedere tempo.',
     chosen: 'Hai scelto la via: {way}!',
   },
   Torch: {
     name: 'torcia',
-    info: "E' un oggetto indispensabile nelle Sale Demoniache, che sono note per il loro ambiente a scarsa illuminazione.",
+    info: 'È un oggetto indispensabile nelle Sale Demoniache, che sono note per il loro ambiente a scarsa illuminazione.',
   },
   Weightstone: {
     selectWeapon: "Scegli un'arma da bilanciare",

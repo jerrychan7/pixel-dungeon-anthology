@@ -5,7 +5,7 @@ import type { en } from './en';
 
 export default {
   'Char.name': { own: '自译，未经母语者审校' },
-  'Char.youMissed': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'Char.youMissed': { own: '原译文不能直接用（原译句式放不进过去分词）；自译，未经母语者审校' },
   'Char.smbMissed': { own: '原译文不能直接用；自译，未经母语者审校' },
   'Char.outOfParalysis': { own: '原译文不能直接用；自译，未经母语者审校' },
   'Char.hit': ['remixed', 'Char_Hit_0'],

@@ -28,7 +28,7 @@ export default {
     noticed: 'Hai notato qualcosa',
     search: 'cerco',
     newLevel:
-      'Benvenuto al livello {level}! Ora hai più salute e più concentrazione. Ti è più facile colpire i nemici e schivarne gli attacchi.',
+      'Hai raggiunto il livello {level}! Ora hai più salute e più concentrazione. Ti è più facile colpire i nemici e schivarne gli attacchi.',
     youNowHave: 'Ora hai: {item}',
   },
   WndResurrect: {
@@ -41,13 +41,13 @@ export default {
     warrior: 'guerriero',
     warriorPerk1: 'I guerrieri iniziano con 11 punti di forza.',
     warriorPerk2:
-      'I guerrieri iniziano con una spada corta unica. Questa spada può essere "riforgiata" in seguito per migliorare un\'altra arma da mischia. !accordo sbagliato',
+      'I guerrieri iniziano con una spada corta unica. Questa spada può essere "riforgiata" in seguito per migliorare un\'altra arma da mischia.',
     warriorPerk3: 'I guerrieri sono meno abili con armi da lancio.',
     warriorPerk4: 'Ogni pezzo di cibo ripristina alcuni punti salute se consumato.',
     warriorPerk5: "Le pozioni della forza sono identificate fin dall'inizio.",
     mage: 'mago',
     magePerk1:
-      "I maghi iniziano con un'unica bacchetta del missile magico. In seguito questa bacchetta può essere \"disincantata\" per migliorarne un'altra. !manca il miglioramento dell'altra bacchetta",
+      'I maghi iniziano con una bacchetta del missile magico unica nel suo genere. In seguito può essere "disincantata" per migliorare un\'altra bacchetta.',
     magePerk2: 'I maghi ricaricano più velocemente le proprie bacchette.',
     magePerk3:
       "Quando viene mangiato, qualsiasi cibo ripristina 1 carica a tutte le bacchette nell'inventario.",
@@ -59,8 +59,7 @@ export default {
     roguePerk3: 'I ladri sono abili con le armature leggere e, indossandone una, schivano meglio.',
     roguePerk4: 'I ladri sono abili nello scoprire porte nascoste e trappole.',
     roguePerk5: 'I ladri possono resistere più a lungo senza cibo.',
-    roguePerk6:
-      "Le pergamene della mappatura magica sono identificate fin dall'inizio. !nome della pergamena sbagliato",
+    roguePerk6: "Le pergamene della mappatura magica sono identificate fin dall'inizio.",
     huntress: 'cacciatrice',
     huntressPerk1: 'Le cacciatrici iniziano con 15 punti di salute.',
     huntressPerk2: 'Le cacciatrici iniziano con un boomerang unico e migliorabile.',

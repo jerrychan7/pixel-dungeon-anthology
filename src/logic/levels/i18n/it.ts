@@ -128,7 +128,7 @@ export default {
     statueName: 'Pilastro',
     waterDesc: 'Sembra lava, ma è fredda e probabilmente si può toccare senza pericolo.',
     statueDesc: 'Il pilastro è fatto di veri teschi umanoidi. Fantastico.',
-    bookshelfDesc: 'Nella libreria covano le braci libri in lingue antiche.',
+    bookshelfDesc: 'Nella libreria, libri in lingue antiche bruciano senza fiamma.',
   },
   HallsBossLevel: {
     waterName: 'Lava fredda',

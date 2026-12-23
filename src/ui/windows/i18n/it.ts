@@ -43,7 +43,7 @@ export default {
   WndBlacksmith: {
     name: 'Fabbro troll',
     prompt:
-      'OK, un patto è un patto, ecco cosa posso fare per te: posso riforgiare 2 oggetti e farne uno di qualità migliore. !sgrammaticato',
+      'OK, un patto è un patto, ecco cosa posso fare per te: posso riforgiare 2 oggetti e farne uno di qualità migliore.',
     select: 'Seleziona un oggetto da riforgiare',
     firstItem: 'primo oggetto',
     secondItem: 'secondo oggetto',
@@ -53,7 +53,7 @@ export default {
     title: 'Sfide',
   },
   WndClass: {
-    mastery: 'Competenza',
+    mastery: 'Maestria',
   },
   WndError: {
     title: 'ERRORE',
@@ -63,7 +63,7 @@ export default {
     settings: 'Impostazioni',
     challenges: 'Sfide',
     start: 'Nuova partita',
-    rankings: 'Classifiche',
+    rankings: 'Classifica',
     mainMenu: 'Menu Principale',
     return: 'Torna al gioco',
   },

@@ -67,7 +67,7 @@ export default {
   },
   'WandOfAmok.name': {
     from: ['remixed', 'WandOfAmok_Name'],
-    edits: [['Follia', 'follia']],
+    edits: [['Follia', 'frenesia']],
     reason: '按术语对照表、标点和语法，订正原译文',
   },
   'WandOfAmok.nothing': ['remixed', 'WandOfAmok_Info1'],
@@ -111,7 +111,7 @@ export default {
     edits: [['bacchetta', 'Bacchetta']],
     reason: '按术语对照表、标点和语法，订正原译文',
   },
-  'WandOfLightning.killed': ['shattered', 'items.wands.wandoflightning.ondeath'],
+  'WandOfLightning.killed': { own: '原译文不能直接用；自译，未经母语者审校' },
   'WandOfLightning.info': { own: '自译，未经母语者审校' },
   'WandOfMagicMissile.selectWand': ['remixed', 'WandOfMagicMissile_SelectWand'],
   'WandOfMagicMissile.disenchanted': { own: '原译文不能直接用；自译，未经母语者审校' },
@@ -145,7 +145,7 @@ export default {
     reason: '按术语对照表、标点和语法，订正原译文',
   },
   'WandOfSlowness.nothing': ['remixed', 'WandOfSlowness_Info1'],
-  'WandOfSlowness.info': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'WandOfSlowness.info': { own: '原译文不能直接用（原译多出了一个否定）；自译，未经母语者审校' },
   'WandOfTeleportation.name': {
     from: ['remixed', 'WandOfTeleportation_Name'],
     edits: [['di Teletrasporto', 'del teletrasporto']],
