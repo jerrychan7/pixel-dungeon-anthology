@@ -394,7 +394,14 @@
         "fr": "现有译文通行",
         "es": "现有译文通行",
         "pt-BR": "现有译文通行"
-      }
+      },
+      "except": [
+        {
+          "lang": "ko",
+          "where": "content:Challenges.noArmor",
+          "reason": "挑战名是意译"
+        }
+      ]
     },
     {
       "en": "boss",
@@ -469,6 +476,16 @@
         },
         {
           "lang": "ja",
+          "where": "logic/actors/mobs/npcs:Ghost.curse2",
+          "reason": "这里是诅咒被解除，不是物品损坏"
+        },
+        {
+          "lang": "ko",
+          "where": "logic/actors/mobs/npcs:Ghost.curse2",
+          "reason": "这里是诅咒被解除，不是物品损坏"
+        },
+        {
+          "lang": "ru",
           "where": "logic/actors/mobs/npcs:Ghost.curse2",
           "reason": "这里是诅咒被解除，不是物品损坏"
         }
@@ -568,7 +585,7 @@
         "zh-Hant": ["層"],
         "ja": ["階"],
         "ko": ["층"],
-        "ru": ["уровень", "уров", "этаж"],
+        "ru": ["уровень", "уров", "этаж", "глубин"],
         "de": ["Ebene", "Tiefe"],
         "fr": ["étage", "profondeur"],
         "es": ["nivel", "piso", "profundidad"],
@@ -663,6 +680,31 @@
           "lang": "zh-Hant",
           "where": "ui/pages:AboutScene.translations",
           "reason": "游戏名 Pixel Dungeon 保留原文或只是作品名的一部分"
+        },
+        {
+          "lang": "ko",
+          "where": "ui*",
+          "reason": "游戏名 Pixel Dungeon 不翻"
+        },
+        {
+          "lang": "ru",
+          "where": "ui*",
+          "reason": "游戏名 Pixel Dungeon 不翻"
+        },
+        {
+          "lang": "ru",
+          "where": "logic/actors/hero:Hero.leave",
+          "reason": "游戏名 Pixel Dungeon 不翻"
+        },
+        {
+          "lang": "ru",
+          "where": "logic:LevelChange.*",
+          "reason": "游戏名 Pixel Dungeon 不翻"
+        },
+        {
+          "lang": "ru",
+          "where": "logic/items:LloydsBeacon.setAt",
+          "reason": "游戏名 Pixel Dungeon 不翻"
         }
       ]
     },
@@ -718,6 +760,41 @@
           "lang": "ja",
           "where": "logic/items/armor/glyphs:Viscosity.killed",
           "reason": "护甲上的附魔叫刻印"
+        },
+        {
+          "lang": "ko",
+          "where": "content:ResultDescriptions.viscosity",
+          "reason": "英文的 enchantment 指的是刻印"
+        },
+        {
+          "lang": "ko",
+          "where": "logic/items/armor/glyphs:Viscosity.killed",
+          "reason": "英文的 enchantment 指的是刻印"
+        },
+        {
+          "lang": "ru",
+          "where": "content:ResultDescriptions.viscosity",
+          "reason": "英文的 enchantment 指的是刻印"
+        },
+        {
+          "lang": "ru",
+          "where": "logic/items/armor/glyphs:Viscosity.killed",
+          "reason": "英文的 enchantment 指的是刻印"
+        },
+        {
+          "lang": "ru",
+          "where": "logic/actors/hero:HeroClass.magePerk1",
+          "reason": "disenchant 译作 развоплотить"
+        },
+        {
+          "lang": "ru",
+          "where": "logic/items/wands:WandOfMagicMissile.disenchanted",
+          "reason": "disenchant 译作 развоплотить"
+        },
+        {
+          "lang": "ru",
+          "where": "ui:ActionLabel.disenchant",
+          "reason": "disenchant 译作 развоплотить"
         }
       ]
     },
@@ -768,6 +845,26 @@
           "lang": "zh-Hant",
           "where": "ui:ActionLabel.unequip",
           "reason": "按钮上的 UNEQUIP 是取下"
+        },
+        {
+          "lang": "ko",
+          "where": "logic/items/rings:Ring.unequipTitle",
+          "reason": "取下戒指"
+        },
+        {
+          "lang": "ko",
+          "where": "ui:ActionLabel.unequip",
+          "reason": "按钮用“取下”"
+        },
+        {
+          "lang": "ru",
+          "where": "logic/items/rings:Ring.unequipTitle",
+          "reason": "取下戒指"
+        },
+        {
+          "lang": "ru",
+          "where": "ui:ActionLabel.unequip",
+          "reason": "按钮用“取下”"
         }
       ]
     },
@@ -949,7 +1046,19 @@
         "fr": "现有译文通行",
         "es": "现有译文通行",
         "pt-BR": "现有译文通行"
-      }
+      },
+      "except": [
+        {
+          "lang": "ko",
+          "where": "logic/actors/hero:HeroClass.roguePerk2",
+          "reason": "句子用的是“看出类型”的动词"
+        },
+        {
+          "lang": "ru",
+          "where": "logic/actors/hero:HeroClass.roguePerk2",
+          "reason": "句子用的是“看出类型”的动词"
+        }
+      ]
     },
     {
       "en": "key",
@@ -1283,7 +1392,14 @@
         "fr": "现有译文通行",
         "es": "现有译文通行",
         "pt-BR": "现有译文通行"
-      }
+      },
+      "except": [
+        {
+          "lang": "ko",
+          "where": "logic/items/weapon/missiles:MissileWeapon.average",
+          "reason": "韩语句子省略了武器"
+        }
+      ]
     },
     {
       "en": "Amulet of Yendor",
@@ -1378,7 +1494,7 @@
         "zh-Hant": ["戰斧"],
         "ja": ["戦斧"],
         "ko": ["전투 도끼"],
-        "ru": ["боевой топор"],
+        "ru": ["боевой топор", "боевого топора"],
         "de": ["Streitaxt"],
         "fr": ["hache de guerre"],
         "es": ["hacha de combate"],
@@ -1500,7 +1616,14 @@
         "fr": "shattered:items.armor.clotharmor.name",
         "es": "shattered:items.armor.clotharmor.name",
         "pt-BR": "shattered:items.armor.clotharmor.name"
-      }
+      },
+      "except": [
+        {
+          "lang": "ru",
+          "where": "logic/items/armor:LeatherArmor.info",
+          "reason": "承前省略 броня"
+        }
+      ]
     },
     {
       "en": "corpse dust",
@@ -1510,7 +1633,7 @@
         "zh-Hant": ["屍骨灰燼"],
         "ja": ["死体の灰"],
         "ko": ["시체 먼지"],
-        "ru": ["прах мертвеца"],
+        "ru": ["прах мертвеца", "праха мертвеца"],
         "de": ["Leichenstaub"],
         "fr": ["poussière d'os"],
         "es": ["polvo cadavérico"],
@@ -1588,7 +1711,7 @@
         "zh-Hant": ["暗金礦"],
         "ja": ["幽金鉱石"],
         "ko": ["어두운 금 원석"],
-        "ru": ["руда тёмного золота"],
+        "ru": ["руда тёмного золота", "тёмного золота"],
         "de": ["Dunkelgold-Erz"],
         "fr": ["minerai d'or sombre"],
         "es": ["mineral de oro oscuro"],
@@ -1657,7 +1780,14 @@
         "fr": "remixed:DewVial_Name",
         "es": "remixed:DewVial_Name",
         "pt-BR": "remixed:DewVial_Name"
-      }
+      },
+      "except": [
+        {
+          "lang": "ru",
+          "where": "logic/items:DewVial.collected",
+          "reason": "前半句已经说了“露水”，只说小瓶"
+        }
+      ]
     },
     {
       "en": "dewdrop",
@@ -1667,7 +1797,7 @@
         "zh-Hant": ["露珠"],
         "ja": ["露の雫", "雫"],
         "ko": ["이슬"],
-        "ru": ["капля росы"],
+        "ru": ["капля росы", "капель росы", "каплю росы", "капли росы"],
         "de": ["Tautropfen"],
         "fr": ["perle de rosée"],
         "es": ["gota de rocío"],
@@ -1693,7 +1823,7 @@
         "zh-Hant": ["乾枯玫瑰"],
         "ja": ["乾燥した薔薇"],
         "ko": ["메마른 장미"],
-        "ru": ["засохшая роза"],
+        "ru": ["засохшая роза", "засохшей розы"],
         "de": ["Vertrocknete Rose"],
         "fr": ["rose séchée"],
         "es": ["rosa marchita"],
@@ -1866,7 +1996,14 @@
         "fr": "自译",
         "es": "shattered:items.keys.goldenkey.name",
         "pt-BR": "shattered:items.keys.goldenkey.name"
-      }
+      },
+      "except": [
+        {
+          "lang": "ru",
+          "where": "logic/items/keys:GoldenKey.info",
+          "reason": "句子说“这把钥匙”"
+        }
+      ]
     },
     {
       "en": "honeypot",
@@ -1876,7 +2013,7 @@
         "zh-Hant": ["蜂蜜罐"],
         "ja": ["蜂蜜壺"],
         "ko": ["꿀단지"],
-        "ru": ["горшок с мёдом"],
+        "ru": ["горшок с мёдом", "горшке с мёдом"],
         "de": ["Honigtopf"],
         "fr": ["pot de miel"],
         "es": ["tarro de miel"],
@@ -1970,7 +2107,14 @@
         "fr": "自译",
         "es": "shattered:items.keys.ironkey.name",
         "pt-BR": "shattered:items.keys.ironkey.name"
-      }
+      },
+      "except": [
+        {
+          "lang": "ru",
+          "where": "logic/items/keys:IronKey.info",
+          "reason": "句子说“这把钥匙”"
+        }
+      ]
     },
     {
       "en": "javelin",
@@ -2295,7 +2439,9 @@
         "es": ["pez fantasma"],
         "pt-BR": ["peixe fantasma"],
         "zh-Hant": ["幻影魚"],
-        "ja": ["幻の魚"]
+        "ja": ["幻の魚"],
+        "ko": ["환영 물고기"],
+        "ru": ["призрачная рыба", "призрачной рыбой"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -2304,7 +2450,9 @@
         "es": "自译",
         "pt-BR": "自译",
         "zh-Hant": "自译",
-        "ja": "自译"
+        "ja": "自译",
+        "ko": "自译",
+        "ru": "自译"
       }
     },
     {
@@ -2627,7 +2775,7 @@
         "zh-Hant": ["力量藥劑"],
         "ja": ["筋力のポーション"],
         "ko": ["힘의 물약"],
-        "ru": ["зелье Силы"],
+        "ru": ["зелье Силы", "Зелья Силы"],
         "de": ["Trank der Stärke"],
         "fr": ["potion de force"],
         "es": ["Poción de fuerza"],
@@ -2705,7 +2853,7 @@
         "zh-Hant": ["口糧"],
         "ja": ["糧食"],
         "ko": ["비상식량"],
-        "ru": ["рацион пищи"],
+        "ru": ["рацион пищи", "обычный рацион пищи"],
         "de": ["Essensration"],
         "fr": ["ration de nourriture"],
         "es": ["ración de comida"],
@@ -2776,7 +2924,14 @@
       },
       "replaces": {
         "zh-Hans": ["探查戒指", "探查指环"]
-      }
+      },
+      "except": [
+        {
+          "lang": "ko",
+          "where": "logic/items/rings:RingOfDetection.info",
+          "reason": "句子只说“这枚戒指”，不重复全名"
+        }
+      ]
     },
     {
       "en": "Ring of Elements",
@@ -2961,7 +3116,19 @@
         "fr": "remixed:RingOfPower_Name",
         "es": "remixed:RingOfPower_Name",
         "pt-BR": "remixed:RingOfPower_Name"
-      }
+      },
+      "except": [
+        {
+          "lang": "ko",
+          "where": "logic/items/rings:RingOfPower.info",
+          "reason": "句子只说“这枚戒指”，不重复全名"
+        },
+        {
+          "lang": "ru",
+          "where": "logic/items/rings:RingOfPower.info",
+          "reason": "句子只说“这枚戒指”，不重复全名"
+        }
+      ]
     },
     {
       "en": "Ring of Satiety",
@@ -2987,7 +3154,19 @@
         "fr": "remixed:RingOfSatiety_Name",
         "es": "remixed:RingOfSatiety_Name",
         "pt-BR": "remixed:RingOfSatiety_Name"
-      }
+      },
+      "except": [
+        {
+          "lang": "ko",
+          "where": "logic/items/rings:RingOfSatiety.info",
+          "reason": "句子只说“这枚戒指”，不重复全名"
+        },
+        {
+          "lang": "ru",
+          "where": "logic/items/rings:RingOfSatiety.info",
+          "reason": "句子只说“这枚戒指”，不重复全名"
+        }
+      ]
     },
     {
       "en": "Ring of Shadows",
@@ -2997,7 +3176,7 @@
         "zh-Hant": ["暗影之戒"],
         "ja": ["影の指輪"],
         "ko": ["은신의 반지"],
-        "ru": ["Кольцо Теней"],
+        "ru": ["Кольцо Теней", "Кольцом Теней"],
         "de": ["Ring der Schatten"],
         "fr": ["Anneau des ombres"],
         "es": ["Anillo de Sombras"],
@@ -3013,7 +3192,19 @@
         "fr": "remixed:RingOfShadows_Name",
         "es": "remixed:RingOfShadows_Name",
         "pt-BR": "remixed:RingOfShadows_Name"
-      }
+      },
+      "except": [
+        {
+          "lang": "ko",
+          "where": "logic/items/rings:RingOfShadows.info",
+          "reason": "句子只说“这枚戒指”，不重复全名"
+        },
+        {
+          "lang": "ru",
+          "where": "logic/items/rings:RingOfShadows.info",
+          "reason": "句子只说“这枚戒指”，不重复全名"
+        }
+      ]
     },
     {
       "en": "Ring of Thorns",
@@ -3126,7 +3317,7 @@
         "zh-Hans": ["挑战卷轴"],
         "zh-Hant": ["挑戰卷軸"],
         "ja": ["挑戦の巻物"],
-        "ko": ["도전의 두루마리"],
+        "ko": ["도전의 주문서"],
         "ru": ["Свиток Вызова"],
         "de": ["Schriftrolle der Herausforderung"],
         "fr": ["Parchemin de défi"],
@@ -3151,12 +3342,16 @@
       "tr": {
         "zh-Hans": ["注魔卷轴"],
         "zh-Hant": ["附魔卷軸"],
-        "ja": ["エンチャントの巻物"]
+        "ja": ["エンチャントの巻物"],
+        "ko": ["마법 부여의 주문서"],
+        "ru": ["свиток Зачарования"]
       },
       "from": {
         "zh-Hans": "shattered:items.scrolls.exotic.scrollofenchantment.name（改过）",
         "zh-Hant": "自译",
-        "ja": "自译"
+        "ja": "自译",
+        "ko": "自译",
+        "ru": "自译"
       }
     },
     {
@@ -3167,7 +3362,7 @@
         "zh-Hant": ["鑑定卷軸"],
         "ja": ["識別の巻物"],
         "ko": ["감정의 주문서"],
-        "ru": ["свиток Опознания"],
+        "ru": ["свиток Опознания", "Свитки Опознания"],
         "de": ["Schriftrolle der Identifizierung"],
         "fr": ["parchemin d'identification"],
         "es": ["pergamino de identificación"],
@@ -3219,7 +3414,7 @@
         "zh-Hant": ["探地卷軸"],
         "ja": ["魔法の地図の巻物"],
         "ko": ["마법 지도의 주문서"],
-        "ru": ["свиток Магической карты"],
+        "ru": ["свиток Магической карты", "Свитки Магической карты"],
         "de": ["Schriftrolle der magischen Kartographie"],
         "fr": ["parchemin de cartographie magique"],
         "es": ["pergamino de mapeo mágico"],
@@ -3273,7 +3468,7 @@
         "zh-Hans": ["灵能震爆卷轴"],
         "zh-Hant": ["靈能爆破卷軸"],
         "ja": ["精神の巻物"],
-        "ko": ["정신 폭발의 두루마리"],
+        "ko": ["정신 폭발의 주문서"],
         "ru": ["Свиток Ментального Удара"],
         "de": ["Schriftrolle der psionischen Zersprengung"],
         "fr": ["Parchemin de rafale psionique"],
@@ -3404,7 +3599,7 @@
         "zh-Hant": ["升級卷軸"],
         "ja": ["強化の巻物"],
         "ko": ["강화의 주문서"],
-        "ru": ["свиток Улучшения"],
+        "ru": ["свиток Улучшения", "Свитка Улучшения"],
         "de": ["Schriftrolle der Verbesserung"],
         "fr": ["parchemin d'amélioration"],
         "es": ["pergamino de mejora"],
@@ -3432,7 +3627,9 @@
         "es": ["pergamino de aniquilación"],
         "pt-BR": ["pergaminho da aniquilação"],
         "zh-Hant": ["滅絕卷軸"],
-        "ja": ["殲滅の巻物"]
+        "ja": ["殲滅の巻物"],
+        "ko": ["말살의 주문서"],
+        "ru": ["свиток Уничтожения"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -3441,7 +3638,9 @@
         "es": "自译",
         "pt-BR": "自译",
         "zh-Hant": "自译",
-        "ja": "自译"
+        "ja": "自译",
+        "ko": "自译",
+        "ru": "自译"
       },
       "replaces": {
         "zh-Hans": ["遗忘卷轴"]
@@ -3481,7 +3680,7 @@
         "zh-Hant": ["短劍"],
         "ja": ["ショートソード"],
         "ko": ["숏 소드"],
-        "ru": ["короткий меч"],
+        "ru": ["короткий меч", "коротким меч"],
         "de": ["Kurzschwert"],
         "fr": ["épée courte"],
         "es": ["espada corta"],
@@ -3653,10 +3852,14 @@
       "en": "Tome of Remastery",
       "category": "物品",
       "tr": {
-        "zh-Hans": ["改修之书"]
+        "zh-Hans": ["改修之书"],
+        "ko": ["재전직의 서"],
+        "ru": ["Том Переобучения"]
       },
       "from": {
-        "zh-Hans": "自译"
+        "zh-Hans": "自译",
+        "ko": "自译",
+        "ru": "自译"
       }
     },
     {
@@ -3746,7 +3949,7 @@
         "zh-Hant": ["落石法杖"],
         "ja": ["崩落の杖"],
         "ko": ["낙석의 마법 막대"],
-        "ru": ["Палочка Камнепада"],
+        "ru": ["Палочка Камнепада", "Палочкой Камнепада", "Палочки Камнепада"],
         "de": ["Zauberstab der Lawine"],
         "fr": ["Baguette d'avalanche"],
         "es": ["Varita de Avalancha"],
@@ -3824,7 +4027,7 @@
         "zh-Hant": ["火球法杖"],
         "ja": ["火矢の杖"],
         "ko": ["화염 화살의 마법 막대"],
-        "ru": ["Палочка Огнеплюя"],
+        "ru": ["Палочка Огнеплюя", "Палочки Огнеплюя"],
         "de": ["Zauberstab des Feuerballs"],
         "fr": ["Baguette de feu"],
         "es": ["Varita de Fuego"],
@@ -3876,7 +4079,7 @@
         "zh-Hant": ["雷霆法杖"],
         "ja": ["稲妻の杖"],
         "ko": ["번개의 마법 막대"],
-        "ru": ["палочка Молний"],
+        "ru": ["палочка Молний", "палочкой Молний"],
         "de": ["Zauberstab des Blitzschlags"],
         "fr": ["baguette de foudre"],
         "es": ["varita de relámpago"],
@@ -3892,7 +4095,14 @@
         "fr": "shattered:items.wands.wandoflightning.name",
         "es": "shattered:items.wands.wandoflightning.name",
         "pt-BR": "shattered:items.wands.wandoflightning.name"
-      }
+      },
+      "except": [
+        {
+          "lang": "ko",
+          "where": "logic/items/wands:WandOfLightning.killed",
+          "reason": "死亡提示只说闪电"
+        }
+      ]
     },
     {
       "en": "Wand of Magic Missile",
@@ -3902,7 +4112,11 @@
         "zh-Hant": ["魔彈法杖"],
         "ja": ["魔力の矢の杖"],
         "ko": ["마탄의 마법 막대"],
-        "ru": ["палочка Магической стрелы"],
+        "ru": [
+          "палочка Магической стрелы",
+          "Палочкой Магической стрелы",
+          "Палочку Магической стрелы"
+        ],
         "de": ["Zauberstab der magischen Geschosse"],
         "fr": ["baguette de projectile magique"],
         "es": ["varita de proyectiles mágicos"],
@@ -3950,10 +4164,14 @@
       "en": "Wand of Reach",
       "category": "物品",
       "tr": {
-        "zh-Hans": ["取物法杖"]
+        "zh-Hans": ["取物法杖"],
+        "ko": ["포착의 마법 막대"],
+        "ru": ["палочка Досягаемости"]
       },
       "from": {
-        "zh-Hans": "自译"
+        "zh-Hans": "自译",
+        "ko": "自译",
+        "ru": "自译"
       }
     },
     {
@@ -4301,10 +4519,14 @@
       "en": "curse personification",
       "category": "怪物",
       "tr": {
-        "zh-Hans": ["诅咒化身"]
+        "zh-Hans": ["诅咒化身"],
+        "ko": ["저주의 화신"],
+        "ru": ["воплощение проклятия"]
       },
       "from": {
-        "zh-Hans": "自译"
+        "zh-Hans": "自译",
+        "ko": "自译",
+        "ru": "自译"
       }
     },
     {
@@ -4337,10 +4559,14 @@
       "en": "DM-350",
       "category": "怪物",
       "tr": {
-        "zh-Hans": ["DM-350"]
+        "zh-Hans": ["DM-350"],
+        "ko": ["DM-350"],
+        "ru": ["DM-350"]
       },
       "from": {
-        "zh-Hans": "自译"
+        "zh-Hans": "自译",
+        "ko": "自译",
+        "ru": "自译"
       }
     },
     {
@@ -4399,10 +4625,14 @@
       "en": "echo of Yog-Dzewa",
       "category": "怪物",
       "tr": {
-        "zh-Hans": ["Yog-Dzewa的回响"]
+        "zh-Hans": ["Yog-Dzewa的回响"],
+        "ko": ["요그-제바의 메아리"],
+        "ru": ["эхо Йог-Джева"]
       },
       "from": {
-        "zh-Hans": "自译"
+        "zh-Hans": "自译",
+        "ko": "自译",
+        "ru": "自译"
       }
     },
     {
@@ -4439,7 +4669,7 @@
         "zh-Hant": ["腐臭老鼠"],
         "ja": ["悪臭鼠"],
         "ko": ["악취나는 쥐"],
-        "ru": ["вонючая крыса"],
+        "ru": ["вонючая крыса", "вонючую крысу", "вонючей крысы"],
         "de": ["verfaulende Ratte"],
         "fr": ["rat fétide"],
         "es": ["rata fétida"],
@@ -4465,7 +4695,7 @@
         "zh-Hant": ["烈火元素"],
         "ja": ["炎の元素霊"],
         "ko": ["화염 정령"],
-        "ru": ["огненный элементаль"],
+        "ru": ["огненный элементаль", "огненные элементали"],
         "de": ["Feuerelementar"],
         "fr": ["élémentaire de feu"],
         "es": ["elemental de fuego"],
@@ -4546,7 +4776,7 @@
         "zh-Hant": ["豺狼偵查兵"],
         "ja": ["ノールの斥候"],
         "ko": ["놀 정찰병"],
-        "ru": ["гнолл-разведчик"],
+        "ru": ["гнолл-разведчик", "гноллы-разведчики"],
         "de": ["Gnoll-Späher"],
         "fr": ["éclaireur gnoll"],
         "es": ["gnoll explorador"],
@@ -4648,7 +4878,7 @@
         "zh-Hant": ["黏咕"],
         "ja": ["グゥ"],
         "ko": ["구"],
-        "ru": ["Слизень"],
+        "ru": ["Слизень", "Слизн"],
         "de": ["Schleim"],
         "fr": ["Goo"],
         "es": ["Gú"],
@@ -4677,7 +4907,7 @@
         "zh-Hant": ["矮人國王"],
         "ja": ["ドワーフの王"],
         "ko": ["드워프 왕"],
-        "ru": ["Царь Дворфов"],
+        "ru": ["Царь Дворфов", "Царя Дворфов"],
         "de": ["Zwergenkönig"],
         "fr": ["Roi des nains"],
         "es": ["Rey de los Enanos"],
@@ -4693,7 +4923,19 @@
         "fr": "remixed:King_Name（改过）",
         "es": "remixed:King_Name",
         "pt-BR": "remixed:King_Name"
-      }
+      },
+      "except": [
+        {
+          "lang": "ko",
+          "where": "logic/actors/mobs:King.desc",
+          "reason": "“矮人的最后一位王”是描述，不是名字"
+        },
+        {
+          "lang": "ru",
+          "where": "logic/actors/mobs:King.desc",
+          "reason": "“矮人诸王中的最后一位”是描述，不是名字"
+        }
+      ]
     },
     {
       "en": "marsupial rat",
@@ -4703,7 +4945,7 @@
         "zh-Hant": ["老鼠"],
         "ja": ["フクロネズミ"],
         "ko": ["주머니쥐"],
-        "ru": ["сумчатая крыса"],
+        "ru": ["сумчатая крыса", "сумчатые крысы", "сумчатой крысы"],
         "de": ["Beutelratte"],
         "fr": ["rat marsupial"],
         "es": ["rata marsupial"],
@@ -4725,10 +4967,14 @@
       "en": "memory of Tengu",
       "category": "怪物",
       "tr": {
-        "zh-Hans": ["天狗的残影"]
+        "zh-Hans": ["天狗的残影"],
+        "ko": ["텐구의 잔영"],
+        "ru": ["воспоминание о Тенгу"]
       },
       "from": {
-        "zh-Hans": "自译"
+        "zh-Hans": "自译",
+        "ko": "自译",
+        "ru": "自译"
       }
     },
     {
@@ -4942,10 +5188,14 @@
       "en": "spawn of Goo",
       "category": "怪物",
       "tr": {
-        "zh-Hans": ["粘咕的子嗣"]
+        "zh-Hans": ["粘咕的子嗣"],
+        "ko": ["구의 새끼"],
+        "ru": ["отродье Слизня"]
       },
       "from": {
-        "zh-Hans": "自译"
+        "zh-Hans": "自译",
+        "ko": "自译",
+        "ru": "自译"
       }
     },
     {
@@ -4982,7 +5232,7 @@
         "zh-Hant": ["飛蠅群"],
         "ja": ["蝿の大群"],
         "ko": ["파리떼"],
-        "ru": ["рой мух"],
+        "ru": ["рой мух", "рой жужжащих мух"],
         "de": ["Fliegenschwarm"],
         "fr": ["essaim de mouches"],
         "es": ["enjambre de moscas"],
@@ -5007,7 +5257,7 @@
         "zh-Hans": ["天狗"],
         "zh-Hant": ["天狗"],
         "ja": ["天狗"],
-        "ko": ["텐구 암살자"],
+        "ko": ["텐구 암살자", "텐구"],
         "ru": ["Тенгу"],
         "de": ["Tengu"],
         "fr": ["Tengu"],
@@ -5056,10 +5306,14 @@
       "en": "undead King of Dwarves",
       "category": "怪物",
       "tr": {
-        "zh-Hans": ["亡灵矮人国王"]
+        "zh-Hans": ["亡灵矮人国王"],
+        "ko": ["언데드 드워프 왕"],
+        "ru": ["мёртвый Царь Дворфов"]
       },
       "from": {
-        "zh-Hans": "自译"
+        "zh-Hans": "自译",
+        "ko": "自译",
+        "ru": "自译"
       }
     },
     {
@@ -5174,7 +5428,7 @@
         "zh-Hant": ["金黃蜜蜂"],
         "ja": ["金の蜂"],
         "ko": ["황금 벌"],
-        "ru": ["золотая пчела"],
+        "ru": ["золотая пчела", "золотые пчёлы"],
         "de": ["goldene Biene"],
         "fr": ["abeille dorée"],
         "es": ["abeja dorada"],
@@ -5278,7 +5532,7 @@
         "zh-Hant": ["悲傷幽靈"],
         "ja": ["悲しげな幽霊"],
         "ko": ["슬픈 유령"],
-        "ru": ["печальный призрак"],
+        "ru": ["печальный призрак", "печального призрака"],
         "de": ["Trauriger Geist"],
         "fr": ["fantôme triste"],
         "es": ["fantasma triste"],
@@ -5460,10 +5714,14 @@
       "en": "Blinded with rage",
       "category": "状态",
       "tr": {
-        "zh-Hans": ["狂怒致盲"]
+        "zh-Hans": ["狂怒致盲"],
+        "ko": ["분노로 눈이 멂"],
+        "ru": ["Ослеплён яростью"]
       },
       "from": {
-        "zh-Hans": "自译"
+        "zh-Hans": "自译",
+        "ko": "自译",
+        "ru": "自译"
       },
       "sentences": false
     },
@@ -5708,10 +5966,14 @@
       "en": "Immune to gases",
       "category": "状态",
       "tr": {
-        "zh-Hans": ["气体免疫"]
+        "zh-Hans": ["气体免疫"],
+        "ko": ["가스 면역"],
+        "ru": ["Иммунитет к газам"]
       },
       "from": {
-        "zh-Hans": "espd:actors.buffs.gasesimmunity.name"
+        "zh-Hans": "espd:actors.buffs.gasesimmunity.name",
+        "ko": "自译",
+        "ru": "自译"
       },
       "sentences": false
     },
@@ -5957,10 +6219,14 @@
       "en": "Terror",
       "category": "状态",
       "tr": {
-        "zh-Hans": ["恐惧"]
+        "zh-Hans": ["恐惧"],
+        "ko": ["공포"],
+        "ru": ["ужас"]
       },
       "from": {
-        "zh-Hans": "shattered:actors.buffs.terror.name"
+        "zh-Hans": "shattered:actors.buffs.terror.name",
+        "ko": "自译",
+        "ru": "自译"
       },
       "sentences": false
     },
@@ -6022,10 +6288,14 @@
       "en": "Zeroed in",
       "category": "状态",
       "tr": {
-        "zh-Hans": ["狙击标记"]
+        "zh-Hans": ["狙击标记"],
+        "ko": ["저격수의 표식"],
+        "ru": ["метка снайпера"]
       },
       "from": {
-        "zh-Hans": "shattered:actors.buffs.snipersmark.name"
+        "zh-Hans": "shattered:actors.buffs.snipersmark.name",
+        "ko": "自译",
+        "ru": "自译"
       },
       "sentences": false
     },
@@ -6033,10 +6303,14 @@
       "en": "Marked for sacrifice",
       "category": "环境效果",
       "tr": {
-        "zh-Hans": ["献祭标记"]
+        "zh-Hans": ["献祭标记"],
+        "ko": ["제물 표식"],
+        "ru": ["метка жертвы"]
       },
       "from": {
-        "zh-Hans": "自译"
+        "zh-Hans": "自译",
+        "ko": "自译",
+        "ru": "自译"
       }
     },
     {
@@ -6156,6 +6430,11 @@
           "lang": "pt-BR",
           "where": "logic/levels:HallsLevel.bookshelfDesc",
           "reason": "原句里已经有“livros”，只写“a estante”，免得重复"
+        },
+        {
+          "lang": "ru",
+          "where": "logic/levels:*",
+          "reason": "句子里单说 полка"
         }
       ]
     },
@@ -6194,7 +6473,7 @@
         "zh-Hant": ["關著的門"],
         "ja": ["閉じている扉"],
         "ko": ["닫힌 문"],
-        "ru": ["Закрытая дверь"],
+        "ru": ["Закрытая дверь", "закрытой двер", "закрытые двери"],
         "de": ["Geschlossene Tür"],
         "fr": ["Porte close"],
         "es": ["Puerta cerrada"],
@@ -6587,7 +6866,7 @@
         "zh-Hant": ["高草"],
         "ja": ["草"],
         "ko": ["높게 자란 풀"],
-        "ru": ["Высокая трава"],
+        "ru": ["Высокая трава", "высокой трав"],
         "de": ["hohes Gras"],
         "fr": ["Hautes herbes"],
         "es": ["Hierba alta"],
@@ -6613,7 +6892,7 @@
         "zh-Hant": ["閃電陷阱"],
         "ja": ["電撃の罠"],
         "ko": ["번개 함정"],
-        "ru": ["электрическая ловушка"],
+        "ru": ["электрическая ловушка", "электрической ловушки"],
         "de": ["Blitzfalle"],
         "fr": ["Piège de foudre"],
         "es": ["trampa eléctrica"],
@@ -7132,7 +7411,7 @@
         "zh-Hant": ["地縛根"],
         "ja": ["大地根"],
         "ko": ["뱀뿌리"],
-        "ru": ["Землекорень"],
+        "ru": ["Землекорень", "Землекорня"],
         "de": ["Erdwurzel"],
         "fr": ["terracine"],
         "es": ["Raizterránea"],
@@ -7161,7 +7440,7 @@
         "zh-Hant": ["消逝草"],
         "ja": ["雲散霧四葉"],
         "ko": ["미명초"],
-        "ru": ["Ведьмин стебель"],
+        "ru": ["Ведьмин стебель", "Ведьминого стебля"],
         "de": ["Blassblatt"],
         "fr": ["roséclipse"],
         "es": ["Esfumahoja"],
@@ -7265,7 +7544,7 @@
         "zh-Hant": ["霜冰冠"],
         "ja": ["氷結茸"],
         "ko": ["눈꽃송이"],
-        "ru": ["Ледяная лилия"],
+        "ru": ["Ледяная лилия", "Ледяной лилии"],
         "de": ["Eiskappe"],
         "fr": ["pistigel"],
         "es": ["Hongohielo"],
@@ -7291,7 +7570,7 @@
         "zh-Hant": ["腐莓"],
         "ja": ["ロットベリー"],
         "ko": ["썩은열매"],
-        "ru": ["Гнилоягода"],
+        "ru": ["Гнилоягода", "Гнилоягоды"],
         "de": ["Faulbeere"],
         "fr": ["rancebaie"],
         "es": ["Putrebaya"],

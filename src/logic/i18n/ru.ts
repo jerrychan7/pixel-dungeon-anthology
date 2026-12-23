@@ -7,15 +7,19 @@ import type { Translation } from '@shared/i18n';
 export default {
   Badges: {
     endorsed: 'Присвоена медаль: {badge}.',
-    newSuper: 'Новый суперзначок: {badge}',
-    new: 'Новый значок: {badge}',
+    newSuper: 'Новая супермедаль: {badge}',
+    new: 'Новая медаль: {badge}',
+  },
+  GameQueries: {
+    itemGone: 'Предмета уже нет',
   },
   Journal: {
-    wellOfHealth: 'источник жизни',
+    wellOfHealth: 'источник здоровья',
     wellOfAwareness: 'источник мудрости',
     wellOfTransmutation: 'Источник Трансмутации',
+    sacrificialFire: 'Жертвенный зал',
     alchemy: 'Алхимический котёл',
-    garden: 'тайный сад',
+    garden: 'сад',
     statue: 'живая статуя',
     ghost: 'печальный призрак',
     wandmaker: 'старый чародей',
@@ -23,10 +27,12 @@ export default {
     imp: 'предприимчивый бес',
   },
   LevelChange: {
+    welcome: 'Добро пожаловать на уровень {depth} Pixel Dungeon!',
+    welcomeBack: 'С возвращением на уровень {depth} Pixel Dungeon!',
     nightMode: 'Будь начеку, ведь ночью подземелье куда опаснее!',
-    chasm: 'Ваши шаги эхом отдаются под сводами подземелья.',
+    chasm: 'Твои шаги эхом отдаются под сводами подземелья.',
     water: 'Ты слышишь плеск воды поблизости.',
     grass: 'Запах растительности заполняет воздух.',
-    secrets: 'Что-то подсказывает вам, что на этом уровне немало тайников.',
+    secrets: 'Что-то подсказывает тебе, что на этом уровне немало тайников.',
   },
 } satisfies Translation<typeof en, 'ru'>;

@@ -10,11 +10,27 @@ export default {
   'DarkGold.name': ['shattered', 'items.quest.darkgold.name'],
   'DarkGold.info': ['shattered', 'items.quest.darkgold.desc'],
   'DriedRose.name': ['shattered', 'items.artifacts.driedrose.name'],
+  'DriedRose.info': {
+    from: ['remixed', 'DriedRose_Info'],
+    edits: [['매마른', '메마른']],
+    reason: '改错别字或补回下划线',
+  },
   'DwarfToken.name': ['shattered', 'items.quest.dwarftoken.name'],
   'DwarfToken.info': ['shattered', 'items.quest.dwarftoken.desc_old'],
-  'PhantomFish.invisible': ['shattered', 'items.food.frozencarpaccio.invis'],
+  'PhantomFish.name': { own: '自译，未经母语者审校' },
+  'PhantomFish.invisible': {
+    from: ['shattered', 'items.food.frozencarpaccio.invis'],
+    edits: [['보았다!', '보았습니다!']],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
+  'PhantomFish.info': { own: '自译，未经母语者审校' },
   'Pickaxe.noVein': ['remixed', 'Pickaxe_NoVein'],
   'Pickaxe.name': ['shattered', 'items.quest.pickaxe.name'],
+  'Pickaxe.info': {
+    from: ['remixed', 'Pickaxe_Info'],
+    edits: [['있을꺼 같네요', '있을 것 같네요']],
+    reason: '改错别字或补回下划线',
+  },
   'RatSkull.name': ['remixed', 'RatSkull_Name'],
   'RatSkull.info': ['remixed', 'RatSkull_Info'],
 } satisfies TranslationSources<typeof en>;

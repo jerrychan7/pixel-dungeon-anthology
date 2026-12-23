@@ -7,7 +7,14 @@ import type { en } from './en';
 export default {
   'GoldenKey.name': ['shattered', 'items.keys.goldenkey.name'],
   'GoldenKey.info': ['remixed', 'GoldenKey_Info'],
-  'IronKey.fromDepth': ['remixed', 'IronKey_FromDepth'],
+  'IronKey.fromDepth': {
+    from: ['remixed', 'IronKey_FromDepth'],
+    edits: [
+      ['이 열쇠는 ', ''],
+      ['열쇠 입니다.', '쇠 열쇠'],
+    ],
+    reason: '按术语表统一用词；对照英文复查后修改（术语、语体、人称或错误）',
+  },
   'IronKey.name': ['shattered', 'items.keys.ironkey.name'],
   'IronKey.info': ['shattered', 'items.keys.ironkey.desc'],
   'SkeletonKey.name': ['shattered', 'items.artifacts.skeletonkey.name'],

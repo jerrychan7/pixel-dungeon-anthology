@@ -13,14 +13,14 @@ export default {
   },
   Bleeding: {
     name: 'кровотечение',
-    death: 'Вы умерли от потери крови...',
+    death: 'Ты умираешь от потери крови...',
   },
   Blindness: {
-    name: 'ослеплен',
+    name: 'ослеплён',
   },
   Burning: {
     burnsUp: '{item} сгорает!',
-    death: 'Вы сгорели заживо...',
+    death: 'Ты сгораешь заживо...',
     name: 'горит',
   },
   Charm: {
@@ -39,12 +39,15 @@ export default {
   Fury: {
     name: 'Ярость',
   },
+  GasesImmunity: {
+    name: 'Иммунитет к газам',
+  },
   Hunger: {
-    hungry: 'Вы слегка голодны.',
-    starving: 'Вы очень голодны!',
-    death: 'Вы умерли от голода...',
+    hungry: 'Тебе хочется есть.',
+    starving: 'Тебя терзает страшный голод!',
+    death: 'Ты умираешь от голода...',
     hungryName: 'голоден',
-    starvingName: 'истощен',
+    starvingName: 'истощён',
   },
   Invisibility: {
     name: 'невидим',
@@ -53,13 +56,13 @@ export default {
     name: 'парит',
   },
   Light: {
-    name: 'освещен',
+    name: 'освещён',
   },
   MindVision: {
     name: 'ментальное зрение',
   },
   Ooze: {
-    killed: '{name} убивает вас...',
+    killed: '{name} убивает тебя...',
     name: 'едкая слизь',
   },
   Paralysis: {
@@ -67,16 +70,25 @@ export default {
   },
   Poison: {
     name: 'отравлен',
-    death: 'Вы умерли от отравления...',
+    death: 'Ты умираешь от отравления...',
+  },
+  Rage: {
+    name: 'Ослеплён яростью',
   },
   Roots: {
-    name: 'укоренен',
+    name: 'укоренён',
   },
   Shadows: {
     name: 'в тени',
   },
   Slow: {
     name: 'замедлен',
+  },
+  SnipersMark: {
+    name: 'метка снайпера',
+  },
+  Terror: {
+    name: 'в ужасе',
   },
   Vertigo: {
     name: 'головокружение',

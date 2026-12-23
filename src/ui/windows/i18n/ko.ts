@@ -5,18 +5,48 @@ import type { en } from './en';
 import type { Translation } from '@shared/i18n';
 
 export default {
+  Language: {
+    label: '언어',
+    saveFailed: '게임을 저장하지 못해 언어를 바꾸지 않았습니다.',
+  },
+  WndItem: {
+    durability: '내구도',
+  },
+  WndHero: {
+    catalogus: '도감',
+    hero: '영웅',
+    stats: '능력치',
+    buffs: '버프',
+    journal: '일지',
+    strength: '힘',
+    health: '체력',
+    experience: '경험치',
+    goldCollected: '획득한 골드',
+    maximumDepth: '최대 도달 층수',
+  },
+  WndCatalogus: {
+    title: '도감',
+    potions: '물약',
+    scrolls: '주문서',
+  },
   BadgesList: {
     title: '배지',
   },
   WndBag: {
+    bags: '가방',
     backpack: '배낭',
+    noWeapon: '무기 없음',
+    noArmor: '갑옷 없음',
+    noRing: '반지 없음',
   },
   WndBlacksmith: {
     name: '트롤 대장장이',
     prompt:
       '알았다구, 약속은 약속이니깐, 내가 해줄 수 있는 건 이거야: 아이템 2개를 재련해서 더 나은 하나로 만들어주지.',
     select: '재련할 아이템을 선택하세요',
-    reforge: '재련한다',
+    firstItem: '첫 번째 아이템',
+    secondItem: '두 번째 아이템',
+    reforge: '재련하기',
   },
   WndChallenges: {
     title: '도전',
@@ -36,20 +66,14 @@ export default {
     mainMenu: '메인 메뉴',
     return: '게임으로 돌아가기',
   },
-  WndHero: {
-    stats: '능력치',
-    buffs: '버프',
-    journal: '일지',
-    strength: '힘',
-    health: '체력',
-    experience: '경험치',
-    goldCollected: '획득한 골드',
-    maximumDepth: '최대 도달 층수',
-  },
   WndJournal: {
     title: '일지',
   },
+  WndStory: {
+    label: '이야기',
+  },
   WndRanking: {
+    label: '랭킹',
     stats: '능력치',
     items: '아이템',
     badges: '배지',
@@ -68,11 +92,14 @@ export default {
   },
   WndSettings: {
     label: '설정',
+    zoomOut: '축소',
     defaultZoom: '기본 배율',
+    zoomIn: '확대',
     scaleUp: '확대 UI',
     immersive: '실감 모드',
     brightness: '밝기',
     quickslot: '두 번째 퀵 슬롯',
     music: '음악',
+    sound: '효과음',
   },
 } satisfies Translation<typeof en, 'ko'>;

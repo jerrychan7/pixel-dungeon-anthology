@@ -5,9 +5,11 @@ import type { en } from './en';
 import type { Translation } from '@shared/i18n';
 
 export default {
-  AlarmTrap: { trigger: 'Громкий звук от ловушки разносится по всему подземелью!' },
+  AlarmTrap: {
+    trigger: 'Громкий звук от ловушки разносится по всему подземелью!',
+  },
   LightningTrap: {
     name: 'электрическая ловушка',
-    onDeath: 'Тебя пришибло разрядом электрической ловушки...',
+    onDeath: 'Тебя убивает разряд электрической ловушки...',
   },
 } satisfies Translation<typeof en, 'ru'>;

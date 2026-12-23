@@ -7,6 +7,7 @@ import type { Translation } from '@shared/i18n';
 export default {
   Toolbar: {
     examinePrompt: 'Выбери ячейку для изучения',
+    label: 'Панель инструментов',
     wait: 'Ждать',
     search: 'поиск',
     examine: 'Исследовать',
@@ -14,14 +15,29 @@ export default {
   },
   QuickSlot: {
     selectItem: 'Выбери предмет для быстрой ячейки',
+    empty: 'Пустая быстрая ячейка',
+  },
+  AttackIndicator: {
+    attack: 'Атаковать: {name}',
   },
   Banner: {
     gameOver: 'Игра окончена',
+    bossSlain: 'Босс повержен',
+  },
+  BusyIndicator: {
+    busy: 'Занято',
+  },
+  DangerIndicator: {
+    visibleEnemies: 'Видимых врагов: {count}',
   },
   LootIndicator: {
     pickUp: 'Взять',
   },
+  ResumeButton: {
+    resume: 'Продолжить',
+  },
   StatusPane: {
+    hero: 'Герой',
     health: 'Здоровье',
     menu: 'Меню',
   },

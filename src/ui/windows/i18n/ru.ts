@@ -5,16 +5,48 @@ import type { en } from './en';
 import type { Translation } from '@shared/i18n';
 
 export default {
+  Language: {
+    label: 'Язык',
+    saveFailed: 'Не удалось сохранить игру, поэтому язык не изменён.',
+  },
+  WndItem: {
+    durability: 'Прочность',
+  },
+  WndHero: {
+    catalogus: 'Каталог',
+    hero: 'Герой',
+    stats: 'Хар-ки',
+    buffs: 'Эфф-ты',
+    journal: 'Журнал',
+    strength: 'Сила',
+    health: 'Здоровье',
+    experience: 'Опыт',
+    goldCollected: 'Собрано золота',
+    maximumDepth: 'Макс. глубина',
+  },
+  WndCatalogus: {
+    title: 'Каталог',
+    potions: 'Зелья',
+    scrolls: 'Свитки',
+  },
   BadgesList: {
     title: 'Медали',
   },
   WndBag: {
+    bags: 'Сумки',
     backpack: 'рюкзак',
+    noWeapon: 'нет оружия',
+    noArmor: 'нет брони',
+    noRing: 'нет кольца',
   },
   WndBlacksmith: {
     name: 'тролль-кузнец',
+    prompt:
+      'Ладно, сделка есть сделка, расклад такой: я перекую тебе два предмета в один, но лучший качеством.',
     select: 'Выбери предмет для перековки',
-    reforge: 'Перековать предмет',
+    firstItem: 'первый предмет',
+    secondItem: 'второй предмет',
+    reforge: 'Перековать их',
   },
   WndChallenges: {
     title: 'Испытания',
@@ -34,20 +66,14 @@ export default {
     mainMenu: 'Меню',
     return: 'Продолжить',
   },
-  WndHero: {
-    stats: 'Хар-ки',
-    buffs: 'Эфф-ты',
-    journal: 'Журнал',
-    strength: 'Сила',
-    health: 'Здоровье',
-    experience: 'Опыт',
-    goldCollected: 'Собрано золота',
-    maximumDepth: 'Макс. глубина',
-  },
   WndJournal: {
     title: 'Журнал',
   },
+  WndStory: {
+    label: 'История',
+  },
   WndRanking: {
+    label: 'Рейтинг',
     stats: 'Хар-ки',
     items: 'Предм.',
     badges: 'Медали',
@@ -66,9 +92,11 @@ export default {
   },
   WndSettings: {
     label: 'Настройки',
+    zoomOut: 'Уменьшить',
     defaultZoom: 'Обычный Масштаб',
-    scaleUp: 'Масштабировать ГУИ',
-    immersive: 'Режим "погружение"',
+    zoomIn: 'Увеличить',
+    scaleUp: 'Увеличить интерфейс',
+    immersive: 'Режим «погружение»',
     brightness: 'Яркость',
     quickslot: 'Второй слот',
     music: 'Музыка',

@@ -6,17 +6,30 @@ import type { en } from './en';
 // own 是没照抄的原因。
 export default {
   'Plant.info': ['remixed', 'Plant_Info'],
+  'Plant.seedOf': {
+    from: ['shattered', 'plants.plant$seed.seed_of'],
+    edits: [['"%s"', '«%s»']],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
   'Dreamweed.name': ['remixed', 'Dreamweed_Name'],
   'Dreamweed.desc': ['remixed', 'Dreamweed_Desc'],
   'Earthroot.name': ['shattered', 'plants.earthroot.name'],
-  'Earthroot.desc': ['remixed', 'Earthroot_Desc'],
+  'Earthroot.desc': {
+    from: ['remixed', 'Earthroot_Desc'],
+    edits: [['Земляного Корня', 'Землекорня']],
+    reason: '按术语表统一用词',
+  },
   'EarthrootArmor.name': ['shattered', 'plants.earthroot$armor.name'],
   'Fadeleaf.name': ['shattered', 'plants.fadeleaf.name'],
   'Fadeleaf.desc': ['shattered', 'plants.fadeleaf.desc'],
   'Firebloom.name': ['shattered', 'plants.firebloom.name'],
   'Firebloom.desc': ['shattered', 'plants.firebloom.desc'],
   'Icecap.name': ['shattered', 'plants.icecap.name'],
-  'Icecap.desc': ['remixed', 'Icecap_Desc'],
+  'Icecap.desc': {
+    from: ['remixed', 'Icecap_Desc'],
+    edits: [['При касании Ледовик испускает ', 'Если коснуться Ледяной лилии, она испустит ']],
+    reason: '按术语表统一用词；对照英文复查后修改（术语、语体、人称或错误）',
+  },
   'Rotberry.name': ['shattered', 'plants.rotberry.name'],
   'Rotberry.desc': ['remixed', 'WandMaker_RotberryDesc'],
   'Rotberry.roar': ['remixed', 'WandMaker_RotberryInfo'],
@@ -25,5 +38,4 @@ export default {
   'Sungrass.name': ['shattered', 'plants.sungrass.name'],
   'Sungrass.desc': ['remixed', 'Sungrass_Desc'],
   'SungrassHealth.name': ['shattered', 'plants.sungrass$health.name'],
-  'Plant.seedOf': ['shattered', 'plants.plant$seed.seed_of'],
 } satisfies TranslationSources<typeof en>;

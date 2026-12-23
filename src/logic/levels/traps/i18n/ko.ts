@@ -5,6 +5,11 @@ import type { en } from './en';
 import type { Translation } from '@shared/i18n';
 
 export default {
-  AlarmTrap: { trigger: '함정이 던전 전체에 울려퍼지는 꿰뚫는 듯한 소리를 내었다!' },
-  LightningTrap: { name: '번개 함정', onDeath: '당신은 번개 함정의 방전으로 사망했습니다...' },
+  AlarmTrap: {
+    trigger: '함정이 던전 전체에 울려퍼지는 꿰뚫는 듯한 소리를 냈습니다!',
+  },
+  LightningTrap: {
+    name: '번개 함정',
+    onDeath: '당신은 번개 함정의 방전으로 사망했습니다...',
+  },
 } satisfies Translation<typeof en, 'ko'>;

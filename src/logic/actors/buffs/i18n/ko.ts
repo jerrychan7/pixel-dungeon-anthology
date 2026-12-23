@@ -13,14 +13,14 @@ export default {
   },
   Bleeding: {
     name: '출혈',
-    death: '당신은 과다출혈로 죽었다...',
+    death: '당신은 과다출혈로 죽었습니다...',
   },
   Blindness: {
     name: '실명',
   },
   Burning: {
-    burnsUp: '{item}에 불이 붙었다!',
-    death: '당신은 불타 사망했다...',
+    burnsUp: '{item}에 불이 붙었습니다!',
+    death: '당신은 불타 사망했습니다...',
     name: '연소',
   },
   Charm: {
@@ -39,10 +39,13 @@ export default {
   Fury: {
     name: '격노',
   },
+  GasesImmunity: {
+    name: '가스 면역',
+  },
   Hunger: {
-    hungry: '당신은 배가 고프다.',
-    starving: '당신은 너무 굶주렸다!',
-    death: '당신은 굶어 죽었다...',
+    hungry: '당신은 배가 고픕니다.',
+    starving: '당신은 너무 굶주렸습니다!',
+    death: '당신은 굶어 죽었습니다...',
     hungryName: '배고픔',
     starvingName: '굶주림',
   },
@@ -67,7 +70,10 @@ export default {
   },
   Poison: {
     name: '중독',
-    death: '당신은 중독사하였다...',
+    death: '당신은 중독사했습니다...',
+  },
+  Rage: {
+    name: '분노로 눈이 멂',
   },
   Roots: {
     name: '속박',
@@ -77,6 +83,12 @@ export default {
   },
   Slow: {
     name: '감속',
+  },
+  SnipersMark: {
+    name: '저격수의 표식',
+  },
+  Terror: {
+    name: '공포',
   },
   Vertigo: {
     name: '현기증',

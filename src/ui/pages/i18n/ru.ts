@@ -7,6 +7,10 @@ import type { Translation } from '@shared/i18n';
 export default {
   AboutScene: {
     title: 'Об игре',
+    text: 'Код и графика: Watabou\nМузыка: Cube_Code\n\nЭта игра вдохновлена Brogue Брайана Уокера. Попробуйте её на Windows, Mac OS или Linux - это потрясающе! ;)\n\nПодробности - на официальном сайте:',
+    edition: 'Это версия Pixel Dungeon, переписанная с нуля на TypeScript и выпущенная под GPLv3.',
+    translations:
+      'Переводы взяты из Shattered Pixel Dungeon, Easier Sprouted PD и Remixed Dungeon, с изменениями и дополнениями.',
   },
   AmuletScene: {
     amulet: 'Амулет Индора',
@@ -15,41 +19,51 @@ export default {
     stay: 'Я ещё не закончил',
   },
   BadgesScene: {
-    title: 'Ваши медали',
+    title: 'Твои медали',
+    locked: 'Закрытая медаль',
   },
   ExitButton: {
     back: 'Назад',
   },
   InterlevelScene: {
-    descending: 'Вы спускаетесь вниз',
-    ascending: 'Вы поднимаетесь вверх',
+    descending: 'Ты спускаешься вниз',
+    ascending: 'Ты поднимаешься наверх',
     loading: 'Идёт загрузка',
-    resurrecting: 'Идет воскрешение',
-    returning: 'Идет телепортация',
-    falling: 'Вы упали в пропасть!',
+    resurrecting: 'Идёт воскрешение',
+    returning: 'Идёт телепортация',
+    falling: 'Ты падаешь в пропасть!',
     fileNotFound: 'Файл не найден. К чему бы это...',
     error: 'Что-то пошло не так...',
   },
   RankingsScene: {
     title: 'Лучшие Результаты',
     noGames: 'Не было сыграно ещё ни одной игры.',
-    total: 'Игр сыграно:',
+    total: 'Игр сыграно: ',
     noInfo: 'Нет дополнительной информации',
+    unreadable: 'Не удалось прочитать рейтинг.',
   },
   StartScene: {
+    selectHero: 'Выбери героя',
     challenges: 'Испытания',
+    unlock: 'Чтобы открыть этот класс, победи 3-го босса любым другим классом',
     load: 'Загрузить Игру',
     newGame: 'Новая игра',
-    really: 'Вы точно хотите начать новую игру?',
+    erase: 'Стереть текущую игру',
+    depthLevel: 'Глубина: {depth}, уровень: {level}',
+    really: 'Точно начать новую игру?',
     warning: 'Прогресс текущей игры будет потерян.',
     yes: 'Да, начать новую игру',
     no: 'Нет, вернуться в меню',
-    winTheGame: 'Чтобы открыть "Испытания", пройдите игру любым персонажем.',
+    winTheGame: 'Чтобы открыть «Испытания», пройди игру любым персонажем.',
+    damagedSave:
+      'Сохранение этого класса не читается. При начале новой игры будет сделана его копия.',
   },
   SurfaceScene: {
+    pet: 'Питомец',
     gameOver: 'Игра окончена',
   },
   TitleScene: {
+    name: 'Pixel Dungeon',
     play: 'Играть',
     rankings: 'Рекорды',
     badges: 'Медали',
