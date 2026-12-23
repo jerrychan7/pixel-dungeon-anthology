@@ -2884,5 +2884,137 @@
     "key": "Level_TileDescChasm",
     "lang": "ms",
     "reason": "“看不见底”译成“在底部什么也看不见”"
+  },
+  {
+    "repo": "shattered",
+    "key": "actors.hero.herosubclass.berserker",
+    "lang": "ar",
+    "reason": "berserker 译成 بربري（野蛮人，也指柏柏尔人）"
+  },
+  {
+    "repo": "remixed",
+    "key": "HeroSubClass_DescWarL",
+    "lang": "ar",
+    "reason": "Warlock 译成 الساحر（法师），和法师混成一个"
+  },
+  {
+    "repo": "remixed",
+    "key": "Brute_Desc",
+    "lang": "ar",
+    "reason": "brutes 译成 الغوغاء（暴民）"
+  },
+  {
+    "repo": "remixed",
+    "key": "Golem_Desc",
+    "lang": "ar",
+    "reason": "末句的 outbreak 译成 اندلاع（爆发），没说什么爆发，读不懂"
+  },
+  {
+    "repo": "shattered",
+    "key": "actors.mobs.scorpio.name",
+    "lang": "ar",
+    "reason": "scorpio 译成 برج العقرب（天蝎座）"
+  },
+  {
+    "repo": "remixed",
+    "key": "Scorpio_Desc",
+    "lang": "ar",
+    "reason": "crippling 译成 مشلولة（尖刺自己瘫痪了）"
+  },
+  {
+    "repo": "remixed",
+    "key": "Succubus_Desc",
+    "lang": "ar",
+    "reason": "succubi 译成 الشياطين المارقة（叛逆的恶魔），魅魔没有翻出来"
+  },
+  {
+    "repo": "shattered",
+    "key": "actors.mobs.bee.name",
+    "lang": "ar",
+    "reason": "golden bee 漏译了 golden"
+  },
+  {
+    "repo": "shattered",
+    "key": "actors.mobs.npcs.blacksmith.desc",
+    "lang": "ar",
+    "reason": "troll 译成 عفريت（小鬼）"
+  },
+  {
+    "repo": "shattered",
+    "key": "items.food.pasty.name",
+    "lang": "ar",
+    "reason": "pasty 译成通心粉派"
+  },
+  {
+    "repo": "remixed",
+    "key": "SkeletonKey_Info",
+    "lang": "ar",
+    "reason": "serious door 直译成「认真的门」，读不懂"
+  },
+  {
+    "repo": "remixed",
+    "key": "ScrollOfChallenge_Info1",
+    "lang": "ar",
+    "reason": "scroll 译成 المقطع（片段），roar 译成 رنة（叮当声）"
+  },
+  {
+    "repo": "remixed",
+    "key": "ScrollOfChallenge_Info",
+    "lang": "ar",
+    "reason": "scroll 译成 اللفظة（词语）"
+  },
+  {
+    "repo": "shattered",
+    "key": "actors.mobs.npcs.sheep.baa...",
+    "lang": "ar",
+    "reason": "羊叫译成了「废话」（بلابلا）"
+  },
+  {
+    "repo": "shattered",
+    "key": "levels.level.well_name",
+    "lang": "ar",
+    "reason": "Well（水井）译成 حسنا（好的）"
+  },
+  {
+    "repo": "shattered",
+    "key": "levels.level.inactive_trap_name",
+    "lang": "ar",
+    "reason": "Triggered trap 译成 باب مفعل（门）"
+  },
+  {
+    "repo": "shattered",
+    "key": "items.heap.remains_desc",
+    "lang": "ar",
+    "reason": "predecessors 译成 سوابقك（你的前科）"
+  },
+  {
+    "repo": "shattered",
+    "key": "scenes.journalscene.title",
+    "lang": "ar",
+    "reason": "Journal 译成 رحله（旅行）"
+  },
+  {
+    "repo": "shattered",
+    "key": "journal.catalog.scrolls.title",
+    "lang": "ar",
+    "reason": "scrolls 译成 التعاويذ（咒语）"
+  },
+  {
+    "repo": "remixed",
+    "key": "CrippleBuff_Name",
+    "lang": "he",
+    "reason": "Crippled 译成 נכה（残疾人），实际只是行动变慢"
+  },
+  {
+    "repo": "remixed",
+    "key": "Blacksmith_Txt3",
+    "lang": "he",
+    "reason": "ore 译成 עופרת（铅）"
+  },
+  {
+    "repo": "remixed",
+    "key": "Blacksmith_Verify6",
+    "lang": "he",
+    "reason": "reforge 译成 לשחזר（恢复原状）"
   }
 ]
