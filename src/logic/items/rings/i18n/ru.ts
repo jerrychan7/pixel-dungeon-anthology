@@ -7,7 +7,7 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   Ring: {
-    identify: 'ты достаточно хорошо знаком с предметом {item}, чтобы его опознать. Это {result}.',
+    identify: 'Этот предмет ({item}) тебе уже хорошо знаком. Это {result}.',
     unequipTitle: 'Сними одно кольцо',
     unequipMessage: 'Можно носить только два кольца одновременно. Сними одно из надетых.',
     known: 'Это {item}',

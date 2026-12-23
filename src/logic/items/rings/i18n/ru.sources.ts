@@ -5,7 +5,7 @@ import type { en } from './en';
 
 // 第三项是取用时去掉的后缀。own 是没照抄的原因。
 export default {
-  'Ring.identify': ['remixed', 'Ring_Identify'],
+  'Ring.identify': { own: '原译文不能直接用；自译，未经母语者审校' },
   'Ring.unequipTitle': { own: '自译，未经母语者审校' },
   'Ring.unequipMessage': { own: '自译，未经母语者审校' },
   'Ring.known': ['shattered', 'items.rings.ring.known'],

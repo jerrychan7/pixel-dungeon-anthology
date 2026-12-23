@@ -8,7 +8,7 @@ import type { Translation } from '@shared/i18n';
 export default {
   Armor: {
     equipCursed: '{item} болезненно впивается в твою кожу',
-    identify: 'ты достаточно хорошо знаком с предметом {item}, чтобы его опознать. Это {result}.',
+    identify: 'Этот предмет ({item}) тебе уже хорошо знаком. Это {result}.',
     broken: '{item} (сломан.) :{str}',
     incompatible: 'Взаимодействие разных типов магии стёрло руну с этой брони!',
     enchanted: 'Эти доспехи зачарованы.',

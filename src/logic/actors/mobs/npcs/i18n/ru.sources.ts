@@ -15,12 +15,17 @@ export default {
     reason: '英文是保护主人，原译是蜂巢；按术语表统一用词',
   },
   'Blacksmith.name': ['shattered', 'actors.mobs.npcs.blacksmith.name'],
-  'Blacksmith.gold1': {
-    from: ['remixed', 'Blacksmith_Gold1'],
-    edits: [['_самородков мракозлата_', '_тёмного золота_']],
-    reason: '按术语表统一用词',
+  'Blacksmith.gold1': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'Blacksmith.blood1': {
+    from: ['remixed', 'Blacksmith_Blood1'],
+    edits: [
+      [
+        'Ты, считай, везунчик, нашёл единственного кузнеца',
+        'Считай, повезло тебе: я единственный кузнец',
+      ],
+    ],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
   },
-  'Blacksmith.blood1': ['remixed', 'Blacksmith_Blood1'],
   'Blacksmith.noPickaxe': ['shattered', 'actors.mobs.npcs.blacksmith.lost_pick'],
   'Blacksmith.gold2': {
     from: ['remixed', 'Blacksmith_Txt3'],
@@ -28,7 +33,11 @@ export default {
     reason: '按术语表统一用词',
   },
   'Blacksmith.blood2': ['remixed', 'Blacksmith_Txt4'],
-  'Blacksmith.completed': ['remixed', 'Blacksmith_Completed'],
+  'Blacksmith.completed': {
+    from: ['remixed', 'Blacksmith_Completed'],
+    edits: [['вернулся...', 'явление...']],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
+  },
   'Blacksmith.getLost': ['shattered', 'actors.mobs.npcs.blacksmith.get_lost'],
   'Blacksmith.looksBetter': ['remixed', 'Blacksmith_LooksBetter'],
   'Blacksmith.differentItems': ['remixed', 'Blacksmith_Verify1'],
@@ -110,7 +119,11 @@ export default {
     edits: [['там наше големово сафари?', 'идёт твоё сафари на големов?']],
     reason: '对照英文复查后修改（术语、语体、人称或错误）',
   },
-  'Imp.monks2': ['remixed', 'Imp_Monks2'],
+  'Imp.monks2': {
+    from: ['remixed', 'Imp_Monks2'],
+    edits: [['не умер!', 'ещё дышишь!']],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
+  },
   'Imp.cya': ['shattered', 'actors.mobs.npcs.imp.cya'],
   'Imp.hey': ['shattered', 'actors.mobs.npcs.imp.hey'],
   'Imp.message': ['shattered', 'windows.wndimpold.message'],
@@ -152,7 +165,16 @@ export default {
     edits: [['мужчина,', 'мужчина']],
     reason: '对照英文复查后修改（术语、语体、人称或错误）',
   },
-  'Wandmaker.message': ['remixed', 'WndWandmaker_Message'],
+  'Wandmaker.message': {
+    from: ['remixed', 'WndWandmaker_Message'],
+    edits: [
+      [
+        'ты преуспел! Надеюсь, это не доставило тебе особых хлопот. Как обещано, ты волен',
+        'у тебя получилось! Надеюсь, это не доставило тебе особых хлопот. Как обещано, можешь',
+      ],
+    ],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
+  },
   'Wandmaker.battle': ['remixed', 'WndWandmaker_Battle'],
   'Wandmaker.nonBattle': { own: '自译，未经母语者审校' },
   'Wandmaker.farewell': ['shattered', 'windows.wndwandmaker.farewell'],

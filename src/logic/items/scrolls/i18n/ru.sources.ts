@@ -33,7 +33,11 @@ export default {
     edits: [['я уверен', 'точно']],
     reason: '对照英文复查后修改（术语、语体、人称或错误）',
   },
-  'InventoryScroll.no': ['shattered', 'items.scrolls.inventoryscroll.no'],
+  'InventoryScroll.no': {
+    from: ['shattered', 'items.scrolls.inventoryscroll.no'],
+    edits: [['я передумал', 'не стоит']],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
+  },
   'InventoryScroll.title': {
     from: ['remixed', 'InventoryScroll_Title'],
     reason: '更高次序仓库里同一句英文用在别的东西上，不套用',

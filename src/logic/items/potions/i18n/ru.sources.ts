@@ -12,7 +12,11 @@ export default {
     edits: [['все правильно', 'я знаю, что делаю']],
     reason: '对照英文复查后修改（术语、语体、人称或错误）',
   },
-  'Potion.no': ['shattered', 'items.potions.potion.no'],
+  'Potion.no': {
+    from: ['shattered', 'items.potions.potion.no'],
+    edits: [['я передумал', 'не стоит']],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
+  },
   'Potion.sureDrink': {
     from: ['shattered', 'items.potions.potion.sure_drink'],
     edits: [
@@ -63,7 +67,7 @@ export default {
   'PotionOfHealing.desc': ['remixed', 'PotionOfHealing_Info'],
   'PotionOfHealing.apply': ['remixed', 'PotionOfHealing_Apply'],
   'PotionOfInvisibility.name': ['shattered', 'items.potions.potionofinvisibility.name'],
-  'PotionOfInvisibility.desc': ['remixed', 'PotionOfInvisibility_Info'],
+  'PotionOfInvisibility.desc': { own: '原译文不能直接用；自译，未经母语者审校' },
   'PotionOfInvisibility.apply': {
     from: ['shattered', 'items.potions.potionofinvisibility.invisible'],
     edits: [
@@ -148,5 +152,9 @@ export default {
   'PotionOfStrength.apply': ['remixed', 'PotionOfMight_Apply'],
   'PotionOfStrength.status': ['remixed', 'PotionOfStrength_StaApply'],
   'PotionOfToxicGas.name': ['shattered', 'items.potions.potionoftoxicgas.name'],
-  'PotionOfToxicGas.desc': ['shattered', 'items.potions.potionoftoxicgas.desc'],
+  'PotionOfToxicGas.desc': {
+    from: ['shattered', 'items.potions.potionoftoxicgas.desc'],
+    edits: [['самому.', 'в руках.']],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
+  },
 } satisfies TranslationSources<typeof en>;

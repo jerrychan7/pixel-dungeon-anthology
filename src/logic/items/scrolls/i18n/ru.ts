@@ -15,7 +15,7 @@ export default {
   InventoryScroll: {
     warning: 'Точно отменить использование свитка? Он пропадёт в любом случае.',
     yes: 'Да, точно',
-    no: 'Нет, я передумал',
+    no: 'Нет, не стоит',
     title: 'Выбери предмет',
   },
   ScrollOfChallenge: {

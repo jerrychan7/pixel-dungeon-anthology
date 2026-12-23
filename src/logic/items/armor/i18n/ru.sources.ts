@@ -6,7 +6,7 @@ import type { en } from './en';
 // 第三项是取用时去掉的后缀。own 是没照抄的原因。
 export default {
   'Armor.equipCursed': ['remixed', 'Armor_EquipCursed'],
-  'Armor.identify': ['remixed', 'Armor_Identify'],
+  'Armor.identify': { own: '原译文不能直接用；自译，未经母语者审校' },
   'Armor.broken': { own: '自译，未经母语者审校' },
   'Armor.incompatible': {
     from: ['shattered', 'items.armor.armor.incompatible'],

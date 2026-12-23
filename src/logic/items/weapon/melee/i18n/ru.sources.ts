@@ -63,7 +63,7 @@ export default {
   'Quarterstaff.name': ['shattered', 'items.weapon.melee.quarterstaff.name'],
   'Quarterstaff.info': ['shattered', 'items.weapon.melee.quarterstaff.desc'],
   'ShortSword.selectWeapon': ['remixed', 'ShortSword_Select'],
-  'ShortSword.reforged': ['remixed', 'ShortSword_Reforged'],
+  'ShortSword.reforged': { own: '原译文不能直接用；自译，未经母语者审校' },
   'ShortSword.notBoomerang': ['remixed', 'ShortSword_NotBoomerang'],
   'ShortSword.name': ['remixed', 'ShortSword_Name'],
   'ShortSword.info': ['remixed', 'ShortSword_Info'],

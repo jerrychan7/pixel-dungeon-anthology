@@ -28,7 +28,11 @@ export default {
     from: ['remixed', 'MissileWeapon_Yes'],
     reason: '更高次序仓库里同一句英文用在别的东西上，不套用',
   },
-  'MissileWeapon.no': ['remixed', 'MissileWeapon_No'],
+  'MissileWeapon.no': {
+    from: ['remixed', 'MissileWeapon_No'],
+    edits: [['я передумал', 'не стоит']],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
+  },
   'MissileWeapon.sure': {
     from: ['remixed', 'MissileWeapon_Sure'],
     edits: [

@@ -95,14 +95,7 @@ export default {
     reason: '按术语表统一用词',
   },
   'WandOfMagicMissile.selectWand': ['remixed', 'WandOfMagicMissile_SelectWand'],
-  'WandOfMagicMissile.disenchanted': {
-    from: ['remixed', 'WandOfMagicMissile_Desinchanted'],
-    edits: [
-      ['Палочку Волшебных Зарядов', 'Палочкой Магической стрелы'],
-      ['развоплотил Палочкой', 'развоплотил Палочку'],
-    ],
-    reason: '按术语表统一用词',
-  },
+  'WandOfMagicMissile.disenchanted': { own: '原译文不能直接用；自译，未经母语者审校' },
   'WandOfMagicMissile.name': ['shattered', 'items.wands.wandofmagicmissile.name'],
   'WandOfMagicMissile.killed': {
     from: ['remixed', 'WandOfMagicMissile_Info1'],
@@ -116,7 +109,7 @@ export default {
   'WandOfPoison.name': ['remixed', 'WandOfPoison_Name'],
   'WandOfPoison.nothing': ['remixed', 'WandOfAmok_Info1'],
   'WandOfPoison.info': ['remixed', 'WandOfPoison_Info'],
-  'WandOfReach.transported': ['remixed', 'WandOfTelekinesis_YouNowHave'],
+  'WandOfReach.transported': { own: '原译文不能直接用；自译，未经母语者审校' },
   'WandOfReach.name': { own: '自译，未经母语者审校' },
   'WandOfReach.info': { own: '自译，未经母语者审校' },
   'WandOfRegrowth.name': ['shattered', 'items.wands.wandofregrowth.name'],

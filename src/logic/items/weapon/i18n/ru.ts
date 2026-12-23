@@ -7,7 +7,7 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   Weapon: {
-    identify: 'Ты достаточно хорошо знаком с предметом {item}, чтобы его опознать. Это {result}.',
+    identify: 'Этот предмет ({item}) тебе уже хорошо знаком. Это {result}.',
     incompatible: 'Взаимодействие несовместимой магии развеяло зачарование на этом оружии!',
     broken: '{item} (сломан.) :{str}',
   },

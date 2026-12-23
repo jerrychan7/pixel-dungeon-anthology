@@ -25,7 +25,7 @@ export default {
   'Ankh.name': ['shattered', 'items.ankh.name'],
   'Ankh.info': ['remixed', 'Ankh_Info'],
   'ArmorKit.selectArmor': ['remixed', 'ArmorKit_SelectArmor'],
-  'ArmorKit.upgraded': ['remixed', 'ArmorKit_Upgraded'],
+  'ArmorKit.upgraded': { own: '原译文不能直接用；自译，未经母语者审校' },
   'ArmorKit.name': ['remixed', 'ArmorKit_Name'],
   'ArmorKit.info': {
     from: ['remixed', 'ArmorKit_Info'],
@@ -38,10 +38,15 @@ export default {
   'Bomb.name': ['shattered', 'items.bombs.bomb.name'],
   'Bomb.killed': { own: '自译，未经母语者审校' },
   'Bomb.info': { own: '自译，未经母语者审校' },
-  'DewVial.autoDrink': ['remixed', 'DewVial_AutoDrink'],
+  'DewVial.autoDrink': {
+    from: ['remixed', 'DewVial_AutoDrink'],
+    edits: [['Ты опустошил флакончик росы,', 'Флакончик росы опустошён,']],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
+  },
   'DewVial.collected': {
     from: ['remixed', 'DewVial_Collected'],
-    reason: '按术语表统一用词；对照英文复查后修改（术语、语体、人称或错误）',
+    edits: [['Ты собрал каплю росы', 'Капля росы собрана']],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
   },
   'DewVial.full': ['remixed', 'DewVial_Full'],
   'DewVial.empty': ['remixed', 'DewVial_Empty'],
@@ -57,7 +62,11 @@ export default {
   'Heap.mimic': ['remixed', 'Heap_Mimic'],
   'Honeypot.name': ['shattered', 'items.honeypot.name'],
   'Honeypot.info': { own: '自译，未经母语者审校' },
-  'KindOfWeapon.equipCursed': ['remixed', 'KindOfWeapon_EquipCursed'],
+  'KindOfWeapon.equipCursed': {
+    from: ['remixed', 'KindOfWeapon_EquipCursed'],
+    edits: [['%s', 'предмет {item}']],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
+  },
   'LloydsBeacon.preventing': ['shattered', 'items.artifacts.lloydsbeacon.preventing'],
   'LloydsBeacon.creatures': {
     from: ['shattered', 'items.artifacts.lloydsbeacon.creatures'],
@@ -72,7 +81,11 @@ export default {
     ],
     reason: '对照英文复查后修改（术语、语体、人称或错误）',
   },
-  'LloydsBeacon.info': ['remixed', 'LloidsBeacon_Info'],
+  'LloydsBeacon.info': {
+    from: ['remixed', 'LloidsBeacon_Info'],
+    edits: [['ты уже был.', 'тебе уже доводилось бывать.']],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
+  },
   'LloydsBeacon.setAt': { own: '自译，未经母语者审校' },
   'LloydsBeacon.name': ['shattered', 'items.artifacts.lloydsbeacon.name'],
   'TomeOfMastery.blinded': {
@@ -99,8 +112,8 @@ export default {
   'Torch.name': ['shattered', 'items.torch.name'],
   'Torch.info': ['remixed', 'Torch_Info'],
   'Weightstone.selectWeapon': ['remixed', 'Weightstone_Select'],
-  'Weightstone.fast': ['remixed', 'Weightstone_Fast'],
-  'Weightstone.accurate': ['remixed', 'Weightstone_Accurate'],
+  'Weightstone.fast': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'Weightstone.accurate': { own: '原译文不能直接用；自译，未经母语者审校' },
   'Weightstone.choice': ['remixed', 'Weightstone_WndChoice'],
   'Weightstone.forSpeed': ['remixed', 'Weightstone_WndSpeed'],
   'Weightstone.forAccuracy': ['remixed', 'Weightstone_WndAccuracy'],
@@ -119,12 +132,8 @@ export default {
   'Trade.sell': ['shattered', 'windows.wndtradeitem.sell'],
   'Trade.sellOne': ['shattered', 'windows.wndtradeitem.sell_1'],
   'Trade.sellAll': ['shattered', 'windows.wndtradeitem.sell_all'],
-  'Trade.cancel': ['shattered', 'items.stones.stoneofaugmentation$wndaugment.cancel'],
-  'Trade.sold': {
-    from: ['remixed', 'WndTradeItem_Sold'],
-    edits: [['%2$dg', '%2$d з.']],
-    reason: '对照英文复查后修改（术语、语体、人称或错误）',
-  },
+  'Trade.cancel': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'Trade.sold': { own: '原译文不能直接用；自译，未经母语者审校' },
   'Trade.bought': {
     from: ['remixed', 'WndTradeItem_Bought'],
     edits: [['%2$dg', '%2$d з.']],

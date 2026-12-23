@@ -26,7 +26,11 @@ export default {
     reason: '对照英文复查后修改（术语、语体、人称或错误）',
   },
   'Sign.tip8': ['remixed', 'Dungeon_Tips_7'],
-  'Sign.tip9': ['remixed', 'Dungeon_Tips_8'],
+  'Sign.tip9': {
+    from: ['remixed', 'Dungeon_Tips_8'],
+    edits: [['будучи уверенным,', 'если знаешь,']],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
+  },
   'Sign.tip10': ['remixed', 'Dungeon_Tips_9'],
   'Sign.tip11': ['remixed', 'Dungeon_Tips_10'],
   'Sign.tip12': ['remixed', 'Dungeon_Tips_11'],
@@ -46,7 +50,11 @@ export default {
   'Sign.burn': { own: '自译，未经母语者审校' },
   'Chasm.title': ['shattered', 'levels.features.chasm.chasm'],
   'Chasm.yes': ['shattered', 'levels.features.chasm.yes'],
-  'Chasm.no': ['shattered', 'levels.features.chasm.no'],
+  'Chasm.no': {
+    from: ['shattered', 'levels.features.chasm.no'],
+    edits: [['я передумал', 'не стоит']],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
+  },
   'Chasm.jump': {
     from: ['remixed', 'Chasm_Jump'],
     edits: [

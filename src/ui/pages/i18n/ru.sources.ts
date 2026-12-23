@@ -10,13 +10,9 @@ export default {
   'AboutScene.edition': { own: '自译，未经母语者审校' },
   'AboutScene.translations': { own: '自译，未经母语者审校' },
   'AmuletScene.amulet': ['shattered', 'items.amulet.name'],
-  'AmuletScene.text': {
-    from: ['remixed', 'AmuletScene_Txt'],
-    edits: [['Э', 'И']],
-    reason: '改自 remixed:AmuletScene_Txt：护符名按译名表写成和名字一致的「Амулет Индора」',
-  },
+  'AmuletScene.text': { own: '原译文不能直接用；自译，未经母语者审校' },
   'AmuletScene.exit': ['shattered', 'scenes.amuletscene.exit'],
-  'AmuletScene.stay': ['shattered', 'scenes.amuletscene.stay'],
+  'AmuletScene.stay': { own: '原译文不能直接用；自译，未经母语者审校' },
   'BadgesScene.title': {
     from: ['shattered', 'windows.wndjournal$badgestab.title_main_menu'],
     edits: [['Ваши', 'Твои']],
