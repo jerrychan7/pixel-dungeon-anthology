@@ -39,7 +39,7 @@ export default {
   RankingsScene: {
     title: 'Spitzenplatzierungen',
     noGames: 'Es wurden noch keine Spiele gespielt.',
-    total: 'Spiele gespielt:',
+    total: 'Spiele gespielt: ',
     noInfo: 'Keine weiteren Informationen',
     unreadable: 'Die Rangliste konnte nicht gelesen werden.',
   },

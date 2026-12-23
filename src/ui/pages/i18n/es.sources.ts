@@ -38,7 +38,11 @@ export default {
   'InterlevelScene.error': ['remixed', 'InterLevelScene_ErrorGeneric'],
   'RankingsScene.title': ['remixed', 'RankingsScene_Title'],
   'RankingsScene.noGames': ['shattered', 'scenes.rankingsscene.no_games'],
-  'RankingsScene.total': ['shattered', 'scenes.rankingsscene.total'],
+  'RankingsScene.total': {
+    from: ['shattered', 'scenes.rankingsscene.total'],
+    edits: [[':', ': ']],
+    reason: '对照英文核对后改正',
+  },
   'RankingsScene.noInfo': ['shattered', 'scenes.rankingsscene.no_info'],
   'RankingsScene.unreadable': {
     own: '自译，未经母语者审校',

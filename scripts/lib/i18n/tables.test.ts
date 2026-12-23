@@ -17,6 +17,7 @@ import {
   translatedCodes,
   emptyKeys,
   sameAsEnglish,
+  typingProblems,
   duplicateNames,
   exceptedName,
 } from './tables.ts';
@@ -210,6 +211,19 @@ test('空白的译文和与英文一字不差的译文分别找得出来', () =>
   const it = { A: { name: 'Ring of {gem}', hp: '+{n}', yog: ' ', turns: { one: '' } } };
   expect(emptyKeys(en, it)).toEqual(['A.yog', 'A.turns.one']);
   expect(sameAsEnglish(en, it)).toEqual(['A.name']);
+});
+
+test('混进译文的备注、多打的空格、和英文不一样的首尾空格认得出来', () => {
+  const en = { a: 'Grim. ', b: 'x {n}', c: ' y', turns: { one: '1', other: '{count}' } };
+  const it = { a: 'Letale. !Grim non tradotto ', b: 'x  {n}', c: 'y', turns: { few: '{count} ' } };
+  expect(typingProblems(en, it, 'it')).toEqual([
+    'a 里像是混进了译者的备注',
+    'b 里有连着的两个空格',
+    'c 句首的空格和英文不一样',
+    'turns.few 句末的空格和英文不一样',
+  ]);
+  expect(typingProblems(en, { a: '致命。', c: '是' }, 'zh-Hans')).toEqual([]);
+  expect(typingProblems({ a: 'Hi! ' }, { a: '¡Hola! ' }, 'es')).toEqual([]);
 });
 
 test('同一类里译名撞在一起的找得出来，跨目录也算，英文本来同名的不算', () => {

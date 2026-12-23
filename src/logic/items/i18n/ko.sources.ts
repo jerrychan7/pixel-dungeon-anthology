@@ -28,7 +28,11 @@ export default {
     reason: '按术语表统一用词',
   },
   'ArmorKit.name': ['remixed', 'ArmorKit_Name'],
-  'ArmorKit.info': ['remixed', 'ArmorKit_Info'],
+  'ArmorKit.info': {
+    from: ['remixed', 'ArmorKit_Info'],
+    edits: [],
+    reason: '去掉原译文里多打的空格',
+  },
   'Bomb.name': ['shattered', 'items.bombs.bomb.name'],
   'Bomb.killed': { own: '自译，未经母语者审校' },
   'Bomb.info': { own: '自译，未经母语者审校' },

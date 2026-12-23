@@ -39,7 +39,7 @@ export default {
   RankingsScene: {
     title: '최고 랭킹',
     noGames: '아직 한 번도 모험하지 않았습니다.',
-    total: '총 모험 횟수:',
+    total: '총 모험 횟수: ',
     noInfo: '추가 정보가 없습니다.',
     unreadable: '랭킹을 읽지 못했습니다.',
   },

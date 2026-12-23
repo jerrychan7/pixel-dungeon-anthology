@@ -61,7 +61,7 @@ export default {
       '¿Eres un aventurero? ¡Me encantan los aventureros! Siempre puedes confiar en ellos si quieres matar algo. ¿Tengo razón? Por una recompensa, claro ;)\nEn mi caso quiero acabar con estos _monjes_. Verás, voy a empezar un pequeño negocio aquí, pero esos lunáticos nunca compran nada y espantan a otros clientes. Así que por favor, mata a... digamos _8 de ellos_ y te daré una recompensa.',
     golems2: '¿Cómo vas con tu safari de golems?',
     monks2:
-      '¡Oh, sigues vivo! Ya sabía yo que tu kung-fu era fuerte!  ;) Pero no te olvides de coger esos símbolos de los monjes.',
+      '¡Oh, sigues vivo! Ya sabía yo que tu kung-fu era fuerte! ;) Pero no te olvides de coger esos símbolos de los monjes.',
     cya: '¡Nos vemos, {hero}!',
     hey: '¡Psst, {hero}!',
     message:

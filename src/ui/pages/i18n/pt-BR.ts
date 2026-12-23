@@ -39,7 +39,7 @@ export default {
   RankingsScene: {
     title: 'Melhores Rankings',
     noGames: 'Nenhum jogo foi iniciado ainda.',
-    total: 'Tentativas:',
+    total: 'Tentativas: ',
     noInfo: 'Sem informações adicionais.',
     unreadable: 'Não foi possível ler a classificação.',
   },
