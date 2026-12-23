@@ -859,6 +859,12 @@
   },
   {
     "repo": "shattered",
+    "key": "levels.traps.grippingtrap.name",
+    "lang": "be",
+    "reason": "夹子陷阱译成了「捕英雄者」（лавец герояў）"
+  },
+  {
+    "repo": "shattered",
     "key": "levels.level.inactive_trap_name",
     "lang": "be",
     "reason": "«triggered» перакладзена як «зламаная»"
@@ -886,6 +892,12 @@
     "key": "levels.caveslevel.exit_desc",
     "lang": "be",
     "reason": "«ўсходы» — не лесвіца"
+  },
+  {
+    "repo": "shattered",
+    "key": "levels.caveslevel.bookshelf_desc",
+    "lang": "be",
+    "reason": "书架译成了「书棍」（кніжная палка），палка 是棍子"
   },
   {
     "repo": "shattered",
@@ -1519,6 +1531,12 @@
   },
   {
     "repo": "remixed",
+    "key": "RingOfPower_Info",
+    "lang": "it",
+    "reason": "原文 will instead weaken 的 will 被译成「意志力」（forza di volontà），后半句读不通"
+  },
+  {
+    "repo": "remixed",
     "key": "ScrollOfChallenge_Info",
     "lang": "it",
     "reason": "challenging reso con «impegnativo»"
@@ -1636,6 +1654,12 @@
     "key": "HeroClass_HunPerks_4",
     "lang": "nl",
     "reason": "原译造了一个不存在的词指附近的怪物"
+  },
+  {
+    "repo": "remixed",
+    "key": "Brute_Desc",
+    "lang": "nl",
+    "reason": "Brutes 译成了 Grommen（低吼）"
   },
   {
     "repo": "shattered",
