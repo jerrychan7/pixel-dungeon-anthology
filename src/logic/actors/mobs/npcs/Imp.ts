@@ -1,12 +1,12 @@
 // 对应 [Imp.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/npcs/Imp.java#Imp,TXT_GOLEMS1,TXT_MONKS1,TXT_GOLEMS2,TXT_MONKS2,TXT_CYA,TXT_HEY,seenBefore,act,defenseSkill,defenseVerb,damage,add,reset,interact,tell,flee,description,Quest,alternative,spawned,given,completed,reward,NODE,ALTERNATIVE,SPAWNED,GIVEN,COMPLETED,REWARD,storeInBundle,restoreFromBundle,spawn,process,complete,isCompleted)和 [WndImp.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndImp.java#TXT_MESSAGE,TXT_REWARD,WndImp,takeReward) 里领奖的规则。
 
+import { t } from '@logic/actors/mobs/npcs/i18n';
 import { t as heroText } from '@logic/actors/hero/i18n';
 import type { Buff } from '@logic/actors/buffs/Buff';
 import type { Char } from '@logic/actors/Char';
 import type { Mob } from '@logic/actors/mobs/Mob';
 import type { Bundle } from '@logic/Bundlable';
 import type { RegularLevel } from '@logic/levels/RegularLevel';
-import type { FormatArgument } from '@shared/Utils';
 import { Actor } from '@logic/actors/Actor';
 import { Golem } from '@logic/actors/mobs/Golem';
 import { Monk } from '@logic/actors/mobs/Monk';
@@ -23,37 +23,6 @@ import { onReset } from '@logic/reset';
 import { at, present } from '@shared/at';
 import { Utils } from '@shared/Utils';
 
-const TXT_GOLEMS1 =
-  'Are you an adventurer? I love adventurers! You can always rely on them ' +
-  'if something needs to be killed. Am I right? For a bounty, of course ;)\n' +
-  "In my case this is _golems_ who need to be killed. You see, I'm going to start a " +
-  'little business here, but these stupid golems are bad for business! ' +
-  "It's very hard to negotiate with wandering lumps of granite, damn them! " +
-  "So please, kill... let's say _6 of them_ and a reward is yours.";
-
-const TXT_MONKS1 =
-  'Are you an adventurer? I love adventurers! You can always rely on them ' +
-  'if something needs to be killed. Am I right? For a bounty, of course ;)\n' +
-  "In my case this is _monks_ who need to be killed. You see, I'm going to start a " +
-  "little business here, but these lunatics don't buy anything themselves and " +
-  'will scare away other customers. ' +
-  "So please, kill... let's say _8 of them_ and a reward is yours.";
-
-const TXT_GOLEMS2 = 'How is your golem safari going?';
-
-const TXT_MONKS2 =
-  'Oh, you are still alive! I knew that your kung-fu is stronger ;) ' +
-  "Just don't forget to grab these monks' tokens.";
-
-const TXT_CYA = 'See you, %s!';
-const TXT_HEY = 'Psst, %s!';
-
-const TXT_MESSAGE =
-  'Oh yes! You are my hero!\n' +
-  "Regarding your reward, I don't have cash with me right now, but I have something better for you. " +
-  "This is my family heirloom ring: my granddad took it off a dead paladin's finger.";
-const TXT_REWARD = 'Take the ring';
-
 const NODE = 'demon';
 
 const ALTERNATIVE = 'alternative';
@@ -62,19 +31,21 @@ const GIVEN = 'given';
 const COMPLETED = 'completed';
 const REWARD = 'reward';
 
+const NAME = () => t('Imp.name');
+
 export class Imp extends NPC {
   private seenBefore = false;
 
   constructor() {
     super();
-    this.name = 'ambitious imp';
+    this.nameText = NAME;
     this.spriteId = 'ImpSprite';
   }
 
   override act(): boolean {
     if (!ImpQuest.given && at(Dungeon.visible, this.pos)) {
       if (!this.seenBefore) {
-        this.yell(Utils.format(TXT_HEY, Dungeon.hero.className()));
+        this.yell(t('Imp.hey', { hero: Dungeon.hero.className() }));
       }
       this.seenBefore = true;
     } else {
@@ -91,7 +62,7 @@ export class Imp extends NPC {
   }
 
   override defenseVerb(): string {
-    return 'evaded';
+    return t('Imp.defenseVerb');
   }
 
   override damage(_dmg: number, _src: object): void {
@@ -117,10 +88,10 @@ export class Imp extends NPC {
       ) {
         this.offerReward(tokens);
       } else {
-        this.tell(ImpQuest.alternative ? TXT_MONKS2 : TXT_GOLEMS2, Dungeon.hero.className());
+        this.tell(ImpQuest.alternative ? t('Imp.monks2') : t('Imp.golems2'));
       }
     } else {
-      this.tell(ImpQuest.alternative ? TXT_MONKS1 : TXT_GOLEMS1);
+      this.tell(ImpQuest.alternative ? t('Imp.monks1') : t('Imp.golems1'));
       ImpQuest.given = true;
       ImpQuest.completed = false;
 
@@ -128,13 +99,13 @@ export class Imp extends NPC {
     }
   }
 
-  private tell(format: string, ...args: FormatArgument[]): void {
+  private tell(text: string): void {
     ask(
       {
         kind: 'dialog',
         icon: { char: this.look() },
         title: Utils.capitalize(this.name),
-        text: Utils.format(format, ...args),
+        text,
         options: [],
         closable: true,
       },
@@ -151,8 +122,8 @@ export class Imp extends NPC {
         kind: 'dialog',
         icon: { item: { image: tokens.image(), glowing: null } },
         title: Utils.capitalize(tokens.name()),
-        text: TXT_MESSAGE,
-        options: [{ label: TXT_REWARD, enabled: true }],
+        text: t('Imp.message'),
+        options: [{ label: t('Imp.reward'), enabled: true }],
         closable: true,
       },
       (answer) => {
@@ -164,17 +135,14 @@ export class Imp extends NPC {
   }
 
   flee(): void {
-    this.yell(Utils.format(TXT_CYA, Dungeon.hero.className()));
+    this.yell(t('Imp.cya', { hero: Dungeon.hero.className() }));
 
     this.destroy();
     this.sprite.die();
   }
 
   override description(): string {
-    return (
-      'Imps are lesser demons. They are notable for neither their strength nor their magic talent, ' +
-      'but they are quite smart and sociable. Many imps prefer to live among non-demons.'
-    );
+    return t('Imp.desc');
   }
 }
 

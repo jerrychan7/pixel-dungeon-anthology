@@ -1,0 +1,46 @@
+// 类编号 → 当前语言的怪物名，给读排行榜记录这类手里只有编号、没有对象的地方用。新写的。
+// 矮人国王和几个首领回到浅层时叫另一个名字，编号相同，这里给的是本来的名字。
+
+import { t } from '@logic/actors/mobs/i18n';
+import { t as npcText } from '@logic/actors/mobs/npcs/i18n';
+
+export const MOB_NAMES: ReadonlyMap<string, () => string> = new Map([
+  ['actors.mobs.Acidic', () => t('Acidic.name')],
+  ['actors.mobs.Albino', () => t('Albino.name')],
+  ['actors.mobs.Bandit', () => t('Bandit.name')],
+  ['actors.mobs.Bat', () => t('Bat.name')],
+  ['actors.mobs.Brute', () => t('Brute.name')],
+  ['actors.mobs.Crab', () => t('Crab.name')],
+  ['actors.mobs.CursePersonification', () => t('CursePersonification.name')],
+  ['actors.mobs.DM300', () => t('DM300.name')],
+  ['actors.mobs.Elemental', () => t('Elemental.name')],
+  ['actors.mobs.Eye', () => t('Eye.name')],
+  ['actors.mobs.FetidRat', () => t('FetidRat.name')],
+  ['actors.mobs.Gnoll', () => t('Gnoll.name')],
+  ['actors.mobs.Golem', () => t('Golem.name')],
+  ['actors.mobs.Goo', () => t('Goo.name')],
+  ['actors.mobs.King', () => t('King.name')],
+  ['actors.mobs.King.Undead', () => t('Undead.name')],
+  ['actors.mobs.Mimic', () => t('Mimic.name')],
+  ['actors.mobs.Monk', () => t('Monk.name')],
+  ['actors.mobs.Piranha', () => t('Piranha.name')],
+  ['actors.mobs.Rat', () => t('Rat.name')],
+  ['actors.mobs.Scorpio', () => t('Scorpio.name')],
+  ['actors.mobs.Senior', () => t('Senior.name')],
+  ['actors.mobs.Shaman', () => t('Shaman.name')],
+  ['actors.mobs.Shielded', () => t('Shielded.name')],
+  ['actors.mobs.Skeleton', () => t('Skeleton.name')],
+  ['actors.mobs.Spinner', () => t('Spinner.name')],
+  ['actors.mobs.Statue', () => t('Statue.name')],
+  ['actors.mobs.Succubus', () => t('Succubus.name')],
+  ['actors.mobs.Swarm', () => t('Swarm.name')],
+  ['actors.mobs.Tengu', () => t('Tengu.name')],
+  ['actors.mobs.Thief', () => t('Thief.name')],
+  ['actors.mobs.Warlock', () => t('Warlock.name')],
+  ['actors.mobs.Wraith', () => t('Wraith.name')],
+  ['actors.mobs.Yog', () => t('Yog.name')],
+  ['actors.mobs.Yog.BurningFist', () => t('BurningFist.name')],
+  ['actors.mobs.Yog.Larva', () => t('Larva.name')],
+  ['actors.mobs.Yog.RottingFist', () => t('RottingFist.name')],
+  ['actors.mobs.npcs.Bee', () => npcText('Bee.name')],
+]);

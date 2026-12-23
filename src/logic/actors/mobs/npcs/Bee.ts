@@ -1,6 +1,8 @@
 // 对应 [Bee.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/npcs/Bee.java#Bee,level,LEVEL,storeInBundle,restoreFromBundle,spawn,attackSkill,damageRoll,attackProc,act,chooseEnemy,description,interact,IMMUNITIES,immunities,Wandering,status)。
 // 原版的内部类 Wandering 在这里叫 BeeWandering。
 
+import { t as mobText } from '@logic/actors/mobs/i18n';
+import { t } from '@logic/actors/mobs/npcs/i18n';
 import type { AiState } from '@logic/actors/mobs/AiState';
 import type { Mob } from '@logic/actors/mobs/Mob';
 import type { Bundle } from '@logic/Bundlable';
@@ -13,18 +15,19 @@ import { Dungeon } from '@logic/Dungeon';
 import { LevelGrid } from '@logic/levels/LevelGrid';
 import { Random } from '@logic/outside';
 import { at, present } from '@shared/at';
-import { Utils } from '@shared/Utils';
 
 const LEVEL = 'level';
 
 const IMMUNITIES = classSet(() => [Poison]);
+
+const NAME = () => t('Bee.name');
 
 export class Bee extends NPC {
   private level = 0;
 
   constructor() {
     super();
-    this.name = 'golden bee';
+    this.nameText = NAME;
     this.spriteId = 'BeeSprite';
 
     this.viewDistance = 4;
@@ -94,10 +97,7 @@ export class Bee extends NPC {
   }
 
   override description(): string {
-    return (
-      'Despite their small size, golden bees tend ' +
-      "to protect their master fiercely. They don't live long though."
-    );
+    return t('Bee.desc');
   }
 
   // 和英雄换位，几行的先后不能换，原因见 MirrorImage.interact。
@@ -151,6 +151,6 @@ export class BeeWandering implements AiState {
   }
 
   status(): string {
-    return Utils.format('This %s is wandering', this.bee.name);
+    return mobText('Wandering.status', { name: this.bee.name });
   }
 }

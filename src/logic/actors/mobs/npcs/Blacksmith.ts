@@ -1,6 +1,7 @@
 // 对应 [Blacksmith.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/npcs/Blacksmith.java#Blacksmith,TXT_GOLD_1,TXT_BLOOD_1,TXT2,TXT3,TXT4,TXT_COMPLETED,TXT_GET_LOST,TXT_LOOKS_BETTER,act,interact,tell,verify,upgrade,defenseSkill,damage,add,reset,description,Quest,spawned,alternative,given,completed,reforged,NODE,SPAWNED,ALTERNATIVE,GIVEN,COMPLETED,REFORGED,storeInBundle,restoreFromBundle,spawn)。
 // 原版的内部类 Quest 在这里叫 BlacksmithQuest。选两件物品的窗口归界面，点重铸以后的规则见 [WndBlacksmith.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBlacksmith.java#WndBlacksmith:93-99)。
 
+import { t } from '@logic/actors/mobs/npcs/i18n';
 import { t as heroText } from '@logic/actors/hero/i18n';
 import type { Buff } from '@logic/actors/buffs/Buff';
 import type { Bundle } from '@logic/Bundlable';
@@ -25,28 +26,12 @@ import { Assets } from '@content/Assets';
 import { present } from '@shared/at';
 import { Utils } from '@shared/Utils';
 
-const TXT_GOLD_1 =
-  'Hey human! Wanna be useful, eh? Take dis pickaxe and mine me some _dark gold ore_, _15 pieces_ should be enough. ' +
-  'What do you mean, how am I gonna pay? You greedy...\n' +
-  "Ok, ok, I don't have money to pay, but I can do some smithin' for you. Consider yourself lucky, " +
-  "I'm the only blacksmith around.";
-const TXT_BLOOD_1 =
-  "Hey human! Wanna be useful, eh? Take dis pickaxe and _kill a bat_ wit' it, I need its blood on the head. " +
-  'What do you mean, how am I gonna pay? You greedy...\n' +
-  "Ok, ok, I don't have money to pay, but I can do some smithin' for you. Consider yourself lucky, " +
-  "I'm the only blacksmith around.";
-const TXT2 = "Are you kiddin' me? Where is my pickaxe?!";
-const TXT3 = 'Dark gold ore. 15 pieces. Seriously, is it dat hard?';
-const TXT4 = 'I said I need bat blood on the pickaxe. Chop chop!';
-const TXT_COMPLETED = 'Oh, you have returned... Better late dan never.';
-const TXT_GET_LOST = "I'm busy. Get lost!";
-
-const TXT_LOOKS_BETTER = 'your %s certainly looks better now';
+const NAME = () => t('Blacksmith.name');
 
 export class Blacksmith extends NPC {
   constructor() {
     super();
-    this.name = 'troll blacksmith';
+    this.nameText = NAME;
     this.spriteId = 'BlacksmithSprite';
   }
 
@@ -59,9 +44,12 @@ export class Blacksmith extends NPC {
     this.sprite.turnTo(this.pos, Dungeon.hero.pos);
 
     if (!BlacksmithQuest.given) {
-      this.tell(BlacksmithQuest.alternative ? TXT_BLOOD_1 : TXT_GOLD_1, () => {
-        BlacksmithQuest.accept();
-      });
+      this.tell(
+        BlacksmithQuest.alternative ? t('Blacksmith.blood1') : t('Blacksmith.gold1'),
+        () => {
+          BlacksmithQuest.accept();
+        },
+      );
 
       // 不等玩家关掉窗口。
       Journal.add(JournalFeature.TROLL);
@@ -70,7 +58,7 @@ export class Blacksmith extends NPC {
     } else if (!BlacksmithQuest.reforged) {
       this.askToReforge();
     } else {
-      this.tell(TXT_GET_LOST);
+      this.tell(t('Blacksmith.getLost'));
     }
   }
 
@@ -81,9 +69,9 @@ export class Blacksmith extends NPC {
 
     if (BlacksmithQuest.alternative) {
       if (pick === null) {
-        this.tell(TXT2);
+        this.tell(t('Blacksmith.noPickaxe'));
       } else if (!pick.bloodStained) {
-        this.tell(TXT4);
+        this.tell(t('Blacksmith.blood2'));
       } else {
         this.takePickaxe(pick);
         this.complete();
@@ -91,9 +79,9 @@ export class Blacksmith extends NPC {
     } else {
       const gold = hero.belongings.getItem(DarkGold);
       if (pick === null) {
-        this.tell(TXT2);
+        this.tell(t('Blacksmith.noPickaxe'));
       } else if (gold === null || gold.quantity() < 15) {
-        this.tell(TXT3);
+        this.tell(t('Blacksmith.gold2'));
       } else {
         this.takePickaxe(pick);
         // 超过 15 块的也全部拿走。
@@ -112,7 +100,7 @@ export class Blacksmith extends NPC {
   }
 
   private complete(): void {
-    this.tell(TXT_COMPLETED);
+    this.tell(t('Blacksmith.completed'));
 
     BlacksmithQuest.completed = true;
     BlacksmithQuest.reforged = false;
@@ -151,27 +139,27 @@ export class Blacksmith extends NPC {
   // 两件物品能不能重铸：不能时返回原因，能时返回 null。
   static verify(item1: Item, item2: Item): string | null {
     if (item1 === item2) {
-      return 'Select 2 different items, not the same item twice!';
+      return t('Blacksmith.differentItems');
     }
 
     if (item1.constructor !== item2.constructor) {
-      return 'Select 2 items of the same type!';
+      return t('Blacksmith.sameType');
     }
 
     if (!item1.isIdentified() || !item2.isIdentified()) {
-      return "I need to know what I'm working with, identify them first!";
+      return t('Blacksmith.identify');
     }
 
     if (item1.cursed || item2.cursed) {
-      return "I don't work with cursed items!";
+      return t('Blacksmith.cursed');
     }
 
     if (item1.level() < 0 || item2.level() < 0) {
-      return "It's a junk, the quality is too poor!";
+      return t('Blacksmith.junk');
     }
 
     if (!item1.isUpgradable() || !item2.isUpgradable()) {
-      return "I can't reforge these items!";
+      return t('Blacksmith.cannotReforge');
     }
 
     return null;
@@ -190,7 +178,7 @@ export class Blacksmith extends NPC {
       equipable(first).doUnequip(hero, true);
     }
     first.upgrade();
-    GLog.p(TXT_LOOKS_BETTER, first.name());
+    GLog.p(t('Blacksmith.looksBetter', { item: first.name() }));
     hero.spendAndNext(2);
     Badges.validateItemLevelAquired(first);
 
@@ -221,10 +209,7 @@ export class Blacksmith extends NPC {
   }
 
   override description(): string {
-    return (
-      'This troll blacksmith looks like all trolls look: he is tall and lean, and his skin resembles stone ' +
-      'in both color and texture. The troll blacksmith is tinkering with unproportionally small tools.'
-    );
+    return t('Blacksmith.desc');
   }
 }
 

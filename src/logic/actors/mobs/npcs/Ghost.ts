@@ -2,6 +2,7 @@
 // 原版的 QuestHandler 是抽象类，三个任务各是一个匿名子类；这里每个任务一个 interact 函数。提前加载声音由画面做。
 // 对应 [WndSadGhost.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndSadGhost.java#ghost,questItem)。
 
+import { t } from '@logic/actors/mobs/npcs/i18n';
 import { t as heroText } from '@logic/actors/hero/i18n';
 import type { Buff } from '@logic/actors/buffs/Buff';
 import type { Char } from '@logic/actors/Char';
@@ -38,10 +39,12 @@ import { Utils } from '@shared/Utils';
 
 const IMMUNITIES = classSet(() => [Paralysis, Roots]);
 
+const NAME = () => t('Ghost.name');
+
 export class Ghost extends NPC {
   constructor() {
     super();
-    this.name = 'sad ghost';
+    this.nameText = NAME;
     this.spriteId = 'GhostSprite';
 
     this.flying = true;
@@ -54,7 +57,7 @@ export class Ghost extends NPC {
   }
 
   override defenseVerb(): string {
-    return 'evaded';
+    return t('Ghost.defenseVerb');
   }
 
   override speed(): number {
@@ -85,10 +88,7 @@ export class Ghost extends NPC {
   }
 
   override description(): string {
-    return (
-      'The ghost is barely visible. It looks like a shapeless ' +
-      'spot of faint light with a sorrowful face.'
-    );
+    return t('Ghost.desc');
   }
 
   override immunities(): ReadonlySet<unknown> {
@@ -133,45 +133,6 @@ const DEPTH = 'depth';
 const WEAPON = 'weapon';
 const ARMOR = 'armor';
 
-const TXT_ROSE1 =
-  'Hello adventurer... Once I was like you - strong and confident... ' +
-  "And now I'm dead... But I can't leave this place... Not until I have my _dried rose_... " +
-  "It's very important to me... Some monster stole it from my body...";
-
-const TXT_ROSE2 = 'Please... Help me... _Find the rose_...';
-
-const TXT_ROSE3 =
-  'Yes! Yes!!! This is it! Please give it to me! ' +
-  'And you can take one of these items, maybe they ' +
-  'will be useful to you in your journey...';
-
-const TXT_RAT1 =
-  'Hello adventurer... Once I was like you - strong and confident... ' +
-  "And now I'm dead... But I can't leave this place... Not until I have my revenge... " +
-  'Slay the _fetid rat_, that has taken my life...';
-
-const TXT_RAT2 = 'Please... Help me... _Slay the abomination_...';
-
-const TXT_RAT3 =
-  'Yes! The ugly creature is slain and I can finally rest... ' +
-  'Please take one of these items, maybe they ' +
-  'will be useful to you in your journey...';
-
-const TXT_CURSE1 =
-  'Hello adventurer... Once I was like you - strong and confident... ' +
-  "And now I'm dead... But I can't leave this place, as I am bound by a horrid curse... " +
-  'Please... Help me... _Destroy the curse_...';
-const TXT_CURSE2 =
-  'Thank you, %s! The curse is broken and I can finally rest... ' +
-  'Please take one of these items, maybe they ' +
-  'will be useful to you in your journey...';
-
-const TXT_YES = 'Yes, I will do it for you';
-const TXT_NO = "No, I can't help you";
-
-const TXT_WEAPON = "Ghost's weapon";
-const TXT_ARMOR = "Ghost's armor";
-
 // 原版的 new WndQuest(ghost, text, options)。没有选就关掉时 onSelect 不执行。
 function talk(
   ghost: Ghost,
@@ -201,7 +162,7 @@ function talk(
 }
 
 function askForReward(ghost: Ghost, questItem: Item | null, text: string): void {
-  talk(ghost, text, [TXT_WEAPON, TXT_ARMOR], (index) => {
+  talk(ghost, text, [t('Ghost.weapon'), t('Ghost.armor')], (index) => {
     GhostQuest.takeReward(ghost, questItem, index);
   });
 }
@@ -255,9 +216,9 @@ function interactAboutItem(
 
 function interactAboutCurse(ghost: Ghost): void {
   if (GhostQuest.given) {
-    askForReward(ghost, null, Utils.format(TXT_CURSE2, Dungeon.hero.className()));
+    askForReward(ghost, null, t('Ghost.curse2', { hero: Dungeon.hero.className() }));
   } else {
-    talk(ghost, TXT_CURSE1, [TXT_YES, TXT_NO], (index) => {
+    talk(ghost, t('Ghost.curse1'), [t('Ghost.yes'), t('Ghost.no')], (index) => {
       if (index === 0) {
         GhostQuest.acceptCurse(ghost);
       } else {
@@ -440,10 +401,10 @@ export class GhostQuest {
   static interact(ghost: Ghost): void {
     switch (GhostQuest.type) {
       case GhostQuestType.ROSE:
-        interactAboutItem(ghost, DriedRose, [TXT_ROSE1, TXT_ROSE2, TXT_ROSE3]);
+        interactAboutItem(ghost, DriedRose, [t('Ghost.rose1'), t('Ghost.rose2'), t('Ghost.rose3')]);
         break;
       case GhostQuestType.RAT:
-        interactAboutItem(ghost, RatSkull, [TXT_RAT1, TXT_RAT2, TXT_RAT3]);
+        interactAboutItem(ghost, RatSkull, [t('Ghost.rat1'), t('Ghost.rat2'), t('Ghost.rat3')]);
         break;
       case GhostQuestType.CURSE:
         interactAboutCurse(ghost);
@@ -468,7 +429,7 @@ export class GhostQuest {
       Dungeon.level.drop(reward, ghost.pos).dropped();
     }
 
-    ghost.yell('Farewell, adventurer!');
+    ghost.yell(t('Ghost.farewell'));
     ghost.die(null);
 
     GhostQuest.complete();

@@ -1,6 +1,7 @@
 // 对应 [MirrorImage.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/npcs/MirrorImage.java#MirrorImage,tier,attack,damage,TIER,ATTACK,DAMAGE,storeInBundle,restoreFromBundle,duplicate,attackSkill,damageRoll,attackProc,chooseEnemy,description,sprite,interact,IMMUNITIES,immunities)。
 // 原版的 sprite() 造图，这里叫 look()，只返回查图要用的数据。
 
+import { t } from '@logic/actors/mobs/npcs/i18n';
 import type { Hero } from '@logic/actors/hero/Hero';
 import type { Mob } from '@logic/actors/mobs/Mob';
 import type { Bundle } from '@logic/Bundlable';
@@ -21,6 +22,8 @@ const DAMAGE = 'damage';
 
 const IMMUNITIES = classSet(() => [ToxicGas, Burning]);
 
+const NAME = () => t('MirrorImage.name');
+
 export class MirrorImage extends NPC {
   tier = 0;
 
@@ -29,7 +32,7 @@ export class MirrorImage extends NPC {
 
   constructor() {
     super();
-    this.name = 'mirror image';
+    this.nameText = NAME;
     this.spriteId = 'MirrorSprite';
 
     this.state = this.HUNTING;
@@ -90,9 +93,7 @@ export class MirrorImage extends NPC {
   }
 
   override description(): string {
-    return (
-      'This illusion bears a close resemblance to you, ' + "but it's paler and twitches a little."
-    );
+    return t('MirrorImage.desc');
   }
 
   override look(): CharLook {

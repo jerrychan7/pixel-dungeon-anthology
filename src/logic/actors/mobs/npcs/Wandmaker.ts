@@ -2,6 +2,7 @@
 // 原版的内部类 Quest 在这里叫 WandmakerQuest，Quest.Type 叫 WandmakerQuestType。
 // 对应 [WndWandmaker.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndWandmaker.java#wandmaker,questItem)。
 
+import { t } from '@logic/actors/mobs/npcs/i18n';
 import { t as heroText } from '@logic/actors/hero/i18n';
 import type { Buff } from '@logic/actors/buffs/Buff';
 import type { Bundle } from '@logic/Bundlable';
@@ -38,18 +39,12 @@ import { onReset } from '@logic/reset';
 import { at, present } from '@shared/at';
 import { Utils } from '@shared/Utils';
 
-const TXT_MESSAGE =
-  "Oh, I see you have succeeded! I do hope it hasn't troubled you too much. " +
-  'As I promised, you can choose one of my high quality wands.';
-const TXT_BATTLE = 'Battle wand';
-const TXT_NON_BATTLE = 'Non-battle wand';
-
-const TXT_FARAWELL = 'Good luck in your quest, %s!';
+const NAME = () => t('Wandmaker.name');
 
 export class Wandmaker extends NPC {
   constructor() {
     super();
-    this.name = 'old wandmaker';
+    this.nameText = NAME;
     this.spriteId = 'WandmakerSprite';
   }
 
@@ -63,7 +58,7 @@ export class Wandmaker extends NPC {
   }
 
   override defenseVerb(): string {
-    return 'absorbed';
+    return t('Wandmaker.defenseVerb');
   }
 
   override damage(_dmg: number, _src: object): void {
@@ -86,12 +81,12 @@ export class Wandmaker extends NPC {
     if (WandmakerQuest.given) {
       const item = handler.checkItem();
       if (item === null) {
-        this.tell(Utils.format(handler.txtQuest2, Dungeon.hero.className()));
+        this.tell(handler.txtQuest2(Dungeon.hero.className()));
       } else {
         this.askForReward(item);
       }
     } else {
-      this.tell(handler.txtQuest1);
+      this.tell(handler.txtQuest1());
       // 不等玩家关掉窗口就算接下，和铁匠不同。
       WandmakerQuest.given = true;
 
@@ -121,10 +116,10 @@ export class Wandmaker extends NPC {
         kind: 'dialog',
         icon: { char: this.look() },
         title: Utils.capitalize(this.name),
-        text: TXT_MESSAGE,
+        text: t('Wandmaker.message'),
         options: [
-          { label: TXT_BATTLE, enabled: true },
-          { label: TXT_NON_BATTLE, enabled: true },
+          { label: t('Wandmaker.battle'), enabled: true },
+          { label: t('Wandmaker.nonBattle'), enabled: true },
         ],
         closable: true,
       },
@@ -141,10 +136,7 @@ export class Wandmaker extends NPC {
   }
 
   override description(): string {
-    return (
-      'This old but hale gentleman wears a slightly confused ' +
-      'expression. He is protected by a magic shield.'
-    );
+    return t('Wandmaker.desc');
   }
 }
 
@@ -295,7 +287,7 @@ export class WandmakerQuest {
       Dungeon.level.drop(reward, wandmaker.pos).dropped();
     }
 
-    wandmaker.yell(Utils.format(TXT_FARAWELL, hero.className()));
+    wandmaker.yell(t('Wandmaker.farewell', { hero: hero.className() }));
     wandmaker.destroy();
 
     wandmaker.sprite.die();
@@ -343,8 +335,8 @@ function randomWand(kinds: readonly (new () => Wand)[]): Wand {
 
 // 每种任务的两段话，怎样找任务物品，怎样把任务物品放进关卡。
 interface QuestHandler {
-  readonly txtQuest1: string;
-  readonly txtQuest2: string;
+  txtQuest1(): string;
+  txtQuest2(hero: string): string;
   checkItem(): Item | null;
   placeItem(): void;
 }
@@ -359,12 +351,8 @@ function cellWithoutHeap(): number {
 }
 
 const berryQuest: QuestHandler = {
-  txtQuest1:
-    'Oh, what a pleasant surprise to meet a decent person in such place! I came here for a rare ingredient - ' +
-    "a _Rotberry seed_. Being a magic user, I'm quite able to defend myself against local monsters, " +
-    "but I'm getting lost in no time, it's very embarrassing. Probably you could help me? I would be " +
-    'happy to pay for your service with one of my best wands.',
-  txtQuest2: "Any luck with a _Rotberry seed_, %s? No? Don't worry, I'm not in a hurry.",
+  txtQuest1: () => t('Wandmaker.berry1'),
+  txtQuest2: (hero) => t('Wandmaker.berry2', { hero }),
 
   checkItem() {
     return Dungeon.hero.belongings.getItem(RotberrySeed);
@@ -376,12 +364,8 @@ const berryQuest: QuestHandler = {
 };
 
 const dustQuest: QuestHandler = {
-  txtQuest1:
-    'Oh, what a pleasant surprise to meet a decent person in such place! I came here for a rare ingredient - ' +
-    '_corpse dust_. It can be gathered from skeletal remains and there is an ample number of them in the dungeon. ' +
-    "Being a magic user, I'm quite able to defend myself against local monsters, but I'm getting lost in no time, " +
-    "it's very embarrassing. Probably you could help me? I would be happy to pay for your service with one of my best wands.",
-  txtQuest2: 'Any luck with _corpse dust_, %s? Bone piles are the most obvious places to look.',
+  txtQuest1: () => t('Wandmaker.dust1'),
+  txtQuest2: (hero) => t('Wandmaker.dust2', { hero }),
 
   checkItem() {
     return Dungeon.hero.belongings.getItem(CorpseDust);
@@ -406,13 +390,8 @@ const dustQuest: QuestHandler = {
 };
 
 const fishQuest: QuestHandler = {
-  txtQuest1:
-    'Oh, what a pleasant surprise to meet a decent person in such place! I came here for a rare ingredient: ' +
-    "a _phantom fish_. You can catch it with your bare hands, but it's very hard to notice in the water. " +
-    "Being a magic user, I'm quite able to defend myself against local monsters, but I'm getting lost in no time, " +
-    "it's very embarrassing. Probably you could help me? I would be happy to pay for your service with one of my best wands.",
-  txtQuest2:
-    'Any luck with a _phantom fish_, %s? You may want to try searching for it in one of the local pools.',
+  txtQuest1: () => t('Wandmaker.fish1'),
+  txtQuest2: (hero) => t('Wandmaker.fish2', { hero }),
 
   checkItem() {
     return Dungeon.hero.belongings.getItem(PhantomFish);

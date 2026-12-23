@@ -2,6 +2,7 @@
 // sell 和 itemSelector 是选物品、再打开交易窗口，写在 trade.ts 的 askToSell 里，这里只调用它。
 // 有子类，是底层文件。
 
+import { t } from '@logic/actors/mobs/npcs/i18n';
 import type { Buff } from '@logic/actors/buffs/Buff';
 import { NPC } from '@logic/actors/mobs/npcs/NPC';
 import { Actor } from '@logic/actors/Actor';
@@ -10,10 +11,12 @@ import { HeapType } from '@logic/items/HeapType';
 import { askToSell } from '@logic/items/trade';
 import { notify } from '@logic/outside';
 
+const NAME = () => t('Shopkeeper.name');
+
 export class Shopkeeper extends NPC {
   constructor() {
     super();
-    this.name = 'shopkeeper';
+    this.nameText = NAME;
     this.spriteId = 'ShopkeeperSprite';
   }
 
@@ -72,10 +75,7 @@ export class Shopkeeper extends NPC {
   }
 
   override description(): string {
-    return (
-      'This stout guy looks more appropriate for a trade district in some large city ' +
-      'than for a dungeon. His prices explain why he prefers to do business here.'
-    );
+    return t('Shopkeeper.desc');
   }
 
   override interact(): void {
