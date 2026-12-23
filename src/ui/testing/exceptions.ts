@@ -1,13 +1,13 @@
 // 通用检查报出来、但本来就该这样的地方。是毛病的要修，不往这里加。
 // 每一条写到具体的屏、尺寸、语言、元素，被盖住的还要写盖住它的是什么。新写的。
 
-import type { LanguageCode } from '@shared/languages';
 import type { CheckName, Problem } from './checks';
+import { RTL_LANGUAGES, type TestedLanguage } from './env';
 
 export interface Where {
   readonly screen: string;
   readonly size: string;
-  readonly code: LanguageCode;
+  readonly code: TestedLanguage;
 }
 
 interface Exception {
@@ -15,7 +15,7 @@ interface Exception {
   readonly screens: readonly string[];
   readonly sizes: readonly string[];
   /** 'any' 只给和文字无关的装饰图 */
-  readonly codes: readonly LanguageCode[] | 'any';
+  readonly codes: readonly TestedLanguage[] | 'any';
   /** 出问题的元素要匹配的 CSS 选择器 */
   readonly element: string;
   /** 元素上的文字 */
@@ -31,6 +31,15 @@ const PHONES = ['320×568@2', '390×844@3'];
 const TITLE_SCREENS = ['标题页', '标题页加语言没载到的提示', '标题页加离开地牢带回的话'];
 
 const EXCEPTIONS: readonly Exception[] = [
+  {
+    check: 'text',
+    screens: ['排行榜里的数据页', '排行榜里的物品页', '排行榜里的徽章页'],
+    sizes: PHONES,
+    codes: ['mirror-rtl'],
+    element: 'button.pd-tab',
+    reason:
+      '测试语言在英文两边加方括号，长出四个字符，标签放不下；从左往右排也一样伸出去，和方向无关。',
+  },
   {
     check: 'covered',
     screens: ['地牢界面加选格子的提示'],
@@ -57,6 +66,8 @@ const EXCEPTIONS: readonly Exception[] = [
       'tr',
       'uk',
       'vi',
+      // 从右往左时两者一起换到左边。
+      ...RTL_LANGUAGES,
     ],
     element: 'button.pd-tag:has(.pd-tag-target)',
     by: '.pd-toast',

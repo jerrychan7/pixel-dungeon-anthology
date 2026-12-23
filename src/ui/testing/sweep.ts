@@ -2,9 +2,8 @@
 // 哪种屏幕由 vite.config.ts 的测试项目给，每种屏幕一个项目，几个项目同时跑。
 
 import { expect, inject, test } from 'vitest';
-import type { LanguageCode } from '@shared/languages';
 import type { Problem } from './checks';
-import { cleanUp, COMPLETE_LANGUAGES } from './env';
+import { cleanUp, COMPLETE_LANGUAGES, RTL_LANGUAGES, type TestedLanguage } from './env';
 import { unexpected } from './exceptions';
 import { COMPONENTS } from './components';
 import { SCREENS } from './screens';
@@ -23,11 +22,11 @@ const TIMEOUT = 180_000;
 /** 一种语言一个用例。prepare 在摆第一屏以前做这种语言要做的事。 */
 export function sweep(
   check: () => Problem[],
-  prepare: (code: LanguageCode) => Promise<void> = async () => {},
+  prepare: (code: TestedLanguage) => Promise<void> = async () => {},
 ): void {
   const viewport = inject('viewport');
   const size = sizeName(viewport);
-  test.each(COMPLETE_LANGUAGES)(
+  test.each([...COMPLETE_LANGUAGES, ...RTL_LANGUAGES])(
     `${size} %s`,
     async (code) => {
       await prepare(code);

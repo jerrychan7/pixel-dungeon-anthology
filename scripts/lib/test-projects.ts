@@ -63,7 +63,12 @@ const uiProjects = () => [
   uiProject('font', 'font', ['src/**/*.font.test.tsx'], VIEWPORTS[0]),
   // 扫全部页面和窗口。每种屏幕一个项目，它们同时跑。
   ...VIEWPORTS.flatMap((size) => [
-    uiProject(`layout ${sizeName(size)}`, 'ui', ['src/ui/testing/layout.sweep.tsx'], size),
+    uiProject(
+      `layout ${sizeName(size)}`,
+      'ui',
+      ['src/ui/testing/layout.sweep.tsx', 'src/ui/testing/mirror.sweep.tsx'],
+      size,
+    ),
     uiProject(`text ${sizeName(size)}`, 'font', ['src/ui/testing/text.sweep.tsx'], size),
   ]),
 ];
