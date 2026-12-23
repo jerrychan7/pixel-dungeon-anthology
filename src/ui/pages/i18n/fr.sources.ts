@@ -16,7 +16,16 @@ export default {
     own: '自译，未经母语者审校',
   },
   'AmuletScene.amulet': ['shattered', 'items.amulet.name'],
-  'AmuletScene.text': ['remixed', 'AmuletScene_Txt'],
+  'AmuletScene.text': {
+    from: ['remixed', 'AmuletScene_Txt'],
+    edits: [
+      [
+        's façons, votre vie sera changée à jamais et ce jeu prendra fin ici. A',
+        ' façon, votre vie sera changée à jamais et ce jeu prendra fin ici. À',
+      ],
+    ],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'AmuletScene.exit': ['shattered', 'scenes.amuletscene.exit'],
   'AmuletScene.stay': ['shattered', 'scenes.amuletscene.stay'],
   'BadgesScene.title': ['shattered', 'windows.wndjournal$badgestab.title_main_menu'],
@@ -29,12 +38,24 @@ export default {
   'InterlevelScene.loading': ['shattered', 'scenes.interlevelscene$mode.continue'],
   'InterlevelScene.resurrecting': ['shattered', 'scenes.interlevelscene$mode.resurrect'],
   'InterlevelScene.returning': ['shattered', 'scenes.interlevelscene$mode.return'],
-  'InterlevelScene.falling': ['shattered', 'scenes.interlevelscene$mode.fall'],
-  'InterlevelScene.fileNotFound': ['remixed', 'InterLevelScene_FileNotFound'],
+  'InterlevelScene.falling': {
+    from: ['shattered', 'scenes.interlevelscene$mode.fall'],
+    edits: [[' ', ' ']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
+  'InterlevelScene.fileNotFound': {
+    from: ['remixed', 'InterLevelScene_FileNotFound'],
+    edits: [['. Parce que voilà..', ', allez savoir pourquoi']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'InterlevelScene.error': ['remixed', 'InterLevelScene_ErrorGeneric'],
   'RankingsScene.title': ['remixed', 'RankingsScene_Title'],
   'RankingsScene.noGames': ['shattered', 'scenes.rankingsscene.no_games'],
-  'RankingsScene.total': ['shattered', 'scenes.rankingsscene.total'],
+  'RankingsScene.total': {
+    from: ['shattered', 'scenes.rankingsscene.total'],
+    edits: [['ées ', 'ées ']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'RankingsScene.noInfo': ['shattered', 'scenes.rankingsscene.no_info'],
   'RankingsScene.unreadable': {
     own: '自译，未经母语者审校',
@@ -54,11 +75,24 @@ export default {
   'StartScene.depthLevel': {
     own: '自译，未经母语者审校',
   },
-  'StartScene.really': ['remixed', 'StartScene_Really'],
+  'StartScene.really': {
+    from: ['remixed', 'StartScene_Really'],
+    edits: [
+      [
+        ' vous vraiment commencer une nouvelle partie ',
+        '-vous vraiment commencer une nouvelle partie ',
+      ],
+    ],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'StartScene.warning': ['remixed', 'StartScene_Warning'],
   'StartScene.yes': ['remixed', 'StartScene_Yes'],
   'StartScene.no': ['remixed', 'StartScene_No'],
-  'StartScene.winTheGame': ['remixed', 'StartScene_WinGame'],
+  'StartScene.winTheGame': {
+    from: ['remixed', 'StartScene_WinGame'],
+    edits: [['"Challenges"', '« Défis »']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'StartScene.damagedSave': {
     own: '自译，未经母语者审校',
   },

@@ -7,12 +7,12 @@ import type { Translation } from '@shared/i18n';
 export default {
   Char: {
     name: 'Monster',
-    youMissed: 'Dein Angriff ging ins Leere. {enemy}: {verb}',
-    smbMissed: '{attacker}: Angriff verfehlt. {enemy}: {verb}',
+    youMissed: 'Angriff erfolglos. {enemy}: {verb}',
+    smbMissed: '{attacker}: Angriff erfolglos. {enemy}: {verb}',
     outOfParalysis: '{name}: Der Schmerz hat die Lähmung gelöst',
-    hit: '{attacker} gegen {defender}: Treffer!',
+    hit: '{defender} getroffen! Angreifer: {attacker}',
     kill: '{name} hat dich getötet...',
-    defeat: 'Sieg: {attacker} gegen {defender}',
+    defeat: '{defender} besiegt! Sieger: {attacker}',
     dodged: 'ausgewichen',
     poisoned: 'vergiftet',
     amok: 'Amok',

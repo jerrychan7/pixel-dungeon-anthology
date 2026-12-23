@@ -19,7 +19,13 @@ export default {
   },
   'MeleeWeapon.damage': {
     from: ['remixed', 'MeleeWeapon_Info2a'],
-    reason: '只差引号和空白',
+    edits: [
+      [
+        'typische Schaden dieser Waffe sind %d Punkte pro Treffer.',
+        'durchschnittliche Schaden beträgt {damage} Punkte pro Treffer. ',
+      ],
+    ],
+    reason: '只差引号和空白；按评审意见订正拼写、标点、语法和误译',
   },
   'MeleeWeapon.typicalDamage': {
     own: '自译，未经母语者审校',
@@ -95,7 +101,11 @@ export default {
     reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
   },
   'Dagger.name': ['shattered', 'items.weapon.melee.dagger.name'],
-  'Dagger.info': ['remixed', 'Dagger_Info'],
+  'Dagger.info': {
+    from: ['remixed', 'Dagger_Info'],
+    edits: [['se', 'ser']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'Glaive.name': ['shattered', 'items.weapon.melee.glaive.name'],
   'Glaive.info': ['remixed', 'Glaive_Info'],
   'Knuckles.name': ['remixed', 'Knuckles_Name'],
@@ -106,7 +116,11 @@ export default {
   'Mace.info': ['remixed', 'Mace_Info'],
   'Quarterstaff.name': ['shattered', 'items.weapon.melee.quarterstaff.name'],
   'Quarterstaff.info': ['shattered', 'items.weapon.melee.quarterstaff.desc'],
-  'ShortSword.selectWeapon': ['remixed', 'ShortSword_Select'],
+  'ShortSword.selectWeapon': {
+    from: ['remixed', 'ShortSword_Select'],
+    edits: [['fe', 'fe,']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'ShortSword.reforged': {
     from: ['remixed', 'ShortSword_Reforged'],
     edits: [[' um dein %s zu verbessern', ', um eine Waffe zu verbessern: {item}']],

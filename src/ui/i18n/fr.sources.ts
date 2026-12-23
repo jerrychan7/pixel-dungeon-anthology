@@ -23,11 +23,13 @@ export default {
   'ActionLabel.moltenEarth': ['remixed', 'MageArmor_ACSpecial'],
   'ActionLabel.smokeBomb': {
     from: ['remixed', 'RogueArmor_ACSpecial'],
-    reason: '更高次序仓库里同一句英文用在别的东西上，不套用',
+    edits: [['ME', 'MÉ']],
+    reason: '更高次序仓库里同一句英文用在别的东西上，不套用；按评审意见订正拼写、标点、语法和误译',
   },
   'ActionLabel.heroicLeap': {
     from: ['remixed', 'WarriorArmor_ACSpecial'],
-    reason: '更高次序仓库里同一句英文用在别的东西上，不套用',
+    edits: [['EROI', 'ÉROÏ']],
+    reason: '更高次序仓库里同一句英文用在别的东西上，不套用；按评审意见订正拼写、标点、语法和误译',
   },
   'ActionLabel.open': ['remixed', 'Bag_ACOpen'],
   'ActionLabel.eat': ['shattered', 'items.food.food.ac_eat'],

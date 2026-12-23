@@ -11,7 +11,7 @@ export default {
     info: "Ce projectile de bois plat et incurvé reviendra dans la main de son lanceur une fois jeté sur l'ennemi.",
   },
   CurareDart: {
-    name: 'flèchette paralysante',
+    name: 'fléchette paralysante',
     info: 'Ces méchantes petites fléchettes font peu de dégâts, mais elles peuvent paralyser la cible et la laisser un moment impuissante et immobile.',
   },
   Dart: {
@@ -20,7 +20,7 @@ export default {
   },
   IncendiaryDart: {
     name: 'fléchette incendiaire',
-    info: 'Les pointes de chacune de ces flèchettes sont conçues pour se ficher dans la cible pendant que les composants instables explosent en flammes brillantes.',
+    info: 'Les pointes de chacune de ces fléchettes sont conçues pour se ficher dans la cible pendant que les composants instables explosent en flammes brillantes.',
   },
   Javelin: {
     name: 'javelot',
@@ -30,12 +30,12 @@ export default {
     title: 'Arme à distance',
     yes: 'Oui, je sais ce que je fais',
     no: "Non, j'ai changé d'avis",
-    sure: "Voulez vous vraiment vous en équiper en tant qu'arme de mêlée ?",
+    sure: "Voulez-vous vraiment l'équiper comme arme de mêlée ?",
     average: '\n\nLes dommages moyens de cette arme sont de {damage} points par coup. ',
     encumbered:
-      'Votre force insuffisante réduit la précision et la vitesse de vos attaques avec cette arme : {name}.',
-    strong: 'Votre excès de force augmente les dégâts de vos attaques avec cette arme : {name}.',
-    held: '\n\nVous tenez cette arme prête : {name}.',
+      'Votre force insuffisante réduit la précision et la vitesse de vos attaques avec cette arme : {name}.',
+    strong: 'Votre excès de force augmente les dégâts de vos attaques avec cette arme : {name}.',
+    held: '\n\nVous tenez cette arme prête : {name}.',
   },
   Shuriken: {
     name: 'shuriken',

@@ -43,12 +43,29 @@ export default {
     edits: [['z ', 'z-']],
     reason: '订正原译文的错误，按术语对照表统一',
   },
-  'WaterOfHealth.procced': ['shattered', 'actors.blobs.waterofhealth.procced'],
+  'WaterOfHealth.procced': {
+    from: ['shattered', 'actors.blobs.waterofhealth.procced'],
+    edits: [
+      [
+        'Alors que vous buvez une gorgée, vos blessures guérissent',
+        'En buvant une gorgée, vous sentez vos blessures guérir',
+      ],
+    ],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'WaterOfHealth.tileDesc': {
     from: ['remixed', 'WaterOfHealth_Info'],
     edits: [['z ', 'z-']],
     reason: '订正原译文的错误，按术语对照表统一',
   },
-  'WaterOfTransmutation.tileDesc': ['remixed', 'WaterOfTransmutation_Info'],
-  'Web.tileDesc': ['remixed', 'Web_Info'],
+  'WaterOfTransmutation.tileDesc': {
+    from: ['remixed', 'WaterOfTransmutation_Info'],
+    edits: [['z ', 'z-']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
+  'Web.tileDesc': {
+    from: ['remixed', 'Web_Info'],
+    edits: [['ci', 'ci.']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
 } satisfies TranslationSources<typeof en>;

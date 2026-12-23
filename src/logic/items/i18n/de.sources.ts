@@ -39,7 +39,11 @@ export default {
     ],
     reason: '订正原译文的错误，按术语对照表统一',
   },
-  'ArmorKit.selectArmor': ['remixed', 'ArmorKit_SelectArmor'],
+  'ArmorKit.selectArmor': {
+    from: ['remixed', 'ArmorKit_SelectArmor'],
+    edits: [['v', 'V']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'ArmorKit.upgraded': {
     from: ['remixed', 'ArmorKit_Upgraded'],
     edits: [
@@ -73,7 +77,11 @@ export default {
   'DewVial.full': ['remixed', 'DewVial_Full'],
   'DewVial.empty': ['remixed', 'DewVial_Empty'],
   'DewVial.name': ['remixed', 'DewVial_Name'],
-  'DewVial.info': ['remixed', 'DewVial_Info'],
+  'DewVial.info': {
+    from: ['remixed', 'DewVial_Info'],
+    edits: [['sie', 'ihn']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'Dewdrop.name': ['shattered', 'items.dewdrop.name'],
   'Dewdrop.info': ['remixed', 'Dewdrop_Info'],
   'EquipableItem.unequipCursed': {
@@ -154,7 +162,16 @@ export default {
     own: '自译，未经母语者审校',
   },
   'TomeOfMastery.name': ['remixed', 'TomeOfMastery_Name'],
-  'TomeOfMastery.info': ['remixed', 'TomeOfMastery_Info'],
+  'TomeOfMastery.info': {
+    from: ['remixed', 'TomeOfMastery_Info'],
+    edits: [
+      [
+        'getragene Lederbuch ist nicht sehr dick, aber du fühlst irgendwie, das du eine Menge davon erhalten kannst. Bedenke, dass es eine Weile dauert, bis du das Buch gelesen hast',
+        'abgenutzte Lederbuch ist nicht besonders dick, aber du spürst irgendwie, dass du viel daraus lernen kannst. Bedenke jedoch, dass das Lesen eine Weile dauern kann',
+      ],
+    ],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'TomeOfMastery.chosen': {
     from: ['remixed', 'TomeOfMastery_Choose'],
     edits: [['ich entschieden den Weg des %s einzuschlagen', 'einen Weg gewählt: {way}']],
@@ -185,7 +202,16 @@ export default {
     reason: '更高次序仓库里同一句英文用在别的东西上，不套用',
   },
   'Weightstone.name': ['remixed', 'Weightstone_Name'],
-  'Weightstone.info': ['remixed', 'Weightstone_Info'],
+  'Weightstone.info': {
+    from: ['remixed', 'Weightstone_Info'],
+    edits: [
+      [
+        'Du kannst den Gewichtsstein dazu verwenden, eine deiner Waffen zu verschnellern oder dessen',
+        'Mit einem Gewichtsstein kannst du deine Nahkampfwaffe ausbalancieren, um ihr Tempo oder ihre',
+      ],
+    ],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'Trade.sale': {
     own: '自译，未经母语者审校',
   },

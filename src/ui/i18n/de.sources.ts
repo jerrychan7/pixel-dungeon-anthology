@@ -5,7 +5,11 @@ import type { en } from './en';
 
 export default {
   'ActionLabel.drink': ['shattered', 'items.potions.potion.ac_drink'],
-  'ActionLabel.drop': ['shattered', 'items.item.ac_drop'],
+  'ActionLabel.drop': {
+    from: ['shattered', 'items.item.ac_drop'],
+    edits: [['FALLEN LASS', 'WEGLEG']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'ActionLabel.throw': ['shattered', 'items.item.ac_throw'],
   'ActionLabel.endTheGame': ['shattered', 'items.amulet.ac_end'],
   'ActionLabel.apply': ['remixed', 'ArmorKit_ACAplly'],
@@ -27,14 +31,19 @@ export default {
   },
   'ActionLabel.heroicLeap': {
     from: ['remixed', 'WarriorArmor_ACSpecial'],
-    reason: '更高次序仓库里同一句英文用在别的东西上，不套用',
+    edits: [['HAFTER ', '']],
+    reason: '更高次序仓库里同一句英文用在别的东西上，不套用；按评审意见订正拼写、标点、语法和误译',
   },
   'ActionLabel.open': ['remixed', 'Bag_ACOpen'],
   'ActionLabel.eat': ['shattered', 'items.food.food.ac_eat'],
   'ActionLabel.mine': ['remixed', 'Pickaxe_ACMine'],
   'ActionLabel.zap': ['shattered', 'items.wands.wand.ac_zap'],
   'ActionLabel.disenchant': ['remixed', 'WandOfMagicMissile_ACDisenchant'],
-  'ActionLabel.reforge': ['remixed', 'ShortSword_ACReforge'],
+  'ActionLabel.reforge': {
+    from: ['remixed', 'ShortSword_ACReforge'],
+    edits: [['WIEDERVERWERT', 'UMSCHMIED']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'ActionLabel.plant': ['shattered', 'plants.plant$seed.ac_plant'],
   'About.sourceCode': {
     own: '自译，未经母语者审校',

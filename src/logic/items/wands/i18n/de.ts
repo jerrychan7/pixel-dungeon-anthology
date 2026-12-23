@@ -12,9 +12,9 @@ export default {
       'Wenn dieser Zauberstab im Nahkampf benutzt wird, macht diese Waffe im Durchschnitt {damage} Punkte Schaden pro Treffer.',
     weapon: 'Du kannst diesen Zauberstab als Nahkampfwaffe benutzen.',
     fizzles: 'Dein Zauberstab funkelt nur, seine Ladungen sind wohl verbraucht.',
-    selfTarget: 'Du kannst dich selber nicht als Ziel bestimmen.',
+    selfTarget: 'Du kannst dich selbst nicht als Ziel bestimmen.',
     identify: 'Du bist nun vertraut genug mit diesem Gegenstand: {item}.',
-    prompt: 'Entscheide wohin du schießen möchtest',
+    prompt: 'Wähle die Schussrichtung',
     broken: '{item} (kaputt)',
     unknownName: '{wood}-Zauberstab',
     woods: {
@@ -40,7 +40,7 @@ export default {
   WandOfAvalanche: {
     name: 'Zauberstab der Lawine',
     killed: 'Du hast dich mit deinem eigenen Zauberstab der Lawine getötet...',
-    info: 'Wenn eine Ladung dieses Zauberstabs auf eine Wand trifft (oder ein anderes Hinderniss), entsteht eine Felslawine die allen Kreaturen im Effektbereich Schaden zufügt und betäubt.',
+    info: 'Wenn eine Ladung dieses Zauberstabs auf eine Wand trifft (oder ein anderes Hindernis), entsteht eine Felslawine, die allen Kreaturen im Effektbereich Schaden zufügt und sie betäubt.',
   },
   WandOfBlink: {
     name: 'Zauberstab des Blinzelns',
@@ -68,11 +68,11 @@ export default {
   },
   WandOfLightning: {
     name: 'Zauberstab des Blitzschlags',
-    killed: 'Du hast dich mithilfe deines Zauberstab des Blitzschlags selbst getötet...',
+    killed: 'Du hast dich mit deinem eigenen Zauberstab des Blitzschlags getötet...',
     info: 'Dieser Zauberstab beschwört tödliche Lichtbögen, die mehreren nah beieinander stehenden Wesen Schaden zufügen.',
   },
   WandOfMagicMissile: {
-    selectWand: 'Wähle einen Zauberstab zum verbessern',
+    selectWand: 'Wähle einen Zauberstab zum Verbessern',
     disenchanted:
       'Du hast die Verzauberung deines Zauberstabs der magischen Geschosse gelöst und seine Essenz genutzt, um einen Gegenstand zu verbessern: {item}.',
     name: 'Zauberstab der magischen Geschosse',
@@ -82,7 +82,7 @@ export default {
   WandOfPoison: {
     name: 'Zauberstab des Giftes',
     nothing: 'nichts ist geschehen',
-    info: 'Der heimtückische Stoß dieses verdrehten Stücks Holz flößt seinem Ziel ein tödliches Gift ein. Ein vergiftetes Wesen erleidet immer wieder Schaden, bis die Wirkung endet. Die Wirkungsdauer steigt mit dem Level des Zauberstabs.',
+    info: 'Der heimtückische Stoß dieses verdrehten Stücks Holz flößt seinem Ziel ein tödliches Gift ein. Ein vergiftetes Wesen erleidet immer wieder Schaden, bis die Wirkung endet. Die Wirkungsdauer steigt mit der Stufe des Zauberstabs.',
   },
   WandOfReach: {
     transported: 'Auf magische Weise in deinen Rucksack befördert: {item}',
@@ -97,12 +97,12 @@ export default {
   WandOfSlowness: {
     name: 'Zauberstab der Verlangsamung',
     nothing: 'nichts ist geschehen',
-    info: 'Dieser Stab zwingt eine Kreatur dazu, sich mit der halben Geschwindigkeit zu Bewegen und zu Attackieren, bis der Effekt endet.',
+    info: 'Dieser Stab zwingt eine Kreatur dazu, sich mit der halben Geschwindigkeit zu bewegen und anzugreifen, bis der Effekt endet.',
   },
   WandOfTeleportation: {
     name: 'Zauberstab der Teleportation',
-    teleported: '{name}: {target} irgendwohin teleportiert',
+    teleported: '{target} wurde irgendwohin teleportiert ({name})',
     nothing: 'nichts ist geschehen',
-    info: 'Ein Schuss von diesem Stab wird eine Kreatur gegen ihren Willen an einen zufälligen Platz auf dem momentanen Level Teleportieren.',
+    info: 'Ein Schuss dieses Zauberstabs teleportiert eine Kreatur gegen ihren Willen an einen zufälligen Ort auf der aktuellen Ebene.',
   },
 } satisfies Translation<typeof en, 'de'>;

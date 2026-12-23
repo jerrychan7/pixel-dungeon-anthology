@@ -6,7 +6,7 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   Level: {
-    hiddenPlate: "Une plaque de pression cachée s'enclenche !",
+    hiddenPlate: "Une plaque de pression cachée s'enclenche !",
     chasmName: 'Gouffre',
     floorName: 'Sol',
     grassName: 'Herbe',
@@ -47,7 +47,7 @@ export default {
     lockedDoorDesc: "La porte est verrouillée, vous devez trouver la bonne clé pour l'ouvrir.",
     lockedExitDesc: 'De lourdes grilles bloquent les escaliers qui descendent.',
     barricadeDesc:
-      'La cloison de bois est fermement fixée mais a séché au fil du temps. Pourrait-elle brûler ?',
+      'La cloison de bois est fermement fixée mais a séché au fil du temps. Pourrait-elle brûler ?',
     signDesc: "Vous ne pouvez pas lire le texte d'ici.",
     trapDesc: 'Marcher sur une plaque de pression cachée activera le piège.',
     inactiveTrapDesc: 'Le piège a déjà été activé et ne présente plus de danger.',
@@ -59,7 +59,7 @@ export default {
     waterName: 'Eau sombre',
     emptyDecoDesc: 'De la mousse jaunâtre couvre le sol.',
     bookshelfDesc:
-      'La bibliothèque est remplie de livres bon marché et sans intérêt. Est-ce que ça brûle ?',
+      'La bibliothèque est remplie de livres bon marché et sans intérêt. Est-ce que ça brûle ?',
   },
   SewerBossLevel: {
     waterName: 'Eau sombre',
@@ -67,13 +67,13 @@ export default {
   },
   PrisonLevel: {
     waterName: 'Eau froide et opaque',
-    emptyDecoDesc: 'Il y a de vieilles tâches de sang sur le sol.',
+    emptyDecoDesc: 'Il y a de vieilles taches de sang sur le sol.',
     bookshelfDesc:
-      "C'est probablement les vestiges de la bibliothèque de la prison. Est-ce que ça brûle ?",
+      'Ce sont probablement les vestiges de la bibliothèque de la prison. Est-ce que ça brûle ?',
   },
   PrisonBossLevel: {
     waterName: 'Eau froide et opaque',
-    emptyDecoDesc: 'Il y a de vieilles tâches de sang sur le sol.',
+    emptyDecoDesc: 'Il y a de vieilles taches de sang sur le sol.',
   },
   CavesLevel: {
     grassName: 'Mousse fluorescente',
@@ -82,8 +82,8 @@ export default {
     entranceDesc: "L'échelle mène à l'étage supérieur.",
     exitDesc: "L'échelle descend à l'étage suivant.",
     highGrassDesc: "D'immenses champignons bloquent la vue.",
-    wallDecoDesc: "Une veine de minerai est visible dans le mur. De l'or ?",
-    bookshelfDesc: "Qui aurait besoin d'une bibliothèque dans une grotte ?",
+    wallDecoDesc: "Une veine de minerai est visible dans le mur. De l'or ?",
+    bookshelfDesc: "Qui aurait besoin d'une bibliothèque dans une grotte ?",
   },
   CavesBossLevel: {
     grassName: 'Mousse fluorescente',
@@ -92,7 +92,7 @@ export default {
     entranceDesc: "L'échelle mène à l'étage supérieur.",
     exitDesc: "L'échelle descend à l'étage suivant.",
     highGrassDesc: "D'immenses champignons bloquent la vue.",
-    wallDecoDesc: "Une veine de minerai est visible dans le mur. De l'or ?",
+    wallDecoDesc: "Une veine de minerai est visible dans le mur. De l'or ?",
   },
   CityLevel: {
     waterName: 'Eau de couleur douteuse',

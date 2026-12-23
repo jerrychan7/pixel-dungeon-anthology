@@ -19,15 +19,15 @@ export default {
     name: 'aveuglé',
   },
   Burning: {
-    burnsUp: '{item} brûle !',
-    death: 'Vous mourez brûlé vif...',
+    burnsUp: '{item} brûle !',
+    death: 'Vous êtes mort brûlé vif...',
     name: 'en feu',
   },
   Charm: {
     name: 'sous le charme',
   },
   Combo: {
-    hit: 'Combo de {count} coups !',
+    hit: 'Combo de {count} coups !',
     name: 'combo',
   },
   Cripple: {
@@ -44,7 +44,7 @@ export default {
   },
   Hunger: {
     hungry: 'Vous avez faim.',
-    starving: 'Vous êtes affamé !',
+    starving: 'Vous êtes affamé !',
     death: 'Vous êtes mort de faim...',
     hungryName: 'faim',
     starvingName: 'affamé',

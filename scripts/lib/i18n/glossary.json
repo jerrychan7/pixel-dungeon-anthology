@@ -88,7 +88,7 @@
         "ko": ["광전사"],
         "ru": ["берсерк"],
         "de": ["Berserker"],
-        "fr": ["berzerker"],
+        "fr": ["berserker"],
         "es": ["frenético"],
         "pt-BR": ["furia"]
       },
@@ -99,7 +99,7 @@
         "ko": "shattered:actors.hero.herosubclass.berserker",
         "ru": "shattered:actors.hero.herosubclass.berserker",
         "de": "shattered:actors.hero.herosubclass.berserker",
-        "fr": "remixed:HeroSubClass_NameBers（改过）",
+        "fr": "自译",
         "es": "shattered:actors.hero.herosubclass.berserker",
         "pt-BR": "remixed:HeroSubClass_NameBers（改过）"
       }
@@ -475,7 +475,7 @@
         "ja": ["レベル"],
         "ko": ["레벨"],
         "ru": ["уровень", "уров"],
-        "de": ["Level", "Stufe"],
+        "de": ["Stufe"],
         "fr": ["niveau"],
         "es": ["nivel"],
         "pt-BR": ["nível"]
@@ -486,7 +486,7 @@
         "ja": "现有译文通行",
         "ko": "现有译文通行",
         "ru": "现有译文通行",
-        "de": "现有译文通行",
+        "de": "自译",
         "fr": "现有译文通行",
         "es": "现有译文通行",
         "pt-BR": "现有译文通行"
@@ -1434,7 +1434,7 @@
         "ko": ["큐라레 다트"],
         "ru": ["дротик с кураре"],
         "de": ["Lähmender Pfeil"],
-        "fr": ["flèchette paralysante"],
+        "fr": ["fléchette paralysante"],
         "es": ["dardo paralizante"],
         "pt-BR": ["dardo envenenado"]
       },
@@ -6285,7 +6285,7 @@
         "ja": ["床"],
         "ko": ["땅바닥"],
         "ru": ["Пол"],
-        "de": ["Ebene"],
+        "de": ["Boden"],
         "fr": ["Sol"],
         "es": ["Piso"],
         "pt-BR": ["Chão"]
@@ -6296,7 +6296,7 @@
         "ja": "shattered:levels.level.floor_name",
         "ko": "shattered:levels.level.floor_name",
         "ru": "shattered:levels.level.floor_name",
-        "de": "shattered:levels.level.floor_name",
+        "de": "自译",
         "fr": "shattered:levels.level.floor_name",
         "es": "shattered:levels.level.floor_name",
         "pt-BR": "shattered:levels.level.floor_name"

@@ -6,7 +6,7 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   Hero: {
-    name: 'du',
+    name: 'Held',
     levelUp: 'Stufe gestiegen!',
     catchFire: 'Du hast Feuer gefangen!',
     paralysed: 'Du bist gelähmt!',
@@ -28,7 +28,7 @@ export default {
     noticed: 'Du bemerkst etwas.',
     search: 'suchen',
     newLevel:
-      'Willkommen auf Level {level}! Du bist nun gesünder und konzentrierter. Es fällt dir leichter, Gegner zu treffen und ihren Angriffen auszuweichen.',
+      'Willkommen auf Stufe {level}! Du bist nun gesünder und konzentrierter. Es fällt dir leichter, Gegner zu treffen und ihren Angriffen auszuweichen.',
     youNowHave: 'Erhalten: {item}',
   },
   WndResurrect: {
@@ -47,7 +47,7 @@ export default {
     warriorPerk5: 'Der Trank der Stärke ist von Beginn an identifiziert.',
     mage: 'Magier',
     magePerk1:
-      'Magier beginnen mit einem einzigartigen Zauberstab der magischen Geschosse. Dieser kann später „entzaubert“ werden (seine Verzauberung geht über), um einen anderen Zauberstab zu verbessern.',
+      'Magier beginnen mit einem einzigartigen Zauberstab der magischen Geschosse. Dieser kann später „entzaubert“ werden, um einen anderen Zauberstab zu verbessern.',
     magePerk2: 'Magier laden ihre Zauberstäbe schneller auf.',
     magePerk3:
       'Jedes gegessene Nahrungsmittel stellt 1 Ladung aller Zauberstäbe im Inventar wieder her.',
@@ -73,7 +73,7 @@ export default {
   HeroSubClass: {
     gladiator: 'Gladiator',
     gladiatorDesc:
-      'Ein erfolgreicher Angriff mit einer Nahkampfwaffe erlaubt es dem _Gladiator_ , einen Komboangriff einzusetzen, in dem jeder erfolgreiche Treffer mehr Schaden verursacht.',
+      'Ein erfolgreicher Angriff mit einer Nahkampfwaffe erlaubt es dem _Gladiator_, einen Komboangriff einzusetzen, in dem jeder erfolgreiche Treffer mehr Schaden verursacht.',
     berserker: 'Berserker',
     berserkerDesc:
       'Wenn ein _Berserker_ schwer verletzt ist, erreicht er einen Zustand wilder Wut, in dem sein Schaden deutlich erhöht ist.',
@@ -91,7 +91,7 @@ export default {
       'Der _Freiläufer_ kann fast doppelt so schnell laufen wie die meisten Monster. Während er rennt, ist der Freiläufer deutlich schwerer zu treffen. Dafür darf er nicht überladen sein und nicht am Verhungern.',
     sniper: 'Scharfschützin',
     sniperDesc:
-      '_Scharfschützen_ sind dazu in der Lage, Schwachpunkte in der gegnerischen Rüstung zu erkennen und diese effektiv zu umgehen wenn sie eine Fernkampfwaffe nutzen.',
+      '_Scharfschützen_ sind dazu in der Lage, Schwachpunkte in der gegnerischen Rüstung zu erkennen und diese effektiv zu umgehen, wenn sie eine Fernkampfwaffe nutzen.',
     warden: 'Wächterin',
     wardenDesc:
       '_Wächterinnen_ haben eine starke Bindung zu den Kräften der Natur. Sie besitzen die Fähigkeit, Tautropfen und Samen von Pflanzen zu sammeln. Zusätzlich erhalten sie eine temporäre Rüstungsverbesserung, wenn sie hohes Gras niedertreten.',

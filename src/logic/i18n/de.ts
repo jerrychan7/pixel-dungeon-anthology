@@ -30,9 +30,9 @@ export default {
     welcome: 'Willkommen auf Ebene {depth} von Pixel Dungeon!',
     welcomeBack: 'Willkommen zurück auf Ebene {depth} von Pixel Dungeon!',
     nightMode: 'Sei vorsichtig, der Dungeon ist nachts noch gefährlicher!',
-    chasm: 'Deine Schritte hallen durch das Dungeon.',
+    chasm: 'Deine Schritte hallen durch den Dungeon.',
     water: 'Du hörst Wasser um dich plätschern.',
-    grass: 'Ein beißender Geruch von Vegetation liegt in der Luft.',
+    grass: 'Der Geruch von Vegetation liegt schwer in der Luft.',
     secrets: 'Die Atmosphäre dieser Ebene deutet auf viele versteckte Geheimnisse hin.',
   },
 } satisfies Translation<typeof en, 'de'>;

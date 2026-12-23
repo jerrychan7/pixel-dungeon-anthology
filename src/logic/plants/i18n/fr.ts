@@ -6,12 +6,12 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   Plant: {
-    info: 'Lancez cette graine là où vous voulez faire pousser cette plante : {plant}.\n\n{desc}',
-    seedOf: 'Graine : {plant}',
+    info: 'Lancez cette graine là où vous voulez faire pousser cette plante : {plant}.\n\n{desc}',
+    seedOf: 'Graine : {plant}',
   },
   Dreamweed: {
     name: 'Herberêve',
-    desc: "Toucher de l'herberêve lui fera sécréter un nuage de gaz scintillant et qui causera la confusion à celui qui le respirera.",
+    desc: "Au toucher, l'herberêve sécrète un nuage de gaz scintillant qui plonge dans la confusion.",
   },
   Earthroot: {
     name: 'terracine',
@@ -35,7 +35,7 @@ export default {
   Rotberry: {
     name: 'rancebaie',
     desc: 'Les baies de cet arbrisseau ont le goût délicieux de la mort.',
-    roar: 'La graine pousse un rugissement qui se répends en écho dans tout le donjon !',
+    roar: 'La graine pousse un rugissement qui se répand en écho dans tout le donjon !',
   },
   Sorrowmoss: {
     name: 'moussepeine',

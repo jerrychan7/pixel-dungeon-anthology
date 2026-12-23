@@ -13,7 +13,7 @@ export default {
   IronKey: {
     fromDepth: 'Eisenschlüssel von Ebene {depth}',
     name: 'Eisenschlüssel',
-    info: 'Der Bart dieses altertümlichen Eisenschlüssels ist deutlich verschlissen. Welches Schloss kann dieser Schlüssel wohl öffnen?',
+    info: 'Die Kerben dieses alten Eisenschlüssels sind stark abgenutzt, und seine Lederschnur ist vom Alter mürbe. Welche Tür er wohl öffnet?',
   },
   SkeletonKey: {
     name: 'Skelettschlüssel',

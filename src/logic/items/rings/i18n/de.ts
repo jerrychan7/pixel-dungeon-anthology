@@ -38,7 +38,7 @@ export default {
   },
   RingOfAccuracy: {
     name: 'Ring der Zielgenauigkeit',
-    info: 'Dieser Ring erhöht deine Chance den Feind zu treffen.',
+    info: 'Dieser Ring erhöht deine Chance, den Gegner zu treffen.',
   },
   RingOfDetection: {
     name: 'Ring der Entdeckung',
@@ -50,7 +50,7 @@ export default {
   },
   RingOfEvasion: {
     name: 'Ring des Ausweichens',
-    info: 'Dieser Ring erhöht deine Chance feindlichen Attacken auszuweichen.',
+    info: 'Dieser Ring erhöht deine Chance, feindlichen Attacken auszuweichen.',
   },
   RingOfHaggler: {
     name: 'Ring des Feilschers',
@@ -58,19 +58,19 @@ export default {
   },
   RingOfHaste: {
     name: 'Ring der Eile',
-    info: 'Dieser Ring beschleunigt die allgemeine Zeitwahrnehmung des Trägers wodurch jegliche Aktionen ein wenig schneller durchgeführt werden.',
+    info: 'Dieser Ring beschleunigt den Zeitfluss des Trägers, sodass er alle Aktionen ein wenig schneller ausführt.',
   },
   RingOfHerbalism: {
     name: 'Ring der Kräuterkunde',
-    info: 'Dieser Ring erhöht deine Chance Tautropfen und Samen in zertrampeltem Gras zu finden.',
+    info: 'Dieser Ring erhöht deine Chance, Tautropfen und Samen in zertrampeltem Gras zu finden.',
   },
   RingOfMending: {
     name: 'Ring der Heilung',
-    info: 'Dieser Ring erhöht die körpereigene Regeneration deiner Gesundheit wodurch sich Wunden schneller schließen. Verschlechterte Ringe hingegen bremsen bzw. stoppen die Regeneration.',
+    info: 'Dieser Ring erhöht die körpereigene Regeneration deiner Gesundheit, wodurch sich Wunden schneller schließen. Verschlechterte Ringe hingegen bremsen bzw. stoppen die Regeneration.',
   },
   RingOfPower: {
     name: 'Ring der Kraft',
-    info: 'Die Wirkung deiner Zauberstäbe wird durch das vom Ring ausgehende Energiefeld verstärkt. Ein verschlechterter Ring der Kraft schwächt deine Zauberstäbe jedoch erheblich.',
+    info: 'Die Wirkung deiner Zauberstäbe wird durch das vom Ring ausgehende Energiefeld verstärkt. Ein verschlechterter Ring der Kraft schwächt deine Zauberstäbe jedoch.',
   },
   RingOfSatiety: {
     name: 'Ring der Sättigung',
@@ -78,10 +78,10 @@ export default {
   },
   RingOfShadows: {
     name: 'Ring der Schatten',
-    info: 'Solange du den Ring der Schatten trägst, werden Gegner deine Anwesenheit später, oder gar nicht bemerken. Verschlechterte Ringe verraten dich jedoch sogar an Gegner die dich ansonsten womöglich nicht entdeckt hätten.',
+    info: 'Solange du den Ring der Schatten trägst, werden Gegner deine Anwesenheit später oder gar nicht bemerken. Verschlechterte Ringe verraten dich jedoch sogar an Gegner, die dich ansonsten womöglich nicht entdeckt hätten.',
   },
   RingOfThorns: {
     name: 'Ring der Dornen',
-    info: 'Obwohl dieser Ring keine echten Dornen aufweist, wird ein Gegner, der dich angreift, um einen Bruchteil des verursachten Schadens verwundet. Eine Aufwertung dieses Rings bringt keine weiteren Vorteile.',
+    info: 'Obwohl dieser Ring keine echten Dornen aufweist, wird ein Gegner, der dich angreift, um einen Bruchteil des verursachten Schadens verwundet. Eine Aufwertung dieses Rings bringt keine zusätzlichen Vorteile.',
   },
 } satisfies Translation<typeof en, 'de'>;

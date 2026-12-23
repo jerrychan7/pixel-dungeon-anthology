@@ -35,7 +35,7 @@ export default {
   Rotberry: {
     name: 'Faulbeere',
     desc: 'Die Beeren dieses Strauchs schmecken wie süßer, süßer Tod.',
-    roar: 'Der Samen entfesselt ein Brüllen das durch den gesamten Dungeon hallt!',
+    roar: 'Der Samen stößt ein Brüllen aus, das durch den gesamten Dungeon hallt!',
   },
   Sorrowmoss: {
     name: 'Trauermoos',
@@ -43,7 +43,7 @@ export default {
   },
   Sungrass: {
     name: 'Sonnengras',
-    desc: 'Der Samen des Sonnengrases ist für seine heilende Eigenschaft bekannt.',
+    desc: 'Sonnengras ist für die heilende Wirkung seines Safts bekannt.',
   },
   SungrassHealth: {
     name: 'Kräuterheilung',

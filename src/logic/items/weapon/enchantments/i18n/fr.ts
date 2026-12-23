@@ -37,6 +37,6 @@ export default {
     name: '{item} de givre',
   },
   Tempering: {
-    name: '{item} de trempe',
+    name: '{item} inusable',
   },
 } satisfies Translation<typeof en, 'fr'>;

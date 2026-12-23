@@ -32,7 +32,7 @@ export default {
   },
   ClothArmor: {
     name: 'Stoffrüstung',
-    info: 'Diese sehr leichte Rüstung bietet einen grundlegenen Schutz.',
+    info: 'Diese leichte Rüstung bietet grundlegenden Schutz.',
   },
   HuntressArmor: {
     noEnemies: 'Keine Gegner in Sicht.',

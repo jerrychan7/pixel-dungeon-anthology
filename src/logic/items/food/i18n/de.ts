@@ -13,7 +13,7 @@ export default {
   Food: {
     eaten: 'Das hat echt lecker geschmeckt!',
     name: 'Essensration',
-    info: 'Nichts besonderes drin: getrocknetes Fleisch, einige Kekse - sowas halt.',
+    info: 'Nichts Besonderes: getrocknetes Fleisch, ein paar Kekse – so was eben.',
   },
   FrozenCarpaccio: {
     name: 'Gefrorenes Carpaccio',

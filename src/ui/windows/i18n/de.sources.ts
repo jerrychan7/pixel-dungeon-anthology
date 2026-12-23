@@ -54,15 +54,32 @@ export default {
     own: '自译，未经母语者审校',
   },
   'WndBlacksmith.name': ['remixed', 'Journal_Troll'],
-  'WndBlacksmith.prompt': ['remixed', 'WndBlacksmith_Prompt'],
-  'WndBlacksmith.select': ['remixed', 'WndBlacksmith_Select'],
+  'WndBlacksmith.prompt': {
+    from: ['remixed', 'WndBlacksmith_Prompt'],
+    edits: [
+      [
+        'K, ein Deal ist ein Deal, das kann ich für dich tun: Ich kann dir aus 2 gleichen Gegenständen einen besserer Qualität schmied',
+        'k, abgemacht ist abgemacht. Das kann ich für dich tun: Ich kann 2 Gegenstände umschmieden und daraus einen von besserer Qualität mach',
+      ],
+    ],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
+  'WndBlacksmith.select': {
+    from: ['remixed', 'WndBlacksmith_Select'],
+    edits: [['neu ', 'Um']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'WndBlacksmith.firstItem': {
     own: '自译，未经母语者审校',
   },
   'WndBlacksmith.secondItem': {
     own: '自译，未经母语者审校',
   },
-  'WndBlacksmith.reforge': ['shattered', 'windows.wndblacksmith$wndreforge.reforge'],
+  'WndBlacksmith.reforge': {
+    from: ['shattered', 'windows.wndblacksmith$wndreforge.reforge'],
+    edits: [['Gegenstände erneuer', 'Umschmiede']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'WndChallenges.title': ['shattered', 'windows.wndchallenges.title'],
   'WndClass.mastery': ['shattered', 'windows.wndclass.mastery'],
   'WndError.title': ['shattered', 'windows.wnderror.title'],

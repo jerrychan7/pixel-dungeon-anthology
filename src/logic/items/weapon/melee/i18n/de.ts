@@ -13,7 +13,7 @@ export default {
       degraded: 'Verschlechterte Nahkampfwaffe (Rang {tier}): {name}. ',
       broken: 'Kaputte Nahkampfwaffe (Rang {tier}): {name}. ',
     },
-    damage: 'Der typische Schaden dieser Waffe sind {damage} Punkte pro Treffer. ',
+    damage: 'Der durchschnittliche Schaden beträgt {damage} Punkte pro Treffer. ',
     typicalDamage:
       'Der typische Durchschnittsschaden beträgt {damage} Punkte pro Treffer, und üblicherweise sind {str} Punkte Stärke nötig. ',
     tooHeavy: 'Diese Waffe ist vermutlich zu schwer für dich. ',
@@ -45,7 +45,7 @@ export default {
   },
   Dagger: {
     name: 'Dolch',
-    info: 'Ein einfacher eisener Dolch mit einem stark abgenutzten Holzgriff.',
+    info: 'Ein einfacher eiserner Dolch mit einem stark abgenutzten Holzgriff.',
   },
   Glaive: {
     name: 'Glefe',
@@ -68,7 +68,7 @@ export default {
     info: 'Dieser Stab besteht aus Hartholz, seine Enden sind mit Eisen beschlagen.',
   },
   ShortSword: {
-    selectWeapon: 'Wähle eine Waffe die du verbessern möchtest',
+    selectWeapon: 'Wähle eine Waffe, die du verbessern möchtest',
     reforged: 'Du hast dein Kurzschwert zerlegt, um eine Waffe zu verbessern: {item}.',
     notBoomerang: 'Du kannst auf diese Weise keinen Bumerang verbessern.',
     name: 'Kurzschwert',

@@ -7,12 +7,12 @@ import type { Translation } from '@shared/i18n';
 export default {
   Char: {
     name: 'ennemi',
-    youMissed: 'Votre attaque échoue. {enemy} : {verb}',
-    smbMissed: '{attacker} : attaque manquée. {enemy} : {verb}',
-    outOfParalysis: '{name} : la douleur dissipe la paralysie',
-    hit: '{attacker} contre {defender} : touché !',
+    youMissed: '{enemy} a {verb} votre attaque',
+    smbMissed: "{enemy} a {verb} l'attaque ({attacker})",
+    outOfParalysis: '{name} : la douleur dissipe la paralysie',
+    hit: '{attacker} touche {defender}',
     kill: '{name} vous a tué...',
-    defeat: 'Victoire : {attacker} contre {defender}',
+    defeat: '{attacker} a vaincu {defender}',
     dodged: 'esquivé',
     poisoned: 'empoisonné',
     amok: 'folie furieuse',

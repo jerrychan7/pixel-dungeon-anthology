@@ -7,12 +7,26 @@ import type { en } from './en';
 export default {
   'Wand.wood': {
     from: ['remixed', 'Wand_Wood'],
-    reason: '只差引号和空白',
+    edits: [
+      [
+        "%s est chaude au toucher. Qui sait ce qu'elle fera une fois utilisée ",
+        "{wood} est chaude au toucher. Qui sait ce qu'elle fera une fois utilisée ",
+      ],
+    ],
+    reason: '只差引号和空白；按评审意见订正拼写、标点、语法和误译',
   },
   'Wand.damage': ['remixed', 'Wand_Damage'],
   'Wand.weapon': ['remixed', 'Wand_Weapon'],
-  'Wand.fizzles': ['remixed', 'Wand_Fizzles'],
-  'Wand.selfTarget': ['shattered', 'items.wands.wand.self_target'],
+  'Wand.fizzles': {
+    from: ['remixed', 'Wand_Fizzles'],
+    edits: [['pétille, elle ne doit plus avoir assez', 'crépite, elle ne doit plus avoir']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
+  'Wand.selfTarget': {
+    from: ['shattered', 'items.wands.wand.self_target'],
+    edits: [['r ', 'r ']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'Wand.identify': {
     own: '自译，未经母语者审校',
   },
@@ -61,9 +75,21 @@ export default {
     ],
     reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
   },
-  'WandOfFlock.baa1': ['shattered', 'actors.mobs.npcs.sheep.baa!'],
-  'WandOfFlock.baa2': ['shattered', 'actors.mobs.npcs.sheep.baa?'],
-  'WandOfFlock.baa3': ['shattered', 'actors.mobs.npcs.sheep.baa!'],
+  'WandOfFlock.baa1': {
+    from: ['shattered', 'actors.mobs.npcs.sheep.baa!'],
+    edits: [[' ', ' ']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
+  'WandOfFlock.baa2': {
+    from: ['shattered', 'actors.mobs.npcs.sheep.baa?'],
+    edits: [[' ', ' ']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
+  'WandOfFlock.baa3': {
+    from: ['shattered', 'actors.mobs.npcs.sheep.baa!'],
+    edits: [[' ', ' ']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'WandOfFlock.baa4': {
     own: '自译，未经母语者审校',
   },
@@ -79,13 +105,17 @@ export default {
     edits: [
       [
         'y a-t-il de si magique chez lui ? On ne peut pas le tuer. Il restera là, en mâchant du foin',
-        'a-t-il de si magique ? Vous ne pouvez pas le tuer. Il restera là à ruminer',
+        'a-t-il de si magique ? Vous ne pouvez pas le tuer. Il restera là à ruminer',
       ],
     ],
-    reason: '订正原译文的错误，按术语对照表统一',
+    reason: '订正原译文的错误，按术语对照表统一；按评审意见订正拼写、标点、语法和误译',
   },
   'WandOfLightning.name': ['shattered', 'items.wands.wandoflightning.name'],
-  'WandOfLightning.killed': ['shattered', 'items.wands.wandoflightning.ondeath'],
+  'WandOfLightning.killed': {
+    from: ['shattered', 'items.wands.wandoflightning.ondeath'],
+    edits: [['....', '...']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'WandOfLightning.info': {
     from: ['remixed', 'WandOfLightning_Info'],
     edits: [
@@ -102,10 +132,11 @@ export default {
     edits: [
       [
         'missile magique et utilisé son essence magique pour améliorer votre %s',
-        'projectile magique et utilisé son essence pour améliorer un objet : {item}.',
+        'projectile magique et utilisé son essence pour améliorer un objet : {item}.',
       ],
     ],
-    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+    reason:
+      '按术语对照表、统一称呼、填入名字用原形，订正原译文；按评审意见订正拼写、标点、语法和误译',
   },
   'WandOfMagicMissile.name': ['shattered', 'items.wands.wandofmagicmissile.name'],
   'WandOfMagicMissile.killed': {
@@ -138,10 +169,11 @@ export default {
     edits: [
       [
         'Vous avez transporté magiquement %s dans votre sac',
-        'Transporté par magie dans votre sac : {item}',
+        'Transporté par magie dans votre sac : {item}',
       ],
     ],
-    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+    reason:
+      '按术语对照表、统一称呼、填入名字用原形，订正原译文；按评审意见订正拼写、标点、语法和误译',
   },
   'WandOfReach.name': {
     own: '自译，未经母语者审校',
@@ -153,8 +185,13 @@ export default {
   'WandOfRegrowth.nothing': ['remixed', 'WandOfAmok_Info1'],
   'WandOfRegrowth.info': {
     from: ['remixed', 'WandOfRegrowth_Info'],
-    edits: [['\\', '"']],
-    reason: '改过字',
+    edits: [
+      [
+        "Lorsqu'une vie cesse, une nouvelle vie commence à grandir... Le cycle éternel pour toujours demeurera !\\",
+        'Quand une vie cesse, une nouvelle vie commence toujours à grandir... Le cycle éternel demeure à jamais !"',
+      ],
+    ],
+    reason: '改过字；按评审意见订正拼写、标点、语法和误译',
   },
   'WandOfSlowness.name': ['remixed', 'WandOfSlowness_Name'],
   'WandOfSlowness.nothing': ['remixed', 'WandOfAmok_Info1'],
@@ -162,8 +199,9 @@ export default {
   'WandOfTeleportation.name': ['remixed', 'WandOfTeleportation_Name'],
   'WandOfTeleportation.teleported': {
     from: ['remixed', 'WandOfTeleportation_Info1'],
-    edits: [['%1$s a téléporté %2$s quelque part', '{name} : {target} se retrouve ailleurs']],
-    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+    edits: [['%1$s a téléporté %2$s quelque part', '{target} se retrouve ailleurs ({name})']],
+    reason:
+      '按术语对照表、统一称呼、填入名字用原形，订正原译文；按评审意见订正拼写、标点、语法和误译',
   },
   'WandOfTeleportation.nothing': ['remixed', 'WandOfAmok_Info1'],
   'WandOfTeleportation.info': ['remixed', 'WandOfTeleportation_Info'],

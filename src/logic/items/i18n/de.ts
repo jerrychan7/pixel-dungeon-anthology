@@ -21,7 +21,7 @@ export default {
     info: 'Das uralte Symbol der Unsterblichkeit verleiht die Fähigkeit, nach dem Tod ins Leben zurückzukehren. Bei der Wiederauferstehung gehen alle nicht ausgerüsteten Gegenstände verloren.',
   },
   ArmorKit: {
-    selectArmor: 'Wähle eine Rüstung zum verbessern',
+    selectArmor: 'Wähle eine Rüstung zum Verbessern',
     upgraded: 'Rüstungsset benutzt. Verbessert: {item}.',
     name: 'Rüstungsset',
     info: 'Mit diesem Set aus kleinen Werkzeugen und Materialien kann jeder eine beliebige Rüstung in eine „epische Rüstung“ verwandeln, die alle Eigenschaften der ursprünglichen Rüstung behält und ihrem Träger zudem eine besondere, von seiner Klasse abhängige Fähigkeit verleiht. Kenntnisse im Schneidern, in der Lederverarbeitung oder im Schmieden sind nicht nötig.',
@@ -37,7 +37,7 @@ export default {
     full: 'Deine Tauflasche ist voll!',
     empty: 'Deine Tauflasche ist leer!',
     name: 'Tauflasche',
-    info: 'Du kannst überschüssigen Tau in diesem kleinen Gefäß aufbewahren, um sie später zu trinken. Wenn die Flasche voll ist, trinkst du in tödlichen Situationen automatisch etwas davon.',
+    info: 'Du kannst überschüssigen Tau in diesem kleinen Gefäß aufbewahren, um ihn später zu trinken. Wenn die Flasche voll ist, trinkst du in tödlichen Situationen automatisch etwas davon.',
   },
   Dewdrop: {
     name: 'Tautropfen',
@@ -76,12 +76,12 @@ export default {
     blinded: 'Du kannst nicht lesen, während du geblendet bist',
     mastery: 'Welchen Weg schlägst du ein?',
     decideLater: 'Ich entscheide das später',
-    remastery: 'Willst du dich umschulen? Neuer Weg: {way}',
-    ok: 'Ja, ich will umschulen',
+    remastery: 'Willst du deinen Weg wechseln? Neuer Weg: {way}',
+    ok: 'Ja, Weg wechseln',
     maybeLater: 'Vielleicht später',
     remasteryName: 'Buch der Neuausrichtung',
     name: 'Buch der Meisterschaft',
-    info: 'Dieses getragene Lederbuch ist nicht sehr dick, aber du fühlst irgendwie, das du eine Menge davon erhalten kannst. Bedenke, dass es eine Weile dauert, bis du das Buch gelesen hast.',
+    info: 'Dieses abgenutzte Lederbuch ist nicht besonders dick, aber du spürst irgendwie, dass du viel daraus lernen kannst. Bedenke jedoch, dass das Lesen eine Weile dauern kann.',
     chosen: 'Du hast deinen Weg gewählt: {way}!',
   },
   Torch: {
@@ -97,7 +97,7 @@ export default {
     forAccuracy: 'Für Genauigkeit',
     cancel: 'Vergiss es',
     name: 'Gewichtsstein',
-    info: 'Du kannst den Gewichtsstein dazu verwenden, eine deiner Waffen zu verschnellern oder dessen Genauigkeit zu erhöhen.',
+    info: 'Mit einem Gewichtsstein kannst du deine Nahkampfwaffe ausbalancieren, um ihr Tempo oder ihre Genauigkeit zu erhöhen.',
   },
   Trade: {
     sale: 'ZU VERKAUFEN: {item} - {price}g',

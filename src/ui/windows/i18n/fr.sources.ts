@@ -26,7 +26,11 @@ export default {
   'WndHero.strength': ['shattered', 'journal.document.adventurers_guide.strength.title'],
   'WndHero.health': ['shattered', 'windows.wndgameinprogress.health'],
   'WndHero.experience': ['shattered', 'windows.wndgameinprogress.exp'],
-  'WndHero.goldCollected': ['shattered', 'windows.wndgameinprogress.gold'],
+  'WndHero.goldCollected': {
+    from: ['shattered', 'windows.wndgameinprogress.gold'],
+    edits: [['C', 'c']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'WndHero.maximumDepth': ['shattered', 'windows.wndgameinprogress.depth'],
   'WndCatalogus.title': {
     own: '自译，未经母语者审校',
@@ -54,7 +58,9 @@ export default {
   'WndBlacksmith.name': ['shattered', 'actors.mobs.npcs.blacksmith.name'],
   'WndBlacksmith.prompt': {
     from: ['remixed', 'WndBlacksmith_Prompt'],
-    reason: '改自 remixed:WndBlacksmith_Prompt：只整理了文件里转义的引号或多余的空格',
+    edits: [[" : je peux te reforger 2 objets et t'", ' : je peux reforger 2 objets et vous ']],
+    reason:
+      '改自 remixed:WndBlacksmith_Prompt：只整理了文件里转义的引号或多余的空格；按评审意见订正拼写、标点、语法和误译',
   },
   'WndBlacksmith.select': ['remixed', 'WndBlacksmith_Select'],
   'WndBlacksmith.firstItem': {
@@ -70,7 +76,11 @@ export default {
   'WndGame.menuLabel': ['shattered', 'windows.wndkeybindings.menu'],
   'WndGame.settings': ['shattered', 'windows.wndgame.settings'],
   'WndGame.challenges': ['shattered', 'windows.wndgame.challenges'],
-  'WndGame.start': ['shattered', 'windows.wndgame.start'],
+  'WndGame.start': {
+    from: ['shattered', 'windows.wndgame.start'],
+    edits: [['Commencer une P', 'Nouvelle p']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'WndGame.rankings': ['shattered', 'windows.wndgame.rankings'],
   'WndGame.mainMenu': ['shattered', 'windows.wndgame.menu'],
   'WndGame.return': ['shattered', 'windows.wndgame.return'],
@@ -91,7 +101,11 @@ export default {
   'WndRanking.gameDuration': ['shattered', 'windows.wndranking$statstab.duration'],
   'WndRanking.maximumDepth': ['shattered', 'windows.wndgameinprogress.depth'],
   'WndRanking.mobsKilled': ['shattered', 'windows.wndranking$statstab.enemies'],
-  'WndRanking.goldCollected': ['shattered', 'windows.wndgameinprogress.gold'],
+  'WndRanking.goldCollected': {
+    from: ['shattered', 'windows.wndgameinprogress.gold'],
+    edits: [['C', 'c']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'WndRanking.foodEaten': ['shattered', 'windows.wndranking$statstab.food'],
   'WndRanking.potionsCooked': ['remixed', 'WndRanking_StaAlchemy'],
   'WndRanking.ankhsUsed': ['remixed', 'WndRanking_StaAnkhs'],

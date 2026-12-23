@@ -37,7 +37,7 @@ export default {
     bossSlain4: '4e boss vaincu',
     bossSlain1AllClasses: '1er boss vaincu avec guerrier, mage, voleur et chasseresse',
     bossSlain3AllSubclasses:
-      "3e boss vaincu avec gladiateur, berzerker, sorcier, mage de guerre, traceur, assassin, tireuse d'élite et gardienne",
+      "3e boss vaincu avec gladiateur, berserker, sorcier, mage de guerre, traceur, assassin, tireuse d'élite et gardienne",
     ringOfHaggler: 'Anneau du marchandeur obtenu',
     ringOfThorns: "Anneau d'épines obtenu",
     strengthAttained1: '13 points de force obtenus',
@@ -70,7 +70,7 @@ export default {
     gamesPlayed4: '2000 parties jouées',
     happyEnd: 'Fin heureuse',
     champion: 'Challenge réussi',
-    supporter: 'Merci pour votre soutien !',
+    supporter: 'Merci pour votre soutien !',
   },
   Challenges: {
     noFood: 'Au régime',
@@ -82,27 +82,27 @@ export default {
     noScrolls: 'Runes interdites',
   },
   ResultDescriptions: {
-    mob: "Tué à l'étage {depth} : {mob}",
-    boss: "Tué par un boss à l'étage {depth} : {boss}",
-    wand: "Tué par votre propre baguette à l'étage {depth} : {wand}",
-    glyph: "Tué à l'étage {depth} : {glyph}",
+    mob: "Tué à l'étage {depth} : {mob}",
+    boss: "Tué par un boss à l'étage {depth} : {boss}",
+    wand: "Tué par votre propre baguette à l'étage {depth} : {wand}",
+    glyph: "Tué à l'étage {depth} : {glyph}",
     bomb: "Tué par l'explosion d'une bombe à l'étage {depth}",
-    trap: "Tué par un piège à l'étage {depth} : {trap}",
+    trap: "Tué par un piège à l'étage {depth} : {trap}",
     burning: "Brûlé à mort à l'étage {depth}",
     hunger: "Mort de faim à l'étage {depth}",
     poison: "Empoisonné à l'étage {depth}",
     gas: "Asphyxié à l'étage {depth}",
-    bleeding: "Mort d'anémie à l'étage {depth}",
+    bleeding: "Mort d'hémorragie à l'étage {depth}",
     ooze: "Tué par la boue toxique à l'étage {depth}",
     fall: "Est tombé à l'étage {depth}",
-    win: "Obtint l'Amulette de Yendor",
+    win: "A obtenu l'Amulette de Yendor",
     viscosity: 'enchantement de viscosité',
   },
   WndStory: {
     sewers:
       "Le donjon se trouve juste sous la ville, ses étages supérieurs constituent en fait les égouts de la ville. Faisant officiellement partie de la ville, ces étages ne sont pas si dangereux. On ne peut pas dire que ce soit un endroit sûr, mais au moins, vous n'aurez pas affaire à de la magie noire par ici.",
     prison:
-      "Il y a des années, une prison souterraine fut bâtie ici pour les criminels les plus dangereux. A l'époque, cela semblait une bonne idée, car il était très difficile de s'échapper de cet endroit. Mais des vapeurs ténébreuses de magie noire ne tardèrent pas à monter des profondeurs, rendant prisonniers et gardes fous à lier. Au final, la prison fut abandonnée, même si certains condamnés sont restés enfermés dans ces murs...",
+      "Il y a des années, une prison souterraine fut bâtie ici pour les criminels les plus dangereux. À l'époque, cela semblait une bonne idée, car il était très difficile de s'échapper de cet endroit. Mais des vapeurs ténébreuses de magie noire ne tardèrent pas à monter des profondeurs, rendant prisonniers et gardes fous à lier. Au final, la prison fut abandonnée, même si certains condamnés sont restés enfermés dans ces murs...",
     caves:
       "Les grottes, qui s'étendent sous la prison abandonnée, sont peu peuplées. Elles sont trop profondes pour être exploitées par la ville, et trop pauvres en minéraux pour susciter l'intérêt des nains. Il y avait autrefois un avant-poste commercial quelque part sur la route entre ces deux États, mais il a disparu depuis le déclin de la métropole naine. Seuls les gnolls omniprésents et les animaux souterrains vivent ici désormais.",
     metropolis:
@@ -111,6 +111,6 @@ export default {
       "Autrefois, ces étages formaient les faubourgs de la métropole. Après leur victoire chèrement payée contre le dieu ancien, les nains étaient trop affaiblis pour les débarrasser des démons restants. Peu à peu, les démons ont resserré leur emprise sur cet endroit, désormais appelé le Hall des Démons.\n\nTrès peu d'aventuriers sont descendus aussi loin...",
   },
   IntroScene: {
-    text: "Bien des héros de tous horizons se sont aventurés dans le donjon avant vous. Certains en sont revenus avec des trésors et des artefacts magiques, mais de la plupart, on n'a plus jamais eu de nouvelles. Aucun n'a réussi à retrouver l'amulette de Yendor, qui serait cachée dans les profondeurs du donjon.\n\nVous vous sentez prêt à relever le défi et, surtout, vous sentez que la chance vous sourit. Il est temps de commencer votre propre aventure !",
+    text: "Bien des héros de tous horizons se sont aventurés dans le donjon avant vous. Certains en sont revenus avec des trésors et des artefacts magiques, mais de la plupart, on n'a plus jamais eu de nouvelles. Aucun n'a réussi à retrouver l'amulette de Yendor, qui serait cachée dans les profondeurs du donjon.\n\nVous vous sentez prêt à relever le défi et, surtout, vous sentez que la chance vous sourit. Il est temps de commencer votre propre aventure !",
   },
 } satisfies Translation<typeof en, 'fr'>;

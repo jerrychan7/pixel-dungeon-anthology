@@ -18,7 +18,7 @@ export default {
     empty: 'Raccourci vide',
   },
   AttackIndicator: {
-    attack: 'Attaquer : {name}',
+    attack: 'Attaquer : {name}',
   },
   Banner: {
     gameOver: 'Partie Terminée',
@@ -28,7 +28,7 @@ export default {
     busy: 'Occupé',
   },
   DangerIndicator: {
-    visibleEnemies: 'Ennemis visibles : {count}',
+    visibleEnemies: 'Ennemis visibles : {count}',
   },
   LootIndicator: {
     pickUp: 'Prendre',

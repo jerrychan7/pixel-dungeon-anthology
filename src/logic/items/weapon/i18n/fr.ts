@@ -8,9 +8,9 @@ import type { Translation } from '@shared/i18n';
 export default {
   Weapon: {
     identify:
-      "Vous connaissez maintenant assez bien cette arme ({item}) pour l'identifier : {result}.",
+      "Vous connaissez maintenant assez bien cette arme ({item}) pour l'identifier : {result}.",
     incompatible:
-      "L'interaction entre différents types de magies a effacé l'enchantement de cette arme !",
+      "L'interaction entre différents types de magie a effacé l'enchantement de cette arme !",
     broken: "{item} (hors d'usage) :{str}",
   },
 } satisfies Translation<typeof en, 'fr'>;

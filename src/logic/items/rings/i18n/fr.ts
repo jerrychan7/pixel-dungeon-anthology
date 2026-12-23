@@ -8,20 +8,20 @@ import type { Translation } from '@shared/i18n';
 export default {
   Ring: {
     identify:
-      "Vous connaissez maintenant assez bien cet anneau ({item}) pour l'identifier : {result}.",
+      "Vous connaissez maintenant assez bien cet anneau ({item}) pour l'identifier : {result}.",
     unequipTitle: 'Retirer un anneau',
     unequipMessage:
       "Vous ne pouvez porter que deux anneaux à la fois. Retirez l'un de vos anneaux équipés.",
-    known: "C'est : {item}",
+    known: "C'est : {item}",
     tightens: '{item} se resserre douloureusement autour de votre doigt',
     broken: "{item} (hors d'usage)",
     unknownName: 'anneau de {gem}',
     unknownInfo:
-      "Ce cercle de métal est orné d'une grosse gemme {gem} qui scintille dans les ténèbres. Qui sait quels effets cela peut avoir mis au doigt ?",
-    onFinger: '{desc}\n\nÀ votre doigt : {name}.',
+      "Ce cercle de métal est orné d'une grosse gemme {gem} qui scintille dans les ténèbres. Qui sait quels effets cela peut avoir mis au doigt ?",
+    onFinger: '{desc}\n\nÀ votre doigt : {name}.',
     onFingerCursed:
-      '{desc}\n\nÀ votre doigt : {name}. Cet anneau est maudit, vous ne pouvez pas le retirer.',
-    lurking: '{desc}\n\nVous ressentez une magie maléfique cachée dans cet anneau : {name}.',
+      '{desc}\n\nÀ votre doigt : {name}. Cet anneau est maudit, vous ne pouvez pas le retirer.',
+    lurking: '{desc}\n\nVous ressentez une magie maléfique cachée dans cet anneau : {name}.',
     gems: {
       diamond: 'diamant',
       opal: 'opale',
@@ -43,7 +43,7 @@ export default {
   },
   RingOfDetection: {
     name: 'Anneau de détection',
-    info: 'Cet anneau permet à son porteur de voir les pièges et les portes cachées sans prendre le temps de chercher. Un anneau de détection dégradé engourdira vos sens, rendant la détection des pièges et des portes cachées plus difficiles, même en les cherchant activement.',
+    info: 'Cet anneau permet à son porteur de voir les pièges et les portes cachées sans prendre le temps de chercher. Un anneau de détection dégradé engourdira vos sens, rendant la détection des pièges et des portes cachées plus difficile, même en les cherchant activement.',
   },
   RingOfElements: {
     name: 'anneau des éléments',
@@ -83,6 +83,6 @@ export default {
   },
   RingOfThorns: {
     name: "Anneau d'épines",
-    info: "Bien que cet anneau de donne pas de vraies épines, un ennemi qui vous attaque sera lui même blessé par une partie des dommages qu'il vous a infligés. Améliorer cet anneau ne donne aucun bonus supplémentaire.",
+    info: "Bien que cet anneau ne donne pas de vraies épines, un ennemi qui vous attaque sera lui-même blessé par une partie des dommages qu'il vous a infligés. Améliorer cet anneau ne donne aucun bonus supplémentaire.",
   },
 } satisfies Translation<typeof en, 'fr'>;

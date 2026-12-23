@@ -75,7 +75,11 @@ export default {
   'Ring.gems.quartz': ['remixed', 'Ring_Gems_10'],
   'Ring.gems.agate': ['remixed', 'Ring_Gems_11'],
   'RingOfAccuracy.name': ['shattered', 'items.rings.ringofaccuracy.name'],
-  'RingOfAccuracy.info': ['remixed', 'RingOfAccuracy_Info'],
+  'RingOfAccuracy.info': {
+    from: ['remixed', 'RingOfAccuracy_Info'],
+    edits: [[' den Feind', ', den Gegner']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'RingOfDetection.name': ['remixed', 'RingOfDetection_Name'],
   'RingOfDetection.info': {
     from: ['remixed', 'RingOfDetection_Info'],
@@ -85,7 +89,11 @@ export default {
   'RingOfElements.name': ['shattered', 'items.rings.ringofelements.name'],
   'RingOfElements.info': ['remixed', 'RingOfElements_Info'],
   'RingOfEvasion.name': ['shattered', 'items.rings.ringofevasion.name'],
-  'RingOfEvasion.info': ['remixed', 'RingOfEvasion_Info'],
+  'RingOfEvasion.info': {
+    from: ['remixed', 'RingOfEvasion_Info'],
+    edits: [['ce', 'ce,']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'RingOfHaggler.name': ['remixed', 'RingOfHaggler_Name'],
   'RingOfHaggler.info': {
     from: ['remixed', 'RingOfHaggler_Info'],
@@ -93,25 +101,40 @@ export default {
     reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
   },
   'RingOfHaste.name': ['shattered', 'items.rings.ringofhaste.name'],
-  'RingOfHaste.info': ['remixed', 'RingOfHaste_Info'],
+  'RingOfHaste.info': {
+    from: ['remixed', 'RingOfHaste_Info'],
+    edits: [
+      [
+        'ie allgemeine Zeitwahrnehmung des Trägers wodurch jegliche Aktionen ein wenig schneller durchgeführt werden',
+        'en Zeitfluss des Trägers, sodass er alle Aktionen ein wenig schneller ausführt',
+      ],
+    ],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'RingOfHerbalism.name': ['remixed', 'RingOfHerbalism_Name'],
-  'RingOfHerbalism.info': ['remixed', 'RingOfHerbalism_Info'],
+  'RingOfHerbalism.info': {
+    from: ['remixed', 'RingOfHerbalism_Info'],
+    edits: [['ce', 'ce,']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'RingOfMending.name': ['remixed', 'RingOfMending_Name'],
   'RingOfMending.info': {
     from: ['remixed', 'RingOfMending_Info'],
-    edits: [['n Regenerationskräfte', ' Regeneration deiner Gesundheit']],
-    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+    edits: [['n Regenerationskräfte', ' Regeneration deiner Gesundheit,']],
+    reason:
+      '按术语对照表、统一称呼、填入名字用原形，订正原译文；按评审意见订正拼写、标点、语法和误译',
   },
   'RingOfPower.name': ['remixed', 'RingOfPower_Name'],
   'RingOfPower.info': {
     from: ['remixed', 'RingOfPower_Info'],
     edits: [
       [
-        'erden durch das vom Ring ausgehende Energiefeld verstärkt. Verschlechterte Ringe der Kraft schwächen',
-        'ird durch das vom Ring ausgehende Energiefeld verstärkt. Ein verschlechterter Ring der Kraft schwächt',
+        'erden durch das vom Ring ausgehende Energiefeld verstärkt. Verschlechterte Ringe der Kraft schwächen deine Zauberstäbe jedoch erhebli',
+        'ird durch das vom Ring ausgehende Energiefeld verstärkt. Ein verschlechterter Ring der Kraft schwächt deine Zauberstäbe jedo',
       ],
     ],
-    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+    reason:
+      '按术语对照表、统一称呼、填入名字用原形，订正原译文；按评审意见订正拼写、标点、语法和误译',
   },
   'RingOfSatiety.name': ['remixed', 'RingOfSatiety_Name'],
   'RingOfSatiety.info': {
@@ -122,13 +145,23 @@ export default {
   'RingOfShadows.name': ['remixed', 'RingOfShadows_Name'],
   'RingOfShadows.info': {
     from: ['remixed', 'RingOfShadows_Info'],
-    edits: [['iesen Ring', 'en Ring der Schatten']],
-    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+    edits: [
+      [
+        'iesen Ring trägst, werden Gegner deine Anwesenheit später, oder gar nicht bemerken. Verschlechterte Ringe verraten dich jedoch sogar an Gegner',
+        'en Ring der Schatten trägst, werden Gegner deine Anwesenheit später oder gar nicht bemerken. Verschlechterte Ringe verraten dich jedoch sogar an Gegner,',
+      ],
+    ],
+    reason:
+      '按术语对照表、统一称呼、填入名字用原形，订正原译文；按评审意见订正拼写、标点、语法和误译',
   },
   'RingOfThorns.name': {
     from: ['remixed', 'RingOfThorns_Name'],
     edits: [['d', 'g']],
     reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
   },
-  'RingOfThorns.info': ['remixed', 'RingOfThorns_Info'],
+  'RingOfThorns.info': {
+    from: ['remixed', 'RingOfThorns_Info'],
+    edits: [['weiter', 'zusätzlich']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
 } satisfies TranslationSources<typeof en>;

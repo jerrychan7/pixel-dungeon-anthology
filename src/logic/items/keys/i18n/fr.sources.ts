@@ -10,11 +10,16 @@ export default {
     edits: [['ef', 'é']],
     reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
   },
-  'GoldenKey.info': ['remixed', 'GoldenKey_Info'],
+  'GoldenKey.info': {
+    from: ['remixed', 'GoldenKey_Info'],
+    edits: [['fre ', 'fre ']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'IronKey.fromDepth': {
     from: ['remixed', 'IronKey_FromDepth'],
-    edits: [['de fer du %d', 'en fer du {depth}']],
-    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+    edits: [['de fer du %de étage', 'en fer (étage {depth})']],
+    reason:
+      '按术语对照表、统一称呼、填入名字用原形，订正原译文；按评审意见订正拼写、标点、语法和误译',
   },
   'IronKey.name': {
     from: ['shattered', 'items.keys.ironkey.name'],
@@ -23,13 +28,23 @@ export default {
   },
   'IronKey.info': {
     from: ['shattered', 'items.keys.ironkey.desc'],
-    edits: [['ef', 'é']],
-    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+    edits: [
+      [
+        "ef en fer sont bien usées ; le cuir recouvrant sa tête se décompose avec l'âge. Quelle porte pourrait-elle bien ouvrir ",
+        "é en fer sont bien usées ; le cuir recouvrant sa tête se décompose avec l'âge. Quelle porte pourrait-elle bien ouvrir ",
+      ],
+    ],
+    reason:
+      '按术语对照表、统一称呼、填入名字用原形，订正原译文；按评审意见订正拼写、标点、语法和误译',
   },
   'SkeletonKey.name': {
     from: ['shattered', 'items.artifacts.skeletonkey.name'],
     edits: [['ef', 'é']],
     reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
   },
-  'SkeletonKey.info': ['remixed', 'SkeletonKey_Info'],
+  'SkeletonKey.info': {
+    from: ['remixed', 'SkeletonKey_Info'],
+    edits: [['nte ', 'nte ']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
 } satisfies TranslationSources<typeof en>;

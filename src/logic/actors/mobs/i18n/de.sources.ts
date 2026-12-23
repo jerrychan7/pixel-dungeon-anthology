@@ -5,7 +5,11 @@ import type { en } from './en';
 
 // own 是没照抄的原因。
 export default {
-  'Mob.died': ['remixed', 'Mob_Died'],
+  'Mob.died': {
+    from: ['remixed', 'Mob_Died'],
+    edits: [[' wie etwas in der Ferne', ', wie in der Ferne etwas']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'Mob.description': ['remixed', 'Mob_Desc'],
   'Mob.yell': {
     own: '自译，未经母语者审校',
@@ -15,37 +19,55 @@ export default {
   },
   'Sleeping.status': {
     from: ['remixed', 'Mob_StaSleepingStatus'],
-    edits: [['Dieser %s', '{name}:']],
-    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+    edits: [['r %s', ' Kreatur ({name})']],
+    reason:
+      '按术语对照表、统一称呼、填入名字用原形，订正原译文；按评审意见订正拼写、标点、语法和误译',
   },
   'Wandering.status': {
     from: ['remixed', 'Mob_StaWanderingStatus'],
-    edits: [['Dieser %s', '{name}:']],
-    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+    edits: [['r %s läuft herum', ' Kreatur ({name}) streift umher']],
+    reason:
+      '按术语对照表、统一称呼、填入名字用原形，订正原译文；按评审意见订正拼写、标点、语法和误译',
   },
   'Hunting.status': {
     from: ['remixed', 'Mob_StaHuntingStatus'],
-    edits: [['Dieser %s jagd', '{name}: jagt']],
-    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+    edits: [['r %s jagd', ' Kreatur ({name}) jagt']],
+    reason:
+      '按术语对照表、统一称呼、填入名字用原形，订正原译文；按评审意见订正拼写、标点、语法和误译',
   },
   'Fleeing.status': {
     from: ['remixed', 'Mob_StaFleeingStatus'],
-    edits: [['Dieser %s', '{name}:']],
-    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+    edits: [['r %s flüchte', ' Kreatur ({name}) flieh']],
+    reason:
+      '按术语对照表、统一称呼、填入名字用原形，订正原译文；按评审意见订正拼写、标点、语法和误译',
   },
   'Passive.status': {
     from: ['remixed', 'Mob_StaPassiveStatus'],
-    edits: [['Dieser %s', '{name}:']],
-    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+    edits: [['r %s', ' Kreatur ({name})']],
+    reason:
+      '按术语对照表、统一称呼、填入名字用原形，订正原译文；按评审意见订正拼写、标点、语法和误译',
   },
   'Acidic.name': ['shattered', 'actors.mobs.acidic.name'],
   'Albino.name': ['shattered', 'actors.mobs.albino.name'],
   'Bandit.name': ['shattered', 'actors.mobs.bandit.name'],
   'Bat.name': ['shattered', 'actors.mobs.bat.name'],
   'Bat.defenseVerb': ['remixed', 'Bat_Defense'],
-  'Bat.desc': ['remixed', 'Bat_Desc'],
+  'Bat.desc': {
+    from: ['remixed', 'Bat_Desc'],
+    edits: [
+      [
+        ' dem sie mit jedem erfolgreichen Angriff ihre eigene Gesundheit wieder ',
+        'dem sie mit jedem erfolgreichen Angriff ihre eigene Gesundheit wieder',
+      ],
+    ],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'Brute.name': ['shattered', 'actors.mobs.brute.name'],
-  'Brute.desc': ['remixed', 'Brute_Desc'],
+  'Brute.desc': {
+    from: ['remixed', 'Brute_Desc'],
+    edits: [['Schläger', 'Gnoll-Grobiane']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'Brute.enraged': {
     from: ['remixed', 'Brute_Enraged'],
     edits: [['Der %s', '{name}']],
@@ -62,7 +84,11 @@ export default {
     own: '自译，未经母语者审校',
   },
   'DM300.name': ['shattered', 'actors.mobs.dm300.name'],
-  'DM300.desc': ['remixed', 'DM300_Desc'],
+  'DM300.desc': {
+    from: ['remixed', 'DM300_Desc'],
+    edits: [['ie DM-300 und ander', 'er DM-300 und ähnlich']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'DM300.otherName': {
     own: '自译，未经母语者审校',
   },
@@ -95,7 +121,16 @@ export default {
   },
   'Golem.name': ['shattered', 'actors.mobs.golem.name'],
   'Golem.defenseVerb': ['shattered', 'actors.mobs.golem.def_verb'],
-  'Golem.desc': ['remixed', 'Golem_Desc'],
+  'Golem.desc': {
+    from: ['remixed', 'Golem_Desc'],
+    edits: [
+      [
+        ' Kraft der elementaren Beschwörung zu kombinieren. Sie nutzen Erdelementare, um ihre mechanischen Golemkörper zu "beseelen"',
+        'en Macht der elementaren Beschwörung zu kombinieren. Sie nutzten Erdgeister, um ihre mechanischen Golemkörper zu "beseelen",',
+      ],
+    ],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'Goo.name': ['shattered', 'actors.mobs.goo.name'],
   'Goo.desc': {
     own: '自译，未经母语者审校',
@@ -139,7 +174,11 @@ export default {
   },
   'Undead.name': ['remixed', 'Undead_Name'],
   'Undead.defenseVerb': ['shattered', 'actors.mobs.npcs.blacksmith.def_verb'],
-  'Undead.desc': ['remixed', 'Undead_Desc'],
+  'Undead.desc': {
+    from: ['remixed', 'Undead_Desc'],
+    edits: [['nden ', 'nden Menge ']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'Mimic.name': ['shattered', 'actors.mobs.mimic.name'],
   'Mimic.desc': {
     from: ['remixed', 'Mimic_Desc'],
@@ -169,13 +208,23 @@ export default {
   'Rat.name': ['shattered', 'actors.mobs.rat.name'],
   'Rat.desc': ['remixed', 'Rat_Desc'],
   'Scorpio.name': ['shattered', 'actors.mobs.scorpio.name'],
-  'Scorpio.desc': ['remixed', 'Scorpio_Desc'],
+  'Scorpio.desc': {
+    from: ['remixed', 'Scorpio_Desc'],
+    edits: [['lähme', 'verkrüppel']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'Senior.name': ['shattered', 'actors.mobs.senior.name'],
   'Shaman.name': ['shattered', 'actors.mobs.shaman.name'],
   'Shaman.desc': {
     from: ['remixed', 'Shaman_Desc'],
-    edits: [['ls', 'l-S']],
-    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+    edits: [
+      [
+        'schamanen bevorzugen Kampfzauber um ihre fehlende Stärke auszugleichen. Sie zögern nicht, sie auf jeden anzuwenden',
+        '-Schamanen bevorzugen Kampfzauber, um ihre fehlende Stärke auszugleichen. Sie zögern nicht, sie auf jeden anzuwenden,',
+      ],
+    ],
+    reason:
+      '按术语对照表、统一称呼、填入名字用原形，订正原译文；按评审意见订正拼写、标点、语法和误译',
   },
   'Shaman.lightning': {
     from: ['remixed', 'Shaman_Killed'],
@@ -198,7 +247,16 @@ export default {
   },
   'Skeleton.explosion': ['shattered', 'actors.mobs.skeleton.explo_kill'],
   'Spinner.name': ['shattered', 'actors.mobs.spinner.name'],
-  'Spinner.desc': ['remixed', 'Spinner_Desc'],
+  'Spinner.desc': {
+    from: ['remixed', 'Spinner_Desc'],
+    edits: [
+      [
+        ', ängstliche Höhlenspinne versucht es, direkten Kampf zu vermeiden, bevorzugt es in einiger Entfernung zu warten, während ihre Opfer, eingewickelt in ihr klebriges Spinnennetz, langsam an ihrem giftigen Biss sterben',
+        'n, pelzigen Höhlenspinnen versuchen, den direkten Kampf zu vermeiden. Sie warten lieber in einiger Entfernung, während ihr Opfer, verstrickt in das ausgeschiedene Spinnennetz, langsam an ihrem giftigen Biss stirbt',
+      ],
+    ],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'Statue.name': ['shattered', 'actors.mobs.statue.name'],
   'Statue.desc': {
     from: ['remixed', 'Statue_Desc'],
@@ -216,11 +274,12 @@ export default {
     from: ['remixed', 'Succubus_Desc'],
     edits: [
       [
-        'verführerische Dämonin (auf eine gothische Art )',
-        'Succubus, eine verführerische Dämonin (auf eine gothische Art),',
+        'Die verführerische Dämonin (auf eine gothische Art ) benutzt ihren Zauber um den Helden zu betören. Durch diesen Zauber kann der Held nicht angreifen, bis der Zauber aufhör',
+        'Succubi sind Dämoninnen, die wie verführerische Mädchen (mit leichtem Gothic-Einschlag) aussehen. Mit ihrer Magie betört ein Succubus den Helden, der dann nichts angreifen kann, bis der Zauber nachläss',
       ],
     ],
-    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+    reason:
+      '按术语对照表、统一称呼、填入名字用原形，订正原译文；按评审意见订正拼写、标点、语法和误译',
   },
   'Swarm.name': ['shattered', 'actors.mobs.swarm.name'],
   'Swarm.defenseVerb': ['remixed', 'Swarm_Defense'],
@@ -228,11 +287,12 @@ export default {
     from: ['shattered', 'actors.mobs.swarm.desc'],
     edits: [
       [
-        'Schwarm Fliegen summt verärgert. Jeder nicht-magischer',
-        'Fliegenschwarm summt verärgert. Jeder nicht-magische',
+        'Schwarm Fliegen summt verärgert. Jeder nicht-magischer Angriff wird ihn in zwei kleinere aber genau ',
+        'Fliegenschwarm summt verärgert. Jeder nicht-magische Angriff wird ihn in zwei kleinere, aber genau',
       ],
     ],
-    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+    reason:
+      '按术语对照表、统一称呼、填入名字用原形，订正原译文；按评审意见订正拼写、标点、语法和误译',
   },
   'Tengu.name': ['shattered', 'actors.mobs.tengu.name'],
   'Tengu.desc': {
@@ -304,7 +364,16 @@ export default {
   'Yog.otherName': {
     own: '自译，未经母语者审校',
   },
-  'Yog.desc': ['remixed', 'Yog_Desc'],
+  'Yog.desc': {
+    from: ['remixed', 'Yog_Desc'],
+    edits: [
+      [
+        'e alte Gottheit, ein mächtiges Wesen aus dem Reich des Chaos. Ein Jahrhundert zuvor konnten die alten Zwerge den Krieg gegen seine Armeen von Dämonen endlich gewinnen, waren aber nicht in der Lage, die Gottheit selbst zu töten. Stattdessen haben sie ihn in den Hallen unter ihrer Stadt eingesperrt, daran glaubend, dass er zu schwach sei, sich jemals wieder zu erheben',
+        ' Alter Gott, ein mächtiges Wesen aus den Reichen des Chaos. Vor einem Jahrhundert gewannen die alten Zwerge nur knapp den Krieg gegen seine Dämonenarmee, konnten den Gott selbst aber nicht töten. Stattdessen sperrten sie ihn in den Hallen unter ihrer Stadt ein, im Glauben, er sei zu schwach, um sich je wieder zu erheben.',
+      ],
+    ],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'Yog.hope': ['remixed', 'Yog_Info2'],
   'RottingFist.name': ['shattered', 'actors.mobs.yogfist$rottingfist.name'],
   'BurningFist.name': ['shattered', 'actors.mobs.yogfist$burningfist.name'],

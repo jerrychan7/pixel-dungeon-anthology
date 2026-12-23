@@ -8,7 +8,7 @@ import type { Translation } from '@shared/i18n';
 export default {
   Boomerang: {
     name: 'Bumerang',
-    info: 'Wenn diese flach-gekrümmte Waffe auf den Feind geworfen wird, kehrt sie wieder in die Hand des Werfers zurück.',
+    info: 'Auf den Feind geworfen, kehrt dieses flache, gekrümmte Wurfholz in die Hand des Werfers zurück.',
   },
   CurareDart: {
     name: 'Lähmender Pfeil',
@@ -20,7 +20,7 @@ export default {
   },
   IncendiaryDart: {
     name: 'Brand-Wurfpfeil',
-    info: 'Jede dieser Pfeilspitzen ist dafür gemacht, solange in einem Gegner zu verweilen, bis dieser in hellen Flammen aufgeht.',
+    info: 'Die Spitze jedes dieser Pfeile soll ihn am Ziel festheften, während die an seinem Schaft befestigten instabilen Stoffe in hellen Flammen auflodern.',
   },
   Javelin: {
     name: 'Wurfspeer',
@@ -28,9 +28,9 @@ export default {
   },
   MissileWeapon: {
     title: 'Fernkampfwaffe',
-    yes: 'Ja, ich weiß was ich tue.',
-    no: 'Nein, ich habe meine Meinung geändert.',
-    sure: 'Willst du es wirklich als Nahkampfwaffe ausrüsten?',
+    yes: 'Ja, ich weiß, was ich tue',
+    no: 'Nein, ich habe es mir anders überlegt.',
+    sure: 'Willst du sie wirklich als Nahkampfwaffe ausrüsten?',
     average: '\n\nDer durchschnittliche Schaden dieser Waffe beträgt {damage} Punkte pro Treffer. ',
     encumbered:
       'Deine Stärke reicht nicht aus, daher sind Genauigkeit und Tempo deiner Angriffe mit dieser Waffe verringert: {name}.',

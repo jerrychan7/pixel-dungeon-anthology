@@ -7,7 +7,7 @@ import type { Translation } from '@shared/i18n';
 export default {
   ActionLabel: {
     drink: 'TRINKEN',
-    drop: 'FALLEN LASSEN',
+    drop: 'WEGLEGEN',
     throw: 'WERFEN',
     endTheGame: 'SPIEL BEENDEN',
     apply: 'ANWENDEN',
@@ -21,13 +21,13 @@ export default {
     spectralBlades: 'GEISTER KLINGEN',
     moltenEarth: 'GESCHMOLZENE ERDE',
     smokeBomb: 'RAUCHBOMBE',
-    heroicLeap: 'HELDENHAFTER SPRUNG',
+    heroicLeap: 'HELDENSPRUNG',
     open: 'ÖFFNEN',
     eat: 'ESSEN',
     mine: 'ABBAUEN',
     zap: 'FEUERN',
     disenchant: 'ENTZAUBERN',
-    reforge: 'WIEDERVERWERTEN',
+    reforge: 'UMSCHMIEDEN',
     plant: 'PFLANZEN',
   },
   About: {

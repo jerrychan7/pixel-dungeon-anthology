@@ -65,7 +65,11 @@ export default {
   'ClassArmor.notEquipped': ['shattered', 'items.armor.classarmor.not_equipped'],
   'ClassArmor.info': ['remixed', 'ClassArmor_Desc'],
   'ClothArmor.name': ['shattered', 'items.armor.clotharmor.name'],
-  'ClothArmor.info': ['shattered', 'items.armor.clotharmor.desc'],
+  'ClothArmor.info': {
+    from: ['shattered', 'items.armor.clotharmor.desc'],
+    edits: [['sehr leichte Rüstung bietet einen grundlegen', 'leichte Rüstung bietet grundlegend']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'HuntressArmor.noEnemies': ['shattered', 'items.armor.huntressarmor.no_enemies'],
   'HuntressArmor.notHuntress': ['remixed', 'HuntressArmor_NotHuntress'],
   'HuntressArmor.name': ['remixed', 'HuntressArmor_Name'],

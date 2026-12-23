@@ -5,9 +5,17 @@ import type { en } from './en';
 
 // 每条取自哪个仓库的哪一条；第三项是取用时去掉的后缀。own 是没照抄的原因。
 export default {
-  'Level.hiddenPlate': ['remixed', 'Level_HiddenPlate'],
+  'Level.hiddenPlate': {
+    from: ['remixed', 'Level_HiddenPlate'],
+    edits: [['wurde ausgelöst!.', 'klickt!']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'Level.chasmName': ['shattered', 'levels.level.chasm_name'],
-  'Level.floorName': ['shattered', 'levels.level.floor_name'],
+  'Level.floorName': {
+    from: ['shattered', 'levels.level.floor_name'],
+    edits: [['Ebene', 'Boden']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'Level.grassName': ['shattered', 'levels.level.grass_name'],
   'Level.waterName': ['shattered', 'levels.level.water_name'],
   'Level.wallName': ['shattered', 'levels.level.wall_name'],
@@ -54,7 +62,11 @@ export default {
   'Level.trapDesc': ['remixed', 'Level_TileDescTrap'],
   'Level.inactiveTrapDesc': ['shattered', 'levels.level.inactive_trap_desc'],
   'Level.statueDesc': ['shattered', 'levels.level.statue_desc'],
-  'Level.alchemyDesc': ['remixed', 'Level_TileDescAlchemy'],
+  'Level.alchemyDesc': {
+    from: ['remixed', 'Level_TileDescAlchemy'],
+    edits: [['nein', 'nein,']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'Level.emptyWellDesc': ['shattered', 'levels.level.empty_well_desc'],
   'SewerLevel.waterName': ['shattered', 'levels.sewerlevel.water_name'],
   'SewerLevel.emptyDecoDesc': ['shattered', 'levels.sewerlevel.empty_deco_desc'],

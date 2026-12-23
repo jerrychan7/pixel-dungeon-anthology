@@ -6,7 +6,11 @@ import type { en } from './en';
 // own 是没照抄的原因。
 export default {
   'Mob.died': ['remixed', 'Mob_Died'],
-  'Mob.description': ['remixed', 'Mob_Desc'],
+  'Mob.description': {
+    from: ['remixed', 'Mob_Desc'],
+    edits: [['t ', 't ']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'Mob.yell': {
     own: '自译，未经母语者审校',
   },
@@ -15,28 +19,33 @@ export default {
   },
   'Sleeping.status': {
     from: ['remixed', 'Mob_StaSleepingStatus'],
-    edits: [['Ce %s dort', '{name} : en train de dormir']],
-    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+    edits: [[' %s', 'tte créature ({name})']],
+    reason:
+      '按术语对照表、统一称呼、填入名字用原形，订正原译文；按评审意见订正拼写、标点、语法和误译',
   },
   'Wandering.status': {
     from: ['remixed', 'Mob_StaWanderingStatus'],
-    edits: [['Ce %s vagabonde', '{name} : en train de vagabonder']],
-    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+    edits: [[' %s vagabon', 'tte créature ({name}) rô']],
+    reason:
+      '按术语对照表、统一称呼、填入名字用原形，订正原译文；按评审意见订正拼写、标点、语法和误译',
   },
   'Hunting.status': {
     from: ['remixed', 'Mob_StaHuntingStatus'],
-    edits: [['Ce %s', '{name} : en pleine']],
-    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+    edits: [[' %s', 'tte créature ({name})']],
+    reason:
+      '按术语对照表、统一称呼、填入名字用原形，订正原译文；按评审意见订正拼写、标点、语法和误译',
   },
   'Fleeing.status': {
     from: ['remixed', 'Mob_StaFleeingStatus'],
-    edits: [['Ce %s prend la', '{name} : en']],
-    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+    edits: [[' %s prend la fuite', 'tte créature ({name}) fuit']],
+    reason:
+      '按术语对照表、统一称呼、填入名字用原形，订正原译文；按评审意见订正拼写、标点、语法和误译',
   },
   'Passive.status': {
     from: ['remixed', 'Mob_StaPassiveStatus'],
-    edits: [['Ce %s est passif', '{name} : sans réaction']],
-    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+    edits: [[' %s est passif', 'tte créature ({name}) reste passive']],
+    reason:
+      '按术语对照表、统一称呼、填入名字用原形，订正原译文；按评审意见订正拼写、标点、语法和误译',
   },
   'Acidic.name': ['shattered', 'actors.mobs.acidic.name'],
   'Albino.name': ['shattered', 'actors.mobs.albino.name'],
@@ -45,8 +54,16 @@ export default {
   'Bat.defenseVerb': ['remixed', 'Bat_Defense'],
   'Bat.desc': ['remixed', 'Bat_Desc'],
   'Brute.name': ['shattered', 'actors.mobs.brute.name'],
-  'Brute.desc': ['remixed', 'Brute_Desc'],
-  'Brute.enraged': ['remixed', 'Brute_Enraged'],
+  'Brute.desc': {
+    from: ['remixed', 'Brute_Desc'],
+    edits: [['z', 's']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
+  'Brute.enraged': {
+    from: ['remixed', 'Brute_Enraged'],
+    edits: [['%s devient enragé ', '{name} devient enragé ']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'Brute.enragedStatus': ['shattered', 'actors.mobs.brute.enraged'],
   'Crab.name': ['shattered', 'actors.mobs.crab.name'],
   'Crab.defenseVerb': ['remixed', 'Crab_Defense'],
@@ -65,26 +82,45 @@ export default {
   'DM300.otherName': {
     own: '自译，未经母语者审校',
   },
-  'DM300.repairs': ['remixed', 'DM300_Info1'],
-  'DM300.missionFailed': ['remixed', 'DM300_Info2'],
+  'DM300.repairs': {
+    from: ['remixed', 'DM300_Info1'],
+    edits: [['re ', 're ']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
+  'DM300.missionFailed': {
+    from: ['remixed', 'DM300_Info2'],
+    edits: [['E', 'É']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'DM300.unauthorised': {
     own: '自译，未经母语者审校',
   },
   'Elemental.name': ['shattered', 'actors.mobs.elemental$fireelemental.name'],
   'Elemental.desc': ['remixed', 'FireElemental_Desc'],
   'Eye.name': ['shattered', 'actors.mobs.eye.name'],
-  'Eye.desc': ['remixed', 'Eye_Desc'],
+  'Eye.desc': {
+    from: ['remixed', 'Eye_Desc'],
+    edits: [
+      [
+        'transperçant sans retenue, ignorant ses alliés et les blessants',
+        'mortel sans retenue, ignorant ses alliés et les blessant',
+      ],
+    ],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'Eye.deathgaze': {
     from: ['remixed', 'Eye_Kill'],
-    edits: [["le regard perçant de l'%s", '{name} : son regard perçant']],
-    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+    edits: [["le regard perçant de l'%s", '{name} : son regard mortel']],
+    reason:
+      '按术语对照表、统一称呼、填入名字用原形，订正原译文；按评审意见订正拼写、标点、语法和误译',
   },
   'FetidRat.name': ['shattered', 'actors.mobs.fetidrat.name'],
   'FetidRat.defenseVerb': ['remixed', 'Bat_Defense'],
   'FetidRat.desc': {
     from: ['remixed', 'FetidRat_Desc'],
-    edits: [['t ', 't marsupial ']],
-    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+    edits: [['est', 'marsupial est bien']],
+    reason:
+      '按术语对照表、统一称呼、填入名字用原形，订正原译文；按评审意见订正拼写、标点、语法和误译',
   },
   'Gnoll.name': ['shattered', 'actors.mobs.gnoll.name'],
   'Gnoll.desc': {
@@ -99,7 +135,11 @@ export default {
   },
   'Golem.name': ['shattered', 'actors.mobs.golem.name'],
   'Golem.defenseVerb': ['shattered', 'actors.mobs.golem.def_verb'],
-  'Golem.desc': ['remixed', 'Golem_Desc'],
+  'Golem.desc': {
+    from: ['remixed', 'Golem_Desc'],
+    edits: [['x pouvoirs engageant les pouvoirs', ' pouvoir de liaison']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'Goo.name': ['shattered', 'actors.mobs.goo.name'],
   'Goo.desc': {
     own: '自译，未经母语者审校',
@@ -107,7 +147,11 @@ export default {
   'Goo.spawnName': {
     own: '自译，未经母语者审校',
   },
-  'Goo.pumping': ['shattered', 'actors.mobs.goo.pumpup'],
+  'Goo.pumping': {
+    from: ['shattered', 'actors.mobs.goo.pumpup'],
+    edits: [['ie ', 'ie ']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'Goo.glurp': ['shattered', 'actors.mobs.goo.defeated'],
   'Goo.glurpGlurp': {
     own: '自译，未经母语者审校',
@@ -135,8 +179,16 @@ export default {
     edits: [['Tu ne peux pas me tuer, %s', 'Vous ne pouvez pas me tuer, {hero}']],
     reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
   },
-  'King.arise': ['remixed', 'King_Info2'],
-  'King.howDare': ['remixed', 'King_Info3'],
+  'King.arise': {
+    from: ['remixed', 'King_Info2'],
+    edits: [['s ', 's ']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
+  'King.howDare': {
+    from: ['remixed', 'King_Info3'],
+    edits: [['s ', 's ']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'Undead.name': ['remixed', 'Undead_Name'],
   'Undead.defenseVerb': ['remixed', 'Undead_Defense'],
   'Undead.desc': ['remixed', 'Undead_Desc'],
@@ -157,12 +209,10 @@ export default {
   'Monk.disarm': {
     from: ['remixed', 'Monk_Disarm'],
     edits: [
-      [
-        '%1$s vous a arraché le %2$s des mains !',
-        '{name} vous désarme ! Arme arrachée de vos mains : {weapon}.',
-      ],
+      ['%1$s vous a arraché le %2$s des mains !', '{name} vous désarme ! Arme perdue : {weapon}'],
     ],
-    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+    reason:
+      '按术语对照表、统一称呼、填入名字用原形，订正原译文；按评审意见订正拼写、标点、语法和误译',
   },
   'Piranha.name': ['shattered', 'actors.mobs.piranha.name'],
   'Piranha.desc': ['remixed', 'Piranha_Desc'],
@@ -173,7 +223,11 @@ export default {
     reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
   },
   'Scorpio.name': ['shattered', 'actors.mobs.scorpio.name'],
-  'Scorpio.desc': ['remixed', 'Scorpio_Desc'],
+  'Scorpio.desc': {
+    from: ['remixed', 'Scorpio_Desc'],
+    edits: [['empoisonnées et cranté', 'crantées et estropiant']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'Senior.name': ['shattered', 'actors.mobs.senior.name'],
   'Shaman.name': ['shattered', 'actors.mobs.shaman.name'],
   'Shaman.desc': {
@@ -183,8 +237,9 @@ export default {
   },
   'Shaman.lightning': {
     from: ['remixed', 'Shaman_Killed'],
-    edits: [["L'éclair du %s", '{name} : son éclair']],
-    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+    edits: [["L'éclair du %s", '{name} : son éclair']],
+    reason:
+      '按术语对照表、统一称呼、填入名字用原形，订正原译文；按评审意见订正拼写、标点、语法和误译',
   },
   'Shielded.name': ['remixed', 'Shielded_Name'],
   'Shielded.defenseVerb': ['remixed', 'Shielded_Defense'],
@@ -192,18 +247,37 @@ export default {
   'Skeleton.defenseVerb': ['shattered', 'actors.mobs.skeleton.def_verb'],
   'Skeleton.desc': {
     from: ['remixed', 'Skeleton_Desc'],
-    edits: [['En les blessant suffisamment', 'Quand ils subissent assez de dommages']],
-    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+    edits: [
+      [
+        'En les blessant suffisamment, ils se désintègrero',
+        'Quand ils subissent assez de dommages, ils se désintègre',
+      ],
+    ],
+    reason:
+      '按术语对照表、统一称呼、填入名字用原形，订正原译文；按评审意见订正拼写、标点、语法和误译',
   },
   'Skeleton.explosion': ['shattered', 'actors.mobs.skeleton.explo_kill'],
   'Spinner.name': ['shattered', 'actors.mobs.spinner.name'],
-  'Spinner.desc': ['remixed', 'Spinner_Desc'],
+  'Spinner.desc': {
+    from: ['remixed', 'Spinner_Desc'],
+    edits: [["d'", 'à ']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'Statue.name': ['shattered', 'actors.mobs.statue.name'],
   'Statue.desc': {
     own: '自译，未经母语者审校',
   },
   'Succubus.name': ['shattered', 'actors.mobs.succubus.name'],
-  'Succubus.desc': ['remixed', 'Succubus_Desc'],
+  'Succubus.desc': {
+    from: ['remixed', 'Succubus_Desc'],
+    edits: [
+      [
+        "ayant l'aspec de jeunes femmes séductrices ( d'un point de vue gothique ). En utilisant leur magie, ils peuvent envoûter un héros, qui deviendra incapable d'attaquer quoi que ce soit avant",
+        "qui ont l'aspect de jeunes femmes séductrices (dans un style un peu gothique). Par leur magie, elles peuvent envoûter un héros, qui ne pourra plus rien attaquer jusqu'à",
+      ],
+    ],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'Swarm.name': ['shattered', 'actors.mobs.swarm.name'],
   'Swarm.defenseVerb': ['remixed', 'Swarm_Defense'],
   'Swarm.desc': ['shattered', 'actors.mobs.swarm.desc'],
@@ -222,7 +296,11 @@ export default {
     own: '自译，未经母语者审校',
   },
   'Tengu.freeAtLast': ['shattered', 'actors.mobs.tengu.defeated'],
-  'Tengu.gotcha': ['shattered', 'actors.mobs.tengu.notice_gotcha'],
+  'Tengu.gotcha': {
+    from: ['shattered', 'actors.mobs.tengu.notice_gotcha'],
+    edits: [['%s ', '{hero} ']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'Thief.name': ['shattered', 'actors.mobs.thief.name'],
   'Thief.desc': {
     from: ['remixed', 'Thief_Desc'],
@@ -236,8 +314,9 @@ export default {
   },
   'Thief.stole': {
     from: ['remixed', 'Thief_Stole'],
-    edits: [['%1$s vous a volé votre %2$s', '{name} vous a volé quelque chose : {item}']],
-    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+    edits: [['%1$s vous a volé votre %2$s ', '{name} vous a volé : {item} ']],
+    reason:
+      '按术语对照表、统一称呼、填入名字用原形，订正原译文；按评审意见订正拼写、标点、语法和误译',
   },
   'Thief.carries': {
     own: '自译，未经母语者审校',
@@ -255,8 +334,9 @@ export default {
   },
   'Warlock.shadowBolt': {
     from: ['remixed', 'Warlock_Killed'],
-    edits: [['La flèche des ténèbres du %', '{name} : sa flèche des ténèbre']],
-    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+    edits: [['La flèche des ténèbres du %', '{name} : sa flèche des ténèbre']],
+    reason:
+      '按术语对照表、统一称呼、填入名字用原形，订正原译文；按评审意见订正拼写、标点、语法和误译',
   },
   'Wraith.name': ['shattered', 'actors.mobs.wraith.name'],
   'Wraith.defenseVerb': ['remixed', 'Wraith_Defense'],
@@ -269,7 +349,11 @@ export default {
   'Yog.otherName': {
     own: '自译，未经母语者审校',
   },
-  'Yog.desc': ['remixed', 'Yog_Desc'],
+  'Yog.desc': {
+    from: ['remixed', 'Yog_Desc'],
+    edits: [['A', 'À']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'Yog.hope': ['remixed', 'Yog_Info2'],
   'RottingFist.name': ['shattered', 'actors.mobs.yogfist$rottingfist.name'],
   'BurningFist.name': ['shattered', 'actors.mobs.yogfist$burningfist.name'],

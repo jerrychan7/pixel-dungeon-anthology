@@ -8,7 +8,7 @@ export default {
   Potion: {
     harmfulTitle: 'Schädlicher Trank!',
     beneficialTitle: 'Nützlicher Trank',
-    yes: 'Ja, ich weiß was ich tue',
+    yes: 'Ja, ich weiß, was ich tue',
     no: 'Nein, lieber doch nicht...',
     sureDrink:
       'Willst du ihn wirklich trinken? Normalerweise sollte dieser Trank auf deine Gegner geworfen werden.',
@@ -35,20 +35,20 @@ export default {
   },
   PotionOfExperience: {
     name: 'Trank der Erfahrung',
-    desc: 'Die angesammelte Erfahrung vieler Kämpfe reduziert zu einer Flüssigkeit. Wenn dies getrunken wird, steigert er deine aktuelle Stufe.',
+    desc: 'Die gesammelte Erfahrung unzähliger Kämpfe in flüssiger Form. Dieser Trank erhöht sofort deine Erfahrungsstufe.',
   },
   PotionOfFrost: {
     name: 'Trank des Frosts',
-    desc: 'Sobald diese Chemikalie mit Luft in Berührung kommt, verwandelt sie sich in eine Frostwolke die jegliche Kreatur die sie umgibt auf der Stelle einfriert - und ihr damit jegliche Möglichkeit der Bewegung oder Handelns nimmt.',
+    desc: 'Kommt diese Chemikalie mit Luft in Berührung, verdampft sie zu einer eisigen Wolke. Jede Kreatur, die sie berührt, friert auf der Stelle fest und kann weder handeln noch sich bewegen.',
   },
   PotionOfHealing: {
     name: 'Heiltrank',
-    desc: 'Ein Elixier das deine Gesundheit vollständig wiederherstellt und jegliche Vergiftung neutralisiert.',
+    desc: 'Ein Elixier, das deine Gesundheit vollständig wiederherstellt und jegliche Vergiftung neutralisiert.',
     apply: 'Deine Wunden heilen vollständig.',
   },
   PotionOfInvisibility: {
     name: 'Trank der Unsichtbarkeit',
-    desc: 'Dieser Trank macht dich vorübergehend unsichtbar. Solange du unsichtbar bist, können dich deine Feinde nicht erkennen. Sobald du einen Feind attackierst, einen Zauberstab oder eine Schriftrolle benutzt, wird die Wirkung dieses Effekts verpuffen.',
+    desc: 'Dieser Trank macht dich vorübergehend unsichtbar. Solange du unsichtbar bist, können dich deine Feinde nicht erkennen. Sobald du einen Feind attackierst, einen Zauberstab oder eine Schriftrolle vor den Augen eines Feindes benutzt, verpufft die Wirkung.',
     apply: 'Du siehst, wie deine Hände unsichtbar werden!',
   },
   PotionOfLevitation: {
@@ -58,7 +58,7 @@ export default {
   },
   PotionOfLiquidFlame: {
     name: 'Trank der flüssigen Flamme',
-    desc: 'Dieser Trank beinhaltet eine instabile Mischung, welche bei Kontakt mit der Luft in gewaltige Flammen ausbrechen wird.',
+    desc: 'Dieser Trank beinhaltet eine instabile Mischung, die bei Kontakt mit der Luft in gewaltige Flammen ausbrechen wird.',
   },
   PotionOfMight: {
     name: 'Trank der Macht',
@@ -68,7 +68,7 @@ export default {
   },
   PotionOfMindVision: {
     name: 'Trank der übersinnlichen Wahrnehmung',
-    desc: 'Nachdem dies getrunken wurde erlangt dein Geist die Fähigkeit die Anwesenheit entfernter Kreaturen durch Wände hindurch wahrzunehmen. Dieser Trank gestattet es dir ebenfalls durch benachbarte Wände oder Türen hindurch zu sehen.',
+    desc: 'Nachdem du dies getrunken hast, erlangt dein Geist die Fähigkeit, die Anwesenheit entfernter Kreaturen durch Wände hindurch wahrzunehmen. Dieser Trank gestattet es dir ebenfalls durch benachbarte Wände oder Türen hindurch zu sehen.',
     others: 'Irgendwie kannst du die Präsenz der Gedanken anderer Kreaturen wahrnehmen!',
     alone: 'Irgendwie weißt du, dass du im Moment auf dieser Ebene alleine bist.',
   },
@@ -78,7 +78,7 @@ export default {
   },
   PotionOfPurity: {
     name: 'Trank der Reinigung',
-    desc: 'Dieses Gegengift wird schnell alle gefährlichen Gase im Wirkungsbereich neutralisieren. Wenn man es trinkt wird man einige Zeit gegen solche Gase immun.',
+    desc: 'Dieses Reagenz neutralisiert schnell alle gefährlichen Gase im Wirkungsbereich. Wenn man es trinkt, ist man eine Zeit lang gegen solche Gase immun.',
     freshness: 'Du spürst ungewöhnliche Frische in der Luft.',
     noSmell: 'Du kannst keine Gerüche mehr wahrnehmen!',
   },
@@ -90,6 +90,6 @@ export default {
   },
   PotionOfToxicGas: {
     name: 'Trank des Giftgases',
-    desc: 'Sobald dieses luftdichte Flasche geöffnet oder zerstört wird, entweicht eine grüne Wolke aus tödlich-toxischen Gasen. Du solltest erwägen, diesen Trank auf Gegner zu werfen anstatt ihn in deiner Hand zu entkorken.',
+    desc: 'Sobald diese unter Druck stehende Flasche geöffnet oder zerstört wird, entweicht eine grüne Wolke aus tödlich-toxischen Gasen. Du solltest erwägen, diesen Trank auf Gegner zu werfen, anstatt ihn in deiner Hand zu entkorken.',
   },
 } satisfies Translation<typeof en, 'de'>;

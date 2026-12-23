@@ -10,11 +10,21 @@ export default {
   },
   'Plant.seedOf': {
     from: ['shattered', 'plants.plant$seed.seed_of'],
-    edits: [['de %s', ': {plant}']],
-    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+    edits: [[' de %s', ' : {plant}']],
+    reason:
+      '按术语对照表、统一称呼、填入名字用原形，订正原译文；按评审意见订正拼写、标点、语法和误译',
   },
   'Dreamweed.name': ['remixed', 'Dreamweed_Name'],
-  'Dreamweed.desc': ['remixed', 'Dreamweed_Desc'],
+  'Dreamweed.desc': {
+    from: ['remixed', 'Dreamweed_Desc'],
+    edits: [
+      [
+        "Toucher de l'herberêve lui fera sécréter un nuage de gaz scintillant et qui causera la confusion à celui qui le respirera",
+        "Au toucher, l'herberêve sécrète un nuage de gaz scintillant qui plonge dans la confusion",
+      ],
+    ],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'Earthroot.name': ['shattered', 'plants.earthroot.name'],
   'Earthroot.desc': {
     from: ['remixed', 'Earthroot_Desc'],
@@ -38,7 +48,11 @@ export default {
   },
   'Rotberry.name': ['shattered', 'plants.rotberry.name'],
   'Rotberry.desc': ['remixed', 'WandMaker_RotberryDesc'],
-  'Rotberry.roar': ['remixed', 'WandMaker_RotberryInfo'],
+  'Rotberry.roar': {
+    from: ['remixed', 'WandMaker_RotberryInfo'],
+    edits: [['ends en écho dans tout le donjon ', 'and en écho dans tout le donjon ']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'Sorrowmoss.name': ['shattered', 'plants.sorrowmoss.name'],
   'Sorrowmoss.desc': ['shattered', 'plants.sorrowmoss.desc'],
   'Sungrass.name': ['shattered', 'plants.sungrass.name'],

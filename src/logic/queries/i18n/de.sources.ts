@@ -21,7 +21,11 @@ export default {
   'describeCell.tomb': ['shattered', 'items.heap.tomb'],
   'describeCell.skeleton': ['shattered', 'items.heap.skeleton'],
   'describeCell.wontKnow': ['shattered', 'items.heap.chest_desc'],
-  'describeCell.owner': ['shattered', 'items.heap.tomb_desc'],
+  'describeCell.owner': {
+    from: ['shattered', 'items.heap.tomb_desc'],
+    edits: [[' n', ' N']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'describeCell.remains': ['shattered', 'items.heap.remains_desc'],
   'describeCell.needKey': {
     own: '自译，未经母语者审校',

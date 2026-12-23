@@ -7,15 +7,34 @@ import type { en } from './en';
 export default {
   'Scroll.blinded': {
     from: ['remixed', 'Scroll_Blinded'],
-    reason: '只差引号和空白',
+    edits: [['le', 'lé']],
+    reason: '只差引号和空白；按评审意见订正拼写、标点、语法和误译',
   },
   'Scroll.unknownName': {
     from: ['remixed', 'Scroll_Name'],
     edits: [['\\', '"']],
     reason: '改过字',
   },
-  'Scroll.unknownInfo': ['remixed', 'Scroll_Info'],
-  'InventoryScroll.warning': ['remixed', 'InventoryScroll_Warning'],
+  'Scroll.unknownInfo': {
+    from: ['remixed', 'Scroll_Info'],
+    edits: [
+      [
+        '%s. Qui sait ce que ça fera une fois lu à voix haute ',
+        '{rune}. Qui sait ce que ça fera une fois lu à voix haute ',
+      ],
+    ],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
+  'InventoryScroll.warning': {
+    from: ['remixed', 'InventoryScroll_Warning'],
+    edits: [
+      [
+        " vous vraiment annuler l'effet de ce parchemin ? Il sera consumé de toutes façons",
+        "-vous vraiment annuler l'utilisation de ce parchemin ? Il sera consumé de toute façon",
+      ],
+    ],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'InventoryScroll.yes': ['shattered', 'items.scrolls.inventoryscroll.yes'],
   'InventoryScroll.no': ['shattered', 'items.scrolls.inventoryscroll.no'],
   'InventoryScroll.title': {
@@ -28,10 +47,20 @@ export default {
   },
   'ScrollOfChallenge.roar': {
     from: ['remixed', 'ScrollOfChallenge_Info1'],
-    edits: [["sur tout l'étage", 'dans tout le donjon']],
-    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+    edits: [["sur tout l'étage ", 'dans tout le donjon ']],
+    reason:
+      '按术语对照表、统一称呼、填入名字用原形，订正原译文；按评审意见订正拼写、标点、语法和误译',
   },
-  'ScrollOfChallenge.info': ['remixed', 'ScrollOfChallenge_Info'],
+  'ScrollOfChallenge.info': {
+    from: ['remixed', 'ScrollOfChallenge_Info'],
+    edits: [
+      [
+        'Quand il est lu à voix haute, ce parchemin va pousser un rugissement de défi qui réveillera tous les monstres et les attirer vers le',
+        'Lu à voix haute, ce parchemin pousse un rugissement de défi qui réveille tous les monstres et leur révèle la position du',
+      ],
+    ],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'ScrollOfEnchantment.glows': {
     own: '自译，未经母语者审校',
   },
@@ -48,24 +77,34 @@ export default {
   'ScrollOfIdentify.title': ['remixed', 'ScrollOfIdentify_InvTitle'],
   'ScrollOfIdentify.itIs': {
     from: ['remixed', 'ScrollOfIdentify_Info1'],
-    edits: [["C'est %s", 'Identification : {item}']],
-    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+    edits: [["C'est %s", 'Identification : {item}']],
+    reason:
+      '按术语对照表、统一称呼、填入名字用原形，订正原译文；按评审意见订正拼写、标点、语法和误译',
   },
   'ScrollOfIdentify.info': ['remixed', 'ScrollOfIdentify_Info'],
   'ScrollOfLullaby.name': ['shattered', 'items.scrolls.scrolloflullaby.name'],
   'ScrollOfLullaby.melody': ['remixed', 'ScrollOfLullaby_Info1'],
   'ScrollOfLullaby.one': {
     from: ['remixed', 'ScrollOfLullaby_Info2'],
-    edits: [['et le %s', ': {name}']],
-    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+    edits: [[" et le %s s'endort ", " : {name} s'endort "]],
+    reason:
+      '按术语对照表、统一称呼、填入名字用原形，订正原译文；按评审意见订正拼写、标点、语法和误译',
   },
-  'ScrollOfLullaby.many': ['remixed', 'ScrollOfLullaby_Info3'],
+  'ScrollOfLullaby.many': {
+    from: ['remixed', 'ScrollOfLullaby_Info3'],
+    edits: [['nt ', 'nt ']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'ScrollOfLullaby.info': ['remixed', 'ScrollOfLullaby_Info'],
   'ScrollOfMagicMapping.layout': ['shattered', 'items.scrolls.scrollofmagicmapping.layout'],
   'ScrollOfMagicMapping.name': ['shattered', 'items.scrolls.scrollofmagicmapping.name'],
   'ScrollOfMagicMapping.info': ['shattered', 'items.scrolls.scrollofmagicmapping.desc'],
   'ScrollOfMirrorImage.name': ['shattered', 'items.scrolls.scrollofmirrorimage.name'],
-  'ScrollOfMirrorImage.info': ['remixed', 'ScrollOfMirrorImage_Info'],
+  'ScrollOfMirrorImage.info': {
+    from: ['remixed', 'ScrollOfMirrorImage_Info'],
+    edits: [['rs', 'r']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'ScrollOfPsionicBlast.name': {
     from: ['remixed', 'ScrollOfPsionicBlast_Name'],
     reason: '更高次序仓库里同一句英文用在别的东西上，不套用',
@@ -107,7 +146,11 @@ export default {
     reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
   },
   'ScrollOfTeleportation.teleported': ['shattered', 'items.scrolls.scrollofteleportation.tele'],
-  'ScrollOfTeleportation.noTeleport': ['remixed', 'ScrollOfTeleportation_NoTeleport'],
+  'ScrollOfTeleportation.noTeleport': {
+    from: ['remixed', 'ScrollOfTeleportation_NoTeleport'],
+    edits: [['n ', 'n ']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'ScrollOfTeleportation.name': ['shattered', 'items.scrolls.scrollofteleportation.name'],
   'ScrollOfTeleportation.info': {
     from: ['remixed', 'ScrollOfTeleportation_Info'],
@@ -118,10 +161,15 @@ export default {
   'ScrollOfTerror.flash': ['shattered', 'items.scrolls.scrollofterror.none'],
   'ScrollOfTerror.one': {
     from: ['shattered', 'items.scrolls.scrollofterror.one'],
-    edits: [['et le/la %s fuit', ': {name} prend la fuite']],
-    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+    edits: [[' et le/la %s fuit ', ' : {name} prend la fuite ']],
+    reason:
+      '按术语对照表、统一称呼、填入名字用原形，订正原译文；按评审意见订正拼写、标点、语法和误译',
   },
-  'ScrollOfTerror.many': ['shattered', 'items.scrolls.scrollofterror.many'],
+  'ScrollOfTerror.many': {
+    from: ['shattered', 'items.scrolls.scrollofterror.many'],
+    edits: [['ent ', 'ent ']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'ScrollOfTerror.info': ['remixed', 'ScrollOfTerror_Info'],
   'ScrollOfUpgrade.looksBetter': {
     from: ['remixed', 'ScrollOfUpgrade_LooksBetter'],
@@ -135,14 +183,16 @@ export default {
     edits: [
       [
         " sceptre sera plus puissant et aura plus de charges; une arme infligera plus de dommages et atteindra plus souvent sa cible; une armure résistera à plus de coups; l'effet dune bague",
-        "e baguette sera plus puissante et aura plus de charges; une arme infligera plus de dommages et atteindra plus souvent sa cible; une armure résistera à plus de coups; l'effet d'un anneau",
+        "e baguette sera plus puissante et aura plus de charges ; une arme infligera plus de dommages et atteindra plus souvent sa cible ; une armure résistera à plus de coups ; l'effet d'un anneau",
       ],
     ],
-    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+    reason:
+      '按术语对照表、统一称呼、填入名字用原形，订正原译文；按评审意见订正拼写、标点、语法和误译',
   },
   'ScrollOfWipeOut.blinded': {
     from: ['remixed', 'Scroll_Blinded'],
-    reason: '只差引号和空白',
+    edits: [['le', 'lé']],
+    reason: '只差引号和空白；按评审意见订正拼写、标点、语法和误译',
   },
   'ScrollOfWipeOut.name': {
     own: '自译，未经母语者审校',

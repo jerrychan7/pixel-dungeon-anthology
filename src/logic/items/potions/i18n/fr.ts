@@ -6,18 +6,18 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   Potion: {
-    harmfulTitle: 'Potion nocive !',
+    harmfulTitle: 'Potion nocive !',
     beneficialTitle: 'Potion bénéfique',
     yes: 'Oui, je sais ce que je fais',
     no: "Non, j'ai changé d'avis",
     sureDrink:
-      'Êtes-vous sûr de vouloir la boire ? Vous devriez généralement lancer ce genre de potion sur vos ennemis.',
+      'Êtes-vous sûr de vouloir la boire ? Vous devriez généralement lancer ce genre de potion sur vos ennemis.',
     sureThrow:
-      'Êtes-vous sûr de vouloir la lancer ? Il est généralement plus intéressant de la boire.',
+      'Êtes-vous sûr de vouloir la lancer ? Il est généralement plus intéressant de la boire.',
     shatter: 'La fiole éclate et un liquide de couleur {color} éclabousse le sol, sans danger.',
     unknownName: 'potion {color}',
     unknownInfo:
-      "Cette fiole contient un liquide de couleur {color}. Qui sait ce qu'il fera quand il sera bu ou lancé ?",
+      "Cette fiole contient un liquide de couleur {color}. Qui sait ce qu'il fera quand il sera bu ou lancé ?",
     colors: {
       turquoise: 'turquoise',
       crimson: 'cramoisie',
@@ -39,7 +39,7 @@ export default {
   },
   PotionOfFrost: {
     name: 'potion de froid',
-    desc: "Exposé à l'air extérieur, ce produit chimique va s'évaporer en un nuage glaçant toutes les créatures qui le toucheront. Elles resteront alors gelées sur place, incapable de bouger et d'agir.",
+    desc: "Exposé à l'air extérieur, ce produit chimique va s'évaporer en un nuage glaçant toutes les créatures qui le toucheront. Elles resteront alors gelées sur place, incapables de bouger et d'agir.",
   },
   PotionOfHealing: {
     name: 'potion de soins',
@@ -49,12 +49,12 @@ export default {
   PotionOfInvisibility: {
     name: "potion d'invisibilité",
     desc: "Boire cette potion vous rendra temporairement invisible. Tant que vous serez invisible, les ennemis ne pourront pas vous voir. Attaquer un ennemi, ou utiliser une baguette ou un parchemin sous ses yeux, dissipera l'effet.",
-    apply: 'Vous voyez vos mains devenir invisibles !',
+    apply: 'Vous voyez vos mains devenir invisibles !',
   },
   PotionOfLevitation: {
     name: 'potion de lévitation',
-    desc: 'Boire ce curieux liquide vous fera léviter dans les airs, capable de passer sans efforts par-dessus les pièges. Malheureusement, vous ne pourrez passer outre les flammes et les gaz...',
-    apply: 'Vous flottez dans les airs !',
+    desc: 'Boire ce curieux liquide vous fera léviter dans les airs, capable de passer sans effort par-dessus les pièges. Malheureusement, vous ne pourrez passer outre les flammes et les gaz...',
+    apply: 'Vous flottez dans les airs !',
   },
   PotionOfLiquidFlame: {
     name: 'potion de feu liquide',
@@ -69,18 +69,18 @@ export default {
   PotionOfMindVision: {
     name: 'potion de vision spirituelle',
     desc: "Après l'avoir bue, votre esprit deviendra en phase avec l'empreinte psychique des autres créatures, vous permettant de ressentir leur présence à travers les murs. Cette potion vous permet aussi de voir derrière les murs ou les portes.",
-    others: 'Vous arrivez à ressentir la présence des esprits des autres créatures !',
+    others: 'Vous arrivez à ressentir la présence des esprits des autres créatures !',
     alone: 'Vous semblez capable de deviner que vous êtes seul dans ce niveau pour le moment.',
   },
   PotionOfParalyticGas: {
     name: 'potion de gaz paralysant',
-    desc: "Exposé à l'air libre, ce liquide se vaporise en un nuage jaune étourdissant. Quiconque inhale ce nuage sera paralysé instantanément, incapable de bouger pour quelques temps. Cette potion peut être lancée sur des ennemis à distance pour les soumettre aux effets du gaz.",
+    desc: "Exposé à l'air libre, ce liquide se vaporise en un nuage jaune étourdissant. Quiconque inhale ce nuage sera paralysé instantanément, incapable de bouger pour quelque temps. Cette potion peut être lancée sur des ennemis à distance pour les soumettre aux effets du gaz.",
   },
   PotionOfPurity: {
     name: 'Potion de Purification',
     desc: "Ce réactif neutralisera rapidement tous les gaz dangereux dans la zone d'effet. Le boire vous donnera une immunité temporaire à ce genre de gaz.",
     freshness: "Vous ressentez une fraîcheur inhabituelle dans l'air.",
-    noSmell: 'Vous ne sentez plus rien !',
+    noSmell: 'Vous ne sentez plus rien !',
   },
   PotionOfStrength: {
     name: 'potion de force',

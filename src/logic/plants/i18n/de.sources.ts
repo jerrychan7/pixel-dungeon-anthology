@@ -34,10 +34,23 @@ export default {
   },
   'Rotberry.name': ['shattered', 'plants.rotberry.name'],
   'Rotberry.desc': ['remixed', 'WandMaker_RotberryDesc'],
-  'Rotberry.roar': ['remixed', 'WandMaker_RotberryInfo'],
+  'Rotberry.roar': {
+    from: ['remixed', 'WandMaker_RotberryInfo'],
+    edits: [['entfesselt ein Brüllen', 'stößt ein Brüllen aus,']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'Sorrowmoss.name': ['shattered', 'plants.sorrowmoss.name'],
   'Sorrowmoss.desc': ['shattered', 'plants.sorrowmoss.desc'],
   'Sungrass.name': ['shattered', 'plants.sungrass.name'],
-  'Sungrass.desc': ['remixed', 'Sungrass_Desc'],
+  'Sungrass.desc': {
+    from: ['remixed', 'Sungrass_Desc'],
+    edits: [
+      [
+        'Der Samen des Sonnengrases ist für seine heilende Eigenschaft',
+        'Sonnengras ist für die heilende Wirkung seines Safts',
+      ],
+    ],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'SungrassHealth.name': ['shattered', 'plants.sungrass$health.name'],
 } satisfies TranslationSources<typeof en>;

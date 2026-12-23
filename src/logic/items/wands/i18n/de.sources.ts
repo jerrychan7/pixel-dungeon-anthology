@@ -27,11 +27,19 @@ export default {
   },
   'Wand.weapon': ['remixed', 'Wand_Weapon'],
   'Wand.fizzles': ['remixed', 'Wand_Fizzles'],
-  'Wand.selfTarget': ['shattered', 'items.wands.wand.self_target'],
+  'Wand.selfTarget': {
+    from: ['shattered', 'items.wands.wand.self_target'],
+    edits: [['er', 'st']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'Wand.identify': {
     own: '自译，未经母语者审校',
   },
-  'Wand.prompt': ['remixed', 'Wand_Prompt'],
+  'Wand.prompt': {
+    from: ['remixed', 'Wand_Prompt'],
+    edits: [['Entscheide wohin du schießen möchtest', 'Wähle die Schussrichtung']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'Wand.broken': {
     own: '自译，未经母语者审校',
   },
@@ -61,7 +69,16 @@ export default {
   'WandOfAvalanche.killed': {
     own: '自译，未经母语者审校',
   },
-  'WandOfAvalanche.info': ['remixed', 'WandOfAvalanche_Info'],
+  'WandOfAvalanche.info': {
+    from: ['remixed', 'WandOfAvalanche_Info'],
+    edits: [
+      [
+        's), entsteht eine Felslawine die allen Kreaturen im Effektbereich Schaden zufügt und',
+        '), entsteht eine Felslawine, die allen Kreaturen im Effektbereich Schaden zufügt und sie',
+      ],
+    ],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'WandOfBlink.name': ['remixed', 'WandOfBlink_Name'],
   'WandOfBlink.info': ['remixed', 'WandOfBlink_Info'],
   'WandOfDisintegration.name': ['shattered', 'items.wands.wandofdisintegration.name'],
@@ -109,7 +126,16 @@ export default {
     reason: '订正原译文的错误，按术语对照表统一',
   },
   'WandOfLightning.name': ['shattered', 'items.wands.wandoflightning.name'],
-  'WandOfLightning.killed': ['shattered', 'items.wands.wandoflightning.ondeath'],
+  'WandOfLightning.killed': {
+    from: ['shattered', 'items.wands.wandoflightning.ondeath'],
+    edits: [
+      [
+        'hilfe deines Zauberstab des Blitzschlags selbst',
+        ' deinem eigenen Zauberstab des Blitzschlags',
+      ],
+    ],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'WandOfLightning.info': {
     from: ['remixed', 'WandOfLightning_Info'],
     edits: [
@@ -120,7 +146,11 @@ export default {
     ],
     reason: '订正原译文的错误，按术语对照表统一',
   },
-  'WandOfMagicMissile.selectWand': ['remixed', 'WandOfMagicMissile_SelectWand'],
+  'WandOfMagicMissile.selectWand': {
+    from: ['remixed', 'WandOfMagicMissile_SelectWand'],
+    edits: [['v', 'V']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'WandOfMagicMissile.disenchanted': {
     from: ['remixed', 'WandOfMagicMissile_Desinchanted'],
     edits: [
@@ -156,10 +186,10 @@ export default {
     edits: [
       [
         'Ein Schuss dieses verdrehten Stück Holzes wird das Ziel mit einem tödlichen Gift vergiften. Eine Kreatur, die vergiftet ist erhält durchgehend Schaden bis der Effekt endet. Die Dauer des Effektes erhöht sich mit dem Level des Stabe',
-        'Der heimtückische Stoß dieses verdrehten Stücks Holz flößt seinem Ziel ein tödliches Gift ein. Ein vergiftetes Wesen erleidet immer wieder Schaden, bis die Wirkung endet. Die Wirkungsdauer steigt mit dem Level des Zauberstab',
+        'Der heimtückische Stoß dieses verdrehten Stücks Holz flößt seinem Ziel ein tödliches Gift ein. Ein vergiftetes Wesen erleidet immer wieder Schaden, bis die Wirkung endet. Die Wirkungsdauer steigt mit der Stufe des Zauberstab',
       ],
     ],
-    reason: '订正原译文的错误，按术语对照表统一',
+    reason: '订正原译文的错误，按术语对照表统一；按评审意见订正拼写、标点、语法和误译',
   },
   'WandOfReach.transported': {
     from: ['remixed', 'WandOfTelekinesis_YouNowHave'],
@@ -182,13 +212,29 @@ export default {
   'WandOfRegrowth.info': ['remixed', 'WandOfRegrowth_Info'],
   'WandOfSlowness.name': ['remixed', 'WandOfSlowness_Name'],
   'WandOfSlowness.nothing': ['remixed', 'WandOfAmok_Info1'],
-  'WandOfSlowness.info': ['remixed', 'WandOfSlowness_Info'],
+  'WandOfSlowness.info': {
+    from: ['remixed', 'WandOfSlowness_Info'],
+    edits: [['Bewegen und zu Attackier', 'bewegen und anzugreif']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'WandOfTeleportation.name': ['remixed', 'WandOfTeleportation_Name'],
   'WandOfTeleportation.teleported': {
     from: ['remixed', 'WandOfTeleportation_Info1'],
-    edits: [['%1$s hat %2$s irgedwohin T', '{name}: {target} irgendwohin t']],
-    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+    edits: [
+      ['%1$s hat %2$s irgedwohin Teleportiert', '{target} wurde irgendwohin teleportiert ({name})'],
+    ],
+    reason:
+      '按术语对照表、统一称呼、填入名字用原形，订正原译文；按评审意见订正拼写、标点、语法和误译',
   },
   'WandOfTeleportation.nothing': ['remixed', 'WandOfAmok_Info1'],
-  'WandOfTeleportation.info': ['remixed', 'WandOfTeleportation_Info'],
+  'WandOfTeleportation.info': {
+    from: ['remixed', 'WandOfTeleportation_Info'],
+    edits: [
+      [
+        'von diesem Stab wird eine Kreatur gegen ihren Willen an einen zufälligen Platz auf dem momentanen Level Teleportieren',
+        'dieses Zauberstabs teleportiert eine Kreatur gegen ihren Willen an einen zufälligen Ort auf der aktuellen Ebene',
+      ],
+    ],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
 } satisfies TranslationSources<typeof en>;

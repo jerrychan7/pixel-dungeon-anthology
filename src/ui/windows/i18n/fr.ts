@@ -21,7 +21,7 @@ export default {
     strength: 'Force',
     health: 'Santé',
     experience: 'Expérience',
-    goldCollected: 'Or Collecté',
+    goldCollected: 'Or collecté',
     maximumDepth: 'Profondeur Max',
   },
   WndCatalogus: {
@@ -42,7 +42,7 @@ export default {
   WndBlacksmith: {
     name: 'forgeron troll',
     prompt:
-      "Ok, un marché est un marché, voilà c'que je peux faire : je peux te reforger 2 objets et t'en faire un de meilleure qualité.",
+      "Ok, un marché est un marché, voilà c'que je peux faire : je peux reforger 2 objets et vous en faire un de meilleure qualité.",
     select: 'Choisissez un objet à reforger',
     firstItem: '1er objet',
     secondItem: '2e objet',
@@ -61,7 +61,7 @@ export default {
     menuLabel: 'Menu',
     settings: 'Réglages',
     challenges: 'Défis',
-    start: 'Commencer une Partie',
+    start: 'Nouvelle partie',
     rankings: 'Classement',
     mainMenu: 'Menu Principal',
     return: 'Reprendre la partie',
@@ -84,7 +84,7 @@ export default {
     gameDuration: 'Durée de la Partie',
     maximumDepth: 'Profondeur Max',
     mobsKilled: 'Ennemis Tués',
-    goldCollected: 'Or Collecté',
+    goldCollected: 'Or collecté',
     foodEaten: 'Aliments Consommés',
     potionsCooked: 'Potions fabriquées',
     ankhsUsed: 'Ankhs utilisés',

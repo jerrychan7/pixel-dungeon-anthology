@@ -10,10 +10,11 @@ export default {
     blinded: 'Du kannst keine Schriftrolle lesen, wenn du geblendet bist.',
     unknownName: 'Schriftrolle "{rune}"',
     unknownInfo:
-      'Dieses Pergament ist mit nicht entzifferbaren Schriftzeichen übersät und enthält die Rune {rune}. Wer weiß, was passiert, wenn diese laut vorgelesen wird?',
+      'Dieses Pergament ist mit unentzifferbaren Schriftzeichen übersät und trägt die Rune {rune}. Wer weiß, was passiert, wenn diese laut vorgelesen wird?',
   },
   InventoryScroll: {
-    warning: 'Willst du die Schriftrolle wirklich nicht lesen? Sie wird trotzdem verbraucht.',
+    warning:
+      'Willst du die Benutzung dieser Schriftrolle wirklich abbrechen? Sie wird trotzdem verbraucht.',
     yes: 'Ja, ich bin mir sicher',
     no: 'Nein, lieber doch nicht...',
     title: 'Wähle einen Gegenstand',
@@ -21,7 +22,7 @@ export default {
   ScrollOfChallenge: {
     name: 'Schriftrolle der Herausforderung',
     roar: 'Die Schriftrolle gibt einen herausfordernden Schlachtruf von sich, dessen Echo den ganzen Dungeon erfüllt.',
-    info: 'Wenn die Schriftrolle laut gelesen wird es einen Schlachtruf von sich geben der alle Monster in der Umgebung alarmiert und auf Deine Position aufmerksam macht.',
+    info: 'Laut vorgelesen stößt diese Schriftrolle einen herausfordernden Schlachtruf aus, der alle Monster weckt und ihnen die Position des Lesers verrät.',
   },
   ScrollOfEnchantment: {
     glows: '{item} leuchtet im Dunkeln',
@@ -31,7 +32,7 @@ export default {
   },
   ScrollOfIdentify: {
     name: 'Schriftrolle der Identifizierung',
-    title: 'Wähle einen Gegenstand zum identifizieren',
+    title: 'Wähle einen Gegenstand zum Identifizieren',
     itIs: 'Identifiziert: {item}',
     info: 'Enthüllt permanent jedes Geheimnis eines einzelnen Gegenstandes.',
   },
@@ -40,20 +41,20 @@ export default {
     melody: 'Die Schriftrolle bringt eine beruhigende Melodie hervor.',
     one: 'Die Schriftrolle bringt eine beruhigende Melodie hervor: {name} schläft ein!',
     many: 'Die Schriftrolle bringt eine beruhigende Melodie hervor und die Monster schlafen ein!',
-    info: 'Eine einschläfernde Melodie wird alle Kreaturen in deinem Sichtfeld in einen tiefen Schlaf versetzen, was dir die Chance gibt zu fliehen, oder einen Überraschungsangriff zu machen.',
+    info: 'Eine einschläfernde Melodie wird alle Kreaturen in deinem Sichtfeld in einen tiefen Schlaf versetzen, was dir die Chance gibt zu fliehen oder einen Überraschungsangriff zu machen.',
   },
   ScrollOfMagicMapping: {
     layout: 'Du kennst nun die Räumlichkeiten dieser Ebene.',
     name: 'Schriftrolle der magischen Kartographie',
-    info: 'Wenn diese Schriftrolle gelesen wird, wird eine genaue Abbildung dieser Ebene und all seiner Geheimnisse in deinen Gedächtnis eingeprägt. Der Standort von Gegenständen und Kreaturen bleibt dir jedoch weiterhin verborgen.',
+    info: 'Wenn diese Schriftrolle gelesen wird, wird eine genaue Abbildung dieser Ebene und all ihrer Geheimnisse in dein Gedächtnis eingeprägt. Der Standort von Gegenständen und Kreaturen bleibt dir jedoch weiterhin verborgen.',
   },
   ScrollOfMirrorImage: {
     name: 'Schriftrolle des Spiegelbildes',
-    info: 'Dies Beschwörungsformel dieser Schriftrolle wird Illusionen des Leser erschaffen, die seine Feinde jagen.',
+    info: 'Die Beschwörungsformel dieser Schriftrolle erschafft Trugbilder des Lesers, die seine Feinde jagen.',
   },
   ScrollOfPsionicBlast: {
     name: 'Schriftrolle der psionischen Zersprengung',
-    info: 'Diese Schriftrolle enthält destruktive Energie, die psionisch kanalisiert werden kann um allen Kreaturen im Sichtfeld massiven Schaden zuzufügen. Ein Lichtblitz wird temporär jeden Betroffenen, inklusive des Lesers blenden.',
+    info: 'Diese Schriftrolle enthält destruktive Energie, die psionisch kanalisiert werden kann, um allen Kreaturen im Sichtfeld massiven Schaden zuzufügen. Ein Lichtblitz wird temporär jeden Betroffenen, einschließlich des Lesers, blenden.',
   },
   ScrollOfRecharging: {
     name: 'Schriftrolle der Aufladung',
@@ -66,8 +67,8 @@ export default {
     },
   },
   ScrollOfRemoveCurse: {
-    cleansed: 'Dein Rucksack glüht mit einem reinigendem Licht und eine böse Energie verschwindet.',
-    notCleansed: 'Dein Rucksack glüht mit einem reinigendem Licht, aber nichts passiert.',
+    cleansed: 'Dein Rucksack glüht mit einem reinigenden Licht und eine böse Energie verschwindet.',
+    notCleansed: 'Dein Rucksack glüht mit einem reinigenden Licht, aber nichts passiert.',
     name: 'Schriftrolle des Fluchbrechers',
     info: 'Die Formel auf dieser Schriftrolle wird sofort alle bösen Verzauberungen von den Waffen, Rüstungen, Ringen und getragenen Gegenständen des Lesers entfernen, die ihn daran hindern könnten jene Gegenstände zu entfernen.',
   },
@@ -75,20 +76,20 @@ export default {
     teleported: 'Du wurdest augenblicklich an einen anderen Ort auf dieser Ebene teleportiert.',
     noTeleport: 'Die starke magische Aura dieses Ortes hindert dich daran, dich zu teleportieren.',
     name: 'Schriftrolle der Teleportation',
-    info: 'Der Spruch auf diesem Pergament wird den Leser sofort an eine zufällige Position der aktuellen Ebene dieses Dungeons teleportieren. Das kann genutzt werden um in einer gefährlichen Situation zu entkommen, kann aber den unglücklichen Leser an einen viel gefährlicheren Ort bringen.',
+    info: 'Der Spruch auf diesem Pergament wird den Leser sofort an eine zufällige Position der aktuellen Ebene dieses Dungeons teleportieren. Das kann genutzt werden, um in einer gefährlichen Situation zu entkommen, kann aber den unglücklichen Leser an einen viel gefährlicheren Ort bringen.',
   },
   ScrollOfTerror: {
     name: 'Schriftrolle des Terrors',
     flash: 'Die Schriftrolle strahlt ein helles, rotes Licht aus.',
     one: 'Die Schriftrolle strahlt ein helles, rotes Licht aus: {name} flieht!',
     many: 'Die Schriftrolle strahlt ein helles, rotes Licht aus und die Monster fliehen!',
-    info: 'Ein roter Blitz wird alle Kreaturen in deinem Sichtfeld mit Angst überfluten und sie werden daraufhin versuchen zu Fliehen. Greifst du einen fliehenden Gegner an, wird der Effekt aufgehoben.',
+    info: 'Ein roter Blitz wird alle Kreaturen in deinem Sichtfeld mit Angst überfluten und sie werden daraufhin versuchen zu fliehen. Greifst du einen fliehenden Gegner an, wird der Effekt aufgehoben.',
   },
   ScrollOfUpgrade: {
     looksBetter: '{item} sieht nun besser aus',
     name: 'Schriftrolle der Verbesserung',
-    title: 'Wähle einen Gegenstand zum verbessern',
-    info: 'Diese Schriftrolle wird einen einzelnen Gegenstand verbessern und dessen Qualität erhöhen. Ein Stab wird stärker und kann öfters genutzt werden, eine Waffe wird mehr Schaden machen und trifft häufiger, eine Rüstung wird mehr Treffer abhalten oder der Effekt eines Ringes wird verstärkt werden. Waffen und Rüstungen brauchen weniger Kraft um getragen zu werden und jeder Fluch wird gleich mit entfernt.',
+    title: 'Wähle einen Gegenstand zum Verbessern',
+    info: 'Diese Schriftrolle verbessert einen einzelnen Gegenstand und erhöht dessen Qualität. Ein Zauberstab wird stärker und hat mehr Ladungen, eine Waffe macht mehr Schaden und trifft häufiger, eine Rüstung hält mehr Treffer ab und der Effekt eines Rings wird verstärkt. Waffen und Rüstungen brauchen weniger Stärke, um getragen zu werden, und jeder Fluch wird gleich mit entfernt.',
   },
   ScrollOfWipeOut: {
     blinded: 'Du kannst keine Schriftrolle lesen, wenn du geblendet bist.',

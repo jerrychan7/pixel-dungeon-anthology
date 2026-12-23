@@ -5,12 +5,24 @@ import type { en } from './en';
 
 // own 是没照抄的原因。
 export default {
-  'Potion.harmfulTitle': ['shattered', 'items.potions.potion.harmful'],
+  'Potion.harmfulTitle': {
+    from: ['shattered', 'items.potions.potion.harmful'],
+    edits: [['e ', 'e ']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'Potion.beneficialTitle': ['shattered', 'items.potions.potion.beneficial'],
   'Potion.yes': ['shattered', 'items.potions.potion.yes'],
   'Potion.no': ['shattered', 'items.potions.potion.no'],
-  'Potion.sureDrink': ['shattered', 'items.potions.potion.sure_drink'],
-  'Potion.sureThrow': ['shattered', 'items.potions.potion.sure_throw'],
+  'Potion.sureDrink': {
+    from: ['shattered', 'items.potions.potion.sure_drink'],
+    edits: [['re ', 're ']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
+  'Potion.sureThrow': {
+    from: ['shattered', 'items.potions.potion.sure_throw'],
+    edits: [['er ', 'er ']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'Potion.shatter': {
     from: ['remixed', 'Potion_Shatter'],
     edits: [
@@ -24,8 +36,14 @@ export default {
   'Potion.unknownName': ['remixed', 'Potion_Name'],
   'Potion.unknownInfo': {
     from: ['remixed', 'Potion_Info'],
-    edits: [['%s', 'de couleur {color}']],
-    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+    edits: [
+      [
+        "%s. Qui sait ce qu'il fera quand il sera bu ou lancé ",
+        "de couleur {color}. Qui sait ce qu'il fera quand il sera bu ou lancé ",
+      ],
+    ],
+    reason:
+      '按术语对照表、统一称呼、填入名字用原形，订正原译文；按评审意见订正拼写、标点、语法和误译',
   },
   'Potion.colors.turquoise': ['remixed', 'Potion_Colors_0'],
   'Potion.colors.crimson': ['remixed', 'Potion_Colors_1'],
@@ -42,7 +60,11 @@ export default {
   'PotionOfExperience.name': ['shattered', 'items.potions.potionofexperience.name'],
   'PotionOfExperience.desc': ['shattered', 'items.potions.potionofexperience.desc'],
   'PotionOfFrost.name': ['shattered', 'items.potions.potionoffrost.name'],
-  'PotionOfFrost.desc': ['remixed', 'PotionOfFrost_Info'],
+  'PotionOfFrost.desc': {
+    from: ['remixed', 'PotionOfFrost_Info'],
+    edits: [['ble', 'bles']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'PotionOfHealing.name': ['shattered', 'items.potions.potionofhealing.name'],
   'PotionOfHealing.desc': ['remixed', 'PotionOfHealing_Info'],
   'PotionOfHealing.apply': ['remixed', 'PotionOfHealing_Apply'],
@@ -50,10 +72,22 @@ export default {
   'PotionOfInvisibility.desc': {
     own: '自译，未经母语者审校',
   },
-  'PotionOfInvisibility.apply': ['shattered', 'items.potions.potionofinvisibility.invisible'],
+  'PotionOfInvisibility.apply': {
+    from: ['shattered', 'items.potions.potionofinvisibility.invisible'],
+    edits: [['es ', 'es ']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'PotionOfLevitation.name': ['shattered', 'items.potions.potionoflevitation.name'],
-  'PotionOfLevitation.desc': ['remixed', 'PotionOfLevitation_Info'],
-  'PotionOfLevitation.apply': ['shattered', 'items.potions.potionoflevitation.float'],
+  'PotionOfLevitation.desc': {
+    from: ['remixed', 'PotionOfLevitation_Info'],
+    edits: [['ts', 't']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
+  'PotionOfLevitation.apply': {
+    from: ['shattered', 'items.potions.potionoflevitation.float'],
+    edits: [['rs ', 'rs ']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'PotionOfLiquidFlame.name': ['shattered', 'items.potions.potionofliquidflame.name'],
   'PotionOfLiquidFlame.desc': ['shattered', 'items.potions.potionofliquidflame.desc'],
   'PotionOfMight.name': ['remixed', 'PotionOfMight_Name'],
@@ -68,14 +102,26 @@ export default {
   'PotionOfMight.status': ['remixed', 'PotionOfMight_StaApply'],
   'PotionOfMindVision.name': ['shattered', 'items.potions.potionofmindvision.name'],
   'PotionOfMindVision.desc': ['shattered', 'items.potions.potionofmindvision.desc'],
-  'PotionOfMindVision.others': ['shattered', 'items.potions.potionofmindvision.see_mobs'],
+  'PotionOfMindVision.others': {
+    from: ['shattered', 'items.potions.potionofmindvision.see_mobs'],
+    edits: [['ures ', 'ures ']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'PotionOfMindVision.alone': ['shattered', 'items.potions.potionofmindvision.see_none'],
   'PotionOfParalyticGas.name': ['shattered', 'items.potions.potionofparalyticgas.name'],
-  'PotionOfParalyticGas.desc': ['shattered', 'items.potions.potionofparalyticgas.desc'],
+  'PotionOfParalyticGas.desc': {
+    from: ['shattered', 'items.potions.potionofparalyticgas.desc'],
+    edits: [['es', 'e']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'PotionOfPurity.name': ['remixed', 'PotionOfPurity_Name'],
   'PotionOfPurity.desc': ['remixed', 'PotionOfPurity_Info'],
   'PotionOfPurity.freshness': ['shattered', 'items.potions.potionofpurity.freshness'],
-  'PotionOfPurity.noSmell': ['remixed', 'PotionOfPurity_NoSmell'],
+  'PotionOfPurity.noSmell': {
+    from: ['remixed', 'PotionOfPurity_NoSmell'],
+    edits: [['n ', 'n ']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'PotionOfStrength.name': ['shattered', 'items.potions.potionofstrength.name'],
   'PotionOfStrength.desc': ['shattered', 'items.potions.potionofstrength.desc'],
   'PotionOfStrength.apply': {

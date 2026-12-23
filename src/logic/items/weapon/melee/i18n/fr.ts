@@ -8,10 +8,10 @@ import type { Translation } from '@shared/i18n';
 export default {
   MeleeWeapon: {
     intro: {
-      plain: 'Arme de mêlée de rang {tier} : {name}. ',
-      upgraded: 'Arme de mêlée améliorée de rang {tier} : {name}. ',
-      degraded: 'Arme de mêlée dégradée de rang {tier} : {name}. ',
-      broken: 'Arme de mêlée cassée de rang {tier} : {name}. ',
+      plain: 'Arme de mêlée de rang {tier} : {name}. ',
+      upgraded: 'Arme de mêlée améliorée de rang {tier} : {name}. ',
+      degraded: 'Arme de mêlée dégradée de rang {tier} : {name}. ',
+      broken: 'Arme de mêlée cassée de rang {tier} : {name}. ',
     },
     damage: 'Ses dommages moyens sont de {damage} points par coup. ',
     typicalDamage:
@@ -31,13 +31,13 @@ export default {
     balancedAccuracy: 'Elle a été équilibrée pour la rendre plus précise. ',
     enchanted: 'Elle est enchantée.',
     encumbered:
-      '\n\nVotre force insuffisante réduit la précision et la vitesse de vos attaques avec cette arme : {name}.',
+      '\n\nVotre force insuffisante réduit la précision et la vitesse de vos attaques avec cette arme : {name}.',
     strong:
-      '\n\nVotre excès de force augmente les dégâts de vos attaques avec cette arme : {name}.',
-    held: '\n\nVous tenez cette arme prête : {name}.',
+      '\n\nVotre excès de force augmente les dégâts de vos attaques avec cette arme : {name}.',
+    held: '\n\nVous tenez cette arme prête : {name}.',
     heldCursed:
-      '\n\nVous tenez cette arme prête : {name}. Elle est maudite, vous ne pouvez pas la lâcher.',
-    lurking: '\n\nVous sentez une magie malveillante tapie dans cette arme : {name}.',
+      '\n\nVous tenez cette arme prête : {name}. Elle est maudite, vous ne pouvez pas la lâcher.',
+    lurking: '\n\nVous sentez une magie malveillante tapie dans cette arme : {name}.',
   },
   BattleAxe: {
     name: 'hache de guerre',
@@ -69,7 +69,7 @@ export default {
   },
   ShortSword: {
     selectWeapon: 'Choisissez une arme à améliorer',
-    reforged: 'Vous reforgez votre épée courte pour améliorer une arme : {item}.',
+    reforged: 'Vous reforgez votre épée courte pour améliorer une arme : {item}.',
     notBoomerang: 'vous ne pouvez pas améliorer votre boomerang comme ça',
     name: 'épée courte',
     info: "C'est plutôt court, en effet, quelques centimètres de plus qu'une dague.",
@@ -84,6 +84,6 @@ export default {
   },
   WarHammer: {
     name: 'marteau de guerre',
-    info: "Peu de créatures peuvent résister aux coups de cette enorme masse d'acier et de plomb, mais seuls les aventuriers les plus forts peuvent l'utiliser efficacement.",
+    info: "Peu de créatures peuvent résister aux coups de cette énorme masse d'acier et de plomb, mais seuls les aventuriers les plus forts peuvent l'utiliser efficacement.",
   },
 } satisfies Translation<typeof en, 'fr'>;

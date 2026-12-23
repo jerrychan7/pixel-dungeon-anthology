@@ -11,7 +11,7 @@ export default {
     strength: 'Stärke {strength}',
     strengthTypical: 'Stärke {strength} (typisch)',
     tooHeavy: 'zu schwer',
-    level: 'Level {level}',
+    level: 'Stufe {level}',
     equipped: 'ausgerüstet',
     cursed: 'verflucht',
     unidentified: 'nicht identifiziert',

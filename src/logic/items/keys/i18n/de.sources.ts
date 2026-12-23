@@ -15,8 +15,14 @@ export default {
   'IronKey.name': ['shattered', 'items.keys.ironkey.name'],
   'IronKey.info': {
     from: ['shattered', 'items.keys.ironkey.desc'],
-    edits: [['S', 'Eisens']],
-    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+    edits: [
+      [
+        'er Bart dieses altertümlichen Schlüssels ist deutlich verschlissen. Welches Schloss kann dieser Schlüssel wohl öffnen',
+        'ie Kerben dieses alten Eisenschlüssels sind stark abgenutzt, und seine Lederschnur ist vom Alter mürbe. Welche Tür er wohl öffnet',
+      ],
+    ],
+    reason:
+      '按术语对照表、统一称呼、填入名字用原形，订正原译文；按评审意见订正拼写、标点、语法和误译',
   },
   'SkeletonKey.name': ['shattered', 'items.artifacts.skeletonkey.name'],
   'SkeletonKey.info': ['remixed', 'SkeletonKey_Info'],

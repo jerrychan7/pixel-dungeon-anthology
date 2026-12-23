@@ -109,10 +109,11 @@ export default {
     edits: [
       [
         'vous reforgez votre épée courte pour améliorer votre %s',
-        'Vous reforgez votre épée courte pour améliorer une arme : {item}.',
+        'Vous reforgez votre épée courte pour améliorer une arme : {item}.',
       ],
     ],
-    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+    reason:
+      '按术语对照表、统一称呼、填入名字用原形，订正原译文；按评审意见订正拼写、标点、语法和误译',
   },
   'ShortSword.notBoomerang': ['remixed', 'ShortSword_NotBoomerang'],
   'ShortSword.name': ['remixed', 'ShortSword_Name'],
@@ -131,5 +132,9 @@ export default {
     reason: '订正原译文的错误，按术语对照表统一',
   },
   'WarHammer.name': ['shattered', 'items.weapon.melee.warhammer.name'],
-  'WarHammer.info': ['remixed', 'WarHammer_Info'],
+  'WarHammer.info': {
+    from: ['remixed', 'WarHammer_Info'],
+    edits: [[' e', ' é']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
 } satisfies TranslationSources<typeof en>;

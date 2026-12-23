@@ -6,52 +6,51 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   Hero: {
-    name: 'vous',
-    levelUp: 'Niveau supérieur !',
-    catchFire: 'Vous prenez feu !',
-    paralysed: 'Vous êtes paralysé !',
-    poisoned: 'Vous êtes empoisonné !',
-    ooze: 'La vase caustique ronge votre chair. Lavez-la !',
-    cantMove: 'Vous êtes immobilisé !',
-    weakened: 'Vous vous sentez affaibli !',
-    blinded: 'Vous êtes aveuglé !',
-    furious: 'Vous devenez furieux !',
+    name: 'héros',
+    levelUp: 'Niveau supérieur !',
+    catchFire: 'Vous prenez feu !',
+    paralysed: 'Vous êtes paralysé !',
+    poisoned: 'Vous êtes empoisonné !',
+    ooze: 'La vase caustique ronge votre chair. Lavez-la !',
+    cantMove: 'Vous êtes immobilisé !',
+    weakened: 'Vous vous sentez affaibli !',
+    blinded: 'Vous êtes aveuglé !',
+    furious: 'Vous devenez furieux !',
     furiousStatus: 'furieux',
-    charmed: 'Vous êtes charmé !',
-    crippled: 'Vous êtes estropié !',
-    bleeding: 'Vous saignez !',
-    spinning: 'Tout tourne autour de vous !',
+    charmed: 'Vous êtes charmé !',
+    crippled: 'Vous êtes estropié !',
+    bleeding: 'Vous saignez !',
+    spinning: 'Tout tourne autour de vous !',
     leave: 'On ne quitte pas si facilement Pixel Dungeon.',
     somethingElse: 'Il y a autre chose ici',
     lockedChest: "Ce coffre est verrouillé et vous n'en avez pas la clé",
-    lockedDoor: "Vous n'avez pas la bonne clé.",
+    lockedDoor: "Vous n'avez pas la bonne clé",
     noticed: 'Vous remarquez quelque chose.',
     search: 'fouiller',
     newLevel:
-      "Bienvenue au niveau {level} ! Vous êtes maintenant plus en santé et plus concentré. Il vous est plus facile de toucher les ennemis et d'esquiver leurs attaques.",
-    youNowHave: 'Vous avez obtenu : {item}',
+      "Bienvenue au niveau {level} ! Vous êtes maintenant plus en santé et plus concentré. Il vous est plus facile de toucher les ennemis et d'esquiver leurs attaques.",
+    youNowHave: 'Vous avez obtenu : {item}',
   },
   WndResurrect: {
     message:
-      'Vous êtes mort, mais on vous accorde une autre chance de vaincre ce donjon. La saisissez-vous ?',
-    yes: 'Oui, je me battrai !',
+      'Vous êtes mort, mais on vous accorde une autre chance de vaincre ce donjon. La saisissez-vous ?',
+    yes: 'Oui, je me battrai !',
     no: "Non, j'abandonne",
   },
   HeroClass: {
     warrior: 'guerrier',
     warriorPerk1: 'Les guerriers commencent avec 11 points de Force.',
     warriorPerk2:
-      'Les guerriers commencent avec une épée courte exclusive. Celle-ci pourra être "reforgée" pour améliorer une autre arme de mêlée.',
+      'Les guerriers commencent avec une épée courte exclusive. Celle-ci pourra être « reforgée » pour améliorer une autre arme de mêlée.',
     warriorPerk3: 'Les guerriers sont moins efficaces avec les armes à distance.',
     warriorPerk4: 'Chaque ration redonne un peu de santé lors de sa consommation.',
     warriorPerk5: 'La potion de force est identifiée dès le début.',
     mage: 'mage',
     magePerk1:
-      'Les Mages commencent avec une baguette de projectile magique exclusive. Cette baguette peut ensuite être "désenchantée" pour améliorer une autre baguette.',
-    magePerk2: 'Les Mages rechargent leurs baguettes plus vite',
-    magePerk3:
-      "Lorsque consommés, les aliments restaurent 1 charge de chaque baguette dans l'inventaire.",
-    magePerk4: 'Les Mages peuvent utiliser les baguettes comme arme de corps-à-corps.',
+      'Les Mages commencent avec une baguette de projectile magique exclusive. Cette baguette peut ensuite être « désenchantée » pour améliorer une autre baguette.',
+    magePerk2: 'Les Mages rechargent leurs baguettes plus vite.',
+    magePerk3: "Chaque aliment consommé restaure 1 charge à toutes les baguettes de l'inventaire.",
+    magePerk4: 'Les Mages peuvent utiliser les baguettes comme arme de corps à corps.',
     magePerk5: "Le parchemin d'identification est identifié dès le début.",
     rogue: 'voleur',
     roguePerk1: 'Les voleurs commencent avec un anneau des ombres +1.',
@@ -66,17 +65,17 @@ export default {
     huntressPerk2: 'Les chasseresses commencent avec un boomerang exclusif améliorable.',
     huntressPerk3:
       "Les chasseresses sont expertes dans l'utilisation d'armes à distance et leur excès de force inflige des dommages supplémentaires lorsqu’elles y ont recours.",
-    huntressPerk4: 'Les chasseresses gagnent plus de points de vie avec la perle de rosée.',
+    huntressPerk4: 'Les chasseresses gagnent plus de points de vie grâce aux perles de rosée.',
     huntressPerk5:
       "Les chasseresses détectent les monstres à proximité même s'ils sont cachés par des obstacles.",
   },
   HeroSubClass: {
     gladiator: 'gladiateur',
     gladiatorDesc:
-      'Une attaque réussie avec une arme de mélée permet au _Gladiateur_ de commencer un combo, durant lequel chaque nouvelle attaque réussie inflige plus de dégâts.',
-    berserker: 'berzerker',
+      'Une attaque réussie avec une arme de mêlée permet au _Gladiateur_ de commencer un combo, durant lequel chaque nouvelle attaque réussie inflige plus de dégâts.',
+    berserker: 'berserker',
     berserkerDesc:
-      "Quand il est sévèrement blessé, le _Berzerker_ entre dans un état de furie sauvage et augmente significativement les dégâts qu'il inflige.",
+      "Quand il est sévèrement blessé, le _Berserker_ entre dans un état de furie sauvage et augmente significativement les dégâts qu'il inflige.",
     warlock: 'sorcier',
     warlockDesc:
       'Après avoir tué un ennemi, le _Sorcier_ consomme son âme. Cela soigne ses blessures et apaise sa faim.',
@@ -94,7 +93,7 @@ export default {
       "La _Tireuse d'élite_ sait détecter les points faibles de l'armure ennemie et les ignorer quand elle utilise une arme à distance.",
     warden: 'gardienne',
     wardenDesc:
-      "Les _Gardiennes_ ont une forte connexion avec les forces de la nature, ce qui leur donne la possibilité de collecter la perle de rosée et les graines des plantes. Fouler les hautes herbes leur octroie par ailleurs un bonus d'armure temporaire.",
+      "Les _Gardiennes_ ont une forte connexion avec les forces de la nature, ce qui leur donne la possibilité de collecter des perles de rosée et les graines des plantes. Fouler les hautes herbes leur octroie par ailleurs un bonus d'armure temporaire.",
   },
   Backpack: {
     name: 'sac à dos',

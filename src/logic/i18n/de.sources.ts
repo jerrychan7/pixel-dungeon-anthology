@@ -31,8 +31,18 @@ export default {
     own: '自译，未经母语者审校',
   },
   'LevelChange.nightMode': ['remixed', 'GameScene_NightMode'],
-  'LevelChange.chasm': ['shattered', 'levels.level$feeling.chasm_desc'],
+  'LevelChange.chasm': {
+    from: ['shattered', 'levels.level$feeling.chasm_desc'],
+    edits: [['as', 'en']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'LevelChange.water': ['remixed', 'GameScene_Water'],
-  'LevelChange.grass': ['shattered', 'levels.level$feeling.grass_desc'],
+  'LevelChange.grass': {
+    from: ['shattered', 'levels.level$feeling.grass_desc'],
+    edits: [
+      ['Ein beißender Geruch von Vegetation liegt', 'Der Geruch von Vegetation liegt schwer'],
+    ],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'LevelChange.secrets': ['shattered', 'levels.level$feeling.secrets_desc'],
 } satisfies TranslationSources<typeof en>;

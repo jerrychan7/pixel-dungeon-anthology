@@ -18,7 +18,7 @@ export default {
     empty: 'Leerer Schnellzugriff',
   },
   AttackIndicator: {
-    attack: '{name} angreifen',
+    attack: 'Angreifen: {name}',
   },
   Banner: {
     gameOver: 'Game Over',

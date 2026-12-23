@@ -25,15 +25,27 @@ export default {
     reason: '订正原译文的错误，按术语对照表统一',
   },
   'DwarfToken.name': ['shattered', 'items.quest.dwarftoken.name'],
-  'DwarfToken.info': ['shattered', 'items.quest.dwarftoken.desc_old'],
+  'DwarfToken.info': {
+    from: ['shattered', 'items.quest.dwarftoken.desc_old'],
+    edits: [['ur', 'urs']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'PhantomFish.name': {
     own: '自译，未经母语者审校',
   },
-  'PhantomFish.invisible': ['shattered', 'items.food.frozencarpaccio.invis'],
+  'PhantomFish.invisible': {
+    from: ['shattered', 'items.food.frozencarpaccio.invis'],
+    edits: [['es ', 'es ']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'PhantomFish.info': {
     own: '自译，未经母语者审校',
   },
-  'Pickaxe.noVein': ['remixed', 'Pickaxe_NoVein'],
+  'Pickaxe.noVein': {
+    from: ['remixed', 'Pickaxe_NoVein'],
+    edits: [["e veine de minerai d'or noir", " filon d'or sombre"]],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'Pickaxe.name': ['shattered', 'items.quest.pickaxe.name'],
   'Pickaxe.info': {
     from: ['remixed', 'Pickaxe_Info'],
@@ -46,5 +58,9 @@ export default {
     reason: '订正原译文的错误，按术语对照表统一',
   },
   'RatSkull.name': ['remixed', 'RatSkull_Name'],
-  'RatSkull.info': ['remixed', 'RatSkull_Info'],
+  'RatSkull.info': {
+    from: ['remixed', 'RatSkull_Info'],
+    edits: [['sur', 'à']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
 } satisfies TranslationSources<typeof en>;

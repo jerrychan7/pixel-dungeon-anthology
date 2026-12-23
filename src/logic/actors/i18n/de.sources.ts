@@ -8,13 +8,15 @@ export default {
   'Char.name': ['remixed', 'Char_Name'],
   'Char.youMissed': {
     from: ['remixed', 'Char_YouMissed'],
-    edits: [['%1$s %2$s deinen Angriff', 'Dein Angriff ging ins Leere. {enemy}: {verb}']],
-    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+    edits: [['%1$s %2$s deinen Angriff', 'Angriff erfolglos. {enemy}: {verb}']],
+    reason:
+      '按术语对照表、统一称呼、填入名字用原形，订正原译文；按评审意见订正拼写、标点、语法和误译',
   },
   'Char.smbMissed': {
     from: ['remixed', 'Char_SmbMissed'],
-    edits: [["%1$s %2$s %3$s's Angriff", '{attacker}: Angriff verfehlt. {enemy}: {verb}']],
-    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+    edits: [["%1$s %2$s %3$s's Angriff", '{attacker}: Angriff erfolglos. {enemy}: {verb}']],
+    reason:
+      '按术语对照表、统一称呼、填入名字用原形，订正原译文；按评审意见订正拼写、标点、语法和误译',
   },
   'Char.outOfParalysis': {
     from: ['remixed', 'Char_OutParalysis'],
@@ -23,14 +25,16 @@ export default {
   },
   'Char.hit': {
     from: ['remixed', 'Char_Hit_0'],
-    edits: [['%1$s trifft %2$s', '{attacker} gegen {defender}: Treffer!']],
-    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+    edits: [['%1$s trifft %2$s', '{defender} getroffen! Angreifer: {attacker}']],
+    reason:
+      '按术语对照表、统一称呼、填入名字用原形，订正原译文；按评审意见订正拼写、标点、语法和误译',
   },
   'Char.kill': ['shattered', 'actors.char.kill'],
   'Char.defeat': {
     from: ['remixed', 'Char_Defeat_0'],
-    edits: [['%1$s vernichtete %2$s', 'Sieg: {attacker} gegen {defender}']],
-    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+    edits: [['%1$s vernichtete %2$s', '{defender} besiegt! Sieger: {attacker}']],
+    reason:
+      '按术语对照表、统一称呼、填入名字用原形，订正原译文；按评审意见订正拼写、标点、语法和误译',
   },
   'Char.dodged': ['shattered', 'actors.char.def_verb'],
   'Char.poisoned': ['shattered', 'actors.buffs.poison.name'],

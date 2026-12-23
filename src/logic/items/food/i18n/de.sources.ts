@@ -9,7 +9,16 @@ export default {
   'ChargrilledMeat.info': ['shattered', 'items.food.chargrilledmeat.desc'],
   'Food.eaten': ['shattered', 'items.food.food.eat_msg'],
   'Food.name': ['shattered', 'items.food.food.name'],
-  'Food.info': ['shattered', 'items.food.food.desc'],
+  'Food.info': {
+    from: ['shattered', 'items.food.food.desc'],
+    edits: [
+      [
+        'besonderes drin: getrocknetes Fleisch, einige Kekse - sowas halt',
+        'Besonderes: getrocknetes Fleisch, ein paar Kekse – so was eben',
+      ],
+    ],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'FrozenCarpaccio.name': ['shattered', 'items.food.frozencarpaccio.name'],
   'FrozenCarpaccio.invisible': ['shattered', 'items.food.frozencarpaccio.invis'],
   'FrozenCarpaccio.harden': {

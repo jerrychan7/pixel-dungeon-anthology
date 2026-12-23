@@ -20,20 +20,20 @@ export default {
   },
   DwarfToken: {
     name: 'jeton de nain',
-    info: "De nombreux nains et beaucoup de leur grandes créations portent ces petites pièces de métal pour une raison inconnue. Peut-être est-ce un bijou ou une sorte de plaque d'identité. Les coutumes naines ont toujours été particulières.",
+    info: "De nombreux nains et beaucoup de leurs grandes créations portent ces petites pièces de métal pour une raison inconnue. Peut-être est-ce un bijou ou une sorte de plaque d'identité. Les coutumes naines ont toujours été particulières.",
   },
   PhantomFish: {
     name: 'poisson fantôme',
-    invisible: 'Vous voyez vos mains devenir invisibles !',
+    invisible: 'Vous voyez vos mains devenir invisibles !',
     info: "On distingue à peine ce minuscule poisson translucide à l'air libre. Dans l'eau, il devient pour ainsi dire invisible.",
   },
   Pickaxe: {
-    noVein: "Il n'y a aucune veine de minerai d'or noir à proximité",
+    noVein: "Il n'y a aucun filon d'or sombre à proximité",
     name: 'pioche',
     info: "Un outil grand et robuste pour casser la roche. Il pourrait sans doute servir d'arme.",
   },
   RatSkull: {
     name: 'crâne de rat géant',
-    info: "Cela aurait pu être un beau trophée de chasse, mais l'odeur qui s'en dégage est trop désagréable pour être accroché sur un mur.",
+    info: "Cela aurait pu être un beau trophée de chasse, mais l'odeur qui s'en dégage est trop désagréable pour être accroché à un mur.",
   },
 } satisfies Translation<typeof en, 'fr'>;

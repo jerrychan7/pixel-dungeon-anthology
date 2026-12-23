@@ -12,5 +12,14 @@ export default {
   'SeedPouch.name': ['remixed', 'SeedPouch_Name'],
   'SeedPouch.info': ['remixed', 'SeedPouch_Info'],
   'WandHolster.name': ['remixed', 'WandHolster_Name'],
-  'WandHolster.info': ['remixed', 'WandHolster_Info'],
+  'WandHolster.info': {
+    from: ['remixed', 'WandHolster_Info'],
+    edits: [
+      [
+        'von einem exotischen Tier. Er erlaubt es dir %d',
+        'eines exotischen Tiers. Er erlaubt es dir, {size}',
+      ],
+    ],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
 } satisfies TranslationSources<typeof en>;

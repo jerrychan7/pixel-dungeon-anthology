@@ -5,7 +5,11 @@ import type { en } from './en';
 
 // 每条取自哪个仓库的哪一条；第三项是取用时去掉的后缀。own 是没照抄的原因。
 export default {
-  'Level.hiddenPlate': ['remixed', 'Level_HiddenPlate'],
+  'Level.hiddenPlate': {
+    from: ['remixed', 'Level_HiddenPlate'],
+    edits: [['he ', 'he ']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'Level.chasmName': ['shattered', 'levels.level.chasm_name'],
   'Level.floorName': ['shattered', 'levels.level.floor_name'],
   'Level.grassName': ['shattered', 'levels.level.grass_name'],
@@ -62,7 +66,11 @@ export default {
   'Level.highGrassDesc': ['shattered', 'levels.level.high_grass_desc'],
   'Level.lockedDoorDesc': ['shattered', 'levels.level.locked_door_desc'],
   'Level.lockedExitDesc': ['shattered', 'levels.level.locked_exit_desc'],
-  'Level.barricadeDesc': ['shattered', 'levels.level.barricade_desc'],
+  'Level.barricadeDesc': {
+    from: ['shattered', 'levels.level.barricade_desc'],
+    edits: [['r ', 'r ']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'Level.signDesc': {
     own: '自译，未经母语者审校',
   },
@@ -73,14 +81,35 @@ export default {
   'Level.emptyWellDesc': ['shattered', 'levels.level.empty_well_desc'],
   'SewerLevel.waterName': ['shattered', 'levels.sewerlevel.water_name'],
   'SewerLevel.emptyDecoDesc': ['shattered', 'levels.sewerlevel.empty_deco_desc'],
-  'SewerLevel.bookshelfDesc': ['shattered', 'levels.sewerlevel.bookshelf_desc'],
+  'SewerLevel.bookshelfDesc': {
+    from: ['shattered', 'levels.sewerlevel.bookshelf_desc'],
+    edits: [['le ', 'le ']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'SewerBossLevel.waterName': ['shattered', 'levels.sewerlevel.water_name'],
   'SewerBossLevel.emptyDecoDesc': ['shattered', 'levels.sewerlevel.empty_deco_desc'],
   'PrisonLevel.waterName': ['shattered', 'levels.prisonlevel.water_name'],
-  'PrisonLevel.emptyDecoDesc': ['shattered', 'levels.prisonlevel.empty_deco_desc'],
-  'PrisonLevel.bookshelfDesc': ['shattered', 'levels.prisonlevel.bookshelf_desc'],
+  'PrisonLevel.emptyDecoDesc': {
+    from: ['shattered', 'levels.prisonlevel.empty_deco_desc'],
+    edits: [['â', 'a']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
+  'PrisonLevel.bookshelfDesc': {
+    from: ['shattered', 'levels.prisonlevel.bookshelf_desc'],
+    edits: [
+      [
+        "'est probablement les vestiges de la bibliothèque de la prison. Est-ce que ça brûle ",
+        'e sont probablement les vestiges de la bibliothèque de la prison. Est-ce que ça brûle ',
+      ],
+    ],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'PrisonBossLevel.waterName': ['shattered', 'levels.prisonlevel.water_name'],
-  'PrisonBossLevel.emptyDecoDesc': ['shattered', 'levels.prisonlevel.empty_deco_desc'],
+  'PrisonBossLevel.emptyDecoDesc': {
+    from: ['shattered', 'levels.prisonlevel.empty_deco_desc'],
+    edits: [['â', 'a']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'CavesLevel.grassName': ['shattered', 'levels.caveslevel.grass_name'],
   'CavesLevel.highGrassName': ['shattered', 'levels.caveslevel.high_grass_name'],
   'CavesLevel.waterName': ['shattered', 'levels.caveslevel.water_name'],
@@ -95,8 +124,16 @@ export default {
     reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
   },
   'CavesLevel.highGrassDesc': ['shattered', 'levels.caveslevel.high_grass_desc'],
-  'CavesLevel.wallDecoDesc': ['shattered', 'levels.caveslevel.wall_deco_desc'],
-  'CavesLevel.bookshelfDesc': ['shattered', 'levels.caveslevel.bookshelf_desc'],
+  'CavesLevel.wallDecoDesc': {
+    from: ['shattered', 'levels.caveslevel.wall_deco_desc'],
+    edits: [['r ', 'r ']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
+  'CavesLevel.bookshelfDesc': {
+    from: ['shattered', 'levels.caveslevel.bookshelf_desc'],
+    edits: [['te ', 'te ']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'CavesBossLevel.grassName': ['shattered', 'levels.caveslevel.grass_name'],
   'CavesBossLevel.highGrassName': ['shattered', 'levels.caveslevel.high_grass_name'],
   'CavesBossLevel.waterName': ['shattered', 'levels.caveslevel.water_name'],
@@ -111,7 +148,11 @@ export default {
     reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
   },
   'CavesBossLevel.highGrassDesc': ['shattered', 'levels.caveslevel.high_grass_desc'],
-  'CavesBossLevel.wallDecoDesc': ['shattered', 'levels.caveslevel.wall_deco_desc'],
+  'CavesBossLevel.wallDecoDesc': {
+    from: ['shattered', 'levels.caveslevel.wall_deco_desc'],
+    edits: [['r ', 'r ']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'CityLevel.waterName': ['shattered', 'levels.citylevel.water_name'],
   'CityLevel.highGrassName': ['shattered', 'levels.citylevel.high_grass_name'],
   'CityLevel.entranceDesc': {

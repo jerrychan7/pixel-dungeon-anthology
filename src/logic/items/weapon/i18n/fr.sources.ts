@@ -10,12 +10,19 @@ export default {
     edits: [
       [
         "vous êtes assez familiarisé avec votre %1$s pour l'identifier. C'est %2$s",
-        "connaissez maintenant assez bien cette arme ({item}) pour l'identifier : {result}",
+        "connaissez maintenant assez bien cette arme ({item}) pour l'identifier : {result}",
       ],
     ],
-    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+    reason:
+      '按术语对照表、统一称呼、填入名字用原形，订正原译文；按评审意见订正拼写、标点、语法和误译',
   },
-  'Weapon.incompatible': ['shattered', 'items.weapon.weapon.incompatible'],
+  'Weapon.incompatible': {
+    from: ['shattered', 'items.weapon.weapon.incompatible'],
+    edits: [
+      ["s a effacé l'enchantement de cette arme ", " a effacé l'enchantement de cette arme "],
+    ],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'Weapon.broken': {
     own: '自译，未经母语者审校',
   },

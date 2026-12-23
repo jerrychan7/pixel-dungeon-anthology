@@ -20,6 +20,6 @@ export default {
   },
   WandHolster: {
     name: 'Stabtasche',
-    info: 'Dieser schmale Behälter ist aus Leder von einem exotischen Tier. Er erlaubt es dir {size} Zauberstäbe zu tragen.',
+    info: 'Dieser schmale Behälter ist aus Leder eines exotischen Tiers. Er erlaubt es dir, {size} Zauberstäbe zu tragen.',
   },
 } satisfies Translation<typeof en, 'de'>;

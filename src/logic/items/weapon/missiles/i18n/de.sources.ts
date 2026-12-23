@@ -6,7 +6,16 @@ import type { en } from './en';
 // 第三项是取用时去掉的后缀。own 是没照抄的原因。
 export default {
   'Boomerang.name': ['shattered', 'items.weapon.missiles.boomerang.name'],
-  'Boomerang.info': ['shattered', 'items.weapon.missiles.boomerang.desc'],
+  'Boomerang.info': {
+    from: ['shattered', 'items.weapon.missiles.boomerang.desc'],
+    edits: [
+      [
+        'Wenn diese flach-gekrümmte Waffe auf den Feind geworfen wird, kehrt sie wieder',
+        'Auf den Feind geworfen, kehrt dieses flache, gekrümmte Wurfholz',
+      ],
+    ],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'CurareDart.name': ['remixed', 'CurareDart_Name'],
   'CurareDart.info': {
     from: ['remixed', 'CurareDart_Info'],
@@ -23,7 +32,16 @@ export default {
     own: '自译，未经母语者审校',
   },
   'IncendiaryDart.name': ['shattered', 'items.weapon.missiles.darts.incendiarydart.name'],
-  'IncendiaryDart.info': ['remixed', 'IncendiaryDart_Info'],
+  'IncendiaryDart.info': {
+    from: ['remixed', 'IncendiaryDart_Info'],
+    edits: [
+      [
+        'Jede dieser Pfeilspitzen ist dafür gemacht, solange in einem Gegner zu verweilen, bis dieser in hellen Flammen aufgeht',
+        'Die Spitze jedes dieser Pfeile soll ihn am Ziel festheften, während die an seinem Schaft befestigten instabilen Stoffe in hellen Flammen auflodern',
+      ],
+    ],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'Javelin.name': ['shattered', 'items.weapon.missiles.javelin.name'],
   'Javelin.info': {
     from: ['remixed', 'Javelin_Info'],
@@ -38,13 +56,19 @@ export default {
   'MissileWeapon.title': ['remixed', 'MissileWeapon_Missiles'],
   'MissileWeapon.yes': {
     from: ['remixed', 'MissileWeapon_Yes'],
-    reason: '更高次序仓库里同一句英文用在别的东西上，不套用',
+    edits: [[' was ich tue.', ', was ich tue']],
+    reason: '更高次序仓库里同一句英文用在别的东西上，不套用；按评审意见订正拼写、标点、语法和误译',
   },
   'MissileWeapon.no': {
     from: ['remixed', 'MissileWeapon_No'],
-    reason: '更高次序仓库里同一句英文用在别的东西上，不套用',
+    edits: [['meine Meinung geänder', 'es mir anders überleg']],
+    reason: '更高次序仓库里同一句英文用在别的东西上，不套用；按评审意见订正拼写、标点、语法和误译',
   },
-  'MissileWeapon.sure': ['remixed', 'MissileWeapon_Sure'],
+  'MissileWeapon.sure': {
+    from: ['remixed', 'MissileWeapon_Sure'],
+    edits: [['es', 'sie']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'MissileWeapon.average': {
     own: '自译，未经母语者审校',
   },

@@ -6,9 +6,9 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   Level: {
-    hiddenPlate: 'Eine verborgene Druckplatte wurde ausgelöst!.',
+    hiddenPlate: 'Eine verborgene Druckplatte klickt!',
     chasmName: 'Abgrund',
-    floorName: 'Ebene',
+    floorName: 'Boden',
     grassName: 'Gras',
     waterName: 'Wasser',
     wallName: 'Wand',
@@ -54,7 +54,7 @@ export default {
     inactiveTrapDesc: 'Diese Falle wurde bereits ausgelöst und kann keinen Schaden mehr anrichten.',
     statueDesc:
       'Irgendjemand hat versucht, diesen Ort ansehnlich zu gestalten, ist aber offensichtlich daran gescheitert.',
-    alchemyDesc: 'Wirf einige Samen hinein um einen Zaubertrank zu brauen.',
+    alchemyDesc: 'Wirf einige Samen hinein, um einen Zaubertrank zu brauen.',
     emptyWellDesc: 'Der Brunnen ist ausgetrocknet.',
   },
   SewerLevel: {

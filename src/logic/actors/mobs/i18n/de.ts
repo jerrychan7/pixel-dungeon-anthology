@@ -6,25 +6,25 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   Mob: {
-    died: 'Du hörst wie etwas in der Ferne stirbt',
+    died: 'Du hörst, wie in der Ferne etwas stirbt',
     description: 'Richtige Beschreibung folgt!',
     yell: '{name}: „{line}“ ',
     exp: '{exp} EP',
   },
   Sleeping: {
-    status: '{name}: schläft',
+    status: 'Diese Kreatur ({name}) schläft',
   },
   Wandering: {
-    status: '{name}: läuft herum',
+    status: 'Diese Kreatur ({name}) streift umher',
   },
   Hunting: {
-    status: '{name}: jagt',
+    status: 'Diese Kreatur ({name}) jagt',
   },
   Fleeing: {
-    status: '{name}: flüchtet',
+    status: 'Diese Kreatur ({name}) flieht',
   },
   Passive: {
-    status: '{name}: wartet ab',
+    status: 'Diese Kreatur ({name}) wartet ab',
   },
   Acidic: {
     name: 'ätzender Skorpion',
@@ -38,11 +38,11 @@ export default {
   Bat: {
     name: 'Vampirfledermaus',
     defenseVerb: 'ausgewichen',
-    desc: 'Diese flinken und zähen Fledermäuse können sogar deutlich größere Gegner besiegen, in dem sie mit jedem erfolgreichen Angriff ihre eigene Gesundheit wieder herstellen.',
+    desc: 'Diese flinken und zähen Fledermäuse können sogar deutlich größere Gegner besiegen, indem sie mit jedem erfolgreichen Angriff ihre eigene Gesundheit wiederherstellen.',
   },
   Brute: {
     name: 'Gnoll-Grobian',
-    desc: 'Schläger sind die größten, stärksten und zähesten unter den Gnollen. Wenn sie ernsthaft verletzt sind, fallen sie in einen Berserkerzustand und fügen ihren Feinden sogar noch mehr Schaden zu.',
+    desc: 'Gnoll-Grobiane sind die größten, stärksten und zähesten unter den Gnollen. Wenn sie ernsthaft verletzt sind, fallen sie in einen Berserkerzustand und fügen ihren Feinden sogar noch mehr Schaden zu.',
     enraged: '{name} bekommt einen Wutanfall!',
     enragedStatus: 'rasend',
   },
@@ -57,7 +57,7 @@ export default {
   },
   DM300: {
     name: 'DM-300',
-    desc: 'Diese Maschine wurde vor vielen Jahrhunderten von den Zwergen erschaffen. Die Zwerge begannen damit, ihre Maschinen durch Golems, Elementare und sogar Dämonen zu ersetzen. Dies führte möglicherweise zum Niedergang ihrer Zivilisation. Die DM-300 und andere Maschinen wurden üblicherweise für Bau- und Minenarbeiten genutzt, manchmal auch zur Stadtverteidigung.',
+    desc: 'Diese Maschine wurde vor vielen Jahrhunderten von den Zwergen erschaffen. Die Zwerge begannen damit, ihre Maschinen durch Golems, Elementare und sogar Dämonen zu ersetzen. Dies führte möglicherweise zum Niedergang ihrer Zivilisation. Der DM-300 und ähnliche Maschinen wurden üblicherweise für Bau- und Minenarbeiten genutzt, manchmal auch zur Stadtverteidigung.',
     otherName: 'DM-350',
     repairs: 'Der DM-300 repariert sich selbst!',
     missionFailed: 'Mission gescheitert. Herunterfahren eingeleitet.',
@@ -84,7 +84,7 @@ export default {
   Golem: {
     name: 'Golem',
     defenseVerb: 'geblockt',
-    desc: 'Die Zwerge versuchten, ihr technisches Wissen mit ihrer neu gewonnen Kraft der elementaren Beschwörung zu kombinieren. Sie nutzen Erdelementare, um ihre mechanischen Golemkörper zu "beseelen" welche als besonders einfach zu kontrollieren galten. Allerdings konnte schon der kleinste Fehler im Bindungsritual eine Katastrophe herbeiführen.',
+    desc: 'Die Zwerge versuchten, ihr technisches Wissen mit ihrer neu gewonnenen Macht der elementaren Beschwörung zu kombinieren. Sie nutzten Erdgeister, um ihre mechanischen Golemkörper zu "beseelen", welche als besonders einfach zu kontrollieren galten. Allerdings konnte schon der kleinste Fehler im Bindungsritual eine Katastrophe herbeiführen.',
   },
   Goo: {
     name: 'Schleim',
@@ -106,7 +106,7 @@ export default {
   Undead: {
     name: 'Untoter Zwerg',
     defenseVerb: 'geblockt',
-    desc: 'Diese untoten Zwerge, erschaffen durch den Willen des Zwergenkönigs, waren einst Mitglieder seines Rates. Sie sehen aus wie Skelette mit einer beeindruckenden Gesichtsbehaarung.',
+    desc: 'Diese untoten Zwerge, erschaffen durch den Willen des Zwergenkönigs, waren einst Mitglieder seines Rates. Sie sehen aus wie Skelette mit einer beeindruckenden Menge Gesichtsbehaarung.',
   },
   Mimic: {
     name: 'Mimik',
@@ -128,14 +128,14 @@ export default {
   },
   Scorpio: {
     name: 'Skorpion',
-    desc: 'Diese riesigen, spinnenartigen dämonischen Wesen vermeiden Nahkampf mit allen Mitteln. Sie verschießen aus großer Entfernung gezackte Dornen, die ihre Opfer lähmen.',
+    desc: 'Diese riesigen, spinnenartigen dämonischen Wesen vermeiden Nahkampf mit allen Mitteln. Sie verschießen aus großer Entfernung gezackte Dornen, die ihre Opfer verkrüppeln.',
   },
   Senior: {
     name: 'Ältesten-Mönch',
   },
   Shaman: {
     name: 'Gnoll-Schamane',
-    desc: 'Die intelligentesten Gnolle können schamanische Magie meistern. Gnoll-Schamanen bevorzugen Kampfzauber um ihre fehlende Stärke auszugleichen. Sie zögern nicht, sie auf jeden anzuwenden der ihre Stellung im Stamm anzweifelt.',
+    desc: 'Die intelligentesten Gnolle können schamanische Magie meistern. Gnoll-Schamanen bevorzugen Kampfzauber, um ihre fehlende Stärke auszugleichen. Sie zögern nicht, sie auf jeden anzuwenden, der ihre Stellung im Stamm anzweifelt.',
     lightning: '{name}: Der Blitzschlag hat dich getötet...',
   },
   Shielded: {
@@ -150,7 +150,7 @@ export default {
   },
   Spinner: {
     name: 'Höhlenspinner',
-    desc: 'Diese grünliche, ängstliche Höhlenspinne versucht es, direkten Kampf zu vermeiden, bevorzugt es in einiger Entfernung zu warten, während ihre Opfer, eingewickelt in ihr klebriges Spinnennetz, langsam an ihrem giftigen Biss sterben.',
+    desc: 'Diese grünlichen, pelzigen Höhlenspinnen versuchen, den direkten Kampf zu vermeiden. Sie warten lieber in einiger Entfernung, während ihr Opfer, verstrickt in das ausgeschiedene Spinnennetz, langsam an ihrem giftigen Biss stirbt.',
   },
   Statue: {
     name: 'belebte Statue',
@@ -158,12 +158,12 @@ export default {
   },
   Succubus: {
     name: 'Succubus',
-    desc: 'Die Succubus, eine verführerische Dämonin (auf eine gothische Art), benutzt ihren Zauber um den Helden zu betören. Durch diesen Zauber kann der Held nicht angreifen, bis der Zauber aufhört.',
+    desc: 'Succubi sind Dämoninnen, die wie verführerische Mädchen (mit leichtem Gothic-Einschlag) aussehen. Mit ihrer Magie betört ein Succubus den Helden, der dann nichts angreifen kann, bis der Zauber nachlässt.',
   },
   Swarm: {
     name: 'Fliegenschwarm',
     defenseVerb: 'ausgewichen',
-    desc: 'Der tödliche Fliegenschwarm summt verärgert. Jeder nicht-magische Angriff wird ihn in zwei kleinere aber genau so gefährliche Schwärme teilen.',
+    desc: 'Der tödliche Fliegenschwarm summt verärgert. Jeder nicht-magische Angriff wird ihn in zwei kleinere, aber genauso gefährliche Schwärme teilen.',
   },
   Tengu: {
     name: 'Tengu',
@@ -191,7 +191,7 @@ export default {
   Yog: {
     name: 'Yog-Dzewa',
     otherName: 'Echo von Yog-Dzewa',
-    desc: 'Yog-Dzewa ist eine alte Gottheit, ein mächtiges Wesen aus dem Reich des Chaos. Ein Jahrhundert zuvor konnten die alten Zwerge den Krieg gegen seine Armeen von Dämonen endlich gewinnen, waren aber nicht in der Lage, die Gottheit selbst zu töten. Stattdessen haben sie ihn in den Hallen unter ihrer Stadt eingesperrt, daran glaubend, dass er zu schwach sei, sich jemals wieder zu erheben',
+    desc: 'Yog-Dzewa ist ein Alter Gott, ein mächtiges Wesen aus den Reichen des Chaos. Vor einem Jahrhundert gewannen die alten Zwerge nur knapp den Krieg gegen seine Dämonenarmee, konnten den Gott selbst aber nicht töten. Stattdessen sperrten sie ihn in den Hallen unter ihrer Stadt ein, im Glauben, er sei zu schwach, um sich je wieder zu erheben.',
     hope: 'Hoffnung ist eine Illusion...',
   },
   RottingFist: {

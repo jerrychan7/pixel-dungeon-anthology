@@ -5,23 +5,75 @@ import type { en } from './en';
 
 // own 是没照抄的原因。
 export default {
-  'Hero.name': ['shattered', 'actors.hero.hero.name'],
-  'Hero.levelUp': ['remixed', 'Hero_LevelUp'],
-  'Hero.catchFire': ['remixed', 'Hero_StaBurning'],
-  'Hero.paralysed': ['remixed', 'Hero_StaParalysis'],
-  'Hero.poisoned': ['remixed', 'Hero_StaPoison'],
+  'Hero.name': {
+    from: ['shattered', 'actors.hero.hero.name'],
+    edits: [['vou', 'héro']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
+  'Hero.levelUp': {
+    from: ['remixed', 'Hero_LevelUp'],
+    edits: [['r ', 'r ']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
+  'Hero.catchFire': {
+    from: ['remixed', 'Hero_StaBurning'],
+    edits: [['u ', 'u ']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
+  'Hero.paralysed': {
+    from: ['remixed', 'Hero_StaParalysis'],
+    edits: [['é ', 'é ']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
+  'Hero.poisoned': {
+    from: ['remixed', 'Hero_StaPoison'],
+    edits: [['é ', 'é ']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'Hero.ooze': {
     own: '自译，未经母语者审校',
   },
-  'Hero.cantMove': ['shattered', 'actors.buffs.roots.heromsg'],
-  'Hero.weakened': ['remixed', 'Hero_StaWeakness'],
-  'Hero.blinded': ['remixed', 'Hero_StaBlindness'],
-  'Hero.furious': ['remixed', 'Hero_StaFury'],
+  'Hero.cantMove': {
+    from: ['shattered', 'actors.buffs.roots.heromsg'],
+    edits: [['é ', 'é ']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
+  'Hero.weakened': {
+    from: ['remixed', 'Hero_StaWeakness'],
+    edits: [['i ', 'i ']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
+  'Hero.blinded': {
+    from: ['remixed', 'Hero_StaBlindness'],
+    edits: [['é ', 'é ']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
+  'Hero.furious': {
+    from: ['remixed', 'Hero_StaFury'],
+    edits: [['x ', 'x ']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'Hero.furiousStatus': ['remixed', 'Hero_StaFurious'],
-  'Hero.charmed': ['shattered', 'actors.buffs.charm.heromsg'],
-  'Hero.crippled': ['remixed', 'Hero_StaCripple'],
-  'Hero.bleeding': ['remixed', 'Hero_StaBleeding'],
-  'Hero.spinning': ['remixed', 'Hero_StaVertigo'],
+  'Hero.charmed': {
+    from: ['shattered', 'actors.buffs.charm.heromsg'],
+    edits: [['é ', 'é ']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
+  'Hero.crippled': {
+    from: ['remixed', 'Hero_StaCripple'],
+    edits: [['é ', 'é ']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
+  'Hero.bleeding': {
+    from: ['remixed', 'Hero_StaBleeding'],
+    edits: [['z ', 'z ']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
+  'Hero.spinning': {
+    from: ['remixed', 'Hero_StaVertigo'],
+    edits: [['s ', 's ']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'Hero.leave': {
     from: ['remixed', 'Hero_Leave'],
     edits: [['simplement Remixed', 'facilement Pixel']],
@@ -29,7 +81,11 @@ export default {
   },
   'Hero.somethingElse': ['remixed', 'Hero_SomethingElse'],
   'Hero.lockedChest': ['remixed', 'Hero_LockedChest'],
-  'Hero.lockedDoor': ['shattered', 'actors.hero.hero.locked_door'],
+  'Hero.lockedDoor': {
+    from: ['shattered', 'actors.hero.hero.locked_door'],
+    edits: [['.', '']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'Hero.noticed': ['shattered', 'actors.hero.hero.noticed_smth'],
   'Hero.search': ['shattered', 'actors.hero.hero.search'],
   'Hero.newLevel': {
@@ -42,20 +98,30 @@ export default {
     from: ['remixed', 'WndResurrect_Message'],
     edits: [
       [
-        'vous recevez une chance de plus de finir ce donjon. La prendrez ',
-        'on vous accorde une autre chance de vaincre ce donjon. La saisissez-',
+        'vous recevez une chance de plus de finir ce donjon. La prendrez vous ',
+        'on vous accorde une autre chance de vaincre ce donjon. La saisissez-vous ',
       ],
     ],
-    reason: '订正原译文的错误，按术语对照表统一',
+    reason: '订正原译文的错误，按术语对照表统一；按评审意见订正拼写、标点、语法和误译',
   },
-  'WndResurrect.yes': ['remixed', 'WndResurrect_Yes'],
+  'WndResurrect.yes': {
+    from: ['remixed', 'WndResurrect_Yes'],
+    edits: [['i ', 'i ']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'WndResurrect.no': ['remixed', 'WndResurrect_No'],
   'HeroClass.warrior': ['shattered', 'actors.hero.heroclass.warrior'],
   'HeroClass.warriorPerk1': ['remixed', 'HeroClass_WarPerks_0'],
   'HeroClass.warriorPerk2': {
     from: ['remixed', 'HeroClass_WarPerks_1'],
-    edits: [[' mé', ' mê']],
-    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+    edits: [
+      [
+        '"reforgée" pour améliorer une autre arme de mé',
+        '« reforgée » pour améliorer une autre arme de mê',
+      ],
+    ],
+    reason:
+      '按术语对照表、统一称呼、填入名字用原形，订正原译文；按评审意见订正拼写、标点、语法和误译',
   },
   'HeroClass.warriorPerk3': ['remixed', 'HeroClass_WarPerks_2'],
   'HeroClass.warriorPerk4': ['remixed', 'HeroClass_WarPerks_3'],
@@ -67,10 +133,31 @@ export default {
   'HeroClass.mage': {
     own: '自译，未经母语者审校',
   },
-  'HeroClass.magePerk1': ['remixed', 'HeroClass_MagPerks_0'],
-  'HeroClass.magePerk2': ['remixed', 'HeroClass_MagPerks_1'],
-  'HeroClass.magePerk3': ['remixed', 'HeroClass_MagPerks_2'],
-  'HeroClass.magePerk4': ['remixed', 'HeroClass_MagPerks_3'],
+  'HeroClass.magePerk1': {
+    from: ['remixed', 'HeroClass_MagPerks_0'],
+    edits: [['"désenchantée"', '« désenchantée »']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
+  'HeroClass.magePerk2': {
+    from: ['remixed', 'HeroClass_MagPerks_1'],
+    edits: [['ite', 'ite.']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
+  'HeroClass.magePerk3': {
+    from: ['remixed', 'HeroClass_MagPerks_2'],
+    edits: [
+      [
+        'Lorsque consommés, les aliments restaurent 1 charge de chaque baguette dans',
+        'Chaque aliment consommé restaure 1 charge à toutes les baguettes de',
+      ],
+    ],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
+  'HeroClass.magePerk4': {
+    from: ['remixed', 'HeroClass_MagPerks_3'],
+    edits: [['-à-', ' à ']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'HeroClass.magePerk5': {
     from: ['remixed', 'HeroClass_MagPerks_5'],
     edits: [
@@ -117,17 +204,27 @@ export default {
   },
   'HeroClass.huntressPerk4': {
     from: ['remixed', 'HeroClass_HunPerks_3'],
-    edits: [['en buvant la', 'avec la perle de']],
-    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+    edits: [['en buvant la', 'grâce aux perles de']],
+    reason:
+      '按术语对照表、统一称呼、填入名字用原形，订正原译文；按评审意见订正拼写、标点、语法和误译',
   },
   'HeroClass.huntressPerk5': ['remixed', 'HeroClass_HunPerks_4'],
   'HeroSubClass.gladiator': ['shattered', 'actors.hero.herosubclass.gladiator'],
-  'HeroSubClass.gladiatorDesc': ['remixed', 'HeroSubClass_DescGlad'],
+  'HeroSubClass.gladiatorDesc': {
+    from: ['remixed', 'HeroSubClass_DescGlad'],
+    edits: [['mé', 'mê']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'HeroSubClass.berserker': {
     from: ['remixed', 'HeroSubClass_NameBers'],
-    reason: '按译名表（remixed:HeroSubClass_NameBers）',
+    edits: [['z', 's']],
+    reason: '按译名表（remixed:HeroSubClass_NameBers）；按评审意见订正拼写、标点、语法和误译',
   },
-  'HeroSubClass.berserkerDesc': ['remixed', 'HeroSubClass_DescBers'],
+  'HeroSubClass.berserkerDesc': {
+    from: ['remixed', 'HeroSubClass_DescBers'],
+    edits: [['z', 's']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'HeroSubClass.warlock': ['shattered', 'actors.hero.herosubclass.warlock'],
   'HeroSubClass.warlockDesc': ['remixed', 'HeroSubClass_DescWarL'],
   'HeroSubClass.battlemage': ['shattered', 'actors.hero.herosubclass.battlemage'],
@@ -173,10 +270,11 @@ export default {
     edits: [
       [
         'plus de rosée et des graines sur les plantes. Fouler des herbes haut',
-        'la perle de rosée et les graines des plantes. Fouler les hautes herb',
+        'des perles de rosée et les graines des plantes. Fouler les hautes herb',
       ],
     ],
-    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+    reason:
+      '按术语对照表、统一称呼、填入名字用原形，订正原译文；按评审意见订正拼写、标点、语法和误译',
   },
   'Backpack.name': ['shattered', 'items.bags.bag.name'],
 } satisfies TranslationSources<typeof en>;

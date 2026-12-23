@@ -42,11 +42,11 @@ export default {
   WndBlacksmith: {
     name: 'Trollschmied',
     prompt:
-      'OK, ein Deal ist ein Deal, das kann ich für dich tun: Ich kann dir aus 2 gleichen Gegenständen einen besserer Qualität schmieden.',
-    select: 'Wähle einen Gegenstand zum neu schmieden',
+      'Ok, abgemacht ist abgemacht. Das kann ich für dich tun: Ich kann 2 Gegenstände umschmieden und daraus einen von besserer Qualität machen.',
+    select: 'Wähle einen Gegenstand zum Umschmieden',
     firstItem: '1. Objekt',
     secondItem: '2. Objekt',
-    reforge: 'Gegenstände erneuern',
+    reforge: 'Umschmieden',
   },
   WndChallenges: {
     title: 'Herausforderungen',

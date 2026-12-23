@@ -18,7 +18,7 @@ export default {
     skeleton: 'Gebeine',
     wontKnow: 'Du kennst den Inhalt nicht, bis du es geöffnet hast!',
     owner:
-      'Dieses uralte Grabmal könnte etwas nützliches beinhalten, doch sein Besitzer hätte sicherlich etwas dagegen, wenn du sein Grab plünderst.',
+      'Dieses uralte Grabmal könnte etwas Nützliches beinhalten, doch sein Besitzer hätte sicherlich etwas dagegen, wenn du sein Grab plünderst.',
     remains:
       'Das hier ist alles, was noch von deinem Vorgänger übrig ist. Vielleicht lässt sich hier etwas Wertvolles finden.',
     needKey:

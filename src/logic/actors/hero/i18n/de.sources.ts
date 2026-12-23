@@ -5,7 +5,11 @@ import type { en } from './en';
 
 // own 是没照抄的原因。
 export default {
-  'Hero.name': ['shattered', 'actors.hero.hero.name'],
+  'Hero.name': {
+    from: ['shattered', 'actors.hero.hero.name'],
+    edits: [['du', 'Held']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'Hero.levelUp': {
     from: ['shattered', 'actors.hero.hero.level_up'],
     edits: [['Level Up', 'Stufe gestiegen']],
@@ -82,10 +86,11 @@ export default {
     edits: [
       [
         'Wand of Magic Missile. Dieser Stab kann später "entzaubert" werden, um einen andereb S',
-        'Zauberstab der magischen Geschosse. Dieser kann später „entzaubert“ werden (seine Verzauberung geht über), um einen anderen Zaubers',
+        'Zauberstab der magischen Geschosse. Dieser kann später „entzaubert“ werden, um einen anderen Zaubers',
       ],
     ],
-    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+    reason:
+      '按术语对照表、统一称呼、填入名字用原形，订正原译文；按评审意见订正拼写、标点、语法和误译',
   },
   'HeroClass.magePerk2': {
     from: ['remixed', 'HeroClass_MagPerks_1'],
@@ -162,7 +167,11 @@ export default {
   'HeroClass.huntressPerk4': ['remixed', 'HeroClass_HunPerks_3'],
   'HeroClass.huntressPerk5': ['remixed', 'HeroClass_HunPerks_4'],
   'HeroSubClass.gladiator': ['shattered', 'actors.hero.herosubclass.gladiator'],
-  'HeroSubClass.gladiatorDesc': ['remixed', 'HeroSubClass_DescGlad'],
+  'HeroSubClass.gladiatorDesc': {
+    from: ['remixed', 'HeroSubClass_DescGlad'],
+    edits: [['_ ', '_']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'HeroSubClass.berserker': ['shattered', 'actors.hero.herosubclass.berserker'],
   'HeroSubClass.berserkerDesc': ['remixed', 'HeroSubClass_DescBers'],
   'HeroSubClass.warlock': ['shattered', 'actors.hero.herosubclass.warlock'],
@@ -210,7 +219,11 @@ export default {
     reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
   },
   'HeroSubClass.sniper': ['shattered', 'actors.hero.herosubclass.sniper'],
-  'HeroSubClass.sniperDesc': ['remixed', 'HeroSubClass_DescSnip'],
+  'HeroSubClass.sniperDesc': {
+    from: ['remixed', 'HeroSubClass_DescSnip'],
+    edits: [['ehen', 'ehen,']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'HeroSubClass.warden': ['shattered', 'actors.hero.herosubclass.warden'],
   'HeroSubClass.wardenDesc': {
     from: ['remixed', 'HeroSubClass_DescWard'],

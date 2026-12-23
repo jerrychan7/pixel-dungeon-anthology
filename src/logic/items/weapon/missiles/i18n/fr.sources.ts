@@ -7,7 +7,11 @@ import type { en } from './en';
 export default {
   'Boomerang.name': ['shattered', 'items.weapon.missiles.boomerang.name'],
   'Boomerang.info': ['shattered', 'items.weapon.missiles.boomerang.desc'],
-  'CurareDart.name': ['remixed', 'CurareDart_Name'],
+  'CurareDart.name': {
+    from: ['remixed', 'CurareDart_Name'],
+    edits: [['è', 'é']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'CurareDart.info': {
     from: ['remixed', 'CurareDart_Info'],
     edits: [
@@ -23,7 +27,11 @@ export default {
     own: '自译，未经母语者审校',
   },
   'IncendiaryDart.name': ['shattered', 'items.weapon.missiles.darts.incendiarydart.name'],
-  'IncendiaryDart.info': ['remixed', 'IncendiaryDart_Info'],
+  'IncendiaryDart.info': {
+    from: ['remixed', 'IncendiaryDart_Info'],
+    edits: [['è', 'é']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'Javelin.name': ['shattered', 'items.weapon.missiles.javelin.name'],
   'Javelin.info': {
     from: ['remixed', 'Javelin_Info'],
@@ -38,7 +46,16 @@ export default {
   'MissileWeapon.title': ['remixed', 'MissileWeapon_Missiles'],
   'MissileWeapon.yes': ['remixed', 'MissileWeapon_Yes'],
   'MissileWeapon.no': ['remixed', 'MissileWeapon_No'],
-  'MissileWeapon.sure': ['remixed', 'MissileWeapon_Sure'],
+  'MissileWeapon.sure': {
+    from: ['remixed', 'MissileWeapon_Sure'],
+    edits: [
+      [
+        " vous vraiment vous en équiper en tant qu'arme de mêlée ",
+        "-vous vraiment l'équiper comme arme de mêlée ",
+      ],
+    ],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'MissileWeapon.average': {
     from: ['remixed', 'MissileWeapon_Info1'],
     reason: '把 MissileWeapon_Info1 几段拼成整句',
@@ -51,8 +68,9 @@ export default {
   },
   'MissileWeapon.held': {
     from: ['remixed', 'MissileWeapon_Info4'],
-    edits: [["Vous maintenez le %s prête à l'emploi", '\n\nVous tenez cette arme prête : {name}']],
-    reason: '只差引号和空白；按术语对照表、统一称呼、填入名字用原形，订正原译文',
+    edits: [["Vous maintenez le %s prête à l'emploi", '\n\nVous tenez cette arme prête : {name}']],
+    reason:
+      '只差引号和空白；按术语对照表、统一称呼、填入名字用原形，订正原译文；按评审意见订正拼写、标点、语法和误译',
   },
   'Shuriken.name': ['shattered', 'items.weapon.missiles.shuriken.name'],
   'Shuriken.info': {

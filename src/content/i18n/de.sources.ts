@@ -13,10 +13,26 @@ export default {
   'Badge.goldCollected2': ['remixed', 'Badges_GoldColleted2'],
   'Badge.goldCollected3': ['remixed', 'Badges_GoldColleted3'],
   'Badge.goldCollected4': ['remixed', 'Badges_GoldColleted4'],
-  'Badge.levelReached1': ['remixed', 'Badges_LevelReached1'],
-  'Badge.levelReached2': ['remixed', 'Badges_LevelReached2'],
-  'Badge.levelReached3': ['remixed', 'Badges_LevelReached3'],
-  'Badge.levelReached4': ['remixed', 'Badges_LevelReached4'],
+  'Badge.levelReached1': {
+    from: ['remixed', 'Badges_LevelReached1'],
+    edits: [['Level', 'Stufe']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
+  'Badge.levelReached2': {
+    from: ['remixed', 'Badges_LevelReached2'],
+    edits: [['Level', 'Stufe']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
+  'Badge.levelReached3': {
+    from: ['remixed', 'Badges_LevelReached3'],
+    edits: [['Level', 'Stufe']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
+  'Badge.levelReached4': {
+    from: ['remixed', 'Badges_LevelReached4'],
+    edits: [['Level', 'Stufe']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'Badge.allPotionsIdentified': ['remixed', 'Badges_AllPotions'],
   'Badge.allScrollsIdentified': ['remixed', 'Badges_AllScrolls'],
   'Badge.allRingsIdentified': ['remixed', 'Badges_AllRings'],
@@ -64,10 +80,26 @@ export default {
   'Badge.foodEaten2': ['remixed', 'Badges_FoodEaten2'],
   'Badge.foodEaten3': ['remixed', 'Badges_FoodEaten3'],
   'Badge.foodEaten4': ['remixed', 'Badges_FoodEaten4'],
-  'Badge.itemLevel1': ['remixed', 'Badges_ItemLvl1'],
-  'Badge.itemLevel2': ['remixed', 'Badges_ItemLvl2'],
-  'Badge.itemLevel3': ['remixed', 'Badges_ItemLvl3'],
-  'Badge.itemLevel4': ['remixed', 'Badges_ItemLvl4'],
+  'Badge.itemLevel1': {
+    from: ['remixed', 'Badges_ItemLvl1'],
+    edits: [['mit Level 3 errung', 'der Stufe 3 erworb']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
+  'Badge.itemLevel2': {
+    from: ['remixed', 'Badges_ItemLvl2'],
+    edits: [['mit Level 6 errung', 'der Stufe 6 erworb']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
+  'Badge.itemLevel3': {
+    from: ['remixed', 'Badges_ItemLvl3'],
+    edits: [['mit Level 9 errung', 'der Stufe 9 erworb']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
+  'Badge.itemLevel4': {
+    from: ['remixed', 'Badges_ItemLvl4'],
+    edits: [['mit Level 12 errung', 'der Stufe 12 erworb']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'Badge.rare': ['remixed', 'Badges_RareAll'],
   'Badge.victory': ['remixed', 'Badges_Victory'],
   'Badge.victoryAllClasses': {
@@ -78,8 +110,16 @@ export default {
   'Badge.potionsCooked2': ['remixed', 'Badges_PotionsCooked2'],
   'Badge.potionsCooked3': ['remixed', 'Badges_PotionsCooked3'],
   'Badge.potionsCooked4': ['remixed', 'Badges_PotionsCooked4'],
-  'Badge.noMonstersSlain': ['remixed', 'Badges_NoMonsterSlain'],
-  'Badge.grimWeapon': ['remixed', 'Badges_GrimWepon'],
+  'Badge.noMonstersSlain': {
+    from: ['remixed', 'Badges_NoMonsterSlain'],
+    edits: [['Level abgeschlossen', 'Ebene abgeschlossen,']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
+  'Badge.grimWeapon': {
+    from: ['remixed', 'Badges_GrimWepon'],
+    edits: [['G', 'g']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'Badge.piranhas': ['remixed', 'Badges_Piranhas'],
   'Badge.nightHunter': {
     own: '自译，未经母语者审校',
@@ -147,7 +187,11 @@ export default {
   'ResultDescriptions.hunger': ['remixed', 'ResultDescriptions_Hunger'],
   'ResultDescriptions.poison': ['remixed', 'ResultDescriptions_Poison'],
   'ResultDescriptions.gas': ['remixed', 'ResultDescriptions_Gas'],
-  'ResultDescriptions.bleeding': ['remixed', 'ResultDescriptions_Bleeding'],
+  'ResultDescriptions.bleeding': {
+    from: ['remixed', 'ResultDescriptions_Bleeding'],
+    edits: [['%d verblutet.', '{depth} verblutet']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'ResultDescriptions.ooze': ['remixed', 'ResultDescriptions_Ooze'],
   'ResultDescriptions.fall': ['remixed', 'ResultDescriptions_Fall'],
   'ResultDescriptions.win': ['shattered', 'rankings$record.won'],
@@ -164,7 +208,16 @@ export default {
     ],
     reason: '订正原译文的错误，按术语对照表统一',
   },
-  'WndStory.prison': ['remixed', 'WndStory_Prision'],
+  'WndStory.prison': {
+    from: ['remixed', 'WndStory_Prision'],
+    edits: [
+      [
+        'für die gefährlichsten Verbrecher ein unterirdisches Gefängnis gebaut. Zu der Zeit schien es wie eine sehr kluge Idee, denn dieser Ort war wirklich sehr schwer zu entkommen. Doch bald fing es an, von unten her dunkles Miasma zu durchdringen, Gefangene und Wächter zu töten. Schließlich wurde das Gefängnis verlassen, obwohl einige Sträflinge hier eingesperrt waren',
+        'ein unterirdisches Gefängnis für die gefährlichsten Verbrecher gebaut. Damals schien das eine sehr kluge Idee zu sein, denn von diesem Ort war wirklich schwer zu entkommen. Doch bald stieg von unten finsteres Miasma auf und trieb Gefangene und Wächter in den Wahnsinn. Schließlich wurde das Gefängnis aufgegeben, einige Sträflinge aber blieben hier eingesperrt',
+      ],
+    ],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'WndStory.caves': {
     from: ['remixed', 'WndStory_Caves'],
     edits: [
@@ -185,7 +238,16 @@ export default {
     ],
     reason: '订正原译文的错误，按术语对照表统一',
   },
-  'WndStory.halls': ['remixed', 'WndStory_Halls'],
+  'WndStory.halls': {
+    from: ['remixed', 'WndStory_Halls'],
+    edits: [
+      [
+        'In der Vergangenheit waren dies die Randgebiete der Metropole. Nach dem kostenspieligen Sieg in der Schlacht gegen die Alten Götter waren die Zwerge zu geschwächt, um die übrigen Dämonen zu beseitigen. Nach und nach haben die Dämonen ihren Griff um dieses Gebiet gefestigt, welches nun die Hallen der Dämonen genannt wird. Nur sehr wenige Abenteurer sind jemals hier her gekomm',
+        'Einst waren diese Ebenen die Außenbezirke der Metropole. Nach dem teuer erkauften Sieg im Krieg gegen den alten Gott waren die Zwerge zu geschwächt, um sie von den übrigen Dämonen zu säubern. Nach und nach haben die Dämonen diesen Ort immer fester in ihren Griff genommen, und nun nennt man ihn die Dämonenhallen.\n\nNur sehr wenige Abenteurer sind je so weit hinabgestieg',
+      ],
+    ],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'IntroScene.text': {
     from: ['remixed', 'IntroScene_Txt'],
     edits: [
