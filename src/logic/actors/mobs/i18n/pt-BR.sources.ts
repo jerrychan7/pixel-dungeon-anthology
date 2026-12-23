@@ -238,7 +238,7 @@ export default {
     edits: [['terem sido danificados o', 'sofrerem dano']],
     reason: '按术语对照表统一，顺带改错字和语法',
   },
-  'Skeleton.explosion': ['shattered', 'actors.mobs.skeleton.explo_kill'],
+  'Skeleton.explosion': { own: '原译文不能直接用；自译，未经母语者审校' },
   'Spinner.name': ['shattered', 'actors.mobs.spinner.name'],
   'Spinner.desc': {
     from: ['remixed', 'Spinner_Desc'],
@@ -263,7 +263,11 @@ export default {
     reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
   },
   'Succubus.name': ['shattered', 'actors.mobs.succubus.name'],
-  'Succubus.desc': ['remixed', 'Succubus_Desc'],
+  'Succubus.desc': {
+    from: ['remixed', 'Succubus_Desc'],
+    edits: [['meninas', 'moças']],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
+  },
   'Swarm.name': ['shattered', 'actors.mobs.swarm.name'],
   'Swarm.defenseVerb': ['remixed', 'Swarm_Defense'],
   'Swarm.desc': {

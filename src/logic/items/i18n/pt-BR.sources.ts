@@ -123,7 +123,11 @@ export default {
     reason: '只差引号和空白；按术语对照表、对照英文核对意思，改错译、错字和语法',
   },
   'LloydsBeacon.name': ['shattered', 'items.artifacts.lloydsbeacon.name'],
-  'TomeOfMastery.blinded': ['remixed', 'TomeOfMastery_Blinded'],
+  'TomeOfMastery.blinded': {
+    from: ['remixed', 'TomeOfMastery_Blinded'],
+    edits: [['enquanto estiver cego', 'às cegas']],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
+  },
   'TomeOfMastery.mastery': ['remixed', 'WndChooseWay_Message'],
   'TomeOfMastery.decideLater': ['shattered', 'windows.wndchooseability.cancel'],
   'TomeOfMastery.remastery': {
@@ -183,10 +187,7 @@ export default {
   },
   'Weightstone.forSpeed': ['remixed', 'Weightstone_WndSpeed'],
   'Weightstone.forAccuracy': ['remixed', 'Weightstone_WndAccuracy'],
-  'Weightstone.cancel': {
-    from: ['remixed', 'Weightstone_WndCancel'],
-    reason: '更高次序仓库里同一句英文用在别的东西上，不套用',
-  },
+  'Weightstone.cancel': { own: '原译文不能直接用；自译，未经母语者审校' },
   'Weightstone.name': ['remixed', 'Weightstone_Name'],
   'Weightstone.info': {
     from: ['remixed', 'Weightstone_Info'],
@@ -200,7 +201,7 @@ export default {
   'Trade.sell': ['shattered', 'windows.wndtradeitem.sell'],
   'Trade.sellOne': ['shattered', 'windows.wndtradeitem.sell_1'],
   'Trade.sellAll': ['shattered', 'windows.wndtradeitem.sell_all'],
-  'Trade.cancel': ['shattered', 'items.stones.stoneofaugmentation$wndaugment.cancel'],
+  'Trade.cancel': { own: '原译文不能直接用；自译，未经母语者审校' },
   'Trade.sold': {
     from: ['remixed', 'WndTradeItem_Sold'],
     edits: [['seu %1$s por %2$dg', '{item} por {price}g']],

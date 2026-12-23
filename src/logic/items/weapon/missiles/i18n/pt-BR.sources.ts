@@ -7,7 +7,11 @@ import type { en } from './en';
 export default {
   'Boomerang.name': ['shattered', 'items.weapon.missiles.boomerang.name'],
   'Boomerang.info': ['shattered', 'items.weapon.missiles.boomerang.desc'],
-  'CurareDart.name': ['remixed', 'CurareDart_Name'],
+  'CurareDart.name': {
+    from: ['remixed', 'CurareDart_Name'],
+    edits: [['envenenado', 'paralisante']],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
+  },
   'CurareDart.info': {
     from: ['remixed', 'CurareDart_Info'],
     edits: [['não fazer muito dano', 'não causam muito dano']],

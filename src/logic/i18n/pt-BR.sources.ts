@@ -44,17 +44,9 @@ export default {
   'Journal.wandmaker': ['shattered', 'actors.mobs.npcs.wandmaker.name'],
   'Journal.troll': ['shattered', 'actors.mobs.npcs.blacksmith.name'],
   'Journal.imp': ['shattered', 'actors.mobs.npcs.imp.name'],
-  'LevelChange.welcome': {
-    own: '自译，未经母语者审校',
-  },
-  'LevelChange.welcomeBack': {
-    own: '自译，未经母语者审校',
-  },
-  'LevelChange.nightMode': {
-    from: ['remixed', 'GameScene_NightMode'],
-    edits: [['o calabouço é ainda mais perigoso', 'a masmorra é ainda mais perigosa']],
-    reason: '按术语对照表统一叫法',
-  },
+  'LevelChange.welcome': { own: '自译，未经母语者审校' },
+  'LevelChange.welcomeBack': { own: '自译，未经母语者审校' },
+  'LevelChange.nightMode': { own: '原译文不能直接用；自译，未经母语者审校' },
   'LevelChange.chasm': ['shattered', 'levels.level$feeling.chasm_desc'],
   'LevelChange.water': {
     from: ['remixed', 'GameScene_Water'],

@@ -15,7 +15,7 @@ export default {
   },
   AmuletScene: {
     amulet: 'amuleto de yendor',
-    text: 'Você finalmente tem em mãos o Amuleto de Yendor. Usando o seu poder, você pode dominar o mundo ou trazer paz e prosperidade para as pessoas ou o que quiser. De qualquer forma, sua vida vai mudar para sempre e este jogo vai terminar aqui. Ou você pode continuar um mero mortal um pouco mais.',
+    text: 'Você finalmente tem em mãos o Amuleto de Yendor. Usando o seu poder, você pode dominar o mundo ou trazer paz e prosperidade para as pessoas ou o que quiser. De qualquer forma, sua vida vai mudar para sempre e este jogo vai terminar aqui. Ou você pode continuar com sua vida mortal um pouco mais.',
     exit: 'Já terminei',
     stay: 'Ainda não terminei',
   },

@@ -12,9 +12,9 @@ export default {
   Blacksmith: {
     name: 'Troll Ferreiro',
     gold1:
-      'Ei, humano! Quer ser útil, é? Pegue esta picareta e me consiga um pouco de _minério de ouro escuro_, _15 peças_ devem ser suficientes. Como assim, como é que eu vou pagar? Seu ganancioso...\nOk, ok, eu não tenho dinheiro para pagar, mas posso forjar algo para você. Considere-se com sorte, sou o único ferreiro por perto.',
+      'Ei, humano! Quer ser útil, é? Pegue esta picareta e me consiga um pouco de _minério de ouro escuro_, _15 peças_ devem ser suficientes. Como assim, como é que eu vou pagar? Que ganância...\nOk, ok, eu não tenho dinheiro para pagar, mas posso forjar algo para você. Considere-se com sorte, sou o único ferreiro por perto.',
     blood1:
-      'Ei, humano! Quer ser útil, é? Pegue esta picareta e _mate um morcego_ com ela, preciso do sangue dele na ponta. Como assim, como é que eu vou pagar? Seu ganancioso...\nOk, ok, eu não tenho dinheiro para pagar, mas posso forjar algo para você. Considere-se com sorte, sou o único ferreiro por perto.',
+      'Ei, humano! Quer ser útil, é? Pegue esta picareta e _mate um morcego_ com ela, preciso do sangue dele na ponta. Como assim, como é que eu vou pagar? Que ganância...\nOk, ok, eu não tenho dinheiro para pagar, mas posso forjar algo para você. Considere-se com sorte, sou o único ferreiro por perto.',
     noPickaxe: 'Cê tá brincando? Cadê a minha picareta?!',
     gold2: 'Minério de Ouro Escuro. 15 peças. Sério, não é assim tão difícil?',
     blood2: 'Eu disse que preciso de sangue de morcego na picareta. Chop chop!',
@@ -34,42 +34,42 @@ export default {
     defenseVerb: 'evitou',
     desc: 'O fantasma mal é visível. Parece uma mancha sem forma definida de luz fraca com um rosto triste.',
     rose1:
-      'Olá, aventureiro... Já fui como você: forte e confiante... E agora estou morto... Mas não posso deixar este lugar... Não até ter a minha _rosa murcha_... É muito importante para mim... Algum monstro a roubou do meu corpo...',
+      'Olá... Já fui como você: forte e confiante... E agora estou morto... Mas não posso deixar este lugar... Não até ter a minha _rosa murcha_... É muito importante para mim... Algum monstro a roubou do meu corpo...',
     rose2: 'Por favor... Ajude-me... _Encontre a rosa_...',
     rose3:
       'Sim! Sim!!! É isso aí! Por favor, dê para mim! E você pode levar um desses itens, talvez eles sejam úteis para você em sua jornada...',
-    rat1: 'Olá aventureiro... Uma vez eu era como você - forte e confiante... E agora eu estou morto... Mas eu não posso deixar este lugar... Não até eu ter a minha vingança... Mate o _Rato Fétido_, que tomou a minha vida...',
+    rat1: 'Olá... Uma vez eu era como você - forte e confiante... E agora eu estou morto... Mas eu não posso deixar este lugar... Não até eu ter a minha vingança... Mate o _Rato Fétido_, que tomou a minha vida...',
     rat2: 'Por favor... Ajude-me... _Mate a abominação_...',
     rat3: 'Sim! A criatura horrenda foi morta e finalmente posso descansar... Por favor, pegue um desses itens, talvez eles sejam úteis para você em sua jornada...',
     curse1:
-      'Olá, aventureiro... Já fui como você: forte e confiante... E agora estou morto... Mas não posso deixar este lugar, pois estou preso por uma maldição horrível... Por favor... Ajude-me... _Destrua a maldição_...',
+      'Olá... Já fui como você: forte e confiante... E agora estou morto... Mas não posso deixar este lugar, pois estou preso por uma maldição horrível... Por favor... Ajude-me... _Destrua a maldição_...',
     curse2:
       'Obrigado, {hero}! A maldição foi quebrada e finalmente posso descansar... Por favor, pegue um destes itens, talvez eles sejam úteis na sua jornada...',
     yes: 'Sim, farei isso por você',
     no: 'Não, não posso ajudar você',
     weapon: 'Arma do Fantasma',
     armor: 'Armadura do Fantasma',
-    farewell: 'Adeus, aventureiro!',
+    farewell: 'Adeus e boa jornada!',
   },
   Imp: {
     name: 'imp ambicioso',
     defenseVerb: 'evitou',
     desc: 'Imps são demônios menores. Eles não são notáveis por sua força nem por seu talento mágico, mas eles são muito inteligentes e sociáveis. Muitos imps preferem viver entre os não-demônios.',
     golems1:
-      'Você é um aventureiro? Eu amo aventureiros! Você sempre pode contar com eles, se algo precisa ser morto. Estou certo? Em troca de uma recompensa, é claro ;)\nNo meu caso, são _golems_ que precisam ser mortos. Sabe, eu estou começando um pequeno negócio aqui, mas esses golems estúpidos são ruins para os negócios! É muito difícil de negociar com pedaços de granito errantes, malditos sejam! Então, por favor, mate... digamos _6 deles_ e a recompensa será sua.',
+      'Você vive de aventuras? Eu amo aventureiros! Você sempre pode contar com eles, se algo precisa ser morto. Estou certo? Em troca de uma recompensa, é claro ;)\nNo meu caso, são _golems_ que precisam ser mortos. Sabe, eu estou começando um pequeno negócio aqui, mas esses golems estúpidos são ruins para os negócios! É muito difícil de negociar com pedaços de granito errantes, malditos sejam! Então, por favor, mate... digamos _6 deles_ e a recompensa será sua.',
     monks1:
-      'Você é um aventureiro? Eu amo aventureiros! Sempre dá para contar com eles quando algo precisa ser morto. Estou certo? Em troca de uma recompensa, é claro ;)\nNo meu caso, são _monges_ que precisam ser mortos. Sabe, vou começar um pequeno negócio aqui, mas esses lunáticos não compram nada e ainda assustam os outros clientes. Então, por favor, mate... digamos _8 deles_ e a recompensa será sua.',
+      'Você vive de aventuras? Eu amo aventureiros! Sempre dá para contar com eles quando algo precisa ser morto. Estou certo? Em troca de uma recompensa, é claro ;)\nNo meu caso, são _monges_ que precisam ser mortos. Sabe, vou começar um pequeno negócio aqui, mas esses lunáticos não compram nada e ainda assustam os outros clientes. Então, por favor, mate... digamos _8 deles_ e a recompensa será sua.',
     golems2: 'Como vai o seu safári de golems?',
     monks2:
-      'Oh, você ainda está vivo! Eu sabia que o kung-fu é mais forte;) Só não se esqueça de pegar as insígnias dos monges.',
+      'Oh, você sobreviveu! Eu sabia que o seu kung-fu era mais forte ;) Só não se esqueça de pegar as insígnias dos monges.',
     cya: 'Te vejo por aí, {hero}!',
     hey: 'Psst, {hero}!',
     message:
-      'Aí sim! Você é meu herói!\nQuanto à sua recompensa, não tenho dinheiro comigo agora, mas tenho algo melhor para você. Este é o anel da minha família: meu avô tirou-o do dedo de um paladino morto.',
+      'Aí sim! Você é demais!\nQuanto à sua recompensa, não tenho dinheiro comigo agora, mas tenho algo melhor para você. Este é o anel da minha família: meu avô tirou-o do dedo de um paladino morto.',
     reward: 'Pegar o anel',
   },
   ImpShopkeeper: {
-    greetings: 'Olá Amigo!',
+    greetings: 'Olá!',
     name: 'imp ambicioso',
     desc: 'Imps são demônios menores. Eles não são notáveis por sua força nem por seu talento mágico, mas eles são muito inteligentes e sociáveis. Muitos imps preferem viver e fazer negócios entre os não-demônios.',
   },

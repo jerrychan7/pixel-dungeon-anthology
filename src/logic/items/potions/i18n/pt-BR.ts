@@ -48,7 +48,7 @@ export default {
   },
   PotionOfInvisibility: {
     name: 'poção de invisibilidade',
-    desc: 'Beber esta poção irá torná-lo temporariamente invisível. Enquanto invisível, os inimigos não serão capazes de vê-lo. Atacar um inimigo, bem como a utilização de uma varinha ou um pergaminho diante dos olhos do inimigo, irá dissipar o efeito.',
+    desc: 'Beber esta poção vai deixar você temporariamente invisível. Enquanto isso, os inimigos não poderão ver você. Atacar um inimigo, bem como a utilização de uma varinha ou um pergaminho diante dos olhos do inimigo, irá dissipar o efeito.',
     apply: 'Você vê as suas mãos ficarem invisíveis!',
   },
   PotionOfLevitation: {
@@ -70,7 +70,7 @@ export default {
     name: 'poção de visão mental',
     desc: 'Após beber isto, sua mente se tornará sintonizada à assinatura psíquica de criaturas distantes, possibilitando a você pressentir presenças biológicas através de paredes. Além disso, esta poção te permitirá ver através de paredes e portas próximas.',
     others: 'De alguma forma, você consegue sentir a presença das mentes de outras criaturas!',
-    alone: 'De alguma maneira, você tem certeza de que está sozinho neste andar no momento.',
+    alone: 'De alguma maneira, você sabe que não há mais ninguém neste andar no momento.',
   },
   PotionOfParalyticGas: {
     name: 'poção de gás paralítico',

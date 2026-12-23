@@ -8,7 +8,7 @@ export default {
   Sign: {
     deadEnd: 'O que está fazendo aqui?',
     tip1: 'Não superestime sua força, use armas e armaduras que você consiga manejar.',
-    tip2: 'Nem todas as portas da masmorra são visíveis à primeira vista. Se você estiver preso, procure por algo oculto, como portas escondidas.',
+    tip2: 'Nem todas as portas da masmorra são visíveis à primeira vista. Se não achar a saída, procure por algo oculto, como portas escondidas.',
     tip3: 'Lembre-se de que aumentar a sua força não é a única maneira de usar equipamentos melhores, você pode conseguir de outra forma, reduzindo o requisito de força com Pergaminhos do Aprimoramento.',
     tip4: 'Você pode gastar seu ouro em lojas nos andares mais profundos da masmorra. A primeira fica no 6º andar.',
     tip5: 'Cuidado com o Goo!',
@@ -19,7 +19,7 @@ export default {
     tip10: 'Não deixe o Tengu fugir!',
     tip11: 'Pixel-Mart. Gaste dinheiro. Viva mais.',
     tip12:
-      'Quando você for atacado por vários monstros ao mesmo tempo, tente recuar para atrás de uma porta.',
+      'Quando vários monstros atacarem você ao mesmo tempo, tente recuar para trás de uma porta.',
     tip13: 'Se você está pegando fogo e levitando, você não pode apagar o fogo na água.',
     tip14:
       'Não faz sentido ter mais de um Ankh ao mesmo tempo, porque você os perderá ao ressuscitar.',

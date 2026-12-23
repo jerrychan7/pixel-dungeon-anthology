@@ -5,7 +5,11 @@ import type { en } from './en';
 
 // 第三项是取用时去掉的后缀。own 是没照抄的原因。
 export default {
-  'Scroll.blinded': ['shattered', 'items.scrolls.scroll.blinded'],
+  'Scroll.blinded': {
+    from: ['shattered', 'items.scrolls.scroll.blinded'],
+    edits: [['enquanto estiver cego.', 'às cegas.']],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
+  },
   'Scroll.unknownName': {
     from: ['remixed', 'Scroll_Name'],
     reason: '只差引号和空白',
@@ -129,7 +133,11 @@ export default {
   'ScrollOfRemoveCurse.notCleansed': ['remixed', 'ScrollOfRemoveCurse_NoProced'],
   'ScrollOfRemoveCurse.name': ['shattered', 'items.scrolls.scrollofremovecurse.name'],
   'ScrollOfRemoveCurse.info': ['remixed', 'ScrollOfRemoveCurse_Info'],
-  'ScrollOfTeleportation.teleported': ['shattered', 'items.scrolls.scrollofteleportation.tele'],
+  'ScrollOfTeleportation.teleported': {
+    from: ['shattered', 'items.scrolls.scrollofteleportation.tele'],
+    edits: [['foi teletransportado para outro lugar no', 'apareceu em outro lugar do']],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
+  },
   'ScrollOfTeleportation.noTeleport': {
     from: ['remixed', 'ScrollOfTeleportation_NoTeleport'],
     edits: [['magia', 'mágica']],
@@ -172,7 +180,11 @@ export default {
     ],
     reason: '按术语对照表统一，顺带改错字和语法',
   },
-  'ScrollOfWipeOut.blinded': ['shattered', 'items.scrolls.scroll.blinded'],
+  'ScrollOfWipeOut.blinded': {
+    from: ['shattered', 'items.scrolls.scroll.blinded'],
+    edits: [['enquanto estiver cego.', 'às cegas.']],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
+  },
   'ScrollOfWipeOut.name': {
     own: '自译，未经母语者审校',
   },

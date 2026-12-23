@@ -11,7 +11,11 @@ export default {
     edits: [['pode manipular.', 'consiga manejar.']],
     reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
   },
-  'Sign.tip2': ['remixed', 'Dungeon_Tips_1'],
+  'Sign.tip2': {
+    from: ['remixed', 'Dungeon_Tips_1'],
+    edits: [['você estiver preso,', 'não achar a saída,']],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
+  },
   'Sign.tip3': {
     from: ['remixed', 'Dungeon_Tips_2'],
     edits: [
@@ -39,7 +43,7 @@ export default {
   'Sign.tip9': ['remixed', 'Dungeon_Tips_8'],
   'Sign.tip10': ['remixed', 'Dungeon_Tips_9'],
   'Sign.tip11': ['remixed', 'Dungeon_Tips_10'],
-  'Sign.tip12': ['remixed', 'Dungeon_Tips_11'],
+  'Sign.tip12': { own: '原译文不能直接用；自译，未经母语者审校' },
   'Sign.tip13': ['remixed', 'Dungeon_Tips_12'],
   'Sign.tip14': {
     from: ['remixed', 'Dungeon_Tips_13'],

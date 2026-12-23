@@ -146,7 +146,7 @@ export default {
     name: 'esqueleto',
     defenseVerb: 'bloqueou',
     desc: 'Esqueletos são compostos de ossos de cadáveres de aventureiros azarados e moradores da masmorra, animados por emanações de magia negra das profundezas abaixo. Depois de sofrerem dano suficiente, eles se desintegram em uma explosão de ossos.',
-    explosion: 'Você foi morto por uma explosão de ossos...',
+    explosion: 'Uma explosão de ossos matou você...',
   },
   Spinner: {
     name: 'aranha da caverna',
@@ -158,7 +158,7 @@ export default {
   },
   Succubus: {
     name: 'súcubo',
-    desc: 'Os súcubos são demônios que parecem meninas sedutoras (de maneira um pouco gótica). Usando sua magia, o súcubo pode encantar um herói, que se tornará incapaz de atacar qualquer coisa até que o encanto desapareça.',
+    desc: 'Os súcubos são demônios que parecem moças sedutoras (de maneira um pouco gótica). Usando sua magia, o súcubo pode encantar um herói, que se tornará incapaz de atacar qualquer coisa até que o encanto desapareça.',
   },
   Swarm: {
     name: 'enxame de moscas',

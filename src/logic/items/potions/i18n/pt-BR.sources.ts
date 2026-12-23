@@ -73,7 +73,16 @@ export default {
   },
   'PotionOfHealing.apply': ['remixed', 'PotionOfHealing_Apply'],
   'PotionOfInvisibility.name': ['shattered', 'items.potions.potionofinvisibility.name'],
-  'PotionOfInvisibility.desc': ['remixed', 'PotionOfInvisibility_Info'],
+  'PotionOfInvisibility.desc': {
+    from: ['remixed', 'PotionOfInvisibility_Info'],
+    edits: [
+      [
+        'irá torná-lo temporariamente invisível. Enquanto invisível, os inimigos não serão capazes de vê-lo.',
+        'vai deixar você temporariamente invisível. Enquanto isso, os inimigos não poderão ver você.',
+      ],
+    ],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
+  },
   'PotionOfInvisibility.apply': ['shattered', 'items.potions.potionofinvisibility.invisible'],
   'PotionOfLevitation.name': ['shattered', 'items.potions.potionoflevitation.name'],
   'PotionOfLevitation.desc': {
@@ -104,8 +113,10 @@ export default {
   'PotionOfMindVision.others': ['shattered', 'items.potions.potionofmindvision.see_mobs'],
   'PotionOfMindVision.alone': {
     from: ['shattered', 'items.potions.potionofmindvision.see_none'],
-    edits: [['neste nível', 'neste andar']],
-    reason: '按术语对照表统一楼层的叫法，和角色、物品的等级分开',
+    edits: [
+      ['tem certeza de que está sozinho neste nível', 'sabe que não há mais ninguém neste andar'],
+    ],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
   },
   'PotionOfParalyticGas.name': ['shattered', 'items.potions.potionofparalyticgas.name'],
   'PotionOfParalyticGas.desc': ['shattered', 'items.potions.potionofparalyticgas.desc'],

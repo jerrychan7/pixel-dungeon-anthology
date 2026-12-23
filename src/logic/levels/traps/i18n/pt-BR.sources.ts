@@ -7,9 +7,5 @@ import type { en } from './en';
 export default {
   'AlarmTrap.trigger': ['shattered', 'levels.traps.alarmtrap.alarm'],
   'LightningTrap.name': ['remixed', 'LightningTrap_Name'],
-  'LightningTrap.onDeath': {
-    from: ['remixed', 'LightningTrap_Desc'],
-    edits: [['raio...', 'raios...']],
-    reason: '按术语对照表统一，顺带改错字和语法',
-  },
+  'LightningTrap.onDeath': { own: '原译文不能直接用；自译，未经母语者审校' },
 } satisfies TranslationSources<typeof en>;

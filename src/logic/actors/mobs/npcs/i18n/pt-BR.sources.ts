@@ -18,26 +18,8 @@ export default {
     reason: '按术语表、上下文和原版意思改过；按术语对照表、对照英文核对意思，改错译、错字和语法',
   },
   'Blacksmith.name': ['shattered', 'actors.mobs.npcs.blacksmith.name'],
-  'Blacksmith.gold1': {
-    from: ['remixed', 'Blacksmith_Gold1'],
-    edits: [
-      [
-        'Ei humano! Quer ser útil, não é? Tome este picareta e me consiga algumas pedras de _Ouro Escuro_, _15 peças_ devem ser suficiente. O que quer dizer, como é que eu vou te pagar? Você gananciosos... Ok, ok, eu não tenho dinheiro para pagar, mas posso forjar para você. Considere-se com sorte, eu',
-        'Ei, humano! Quer ser útil, é? Pegue esta picareta e me consiga um pouco de _minério de ouro escuro_, _15 peças_ devem ser suficientes. Como assim, como é que eu vou pagar? Seu ganancioso... Ok, ok, eu não tenho dinheiro para pagar, mas posso forjar algo para você. Considere-se com sorte,',
-      ],
-    ],
-    reason: '按术语对照表统一，顺带改错字和语法',
-  },
-  'Blacksmith.blood1': {
-    from: ['remixed', 'Blacksmith_Blood1'],
-    edits: [
-      [
-        'Ei humano! Quer ser útil, não é? Tome este picareta e _mate um Morcego_, e me mostre seu sague na ponta da picareta. O que quer dizer, como é que eu vou te pagar? Você gananciosos... Ok, ok, eu não tenho dinheiro para pagar, mas posso forjar para você. Considere-se com sorte, eu',
-        'Ei, humano! Quer ser útil, é? Pegue esta picareta e _mate um morcego_ com ela, preciso do sangue dele na ponta. Como assim, como é que eu vou pagar? Seu ganancioso... Ok, ok, eu não tenho dinheiro para pagar, mas posso forjar algo para você. Considere-se com sorte,',
-      ],
-    ],
-    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
-  },
+  'Blacksmith.gold1': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'Blacksmith.blood1': { own: '原译文不能直接用；自译，未经母语者审校' },
   'Blacksmith.noPickaxe': ['shattered', 'actors.mobs.npcs.blacksmith.lost_pick'],
   'Blacksmith.gold2': ['remixed', 'Blacksmith_Txt3'],
   'Blacksmith.blood2': {
@@ -93,16 +75,7 @@ export default {
     edits: [['é quase invisível.', 'mal é visível.']],
     reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
   },
-  'Ghost.rose1': {
-    from: ['remixed', 'Ghost_Rose1'],
-    edits: [
-      [
-        'Olá aventureiro... Uma vez eu era como você - forte e confiante... E agora eu estou morto... Mas eu não posso deixar este lugar... Não até eu ter a minha _Rosa Seca_... É muito importante para mim... Algum monstro roubou de',
-        'Olá, aventureiro... Já fui como você: forte e confiante... E agora estou morto... Mas não posso deixar este lugar... Não até ter a minha _rosa murcha_... É muito importante para mim... Algum monstro a roubou do',
-      ],
-    ],
-    reason: '按术语对照表统一，顺带改错字和语法',
-  },
+  'Ghost.rose1': { own: '原译文不能直接用；自译，未经母语者审校' },
   'Ghost.rose2': {
     own: '自译，未经母语者审校',
   },
@@ -111,7 +84,11 @@ export default {
     edits: [['dê-me!', 'dê para mim!']],
     reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
   },
-  'Ghost.rat1': ['remixed', 'Ghost_Rat1'],
+  'Ghost.rat1': {
+    from: ['remixed', 'Ghost_Rat1'],
+    edits: [['Olá aventureiro...', 'Olá...']],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
+  },
   'Ghost.rat2': {
     own: '自译，未经母语者审校',
   },
@@ -120,9 +97,7 @@ export default {
     edits: [['feia e grotesca está morta, mas', 'horrenda foi morta e']],
     reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
   },
-  'Ghost.curse1': {
-    own: '自译，未经母语者审校',
-  },
+  'Ghost.curse1': { own: '自译，未经母语者审校' },
   'Ghost.curse2': {
     own: '自译，未经母语者审校',
   },
@@ -134,7 +109,11 @@ export default {
   },
   'Ghost.weapon': ['remixed', 'WndSadGhost_Wepon'],
   'Ghost.armor': ['remixed', 'WndSadGhost_Armor'],
-  'Ghost.farewell': ['shattered', 'windows.wndsadghost.farewell'],
+  'Ghost.farewell': {
+    from: ['shattered', 'windows.wndsadghost.farewell'],
+    edits: [['Adeus, aventureiro!', 'Adeus e boa jornada!']],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
+  },
   'Imp.name': ['shattered', 'actors.mobs.npcs.imp.name'],
   'Imp.defenseVerb': ['remixed', 'Imp_Defense'],
   'Imp.desc': {
@@ -147,43 +126,27 @@ export default {
     ],
     reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
   },
-  'Imp.golems1': {
-    from: ['remixed', 'Imp_Golems1'],
-    edits: [
-      ['claro;)', 'claro ;)'],
-      ['começand ', 'começando '],
-      [
-        'uma recompensa, é claro ;) No meu caso, são _Golems_ que precisam ser mortos. Você vê, eu estou começando um pequeno negócio aqui, mas esses golems estúpidos são ruins para os negócios! É muito difícil de negociar com pedaços de granito errante, malditos sejam! Então, por favor, mate ...',
-        'de uma recompensa, é claro ;) No meu caso, são _golems_ que precisam ser mortos. Sabe, eu estou começando um pequeno negócio aqui, mas esses golems estúpidos são ruins para os negócios! É muito difícil de negociar com pedaços de granito errantes, malditos sejam! Então, por favor, mate...',
-      ],
-    ],
-    reason: '按术语表、上下文和原版意思改过；按术语对照表、对照英文核对意思，改错译、错字和语法',
-  },
-  'Imp.monks1': {
-    from: ['remixed', 'Imp_Monks1'],
-    edits: [
-      [
-        'Você sempre pode contar com eles, se algo precisa ser morto. Estou certo? Em troca uma recompensa, é claro;) No meu caso, são _Monges_ que precisam ser mortos. Você vê, eu estou começand um pequeno negócio aqui, mas esses lunáticos não comprar nada e ainda assustam os outros clientes! Então, por favor, mate ...',
-        'Sempre dá para contar com eles quando algo precisa ser morto. Estou certo? Em troca de uma recompensa, é claro ;) No meu caso, são _monges_ que precisam ser mortos. Sabe, vou começar um pequeno negócio aqui, mas esses lunáticos não compram nada e ainda assustam os outros clientes. Então, por favor, mate...',
-      ],
-    ],
-    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
-  },
+  'Imp.golems1': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'Imp.monks1': { own: '原译文不能直接用；自译，未经母语者审校' },
   'Imp.golems2': {
     from: ['remixed', 'Imp_Golems2'],
     edits: [['safari golem?', 'safári de golems?']],
     reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
   },
-  'Imp.monks2': {
-    from: ['remixed', 'Imp_Monks2'],
-    edits: [['estes símbolos', 'as insígnias']],
-    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
-  },
+  'Imp.monks2': { own: '原译文不能直接用；自译，未经母语者审校' },
   'Imp.cya': ['shattered', 'actors.mobs.npcs.imp.cya'],
   'Imp.hey': ['shattered', 'actors.mobs.npcs.imp.hey'],
-  'Imp.message': ['shattered', 'windows.wndimpold.message'],
+  'Imp.message': {
+    from: ['shattered', 'windows.wndimpold.message'],
+    edits: [['meu herói!', 'demais!']],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
+  },
   'Imp.reward': ['shattered', 'windows.wndimpold.reward'],
-  'ImpShopkeeper.greetings': ['remixed', 'ImpShopkeeper_Greetings'],
+  'ImpShopkeeper.greetings': {
+    from: ['remixed', 'ImpShopkeeper_Greetings'],
+    edits: [['Olá Amigo!', 'Olá!']],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
+  },
   'ImpShopkeeper.name': ['shattered', 'actors.mobs.npcs.impshopkeeper.name'],
   'ImpShopkeeper.desc': {
     from: ['remixed', 'ImpShopkeeper_Desc'],

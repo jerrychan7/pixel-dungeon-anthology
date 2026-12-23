@@ -12,22 +12,22 @@ export default {
   },
   'Hero.levelUp': ['shattered', 'actors.hero.hero.level_up'],
   'Hero.catchFire': ['shattered', 'actors.buffs.burning.heromsg'],
-  'Hero.paralysed': ['remixed', 'Hero_StaParalysis'],
-  'Hero.poisoned': ['remixed', 'Hero_StaPoison'],
+  'Hero.paralysed': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'Hero.poisoned': { own: '原译文不能直接用；自译，未经母语者审校' },
   'Hero.ooze': {
     own: '自译，未经母语者审校',
   },
   'Hero.cantMove': ['shattered', 'actors.buffs.roots.heromsg'],
-  'Hero.weakened': ['shattered', 'actors.buffs.weakness.heromsg'],
-  'Hero.blinded': {
-    from: ['shattered', 'actors.buffs.blindness.heromsg'],
-    edits: [['cegado!', 'cego!']],
-    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  'Hero.weakened': {
+    from: ['shattered', 'actors.buffs.weakness.heromsg'],
+    edits: [['enfraquecido!', 'fraquejar!']],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
   },
-  'Hero.furious': ['remixed', 'Hero_StaFury'],
+  'Hero.blinded': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'Hero.furious': { own: '原译文不能直接用；自译，未经母语者审校' },
   'Hero.furiousStatus': ['remixed', 'Hero_StaFurious'],
-  'Hero.charmed': ['remixed', 'Hero_StaCharm'],
-  'Hero.crippled': ['shattered', 'actors.buffs.cripple.heromsg'],
+  'Hero.charmed': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'Hero.crippled': { own: '原译文不能直接用；自译，未经母语者审校' },
   'Hero.bleeding': ['remixed', 'Hero_StaBleeding'],
   'Hero.spinning': ['remixed', 'Hero_StaVertigo'],
   'Hero.leave': {
@@ -42,9 +42,7 @@ export default {
   'Hero.lockedDoor': ['shattered', 'actors.hero.hero.locked_door'],
   'Hero.noticed': ['shattered', 'actors.hero.hero.noticed_smth'],
   'Hero.search': ['shattered', 'actors.hero.hero.search'],
-  'Hero.newLevel': {
-    own: '自译，未经母语者审校',
-  },
+  'Hero.newLevel': { own: '自译，未经母语者审校' },
   'Hero.youNowHave': {
     own: '自译，未经母语者审校',
   },

@@ -11,7 +11,7 @@ export default {
     info: 'Ao ser jogado no inimigo, este projétil de madeira curvada irá retornar às mãos do jogador.',
   },
   CurareDart: {
-    name: 'dardo envenenado',
+    name: 'dardo paralisante',
     info: 'Estes pequenos dardos malignos não causam muito dano, mas eles podem paralisar o alvo deixando-o indefeso e imóvel por algum tempo.',
   },
   Dart: {

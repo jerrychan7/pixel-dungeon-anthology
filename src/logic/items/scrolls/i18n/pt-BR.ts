@@ -7,7 +7,7 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   Scroll: {
-    blinded: 'Você não pode ler um pergaminho enquanto estiver cego.',
+    blinded: 'Você não pode ler um pergaminho às cegas.',
     unknownName: 'pergaminho "{rune}"',
     unknownInfo:
       'Este pergaminho está coberto por uma escrita indecifrável e traz como título a runa {rune}. Quem sabe o que vai acontecer quando for lido em voz alta?',
@@ -72,7 +72,7 @@ export default {
     info: 'A invocação neste pergaminho removerá instantaneamente de sua arma, armadura, anéis e itens carregados quaisquer encantamentos malignos que possam impedir o usuário de removê-los.',
   },
   ScrollOfTeleportation: {
-    teleported: 'Em um piscar de olhos, você foi teletransportado para outro lugar no andar.',
+    teleported: 'Em um piscar de olhos, você apareceu em outro lugar do andar.',
     noTeleport: 'A forte aura mágica deste lugar impede seu teletransporte!',
     name: 'pergaminho de teletransportação',
     info: 'O feitiço neste pergaminho transporta instantaneamente o leitor para um local aleatório no andar da masmorra. Ele pode ser usado para escapar de uma situação perigosa, mas um leitor azarado pode acabar em um lugar ainda mais perigoso.',
@@ -91,7 +91,7 @@ export default {
     info: 'Este pergaminho irá aprimorar um único item, melhorando sua qualidade. Uma varinha ganhará poder e número de cargas; uma arma causará mais dano ou acertará o alvo com mais frequência; uma armadura desviará golpes adicionais; o efeito de um anel será intensificado. Armas e armaduras também exigirão menos força para serem usadas, e qualquer maldição sobre o item será removida.',
   },
   ScrollOfWipeOut: {
-    blinded: 'Você não pode ler um pergaminho enquanto estiver cego.',
+    blinded: 'Você não pode ler um pergaminho às cegas.',
     name: 'pergaminho da aniquilação',
     info: 'Leia este pergaminho para liberar a ira dos espíritos da masmorra, matando tudo no andar atual. Bem, quase tudo. Algumas das criaturas mais poderosas podem não ser afetadas.',
   },

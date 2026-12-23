@@ -17,7 +17,11 @@ export default {
     edits: [['ele', 'ela']],
     reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
   },
-  'Wand.selfTarget': ['shattered', 'items.wands.wand.self_target'],
+  'Wand.selfTarget': {
+    from: ['shattered', 'items.wands.wand.self_target'],
+    edits: [['consegue mirar em si mesmo!', 'pode ser o alvo!']],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
+  },
   'Wand.identify': {
     own: '自译，未经母语者审校',
   },
@@ -44,8 +48,8 @@ export default {
   'WandOfAvalanche.name': ['remixed', 'WandOfAvalanche_Name'],
   'WandOfAvalanche.killed': {
     from: ['remixed', 'WandOfAvalanche_Info1'],
-    edits: [['com a', 'com sua própria']],
-    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+    edits: [['matou a si mesmo com a', 'se matou com sua própria']],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
   },
   'WandOfAvalanche.info': {
     from: ['remixed', 'WandOfAvalanche_Info'],
@@ -68,8 +72,8 @@ export default {
   'WandOfFirebolt.name': ['remixed', 'WandOfFirebolt_Name'],
   'WandOfFirebolt.killed': {
     from: ['remixed', 'WandOfFirebolt_Info1'],
-    edits: [['com a', 'com sua própria']],
-    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+    edits: [['matou a si mesmo com a', 'se matou com sua própria']],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
   },
   'WandOfFirebolt.info': {
     from: ['remixed', 'WandOfFirebolt_Info'],

@@ -59,18 +59,30 @@ export default {
     reason: '取自 remixed 的 Badges_AllItems，仓库里的 & 写成实体，这里还原',
   },
   'Badge.allBagsBought': ['remixed', 'Badges_AllBags'],
-  'Badge.deathFromFire': ['remixed', 'Badges_DeathFire'],
-  'Badge.deathFromPoison': ['remixed', 'Badges_DeathPoison'],
-  'Badge.deathFromGas': ['remixed', 'Badges_DeathGas'],
-  'Badge.deathFromHunger': ['remixed', 'Badges_DeathHunger'],
+  'Badge.deathFromFire': {
+    from: ['remixed', 'Badges_DeathFire'],
+    edits: [['Morto pelo Fogo', 'Morte pelo fogo']],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
+  },
+  'Badge.deathFromPoison': {
+    from: ['remixed', 'Badges_DeathPoison'],
+    edits: [['Morto por Envenenamento', 'Morte por envenenamento']],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
+  },
+  'Badge.deathFromGas': {
+    from: ['remixed', 'Badges_DeathGas'],
+    edits: [['Morto por Gás Tóxico', 'Morte por gás tóxico']],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
+  },
+  'Badge.deathFromHunger': {
+    from: ['remixed', 'Badges_DeathHunger'],
+    edits: [['Morto de Fome', 'Morte por fome']],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
+  },
   'Badge.deathFromGlyph': {
     own: '自译，未经母语者审校',
   },
-  'Badge.deathFromFalling': {
-    from: ['remixed', 'Badges_DeathFalling'],
-    edits: [['Queda.', 'Queda']],
-    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
-  },
+  'Badge.deathFromFalling': { own: '原译文不能直接用；自译，未经母语者审校' },
   'Badge.yasd': {
     from: ['remixed', 'Badges_Yasd'],
     edits: [['amp;', '']],
@@ -199,40 +211,12 @@ export default {
   'Challenges.swarmIntelligence': ['shattered', 'challenges.swarm_intelligence'],
   'Challenges.darkness': ['shattered', 'challenges.darkness'],
   'Challenges.noScrolls': ['shattered', 'challenges.no_scrolls'],
-  'ResultDescriptions.mob': {
-    from: ['remixed', 'ResultDescriptions_Mob'],
-    edits: [['no nível', 'no andar']],
-    reason: '按术语对照表统一楼层的叫法，和角色、物品的等级分开',
-  },
-  'ResultDescriptions.boss': {
-    from: ['remixed', 'ResultDescriptions_Boss'],
-    edits: [['no nível', 'no andar']],
-    reason: '按术语对照表统一楼层的叫法，和角色、物品的等级分开',
-  },
-  'ResultDescriptions.wand': {
-    from: ['remixed', 'ResultDescriptions_Wand'],
-    edits: [
-      ['por você mesmo %1$s no nível %2$d', 'pela sua própria {wand} no nível {depth}'],
-      ['no nível', 'no andar'],
-    ],
-    reason: '按术语对照表统一，顺带改错字和语法',
-  },
-  'ResultDescriptions.glyph': {
-    from: ['remixed', 'ResultDescriptions_Boss'],
-    edits: [['no nível', 'no andar']],
-    reason: '按术语对照表统一楼层的叫法，和角色、物品的等级分开',
-  },
-  'ResultDescriptions.bomb': {
-    own: '自译，未经母语者审校',
-  },
-  'ResultDescriptions.trap': {
-    from: ['remixed', 'ResultDescriptions_Trap'],
-    edits: [
-      ['descarga de %1$s no nível %2$d', 'uma descarga de {trap} no nível {depth}'],
-      ['no nível', 'no andar'],
-    ],
-    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
-  },
+  'ResultDescriptions.mob': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'ResultDescriptions.boss': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'ResultDescriptions.wand': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'ResultDescriptions.glyph': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'ResultDescriptions.bomb': { own: '自译，未经母语者审校' },
+  'ResultDescriptions.trap': { own: '原译文不能直接用；自译，未经母语者审校' },
   'ResultDescriptions.burning': {
     from: ['remixed', 'ResultDescriptions_Burning'],
     edits: [['no nível', 'no andar']],
@@ -258,14 +242,7 @@ export default {
     edits: [['no nível', 'no andar']],
     reason: '按术语对照表统一楼层的叫法，和角色、物品的等级分开',
   },
-  'ResultDescriptions.ooze': {
-    from: ['remixed', 'ResultDescriptions_Ooze'],
-    edits: [
-      ['Morreu com lodo tóxico no nível %d', 'Morto por muco cáustico no nível {depth}'],
-      ['no nível', 'no andar'],
-    ],
-    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
-  },
+  'ResultDescriptions.ooze': { own: '原译文不能直接用；自译，未经母语者审校' },
   'ResultDescriptions.fall': {
     from: ['remixed', 'ResultDescriptions_Fall'],
     edits: [['no nível', 'no andar']],
@@ -317,9 +294,11 @@ export default {
   'IntroScene.text': {
     from: ['remixed', 'IntroScene_Txt'],
     edits: [
-      ['no calabouço', 'na masmorra'],
-      ['do calabouço', 'da masmorra'],
+      [
+        'no calabouço antes de você. Alguns deles voltaram com tesouros e artefatos mágicos, mas nunca mais se ouviu falar da maioria deles. E nenhum conseguiu recuperar o Amuleto de Yendor, que dizem estar oculto nas profundezas do calabouço. Você se considera pronto para o',
+        'na masmorra antes de você. Alguns deles voltaram com tesouros e artefatos mágicos, mas nunca mais se ouviu falar da maioria deles. E nenhum conseguiu recuperar o Amuleto de Yendor, que dizem estar oculto nas profundezas da masmorra. Você acredita estar à altura do',
+      ],
     ],
-    reason: '按术语对照表统一叫法',
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
   },
 } satisfies TranslationSources<typeof en>;

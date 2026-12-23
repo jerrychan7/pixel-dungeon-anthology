@@ -16,11 +16,7 @@ export default {
     own: '自译，未经母语者审校',
   },
   'AmuletScene.amulet': ['shattered', 'items.amulet.name'],
-  'AmuletScene.text': {
-    from: ['remixed', 'AmuletScene_Txt'],
-    edits: [['segurou em suas', 'tem em']],
-    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
-  },
+  'AmuletScene.text': { own: '原译文不能直接用；自译，未经母语者审校' },
   'AmuletScene.exit': ['shattered', 'scenes.amuletscene.exit'],
   'AmuletScene.stay': ['shattered', 'scenes.amuletscene.stay'],
   'BadgesScene.title': ['shattered', 'windows.wndjournal$badgestab.title_main_menu'],

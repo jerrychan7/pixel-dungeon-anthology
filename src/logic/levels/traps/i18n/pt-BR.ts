@@ -10,6 +10,6 @@ export default {
   },
   LightningTrap: {
     name: 'Armadilha de raios',
-    onDeath: 'Você foi morto por uma descarga de armadilha de raios...',
+    onDeath: 'Uma descarga de armadilha de raios matou você...',
   },
 } satisfies Translation<typeof en, 'pt-BR'>;

@@ -12,7 +12,7 @@ export default {
       'Quando esta varinha é usada como uma arma branca, seu dano médio é de {damage} pontos por acerto.',
     weapon: 'Você pode usar esta varinha como uma arma branca.',
     fizzles: 'sua varinha chiou; ela deve estar sem cargas por enquanto',
-    selfTarget: 'Você não consegue mirar em si mesmo!',
+    selfTarget: 'Você não pode ser o alvo!',
     identify: 'Agora você conhece bem este item: {item}.',
     prompt: 'Escolha uma direção para atirar',
     broken: '{item} (se quebrou)',
@@ -39,7 +39,7 @@ export default {
   },
   WandOfAvalanche: {
     name: 'Varinha de Avalanche',
-    killed: 'Você matou a si mesmo com sua própria Varinha de Avalanche...',
+    killed: 'Você se matou com sua própria Varinha de Avalanche...',
     info: 'Quando uma descarga desta varinha atinge uma parede (ou qualquer outro obstáculo sólido) provoca uma avalanche de pedras, causando danos e atordoando todas as criaturas na área afetada.',
   },
   WandOfBlink: {
@@ -52,7 +52,7 @@ export default {
   },
   WandOfFirebolt: {
     name: 'Varinha de Fogo',
-    killed: 'Você matou a si mesmo com sua própria Varinha de Fogo...',
+    killed: 'Você se matou com sua própria Varinha de Fogo...',
     info: 'Esta varinha solta rajadas de fogo mágico. Ela incendeia terrenos inflamáveis e causa dano e queimaduras à criatura que atingir.',
   },
   WandOfFlock: {
