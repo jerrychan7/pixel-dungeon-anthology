@@ -8,7 +8,7 @@ export default {
   Level: {
     hiddenPlate: '¡Una placa de presión oculta hace clic!',
     chasmName: 'Abismo',
-    floorName: 'Piso',
+    floorName: 'Suelo',
     grassName: 'Hierba',
     waterName: 'Agua',
     wallName: 'Pared',

@@ -9,7 +9,7 @@ export default {
   'Fire.name': ['shattered', 'items.weapon.enchantments.blazing.name'],
   'Horror.name': {
     from: ['shattered', 'items.weapon.enchantments.eldritch.name'],
-    edits: [['Eldritch-%s', '%s des Grauens']],
+    edits: [['Eldritch-%s', '%s des Schreckens']],
     reason: '仓库译文没译 Eldritch',
   },
   'Instability.name': ['shattered', 'items.weapon.enchantments.unstable.name'],

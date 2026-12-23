@@ -22,7 +22,7 @@ export default {
     paralysed: 'paralysé',
     frightened: 'effrayé',
     rooted: 'enraciné',
-    crippled: 'ralenti',
+    crippled: 'estropié',
     bleeding: 'saignement',
     dizzy: 'étourdi',
     invisible: 'invisible',

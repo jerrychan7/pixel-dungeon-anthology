@@ -30,7 +30,11 @@ export default {
   'Combo.name': {
     own: '自译，未经母语者审校',
   },
-  'Cripple.name': ['shattered', 'actors.buffs.cripple.name'],
+  'Cripple.name': {
+    from: ['shattered', 'actors.buffs.cripple.name'],
+    edits: [['ralenti', 'estropié']],
+    reason: '两样东西在这种语言里同名，改开',
+  },
   'Frost.name': ['shattered', 'actors.buffs.frost.name'],
   'Fury.name': {
     from: ['remixed', 'FuryBuff_Name'],

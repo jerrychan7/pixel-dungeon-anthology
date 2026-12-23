@@ -188,7 +188,10 @@ export default {
   'ResultDescriptions.viscosity': { own: '自译，未经母语者审校' },
   'WndStory.sewers': {
     from: ['remixed', 'WndStory_Sewers'],
-    edits: [['階層', '階']],
+    edits: [
+      ['階層', '階'],
+      ['この階は', 'これらの階は'],
+    ],
     reason: '按术语对照表统一楼层的叫法，和角色、物品的等级分开',
   },
   'WndStory.caves': {

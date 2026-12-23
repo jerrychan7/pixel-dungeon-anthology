@@ -172,6 +172,7 @@ export default {
     from: ['remixed', 'Badges_NoMonsterSlain'],
     edits: [
       ['Level concluído sem matar nenhum mostro', 'Nível concluído sem matar nenhum monstro'],
+      ['Nível concluído', 'Andar concluído'],
     ],
     reason: '按术语对照表统一，顺带改错字和语法',
   },
@@ -282,6 +283,7 @@ export default {
       ['níveis superiores', 'andares superiores'],
       ['estes níveis', 'estes andares'],
       ['O Calabouço', 'A Masmorra'],
+      ['chamá-lo', 'chamá-la'],
     ],
     reason: '按术语表、上下文和原版意思改过；按术语对照表、对照英文核对意思，改错译、错字和语法',
   },

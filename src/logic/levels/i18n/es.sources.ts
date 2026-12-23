@@ -7,7 +7,11 @@ import type { en } from './en';
 export default {
   'Level.hiddenPlate': ['remixed', 'Level_HiddenPlate'],
   'Level.chasmName': ['shattered', 'levels.level.chasm_name'],
-  'Level.floorName': ['shattered', 'levels.level.floor_name'],
+  'Level.floorName': {
+    from: ['shattered', 'levels.level.floor_name'],
+    edits: [['Piso', 'Suelo']],
+    reason: '地板格子的名字，和楼层的 piso 分开',
+  },
   'Level.grassName': ['shattered', 'levels.level.grass_name'],
   'Level.waterName': ['shattered', 'levels.level.water_name'],
   'Level.wallName': ['shattered', 'levels.level.wall_name'],

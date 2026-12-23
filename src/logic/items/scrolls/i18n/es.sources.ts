@@ -65,13 +65,19 @@ export default {
   'ScrollOfLullaby.info': ['remixed', 'ScrollOfLullaby_Info'],
   'ScrollOfMagicMapping.layout': {
     from: ['shattered', 'items.scrolls.scrollofmagicmapping.layout'],
-    edits: [['del nivel', 'del piso']],
+    edits: [
+      ['del nivel', 'del piso'],
+      ['del piso', 'de este piso'],
+    ],
     reason: '按术语对照表统一楼层的叫法，和角色、物品的等级分开',
   },
   'ScrollOfMagicMapping.name': ['shattered', 'items.scrolls.scrollofmagicmapping.name'],
   'ScrollOfMagicMapping.info': {
     from: ['shattered', 'items.scrolls.scrollofmagicmapping.desc'],
-    edits: [['del nivel', 'del piso']],
+    edits: [
+      ['del nivel', 'del piso'],
+      ['del piso', 'de este piso'],
+    ],
     reason: '按术语对照表统一楼层的叫法，和角色、物品的等级分开',
   },
   'ScrollOfMirrorImage.name': ['shattered', 'items.scrolls.scrollofmirrorimage.name'],

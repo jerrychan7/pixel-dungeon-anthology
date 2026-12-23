@@ -1447,7 +1447,7 @@
         "de": ["Wurfspeer"],
         "fr": ["javelot"],
         "es": ["jabalina"],
-        "pt-BR": ["lança"]
+        "pt-BR": ["azagaia"]
       }
     },
     {
@@ -3788,7 +3788,7 @@
         "ko": ["불구"],
         "ru": ["покалечен"],
         "de": ["verkrüppelt"],
-        "fr": ["ralenti"],
+        "fr": ["estropié"],
         "es": ["lisiado"],
         "pt-BR": ["aleijado"]
       },
@@ -4345,7 +4345,7 @@
         "ru": ["Пол"],
         "de": ["Boden"],
         "fr": ["Sol"],
-        "es": ["Piso"],
+        "es": ["Suelo"],
         "pt-BR": ["Chão"]
       },
       "from": {

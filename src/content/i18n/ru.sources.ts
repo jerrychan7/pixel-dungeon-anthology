@@ -88,7 +88,10 @@ export default {
   'Badge.potionsCooked4': ['remixed', 'Badges_PotionsCooked4'],
   'Badge.noMonstersSlain': {
     from: ['remixed', 'Badges_NoMonsterSlain'],
-    edits: [['Прошёл уровень, не убив ни одного', 'Уровень пройден без единого убитого']],
+    edits: [
+      ['Прошёл уровень, не убив ни одного', 'Уровень пройден без единого убитого'],
+      ['Уровень пройден', 'Этаж пройден'],
+    ],
     reason: '对照英文复查后修改（术语、语体、人称或错误）',
   },
   'Badge.grimWeapon': ['remixed', 'Badges_GrimWepon'],
