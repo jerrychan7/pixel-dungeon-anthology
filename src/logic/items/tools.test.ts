@@ -2,11 +2,12 @@
 // 用鹤嘴锄挖矿、用护甲工具包改护甲、用磨刀石、穿脱和丢掉手里的武器以后，地图、背包、饥饿和时间的变化。
 
 import type { ItemScene } from '@logic/testing/item-scene';
-import { beforeEach, describe, expect, test, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { Buff } from '@logic/actors/buffs/Buff';
 import { Hunger } from '@logic/actors/buffs/Hunger';
 import { Dungeon } from '@logic/Dungeon';
 import { answerQuestion } from '@logic/questions';
+import { ClassArmor } from '@logic/items/armor/ClassArmor';
 import { ClothArmor } from '@logic/items/armor/ClothArmor';
 import { ArmorKit } from '@logic/items/ArmorKit';
 import { itemRef } from '@logic/item-refs';
@@ -26,6 +27,10 @@ beforeEach(() => {
   scene = openMagicScene();
   registerAll();
   Buff.affect(scene.hero, Hunger);
+});
+
+afterEach(() => {
+  vi.restoreAllMocks();
 });
 
 describe('挖矿', () => {
@@ -69,8 +74,7 @@ test('改背包里的护甲：工具包用掉，花 2 回合', () => {
 
   const items = scene.hero.belongings.backpack.items;
   expect(items).toHaveLength(1);
-  expect(items[0]).not.toBe(armor);
-  expect(items[0]).not.toBe(kit);
+  expect(items[0]).toBeInstanceOf(ClassArmor);
   expect(spend).toHaveBeenCalledWith(2);
 });
 

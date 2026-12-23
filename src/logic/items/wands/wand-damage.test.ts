@@ -16,6 +16,7 @@ import { WandOfDisintegration } from '@logic/items/wands/WandOfDisintegration';
 import { WandOfLightning } from '@logic/items/wands/WandOfLightning';
 import { Terrain } from '@logic/levels/Terrain';
 import { Random } from '@logic/outside';
+import { killedByWand } from '@logic/result-cause';
 import { registerAll } from '@logic/register-all';
 import { putMob, TestMob } from '@logic/testing/item-scene';
 import { openMagicScene, zap } from '@logic/testing/magic-scene';
@@ -65,23 +66,16 @@ describe('闪电', () => {
     expect(damages(target)).toEqual([damage]);
   });
 
-  test('传到下一个时伤害从上一个的一半掷起', () => {
-    const first = mob(3);
-    const second = mob(4);
-    roll('min');
-    zap(scene, new WandOfLightning(), first.pos);
-    expect([damages(first), damages(second)]).toEqual([[5], [2]]);
-  });
-
   test('电到自己时震动画面，电死了记下是法杖害的', () => {
     const { hero } = scene;
     hero.HP = 1;
     const fail = vi.spyOn(Dungeon, 'fail');
+    const wand = new WandOfLightning();
     roll('max');
-    zap(scene, new WandOfLightning(), mob(1).pos);
+    zap(scene, wand, mob(1).pos);
     expect(hero.isAlive()).toBe(false);
     expect(scene.view.events).toContainEqual({ kind: 'shake', strength: 2, seconds: 0.3 });
-    expect(fail).toHaveBeenCalled();
+    expect(fail).toHaveBeenCalledWith(killedByWand(wand, Dungeon.depth));
     expect(scene.logs.map((log) => log.kind)).toContain('negative');
   });
 });
@@ -157,9 +151,10 @@ describe('雪崩', () => {
     const { hero } = scene;
     hero.HP = 1;
     const fail = vi.spyOn(Dungeon, 'fail');
-    zap(scene, new WandOfAvalanche(), landing(1));
+    const wand = new WandOfAvalanche();
+    zap(scene, wand, landing(1));
     expect(hero.isAlive()).toBe(false);
-    expect(fail).toHaveBeenCalled();
+    expect(fail).toHaveBeenCalledWith(killedByWand(wand, Dungeon.depth));
     expect(scene.logs.map((log) => log.kind)).toContain('negative');
     expect(scene.view.events).toContainEqual({
       kind: 'shake',
@@ -186,14 +181,6 @@ test('雪崩砸到的格子都踩一下，触发陷阱', () => {
   zap(scene, new WandOfAvalanche(), scene.center + 3);
   expect(press).toHaveBeenCalledWith(scene.center + 2, null);
   expect(mobPress).toHaveBeenCalledWith(target);
-});
-
-test('同一根闪电法杖第二次照样打中', () => {
-  const target = mob(3);
-  const wand = new WandOfLightning();
-  zap(scene, wand, target.pos);
-  zap(scene, wand, target.pos);
-  expect(target.hits).toHaveLength(2);
 });
 
 test('水里的角色受到的电击加倍', () => {

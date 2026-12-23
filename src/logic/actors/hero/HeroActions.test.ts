@@ -92,7 +92,7 @@ function heapAt(cell: number, type: HeapType, item: Item = new Food()): void {
 }
 
 describe('走过去', () => {
-  test('走得到时这一步交给回合，走不到时停下等玩家', () => {
+  test('走得到时这一步交给回合', () => {
     heapAt(far, HeapType.HEAP);
     expect(perform(new HeroActionPickUp(far))).toBe(true);
     expect(scene.hero.pos).toBe(near);
@@ -240,4 +240,10 @@ describe('上下楼', () => {
     expect(events.filter((e) => e.kind === 'leave')).toEqual([]);
     expect(scene.hero.ready).toBe(true);
   });
+});
+
+test('站在只有一件的待售物品旁边时弹出买卖窗口', () => {
+  heapAt(near, HeapType.FOR_SALE);
+  expect(perform(new HeroActionBuy(near))).toBe(false);
+  expect(scene.view.questions.at(-1)).toMatchObject({ kind: 'dialog' });
 });

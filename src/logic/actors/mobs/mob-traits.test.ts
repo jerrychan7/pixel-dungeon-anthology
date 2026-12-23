@@ -1,4 +1,4 @@
-// 覆盖：[Bat.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Bat.java#Bat,attackProc)、[Brute.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Brute.java#Brute,damage)、[Crab.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Crab.java#Crab)、[DM300.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/DM300.java#DM300,move,die)、[Elemental.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Elemental.java#Elemental,attackProc,add)、[Eye.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Eye.java#Eye,attack)、[Gnoll.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Gnoll.java#Gnoll)、[Goo.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Goo.java#Goo,attackProc)、[Monk.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Monk.java#Monk,attackProc)、[Scorpio.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Scorpio.java#Scorpio,attackProc,canAttack)、[Shaman.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Shaman.java#Shaman,canAttack,doAttack)、[Spinner.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Spinner.java#Spinner,attackProc,move)、[Succubus.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Succubus.java#Succubus,attackProc,getCloser)、[Thief.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Thief.java#Thief)、[Warlock.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Warlock.java#Warlock,canAttack,doAttack)、[Acidic.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Acidic.java#defenseProc,die)、[Albino.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Albino.java#attackProc)、[Bandit.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Bandit.java#steal,die)、[Senior.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Senior.java#attackProc)、[Skeleton.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Skeleton.java#dropLoot)、[Swarm.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Swarm.java#defenseProc,dropLoot)、[Tengu.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Tengu.java#canAttack,die)、[Wraith.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Wraith.java#spawnAround)、[Mimic.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Mimic.java#attackProc,adjustStats,spawnAt)、[Piranha.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Piranha.java#act,die)、[Statue.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Statue.java#Statue,attackSkill,attackProc)、[CursePersonification.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/CursePersonification.java#act,attackProc)。
+// 覆盖：[Bat.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Bat.java#Bat,attackProc)、[Brute.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Brute.java#Brute,damage)、[Crab.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Crab.java#Crab)、[DM300.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/DM300.java#DM300,move,die)、[Elemental.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Elemental.java#Elemental,attackProc,add)、[Eye.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Eye.java#Eye,attack)、[Gnoll.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Gnoll.java#Gnoll)、[Goo.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Goo.java#Goo,attackProc)、[Monk.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Monk.java#Monk,attackProc)、[Scorpio.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Scorpio.java#Scorpio,attackProc,canAttack)、[Shaman.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Shaman.java#Shaman,canAttack,doAttack)、[Spinner.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Spinner.java#Spinner,attackProc,move)、[Succubus.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Succubus.java#Succubus,attackProc,getCloser)、[Thief.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Thief.java#Thief)、[Warlock.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Warlock.java#Warlock,canAttack,doAttack)、[Acidic.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Acidic.java#defenseProc,die)、[Albino.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Albino.java#attackProc)、[Bandit.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Bandit.java#steal,die)、[Senior.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Senior.java#attackProc)、[Skeleton.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Skeleton.java#dropLoot)、[Swarm.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Swarm.java#defenseProc,dropLoot)、[Tengu.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Tengu.java#canAttack,die)、[Wraith.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Wraith.java#spawnAround)、[Mimic.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Mimic.java#attackProc,adjustStats)、[Piranha.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Piranha.java#act,die)、[Statue.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Statue.java#Statue,attackSkill,attackProc)、[CursePersonification.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/CursePersonification.java#act,attackProc)。
 // 各种怪物掉什么、几率多大，攻击时附带效果的几率和数值，以及几个按条件触发的行为。期望值按原版。
 
 import type { Mob } from '@logic/actors/mobs/Mob';
@@ -253,9 +253,10 @@ describe('打中时的附带效果', () => {
     [0, false],
     [1, true],
   ])('酸蝎反弹掷到 %i 点时是否伤到对方', (reflected, hurts) => {
-    vi.spyOn(Random, 'IntRange').mockReturnValue(reflected);
+    const range = vi.spyOn(Random, 'IntRange').mockReturnValue(reflected);
     const damage = vi.spyOn(scene.hero, 'damage');
     spawn(new Acidic(), 1).defenseProc(scene.hero, 5);
+    expect(range).toHaveBeenCalledWith(0, 5);
     expect(damage.mock.calls.length > 0).toBe(hurts);
   });
 
@@ -303,13 +304,19 @@ describe('远处的攻击', () => {
     expect(spawn(new Kind(), 3).canAttack(scene.hero)).toBe(true);
   });
 
-  test.each([Shaman, Warlock])('%o 只要有一头看得见就放电光，不立刻结算', (Kind) => {
+  // 萨满放出电光的同一次调用里就判命中，术士等电光放完才判。两个返回假都只是在等动画。
+  test.each([
+    [Shaman, 1],
+    [Warlock, 0],
+  ])('%o 只要有一头看得见就放电光，这时判过 %i 次命中', (Kind, judged) => {
     const mob = spawn(new Kind(), 3);
     mob.aggro(scene.hero);
     writableGrid.fieldOfView[mob.pos] = false;
+    const hit = vi.spyOn(CharClass, 'hit');
     scene.view.events.length = 0;
     expect(mob.doAttack(scene.hero)).toBe(false);
     expect(scene.view.events.some((e) => e.kind === 'act' && e.pose === 'zap')).toBe(true);
+    expect(hit).toHaveBeenCalledTimes(judged);
   });
 
   test.each([Shaman, Warlock])('%o 的法术按魔法算命中', (Kind) => {
@@ -398,7 +405,7 @@ describe('别的行为', () => {
     expect([mob.isAlive(), scene.level.mobs.has(mob)]).toEqual([false, false]);
   });
 
-  test('食人鱼离开水就死，算一条击杀并检查徽章', () => {
+  test('食人鱼离开水就死，检查击杀食人鱼的徽章', () => {
     const fish = spawn(new Piranha());
     const badge = vi.spyOn(Badges, 'validatePiranhasKilled');
     expect(fish.act()).toBe(true);
@@ -424,7 +431,7 @@ describe('别的行为', () => {
     expect(appear.mock.calls.length > 0).toBe(blinks);
   });
 
-  test('幽灵生成在四个方向的空地上，晚 2 回合行动', () => {
+  test('幽灵只生成在四个方向的空地上', () => {
     spawn(new Gnoll(), 1);
     scene.level.set(at(-W), Terrain.WALL);
     Wraith.spawnAround(scene.center);
@@ -477,7 +484,7 @@ describe('别的行为', () => {
   );
 });
 
-describe('死掉和复原', () => {
+describe('死掉以后', () => {
   test.each([FetidRat, Golem, Shielded, Tengu])('%o 死掉时从这一层拿掉', (Kind) => {
     const mob = spawn(new Kind());
     mob.die(null);
@@ -515,18 +522,21 @@ describe('读档以后和看不见的地方', () => {
     expect(roll).toHaveBeenCalledWith(low, high);
   });
 
-  test('双方都看不见时术士当场结算，一半几率让英雄虚弱', () => {
+  test.each([
+    [0.49, true],
+    [0.51, false],
+  ])('双方都看不见时术士当场结算，掷到 %d 时英雄是否虚弱：%s', (roll, weakened) => {
     const warlock = spawn(new Warlock(), 3);
     warlock.aggro(scene.hero);
     writableGrid.fieldOfView[warlock.pos] = false;
     writableGrid.fieldOfView[scene.hero.pos] = false;
     vi.spyOn(CharClass, 'hit').mockReturnValue(true);
     vi.spyOn(Random, 'Int').mockImplementation((a: number, b?: number) =>
-      b === undefined ? Math.floor(0.49 * a) : a,
+      b === undefined ? Math.floor(roll * a) : a,
     );
     expect(warlock.doAttack(scene.hero)).toBe(true);
     expect(scene.hero.HP).toBe(scene.hero.HT - 12);
-    expect(scene.hero.buff(Weakness)).not.toBeNull();
+    expect(scene.hero.buff(Weakness) !== null).toBe(weakened);
   });
 
   test('幽灵出现 2 回合以后才行动', () => {

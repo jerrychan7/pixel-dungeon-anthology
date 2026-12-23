@@ -1,7 +1,7 @@
 // 覆盖：[MissileWeapon.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/weapon/missiles/MissileWeapon.java#proc)、[CurareDart.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/weapon/missiles/CurareDart.java#proc)、[Javelin.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/weapon/missiles/Javelin.java#Javelin,proc)、[Shuriken.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/weapon/missiles/Shuriken.java#Shuriken)、[Tamahawk.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/weapon/missiles/Tamahawk.java#Tamahawk,proc)、[CurareDart.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/weapon/missiles/CurareDart.java#CurareDart)。
 // 不指定数量时是一件；拿在手里打中一次用掉一件。
 
-import { beforeEach, expect, test, vi } from 'vitest';
+import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { Buff } from '@logic/actors/buffs/Buff';
 import { Paralysis } from '@logic/actors/buffs/Paralysis';
 import { fillClasses } from '@logic/classes';
@@ -19,6 +19,10 @@ let scene: ItemScene;
 beforeEach(() => {
   scene = openItemScene();
   fillClasses({ ...actorsBuffs.classes(), Heap });
+});
+
+afterEach(() => {
+  vi.restoreAllMocks();
 });
 
 test.each([CurareDart, Javelin, Shuriken, Tamahawk])('%o 不指定数量时是一件', (Kind) => {

@@ -38,7 +38,9 @@ const copies = (dagger: Dagger): number =>
 test('脱下花时间并轮到别人', () => {
   const dagger = wield();
   const next = vi.spyOn(scene.hero, 'next');
+  const spend = vi.spyOn(scene.hero, 'spend');
   dagger.execute(scene.hero, 'UNEQUIP');
+  expect(spend).toHaveBeenCalledWith(1);
   expect(next).toHaveBeenCalledTimes(1);
   expect(scene.hero.belongings.backpack.items).toContain(dagger);
 });

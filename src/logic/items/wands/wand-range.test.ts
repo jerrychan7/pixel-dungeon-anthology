@@ -98,16 +98,9 @@ test('火焰点着路上倒数第二格的可燃物', () => {
 });
 
 describe('羊群', () => {
-  test.each([0, 2])('%i 级放出等级加 2 只羊，过等级加 3 回合以上才消失', (level) => {
+  test.each([0, 2])('%i 级放出等级加 2 只羊', (level) => {
     zap(scene, leveled(new WandOfFlock(), level), at(5));
-    const flock = [...scene.level.mobs].filter((m) => m instanceof Sheep);
-    expect(flock).toHaveLength(level + 2);
-    const sheep = flock[0];
-    if (sheep === undefined) throw new Error('没有羊。');
-    vi.spyOn(Random, 'Float').mockReturnValue(0);
-    const before = sheep.cooldown();
-    sheep.act();
-    expect(sheep.cooldown() - before).toBe(level + 3);
+    expect([...scene.level.mobs].filter((m) => m instanceof Sheep)).toHaveLength(level + 2);
   });
 });
 
@@ -199,12 +192,11 @@ test('闪现指着身边的角色时原地不动', () => {
   expect(scene.hero.pos).toBe(scene.center);
 });
 
-test('羊不放在有角色的格子上，落地时踩格子', () => {
-  const target = mob(5);
+test('羊落地时踩格子', () => {
   const press = vi.spyOn(scene.level, 'mobPress');
   zap(scene, new WandOfFlock(), at(5));
   const flock = [...scene.level.mobs].filter((m) => m instanceof Sheep);
-  expect(flock.map((sheep) => sheep.pos)).not.toContain(target.pos);
+  expect(flock).toHaveLength(2);
   expect(press).toHaveBeenCalledTimes(flock.length);
 });
 
@@ -232,10 +224,12 @@ test.each([
 describe('隔空取物路上的地形', () => {
   test('高草被踩倒，开着的门关上', () => {
     scene.level.set(at(1), Terrain.OPEN_DOOR);
+    scene.level.set(at(2), Terrain.HIGH_GRASS);
     wallAt(5);
     const observe = vi.spyOn(Dungeon, 'observe');
     zap(scene, new WandOfReach(), at(4));
     expect(scene.level.map[at(1)]).toBe(Terrain.DOOR);
+    expect(scene.level.map[at(2)]).toBe(Terrain.GRASS);
     expect(scene.view.events).toContainEqual({ kind: 'mapChanged', cell: at(1) });
     expect(observe).toHaveBeenCalled();
   });

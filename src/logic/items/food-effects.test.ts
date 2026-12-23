@@ -83,14 +83,9 @@ describe('神秘的肉', () => {
     expect(set).toHaveBeenCalledWith(8);
   });
 
-  test.each([
-    [0, 'warning'],
-    [1, 'warning'],
-    [2, 'warning'],
-    [3, 'warning'],
-  ])('结果 %i 有提示', (outcome, kind) => {
+  test.each([0, 1, 2, 3])('结果 %i 有提示', (outcome) => {
     eat(MysteryMeat, outcome);
-    expect(scene.logs.map((log) => log.kind)).toContain(kind);
+    expect(scene.logs.map((log) => log.kind)).toContain('warning');
   });
 });
 
