@@ -15,7 +15,7 @@ export default {
     info: 'Inget märkvärdigt här: torkat kött, några kex - såna saker.',
   },
   FrozenCarpaccio: {
-    name: 'Fryst carpaccio',
+    name: 'fryst carpaccio',
     invisible: 'Du ser dina händer bli osynliga!',
     harden: 'Du känner hur din hud hårdnar!',
     refresh: 'Uppfriskande!',

@@ -36,6 +36,6 @@ export default {
     name: 'kylande {item}',
   },
   Tempering: {
-    name: 'härdat föremål: {item}',
+    name: '{item} av härdning',
   },
 } satisfies Translation<typeof en, 'sv'>;

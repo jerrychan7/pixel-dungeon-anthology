@@ -27,7 +27,7 @@ export default {
     status: '{name}: passiv',
   },
   Acidic: {
-    name: 'syra skorpion',
+    name: 'syraskorpion',
   },
   Albino: {
     name: 'albinoråtta',
@@ -48,7 +48,7 @@ export default {
   },
   Crab: {
     name: 'kloakkrabba',
-    defenseVerb: 'parerat',
+    defenseVerb: 'parerade',
     desc: 'Dessa enorma krabbor står högst upp i näringskedjan i kloakerna. De är extremt snabba och deras tjocka skal tål kraftiga slag.',
   },
   CursePersonification: {
@@ -75,15 +75,15 @@ export default {
   FetidRat: {
     name: 'stinkande råtta',
     defenseVerb: 'undvek',
-    desc: 'Den här pungråttan är mycket större än en vanlig. Den omges av ett vidrigt moln.',
+    desc: 'Den här kloakråttan är mycket större än en vanlig. Den omges av ett vidrigt moln.',
   },
   Gnoll: {
-    name: 'gnollscout',
-    desc: 'Gnoller är hyenaliknande humanoider. De bor i kloaker och fängelsehålor och vågar sig upp till ytan för att plundra då och då. Gnollscouter är vanliga medlemmar i sin flock, de är inte lika starka som bruter och inte lika intelligenta som shamaner.',
+    name: 'gnollspejare',
+    desc: 'Gnoller är hyenaliknande humanoider. De bor i kloaker och fängelsehålor och vågar sig upp till ytan för att plundra då och då. Gnollspejare är vanliga medlemmar i sin flock, de är inte lika starka som bruter och inte lika intelligenta som shamaner.',
   },
   Golem: {
     name: 'golem',
-    defenseVerb: 'blockerat',
+    defenseVerb: 'blockerade',
     desc: 'Dvärgarna försökte förena sin kunskap om mekanismer med sin nyvunna makt att binda elementen. De använde jordandar som ”själ” i golemernas mekaniska kroppar, eftersom de ansågs vara lättast av alla att styra. Trots det kunde det minsta misstag i ritualen leda till att en golem slet sig.',
   },
   Goo: {
@@ -96,7 +96,7 @@ export default {
   },
   King: {
     name: 'Dvärgakungen',
-    defenseVerb: 'parerat',
+    defenseVerb: 'parerade',
     desc: 'Den siste dvärgakungen var känd för sin djupa förståelse av livets och dödens processer. Han övertalade sitt hov att delta i en ritual som skulle ge dem evig ungdom. Till slut var han den ende som fick den - och en armé av odöda som bonus.',
     otherName: 'den odöda dvärgakungen',
     cannotKill: 'Du kan inte döda mig, {hero}... Jag är... odödlig...',
@@ -105,7 +105,7 @@ export default {
   },
   Undead: {
     name: 'odöd dvärg',
-    defenseVerb: 'blockerat',
+    defenseVerb: 'blockerade',
     desc: 'Dessa odöda dvärgar, uppväckta av dvärgakungens vilja, tillhörde hans hov. De ser ut som skelett med en häpnadsväckande mängd skägg.',
   },
   Mimic: {
@@ -114,7 +114,7 @@ export default {
   },
   Monk: {
     name: 'dvärgmunk',
-    defenseVerb: 'parerat',
+    defenseVerb: 'parerade',
     desc: 'Dessa munkar är fanatiker som har ägnat sig åt att skydda sin stads hemligheter mot alla främlingar. De använder varken rustning eller vapen utan förlitar sig helt på konsten att slåss obeväpnad.',
     disarm: '{name}: slår ditt vapen ur händerna på dig ({weapon})!',
   },
@@ -127,8 +127,8 @@ export default {
     desc: 'Kloakråttor är aggressiva men ganska svaga invånare i kloakerna. De är farliga bara i stort antal.',
   },
   Scorpio: {
-    name: 'skorpio',
-    desc: 'Dessa enorma spindeldjursliknande demoniska varelser undviker närstrid till varje pris och skjuter förlamande taggiga spikar från långt håll.',
+    name: 'skorpion',
+    desc: 'Dessa enorma spindeldjursliknande demoniska varelser undviker närstrid till varje pris och skjuter lemlästande, taggiga spikar från långt håll.',
   },
   Senior: {
     name: 'äldre munk',
@@ -140,11 +140,11 @@ export default {
   },
   Shielded: {
     name: 'sköldbärande brute',
-    defenseVerb: 'blockerat',
+    defenseVerb: 'blockerade',
   },
   Skeleton: {
     name: 'skelett',
-    defenseVerb: 'blockerat',
+    defenseVerb: 'blockerade',
     desc: 'Skelett består av ben från olyckliga äventyrare och fängelsehålans invånare, väckta till liv av ond magi från djupet. När de har skadats tillräckligt faller de sönder i en explosion av ben.',
     explosion: 'Du dödades av benexplosionen...',
   },
@@ -158,7 +158,7 @@ export default {
   },
   Succubus: {
     name: 'succubus',
-    desc: 'Succubi är demoner som ser ut som förföriska (på ett lite gotiskt vis) flickor. Med sin magi kan en succubus tjusa en hjälte, som sedan inte kan angripa något förrän förtrollningen släpper.',
+    desc: 'Succubi är demoner som ser ut som förföriska (på ett lite gotiskt vis) kvinnor. Med sin magi kan en succubus tjusa en hjälte, som sedan inte kan angripa något förrän tjusningen släpper.',
   },
   Swarm: {
     name: 'svärm av flugor',
@@ -176,7 +176,7 @@ export default {
     name: 'galen tjuv',
     desc: 'De djupare våningarna i fängelsehålan har alltid varit ett gömställe för alla sorters brottslingar. Alla kunde inte hålla huvudet klart under så långa tider så långt från dagsljuset. För länge sedan glömde dessa galna tjuvar och banditer vilka de är och varför de stjäl.',
     stole: '{name}: stal från dig: {item}!',
-    carries: '\n\n{name} bär på _{item}_. Stulet, förstås.',
+    carries: '\n\nStöldgods: _{item}_ ({name}).',
   },
   Warlock: {
     name: 'häxmästardvärg',

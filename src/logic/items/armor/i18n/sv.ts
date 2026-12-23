@@ -8,7 +8,7 @@ export default {
   Armor: {
     equipCursed: 'ditt föremål ({item}) snörper smärtsamt åt om dig',
     identify:
-      'nu känner du ditt föremål ({item}) tillräckligt väl för att identifiera det. Det är {result}.',
+      'nu känner du ditt föremål ({item}) tillräckligt väl för att identifiera det. Det är: {result}.',
     broken: '{item} (sönder) :{str}',
     incompatible:
       'Olika slags magi har påverkat varandra och raderat glyfen på den här rustningen!',

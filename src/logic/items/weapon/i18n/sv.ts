@@ -7,7 +7,7 @@ import type { Translation } from '@shared/i18n';
 export default {
   Weapon: {
     identify:
-      'Nu känner du ditt föremål ({item}) tillräckligt väl för att identifiera det. Det är {result}.',
+      'Nu känner du ditt föremål ({item}) tillräckligt väl för att identifiera det. Det är: {result}.',
     incompatible:
       'Interaktion av olika typer av magi har upphävt förtrollningen på det här vapnet!',
     broken: '{item} (sönder) :{str}',

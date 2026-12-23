@@ -69,8 +69,16 @@ export default {
   'Badge.champion': { own: '自译，未经母语者审校' },
   'Badge.supporter': { own: '自译，未经母语者审校' },
   'Challenges.noFood': ['shattered', 'challenges.no_food'],
-  'Challenges.noArmor': ['shattered', 'challenges.no_armor'],
-  'Challenges.noHealing': ['shattered', 'challenges.no_healing'],
+  'Challenges.noArmor': {
+    from: ['shattered', 'challenges.no_armor'],
+    edits: [['Tro är min rustning', 'Tron är min rustning']],
+    reason: 'tro 缺定冠词（Tro är min rustning）',
+  },
+  'Challenges.noHealing': {
+    from: ['shattered', 'challenges.no_healing'],
+    edits: [['Farmafobi', 'Farmakofobi']],
+    reason: '拼写错误 Farmafobi',
+  },
   'Challenges.noHerbalism': ['shattered', 'challenges.no_herbalism'],
   'Challenges.swarmIntelligence': ['shattered', 'challenges.swarm_intelligence'],
   'Challenges.darkness': ['shattered', 'challenges.darkness'],

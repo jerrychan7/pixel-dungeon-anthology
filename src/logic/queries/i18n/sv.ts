@@ -7,7 +7,7 @@ import type { Translation } from '@shared/i18n';
 export default {
   describeCell: {
     crystalChest: 'Kristallkista',
-    inside: 'Du kan se {item} där inne, men för att öppna kistan behöver du en gyllene nyckel.',
+    inside: 'Där inne syns: {item}. För att öppna kistan behöver du en gyllene nyckel.',
     unknown: 'Du vet inte vad som är där.',
     nothing: 'Det finns ingenting här.',
     sale: 'TILL SALU: {item} - {price}g',

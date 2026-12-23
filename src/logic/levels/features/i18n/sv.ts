@@ -27,8 +27,7 @@ export default {
     tip17: 'När du uppgraderar ett förtrollat vapen kan förtrollningen förstöras.',
     tip18:
       'Vapen och rustningar slits fortare än trollstavar och ringar, men det finns fler sätt att laga dem.',
-    tip19:
-      'Det enda sättet att få en utplåningens skriftrulle är som gåva från fängelsehålans andar.',
+    tip19: 'Det enda sättet att få utplåningens skriftrulle är som gåva från fängelsehålans andar.',
     tip20: 'Inga vapen tillåtna i Hans Majestäts närvaro!',
     tip21: 'Pixel-Mart. Specialpriser för demonjägare!',
     burn: 'När du försöker läsa skylten slår gröna lågor upp ur den.',
@@ -37,7 +36,7 @@ export default {
     title: 'Klyfta',
     yes: 'Ja, jag vet vad jag gör',
     no: 'Nej, jag ändrade mig',
-    jump: 'Vill du verkligen hoppa ner i klyftan? Du dör förmodligen.',
+    jump: 'Vill du verkligen hoppa ner i klyftan? Det kan kosta dig livet.',
     onDeath: 'Du föll mot döden...',
   },
   AlchemyPot: {

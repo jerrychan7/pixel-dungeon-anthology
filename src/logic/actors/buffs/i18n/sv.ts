@@ -6,7 +6,7 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   Amok: {
-    name: 'Amok',
+    name: 'amok',
   },
   Barkskin: {
     name: 'barkhud',
@@ -24,7 +24,7 @@ export default {
     name: 'brinner',
   },
   Charm: {
-    name: 'förtrollad',
+    name: 'tjusad',
   },
   Combo: {
     hit: 'Kombination: {count} träffar!',
@@ -40,7 +40,7 @@ export default {
     name: 'raseri',
   },
   GasesImmunity: {
-    name: 'Immun mot gaser',
+    name: 'immun mot gaser',
   },
   Hunger: {
     hungry: 'Du är hungrig.',
@@ -59,7 +59,7 @@ export default {
     name: 'upplyst',
   },
   MindVision: {
-    name: 'sinnesyn',
+    name: 'sinnessyn',
   },
   Ooze: {
     killed: 'Dödad av: {name}…',
@@ -73,7 +73,7 @@ export default {
     death: 'Du dog av giftet…',
   },
   Rage: {
-    name: 'Blind av ilska',
+    name: 'blind av ilska',
   },
   Roots: {
     name: 'fastrotad',
@@ -85,10 +85,10 @@ export default {
     name: 'saktad',
   },
   SnipersMark: {
-    name: 'I siktet',
+    name: 'i siktet',
   },
   Terror: {
-    name: 'Skräck',
+    name: 'skräck',
   },
   Vertigo: {
     name: 'yrsel',

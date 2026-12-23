@@ -11,7 +11,7 @@ export default {
   },
   IronKey: {
     fromDepth: 'järnnyckel från våning {depth}',
-    name: 'Järnnyckel',
+    name: 'järnnyckel',
     info: 'Skårorna på den här urgamla järnnyckeln är väl slitna; dess läderband är slitet av ålder. Vilken dörr kan den öppna?',
   },
   SkeletonKey: {

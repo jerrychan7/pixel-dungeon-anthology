@@ -18,14 +18,14 @@ export default {
     tileDesc: 'Här virvlar ett moln av förlamande gas.',
   },
   SacrificialFire: {
-    worthy: '"Ditt offer är värdigt..." ',
-    unworthy: '"Ditt offer är ovärdigt..." ',
-    reward: '"Ditt offer är värdigt, och det är du också!" ',
+    worthy: '”Ditt offer är värdigt...” ',
+    unworthy: '”Ditt offer är ovärdigt...” ',
+    reward: '”Ditt offer är värdigt, och det är du också!” ',
     tileDesc:
       'Här brinner en offereld. Varje varelse som rör vid elden märks som ett offer till fängelsehålans andar.',
   },
   Marked: {
-    name: 'Märkt för offer',
+    name: 'märkt för offer',
   },
   ToxicGas: {
     tileDesc: 'Här virvlar ett moln av grönaktig giftgas.',

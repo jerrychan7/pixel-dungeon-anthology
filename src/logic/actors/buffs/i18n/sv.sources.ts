@@ -4,7 +4,7 @@ import type { TranslationSources } from '@shared/i18n';
 import type { en } from './en';
 
 export default {
-  'Amok.name': { own: '自译，未经母语者审校' },
+  'Amok.name': ['shattered', 'actors.buffs.amok.name'],
   'Barkskin.name': ['shattered', 'actors.buffs.barkskin.name'],
   'Bleeding.name': ['shattered', 'actors.buffs.bleeding.name'],
   'Bleeding.death': ['shattered', 'actors.buffs.bleeding.ondeath'],
@@ -18,7 +18,7 @@ export default {
   'Burning.name': ['shattered', 'actors.buffs.burning.name'],
   'Charm.name': {
     from: ['shattered', 'actors.buffs.charm.name'],
-    edits: [['förtjust', 'förtrollad']],
+    edits: [['förtjust', 'tjusad']],
     reason: '订正误译、语法、主角性别指代或措辞',
   },
   'Combo.hit': {
@@ -43,7 +43,11 @@ export default {
   'Invisibility.name': ['shattered', 'actors.buffs.invisibility.name'],
   'Levitation.name': ['shattered', 'actors.buffs.levitation.name'],
   'Light.name': ['shattered', 'actors.buffs.light.name'],
-  'MindVision.name': ['shattered', 'actors.buffs.mindvision.name'],
+  'MindVision.name': {
+    from: ['shattered', 'actors.buffs.mindvision.name'],
+    edits: [['sinnesyn', 'sinnessyn']],
+    reason: '拼写错误 sinnesyn',
+  },
   'Ooze.killed': {
     from: ['shattered', 'actors.char.kill'],
     edits: [['%s dödade dig…', 'Dödad av: {name}…']],

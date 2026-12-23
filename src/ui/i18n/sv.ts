@@ -25,7 +25,7 @@ export default {
     open: 'ÖPPNA',
     eat: 'ÄT',
     mine: 'BRYT',
-    zap: 'BESVÄRJ',
+    zap: 'AVFYRA',
     disenchant: 'AVFÖRTROLLA',
     reforge: 'SMID OM',
     plant: 'PLANTERA',

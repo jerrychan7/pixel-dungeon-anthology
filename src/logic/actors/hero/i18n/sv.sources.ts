@@ -7,7 +7,11 @@ export default {
   'Hero.name': ['shattered', 'actors.hero.hero.name'],
   'Hero.levelUp': ['shattered', 'actors.hero.hero.level_up'],
   'Hero.catchFire': ['shattered', 'actors.buffs.burning.heromsg'],
-  'Hero.paralysed': ['shattered', 'actors.buffs.paralysis.heromsg'],
+  'Hero.paralysed': {
+    from: ['shattered', 'actors.buffs.paralysis.heromsg'],
+    edits: [['Du är paralyserad!', 'Du är förlamad!']],
+    reason: '订正误译、语法、主角性别指代或措辞',
+  },
   'Hero.poisoned': ['shattered', 'actors.buffs.poison.heromsg'],
   'Hero.ooze': { own: '自译，未经母语者审校' },
   'Hero.cantMove': ['shattered', 'actors.buffs.roots.heromsg'],
@@ -15,11 +19,7 @@ export default {
   'Hero.blinded': ['shattered', 'actors.buffs.blindness.heromsg'],
   'Hero.furious': ['shattered', 'actors.buffs.fury.heromsg'],
   'Hero.furiousStatus': ['shattered', 'actors.buffs.fury.name'],
-  'Hero.charmed': {
-    from: ['shattered', 'actors.buffs.charm.heromsg'],
-    edits: [['Du är tjusad!', 'Du är förtrollad!']],
-    reason: '订正误译、语法、主角性别指代或措辞',
-  },
+  'Hero.charmed': ['shattered', 'actors.buffs.charm.heromsg'],
   'Hero.crippled': {
     from: ['shattered', 'actors.buffs.cripple.heromsg'],
     edits: [['Du är förlamad!', 'Du är lemlästad!']],

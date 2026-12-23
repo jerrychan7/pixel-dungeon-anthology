@@ -88,7 +88,7 @@ export default {
     goldCollected: 'Insamlat guld',
     foodEaten: 'Uppäten mat',
     potionsCooked: 'Drycker kokade',
-    ankhsUsed: 'Använda ankh',
+    ankhsUsed: 'Förbrukade ankh',
     error: 'Kunde inte läsa in ytterligare information',
   },
   WndSettings: {

@@ -1051,7 +1051,7 @@
         "es": ["varita"],
         "pt-BR": ["varinha"],
         "cs": ["hůlka"],
-        "sv": ["trollstav", "stav"]
+        "sv": ["trollstav"]
       }
     },
     {
@@ -1408,7 +1408,7 @@
         "es": ["carpaccio congelado"],
         "pt-BR": ["carpaccio congelado"],
         "cs": ["Zmražené maso"],
-        "sv": ["Fryst carpaccio"]
+        "sv": ["fryst carpaccio"]
       }
     },
     {
@@ -1558,7 +1558,7 @@
         "es": ["llave de acero"],
         "pt-BR": ["chave de ferro"],
         "cs": ["Železný klíč"],
-        "sv": ["Järnnyckel"]
+        "sv": ["järnnyckel"]
       },
       "from": {
         "fr": "自译"
@@ -1872,7 +1872,7 @@
         "es": ["Poción de escarcha"],
         "pt-BR": ["poção gélida"],
         "cs": ["Lektvar mrazu"],
-        "sv": ["Dryck av frost"]
+        "sv": ["dryck av frost"]
       }
     },
     {
@@ -1906,7 +1906,7 @@
         "es": ["Poción de invisibilidad"],
         "pt-BR": ["poção de invisibilidade"],
         "cs": ["Lektvar neviditelnosti"],
-        "sv": ["Dryck för osynlighet"]
+        "sv": ["dryck för osynlighet"]
       }
     },
     {
@@ -1923,7 +1923,7 @@
         "es": ["Poción de levitación"],
         "pt-BR": ["poção de levitação"],
         "cs": ["Lektvar levitace"],
-        "sv": ["trolldryck för levitation"]
+        "sv": ["dryck för levitation"]
       }
     },
     {
@@ -1974,7 +1974,7 @@
         "es": ["Poción de visión mental"],
         "pt-BR": ["poção de visão mental"],
         "cs": ["Lektvar vidění"],
-        "sv": ["Dryck för sinnesvision"]
+        "sv": ["dryck för sinnessyn"]
       }
     },
     {
@@ -1991,7 +1991,7 @@
         "es": ["Poción de gas paralizante"],
         "pt-BR": ["poção de gás paralítico"],
         "cs": ["Lektvar paralyzujícího plynu"],
-        "sv": ["dryck av paralytisk gas"]
+        "sv": ["dryck av förlamande gas"]
       }
     },
     {
@@ -2042,7 +2042,7 @@
         "es": ["Poción de gas tóxico"],
         "pt-BR": ["poção de gás tóxico"],
         "cs": ["Lektvar toxického plynu"],
-        "sv": ["Dryck av giftig gas"]
+        "sv": ["dryck av giftig gas"]
       }
     },
     {
@@ -2514,7 +2514,7 @@
         "es": ["pergamino de mapeo mágico"],
         "pt-BR": ["pergaminho de mapeamento mágico"],
         "cs": ["Svitek magického mapování"],
-        "sv": ["Skriftrulle med magisk kartläggning"]
+        "sv": ["skriftrulle med magisk kartläggning"]
       },
       "replaces": {
         "zh-Hans": ["魔法地图卷轴"]
@@ -2571,7 +2571,7 @@
         "es": ["pergamino de recarga"],
         "pt-BR": ["pergaminho da recarga"],
         "cs": ["Svitek nabíjení"],
-        "sv": ["Skriftrulle för uppladdning"]
+        "sv": ["skriftrulle för uppladdning"]
       }
     },
     {
@@ -2808,7 +2808,7 @@
         "es": ["Tomo de Maestría"],
         "pt-BR": ["Livro Mestre"],
         "cs": ["Kniha mistrovství"],
-        "sv": ["Mästerskapets bok"]
+        "sv": ["mästerskapets bok"]
       }
     },
     {
@@ -2913,7 +2913,7 @@
         "es": ["Varita de Destello"],
         "pt-BR": ["Varinha de Clarão"],
         "cs": ["Hůlka přeskoku"],
-        "sv": ["blinkningens trollstav"]
+        "sv": ["språngets trollstav"]
       }
     },
     {
@@ -2930,7 +2930,7 @@
         "es": ["varita de desintegración"],
         "pt-BR": ["varinha de desintegração"],
         "cs": ["Hůlka ničivých paprsků"],
-        "sv": ["trollspö av sönderdelning"]
+        "sv": ["sönderdelningens trollstav"]
       }
     },
     {
@@ -2981,7 +2981,7 @@
         "es": ["varita de relámpago"],
         "pt-BR": ["varinha do relâmpago"],
         "cs": ["Hůlka blesků"],
-        "sv": ["Blixtstav"]
+        "sv": ["blixtens trollstav"]
       },
       "except": [
         {
@@ -3009,7 +3009,7 @@
         "es": ["varita de proyectiles mágicos"],
         "pt-BR": ["varinha de míssil mágico"],
         "cs": ["Hůlka magických střel"],
-        "sv": ["stav för magisk missil"]
+        "sv": ["trollstav för magisk missil"]
       }
     },
     {
@@ -3059,7 +3059,7 @@
         "es": ["varita de recrecimiento"],
         "pt-BR": ["varinha da maturação"],
         "cs": ["Hůlka růstu"],
-        "sv": ["stav för återväxt"]
+        "sv": ["återväxtens trollstav"]
       }
     },
     {
@@ -3167,7 +3167,7 @@
         "es": ["escorpión ácido"],
         "pt-BR": ["escorpião ácido"],
         "cs": ["Leptavý štír"],
-        "sv": ["syra skorpion"]
+        "sv": ["syraskorpion"]
       }
     },
     {
@@ -3473,7 +3473,7 @@
         "es": ["gnoll explorador"],
         "pt-BR": ["Gnoll explorador"],
         "cs": ["Gnollí průzkumník"],
-        "sv": ["gnollscout"]
+        "sv": ["gnollspejare"]
       }
     },
     {
@@ -3680,7 +3680,7 @@
         "es": ["escorpión"],
         "pt-BR": ["escorpião"],
         "cs": ["Štír"],
-        "sv": ["skorpio"]
+        "sv": ["skorpion"]
       }
     },
     {
@@ -3916,7 +3916,7 @@
         "es": ["diablillo ambicioso"],
         "pt-BR": ["imp ambicioso"],
         "cs": ["Ambiciózní imp"],
-        "sv": ["ambitiös djävul"]
+        "sv": ["ambitiös smådjävul"]
       }
     },
     {
@@ -4055,7 +4055,7 @@
         "es": ["locura"],
         "pt-BR": ["cólera"],
         "cs": ["Amok"],
-        "sv": ["Amok"]
+        "sv": ["amok"]
       },
       "sentences": false
     },
@@ -4124,7 +4124,7 @@
         "ko": ["분노로 눈이 멂"],
         "ru": ["Ослеплён яростью"],
         "cs": ["Zaslepení zuřivostí"],
-        "sv": ["Blind av ilska"]
+        "sv": ["blind av ilska"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -4183,7 +4183,7 @@
         "es": ["encantado"],
         "pt-BR": ["encantado"],
         "cs": ["Okouzlení"],
-        "sv": ["förtrollad"]
+        "sv": ["tjusad"]
       },
       "sentences": false
     },
@@ -4300,7 +4300,7 @@
         "ko": ["가스 면역"],
         "ru": ["Иммунитет к газам"],
         "cs": ["Imunita vůči plynům"],
-        "sv": ["Immun mot gaser"]
+        "sv": ["immun mot gaser"]
       },
       "from": {
         "ko": "自译",
@@ -4356,7 +4356,7 @@
         "es": ["visión mental"],
         "pt-BR": ["visão mental"],
         "cs": ["Vidění mysli"],
-        "sv": ["sinnesyn"]
+        "sv": ["sinnessyn"]
       }
     },
     {
@@ -4475,7 +4475,7 @@
         "ko": ["공포"],
         "ru": ["ужас"],
         "cs": ["Hrůza"],
-        "sv": ["Skräck"]
+        "sv": ["skräck"]
       },
       "from": {
         "ko": "自译",
@@ -4527,7 +4527,7 @@
         "ko": ["저격수의 표식"],
         "ru": ["метка снайпера"],
         "cs": ["Na mušce"],
-        "sv": ["I siktet"]
+        "sv": ["i siktet"]
       },
       "from": {
         "ko": "自译",
@@ -4543,7 +4543,7 @@
         "ko": ["제물 표식"],
         "ru": ["метка жертвы"],
         "cs": ["Označení k oběti"],
-        "sv": ["Märkt för offer"]
+        "sv": ["märkt för offer"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -4565,7 +4565,7 @@
         "es": ["Trampa de alarma"],
         "pt-BR": ["Armadilha de alarme"],
         "cs": ["Alarmující past"],
-        "sv": ["larmfälla"]
+        "sv": ["Larmfälla"]
       },
       "from": {
         "ja": "自译",
@@ -4913,7 +4913,7 @@
         "es": ["trampa atrapadora"],
         "pt-BR": ["armadilha agarradora"],
         "cs": ["Chňapající past"],
-        "sv": ["greppfälla"]
+        "sv": ["Greppfälla"]
       }
     },
     {
@@ -5100,7 +5100,7 @@
         "es": ["Trampa de dardo envenenado"],
         "pt-BR": ["Armadilha de dardo venenoso"],
         "cs": ["Jedovatá šipková past"],
-        "sv": ["giftpilfälla"]
+        "sv": ["Giftpilfälla"]
       },
       "from": {
         "ja": "自译",
@@ -5159,7 +5159,7 @@
         "es": ["Trampa de invocación"],
         "pt-BR": ["Armadilha de invocação"],
         "cs": ["Vyvolávací past"],
-        "sv": ["tillkallande fälla"]
+        "sv": ["Tillkallande fälla"]
       },
       "from": {
         "ru": "自译",
@@ -5198,7 +5198,7 @@
         "es": ["Trampa de gas tóxico"],
         "pt-BR": ["Armadilha de gás tóxico"],
         "cs": ["Toxická past"],
-        "sv": ["fälla för giftig gas"]
+        "sv": ["Fälla för giftig gas"]
       },
       "from": {
         "ru": "自译",

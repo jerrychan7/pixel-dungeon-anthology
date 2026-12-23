@@ -4,7 +4,11 @@ import type { TranslationSources } from '@shared/i18n';
 import type { en } from './en';
 
 export default {
-  'Potion.harmfulTitle': ['shattered', 'items.potions.potion.harmful'],
+  'Potion.harmfulTitle': {
+    from: ['shattered', 'items.potions.potion.harmful'],
+    edits: [['Skadlig trolldryck!', 'Skadlig dryck!']],
+    reason: '订正误译、语法、主角性别指代或措辞',
+  },
   'Potion.beneficialTitle': ['shattered', 'items.potions.potion.beneficial'],
   'Potion.yes': ['shattered', 'items.potions.potion.yes'],
   'Potion.no': ['shattered', 'items.potions.potion.no'],
@@ -27,29 +31,76 @@ export default {
   'Potion.colors.silver': { own: '自译，未经母语者审校' },
   'PotionOfExperience.name': ['shattered', 'items.potions.potionofexperience.name'],
   'PotionOfExperience.desc': ['shattered', 'items.potions.potionofexperience.desc'],
-  'PotionOfFrost.name': ['shattered', 'items.potions.potionoffrost.name'],
+  'PotionOfFrost.name': {
+    from: ['shattered', 'items.potions.potionoffrost.name'],
+    edits: [['Dryck av frost', 'dryck av frost']],
+    reason: '订正误译、语法、主角性别指代或措辞',
+  },
   'PotionOfFrost.desc': { own: '自译，未经母语者审校' },
   'PotionOfHealing.name': ['shattered', 'items.potions.potionofhealing.name'],
   'PotionOfHealing.desc': { own: '自译，未经母语者审校' },
   'PotionOfHealing.apply': { own: '自译，未经母语者审校' },
-  'PotionOfInvisibility.name': ['shattered', 'items.potions.potionofinvisibility.name'],
+  'PotionOfInvisibility.name': {
+    from: ['shattered', 'items.potions.potionofinvisibility.name'],
+    edits: [['Dryck för osynlighet', 'dryck för osynlighet']],
+    reason: '订正误译、语法、主角性别指代或措辞',
+  },
   'PotionOfInvisibility.desc': { own: '自译，未经母语者审校' },
   'PotionOfInvisibility.apply': ['shattered', 'items.potions.potionofinvisibility.invisible'],
-  'PotionOfLevitation.name': ['shattered', 'items.potions.potionoflevitation.name'],
+  'PotionOfLevitation.name': {
+    from: ['shattered', 'items.potions.potionoflevitation.name'],
+    edits: [['trolldryck för levitation', 'dryck för levitation']],
+    reason: '订正误译、语法、主角性别指代或措辞',
+  },
   'PotionOfLevitation.desc': { own: '自译，未经母语者审校' },
   'PotionOfLevitation.apply': ['shattered', 'items.potions.potionoflevitation.float'],
   'PotionOfLiquidFlame.name': ['shattered', 'items.potions.potionofliquidflame.name'],
-  'PotionOfLiquidFlame.desc': ['shattered', 'items.potions.potionofliquidflame.desc'],
+  'PotionOfLiquidFlame.desc': {
+    from: ['shattered', 'items.potions.potionofliquidflame.desc'],
+    edits: [
+      [
+        'Den här flaskan innehåller en instabil förening som kommer att brinna upp våldsamt vid exponering för öppen luft.',
+        'Den här kolven innehåller en instabil förening som våldsamt fattar eld vid kontakt med öppen luft.',
+      ],
+    ],
+    reason: 'burst into flame 原译作 brinna upp（烧光）',
+  },
   'PotionOfMight.name': { own: '自译，未经母语者审校' },
   'PotionOfMight.apply': { own: '自译，未经母语者审校' },
   'PotionOfMight.desc': { own: '自译，未经母语者审校' },
   'PotionOfMight.status': { own: '自译，未经母语者审校' },
-  'PotionOfMindVision.name': ['shattered', 'items.potions.potionofmindvision.name'],
+  'PotionOfMindVision.name': {
+    from: ['shattered', 'items.potions.potionofmindvision.name'],
+    edits: [['Dryck för sinnesvision', 'dryck för sinnessyn']],
+    reason: '订正误译、语法、主角性别指代或措辞',
+  },
   'PotionOfMindVision.desc': ['shattered', 'items.potions.potionofmindvision.desc'],
   'PotionOfMindVision.others': ['shattered', 'items.potions.potionofmindvision.see_mobs'],
-  'PotionOfMindVision.alone': ['shattered', 'items.potions.potionofmindvision.see_none'],
-  'PotionOfParalyticGas.name': ['shattered', 'items.potions.potionofparalyticgas.name'],
-  'PotionOfParalyticGas.desc': ['shattered', 'items.potions.potionofparalyticgas.desc'],
+  'PotionOfMindVision.alone': {
+    from: ['shattered', 'items.potions.potionofmindvision.see_none'],
+    edits: [
+      [
+        'Du kan på något sätt se att du är ensam på den här nivån just nu.',
+        'Du kan på något sätt se att du är ensam på den här våningen just nu.',
+      ],
+    ],
+    reason: '英文 level 指楼层，原译作“等级”（nivå）',
+  },
+  'PotionOfParalyticGas.name': {
+    from: ['shattered', 'items.potions.potionofparalyticgas.name'],
+    edits: [['dryck av paralytisk gas', 'dryck av förlamande gas']],
+    reason: '订正误译、语法、主角性别指代或措辞',
+  },
+  'PotionOfParalyticGas.desc': {
+    from: ['shattered', 'items.potions.potionofparalyticgas.desc'],
+    edits: [
+      [
+        'Vid exponering för utomhusluft kommer vätskan i denna kolv att förångas till en bedövande gul dimma. Den som andas in molnet blir omedelbart förlamad och kan inte röra sig under en tid efter att molnet har skingrats. Detta föremål kan kastas mot avlägsna fiender för att fånga dem inom gasens effekt.',
+        'Vid exponering för öppen luft kommer vätskan i denna kolv att förångas till en bedövande gul dimma. Den som andas in molnet blir omedelbart förlamad och kan inte röra sig under en tid efter att molnet har skingrats. Detta föremål kan kastas mot avlägsna fiender för att fånga dem inom gasens effekt.',
+      ],
+    ],
+    reason: 'open air 原译作“户外空气”',
+  },
   'PotionOfPurity.name': { own: '自译，未经母语者审校' },
   'PotionOfPurity.desc': { own: '自译，未经母语者审校' },
   'PotionOfPurity.freshness': ['shattered', 'items.potions.potionofpurity.freshness'],
@@ -58,7 +109,11 @@ export default {
   'PotionOfStrength.desc': ['shattered', 'items.potions.potionofstrength.desc'],
   'PotionOfStrength.apply': { own: '自译，未经母语者审校' },
   'PotionOfStrength.status': { own: '自译，未经母语者审校' },
-  'PotionOfToxicGas.name': ['shattered', 'items.potions.potionoftoxicgas.name'],
+  'PotionOfToxicGas.name': {
+    from: ['shattered', 'items.potions.potionoftoxicgas.name'],
+    edits: [['Dryck av giftig gas', 'dryck av giftig gas']],
+    reason: '订正误译、语法、主角性别指代或措辞',
+  },
   'PotionOfToxicGas.desc': {
     from: ['shattered', 'items.potions.potionoftoxicgas.desc'],
     edits: [

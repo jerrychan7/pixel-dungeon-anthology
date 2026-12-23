@@ -6,7 +6,7 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   Plant: {
-    info: 'Kasta detta frö dit du vill att växten ska gro: {plant}.\n\n{desc}',
+    info: 'Kasta detta frö där du vill odla: {plant}.\n\n{desc}',
     seedOf: 'frö från {plant}',
   },
   Dreamweed: {
@@ -22,7 +22,7 @@ export default {
   },
   Fadeleaf: {
     name: 'flyktlöv',
-    desc: 'Alla varelser som rör ett flyktlöv teleporteras till en slumpmässig plats på den aktuella nivån.',
+    desc: 'Alla varelser som rör ett flyktlöv teleporteras till en slumpmässig plats på den aktuella våningen.',
   },
   Firebloom: {
     name: 'eldblomma',

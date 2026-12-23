@@ -24,7 +24,7 @@ export default {
     ghost: 'Sorgset spöke',
     wandmaker: 'Gammal trollstavsmakare',
     troll: 'Trollsmed',
-    imp: 'Ambitiös djävul',
+    imp: 'Ambitiös smådjävul',
   },
   LevelChange: {
     welcome: 'Välkommen till våning {depth} i Pixel Dungeon!',

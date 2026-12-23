@@ -40,7 +40,7 @@ export default {
   'Ghost.farewell': ['shattered', 'windows.wndsadghost.farewell'],
   'Imp.name': {
     from: ['shattered', 'actors.mobs.npcs.imp.name'],
-    edits: [['ambitiös djävel', 'ambitiös djävul']],
+    edits: [['ambitiös djävel', 'ambitiös smådjävul']],
     reason: '订正误译、语法、主角性别指代或措辞',
   },
   'Imp.defenseVerb': { own: '自译，未经母语者审校' },
@@ -54,7 +54,11 @@ export default {
   'Imp.message': ['shattered', 'windows.wndimpold.message'],
   'Imp.reward': ['shattered', 'windows.wndimpold.reward'],
   'ImpShopkeeper.greetings': { own: '自译，未经母语者审校' },
-  'ImpShopkeeper.name': ['shattered', 'actors.mobs.npcs.impshopkeeper.name'],
+  'ImpShopkeeper.name': {
+    from: ['shattered', 'actors.mobs.npcs.impshopkeeper.name'],
+    edits: [['ambitiös djävul', 'ambitiös smådjävul']],
+    reason: '订正误译、语法、主角性别指代或措辞',
+  },
   'ImpShopkeeper.desc': { own: '自译，未经母语者审校' },
   'MirrorImage.name': ['shattered', 'actors.mobs.npcs.mirrorimage.name'],
   'MirrorImage.desc': { own: '自译，未经母语者审校' },

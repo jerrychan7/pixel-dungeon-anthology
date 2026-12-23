@@ -7,10 +7,10 @@ import type { Translation } from '@shared/i18n';
 export default {
   Ring: {
     identify:
-      'nu känner du ditt föremål ({item}) tillräckligt väl för att identifiera det. Det är {result}.',
+      'nu känner du ditt föremål ({item}) tillräckligt väl för att identifiera det. Det är: {result}.',
     unequipTitle: 'Ta av en ring',
     unequipMessage: 'Du kan bara ha på dig två ringar åt gången. Ta av en av dina ringar.',
-    known: 'Det här är en {item}',
+    known: 'Det här är: {item}',
     tightens: 'ditt föremål ({item}) stramar smärtsamt åt om fingret',
     broken: '{item} (sönder)',
     unknownName: 'ring med {gem}',
@@ -41,7 +41,7 @@ export default {
   },
   RingOfDetection: {
     name: 'spårningens ring',
-    info: 'Den som bär ringen lägger märke till hemligheter - fällor och lönndörrar - utan att behöva leta. En försämrad spårningens ring trubbar av sinnena och gör det svårare att upptäcka hemligheter även när man letar.',
+    info: 'Den som bär ringen lägger märke till hemligheter - fällor och lönndörrar - utan att behöva leta. En försämrad ring av det här slaget trubbar av sinnena och gör det svårare att upptäcka hemligheter även när man letar.',
   },
   RingOfElements: {
     name: 'ring av element',
@@ -69,15 +69,15 @@ export default {
   },
   RingOfPower: {
     name: 'kraftens ring',
-    info: 'Dina trollstavar blir mäktigare i energifältet från den här ringen. En försämrad kraftens ring försvagar dem i stället.',
+    info: 'Dina trollstavar blir mäktigare i energifältet från den här ringen. En försämrad ring av det här slaget försvagar dem i stället.',
   },
   RingOfSatiety: {
     name: 'mättnadens ring',
-    info: 'Med den här ringen klarar du dig längre utan mat. En försämrad mättnadens ring har motsatt effekt.',
+    info: 'Med den här ringen klarar du dig längre utan mat. En försämrad ring av det här slaget har motsatt effekt.',
   },
   RingOfShadows: {
     name: 'skuggornas ring',
-    info: 'Fiender är mindre benägna att upptäcka dig om du bär den här ringen. En försämrad skuggornas ring varnar fiender som annars kanske inte hade märkt dig.',
+    info: 'Fiender är mindre benägna att upptäcka dig om du bär den här ringen. En försämrad ring av det här slaget varnar fiender som annars kanske inte hade märkt dig.',
   },
   RingOfThorns: {
     name: 'törnenas ring',

@@ -31,14 +31,35 @@ export default {
   'ScrollOfLullaby.one': { own: '自译，未经母语者审校' },
   'ScrollOfLullaby.many': { own: '自译，未经母语者审校' },
   'ScrollOfLullaby.info': { own: '自译，未经母语者审校' },
-  'ScrollOfMagicMapping.layout': ['shattered', 'items.scrolls.scrollofmagicmapping.layout'],
-  'ScrollOfMagicMapping.name': ['shattered', 'items.scrolls.scrollofmagicmapping.name'],
-  'ScrollOfMagicMapping.info': ['shattered', 'items.scrolls.scrollofmagicmapping.desc'],
+  'ScrollOfMagicMapping.layout': {
+    from: ['shattered', 'items.scrolls.scrollofmagicmapping.layout'],
+    edits: [['Du är nu medveten om nivåns layout.', 'Du känner nu till våningens utformning.']],
+    reason: '英文 level 指楼层，原译作“等级”（nivå）',
+  },
+  'ScrollOfMagicMapping.name': {
+    from: ['shattered', 'items.scrolls.scrollofmagicmapping.name'],
+    edits: [['Skriftrulle med magisk kartläggning', 'skriftrulle med magisk kartläggning']],
+    reason: '订正误译、语法、主角性别指代或措辞',
+  },
+  'ScrollOfMagicMapping.info': {
+    from: ['shattered', 'items.scrolls.scrollofmagicmapping.desc'],
+    edits: [
+      [
+        'När denna skriftrulle läses kommer en kristallklar bild att etsas in i ditt minne, varna dig för den exakta utformningen av nivån och avslöja alla dolda hemligheter. Platserna för föremål och varelser kommer att förbli okända.',
+        'När denna skriftrulle läses kommer en kristallklar bild att etsas in i ditt minne, visa dig våningens exakta utformning och avslöja alla dolda hemligheter. Platserna för föremål och varelser kommer att förbli okända.',
+      ],
+    ],
+    reason: 'alerting you to 原译作“警告你提防”，楼层写成了“等级”（nivå）',
+  },
   'ScrollOfMirrorImage.name': ['shattered', 'items.scrolls.scrollofmirrorimage.name'],
   'ScrollOfMirrorImage.info': { own: '自译，未经母语者审校' },
   'ScrollOfPsionicBlast.name': { own: '自译，未经母语者审校' },
   'ScrollOfPsionicBlast.info': { own: '自译，未经母语者审校' },
-  'ScrollOfRecharging.name': ['shattered', 'items.scrolls.scrollofrecharging.name'],
+  'ScrollOfRecharging.name': {
+    from: ['shattered', 'items.scrolls.scrollofrecharging.name'],
+    edits: [['Skriftrulle för uppladdning', 'skriftrulle för uppladdning']],
+    reason: '订正误译、语法、主角性别指代或措辞',
+  },
   'ScrollOfRecharging.nothing': { own: '自译，未经母语者审校' },
   'ScrollOfRecharging.info': { own: '自译，未经母语者审校' },
   'ScrollOfRecharging.charged.one': { own: '自译，未经母语者审校' },
@@ -47,13 +68,31 @@ export default {
   'ScrollOfRemoveCurse.notCleansed': { own: '自译，未经母语者审校' },
   'ScrollOfRemoveCurse.name': ['shattered', 'items.scrolls.scrollofremovecurse.name'],
   'ScrollOfRemoveCurse.info': { own: '自译，未经母语者审校' },
-  'ScrollOfTeleportation.teleported': ['shattered', 'items.scrolls.scrollofteleportation.tele'],
+  'ScrollOfTeleportation.teleported': {
+    from: ['shattered', 'items.scrolls.scrollofteleportation.tele'],
+    edits: [
+      [
+        'På ett ögonblick blev du teleporterad till en annan plats på nivån.',
+        'På ett ögonblick blev du teleporterad till en annan plats på våningen.',
+      ],
+    ],
+    reason: '英文 level 指楼层，原译作“等级”（nivå）',
+  },
   'ScrollOfTeleportation.noTeleport': { own: '自译，未经母语者审校' },
   'ScrollOfTeleportation.name': ['shattered', 'items.scrolls.scrollofteleportation.name'],
   'ScrollOfTeleportation.info': { own: '自译，未经母语者审校' },
   'ScrollOfTerror.name': ['shattered', 'items.scrolls.scrollofterror.name'],
   'ScrollOfTerror.flash': ['shattered', 'items.scrolls.scrollofterror.none'],
-  'ScrollOfTerror.one': ['shattered', 'items.scrolls.scrollofterror.one'],
+  'ScrollOfTerror.one': {
+    from: ['shattered', 'items.scrolls.scrollofterror.one'],
+    edits: [
+      [
+        'Skriftrullen avger en lysande blixt av rött ljus och %s flyr!',
+        'Skriftrullen avger en lysande blixt av rött ljus. Flyr: {name}!',
+      ],
+    ],
+    reason: '订正误译、语法、主角性别指代或措辞',
+  },
   'ScrollOfTerror.many': ['shattered', 'items.scrolls.scrollofterror.many'],
   'ScrollOfTerror.info': { own: '自译，未经母语者审校' },
   'ScrollOfUpgrade.looksBetter': { own: '自译，未经母语者审校' },

@@ -9,9 +9,9 @@ export default {
     examinePrompt: 'Välj en ruta att undersöka',
     label: 'Verktygsfält',
     wait: 'Vänta',
-    search: 'sök',
+    search: 'Sök',
     examine: 'Undersök',
-    inventory: 'Inventarier',
+    inventory: 'Packning',
   },
   QuickSlot: {
     selectItem: 'Välj ett föremål till snabbplatsen',

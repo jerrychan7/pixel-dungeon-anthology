@@ -7,7 +7,11 @@ export default {
   'Ring.identify': { own: '自译，未经母语者审校' },
   'Ring.unequipTitle': { own: '自译，未经母语者审校' },
   'Ring.unequipMessage': { own: '自译，未经母语者审校' },
-  'Ring.known': ['shattered', 'items.rings.ring.known'],
+  'Ring.known': {
+    from: ['shattered', 'items.rings.ring.known'],
+    edits: [['Det här är en %s', 'Det här är: {item}']],
+    reason: '订正误译、语法、主角性别指代或措辞',
+  },
   'Ring.tightens': { own: '自译，未经母语者审校' },
   'Ring.broken': { own: '自译，未经母语者审校' },
   'Ring.unknownName': { own: '自译，未经母语者审校' },

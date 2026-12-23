@@ -14,7 +14,7 @@ export default {
     gold1:
       "Hörru, människa! Vill'u göra lite nytta, va? Ta den här hackan och gräv fram lite _mörk guldmalm_ åt mig, _15 bitar_ borde räcka. Hur jag ska betala, menar'u? Din snikna...\nJa, ja, jag har inga pengar att betala med, men jag kan smida lite åt dig. Skatta dig lycklig, jag är den ende smeden här omkring.",
     blood1:
-      "Hörru, människa! Vill'u göra lite nytta, va? Ta den här hackan och _döda en fladdermus_ med den, jag behöver blodet på huvudet. Hur jag ska betala, menar'u? Din snikna...\nJa, ja, jag har inga pengar att betala med, men jag kan smida lite åt dig. Skatta dig lycklig, jag är den ende smeden här omkring.",
+      "Hörru, människa! Vill'u göra lite nytta, va? Ta den här hackan och _döda en fladdermus_ med den, jag behöver dess blod på hackan. Hur jag ska betala, menar'u? Din snikna...\nJa, ja, jag har inga pengar att betala med, men jag kan smida lite åt dig. Skatta dig lycklig, jag är den ende smeden här omkring.",
     noPickaxe: "Skojar'u? Var är min hacka?!",
     gold2: 'Mörk guldmalm. 15 bitar. Ärligt talat, är det så svårt?',
     blood2: 'Jag sa att jag behöver fladdermusblod på hackan. Raska på!',
@@ -52,7 +52,7 @@ export default {
     farewell: 'Adjö, äventyrare!',
   },
   Imp: {
-    name: 'ambitiös djävul',
+    name: 'ambitiös smådjävul',
     defenseVerb: 'undvek',
     desc: 'Smådjävlar är lägre demoner. De utmärker sig varken för styrka eller magisk begåvning, men de är ganska klipska och sällskapliga. Många smådjävlar lever hellre bland icke-demoner.',
     golems1:
@@ -70,7 +70,7 @@ export default {
   },
   ImpShopkeeper: {
     greetings: 'Hej, min vän!',
-    name: 'ambitiös djävul',
+    name: 'ambitiös smådjävul',
     desc: 'Smådjävlar är lägre demoner. De utmärker sig varken för styrka eller magisk begåvning. Men de är ganska klipska och sällskapliga, och många av dem lever och gör affärer hellre bland icke-demoner.',
   },
   MirrorImage: {
@@ -82,7 +82,7 @@ export default {
     notSleeping: 'Jag sover inte!',
     nonsense:
       'Vad är det? Jag har inte tid med sådant här nonsens, mitt rike kommer inte att regera sig självt!',
-    desc: 'Den här råttan är lite större än en vanlig pungråtta och har en liten krona på huvudet.',
+    desc: 'Den här råttan är lite större än en vanlig kloakråtta och har en liten krona på huvudet.',
   },
   Shopkeeper: {
     name: 'köpman',
@@ -90,11 +90,11 @@ export default {
   },
   Wandmaker: {
     name: 'gammal trollstavsmakare',
-    defenseVerb: 'absorberat',
+    defenseVerb: 'absorberade',
     desc: 'Denna gamle men pigge herre ser lite förvirrad ut. Han skyddas av en magisk sköld.',
     message:
       'Åh, jag ser att du har lyckats! Jag hoppas att det inte var för besvärligt. Som jag lovade kan du välja en av mina fina trollstavar.',
-    battle: 'Stridstrollstav',
+    battle: 'Trollstav för strid',
     nonBattle: 'Fredlig trollstav',
     farewell: 'Lycka till på ditt uppdrag, {hero}!',
     berry1:

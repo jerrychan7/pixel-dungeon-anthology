@@ -13,7 +13,11 @@ export default {
     reason: '拼写错误（matransion）',
   },
   'Food.info': ['shattered', 'items.food.food.desc'],
-  'FrozenCarpaccio.name': ['shattered', 'items.food.frozencarpaccio.name'],
+  'FrozenCarpaccio.name': {
+    from: ['shattered', 'items.food.frozencarpaccio.name'],
+    edits: [['Fryst carpaccio', 'fryst carpaccio']],
+    reason: '订正误译、语法、主角性别指代或措辞',
+  },
   'FrozenCarpaccio.invisible': ['shattered', 'items.food.frozencarpaccio.invis'],
   'FrozenCarpaccio.harden': ['shattered', 'items.food.frozencarpaccio.hard'],
   'FrozenCarpaccio.refresh': {

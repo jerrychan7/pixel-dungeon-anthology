@@ -12,7 +12,16 @@ export default {
   'Earthroot.desc': { own: '自译，未经母语者审校' },
   'EarthrootArmor.name': ['shattered', 'plants.earthroot$armor.name'],
   'Fadeleaf.name': ['shattered', 'plants.fadeleaf.name'],
-  'Fadeleaf.desc': ['shattered', 'plants.fadeleaf.desc'],
+  'Fadeleaf.desc': {
+    from: ['shattered', 'plants.fadeleaf.desc'],
+    edits: [
+      [
+        'Alla varelser som rör ett flyktlöv teleporteras till en slumpmässig plats på den aktuella nivån.',
+        'Alla varelser som rör ett flyktlöv teleporteras till en slumpmässig plats på den aktuella våningen.',
+      ],
+    ],
+    reason: '英文 level 指楼层，原译作“等级”（nivå）',
+  },
   'Firebloom.name': ['shattered', 'plants.firebloom.name'],
   'Firebloom.desc': ['shattered', 'plants.firebloom.desc'],
   'Icecap.name': ['shattered', 'plants.icecap.name'],
