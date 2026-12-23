@@ -5,6 +5,7 @@
  */
 import { render } from '@solidjs/web';
 import App from './App';
+import { applyLanguage } from './apply-language';
 import { appSettings } from './app-settings';
 import { startAudio } from './audio';
 import { keepTextSharp } from './snap-text';
@@ -14,6 +15,12 @@ import { watchDensity } from './watch-density';
 const root = document.querySelector('#app');
 if (!root) throw new Error('页面里找不到 #app 容器');
 
+// 要在画任何文字之前定语言。
+const search = applyLanguage(window.location.search, appSettings, document.documentElement);
+if (search !== null) {
+  const { pathname, hash } = window.location;
+  window.history.replaceState(window.history.state, '', `${pathname}${search}${hash}`);
+}
 // 声音整个页面只接一次。要先读设置，再决定放不放。
 startAudio(window, document, appSettings);
 keepTextSharp();

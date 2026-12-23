@@ -2,6 +2,7 @@
 // 打开时 frame 给 'tab-set'。认识的点开说明，不认识的点了没有反应。
 // 对应 [WndCatalogus.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndCatalogus.java#txtTitle,list,items,item,identified,sprite,label,createChildren,layout)。
 
+import { t } from '@ui/windows/i18n';
 import type { CatalogueEntry } from '@logic/queries/windows';
 import { createSignal, For, Show } from 'solid-js';
 import { ItemIcon } from '../widgets/ItemIcon';
@@ -60,18 +61,18 @@ export function WndCatalogus(props: {
   );
   return (
     <Tabs
-      label="Catalogus"
-      tabs={[{ label: 'Potions' }, { label: 'Scrolls' }]}
+      label={t('WndCatalogus.title')}
+      tabs={[{ label: t('WndCatalogus.potions') }, { label: t('WndCatalogus.scrolls') }]}
       selected={tab()}
       onSelect={(index) => {
         lastShown = index;
         setTab(index);
       }}
     >
-      <h2 class="pd-title pd-centered">Catalogus</h2>
+      <h2 class="pd-title pd-centered">{t('WndCatalogus.title')}</h2>
       {/* 换页时整个列表重建，滚动回到顶上。 */}
-      <Show when={tab() === 0} fallback={list(props.scrolls, 'Scrolls')}>
-        {list(props.potions, 'Potions')}
+      <Show when={tab() === 0} fallback={list(props.scrolls, t('WndCatalogus.scrolls'))}>
+        {list(props.potions, t('WndCatalogus.potions'))}
       </Show>
     </Tabs>
   );

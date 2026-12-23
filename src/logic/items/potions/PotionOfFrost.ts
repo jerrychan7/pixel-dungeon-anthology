@@ -1,5 +1,6 @@
 // 对应 [PotionOfFrost.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/potions/PotionOfFrost.java#PotionOfFrost,DISTANCE,shatter,desc,price)。
 
+import { t } from '@logic/items/potions/i18n';
 import { Assets } from '@content/Assets';
 import { Fire } from '@logic/actors/blobs/Fire';
 import { Freezing } from '@logic/actors/blobs/Freezing';
@@ -13,10 +14,13 @@ import { BArray } from '@shared/BArray';
 
 const DISTANCE = 2;
 
+// 放在模块里，同一种药水的两个对象拿到同一个函数，逐字段比较时才相等。
+const NAME = () => t('PotionOfFrost.name');
+
 export class PotionOfFrost extends Potion {
   constructor() {
     super();
-    this.nameValue = 'Potion of Frost';
+    this.nameText = NAME;
   }
 
   override shatter(cell: number): void {
@@ -41,10 +45,7 @@ export class PotionOfFrost extends Potion {
   }
 
   override desc(): string {
-    return (
-      'Upon exposure to open air, this chemical will evaporate into a freezing cloud, causing ' +
-      'any creature that contacts it to be frozen in place, unable to act and move.'
-    );
+    return t('PotionOfFrost.desc');
   }
 
   override price(): number {

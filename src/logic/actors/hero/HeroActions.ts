@@ -1,6 +1,7 @@
 // 对应 [Hero.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/hero/Hero.java#handle,actMove,actInteract,actBuy,actCook,actPickUp,actOpenChest,actUnlock,actDescend,actAscend,actAttack,TXT_LEAVE,TXT_SOMETHING_ELSE,TXT_LOCKED_CHEST,TXT_LOCKED_DOOR)，
 // 和 act 里按动作的种类分派的部分。原版的私有方法写成以英雄为第一个参数的函数。
 
+import { t } from '@logic/actors/hero/i18n';
 import type { Hero } from '@logic/actors/hero/Hero';
 import type { HeroAction } from '@logic/actors/hero/HeroAction';
 import type { Heap } from '@logic/items/Heap';
@@ -48,9 +49,6 @@ import { ResultDescriptions } from '@content/ResultDescriptions';
 import { at } from '@shared/at';
 
 const TXT_LEAVE = 'One does not simply leave Pixel Dungeon.';
-
-// 和 Hero.TXT_YOU_NOW_HAVE 相同。Hero.ts 导入这个文件，这里不反过来导入它。
-const TXT_YOU_NOW_HAVE = 'You now have %s';
 
 const TXT_SOMETHING_ELSE = 'There is something else here';
 const TXT_LOCKED_CHEST = "This chest is locked and you don't have matching key";
@@ -178,9 +176,9 @@ function actPickUp(hero: Hero, action: HeroActionPickUp): boolean {
     // 露珠自己会报告。
     if (!(item instanceof Dewdrop)) {
       if (isImportant(item)) {
-        GLog.p(TXT_YOU_NOW_HAVE, item.name());
+        GLog.p(t('Hero.youNowHave', { item: item.name() }));
       } else {
-        GLog.i(TXT_YOU_NOW_HAVE, item.name());
+        GLog.i(t('Hero.youNowHave', { item: item.name() }));
       }
     }
 

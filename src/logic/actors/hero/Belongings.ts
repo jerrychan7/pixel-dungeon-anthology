@@ -1,6 +1,7 @@
 // 对应 [Belongings.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/hero/Belongings.java#Belongings,BACKPACK_SIZE,owner,backpack,weapon,armor,ring1,ring2,WEAPON,ARMOR,RING1,RING2,storeInBundle,restoreFromBundle,getItem,getKey,countIronKeys,identify,observe,uncurseEquipped,randomUnequipped,resurrect,charge,discharge,iterator,ItemIterator,index,backpackIterator,equipped,backpackIndex,hasNext,next)。
 // 原版的 ItemIterator 写成生成器方法；它的 remove 没有代码用到，不移植。
 
+import { t } from '@logic/actors/hero/i18n';
 import type { Hero } from '@logic/actors/hero/Hero';
 import type { Bundle } from '@logic/Bundlable';
 import { Badges } from '@logic/Badges';
@@ -21,11 +22,13 @@ const ARMOR = 'armor';
 const RING1 = 'ring1';
 const RING2 = 'ring2';
 
+const BACKPACK_NAME = () => t('Backpack.name');
+
 // 主背包。原版是 Bag 的匿名子类。它往英雄的容器里直接写，不单独存成一个对象，所以不用登记编号。
 class Backpack extends Bag {
   constructor(owner: Hero) {
     super();
-    this.nameValue = 'backpack';
+    this.nameText = BACKPACK_NAME;
     this.size = Belongings.BACKPACK_SIZE;
     this.owner = owner;
   }

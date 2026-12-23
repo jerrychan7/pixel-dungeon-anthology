@@ -1,5 +1,6 @@
 // 对应 [PotionOfHealing.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/potions/PotionOfHealing.java#PotionOfHealing,apply,heal,desc,price)。
 
+import { t } from '@logic/items/potions/i18n';
 import type { Hero } from '@logic/actors/hero/Hero';
 import { Bleeding } from '@logic/actors/buffs/Bleeding';
 import { Buff } from '@logic/actors/buffs/Buff';
@@ -10,10 +11,13 @@ import { Dungeon } from '@logic/Dungeon';
 import { GLog } from '@logic/GLog';
 import { Potion } from '@logic/items/potions/Potion';
 
+// 放在模块里，同一种药水的两个对象拿到同一个函数，逐字段比较时才相等。
+const NAME = () => t('PotionOfHealing.name');
+
 export class PotionOfHealing extends Potion {
   constructor() {
     super();
-    this.nameValue = 'Potion of Healing';
+    this.nameText = NAME;
   }
 
   protected override isBeneficial(): boolean {
@@ -23,7 +27,7 @@ export class PotionOfHealing extends Potion {
   protected override apply(_hero: Hero): void {
     this.setKnown();
     PotionOfHealing.heal(Dungeon.hero);
-    GLog.p('Your wounds heal completely.');
+    GLog.p(t('PotionOfHealing.apply'));
   }
 
   static heal(hero: Hero): void {
@@ -37,7 +41,7 @@ export class PotionOfHealing extends Potion {
   }
 
   override desc(): string {
-    return 'An elixir that will instantly return you to full health and cure poison.';
+    return t('PotionOfHealing.desc');
   }
 
   override price(): number {

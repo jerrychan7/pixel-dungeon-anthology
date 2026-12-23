@@ -1,5 +1,6 @@
 // 对应 [Pickaxe.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/quest/Pickaxe.java#Pickaxe,AC_MINE,TIME_TO_MINE,TXT_NO_VEIN,BLOODY,bloodStained,min,max,actions,execute,isUpgradable,isIdentified,proc,BLOODSTAINED,storeInBundle,restoreFromBundle,glowing,info)。
 
+import { t as heroText } from '@logic/actors/hero/i18n';
 import type { Char } from '@logic/actors/Char';
 import type { Bundle } from '@logic/Bundlable';
 import type { Glowing } from '@logic/items/Item';
@@ -98,7 +99,7 @@ export class Pickaxe extends Weapon {
     // 收进背包时又花一次捡东西的时间，放不下时没有。
     const gold = new DarkGold();
     if (gold.doPickUp(Dungeon.hero)) {
-      GLog.i(Hero.TXT_YOU_NOW_HAVE, gold.name());
+      GLog.i(heroText('Hero.youNowHave', { item: gold.name() }));
     } else {
       Dungeon.level.drop(gold, hero.pos).dropped();
     }

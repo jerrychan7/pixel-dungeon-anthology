@@ -15,6 +15,7 @@ const ZOOM = 'zoom';
 const MUSIC = 'music';
 const SOUND_FX = 'soundfx';
 const BRIGHTNESS = 'brightness';
+const LANGUAGE = 'language';
 
 /** store 是 null 时只存在内存里。 */
 export function createSettings(store: Store | null) {
@@ -53,6 +54,11 @@ export function createSettings(store: Store | null) {
     return Number.isInteger(value) ? value : 0;
   };
   return {
+    /** 界面语言，没存过时是 null。改了以后刷新页面生效。 */
+    language: (): string | null => get(LANGUAGE),
+    setLanguage: (value: string): void => {
+      put(LANGUAGE, value);
+    },
     /** 没存过时是 null。 */
     lastClass: (): string | null => get(LAST_CLASS),
     setLastClass: (heroClass: string): void => {

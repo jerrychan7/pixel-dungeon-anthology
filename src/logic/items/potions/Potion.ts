@@ -1,10 +1,11 @@
 // 对应 [Potion.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/potions/Potion.java#Potion,AC_DRINK,TXT_HARMFUL,TXT_BENEFICIAL,TXT_YES,TXT_NO,TXT_R_U_SURE_DRINK,TXT_R_U_SURE_THROW,TIME_TO_DRINK,potions,handler,color,initColors,save,restore,actions,execute,doThrow,drink,onThrow,apply,shatter,isKnown,setKnown,identify,name,info,isIdentified,isUpgradable,getKnown,getUnknown,allKnown,splash,price)。
 // 原版的外观名字和图两张表在 src/content/item-looks.ts，参加分配的类由 register 收下。
 
+import { t } from '@logic/items/potions/i18n';
 import type { Hero } from '@logic/actors/hero/Hero';
 import type { Bundle } from '@logic/Bundlable';
 import { Assets } from '@content/Assets';
-import { potionLooks } from '@content/item-looks';
+import { potionLooks, type PotionColor } from '@content/item-looks';
 import { ItemCategory } from '@content/ItemCategory';
 import { Badges } from '@logic/Badges';
 import { Dungeon } from '@logic/Dungeon';
@@ -19,14 +20,10 @@ import { onReset } from '@logic/reset';
 import { at, present } from '@shared/at';
 import { NotRegisteredError } from '@shared/NotRegisteredError';
 
-const TXT_HARMFUL = 'Harmful potion!';
-const TXT_BENEFICIAL = 'Beneficial potion';
-const TXT_YES = "Yes, I know what I'm doing";
-const TXT_NO = 'No, I changed my mind';
-const TXT_R_U_SURE_DRINK =
-  'Are you sure you want to drink it? In most cases you should throw such potions at your enemies.';
-const TXT_R_U_SURE_THROW =
-  'Are you sure you want to throw it? In most cases it makes sense to drink it.';
+// 外观标识存进存档，不能改。读档时用它核对。
+function isPotionColor(label: string): label is PotionColor {
+  return potionLooks.some((look) => look.label === label);
+}
 
 const TIME_TO_DRINK = 1;
 
@@ -60,7 +57,7 @@ function newHandler(bundle: Bundle | null): ItemStatusHandler<Potion> {
 export abstract class Potion extends Item {
   static readonly AC_DRINK = 'DRINK';
 
-  private readonly colorValue: string;
+  private readonly appearance: PotionColor;
 
   override stackable = true;
   override defaultAction: string | null = Potion.AC_DRINK;
@@ -90,7 +87,11 @@ export abstract class Potion extends Item {
   constructor() {
     super();
     this.imageValue = handler().image(this);
-    this.colorValue = handler().label(this);
+    const label = handler().label(this);
+    if (!isPotionColor(label)) {
+      throw new RangeError(`Potion：没有「${label}」这种外观。`);
+    }
+    this.appearance = label;
   }
 
   override category(): ItemCategory {
@@ -117,7 +118,11 @@ export abstract class Potion extends Item {
     if (action === Potion.AC_DRINK) {
       if (this.isKnown() && this.isHarmful()) {
         askOptions(
-          { title: TXT_HARMFUL, text: TXT_R_U_SURE_DRINK, options: [TXT_YES, TXT_NO] },
+          {
+            title: t('Potion.harmfulTitle'),
+            text: t('Potion.sureDrink'),
+            options: [t('Potion.yes'), t('Potion.no')],
+          },
           (index) => {
             if (index === 0) {
               this.drink(hero);
@@ -135,7 +140,11 @@ export abstract class Potion extends Item {
   override doThrow(hero: Hero): void {
     if (this.isKnown() && this.isBeneficial()) {
       askOptions(
-        { title: TXT_BENEFICIAL, text: TXT_R_U_SURE_THROW, options: [TXT_YES, TXT_NO] },
+        {
+          title: t('Potion.beneficialTitle'),
+          text: t('Potion.sureThrow'),
+          options: [t('Potion.yes'), t('Potion.no')],
+        },
         (index) => {
           if (index === 0) {
             super.doThrow(hero);
@@ -176,7 +185,7 @@ export abstract class Potion extends Item {
 
   shatter(cell: number): void {
     if (at(Dungeon.visible, cell)) {
-      GLog.i(`The flask shatters and ${this.color()} liquid splashes harmlessly`);
+      GLog.i(t('Potion.shatter', { color: this.color() }));
       notify({ kind: 'sound', name: Assets.SND_SHATTER });
       this.splash(cell);
     }
@@ -200,19 +209,17 @@ export abstract class Potion extends Item {
     return this;
   }
 
+  // 当前语言的颜色名。
   protected color(): string {
-    return this.colorValue;
+    return t(`Potion.colors.${this.appearance}`);
   }
 
   override name(): string {
-    return this.isKnown() ? this.nameValue : `${this.colorValue} potion`;
+    return this.isKnown() ? this.trueName() : t('Potion.unknownName', { color: this.color() });
   }
 
   override info(): string {
-    return this.isKnown()
-      ? this.desc()
-      : `This flask contains a swirling ${this.colorValue} liquid. ` +
-          'Who knows what it will do when drunk or thrown?';
+    return this.isKnown() ? this.desc() : t('Potion.unknownInfo', { color: this.color() });
   }
 
   override isIdentified(): boolean {

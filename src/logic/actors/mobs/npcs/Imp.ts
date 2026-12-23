@@ -1,5 +1,6 @@
 // 对应 [Imp.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/npcs/Imp.java#Imp,TXT_GOLEMS1,TXT_MONKS1,TXT_GOLEMS2,TXT_MONKS2,TXT_CYA,TXT_HEY,seenBefore,act,defenseSkill,defenseVerb,damage,add,reset,interact,tell,flee,description,Quest,alternative,spawned,given,completed,reward,NODE,ALTERNATIVE,SPAWNED,GIVEN,COMPLETED,REWARD,storeInBundle,restoreFromBundle,spawn,process,complete,isCompleted)和 [WndImp.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndImp.java#TXT_MESSAGE,TXT_REWARD,WndImp,takeReward) 里领奖的规则。
 
+import { t as heroText } from '@logic/actors/hero/i18n';
 import type { Buff } from '@logic/actors/buffs/Buff';
 import type { Char } from '@logic/actors/Char';
 import type { Mob } from '@logic/actors/mobs/Mob';
@@ -52,9 +53,6 @@ const TXT_MESSAGE =
   "Regarding your reward, I don't have cash with me right now, but I have something better for you. " +
   "This is my family heirloom ring: my granddad took it off a dead paladin's finger.";
 const TXT_REWARD = 'Take the ring';
-
-// 和 Hero.TXT_YOU_NOW_HAVE 相同。
-const TXT_YOU_NOW_HAVE = 'You now have %s';
 
 const NODE = 'demon';
 
@@ -301,7 +299,7 @@ export class ImpQuest {
 
     reward.identify();
     if (reward.doPickUp(Dungeon.hero)) {
-      GLog.i(TXT_YOU_NOW_HAVE, reward.name());
+      GLog.i(heroText('Hero.youNowHave', { item: reward.name() }));
     } else {
       Dungeon.level.drop(reward, imp.pos).dropped();
     }

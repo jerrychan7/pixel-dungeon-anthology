@@ -1,6 +1,8 @@
 // 对应 [WndItem.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndItem.java#WndItem,BUTTON_WIDTH,BUTTON_HEIGHT,GAP,WIDTH)。
 // 点动作只发回调：先收起这个窗口和背包窗口、再调用 useItem，由打开窗口的地方做。
 
+import { t } from '@ui/windows/i18n';
+import { actionLabel } from '../action-label';
 import type { ItemDetails } from '@logic/queries/item-view';
 import { For, Show } from 'solid-js';
 import { Button } from '../widgets/Button';
@@ -21,7 +23,7 @@ export function WndItem(props: {
         title={props.details.title}
         tone={props.details.titleTone}
         health={props.details.item.durability}
-        healthLabel="Durability"
+        healthLabel={t('WndItem.durability')}
       />
       <HighlightedText text={props.details.info} />
       <Show when={props.onAction !== undefined && props.details.actions.length > 0}>
@@ -34,7 +36,7 @@ export function WndItem(props: {
                   props.onAction?.(action);
                 }}
               >
-                {action}
+                {actionLabel(action)}
               </Button>
             )}
           </For>

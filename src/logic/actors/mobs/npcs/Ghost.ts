@@ -2,6 +2,7 @@
 // 原版的 QuestHandler 是抽象类，三个任务各是一个匿名子类；这里每个任务一个 interact 函数。提前加载声音由画面做。
 // 对应 [WndSadGhost.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndSadGhost.java#ghost,questItem)。
 
+import { t as heroText } from '@logic/actors/hero/i18n';
 import type { Buff } from '@logic/actors/buffs/Buff';
 import type { Char } from '@logic/actors/Char';
 import type { Mob } from '@logic/actors/mobs/Mob';
@@ -36,9 +37,6 @@ import { present } from '@shared/at';
 import { Utils } from '@shared/Utils';
 
 const IMMUNITIES = classSet(() => [Paralysis, Roots]);
-
-// 和 Hero.TXT_YOU_NOW_HAVE 相同。
-const TXT_YOU_NOW_HAVE = 'You now have %s';
 
 export class Ghost extends NPC {
   constructor() {
@@ -465,7 +463,7 @@ export class GhostQuest {
       '幽灵任务的奖励',
     );
     if (reward.doPickUp(Dungeon.hero)) {
-      GLog.i(TXT_YOU_NOW_HAVE, reward.name());
+      GLog.i(heroText('Hero.youNowHave', { item: reward.name() }));
     } else {
       Dungeon.level.drop(reward, ghost.pos).dropped();
     }

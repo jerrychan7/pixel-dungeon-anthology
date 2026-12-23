@@ -2,6 +2,7 @@
 // 原版的内部类 Quest 在这里叫 WandmakerQuest，Quest.Type 叫 WandmakerQuestType。
 // 对应 [WndWandmaker.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndWandmaker.java#wandmaker,questItem)。
 
+import { t as heroText } from '@logic/actors/hero/i18n';
 import type { Buff } from '@logic/actors/buffs/Buff';
 import type { Bundle } from '@logic/Bundlable';
 import type { Char } from '@logic/actors/Char';
@@ -10,7 +11,6 @@ import type { Item } from '@logic/items/Item';
 import type { PrisonLevel } from '@logic/levels/PrisonLevel';
 import type { Room } from '@logic/levels/Room';
 import { Actor } from '@logic/actors/Actor';
-import { Hero } from '@logic/actors/hero/Hero';
 import { NPC } from '@logic/actors/mobs/npcs/NPC';
 import { Dungeon } from '@logic/Dungeon';
 import { GLog } from '@logic/GLog';
@@ -290,7 +290,7 @@ export class WandmakerQuest {
     );
     reward.identify();
     if (reward.doPickUp(hero)) {
-      GLog.i(Hero.TXT_YOU_NOW_HAVE, reward.name());
+      GLog.i(heroText('Hero.youNowHave', { item: reward.name() }));
     } else {
       Dungeon.level.drop(reward, wandmaker.pos).dropped();
     }

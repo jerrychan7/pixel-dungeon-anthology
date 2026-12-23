@@ -1,5 +1,6 @@
 // 对应 [PotionOfPurity.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/potions/PotionOfPurity.java#PotionOfPurity,TXT_FRESHNESS,TXT_NO_SMELL,DISTANCE,shatter,apply,desc,price)。
 
+import { t } from '@logic/items/potions/i18n';
 import type { Blob } from '@logic/actors/blobs/Blob';
 import type { Hero } from '@logic/actors/hero/Hero';
 import { Assets } from '@content/Assets';
@@ -16,15 +17,15 @@ import { PathFinder } from '@logic/PathFinder';
 import { at } from '@shared/at';
 import { BArray } from '@shared/BArray';
 
-const TXT_FRESHNESS = 'You feel uncommon freshness in the air.';
-const TXT_NO_SMELL = "You've stopped sensing any smells!";
-
 const DISTANCE = 2;
+
+// 放在模块里，同一种药水的两个对象拿到同一个函数，逐字段比较时才相等。
+const NAME = () => t('PotionOfPurity.name');
 
 export class PotionOfPurity extends Potion {
   constructor() {
     super();
-    this.nameValue = 'Potion of Purification';
+    this.nameText = NAME;
   }
 
   override shatter(cell: number): void {
@@ -43,13 +44,13 @@ export class PotionOfPurity extends Potion {
       this.setKnown();
 
       if (heroAffected) {
-        GLog.p(TXT_FRESHNESS);
+        GLog.p(t('PotionOfPurity.freshness'));
       }
     } else {
       super.shatter(cell);
 
       if (heroAffected) {
-        GLog.i(TXT_FRESHNESS);
+        GLog.i(t('PotionOfPurity.freshness'));
         this.setKnown();
       }
     }
@@ -91,16 +92,13 @@ export class PotionOfPurity extends Potion {
   }
 
   protected override apply(hero: Hero): void {
-    GLog.w(TXT_NO_SMELL);
+    GLog.w(t('PotionOfPurity.noSmell'));
     Buff.prolong(hero, GasesImmunity, GasesImmunity.DURATION);
     this.setKnown();
   }
 
   override desc(): string {
-    return (
-      'This reagent will quickly neutralize all harmful gases in the area of effect. ' +
-      'Drinking it will give you a temporary immunity to such gases.'
-    );
+    return t('PotionOfPurity.desc');
   }
 
   override price(): number {

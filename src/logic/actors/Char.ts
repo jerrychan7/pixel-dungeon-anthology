@@ -92,7 +92,18 @@ export abstract class Char extends Actor implements SpriteOwner {
   // null 表示还没有登过场。造过以后一直留着。
   spriteOrNull: CharSprite | null = null;
 
-  name = 'mob';
+  // 迁移期间两种写法并存：子类赋给 name 的旧写法照常可用；设了 nameText 的在读的时候调用它取词。全部迁完以后删掉旧字段和写入器。
+  private nameValue = 'mob';
+  protected nameText: (() => string) | null = null;
+
+  get name(): string {
+    return this.nameText === null ? this.nameValue : this.nameText();
+  }
+
+  set name(value: string) {
+    this.nameValue = value;
+    this.nameText = null;
+  }
 
   HT = 0;
   HP = 0;

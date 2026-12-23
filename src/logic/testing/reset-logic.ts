@@ -1,6 +1,7 @@
 // 每个逻辑测试开始前调用，把逻辑恢复成刚启动时的样子，见 [测试](/docs/architecture/logic-core.md#测试)。
 // 各个文件自己的状态由那个文件用 onReset 登记怎样恢复，这里不用跟着改。
 
+import { setLanguage } from '@shared/i18n';
 import type { Bundle as StoredBundle } from '@logic/Bundlable';
 import type { GameOutput, SaveFiles } from '@logic/outside';
 import { connect } from '@logic/outside';
@@ -71,6 +72,8 @@ class MemoryFiles implements SaveFiles {
 
 export function resetLogic({ seed, output, hour = 12 }: LogicSetup): void {
   resetAll();
+  // 语言也是一局之外的全局状态，每个测试从英文开始。
+  setLanguage('en');
   connect({
     random: new Random(seeded(seed)),
     clock: { now: () => 0, hour: () => hour },

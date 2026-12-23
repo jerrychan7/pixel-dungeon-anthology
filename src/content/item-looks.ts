@@ -53,7 +53,7 @@ export const scrollLooks: readonly UnknownLook[] = [
   { label: 'TIWAZ', image: ItemSpriteSheet.SCROLL_TIWAZ },
 ];
 
-export const potionLooks: readonly UnknownLook[] = [
+export const potionLooks = [
   { label: 'turquoise', image: ItemSpriteSheet.POTION_TURQUOISE },
   { label: 'crimson', image: ItemSpriteSheet.POTION_CRIMSON },
   { label: 'azure', image: ItemSpriteSheet.POTION_AZURE },
@@ -66,4 +66,7 @@ export const potionLooks: readonly UnknownLook[] = [
   { label: 'bistre', image: ItemSpriteSheet.POTION_BISTRE },
   { label: 'indigo', image: ItemSpriteSheet.POTION_INDIGO },
   { label: 'silver', image: ItemSpriteSheet.POTION_SILVER },
-];
+] as const satisfies readonly UnknownLook[];
+
+/** 药水外观的标识。存进存档，不能改。 */
+export type PotionColor = (typeof potionLooks)[number]['label'];

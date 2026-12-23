@@ -2,6 +2,7 @@
 // 拆出去的部分：玩家的操作和各种动作在 HeroActions.ts，搜索在 HeroSearch.ts，死亡和复活在 HeroDeath.ts。
 // 字段和方法同名的，字段加 Value；ready 反过来，字段保留原名，方法叫 becomeReady。原版的 next 只是调用父类的，不用再写。
 
+import { t } from '@logic/actors/hero/i18n';
 import type { HeroAction } from '@logic/actors/hero/HeroAction';
 import type { Mob } from '@logic/actors/mobs/Mob';
 import type { Bundle } from '@logic/Bundlable';
@@ -68,9 +69,6 @@ import { Assets } from '@content/Assets';
 import { at, present } from '@shared/at';
 
 const TXT_LEVEL_UP = 'level up!';
-const TXT_NEW_LEVEL =
-  'Welcome to level %d! Now you are healthier and more focused. ' +
-  "It's easier for you to hit enemies and dodge their attacks.";
 
 const TXT_WAIT = '...';
 
@@ -132,8 +130,6 @@ function reportFor(buff: Buff): { readonly text: string; readonly interrupts: bo
 }
 
 export class Hero extends Char {
-  static readonly TXT_YOU_NOW_HAVE = 'You now have %s';
-
   static readonly STARTING_STR = 10;
 
   heroClass: HeroClass = HeroClass.ROGUE;
@@ -603,7 +599,7 @@ export class Hero extends Char {
     }
 
     if (levelUp) {
-      GLog.p(TXT_NEW_LEVEL, this.lvl);
+      GLog.p(t('Hero.newLevel', { level: this.lvl }));
       this.sprite.showStatus('positive', TXT_LEVEL_UP);
       notify({ kind: 'sound', name: Assets.SND_LEVELUP });
 

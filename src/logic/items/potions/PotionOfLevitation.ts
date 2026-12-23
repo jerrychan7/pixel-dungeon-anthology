@@ -1,15 +1,19 @@
 // 对应 [PotionOfLevitation.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/potions/PotionOfLevitation.java#PotionOfLevitation,apply,desc,price)。
 
+import { t } from '@logic/items/potions/i18n';
 import type { Hero } from '@logic/actors/hero/Hero';
 import { Buff } from '@logic/actors/buffs/Buff';
 import { Levitation } from '@logic/actors/buffs/Levitation';
 import { GLog } from '@logic/GLog';
 import { Potion } from '@logic/items/potions/Potion';
 
+// 放在模块里，同一种药水的两个对象拿到同一个函数，逐字段比较时才相等。
+const NAME = () => t('PotionOfLevitation.name');
+
 export class PotionOfLevitation extends Potion {
   constructor() {
     super();
-    this.nameValue = 'Potion of Levitation';
+    this.nameText = NAME;
   }
 
   protected override isBeneficial(): boolean {
@@ -19,15 +23,11 @@ export class PotionOfLevitation extends Potion {
   protected override apply(hero: Hero): void {
     this.setKnown();
     Buff.affect(hero, Levitation, Levitation.DURATION);
-    GLog.i('You float into the air!');
+    GLog.i(t('PotionOfLevitation.apply'));
   }
 
   override desc(): string {
-    return (
-      'Drinking this curious liquid will cause you to hover in the air, ' +
-      'able to drift effortlessly over traps. Flames and gases ' +
-      'fill the air, however, and cannot be bypassed while airborne.'
-    );
+    return t('PotionOfLevitation.desc');
   }
 
   override price(): number {

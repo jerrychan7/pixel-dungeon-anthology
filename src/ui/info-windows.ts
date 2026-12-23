@@ -3,6 +3,7 @@
 // 对应 [WndCatalogus.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndCatalogus.java#onClick:190-197)、
 // 对应 [Toolbar.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/Toolbar.java#informer)。
 
+import { t as windowText } from '@ui/windows/i18n';
 import type { GameQueries } from '@logic/GameQueries';
 import type { CatalogueEntry } from '@logic/queries/windows';
 import type { WindowData } from './game-session';
@@ -40,7 +41,7 @@ export function createInfoWindows<C>(stack: WindowStack<C>, deps: InfoDeps<C>) {
 
   const catalogue = (): void => {
     open(
-      'Catalogus',
+      windowText('WndCatalogus.title'),
       {
         kind: 'catalogue',
         potions: queries.catalogue('potions'),

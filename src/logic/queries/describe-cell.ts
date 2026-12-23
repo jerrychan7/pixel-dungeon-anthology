@@ -2,6 +2,8 @@
 // 对应 [Toolbar.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/Toolbar.java#informer)（打开窗口的次序）、[WndInfoCell.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndInfoCell.java#WndInfoCell,TXT_NOTHING)、[WndInfoMob.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndInfoMob.java#desc,MobTitle)、[WndInfoItem.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndInfoItem.java#WndInfoItem,fillFields)、[WndInfoPlant.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndInfoPlant.java#WndInfoPlant)、[WndTradeItem.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndTradeItem.java#createDescription)。
 // 对应 [WndInfoItem.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndInfoItem.java#TXT_CHEST,TXT_LOCKED_CHEST,TXT_CRYSTAL_CHEST,TXT_TOMB,TXT_SKELETON,TXT_WONT_KNOW,TXT_NEED_KEY,TXT_INSIDE,TXT_OWNER,TXT_REMAINS)。
 
+import { t } from '@logic/queries/i18n';
+import { indefinite } from '@shared/i18n';
 import type { Mob } from '@logic/actors/mobs/Mob';
 import type { CharLook, ItemLook } from '@logic/GameEvent';
 import type { Heap } from '@logic/items/Heap';
@@ -25,7 +27,6 @@ const TXT_SALE = 'FOR SALE: %s - %dg';
 
 const TXT_WONT_KNOW = "You won't know what's inside until you open it!";
 const TXT_NEED_KEY = `${TXT_WONT_KNOW} But to open it you need a golden key.`;
-const TXT_INSIDE = 'You can see %s inside, but to open the chest you need a golden key.';
 const TXT_OWNER =
   'This ancient tomb may contain something useful, ' +
   'but its owner will most certainly object to checking.';
@@ -120,7 +121,10 @@ function containerTexts(heap: Heap): readonly [title: string, text: string] {
       return ['Skeletal remains', TXT_REMAINS];
     case HeapType.CRYSTAL_CHEST: {
       const item = present(heap.peek(), '水晶箱里的物品');
-      return ['Crystal chest', Utils.format(TXT_INSIDE, Utils.indefinite(item.name()))];
+      return [
+        t('describeCell.crystalChest'),
+        t('describeCell.inside', { item: indefinite(item.name()) }),
+      ];
     }
     case HeapType.LOCKED_CHEST:
     case HeapType.HEAP:

@@ -1,5 +1,6 @@
 // 对应 [PotionOfMindVision.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/potions/PotionOfMindVision.java#PotionOfMindVision,apply,desc,price)。
 
+import { t } from '@logic/items/potions/i18n';
 import type { Hero } from '@logic/actors/hero/Hero';
 import { Buff } from '@logic/actors/buffs/Buff';
 import { MindVision } from '@logic/actors/buffs/MindVision';
@@ -7,10 +8,13 @@ import { Dungeon } from '@logic/Dungeon';
 import { GLog } from '@logic/GLog';
 import { Potion } from '@logic/items/potions/Potion';
 
+// 放在模块里，同一种药水的两个对象拿到同一个函数，逐字段比较时才相等。
+const NAME = () => t('PotionOfMindVision.name');
+
 export class PotionOfMindVision extends Potion {
   constructor() {
     super();
-    this.nameValue = 'Potion of Mind Vision';
+    this.nameText = NAME;
   }
 
   protected override isBeneficial(): boolean {
@@ -23,18 +27,14 @@ export class PotionOfMindVision extends Potion {
     Dungeon.observe();
 
     if (Dungeon.level.mobs.size > 0) {
-      GLog.i("You can somehow feel the presence of other creatures' minds!");
+      GLog.i(t('PotionOfMindVision.others'));
     } else {
-      GLog.i('You can somehow tell that you are alone on this level at the moment.');
+      GLog.i(t('PotionOfMindVision.alone'));
     }
   }
 
   override desc(): string {
-    return (
-      'After drinking this, your mind will become attuned to the psychic signature ' +
-      'of distant creatures, enabling you to sense biological presences through walls. ' +
-      'Also this potion will permit you to see through nearby walls and doors.'
-    );
+    return t('PotionOfMindVision.desc');
   }
 
   override price(): number {

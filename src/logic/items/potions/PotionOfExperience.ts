@@ -1,12 +1,16 @@
 // 对应 [PotionOfExperience.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/potions/PotionOfExperience.java#PotionOfExperience,apply,desc,price)。
 
+import { t } from '@logic/items/potions/i18n';
 import type { Hero } from '@logic/actors/hero/Hero';
 import { Potion } from '@logic/items/potions/Potion';
+
+// 放在模块里，同一种药水的两个对象拿到同一个函数，逐字段比较时才相等。
+const NAME = () => t('PotionOfExperience.name');
 
 export class PotionOfExperience extends Potion {
   constructor() {
     super();
-    this.nameValue = 'Potion of Experience';
+    this.nameText = NAME;
   }
 
   protected override isBeneficial(): boolean {
@@ -19,10 +23,7 @@ export class PotionOfExperience extends Potion {
   }
 
   override desc(): string {
-    return (
-      'The storied experiences of multitudes of battles reduced to liquid form, ' +
-      'this draught will instantly raise your experience level.'
-    );
+    return t('PotionOfExperience.desc');
   }
 
   override price(): number {

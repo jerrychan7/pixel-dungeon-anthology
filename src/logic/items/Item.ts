@@ -4,6 +4,7 @@
 // 静态的 thrower 改成 doThrow 里交给 ask 的后续函数。
 // 对应 [ItemSprite.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/sprites/ItemSprite.java#Glowing,WHITE,color,period)。内部类 Glowing 是这里的接口，WHITE 由用到它的几个类各自写。
 
+import { t } from '@logic/items/i18n';
 import type { Char } from '@logic/actors/Char';
 import type { Hero } from '@logic/actors/hero/Hero';
 import type { Bundlable, Bundle } from '@logic/Bundlable';
@@ -23,8 +24,6 @@ import { onReset } from '@logic/reset';
 import { waitFor } from '@logic/waits';
 import { present } from '@shared/at';
 import { Utils } from '@shared/Utils';
-
-const TXT_PACK_FULL = 'Your pack is too full for the %s';
 
 const TXT_BROKEN = 'Because of frequent use, your %s has broken.';
 const TXT_GONNA_BREAK = 'Because of frequent use, your %s is going to break soon.';
@@ -72,7 +71,19 @@ export class Item implements Bundlable {
   // 放进快捷栏以后点一下执行的动作。是 null 的物品不能放进快捷栏。
   defaultAction: string | null = null;
 
-  protected nameValue = 'smth';
+  // 迁移期间两种写法并存：设了 nameText 的在读的时候调用它取词；给 nameValue 赋值会清掉 nameText，
+  // 所以子类用旧写法时不会被父类的盖住。全部迁完以后删掉 legacyName 和 nameValue。
+  private legacyName = 'smth';
+  protected nameText: (() => string) | null = null;
+
+  protected get nameValue(): string {
+    return this.nameText === null ? this.legacyName : this.nameText();
+  }
+
+  protected set nameValue(value: string) {
+    this.legacyName = value;
+    this.nameText = null;
+  }
   protected imageValue = 0;
 
   stackable = false;
@@ -126,7 +137,7 @@ export class Item implements Bundlable {
   }
 
   doThrow(_hero: Hero): void {
-    ask({ kind: 'cell', prompt: 'Choose direction of throw' }, (answer) => {
+    ask({ kind: 'cell', prompt: t('Item.throwPrompt') }, (answer) => {
       if (answer === null) {
         return;
       }
@@ -196,7 +207,7 @@ export class Item implements Bundlable {
       return true;
     }
 
-    GLog.n(TXT_PACK_FULL, this.name());
+    GLog.n(t('Item.packFull', { item: this.name() }));
     return false;
   }
 

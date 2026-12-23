@@ -15,7 +15,10 @@ const EMPTY: ReadonlySet<unknown> = new Set();
 const FULL = classSet(() => [Burning, ToxicGas, Poison, Electricity, Warlock, Eye, BurningFist]);
 
 export class RingOfElements extends Ring {
-  protected override nameValue = 'Ring of Elements';
+  constructor() {
+    super();
+    this.nameValue = 'Ring of Elements';
+  }
 
   protected override buff(): RingBuff {
     return new Resistance(this);

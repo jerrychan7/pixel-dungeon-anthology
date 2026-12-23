@@ -1,5 +1,6 @@
 // 对应 [PotionOfLiquidFlame.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/potions/PotionOfLiquidFlame.java#PotionOfLiquidFlame,shatter,desc,price)。
 
+import { t } from '@logic/items/potions/i18n';
 import { Assets } from '@content/Assets';
 import { Blob } from '@logic/actors/blobs/Blob';
 import { Fire } from '@logic/actors/blobs/Fire';
@@ -9,10 +10,13 @@ import { Potion } from '@logic/items/potions/Potion';
 import { notify } from '@logic/outside';
 import { at } from '@shared/at';
 
+// 放在模块里，同一种药水的两个对象拿到同一个函数，逐字段比较时才相等。
+const NAME = () => t('PotionOfLiquidFlame.name');
+
 export class PotionOfLiquidFlame extends Potion {
   constructor() {
     super();
-    this.nameValue = 'Potion of Liquid Flame';
+    this.nameText = NAME;
   }
 
   protected override isHarmful(): boolean {
@@ -31,10 +35,7 @@ export class PotionOfLiquidFlame extends Potion {
   }
 
   override desc(): string {
-    return (
-      'This flask contains an unstable compound which will burst ' +
-      'violently into flame upon exposure to open air.'
-    );
+    return t('PotionOfLiquidFlame.desc');
   }
 
   override price(): number {

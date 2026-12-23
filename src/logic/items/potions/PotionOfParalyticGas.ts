@@ -1,5 +1,6 @@
 // 对应 [PotionOfParalyticGas.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/potions/PotionOfParalyticGas.java#PotionOfParalyticGas,shatter,desc,price)。
 
+import { t } from '@logic/items/potions/i18n';
 import { Assets } from '@content/Assets';
 import { Blob } from '@logic/actors/blobs/Blob';
 import { ParalyticGas } from '@logic/actors/blobs/ParalyticGas';
@@ -9,10 +10,13 @@ import { Potion } from '@logic/items/potions/Potion';
 import { notify } from '@logic/outside';
 import { at } from '@shared/at';
 
+// 放在模块里，同一种药水的两个对象拿到同一个函数，逐字段比较时才相等。
+const NAME = () => t('PotionOfParalyticGas.name');
+
 export class PotionOfParalyticGas extends Potion {
   constructor() {
     super();
-    this.nameValue = 'Potion of Paralytic Gas';
+    this.nameText = NAME;
   }
 
   protected override isHarmful(): boolean {
@@ -31,12 +35,7 @@ export class PotionOfParalyticGas extends Potion {
   }
 
   override desc(): string {
-    return (
-      'Upon exposure to open air, the liquid in this flask will vaporize ' +
-      'into a numbing yellow haze. Anyone who inhales the cloud will be paralyzed ' +
-      'instantly, unable to move for some time after the cloud dissipates. This ' +
-      'item can be thrown at distant enemies to catch them within the effect of the gas.'
-    );
+    return t('PotionOfParalyticGas.desc');
   }
 
   override price(): number {
