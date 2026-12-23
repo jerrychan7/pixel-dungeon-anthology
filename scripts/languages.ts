@@ -1,5 +1,5 @@
 // vite 插件：把每种语言各目录的词条合成一个 JSON。打包时写进 assets/，文件名带内容的哈希；
-// 开发服务器在请求时现场合成。界面从 `virtual:languages` 拿到有哪些语言、各自的文件和译了多少。
+// 开发服务器在请求时现场合成，词条文件没变时用上一次的结果。界面从 `virtual:languages` 拿到有哪些语言、各自的文件和译了多少。
 // 同一份清单另写成固定文件名的 languages.json（开发时是 lang/list.json），重试时重新取它。
 // 打包时还核对译文源文件没有被打进脚本里。做法见 [打包和载入](../docs/architecture/i18n.md#打包和载入)。新写的。
 
@@ -27,11 +27,38 @@ function hashed({ code, json }: BuiltLanguage): string {
   return `assets/lang-${code}-${hash}.json`;
 }
 
+/** 记住上一次算的结果，调过 forget 才重算。算失败的不记。 */
+export function cached<T>(compute: () => Promise<T>): {
+  get: () => Promise<T>;
+  forget: () => void;
+} {
+  let last: Promise<T> | null = null;
+  return {
+    get() {
+      if (last === null) {
+        const next = compute();
+        last = next;
+        next.catch(() => {
+          if (last === next) {
+            last = null;
+          }
+        });
+      }
+      return last;
+    },
+    forget() {
+      last = null;
+    },
+  };
+}
+
 export function languages(directory: string): Plugin {
   // 去掉末尾的斜杠：找词条目录时按根目录的长度截路径。
   const root = resolve(directory);
   let building = false;
   let built: readonly BuiltLanguage[] = [];
+  // 合成全部语言要半秒多，开发服务器上词条没变时不重算。
+  const all = cached(() => buildLanguages(root));
   return {
     name: 'languages',
     configResolved(config) {
@@ -47,7 +74,7 @@ export function languages(directory: string): Plugin {
         if (id !== RESOLVED) {
           return undefined;
         }
-        built = await buildLanguages(root);
+        built = await all.get();
         const list = JSON.stringify(listOf(built, building));
         const manifest = JSON.stringify(building ? MANIFEST : DEV_MANIFEST);
         return `export default ${list};\nexport const manifest = ${manifest};`;
@@ -68,7 +95,8 @@ export function languages(directory: string): Plugin {
     },
     configureServer(server) {
       server.middlewares.use(`${server.config.base}lang`, (request, response, next) => {
-        buildLanguages(root)
+        all
+          .get()
           .then((list) => {
             const path = request.url?.split('?')[0];
             const body =
@@ -84,8 +112,12 @@ export function languages(directory: string): Plugin {
       });
       // 增删或改了词条以后，语言清单（哪些语言、译了多少）要重新算。
       const forget = (file: string): void => {
+        if (!/[/\\]i18n[/\\]/.test(file)) {
+          return;
+        }
+        all.forget();
         const module = server.environments.client.moduleGraph.getModuleById(RESOLVED);
-        if (/[/\\]i18n[/\\]/.test(file) && module) {
+        if (module) {
           server.environments.client.moduleGraph.invalidateModule(module);
         }
       };
