@@ -8,7 +8,7 @@ export default {
   Mob: {
     died: 'Słyszysz, jak w oddali coś ginie',
     description: 'Prawdziwy opis już wkrótce!',
-    yell: '{name}: "{line}" ',
+    yell: '{name}: „{line}” ',
     exp: '{exp} PD',
   },
   Sleeping: {
@@ -27,7 +27,7 @@ export default {
     status: '{name}: nie reaguje',
   },
   Acidic: {
-    name: 'toksyczny skorpion',
+    name: 'kwasowy skorpion',
   },
   Albino: {
     name: 'szczur albinos',
@@ -69,7 +69,7 @@ export default {
   },
   Eye: {
     name: 'złowieszcze oko',
-    desc: 'Jedno z innych imion tego demona to "kula nienawiści", bo na widok wroga bez opamiętania używa swojego śmiercionośnego spojrzenia, często nie zważając na sojuszników i raniąc ich.',
+    desc: 'Jedno z innych imion tego demona to „kula nienawiści”, bo na widok wroga bez opamiętania używa swojego śmiercionośnego spojrzenia, często nie zważając na sojuszników i raniąc ich.',
     deathgaze: '{name}: śmiercionośne spojrzenie cię zabija...',
   },
   FetidRat: {
@@ -84,7 +84,7 @@ export default {
   Golem: {
     name: 'golem',
     defenseVerb: 'blok',
-    desc: 'Krasnoludy próbowały połączyć swoją wiedzę o mechanizmach ze świeżo odkrytą mocą pętania żywiołów. Duchy ziemi służyły za "duszę" mechanicznych ciał golemów, które uważano za najłatwiejsze do kontrolowania. Mimo to najmniejszy błąd w rytuale mógł wywołać wyrwanie się spod władzy.',
+    desc: 'Krasnoludy próbowały połączyć swoją wiedzę o mechanizmach ze świeżo odkrytą mocą pętania żywiołów. Duchy ziemi służyły za „duszę” mechanicznych ciał golemów, które uważano za najłatwiejsze do kontrolowania. Mimo to najmniejszy błąd w rytuale mógł wywołać wyrwanie się spod władzy.',
   },
   Goo: {
     name: 'Wielki Szlam',
@@ -99,7 +99,7 @@ export default {
     defenseVerb: 'parowanie',
     desc: 'Ostatni król krasnoludów słynął z głębokiej znajomości procesów życia i śmierci. Namówił członków swojego dworu do udziału w rytuale, który miał dać im wieczną młodość. Ostatecznie otrzymał ją tylko on, a w dodatku armię nieumarłych.',
     otherName: 'nieumarły Król Krasnoludów',
-    cannotKill: 'Nie możesz mnie zabić, {hero}... Ja jestem... nieśmiertelny...',
+    cannotKill: '{hero}! Nie możesz mnie zabić... Ja jestem... nieśmiertelny...',
     arise: 'Powstańcie, niewolnicy!',
     howDare: 'Jak śmiesz!',
   },
@@ -116,7 +116,7 @@ export default {
     name: 'krasnoludzki mnich',
     defenseVerb: 'parowanie',
     desc: 'Ci mnisi to fanatycy, którzy poświęcili się strzeżeniu sekretów swojego miasta przed wszystkimi obcymi. Nie używają pancerza ani broni, polegając wyłącznie na sztuce walki wręcz.',
-    disarm: '{name}: broń wytrącona z twoich dłoni ({weapon})!',
+    disarm: '{name} wytrąca ci z rąk broń: {weapon}!',
   },
   Piranha: {
     name: 'gigantyczna pirania',
@@ -170,7 +170,7 @@ export default {
     desc: 'Tengu to członkowie starożytnego klanu zabójców, który również nosi nazwę Tengu. Słyną z częstego używania shurikenów i pułapek.',
     otherName: 'wspomnienie o Tengu',
     freeAtLast: 'Nareszcie wolność...',
-    gotcha: 'Mam cię, {hero}!',
+    gotcha: '{hero}! Mam cię!',
   },
   Thief: {
     name: 'szalony złodziej',

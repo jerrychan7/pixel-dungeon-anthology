@@ -1,4 +1,4 @@
-// 每条俄语出自哪个仓库的哪一条，测试按它逐条核对。新写的。
+// 每条波兰语出自哪个仓库的哪一条，测试按它逐条核对。新写的。
 
 import type { TranslationSources } from '@shared/i18n';
 import type { en } from './en';
@@ -38,32 +38,64 @@ export default {
   'Level.wellName': ['shattered', 'levels.level.well_name'],
   'Level.emptyWellName': ['shattered', 'levels.level.empty_well_name'],
   'Level.statueName': ['shattered', 'levels.level.statue_name'],
-  'Level.toxicTrapName': ['shattered', 'levels.traps.toxictrap.name'],
+  'Level.toxicTrapName': {
+    from: ['shattered', 'levels.traps.toxictrap.name'],
+    edits: [['pułapka ', 'Pułapka ']],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
+  },
   'Level.fireTrapName': ['remixed', 'Level_TileFireTrap'],
   'Level.paralyticTrapName': ['remixed', 'Level_TileParalyticTrap'],
-  'Level.poisonTrapName': ['shattered', 'levels.traps.poisondarttrap.name'],
-  'Level.alarmTrapName': ['shattered', 'levels.traps.alarmtrap.name'],
+  'Level.poisonTrapName': {
+    from: ['shattered', 'levels.traps.poisondarttrap.name'],
+    edits: [['strzałkowa ', 'Strzałkowa ']],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
+  },
+  'Level.alarmTrapName': {
+    from: ['shattered', 'levels.traps.alarmtrap.name'],
+    edits: [['pułapka ', 'Pułapka ']],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
+  },
   'Level.lightningTrapName': {
     own: '自译，未经母语者审校',
   },
-  'Level.grippingTrapName': ['shattered', 'levels.traps.grippingtrap.name'],
-  'Level.summoningTrapName': ['shattered', 'levels.traps.summoningtrap.name'],
+  'Level.grippingTrapName': {
+    own: '自译，未经母语者审校',
+  },
+  'Level.summoningTrapName': {
+    from: ['shattered', 'levels.traps.summoningtrap.name'],
+    edits: [['pułapka ', 'Pułapka ']],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
+  },
   'Level.inactiveTrapName': ['shattered', 'levels.level.inactive_trap_name'],
   'Level.bookshelfName': ['shattered', 'levels.level.bookshelf_name'],
   'Level.alchemyName': ['shattered', 'levels.level.alchemy_name'],
   'Level.chasmDesc': ['shattered', 'levels.level.chasm_desc'],
   'Level.waterDesc': ['shattered', 'levels.level.water_desc'],
   'Level.entranceDesc': {
-    own: '自译，未经母语者审校',
+    from: ['shattered', 'levels.level.entrance_desc'],
+    edits: [
+      ['na ', 'w '],
+      ['piętra.', 'piętro.'],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'Level.exitDesc': {
-    own: '自译，未经母语者审校',
+    from: ['shattered', 'levels.level.exit_desc'],
+    edits: [
+      ['na ', 'w '],
+      ['piętra.', 'piętro.'],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'Level.embersDesc': {
     own: '自译，未经母语者审校',
   },
   'Level.highGrassDesc': ['shattered', 'levels.level.high_grass_desc'],
-  'Level.lockedDoorDesc': ['shattered', 'levels.level.locked_door_desc'],
+  'Level.lockedDoorDesc': {
+    from: ['shattered', 'levels.level.locked_door_desc'],
+    edits: [['klucza ', 'klucza, ']],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
+  },
   'Level.lockedExitDesc': ['shattered', 'levels.level.locked_exit_desc'],
   'Level.barricadeDesc': ['shattered', 'levels.level.barricade_desc'],
   'Level.signDesc': {
@@ -94,10 +126,20 @@ export default {
   'CavesLevel.highGrassName': ['shattered', 'levels.caveslevel.high_grass_name'],
   'CavesLevel.waterName': ['shattered', 'levels.caveslevel.water_name'],
   'CavesLevel.entranceDesc': {
-    own: '自译，未经母语者审校',
+    from: ['shattered', 'levels.caveslevel.entrance_desc'],
+    edits: [
+      ['Ta drabina ', 'Drabina '],
+      ['i ', 'i w górę, '],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'CavesLevel.exitDesc': {
-    own: '自译，未经母语者审校',
+    from: ['shattered', 'levels.caveslevel.exit_desc'],
+    edits: [
+      ['Ta drabina ', 'Drabina '],
+      ['i ', 'i w dół, '],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'CavesLevel.highGrassDesc': ['shattered', 'levels.caveslevel.high_grass_desc'],
   'CavesLevel.wallDecoDesc': ['shattered', 'levels.caveslevel.wall_deco_desc'],
@@ -106,10 +148,20 @@ export default {
   'CavesBossLevel.highGrassName': ['shattered', 'levels.caveslevel.high_grass_name'],
   'CavesBossLevel.waterName': ['shattered', 'levels.caveslevel.water_name'],
   'CavesBossLevel.entranceDesc': {
-    own: '自译，未经母语者审校',
+    from: ['shattered', 'levels.caveslevel.entrance_desc'],
+    edits: [
+      ['Ta drabina ', 'Drabina '],
+      ['i ', 'i w górę, '],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'CavesBossLevel.exitDesc': {
-    own: '自译，未经母语者审校',
+    from: ['shattered', 'levels.caveslevel.exit_desc'],
+    edits: [
+      ['Ta drabina ', 'Drabina '],
+      ['i ', 'i w dół, '],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'CavesBossLevel.highGrassDesc': ['shattered', 'levels.caveslevel.high_grass_desc'],
   'CavesBossLevel.wallDecoDesc': ['shattered', 'levels.caveslevel.wall_deco_desc'],
@@ -144,7 +196,7 @@ export default {
   },
   'LastShopLevel.exitDesc': {
     from: ['remixed', 'LastShopLevel_TileDescExit'],
-    edits: [['wiodąca', 'prowadzi w dół,']],
+    edits: [['wiodąca ', 'prowadzi w dół, ']],
     reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'LastShopLevel.decoDesc': ['shattered', 'levels.citylevel.deco_desc'],

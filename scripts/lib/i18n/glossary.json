@@ -1263,7 +1263,7 @@
         "fr": ["fléchette paralysante"],
         "es": ["dardo paralizante"],
         "pt-BR": ["dardo envenenado"],
-        "pl": ["rzutka z kurarą"],
+        "pl": ["strzałka z kurarą"],
         "uk": ["дротик з кураре"]
       }
     },
@@ -1540,7 +1540,7 @@
         "fr": ["fléchette incendiaire"],
         "es": ["dardo incendiario"],
         "pt-BR": ["dardo incendiário"],
-        "pl": ["rzutka zapalająca"],
+        "pl": ["strzałka zapalająca"],
         "uk": ["запальний дротик"]
       }
     },
@@ -2115,7 +2115,7 @@
         "fr": ["Anneau de détection"],
         "es": ["Anillo de Detección"],
         "pt-BR": ["Anel de Detecção"],
-        "pl": ["Pierścień Wykrywania"],
+        "pl": ["pierścień wykrywania"],
         "uk": ["Перстень виявлення"]
       },
       "from": {
@@ -2185,7 +2185,7 @@
         "fr": ["Anneau du marchandeur"],
         "es": ["Anillo del Regateador"],
         "pt-BR": ["Anel da Barganha"],
-        "pl": ["Pierścień Targowania"],
+        "pl": ["pierścień targowania"],
         "uk": ["Перстень торговця"]
       },
       "from": {
@@ -2226,7 +2226,7 @@
         "fr": ["Anneau d'herboriste"],
         "es": ["Anillo del Herbalismo"],
         "pt-BR": ["Anel das Ervas"],
-        "pl": ["Pierścień Zielarstwa"],
+        "pl": ["pierścień zielarstwa"],
         "uk": ["Перстень травництва"]
       },
       "from": {
@@ -2246,7 +2246,7 @@
         "fr": ["Anneau de régénération"],
         "es": ["Anillo de Remendadura"],
         "pt-BR": ["Anel da Regeneração"],
-        "pl": ["Pierścień Regeneracji"],
+        "pl": ["pierścień regeneracji"],
         "uk": ["Перстень регенерації"]
       },
       "from": {
@@ -2269,7 +2269,7 @@
         "fr": ["Anneau de pouvoir"],
         "es": ["Anillo de Poder"],
         "pt-BR": ["Anel do Poder"],
-        "pl": ["Pierścień Mocy"],
+        "pl": ["pierścień mocy"],
         "uk": ["Перстень сили"]
       },
       "from": {
@@ -2301,7 +2301,7 @@
         "fr": ["Anneau de satiété"],
         "es": ["Anillo de Saciedad"],
         "pt-BR": ["Anel de Saciedade"],
-        "pl": ["Pierścień Sytości"],
+        "pl": ["pierścień sytości"],
         "uk": ["Перстень ситості"]
       },
       "from": {
@@ -2333,7 +2333,7 @@
         "fr": ["Anneau des ombres"],
         "es": ["Anillo de Sombras"],
         "pt-BR": ["Anel das Sombras"],
-        "pl": ["Pierścień Cieni"],
+        "pl": ["pierścień cieni"],
         "uk": ["Перстень тіней"]
       },
       "from": {
@@ -2365,7 +2365,7 @@
         "fr": ["Anneau d'épines"],
         "es": ["Anillo de Espinas"],
         "pt-BR": ["Anel de Espinhos"],
-        "pl": ["Pierścień Cierni"],
+        "pl": ["pierścień cierni"],
         "uk": ["Перстень шипів"]
       },
       "from": {
@@ -2440,7 +2440,7 @@
         "fr": ["Parchemin de défi"],
         "es": ["Pergamino de Desafío"],
         "pt-BR": ["Pergaminho do Desafio"],
-        "pl": ["Zwój Wyzwania"],
+        "pl": ["zwój wyzwania"],
         "uk": ["Сувій виклику"]
       },
       "from": {
@@ -2550,7 +2550,7 @@
         "fr": ["Parchemin de rafale psionique"],
         "es": ["Pergamino de estallido Psiónico"],
         "pt-BR": ["Pergaminho de Explosão Psiônica"],
-        "pl": ["Zwój Wybuchu Psionicznego"],
+        "pl": ["zwój wybuchu psionicznego"],
         "uk": ["Сувій ментального удару"]
       },
       "from": {
@@ -3166,7 +3166,7 @@
         "fr": ["scorpion acide"],
         "es": ["escorpión ácido"],
         "pt-BR": ["escorpião ácido"],
-        "pl": ["toksyczny skorpion"],
+        "pl": ["kwasowy skorpion"],
         "uk": ["кислотний скорпіон"]
       }
     },
@@ -3543,7 +3543,7 @@
         "fr": ["Goo"],
         "es": ["Gú"],
         "pt-BR": ["Goo"],
-        "pl": ["Szlam"],
+        "pl": ["Wielki Szlam", "Szlam"],
         "uk": ["Хлюпень"]
       },
       "replaces": {

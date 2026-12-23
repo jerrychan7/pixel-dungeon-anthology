@@ -1,4 +1,4 @@
-// 每条俄语出自哪个仓库的哪一条，测试按它逐条核对。新写的。
+// 每条波兰语出自哪个仓库的哪一条，测试按它逐条核对。新写的。
 
 import type { TranslationSources } from '@shared/i18n';
 import type { en } from './en';
@@ -9,10 +9,14 @@ export default {
   'describeCell.inside': {
     own: '自译，未经母语者审校',
   },
-  'describeCell.unknown': ['shattered', 'scenes.gamescene.dont_know'],
+  'describeCell.unknown': {
+    from: ['shattered', 'scenes.gamescene.dont_know'],
+    edits: [['wiesz ', 'wiesz, ']],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
+  },
   'describeCell.nothing': {
     from: ['remixed', 'WndInfoCell_Nothing'],
-    edits: [['Tutaj', 'Tu']],
+    edits: [['Tutaj ', 'Tu ']],
     reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'describeCell.sale': {
@@ -26,7 +30,14 @@ export default {
     own: '自译，未经母语者审校',
   },
   'describeCell.owner': ['shattered', 'items.heap.tomb_desc'],
-  'describeCell.remains': ['shattered', 'items.heap.remains_desc'],
+  'describeCell.remains': {
+    from: ['shattered', 'items.heap.remains_desc'],
+    edits: [
+      ['wszystko ', 'wszystko, '],
+      ['sprawdzić ', 'sprawdzić, '],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
+  },
   'describeCell.needKey': {
     own: '自译，未经母语者审校',
   },

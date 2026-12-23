@@ -14,7 +14,7 @@ export default {
   },
   Amulet: {
     name: 'Amulet Yendoru',
-    info: 'Amulet Yendoru to najpotężniejszy znany artefakt nieznanego pochodzenia. Mówi się, że potrafi spełnić każde życzenie, o ile siła woli właściciela wystarczy, by go do tego "przekonać".',
+    info: 'Amulet Yendoru to najpotężniejszy znany artefakt nieznanego pochodzenia. Mówi się, że potrafi spełnić każde życzenie, o ile siła woli właściciela wystarczy, by go do tego „przekonać”.',
   },
   Ankh: {
     name: 'ankh',
@@ -24,7 +24,7 @@ export default {
     selectArmor: 'Wybierz pancerz do ulepszenia',
     upgraded: '{item}: ulepszono za pomocą zestawu płatnerskiego',
     name: 'zestaw narzędzi płatnerskich',
-    info: 'Za pomocą tego zestawu drobnych narzędzi i materiałów każdy może przerobić dowolną zbroję na "epicką zbroję", która zachowa wszystkie właściwości pierwotnej, a dodatkowo da noszącemu specjalną zdolność zależną od klasy. Nie trzeba znać się na krawiectwie, garbarstwie ani kowalstwie.',
+    info: 'Za pomocą tego zestawu drobnych narzędzi i materiałów każdy może przerobić dowolną zbroję na „epicką zbroję”, która zachowa wszystkie właściwości pierwotnej, a dodatkowo da noszącemu specjalną zdolność zależną od klasy. Nie trzeba znać się na krawiectwie, garbarstwie ani kowalstwie.',
   },
   Bomb: {
     name: 'bomba',
@@ -98,14 +98,14 @@ export default {
     info: 'Kamieniem do wyważania można wyważyć broń białą, zwiększając jej szybkość lub celność.',
   },
   Trade: {
-    sale: 'NA SPRZEDAŻ: {item} - {price} zł',
-    buy: 'Kup za {price} zł',
-    sell: 'Sprzedaj za {price} zł',
-    sellOne: 'Sprzedaj 1 za {price} zł',
-    sellAll: 'Sprzedaj całość za {price} zł',
+    sale: 'NA SPRZEDAŻ: {item} - {price} złota',
+    buy: 'Kup za {price} złota',
+    sell: 'Sprzedaj za {price} złota',
+    sellOne: 'Sprzedaj 1 za {price} złota',
+    sellAll: 'Sprzedaj całość za {price} złota',
     cancel: 'Nieważne',
-    sold: 'Sprzedano: {item} za {price} zł',
-    bought: 'Kupiono: {item} za {price} zł',
+    sold: 'Sprzedano: {item} za {price} złota',
+    bought: 'Kupiono: {item} za {price} złota',
     selectItem: 'Wybierz przedmiot do sprzedaży',
   },
 } satisfies Translation<typeof en, 'pl'>;

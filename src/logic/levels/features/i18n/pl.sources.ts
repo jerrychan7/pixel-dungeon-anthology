@@ -1,4 +1,4 @@
-// 每条俄语出自哪个仓库的哪一条，测试按它逐条核对。新写的。
+// 每条波兰语出自哪个仓库的哪一条，测试按它逐条核对。新写的。
 
 import type { TranslationSources } from '@shared/i18n';
 import type { en } from './en';
@@ -10,7 +10,12 @@ export default {
     own: '自译，未经母语者审校',
   },
   'Sign.tip2': {
-    own: '自译，未经母语者审校',
+    from: ['remixed', 'Dungeon_Tips_1'],
+    edits: [
+      ['lochu są widoczne ', 'lochach widać '],
+      ['utknąłeś, ', 'nie masz dokąd iść, '],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'Sign.tip3': {
     own: '自译，未经母语者审校',
@@ -35,7 +40,12 @@ export default {
     own: '自译，未经母语者审校',
   },
   'Sign.tip11': {
-    own: '自译，未经母语者审校',
+    from: ['remixed', 'Dungeon_Tips_10'],
+    edits: [
+      ['Wydaj ', 'Wydawaj '],
+      ['dłużej', 'dłużej.'],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'Sign.tip12': {
     own: '自译，未经母语者审校',
@@ -69,8 +79,12 @@ export default {
   'Chasm.title': {
     own: '自译，未经母语者审校',
   },
-  'Chasm.yes': ['shattered', 'levels.features.chasm.yes'],
-  'Chasm.no': ['shattered', 'levels.features.chasm.no'],
+  'Chasm.yes': {
+    own: '自译，未经母语者审校',
+  },
+  'Chasm.no': {
+    own: '自译，未经母语者审校',
+  },
   'Chasm.jump': {
     own: '自译，未经母语者审校',
   },

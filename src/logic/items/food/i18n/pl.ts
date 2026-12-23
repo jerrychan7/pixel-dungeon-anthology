@@ -20,7 +20,7 @@ export default {
     invisible: 'Twoje ręce stały się niewidzialne!',
     harden: 'Czujesz, że twoja skóra twardnieje!',
     refresh: 'Odświeżające!',
-    better: 'Czujesz się znacznie lepiej!',
+    better: 'Czujesz się lepiej!',
     info: 'To kawałek zamrożonego surowego mięsa. Da się go jeść tylko pokrojonego w cienkie plasterki. W tej postaci jest zaskakująco dobry.',
   },
   MysteryMeat: {

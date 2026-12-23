@@ -8,7 +8,7 @@ import type { Translation } from '@shared/i18n';
 export default {
   Wand: {
     wood: 'Ta cienka, {wood} różdżka jest ciepła w dotyku. Kto wie, co się stanie po jej użyciu?',
-    damage: 'Użyta jako broń biała, ta różdżka zadaje średnio {damage} punktów obrażeń na cios.',
+    damage: 'Użyta jako broń biała, ta różdżka zadaje średnio {damage} pkt obrażeń na cios.',
     weapon: 'Tej różdżki możesz używać jako broni białej.',
     fizzles: 'różdżka tylko syczy; pewnie chwilowo zabrakło jej ładunków',
     selfTarget: 'Nie możesz celować w siebie',
@@ -38,7 +38,7 @@ export default {
   },
   WandOfAvalanche: {
     name: 'różdżka lawiny',
-    killed: 'Zabija cię własna Różdżka Lawiny...',
+    killed: 'Zabija cię własna różdżka lawiny...',
     info: 'Gdy ładunek tej różdżki trafi w ścianę (lub inną solidną przeszkodę), wywołuje lawinę kamieni, która rani i ogłusza wszystkie istoty w zasięgu.',
   },
   WandOfBlink: {
@@ -51,7 +51,7 @@ export default {
   },
   WandOfFirebolt: {
     name: 'różdżka ognistego gromu',
-    killed: 'Zabija cię własna Różdżka Ognistego Gromu...',
+    killed: 'Zabija cię własna różdżka ognistego gromu...',
     info: 'Ta różdżka miota wybuchy magicznego ognia. Podpala łatwopalny teren oraz rani i podpala trafione stworzenie.',
   },
   WandOfFlock: {
@@ -73,9 +73,9 @@ export default {
   WandOfMagicMissile: {
     selectWand: 'Wybierz różdżkę do ulepszenia',
     disenchanted:
-      'Odczarowujesz Różdżkę Magicznego Pocisku i jej esencją ulepszasz przedmiot: {item}',
+      'Odczarowujesz różdżkę magicznego pocisku i jej esencją ulepszasz przedmiot: {item}',
     name: 'różdżka magicznego pocisku',
-    killed: 'Zabija cię własna Różdżka Magicznego Pocisku...',
+    killed: 'Zabija cię własna różdżka magicznego pocisku...',
     info: 'Ta różdżka wystrzeliwuje pociski czystej energii magicznej, zadając trafionemu stworzeniu umiarkowane obrażenia.',
   },
   WandOfPoison: {
@@ -91,7 +91,7 @@ export default {
   WandOfRegrowth: {
     name: 'różdżka odrodzenia',
     nothing: 'nic się nie wydarzyło',
-    info: '"Gdy życie ustaje, zawsze zaczyna rosnąć nowe... Odwieczny cykl trwa zawsze!"',
+    info: '„Gdy życie ustaje, zawsze zaczyna rosnąć nowe... Odwieczny cykl trwa zawsze!”',
   },
   WandOfSlowness: {
     name: 'różdżka spowolnienia',

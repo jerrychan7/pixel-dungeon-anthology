@@ -8,7 +8,11 @@ export default {
   'Scroll.blinded': {
     own: '自译，未经母语者审校',
   },
-  'Scroll.unknownName': ['remixed', 'Scroll_Name'],
+  'Scroll.unknownName': {
+    from: ['remixed', 'Scroll_Name'],
+    edits: [['"%s"', '„{rune}”']],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
+  },
   'Scroll.unknownInfo': {
     own: '自译，未经母语者审校',
   },
@@ -23,12 +27,16 @@ export default {
   },
   'InventoryScroll.title': ['shattered', 'items.quest.escapecrystal.prompt'],
   'ScrollOfChallenge.name': {
-    from: ['remixed', 'ScrollOfChallenge_Name'],
-    edits: [],
-    reason: '次序更高的仓库里同一句英文用在别的东西上，不套用',
+    own: '自译，未经母语者审校',
   },
   'ScrollOfChallenge.roar': {
-    own: '自译，未经母语者审校',
+    from: ['remixed', 'ScrollOfChallenge_Info1'],
+    edits: [
+      ['wyzwala ', 'wydaje '],
+      ['rozchodzi ', 'niesie '],
+      ['lochu!', 'lochach!'],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'ScrollOfChallenge.info': {
     own: '自译，未经母语者审校',
@@ -66,21 +74,31 @@ export default {
     own: '自译，未经母语者审校',
   },
   'ScrollOfLullaby.info': {
-    own: '自译，未经母语者审校',
+    from: ['remixed', 'ScrollOfLullaby_Info'],
+    edits: [
+      ['Kojąco brzmiąca ', 'Kojąca '],
+      ['zmorzy ', 'pogrąży w głębokim śnie '],
+      ['zasięgu wzroku głębokim snem, ', 'polu widzenia, '],
+      ['ucieczkę, ', 'ucieczkę '],
+      ['b na ', 'b '],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'ScrollOfMagicMapping.layout': {
     own: '自译，未经母语者审校',
   },
   'ScrollOfMagicMapping.name': ['shattered', 'items.scrolls.scrollofmagicmapping.name'],
-  'ScrollOfMagicMapping.info': ['shattered', 'items.scrolls.scrollofmagicmapping.desc'],
+  'ScrollOfMagicMapping.info': {
+    from: ['shattered', 'items.scrolls.scrollofmagicmapping.desc'],
+    edits: [['poziomu ', 'piętra ']],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
+  },
   'ScrollOfMirrorImage.name': ['shattered', 'items.scrolls.scrollofmirrorimage.name'],
   'ScrollOfMirrorImage.info': {
     own: '自译，未经母语者审校',
   },
   'ScrollOfPsionicBlast.name': {
-    from: ['remixed', 'ScrollOfPsionicBlast_Name'],
-    edits: [],
-    reason: '次序更高的仓库里同一句英文用在别的东西上，不套用',
+    own: '自译，未经母语者审校',
   },
   'ScrollOfPsionicBlast.info': {
     own: '自译，未经母语者审校',
@@ -107,10 +125,21 @@ export default {
     own: '自译，未经母语者审校',
   },
   'ScrollOfRemoveCurse.cleansed': {
-    own: '自译，未经母语者审校',
+    from: ['remixed', 'ScrollOfRemoveCurse_Proced'],
+    edits: [
+      ['świeci się ', 'rozbłyska '],
+      ['mroczna ', 'wroga '],
+      ['rozpływa się.', 'się rozprasza.'],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'ScrollOfRemoveCurse.notCleansed': {
-    own: '自译，未经母语者审校',
+    from: ['remixed', 'ScrollOfRemoveCurse_NoProced'],
+    edits: [
+      ['promienieje ', 'rozbłyska '],
+      ['lecz ', 'ale '],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'ScrollOfRemoveCurse.name': ['shattered', 'items.scrolls.scrollofremovecurse.name'],
   'ScrollOfRemoveCurse.info': {
@@ -142,7 +171,12 @@ export default {
     own: '自译，未经母语者审校',
   },
   'ScrollOfUpgrade.looksBetter': {
-    own: '自译，未经母语者审校',
+    from: ['remixed', 'ScrollOfUpgrade_LooksBetter'],
+    edits: [
+      ['%s ', '{item}: teraz '],
+      ['a teraz ', 'a '],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'ScrollOfUpgrade.name': ['shattered', 'items.scrolls.scrollofupgrade.name'],
   'ScrollOfUpgrade.title': ['remixed', 'ScrollOfUpgrade_InvTitle'],

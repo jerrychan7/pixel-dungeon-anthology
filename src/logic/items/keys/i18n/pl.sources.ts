@@ -7,10 +7,19 @@ import type { en } from './en';
 export default {
   'GoldenKey.name': ['shattered', 'items.keys.goldenkey.name'],
   'GoldenKey.info': {
-    own: '自译，未经母语者审校',
+    from: ['remixed', 'GoldenKey_Info'],
+    edits: [
+      ['Wyszczerbienia ', 'Nacięcia '],
+      ['małe ', 'drobne '],
+      ['intrygujące. ', 'misterne. '],
+      ['otwierają ', 'otworzy '],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'IronKey.fromDepth': {
-    own: '自译，未经母语者审校',
+    from: ['remixed', 'IronKey_FromDepth'],
+    edits: [['poziomu %d', 'piętra {depth}']],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'IronKey.name': {
     own: '自译，未经母语者审校',
@@ -18,6 +27,12 @@ export default {
   'IronKey.info': ['shattered', 'items.keys.ironkey.desc'],
   'SkeletonKey.name': ['shattered', 'items.artifacts.skeletonkey.name'],
   'SkeletonKey.info': {
-    own: '自译，未经母语者审校',
+    from: ['remixed', 'SkeletonKey_Info'],
+    edits: [
+      ['głowica ', 'główka '],
+      ['Może otworzy ', 'Pewnie otwiera '],
+      ['równie poważnie wyglądające ', 'poważne '],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
 } satisfies TranslationSources<typeof en>;

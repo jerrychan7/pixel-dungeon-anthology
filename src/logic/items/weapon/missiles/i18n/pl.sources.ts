@@ -29,13 +29,23 @@ export default {
   'Javelin.info': {
     own: '自译，未经母语者审校',
   },
-  'MissileWeapon.title': ['remixed', 'MissileWeapon_Missiles'],
-  'MissileWeapon.yes': ['shattered', 'items.artifacts.chaliceofblood.yes'],
+  'MissileWeapon.title': {
+    own: '自译，未经母语者审校',
+  },
+  'MissileWeapon.yes': {
+    own: '自译，未经母语者审校',
+  },
   'MissileWeapon.no': {
     own: '自译，未经母语者审校',
   },
   'MissileWeapon.sure': {
-    own: '自译，未经母语者审校',
+    from: ['remixed', 'MissileWeapon_Sure'],
+    edits: [
+      ['Czy aby na ', 'Na '],
+      ['chcesz tego ', ''],
+      ['ć ', 'ć tego '],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'MissileWeapon.average': {
     own: '自译，未经母语者审校',

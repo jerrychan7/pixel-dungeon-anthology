@@ -20,7 +20,7 @@ export default {
   },
   Burning: {
     burnsUp: '{item}: płonie!',
-    death: 'Płoniesz żywcem...',
+    death: 'Giniesz w płomieniach...',
     name: 'podpalenie',
   },
   Charm: {
@@ -37,14 +37,14 @@ export default {
     name: 'zamrożenie',
   },
   Fury: {
-    name: 'Furia',
+    name: 'furia',
   },
   GasesImmunity: {
-    name: 'Odporność na gazy',
+    name: 'odporność na gazy',
   },
   Hunger: {
     hungry: 'Czujesz głód.',
-    starving: 'Umierasz z głodu!',
+    starving: 'Głodujesz!',
     death: 'Umierasz z głodu...',
     hungryName: 'głód',
     starvingName: 'wygłodzenie',
@@ -62,7 +62,7 @@ export default {
     name: 'wizja umysłów',
   },
   Ooze: {
-    killed: '{name}: to on cię zabija...',
+    killed: 'Zabija cię {name}...',
     name: 'żrący szlam',
   },
   Paralysis: {
@@ -73,7 +73,7 @@ export default {
     death: 'Umierasz od trucizny...',
   },
   Rage: {
-    name: 'Ślepy szał',
+    name: 'ślepy szał',
   },
   Roots: {
     name: 'ukorzenienie',
@@ -85,10 +85,10 @@ export default {
     name: 'spowolnienie',
   },
   SnipersMark: {
-    name: 'Na celowniku',
+    name: 'na celowniku',
   },
   Terror: {
-    name: 'Przerażenie',
+    name: 'przerażenie',
   },
   Vertigo: {
     name: 'zawroty głowy',

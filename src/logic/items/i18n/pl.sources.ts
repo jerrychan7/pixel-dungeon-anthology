@@ -53,9 +53,7 @@ export default {
     own: '自译，未经母语者审校',
   },
   'DewVial.name': {
-    from: ['remixed', 'DewVial_Name'],
-    edits: [['Flakonik', 'fiolka']],
-    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
+    own: '自译，未经母语者审校',
   },
   'DewVial.info': {
     own: '自译，未经母语者审校',
@@ -72,7 +70,10 @@ export default {
   'Gold.name': ['shattered', 'items.gold.name'],
   'Gold.collect': {
     from: ['remixed', 'Gold_Collect'],
-    edits: [['złoto by potem móc', 'złote monety, by później']],
+    edits: [
+      ['złoto ', 'złote monety, '],
+      ['potem móc ', 'później '],
+    ],
     reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'Gold.pile': {
@@ -90,14 +91,28 @@ export default {
     own: '自译，未经母语者审校',
   },
   'LloydsBeacon.preventing': {
-    own: '自译，未经母语者审校',
+    from: ['shattered', 'items.artifacts.lloydsbeacon.preventing'],
+    edits: [
+      ['uniemożliwia ci użycie ', 'nie pozwala użyć '],
+      ['lloyda!', 'Lloyda!'],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'LloydsBeacon.creatures': {
-    own: '自译，未经母语者审校',
+    from: ['shattered', 'items.artifacts.lloydsbeacon.creatures'],
+    edits: [
+      ['sąsiadujących ', 'pobliskich '],
+      ['ci ', 'teraz '],
+      ['latarnii lloyda.', 'latarni Lloyda.'],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'LloydsBeacon.set': {
     from: ['shattered', 'items.artifacts.lloydsbeacon.return'],
-    edits: [['pomyślnie naznaczyła to miejsce, teraz', 'wskazuje teraz to miejsce,']],
+    edits: [
+      ['pomyślnie naznaczyła ', 'wskazuje teraz '],
+      [', teraz ', ', '],
+    ],
     reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'LloydsBeacon.info': {
@@ -128,7 +143,7 @@ export default {
   },
   'TomeOfMastery.name': {
     from: ['remixed', 'TomeOfMastery_Name'],
-    edits: [['Książka', 'Księga']],
+    edits: [['Książka ', 'Księga ']],
     reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'TomeOfMastery.info': {
@@ -171,17 +186,16 @@ export default {
   'Trade.sale': {
     own: '自译，未经母语者审校',
   },
-  'Trade.buy': {
-    own: '自译，未经母语者审校',
-  },
-  'Trade.sell': {
-    own: '自译，未经母语者审校',
-  },
-  'Trade.sellOne': {
-    own: '自译，未经母语者审校',
-  },
+  'Trade.buy': ['shattered', 'windows.wndtradeitem.buy'],
+  'Trade.sell': ['shattered', 'windows.wndtradeitem.sell'],
+  'Trade.sellOne': ['shattered', 'windows.wndtradeitem.sell_1'],
   'Trade.sellAll': {
-    own: '自译，未经母语者审校',
+    from: ['shattered', 'windows.wndtradeitem.sell_all'],
+    edits: [
+      ['stos ', 'całość '],
+      ['%d ', '{price} '],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'Trade.cancel': ['shattered', 'items.stones.stoneofaugmentation$wndaugment.cancel'],
   'Trade.sold': {

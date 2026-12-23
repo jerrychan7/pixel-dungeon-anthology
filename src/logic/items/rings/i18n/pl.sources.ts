@@ -15,7 +15,9 @@ export default {
     own: '自译，未经母语者审校',
   },
   'Ring.known': {
-    own: '自译，未经母语者审校',
+    from: ['shattered', 'items.rings.ring.known'],
+    edits: [['%s.', '{item}']],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'Ring.tightens': {
     own: '自译，未经母语者审校',
@@ -57,31 +59,33 @@ export default {
   'RingOfAccuracy.name': ['shattered', 'items.rings.ringofaccuracy.name'],
   'RingOfAccuracy.info': {
     from: ['remixed', 'RingOfAccuracy_Info'],
-    edits: [['na trafienie', 'trafienia']],
+    edits: [['na trafienie ', 'trafienia ']],
     reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'RingOfDetection.name': {
-    from: ['remixed', 'RingOfDetection_Name'],
-    edits: [['Detekcji', 'Wykrywania']],
-    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
+    own: '自译，未经母语者审校',
   },
   'RingOfDetection.info': {
     own: '自译，未经母语者审校',
   },
   'RingOfElements.name': ['shattered', 'items.rings.ringofelements.name'],
   'RingOfElements.info': {
-    own: '自译，未经母语者审校',
+    from: ['remixed', 'RingOfElements_Info'],
+    edits: [
+      ['zapewnia ', 'daje '],
+      ['rodzaje żywiołów, takich ', 'żywioły, takie '],
+      ['Zmniejsza również działanie ', 'Skraca też czas działania '],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'RingOfEvasion.name': ['shattered', 'items.rings.ringofevasion.name'],
   'RingOfEvasion.info': {
     from: ['remixed', 'RingOfEvasion_Info'],
-    edits: [['na udany unik ataku', 'uniku przed atakiem']],
+    edits: [['na udany unik ataku ', 'uniku przed atakiem ']],
     reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'RingOfHaggler.name': {
-    from: ['remixed', 'RingOfHaggler_Name'],
-    edits: [['Szantażu', 'Targowania']],
-    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
+    own: '自译，未经母语者审校',
   },
   'RingOfHaggler.info': {
     own: '自译，未经母语者审校',
@@ -90,25 +94,42 @@ export default {
   'RingOfHaste.info': {
     own: '自译，未经母语者审校',
   },
-  'RingOfHerbalism.name': ['remixed', 'RingOfHerbalism_Name'],
-  'RingOfHerbalism.info': {
+  'RingOfHerbalism.name': {
     own: '自译，未经母语者审校',
   },
-  'RingOfMending.name': ['remixed', 'RingOfMending_Name'],
+  'RingOfHerbalism.info': {
+    from: ['remixed', 'RingOfHerbalism_Info'],
+    edits: [
+      ['na zebranie Rosy ', 'zebrania rosy '],
+      ['ze stratowanej ', 'z podeptanej '],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
+  },
+  'RingOfMending.name': {
+    own: '自译，未经母语者审校',
+  },
   'RingOfMending.info': {
     own: '自译，未经母语者审校',
   },
-  'RingOfPower.name': ['remixed', 'RingOfPower_Name'],
+  'RingOfPower.name': {
+    own: '自译，未经母语者审校',
+  },
   'RingOfPower.info': {
     own: '自译，未经母语者审校',
   },
-  'RingOfSatiety.name': ['remixed', 'RingOfSatiety_Name'],
+  'RingOfSatiety.name': {
+    own: '自译，未经母语者审校',
+  },
   'RingOfSatiety.info': ['remixed', 'RingOfSatiety_Info'],
-  'RingOfShadows.name': ['remixed', 'RingOfShadows_Name'],
+  'RingOfShadows.name': {
+    own: '自译，未经母语者审校',
+  },
   'RingOfShadows.info': {
     own: '自译，未经母语者审校',
   },
-  'RingOfThorns.name': ['remixed', 'RingOfThorns_Name'],
+  'RingOfThorns.name': {
+    own: '自译，未经母语者审校',
+  },
   'RingOfThorns.info': {
     own: '自译，未经母语者审校',
   },

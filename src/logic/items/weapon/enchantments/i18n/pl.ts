@@ -37,6 +37,6 @@ export default {
     name: '{item} mrozu',
   },
   Tempering: {
-    name: '{item} hartu',
+    name: '{item} hartowania',
   },
 } satisfies Translation<typeof en, 'pl'>;

@@ -1,4 +1,4 @@
-// 每条俄语出自哪个仓库的哪一条，测试按它逐条核对。新写的。
+// 每条波兰语出自哪个仓库的哪一条，测试按它逐条核对。新写的。
 
 import type { TranslationSources } from '@shared/i18n';
 import type { en } from './en';
@@ -16,14 +16,14 @@ export default {
     own: '自译，未经母语者审校',
   },
   'Journal.wellOfHealth': {
-    from: ['shattered', 'journal.notes$landmark.well_of_health'],
-    edits: [['studnia', 'Studnia']],
-    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
+    own: '自译，未经母语者审校',
   },
   'Journal.wellOfAwareness': {
     own: '自译，未经母语者审校',
   },
-  'Journal.wellOfTransmutation': ['remixed', 'Journal_WellTransmut'],
+  'Journal.wellOfTransmutation': {
+    own: '自译，未经母语者审校',
+  },
   'Journal.sacrificialFire': {
     own: '自译，未经母语者审校',
   },
@@ -39,18 +39,14 @@ export default {
   },
   'Journal.wandmaker': {
     from: ['shattered', 'actors.mobs.npcs.wandmaker.name'],
-    edits: [['stary', 'Stary']],
+    edits: [['stary ', 'Stary ']],
     reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'Journal.troll': {
-    from: ['shattered', 'actors.mobs.npcs.blacksmith.name'],
-    edits: [['troll', 'Troll']],
-    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
+    own: '自译，未经母语者审校',
   },
   'Journal.imp': {
-    from: ['shattered', 'actors.mobs.npcs.imp.name'],
-    edits: [['ambitny', 'Ambitny']],
-    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
+    own: '自译，未经母语者审校',
   },
   'LevelChange.welcome': {
     own: '自译，未经母语者审校',
@@ -64,7 +60,11 @@ export default {
   'LevelChange.chasm': {
     own: '自译，未经母语者审校',
   },
-  'LevelChange.water': ['remixed', 'GameScene_Water'],
+  'LevelChange.water': {
+    from: ['remixed', 'GameScene_Water'],
+    edits: [['ciebie.', 'siebie.']],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
+  },
   'LevelChange.grass': ['shattered', 'levels.level$feeling.grass_desc'],
   'LevelChange.secrets': {
     own: '自译，未经母语者审校',

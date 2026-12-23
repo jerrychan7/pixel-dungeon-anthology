@@ -1,4 +1,4 @@
-// 每条俄语出自哪个仓库的哪一条，测试按它逐条核对。新写的。
+// 每条波兰语出自哪个仓库的哪一条，测试按它逐条核对。新写的。
 
 import type { TranslationSources } from '@shared/i18n';
 import type { en } from './en';
@@ -27,14 +27,14 @@ export default {
   'Badge.levelReached4': ['remixed', 'Badges_LevelReached4'],
   'Badge.allPotionsIdentified': {
     from: ['remixed', 'Badges_AllPotions'],
-    edits: [['eliksiry', 'mikstury']],
+    edits: [['eliksiry ', 'mikstury ']],
     reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'Badge.allScrollsIdentified': ['remixed', 'Badges_AllScrolls'],
   'Badge.allRingsIdentified': ['remixed', 'Badges_AllRings'],
   'Badge.allWandsIdentified': {
     from: ['remixed', 'Badges_AllWands'],
-    edits: [['kostury', 'różdżki']],
+    edits: [['kostury ', 'różdżki ']],
     reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'Badge.allItemsIdentified': {
@@ -117,12 +117,21 @@ export default {
     own: '自译，未经母语者审校',
   },
   'Badge.itemLevel3': {
-    own: '自译，未经母语者审校',
+    from: ['remixed', 'Badges_ItemLvl3'],
+    edits: [
+      ['Pozyskano ', 'Zdobyto '],
+      ['9-tego ', '9. '],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'Badge.itemLevel4': {
     own: '自译，未经母语者审校',
   },
-  'Badge.rare': ['remixed', 'Badges_RareAll'],
+  'Badge.rare': {
+    from: ['remixed', 'Badges_RareAll'],
+    edits: [['unikatowe ', 'rzadkie ']],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
+  },
   'Badge.victory': {
     own: '自译，未经母语者审校',
   },
@@ -130,9 +139,7 @@ export default {
     own: '自译，未经母语者审校',
   },
   'Badge.masteryCombo': {
-    from: ['remixed', 'Badges_MasteryCombo'],
-    edits: [['Kombinacja', 'Seria']],
-    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
+    own: '自译，未经母语者审校',
   },
   'Badge.potionsCooked1': {
     own: '自译，未经母语者审校',
@@ -151,7 +158,10 @@ export default {
   },
   'Badge.grimWeapon': {
     from: ['remixed', 'Badges_GrimWepon'],
-    edits: [['Ponurą', 'ponurą']],
+    edits: [
+      ['Ponurą ', ''],
+      ['ą', 'ą kostuchy'],
+    ],
     reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'Badge.piranhas': {
@@ -238,9 +248,41 @@ export default {
     own: '自译，未经母语者审校',
   },
   'WndStory.halls': {
-    own: '自译，未经母语者审校',
+    from: ['remixed', 'WndStory_Halls'],
+    edits: [
+      ['W przeszłości ', 'Dawniej '],
+      ['kosztownym ', 'okupionym wielkimi stratami '],
+      ['przeciwko Prastaremu Bogowi, ', 'z prastarym bogiem '],
+      ['słabe ', 'osłabione, '],
+      [
+        'demonicznego plugastwa. Ostatecznie demony zacisnęły swe szpony ',
+        'niedobitków demonów. Demony stopniowo zacieśniały uchwyt ',
+      ],
+      ['teraz ', 'dziś '],
+      ['ono ', 'je '],
+      ['Korytarzami. ', 'Komnatami. '],
+      ['dotarło ', 'zeszło '],
+      ['daleko...', 'głęboko...'],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'IntroScene.text': {
-    own: '自译，未经母语者审校',
+    from: ['remixed', 'IntroScene_Txt'],
+    edits: [
+      ['Wielu ', 'Przed tobą wielu '],
+      ['przed tobą ', 'najróżniejszego rodzaju '],
+      ['Lochu. ', 'Lochów. '],
+      ['z nich powrócili ', 'wrócili '],
+      ['których częstokroć nawet wcześniej nie słyszano. ', 'większości słuch zaginął. '],
+      ['odzyskać ', 'zdobyć '],
+      ['o którym krążą słuchy że jest ', 'który podobno '],
+      ['ty ', 'ty jest '],
+      ['Lochu. Postanawiasz ', 'Lochów. Czujesz, '],
+      ['jesteś gotowy ', 'to wyzwanie '],
+      ['wyzwanie, ale ', 'twoje siły, a '],
+      ['czujesz ', ''],
+      ['fortuna ', 'los '],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
 } satisfies TranslationSources<typeof en>;

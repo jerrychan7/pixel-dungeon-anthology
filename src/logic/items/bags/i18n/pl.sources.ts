@@ -6,9 +6,7 @@ import type { en } from './en';
 // 第三项是取用时去掉的后缀。own 是没照抄的原因。
 export default {
   'Keyring.name': {
-    from: ['remixed', 'Keyring_Name'],
-    edits: [['breloczek', 'kółko']],
-    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
+    own: '自译，未经母语者审校',
   },
   'Keyring.info': {
     own: '自译，未经母语者审校',

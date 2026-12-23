@@ -20,7 +20,7 @@ export default {
     stay: 'Jeszcze nie koniec',
   },
   BadgesScene: {
-    title: 'Twoje Odznaki',
+    title: 'Twoje odznaki',
     locked: 'Zablokowana odznaka',
   },
   ExitButton: {
@@ -47,15 +47,15 @@ export default {
     selectHero: 'Wybierz bohatera',
     challenges: 'Wyzwania',
     unlock: 'Aby odblokować tę klasę, pokonaj 3. bossa inną klasą',
-    load: 'Wczytaj Grę',
-    newGame: 'Nowa Gra',
+    load: 'Wczytaj grę',
+    newGame: 'Nowa gra',
     erase: 'Usuń bieżącą grę',
     depthLevel: 'Piętro: {depth}, poziom: {level}',
     really: 'Czy na pewno chcesz rozpocząć nową grę?',
     warning: 'Twoja obecna gra zostanie usunięta.',
     yes: 'Tak, zacznij nową grę',
     no: 'Nie, wróć do menu głównego',
-    winTheGame: 'Aby odblokować "Wyzwania", przejdź grę jakąkolwiek postacią.',
+    winTheGame: 'Aby odblokować „Wyzwania”, przejdź grę jakąkolwiek postacią.',
     damagedSave:
       'Zapisu tej klasy nie da się odczytać. Gdy zaczniesz nową grę, jego kopia zostanie zachowana.',
   },

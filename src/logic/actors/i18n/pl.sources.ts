@@ -1,4 +1,4 @@
-// 每条 ru 译文出自哪个仓库的哪一条，测试按它逐条核对。新写的。
+// 每条 pl 译文出自哪个仓库的哪一条，测试按它逐条核对。新写的。
 
 import type { TranslationSources } from '@shared/i18n';
 import type { en } from './en';
@@ -26,7 +26,9 @@ export default {
   },
   'Char.dodged': ['shattered', 'actors.char.def_verb'],
   'Char.poisoned': ['shattered', 'actors.buffs.poison.name'],
-  'Char.amok': ['shattered', 'actors.buffs.amok.name'],
+  'Char.amok': {
+    own: '自译，未经母语者审校',
+  },
   'Char.slowed': ['shattered', 'actors.buffs.slow.name'],
   'Char.mind': ['remixed', 'Char_StaMind'],
   'Char.vision': ['remixed', 'Char_StaVision'],
@@ -36,7 +38,9 @@ export default {
   },
   'Char.rooted': ['shattered', 'actors.buffs.roots.name'],
   'Char.crippled': ['shattered', 'actors.buffs.cripple.name'],
-  'Char.bleeding': ['shattered', 'actors.buffs.bleeding.name'],
+  'Char.bleeding': {
+    own: '自译，未经母语者审校',
+  },
   'Char.dizzy': {
     own: '自译，未经母语者审校',
   },

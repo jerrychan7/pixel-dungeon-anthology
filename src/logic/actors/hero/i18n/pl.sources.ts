@@ -1,4 +1,4 @@
-// 每条 ru 译文出自哪个仓库的哪一条，测试按它逐条核对。新写的。
+// 每条 pl 译文出自哪个仓库的哪一条，测试按它逐条核对。新写的。
 
 import type { TranslationSources } from '@shared/i18n';
 import type { en } from './en';
@@ -31,14 +31,14 @@ export default {
   'Hero.furious': {
     own: '自译，未经母语者审校',
   },
-  'Hero.furiousStatus': ['shattered', 'actors.buffs.fury.name'],
+  'Hero.furiousStatus': {
+    own: '自译，未经母语者审校',
+  },
   'Hero.charmed': {
     own: '自译，未经母语者审校',
   },
   'Hero.crippled': {
-    from: ['shattered', 'actors.buffs.cripple.heromsg'],
-    edits: [['Jesteś', 'Zostajesz']],
-    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
+    own: '自译，未经母语者审校',
   },
   'Hero.bleeding': ['shattered', 'actors.buffs.bleeding.heromsg'],
   'Hero.spinning': ['remixed', 'Hero_StaVertigo'],
@@ -48,7 +48,10 @@ export default {
   'Hero.somethingElse': ['remixed', 'Hero_SomethingElse'],
   'Hero.lockedChest': {
     from: ['remixed', 'Hero_LockedChest'],
-    edits: [['ty nie posiadasz', 'nie masz']],
+    edits: [
+      ['ty ', ''],
+      ['posiadasz ', 'masz '],
+    ],
     reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'Hero.lockedDoor': ['shattered', 'actors.hero.hero.locked_door'],
@@ -70,7 +73,13 @@ export default {
   'HeroClass.warrior': ['shattered', 'actors.hero.heroclass.warrior'],
   'HeroClass.warriorPerk1': ['remixed', 'HeroClass_WarPerks_0'],
   'HeroClass.warriorPerk2': {
-    own: '自译，未经母语者审校',
+    from: ['remixed', 'HeroClass_WarPerks_1'],
+    edits: [
+      ['unikatowym ', 'wyjątkowym '],
+      ['Ten miecz może zostać ', 'Można go '],
+      ['"przekuty" by wzmocnić ', '„przekuć”, aby ulepszyć '],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'HeroClass.warriorPerk3': {
     own: '自译，未经母语者审校',
@@ -85,9 +94,18 @@ export default {
   'HeroClass.magePerk1': {
     own: '自译，未经母语者审校',
   },
-  'HeroClass.magePerk2': ['remixed', 'HeroClass_MagPerks_1'],
+  'HeroClass.magePerk2': {
+    from: ['remixed', 'HeroClass_MagPerks_1'],
+    edits: [['dużo ', '']],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
+  },
   'HeroClass.magePerk3': {
-    own: '自译，未经母语者审校',
+    from: ['remixed', 'HeroClass_MagPerks_2'],
+    edits: [
+      ['Każde zjedzone pożywienie ', 'Każdy zjedzony posiłek '],
+      ['rożkom ', 'różdżkom '],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'HeroClass.magePerk4': {
     own: '自译，未经母语者审校',
@@ -109,18 +127,28 @@ export default {
     own: '自译，未经母语者审校',
   },
   'HeroClass.roguePerk5': {
-    own: '自译，未经母语者审校',
+    from: ['remixed', 'HeroClass_RogPerks_4'],
+    edits: [
+      ['Łotrzyki wytrzymują ', 'Łotrzykowie mogą '],
+      ['j ', 'j obyć się '],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'HeroClass.roguePerk6': {
     own: '自译，未经母语者审校',
   },
   'HeroClass.huntress': ['shattered', 'actors.hero.heroclass.huntress'],
   'HeroClass.huntressPerk1': {
-    own: '自译，未经母语者审校',
+    from: ['remixed', 'HeroClass_HunPerks_0'],
+    edits: [
+      ['15-stoma ', '15 '],
+      ['Życia.', 'zdrowia.'],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'HeroClass.huntressPerk2': {
     from: ['remixed', 'HeroClass_HunPerks_1'],
-    edits: [['unikatowym', 'wyjątkowym']],
+    edits: [['unikatowym ', 'wyjątkowym ']],
     reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'HeroClass.huntressPerk3': {
@@ -128,7 +156,10 @@ export default {
   },
   'HeroClass.huntressPerk4': {
     from: ['remixed', 'HeroClass_HunPerks_3'],
-    edits: [['otrzymują więcej życia', 'zyskują więcej zdrowia']],
+    edits: [
+      ['otrzymują ', 'zyskują '],
+      ['życia ', 'zdrowia '],
+    ],
     reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'HeroClass.huntressPerk5': {
@@ -148,7 +179,13 @@ export default {
   },
   'HeroSubClass.warlock': ['shattered', 'actors.hero.herosubclass.warlock'],
   'HeroSubClass.warlockDesc': {
-    own: '自译，未经母语者审校',
+    from: ['remixed', 'HeroSubClass_DescWarL'],
+    edits: [
+      ['wchłania ', 'pochłania '],
+      ['Leczy ona poniesione obrażenia ', 'To leczy rany '],
+      ['syci jego ', 'zaspokaja '],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'HeroSubClass.battlemage': ['shattered', 'actors.hero.herosubclass.battlemage'],
   'HeroSubClass.battlemageDesc': {

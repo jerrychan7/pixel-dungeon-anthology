@@ -18,14 +18,14 @@ export default {
     tileDesc: 'W tym miejscu unosi się chmura gazu paraliżującego.',
   },
   SacrificialFire: {
-    worthy: '"Twoja ofiara jest godna..." ',
-    unworthy: '"Twoja ofiara jest niegodna..." ',
-    reward: '"Twoja ofiara jest godna, a więc i ty!" ',
+    worthy: '„Twoja ofiara jest godna...” ',
+    unworthy: '„Twoja ofiara jest niegodna...” ',
+    reward: '„Twoja ofiara jest godna, a więc i ty!” ',
     tileDesc:
       'Płonie tu ogień ofiarny. Każda istota, której dotkną te płomienie, zostaje naznaczona jako ofiara dla duchów lochów.',
   },
   Marked: {
-    name: 'Piętno ofiary',
+    name: 'piętno ofiary',
   },
   ToxicGas: {
     tileDesc: 'W tym miejscu unosi się zielonkawa chmura toksycznego gazu.',

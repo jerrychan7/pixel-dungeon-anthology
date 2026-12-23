@@ -1,4 +1,4 @@
-// 每条 ru 译文出自哪个仓库的哪一条，测试按它逐条核对。新写的。
+// 每条 pl 译文出自哪个仓库的哪一条，测试按它逐条核对。新写的。
 
 import type { TranslationSources } from '@shared/i18n';
 import type { en } from './en';
@@ -18,13 +18,19 @@ export default {
     own: '自译，未经母语者审校',
   },
   'Sleeping.status': {
-    own: '自译，未经母语者审校',
+    from: ['remixed', 'Mob_StaSleepingStatus'],
+    edits: [['%s ', '{name}: ']],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'Wandering.status': {
-    own: '自译，未经母语者审校',
+    from: ['remixed', 'Mob_StaWanderingStatus'],
+    edits: [['%s ', '{name}: ']],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'Hunting.status': {
-    own: '自译，未经母语者审校',
+    from: ['remixed', 'Mob_StaHuntingStatus'],
+    edits: [['%s ', '{name}: ']],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'Fleeing.status': {
     own: '自译，未经母语者审校',
@@ -32,7 +38,9 @@ export default {
   'Passive.status': {
     own: '自译，未经母语者审校',
   },
-  'Acidic.name': ['shattered', 'actors.mobs.acidic.name'],
+  'Acidic.name': {
+    own: '自译，未经母语者审校',
+  },
   'Albino.name': ['shattered', 'actors.mobs.albino.name'],
   'Bandit.name': ['shattered', 'actors.mobs.bandit.name'],
   'Bat.name': ['shattered', 'actors.mobs.bat.name'],
@@ -53,7 +61,14 @@ export default {
     own: '自译，未经母语者审校',
   },
   'Crab.desc': {
-    own: '自译，未经母语者审校',
+    from: ['remixed', 'Crab_Desc'],
+    edits: [
+      ['olbrzymie ', 'ogromne '],
+      ['są ', 'stoją '],
+      ['górze ', 'szczycie '],
+      ['egzoszkielet potrafi wytrzymać nawet potężne ', 'pancerz wytrzymuje ciężkie '],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'CursePersonification.name': {
     own: '自译，未经母语者审校',
@@ -95,7 +110,20 @@ export default {
   },
   'Gnoll.name': ['shattered', 'actors.mobs.gnoll.name'],
   'Gnoll.desc': {
-    own: '自译，未经母语者审校',
+    from: ['shattered', 'actors.mobs.gnoll.desc'],
+    edits: [
+      ['hienopodobne ', 'podobne do hien '],
+      ['Żyją ', 'Mieszkają '],
+      ['wyruszając ', 'wyprawiając się '],
+      ['rabunek ', 'łupieżcze wypady '],
+      [
+        'powierzchni. Gnolle zwiadowcy są stałymi członkami ich bandy, ',
+        'powierzchnię. Zwiadowcy to szeregowi członkowie stada, ',
+      ],
+      ['są ', ''],
+      ['inteligentni ', 'bystrzy '],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'Golem.name': ['shattered', 'actors.mobs.golem.name'],
   'Golem.defenseVerb': ['shattered', 'actors.mobs.golem.def_verb'],
@@ -145,7 +173,16 @@ export default {
     own: '自译，未经母语者审校',
   },
   'Monk.desc': {
-    own: '自译，未经母语者审校',
+    from: ['remixed', 'Monk_Desc'],
+    edits: [
+      ['fanatycy ', 'fanatycy, '],
+      ['zobowiązali ', 'poświęcili '],
+      ['chronić sekrety ich ', 'strzeżeniu sekretów swojego '],
+      ['obcymi z zewnątrz. ', 'obcymi. '],
+      ['żadnego ', ''],
+      ['tradycyjnej ', ''],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'Monk.disarm': {
     own: '自译，未经母语者审校',
@@ -203,10 +240,9 @@ export default {
   'Swarm.desc': {
     from: ['shattered', 'actors.mobs.swarm.desc'],
     edits: [
-      [
-        'gniewnie brzęczy. Każdy nie-magiczny atak rozdzieli',
-        'bzyczy gniewnie. Każdy niemagiczny atak rozdziela',
-      ],
+      ['gniewnie brzęczy. ', 'bzyczy gniewnie. '],
+      ['nie-magiczny ', 'niemagiczny '],
+      ['rozdzieli ', 'rozdziela '],
     ],
     reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
@@ -222,9 +258,7 @@ export default {
     edits: [['wolny...', 'wolność...']],
     reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
-  'Tengu.gotcha': {
-    own: '自译，未经母语者审校',
-  },
+  'Tengu.gotcha': ['shattered', 'actors.mobs.tengu.notice_gotcha'],
   'Thief.name': ['shattered', 'actors.mobs.thief.name'],
   'Thief.desc': {
     own: '自译，未经母语者审校',

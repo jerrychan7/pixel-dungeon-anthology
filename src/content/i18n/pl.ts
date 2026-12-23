@@ -1,4 +1,4 @@
-// 俄语。取自 pd.ignore 下的 shattered-pixel-dungeon（提交 0fbf411d7）和 remixed-dungeon（提交 b2a2e03d4），均为 GPLv3。
+// 波兰语。取自 pd.ignore 下的 shattered-pixel-dungeon（提交 0fbf411d7）和 remixed-dungeon（提交 b2a2e03d4），均为 GPLv3。
 // 每一条取自哪里见同目录的 pl.sources.ts。没有译文的键显示英文。2026-12-24 整理。
 
 import type { en } from './en';
@@ -38,8 +38,8 @@ export default {
     bossSlain1AllClasses: '1. boss pokonany jako: wojownik, mag, łotrzyk i łowczyni',
     bossSlain3AllSubclasses:
       '3. boss pokonany jako: gladiator, berserk, czarnoksiężnik, mag bojowy, sprinter, skrytobójca, strzelczyni i strażniczka',
-    ringOfHaggler: 'Zdobyto Pierścień Targowania',
-    ringOfThorns: 'Zdobyto Pierścień Cierni',
+    ringOfHaggler: 'Zdobyto pierścień targowania',
+    ringOfThorns: 'Zdobyto pierścień cierni',
     strengthAttained1: 'Zdobyta siła: 13',
     strengthAttained2: 'Zdobyta siła: 15',
     strengthAttained3: 'Zdobyta siła: 17',
@@ -52,7 +52,7 @@ export default {
     itemLevel2: 'Zdobyto przedmiot 6. poziomu',
     itemLevel3: 'Zdobyto przedmiot 9. poziomu',
     itemLevel4: 'Zdobyto przedmiot 12. poziomu',
-    rare: 'Wszystkie unikatowe potwory pokonane',
+    rare: 'Wszystkie rzadkie potwory pokonane',
     victory: 'Zdobyto Amulet Yendoru',
     victoryAllClasses: 'Amulet Yendoru zdobyty jako: wojownik, mag, łotrzyk i łowczyni',
     masteryCombo: 'Seria 7 uderzeń',
@@ -61,7 +61,7 @@ export default {
     potionsCooked3: 'Uwarzone mikstury: 9',
     potionsCooked4: 'Uwarzone mikstury: 12',
     noMonstersSlain: 'Piętro ukończone bez zabicia żadnego potwora',
-    grimWeapon: 'Potwór zabity ponurą bronią',
+    grimWeapon: 'Potwór zabity bronią kostuchy',
     piranhas: 'Zabite piranie: 6',
     nightHunter: 'Potwory zabite nocą: 15',
     gamesPlayed1: 'Rozegrane gry: 10',
@@ -84,7 +84,7 @@ export default {
   ResultDescriptions: {
     mob: 'Zabójca: {mob}. Piętro {depth}',
     boss: 'Zabójca: {boss}. Piętro {depth}',
-    wand: 'Śmierć od własnej broni: {wand}. Piętro {depth}',
+    wand: 'Przyczyna śmierci: własna {wand}. Piętro {depth}',
     glyph: 'Przyczyna śmierci: {glyph}. Piętro {depth}',
     bomb: 'Śmierć od wybuchu bomby na piętrze {depth}',
     trap: 'Śmierć od wyładowania: {trap}. Piętro {depth}',

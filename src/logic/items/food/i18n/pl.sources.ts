@@ -14,7 +14,11 @@ export default {
   'FrozenCarpaccio.invisible': ['shattered', 'items.food.frozencarpaccio.invis'],
   'FrozenCarpaccio.harden': ['shattered', 'items.food.frozencarpaccio.hard'],
   'FrozenCarpaccio.refresh': ['shattered', 'items.food.frozencarpaccio.refresh'],
-  'FrozenCarpaccio.better': ['shattered', 'items.food.frozencarpaccio.better'],
+  'FrozenCarpaccio.better': {
+    from: ['shattered', 'items.food.frozencarpaccio.better'],
+    edits: [['znacznie ', '']],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
+  },
   'FrozenCarpaccio.info': {
     own: '自译，未经母语者审校',
   },

@@ -12,7 +12,12 @@ export default {
     own: '自译，未经母语者审校',
   },
   'Wand.weapon': {
-    own: '自译，未经母语者审校',
+    from: ['remixed', 'Wand_Weapon'],
+    edits: [
+      ['Możesz ', 'Tej różdżki możesz '],
+      ['tego kostura ', ''],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'Wand.fizzles': {
     own: '自译，未经母语者审校',
@@ -128,7 +133,7 @@ export default {
   },
   'WandOfMagicMissile.selectWand': {
     from: ['remixed', 'WandOfMagicMissile_SelectWand'],
-    edits: [['kostur', 'różdżkę']],
+    edits: [['kostur ', 'różdżkę ']],
     reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'WandOfMagicMissile.disenchanted': {

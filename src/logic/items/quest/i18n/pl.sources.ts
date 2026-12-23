@@ -13,7 +13,18 @@ export default {
   },
   'DarkGold.name': ['shattered', 'items.quest.darkgold.name'],
   'DarkGold.info': {
-    own: '自译，未经母语者审校',
+    from: ['shattered', 'items.quest.darkgold.desc'],
+    edits: [
+      ['nie ', ''],
+      ['m ', 'm nie '],
+      ['jego koloru ', 'barwy '],
+      ['nim ', ''],
+      ['ale ', 'lecz '],
+      ['pod światłem dziennym, ', 'w świetle dnia, przez '],
+      ['czyni go bezużytecznym ', ''],
+      ['powierzchni.', 'powierzchni jest bezużyteczny.'],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'DriedRose.name': ['shattered', 'items.artifacts.driedrose.name'],
   'DriedRose.info': {

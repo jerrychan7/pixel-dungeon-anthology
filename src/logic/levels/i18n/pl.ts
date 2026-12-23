@@ -1,4 +1,4 @@
-// 俄语。取自 pd.ignore 下的 shattered-pixel-dungeon（提交 0fbf411d7）和 remixed-dungeon（提交 b2a2e03d4），均为 GPLv3。
+// 波兰语。取自 pd.ignore 下的 shattered-pixel-dungeon（提交 0fbf411d7）和 remixed-dungeon（提交 b2a2e03d4），均为 GPLv3。
 // 每一条取自哪里见同目录的 pl.sources.ts。没有译文的键显示英文。2026-12-24 整理。
 
 import type { en } from './en';
@@ -27,14 +27,14 @@ export default {
     wellName: 'Studnia',
     emptyWellName: 'Pusta studnia',
     statueName: 'Posąg',
-    toxicTrapName: 'pułapka z toksycznym gazem',
+    toxicTrapName: 'Pułapka z toksycznym gazem',
     fireTrapName: 'Pułapka ognista',
     paralyticTrapName: 'Pułapka z gazem paraliżującym',
-    poisonTrapName: 'strzałkowa pułapka z trucizną',
-    alarmTrapName: 'pułapka alarmowa',
+    poisonTrapName: 'Strzałkowa pułapka z trucizną',
+    alarmTrapName: 'Pułapka alarmowa',
     lightningTrapName: 'Pułapka elektryczna',
-    grippingTrapName: 'chwytająca pułapka',
-    summoningTrapName: 'pułapka przyzywająca',
+    grippingTrapName: 'Chwytająca pułapka',
+    summoningTrapName: 'Pułapka przyzywająca',
     inactiveTrapName: 'Użyta pułapka',
     bookshelfName: 'Biblioteczka',
     alchemyName: 'Tygiel alchemiczny',
@@ -44,7 +44,7 @@ export default {
     exitDesc: 'Schody prowadzą w dół, na niższe piętro.',
     embersDesc: 'Podłogę pokrywa żar.',
     highGrassDesc: 'Gęsta roślinność zasłania widok.',
-    lockedDoorDesc: 'Te drzwi są zamknięte, potrzebujesz odpowiedniego klucza by je otworzyć.',
+    lockedDoorDesc: 'Te drzwi są zamknięte, potrzebujesz odpowiedniego klucza, by je otworzyć.',
     lockedExitDesc: 'Ciężkie kraty blokują zejście na dół.',
     barricadeDesc:
       'Drewniana barykada jest solidna, ale wyschła po tylu latach. Może da się ją spalić?',

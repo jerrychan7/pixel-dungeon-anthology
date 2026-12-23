@@ -25,7 +25,9 @@ export default {
     edits: [['skończyłem!', 'koniec']],
     reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
-  'BadgesScene.title': ['shattered', 'windows.wndjournal$badgestab.title_main_menu'],
+  'BadgesScene.title': {
+    own: '自译，未经母语者审校',
+  },
   'BadgesScene.locked': {
     own: '自译，未经母语者审校',
   },
@@ -72,12 +74,18 @@ export default {
   'StartScene.unlock': {
     own: '自译，未经母语者审校',
   },
-  'StartScene.load': ['remixed', 'StartScene_Load'],
-  'StartScene.newGame': ['shattered', 'scenes.startscene.new'],
-  'StartScene.erase': {
-    from: ['remixed', 'StartScene_Erase'],
-    edits: [['aktualna', 'bieżącą']],
+  'StartScene.load': {
+    from: ['remixed', 'StartScene_Load'],
+    edits: [['Grę', 'grę']],
     reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
+  },
+  'StartScene.newGame': {
+    from: ['shattered', 'scenes.startscene.new'],
+    edits: [['Gra', 'gra']],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
+  },
+  'StartScene.erase': {
+    own: '自译，未经母语者审校',
   },
   'StartScene.depthLevel': {
     own: '自译，未经母语者审校',
@@ -86,7 +94,11 @@ export default {
   'StartScene.warning': ['remixed', 'StartScene_Warning'],
   'StartScene.yes': ['remixed', 'StartScene_Yes'],
   'StartScene.no': ['remixed', 'StartScene_No'],
-  'StartScene.winTheGame': ['remixed', 'StartScene_WinGame'],
+  'StartScene.winTheGame': {
+    from: ['remixed', 'StartScene_WinGame'],
+    edits: [['"Wyzwania", ', '„Wyzwania”, ']],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
+  },
   'StartScene.damagedSave': {
     own: '自译，未经母语者审校',
   },

@@ -40,7 +40,7 @@ export default {
     info: 'Ten pierścień zwiększa szansę trafienia wroga.',
   },
   RingOfDetection: {
-    name: 'Pierścień Wykrywania',
+    name: 'pierścień wykrywania',
     info: 'Ten pierścień pozwala zauważać ukryte sekrety - pułapki i tajne drzwi - bez tracenia czasu na szukanie. Zdegradowane pierścienie wykrywania przytępiają zmysły i utrudniają dostrzeganie sekretów nawet podczas aktywnego szukania.',
   },
   RingOfElements: {
@@ -52,7 +52,7 @@ export default {
     info: 'Ten pierścień zwiększa szansę uniku przed atakiem wroga.',
   },
   RingOfHaggler: {
-    name: 'Pierścień Targowania',
+    name: 'pierścień targowania',
     info: 'Właściwie ten pierścień nie daje żadnego magicznego efektu, ale pokazuje sklepikarzom i handlarzom, że jego właściciel należy do Gildii Złodziei. Zwykle chętnie dają zniżkę w zamian za gwarancję chwilowej nietykalności. Ulepszenie go nie daje żadnych dodatkowych korzyści.',
   },
   RingOfHaste: {
@@ -60,27 +60,27 @@ export default {
     info: 'Ten pierścień przyspiesza upływ czasu noszącego, dzięki czemu wszystkie czynności można wykonywać nieco szybciej.',
   },
   RingOfHerbalism: {
-    name: 'Pierścień Zielarstwa',
+    name: 'pierścień zielarstwa',
     info: 'Ten pierścień zwiększa szansę zebrania rosy i nasion z podeptanej trawy.',
   },
   RingOfMending: {
-    name: 'Pierścień Regeneracji',
+    name: 'pierścień regeneracji',
     info: 'Ten pierścień wzmacnia zdolności regeneracyjne ciała, przyspieszając odzyskiwanie utraconego zdrowia. Zdegradowane pierścienie osłabiają, a nawet wstrzymują naturalną regenerację.',
   },
   RingOfPower: {
-    name: 'Pierścień Mocy',
+    name: 'pierścień mocy',
     info: 'Twoje różdżki stają się potężniejsze w polu energii emanującym z tego pierścienia. Zdegradowane pierścienie mocy przeciwnie, osłabiają różdżki.',
   },
   RingOfSatiety: {
-    name: 'Pierścień Sytości',
+    name: 'pierścień sytości',
     info: 'Noszenie tego pierścienia sprawi, że możesz wytrzymać dłużej bez jedzenia. Zdegradowane pierścienie dadzą efekt odwrotny.',
   },
   RingOfShadows: {
-    name: 'Pierścień Cieni',
+    name: 'pierścień cieni',
     info: 'Gdy nosisz ten pierścień, wrogom trudniej cię zauważyć. Zdegradowane pierścienie cieni alarmują wrogów, którzy inaczej mogliby cię nie dostrzec.',
   },
   RingOfThorns: {
-    name: 'Pierścień Cierni',
+    name: 'pierścień cierni',
     info: 'Ten pierścień nie daje prawdziwych cierni, ale wróg, który cię atakuje, sam zostaje zraniony częścią zadanych przez siebie obrażeń. Ulepszenie go nie daje żadnych dodatkowych korzyści.',
   },
 } satisfies Translation<typeof en, 'pl'>;

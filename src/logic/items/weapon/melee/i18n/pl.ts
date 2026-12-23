@@ -13,9 +13,9 @@ export default {
       degraded: 'Ten przedmiot ({name}) to zdegradowana broń biała klasy {tier}. ',
       broken: 'Ten przedmiot ({name}) to zepsuta broń biała klasy {tier}. ',
     },
-    damage: 'Zadaje średnio {damage} punktów obrażeń na cios. ',
+    damage: 'Zadaje średnio {damage} pkt obrażeń na cios. ',
     typicalDamage:
-      'Zwykle zadaje średnio {damage} punktów obrażeń na cios i wymaga {str} punktów siły. ',
+      'Zwykle zadaje średnio {damage} pkt obrażeń na cios i wymaga {str} punktów siły. ',
     tooHeavy: 'Ta broń prawdopodobnie jest dla ciebie za ciężka. ',
     balance: {
       fast: 'To dość szybka broń. ',

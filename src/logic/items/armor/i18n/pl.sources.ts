@@ -6,7 +6,9 @@ import type { en } from './en';
 // 第三项是取用时去掉的后缀。own 是没照抄的原因。
 export default {
   'Armor.equipCursed': {
-    own: '自译，未经母语者审校',
+    from: ['remixed', 'Armor_EquipCursed'],
+    edits: [['twój %s ', '{item}: ']],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'Armor.identify': {
     own: '自译，未经母语者审校',
@@ -28,7 +30,14 @@ export default {
     own: '自译，未经母语者审校',
   },
   'Armor.typical': {
-    own: '自译，未经母语者审校',
+    from: ['remixed', 'Armor_Info4'],
+    edits: [
+      ['%1$s wchłania ', 'rzecz tego rodzaju ({name}) pochłania '],
+      ['%2$d ', '{absorb} '],
+      ['ń ', 'ń na atak '],
+      ['%3$d ', '{str} '],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'Armor.tooHeavy': {
     from: ['shattered', 'items.armor.armor.probably_too_heavy'],
@@ -45,9 +54,18 @@ export default {
     own: '自译，未经母语者审校',
   },
   'ClassArmor.lowHealth': ['remixed', 'ClassArmor_LowHealt'],
-  'ClassArmor.notEquipped': ['shattered', 'items.armor.classarmor.not_equipped'],
+  'ClassArmor.notEquipped': {
+    from: ['shattered', 'items.armor.classarmor.not_equipped'],
+    edits: [['zbroję ', 'zbroję, ']],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
+  },
   'ClassArmor.info': {
-    own: '自译，未经母语者审校',
+    from: ['remixed', 'ClassArmor_Desc'],
+    edits: [
+      [' ', ' coś '],
+      ['wspaniale!', 'niesamowicie!'],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'ClothArmor.name': ['shattered', 'items.armor.clotharmor.name'],
   'ClothArmor.info': ['shattered', 'items.armor.clotharmor.desc'],
@@ -58,7 +76,14 @@ export default {
     own: '自译，未经母语者审校',
   },
   'LeatherArmor.name': ['shattered', 'items.armor.leatherarmor.name'],
-  'LeatherArmor.info': ['shattered', 'items.armor.leatherarmor.desc'],
+  'LeatherArmor.info': {
+    from: ['shattered', 'items.armor.leatherarmor.desc'],
+    edits: [
+      ['zwierzęcej skóry. ', 'skóry potworów. '],
+      ['kamizelka, ', 'zbroja, '],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
+  },
   'MageArmor.notMage': ['remixed', 'MageArmor_NotMage'],
   'MageArmor.name': ['remixed', 'MageArmor_Name'],
   'MageArmor.info': {
@@ -71,7 +96,7 @@ export default {
   'RogueArmor.fov': ['shattered', 'actors.hero.abilities.rogue.smokebomb.fov'],
   'RogueArmor.notRogue': {
     from: ['remixed', 'RogueArmor_NotRogue'],
-    edits: [['łotrzyki', 'łotrzykowie']],
+    edits: [['łotrzyki ', 'łotrzykowie ']],
     reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'RogueArmor.name': {
@@ -85,7 +110,7 @@ export default {
   'ScaleArmor.info': ['shattered', 'items.armor.scalearmor.desc'],
   'WarriorArmor.notWarrior': {
     from: ['remixed', 'WarriorArmor_NotWarrior'],
-    edits: [['użyć', 'używać']],
+    edits: [['użyć ', 'używać ']],
     reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'WarriorArmor.name': ['remixed', 'WarriorArmor_Name'],

@@ -24,7 +24,7 @@ export default {
   },
   ClassArmor: {
     lowHealth: 'Twoje zdrowie jest zbyt niskie!',
-    notEquipped: 'Musisz nosić tę zbroję by używać jej specjalnych mocy!',
+    notEquipped: 'Musisz nosić tę zbroję, by używać jej specjalnych mocy!',
     info: 'To coś wygląda niesamowicie!',
   },
   ClothArmor: {
@@ -39,7 +39,7 @@ export default {
   },
   LeatherArmor: {
     name: 'skórzana zbroja',
-    info: 'Pancerz zrobiony z wyprawionej zwierzęcej skóry. Co prawda nie jest tak lekki, jak płócienna kamizelka, ale zapewnia lepszą ochronę.',
+    info: 'Pancerz zrobiony z wyprawionej skóry potworów. Co prawda nie jest tak lekki, jak płócienna zbroja, ale zapewnia lepszą ochronę.',
   },
   MageArmor: {
     notMage: 'Tylko magowie mogą używać tej zbroi!',
@@ -59,7 +59,7 @@ export default {
     notRogue: 'Tylko łotrzykowie mogą nosić tę zbroję!',
     name: 'strój łotrzyka',
     prompt: 'Wybierz cel skoku',
-    info: 'W tym ciemnym stroju łotrzyk może wykonać sztuczkę zwaną "bombą dymną" (choć bez prawdziwych materiałów wybuchowych): oślepia wrogów, którzy go widzą, i odskakuje w bok.',
+    info: 'W tym ciemnym stroju łotrzyk może wykonać sztuczkę zwaną „bombą dymną” (choć bez prawdziwych materiałów wybuchowych): oślepia wrogów, którzy go widzą, i odskakuje w bok.',
   },
   ScaleArmor: {
     name: 'zbroja łuskowa',

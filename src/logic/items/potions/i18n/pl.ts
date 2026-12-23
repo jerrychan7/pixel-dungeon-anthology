@@ -8,8 +8,8 @@ export default {
   Potion: {
     harmfulTitle: 'Szkodliwa mikstura!',
     beneficialTitle: 'Dobra mikstura',
-    yes: 'Tak, wiem co robię.',
-    no: 'Nie, rozmyśliłem się',
+    yes: 'Tak, wiem, co robię',
+    no: 'Nie, jednak nie',
     sureDrink: 'Na pewno chcesz to wypić? Takie mikstury zwykle lepiej rzucać we wrogów.',
     sureThrow: 'Na pewno chcesz tym rzucić? Zwykle lepiej to wypić.',
     shatter: 'Fiolka pęka, a {color} ciecz rozlewa się nieszkodliwie',
@@ -46,7 +46,7 @@ export default {
   },
   PotionOfInvisibility: {
     name: 'mikstura niewidzialności',
-    desc: 'Po wypiciu tej mikstury na pewien czas stajesz się niewidzialny i wrogowie cię nie widzą. Atak na wroga, a także użycie różdżki lub zwoju na oczach wroga przerywa efekt.',
+    desc: 'Ta mikstura na pewien czas zapewnia niewidzialność i wrogowie cię nie widzą. Atak na wroga, a także użycie różdżki lub zwoju na oczach wroga przerywa efekt.',
     apply: 'Twoje ręce stały się niewidzialne!',
   },
   PotionOfLevitation: {
@@ -72,7 +72,7 @@ export default {
   },
   PotionOfParalyticGas: {
     name: 'mikstura paraliżującego gazu',
-    desc: 'W zetknięciu z powietrzem płyn z tej fiolki zmienia się w odrętwiający żółty opar. Kto go wciągnie, zostaje natychmiast sparaliżowany i nie może się ruszać jeszcze przez jakiś czas po rozwianiu chmury. Można nią rzucić w odległych wrogów, by objąć ich działaniem gazu.',
+    desc: 'W zetknięciu z powietrzem płyn z tej fiolki zmienia się w odrętwiający żółty opar. Kto go wciągnie, zostaje natychmiast sparaliżowany i nie może się ruszać jeszcze przez jakiś czas po rozwianiu chmury. Miksturą można rzucić w odległych wrogów, by objąć ich działaniem gazu.',
   },
   PotionOfPurity: {
     name: 'mikstura oczyszczenia',

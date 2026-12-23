@@ -44,7 +44,7 @@ export default {
     curse1:
       'Witaj, śmiałku... Kiedyś byłem taki jak ty - silny i pewny siebie... A teraz jestem martwy... Lecz nie mogę opuścić tego miejsca, bo pęta mnie straszliwa klątwa... Proszę... Pomóż mi... _Zniszcz klątwę_...',
     curse2:
-      'Dziękuję, {hero}! Klątwa złamana i mogę wreszcie odpocząć... Proszę, weź jeden z tych przedmiotów, może przydadzą ci się w podróży...',
+      '{hero}! Dziękuję! Klątwa złamana i mogę wreszcie odpocząć... Proszę, weź jeden z tych przedmiotów, może przydadzą ci się w podróży...',
     yes: 'Tak, zrobię to dla ciebie',
     no: 'Nie, nie mogę ci pomóc',
     weapon: 'Broń Ducha',
@@ -62,8 +62,8 @@ export default {
     golems2: 'Jak tam idzie twoje safari z golemami?',
     monks2:
       'O, ty jeszcze żyjesz! Wiedziałem, że twoje kung-fu jest silniejsze ;) Tylko nie zapomnij zabrać żetonów po mnichach.',
-    cya: 'Do zobaczenia, {hero}!',
-    hey: 'Psst, {hero}!',
+    cya: '{hero}! Do zobaczenia!',
+    hey: '{hero}! Psst!',
     message:
       'O tak! Mój bohater!\nCo do nagrody, nie mam teraz przy sobie gotówki, ale mam dla ciebie coś lepszego. To mój rodzinny pierścień: dziadek zdjął go z palca martwego paladyna.',
     reward: 'Weź pierścień',
@@ -96,15 +96,15 @@ export default {
       'O, widzę, że się udało! Mam nadzieję, że nie sprawiło ci to zbyt wiele kłopotu. Zgodnie z obietnicą możesz wybrać jedną z moich przednich różdżek.',
     battle: 'Różdżka bojowa',
     nonBattle: 'Różdżka niebojowa',
-    farewell: 'Powodzenia w wyprawie, {hero}!',
+    farewell: '{hero}! Powodzenia w wyprawie!',
     berry1:
       'Och, cóż za miła niespodzianka spotkać porządnego człowieka w takim miejscu! Przybywam po rzadki składnik - _nasiono gnilojagody_. Władam magią, więc potrafię obronić się przed tutejszymi potworami, ale w okamgnieniu się gubię, to bardzo krępujące. Może pomożesz? Chętnie odpłacę za przysługę jedną z moich najlepszych różdżek.',
-    berry2: 'Znalazło się _nasiono gnilojagody_, {hero}? Nie? Nic nie szkodzi, nie spieszy mi się.',
+    berry2: '{hero}! Znalazło się _nasiono gnilojagody_? Nie? Nic nie szkodzi, nie spieszy mi się.',
     dust1:
       'Och, cóż za miła niespodzianka spotkać porządnego człowieka w takim miejscu! Przybywam po rzadki składnik - _trupi pył_. Można go zebrać ze szczątków szkieletów, a tych w lochach nie brakuje. Władam magią, więc potrafię obronić się przed tutejszymi potworami, ale w okamgnieniu się gubię, to bardzo krępujące. Może pomożesz? Chętnie odpłacę za przysługę jedną z moich najlepszych różdżek.',
-    dust2: 'Znalazł się _trupi pył_, {hero}? Najlepiej szukać w stertach kości.',
+    dust2: '{hero}! Znalazł się _trupi pył_? Najlepiej szukać w stertach kości.',
     fish1:
       'Och, cóż za miła niespodzianka spotkać porządnego człowieka w takim miejscu! Przybywam po rzadki składnik: _widmową rybę_. Można ją złapać gołymi rękami, ale bardzo trudno dostrzec ją w wodzie. Władam magią, więc potrafię obronić się przed tutejszymi potworami, ale w okamgnieniu się gubię, to bardzo krępujące. Może pomożesz? Chętnie odpłacę za przysługę jedną z moich najlepszych różdżek.',
-    fish2: 'Znalazła się _widmowa ryba_, {hero}? Warto poszukać w którejś z tutejszych sadzawek.',
+    fish2: '{hero}! Znalazła się _widmowa ryba_? Warto poszukać w którejś z tutejszych sadzawek.',
   },
 } satisfies Translation<typeof en, 'pl'>;

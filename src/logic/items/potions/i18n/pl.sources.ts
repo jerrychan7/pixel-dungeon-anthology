@@ -7,7 +7,9 @@ import type { en } from './en';
 export default {
   'Potion.harmfulTitle': ['shattered', 'items.potions.potion.harmful'],
   'Potion.beneficialTitle': ['shattered', 'items.potions.potion.beneficial'],
-  'Potion.yes': ['shattered', 'items.potions.potion.yes'],
+  'Potion.yes': {
+    own: '自译，未经母语者审校',
+  },
   'Potion.no': {
     own: '自译，未经母语者审校',
   },
@@ -24,7 +26,12 @@ export default {
     own: '自译，未经母语者审校',
   },
   'Potion.unknownInfo': {
-    own: '自译，未经母语者审校',
+    from: ['remixed', 'Potion_Info'],
+    edits: [
+      ['Ta fiolka zawiera wirującą %s ', 'W tej fiolce wiruje {color} '],
+      ['Któż wie ', 'Kto wie, '],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'Potion.colors.turquoise': {
     own: '自译，未经母语者审校',
@@ -96,7 +103,14 @@ export default {
     own: '自译，未经母语者审校',
   },
   'PotionOfMight.desc': {
-    own: '自译，未经母语者审校',
+    from: ['remixed', 'PotionOfMight_Info'],
+    edits: [
+      ['przesyci twe ', 'przepłynie przez twoje '],
+      ['permanentnie ', 'trwale '],
+      ['twą Siłę ', 'siłę '],
+      ['punkt i Życie ', 'punkt, a zdrowie '],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'PotionOfMight.status': {
     from: ['remixed', 'PotionOfMight_StaApply'],
@@ -126,7 +140,7 @@ export default {
   'PotionOfPurity.freshness': ['shattered', 'items.potions.potionofpurity.freshness'],
   'PotionOfPurity.noSmell': {
     from: ['remixed', 'PotionOfPurity_NoSmell'],
-    edits: [['Przestałeś', 'Przestajesz']],
+    edits: [['Przestałeś ', 'Przestajesz ']],
     reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'PotionOfStrength.name': ['shattered', 'items.potions.potionofstrength.name'],
@@ -137,7 +151,9 @@ export default {
     own: '自译，未经母语者审校',
   },
   'PotionOfStrength.status': {
-    own: '自译，未经母语者审校',
+    from: ['remixed', 'PotionOfStrength_StaApply'],
+    edits: [['do ', '']],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'PotionOfToxicGas.name': ['shattered', 'items.potions.potionoftoxicgas.name'],
   'PotionOfToxicGas.desc': {

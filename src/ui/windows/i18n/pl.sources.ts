@@ -58,10 +58,16 @@ export default {
   'WndBag.noRing': {
     own: '自译，未经母语者审校',
   },
-  'WndBlacksmith.name': ['shattered', 'actors.mobs.npcs.blacksmith.name'],
+  'WndBlacksmith.name': {
+    own: '自译，未经母语者审校',
+  },
   'WndBlacksmith.prompt': {
     from: ['remixed', 'WndBlacksmith_Prompt'],
-    edits: [['Mogę przekuć 2 przedmioty w jeden znacznie', 'przekuję 2 przedmioty w jeden']],
+    edits: [
+      ['oto ', 'oto, '],
+      ['Mogę przekuć ', 'przekuję '],
+      ['znacznie ', ''],
+    ],
     reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'WndBlacksmith.select': ['remixed', 'WndBlacksmith_Select'],
@@ -73,17 +79,29 @@ export default {
   },
   'WndBlacksmith.reforge': ['shattered', 'windows.wndblacksmith$wndreforge.reforge'],
   'WndChallenges.title': ['shattered', 'windows.wndchallenges.title'],
-  'WndClass.mastery': ['shattered', 'windows.wndclass.mastery'],
+  'WndClass.mastery': {
+    own: '自译，未经母语者审校',
+  },
   'WndError.title': ['shattered', 'windows.wnderror.title'],
   'WndGame.menuLabel': ['shattered', 'windows.wndkeybindings.menu'],
   'WndGame.settings': ['shattered', 'windows.wndgame.settings'],
   'WndGame.challenges': ['shattered', 'windows.wndgame.challenges'],
-  'WndGame.start': ['shattered', 'windows.wndgame.start'],
+  'WndGame.start': {
+    from: ['shattered', 'windows.wndgame.start'],
+    edits: [['Nową Grę', 'nową grę']],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
+  },
   'WndGame.rankings': {
     own: '自译，未经母语者审校',
   },
-  'WndGame.mainMenu': ['shattered', 'windows.wndgame.menu'],
-  'WndGame.return': ['shattered', 'windows.wndgame.return'],
+  'WndGame.mainMenu': {
+    own: '自译，未经母语者审校',
+  },
+  'WndGame.return': {
+    from: ['shattered', 'windows.wndgame.return'],
+    edits: [['Gry', 'gry']],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
+  },
   'WndJournal.title': ['shattered', 'scenes.journalscene.title'],
   'WndStory.label': {
     own: '自译，未经母语者审校',

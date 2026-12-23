@@ -8,18 +8,18 @@ import type { Translation } from '@shared/i18n';
 export default {
   Scroll: {
     blinded: 'Nie można czytać zwoju, gdy nic nie widać',
-    unknownName: 'zwój "{rune}"',
+    unknownName: 'zwój „{rune}”',
     unknownInfo:
       'Ten pergamin pokrywa nieczytelne pismo, a w tytule widnieje runa {rune}. Kto wie, co się stanie po odczytaniu go na głos?',
   },
   InventoryScroll: {
     warning: 'Na pewno przerwać użycie zwoju? I tak zostanie zużyty.',
     yes: 'Tak, na pewno',
-    no: 'Nie, rozmyśliłem się',
+    no: 'Nie, jednak nie',
     title: 'Wybierz przedmiot',
   },
   ScrollOfChallenge: {
-    name: 'Zwój Wyzwania',
+    name: 'zwój wyzwania',
     roar: 'Zwój wydaje wyzywający ryk, który niesie się echem po lochach!',
     info: 'Odczytany na głos zwój wydaje wyzywający ryk, który budzi wszystkie potwory i zdradza im położenie czytającego.',
   },
@@ -45,14 +45,14 @@ export default {
   ScrollOfMagicMapping: {
     layout: 'Znasz już układ piętra.',
     name: 'zwój magicznej mapy',
-    info: 'Po przeczytaniu zwoju klarowny obraz zostanie wpojony do twojego umysłu. Dzięki niemu poznasz dokładny rozkład poziomu i wszystkie jego sekrety. Lokalizacja przedmiotów i potworów pozostanie nieznana.',
+    info: 'Po przeczytaniu zwoju klarowny obraz zostanie wpojony do twojego umysłu. Dzięki niemu poznasz dokładny rozkład piętra i wszystkie jego sekrety. Lokalizacja przedmiotów i potworów pozostanie nieznana.',
   },
   ScrollOfMirrorImage: {
     name: 'zwój lustrzanego odbicia',
     info: 'Zaklęcie z tego zwoju tworzy iluzoryczne sobowtóry czytającego, które będą ścigać jego wrogów.',
   },
   ScrollOfPsionicBlast: {
-    name: 'Zwój Wybuchu Psionicznego',
+    name: 'zwój wybuchu psionicznego',
     info: 'Ten zwój zawiera niszczycielską energię, którą można psionicznie skierować, by zadać ogromne obrażenia wszystkim istotom w polu widzenia. Towarzyszący temu błysk światła na chwilę oślepi wszystkich w zasięgu, także czytającego.',
   },
   ScrollOfRecharging: {

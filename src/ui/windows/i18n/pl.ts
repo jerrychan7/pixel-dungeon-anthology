@@ -41,9 +41,9 @@ export default {
     noRing: 'brak pierścienia',
   },
   WndBlacksmith: {
-    name: 'troll kowal',
+    name: 'Troll kowal',
     prompt:
-      'Dobra, umowa to umowa, oto co mogę dla ciebie zrobić: przekuję 2 przedmioty w jeden lepszej jakości.',
+      'Dobra, umowa to umowa, oto, co mogę dla ciebie zrobić: przekuję 2 przedmioty w jeden lepszej jakości.',
     select: 'Wybierz przedmiot do przekucia',
     firstItem: 'pierwszy przedmiot',
     secondItem: 'drugi przedmiot',
@@ -53,7 +53,7 @@ export default {
     title: 'Wyzwania',
   },
   WndClass: {
-    mastery: 'Biegłość',
+    mastery: 'Mistrzostwo',
   },
   WndError: {
     title: 'BŁĄD',
@@ -62,10 +62,10 @@ export default {
     menuLabel: 'Menu',
     settings: 'Ustawienia',
     challenges: 'Wyzwania',
-    start: 'Rozpocznij Nową Grę',
+    start: 'Rozpocznij nową grę',
     rankings: 'Ranking',
-    mainMenu: 'Menu Główne',
-    return: 'Powrót do Gry',
+    mainMenu: 'Menu główne',
+    return: 'Powrót do gry',
   },
   WndJournal: {
     title: 'Dziennik',

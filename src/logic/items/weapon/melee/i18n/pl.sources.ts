@@ -89,7 +89,7 @@ export default {
   'Dagger.name': ['shattered', 'items.weapon.melee.dagger.name'],
   'Dagger.info': {
     from: ['remixed', 'Dagger_Info'],
-    edits: [['poręczną,', 'wytartą']],
+    edits: [['poręczną, ', 'wytartą ']],
     reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'Glaive.name': ['shattered', 'items.weapon.melee.glaive.name'],
@@ -106,13 +106,18 @@ export default {
   },
   'Mace.name': ['shattered', 'items.weapon.melee.mace.name'],
   'Mace.info': {
-    own: '自译，未经母语者审校',
+    from: ['remixed', 'Mace_Info'],
+    edits: [
+      ['Stalowa ', 'Żelazna '],
+      ['przyzwoite ', 'znaczne '],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'Quarterstaff.name': ['shattered', 'items.weapon.melee.quarterstaff.name'],
   'Quarterstaff.info': ['shattered', 'items.weapon.melee.quarterstaff.desc'],
   'ShortSword.selectWeapon': {
     from: ['remixed', 'ShortSword_Select'],
-    edits: [['wybierz', 'Wybierz']],
+    edits: [['wybierz ', 'Wybierz ']],
     reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'ShortSword.reforged': {
@@ -122,10 +127,20 @@ export default {
     own: '自译，未经母语者审校',
   },
   'ShortSword.name': {
-    own: '自译，未经母语者审校',
+    from: ['remixed', 'ShortSword_Name'],
+    edits: [
+      ['miecz ', ''],
+      ['i', 'i miecz'],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'ShortSword.info': {
-    own: '自译，未经母语者审校',
+    from: ['remixed', 'ShortSword_Info'],
+    edits: [
+      ['W rzeczy samej jest ', 'Rzeczywiście dość '],
+      ['ponieważ jest o ', 'ledwie '],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'Spear.name': ['shattered', 'items.weapon.melee.spear.name'],
   'Spear.info': {
