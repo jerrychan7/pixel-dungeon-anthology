@@ -64,6 +64,7 @@ export default {
   'App.retry': { own: '自译，未经母语者审校' },
   'App.slow': { own: '自译，未经母语者审校' },
   'App.saveFailed': { own: '自译，未经母语者审校' },
+  'App.close': { own: '自译，未经母语者审校' },
   'Failure.openSavesDetail': { own: '自译，未经母语者审校' },
   'Failure.saveSlowDetail': { own: '自译，未经母语者审校' },
   'Failure.seeConsole': { own: '自译，未经母语者审校' },

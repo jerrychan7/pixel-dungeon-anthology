@@ -50,6 +50,7 @@ export default {
     retry: '다시 시도',
     slow: '시간이 오래 걸리고 있습니다. 계속 기다리거나 페이지를 새로고침하세요.',
     saveFailed: '게임을 저장하지 못했습니다. 지금 페이지를 닫으면 진행 상황을 잃게 됩니다.',
+    close: '닫기',
   },
   Failure: {
     openSavesDetail: '브라우저가 저장 데이터베이스를 열지 못했습니다.',

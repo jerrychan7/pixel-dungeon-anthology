@@ -51,6 +51,7 @@ export default {
     slow: 'Está tardando mucho. Puedes seguir esperando o recargar la página.',
     saveFailed:
       'No se ha podido guardar la partida. Si cierras la página ahora, perderás el progreso.',
+    close: 'Cerrar',
   },
   Failure: {
     openSavesDetail: 'El navegador no ha podido abrir la base de datos de partidas guardadas.',

@@ -51,6 +51,7 @@ export default {
     slow: 'Das dauert lange. Du kannst weiter warten oder die Seite neu laden.',
     saveFailed:
       'Das Spiel konnte nicht gespeichert werden. Wenn du die Seite jetzt schließt, geht Fortschritt verloren.',
+    close: 'Schließen',
   },
   Failure: {
     openSavesDetail: 'Der Browser konnte die Spielstand-Datenbank nicht öffnen.',

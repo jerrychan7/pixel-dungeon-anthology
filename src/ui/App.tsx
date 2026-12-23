@@ -309,9 +309,9 @@ export default function App() {
         notice={notice()}
         saveWarning={saveWarning()}
         languageFailed={languageFailure.name()}
-        onCloseLanguage={() => {
-          languageFailure.dismiss();
-        }}
+        onCloseNotice={() => setNotice('')}
+        onCloseSaveWarning={() => setSaveWarning(false)}
+        onCloseLanguage={languageFailure.dismiss}
       />
     </Show>
   );

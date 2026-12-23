@@ -51,6 +51,7 @@ export default {
     slow: 'Isso está demorando muito. Você pode continuar esperando ou recarregar a página.',
     saveFailed:
       'Não foi possível salvar o jogo. Se fechar a página agora, você perderá o progresso.',
+    close: 'Fechar',
   },
   Failure: {
     openSavesDetail: 'O navegador não conseguiu abrir o banco de dados de jogos salvos.',

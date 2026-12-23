@@ -51,6 +51,7 @@ export default {
     slow: "C'est long. Vous pouvez continuer d'attendre ou actualiser la page.",
     saveFailed:
       "La partie n'a pas pu être sauvegardée. Si vous fermez la page maintenant, vous perdrez votre progression.",
+    close: 'Fermer',
   },
   Failure: {
     openSavesDetail: "Le navigateur n'a pas pu ouvrir la base de données des sauvegardes.",

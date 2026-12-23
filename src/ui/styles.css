@@ -40,6 +40,18 @@ body {
   bottom: 0;
 }
 
+/* 地牢里底部是工具栏和攻击按钮，提示改放在状态栏（高 32 个原版像素）下面，让开右边的一列标签（宽 24）。 */
+body:has(.pd-hud) .bottom-notices {
+  inset-inline: 0 calc(var(--px) * 24);
+  top: calc(var(--px) * 32);
+  bottom: auto;
+}
+
+/* 按钮上的字不折行。 */
+.save-warning button {
+  white-space: nowrap;
+}
+
 .save-warning {
   margin: 0;
   padding: 0.5rem 1rem;

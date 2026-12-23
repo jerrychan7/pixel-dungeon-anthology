@@ -68,6 +68,7 @@ export const en = {
     retry: 'Retry',
     slow: 'This is taking a long time. You can keep waiting, or refresh the page.',
     saveFailed: "The game couldn't be saved. If you close the page now, you will lose progress.",
+    close: 'Close',
   },
   Failure: {
     openSavesDetail: "The browser couldn't open the saved-game database.",

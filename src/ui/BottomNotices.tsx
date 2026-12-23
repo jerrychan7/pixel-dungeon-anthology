@@ -1,4 +1,5 @@
-// 页面底部的提示，从上到下排，同时出现时都看得见。新写的。
+// 页面上的提示，从上到下排，同时出现时都看得见，每一条都能关掉。新写的。
+// 平时在页面底部；地牢里放在状态栏下面，底部的工具栏和右下的攻击按钮才点得到，见 styles.css。
 
 import { t } from './i18n';
 import { LanguageNotice } from './LanguageNotice';
@@ -10,14 +11,23 @@ export function BottomNotices(props: {
   /** 没载到的语言自己的名字；null 表示不用提示。 */
   languageFailed: string | null;
   onCloseLanguage: () => void;
+  onCloseNotice: () => void;
+  /** 关掉只收起这一次；以后再写失败，调用方重新把 saveWarning 设成 true。 */
+  onCloseSaveWarning: () => void;
 }) {
   return (
     <div class="bottom-notices">
       <p class="save-warning" role="alert" hidden={props.notice === ''}>
-        {props.notice}
+        {props.notice}{' '}
+        <button type="button" onClick={props.onCloseNotice}>
+          {t('App.close')}
+        </button>
       </p>
       <p class="save-warning" role="alert" hidden={!props.saveWarning}>
-        {t('App.saveFailed')}
+        {t('App.saveFailed')}{' '}
+        <button type="button" onClick={props.onCloseSaveWarning}>
+          {t('App.close')}
+        </button>
       </p>
       <LanguageNotice name={props.languageFailed} onClose={props.onCloseLanguage} />
     </div>

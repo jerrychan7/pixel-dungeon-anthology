@@ -45,6 +45,7 @@ export const sources = {
   'App.retry': { own: '原版没有这句话；本项目原来只写了中文，英文是这次自译的' },
   'App.slow': { own: '原版没有这句话；本项目原来只写了中文，英文是这次自译的' },
   'App.saveFailed': { own: '原版没有这句话；本项目原来只写了中文，英文是这次自译的' },
+  'App.close': { own: '原版没有存档失败的提示，这是提示上关掉它的按钮' },
   'Failure.startFailed': { own: '原版没有这句话；本项目原来只写了中文，英文是这次自译的' },
   'Failure.unsupported': { own: '原版没有这句话；本项目原来只写了中文，英文是这次自译的' },
   'Failure.unsupportedDetail': { own: '原版没有这句话；本项目原来只写了中文，英文是这次自译的' },
