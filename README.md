@@ -24,7 +24,7 @@
 
 ```sh
 pnpm install      # 安装依赖
-pnpm dev          # 启动开发服务器，地址是 http://127.0.0.1:5173
+pnpm dev          # 启动开发服务器，地址是 http://127.0.0.1:5173（局域网里另有 https 地址，见下）
 pnpm test         # 跑全部测试
 pnpm run test:src # 只跑 src/ 的测试；test:scripts 只跑 scripts/ 的
 pnpm run mutate <源文件> <改法文件>  # 逐条把实现改错，看测试会不会失败
@@ -37,6 +37,20 @@ pnpm run md-graph # 按小节查询文档（md-graph 子命令）
 pnpm run build    # 类型检查加打包，产物在 dist/
 pnpm run fonts    # 报告打包时会切出哪些像素字体、有没有缺字
 ```
+
+### 从局域网的别的设备打开
+
+`pnpm dev` 和 `pnpm preview` 启动后，会在本机每个局域网 IPv4 地址（`10.*`、`172.16.*` 到 `172.31.*`、`192.168.*`）的同一端口接 `https` 连接，原样转给本机的服务，地址列表里的 `Network:` 行就是。本机仍然用 `http` 打开。
+
+- 开着时，**同一网络里的人都能打开**。`pnpm dev` 下他们还能读到项目目录里进版本库的文件（源码、文档、素材）、`node_modules/`，以及名字不在下面这些里的未提交文件。只在信得过的网络用。不想开放时设环境变量 `PD_LAN=off`，例如 `PD_LAN=off pnpm dev`。
+- 开发服务器不给任何人（本机也一样）经网址读这些：名字带 `.ignore` 的文件和目录（`pd.ignore/`、`plans.ignore/` 等）、`.claude/`、`.git/`、`.env*`、证书和密钥文件、`.npmrc`、`.yarnrc.yml`、`.vitest/`、`.vscode/settings.json`、`*.tsbuildinfo`、`coverage/`、`dist/`。
+- 让本机编辑器打开文件的 `/__open-in-editor`，从局域网访问返回 403，本机照常能用。
+- 虚拟专用网（VPN）网卡、Docker 网桥上的私有地址也会监听，连到那些网络的人同样能打开。云主机把公网地址映射到私有地址时，公网上的人也可能打开。
+- 必须是 `https`：存档要用的 `navigator.locks` 在局域网的 `http` 地址上没有。
+- 证书第一次用时用 `openssl` 在本机生成，放在 `.lan-cert.ignore/`（不进版本库）。本机出现证书里没写的地址、或者证书过期时重新生成，新证书连以前的地址一起写（最多 8 个），在几个网络之间来回换不用每次重新信任。浏览器第一次打开会提示证书不受信任，选“继续访问”。
+- 存档跟着网址走：`localhost`、每个局域网地址各有各的存档，本机换了局域网地址以后，原来地址下的存档在新地址看不到。
+- 找不到 `openssl` 时只打印一句说明，不开局域网访问。用 `--host` 启动时由 Vite 自己对外监听，这时没有 `https` 转发，`/__open-in-editor` 也不拦。
+- 只在 macOS 上实际试过。Linux、Windows 和 Termux 没有实测；Windows 要让 `openssl` 在 `PATH` 里，Termux 上 Node 读不到网卡地址时只打印说明。
 
 原版的图片和声音源文件在 `assets/original/pixel-dungeon/`，像素字体的源文件在 `assets/fusion-pixel/`。大图、声音包、界面字体和像素字体子集在打包和开发时由它们生成，不提交（见 [tech-stack.md](docs/architecture/tech-stack.md#原版的图片和声音从哪里来)）；开发、测试、打包都不需要 `pd.ignore/`。
 

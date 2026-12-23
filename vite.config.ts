@@ -2,6 +2,7 @@ import { fileURLToPath } from 'node:url';
 import solid from '@solidjs/vite-plugin';
 import { defineConfig } from 'vitest/config';
 import { fullReload } from './scripts/full-reload.ts';
+import { deniedPaths, lanAccess } from './scripts/lan-access.plugin.ts';
 import { languages } from './scripts/languages.ts';
 import { generatedAssets } from './scripts/generated-assets.plugin.ts';
 import { atlas } from './scripts/lib/generated-assets/atlas.ts';
@@ -14,10 +15,12 @@ export default defineConfig({
   // 界面用 Solid 2 写，代码里嵌的页面结构由这个插件在构建时转换。
   // generatedAssets 由版本库里的源素材生成产物，开发服务器和打包都用；fullReload 让一部分改动整页刷新。
   // languages 把每种语言的词条打成单独的 JSON；publishLicenses 提供和打包许可文本。
+  // lanAccess 让局域网里的设备能用 https 打开开发服务器和预览服务器。
   plugins: [
     solid(),
     languages(fileURLToPath(new URL('.', import.meta.url))),
     fullReload(),
+    lanAccess(fileURLToPath(new URL('.', import.meta.url))),
     publishLicenses(fileURLToPath(new URL('.', import.meta.url))),
     generatedAssets([
       atlas(),
@@ -43,6 +46,8 @@ export default defineConfig({
     port: 5173,
     // 覆盖率报告是 pnpm run coverage 生成的网页，重新生成时不该让开发中的页面跟着刷新。
     watch: { ignored: ['**/coverage/**'] },
+    // 局域网里的设备也能打开开发服务器，不进版本库的文件不给它读。
+    fs: { deny: deniedPaths(fileURLToPath(new URL('.', import.meta.url))) },
   },
   build: {
     // 产物只保留 ES2024 及以后的语法，更老的语法不再转译。
