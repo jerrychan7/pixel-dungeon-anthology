@@ -21,6 +21,7 @@
 
 放置依据是[架构骨架](../architecture/boundaries.md#五个部分各管什么)。
 
+- 多语言下冠词由 `src/shared/i18n.ts` 的 `indefinite` 处理：英文时调用 `Utils.indefinite`，别的语言原样返回名词，见[多语言怎么做](../architecture/i18n.md)。
 - `Utils` 放 `src/shared/`，和 Java 文件一对一。`format` 自己实现，只支持 `%s`、`%d`、`%+d`，遇到其他占位符抛错。原版有些地方不经过 `Utils.format`，直接调用 `String.format`，移植时也改用 `Utils.format`。
 - `GLog` 放 `src/logic/`，保留 `i`、`p`、`n`、`w`、`h` 五个方法，规则代码照原来的写法调用。它不再写系统日志，所以不移植 `TAG`。
 - `update` 保留，仍然是公开的静态 `Signal`，这就是逻辑通知界面的对外接口：界面的日志窗口在这里登记监听者。逻辑只 import 公共目录里的 `Signal`，不 import 界面。

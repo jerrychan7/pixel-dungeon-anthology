@@ -58,11 +58,11 @@
 - 可以 import：谁也不 import。数据不执行。
 - 被谁 import：逻辑、画面、界面，只读。平台服务不读。
 - 原版里的位置：没有单独的包。图片和声音文件在原版的 [assets](/pd.ignore/original/pixel-dungeon/assets/) 目录里；表都写在类里，散在各个包：根包的 [Assets.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Assets.java)（资源文件名）、[Challenges.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Challenges.java)（挑战模式的编号和名字）、[ResultDescriptions.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ResultDescriptions.java)（死亡原因的文本），[sprites](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/sprites/) 包的 `ItemSpriteSheet`，[actors.mobs](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/) 包的 [Bestiary.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Bestiary.java)（按深度出怪的表），[items](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/) 包的 [Generator.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/Generator.java)（物品生成的概率表）。道具和地形的名字、说明这类文本也散在各自的规则类里。
-- 物品、怪物、状态、地形的名字和说明，还有怪物和物品的数值，暂时例外：名字和说明移植时先跟规则类放在一起，原因见[名字和说明](logic-core.md#名字和说明)，以后做多语言时再搬到 `src/content/`；数值照原版写在类里。原版已经集中成一张表的文本，和出怪、物品生成这类概率表，仍然归内容数据。
+- 物品、怪物、状态、地形的名字和说明，还有怪物和物品的数值，是例外：名字和说明跟着使用它的代码走，放在同一目录的 `i18n/` 里，见[多语言怎么做](i18n.md)；数值照原版写在类里。原版已经集中成一张表的文本，和出怪、物品生成这类概率表，仍然归内容数据。
 
 ### 不归任何一部分的小工具
 
-表示坐标和矩形的类、做数学运算的函数、格式化字符串的函数，不归五个部分里的任何一个。它们放在公共目录里，谁都可以用；它们自己不 import 任何一部分。原版在两个 `utils` 包里：
+表示坐标和矩形的类、做数学运算的函数、格式化字符串的函数，不归五个部分里的任何一个。它们放在公共目录里，谁都可以用；它们自己不 import 任何一部分。多语言的取词函数和当前语言也在这里，见[多语言怎么做](i18n.md)。原版在两个 `utils` 包里：
 
 - 引擎的 [utils](/pd.ignore/original/PD-classes/com/watabou/utils/)：[Point.java](/pd.ignore/original/PD-classes/com/watabou/utils/Point.java)、[PointF.java](/pd.ignore/original/PD-classes/com/watabou/utils/PointF.java)、[Rect.java](/pd.ignore/original/PD-classes/com/watabou/utils/Rect.java)、[GameMath.java](/pd.ignore/original/PD-classes/com/watabou/utils/GameMath.java)、[ColorMath.java](/pd.ignore/original/PD-classes/com/watabou/utils/ColorMath.java)、[SparseArray.java](/pd.ignore/original/PD-classes/com/watabou/utils/SparseArray.java)、[Graph.java](/pd.ignore/original/PD-classes/com/watabou/utils/Graph.java)、[Callback.java](/pd.ignore/original/PD-classes/com/watabou/utils/Callback.java)、[Signal.java](/pd.ignore/original/PD-classes/com/watabou/utils/Signal.java)。
 - 游戏的 [utils](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/utils/)：[Utils.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/utils/Utils.java)、[BArray.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/utils/BArray.java)。

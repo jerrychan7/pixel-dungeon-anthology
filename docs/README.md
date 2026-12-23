@@ -16,6 +16,7 @@
 | [operations/porting-a-unit.md](operations/porting-a-unit.md) | 移植一个单元的步骤：选单元、写并审调研文档、移植、写测试、对抗审核、汇报与提交 |
 | [architecture/tech-stack.md](architecture/tech-stack.md) | 用什么写，界面怎么分 |
 | [architecture/boundaries.md](architecture/boundaries.md) | 架构骨架：分哪几部分、哪部分可以 import 哪部分、目录怎么分（只定到包） |
+| [architecture/i18n.md](architecture/i18n.md) | 多语言怎么做：译文放在哪、键、参数、取词时机、存档、检查、译名、迁一个目录的步骤 |
 | [architecture/renderer.md](architecture/renderer.md) | 画图接口和它的实现：接口的约定、模块边界、换一种画法要做什么、WebGL2 怎样实现每种画面效果 |
 | [research/shared-tools.md](research/shared-tools.md) | 共享小工具的原版行为：`Point`、`PointF`、`Rect`、`Graph`、`Signal`、`Callback`、`BArray` 各成员做什么、容易写错的地方 |
 | [research/random-and-math.md](research/random-and-math.md) | 随机数、颜色与数学运算、稀疏数组、时钟的原版行为：`Random`、`ColorMath`、`GameMath`、`SparseArray`、`SystemTime`，以及网页版怎么放、怎么拆 |
@@ -59,4 +60,5 @@
 | [research/common-logic-parts.md](research/common-logic-parts.md) | 各类共用的逻辑文件：登记表、事件、等待、问题、重置，对应原版哪些代码 |
 | [research/audio.md](research/audio.md) | 声音和背景音乐：在哪里放，音量、音高和左右声道，网页版怎样放 |
 | [research/original-behavior-issues.md](research/original-behavior-issues.md) | 原版行为的问题汇总：按后果分三张表，编号供用户决定改不改 |
+| [research/i18n.md](research/i18n.md) | 多语言调研：现状、上游仓库的做法和现成译文、类型推导耗时、中文字体 |
 | [roadmap.md](roadmap.md) | 接下来要做的事 |
