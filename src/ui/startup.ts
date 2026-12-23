@@ -2,6 +2,7 @@
 // 画布建好以后的部分在 [game-view.ts](/src/ui/game-view.ts)。
 // 对应 [PixelDungeon.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/PixelDungeon.java#PixelDungeon,onCreate)里启动时做的事，但存档和图片在浏览器里要异步读，步骤是重新写的。
 
+import { errorDetail, FAILURE, type Text } from './failure-messages';
 import { UnsupportedBrowserError } from '@platform/SaveOpener';
 
 /** 这么久没有进展就提示玩家。 */
@@ -19,9 +20,10 @@ export type StartupState =
   | { readonly phase: 'ready' }
   | {
       readonly phase: 'failed';
-      readonly message: string;
-      /** 错误本身的消息。 */
-      readonly detail: string | null;
+      /** 显示时调用，取当前语言的话。 */
+      readonly message: Text;
+      /** 错误说明，见 errorDetail。 */
+      readonly detail: Text | string | null;
       /** 能不能点「重试」。 */
       readonly retry: boolean;
     };
@@ -34,9 +36,8 @@ export interface StartupSteps<S> {
   loadImages(onProgress: (done: number, total: number) => void): Promise<void>;
 }
 
-export function failed(message: string, error: unknown, retry: boolean): StartupState {
-  const detail = error instanceof Error ? error.message : null;
-  return { phase: 'failed', message, detail, retry };
+export function failed(message: Text, error: unknown, retry: boolean): StartupState {
+  return { phase: 'failed', message, detail: errorDetail(error), retry };
 }
 
 // 报告 state；过了 SLOW_MS 还没有下一次调用 progress 或者 stop，就再报告一次带 slow 的。
@@ -71,14 +72,14 @@ async function run<S>(
     stop();
     report(
       error instanceof UnsupportedBrowserError
-        ? failed('这个浏览器玩不了。', error, false)
-        : failed('读存档失败。', error, true),
+        ? failed(FAILURE.unsupported, error, false)
+        : failed(FAILURE.readSaves, error, true),
     );
     return;
   }
   stop();
   if (saves === null) {
-    report(failed('游戏已经在另一个标签页里打开。关掉那一个，再点重试。', null, true));
+    report(failed(FAILURE.openElsewhere, null, true));
     return;
   }
 
@@ -87,7 +88,7 @@ async function run<S>(
   } catch (error) {
     console.error(error);
     // 类的登记可能做了一半，在同一个页面里重做会报重复。
-    report(failed('游戏启动失败，请刷新页面。', error, false));
+    report(failed(FAILURE.start, error, false));
     return;
   }
 
@@ -99,7 +100,7 @@ async function run<S>(
   } catch (error) {
     stop();
     console.error(error);
-    report(failed('图片没有载入成功。', error, true));
+    report(failed(FAILURE.images, error, true));
     return;
   }
   report({ phase: 'ready' });

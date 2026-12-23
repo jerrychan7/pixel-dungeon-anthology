@@ -63,7 +63,6 @@ export default defineConfig({
         'src/**/*.d.ts',
         'src/logic/Bundlable.ts',
         'src/logic/GameEvent.ts',
-        'src/render/Renderer.ts',
         'src/render/scenes/DungeonView.ts',
         'src/shared/Callback.ts',
         'src/ui/pages/pages.ts',

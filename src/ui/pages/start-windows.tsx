@@ -3,8 +3,6 @@
 // 对应 [IntroScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/IntroScene.java#create)。介绍只是一个故事窗口，在这一页上开。
 // 对应 [IntroScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/IntroScene.java#IntroScene)。
 
-import { t } from '@ui/pages/i18n';
-import { t as windowText } from '@ui/windows/i18n';
 import { INTRO_TEXT } from '@content/story-texts';
 import type { HeroClass } from '@logic/actors/hero/HeroClass';
 import { GameQueries } from '@logic/GameQueries';
@@ -14,6 +12,8 @@ import { WndClass } from '../windows/WndClass';
 import { WndDialog } from '../windows/WndDialog';
 import { WndStory } from '../windows/WndStory';
 import type { WindowStack } from '../windows/window-stack';
+import { t } from '@ui/pages/i18n';
+import { t as windowText } from '@ui/windows/i18n';
 
 type Stack = WindowStack<() => JSX.Element>;
 

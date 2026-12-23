@@ -1,13 +1,12 @@
 // 离开地牢画面时先要做的事，和程序出错时停掉游戏的做法。新写的。
 
+import { FAILURE } from './failure-messages';
 import type { GameEvent } from '@logic/GameEvent';
 import { Assets } from '@content/Assets';
 import type { GameInput } from '@logic/GameInput';
 import { playSound } from '@render/sound';
 import { setGameOutput } from './game-output';
 import { failed, type StartupState } from './startup';
-
-const TXT_CRASHED = '游戏出错了，请刷新页面。';
 
 /**
  * 换层前关掉这一层。过场淡入的时候还没有换层，这期间刷新页面或者切到后台，
@@ -77,6 +76,6 @@ export function stopOnCrash(
     } catch (saveError) {
       console.error(saveError);
     }
-    fail(failed(TXT_CRASHED, error, false));
+    fail(failed(FAILURE.crashed, error, false));
   });
 }

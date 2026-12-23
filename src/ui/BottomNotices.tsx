@@ -1,5 +1,6 @@
 // 页面底部的提示，从上到下排，同时出现时都看得见。新写的。
 
+import { t } from './i18n';
 import { LanguageNotice } from './LanguageNotice';
 
 export function BottomNotices(props: {
@@ -16,7 +17,7 @@ export function BottomNotices(props: {
         {props.notice}
       </p>
       <p class="save-warning" role="alert" hidden={!props.saveWarning}>
-        存档没有写成功，现在关掉页面会丢进度。
+        {t('App.saveFailed')}
       </p>
       <LanguageNotice name={props.languageFailed} onClose={props.onCloseLanguage} />
     </div>

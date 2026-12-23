@@ -57,7 +57,13 @@ test.each([
 
   await start()();
 
-  expect(last()).toMatchObject({ phase: 'failed', retry, detail: error.message });
+  expect(last()).toMatchObject({ phase: 'failed', retry });
+  const state = last();
+  const detail = state?.phase === 'failed' ? state.detail : null;
+  // 浏览器缺接口时说明换成当前语言的话，别的错误照原样显示。
+  const shown = typeof detail === 'function' ? detail() : detail;
+  const wanted = error instanceof UnsupportedBrowserError ? 'navigator.locks' : error.message;
+  expect(shown).toContain(wanted);
 });
 
 test('准备失败时不能重试', async () => {

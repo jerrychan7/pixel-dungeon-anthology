@@ -65,7 +65,7 @@ export function RankingsScene(props: { onBack: () => void }) {
           <>
             <h1 class="pd-page-title">{t('RankingsScene.title')}</h1>
             <p class="pd-no-games" role="alert">
-              排行榜读不出来。
+              {t('RankingsScene.unreadable')}
             </p>
           </>
         }

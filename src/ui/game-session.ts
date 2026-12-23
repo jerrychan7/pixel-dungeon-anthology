@@ -7,8 +7,6 @@
 // 点格子算什么在 cell-selection.ts，英雄、图鉴、日志簿、查看的窗口在 info-windows.ts。
 // 对应 [QuickSlot.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/QuickSlot.java#TXT_SELECT_ITEM)、[WndBag.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBag.java#onMenuPressed,onBackPressed)、[WndBlacksmith.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBlacksmith.java#TXT_SELECT)。
 
-import { t as hudText } from '@ui/hud/i18n';
-import { t as windowText } from '@ui/windows/i18n';
 import { CHAPTERS } from '@content/story-texts';
 import type { HeroClass } from '@logic/actors/hero/HeroClass';
 import type { GameEvent, ItemLook, ItemRef, QuestionId } from '@logic/GameEvent';
@@ -30,6 +28,8 @@ import { createCellSelection } from './cell-selection';
 import { createInfoWindows, type InfoDeps } from './info-windows';
 import { bagWindowWidth } from './windows/bag-layout';
 import { WindowStack, type WindowSpec } from './windows/window-stack';
+import { t as hudText } from '@ui/hud/i18n';
+import { t as windowText } from '@ui/windows/i18n';
 
 type DialogQuestion = Extract<Question, { readonly kind: 'dialog' }>;
 

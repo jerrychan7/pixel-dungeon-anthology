@@ -38,6 +38,7 @@ export default {
     noGames: '目前为止还没有已经结束的游戏。',
     total: '游戏次数：',
     noInfo: '没有额外信息',
+    unreadable: '排行榜读不出来。',
   },
   StartScene: {
     selectHero: '选择你的英雄',
@@ -52,6 +53,7 @@ export default {
     yes: '是的，重新开始',
     no: '不，返回主菜单',
     winTheGame: '使用任意角色完成游戏来解锁“挑战”。',
+    damagedSave: '这个职业的存档读不出来。开新游戏时会把它另存一份。',
   },
   SurfaceScene: {
     pet: '宠物',

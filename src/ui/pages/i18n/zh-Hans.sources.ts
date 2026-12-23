@@ -47,4 +47,6 @@ export default {
   'TitleScene.badges': ['shattered', 'windows.wndjournal$badgestab.title'],
   'TitleScene.about': ['shattered', 'scenes.titlescene.about'],
   'TitleScene.settings': ['shattered', 'scenes.titlescene.settings'],
+  'StartScene.damagedSave': { own: '沿用本项目原有的中文' },
+  'RankingsScene.unreadable': { own: '沿用本项目原有的中文' },
 } satisfies TranslationSources<typeof en>;

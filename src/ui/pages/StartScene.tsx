@@ -217,7 +217,7 @@ export function StartScene(props: {
       </div>
       <Show when={isGameDamaged(selected())}>
         <p class="pd-unlock" role="alert">
-          这个职业的存档读不出来。开新游戏时会把它另存一份。
+          {t('StartScene.damagedSave')}
         </p>
       </Show>
       <div class="pd-start-actions">

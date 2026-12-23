@@ -43,6 +43,7 @@ export const en = {
     noGames: 'No games have been played yet.',
     total: 'Games played: ',
     noInfo: 'No additional information',
+    unreadable: "Couldn't read the rankings.",
   },
   StartScene: {
     selectHero: 'Select Your Hero',
@@ -57,6 +58,8 @@ export const en = {
     yes: 'Yes, start new game',
     no: 'No, return to main menu',
     winTheGame: 'To unlock "Challenges", win the game with any character class.',
+    damagedSave:
+      "This class's saved game can't be read. A copy of it will be kept when you start a new game.",
   },
   SurfaceScene: {
     pet: 'Pet',

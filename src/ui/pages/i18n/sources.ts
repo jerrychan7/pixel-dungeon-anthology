@@ -46,4 +46,6 @@ export const sources = {
   'TitleScene.badges': ['scenes/TitleScene', 'TXT_BADGES'],
   'TitleScene.about': ['scenes/TitleScene', 'TXT_ABOUT'],
   'TitleScene.settings': { own: '原版没有这句话：本项目加的无障碍名称' },
+  'StartScene.damagedSave': { own: '原版没有这句话；本项目原来只写了中文，英文是这次自译的' },
+  'RankingsScene.unreadable': { own: '原版没有这句话；本项目原来只写了中文，英文是这次自译的' },
 } satisfies JavaSources<typeof en>;
