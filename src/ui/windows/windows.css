@@ -131,6 +131,12 @@
   gap: calc(var(--px) * 2);
 }
 
+.pd-languages {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(var(--px) * 2);
+}
+
 .pd-zoom {
   display: grid;
   grid-template-columns: calc(var(--px) * 20) 1fr calc(var(--px) * 20);

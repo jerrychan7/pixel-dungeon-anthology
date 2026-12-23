@@ -2,14 +2,19 @@
 // 对应 [WndSettings.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndSettings.java#WndSettings,TXT_ZOOM_IN,TXT_ZOOM_OUT,TXT_ZOOM_DEFAULT,TXT_SCALE_UP,TXT_IMMERSIVE,TXT_MUSIC,TXT_SOUND,TXT_BRIGHTNESS,TXT_QUICKSLOT,btnZoomOut,btnZoomIn,zoom,updateEnabled)。
 // 横竖屏的按钮不移植，按窗口形状自动排版。「Immersive mode」改成浏览器的全屏，不保存：
 // 浏览器只在玩家操作时让页面进全屏。第二格快捷栏归逻辑，不进设置。
+// 选语言的一项是本项目加的。
 
 import { createSignal, onSettled, Show } from 'solid-js';
 import { appSettings } from '../app-settings';
 import { music, sample } from '../audio';
 import { fitPageScale } from '../page-scale';
+import { choices, wantedLanguage } from '../language-session';
 import { Button } from '../widgets/Button';
 import { Checkbox } from '../widgets/Checkbox';
 import { playClick } from '../widgets/click';
+import { LanguageList } from './LanguageList';
+import { languageLabel } from './language-label';
+import { t } from './i18n';
 import type { SettingsGame } from './settings-game';
 import { steppedZoom, zoomButtons, zoomOffset } from './settings-state';
 import './windows.css';
@@ -124,10 +129,19 @@ function GameOptions(props: { game: SettingsGame }) {
   );
 }
 
+// 「语言：日本語 (42%)」。启动时没载到语言文件时，这里写的仍是玩家选的那种。
+function currentLanguage(): string {
+  const found = choices.find(({ code }) => code === wantedLanguage());
+  return found === undefined
+    ? t('Language.label')
+    : `${t('Language.label')}: ${languageLabel(found.code, found.percent)}`;
+}
+
 export function WndSettings(props: { game?: SettingsGame | undefined }) {
+  const [choosing, setChoosing] = createSignal(false);
   const [musicOn, setMusicOn] = createSignal(appSettings.music());
   const [soundOn, setSoundOn] = createSignal(appSettings.soundFx());
-  return (
+  const options = () => (
     <div class="pd-settings">
       <Show when={props.game} fallback={<TitleOptions />}>
         {(game) => <Zoom game={game()} />}
@@ -153,6 +167,23 @@ export function WndSettings(props: { game?: SettingsGame | undefined }) {
         }}
       />
       <Show when={props.game}>{(game) => <GameOptions game={game()} />}</Show>
+      <Button
+        onClick={() => {
+          setChoosing(true);
+        }}
+      >
+        {currentLanguage()}
+      </Button>
     </div>
+  );
+  return (
+    <Show when={choosing()} fallback={options()}>
+      <LanguageList
+        inGame={props.game !== undefined}
+        onBack={() => {
+          setChoosing(false);
+        }}
+      />
+    </Show>
   );
 }

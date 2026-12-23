@@ -5,6 +5,9 @@ import type { en } from './en';
 import type { Translation } from '@shared/i18n';
 
 export default {
+  Language: {
+    label: '语言',
+  },
   WndItem: {
     durability: '耐久度',
   },

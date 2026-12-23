@@ -5,6 +5,7 @@ import type { en } from './en';
 
 // 每条中文取自哪个仓库的哪一条；第三项是取用时去掉的后缀。own 是没照抄的原因。
 export default {
+  'Language.label': { own: '本项目自写的文字' },
   'WndItem.durability': ['shattered', 'windows.wndupgrade.durability'],
   'WndHero.catalogus': ['espd', 'windows.wndhero.catalogus'],
   'WndCatalogus.title': ['espd', 'windows.wndcatalogus.title'],
