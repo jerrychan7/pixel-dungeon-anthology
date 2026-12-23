@@ -31,6 +31,29 @@ export function textDirection(): Direction {
   return current === 'test' ? 'ltr' : LANGUAGES[current].direction;
 }
 
+/**
+ * 一张文字表：读第几项时才调用那一项的函数取词。
+ * 给静态字段用，加载模块时不取词，读表的代码照旧当字符串数组用。
+ */
+export function lazyTexts(texts: readonly (() => string)[]): readonly string[] {
+  const table: string[] = [];
+  texts.forEach((get, index) => {
+    Object.defineProperty(table, index, { get, enumerable: true });
+  });
+  return table;
+}
+
+/** 按英文运行一段代码，完了换回原来的语言。存进存档的整句用它拼。 */
+export function withEnglish<T>(run: () => T): T {
+  const previous = current;
+  current = 'en';
+  try {
+    return run();
+  } finally {
+    current = previous;
+  }
+}
+
 /** 去掉隔离符。画布按位图字体一个字一个字地画，字体里没有它们。 */
 export function stripIsolates(text: string): string {
   return text.replaceAll(/[\u2066-\u2069]/g, '');

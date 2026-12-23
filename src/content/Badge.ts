@@ -1,6 +1,8 @@
 // 对应 [Badges.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Badges.java#Badge,L54-L146,meta,description,image)。
 // 写法见 [枚举怎么写](/docs/research/terrain-statistics-subclass.md#枚举怎么写)。徽章的名字会存进存档，不能改。
 
+import { t } from '@content/i18n';
+
 const names = {
   MONSTERS_SLAIN_1: 'MONSTERS_SLAIN_1',
   MONSTERS_SLAIN_2: 'MONSTERS_SLAIN_2',
@@ -99,61 +101,62 @@ const names = {
 export type Badge = keyof typeof names;
 
 interface BadgeData {
-  readonly description: string;
+  // 取词的函数：加载模块时还没定语言。
+  readonly description: () => string;
   // 徽章图里的编号。-1 表示不显示，只用来记录条件。
   readonly image: number;
   // 跨局累计的徽章。
   readonly meta: boolean;
 }
 
-function shown(description: string, image: number): BadgeData {
+function shown(description: () => string, image: number): BadgeData {
   return { description, image, meta: false };
 }
 
-function shownMeta(description: string, image: number): BadgeData {
+function shownMeta(description: () => string, image: number): BadgeData {
   return { description, image, meta: true };
 }
 
-const hidden: BadgeData = { description: '', image: -1, meta: false };
+const hidden: BadgeData = { description: () => '', image: -1, meta: false };
 
 const data: Readonly<Record<Badge, BadgeData>> = {
-  MONSTERS_SLAIN_1: shown('10 enemies slain', 0),
-  MONSTERS_SLAIN_2: shown('50 enemies slain', 1),
-  MONSTERS_SLAIN_3: shown('150 enemies slain', 2),
-  MONSTERS_SLAIN_4: shown('250 enemies slain', 3),
-  GOLD_COLLECTED_1: shown('100 gold collected', 4),
-  GOLD_COLLECTED_2: shown('500 gold collected', 5),
-  GOLD_COLLECTED_3: shown('2500 gold collected', 6),
-  GOLD_COLLECTED_4: shown('7500 gold collected', 7),
-  LEVEL_REACHED_1: shown('Level 6 reached', 8),
-  LEVEL_REACHED_2: shown('Level 12 reached', 9),
-  LEVEL_REACHED_3: shown('Level 18 reached', 10),
-  LEVEL_REACHED_4: shown('Level 24 reached', 11),
-  ALL_POTIONS_IDENTIFIED: shown('All potions identified', 16),
-  ALL_SCROLLS_IDENTIFIED: shown('All scrolls identified', 17),
-  ALL_RINGS_IDENTIFIED: shown('All rings identified', 18),
-  ALL_WANDS_IDENTIFIED: shown('All wands identified', 19),
-  ALL_ITEMS_IDENTIFIED: shownMeta('All potions, scrolls, rings & wands identified', 35),
+  MONSTERS_SLAIN_1: shown(() => t('Badge.monstersSlain1'), 0),
+  MONSTERS_SLAIN_2: shown(() => t('Badge.monstersSlain2'), 1),
+  MONSTERS_SLAIN_3: shown(() => t('Badge.monstersSlain3'), 2),
+  MONSTERS_SLAIN_4: shown(() => t('Badge.monstersSlain4'), 3),
+  GOLD_COLLECTED_1: shown(() => t('Badge.goldCollected1'), 4),
+  GOLD_COLLECTED_2: shown(() => t('Badge.goldCollected2'), 5),
+  GOLD_COLLECTED_3: shown(() => t('Badge.goldCollected3'), 6),
+  GOLD_COLLECTED_4: shown(() => t('Badge.goldCollected4'), 7),
+  LEVEL_REACHED_1: shown(() => t('Badge.levelReached1'), 8),
+  LEVEL_REACHED_2: shown(() => t('Badge.levelReached2'), 9),
+  LEVEL_REACHED_3: shown(() => t('Badge.levelReached3'), 10),
+  LEVEL_REACHED_4: shown(() => t('Badge.levelReached4'), 11),
+  ALL_POTIONS_IDENTIFIED: shown(() => t('Badge.allPotionsIdentified'), 16),
+  ALL_SCROLLS_IDENTIFIED: shown(() => t('Badge.allScrollsIdentified'), 17),
+  ALL_RINGS_IDENTIFIED: shown(() => t('Badge.allRingsIdentified'), 18),
+  ALL_WANDS_IDENTIFIED: shown(() => t('Badge.allWandsIdentified'), 19),
+  ALL_ITEMS_IDENTIFIED: shownMeta(() => t('Badge.allItemsIdentified'), 35),
   BAG_BOUGHT_SEED_POUCH: hidden,
   BAG_BOUGHT_SCROLL_HOLDER: hidden,
   BAG_BOUGHT_WAND_HOLSTER: hidden,
-  ALL_BAGS_BOUGHT: shown('All bags bought', 23),
-  DEATH_FROM_FIRE: shown('Death from fire', 24),
-  DEATH_FROM_POISON: shown('Death from poison', 25),
-  DEATH_FROM_GAS: shown('Death from toxic gas', 26),
-  DEATH_FROM_HUNGER: shown('Death from hunger', 27),
-  DEATH_FROM_GLYPH: shown('Death from an enchantment', 57),
-  DEATH_FROM_FALLING: shown('Death from falling down', 59),
-  YASD: shownMeta('Death from fire, poison, toxic gas & hunger', 34),
+  ALL_BAGS_BOUGHT: shown(() => t('Badge.allBagsBought'), 23),
+  DEATH_FROM_FIRE: shown(() => t('Badge.deathFromFire'), 24),
+  DEATH_FROM_POISON: shown(() => t('Badge.deathFromPoison'), 25),
+  DEATH_FROM_GAS: shown(() => t('Badge.deathFromGas'), 26),
+  DEATH_FROM_HUNGER: shown(() => t('Badge.deathFromHunger'), 27),
+  DEATH_FROM_GLYPH: shown(() => t('Badge.deathFromGlyph'), 57),
+  DEATH_FROM_FALLING: shown(() => t('Badge.deathFromFalling'), 59),
+  YASD: shownMeta(() => t('Badge.yasd'), 34),
   BOSS_SLAIN_1_WARRIOR: hidden,
   BOSS_SLAIN_1_MAGE: hidden,
   BOSS_SLAIN_1_ROGUE: hidden,
   BOSS_SLAIN_1_HUNTRESS: hidden,
-  BOSS_SLAIN_1: shown('1st boss slain', 12),
-  BOSS_SLAIN_2: shown('2nd boss slain', 13),
-  BOSS_SLAIN_3: shown('3rd boss slain', 14),
-  BOSS_SLAIN_4: shown('4th boss slain', 15),
-  BOSS_SLAIN_1_ALL_CLASSES: shownMeta('1st boss slain by Warrior, Mage, Rogue & Huntress', 32),
+  BOSS_SLAIN_1: shown(() => t('Badge.bossSlain1'), 12),
+  BOSS_SLAIN_2: shown(() => t('Badge.bossSlain2'), 13),
+  BOSS_SLAIN_3: shown(() => t('Badge.bossSlain3'), 14),
+  BOSS_SLAIN_4: shown(() => t('Badge.bossSlain4'), 15),
+  BOSS_SLAIN_1_ALL_CLASSES: shownMeta(() => t('Badge.bossSlain1AllClasses'), 32),
   BOSS_SLAIN_3_GLADIATOR: hidden,
   BOSS_SLAIN_3_BERSERKER: hidden,
   BOSS_SLAIN_3_WARLOCK: hidden,
@@ -162,59 +165,53 @@ const data: Readonly<Record<Badge, BadgeData>> = {
   BOSS_SLAIN_3_ASSASSIN: hidden,
   BOSS_SLAIN_3_SNIPER: hidden,
   BOSS_SLAIN_3_WARDEN: hidden,
-  BOSS_SLAIN_3_ALL_SUBCLASSES: shownMeta(
-    '3rd boss slain by Gladiator, Berserker, Warlock, Battlemage, Freerunner, Assassin, Sniper & Warden',
-    33,
-  ),
-  RING_OF_HAGGLER: shown('Ring of Haggler obtained', 20),
-  RING_OF_THORNS: shown('Ring of Thorns obtained', 21),
-  STRENGTH_ATTAINED_1: shown('13 points of Strength attained', 40),
-  STRENGTH_ATTAINED_2: shown('15 points of Strength attained', 41),
-  STRENGTH_ATTAINED_3: shown('17 points of Strength attained', 42),
-  STRENGTH_ATTAINED_4: shown('19 points of Strength attained', 43),
-  FOOD_EATEN_1: shown('10 pieces of food eaten', 44),
-  FOOD_EATEN_2: shown('20 pieces of food eaten', 45),
-  FOOD_EATEN_3: shown('30 pieces of food eaten', 46),
-  FOOD_EATEN_4: shown('40 pieces of food eaten', 47),
+  BOSS_SLAIN_3_ALL_SUBCLASSES: shownMeta(() => t('Badge.bossSlain3AllSubclasses'), 33),
+  RING_OF_HAGGLER: shown(() => t('Badge.ringOfHaggler'), 20),
+  RING_OF_THORNS: shown(() => t('Badge.ringOfThorns'), 21),
+  STRENGTH_ATTAINED_1: shown(() => t('Badge.strengthAttained1'), 40),
+  STRENGTH_ATTAINED_2: shown(() => t('Badge.strengthAttained2'), 41),
+  STRENGTH_ATTAINED_3: shown(() => t('Badge.strengthAttained3'), 42),
+  STRENGTH_ATTAINED_4: shown(() => t('Badge.strengthAttained4'), 43),
+  FOOD_EATEN_1: shown(() => t('Badge.foodEaten1'), 44),
+  FOOD_EATEN_2: shown(() => t('Badge.foodEaten2'), 45),
+  FOOD_EATEN_3: shown(() => t('Badge.foodEaten3'), 46),
+  FOOD_EATEN_4: shown(() => t('Badge.foodEaten4'), 47),
   MASTERY_WARRIOR: hidden,
   MASTERY_MAGE: hidden,
   MASTERY_ROGUE: hidden,
   MASTERY_HUNTRESS: hidden,
-  ITEM_LEVEL_1: shown('Item of level 3 acquired', 48),
-  ITEM_LEVEL_2: shown('Item of level 6 acquired', 49),
-  ITEM_LEVEL_3: shown('Item of level 9 acquired', 50),
-  ITEM_LEVEL_4: shown('Item of level 12 acquired', 51),
+  ITEM_LEVEL_1: shown(() => t('Badge.itemLevel1'), 48),
+  ITEM_LEVEL_2: shown(() => t('Badge.itemLevel2'), 49),
+  ITEM_LEVEL_3: shown(() => t('Badge.itemLevel3'), 50),
+  ITEM_LEVEL_4: shown(() => t('Badge.itemLevel4'), 51),
   RARE_ALBINO: hidden,
   RARE_BANDIT: hidden,
   RARE_SHIELDED: hidden,
   RARE_SENIOR: hidden,
   RARE_ACIDIC: hidden,
-  RARE: shownMeta('All rare monsters slain', 37),
+  RARE: shownMeta(() => t('Badge.rare'), 37),
   VICTORY_WARRIOR: hidden,
   VICTORY_MAGE: hidden,
   VICTORY_ROGUE: hidden,
   VICTORY_HUNTRESS: hidden,
-  VICTORY: shown('Amulet of Yendor obtained', 22),
-  VICTORY_ALL_CLASSES: shownMeta(
-    'Amulet of Yendor obtained by Warrior, Mage, Rogue & Huntress',
-    36,
-  ),
-  MASTERY_COMBO: shown('7-hit combo', 56),
-  POTIONS_COOKED_1: shown('3 potions cooked', 52),
-  POTIONS_COOKED_2: shown('6 potions cooked', 53),
-  POTIONS_COOKED_3: shown('9 potions cooked', 54),
-  POTIONS_COOKED_4: shown('12 potions cooked', 55),
-  NO_MONSTERS_SLAIN: shown('Level completed without killing any monsters', 28),
-  GRIM_WEAPON: shown('Monster killed by a Grim weapon', 29),
-  PIRANHAS: shown('6 piranhas killed', 30),
-  NIGHT_HUNTER: shown('15 monsters killed at nighttime', 58),
-  GAMES_PLAYED_1: shownMeta('10 games played', 60),
-  GAMES_PLAYED_2: shownMeta('100 games played', 61),
-  GAMES_PLAYED_3: shownMeta('500 games played', 62),
-  GAMES_PLAYED_4: shownMeta('2000 games played', 63),
-  HAPPY_END: shown('Happy end', 38),
-  CHAMPION: shownMeta('Challenge won', 39),
-  SUPPORTER: shownMeta('Thanks for your support!', 31),
+  VICTORY: shown(() => t('Badge.victory'), 22),
+  VICTORY_ALL_CLASSES: shownMeta(() => t('Badge.victoryAllClasses'), 36),
+  MASTERY_COMBO: shown(() => t('Badge.masteryCombo'), 56),
+  POTIONS_COOKED_1: shown(() => t('Badge.potionsCooked1'), 52),
+  POTIONS_COOKED_2: shown(() => t('Badge.potionsCooked2'), 53),
+  POTIONS_COOKED_3: shown(() => t('Badge.potionsCooked3'), 54),
+  POTIONS_COOKED_4: shown(() => t('Badge.potionsCooked4'), 55),
+  NO_MONSTERS_SLAIN: shown(() => t('Badge.noMonstersSlain'), 28),
+  GRIM_WEAPON: shown(() => t('Badge.grimWeapon'), 29),
+  PIRANHAS: shown(() => t('Badge.piranhas'), 30),
+  NIGHT_HUNTER: shown(() => t('Badge.nightHunter'), 58),
+  GAMES_PLAYED_1: shownMeta(() => t('Badge.gamesPlayed1'), 60),
+  GAMES_PLAYED_2: shownMeta(() => t('Badge.gamesPlayed2'), 61),
+  GAMES_PLAYED_3: shownMeta(() => t('Badge.gamesPlayed3'), 62),
+  GAMES_PLAYED_4: shownMeta(() => t('Badge.gamesPlayed4'), 63),
+  HAPPY_END: shown(() => t('Badge.happyEnd'), 38),
+  CHAMPION: shownMeta(() => t('Badge.champion'), 39),
+  SUPPORTER: shownMeta(() => t('Badge.supporter'), 31),
 };
 
 export const Badge = {
@@ -223,7 +220,7 @@ export const Badge = {
   // 次序和原版的声明次序一样，徽章列表按它排序。
   values: Object.values(names),
 
-  description: (badge: Badge): string => data[badge].description,
+  description: (badge: Badge): string => data[badge].description(),
   image: (badge: Badge): number => data[badge].image,
   meta: (badge: Badge): boolean => data[badge].meta,
 };

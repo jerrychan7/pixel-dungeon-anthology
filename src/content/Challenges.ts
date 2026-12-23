@@ -1,5 +1,8 @@
 // 对应 [Challenges.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Challenges.java#Challenges,L22-L42)。
 
+import { t } from '@content/i18n';
+import { lazyTexts } from '@shared/i18n';
+
 export class Challenges {
   public static readonly NO_FOOD = 1;
   public static readonly NO_ARMOR = 2;
@@ -9,15 +12,16 @@ export class Challenges {
   public static readonly DARKNESS = 32;
   public static readonly NO_SCROLLS = 64;
 
-  public static readonly NAMES: readonly string[] = [
-    'On diet',
-    'Faith is my armor',
-    'Pharmacophobia',
-    'Barren land',
-    'Swarm intelligence',
-    'Into darkness',
-    'Forbidden runes',
-  ];
+  // 读某一项时按当前语言取词。
+  public static readonly NAMES: readonly string[] = lazyTexts([
+    () => t('Challenges.noFood'),
+    () => t('Challenges.noArmor'),
+    () => t('Challenges.noHealing'),
+    () => t('Challenges.noHerbalism'),
+    () => t('Challenges.swarmIntelligence'),
+    () => t('Challenges.darkness'),
+    () => t('Challenges.noScrolls'),
+  ]);
 
   public static readonly MASKS: readonly number[] = [
     Challenges.NO_FOOD,

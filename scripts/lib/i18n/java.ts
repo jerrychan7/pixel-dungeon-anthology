@@ -20,7 +20,12 @@ function strings(tokens: readonly string[]): string[] {
       found.push(
         terms
           .map((term) =>
-            term.startsWith('"') ? term.slice(1, -1).replaceAll(/\\(["'])/g, '$1') : '%s',
+            term.startsWith('"')
+              ? term
+                  .slice(1, -1)
+                  .replaceAll(/\\(["'])/g, '$1')
+                  .replaceAll(String.raw`\n`, '\n')
+              : '%s',
           )
           .join(''),
       );
@@ -58,15 +63,33 @@ function methodBodies(tokens: readonly string[], method: string): string[] {
   });
 }
 
-/** member 是常量或字段名，或者后面带 () 的方法名。常量和字段取等号到分号。 */
+/** 枚举常量「名字( 参数 )」括号里的字符串。 */
+function enumArguments(tokens: readonly string[], member: string): string[] {
+  return tokens.flatMap((token, i) =>
+    token === member && tokens[i + 1] === '('
+      ? strings(tokens.slice(i + 2, tokens.indexOf(')', i)))
+      : [],
+  );
+}
+
+/**
+ * member 是常量或字段名、枚举常量名、后面带 () 的方法名，或者 static（静态初始化块）。
+ * 常量和字段取等号到分号。
+ */
 export function memberStrings(source: string, member: string): string[] {
   const tokens = tokenize(source);
   if (member.endsWith('()')) {
     return methodBodies(tokens, member.slice(0, -2));
   }
-  return tokens.flatMap((token, i) =>
+  if (member === 'static') {
+    return tokens.flatMap((token, i) =>
+      token === member && tokens[i + 1] === '{' ? strings(block(tokens, i + 1)) : [],
+    );
+  }
+  const assigned = tokens.flatMap((token, i) =>
     token === member && tokens[i + 1] === '='
       ? strings(tokens.slice(i + 2, tokens.indexOf(';', i)))
       : [],
   );
+  return assigned.length > 0 ? assigned : enumArguments(tokens, member);
 }

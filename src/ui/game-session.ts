@@ -7,7 +7,7 @@
 // 点格子算什么在 cell-selection.ts，英雄、图鉴、日志簿、查看的窗口在 info-windows.ts。
 // 对应 [QuickSlot.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/QuickSlot.java#TXT_SELECT_ITEM)、[WndBag.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBag.java#onMenuPressed,onBackPressed)、[WndBlacksmith.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBlacksmith.java#TXT_SELECT)。
 
-import { CHAPTERS } from '@content/story-texts';
+import { chapterText } from '@content/story-texts';
 import type { HeroClass } from '@logic/actors/hero/HeroClass';
 import type { GameEvent, ItemLook, ItemRef, QuestionId } from '@logic/GameEvent';
 import type { GameInput } from '@logic/GameInput';
@@ -183,7 +183,7 @@ function createBagSpec<C>(deps: SessionDeps<C>): (options: BagOptions) => Window
 }
 
 function openStory<C>(stack: WindowStack<C>, deps: SessionDeps<C>, chapter: number): void {
-  const text = CHAPTERS.get(chapter);
+  const text = chapterText(chapter);
   if (text === undefined) {
     return;
   }
