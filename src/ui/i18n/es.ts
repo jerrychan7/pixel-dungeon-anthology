@@ -62,7 +62,7 @@ export default {
       'Al navegador le faltan funciones necesarias para guardar (navigator.locks e IndexedDB). Ocurre cuando el navegador es demasiado antiguo o cuando el juego se abre desde una dirección http de una red local: usa https o localhost.',
     readSaves: 'No se han podido leer las partidas guardadas.',
     openElsewhere: 'El juego ya está abierto en otra pestaña. Cierra esa y pulsa Reintentar.',
-    images: 'No se han podido cargar las imágenes.',
+    images: 'No se han podido cargar las imágenes. Si reintentar no sirve, recarga la página.',
     imagesDetail: 'Imágenes que no se han podido cargar: {count} ({names}).',
     crashed: 'Algo ha fallado en el juego. Recarga la página.',
     screen: 'Algo ha fallado en la pantalla. Recarga la página.',

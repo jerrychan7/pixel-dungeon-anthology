@@ -26,6 +26,8 @@
 
 重新部署以后浏览器不能拿旧缓存来用，所以生成器在 `hashed` 里列出的产物，网址带内容哈希，例如 `fonts/ja-10.d0d8b332cb.woff2`、`original-assets/atlas.f4d7d756b6.json`。大图的文件名由它自己带哈希。页面用 [deployUrl](/src/ui/deploy-url.ts#deployUrl) 把部署路径换成网址，清单是插件给的 `virtual:asset-urls`。哈希由生成器的输入算出，不用先生成；开发服务器忽略请求里的哈希，总是给现在的内容。声音包和三首曲子的网址同样带哈希；编进主程序的点击声没有单独的网址。
 
+部署新版本时，旧版本带哈希的文件保留一段时间，不要马上删掉。页面不支持离线，开着旧页面的玩家仍然按旧网址请求图片、声音和语言文件；旧文件删了，图片失败页点重试一直失败（页面上写着请刷新页面），之后才下载的曲子没有声音。`index.html` 和 `languages.json` 不要长期缓存，刷新页面才能拿到新网址。
+
 ### 图片拼成的大图
 
 [atlas.ts](/scripts/lib/generated-assets/atlas.ts) 把 82 张 PNG 拼成一张无损 WebP（`atlas-<内容哈希>.webp`，2560×832，132240 字节），另出一份坐标表 `atlas.json`，页面只下载这两个。

@@ -79,7 +79,7 @@ export const en = {
       'The browser lacks features that saving needs (navigator.locks and IndexedDB). This happens when the browser is too old, or when the game is opened from an http address on a local network: use https or localhost.',
     readSaves: "Couldn't read the saved games.",
     openElsewhere: 'The game is already open in another tab. Close that one, then press Retry.',
-    images: "Couldn't load the images.",
+    images: "Couldn't load the images. If retrying doesn't help, please refresh the page.",
     imagesDetail: 'Images that failed to load: {count} ({names}).',
     crashed: 'Something went wrong in the game. Please refresh the page.',
     screen: 'Something went wrong on the screen. Please refresh the page.',

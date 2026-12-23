@@ -63,7 +63,8 @@ export default {
     readSaves: 'Spielstände konnten nicht gelesen werden.',
     openElsewhere:
       'Das Spiel ist schon in einem anderen Tab geöffnet. Schließe diesen und drücke „Erneut versuchen“.',
-    images: 'Die Bilder konnten nicht geladen werden.',
+    images:
+      'Die Bilder konnten nicht geladen werden. Wenn ein neuer Versuch nicht hilft, lade bitte die Seite neu.',
     imagesDetail: 'Nicht geladene Bilder: {count} ({names}).',
     crashed: 'Im Spiel ist etwas schiefgelaufen. Bitte lade die Seite neu.',
     screen: 'Auf dem Bildschirm ist etwas schiefgelaufen. Bitte lade die Seite neu.',

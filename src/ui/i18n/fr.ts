@@ -63,7 +63,8 @@ export default {
     readSaves: 'Impossible de lire les sauvegardes.',
     openElsewhere:
       'Le jeu est déjà ouvert dans un autre onglet. Fermez-le, puis appuyez sur « Réessayer ».',
-    images: 'Impossible de charger les images.',
+    images:
+      "Impossible de charger les images. Si un nouvel essai n'y change rien, veuillez actualiser la page.",
     imagesDetail: 'Images non chargées : {count} ({names}).',
     crashed: 'Un problème est survenu dans le jeu. Veuillez actualiser la page.',
     screen: "Un problème d'affichage est survenu. Veuillez actualiser la page.",

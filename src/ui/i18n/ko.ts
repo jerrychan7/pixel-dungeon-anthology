@@ -61,7 +61,7 @@ export default {
       '저장에 필요한 기능(navigator.locks와 IndexedDB)이 브라우저에 없습니다. 브라우저가 너무 오래되었거나, 로컬 네트워크의 http 주소로 게임을 연 경우에 발생합니다. https 또는 localhost를 사용하세요.',
     readSaves: '저장된 게임을 읽지 못했습니다.',
     openElsewhere: '게임이 이미 다른 탭에서 열려 있습니다. 그 탭을 닫은 뒤 다시 시도를 누르세요.',
-    images: '이미지를 불러오지 못했습니다.',
+    images: '이미지를 불러오지 못했습니다. 다시 시도해도 안 되면 페이지를 새로고침하세요.',
     imagesDetail: '불러오지 못한 이미지: {count}개 ({names}).',
     crashed: '게임에서 문제가 발생했습니다. 페이지를 새로고침하세요.',
     screen: '화면에서 문제가 발생했습니다. 페이지를 새로고침하세요.',
