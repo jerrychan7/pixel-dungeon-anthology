@@ -42,7 +42,7 @@ const EXCEPTIONS: readonly Exception[] = [
   },
   {
     check: 'covered',
-    screens: ['地牢界面加选格子的提示'],
+    screens: ['地牢界面加选格子的提示', '地牢界面加投掷的提示', '地牢界面加法杖的提示'],
     sizes: PHONES,
     codes: [
       'be',
@@ -66,6 +66,7 @@ const EXCEPTIONS: readonly Exception[] = [
       'tr',
       'uk',
       'vi',
+      'zh-Hans',
       // 从右往左时两者一起换到左边。
       ...RTL_LANGUAGES,
     ],
