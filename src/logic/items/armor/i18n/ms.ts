@@ -12,8 +12,7 @@ export default {
     broken: '{item} rosak :{str}',
     incompatible: 'Interaksi pelbagai jenis sihir telah memadam glif di atas zirah ini!',
     enchanted: 'Ia telah disihir.',
-    absorb:
-      '\n\nZirah ini, {name}, menyerap kecederaan sehingga {absorb} mata bagi setiap serangan. ',
+    absorb: '\n\n{name} ini menyerap kecederaan sehingga {absorb} mata bagi setiap serangan. ',
     encumberedWorn:
       '\n\nOleh sebab Kekuatan anda tidak mencukupi, kelajuan pergerakan dan kemahiran pertahanan anda berkurangan. ',
     encumberedUnworn:
@@ -56,14 +55,14 @@ export default {
   },
   PlateArmor: {
     name: 'zirah plat',
-    info: 'Plat logam bersaiz besar digabungkan bersama-sama menjadi satu suit perlindungan terbaik tetapi pemakainya perlu kuat dan dapat tahan beratnya.',
+    info: 'Kepingan logam yang sangat besar dicantumkan menjadi sut yang memberikan perlindungan tiada tandingan kepada pengembara yang cukup kuat menanggung beratnya.',
   },
   RogueArmor: {
     fov: 'Anda hanya boleh melompat ke lokasi kosong dalam medan pandangan anda',
-    notRogue: 'Hanya penyamun boleh guna zirah ini!',
-    name: 'pakaian penyamun',
+    notRogue: 'Hanya pengembara boleh guna zirah ini!',
+    name: 'pakaian pengembara',
     prompt: 'Pilih satu lokasi untuk melompat',
-    info: 'Dengan memakai pakaian gelap ini, penyamun boleh melakukan helah yang dipanggil "bom asap" (walaupun tiada bahan letupan sebenar digunakan): dia membutakan musuh yang dapat melihatnya lalu melompat ke tepi.',
+    info: 'Dengan memakai pakaian gelap ini, pengembara boleh melakukan helah yang dipanggil "bom asap" (walaupun tiada bahan letupan sebenar digunakan): dia membutakan musuh yang dapat melihatnya lalu melompat ke tepi.',
   },
   ScaleArmor: {
     name: 'zirah sisik',

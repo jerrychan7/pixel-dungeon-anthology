@@ -16,7 +16,7 @@ export default {
     lockedChest: 'Peti berkunci',
     tomb: 'Makam',
     skeleton: 'Tulang manusia',
-    wontKnow: 'Anda tidak tahu apa-apa di dalamnya sehinggalah anda membukanya!',
+    wontKnow: 'Anda tidak akan tahu isinya sehingga membukanya!',
     owner:
       'Makam purba ini mungkin mengandungi sesuatu yang berguna, tetapi pemiliknya pasti membantah jika diperiksa.',
     remains:

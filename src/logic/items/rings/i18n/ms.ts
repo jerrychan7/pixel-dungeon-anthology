@@ -20,8 +20,7 @@ export default {
     onFinger: '{desc}\n\n{name} tersarung di jari anda.',
     onFingerCursed:
       '{desc}\n\n{name} tersarung di jari anda, dan kerana ia disumpah, anda tidak berupaya menanggalkannya.',
-    lurking:
-      '{desc}\n\nAnda dapat rasai kuasa ajaib berunsur kejahatan berlingkar-lingkar di dalam {name}.',
+    lurking: '{desc}\n\nAnda dapat rasakan sihir jahat bersembunyi di dalam {name}.',
     gems: {
       diamond: 'berlian',
       opal: 'baiduri',
@@ -39,7 +38,7 @@ export default {
   },
   RingOfAccuracy: {
     name: 'Cincin Ketepatan',
-    info: 'Cincin ini dapat meningkatkan kebarangkalian pihak musuh terkena pukulan.',
+    info: 'Cincin ini meningkatkan peluang anda memukul musuh.',
   },
   RingOfDetection: {
     name: 'Cincin Pengesanan',
@@ -51,7 +50,7 @@ export default {
   },
   RingOfEvasion: {
     name: 'Cincin Pengelakan',
-    info: 'Cincin ini dapat meningkatkan peluang mengindari serangan pihak musuh.',
+    info: 'Cincin ini meningkatkan peluang anda mengelak serangan musuh.',
   },
   RingOfHaggler: {
     name: 'Cincin Tawar-Menawar',

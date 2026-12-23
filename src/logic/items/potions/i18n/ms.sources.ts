@@ -105,8 +105,21 @@ export default {
     reason: '来源句子啰嗦，改顺',
   },
   'PotionOfHealing.name': ['remixed', 'PotionOfHealing_Name'],
-  'PotionOfHealing.desc': ['remixed', 'PotionOfHealing_Info'],
-  'PotionOfHealing.apply': ['remixed', 'PotionOfHealing_Apply'],
+  'PotionOfHealing.desc': {
+    from: ['remixed', 'PotionOfHealing_Info'],
+    edits: [
+      [
+        'Air maulhayat yang penuhkan kembali tenaga hayat anda dan juga menawarkan racun.',
+        'Eliksir yang memulihkan hayat anda sepenuhnya serta-merta dan mengubati keracunan.',
+      ],
+    ],
+    reason: '来源句子有病句、错译或漏了意思，用自己的译文',
+  },
+  'PotionOfHealing.apply': {
+    from: ['remixed', 'PotionOfHealing_Apply'],
+    edits: [['menjadi sembuh', 'sembuh']],
+    reason: '来源句子有病句、错译或漏了意思，用自己的译文',
+  },
   'PotionOfInvisibility.name': {
     from: ['remixed', 'PotionOfInvisibility_Name'],
     edits: [['Kelutsinaran', 'Halimunan']],
@@ -263,10 +276,10 @@ export default {
     from: ['remixed', 'PotionOfToxicGas_Info'],
     edits: [
       [
-        'terpecah gas bertekanan tinggi ini akan menyebabkan kandungan di dalamnya meletup dan membentuk awan merbahaya daripada gas hijau bertoksid. Anda boleh lempar ke arah pihak musuh selain dari membukanya.',
-        'terpecah, kaca bertekanan tinggi ini akan menyebabkan kandungannya meletup dan membentuk awan berbahaya daripada gas hijau toksik. Anda boleh melontar posyen ini ke arah pihak musuh selain membukanya dengan tangan.',
+        'Jika dibuka atau terpecah gas bertekanan tinggi ini akan menyebabkan kandungan di dalamnya meletup dan membentuk awan merbahaya daripada gas hijau bertoksid. Anda boleh lempar ke arah pihak musuh selain dari membukanya.',
+        'Membuka atau memecahkan kaca bertekanan ini akan menyebabkan isinya meletup menjadi awan gas hijau toksik yang membawa maut. Anda mungkin memilih untuk melontar posyen ini ke arah musuh yang jauh daripada membukanya dengan tangan.',
       ],
     ],
-    reason: '订正拼写，pressurized glass 是玻璃不是气体，补上 posyen',
+    reason: '来源句子有病句、错译或漏了意思，用自己的译文',
   },
 } satisfies TranslationSources<typeof en>;

@@ -6,7 +6,7 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   Bee: {
-    name: 'lebah',
+    name: 'lebah emas',
     desc: 'Walaupun kecil, lebah emas cenderung melindungi tuannya dengan garang. Namun hayatnya tidak panjang.',
   },
   Blacksmith: {
@@ -17,13 +17,13 @@ export default {
       'Hei manusia! Nak tolong aku tak? Ambil beliung ini dan _bunuh seekor kelawar_ dengannya, nak ada darah kat beliung ni. Apa, nak balasan? Kau tamak...\nBaiklah, baiklah, aku takde duit, tapi boleh buat kerja tempa untuk kau. Anggaplah kau bertuah, aku sorang jer tukang besi kat sini.',
     noPickaxe: 'Kau main-mainkan aku ke? Mana beliung aku?!',
     gold2: 'Bijih emas gelap. 15 keping. Haa, susah ke dapatkannya?',
-    blood2: 'Aku nak darah kelawar ada dekat beliung ini. Chop chop!',
+    blood2: 'Aku kata aku nak darah kelawar pada beliung itu. Cepat!',
     completed: 'Ah, kau dah balik... Biar lambat asal selamat.',
     getLost: 'Aku sibuk. Pergi berambus!',
     looksBetter: '{item} kau nampaknya lebih baik berbanding dahulu',
     differentItems: 'Pilih 2 item yang berbeza, bukan item yang sama dua kali!',
     sameType: 'Pilih 2 item daripada jenis yang sama!',
-    identify: 'Aku perlu tahu benda tu dulu, pergi kenal pasti dahulu.',
+    identify: 'Aku perlu tahu apa yang aku kerjakan, kenal pasti dulu!',
     cursed: 'Aku tak buat kerja pada item yang disumpah!',
     junk: 'Ini barang buruk, mutunya terlalu teruk!',
     cannotReforge: 'Aku tak boleh tempa semula item ini!',
@@ -54,7 +54,7 @@ export default {
   Imp: {
     name: 'momok bercita-cita tinggi',
     defenseVerb: 'mengelak',
-    desc: 'Momok merupakan setan peringkat rendah. Mereka tidak menonjol dari segi kekuatan atau bakat sihir. Sebaliknya mereka bijak dan suka bersosial, ramai momok suka bersama-sama dengan makhluk bukan-setan.',
+    desc: 'Momok ialah setan peringkat rendah. Ia tidak menonjol dari segi kekuatan mahupun bakat sihir, tetapi ia agak bijak dan suka bergaul. Ramai momok lebih suka hidup dalam kalangan yang bukan setan.',
     golems1:
       'Awak pengembara? Saya suka pengembara! Kalau ada yang perlu dibunuh, mereka selalu boleh diharap. Betul tak? Dengan ganjaran, tentulah ;)\nDalam kes saya, _golem_ yang perlu dibunuh. Begini, saya nak buka perniagaan kecil di sini, tetapi golem bodoh itu merosakkan perniagaan! Susah betul nak berunding dengan ketulan granit yang merayau, celaka! Jadi tolong bunuh... katakanlah _6 ekor_, dan ganjarannya milik awak.',
     monks1:
@@ -71,7 +71,7 @@ export default {
   ImpShopkeeper: {
     greetings: 'Hai, sahabat!',
     name: 'momok bercita-cita tinggi',
-    desc: 'Momok merupakan setan peringkat rendah. Mereka tidak menonjol dari segi kekuatan atau bakat sihir. Sebaliknya mereka bijak dan suka bersosial, ramai momok suka bersama-sama dan berurus niaga dengan makhluk bukan-setan.',
+    desc: 'Momok ialah setan peringkat rendah. Ia tidak menonjol dari segi kekuatan mahupun bakat sihir. Tetapi ia agak bijak dan suka bergaul, dan ramai momok lebih suka hidup dan berniaga dalam kalangan yang bukan setan.',
   },
   MirrorImage: {
     name: 'imej cermin',
@@ -81,8 +81,8 @@ export default {
     name: 'raja tikus',
     notSleeping: 'Saya tidak tidur!',
     nonsense:
-      'Apakah ini? Saya tidak mahu terlibat dengan perkara pelik ini. Kerajaan saya tidak boleh hidup tanpa saya!',
-    desc: 'Raja tikus ini lebih besar dari tikus marsupial biasa dan ia memakai mahkota kecil di atas kepalanya.',
+      'Ada apa? Saya tiada masa untuk karut-marut ini. Kerajaan saya takkan memerintah dirinya sendiri!',
+    desc: 'Tikus ini lebih besar sedikit daripada tikus marsupial biasa dan memakai mahkota kecil di kepalanya.',
   },
   Shopkeeper: {
     name: 'pekedai',

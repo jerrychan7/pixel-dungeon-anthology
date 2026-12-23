@@ -44,7 +44,25 @@ export default {
   'PhantomFish.info': { own: '自译，未经母语者审校' },
   'Pickaxe.noVein': ['remixed', 'Pickaxe_NoVein'],
   'Pickaxe.name': ['remixed', 'Pickaxe_Name'],
-  'Pickaxe.info': ['remixed', 'Pickaxe_Info'],
+  'Pickaxe.info': {
+    from: ['remixed', 'Pickaxe_Info'],
+    edits: [
+      [
+        'bersaiz besar dan tegap ini digunakan untuk memecahkan batu. Ia juga',
+        'yang besar dan tegap untuk memecahkan batu. Mungkin ia',
+      ],
+    ],
+    reason: '来源句子有病句、错译或漏了意思，用自己的译文',
+  },
   'RatSkull.name': ['remixed', 'RatSkull_Name'],
-  'RatSkull.info': ['remixed', 'RatSkull_Info'],
+  'RatSkull.info': {
+    from: ['remixed', 'RatSkull_Info'],
+    edits: [
+      [
+        'Cantik kalau dijadikan hiasan dinding, tetapi baunya teramat busuk.',
+        'Ia boleh jadi trofi pemburuan yang cantik, tetapi baunya terlalu busuk untuk digantung di dinding.',
+      ],
+    ],
+    reason: '来源句子有病句、错译或漏了意思，用自己的译文',
+  },
 } satisfies TranslationSources<typeof en>;

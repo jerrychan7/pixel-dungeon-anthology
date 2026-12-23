@@ -6,7 +6,7 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   Toolbar: {
-    examinePrompt: 'Pilih satu sel untuk diperiksa',
+    examinePrompt: 'Pilih satu petak untuk diperiksa',
     label: 'Bar alat',
     wait: 'Tunggu',
     search: 'Cari',

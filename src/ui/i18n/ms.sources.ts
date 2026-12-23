@@ -5,21 +5,37 @@ import type { en } from './en';
 
 export default {
   'ActionLabel.drink': ['remixed', 'DewVial_ACDRINK'],
-  'ActionLabel.drop': ['remixed', 'Item_ACDrop'],
+  'ActionLabel.drop': {
+    from: ['remixed', 'Item_ACDrop'],
+    edits: [['LEPAS', 'LEPASKAN']],
+    reason: '来源句子有病句、错译或漏了意思，用自己的译文',
+  },
   'ActionLabel.throw': {
     from: ['remixed', 'Item_ACThrow'],
     edits: [['BUANG', 'LONTAR']],
     reason: 'BUANG 是丢弃，和 DROP 混',
   },
-  'ActionLabel.endTheGame': ['remixed', 'Amulet_ACEnd'],
+  'ActionLabel.endTheGame': {
+    from: ['remixed', 'Amulet_ACEnd'],
+    edits: [['PENGEMBARAAN BERAKHIR', 'TAMATKAN']],
+    reason: '来源句子有病句、错译或漏了意思，用自己的译文',
+  },
   'ActionLabel.apply': ['remixed', 'ArmorKit_ACAplly'],
   'ActionLabel.equip': ['remixed', 'EquipableItem_ACEquip'],
-  'ActionLabel.unequip': ['remixed', 'EquipableItem_ACUnequip'],
+  'ActionLabel.unequip': {
+    from: ['remixed', 'EquipableItem_ACUnequip'],
+    edits: [['TANGGAL', 'TANGGALKAN']],
+    reason: '来源句子有病句、错译或漏了意思，用自己的译文',
+  },
   'ActionLabel.shatter': { own: '自译，未经母语者审校' },
   'ActionLabel.set': ['remixed', 'LloidsBeacon_ACSet'],
   'ActionLabel.return': ['remixed', 'LloidsBeacon_ACReturn'],
   'ActionLabel.read': ['remixed', 'Codex_ACRead'],
-  'ActionLabel.light': ['remixed', 'Torch_ACLight'],
+  'ActionLabel.light': {
+    from: ['remixed', 'Torch_ACLight'],
+    edits: [['NYALA', 'NYALAKAN']],
+    reason: '来源句子有病句、错译或漏了意思，用自己的译文',
+  },
   'ActionLabel.spectralBlades': ['remixed', 'HuntressArmor_ACSpecial'],
   'ActionLabel.moltenEarth': ['remixed', 'MageArmor_ACSpecial'],
   'ActionLabel.smokeBomb': ['remixed', 'RogueArmor_ACSpecial'],

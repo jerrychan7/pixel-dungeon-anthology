@@ -51,22 +51,22 @@ export default {
   'Badge.allPotionsIdentified': {
     from: ['remixed', 'Badges_AllPotions'],
     edits: [['dikenalpasti', 'dikenal pasti']],
-    reason: 'dikenal pasti 应分写',
+    reason: '大小写、标点照英文',
   },
   'Badge.allScrollsIdentified': {
     from: ['remixed', 'Badges_AllScrolls'],
     edits: [['dikenalpasti', 'dikenal pasti']],
-    reason: 'dikenal pasti 应分写',
+    reason: '大小写、标点照英文',
   },
   'Badge.allRingsIdentified': {
     from: ['remixed', 'Badges_AllRings'],
     edits: [['dikenalpasti', 'dikenal pasti']],
-    reason: 'dikenal pasti 应分写',
+    reason: '大小写、标点照英文',
   },
   'Badge.allWandsIdentified': {
     from: ['remixed', 'Badges_AllWands'],
     edits: [['dikenalpasti', 'dikenal pasti']],
-    reason: 'dikenal pasti 应分写',
+    reason: '大小写、标点照英文',
   },
   'Badge.allItemsIdentified': {
     from: ['remixed', 'Badges_AllItems'],
@@ -148,7 +148,11 @@ export default {
   },
   'Badge.victory': ['remixed', 'Badges_Victory'],
   'Badge.victoryAllClasses': { own: '自译，未经母语者审校' },
-  'Badge.masteryCombo': ['remixed', 'Badges_MasteryCombo'],
+  'Badge.masteryCombo': {
+    from: ['remixed', 'Badges_MasteryCombo'],
+    edits: [['7-pukulan', '7 pukulan']],
+    reason: '来源句子有病句、错译或漏了意思，用自己的译文',
+  },
   'Badge.potionsCooked1': ['remixed', 'Badges_PotionsCooked1'],
   'Badge.potionsCooked2': ['remixed', 'Badges_PotionsCooked2'],
   'Badge.potionsCooked3': ['remixed', 'Badges_PotionsCooked3'],
@@ -179,10 +183,18 @@ export default {
   'Badge.gamesPlayed2': ['remixed', 'Badges_GamesPlayed2'],
   'Badge.gamesPlayed3': ['remixed', 'Badges_GamesPlayed3'],
   'Badge.gamesPlayed4': ['remixed', 'Badges_GamesPlayed4'],
-  'Badge.happyEnd': ['remixed', 'Badges_HappyEnd'],
+  'Badge.happyEnd': {
+    from: ['remixed', 'Badges_HappyEnd'],
+    edits: [['Tamat dengan kegembiraan', 'Pengakhiran bahagia']],
+    reason: '来源句子有病句、错译或漏了意思，用自己的译文',
+  },
   'Badge.champion': ['remixed', 'Badges_Champion'],
   'Badge.supporter': ['remixed', 'Badges_Supporter'],
-  'Challenges.noFood': ['remixed', 'Challenges_Names_0'],
+  'Challenges.noFood': {
+    from: ['remixed', 'Challenges_Names_0'],
+    edits: [['Menjaga pemakanan', 'Sedang berdiet']],
+    reason: '来源句子有病句、错译或漏了意思，用自己的译文',
+  },
   'Challenges.noArmor': {
     from: ['remixed', 'Challenges_Names_1'],
     edits: [['Kepercayaan ialah perisai', 'Iman ialah zirah']],
@@ -203,8 +215,16 @@ export default {
   'ResultDescriptions.glyph': ['remixed', 'ResultDescriptions_Boss'],
   'ResultDescriptions.bomb': { own: '自译，未经母语者审校' },
   'ResultDescriptions.trap': ['remixed', 'ResultDescriptions_Trap'],
-  'ResultDescriptions.burning': ['remixed', 'ResultDescriptions_Burning'],
-  'ResultDescriptions.hunger': ['remixed', 'ResultDescriptions_Hunger'],
+  'ResultDescriptions.burning': {
+    from: ['remixed', 'ResultDescriptions_Burning'],
+    edits: [['Dibakar sehingga mati pada aras %d', 'Mati terbakar pada aras {depth}']],
+    reason: '来源句子有病句、错译或漏了意思，用自己的译文',
+  },
+  'ResultDescriptions.hunger': {
+    from: ['remixed', 'ResultDescriptions_Hunger'],
+    edits: [['Kebuluran sehingga mati pada aras %d', 'Mati kebuluran pada aras {depth}']],
+    reason: '来源句子有病句、错译或漏了意思，用自己的译文',
+  },
   'ResultDescriptions.poison': ['remixed', 'ResultDescriptions_Poison'],
   'ResultDescriptions.gas': {
     from: ['remixed', 'ResultDescriptions_Gas'],

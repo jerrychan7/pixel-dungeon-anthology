@@ -34,7 +34,16 @@ export default {
     reason: 'dilumpukan 拼错，且和麻痹重名',
   },
   'Hero.bleeding': ['remixed', 'Hero_StaBleeding'],
-  'Hero.spinning': ['remixed', 'Hero_StaVertigo'],
+  'Hero.spinning': {
+    from: ['remixed', 'Hero_StaVertigo'],
+    edits: [
+      [
+        'Anda menjadi keliru dan seolah-olah sekeliling anda berpusing!',
+        'Semuanya berpusing di sekeliling anda!',
+      ],
+    ],
+    reason: '来源句子有病句、错译或漏了意思，用自己的译文',
+  },
   'Hero.leave': {
     from: ['remixed', 'Hero_Leave'],
     edits: [
@@ -65,8 +74,21 @@ export default {
     reason: '来源把角色升级说成进入第几层',
   },
   'Hero.youNowHave': ['remixed', 'Hero_YouNowHave'],
-  'WndResurrect.message': ['remixed', 'WndResurrect_Message'],
-  'WndResurrect.yes': ['remixed', 'WndResurrect_Yes'],
+  'WndResurrect.message': {
+    from: ['remixed', 'WndResurrect_Message'],
+    edits: [
+      [
+        'peluang untuk kuasai kurungan bawah tanah ini. Mahu mencuba lagi?',
+        'satu lagi peluang untuk menakluki kurungan bawah tanah ini. Mahu mengambilnya?',
+      ],
+    ],
+    reason: '来源句子有病句、错译或漏了意思，用自己的译文',
+  },
+  'WndResurrect.yes': {
+    from: ['remixed', 'WndResurrect_Yes'],
+    edits: [['Saya', 'saya']],
+    reason: '句中不大写',
+  },
   'WndResurrect.no': ['remixed', 'WndResurrect_No'],
   'HeroClass.warrior': ['remixed', 'HeroClass_War'],
   'HeroClass.warriorPerk1': ['remixed', 'HeroClass_WarPerks_0'],
@@ -144,34 +166,34 @@ export default {
   },
   'HeroClass.rogue': {
     from: ['remixed', 'HeroClass_Rog'],
-    edits: [['gasar', 'penyamun']],
-    reason: 'gasar 是“粗野”，不是盗贼，职业改称 penyamun',
+    edits: [['gasar', 'pengembara']],
+    reason: 'penyamun 是强盗，填进称呼会骂人，职业名用 pengembara',
   },
   'HeroClass.roguePerk1': {
     from: ['remixed', 'HeroClass_RogPerks_0'],
-    edits: [['Gasar', 'Penyamun']],
-    reason: 'gasar 是“粗野”，不是盗贼，职业改称 penyamun',
+    edits: [['Gasar', 'Pengembara']],
+    reason: 'penyamun 是强盗，填进称呼会骂人，职业名用 pengembara',
   },
   'HeroClass.roguePerk2': {
     from: ['remixed', 'HeroClass_RogPerks_1'],
     edits: [
       [
         'Gasar boleh mengenal pasti jenis cincin setelah disarung ke jari.',
-        'Penyamun mengenal pasti jenis cincin sebaik memakainya.',
+        'Pengembara mengenal pasti jenis cincin sebaik memakainya.',
       ],
     ],
-    reason: 'gasar 是“粗野”，不是盗贼，职业改称 penyamun',
+    reason: 'penyamun 是强盗，填进称呼会骂人，职业名用 pengembara',
   },
   'HeroClass.roguePerk3': { own: '自译，未经母语者审校' },
   'HeroClass.roguePerk4': {
     from: ['remixed', 'HeroClass_RogPerks_3'],
-    edits: [['Gasar cekap', 'Penyamun mahir']],
-    reason: 'gasar 是“粗野”，不是盗贼，职业改称 penyamun',
+    edits: [['Gasar cekap', 'Pengembara mahir']],
+    reason: 'penyamun 是强盗，填进称呼会骂人，职业名用 pengembara',
   },
   'HeroClass.roguePerk5': {
     from: ['remixed', 'HeroClass_RogPerks_4'],
-    edits: [['Gasar dapat', 'Penyamun boleh']],
-    reason: 'gasar 是“粗野”，不是盗贼，职业改称 penyamun',
+    edits: [['Gasar dapat', 'Pengembara boleh']],
+    reason: 'penyamun 是强盗，填进称呼会骂人，职业名用 pengembara',
   },
   'HeroClass.roguePerk6': {
     from: ['remixed', 'HeroClass_RogPerks_5'],

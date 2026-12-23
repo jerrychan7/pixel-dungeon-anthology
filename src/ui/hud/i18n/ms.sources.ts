@@ -4,7 +4,11 @@ import type { TranslationSources } from '@shared/i18n';
 import type { en } from './en';
 
 export default {
-  'Toolbar.examinePrompt': ['remixed', 'Toolbar_Info2'],
+  'Toolbar.examinePrompt': {
+    from: ['remixed', 'Toolbar_Info2'],
+    edits: [['sel', 'petak']],
+    reason: '格子叫 petak，sel 会读成牢房',
+  },
   'Toolbar.label': { own: '自译，未经母语者审校' },
   'Toolbar.wait': { own: '自译，未经母语者审校' },
   'Toolbar.search': {

@@ -12,19 +12,19 @@ export default {
     exp: '{exp}EXP',
   },
   Sleeping: {
-    status: 'Sedang tidur: {name}',
+    status: '{name} ini sedang tidur',
   },
   Wandering: {
-    status: 'Sedang merayau: {name}',
+    status: '{name} ini sedang merayau',
   },
   Hunting: {
-    status: 'Sedang memburu: {name}',
+    status: '{name} ini sedang memburu',
   },
   Fleeing: {
-    status: 'Lari ketakutan: {name}',
+    status: '{name} ini lari ketakutan',
   },
   Passive: {
-    status: 'Kelihatan lembap dan tidak bermaya: {name}',
+    status: '{name} ini sedang pasif',
   },
   Acidic: {
     name: 'jengking berasid',
@@ -100,7 +100,7 @@ export default {
     desc: 'Raja terakhir orang kerdil terkenal dengan pemahamannya yang mendalam tentang proses hidup dan mati. Dia memujuk ahli istananya menyertai satu upacara yang sepatutnya memberi mereka keremajaan abadi. Akhirnya hanya dia seorang yang memperolehnya - berserta bonus sepasukan mayat hidup.',
     otherName: 'Raja Orang Kerdil mayat hidup',
     cannotKill: 'Kamu tidak boleh membunuh aku, {hero}... Aku... abadi...',
-    arise: 'Bangun, hamba!',
+    arise: 'Bangkitlah, hamba-hamba!',
     howDare: 'Berani kau!',
   },
   Undead: {
@@ -170,7 +170,7 @@ export default {
     desc: 'Tengu ialah ahli puak pembunuh purba yang turut dikenali sebagai Tengu. Pembunuh ini terkenal kerana banyak menggunakan shuriken dan perangkap.',
     otherName: 'kenangan Tengu',
     freeAtLast: 'Bebas akhirnya...',
-    gotcha: 'Dah jumpa, {hero}!',
+    gotcha: 'Dapat kamu, {hero}!',
   },
   Thief: {
     name: 'pencuri gila',
@@ -186,7 +186,7 @@ export default {
   Wraith: {
     name: 'hantu',
     defenseVerb: 'mengelak',
-    desc: 'Hantu merupakan roh berdendam seseorang yang berdosa, yang mana kuburnya telah diganggu. Merupakan entiti alam ghaib, ia sangat sukar diserang dengan senjata biasa.',
+    desc: 'Hantu ialah roh pendendam seorang pendosa yang kubur atau makamnya telah diganggu. Oleh sebab ia makhluk halus, ia sangat sukar dipukul dengan senjata biasa.',
   },
   Yog: {
     name: 'Yog-Dzewa',

@@ -43,6 +43,6 @@ export default {
   },
   Tamahawk: {
     name: 'tomahawk',
-    info: 'Kapak lontar ini tidaklah begitu berat, tetapi masih memerlukan kekuatan yang mencukupi untuk berkesan.',
+    info: 'Kapak lontar ini tidaklah begitu berat, tetapi masih memerlukan Kekuatan yang tinggi untuk digunakan dengan berkesan.',
   },
 } satisfies Translation<typeof en, 'ms'>;

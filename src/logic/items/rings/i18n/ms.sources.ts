@@ -54,7 +54,16 @@ export default {
     ],
     reason: '来源用两段拼接的写法，本项目是整句',
   },
-  'Ring.lurking': ['remixed', 'Ring_Info4'],
+  'Ring.lurking': {
+    from: ['remixed', 'Ring_Info4'],
+    edits: [
+      [
+        '%1$s Anda dapat rasai kuasa ajaib berunsur kejahatan berlingkar-lingkar di dalam %2$s.',
+        '{desc} Anda dapat rasakan sihir jahat bersembunyi di dalam {name}.',
+      ],
+    ],
+    reason: '来源句子有病句、错译或漏了意思，用自己的译文',
+  },
   'Ring.gems.diamond': ['remixed', 'Ring_Gems_0'],
   'Ring.gems.opal': ['remixed', 'Ring_Gems_1'],
   'Ring.gems.garnet': ['remixed', 'Ring_Gems_2'],
@@ -68,7 +77,16 @@ export default {
   'Ring.gems.quartz': ['remixed', 'Potion_Colors_13'],
   'Ring.gems.agate': ['remixed', 'Ring_Gems_11'],
   'RingOfAccuracy.name': ['remixed', 'RingOfAccuracy_Name'],
-  'RingOfAccuracy.info': ['remixed', 'RingOfAccuracy_Info'],
+  'RingOfAccuracy.info': {
+    from: ['remixed', 'RingOfAccuracy_Info'],
+    edits: [
+      [
+        'dapat meningkatkan kebarangkalian pihak musuh terkena pukulan.',
+        'meningkatkan peluang anda memukul musuh.',
+      ],
+    ],
+    reason: '来源句子有病句、错译或漏了意思，用自己的译文',
+  },
   'RingOfDetection.name': ['remixed', 'RingOfDetection_Name'],
   'RingOfDetection.info': {
     from: ['remixed', 'RingOfDetection_Info'],
@@ -92,7 +110,16 @@ export default {
     reason: '来源句子不通顺，lapuk 指发霉腐朽',
   },
   'RingOfEvasion.name': ['remixed', 'RingOfEvasion_Name'],
-  'RingOfEvasion.info': ['remixed', 'RingOfEvasion_Info'],
+  'RingOfEvasion.info': {
+    from: ['remixed', 'RingOfEvasion_Info'],
+    edits: [
+      [
+        'dapat meningkatkan peluang mengindari serangan pihak',
+        'meningkatkan peluang anda mengelak serangan',
+      ],
+    ],
+    reason: '来源句子有病句、错译或漏了意思，用自己的译文',
+  },
   'RingOfHaggler.name': ['remixed', 'RingOfHaggler_Name'],
   'RingOfHaggler.info': {
     from: ['remixed', 'RingOfHaggler_Info'],

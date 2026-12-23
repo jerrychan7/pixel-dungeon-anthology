@@ -108,19 +108,37 @@ export default {
     reason: 'bobot 偏印尼语',
   },
   'Dagger.name': ['remixed', 'Dagger_Name'],
-  'Dagger.info': ['remixed', 'Dagger_Info'],
+  'Dagger.info': {
+    from: ['remixed', 'Dagger_Info'],
+    edits: [
+      [
+        'Sejenis pisau logam biasa dan mempunyai hulu kayu yang telah lusuh.',
+        'Sebilah pisau besi yang ringkas dengan hulu kayu yang sudah haus.',
+      ],
+    ],
+    reason: '来源漏了意思或句子不通',
+  },
   'Glaive.name': ['remixed', 'Glaive_Name'],
   'Glaive.info': {
     from: ['remixed', 'Glaive_Info'],
-    edits: [['dihujungnya', 'di hujungnya']],
-    reason: '介词和动词前缀分写错误',
+    edits: [
+      [
+        'Galah yang dihujungnya disepadukan dengan pedang.',
+        'Senjata bergalah dengan bilah pedang di hujungnya.',
+      ],
+    ],
+    reason: '来源句子有病句、错译或漏了意思，用自己的译文',
   },
   'Knuckles.name': {
     from: ['remixed', 'Knuckles_Name'],
     edits: [['lima', 'lima besi']],
     reason: 'buku lima 是身体部位，补上“铁”',
   },
-  'Knuckles.info': ['remixed', 'Knuckles_Info'],
+  'Knuckles.info': {
+    from: ['remixed', 'Knuckles_Info'],
+    edits: [['pakai erat ketika menggenggam tangan.', 'dibentuk supaya muat pada buku-buku jari.']],
+    reason: '来源是病句',
+  },
   'Longsword.name': ['remixed', 'Longsword_Name'],
   'Longsword.info': {
     from: ['remixed', 'Longsword_Info'],
@@ -135,7 +153,16 @@ export default {
   'Mace.name': ['remixed', 'Mace_Name'],
   'Mace.info': ['remixed', 'Mace_Info'],
   'Quarterstaff.name': ['remixed', 'Quarterstaff_Name'],
-  'Quarterstaff.info': ['remixed', 'Quarterstaff_Info'],
+  'Quarterstaff.info': {
+    from: ['remixed', 'Quarterstaff_Info'],
+    edits: [
+      [
+        'yang diperbuat dari kayu keras, yang mana hujungnya dikemaskan dengan',
+        'kayu keras yang kedua-dua hujungnya disalut',
+      ],
+    ],
+    reason: '来源漏了意思或句子不通',
+  },
   'ShortSword.selectWeapon': {
     from: ['remixed', 'ShortSword_Select'],
     edits: [['satu senjata untuk ditatarkan', 'senjata untuk dinaik taraf']],
@@ -152,7 +179,16 @@ export default {
     reason: '不能升级的句子统一叫 naik taraf',
   },
   'ShortSword.name': ['remixed', 'ShortSword_Name'],
-  'ShortSword.info': ['remixed', 'ShortSword_Info'],
+  'ShortSword.info': {
+    from: ['remixed', 'ShortSword_Info'],
+    edits: [
+      [
+        'Walaupun ia sememangnya pendek, tetapi ia beberapa inci lebih panjang berbanding',
+        'Memang agak pendek, hanya beberapa inci lebih panjang daripada',
+      ],
+    ],
+    reason: '来源漏了意思或句子不通',
+  },
   'Spear.name': {
     from: ['remixed', 'Spear_Name'],
     edits: [['lembing', 'lembing panjang']],
@@ -160,8 +196,13 @@ export default {
   },
   'Spear.info': {
     from: ['remixed', 'Spear_Info'],
-    edits: [['batang', 'Batang']],
-    reason: 'dicemat 一句首字母大写',
+    edits: [
+      [
+        'batang kayu panjang yang mana salah satu hujungnya dicemat dengan bilah',
+        'Sebatang kayu yang langsing berhujung',
+      ],
+    ],
+    reason: '来源句子有病句、错译或漏了意思，用自己的译文',
   },
   'Sword.name': ['remixed', 'Sword_Name'],
   'Sword.info': {

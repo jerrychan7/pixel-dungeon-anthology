@@ -22,7 +22,11 @@ export default {
   'describeCell.lockedChest': ['remixed', 'WndInfoItem_LockedChest'],
   'describeCell.tomb': ['remixed', 'WndInfoItem_Tomb'],
   'describeCell.skeleton': ['remixed', 'WndInfoItem_Skeleton'],
-  'describeCell.wontKnow': ['remixed', 'WndInfoItem_WontKnow'],
+  'describeCell.wontKnow': {
+    from: ['remixed', 'WndInfoItem_WontKnow'],
+    edits: [['tahu apa-apa di dalamnya sehinggalah anda', 'akan tahu isinya sehingga']],
+    reason: '来源句子有病句、错译或漏了意思，用自己的译文',
+  },
   'describeCell.owner': {
     from: ['remixed', 'WndInfoItem_Owner'],
     edits: [

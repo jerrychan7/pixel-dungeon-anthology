@@ -6,14 +6,22 @@ import type { en } from './en';
 export default {
   'ChargrilledMeat.name': ['remixed', 'ChargrilledMeat_Name'],
   'ChargrilledMeat.info': ['remixed', 'ChargrilledMeat_Info'],
-  'Food.eaten': ['remixed', 'Food_Message'],
+  'Food.eaten': {
+    from: ['remixed', 'Food_Message'],
+    edits: [['Sedapnya makanan!', 'Makanan itu sedap sekali!']],
+    reason: '来源句子有病句、错译或漏了意思，用自己的译文',
+  },
   'Food.name': ['remixed', 'Ration_Name'],
   'Food.info': ['remixed', 'Ration_Info'],
   'FrozenCarpaccio.name': ['remixed', 'FrozenCarpaccio_Name'],
   'FrozenCarpaccio.invisible': ['remixed', 'FrozenCarpaccio_Info1'],
   'FrozenCarpaccio.harden': ['remixed', 'FrozenCarpaccio_Info2'],
   'FrozenCarpaccio.refresh': ['remixed', 'FrozenCarpaccio_Info3'],
-  'FrozenCarpaccio.better': ['remixed', 'FrozenCarpaccio_Info4'],
+  'FrozenCarpaccio.better': {
+    from: ['remixed', 'FrozenCarpaccio_Info4'],
+    edits: [['berasa semakin bertenaga!', 'rasa lebih segar!']],
+    reason: '来源句子有病句、错译或漏了意思，用自己的译文',
+  },
   'FrozenCarpaccio.info': {
     from: ['remixed', 'FrozenCarpaccio_Info'],
     edits: [
@@ -47,9 +55,23 @@ export default {
   },
   'OverpricedRation.info': {
     from: ['remixed', 'OverpricedRation_Info'],
-    edits: [['kecil', 'kecil.']],
-    reason: '句首改顺并补句号',
+    edits: [
+      [
+        'Kelihatan bekalan makanan biasa tetapi lebih kecil',
+        'Rupanya sama seperti bekalan makanan biasa tetapi lebih kecil.',
+      ],
+    ],
+    reason: '来源漏了意思或句子不通',
   },
   'Pasty.name': ['remixed', 'Pasty_Name'],
-  'Pasty.info': ['remixed', 'Pasty_Info'],
+  'Pasty.info': {
+    from: ['remixed', 'Pasty_Info'],
+    edits: [
+      [
+        'Pai Cornwall asli ini mengandungi inti tradisi daging',
+        'Ini pai Cornish asli dengan inti tradisional daging lembu',
+      ],
+    ],
+    reason: '来源漏了意思或句子不通',
+  },
 } satisfies TranslationSources<typeof en>;

@@ -42,7 +42,7 @@ export default {
     info: 'Melodi yang menenangkan akan membuat semua makhluk dalam medan pandangan anda tidur lena, memberi anda peluang untuk lari atau menyerang hendap mereka.',
   },
   ScrollOfMagicMapping: {
-    layout: 'Anda kini tahu selok-belok bentangan aras ini.',
+    layout: 'Anda kini tahu susun atur aras ini.',
     name: 'Skrol Pemetaan Ajaib',
     info: 'Apabila skrol ini dibaca, imej sejernih kristal terpahat dalam ingatan anda, memberitahu anda susun atur aras dengan tepat dan mendedahkan semua rahsia tersembunyi. Lokasi item dan makhluk kekal tidak diketahui.',
   },
@@ -71,16 +71,16 @@ export default {
     info: 'Jampi pada skrol ini serta-merta menanggalkan daripada senjata, zirah, cincin dan barang bawaan pembaca sebarang sihir jahat yang mungkin menghalang pemakainya daripada menanggalkannya.',
   },
   ScrollOfTeleportation: {
-    teleported: 'Dalam sekelip mata anda beralih ke lokasi lain dalam aras ini.',
-    noTeleport: 'Aura tenaga ajaib yang kuat dalam tempat ini menghalang anda beralih lokasi!',
+    teleported: 'Dalam sekelip mata anda dipindahkan ke lokasi lain di aras ini.',
+    noTeleport: 'Aura sihir kuat di tempat ini menghalang anda daripada berteleport!',
     name: 'Skrol Teleportasi',
     info: 'Jampi pada kertas kulit ini serta-merta memindahkan pembacanya ke lokasi rawak di aras kurungan bawah tanah ini. Ia boleh digunakan untuk lari daripada bahaya, tetapi pembaca yang malang mungkin tiba di tempat yang lebih berbahaya.',
   },
   ScrollOfTerror: {
     name: 'Skrol Ketakutan',
-    flash: 'Skrol memancarkan denyar cahaya merah yang terang',
-    one: 'Skrol memancarkan denyar cahaya merah yang terang dan {name} terus melarikan diri!',
-    many: 'Skrol memancarkan denyar cahaya merah yang terang dan raksasa terus melarikan diri!',
+    flash: 'Skrol itu memancarkan denyar cahaya merah yang terang',
+    one: 'Skrol itu memancarkan denyar cahaya merah yang terang dan {name} melarikan diri!',
+    many: 'Skrol itu memancarkan denyar cahaya merah yang terang dan raksasa-raksasa melarikan diri!',
     info: 'Denyar cahaya merah akan menguasai semua makhluk dalam medan pandangan anda dengan ketakutan, lalu mereka berpaling dan lari. Menyerang musuh yang sedang lari akan menghilangkan kesannya.',
   },
   ScrollOfUpgrade: {

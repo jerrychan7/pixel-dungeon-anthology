@@ -29,10 +29,10 @@ export default {
   Pickaxe: {
     noVein: 'Tiada telerang emas gelap berhampiran yang boleh digali',
     name: 'beliung',
-    info: 'Alat bersaiz besar dan tegap ini digunakan untuk memecahkan batu. Ia juga boleh digunakan sebagai senjata.',
+    info: 'Alat yang besar dan tegap untuk memecahkan batu. Mungkin ia boleh digunakan sebagai senjata.',
   },
   RatSkull: {
     name: 'tengkorak tikus gergasi',
-    info: 'Cantik kalau dijadikan hiasan dinding, tetapi baunya teramat busuk.',
+    info: 'Ia boleh jadi trofi pemburuan yang cantik, tetapi baunya terlalu busuk untuk digantung di dinding.',
   },
 } satisfies Translation<typeof en, 'ms'>;

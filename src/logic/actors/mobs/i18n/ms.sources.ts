@@ -12,32 +12,14 @@ export default {
   'Mob.description': ['remixed', 'Mob_Desc'],
   'Mob.yell': { own: '自译，未经母语者审校' },
   'Mob.exp': { own: '自译，未经母语者审校' },
-  'Sleeping.status': {
-    from: ['remixed', 'Mob_StaSleepingStatus'],
-    edits: [['%s ini sedang tidur', 'Sedang tidur: {name}']],
-    reason: '名字是小写开头，放到冒号后面，避免句首小写',
-  },
-  'Wandering.status': {
-    from: ['remixed', 'Mob_StaWanderingStatus'],
-    edits: [['%s ini sedang merayau', 'Sedang merayau: {name}']],
-    reason: '名字是小写开头，放到冒号后面，避免句首小写',
-  },
-  'Hunting.status': {
-    from: ['remixed', 'Mob_StaHuntingStatus'],
-    edits: [['%s ini sedang memburu', 'Sedang memburu: {name}']],
-    reason: '名字是小写开头，放到冒号后面，避免句首小写',
-  },
-  'Fleeing.status': {
-    from: ['remixed', 'Mob_StaFleeingStatus'],
-    edits: [['%s ini lari ketakutan', 'Lari ketakutan: {name}']],
-    reason: '名字是小写开头，放到冒号后面，避免句首小写',
-  },
+  'Sleeping.status': ['remixed', 'Mob_StaSleepingStatus'],
+  'Wandering.status': ['remixed', 'Mob_StaWanderingStatus'],
+  'Hunting.status': ['remixed', 'Mob_StaHuntingStatus'],
+  'Fleeing.status': ['remixed', 'Mob_StaFleeingStatus'],
   'Passive.status': {
     from: ['remixed', 'Mob_StaPassiveStatus'],
-    edits: [
-      ['%s ini kelihatan lembab dan tidak bermaya', 'Kelihatan lembap dan tidak bermaya: {name}'],
-    ],
-    reason: '名字放到句尾避免句首小写，lembab 按 DBP 写作 lembap',
+    edits: [['%s ini kelihatan lembab dan tidak bermaya', '{name} ini sedang pasif']],
+    reason: '来源句子有病句、错译或漏了意思，用自己的译文',
   },
   'Acidic.name': ['remixed', 'Acidic_Name'],
   'Albino.name': ['remixed', 'Albino_Name'],
@@ -211,7 +193,11 @@ export default {
     ],
     reason: '来源把 immortal 说成 dewa（神），称呼也和同一角色其他台词不一',
   },
-  'King.arise': ['remixed', 'King_Info2'],
+  'King.arise': {
+    from: ['remixed', 'King_Info2'],
+    edits: [['Bangun, hamba!', 'Bangkitlah, hamba-hamba!']],
+    reason: '来源句子有病句、错译或漏了意思，用自己的译文',
+  },
   'King.howDare': ['remixed', 'King_Info3'],
   'Undead.name': ['remixed', 'Undead_Name'],
   'Undead.defenseVerb': {
@@ -391,7 +377,11 @@ export default {
   },
   'Tengu.otherName': { own: '自译，未经母语者审校' },
   'Tengu.freeAtLast': ['remixed', 'Tengu_Info1'],
-  'Tengu.gotcha': ['remixed', 'Tengu_Info2'],
+  'Tengu.gotcha': {
+    from: ['remixed', 'Tengu_Info2'],
+    edits: [['Dah jumpa, %s!', 'Dapat kamu, {hero}!']],
+    reason: '来源句子有病句、错译或漏了意思，用自己的译文',
+  },
   'Thief.name': ['remixed', 'Thief_Name'],
   'Thief.desc': {
     from: ['remixed', 'Thief_Desc'],
@@ -429,8 +419,13 @@ export default {
   },
   'Wraith.desc': {
     from: ['remixed', 'Wraith_Desc'],
-    edits: [['sesorang', 'seseorang']],
-    reason: 'sesorang 拼错',
+    edits: [
+      [
+        'merupakan roh berdendam sesorang yang berdosa, yang mana kuburnya telah diganggu. Merupakan entiti alam ghaib, ia sangat sukar diserang',
+        'ialah roh pendendam seorang pendosa yang kubur atau makamnya telah diganggu. Oleh sebab ia makhluk halus, ia sangat sukar dipukul',
+      ],
+    ],
+    reason: '来源句子生硬',
   },
   'Yog.name': ['remixed', 'Yog_Name'],
   'Yog.otherName': { own: '自译，未经母语者审校' },

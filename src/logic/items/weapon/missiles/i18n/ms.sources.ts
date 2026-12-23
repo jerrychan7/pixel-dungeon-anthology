@@ -104,5 +104,9 @@ export default {
     reason: '武器叫 senjata lontar，misil 指导弹',
   },
   'Tamahawk.name': ['remixed', 'Tamahawk_Name'],
-  'Tamahawk.info': ['remixed', 'Tamahawk_Info'],
+  'Tamahawk.info': {
+    from: ['remixed', 'Tamahawk_Info'],
+    edits: [['kekuatan yang mencukupi untuk', 'Kekuatan yang tinggi untuk digunakan dengan']],
+    reason: '来源句子有病句、错译或漏了意思，用自己的译文',
+  },
 } satisfies TranslationSources<typeof en>;

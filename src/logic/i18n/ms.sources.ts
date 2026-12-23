@@ -42,7 +42,7 @@ export default {
   'LevelChange.water': {
     from: ['remixed', 'GameScene_Water'],
     edits: [['disekitar', 'di sekitar']],
-    reason: '介词 di 应分写',
+    reason: '大小写、标点照英文',
   },
   'LevelChange.grass': ['remixed', 'GameScene_Grass'],
   'LevelChange.secrets': {

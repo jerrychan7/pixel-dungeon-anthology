@@ -8,7 +8,12 @@ export default {
   'LightningTrap.name': ['remixed', 'LightningTrap_Name'],
   'LightningTrap.onDeath': {
     from: ['remixed', 'LightningTrap_Desc'],
-    edits: [['kiliat...', 'kilat...']],
-    reason: 'kiliat 拼错',
+    edits: [
+      [
+        'kerana ada nyahcas dari perangkap panahan kiliat...',
+        'oleh nyahcas perangkap panahan kilat...',
+      ],
+    ],
+    reason: '来源漏了意思或句子不通',
   },
 } satisfies TranslationSources<typeof en>;

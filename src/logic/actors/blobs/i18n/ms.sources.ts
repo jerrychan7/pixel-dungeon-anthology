@@ -4,13 +4,21 @@ import type { TranslationSources } from '@shared/i18n';
 import type { en } from './en';
 
 export default {
-  'ConfusionGas.tileDesc': ['remixed', 'ConfusionGas_Info'],
-  'Fire.tileDesc': ['remixed', 'Fire_Info'],
+  'ConfusionGas.tileDesc': {
+    from: ['remixed', 'ConfusionGas_Info'],
+    edits: [['berpusaran', 'berpusar']],
+    reason: '来源句子有病句、错译或漏了意思，用自己的译文',
+  },
+  'Fire.tileDesc': {
+    from: ['remixed', 'Fire_Info'],
+    edits: [['semakin', 'sedang']],
+    reason: '来源句子有病句、错译或漏了意思，用自己的译文',
+  },
   'Foliage.tileDesc': ['remixed', 'Foliage_Info'],
   'ParalyticGas.tileDesc': {
     from: ['remixed', 'ParalyticGas_Info'],
-    edits: [['kelumpuhan berpusaran', 'pelumpuh berpusar']],
-    reason: '麻痹气体的叫法',
+    edits: [['berpusaran', 'berpusar']],
+    reason: '和药水、陷阱的 kelumpuhan 统一',
   },
   'SacrificialFire.worthy': { own: '自译，未经母语者审校' },
   'SacrificialFire.unworthy': { own: '自译，未经母语者审校' },
@@ -47,7 +55,16 @@ export default {
     ],
     reason: '来源用口语 minda、Minum ia、segala-gala，改成通顺的书面句',
   },
-  'WaterOfHealth.procced': ['remixed', 'WaterOfHealth_Procced'],
+  'WaterOfHealth.procced': {
+    from: ['remixed', 'WaterOfHealth_Procced'],
+    edits: [
+      [
+        'Bilamana anda menghirupnya, luka anda telah',
+        'Sebaik anda menghirupnya, anda rasa luka anda',
+      ],
+    ],
+    reason: '来源句子有病句、错译或漏了意思，用自己的译文',
+  },
   'WaterOfHealth.tileDesc': {
     from: ['remixed', 'WaterOfHealth_Info'],
     edits: [

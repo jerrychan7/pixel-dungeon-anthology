@@ -40,10 +40,10 @@ export default {
     edits: [
       [
         '%1$s ini menawarkan penyerapan kecederaan sehingga "%2$d" mata per',
-        'Zirah ini, {name}, menyerap kecederaan sehingga {absorb} mata bagi setiap',
+        '{name} ini menyerap kecederaan sehingga {absorb} mata bagi setiap',
       ],
     ],
-    reason: '名字是小写开头，不放在句首',
+    reason: '来源句子有病句、错译或漏了意思，用自己的译文',
   },
   'Armor.encumberedWorn': {
     from: ['remixed', 'Armor_Info2'],
@@ -195,7 +195,16 @@ export default {
     edits: [['perisai', 'zirah']],
     reason: '护甲叫 zirah，perisai 是盾',
   },
-  'PlateArmor.info': ['remixed', 'PlateArmor_Desc'],
+  'PlateArmor.info': {
+    from: ['remixed', 'PlateArmor_Desc'],
+    edits: [
+      [
+        'Plat logam bersaiz besar digabungkan bersama-sama menjadi satu suit perlindungan terbaik tetapi pemakainya perlu kuat dan dapat tahan',
+        'Kepingan logam yang sangat besar dicantumkan menjadi sut yang memberikan perlindungan tiada tandingan kepada pengembara yang cukup kuat menanggung',
+      ],
+    ],
+    reason: '来源句子有病句、错译或漏了意思，用自己的译文',
+  },
   'RogueArmor.fov': {
     from: ['remixed', 'RogueArmor_Fov'],
     edits: [['lompat ke lokasi kosong dalam', 'melompat ke lokasi kosong dalam medan']],
@@ -203,13 +212,13 @@ export default {
   },
   'RogueArmor.notRogue': {
     from: ['remixed', 'RogueArmor_NotRogue'],
-    edits: [['gasar boleh guna perisai', 'penyamun boleh guna zirah']],
-    reason: '护甲叫 zirah，perisai 是盾；gasar 是“粗野”，不是盗贼，职业改称 penyamun',
+    edits: [['gasar boleh guna perisai', 'pengembara boleh guna zirah']],
+    reason: 'penyamun 是强盗，填进称呼会骂人，职业名用 pengembara',
   },
   'RogueArmor.name': {
     from: ['remixed', 'RogueArmor_Name'],
-    edits: [['gasar', 'penyamun']],
-    reason: 'gasar 是“粗野”，不是盗贼，职业改称 penyamun',
+    edits: [['gasar', 'pengembara']],
+    reason: 'penyamun 是强盗，填进称呼会骂人，职业名用 pengembara',
   },
   'RogueArmor.prompt': ['remixed', 'RogueArmor_Prompt'],
   'RogueArmor.info': {
@@ -217,10 +226,10 @@ export default {
     edits: [
       [
         'Jika memakai pakaian gelap ini, gasar boleh melakukan trik, iaitu "bom asap" (tiada letupan sebenar digunakan): dia menjadikan pihak musuh buta dan melompat ditepinya.',
-        'Dengan memakai pakaian gelap ini, penyamun boleh melakukan helah yang dipanggil "bom asap" (walaupun tiada bahan letupan sebenar digunakan): dia membutakan musuh yang dapat melihatnya lalu melompat ke tepi.',
+        'Dengan memakai pakaian gelap ini, pengembara boleh melakukan helah yang dipanggil "bom asap" (walaupun tiada bahan letupan sebenar digunakan): dia membutakan musuh yang dapat melihatnya lalu melompat ke tepi.',
       ],
     ],
-    reason: 'gasar 是“粗野”，不是盗贼，职业改称 penyamun',
+    reason: 'penyamun 是强盗，填进称呼会骂人，职业名用 pengembara',
   },
   'ScaleArmor.name': {
     from: ['remixed', 'ScaleArmor_Name'],

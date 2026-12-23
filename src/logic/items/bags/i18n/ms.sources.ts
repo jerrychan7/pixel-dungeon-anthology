@@ -27,7 +27,16 @@ export default {
     reason: '来源句子不通顺',
   },
   'SeedPouch.name': ['remixed', 'SeedPouch_Name'],
-  'SeedPouch.info': ['remixed', 'SeedPouch_Info'],
+  'SeedPouch.info': {
+    from: ['remixed', 'SeedPouch_Info'],
+    edits: [
+      [
+        'membolehkan anda simpan sejumlah benih di dalamnya. Sangat menyenangkan.',
+        'boleh menyimpan sebarang bilangan benih. Sangat memudahkan.',
+      ],
+    ],
+    reason: '来源漏了意思或句子不通',
+  },
   'WandHolster.name': ['remixed', 'WandHolster_Name'],
   'WandHolster.info': {
     from: ['remixed', 'WandHolster_Info'],

@@ -10,7 +10,7 @@ export default {
     youMissed: '{enemy} {verb} serangan anda',
     smbMissed: '{enemy} {verb} serangan {attacker}',
     outOfParalysis: 'Kesakitan menyentak {name} daripada kelumpuhan',
-    hit: '{attacker} pukul {defender}',
+    hit: '{attacker} memukul {defender}',
     kill: '{name} telah membunuh anda...',
     defeat: '{attacker} menewaskan {defender}',
     dodged: 'mengelak',

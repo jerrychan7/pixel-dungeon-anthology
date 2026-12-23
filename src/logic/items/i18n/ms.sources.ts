@@ -101,7 +101,7 @@ export default {
   'Gold.collect': {
     from: ['remixed', 'Gold_Collect'],
     edits: [['dikedai.', 'di kedai.']],
-    reason: '介词 di 应分写',
+    reason: '大小写、标点照英文',
   },
   'Gold.pile': {
     from: ['remixed', 'Gold_Info'],

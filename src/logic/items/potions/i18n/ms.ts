@@ -42,8 +42,8 @@ export default {
   },
   PotionOfHealing: {
     name: 'Posyen Penyembuhan',
-    desc: 'Air maulhayat yang penuhkan kembali tenaga hayat anda dan juga menawarkan racun.',
-    apply: 'Luka anda menjadi sembuh sepenuhnya.',
+    desc: 'Eliksir yang memulihkan hayat anda sepenuhnya serta-merta dan mengubati keracunan.',
+    apply: 'Luka anda sembuh sepenuhnya.',
   },
   PotionOfInvisibility: {
     name: 'Posyen Halimunan',
@@ -89,6 +89,6 @@ export default {
   },
   PotionOfToxicGas: {
     name: 'Posyen Gas Toksik',
-    desc: 'Jika dibuka atau terpecah, kaca bertekanan tinggi ini akan menyebabkan kandungannya meletup dan membentuk awan berbahaya daripada gas hijau toksik. Anda boleh melontar posyen ini ke arah pihak musuh selain membukanya dengan tangan.',
+    desc: 'Membuka atau memecahkan kaca bertekanan ini akan menyebabkan isinya meletup menjadi awan gas hijau toksik yang membawa maut. Anda mungkin memilih untuk melontar posyen ini ke arah musuh yang jauh daripada membukanya dengan tangan.',
   },
 } satisfies Translation<typeof en, 'ms'>;

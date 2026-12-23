@@ -15,7 +15,7 @@ export default {
   },
   SeedPouch: {
     name: 'kantung benih',
-    info: 'Kantung baldu kecil ini membolehkan anda simpan sejumlah benih di dalamnya. Sangat menyenangkan.',
+    info: 'Kantung baldu kecil ini boleh menyimpan sebarang bilangan benih. Sangat memudahkan.',
   },
   WandHolster: {
     name: 'sarung tongkat sakti',

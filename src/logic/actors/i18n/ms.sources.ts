@@ -20,7 +20,11 @@ export default {
     edits: [['%s terputus dari', 'menyentak {name} daripada']],
     reason: 'terputus 的主语错成疼痛',
   },
-  'Char.hit': ['remixed', 'Char_Hit_0'],
+  'Char.hit': {
+    from: ['remixed', 'Char_Hit_0'],
+    edits: [['%1$s pukul %2$s', '{attacker} memukul {defender}']],
+    reason: '来源句子有病句、错译或漏了意思，用自己的译文',
+  },
   'Char.kill': ['remixed', 'DeferedDamage_Killed_Txt'],
   'Char.defeat': ['remixed', 'Char_Defeat_0'],
   'Char.dodged': ['remixed', 'Char_StaDodged_0'],

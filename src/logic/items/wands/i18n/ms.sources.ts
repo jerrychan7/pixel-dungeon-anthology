@@ -236,8 +236,8 @@ export default {
   'WandOfReach.info': { own: '自译，未经母语者审校' },
   'WandOfRegrowth.name': {
     from: ['remixed', 'WandOfRegrowth_Name'],
-    edits: [['Hiudp', 'Hidup']],
-    reason: 'Hiudp 拼错',
+    edits: [['Hiudp', 'Pertumbuhan']],
+    reason: '来源的 Hidup Semula 是复活，这里是重新生长',
   },
   'WandOfRegrowth.nothing': ['remixed', 'WandOfAmok_Info1'],
   'WandOfRegrowth.info': {
@@ -263,7 +263,16 @@ export default {
     reason: '攻击速度减半被译成伤害减半',
   },
   'WandOfTeleportation.name': ['remixed', 'WandOfTeleportation_Name'],
-  'WandOfTeleportation.teleported': ['remixed', 'WandOfTeleportation_Info1'],
+  'WandOfTeleportation.teleported': {
+    from: ['remixed', 'WandOfTeleportation_Info1'],
+    edits: [
+      [
+        '%1$s telah mengalih %2$s ke tempat lain',
+        '{name} telah memindahkan {target} ke suatu tempat',
+      ],
+    ],
+    reason: '来源句子有病句、错译或漏了意思，用自己的译文',
+  },
   'WandOfTeleportation.nothing': ['remixed', 'WandOfAmok_Info1'],
   'WandOfTeleportation.info': {
     from: ['remixed', 'WandOfTeleportation_Info'],

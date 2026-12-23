@@ -101,7 +101,11 @@ export default {
     ],
     reason: 'mendodoikan 作谓语不通',
   },
-  'ScrollOfMagicMapping.layout': ['remixed', 'ScrollOfMagicMapping_Layout'],
+  'ScrollOfMagicMapping.layout': {
+    from: ['remixed', 'ScrollOfMagicMapping_Layout'],
+    edits: [['selok-belok bentangan', 'susun atur']],
+    reason: '来源句子有病句、错译或漏了意思，用自己的译文',
+  },
   'ScrollOfMagicMapping.name': ['remixed', 'ScrollOfMagicMapping_Name'],
   'ScrollOfMagicMapping.info': {
     from: ['remixed', 'ScrollOfMagicMapping_Info'],
@@ -174,8 +178,21 @@ export default {
     ],
     reason: '护甲叫 zirah，perisai 是盾',
   },
-  'ScrollOfTeleportation.teleported': ['remixed', 'ScrollOfTeleportation_Teleport'],
-  'ScrollOfTeleportation.noTeleport': ['remixed', 'ScrollOfTeleportation_NoTeleport'],
+  'ScrollOfTeleportation.teleported': {
+    from: ['remixed', 'ScrollOfTeleportation_Teleport'],
+    edits: [['beralih ke lokasi lain dalam', 'dipindahkan ke lokasi lain di']],
+    reason: '来源句子有病句、错译或漏了意思，用自己的译文',
+  },
+  'ScrollOfTeleportation.noTeleport': {
+    from: ['remixed', 'ScrollOfTeleportation_NoTeleport'],
+    edits: [
+      [
+        'tenaga ajaib yang kuat dalam tempat ini menghalang anda beralih lokasi!',
+        'sihir kuat di tempat ini menghalang anda daripada berteleport!',
+      ],
+    ],
+    reason: '来源句子有病句、错译或漏了意思，用自己的译文',
+  },
   'ScrollOfTeleportation.name': ['remixed', 'ScrollOfTeleportation_Name'],
   'ScrollOfTeleportation.info': {
     from: ['remixed', 'ScrollOfTeleportation_Info'],
@@ -188,12 +205,30 @@ export default {
     reason: 'berbahaya 拼成了 merbahaya',
   },
   'ScrollOfTerror.name': ['remixed', 'ScrollOfTerror_Name'],
-  'ScrollOfTerror.flash': ['remixed', 'ScrollOfTerror_Info1'],
-  'ScrollOfTerror.one': ['remixed', 'ScrollOfTerror_Info2'],
+  'ScrollOfTerror.flash': {
+    from: ['remixed', 'ScrollOfTerror_Info1'],
+    edits: [['memancarkan', 'itu memancarkan']],
+    reason: '来源句子有病句、错译或漏了意思，用自己的译文',
+  },
+  'ScrollOfTerror.one': {
+    from: ['remixed', 'ScrollOfTerror_Info2'],
+    edits: [
+      [
+        'memancarkan denyar cahaya merah yang terang dan %s terus',
+        'itu memancarkan denyar cahaya merah yang terang dan {name}',
+      ],
+    ],
+    reason: '来源句子有病句、错译或漏了意思，用自己的译文',
+  },
   'ScrollOfTerror.many': {
     from: ['remixed', 'ScrollOfTerror_Info3'],
-    edits: [['raksaksa', 'raksasa']],
-    reason: 'raksasa 拼成了 raksaksa',
+    edits: [
+      [
+        'memancarkan denyar cahaya merah yang terang dan raksaksa terus',
+        'itu memancarkan denyar cahaya merah yang terang dan raksasa-raksasa',
+      ],
+    ],
+    reason: '来源句子有病句、错译或漏了意思，用自己的译文',
   },
   'ScrollOfTerror.info': {
     from: ['remixed', 'ScrollOfTerror_Info'],

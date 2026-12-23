@@ -23,8 +23,16 @@ export default {
   'AmuletScene.stay': ['remixed', 'AmuletScene_Stay'],
   'BadgesScene.title': ['remixed', 'BadgesScene_Title'],
   'BadgesScene.locked': { own: '自译，未经母语者审校' },
-  'ExitButton.back': ['remixed', 'WndHats_BackButton'],
-  'InterlevelScene.descending': ['remixed', 'InterLevelScene_Descending'],
+  'ExitButton.back': {
+    from: ['remixed', 'WndHats_BackButton'],
+    edits: [['Undur', 'Kembali']],
+    reason: '来源句子有病句、错译或漏了意思，用自己的译文',
+  },
+  'InterlevelScene.descending': {
+    from: ['remixed', 'InterLevelScene_Descending'],
+    edits: [['Masuk...', 'Menurun...']],
+    reason: '来源句子有病句、错译或漏了意思，用自己的译文',
+  },
   'InterlevelScene.ascending': ['remixed', 'InterLevelScene_Ascending'],
   'InterlevelScene.loading': ['remixed', 'InterLevelScene_Loading'],
   'InterlevelScene.resurrecting': ['remixed', 'InterLevelScene_Resurrecting'],

@@ -4,7 +4,11 @@ import type { TranslationSources } from '@shared/i18n';
 import type { en } from './en';
 
 export default {
-  'Bee.name': ['remixed', 'Bee_Name'],
+  'Bee.name': {
+    from: ['remixed', 'Bee_Name'],
+    edits: [['lebah', 'lebah emas']],
+    reason: '来源句子有病句、错译或漏了意思，用自己的译文',
+  },
   'Bee.desc': { own: '自译，未经母语者审校' },
   'Blacksmith.name': ['remixed', 'Blacksmith_Name'],
   'Blacksmith.gold1': ['remixed', 'Blacksmith_Gold1'],
@@ -15,7 +19,16 @@ export default {
     reason: '来源漏了“你在耍我吗”；铁匠统一用 kau',
   },
   'Blacksmith.gold2': ['remixed', 'Blacksmith_Txt3'],
-  'Blacksmith.blood2': ['remixed', 'Blacksmith_Txt4'],
+  'Blacksmith.blood2': {
+    from: ['remixed', 'Blacksmith_Txt4'],
+    edits: [
+      [
+        'nak darah kelawar ada dekat beliung ini. Chop chop!',
+        'kata aku nak darah kelawar pada beliung itu. Cepat!',
+      ],
+    ],
+    reason: '来源漏了“我说过了”，镐在主角手里',
+  },
   'Blacksmith.completed': ['remixed', 'Blacksmith_Completed'],
   'Blacksmith.getLost': {
     from: ['remixed', 'Blacksmith_GetLost'],
@@ -39,7 +52,13 @@ export default {
     edits: [['bagi', 'daripada']],
     reason: 'jenis 前应用 daripada',
   },
-  'Blacksmith.identify': ['remixed', 'Blacksmith_Verify3'],
+  'Blacksmith.identify': {
+    from: ['remixed', 'Blacksmith_Verify3'],
+    edits: [
+      ['benda tu dulu, pergi kenal pasti dahulu.', 'apa yang aku kerjakan, kenal pasti dulu!'],
+    ],
+    reason: '来源句子有病句、错译或漏了意思，用自己的译文',
+  },
   'Blacksmith.cursed': {
     from: ['remixed', 'Blacksmith_Verify4'],
     edits: [['Saya tidak dapat mengendalikan item', 'Aku tak buat kerja pada item yang']],
@@ -164,8 +183,13 @@ export default {
   },
   'Imp.desc': {
     from: ['remixed', 'Imp_Desc'],
-    edits: [['terkenal dengan kelemahan', 'tidak menonjol']],
-    reason: '来源把“不以力量或法术见长”译成“以弱小出名”',
+    edits: [
+      [
+        'merupakan setan peringkat rendah. Mereka terkenal dengan kelemahan dari segi kekuatan atau bakat sihir. Sebaliknya mereka bijak dan suka bersosial, ramai momok suka bersama-sama dengan makhluk bukan-setan.',
+        'ialah setan peringkat rendah. Ia tidak menonjol dari segi kekuatan mahupun bakat sihir, tetapi ia agak bijak dan suka bergaul. Ramai momok lebih suka hidup dalam kalangan yang bukan setan.',
+      ],
+    ],
+    reason: '来源句子连成一团，漏了“住在非恶魔中间”',
   },
   'Imp.golems1': {
     from: ['remixed', 'Imp_Golems1'],
@@ -217,11 +241,11 @@ export default {
     from: ['remixed', 'ImpShopkeeper_Desc'],
     edits: [
       [
-        'terkenal dengan kelemahan dari segi kekuatan atau bakat sihir. Sebaliknya mereka bijak dan suka bersosial, ramai momok suka bersama-sama dan berurusniaga',
-        'tidak menonjol dari segi kekuatan atau bakat sihir. Sebaliknya mereka bijak dan suka bersosial, ramai momok suka bersama-sama dan berurus niaga',
+        'merupakan setan peringkat rendah. Mereka terkenal dengan kelemahan dari segi kekuatan atau bakat sihir. Sebaliknya mereka bijak dan suka bersosial, ramai momok suka bersama-sama dan berurusniaga dengan makhluk bukan-setan.',
+        'ialah setan peringkat rendah. Ia tidak menonjol dari segi kekuatan mahupun bakat sihir. Tetapi ia agak bijak dan suka bergaul, dan ramai momok lebih suka hidup dan berniaga dalam kalangan yang bukan setan.',
       ],
     ],
-    reason: '来源把“不以力量或法术见长”译成“以弱小出名”',
+    reason: '来源句子连成一团，漏了“住在非恶魔中间”',
   },
   'MirrorImage.name': ['remixed', 'MirrorImage_Name'],
   'MirrorImage.desc': {
@@ -236,8 +260,26 @@ export default {
   },
   'RatKing.name': ['remixed', 'RatKing_Name'],
   'RatKing.notSleeping': ['remixed', 'RatKing_Info1'],
-  'RatKing.nonsense': ['remixed', 'RatKing_Info2'],
-  'RatKing.desc': ['remixed', 'RatKing_Desc'],
+  'RatKing.nonsense': {
+    from: ['remixed', 'RatKing_Info2'],
+    edits: [
+      [
+        'Apakah ini? Saya tidak mahu terlibat dengan perkara pelik ini. Kerajaan saya tidak boleh hidup tanpa saya!',
+        'Ada apa? Saya tiada masa untuk karut-marut ini. Kerajaan saya takkan memerintah dirinya sendiri!',
+      ],
+    ],
+    reason: '来源漏了“没空理会”，后半句走样',
+  },
+  'RatKing.desc': {
+    from: ['remixed', 'RatKing_Desc'],
+    edits: [
+      [
+        'Raja tikus ini lebih besar dari tikus marsupial biasa dan ia memakai mahkota kecil di atas',
+        'Tikus ini lebih besar sedikit daripada tikus marsupial biasa dan memakai mahkota kecil di',
+      ],
+    ],
+    reason: '来源句子有病句、错译或漏了意思，用自己的译文',
+  },
   'Shopkeeper.name': ['remixed', 'Shopkeeper_Name'],
   'Shopkeeper.desc': {
     from: ['remixed', 'Shopkeeper_Desc'],

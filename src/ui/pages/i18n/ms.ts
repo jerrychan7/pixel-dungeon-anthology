@@ -24,10 +24,10 @@ export default {
     locked: 'Lencana terkunci',
   },
   ExitButton: {
-    back: 'Undur',
+    back: 'Kembali',
   },
   InterlevelScene: {
-    descending: 'Masuk...',
+    descending: 'Menurun...',
     ascending: 'Menaik...',
     loading: 'Memuatkan...',
     resurrecting: 'Menghidupkan semula...',

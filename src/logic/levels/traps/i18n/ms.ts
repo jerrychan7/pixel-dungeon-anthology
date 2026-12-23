@@ -10,6 +10,6 @@ export default {
   },
   LightningTrap: {
     name: 'perangkap panahan kilat',
-    onDeath: 'Anda terbunuh kerana ada nyahcas dari perangkap panahan kilat...',
+    onDeath: 'Anda terbunuh oleh nyahcas perangkap panahan kilat...',
   },
 } satisfies Translation<typeof en, 'ms'>;

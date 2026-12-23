@@ -89,7 +89,7 @@ export default {
     info: 'Tongkat sakti serba guna ini boleh digunakan untuk mencapai objek dari jauh dan bertukar tempat dengan musuh. Gelombang daya sihirnya akan mempengaruhi semua petak yang dilaluinya: mencetuskan perangkap, memijak tumbuhan tinggi, membuka pintu yang tertutup dan menutup pintu yang terbuka.',
   },
   WandOfRegrowth: {
-    name: 'Tongkat Sakti Hidup Semula',
+    name: 'Tongkat Sakti Pertumbuhan Semula',
     nothing: 'tiada apa-apa berlaku',
     info: '"Apabila kehidupan berakhir, kehidupan baharu sentiasa mula tumbuh... Kitaran abadi itu sentiasa kekal!"',
   },
@@ -100,7 +100,7 @@ export default {
   },
   WandOfTeleportation: {
     name: 'Tongkat Sakti Teleportasi',
-    teleported: '{name} telah mengalih {target} ke tempat lain',
+    teleported: '{name} telah memindahkan {target} ke suatu tempat',
     nothing: 'tiada apa-apa berlaku',
     info: 'Tembakan tongkat sakti ini akan memindahkan makhluk, di luar kehendaknya, ke lokasi rawak di aras semasa.',
   },

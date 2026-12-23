@@ -7,10 +7,10 @@ import type { Translation } from '@shared/i18n';
 export default {
   MeleeWeapon: {
     intro: {
-      plain: 'Senjata jarak dekat peringkat {tier}: {name}. ',
-      upgraded: 'Senjata jarak dekat peringkat {tier}: {name}, telah dinaik taraf. ',
-      degraded: 'Senjata jarak dekat peringkat {tier}: {name}, telah merosot. ',
-      broken: 'Senjata jarak dekat peringkat {tier}: {name}, rosak. ',
+      plain: '{name} ini ialah senjata jarak dekat peringkat {tier}. ',
+      upgraded: '{name} ini ialah senjata jarak dekat peringkat {tier} yang telah dinaik taraf. ',
+      degraded: '{name} ini ialah senjata jarak dekat peringkat {tier} yang telah merosot. ',
+      broken: '{name} ini ialah senjata jarak dekat peringkat {tier} yang rosak. ',
     },
     damage: 'Purata kecederaannya ialah {damage} mata bagi setiap pukulan. ',
     typicalDamage:
@@ -44,15 +44,15 @@ export default {
   },
   Dagger: {
     name: 'pisau',
-    info: 'Sejenis pisau logam biasa dan mempunyai hulu kayu yang telah lusuh.',
+    info: 'Sebilah pisau besi yang ringkas dengan hulu kayu yang sudah haus.',
   },
   Glaive: {
     name: 'glaive',
-    info: 'Galah yang di hujungnya disepadukan dengan pedang.',
+    info: 'Senjata bergalah dengan bilah pedang di hujungnya.',
   },
   Knuckles: {
     name: 'buku lima besi',
-    info: 'Sekeping besi yang pakai erat ketika menggenggam tangan.',
+    info: 'Sekeping besi yang dibentuk supaya muat pada buku-buku jari.',
   },
   Longsword: {
     name: 'pedang panjang',
@@ -64,18 +64,18 @@ export default {
   },
   Quarterstaff: {
     name: 'tongkat panjang',
-    info: 'Tongkat yang diperbuat dari kayu keras, yang mana hujungnya dikemaskan dengan besi.',
+    info: 'Tongkat kayu keras yang kedua-dua hujungnya disalut besi.',
   },
   ShortSword: {
     selectWeapon: 'Pilih senjata untuk dinaik taraf',
     reforged: 'anda menempa semula pedang pendek untuk menaik taraf {item} anda',
     notBoomerang: 'anda tidak boleh menaik taraf boomerang dengan cara ini',
     name: 'pedang pendek',
-    info: 'Walaupun ia sememangnya pendek, tetapi ia beberapa inci lebih panjang berbanding pisau.',
+    info: 'Memang agak pendek, hanya beberapa inci lebih panjang daripada pisau.',
   },
   Spear: {
     name: 'lembing panjang',
-    info: 'Batang kayu panjang yang mana salah satu hujungnya dicemat dengan bilah besi tajam.',
+    info: 'Sebatang kayu yang langsing berhujung besi tajam.',
   },
   Sword: {
     name: 'pedang',

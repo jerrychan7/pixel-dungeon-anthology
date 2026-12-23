@@ -10,7 +10,7 @@ export default {
     info: 'Kelihatan seperti stik biasa.',
   },
   Food: {
-    eaten: 'Sedapnya makanan!',
+    eaten: 'Makanan itu sedap sekali!',
     name: 'bekalan makanan',
     info: 'Tiada apa yang menarik di sini: daging kering, beberapa keping biskut - begitulah.',
   },
@@ -19,7 +19,7 @@ export default {
     invisible: 'Anda dapati tangan anda menjadi halimunan!',
     harden: 'Anda rasa kulit anda menjadi semakin keras!',
     refresh: 'Menyegarkan!',
-    better: 'Anda berasa semakin bertenaga!',
+    better: 'Anda rasa lebih segar!',
     info: 'Sekeping daging mentah beku. Satu-satunya cara memakannya ialah menghiris nipis. Dan dengan cara itu rupanya sedap juga.',
   },
   MysteryMeat: {
@@ -34,10 +34,10 @@ export default {
   OverpricedRation: {
     name: 'bekalan makanan terlalu mahal',
     eaten: 'Makanan itu rasanya boleh tahan.',
-    info: 'Kelihatan bekalan makanan biasa tetapi lebih kecil.',
+    info: 'Rupanya sama seperti bekalan makanan biasa tetapi lebih kecil.',
   },
   Pasty: {
     name: 'pai',
-    info: 'Pai Cornwall asli ini mengandungi inti tradisi daging dan ubi kentang.',
+    info: 'Ini pai Cornish asli dengan inti tradisional daging lembu dan ubi kentang.',
   },
 } satisfies Translation<typeof en, 'ms'>;

@@ -158,7 +158,7 @@
         "es": ["pícaro"],
         "pt-BR": ["ladino"],
         "id": ["pengembara"],
-        "ms": ["penyamun"]
+        "ms": ["pengembara"]
       },
       "note": "四个职业之一"
     },
@@ -2387,7 +2387,7 @@
         "es": ["ropa de granuja"],
         "pt-BR": ["traje de ladrão"],
         "id": ["busana pengembara"],
-        "ms": ["pakaian penyamun"]
+        "ms": ["pakaian pengembara"]
       },
       "from": {
         "ja": "自译"
@@ -3059,7 +3059,7 @@
         "es": ["varita de recrecimiento"],
         "pt-BR": ["varinha da maturação"],
         "id": ["Tongkat Pertumbuhan"],
-        "ms": ["Tongkat Sakti Hidup Semula"]
+        "ms": ["Tongkat Sakti Pertumbuhan Semula"]
       }
     },
     {
@@ -4720,7 +4720,7 @@
         "es": ["Entrada del piso"],
         "pt-BR": ["Entrada do andar"],
         "id": ["pintu masuk lantai"],
-        "ms": ["jalan masuk kedalaman"]
+        "ms": ["pintu masuk aras"]
       }
     },
     {
@@ -4737,7 +4737,7 @@
         "es": ["Salida del piso"],
         "pt-BR": ["Saída do andar"],
         "id": ["pintu keluar lantai"],
-        "ms": ["jalan keluar kedalaman"]
+        "ms": ["pintu keluar aras"]
       }
     },
     {
@@ -4981,7 +4981,7 @@
         "es": ["Salida del piso bloqueada"],
         "pt-BR": ["Saída do andar trancada"],
         "id": ["pintu keluar terkunci"],
-        "ms": ["jalan keluar kedalaman berkunci"]
+        "ms": ["pintu keluar aras berkunci"]
       }
     },
     {
@@ -5239,7 +5239,7 @@
         "es": ["Salida del piso desbloqueada"],
         "pt-BR": ["Saída do andar destrancada"],
         "id": ["pintu keluar terbuka"],
-        "ms": ["jalan keluar kedalaman tidak berkunci"]
+        "ms": ["pintu keluar aras tidak berkunci"]
       }
     },
     {
