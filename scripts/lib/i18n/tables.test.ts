@@ -214,7 +214,7 @@ test('空白的译文和与英文一字不差的译文分别找得出来', () =>
 });
 
 test('混进译文的备注、多打的空格、和英文不一样的首尾空格认得出来', () => {
-  const en = { a: 'Grim. ', b: 'x {n}', c: ' y', turns: { one: '1', other: '{count}' } };
+  const en = { a: 'Grim. ', b: 'x  {n}', c: ' y', turns: { one: '1', other: '{count}' } };
   const it = { a: 'Letale. !Grim non tradotto ', b: 'x  {n}', c: 'y', turns: { few: '{count} ' } };
   expect(typingProblems(en, it, 'it')).toEqual([
     'a 里像是混进了译者的备注',

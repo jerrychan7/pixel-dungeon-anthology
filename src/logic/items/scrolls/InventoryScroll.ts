@@ -12,6 +12,7 @@ import { ask } from '@logic/questions';
 import { onReset } from '@logic/reset';
 import { present } from '@shared/at';
 import { t } from '@logic/items/scrolls/i18n';
+import { capitalizeShown } from '@shared/i18n';
 
 // 是不是靠这次阅读才知道是哪种卷轴。
 let identifiedByUse = false;
@@ -52,7 +53,7 @@ export abstract class InventoryScroll extends Scroll {
   protected confirmCancelation(): void {
     askOptions(
       {
-        title: this.name(),
+        title: capitalizeShown(this.name()),
         text: t('InventoryScroll.warning'),
         options: [t('InventoryScroll.yes'), t('InventoryScroll.no')],
         closable: false,

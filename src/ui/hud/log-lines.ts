@@ -31,7 +31,8 @@ export function sentence(text: string): string {
 }
 
 // ” 和 … 别的语言也用来收尾，只有跟在中文、日文的字和标点后面时才不加空格。
-const NO_SPACE_AFTER = /(?:[。！？」』]|……|(?:[。！？…]|\p{Script=Han})”)$/u;
+const NO_SPACE_AFTER =
+  /(?:[。！？」』]|……|[\p{scx=Han}\p{scx=Hiragana}\p{scx=Katakana}]…|(?:[。！？…]|\p{Script=Han})”)$/u;
 
 /** 中文句子之间不加空格。 */
 function join(before: string, after: string): string {

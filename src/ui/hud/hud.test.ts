@@ -81,6 +81,13 @@ describe('日志合并', () => {
     setLanguage('en');
   });
 
+  it('中文和日文以一个省略号结尾时直接接下一句，别的语言隔一个空格', () => {
+    const joined = (before: string): string | undefined =>
+      add(add(EMPTY_LOG, before), 'go').entries[0]?.text;
+    expect(joined('毒で死んだ…')).toBe('毒で死んだ…Go.');
+    expect(joined('You died…')).toBe('You died… Go.');
+  });
+
   it('别的语言以引号结尾时不补句号，后面的句子照样隔一个空格', () => {
     for (const quote of ['„Halt“', '«Halt»', '”Halt”']) {
       expect(sentence(quote)).toBe(quote);

@@ -143,7 +143,7 @@ export function typingProblems(en: unknown, translation: unknown, code: Language
     const spaced = !NO_SPACES.includes(code);
     return [
       ...(/\s!\p{L}/u.test(text) ? [`${key} 里像是混进了译者的备注`] : []),
-      ...(text.includes('  ') && !source.includes('  ') ? [`${key} 里有连着的两个空格`] : []),
+      ...(text.includes('  ') ? [`${key} 里有连着的两个空格`] : []),
       ...(spaced && text.startsWith(' ') !== source.startsWith(' ')
         ? [`${key} 句首的空格和英文不一样`]
         : []),

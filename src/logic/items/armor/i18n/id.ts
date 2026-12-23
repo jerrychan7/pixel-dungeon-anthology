@@ -18,7 +18,7 @@ export default {
     encumberedUnworn:
       '\n\nKarena Kekuatanmu kurang, memakai zirah ini akan mengurangi kecepatan gerak dan kemampuan pertahananmu. ',
     typical:
-      '\n\n{name} pada umumnya menyerap kerusakan hingga {absorb} poin per serangan  dan membutuhkan {str} poin Kekuatan. ',
+      '\n\n{name} pada umumnya menyerap kerusakan hingga {absorb} poin per serangan dan membutuhkan {str} poin Kekuatan. ',
     tooHeavy: 'Zirah ini mungkin terlalu berat untukmu. ',
     wearing: '\n\nKamu sedang memakai {name}.',
     wearingCursed:
