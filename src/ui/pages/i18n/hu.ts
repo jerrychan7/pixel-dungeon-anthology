@@ -55,7 +55,7 @@ export default {
     warning: 'Az aktuális játékmeneted el fog veszni.',
     yes: 'Igen, új játékot kezdek.',
     no: 'Nem, visszatérek a főmenübe.',
-    winTheGame: 'A "Kihívások" feloldásához nyerd meg a játékot bármelyik kaszttal.',
+    winTheGame: 'A „Kihívások” feloldásához nyerd meg a játékot bármelyik kaszttal.',
     damagedSave:
       'Ennek a kasztnak a mentett játéka nem olvasható. Új játék indításakor megmarad róla egy másolat.',
   },

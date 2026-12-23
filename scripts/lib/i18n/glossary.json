@@ -1134,7 +1134,7 @@
         "fr": ["kit pour armure"],
         "es": ["Kit para armadura"],
         "pt-BR": ["kit armadura"],
-        "hu": ["páncéljavító készlet"],
+        "hu": ["páncélkészlet"],
         "vi": ["bộ đồ nghề làm giáp"]
       }
     },
@@ -1441,7 +1441,7 @@
         "fr": ["pertuisane"],
         "es": ["guja"],
         "pt-BR": ["glaive"],
-        "hu": ["szurony"],
+        "hu": ["gléfe"],
         "vi": ["đại đao"]
       }
     },
@@ -2041,7 +2041,7 @@
         "fr": ["potion de gaz toxique"],
         "es": ["Poción de gas tóxico"],
         "pt-BR": ["poção de gás tóxico"],
-        "hu": ["mérgesgázital"],
+        "hu": ["mérgezőgáz-ital"],
         "vi": ["thuốc khí độc"]
       }
     },
@@ -3730,7 +3730,7 @@
         "fr": ["brute en armure"],
         "es": ["bruto blindado"],
         "pt-BR": ["brutamonte blindado"],
-        "hu": ["páncélos vadállat"],
+        "hu": ["pajzsos vadállat"],
         "vi": ["gnoll chiến binh mang khiên"]
       }
     },
@@ -3915,7 +3915,7 @@
         "fr": ["diablotin ambitieux"],
         "es": ["diablillo ambicioso"],
         "pt-BR": ["imp ambicioso"],
-        "hu": ["törekvő törpeördög"],
+        "hu": ["becsvágyó kisördög"],
         "vi": ["tiểu quỷ tham vọng"]
       }
     },
@@ -4123,7 +4123,7 @@
         "zh-Hans": ["狂怒致盲"],
         "ko": ["분노로 눈이 멂"],
         "ru": ["Ослеплён яростью"],
-        "hu": ["Vak dühtől elvakult"],
+        "hu": ["dühtől elvakult"],
         "vi": ["Mù vì cuồng nộ"]
       },
       "from": {
@@ -4251,7 +4251,7 @@
         "fr": ["Furieux"],
         "es": ["Furia"],
         "pt-BR": ["Furioso"],
-        "hu": ["Harag"],
+        "hu": ["harag"],
         "vi": ["Cuồng nộ"]
       },
       "sentences": false
@@ -4564,7 +4564,7 @@
         "fr": ["Piège d'alarme"],
         "es": ["Trampa de alarma"],
         "pt-BR": ["Armadilha de alarme"],
-        "hu": ["riasztócsapda"],
+        "hu": ["Riasztócsapda"],
         "vi": ["Bẫy báo động"]
       },
       "from": {
@@ -4822,7 +4822,7 @@
         "fr": ["Piège de feu"],
         "es": ["Trampa de fuego"],
         "pt-BR": ["Armadilha de fogo"],
-        "hu": ["tűzcsapda"],
+        "hu": ["Tűzcsapda"],
         "vi": ["Bẫy lửa"]
       }
     },
@@ -4912,7 +4912,7 @@
         "fr": ["Piège agrippant"],
         "es": ["trampa atrapadora"],
         "pt-BR": ["armadilha agarradora"],
-        "hu": ["szorító csapda"],
+        "hu": ["Szorító csapda"],
         "vi": ["Bẫy bám"]
       }
     },
@@ -4963,7 +4963,7 @@
         "fr": ["Piège de foudre"],
         "es": ["trampa eléctrica"],
         "pt-BR": ["Armadilha de raios"],
-        "hu": ["villámcsapda"],
+        "hu": ["Villámcsapda"],
         "vi": ["Bẫy sét"]
       }
     },
@@ -5048,7 +5048,7 @@
         "fr": ["Piège de gaz paralysants"],
         "es": ["Trampa de gas paralizante"],
         "pt-BR": ["Armadilha de gás paralisante"],
-        "hu": ["bénítógáz-csapda"],
+        "hu": ["Bénítógáz-csapda"],
         "vi": ["Bẫy khí gây tê liệt"]
       }
     },
@@ -5099,7 +5099,7 @@
         "fr": ["Piège d'aiguilles empoisonnées"],
         "es": ["Trampa de dardo envenenado"],
         "pt-BR": ["Armadilha de dardo venenoso"],
-        "hu": ["mérgezettdárda-csapda"],
+        "hu": ["Mérgezettdárda-csapda"],
         "vi": ["Bẫy phi tiêu độc"]
       },
       "from": {
@@ -5158,7 +5158,7 @@
         "fr": ["Piège d'invocation"],
         "es": ["Trampa de invocación"],
         "pt-BR": ["Armadilha de invocação"],
-        "hu": ["idézőcsapda"],
+        "hu": ["Idézőcsapda"],
         "vi": ["Bẫy triệu hồi"]
       },
       "from": {
@@ -5197,7 +5197,7 @@
         "fr": ["Piège de gaz toxiques"],
         "es": ["Trampa de gas tóxico"],
         "pt-BR": ["Armadilha de gás tóxico"],
-        "hu": ["mérgezőgázcsapda"],
+        "hu": ["Mérgezőgázcsapda"],
         "vi": ["Bẫy khí độc"]
       },
       "from": {
@@ -5309,7 +5309,7 @@
         "fr": ["Herberêve"],
         "es": ["Hierbasueño"],
         "pt-BR": ["planta da confusão"],
-        "hu": ["Álomfű"],
+        "hu": ["álomfű"],
         "vi": ["Cỏ Mơ"]
       }
     },

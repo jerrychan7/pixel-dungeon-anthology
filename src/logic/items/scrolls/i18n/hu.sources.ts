@@ -5,7 +5,11 @@ import type { en } from './en';
 
 export default {
   'Scroll.blinded': ['shattered', 'items.scrolls.scroll.blinded'],
-  'Scroll.unknownName': ['remixed', 'Scroll_Name'],
+  'Scroll.unknownName': {
+    from: ['remixed', 'Scroll_Name'],
+    edits: [['"%s" tekercs', '„{rune}” tekercs']],
+    reason: '对照英文改正，未经母语者审校',
+  },
   'Scroll.unknownInfo': {
     from: ['remixed', 'Scroll_Info'],
     edits: [
@@ -123,9 +127,22 @@ export default {
     ],
     reason: '对照英文改正，未经母语者审校',
   },
-  'ScrollOfMagicMapping.layout': ['shattered', 'items.scrolls.scrollofmagicmapping.layout'],
+  'ScrollOfMagicMapping.layout': {
+    from: ['shattered', 'items.scrolls.scrollofmagicmapping.layout'],
+    edits: [['Megismerted a szint alaprajzát.', 'Megismerted az emelet alaprajzát.']],
+    reason: '对照英文改正，未经母语者审校',
+  },
   'ScrollOfMagicMapping.name': ['shattered', 'items.scrolls.scrollofmagicmapping.name'],
-  'ScrollOfMagicMapping.info': ['shattered', 'items.scrolls.scrollofmagicmapping.desc'],
+  'ScrollOfMagicMapping.info': {
+    from: ['shattered', 'items.scrolls.scrollofmagicmapping.desc'],
+    edits: [
+      [
+        'A tekercs felolvasásakor kristálytiszta kép vésődik az emlékezetedbe a szint pontos alaprajzáról, valamint a rejtett titkokról. A tárgyak és lények helye viszont ismeretlen marad számodra.',
+        'A tekercs felolvasásakor kristálytiszta kép vésődik az emlékezetedbe az emelet pontos alaprajzáról, valamint a rejtett titkokról. A tárgyak és lények helye viszont ismeretlen marad számodra.',
+      ],
+    ],
+    reason: '对照英文改正，未经母语者审校',
+  },
   'ScrollOfMirrorImage.name': ['shattered', 'items.scrolls.scrollofmirrorimage.name'],
   'ScrollOfMirrorImage.info': {
     from: ['remixed', 'ScrollOfMirrorImage_Info'],

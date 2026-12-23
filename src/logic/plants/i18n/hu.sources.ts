@@ -15,7 +15,11 @@ export default {
     reason: '对照英文改正，未经母语者审校',
   },
   'Plant.seedOf': ['shattered', 'plants.plant$seed.seed_of'],
-  'Dreamweed.name': ['remixed', 'Dreamweed_Name'],
+  'Dreamweed.name': {
+    from: ['remixed', 'Dreamweed_Name'],
+    edits: [['Álomfű', 'álomfű']],
+    reason: '对照英文改正，未经母语者审校',
+  },
   'Dreamweed.desc': {
     from: ['remixed', 'Dreamweed_Desc'],
     edits: [
@@ -39,7 +43,16 @@ export default {
   },
   'EarthrootArmor.name': ['shattered', 'plants.earthroot$armor.name'],
   'Fadeleaf.name': ['shattered', 'plants.fadeleaf.name'],
-  'Fadeleaf.desc': ['shattered', 'plants.fadeleaf.desc'],
+  'Fadeleaf.desc': {
+    from: ['shattered', 'plants.fadeleaf.desc'],
+    edits: [
+      [
+        'Bármely lényt, amely megérinti az illólevelet, az adott szint egy véletlenszerű pontjára teleportálja.',
+        'Bármely lényt, amely megérinti az illólevelet, az adott emelet egy véletlenszerű pontjára teleportálja.',
+      ],
+    ],
+    reason: '对照英文改正，未经母语者审校',
+  },
   'Firebloom.name': ['shattered', 'plants.firebloom.name'],
   'Firebloom.desc': ['shattered', 'plants.firebloom.desc'],
   'Icecap.name': ['shattered', 'plants.icecap.name'],
@@ -54,7 +67,16 @@ export default {
     reason: '对照英文改正，未经母语者审校',
   },
   'Rotberry.name': ['shattered', 'plants.rotberry.name'],
-  'Rotberry.desc': ['remixed', 'WandMaker_RotberryDesc'],
+  'Rotberry.desc': {
+    from: ['remixed', 'WandMaker_RotberryDesc'],
+    edits: [
+      [
+        'Ennek a bokornak a bogyói édesek, édesek mint a halál.',
+        'Ennek a bokornak a bogyói édesek, édesek, mint a halál.',
+      ],
+    ],
+    reason: '对照英文改正，未经母语者审校',
+  },
   'Rotberry.roar': {
     from: ['remixed', 'WandMaker_RotberryInfo'],
     edits: [
@@ -68,6 +90,15 @@ export default {
   'Sorrowmoss.name': ['shattered', 'plants.sorrowmoss.name'],
   'Sorrowmoss.desc': ['shattered', 'plants.sorrowmoss.desc'],
   'Sungrass.name': ['shattered', 'plants.sungrass.name'],
-  'Sungrass.desc': ['remixed', 'Sungrass_Desc'],
+  'Sungrass.desc': {
+    from: ['remixed', 'Sungrass_Desc'],
+    edits: [
+      [
+        'A Napfű ismert a nedvének gyógyító tulajdonságáról.',
+        'A napfű ismert a nedvének gyógyító tulajdonságáról.',
+      ],
+    ],
+    reason: '对照英文改正，未经母语者审校',
+  },
   'SungrassHealth.name': ['shattered', 'plants.sungrass$health.name'],
 } satisfies TranslationSources<typeof en>;

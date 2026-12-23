@@ -38,7 +38,7 @@ export default {
   },
   WandOfAvalanche: {
     name: 'lavina pálcája',
-    killed: 'Megölted magad a saját lavina pálcáddal...',
+    killed: 'Megölted magad a saját lavinapálcáddal...',
     info: 'Ha a pálca kisülése falnak (vagy más szilárd akadálynak) ütközik, kőlavinát indít el, amely megsebzi és elkábítja a területen lévő összes lényt.',
   },
   WandOfBlink: {
@@ -51,7 +51,7 @@ export default {
   },
   WandOfFirebolt: {
     name: 'lángcsóva pálcája',
-    killed: 'Megölted magad a saját lángcsóva pálcáddal...',
+    killed: 'Megölted magad a saját lángcsóvapálcáddal...',
     info: 'Ez a pálca mágikus tűznyalábokat szabadít el. Lángra lobbantja a gyúlékony terepet, az eltalált lényt pedig megsebzi és felgyújtja.',
   },
   WandOfFlock: {
@@ -67,7 +67,7 @@ export default {
   },
   WandOfLightning: {
     name: 'villámlás pálcája',
-    killed: 'Megölted magad a saját villámlás pálcáddal...',
+    killed: 'Megölted magad a saját villámláspálcáddal...',
     info: 'Ez a pálca halálos elektromos íveket idéz elő, amelyek több, egymás közelében álló lényt is megsebeznek.',
   },
   WandOfMagicMissile: {
@@ -75,7 +75,7 @@ export default {
     disenchanted:
       'kivontad a varázslövedék pálcájának mágiáját, és az esszenciájával fejlesztetted ezt: {item}',
     name: 'varázslövedék pálcája',
-    killed: 'Megölted magad a saját varázslövedék pálcáddal...',
+    killed: 'Megölted magad a saját varázslövedék-pálcáddal...',
     info: 'Ez a pálca tiszta mágikus energiából álló lövedékeket lő ki, amelyek mérsékelt sebzést okoznak a célpontnak.',
   },
   WandOfPoison: {
@@ -91,7 +91,7 @@ export default {
   WandOfRegrowth: {
     name: 'újranövés pálcája',
     nothing: 'semmi nem történt',
-    info: '"Az élet megszűnésekor új élet sarjad... Az örök ciklus sosem szakad meg!"',
+    info: '„Az élet megszűnésekor új élet sarjad... Az örök ciklus sosem szakad meg!”',
   },
   WandOfSlowness: {
     name: 'lassúság pálcája',

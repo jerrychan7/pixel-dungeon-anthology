@@ -31,12 +31,16 @@ export default {
     edits: [
       [
         'Felhasználtad a páncéljavitó készletet hogy fejleszd a(z) %s-t',
-        'a páncéljavító készlettel fejlesztetted ezt: {item}',
+        'a páncélkészlettel fejlesztetted ezt: {item}',
       ],
     ],
     reason: '对照英文改正，未经母语者审校',
   },
-  'ArmorKit.name': ['remixed', 'ArmorKit_Name'],
+  'ArmorKit.name': {
+    from: ['remixed', 'ArmorKit_Name'],
+    edits: [['páncéljavító készlet', 'páncélkészlet']],
+    reason: '对照英文改正，未经母语者审校',
+  },
   'ArmorKit.info': { own: '自译，未经母语者审校' },
   'Bomb.name': ['shattered', 'items.bombs.bomb.name'],
   'Bomb.killed': { own: '自译，未经母语者审校' },
@@ -268,5 +272,11 @@ export default {
     edits: [['Vettél egy %1$s-t %2$daranyért', 'Megvetted ezt: {item}, {price} aranyért']],
     reason: '对照英文改正，未经母语者审校',
   },
-  'Trade.selectItem': ['remixed', 'Shopkeeper_Sell'],
+  'Trade.selectItem': {
+    from: ['remixed', 'Shopkeeper_Sell'],
+    edits: [
+      ['Válaszd ki a tárgyat amit el akarsz adni.', 'Válaszd ki a tárgyat, amit el akarsz adni.'],
+    ],
+    reason: '对照英文改正，未经母语者审校',
+  },
 } satisfies TranslationSources<typeof en>;

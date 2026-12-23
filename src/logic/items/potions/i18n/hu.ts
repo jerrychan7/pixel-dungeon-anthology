@@ -16,7 +16,7 @@ export default {
     shatter: 'A flaska összetörik, és {color} folyadék fröccsen szét ártalmatlanul',
     unknownName: '{color} ital',
     unknownInfo:
-      'Ez az üveg kavargó {color} folyadékot tartalmaz. Ki tudja hogy mi történik mikor megisszák vagy eldobják?',
+      'Ez az üveg kavargó {color} folyadékot tartalmaz. Ki tudja, hogy mi történik, mikor megisszák vagy eldobják?',
     colors: {
       turquoise: 'türkiz',
       crimson: 'karmazsin',
@@ -67,9 +67,9 @@ export default {
   },
   PotionOfMindVision: {
     name: 'belső látás itala',
-    desc: 'Ha ezt megiszod, az elméd ráhangolódik a távolabbi lények pszichés hullámaira, így a falon át is érezheted fizikai jelenlétüket. Az italtól a közeli falakon és ajtókon it át tudsz látni.',
+    desc: 'Ha ezt megiszod, az elméd ráhangolódik a távolabbi lények pszichés hullámaira, így a falon át is érezheted fizikai jelenlétüket. Az italtól a közeli falakon és ajtókon is át tudsz látni.',
     others: 'Valami módon képes vagy érzékelni más lények elméjének jelenlétét!',
-    alone: 'Valamiért biztos vagy benne, hogy most egyedül vagy a szinten.',
+    alone: 'Valamiért biztos vagy benne, hogy most egyedül vagy az emeleten.',
   },
   PotionOfParalyticGas: {
     name: 'bénítógázital',
@@ -88,7 +88,7 @@ export default {
     status: '+1 erő',
   },
   PotionOfToxicGas: {
-    name: 'mérgesgázital',
+    name: 'mérgezőgáz-ital',
     desc: 'Ha ezt a nyomás alatt lévő üvegcsét kinyitod vagy széttöröd, a tartalma mérgező zöld gázként robban ki belőle. Érdemes ezt az italt nem kézzel kinyitni, hanem inkább távoli ellenségekhez hajítani.',
   },
 } satisfies Translation<typeof en, 'hu'>;

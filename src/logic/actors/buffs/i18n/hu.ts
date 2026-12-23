@@ -37,7 +37,7 @@ export default {
     name: 'megfagyva',
   },
   Fury: {
-    name: 'Harag',
+    name: 'harag',
   },
   GasesImmunity: {
     name: 'Gázokra immunis',
@@ -73,7 +73,7 @@ export default {
     death: 'Méreg végzett veled...',
   },
   Rage: {
-    name: 'Vak dühtől elvakult',
+    name: 'dühtől elvakult',
   },
   Roots: {
     name: 'meggyökerezett',

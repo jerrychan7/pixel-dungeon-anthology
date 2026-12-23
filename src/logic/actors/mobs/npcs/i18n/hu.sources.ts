@@ -114,7 +114,11 @@ export default {
     reason: '对照英文改正，未经母语者审校',
   },
   'Ghost.name': ['shattered', 'actors.mobs.npcs.ghost.name'],
-  'Ghost.defenseVerb': ['remixed', 'Ghost_Defense'],
+  'Ghost.defenseVerb': {
+    from: ['remixed', 'Ghost_Defense'],
+    edits: [['kikerülve', 'elhajolt']],
+    reason: '对照英文改正，未经母语者审校',
+  },
   'Ghost.desc': ['shattered', 'actors.mobs.npcs.ghost.desc'],
   'Ghost.rose1': {
     from: ['remixed', 'Ghost_Rose1'],
@@ -139,7 +143,16 @@ export default {
     reason: '对照英文改正，未经母语者审校',
   },
   'Ghost.rat2': { own: '自译，未经母语者审校' },
-  'Ghost.rat3': ['remixed', 'WndSadGhost_Rat'],
+  'Ghost.rat3': {
+    from: ['remixed', 'WndSadGhost_Rat'],
+    edits: [
+      [
+        'Igen! Végre békében nyugodhatok most hogy az a förtelmes teremtmény már nincs többé... Kérlek fogadd el valamelyik tárgyamat, később talán még hasznát veszed az utad során...',
+        'Igen! Végre békében nyugodhatok most, hogy az a förtelmes teremtmény már nincs többé... Kérlek, fogadd el valamelyik tárgyamat, később talán még hasznát veszed az utad során...',
+      ],
+    ],
+    reason: '对照英文改正，未经母语者审校',
+  },
   'Ghost.curse1': { own: '自译，未经母语者审校' },
   'Ghost.curse2': { own: '自译，未经母语者审校' },
   'Ghost.yes': { own: '自译，未经母语者审校' },
@@ -157,7 +170,7 @@ export default {
   'Ghost.farewell': ['shattered', 'windows.wndsadghost.farewell'],
   'Imp.name': {
     from: ['shattered', 'actors.mobs.npcs.imp.name'],
-    edits: [['nagyravágyó kobold', 'törekvő törpeördög']],
+    edits: [['nagyravágyó kobold', 'becsvágyó kisördög']],
     reason: '对照英文改正，未经母语者审校',
   },
   'Imp.defenseVerb': {
@@ -170,7 +183,7 @@ export default {
     edits: [
       [
         'Az ördögfiókák kisebb démonok. Nem híresek túl nagy erejükről, vagy hatalmas varázs tudományukról, de elég okosak és barátságosak. A legtöbb ördögfióka kerüli a többi démon társoságát, és él tőlük külön.',
-        'A törpeördögök alsóbbrendű démonok. Sem erejükkel, sem mágikus tehetségükkel nem tűnnek ki, de elég okosak és barátságosak. Sok törpeördög inkább a nem démonok között él.',
+        'A kisördögök alsóbbrendű démonok. Sem erejükkel, sem mágikus tehetségükkel nem tűnnek ki, de elég okosak és barátságosak. Sok kisördög inkább a nem démonok között él.',
       ],
     ],
     reason: '对照英文改正，未经母语者审校',
@@ -192,7 +205,7 @@ export default {
     edits: [
       [
         'Oh, még mindig életben vagy! Tudtam hogy a te kung-fu-d erősebb ;) Csak ne felejtsd összegyűjteni a szerzetesek érmiét.',
-        'Ó, még élsz! Tudtam, hogy a te kung-fud erősebb ;) Csak el ne felejtsd összeszedni a szerzetesek jelvényeit.',
+        'Ó, még élsz! Tudtam, hogy a te kung-fud erősebb ;) Csak el ne felejtsd összeszedni a szerzetesek fémlapjait.',
       ],
     ],
     reason: '对照英文改正，未经母语者审校',
@@ -208,7 +221,7 @@ export default {
   },
   'ImpShopkeeper.name': {
     from: ['shattered', 'actors.mobs.npcs.impshopkeeper.name'],
-    edits: [['nagyravágyó kobold', 'törekvő törpeördög']],
+    edits: [['nagyravágyó kobold', 'becsvágyó kisördög']],
     reason: '对照英文改正，未经母语者审校',
   },
   'ImpShopkeeper.desc': {
@@ -216,7 +229,7 @@ export default {
     edits: [
       [
         'Az ördögfiókák kisebb démonok. Nem híresek túl nagy erejükről, vagy hatalmas varázs tudományukról, de elég okosak és barátságosak. A legtöbb ördögfióka kerüli a többi démon társoságát, és él tőlük külön.',
-        'A törpeördögök alsóbbrendű démonok. Sem erejükkel, sem mágikus tehetségükkel nem tűnnek ki. De elég okosak és barátságosak, és sok törpeördög inkább a nem démonok között él és üzletel.',
+        'A kisördögök alsóbbrendű démonok. Sem erejükkel, sem mágikus tehetségükkel nem tűnnek ki. De elég okosak és barátságosak, és sok kisördög inkább a nem démonok között él és üzletel.',
       ],
     ],
     reason: '对照英文改正，未经母语者审校',
@@ -244,7 +257,16 @@ export default {
     edits: [['elnyelve', 'elnyelte']],
     reason: '对照英文改正，未经母语者审校',
   },
-  'Wandmaker.desc': ['remixed', 'WandMaker_Desc'],
+  'Wandmaker.desc': {
+    from: ['remixed', 'WandMaker_Desc'],
+    edits: [
+      [
+        'Ez az öreg de szívós úriember kissé zavaros ábrázattal néz rád. Egy mágikus pajzs veszi körbe.',
+        'Ez az öreg, de szívós úriember kissé zavaros ábrázattal néz rád. Egy mágikus pajzs veszi körbe.',
+      ],
+    ],
+    reason: '对照英文改正，未经母语者审校',
+  },
   'Wandmaker.message': ['remixed', 'WndWandmaker_Message'],
   'Wandmaker.battle': {
     from: ['remixed', 'WndWandmaker_Battle'],

@@ -40,20 +40,20 @@ export default {
     warrior: 'harcos',
     warriorPerk1: 'A Harcosok 11 Erő ponttal kezdenek.',
     warriorPerk2:
-      'A Harcosok egy egyedi rövidkarddal kezdenek. Ezt a kardot később "átkovácsolhatják", hogy egy másik közelharci fegyvert fejlesszenek vele.',
-    warriorPerk3: 'A Harcosok kevésbé profik a távolsági fegyverek használatában.',
-    warriorPerk4: 'Akármilyen darabka élelem visszatölt némi életet amikor megeszed.',
+      'A Harcosok egy egyedi rövidkarddal kezdenek. Ezt a kardot később „átkovácsolhatják”, hogy egy másik közelharci fegyvert fejlesszenek vele.',
+    warriorPerk3: 'A Harcosok kevésbé profik a dobófegyverek használatában.',
+    warriorPerk4: 'Akármilyen darabka élelem visszatölt némi életet, amikor megeszed.',
     warriorPerk5: 'Az erőitalok a kezdetektől azonosítva vannak.',
     mage: 'mágus',
     magePerk1:
-      'A Mágusok egyedi varázslövedék pálcájával kezdenek. Ezt a pálcát később "varázstalaníthatják", hogy egy másikat fejlesszenek vele.',
+      'A Mágusok egyedi varázslövedék pálcájával kezdenek. Ezt a pálcát később „varázstalaníthatják”, hogy egy másikat fejlesszenek vele.',
     magePerk2: 'A Mágusok gyorsabban töltik vissza a pálcáikat.',
     magePerk3:
       'Bármilyen étel elfogyasztásakor 1 töltet töltődik vissza minden nálad levő pálcánál.',
-    magePerk4: 'A Mágusok a pálcákat közelharci fegyverként is tudják használni',
+    magePerk4: 'A Mágusok a pálcákat közelharci fegyverként is tudják használni.',
     magePerk5: 'Az azonosítótekercsek a kezdetektől azonosítva vannak.',
     rogue: 'zsivány',
-    roguePerk1: 'A Zsiványok egy Árnyak gyűrűje +1 tárggyal kezdenek.',
+    roguePerk1: 'A Zsiványok egy +1-es árnyak gyűrűjével kezdenek.',
     roguePerk2: 'A Zsiványok felvételkor azonosítják a gyűrű típusát.',
     roguePerk3:
       'A Zsiványok jól bánnak a könnyű páncélokkal, és ilyet viselve ügyesebben térnek ki.',
@@ -72,7 +72,7 @@ export default {
   HeroSubClass: {
     gladiator: 'gladiátor',
     gladiatorDesc:
-      'Minden sikeres találat egy közelharci fegyverrel lehetővé teszi a _Gladiátornak_ hogy sorozatos kombót kezdjen, amelyben minden egymást követő ütés nagyobbat sebez az előzőnél.',
+      'Minden sikeres találat egy közelharci fegyverrel lehetővé teszi a _Gladiátornak_, hogy sorozatos kombót kezdjen, amelyben minden egymást követő ütés nagyobbat sebez az előzőnél.',
     berserker: 'vérengző',
     berserkerDesc:
       'Súlyosan megsebesülve a _Vérengző_ vad őrjöngésbe esik, ami jelentősen megnöveli a sebzését.',

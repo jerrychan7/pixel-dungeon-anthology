@@ -101,7 +101,7 @@ export default {
     edits: [
       [
         'Ezt a démont úgy is ismerik mint a "gyűlölet gömbje", mivel amikor megpillant egy ellenséget, azonnal halálsugarat bocsájt ki rá, attól függetlenül, hogy a közelben van e szövetségese vagy sem, így ilyenkor gyakran azokat is megsebzi.',
-        'Ennek a démonnak az egyik másik neve a "gyűlölet gömbje", mert ha ellenséget lát, meggondolatlanul használja a halálpillantását, sokszor a szövetségeseivel sem törődve és őket is megsebezve.',
+        'Ennek a démonnak az egyik másik neve a „gyűlölet gömbje”, mert ha ellenséget lát, meggondolatlanul használja a halálpillantását, sokszor a szövetségeseivel sem törődve és őket is megsebezve.',
       ],
     ],
     reason: '对照英文改正，未经母语者审校',
@@ -135,7 +135,16 @@ export default {
     edits: [['védte', 'blokkolt']],
     reason: '对照英文改正，未经母语者审校',
   },
-  'Golem.desc': ['remixed', 'Golem_Desc'],
+  'Golem.desc': {
+    from: ['remixed', 'Golem_Desc'],
+    edits: [
+      [
+        'A Törpök megpróbálták kombinálni a mérnöki tudásukat ujdonsült elementál összeállító erejükkel. A föld szellemét használták különböző mehanikus gólemek lelkeként, amivel úgy hitték sokkal jobban lehet majd őket irányítani. Ennek ellenére a szertartás során a legkisebb hiba is végzetes lázadást eredményezhet.',
+        'A törpék megpróbálták ötvözni mérnöki tudásukat az elemek megkötésének újonnan szerzett hatalmával. A föld szellemeit használták a gólemek gépi testének „lelkeként”, mert ezeket tartották a legirányíthatóbbnak. Ennek ellenére a szertartás legkisebb hibája is lázadáshoz vezethetett.',
+      ],
+    ],
+    reason: '对照英文改正，未经母语者审校',
+  },
   'Goo.name': ['shattered', 'actors.mobs.goo.name'],
   'Goo.desc': { own: '自译，未经母语者审校' },
   'Goo.spawnName': { own: '自译，未经母语者审校' },
@@ -210,9 +219,27 @@ export default {
     reason: '对照英文改正，未经母语者审校',
   },
   'Piranha.name': ['shattered', 'actors.mobs.piranha.name'],
-  'Piranha.desc': ['remixed', 'Piranha_Desc'],
+  'Piranha.desc': {
+    from: ['remixed', 'Piranha_Desc'],
+    edits: [
+      [
+        'Ezek a húsevő halak nem őshonosak ilyen földalatti tavakban. Külön azért lettek idehozva hogy ilyen elárasztott kincseskamrákat védjenek velük.',
+        'Ezek a húsevő halak nem őshonosak ilyen földalatti tavakban. Kifejezetten az elárasztott kincseskamrák védelmére tenyésztették őket.',
+      ],
+    ],
+    reason: '对照英文改正，未经母语者审校',
+  },
   'Rat.name': ['shattered', 'actors.mobs.rat.name'],
-  'Rat.desc': ['remixed', 'Rat_Desc'],
+  'Rat.desc': {
+    from: ['remixed', 'Rat_Desc'],
+    edits: [
+      [
+        'Az erszényes patkányok agresszívak, de elég gyenge lakói a csatornáknak. Egyedül nagy számban veszélyesek.',
+        'Az erszényes patkányok agresszívak, de elég gyenge lakói a csatornáknak. Csak nagy számban veszélyesek.',
+      ],
+    ],
+    reason: '对照英文改正，未经母语者审校',
+  },
   'Scorpio.name': ['shattered', 'actors.mobs.scorpio.name'],
   'Scorpio.desc': ['remixed', 'Scorpio_Desc'],
   'Senior.name': ['shattered', 'actors.mobs.senior.name'],
@@ -234,7 +261,7 @@ export default {
   },
   'Shielded.name': {
     from: ['remixed', 'Shielded_Name'],
-    edits: [['páncélos nehézfiú', 'páncélos vadállat']],
+    edits: [['páncélos nehézfiú', 'pajzsos vadállat']],
     reason: '对照英文改正，未经母语者审校',
   },
   'Shielded.defenseVerb': {
@@ -260,7 +287,16 @@ export default {
   },
   'Skeleton.explosion': ['shattered', 'actors.mobs.skeleton.explo_kill'],
   'Spinner.name': ['shattered', 'actors.mobs.spinner.name'],
-  'Spinner.desc': ['remixed', 'Spinner_Desc'],
+  'Spinner.desc': {
+    from: ['remixed', 'Spinner_Desc'],
+    edits: [
+      [
+        'Ezek a zöldes szőrös barlangi pókok megpróbálják elkerülni a közvetlen harcot, általában a távolból kivárják ameddig az áldozatuk belegabalyodik a finoman szőtt hálójukba majd szépen lassan belehal mérgező harapásukba.',
+        'Ezek a zöldes szőrös barlangi pókok megpróbálják elkerülni a közvetlen harcot, általában a távolból kivárják, ameddig az áldozatuk belegabalyodik a finoman szőtt hálójukba, majd szépen lassan belehal mérgező harapásukba.',
+      ],
+    ],
+    reason: '对照英文改正，未经母语者审校',
+  },
   'Statue.name': ['shattered', 'actors.mobs.statue.name'],
   'Statue.desc': {
     from: ['remixed', 'Statue_Desc'],
@@ -293,7 +329,16 @@ export default {
     edits: [['kikerülve', 'elhajolt']],
     reason: '对照英文改正，未经母语者审校',
   },
-  'Swarm.desc': ['shattered', 'actors.mobs.swarm.desc'],
+  'Swarm.desc': {
+    from: ['shattered', 'actors.mobs.swarm.desc'],
+    edits: [
+      [
+        'A halálos légyraj dühösen zümmög. Minden nem mágikus támadás két kisebb, de egyformán veszélyes rajjá osztja őket.',
+        'A halálos légyraj dühösen zümmög. Minden nem mágikus támadás két kisebb, de ugyanolyan veszélyes rajra osztja.',
+      ],
+    ],
+    reason: '对照英文改正，未经母语者审校',
+  },
   'Tengu.name': ['shattered', 'actors.mobs.tengu.name'],
   'Tengu.desc': { own: '自译，未经母语者审校' },
   'Tengu.otherName': { own: '自译，未经母语者审校' },

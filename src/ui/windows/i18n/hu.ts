@@ -27,8 +27,8 @@ export default {
   },
   WndCatalogus: {
     title: 'Katalógus',
-    potions: 'varázsitalok',
-    scrolls: 'tekercsek',
+    potions: 'Bájitalok',
+    scrolls: 'Tekercsek',
   },
   BadgesList: {
     title: 'Medálok',
@@ -47,7 +47,7 @@ export default {
     select: 'Válassz egy átkovácsolandó tárgyat',
     firstItem: 'első tárgy',
     secondItem: 'második tárgy',
-    reforge: 'Újrakovácsolás',
+    reforge: 'Átkovácsolás',
   },
   WndChallenges: {
     title: 'Kihívások',

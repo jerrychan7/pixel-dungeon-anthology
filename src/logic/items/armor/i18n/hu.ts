@@ -61,7 +61,7 @@ export default {
     notRogue: 'Ezt a páncélt csak zsiványok használhatják!',
     name: 'zsiványöltözet',
     prompt: 'Válaszd ki, hova ugrasz',
-    info: 'Ezt a sötét öltözetet viselve a zsivány bevethet egy "füstbomba" nevű trükköt (bár valódi robbanószer nincs benne): elvakítja az őt látó ellenségeket, és félreugrik.',
+    info: 'Ezt a sötét öltözetet viselve a zsivány bevethet egy „füstbomba” nevű trükköt (bár valódi robbanószer nincs benne): elvakítja az őt látó ellenségeket, és félreugrik.',
   },
   ScaleArmor: {
     name: 'pikkelyvért',

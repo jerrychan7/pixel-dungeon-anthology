@@ -23,8 +23,8 @@ export default {
   'Frost.name': ['shattered', 'actors.buffs.frost.name'],
   'Fury.name': {
     from: ['remixed', 'FuryBuff_Name'],
-    edits: [],
-    reason: '次序更高的仓库里同一句英文用在别的东西上，不套用',
+    edits: [['Harag', 'harag']],
+    reason: '对照英文改正，未经母语者审校',
   },
   'GasesImmunity.name': { own: '自译，未经母语者审校' },
   'Hunger.hungry': ['shattered', 'actors.buffs.hunger.onhungry'],

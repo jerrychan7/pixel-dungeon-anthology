@@ -28,7 +28,7 @@ export default {
     },
     balancedSpeed: 'Ki lett egyensúlyozva, hogy gyorsabb legyen. ',
     balancedAccuracy: 'Ki lett egyensúlyozva, hogy pontosabb legyen. ',
-    enchanted: 'Mágia árad belőle.',
+    enchanted: 'Bűbáj van rajta.',
     encumbered:
       '\n\nA kevés erőd miatt ezzel a fegyverrel ({name}) pontatlanabbul és lassabban támadsz.',
     strong: '\n\nA fölös erődnek köszönhetően ezzel a fegyverrel ({name}) nagyobbat sebzel.',
@@ -39,19 +39,19 @@ export default {
   },
   BattleAxe: {
     name: 'csatabárd',
-    info: 'A hatalmas acél fej jelentős lendülettel látje el ennek a csatabárdnak minden csapását.',
+    info: 'A hatalmas acélfej jelentős lendülettel látja el ennek a csatabárdnak minden csapását.',
   },
   Dagger: {
     name: 'tőr',
     info: 'Egy egyszerű vas tőr viseltes fa markolattal.',
   },
   Glaive: {
-    name: 'szurony',
-    info: 'Egy kard pengéje amit egy hosszú rúd végére erősítettek.',
+    name: 'gléfe',
+    info: 'Egy kard pengéje, amit egy hosszú rúd végére erősítettek.',
   },
   Knuckles: {
     name: 'bokszer',
-    info: 'Egy fémdarab ami úgy lett kialakítva, hogy tökéletesen passzoljon egy ökölhöz.',
+    info: 'Egy fémdarab, ami úgy lett kialakítva, hogy tökéletesen passzoljon egy ökölhöz.',
   },
   Longsword: {
     name: 'hosszúkard',
@@ -67,10 +67,10 @@ export default {
   },
   ShortSword: {
     selectWeapon: 'Válaszd ki a fejlesztendő fegyvert',
-    reforged: 'újrakovácsoltad a rövidkardot, és ezzel fejlesztetted ezt: {item}',
+    reforged: 'átkovácsoltad a rövidkardot, és ezzel fejlesztetted ezt: {item}',
     notBoomerang: 'a bumerángot nem lehet így fejleszteni',
     name: 'rövidkard',
-    info: 'Ez valóban egész rövid, csak néhány centivel hosszabb mint egy tőr.',
+    info: 'Ez valóban egész rövid, csak néhány centivel hosszabb, mint egy tőr.',
   },
   Spear: {
     name: 'lándzsa',

@@ -25,7 +25,7 @@ export default {
   MysteryMeat: {
     name: 'ismeretlen hús',
     eaten: 'Az étel... fura ízű volt.',
-    hot: 'Hűha, ez csípős!',
+    hot: 'Hűha, ez forró!',
     legs: 'Nem érzed a lábad!',
     notWell: 'Nem érzed jól magad.',
     stuffed: 'Tele vagy.',

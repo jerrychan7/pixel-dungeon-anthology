@@ -8,7 +8,7 @@ export default {
   Mob: {
     died: 'Hallod, hogy valami meghalt a távolban',
     description: 'Hamarosan valódi leírás kerül ide!',
-    yell: '{name}: "{line}" ',
+    yell: '{name}: „{line}” ',
     exp: '{exp} TP',
   },
   Sleeping: {
@@ -69,7 +69,7 @@ export default {
   },
   Eye: {
     name: 'gonosz szem',
-    desc: 'Ennek a démonnak az egyik másik neve a "gyűlölet gömbje", mert ha ellenséget lát, meggondolatlanul használja a halálpillantását, sokszor a szövetségeseivel sem törődve és őket is megsebezve.',
+    desc: 'Ennek a démonnak az egyik másik neve a „gyűlölet gömbje”, mert ha ellenséget lát, meggondolatlanul használja a halálpillantását, sokszor a szövetségeseivel sem törődve és őket is megsebezve.',
     deathgaze: '{name} halálpillantása végzett veled...',
   },
   FetidRat: {
@@ -84,7 +84,7 @@ export default {
   Golem: {
     name: 'gólem',
     defenseVerb: 'blokkolt',
-    desc: 'A Törpök megpróbálták kombinálni a mérnöki tudásukat ujdonsült elementál összeállító erejükkel. A föld szellemét használták különböző mehanikus gólemek lelkeként, amivel úgy hitték sokkal jobban lehet majd őket irányítani. Ennek ellenére a szertartás során a  legkisebb hiba is végzetes lázadást eredményezhet.',
+    desc: 'A törpék megpróbálták ötvözni mérnöki tudásukat az elemek megkötésének újonnan szerzett hatalmával. A föld szellemeit használták a gólemek gépi testének „lelkeként”, mert ezeket tartották a legirányíthatóbbnak. Ennek ellenére a szertartás legkisebb hibája is lázadáshoz vezethetett.',
   },
   Goo: {
     name: 'Ragacs',
@@ -120,11 +120,11 @@ export default {
   },
   Piranha: {
     name: 'óriáspirája',
-    desc: 'Ezek a húsevő halak nem őshonosak ilyen földalatti tavakban. Külön azért lettek idehozva hogy ilyen elárasztott kincseskamrákat védjenek velük.',
+    desc: 'Ezek a húsevő halak nem őshonosak ilyen földalatti tavakban. Kifejezetten az elárasztott kincseskamrák védelmére tenyésztették őket.',
   },
   Rat: {
     name: 'erszényes patkány',
-    desc: 'Az erszényes patkányok agresszívak, de elég gyenge lakói a csatornáknak. Egyedül nagy számban veszélyesek.',
+    desc: 'Az erszényes patkányok agresszívak, de elég gyenge lakói a csatornáknak. Csak nagy számban veszélyesek.',
   },
   Scorpio: {
     name: 'skorpió',
@@ -139,7 +139,7 @@ export default {
     lightning: '{name} villámcsapása végzett veled...',
   },
   Shielded: {
-    name: 'páncélos vadállat',
+    name: 'pajzsos vadállat',
     defenseVerb: 'blokkolt',
   },
   Skeleton: {
@@ -150,7 +150,7 @@ export default {
   },
   Spinner: {
     name: 'barlangi pók',
-    desc: 'Ezek a zöldes szőrös barlangi pókok megpróbálják elkerülni a közvetlen harcot, általában a távolból kivárják ameddig az áldozatuk belegabalyodik a finoman szőtt hálójukba majd szépen lassan belehal mérgező harapásukba.',
+    desc: 'Ezek a zöldes szőrös barlangi pókok megpróbálják elkerülni a közvetlen harcot, általában a távolból kivárják, ameddig az áldozatuk belegabalyodik a finoman szőtt hálójukba, majd szépen lassan belehal mérgező harapásukba.',
   },
   Statue: {
     name: 'élő szobor',
@@ -163,7 +163,7 @@ export default {
   Swarm: {
     name: 'légyraj',
     defenseVerb: 'elhajolt',
-    desc: 'A halálos légyraj dühösen zümmög. Minden nem mágikus támadás két kisebb, de egyformán veszélyes rajjá osztja őket.',
+    desc: 'A halálos légyraj dühösen zümmög. Minden nem mágikus támadás két kisebb, de ugyanolyan veszélyes rajra osztja.',
   },
   Tengu: {
     name: 'Tengu',

@@ -13,7 +13,7 @@ export default {
   },
   Amulet: {
     name: 'Yendor amulettje',
-    info: 'Yendor amulettje a leghatalmasabb ismert, ismeretlen eredetű ereklye. Azt mondják, az amulett bármilyen kívánságot képes teljesíteni, ha gazdája akaratereje elég erős ahhoz, hogy erre "rávegye".',
+    info: 'Yendor amulettje a leghatalmasabb ismert, ismeretlen eredetű ereklye. Azt mondják, az amulett bármilyen kívánságot képes teljesíteni, ha gazdája akaratereje elég erős ahhoz, hogy erre „rávegye”.',
   },
   Ankh: {
     name: 'ankh',
@@ -21,9 +21,9 @@ export default {
   },
   ArmorKit: {
     selectArmor: 'Válassz ki egy páncélt a fejlesztéshez',
-    upgraded: 'a páncéljavító készlettel fejlesztetted ezt: {item}',
-    name: 'páncéljavító készlet',
-    info: 'E kis szerszámokból és anyagokból álló készlettel bárki bármilyen páncélt "epikus páncéllá" alakíthat, amely megtartja az eredeti páncél minden tulajdonságát, viselőjének pedig a kasztjától függő különleges képességet is ad. Sem szabó-, sem bőrműves-, sem kovácstudás nem kell hozzá.',
+    upgraded: 'a páncélkészlettel fejlesztetted ezt: {item}',
+    name: 'páncélkészlet',
+    info: 'E kis szerszámokból és anyagokból álló készlettel bárki bármilyen páncélt „epikus páncéllá” alakíthat, amely megtartja az eredeti páncél minden tulajdonságát, viselőjének pedig a kasztjától függő különleges képességet is ad. Sem szabó-, sem bőrműves-, sem kovácstudás nem kell hozzá.',
   },
   Bomb: {
     name: 'bomba',
@@ -105,6 +105,6 @@ export default {
     cancel: 'Hagyjuk',
     sold: 'Eladtad ezt: {item}, {price} aranyért',
     bought: 'Megvetted ezt: {item}, {price} aranyért',
-    selectItem: 'Válaszd ki a tárgyat amit el akarsz adni.',
+    selectItem: 'Válaszd ki a tárgyat, amit el akarsz adni.',
   },
 } satisfies Translation<typeof en, 'hu'>;

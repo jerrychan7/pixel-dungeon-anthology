@@ -29,7 +29,7 @@ export default {
   'Javelin.info': { own: '自译，未经母语者审校' },
   'MissileWeapon.title': {
     from: ['remixed', 'MissileWeapon_Missiles'],
-    edits: [['Rakétafegyver', 'Hajítófegyver']],
+    edits: [['Rakétafegyver', 'Dobófegyver']],
     reason: '对照英文改正，未经母语者审校',
   },
   'MissileWeapon.yes': ['shattered', 'items.artifacts.chaliceofblood.yes'],

@@ -10,7 +10,7 @@ export default {
       'már eléggé kiismerted ezt a tárgyat ahhoz, hogy azonosítsd: {item}. Ez nem más, mint: {result}.',
     unequipTitle: 'Vegyél le egy gyűrűt',
     unequipMessage: 'Egyszerre csak két gyűrűt viselhetsz. Vedd le az egyik viselt gyűrűdet.',
-    known: 'Ez egy {item}',
+    known: 'Ez nem más, mint: {item}',
     tightens: 'fájdalmasan szorul az ujjadra: {item}',
     broken: 'törött {item}',
     unknownName: '{gem} gyűrű',

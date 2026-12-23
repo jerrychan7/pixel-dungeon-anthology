@@ -15,7 +15,7 @@ export default {
     name: 'önjavító {item}',
   },
   Bounce: {
-    name: 'visszapattanó {item}',
+    name: 'visszalökő {item}',
   },
   Displacement: {
     name: 'tovatevő {item}',

@@ -18,9 +18,9 @@ export default {
     tileDesc: 'Bénítógáz kavarog ezen a helyen.',
   },
   SacrificialFire: {
-    worthy: '"Az áldozatod méltó..." ',
-    unworthy: '"Az áldozatod méltatlan..." ',
-    reward: '"Az áldozatod méltó, és te is az vagy!" ',
+    worthy: '„Az áldozatod méltó...” ',
+    unworthy: '„Az áldozatod méltatlan...” ',
+    reward: '„Az áldozatod méltó, és te is az vagy!” ',
     tileDesc:
       'Itt az áldozati tűz ég. Minden lény, akit ez a tűz megérint, a kazamata szellemeinek szánt áldozatként lesz megjelölve.',
   },

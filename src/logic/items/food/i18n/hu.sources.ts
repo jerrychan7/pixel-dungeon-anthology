@@ -17,7 +17,11 @@ export default {
   'FrozenCarpaccio.info': { own: '自译，未经母语者审校' },
   'MysteryMeat.name': ['shattered', 'items.food.mysterymeat.name'],
   'MysteryMeat.eaten': ['shattered', 'items.food.mysterymeat.eat_msg'],
-  'MysteryMeat.hot': ['shattered', 'items.food.mysterymeat.hot'],
+  'MysteryMeat.hot': {
+    from: ['shattered', 'items.food.mysterymeat.hot'],
+    edits: [['Hűha, ez csípős!', 'Hűha, ez forró!']],
+    reason: '对照英文改正，未经母语者审校',
+  },
   'MysteryMeat.legs': ['shattered', 'items.food.mysterymeat.legs'],
   'MysteryMeat.notWell': ['shattered', 'items.food.mysterymeat.not_well'],
   'MysteryMeat.stuffed': ['shattered', 'items.food.mysterymeat.stuffed'],

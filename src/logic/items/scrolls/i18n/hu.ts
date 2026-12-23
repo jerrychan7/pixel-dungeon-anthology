@@ -7,7 +7,7 @@ import type { Translation } from '@shared/i18n';
 export default {
   Scroll: {
     blinded: 'Megvakulva nem tudsz tekercset olvasni.',
-    unknownName: '"{rune}" tekercs',
+    unknownName: '„{rune}” tekercs',
     unknownInfo:
       'Ezt a pergament megfejthetetlen írás borítja, és címként {rune} rúna áll rajta. Ki tudja, mi történik, ha hangosan felolvassák?',
   },
@@ -42,9 +42,9 @@ export default {
     info: 'A megnyugtató dallam mély álomba ringat minden lényt a látóteredben, így elmenekülhetsz, vagy rajtuk üthetsz.',
   },
   ScrollOfMagicMapping: {
-    layout: 'Megismerted a szint alaprajzát.',
+    layout: 'Megismerted az emelet alaprajzát.',
     name: 'varázstérképtekercs',
-    info: 'A tekercs felolvasásakor kristálytiszta kép vésődik az emlékezetedbe a szint pontos alaprajzáról, valamint a rejtett titkokról. A tárgyak és lények helye viszont ismeretlen marad számodra.',
+    info: 'A tekercs felolvasásakor kristálytiszta kép vésődik az emlékezetedbe az emelet pontos alaprajzáról, valamint a rejtett titkokról. A tárgyak és lények helye viszont ismeretlen marad számodra.',
   },
   ScrollOfMirrorImage: {
     name: 'tükörképtekercs',

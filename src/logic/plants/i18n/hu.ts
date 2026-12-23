@@ -10,7 +10,7 @@ export default {
     seedOf: '{plant} magja',
   },
   Dreamweed: {
-    name: 'Álomfű',
+    name: 'álomfű',
     desc: 'Ha valami hozzáér az álomfűhöz, az zavaró gáz csillogó felhőjét bocsátja ki.',
   },
   Earthroot: {
@@ -22,7 +22,7 @@ export default {
   },
   Fadeleaf: {
     name: 'illólevél',
-    desc: 'Bármely lényt, amely megérinti az illólevelet, az adott szint egy véletlenszerű pontjára teleportálja.',
+    desc: 'Bármely lényt, amely megérinti az illólevelet, az adott emelet egy véletlenszerű pontjára teleportálja.',
   },
   Firebloom: {
     name: 'tűzvirág',
@@ -34,7 +34,7 @@ export default {
   },
   Rotberry: {
     name: 'mállóbogyó',
-    desc: 'Ennek a bokornak a bogyói édesek, édesek mint a halál.',
+    desc: 'Ennek a bokornak a bogyói édesek, édesek, mint a halál.',
     roar: 'A mag üvöltést hallat, amely az egész kazamatában visszhangzik!',
   },
   Sorrowmoss: {
@@ -43,7 +43,7 @@ export default {
   },
   Sungrass: {
     name: 'napfű',
-    desc: 'A Napfű ismert a nedvének gyógyító tulajdonságáról.',
+    desc: 'A napfű ismert a nedvének gyógyító tulajdonságáról.',
   },
   SungrassHealth: {
     name: 'növényi gyógyulás',

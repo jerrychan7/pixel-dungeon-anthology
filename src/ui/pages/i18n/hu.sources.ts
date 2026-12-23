@@ -80,7 +80,7 @@ export default {
     edits: [
       [
         'A "Kihívások" eléréséhez nyerj meg egy játékot bármely karakterosztállyal!',
-        'A "Kihívások" feloldásához nyerd meg a játékot bármelyik kaszttal.',
+        'A „Kihívások” feloldásához nyerd meg a játékot bármelyik kaszttal.',
       ],
     ],
     reason: '对照英文改正，未经母语者审校',

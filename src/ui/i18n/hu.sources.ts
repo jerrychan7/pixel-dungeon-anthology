@@ -20,10 +20,22 @@ export default {
   'ActionLabel.return': ['shattered', 'items.artifacts.lloydsbeacon.ac_return'],
   'ActionLabel.read': { own: '自译，未经母语者审校' },
   'ActionLabel.light': ['shattered', 'items.torch.ac_light'],
-  'ActionLabel.spectralBlades': ['shattered', 'actors.hero.abilities.huntress.spectralblades.name'],
+  'ActionLabel.spectralBlades': {
+    from: ['shattered', 'actors.hero.abilities.huntress.spectralblades.name'],
+    edits: [['kísértetpengék', 'KÍSÉRTETPENGÉK']],
+    reason: '对照英文改正，未经母语者审校',
+  },
   'ActionLabel.moltenEarth': ['remixed', 'MageArmor_ACSpecial'],
-  'ActionLabel.smokeBomb': ['shattered', 'actors.hero.abilities.rogue.smokebomb.name'],
-  'ActionLabel.heroicLeap': ['shattered', 'actors.hero.abilities.warrior.heroicleap.name'],
+  'ActionLabel.smokeBomb': {
+    from: ['shattered', 'actors.hero.abilities.rogue.smokebomb.name'],
+    edits: [['füstbomba', 'FÜSTBOMBA']],
+    reason: '对照英文改正，未经母语者审校',
+  },
+  'ActionLabel.heroicLeap': {
+    from: ['shattered', 'actors.hero.abilities.warrior.heroicleap.name'],
+    edits: [['hősi ugrás', 'HŐSI UGRÁS']],
+    reason: '对照英文改正，未经母语者审校',
+  },
   'ActionLabel.open': {
     from: ['remixed', 'Bag_ACOpen'],
     edits: [['NYITVA', 'KINYIT']],
@@ -33,7 +45,11 @@ export default {
   'ActionLabel.mine': ['remixed', 'Pickaxe_ACMine'],
   'ActionLabel.zap': ['shattered', 'items.artifacts.lloydsbeacon.ac_zap'],
   'ActionLabel.disenchant': ['remixed', 'WandOfMagicMissile_ACDisenchant'],
-  'ActionLabel.reforge': ['remixed', 'ShortSword_ACReforge'],
+  'ActionLabel.reforge': {
+    from: ['remixed', 'ShortSword_ACReforge'],
+    edits: [['ÚJRAKOVÁCSOL', 'ÁTKOVÁCSOL']],
+    reason: '对照英文改正，未经母语者审校',
+  },
   'ActionLabel.plant': ['shattered', 'plants.plant$seed.ac_plant'],
   'About.sourceCode': { own: '自译，未经母语者审校' },
   'About.licenses': { own: '自译，未经母语者审校' },

@@ -56,7 +56,11 @@ export default {
     edits: [],
     reason: '首尾空白照英文',
   },
-  'MeleeWeapon.enchanted': ['remixed', 'MeleeWeapon_Info5'],
+  'MeleeWeapon.enchanted': {
+    from: ['remixed', 'MeleeWeapon_Info5'],
+    edits: [['Mágia árad belőle.', 'Bűbáj van rajta.']],
+    reason: '对照英文改正，未经母语者审校',
+  },
   'MeleeWeapon.encumbered': {
     from: ['remixed', 'MeleeWeapon_Info6a'],
     edits: [
@@ -94,17 +98,48 @@ export default {
     reason: '对照英文改正，未经母语者审校',
   },
   'BattleAxe.name': ['shattered', 'items.weapon.melee.battleaxe.name'],
-  'BattleAxe.info': ['remixed', 'BattleAxe_Info'],
+  'BattleAxe.info': {
+    from: ['remixed', 'BattleAxe_Info'],
+    edits: [
+      [
+        'A hatalmas acél fej jelentős lendülettel látje el ennek a csatabárdnak minden csapását.',
+        'A hatalmas acélfej jelentős lendülettel látja el ennek a csatabárdnak minden csapását.',
+      ],
+    ],
+    reason: '对照英文改正，未经母语者审校',
+  },
   'Dagger.name': ['shattered', 'items.weapon.melee.dagger.name'],
   'Dagger.info': ['remixed', 'Dagger_Info'],
-  'Glaive.name': ['shattered', 'items.weapon.melee.glaive.name'],
-  'Glaive.info': ['remixed', 'Glaive_Info'],
+  'Glaive.name': {
+    from: ['shattered', 'items.weapon.melee.glaive.name'],
+    edits: [['szurony', 'gléfe']],
+    reason: '对照英文改正，未经母语者审校',
+  },
+  'Glaive.info': {
+    from: ['remixed', 'Glaive_Info'],
+    edits: [
+      [
+        'Egy kard pengéje amit egy hosszú rúd végére erősítettek.',
+        'Egy kard pengéje, amit egy hosszú rúd végére erősítettek.',
+      ],
+    ],
+    reason: '对照英文改正，未经母语者审校',
+  },
   'Knuckles.name': {
     from: ['remixed', 'Knuckles_Name'],
     edits: [['boxer', 'bokszer']],
     reason: '对照英文改正，未经母语者审校',
   },
-  'Knuckles.info': ['remixed', 'Knuckles_Info'],
+  'Knuckles.info': {
+    from: ['remixed', 'Knuckles_Info'],
+    edits: [
+      [
+        'Egy fémdarab ami úgy lett kialakítva, hogy tökéletesen passzoljon egy ökölhöz.',
+        'Egy fémdarab, ami úgy lett kialakítva, hogy tökéletesen passzoljon egy ökölhöz.',
+      ],
+    ],
+    reason: '对照英文改正，未经母语者审校',
+  },
   'Longsword.name': ['shattered', 'items.weapon.melee.longsword.name'],
   'Longsword.info': ['remixed', 'Longsword_Info'],
   'Mace.name': ['shattered', 'items.weapon.melee.mace.name'],
@@ -121,7 +156,7 @@ export default {
     edits: [
       [
         'belekovácsoltad a rövidkardot és így feljavítottad ezt: %s',
-        'újrakovácsoltad a rövidkardot, és ezzel fejlesztetted ezt: {item}',
+        'átkovácsoltad a rövidkardot, és ezzel fejlesztetted ezt: {item}',
       ],
     ],
     reason: '对照英文改正，未经母语者审校',
@@ -132,7 +167,16 @@ export default {
     reason: '对照英文改正，未经母语者审校',
   },
   'ShortSword.name': ['remixed', 'ShortSword_Name'],
-  'ShortSword.info': ['remixed', 'ShortSword_Info'],
+  'ShortSword.info': {
+    from: ['remixed', 'ShortSword_Info'],
+    edits: [
+      [
+        'Ez valóban egész rövid, csak néhány centivel hosszabb mint egy tőr.',
+        'Ez valóban egész rövid, csak néhány centivel hosszabb, mint egy tőr.',
+      ],
+    ],
+    reason: '对照英文改正，未经母语者审校',
+  },
   'Spear.name': ['shattered', 'items.weapon.melee.spear.name'],
   'Spear.info': ['shattered', 'items.weapon.melee.spear.desc'],
   'Sword.name': ['shattered', 'items.weapon.melee.sword.name'],

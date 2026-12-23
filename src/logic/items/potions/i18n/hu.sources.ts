@@ -25,7 +25,16 @@ export default {
     edits: [['%s bájital', '{color} ital']],
     reason: '对照英文改正，未经母语者审校',
   },
-  'Potion.unknownInfo': ['remixed', 'Potion_Info'],
+  'Potion.unknownInfo': {
+    from: ['remixed', 'Potion_Info'],
+    edits: [
+      [
+        'Ez az üveg kavargó %s folyadékot tartalmaz. Ki tudja hogy mi történik mikor megisszák vagy eldobják?',
+        'Ez az üveg kavargó {color} folyadékot tartalmaz. Ki tudja, hogy mi történik, mikor megisszák vagy eldobják?',
+      ],
+    ],
+    reason: '对照英文改正，未经母语者审校',
+  },
   'Potion.colors.turquoise': ['remixed', 'Potion_Colors_0'],
   'Potion.colors.crimson': {
     from: ['remixed', 'Potion_Colors_1'],
@@ -127,9 +136,27 @@ export default {
   },
   'PotionOfMight.status': ['remixed', 'PotionOfMight_StaApply'],
   'PotionOfMindVision.name': ['shattered', 'items.potions.potionofmindvision.name'],
-  'PotionOfMindVision.desc': ['shattered', 'items.potions.potionofmindvision.desc'],
+  'PotionOfMindVision.desc': {
+    from: ['shattered', 'items.potions.potionofmindvision.desc'],
+    edits: [
+      [
+        'Ha ezt megiszod, az elméd ráhangolódik a távolabbi lények pszichés hullámaira, így a falon át is érezheted fizikai jelenlétüket. Az italtól a közeli falakon és ajtókon it át tudsz látni.',
+        'Ha ezt megiszod, az elméd ráhangolódik a távolabbi lények pszichés hullámaira, így a falon át is érezheted fizikai jelenlétüket. Az italtól a közeli falakon és ajtókon is át tudsz látni.',
+      ],
+    ],
+    reason: '对照英文改正，未经母语者审校',
+  },
   'PotionOfMindVision.others': ['shattered', 'items.potions.potionofmindvision.see_mobs'],
-  'PotionOfMindVision.alone': ['shattered', 'items.potions.potionofmindvision.see_none'],
+  'PotionOfMindVision.alone': {
+    from: ['shattered', 'items.potions.potionofmindvision.see_none'],
+    edits: [
+      [
+        'Valamiért biztos vagy benne, hogy most egyedül vagy a szinten.',
+        'Valamiért biztos vagy benne, hogy most egyedül vagy az emeleten.',
+      ],
+    ],
+    reason: '对照英文改正，未经母语者审校',
+  },
   'PotionOfParalyticGas.name': ['shattered', 'items.potions.potionofparalyticgas.name'],
   'PotionOfParalyticGas.desc': ['shattered', 'items.potions.potionofparalyticgas.desc'],
   'PotionOfPurity.name': {
@@ -161,6 +188,10 @@ export default {
     reason: '对照英文改正，未经母语者审校',
   },
   'PotionOfStrength.status': ['remixed', 'PotionOfStrength_StaApply'],
-  'PotionOfToxicGas.name': ['shattered', 'items.potions.potionoftoxicgas.name'],
+  'PotionOfToxicGas.name': {
+    from: ['shattered', 'items.potions.potionoftoxicgas.name'],
+    edits: [['mérgesgázital', 'mérgezőgáz-ital']],
+    reason: '对照英文改正，未经母语者审校',
+  },
   'PotionOfToxicGas.desc': ['shattered', 'items.potions.potionoftoxicgas.desc'],
 } satisfies TranslationSources<typeof en>;

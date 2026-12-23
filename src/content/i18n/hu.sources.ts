@@ -40,7 +40,11 @@ export default {
   'Badge.allBagsBought': ['remixed', 'Badges_AllBags'],
   'Badge.deathFromFire': ['remixed', 'Badges_DeathFire'],
   'Badge.deathFromPoison': ['remixed', 'Badges_DeathPoison'],
-  'Badge.deathFromGas': ['remixed', 'Badges_DeathGas'],
+  'Badge.deathFromGas': {
+    from: ['remixed', 'Badges_DeathGas'],
+    edits: [['Mérges gáz általi halál', 'Mérgező gáz általi halál']],
+    reason: '对照英文改正，未经母语者审校',
+  },
   'Badge.deathFromHunger': ['remixed', 'Badges_DeathHunger'],
   'Badge.deathFromGlyph': { own: '自译，未经母语者审校' },
   'Badge.deathFromFalling': ['remixed', 'Badges_DeathFalling'],
@@ -56,7 +60,11 @@ export default {
     edits: [['Alku gyűrű megszerezve', 'Az alkudozó gyűrűje megszerezve']],
     reason: '对照英文改正，未经母语者审校',
   },
-  'Badge.ringOfThorns': ['remixed', 'Badges_RingThorns'],
+  'Badge.ringOfThorns': {
+    from: ['remixed', 'Badges_RingThorns'],
+    edits: [['Tüskés gyűrű megszerezve', 'A tüskék gyűrűje megszerezve']],
+    reason: '对照英文改正，未经母语者审校',
+  },
   'Badge.strengthAttained1': ['remixed', 'Badges_StrengthAttained1'],
   'Badge.strengthAttained2': ['remixed', 'Badges_StrengthAttained2'],
   'Badge.strengthAttained3': ['remixed', 'Badges_StrengthAttained3'],
@@ -72,12 +80,22 @@ export default {
   'Badge.rare': ['remixed', 'Badges_RareAll'],
   'Badge.victory': ['remixed', 'Badges_Victory'],
   'Badge.victoryAllClasses': { own: '自译，未经母语者审校' },
-  'Badge.masteryCombo': ['remixed', 'Badges_MasteryCombo'],
+  'Badge.masteryCombo': {
+    from: ['remixed', 'Badges_MasteryCombo'],
+    edits: [['7-es ütéssorozat', '7 ütéses kombó']],
+    reason: '对照英文改正，未经母语者审校',
+  },
   'Badge.potionsCooked1': ['remixed', 'Badges_PotionsCooked1'],
   'Badge.potionsCooked2': ['remixed', 'Badges_PotionsCooked2'],
   'Badge.potionsCooked3': ['remixed', 'Badges_PotionsCooked3'],
   'Badge.potionsCooked4': ['remixed', 'Badges_PotionsCooked4'],
-  'Badge.noMonstersSlain': ['remixed', 'Badges_NoMonsterSlain'],
+  'Badge.noMonstersSlain': {
+    from: ['remixed', 'Badges_NoMonsterSlain'],
+    edits: [
+      ['Szint teljesítve szörny megölése nélkül', 'Emelet teljesítve szörny megölése nélkül'],
+    ],
+    reason: '对照英文改正，未经母语者审校',
+  },
   'Badge.grimWeapon': {
     from: ['remixed', 'Badges_GrimWepon'],
     edits: [
@@ -87,7 +105,7 @@ export default {
   },
   'Badge.piranhas': {
     from: ['remixed', 'Badges_Piranhas'],
-    edits: [['6 megölt piranha', '6 piranha megölve']],
+    edits: [['6 megölt piranha', '6 pirája megölve']],
     reason: '对照英文改正，未经母语者审校',
   },
   'Badge.nightHunter': { own: '自译，未经母语者审校' },
@@ -210,7 +228,16 @@ export default {
   'ResultDescriptions.win': ['shattered', 'rankings$record.won'],
   'ResultDescriptions.viscosity': { own: '自译，未经母语者审校' },
   'WndStory.sewers': { own: '自译，未经母语者审校' },
-  'WndStory.prison': ['remixed', 'WndStory_Prision'],
+  'WndStory.prison': {
+    from: ['remixed', 'WndStory_Prision'],
+    edits: [
+      [
+        'Sok sok évvel ezelőtt egy földalatti börtön épült itt a legveszedelmesebb bűnözőknek. Akkor remek ötletnek tűnt mivel innen nagyon nehéz megszökni. Azonban egy sötét és gonosz erő kezdett az alsóbb szintekről átszivárogni. Az őrök és a foglyok szép lassan megőrültek. Aki tudta az végül elmenekült, de voltak foglyok akik rács mögött maradtak örökre.',
+        'Sok-sok évvel ezelőtt föld alatti börtönt építettek ide a legveszélyesebb bűnözőknek. Akkor nagyon okos ötletnek tűnt, mert innen valóban nehéz volt megszökni. Hamarosan azonban sötét kigőzölgés kezdett szivárogni a mélyből, és megőrjítette a rabokat és az őröket. Végül a börtönt elhagyták, de néhány elítéltet bezárva hagytak.',
+      ],
+    ],
+    reason: '对照英文改正，未经母语者审校',
+  },
   'WndStory.caves': { own: '自译，未经母语者审校' },
   'WndStory.metropolis': { own: '自译，未经母语者审校' },
   'WndStory.halls': {

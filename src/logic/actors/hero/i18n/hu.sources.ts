@@ -50,13 +50,31 @@ export default {
     edits: [
       [
         'A Harcosok egy egyedi rövid karddal kezdenek. Ezt a kardot "újra kovácsolhatják" hogy más közelharci fegyvert fejlesszenek vele.',
-        'A Harcosok egy egyedi rövidkarddal kezdenek. Ezt a kardot később "átkovácsolhatják", hogy egy másik közelharci fegyvert fejlesszenek vele.',
+        'A Harcosok egy egyedi rövidkarddal kezdenek. Ezt a kardot később „átkovácsolhatják”, hogy egy másik közelharci fegyvert fejlesszenek vele.',
       ],
     ],
     reason: '对照英文改正，未经母语者审校',
   },
-  'HeroClass.warriorPerk3': ['remixed', 'HeroClass_WarPerks_2'],
-  'HeroClass.warriorPerk4': ['remixed', 'HeroClass_WarPerks_3'],
+  'HeroClass.warriorPerk3': {
+    from: ['remixed', 'HeroClass_WarPerks_2'],
+    edits: [
+      [
+        'A Harcosok kevésbé profik a távolsági fegyverek használatában.',
+        'A Harcosok kevésbé profik a dobófegyverek használatában.',
+      ],
+    ],
+    reason: '对照英文改正，未经母语者审校',
+  },
+  'HeroClass.warriorPerk4': {
+    from: ['remixed', 'HeroClass_WarPerks_3'],
+    edits: [
+      [
+        'Akármilyen darabka élelem visszatölt némi életet amikor megeszed.',
+        'Akármilyen darabka élelem visszatölt némi életet, amikor megeszed.',
+      ],
+    ],
+    reason: '对照英文改正，未经母语者审校',
+  },
   'HeroClass.warriorPerk5': {
     from: ['remixed', 'HeroClass_WarPerks_4'],
     edits: [
@@ -70,14 +88,23 @@ export default {
     edits: [
       [
         'A Mágus az egyedi Mágikus Lövedék Pálcájával kezd. Ezt később szét lehet szedni hogy vele egy másik pálcát fejlesszünk.',
-        'A Mágusok egyedi varázslövedék pálcájával kezdenek. Ezt a pálcát később "varázstalaníthatják", hogy egy másikat fejlesszenek vele.',
+        'A Mágusok egyedi varázslövedék pálcájával kezdenek. Ezt a pálcát később „varázstalaníthatják”, hogy egy másikat fejlesszenek vele.',
       ],
     ],
     reason: '对照英文改正，未经母语者审校',
   },
   'HeroClass.magePerk2': ['remixed', 'HeroClass_MagPerks_1'],
   'HeroClass.magePerk3': ['remixed', 'HeroClass_MagPerks_2'],
-  'HeroClass.magePerk4': ['remixed', 'HeroClass_MagPerks_3'],
+  'HeroClass.magePerk4': {
+    from: ['remixed', 'HeroClass_MagPerks_3'],
+    edits: [
+      [
+        'A Mágusok a pálcákat közelharci fegyverként is tudják használni',
+        'A Mágusok a pálcákat közelharci fegyverként is tudják használni.',
+      ],
+    ],
+    reason: '对照英文改正，未经母语者审校',
+  },
   'HeroClass.magePerk5': {
     from: ['remixed', 'HeroClass_MagPerks_5'],
     edits: [
@@ -94,7 +121,7 @@ export default {
     edits: [
       [
         'A Zsiványok az Árnyék Gyűrűjével +1 kezdenek.',
-        'A Zsiványok egy Árnyak gyűrűje +1 tárggyal kezdenek.',
+        'A Zsiványok egy +1-es árnyak gyűrűjével kezdenek.',
       ],
     ],
     reason: '对照英文改正，未经母语者审校',
@@ -147,7 +174,16 @@ export default {
     reason: '对照英文改正，未经母语者审校',
   },
   'HeroSubClass.gladiator': ['shattered', 'actors.hero.herosubclass.gladiator'],
-  'HeroSubClass.gladiatorDesc': ['remixed', 'HeroSubClass_DescGlad'],
+  'HeroSubClass.gladiatorDesc': {
+    from: ['remixed', 'HeroSubClass_DescGlad'],
+    edits: [
+      [
+        'Minden sikeres találat egy közelharci fegyverrel lehetővé teszi a _Gladiátornak_ hogy sorozatos kombót kezdjen, amelyben minden egymást követő ütés nagyobbat sebez az előzőnél.',
+        'Minden sikeres találat egy közelharci fegyverrel lehetővé teszi a _Gladiátornak_, hogy sorozatos kombót kezdjen, amelyben minden egymást követő ütés nagyobbat sebez az előzőnél.',
+      ],
+    ],
+    reason: '对照英文改正，未经母语者审校',
+  },
   'HeroSubClass.berserker': ['shattered', 'actors.hero.herosubclass.berserker'],
   'HeroSubClass.berserkerDesc': {
     from: ['remixed', 'HeroSubClass_DescBers'],

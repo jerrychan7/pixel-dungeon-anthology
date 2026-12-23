@@ -26,7 +26,7 @@ export default {
     allBagsBought: 'Minden táska megvéve',
     deathFromFire: 'Tűz általi halál',
     deathFromPoison: 'Méreg általi halál',
-    deathFromGas: 'Mérges gáz általi halál',
+    deathFromGas: 'Mérgező gáz általi halál',
     deathFromHunger: 'Éhenhalás',
     deathFromGlyph: 'Halál egy bűbáj miatt',
     deathFromFalling: 'Zuhanás általi halál',
@@ -40,7 +40,7 @@ export default {
     bossSlain3AllSubclasses:
       'A 3. főellenség legyőzve gladiátorral, vérengzővel, boszorkánymesterrel, harci mágussal, szerfutóval, orgyilkossal, orvlövésszel és vadőrrel',
     ringOfHaggler: 'Az alkudozó gyűrűje megszerezve',
-    ringOfThorns: 'Tüskés gyűrű megszerezve',
+    ringOfThorns: 'A tüskék gyűrűje megszerezve',
     strengthAttained1: '13 pontnyi erő elérve',
     strengthAttained2: '15 pontnyi erő elérve',
     strengthAttained3: '17 pontnyi erő elérve',
@@ -56,14 +56,14 @@ export default {
     rare: 'Összes ritka szörny megölve',
     victory: 'Yendor amulettje megszerezve',
     victoryAllClasses: 'Yendor amulettjét megszerezte a harcos, a mágus, a zsivány és a vadásznő',
-    masteryCombo: '7-es ütéssorozat',
+    masteryCombo: '7 ütéses kombó',
     potionsCooked1: '3 főzet elkészítve',
     potionsCooked2: '6 főzet elkészítve',
     potionsCooked3: '9 főzet elkészítve',
     potionsCooked4: '12 főzet elkészítve',
-    noMonstersSlain: 'Szint teljesítve szörny megölése nélkül',
+    noMonstersSlain: 'Emelet teljesítve szörny megölése nélkül',
     grimWeapon: 'Szörny megölve egy könyörtelen fegyverrel',
-    piranhas: '6 piranha megölve',
+    piranhas: '6 pirája megölve',
     nightHunter: '15 szörny megölve éjszaka',
     gamesPlayed1: '10 játék lejátszva',
     gamesPlayed2: '100 játék lejátszva',
@@ -103,7 +103,7 @@ export default {
     sewers:
       'A kazamata közvetlenül a Város alatt fekszik, felső szintjei valójában a Város csatornarendszerét alkotják. Mivel névleg a Városhoz tartoznak, ezek a szintek nem túl veszélyesek. Biztonságos helynek senki sem nevezné őket, de legalább gonosz mágiával itt nem kell megküzdened.',
     prison:
-      'Sok sok évvel ezelőtt egy földalatti börtön épült itt a legveszedelmesebb bűnözőknek. Akkor remek ötletnek tűnt mivel innen nagyon nehéz megszökni. Azonban egy sötét és gonosz erő kezdett az alsóbb szintekről átszivárogni. Az őrök és a foglyok szép lassan megőrültek. Aki tudta az végül elmenekült, de voltak foglyok akik rács mögött maradtak örökre.',
+      'Sok-sok évvel ezelőtt föld alatti börtönt építettek ide a legveszélyesebb bűnözőknek. Akkor nagyon okos ötletnek tűnt, mert innen valóban nehéz volt megszökni. Hamarosan azonban sötét kigőzölgés kezdett szivárogni a mélyből, és megőrjítette a rabokat és az őröket. Végül a börtönt elhagyták, de néhány elítéltet bezárva hagytak.',
     caves:
       'A lakatlan börtön alatt húzódó barlangok gyéren lakottak. Túl mélyen vannak ahhoz, hogy a Város hasznosítsa őket, ásványokban pedig túl szegények ahhoz, hogy a törpéket érdekeljék. Régen valahol itt, a két állam közötti úton egy kereskedelmi előőrs állt, de a Törpe Metropolisz hanyatlása óta elpusztult. Ma már csak a mindenütt jelen lévő gnollok és föld alatti állatok laknak itt.',
     metropolis:

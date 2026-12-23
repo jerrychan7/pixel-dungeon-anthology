@@ -192,7 +192,7 @@ export default {
     edits: [
       [
         'Megölted magad a saját villámló varázspálcáddal...',
-        'Megölted magad a saját villámlás pálcáddal...',
+        'Megölted magad a saját villámláspálcáddal...',
       ],
     ],
     reason: '对照英文改正，未经母语者审校',
@@ -223,7 +223,7 @@ export default {
     edits: [
       [
         'Megölted magad a saját Mágikus Lövedék Pálcájával...',
-        'Megölted magad a saját varázslövedék pálcáddal...',
+        'Megölted magad a saját varázslövedék-pálcáddal...',
       ],
     ],
     reason: '对照英文改正，未经母语者审校',
@@ -254,7 +254,16 @@ export default {
     reason: '对照英文改正，未经母语者审校',
   },
   'WandOfRegrowth.nothing': ['remixed', 'WandOfRegrowth_Info1'],
-  'WandOfRegrowth.info': ['remixed', 'WandOfRegrowth_Info'],
+  'WandOfRegrowth.info': {
+    from: ['remixed', 'WandOfRegrowth_Info'],
+    edits: [
+      [
+        '"Az élet megszűnésekor új élet sarjad... Az örök ciklus sosem szakad meg!"',
+        '„Az élet megszűnésekor új élet sarjad... Az örök ciklus sosem szakad meg!”',
+      ],
+    ],
+    reason: '对照英文改正，未经母语者审校',
+  },
   'WandOfSlowness.name': {
     from: ['remixed', 'WandOfSlowness_Name'],
     edits: [['A Lassúság Pálcája', 'lassúság pálcája']],

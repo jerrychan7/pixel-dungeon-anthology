@@ -16,7 +16,11 @@ export default {
   },
   'Ring.unequipTitle': { own: '自译，未经母语者审校' },
   'Ring.unequipMessage': { own: '自译，未经母语者审校' },
-  'Ring.known': ['shattered', 'items.rings.ring.known'],
+  'Ring.known': {
+    from: ['shattered', 'items.rings.ring.known'],
+    edits: [['Ez egy %s', 'Ez nem más, mint: {item}']],
+    reason: '对照英文改正，未经母语者审校',
+  },
   'Ring.tightens': {
     from: ['remixed', 'Ring_Info2'],
     edits: [

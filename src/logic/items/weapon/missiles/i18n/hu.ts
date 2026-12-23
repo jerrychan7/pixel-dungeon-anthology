@@ -26,7 +26,7 @@ export default {
     info: 'Ez a fémrúd úgy van kisúlyozva, hogy repülés közben a hegyén lévő tüske maradjon elöl.',
   },
   MissileWeapon: {
-    title: 'Hajítófegyver',
+    title: 'Dobófegyver',
     yes: 'Igen, tudom, mit csinálok',
     no: 'Nem, meggondoltam magam',
     sure: 'Tényleg közelharci fegyverként akarod a kezedbe venni?',
