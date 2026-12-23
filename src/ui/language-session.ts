@@ -70,9 +70,28 @@ export function setSaveFlush(wait: () => Promise<void>): void {
   flush = wait;
 }
 
+/** 换语言时最多按住页面这么久。 */
+export const SWITCH_TIMEOUT_MS = 10_000;
+
+// 等存档写完；过了 SWITCH_TIMEOUT_MS 还没写完就抛错。写的那一步照常继续，只是不再等它。
+async function flushInTime(): Promise<void> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const late = new Promise<never>((_resolve, reject) => {
+    timer = setTimeout(() => {
+      reject(new Error('存档很久没有写完。'));
+    }, SWITCH_TIMEOUT_MS);
+  });
+  try {
+    await Promise.race([flush(), late]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 /**
  * 存档写完才记下选择并刷新页面。hold 让玩家从现在起什么也动不了（在地牢里时还要先存档），
- * 返回放开的办法。刷新以前不放开；写不进去时放开并抛错，设置和页面都不动。
+ * 返回放开的办法。刷新以前不放开；写不进去、或过了 SWITCH_TIMEOUT_MS 还没写完时放开并抛错，
+ * 设置和页面都不动，以后写完了也不再换。
  * 已经在换时返回 false，什么也不做。
  */
 export async function switchLanguage(code: Language, hold: () => () => void): Promise<boolean> {
@@ -83,7 +102,7 @@ export async function switchLanguage(code: Language, hold: () => () => void): Pr
   let release: (() => void) | null = null;
   try {
     release = hold();
-    await flush();
+    await flushInTime();
     appSettings.setLanguage(code);
     window.location.reload();
     return true;

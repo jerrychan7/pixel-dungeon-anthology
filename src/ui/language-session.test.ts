@@ -7,6 +7,7 @@ import {
   retryLanguage,
   setSaveFlush,
   startLanguage,
+  SWITCH_TIMEOUT_MS,
   switchLanguage,
 } from './language-session';
 
@@ -27,6 +28,7 @@ const hold = (): (() => void) => {
 afterEach(() => {
   setSaveFlush(() => Promise.resolve());
   vi.unstubAllGlobals();
+  vi.useRealTimers();
 });
 
 test('存档写完才记下选择并刷新，刷新以前不放开', async () => {
@@ -56,6 +58,22 @@ test('存档写不进去时放开，设置和页面都不动，可以再点', as
   await expect(switchLanguage('zh-Hans', hold)).rejects.toThrow('满了');
   expect([done, appSettings.language()]).toEqual([['hold', 'release'], 'en']);
   setSaveFlush(() => Promise.resolve());
+  expect(await switchLanguage('zh-Hans', hold)).toBe(true);
+});
+
+test('存档一直写不完时到时间放开，不换语言；以后写完了也不换', async () => {
+  vi.useFakeTimers();
+  const written = Promise.withResolvers<undefined>();
+  setSaveFlush(() => written.promise);
+  const failed = expect(switchLanguage('zh-Hans', hold)).rejects.toThrow('没有写完');
+  await vi.advanceTimersByTimeAsync(SWITCH_TIMEOUT_MS - 1);
+  expect(done).toEqual(['hold']);
+  await vi.advanceTimersByTimeAsync(1);
+  await failed;
+  written.resolve(undefined);
+  await vi.advanceTimersByTimeAsync(0);
+  expect([done, appSettings.language()]).toEqual([['hold', 'release'], 'en']);
+  // 放开以后可以再点。
   expect(await switchLanguage('zh-Hans', hold)).toBe(true);
 });
 
