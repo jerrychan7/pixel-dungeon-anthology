@@ -19,6 +19,7 @@ const view = (kinds: readonly BagKind[]) => {
 
 let session: Session<WindowData>;
 const exit = vi.fn();
+let ready = true;
 let game = { heroClass: 'MAGE' as const, challenges: 0, alive: true };
 
 function make(kinds: readonly BagKind[] = ['backpack']) {
@@ -38,8 +39,15 @@ function make(kinds: readonly BagKind[] = ['backpack']) {
         >,
       isSelectable: () => true,
       verifyReforge: () => 'no',
-      hud: () => ({ ready: true }) as never,
+      hud: () => ({ ready }) as never,
       currentGame: () => ({ ...game, nightMode: false }),
+      heroChar: () => 1,
+      describeCell: (cell) =>
+        cell === 0 ? { kind: 'hero' } : { kind: 'unknown', text: 'unknown' },
+      heroSheet: () => ({}) as never,
+      heroBuffs: () => [],
+      catalogue: () => [],
+      journal: () => [],
     },
     exit,
     input,
@@ -60,6 +68,7 @@ function top<K extends WindowData['kind']>(kind: K): Extract<WindowData, { kind:
 const count = () => session.stack.entries.length;
 
 afterEach(() => {
+  ready = true;
   session.stack.clear();
 });
 
@@ -294,4 +303,112 @@ describe('刚到的按键', () => {
     expect(session.keyNow(new Key(Keys.BACK, true))).toBe(true);
     expect(count()).toBe(1);
   });
+});
+
+describe('查看和界面自己的窗口', () => {
+  const prompts = () => {
+    const seen: (string | null)[] = [];
+    session.subscribePrompt((prompt) => seen.push(prompt));
+    return () => seen.at(-1);
+  };
+
+  test('点一格开对应的窗口，不走过去', () => {
+    const input = make();
+    const prompt = prompts();
+    session.examine();
+    expect(prompt()).toBe('Select a cell to examine');
+    session.cell(0);
+    expect(prompt()).toBeNull();
+    expect(top('hero')).toBeDefined();
+    expect(input.tapCell).not.toHaveBeenCalled();
+  });
+
+  test('地图外、关闭按钮、返回键都只结束查看', () => {
+    const input = make();
+    const prompt = prompts();
+    session.examine();
+    session.cell(-1);
+    session.examine();
+    session.closePrompt();
+    session.examine();
+    session.key(new Key(Keys.BACK, true));
+    expect(prompt()).toBeNull();
+    expect(count()).toBe(0);
+    expect(input.cancel).not.toHaveBeenCalled();
+    expect(input.tapCell).not.toHaveBeenCalled();
+  });
+
+  test.each([
+    [
+      '点地图',
+      () => {
+        session.cell(0);
+      },
+    ],
+    [
+      '点地图外',
+      () => {
+        session.cell(-1);
+      },
+    ],
+    [
+      '返回键',
+      () => {
+        session.key(new Key(Keys.BACK, true));
+      },
+    ],
+    [
+      '关提示条',
+      () => {
+        session.closePrompt();
+      },
+    ],
+  ])('英雄没准备好时%s：结束查看并取消，不开窗口', (_name, act) => {
+    const input = make();
+    const prompt = prompts();
+    session.examine();
+    ready = false;
+    act();
+    expect(prompt()).toBeNull();
+    expect(count()).toBe(0);
+    expect(input.cancel).toHaveBeenCalledTimes(1);
+    expect(input.tapCell).not.toHaveBeenCalled();
+  });
+
+  test('开始查看和开窗口都先放弃正在问的格子', () => {
+    const input = make();
+    const question: Question = { kind: 'cell', id: 7, prompt: 'Choose' };
+    session.ask(question);
+    session.examine();
+    expect(input.answer).toHaveBeenLastCalledWith(7, null);
+    session.ask(question);
+    session.openHero();
+    expect(input.answer).toHaveBeenCalledTimes(2);
+  });
+
+  test('英雄准备好时放弃查看，别的角色不算', () => {
+    make();
+    const prompt = prompts();
+    session.examine();
+    session.handle({ kind: 'idle', char: 2 });
+    expect(prompt()).toBe('Select a cell to examine');
+    session.handle({ kind: 'idle', char: 1 });
+    expect(prompt()).toBeNull();
+  });
+
+  test('英雄窗口里点图鉴先关自己', () => {
+    make();
+    session.openHero();
+    top('hero').onCatalogue();
+    expect(count()).toBe(1);
+    expect(top('catalogue')).toBeDefined();
+  });
+});
+
+test('菜单里点排行榜：收起菜单，离开地牢', () => {
+  make();
+  session.openMenu();
+  top('menu').onRankings();
+  expect(count()).toBe(0);
+  expect(exit).toHaveBeenLastCalledWith({ kind: 'rankings' });
 });

@@ -1,10 +1,13 @@
-// 地牢里的菜单。对应 [WndGame.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndGame.java#WndGame,TXT_CHALLEGES,TXT_START,TXT_MENU,TXT_RETURN,addButton)。
-// 设置和排行榜还没做，它们的按钮先不放。网页不能关自己的标签页，没有「Exit Game」。
+// 地牢里的菜单。对应 [WndGame.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndGame.java#WndGame,TXT_SETTINGS,TXT_CHALLEGES,TXT_START,TXT_RANKINGS,TXT_MENU,TXT_RETURN,addButton)。
+// 「Settings」在菜单自己的窗口里换成设置的内容，和原版关掉菜单再开设置看起来一样。
+// 网页不能关自己的标签页，没有「Exit Game」。
 
 import { heroIcon } from '@content/Icons';
 import type { HeroClass } from '@logic/actors/hero/HeroClass';
-import { Show } from 'solid-js';
+import { createSignal, Show } from 'solid-js';
 import { Button } from '../widgets/Button';
+import { settingsGame } from './settings-game';
+import { WndSettings } from './WndSettings';
 
 export function WndGame(props: {
   heroClass: HeroClass;
@@ -13,11 +16,23 @@ export function WndGame(props: {
   alive: boolean;
   onChallenges: () => void;
   onRestart: () => void;
+  onRankings: () => void;
   onMainMenu: () => void;
   onReturn: () => void;
 }) {
-  return (
+  const game = settingsGame();
+  const [settings, setSettings] = createSignal(false);
+  const menu = () => (
     <>
+      <Show when={game !== null}>
+        <Button
+          onClick={() => {
+            setSettings(true);
+          }}
+        >
+          Settings
+        </Button>
+      </Show>
       <Show when={props.challenged}>
         <Button onClick={props.onChallenges}>Challenges</Button>
       </Show>
@@ -25,9 +40,15 @@ export function WndGame(props: {
         <Button icon={heroIcon(props.heroClass)} onClick={props.onRestart}>
           Start New Game
         </Button>
+        <Button onClick={props.onRankings}>Rankings</Button>
       </Show>
       <Button onClick={props.onMainMenu}>Main Menu</Button>
       <Button onClick={props.onReturn}>Return to Game</Button>
     </>
+  );
+  return (
+    <Show when={settings() ? game : null} fallback={menu()}>
+      {(current) => <WndSettings game={current()} />}
+    </Show>
   );
 }

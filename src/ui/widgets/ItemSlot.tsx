@@ -7,6 +7,7 @@ import type { ItemView } from '@logic/queries/item-view';
 import { Repeat, Show, untrack } from 'solid-js';
 import { Icon } from './Icon';
 import { ItemIcon, itemRect } from './ItemIcon';
+import { type Click, playClick } from './click';
 import { DURABILITY_BARS, greenBars, slotClasses, slotLabel, splitDepthMark } from './item-slot';
 import { pressHandlers } from './press-handlers';
 
@@ -23,6 +24,8 @@ export interface ItemSlotProps {
   readonly hideParams?: boolean;
   /** 没有底色、偏色和耐久方块：金币和铁匠的两格 */
   readonly plain?: boolean;
+  /** 按下时放哪种点击声，不给时不放（快捷栏和捡东西的按钮） */
+  readonly click?: Click | undefined;
   readonly onClick: () => void;
   readonly onLongClick?: (() => boolean) | undefined;
 }
@@ -64,6 +67,11 @@ export function ItemSlot(props: ItemSlotProps) {
     untrack(() => props.onLongClick) === undefined
       ? undefined
       : () => props.onLongClick?.() ?? false,
+    () => {
+      if (props.disabled !== true && props.click !== undefined) {
+        playClick(props.click);
+      }
+    },
   );
   return (
     <button

@@ -97,3 +97,104 @@
 .pd-perks li + li {
   margin-top: calc(var(--px) * 4);
 }
+
+/* 设置：一列，缩放的三个按钮排成一行。 */
+.pd-settings {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--px) * 2);
+}
+
+.pd-zoom {
+  display: grid;
+  grid-template-columns: calc(var(--px) * 20) 1fr calc(var(--px) * 20);
+}
+
+/* 英雄窗口、图鉴、日志簿的一行一行。 */
+.pd-rows {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--px) * 2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pd-rows li,
+.pd-unknown {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--px) * 2);
+}
+
+.pd-rows .pd-button {
+  width: 100%;
+  justify-content: flex-start;
+  text-align: start;
+}
+
+.pd-unknown {
+  padding: 0 calc(var(--px) * 2);
+  min-height: calc(var(--px) * 16);
+  color: #ccc;
+}
+
+.pd-row-text {
+  flex: 1;
+}
+
+.pd-current {
+  color: var(--title-color);
+}
+
+/* 英雄窗口 */
+.pd-hero-stats {
+  display: grid;
+  grid-template-columns: 65% 1fr;
+  gap: calc(var(--px) * 2) 0;
+  margin: 0;
+}
+
+.pd-hero-stats dd {
+  margin: 0;
+}
+
+.pd-badge-shine {
+  position: relative;
+  line-height: 0;
+}
+
+/* 排行榜里打开的一局 */
+.pd-ranking {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--px) * 4);
+  min-height: calc(var(--px) * 134);
+}
+
+.pd-ranking .pd-scroll {
+  max-height: calc(var(--px) * 134);
+}
+
+.pd-ranking-stats {
+  display: grid;
+  grid-template-columns: 65% 35%;
+  margin: 0;
+}
+
+.pd-ranking-stats dd {
+  margin: 0;
+}
+
+.pd-ranking-item {
+  display: flex;
+  align-items: center;
+  gap: var(--px);
+  margin-bottom: calc(var(--px) * -3);
+}
+
+.pd-ranking-item > span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}

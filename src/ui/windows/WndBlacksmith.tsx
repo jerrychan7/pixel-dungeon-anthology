@@ -30,6 +30,7 @@ export function WndBlacksmith(props: {
           <ItemSlot
             item={props.first}
             plain
+            click="button"
             label="first item"
             onClick={() => {
               props.onPick(0);
@@ -40,6 +41,7 @@ export function WndBlacksmith(props: {
           <ItemSlot
             item={props.second}
             plain
+            click="button"
             label="second item"
             onClick={() => {
               props.onPick(1);

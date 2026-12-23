@@ -27,12 +27,74 @@ describe('设置', () => {
     expect([again.lastClass(), again.challenges(), again.intro()]).toEqual(['MAGE', 5, false]);
   });
 
+  test('声音、画面的几项：默认值同原版，存了以后读回来', () => {
+    const store = memory();
+    const settings = createSettings(store);
+    const read = (from: typeof settings) => [
+      from.scaleUp(),
+      from.zoom(),
+      from.music(),
+      from.soundFx(),
+      from.brightness(),
+    ];
+    expect(read(settings)).toEqual([true, 0, true, true, false]);
+    settings.setScaleUp(false);
+    settings.setZoom(-2);
+    settings.setMusic(false);
+    settings.setSoundFx(false);
+    settings.setBrightness(true);
+    expect(read(createSettings(store))).toEqual([false, -2, false, false, true]);
+  });
+
+  test('开关存着坏值时回到默认值', () => {
+    const store = memory();
+    for (const key of ['intro', 'scaleup', 'music', 'soundfx', 'brightness']) {
+      store.setItem(key, 'yes');
+    }
+    const settings = createSettings(store);
+    expect([
+      settings.intro(),
+      settings.scaleUp(),
+      settings.music(),
+      settings.soundFx(),
+      settings.brightness(),
+    ]).toEqual([true, true, true, true, false]);
+  });
+
+  test('存不进时读内存里那一份，不读存储里的旧值；以后存进去了就读存储', () => {
+    const store = memory();
+    store.setItem('zoom', '1');
+    let full = true;
+    const settings = createSettings({
+      getItem: store.getItem,
+      setItem: (key, value) => {
+        if (full) {
+          throw new Error('full');
+        }
+        store.setItem(key, value);
+      },
+    });
+    settings.setZoom(2);
+    expect(settings.zoom()).toBe(2);
+    full = false;
+    settings.setZoom(3);
+    store.setItem('zoom', '4');
+    expect(settings.zoom()).toBe(4);
+  });
+
+  test('没有存储时只存在内存里', () => {
+    const settings = createSettings(null);
+    settings.setMusic(false);
+    expect(settings.music()).toBe(false);
+  });
+
   test('存储用不了时不抛错', () => {
     const fail = () => {
       throw new Error('no');
     };
     const settings = createSettings({ getItem: fail, setItem: fail });
-    settings.setChallenges(3);
     expect(settings.challenges()).toBe(0);
+    settings.setChallenges(3);
+    expect(settings.challenges()).toBe(3);
   });
 });

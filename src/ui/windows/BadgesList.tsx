@@ -4,6 +4,7 @@
 import type { BadgeView } from '@logic/queries/records';
 import { For } from 'solid-js';
 import { Button } from '../widgets/Button';
+import { playClick } from '../widgets/click';
 import { ScrollList } from '../widgets/ScrollList';
 import { badgeRect } from './WndBadge';
 import './windows.css';
@@ -19,7 +20,9 @@ export function BadgesList(props: {
           {(badge) => (
             <Button
               icon={badgeRect(badge.image)}
+              silent
               onClick={() => {
+                playClick('tab');
                 props.onSelect(badge);
               }}
             >

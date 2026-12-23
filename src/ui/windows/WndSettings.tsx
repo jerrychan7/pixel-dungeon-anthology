@@ -1,0 +1,158 @@
+// 设置窗口，游戏里和标题页打开的内容不同：给了 game 是游戏里的。
+// 对应 [WndSettings.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndSettings.java#WndSettings,TXT_ZOOM_IN,TXT_ZOOM_OUT,TXT_ZOOM_DEFAULT,TXT_SCALE_UP,TXT_IMMERSIVE,TXT_MUSIC,TXT_SOUND,TXT_BRIGHTNESS,TXT_QUICKSLOT,btnZoomOut,btnZoomIn,zoom,updateEnabled)。
+// 横竖屏的按钮不移植，按窗口形状自动排版。「Immersive mode」改成浏览器的全屏，不保存：
+// 浏览器只在玩家操作时让页面进全屏。第二格快捷栏归逻辑，不进设置。
+
+import { createSignal, onSettled, Show } from 'solid-js';
+import { appSettings } from '../app-settings';
+import { music, sample } from '../audio';
+import { fitPageScale } from '../page-scale';
+import { Button } from '../widgets/Button';
+import { Checkbox } from '../widgets/Checkbox';
+import { playClick } from '../widgets/click';
+import type { SettingsGame } from './settings-game';
+import { steppedZoom, zoomButtons, zoomOffset } from './settings-state';
+import './windows.css';
+
+function Zoom(props: { game: SettingsGame }) {
+  const [zoom, setZoom] = createSignal(() => props.game.zoom());
+  const change = (value: number) => {
+    props.game.setZoom(value);
+    appSettings.setZoom(zoomOffset(value, props.game.defaultZoom()));
+    setZoom(value);
+  };
+  const step = (delta: number) => {
+    const { game } = props;
+    change(steppedZoom(game.zoom(), delta, game.minZoom(), game.maxZoom()));
+  };
+  const enabled = () => zoomButtons(zoom(), props.game.minZoom(), props.game.maxZoom());
+  return (
+    <div class="pd-zoom">
+      <Button
+        label="Zoom out"
+        disabled={!enabled().out}
+        onClick={() => {
+          step(-1);
+        }}
+      >
+        -
+      </Button>
+      <Button
+        onClick={() => {
+          change(props.game.defaultZoom());
+        }}
+      >
+        Default Zoom
+      </Button>
+      <Button
+        label="Zoom in"
+        disabled={!enabled().in}
+        onClick={() => {
+          step(1);
+        }}
+      >
+        +
+      </Button>
+    </div>
+  );
+}
+
+function TitleOptions() {
+  const [scaleUp, setScaleUp] = createSignal(appSettings.scaleUp());
+  const [fullscreen, setFullscreen] = createSignal(document.fullscreenElement !== null);
+  onSettled(() => {
+    const sync = () => {
+      setFullscreen(document.fullscreenElement !== null);
+    };
+    document.addEventListener('fullscreenchange', sync);
+    return () => {
+      document.removeEventListener('fullscreenchange', sync);
+    };
+  });
+  return (
+    <>
+      <Checkbox
+        label="Scale up UI"
+        checked={scaleUp()}
+        onChange={(on) => {
+          setScaleUp(on);
+          appSettings.setScaleUp(on);
+          fitPageScale(on);
+        }}
+      />
+      <Show when={document.fullscreenEnabled}>
+        <Checkbox
+          label="Immersive mode"
+          checked={fullscreen()}
+          onChange={(on) => {
+            const request = on
+              ? document.documentElement.requestFullscreen()
+              : document.exitFullscreen();
+            request.catch((error: unknown) => {
+              console.warn('全屏没有切换成功。', error);
+            });
+          }}
+        />
+      </Show>
+    </>
+  );
+}
+
+function GameOptions(props: { game: SettingsGame }) {
+  const [brightness, setBrightness] = createSignal(appSettings.brightness());
+  const [quickslot, setQuickslot] = createSignal(() => props.game.secondQuickslot());
+  return (
+    <>
+      <Checkbox
+        label="Brightness"
+        checked={brightness()}
+        onChange={(on) => {
+          setBrightness(on);
+          appSettings.setBrightness(on);
+          props.game.setBrightness(on);
+        }}
+      />
+      <Checkbox
+        label="Second quickslot"
+        checked={quickslot()}
+        onChange={(on) => {
+          setQuickslot(on);
+          props.game.setSecondQuickslot(on);
+        }}
+      />
+    </>
+  );
+}
+
+export function WndSettings(props: { game?: SettingsGame | undefined }) {
+  const [musicOn, setMusicOn] = createSignal(appSettings.music());
+  const [soundOn, setSoundOn] = createSignal(appSettings.soundFx());
+  return (
+    <div class="pd-settings">
+      <Show when={props.game} fallback={<TitleOptions />}>
+        {(game) => <Zoom game={game()} />}
+      </Show>
+      <Checkbox
+        label="Music"
+        checked={musicOn()}
+        onChange={(on) => {
+          setMusicOn(on);
+          appSettings.setMusic(on);
+          music.enable(on);
+        }}
+      />
+      <Checkbox
+        label="Sound FX"
+        checked={soundOn()}
+        onChange={(on) => {
+          setSoundOn(on);
+          appSettings.setSoundFx(on);
+          sample.enable(on);
+          // 原版改完以后再放一次：打开时听到这一次，关掉时只听到按下那一次。
+          playClick();
+        }}
+      />
+      <Show when={props.game}>{(game) => <GameOptions game={game()} />}</Show>
+    </div>
+  );
+}

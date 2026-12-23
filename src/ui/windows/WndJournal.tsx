@@ -1,0 +1,30 @@
+// 对应 [WndJournal.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndJournal.java#WndJournal,TXT_TITLE,ListItem,feature,depth,icon,createChildren,layout)。
+
+import { Icons } from '@content/Icons';
+import type { JournalEntry } from '@logic/queries/windows';
+import { For } from 'solid-js';
+import { Icon } from '../widgets/Icon';
+import { IconTitle } from '../widgets/IconTitle';
+import { ScrollList } from '../widgets/ScrollList';
+import './windows.css';
+
+export function WndJournal(props: { entries: readonly JournalEntry[] }) {
+  return (
+    <>
+      <IconTitle title="Journal" />
+      <ScrollList label="Journal">
+        <ul class="pd-rows">
+          <For each={props.entries}>
+            {(entry) => (
+              <li class={entry.current ? 'pd-current' : undefined}>
+                <span class="pd-row-text">{entry.text}</span>
+                {entry.depth}
+                <Icon rect={Icons.DEPTH} />
+              </li>
+            )}
+          </For>
+        </ul>
+      </ScrollList>
+    </>
+  );
+}

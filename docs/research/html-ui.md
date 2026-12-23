@@ -93,11 +93,14 @@
 
 | 现在的状态 | 做什么 | 格子是 -1 时 |
 |---|---|---|
-| 正在查看 | 结束查看，打开对应的窗口 | 结束查看，不打开窗口 |
+| 正在查看，英雄准备好了 | 结束查看，打开对应的窗口 | 结束查看，不打开窗口 |
+| 正在查看，英雄没准备好（休息、走长路、已死） | 结束查看，`cancel()`，不打开窗口 | 同左 |
 | 逻辑正在问格子 | 收起提示条，`answer(编号, { cell })` | 收起提示条，`answer(编号, null)` |
 | 都不是 | `tapCell(格子)` | `cancel()` |
 
 「正在查看」和「逻辑正在问格子」不会同时成立，因为开始其中一个就会结束另一个。
+
+查看途中英雄没准备好时，返回键和提示条的关闭按钮同样结束查看并调用 `cancel()`。原版把 `enabled` 设为英雄有没有准备好，为假时点一格走的是 `GameScene.cancel()`。[CellSelector.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/CellSelector.java#select) [GameScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/GameScene.java#update,cancel)
 
 ### 查看一格
 

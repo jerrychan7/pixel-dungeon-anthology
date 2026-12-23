@@ -30,6 +30,10 @@ export const GameQueries = {
   visibleEnemy(index: number): CharRef | null {
     return huds.visibleEnemy(index);
   },
+  /** 英雄的角色编号，和事件里的编号对得上 */
+  heroChar(): CharRef {
+    return huds.heroChar();
+  },
   quickslots(): ReturnType<typeof huds.quickslots> {
     return huds.quickslots();
   },

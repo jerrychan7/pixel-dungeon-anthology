@@ -1,0 +1,76 @@
+// 对应 [WndCatalogus.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndCatalogus.java#WndCatalogus,TXT_POTIONS,TXT_SCROLLS,TXT_TITLE,showPotions,updateList,ListItem,onClick:190-197)。
+// 打开时 frame 给 'tab-set'。认识的点开说明，不认识的点了没有反应。
+
+import type { CatalogueEntry } from '@logic/queries/windows';
+import { createSignal, For, Show } from 'solid-js';
+import { Button } from '../widgets/Button';
+import { IconTitle } from '../widgets/IconTitle';
+import { ItemIcon } from '../widgets/ItemIcon';
+import { ScrollList } from '../widgets/ScrollList';
+import { Tabs } from '../widgets/Tabs';
+import './windows.css';
+
+// 上次看的是哪一页，和原版的静态字段一样，整个程序记一份。
+let lastShown = 0;
+
+function Entry(props: { entry: CatalogueEntry; onSelect: (entry: CatalogueEntry) => void }) {
+  const icon = () => <ItemIcon look={{ image: props.entry.image, glowing: null }} />;
+  return (
+    <Show
+      when={props.entry.known}
+      fallback={
+        <span class="pd-unknown">
+          {icon()}
+          {props.entry.name}
+        </span>
+      }
+    >
+      <Button
+        onClick={() => {
+          props.onSelect(props.entry);
+        }}
+      >
+        {icon()}
+        {props.entry.name}
+      </Button>
+    </Show>
+  );
+}
+
+export function WndCatalogus(props: {
+  potions: readonly CatalogueEntry[];
+  scrolls: readonly CatalogueEntry[];
+  onSelect: (entry: CatalogueEntry) => void;
+}) {
+  const [tab, setTab] = createSignal(lastShown);
+  const list = (entries: readonly CatalogueEntry[], label: string) => (
+    <ScrollList label={label}>
+      <ul class="pd-rows">
+        <For each={entries}>
+          {(entry) => (
+            <li>
+              <Entry entry={entry} onSelect={props.onSelect} />
+            </li>
+          )}
+        </For>
+      </ul>
+    </ScrollList>
+  );
+  return (
+    <Tabs
+      label="Catalogus"
+      tabs={[{ label: 'Potions' }, { label: 'Scrolls' }]}
+      selected={tab()}
+      onSelect={(index) => {
+        lastShown = index;
+        setTab(index);
+      }}
+    >
+      <IconTitle title="Catalogus" />
+      {/* 换页时整个列表重建，滚动回到顶上。 */}
+      <Show when={tab() === 0} fallback={list(props.scrolls, 'Scrolls')}>
+        {list(props.potions, 'Potions')}
+      </Show>
+    </Tabs>
+  );
+}

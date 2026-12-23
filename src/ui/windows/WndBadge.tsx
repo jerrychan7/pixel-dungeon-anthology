@@ -1,7 +1,8 @@
-// 对应 [WndBadge.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBadge.java#WndBadge,WIDTH,MARGIN)。图标上的星光还没做。
+// 对应 [WndBadge.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBadge.java#WndBadge,WIDTH,MARGIN)。
 
 import { Assets } from '@content/Assets';
 import { gridRect } from '@content/sheets';
+import { BadgeStar } from '../pages/BadgeStar';
 import { Icon } from '../widgets/Icon';
 import './windows.css';
 
@@ -10,7 +11,10 @@ export const badgeRect = (image: number) => gridRect(Assets.BADGES, 16, image);
 export function WndBadge(props: { image: number; description: string }) {
   return (
     <div class="pd-badge">
-      <Icon rect={badgeRect(props.image)} class="pd-badge-large" />
+      <span class="pd-badge-shine">
+        <Icon rect={badgeRect(props.image)} class="pd-badge-large" />
+        <BadgeStar image={props.image} scale={2} />
+      </span>
       <p class="pd-text">{props.description}</p>
     </div>
   );

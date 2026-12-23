@@ -1,10 +1,14 @@
 // 把 game-session.ts 给的窗口数据画成窗口，和把地牢界面层接到它上面。
 // 对应 [WndBlacksmith.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBlacksmith.java#WndBlacksmith,onSelect)
 // 里两格放什么、重铸按钮能不能点的部分。
+// 查看怪物时的图对应 [WndInfoMob.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndInfoMob.java#MobTitle)。
 
 import type { JSX } from '@solidjs/web';
+import type { HeroClass } from '@logic/actors/hero/HeroClass';
 import type { ItemView } from '@logic/queries/item-view';
 import { createSignal, onSettled } from 'solid-js';
+import { appSettings } from './app-settings';
+import { fitPageScale } from './page-scale';
 import type { Session, WindowData } from './game-session';
 import { Hud } from './hud/Hud';
 import type { HudState } from './hud/hud-state';
@@ -13,10 +17,17 @@ import type { SheetSize } from './hud/mob-frame';
 import { ItemIcon } from './widgets/ItemIcon';
 import { WndBag } from './windows/WndBag';
 import { WndBlacksmith } from './windows/WndBlacksmith';
+import { WndCatalogus } from './windows/WndCatalogus';
 import { WndChallenges } from './windows/WndChallenges';
 import { WndDialog } from './windows/WndDialog';
 import { WndGame } from './windows/WndGame';
+import { WndHero } from './windows/WndHero';
+import { WndInfoCell } from './windows/WndInfoCell';
+import { WndInfoItem } from './windows/WndInfoItem';
+import { WndInfoMob } from './windows/WndInfoMob';
+import { WndInfoPlant } from './windows/WndInfoPlant';
 import { WndItem } from './windows/WndItem';
+import { WndJournal } from './windows/WndJournal';
 import { WndStory } from './windows/WndStory';
 import './widgets/widgets.css';
 
@@ -68,7 +79,78 @@ function dialog(data: DataOf<'dialog'>): JSX.Element {
   );
 }
 
+// 查看怪物的窗口也要图片大小。窗口内容的函数在页面建起来以前就交给了会话，建界面层时记下来。
+let loadedSheetSize: (name: string) => SheetSize | undefined = () => undefined;
+// 查看镜像分身时画英雄职业的图，职业同样在建界面层时记下来。
+let currentHeroClass: () => HeroClass = () => 'WARRIOR';
+
+const INFO_KINDS = [
+  'hero',
+  'catalogue',
+  'journal',
+  'cellInfo',
+  'mobInfo',
+  'plantInfo',
+  'itemInfo',
+] as const;
+
+type InfoData = DataOf<(typeof INFO_KINDS)[number]>;
+
+const isInfo = (data: WindowData): data is InfoData =>
+  INFO_KINDS.some((kind) => kind === data.kind);
+
+function infoContent(data: InfoData): WindowContent {
+  switch (data.kind) {
+    case 'hero':
+      return () => (
+        <WndHero
+          sheet={data.sheet}
+          buffs={data.buffs}
+          onCatalogue={data.onCatalogue}
+          onJournal={data.onJournal}
+        />
+      );
+    case 'catalogue':
+      return () => (
+        <WndCatalogus potions={data.potions} scrolls={data.scrolls} onSelect={data.onSelect} />
+      );
+    case 'journal':
+      return () => <WndJournal entries={data.entries} />;
+    case 'cellInfo':
+      return () => <WndInfoCell view={data.view} />;
+    case 'mobInfo':
+      return () => (
+        <WndInfoMob
+          view={data.view}
+          icon={
+            <MobPortrait
+              look={data.view.look}
+              heroClass={currentHeroClass()}
+              sheetSize={loadedSheetSize}
+            />
+          }
+        />
+      );
+    case 'plantInfo':
+      return () => (
+        <WndInfoPlant image={data.view.image} title={data.view.title} text={data.view.text} />
+      );
+    case 'itemInfo':
+      return () => (
+        <WndInfoItem
+          look={data.look}
+          title={data.title}
+          titleTone={data.titleTone}
+          text={data.text}
+        />
+      );
+  }
+}
+
 export function windowContent(data: WindowData): WindowContent {
+  if (isInfo(data)) {
+    return infoContent(data);
+  }
   switch (data.kind) {
     case 'dialog':
       return () => dialog(data);
@@ -104,6 +186,7 @@ export function windowContent(data: WindowData): WindowContent {
           alive={data.alive}
           onChallenges={data.onChallenges}
           onRestart={data.onRestart}
+          onRankings={data.onRankings}
           onMainMenu={data.onMainMenu}
           onReturn={data.onReturn}
         />
@@ -117,21 +200,31 @@ export function windowContent(data: WindowData): WindowContent {
   }
 }
 
-// 还没有的窗口和页面点了不反应。
-const notYet = () => {};
-
 export function DungeonHud(props: {
   session: Session<WindowContent>;
   hud: HudState;
   /** 已经载入的图片的大小 */
   sheetSize: (name: string) => SheetSize | undefined;
 }) {
+  loadedSheetSize = (name) => props.sheetSize(name);
+  currentHeroClass = () => props.hud.view().heroClass;
   const [prompt, setPrompt] = createSignal<string | null>(null);
   onSettled(() =>
     props.session.subscribePrompt((text) => {
       setPrompt(() => text);
     }),
   );
+  // 改了窗口大小或者转了屏幕，画面会换默认倍数，界面的像素要跟着换。
+  // 不换的话，窄屏上状态栏右边的层数、钥匙和菜单按钮会挤在一起。
+  onSettled(() => {
+    const fit = () => {
+      fitPageScale(appSettings.scaleUp());
+    };
+    window.addEventListener('resize', fit);
+    return () => {
+      window.removeEventListener('resize', fit);
+    };
+  });
   return (
     <Hud
       hud={props.hud}
@@ -140,19 +233,27 @@ export function DungeonHud(props: {
       onPromptClose={() => {
         props.session.closePrompt();
       }}
-      onHero={notYet}
+      onHero={() => {
+        props.session.openHero();
+      }}
       onMenu={() => {
         props.session.openMenu();
       }}
-      onCatalogue={notYet}
-      onExamine={notYet}
+      onCatalogue={() => {
+        props.session.openCatalogue();
+      }}
+      onExamine={() => {
+        props.session.examine();
+      }}
       onInventory={() => {
         props.session.openBag();
       }}
       onSelectQuickslot={(slot) => {
         props.session.selectQuickslot(slot);
       }}
-      portrait={(look) => <MobPortrait kind={look.kind} sheetSize={props.sheetSize} />}
+      portrait={(look) => (
+        <MobPortrait look={look} heroClass={currentHeroClass()} sheetSize={props.sheetSize} />
+      )}
       onRestart={() => {
         props.session.restart();
       }}

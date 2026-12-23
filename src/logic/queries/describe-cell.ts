@@ -37,6 +37,8 @@ export type CellView =
   | {
       readonly kind: 'terrain';
       readonly tile: number;
+      /** 本层的地砖图 */
+      readonly tiles: string | null;
       /** 水的图取自本层的水面贴图，其余地形是 null，按 tile 取地砖 */
       readonly water: string | null;
       readonly title: string;
@@ -87,6 +89,7 @@ function terrain(cell: number): CellView {
   return {
     kind: 'terrain',
     tile,
+    tiles: level.tilesTex(),
     water: tile === Terrain.WATER ? level.waterTex() : null,
     title: level.tileName(tile),
     text: text === '' ? TXT_NOTHING : text,

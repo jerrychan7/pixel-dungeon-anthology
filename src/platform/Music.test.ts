@@ -88,12 +88,26 @@ describe('Music', () => {
     expect(output.voices).toHaveLength(2);
   });
 
-  it('准备中关掉不会停，这是原版的行为', async () => {
+  it('准备中关掉，准备好以后不放；再打开时放记着的那首', async () => {
     const { output, music } = create();
     music.play('a', true);
     music.enable(false);
     await settle();
-    expect(output.voices[0]?.stopped).toBe(false);
+    expect(output.voices).toHaveLength(0);
+    music.enable(true);
+    await settle();
+    expect(output.voices.map((v) => v.data)).toEqual(['a']);
+  });
+
+  it('准备中再要同一首或再打开一次，不重新载入，音量回到满的', async () => {
+    const { output, music } = create();
+    music.play('a', true);
+    music.volume(0.4);
+    music.play('a', true);
+    music.enable(true);
+    await settle();
+    expect(output.loads).toEqual(['a']);
+    expect(output.voices.map((v) => v.volume)).toEqual([1]);
   });
 
   it('mute 忘掉记着的曲子', async () => {

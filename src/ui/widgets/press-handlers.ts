@@ -4,7 +4,12 @@ import { getOwner, onCleanup } from 'solid-js';
 import { keyAction } from './key-action';
 import { createLongPress } from './long-press';
 
-export function pressHandlers(onClick: () => void, onLongPress?: () => boolean) {
+/** onPress 在按下的那一刻调用，键盘触发的点击在点击时调用。点击声放在这里。 */
+export function pressHandlers(
+  onClick: () => void,
+  onLongPress?: () => boolean,
+  onPress?: () => void,
+) {
   const press = createLongPress({ onClick, onLongPress });
   // 按钮在长按中途被拿掉时收不到抬起事件，定时器要在这里取消。
   if (getOwner() !== null) {
@@ -15,6 +20,7 @@ export function pressHandlers(onClick: () => void, onLongPress?: () => boolean) 
   return {
     onPointerDown: (event: PointerEvent) => {
       if (event.button === 0) {
+        onPress?.();
         press.press();
       }
     },
@@ -29,6 +35,9 @@ export function pressHandlers(onClick: () => void, onLongPress?: () => boolean) 
     },
     onClick: (event: MouseEvent) => {
       // 键盘触发的 click，detail 是 0。
+      if (event.detail === 0) {
+        onPress?.();
+      }
       press.click(event.detail === 0);
     },
     onContextMenu: (event: Event) => {

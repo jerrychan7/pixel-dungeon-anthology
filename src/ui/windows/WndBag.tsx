@@ -66,6 +66,7 @@ export function WndBag(props: WndBagProps) {
                   <ItemSlot
                     item={slot.item}
                     plain
+                    click="tab"
                     disabled={!props.goldSelectable}
                     onClick={() => {
                       props.onGold();
@@ -91,6 +92,7 @@ export function WndBag(props: WndBagProps) {
                     {(item) => (
                       <ItemSlot
                         item={inBag(item(), props.view.ownerAlive)}
+                        click="tab"
                         disabled={!props.isSelectable(item().ref)}
                         onClick={() => {
                           props.onItem(item());

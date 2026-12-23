@@ -24,7 +24,7 @@
 
 ## 原版的问题
 
-- `enable(false)` 只停正在放的。音乐还在准备时关掉，准备好以后照样放出来。网页版照原样保留。[Music.java](/pd.ignore/original/PD-classes/com/watabou/noosa/audio/Music.java#enable)
+- `enable(false)` 只停正在放的。音乐还在准备时关掉，准备好以后照样放出来。网页版改掉了：曲子要先下载，等得久，关掉时连还在载入的也丢掉。[Music.java](/pd.ignore/original/PD-classes/com/watabou/noosa/audio/Music.java#enable)
 
 ## 引擎什么时候暂停和丢弃
 
@@ -34,7 +34,7 @@
 
 先按设置开关两个类，再载入声音清单。[PixelDungeon.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/PixelDungeon.java#onCreate) 进入首领层前会再要一次首领的声音，幽灵造出来时会要一次幽灵的声音，清单里本来就有，重复的被跳过。[InterlevelScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/InterlevelScene.java#create) [Ghost.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/npcs/Ghost.java#Ghost) 网页版启动时一次载入 `Assets` 里全部 `SND_` 开头的文件，不再有另外两处。
 
-设置里的两个开关默认都是开，改的时候马上生效。[PixelDungeon.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/PixelDungeon.java#music,soundFx) 网页版的设置里，音乐和音效这两个开关还没有接。
+设置里的两个开关默认都是开，改的时候马上生效。[PixelDungeon.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/PixelDungeon.java#music,soundFx) 网页版在页面入口读这两个设置，读完才开始放音乐。
 
 ## 谁放声音
 
@@ -58,7 +58,7 @@
 
 - 按下普通按钮、退出按钮、设置按钮时放点击声。[RedButton.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/RedButton.java#onTouchDown) [ExitButton.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/ExitButton.java#onTouchDown) [PrefsButton.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/PrefsButton.java#onTouchDown)
 - 点击声，左右音量 0.7、速度 1.2：标签页、背包格子、排行榜里的物品、徽章列表和徽章页。[WndTabbed.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndTabbed.java#onClick) [WndBag.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBag.java#onTouchDown) [WndRanking.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndRanking.java#onTouchDown) [BadgesList.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/BadgesList.java#onClick) [BadgesScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/BadgesScene.java#onClick)
-- 状态栏头像、铁匠的物品格、音效开关。[StatusPane.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/StatusPane.java#onClick) [WndBlacksmith.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBlacksmith.java#onTouchDown) [WndSettings.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndSettings.java#L128-L135)
+- 状态栏的菜单按钮、铁匠的物品格、音效开关。[StatusPane.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/StatusPane.java#onClick) [WndBlacksmith.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBlacksmith.java#onTouchDown) [WndSettings.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndSettings.java#L128-L135)
 - 标题页的大按钮速度 0.8；选职业页的按钮速度 1.2 或原速。[TitleScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/TitleScene.java#onTouchDown) [StartScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/StartScene.java#onTouchDown)
 - 得到徽章的横幅。[BadgeBanner.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/effects/BadgeBanner.java#show) 网页版这个横幅归界面。
 
@@ -91,5 +91,7 @@
 - 切后台时挂起整个 `AudioContext`，回来恢复，声音和音乐都停在原处。
 - 音乐整首解码后循环播放。只留着当前这一首解码后的数据。
 - 文件取不到或解码失败时在控制台留一条警告，不抛错，游戏照常。下次再要时重新取。
+- 曲子要先下载再解码。载入中关掉音乐，载完不放；载入中再要放同一首，接着用这一次载入，不重新取。原版只有同一首正在放时才不重来。
+- 地牢画面出错停下时音乐也停掉。
 
-界面里接上的部分在 `src/ui/audio.ts`：建实例，载入声音清单，接上画面的 `playSound`，把 `sound` 事件换成 `Sample.play` 的参数。标题页写好以前，主题曲在画布启动时放。
+界面里接上的部分在 `src/ui/audio.ts`：建实例，载入声音清单，接上画面的 `playSound`，把 `sound` 事件换成 `Sample.play` 的参数。页面入口调用一次，这时放主题曲；地牢场景建好时换成 `game.mp3`，回主菜单换回主题曲。点击声在 `src/ui/widgets/click.ts`。

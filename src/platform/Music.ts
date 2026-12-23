@@ -1,4 +1,6 @@
 // 对应 [Music.java](/pd.ignore/original/PD-classes/com/watabou/noosa/audio/Music.java#Music,INSTANCE,player,lastPlayed,lastLooping,enabled,play,mute,onPrepared,onError,stop,volume,isPlaying,enable,isEnabled)。
+// 有两处有意和原版不同，都在曲子还在载入时，因为网页版要先下载，等得久：关掉音乐后载完不再放；
+// 再要放同一首时不重新载入。
 // 暂停和继续在 [web-audio.ts](/src/platform/web-audio.ts)。原版的单例由创建它的一方持有。
 
 import { AudioUnsupportedError } from './audio-output';
@@ -22,8 +24,15 @@ export class Music<B> {
   }
 
   public play(name: string | null, looping: boolean): void {
-    if (this.isPlaying() && this.lastPlayed === name) {
-      return;
+    if (this.player !== null && this.lastPlayed === name) {
+      if (this.player.voice !== null) {
+        return;
+      }
+      if (this.lastLooping === looping) {
+        // 还在载入的这一首接着用，音量和新建的一样是满的。
+        this.player.volume = 1;
+        return;
+      }
     }
     this.stop();
     this.lastPlayed = name;
@@ -95,10 +104,10 @@ export class Music<B> {
 
   public enable(value: boolean): void {
     this.enabled = value;
-    // 还在准备时关掉不会停，这是原版的行为。
-    if (this.isPlaying() && !value) {
+    // 原版只停正在放的，还在准备的会照样放出来。这里连准备中的也丢掉。
+    if (!value) {
       this.stop();
-    } else if (!this.isPlaying() && value) {
+    } else if (!this.isPlaying()) {
       this.play(this.lastPlayed, this.lastLooping);
     }
   }

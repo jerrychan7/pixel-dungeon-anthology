@@ -5,6 +5,7 @@
 import type { SheetRect } from '@content/sheets';
 import type { JSX } from '@solidjs/web';
 import { createUniqueId, For, Show } from 'solid-js';
+import { playClick } from './click';
 import { Icon } from './Icon';
 import { nextTab } from './tab-keys';
 
@@ -29,6 +30,7 @@ export function Tabs(props: {
       return;
     }
     event.preventDefault();
+    playClick('tab');
     props.onSelect(next);
     list?.querySelectorAll('button')[next]?.focus();
   };
@@ -67,6 +69,7 @@ export function Tabs(props: {
               tabindex={index() === props.selected ? 0 : -1}
               onClick={() => {
                 if (index() !== props.selected) {
+                  playClick('tab');
                   props.onSelect(index());
                 }
               }}

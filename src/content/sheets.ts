@@ -20,6 +20,22 @@ export const SHEET_SIZES: Readonly<Record<string, readonly [width: number, heigh
   [Assets.ITEMS]: [128, 256],
   [Assets.BUFFS_SMALL]: [128, 16],
   [Assets.AVATARS]: [128, 32],
+  [Assets.DASHBOARD]: [128, 32],
+  [Assets.FIREBALL]: [128, 32],
+  [Assets.LOCKED]: [16, 16],
+  [Assets.SPECKS]: [128, 8],
+  [Assets.BUFFS_LARGE]: [256, 32],
+  [Assets.PLANTS]: [128, 16],
+  [Assets.TILES_SEWERS]: [256, 64],
+  [Assets.TILES_PRISON]: [256, 64],
+  [Assets.TILES_CAVES]: [256, 64],
+  [Assets.TILES_CITY]: [256, 64],
+  [Assets.TILES_HALLS]: [256, 64],
+  [Assets.WATER_SEWERS]: [32, 32],
+  [Assets.WATER_PRISON]: [32, 32],
+  [Assets.WATER_CAVES]: [32, 32],
+  [Assets.WATER_CITY]: [32, 32],
+  [Assets.WATER_HALLS]: [32, 32],
 };
 
 // 一张图按固定大小排成格子，从左到右、从上到下编号。

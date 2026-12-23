@@ -6,6 +6,7 @@ import type { HudView } from '@logic/queries/hud';
 import type { JSX } from '@solidjs/web';
 import { For, Show } from 'solid-js';
 import { assetUrl } from '../widgets/assets';
+import { playClick } from '../widgets/click';
 import { avatarFrame, portrait, ratio } from './hud-data';
 import { HudSprite } from './hud-sprite';
 import './hud.css';
@@ -65,7 +66,16 @@ export function StatusPane(props: {
         type="button"
         class="pd-menu"
         aria-label="Menu"
-        onClick={() => {
+        onPointerDown={(event) => {
+          if (event.button === 0) {
+            playClick();
+          }
+        }}
+        onClick={(event) => {
+          // 键盘触发的点击没有按下这一步。
+          if (event.detail === 0) {
+            playClick();
+          }
           props.onMenu();
         }}
       >

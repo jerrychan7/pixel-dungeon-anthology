@@ -28,7 +28,7 @@ describe('声音的接线', () => {
     play.mockRestore();
   });
 
-  it('开始时载入清单、放主题曲、接上画面的出口；停止时撤掉', () => {
+  it('开始时放主题曲、接上画面的出口，画出第一帧后载入清单；停止时撤掉', () => {
     const load = vi.spyOn(sample, 'load').mockResolvedValue();
     const play = vi.spyOn(sample, 'play').mockImplementation(() => {});
     const reset = vi.spyOn(sample, 'reset');
@@ -44,7 +44,10 @@ describe('声音的接线', () => {
     });
 
     // oxlint-disable-next-line typescript/no-unsafe-type-assertion, eslint-js/no-restricted-syntax -- Node 里没有页面，只用到监听事件的部分。
-    const stop = startAudio(target as unknown as Window, page as unknown as Document);
+    const stop = startAudio(target as unknown as Window, page as unknown as Document, {
+      music: () => true,
+      soundFx: () => true,
+    });
     expect(load).not.toHaveBeenCalled();
     frames.shift()?.();
     frames.shift()?.();

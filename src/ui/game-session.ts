@@ -4,16 +4,27 @@
 // [WndBag.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBag.java#lastBag,lastMode,seedPouch)、
 // [WndBlacksmith.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBlacksmith.java#WndBlacksmith)、
 // [WndGame.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndGame.java#WndGame)。
+// 点格子算什么在 cell-selection.ts，英雄、图鉴、日志簿、查看的窗口在 info-windows.ts。
 
 import { CHAPTERS } from '@content/story-texts';
 import type { HeroClass } from '@logic/actors/hero/HeroClass';
-import type { GameEvent, ItemRef, QuestionId } from '@logic/GameEvent';
+import type { GameEvent, ItemLook, ItemRef, QuestionId } from '@logic/GameEvent';
 import type { GameInput } from '@logic/GameInput';
 import type { GameQueries } from '@logic/GameQueries';
 import type { Answer, BagMode, Question } from '@logic/questions';
-import type { ItemDetails, ItemView } from '@logic/queries/item-view';
-import type { BagKind, BagsView } from '@logic/queries/windows';
+import type { CellView } from '@logic/queries/describe-cell';
+import type { BuffView } from '@logic/queries/hud';
+import type { ItemDetails, ItemView, TitleTone } from '@logic/queries/item-view';
+import type {
+  BagKind,
+  BagsView,
+  CatalogueEntry,
+  HeroSheetView,
+  JournalEntry,
+} from '@logic/queries/windows';
 import { type Key, Keys } from '@platform/Keys';
+import { createCellSelection } from './cell-selection';
+import { createInfoWindows, type InfoDeps } from './info-windows';
 import { bagWindowWidth } from './windows/bag-layout';
 import { WindowStack, type WindowSpec } from './windows/window-stack';
 
@@ -59,22 +70,49 @@ export type WindowData =
       readonly alive: boolean;
       readonly onChallenges: () => void;
       readonly onRestart: () => void;
+      readonly onRankings: () => void;
       readonly onMainMenu: () => void;
       readonly onReturn: () => void;
     }
   | { readonly kind: 'challenges'; readonly checked: number }
   | { readonly kind: 'message'; readonly text: string }
-  | { readonly kind: 'story'; readonly text: string; readonly onClose: () => void };
+  | { readonly kind: 'story'; readonly text: string; readonly onClose: () => void }
+  | {
+      readonly kind: 'hero';
+      readonly sheet: HeroSheetView;
+      readonly buffs: readonly BuffView[];
+      readonly onCatalogue: () => void;
+      readonly onJournal: () => void;
+    }
+  | {
+      readonly kind: 'catalogue';
+      readonly potions: readonly CatalogueEntry[];
+      readonly scrolls: readonly CatalogueEntry[];
+      readonly onSelect: (entry: CatalogueEntry) => void;
+    }
+  | { readonly kind: 'journal'; readonly entries: readonly JournalEntry[] }
+  | { readonly kind: 'cellInfo'; readonly view: Extract<CellView, { readonly kind: 'terrain' }> }
+  | { readonly kind: 'mobInfo'; readonly view: Extract<CellView, { readonly kind: 'mob' }> }
+  | { readonly kind: 'plantInfo'; readonly view: Extract<CellView, { readonly kind: 'plant' }> }
+  | {
+      readonly kind: 'itemInfo';
+      readonly look: ItemLook;
+      readonly title: string;
+      readonly titleTone: TitleTone;
+      readonly text: string;
+    };
 
 export interface SessionDeps<C> {
-  readonly queries: Pick<
-    typeof GameQueries,
-    'bags' | 'itemDetails' | 'isSelectable' | 'verifyReforge' | 'hud' | 'currentGame'
-  >;
+  readonly queries: InfoDeps<C>['queries'] &
+    Pick<
+      typeof GameQueries,
+      'bags' | 'itemDetails' | 'isSelectable' | 'verifyReforge' | 'hud' | 'currentGame' | 'heroChar'
+    >;
   /** 离开地牢：回选职业页，或者用同一个职业和挑战重新开一局 */
   readonly exit: (
     to:
       | { readonly kind: 'menu' }
+      | { readonly kind: 'rankings' }
       | { readonly kind: 'restart'; readonly heroClass: HeroClass; readonly challenges: number },
   ) => void;
   readonly input: Pick<GameInput, 'answer' | 'cancel' | 'tapCell' | 'useItem' | 'setQuickslot'>;
@@ -189,6 +227,9 @@ function createMenu<C>(stack: WindowStack<C>, deps: SessionDeps<C>) {
         open('Challenges', { kind: 'challenges', checked: game.challenges });
       }),
       onRestart: then(restart),
+      onRankings: then(() => {
+        deps.exit({ kind: 'rankings' });
+      }),
       onMainMenu: then(() => {
         deps.exit({ kind: 'menu' });
       }),
@@ -238,18 +279,10 @@ export function createSession<C>(deps: SessionDeps<C>) {
   const stack = new WindowStack<C>((question, given) => {
     input.answer(question, given);
   });
-  const promptListeners = new Set<(prompt: string | null) => void>();
-  let cellQuestion: { readonly id: QuestionId; readonly prompt: string } | null = null;
-
-  const setCellQuestion = (next: typeof cellQuestion): void => {
-    cellQuestion = next;
-    for (const listener of promptListeners) {
-      listener(next?.prompt ?? null);
-    }
-  };
-
+  const selection = createCellSelection(input, () => queries.hud().ready);
   const bagSpec = createBagSpec(deps);
   const menu = createMenu(stack, deps);
+  const info = createInfoWindows(stack, deps);
 
   const open = (label: string, data: WindowData): number =>
     stack.open({ label, content: deps.content(data) });
@@ -269,17 +302,8 @@ export function createSession<C>(deps: SessionDeps<C>) {
     );
   };
 
-  // 打开别的窗口以前，正在问的格子先回答「没选」。notify 途中不能调这个。
-  const dropCellQuestion = (): void => {
-    if (cellQuestion !== null) {
-      const { id } = cellQuestion;
-      setCellQuestion(null);
-      input.answer(id, null);
-    }
-  };
-
   const openBag = (bag?: BagKind): void => {
-    dropCellQuestion();
+    selection.drop();
     let bagKey = 0;
     // 动作按钮和长按都要先收起窗口，再用物品：用的过程中可能接着开新窗口。
     const use = (ref: ItemRef, action: string): void => {
@@ -325,19 +349,20 @@ export function createSession<C>(deps: SessionDeps<C>) {
   };
 
   const openMenu = (): void => {
-    dropCellQuestion();
+    selection.drop();
     menu.show();
   };
 
   // 换层和离开地牢时用：收起全部窗口和提示，都不回答。
   const reset = (): void => {
     stack.clear();
-    setCellQuestion(null);
+    selection.clear();
   };
 
   const ask = (question: Question): void => {
+    selection.question();
     if (question.kind === 'cell') {
-      setCellQuestion({ id: question.id, prompt: question.prompt });
+      selection.ask(question.id, question.prompt);
     } else if (question.kind === 'dialog') {
       stack.ask(question, (resolve) => ({
         label: question.title || question.text,
@@ -372,18 +397,10 @@ export function createSession<C>(deps: SessionDeps<C>) {
     restart: menu.restart,
     reset,
 
-    subscribePrompt(listener: (prompt: string | null) => void): () => void {
-      promptListeners.add(listener);
-      listener(cellQuestion?.prompt ?? null);
-      return () => {
-        promptListeners.delete(listener);
-      };
-    },
+    subscribePrompt: selection.subscribe,
 
     withdraw(question: QuestionId): void {
-      if (cellQuestion?.id === question) {
-        setCellQuestion(null);
-      } else {
+      if (!selection.withdraw(question)) {
         stack.withdraw(question);
       }
     },
@@ -394,21 +411,30 @@ export function createSession<C>(deps: SessionDeps<C>) {
       if (stack.top !== null) {
         return;
       }
-      if (cellQuestion === null) {
+      const use = selection.pick(cell);
+      if (use === 'none') {
         input.tapCell(cell);
-        return;
+      } else if (use === 'examine' && cell !== -1) {
+        info.examine(cell);
       }
-      const { id } = cellQuestion;
-      setCellQuestion(null);
-      input.answer(id, cell === -1 ? null : { cell });
     },
 
-    closePrompt(): void {
-      input.cancel();
+    closePrompt: selection.close,
+
+    openHero(): void {
+      selection.drop();
+      info.hero();
     },
+
+    openCatalogue(): void {
+      selection.drop();
+      info.catalogue();
+    },
+
+    examine: selection.examine,
 
     selectQuickslot(slot: 1 | 2): void {
-      dropCellQuestion();
+      selection.drop();
       pickItem('quickslot', QUICKSLOT_TITLE, (item) => {
         input.setQuickslot(slot, item.ref);
       });
@@ -432,8 +458,8 @@ export function createSession<C>(deps: SessionDeps<C>) {
         return;
       }
       if (key.code === Keys.BACK) {
-        // 没有可以取消的事时开菜单。
-        if (!input.cancel()) {
+        // 正在查看时先结束查看；没有可以取消的事时开菜单。
+        if (!selection.back()) {
           openMenu();
         }
       } else if (queries.hud().ready) {
@@ -445,6 +471,11 @@ export function createSession<C>(deps: SessionDeps<C>) {
     handle(event: GameEvent): void {
       if (event.kind === 'leave') {
         reset();
+      } else if (event.kind === 'idle') {
+        // 英雄准备好了，放弃查看。
+        if (event.char === queries.heroChar()) {
+          selection.stopExamine();
+        }
       } else if (event.kind === 'bagOpened') {
         const bag = queries.bags().bags.find((one) => one.ref === event.bag);
         if (bag !== undefined) {

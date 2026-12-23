@@ -1,10 +1,15 @@
-// 声音在应用里接上的地方：建出声音和音乐两个实例，载入声音清单，接上画面放声音的出口。
+// 声音在应用里接上的地方：建出声音和音乐两个实例，按设置开关，载入声音清单，接上画面放声音的出口，
+// 各场景换背景音乐。
 // 对应 [PixelDungeon.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/PixelDungeon.java#onCreate)
-// 里载入声音的部分。
+// 里开关和载入声音的部分，以及
+// [TitleScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/TitleScene.java#create)、
+// [GameScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/GameScene.java#create)、
+// [SurfaceScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/SurfaceScene.java#create) 里放音乐的部分。
 
 import { Assets } from '@content/Assets';
 import type { GameEvent } from '@logic/GameEvent';
 import { Music } from '@platform/Music';
+import type { Settings } from '@platform/Settings';
 import { Sample } from '@platform/Sample';
 import { WebAudioOutput } from '@platform/web-audio';
 import { renderRandom } from '@render/render-random';
@@ -44,17 +49,38 @@ export function playSoundEvent(event: Extract<GameEvent, { kind: 'sound' }>): vo
   );
 }
 
-/** 返回停止的函数。第一帧画出来以后才载入声音文件，不让它和画面抢。 */
-export function startAudio(target: Window, page: Document): () => void {
+const SCENE_MUSIC = {
+  /** 标题页、排行榜页、徽章页。选职业页和介绍接着放上一页的。 */
+  title: Assets.THEME,
+  game: Assets.TUNE,
+  surface: Assets.HAPPY,
+} as const;
+
+/** 进一个场景时调用。这首正在放时不从头放，还在载入时不重新载入。 */
+export function playSceneMusic(scene: keyof typeof SCENE_MUSIC): void {
+  music.play(SCENE_MUSIC[scene], true);
+  music.volume(1);
+}
+
+/**
+ * 页面启动时调用一次，返回停止的函数。先按设置开关两样声音，再放标题页的音乐；
+ * 短声音的文件等第一帧画出来以后才载入，不和画面抢。
+ */
+export function startAudio(
+  target: Window,
+  page: Document,
+  settings: Pick<Settings, 'music' | 'soundFx'>,
+): () => void {
+  music.enable(settings.music());
+  sample.enable(settings.soundFx());
   const stopListening = output.listen(target, page);
   setSoundPlayer((name, left, right, rate) => {
     sample.play(name, left, right, rate);
   });
+  playSceneMusic('title');
   let loading = 0;
   const load = () => {
     void sample.load(...soundNames());
-    // 标题页写好以后由标题页放主题曲。
-    music.play(Assets.THEME, true);
   };
   // 第二次回调时第一帧已经画出来了。
   loading = target.requestAnimationFrame(() => {

@@ -1,17 +1,30 @@
-// 玩家的设置，存在浏览器里。读写出错（浏览器禁止存储、空间满了）时当作没有存过，不让游戏停下。
+// 玩家的设置，存在浏览器里。读写出错（浏览器禁止存储、空间满了）时不让游戏停下：
+// 读不出来当作没有存过；存不进去的值留在内存里，刷新页面以前照样读得到。
 // 对应 [PixelDungeon.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/PixelDungeon.java#lastClass,challenges,intro)
-// 和 [Preferences.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Preferences.java#KEY_LAST_CLASS,KEY_CHALLENGES,KEY_INTRO,getInt,getBoolean,getString,put)。
-// 别的设置项还没有页面用到。上次的职业存职业名，不存序号。
+// 另有同一个文件里的 scaleUp、zoom、music、soundFx、brightness 这几对读写方法，这里只管存取，生效由改设置的界面调用。
+// 和 [Preferences.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Preferences.java#KEY_LAST_CLASS,KEY_CHALLENGES,KEY_INTRO,KEY_SCALE_UP,KEY_ZOOM,KEY_MUSIC,KEY_SOUND_FX,KEY_BRIGHTNESS,getInt,getBoolean,getString,put)。
+// 上次的职业存职业名，不存序号。
 
 type Store = Pick<Storage, 'getItem' | 'setItem'>;
 
 const LAST_CLASS = 'last_class';
 const CHALLENGES = 'challenges';
 const INTRO = 'intro';
+const SCALE_UP = 'scaleup';
+const ZOOM = 'zoom';
+const MUSIC = 'music';
+const SOUND_FX = 'soundfx';
+const BRIGHTNESS = 'brightness';
 
-/** store 是 null 时什么也存不下。 */
+/** store 是 null 时只存在内存里。 */
 export function createSettings(store: Store | null) {
+  // 没能写进 store 的值。
+  const unsaved = new Map<string, string>();
   const get = (key: string): string | null => {
+    const kept = unsaved.get(key);
+    if (kept !== undefined) {
+      return kept;
+    }
     try {
       return store?.getItem(key) ?? null;
     } catch {
@@ -20,10 +33,24 @@ export function createSettings(store: Store | null) {
   };
   const put = (key: string, value: string): void => {
     try {
-      store?.setItem(key, value);
+      if (store !== null) {
+        store.setItem(key, value);
+        unsaved.delete(key);
+        return;
+      }
     } catch {
-      // 存不下时这一项下次回到默认值。
+      // 下面留在内存里。
     }
+    unsaved.set(key, value);
+  };
+  // 没存过，或者存的既不是 'true' 也不是 'false' 时，是默认值。
+  const flag = (key: string, fallback: boolean): boolean => {
+    const value = get(key);
+    return value === 'true' || value === 'false' ? value === 'true' : fallback;
+  };
+  const integer = (key: string): number => {
+    const value = Number(get(key));
+    return Number.isInteger(value) ? value : 0;
   };
   return {
     /** 没存过时是 null。 */
@@ -31,17 +58,37 @@ export function createSettings(store: Store | null) {
     setLastClass: (heroClass: string): void => {
       put(LAST_CLASS, heroClass);
     },
-    challenges: (): number => {
-      const value = Number(get(CHALLENGES));
-      return Number.isInteger(value) ? value : 0;
-    },
+    challenges: (): number => integer(CHALLENGES),
     setChallenges: (value: number): void => {
       put(CHALLENGES, String(value));
     },
     /** 下一次开新局要不要先看介绍。 */
-    intro: (): boolean => get(INTRO) !== 'false',
+    intro: (): boolean => flag(INTRO, true),
     setIntro: (value: boolean): void => {
       put(INTRO, String(value));
+    },
+    /** 放大界面。 */
+    scaleUp: (): boolean => flag(SCALE_UP, true),
+    setScaleUp: (value: boolean): void => {
+      put(SCALE_UP, String(value));
+    },
+    /** 地牢的缩放倍数和默认倍数的差。 */
+    zoom: (): number => integer(ZOOM),
+    setZoom: (value: number): void => {
+      put(ZOOM, String(value));
+    },
+    music: (): boolean => flag(MUSIC, true),
+    setMusic: (value: boolean): void => {
+      put(MUSIC, String(value));
+    },
+    soundFx: (): boolean => flag(SOUND_FX, true),
+    setSoundFx: (value: boolean): void => {
+      put(SOUND_FX, String(value));
+    },
+    /** 地牢的高亮模式。 */
+    brightness: (): boolean => flag(BRIGHTNESS, false),
+    setBrightness: (value: boolean): void => {
+      put(BRIGHTNESS, String(value));
     },
   };
 }

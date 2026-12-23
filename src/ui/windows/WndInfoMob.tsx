@@ -1,0 +1,22 @@
+// 对应 [WndInfoMob.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndInfoMob.java#WndInfoMob,desc,MobTitle,image,name,health,buffs,layout)。
+
+import type { JSX } from '@solidjs/web';
+import type { CellView } from '@logic/queries/describe-cell';
+import { BuffIndicator } from '../hud/BuffIndicator';
+import { HighlightedText } from '../widgets/HighlightedText';
+import { IconTitle } from '../widgets/IconTitle';
+import './windows.css';
+
+export function WndInfoMob(props: {
+  view: Extract<CellView, { readonly kind: 'mob' }>;
+  /** 怪物的图，由打开窗口的地方画好 */
+  icon: JSX.Element;
+}) {
+  return (
+    <>
+      <IconTitle icon={props.icon} title={props.view.title} health={props.view.health} />
+      <BuffIndicator buffs={props.view.buffs} />
+      <HighlightedText text={props.view.text} />
+    </>
+  );
+}

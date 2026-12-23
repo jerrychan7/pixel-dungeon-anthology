@@ -1,9 +1,10 @@
 // 对应 [RedButton.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/RedButton.java#RedButton,bg,text:32-32,icon:33-33,createChildren,layout,onTouchDown,onTouchUp,enable,text:87-91,textColor,icon:97-106)。
-// 按下变亮、不能点时文字变淡写在 widgets.css。点击声还没有接。
+// 按下变亮、不能点时文字变淡写在 widgets.css。按下时放点击声。
 
 import type { SheetRect } from '@content/sheets';
 import type { JSX } from '@solidjs/web';
 import { Show } from 'solid-js';
+import { playClick } from './click';
 import { Icon } from './Icon';
 import { pressHandlers } from './press-handlers';
 
@@ -17,6 +18,8 @@ export interface ButtonProps {
   readonly label?: string;
   readonly tone?: 'highlighted' | undefined;
   readonly autofocus?: boolean;
+  /** 不放默认的点击声，原版不是 RedButton 的部件用 */
+  readonly silent?: boolean;
   readonly children?: JSX.Element;
 }
 
@@ -27,6 +30,11 @@ export function Button(props: ButtonProps) {
     },
     // 按钮有没有长按在建出来时就定了。
     props.onLongPress === undefined ? undefined : () => props.onLongPress?.() ?? false,
+    () => {
+      if (props.disabled !== true && props.silent !== true) {
+        playClick();
+      }
+    },
   );
   return (
     <button

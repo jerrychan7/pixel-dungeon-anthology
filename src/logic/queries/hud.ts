@@ -119,6 +119,10 @@ export function heroBuffs(): BuffView[] {
   return buffsOfChar(Dungeon.hero);
 }
 
+export function heroChar(): CharRef {
+  return Dungeon.hero.sprite.ref;
+}
+
 export function adjacentEnemies(): EnemyView[] {
   const { hero } = Dungeon;
   const found: EnemyView[] = [];
