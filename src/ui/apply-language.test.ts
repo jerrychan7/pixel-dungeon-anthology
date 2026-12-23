@@ -85,4 +85,9 @@ test('按语言补句末标点，已经有标点的不补', () => {
   expect(sentence('你现在有了力量药水')).toBe('你现在有了力量药水。');
   expect(sentence('你漂浮到了空中！')).toBe('你漂浮到了空中！');
   expect(sentence('You float into the air!')).toBe('You float into the air!');
+  useLanguage('ar', {}, root);
+  for (const ending of ['؟', '،', '؛', '۔', '.', '.\u2069', '؟\u2069\u2069']) {
+    expect(sentence(`علاج${ending}`)).toBe(`علاج${ending}`);
+  }
+  expect(sentence('\u2068علاج\u2069')).toBe('\u2068علاج\u2069.');
 });

@@ -11,6 +11,7 @@ import {
   type TranslationSources,
   capitalizeShown,
   upperShown,
+  isolateSuffixes,
 } from './i18n';
 
 const en = {
@@ -218,4 +219,27 @@ test('给玩家看的大写按当前语言转，英文和首字母带重音的�
   setLanguage('en');
   expect(both()).toEqual(['IKSIR', 'Iksir']);
   expect(capitalizeShown('')).toBe('');
+});
+
+test('从右往左的语言里退回英文的整句加隔离符，名字不加；句首大写越过隔离符', () => {
+  const t = translator('test/rtl', {
+    Item: { name: 'potion', done: 'You are healed.\n\n{name} is gone!', title: 'Healing' },
+  });
+  setLanguage('ar');
+  expect(t('Item.name')).toBe('potion');
+  expect(t('Item.title')).toBe('Healing');
+  expect(t('Item.done', { name: 'x' })).toBe(
+    '\u2068You are healed.\u2069\n\n\u2068x is gone!\u2069',
+  );
+  expect(capitalizeShown('\u2068potion\u2069 x')).toBe('\u2068Potion\u2069 x');
+  setLanguage('de');
+  expect(t('Item.done', { name: 'x' })).toBe('You are healed.\n\nx is gone!');
+  setLanguage('en');
+});
+
+test('物品名后面的强化等级、数量、力量要求各自固定从左往右', () => {
+  expect(isolateSuffixes('חרב +1 :11')).toBe('חרב \u2066+1\u2069 \u2066:11\u2069');
+  expect(isolateSuffixes('Dart x5 :10?')).toBe('Dart \u2066x5\u2069 \u2066:10?\u2069');
+  expect(isolateSuffixes('level 3')).toBe('level 3');
+  expect(isolateSuffixes('+1')).toBe('+1');
 });

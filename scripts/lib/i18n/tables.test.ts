@@ -20,6 +20,7 @@ import {
   typingProblems,
   duplicateNames,
   exceptedName,
+  mirroredSymbols,
 } from './tables.ts';
 import { hasTranslations, readUpstream, translationProblems } from './translations.ts';
 
@@ -249,4 +250,28 @@ test('外观名按给的键查；记了例外的同名只放过那种语言的�
     exceptedName('fr', same, excepts),
     exceptedName('de', [...same, 'Potion.colors.gold'], excepts),
   ]).toEqual([true, false, false]);
+});
+
+test('从右往左的语言里，紧挨参数、会错位的符号报出来', () => {
+  const table = {
+    plus: '+{n}',
+    percent: '{n}%',
+    slash: '{n}/{m}',
+    colon: ':{n}',
+    range: '{n}-{m}',
+    after: '{n}- x',
+    isolated: 'x \u2066+{n}\u2069',
+    label: '{name}: x',
+    prefix: 'ה-{item}',
+    spaced: '{n} - {m}',
+  };
+  expect(mirroredSymbols(table, 'he')).toEqual([
+    'plus',
+    'percent',
+    'slash',
+    'colon',
+    'range',
+    'after',
+  ]);
+  expect(mirroredSymbols(table, 'de')).toEqual([]);
 });

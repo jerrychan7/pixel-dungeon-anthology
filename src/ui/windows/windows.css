@@ -295,3 +295,8 @@
   padding-block: calc(var(--px) * 2);
   margin-block: calc(var(--px) * -2);
 }
+
+/* 故事是黑字写在羊皮纸上，系统字体补的描边换成纸的颜色。 */
+[dir='rtl'] .pd-story {
+  -webkit-text-stroke-color: rgb(196 186 158);
+}

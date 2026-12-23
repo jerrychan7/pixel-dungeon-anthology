@@ -26,6 +26,7 @@ import {
   layoutProblems,
   leaves,
   missingForms,
+  mirroredSymbols,
   missingKeys,
   sameAsEnglish,
   scopeOf,
@@ -142,6 +143,9 @@ for (const dir of i18nDirs(root)) {
         : []),
       ...emptyKeys(en, translation).map((key) => `空的译文 ${key}`),
       ...typingProblems(en, translation, code),
+      ...mirroredSymbols(translation, code).map(
+        (key) => `${key} 里紧挨参数的符号会错位，把符号和参数一起写在 U+2066、U+2069 中间`,
+      ),
       ...(code === 'zh-Hans' || code === 'zh-Hant'
         ? leaves(translation).flatMap(([key, text]) =>
             punctuationProblems(scopeOf(dir), key, text).map(

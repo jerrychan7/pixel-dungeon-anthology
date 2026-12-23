@@ -58,6 +58,14 @@ const NAME_PARAMS: ReadonlySet<string> = new Set([
 // 物品名后面的强化等级、数量和力量要求。
 const ITEM_SUFFIX = /(?:[+-]\d+)?(?: x\d+)?(?: :\d+\??)?$/;
 
+/**
+ * 从右往左时物品名后面的 +1、x5、:11 各自固定从左往右排，不然显示成 1+、5x、11:。
+ * 名字可能是拼好的整个物品名（不经过 t），也可能是填进句子的参数。
+ */
+export function isolateSuffixes(text: string): string {
+  return text.replaceAll(/(?<= )(?:[+-]\d+|x\d+|:\d+\??)(?= |$)/g, '\u2066$&\u2069');
+}
+
 /** 找不到对应的英文时原样返回。 */
 function englishName(text: string): string {
   const suffix = ITEM_SUFFIX.exec(text)?.[0] ?? '';
@@ -102,6 +110,11 @@ export function capitalizeShown(text: string): string {
   // 没有名字可显示时原样返回；Utils.capitalize 遇空串会抛错。
   if (text === '') {
     return text;
+  }
+  // 从右往左的语言里开头可能是隔离符，要大写的是它后面的字。
+  const isolates = /^[\u2066-\u2068]+/.exec(text)?.[0] ?? '';
+  if (isolates !== '') {
+    return isolates + capitalizeShown(text.slice(isolates.length));
   }
   if (current === 'nl' && text.startsWith('ij')) {
     return `IJ${text.slice(2)}`;
@@ -338,8 +351,31 @@ function fill(key: string, text: string, params: Values, isolate: boolean): stri
     if (value === undefined) {
       throw new RangeError(`t：「${key}」缺参数 ${name}。`);
     }
-    return isolate ? `\u2068${value}\u2069` : String(value);
+    return isolate ? `\u2068${isolateSuffixes(String(value))}\u2069` : String(value);
   });
+}
+
+// 整句以句末标点结尾。后面可能跟着引号或括号。
+const SENTENCE_END = /[.!?…]["'”)\]]*$/;
+
+/**
+ * 从右往左的语言里退回英文的整句，每一行两边加隔离符：拼在译文旁边时，它的句末标点仍在
+ * 英文的右端。名字和词不加，它们还要拿来拼别的句子。
+ */
+function isolateLines(text: string): string {
+  return text
+    .split('\n')
+    .map((line) => (SENTENCE_END.test(line) ? `\u2068${line}\u2069` : line))
+    .join('\n');
+}
+
+/** 退回英文或查漏用的语言里，交出去的样子。 */
+function fallback(filled: string): string {
+  // 记号用方括号：画布的位图字体里有它，飘字不会抛错。
+  if (current === 'test') {
+    return `[[${filled}]]`;
+  }
+  return current !== 'en' && LANGUAGES[current].direction === 'rtl' ? isolateLines(filled) : filled;
 }
 
 /** scope 是这个词条目录从 src/ 起、不带 /i18n 的路径，译文按它查。 */
@@ -370,7 +406,6 @@ export function translator<const E extends object>(
       throw new RangeError(`t：没有「${key}」这条文字。`);
     }
     const filled = fill(key, english, current === 'test' ? params : englishParams(params), false);
-    // 记号用方括号：画布的位图字体里有它，飘字不会抛错。
-    return current === 'test' ? `[[${filled}]]` : filled;
+    return fallback(filled);
   };
 }

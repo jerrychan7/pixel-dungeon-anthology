@@ -649,3 +649,11 @@
 [dir='rtl'] .pd-about-text p {
   unicode-bidi: plaintext;
 }
+
+/* 阿拉伯语、希伯来语的行高大一些，最小的手机竖屏上选职业页会多出一两像素的滚动条，间距收小一点。 */
+@media (orientation: portrait) {
+  :root:lang(ar) .pd-start,
+  :root:lang(he) .pd-start {
+    gap: calc(var(--px) * 5);
+  }
+}

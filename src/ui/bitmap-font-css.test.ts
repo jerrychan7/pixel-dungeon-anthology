@@ -71,3 +71,19 @@ test('要用像素字体的语言换掉正文字号，角上的数字照旧用�
 test.each(['en', 'test', 'ar', 'he'])('%s 只用原版字体', (code) => {
   expect(written(3, 2, code).get('--font-9')).toMatch(/pd-font/);
 });
+
+test('阿拉伯语、希伯来语行高加到字号的 1.5 倍，角上的数字不变', () => {
+  const [en, ar, he] = ['en', 'ar', 'he'].map((code) => written(3, 2, code));
+  const sizes = (font: string | undefined) =>
+    /^([\d.]+)px\/([\d.]+)px/
+      .exec(font ?? '')
+      ?.slice(1)
+      .map(Number) ?? [];
+  for (const name of ['--font-6', '--font-7', '--font-8', '--font-9']) {
+    const [size = 0, line = 0] = sizes(ar?.get(name));
+    expect(size).toBe(sizes(en?.get(name))[0]);
+    expect(line).toBeGreaterThanOrEqual(size * 1.5);
+    expect(he?.get(name)).toBe(ar?.get(name));
+  }
+  expect(ar?.get('--font-1x')).toBe(en?.get('--font-1x'));
+});

@@ -27,7 +27,8 @@ export function sentence(text: string): string {
     /\p{Script=Han}|\p{Script=Hiragana}|\p{Script=Katakana}/u.test(text)
       ? '。'
       : '.';
-  return capitalizeShown(text) + (/[.,;?! 。，！？；…”“»」』]$/.test(text) ? '' : stop);
+  // ؟ ، ؛ ۔ 是阿拉伯语的问号、逗号、分号、句号。从右往左的语言里标点后面可能还有隔离符。
+  return capitalizeShown(text) + (/[.,;?! 。，！？；…”“»」』؟،؛۔]\u2069*$/.test(text) ? '' : stop);
 }
 
 // ” 和 … 别的语言也用来收尾，只有跟在中文、日文的字和标点后面时才不加空格。

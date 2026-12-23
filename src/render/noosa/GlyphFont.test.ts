@@ -39,6 +39,9 @@ test('画过的字不再画，下一个字排在右边', () => {
 test('整段画的字体一段文字是一块；快放满时说出来', () => {
   const whole = new GlyphFont(10, rasterize, true);
   expect(whole.pieces('שלום')).toEqual(['שלום']);
+  // 整段画时隔离符交给浏览器，逐字贴图时去掉。
+  expect(whole.pieces('\u2068a\u2069+1')).toEqual(['\u2068a\u2069+1']);
+  expect(font.pieces('\u2068a\u2069b')).toEqual(['a', 'b']);
   expect(whole.tracking).toBe(0);
   expect(font.pieces('ab')).toEqual(['a', 'b']);
   const wide = new GlyphFont(

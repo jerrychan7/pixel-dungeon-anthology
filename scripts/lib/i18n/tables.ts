@@ -326,3 +326,30 @@ export function javaMismatches(root: string, en: unknown, sources: unknown): str
     return found === null ? [] : [`${key}：${found}`];
   });
 }
+
+// 紧挨着参数、从右往左排时会换到另一边的符号。t 只把参数本身隔离起来，写在词条里的这些
+// 符号不在里面。前后挨着字母的连字号是前缀（希伯来语的 ה-{item}），不算。
+const MOVES = [
+  /(?<![\p{L}\p{M}])[+-]\{\w+\}/u,
+  /\{\w+\}[+-](?![\p{L}{])/u,
+  /\{\w+\}%|%\{\w+\}/u,
+  /\{\w+\}\/|\/\{\w+\}/u,
+  /:\{\w+\}/u,
+  /\{\w+\}-\{\w+\}/u,
+];
+
+/**
+ * 从右往左的语言里，紧挨参数的 + - : / % 会错位的键。整段写在 LRI（U+2066）和 PDI（U+2069）
+ * 中间的不算。别的语言返回空。
+ */
+export function mirroredSymbols(translation: unknown, code: LanguageCode): string[] {
+  if (LANGUAGES[code].direction !== 'rtl') {
+    return [];
+  }
+  return leaves(translation)
+    .filter(([, text]) => {
+      const loose = text.replaceAll(/\u2066[^\u2069]*\u2069/g, ' ');
+      return MOVES.some((pattern) => pattern.test(loose));
+    })
+    .map(([key]) => key);
+}
