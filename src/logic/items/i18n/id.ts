@@ -6,7 +6,7 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   Item: {
-    packFull: 'Ranselmu terlalu penuh untuk {item}',
+    packFull: 'Tas punggungmu terlalu penuh untuk {item}',
     throwPrompt: 'Pilih arah lemparan',
     broken: '{item} milikmu rusak karena terlalu sering dipakai.',
     goingToBreak: '{item} milikmu akan segera rusak karena terlalu sering dipakai.',
@@ -52,7 +52,7 @@ export default {
     one: 'Satu koin emas. {hint}',
   },
   Heap: {
-    mimic: 'Ini mimik!',
+    mimic: 'Ini adalah mimik!',
   },
   Honeypot: {
     name: 'pot madu',
@@ -77,7 +77,7 @@ export default {
     ok: 'Ya, aku mau beralih',
     maybeLater: 'Mungkin nanti',
     remasteryName: 'Buku Penguasaan Ulang',
-    name: 'Buku Penguasaan',
+    name: 'Buku tentang Penguasaan',
     info: 'Buku bersampul kulit usang ini tidak begitu tebal, tetapi entah mengapa kamu merasa bisa belajar banyak darinya. Ingat, membacanya mungkin memerlukan waktu.',
     chosen: 'Kamu telah memilih jalan {way}!',
   },
@@ -93,18 +93,18 @@ export default {
     forSpeed: 'Untuk kecepatan',
     forAccuracy: 'Untuk akurasi',
     cancel: 'Tidak jadi',
-    name: 'batu pemberat',
+    name: 'pemberat',
     info: 'Dengan batu pemberat, kamu bisa menyeimbangkan senjata jarak dekatmu untuk menambah kecepatan atau akurasinya.',
   },
   Trade: {
-    sale: 'DIJUAL: {item} - {price} emas',
-    buy: 'Beli: {price} emas',
-    sell: 'Jual: {price} emas',
-    sellOne: 'Jual 1: {price} emas',
-    sellAll: 'Jual semua: {price} emas',
+    sale: 'DIJUAL: {item} - {price}g',
+    buy: 'Beli dengan harga {price}g',
+    sell: 'Jual untuk {price}g',
+    sellOne: 'Jual 1 untuk {price}g',
+    sellAll: 'Jual semua untuk {price}g',
     cancel: 'Tidak jadi',
-    sold: 'Kamu menjual {item} seharga {price} emas',
-    bought: 'Kamu membeli {item} seharga {price} emas',
+    sold: 'Kamu telah menjual {item} milikmu seharga {price}g',
+    bought: 'Kamu telah membeli {item} seharga {price}g',
     selectItem: 'Pilih barang untuk dijual',
   },
 } satisfies Translation<typeof en, 'id'>;

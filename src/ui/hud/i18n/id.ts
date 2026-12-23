@@ -11,7 +11,7 @@ export default {
     wait: 'Tunggu',
     search: 'Cari',
     examine: 'Periksa',
-    inventory: 'Tas',
+    inventory: 'Perlengkapan',
   },
   QuickSlot: {
     selectItem: 'Pilih barang untuk slot cepat',

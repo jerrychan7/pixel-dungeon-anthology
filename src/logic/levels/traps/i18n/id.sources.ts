@@ -5,19 +5,19 @@ import type { en } from './en';
 
 export default {
   'AlarmTrap.trigger': {
-    from: ['shattered', 'levels.traps.alarmtrap.alarm'],
+    from: ['remixed', 'AlarmTrap_Desc'],
     edits: [
       [
-        'menimbulkan suara kencang yang menggema di seluruh terungku!',
-        'mengeluarkan bunyi nyaring yang bergema di seluruh dungeon!',
+        'Perangkap itu mengeluarkan suara menusuk yang bergema di seluruh dungeons ini!',
+        'Jebakan itu mengeluarkan bunyi nyaring yang bergema di seluruh dungeon!',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '术语统一',
   },
   'LightningTrap.name': ['remixed', 'LightningTrap_Name'],
   'LightningTrap.onDeath': {
     from: ['remixed', 'LightningTrap_Desc'],
     edits: [['Anda tersambar hingga terbunuh oleh', 'Kamu terbunuh oleh sengatan']],
-    reason: '对照英文订正并统一术语',
+    reason: '称呼统一成 kamu、aku',
   },
 } satisfies TranslationSources<typeof en>;

@@ -31,8 +31,8 @@ export default {
   ScrollOfIdentify: {
     name: 'Gulungan Identifikasi',
     title: 'Pilih barang untuk diidentifikasi',
-    itIs: 'Ini {item}',
-    info: 'Mengungkap semua rahasia sebuah barang secara permanen.',
+    itIs: 'Ini adalah {item}',
+    info: 'Secara permanen mengungkapkan semua rahasia dari satu item.',
   },
   ScrollOfLullaby: {
     name: 'Gulungan Nina Bobo',
@@ -42,7 +42,7 @@ export default {
     info: 'Melodi yang menenangkan akan membuat semua makhluk dalam bidang pandangmu tertidur lelap, memberimu kesempatan untuk kabur atau menyerang mereka secara mendadak.',
   },
   ScrollOfMagicMapping: {
-    layout: 'Kamu kini mengetahui denah lantai ini.',
+    layout: 'Kamu sekarang mengetahui tata letak lantai.',
     name: 'Gulungan Pemetaan Sihir',
     info: 'Saat gulungan ini dibaca, gambaran sebening kristal terukir di ingatanmu, memberitahumu denah lantai dengan tepat dan mengungkap semua rahasia tersembunyi. Letak barang dan makhluk tetap tidak diketahui.',
   },
@@ -56,16 +56,16 @@ export default {
   },
   ScrollOfRecharging: {
     name: 'Gulungan Isi Ulang',
-    nothing: 'gelombang energi mengalir di ranselmu, tetapi tidak terjadi apa-apa',
+    nothing: 'gelombang energi mengalir di tas punggungmu, tetapi tidak terjadi apa-apa',
     info: 'Daya sihir mentah yang terikat dalam perkamen ini, saat dilepaskan, akan mengisi penuh semua tongkat milik pembacanya.',
     charged: {
-      other: 'gelombang energi mengalir di ranselmu dan mengisi ulang tongkatmu',
+      other: 'gelombang energi mengalir di tas punggungmu dan mengisi ulang tongkatmu',
     },
   },
   ScrollOfRemoveCurse: {
-    cleansed: 'Ranselmu bersinar dengan cahaya penyuci, dan energi jahat pun buyar.',
-    notCleansed: 'Ranselmu bersinar dengan cahaya penyuci, tetapi tidak terjadi apa-apa.',
-    name: 'Gulungan Hapus Kutukan',
+    cleansed: 'Tas punggungmu bersinar dengan cahaya penyuci, dan energi jahat pun buyar.',
+    notCleansed: 'Tas punggungmu bersinar dengan cahaya penyuci, tetapi tidak terjadi apa-apa.',
+    name: 'Gulungan Penghapus Kutukan',
     info: 'Mantra pada gulungan ini langsung melucuti sihir jahat apa pun yang menghalangi pembaca melepaskan senjata, zirah, cincin, dan barang bawaannya.',
   },
   ScrollOfTeleportation: {

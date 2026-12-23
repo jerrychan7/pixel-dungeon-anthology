@@ -7,7 +7,7 @@ import type { Translation } from '@shared/i18n';
 export default {
   Hero: {
     name: 'kamu',
-    levelUp: 'level naik!',
+    levelUp: 'naik level!',
     catchFire: 'Kamu terbakar!',
     paralysed: 'Kamu lumpuh!',
     poisoned: 'Kamu keracunan!',
@@ -16,13 +16,13 @@ export default {
     weakened: 'Kamu merasa lemah!',
     blinded: 'Kamu dibutakan!',
     furious: 'Kamu menjadi sangat marah!',
-    furiousStatus: 'murka',
+    furiousStatus: 'sangat marah',
     charmed: 'Kamu terpesona!',
     crippled: 'Kamu pincang!',
     bleeding: 'Kamu berdarah!',
     spinning: 'Semuanya berputar di sekelilingmu!',
     leave: 'Orang tidak bisa begitu saja meninggalkan Pixel Dungeon.',
-    somethingElse: 'Ada sesuatu yang lain di sini',
+    somethingElse: 'Ada sesuatu lagi di sini',
     lockedChest: 'Peti ini terkunci dan kamu tidak punya kunci yang cocok',
     lockedDoor: 'Kamu tidak punya kunci yang cocok',
     noticed: 'Kamu menyadari sesuatu',
@@ -48,17 +48,17 @@ export default {
     mage: 'penyihir',
     magePerk1:
       'Penyihir memulai dengan Tongkat Misil Sihir yang unik. Tongkat ini nantinya bisa "dilucuti sihirnya" untuk meningkatkan tongkat lain.',
-    magePerk2: 'Penyihir mengisi ulang tongkat lebih cepat.',
+    magePerk2: 'Penyihir mengisi ulang tongkat mereka lebih cepat.',
     magePerk3: 'Saat dimakan, makanan apa pun mengembalikan 1 muatan ke semua tongkat di tas.',
     magePerk4: 'Penyihir bisa memakai tongkat sebagai senjata jarak dekat.',
     magePerk5: 'Gulungan Identifikasi sudah teridentifikasi sejak awal.',
-    rogue: 'penjahat',
-    roguePerk1: 'Penjahat memulai dengan Cincin Bayangan+1.',
-    roguePerk2: 'Penjahat mengenali jenis cincin saat memakainya.',
+    rogue: 'pengembara',
+    roguePerk1: 'Pengembara memulai dengan Cincin Bayangan+1.',
+    roguePerk2: 'Pengembara mengenali jenis cincin saat memakainya.',
     roguePerk3:
-      'Penjahat mahir memakai zirah ringan dan lebih gesit menghindar saat mengenakannya.',
-    roguePerk4: 'Penjahat mahir menemukan pintu dan jebakan tersembunyi.',
-    roguePerk5: 'Penjahat bisa bertahan lebih lama tanpa makan.',
+      'Pengembara mahir memakai zirah ringan dan lebih gesit menghindar saat mengenakannya.',
+    roguePerk4: 'Pengembara mahir menemukan pintu dan jebakan tersembunyi.',
+    roguePerk5: 'Pengembara bisa bertahan lebih lama tanpa makan.',
     roguePerk6: 'Gulungan Pemetaan Sihir sudah teridentifikasi sejak awal.',
     huntress: 'pemburu',
     huntressPerk1: 'Pemburu memulai dengan 15 poin HP.',
@@ -73,15 +73,15 @@ export default {
     gladiator: 'gladiator',
     gladiatorDesc:
       'Serangan yang berhasil dengan senjata jarak dekat membuat _Gladiator_ bisa memulai kombo; setiap pukulan berikutnya yang kena menimbulkan kerusakan lebih besar.',
-    berserker: 'pengamuk',
+    berserker: 'berserker',
     berserkerDesc:
-      'Saat terluka parah, _Pengamuk_ memasuki keadaan murka liar yang sangat menaikkan kerusakan serangannya.',
-    warlock: 'warlock',
+      'Saat terluka parah, _Berserker_ memasuki keadaan murka liar yang sangat menaikkan kerusakan serangannya.',
+    warlock: 'dukun',
     warlockDesc:
-      'Setelah membunuh musuh, _Warlock_ menyerap jiwanya. Jiwa itu menyembuhkan lukanya dan menghilangkan rasa laparnya.',
-    battlemage: 'penyihir tempur',
+      'Setelah membunuh musuh, _Dukun_ menyerap jiwanya. Jiwa itu menyembuhkan lukanya dan menghilangkan rasa laparnya.',
+    battlemage: 'penyihir tarung',
     battlemageDesc:
-      'Saat bertarung dengan tongkat di tangan, _Penyihir Tempur_ menimbulkan kerusakan tambahan sesuai jumlah muatan yang tersisa. Setiap pukulan yang kena mengembalikan 1 muatan ke tongkat itu.',
+      'Saat bertarung dengan tongkat di tangan, _Penyihir Tarung_ menimbulkan kerusakan tambahan sesuai jumlah muatan yang tersisa. Setiap pukulan yang kena mengembalikan 1 muatan ke tongkat itu.',
     assassin: 'pembunuh',
     assassinDesc:
       'Saat melakukan serangan mendadak, _Pembunuh_ menimbulkan kerusakan tambahan pada sasarannya.',
@@ -96,6 +96,6 @@ export default {
       'Ikatan kuat dengan kekuatan alam membuat _Penjaga_ mampu mengumpulkan tetesan embun dan benih dari tanaman. Selain itu, menginjak rumput tinggi memberi mereka buff zirah sementara.',
   },
   Backpack: {
-    name: 'ransel',
+    name: 'tas punggung',
   },
 } satisfies Translation<typeof en, 'id'>;

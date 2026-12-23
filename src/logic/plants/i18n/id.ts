@@ -21,8 +21,8 @@ export default {
     name: 'Zirah herbal',
   },
   Fadeleaf: {
-    name: 'Daun pudar',
-    desc: 'Menyentuh daun pudar akan memindahkan makhluk apa pun ke tempat acak di lantai ini.',
+    name: 'Daun hilang',
+    desc: 'Menyentuh daun hilang akan memindahkan makhluk apa pun ke tempat acak di lantai ini.',
   },
   Firebloom: {
     name: 'Bunga api',
@@ -38,12 +38,12 @@ export default {
     roar: 'Benih itu mengeluarkan raungan yang bergema di seluruh dungeon!',
   },
   Sorrowmoss: {
-    name: 'Lumut duka',
-    desc: 'Lumut duka adalah bunga (bukan lumut) dengan kelopak setajam silet yang berlapis racun mematikan.',
+    name: 'Lumut kesedihan',
+    desc: 'Lumut kesedihan adalah bunga (bukan lumut) dengan kelopak setajam silet yang berlapis racun mematikan.',
   },
   Sungrass: {
-    name: 'Rumput surya',
-    desc: 'Rumput surya terkenal karena getahnya berkhasiat menyembuhkan.',
+    name: 'Rumput matahari',
+    desc: 'Rumput matahari terkenal karena getahnya berkhasiat menyembuhkan.',
   },
   SungrassHealth: {
     name: 'Penyembuhan herbal',

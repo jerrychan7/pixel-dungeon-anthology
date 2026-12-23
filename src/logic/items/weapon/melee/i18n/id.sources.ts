@@ -13,7 +13,7 @@ export default {
         '{name} ini adalah senjata jarak dekat tingkat {tier} yang sudah ditingkatkan.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '占位符语序订正',
   },
   'MeleeWeapon.intro.degraded': {
     from: ['remixed', 'MeleeWeapon_Info1a'],
@@ -23,7 +23,7 @@ export default {
         '{name} ini adalah senjata jarak dekat tingkat {tier} yang mutunya menurun.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '占位符语序订正',
   },
   'MeleeWeapon.intro.broken': {
     from: ['remixed', 'MeleeWeapon_Info1a'],
@@ -33,12 +33,12 @@ export default {
         '{name} ini adalah senjata jarak dekat tingkat {tier} yang rusak.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '占位符语序订正',
   },
   'MeleeWeapon.damage': {
     from: ['remixed', 'MeleeWeapon_Info2a'],
     edits: [['Serangan biasanya %d poin tiap', 'Kerusakan rata-ratanya {damage} poin per']],
-    reason: '对照英文订正并统一术语',
+    reason: '来源把“平均”说成“通常”',
   },
   'MeleeWeapon.typicalDamage': {
     from: ['remixed', 'MeleeWeapon_Info2b'],
@@ -48,52 +48,60 @@ export default {
         'Kerusakan rata-rata senjata jenis ini {damage} poin per pukulan dan biasanya membutuhkan {str} poin Kekuatan.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '来源把“平均”说成“通常”',
   },
   'MeleeWeapon.tooHeavy': {
     from: ['shattered', 'items.weapon.melee.meleeweapon.probably_too_heavy'],
     edits: [['Mungkin senjata ini', 'Senjata ini mungkin']],
-    reason: '对照英文订正并统一术语',
+    reason: 'fairly 漏译或译反',
   },
   'MeleeWeapon.balance.fast': {
     from: ['shattered', 'items.weapon.melee.scimitar.stats_desc'],
     edits: [],
-    reason: '首尾空白照英文',
+    reason: '大小写、标点照英文',
   },
   'MeleeWeapon.balance.slow': {
     from: ['shattered', 'items.weapon.melee.battleaxe.stats_desc'],
     edits: [['lumayan akurat.', 'agak lambat.']],
-    reason: '对照英文订正并统一术语',
+    reason: 'fairly 漏译或译反',
   },
   'MeleeWeapon.balance.accurate': {
     from: ['shattered', 'items.weapon.melee.battleaxe.stats_desc'],
     edits: [],
-    reason: '首尾空白照英文',
+    reason: '大小写、标点照英文',
   },
-  'MeleeWeapon.balance.inaccurate': { own: '自译，未经母语者审校' },
+  'MeleeWeapon.balance.inaccurate': {
+    from: ['shattered', 'items.weapon.melee.sickle.stats_desc'],
+    edits: [['ini adalah senjata yang tidak akurat', 'Senjata ini agak kurang akurat.']],
+    reason: '漏了 rather',
+  },
   'MeleeWeapon.balance.fastAccurate': {
     from: ['shattered', 'items.weapon.melee.battleaxe.stats_desc'],
     edits: [['lumayan', 'agak cepat dan']],
-    reason: '对照英文订正并统一术语',
+    reason: 'fairly 漏译或译反',
   },
   'MeleeWeapon.balance.fastInaccurate': { own: '自译，未经母语者审校' },
   'MeleeWeapon.balance.slowAccurate': {
     from: ['shattered', 'items.weapon.melee.battleaxe.stats_desc'],
     edits: [['lumayan', 'agak lambat tetapi']],
-    reason: '对照英文订正并统一术语',
+    reason: 'fairly 漏译或译反',
   },
   'MeleeWeapon.balance.slowInaccurate': { own: '自译，未经母语者审校' },
   'MeleeWeapon.balancedSpeed': {
     from: ['remixed', 'MeleeWeapon_Info4a'],
     edits: [['Ini telah diseimbangkan untuk membuatnya', 'Senjata ini sudah diseimbangkan agar']],
-    reason: '对照英文订正并统一术语',
+    reason: 'fairly 漏译或译反',
   },
   'MeleeWeapon.balancedAccuracy': {
     from: ['remixed', 'MeleeWeapon_Info4b'],
     edits: [['Ini telah diseimbangkan untuk membuatnya', 'Senjata ini sudah diseimbangkan agar']],
-    reason: '对照英文订正并统一术语',
+    reason: 'fairly 漏译或译反',
   },
-  'MeleeWeapon.enchanted': { own: '自译，未经母语者审校' },
+  'MeleeWeapon.enchanted': {
+    from: ['remixed', 'MeleeWeapon_Info5'],
+    edits: [['disihir', 'disihir.']],
+    reason: '大小写、标点照英文',
+  },
   'MeleeWeapon.encumbered': {
     from: ['remixed', 'MeleeWeapon_Info6a'],
     edits: [
@@ -102,7 +110,7 @@ export default {
         'Kekuatanmu kurang, akurasi dan kecepatan seranganmu dengan {name} ini',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '漏了命中，占位符句子改顺',
   },
   'MeleeWeapon.strong': {
     from: ['remixed', 'MeleeWeapon_Info6b'],
@@ -112,9 +120,13 @@ export default {
         'Kekuatanmu berlebih, kerusakan seranganmu dengan {name} ini',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '称呼统一成 kamu、aku',
   },
-  'MeleeWeapon.held': { own: '自译，未经母语者审校' },
+  'MeleeWeapon.held': {
+    from: ['remixed', 'MissileWeapon_Info4'],
+    edits: [['Anda memegang %s', 'Kamu memegang {name}']],
+    reason: '称呼统一成 kamu、aku',
+  },
   'MeleeWeapon.heldCursed': {
     from: ['remixed', 'MeleeWeapon_Info7b'],
     edits: [
@@ -123,7 +135,7 @@ export default {
         'Kamu menggenggam {name}, siap dipakai, dan karena terkutuk, kamu tidak berdaya melepaskannya.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '称呼统一成 kamu、aku',
   },
   'MeleeWeapon.lurking': {
     from: ['remixed', 'MeleeWeapon_Info7c'],
@@ -133,14 +145,14 @@ export default {
         'Kamu bisa merasakan sihir jahat bersembunyi di dalam {name}.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '称呼统一成 kamu、aku',
   },
   'BattleAxe.name': {
-    from: ['shattered', 'items.weapon.melee.battleaxe.name'],
-    edits: [['tarung', 'perang']],
-    reason: '对照英文订正并统一术语',
+    from: ['remixed', 'BattleAxe_Name'],
+    edits: [],
+    reason: '英文只差大小写标点时取这一条，译文照抄',
   },
-  'BattleAxe.info': { own: '自译，未经母语者审校' },
+  'BattleAxe.info': ['remixed', 'BattleAxe_Info'],
   'Dagger.name': ['shattered', 'items.weapon.melee.dagger.name'],
   'Dagger.info': {
     from: ['remixed', 'Dagger_Info'],
@@ -150,23 +162,35 @@ export default {
         'Belati besi sederhana dengan gagang kayu yang sudah aus.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '武器说明直译不通或有错字（timah 是锡）',
   },
   'Glaive.name': ['shattered', 'items.weapon.melee.glaive.name'],
   'Glaive.info': {
     from: ['remixed', 'Glaive_Info'],
     edits: [['Sebatang tongkat dengan mata', 'Senjata bergalah dengan bilah']],
-    reason: '对照英文订正并统一术语',
+    reason: '武器说明直译不通或有错字（timah 是锡）',
   },
-  'Knuckles.name': { own: '自译，未经母语者审校' },
+  'Knuckles.name': {
+    from: ['remixed', 'Knuckles_Name'],
+    edits: [['knuckle', 'buku jari besi']],
+    reason: 'keling 单用是对印度裔的蔑称，改为直白说法',
+  },
   'Knuckles.info': {
     from: ['remixed', 'Knuckles_Info'],
     edits: [['berbentuk untuk muat di lipatan', 'yang dibentuk agar pas di buku-buku']],
-    reason: '对照英文订正并统一术语',
+    reason: '武器说明直译不通或有错字（timah 是锡）',
   },
   'Longsword.name': ['shattered', 'items.weapon.melee.longsword.name'],
-  'Longsword.info': { own: '自译，未经母语者审校' },
-  'Mace.name': { own: '自译，未经母语者审校' },
+  'Longsword.info': {
+    from: ['remixed', 'Longsword_Info'],
+    edits: [['meletakan', 'meletakkan']],
+    reason: '武器说明直译不通或有错字（timah 是锡）',
+  },
+  'Mace.name': {
+    from: ['remixed', 'Mace_Name'],
+    edits: [],
+    reason: '英文只差大小写标点时取这一条，译文照抄',
+  },
   'Mace.info': {
     from: ['remixed', 'Mace_Info'],
     edits: [
@@ -175,15 +199,17 @@ export default {
         'Kepala besi senjata ini menimbulkan kerusakan yang',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '武器说明直译不通或有错字（timah 是锡）',
   },
-  'Quarterstaff.name': { own: '自译，未经母语者审校' },
+  'Quarterstaff.name': {
+    from: ['remixed', 'Quarterstaff_Name'],
+    edits: [['tongkat kuat', 'toya']],
+    reason: '来源的 tongkat kuat 不是 quarterstaff',
+  },
   'Quarterstaff.info': {
-    from: ['shattered', 'items.weapon.melee.quarterstaff.desc'],
-    edits: [
-      ['kayu keras, diakhiri dengan sebongkah', 'dari kayu keras yang kedua ujungnya berlapis'],
-    ],
-    reason: '对照英文订正并统一术语',
+    from: ['remixed', 'Quarterstaff_Info'],
+    edits: [['yang kuat, ujungnya ditutupi', 'keras yang kedua ujungnya berlapis']],
+    reason: '武器说明直译不通或有错字（timah 是锡）',
   },
   'ShortSword.selectWeapon': ['remixed', 'ShortSword_Select'],
   'ShortSword.reforged': {
@@ -194,12 +220,12 @@ export default {
         'kamu menempa ulang pedang pendek untuk meningkatkan {item} milikmu',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '称呼统一成 kamu、aku',
   },
   'ShortSword.notBoomerang': {
     from: ['remixed', 'ShortSword_NotBoomerang'],
     edits: [['Anda tidak dapat meningkatkan sebuah', 'kamu tidak bisa meningkatkan']],
-    reason: '对照英文订正并统一术语',
+    reason: '称呼统一成 kamu、aku',
   },
   'ShortSword.name': ['remixed', 'ShortSword_Name'],
   'ShortSword.info': {
@@ -210,13 +236,13 @@ export default {
         'Memang cukup pendek, hanya beberapa inci lebih panjang daripada belati.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '武器说明直译不通或有错字（timah 是锡）',
   },
   'Spear.name': ['shattered', 'items.weapon.melee.spear.name'],
   'Spear.info': {
     from: ['shattered', 'items.weapon.melee.spear.desc'],
     edits: [['Kayu panjang', 'Batang kayu']],
-    reason: '对照英文订正并统一术语',
+    reason: '武器说明直译不通或有错字（timah 是锡）',
   },
   'Sword.name': ['shattered', 'items.weapon.melee.sword.name'],
   'Sword.info': {
@@ -227,7 +253,7 @@ export default {
         'Bilah baja setajam silet ini berkilau',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '武器说明直译不通或有错字（timah 是锡）',
   },
   'WarHammer.name': ['shattered', 'items.weapon.melee.warhammer.name'],
   'WarHammer.info': {
@@ -235,9 +261,9 @@ export default {
     edits: [
       [
         'dapat bertahan dari serangan meremukan kumpulan timah dan baja tinggi ini, tapi hanya petualang terkuat yang dapat menggunakan ini dengan efektif.',
-        'sanggup menahan hantaman remuk dari gumpalan timah dan baja yang menjulang ini, tetapi hanya petualang terkuat yang bisa memakainya dengan baik.',
+        'sanggup menahan hantaman remuk dari gumpalan timbal dan baja yang menjulang ini, tetapi hanya petualang terkuat yang bisa memakainya dengan baik.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '武器说明直译不通或有错字（timah 是锡）',
   },
 } satisfies TranslationSources<typeof en>;

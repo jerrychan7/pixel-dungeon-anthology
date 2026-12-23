@@ -13,7 +13,7 @@ export default {
   },
   Bleeding: {
     name: 'Berdarah',
-    death: 'Kamu mati kehabisan darah...',
+    death: 'Kamu berdarah sampai mati...',
   },
   Blindness: {
     name: 'Buta',
@@ -27,7 +27,7 @@ export default {
     name: 'Terpesona',
   },
   Combo: {
-    hit: 'Kombo {count} pukulan!',
+    hit: '{count} kali kombo',
     name: 'Kombo',
   },
   Cripple: {
@@ -37,7 +37,7 @@ export default {
     name: 'Membeku',
   },
   Fury: {
-    name: 'Murka',
+    name: 'Kemarahan',
   },
   GasesImmunity: {
     name: 'Kebal gas',
@@ -56,14 +56,14 @@ export default {
     name: 'Melayang',
   },
   Light: {
-    name: 'Bercahaya',
+    name: 'Diterangi Cahaya',
   },
   MindVision: {
-    name: 'Penglihatan batin',
+    name: 'Penglihatan pikiran',
   },
   Ooze: {
     killed: '{name} membunuhmu...',
-    name: 'Lendir korosif',
+    name: 'Cairan kaustik',
   },
   Paralysis: {
     name: 'Lumpuh',
@@ -76,7 +76,7 @@ export default {
     name: 'Buta karena amarah',
   },
   Roots: {
-    name: 'Terjerat',
+    name: 'Berakar',
   },
   Shadows: {
     name: 'Menyatu dengan bayangan',

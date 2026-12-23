@@ -28,18 +28,18 @@ export default {
     },
     balancedSpeed: 'Senjata ini sudah diseimbangkan agar lebih cepat. ',
     balancedAccuracy: 'Senjata ini sudah diseimbangkan agar lebih akurat. ',
-    enchanted: 'Benda ini disihir.',
+    enchanted: 'Ini telah disihir.',
     encumbered:
       '\n\nKarena Kekuatanmu kurang, akurasi dan kecepatan seranganmu dengan {name} ini berkurang.',
     strong: '\n\nKarena Kekuatanmu berlebih, kerusakan seranganmu dengan {name} ini bertambah.',
-    held: '\n\nKamu menggenggam {name}, siap dipakai.',
+    held: '\n\nKamu memegang {name} dengan siap.',
     heldCursed:
       '\n\nKamu menggenggam {name}, siap dipakai, dan karena terkutuk, kamu tidak berdaya melepaskannya.',
     lurking: '\n\nKamu bisa merasakan sihir jahat bersembunyi di dalam {name}.',
   },
   BattleAxe: {
     name: 'kapak perang',
-    info: 'Kepala baja raksasa kapak perang ini membuat setiap ayunannya sangat berbobot.',
+    info: 'Ujung baja besar dari kapak perang ini memberikan berat yang banyak dari tiap serangan.',
   },
   Dagger: {
     name: 'belati',
@@ -50,12 +50,12 @@ export default {
     info: 'Senjata bergalah dengan bilah pedang di ujungnya.',
   },
   Knuckles: {
-    name: 'keling tinju',
+    name: 'buku jari besi',
     info: 'Sepotong besi yang dibentuk agar pas di buku-buku jari.',
   },
   Longsword: {
     name: 'pedang panjang',
-    info: 'Bilah menjulang ini menimbulkan kerusakan berat karena bobotnya ikut tertumpah dalam setiap tebasan.',
+    info: 'Pedang panjang ini menyebabkan serangan berat dengan meletakkan bebannya di tiap sabetan.',
   },
   Mace: {
     name: 'gada',
@@ -82,6 +82,6 @@ export default {
   },
   WarHammer: {
     name: 'palu perang',
-    info: 'Hanya sedikit makhluk yang sanggup menahan hantaman remuk dari gumpalan timah dan baja yang menjulang ini, tetapi hanya petualang terkuat yang bisa memakainya dengan baik.',
+    info: 'Hanya sedikit makhluk yang sanggup menahan hantaman remuk dari gumpalan timbal dan baja yang menjulang ini, tetapi hanya petualang terkuat yang bisa memakainya dengan baik.',
   },
 } satisfies Translation<typeof en, 'id'>;

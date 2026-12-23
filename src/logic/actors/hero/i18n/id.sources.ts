@@ -5,7 +5,11 @@ import type { en } from './en';
 
 export default {
   'Hero.name': ['shattered', 'actors.hero.hero.name'],
-  'Hero.levelUp': { own: '自译，未经母语者审校' },
+  'Hero.levelUp': {
+    from: ['remixed', 'Hero_LevelUp'],
+    edits: [],
+    reason: '英文只差大小写标点时取这一条，译文照抄',
+  },
   'Hero.catchFire': ['shattered', 'actors.buffs.burning.heromsg'],
   'Hero.paralysed': ['shattered', 'actors.buffs.paralysis.heromsg'],
   'Hero.poisoned': ['shattered', 'actors.buffs.poison.heromsg'],
@@ -14,14 +18,14 @@ export default {
   'Hero.weakened': ['shattered', 'actors.buffs.weakness.heromsg'],
   'Hero.blinded': ['shattered', 'actors.buffs.blindness.heromsg'],
   'Hero.furious': ['shattered', 'actors.buffs.fury.heromsg'],
-  'Hero.furiousStatus': { own: '自译，未经母语者审校' },
+  'Hero.furiousStatus': ['shattered', 'actors.buffs.fury.name'],
   'Hero.charmed': ['shattered', 'actors.buffs.charm.heromsg'],
   'Hero.crippled': ['shattered', 'actors.buffs.cripple.heromsg'],
   'Hero.bleeding': ['shattered', 'actors.buffs.bleeding.heromsg'],
   'Hero.spinning': {
     from: ['remixed', 'Hero_StaVertigo'],
     edits: [['sekeliling Anda!', 'sekelilingmu!']],
-    reason: '对照英文订正并统一术语',
+    reason: '称呼统一成 kamu、aku',
   },
   'Hero.leave': {
     from: ['remixed', 'Hero_Leave'],
@@ -31,32 +35,28 @@ export default {
         'Orang tidak bisa begitu saja meninggalkan Pixel',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '来源写的是它自己的游戏名',
   },
-  'Hero.somethingElse': {
-    from: ['remixed', 'Hero_SomethingElse'],
-    edits: [['lagi', 'yang lain']],
-    reason: '对照英文订正并统一术语',
-  },
+  'Hero.somethingElse': ['remixed', 'Hero_SomethingElse'],
   'Hero.lockedChest': {
     from: ['remixed', 'Hero_LockedChest'],
     edits: [['anda', 'kamu']],
-    reason: '对照英文订正并统一术语',
+    reason: '称呼统一成 kamu、aku',
   },
   'Hero.lockedDoor': {
-    from: ['shattered', 'actors.hero.hero.locked_door'],
-    edits: [['memiliki kunci yang cocok.', 'punya kunci yang cocok']],
-    reason: '对照英文订正并统一术语',
+    from: ['remixed', 'Hero_LockedDoor'],
+    edits: [['Anda', 'Kamu']],
+    reason: '称呼统一成 kamu、aku',
   },
   'Hero.noticed': {
-    from: ['shattered', 'actors.hero.hero.noticed_smth'],
-    edits: [['melihat sesuatu.', 'menyadari sesuatu']],
-    reason: '对照英文订正并统一术语',
+    from: ['remixed', 'Hero_NoticedSmth'],
+    edits: [['Anda', 'Kamu']],
+    reason: '称呼统一成 kamu、aku',
   },
   'Hero.search': {
-    from: ['shattered', 'actors.hero.hero.search'],
-    edits: [['mencari', 'cari']],
-    reason: '对照英文订正并统一术语',
+    from: ['remixed', 'Hero_Search'],
+    edits: [],
+    reason: '英文只差大小写标点时取这一条，译文照抄',
   },
   'Hero.newLevel': {
     from: ['remixed', 'Hero_NewLevel'],
@@ -66,12 +66,12 @@ export default {
         '{level}! Sekarang kamu lebih sehat dan lebih fokus. Kamu lebih mudah',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '称呼统一成 kamu、aku',
   },
   'Hero.youNowHave': {
     from: ['remixed', 'Hero_YouNowHave'],
     edits: [['Anda punya %s', 'kamu punya {item}']],
-    reason: '对照英文订正并统一术语',
+    reason: '称呼统一成 kamu、aku',
   },
   'WndResurrect.message': {
     from: ['remixed', 'WndResurrect_Message'],
@@ -81,23 +81,27 @@ export default {
         'Kamu mati, tetapi diberi kesempatan sekali lagi untuk menaklukkan dungeon ini. Mau',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '称呼统一成 kamu、aku',
   },
   'WndResurrect.yes': {
     from: ['remixed', 'WndResurrect_Yes'],
     edits: [['saya akan berjuang!', 'aku akan bertarung!']],
-    reason: '对照英文订正并统一术语',
+    reason: '称呼统一成 kamu、aku',
   },
   'WndResurrect.no': {
     from: ['remixed', 'WndResurrect_No'],
     edits: [['saya', 'aku']],
-    reason: '对照英文订正并统一术语',
+    reason: '称呼统一成 kamu、aku',
   },
-  'HeroClass.warrior': { own: '自译，未经母语者审校' },
+  'HeroClass.warrior': {
+    from: ['remixed', 'HeroClass_War'],
+    edits: [],
+    reason: '英文只差大小写标点时取这一条，译文照抄',
+  },
   'HeroClass.warriorPerk1': {
     from: ['remixed', 'HeroClass_WarPerks_0'],
     edits: [['mulai', 'memulai']],
-    reason: '对照英文订正并统一术语',
+    reason: '来源动词和“远程武器”的说法不准，dilebur 是熔化',
   },
   'HeroClass.warriorPerk2': {
     from: ['remixed', 'HeroClass_WarPerks_1'],
@@ -107,22 +111,22 @@ export default {
         'memulai dengan pedang pendek unik. Pedang ini nantinya bisa "ditempa ulang" untuk meningkatkan senjata jarak dekat lain.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '来源动词和“远程武器”的说法不准，dilebur 是熔化',
   },
   'HeroClass.warriorPerk3': {
     from: ['remixed', 'HeroClass_WarPerks_2'],
     edits: [['pandai menggunakan senjata jarak jauh .', 'mahir memakai senjata lempar.']],
-    reason: '对照英文订正并统一术语',
+    reason: '来源动词和“远程武器”的说法不准，dilebur 是熔化',
   },
   'HeroClass.warriorPerk4': {
     from: ['remixed', 'HeroClass_WarPerks_3'],
     edits: [['Jenis makanan apapun memulihkan nyawa', 'Makanan apa pun memulihkan sedikit HP']],
-    reason: '对照英文订正并统一术语',
+    reason: '生命值全书统一写 HP',
   },
   'HeroClass.warriorPerk5': {
     from: ['remixed', 'HeroClass_WarPerks_4'],
     edits: [['diketahui dari', 'teridentifikasi sejak']],
-    reason: '对照英文订正并统一术语',
+    reason: '来源说“一开始就知道”，改为统一的 teridentifikasi',
   },
   'HeroClass.mage': ['shattered', 'actors.hero.heroclass.mage'],
   'HeroClass.magePerk1': {
@@ -133,13 +137,9 @@ export default {
         'memulai dengan Tongkat Misil Sihir yang unik. Tongkat ini nantinya bisa "dilucuti sihirnya" untuk meningkatkan',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '法杖统一叫 tongkat',
   },
-  'HeroClass.magePerk2': {
-    from: ['remixed', 'HeroClass_MagPerks_1'],
-    edits: [['mereka lebih', 'lebih']],
-    reason: '对照英文订正并统一术语',
-  },
+  'HeroClass.magePerk2': ['remixed', 'HeroClass_MagPerks_1'],
   'HeroClass.magePerk3': {
     from: ['remixed', 'HeroClass_MagPerks_2'],
     edits: [
@@ -148,64 +148,73 @@ export default {
         'makanan apa pun mengembalikan 1 muatan ke semua tongkat di tas.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: 'cas、inventaris 改为全书的 muatan、tas',
   },
   'HeroClass.magePerk4': {
     from: ['remixed', 'HeroClass_MagPerks_3'],
     edits: [['dapat menggunakan tongkat sihir', 'bisa memakai tongkat']],
-    reason: '对照英文订正并统一术语',
+    reason: '法杖统一叫 tongkat',
   },
   'HeroClass.magePerk5': {
     from: ['remixed', 'HeroClass_MagPerks_5'],
     edits: [['diidentifikasi dari', 'sudah teridentifikasi sejak']],
-    reason: '对照英文订正并统一术语',
+    reason: '来源说“一开始就知道”，改为统一的 teridentifikasi',
   },
-  'HeroClass.rogue': { own: '自译，未经母语者审校' },
+  'HeroClass.rogue': ['shattered', 'actors.hero.heroclass.rogue'],
   'HeroClass.roguePerk1': {
     from: ['remixed', 'HeroClass_RogPerks_0'],
-    edits: [['mulai dengan cincin kegelapan+1.', 'memulai dengan Cincin Bayangan+1.']],
-    reason: '对照英文订正并统一术语',
+    edits: [
+      ['Penjahat mulai dengan cincin kegelapan+1.', 'Pengembara memulai dengan Cincin Bayangan+1.'],
+    ],
+    reason: '来源的 penjahat 指罪犯，职业名用现成的 pengembara',
   },
   'HeroClass.roguePerk2': {
     from: ['remixed', 'HeroClass_RogPerks_1'],
-    edits: [['dapat mengetahui cincin secara langsung', 'mengenali jenis cincin']],
-    reason: '对照英文订正并统一术语',
+    edits: [
+      ['Penjahat dapat mengetahui cincin secara langsung', 'Pengembara mengenali jenis cincin'],
+    ],
+    reason: '来源的 penjahat 指罪犯，职业名用现成的 pengembara',
   },
   'HeroClass.roguePerk3': {
     from: ['remixed', 'HeroClass_RogPerks_2'],
     edits: [
       [
-        'handal saat menggunakan zirah ringan, menghindari lebih baik saat memakainya.',
-        'mahir memakai zirah ringan dan lebih gesit menghindar saat mengenakannya.',
+        'Penjahat handal saat menggunakan zirah ringan, menghindari lebih baik saat memakainya.',
+        'Pengembara mahir memakai zirah ringan dan lebih gesit menghindar saat mengenakannya.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '来源的 penjahat 指罪犯，职业名用现成的 pengembara',
   },
   'HeroClass.roguePerk4': {
     from: ['remixed', 'HeroClass_RogPerks_3'],
-    edits: [['handal dalam mendeteksi', 'mahir menemukan']],
-    reason: '对照英文订正并统一术语',
+    edits: [['Penjahat handal dalam mendeteksi', 'Pengembara mahir menemukan']],
+    reason: '来源的 penjahat 指罪犯，职业名用现成的 pengembara',
   },
   'HeroClass.roguePerk5': {
     from: ['remixed', 'HeroClass_RogPerks_4'],
-    edits: [['dapat menahan lapar lebih lama.', 'bisa bertahan lebih lama tanpa makan.']],
-    reason: '对照英文订正并统一术语',
+    edits: [
+      [
+        'Penjahat dapat menahan lapar lebih lama.',
+        'Pengembara bisa bertahan lebih lama tanpa makan.',
+      ],
+    ],
+    reason: '来源的 penjahat 指罪犯，职业名用现成的 pengembara',
   },
   'HeroClass.roguePerk6': {
     from: ['remixed', 'HeroClass_RogPerks_5'],
     edits: [['diketahui dari', 'teridentifikasi sejak']],
-    reason: '对照英文订正并统一术语',
+    reason: '来源说“一开始就知道”，改为统一的 teridentifikasi',
   },
   'HeroClass.huntress': ['shattered', 'actors.hero.heroclass.huntress'],
   'HeroClass.huntressPerk1': {
     from: ['remixed', 'HeroClass_HunPerks_0'],
     edits: [['mulai dengan 15 poin Nyawa.', 'memulai dengan 15 poin HP.']],
-    reason: '对照英文订正并统一术语',
+    reason: '生命值全书统一写 HP',
   },
   'HeroClass.huntressPerk2': {
     from: ['remixed', 'HeroClass_HunPerks_1'],
     edits: [['mulai dengan bumerang unik yang dapat', 'memulai dengan bumerang unik yang bisa']],
-    reason: '对照英文订正并统一术语',
+    reason: '来源动词和“远程武器”的说法不准，dilebur 是熔化',
   },
   'HeroClass.huntressPerk3': {
     from: ['remixed', 'HeroClass_HunPerks_2'],
@@ -215,12 +224,12 @@ export default {
         'mahir memakai senjata lempar dan mendapat bonus kerusakan dari kelebihan Kekuatan saat memakainya.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '来源动词和“远程武器”的说法不准，dilebur 是熔化',
   },
   'HeroClass.huntressPerk4': {
     from: ['remixed', 'HeroClass_HunPerks_3'],
     edits: [['nyawa dari tetesan air.', 'HP dari tetesan embun.']],
-    reason: '对照英文订正并统一术语',
+    reason: '生命值全书统一写 HP',
   },
   'HeroClass.huntressPerk5': {
     from: ['remixed', 'HeroClass_HunPerks_4'],
@@ -230,7 +239,7 @@ export default {
         'bisa merasakan monster di sekitarnya walaupun mereka tersembunyi di balik rintangan.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '来源动词和“远程武器”的说法不准，dilebur 是熔化',
   },
   'HeroSubClass.gladiator': ['shattered', 'actors.hero.herosubclass.gladiator'],
   'HeroSubClass.gladiatorDesc': {
@@ -241,48 +250,40 @@ export default {
         'yang berhasil dengan senjata jarak dekat membuat _Gladiator_ bisa memulai kombo; setiap pukulan berikutnya yang kena menimbulkan kerusakan lebih besar.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '天赋说明机器直译不通，按英文改写',
   },
-  'HeroSubClass.berserker': {
-    from: ['remixed', 'HeroSubClass_NameBers'],
-    edits: [],
-    reason: '次序更高的译文不能用：和英文相同；次序更高的仓库里同一句英文用在别的东西上，不套用',
-  },
+  'HeroSubClass.berserker': ['shattered', 'actors.hero.herosubclass.berserker'],
   'HeroSubClass.berserkerDesc': {
     from: ['remixed', 'HeroSubClass_DescBers'],
     edits: [
       [
-        'akan masuk ke status sangat marah yang akan meningkatkan',
-        'memasuki keadaan murka liar yang sangat menaikkan kerusakan',
+        '_Pengamuk_ akan masuk ke status sangat marah yang akan meningkatkan',
+        '_Berserker_ memasuki keadaan murka liar yang sangat menaikkan kerusakan',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '天赋说明机器直译不通，按英文改写',
   },
-  'HeroSubClass.warlock': { own: '自译，未经母语者审校' },
+  'HeroSubClass.warlock': ['shattered', 'actors.hero.herosubclass.warlock'],
   'HeroSubClass.warlockDesc': {
     from: ['remixed', 'HeroSubClass_DescWarL'],
     edits: [
       [
         'musuh _Dukun_ akan mengambil roh musuh tersebut. Roh itu akan menyembuhkan luka dukun dan memuaskan kelaparannya.',
-        'musuh, _Warlock_ menyerap jiwanya. Jiwa itu menyembuhkan lukanya dan menghilangkan rasa laparnya.',
+        'musuh, _Dukun_ menyerap jiwanya. Jiwa itu menyembuhkan lukanya dan menghilangkan rasa laparnya.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '天赋说明机器直译不通，按英文改写',
   },
-  'HeroSubClass.battlemage': {
-    from: ['shattered', 'actors.hero.herosubclass.battlemage'],
-    edits: [['tarung', 'tempur']],
-    reason: '对照英文订正并统一术语',
-  },
+  'HeroSubClass.battlemage': ['shattered', 'actors.hero.herosubclass.battlemage'],
   'HeroSubClass.battlemageDesc': {
     from: ['remixed', 'HeroSubClass_DescBatM'],
     edits: [
       [
         'tangannya, _Ahli sihir_ akan mengakibatkan serangan tambahan tergantung pada sisa energi tongkat. Setiap serangan yang berhasil mengecas 1 poin energi',
-        'tangan, _Penyihir Tempur_ menimbulkan kerusakan tambahan sesuai jumlah muatan yang tersisa. Setiap pukulan yang kena mengembalikan 1 muatan',
+        'tangan, _Penyihir Tarung_ menimbulkan kerusakan tambahan sesuai jumlah muatan yang tersisa. Setiap pukulan yang kena mengembalikan 1 muatan',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '天赋说明机器直译不通，按英文改写',
   },
   'HeroSubClass.assassin': ['shattered', 'actors.hero.herosubclass.assassin'],
   'HeroSubClass.assassinDesc': {
@@ -293,7 +294,7 @@ export default {
         'mendadak, _Pembunuh_ menimbulkan kerusakan tambahan pada sasarannya.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '天赋说明机器直译不通，按英文改写',
   },
   'HeroSubClass.freerunner': ['shattered', 'actors.hero.herosubclass.freerunner'],
   'HeroSubClass.freerunnerDesc': {
@@ -304,7 +305,7 @@ export default {
         '_Pelari Bebas_ bisa bergerak hampir dua kali lebih cepat daripada kebanyakan monster. Saat berlari, Pelari Bebas jauh lebih sulit dipukul. Syaratnya, ia tidak boleh terbebani dan tidak boleh',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '职业全名是 Pelari Bebas，并漏了“不能”',
   },
   'HeroSubClass.sniper': ['shattered', 'actors.hero.herosubclass.sniper'],
   'HeroSubClass.sniperDesc': {
@@ -315,7 +316,7 @@ export default {
         'Jitu_ mampu menemukan titik lemah pada zirah musuh, sehingga zirah itu diabaikan saat mereka memakai senjata lempar.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '来源说得不清楚“无视护甲”',
   },
   'HeroSubClass.warden': ['shattered', 'actors.hero.herosubclass.warden'],
   'HeroSubClass.wardenDesc': {
@@ -326,7 +327,7 @@ export default {
         'Ikatan kuat dengan kekuatan alam membuat _Penjaga_ mampu mengumpulkan tetesan embun dan benih dari tanaman. Selain itu, menginjak rumput tinggi memberi mereka buff',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '职业名改为 Penjaga，embun 是露水，benih 是种子',
   },
-  'Backpack.name': { own: '自译，未经母语者审校' },
+  'Backpack.name': ['shattered', 'items.bags.bag.name'],
 } satisfies TranslationSources<typeof en>;

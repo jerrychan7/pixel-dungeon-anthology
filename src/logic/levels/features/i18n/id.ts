@@ -11,7 +11,7 @@ export default {
     tip2: 'Tidak semua pintu di dungeon terlihat sekilas. Jika kamu mentok, carilah pintu tersembunyi.',
     tip3: 'Ingat, menaikkan Kekuatan bukan satu-satunya cara memakai perlengkapan yang lebih baik. Kamu bisa menempuh cara lain, yaitu menurunkan syarat kekuatannya dengan Gulungan Peningkatan.',
     tip4: 'Kamu bisa membelanjakan emas di toko pada lantai dungeon yang lebih dalam. Toko pertama ada di lantai 6.',
-    tip5: 'Awas Goo!',
+    tip5: 'Waspadalah terhadap Goo!',
     tip6: 'Pixel-Mart - semua yang kamu perlukan untuk petualangan yang sukses!',
     tip7: 'Identifikasi ramuan dan gulunganmu secepat mungkin. Jangan tunda sampai saat kamu benar-benar membutuhkannya.',
     tip8: 'Lapar tidak menyakitkan, tetapi kelaparan menyakitkan.',

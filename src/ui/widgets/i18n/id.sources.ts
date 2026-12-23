@@ -13,7 +13,7 @@ export default {
   'ItemSlot.equipped': {
     from: ['remixed', 'WndHats_SlotTitle'],
     edits: [['Terpakai', 'dipakai']],
-    reason: '对照英文订正并统一术语',
+    reason: '界面短句和分写错误',
   },
   'ItemSlot.cursed': { own: '自译，未经母语者审校' },
   'ItemSlot.unidentified': { own: '自译，未经母语者审校' },

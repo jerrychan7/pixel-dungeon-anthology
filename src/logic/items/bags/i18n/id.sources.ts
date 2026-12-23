@@ -13,22 +13,22 @@ export default {
         'gantungan kunci tembaga, untuk menyimpan semua kuncimu terpisah dari barang-barang',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '称呼统一成 kamu、aku',
   },
   'ScrollHolder.name': {
     from: ['shattered', 'items.bags.scrollholder.name'],
     edits: [['tempat', 'tabung']],
-    reason: '对照英文订正并统一术语',
+    reason: '道具名按 holder、suit 改顺',
   },
   'ScrollHolder.info': {
     from: ['remixed', 'ScrollHolder_Info'],
     edits: [
       [
         'Anda dapat menempatkan sejumlah gulungan ke dalam wadah tubular ini. Ini menghemat ruang di ransel Anda',
-        'Kamu bisa memasukkan gulungan sebanyak apa pun ke wadah tabung ini. Wadah ini menghemat ruang ransel',
+        'Kamu bisa memasukkan gulungan sebanyak apa pun ke wadah tabung ini. Wadah ini menghemat ruang tas punggung',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '称呼统一成 kamu、aku',
   },
   'SeedPouch.name': ['remixed', 'SeedPouch_Name'],
   'SeedPouch.info': {
@@ -39,7 +39,7 @@ export default {
         'bisa menyimpan benih sebanyak apa pun. Sangat praktis.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '称呼统一成 kamu、aku',
   },
   'WandHolster.name': ['remixed', 'WandHolster_Name'],
   'WandHolster.info': {
@@ -50,6 +50,6 @@ export default {
         'Sarung ramping ini terbuat dari kulit hewan eksotis. Bisa membawa hingga {size} tongkat dengan ringkas.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '道具名按 holder、suit 改顺',
   },
 } satisfies TranslationSources<typeof en>;

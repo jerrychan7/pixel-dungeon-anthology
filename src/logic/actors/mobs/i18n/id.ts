@@ -27,7 +27,7 @@ export default {
     status: '{name} ini sedang pasif',
   },
   Acidic: {
-    name: 'scorpio asam',
+    name: 'kalajengking asam',
   },
   Albino: {
     name: 'tikus albino',
@@ -37,14 +37,14 @@ export default {
   },
   Bat: {
     name: 'kelelawar vampir',
-    defenseVerb: 'mengelak',
-    desc: 'Penghuni kubah gua yang lincah dan gigih ini bisa mengalahkan lawan yang jauh lebih besar dengan memulihkan HP setiap kali serangannya berhasil.',
+    defenseVerb: 'menghindar',
+    desc: 'Makhluk cepat dan gigih ini adalah penghuni dari gua yang dapat mengalahkan musuh yang lebih besar dengan cara mengisi HP mereka setiap serangan yang berhasil.',
   },
   Brute: {
     name: 'gnoll brutal',
     desc: 'Gnoll brutal adalah gnoll yang paling besar, paling kuat, dan paling tangguh. Saat terluka parah, mereka mengamuk dan menimbulkan kerusakan lebih besar lagi pada musuh.',
-    enraged: '{name} menjadi murka!',
-    enragedStatus: 'murka',
+    enraged: '{name} menjadi marah!',
+    enragedStatus: 'marah',
   },
   Crab: {
     name: 'kepiting selokan',
@@ -74,7 +74,7 @@ export default {
   },
   FetidRat: {
     name: 'tikus busuk',
-    defenseVerb: 'mengelak',
+    defenseVerb: 'menghindar',
     desc: 'Tikus berkantung ini jauh lebih besar daripada tikus biasa. Tubuhnya diselimuti awan berbau busuk.',
   },
   Gnoll: {
@@ -104,7 +104,7 @@ export default {
     howDare: 'Beraninya kau!',
   },
   Undead: {
-    name: 'kurcaci mayat hidup',
+    name: 'mayat hidup kurcaci',
     defenseVerb: 'menahan',
     desc: 'Kurcaci mayat hidup ini, yang dibangkitkan oleh kehendak Raja Kurcaci, dulunya para pembesar istananya. Mereka tampak seperti kerangka dengan jenggot dan kumis yang luar biasa lebat.',
   },
@@ -116,7 +116,7 @@ export default {
     name: 'biksu kurcaci',
     defenseVerb: 'menangkis',
     desc: 'Para biksu ini adalah orang fanatik yang mengabdikan diri untuk menjaga rahasia kota mereka dari semua orang asing. Mereka tidak memakai zirah atau senjata, hanya mengandalkan seni bertarung tangan kosong.',
-    disarm: '{name} menepis {weapon} dari tanganmu!',
+    disarm: '{name} telah menjatuhkan {weapon} dari tanganmu!',
   },
   Piranha: {
     name: 'piranha raksasa',
@@ -127,7 +127,7 @@ export default {
     desc: 'Tikus marsupial adalah penghuni saluran pembuangan yang agresif tetapi cukup lemah. Mereka hanya berbahaya jika berjumlah banyak.',
   },
   Scorpio: {
-    name: 'scorpio',
+    name: 'kalajengking',
     desc: 'Makhluk iblis raksasa mirip laba-laba ini sebisa mungkin menghindari pertarungan jarak dekat, dan menembakkan duri bergerigi yang membuat pincang dari jarak jauh.',
   },
   Senior: {
@@ -149,11 +149,11 @@ export default {
     explosion: 'Kamu terbunuh oleh ledakan tulang...',
   },
   Spinner: {
-    name: 'pemintal gua',
+    name: 'laba-laba gua',
     desc: 'Laba-laba gua berbulu kehijauan ini berusaha menghindari pertarungan langsung. Ia lebih suka menunggu dari kejauhan sementara korbannya, yang terlilit jaring keluarannya, mati perlahan karena gigitan beracunnya.',
   },
   Statue: {
-    name: 'patung hidup',
+    name: 'patung tersihir',
     desc: 'Kamu mungkin mengira ini hanyalah patung jelek lain di dungeon ini, tetapi mata merahnya yang menyala membongkar kedoknya. Walaupun patungnya terbuat dari batu, _{weapon}_ yang dipegangnya tampak asli.',
   },
   Succubus: {
@@ -161,8 +161,8 @@ export default {
     desc: 'Succubus adalah iblis yang tampak seperti gadis-gadis menggoda (dengan gaya agak gotik). Dengan sihirnya, succubus bisa memesona sang pahlawan sehingga tidak bisa menyerang apa pun sampai pesonanya hilang.',
   },
   Swarm: {
-    name: 'kawanan lalat',
-    defenseVerb: 'mengelak',
+    name: 'gerombolan lalat',
+    defenseVerb: 'menghindar',
     desc: 'Kawanan lalat yang mematikan ini berdengung dengan ganas. Setiap serangan non-sihir akan memecahnya menjadi dua kawanan yang lebih kecil tetapi sama berbahayanya.',
   },
   Tengu: {
@@ -170,23 +170,23 @@ export default {
     desc: 'Tengu adalah anggota klan pembunuh kuno yang juga bernama Tengu. Para pembunuh ini terkenal sering memakai shuriken dan jebakan.',
     otherName: 'kenangan Tengu',
     freeAtLast: 'Akhirnya bebas...',
-    gotcha: 'Kena kau, {hero}!',
+    gotcha: 'Dapat kau, {hero}!',
   },
   Thief: {
     name: 'pencuri gila',
     desc: 'Lantai-lantai dungeon yang lebih dalam selalu menjadi tempat persembunyian berbagai penjahat. Tidak semuanya mampu tetap waras selama begitu lama jauh dari cahaya matahari. Sudah lama para pencuri dan bandit gila ini lupa siapa diri mereka dan mengapa mereka mencuri.',
     stole: '{name} mencuri {item} darimu!',
-    carries: '\n\n{name} membawa _{item}_. Jelas hasil curian.',
+    carries: '\n\n{name} sedang membawa _{item}_. Dicuri pastinya.',
   },
   Warlock: {
-    name: 'warlock kurcaci',
-    desc: 'Ketika minat para kurcaci beralih dari rekayasa ke ilmu gaib, para warlock naik ke tampuk kekuasaan di kota. Mereka memulai dengan sihir elemental, tetapi segera beralih ke demonologi dan nekromansi.',
-    shadowBolt: 'Panah bayangan {name} membunuhmu...',
+    name: 'penyihir kurcaci',
+    desc: 'Ketika minat para kurcaci beralih dari rekayasa ke ilmu gaib, para penyihir naik ke tampuk kekuasaan di kota. Mereka memulai dengan sihir elemental, tetapi segera beralih ke demonologi dan nekromansi.',
+    shadowBolt: 'Sambaran kegelapan {name} membunuhmu...',
   },
   Wraith: {
-    name: 'arwah',
-    defenseVerb: 'mengelak',
-    desc: 'Arwah adalah roh pendosa pendendam yang kubur atau makamnya telah diusik. Karena berupa makhluk halus, ia sangat sulit dipukul dengan senjata biasa.',
+    name: 'hantu',
+    defenseVerb: 'menghindar',
+    desc: 'Hantu adalah roh pendosa pendendam yang kubur atau makamnya telah diusik. Karena berupa makhluk halus, ia sangat sulit dipukul dengan senjata biasa.',
   },
   Yog: {
     name: 'Yog-Dzewa',

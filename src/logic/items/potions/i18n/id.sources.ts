@@ -6,8 +6,8 @@ import type { en } from './en';
 export default {
   'Potion.harmfulTitle': ['shattered', 'items.potions.potion.harmful'],
   'Potion.beneficialTitle': ['shattered', 'items.potions.potion.beneficial'],
-  'Potion.yes': ['shattered', 'items.potions.potion.yes'],
-  'Potion.no': ['shattered', 'items.potions.potion.no'],
+  'Potion.yes': ['shattered', 'items.artifacts.chaliceofblood.yes'],
+  'Potion.no': ['shattered', 'items.artifacts.chaliceofblood.no'],
   'Potion.sureDrink': {
     from: ['shattered', 'items.potions.potion.sure_drink'],
     edits: [
@@ -16,7 +16,7 @@ export default {
         'Yakin mau meminumnya? Biasanya ramuan seperti ini sebaiknya dilemparkan ke',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '称呼统一成 kamu',
   },
   'Potion.sureThrow': {
     from: ['shattered', 'items.potions.potion.sure_throw'],
@@ -26,7 +26,7 @@ export default {
         'Yakin mau melemparnya? Biasanya lebih masuk akal jika',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '称呼统一成 kamu',
   },
   'Potion.shatter': {
     from: ['remixed', 'Potion_Shatter'],
@@ -36,9 +36,13 @@ export default {
         'Labunya pecah dan cairan {color} terpercik tanpa',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '药水说明直译不通',
   },
-  'Potion.unknownName': { own: '自译，未经母语者审校' },
+  'Potion.unknownName': {
+    from: ['remixed', 'Potion_Name'],
+    edits: [['Ramuan %s', 'ramuan {color}']],
+    reason: '大小写、标点照英文',
+  },
   'Potion.unknownInfo': {
     from: ['remixed', 'Potion_Info'],
     edits: [
@@ -47,28 +51,48 @@ export default {
         'Labu ini berisi cairan {color} yang berpusar. Siapa tahu apa jadinya jika',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '药水说明直译不通',
   },
   'Potion.colors.turquoise': ['remixed', 'Potion_Colors_0'],
-  'Potion.colors.crimson': { own: '自译，未经母语者审校' },
-  'Potion.colors.azure': { own: '自译，未经母语者审校' },
+  'Potion.colors.crimson': {
+    from: ['remixed', 'Potion_Colors_1'],
+    edits: [['crimson', 'merah tua']],
+    reason: '颜色名来源没有翻译',
+  },
+  'Potion.colors.azure': {
+    from: ['remixed', 'Potion_Colors_2'],
+    edits: [['azure', 'biru langit']],
+    reason: '颜色名来源没有翻译',
+  },
   'Potion.colors.jade': ['remixed', 'Potion_Colors_3'],
   'Potion.colors.golden': ['remixed', 'Potion_Colors_4'],
   'Potion.colors.magenta': ['remixed', 'Potion_Colors_5'],
-  'Potion.colors.charcoal': { own: '自译，未经母语者审校' },
-  'Potion.colors.ivory': { own: '自译，未经母语者审校' },
+  'Potion.colors.charcoal': {
+    from: ['remixed', 'Potion_Colors_6'],
+    edits: [['charcoal', 'arang']],
+    reason: '颜色名来源没有翻译',
+  },
+  'Potion.colors.ivory': {
+    from: ['remixed', 'Potion_Colors_7'],
+    edits: [['ivory', 'gading']],
+    reason: '颜色名来源没有翻译',
+  },
   'Potion.colors.amber': {
     from: ['remixed', 'Potion_Colors_8'],
     edits: [['amber', 'ambar']],
-    reason: '对照英文订正并统一术语',
+    reason: '颜色名来源没有翻译',
   },
-  'Potion.colors.bistre': { own: '自译，未经母语者审校' },
+  'Potion.colors.bistre': {
+    from: ['remixed', 'Potion_Colors_9'],
+    edits: [['bistre', 'cokelat tua']],
+    reason: '颜色名来源没有翻译',
+  },
   'Potion.colors.indigo': ['remixed', 'Potion_Colors_10'],
   'Potion.colors.silver': ['remixed', 'Potion_Colors_11'],
   'PotionOfExperience.name': {
-    from: ['shattered', 'items.potions.potionofexperience.name'],
-    edits: [['ramuan pengalaman', 'Ramuan Pengalaman']],
-    reason: '对照英文订正并统一术语',
+    from: ['remixed', 'PotionOfExperience_Name'],
+    edits: [],
+    reason: '英文只差大小写标点时取这一条，译文照抄',
   },
   'PotionOfExperience.desc': {
     from: ['shattered', 'items.potions.potionofexperience.desc'],
@@ -78,12 +102,12 @@ export default {
         'dari begitu banyak pertempuran yang disarikan menjadi cairan; tegukan ini langsung menaikkan level pengalamanmu.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '药水说明直译不通',
   },
   'PotionOfFrost.name': {
-    from: ['shattered', 'items.potions.potionoffrost.name'],
-    edits: [['ramuan es', 'Ramuan Beku']],
-    reason: '对照英文订正并统一术语',
+    from: ['remixed', 'PotionOfFrost_Name'],
+    edits: [],
+    reason: '英文只差大小写标点时取这一条，译文照抄',
   },
   'PotionOfFrost.desc': {
     from: ['remixed', 'PotionOfFrost_Info'],
@@ -93,12 +117,12 @@ export default {
         'Begitu terkena udara terbuka, zat ini menguap menjadi awan beku yang membuat makhluk apa pun yang menyentuhnya membeku di tempat, tidak bisa bertindak maupun',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '药水说明直译不通',
   },
   'PotionOfHealing.name': {
-    from: ['shattered', 'items.potions.potionofhealing.name'],
-    edits: [['ramuan penyembuhan', 'Ramuan Penyembuhan']],
-    reason: '对照英文订正并统一术语',
+    from: ['remixed', 'PotionOfHealing_Name'],
+    edits: [],
+    reason: '英文只差大小写标点时取这一条，译文照抄',
   },
   'PotionOfHealing.desc': {
     from: ['remixed', 'PotionOfHealing_Info'],
@@ -108,35 +132,37 @@ export default {
         'Eliksir yang langsung memulihkan HP-mu sampai penuh',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '称呼统一成 kamu、aku；生命值全书统一写 HP',
   },
   'PotionOfHealing.apply': {
     from: ['remixed', 'PotionOfHealing_Apply'],
     edits: [['Luka Anda', 'Lukamu']],
-    reason: '对照英文订正并统一术语',
+    reason: '称呼统一成 kamu、aku',
   },
-  'PotionOfInvisibility.name': { own: '自译，未经母语者审校' },
+  'PotionOfInvisibility.name': {
+    from: ['remixed', 'PotionOfInvisibility_Name'],
+    edits: [['Tidak', 'Tak']],
+    reason: '和状态名 Tak terlihat 统一',
+  },
   'PotionOfInvisibility.desc': {
     from: ['remixed', 'PotionOfInvisibility_Info'],
     edits: [
       [
         'akan membuat Anda tidak terlihat sementara. Selama tidak terlihat, musuh tidak dapat melihat Anda. Menyerang musuh, dan juga mengunakan tongkat atau gulungan di hadapan',
-        'membuatmu tak terlihat untuk sementara. Selama tak terlihat, musuh tidak bisa melihatmu. Menyerang musuh, atau memakai tongkat maupun gulungan di depan',
+        'membuatmu tak terlihat untuk sementara. Selama kamu tak terlihat, musuh tidak bisa melihatmu. Menyerang musuh, atau memakai tongkat maupun gulungan di depan',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '称呼统一成 kamu、aku',
   },
   'PotionOfInvisibility.apply': {
-    from: ['shattered', 'items.potions.potionofinvisibility.invisible'],
-    edits: [
-      ['Kau melihat tanganmu jadi tembus pandang!', 'Kamu melihat tanganmu menjadi tak terlihat!'],
-    ],
-    reason: '对照英文订正并统一术语',
+    from: ['remixed', 'FrozenCarpaccio_Info1'],
+    edits: [['Anda melihat tangan anda menjadi tidak', 'Kamu melihat tanganmu menjadi tak']],
+    reason: '称呼统一成 kamu、aku',
   },
   'PotionOfLevitation.name': {
     from: ['shattered', 'items.potions.potionoflevitation.name'],
     edits: [['ramuan melayang', 'Ramuan Melayang']],
-    reason: '对照英文订正并统一术语',
+    reason: '大小写、标点照英文',
   },
   'PotionOfLevitation.desc': {
     from: ['remixed', 'PotionOfLevitation_Info'],
@@ -146,44 +172,53 @@ export default {
         'membuatmu melayang di udara, sehingga bisa dengan mudah melintas di atas jebakan. Namun api dan gas memenuhi udara dan tidak bisa dihindari saat melayang.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '称呼统一成 kamu、aku',
   },
   'PotionOfLevitation.apply': {
     from: ['shattered', 'items.potions.potionoflevitation.float'],
     edits: [['Kau melayang di', 'Kamu melayang ke']],
-    reason: '对照英文订正并统一术语',
+    reason: '称呼统一成 kamu',
   },
   'PotionOfLiquidFlame.name': {
-    from: ['shattered', 'items.potions.potionofliquidflame.name'],
-    edits: [['ramuan api cair', 'Ramuan Api Cair']],
-    reason: '对照英文订正并统一术语',
+    from: ['remixed', 'PotionOfLiquidFlame_Name'],
+    edits: [],
+    reason: '英文只差大小写标点时取这一条，译文照抄',
   },
   'PotionOfLiquidFlame.desc': {
-    from: ['shattered', 'items.potions.potionofliquidflame.desc'],
+    from: ['remixed', 'PotionOfLiquidFlame_Info'],
     edits: [
       [
-        'Ramuan ini mengandung bahan tidak stabil yang akan terbakar saat bersentuhan dengan udara luar.',
+        'Botol ini berisi campuran yang tidak stabil yang akan terbakar saat bersentuhan dengan udara luar.',
         'Labu ini berisi senyawa tidak stabil yang akan menyambar menjadi api begitu terkena udara terbuka.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '药水说明直译不通',
   },
-  'PotionOfMight.name': {
-    from: ['remixed', 'PotionOfMight_Name'],
-    edits: [['Kehebatan', 'Keperkasaan']],
-    reason: '对照英文订正并统一术语',
-  },
+  'PotionOfMight.name': ['remixed', 'PotionOfMight_Name'],
   'PotionOfMight.apply': {
     from: ['remixed', 'PotionOfMight_Apply'],
     edits: [['yang baru ditemukan mengalir di tubuh Anda.', 'baru mengalir deras di tubuhmu.']],
-    reason: '对照英文订正并统一术语',
+    reason: '称呼统一成 kamu、aku',
   },
-  'PotionOfMight.desc': { own: '自译，未经母语者审校' },
-  'PotionOfMight.status': { own: '自译，未经母语者审校' },
+  'PotionOfMight.desc': {
+    from: ['remixed', 'PotionOfMight_Info'],
+    edits: [
+      [
+        'otot Anda, secara permanen meningkatkan kekuatan Anda sebanyak satu poin dan nyawa',
+        'ototmu, secara permanen meningkatkan kekuatanmu sebanyak satu poin dan HP',
+      ],
+    ],
+    reason: '称呼统一成 kamu、aku；生命值全书统一写 HP',
+  },
+  'PotionOfMight.status': {
+    from: ['remixed', 'PotionOfMight_StaApply'],
+    edits: [['kekuatan, +5 nyawa', 'Kekuatan, +5 HP']],
+    reason: '生命值全书统一写 HP',
+  },
   'PotionOfMindVision.name': {
     from: ['shattered', 'items.potions.potionofmindvision.name'],
-    edits: [['ramuan melihat pikiran', 'Ramuan Penglihatan Batin']],
-    reason: '对照英文订正并统一术语',
+    edits: [['ramuan melihat pikiran', 'Ramuan Penglihatan Pikiran']],
+    reason: '和状态名 Penglihatan pikiran 统一',
   },
   'PotionOfMindVision.desc': {
     from: ['shattered', 'items.potions.potionofmindvision.desc'],
@@ -193,7 +228,7 @@ export default {
         'meminumnya, pikiranmu selaras dengan jejak batin makhluk di kejauhan, sehingga kamu bisa merasakan kehadiran makhluk hidup di balik dinding. Ramuan ini juga membuatmu bisa melihat menembus dinding dan pintu di dekatmu.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '和状态名 Penglihatan pikiran 统一',
   },
   'PotionOfMindVision.others': {
     from: ['shattered', 'items.potions.potionofmindvision.see_mobs'],
@@ -203,13 +238,22 @@ export default {
         'kamu bisa merasakan kehadiran pikiran makhluk lain!',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '称呼统一成 kamu',
   },
-  'PotionOfMindVision.alone': { own: '自译，未经母语者审校' },
+  'PotionOfMindVision.alone': {
+    from: ['shattered', 'items.potions.potionofmindvision.see_none'],
+    edits: [
+      [
+        'Kau dapat merasakan bahwa kau sendirian di level',
+        'Kamu dapat merasakan bahwa kamu sendirian di lantai',
+      ],
+    ],
+    reason: '称呼统一成 kamu；地城层叫 lantai，角色和物品的等级叫 level',
+  },
   'PotionOfParalyticGas.name': {
-    from: ['shattered', 'items.potions.potionofparalyticgas.name'],
-    edits: [['ramuan gas pelumpuh', 'Ramuan Gas Pelumpuh']],
-    reason: '对照英文订正并统一术语',
+    from: ['remixed', 'PotionOfParalyticGas_Name'],
+    edits: [['Melumpuhkan', 'Pelumpuh']],
+    reason: '说明直译不通，按英文改写',
   },
   'PotionOfParalyticGas.desc': {
     from: ['shattered', 'items.potions.potionofparalyticgas.desc'],
@@ -219,7 +263,7 @@ export default {
         'Begitu terkena udara terbuka, cairan di labu ini menguap menjadi kabut kuning yang membuat mati rasa. Siapa pun yang menghirupnya langsung lumpuh dan tetap tidak bisa bergerak beberapa saat setelah awannya hilang. Ramuan ini bisa dilempar ke musuh yang jauh agar mereka terkena gasnya.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '药水说明直译不通',
   },
   'PotionOfPurity.name': ['remixed', 'PotionOfPurity_Name'],
   'PotionOfPurity.desc': {
@@ -230,18 +274,24 @@ export default {
         'Reagen ini dengan cepat menetralkan semua gas berbahaya di area efeknya. Meminumnya memberimu kekebalan sementara terhadap gas semacam',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '称呼统一成 kamu、aku',
   },
   'PotionOfPurity.freshness': {
     from: ['shattered', 'items.potions.potionofpurity.freshness'],
     edits: [['Kau merasakan kesegaran', 'Kamu merasakan kesegaran yang']],
-    reason: '对照英文订正并统一术语',
+    reason: '称呼统一成 kamu',
   },
-  'PotionOfPurity.noSmell': { own: '自译，未经母语者审校' },
+  'PotionOfPurity.noSmell': {
+    from: ['remixed', 'PotionOfPurity_NoSmell'],
+    edits: [
+      ['Anda telah berhenti merasakan bau apapun!', 'Kamu telah berhenti mencium bau apa pun!'],
+    ],
+    reason: '称呼统一成 kamu、aku',
+  },
   'PotionOfStrength.name': {
-    from: ['shattered', 'items.potions.potionofstrength.name'],
-    edits: [['ramuan kekuatan', 'Ramuan Kekuatan']],
-    reason: '对照英文订正并统一术语',
+    from: ['remixed', 'PotionOfStrength_Name'],
+    edits: [],
+    reason: '英文只差大小写标点时取这一条，译文照抄',
   },
   'PotionOfStrength.desc': {
     from: ['shattered', 'items.potions.potionofstrength.desc'],
@@ -251,27 +301,31 @@ export default {
         'dahsyat ini mengalir ke otot-ototmu, menambah Kekuatan satu poin secara permanen.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '说明直译不通，按英文改写',
   },
   'PotionOfStrength.apply': {
-    from: ['remixed', 'PotionOfStrength_Apply'],
+    from: ['remixed', 'PotionOfMight_Apply'],
     edits: [['yang baru ditemukan mengalir di tubuh Anda.', 'baru mengalir deras di tubuhmu.']],
-    reason: '对照英文订正并统一术语',
+    reason: '称呼统一成 kamu、aku',
   },
-  'PotionOfStrength.status': { own: '自译，未经母语者审校' },
+  'PotionOfStrength.status': {
+    from: ['remixed', 'PotionOfStrength_StaApply'],
+    edits: [['kekuatan', 'Kekuatan']],
+    reason: '大小写、标点照英文',
+  },
   'PotionOfToxicGas.name': {
-    from: ['shattered', 'items.potions.potionoftoxicgas.name'],
-    edits: [['ramuan gas beracun', 'Ramuan Gas Beracun']],
-    reason: '对照英文订正并统一术语',
+    from: ['remixed', 'PotionOfToxicGas_Name'],
+    edits: [],
+    reason: '英文只差大小写标点时取这一条，译文照抄',
   },
   'PotionOfToxicGas.desc': {
-    from: ['shattered', 'items.potions.potionoftoxicgas.desc'],
+    from: ['remixed', 'PotionOfToxicGas_Info'],
     edits: [
       [
-        'Jika kau membuka atau memecahkan ramuan ini, maka ramuan ini akan meledak menjadi awan racun kehijauan yang mematikan. Mungkin kau seharusnya melempar ramuan ini ke musuh yang jauh daripada membukanya langsung di tempat.',
-        'Membuka atau memecahkan kaca bertekanan ini akan membuat isinya meledak menjadi awan gas beracun hijau yang mematikan. Kamu mungkin lebih memilih melemparkannya ke musuh yang jauh daripada membukanya dengan tangan.',
+        'botol bertekanan ini akan menyebabkan isinya meledak menjadi asap hijau beracun yang mematikan. Anda dapat memilih untuk melemparkan ramuan ini ke musuh terdekat daripada membuka ramuan ini',
+        'kaca bertekanan ini akan membuat isinya meledak menjadi awan gas beracun hijau yang mematikan. Kamu mungkin lebih memilih melemparkannya ke musuh yang jauh daripada membukanya',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '称呼统一成 kamu、aku',
   },
 } satisfies TranslationSources<typeof en>;

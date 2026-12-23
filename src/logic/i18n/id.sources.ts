@@ -4,62 +4,74 @@ import type { TranslationSources } from '@shared/i18n';
 import type { en } from './en';
 
 export default {
-  'Badges.endorsed': { own: '自译，未经母语者审校' },
+  'Badges.endorsed': {
+    from: ['remixed', 'Badges_Info1'],
+    edits: [['Medali yang sudah didapat: %s', 'Lencana yang sudah didapat: {badge}']],
+    reason: 'badge 全书叫 lencana',
+  },
   'Badges.newSuper': {
     from: ['remixed', 'Badges_Info2'],
     edits: [['Medali super baru: %s', 'Lencana super baru: {badge}']],
-    reason: '对照英文订正并统一术语',
+    reason: 'badge 全书叫 lencana',
   },
-  'Badges.new': { own: '自译，未经母语者审校' },
+  'Badges.new': {
+    from: ['remixed', 'Badges_Info3'],
+    edits: [['Medali baru: %s', 'Lencana baru: {badge}']],
+    reason: 'badge 全书叫 lencana',
+  },
   'GameQueries.itemGone': { own: '自译，未经母语者审校' },
   'Journal.wellOfHealth': {
     from: ['shattered', 'journal.notes$landmark.well_of_health'],
     edits: [['sumur kesehatan', 'Sumur Kesehatan']],
-    reason: '对照英文订正并统一术语',
+    reason: '首字母大写',
   },
   'Journal.wellOfAwareness': {
     from: ['shattered', 'journal.notes$landmark.well_of_awareness'],
     edits: [['sumur pengetahuan', 'Sumur Pengetahuan']],
-    reason: '对照英文订正并统一术语',
+    reason: '首字母大写',
   },
   'Journal.wellOfTransmutation': ['remixed', 'Journal_WellTransmut'],
   'Journal.sacrificialFire': { own: '自译，未经母语者审校' },
-  'Journal.alchemy': { own: '自译，未经母语者审校' },
+  'Journal.alchemy': ['shattered', 'levels.level.alchemy_name'],
   'Journal.garden': {
-    from: ['shattered', 'journal.notes$landmark.garden'],
-    edits: [['taman', 'Taman']],
-    reason: '对照英文订正并统一术语',
+    from: ['remixed', 'Journal_Garden'],
+    edits: [],
+    reason: '英文只差大小写标点时取这一条，译文照抄',
   },
-  'Journal.statue': { own: '自译，未经母语者审校' },
+  'Journal.statue': {
+    from: ['remixed', 'Journal_Statue'],
+    edits: [],
+    reason: '英文只差大小写标点时取这一条，译文照抄',
+  },
   'Journal.ghost': {
-    from: ['shattered', 'actors.mobs.npcs.ghost.name'],
-    edits: [['hantu', 'Hantu']],
-    reason: '对照英文订正并统一术语',
+    from: ['remixed', 'Journal_Ghost'],
+    edits: [],
+    reason: '英文只差大小写标点时取这一条，译文照抄',
   },
   'Journal.wandmaker': {
-    from: ['shattered', 'actors.mobs.npcs.wandmaker.name'],
-    edits: [['pembuat tongkat sihir', 'Pembuat tongkat tua']],
-    reason: '对照英文订正并统一术语',
+    from: ['remixed', 'Journal_Wandmaker'],
+    edits: [],
+    reason: '英文只差大小写标点时取这一条，译文照抄',
   },
   'Journal.troll': {
     from: ['shattered', 'actors.mobs.npcs.blacksmith.name'],
     edits: [['pandai', 'Pandai']],
-    reason: '对照英文订正并统一术语',
+    reason: '首字母大写',
   },
   'Journal.imp': {
     from: ['shattered', 'actors.mobs.npcs.imp.name'],
     edits: [['imp', 'Imp']],
-    reason: '对照英文订正并统一术语',
+    reason: '首字母大写',
   },
   'LevelChange.welcome': {
     from: ['remixed', 'GameScene_Welcome'],
     edits: [['ditingkat %d dari Remixed', 'di lantai {depth} Pixel']],
-    reason: '对照英文订正并统一术语',
+    reason: '来源写的是它自己的游戏名',
   },
   'LevelChange.welcomeBack': {
     from: ['remixed', 'GameScene_WelcomeBack'],
     edits: [['ditingkat %ddari Remixed', 'di lantai {depth} Pixel']],
-    reason: '对照英文订正并统一术语',
+    reason: '来源写的是它自己的游戏名',
   },
   'LevelChange.nightMode': {
     from: ['remixed', 'GameScene_NightMode'],
@@ -69,14 +81,12 @@ export default {
         'Berhati-hatilah, dungeon lebih berbahaya lagi',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '改顺',
   },
   'LevelChange.chasm': {
-    from: ['shattered', 'levels.level$feeling.chasm_desc'],
-    edits: [
-      ['Langkahmu bergema di sepanjang terungku.', 'Langkah kakimu bergema di seluruh dungeon.'],
-    ],
-    reason: '对照英文订正并统一术语',
+    from: ['remixed', 'GameScene_Chasm'],
+    edits: [['Anda bergema melintasi di Dungeon.', 'kakimu bergema di seluruh dungeon.']],
+    reason: '称呼统一成 kamu、aku',
   },
   'LevelChange.water': {
     from: ['remixed', 'GameScene_Water'],
@@ -86,17 +96,17 @@ export default {
         'Kamu mendengar percikan air di sekitarmu.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '称呼统一成 kamu、aku',
   },
-  'LevelChange.grass': { own: '自译，未经母语者审校' },
+  'LevelChange.grass': ['shattered', 'levels.level$feeling.grass_desc'],
   'LevelChange.secrets': {
-    from: ['shattered', 'levels.level$feeling.secrets_desc'],
+    from: ['remixed', 'GameScene_Secrets'],
     edits: [
       [
-        'Hawa-hawanya lantai ini menyembunyikan',
+        'Suasana di sini memberitahu Anda bahwa lantai ini memiliki',
         'Suasananya mengisyaratkan bahwa lantai ini menyimpan',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '称呼统一成 kamu、aku',
   },
 } satisfies TranslationSources<typeof en>;

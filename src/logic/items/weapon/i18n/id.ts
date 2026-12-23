@@ -7,7 +7,7 @@ import type { Translation } from '@shared/i18n';
 export default {
   Weapon: {
     identify:
-      'Kamu kini cukup mengenal {item} milikmu untuk mengidentifikasinya. Ternyata {result}.',
+      'Sekarang kamu sudah mengenal {item} milikmu dengan cukup baik untuk mengenalinya. Ini adalah {result}.',
     incompatible:
       'Interaksi antara jenis sihir yang berbeda telah menetralkan enchantment pada senjata ini!',
     broken: '{item} rusak :{str}',

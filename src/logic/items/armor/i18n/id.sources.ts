@@ -4,8 +4,26 @@ import type { TranslationSources } from '@shared/i18n';
 import type { en } from './en';
 
 export default {
-  'Armor.equipCursed': { own: '自译，未经母语者审校' },
-  'Armor.identify': { own: '自译，未经母语者审校' },
+  'Armor.equipCursed': {
+    from: ['remixed', 'Armor_EquipCursed'],
+    edits: [
+      [
+        '%s anda mengencangkan dirinya di sekeliling anda',
+        '{item} milikmu mengencangkan dirinya di sekelilingmu',
+      ],
+    ],
+    reason: '称呼统一成 kamu、aku',
+  },
+  'Armor.identify': {
+    from: ['remixed', 'Armor_Identify'],
+    edits: [
+      [
+        'Anda sudah mengenal %1$s Anda dengan cukup baik untuk mengenalinya. Ini adalah %2$s.',
+        'kamu sudah mengenal {item} milikmu dengan cukup baik untuk mengenalinya. Ini adalah {result}.',
+      ],
+    ],
+    reason: '称呼统一成 kamu、aku',
+  },
   'Armor.broken': { own: '自译，未经母语者审校' },
   'Armor.incompatible': {
     from: ['shattered', 'items.armor.armor.incompatible'],
@@ -15,9 +33,13 @@ export default {
         'jenis sihir yang berbeda telah menghapus glyph pada zirah',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '护甲统一叫 zirah',
   },
-  'Armor.enchanted': { own: '自译，未经母语者审校' },
+  'Armor.enchanted': {
+    from: ['remixed', 'MeleeWeapon_Info5'],
+    edits: [['disihir', 'disihir.']],
+    reason: '大小写、标点照英文',
+  },
   'Armor.absorb': { own: '自译，未经母语者审校' },
   'Armor.encumberedWorn': {
     from: ['remixed', 'Armor_Info2'],
@@ -27,7 +49,7 @@ export default {
         'Kekuatanmu kurang, kecepatan gerak dan kemampuan pertahananmu',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '称呼统一成 kamu、aku',
   },
   'Armor.encumberedUnworn': {
     from: ['remixed', 'Armor_Info3'],
@@ -37,7 +59,7 @@ export default {
         'Kekuatanmu kurang, memakai zirah ini akan mengurangi kecepatan gerak dan kemampuan pertahananmu.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '称呼统一成 kamu、aku',
   },
   'Armor.typical': {
     from: ['remixed', 'Armor_Info4'],
@@ -47,17 +69,17 @@ export default {
         '{name} pada umumnya menyerap kerusakan hingga {absorb} poin per serangan dan membutuhkan {str} poin Kekuatan.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '来源套话改顺并用本项目占位符',
   },
   'Armor.tooHeavy': {
     from: ['shattered', 'items.armor.armor.probably_too_heavy'],
     edits: [['Mungkin armor ini', 'Zirah ini mungkin']],
-    reason: '对照英文订正并统一术语',
+    reason: '护甲统一叫 zirah',
   },
   'Armor.wearing': {
     from: ['remixed', 'Armor_Info7a'],
     edits: [['Anda sedang memakai %1$s%2$s.', 'Kamu sedang memakai {name}.']],
-    reason: '对照英文订正并统一术语',
+    reason: '称呼统一成 kamu、aku',
   },
   'Armor.wearingCursed': {
     from: ['shattered', 'items.armor.armor.cursed_worn'],
@@ -67,7 +89,7 @@ export default {
         'Kamu sedang memakai {name}, dan karena terkutuk, kamu tidak berdaya',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '护甲统一叫 zirah',
   },
   'Armor.lurking': {
     from: ['remixed', 'Armor_Info8'],
@@ -77,45 +99,47 @@ export default {
         'Kamu bisa merasakan sihir jahat bersembunyi di dalam {name}.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '称呼统一成 kamu、aku',
   },
   'ClassArmor.lowHealth': {
     from: ['remixed', 'ClassArmor_LowHealt'],
     edits: [['Nyawa Anda', 'HP-mu']],
-    reason: '对照英文订正并统一术语',
+    reason: '称呼统一成 kamu、aku；生命值全书统一写 HP',
   },
   'ClassArmor.notEquipped': {
-    from: ['shattered', 'items.armor.classarmor.not_equipped'],
+    from: ['remixed', 'ClassArmor_NotEquipped'],
     edits: [
       [
-        'armor ini untuk dapat memakai kekuatan spesialnya!',
-        'zirah ini untuk menggunakan kekuatan khususnya!',
+        'Anda harus memakai zirah ini untuk mengunakan kekuatan spesialnya!',
+        'Kamu harus memakai zirah ini untuk menggunakan kekuatan khususnya!',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '称呼统一成 kamu、aku',
   },
   'ClassArmor.info': {
     from: ['remixed', 'ClassArmor_Desc'],
     edits: [['terlihat hebat!', 'kelihatan keren!']],
-    reason: '对照英文订正并统一术语',
+    reason: '短句改顺',
   },
-  'ClothArmor.name': { own: '自译，未经母语者审校' },
+  'ClothArmor.name': {
+    from: ['remixed', 'ClothArmor_Name'],
+    edits: [],
+    reason: '英文只差大小写标点时取这一条，译文照抄',
+  },
   'ClothArmor.info': {
-    from: ['shattered', 'items.armor.clotharmor.desc'],
-    edits: [
-      ['Armor ringan ini memberi proteksi biasa.', 'Zirah ringan ini memberi perlindungan dasar.'],
-    ],
-    reason: '对照英文订正并统一术语',
+    from: ['remixed', 'ClothArmor_Desc'],
+    edits: [['memberikan pertahanan', 'memberi perlindungan']],
+    reason: '短句改顺',
   },
   'HuntressArmor.noEnemies': {
-    from: ['shattered', 'items.armor.huntressarmor.no_enemies'],
-    edits: [['dalam jarak pandang.', 'yang terlihat']],
-    reason: '对照英文订正并统一术语',
+    from: ['remixed', 'HuntressArmor_NoEnemies'],
+    edits: [['di pandangan', 'yang terlihat']],
+    reason: '短句改顺',
   },
   'HuntressArmor.notHuntress': {
     from: ['remixed', 'HuntressArmor_NotHuntress'],
     edits: [['dapat menggunakan', 'bisa memakai']],
-    reason: '对照英文订正并统一术语',
+    reason: '短句改顺',
   },
   'HuntressArmor.name': ['remixed', 'HuntressArmor_Name'],
   'HuntressArmor.info': {
@@ -126,12 +150,12 @@ export default {
         'ini bisa menciptakan kipas bilah spektral. Setiap bilah mengincar satu musuh dalam bidang pandang pemburu, dengan kerusakan yang bergantung pada senjata jarak dekat yang sedang dipakainya.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '护甲说明直译不通，按英文改写',
   },
   'LeatherArmor.name': {
-    from: ['shattered', 'items.armor.leatherarmor.name'],
-    edits: [['armor', 'zirah']],
-    reason: '对照英文订正并统一术语',
+    from: ['remixed', 'LeatherArmor_Name'],
+    edits: [],
+    reason: '英文只差大小写标点时取这一条，译文照抄',
   },
   'LeatherArmor.info': {
     from: ['shattered', 'items.armor.leatherarmor.desc'],
@@ -141,12 +165,12 @@ export default {
         'Zirah dari kulit monster yang disamak. Tidak seringan zirah kain, tetapi perlindungannya',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '护甲统一叫 zirah',
   },
   'MageArmor.notMage': {
     from: ['remixed', 'MageArmor_NotMage'],
     edits: [['dapat menggunakan', 'bisa memakai']],
-    reason: '对照英文订正并统一术语',
+    reason: '短句改顺',
   },
   'MageArmor.name': ['remixed', 'MageArmor_Name'],
   'MageArmor.info': {
@@ -154,23 +178,35 @@ export default {
     edits: [
       [
         'Jika menggunakan jubah indah ini, seorang penyihir dapat mengeluarkan mantra dari dunia cair: semua musuh di pandangannya akan terbakar dan tidak dapat bergerak di waktu yang sama.',
-        'Dengan memakai jubah indah ini, penyihir bisa merapal mantra bumi cair: semua musuh dalam bidang pandangnya akan terbakar sekaligus tidak bisa bergerak.',
+        'Dengan memakai jubah indah ini, penyihir bisa merapal mantra tanah leleh: semua musuh dalam bidang pandangnya akan terbakar sekaligus tidak bisa bergerak.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '护甲说明直译不通，按英文改写',
   },
-  'MailArmor.name': { own: '自译，未经母语者审校' },
-  'MailArmor.info': { own: '自译，未经母语者审校' },
-  'PlateArmor.name': { own: '自译，未经母语者审校' },
+  'MailArmor.name': {
+    from: ['remixed', 'MailArmor_Name'],
+    edits: [],
+    reason: '英文只差大小写标点时取这一条，译文照抄',
+  },
+  'MailArmor.info': {
+    from: ['shattered', 'items.armor.mailarmor.desc'],
+    edits: [['armor', 'zirah']],
+    reason: '护甲统一叫 zirah',
+  },
+  'PlateArmor.name': {
+    from: ['remixed', 'town_deco_armorstand_plate_name'],
+    edits: [],
+    reason: '英文只差大小写标点时取这一条，译文照抄',
+  },
   'PlateArmor.info': {
-    from: ['shattered', 'items.armor.platearmor.desc'],
+    from: ['remixed', 'PlateArmor_Desc'],
     edits: [
       [
-        'Piringan logam yang banyak sekali bergabung menjadi pakaian yang memberikan proteksi tak tertandingi untuk petualang yang cukup kuat untuk',
-        'Lempengan logam yang sangat besar disatukan menjadi zirah yang memberi perlindungan tak tertandingi bagi petualang yang cukup kuat',
+        'Lempeng-lempeng logam yang besar digabungkan menjadi sebuah terusan yang memberikan pertahanan tak tertandingi untuk semua petualang yang cukup kuat menanggung',
+        'Lempengan logam yang sangat besar disatukan menjadi zirah yang memberi perlindungan tak tertandingi bagi petualang yang cukup kuat menahan',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '护甲说明直译不通，按英文改写',
   },
   'RogueArmor.fov': {
     from: ['shattered', 'actors.hero.abilities.rogue.smokebomb.fov'],
@@ -180,37 +216,37 @@ export default {
         'bisa melompat ke tempat kosong dalam bidang pandangmu',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '护甲说明直译不通，按英文改写',
   },
   'RogueArmor.notRogue': {
     from: ['remixed', 'RogueArmor_NotRogue'],
-    edits: [['dapat menggunakan', 'bisa memakai']],
-    reason: '对照英文订正并统一术语',
+    edits: [['penjahat yang dapat menggunakan', 'pengembara yang bisa memakai']],
+    reason: '来源的 penjahat 指罪犯，职业名用现成的 pengembara',
   },
   'RogueArmor.name': {
     from: ['remixed', 'RogueArmor_Name'],
-    edits: [['pakaian', 'busana']],
-    reason: '对照英文订正并统一术语',
+    edits: [['pakaian penjahat', 'busana pengembara']],
+    reason: '来源的 penjahat 指罪犯，职业名用现成的 pengembara',
   },
   'RogueArmor.prompt': {
-    from: ['shattered', 'actors.hero.abilities.rogue.smokebomb.prompt'],
-    edits: [['lokasi untuk lompat', 'tempat tujuan lompatan']],
-    reason: '对照英文订正并统一术语',
+    from: ['remixed', 'RogueArmor_Prompt'],
+    edits: [['untuk melompat', 'tujuan lompatan']],
+    reason: '护甲说明直译不通，按英文改写',
   },
   'RogueArmor.info': {
     from: ['remixed', 'RogueArmor_Desc'],
     edits: [
       [
         'Saat mengenakan pakaian gelap ini, seorang penjahat dapat melakukan sebuah trik, yang dinamakan "bom asap" (walaupun tidak ada peledak asli yang digunakan): dia dapat membutakan musuh yang dapat melihatnya dan pergi menghindari.',
-        'Dengan memakai busana gelap ini, penjahat bisa melakukan trik yang disebut "bom asap" (walaupun tanpa bahan peledak sungguhan): ia membutakan musuh yang bisa melihatnya lalu melompat menyingkir.',
+        'Dengan memakai busana gelap ini, pengembara bisa melakukan trik yang disebut "bom asap" (walaupun tanpa bahan peledak sungguhan): ia membutakan musuh yang bisa melihatnya lalu melompat menyingkir.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '来源的 penjahat 指罪犯，职业名用现成的 pengembara',
   },
   'ScaleArmor.name': {
-    from: ['shattered', 'items.armor.scalearmor.name'],
-    edits: [['armor', 'zirah']],
-    reason: '对照英文订正并统一术语',
+    from: ['remixed', 'ScaleArmor_Name'],
+    edits: [],
+    reason: '英文只差大小写标点时取这一条，译文照抄',
   },
   'ScaleArmor.info': {
     from: ['shattered', 'items.armor.scalearmor.desc'],
@@ -220,31 +256,31 @@ export default {
         'yang dijahit pada rompi kulit menghasilkan zirah yang lentur tetapi melindungi.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '护甲统一叫 zirah',
   },
   'WarriorArmor.notWarrior': {
     from: ['remixed', 'WarriorArmor_NotWarrior'],
     edits: [['dapat menggunakan', 'bisa memakai']],
-    reason: '对照英文订正并统一术语',
+    reason: '短句改顺',
   },
   'WarriorArmor.name': {
     from: ['remixed', 'WarriorArmor_Name'],
     edits: [['zirah untuk', 'setelan zirah']],
-    reason: '对照英文订正并统一术语',
+    reason: '道具名按 holder、suit 改顺',
   },
   'WarriorArmor.prompt': {
     from: ['shattered', 'actors.hero.abilities.warrior.heroicleap.prompt'],
     edits: [['untuk melompat', 'lompatan']],
-    reason: '对照英文订正并统一术语',
+    reason: '护甲说明直译不通，按英文改写',
   },
   'WarriorArmor.info': {
     from: ['remixed', 'WarriorArmor_Desc'],
     edits: [
       [
         'zirahnya kelihatan berat, zirah ini memperbolehkan pejuang untuk melakukan lompatan heroik ke lokasi yang ditargetkan, menghantam ke bawah untuk memusingkan musuh.',
-        'tampak berat, zirah ini membuat pejuang bisa melakukan lompatan heroik ke tempat sasaran dan menghantam tanah untuk membuat semua musuh di sekitarnya terpana.',
+        'tampak berat, zirah ini membuat pejuang bisa melakukan lompatan heroik ke tempat sasaran dan menghantam tanah sehingga semua musuh di sekitarnya lumpuh sesaat.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '护甲说明直译不通，按英文改写',
   },
 } satisfies TranslationSources<typeof en>;

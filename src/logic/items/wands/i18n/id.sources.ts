@@ -12,7 +12,7 @@ export default {
         '{wood} yang tipis ini terasa hangat saat disentuh. Siapa tahu apa jadinya jika dipakai?',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '法杖说明和占位符语序订正',
   },
   'Wand.damage': {
     from: ['remixed', 'Wand_Damage'],
@@ -22,14 +22,14 @@ export default {
         'dipakai sebagai senjata jarak dekat, kerusakan rata-ratanya {damage} poin per pukulan.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '法杖说明和占位符语序订正',
   },
   'Wand.weapon': {
     from: ['remixed', 'Wand_Weapon'],
     edits: [
       ['Anda Dapat Menggunakan Tongkat Ini Sebagai', 'Kamu bisa memakai tongkat ini sebagai'],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '称呼统一成 kamu、aku',
   },
   'Wand.fizzles': {
     from: ['remixed', 'Wand_Fizzles'],
@@ -39,37 +39,47 @@ export default {
         'tongkatmu hanya berdesis; sepertinya muatannya habis',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '称呼统一成 kamu、aku',
   },
   'Wand.selfTarget': {
-    from: ['shattered', 'items.wands.wand.self_target'],
-    edits: [
-      ['Kau tidak dapat menargetkan diri sendiri!', 'Kamu tidak bisa membidik dirimu sendiri'],
-    ],
-    reason: '对照英文订正并统一术语',
+    from: ['shattered', 'actors.hero.abilities.armorability.self_target'],
+    edits: [['dapat menargetkan diri sendiri!', 'bisa membidik dirimu sendiri']],
+    reason: '法杖说明和占位符语序订正',
   },
   'Wand.identify': { own: '自译，未经母语者审校' },
   'Wand.prompt': {
     from: ['remixed', 'Wand_Prompt'],
     edits: [['untuk menembak', 'tembakan']],
-    reason: '对照英文订正并统一术语',
+    reason: '法杖说明和占位符语序订正',
   },
   'Wand.broken': { own: '自译，未经母语者审校' },
-  'Wand.unknownName': { own: '自译，未经母语者审校' },
+  'Wand.unknownName': {
+    from: ['remixed', 'Wand_Name'],
+    edits: [['%s Tongkat', 'tongkat {wood}']],
+    reason: '法杖说明和占位符语序订正',
+  },
   'Wand.woods.holly': ['remixed', 'Wand_Wood_Types_0'],
   'Wand.woods.yew': ['remixed', 'Wand_Wood_Types_1'],
-  'Wand.woods.ebony': { own: '自译，未经母语者审校' },
+  'Wand.woods.ebony': ['remixed', 'Wand_Wood_Types_2'],
   'Wand.woods.cherry': ['remixed', 'Wand_Wood_Types_3'],
   'Wand.woods.teak': {
     from: ['remixed', 'Wand_Wood_Types_4'],
     edits: [['kayu jati', 'jati']],
-    reason: '对照英文订正并统一术语',
+    reason: '法杖说明和占位符语序订正',
   },
   'Wand.woods.rowan': ['remixed', 'Wand_Wood_Types_5'],
-  'Wand.woods.willow': { own: '自译，未经母语者审校' },
+  'Wand.woods.willow': {
+    from: ['remixed', 'Wand_Wood_Types_6'],
+    edits: [['willow', 'dedalu']],
+    reason: '法杖说明和占位符语序订正',
+  },
   'Wand.woods.mahogany': ['remixed', 'Wand_Wood_Types_7'],
   'Wand.woods.bamboo': ['remixed', 'Wand_Wood_Types_8'],
-  'Wand.woods.purpleheart': { own: '自译，未经母语者审校' },
+  'Wand.woods.purpleheart': {
+    from: ['remixed', 'Wand_Wood_Types_9'],
+    edits: [['hati ungu', 'purpleheart']],
+    reason: '法杖说明和占位符语序订正',
+  },
   'Wand.woods.oak': ['remixed', 'Wand_Wood_Types_10'],
   'Wand.woods.birch': ['remixed', 'Wand_Wood_Types_11'],
   'WandOfAmok.name': ['remixed', 'WandOfAmok_Name'],
@@ -77,7 +87,7 @@ export default {
   'WandOfAmok.info': {
     from: ['remixed', 'WandOfAmok_Info'],
     edits: [['akan membuat target mengamuk,', 'membuat sasarannya mengamuk dan']],
-    reason: '对照英文订正并统一术语',
+    reason: '法杖说明和占位符语序订正',
   },
   'WandOfAvalanche.name': ['remixed', 'WandOfAvalanche_Name'],
   'WandOfAvalanche.killed': {
@@ -88,19 +98,23 @@ export default {
         'Kamu membunuh dirimu sendiri dengan Tongkat Longsor milikmu...',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '称呼统一成 kamu；法杖统一叫 tongkat',
   },
   'WandOfAvalanche.info': {
     from: ['remixed', 'WandOfAvalanche_Info'],
     edits: [
       [
         'Ketika pelepasan tongkat ini mengenai dinding (atau rintangan padat lainnya) itu menyebabkan longsoran batu, merusak dan membuat semua makhluk di area yang terkena dampak stun.',
-        'Saat lecutan tongkat ini mengenai dinding (atau rintangan padat lain), terjadi longsoran batu yang melukai dan membuat terpana semua makhluk di area yang terkena.',
+        'Saat lecutan tongkat ini mengenai dinding (atau rintangan padat lain), terjadi longsoran batu yang melukai dan melumpuhkan sesaat semua makhluk di area yang terkena.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '法杖说明和占位符语序订正',
   },
-  'WandOfBlink.name': { own: '自译，未经母语者审校' },
+  'WandOfBlink.name': {
+    from: ['remixed', 'WandOfBlink_Name'],
+    edits: [['tongkat teleportasi', 'Tongkat Kedip']],
+    reason: '来源名和传送法杖重名',
+  },
   'WandOfBlink.info': {
     from: ['remixed', 'WandOfBlink_Info'],
     edits: [
@@ -109,9 +123,13 @@ export default {
         'memungkinkanmu berteleportasi ke arah yang dipilih. Makhluk dan penghalang berupa benda mati akan menahan teleportasi itu.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '称呼统一成 kamu、aku',
   },
-  'WandOfDisintegration.name': { own: '自译，未经母语者审校' },
+  'WandOfDisintegration.name': {
+    from: ['remixed', 'WandOfDisintegration_Name'],
+    edits: [['Kehacuran', 'Penghancur']],
+    reason: '来源的 Kehacuran 是“毁灭”这个状态，法杖名按破碎版的 penghancur',
+  },
   'WandOfDisintegration.info': {
     from: ['remixed', 'WandOfDisintegration_Info'],
     edits: [
@@ -120,22 +138,18 @@ export default {
         'penghancur yang menembus semua makhluk di jalurnya. Makin banyak sasaran yang kena, makin besar kerusakan pada masing-masing.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '法杖说明直译不通',
   },
-  'WandOfFirebolt.name': {
-    from: ['remixed', 'WandOfFirebolt_Name'],
-    edits: [['Api', 'Bola Api']],
-    reason: '对照英文订正并统一术语',
-  },
+  'WandOfFirebolt.name': ['remixed', 'WandOfFirebolt_Name'],
   'WandOfFirebolt.killed': {
     from: ['shattered', 'items.wands.wandoflightning.ondeath'],
     edits: [
       [
         'Kau bunuh diri dengan Tongkat Sihir Petir milikmu sendiri...',
-        'Kamu membunuh dirimu sendiri dengan Tongkat Bola Api milikmu...',
+        'Kamu membunuh dirimu sendiri dengan Tongkat Api milikmu...',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '称呼统一成 kamu；法杖统一叫 tongkat',
   },
   'WandOfFirebolt.info': {
     from: ['remixed', 'WandOfFirebolt_Info'],
@@ -145,7 +159,7 @@ export default {
         'ini melepaskan semburan api sihir. Ia menyulut medan yang mudah terbakar, serta melukai',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '法杖统一叫 tongkat',
   },
   'WandOfFlock.baa1': ['shattered', 'actors.mobs.npcs.sheep.baa!'],
   'WandOfFlock.baa2': ['shattered', 'actors.mobs.npcs.sheep.baa?'],
@@ -154,7 +168,7 @@ export default {
   'WandOfFlock.name': {
     from: ['remixed', 'WandOfFlock_Name'],
     edits: [['kawanan', 'Kawanan']],
-    reason: '对照英文订正并统一术语',
+    reason: '大小写、标点照英文',
   },
   'WandOfFlock.info': {
     from: ['remixed', 'WandOfFlock_Info'],
@@ -164,7 +178,7 @@ export default {
         'Sekali kibasan tongkat ini memanggil sekawanan domba sihir, yang menjadi rintangan sementara yang tak bisa',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '法杖说明直译不通',
   },
   'WandOfFlock.sheep': ['shattered', 'actors.mobs.npcs.sheep.name'],
   'WandOfFlock.sheepInfo': {
@@ -175,12 +189,12 @@ export default {
         'domba sihir. Apa ajaibnya? Kamu tidak bisa membunuhnya. Ia akan berdiri di sana sampai lenyap secara ajaib, sambil terus memamah biak',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '法杖说明直译不通',
   },
   'WandOfLightning.name': {
-    from: ['shattered', 'items.wands.wandoflightning.name'],
-    edits: [['tongkat sihir petir', 'Tongkat Petir']],
-    reason: '对照英文订正并统一术语',
+    from: ['remixed', 'WandOfLightning_Name'],
+    edits: [['tongkat petir', 'Tongkat Petir']],
+    reason: '大小写、标点照英文',
   },
   'WandOfLightning.killed': {
     from: ['shattered', 'items.wands.wandoflightning.ondeath'],
@@ -190,7 +204,7 @@ export default {
         'Kamu membunuh dirimu sendiri dengan Tongkat Petir milikmu...',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '称呼统一成 kamu；法杖统一叫 tongkat',
   },
   'WandOfLightning.info': {
     from: ['remixed', 'WandOfLightning_Info'],
@@ -200,12 +214,12 @@ export default {
         'mematikan yang melukai beberapa makhluk yang berdiri berdekatan.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '法杖说明直译不通',
   },
   'WandOfMagicMissile.selectWand': {
     from: ['remixed', 'WandOfMagicMissile_SelectWand'],
     edits: [['pilih tongkat untuk di tingkatkan', 'Pilih tongkat untuk ditingkatkan']],
-    reason: '对照英文订正并统一术语',
+    reason: '大小写、标点照英文',
   },
   'WandOfMagicMissile.disenchanted': {
     from: ['remixed', 'WandOfMagicMissile_Desinchanted'],
@@ -215,9 +229,13 @@ export default {
         'kamu melucuti sihir Tongkat Misil Sihir dan memakai sarinya untuk meningkatkan {item} milikmu',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '称呼统一成 kamu、aku；法杖统一叫 tongkat',
   },
-  'WandOfMagicMissile.name': { own: '自译，未经母语者审校' },
+  'WandOfMagicMissile.name': {
+    from: ['shattered', 'items.wands.wandofmagicmissile.name'],
+    edits: [['tongkat sihir misil magis', 'Tongkat Misil Sihir']],
+    reason: '法杖统一叫 tongkat',
+  },
   'WandOfMagicMissile.killed': {
     from: ['remixed', 'WandOfMagicMissile_Info1'],
     edits: [
@@ -226,7 +244,7 @@ export default {
         'Kamu membunuh dirimu sendiri dengan Tongkat Misil Sihir milikmu...',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '称呼统一成 kamu、aku；法杖统一叫 tongkat',
   },
   'WandOfMagicMissile.info': {
     from: ['remixed', 'WandOfMagicMissile_Info'],
@@ -236,10 +254,10 @@ export default {
         'misil energi sihir murni yang menimbulkan kerusakan sedang pada sasaran.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '法杖说明直译不通',
   },
   'WandOfPoison.name': ['remixed', 'WandOfPoison_Name'],
-  'WandOfPoison.nothing': ['remixed', 'WandOfPoison_Info1'],
+  'WandOfPoison.nothing': ['remixed', 'WandOfAmok_Info1'],
   'WandOfPoison.info': {
     from: ['remixed', 'WandOfPoison_Info'],
     edits: [
@@ -248,17 +266,17 @@ export default {
         'Semburan keji dari sepotong kayu bengkok ini melumuri sasarannya dengan bisa mematikan. Makhluk yang keracunan akan terluka secara berkala sampai efeknya berakhir. Lama efeknya bertambah sesuai',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '法杖说明直译不通',
   },
   'WandOfReach.transported': {
     from: ['remixed', 'WandOfTelekinesis_YouNowHave'],
     edits: [
       [
         'Anda telah secara ajaib memindahkan %s ke dalam ransel Anda',
-        'Secara ajaib kamu memindahkan {item} ke dalam ranselmu',
+        'Secara ajaib kamu memindahkan {item} ke dalam tas punggungmu',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '称呼统一成 kamu、aku',
   },
   'WandOfReach.name': { own: '自译，未经母语者审校' },
   'WandOfReach.info': {
@@ -266,17 +284,17 @@ export default {
     edits: [
       [
         'Gelombang kekuatan sihir dari tongkat ini akan mempengaruhi semua sel dalam perjalanannya memicu jebakan, menginjak-injak tumbuhan tinggi, membuka pintu tertutup dan menutup pintu terbuka. Mereka juga mendorong monster kembali.',
-        'Tongkat serbaguna ini bisa dipakai untuk meraih benda dari jauh dan bertukar tempat dengan musuh. Gelombang daya sihirnya mempengaruhi semua petak yang dilaluinya: memicu jebakan, menginjak rata tumbuhan tinggi, membuka pintu yang tertutup, dan menutup pintu yang terbuka.',
+        'Tongkat serbaguna ini bisa dipakai untuk meraih benda dari jauh dan bertukar tempat dengan musuh. Gelombang daya sihirnya memengaruhi semua petak yang dilaluinya: memicu jebakan, menginjak rata tumbuhan tinggi, membuka pintu yang tertutup, dan menutup pintu yang terbuka.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '英文词改成全书统一的印尼语叫法',
   },
   'WandOfRegrowth.name': {
-    from: ['shattered', 'items.wands.wandofregrowth.name'],
-    edits: [['tongkat sihir pertumbuhan', 'Tongkat Pertumbuhan']],
-    reason: '对照英文订正并统一术语',
+    from: ['remixed', 'WandOfRegrowth_Name'],
+    edits: [['Pertumbuhan Kembali', 'Pertumbuhan']],
+    reason: '法杖说明直译不通',
   },
-  'WandOfRegrowth.nothing': ['remixed', 'WandOfRegrowth_Info1'],
+  'WandOfRegrowth.nothing': ['remixed', 'WandOfAmok_Info1'],
   'WandOfRegrowth.info': {
     from: ['remixed', 'WandOfRegrowth_Info'],
     edits: [
@@ -285,26 +303,30 @@ export default {
         '"Saat kehidupan berakhir, kehidupan baru selalu mulai tumbuh... Siklus abadi itu selalu bertahan!"',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '法杖说明直译不通',
   },
   'WandOfSlowness.name': {
     from: ['remixed', 'WandOfSlowness_Name'],
     edits: [['Kelambatan', 'Pelambat']],
-    reason: '对照英文订正并统一术语',
+    reason: '法杖说明直译不通',
   },
-  'WandOfSlowness.nothing': ['remixed', 'WandOfSlowness_Info1'],
+  'WandOfSlowness.nothing': ['remixed', 'WandOfAmok_Info1'],
   'WandOfSlowness.info': {
     from: ['remixed', 'WandOfSlowness_Info'],
     edits: [['akan menyebabkan', 'membuat']],
-    reason: '对照英文订正并统一术语',
+    reason: '法杖说明直译不通',
   },
   'WandOfTeleportation.name': {
     from: ['remixed', 'WandOfTeleportation_Name'],
     edits: [['tongkat teleportasi', 'Tongkat Teleportasi']],
-    reason: '对照英文订正并统一术语',
+    reason: '大小写、标点照英文',
   },
-  'WandOfTeleportation.teleported': { own: '自译，未经母语者审校' },
-  'WandOfTeleportation.nothing': ['remixed', 'WandOfTeleportation_Info2'],
+  'WandOfTeleportation.teleported': {
+    from: ['remixed', 'WandOfTeleportation_Info1'],
+    edits: [['%1$s teleportasi %2$s', '{name} memindahkan {target}']],
+    reason: '法杖说明直译不通',
+  },
+  'WandOfTeleportation.nothing': ['remixed', 'WandOfAmok_Info1'],
   'WandOfTeleportation.info': {
     from: ['remixed', 'WandOfTeleportation_Info'],
     edits: [
@@ -313,6 +335,6 @@ export default {
         'Semburan tongkat ini memindahkan makhluk, di luar kemauannya, ke tempat acak di lantai',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '地城层叫 lantai，角色和物品的等级叫 level',
   },
 } satisfies TranslationSources<typeof en>;

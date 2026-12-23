@@ -7,11 +7,11 @@ import type { Translation } from '@shared/i18n';
 export default {
   Ring: {
     identify:
-      'kamu kini cukup mengenal {item} milikmu untuk mengidentifikasinya. Ternyata {result}.',
+      'sekarang kamu sudah mengenal {item} milikmu dengan cukup baik untuk mengenalinya. Ini adalah {result}.',
     unequipTitle: 'Lepas satu cincin',
     unequipMessage:
       'Kamu hanya bisa memakai dua cincin sekaligus. Lepaskan salah satu cincin yang kamu pakai.',
-    known: 'Ini {item}',
+    known: 'Ini adalah {item}',
     tightens: '{item} milikmu mengetat di jarimu dengan menyakitkan',
     broken: '{item} rusak',
     unknownName: 'cincin {gem}',
@@ -33,12 +33,12 @@ export default {
       emerald: 'zamrud',
       sapphire: 'safir',
       quartz: 'kuarsa',
-      agate: 'akik',
+      agate: 'batu akik',
     },
   },
   RingOfAccuracy: {
     name: 'Cincin Akurasi',
-    info: 'Cincin ini meningkatkan peluangmu mengenai musuh.',
+    info: 'Cincin ini meningkatkan peluangmu untuk mengenai musuh.',
   },
   RingOfDetection: {
     name: 'Cincin Deteksi',
@@ -50,7 +50,7 @@ export default {
   },
   RingOfEvasion: {
     name: 'Cincin Penghindaran',
-    info: 'Cincin ini meningkatkan peluangmu menghindari serangan musuh.',
+    info: 'Cincin ini meningkatkan peluangmu untuk menghindari serangan musuh.',
   },
   RingOfHaggler: {
     name: 'Cincin Tawar-Menawar',

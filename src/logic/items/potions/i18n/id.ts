@@ -36,7 +36,7 @@ export default {
     desc: 'Pengalaman dari begitu banyak pertempuran yang disarikan menjadi cairan; tegukan ini langsung menaikkan level pengalamanmu.',
   },
   PotionOfFrost: {
-    name: 'Ramuan Beku',
+    name: 'Ramuan Pembekuan',
     desc: 'Begitu terkena udara terbuka, zat ini menguap menjadi awan beku yang membuat makhluk apa pun yang menyentuhnya membeku di tempat, tidak bisa bertindak maupun bergerak.',
   },
   PotionOfHealing: {
@@ -46,7 +46,7 @@ export default {
   },
   PotionOfInvisibility: {
     name: 'Ramuan Tak Terlihat',
-    desc: 'Meminum ramuan ini membuatmu tak terlihat untuk sementara. Selama tak terlihat, musuh tidak bisa melihatmu. Menyerang musuh, atau memakai tongkat maupun gulungan di depan mata musuh, akan menghilangkan efeknya.',
+    desc: 'Meminum ramuan ini membuatmu tak terlihat untuk sementara. Selama kamu tak terlihat, musuh tidak bisa melihatmu. Menyerang musuh, atau memakai tongkat maupun gulungan di depan mata musuh, akan menghilangkan efeknya.',
     apply: 'Kamu melihat tanganmu menjadi tak terlihat!',
   },
   PotionOfLevitation: {
@@ -59,16 +59,16 @@ export default {
     desc: 'Labu ini berisi senyawa tidak stabil yang akan menyambar menjadi api begitu terkena udara terbuka.',
   },
   PotionOfMight: {
-    name: 'Ramuan Keperkasaan',
+    name: 'Ramuan Kehebatan',
     apply: 'Kekuatan baru mengalir deras di tubuhmu.',
-    desc: 'Cairan dahsyat ini mengalir ke otot-ototmu, menambah Kekuatan satu poin dan HP lima poin secara permanen.',
-    status: '+1 Kkt, +5 HP',
+    desc: 'Ramuan kuat ini akan bergerak melalui ototmu, secara permanen meningkatkan kekuatanmu sebanyak satu poin dan HP sebanyak lima poin.',
+    status: '+1 Kekuatan, +5 HP',
   },
   PotionOfMindVision: {
-    name: 'Ramuan Penglihatan Batin',
+    name: 'Ramuan Penglihatan Pikiran',
     desc: 'Setelah meminumnya, pikiranmu selaras dengan jejak batin makhluk di kejauhan, sehingga kamu bisa merasakan kehadiran makhluk hidup di balik dinding. Ramuan ini juga membuatmu bisa melihat menembus dinding dan pintu di dekatmu.',
     others: 'Entah bagaimana kamu bisa merasakan kehadiran pikiran makhluk lain!',
-    alone: 'Entah bagaimana kamu tahu bahwa saat ini kamu sendirian di lantai ini.',
+    alone: 'Kamu dapat merasakan bahwa kamu sendirian di lantai ini sekarang.',
   },
   PotionOfParalyticGas: {
     name: 'Ramuan Gas Pelumpuh',
@@ -78,13 +78,13 @@ export default {
     name: 'Ramuan Pemurnian',
     desc: 'Reagen ini dengan cepat menetralkan semua gas berbahaya di area efeknya. Meminumnya memberimu kekebalan sementara terhadap gas semacam itu.',
     freshness: 'Kamu merasakan kesegaran yang tidak biasa di udara.',
-    noSmell: 'Kamu tidak bisa mencium bau apa pun lagi!',
+    noSmell: 'Kamu telah berhenti mencium bau apa pun!',
   },
   PotionOfStrength: {
     name: 'Ramuan Kekuatan',
     desc: 'Cairan dahsyat ini mengalir ke otot-ototmu, menambah Kekuatan satu poin secara permanen.',
     apply: 'Kekuatan baru mengalir deras di tubuhmu.',
-    status: '+1 Kkt',
+    status: '+1 Kekuatan',
   },
   PotionOfToxicGas: {
     name: 'Ramuan Gas Beracun',

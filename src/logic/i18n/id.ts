@@ -6,7 +6,7 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   Badges: {
-    endorsed: 'Lencana diberikan: {badge}',
+    endorsed: 'Lencana yang sudah didapat: {badge}',
     newSuper: 'Lencana super baru: {badge}',
     new: 'Lencana baru: {badge}',
   },
@@ -18,9 +18,9 @@ export default {
     wellOfAwareness: 'Sumur Pengetahuan',
     wellOfTransmutation: 'Sumur Transmutasi',
     sacrificialFire: 'Ruang persembahan',
-    alchemy: 'Kuali alkimia',
+    alchemy: 'Panci peracik',
     garden: 'Taman',
-    statue: 'Patung hidup',
+    statue: 'Patung tersihir',
     ghost: 'Hantu sedih',
     wandmaker: 'Pembuat tongkat tua',
     troll: 'Pandai besi troll',
@@ -32,7 +32,7 @@ export default {
     nightMode: 'Berhati-hatilah, dungeon lebih berbahaya lagi di malam hari!',
     chasm: 'Langkah kakimu bergema di seluruh dungeon.',
     water: 'Kamu mendengar percikan air di sekitarmu.',
-    grass: 'Aroma tumbuhan terasa pekat di udara.',
+    grass: 'Bau tanam-tanaman sangat menyengat di udara.',
     secrets: 'Suasananya mengisyaratkan bahwa lantai ini menyimpan banyak rahasia.',
   },
 } satisfies Translation<typeof en, 'id'>;

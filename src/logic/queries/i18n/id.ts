@@ -11,21 +11,21 @@ export default {
       'Kamu bisa melihat {item} di dalamnya, tetapi untuk membuka peti ini kamu perlu kunci emas.',
     unknown: 'Kamu tidak tahu ada apa di sana.',
     nothing: 'Tidak ada apa-apa di sini.',
-    sale: 'DIJUAL: {item} - {price} emas',
+    sale: 'DIJUAL: {item} - {price}g',
     chest: 'Peti',
     lockedChest: 'Peti terkunci',
-    tomb: 'Makam',
-    skeleton: 'Sisa kerangka',
+    tomb: 'Kuburan',
+    skeleton: 'Kerangka mayat',
     wontKnow: 'Kamu tidak akan tahu isinya sampai membukanya!',
     owner:
       'Makam kuno ini mungkin berisi sesuatu yang berguna, tetapi pemiliknya pasti akan keberatan jika diperiksa.',
     remains:
-      'Hanya ini yang tersisa dari salah satu pendahulumu. Mungkin ada barang berharga yang layak diperiksa.',
+      'Semua itu adalah peninggalan dari salah satu pendahulumu. Tidak ada salahnya mengecek mungkin ada sesuatu yang berguna.',
     needKey:
       'Kamu tidak akan tahu isinya sampai membukanya! Tetapi untuk membukanya kamu perlu kunci emas.',
     mobStatus: '{status}.',
   },
   heroSheet: {
-    title: '{className} level {level}',
+    title: 'Level {level} {className}',
   },
 } satisfies Translation<typeof en, 'id'>;

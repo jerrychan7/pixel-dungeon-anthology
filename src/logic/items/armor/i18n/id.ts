@@ -6,12 +6,12 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   Armor: {
-    equipCursed: '{item} milikmu mencengkeram tubuhmu dengan menyakitkan',
+    equipCursed: '{item} milikmu mengencangkan dirinya di sekelilingmu dengan menyakitkan',
     identify:
-      'kamu kini cukup mengenal {item} milikmu untuk mengidentifikasinya. Ternyata {result}.',
+      'sekarang kamu sudah mengenal {item} milikmu dengan cukup baik untuk mengenalinya. Ini adalah {result}.',
     broken: '{item} rusak :{str}',
     incompatible: 'Interaksi antara jenis sihir yang berbeda telah menghapus glyph pada zirah ini!',
-    enchanted: 'Benda ini disihir.',
+    enchanted: 'Ini telah disihir.',
     absorb: '\n\n{name} ini menyerap kerusakan hingga {absorb} poin per serangan. ',
     encumberedWorn:
       '\n\nKarena Kekuatanmu kurang, kecepatan gerak dan kemampuan pertahananmu berkurang. ',
@@ -47,22 +47,22 @@ export default {
   MageArmor: {
     notMage: 'Hanya penyihir yang bisa memakai zirah ini!',
     name: 'jubah penyihir',
-    info: 'Dengan memakai jubah indah ini, penyihir bisa merapal mantra bumi cair: semua musuh dalam bidang pandangnya akan terbakar sekaligus tidak bisa bergerak.',
+    info: 'Dengan memakai jubah indah ini, penyihir bisa merapal mantra tanah leleh: semua musuh dalam bidang pandangnya akan terbakar sekaligus tidak bisa bergerak.',
   },
   MailArmor: {
     name: 'zirah rantai',
-    info: 'Cincin-cincin logam yang saling terkait membentuk zirah yang tangguh tetapi lentur.',
+    info: 'Logam-logam saling terhubung menciptakan zirah yang cukup kuat dan fleksibel.',
   },
   PlateArmor: {
-    name: 'zirah pelat',
+    name: 'lempeng zirah',
     info: 'Lempengan logam yang sangat besar disatukan menjadi zirah yang memberi perlindungan tak tertandingi bagi petualang yang cukup kuat menahan beratnya.',
   },
   RogueArmor: {
     fov: 'Kamu hanya bisa melompat ke tempat kosong dalam bidang pandangmu',
-    notRogue: 'Hanya penjahat yang bisa memakai zirah ini!',
-    name: 'busana penjahat',
+    notRogue: 'Hanya pengembara yang bisa memakai zirah ini!',
+    name: 'busana pengembara',
     prompt: 'Pilih tempat tujuan lompatan',
-    info: 'Dengan memakai busana gelap ini, penjahat bisa melakukan trik yang disebut "bom asap" (walaupun tanpa bahan peledak sungguhan): ia membutakan musuh yang bisa melihatnya lalu melompat menyingkir.',
+    info: 'Dengan memakai busana gelap ini, pengembara bisa melakukan trik yang disebut "bom asap" (walaupun tanpa bahan peledak sungguhan): ia membutakan musuh yang bisa melihatnya lalu melompat menyingkir.',
   },
   ScaleArmor: {
     name: 'zirah sisik',
@@ -72,6 +72,6 @@ export default {
     notWarrior: 'Hanya pejuang yang bisa memakai zirah ini!',
     name: 'setelan zirah pejuang',
     prompt: 'Pilih arah lompatan',
-    info: 'Walaupun tampak berat, zirah ini membuat pejuang bisa melakukan lompatan heroik ke tempat sasaran dan menghantam tanah untuk membuat semua musuh di sekitarnya terpana.',
+    info: 'Walaupun tampak berat, zirah ini membuat pejuang bisa melakukan lompatan heroik ke tempat sasaran dan menghantam tanah sehingga semua musuh di sekitarnya lumpuh sesaat.',
   },
 } satisfies Translation<typeof en, 'id'>;

@@ -5,30 +5,34 @@ import type { en } from './en';
 
 export default {
   'Boomerang.name': ['shattered', 'items.weapon.missiles.boomerang.name'],
-  'Boomerang.info': { own: '自译，未经母语者审校' },
-  'CurareDart.name': { own: '自译，未经母语者审校' },
+  'Boomerang.info': ['shattered', 'items.weapon.missiles.boomerang.desc'],
+  'CurareDart.name': {
+    from: ['remixed', 'CurareDart_Name'],
+    edits: [['curare dart', 'anak panah curare']],
+    reason: '来源的 curare dart 是英文语序',
+  },
   'CurareDart.info': {
     from: ['remixed', 'CurareDart_Info'],
     edits: [
       [
-        'Anak panah kecil yang jahat ini tidak memberikan banyak kerusakan, tetapi mereka dapat melumpuhkan target sehingga membuatnya tidak berdaya dan tidak',
-        'Dart kecil jahat ini tidak menimbulkan banyak kerusakan, tetapi bisa melumpuhkan sasaran sehingga tak berdaya dan tak bisa',
+        'yang jahat ini tidak memberikan banyak kerusakan, tetapi mereka dapat melumpuhkan target sehingga membuatnya tidak berdaya dan tidak',
+        'jahat ini tidak menimbulkan banyak kerusakan, tetapi bisa melumpuhkan sasaran sehingga tak berdaya dan tak bisa',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '武器说明直译不通或有错字（timah 是锡）',
   },
-  'Dart.name': { own: '自译，未经母语者审校' },
+  'Dart.name': ['shattered', 'items.weapon.missiles.darts.dart.name'],
   'Dart.info': { own: '自译，未经母语者审校' },
-  'IncendiaryDart.name': { own: '自译，未经母语者审校' },
+  'IncendiaryDart.name': ['shattered', 'items.weapon.missiles.darts.incendiarydart.name'],
   'IncendiaryDart.info': {
     from: ['remixed', 'IncendiaryDart_Info'],
     edits: [
       [
         'Lonjakan pada masing-masing anak panah ini dirancang untuk menjepitnya ke targetnya sementara senyawa tidak stabil yang diikatkan pada panjangnya meledak menjadi nyala api yang cemerlang.',
-        'Paku pada setiap dart ini dirancang untuk menancap di sasaran, sementara senyawa labil yang diikatkan sepanjang batangnya meledak menjadi nyala terang.',
+        'Paku pada setiap anak panah ini dirancang untuk menancap di sasaran, sementara senyawa labil yang diikatkan sepanjang batangnya meledak menjadi nyala terang.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '武器说明直译不通或有错字（timah 是锡）',
   },
   'Javelin.name': ['shattered', 'items.weapon.missiles.javelin.name'],
   'Javelin.info': {
@@ -39,7 +43,7 @@ export default {
         'Batang logam ini diberi bobot agar ujung runcingnya tetap di depan saat melesat di',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '武器说明直译不通或有错字（timah 是锡）',
   },
   'MissileWeapon.title': ['remixed', 'MissileWeapon_Missiles'],
   'MissileWeapon.yes': ['shattered', 'items.artifacts.chaliceofblood.yes'],
@@ -47,7 +51,7 @@ export default {
   'MissileWeapon.sure': {
     from: ['remixed', 'MissileWeapon_Sure'],
     edits: [['Apakah Anda yakin akan menggunakan ini', 'Yakin mau memakainya']],
-    reason: '对照英文订正并统一术语',
+    reason: '称呼统一成 kamu、aku',
   },
   'MissileWeapon.average': {
     from: ['remixed', 'MissileWeapon_Info1'],
@@ -57,30 +61,34 @@ export default {
         'Kerusakan rata-rata senjata ini {damage} poin per',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '来源把“平均”说成“通常”',
   },
   'MissileWeapon.encumbered': {
-    from: ['remixed', 'MissileWeapon_Info2'],
+    from: ['remixed', 'MeleeWeapon_Info6a'],
     edits: [
       [
         'kekuatan yang tidak memadai akurasi dan kecepatan serangan menggunakan ini %s',
         'Kekuatanmu kurang, akurasi dan kecepatan seranganmu dengan {name} ini',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '漏了命中，占位符句子改顺',
   },
   'MissileWeapon.strong': {
-    from: ['remixed', 'MissileWeapon_Info3'],
+    from: ['remixed', 'MeleeWeapon_Info6b'],
     edits: [
       [
         'kekuatan yang lebih serangan Anda menggunakan ini %s',
         'Kekuatanmu berlebih, kerusakan seranganmu dengan {name} ini',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '称呼统一成 kamu、aku',
   },
-  'MissileWeapon.held': { own: '自译，未经母语者审校' },
-  'Shuriken.name': { own: '自译，未经母语者审校' },
+  'MissileWeapon.held': {
+    from: ['remixed', 'MissileWeapon_Info4'],
+    edits: [['Anda memegang %s', 'Kamu memegang {name}']],
+    reason: '称呼统一成 kamu、aku',
+  },
+  'Shuriken.name': ['shattered', 'items.weapon.missiles.shuriken.name'],
   'Shuriken.info': {
     from: ['remixed', 'Shuriken_Info'],
     edits: [
@@ -89,9 +97,9 @@ export default {
         'Kepingan logam berbentuk bintang dengan bilah setajam silet ini menimbulkan kerusakan besar saat kena sasaran. Bisa',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '武器说明直译不通或有错字（timah 是锡）',
   },
-  'Tamahawk.name': { own: '自译，未经母语者审校' },
+  'Tamahawk.name': ['shattered', 'items.weapon.missiles.tomahawk.name'],
   'Tamahawk.info': {
     from: ['remixed', 'Tamahawk_Info'],
     edits: [
@@ -100,6 +108,6 @@ export default {
         'tetapi tetap membutuhkan Kekuatan yang besar agar bisa dipakai dengan baik.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '武器说明直译不通或有错字（timah 是锡）',
   },
 } satisfies TranslationSources<typeof en>;

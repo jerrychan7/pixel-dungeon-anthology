@@ -5,40 +5,31 @@ import type { en } from './en';
 
 export default {
   'ConfusionGas.tileDesc': {
-    from: ['shattered', 'actors.blobs.confusiongas.desc'],
-    edits: [['memabukkan berterbangan', 'pembingung berputar-putar']],
-    reason: '对照英文订正并统一术语',
+    from: ['remixed', 'ConfusionGas_Info'],
+    edits: [['kebingungan', 'pembingung']],
+    reason: '气体叫法按药水和附魔订正',
   },
   'Fire.tileDesc': ['shattered', 'actors.blobs.fire.desc'],
   'Foliage.tileDesc': {
-    from: ['shattered', 'actors.blobs.foliage.desc'],
-    edits: [
-      [
-        'Berkas cahaya menyinari taman bawah tanah yang suram.',
-        'Berkas-berkas cahaya menembus keremangan taman bawah tanah.',
-      ],
-    ],
-    reason: '对照英文订正并统一术语',
+    from: ['remixed', 'Foliage_Info'],
+    edits: [['Poros cahaya menembus kegelapan', 'Berkas-berkas cahaya menembus keremangan']],
+    reason: 'poros cahaya 是把 shaft 直译成“轴”',
   },
   'ParalyticGas.tileDesc': {
-    from: ['shattered', 'actors.blobs.paralyticgas.desc'],
-    edits: [['berterbangan', 'berputar-putar']],
-    reason: '对照英文订正并统一术语',
+    from: ['remixed', 'ParalyticGas_Info'],
+    edits: [['lumpuh', 'pelumpuh']],
+    reason: '气体叫法按药水和附魔订正',
   },
   'SacrificialFire.worthy': { own: '自译，未经母语者审校' },
   'SacrificialFire.unworthy': { own: '自译，未经母语者审校' },
   'SacrificialFire.reward': { own: '自译，未经母语者审校' },
   'SacrificialFire.tileDesc': { own: '自译，未经母语者审校' },
   'Marked.name': { own: '自译，未经母语者审校' },
-  'ToxicGas.tileDesc': {
-    from: ['shattered', 'actors.blobs.toxicgas.desc'],
-    edits: [['racun kehijauan berterbangan', 'gas beracun kehijauan berputar-putar']],
-    reason: '对照英文订正并统一术语',
-  },
+  'ToxicGas.tileDesc': ['shattered', 'actors.blobs.toxicgas.desc'],
   'ToxicGas.died': {
     from: ['shattered', 'actors.blobs.toxicgas.ondeath'],
     edits: [['beracun...', 'beracun..']],
-    reason: '对照英文订正并统一术语',
+    reason: '按英文保留两个点',
   },
   'WaterOfAwareness.procced': {
     from: ['remixed', 'WaterOfAwareness_Procced'],
@@ -48,13 +39,13 @@ export default {
         'menyesapnya, kamu merasakan pengetahuan mengalir ke dalam pikiranmu. Kini kamu tahu segalanya tentang barang yang kamu pakai. Kamu juga merasakan semua barang di lantai ini',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '称呼统一成 kamu、aku；地城层叫 lantai，角色和物品的等级叫 level',
   },
   'WaterOfAwareness.tileDesc': { own: '自译，未经母语者审校' },
   'WaterOfHealth.procced': {
     from: ['shattered', 'actors.blobs.waterofhealth.procced'],
     edits: [['Ketika kamu meneguknya,', 'Saat menyesapnya,']],
-    reason: '对照英文订正并统一术语',
+    reason: '句子不通顺或有 di 分写错误',
   },
   'WaterOfHealth.tileDesc': {
     from: ['remixed', 'WaterOfHealth_Info'],
@@ -64,7 +55,7 @@ export default {
         'penyembuhan terpancar dari air sumur ini. Sesaplah airnya untuk menyembuhkan lukamu dan menghilangkan',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '称呼统一成 kamu、aku',
   },
   'WaterOfTransmutation.tileDesc': {
     from: ['remixed', 'WaterOfTransmutation_Info'],
@@ -74,7 +65,7 @@ export default {
         'Lemparkan sebuah barang ke dalam sumur untuk mengubahnya menjadi barang',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '句子不通顺或有 di 分写错误',
   },
   'Web.tileDesc': {
     from: ['remixed', 'Web_Info'],
@@ -84,6 +75,6 @@ export default {
         'Semuanya di sini tertutup sarang laba-laba tebal.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '句子不通顺或有 di 分写错误',
   },
 } satisfies TranslationSources<typeof en>;

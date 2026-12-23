@@ -12,9 +12,9 @@ export default {
   Blacksmith: {
     name: 'pandai besi troll',
     gold1:
-      'Hei manusia! Mau berguna, eh? Ambil beliung ini dan tambangkan aku _bijih emas gelap_, _15 buah_ mestinya cukup. Apa maksudmu, bagaimana aku membayarnya? Dasar rakus...\nBaik, baik, aku tidak punya uang untuk membayar, tapi aku bisa mengerjakan pandai besi untukmu. Anggap dirimu beruntung, cuma aku pandai besi di sekitar sini.',
+      'Hei manusia! Mau berguna, eh? Ambil beliung ini dan tambangkan aku _bijih emas gelap_, _15 buah_ mestinya cukup. Apa maksudmu, bagaimana aku membayarnya? Dasar rakus...\nBaik, baik, aku tidak punya uang untuk membayar, tapi aku bisa menempakan sesuatu untukmu. Anggap dirimu beruntung, cuma aku pandai besi di sekitar sini.',
     blood1:
-      'Hei manusia! Mau berguna, eh? Ambil beliung ini dan _bunuh seekor kelelawar_ dengannya, aku butuh darahnya di mata beliung itu. Apa maksudmu, bagaimana aku membayarnya? Dasar rakus...\nBaik, baik, aku tidak punya uang untuk membayar, tapi aku bisa mengerjakan pandai besi untukmu. Anggap dirimu beruntung, cuma aku pandai besi di sekitar sini.',
+      'Hei manusia! Mau berguna, eh? Ambil beliung ini dan _bunuh seekor kelelawar_ dengannya, aku butuh darahnya di mata beliung itu. Apa maksudmu, bagaimana aku membayarnya? Dasar rakus...\nBaik, baik, aku tidak punya uang untuk membayar, tapi aku bisa menempakan sesuatu untukmu. Anggap dirimu beruntung, cuma aku pandai besi di sekitar sini.',
     noPickaxe: 'Kau mempermainkanku? Mana beliungku?!',
     gold2: 'Bijih emas gelap. 15 buah. Serius, sesusah itukah?',
     blood2: 'Sudah kubilang aku butuh darah kelelawar di beliung itu. Cepat!',
@@ -25,7 +25,7 @@ export default {
     sameType: 'Pilih 2 barang yang sejenis!',
     identify: 'Aku harus tahu apa yang kukerjakan, identifikasi dulu!',
     cursed: 'Aku tidak mengerjakan barang terkutuk!',
-    junk: 'Ini rongsokan, mutunya terlalu jelek!',
+    junk: 'Ini adalah sampah, kualitasnya terlalu buruk!',
     cannotReforge: 'Aku tidak bisa menempa ulang barang-barang ini!',
     desc: 'Pandai besi troll ini terlihat seperti troll pada umumnya: tinggi dan kurus, dengan kulit yang warna dan teksturnya menyerupai batu. Ia sedang mengutak-atik perkakas yang terlalu kecil untuk ukurannya.',
   },
@@ -53,10 +53,10 @@ export default {
   },
   Imp: {
     name: 'imp ambisius',
-    defenseVerb: 'mengelak',
+    defenseVerb: 'menghindar',
     desc: 'Imp adalah iblis kelas rendah. Mereka tidak menonjol dalam hal kekuatan maupun bakat sihir, tetapi cukup cerdik dan pandai bergaul. Banyak imp lebih suka hidup di antara makhluk yang bukan iblis.',
     golems1:
-      'Kamu petualang? Aku suka petualang! Kalau ada yang perlu dibunuh, mereka selalu bisa diandalkan. Betul, kan? Tentu saja dengan imbalan ;)\nDalam urusanku, _golem_-lah yang perlu dibunuh. Begini, aku mau membuka usaha kecil di sini, tapi golem-golem bodoh itu merusak bisnis! Susah sekali berunding dengan bongkahan granit keluyuran, sialan! Jadi tolong bunuh... katakanlah _6 ekor_, dan hadiahnya jadi milikmu.',
+      'Kamu petualang? Aku suka petualang! Kalau ada yang perlu dibunuh, mereka selalu bisa diandalkan. Betul, kan? Tentu saja dengan imbalan ;)\nDalam urusanku, _golem_-lah yang perlu dibunuh. Begini, aku mau membuka usaha kecil di sini, tapi golem-golem bodoh itu merusak bisnis! Susah sekali berunding dengan bongkahan granit keluyuran, sialan! Jadi tolong bunuh... katakanlah _6 golem_, dan hadiahnya jadi milikmu.',
     monks1:
       'Kamu petualang? Aku suka petualang! Kalau ada yang perlu dibunuh, mereka selalu bisa diandalkan. Betul, kan? Tentu saja dengan imbalan ;)\nDalam urusanku, _biksu_-lah yang perlu dibunuh. Begini, aku mau membuka usaha kecil di sini, tapi orang-orang gila ini tidak membeli apa pun dan bakal menakuti pelanggan lain. Jadi tolong bunuh... katakanlah _8 orang_, dan hadiahnya jadi milikmu.',
     golems2: 'Bagaimana perburuan golemmu?',
@@ -79,7 +79,7 @@ export default {
   },
   RatKing: {
     name: 'raja tikus',
-    notSleeping: 'Aku tidak sedang tidur!',
+    notSleeping: 'Aku tidak tidur!',
     nonsense:
       'Ada apa? Aku tidak punya waktu untuk omong kosong ini. Kerajaanku tidak akan memerintah dirinya sendiri!',
     desc: 'Tikus ini sedikit lebih besar daripada tikus marsupial biasa dan memakai mahkota mungil di kepalanya.',

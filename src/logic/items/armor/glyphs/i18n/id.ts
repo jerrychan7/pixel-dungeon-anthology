@@ -37,7 +37,7 @@ export default {
   },
   Viscosity: {
     name: '{item} viskositas',
-    status: 'tertunda {damage}',
+    status: '{damage} tangguhan',
     deferred: 'Kerusakan tertunda ({damage})',
     killed: 'Enchantment viskositas membunuhmu...',
   },

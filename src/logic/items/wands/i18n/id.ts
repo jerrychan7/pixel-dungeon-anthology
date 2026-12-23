@@ -19,7 +19,7 @@ export default {
     woods: {
       holly: 'holly',
       yew: 'yew',
-      ebony: 'eboni',
+      ebony: 'kayu hitam',
       cherry: 'ceri',
       teak: 'jati',
       rowan: 'rowan',
@@ -39,19 +39,19 @@ export default {
   WandOfAvalanche: {
     name: 'Tongkat Longsor',
     killed: 'Kamu membunuh dirimu sendiri dengan Tongkat Longsor milikmu...',
-    info: 'Saat lecutan tongkat ini mengenai dinding (atau rintangan padat lain), terjadi longsoran batu yang melukai dan membuat terpana semua makhluk di area yang terkena.',
+    info: 'Saat lecutan tongkat ini mengenai dinding (atau rintangan padat lain), terjadi longsoran batu yang melukai dan melumpuhkan sesaat semua makhluk di area yang terkena.',
   },
   WandOfBlink: {
     name: 'Tongkat Kedip',
     info: 'Tongkat ini memungkinkanmu berteleportasi ke arah yang dipilih. Makhluk dan penghalang berupa benda mati akan menahan teleportasi itu.',
   },
   WandOfDisintegration: {
-    name: 'Tongkat Disintegrasi',
+    name: 'Tongkat Penghancur',
     info: 'Tongkat ini memancarkan sinar energi penghancur yang menembus semua makhluk di jalurnya. Makin banyak sasaran yang kena, makin besar kerusakan pada masing-masing.',
   },
   WandOfFirebolt: {
-    name: 'Tongkat Bola Api',
-    killed: 'Kamu membunuh dirimu sendiri dengan Tongkat Bola Api milikmu...',
+    name: 'Tongkat Api',
+    killed: 'Kamu membunuh dirimu sendiri dengan Tongkat Api milikmu...',
     info: 'Tongkat ini melepaskan semburan api sihir. Ia menyulut medan yang mudah terbakar, serta melukai dan membakar makhluk yang terkena.',
   },
   WandOfFlock: {
@@ -84,9 +84,9 @@ export default {
     info: 'Semburan keji dari sepotong kayu bengkok ini melumuri sasarannya dengan bisa mematikan. Makhluk yang keracunan akan terluka secara berkala sampai efeknya berakhir. Lama efeknya bertambah sesuai level tongkat.',
   },
   WandOfReach: {
-    transported: 'Secara ajaib kamu memindahkan {item} ke dalam ranselmu',
+    transported: 'Secara ajaib kamu memindahkan {item} ke dalam tas punggungmu',
     name: 'Tongkat Jangkau',
-    info: 'Tongkat serbaguna ini bisa dipakai untuk meraih benda dari jauh dan bertukar tempat dengan musuh. Gelombang daya sihirnya mempengaruhi semua petak yang dilaluinya: memicu jebakan, menginjak rata tumbuhan tinggi, membuka pintu yang tertutup, dan menutup pintu yang terbuka.',
+    info: 'Tongkat serbaguna ini bisa dipakai untuk meraih benda dari jauh dan bertukar tempat dengan musuh. Gelombang daya sihirnya memengaruhi semua petak yang dilaluinya: memicu jebakan, menginjak rata tumbuhan tinggi, membuka pintu yang tertutup, dan menutup pintu yang terbuka.',
   },
   WandOfRegrowth: {
     name: 'Tongkat Pertumbuhan',

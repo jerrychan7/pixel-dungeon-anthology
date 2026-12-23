@@ -7,19 +7,19 @@ import type { Translation } from '@shared/i18n';
 export default {
   Boomerang: {
     name: 'bumerang',
-    info: 'Senjata kayu pipih melengkung ini, setelah dilemparkan ke musuh, akan kembali ke tangan pelemparnya.',
+    info: 'Dilempar pada musuh, senjata lengkung kayu yang datar ini akan kembali pada tangan si pelempar.',
   },
   CurareDart: {
-    name: 'dart curare',
-    info: 'Dart kecil jahat ini tidak menimbulkan banyak kerusakan, tetapi bisa melumpuhkan sasaran sehingga tak berdaya dan tak bisa bergerak untuk beberapa waktu.',
+    name: 'anak panah curare',
+    info: 'Anak panah kecil jahat ini tidak menimbulkan banyak kerusakan, tetapi bisa melumpuhkan sasaran sehingga tak berdaya dan tak bisa bergerak untuk beberapa waktu.',
   },
   Dart: {
-    name: 'dart',
+    name: 'anak panah',
     info: 'Paku logam sederhana ini diberi bobot agar terbang lurus dan menyengat mangsanya dengan sekali sentakan pergelangan tangan.',
   },
   IncendiaryDart: {
-    name: 'dart api',
-    info: 'Paku pada setiap dart ini dirancang untuk menancap di sasaran, sementara senyawa labil yang diikatkan sepanjang batangnya meledak menjadi nyala terang.',
+    name: 'anak panah pembakar',
+    info: 'Paku pada setiap anak panah ini dirancang untuk menancap di sasaran, sementara senyawa labil yang diikatkan sepanjang batangnya meledak menjadi nyala terang.',
   },
   Javelin: {
     name: 'lembing',
@@ -34,7 +34,7 @@ export default {
     encumbered:
       'Karena Kekuatanmu kurang, akurasi dan kecepatan seranganmu dengan {name} ini berkurang.',
     strong: 'Karena Kekuatanmu berlebih, kerusakan seranganmu dengan {name} ini bertambah.',
-    held: '\n\nKamu menggenggam {name}, siap dipakai.',
+    held: '\n\nKamu memegang {name} dengan siap.',
   },
   Shuriken: {
     name: 'shuriken',

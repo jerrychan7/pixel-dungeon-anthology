@@ -11,7 +11,7 @@ export default {
   },
   ScrollHolder: {
     name: 'tabung gulungan',
-    info: 'Kamu bisa memasukkan gulungan sebanyak apa pun ke wadah tabung ini. Wadah ini menghemat ruang ransel dan melindungi gulungan dari api.',
+    info: 'Kamu bisa memasukkan gulungan sebanyak apa pun ke wadah tabung ini. Wadah ini menghemat ruang tas punggung dan melindungi gulungan dari api.',
   },
   SeedPouch: {
     name: 'kantong benih',

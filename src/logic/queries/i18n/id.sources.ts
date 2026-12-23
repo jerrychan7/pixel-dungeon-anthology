@@ -7,7 +7,7 @@ export default {
   'describeCell.crystalChest': {
     from: ['shattered', 'items.heap.crystal_chest'],
     edits: [['peti', 'Peti']],
-    reason: '对照英文订正并统一术语',
+    reason: '大小写、标点照英文',
   },
   'describeCell.inside': {
     from: ['remixed', 'WndInfoItem_Inside'],
@@ -17,23 +17,27 @@ export default {
         'Kamu bisa melihat {item} di dalamnya, tetapi untuk membuka peti ini kamu perlu',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '称呼统一成 kamu、aku',
   },
   'describeCell.unknown': {
     from: ['shattered', 'scenes.gamescene.dont_know'],
     edits: [['Kau', 'Kamu']],
-    reason: '对照英文订正并统一术语',
+    reason: '称呼统一成 kamu',
   },
   'describeCell.nothing': {
     from: ['remixed', 'WndInfoCell_Nothing'],
     edits: [['Tak', 'Tidak']],
-    reason: '对照英文订正并统一术语',
+    reason: '短句改顺',
   },
-  'describeCell.sale': { own: '自译，未经母语者审校' },
+  'describeCell.sale': {
+    from: ['remixed', 'WndTradeItem_Sale'],
+    edits: [['%1$s - %2$de', '{item} - {price}g']],
+    reason: '来源的 de 不是货币写法，跟按钮一样用 g',
+  },
   'describeCell.chest': ['shattered', 'items.heap.chest'],
   'describeCell.lockedChest': ['shattered', 'items.heap.locked_chest'],
-  'describeCell.tomb': { own: '自译，未经母语者审校' },
-  'describeCell.skeleton': { own: '自译，未经母语者审校' },
+  'describeCell.tomb': ['shattered', 'items.heap.tomb'],
+  'describeCell.skeleton': ['shattered', 'items.heap.skeleton'],
   'describeCell.wontKnow': {
     from: ['shattered', 'items.heap.chest_desc'],
     edits: [
@@ -42,19 +46,19 @@ export default {
         'Kamu tidak akan tahu isinya sampai membukanya!',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '称呼统一成 kamu',
   },
   'describeCell.owner': {
-    from: ['shattered', 'items.heap.tomb_desc'],
+    from: ['remixed', 'WndInfoItem_Owner'],
     edits: [
       [
-        'Kuburan kuno ini mungkin memiliki sesuatu yang berguna, tapi si penghuni kuburan ini pasti akan mengetahuinya.',
-        'Makam kuno ini mungkin berisi sesuatu yang berguna, tetapi pemiliknya pasti akan keberatan jika diperiksa.',
+        'Kuburan kuno ini mungkin menyimpan sesuatu yang berguna, tapi penunggunya adalah sesuatu yang harus',
+        'Makam kuno ini mungkin berisi sesuatu yang berguna, tetapi pemiliknya pasti akan keberatan jika',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '短句改顺',
   },
-  'describeCell.remains': { own: '自译，未经母语者审校' },
+  'describeCell.remains': ['shattered', 'items.heap.remains_desc'],
   'describeCell.needKey': {
     from: ['shattered', 'items.heap.locked_chest_desc'],
     edits: [
@@ -63,8 +67,8 @@ export default {
         'Kamu tidak akan tahu isinya sampai membukanya! Tetapi untuk membukanya kamu perlu',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '称呼统一成 kamu',
   },
   'describeCell.mobStatus': { own: '自译，未经母语者审校' },
-  'heroSheet.title': { own: '自译，未经母语者审校' },
+  'heroSheet.title': ['shattered', 'windows.wndgameinprogress.title'],
 } satisfies TranslationSources<typeof en>;

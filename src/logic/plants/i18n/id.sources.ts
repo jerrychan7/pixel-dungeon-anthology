@@ -12,10 +12,14 @@ export default {
         'Lemparkan benih ini ke tempat kamu ingin menumbuhkan {plant}. {desc}',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '称呼统一成 kamu、aku',
   },
   'Plant.seedOf': ['shattered', 'plants.plant$seed.seed_of'],
-  'Dreamweed.name': { own: '自译，未经母语者审校' },
+  'Dreamweed.name': {
+    from: ['remixed', 'Dreamweed_Name'],
+    edits: [['Dreamweed', 'Rumput mimpi']],
+    reason: '植物名有没译的英文，kantong es 译错，说明改顺',
+  },
   'Dreamweed.desc': {
     from: ['remixed', 'Dreamweed_Desc'],
     edits: [
@@ -24,41 +28,49 @@ export default {
         'tersentuh, rumput mimpi mengeluarkan awan gas pembingung yang berkilauan.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '植物名有没译的英文，kantong es 译错，说明改顺',
   },
   'Earthroot.name': {
     from: ['shattered', 'plants.earthroot.name'],
     edits: [['akar', 'Akar']],
-    reason: '对照英文订正并统一术语',
+    reason: '大小写、标点照英文',
   },
   'Earthroot.desc': ['remixed', 'Earthroot_Desc'],
   'EarthrootArmor.name': {
-    from: ['shattered', 'plants.earthroot$armor.name'],
-    edits: [['armor', 'Zirah']],
-    reason: '对照英文订正并统一术语',
+    from: ['remixed', 'EarthrootBuff_Name'],
+    edits: [['alami', 'herbal']],
+    reason: '术语统一',
   },
-  'Fadeleaf.name': { own: '自译，未经母语者审校' },
+  'Fadeleaf.name': {
+    from: ['shattered', 'plants.fadeleaf.name'],
+    edits: [['daun', 'Daun']],
+    reason: '大小写、标点照英文',
+  },
   'Fadeleaf.desc': {
     from: ['shattered', 'plants.fadeleaf.desc'],
     edits: [
       [
-        'hilang akan memindahkan apapun ke tempat acak di level yang sama.',
-        'pudar akan memindahkan makhluk apa pun ke tempat acak di lantai ini.',
+        'apapun ke tempat acak di level yang sama.',
+        'makhluk apa pun ke tempat acak di lantai ini.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '地城层叫 lantai，角色和物品的等级叫 level',
   },
   'Firebloom.name': {
     from: ['shattered', 'plants.firebloom.name'],
     edits: [['bunga', 'Bunga']],
-    reason: '对照英文订正并统一术语',
+    reason: '大小写、标点照英文',
   },
   'Firebloom.desc': {
     from: ['shattered', 'plants.firebloom.desc'],
     edits: [['tanaman itu akan terbakar.', 'ia menyambar menjadi api.']],
-    reason: '对照英文订正并统一术语',
+    reason: '植物名有没译的英文，kantong es 译错，说明改顺',
   },
-  'Icecap.name': { own: '自译，未经母语者审校' },
+  'Icecap.name': {
+    from: ['shattered', 'plants.icecap.name'],
+    edits: [['kantong', 'Tudung']],
+    reason: '植物名有没译的英文，kantong es 译错，说明改顺',
+  },
   'Icecap.desc': {
     from: ['remixed', 'Icecap_Desc'],
     edits: [
@@ -67,12 +79,12 @@ export default {
         'tersentuh, tudung es melepaskan serbuk sari yang membekukan segala sesuatu di sekitarnya.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '植物名有没译的英文，kantong es 译错，说明改顺',
   },
   'Rotberry.name': {
     from: ['shattered', 'plants.rotberry.name'],
     edits: [['rotberry', 'Rotberry']],
-    reason: '对照英文订正并统一术语',
+    reason: '大小写、标点照英文',
   },
   'Rotberry.desc': {
     from: ['remixed', 'WandMaker_RotberryDesc'],
@@ -82,38 +94,41 @@ export default {
         'semak ini rasanya seperti kematian yang manis, manis sekali.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '植物名有没译的英文，kantong es 译错，说明改顺',
   },
   'Rotberry.roar': {
     from: ['remixed', 'WandMaker_RotberryInfo'],
     edits: [['ruang bawah tanah!', 'dungeon!']],
-    reason: '对照英文订正并统一术语',
+    reason: '植物名有没译的英文，kantong es 译错，说明改顺',
   },
-  'Sorrowmoss.name': { own: '自译，未经母语者审校' },
+  'Sorrowmoss.name': {
+    from: ['shattered', 'plants.sorrowmoss.name'],
+    edits: [['lumut', 'Lumut']],
+    reason: '大小写、标点照英文',
+  },
   'Sorrowmoss.desc': {
     from: ['shattered', 'plants.sorrowmoss.desc'],
-    edits: [
-      [
-        'kesedihan adalah bunga (bukan lumut) dengan kelopak setajam silet, dilapisi dengan',
-        'duka adalah bunga (bukan lumut) dengan kelopak setajam silet yang berlapis',
-      ],
-    ],
-    reason: '对照英文订正并统一术语',
+    edits: [['silet, dilapisi dengan', 'silet yang berlapis']],
+    reason: '植物名有没译的英文，kantong es 译错，说明改顺',
   },
-  'Sungrass.name': { own: '自译，未经母语者审校' },
+  'Sungrass.name': {
+    from: ['shattered', 'plants.sungrass.name'],
+    edits: [['rumput', 'Rumput']],
+    reason: '大小写、标点照英文',
+  },
   'Sungrass.desc': {
     from: ['remixed', 'Sungrass_Desc'],
     edits: [
       [
         'Sungrass dikenal karena getahnya dapat',
-        'Rumput surya terkenal karena getahnya berkhasiat',
+        'Rumput matahari terkenal karena getahnya berkhasiat',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '植物名有没译的英文，kantong es 译错，说明改顺',
   },
   'SungrassHealth.name': {
     from: ['shattered', 'plants.sungrass$health.name'],
     edits: [['penyembuhan', 'Penyembuhan']],
-    reason: '对照英文订正并统一术语',
+    reason: '大小写、标点照英文',
   },
 } satisfies TranslationSources<typeof en>;

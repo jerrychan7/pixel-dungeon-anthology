@@ -13,23 +13,23 @@ export default {
         'Gerigi pada kunci emas ini kecil dan rumit. Mungkin bisa membuka gembok suatu peti?',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '钥匙描述直译不通',
   },
   'IronKey.fromDepth': {
     from: ['remixed', 'IronKey_FromDepth'],
     edits: [['Kunci besi dari kedalaman %d', 'kunci besi dari lantai {depth}']],
-    reason: '对照英文订正并统一术语',
+    reason: '钥匙描述直译不通',
   },
   'IronKey.name': ['shattered', 'items.keys.ironkey.name'],
   'IronKey.info': {
-    from: ['shattered', 'items.keys.ironkey.desc'],
+    from: ['remixed', 'IronKey_Info'],
     edits: [
       [
-        'Ukiran di kunci besi kuno ini bagus; tali kulitnya sudah dimakan waktu. Pintu apa yang dapat dibuka dengan ini?',
+        'Takik pada kunci besi kuno ini sudah usang; tali kulitnya rusak dimakan usia. Pintu apa yang mungkin terbuka?',
         'Gerigi kunci besi kuno ini sudah sangat aus; tali kulitnya lapuk dimakan usia. Pintu apa yang bisa dibukanya?',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '钥匙描述直译不通',
   },
   'SkeletonKey.name': ['shattered', 'items.artifacts.skeletonkey.name'],
   'SkeletonKey.info': {
@@ -40,6 +40,6 @@ export default {
         'kelihatan serius: kepalanya berbentuk tengkorak. Mungkin bisa membuka pintu yang serius juga.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '钥匙描述直译不通',
   },
 } satisfies TranslationSources<typeof en>;

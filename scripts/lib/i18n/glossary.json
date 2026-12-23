@@ -30,7 +30,7 @@
         "fr": ["sac à dos"],
         "es": ["mochila"],
         "pt-BR": ["mochila"],
-        "id": ["ransel"],
+        "id": ["tas punggung"],
         "ms": ["beg galas"]
       },
       "sentences": false
@@ -48,7 +48,7 @@
         "fr": ["mage de guerre"],
         "es": ["mago de batalla"],
         "pt-BR": ["mago de batalha"],
-        "id": ["penyihir tempur"],
+        "id": ["penyihir tarung"],
         "ms": ["ahli sihir perang"]
       }
     },
@@ -65,7 +65,7 @@
         "fr": ["berserker"],
         "es": ["frenético"],
         "pt-BR": ["berserker"],
-        "id": ["pengamuk"],
+        "id": ["berserker"],
         "ms": ["berserker"]
       },
       "from": {
@@ -157,7 +157,7 @@
         "fr": ["voleur"],
         "es": ["pícaro"],
         "pt-BR": ["ladino"],
-        "id": ["penjahat"],
+        "id": ["pengembara"],
         "ms": ["penyamun"]
       },
       "note": "四个职业之一"
@@ -209,7 +209,7 @@
         "fr": ["sorcier"],
         "es": ["brujo"],
         "pt-BR": ["bruxo"],
-        "id": ["warlock"],
+        "id": ["dukun"],
         "ms": ["dukun"]
       }
     },
@@ -981,7 +981,7 @@
         "fr": ["force"],
         "es": ["fuerza"],
         "pt-BR": ["força"],
-        "id": ["kekuatan", "Kkt"],
+        "id": ["kekuatan"],
         "ms": ["kekuatan", "kkt"]
       },
       "except": [
@@ -1263,7 +1263,7 @@
         "fr": ["fléchette paralysante"],
         "es": ["dardo paralizante"],
         "pt-BR": ["dardo envenenado"],
-        "id": ["dart curare"],
+        "id": ["anak panah curare"],
         "ms": ["damak kurare"]
       }
     },
@@ -1314,7 +1314,7 @@
         "fr": ["fléchette"],
         "es": ["dardo"],
         "pt-BR": ["dardo"],
-        "id": ["dart"],
+        "id": ["anak panah"],
         "ms": ["damak"]
       },
       "sentences": false
@@ -1540,7 +1540,7 @@
         "fr": ["fléchette incendiaire"],
         "es": ["dardo incendiario"],
         "pt-BR": ["dardo incendiário"],
-        "id": ["dart api"],
+        "id": ["anak panah pembakar"],
         "ms": ["damak pembakar"]
       }
     },
@@ -1618,7 +1618,7 @@
         "fr": ["poing américain"],
         "es": ["nudillera"],
         "pt-BR": ["Soco Inglês"],
-        "id": ["keling tinju"],
+        "id": ["buku jari besi"],
         "ms": ["buku lima besi"]
       }
     },
@@ -1837,7 +1837,7 @@
         "fr": ["armure de plates"],
         "es": ["armadura laminada"],
         "pt-BR": ["armadura de placa"],
-        "id": ["zirah pelat"],
+        "id": ["lempeng zirah"],
         "ms": ["zirah plat"]
       }
     },
@@ -1871,7 +1871,7 @@
         "fr": ["potion de froid"],
         "es": ["Poción de escarcha"],
         "pt-BR": ["poção gélida"],
-        "id": ["Ramuan Beku"],
+        "id": ["Ramuan Pembekuan"],
         "ms": ["Posyen Pembekuan"]
       }
     },
@@ -1956,7 +1956,7 @@
         "fr": ["Potion de Vigueur"],
         "es": ["Poción de Poder"],
         "pt-BR": ["Poção de Poder"],
-        "id": ["Ramuan Keperkasaan"],
+        "id": ["Ramuan Kehebatan"],
         "ms": ["Posyen Keperkasaan"]
       }
     },
@@ -1973,7 +1973,7 @@
         "fr": ["potion de vision spirituelle"],
         "es": ["Poción de visión mental"],
         "pt-BR": ["poção de visão mental"],
-        "id": ["Ramuan Penglihatan Batin"],
+        "id": ["Ramuan Penglihatan Pikiran"],
         "ms": ["Posyen Penglihatan Minda"]
       }
     },
@@ -2386,7 +2386,7 @@
         "fr": ["costume de shinobi"],
         "es": ["ropa de granuja"],
         "pt-BR": ["traje de ladrão"],
-        "id": ["busana penjahat"],
+        "id": ["busana pengembara"],
         "ms": ["pakaian penyamun"]
       },
       "from": {
@@ -2587,7 +2587,7 @@
         "fr": ["parchemin de purification"],
         "es": ["pergamino de eliminar maldición"],
         "pt-BR": ["pergaminho de remover maldição"],
-        "id": ["Gulungan Hapus Kutukan"],
+        "id": ["Gulungan Penghapus Kutukan"],
         "ms": ["Skrol Pembatalan Sumpahan"]
       }
     },
@@ -2807,7 +2807,7 @@
         "fr": ["Manuel de spécialisation"],
         "es": ["Tomo de Maestría"],
         "pt-BR": ["Livro Mestre"],
-        "id": ["Buku Penguasaan"],
+        "id": ["Buku Penguasaan", "Buku tentang Penguasaan"],
         "ms": ["Buku Besar Kepakaran"]
       }
     },
@@ -2929,7 +2929,7 @@
         "fr": ["baguette de désintégration"],
         "es": ["varita de desintegración"],
         "pt-BR": ["varinha de desintegração"],
-        "id": ["Tongkat Disintegrasi"],
+        "id": ["Tongkat Penghancur"],
         "ms": ["Tongkat Sakti Penguraian"]
       }
     },
@@ -2946,7 +2946,7 @@
         "fr": ["Baguette de feu"],
         "es": ["Varita de Fuego"],
         "pt-BR": ["Varinha de Fogo"],
-        "id": ["Tongkat Bola Api"],
+        "id": ["Tongkat Api"],
         "ms": ["Tongkat Sakti Bebola Api"]
       }
     },
@@ -3146,7 +3146,7 @@
         "fr": ["Pierre d'équilibre"],
         "es": ["piedra pesada"],
         "pt-BR": ["pedra de amolar"],
-        "id": ["batu pemberat"],
+        "id": ["pemberat"],
         "ms": ["batu timbang"]
       },
       "replaces": {
@@ -3166,7 +3166,7 @@
         "fr": ["scorpion acide"],
         "es": ["escorpión ácido"],
         "pt-BR": ["escorpião ácido"],
-        "id": ["scorpio asam"],
+        "id": ["kalajengking asam"],
         "ms": ["jengking berasid"]
       }
     },
@@ -3200,7 +3200,7 @@
         "fr": ["statue animée"],
         "es": ["estatua animada"],
         "pt-BR": ["estátua animada"],
-        "id": ["patung hidup"],
+        "id": ["patung tersihir"],
         "ms": ["patung hidup"]
       }
     },
@@ -3234,7 +3234,7 @@
         "fr": ["araignée des cavernes"],
         "es": ["araña de cueva"],
         "pt-BR": ["aranha da caverna"],
-        "id": ["pemintal gua"],
+        "id": ["laba-laba gua"],
         "ms": ["pemintal gua"]
       }
     },
@@ -3351,7 +3351,7 @@
         "fr": ["nain sorcier"],
         "es": ["enano brujo"],
         "pt-BR": ["anão bruxo"],
-        "id": ["warlock kurcaci"],
+        "id": ["penyihir kurcaci"],
         "ms": ["dukun orang kerdil"]
       }
     },
@@ -3679,7 +3679,7 @@
         "fr": ["scorpion"],
         "es": ["escorpión"],
         "pt-BR": ["escorpião"],
-        "id": ["scorpio"],
+        "id": ["kalajengking"],
         "ms": ["jengking"]
       }
     },
@@ -3797,7 +3797,7 @@
         "fr": ["essaim de mouches"],
         "es": ["enjambre de moscas"],
         "pt-BR": ["enxame de moscas"],
-        "id": ["kawanan lalat"],
+        "id": ["gerombolan lalat"],
         "ms": ["kawanan lalat"]
       }
     },
@@ -3831,7 +3831,7 @@
         "fr": ["mort-vivant nain"],
         "es": ["enano no-muerto"],
         "pt-BR": ["anão morto-vivo"],
-        "id": ["kurcaci mayat hidup"],
+        "id": ["mayat hidup kurcaci"],
         "ms": ["orang kerdil hidup semula"]
       }
     },
@@ -3881,7 +3881,7 @@
         "fr": ["spectre"],
         "es": ["espectro"],
         "pt-BR": ["espectro"],
-        "id": ["arwah"],
+        "id": ["hantu"],
         "ms": ["hantu"]
       }
     },
@@ -4164,7 +4164,7 @@
         "fr": ["vase caustique"],
         "es": ["cieno cáustico"],
         "pt-BR": ["muco cáustico"],
-        "id": ["lendir korosif"],
+        "id": ["cairan kaustik"],
         "ms": ["lendir kaustik", "lendir kakisan"]
       },
       "sentences": false
@@ -4251,7 +4251,7 @@
         "fr": ["Furieux"],
         "es": ["Furia"],
         "pt-BR": ["Furioso"],
-        "id": ["murka"],
+        "id": ["kemarahan", "murka"],
         "ms": ["berang"]
       },
       "sentences": false
@@ -4287,7 +4287,7 @@
         "fr": ["illuminé"],
         "es": ["iluminado"],
         "pt-BR": ["iluminado"],
-        "id": ["bercahaya"],
+        "id": ["diterangi cahaya"],
         "ms": ["bercahaya"]
       },
       "sentences": false
@@ -4355,7 +4355,7 @@
         "fr": ["vision spirituelle"],
         "es": ["visión mental"],
         "pt-BR": ["visão mental"],
-        "id": ["penglihatan batin"],
+        "id": ["penglihatan pikiran"],
         "ms": ["penglihatan batin"]
       }
     },
@@ -4408,7 +4408,7 @@
         "fr": ["enraciné"],
         "es": ["enraizado"],
         "pt-BR": ["enraizado"],
-        "id": ["terjerat"],
+        "id": ["berakar"],
         "ms": ["diakarkan"]
       },
       "sentences": false
@@ -4588,7 +4588,7 @@
         "fr": ["Chaudron d'alchimie"],
         "es": ["Olla de alquimia"],
         "pt-BR": ["Caldeirão de alquimia"],
-        "id": ["kuali alkimia"],
+        "id": ["panci peracik"],
         "ms": ["periuk alkimia"]
       },
       "from": {
@@ -4912,7 +4912,7 @@
         "fr": ["Piège agrippant"],
         "es": ["trampa atrapadora"],
         "pt-BR": ["armadilha agarradora"],
-        "id": ["jebakan penjepit"],
+        "id": ["jebakan pengait"],
         "ms": ["perangkap sepit"]
       }
     },
@@ -4929,7 +4929,7 @@
         "fr": ["Grandes fleurs épanouies"],
         "es": ["Altas flores florecientes"],
         "pt-BR": ["Flores altas desabrochando"],
-        "id": ["bunga mekar yang tinggi"],
+        "id": ["bunga mekar tinggi"],
         "ms": ["bunga berkembang mekar"]
       }
     },
@@ -5099,7 +5099,7 @@
         "fr": ["Piège d'aiguilles empoisonnées"],
         "es": ["Trampa de dardo envenenado"],
         "pt-BR": ["Armadilha de dardo venenoso"],
-        "id": ["jebakan dart beracun"],
+        "id": ["jebakan anak panah beracun"],
         "ms": ["perangkap damak beracun"]
       },
       "from": {
@@ -5124,7 +5124,7 @@
         "fr": ["Panneau"],
         "es": ["Señal"],
         "pt-BR": ["Placa"],
-        "id": ["papan"],
+        "id": ["papan petunjuk"],
         "ms": ["papan tanda"]
       },
       "sentences": false
@@ -5346,7 +5346,7 @@
         "fr": ["roséclipse"],
         "es": ["Esfumahoja"],
         "pt-BR": ["folha-fantasma"],
-        "id": ["daun pudar"],
+        "id": ["daun hilang"],
         "ms": ["Daun Lenyap"]
       }
     },
@@ -5451,7 +5451,7 @@
         "fr": ["moussepeine"],
         "es": ["Musgopena"],
         "pt-BR": ["sofrimusgo"],
-        "id": ["lumut duka"],
+        "id": ["lumut kesedihan"],
         "ms": ["Lumut Duka"]
       }
     },
@@ -5468,7 +5468,7 @@
         "fr": ["solherbe"],
         "es": ["Hierbasol"],
         "pt-BR": ["grama-solar"],
-        "id": ["rumput surya"],
+        "id": ["rumput matahari"],
         "ms": ["Rumput Suria"]
       }
     },

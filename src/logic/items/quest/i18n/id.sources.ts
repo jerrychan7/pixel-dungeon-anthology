@@ -5,9 +5,9 @@ import type { en } from './en';
 
 export default {
   'CorpseDust.name': {
-    from: ['shattered', 'items.quest.corpsedust.name'],
-    edits: [['abu', 'debu']],
-    reason: '对照英文订正并统一术语',
+    from: ['remixed', 'CorpseDust_Name'],
+    edits: [],
+    reason: '英文只差大小写标点时取这一条，译文照抄',
   },
   'CorpseDust.info': {
     from: ['remixed', 'CorpseDust_Info'],
@@ -17,7 +17,7 @@ export default {
         'Dari luar, gumpalan debu mayat ini tidak berbeda dengan gumpalan debu biasa. Namun entah bagaimana kamu tahu bahwa sebaiknya benda ini segera disingkirkan.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '称呼统一成 kamu、aku',
   },
   'DarkGold.name': ['shattered', 'items.quest.darkgold.name'],
   'DarkGold.info': {
@@ -28,7 +28,7 @@ export default {
         'disebut gelap bukan karena warnanya (tidak berbeda dengan emas biasa), melainkan karena meleleh di bawah sinar matahari sehingga',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '说明直译不通，按英文改写',
   },
   'DriedRose.name': ['shattered', 'items.artifacts.driedrose.name'],
   'DriedRose.info': {
@@ -36,7 +36,7 @@ export default {
     edits: [
       ['namun entah bagaimana semua kelopaknya', 'tetapi entah bagaimana semua kelopaknya masih'],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '说明直译不通，按英文改写',
   },
   'DwarfToken.name': ['shattered', 'items.quest.dwarftoken.name'],
   'DwarfToken.info': {
@@ -47,15 +47,13 @@ export default {
         'besar mereka membawa kepingan logam kecil yang kegunaannya tidak diketahui. Mungkin perhiasan, mungkin semacam tanda pengenal. Kurcaci memang kaum',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '说明直译不通，按英文改写',
   },
   'PhantomFish.name': { own: '自译，未经母语者审校' },
   'PhantomFish.invisible': {
-    from: ['shattered', 'items.food.frozencarpaccio.invis'],
-    edits: [
-      ['Kau melihat tanganmu jadi tembus pandang!', 'Kamu melihat tanganmu menjadi tak terlihat!'],
-    ],
-    reason: '对照英文订正并统一术语',
+    from: ['remixed', 'FrozenCarpaccio_Info1'],
+    edits: [['Anda melihat tangan anda menjadi tidak', 'Kamu melihat tanganmu menjadi tak']],
+    reason: '称呼统一成 kamu、aku',
   },
   'PhantomFish.info': { own: '自译，未经母语者审校' },
   'Pickaxe.noVein': {
@@ -63,7 +61,7 @@ export default {
     edits: [
       ['emas gelap disekitarmu yang bisa digali', 'urat emas gelap di dekatmu untuk ditambang'],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '说明直译不通，按英文改写',
   },
   'Pickaxe.name': ['shattered', 'items.quest.pickaxe.name'],
   'Pickaxe.info': {
@@ -74,7 +72,7 @@ export default {
         'Alat besar dan kokoh untuk memecah batu. Mungkin bisa dipakai',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '说明直译不通，按英文改写',
   },
   'RatSkull.name': ['remixed', 'RatSkull_Name'],
   'RatSkull.info': {
@@ -85,6 +83,6 @@ export default {
         'jadi trofi berburu yang bagus, tetapi baunya terlalu busuk untuk dipajang',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '说明直译不通，按英文改写',
   },
 } satisfies TranslationSources<typeof en>;

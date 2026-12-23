@@ -9,13 +9,13 @@ export default {
     name: '{item} maut',
   },
   Fire: {
-    name: '{item} berapi',
+    name: '{item} api',
   },
   Horror: {
     name: '{item} dahsyat',
   },
   Instability: {
-    name: '{item} labil',
+    name: '{item} tidak stabil',
   },
   Leech: {
     name: '{item} vampir',

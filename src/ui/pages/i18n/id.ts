@@ -48,7 +48,7 @@ export default {
     challenges: 'Tantangan',
     unlock: 'Untuk membuka kelas karakter ini, kalahkan bos ke-3 dengan kelas lain',
     load: 'Muat Permainan',
-    newGame: 'Game Baru',
+    newGame: 'Permainan Baru',
     erase: 'Hapus permainan saat ini',
     depthLevel: 'Lantai: {depth}, level: {level}',
     really: 'Yakin ingin memulai permainan baru?',
