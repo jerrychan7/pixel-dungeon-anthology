@@ -13,7 +13,8 @@
         "de": ["Attentäter"],
         "es": ["asesino"],
         "pt-BR": ["assassino"],
-        "tr": ["suikastçı"]
+        "tr": ["suikastçı"],
+        "el": ["Δολοφόνος", "Δολοφόν"]
       }
     },
     {
@@ -29,7 +30,8 @@
         "fr": ["sac à dos"],
         "es": ["mochila"],
         "pt-BR": ["mochila"],
-        "tr": ["sırt çantası"]
+        "tr": ["sırt çantası"],
+        "el": ["σακίδιο", "σακιδί"]
       },
       "sentences": false
     },
@@ -46,7 +48,8 @@
         "fr": ["mage de guerre"],
         "es": ["mago de batalla"],
         "pt-BR": ["mago de batalha"],
-        "tr": ["savaş büyücüsü"]
+        "tr": ["savaş büyücüsü"],
+        "el": ["Μαγομαχητής", "Μαγομαχητ"]
       }
     },
     {
@@ -62,7 +65,8 @@
         "fr": ["berserker"],
         "es": ["frenético"],
         "pt-BR": ["berserker"],
-        "tr": ["çılgın savaşçı"]
+        "tr": ["çılgın savaşçı"],
+        "el": ["Βάρβαρος", "Βάρβαρ"]
       },
       "from": {
         "fr": "自译"
@@ -81,7 +85,8 @@
         "fr": ["traceur"],
         "es": ["acróbata"],
         "pt-BR": ["corredor"],
-        "tr": ["parkurcu"]
+        "tr": ["parkurcu"],
+        "el": ["Δρομέας", "Δρομέ"]
       },
       "from": {
         "ja": "自译"
@@ -100,7 +105,8 @@
         "fr": ["gladiateur"],
         "es": ["gladiador"],
         "pt-BR": ["gladiador"],
-        "tr": ["gladyatör"]
+        "tr": ["gladyatör"],
+        "el": ["Μονομάχος", "Μονομάχ"]
       }
     },
     {
@@ -116,7 +122,8 @@
         "fr": ["chasseresse"],
         "es": ["cazadora"],
         "pt-BR": ["caçadora"],
-        "tr": ["avcı"]
+        "tr": ["avcı"],
+        "el": ["Κυνηγός", "Κυνηγ", "κυνηγ"]
       },
       "note": "四个职业之一"
     },
@@ -132,7 +139,8 @@
         "de": ["Magier"],
         "es": ["mago"],
         "pt-BR": ["mago"],
-        "tr": ["büyücü"]
+        "tr": ["büyücü"],
+        "el": ["Μάγος", "Μάγο", "μάγο", "Μάγω", "μάγω"]
       },
       "note": "四个职业之一"
     },
@@ -149,7 +157,8 @@
         "fr": ["voleur"],
         "es": ["pícaro"],
         "pt-BR": ["ladino"],
-        "tr": ["haydut"]
+        "tr": ["haydut"],
+        "el": ["Κλέφτης", "Κλέφτ", "κλέφτ", "κλεφτ"]
       },
       "note": "四个职业之一"
     },
@@ -166,7 +175,8 @@
         "fr": ["tireuse d'élite"],
         "es": ["francotiradora"],
         "pt-BR": ["atiradora"],
-        "tr": ["keskin nişancı"]
+        "tr": ["keskin nişancı"],
+        "el": ["Σκοπεύτρια", "Σκοπεύτρι"]
       }
     },
     {
@@ -182,7 +192,8 @@
         "fr": ["gardienne"],
         "es": ["guardabosques"],
         "pt-BR": ["Guardiã"],
-        "tr": ["gardiyan"]
+        "tr": ["gardiyan"],
+        "el": ["Δασοφύλακας", "Δασοφύλακ", "Δασοφυλάκ"]
       }
     },
     {
@@ -198,7 +209,8 @@
         "fr": ["sorcier"],
         "es": ["brujo"],
         "pt-BR": ["bruxo"],
-        "tr": ["sihirbaz"]
+        "tr": ["sihirbaz"],
+        "el": ["Αρχιμάγος", "Αρχιμάγ", "αρχιμάγ"]
       }
     },
     {
@@ -214,7 +226,8 @@
         "fr": ["guerrier"],
         "es": ["guerrero"],
         "pt-BR": ["guerreiro"],
-        "tr": ["savaşçı"]
+        "tr": ["savaşçı"],
+        "el": ["Πολεμιστής", "Πολεμιστ"]
       },
       "note": "四个职业之一"
     },
@@ -250,7 +263,8 @@
         "fr": ["armure"],
         "es": ["armadura"],
         "pt-BR": ["armadura"],
-        "tr": ["zırh"]
+        "tr": ["zırh"],
+        "el": ["πανοπλία", "πανοπλί"]
       },
       "except": [
         {
@@ -275,7 +289,8 @@
         "fr": ["badge"],
         "es": ["medalla"],
         "pt-BR": ["emblema"],
-        "tr": ["rozet"]
+        "tr": ["rozet"],
+        "el": ["παράσημο", "Παράσημ", "παρασήμ", "Παρασήμ"]
       },
       "except": [
         {
@@ -305,7 +320,8 @@
         "fr": ["boss"],
         "es": ["jefe"],
         "pt-BR": ["chefe", "boss"],
-        "tr": ["baş düşman"]
+        "tr": ["baş düşman"],
+        "el": ["αρχηγός", "αρχηγ"]
       }
     },
     {
@@ -372,7 +388,8 @@
         "fr": ["niveau"],
         "es": ["nivel"],
         "pt-BR": ["nível"],
-        "tr": ["seviye"]
+        "tr": ["seviye"],
+        "el": ["επίπεδο", "Επίπεδο", "επιπέδ"]
       },
       "from": {
         "de": "自译"
@@ -393,7 +410,8 @@
         "fr": ["malédiction", "maudit"],
         "es": ["maldición", "maldi", "maldito"],
         "pt-BR": ["maldição", "amaldiço", "maldi"],
-        "tr": ["lanet"]
+        "tr": ["lanet"],
+        "el": ["κατάρα", "καταρα", "κατάρ"]
       }
     },
     {
@@ -411,7 +429,8 @@
         "fr": ["dommage", "dégât"],
         "es": ["daño"],
         "pt-BR": ["dano"],
-        "tr": ["hasar"]
+        "tr": ["hasar"],
+        "el": ["ζημιά", "ζημι"]
       }
     },
     {
@@ -429,7 +448,8 @@
         "fr": ["étage", "profondeur"],
         "es": ["piso", "profundidad"],
         "pt-BR": ["andar"],
-        "tr": ["kat"]
+        "tr": ["kat"],
+        "el": ["όροφος", "όροφ", "ορόφ", "Όροφ", "βάθος"]
       }
     },
     {
@@ -447,7 +467,8 @@
         "fr": ["donjon"],
         "es": ["mazmorra"],
         "pt-BR": ["masmorra"],
-        "tr": ["zindan"]
+        "tr": ["zindan"],
+        "el": ["κατακόμβη", "κατακόμβ"]
       },
       "except": [
         {
@@ -542,7 +563,8 @@
         "fr": ["enchantement", "enchant"],
         "es": ["encantamiento", "encant"],
         "pt-BR": ["encantamento", "encant"],
-        "tr": ["efsun"]
+        "tr": ["efsun"],
+        "el": ["μαγική ενίσχυση", "ενίσχυσ", "ενισχ", "Ενίσχυσ"]
       },
       "except": [
         {
@@ -622,7 +644,8 @@
         "fr": ["équiper", "équip"],
         "es": ["equipar", "equip"],
         "pt-BR": ["equipar", "equip"],
-        "tr": ["kuşan"]
+        "tr": ["kuşan"],
+        "el": ["εξοπλίζω", "εξοπλ", "ΕΞΟΠΛ", "Εξοπλ", "φορ", "Φορ"]
       },
       "except": [
         {
@@ -699,7 +722,8 @@
         "fr": ["expérience"],
         "es": ["experiencia"],
         "pt-BR": ["experiência"],
-        "tr": ["deneyim"]
+        "tr": ["deneyim"],
+        "el": ["εμπειρία", "εμπειρί", "Εμπειρί"]
       }
     },
     {
@@ -717,7 +741,8 @@
         "fr": ["glyphe"],
         "es": ["glifo"],
         "pt-BR": ["glifo"],
-        "tr": ["rün"]
+        "tr": ["rün"],
+        "el": ["γλύφος", "γλύφ"]
       }
     },
     {
@@ -735,7 +760,8 @@
         "fr": ["santé", "vie", "PV"],
         "es": ["vida", "salud"],
         "pt-BR": ["vida", "saúde"],
-        "tr": ["can", "sağlı"]
+        "tr": ["can", "sağlı"],
+        "el": ["ζωή", "Ζωή", "υγεία", "υγεί"]
       },
       "except": [
         {
@@ -765,7 +791,8 @@
         "fr": ["faim"],
         "es": ["hambre", "hambr"],
         "pt-BR": ["fome"],
-        "tr": ["açlık", "aç"]
+        "tr": ["açlık", "aç"],
+        "el": ["πείνα", "πείν", "Πείν", "πειν", "Πειν", "λιμοκτον", "Λιμοκτ"]
       }
     },
     {
@@ -783,7 +810,8 @@
         "fr": ["identifier", "identifi"],
         "es": ["identificar", "identific"],
         "pt-BR": ["identificar", "identific"],
-        "tr": ["tanımla", "öğrenil"]
+        "tr": ["tanımla", "öğrenil"],
+        "el": ["αναγνωρίζω", "αναγνωρ", "Αναγνωρ", "αναγνώρ", "Αναγνώρ"]
       },
       "except": [
         {
@@ -813,7 +841,8 @@
         "fr": ["clé", "clef"],
         "es": ["llave"],
         "pt-BR": ["chave"],
-        "tr": ["anahtar"]
+        "tr": ["anahtar"],
+        "el": ["κλειδί", "κλειδ", "Κλειδ"]
       }
     },
     {
@@ -831,7 +860,8 @@
         "fr": ["monstre"],
         "es": ["monstruo"],
         "pt-BR": ["monstro"],
-        "tr": ["canavar"]
+        "tr": ["canavar"],
+        "el": ["τέρας", "τέρα", "Τέρα"]
       }
     },
     {
@@ -849,7 +879,8 @@
         "fr": ["potion"],
         "es": ["poción", "pocion"],
         "pt-BR": ["poção", "poçõe"],
-        "tr": ["iksir"]
+        "tr": ["iksir"],
+        "el": ["φίλτρο", "φίλτρ", "Φίλτρ"]
       }
     },
     {
@@ -867,7 +898,8 @@
         "fr": ["anneau"],
         "es": ["anillo"],
         "pt-BR": ["anel", "anéis"],
-        "tr": ["yüzük", "yüzüğ"]
+        "tr": ["yüzük", "yüzüğ"],
+        "el": ["δαχτυλίδι", "δαχτυλιδ", "δαχτυλίδ", "Δαχτυλίδ"]
       },
       "from": {
         "ja": "自译"
@@ -888,7 +920,8 @@
         "fr": ["parchemin"],
         "es": ["pergamino"],
         "pt-BR": ["pergaminho"],
-        "tr": ["parşömen"]
+        "tr": ["parşömen"],
+        "el": ["πάπυρος", "πάπυρ", "παπύρ", "Πάπυρ"]
       },
       "from": {
         "ja": "自译"
@@ -916,7 +949,8 @@
         "fr": ["graine"],
         "es": ["semilla"],
         "pt-BR": ["semente"],
-        "tr": ["tohum"]
+        "tr": ["tohum"],
+        "el": ["σπόρος", "σπόρ", "Σπόρ"]
       },
       "except": [
         {
@@ -941,7 +975,8 @@
         "fr": ["force"],
         "es": ["fuerza"],
         "pt-BR": ["força"],
-        "tr": ["güç", "güc"]
+        "tr": ["güç", "güc"],
+        "el": ["δύναμη", "δύναμ", "Δύναμ", "δυνάμ"]
       },
       "except": [
         {
@@ -971,7 +1006,8 @@
         "fr": ["piège"],
         "es": ["trampa"],
         "pt-BR": ["armadilha"],
-        "tr": ["tuzak", "tuzağ"]
+        "tr": ["tuzak", "tuzağ"],
+        "el": ["παγίδα", "παγίδ", "Παγίδ"]
       }
     },
     {
@@ -989,7 +1025,8 @@
         "fr": ["améliorer", "amélior"],
         "es": ["mejorar", "mejor", "actualiz"],
         "pt-BR": ["aprimorar", "atualiz", "melhor", "aprimor", "atualizar"],
-        "tr": ["yükselt"]
+        "tr": ["yükselt"],
+        "el": ["αναβάθμιση", "αναβάθμ", "αναβαθμ", "Αναβάθμ"]
       }
     },
     {
@@ -1007,7 +1044,8 @@
         "fr": ["baguette", "sceptre"],
         "es": ["varita"],
         "pt-BR": ["varinha"],
-        "tr": ["asa"]
+        "tr": ["asa"],
+        "el": ["ραβδί", "ραβδ", "Ραβδ"]
       }
     },
     {
@@ -1025,7 +1063,8 @@
         "fr": ["arme"],
         "es": ["arma"],
         "pt-BR": ["arma"],
-        "tr": ["silah"]
+        "tr": ["silah"],
+        "el": ["όπλο", "όπλ", "Όπλ"]
       },
       "except": [
         {
@@ -1048,7 +1087,8 @@
         "fr": ["amulette de Yendor"],
         "es": ["amuleto de yendor"],
         "pt-BR": ["amuleto de yendor"],
-        "tr": ["Yendor'un Muskası"]
+        "tr": ["Yendor'un Muskası"],
+        "el": ["Φυλακτό του Γέντορ"]
       },
       "replaces": {
         "zh-Hans": ["Yendor护身符"],
@@ -1068,7 +1108,8 @@
         "fr": ["ankh"],
         "es": ["ankh"],
         "pt-BR": ["ankh"],
-        "tr": ["ankh"]
+        "tr": ["ankh"],
+        "el": ["ανκχ"]
       },
       "replaces": {
         "zh-Hans": ["复活十字架", "十字架"]
@@ -1087,7 +1128,8 @@
         "fr": ["kit pour armure"],
         "es": ["Kit para armadura"],
         "pt-BR": ["kit armadura"],
-        "tr": ["zırh kiti"]
+        "tr": ["zırh kiti"],
+        "el": ["εργαλειοθήκη πανοπλίας"]
       }
     },
     {
@@ -1103,7 +1145,8 @@
         "fr": ["hache de guerre"],
         "es": ["hacha de combate"],
         "pt-BR": ["machado de batalha"],
-        "tr": ["savaş baltası"]
+        "tr": ["savaş baltası"],
+        "el": ["πολεμικό τσεκούρι"]
       }
     },
     {
@@ -1119,7 +1162,8 @@
         "fr": ["bombe"],
         "es": ["bomba"],
         "pt-BR": ["bomba"],
-        "tr": ["bomba"]
+        "tr": ["bomba"],
+        "el": ["βόμβα"]
       },
       "sentences": false
     },
@@ -1135,7 +1179,8 @@
         "de": ["Bumerang"],
         "es": ["búmeran"],
         "pt-BR": ["bumerangue"],
-        "tr": ["bumerang"]
+        "tr": ["bumerang"],
+        "el": ["μπούμερανγκ"]
       },
       "replaces": {
         "zh-Hans": ["回力镖"]
@@ -1154,7 +1199,8 @@
         "fr": ["viande grillée"],
         "es": ["carne a la brasa"],
         "pt-BR": ["carne grelhada"],
-        "tr": ["közlenmiş et"]
+        "tr": ["közlenmiş et"],
+        "el": ["ψημένο κρέας"]
       }
     },
     {
@@ -1170,7 +1216,8 @@
         "fr": ["armure en lin"],
         "es": ["armadura de tela"],
         "pt-BR": ["armadura de pano"],
-        "tr": ["kumaş zırh"]
+        "tr": ["kumaş zırh"],
+        "el": ["υφασμάτινη πανοπλία"]
       },
       "except": [
         {
@@ -1193,7 +1240,8 @@
         "fr": ["poussière d'os"],
         "es": ["polvo cadavérico"],
         "pt-BR": ["pó de cadáver"],
-        "tr": ["ceset tozu"]
+        "tr": ["ceset tozu"],
+        "el": ["σκόνη σορού"]
       }
     },
     {
@@ -1209,7 +1257,8 @@
         "fr": ["fléchette paralysante"],
         "es": ["dardo paralizante"],
         "pt-BR": ["dardo envenenado"],
-        "tr": ["küraralı ok"]
+        "tr": ["küraralı ok"],
+        "el": ["παραλυτικό βελάκι"]
       }
     },
     {
@@ -1225,7 +1274,8 @@
         "fr": ["dague"],
         "es": ["daga"],
         "pt-BR": ["adaga"],
-        "tr": ["hançer"]
+        "tr": ["hançer"],
+        "el": ["στιλέτο"]
       }
     },
     {
@@ -1241,7 +1291,8 @@
         "fr": ["minerai d'or sombre"],
         "es": ["mineral de oro oscuro"],
         "pt-BR": ["minério de ouro escuro"],
-        "tr": ["kara altın cevheri"]
+        "tr": ["kara altın cevheri"],
+        "el": ["μετάλλευμα σκοτεινού χρυσού"]
       }
     },
     {
@@ -1257,7 +1308,8 @@
         "fr": ["fléchette"],
         "es": ["dardo"],
         "pt-BR": ["dardo"],
-        "tr": ["ok"]
+        "tr": ["ok"],
+        "el": ["βελάκι"]
       },
       "sentences": false
     },
@@ -1274,7 +1326,8 @@
         "fr": ["Pot à rosée"],
         "es": ["frasco de rocío"],
         "pt-BR": ["frasco de orvalho"],
-        "tr": ["çiy şişesi"]
+        "tr": ["çiy şişesi"],
+        "el": ["φιαλίδιο δρόσου"]
       },
       "except": [
         {
@@ -1297,7 +1350,8 @@
         "fr": ["perle de rosée"],
         "es": ["gota de rocío"],
         "pt-BR": ["gota de orvalho"],
-        "tr": ["çiy damlası"]
+        "tr": ["çiy damlası"],
+        "el": ["δροσοσταλίδα"]
       }
     },
     {
@@ -1313,7 +1367,8 @@
         "fr": ["rose séchée"],
         "es": ["rosa marchita"],
         "pt-BR": ["rosa murcha"],
-        "tr": ["kurumuş gül"]
+        "tr": ["kurumuş gül"],
+        "el": ["ξερό ρόδο"]
       }
     },
     {
@@ -1329,7 +1384,8 @@
         "fr": ["jeton de nain"],
         "es": ["token de enano"],
         "pt-BR": ["insígnia do anão"],
-        "tr": ["cüce nişanı"]
+        "tr": ["cüce nişanı"],
+        "el": ["διακριτικό νάνων"]
       }
     },
     {
@@ -1345,7 +1401,8 @@
         "fr": ["carpaccio gelé"],
         "es": ["carpaccio congelado"],
         "pt-BR": ["carpaccio congelado"],
-        "tr": ["donmuş carpaccio"]
+        "tr": ["donmuş carpaccio"],
+        "el": ["παγωμένο καρπάτσιο"]
       }
     },
     {
@@ -1361,7 +1418,8 @@
         "fr": ["crâne de rat géant"],
         "es": ["cráneo de rata gigante"],
         "pt-BR": ["crânio de rato gigante"],
-        "tr": ["dev sıçan kafatası"]
+        "tr": ["dev sıçan kafatası"],
+        "el": ["κρανίο γιγάντιου αρουραίου"]
       }
     },
     {
@@ -1377,7 +1435,8 @@
         "fr": ["pertuisane"],
         "es": ["guja"],
         "pt-BR": ["glaive"],
-        "tr": ["baltalı kargı"]
+        "tr": ["baltalı kargı"],
+        "el": ["λόγχη"]
       }
     },
     {
@@ -1393,7 +1452,8 @@
         "fr": ["or"],
         "es": ["oro"],
         "pt-BR": ["ouro"],
-        "tr": ["altın"]
+        "tr": ["altın"],
+        "el": ["χρυσός"]
       },
       "sentences": false
     },
@@ -1410,7 +1470,8 @@
         "fr": ["clé dorée"],
         "es": ["llave dorada"],
         "pt-BR": ["chave dourada"],
-        "tr": ["altın anahtar"]
+        "tr": ["altın anahtar"],
+        "el": ["χρυσό κλειδί"]
       },
       "from": {
         "fr": "自译"
@@ -1436,7 +1497,8 @@
         "fr": ["pot de miel"],
         "es": ["tarro de miel"],
         "pt-BR": ["pote de mel"],
-        "tr": ["bal küpü"]
+        "tr": ["bal küpü"],
+        "el": ["δοχείο μελιού"]
       }
     },
     {
@@ -1452,7 +1514,8 @@
         "fr": ["cape de la chasseresse"],
         "es": ["capa de cazadora"],
         "pt-BR": ["capa de caçadora"],
-        "tr": ["avcı pelerini"]
+        "tr": ["avcı pelerini"],
+        "el": ["μανδύας κυνηγών"]
       },
       "from": {
         "ja": "自译"
@@ -1471,7 +1534,8 @@
         "fr": ["fléchette incendiaire"],
         "es": ["dardo incendiario"],
         "pt-BR": ["dardo incendiário"],
-        "tr": ["yakıcı ok"]
+        "tr": ["yakıcı ok"],
+        "el": ["εμπρηστικό βελάκι"]
       }
     },
     {
@@ -1487,7 +1551,8 @@
         "fr": ["clé en fer"],
         "es": ["llave de acero"],
         "pt-BR": ["chave de ferro"],
-        "tr": ["demir anahtar"]
+        "tr": ["demir anahtar"],
+        "el": ["σιδερένιο κλειδί"]
       },
       "from": {
         "fr": "自译"
@@ -1513,7 +1578,8 @@
         "fr": ["javelot"],
         "es": ["jabalina"],
         "pt-BR": ["azagaia"],
-        "tr": ["cirit"]
+        "tr": ["cirit"],
+        "el": ["ακόντιο"]
       }
     },
     {
@@ -1529,7 +1595,8 @@
         "fr": ["anneau de clé"],
         "es": ["Llavero"],
         "pt-BR": ["chaveiro"],
-        "tr": ["anahtarlık"]
+        "tr": ["anahtarlık"],
+        "el": ["αρμαθιά κλειδιών"]
       }
     },
     {
@@ -1545,7 +1612,8 @@
         "fr": ["poing américain"],
         "es": ["nudillera"],
         "pt-BR": ["Soco Inglês"],
-        "tr": ["muşta"]
+        "tr": ["muşta"],
+        "el": ["σιδερογροθιά"]
       }
     },
     {
@@ -1561,7 +1629,8 @@
         "fr": ["armure de cuir"],
         "es": ["armadura de cuero"],
         "pt-BR": ["armadura de couro"],
-        "tr": ["deri zırh"]
+        "tr": ["deri zırh"],
+        "el": ["δερμάτινη πανοπλία"]
       }
     },
     {
@@ -1577,7 +1646,8 @@
         "fr": ["balise de Lloyd"],
         "es": ["baliza de lloyd"],
         "pt-BR": ["Transmissor de Lloyd"],
-        "tr": ["Lloyd'un feneri"]
+        "tr": ["Lloyd'un feneri"],
+        "el": ["πομπός του Λόιντ"]
       },
       "from": {
         "de": "自译"
@@ -1596,7 +1666,8 @@
         "fr": ["épée longue"],
         "es": ["espada larga"],
         "pt-BR": ["espada longa"],
-        "tr": ["uzun kılıç"]
+        "tr": ["uzun kılıç"],
+        "el": ["μακροξίφος"]
       }
     },
     {
@@ -1612,7 +1683,8 @@
         "fr": ["masse"],
         "es": ["maza"],
         "pt-BR": ["clava"],
-        "tr": ["gürz"]
+        "tr": ["gürz"],
+        "el": ["κεφαλοθραύστης"]
       },
       "sentences": false
     },
@@ -1629,7 +1701,8 @@
         "fr": ["robe de mage"],
         "es": ["túnica de mago"],
         "pt-BR": ["robe de mago"],
-        "tr": ["büyücü kaftanı"]
+        "tr": ["büyücü kaftanı"],
+        "el": ["χιτώνας μάγων"]
       }
     },
     {
@@ -1645,7 +1718,8 @@
         "fr": ["armure de mailles"],
         "es": ["armadura de malla"],
         "pt-BR": ["armadura de malha"],
-        "tr": ["zincir zırh"]
+        "tr": ["zincir zırh"],
+        "el": ["αλυσιδωτή πανοπλία"]
       }
     },
     {
@@ -1661,7 +1735,8 @@
         "fr": ["viande mystérieuse"],
         "es": ["carne misteriosa"],
         "pt-BR": ["carne misteriosa"],
-        "tr": ["gizemli et"]
+        "tr": ["gizemli et"],
+        "el": ["μυστηριώδες κρέας"]
       }
     },
     {
@@ -1677,7 +1752,8 @@
         "fr": ["ration hors de prix"],
         "es": ["ración de comida demasiado cara"],
         "pt-BR": ["ração acima do preço"],
-        "tr": ["fahiş fiyatlı yiyecek tayını"]
+        "tr": ["fahiş fiyatlı yiyecek tayını"],
+        "el": ["ακριβή μερίδα φαγητού"]
       }
     },
     {
@@ -1693,7 +1769,8 @@
         "fr": ["tourte"],
         "es": ["empanada"],
         "pt-BR": ["salgado"],
-        "tr": ["etli börek"]
+        "tr": ["etli börek"],
+        "el": ["πιτάκι"]
       }
     },
     {
@@ -1709,7 +1786,8 @@
         "ja": ["幻の魚"],
         "ko": ["환영 물고기"],
         "ru": ["призрачная рыба", "призрачной рыбой"],
-        "tr": ["hayalet balık"]
+        "tr": ["hayalet balık"],
+        "el": ["ψάρι-φάντασμα"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -1736,7 +1814,8 @@
         "fr": ["pioche"],
         "es": ["pico"],
         "pt-BR": ["picareta"],
-        "tr": ["kazma"]
+        "tr": ["kazma"],
+        "el": ["αξίνα"]
       }
     },
     {
@@ -1752,7 +1831,8 @@
         "fr": ["armure de plates"],
         "es": ["armadura laminada"],
         "pt-BR": ["armadura de placa"],
-        "tr": ["levha zırh"]
+        "tr": ["levha zırh"],
+        "el": ["μεταλλική πανοπλία"]
       }
     },
     {
@@ -1768,7 +1848,8 @@
         "fr": ["potion d'expérience"],
         "es": ["Poción de experiencia"],
         "pt-BR": ["poção de experiência"],
-        "tr": ["deneyim iksiri"]
+        "tr": ["deneyim iksiri"],
+        "el": ["φίλτρο εμπειρίας"]
       }
     },
     {
@@ -1784,7 +1865,8 @@
         "fr": ["potion de froid"],
         "es": ["Poción de escarcha"],
         "pt-BR": ["poção gélida"],
-        "tr": ["don iksiri"]
+        "tr": ["don iksiri"],
+        "el": ["φίλτρο πάγου"]
       }
     },
     {
@@ -1800,7 +1882,8 @@
         "fr": ["potion de soins"],
         "es": ["Poción de curación"],
         "pt-BR": ["poção da cura"],
-        "tr": ["iyileştirme iksiri"]
+        "tr": ["iyileştirme iksiri"],
+        "el": ["φίλτρο γιατρειάς"]
       }
     },
     {
@@ -1816,7 +1899,8 @@
         "fr": ["potion d'invisibilité"],
         "es": ["Poción de invisibilidad"],
         "pt-BR": ["poção de invisibilidade"],
-        "tr": ["görünmezlik iksiri"]
+        "tr": ["görünmezlik iksiri"],
+        "el": ["φίλτρο αορατότητας"]
       }
     },
     {
@@ -1832,7 +1916,8 @@
         "fr": ["potion de lévitation"],
         "es": ["Poción de levitación"],
         "pt-BR": ["poção de levitação"],
-        "tr": ["havada süzülme iksiri"]
+        "tr": ["havada süzülme iksiri"],
+        "el": ["φίλτρο αιώρησης"]
       }
     },
     {
@@ -1848,7 +1933,8 @@
         "fr": ["potion de feu liquide"],
         "es": ["Poción de llama líquida"],
         "pt-BR": ["poção da chama líquida"],
-        "tr": ["sıvı alev iksiri"]
+        "tr": ["sıvı alev iksiri"],
+        "el": ["φίλτρο υγρής φλόγας"]
       }
     },
     {
@@ -1864,7 +1950,8 @@
         "fr": ["Potion de Vigueur"],
         "es": ["Poción de Poder"],
         "pt-BR": ["Poção de Poder"],
-        "tr": ["kudret iksiri"]
+        "tr": ["kudret iksiri"],
+        "el": ["φίλτρο της ισχύος"]
       }
     },
     {
@@ -1880,7 +1967,8 @@
         "fr": ["potion de vision spirituelle"],
         "es": ["Poción de visión mental"],
         "pt-BR": ["poção de visão mental"],
-        "tr": ["zihin görüşü iksiri"]
+        "tr": ["zihin görüşü iksiri"],
+        "el": ["φίλτρο ενόρασης"]
       }
     },
     {
@@ -1896,7 +1984,8 @@
         "fr": ["potion de gaz paralysant"],
         "es": ["Poción de gas paralizante"],
         "pt-BR": ["poção de gás paralítico"],
-        "tr": ["felç gazı iksiri"]
+        "tr": ["felç gazı iksiri"],
+        "el": ["φίλτρο παραλυτικού αερίου"]
       }
     },
     {
@@ -1912,7 +2001,8 @@
         "fr": ["Potion de Purification"],
         "es": ["Poción de Purificación"],
         "pt-BR": ["Poção da Purificação"],
-        "tr": ["arınma iksiri"]
+        "tr": ["arınma iksiri"],
+        "el": ["φίλτρο κάθαρσης"]
       }
     },
     {
@@ -1928,7 +2018,8 @@
         "fr": ["potion de force"],
         "es": ["Poción de fuerza"],
         "pt-BR": ["poção da força"],
-        "tr": ["güç iksiri"]
+        "tr": ["güç iksiri"],
+        "el": ["φίλτρο δύναμης"]
       }
     },
     {
@@ -1944,7 +2035,8 @@
         "fr": ["potion de gaz toxique"],
         "es": ["Poción de gas tóxico"],
         "pt-BR": ["poção de gás tóxico"],
-        "tr": ["zehirli gaz iksiri"]
+        "tr": ["zehirli gaz iksiri"],
+        "el": ["φίλτρο τοξικού αερίου"]
       }
     },
     {
@@ -1960,7 +2052,8 @@
         "fr": ["bâton"],
         "es": ["bastón"],
         "pt-BR": ["bastão"],
-        "tr": ["sırık"]
+        "tr": ["sırık"],
+        "el": ["σιδηροκόνταρο"]
       },
       "from": {
         "es": "自译"
@@ -1979,7 +2072,8 @@
         "fr": ["ration de nourriture"],
         "es": ["ración de comida"],
         "pt-BR": ["ração"],
-        "tr": ["yiyecek tayını"]
+        "tr": ["yiyecek tayını"],
+        "el": ["μερίδα φαγητού"]
       }
     },
     {
@@ -1995,7 +2089,8 @@
         "fr": ["anneau de précision"],
         "es": ["anillo de precisión"],
         "pt-BR": ["anel da precisão"],
-        "tr": ["isabet yüzüğü"]
+        "tr": ["isabet yüzüğü"],
+        "el": ["δαχτυλίδι της ακρίβειας"]
       },
       "from": {
         "fr": "自译"
@@ -2014,7 +2109,8 @@
         "fr": ["Anneau de détection"],
         "es": ["Anillo de Detección"],
         "pt-BR": ["Anel de Detecção"],
-        "tr": ["sezme yüzüğü"]
+        "tr": ["sezme yüzüğü"],
+        "el": ["δαχτυλίδι εντοπισμού"]
       },
       "from": {
         "ja": "自译"
@@ -2043,7 +2139,8 @@
         "fr": ["anneau des éléments"],
         "es": ["anillo de los elementos"],
         "pt-BR": ["anel dos elementos"],
-        "tr": ["elementler yüzüğü"]
+        "tr": ["elementler yüzüğü"],
+        "el": ["δαχτυλίδι των στοιχείων"]
       },
       "from": {
         "fr": "自译"
@@ -2062,7 +2159,8 @@
         "fr": ["anneau d'évasion"],
         "es": ["anillo de evasión"],
         "pt-BR": ["anel da evasão"],
-        "tr": ["sıyrılma yüzüğü"]
+        "tr": ["sıyrılma yüzüğü"],
+        "el": ["δαχτυλίδι της αποφυγής"]
       },
       "from": {
         "fr": "自译"
@@ -2081,7 +2179,8 @@
         "fr": ["Anneau du marchandeur"],
         "es": ["Anillo del Regateador"],
         "pt-BR": ["Anel da Barganha"],
-        "tr": ["pazarlıkçı yüzüğü"]
+        "tr": ["pazarlıkçı yüzüğü"],
+        "el": ["δαχτυλίδι παζαρέματος"]
       },
       "from": {
         "zh-Hant": "自译",
@@ -2101,7 +2200,8 @@
         "fr": ["anneau de célérité"],
         "es": ["anillo de velocidad"],
         "pt-BR": ["anel da pressa"],
-        "tr": ["hız yüzüğü"]
+        "tr": ["hız yüzüğü"],
+        "el": ["δαχτυλίδι της βιασύνης"]
       },
       "from": {
         "fr": "自译"
@@ -2120,7 +2220,8 @@
         "fr": ["Anneau d'herboriste"],
         "es": ["Anillo del Herbalismo"],
         "pt-BR": ["Anel das Ervas"],
-        "tr": ["otçuluk yüzüğü"]
+        "tr": ["otçuluk yüzüğü"],
+        "el": ["δαχτυλίδι βοτανικής"]
       },
       "from": {
         "ja": "自译"
@@ -2139,7 +2240,8 @@
         "fr": ["Anneau de régénération"],
         "es": ["Anillo de Remendadura"],
         "pt-BR": ["Anel da Regeneração"],
-        "tr": ["onarım yüzüğü"]
+        "tr": ["onarım yüzüğü"],
+        "el": ["δαχτυλίδι επούλωσης"]
       },
       "from": {
         "ja": "自译"
@@ -2161,7 +2263,8 @@
         "fr": ["Anneau de pouvoir"],
         "es": ["Anillo de Poder"],
         "pt-BR": ["Anel do Poder"],
-        "tr": ["kudret yüzüğü"]
+        "tr": ["kudret yüzüğü"],
+        "el": ["δαχτυλίδι της ισχύος"]
       },
       "from": {
         "ja": "自译"
@@ -2192,7 +2295,8 @@
         "fr": ["Anneau de satiété"],
         "es": ["Anillo de Saciedad"],
         "pt-BR": ["Anel de Saciedade"],
-        "tr": ["tokluk yüzüğü"]
+        "tr": ["tokluk yüzüğü"],
+        "el": ["δαχτυλίδι κορεσμού"]
       },
       "from": {
         "ja": "自译"
@@ -2223,7 +2327,8 @@
         "fr": ["Anneau des ombres"],
         "es": ["Anillo de Sombras"],
         "pt-BR": ["Anel das Sombras"],
-        "tr": ["gölgeler yüzüğü"]
+        "tr": ["gölgeler yüzüğü"],
+        "el": ["δαχτυλίδι των σκιών"]
       },
       "from": {
         "ja": "自译"
@@ -2254,7 +2359,8 @@
         "fr": ["Anneau d'épines"],
         "es": ["Anillo de Espinas"],
         "pt-BR": ["Anel de Espinhos"],
-        "tr": ["diken yüzüğü"]
+        "tr": ["diken yüzüğü"],
+        "el": ["δαχτυλίδι των αγκαθιών"]
       },
       "from": {
         "ja": "自译",
@@ -2274,7 +2380,8 @@
         "fr": ["costume de shinobi"],
         "es": ["ropa de granuja"],
         "pt-BR": ["traje de ladrão"],
-        "tr": ["haydut kıyafeti"]
+        "tr": ["haydut kıyafeti"],
+        "el": ["ένδυμα κλεφτών"]
       },
       "from": {
         "ja": "自译"
@@ -2293,7 +2400,8 @@
         "fr": ["armure d'écailles"],
         "es": ["armadura de escamas"],
         "pt-BR": ["armadura de escamas"],
-        "tr": ["pul zırh"]
+        "tr": ["pul zırh"],
+        "el": ["φολιδωτή πανοπλία"]
       }
     },
     {
@@ -2309,7 +2417,8 @@
         "fr": ["étui à parchemins"],
         "es": ["contenedor de pergaminos"],
         "pt-BR": ["canudo de pergaminhos"],
-        "tr": ["parşömen kabı"]
+        "tr": ["parşömen kabı"],
+        "el": ["θήκη παπύρων"]
       }
     },
     {
@@ -2325,7 +2434,8 @@
         "fr": ["Parchemin de défi"],
         "es": ["Pergamino de Desafío"],
         "pt-BR": ["Pergaminho do Desafio"],
-        "tr": ["meydan okuma parşömeni"]
+        "tr": ["meydan okuma parşömeni"],
+        "el": ["πάπυρος πρόκλησης"]
       },
       "from": {
         "ja": "自译"
@@ -2340,7 +2450,8 @@
         "ja": ["エンチャントの巻物"],
         "ko": ["마법 부여의 주문서"],
         "ru": ["свиток Зачарования"],
-        "tr": ["efsunlama parşömeni"]
+        "tr": ["efsunlama parşömeni"],
+        "el": ["πάπυρος μαγικής ενίσχυσης"]
       },
       "from": {
         "zh-Hant": "自译",
@@ -2362,7 +2473,8 @@
         "fr": ["parchemin d'identification"],
         "es": ["pergamino de identificación"],
         "pt-BR": ["pergaminho de identificação"],
-        "tr": ["tanımlama parşömeni"]
+        "tr": ["tanımlama parşömeni"],
+        "el": ["πάπυρος αναγνώρισης"]
       }
     },
     {
@@ -2378,7 +2490,8 @@
         "fr": ["parchemin de berceuse"],
         "es": ["pergamino de canción de cuna"],
         "pt-BR": ["pergaminho do acalento"],
-        "tr": ["ninni parşömeni"]
+        "tr": ["ninni parşömeni"],
+        "el": ["πάπυρος νανουρίσματος"]
       }
     },
     {
@@ -2394,7 +2507,8 @@
         "fr": ["parchemin de cartographie magique"],
         "es": ["pergamino de mapeo mágico"],
         "pt-BR": ["pergaminho de mapeamento mágico"],
-        "tr": ["sihirli haritalama parşömeni"]
+        "tr": ["sihirli haritalama parşömeni"],
+        "el": ["πάπυρος μαγικής χαρτογράφησης"]
       },
       "replaces": {
         "zh-Hans": ["魔法地图卷轴"]
@@ -2413,7 +2527,8 @@
         "fr": ["parchemin d'image-miroir"],
         "es": ["pergamino de reflejo"],
         "pt-BR": ["pergaminho da imagem espelhada"],
-        "tr": ["ayna görüntüsü parşömeni"]
+        "tr": ["ayna görüntüsü parşömeni"],
+        "el": ["πάπυρος κατοπτρικής εικόνας"]
       }
     },
     {
@@ -2429,7 +2544,8 @@
         "fr": ["Parchemin de rafale psionique"],
         "es": ["Pergamino de estallido Psiónico"],
         "pt-BR": ["Pergaminho de Explosão Psiônica"],
-        "tr": ["psiyonik patlama parşömeni"]
+        "tr": ["psiyonik patlama parşömeni"],
+        "el": ["πάπυρος ψιονικής έκρηξης"]
       },
       "from": {
         "ja": "自译"
@@ -2448,7 +2564,8 @@
         "fr": ["parchemin de rechargement"],
         "es": ["pergamino de recarga"],
         "pt-BR": ["pergaminho da recarga"],
-        "tr": ["yeniden şarj parşömeni"]
+        "tr": ["yeniden şarj parşömeni"],
+        "el": ["πάπυρος επαναφόρτισης"]
       }
     },
     {
@@ -2464,7 +2581,8 @@
         "fr": ["parchemin de purification"],
         "es": ["pergamino de eliminar maldición"],
         "pt-BR": ["pergaminho de remover maldição"],
-        "tr": ["lanet kaldırma parşömeni"]
+        "tr": ["lanet kaldırma parşömeni"],
+        "el": ["πάπυρος αφαίρεσης κατάρας"]
       }
     },
     {
@@ -2480,7 +2598,8 @@
         "fr": ["parchemin de téléportation"],
         "es": ["pergamino de teletransporte"],
         "pt-BR": ["pergaminho de teletransportação"],
-        "tr": ["ışınlanma parşömeni"]
+        "tr": ["ışınlanma parşömeni"],
+        "el": ["πάπυρος τηλεμεταφοράς"]
       }
     },
     {
@@ -2496,7 +2615,8 @@
         "fr": ["parchemin de terreur"],
         "es": ["pergamino de terror"],
         "pt-BR": ["pergaminho do terror"],
-        "tr": ["dehşet parşömeni"]
+        "tr": ["dehşet parşömeni"],
+        "el": ["πάπυρος τρόμου"]
       }
     },
     {
@@ -2512,7 +2632,8 @@
         "fr": ["parchemin d'amélioration"],
         "es": ["pergamino de mejora"],
         "pt-BR": ["Pergaminho do Aprimoramento"],
-        "tr": ["yükseltme parşömeni"]
+        "tr": ["yükseltme parşömeni"],
+        "el": ["πάπυρος αναβάθμισης"]
       }
     },
     {
@@ -2528,7 +2649,8 @@
         "ja": ["殲滅の巻物"],
         "ko": ["말살의 주문서"],
         "ru": ["свиток Уничтожения"],
-        "tr": ["yok etme parşömeni"]
+        "tr": ["yok etme parşömeni"],
+        "el": ["πάπυρος εξολόθρευσης"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -2558,7 +2680,8 @@
         "fr": ["Poche à graines"],
         "es": ["bolsa de semillas"],
         "pt-BR": ["bolsa de sementes"],
-        "tr": ["tohum kesesi"]
+        "tr": ["tohum kesesi"],
+        "el": ["πουγκί σπόρων"]
       }
     },
     {
@@ -2574,7 +2697,8 @@
         "fr": ["épée courte"],
         "es": ["espada corta"],
         "pt-BR": ["Espada Curta"],
-        "tr": ["kısa kılıç"]
+        "tr": ["kısa kılıç"],
+        "el": ["ξίφος"]
       }
     },
     {
@@ -2587,7 +2711,8 @@
         "ko": ["수리검"],
         "ru": ["сюрикен"],
         "de": ["Wurfstern"],
-        "tr": ["şuriken"]
+        "tr": ["şuriken"],
+        "el": ["σούρικεν"]
       }
     },
     {
@@ -2603,7 +2728,8 @@
         "fr": ["clé squelette"],
         "es": ["llave maestra"],
         "pt-BR": ["chave mestra"],
-        "tr": ["iskelet anahtar"]
+        "tr": ["iskelet anahtar"],
+        "el": ["σκελετικό κλειδί"]
       },
       "from": {
         "fr": "自译",
@@ -2623,7 +2749,8 @@
         "fr": ["lance"],
         "es": ["pica"],
         "pt-BR": ["lança"],
-        "tr": ["mızrak"]
+        "tr": ["mızrak"],
+        "el": ["δόρυ"]
       },
       "sentences": false
     },
@@ -2640,7 +2767,8 @@
         "fr": ["épée"],
         "es": ["espada"],
         "pt-BR": ["espada"],
-        "tr": ["kılıç"]
+        "tr": ["kılıç"],
+        "el": ["σπαθί"]
       },
       "sentences": false
     },
@@ -2656,7 +2784,8 @@
         "de": ["Tomahawk"],
         "es": ["hacha arrojadiza"],
         "pt-BR": ["machadinha"],
-        "tr": ["savaş baltacığı"]
+        "tr": ["savaş baltacığı"],
+        "el": ["τόμαχωκ"]
       }
     },
     {
@@ -2672,7 +2801,8 @@
         "fr": ["Manuel de spécialisation"],
         "es": ["Tomo de Maestría"],
         "pt-BR": ["Livro Mestre"],
-        "tr": ["ustalık kitabı"]
+        "tr": ["ustalık kitabı"],
+        "el": ["Τόμος εξειδίκευσης"]
       }
     },
     {
@@ -2682,7 +2812,8 @@
         "zh-Hans": ["改修之书"],
         "ko": ["재전직의 서"],
         "ru": ["Том Переобучения"],
-        "tr": ["yeniden ustalaşma kitabı"]
+        "tr": ["yeniden ustalaşma kitabı"],
+        "el": ["Τόμος επανεξειδίκευσης"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -2703,7 +2834,8 @@
         "fr": ["torche"],
         "es": ["antorcha"],
         "pt-BR": ["tocha"],
-        "tr": ["meşale"]
+        "tr": ["meşale"],
+        "el": ["πυρσός"]
       },
       "sentences": false
     },
@@ -2720,7 +2852,8 @@
         "fr": ["Hotte à baguettes"],
         "es": ["funda para varita"],
         "pt-BR": ["estojo de varinhas"],
-        "tr": ["asa kılıfı"]
+        "tr": ["asa kılıfı"],
+        "el": ["θήκη ραβδιών"]
       },
       "from": {
         "fr": "自译"
@@ -2739,7 +2872,8 @@
         "fr": ["Baguette d'amok"],
         "es": ["Varita de Locura"],
         "pt-BR": ["Varinha de Fúria"],
-        "tr": ["cinnet asası"]
+        "tr": ["cinnet asası"],
+        "el": ["ραβδί του αμόκ"]
       }
     },
     {
@@ -2755,7 +2889,8 @@
         "fr": ["Baguette d'avalanche"],
         "es": ["Varita de Avalancha"],
         "pt-BR": ["Varinha de Avalanche"],
-        "tr": ["çığ asası"]
+        "tr": ["çığ asası"],
+        "el": ["ραβδί κατολίσθησης"]
       }
     },
     {
@@ -2771,7 +2906,8 @@
         "fr": ["Baguette de clignement"],
         "es": ["Varita de Destello"],
         "pt-BR": ["Varinha de Clarão"],
-        "tr": ["sıçrama asası"]
+        "tr": ["sıçrama asası"],
+        "el": ["ραβδί διακτινισμού"]
       }
     },
     {
@@ -2787,7 +2923,8 @@
         "fr": ["baguette de désintégration"],
         "es": ["varita de desintegración"],
         "pt-BR": ["varinha de desintegração"],
-        "tr": ["parçalama asası"]
+        "tr": ["parçalama asası"],
+        "el": ["ραβδί αποδόμησης"]
       }
     },
     {
@@ -2803,7 +2940,8 @@
         "fr": ["Baguette de feu"],
         "es": ["Varita de Fuego"],
         "pt-BR": ["Varinha de Fogo"],
-        "tr": ["ateştopu asası"]
+        "tr": ["ateştopu asası"],
+        "el": ["ραβδί πύρινου βλήματος"]
       }
     },
     {
@@ -2819,7 +2957,8 @@
         "fr": ["Baguette de troupeau"],
         "es": ["Varita de Rebaño"],
         "pt-BR": ["Varinha do Rebanho"],
-        "tr": ["sürü asası"]
+        "tr": ["sürü asası"],
+        "el": ["ραβδί κοπαδιού"]
       }
     },
     {
@@ -2835,7 +2974,8 @@
         "fr": ["baguette de foudre"],
         "es": ["varita de relámpago"],
         "pt-BR": ["varinha do relâmpago"],
-        "tr": ["yıldırım asası"]
+        "tr": ["yıldırım asası"],
+        "el": ["ραβδί αστραπής"]
       },
       "except": [
         {
@@ -2862,7 +3002,8 @@
         "fr": ["baguette de projectile magique"],
         "es": ["varita de proyectiles mágicos"],
         "pt-BR": ["varinha de míssil mágico"],
-        "tr": ["sihirli mermi asası"]
+        "tr": ["sihirli mermi asası"],
+        "el": ["ραβδί μαγικού βλήματος"]
       }
     },
     {
@@ -2878,7 +3019,8 @@
         "fr": ["Baguette de poison"],
         "es": ["Varita de Veneno"],
         "pt-BR": ["Varinha de Veneno"],
-        "tr": ["zehir asası"]
+        "tr": ["zehir asası"],
+        "el": ["ραβδί δηλητηρίου"]
       }
     },
     {
@@ -2888,7 +3030,8 @@
         "zh-Hans": ["取物法杖"],
         "ko": ["포착의 마법 막대"],
         "ru": ["палочка Досягаемости"],
-        "tr": ["uzanma asası"]
+        "tr": ["uzanma asası"],
+        "el": ["ραβδί εμβέλειας"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -2909,7 +3052,8 @@
         "fr": ["baguette de repousse"],
         "es": ["varita de recrecimiento"],
         "pt-BR": ["varinha da maturação"],
-        "tr": ["yeniden büyüme asası"]
+        "tr": ["yeniden büyüme asası"],
+        "el": ["ραβδί αναγέννησης"]
       }
     },
     {
@@ -2925,7 +3069,8 @@
         "fr": ["Baguette de lenteur"],
         "es": ["Varita de Lentitud"],
         "pt-BR": ["Varinha da Lentidão"],
-        "tr": ["yavaşlık asası"]
+        "tr": ["yavaşlık asası"],
+        "el": ["ραβδί βραδύτητας"]
       }
     },
     {
@@ -2941,7 +3086,8 @@
         "fr": ["Baguette de téléportation"],
         "es": ["Varita de Teletransportación"],
         "pt-BR": ["Varinha do Teleporte"],
-        "tr": ["ışınlama asası"]
+        "tr": ["ışınlama asası"],
+        "el": ["ραβδί τηλεμεταφοράς"]
       }
     },
     {
@@ -2957,7 +3103,8 @@
         "fr": ["marteau de guerre"],
         "es": ["martillo de guerra"],
         "pt-BR": ["martelo de guerra"],
-        "tr": ["savaş çekici"]
+        "tr": ["savaş çekici"],
+        "el": ["πολεμική σφύρα"]
       }
     },
     {
@@ -2991,7 +3138,8 @@
         "fr": ["Pierre d'équilibre"],
         "es": ["piedra pesada"],
         "pt-BR": ["pedra de amolar"],
-        "tr": ["denge taşı"]
+        "tr": ["denge taşı"],
+        "el": ["βαρύλιθος"]
       },
       "replaces": {
         "zh-Hans": ["强化石"]
@@ -3010,7 +3158,8 @@
         "fr": ["scorpion acide"],
         "es": ["escorpión ácido"],
         "pt-BR": ["escorpião ácido"],
-        "tr": ["asidik akrep"]
+        "tr": ["asidik akrep"],
+        "el": ["όξινος σκορπιός"]
       }
     },
     {
@@ -3026,7 +3175,8 @@
         "fr": ["rat albinos"],
         "es": ["rata albina"],
         "pt-BR": ["rato albino"],
-        "tr": ["albino sıçan"]
+        "tr": ["albino sıçan"],
+        "el": ["αρουραίος αλμπίνο"]
       }
     },
     {
@@ -3042,7 +3192,8 @@
         "fr": ["statue animée"],
         "es": ["estatua animada"],
         "pt-BR": ["estátua animada"],
-        "tr": ["canlandırılmış heykel"]
+        "tr": ["canlandırılmış heykel"],
+        "el": ["κινούμενο άγαλμα"]
       }
     },
     {
@@ -3058,7 +3209,8 @@
         "fr": ["poing enflammé"],
         "es": ["puño ardiente"],
         "pt-BR": ["punho flamejante"],
-        "tr": ["yanan yumruk"]
+        "tr": ["yanan yumruk"],
+        "el": ["πύρινη γροθιά"]
       }
     },
     {
@@ -3074,7 +3226,8 @@
         "fr": ["araignée des cavernes"],
         "es": ["araña de cueva"],
         "pt-BR": ["aranha da caverna"],
-        "tr": ["mağara örümceği"]
+        "tr": ["mağara örümceği"],
+        "el": ["αράχνη των σπηλαίων"]
       }
     },
     {
@@ -3090,7 +3243,8 @@
         "fr": ["bandit fou"],
         "es": ["bandido loco"],
         "pt-BR": ["Bandido Louco"],
-        "tr": ["çılgın haydut"]
+        "tr": ["çılgın haydut"],
+        "el": ["τρελός κακοποιός"]
       }
     },
     {
@@ -3106,7 +3260,8 @@
         "fr": ["voleur fou"],
         "es": ["ladrón loco"],
         "pt-BR": ["ladrão louco"],
-        "tr": ["çılgın hırsız"]
+        "tr": ["çılgın hırsız"],
+        "el": ["τρελός ληστής"]
       }
     },
     {
@@ -3116,7 +3271,8 @@
         "zh-Hans": ["诅咒化身"],
         "ko": ["저주의 화신"],
         "ru": ["воплощение проклятия"],
-        "tr": ["lanetin vücut bulmuş hali"]
+        "tr": ["lanetin vücut bulmuş hali"],
+        "el": ["προσωποποίηση της κατάρας"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -3166,7 +3322,8 @@
         "fr": ["moine nain"],
         "es": ["enano monje"],
         "pt-BR": ["monge anão"],
-        "tr": ["cüce keşiş"]
+        "tr": ["cüce keşiş"],
+        "el": ["νάνος μοναχός"]
       }
     },
     {
@@ -3182,7 +3339,8 @@
         "fr": ["nain sorcier"],
         "es": ["enano brujo"],
         "pt-BR": ["anão bruxo"],
-        "tr": ["cüce sihirbaz"]
+        "tr": ["cüce sihirbaz"],
+        "el": ["νάνος αρχιμάγος"]
       }
     },
     {
@@ -3192,7 +3350,8 @@
         "zh-Hans": ["Yog-Dzewa的回响"],
         "ko": ["요그-제바의 메아리"],
         "ru": ["эхо Йог-Джева"],
-        "tr": ["Yog-Dzewa'nın yankısı"]
+        "tr": ["Yog-Dzewa'nın yankısı"],
+        "el": ["ηχώ του Yog-Dzewa"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -3213,7 +3372,8 @@
         "fr": ["œil maléfique"],
         "es": ["ojo del mal"],
         "pt-BR": ["Olho Demoníaco"],
-        "tr": ["kötü göz"]
+        "tr": ["kötü göz"],
+        "el": ["μοχθηρό μάτι"]
       }
     },
     {
@@ -3229,7 +3389,8 @@
         "fr": ["rat fétide"],
         "es": ["rata fétida"],
         "pt-BR": ["Rato fétido"],
-        "tr": ["pis kokulu sıçan"]
+        "tr": ["pis kokulu sıçan"],
+        "el": ["βρομερός αρουραίος"]
       }
     },
     {
@@ -3245,7 +3406,8 @@
         "fr": ["élémentaire de feu"],
         "es": ["elemental de fuego"],
         "pt-BR": ["elemental de fogo"],
-        "tr": ["ateş elementali"]
+        "tr": ["ateş elementali"],
+        "el": ["στοιχείο της φωτιάς"]
       },
       "replaces": {
         "zh-Hans": ["火元素"]
@@ -3264,7 +3426,8 @@
         "fr": ["piranha géant"],
         "es": ["piraña gigante"],
         "pt-BR": ["piranha gigante"],
-        "tr": ["dev pirana"]
+        "tr": ["dev pirana"],
+        "el": ["γιγαντιαίο πιράνχας"]
       }
     },
     {
@@ -3280,7 +3443,8 @@
         "fr": ["brute gnoll"],
         "es": ["gnoll fiero"],
         "pt-BR": ["Gnoll Bruto"],
-        "tr": ["gnoll zorbası"]
+        "tr": ["gnoll zorbası"],
+        "el": ["κτηνώδες γκνολ"]
       }
     },
     {
@@ -3296,7 +3460,8 @@
         "fr": ["éclaireur gnoll"],
         "es": ["gnoll explorador"],
         "pt-BR": ["Gnoll explorador"],
-        "tr": ["gözcü gnoll"]
+        "tr": ["gözcü gnoll"],
+        "el": ["γκνολ ανιχνευτής"]
       }
     },
     {
@@ -3312,7 +3477,8 @@
         "fr": ["chaman gnoll"],
         "es": ["gnoll chamán"],
         "pt-BR": ["gnoll xamã"],
-        "tr": ["şaman gnoll"]
+        "tr": ["şaman gnoll"],
+        "el": ["γκνολ σαμάνος"]
       }
     },
     {
@@ -3328,7 +3494,8 @@
         "fr": ["larve de dieu"],
         "es": ["larva de dios"],
         "pt-BR": ["larva divina"],
-        "tr": ["tanrının larvası"]
+        "tr": ["tanrının larvası"],
+        "el": ["κάμπια του θεού"]
       }
     },
     {
@@ -3343,7 +3510,8 @@
         "de": ["Golem"],
         "es": ["golem"],
         "pt-BR": ["golem"],
-        "tr": ["golem"]
+        "tr": ["golem"],
+        "el": ["γκόλεμ"]
       },
       "from": {
         "es": "自译",
@@ -3381,7 +3549,8 @@
         "fr": ["Roi des nains"],
         "es": ["Rey de los Enanos"],
         "pt-BR": ["Rei dos Anões"],
-        "tr": ["Cüce Kralı"]
+        "tr": ["Cüce Kralı"],
+        "el": ["βασιλιάς των νάνων"]
       },
       "except": [
         {
@@ -3409,7 +3578,8 @@
         "fr": ["rat marsupial"],
         "es": ["rata marsupial"],
         "pt-BR": ["rato marsupial"],
-        "tr": ["keseli sıçan"]
+        "tr": ["keseli sıçan"],
+        "el": ["μαρσιποφόρος αρουραίος"]
       },
       "from": {
         "ja": "自译"
@@ -3422,7 +3592,8 @@
         "zh-Hans": ["天狗的残影"],
         "ko": ["텐구의 잔영"],
         "ru": ["воспоминание о Тенгу"],
-        "tr": ["Tengu'nun anısı"]
+        "tr": ["Tengu'nun anısı"],
+        "el": ["ανάμνηση του Τένγκου"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -3443,7 +3614,8 @@
         "fr": ["mimique"],
         "es": ["mímico"],
         "pt-BR": ["mímico"],
-        "tr": ["mimik"]
+        "tr": ["mimik"],
+        "el": ["μίμος"]
       }
     },
     {
@@ -3458,7 +3630,8 @@
         "de": ["Monster"],
         "fr": ["ennemi"],
         "es": ["enemigo"],
-        "tr": ["canavar"]
+        "tr": ["canavar"],
+        "el": ["τέρας"]
       },
       "sentences": false
     },
@@ -3475,7 +3648,8 @@
         "fr": ["poing pourrissant"],
         "es": ["puño podrido"],
         "pt-BR": ["punho pútrido"],
-        "tr": ["çürüyen yumruk"]
+        "tr": ["çürüyen yumruk"],
+        "el": ["σαπιογροθιά"]
       }
     },
     {
@@ -3491,7 +3665,8 @@
         "fr": ["scorpion"],
         "es": ["escorpión"],
         "pt-BR": ["escorpião"],
-        "tr": ["akrep"]
+        "tr": ["akrep"],
+        "el": ["σκορπιός"]
       }
     },
     {
@@ -3507,7 +3682,8 @@
         "fr": ["moine supérieur"],
         "es": ["monje mayor"],
         "pt-BR": ["monge sênior"],
-        "tr": ["kıdemli keşiş"]
+        "tr": ["kıdemli keşiş"],
+        "el": ["ανώτερος μοναχός"]
       }
     },
     {
@@ -3523,7 +3699,8 @@
         "fr": ["crabe d'égout"],
         "es": ["cangrejo de alcantarilla"],
         "pt-BR": ["caranguejo de esgoto"],
-        "tr": ["lağım yengeci"]
+        "tr": ["lağım yengeci"],
+        "el": ["καβούρι υπονόμου"]
       }
     },
     {
@@ -3539,7 +3716,8 @@
         "fr": ["brute en armure"],
         "es": ["bruto blindado"],
         "pt-BR": ["brutamonte blindado"],
-        "tr": ["zırhlı zorba"]
+        "tr": ["zırhlı zorba"],
+        "el": ["πάνοπλο κτήνος"]
       }
     },
     {
@@ -3555,7 +3733,8 @@
         "fr": ["squelette"],
         "es": ["esqueleto"],
         "pt-BR": ["esqueleto"],
-        "tr": ["iskelet"]
+        "tr": ["iskelet"],
+        "el": ["σκελετός"]
       }
     },
     {
@@ -3565,7 +3744,8 @@
         "zh-Hans": ["粘咕的子嗣"],
         "ko": ["구의 새끼"],
         "ru": ["отродье Слизня"],
-        "tr": ["Goo'nun yavrusu"]
+        "tr": ["Goo'nun yavrusu"],
+        "el": ["γόνος του Γκου"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -3586,7 +3766,8 @@
         "fr": ["succube"],
         "es": ["súcubo"],
         "pt-BR": ["súcubo"],
-        "tr": ["sukubus"]
+        "tr": ["sukubus"],
+        "el": ["σούκουμπους"]
       }
     },
     {
@@ -3602,7 +3783,8 @@
         "fr": ["essaim de mouches"],
         "es": ["enjambre de moscas"],
         "pt-BR": ["enxame de moscas"],
-        "tr": ["sinek sürüsü"]
+        "tr": ["sinek sürüsü"],
+        "el": ["σμήνος μυγών"]
       }
     },
     {
@@ -3633,7 +3815,8 @@
         "fr": ["mort-vivant nain"],
         "es": ["enano no-muerto"],
         "pt-BR": ["anão morto-vivo"],
-        "tr": ["ölümsüz cüce"]
+        "tr": ["ölümsüz cüce"],
+        "el": ["απέθαντος νάνος"]
       }
     },
     {
@@ -3643,7 +3826,8 @@
         "zh-Hans": ["亡灵矮人国王"],
         "ko": ["언데드 드워프 왕"],
         "ru": ["мёртвый Царь Дворфов"],
-        "tr": ["ölümsüz Cüce Kralı"]
+        "tr": ["ölümsüz Cüce Kralı"],
+        "el": ["απέθαντος βασιλιάς των νάνων"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -3664,7 +3848,8 @@
         "fr": ["chauve-souris vampire"],
         "es": ["murciélago vampiro"],
         "pt-BR": ["Morcego Vampiro"],
-        "tr": ["vampir yarasa"]
+        "tr": ["vampir yarasa"],
+        "el": ["νυχτερίδα βαμπίρ"]
       }
     },
     {
@@ -3680,7 +3865,8 @@
         "fr": ["spectre"],
         "es": ["espectro"],
         "pt-BR": ["espectro"],
-        "tr": ["hayalet"]
+        "tr": ["hayalet"],
+        "el": ["στοιχειό"]
       }
     },
     {
@@ -3711,7 +3897,8 @@
         "fr": ["diablotin ambitieux"],
         "es": ["diablillo ambicioso"],
         "pt-BR": ["imp ambicioso"],
-        "tr": ["hırslı küçük şeytan"]
+        "tr": ["hırslı küçük şeytan"],
+        "el": ["φιλόδοξο δαιμόνιο"]
       }
     },
     {
@@ -3727,7 +3914,8 @@
         "fr": ["abeille dorée"],
         "es": ["abeja dorada"],
         "pt-BR": ["Abelha Dourada"],
-        "tr": ["altın arı"]
+        "tr": ["altın arı"],
+        "el": ["χρυσή μέλισσα"]
       },
       "from": {
         "zh-Hant": "自译"
@@ -3746,7 +3934,8 @@
         "fr": ["image miroir"],
         "es": ["reflejo"],
         "pt-BR": ["cópia espelhada"],
-        "tr": ["ayna görüntüsü"]
+        "tr": ["ayna görüntüsü"],
+        "el": ["κατοπτρική εικόνα"]
       }
     },
     {
@@ -3762,7 +3951,8 @@
         "fr": ["vieux faiseur de baguettes"],
         "es": ["viejo artesano de varitas"],
         "pt-BR": ["Velho Fabricante de Varinhas"],
-        "tr": ["yaşlı asa ustası"]
+        "tr": ["yaşlı asa ustası"],
+        "el": ["γέρος ραβδοποιός"]
       }
     },
     {
@@ -3778,7 +3968,8 @@
         "fr": ["roi des rats"],
         "es": ["rey rata"],
         "pt-BR": ["rei rato"],
-        "tr": ["fare kralı"]
+        "tr": ["fare kralı"],
+        "el": ["αρουραίος βασιλιάς"]
       }
     },
     {
@@ -3794,7 +3985,8 @@
         "fr": ["fantôme triste"],
         "es": ["fantasma triste"],
         "pt-BR": ["fantasma triste"],
-        "tr": ["üzgün hayalet"]
+        "tr": ["üzgün hayalet"],
+        "el": ["θλιμμένο φάντασμα"]
       }
     },
     {
@@ -3810,7 +4002,8 @@
         "fr": ["marchand"],
         "es": ["tendero"],
         "pt-BR": ["vendedor"],
-        "tr": ["tezgâhtar"]
+        "tr": ["tezgâhtar"],
+        "el": ["μαγαζάτορας"]
       }
     },
     {
@@ -3826,7 +4019,8 @@
         "fr": ["forgeron troll"],
         "es": ["herrero troll"],
         "pt-BR": ["Troll Ferreiro"],
-        "tr": ["trol demirci"]
+        "tr": ["trol demirci"],
+        "el": ["τρολ σιδηρουργός"]
       }
     },
     {

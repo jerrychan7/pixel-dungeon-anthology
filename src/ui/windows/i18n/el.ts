@@ -1,0 +1,88 @@
+// Ελληνικά。取用次序：shattered-pixel-dungeon（提交 0fbf411d7）、remixed-dungeon（提交 b2a2e03d4）（均为 GPLv3）。
+// 每一条取自哪里见同目录的 el.sources.ts。2026-12-23 整理。
+
+import type { en } from './en';
+import type { Translation } from '@shared/i18n';
+
+export default {
+  Language: {
+    label: 'Γλώσσα',
+    saveFailed: "Δεν ήταν δυνατή η αποθήκευση του παιχνιδιού, γι' αυτό η γλώσσα δεν άλλαξε.",
+    unreviewed: 'Μέρος χωρίς έλεγχο από φυσικό ομιλητή',
+  },
+  WndItem: { durability: 'Αντοχή' },
+  WndHero: {
+    catalogus: 'Κατάλογος',
+    hero: 'Ήρωας',
+    stats: 'Στοιχεία',
+    buffs: 'Επιδράσεις',
+    journal: 'Ημερολόγιο',
+    strength: 'Δύναμη',
+    health: 'Ζωή',
+    experience: 'Εμπειρία',
+    goldCollected: 'Χρυσός',
+    maximumDepth: 'Μέγιστο βάθος',
+  },
+  WndCatalogus: { title: 'Κατάλογος', potions: 'Φίλτρα', scrolls: 'Πάπυροι' },
+  BadgesList: { title: 'Παράσημα' },
+  WndBag: {
+    bags: 'Θήκες',
+    backpack: 'σακίδιο',
+    noWeapon: 'χωρίς όπλο',
+    noArmor: 'χωρίς πανοπλία',
+    noRing: 'χωρίς δαχτυλίδι',
+  },
+  WndBlacksmith: {
+    name: 'τρολ σιδηρουργός',
+    prompt:
+      "Καλά, η συμφωνία είναι συμφωνία. Κοίτα τι θα κάνουμε: θα μου δώσεις 2 αντικείμενα και θα σ' τα μετατρέψω σε ένα καλύτερο.",
+    select: 'Διάλεξε ένα αντικείμενο για μεταποίηση',
+    firstItem: 'πρώτο αντικείμενο',
+    secondItem: 'δεύτερο αντικείμενο',
+    reforge: 'Σφυρηλάτησέ τα',
+  },
+  WndChallenges: { title: 'Προκλήσεις' },
+  WndClass: { mastery: 'Εξειδίκευση' },
+  WndError: { title: 'ΣΦΑΛΜΑ' },
+  WndGame: {
+    menuLabel: 'Μενού',
+    settings: 'Ρυθμίσεις',
+    challenges: 'Προκλήσεις',
+    start: 'Νέο παιχνίδι',
+    rankings: 'Κατάταξη',
+    mainMenu: 'Κύριο μενού',
+    return: 'Επιστροφή στο Παιχνίδι',
+  },
+  WndJournal: { title: 'Ημερολόγιο' },
+  WndStory: { label: 'Ιστορία' },
+  WndRanking: {
+    label: 'Κατάταξη',
+    stats: 'Στοιχεία',
+    items: 'Εφόδια',
+    badges: 'Παράσημα',
+    levelTitle: '{className} · επίπεδο {level}',
+    challenges: 'Προκλήσεις',
+    strength: 'Δύναμη',
+    health: 'Ζωή',
+    gameDuration: 'Διάρκεια παιχνιδιού',
+    maximumDepth: 'Μέγιστο βάθος',
+    mobsKilled: 'Εξοντωμένοι εχθροί',
+    goldCollected: 'Χρυσός',
+    foodEaten: 'Φαγωμένες τροφές',
+    potionsCooked: 'Παρασκευασμένα φίλτρα',
+    ankhsUsed: 'Χρησιμοποιημένα ανκχ',
+    error: 'Αδύνατο να φορτωθούν επιπρόσθετες πληροφορίες',
+  },
+  WndSettings: {
+    label: 'Ρυθμίσεις',
+    zoomOut: 'Σμίκρυνση',
+    defaultZoom: 'Προεπιλεγμένη μεγέθυνση',
+    zoomIn: 'Μεγέθυνση',
+    scaleUp: 'Μεγέθυνση UI',
+    immersive: 'Πλήρης οθόνη',
+    brightness: 'Φωτεινότητα',
+    quickslot: 'Δεύτερη ταχεία θέση',
+    music: 'Μουσική',
+    sound: 'Ηχητικά εφέ',
+  },
+} satisfies Translation<typeof en, 'el'>;
