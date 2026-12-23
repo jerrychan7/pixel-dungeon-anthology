@@ -1021,6 +1021,7 @@ describe('aggregateCoverage', () => {
     expect(coverage.repos[0]?.members).toEqual({
       total: null,
       pointed: 0,
+      excluded: 0,
       unavailable: '读不到 espd 钉住提交 test 的文件树，文件清单按工作区列',
       remedy: '到 pd.ignore/ 下把这个仓库检出到钉住的提交',
       partial: [],

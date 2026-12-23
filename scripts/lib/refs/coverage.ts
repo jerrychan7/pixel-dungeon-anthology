@@ -4,6 +4,8 @@
 // 成员数据来自 repo-members.ts（各仓库自己的索引现算），不走 porting.ignore/ledger.json。
 import { realpathSync, statSync, type Dirent } from 'node:fs';
 import { dirname, join } from 'node:path';
+import { excludedIdsIn } from '../porting/exclude.ts';
+import type { ExcludeEntry } from '../porting/types.ts';
 import {
   gitTree,
   locateRepo,
@@ -74,6 +76,8 @@ export interface MembersCounted {
   readonly total: number;
   /** 被指到的成员个数。 */
   readonly pointed: number;
+  /** 没被指到、但写进了 exclude.json 的成员个数。 */
+  readonly excluded: number;
   readonly unavailable: null;
   readonly remedy: null;
   /** 被引用过、但还有成员没被指到的文件，按路径排。 */
@@ -89,6 +93,8 @@ export interface MembersUncounted {
   readonly total: null;
   /** 被指到的成员个数；索引里有的文件照常算进来。 */
   readonly pointed: number;
+  /** 没被指到、但写进了 exclude.json 的成员个数；和 pointed 一样只算索引里有的文件。 */
+  readonly excluded: number;
   /** 成员数算不出来的原因。 */
   readonly unavailable: string;
   /** 这时该怎么做的一句话。 */
@@ -106,8 +112,10 @@ export interface CoverageRepo {
   readonly covered: number;
   /** 没被调研文档引用的 Java 文件按目录汇总，文件多的在前，一样多按目录路径排。目录相对各自仓库的根。 */
   readonly uncoveredPackages: readonly UncoveredPackage[];
-  /** 没被调研文档引用过的文件，相对各自仓库的根，按路径排。 */
+  /** 没被调研文档引用过、也没有整份写进 exclude.json 的文件，相对各自仓库的根，按路径排。 */
   readonly uncovered: readonly string[];
+  /** 没被调研文档引用过、但整份写进 exclude.json 的文件，按路径排。 */
+  readonly excludedFiles: readonly string[];
   readonly members: MemberCoverage;
 }
 
@@ -254,24 +262,38 @@ export function researchLinks(
  * 每条链接按「调研」规则选成员，遇到问题不报错，选中了什么就算什么；同一个成员被几条链接指到只算一次。
  * 没有链接指向的文件不问成员表，它的成员都没被指到，但不列进 partial：那个文件已经算在没被引用的文件里。
  * repoKey 是这个仓库的键，用在成员数算不出来的原因里（见 unavailableText）。
+ * exclusions 是这个仓库里各文件的排除项：命中而又没被指到的成员单独计数，不算「没指到」。
  */
 export function memberCoverageOf(
   lookup: MemberLookup,
   fragments: ReadonlyMap<string, readonly string[]>,
   repoKey: string,
+  exclusions: ReadonlyMap<string, readonly ExcludeEntry[]> = new Map(),
 ): MemberCoverage {
   const pointed = new Set<string>();
   const partial: PartialFile[] = [];
-  for (const [file, items] of fragments) {
+  let excluded = 0;
+  for (const file of new Set([...fragments.keys(), ...exclusions.keys()])) {
     const members = lookup.membersOf(file);
     if (members === null) continue;
-    for (const id of pointedIdsOf(members, items)) pointed.add(id);
-    const missing = members.items.filter((item) => !pointed.has(item.id)).map(missingOf);
+    const items = fragments.get(file);
+    for (const id of pointedIdsOf(members, items ?? [])) pointed.add(id);
+    const skipped = excludedIdsIn(members.items, exclusions.get(file) ?? []);
+    excluded += [...skipped].filter((id) => !pointed.has(id)).length;
+    // 只有排除项、没有链接的文件不进 partial：它要么整份排除，要么算在没被引用的文件里。
+    if (items === undefined) continue;
+    const missing = members.items
+      .filter((item) => !pointed.has(item.id) && !skipped.has(item.id))
+      .map(missingOf);
     if (missing.length > 0) partial.push({ file, missing });
   }
   // fragments 来自调研链接，同一个文件的多条链接已经合在一项里；partial 按路径排。
   partial.sort((left, right) => (left.file < right.file ? -1 : 1));
-  const counted: Pick<MembersCounted, 'pointed' | 'partial'> = { pointed: pointed.size, partial };
+  const counted: Pick<MembersCounted, 'pointed' | 'excluded' | 'partial'> = {
+    pointed: pointed.size,
+    excluded,
+    partial,
+  };
   // 成员数算不算得出来以原因为准。成员数据的约定（见 MemberLookup）：算得出来时 total 是个数、unavailable 和 reason 是 null；
   // 算不出来时 total 是 null、unavailable、reason、remedy 都有值（做法由成员数据按原因给，见 REMEDIES、remedyOf），
   // 所以算不出来就一定有做法，不留缺省分支。手写的成员数据不守这个约定时在这里报错，不悄悄给它配一个做法，也不编一个总数。
@@ -343,13 +365,14 @@ function packageCounts(files: readonly string[]): UncoveredPackage[] {
 
 /**
  * 各仓库的 Java 文件和成员被调研文档引用的情况。文件一级只要 docs/research/ 下有链接指向它就算引用过，只写行号段也算；
- * 成员一级见 memberCoverageOf。成员数算不出来的仓库不报错，原因记在 members.unavailable 里，该怎么做记在 members.remedy 里。
+ * 成员一级见 memberCoverageOf。exclusions 是 docs/porting/exclude.json 的内容。成员数算不出来的仓库不报错，原因记在 members.unavailable 里，该怎么做记在 members.remedy 里。
  */
 export async function aggregateCoverage(
   repoRoot: string,
   index: IndexData,
   trees: readonly JavaTree[],
   lock: ReadonlyMap<string, PinnedEntry>,
+  exclusions: readonly ExcludeEntry[] = [],
 ): Promise<Coverage> {
   const links = researchLinks(index, trees);
   const missing = missingRepos(trees, lock);
@@ -364,22 +387,29 @@ export async function aggregateCoverage(
     for (const tree of counted) {
       const byFile = links.get(tree.repoKey) ?? new Map<string, string[]>();
       const location = locateRepo(repoRoot, tree.repoKey);
+      const skipped = exclusionsByFile(exclusions, tree);
       const members = await membersOfTree(
         source,
         tree,
         lock,
         location,
-        // 没有链接指向它的文件只数成员个数，不读内容；有链接的文件才在这里一次读出内容。
-        tree.files.filter((file) => byFile.has(file)),
+        // 没有链接指向它、也没有排除项的文件只数成员个数，不读内容；别的文件在这里一次读出内容。
+        tree.files.filter((file) => byFile.has(file) || skipped.has(file)),
       );
-      const uncovered = tree.files.filter((file) => !byFile.has(file));
+      // 不带 name 的排除项是整份排除。
+      const whole = (file: string): boolean =>
+        skipped.get(file)?.some((entry) => entry.name === undefined) ?? false;
+      const unlinked = tree.files.filter((file) => !byFile.has(file));
+      const uncovered = unlinked.filter((file) => !whole(file));
+      const excludedFiles = unlinked.filter(whole);
       repos.push({
         repoKey: tree.repoKey,
         total: tree.files.length,
-        covered: tree.files.length - uncovered.length,
+        covered: tree.files.length - unlinked.length,
         uncoveredPackages: packageCounts(uncovered),
         uncovered: [...uncovered].sort(),
-        members: memberCoverageOf(members, byFile, tree.repoKey),
+        excludedFiles: [...excludedFiles].sort(),
+        members: memberCoverageOf(members, byFile, tree.repoKey, skipped),
       });
       const left = (usersLeft.get(location.indexRoot) ?? 0) - 1;
       if (left === 0) source.release(location.indexRoot);
@@ -390,6 +420,19 @@ export async function aggregateCoverage(
   } finally {
     source.close();
   }
+}
+
+/** 一个仓库的排除项按文件分组；清单里没有的文件不收。 */
+function exclusionsByFile(
+  entries: readonly ExcludeEntry[],
+  tree: JavaTree,
+): Map<string, ExcludeEntry[]> {
+  const files = new Set(tree.files);
+  const byFile = new Map<string, ExcludeEntry[]>();
+  for (const entry of entries)
+    if (entry.repo === tree.repoKey && files.has(entry.file))
+      byFile.set(entry.file, [...(byFile.get(entry.file) ?? []), entry]);
+  return byFile;
 }
 
 /**

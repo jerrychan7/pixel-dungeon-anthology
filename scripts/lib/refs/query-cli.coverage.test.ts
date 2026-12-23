@@ -411,6 +411,52 @@ describe('coverage 的文字输出：给仓库名', () => {
   });
 });
 
+describe('coverage 读 docs/porting/exclude.json', () => {
+  const writeExclude = (entries: unknown): void => {
+    write(root, 'docs/porting/exclude.json', JSON.stringify(entries));
+  };
+  const entry = (file: string, name?: string): object => ({
+    repo: 'espd',
+    file,
+    name,
+    reason: '测试',
+  });
+
+  it('排除的成员单独计数、不算没指到；整份排除的文件不算没被引用；已经指到的不再记成排除', async () => {
+    writeEspd();
+    writeExclude([
+      entry('src/q/C.java'),
+      entry('src/p/A.java', 'X'),
+      entry('src/p/A.java', 'f'),
+      entry('src/p/B.java', 'm'),
+    ]);
+    expect(await runQuery(root, 'coverage', ['espd'])).toBe(0);
+    expect(err).toEqual([]);
+    expect(out).toEqual([
+      'espd  文件 3/4（另有 1 个整份排除）  成员 2/19（另排除 5）',
+      'pd.ignore/espd/src/p/B.java  没指到 2 个成员：类 X L1、字段 f L2',
+      D_LINE,
+      '还有 0 个文件没被调研文档引用；被引用的 3 个文件里还有 12 个成员没被指到（只统计 docs/research/ 下的引用）。',
+    ]);
+  });
+
+  it('没被引用的文件只排除了一部分成员时，仍列在没被引用的文件里', async () => {
+    writeEspd();
+    writeExclude([entry('src/q/C.java', 'm')]);
+    expect(await runQuery(root, 'coverage', ['espd'])).toBe(0);
+    expect(out[0]).toBe('espd  文件 3/4  成员 2/19（另排除 1）');
+    expect(out[1]).toBe('pd.ignore/espd/src/q/C.java');
+  });
+
+  it('排除清单不是合法的 JSON：stderr 提醒，当作没有排除项', async () => {
+    writeEspd();
+    write(root, 'docs/porting/exclude.json', '[');
+    expect(await runQuery(root, 'coverage', ['espd'])).toBe(0);
+    expect(err).toHaveLength(1);
+    expect(out[0]).toBe('espd  文件 3/4  成员 2/19');
+  });
+});
+
 describe('coverage 的文字输出：不给仓库名', () => {
   it('每个仓库一行汇总，下面列没被引用的文件最多的 10 个包，再多只报个数；然后是缺失仓库和提示行', async () => {
     writeLock({ espd: COMMIT, empty: COMMIT });
@@ -667,11 +713,13 @@ describe('coverage 的 JSON 输出', () => {
           repoKey: 'espd',
           total: 4,
           covered: 3,
+          excludedFiles: [],
           uncovered: ['src/q/C.java'],
           uncoveredPackages: [{ rel: 'src/q', files: 1 }],
           members: {
             total: 19,
             pointed: 2,
+            excluded: 0,
             unavailable: null,
             remedy: null,
             partial: [
@@ -741,11 +789,13 @@ describe('coverage 的 JSON 输出', () => {
           repoKey: 'espd',
           total: 4,
           covered: 3,
+          excludedFiles: [],
           uncovered: ['src/q/C.java'],
           uncoveredPackages: [{ rel: 'src/q', files: 1 }],
           members: {
             total: null,
             pointed: 0,
+            excluded: 0,
             unavailable: `espd：${join(root, ESPD)} 的索引打不开：坏了`,
             remedy:
               '按 README.md「目录」一节重建索引后再跑：cd pd.ignore/espd && pnpm exec codegraph init --yes --local-only',
@@ -772,6 +822,7 @@ describe('coverage 的 JSON 输出', () => {
           members: {
             total: null,
             pointed: 2,
+            excluded: 0,
             unavailable: `钉住提交 ${COMMIT} 里读不到 1 个文件的内容（不是 UTF-8 编码）：src/p/B.java`,
             remedy:
               '重新检出解决不了：这些文件不是 UTF-8 编码。不移植它们就整份写进 exclude.json 并写明理由；要移植就先让上游把编码改成 UTF-8，再更新 upstream.lock.json',
@@ -818,10 +869,12 @@ describe('coverage 的 JSON 输出', () => {
           repoKey: 'espd',
           total: 4,
           covered: 3,
+          excludedFiles: [],
           uncovered: ['src/q/C.java'],
           members: {
             total: null,
             pointed: 2,
+            excluded: 0,
             unavailable: `espd：索引里记的文件内容与钉住提交 ${COMMIT} 里的不一致：1 个文件，如 src/p/B.java`,
             remedy:
               '索引不是按钉住的提交建的，先同步索引：pd.ignore/espd && pnpm exec codegraph sync',

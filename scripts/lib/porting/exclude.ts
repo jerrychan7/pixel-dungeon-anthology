@@ -47,6 +47,20 @@ export function excludeIds(ledger: Ledger, entries: readonly ExcludeEntry[]): Ex
   return { ids, errors };
 }
 
+/** 一个文件的排除项命中了这个文件的哪些条目：匹配的办法和 excludeIds 一样，不报错。 */
+export function excludedIdsIn(
+  items: readonly LedgerItem[],
+  entries: readonly ExcludeEntry[],
+): ReadonlySet<string> {
+  const ids = new Set<string>();
+  for (const entry of entries) {
+    const named =
+      entry.name === undefined ? items : items.filter((item) => item.name === entry.name);
+    for (const item of atLines(named, entry.lines)) ids.add(item.id);
+  }
+  return ids;
+}
+
 function atLines(items: readonly LedgerItem[], lines: string | undefined): readonly LedgerItem[] {
   if (lines === undefined) return items;
   return items.filter((item) => rangeOf(item) === lines);

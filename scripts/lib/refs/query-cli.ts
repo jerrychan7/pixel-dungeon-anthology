@@ -26,6 +26,9 @@ import {
   sectionsOf,
   unusedDocs,
 } from './query.ts';
+import { EXCLUDE_FILE } from '../porting/exclude.ts';
+import { parseExclude, readJson } from '../porting/json.ts';
+import type { ExcludeEntry } from '../porting/types.ts';
 
 export const USAGE = [
   '用法：node scripts/check-refs.ts [--strict]                     全量核对',
@@ -288,6 +291,7 @@ async function printCoverage(repoRoot: string, json: boolean, repoKey?: string):
     buildIndex(repoRoot),
     listJavaTrees(repoRoot, lock),
     lock,
+    loadExclusions(repoRoot),
   );
   if (json) return printJson(coverage);
   if (repoKey !== undefined) return printRepoCoverage(coverage, repoKey);
@@ -305,6 +309,28 @@ async function printCoverage(repoRoot: string, json: boolean, repoKey?: string):
       console.log(`${repo.repoKey}：成员数算不出来，${repo.members.remedy}。`);
   console.log('只统计 docs/research/ 下的引用；移植前要先补调研文档。');
   return 0;
+}
+
+/**
+ * docs/porting/exclude.json 的内容。文件不存在时当作没有排除项。读不了或形状不对时在 stderr 上提醒一句，
+ * 能认出来的项照常用；逐条的错误由 porting status 报。
+ */
+function loadExclusions(repoRoot: string): readonly ExcludeEntry[] {
+  const file = join(repoRoot, EXCLUDE_FILE);
+  if (!existsSync(file)) return [];
+  let problem: string;
+  try {
+    const parsed = parseExclude(readJson(file));
+    if (parsed.errors.length === 0) return parsed.value;
+    console.error(
+      `${EXCLUDE_FILE} 有 ${parsed.errors.length} 处形状不对，用 porting status 查看。`,
+    );
+    return parsed.value;
+  } catch (error) {
+    problem = error instanceof Error ? error.message : String(error);
+  }
+  console.error(`没有读排除清单：${problem}`);
+  return [];
 }
 
 /** 一个仓库下面没被引用的 Java 文件最多的几个包，再多只报个数。 */
@@ -327,12 +353,15 @@ function missingText(missing: readonly MissingRepo[]): string {
 
 /** 一个仓库的汇总：文件 已引用/总数，成员 已指到/总数。成员数算不出来时写明原因。 */
 function summaryOf(repo: CoverageRepo): string {
-  return `文件 ${repo.covered}/${repo.total}  ${memberCountText(repo.members)}`;
+  const files = repo.excludedFiles.length;
+  const note = files > 0 ? `（另有 ${files} 个整份排除）` : '';
+  return `文件 ${repo.covered}/${repo.total}${note}  ${memberCountText(repo.members)}`;
 }
 
 /** 成员数算不出来的原因和做法在 MemberCoverage 里绑在一起，所以两个分支里都直接取，不需要缺省值。 */
 function memberCountText(members: MemberCoverage): string {
-  if (members.unavailable === null) return `成员 ${members.pointed}/${members.total}`;
+  const note = members.excluded > 0 ? `（另排除 ${members.excluded}）` : '';
+  if (members.unavailable === null) return `成员 ${members.pointed}/${members.total}${note}`;
   return `成员 算不出来（${members.unavailable}）`;
 }
 

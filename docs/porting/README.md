@@ -148,6 +148,8 @@ status 认的规则：
 
 每一条都必须至少命中一个清单条目，`reason` 也不能为空，否则 status 的退出码是 1。一条里只能有这五个字段：多出来的字段（多半是字段名写错了），或者 `repo`、`file`、`reason` 缺了、是空白的，或者 `name` 写了却是空白的，或者 `lines` 的写法不对，status 也是退出码是 1，输出里写着是第几条的哪个字段。排除的理由展开写在 [manual.md](manual.md) 的「排除理由」一节里。
 
+`pnpm run refs -- coverage` 也读这个文件：没被调研文档指到、又排除了的成员单独计数，整份排除的文件不算没被引用，见[「查询」](../conventions/references.md#查询)。移植的单元做完以后，上游的每个成员应该要么被调研文档指到，要么写在这里。
+
 ## 哪些进版本库
 
 - 进版本库的是脚本和手写的文档：[scripts/porting.ts](../../scripts/porting.ts)、`scripts/lib/porting/` 下的模块和测试、这份说明、[manual.md](manual.md) 和 [exclude.json](exclude.json)。
