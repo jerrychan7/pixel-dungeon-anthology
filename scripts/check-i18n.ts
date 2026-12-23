@@ -26,6 +26,8 @@ import {
   scopeOf,
   translatedCodes,
 } from './lib/i18n/tables.ts';
+import { glossaryOf } from './lib/i18n/glossary.ts';
+import { compareBaseline, readBaseline, translatedLines } from './lib/i18n/glossary-lines.ts';
 import { punctuationProblems } from './lib/i18n/punctuation.ts';
 import { LANGUAGES, type LanguageCode } from '../src/shared/languages.ts';
 
@@ -148,6 +150,19 @@ for (const dir of i18nDirs(root)) {
 }
 for (const [code, dirs] of missing) {
   console.log(`${code} 还差 ${totals.get(code)} 条：${dirs.join('，')}`);
+}
+
+// 术语按对照表翻译。现有不符合的记在 glossary-remaining.json，只许减少。
+const terms = compareBaseline(readBaseline(), await translatedLines(root), glossaryOf());
+for (const { lang, violation } of terms.more) {
+  console.log(
+    `${violation.where} ${lang}：${violation.term} 在术语表里是「${violation.use}」：${violation.text}`,
+  );
+  failed += 1;
+}
+for (const one of terms.gone) {
+  console.log(`glossary-remaining.json 里这条已经符合了，删掉：${one}`);
+  failed += 1;
 }
 
 // 没有照抄来源的译文逐条列出来，让看的人知道哪些是本项目改过或自己写的。

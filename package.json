@@ -27,6 +27,7 @@
     "logic-imports": "node scripts/check-logic-imports.ts",
     "refs": "node scripts/check-refs.ts",
     "i18n": "node scripts/check-i18n.ts",
+    "glossary": "node scripts/glossary.ts",
     "fonts": "node scripts/build-fonts.ts"
   },
   "dependencies": {
