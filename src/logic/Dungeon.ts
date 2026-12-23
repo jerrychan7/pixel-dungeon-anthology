@@ -1,6 +1,7 @@
 // 对应 [Dungeon.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Dungeon.java#Dungeon,potionOfStrength,scrollsOfUpgrade,scrollsOfEnchantment,dewVial,challenges,hero,level,depth,gold,resultDescription,chapters,visible,nightMode,droppedItems,isChallenged,shopOnLevel,bossLevel,dropToChasm,posNeeded,souNeeded,soeNeeded,chance,fail,win,observe,passable,findPath,flee)。
 // 开局和换层在 DungeonSetup.ts，存档在 DungeonSaves.ts。这个文件几乎被所有父类 import，用到具体的类时用 classOf。
 
+import { causeOf, describeResult, type ResultCause } from '@logic/result-cause';
 import type { Char } from '@logic/actors/Char';
 import type { Hero } from '@logic/actors/hero/Hero';
 import type { Item } from '@logic/items/Item';
@@ -70,7 +71,21 @@ export class Dungeon {
   static depth = 0;
   static gold = 0;
   // 死因，或者胜利的文字。
-  static resultDescription: string | null = null;
+  // 这一局结束时的英文整句和它的标识，排行榜存这两样。
+  static resultReason: string | null = null;
+  static resultCause: ResultCause | null = null;
+
+  // 按当前语言写的死因或通关语，英文时就是 resultReason。
+  static get resultDescription(): string | null {
+    const { resultReason, resultCause } = Dungeon;
+    return resultReason === null ? null : describeResult(resultReason, resultCause);
+  }
+
+  // 直接给一句话时没有标识，原样显示。
+  static set resultDescription(reason: string | null) {
+    Dungeon.resultReason = reason;
+    Dungeon.resultCause = null;
+  }
 
   static chapters = new Set<number>();
 
@@ -152,6 +167,7 @@ export class Dungeon {
 
   static fail(desc: string): void {
     Dungeon.resultDescription = desc;
+    Dungeon.resultCause = causeOf(desc, Dungeon.depth);
     if (Dungeon.hero.belongings.getItem(classOf('Ankh')) === null) {
       classOf('Rankings').submit(false);
     }
@@ -165,6 +181,7 @@ export class Dungeon {
     }
 
     Dungeon.resultDescription = desc;
+    Dungeon.resultCause = causeOf(desc, Dungeon.depth);
     classOf('Rankings').submit(true);
   }
 

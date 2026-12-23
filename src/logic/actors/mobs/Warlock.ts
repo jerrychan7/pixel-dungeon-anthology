@@ -1,11 +1,11 @@
 // 对应 [Warlock.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Warlock.java#Warlock,TIME_TO_ZAP,TXT_SHADOWBOLT_KILLED,damageRoll,attackSkill,dr,canAttack,doAttack,zap,onZapComplete,description,RESISTANCES,resistances)。
 // 原版的 call 没有代码调用，不移植。
 
+import { killedByMob } from '@logic/result-cause';
 import { Buff } from '@logic/actors/buffs/Buff';
 import { Weakness } from '@logic/actors/buffs/Weakness';
 import { Char } from '@logic/actors/Char';
 import { Mob } from '@logic/actors/mobs/Mob';
-import { ResultDescriptions } from '@content/ResultDescriptions';
 import { classSet } from '@logic/classes';
 import { Dungeon } from '@logic/Dungeon';
 import { GLog } from '@logic/GLog';
@@ -14,7 +14,6 @@ import { LevelGrid } from '@logic/levels/LevelGrid';
 import { Ballistica } from '@logic/mechanics/Ballistica';
 import { Random } from '@logic/outside';
 import { at, present } from '@shared/at';
-import { Utils } from '@shared/Utils';
 
 const TIME_TO_ZAP = 1;
 
@@ -86,9 +85,7 @@ export class Warlock extends Mob {
       enemy.damage(dmg, this);
 
       if (!enemy.isAlive() && enemy === Dungeon.hero) {
-        Dungeon.fail(
-          Utils.format(ResultDescriptions.MOB, Utils.indefinite(this.name), Dungeon.depth),
-        );
+        Dungeon.fail(killedByMob(this, Dungeon.depth));
         GLog.n(TXT_SHADOWBOLT_KILLED, this.name);
       }
     } else {

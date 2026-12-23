@@ -3,13 +3,13 @@
 // attack 里目标死亡、没打中的两段，和 add 里显示文字的一段，各写成一个方法。
 // 对应 [Bestiary.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Bestiary.java#isBoss)。
 
+import { killedByBoss, killedByMob } from '@logic/result-cause';
 import type { CharSprite, SpriteOwner } from '@logic/actors/CharSprite';
 import type { Hero } from '@logic/actors/hero/Hero';
 import type { Mob } from '@logic/actors/mobs/Mob';
 import type { Bundle } from '@logic/Bundlable';
 import type { CharState, Tone } from '@logic/GameEvent';
 import { Assets } from '@content/Assets';
-import { ResultDescriptions } from '@content/ResultDescriptions';
 import { Actor } from '@logic/actors/Actor';
 import { Buff } from '@logic/actors/buffs/Buff';
 import { HeroSubClass } from '@logic/actors/hero/HeroSubClass';
@@ -22,7 +22,6 @@ import { Terrain } from '@logic/levels/Terrain';
 import { notify, Random } from '@logic/outside';
 import { at, present } from '@shared/at';
 import { GameMath } from '@shared/GameMath';
-import { Utils } from '@shared/Utils';
 
 const TXT_YOU_MISSED = '%s %s your attack';
 const TXT_SMB_MISSED = "%s %s %s's attack";
@@ -226,9 +225,7 @@ export abstract class Char extends Actor implements SpriteOwner {
       GLog.i(Char.TXT_DEFEAT, this.name, enemy.name);
     } else if (Dungeon.hero.killerGlyph === null) {
       Dungeon.fail(
-        this.isBoss()
-          ? Utils.format(ResultDescriptions.BOSS, this.name, Dungeon.depth)
-          : Utils.format(ResultDescriptions.MOB, Utils.indefinite(this.name), Dungeon.depth),
+        this.isBoss() ? killedByBoss(this, Dungeon.depth) : killedByMob(this, Dungeon.depth),
       );
       GLog.n(Char.TXT_KILL, this.name);
     }

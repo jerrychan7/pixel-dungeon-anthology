@@ -1,5 +1,6 @@
 // 对应 [Viscosity.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/armor/glyphs/Viscosity.java#Viscosity,TXT_VISCOSITY,PURPLE,proc,name,glowing,DeferedDamage,damage,DAMAGE,storeInBundle,restoreFromBundle,attachTo,prolong,icon,toString,act)。
 
+import { en } from '@content/i18n/en';
 import type { Char } from '@logic/actors/Char';
 import type { Bundle } from '@logic/Bundlable';
 import type { Armor } from '@logic/items/armor/Armor';
@@ -92,7 +93,7 @@ export class DeferedDamage extends Buff {
       target.damage(1, this);
       if (target === Dungeon.hero && !target.isAlive()) {
         Dungeon.fail(
-          Utils.format(ResultDescriptions.GLYPH, 'enchantment of viscosity', Dungeon.depth),
+          Utils.format(ResultDescriptions.GLYPH, en.ResultDescriptions.viscosity, Dungeon.depth),
         );
         GLog.n('The enchantment of viscosity killed you...');
 

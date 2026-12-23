@@ -1,9 +1,9 @@
 // 对应 [Shaman.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Shaman.java#Shaman,TIME_TO_ZAP,TXT_LIGHTNING_KILLED,damageRoll,attackSkill,dr,canAttack,doAttack,call,description,RESISTANCES,resistances)。
 // 原版的 call 在闪电放完时执行，这里写成交给 sprite.zap 的函数。
 
+import { killedByMob } from '@logic/result-cause';
 import { Char } from '@logic/actors/Char';
 import { Mob } from '@logic/actors/mobs/Mob';
-import { ResultDescriptions } from '@content/ResultDescriptions';
 import { classSet } from '@logic/classes';
 import { Dungeon } from '@logic/Dungeon';
 import { GLog } from '@logic/GLog';
@@ -12,7 +12,6 @@ import { Electricity, LightningTrap } from '@logic/levels/traps/LightningTrap';
 import { Ballistica } from '@logic/mechanics/Ballistica';
 import { notify, Random } from '@logic/outside';
 import { at } from '@shared/at';
-import { Utils } from '@shared/Utils';
 
 const TIME_TO_ZAP = 2;
 
@@ -81,9 +80,7 @@ export class Shaman extends Mob {
         notify({ kind: 'shake', strength: 2, seconds: 0.3 });
 
         if (!enemy.isAlive()) {
-          Dungeon.fail(
-            Utils.format(ResultDescriptions.MOB, Utils.indefinite(this.name), Dungeon.depth),
-          );
+          Dungeon.fail(killedByMob(this, Dungeon.depth));
           GLog.n(TXT_LIGHTNING_KILLED, this.name);
         }
       }

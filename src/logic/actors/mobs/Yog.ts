@@ -1,5 +1,6 @@
 // 对应 [Yog.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Yog.java#Yog,TXT_DESC,fistsCount,spawnFists,damage,defenseProc,beckon,die,notice,description,IMMUNITIES,immunities,RottingFist,REGENERATION,attackSkill,damageRoll,dr,attackProc,act,RESISTANCES,resistances,BurningFist,canAttack,attack,Larva)。
 
+import { killedByBoss } from '@logic/result-cause';
 import { Actor } from '@logic/actors/Actor';
 import { Blob } from '@logic/actors/blobs/Blob';
 import { Fire } from '@logic/actors/blobs/Fire';
@@ -15,7 +16,6 @@ import { Terror } from '@logic/actors/buffs/Terror';
 import { Vertigo } from '@logic/actors/buffs/Vertigo';
 import { Char } from '@logic/actors/Char';
 import { Mob } from '@logic/actors/mobs/Mob';
-import { ResultDescriptions } from '@content/ResultDescriptions';
 import { classSet } from '@logic/classes';
 import { Dungeon } from '@logic/Dungeon';
 import { Pushing } from '@logic/effects/Pushing';
@@ -30,7 +30,6 @@ import { Random } from '@logic/outside';
 import { onReset } from '@logic/reset';
 import { Statistics } from '@logic/Statistics';
 import { at } from '@shared/at';
-import { Utils } from '@shared/Utils';
 
 const TXT_DESC =
   'Yog-Dzewa is an Old God, a powerful entity from the realms of chaos. A century ago, the ancient dwarves ' +
@@ -187,7 +186,7 @@ export class BurningFist extends Mob {
       enemy.sprite.flash();
 
       if (!enemy.isAlive() && enemy === Dungeon.hero) {
-        Dungeon.fail(Utils.format(ResultDescriptions.BOSS, this.name, Dungeon.depth));
+        Dungeon.fail(killedByBoss(this, Dungeon.depth));
         GLog.n(Char.TXT_KILL, this.name);
       }
       return true;

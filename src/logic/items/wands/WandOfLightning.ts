@@ -1,7 +1,7 @@
 // 对应 [WandOfLightning.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/WandOfLightning.java#WandOfLightning,affected,points,nPoints,onZap,hit,fx,desc)。
 
+import { killedByWand } from '@logic/result-cause';
 import type { Char } from '@logic/actors/Char';
-import { ResultDescriptions } from '@content/ResultDescriptions';
 import { Dungeon } from '@logic/Dungeon';
 import { GLog } from '@logic/GLog';
 import { Actor } from '@logic/actors/Actor';
@@ -11,7 +11,6 @@ import { LevelGrid } from '@logic/levels/LevelGrid';
 import { LightningTrap } from '@logic/levels/traps/LightningTrap';
 import { notify, Random } from '@logic/outside';
 import { waitFor } from '@logic/waits';
-import { Utils } from '@shared/Utils';
 import { at, setAt } from '@shared/at';
 
 export class WandOfLightning extends Wand {
@@ -30,7 +29,7 @@ export class WandOfLightning extends Wand {
   // 伤害在 fx 里就算完了。
   protected override onZap(_cell: number): void {
     if (!Item.curUser.isAlive()) {
-      Dungeon.fail(Utils.format(ResultDescriptions.WAND, this.nameValue, Dungeon.depth));
+      Dungeon.fail(killedByWand(this, Dungeon.depth));
       GLog.n('You killed yourself with your own Wand of Lightning...');
     }
   }

@@ -1,7 +1,7 @@
 // 对应 [WandOfAvalanche.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/WandOfAvalanche.java#WandOfAvalanche,onZap,fx,desc)。
 
+import { killedByWand } from '@logic/result-cause';
 import { Assets } from '@content/Assets';
-import { ResultDescriptions } from '@content/ResultDescriptions';
 import { Dungeon } from '@logic/Dungeon';
 import { GLog } from '@logic/GLog';
 import { PathFinder } from '@logic/PathFinder';
@@ -15,7 +15,6 @@ import { Ballistica } from '@logic/mechanics/Ballistica';
 import { notify, Random } from '@logic/outside';
 import { waitFor } from '@logic/waits';
 import { BArray } from '@shared/BArray';
-import { Utils } from '@shared/Utils';
 import { at } from '@shared/at';
 
 export class WandOfAvalanche extends Wand {
@@ -66,7 +65,7 @@ export class WandOfAvalanche extends Wand {
     notify({ kind: 'shake', strength: 3, seconds: 0.07 * (3 + shake) });
 
     if (!Item.curUser.isAlive()) {
-      Dungeon.fail(Utils.format(ResultDescriptions.WAND, this.nameValue, Dungeon.depth));
+      Dungeon.fail(killedByWand(this, Dungeon.depth));
       GLog.n('You killed yourself with your own Wand of Avalanche...');
     }
   }

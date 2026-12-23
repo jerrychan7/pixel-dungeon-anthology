@@ -1,11 +1,11 @@
 // 对应 [Skeleton.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Skeleton.java#Skeleton,TXT_HERO_KILLED,damageRoll,die,dropLoot,attackSkill,dr,defenseVerb,description,IMMUNITIES,immunities)。
 
+import { killedByMob } from '@logic/result-cause';
 import type { Item } from '@logic/items/Item';
 import { Actor } from '@logic/actors/Actor';
 import type { Char } from '@logic/actors/Char';
 import { Mob } from '@logic/actors/mobs/Mob';
 import { Assets } from '@content/Assets';
-import { ResultDescriptions } from '@content/ResultDescriptions';
 import { classSet } from '@logic/classes';
 import { Dungeon } from '@logic/Dungeon';
 import { GLog } from '@logic/GLog';
@@ -14,7 +14,6 @@ import { Death } from '@logic/items/weapon/enchantments/Death';
 import { LevelGrid } from '@logic/levels/LevelGrid';
 import { notify, Random } from '@logic/outside';
 import { at } from '@shared/at';
-import { Utils } from '@shared/Utils';
 
 const TXT_HERO_KILLED = 'You were killed by the explosion of bones...';
 
@@ -57,9 +56,7 @@ export class Skeleton extends Mob {
     }
 
     if (heroKilled) {
-      Dungeon.fail(
-        Utils.format(ResultDescriptions.MOB, Utils.indefinite(this.name), Dungeon.depth),
-      );
+      Dungeon.fail(killedByMob(this, Dungeon.depth));
       GLog.n(TXT_HERO_KILLED);
     }
   }

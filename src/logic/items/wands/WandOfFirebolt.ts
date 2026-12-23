@@ -1,7 +1,7 @@
 // 对应 [WandOfFirebolt.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/WandOfFirebolt.java#WandOfFirebolt,onZap,fx,desc)。
 
+import { killedByWand } from '@logic/result-cause';
 import { Assets } from '@content/Assets';
-import { ResultDescriptions } from '@content/ResultDescriptions';
 import { Dungeon } from '@logic/Dungeon';
 import { GLog } from '@logic/GLog';
 import { GameScene } from '@logic/GameScene';
@@ -16,7 +16,6 @@ import { LevelGrid } from '@logic/levels/LevelGrid';
 import { Ballistica } from '@logic/mechanics/Ballistica';
 import { notify, Random } from '@logic/outside';
 import { waitFor } from '@logic/waits';
-import { Utils } from '@shared/Utils';
 import { at } from '@shared/at';
 
 export class WandOfFirebolt extends Wand {
@@ -45,7 +44,7 @@ export class WandOfFirebolt extends Wand {
       ch.sprite.burst('flame', 5);
 
       if (ch === Item.curUser && !ch.isAlive()) {
-        Dungeon.fail(Utils.format(ResultDescriptions.WAND, this.nameValue, Dungeon.depth));
+        Dungeon.fail(killedByWand(this, Dungeon.depth));
         GLog.n('You killed yourself with your own Wand of Firebolt...');
       }
     }

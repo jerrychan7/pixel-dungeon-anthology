@@ -2,6 +2,7 @@
 // 对应 [StartScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/StartScene.java#updateClass)、[WndClass.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndClass.java#WndClass,PerksTab,MasteryTab)、[RankingsScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/RankingsScene.java#create)。
 // 这里的查询第一次调用时可能读文件，读到的内容记在内存里，不影响规则。
 
+import { describeResult } from '@logic/result-cause';
 import type { HeroClass as HeroClassName } from '@logic/actors/hero/HeroClass';
 import type { GamesInProgressInfo } from '@logic/GamesInProgress';
 import { Badge } from '@content/Badge';
@@ -91,14 +92,16 @@ export function badges(which: 'global' | 'local'): BadgeView[] {
 export function rankings(): RankingsView {
   Rankings.load();
   return {
-    records: Rankings.records.map(({ info, win, heroClass, armorTier, score, gameFile }) => ({
-      info,
-      win,
-      heroClass,
-      armorTier,
-      score,
-      gameFile,
-    })),
+    records: Rankings.records.map(
+      ({ info, cause, win, heroClass, armorTier, score, gameFile }) => ({
+        info: info === null ? null : describeResult(info, cause),
+        win,
+        heroClass,
+        armorTier,
+        score,
+        gameFile,
+      }),
+    ),
     latest: Rankings.lastRecord,
     total: Rankings.totalNumber,
     won: Rankings.wonNumber,

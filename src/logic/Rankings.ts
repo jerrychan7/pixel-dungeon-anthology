@@ -1,6 +1,7 @@
 // 对应 [Rankings.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Rankings.java#Rankings,INSTANCE,TABLE_SIZE,RANKINGS_FILE,DETAILS_FILE,records,lastRecord,totalNumber,wonNumber,submit,score,RECORDS,LATEST,TOTAL,WON,save,load,Record,REASON,WIN,SCORE,TIER,GAME,info,win,heroClass,armorTier,gameFile,restoreFromBundle,storeInBundle,scoreComparator)。
 // 原版是只有一个常量的枚举，这里写成静态成员，Rankings.INSTANCE.submit 写成 Rankings.submit。内部类 Record 叫 RankingsRecord。
 
+import { isResultKind, type ResultCause } from '@logic/result-cause';
 import type { Bundlable, Bundle } from '@logic/Bundlable';
 import { HeroClass } from '@logic/actors/hero/HeroClass';
 import { Badges } from '@logic/Badges';
@@ -22,10 +23,16 @@ const WIN = 'win';
 const SCORE = 'score';
 const TIER = 'tier';
 const GAME = 'gameFile';
+// 原版没有这三个键：reason 的标识和参数，换语言时按它们重新拼。
+const CAUSE = 'cause';
+const CAUSE_DEPTH = 'causeDepth';
+const CAUSE_SUBJECT = 'causeSubject';
 
 export class RankingsRecord implements Bundlable {
   // 死因或者胜利的文字。没有登记过死因时是 null，存过再读回来是空字符串。
   info: string | null = null;
+  // info 的标识。以前的记录和认不出来的是 null，原样显示 info。
+  cause: ResultCause | null = null;
   win = false;
 
   heroClass: HeroClass = HeroClass.ROGUE;
@@ -38,6 +45,11 @@ export class RankingsRecord implements Bundlable {
 
   restoreFromBundle(bundle: Bundle): void {
     this.info = bundle.getString(REASON);
+    const kind = bundle.getString(CAUSE);
+    // 更新版本写的、这一版不认识的死因当成没有。
+    this.cause = isResultKind(kind)
+      ? { kind, depth: bundle.getInt(CAUSE_DEPTH), subject: bundle.getString(CAUSE_SUBJECT) }
+      : null;
     this.win = bundle.getBoolean(WIN);
     this.score = bundle.getInt(SCORE);
 
@@ -51,6 +63,11 @@ export class RankingsRecord implements Bundlable {
     // 原版写 null 等于不写这个键。
     if (this.info !== null) {
       bundle.put(REASON, this.info);
+    }
+    if (this.cause !== null) {
+      bundle.put(CAUSE, this.cause.kind);
+      bundle.put(CAUSE_DEPTH, this.cause.depth);
+      bundle.put(CAUSE_SUBJECT, this.cause.subject);
     }
     bundle.put(WIN, this.win);
     bundle.put(SCORE, this.score);
@@ -105,7 +122,8 @@ export class Rankings {
     const { records } = Rankings;
 
     const rec = new RankingsRecord();
-    rec.info = Dungeon.resultDescription;
+    rec.info = Dungeon.resultReason;
+    rec.cause = Dungeon.resultCause;
     rec.win = win;
     rec.heroClass = Dungeon.hero.heroClass;
     rec.armorTier = Dungeon.hero.tier();
