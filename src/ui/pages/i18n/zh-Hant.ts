@@ -26,7 +26,7 @@ export default {
     loading: '載入中',
     resurrecting: '復活中',
     returning: '遣返中',
-    falling: '下墬中!!!',
+    falling: '下墜中!!!',
     fileNotFound: '因為一些原因，存檔沒有找到……',
     error: '發生錯誤了……',
   },

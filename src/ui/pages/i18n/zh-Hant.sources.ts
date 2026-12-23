@@ -19,7 +19,9 @@ export default {
   'InterlevelScene.loading': ['shattered', 'scenes.interlevelscene$mode.continue'],
   'InterlevelScene.resurrecting': ['shattered', 'scenes.interlevelscene$mode.resurrect'],
   'InterlevelScene.returning': ['shattered', 'scenes.interlevelscene$mode.return'],
-  'InterlevelScene.falling': ['shattered', 'scenes.interlevelscene$mode.fall'],
+  'InterlevelScene.falling': {
+    own: '改自 shattered:scenes.interlevelscene$mode.fall：像素字体里没有「墬」，换成「墜」',
+  },
   'InterlevelScene.fileNotFound': ['remixed', 'InterLevelScene_FileNotFound'],
   'InterlevelScene.error': ['remixed', 'InterLevelScene_ErrorGeneric'],
   'RankingsScene.title': ['remixed', 'RankingsScene_Title'],
