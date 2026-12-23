@@ -77,7 +77,6 @@ export function atlas(directory = ORIGINAL_ASSETS): AssetGenerator {
         image: file,
         width: image.width,
         height: image.height,
-        pixels: sha256(image.data),
         images: Object.fromEntries(rects),
       };
       return new Map([

@@ -2,11 +2,10 @@
 // 大图怎样生成见 [atlas.ts](/scripts/lib/generated-assets/atlas.ts)。浏览器的接口从参数传进来，实现在
 // [browser-images.ts](/src/platform/browser-images.ts)。
 //
-// 大图解码以后一次读回全部原值，每张小图写成一个 PNG，再和单独的图片文件一样解码、给 CSS 用。
-// 读回来的像素用坐标表里的 sha256 核对。防指纹的浏览器设置会改读回的值，不符时改用脚本解码大图。
+// 大图用脚本解码（[webp.ts](/src/shared/webp.ts)），每张小图写成一个 PNG，再和单独的图片文件一样解码、给 CSS 用。
 //
-// 不用 createImageBitmap 按矩形裁，也不经过二维画布：Firefox 裁出来的像素是错的，
-// WebKit 从画布导出的半透明像素和原来的不一样。
+// 整张大图不交给浏览器解码：要读回像素就得经过画布，Firefox 按矩形裁出来的像素是错的，WebKit 从画布
+// 导出的半透明像素和原来的不一样，防指纹的浏览器设置还会改读回的值。
 
 import {
   ATLAS_MANIFEST,
@@ -19,11 +18,6 @@ import { encodePng, type RawImage } from '@shared/encode-png';
 /** 解码时带这两个选项，否则浏览器会改掉半透明像素的颜色。见 [ImageLookup](/src/render/Renderer.ts#ImageLookup)。 */
 const EXACT: ImageBitmapOptions = { premultiplyAlpha: 'none', colorSpaceConversion: 'none' };
 
-/** 这个浏览器读不回大图的原值：打不开 WebGL2。 */
-export class PixelsUnavailableError extends Error {
-  override readonly name = 'PixelsUnavailableError';
-}
-
 /** 坐标表或大图取不到、读不出。message 是网址和状态，直接显示在失败页上。 */
 export class AtlasError extends Error {
   override readonly name = 'AtlasError';
@@ -34,15 +28,11 @@ export class AtlasError extends Error {
 }
 
 export interface AtlasEnvironment<T> {
-  fetch(url: string, init?: RequestInit): Promise<Response>;
+  fetch(url: string): Promise<Response>;
   decode(file: Blob, options: ImageBitmapOptions): Promise<T>;
-  /** 读出图片文件里存的像素原值。读不了时抛 PixelsUnavailableError。 */
+  /** 解出大图的全部像素原值。 */
   pixels(file: Blob): Promise<RawImage>;
   createUrl(blob: Blob): string;
-  /** 像素的 sha256（十六进制）。这个页面算不了时返回 null。 */
-  digest(data: Uint8Array): Promise<string | null>;
-  /** 不经过浏览器画布，从无损 WebP 文件解出像素。 */
-  softwarePixels(file: Blob): Promise<RawImage>;
 }
 
 interface Loaded {
@@ -65,8 +55,6 @@ export class AtlasImages<T> {
   private loading: Promise<Loaded> | null = null;
   // 切出来的每张图给 CSS 用的内存地址，活到页面关闭。
   private readonly urls = new Map<string, string>();
-  // 读回的像素不对时只警告一次。
-  private warned = false;
 
   /** urlOf 把部署目录 original-assets/ 下的文件名换成网址。 */
   constructor(urlOf: (file: string) => string, environment: AtlasEnvironment<T>) {
@@ -118,10 +106,10 @@ export class AtlasImages<T> {
   }
 
   // 静态服务器对没有的路径常常返回首页和状态 200，所以类型也要看。
-  private async get(url: string, type: string, init?: RequestInit): Promise<Response> {
+  private async get(url: string, type: string): Promise<Response> {
     let response: Response;
     try {
-      response = await this.environment.fetch(url, init);
+      response = await this.environment.fetch(url);
     } catch (error) {
       throw new AtlasError(url, String(error));
     }
@@ -132,10 +120,9 @@ export class AtlasImages<T> {
     return response;
   }
 
-  // 坐标表的文件名不带哈希，每次都向服务器确认，重新部署以后不会拿着旧表找不到大图。
   private async fetchManifest(): Promise<AtlasManifest> {
     const url = this.urlOf(ATLAS_MANIFEST);
-    const response = await this.get(url, 'json', { cache: 'no-cache' });
+    const response = await this.get(url, 'json');
     try {
       return parseAtlasManifest(await response.json());
     } catch (error) {
@@ -144,34 +131,14 @@ export class AtlasImages<T> {
     }
   }
 
-  private async readSheet(url: string, file: Blob, expected: string): Promise<RawImage> {
-    const sheet = await this.environment.pixels(file);
-    const digest = await this.environment.digest(sheet.data);
-    if (digest === null || digest === expected) {
-      return sheet;
-    }
-    if (!this.warned) {
-      this.warned = true;
-      console.warn('浏览器读回的图片像素和原图不一样，常见原因是防指纹设置。改用脚本解码图片。');
-    }
-    const decoded = await this.environment.softwarePixels(file);
-    if ((await this.environment.digest(decoded.data)) !== expected) {
-      throw new AtlasError(url, 'pixel mismatch');
-    }
-    return decoded;
-  }
-
   private async fetchAtlas(): Promise<Loaded> {
     const manifest = await this.fetchManifest();
     const url = this.urlOf(manifest.image);
     const response = await this.get(url, 'image/');
     let sheet: RawImage;
     try {
-      sheet = await this.readSheet(url, await response.blob(), manifest.pixels);
+      sheet = await this.environment.pixels(await response.blob());
     } catch (error) {
-      if (error instanceof PixelsUnavailableError || error instanceof AtlasError) {
-        throw error;
-      }
       console.error(error);
       throw new AtlasError(url, String(error));
     }

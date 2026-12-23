@@ -7,7 +7,6 @@ const manifest = {
   image: HASH,
   width: 8,
   height: 4,
-  pixels: 'x',
   images: { 'a.png': [0, 0, 2, 3], 'b.png': [2, 0, 6, 4] },
 };
 
@@ -44,11 +43,6 @@ function setup(respond = served) {
     decode: vi.fn<AtlasEnvironment<Fake>['decode']>((file) => Promise.resolve({ file })),
     pixels: vi.fn<AtlasEnvironment<Fake>['pixels']>(() => Promise.resolve(sheetPixels())),
     createUrl: vi.fn<AtlasEnvironment<Fake>['createUrl']>(() => `blob:${(next += 1)}`),
-    // 默认和坐标表写的一致。
-    digest: vi.fn<AtlasEnvironment<Fake>['digest']>(() => Promise.resolve('x')),
-    softwarePixels: vi.fn<AtlasEnvironment<Fake>['softwarePixels']>(() =>
-      Promise.resolve(sheetPixels()),
-    ),
   };
   const atlas = new AtlasImages<Fake>((file) => `/base/${file}`, environment);
   const load = (names: readonly string[]) => Promise.all(names.map(atlas.decode));
@@ -129,38 +123,6 @@ test('解码失败时不记地址', async () => {
   await expect(atlas.decode('a.png')).rejects.toThrow('坏图');
 
   expect(environment.createUrl).not.toHaveBeenCalled();
-});
-
-test('读回的像素和坐标表的哈希不符时改用脚本解码，只警告一次', async () => {
-  const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
-  const { atlas, load, environment } = setup();
-  const noisy = { ...sheetPixels(), data: new Uint8Array(8 * 4 * 4) };
-  environment.pixels.mockResolvedValue(noisy);
-  environment.digest.mockImplementation((data) => Promise.resolve(data === noisy.data ? 'y' : 'x'));
-
-  await load(NAMES);
-  atlas.release();
-  await load(NAMES);
-
-  expect(environment.softwarePixels).toHaveBeenCalledTimes(2);
-  expect(warn).toHaveBeenCalledOnce();
-});
-
-test('脚本解出来的也不符时抛错', async () => {
-  vi.spyOn(console, 'warn').mockImplementation(() => {});
-  const { atlas, environment } = setup();
-  environment.digest.mockResolvedValue('y');
-
-  await expect(atlas.decode('a.png')).rejects.toThrow('pixel mismatch');
-});
-
-test('算不了哈希的页面不核对', async () => {
-  const { atlas, environment } = setup();
-  environment.digest.mockResolvedValue(null);
-
-  await atlas.decode('a.png');
-
-  expect(environment.softwarePixels).not.toHaveBeenCalled();
 });
 
 test('请求本身抛错时也写明网址', async () => {

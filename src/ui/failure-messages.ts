@@ -1,6 +1,6 @@
 // 启动失败页上的话。状态里存的是函数，显示时才取词：失败可能发生在语言文件载到以前。新写的。
 
-import { AtlasError, PixelsUnavailableError } from '@platform/atlas-images';
+import { AtlasError } from '@platform/atlas-images';
 import { UnsupportedBrowserError } from '@platform/SaveOpener';
 import { SaveOpenError, SaveSlowError } from '@platform/SaveStorage';
 import { RendererUnavailableError } from '@render/Renderer';
@@ -33,10 +33,6 @@ export function errorDetail(error: unknown): Text | null {
     return () => t('Failure.unsupportedDetail');
   }
   if (error instanceof RendererUnavailableError) {
-    return () => t('Failure.webgl2');
-  }
-  // 打不开 WebGL2 时图片这一步就读不了，说的话和画面打不开时一样。
-  if (error instanceof ImageLoadError && error.cause instanceof PixelsUnavailableError) {
     return () => t('Failure.webgl2');
   }
   // 坐标表或大图取不到时每张图都载不了，写明网址和状态，不列文件名。

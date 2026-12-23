@@ -1,7 +1,7 @@
 // 解无损 WebP（VP8L 码流）。新写的。
 //
-// 页面的后备办法：浏览器读回的大图像素和原图不一样时（防指纹设置会改读回的值），用它直接从文件解，
-// 不经过浏览器的画布。见 [atlas-images.ts](/src/platform/atlas-images.ts)。平常不下载。格式见 https://developers.google.com/speed/webp/docs/webp_lossless_bitstream_specification。
+// 页面用它解拼着原版图片的大图，不经过浏览器的画布，像素在各浏览器里都和原图相同。
+// 见 [atlas-images.ts](/src/platform/atlas-images.ts)。格式见 https://developers.google.com/speed/webp/docs/webp_lossless_bitstream_specification。
 // 只解静态的无损图片，有损和动画的文件抛错。像素在内部按 0xAARRGGBB 存在 Uint32Array 里。
 
 import { at, present } from './at';

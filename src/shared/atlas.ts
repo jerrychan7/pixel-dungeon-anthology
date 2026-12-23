@@ -1,6 +1,6 @@
 // 拼着原版图片的大图和它的坐标表。页面和生成、读取它们的脚本共用。新写的。
 
-/** 坐标表的文件名。它和大图在部署目录的 original-assets/ 下，版本库里在 public/original-assets/。 */
+/** 坐标表的文件名。它和大图在部署目录的 original-assets/ 下，打包和开发时生成。 */
 export const ATLAS_MANIFEST = 'atlas.json';
 
 /** 大图的文件名带内容的哈希，内容变了名字就变。 */
@@ -14,8 +14,6 @@ export interface AtlasManifest {
   readonly image: string;
   readonly width: number;
   readonly height: number;
-  /** 大图全部像素（从左到右、从上到下，每个像素 R、G、B、A）的 sha256。 */
-  readonly pixels: string;
   /** 键是原图的文件名。 */
   readonly images: Readonly<Record<string, AtlasRect>>;
 }
@@ -42,12 +40,12 @@ export function parseAtlasManifest(value: unknown): AtlasManifest {
   if (!isRecord(value)) {
     return wrong('不是对象');
   }
-  const { image, width, height, pixels, images } = value;
+  const { image, width, height, images } = value;
   if (typeof image !== 'string' || !ATLAS_IMAGE.test(image)) {
     return wrong('image');
   }
-  if (typeof width !== 'number' || typeof height !== 'number' || typeof pixels !== 'string') {
-    return wrong('width、height 或 pixels');
+  if (typeof width !== 'number' || typeof height !== 'number') {
+    return wrong('width 或 height');
   }
   if (!isRecord(images)) {
     return wrong('images');
@@ -59,5 +57,5 @@ export function parseAtlasManifest(value: unknown): AtlasManifest {
     }
     rects[name] = rect;
   }
-  return { image, width, height, pixels, images: rects };
+  return { image, width, height, images: rects };
 }

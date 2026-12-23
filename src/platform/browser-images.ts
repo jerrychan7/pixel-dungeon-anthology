@@ -2,64 +2,14 @@
 // [atlas-images.ts](/src/platform/atlas-images.ts)，载入的次序、进度和重试在
 // [ImageStore.ts](/src/render/textures/ImageStore.ts)，那两处不碰浏览器的画布。
 
-import type { RawImage } from '@shared/encode-png';
-import { type AtlasEnvironment, PixelsUnavailableError } from './atlas-images';
-
-const EXACT: ImageBitmapOptions = { premultiplyAlpha: 'none', colorSpaceConversion: 'none' };
-
-function upload(gl: WebGL2RenderingContext, image: ImageBitmap): RawImage {
-  const { width, height } = image;
-  const texture = gl.createTexture();
-  gl.bindTexture(gl.TEXTURE_2D, texture);
-  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
-  gl.bindFramebuffer(gl.FRAMEBUFFER, gl.createFramebuffer());
-  gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, texture, 0);
-  const data = new Uint8Array(width * height * 4);
-  gl.readPixels(0, 0, width, height, gl.RGBA, gl.UNSIGNED_BYTE, data);
-  const error = gl.getError();
-  if (error !== gl.NO_ERROR) {
-    throw new Error(`读图片的像素失败（WebGL 错误码 ${error}）。`);
-  }
-  return { width, height, data };
-}
-
-/** 传进贴图再从帧缓冲读回来，半透明和透明像素的颜色不变。二维画布做不到这一点。 */
-async function storedPixels(file: Blob): Promise<RawImage> {
-  // 先解码再开上下文：解码失败时重试多少次都不占上下文。
-  const image = await createImageBitmap(file, EXACT);
-  try {
-    const gl = new OffscreenCanvas(1, 1).getContext('webgl2');
-    if (gl === null) {
-      throw new PixelsUnavailableError('浏览器打不开 WebGL2，读不了图片。');
-    }
-    try {
-      return upload(gl, image);
-    } finally {
-      // 浏览器同时能开的上下文有限，用完就放掉。
-      gl.getExtension('WEBGL_lose_context')?.loseContext();
-    }
-  } finally {
-    image.close();
-  }
-}
+import { decodeWebp } from '@shared/webp';
+import type { AtlasEnvironment } from './atlas-images';
 
 export const browserAtlas: AtlasEnvironment<ImageBitmap> = {
-  fetch: (url, init) => fetch(url, init),
+  fetch: (url) => fetch(url),
   decode: (file, options) => createImageBitmap(file, options),
-  pixels: storedPixels,
+  pixels: async (file) => decodeWebp(new Uint8Array(await file.arrayBuffer())),
   createUrl: (blob) => URL.createObjectURL(blob),
-  // crypto.subtle 只在 https 和本机地址上有。
-  digest: async (data) => {
-    if (!globalThis.isSecureContext) {
-      return null;
-    }
-    const hash = await crypto.subtle.digest('SHA-256', new Uint8Array(data));
-    return Array.from(new Uint8Array(hash), (byte) => byte.toString(16).padStart(2, '0')).join('');
-  },
-  softwarePixels: async (file) => {
-    const { decodeWebp } = await import('@shared/webp');
-    return decodeWebp(new Uint8Array(await file.arrayBuffer()));
-  },
 };
 
 // 二维画布内部会预先乘透明度，读回来的半透明像素颜色可能差一两级。
