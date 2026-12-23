@@ -91,7 +91,7 @@ export default {
       'Der _Freiläufer_ kann fast doppelt so schnell laufen wie die meisten Monster. Während er rennt, ist der Freiläufer deutlich schwerer zu treffen. Dafür darf er nicht überladen sein und nicht am Verhungern.',
     sniper: 'Scharfschützin',
     sniperDesc:
-      '_Scharfschützen_ sind dazu in der Lage, Schwachpunkte in der gegnerischen Rüstung zu erkennen und diese effektiv zu umgehen, wenn sie eine Fernkampfwaffe nutzen.',
+      '_Scharfschützinnen_ sind dazu in der Lage, Schwachpunkte in der gegnerischen Rüstung zu erkennen und diese effektiv zu umgehen, wenn sie eine Fernkampfwaffe nutzen.',
     warden: 'Wächterin',
     wardenDesc:
       '_Wächterinnen_ haben eine starke Bindung zu den Kräften der Natur. Sie besitzen die Fähigkeit, Tautropfen und Samen von Pflanzen zu sammeln. Zusätzlich erhalten sie eine temporäre Rüstungsverbesserung, wenn sie hohes Gras niedertreten.',

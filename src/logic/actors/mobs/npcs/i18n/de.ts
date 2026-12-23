@@ -34,42 +34,42 @@ export default {
     defenseVerb: 'ausgewichen',
     desc: 'Der Geist ist kaum sichtbar. Er sieht aus wie ein formloser, schwacher Lichtfleck mit einem traurigen Gesicht.',
     rose1:
-      'Hallo Abenteurer... Einst war ich wie du - stark und selbstbewusst... Und nun bin ich tot... Aber ich kann diesen Platz nicht verlassen... nicht, bevor ich meine _vertrocknete Rose_ wieder habe... Sie ist sehr wichtig für mich... Ein Monster hat sie von meinem Körper gestohlen...',
+      'Hallo... Einst war ich wie du - stark und selbstbewusst... Und nun bin ich tot... Aber ich kann diesen Platz nicht verlassen... nicht, bevor ich meine _vertrocknete Rose_ wieder habe... Sie ist sehr wichtig für mich... Ein Monster hat sie von meinem Körper gestohlen...',
     rose2: 'Bitte... Hilf mir... _Finde die Rose_...',
     rose3:
       'Ja! Ja!!! Das ist sie! Bitte gib sie mir! Und du kannst einen dieser Gegenstände nehmen, vielleicht sind sie dir auf deiner Reise von Nutzen...',
-    rat1: 'Hallo Abenteurer... Einst war ich wie du - stark und selbstbewusst... Und nun bin ich tot... Aber ich kann diesen Platz nicht verlassen... Nicht, bevor ich mich gerächt habe... Erlege die _verfaulende Ratte_, die mir das Leben genommen hat...',
+    rat1: 'Hallo... Einst war ich wie du - stark und selbstbewusst... Und nun bin ich tot... Aber ich kann diesen Platz nicht verlassen... Nicht, bevor ich mich gerächt habe... Erlege die _verfaulende Ratte_, die mir das Leben genommen hat...',
     rat2: 'Bitte... Hilf mir... _Erschlage die Abscheulichkeit_...',
     rat3: 'Ja! Diese scheußliche Kreatur ist tot und nun kann ich endlich ruhen... Bitte nimm zum Dank einen dieser Gegenstände, vielleicht werden sie dir später von Nutzen sein...',
     curse1:
-      'Hallo Abenteurer... Einst war ich wie du – stark und selbstbewusst... Und nun bin ich tot... Aber ich kann diesen Ort nicht verlassen, denn ein schrecklicher Fluch bindet mich... Bitte... Hilf mir... _Vernichte den Fluch_...',
+      'Hallo... Einst war ich wie du – stark und selbstbewusst... Und nun bin ich tot... Aber ich kann diesen Ort nicht verlassen, denn ein schrecklicher Fluch bindet mich... Bitte... Hilf mir... _Vernichte den Fluch_...',
     curse2:
       'Danke, {hero}! Der Fluch ist gebrochen und ich kann endlich ruhen... Bitte nimm einen dieser Gegenstände, vielleicht sind sie dir auf deiner Reise von Nutzen...',
     yes: 'Ja, ich tue es für dich',
     no: 'Nein, ich kann dir nicht helfen',
     weapon: 'Waffe des Geists',
     armor: 'Rüstung des Geists',
-    farewell: 'Auf Wiedersehen, Abenteurer!',
+    farewell: 'Auf Wiedersehen und gute Reise!',
   },
   Imp: {
     name: 'Ehrgeiziger Wicht',
     defenseVerb: 'ausgewichen',
     desc: 'Wichte sind niedere Dämonen. Sie fallen weder durch Stärke noch durch magisches Talent auf, aber sie sind recht klug und gesellig. Viele Wichte leben lieber unter Nicht-Dämonen.',
     golems1:
-      'Bist du ein Abenteurer? Ich liebe Abenteurer! Auf sie ist immer Verlass, wenn etwas getötet werden muss. Hab ich recht? Gegen Belohnung, versteht sich ;)\nIn meinem Fall sind es _Golems_, die getötet werden müssen. Weißt du, ich will hier ein kleines Geschäft aufmachen, aber diese dummen Golems sind schlecht fürs Geschäft! Mit wandelnden Granitbrocken lässt sich sehr schlecht verhandeln, verdammt! Also bitte töte... sagen wir _6 von ihnen_, und die Belohnung gehört dir.',
+      'Bist du auf Abenteuer aus? Ich liebe Abenteurer! Auf sie ist immer Verlass, wenn etwas getötet werden muss. Hab ich recht? Gegen Belohnung, versteht sich ;)\nIn meinem Fall sind es _Golems_, die getötet werden müssen. Weißt du, ich will hier ein kleines Geschäft aufmachen, aber diese dummen Golems sind schlecht fürs Geschäft! Mit wandelnden Granitbrocken lässt sich sehr schlecht verhandeln, verdammt! Also bitte töte... sagen wir _6 von ihnen_, und die Belohnung gehört dir.',
     monks1:
-      'Bist du ein Abenteurer? Ich liebe Abenteurer! Auf sie ist immer Verlass, wenn etwas getötet werden muss. Hab ich recht? Gegen Belohnung, versteht sich ;)\nIn meinem Fall sind es _Mönche_, die getötet werden müssen. Weißt du, ich will hier ein kleines Geschäft aufmachen, aber diese Irren kaufen selbst nichts und verschrecken die anderen Kunden. Also bitte töte... sagen wir _8 von ihnen_, und die Belohnung gehört dir.',
+      'Bist du auf Abenteuer aus? Ich liebe Abenteurer! Auf sie ist immer Verlass, wenn etwas getötet werden muss. Hab ich recht? Gegen Belohnung, versteht sich ;)\nIn meinem Fall sind es _Mönche_, die getötet werden müssen. Weißt du, ich will hier ein kleines Geschäft aufmachen, aber diese Irren kaufen selbst nichts und verschrecken die anderen Kunden. Also bitte töte... sagen wir _8 von ihnen_, und die Belohnung gehört dir.',
     golems2: 'Wie läuft deine Golemjagd?',
     monks2:
       'Oh, du lebst noch! Ich wusste doch, dass dein Kung-Fu besser ist ;) Vergiss nur nicht, die Marken dieser Mönche mitzunehmen.',
     cya: 'Bis bald, {hero}!',
     hey: 'Psst, {hero}!',
     message:
-      'Oh ja! Du bist mein Held!\nBezüglich deiner Belohnung, ich habe zwar gerade kein Geld bei mir, aber ich habe etwas viel Besseres für dich. Dieser Ring ist mein Familienerbstück: Mein Großvater hat ihn vom Finger eines toten Paladins abgestreift.',
+      'Oh ja! Du bist großartig!\nBezüglich deiner Belohnung, ich habe zwar gerade kein Geld bei mir, aber ich habe etwas viel Besseres für dich. Dieser Ring ist mein Familienerbstück: Mein Großvater hat ihn vom Finger eines toten Paladins abgestreift.',
     reward: 'Nimm den Ring',
   },
   ImpShopkeeper: {
-    greetings: 'Hallo, Freund!',
+    greetings: 'Hallo!',
     name: 'Ehrgeiziger Wicht',
     desc: 'Wichte sind niedere Dämonen. Sie fallen weder durch Stärke noch durch magisches Talent auf. Aber sie sind recht klug und gesellig, und viele Wichte leben und handeln lieber unter Nicht-Dämonen.',
   },

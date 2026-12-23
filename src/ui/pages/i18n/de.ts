@@ -15,7 +15,7 @@ export default {
   },
   AmuletScene: {
     amulet: 'Amulett von Yendor',
-    text: 'Endlich hältst du es in deinen Händen, das Amulett von Yendor. Mit seiner Macht kannst du die Welt erobern oder allen Frieden und Reichtum bringen oder was auch immer. Jedenfalls wird sich dein Leben für immer verändern und dieses Spiel endet hier. Oder du kannst noch ein bisschen länger ein gewöhnlicher Sterblicher bleiben.',
+    text: 'Endlich hältst du es in deinen Händen, das Amulett von Yendor. Mit seiner Macht kannst du die Welt erobern oder allen Frieden und Reichtum bringen oder was auch immer. Jedenfalls wird sich dein Leben für immer verändern und dieses Spiel endet hier. Oder du kannst noch ein bisschen länger dein sterbliches Leben weiterführen.',
     exit: 'Schluss für heute',
     stay: 'Ich bin noch nicht fertig',
   },

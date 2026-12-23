@@ -14,10 +14,10 @@ export default {
       'Willst du ihn wirklich trinken? Normalerweise sollte dieser Trank auf deine Gegner geworfen werden.',
     sureThrow:
       'Willst du ihn wirklich werfen? In den meisten Fällen macht es mehr Sinn, diesen zu konsumieren.',
-    shatter: 'Das Glas zerbricht und {color}e Flüssigkeit breitet sich harmlos aus',
+    shatter: 'Das Glas zerbricht und die Flüssigkeit breitet sich harmlos aus (Farbe: {color})',
     unknownName: '{color}er Trank',
     unknownInfo:
-      'Diese Flasche enthält eine {color}e Flüssigkeit. Wer weiß, was sie tun wird, wenn du sie trinkst oder wirfst?',
+      'Diese Flasche enthält eine Flüssigkeit (Farbe: {color}). Wer weiß, was sie tun wird, wenn du sie trinkst oder wirfst?',
     colors: {
       turquoise: 'Türkis',
       crimson: 'Purpurn',

@@ -84,7 +84,7 @@ export default {
     entranceDesc: 'Die Leiter führt hinauf zu einer höheren Ebene.',
     exitDesc: 'Die Leiter führt hinunter auf eine tiefere Ebene.',
     highGrassDesc: 'Riesige Pilze versperren die Sicht.',
-    wallDecoDesc: 'Ist dies eine Goldader?',
+    wallDecoDesc: 'In der Wand ist eine Erzader zu sehen. Gold?',
     bookshelfDesc: 'Wer benötigt wohl ein Bücherregal in einer Höhle?',
   },
   CavesBossLevel: {
@@ -94,7 +94,7 @@ export default {
     entranceDesc: 'Die Leiter führt hinauf zu einer höheren Ebene.',
     exitDesc: 'Die Leiter führt hinunter auf eine tiefere Ebene.',
     highGrassDesc: 'Riesige Pilze versperren die Sicht.',
-    wallDecoDesc: 'Ist dies eine Goldader?',
+    wallDecoDesc: 'In der Wand ist eine Erzader zu sehen. Gold?',
   },
   CityLevel: {
     waterName: 'Verdächtig gefärbtes Wasser',

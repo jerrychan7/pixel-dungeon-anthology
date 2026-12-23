@@ -87,17 +87,7 @@ export default {
     ],
     reason: '按评审意见订正拼写、标点、语法和误译',
   },
-  'Ghost.rose1': {
-    from: ['remixed', 'Ghost_Rose1'],
-    edits: [
-      [
-        ' bevor ich meine _getrocknete Rose_ wieder habe... Es ist sehr wichtig für mich... Einige Monster haben',
-        ', bevor ich meine _vertrocknete Rose_ wieder habe... Sie ist sehr wichtig für mich... Ein Monster hat',
-      ],
-    ],
-    reason:
-      '按术语对照表、统一称呼、填入名字用原形，订正原译文；按评审意见订正拼写、标点、语法和误译',
-  },
+  'Ghost.rose1': { own: '原译文不能直接用；自译，未经母语者审校' },
   'Ghost.rose2': {
     from: ['remixed', 'Ghost_Rose2'],
     edits: [['Finde die Rose', '_Finde die Rose_']],
@@ -113,17 +103,7 @@ export default {
     ],
     reason: '按评审意见订正拼写、标点、语法和误译',
   },
-  'Ghost.rat1': {
-    from: ['remixed', 'Ghost_Rat1'],
-    edits: [
-      [
-        ' bevor ich mich gerächt habe... Erlege die _stink',
-        ', bevor ich mich gerächt habe... Erlege die _verfaul',
-      ],
-    ],
-    reason:
-      '按术语对照表、统一称呼、填入名字用原形，订正原译文；按评审意见订正拼写、标点、语法和误译',
-  },
+  'Ghost.rat1': { own: '原译文不能直接用；自译，未经母语者审校' },
   'Ghost.rat2': {
     from: ['remixed', 'Ghost_Rat2'],
     edits: [['Erschlage die Abschäulichkeit', '_Erschlage die Abscheulichkeit_']],
@@ -139,9 +119,7 @@ export default {
     ],
     reason: '按评审意见订正拼写、标点、语法和误译',
   },
-  'Ghost.curse1': {
-    own: '自译，未经母语者审校',
-  },
+  'Ghost.curse1': { own: '自译，未经母语者审校' },
   'Ghost.curse2': {
     own: '自译，未经母语者审校',
   },
@@ -153,7 +131,11 @@ export default {
   },
   'Ghost.weapon': ['remixed', 'WndSadGhost_Wepon'],
   'Ghost.armor': ['remixed', 'WndSadGhost_Armor'],
-  'Ghost.farewell': ['shattered', 'windows.wndsadghost.farewell'],
+  'Ghost.farewell': {
+    from: ['shattered', 'windows.wndsadghost.farewell'],
+    edits: [['Wiedersehen, Abenteurer!', 'Wiedersehen und gute Reise!']],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
+  },
   'Imp.name': ['shattered', 'actors.mobs.npcs.imp.name'],
   'Imp.defenseVerb': ['remixed', 'Imp_Defense'],
   'Imp.desc': {
@@ -166,26 +148,8 @@ export default {
     ],
     reason: '按评审意见订正拼写、标点、语法和误译',
   },
-  'Imp.golems1': {
-    from: ['remixed', 'Imp_Golems1'],
-    edits: [
-      [
-        ' ? Ich mag Abenteurer. Du kannst dich immer auf sie verlassen wenn etwas getötet werden muss. Hab ich recht ? Natürlich nur für eine Belohnung ;) In. In meinem Fall sind es _Golems_ die getötet werden müssen. Wie du siehst bau ich mir hier gerade ein kleines Geschäft auf, aber diese Golems sind einfach schlecht für das Geschäft. Es ist wirklich schwer mit einem Haufen Granit zu verhandeln. Also ... könntest du _6 von denen_ töten dann bekommst du eine Belohnung',
-        '? Ich liebe Abenteurer! Auf sie ist immer Verlass, wenn etwas getötet werden muss. Hab ich recht? Gegen Belohnung, versteht sich ;)\nIn meinem Fall sind es _Golems_, die getötet werden müssen. Weißt du, ich will hier ein kleines Geschäft aufmachen, aber diese dummen Golems sind schlecht fürs Geschäft! Mit wandelnden Granitbrocken lässt sich sehr schlecht verhandeln, verdammt! Also bitte töte... sagen wir _6 von ihnen_, und die Belohnung gehört dir',
-      ],
-    ],
-    reason: '订正原译文的错误，按术语对照表统一',
-  },
-  'Imp.monks1': {
-    from: ['remixed', 'Imp_Monks1'],
-    edits: [
-      [
-        ' ? Ich mag Abenteurer. Du kannst dich immer auf sie verlassen wenn etwas getötet werden muss. Hab ich recht ? Natürlich nur für eine Belohnung ;) In. In meinem Fall sind es _Mönche_ die getötet werden müssen. Wie du siehst bau ich mir hier gerade ein kleines Geschäft auf, aber diese Mönche kaufen nie etwas und verschrecken nur andere Kunden. Also ... könntest du _ 8 von denen_ töten, dann bekommst du eine Belohnung',
-        '? Ich liebe Abenteurer! Auf sie ist immer Verlass, wenn etwas getötet werden muss. Hab ich recht? Gegen Belohnung, versteht sich ;)\nIn meinem Fall sind es _Mönche_, die getötet werden müssen. Weißt du, ich will hier ein kleines Geschäft aufmachen, aber diese Irren kaufen selbst nichts und verschrecken die anderen Kunden. Also bitte töte... sagen wir _8 von ihnen_, und die Belohnung gehört dir',
-      ],
-    ],
-    reason: '按评审意见订正拼写、标点、语法和误译',
-  },
+  'Imp.golems1': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'Imp.monks1': { own: '原译文不能直接用；自译，未经母语者审校' },
   'Imp.golems2': {
     from: ['remixed', 'Imp_Golems2'],
     edits: [['ie Golemjagd ', 'eine Golemjagd']],
@@ -207,14 +171,18 @@ export default {
     from: ['shattered', 'windows.wndimpold.message'],
     edits: [
       [
-        ' Bezüglich deiner Belohnung, ich hab zwar gerade kein Geld bei mir, aber ich habe etwas viel b',
-        '\nBezüglich deiner Belohnung, ich habe zwar gerade kein Geld bei mir, aber ich habe etwas viel B',
+        'mein Held! Bezüglich deiner Belohnung, ich hab zwar gerade kein Geld bei mir, aber ich habe etwas viel besseres',
+        'großartig! Bezüglich deiner Belohnung, ich habe zwar gerade kein Geld bei mir, aber ich habe etwas viel Besseres',
       ],
     ],
-    reason: '按评审意见订正拼写、标点、语法和误译',
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
   },
   'Imp.reward': ['shattered', 'windows.wndimpold.reward'],
-  'ImpShopkeeper.greetings': ['remixed', 'ImpShopkeeper_Greetings'],
+  'ImpShopkeeper.greetings': {
+    from: ['remixed', 'ImpShopkeeper_Greetings'],
+    edits: [['Hallo, Freund!', 'Hallo!']],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
+  },
   'ImpShopkeeper.name': ['shattered', 'actors.mobs.npcs.impshopkeeper.name'],
   'ImpShopkeeper.desc': {
     from: ['remixed', 'ImpShopkeeper_Desc'],

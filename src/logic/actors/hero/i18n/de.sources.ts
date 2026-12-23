@@ -221,8 +221,13 @@ export default {
   'HeroSubClass.sniper': ['shattered', 'actors.hero.herosubclass.sniper'],
   'HeroSubClass.sniperDesc': {
     from: ['remixed', 'HeroSubClass_DescSnip'],
-    edits: [['ehen', 'ehen,']],
-    reason: '按评审意见订正拼写、标点、语法和误译',
+    edits: [
+      [
+        '_Scharfschützen_ sind dazu in der Lage, Schwachpunkte in der gegnerischen Rüstung zu erkennen und diese effektiv zu umgehen',
+        '_Scharfschützinnen_ sind dazu in der Lage, Schwachpunkte in der gegnerischen Rüstung zu erkennen und diese effektiv zu umgehen,',
+      ],
+    ],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
   },
   'HeroSubClass.warden': ['shattered', 'actors.hero.herosubclass.warden'],
   'HeroSubClass.wardenDesc': {

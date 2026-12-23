@@ -12,7 +12,7 @@ export default {
     reason: '按评审意见订正拼写、标点、语法和误译',
   },
   'DarkGold.name': ['shattered', 'items.quest.darkgold.name'],
-  'DarkGold.info': ['shattered', 'items.quest.darkgold.desc'],
+  'DarkGold.info': { own: '原译文不能直接用；自译，未经母语者审校' },
   'DriedRose.name': ['shattered', 'items.artifacts.driedrose.name'],
   'DriedRose.info': {
     from: ['remixed', 'DriedRose_Info'],

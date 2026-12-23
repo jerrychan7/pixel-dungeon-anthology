@@ -178,7 +178,16 @@ export default {
     reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
   },
   'Torch.name': ['shattered', 'items.torch.name'],
-  'Torch.info': ['remixed', 'Torch_Info'],
+  'Torch.info': {
+    from: ['remixed', 'Torch_Info'],
+    edits: [
+      [
+        'Dämonen Hallen, der für seine schlechte Beleuchtung bekannt ist.',
+        'Dämonenhallen, die für ihre schlechte Beleuchtung bekannt sind.',
+      ],
+    ],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
+  },
   'Weightstone.selectWeapon': ['remixed', 'Weightstone_Select'],
   'Weightstone.fast': {
     from: ['remixed', 'Weightstone_Fast'],

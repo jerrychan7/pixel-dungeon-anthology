@@ -86,7 +86,7 @@ export default {
   },
   Torch: {
     name: 'Fackel',
-    info: 'Dies ist ein unverzichtbarer Gegenstand in den Dämonen Hallen, der für seine schlechte Beleuchtung bekannt ist.',
+    info: 'Dies ist ein unverzichtbarer Gegenstand in den Dämonenhallen, die für ihre schlechte Beleuchtung bekannt sind.',
   },
   Weightstone: {
     selectWeapon: 'Wähle eine Waffe zum Ausgleichen',

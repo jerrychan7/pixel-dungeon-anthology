@@ -3018,6 +3018,18 @@
     "reason": "reforge 译成 לשחזר（恢复原状）"
   },
   {
+    "repo": "shattered",
+    "key": "items.quest.darkgold.desc",
+    "lang": "de",
+    "reason": "意思反了：说是因为颜色才叫黑金"
+  },
+  {
+    "repo": "remixed",
+    "key": "Torch_Info",
+    "lang": "de",
+    "reason": "指代错了：从句指向火把，成了火把照明差"
+  },
+  {
     "repo": "remixed",
     "key": "WndSadGhost_Rose",
     "lang": "es",
@@ -3028,5 +3040,11 @@
     "key": "ScrollOfLullaby_Info",
     "lang": "es",
     "reason": "漏译了可以趁机逃跑"
+  },
+  {
+    "repo": "shattered",
+    "key": "levels.caveslevel.wall_deco_desc",
+    "lang": "de",
+    "reason": "漏译了墙上能看到一条矿脉"
   }
 ]

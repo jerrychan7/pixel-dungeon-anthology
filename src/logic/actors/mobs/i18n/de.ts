@@ -79,7 +79,7 @@ export default {
   },
   Gnoll: {
     name: 'Gnoll-Späher',
-    desc: 'Gnolle sind Hyänen-ähnliche Humanoide. Sie hausen in der Kanalisation dieses Dungeons und wagen sich manchmal hinauf an die Oberfläche, um diese zu überfallen. Gnoll-Späher sind normale Mitglieder ihres Stammes, sie sind nicht so stark wie Rohlinge und nicht so intelligent wie Schamanen.',
+    desc: 'Gnolle sind Hyänen-ähnliche Humanoide. Sie hausen in der Kanalisation dieses Dungeons und wagen sich manchmal hinauf an die Oberfläche, um diese zu überfallen. Gnoll-Späher sind normale Mitglieder ihres Stammes, sie sind nicht so stark wie Grobiane und nicht so intelligent wie Schamanen.',
   },
   Golem: {
     name: 'Golem',
@@ -158,7 +158,7 @@ export default {
   },
   Succubus: {
     name: 'Succubus',
-    desc: 'Succubi sind Dämoninnen, die wie verführerische Mädchen (mit leichtem Gothic-Einschlag) aussehen. Mit ihrer Magie betört ein Succubus den Helden, der dann nichts angreifen kann, bis der Zauber nachlässt.',
+    desc: 'Succubi sind Dämoninnen, die wie verführerische junge Frauen (mit leichtem Gothic-Einschlag) aussehen. Mit ihrer Magie betört ein Succubus den Helden, der dann nichts angreifen kann, bis der Zauber nachlässt.',
   },
   Swarm: {
     name: 'Fliegenschwarm',

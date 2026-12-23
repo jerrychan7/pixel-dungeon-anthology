@@ -119,8 +119,13 @@ export default {
   'Gnoll.name': ['shattered', 'actors.mobs.gnoll.name'],
   'Gnoll.desc': {
     from: ['shattered', 'actors.mobs.gnoll.desc'],
-    edits: [['; S', ' s']],
-    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+    edits: [
+      [
+        'Stammes,; Sie sind nicht so stark wie Rohlinge',
+        'Stammes, sie sind nicht so stark wie Grobiane',
+      ],
+    ],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
   },
   'Golem.name': ['shattered', 'actors.mobs.golem.name'],
   'Golem.defenseVerb': ['shattered', 'actors.mobs.golem.def_verb'],
@@ -278,17 +283,7 @@ export default {
       '改自 remixed:Statue_Desc：去掉多出的换行；按术语对照表、统一称呼、填入名字用原形，订正原译文',
   },
   'Succubus.name': ['shattered', 'actors.mobs.succubus.name'],
-  'Succubus.desc': {
-    from: ['remixed', 'Succubus_Desc'],
-    edits: [
-      [
-        'Die verführerische Dämonin (auf eine gothische Art ) benutzt ihren Zauber um den Helden zu betören. Durch diesen Zauber kann der Held nicht angreifen, bis der Zauber aufhör',
-        'Succubi sind Dämoninnen, die wie verführerische Mädchen (mit leichtem Gothic-Einschlag) aussehen. Mit ihrer Magie betört ein Succubus den Helden, der dann nichts angreifen kann, bis der Zauber nachläss',
-      ],
-    ],
-    reason:
-      '按术语对照表、统一称呼、填入名字用原形，订正原译文；按评审意见订正拼写、标点、语法和误译',
-  },
+  'Succubus.desc': { own: '原译文不能直接用；自译，未经母语者审校' },
   'Swarm.name': ['shattered', 'actors.mobs.swarm.name'],
   'Swarm.defenseVerb': ['remixed', 'Swarm_Defense'],
   'Swarm.desc': {
