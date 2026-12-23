@@ -111,15 +111,16 @@ export default function App() {
         setSaveFlush(() => saves.flush());
       },
       loadImages: async (onProgress) => {
-        // 语言和图片同时下载。
+        // 语言、字体和图片同时下载；字体等语言定下来就开始。
         await Promise.all([
           images.load(imageNames(), onProgress).finally(() => {
             atlas.release();
           }),
           languageFailure.load(),
+          // 字体在进页面以前载好，页面第一次画出来就是它。
+          loadFonts(),
         ]);
-        // 字体在进页面以前载好，页面第一次画出来就是它。按语言选字体要在语言定下来之后。
-        await Promise.all([installChrome(document), loadFonts()]);
+        await installChrome(document);
       },
     },
     setState,

@@ -9,7 +9,9 @@ const mocks = vi.hoisted(() => {
     settle = resolve;
   });
   const steps: StartupSteps<unknown>[] = [];
+  const images = Promise.withResolvers<undefined>();
   return {
+    images,
     ready,
     settle: (code: string) => {
       settle(code);
@@ -43,13 +45,13 @@ vi.mock('@render/textures/ImageStore', () => ({
   ImageLoadError: class extends Error {},
   ImageStore: class {
     load(): Promise<void> {
-      return Promise.resolve();
+      return mocks.images.promise;
     }
   },
 }));
 
 // 第一次引入整个 App 要转换很多模块，机器忙时超过默认时限。
-test('语言定下来以后才载字体，按定下来的语言载', { timeout: 120_000 }, async () => {
+test('语言定下来就载字体，按定下来的语言载，不等图片', { timeout: 120_000 }, async () => {
   // 有的页面模块一载入就建画布。
   vi.stubGlobal('document', { fonts: {}, createElement: () => ({ setAttribute: () => {} }) });
   vi.stubGlobal('FontFace', class {});
@@ -60,8 +62,11 @@ test('语言定下来以后才载字体，按定下来的语言载', { timeout: 
   await new Promise((resolve) => setTimeout(resolve, 0));
   expect(mocks.loadUiFonts).not.toHaveBeenCalled();
   mocks.settle('ja');
-  await loading;
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  // 图片还没下完，字体已经开始了。
   expect(mocks.loadUiFonts).toHaveBeenCalledOnce();
   expect(JSON.stringify(mocks.loadUiFonts.mock.calls[0])).toContain('"code":"ja"');
+  mocks.images.resolve(undefined);
+  await loading;
   vi.unstubAllGlobals();
 });
