@@ -58,16 +58,17 @@ export function createSoundFetcher(options: SoundFetcherOptions): SoundFetcher {
     downloading = true;
     const seen = new Set<string>();
     const deliver = (name: string, content: ArrayBuffer): void => {
-      seen.add(name);
       const waiters = waiting.get(name);
       if (waiters !== undefined) {
         for (const waiter of waiters) {
           waiter.resolve(content.slice(0));
         }
         waiting.delete(name);
-      } else if (inline[name] === undefined) {
+      } else if (inline[name] === undefined && !seen.has(name)) {
+        // 重试时从头下，交出过的段不再存：没有人会来取。
         arrived.set(name, content);
       }
+      seen.add(name);
     };
     const read = async (): Promise<void> => {
       await readSoundPack(

@@ -153,6 +153,15 @@ describe('按文件名取声音的字节', () => {
     }
   });
 
+  it('重试从头下时，交出过的段不再存', async () => {
+    const { load, fetchStream } = create([chunked(PACK.slice(0, -1), 4), whole(), whole()]);
+    const [a, b] = await Promise.all([load('snd_a'), load('snd_b')]);
+    expect([decode(a), decode(b)]).toEqual(['aa', 'bbb']);
+    // 没有留着第二遍里的 snd_a，所以再要时重新下载。
+    expect(decode(await load('snd_a'))).toBe('aa');
+    expect(fetchStream).toHaveBeenCalledTimes(3);
+  });
+
   it('两次都失败以后不再请求，已经到齐的段照样给', async () => {
     const { load, fetchStream } = create([chunked(PACK.slice(0, -1), 4), new Error('又断了')]);
     await expect(load('snd_b')).rejects.toThrow('又断了');
