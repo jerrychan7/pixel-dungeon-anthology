@@ -14,6 +14,14 @@ export default {
   'describeCell.wontKnow': ['shattered', 'items.heap.chest_desc'],
   'describeCell.owner': ['shattered', 'items.heap.tomb_desc'],
   'describeCell.remains': ['shattered', 'items.heap.remains_desc'],
-  'heroSheet.title': ['shattered', 'windows.wndgameinprogress.title'],
+  'heroSheet.title': {
+    from: ['shattered', 'windows.wndgameinprogress.title'],
+    edits: [['レベル %1$d %2$s', 'レベル{level} {className}']],
+    reason: '对着英文复读后改正，统一用字、标点和术语',
+  },
   'describeCell.mobStatus': { own: '原版在代码里接的句点，这种文字用全角句号' },
+  'describeCell.crystalChest': { own: '自译，未经母语者审校' },
+  'describeCell.inside': { own: '自译，未经母语者审校' },
+  'describeCell.sale': { own: '自译，未经母语者审校' },
+  'describeCell.needKey': { own: '自译，未经母语者审校' },
 } satisfies TranslationSources<typeof en>;

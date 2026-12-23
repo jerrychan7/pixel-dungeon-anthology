@@ -5,7 +5,13 @@ import type { en } from './en';
 
 // own 是没照抄的原因。
 export default {
-  'Plant.info': ['remixed', 'Plant_Info'],
+  'Plant.info': {
+    from: ['remixed', 'Plant_Info'],
+    edits: [
+      ['將這個%1$s種子扔到你想種植的地方。 %2$s', '把這顆種子扔到你想種{plant}的地方。\n\n{desc}'],
+    ],
+    reason: '对着英文复读后改正，统一用字、标点和术语',
+  },
   'Dreamweed.name': ['remixed', 'Dreamweed_Name'],
   'Dreamweed.desc': {
     from: ['remixed', 'Dreamweed_Desc'],
@@ -15,8 +21,17 @@ export default {
   'Earthroot.name': ['shattered', 'plants.earthroot.name'],
   'Earthroot.desc': {
     from: ['remixed', 'Earthroot_Desc'],
-    edits: [['種', '根']],
-    reason: '改自 remixed:Earthroot_Desc：地缚根错写成地缚种',
+    edits: [
+      ['種', '根'],
+      ['當碰', '當生物碰'],
+      ['根後', '根時'],
+      ['根系', '根'],
+      ['在你', '在該生物'],
+      ['周邊', '周圍'],
+      ['某種無法移動的', ''],
+    ],
+    reason:
+      '改自 remixed:Earthroot_Desc：地缚根错写成地缚种；对着英文复读后改正，统一用字、标点和术语',
   },
   'EarthrootArmor.name': ['shattered', 'plants.earthroot$armor.name'],
   'Fadeleaf.name': ['shattered', 'plants.fadeleaf.name'],
@@ -24,10 +39,33 @@ export default {
   'Firebloom.name': ['shattered', 'plants.firebloom.name'],
   'Firebloom.desc': ['shattered', 'plants.firebloom.desc'],
   'Icecap.name': ['shattered', 'plants.icecap.name'],
-  'Icecap.desc': ['remixed', 'Icecap_Desc'],
-  'Rotberry.name': ['shattered', 'plants.rotberry.name'],
-  'Rotberry.desc': ['remixed', 'WandMaker_RotberryDesc'],
-  'Rotberry.roar': ['remixed', 'WandMaker_RotberryInfo'],
+  'Icecap.desc': {
+    from: ['remixed', 'Icecap_Desc'],
+    edits: [['冰冠花', '霜冰冠']],
+    reason: '按术语表统一称呼和写法',
+  },
+  'Rotberry.name': {
+    from: ['shattered', 'plants.rotberry.name'],
+    edits: [['莓叢', '莓']],
+    reason: '对着英文复读后改正，统一用字、标点和术语',
+  },
+  'Rotberry.desc': {
+    from: ['remixed', 'WandMaker_RotberryDesc'],
+    edits: [
+      ['種漿', '種灌木的漿'],
+      ['攜帶者', '嚐起來像甜美的'],
+      ['的甜蜜', ''],
+    ],
+    reason: '对着英文复读后改正，统一用字、标点和术语',
+  },
+  'Rotberry.roar': {
+    from: ['remixed', 'WandMaker_RotberryInfo'],
+    edits: [
+      ['悲鳴', '咆哮'],
+      ['回蕩', '迴盪'],
+    ],
+    reason: '对着英文复读后改正，统一用字、标点和术语',
+  },
   'Sorrowmoss.name': ['shattered', 'plants.sorrowmoss.name'],
   'Sorrowmoss.desc': ['remixed', 'Sorrowmoss_Desc'],
   'Sungrass.name': ['shattered', 'plants.sungrass.name'],

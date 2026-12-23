@@ -7,23 +7,41 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   MeleeWeapon: {
+    intro: {
+      plain: 'この{name}はティア{tier}の近接武器だ。',
+      upgraded: 'この{name}は強化されたティア{tier}の近接武器だ。',
+      degraded: 'この{name}は劣化したティア{tier}の近接武器だ。',
+      broken: 'この{name}は壊れたティア{tier}の近接武器だ。',
+    },
     damage: '平均ダメージは {damage} ポイントだ。',
     typicalDamage: '平均ダメージは {damage} ポイントで、{str} の力が必要だ。',
     tooHeavy: 'この武器はあなたには重すぎるようだ。',
+    balance: {
+      fast: 'かなり素早い武器だ。',
+      slow: 'かなり遅い武器だ。',
+      accurate: 'かなり正確な武器だ。',
+      inaccurate: 'かなり不正確な武器だ。',
+      fastAccurate: 'かなり素早く正確な武器だ。',
+      fastInaccurate: 'かなり素早いが不正確な武器だ。',
+      slowAccurate: 'かなり遅いが正確な武器だ。',
+      slowInaccurate: 'かなり遅く不正確な武器だ。',
+    },
     balancedSpeed: 'これは速さを重視して作られている。',
     balancedAccuracy: 'これは正確さを重視して作られている。',
-    enchanted: 'これは魔術がかかっている。',
+    enchanted: 'これはエンチャントされている。',
     encumbered: '\n\nあなたの力が不足しているため、この {name} の正確さと攻撃速度が低下している。',
-    strong: '\n\nあなたの力が十分なので、この {name} のダメージが増加する。',
+    strong: '\n\nあなたの力が有り余っているため、この {name} のダメージが増加する。',
+    held: '\n\n{name}を構えている。',
+    heldCursed: '\n\n{name}を構えているが、呪われているため手放すことができない。',
     lurking: '\n\nあなたは {name} に潜んでいる邪悪な魔力を感じることが出来る。',
   },
   BattleAxe: {
     name: '戦斧',
-    info: 'この巨大な鋼鉄のバトルアックスは、攻撃後のスキが大きくなるだろう。',
+    info: 'この戦斧の巨大な鋼鉄の頭部は、一撃一撃に相当な重みを加える。',
   },
   Dagger: {
     name: 'ダガー',
-    info: '使い古された木の柄がついたシンプルな鉄の短剣だ。',
+    info: '使い古された木の柄がついたシンプルな鉄のダガーだ。',
   },
   Glaive: {
     name: '薙刀',
@@ -58,9 +76,10 @@ export default {
   },
   Sword: {
     name: '剣',
+    info: 'カミソリのように鋭利な鋼鉄の刃が安心感を与える輝きを放っている。',
   },
   WarHammer: {
     name: '戦鎚',
-    info: '鉛と鋼鉄の塊がそびえ立つこの一撃に耐えられる生き物は少ないが、これを効果的に使えるのは屈強な冒険者だけだ。',
+    info: 'そびえ立つ鉛と鋼鉄の塊による粉砕の一撃に耐えられる生き物は少ないが、これを効果的に使えるのは屈強な冒険者だけだ。',
   },
 } satisfies Translation<typeof en, 'ja'>;

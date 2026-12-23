@@ -180,6 +180,11 @@ describe('核对本身能发现错误', () => {
     expect(check('治疗药剂', edited)).toBe(1);
     expect(check('治疗药水', { ...edited, edits: [['没有', '']] })).toBe(1);
     expect(check('治疗药水', { ...edited, reason: '' })).toBe(1);
+    const kana = { ...repos, shattered: new Map([['k', { en: 'x', text: 'フィリングとリング' }]]) };
+    const cut = { from: ['shattered', 'k'], edits: [['リング', '指輪']], reason: '说明原因' };
+    expect(
+      translationProblems(english, new Map([['a', 'フィ指輪とリング']]), { a: cut }, kana),
+    ).toHaveLength(1);
     const lower = { ...repos, espd: new Map([['k', { en: 'Potion of Healing', text: '补血药' }]]) };
     expect(
       translationProblems(english, new Map([['a', '补血药']]), { a: ['espd', 'k'] }, lower),

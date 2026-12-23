@@ -7,21 +7,37 @@ import type { Translation } from '@shared/i18n';
 export default {
   Toolbar: {
     examinePrompt: '調べる場所を選択',
+    label: 'ツールバー',
     wait: '待機',
-    search: '探索中',
+    search: '探索',
     examine: '調べる',
     inventory: '荷物',
   },
   QuickSlot: {
     selectItem: 'クイックスロットへ登録するアイテムを選択',
+    empty: '空のクイックスロット',
+  },
+  AttackIndicator: {
+    attack: '{name}を攻撃',
   },
   Banner: {
     gameOver: 'ゲームオーバー',
+    bossSlain: 'ボス撃破',
+  },
+  BusyIndicator: {
+    busy: '処理中',
+  },
+  DangerIndicator: {
+    visibleEnemies: '視界内の敵：{count}体',
   },
   LootIndicator: {
     pickUp: '拾う',
   },
+  ResumeButton: {
+    resume: '行動を再開',
+  },
   StatusPane: {
+    hero: 'ヒーロー',
     health: '体力',
     menu: 'メニュー',
   },

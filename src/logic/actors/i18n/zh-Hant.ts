@@ -7,8 +7,8 @@ import type { Translation } from '@shared/i18n';
 export default {
   Char: {
     name: '怪物',
-    youMissed: '{enemy} {verb}了您的攻擊',
-    smbMissed: '{enemy}{verb}了{attacker} 的攻擊',
+    youMissed: '{enemy}{verb}了你的攻擊',
+    smbMissed: '{enemy}{verb}了{attacker}的攻擊',
     outOfParalysis: '疼痛使{name}的麻痺解除了',
     hit: '{attacker}攻擊了{defender}',
     kill: '{name}殺害了你……',
@@ -17,9 +17,9 @@ export default {
     poisoned: '中毒',
     amok: '狂亂',
     slowed: '遲緩',
-    mind: '全視',
-    vision: '意象',
-    paralysed: '麻痹',
+    mind: '心靈',
+    vision: '視覺',
+    paralysed: '麻痺',
     frightened: '恐懼',
     rooted: '束縛',
     crippled: '殘廢',

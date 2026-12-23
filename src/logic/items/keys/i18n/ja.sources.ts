@@ -7,7 +7,11 @@ import type { en } from './en';
 export default {
   'GoldenKey.name': ['shattered', 'items.keys.goldenkey.name'],
   'GoldenKey.info': ['remixed', 'GoldenKey_Info'],
-  'IronKey.fromDepth': ['remixed', 'IronKey_FromDepth'],
+  'IronKey.fromDepth': {
+    from: ['remixed', 'IronKey_FromDepth'],
+    edits: [['%d 階層の鉄の鍵', '{depth}階の鉄の鍵']],
+    reason: '对着英文复读后改正，统一用字、标点和术语',
+  },
   'IronKey.name': ['shattered', 'items.keys.ironkey.name'],
   'IronKey.info': ['shattered', 'items.keys.ironkey.desc'],
   'SkeletonKey.name': ['shattered', 'items.artifacts.skeletonkey.name'],

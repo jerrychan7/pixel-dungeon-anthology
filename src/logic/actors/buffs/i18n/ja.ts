@@ -19,7 +19,7 @@ export default {
     name: '盲目',
   },
   Burning: {
-    burnsUp: '{item}が燃えだした!',
+    burnsUp: '{item}が燃え尽きた！',
     death: '燃え尽きて死んでしまった…',
     name: '燃焼',
   },
@@ -39,9 +39,12 @@ export default {
   Fury: {
     name: '激怒',
   },
+  GasesImmunity: {
+    name: 'ガス無効',
+  },
   Hunger: {
     hungry: '空腹だ。',
-    starving: '飢えてきた！',
+    starving: '飢えている！',
     death: '餓えて死んでしまった…',
     hungryName: '空腹',
     starvingName: '飢餓',
@@ -69,6 +72,9 @@ export default {
     name: '毒',
     death: '毒で死んだ…',
   },
+  Rage: {
+    name: '怒りで盲目',
+  },
   Roots: {
     name: '束縛',
   },
@@ -77,6 +83,12 @@ export default {
   },
   Slow: {
     name: 'スロー',
+  },
+  SnipersMark: {
+    name: '狙撃手の標的',
+  },
+  Terror: {
+    name: '恐怖',
   },
   Vertigo: {
     name: '目眩',

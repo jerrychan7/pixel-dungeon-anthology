@@ -12,6 +12,9 @@ export default {
   AntiEntropy: {
     name: '反熵{item}',
   },
+  AutoRepair: {
+    name: '自動修復{item}',
+  },
   Bounce: {
     name: '反彈 {item}',
   },
@@ -36,5 +39,7 @@ export default {
   Viscosity: {
     name: '黏稠{item}',
     status: '延緩{damage}點傷害',
+    deferred: '延緩傷害（{damage}）',
+    killed: '黏稠刻印害死了你……',
   },
 } satisfies Translation<typeof en, 'zh-Hant'>;

@@ -1,7 +1,12 @@
 import { describe, expect, test } from 'vitest';
-import { punctuationProblems } from './punctuation.ts';
+import { hantProblems, punctuationProblems } from './punctuation.ts';
 
 const check = (text: string): string[] => punctuationProblems('logic/items', 'Foo.bar', text);
+
+test('繁体中文不用的写法会查出来', () => {
+  expect(hantProblems('您在裏面沈睡')).toEqual(['您', '裏', '沈']);
+  expect(hantProblems('這只有袋鼠，你在裡面沉睡。沈先生')).toEqual([]);
+});
 
 describe('简体中文的标点', () => {
   test('半角标点和单个省略号会查出来', () => {

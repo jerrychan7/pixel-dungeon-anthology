@@ -16,7 +16,7 @@ export default {
     damage: '它的平均傷害是{damage}點。',
     typicalDamage:
       '一般情況下這把武器每次攻擊能造成平均{damage}點的傷害，並需要 {str} 點力量才能正常使用。',
-    tooHeavy: '也許這把武器對您來說太重了。',
+    tooHeavy: '也許這把武器對你來說太重了。',
     balance: {
       fast: '這是一把比較快速的武器。',
       slow: '這是一把比較緩慢的武器。',
@@ -30,15 +30,15 @@ export default {
     balancedSpeed: '經打磨後，它更輕巧了。',
     balancedAccuracy: '經打磨後，它變得更精準了。',
     enchanted: '它已被附魔。',
-    encumbered: '\n\n因為你的力量不足，您在使用這把{name}攻擊時，精準度和攻速因而下降。',
-    strong: '\n\n因為您的力量已遠遠高過武器所需，您在使用這把{name}攻擊時傷害會增加。',
+    encumbered: '\n\n因為你的力量不足，你在使用這把{name}攻擊時，精準度和攻速因而下降。',
+    strong: '\n\n因為你的力量已遠遠高過武器所需，你在使用這把{name}攻擊時傷害會增加。',
     held: '\n\n你正握著這把{name}。',
     heldCursed: '\n\n你正握著這把{name}，並且因為它被詛咒了，你無法將其放下。',
-    lurking: '\n\n您能感受到{name}中潛伏著一股惡意的魔力。',
+    lurking: '\n\n你能感受到{name}中潛伏著一股惡意的魔力。',
   },
   BattleAxe: {
     name: '戰斧',
-    info: '這把有著巨大鋼製頭部的戰斧能將龐大的力量傾註在每次揮擊之中。',
+    info: '這把戰斧有著巨大的鋼製斧頭，能為每次揮擊增添相當的重量。',
   },
   Dagger: {
     name: '匕首',
@@ -54,20 +54,20 @@ export default {
   },
   Longsword: {
     name: '長劍',
-    info: '擎天巨刃，擊擊鏗鏘，削鐵如泥。',
+    info: '這把巨大的長刃將自身重量灌注於每一次揮砍，造成沉重傷害。',
   },
   Mace: {
     name: '硬頭錘',
-    info: '鐵頭在上，腦袋開花。',
+    info: '這件武器的鐵製頭部能造成可觀的傷害。',
   },
   Quarterstaff: {
     name: '鐵頭棍',
     info: '以鐵包覆兩端的硬木棍。',
   },
   ShortSword: {
-    selectWeapon: '選擇你要強化的武器',
-    reforged: '您將您的短劍重鑄以升級你的{item}',
-    notBoomerang: '您不能以這個方式為回力鏢升級',
+    selectWeapon: '選擇你要升級的武器',
+    reforged: '你將你的短劍重鑄以升級你的{item}',
+    notBoomerang: '你不能用這種方式升級迴力鏢',
     name: '短劍',
     info: '它確實十分短，只比匕首長幾英寸。',
   },
@@ -77,9 +77,10 @@ export default {
   },
   Sword: {
     name: '單手劍',
+    info: '鋒利如剃刀的鋼刃閃著令人安心的光芒。',
   },
   WarHammer: {
     name: '戰錘',
-    info: '沒有多少生物可以承受這種武器的碾壓，但只有少數強者才可以精通它。',
+    info: '很少有生物能承受這座鉛與鋼的巨塊的粉碎一擊，但只有最強壯的冒險家才能有效運用它。',
   },
 } satisfies Translation<typeof en, 'zh-Hant'>;

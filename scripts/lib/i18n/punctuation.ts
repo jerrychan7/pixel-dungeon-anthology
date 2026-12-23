@@ -1,4 +1,13 @@
-// 查简体中文词条里的半角标点和写法不对的省略号。规则见 docs/architecture/i18n.md「中文的标点」。新写的。
+// 查中文词条里的半角标点、写法不对的省略号，繁体中文另查用字。规则见 docs/architecture/i18n.md「中文的标点」。新写的。
+
+/** 繁体中文不用的写法：「你」不写「您」，异体字和简体字，大陆说法。 */
+const HANT_AVOIDED =
+  /您|裏|捲軸|指環|藥水|甚麼|麻痹|默認|設置|質量|沖突|復蘇|盡管|盡早|傾註|胡須|意誌|饑|沈(?=重|睡|浸|沒)|凈|愈合|鑒|這只(?!有)|[黄内说这个们为来时会实对发药剂]/g;
+
+/** 返回一条繁体中文里不该出现的写法；没有时是空数组。 */
+export function hantProblems(text: string): string[] {
+  return [...new Set(text.match(HANT_AVOIDED) ?? [])];
+}
 
 /** 照原样保留的写法，键带词条目录。 */
 const KEPT: ReadonlySet<string> = new Set([

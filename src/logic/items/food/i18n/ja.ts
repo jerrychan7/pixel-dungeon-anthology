@@ -8,18 +8,20 @@ import type { Translation } from '@shared/i18n';
 export default {
   ChargrilledMeat: {
     name: '焼肉',
-    info: 'まともなステーキになってきた。',
+    info: 'なかなか上等なステーキに見える。',
   },
   Food: {
     eaten: '美味しい！',
     name: '糧食',
-    info: '彩りを添えるものはなにもない。乾燥肉、いくつかのビスケット…こんなものだ。',
+    info: '特別なものは何もない。干し肉やビスケットといったものだ。',
   },
   FrozenCarpaccio: {
     name: '冷凍カルパッチョ',
     invisible: '手が見えなくなってきた！',
+    harden: '皮膚が硬くなったようだ！',
     refresh: '爽快だ！',
     better: '元気になった！',
+    info: '冷凍の生肉だ。食べるには薄く切る必要があるが、意外とおいしい。',
   },
   MysteryMeat: {
     name: '得体の知れない肉',
@@ -37,5 +39,6 @@ export default {
   },
   Pasty: {
     name: 'パスティ',
+    info: '伝統的なビーフとポテトのフィリングが入った本格的なコーニッシュパスティ。',
   },
 } satisfies Translation<typeof en, 'ja'>;

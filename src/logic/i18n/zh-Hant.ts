@@ -5,11 +5,19 @@ import type { en } from './en';
 import type { Translation } from '@shared/i18n';
 
 export default {
-  Badges: { endorsed: '取得徽章:{badge}' },
+  Badges: {
+    endorsed: '取得徽章：{badge}',
+    newSuper: '新的超級徽章：{badge}',
+    new: '新徽章：{badge}',
+  },
+  GameQueries: {
+    itemGone: '物品已經不在了',
+  },
   Journal: {
     wellOfHealth: '生命之泉',
     wellOfAwareness: '覺察之泉',
     wellOfTransmutation: '嬗化之井',
+    sacrificialFire: '獻祭室',
     alchemy: '煉藥鍋',
     garden: '靜謐花圃',
     statue: '活化石像',
@@ -19,8 +27,10 @@ export default {
     imp: '野心勃勃的小惡魔',
   },
   LevelChange: {
+    welcome: '歡迎來到像素地牢第{depth}層！',
+    welcomeBack: '歡迎回到像素地牢第{depth}層！',
     nightMode: '請提高警覺，地牢在晚上會變得更加危險！',
-    chasm: '你的腳步聲迴盪在虛空中。',
+    chasm: '你的腳步聲在地牢裡迴盪。',
     water: '你聽到附近流水潺潺。',
     grass: '空氣中瀰漫著濃郁的植物清香。',
     secrets: '詭異的氣氛正暗示這層隱藏著很多祕密。',

@@ -5,17 +5,47 @@ import type { en } from './en';
 import type { Translation } from '@shared/i18n';
 
 export default {
+  Language: {
+    label: '言語',
+    saveFailed: 'ゲームを保存できなかったため、言語は変更されていません。',
+  },
+  WndItem: {
+    durability: '耐久度',
+  },
+  WndHero: {
+    catalogus: '図鑑',
+    hero: 'ヒーロー',
+    stats: '統計',
+    buffs: '追加効果',
+    journal: '日誌',
+    strength: '力',
+    health: '体力',
+    experience: '経験値',
+    goldCollected: '集めたゴールド',
+    maximumDepth: '最深到達階',
+  },
+  WndCatalogus: {
+    title: '図鑑',
+    potions: 'ポーション',
+    scrolls: '巻物',
+  },
   BadgesList: {
     title: 'バッジ',
   },
   WndBag: {
+    bags: 'バッグ一覧',
     backpack: '背嚢',
+    noWeapon: '武器なし',
+    noArmor: '鎧なし',
+    noRing: '指輪なし',
   },
   WndBlacksmith: {
     name: 'トロールの鍛冶屋',
     prompt:
       'いいだろう、契約は契約だ。では、2つのアイテムを鍛え直して、より良い品質の物に変えてやろう。',
     select: '鍛え直すアイテムを選択',
+    firstItem: '1つ目のアイテム',
+    secondItem: '2つ目のアイテム',
     reforge: 'それらを鍛え直す',
   },
   WndChallenges: {
@@ -36,26 +66,20 @@ export default {
     mainMenu: 'タイトル',
     return: 'ゲームに戻る',
   },
-  WndHero: {
-    stats: '統計',
-    buffs: '追加効果',
-    journal: '日誌',
-    strength: '筋力',
-    health: '体力',
-    experience: '経験値',
-    goldCollected: '集めたゴールド',
-    maximumDepth: '最深到達階',
-  },
   WndJournal: {
     title: '日誌',
   },
+  WndStory: {
+    label: '物語',
+  },
   WndRanking: {
+    label: 'ランキング記録',
     stats: '統計',
     items: 'アイテム',
     badges: 'バッジ',
-    levelTitle: 'レベル　{level}　{className}',
+    levelTitle: 'レベル{level} {className}',
     challenges: '挑戦',
-    strength: '筋力',
+    strength: '力',
     health: '体力',
     gameDuration: '経過ターン',
     maximumDepth: '最深到達階',
@@ -68,7 +92,9 @@ export default {
   },
   WndSettings: {
     label: '設定',
+    zoomOut: '縮小',
     defaultZoom: '既定の拡大率',
+    zoomIn: '拡大',
     scaleUp: 'UIを拡大',
     immersive: '没入モード',
     brightness: '輝度',

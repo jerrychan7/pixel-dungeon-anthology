@@ -25,7 +25,7 @@ export default {
     name: '強運の{item}',
   },
   Paralysis: {
-    name: '衝撃の {item}',
+    name: '衝撃の{item}',
   },
   Poison: {
     name: '毒液の{item}',
@@ -35,5 +35,8 @@ export default {
   },
   Slow: {
     name: '冷却の{item}',
+  },
+  Tempering: {
+    name: '焼き戻しの{item}',
   },
 } satisfies Translation<typeof en, 'ja'>;

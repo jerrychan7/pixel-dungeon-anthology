@@ -33,7 +33,12 @@ export default {
   'StartScene.no': ['remixed', 'StartScene_No'],
   'StartScene.winTheGame': {
     from: ['remixed', 'StartScene_WinGame'],
-    reason: '改自 remixed:StartScene_WinGame：只整理了文件里转义的引号或多余的空格',
+    edits: [
+      ['"挑', '「挑'],
+      ['戦"', '戦」'],
+    ],
+    reason:
+      '改自 remixed:StartScene_WinGame：只整理了文件里转义的引号或多余的空格；对着英文复读后改正，统一用字、标点和术语',
   },
   'SurfaceScene.gameOver': ['shattered', 'scenes.surfacescene.exit'],
   'TitleScene.play': ['shattered', 'scenes.titlescene.play'],
@@ -41,4 +46,16 @@ export default {
   'TitleScene.badges': ['shattered', 'windows.wndjournal$badgestab.title'],
   'TitleScene.about': ['shattered', 'scenes.titlescene.about'],
   'TitleScene.settings': ['shattered', 'scenes.titlescene.settings'],
+  'AboutScene.text': { own: '自译，未经母语者审校' },
+  'AboutScene.edition': { own: '自译，未经母语者审校' },
+  'AboutScene.translations': { own: '自译，未经母语者审校' },
+  'BadgesScene.locked': { own: '自译，未经母语者审校' },
+  'RankingsScene.unreadable': { own: '自译，未经母语者审校' },
+  'StartScene.selectHero': { own: '自译，未经母语者审校' },
+  'StartScene.unlock': { own: '自译，未经母语者审校' },
+  'StartScene.depthLevel': { own: '自译，未经母语者审校' },
+  'StartScene.damagedSave': { own: '自译，未经母语者审校' },
+  'SurfaceScene.pet': { own: '自译，未经母语者审校' },
+  'TitleScene.name': { own: '自译，未经母语者审校' },
+  'StartScene.load': { own: '自译，未经母语者审校' },
 } satisfies TranslationSources<typeof en>;

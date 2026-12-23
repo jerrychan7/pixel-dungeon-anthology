@@ -6,10 +6,27 @@ import type { en } from './en';
 // 第三项是取用时去掉的后缀。own 是没照抄的原因。
 export default {
   'ChargrilledMeat.name': ['shattered', 'items.food.chargrilledmeat.name'],
-  'ChargrilledMeat.info': ['shattered', 'items.food.chargrilledmeat.desc'],
+  'ChargrilledMeat.info': {
+    from: ['shattered', 'items.food.chargrilledmeat.desc'],
+    edits: [
+      ['まとも', 'なかなか上等'],
+      ['なってきた', '見える'],
+    ],
+    reason: '对着英文复读后改正，统一用字、标点和术语',
+  },
   'Food.eaten': ['shattered', 'items.food.food.eat_msg'],
   'Food.name': ['shattered', 'items.food.food.name'],
-  'Food.info': ['shattered', 'items.food.food.desc'],
+  'Food.info': {
+    from: ['shattered', 'items.food.food.desc'],
+    edits: [
+      ['彩りを添える', '特別な'],
+      ['なに', '何'],
+      ['乾燥', '干し'],
+      ['、いくつかの', 'や'],
+      ['…こんな', 'といった'],
+    ],
+    reason: '对着英文复读后改正，统一用字、标点和术语',
+  },
   'FrozenCarpaccio.name': ['shattered', 'items.food.frozencarpaccio.name'],
   'FrozenCarpaccio.invisible': ['shattered', 'items.food.frozencarpaccio.invis'],
   'FrozenCarpaccio.refresh': ['shattered', 'items.food.frozencarpaccio.refresh'],
@@ -28,4 +45,7 @@ export default {
     reason: '更高次序仓库里同一句英文用在别的东西上，不套用',
   },
   'Pasty.name': ['shattered', 'items.food.pasty.name'],
+  'FrozenCarpaccio.harden': ['shattered', 'items.food.frozencarpaccio.hard'],
+  'FrozenCarpaccio.info': ['shattered', 'items.food.frozencarpaccio.desc'],
+  'Pasty.info': ['remixed', 'Pasty_Info'],
 } satisfies TranslationSources<typeof en>;

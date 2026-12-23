@@ -10,10 +10,14 @@ export default {
     newSuper: '新しいスーパーバッジ: {badge}',
     new: '新しいバッジ: {badge}',
   },
+  GameQueries: {
+    itemGone: 'アイテムはもうない',
+  },
   Journal: {
     wellOfHealth: '回復の泉',
     wellOfAwareness: '知覚の泉',
     wellOfTransmutation: '変異の井戸',
+    sacrificialFire: '生贄の間',
     alchemy: '錬金釜',
     garden: '庭園',
     statue: '生ける彫像',
@@ -23,9 +27,11 @@ export default {
     imp: '野心家のインプ',
   },
   LevelChange: {
+    welcome: 'Pixel Dungeonの{depth}階へようこそ！',
+    welcomeBack: 'Pixel Dungeonの{depth}階へおかえりなさい！',
     nightMode: '夜のダンジョンはさらに危険なので、用心すること！',
     chasm: 'あなたの足音がダンジョンに響き渡る。',
-    water: 'あなたは水の撥ねる音を聞いた。',
+    water: '周りで水の跳ねる音がする。',
     grass: '植物の濃い匂いが漂っている。',
     secrets: 'この階は多くの秘密が隠されていそうな雰囲気だ。',
   },
