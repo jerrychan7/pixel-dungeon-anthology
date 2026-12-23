@@ -15,7 +15,7 @@ import {
   pixelLanguage,
 } from '../../../src/shared/pixel-font.ts';
 import type { AssetGenerator } from '../generated-assets/cache.ts';
-import { codeFiles } from '../generated-assets/code-files.ts';
+import { snapshotCode } from '../generated-assets/code-files.ts';
 import { defaultExport } from '../i18n/bundle.ts';
 import { i18nDirs } from '../i18n/tables.ts';
 import { missingProblems, planSubset, planSubsets, sizesFor, type Subset } from './subsets.ts';
@@ -24,7 +24,7 @@ import { sourceFile } from './vendor.ts';
 const ROOT = fileURLToPath(new URL('../../..', import.meta.url)).replace(/[/\\]$/, '');
 
 // 改了这两个文件或它们引用的任何文件，字体都可能变。工作线程的入口不经 import 引用，单独写上。
-const CODE = codeFiles(
+const CODE = snapshotCode(
   join(ROOT, 'scripts/lib/pixel-font/generator.ts'),
   join(ROOT, 'scripts/lib/pixel-font/worker.ts'),
 );
@@ -98,11 +98,8 @@ function sizeGenerator(language: PixelLanguage, size: PixelSize, root: string): 
     owns: (path) => path === file,
     // 没有这种语言的译文时不产出文件，网址清单里也不列。
     hashed: () => (translationFiles(language, root).length === 0 ? [] : [file]),
-    inputs: () => [
-      ...CODE,
-      ...sources.map((path) => join(root, path)),
-      ...translationFiles(language, root),
-    ],
+    inputs: () => [...sources.map((path) => join(root, path)), ...translationFiles(language, root)],
+    code: CODE,
     salt: `brotli ${process.versions['brotli']}`,
     generate: async () => {
       const texts = await translationTextsOf(language, root);

@@ -1,8 +1,18 @@
-import { mkdir, mkdtemp, readdir, readFile, rm, utimes, writeFile } from 'node:fs/promises';
+import {
+  mkdir,
+  mkdtemp,
+  readdir,
+  readFile,
+  rm,
+  symlink,
+  utimes,
+  writeFile,
+} from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
-import { type AssetGenerator, createAssetCache } from './cache.ts';
+import { type AssetGenerator, contentKey, createAssetCache } from './cache.ts';
+import { snapshotCode } from './code-files.ts';
 
 let root: string;
 let source: string;
@@ -59,4 +69,48 @@ test('中断留下的临时目录清掉，别的进程刚建的不动', async ()
   expect(left).toHaveLength(2);
   expect(left).toContain('.fresh');
   expect(left).not.toContain('.old');
+});
+
+test.each([
+  ['被截断', ''],
+  ['长度没变、内容坏了', 'x'],
+])('缓存里的文件%s时重新生成', async (_, broken) => {
+  const cache = join(root, 'cache');
+  const first = generator();
+  await createAssetCache(cache)(first);
+  await writeFile(join(cache, 'g', contentKey(first), 'files/out'), broken);
+  const second = generator();
+
+  const outputs = await createAssetCache(cache)(second);
+
+  expect(outputs.get('out')?.toString()).toBe('a');
+  expect(second.generate).toHaveBeenCalledOnce();
+  const third = generator();
+  await createAssetCache(cache)(third);
+  expect(third.generate).not.toHaveBeenCalled();
+});
+
+test('缓存键里的代码部分是载入时的内容', async () => {
+  const entry = join(root, 'code.ts');
+  await writeFile(entry, 'export const a = 1;');
+  const loaded = { ...generator(), code: snapshotCode(entry) };
+  const key = contentKey(loaded);
+
+  await writeFile(entry, 'export const a = 2;');
+
+  expect(contentKey(loaded)).toBe(key);
+  expect(contentKey({ ...loaded, code: snapshotCode(entry) })).not.toBe(key);
+});
+
+test('清理时条目已经被别的进程删掉，不算写不进', async () => {
+  const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+  const parent = join(root, 'cache/g');
+  await mkdir(parent, { recursive: true });
+  // 指向不存在位置的链接：列目录时看得到，取状态时是 ENOENT。
+  await symlink(join(root, 'nothing'), join(parent, '.gone'));
+
+  await createAssetCache(join(root, 'cache'))(generator());
+
+  expect(warn).not.toHaveBeenCalled();
+  warn.mockRestore();
 });

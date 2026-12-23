@@ -20,7 +20,7 @@
 
 每一种产物由一个生成器给出，接口是 [AssetGenerator](/scripts/lib/generated-assets/cache.ts#AssetGenerator)：归它的部署路径、决定产物的全部文件、生成函数。[generated-assets.plugin.ts](/scripts/generated-assets.plugin.ts) 把生成器接到 vite 上：开发服务器第一次收到请求时生成，打包时写进 `dist/`。新增一种产物，写一个生成器，在 `vite.config.ts` 里登记。
 
-生成结果记在 `node_modules/.cache/generated-assets/<名字>/`，键是生成器的 `salt` 和 `inputs` 里每个文件内容的 sha256。源素材和生成代码都没变时直接读缓存。`inputs` 里的代码不手写清单，用 [codeFiles](/scripts/lib/generated-assets/code-files.ts#codeFiles) 沿 import 找；不经 import 引用的文件（例如工作线程的入口）要单独写上。生成途中源文件又改了，结果不记；缓存目录写不进时警告后照常继续。
+生成结果记在 `node_modules/.cache/generated-assets/<名字>/`，键是生成器的 `salt`、生成代码和 `inputs` 里每个源文件内容的 sha256。源素材和生成代码都没变时直接读缓存；缓存里每个文件的长度和 sha256 记在索引里，对不上就重新生成。代码的哈希在模块载入时用 [snapshotCode](/scripts/lib/generated-assets/code-files.ts#snapshotCode) 算一次，清单不手写，沿 import 找；不经 import 引用的文件（例如工作线程的入口）要单独写上。生成途中源文件又改了，结果不记；缓存目录写不进时警告后照常继续。
 
 ### 网址里的内容哈希
 

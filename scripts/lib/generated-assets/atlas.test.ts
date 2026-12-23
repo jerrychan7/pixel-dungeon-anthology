@@ -13,18 +13,23 @@ import { ORIGINAL_ASSETS, sourceFiles } from './original.ts';
 const noSharp = (): never => {
   throw new Error('载入不了');
 };
-const encoder = findEncoder();
+const found = findEncoder();
+const encoder = found instanceof Error ? null : found;
+const other = findEncoder(noSharp);
+// 体积上限是在这一版上量的，别的版本编出的大小不一定一样。
+const MEASURED = encoder?.id.startsWith('libwebp 1.6.0 ') === true;
 test.runIf(encoder === null)('说明跳过了什么', () => {
   console.log('跳过：sharp 和 cwebp 都没有，不测大图的生成。');
 });
 
-test('sharp 和 cwebp 都没有时报安装办法', async () => {
+test('sharp 和 cwebp 都没有时报安装办法和 sharp 的错误', async () => {
   const path = process.env['PATH'];
   process.env['PATH'] = '';
   try {
     const none = findEncoder(noSharp);
-    expect(none).toBeNull();
-    await expect(atlas(ORIGINAL_ASSETS, none).generate()).rejects.toThrow(INSTALL_HELP);
+    const generated = atlas(ORIGINAL_ASSETS, none).generate();
+    await expect(generated).rejects.toThrow(INSTALL_HELP);
+    await expect(generated).rejects.toThrow('载入不了');
   } finally {
     process.env['PATH'] = path;
   }
@@ -48,8 +53,11 @@ describe.skipIf(encoder === null)('生成的大图', () => {
     }
   });
 
-  test('归它的路径它认得，体积没有变大', () => {
+  test.runIf(MEASURED)('体积没有变大', () => {
     expect(webp.length).toBeLessThan(133_000);
+  });
+
+  test('归它的路径它认得', () => {
     expect(atlas().owns(`original-assets/${manifest.image}`)).toBe(true);
     expect(atlas().owns('original-assets/items.png')).toBe(false);
   });
@@ -67,11 +75,17 @@ describe.skipIf(encoder === null)('生成的大图', () => {
     }
   });
 
-  // 只在 sharp 和 cwebp 都有的机器上能比。
-  test.skipIf(findEncoder(noSharp) === null)('cwebp 那条路编出的字节相同', async () => {
-    const fallback = findEncoder(noSharp);
-    expect(fallback?.id).toBe(encoder?.id);
-    const outputs = await atlas(ORIGINAL_ASSETS, fallback).generate();
+  // 只在 sharp 和 cwebp 都有、用的是同一版 libwebp 的机器上能比。
+  test.skipIf(other instanceof Error)('cwebp 那条路编出的字节相同', async ({ skip }) => {
+    if (other instanceof Error) {
+      return;
+    }
+    if (other.id !== encoder?.id) {
+      const versions = `跳过：libwebp 版本不同，默认办法是 ${encoder?.id}，cwebp 是 ${other.id}。`;
+      console.log(versions);
+      skip(versions);
+    }
+    const outputs = await atlas(ORIGINAL_ASSETS, other).generate();
 
     expect(outputs.get(`original-assets/${manifest.image}`)).toEqual(webp);
   });

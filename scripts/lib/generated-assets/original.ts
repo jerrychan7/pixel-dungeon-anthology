@@ -7,7 +7,7 @@ import { FONT_SHEETS } from '../../../src/shared/bitmap-font.ts';
 import { ASSET_PATH } from '../../../src/ui/asset-path.ts';
 import { buildWoff2 } from '../bitmap-font/woff2.ts';
 import type { AssetGenerator } from './cache.ts';
-import { codeFiles } from './code-files.ts';
+import { snapshotCode } from './code-files.ts';
 
 /** 版本库里的源素材目录，见 assets/README.md。开发、测试、打包都从这里读。 */
 export const ORIGINAL_ASSETS = fileURLToPath(
@@ -22,7 +22,7 @@ export function sourceFiles(directory: string, extension: string): string[] {
 }
 
 // 改了这个文件或它引用的任何文件，字体都要重新生成。
-const FONT_CODE = codeFiles(fileURLToPath(new URL('./original.ts', import.meta.url)));
+const FONT_CODE = snapshotCode(fileURLToPath(new URL('./original.ts', import.meta.url)));
 
 /** 五个界面字体，由原版的字体图生成。 */
 export function uiFonts(directory = ORIGINAL_ASSETS): AssetGenerator {
@@ -33,7 +33,8 @@ export function uiFonts(directory = ORIGINAL_ASSETS): AssetGenerator {
     hashed: () => [...paths],
     salt: `brotli ${process.versions['brotli']}`,
     owns: (path) => paths.has(path),
-    inputs: () => [...sheets.map(({ name }) => join(directory, `${name}.png`)), ...FONT_CODE],
+    inputs: () => sheets.map(({ name }) => join(directory, `${name}.png`)),
+    code: FONT_CODE,
     generate: async () =>
       new Map(
         sheets.map((sheet) => [

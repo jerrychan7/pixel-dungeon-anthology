@@ -12,14 +12,14 @@ import type { RawImage } from '../../../src/shared/encode-png.ts';
 import { decodeWebp } from '../../../src/shared/webp.ts';
 import { ASSET_PATH } from '../../../src/ui/asset-path.ts';
 import type { AssetGenerator } from './cache.ts';
-import { codeFiles } from './code-files.ts';
+import { snapshotCode } from './code-files.ts';
 import { decodePng } from '../bitmap-font/png.ts';
-import { type Encoder, findEncoder, INSTALL_HELP } from './encoder.ts';
+import { type Encoder, findEncoder } from './encoder.ts';
 import { ORIGINAL_ASSETS, sourceFiles } from './original.ts';
 import { packImages } from './pack.ts';
 
 // 改了这个文件或它引用的任何文件，大图都要重新生成。
-const CODE = codeFiles(fileURLToPath(new URL('./atlas.ts', import.meta.url)));
+const CODE = snapshotCode(fileURLToPath(new URL('./atlas.ts', import.meta.url)));
 
 const sha256 = (data: Uint8Array): string => createHash('sha256').update(data).digest('hex');
 
@@ -37,7 +37,8 @@ export async function encodeAtlas(image: RawImage, encoder: Encoder): Promise<Bu
   return webp;
 }
 
-export function atlas(directory = ORIGINAL_ASSETS, encoder = findEncoder()): AssetGenerator {
+export function atlas(directory = ORIGINAL_ASSETS, found = findEncoder()): AssetGenerator {
+  const encoder = found instanceof Error ? null : found;
   const names = (): string[] => sourceFiles(directory, '.png');
   const manifestPath = `${ASSET_PATH}${ATLAS_MANIFEST}`;
   return {
@@ -48,17 +49,18 @@ export function atlas(directory = ORIGINAL_ASSETS, encoder = findEncoder()): Ass
     owns: (path) =>
       path === manifestPath ||
       (path.startsWith(ASSET_PATH) && ATLAS_IMAGE.test(path.slice(ASSET_PATH.length))),
-    inputs: () => [...names().map((name) => join(directory, name)), ...CODE],
+    inputs: () => names().map((name) => join(directory, name)),
+    code: CODE,
     generate: async () => {
-      if (encoder === null) {
-        throw new Error(INSTALL_HELP);
+      if (found instanceof Error) {
+        throw found;
       }
       const images = new Map<string, RawImage>();
       for (const name of names()) {
         images.set(name, decodePng(readFileSync(join(directory, name))));
       }
       const { image, rects } = packImages(images);
-      const webp = await encodeAtlas(image, encoder);
+      const webp = await encodeAtlas(image, found);
       const file = `atlas-${sha256(webp).slice(0, 16)}.webp`;
       const manifest: AtlasManifest = {
         image: file,

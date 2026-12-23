@@ -324,7 +324,6 @@ test('图太矮时抛错', () => {
   expect(() => buildWoff2(fontPng(8), FONT_SHEETS.font3x)).toThrow('22');
 });
 
-// 没有按 README 准备原版仓库时跳过。
 describe('原版的字体图', () => {
   test.each(SHEETS)('$name 和原图逐像素一致', (sheet) => {
     const png = readFileSync(`${ASSETS}${sheet.name}.png`);

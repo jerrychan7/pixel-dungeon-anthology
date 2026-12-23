@@ -18,7 +18,7 @@ const CWEBP_OPTIONS = ['-lossless', '-exact', '-m', '6', '-q', '100'];
 
 export const INSTALL_HELP = [
   '拼不出游戏图片的大图：npm 依赖 sharp 载入不了（这个平台没有它的预编译包时就是这样），也找不到 cwebp。',
-  '装 libwebp 的命令行工具后重试：',
+  '装 libwebp 的命令行工具，再重新打包；开发服务器只在启动时找一次，要重启 pnpm dev：',
   '  macOS：brew install webp',
   '  Debian、Ubuntu：sudo apt install webp',
   '  Fedora：sudo dnf install libwebp-tools',
@@ -37,14 +37,14 @@ const idOf = (version: string): string => `libwebp ${version} ${CWEBP_OPTIONS.jo
 
 type Sharp = typeof import('sharp').default;
 
-function sharpEncoder(load: () => unknown): Encoder | null {
+function sharpEncoder(load: () => unknown): Encoder | Error {
   let sharp: Sharp;
   try {
     // load 默认是 require('sharp')，拿到的就是这个类型。
     // oxlint-disable-next-line typescript/no-unsafe-type-assertion
     sharp = load() as Sharp;
-  } catch {
-    return null;
+  } catch (error) {
+    return error instanceof Error ? error : new Error(String(error));
   }
   return {
     id: idOf(sharp.versions.webp ?? ''),
@@ -79,7 +79,17 @@ function cwebpEncoder(): Encoder | null {
   }
 }
 
-/** 这台机器能用的编码办法，两样都没有时是 null。loadSharp 在测试里换掉。 */
-export function findEncoder(loadSharp: () => unknown = () => require('sharp')): Encoder | null {
-  return sharpEncoder(loadSharp) ?? cwebpEncoder();
+/**
+ * 这台机器能用的编码办法。两样都没有时返回一个错误，内容是安装办法和 sharp 载入失败的原因。
+ * loadSharp 在测试里换掉。
+ */
+export function findEncoder(loadSharp: () => unknown = () => require('sharp')): Encoder | Error {
+  const sharp = sharpEncoder(loadSharp);
+  if (!(sharp instanceof Error)) {
+    return sharp;
+  }
+  return (
+    cwebpEncoder() ??
+    new Error(`${INSTALL_HELP}\nsharp 载入失败的原因：${sharp.message}`, { cause: sharp })
+  );
 }

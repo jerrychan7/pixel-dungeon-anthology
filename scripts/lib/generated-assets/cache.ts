@@ -13,8 +13,8 @@ import {
   statSync,
   writeFileSync,
 } from 'node:fs';
-import { dirname, join, relative } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+import { type CodeSnapshot, hashFiles } from './code-files.ts';
 
 export interface AssetGenerator {
   /** 缓存的子目录名。只用字母、数字和连字符。 */
@@ -26,8 +26,10 @@ export interface AssetGenerator {
    * 不用生成就能列出来。
    */
   readonly hashed?: () => readonly string[];
-  /** 决定产物的全部文件的绝对路径：源素材和生成它的代码。有一个变了就重新生成。 */
+  /** 决定产物的源素材的绝对路径。有一个变了就重新生成。 */
   readonly inputs: () => readonly string[];
+  /** 生成它的代码，用 snapshotCode 在模块载入时取。 */
+  readonly code?: CodeSnapshot;
   /** 文件以外还影响产物的东西，例如编码库的版本号。 */
   readonly salt?: string;
   /** 键是部署路径，每个都要能通过 owns。 */
@@ -41,15 +43,10 @@ export type Outputs = ReadonlyMap<string, Buffer>;
 /** 缓存里记录有哪些产物的文件。最后写它，有它才算写完整了。 */
 const INDEX = 'index.json';
 
-const ROOT = fileURLToPath(new URL('../../..', import.meta.url));
-
-/** 由 salt 和每个输入文件的内容算出，和项目放在机器上的哪个目录无关。 */
-export function contentKey({ inputs, salt = '' }: AssetGenerator): string {
-  const hash = createHash('sha256').update(salt);
-  for (const path of inputs().toSorted()) {
-    const content = readFileSync(path);
-    hash.update(`\0${relative(ROOT, path)}\0${content.length}\0`).update(content);
-  }
+/** 由 salt、代码的哈希和每个输入文件的内容算出，和项目放在机器上的哪个目录无关。 */
+export function contentKey({ inputs, code, salt = '' }: AssetGenerator): string {
+  const hash = createHash('sha256').update(`${salt}\0${code?.digest ?? ''}`);
+  hashFiles(hash, inputs());
   return hash.digest('hex').slice(0, 32);
 }
 
@@ -63,15 +60,48 @@ function stamp({ inputs }: AssetGenerator): string {
     .join('\n');
 }
 
+/** 缓存索引里的一项。长度和哈希用来认出断电或截断以后留下的坏文件。 */
+interface Stored {
+  readonly path: string;
+  readonly bytes: number;
+  readonly sha256: string;
+}
+
+const describe = (path: string, content: Buffer): Stored => ({
+  path,
+  bytes: content.length,
+  sha256: createHash('sha256').update(content).digest('hex'),
+});
+
+function isStored(value: unknown): value is Stored {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    'path' in value &&
+    typeof value.path === 'string' &&
+    'bytes' in value &&
+    typeof value.bytes === 'number' &&
+    'sha256' in value &&
+    typeof value.sha256 === 'string'
+  );
+}
+
 function readStored(directory: string): Outputs | null {
   try {
-    const paths: unknown = JSON.parse(readFileSync(join(directory, INDEX), 'utf8'));
-    if (!Array.isArray(paths)) {
+    const index: unknown = JSON.parse(readFileSync(join(directory, INDEX), 'utf8'));
+    if (!Array.isArray(index) || !index.every(isStored)) {
       return null;
     }
-    return new Map(
-      paths.map((path) => [String(path), readFileSync(join(directory, 'files', String(path)))]),
-    );
+    const outputs = new Map<string, Buffer>();
+    for (const { path, bytes, sha256 } of index) {
+      const content = readFileSync(join(directory, 'files', path));
+      const actual = describe(path, content);
+      if (actual.bytes !== bytes || actual.sha256 !== sha256) {
+        return null;
+      }
+      outputs.set(path, content);
+    }
+    return outputs;
   } catch {
     // 没有缓存，或者缓存不完整：重新生成。
     return null;
@@ -91,7 +121,8 @@ function store(parent: string, key: string, outputs: Outputs): void {
       mkdirSync(dirname(file), { recursive: true });
       writeFileSync(file, content);
     }
-    writeFileSync(join(temporary, INDEX), JSON.stringify([...outputs.keys()]));
+    const index = Array.from(outputs, ([path, content]) => describe(path, content));
+    writeFileSync(join(temporary, INDEX), JSON.stringify(index));
     rmSync(join(parent, key), { recursive: true, force: true });
     try {
       renameSync(temporary, join(parent, key));
@@ -103,7 +134,15 @@ function store(parent: string, key: string, outputs: Outputs): void {
     }
     for (const name of readdirSync(parent)) {
       const path = join(parent, name);
-      const inUse = name.startsWith('.') && Date.now() - statSync(path).mtimeMs < ABANDONED_MS;
+      let inUse = false;
+      if (name.startsWith('.')) {
+        // 另一个进程可能刚把它的临时目录改名或删掉。
+        const found = statSync(path, { throwIfNoEntry: false });
+        if (found === undefined) {
+          continue;
+        }
+        inUse = Date.now() - found.mtimeMs < ABANDONED_MS;
+      }
       if (name !== key && !inUse) {
         rmSync(path, { recursive: true, force: true });
       }
