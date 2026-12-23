@@ -3,7 +3,7 @@
 import { globSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
-import { startVitest } from 'vitest/node';
+import { createVitest } from 'vitest/node';
 import { classify, type Measured } from './lib/test-coverage/classify.ts';
 import { readSource } from './lib/test-coverage/functions.ts';
 import { decodeMappings } from './lib/test-coverage/positions.ts';
@@ -20,14 +20,23 @@ const coverage = readJson<CoverageFile>('porting.ignore/coverage.json');
 
 const directory = mkdtempSync(join(tmpdir(), 'pd-coverage-'));
 process.env['PD_COVERAGE_DIR'] = directory;
-const vitest = await startVitest(['src/'], {
-  watch: false,
-  reporters: ['dot'],
-  setupFiles: [resolve('scripts/lib/test-coverage/setup.ts')],
-});
+// 不用 startVitest：它跑完就关掉了服务器，下面还要用它重新转换源文件。
+const vitest = await createVitest({ watch: false, reporters: ['dot'] });
+await vitest.start(['src/']);
+const project = vitest.projects[0];
+if (project === undefined) {
+  throw new Error('Vitest 没有建出任何项目。');
+}
 // 同一个源文件在各个测试进程里转换出的代码相同，按转换代码归并执行过的区间，再换算回源文件。
 const merged = new Map<string, { file: string; code: string; painted: Uint8Array }>();
-for (const name of globSync('*.json', { cwd: directory }))
+const results = globSync('*.json', { cwd: directory });
+// 一份都没有说明量覆盖的 setupFiles 没有挂上，照样算下去会把全部方法报成没执行过。
+if (results.length === 0) {
+  throw new Error(
+    '没有收到任何覆盖数据，检查 scripts/lib/test-projects.ts 有没有挂上 setupFiles。',
+  );
+}
+for (const name of results)
   for (const entry of readJson<FileHits[]>(join(directory, name))) {
     const key = `${entry.file} ${entry.code}`;
     let found = merged.get(key);
@@ -42,7 +51,7 @@ for (const name of globSync('*.json', { cwd: directory }))
 const mapped = new Map<string, Set<number>>();
 const hit = new Map<string, Set<number>>();
 for (const { file, code, painted } of merged.values()) {
-  const transformed = await vitest.vite.environments.ssr.transformRequest(resolve(file));
+  const transformed = await project.vite.environments.ssr.transformRequest(resolve(file));
   const offset = transformed ? code.indexOf(transformed.code) : -1;
   if (!transformed || offset < 0 || !transformed.map || !('mappings' in transformed.map))
     throw new Error(`${file} 执行的代码和 vite 转换结果对不上`);

@@ -6,6 +6,7 @@ import { spawnSync } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
 import { transformWithOxc, type Plugin } from 'vite';
 import projectConfig from '../../../vite.config.ts';
+import { testProjects } from '../test-projects.ts';
 import { applyMutation, mutationProblem, parseMutations } from './mutations.ts';
 
 /**
@@ -55,5 +56,14 @@ export default {
   // 排在最前面。项目的插件里也有 enforce 是 pre 的，同一级按数组里的先后执行。
   plugins: [plugin, ...(projectConfig.plugins ?? [])],
   // Vitest 默认把转换过的源码缓存在磁盘上，缓存只看文件内容和配置，不知道环境变量变了；不关掉就会用到没改过的旧结果。
-  test: { ...projectConfig.test, fsModuleCache: false },
+  // 有的项目自己打开了缓存，逐个项目关掉。
+  test: {
+    ...projectConfig.test,
+    fsModuleCache: false,
+    // host.ts 用 createVitest 启动，它不设 VITEST，这里自己传。
+    projects: (await testProjects({ ...process.env, VITEST: 'true' })).map((project) => ({
+      ...project,
+      test: { ...project.test, fsModuleCache: false },
+    })),
+  },
 };

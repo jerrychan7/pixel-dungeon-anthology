@@ -10,59 +10,9 @@ import { looseSounds, soundPack } from './scripts/lib/generated-assets/audio.ts'
 import { uiFonts } from './scripts/lib/generated-assets/original.ts';
 import { publishLicenses } from './scripts/licenses.plugin.ts';
 import { PIXEL_LANGUAGES, pixelFontGenerators } from './scripts/lib/pixel-font/generator.ts';
-import { uiTestsUnavailable } from './scripts/lib/ui-test-engines.ts';
-import { sizeName, type Viewport, VIEWPORTS } from './src/ui/testing/viewports.ts';
+import { testProjects } from './scripts/lib/test-projects.ts';
 
-// 只有跑测试时才需要知道界面测试能不能跑；开发服务器和打包不载入那两个引擎。
-const uiSkipped = process.env['VITEST'] !== undefined ? await uiTestsUnavailable() : null;
-// Vitest 给每个项目再读一遍这份配置，用环境变量记下已经打印过。
-if (uiSkipped !== null && process.env['UI_TESTS_SKIP_SHOWN'] === undefined) {
-  process.env['UI_TESTS_SKIP_SHOWN'] = '1';
-  console.warn(uiSkipped);
-}
-
-// Vitest 把不带路径的环境名当成 vitest-environment-<名字>，这两个包自带的环境要给文件路径。
-// 只在引擎装得上时调用。
-const environmentFile = (name: string) => fileURLToPath(import.meta.resolve(name));
-
-// 在模拟的页面里跑的两组界面测试，做法见 docs/conventions/ui-testing.md。
-const uiProject = (name: string, engine: 'ui' | 'font', include: string[], size?: Viewport) => ({
-  extends: true as const,
-  test: {
-    name,
-    // 不写的话样式是空的，位置全都不对。
-    css: true,
-    // 这些项目各自要转换同一批几百个模块，缓存到磁盘上，第二次起省掉大半时间。
-    fsModuleCache: true,
-    include,
-    ...(size === undefined ? {} : { provide: { viewport: size } }),
-    ...(engine === 'ui'
-      ? {
-          // 查版面：位置、大小、遮挡、滚动条。
-          environment: environmentFile('@native-dom/vitest'),
-          environmentOptions: { nativeDom: { layout: true } },
-        }
-      : {
-          // 查文字放不放得下：这个引擎载入项目自己的字体。它的窗口大小只能在这里定。
-          environment: environmentFile('chamdom/vitest'),
-          environmentOptions: {
-            chamdom: size === undefined ? {} : { width: size.width, height: size.height },
-          },
-          globalSetup: ['src/ui/testing/real-fonts-setup.ts'],
-        }),
-  },
-});
-
-const uiProjects = () => [
-  uiProject('ui', 'ui', ['src/**/*.ui.test.tsx']),
-  // 查字的单个测试在最小的手机屏幕上跑。
-  uiProject('font', 'font', ['src/**/*.font.test.tsx'], VIEWPORTS[0]),
-  // 扫全部页面和窗口。每种屏幕一个项目，它们同时跑。
-  ...VIEWPORTS.flatMap((size) => [
-    uiProject(`layout ${sizeName(size)}`, 'ui', ['src/ui/testing/layout.sweep.tsx'], size),
-    uiProject(`text ${sizeName(size)}`, 'font', ['src/ui/testing/text.sweep.tsx'], size),
-  ]),
-];
+const projects = await testProjects();
 
 export default defineConfig({
   // 界面用 Solid 2 写，代码里嵌的页面结构由这个插件在构建时转换。
@@ -107,18 +57,7 @@ export default defineConfig({
     target: 'es2024',
   },
   test: {
-    projects: [
-      {
-        // 测试默认在 Node 里跑，不开浏览器环境。
-        extends: true,
-        test: {
-          name: 'node',
-          environment: 'node',
-          include: ['src/**/*.test.ts', 'scripts/**/*.test.ts'],
-        },
-      },
-      ...(uiSkipped === null ? uiProjects() : []),
-    ],
+    projects,
     // 每个测试文件用自己的一份模块。规则代码把一局的状态放在类的静态字段里，
     // 几个测试文件共用一份模块时，前一个文件改过的状态会带到后一个。这也是默认值，写出来是为了不让人关掉。
     isolate: true,
