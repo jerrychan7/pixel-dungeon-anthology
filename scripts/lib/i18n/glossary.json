@@ -18,7 +18,9 @@
         "cs": ["vrah"],
         "sv": ["lönnmördare"],
         "be": ["забойца"],
-        "eo": ["kaŝmortigisto"]
+        "eo": ["kaŝmortigisto"],
+        "pl": ["skrytobójca"],
+        "uk": ["вбивця"]
       }
     },
     {
@@ -39,7 +41,9 @@
         "cs": ["batoh"],
         "sv": ["ryggsäck"],
         "be": ["заплечнік"],
-        "eo": ["dorsosako"]
+        "eo": ["dorsosako"],
+        "pl": ["plecak"],
+        "uk": ["рюкзак"]
       },
       "sentences": false
     },
@@ -61,7 +65,9 @@
         "cs": ["bojový mág"],
         "sv": ["stridsmagiker"],
         "be": ["баявы маг"],
-        "eo": ["batalmagiisto"]
+        "eo": ["batalmagiisto"],
+        "pl": ["mag bojowy"],
+        "uk": ["бойовий маг"]
       }
     },
     {
@@ -82,7 +88,9 @@
         "cs": ["berserkr"],
         "sv": ["bärsärk"],
         "be": ["берсерк"],
-        "eo": ["berserko"]
+        "eo": ["berserko"],
+        "pl": ["berserk"],
+        "uk": ["берсерк"]
       },
       "from": {
         "fr": "自译"
@@ -106,7 +114,9 @@
         "cs": ["běžec"],
         "sv": ["frilöpare"],
         "be": ["валацуга"],
-        "eo": ["sprintisto"]
+        "eo": ["sprintisto"],
+        "pl": ["sprinter"],
+        "uk": ["бігун"]
       },
       "from": {
         "ja": "自译"
@@ -130,7 +140,9 @@
         "cs": ["gladiátor"],
         "sv": ["gladiator"],
         "be": ["гладыятар"],
-        "eo": ["gladiatoro"]
+        "eo": ["gladiatoro"],
+        "pl": ["gladiator"],
+        "uk": ["гладіатор"]
       }
     },
     {
@@ -151,7 +163,9 @@
         "cs": ["lovkyně"],
         "sv": ["jägare"],
         "be": ["паляўнічая"],
-        "eo": ["ĉasistino"]
+        "eo": ["ĉasistino"],
+        "pl": ["łowczyni"],
+        "uk": ["мисливиця"]
       },
       "note": "四个职业之一"
     },
@@ -172,7 +186,9 @@
         "cs": ["mág"],
         "sv": ["magiker"],
         "be": ["маг"],
-        "eo": ["magiisto"]
+        "eo": ["magiisto"],
+        "pl": ["mag"],
+        "uk": ["маг"]
       },
       "note": "四个职业之一"
     },
@@ -194,7 +210,9 @@
         "cs": ["zloděj"],
         "sv": ["skurk"],
         "be": ["разбойнік"],
-        "eo": ["fripono"]
+        "eo": ["fripono"],
+        "pl": ["łotrzyk", "łotrzykowie"],
+        "uk": ["розбійник"]
       },
       "note": "四个职业之一"
     },
@@ -216,7 +234,9 @@
         "cs": ["střelkyně"],
         "sv": ["krypskytt"],
         "be": ["снайпер"],
-        "eo": ["celpafist"]
+        "eo": ["celpafist"],
+        "pl": ["strzelczyni"],
+        "uk": ["снайпер"]
       }
     },
     {
@@ -237,7 +257,9 @@
         "cs": ["strážkyně"],
         "sv": ["väktare"],
         "be": ["захавальніца"],
-        "eo": ["gardistino"]
+        "eo": ["gardistino"],
+        "pl": ["strażniczka"],
+        "uk": ["ліснича"]
       }
     },
     {
@@ -258,7 +280,9 @@
         "cs": ["černokněžník"],
         "sv": ["häxmästare"],
         "be": ["вядзьмак"],
-        "eo": ["sorĉisto"]
+        "eo": ["sorĉisto"],
+        "pl": ["czarnoksiężnik"],
+        "uk": ["чорнокнижник"]
       }
     },
     {
@@ -279,7 +303,9 @@
         "cs": ["válečník"],
         "sv": ["krigare"],
         "be": ["ваяр"],
-        "eo": ["batalisto"]
+        "eo": ["batalisto"],
+        "pl": ["wojownik"],
+        "uk": ["воїн"]
       },
       "note": "四个职业之一"
     },
@@ -301,7 +327,9 @@
         "cs": ["přesnost"],
         "sv": ["noggrannhet", "träffsäkerhet"],
         "be": ["дакладнасць"],
-        "eo": ["precizo"]
+        "eo": ["precizo"],
+        "pl": ["celność"],
+        "uk": ["влучність"]
       }
     },
     {
@@ -324,7 +352,9 @@
         "cs": ["zbroj"],
         "sv": ["rustning"],
         "be": ["даспех"],
-        "eo": ["defendaĵo", "kiraso"]
+        "eo": ["defendaĵo", "kiraso"],
+        "pl": ["zbroja", "pancerz"],
+        "uk": ["обладунок"]
       },
       "except": [
         {
@@ -354,7 +384,9 @@
         "cs": ["odznak"],
         "sv": ["emblem"],
         "be": ["медаль"],
-        "eo": ["ordeno"]
+        "eo": ["ordeno"],
+        "pl": ["odznaka"],
+        "uk": ["відзнака"]
       },
       "except": [
         {
@@ -389,7 +421,9 @@
         "cs": ["boss"],
         "sv": ["boss"],
         "be": ["бос"],
-        "eo": ["ĉefmonstro"]
+        "eo": ["ĉefmonstro"],
+        "pl": ["boss"],
+        "uk": ["бос"]
       }
     },
     {
@@ -410,7 +444,9 @@
         "cs": ["rozbitá", "rozbitý"],
         "sv": ["sönder", "trasig"],
         "be": ["зламаны", "зламаная"],
-        "eo": ["rompita", "rompiĝ"]
+        "eo": ["rompita", "rompiĝ"],
+        "pl": ["zepsuty"],
+        "uk": ["зламаний"]
       },
       "except": [
         {
@@ -465,7 +501,9 @@
         "cs": ["úroveň"],
         "sv": ["nivå"],
         "be": ["узровень"],
-        "eo": ["nivelo"]
+        "eo": ["nivelo"],
+        "pl": ["poziom"],
+        "uk": ["рівень"]
       },
       "from": {
         "de": "自译"
@@ -491,7 +529,9 @@
         "cs": ["kletba", "prokletí"],
         "sv": ["förbannelse"],
         "be": ["праклён"],
-        "eo": ["malben"]
+        "eo": ["malben"],
+        "pl": ["klątwa"],
+        "uk": ["прокляття"]
       }
     },
     {
@@ -514,7 +554,9 @@
         "cs": ["poškození"],
         "sv": ["skada"],
         "be": ["шкода"],
-        "eo": ["damaĝ"]
+        "eo": ["damaĝ"],
+        "pl": ["obrażenia"],
+        "uk": ["шкода"]
       }
     },
     {
@@ -537,7 +579,9 @@
         "cs": ["podlaží"],
         "sv": ["våning", "djup"],
         "be": ["паверх"],
-        "eo": ["keletaĝ"]
+        "eo": ["keletaĝ"],
+        "pl": ["piętro"],
+        "uk": ["поверх"]
       }
     },
     {
@@ -560,7 +604,9 @@
         "cs": ["kobka"],
         "sv": ["fängelsehåla"],
         "be": ["падзямелле", "падзямелля", "падзямеллі"],
-        "eo": ["labirint", "subteraĵ"]
+        "eo": ["labirint", "subteraĵ"],
+        "pl": ["lochy", "loch"],
+        "uk": ["підземелля"]
       },
       "except": [
         {
@@ -660,7 +706,9 @@
         "cs": ["očarování", "očarovat"],
         "sv": ["förtrollning", "förtrolla"],
         "be": ["зачараванне"],
-        "eo": ["ensorĉ", "sorĉ"]
+        "eo": ["ensorĉ", "sorĉ"],
+        "pl": ["zaklinać", "zaklęcie"],
+        "uk": ["зачарувати", "чари"]
       },
       "except": [
         {
@@ -745,7 +793,9 @@
         "cs": ["vybavit", "nasadit"],
         "sv": ["utrusta", "använda"],
         "be": ["надзець"],
-        "eo": ["surmet"]
+        "eo": ["surmet"],
+        "pl": ["załóż"],
+        "uk": ["надягти"]
       },
       "except": [
         {
@@ -808,7 +858,9 @@
         "cs": ["vyhýbání", "úhyb"],
         "sv": ["undvikande", "undvika"],
         "be": ["ухіленне"],
-        "eo": ["evit"]
+        "eo": ["evit"],
+        "pl": ["unik"],
+        "uk": ["ухиляння"]
       }
     },
     {
@@ -831,7 +883,9 @@
         "cs": ["zkušenosti"],
         "sv": ["erfarenhet"],
         "be": ["досвед"],
-        "eo": ["spert"]
+        "eo": ["spert"],
+        "pl": ["doświadczenie"],
+        "uk": ["досвід"]
       }
     },
     {
@@ -854,7 +908,9 @@
         "cs": ["runa"],
         "sv": ["glyf"],
         "be": ["руна"],
-        "eo": ["gliflo", "skribaĵo"]
+        "eo": ["gliflo", "skribaĵo"],
+        "pl": ["glif"],
+        "uk": ["руна"]
       }
     },
     {
@@ -877,7 +933,9 @@
         "cs": ["zdraví"],
         "sv": ["hälsa"],
         "be": ["здароўе"],
-        "eo": ["sano"]
+        "eo": ["sano"],
+        "pl": ["zdrowie"],
+        "uk": ["здоров'я"]
       },
       "except": [
         {
@@ -912,7 +970,9 @@
         "cs": ["hlad"],
         "sv": ["hunger"],
         "be": ["голад"],
-        "eo": ["malsat"]
+        "eo": ["malsat"],
+        "pl": ["głód"],
+        "uk": ["голод"]
       }
     },
     {
@@ -935,7 +995,9 @@
         "cs": ["identifikovat", "identifikace"],
         "sv": ["identifiera", "identifiering"],
         "be": ["апазнаць"],
-        "eo": ["identig"]
+        "eo": ["identig"],
+        "pl": ["zidentyfikować"],
+        "uk": ["розпізнати"]
       },
       "except": [
         {
@@ -970,7 +1032,9 @@
         "cs": ["klíč"],
         "sv": ["nyckel"],
         "be": ["ключ"],
-        "eo": ["ŝlosil"]
+        "eo": ["ŝlosil"],
+        "pl": ["klucz"],
+        "uk": ["ключ"]
       }
     },
     {
@@ -993,7 +1057,9 @@
         "cs": ["nepřítel"],
         "sv": ["monster"],
         "be": ["монстр"],
-        "eo": ["monstr"]
+        "eo": ["monstr"],
+        "pl": ["potwór"],
+        "uk": ["монстр"]
       }
     },
     {
@@ -1016,7 +1082,9 @@
         "cs": ["lektvar"],
         "sv": ["dryck"],
         "be": ["зелле", "зеллі", "зелляў"],
-        "eo": ["eliksir"]
+        "eo": ["eliksir"],
+        "pl": ["mikstura"],
+        "uk": ["зілля"]
       }
     },
     {
@@ -1039,7 +1107,9 @@
         "cs": ["prsten"],
         "sv": ["ring"],
         "be": ["пярсцёнак", "пярсцёнкі", "пярсцёнка"],
-        "eo": ["ringo"]
+        "eo": ["ringo"],
+        "pl": ["pierścień"],
+        "uk": ["перстень"]
       },
       "from": {
         "ja": "自译"
@@ -1065,7 +1135,9 @@
         "cs": ["svitek"],
         "sv": ["skriftrulle"],
         "be": ["скрутак", "скруткі", "скрутка"],
-        "eo": ["skribrulaĵ"]
+        "eo": ["skribrulaĵ"],
+        "pl": ["zwój"],
+        "uk": ["сувій"]
       },
       "from": {
         "ja": "自译"
@@ -1098,7 +1170,9 @@
         "cs": ["semínko"],
         "sv": ["frö"],
         "be": ["насенне"],
-        "eo": ["semo"]
+        "eo": ["semo"],
+        "pl": ["nasiono"],
+        "uk": ["насіння"]
       },
       "except": [
         {
@@ -1128,7 +1202,9 @@
         "cs": ["síla"],
         "sv": ["styrka"],
         "be": ["сіла"],
-        "eo": ["povo"]
+        "eo": ["povo"],
+        "pl": ["siła"],
+        "uk": ["сила"]
       },
       "except": [
         {
@@ -1163,7 +1239,9 @@
         "cs": ["past"],
         "sv": ["fälla"],
         "be": ["пастка"],
-        "eo": ["kaptil"]
+        "eo": ["kaptil"],
+        "pl": ["pułapka"],
+        "uk": ["пастка"]
       }
     },
     {
@@ -1186,7 +1264,9 @@
         "cs": ["vylepšení", "vylepšit"],
         "sv": ["uppgradering", "uppgradera"],
         "be": ["палепшыць", "паляпшэнне"],
-        "eo": ["plibonig"]
+        "eo": ["plibonig"],
+        "pl": ["ulepszenie"],
+        "uk": ["покращення"]
       }
     },
     {
@@ -1209,7 +1289,9 @@
         "cs": ["hůlka"],
         "sv": ["trollstav"],
         "be": ["палачка", "палачкі"],
-        "eo": ["vergo"]
+        "eo": ["vergo"],
+        "pl": ["różdżka"],
+        "uk": ["паличка"]
       }
     },
     {
@@ -1232,7 +1314,9 @@
         "cs": ["zbraň"],
         "sv": ["vapen"],
         "be": ["зброя"],
-        "eo": ["armil"]
+        "eo": ["armil"],
+        "pl": ["broń"],
+        "uk": ["зброя"]
       },
       "except": [
         {
@@ -1260,7 +1344,9 @@
         "cs": ["Amulet Yendoru"],
         "sv": ["Yendors amulett"],
         "be": ["Кудмень Эндора"],
-        "eo": ["amuleto de Jendor’"]
+        "eo": ["amuleto de Jendor’"],
+        "pl": ["Amulet Yendoru"],
+        "uk": ["Амулет Єндера"]
       },
       "replaces": {
         "zh-Hans": ["Yendor护身符"],
@@ -1285,7 +1371,9 @@
         "cs": ["Ankh"],
         "sv": ["ankh"],
         "be": ["анх"],
-        "eo": ["anĥo"]
+        "eo": ["anĥo"],
+        "pl": ["ankh"],
+        "uk": ["анх"]
       },
       "replaces": {
         "zh-Hans": ["复活十字架", "十字架"]
@@ -1309,7 +1397,9 @@
         "cs": ["sada na úpravu zbroje"],
         "sv": ["rustningssats"],
         "be": ["набор для даспеху"],
-        "eo": ["ilaro por defendaĵo"]
+        "eo": ["ilaro por defendaĵo"],
+        "pl": ["zestaw narzędzi płatnerskich"],
+        "uk": ["набір зброяра"]
       }
     },
     {
@@ -1330,7 +1420,9 @@
         "cs": ["Bojová sekera"],
         "sv": ["stridsyxa"],
         "be": ["баявая сякера"],
-        "eo": ["batalhakilo"]
+        "eo": ["batalhakilo"],
+        "pl": ["topór bojowy"],
+        "uk": ["бойова сокира"]
       }
     },
     {
@@ -1351,7 +1443,9 @@
         "cs": ["Bomba"],
         "sv": ["bomb"],
         "be": ["бомба"],
-        "eo": ["bombo"]
+        "eo": ["bombo"],
+        "pl": ["bomba"],
+        "uk": ["бомба"]
       },
       "sentences": false
     },
@@ -1372,7 +1466,9 @@
         "cs": ["Bumerang"],
         "sv": ["bumerang"],
         "be": ["бумеранг"],
-        "eo": ["bumerango"]
+        "eo": ["bumerango"],
+        "pl": ["bumerang"],
+        "uk": ["бумеранг"]
       },
       "replaces": {
         "zh-Hans": ["回力镖"]
@@ -1396,7 +1492,9 @@
         "cs": ["Propečené maso"],
         "sv": ["charkgrillat kött"],
         "be": ["прасмажанае мяса"],
-        "eo": ["rostita viando"]
+        "eo": ["rostita viando"],
+        "pl": ["grillowane mięso"],
+        "uk": ["смажене м'ясо"]
       }
     },
     {
@@ -1417,7 +1515,9 @@
         "cs": ["Látková zbroj"],
         "sv": ["tygrustning"],
         "be": ["тканы даспех"],
-        "eo": ["ŝtofa defendaĵo"]
+        "eo": ["ŝtofa defendaĵo"],
+        "pl": ["płócienna zbroja"],
+        "uk": ["тканинний обладунок"]
       },
       "except": [
         {
@@ -1445,7 +1545,9 @@
         "cs": ["Mrtvolný prach"],
         "sv": ["likdamm"],
         "be": ["прах мерцвяка"],
-        "eo": ["kadavra pulvoro", "pulvoro kadavra"]
+        "eo": ["kadavra pulvoro", "pulvoro kadavra"],
+        "pl": ["trupi pył"],
+        "uk": ["трупний пил"]
       }
     },
     {
@@ -1466,7 +1568,9 @@
         "cs": ["šipka s kurare"],
         "sv": ["curarepil"],
         "be": ["дроцік з курарэ"],
-        "eo": ["kurara sageto"]
+        "eo": ["kurara sageto"],
+        "pl": ["strzałka z kurarą"],
+        "uk": ["дротик з кураре"]
       }
     },
     {
@@ -1487,7 +1591,9 @@
         "cs": ["Dýka"],
         "sv": ["dolk"],
         "be": ["кінжал"],
-        "eo": ["ponardo"]
+        "eo": ["ponardo"],
+        "pl": ["sztylet"],
+        "uk": ["кинджал"]
       }
     },
     {
@@ -1508,7 +1614,9 @@
         "cs": ["temná zlatá ruda"],
         "sv": ["mörk guldmalm"],
         "be": ["руда цёмнага золата"],
-        "eo": ["ombra oro"]
+        "eo": ["ombra oro"],
+        "pl": ["ruda ciemnego złota"],
+        "uk": ["руда темного золота"]
       }
     },
     {
@@ -1529,7 +1637,9 @@
         "cs": ["Šipka"],
         "sv": ["kastpil"],
         "be": ["дроцік"],
-        "eo": ["sageto"]
+        "eo": ["sageto"],
+        "pl": ["strzałka"],
+        "uk": ["дротик"]
       },
       "sentences": false
     },
@@ -1551,7 +1661,9 @@
         "cs": ["lahvička s rosou"],
         "sv": ["daggflaska"],
         "be": ["фляжка для расы"],
-        "eo": ["rosflakono"]
+        "eo": ["rosflakono"],
+        "pl": ["fiolka na rosę"],
+        "uk": ["флакон для роси"]
       },
       "except": [
         {
@@ -1579,7 +1691,9 @@
         "cs": ["Kapička rosy"],
         "sv": ["daggdroppe"],
         "be": ["кропля расы"],
-        "eo": ["rosero"]
+        "eo": ["rosero"],
+        "pl": ["kropla rosy"],
+        "uk": ["крапля роси"]
       }
     },
     {
@@ -1600,7 +1714,9 @@
         "cs": ["Suchá růže"],
         "sv": ["torkad ros"],
         "be": ["засохлая ружа"],
-        "eo": ["sekigita rozo"]
+        "eo": ["sekigita rozo"],
+        "pl": ["uschnięta róża"],
+        "uk": ["всохла троянда"]
       }
     },
     {
@@ -1621,7 +1737,9 @@
         "cs": ["Trpasličí žeton"],
         "sv": ["dvärgpollett"],
         "be": ["дварфскі жэтон"],
-        "eo": ["gnoma ĵetono"]
+        "eo": ["gnoma ĵetono"],
+        "pl": ["krasnoludzki żeton"],
+        "uk": ["дварфський жетон"]
       }
     },
     {
@@ -1642,7 +1760,9 @@
         "cs": ["Zmražené maso"],
         "sv": ["fryst carpaccio"],
         "be": ["замарожанае мяса"],
-        "eo": ["glaciigita karpaĉo"]
+        "eo": ["glaciigita karpaĉo"],
+        "pl": ["mrożone carpaccio"],
+        "uk": ["заморожене м'ясо"]
       }
     },
     {
@@ -1663,7 +1783,9 @@
         "cs": ["Lebka obří krysy"],
         "sv": ["skalle av jätteråtta"],
         "be": ["чэрап гіганцкага пацука"],
-        "eo": ["kranio de giganta rato"]
+        "eo": ["kranio de giganta rato"],
+        "pl": ["czaszka olbrzymiego szczura"],
+        "uk": ["череп гігантського щура"]
       }
     },
     {
@@ -1684,7 +1806,9 @@
         "cs": ["Halapartna"],
         "sv": ["glav"],
         "be": ["глефа"],
-        "eo": ["halebardo"]
+        "eo": ["halebardo"],
+        "pl": ["glewia"],
+        "uk": ["глефа"]
       }
     },
     {
@@ -1705,7 +1829,9 @@
         "cs": ["Zlato"],
         "sv": ["guld"],
         "be": ["золата"],
-        "eo": ["oro"]
+        "eo": ["oro"],
+        "pl": ["złoto"],
+        "uk": ["золото"]
       },
       "sentences": false
     },
@@ -1727,7 +1853,9 @@
         "cs": ["Zlatý klíč"],
         "sv": ["gyllene nyckel"],
         "be": ["залаты ключ"],
-        "eo": ["ora ŝlosilo"]
+        "eo": ["ora ŝlosilo"],
+        "pl": ["złoty klucz"],
+        "uk": ["золотий ключ"]
       },
       "from": {
         "fr": "自译"
@@ -1758,7 +1886,9 @@
         "cs": ["hrnec medu"],
         "sv": ["honungskruka"],
         "be": ["гаршчок з мёдам"],
-        "eo": ["mielujo"]
+        "eo": ["mielujo"],
+        "pl": ["dzban miodu"],
+        "uk": ["медовий горщик"]
       }
     },
     {
@@ -1779,7 +1909,9 @@
         "cs": ["lovkynin plášť"],
         "sv": ["jägarmantel"],
         "be": ["плашч паляўнічай"],
-        "eo": ["pelerino de ĉasistino"]
+        "eo": ["pelerino de ĉasistino"],
+        "pl": ["peleryna łowczyni"],
+        "uk": ["мисливський плащ"]
       },
       "from": {
         "ja": "自译"
@@ -1803,7 +1935,9 @@
         "cs": ["Zápalná šipka"],
         "sv": ["brännande pil"],
         "be": ["падпальваючы дроцік"],
-        "eo": ["bruliga sageto"]
+        "eo": ["bruliga sageto"],
+        "pl": ["strzałka zapalająca"],
+        "uk": ["запальний дротик"]
       }
     },
     {
@@ -1824,7 +1958,9 @@
         "cs": ["Železný klíč"],
         "sv": ["järnnyckel"],
         "be": ["жалезны ключ"],
-        "eo": ["fera ŝlosilo"]
+        "eo": ["fera ŝlosilo"],
+        "pl": ["żelazny klucz"],
+        "uk": ["залізний ключ"]
       },
       "from": {
         "fr": "自译"
@@ -1855,7 +1991,9 @@
         "cs": ["Vrhací oštěp"],
         "sv": ["kastspjut"],
         "be": ["пілум"],
-        "eo": ["ĵetlanc"]
+        "eo": ["ĵetlanc"],
+        "pl": ["oszczep"],
+        "uk": ["метальний спис"]
       }
     },
     {
@@ -1876,7 +2014,9 @@
         "cs": ["kroužek na klíče"],
         "sv": ["nyckelring"],
         "be": ["звязка ключоў"],
-        "eo": ["ŝlosilringo"]
+        "eo": ["ŝlosilringo"],
+        "pl": ["kółko na klucze"],
+        "uk": ["кільце для ключів"]
       }
     },
     {
@@ -1897,7 +2037,9 @@
         "cs": ["boxer"],
         "sv": ["knogjärn"],
         "be": ["кастэт"],
-        "eo": ["pugningo"]
+        "eo": ["pugningo"],
+        "pl": ["kastet"],
+        "uk": ["кастет"]
       }
     },
     {
@@ -1918,7 +2060,9 @@
         "cs": ["Kožená zbroj"],
         "sv": ["läderrustning"],
         "be": ["скураны даспех"],
-        "eo": ["leda defendaĵo"]
+        "eo": ["leda defendaĵo"],
+        "pl": ["skórzana zbroja"],
+        "uk": ["шкіряний обладунок"]
       }
     },
     {
@@ -1939,7 +2083,9 @@
         "cs": ["Lloydův přenašeč"],
         "sv": ["Lloyds fyr"],
         "be": ["маяк Лойда"],
-        "eo": ["markilo de Lloyd"]
+        "eo": ["markilo de Lloyd"],
+        "pl": ["latarnia Lloyda"],
+        "uk": ["маяк Ллойда"]
       },
       "from": {
         "de": "自译"
@@ -1963,7 +2109,9 @@
         "cs": ["Dlouhý meč"],
         "sv": ["långsvärd"],
         "be": ["доўгі меч"],
-        "eo": ["glavo longa", "longa glavo"]
+        "eo": ["glavo longa", "longa glavo"],
+        "pl": ["miecz półtoraręczny"],
+        "uk": ["довгий меч"]
       }
     },
     {
@@ -1984,7 +2132,9 @@
         "cs": ["Palcát"],
         "sv": ["spikklubba"],
         "be": ["булава"],
-        "eo": ["klabo"]
+        "eo": ["klabo"],
+        "pl": ["buława"],
+        "uk": ["булава"]
       },
       "sentences": false
     },
@@ -2006,7 +2156,9 @@
         "cs": ["mágova róba"],
         "sv": ["magikerkåpa"],
         "be": ["мантыя мага"],
-        "eo": ["robo de magiisto"]
+        "eo": ["robo de magiisto"],
+        "pl": ["szata maga"],
+        "uk": ["мантія мага"]
       }
     },
     {
@@ -2027,7 +2179,9 @@
         "cs": ["Kroužková zbroj"],
         "sv": ["ringbrynja"],
         "be": ["кальчужны даспех"],
-        "eo": ["maŝkiraso"]
+        "eo": ["maŝkiraso"],
+        "pl": ["kolczuga"],
+        "uk": ["кольчуга"]
       }
     },
     {
@@ -2048,7 +2202,9 @@
         "cs": ["Tajemné maso"],
         "sv": ["mysteriekött"],
         "be": ["загадкавае мяса"],
-        "eo": ["mistera viando"]
+        "eo": ["mistera viando"],
+        "pl": ["tajemnicze mięso"],
+        "uk": ["загадкове м'ясо"]
       }
     },
     {
@@ -2069,7 +2225,9 @@
         "cs": ["předražená porce jídla"],
         "sv": ["överprisad matranson"],
         "be": ["задарагі рацыён"],
-        "eo": ["trokosta manĝoporcio"]
+        "eo": ["trokosta manĝoporcio"],
+        "pl": ["zdzierska racja żywnościowa"],
+        "uk": ["задорогий сухпайок"]
       }
     },
     {
@@ -2090,7 +2248,9 @@
         "cs": ["Piroh"],
         "sv": ["paj"],
         "be": ["пірог"],
-        "eo": ["pasteĉo"]
+        "eo": ["pasteĉo"],
+        "pl": ["pasztecik"],
+        "uk": ["пиріжок"]
       }
     },
     {
@@ -2111,7 +2271,9 @@
         "cs": ["přízračná ryba"],
         "sv": ["fantomfisk"],
         "be": ["прывідная рыба"],
-        "eo": ["fantoma fiŝo"]
+        "eo": ["fantoma fiŝo"],
+        "pl": ["widmowa ryba"],
+        "uk": ["примарна риба"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -2143,7 +2305,9 @@
         "cs": ["Krumpáč"],
         "sv": ["hacka"],
         "be": ["кірка"],
-        "eo": ["pioĉ"]
+        "eo": ["pioĉ"],
+        "pl": ["kilof"],
+        "uk": ["кирка"]
       }
     },
     {
@@ -2164,7 +2328,9 @@
         "cs": ["Plátová zbroj"],
         "sv": ["plåtrustning"],
         "be": ["латны даспех"],
-        "eo": ["plateta kiraso"]
+        "eo": ["plateta kiraso"],
+        "pl": ["zbroja płytowa"],
+        "uk": ["латний обладунок"]
       }
     },
     {
@@ -2185,7 +2351,9 @@
         "cs": ["Lektvar zkušeností"],
         "sv": ["erfarenhetsdryck"],
         "be": ["Зелле Досведу"],
-        "eo": ["eliksiro de sperto"]
+        "eo": ["eliksiro de sperto"],
+        "pl": ["mikstura doświadczenia"],
+        "uk": ["зілля Досвіду"]
       }
     },
     {
@@ -2206,7 +2374,9 @@
         "cs": ["Lektvar mrazu"],
         "sv": ["dryck av frost"],
         "be": ["Зелле Холаду"],
-        "eo": ["eliksiro de frosto"]
+        "eo": ["eliksiro de frosto"],
+        "pl": ["mikstura mrozu"],
+        "uk": ["зілля Морозу"]
       }
     },
     {
@@ -2227,7 +2397,9 @@
         "cs": ["Lektvar léčení"],
         "sv": ["läkande dryck"],
         "be": ["Зелле Ацалення"],
-        "eo": ["eliksiro de sano"]
+        "eo": ["eliksiro de sano"],
+        "pl": ["mikstura uzdrawiająca"],
+        "uk": ["зілля Зцілення"]
       }
     },
     {
@@ -2248,7 +2420,9 @@
         "cs": ["Lektvar neviditelnosti"],
         "sv": ["dryck för osynlighet"],
         "be": ["Зелле Нябачнасці"],
-        "eo": ["eliksiro de nevidebleco"]
+        "eo": ["eliksiro de nevidebleco"],
+        "pl": ["mikstura niewidzialności"],
+        "uk": ["зілля Невидимості"]
       }
     },
     {
@@ -2269,7 +2443,9 @@
         "cs": ["Lektvar levitace"],
         "sv": ["dryck för levitation"],
         "be": ["Зелле Левітацыі"],
-        "eo": ["eliksiro de aerportiĝo"]
+        "eo": ["eliksiro de aerportiĝo"],
+        "pl": ["mikstura lewitacji"],
+        "uk": ["зілля Левітації"]
       }
     },
     {
@@ -2290,7 +2466,9 @@
         "cs": ["Lektvar tekutého ohně"],
         "sv": ["dryck med flytande flamma"],
         "be": ["Зелле Вадкага агню"],
-        "eo": ["eliksiro de likva fajro"]
+        "eo": ["eliksiro de likva fajro"],
+        "pl": ["mikstura ciekłych płomieni"],
+        "uk": ["зілля Рідкого полум'я"]
       }
     },
     {
@@ -2311,7 +2489,9 @@
         "cs": ["Lektvar moci"],
         "sv": ["maktens dryck"],
         "be": ["Зелле Магутнасці"],
-        "eo": ["eliksiro de potenco"]
+        "eo": ["eliksiro de potenco"],
+        "pl": ["mikstura potęgi"],
+        "uk": ["зілля Могутності"]
       }
     },
     {
@@ -2332,7 +2512,9 @@
         "cs": ["Lektvar vidění"],
         "sv": ["dryck för sinnessyn"],
         "be": ["Зелле Ментальнага зроку"],
-        "eo": ["eliksiro de mensvido"]
+        "eo": ["eliksiro de mensvido"],
+        "pl": ["mikstura wizji umysłów"],
+        "uk": ["зілля Ментального зору"]
       }
     },
     {
@@ -2353,7 +2535,9 @@
         "cs": ["Lektvar paralyzujícího plynu"],
         "sv": ["dryck av förlamande gas"],
         "be": ["Зелле Паралічу"],
-        "eo": ["eliksiro de paraliza gaso"]
+        "eo": ["eliksiro de paraliza gaso"],
+        "pl": ["mikstura paraliżującego gazu"],
+        "uk": ["зілля Паралітичного газу"]
       }
     },
     {
@@ -2374,7 +2558,9 @@
         "cs": ["Lektvar očisty"],
         "sv": ["renande dryck"],
         "be": ["Зелле Ачышчэння"],
-        "eo": ["eliksiro de purigo"]
+        "eo": ["eliksiro de purigo"],
+        "pl": ["mikstura oczyszczenia"],
+        "uk": ["зілля Очищення"]
       }
     },
     {
@@ -2395,7 +2581,9 @@
         "cs": ["Lektvar síly"],
         "sv": ["styrkans dryck"],
         "be": ["Зелле Сілы"],
-        "eo": ["eliksiro de povo"]
+        "eo": ["eliksiro de povo"],
+        "pl": ["mikstura siły"],
+        "uk": ["зілля Сили"]
       }
     },
     {
@@ -2416,7 +2604,9 @@
         "cs": ["Lektvar toxického plynu"],
         "sv": ["dryck av giftig gas"],
         "be": ["Зелле Атрутнага газу"],
-        "eo": ["eliksiro de toksa gaso"]
+        "eo": ["eliksiro de toksa gaso"],
+        "pl": ["mikstura toksycznego gazu"],
+        "uk": ["зілля Токсичного газу"]
       }
     },
     {
@@ -2437,7 +2627,9 @@
         "cs": ["Bojová hůl"],
         "sv": ["stridsstav"],
         "be": ["баявы посах"],
-        "eo": ["kvaronbastono"]
+        "eo": ["kvaronbastono"],
+        "pl": ["pałka"],
+        "uk": ["ціпок"]
       },
       "from": {
         "es": "自译"
@@ -2461,7 +2653,9 @@
         "cs": ["Porce jídla"],
         "sv": ["matranson"],
         "be": ["рацыён ежы"],
-        "eo": ["porcio de manĝaĵo"]
+        "eo": ["porcio de manĝaĵo"],
+        "pl": ["racja żywnościowa"],
+        "uk": ["сухпайок"]
       }
     },
     {
@@ -2482,7 +2676,9 @@
         "cs": ["Prsten přesnosti"],
         "sv": ["ring av noggrannhet"],
         "be": ["пярсцёнак трапнасці"],
-        "eo": ["ringo de precizo"]
+        "eo": ["ringo de precizo"],
+        "pl": ["pierścień celności"],
+        "uk": ["перстень влучності"]
       },
       "from": {
         "fr": "自译"
@@ -2506,7 +2702,9 @@
         "cs": ["Prsten odhalování"],
         "sv": ["spårningens ring"],
         "be": ["пярсцёнак выяўлення"],
-        "eo": ["ringo de detekto"]
+        "eo": ["ringo de detekto"],
+        "pl": ["pierścień wykrywania"],
+        "uk": ["перстень виявлення"]
       },
       "from": {
         "ja": "自译"
@@ -2540,7 +2738,9 @@
         "cs": ["Prsten živlů"],
         "sv": ["ring av element"],
         "be": ["пярсцёнак стыхій"],
-        "eo": ["ringo de elementoj"]
+        "eo": ["ringo de elementoj"],
+        "pl": ["pierścień żywiołów"],
+        "uk": ["перстень стихій"]
       },
       "from": {
         "fr": "自译"
@@ -2564,7 +2764,9 @@
         "cs": ["Prsten vyhýbání"],
         "sv": ["ring för undvikande"],
         "be": ["пярсцёнак ухілення"],
-        "eo": ["ringo de evito"]
+        "eo": ["ringo de evito"],
+        "pl": ["pierścień uników"],
+        "uk": ["перстень ухиляння"]
       },
       "from": {
         "fr": "自译"
@@ -2588,7 +2790,9 @@
         "cs": ["Prsten handlíře"],
         "sv": ["schackrarens ring"],
         "be": ["пярсцёнак таргаша"],
-        "eo": ["ringo de marĉandisto"]
+        "eo": ["ringo de marĉandisto"],
+        "pl": ["pierścień targowania"],
+        "uk": ["перстень торговця"]
       },
       "from": {
         "zh-Hant": "自译",
@@ -2613,7 +2817,9 @@
         "cs": ["Prsten rychlosti"],
         "sv": ["ring av hast"],
         "be": ["пярсцёнак шыбкасці"],
-        "eo": ["ringo de rapido"]
+        "eo": ["ringo de rapido"],
+        "pl": ["pierścień szybkości"],
+        "uk": ["перстень швидкості"]
       },
       "from": {
         "fr": "自译"
@@ -2637,7 +2843,9 @@
         "cs": ["Prsten bylinkářství"],
         "sv": ["örtkunskapens ring"],
         "be": ["пярсцёнак травазнаўства"],
-        "eo": ["ringo de herboscio"]
+        "eo": ["ringo de herboscio"],
+        "pl": ["pierścień zielarstwa"],
+        "uk": ["перстень травництва"]
       },
       "from": {
         "ja": "自译"
@@ -2661,7 +2869,9 @@
         "cs": ["Prsten hojení"],
         "sv": ["läkandets ring"],
         "be": ["пярсцёнак гаення"],
-        "eo": ["ringo de resaniĝo"]
+        "eo": ["ringo de resaniĝo"],
+        "pl": ["pierścień regeneracji"],
+        "uk": ["перстень регенерації"]
       },
       "from": {
         "ja": "自译"
@@ -2688,7 +2898,9 @@
         "cs": ["Prsten moci"],
         "sv": ["kraftens ring"],
         "be": ["пярсцёнак моцы"],
-        "eo": ["ringo de potenco"]
+        "eo": ["ringo de potenco"],
+        "pl": ["pierścień mocy"],
+        "uk": ["перстень сили"]
       },
       "from": {
         "ja": "自译"
@@ -2724,7 +2936,9 @@
         "cs": ["Prsten sytosti"],
         "sv": ["mättnadens ring"],
         "be": ["пярсцёнак сытасці"],
-        "eo": ["ringo de sateco"]
+        "eo": ["ringo de sateco"],
+        "pl": ["pierścień sytości"],
+        "uk": ["перстень ситості"]
       },
       "from": {
         "ja": "自译"
@@ -2760,7 +2974,9 @@
         "cs": ["Prsten stínů"],
         "sv": ["skuggornas ring"],
         "be": ["пярсцёнак ценяў"],
-        "eo": ["ringo de ombroj"]
+        "eo": ["ringo de ombroj"],
+        "pl": ["pierścień cieni"],
+        "uk": ["перстень тіней"]
       },
       "from": {
         "ja": "自译"
@@ -2796,7 +3012,9 @@
         "cs": ["Prsten trnů"],
         "sv": ["törnenas ring"],
         "be": ["пярсцёнак шыпоў"],
-        "eo": ["ringo de dornoj"]
+        "eo": ["ringo de dornoj"],
+        "pl": ["pierścień cierni"],
+        "uk": ["перстень шипів"]
       },
       "from": {
         "ja": "自译",
@@ -2821,7 +3039,9 @@
         "cs": ["zlodějův háv"],
         "sv": ["skurkdräkt"],
         "be": ["строй разбойніка"],
-        "eo": ["kostumo de fripono"]
+        "eo": ["kostumo de fripono"],
+        "pl": ["strój łotrzyka"],
+        "uk": ["убрання розбійника"]
       },
       "from": {
         "ja": "自译"
@@ -2845,7 +3065,9 @@
         "cs": ["Šupinová zbroj"],
         "sv": ["fjällpansar"],
         "be": ["лускаваты даспех"],
-        "eo": ["skvamkiraso"]
+        "eo": ["skvamkiraso"],
+        "pl": ["zbroja łuskowa"],
+        "uk": ["лускатий обладунок"]
       }
     },
     {
@@ -2866,7 +3088,9 @@
         "cs": ["Tuba na svitky"],
         "sv": ["skriftrullehållare"],
         "be": ["футляр для скруткаў"],
-        "eo": ["skribrulaĵujo"]
+        "eo": ["skribrulaĵujo"],
+        "pl": ["tuba na zwoje"],
+        "uk": ["футляр для сувоїв"]
       }
     },
     {
@@ -2887,7 +3111,9 @@
         "cs": ["Svitek výzvy"],
         "sv": ["utmaningens skriftrulle"],
         "be": ["скрутак Выкліку"],
-        "eo": ["skribrulaĵo de defio"]
+        "eo": ["skribrulaĵo de defio"],
+        "pl": ["zwój wyzwania"],
+        "uk": ["сувій виклику"]
       },
       "from": {
         "ja": "自译"
@@ -2907,7 +3133,9 @@
         "cs": ["Svitek očarování"],
         "sv": ["förtrollningens skriftrulle"],
         "be": ["скрутак Зачаравання"],
-        "eo": ["skribrulaĵo de ensorĉado"]
+        "eo": ["skribrulaĵo de ensorĉado"],
+        "pl": ["zwój zaklinania"],
+        "uk": ["сувій зачарування"]
       },
       "from": {
         "zh-Hant": "自译",
@@ -2934,7 +3162,9 @@
         "cs": ["Svitek identifikace"],
         "sv": ["skriftrulle för identifiering"],
         "be": ["скрутак Апазнання"],
-        "eo": ["skribrulaĵo de identigo"]
+        "eo": ["skribrulaĵo de identigo"],
+        "pl": ["zwój identyfikacji"],
+        "uk": ["сувій розпізнавання"]
       }
     },
     {
@@ -2955,7 +3185,9 @@
         "cs": ["Svitek ukolébání"],
         "sv": ["skriftrulle med vaggvisa"],
         "be": ["скрутак Калыханкі"],
-        "eo": ["skribrulaĵo de dormkanto"]
+        "eo": ["skribrulaĵo de dormkanto"],
+        "pl": ["zwój kołysanki"],
+        "uk": ["сувій колискової"]
       }
     },
     {
@@ -2976,7 +3208,9 @@
         "cs": ["Svitek magického mapování"],
         "sv": ["skriftrulle med magisk kartläggning"],
         "be": ["скрутак Магічнай мапы"],
-        "eo": ["skribrulaĵo de magia mapado"]
+        "eo": ["skribrulaĵo de magia mapado"],
+        "pl": ["zwój magicznej mapy"],
+        "uk": ["сувій магічної карти"]
       },
       "replaces": {
         "zh-Hans": ["魔法地图卷轴"]
@@ -3000,7 +3234,9 @@
         "cs": ["Svitek zrcadlového odrazu"],
         "sv": ["spegelbildsrulle"],
         "be": ["скрутак Люстраных копій"],
-        "eo": ["skribrulaĵo de spegula figuro"]
+        "eo": ["skribrulaĵo de spegula figuro"],
+        "pl": ["zwój lustrzanego odbicia"],
+        "uk": ["сувій ілюзій"]
       }
     },
     {
@@ -3021,7 +3257,9 @@
         "cs": ["Svitek psionického výbuchu"],
         "sv": ["skriftrulle för psionisk stöt"],
         "be": ["скрутак Ментальнага ўдару"],
-        "eo": ["skribrulaĵo de psionika eksplodo"]
+        "eo": ["skribrulaĵo de psionika eksplodo"],
+        "pl": ["zwój wybuchu psionicznego"],
+        "uk": ["сувій ментального удару"]
       },
       "from": {
         "ja": "自译"
@@ -3045,7 +3283,9 @@
         "cs": ["Svitek nabíjení"],
         "sv": ["skriftrulle för uppladdning"],
         "be": ["скрутак Перазарадкі"],
-        "eo": ["skribrulaĵo de ŝargiĝo"]
+        "eo": ["skribrulaĵo de ŝargiĝo"],
+        "pl": ["zwój naładowania"],
+        "uk": ["сувій перезарядки"]
       }
     },
     {
@@ -3066,7 +3306,9 @@
         "cs": ["Svitek odstranění prokletí"],
         "sv": ["skriftrulle för att ta bort förbannelse"],
         "be": ["скрутак Рассейвання праклёнаў"],
-        "eo": ["skribrulaĵo de senmalbenigo"]
+        "eo": ["skribrulaĵo de senmalbenigo"],
+        "pl": ["zwój zdjęcia klątwy"],
+        "uk": ["сувій очищення"]
       }
     },
     {
@@ -3087,7 +3329,9 @@
         "cs": ["Svitek teleportace"],
         "sv": ["skriftrulle för teleportation"],
         "be": ["скрутак Тэлепартацыі"],
-        "eo": ["skribrulaĵo de teleportiĝo"]
+        "eo": ["skribrulaĵo de teleportiĝo"],
+        "pl": ["zwój teleportacji"],
+        "uk": ["сувій телепортації"]
       }
     },
     {
@@ -3108,7 +3352,9 @@
         "cs": ["Svitek teroru"],
         "sv": ["skriftrulle av skräck"],
         "be": ["скрутак Жаху"],
-        "eo": ["skribrulaĵo de timo"]
+        "eo": ["skribrulaĵo de timo"],
+        "pl": ["zwój grozy"],
+        "uk": ["сувій жаху"]
       }
     },
     {
@@ -3129,7 +3375,9 @@
         "cs": ["Svitek vylepšení"],
         "sv": ["skriftrulle av uppgradering"],
         "be": ["скрутак Паляпшэння"],
-        "eo": ["skribrulaĵo de plibonigo"]
+        "eo": ["skribrulaĵo de plibonigo"],
+        "pl": ["zwój ulepszenia"],
+        "uk": ["сувій покращення"]
       }
     },
     {
@@ -3150,7 +3398,9 @@
         "cs": ["Svitek vyhlazení"],
         "sv": ["utplåningens skriftrulle"],
         "be": ["скрутак Вынішчэння"],
-        "eo": ["skribrulaĵo de ekstermo"]
+        "eo": ["skribrulaĵo de ekstermo"],
+        "pl": ["zwój zagłady"],
+        "uk": ["сувій знищення"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -3185,7 +3435,9 @@
         "cs": ["váček na semínka"],
         "sv": ["fröpåse"],
         "be": ["мяшэчак для насення"],
-        "eo": ["semosaketo"]
+        "eo": ["semosaketo"],
+        "pl": ["torba na nasiona"],
+        "uk": ["мішечок для насіння"]
       }
     },
     {
@@ -3206,7 +3458,9 @@
         "cs": ["krátký meč"],
         "sv": ["kortsvärd"],
         "be": ["кароткі меч"],
-        "eo": ["glaveto"]
+        "eo": ["glaveto"],
+        "pl": ["krótki miecz"],
+        "uk": ["короткий меч"]
       }
     },
     {
@@ -3224,7 +3478,9 @@
         "cs": ["Shuriken"],
         "sv": ["shuriken"],
         "be": ["сюрыкен"],
-        "eo": ["ĵetponardo"]
+        "eo": ["ĵetponardo"],
+        "pl": ["shuriken"],
+        "uk": ["сюрикен"]
       }
     },
     {
@@ -3245,7 +3501,9 @@
         "cs": ["Kostěný klíč"],
         "sv": ["skelettnyckel"],
         "be": ["ключ-шкелет"],
-        "eo": ["skeleta ŝlosilo"]
+        "eo": ["skeleta ŝlosilo"],
+        "pl": ["kościany klucz"],
+        "uk": ["скелетний ключ"]
       },
       "from": {
         "fr": "自译",
@@ -3270,7 +3528,9 @@
         "cs": ["Kopí"],
         "sv": ["spjut"],
         "be": ["дзіда"],
-        "eo": ["pikstango"]
+        "eo": ["pikstango"],
+        "pl": ["włócznia"],
+        "uk": ["спис"]
       },
       "sentences": false
     },
@@ -3292,7 +3552,9 @@
         "cs": ["Meč"],
         "sv": ["svärd"],
         "be": ["меч"],
-        "eo": ["glavo"]
+        "eo": ["glavo"],
+        "pl": ["miecz"],
+        "uk": ["меч"]
       },
       "sentences": false
     },
@@ -3313,7 +3575,9 @@
         "cs": ["Tomahavk"],
         "sv": ["tomahawk"],
         "be": ["тамагаўк"],
-        "eo": ["ĵethakilo"]
+        "eo": ["ĵethakilo"],
+        "pl": ["tomahawk"],
+        "uk": ["томагавк"]
       }
     },
     {
@@ -3334,7 +3598,9 @@
         "cs": ["Kniha mistrovství"],
         "sv": ["mästerskapets bok"],
         "be": ["том майстэрства"],
-        "eo": ["Tomo de majstreco"]
+        "eo": ["Tomo de majstreco"],
+        "pl": ["Księga Mistrzostwa"],
+        "uk": ["Том майстерності"]
       }
     },
     {
@@ -3349,7 +3615,9 @@
         "cs": ["Kniha přeučení"],
         "sv": ["Ombildningens bok"],
         "be": ["том перавучвання"],
-        "eo": ["Tomo de remajstrado"]
+        "eo": ["Tomo de remajstrado"],
+        "pl": ["Księga Przemiany"],
+        "uk": ["Том перенавчання"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -3375,7 +3643,9 @@
         "cs": ["Pochodeň"],
         "sv": ["fackla"],
         "be": ["паходня"],
-        "eo": ["torĉo"]
+        "eo": ["torĉo"],
+        "pl": ["pochodnia"],
+        "uk": ["смолоскип"]
       },
       "sentences": false
     },
@@ -3397,7 +3667,9 @@
         "cs": ["pouzdro na hůlky"],
         "sv": ["trollstavsfodral"],
         "be": ["чахол для палачак"],
-        "eo": ["vergujo"]
+        "eo": ["vergujo"],
+        "pl": ["futerał na różdżki"],
+        "uk": ["пенал для паличок"]
       },
       "from": {
         "fr": "自译"
@@ -3421,7 +3693,9 @@
         "cs": ["Hůlka šílenství"],
         "sv": ["amoktrollstav"],
         "be": ["палачка буянства"],
-        "eo": ["vergo de murdemo"]
+        "eo": ["vergo de murdemo"],
+        "pl": ["różdżka szału"],
+        "uk": ["паличка шаленства"]
       }
     },
     {
@@ -3442,7 +3716,9 @@
         "cs": ["Hůlka laviny"],
         "sv": ["lavinens trollstav"],
         "be": ["палачка камнепаду"],
-        "eo": ["vergo de lavango"]
+        "eo": ["vergo de lavango"],
+        "pl": ["różdżka lawiny"],
+        "uk": ["паличка лавини"]
       }
     },
     {
@@ -3463,7 +3739,9 @@
         "cs": ["Hůlka přeskoku"],
         "sv": ["språngets trollstav"],
         "be": ["палачка пераскоку"],
-        "eo": ["vergo de transsalto"]
+        "eo": ["vergo de transsalto"],
+        "pl": ["różdżka mgnienia"],
+        "uk": ["паличка стрибка"]
       }
     },
     {
@@ -3484,7 +3762,9 @@
         "cs": ["Hůlka ničivých paprsků"],
         "sv": ["sönderdelningens trollstav"],
         "be": ["палачка знішчэння"],
-        "eo": ["vergo de dispecigo"]
+        "eo": ["vergo de dispecigo"],
+        "pl": ["różdżka dezintegracji"],
+        "uk": ["паличка дезінтеграції"]
       }
     },
     {
@@ -3505,7 +3785,9 @@
         "cs": ["Hůlka ohnivé střely"],
         "sv": ["eldpilens trollstav"],
         "be": ["палачка вогненнай стралы"],
-        "eo": ["vergo de fajrosago"]
+        "eo": ["vergo de fajrosago"],
+        "pl": ["różdżka ognistego gromu"],
+        "uk": ["паличка-вогнеплюй"]
       }
     },
     {
@@ -3526,7 +3808,9 @@
         "cs": ["Hůlka stáda"],
         "sv": ["flockens trollstav"],
         "be": ["палачка статка"],
-        "eo": ["vergo de ŝafaro"]
+        "eo": ["vergo de ŝafaro"],
+        "pl": ["różdżka stada"],
+        "uk": ["паличка отари"]
       }
     },
     {
@@ -3547,7 +3831,9 @@
         "cs": ["Hůlka blesků"],
         "sv": ["blixtens trollstav"],
         "be": ["палачка маланкі"],
-        "eo": ["vergo de fulmo"]
+        "eo": ["vergo de fulmo"],
+        "pl": ["różdżka burzy"],
+        "uk": ["паличка блискавок"]
       },
       "except": [
         {
@@ -3579,7 +3865,9 @@
         "cs": ["Hůlka magických střel"],
         "sv": ["trollstav för magisk missil"],
         "be": ["палачка магічнага стрэлу"],
-        "eo": ["vergo de magia kuglo"]
+        "eo": ["vergo de magia kuglo"],
+        "pl": ["różdżka magicznego pocisku"],
+        "uk": ["паличка магічних стріл"]
       }
     },
     {
@@ -3600,7 +3888,9 @@
         "cs": ["Hůlka jedu"],
         "sv": ["giftets trollstav"],
         "be": ["палачка атруты"],
-        "eo": ["vergo de veneno"]
+        "eo": ["vergo de veneno"],
+        "pl": ["różdżka trucizny"],
+        "uk": ["паличка отрути"]
       }
     },
     {
@@ -3615,7 +3905,9 @@
         "cs": ["Hůlka dosahu"],
         "sv": ["räckviddens trollstav"],
         "be": ["палачка дасягальнасці"],
-        "eo": ["vergo de atingo"]
+        "eo": ["vergo de atingo"],
+        "pl": ["różdżka dalekiego zasięgu"],
+        "uk": ["паличка досяжності"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -3641,7 +3933,9 @@
         "cs": ["Hůlka růstu"],
         "sv": ["återväxtens trollstav"],
         "be": ["палачка аднаўлення"],
-        "eo": ["vergo de kreskado"]
+        "eo": ["vergo de kreskado"],
+        "pl": ["różdżka odrodzenia"],
+        "uk": ["паличка відродження"]
       }
     },
     {
@@ -3662,7 +3956,9 @@
         "cs": ["Hůlka zpomalení"],
         "sv": ["långsamhetens trollstav"],
         "be": ["палачка запаволення"],
-        "eo": ["vergo de malrapidigo"]
+        "eo": ["vergo de malrapidigo"],
+        "pl": ["różdżka spowolnienia"],
+        "uk": ["паличка сповільнення"]
       }
     },
     {
@@ -3683,7 +3979,9 @@
         "cs": ["Hůlka teleportace"],
         "sv": ["teleportationens trollstav"],
         "be": ["палачка тэлепартацыі"],
-        "eo": ["vergo de teleportado"]
+        "eo": ["vergo de teleportado"],
+        "pl": ["różdżka teleportacji"],
+        "uk": ["паличка телепортації"]
       }
     },
     {
@@ -3704,7 +4002,9 @@
         "cs": ["Válečné kladivo"],
         "sv": ["krigshammare"],
         "be": ["баявы молат"],
-        "eo": ["martelo batala", "batala martelo"]
+        "eo": ["martelo batala", "batala martelo"],
+        "pl": ["młot bitewny"],
+        "uk": ["бойовий молот"]
       }
     },
     {
@@ -3723,7 +4023,9 @@
         "cs": ["válečníkova zbroj"],
         "sv": ["krigarrustning"],
         "be": ["латы ваяра"],
-        "eo": ["kiraso de batalisto"]
+        "eo": ["kiraso de batalisto"],
+        "pl": ["zbroja wojownika"],
+        "uk": ["обладунок воїна"]
       },
       "from": {
         "ja": "自译"
@@ -3747,7 +4049,9 @@
         "cs": ["vyvažovací kámen"],
         "sv": ["balanssten"],
         "be": ["грузік"],
-        "eo": ["ekvilibroŝtono"]
+        "eo": ["ekvilibroŝtono"],
+        "pl": ["kamień do wyważania"],
+        "uk": ["балансир"]
       },
       "replaces": {
         "zh-Hans": ["强化石"]
@@ -3771,7 +4075,9 @@
         "cs": ["Leptavý štír"],
         "sv": ["syraskorpion"],
         "be": ["кіслотны скарпід"],
-        "eo": ["acidoskorpio"]
+        "eo": ["acidoskorpio"],
+        "pl": ["kwasowy skorpion"],
+        "uk": ["кислотний скорпіон"]
       }
     },
     {
@@ -3792,7 +4098,9 @@
         "cs": ["Albínská krysa"],
         "sv": ["albinoråtta"],
         "be": ["пацук-альбінос"],
-        "eo": ["rato albina"]
+        "eo": ["rato albina"],
+        "pl": ["szczur albinos"],
+        "uk": ["щур-альбінос"]
       }
     },
     {
@@ -3813,7 +4121,9 @@
         "cs": ["Oživlá socha"],
         "sv": ["animerad staty"],
         "be": ["жывая статуя"],
-        "eo": ["vivigita statuo"]
+        "eo": ["vivigita statuo"],
+        "pl": ["ożywiona rzeźba"],
+        "uk": ["жива статуя"]
       }
     },
     {
@@ -3834,7 +4144,9 @@
         "cs": ["Hořící pěst"],
         "sv": ["brinnande näve"],
         "be": ["палаючы кулак"],
-        "eo": ["flamiga pugno"]
+        "eo": ["flamiga pugno"],
+        "pl": ["płonąca pięść"],
+        "uk": ["палаючий кулак"]
       }
     },
     {
@@ -3855,7 +4167,9 @@
         "cs": ["Předivec"],
         "sv": ["grottspinnare"],
         "be": ["пячорны спінер"],
-        "eo": ["kaverna ŝpinisto"]
+        "eo": ["kaverna ŝpinisto"],
+        "pl": ["jaskiniowa prządka"],
+        "uk": ["печерний павук"]
       }
     },
     {
@@ -3876,7 +4190,9 @@
         "cs": ["Šílený bandita"],
         "sv": ["galen bandit"],
         "be": ["вар'ятны бандыт"],
-        "eo": ["freneza bandito"]
+        "eo": ["freneza bandito"],
+        "pl": ["oszalały bandyta"],
+        "uk": ["божевільний бандит"]
       }
     },
     {
@@ -3897,7 +4213,9 @@
         "cs": ["Šílený loupežník"],
         "sv": ["galen tjuv"],
         "be": ["вар'ятны злодзей"],
-        "eo": ["freneza ŝtelisto"]
+        "eo": ["freneza ŝtelisto"],
+        "pl": ["szalony złodziej"],
+        "uk": ["божевільний злодій"]
       }
     },
     {
@@ -3912,7 +4230,9 @@
         "cs": ["ztělesnění kletby"],
         "sv": ["förkroppsligad förbannelse"],
         "be": ["увасабленне праклёну"],
-        "eo": ["enkorpiĝo de malbeno"]
+        "eo": ["enkorpiĝo de malbeno"],
+        "pl": ["ucieleśnienie klątwy"],
+        "uk": ["уособлення прокляття"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -3936,7 +4256,9 @@
         "cs": ["DM-300"],
         "sv": ["DM-300"],
         "be": ["DM-300"],
-        "eo": ["DM-300"]
+        "eo": ["DM-300"],
+        "pl": ["DM-300"],
+        "uk": ["DM-300"]
       }
     },
     {
@@ -3949,7 +4271,9 @@
         "cs": ["DM-350"],
         "sv": ["DM-350"],
         "be": ["DM-350"],
-        "eo": ["DM-350"]
+        "eo": ["DM-350"],
+        "pl": ["DM-350"],
+        "uk": ["DM-350"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -3975,7 +4299,9 @@
         "cs": ["Trpasličí mnich"],
         "sv": ["dvärgmunk"],
         "be": ["дварф-манах"],
-        "eo": ["gnoma monaĥo"]
+        "eo": ["gnoma monaĥo"],
+        "pl": ["krasnoludzki mnich"],
+        "uk": ["дварф-чернець"]
       }
     },
     {
@@ -3996,7 +4322,9 @@
         "cs": ["Trpasličí čaroděj"],
         "sv": ["häxmästardvärg"],
         "be": ["дварф-чарнакніжнік"],
-        "eo": ["gnoma sorĉisto"]
+        "eo": ["gnoma sorĉisto"],
+        "pl": ["krasnoludzki czarnoksiężnik"],
+        "uk": ["дварф-чорнокнижник"]
       }
     },
     {
@@ -4011,7 +4339,9 @@
         "cs": ["ozvěna Yog-Dzewy"],
         "sv": ["ekot av Yog-Dzewa"],
         "be": ["рэха Ёг-Джавы"],
-        "eo": ["eĥo de Jog-Dzeva"]
+        "eo": ["eĥo de Jog-Dzeva"],
+        "pl": ["echo Yog-Dzewy"],
+        "uk": ["відлуння Йог-Дзеви"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -4037,7 +4367,9 @@
         "cs": ["Oko zla"],
         "sv": ["ondskans öga"],
         "be": ["злое вока"],
-        "eo": ["fiokulo"]
+        "eo": ["fiokulo"],
+        "pl": ["złowieszcze oko"],
+        "uk": ["зле око"]
       }
     },
     {
@@ -4058,7 +4390,9 @@
         "cs": ["Páchnoucí krysa"],
         "sv": ["stinkande råtta"],
         "be": ["смярдзючы пацук"],
-        "eo": ["haladza rataĉo"]
+        "eo": ["haladza rataĉo"],
+        "pl": ["cuchnący szczur"],
+        "uk": ["смердючий щур"]
       }
     },
     {
@@ -4079,7 +4413,9 @@
         "cs": ["Ohnivý elementál"],
         "sv": ["eldelementar"],
         "be": ["вогненны элементаль"],
-        "eo": ["fajrido"]
+        "eo": ["fajrido"],
+        "pl": ["żywiołak ognia"],
+        "uk": ["вогняний елементаль"]
       },
       "replaces": {
         "zh-Hans": ["火元素"]
@@ -4103,7 +4439,9 @@
         "cs": ["Obří piraňa"],
         "sv": ["jättepiraja"],
         "be": ["гіганцкая пірання"],
-        "eo": ["piranjego"]
+        "eo": ["piranjego"],
+        "pl": ["gigantyczna pirania"],
+        "uk": ["велика піранья"]
       }
     },
     {
@@ -4124,7 +4462,9 @@
         "cs": ["Gnollí zuřivec"],
         "sv": ["gnollbrute"],
         "be": ["гнол-граміла"],
-        "eo": ["bruta gnolo"]
+        "eo": ["bruta gnolo"],
+        "pl": ["gnoll berserk"],
+        "uk": ["гнолл-берсерк"]
       }
     },
     {
@@ -4145,7 +4485,9 @@
         "cs": ["Gnollí průzkumník"],
         "sv": ["gnollspejare"],
         "be": ["гнол-выведнік"],
-        "eo": ["skolta gnolo"]
+        "eo": ["skolta gnolo"],
+        "pl": ["gnoll zwiadowca"],
+        "uk": ["гнолл-розвідник"]
       }
     },
     {
@@ -4166,7 +4508,9 @@
         "cs": ["Gnollí šaman"],
         "sv": ["gnollshaman"],
         "be": ["гнол-шаман"],
-        "eo": ["ŝamana gnolo"]
+        "eo": ["ŝamana gnolo"],
+        "pl": ["gnoll szaman"],
+        "uk": ["гнолл-шаман"]
       }
     },
     {
@@ -4187,7 +4531,9 @@
         "cs": ["Červ starého boha"],
         "sv": ["guds larv"],
         "be": ["лічынка бога"],
-        "eo": ["dia larvo"]
+        "eo": ["dia larvo"],
+        "pl": ["larwa boga"],
+        "uk": ["личинка бога"]
       }
     },
     {
@@ -4207,7 +4553,9 @@
         "cs": ["Golem"],
         "sv": ["golem"],
         "be": ["галем"],
-        "eo": ["golemo"]
+        "eo": ["golemo"],
+        "pl": ["golem"],
+        "uk": ["голем"]
       },
       "from": {
         "es": "自译",
@@ -4230,7 +4578,9 @@
         "cs": ["Slizák"],
         "sv": ["Klegget"],
         "be": ["Смоўж"],
-        "eo": ["Ŝmiraĵego"]
+        "eo": ["Ŝmiraĵego"],
+        "pl": ["Wielki Szlam", "Szlam"],
+        "uk": ["Хлюпень"]
       },
       "replaces": {
         "zh-Hans": ["黏咕"]
@@ -4254,7 +4604,9 @@
         "cs": ["Král trpaslíků"],
         "sv": ["Dvärgakungen"],
         "be": ["Кароль Дварфаў"],
-        "eo": ["Reĝo de Gnomoj"]
+        "eo": ["Reĝo de Gnomoj"],
+        "pl": ["Król Krasnoludów"],
+        "uk": ["Король Дварфів"]
       },
       "except": [
         {
@@ -4287,7 +4639,9 @@
         "cs": ["Krysa"],
         "sv": ["kloakråtta"],
         "be": ["сумчаты пацук"],
-        "eo": ["kangureca rato"]
+        "eo": ["kangureca rato"],
+        "pl": ["szczur workowaty"],
+        "uk": ["сумчастий щур"]
       },
       "from": {
         "ja": "自译"
@@ -4305,7 +4659,9 @@
         "cs": ["vzpomínka na Tengua"],
         "sv": ["minnet av Tengu"],
         "be": ["успамін пра Тэнгу"],
-        "eo": ["memoro pri Tenguo"]
+        "eo": ["memoro pri Tenguo"],
+        "pl": ["wspomnienie o Tengu"],
+        "uk": ["спогад про Тенгу"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -4331,7 +4687,9 @@
         "cs": ["Mimik"],
         "sv": ["mimare"],
         "be": ["мімік"],
-        "eo": ["imitulo"]
+        "eo": ["imitulo"],
+        "pl": ["mimik"],
+        "uk": ["мімік"]
       }
     },
     {
@@ -4351,7 +4709,9 @@
         "cs": ["nepřítel"],
         "sv": ["monster"],
         "be": ["монстр"],
-        "eo": ["monstro"]
+        "eo": ["monstro"],
+        "pl": ["potwór"],
+        "uk": ["монстр"]
       },
       "sentences": false
     },
@@ -4373,7 +4733,9 @@
         "cs": ["Hnijící pěst"],
         "sv": ["ruttnande näve"],
         "be": ["гнілы кулак"],
-        "eo": ["putranta pugno"]
+        "eo": ["putranta pugno"],
+        "pl": ["gnijąca pięść"],
+        "uk": ["гниючий кулак"]
       }
     },
     {
@@ -4394,7 +4756,9 @@
         "cs": ["Štír"],
         "sv": ["skorpion"],
         "be": ["скарпід"],
-        "eo": ["skorpio"]
+        "eo": ["skorpio"],
+        "pl": ["skorpion"],
+        "uk": ["скорпіон"]
       }
     },
     {
@@ -4415,7 +4779,9 @@
         "cs": ["Mnich senior"],
         "sv": ["äldre munk"],
         "be": ["манах-настаўнік"],
-        "eo": ["supera monaĥo"]
+        "eo": ["supera monaĥo"],
+        "pl": ["starszy mnich"],
+        "uk": ["старший чернець"]
       }
     },
     {
@@ -4436,7 +4802,9 @@
         "cs": ["Krab"],
         "sv": ["kloakkrabba"],
         "be": ["сцёкавы краб"],
-        "eo": ["kloakara krabo"]
+        "eo": ["kloakara krabo"],
+        "pl": ["krab kanałowy"],
+        "uk": ["каналізаційний краб"]
       }
     },
     {
@@ -4457,7 +4825,9 @@
         "cs": ["obrněný zuřivec"],
         "sv": ["sköldbärande brute"],
         "be": ["гнол-граміла са шчытом"],
-        "eo": ["ŝildhava bruta gnolo"]
+        "eo": ["ŝildhava bruta gnolo"],
+        "pl": ["gnoll berserk z tarczą"],
+        "uk": ["гнолл-берсерк зі щитом"]
       }
     },
     {
@@ -4478,7 +4848,9 @@
         "cs": ["Kostlivec"],
         "sv": ["skelett"],
         "be": ["шкелет"],
-        "eo": ["skeleto"]
+        "eo": ["skeleto"],
+        "pl": ["ożywiony szkielet", "szkielet"],
+        "uk": ["скелет"]
       }
     },
     {
@@ -4493,7 +4865,9 @@
         "cs": ["potomek Slizáka"],
         "sv": ["Kleggets avkomma"],
         "be": ["атожылак Смаўжа"],
-        "eo": ["ido de Ŝmiraĵego"]
+        "eo": ["ido de Ŝmiraĵego"],
+        "pl": ["pomiot Szlamu"],
+        "uk": ["поріддя Хлюпня"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -4519,7 +4893,9 @@
         "cs": ["Sukuba"],
         "sv": ["succubus"],
         "be": ["сукуб"],
-        "eo": ["sukubo"]
+        "eo": ["sukubo"],
+        "pl": ["sukkub"],
+        "uk": ["суккуб"]
       }
     },
     {
@@ -4540,7 +4916,9 @@
         "cs": ["Roj much"],
         "sv": ["svärm av flugor"],
         "be": ["рой мух"],
-        "eo": ["muŝaro"]
+        "eo": ["muŝaro"],
+        "pl": ["rój much"],
+        "uk": ["рій мух"]
       }
     },
     {
@@ -4559,7 +4937,9 @@
         "cs": ["Tengu"],
         "sv": ["Tengu"],
         "be": ["Тэнгу"],
-        "eo": ["Tenguo"]
+        "eo": ["Tenguo"],
+        "pl": ["Tengu"],
+        "uk": ["Тенгу"]
       }
     },
     {
@@ -4580,7 +4960,9 @@
         "cs": ["nemrtvý trpaslík"],
         "sv": ["odöd dvärg"],
         "be": ["мёртвы дварф"],
-        "eo": ["nemortinta gnomo"]
+        "eo": ["nemortinta gnomo"],
+        "pl": ["nieumarły krasnolud"],
+        "uk": ["дварф-нежить"]
       }
     },
     {
@@ -4595,7 +4977,9 @@
         "cs": ["nemrtvý Král trpaslíků"],
         "sv": ["den odöda dvärgakungen"],
         "be": ["мёртвы Кароль Дварфаў"],
-        "eo": ["nemortinta Reĝo de Gnomoj"]
+        "eo": ["nemortinta Reĝo de Gnomoj"],
+        "pl": ["nieumarły Król Krasnoludów"],
+        "uk": ["мертвий Король Дварфів"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -4621,7 +5005,9 @@
         "cs": ["Netopýr"],
         "sv": ["vampyrfladdermus"],
         "be": ["кажан-вампір"],
-        "eo": ["vampira vesperto"]
+        "eo": ["vampira vesperto"],
+        "pl": ["wampiryczny nietoperz"],
+        "uk": ["кажан"]
       }
     },
     {
@@ -4642,7 +5028,9 @@
         "cs": ["Přízrak"],
         "sv": ["vålnad"],
         "be": ["здань"],
-        "eo": ["fifantomo"]
+        "eo": ["fifantomo"],
+        "pl": ["upiór"],
+        "uk": ["примара"]
       }
     },
     {
@@ -4661,7 +5049,9 @@
         "cs": ["Yog-Dzewa"],
         "sv": ["Yog-Dzewa"],
         "be": ["Ёг-Джава"],
-        "eo": ["Jog-Dzeva"]
+        "eo": ["Jog-Dzeva"],
+        "pl": ["Yog-Dzewa"],
+        "uk": ["Йог-Дзева"]
       }
     },
     {
@@ -4682,7 +5072,9 @@
         "cs": ["Ambiciózní imp"],
         "sv": ["ambitiös smådjävul"],
         "be": ["амбіцыйны нячысцік"],
-        "eo": ["ambicia koboldo"]
+        "eo": ["ambicia koboldo"],
+        "pl": ["ambitny diablik"],
+        "uk": ["амбітний біс"]
       }
     },
     {
@@ -4703,7 +5095,9 @@
         "cs": ["Zlatá včela"],
         "sv": ["gyllene bi"],
         "be": ["залатая пчала"],
-        "eo": ["orkolora abelo", "ora abelo"]
+        "eo": ["orkolora abelo", "ora abelo"],
+        "pl": ["złota pszczoła"],
+        "uk": ["золота бджола"]
       },
       "from": {
         "zh-Hant": "自译"
@@ -4727,7 +5121,9 @@
         "cs": ["Zrcadlový odraz"],
         "sv": ["spegelbild"],
         "be": ["люстраная копія"],
-        "eo": ["spegula figuro"]
+        "eo": ["spegula figuro"],
+        "pl": ["lustrzane odbicie"],
+        "uk": ["ілюзія"]
       }
     },
     {
@@ -4748,7 +5144,9 @@
         "cs": ["Starý výrobce hůlek"],
         "sv": ["gammal trollstavsmakare"],
         "be": ["стары чарадзей"],
-        "eo": ["maljuna vergisto"]
+        "eo": ["maljuna vergisto"],
+        "pl": ["stary różdżkarz"],
+        "uk": ["старий чарівник"]
       }
     },
     {
@@ -4769,7 +5167,9 @@
         "cs": ["Krysí král"],
         "sv": ["råttkungen"],
         "be": ["кароль пацукоў"],
-        "eo": ["Ratreĝo"]
+        "eo": ["Ratreĝo"],
+        "pl": ["szczurzy król"],
+        "uk": ["король щурів"]
       }
     },
     {
@@ -4790,7 +5190,9 @@
         "cs": ["Smutný duch"],
         "sv": ["sorgset spöke"],
         "be": ["сумны прывід"],
-        "eo": ["trista fantomino"]
+        "eo": ["trista fantomino"],
+        "pl": ["smutny duch"],
+        "uk": ["сумний привид"]
       }
     },
     {
@@ -4811,7 +5213,9 @@
         "cs": ["Kupec"],
         "sv": ["köpman"],
         "be": ["гандляр"],
-        "eo": ["komercisto"]
+        "eo": ["komercisto"],
+        "pl": ["kupiec"],
+        "uk": ["крамар"]
       }
     },
     {
@@ -4832,7 +5236,9 @@
         "cs": ["Trollí kovář"],
         "sv": ["trollsmed"],
         "be": ["троль-каваль"],
-        "eo": ["trolo forĝisto", "trola forĝisto"]
+        "eo": ["trolo forĝisto", "trola forĝisto"],
+        "pl": ["troll kowal"],
+        "uk": ["троль-коваль"]
       }
     },
     {
@@ -4851,7 +5257,9 @@
         "cs": ["Amok"],
         "sv": ["amok"],
         "be": ["буянства"],
-        "eo": ["murdemo"]
+        "eo": ["murdemo"],
+        "pl": ["szał"],
+        "uk": ["шаленство"]
       },
       "sentences": false
     },
@@ -4871,7 +5279,9 @@
         "cs": ["Zdřevnatění"],
         "sv": ["barkhud"],
         "be": ["дубовая скура"],
-        "eo": ["ŝelhaŭto"]
+        "eo": ["ŝelhaŭto"],
+        "pl": ["dębowa skóra"],
+        "uk": ["дубова шкіра"]
       },
       "sentences": false
     },
@@ -4891,7 +5301,9 @@
         "cs": ["Krvácení"],
         "sv": ["blöder"],
         "be": ["крывацёк"],
-        "eo": ["sangad"]
+        "eo": ["sangad"],
+        "pl": ["krwawienie", "krwotok"],
+        "uk": ["кровотеча"]
       },
       "sentences": false
     },
@@ -4911,7 +5323,9 @@
         "cs": ["Oslepení"],
         "sv": ["bländad"],
         "be": ["аслеплены"],
-        "eo": ["blindumita"]
+        "eo": ["blindumita"],
+        "pl": ["oślepienie"],
+        "uk": ["засліплення"]
       },
       "from": {
         "pt-BR": "自译"
@@ -4928,7 +5342,9 @@
         "cs": ["Zaslepení zuřivostí"],
         "sv": ["blind av ilska"],
         "be": ["аслеплены лютасцю"],
-        "eo": ["blindigita de kolerego"]
+        "eo": ["blindigita de kolerego"],
+        "pl": ["ślepy szał"],
+        "uk": ["сліпа лють"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -4953,7 +5369,9 @@
         "cs": ["Hoření"],
         "sv": ["brinner"],
         "be": ["гарыць"],
-        "eo": ["brulanta"]
+        "eo": ["brulanta"],
+        "pl": ["podpalenie"],
+        "uk": ["горіння"]
       },
       "sentences": false
     },
@@ -4973,7 +5391,9 @@
         "cs": ["Žíravý sliz"],
         "sv": ["frätande gyttja"],
         "be": ["з'едлівая слізь"],
-        "eo": ["mordata per acido"]
+        "eo": ["mordata per acido"],
+        "pl": ["żrący szlam"],
+        "uk": ["їдкий слиз"]
       },
       "sentences": false
     },
@@ -4993,7 +5413,9 @@
         "cs": ["Okouzlení"],
         "sv": ["tjusad"],
         "be": ["заварожаны"],
-        "eo": ["ĉarmata"]
+        "eo": ["ĉarmata"],
+        "pl": ["zauroczenie"],
+        "uk": ["причарування"]
       },
       "sentences": false
     },
@@ -5010,7 +5432,9 @@
         "cs": ["Kombo"],
         "sv": ["kombination"],
         "be": ["комба"],
-        "eo": ["fraparo"]
+        "eo": ["fraparo"],
+        "pl": ["seria"],
+        "uk": ["комбо"]
       },
       "sentences": false
     },
@@ -5030,7 +5454,9 @@
         "cs": ["Zmrzačení"],
         "sv": ["lemlästad"],
         "be": ["пакалечаны"],
-        "eo": ["kripligita"]
+        "eo": ["kripligita"],
+        "pl": ["okaleczenie"],
+        "uk": ["каліцтво"]
       },
       "sentences": false
     },
@@ -5050,7 +5476,9 @@
         "cs": ["Zmrazení"],
         "sv": ["frusen"],
         "be": ["замарожаны"],
-        "eo": ["frostigita"]
+        "eo": ["frostigita"],
+        "pl": ["zamrożenie"],
+        "uk": ["замороження"]
       },
       "sentences": false
     },
@@ -5070,7 +5498,9 @@
         "cs": ["Zuřivost"],
         "sv": ["raseri"],
         "be": ["шаленства"],
-        "eo": ["furiozo"]
+        "eo": ["furiozo"],
+        "pl": ["furia"],
+        "uk": ["лють"]
       },
       "sentences": false
     },
@@ -5090,7 +5520,9 @@
         "cs": ["Hlad"],
         "sv": ["hungrig"],
         "be": ["галодны"],
-        "eo": ["malsata"]
+        "eo": ["malsata"],
+        "pl": ["głód"],
+        "uk": ["голод"]
       },
       "sentences": false
     },
@@ -5110,7 +5542,9 @@
         "cs": ["Osvětlení"],
         "sv": ["upplyst"],
         "be": ["асветлены"],
-        "eo": ["prilumata"]
+        "eo": ["prilumata"],
+        "pl": ["rozświetlenie"],
+        "uk": ["освітлення"]
       },
       "sentences": false
     },
@@ -5124,7 +5558,9 @@
         "cs": ["Imunita vůči plynům"],
         "sv": ["immun mot gaser"],
         "be": ["імунітэт да газаў"],
-        "eo": ["imuna al gasoj"]
+        "eo": ["imuna al gasoj"],
+        "pl": ["odporność na gazy"],
+        "uk": ["імунітет до газів"]
       },
       "from": {
         "ko": "自译",
@@ -5146,7 +5582,9 @@
         "cs": ["Neviditelnost"],
         "sv": ["osynlig"],
         "be": ["нябачны"],
-        "eo": ["nevidebla"]
+        "eo": ["nevidebla"],
+        "pl": ["niewidzialność"],
+        "uk": ["невидимість"]
       },
       "sentences": false
     },
@@ -5166,7 +5604,9 @@
         "cs": ["Levitace"],
         "sv": ["svävar"],
         "be": ["лунае"],
-        "eo": ["aerportiĝado"]
+        "eo": ["aerportiĝado"],
+        "pl": ["lewitacja"],
+        "uk": ["левітація"]
       },
       "sentences": false
     },
@@ -5186,7 +5626,9 @@
         "cs": ["Vidění mysli"],
         "sv": ["sinnessyn"],
         "be": ["ментальны зрок"],
-        "eo": ["mensvido"]
+        "eo": ["mensvido"],
+        "pl": ["wizja umysłów"],
+        "uk": ["ментальний зір"]
       }
     },
     {
@@ -5205,7 +5647,9 @@
         "cs": ["Paralýza"],
         "sv": ["förlamad"],
         "be": ["паралізаваны"],
-        "eo": ["paralizita"]
+        "eo": ["paralizita"],
+        "pl": ["paraliż"],
+        "uk": ["параліч"]
       },
       "sentences": false
     },
@@ -5225,7 +5669,9 @@
         "cs": ["Otrava"],
         "sv": ["förgiftad"],
         "be": ["атручаны"],
-        "eo": ["venenita"]
+        "eo": ["venenita"],
+        "pl": ["zatrucie"],
+        "uk": ["отруєння"]
       },
       "sentences": false
     },
@@ -5245,7 +5691,9 @@
         "cs": ["Uvěznění"],
         "sv": ["fastrotad"],
         "be": ["укаранёны"],
-        "eo": ["enradikigita"]
+        "eo": ["enradikigita"],
+        "pl": ["ukorzenienie"],
+        "uk": ["укорінення"]
       },
       "sentences": false
     },
@@ -5265,7 +5713,9 @@
         "cs": ["Splynutí se stíny"],
         "sv": ["sammansmält med skuggorna"],
         "be": ["у цені"],
-        "eo": ["kunombrigita"]
+        "eo": ["kunombrigita"],
+        "pl": ["zlanie z cieniem"],
+        "uk": ["злиття з тінню"]
       },
       "sentences": false
     },
@@ -5285,7 +5735,9 @@
         "cs": ["Zpomalení"],
         "sv": ["saktad"],
         "be": ["запаволены"],
-        "eo": ["malrapidigata"]
+        "eo": ["malrapidigata"],
+        "pl": ["spowolnienie"],
+        "uk": ["сповільнення"]
       },
       "sentences": false
     },
@@ -5305,7 +5757,9 @@
         "cs": ["Hladovění"],
         "sv": ["svälter"],
         "be": ["знясілены"],
-        "eo": ["malsatega"]
+        "eo": ["malsatega"],
+        "pl": ["wygłodzenie"],
+        "uk": ["виснаження"]
       },
       "sentences": false
     },
@@ -5319,7 +5773,9 @@
         "cs": ["Hrůza"],
         "sv": ["skräck"],
         "be": ["жах"],
-        "eo": ["teruro"]
+        "eo": ["teruro"],
+        "pl": ["przerażenie"],
+        "uk": ["жах"]
       },
       "from": {
         "ko": "自译",
@@ -5343,7 +5799,9 @@
         "cs": ["Závrať"],
         "sv": ["yrsel"],
         "be": ["галавакружэнне"],
-        "eo": ["kapturno"]
+        "eo": ["kapturno"],
+        "pl": ["zawroty głowy"],
+        "uk": ["запаморочення"]
       },
       "sentences": false
     },
@@ -5363,7 +5821,9 @@
         "cs": ["Oslabení"],
         "sv": ["försvagad"],
         "be": ["аслаблены"],
-        "eo": ["senfortigita"]
+        "eo": ["senfortigita"],
+        "pl": ["osłabienie"],
+        "uk": ["слабкість"]
       },
       "sentences": false
     },
@@ -5377,7 +5837,9 @@
         "cs": ["Na mušce"],
         "sv": ["i siktet"],
         "be": ["пазнака снайпера"],
-        "eo": ["celita"]
+        "eo": ["celita"],
+        "pl": ["na celowniku"],
+        "uk": ["на прицілі"]
       },
       "from": {
         "ko": "自译",
@@ -5395,7 +5857,9 @@
         "cs": ["Označení k oběti"],
         "sv": ["märkt för offer"],
         "be": ["пазнака ахвяры"],
-        "eo": ["markita por oferado"]
+        "eo": ["markita por oferado"],
+        "pl": ["piętno ofiary"],
+        "uk": ["мітка жертви"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -5419,7 +5883,9 @@
         "cs": ["Alarmující past"],
         "sv": ["Larmfälla"],
         "be": ["Сігнальная пастка"],
-        "eo": ["alarma kaptilo"]
+        "eo": ["alarma kaptilo"],
+        "pl": ["pułapka alarmowa"],
+        "uk": ["сигнальна пастка"]
       },
       "from": {
         "ja": "自译",
@@ -5445,7 +5911,9 @@
         "cs": ["Alchymický kotlík"],
         "sv": ["Alkemikruka"],
         "be": ["Алхімічны кацёл"],
-        "eo": ["Alĥemia kuirpoto"]
+        "eo": ["Alĥemia kuirpoto"],
+        "pl": ["tygiel alchemiczny"],
+        "uk": ["алхімічний котел"]
       },
       "from": {
         "zh-Hant": "自译",
@@ -5469,7 +5937,9 @@
         "cs": ["Barikáda"],
         "sv": ["Barrikad"],
         "be": ["Барыкада"],
-        "eo": ["Barikado"]
+        "eo": ["Barikado"],
+        "pl": ["barykada"],
+        "uk": ["барикада"]
       },
       "sentences": false
     },
@@ -5489,7 +5959,9 @@
         "cs": ["Knihovna"],
         "sv": ["Bokhylla"],
         "be": ["Кніжная паліца"],
-        "eo": ["Libroŝranko"]
+        "eo": ["Libroŝranko"],
+        "pl": ["biblioteczka"],
+        "uk": ["книжкова полиця"]
       },
       "except": [
         {
@@ -5530,7 +6002,9 @@
         "cs": ["Propast"],
         "sv": ["Klyfta"],
         "be": ["Бездань"],
-        "eo": ["Abismo"]
+        "eo": ["Abismo"],
+        "pl": ["przepaść"],
+        "uk": ["провалля"]
       },
       "sentences": false
     },
@@ -5550,7 +6024,9 @@
         "cs": ["Zavřené dveře"],
         "sv": ["Stängd dörr"],
         "be": ["Зачыненыя дзверы"],
-        "eo": ["Fermita pordo"]
+        "eo": ["Fermita pordo"],
+        "pl": ["zamknięte drzwi"],
+        "uk": ["зачинені двері"]
       }
     },
     {
@@ -5569,7 +6045,9 @@
         "cs": ["Chladná láva"],
         "sv": ["Kall lava"],
         "be": ["Халодная лава"],
-        "eo": ["Malvarma lafo"]
+        "eo": ["Malvarma lafo"],
+        "pl": ["zimna lawa"],
+        "uk": ["холодна лава"]
       }
     },
     {
@@ -5588,7 +6066,9 @@
         "cs": ["Vstup na podlaží"],
         "sv": ["Ingång till våningen"],
         "be": ["Уваход на паверх"],
-        "eo": ["Keletaĝa enirejo"]
+        "eo": ["Keletaĝa enirejo"],
+        "pl": ["wejście na piętro"],
+        "uk": ["вхід на поверх"]
       }
     },
     {
@@ -5607,7 +6087,9 @@
         "cs": ["Východ z podlaží"],
         "sv": ["Utgång från våningen"],
         "be": ["Выхад з паверха"],
-        "eo": ["Keletaĝa elirejo"]
+        "eo": ["Keletaĝa elirejo"],
+        "pl": ["zejście z piętra"],
+        "uk": ["вихід з поверху"]
       }
     },
     {
@@ -5626,7 +6108,9 @@
         "cs": ["Žhavá houba"],
         "sv": ["Glödsvamp"],
         "be": ["Тлеючыя паганкі"],
-        "eo": ["Ardofungoj"]
+        "eo": ["Ardofungoj"],
+        "pl": ["tlące grzyby"],
+        "uk": ["жарогриб"]
       }
     },
     {
@@ -5645,7 +6129,9 @@
         "cs": ["Žhavý mech"],
         "sv": ["Glödmossa"],
         "be": ["Тлеючы мох"],
-        "eo": ["Ardomuskoj"]
+        "eo": ["Ardomuskoj"],
+        "pl": ["tlący mech"],
+        "uk": ["жаромох"]
       }
     },
     {
@@ -5664,7 +6150,9 @@
         "cs": ["Ohořeliny"],
         "sv": ["Glöd"],
         "be": ["Вуголле"],
-        "eo": ["Ardaĵoj"]
+        "eo": ["Ardaĵoj"],
+        "pl": ["zgliszcza"],
+        "uk": ["жарини"]
       },
       "sentences": false
     },
@@ -5684,7 +6172,9 @@
         "cs": ["Prázdná studna"],
         "sv": ["Tom brunn"],
         "be": ["Пусты калодзеж"],
-        "eo": ["Malplena puto"]
+        "eo": ["Malplena puto"],
+        "pl": ["pusta studnia"],
+        "uk": ["висохлий колодязь"]
       }
     },
     {
@@ -5703,7 +6193,9 @@
         "cs": ["Ohnivá past"],
         "sv": ["Eldfälla"],
         "be": ["Вогненная пастка"],
-        "eo": ["Fajra kaptilo"]
+        "eo": ["Fajra kaptilo"],
+        "pl": ["pułapka ognista"],
+        "uk": ["вогняна пастка"]
       }
     },
     {
@@ -5722,7 +6214,9 @@
         "cs": ["Podlaha"],
         "sv": ["Golv"],
         "be": ["Падлога"],
-        "eo": ["Planko"]
+        "eo": ["Planko"],
+        "pl": ["podłoga"],
+        "uk": ["підлога"]
       },
       "from": {
         "de": "自译"
@@ -5745,7 +6239,9 @@
         "cs": ["Světelkující mech"],
         "sv": ["Fluorescerande mossa"],
         "be": ["Яскравы мох"],
-        "eo": ["Briletaj muskoj"]
+        "eo": ["Briletaj muskoj"],
+        "pl": ["fluorescencyjny mech"],
+        "uk": ["люмінесцентний мох"]
       }
     },
     {
@@ -5764,7 +6260,9 @@
         "cs": ["Světelkující houby"],
         "sv": ["Fluorescerande svampar"],
         "be": ["Яскравыя грыбы"],
-        "eo": ["Briletaj fungoj"]
+        "eo": ["Briletaj fungoj"],
+        "pl": ["fluorescencyjne grzyby"],
+        "uk": ["люмінесцентні гриби"]
       }
     },
     {
@@ -5783,7 +6281,9 @@
         "cs": ["Tráva"],
         "sv": ["Gräs"],
         "be": ["Трава"],
-        "eo": ["Herbo"]
+        "eo": ["Herbo"],
+        "pl": ["trawa"],
+        "uk": ["трава"]
       },
       "sentences": false
     },
@@ -5803,7 +6303,9 @@
         "cs": ["Chňapající past"],
         "sv": ["Greppfälla"],
         "be": ["Хапальная пастка"],
-        "eo": ["tenanta kaptilo"]
+        "eo": ["tenanta kaptilo"],
+        "pl": ["chwytająca pułapka"],
+        "uk": ["хапальна пастка"]
       }
     },
     {
@@ -5822,7 +6324,9 @@
         "cs": ["Vysoké kvetoucí rostliny"],
         "sv": ["Högblommande blommor"],
         "be": ["Высокія кветкі"],
-        "eo": ["Altaj floroj"]
+        "eo": ["Altaj floroj"],
+        "pl": ["wysokie kwitnące rośliny"],
+        "uk": ["високі квітучі рослини"]
       }
     },
     {
@@ -5841,7 +6345,9 @@
         "cs": ["Vysoká tráva"],
         "sv": ["Högt gräs"],
         "be": ["Высокая трава"],
-        "eo": ["Alta herbo"]
+        "eo": ["Alta herbo"],
+        "pl": ["wysoka trawa"],
+        "uk": ["висока трава"]
       }
     },
     {
@@ -5860,7 +6366,9 @@
         "cs": ["Blesková past"],
         "sv": ["Blixtfälla"],
         "be": ["Электрычная пастка"],
-        "eo": ["Fulma kaptilo"]
+        "eo": ["Fulma kaptilo"],
+        "pl": ["pułapka elektryczna"],
+        "uk": ["електрична пастка"]
       }
     },
     {
@@ -5879,7 +6387,9 @@
         "cs": ["Zamčený východ z podlaží"],
         "sv": ["Låst utgång från våningen"],
         "be": ["Замкнёны выхад з паверха"],
-        "eo": ["Ŝlosita elirejo el keletaĝo"]
+        "eo": ["Ŝlosita elirejo el keletaĝo"],
+        "pl": ["zamknięte zejście"],
+        "uk": ["замкнений вихід"]
       }
     },
     {
@@ -5898,7 +6408,9 @@
         "cs": ["Zamčené dveře"],
         "sv": ["Låst dörr"],
         "be": ["Замкнёныя дзверы"],
-        "eo": ["Ŝlosita pordo"]
+        "eo": ["Ŝlosita pordo"],
+        "pl": ["drzwi zamknięte na klucz"],
+        "uk": ["замкнені двері"]
       }
     },
     {
@@ -5917,7 +6429,9 @@
         "cs": ["Kalná voda"],
         "sv": ["Murket vatten"],
         "be": ["Каламутная вада"],
-        "eo": ["Malklara akvo"]
+        "eo": ["Malklara akvo"],
+        "pl": ["mętna woda"],
+        "uk": ["мутна вода"]
       }
     },
     {
@@ -5936,7 +6450,9 @@
         "cs": ["Otevřené dveře"],
         "sv": ["Öppen dörr"],
         "be": ["Адчыненыя дзверы"],
-        "eo": ["Malfermita pordo"]
+        "eo": ["Malfermita pordo"],
+        "pl": ["otwarte drzwi"],
+        "uk": ["відчинені двері"]
       }
     },
     {
@@ -5955,7 +6471,9 @@
         "cs": ["Past s paralyzujícím plynem"],
         "sv": ["Förlamningsgasfälla"],
         "be": ["Пастка з паралізуючым газам"],
-        "eo": ["Paraliz-gasa kaptilo"]
+        "eo": ["Paraliz-gasa kaptilo"],
+        "pl": ["pułapka z gazem paraliżującym"],
+        "uk": ["пастка з паралітичним газом"]
       }
     },
     {
@@ -5972,7 +6490,9 @@
         "cs": ["Podstavec"],
         "sv": ["Piedestal"],
         "be": ["П'едэстал"],
-        "eo": ["Piedestalo"]
+        "eo": ["Piedestalo"],
+        "pl": ["piedestał"],
+        "uk": ["п'єдестал"]
       },
       "sentences": false
     },
@@ -5992,7 +6512,9 @@
         "cs": ["Pilíř"],
         "sv": ["Pelare"],
         "be": ["Калона"],
-        "eo": ["Kolono"]
+        "eo": ["Kolono"],
+        "pl": ["kolumna"],
+        "uk": ["колона"]
       },
       "sentences": false
     },
@@ -6012,7 +6534,9 @@
         "cs": ["Jedovatá šipková past"],
         "sv": ["Giftpilfälla"],
         "be": ["Пастка з атрутным дроцікам"],
-        "eo": ["venen-sageta kaptilo"]
+        "eo": ["venen-sageta kaptilo"],
+        "pl": ["strzałkowa pułapka z trucizną"],
+        "uk": ["пастка з отруйними дротиками"]
       },
       "from": {
         "ja": "自译",
@@ -6039,7 +6563,9 @@
         "cs": ["Cedule"],
         "sv": ["Skylt"],
         "be": ["Шыльда"],
-        "eo": ["Ŝildo"]
+        "eo": ["Ŝildo"],
+        "pl": ["tabliczka"],
+        "uk": ["табличка"]
       },
       "sentences": false
     },
@@ -6057,7 +6583,9 @@
         "cs": ["Socha"],
         "sv": ["Staty"],
         "be": ["Статуя"],
-        "eo": ["Statuo"]
+        "eo": ["Statuo"],
+        "pl": ["posąg"],
+        "uk": ["статуя"]
       },
       "sentences": false
     },
@@ -6077,7 +6605,9 @@
         "cs": ["Vyvolávací past"],
         "sv": ["Tillkallande fälla"],
         "be": ["Пастка заклікання"],
-        "eo": ["alvoka kaptilo"]
+        "eo": ["alvoka kaptilo"],
+        "pl": ["pułapka przyzywająca"],
+        "uk": ["пастка виклику"]
       },
       "from": {
         "ru": "自译",
@@ -6101,7 +6631,9 @@
         "cs": ["Podezřele barevná voda"],
         "sv": ["Misstänkt färgat vatten"],
         "be": ["Вада падазронага колеру"],
-        "eo": ["Suspekte kolorigita akvo"]
+        "eo": ["Suspekte kolorigita akvo"],
+        "pl": ["podejrzanie zabarwiona woda"],
+        "uk": ["вода підозрілого кольору"]
       }
     },
     {
@@ -6120,7 +6652,9 @@
         "cs": ["Toxická past"],
         "sv": ["Fälla för giftig gas"],
         "be": ["Пастка з атрутным газам"],
-        "eo": ["toks-gasa kaptilo"]
+        "eo": ["toks-gasa kaptilo"],
+        "pl": ["pułapka z toksycznym gazem"],
+        "uk": ["пастка з отруйним газом"]
       },
       "from": {
         "ru": "自译",
@@ -6146,7 +6680,9 @@
         "cs": ["Aktivovaná past"],
         "sv": ["Triggerad fälla"],
         "be": ["Спрацаваная пастка"],
-        "eo": ["aktivigita kaptilo"]
+        "eo": ["aktivigita kaptilo"],
+        "pl": ["użyta pułapka"],
+        "uk": ["спрацьована пастка"]
       }
     },
     {
@@ -6165,7 +6701,9 @@
         "cs": ["Odemknutý východ z podlaží"],
         "sv": ["Upplåst utgång från våningen"],
         "be": ["Адчынены выхад з паверха"],
-        "eo": ["Malŝlosita elirejo el keletaĝo"]
+        "eo": ["Malŝlosita elirejo el keletaĝo"],
+        "pl": ["otwarte zejście"],
+        "uk": ["відімкнений вихід"]
       }
     },
     {
@@ -6184,7 +6722,9 @@
         "cs": ["Zeď"],
         "sv": ["Vägg"],
         "be": ["Сцяна"],
-        "eo": ["Muro"]
+        "eo": ["Muro"],
+        "pl": ["ściana"],
+        "uk": ["стіна"]
       },
       "sentences": false
     },
@@ -6204,7 +6744,9 @@
         "cs": ["Voda"],
         "sv": ["Vatten"],
         "be": ["Вада"],
-        "eo": ["Akvo"]
+        "eo": ["Akvo"],
+        "pl": ["woda"],
+        "uk": ["вода"]
       },
       "sentences": false
     },
@@ -6224,7 +6766,9 @@
         "cs": ["Studna"],
         "sv": ["Brunn"],
         "be": ["Калодзеж"],
-        "eo": ["Puto"]
+        "eo": ["Puto"],
+        "pl": ["studnia"],
+        "uk": ["колодязь"]
       },
       "sentences": false
     },
@@ -6244,7 +6788,9 @@
         "cs": ["Snobýl"],
         "sv": ["drömört"],
         "be": ["Дурман-трава"],
-        "eo": ["sonĝoherbo"]
+        "eo": ["sonĝoherbo"],
+        "pl": ["sennoziele"],
+        "uk": ["дурман"]
       }
     },
     {
@@ -6263,7 +6809,9 @@
         "cs": ["Kořeník"],
         "sv": ["jordrot"],
         "be": ["Зямлякорань"],
-        "eo": ["terradiko"]
+        "eo": ["terradiko"],
+        "pl": ["ziemiokorzeń"],
+        "uk": ["дубокорінь"]
       },
       "replaces": {
         "zh-Hans": ["地缚种"]
@@ -6285,7 +6833,9 @@
         "cs": ["Zmizolist"],
         "sv": ["flyktlöv"],
         "be": ["Ведзьміна кветка"],
-        "eo": ["perefolio"]
+        "eo": ["perefolio"],
+        "pl": ["znikoliść"],
+        "uk": ["порталець"]
       }
     },
     {
@@ -6304,7 +6854,9 @@
         "cs": ["Ohnikvět"],
         "sv": ["eldblomma"],
         "be": ["Вогненная лілея"],
-        "eo": ["fajrofloro"]
+        "eo": ["fajrofloro"],
+        "pl": ["ogniokwiat"],
+        "uk": ["драконка"]
       }
     },
     {
@@ -6323,7 +6875,9 @@
         "cs": ["Rostlinná zbroj"],
         "sv": ["växtrustning"],
         "be": ["раслінны даспех"],
-        "eo": ["vegetaĵa defendaĵo"]
+        "eo": ["vegetaĵa defendaĵo"],
+        "pl": ["zielna zbroja"],
+        "uk": ["природний захист"]
       }
     },
     {
@@ -6342,7 +6896,9 @@
         "cs": ["Rostlinné léčení"],
         "sv": ["örtläkande"],
         "be": ["травяное ацаленне"],
-        "eo": ["vegetaĵa sanigado"]
+        "eo": ["vegetaĵa sanigado"],
+        "pl": ["roślinne leczenie"],
+        "uk": ["трав'яне зцілення"]
       }
     },
     {
@@ -6361,7 +6917,9 @@
         "cs": ["Leděnka"],
         "sv": ["ishatt"],
         "be": ["Зюзін бэз"],
-        "eo": ["glacibobelo"]
+        "eo": ["glacibobelo"],
+        "pl": ["szronogłówka"],
+        "uk": ["морозяник"]
       }
     },
     {
@@ -6380,7 +6938,9 @@
         "cs": ["Hnilůvka"],
         "sv": ["rötbär"],
         "be": ["Гнілаягада"],
-        "eo": ["putrober"]
+        "eo": ["putrober"],
+        "pl": ["gnilojagoda"],
+        "uk": ["гнилоягода"]
       },
       "from": {
         "zh-Hant": "自译"
@@ -6402,7 +6962,9 @@
         "cs": ["Jedomech"],
         "sv": ["vemossa"],
         "be": ["Сумнамох"],
-        "eo": ["ĉagrenmusko"]
+        "eo": ["ĉagrenmusko"],
+        "pl": ["jadomech"],
+        "uk": ["горемох"]
       }
     },
     {
@@ -6421,7 +6983,9 @@
         "cs": ["Slunná tráva"],
         "sv": ["solgräs"],
         "be": ["Трыпутнік"],
-        "eo": ["sunherbo"]
+        "eo": ["sunherbo"],
+        "pl": ["słoneczna trawa"],
+        "uk": ["сонях"]
       }
     },
     {
