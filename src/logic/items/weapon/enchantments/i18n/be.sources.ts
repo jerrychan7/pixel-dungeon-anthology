@@ -1,0 +1,18 @@
+// 每条Беларуская出自哪个仓库的哪一条，测试按它逐条核对。新写的。
+
+import type { TranslationSources } from '@shared/i18n';
+import type { en } from './en';
+
+export default {
+  'Death.name': ['shattered', 'items.weapon.enchantments.grim.name'],
+  'Fire.name': { own: '自译，未经母语者审校；旧译文不用：«пламяні» — русізм' },
+  'Horror.name': { own: '自译，未经母语者审校' },
+  'Instability.name': ['shattered', 'items.weapon.enchantments.unstable.name'],
+  'Leech.name': ['shattered', 'items.weapon.enchantments.vampiric.name'],
+  'Luck.name': ['shattered', 'items.weapon.enchantments.lucky.name'],
+  'Paralysis.name': { own: '自译，未经母语者审校' },
+  'Poison.name': { own: '自译，未经母语者审校' },
+  'Shock.name': ['shattered', 'items.weapon.enchantments.shocking.name'],
+  'Slow.name': ['shattered', 'items.weapon.enchantments.chilling.name'],
+  'Tempering.name': { own: '自译，未经母语者审校' },
+} satisfies TranslationSources<typeof en>;
