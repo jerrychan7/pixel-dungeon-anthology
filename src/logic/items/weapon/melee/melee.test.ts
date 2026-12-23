@@ -3,6 +3,8 @@
 import type { ItemScene } from '@logic/testing/item-scene';
 import { beforeEach, describe, expect, test, vi } from 'vitest';
 import { HeroClass } from '@logic/actors/hero/HeroClass';
+import { Badges } from '@logic/Badges';
+import { files } from '@logic/outside';
 import { itemRef } from '@logic/item-refs';
 import { Item } from '@logic/items/Item';
 import { Enchantment, WeaponImbue } from '@logic/items/weapon/Weapon';
@@ -334,4 +336,29 @@ describe('短剑重铸', () => {
     expect(scene.hero.belongings.backpack.items).toContain(sword);
     expect(scene.hero.belongings.weapon).toBeNull();
   });
+});
+
+// 原版读出的熟悉程度是 0 时补成 20，读出 1 时再打中一次就认出来。
+test.each<[number, number]>([
+  [1, 1],
+  [0, 20],
+])('存档里的熟悉程度 %i', (stored, loaded) => {
+  const bundle = files.newBundle();
+  const dagger = new Dagger();
+  dagger.storeInBundle(bundle);
+  bundle.put('unfamiliarity', stored);
+  const read = new Dagger();
+  read.restoreFromBundle(bundle);
+  const again = files.newBundle();
+  read.storeInBundle(again);
+  expect(again.getInt('unfamiliarity')).toBe(loaded);
+});
+
+test('打中认出来时检查徽章', () => {
+  const dagger = new Dagger();
+  const validate = vi.spyOn(Badges, 'validateItemLevelAquired');
+  for (let i = 0; i < 20; i += 1) {
+    dagger.proc(scene.hero, scene.hero, 1);
+  }
+  expect(validate).toHaveBeenCalledWith(dagger);
 });

@@ -2,6 +2,7 @@
 
 import type { ItemScene } from '@logic/testing/item-scene';
 import { beforeEach, describe, expect, test, vi } from 'vitest';
+import { Badges } from '@logic/Badges';
 import { Affection } from '@logic/items/armor/glyphs/Affection';
 import { Bounce } from '@logic/items/armor/glyphs/Bounce';
 import { Stench } from '@logic/items/armor/glyphs/Stench';
@@ -113,11 +114,34 @@ describe('挨打以后', () => {
       armor.proc(scene.hero, scene.hero, 1);
     }
     expect(armor.levelKnown).toBe(false);
+    const validate = vi.spyOn(Badges, 'validateItemLevelAquired');
     armor.proc(scene.hero, scene.hero, 1);
     expect(armor.levelKnown).toBe(true);
+    expect(validate).toHaveBeenCalledWith(armor);
     expect(logged()).toEqual([
       'you are now familiar enough with your mail armor to identify it. It is mail armor :13.',
     ]);
+  });
+
+  // 原版读出 0 才补回 10。读出来的 1 照用；认出来以后存下的是 0。
+  test.each<[number, boolean]>([
+    [9, true],
+    [10, false],
+  ])('挨打 %i 次后读档，不知道等级时再挨一下认出来：%s', (hits, known) => {
+    registerStored([{ id: 'items.armor.MailArmor', restorable: true, cl: MailArmor }]);
+    const armor = new MailArmor();
+    for (let i = 0; i < hits; i += 1) {
+      armor.proc(scene.hero, scene.hero, 0);
+    }
+    const bundle = new Bundle();
+    bundle.put('a', armor);
+    const loaded = Bundle.read(Bundle.write(bundle))?.get('a');
+    if (!(loaded instanceof MailArmor)) {
+      throw new Error('读回来的不是锁甲。');
+    }
+    loaded.levelKnown = false;
+    loaded.proc(scene.hero, scene.hero, 0);
+    expect(loaded.levelKnown).toBe(known);
   });
 
   test('存档保留刻印和熟悉程度', () => {
@@ -202,4 +226,51 @@ describe('穿脱', () => {
     expect(armor.info()).toContain('up to 15 points per attack');
     expect(armor.info()).toContain('will decrease your movement speed');
   });
+});
+
+// 原版各处掷的是 Int(3)、Int(3)、Int(2)、Int(10)，取的值放在换一个上限就会变结果的地方。
+test('生成：可能一直升到 3 级再刻印', () => {
+  const rolls = useRolls(scene.view, [0.3, 0.3, 0.3, 0.4, 0.095, 0]);
+  const armor = new MailArmor().random();
+  expect([armor.level(), armor.cursed, armor.isInscribed(), rolls.rest()]).toEqual([
+    3,
+    false,
+    true,
+    [],
+  ]);
+});
+
+test('穿上诅咒的护甲报一句话；穿脱都换造型', () => {
+  const { hero } = scene;
+  const armor = new MailArmor();
+  armor.cursed = true;
+  armor.collect(hero.belongings.backpack);
+  const look = vi.spyOn(hero.sprite, 'updateArmor');
+  armor.doEquip(hero);
+  expect(logged()).toEqual([`your ${String(armor)} constricts around you painfully`]);
+  expect(look).toHaveBeenLastCalledWith(3);
+  armor.cursed = false;
+  const spend = vi.spyOn(hero, 'spendAndNext');
+  expect(armor.doUnequip(hero, true)).toBe(true);
+  expect(hero.belongings.armor).toBeNull();
+  expect(look).toHaveBeenLastCalledWith(0);
+  // 只脱不穿时这一下单独结束回合。
+  expect(spend).toHaveBeenCalledTimes(1);
+});
+
+test('说明逐字照原版：力量正好够、只知道没诅咒、没有刻印时都不多说', () => {
+  const armor = new MailArmor().identify();
+  scene.hero.STRValue = 13;
+  const known =
+    'Interlocking metal links make for a tough but flexible suit of armor.\n\n' +
+    'This mail armor provides damage absorption up to 6 points per attack. ';
+  expect(armor.info()).toBe(known);
+  armor.inscribeWith(new Bounce());
+  expect(armor.info()).toContain('It is enchanted.');
+  const unknown = new MailArmor();
+  expect(unknown.info()).toBe(
+    'Interlocking metal links make for a tough but flexible suit of armor.\n\n' +
+      'Typical mail armor provides damage absorption up to 6 points per attack ' +
+      ' and requires 13 points of strength. ',
+  );
 });

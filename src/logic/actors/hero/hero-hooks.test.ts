@@ -1,7 +1,14 @@
-// 覆盖：[Hero.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/hero/Hero.java#shoot,defenseProc,onMotionComplete,immunities,add,rest,TIME_TO_REST,storeInBundle,restoreFromBundle)、[Belongings.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/hero/Belongings.java#resurrect,charge,discharge,observe)、[HeroClass.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/hero/HeroClass.java#perks,WAR_PERKS,MAG_PERKS,ROG_PERKS,HUN_PERKS)。
+// 覆盖：[Hero.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/hero/Hero.java#shoot,defenseProc,onMotionComplete,immunities,add,rest,TIME_TO_REST,dr,attackProc,damage,storeInBundle,restoreFromBundle)、[Belongings.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/hero/Belongings.java#resurrect,charge,discharge,observe,BACKPACK_SIZE,getKey,countIronKeys,storeInBundle,restoreFromBundle)、[HeroClass.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/hero/HeroClass.java#perks,WAR_PERKS,MAG_PERKS,ROG_PERKS,HUN_PERKS)。
 
 import type { ItemWorld } from '@logic/testing/item-world';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
+import { Barkskin } from '@logic/actors/buffs/Barkskin';
+import { Combo } from '@logic/actors/buffs/Combo';
+import { SnipersMark } from '@logic/actors/buffs/SnipersMark';
+import { HeroSubClass } from '@logic/actors/hero/HeroSubClass';
+import { Hunger } from '@logic/actors/buffs/Hunger';
+import { Regeneration } from '@logic/actors/buffs/Regeneration';
+import { GoldenKey } from '@logic/items/keys/GoldenKey';
 import { Burning } from '@logic/actors/buffs/Burning';
 import { Paralysis } from '@logic/actors/buffs/Paralysis';
 import { Poison } from '@logic/actors/buffs/Poison';
@@ -320,4 +327,208 @@ test('存档带着生命、位置、命中和回避', () => {
     11,
     6,
   ]);
+});
+
+// 荆棘取到 1 点也会还给对方。
+test('荆棘取到 1 点伤害时还 1 点', () => {
+  new Thorns(new RingOfThorns()).attachTo(world.hero);
+  const rat = new Rat();
+  const damage = vi.spyOn(rat, 'damage').mockImplementation(() => {});
+  useRolls(world.view, [pick(1, 11)]);
+  world.hero.defenseProc(rat, 10);
+  expect(damage).toHaveBeenCalledWith(1, world.hero.buff(Thorns));
+});
+
+test('减伤：护甲小于 0 时按 0 算，再加树皮的层数', () => {
+  const armor = new ClothArmor();
+  armor.degradeBy(3);
+  world.hero.belongings.armor = armor;
+  expect(world.hero.dr()).toBe(0);
+  Buff.affect(world.hero, Barkskin).raiseLevel(3);
+  expect(world.hero.dr()).toBe(3);
+});
+
+describe('子职业的攻击效果', () => {
+  function attacker(subClass: HeroSubClass, weapon: Dagger | WandOfBlink): Rat {
+    world.hero.subClass = subClass;
+    world.hero.belongings.weapon = weapon;
+    vi.spyOn(weapon, 'proc').mockImplementation(() => {});
+    return new Rat();
+  }
+
+  test('用手里或投掷的武器时触发它的效果', () => {
+    const dagger = new Dagger();
+    const rat = attacker(HeroSubClass.NONE, dagger);
+    const proc = vi.spyOn(dagger, 'proc');
+    expect(world.hero.attackProc(rat, 10)).toBe(10);
+    expect(proc).toHaveBeenCalledWith(world.hero, rat, 10);
+  });
+
+  // 第 3 下起多打 伤害 * (连击数 - 2) / 5。
+  test('角斗士用近战武器连击，第三下多打 2 点', () => {
+    const rat = attacker(HeroSubClass.GLADIATOR, new Dagger());
+    expect([1, 2, 3].map(() => world.hero.attackProc(rat, 10))).toEqual([10, 10, 12]);
+  });
+
+  test('没有子职业、拿法杖的角斗士都不连击', () => {
+    const rat = attacker(HeroSubClass.NONE, new Dagger());
+    world.hero.attackProc(rat, 10);
+    attacker(HeroSubClass.GLADIATOR, new WandOfBlink());
+    world.hero.attackProc(rat, 10);
+    expect(world.hero.buff(Combo)).toBeNull();
+  });
+
+  test.each<[number, number, number]>([
+    [10, 2, 12],
+    [1, 2, 3],
+    [0, 1, 1],
+  ])('战斗法师打出 %i 点伤害后法杖有 %i 次充能，伤害变成 %i', (damage, charges, result) => {
+    const wand = new WandOfBlink();
+    wand.curCharges = 1;
+    wand.maxCharges = 3;
+    const rat = attacker(HeroSubClass.BATTLEMAGE, wand);
+    const update = vi.spyOn(wand, 'updateQuickslot');
+    expect(world.hero.attackProc(rat, damage)).toBe(result);
+    expect(wand.curCharges).toBe(charges);
+    expect(update.mock.calls.length > 0).toBe(damage > 0);
+  });
+
+  test('战斗法师的法杖充能已满时改为损耗法杖，不再加充能', () => {
+    const wand = new WandOfBlink();
+    wand.curCharges = wand.maxCharges = 3;
+    const rat = attacker(HeroSubClass.BATTLEMAGE, wand);
+    const use = vi.spyOn(wand, 'use');
+    expect(world.hero.attackProc(rat, 10)).toBe(13);
+    expect(wand.curCharges).toBe(3);
+    expect(use).toHaveBeenCalledTimes(1);
+  });
+
+  test('别的子职业拿法杖打人不加伤害', () => {
+    const rat = attacker(HeroSubClass.NONE, new WandOfBlink());
+    expect(world.hero.attackProc(rat, 10)).toBe(10);
+  });
+
+  // 原版的 switch 里战斗法师那一支没有 break，所以投掷时也做标记。标记持续 1.1 倍的攻击时间。
+  test.each<[HeroSubClass, boolean, boolean]>([
+    [HeroSubClass.SNIPER, true, true],
+    [HeroSubClass.BATTLEMAGE, true, true],
+    [HeroSubClass.NONE, true, false],
+    [HeroSubClass.SNIPER, false, false],
+  ])('子职业 %s，投掷：%s，标记目标：%s', (subClass, thrown, marked) => {
+    const rat = attacker(subClass, new Dagger());
+    if (thrown) {
+      const dart = new Dart();
+      vi.spyOn(dart, 'proc').mockImplementation(() => {});
+      world.hero.rangedWeapon = dart;
+    }
+    world.hero.attackProc(rat, 10);
+    const mark = world.hero.buff(SnipersMark);
+    expect(mark !== null).toBe(marked);
+    if (mark !== null) {
+      expect([mark.object, mark.cooldown()]).toEqual([rat.id(), 1.1]);
+    }
+  });
+});
+
+// 生命上限 20，原版的界线是 0 < HP 且 HP <= 20 * 0.4。
+test.each<[number, boolean]>([
+  [9, false],
+  [8, true],
+  [1, true],
+  [0, false],
+])('狂战士受伤后剩 %i 点生命时狂怒：%s', (left, furious) => {
+  vi.spyOn(world.hero, 'die').mockImplementation(() => {});
+  world.hero.subClass = HeroSubClass.BERSERKER;
+  world.hero.damage(world.hero.HP - left, {});
+  expect(world.hero.buff(Fury) !== null).toBe(furious);
+});
+
+test('存档带着四件装备，读回来重新生效，原来背包里的东西清掉', () => {
+  const { belongings } = world.hero;
+  const wand = new WandOfBlink();
+  wand.curCharges = 0;
+  belongings.weapon = wand;
+  belongings.armor = new ClothArmor();
+  belongings.ring1 = new RingOfAccuracy();
+  belongings.ring2 = new RingOfEvasion();
+  new Food().collect(belongings.backpack);
+  const bundle = new Bundle();
+  belongings.storeInBundle(bundle);
+
+  const read = new Hero();
+  new Amulet().collect(read.belongings.backpack);
+  const charge = vi.spyOn(WandOfBlink.prototype, 'charge');
+  read.belongings.restoreFromBundle(present(Bundle.read(Bundle.write(bundle)), '容器'));
+  const { weapon, armor, ring1, ring2, backpack } = read.belongings;
+  expect([weapon, armor, ring1, ring2].map((item) => item?.constructor)).toEqual([
+    WandOfBlink,
+    ClothArmor,
+    RingOfAccuracy,
+    RingOfEvasion,
+  ]);
+  expect(backpack.items.map((item) => item.constructor)).toEqual([Food]);
+  expect(charge).toHaveBeenCalledWith(read);
+  expect(read.buff(Accuracy)).not.toBeNull();
+  expect(read.buff(Evasion)).not.toBeNull();
+});
+
+// 原版先算察觉再读等级，所以读档以后按职业和 1 级算。
+test('读档以后 5 级盗贼的察觉按 1 级算', () => {
+  world.hero.heroClass = HeroClass.ROGUE;
+  world.hero.lvl = 5;
+  world.hero.live();
+  const bundle = new Bundle();
+  world.hero.storeInBundle(bundle);
+  const read = new Hero();
+  Dungeon.hero = read;
+  read.restoreFromBundle(present(Bundle.read(Bundle.write(bundle)), '容器'));
+  expect(read.awareness).toBeCloseTo(0.15);
+});
+
+test('新英雄没有虚弱，也不在睡到满血', () => {
+  const hero = new Hero();
+  expect([hero.weakened, hero.restoreHealth]).toEqual([false, false]);
+});
+
+test('复活以后重新挂上恢复和饥饿', () => {
+  const { hero } = world;
+  for (const buff of [hero.buff(Regeneration), hero.buff(Hunger)]) {
+    buff?.detach();
+  }
+  hero.resurrect(3);
+  expect([hero.buff(Regeneration), hero.buff(Hunger)]).not.toContain(null);
+});
+
+test('主背包能放 19 件，放进去的法杖用英雄充能', () => {
+  const { backpack } = world.hero.belongings;
+  expect(backpack.name()).toBe('backpack');
+  const wand = new WandOfBlink();
+  const charge = vi.spyOn(wand, 'charge');
+  wand.collect(backpack);
+  expect(charge).toHaveBeenCalledWith(world.hero);
+  while (new Dagger().collect(backpack)) {
+    // 放到放不下为止。
+  }
+  expect(backpack.items).toHaveLength(19);
+});
+
+test('找钥匙要同一种、同一层；数铁钥匙只数本层的，重数不累加', () => {
+  const { belongings } = world.hero;
+  const iron = new IronKey();
+  iron.depth = 2;
+  const golden = new GoldenKey();
+  golden.depth = 3;
+  // 本层的别种钥匙不算铁钥匙。
+  const other = new GoldenKey();
+  other.depth = 2;
+  other.collect(belongings.backpack);
+  iron.collect(belongings.backpack);
+  golden.collect(belongings.backpack);
+  expect(belongings.getKey(IronKey, 3)).toBeNull();
+  expect(belongings.getKey(IronKey, 2)).toBe(iron);
+  expect(belongings.getKey(GoldenKey, 3)).toBe(golden);
+  Dungeon.depth = 2;
+  belongings.countIronKeys();
+  belongings.countIronKeys();
+  expect(IronKey.curDepthQuantity).toBe(1);
 });

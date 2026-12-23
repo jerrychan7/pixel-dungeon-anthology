@@ -1,8 +1,19 @@
 // 覆盖：[Ring.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/rings/Ring.java#doEquip,activate,doUnequip,effectiveLevel,renewBuff,getBroken,fix,maxDurability,name,identify,random,allKnown,storeInBundle,restoreFromBundle,attachTo,act)、[RingOfElements.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/rings/RingOfElements.java#EMPTY,FULL,resistances,durationFactor)、[RingOfDetection.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/rings/RingOfDetection.java#doEquip)、[RingOfHaggler.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/rings/RingOfHaggler.java#random,doPickUp,isUpgradable,use)、[RingOfThorns.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/rings/RingOfThorns.java#random,doPickUp,isUpgradable,use)。
 
-import { beforeEach, describe, expect, test, vi } from 'vitest';
+import { Badge } from '@content/Badge';
+import { Evasion } from '@logic/items/rings/RingOfEvasion';
+import { RingOfSatiety } from '@logic/items/rings/RingOfSatiety';
+import { RingOfHerbalism } from '@logic/items/rings/RingOfHerbalism';
+import { RingOfPower } from '@logic/items/rings/RingOfPower';
+import { RingOfMending } from '@logic/items/rings/RingOfMending';
+import { RingOfShadows } from '@logic/items/rings/RingOfShadows';
+import { present } from '@shared/at';
+import { files } from '@logic/outside';
+import { EquipableItem } from '@logic/items/EquipableItem';
+import { Badges } from '@logic/Badges';
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import type { ItemScene } from '@logic/testing/item-scene';
-import type { Ring } from '@logic/items/rings/Ring';
+import { Ring } from '@logic/items/rings/Ring';
 import { Burning } from '@logic/actors/buffs/Burning';
 import { Poison } from '@logic/actors/buffs/Poison';
 import { HeroClass } from '@logic/actors/hero/HeroClass';
@@ -23,6 +34,10 @@ let scene: ItemScene;
 beforeEach(() => {
   scene = openMagicScene();
   scene.hero.heroClass = HeroClass.WARRIOR;
+});
+
+afterEach(() => {
+  vi.restoreAllMocks();
 });
 
 function wear<T extends Ring>(ring: T): T {
@@ -218,5 +233,182 @@ describe.each([RingOfHaggler, RingOfThorns])('不能升级的 %o', (RingClass) =
     const ring = new RingClass();
     ring.doPickUp(scene.hero);
     expect(ring.isIdentified()).toBe(true);
+  });
+});
+
+describe('摘下、换戴和损坏', () => {
+  const full = () => [wear(new RingOfAccuracy()), wear(new RingOfEvasion())] as const;
+
+  function swap(option: number): RingOfHaste {
+    const third = wear(new RingOfHaste());
+    const question = present(scene.view.questions.at(-1), '问题');
+    answerQuestion(question.id, { option });
+    return third;
+  }
+
+  test('两格都满时先返回假', () => {
+    full();
+    const third = new RingOfHaste();
+    third.collect(scene.hero.belongings.backpack);
+    expect(third.doEquip(scene.hero)).toBe(false);
+  });
+
+  test('背包全满也换得下来：先取出新的再放回旧的，摘和戴各花一回合', () => {
+    const [first] = full();
+    const third = new RingOfHaste();
+    const { backpack } = scene.hero.belongings;
+    third.collect(backpack);
+    while (backpack.items.length < backpack.size) {
+      backpack.items.push(new RingOfThorns());
+    }
+    third.doEquip(scene.hero);
+    const before = scene.hero.cooldown();
+    answerQuestion(present(scene.view.questions.at(-1), '问题').id, { option: 0 });
+    expect(scene.hero.belongings.ring1).toBe(third);
+    expect(backpack.items).toContain(first);
+    expect(backpack.items).not.toContain(third);
+    expect(scene.hero.cooldown() - before).toBe(2);
+  });
+
+  test('要摘的那枚有诅咒时，新的放回背包', () => {
+    const [first] = full();
+    first.cursed = true;
+    const third = swap(0);
+    expect(scene.hero.belongings.ring1).toBe(first);
+    expect(scene.hero.belongings.backpack.items).toContain(third);
+  });
+
+  test('戴上诅咒的戒指报一句话', () => {
+    const ring = new RingOfAccuracy();
+    ring.cursed = true;
+    wear(ring);
+    expect(texts().some((text) => text.endsWith('tightens around your finger painfully'))).toBe(
+      true,
+    );
+  });
+
+  test('第二格摘下以后空出来，之后修理不会把效果挂回去；诅咒的摘不下', () => {
+    const [first, second] = full();
+    const before = scene.hero.cooldown();
+    scene.hero.ready = true;
+    expect(second.doUnequip(scene.hero, true)).toBe(true);
+    // 单独摘下时花一回合，并且让出回合。
+    expect([scene.hero.cooldown() - before, scene.hero.ready]).toEqual([1, false]);
+    expect(scene.hero.belongings.ring2).toBeNull();
+    second.fix();
+    expect(scene.hero.buff(Evasion)).toBeNull();
+    first.cursed = true;
+    expect(first.doUnequip(scene.hero, true)).toBe(false);
+  });
+
+  test('损坏时照物品的规矩处理', () => {
+    const broken = vi.spyOn(EquipableItem.prototype, 'getBroken');
+    wear(new RingOfAccuracy()).getBroken();
+    expect(broken).toHaveBeenCalled();
+  });
+
+  // 原版 100 * (等级 < 16 ? 16 - 等级 : 1)。
+  test.each<[number, number]>([
+    [15, 100],
+    [16, 100],
+    [20, 100],
+  ])('%i 级的耐久是 %i', (level, durability) => {
+    expect(new RingOfAccuracy().maxDurabilityAt(level)).toBe(durability);
+  });
+});
+
+describe('存档和外观', () => {
+  // 原版读出的熟悉程度是 0 时补成 200。
+  test.each<[number, number]>([
+    [1, 1],
+    [5, 5],
+    [0, 200],
+  ])('带着等级和熟悉程度 %i', (stored, loaded) => {
+    const ring = new RingOfAccuracy();
+    ring.upgradeBy(2);
+    ring.ticksToKnow = stored;
+    const bundle = files.newBundle();
+    ring.storeInBundle(bundle);
+    const read = new RingOfAccuracy();
+    read.restoreFromBundle(bundle);
+    expect([read.level(), read.ticksToKnow]).toEqual([2, loaded]);
+  });
+
+  test('读档以后这一局的宝石照旧，名字和图按它来', () => {
+    const first = new RingOfAccuracy();
+    const bundle = files.newBundle();
+    Ring.save(bundle);
+    Ring.initGems();
+    Ring.restore(bundle);
+    const again = new RingOfAccuracy();
+    expect([again.name(), again.image()]).toEqual([first.name(), first.image()]);
+    expect(again.name()).toMatch(/^[a-z]+ ring$/);
+    expect(again.image()).not.toBe(0);
+  });
+});
+
+describe('鉴定和随机生成', () => {
+  test('种类认出时检查徽章；只认出种类不算鉴定过', () => {
+    const badge = vi.spyOn(Badges, 'validateAllRingsIdentified');
+    const ring = new RingOfAccuracy();
+    ring.setKnown();
+    expect(badge).toHaveBeenCalled();
+    expect(ring.isIdentified()).toBe(false);
+  });
+
+  // 原版 lvl = Random.Int(1, 3)，小于 0.3 时诅咒。
+  test('随机生成最多 2 级，正好 0.3 时不诅咒', () => {
+    useRolls(scene.view, [pick(1, 2), 0.3]);
+    const ring = new RingOfAccuracy().random();
+    expect([ring.level(), ring.cursed]).toEqual([2, false]);
+    useRolls(scene.view, [pick(0, 2), 0.5]);
+    expect(new RingOfAccuracy().random().level()).toBe(1);
+  });
+
+  // 原版要求认出的种类数正好是总数减 2。
+  test('认出 10 种时算全认出', () => {
+    const kinds = [
+      RingOfAccuracy,
+      RingOfEvasion,
+      RingOfHaste,
+      RingOfDetection,
+      RingOfElements,
+      RingOfShadows,
+      RingOfMending,
+      RingOfPower,
+      RingOfHerbalism,
+      RingOfSatiety,
+    ];
+    const known = kinds.map((Kind) => {
+      new Kind().setKnown();
+      return Ring.allKnown();
+    });
+    expect(known).toEqual([...kinds.slice(1).map(() => false), true]);
+  });
+
+  // 认出来时查一次物品等级的徽章，3 级就能拿到第一枚。
+  test('盗贼身上认出种类时拿到物品等级徽章', () => {
+    scene.hero.heroClass = HeroClass.ROGUE;
+    const ring = new RingOfAccuracy();
+    ring.upgradeBy(3);
+    ring.levelKnown = true;
+    expect(Badges.isUnlocked(Badge.ITEM_LEVEL_1)).toBe(false);
+    new Accuracy(ring).attachTo(scene.hero);
+    expect(Badges.isUnlocked(Badge.ITEM_LEVEL_1)).toBe(true);
+  });
+
+  test('戴满回合鉴定时拿到物品等级徽章；效果每回合花 1 回合，鉴定过不再报', () => {
+    const ring = new RingOfAccuracy();
+    ring.upgradeBy(3);
+    wear(ring);
+    ring.ticksToKnow = 1;
+    expect(Badges.isUnlocked(Badge.ITEM_LEVEL_1)).toBe(false);
+    const spend = vi.spyOn(accuracy(), 'spend');
+    expect(accuracy().act()).toBe(true);
+    expect(Badges.isUnlocked(Badge.ITEM_LEVEL_1)).toBe(true);
+    expect(spend).toHaveBeenCalledWith(1);
+    scene.logs.length = 0;
+    accuracy().act();
+    expect(texts()).toEqual([]);
   });
 });

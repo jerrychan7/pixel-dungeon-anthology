@@ -1,5 +1,6 @@
 // 覆盖：[Wand.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/Wand.java#actions,doUnequip,collect,charge,power,identify,status,upgrade,updateLevel,wandUsed,random,storeInBundle,restoreFromBundle,zapper,Charger,act,delay)、[WandOfMagicMissile.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/WandOfMagicMissile.java#actions,execute,itemSelector)。
 
+import { files } from '@logic/outside';
 import { beforeEach, describe, expect, test, vi } from 'vitest';
 import type { ItemScene } from '@logic/testing/item-scene';
 import { Buff } from '@logic/actors/buffs/Buff';
@@ -7,11 +8,15 @@ import { Invisibility } from '@logic/actors/buffs/Invisibility';
 import { HeroClass } from '@logic/actors/hero/HeroClass';
 import { itemRef } from '@logic/item-refs';
 import { RingOfPower } from '@logic/items/rings/RingOfPower';
-import { Charger } from '@logic/items/wands/Wand';
+import { Badges } from '@logic/Badges';
+import { QuickSlot } from '@logic/QuickSlot';
+import { putMob, TestMob } from '@logic/testing/item-scene';
+import { useRolls } from '@logic/testing/rolls';
+import { Charger, Wand } from '@logic/items/wands/Wand';
 import { WandOfMagicMissile } from '@logic/items/wands/WandOfMagicMissile';
 import { WandOfSlowness } from '@logic/items/wands/WandOfSlowness';
 import { answerQuestion } from '@logic/questions';
-import { aim, openMagicScene, zap } from '@logic/testing/magic-scene';
+import { aim, finishWaits, openMagicScene, zap } from '@logic/testing/magic-scene';
 import { Bundle } from '@platform/Bundle';
 
 let scene: ItemScene;
@@ -240,4 +245,207 @@ describe('魔弹法杖拆解', () => {
     expect(scene.hero.cooldown()).toBe(2);
     expect(scene.hero.belongings.backpack.items).not.toContain(wand);
   });
+});
+
+test('降级少一格上限，多出的充能一起去掉，快捷栏刷新', () => {
+  const wand = new WandOfSlowness();
+  wand.upgradeBy(2);
+  wand.curCharges = wand.maxCharges;
+  const update = vi.spyOn(wand, 'updateQuickslot');
+  wand.degrade();
+  expect([wand.level(), wand.maxCharges, wand.curCharges]).toEqual([1, 3, 3]);
+  expect(update).toHaveBeenCalled();
+});
+
+// 原版读出的熟悉程度是 0 时补成 40，其他值照用。
+test.each<[number, number]>([
+  [1, 1],
+  [5, 5],
+  [0, 40],
+])('存档带着等级、充能和熟悉程度 %i', (stored, loaded) => {
+  const wand = new WandOfSlowness();
+  wand.upgradeBy(2);
+  wand.curCharges = 1;
+  const bundle = files.newBundle();
+  wand.storeInBundle(bundle);
+  bundle.put('unfamiliarity', stored);
+  bundle.put('curChargeKnown', true);
+  const read = new WandOfSlowness();
+  read.restoreFromBundle(bundle);
+  expect([read.level(), read.maxCharges, read.curCharges]).toEqual([2, 4, 1]);
+  const again = files.newBundle();
+  read.storeInBundle(again);
+  expect([again.getInt('unfamiliarity'), again.getBoolean('curChargeKnown')]).toEqual([
+    loaded,
+    true,
+  ]);
+});
+
+// 嬗变之水换出的法杖可能是 0 级而上限是 3 或 4，读回来不能按等级重算。
+test('0 级法杖的充能上限按存档里的来', () => {
+  const wand = new WandOfSlowness();
+  wand.maxCharges = 4;
+  wand.curCharges = 4;
+  const bundle = files.newBundle();
+  wand.storeInBundle(bundle);
+  const read = new WandOfSlowness();
+  read.restoreFromBundle(bundle);
+  expect([read.level(), read.maxCharges, read.curCharges]).toEqual([0, 4, 4]);
+});
+
+describe('装备、背包和鉴定', () => {
+  test('非法师的菜单只少装备和卸下；还有充能时能施放', () => {
+    scene.hero.heroClass = HeroClass.WARRIOR;
+    const wand = carried(new WandOfSlowness());
+    wand.identify();
+    wand.curCharges = 1;
+    expect(wand.actions(scene.hero)).toEqual(['DROP', 'THROW', 'ZAP']);
+  });
+
+  test('收进背包成功返回真；丢下是物品本身的动作', () => {
+    const wand = new WandOfSlowness();
+    expect(wand.collect(scene.hero.belongings.backpack)).toBe(true);
+    wand.execute(scene.hero, 'DROP');
+    expect(scene.hero.belongings.backpack.items).toEqual([]);
+    expect(scene.hero.buff(Charger)).toBeNull();
+    const { backpack } = scene.hero.belongings;
+    while (backpack.items.length < backpack.size) {
+      backpack.items.push(new WandOfMagicMissile());
+    }
+    expect(new WandOfSlowness().collect(backpack)).toBe(false);
+  });
+
+  test('装备着的激活时开始充能；卸下停止充能，单独花一回合', () => {
+    const wand = new WandOfSlowness();
+    scene.hero.belongings.weapon = wand;
+    const charge = vi.spyOn(wand, 'charge');
+    wand.activate(scene.hero);
+    expect(charge).toHaveBeenCalledWith(scene.hero);
+    const stop = vi.spyOn(wand, 'stopCharging');
+    const spend = vi.spyOn(scene.hero, 'spendAndNext');
+    expect(wand.doUnequip(scene.hero, false)).toBe(true);
+    expect(stop).toHaveBeenCalled();
+    expect(spend).toHaveBeenCalledTimes(1);
+  });
+
+  test('停止充能两次只摘一次状态', () => {
+    const wand = carried(new WandOfSlowness());
+    const detach = vi.spyOn(charger(), 'detach');
+    wand.stopCharging();
+    wand.stopCharging();
+    expect(detach).toHaveBeenCalledTimes(1);
+  });
+
+  test('鉴定要种类、等级和充能次数都知道', () => {
+    const wand = new WandOfSlowness();
+    expect(wand.isIdentified()).toBe(false);
+    // 只知道充能次数。
+    const bundle = files.newBundle();
+    wand.storeInBundle(bundle);
+    bundle.put('curChargeKnown', true);
+    const charged = new WandOfSlowness();
+    charged.restoreFromBundle(bundle);
+    expect(charged.isIdentified()).toBe(false);
+    // 只差充能次数。
+    wand.levelKnown = true;
+    wand.cursedKnown = true;
+    wand.setKnown();
+    expect(wand.isIdentified()).toBe(false);
+  });
+
+  test('认出时检查徽章、刷新快捷栏；升级也刷新', () => {
+    const badge = vi.spyOn(Badges, 'validateAllWandsIdentified');
+    const wand = new WandOfSlowness();
+    const update = vi.spyOn(wand, 'updateQuickslot');
+    wand.identify();
+    expect(badge).toHaveBeenCalled();
+    expect(update).toHaveBeenCalled();
+    update.mockClear();
+    wand.upgrade();
+    expect(update).toHaveBeenCalled();
+  });
+
+  // 原版 6 * (等级 < 16 ? 16 - 等级 : 1)。
+  test.each<[number, number]>([
+    [0, 96],
+    [1, 90],
+    [15, 6],
+    [16, 6],
+    [20, 6],
+  ])('%i 级的耐久是 %i', (level, durability) => {
+    expect(new WandOfSlowness().maxDurabilityAt(level)).toBe(durability);
+  });
+
+  test('施放时有声音，放完刷新快捷栏、损耗一次', () => {
+    const wand = carried(new WandOfSlowness());
+    const use = vi.spyOn(wand, 'use');
+    const update = vi.spyOn(wand, 'updateQuickslot');
+    aim(scene, wand, scene.center + 3);
+    expect(scene.view.events).toContainEqual({ kind: 'sound', name: 'snd_zap.mp3' });
+    finishWaits(scene.view.events);
+    expect(use).toHaveBeenCalled();
+    expect(update).toHaveBeenCalled();
+  });
+
+  test('读档以后这一局的法杖外观照旧', () => {
+    const first = new WandOfSlowness();
+    const bundle = files.newBundle();
+    Wand.save(bundle);
+    Wand.initWoods();
+    Wand.restore(bundle);
+    const again = new WandOfSlowness();
+    expect([again.name(), again.image()]).toEqual([first.name(), first.image()]);
+    expect(again.name()).toMatch(/^[a-z]+ wand$/);
+    expect(again.name()).not.toBe('null wand');
+    expect(again.image()).not.toBe(0);
+  });
+});
+
+test('充能状态挂上成功；每次只加一格、刷新快捷栏、接着轮下一个', () => {
+  const wand = new WandOfSlowness();
+  wand.upgradeBy(2);
+  wand.curCharges = 0;
+  expect(new Charger(wand).attachTo(scene.hero)).toBe(true);
+  const update = vi.spyOn(wand, 'updateQuickslot');
+  const buff = new Charger(wand);
+  buff.attachTo(scene.hero);
+  expect(buff.act()).toBe(true);
+  expect(wand.curCharges).toBe(1);
+  expect(update).toHaveBeenCalledTimes(1);
+});
+
+test('鉴定过的法杖施放以后不会再报一次熟悉了', () => {
+  const wand = carried(new WandOfSlowness());
+  wand.identify();
+  zap(scene, wand, scene.center + 3);
+  expect(texts()).not.toContain('You are now familiar enough with your Wand of Slowness.');
+});
+
+test('只剩一格充能也能施放；飞弹穿过选的格子，停在后面的角色上，记下它', () => {
+  const mob = putMob(new TestMob(), scene.center + 5);
+  const target = vi.spyOn(QuickSlot, 'target');
+  const wand = new WandOfSlowness();
+  wand.curCharges = 1;
+  aim(scene, wand, scene.center + 3);
+  expect(scene.view.events).toContainEqual(
+    expect.objectContaining({ kind: 'magic', to: scene.center + 5 }),
+  );
+  expect(target).toHaveBeenCalledWith(mob);
+});
+
+// 原版：一半的可能升 1 级，升了以后再有 0.15 的可能升 1 级。
+test.each<[number[], number]>([
+  [[0.5], 0],
+  [[0.4, 0.15], 1],
+  [[0.4, 0.1], 2],
+])('随机生成，取到 %o 时是 %i 级', (values, level) => {
+  const rolls = useRolls(scene.view, values);
+  expect(new WandOfSlowness().random().level()).toBe(level);
+  expect(rolls.rest()).toEqual([]);
+});
+
+// 魔弹法杖用基类的飞弹效果。
+test('基类的飞弹带施放声', () => {
+  aim(scene, new WandOfMagicMissile(), scene.center + 3);
+  expect(scene.view.events).toContainEqual({ kind: 'sound', name: 'snd_zap.mp3' });
 });

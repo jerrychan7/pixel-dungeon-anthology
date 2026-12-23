@@ -195,6 +195,27 @@ describe('遗骨', () => {
     expect(Bones.get()).toBeNull();
   });
 
+  // 原版把等级降到 (层数 - 1) * 3 / 5 + 1，并且让人知道它有诅咒。第 6 层是 4。
+  test('没鉴定的装备取出来降到这一层的等级，看得出诅咒', () => {
+    const dagger = new Dagger();
+    dagger.upgradeBy(5);
+    world.hero.belongings.weapon = dagger;
+    Dungeon.depth = 6;
+    useRolls(world.view, [pick(0, 4)]);
+    Bones.leave();
+    const found = present(Bones.get(), '遗骨');
+    expect([found.level(), found.cursed, found.cursedKnown]).toEqual([4, true, true]);
+  });
+
+  // 没升过级的装备恢复时不经过升级，看得出诅咒全靠取出时设置。
+  test('0 级的装备取出来也看得出诅咒', () => {
+    world.hero.belongings.weapon = new Dagger();
+    Dungeon.depth = 1;
+    useRolls(world.view, [pick(0, 4)]);
+    Bones.leave();
+    expect(present(Bones.get(), '遗骨').cursedKnown).toBe(true);
+  });
+
   test('那一格空着时给金币，没有金币给 1 个且不再取随机数', () => {
     Dungeon.gold = 0;
     const rolls = useRolls(world.view, [pick(2, 4)]);

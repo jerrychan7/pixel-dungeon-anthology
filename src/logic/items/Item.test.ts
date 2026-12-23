@@ -1,5 +1,9 @@
 // 覆盖：[Item.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/Item.java#L56-L70,AC_DROP,AC_THROW,defaultAction,name,image,stackable,quantity,level,durability,levelKnown,cursed,cursedKnown,unique,itemComparator,actions,doPickUp,doDrop,doThrow,execute,onThrow,collect,detach,detachAll,onDetach,effectiveLevel,upgrade,degrade,use,isBroken,getBroken,fix,polish,maxDurability,visiblyUpgraded,visiblyCursed,visiblyBroken,isUpgradable,isIdentified,isEquipped,identify,evoke,toString,trueName,glowing,info,desc,price,considerState,virtual,random,status,updateQuickslot,QUANTITY,LEVEL,LEVEL_KNOWN,CURSED,CURSED_KNOWN,DURABILITY,storeInBundle,restoreFromBundle,cast,curUser,curItem,thrower)。
 
+import { Actor } from '@logic/actors/Actor';
+import { GameScene } from '@logic/GameScene';
+import { Rat } from '@logic/actors/mobs/Rat';
+import { Badges } from '@logic/Badges';
 import type { DegradationKind } from '@logic/items/Item';
 import type { ItemWorld } from '@logic/testing/item-world';
 import { ItemCategory } from '@content/ItemCategory';
@@ -618,6 +622,18 @@ describe('快捷栏和存档', () => {
     expect([into.quantity(), into.durability()]).toEqual([7, 17]);
   });
 
+  test.each([1, 0, -1])('%i 级读回来还是这个级别，知道有没有诅咒也带着', (level) => {
+    const item = new Blade();
+    if (level > 0) {
+      item.upgradeBy(level);
+    } else {
+      item.degradeBy(-level);
+    }
+    item.cursedKnown = true;
+    const into = copy(item, new Blade());
+    expect([into.level(), into.cursedKnown]).toEqual([level, true]);
+  });
+
   test('负的等级用降级恢复，知不知道诅咒照旧', () => {
     const item = new Blade();
     item.degradeBy(2);
@@ -664,5 +680,63 @@ describe('快捷栏和存档', () => {
     const into = new Blade();
     into.restoreFromBundle(bundle);
     expect(QuickSlot.primaryValue).toBe(into);
+  });
+});
+
+// 原版 collect 和 detach 里顺带做的事。
+describe('放进和取出时顺带做的事', () => {
+  test('新放进去时检查徽章、刷新快捷栏；合并时刷新原来那件', () => {
+    const badge = vi.spyOn(Badges, 'validateItemLevelAquired');
+    const refresh = vi.spyOn(QuickSlot, 'refresh');
+    const first = new Stone();
+    first.collectToBackpack();
+    expect(badge).toHaveBeenCalledWith(first);
+    expect(refresh).toHaveBeenCalled();
+    const update = vi.spyOn(first, 'updateQuickslot');
+    new Stone().collectToBackpack();
+    expect(update).toHaveBeenCalled();
+  });
+
+  test('英雄死了就不检查徽章', () => {
+    world.hero.HP = 0;
+    const badge = vi.spyOn(Badges, 'validateItemLevelAquired');
+    new Stone().collectToBackpack();
+    expect(badge).not.toHaveBeenCalled();
+  });
+
+  test('整件取出只拿走自己', () => {
+    const { backpack } = world.hero.belongings;
+    const [a, b] = [new Blade(), new Blade()];
+    a.collectToBackpack();
+    b.collectToBackpack();
+    a.detachAll(backpack);
+    expect(backpack.items).toEqual([b]);
+  });
+
+  test('从一叠里取一个时刷新快捷栏', () => {
+    const item = many(new Stone(), 3);
+    item.collectToBackpack();
+    const update = vi.spyOn(item, 'updateQuickslot');
+    item.detach(world.hero.belongings.backpack);
+    expect(update).toHaveBeenCalled();
+  });
+
+  test('两个时名字带数量', () => {
+    expect(String(many(new Stone(), 2))).toBe('stone x2');
+    const upgraded = many(new Stone(), 2);
+    upgraded.upgrade();
+    upgraded.levelKnown = true;
+    expect(String(upgraded)).toBe('stone+1 x2');
+  });
+
+  // 原版 Ballistica.cast(…, false, true)：投出去的东西停在第一个角色身上。
+  test('投掷停在路上的角色身上', () => {
+    const rat = new Rat();
+    rat.pos = HERO_CELL + 2;
+    GameScene.addMob(rat);
+    Actor.occupyCell(rat);
+    const zap = vi.spyOn(world.hero.sprite, 'zap');
+    new Stone().cast(world.hero, HERO_CELL + 4);
+    expect(zap).toHaveBeenCalledWith(HERO_CELL + 2);
   });
 });

@@ -7,6 +7,7 @@ import { Burning } from '@logic/actors/buffs/Burning';
 import { Frost } from '@logic/actors/buffs/Frost';
 import { Mimic } from '@logic/actors/mobs/Mimic';
 import { Wraith } from '@logic/actors/mobs/Wraith';
+import { Badges } from '@logic/Badges';
 import { Dungeon } from '@logic/Dungeon';
 import { GameScene } from '@logic/GameScene';
 import { GLog } from '@logic/GLog';
@@ -316,6 +317,11 @@ describe('烧', () => {
     expect(names()).toEqual(['elmo', 'snd_burning.mp3', 'heapChanged']);
   });
 
+  test('只有生肉时也冒火', () => {
+    put('HEAP', new MysteryMeat()).burn();
+    expect(names()).toEqual(['elmo', 'snd_burning.mp3', 'heapChanged']);
+  });
+
   test('只有露珠时冒蒸汽，全没了就销毁；看不见时没有特效', () => {
     const heap = put('HEAP', new Dewdrop());
     heap.burn();
@@ -342,7 +348,7 @@ describe('烧', () => {
     expect([heap.type, heap.size()]).toEqual(['MIMIC', 1]);
     heap.burn();
     expect(mimicOf(spawn.mock.results[1]?.value).buff(Burning)).not.toBeNull();
-    expect(names()).toContain('flame');
+    expect(world.view.events).toContainEqual(expect.objectContaining({ name: 'flame', count: 5 }));
     expect(heap.isEmpty()).toBe(true);
   });
 });
@@ -456,4 +462,85 @@ describe('存档', () => {
       new Heap().restoreFromBundle(bundle);
     }).toThrow(TypeError);
   });
+});
+
+// 原版打开和炼金时放的几种颗粒，个数和间隔照原版。
+describe('特效的个数', () => {
+  const effects = () =>
+    world.view.events.flatMap<unknown[]>((event) =>
+      event.kind === 'particles'
+        ? [[event.name, event.count, event.interval]]
+        : event.kind === 'splash'
+          ? [['splash', event.count, 0]]
+          : [],
+    );
+
+  test('打开遗骨并且造不出怨灵', () => {
+    vi.spyOn(Wraith, 'spawnAt').mockReturnValue(null);
+    vi.spyOn(world.hero, 'damage').mockImplementation(() => {});
+    const item = new Item();
+    item.cursed = true;
+    put('SKELETON', item).open(world.hero);
+    expect(effects()).toEqual([
+      ['rattle', 3, 0.1],
+      ['shadowCurse', 6, 0],
+    ]);
+  });
+
+  test('种子煮成药水', () => {
+    vi.spyOn(Random, 'Int').mockReturnValue(0);
+    vi.spyOn(Generator, 'randomOf').mockReturnValue(new PotionOfHealing());
+    put('HEAP', many(new RedSeed(), 3)).transmute();
+    expect(effects()).toEqual([
+      ['bubble', 3, 0],
+      ['splash', 3, 0],
+      ['wool', 6, 0],
+      ['evoke', 3, 0],
+    ]);
+  });
+});
+
+test('同类合并时只挪动同类那一件', () => {
+  const old = new Pebble();
+  const below = new Item();
+  const heap = put('HEAP', old, below);
+  heap.drop(new Pebble());
+  expect(heap.items).toEqual([old, below]);
+});
+
+test('销毁以后里面没有东西', () => {
+  const heap = put('HEAP', new Item(), new Item());
+  const { items } = heap;
+  heap.destroy();
+  expect([heap.isEmpty(), items.length]).toEqual([true, 0]);
+});
+
+test.each<[string, () => void, number]>([
+  [
+    'elmo',
+    () => {
+      Heap.burnFX(CELL);
+    },
+    6,
+  ],
+  [
+    'steam',
+    () => {
+      Heap.evaporateFX(CELL);
+    },
+    5,
+  ],
+])('%s 一次放完', (name, call, count) => {
+  call();
+  expect(world.view.events).toContainEqual(
+    expect.objectContaining({ kind: 'particles', name, count, interval: 0 }),
+  );
+});
+
+test('煮成药水时检查徽章', () => {
+  vi.spyOn(Random, 'Int').mockReturnValue(0);
+  vi.spyOn(Generator, 'randomOf').mockReturnValue(new PotionOfHealing());
+  const badge = vi.spyOn(Badges, 'validatePotionsCooked');
+  put('HEAP', many(new RedSeed(), 3)).transmute();
+  expect(badge).toHaveBeenCalled();
 });
