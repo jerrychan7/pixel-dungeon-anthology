@@ -25,9 +25,9 @@ export default {
       ruby: '红宝石',
       amethyst: '紫水晶',
       topaz: '黄玉',
-      onyx: '缟玛瑙',
+      onyx: '黑曜石',
       tourmaline: '碧玺',
-      emerald: '祖母绿',
+      emerald: '绿宝石',
       sapphire: '蓝宝石',
       quartz: '石英',
       agate: '玛瑙',
@@ -39,7 +39,7 @@ export default {
   },
   RingOfDetection: {
     name: '侦测戒指',
-    info: '戴上这枚戒指能让佩戴者自发地侦测到隐藏门和陷阱而不是发时间去搜寻。负等级的侦测戒指会使你的感知变得迟钝，甚至有时你主动探查都无法注意到隐藏门和陷阱。',
+    info: '戴上这枚戒指能让佩戴者自发地侦测到隐藏门和陷阱而不是花时间去搜寻。负等级的侦测戒指会使你的感知变得迟钝，甚至有时你主动探查都无法注意到隐藏门和陷阱。',
   },
   RingOfElements: {
     name: '元素之戒',
@@ -71,7 +71,7 @@ export default {
   },
   RingOfSatiety: {
     name: '饱腹戒指',
-    info: '佩戴这枚戒指会提升你对饥饿的忍耐度，负等级的戒指则会造成相反的效果',
+    info: '佩戴这枚戒指会提升你对饥饿的忍耐度，负等级的戒指则会造成相反的效果。',
   },
   RingOfShadows: {
     name: '暗影戒指',

@@ -21,7 +21,7 @@ export default {
     info: 'A ponta de cada um desses dardos é projetada para fixar-se no alvo, enquanto os compostos instáveis amarrados em sua extensão explodem em chamas brilhantes.',
   },
   Javelin: {
-    name: 'javelin',
+    name: 'lança',
   },
   MissileWeapon: {
     title: 'Arma de Misseis',
@@ -29,9 +29,6 @@ export default {
     no: 'Não, eu mudei de idéia',
     sure: 'Você realmente quer equipar isto como uma arma?',
     average: '\n\nA média de dano desta arma é igual a {damage} pontos por acerto. ',
-    encumbered:
-      'Por causa de sua força inadequada a precisão e velocidade do seu ataque com {name} é diminuída.',
-    strong: 'Por causa de seu excesso de força o dano de seu ataque com {name} é aumentado.',
     held: '\n\nVocê mantém o {name} pronto.',
   },
   Tamahawk: {

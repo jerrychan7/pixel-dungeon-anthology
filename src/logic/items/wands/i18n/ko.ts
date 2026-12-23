@@ -69,25 +69,25 @@ export default {
   },
   WandOfPoison: {
     name: '맹독의 마법 막대',
-    nothing: '아무 일도 일어나지 않았습니다',
+    nothing: '아무일도 일어나지 않았습니다.',
   },
   WandOfReach: {
     transported: '당신은 마법으로 {item} 를 당신의 가방에 넣었다.',
   },
   WandOfRegrowth: {
     name: '재성장의 마법 막대',
-    nothing: '아무 일도 일어나지 않았습니다',
+    nothing: '아무일도 일어나지 않았습니다.',
     info: '"한 생명이 죽으면 또 다른 생명이 태어나는 법... 그리고 영원한 순환은 언제나 계속될지니!"',
   },
   WandOfSlowness: {
     name: '둔화의 마법 막대',
-    nothing: '아무 일도 일어나지 않았습니다',
+    nothing: '아무일도 일어나지 않았습니다.',
     info: '이 마법 막대는 생물체의 공격 속도와 이동 속도를 효과가 끝날 때까지 절반으로 줄여버릴 것입니다.',
   },
   WandOfTeleportation: {
     name: '순간이동의 마법 막대',
     teleported: '{name}이/가 {target}를 어딘가로 순간이동시켰습니다.',
-    nothing: '아무 일도 일어나지 않았다',
+    nothing: '아무일도 일어나지 않았습니다.',
     info: '이 마법 막대에서 나온 광선은 생물체의 의지와 상관없이 현재 층의 무작위 장소로 순간이동시킬 것입니다',
   },
 } satisfies Translation<typeof en, 'ko'>;

@@ -5,8 +5,6 @@ import type { en } from './en';
 
 // 第三项是取用时去掉的后缀。own 是没照抄的原因。
 export default {
-  'Weapon.identify': {
-    own: '取自 remixed:Weapon_Identify，按安卓字符串的规则处理了引号、空白或占位',
-  },
+  'Weapon.identify': { from: ['remixed', 'Weapon_Identify'], reason: '只差引号和空白' },
   'Weapon.incompatible': ['shattered', 'items.weapon.weapon.incompatible'],
 } satisfies TranslationSources<typeof en>;

@@ -15,10 +15,19 @@ export default {
   'Armor.encumberedUnworn': ['espd', 'items.armor.armor.too_heavy', '\\s+'],
   'Armor.typical': { own: '自译：三家没有这句英文的现成译文' },
   'Armor.tooHeavy': { own: '自译：三家没有这句英文的现成译文' },
-  'Armor.wearing': { own: '由 remixed 的 Armor_Info7a 拼成整句' },
-  'Armor.wearingCursed': { own: '由 remixed 的 Armor_Info7a、Armor_Info7b 拼成整句' },
+  'Armor.wearing': {
+    from: ['remixed', 'Armor_Info7a'],
+    edits: [['%2$s', '']],
+    reason: '把 Armor_Info7a 几段拼成整句',
+  },
+  'Armor.wearingCursed': {
+    from: ['remixed', 'Armor_Info7a'],
+    edits: [['%2$s', '，并且因为它被诅咒了，你无力将其脱下']],
+    reason: '把 Armor_Info7a、Armor_Info7b 几段拼成整句',
+  },
   'Armor.lurking': {
-    own: '取自 remixed:Armor_Info8；更高次序仓库里同一句英文用在别的东西上，不套用',
+    from: ['remixed', 'Armor_Info8'],
+    reason: '更高次序仓库里同一句英文用在别的东西上，不套用',
   },
   'ClassArmor.lowHealth': ['espd', 'items.armor.classarmor.low_hp'],
   'ClassArmor.notEquipped': ['shattered', 'items.armor.classarmor.not_equipped'],
@@ -29,7 +38,12 @@ export default {
   'HuntressArmor.notHuntress': ['espd', 'items.armor.huntressarmor.not_huntress'],
   'HuntressArmor.name': ['espd', 'items.armor.huntressarmor.name'],
   'HuntressArmor.info': {
-    own: '取自 espd:items.armor.huntressarmor.desc，按安卓字符串的规则处理了引号、空白或占位',
+    from: ['espd', 'items.armor.huntressarmor.desc'],
+    edits: [
+      ['幻影之', '灵魂飞'],
+      ['刀', '刃'],
+    ],
+    reason: '和技能名「灵魂飞刃」一致',
   },
   'LeatherArmor.name': ['shattered', 'items.armor.leatherarmor.name'],
   'LeatherArmor.info': ['shattered', 'items.armor.leatherarmor.desc'],
@@ -41,7 +55,8 @@ export default {
   'PlateArmor.name': ['shattered', 'items.armor.platearmor.name'],
   'PlateArmor.info': ['shattered', 'items.armor.platearmor.desc'],
   'RogueArmor.fov': {
-    own: '取自 espd:items.armor.roguearmor.fov；更高次序仓库里同一句英文用在别的东西上，不套用',
+    from: ['espd', 'items.armor.roguearmor.fov'],
+    reason: '更高次序仓库里同一句英文用在别的东西上，不套用',
   },
   'RogueArmor.notRogue': ['espd', 'items.armor.roguearmor.not_rogue'],
   'RogueArmor.name': ['espd', 'items.armor.roguearmor.name'],
@@ -53,6 +68,12 @@ export default {
   'WarriorArmor.name': ['espd', 'items.armor.warriorarmor.name'],
   'WarriorArmor.prompt': ['espd', 'items.armor.warriorarmor.prompt'],
   'WarriorArmor.info': {
-    own: '取自 espd:items.armor.warriorarmor.desc，按安卓字符串的规则处理了引号、空白或占位',
+    from: ['espd', 'items.armor.warriorarmor.desc'],
+    edits: [
+      ['份装', '身护'],
+      ['却能使得战士能够使用"英勇跳跃"', '能让战士使用“英勇之跃”'],
+      ['所有周围', '周围所有'],
+    ],
+    reason: '原译语句重复，引号改成全角',
   },
 } satisfies TranslationSources<typeof en>;

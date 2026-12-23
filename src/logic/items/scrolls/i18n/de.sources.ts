@@ -6,12 +6,8 @@ import type { en } from './en';
 // 第三项是取用时去掉的后缀。own 是没照抄的原因。
 export default {
   'Scroll.blinded': ['shattered', 'items.scrolls.scroll.blinded'],
-  'Scroll.unknownName': {
-    own: '取自 remixed:Scroll_Name，按安卓字符串的规则处理了引号、空白或占位',
-  },
-  'Scroll.unknownInfo': {
-    own: '取自 remixed:Scroll_Info，按安卓字符串的规则处理了引号、空白或占位',
-  },
+  'Scroll.unknownName': { from: ['remixed', 'Scroll_Name'], reason: '只差引号和空白' },
+  'Scroll.unknownInfo': { from: ['remixed', 'Scroll_Info'], reason: '只差引号和空白' },
   'InventoryScroll.warning': ['remixed', 'InventoryScroll_Warning'],
   'InventoryScroll.yes': ['shattered', 'items.scrolls.inventoryscroll.yes'],
   'InventoryScroll.no': ['shattered', 'items.scrolls.inventoryscroll.no'],
@@ -25,7 +21,6 @@ export default {
   'ScrollOfIdentify.info': ['remixed', 'ScrollOfIdentify_Info'],
   'ScrollOfLullaby.name': ['shattered', 'items.scrolls.scrolloflullaby.name'],
   'ScrollOfLullaby.melody': ['remixed', 'ScrollOfLullaby_Info1'],
-  'ScrollOfLullaby.one': ['remixed', 'ScrollOfLullaby_Info2'],
   'ScrollOfLullaby.many': ['remixed', 'ScrollOfLullaby_Info3'],
   'ScrollOfLullaby.info': ['remixed', 'ScrollOfLullaby_Info'],
   'ScrollOfMagicMapping.layout': ['shattered', 'items.scrolls.scrollofmagicmapping.layout'],
@@ -34,12 +29,15 @@ export default {
   'ScrollOfMirrorImage.name': ['shattered', 'items.scrolls.scrollofmirrorimage.name'],
   'ScrollOfMirrorImage.info': ['remixed', 'ScrollOfMirrorImage_Info'],
   'ScrollOfPsionicBlast.name': {
-    own: '取自 remixed:ScrollOfPsionicBlast_Name；更高次序仓库里同一句英文用在别的东西上，不套用',
+    from: ['remixed', 'ScrollOfPsionicBlast_Name'],
+    reason: '更高次序仓库里同一句英文用在别的东西上，不套用',
   },
   'ScrollOfPsionicBlast.info': ['remixed', 'ScrollOfPsionicBlast_Info'],
   'ScrollOfRecharging.name': ['shattered', 'items.scrolls.scrollofrecharging.name'],
   'ScrollOfRecharging.nothing': ['remixed', 'ScrollOfRecharging_Info2'],
   'ScrollOfRecharging.info': ['remixed', 'ScrollOfRecharging_Info'],
+  'ScrollOfRecharging.charged.one': ['remixed', 'ScrollOfRecharging_Info1a'],
+  'ScrollOfRecharging.charged.other': ['remixed', 'ScrollOfRecharging_Info1b'],
   'ScrollOfRemoveCurse.cleansed': ['remixed', 'ScrollOfRemoveCurse_Proced'],
   'ScrollOfRemoveCurse.notCleansed': ['remixed', 'ScrollOfRemoveCurse_NoProced'],
   'ScrollOfRemoveCurse.name': ['shattered', 'items.scrolls.scrollofremovecurse.name'],
@@ -57,9 +55,5 @@ export default {
   'ScrollOfUpgrade.name': ['shattered', 'items.scrolls.scrollofupgrade.name'],
   'ScrollOfUpgrade.title': ['remixed', 'ScrollOfUpgrade_InvTitle'],
   'ScrollOfUpgrade.info': ['remixed', 'ScrollOfUpgrade_Info'],
-  'ScrollOfWipeOut.blinded': {
-    own: '取自 remixed:Scroll_Blinded；更高次序仓库里同一句英文用在别的东西上，不套用',
-  },
-  'ScrollOfRecharging.charged.one': ['remixed', 'ScrollOfRecharging_Info1a'],
-  'ScrollOfRecharging.charged.other': ['remixed', 'ScrollOfRecharging_Info1b'],
+  'ScrollOfWipeOut.blinded': ['shattered', 'items.scrolls.scroll.blinded'],
 } satisfies TranslationSources<typeof en>;

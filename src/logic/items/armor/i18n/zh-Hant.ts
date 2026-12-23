@@ -11,14 +11,13 @@ export default {
     identify: '你現在已經熟悉了{item}的性質，以致能夠自行鑒定它。這件裝備是{result}',
     incompatible: '不同種類的魔法互相衝突，消除了護甲上的刻印!',
     enchanted: '它已被附魔。',
-    absorb: '\n\n這件{name}在每次受到物理傷害時可以平均抵擋{absorb}點的傷害。',
+    absorb: '\n\n這件{name}對受到的每次攻擊最多抵擋{absorb}點傷害。',
     encumberedWorn: '\n\n因為你的力量不足，所以你的移動速度和防禦能力都下降了。',
     encumberedUnworn: '\n\n因為您的力量不足，穿上這件護甲會降低你的移動速度和防禦能力。',
-    typical:
-      '\n\n一般情況下 {name} 對於受到的物理攻擊提供平均 {absorb} 點的減傷，並需要 {str} 點力量才能正常使用。',
+    typical: '\n\n一般情況下，{name}對受到的每次攻擊最多抵擋{absorb}點傷害，需要{str}點力量。',
     tooHeavy: '也許這件護甲對您來說太重了。',
-    wearing: '\n\n您正在裝備著 {name}。',
-    wearingCursed: '\n\n您正在裝備著 {name} ，然而因為它被詛咒了，你沒辦法把它脫下來 。',
+    wearing: '\n\n你正穿著這件{name}。',
+    wearingCursed: '\n\n你正穿著這件{name}，並且因為它被詛咒了，你無力將其脫下。',
     lurking: '\n\n您能感受到 {name} 中潛伏著一股惡意的魔力。',
   },
   ClassArmor: {

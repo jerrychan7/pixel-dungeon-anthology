@@ -28,11 +28,6 @@ export default {
     yes: 'Ja, ich weiß was ich tue.',
     no: 'Nein, ich habe meine Meinung geändert.',
     sure: 'Willst du es wirklich als Nahkampfwaffe ausrüsten?',
-    average: '\n\nDer durchschnittliche Schaden dieser Waffe ist {damage} punkte pro Treffer. ',
-    encumbered:
-      'Aufgrund deiner unzulänglichen Stärke sind die Angriffsgenauigkeit und -geschwindigkeit des {name} verringert.',
-    strong:
-      'Aufgrund deiner übermäßigen Stärke sind die Angriffsgenauigkeit und -geschwindigkeit des {name} erhöht.',
     held: '\n\nDu hast dein {name} ausgerüstet.',
   },
   Shuriken: {

@@ -20,9 +20,6 @@ export default {
     typical:
       '\n\nUm típico {name} fornece absorção de danos de até {absorb} pontos por ataque e precisa de {str} pontos de força. ',
     tooHeavy: 'Provavelmente, esta armadura é pesada demais para você. ',
-    wearing: '\n\nVocê está vestindo a {name}.',
-    wearingCursed:
-      '\n\nVocê está vestindo a {name}, e porque ele é amaldiçoado, você não tem como removê-lo.',
     lurking: '\n\nVocê pode sentir a magia maléfica escondida dentro do {name}.',
   },
   ClassArmor: {

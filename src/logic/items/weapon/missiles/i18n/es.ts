@@ -28,9 +28,7 @@ export default {
     yes: 'Sí, se lo que estoy haciendo',
     no: 'No, he cambiado de opinión',
     sure: '¿De verdad quieres equiparla como arma cuerpo a cuerpo?',
-    average: '\n\nEl daño promedio de esta arma de {damage} puntos por golpe. ',
-    encumbered:
-      'Dado que no tienes la fuerza necesaria, tu puntería y tu velocidad de ataque con {name} ha disminuido.',
+    average: '\n\nEl daño promedio de esta arma es de {damage} puntos por golpe. ',
     strong: 'Gracias a tu gran fuerza, tu daño de ataque con {name} ha aumentado.',
     held: '\n\nSostienes la {name} preparada.',
   },

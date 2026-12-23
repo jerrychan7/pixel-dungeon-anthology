@@ -82,7 +82,7 @@ export default {
   },
   WandOfSlowness: {
     name: 'Zauberstab der Verlangsamung',
-    nothing: 'Nichts ist geschehen.',
+    nothing: 'nichts ist geschehen',
     info: 'Dieser Stab zwingt eine Kreatur dazu, sich mit der halben Geschwindigkeit zu Bewegen und zu Attackieren, bis der Effekt endet.',
   },
   WandOfTeleportation: {

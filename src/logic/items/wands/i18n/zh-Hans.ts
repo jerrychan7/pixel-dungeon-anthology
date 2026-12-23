@@ -33,8 +33,8 @@ export default {
   },
   WandOfAmok: {
     name: '狂乱法杖',
-    nothing: '什么都没有发生。',
-    info: '这根法杖发出的紫光会使被目标进入狂乱状态，随机攻击视野内的其他生物。',
+    nothing: '什么事也没有发生',
+    info: '这根法杖发出的紫光会使目标进入狂乱状态，随机攻击视野内的其他生物。',
   },
   WandOfAvalanche: {
     name: '落石法杖',
@@ -79,7 +79,7 @@ export default {
   },
   WandOfPoison: {
     name: '剧毒法杖',
-    nothing: '什么都没有发生。',
+    nothing: '什么事也没有发生',
     info: '这根法杖会对目标灌注致命的剧毒。生物会在剧毒作用下受到持续伤害直到效果结束。剧毒的持续回合会随着法杖等级而提升。',
   },
   WandOfReach: {

@@ -6,9 +6,7 @@ import type { en } from './en';
 // 第三项是取用时去掉的后缀。own 是没照抄的原因。
 export default {
   'CorpseDust.name': ['shattered', 'items.quest.corpsedust.name'],
-  'CorpseDust.info': {
-    own: '取自 remixed:CorpseDust_Info，按安卓字符串的规则处理了引号、空白或占位',
-  },
+  'CorpseDust.info': { from: ['remixed', 'CorpseDust_Info'], reason: '只差引号和空白' },
   'DarkGold.name': ['shattered', 'items.quest.darkgold.name'],
   'DarkGold.info': ['shattered', 'items.quest.darkgold.desc'],
   'DriedRose.name': ['shattered', 'items.artifacts.driedrose.name'],

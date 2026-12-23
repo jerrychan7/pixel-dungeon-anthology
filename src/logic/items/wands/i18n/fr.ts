@@ -66,7 +66,6 @@ export default {
     disenchanted:
       'Vous avez désenchanté la baguette de missile magique et utilisé son essence magique pour améliorer votre {item}',
     name: 'baguette de projectile magique',
-    killed: 'Votre baguette de missile magique vous en veut apparemment...',
   },
   WandOfPoison: {
     name: 'Baguette de poison',

@@ -28,7 +28,7 @@ export default {
     name: 'Lähmender {item}',
   },
   Poison: {
-    name: '{item}des Giftes',
+    name: '{item} des Giftes',
   },
   Shock: {
     name: 'Schock-{item}',

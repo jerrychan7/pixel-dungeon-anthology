@@ -14,7 +14,7 @@ export default {
   },
   InventoryScroll: {
     warning:
-      'Você realmente deseja cancelar o uso d prgaminho? Ele será descartado de qualquer forma!',
+      'Você realmente deseja cancelar o uso do pergaminho? Ele será descartado de qualquer forma!',
     yes: 'Sim, eu tenho certeza',
     no: 'Não, eu mudei de ideia',
     title: 'Escolha um item',
@@ -85,6 +85,6 @@ export default {
     info: 'Este pergaminho irá atualizar um único item melhorando sua qualidade. Varinhas irão aumentar em poder em um número de cargas; Uma arma vai causar mais dano ou encontra sua marca com mais frequencia; Uma armadura irá desviar golpes adicionais; O efeito de um anel será intensificado. Armas e armaduras também exigirã menos força para sua utilização, e qualquer encantamento sobre o item será removida.',
   },
   ScrollOfWipeOut: {
-    blinded: 'Você não pode ler um pergaminho enquanto cego',
+    blinded: 'Você não pode ler um pergaminho enquanto estiver cego.',
   },
 } satisfies Translation<typeof en, 'pt-BR'>;

@@ -7,35 +7,13 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   MeleeWeapon: {
-    intro: {
-      plain: '{name}: Uma arma corpo a corpo nível {tier} um. ',
-      upgraded: '{name}: Uma arma corpo a corpo nível {tier} aprimorada. ',
-      degraded: '{name}: Uma arma corpo a corpo nível {tier} degradada. ',
-    },
     damage: 'O dano médio é de {damage} pontos por acerto. ',
     typicalDamage:
       'O dano médio normal é de {damage} pontos por acerto e, geralmente, requer {str} pontos de força. ',
     tooHeavy: 'Provavelmente, esta arma é muito pesada para você. ',
-    balance: {
-      fast: 'Esta arma é bastante rápida. ',
-      slow: 'Esta arma é bastante lenta. ',
-      accurate: 'Esta arma é bastante precisa. ',
-      inaccurate: 'Esta arma é bastante imprecisa. ',
-      fastAccurate: 'Esta arma é bastante rápida e precisa. ',
-      fastInaccurate: 'Esta arma é bastante rápida mas imprecisa. ',
-      slowAccurate: 'Esta arma é bastante lenta mas precisa. ',
-      slowInaccurate: 'Esta arma é bastante lenta e imprecisa. ',
-    },
     balancedSpeed: 'Foi balanceada para deixa-la mais rápida. ',
     balancedAccuracy: 'Foi balanceada para deixa-la mais precisa. ',
     enchanted: 'Está Encantada',
-    encumbered:
-      '\n\nPor causa de sua força inadequada a precisão e velocidade do seu ataque com {name} é menor.',
-    strong: '\n\nPor causa de seu excesso de força o dano de seu ataque com {name} é aumentada.',
-    held: '\n\nVocê empunha a(o) {name}.',
-    heldCursed:
-      '\n\nVocê empunha a(o) {name}, mas por estar amaldiçoado, você não conseguirá soltar.',
-    lurking: '\n\nVocê pode sentir uma magia maléfica oculta na(o) {name}.',
   },
   BattleAxe: {
     name: 'machado de batalha',

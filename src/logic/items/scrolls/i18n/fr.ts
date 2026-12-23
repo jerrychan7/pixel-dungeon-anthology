@@ -55,7 +55,7 @@ export default {
     nothing: "une décharge d'énergie parcourt vos affaires, mais rien ne se passe",
     info: 'Le pouvoir magique contenu dans ce parchemin va , une fois relâché, recharger complètement tous les sceptres du lecteur.',
     charged: {
-      one: "une décharge d'énergie parcourt vos affaire, rechargeant votre sceptre",
+      one: "une décharge d'énergie parcourt vos affaires, rechargeant votre sceptre",
       other: "une décharge d'énergie parcourt vos affaires, rechargeant vos sceptres",
     },
   },

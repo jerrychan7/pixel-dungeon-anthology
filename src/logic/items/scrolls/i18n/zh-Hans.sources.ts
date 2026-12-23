@@ -12,10 +12,12 @@ export default {
   'InventoryScroll.yes': ['shattered', 'items.scrolls.inventoryscroll.yes'],
   'InventoryScroll.no': ['shattered', 'items.scrolls.inventoryscroll.no'],
   'InventoryScroll.title': {
-    own: '取自 espd:items.scrolls.inventoryscroll.title；更高次序仓库里同一句英文用在别的东西上，不套用',
+    from: ['espd', 'items.scrolls.inventoryscroll.title'],
+    reason: '更高次序仓库里同一句英文用在别的东西上，不套用',
   },
   'ScrollOfChallenge.name': {
-    own: '取自 remixed:ScrollOfChallenge_Name；更高次序仓库里同一句英文用在别的东西上，不套用',
+    from: ['remixed', 'ScrollOfChallenge_Name'],
+    reason: '更高次序仓库里同一句英文用在别的东西上，不套用',
   },
   'ScrollOfChallenge.roar': ['remixed', 'ScrollOfChallenge_Info1'],
   'ScrollOfChallenge.info': ['remixed', 'ScrollOfChallenge_Info'],
@@ -40,14 +42,17 @@ export default {
   'ScrollOfMirrorImage.name': ['shattered', 'items.scrolls.scrollofmirrorimage.name'],
   'ScrollOfMirrorImage.info': ['remixed', 'ScrollOfMirrorImage_Info'],
   'ScrollOfPsionicBlast.name': {
-    own: '取自 espd:items.scrolls.scrollofpsionicblast.name；更高次序仓库里同一句英文用在别的东西上，不套用',
+    from: ['espd', 'items.scrolls.scrollofpsionicblast.name'],
+    reason: '更高次序仓库里同一句英文用在别的东西上，不套用',
   },
   'ScrollOfPsionicBlast.info': ['remixed', 'ScrollOfPsionicBlast_Info'],
   'ScrollOfRecharging.name': ['shattered', 'items.scrolls.scrollofrecharging.name'],
   'ScrollOfRecharging.nothing': ['remixed', 'ScrollOfRecharging_Info2'],
   'ScrollOfRecharging.info': {
-    own: '取自 remixed:ScrollOfRecharging_Info，按安卓字符串的规则处理了引号、空白或占位',
+    from: ['remixed', 'ScrollOfRecharging_Info'],
+    reason: '只差引号和空白',
   },
+  'ScrollOfRecharging.charged.other': ['remixed', 'ScrollOfRecharging_Info1a'],
   'ScrollOfRemoveCurse.cleansed': ['espd', 'items.scrolls.scrollofremovecurse.cleansed'],
   'ScrollOfRemoveCurse.notCleansed': ['espd', 'items.scrolls.scrollofremovecurse.not_cleansed'],
   'ScrollOfRemoveCurse.name': ['shattered', 'items.scrolls.scrollofremovecurse.name'],
@@ -62,15 +67,13 @@ export default {
   'ScrollOfTerror.many': ['shattered', 'items.scrolls.scrollofterror.many'],
   'ScrollOfTerror.info': ['espd', 'items.scrolls.scrollofterror.desc'],
   'ScrollOfUpgrade.looksBetter': {
-    own: '取自 remixed:ScrollOfUpgrade_LooksBetter；更高次序仓库里同一句英文用在别的东西上，不套用',
+    from: ['remixed', 'ScrollOfUpgrade_LooksBetter'],
+    reason: '更高次序仓库里同一句英文用在别的东西上，不套用',
   },
   'ScrollOfUpgrade.name': ['shattered', 'items.scrolls.scrollofupgrade.name'],
   'ScrollOfUpgrade.title': ['espd', 'items.scrolls.scrollofupgrade.inv_title'],
   'ScrollOfUpgrade.info': ['remixed', 'ScrollOfUpgrade_Info'],
-  'ScrollOfWipeOut.blinded': {
-    own: '取自 remixed:Scroll_Blinded；更高次序仓库里同一句英文用在别的东西上，不套用',
-  },
+  'ScrollOfWipeOut.blinded': ['shattered', 'items.scrolls.scroll.blinded'],
   'ScrollOfWipeOut.name': { own: '自译：三家没有这句英文的现成译文' },
   'ScrollOfWipeOut.info': { own: '自译：三家没有这句英文的现成译文' },
-  'ScrollOfRecharging.charged.other': ['remixed', 'ScrollOfRecharging_Info1a'],
 } satisfies TranslationSources<typeof en>;

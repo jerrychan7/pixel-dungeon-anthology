@@ -24,7 +24,8 @@ export default {
   'OverpricedRation.name': ['remixed', 'OverpricedRation_Name'],
   'OverpricedRation.eaten': ['shattered', 'items.food.pasty$fishleftover.eat_msg'],
   'OverpricedRation.info': {
-    own: '取自 remixed:OverpricedRation_Info；更高次序仓库里同一句英文用在别的东西上，不套用',
+    from: ['remixed', 'OverpricedRation_Info'],
+    reason: '更高次序仓库里同一句英文用在别的东西上，不套用',
   },
   'Pasty.name': ['shattered', 'items.food.pasty.name'],
 } satisfies TranslationSources<typeof en>;

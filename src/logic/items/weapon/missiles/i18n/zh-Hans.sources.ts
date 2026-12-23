@@ -20,9 +20,15 @@ export default {
   'MissileWeapon.no': ['espd', 'items.weapon.missiles.missileweapon.no'],
   'MissileWeapon.sure': ['espd', 'items.weapon.missiles.missileweapon.sure'],
   'MissileWeapon.average': { own: '自译：三家没有这句英文的现成译文' },
-  'MissileWeapon.encumbered': { own: '由 remixed 的 MissileWeapon_Info2 拼成整句' },
-  'MissileWeapon.strong': { own: '由 remixed 的 MissileWeapon_Info3 拼成整句' },
-  'MissileWeapon.held': { own: '逐条改：espd 译成了力量刚好够用（remixed:MissileWeapon_Info4）' },
+  'MissileWeapon.encumbered': {
+    from: ['remixed', 'MissileWeapon_Info2'],
+    reason: '把 MissileWeapon_Info2 几段拼成整句',
+  },
+  'MissileWeapon.strong': {
+    from: ['remixed', 'MissileWeapon_Info3'],
+    reason: '把 MissileWeapon_Info3 几段拼成整句',
+  },
+  'MissileWeapon.held': { from: ['remixed', 'MissileWeapon_Info4'], reason: '只差引号和空白' },
   'Shuriken.name': ['shattered', 'items.weapon.missiles.shuriken.name'],
   'Shuriken.info': ['espd', 'items.weapon.missiles.shuriken.desc'],
   'Tamahawk.name': ['espd', 'items.weapon.missiles.tamahawk.name'],

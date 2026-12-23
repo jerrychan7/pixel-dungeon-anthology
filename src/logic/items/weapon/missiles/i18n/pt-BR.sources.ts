@@ -11,20 +11,24 @@ export default {
   'Dart.name': ['shattered', 'items.weapon.missiles.darts.dart.name'],
   'IncendiaryDart.name': ['shattered', 'items.weapon.missiles.darts.incendiarydart.name'],
   'IncendiaryDart.info': ['remixed', 'IncendiaryDart_Info'],
-  'Javelin.name': ['shattered', 'items.weapon.missiles.javelin.name'],
+  'Javelin.name': { from: ['remixed', 'Javelin_Name'], reason: '译名表取 remixed 的叫法' },
   'MissileWeapon.title': ['remixed', 'MissileWeapon_Missiles'],
   'MissileWeapon.yes': {
-    own: '取自 remixed:MissileWeapon_Yes；更高次序仓库里同一句英文用在别的东西上，不套用',
+    from: ['remixed', 'MissileWeapon_Yes'],
+    reason: '更高次序仓库里同一句英文用在别的东西上，不套用',
   },
   'MissileWeapon.no': {
-    own: '取自 remixed:MissileWeapon_No；更高次序仓库里同一句英文用在别的东西上，不套用',
+    from: ['remixed', 'MissileWeapon_No'],
+    reason: '更高次序仓库里同一句英文用在别的东西上，不套用',
   },
   'MissileWeapon.sure': ['remixed', 'MissileWeapon_Sure'],
-  'MissileWeapon.average': { own: '由 remixed 的 MissileWeapon_Info1 拼成整句；句末补一个空格' },
-  'MissileWeapon.encumbered': { own: '由 remixed 的 MissileWeapon_Info2 拼成整句' },
-  'MissileWeapon.strong': { own: '由 remixed 的 MissileWeapon_Info3 拼成整句' },
+  'MissileWeapon.average': {
+    from: ['remixed', 'MissileWeapon_Info1'],
+    reason: '把 MissileWeapon_Info1 几段拼成整句',
+  },
   'MissileWeapon.held': ['remixed', 'MissileWeapon_Info4'],
   'Tamahawk.name': {
-    own: '取自 remixed:Tamahawk_Name；更高次序仓库里同一句英文用在别的东西上，不套用',
+    from: ['remixed', 'Tamahawk_Name'],
+    reason: '更高次序仓库里同一句英文用在别的东西上，不套用',
   },
 } satisfies TranslationSources<typeof en>;

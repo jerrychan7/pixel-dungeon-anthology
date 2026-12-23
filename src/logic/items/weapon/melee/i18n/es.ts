@@ -7,34 +7,14 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   MeleeWeapon: {
-    intro: {
-      plain: 'Este/a {name} es una arma cuerpo a cuerpo de nivel-{tier} ',
-      upgraded: 'Este/a {name} es una mejorada arma cuerpo a cuerpo de nivel-{tier} ',
-      degraded: 'Este/a {name} es una degradada arma cuerpo a cuerpo de nivel-{tier} ',
-    },
     damage: 'Su daño promedio es de {damage} puntos por golpe ',
     typicalDamage:
       'Su daño promedio típico es {damage} puntos por golpe y usualmente requiere {str} puntos de fuerza. ',
     tooHeavy: 'Probablemente este arma pese demasiado para ti. ',
-    balance: {
-      fast: 'Esta es un arma más bien rápida. ',
-      slow: 'Esta es un arma más bien lenta. ',
-      accurate: 'Esta es un arma más bien precisa. ',
-      inaccurate: 'Esta es un arma más bien imprecisa. ',
-      fastAccurate: 'Esta es un arma más bien rápida y precisa. ',
-      fastInaccurate: 'Esta es un arma más bien rápida pero imprecisa. ',
-      slowAccurate: 'Esta es un arma más bien lenta pero precisa. ',
-      slowInaccurate: 'Esta es un arma más bien lenta y imprecisa. ',
-    },
     balancedSpeed: 'Fue equilibrada para hacerla más rápida. ',
     balancedAccuracy: 'Fue equilibrada para hacerla más certera. ',
     enchanted: 'Está encantada.',
-    encumbered:
-      '\n\nDado que no tienes la fuerza necesaria, tu puntería y tu velocidad de ataque con {name} ha disminuido.',
     strong: '\n\nGracias a tu gran fuerza, tu daño de ataque con {name} ha aumentado.',
-    held: '\n\nEstás usando {name} en este momento.',
-    heldCursed: '\n\nEstás usando {name} en este momento, y como esta maldita, no puedes soltarla.',
-    lurking: '\n\nPuedes sentir una malevolente magia acechando dentro de {name}.',
   },
   BattleAxe: {
     name: 'hacha de combate',

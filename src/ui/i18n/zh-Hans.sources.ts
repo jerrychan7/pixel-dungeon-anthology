@@ -10,7 +10,8 @@ export default {
   'ActionLabel.throw': ['shattered', 'items.item.ac_throw'],
   'ActionLabel.endTheGame': ['shattered', 'items.amulet.ac_end'],
   'ActionLabel.apply': {
-    own: '取自 espd:items.consumables.armorkit.ac_apply；更高次序仓库里同一个词用在别的按钮上，不套用',
+    from: ['espd', 'items.consumables.armorkit.ac_apply'],
+    reason: '更高次序仓库里同一句英文用在别的东西上，不套用',
   },
   'ActionLabel.equip': ['shattered', 'items.equipableitem.ac_equip'],
   'ActionLabel.unequip': ['shattered', 'items.equipableitem.ac_unequip'],
@@ -20,7 +21,9 @@ export default {
   'ActionLabel.read': ['shattered', 'items.scrolls.scroll.ac_read'],
   'ActionLabel.light': ['shattered', 'items.torch.ac_light'],
   'ActionLabel.spectralBlades': {
-    own: '取自 espd:items.armor.huntressarmor.ac_special；更高次序仓库里同一个词用在别的按钮上，不套用',
+    from: ['espd', 'items.armor.huntressarmor.ac_special'],
+    edits: [['幻影飞刀', '灵魂飞刃']],
+    reason: '更高次序仓库里同一句英文用在别的东西上，不套用；改了占位、引号或标点',
   },
   'ActionLabel.moltenEarth': ['espd', 'items.armor.magearmor.ac_special'],
   'ActionLabel.smokeBomb': ['espd', 'items.armor.roguearmor.ac_special'],

@@ -94,7 +94,6 @@ export abstract class Wand extends KindOfWeapon {
   protected hitChars = true;
 
   // 魔弹法杖不参加外观分配，它是 null。
-  // 不参加外观分配的魔弹法杖没有，它总是认得的。
   private readonly wood: WandWood | null = null;
 
   override defaultAction: string | null = Wand.AC_ZAP;

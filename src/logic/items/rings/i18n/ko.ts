@@ -13,7 +13,6 @@ export default {
     unknownName: '{gem} 반지',
     unknownInfo:
       '이 금속 고리는 어둠 속에서 빛나는 커다란 {gem} 보석으로 장식되어 있습니다. 착용했을 때 어떤 효과가 나타날까요?',
-    onFinger: '{desc}\n\n{name} 은/는 당신의 손가락 에 있습니다.',
     lurking: '{desc}\n\n당신의 {name}안에 숨어있는 마법의 기운을 느낄 수 있습니다.',
     gems: {
       diamond: '다이아몬드',

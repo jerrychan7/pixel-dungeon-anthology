@@ -12,18 +12,11 @@ export default {
       'Du bist nun vertraut genug mit deiner {item} um sie zu identifizieren. Es ist eine {result}.',
     incompatible:
       'Die Interaktion mit verschiedenen Arten von Magie hat die Glyphe von dieser Rüstung entfernt!',
-    enchanted: 'Die Waffe ist verzaubert.',
-    absorb: '\n\nDiese {name} bietet bis zu {absorb} Schadensreduzierung pro Angriff. ',
     encumberedWorn:
       '\n\nDeine Stärke ist zu gering. Deine Bewegungsgeschwindigkeit und deine Verteidigungsfähigkeit sind verringert, solange du diese Rüstung trägst. ',
     encumberedUnworn:
       '\n\nDa deine Stärke zu gering ist, wird das Tragen dieser Rüstung deine Bewegungsgeschwindigkeit und deine Verteidigungsfähigkeit verringern. ',
-    typical:
-      '\n\nEine typische {name} absorbiert bis zu {absorb} Schadenspunkte pro Angriff und benötigt {str} Stärkepunkte. ',
     tooHeavy: 'Diese Rüstung ist wahrscheinlich zu schwer für dich. ',
-    wearing: '\n\nDu trägst die {name}.',
-    wearingCursed:
-      '\n\nDu trägst die {name}, und da sie verflucht ist, kannst du sie nicht entfernen.',
     lurking: '\n\nDu spürst, dass eine bösartige Magie in dieser {name} lauert.',
   },
   ClassArmor: {

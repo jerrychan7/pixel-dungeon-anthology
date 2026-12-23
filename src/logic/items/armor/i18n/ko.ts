@@ -18,7 +18,6 @@ export default {
       '\n\n이 갑옷을 입기 위한 힘이 부족하여 착용하면 움직임이 느려지고 방어 능력이 떨어질 것이다. ',
     typical: '\n\n일반적인 {name} 은/는 최대 {absorb} 데미지를 흡수하고 힘 {str}을 필요로 한다. ',
     tooHeavy: '아마 당신에게는 갑옷이 너무 무거워 보인다. ',
-    wearing: '\n\n당신은 {name} 을/를 착용하고 있다.',
     lurking: '\n\n{name}안에 해로운 마법이 숨어있음을 느낄 수 있다.',
   },
   ClassArmor: {

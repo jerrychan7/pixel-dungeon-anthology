@@ -13,7 +13,6 @@ export default {
     unknownName: '{gem} リング',
     unknownInfo:
       'この金属の環は暗闇で輝く大きな {gem} の宝石で飾られている。身につけるとどんな効果があるのかは、誰にもわからない。',
-    onFinger: '{desc}\n\nあなたの指に {name} がある。',
     lurking: '{desc}\n\nあなたは {name} の中に潜む邪悪な魔力を感じることが出来る。',
     gems: {
       diamond: 'ダイアモンド',

@@ -21,10 +21,6 @@ export default {
     typical:
       "\n\nUne {name} typique procure jusqu'à {absorb} points d'absorption de dégâts par attaque et requiert {str} points de force. ",
     tooHeavy: 'Cette armure est probablement trop lourde pour vous. ',
-    wearing: "\n\nVous portez l' {name}.",
-    wearingCursed:
-      "\n\nVous portez l' {name}, et parce qu'elle est maudite, vous n'arrivez pas à l'enlever.",
-    lurking: "\n\nVous pouvez ressentir une énergie maléfique cachée dans l' {name}",
   },
   ClassArmor: {
     lowHealth: 'Votre santé est trop basse !',

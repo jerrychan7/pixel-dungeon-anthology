@@ -15,10 +15,9 @@ export default {
   'MissileWeapon.yes': ['remixed', 'MissileWeapon_Yes'],
   'MissileWeapon.no': ['remixed', 'MissileWeapon_No'],
   'MissileWeapon.sure': ['remixed', 'MissileWeapon_Sure'],
-  'MissileWeapon.average': { own: '由 remixed 的 MissileWeapon_Info1 拼成整句；句末补一个空格' },
-  'MissileWeapon.encumbered': { own: '由 remixed 的 MissileWeapon_Info2 拼成整句' },
-  'MissileWeapon.strong': { own: '由 remixed 的 MissileWeapon_Info3 拼成整句' },
-  'MissileWeapon.held': {
-    own: '取自 remixed:MissileWeapon_Info4，按安卓字符串的规则处理了引号、空白或占位',
+  'MissileWeapon.average': {
+    from: ['remixed', 'MissileWeapon_Info1'],
+    reason: '把 MissileWeapon_Info1 几段拼成整句',
   },
+  'MissileWeapon.held': { from: ['remixed', 'MissileWeapon_Info4'], reason: '只差引号和空白' },
 } satisfies TranslationSources<typeof en>;

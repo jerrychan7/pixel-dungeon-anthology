@@ -24,7 +24,6 @@ export default {
     heroicLeap: '영웅의 도약',
     open: '열기',
     eat: '먹는다',
-    mine: '광산',
     zap: '발사한다',
     disenchant: '마법 분해',
     reforge: '재주조',

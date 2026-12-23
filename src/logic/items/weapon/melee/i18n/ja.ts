@@ -7,30 +7,14 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   MeleeWeapon: {
-    intro: {
-      plain: 'この {name} は 普通の ランク-{tier} の近接武器だ。',
-      upgraded: 'この {name} は 強化された ランク-{tier} の近接武器だ。',
-      degraded: 'この {name} は 劣化した ランク-{tier} の近接武器だ。',
-    },
     damage: '平均ダメージは {damage} ポイントだ。',
     typicalDamage: '平均ダメージは {damage} ポイントで、{str} の力が必要だ。',
     tooHeavy: 'この武器はあなたには重すぎるようだ。',
-    balance: {
-      fast: 'これはかなり 迅速 な武器だ。',
-      slow: 'これはかなり 遅い な武器だ。',
-      accurate: 'これはかなり 正確 な武器だ。',
-      inaccurate: 'これはかなり 不正確 な武器だ。',
-      fastAccurate: 'これはかなり 迅速と正確 な武器だ。',
-      fastInaccurate: 'これはかなり 迅速だが不正確 な武器だ。',
-      slowAccurate: 'これはかなり 遅いだが正確 な武器だ。',
-      slowInaccurate: 'これはかなり 遅いと不正確 な武器だ。',
-    },
     balancedSpeed: 'これは速さを重視して作られている。',
     balancedAccuracy: 'これは正確さを重視して作られている。',
     enchanted: 'これは魔術がかかっている。',
     encumbered: '\n\nあなたの力が不足しているため、この {name} の正確さと攻撃速度が低下している。',
     strong: '\n\nあなたの力が十分なので、この {name} のダメージが増加する。',
-    held: '\n\n{name}を 構えた。',
     lurking: '\n\nあなたは {name} に潜んでいる邪悪な魔力を感じることが出来る。',
   },
   BattleAxe: {

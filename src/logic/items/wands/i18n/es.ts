@@ -69,25 +69,25 @@ export default {
   },
   WandOfPoison: {
     name: 'Varita de Veneno',
-    nothing: 'No pasó nada',
+    nothing: 'no ha pasado nada',
   },
   WandOfReach: {
     transported: 'Has transportado mágicamente {item} a tu mochila',
   },
   WandOfRegrowth: {
     name: 'varita de recrecimiento',
-    nothing: 'No pasó nada.',
+    nothing: 'no ha pasado nada',
     info: '"Cuando la vida termina, nueva vida siempre empieza a crecer... ¡El ciclo eterno siempre permanece!"',
   },
   WandOfSlowness: {
     name: 'Varita de Lentitud',
-    nothing: 'no pasó nada',
+    nothing: 'no ha pasado nada',
     info: 'Esta vara provocará que una criatura se mueva y ataque a la mitad de su velocidad normal hasta que el efecto termine.',
   },
   WandOfTeleportation: {
     name: 'Varita de Teletransportación',
-    teleported: '{name} teletransportado {target} a algún lugar',
-    nothing: 'no pasó nada',
+    teleported: '{name} ha teletransportado {target} a algún lugar',
+    nothing: 'no ha pasado nada',
     info: 'Un disparo de esta varita teletransportará a una criatura en contra de su voluntad a un lugar al azar en el mismo nivel.',
   },
 } satisfies Translation<typeof en, 'es'>;

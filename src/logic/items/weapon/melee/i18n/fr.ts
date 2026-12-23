@@ -7,36 +7,13 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   MeleeWeapon: {
-    intro: {
-      plain: 'Cette {name} est une arme de mélée une de rang {tier}. ',
-      upgraded: 'Cette {name} est une arme de mélée améliorée de rang {tier}. ',
-      degraded: 'Cette {name} est une arme de mélée dégradée de rang {tier}. ',
-    },
     damage: 'Ses dommages moyens sont de {damage} points par coup. ',
     typicalDamage:
       'Ses dommages moyens sont typiquement de {damage} points par coup et elle requiert {str} points de force. ',
     tooHeavy: 'Cette arme est sûrement trop lourde pour vous. ',
-    balance: {
-      fast: "C'est une arme plutôt rapide. ",
-      slow: "C'est une arme plutôt lente. ",
-      accurate: "C'est une arme plutôt précise. ",
-      inaccurate: "C'est une arme plutôt imprécise. ",
-      fastAccurate: "C'est une arme plutôt rapide et précise. ",
-      fastInaccurate: "C'est une arme plutôt rapide mais imprécise. ",
-      slowAccurate: "C'est une arme plutôt lente mais précise. ",
-      slowInaccurate: "C'est une arme plutôt lente et imprécise. ",
-    },
     balancedSpeed: 'Elle a été équilibrée pour la rendre plus rapide. ',
     balancedAccuracy: 'Elle a été équilibrée pour la rendre plus précise. ',
     enchanted: 'Elle est enchantée.',
-    encumbered:
-      '\n\nA cause de votre force insuffisante, la précision et la vitesse de vos attaques avec cette {name} sont diminuées.',
-    strong:
-      '\n\nGrâce à votre excès de force, les dommages de vos attaques avec cette {name} sont augmentés.',
-    held: "\n\nVous gardez la {name} prête à l'emploi.",
-    heldCursed:
-      "\n\nVous gardez la {name} prête à l'emploi , et à cause de sa malédiction, vous ne pouvez vous en défaire.",
-    lurking: '\n\nVous pouvez ressentir une magie maléfique qui se terre dans la {name}.',
   },
   BattleAxe: {
     name: 'hache de guerre',
@@ -47,7 +24,7 @@ export default {
     info: 'Une dague de fer simple avec une poignée de bois bien ancrée.',
   },
   Glaive: {
-    name: 'glaive',
+    name: 'pertuisane',
     info: "Une forte lance munie à son extrémité d'une longue lame triangulaire.",
   },
   Knuckles: {

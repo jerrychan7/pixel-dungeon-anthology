@@ -64,7 +64,6 @@ export default {
     selectWand: '選擇強化一根法杖',
     disenchanted: '您抽取了魔彈法杖的強化，並將其轉移到了您的{item}上',
     name: '魔彈法杖',
-    killed: '您揮動了魔彈法杖，沒想到自己魔彈會撞牆反彈...',
   },
   WandOfPoison: {
     name: '劇毒法杖',

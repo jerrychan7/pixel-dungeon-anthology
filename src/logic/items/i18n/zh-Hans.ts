@@ -71,7 +71,7 @@ export default {
     name: '时空道标',
   },
   TomeOfMastery: {
-    blinded: '你在失明的时候不能读书！',
+    blinded: '你不能在失明时阅读。',
     mastery: '你想走向哪一条道路？',
     decideLater: '我将稍后决定',
     remastery: '你想改修为{way}吗？',
@@ -79,7 +79,7 @@ export default {
     maybeLater: '以后再说',
     remasteryName: '改修之书',
     name: '精通之书',
-    info: '这本皮封典籍没多厚, 但是你隐约感觉到自己能从中学到不少东西. 不过记住: 阅读这本典籍需要一些时间。',
+    info: '这本皮封典籍没多厚，但是你隐约感觉到自己能从中学到不少东西。不过记住：阅读这本典籍需要一些时间。',
     chosen: '你选择了走上{way}的道路！',
   },
   Torch: {
@@ -90,7 +90,7 @@ export default {
     selectWeapon: '选择一件要磨制的武器',
     fast: '经过强化后，你的{item}变得更加轻盈',
     accurate: '经过强化后，你的{item}变得更加顺手',
-    choice: '你希望怎样强化这件{item}?',
+    choice: '你希望怎样强化这件{item}？',
     forSpeed: '速度',
     forAccuracy: '命中',
     cancel: '算了',

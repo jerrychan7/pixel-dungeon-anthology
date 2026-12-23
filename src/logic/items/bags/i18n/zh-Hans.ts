@@ -20,6 +20,6 @@ export default {
   },
   WandHolster: {
     name: '法杖套',
-    info: '这个精致的法杖套是用一种珍稀动物的皮毛制成的。它最多可以放进 {size} 支法杖',
+    info: '这个精致的法杖套是用一种珍稀动物的皮毛制成的。它最多可以放进 {size} 支法杖。',
   },
 } satisfies Translation<typeof en, 'zh-Hans'>;

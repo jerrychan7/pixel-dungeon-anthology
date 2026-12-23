@@ -9,7 +9,8 @@ export default {
   'ActionLabel.throw': ['shattered', 'items.item.ac_throw'],
   'ActionLabel.endTheGame': ['shattered', 'items.amulet.ac_end'],
   'ActionLabel.apply': {
-    own: '取自 remixed:ArmorKit_ACAplly；更高次序仓库里同一个词用在别的按钮上，不套用',
+    from: ['remixed', 'ArmorKit_ACAplly'],
+    reason: '更高次序仓库里同一句英文用在别的东西上，不套用',
   },
   'ActionLabel.equip': ['shattered', 'items.equipableitem.ac_equip'],
   'ActionLabel.unequip': ['shattered', 'items.equipableitem.ac_unequip'],
@@ -19,14 +20,17 @@ export default {
   'ActionLabel.read': ['shattered', 'items.scrolls.scroll.ac_read'],
   'ActionLabel.light': ['shattered', 'items.torch.ac_light'],
   'ActionLabel.spectralBlades': {
-    own: '取自 remixed:HuntressArmor_ACSpecial；更高次序仓库里同一个词用在别的按钮上，不套用',
+    from: ['remixed', 'HuntressArmor_ACSpecial'],
+    reason: '更高次序仓库里同一句英文用在别的东西上，不套用',
   },
   'ActionLabel.moltenEarth': ['remixed', 'MageArmor_ACSpecial'],
   'ActionLabel.smokeBomb': {
-    own: '取自 remixed:RogueArmor_ACSpecial；更高次序仓库里同一个词用在别的按钮上，不套用',
+    from: ['remixed', 'RogueArmor_ACSpecial'],
+    reason: '更高次序仓库里同一句英文用在别的东西上，不套用',
   },
   'ActionLabel.heroicLeap': {
-    own: '取自 remixed:WarriorArmor_ACSpecial；更高次序仓库里同一个词用在别的按钮上，不套用',
+    from: ['remixed', 'WarriorArmor_ACSpecial'],
+    reason: '更高次序仓库里同一句英文用在别的东西上，不套用',
   },
   'ActionLabel.open': ['remixed', 'Bag_ACOpen'],
   'ActionLabel.eat': ['shattered', 'items.food.food.ac_eat'],

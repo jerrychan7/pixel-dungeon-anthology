@@ -25,7 +25,7 @@ export default {
     open: 'ABRIR',
     eat: 'COMER',
     mine: 'EXTRAER',
-    zap: 'SACUDIR',
+    zap: 'DISPARAR',
     disenchant: 'DESENCANTAR',
     reforge: 'REFORJAR',
     plant: 'PLANTAR',

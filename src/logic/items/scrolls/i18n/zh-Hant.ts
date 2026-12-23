@@ -84,6 +84,6 @@ export default {
     info: '強化一件物品。將使法杖效果更強並增加最大充能數；武器傷害更高並提高命中；護甲會提供更高的防禦效果；戒指效果會更好。同時也會降低武器和防具的重量以及驅除物品上的詛咒。',
   },
   ScrollOfWipeOut: {
-    blinded: '您暫時失明，不能閱讀',
+    blinded: '你連卷軸的標題都看不到。',
   },
 } satisfies Translation<typeof en, 'zh-Hant'>;

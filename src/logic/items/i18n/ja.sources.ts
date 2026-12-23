@@ -32,7 +32,8 @@ export default {
   'LloydsBeacon.set': ['shattered', 'items.artifacts.lloydsbeacon.return'],
   'LloydsBeacon.info': ['remixed', 'LloidsBeacon_Info'],
   'LloydsBeacon.setAt': {
-    own: '取自 shattered:items.artifacts.lloydsbeacon.desc_set，按安卓字符串的规则处理了引号、空白或占位',
+    from: ['shattered', 'items.artifacts.lloydsbeacon.desc_set'],
+    reason: '只差引号和空白',
   },
   'LloydsBeacon.name': ['shattered', 'items.artifacts.lloydsbeacon.name'],
   'TomeOfMastery.blinded': ['remixed', 'TomeOfMastery_Blinded'],
@@ -50,7 +51,8 @@ export default {
   'Weightstone.forSpeed': ['remixed', 'Weightstone_WndSpeed'],
   'Weightstone.forAccuracy': ['remixed', 'Weightstone_WndAccuracy'],
   'Weightstone.cancel': {
-    own: '取自 remixed:Weightstone_WndCancel；更高次序仓库里同一句英文用在别的东西上，不套用',
+    from: ['remixed', 'Weightstone_WndCancel'],
+    reason: '更高次序仓库里同一句英文用在别的东西上，不套用',
   },
   'Weightstone.name': ['remixed', 'Weightstone_Name'],
   'Weightstone.info': ['remixed', 'Weightstone_Info'],

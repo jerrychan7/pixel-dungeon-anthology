@@ -13,7 +13,7 @@ export default {
   IronKey: {
     fromDepth: '{depth}层铁钥匙',
     name: '铁钥匙',
-    info: '这个铁钥匙的匙齿已经严重磨损；皮制系带也久经年岁摧残。它对应的是哪扇门呢?',
+    info: '这个铁钥匙的匙齿已经严重磨损；皮制系带也久经年岁摧残。它对应的是哪扇门呢？',
   },
   SkeletonKey: {
     name: '骷髅钥匙',

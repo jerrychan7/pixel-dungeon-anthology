@@ -117,13 +117,66 @@ function reasonOf(source: unknown): string | null {
   return typeof own === 'string' && own.trim() !== '' ? own : null;
 }
 
+/** 核对改过字的译文时不计较的差别：安卓字符串里的引号写法和空白。 */
+export function tidy(text: string): string {
+  return text
+    .replaceAll(/\\?&(amp;)*quot;/g, '"')
+    .replaceAll(String.raw`\"`, '"')
+    .replaceAll(/\s+/g, ' ')
+    .trim();
+}
+
+function isEdits(value: unknown): value is readonly (readonly [string, string])[] {
+  return (
+    Array.isArray(value) &&
+    value.every(
+      (edit: unknown) =>
+        Array.isArray(edit) && edit.length === 2 && edit.every((part) => typeof part === 'string'),
+    )
+  );
+}
+
+/** 取来改过字的译文：照 edits 改原译文，结果要和词条一致。 */
+function editedProblem(text: string, source: object, upstream: Upstream): string | null {
+  const from: unknown = Reflect.get(source, 'from');
+  const edits: unknown = Reflect.get(source, 'edits') ?? [];
+  const reason: unknown = Reflect.get(source, 'reason');
+  if (!Array.isArray(from) || !isEdits(edits) || typeof reason !== 'string' || !reason) {
+    return '出处写得不对';
+  }
+  const [repo, key] = from as unknown[];
+  const found = REPOS.find((name) => name === repo);
+  const entry =
+    found === undefined || typeof key !== 'string' ? undefined : upstream[found].get(key);
+  if (entry === undefined) {
+    return `${String(repo)} 里没有 ${String(key)}`;
+  }
+  let changed = tidy(entry.text);
+  for (const [before, after] of edits) {
+    if (!changed.includes(before)) {
+      return `${String(key)} 的原译文里没有要改的「${before}」：${changed}`;
+    }
+    changed = changed.replace(before, () => after);
+  }
+  return shape(tidy(changed)) === shape(tidy(text))
+    ? null
+    : `和改过的 ${String(key)} 不一致：${changed}`;
+}
+
+/** 出处不是 [仓库, 键] 时：只剩取来改过字这一种写法。 */
+function notTuple(text: string, source: unknown, upstream: Upstream): string | null {
+  return typeof source === 'object' && source !== null && 'from' in source
+    ? editedProblem(text, source, upstream)
+    : '没有写出处，也没有写没照抄的原因';
+}
+
 /** 一条译文和登记的出处有什么问题；没有问题返回 null。 */
 function problem(en: string, text: string, source: unknown, upstream: Upstream): string | null {
   if (reasonOf(source) !== null) {
     return null;
   }
   if (!Array.isArray(source)) {
-    return '没有写出处，也没有写没照抄的原因';
+    return notTuple(text, source, upstream);
   }
   const [repo, key, drop = ''] = source as unknown[];
   const found = REPOS.find((name) => name === repo);

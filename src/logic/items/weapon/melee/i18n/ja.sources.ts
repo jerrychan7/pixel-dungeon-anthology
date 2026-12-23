@@ -5,53 +5,29 @@ import type { en } from './en';
 
 // 第三项是取用时去掉的后缀。own 是没照抄的原因。
 export default {
-  'MeleeWeapon.intro.plain': {
-    own: '由 remixed 的 MeleeWeapon_Info1a、MeleeWeapon_Info1b 拼成整句',
-  },
-  'MeleeWeapon.intro.upgraded': {
-    own: '由 remixed 的 MeleeWeapon_Info1a、MeleeWeapon_Info1c 拼成整句',
-  },
-  'MeleeWeapon.intro.degraded': {
-    own: '由 remixed 的 MeleeWeapon_Info1a、MeleeWeapon_Info1d 拼成整句',
-  },
   'MeleeWeapon.damage': ['remixed', 'MeleeWeapon_Info2a', '\\s+'],
-  'MeleeWeapon.typicalDamage': { own: '由 remixed 的 MeleeWeapon_Info2b 拼成整句' },
-  'MeleeWeapon.tooHeavy': { own: '由 remixed 的 MeleeWeapon_Info2c 拼成整句' },
-  'MeleeWeapon.balance.fast': {
-    own: '由 remixed 的 MeleeWeapon_Info3a、MeleeWeapon_Info3b 拼成整句',
-  },
-  'MeleeWeapon.balance.slow': {
-    own: '由 remixed 的 MeleeWeapon_Info3a、MeleeWeapon_Info3c 拼成整句',
-  },
-  'MeleeWeapon.balance.accurate': {
-    own: '由 remixed 的 MeleeWeapon_Info3a、MeleeWeapon_Info3f 拼成整句',
-  },
-  'MeleeWeapon.balance.inaccurate': {
-    own: '由 remixed 的 MeleeWeapon_Info3a、MeleeWeapon_Info3g 拼成整句',
-  },
-  'MeleeWeapon.balance.fastAccurate': {
-    own: '由 remixed 的 MeleeWeapon_Info3a、MeleeWeapon_Info3b、MeleeWeapon_Info3d、MeleeWeapon_Info3f 拼成整句',
-  },
-  'MeleeWeapon.balance.fastInaccurate': {
-    own: '由 remixed 的 MeleeWeapon_Info3a、MeleeWeapon_Info3b、MeleeWeapon_Info3e、MeleeWeapon_Info3g 拼成整句',
-  },
-  'MeleeWeapon.balance.slowAccurate': {
-    own: '由 remixed 的 MeleeWeapon_Info3a、MeleeWeapon_Info3c、MeleeWeapon_Info3e、MeleeWeapon_Info3f 拼成整句',
-  },
-  'MeleeWeapon.balance.slowInaccurate': {
-    own: '由 remixed 的 MeleeWeapon_Info3a、MeleeWeapon_Info3c、MeleeWeapon_Info3d、MeleeWeapon_Info3g 拼成整句',
+  'MeleeWeapon.typicalDamage': ['remixed', 'MeleeWeapon_Info2b'],
+  'MeleeWeapon.tooHeavy': {
+    from: ['remixed', 'MeleeWeapon_Info2c'],
+    reason: '把 MeleeWeapon_Info2c 几段拼成整句',
   },
   'MeleeWeapon.balancedSpeed': ['remixed', 'MeleeWeapon_Info4a', '\\s+'],
   'MeleeWeapon.balancedAccuracy': ['remixed', 'MeleeWeapon_Info4b', '\\s+'],
-  'MeleeWeapon.enchanted': { own: '由 remixed 的 MeleeWeapon_Info5 拼成整句' },
-  'MeleeWeapon.encumbered': { own: '由 remixed 的 MeleeWeapon_Info6a 拼成整句' },
-  'MeleeWeapon.strong': { own: '由 remixed 的 MeleeWeapon_Info6b 拼成整句' },
-  'MeleeWeapon.held': { own: '由 remixed 的 MeleeWeapon_Info7a 拼成整句' },
-  'MeleeWeapon.lurking': { own: '由 remixed 的 MeleeWeapon_Info7c 拼成整句' },
-  'BattleAxe.name': ['shattered', 'items.weapon.melee.battleaxe.name'],
-  'BattleAxe.info': {
-    own: '取自 remixed:BattleAxe_Info，按安卓字符串的规则处理了引号、空白或占位',
+  'MeleeWeapon.enchanted': ['remixed', 'MeleeWeapon_Info5'],
+  'MeleeWeapon.encumbered': {
+    from: ['remixed', 'MeleeWeapon_Info6a'],
+    reason: '把 MeleeWeapon_Info6a 几段拼成整句',
   },
+  'MeleeWeapon.strong': {
+    from: ['remixed', 'MeleeWeapon_Info6b'],
+    reason: '把 MeleeWeapon_Info6b 几段拼成整句',
+  },
+  'MeleeWeapon.lurking': {
+    from: ['remixed', 'MeleeWeapon_Info7c'],
+    reason: '把 MeleeWeapon_Info7c 几段拼成整句',
+  },
+  'BattleAxe.name': ['shattered', 'items.weapon.melee.battleaxe.name'],
+  'BattleAxe.info': { from: ['remixed', 'BattleAxe_Info'], reason: '只差引号和空白' },
   'Dagger.name': ['shattered', 'items.weapon.melee.dagger.name'],
   'Dagger.info': ['remixed', 'Dagger_Info'],
   'Glaive.name': ['shattered', 'items.weapon.melee.glaive.name'],

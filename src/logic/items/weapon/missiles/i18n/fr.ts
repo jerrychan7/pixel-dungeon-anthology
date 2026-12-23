@@ -28,10 +28,6 @@ export default {
     no: "Non, j'ai changé d'avis",
     sure: "Voulez vous vraiment vous en équiper en tant qu'arme de mêlée ?",
     average: '\n\nLes dommages moyens de cette arme sont de {damage} points par coup. ',
-    encumbered:
-      'A cause de votre manque de force, la précision et la vitesse de vos coups avec ce {name} diminuent.',
-    strong:
-      'Grâce à votre excès de force les dommages de vos attaques avec ce {name} sont augmentés.',
     held: "\n\nVous maintenez le {name} prête à l'emploi.",
   },
 } satisfies Translation<typeof en, 'fr'>;

@@ -20,5 +20,9 @@ export default {
   'Pickaxe.name': ['shattered', 'items.quest.pickaxe.name'],
   'Pickaxe.info': ['remixed', 'Pickaxe_Info'],
   'RatSkull.name': ['remixed', 'RatSkull_Name'],
-  'RatSkull.info': ['remixed', 'RatSkull_Info'],
+  'RatSkull.info': {
+    from: ['remixed', 'RatSkull_Info'],
+    edits: [['了', '了。']],
+    reason: '原译句末缺句号',
+  },
 } satisfies TranslationSources<typeof en>;

@@ -14,9 +14,6 @@ export default {
     unknownName: 'anel de {gem}',
     unknownInfo:
       'Esta tira de metal é adornada com uma grande jóia de {gem} que brilha na escuridão. Quem sabe o efeito que tem quando usado?',
-    onFinger: '{desc}\n\nO {name} está em seu dedo.',
-    onFingerCursed:
-      '{desc}\n\nO {name} está em seu dedo, e porque ele é amaldiçoado, você não tem como removê-lo.',
     lurking: '{desc}\n\nVocê pode sentir a magia maléfica escondida dentro do {name}.',
     gems: {
       diamond: 'diamante',

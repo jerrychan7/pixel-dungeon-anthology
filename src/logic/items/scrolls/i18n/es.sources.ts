@@ -6,22 +6,23 @@ import type { en } from './en';
 // 第三项是取用时去掉的后缀。own 是没照抄的原因。
 export default {
   'Scroll.blinded': ['shattered', 'items.scrolls.scroll.blinded'],
-  'Scroll.unknownName': {
-    own: '取自 remixed:Scroll_Name，按安卓字符串的规则处理了引号、空白或占位',
-  },
+  'Scroll.unknownName': { from: ['remixed', 'Scroll_Name'], reason: '只差引号和空白' },
   'Scroll.unknownInfo': ['remixed', 'Scroll_Info'],
   'InventoryScroll.warning': ['remixed', 'InventoryScroll_Warning'],
   'InventoryScroll.yes': ['shattered', 'items.scrolls.inventoryscroll.yes'],
   'InventoryScroll.no': ['shattered', 'items.scrolls.inventoryscroll.no'],
   'InventoryScroll.title': {
-    own: '取自 remixed:InventoryScroll_Title；更高次序仓库里同一句英文用在别的东西上，不套用',
+    from: ['remixed', 'InventoryScroll_Title'],
+    reason: '更高次序仓库里同一句英文用在别的东西上，不套用',
   },
   'ScrollOfChallenge.name': {
-    own: '取自 remixed:ScrollOfChallenge_Name；更高次序仓库里同一句英文用在别的东西上，不套用',
+    from: ['remixed', 'ScrollOfChallenge_Name'],
+    reason: '更高次序仓库里同一句英文用在别的东西上，不套用',
   },
   'ScrollOfChallenge.roar': ['remixed', 'ScrollOfChallenge_Info1'],
   'ScrollOfChallenge.info': {
-    own: '取自 remixed:ScrollOfChallenge_Info，按安卓字符串的规则处理了引号、空白或占位',
+    from: ['remixed', 'ScrollOfChallenge_Info'],
+    reason: '只差引号和空白',
   },
   'ScrollOfIdentify.name': ['shattered', 'items.scrolls.scrollofidentify.name'],
   'ScrollOfIdentify.title': ['remixed', 'ScrollOfIdentify_InvTitle'],
@@ -38,14 +39,18 @@ export default {
   'ScrollOfMirrorImage.name': ['shattered', 'items.scrolls.scrollofmirrorimage.name'],
   'ScrollOfMirrorImage.info': ['remixed', 'ScrollOfMirrorImage_Info'],
   'ScrollOfPsionicBlast.name': {
-    own: '取自 remixed:ScrollOfPsionicBlast_Name；更高次序仓库里同一句英文用在别的东西上，不套用',
+    from: ['remixed', 'ScrollOfPsionicBlast_Name'],
+    reason: '更高次序仓库里同一句英文用在别的东西上，不套用',
   },
   'ScrollOfPsionicBlast.info': ['remixed', 'ScrollOfPsionicBlast_Info'],
   'ScrollOfRecharging.name': ['shattered', 'items.scrolls.scrollofrecharging.name'],
   'ScrollOfRecharging.nothing': ['remixed', 'ScrollOfRecharging_Info2'],
   'ScrollOfRecharging.info': {
-    own: '取自 remixed:ScrollOfRecharging_Info，按安卓字符串的规则处理了引号、空白或占位',
+    from: ['remixed', 'ScrollOfRecharging_Info'],
+    reason: '只差引号和空白',
   },
+  'ScrollOfRecharging.charged.one': ['remixed', 'ScrollOfRecharging_Info1a'],
+  'ScrollOfRecharging.charged.other': ['remixed', 'ScrollOfRecharging_Info1b'],
   'ScrollOfRemoveCurse.cleansed': ['remixed', 'ScrollOfRemoveCurse_Proced'],
   'ScrollOfRemoveCurse.notCleansed': ['remixed', 'ScrollOfRemoveCurse_NoProced'],
   'ScrollOfRemoveCurse.name': ['shattered', 'items.scrolls.scrollofremovecurse.name'],
@@ -63,9 +68,5 @@ export default {
   'ScrollOfUpgrade.name': ['shattered', 'items.scrolls.scrollofupgrade.name'],
   'ScrollOfUpgrade.title': ['remixed', 'ScrollOfUpgrade_InvTitle'],
   'ScrollOfUpgrade.info': ['remixed', 'ScrollOfUpgrade_Info'],
-  'ScrollOfWipeOut.blinded': {
-    own: '取自 remixed:Scroll_Blinded；更高次序仓库里同一句英文用在别的东西上，不套用',
-  },
-  'ScrollOfRecharging.charged.one': ['remixed', 'ScrollOfRecharging_Info1a'],
-  'ScrollOfRecharging.charged.other': ['remixed', 'ScrollOfRecharging_Info1b'],
+  'ScrollOfWipeOut.blinded': ['shattered', 'items.scrolls.scroll.blinded'],
 } satisfies TranslationSources<typeof en>;

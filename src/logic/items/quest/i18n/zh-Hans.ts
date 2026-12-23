@@ -34,6 +34,6 @@ export default {
   },
   RatSkull: {
     name: '巨大的老鼠头骨',
-    info: '它是件不错的战利品，只是挂在墙上也太难闻了',
+    info: '它是件不错的战利品，只是挂在墙上也太难闻了。',
   },
 } satisfies Translation<typeof en, 'zh-Hans'>;

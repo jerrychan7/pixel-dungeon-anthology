@@ -5,23 +5,23 @@ import type { en } from './en';
 
 // 第三项是取用时去掉的后缀。own 是没照抄的原因。
 export default {
-  'Armor.equipCursed': {
-    own: '取自 remixed:Armor_EquipCursed，按安卓字符串的规则处理了引号、空白或占位',
-  },
+  'Armor.equipCursed': { from: ['remixed', 'Armor_EquipCursed'], reason: '只差引号和空白' },
   'Armor.identify': ['remixed', 'Armor_Identify'],
   'Armor.incompatible': ['shattered', 'items.armor.armor.incompatible'],
   'Armor.enchanted': ['remixed', 'MeleeWeapon_Info5'],
-  'Armor.absorb': { own: '由 remixed 的 Armor_Info1 拼成整句' },
-  'Armor.encumberedWorn': {
-    own: '取自 remixed:Armor_Info2，按安卓字符串的规则处理了引号、空白或占位',
+  'Armor.absorb': {
+    from: ['remixed', 'Armor_Info1'],
+    edits: [
+      ['"', ''],
+      ['"', ''],
+    ],
+    reason: '把 Armor_Info1 几段拼成整句',
   },
-  'Armor.encumberedUnworn': {
-    own: '取自 remixed:Armor_Info3，按安卓字符串的规则处理了引号、空白或占位',
-  },
-  'Armor.typical': { own: '由 remixed 的 Armor_Info4 拼成整句' },
-  'Armor.tooHeavy': { own: '由 remixed 的 Armor_Info5 拼成整句' },
-  'Armor.wearing': { own: '由 remixed 的 Armor_Info7a 拼成整句' },
-  'Armor.lurking': { own: '取自 remixed:Armor_Info8，按安卓字符串的规则处理了引号、空白或占位' },
+  'Armor.encumberedWorn': { from: ['remixed', 'Armor_Info2'], reason: '只差引号和空白' },
+  'Armor.encumberedUnworn': { from: ['remixed', 'Armor_Info3'], reason: '只差引号和空白' },
+  'Armor.typical': { from: ['remixed', 'Armor_Info4'], reason: '把 Armor_Info4 几段拼成整句' },
+  'Armor.tooHeavy': { from: ['remixed', 'Armor_Info5'], reason: '把 Armor_Info5 几段拼成整句' },
+  'Armor.lurking': { from: ['remixed', 'Armor_Info8'], reason: '只差引号和空白' },
   'ClassArmor.lowHealth': ['remixed', 'ClassArmor_LowHealt'],
   'ClassArmor.notEquipped': ['shattered', 'items.armor.classarmor.not_equipped'],
   'ClassArmor.info': ['remixed', 'ClassArmor_Desc'],
@@ -39,19 +39,19 @@ export default {
   'MailArmor.info': ['shattered', 'items.armor.mailarmor.desc'],
   'PlateArmor.name': ['shattered', 'items.armor.platearmor.name'],
   'PlateArmor.info': ['shattered', 'items.armor.platearmor.desc'],
-  'RogueArmor.fov': {
-    own: '取自 remixed:RogueArmor_Fov；更高次序仓库里同一句英文用在别的东西上，不套用',
-  },
+  'RogueArmor.fov': ['shattered', 'actors.hero.abilities.rogue.smokebomb.fov'],
   'RogueArmor.notRogue': ['remixed', 'RogueArmor_NotRogue'],
   'RogueArmor.name': ['remixed', 'RogueArmor_Name'],
   'RogueArmor.prompt': {
-    own: '取自 remixed:RogueArmor_Prompt；更高次序仓库里同一句英文用在别的东西上，不套用',
+    from: ['remixed', 'RogueArmor_Prompt'],
+    reason: '更高次序仓库里同一句英文用在别的东西上，不套用',
   },
   'ScaleArmor.name': ['shattered', 'items.armor.scalearmor.name'],
   'ScaleArmor.info': ['shattered', 'items.armor.scalearmor.desc'],
   'WarriorArmor.notWarrior': ['remixed', 'WarriorArmor_NotWarrior'],
   'WarriorArmor.name': ['remixed', 'WarriorArmor_Name'],
   'WarriorArmor.prompt': {
-    own: '取自 remixed:WarriorArmor_Prompt；更高次序仓库里同一句英文用在别的东西上，不套用',
+    from: ['remixed', 'WarriorArmor_Prompt'],
+    reason: '更高次序仓库里同一句英文用在别的东西上，不套用',
   },
 } satisfies TranslationSources<typeof en>;

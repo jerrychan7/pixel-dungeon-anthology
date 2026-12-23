@@ -84,6 +84,6 @@ export default {
     info: 'Este pergamino mejorará un solo objeto, aumentando su calidad. Una varita incrementara su poder y su número de cargas; un arma infligirá mas daño o será más precisa; una armadura desviará golpes adicionales; el efecto de un anillo se intensificará. Además, las armas y armaduras requerirán menos fuerza para usarlas, y cualquier maldición en el objeto será eliminada.',
   },
   ScrollOfWipeOut: {
-    blinded: 'No puedes leer un pergamino si estás cegado.',
+    blinded: 'No puedes leer un pergamino estando cegado.',
   },
 } satisfies Translation<typeof en, 'es'>;

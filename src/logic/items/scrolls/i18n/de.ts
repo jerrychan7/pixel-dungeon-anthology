@@ -32,7 +32,6 @@ export default {
   ScrollOfLullaby: {
     name: 'Schriftrolle des Wiegenliedes',
     melody: 'Die Schriftrolle bringt eine beruhigende Melodie hervor.',
-    one: 'Die Schriftrolle bringt eine beruhigende Melodie hervor und die {name} schlafen ein!',
     many: 'Die Schriftrolle bringt eine beruhigende Melodie hervor und die Monster schlafen ein!',
     info: 'Eine einschläfernde Melodie wird alle Kreaturen in deinem Sichtfeld in einen tiefen Schlaf versetzen, was dir die Chance gibt zu fliehen, oder einen Überraschungsangriff zu machen.',
   },
@@ -84,6 +83,6 @@ export default {
     info: 'Dieser Zettel wird einen einzelnen Gegenstand verbessern und erhöht dessen Qualität. Ein Stab wird stärker und kann öfters genutzt werden, eine Waffe wird mehr Schaden machen und trifft häufiger, eine Rüstung wird mehr Treffer abhalten oder der Effekt eines Ringes wird verstärkt werden. Waffen und Rüstungen brauchen weniger Kraft um getragen zu werden und eventuelle Flüche werden gleich mit entfernt.',
   },
   ScrollOfWipeOut: {
-    blinded: 'Du kannst keine Schriftrolle lesen, solange Du geblendet bist',
+    blinded: 'Du kannst keine Schriftrolle lesen, wenn du geblendet bist.',
   },
 } satisfies Translation<typeof en, 'de'>;

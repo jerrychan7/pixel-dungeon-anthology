@@ -8,9 +8,10 @@ import type { Translation } from '@shared/i18n';
 export default {
   MeleeWeapon: {
     intro: {
-      plain: '這把{name}是一把的{tier}階近戰武器。',
-      upgraded: '這把{name}是一把升級過的的{tier}階近戰武器。',
-      degraded: '這把{name}是一把負等級的的{tier}階近戰武器。',
+      plain: '這把{name}是一把 {tier} 階近戰武器。',
+      upgraded: '這把{name}是一把升級過的 {tier} 階近戰武器。',
+      degraded: '這把{name}是一把負等級的 {tier} 階近戰武器。',
+      broken: '這把{name}是一把損壞的 {tier} 階近戰武器。',
     },
     damage: '它的平均傷害是{damage}點。',
     typicalDamage:
@@ -20,7 +21,7 @@ export default {
       fast: '這是一把比較快速的武器。',
       slow: '這是一把比較緩慢的武器。',
       accurate: '這是一把比較精準的武器。',
-      inaccurate: '這是一把比較不太精準的武器。',
+      inaccurate: '這是一把不太精準的武器。',
       fastAccurate: '這是一把比較快速並且精準的武器。',
       fastInaccurate: '這是一把比較快速但是不太精準的武器。',
       slowAccurate: '這是一把比較緩慢但是精準的武器。',
@@ -31,7 +32,8 @@ export default {
     enchanted: '它已被附魔。',
     encumbered: '\n\n因為你的力量不足，您在使用這把{name}攻擊時，精準度和攻速因而下降。',
     strong: '\n\n因為您的力量已遠遠高過武器所需，您在使用這把{name}攻擊時傷害會增加。',
-    held: '\n\n您握著這把{name}。',
+    held: '\n\n你正握著這把{name}。',
+    heldCursed: '\n\n你正握著這把{name}，並且因為它被詛咒了，你無法將其放下。',
     lurking: '\n\n您能感受到{name}中潛伏著一股惡意的魔力。',
   },
   BattleAxe: {

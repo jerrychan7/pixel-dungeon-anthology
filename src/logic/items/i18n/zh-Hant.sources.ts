@@ -32,7 +32,8 @@ export default {
   'LloydsBeacon.set': ['shattered', 'items.artifacts.lloydsbeacon.return'],
   'LloydsBeacon.info': ['remixed', 'LloidsBeacon_Info'],
   'LloydsBeacon.setAt': {
-    own: '取自 shattered:items.artifacts.lloydsbeacon.desc_set，按安卓字符串的规则处理了引号、空白或占位',
+    from: ['shattered', 'items.artifacts.lloydsbeacon.desc_set'],
+    reason: '只差引号和空白',
   },
   'LloydsBeacon.name': ['shattered', 'items.artifacts.lloydsbeacon.name'],
   'TomeOfMastery.blinded': ['remixed', 'TomeOfMastery_Blinded'],

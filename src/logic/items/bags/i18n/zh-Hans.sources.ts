@@ -12,5 +12,9 @@ export default {
   'SeedPouch.name': ['espd', 'items.bags.seedpouch.name'],
   'SeedPouch.info': ['espd', 'items.bags.seedpouch.desc'],
   'WandHolster.name': ['espd', 'items.bags.wandholster.name'],
-  'WandHolster.info': ['remixed', 'WandHolster_Info'],
+  'WandHolster.info': {
+    from: ['remixed', 'WandHolster_Info'],
+    edits: [['支法杖', '支法杖。']],
+    reason: '原译句末缺句号',
+  },
 } satisfies TranslationSources<typeof en>;

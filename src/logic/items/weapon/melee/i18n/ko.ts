@@ -7,33 +7,13 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   MeleeWeapon: {
-    intro: {
-      plain: '이 {name} 은/는 일반 {tier}차 근접 무기입니다.-업그레이드시 +차수 데미지- ',
-      upgraded: '이 {name} 은/는 향상된 {tier}차 근접 무기입니다.-업그레이드시 +차수 데미지- ',
-      degraded: '이 {name} 은/는 하향된 {tier}차 근접 무기입니다.-업그레이드시 +차수 데미지- ',
-    },
     damage: '평균 데미지는 타격당 {damage}입니다. ',
-    typicalDamage:
-      '일반적으로 평균 데미지는 타격 당 {damage}입니다 . 이것을 사용하기 위해서는 힘이 {str}가 필요합니다. ',
     tooHeavy: '아무래도 이 무기는 당신한테 너무 무겁습니다. ',
-    balance: {
-      fast: '이 무기는 보다 빠른 무기입니다. ',
-      slow: '이 무기는 보다 느린 무기입니다. ',
-      accurate: '이 무기는 보다 정확한 무기입니다. ',
-      inaccurate: '이 무기는 보다 부정확한 무기입니다. ',
-      fastAccurate: '이 무기는 보다 빠른 그리고 정확한 무기입니다. ',
-      fastInaccurate: '이 무기는 보다 빠른 하지만 부정확한 무기입니다. ',
-      slowAccurate: '이 무기는 보다 느린 하지만 정확한 무기입니다. ',
-      slowInaccurate: '이 무기는 보다 느린 그리고 부정확한 무기입니다. ',
-    },
     balancedSpeed: '밸런스를 속도에 맞췄다. ',
     balancedAccuracy: '밸런스를 정확도에 맞췄다. ',
     enchanted: '인챈트 되어 있음.',
     encumbered: '\n\n당신의 힘 수치가 부족하기 때문에 이 {name} 의 정확도와 속도가 감소합니다.',
     strong: '\n\n당신의 힘 수치를 초과하는 만큼 이 {name} 의 공격 피해량이 증가합니다.',
-    held: '\n\n당신이 쥐고 있는 {name}의 준비가 완료되었습니다.',
-    heldCursed:
-      '\n\n당신이 쥐고 있는 {name}의 준비가 완료되었습니다., 그리고 이 저주때문에 당신은 전혀 움직일 수 없습니다.',
     lurking: '\n\n당신은 {name} 안에 숨어있는 악의적인 마법을 느낄 수 있습니다.',
   },
   BattleAxe: {

@@ -14,18 +14,21 @@ export default {
   'Javelin.name': ['shattered', 'items.weapon.missiles.javelin.name'],
   'MissileWeapon.title': ['remixed', 'MissileWeapon_Missiles'],
   'MissileWeapon.yes': {
-    own: '取自 remixed:MissileWeapon_Yes；更高次序仓库里同一句英文用在别的东西上，不套用',
+    from: ['remixed', 'MissileWeapon_Yes'],
+    reason: '更高次序仓库里同一句英文用在别的东西上，不套用',
   },
   'MissileWeapon.no': {
-    own: '取自 remixed:MissileWeapon_No；更高次序仓库里同一句英文用在别的东西上，不套用',
+    from: ['remixed', 'MissileWeapon_No'],
+    reason: '更高次序仓库里同一句英文用在别的东西上，不套用',
   },
   'MissileWeapon.sure': ['remixed', 'MissileWeapon_Sure'],
-  'MissileWeapon.average': { own: '由 remixed 的 MissileWeapon_Info1 拼成整句' },
-  'MissileWeapon.encumbered': { own: '由 remixed 的 MissileWeapon_Info2 拼成整句' },
-  'MissileWeapon.strong': { own: '由 remixed 的 MissileWeapon_Info3 拼成整句' },
-  'MissileWeapon.held': {
-    own: '取自 remixed:MissileWeapon_Info4，按安卓字符串的规则处理了引号、空白或占位',
+  'MissileWeapon.average': {
+    from: ['remixed', 'MissileWeapon_Info1'],
+    reason: '把 MissileWeapon_Info1 几段拼成整句',
   },
+  'MissileWeapon.encumbered': ['remixed', 'MissileWeapon_Info2'],
+  'MissileWeapon.strong': ['remixed', 'MissileWeapon_Info3'],
+  'MissileWeapon.held': { from: ['remixed', 'MissileWeapon_Info4'], reason: '只差引号和空白' },
   'Shuriken.name': ['shattered', 'items.weapon.missiles.shuriken.name'],
   'Tamahawk.name': ['remixed', 'Tamahawk_Name'],
 } satisfies TranslationSources<typeof en>;

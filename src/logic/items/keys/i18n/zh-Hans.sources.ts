@@ -9,7 +9,11 @@ export default {
   'GoldenKey.info': ['espd', 'items.keys.goldenkey.desc'],
   'IronKey.fromDepth': ['espd', 'items.keys.ironkey.depth'],
   'IronKey.name': ['shattered', 'items.keys.ironkey.name'],
-  'IronKey.info': ['shattered', 'items.keys.ironkey.desc'],
+  'IronKey.info': {
+    from: ['shattered', 'items.keys.ironkey.desc'],
+    edits: [['?', '？']],
+    reason: '改用全角问号',
+  },
   'SkeletonKey.name': ['shattered', 'items.artifacts.skeletonkey.name'],
   'SkeletonKey.info': ['espd', 'items.keys.skeletonkey.desc'],
 } satisfies TranslationSources<typeof en>;

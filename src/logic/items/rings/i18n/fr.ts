@@ -14,9 +14,6 @@ export default {
     unknownName: 'anneau de {gem}',
     unknownInfo:
       "Ce cercle de métal est orné d'une grosse gemme {gem} qui scintille dans les ténèbres. Qui sait quels effets cela peut avoir mis au doigt ?",
-    onFinger: "{desc}\n\nL'{name} est sur votre doigt.",
-    onFingerCursed:
-      "{desc}\n\nL'{name} est sur votre doigt, et parce qu'il est maudit, vous n'arrivez pas à l'enlever.",
     lurking: "{desc}\n\nVous ressentez une magie maléfique cachée dans l'{name}.",
     gems: {
       diamond: 'diamant',

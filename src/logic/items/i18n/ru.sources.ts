@@ -47,7 +47,8 @@ export default {
   'Weightstone.forSpeed': ['remixed', 'Weightstone_WndSpeed'],
   'Weightstone.forAccuracy': ['remixed', 'Weightstone_WndAccuracy'],
   'Weightstone.cancel': {
-    own: '取自 remixed:Weightstone_WndCancel；更高次序仓库里同一句英文用在别的东西上，不套用',
+    from: ['remixed', 'Weightstone_WndCancel'],
+    reason: '更高次序仓库里同一句英文用在别的东西上，不套用',
   },
   'Weightstone.name': ['remixed', 'Weightstone_Name'],
   'Weightstone.info': ['remixed', 'Weightstone_Info'],

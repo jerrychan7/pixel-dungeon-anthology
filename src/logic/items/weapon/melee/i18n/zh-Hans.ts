@@ -11,7 +11,7 @@ export default {
       plain: '这把{name}是一把 {tier} 阶近战武器。',
       upgraded: '这把{name}是一把升级过的 {tier} 阶近战武器。',
       degraded: '这把{name}是一把负等级的 {tier} 阶近战武器。',
-      broken: '这把{name}是一把损坏的{tier}阶近战武器。',
+      broken: '这把{name}是一把损坏的 {tier} 阶近战武器。',
     },
     damage: '它的平均伤害是每次攻击 {damage} 点。',
     typicalDamage:
@@ -50,7 +50,7 @@ export default {
   },
   Knuckles: {
     name: '指虎',
-    info: '基本上就是带有钢刃的指节套。',
+    info: '一块打造得刚好套在指节上的铁块。',
   },
   Longsword: {
     name: '长剑',

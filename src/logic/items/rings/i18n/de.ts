@@ -14,9 +14,6 @@ export default {
     unknownName: '{gem}ring',
     unknownInfo:
       'Dieser metallene Ring ist mit einem großen {gem} Juwel verziert, der im Dunkeln glitzert. Was wird passieren wenn du ihn anlegst?',
-    onFinger: '{desc}\n\nDer {name} ist auf deinem Finger.',
-    onFingerCursed:
-      '{desc}\n\nDer {name} ist auf deinem Finger und da er verflucht ist, kannst du ihn nicht entfernen.',
     lurking: '{desc}\n\nMan spürt einen bösartigen Zauber, der in diesem {name} lauert.',
     gems: {
       diamond: 'Diamant',

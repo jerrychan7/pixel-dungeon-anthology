@@ -12,7 +12,11 @@ export default {
   'Leech.name': ['shattered', 'items.weapon.enchantments.vampiric.name'],
   'Luck.name': ['shattered', 'items.weapon.enchantments.lucky.name'],
   'Paralysis.name': ['remixed', 'Paralysis_Name_0'],
-  'Poison.name': ['shattered', 'items.weapon.enchantments.venomous.name'],
+  'Poison.name': {
+    from: ['shattered', 'items.weapon.enchantments.venomous.name'],
+    edits: [['s', 's ']],
+    reason: '原译漏了空格',
+  },
   'Shock.name': ['shattered', 'items.weapon.enchantments.shocking.name'],
   'Slow.name': ['shattered', 'items.weapon.enchantments.chilling.name'],
 } satisfies TranslationSources<typeof en>;
