@@ -59,17 +59,21 @@ const NAME_PARAMS: ReadonlySet<string> = new Set([
 const ITEM_SUFFIX = /(?:[+-]\d+)?(?: x\d+)?(?: :\d+\??)?$/;
 
 /**
- * 从右往左时物品名后面的 +1、x5、:11 各自固定从左往右排，不然显示成 1+、5x、11:。
- * 名字可能是拼好的整个物品名（不经过 t），也可能是填进句子的参数。
+ * full 是 name 后面接了强化等级、数量、力量要求的整个物品名。从右往左时把接上去的每一段固定成
+ * 从左往右，不然 +1、:11 显示成 1+、11:。别的语言和按英文拼的名字原样返回。
  */
-export function isolateSuffixes(text: string): string {
-  return text.replaceAll(/(?<= )(?:[+-]\d+|x\d+|:\d+\??)(?= |$)/g, '\u2066$&\u2069');
+export function keepSuffixLtr(full: string, name: string): string {
+  return textDirection() === 'rtl'
+    ? name + full.slice(name.length).replaceAll(/\S+/g, '\u2066$&\u2069')
+    : full;
 }
 
 /** 找不到对应的英文时原样返回。 */
 function englishName(text: string): string {
-  const suffix = ITEM_SUFFIX.exec(text)?.[0] ?? '';
-  const name = text.slice(0, text.length - suffix.length);
+  // keepSuffixLtr 加的隔离符只管显示，按英文拼的整句里不留。
+  const shown = text.replaceAll(/\u2066([^\u2066-\u2069]*)\u2069/g, '$1');
+  const suffix = ITEM_SUFFIX.exec(shown)?.[0] ?? '';
+  const name = shown.slice(0, shown.length - suffix.length);
   const exact = produced.get(name);
   if (exact !== undefined) {
     return exact + suffix;
@@ -77,7 +81,7 @@ function englishName(text: string): string {
   // 句首或标题里的名字改过首字母大写。
   const first = name.charAt(0).toLocaleLowerCase(current === 'test' ? 'en' : current);
   const lower = produced.get(first + name.slice(1));
-  return lower === undefined ? text : Utils.capitalize(lower) + suffix;
+  return lower === undefined ? shown : Utils.capitalize(lower) + suffix;
 }
 
 function englishParams(params: Values): Values {
@@ -351,7 +355,7 @@ function fill(key: string, text: string, params: Values, isolate: boolean): stri
     if (value === undefined) {
       throw new RangeError(`t：「${key}」缺参数 ${name}。`);
     }
-    return isolate ? `\u2068${isolateSuffixes(String(value))}\u2069` : String(value);
+    return isolate ? `\u2068${value}\u2069` : String(value);
   });
 }
 

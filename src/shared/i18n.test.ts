@@ -11,7 +11,6 @@ import {
   type TranslationSources,
   capitalizeShown,
   upperShown,
-  isolateSuffixes,
 } from './i18n';
 
 const en = {
@@ -235,11 +234,4 @@ test('从右往左的语言里退回英文的整句加隔离符，名字不加�
   setLanguage('de');
   expect(t('Item.done', { name: 'x' })).toBe('You are healed.\n\nx is gone!');
   setLanguage('en');
-});
-
-test('物品名后面的强化等级、数量、力量要求各自固定从左往右', () => {
-  expect(isolateSuffixes('חרב +1 :11')).toBe('חרב \u2066+1\u2069 \u2066:11\u2069');
-  expect(isolateSuffixes('Dart x5 :10?')).toBe('Dart \u2066x5\u2069 \u2066:10?\u2069');
-  expect(isolateSuffixes('level 3')).toBe('level 3');
-  expect(isolateSuffixes('+1')).toBe('+1');
 });

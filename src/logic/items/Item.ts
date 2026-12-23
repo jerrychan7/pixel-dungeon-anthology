@@ -24,6 +24,7 @@ import { onReset } from '@logic/reset';
 import { waitFor } from '@logic/waits';
 import { present } from '@shared/at';
 import { Utils } from '@shared/Utils';
+import { keepSuffixLtr } from '@shared/i18n';
 
 const TXT_TO_STRING = '%s';
 const TXT_TO_STRING_X = '%s x%d';
@@ -406,14 +407,19 @@ export class Item implements Bundlable {
   }
 
   toString(): string {
+    const name = this.name();
+    return keepSuffixLtr(this.withSuffix(name), name);
+  }
+
+  private withSuffix(name: string): string {
     if (this.levelKnown && this.levelValue !== 0) {
       return this.quantityValue > 1
-        ? Utils.format(TXT_TO_STRING_LVL_X, this.name(), this.levelValue, this.quantityValue)
-        : Utils.format(TXT_TO_STRING_LVL, this.name(), this.levelValue);
+        ? Utils.format(TXT_TO_STRING_LVL_X, name, this.levelValue, this.quantityValue)
+        : Utils.format(TXT_TO_STRING_LVL, name, this.levelValue);
     }
     return this.quantityValue > 1
-      ? Utils.format(TXT_TO_STRING_X, this.name(), this.quantityValue)
-      : Utils.format(TXT_TO_STRING, this.name());
+      ? Utils.format(TXT_TO_STRING_X, name, this.quantityValue)
+      : Utils.format(TXT_TO_STRING, name);
   }
 
   // 没鉴定的物品会覆盖成外观。

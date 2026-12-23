@@ -26,6 +26,16 @@ export interface Box {
   readonly y: number;
   readonly width: number;
   readonly height: number;
+  /** 自己的文字（含里面的 bdi）有隔离符。这个引擎给隔离符算了宽度（浏览器里不占地方），这样的元素不比。 */
+  readonly padded: boolean;
+}
+
+function hasIsolates(element: Element): boolean {
+  return [...element.childNodes].some(
+    (node) =>
+      (node.nodeType === Node.TEXT_NODE || node.nodeName === 'BDI') &&
+      /[\u2066-\u2069]/u.test(node.textContent ?? ''),
+  );
 }
 
 /**
@@ -41,7 +51,8 @@ export function boxes(root: Element = document.body): Box[] {
     })
     .map((element) => {
       const { x, y, width, height } = element.getBoundingClientRect();
-      return { name: describeElement(element).replace(/「.*/su, ''), x, y, width, height };
+      const name = describeElement(element).replace(/「.*/su, '');
+      return { name, x, y, width, height, padded: hasIsolates(element) };
     })
     .filter(({ width, height }) => width > 0 && height > 0);
 }
@@ -67,6 +78,6 @@ export function unmirrored(ltr: readonly Box[], rtl: readonly Box[], screen: num
     const off = (['x', 'y', 'width', 'height'] as const).some(
       (key) => Math.abs(want[key] - right[key]) > SLACK,
     );
-    return off ? [`${left.name} 应当在 ${show(want)}，实际在 ${show(right)}`] : [];
+    return off && !right.padded ? [`${left.name} 应当在 ${show(want)}，实际在 ${show(right)}`] : [];
   });
 }

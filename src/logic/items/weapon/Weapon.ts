@@ -16,6 +16,7 @@ import { Random } from '@logic/outside';
 import { onReset } from '@logic/reset';
 import { at } from '@shared/at';
 import { NotRegisteredError } from '@shared/NotRegisteredError';
+import { keepSuffixLtr } from '@shared/i18n';
 import { Utils } from '@shared/Utils';
 import { t } from '@logic/items/weapon/i18n';
 
@@ -213,9 +214,10 @@ export abstract class Weapon extends KindOfWeapon {
     if (!this.levelKnown) {
       return super.toString();
     }
+    const item = super.toString();
     return this.isBroken()
-      ? t('Weapon.broken', { item: super.toString(), str: this.STR })
-      : Utils.format(TXT_TO_STRING, super.toString(), this.STR);
+      ? t('Weapon.broken', { item, str: this.STR })
+      : keepSuffixLtr(Utils.format(TXT_TO_STRING, item, this.STR), item);
   }
 
   override name(): string {
