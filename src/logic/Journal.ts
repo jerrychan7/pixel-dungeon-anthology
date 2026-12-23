@@ -84,7 +84,7 @@ export class JournalRecord implements Bundlable {
 
 // 当前这一局的日志。
 export class Journal {
-  // 日志窗口会直接对它排序，次序会带进存档。
+  // 按记下的先后排列。原版的日志窗口直接对它排序；这里由 GameQueries.journal() 返回排好的副本，不改它。
   static records: JournalRecord[] = [];
 
   static reset(): void {
@@ -97,11 +97,15 @@ export class Journal {
 
   static restoreFromBundle(bundle: Bundle): void {
     Journal.records = [];
+    // 有意和原版不同，和排行榜里的坏记录同样处理：某一项读不出来时跳过它，不让整局读不进来。
+    // 原版把它当成空项留在列表里，记日志或打开日志窗口时出错。漏登记类编号的错误由容器照常抛出。
+    // 数组里有不是对象的项时 Bundle.getCollection 在那里停下，后面的项读不到，和原版一致。
     for (const record of bundle.getCollection(JOURNAL)) {
-      if (!(record instanceof JournalRecord)) {
-        throw new TypeError('存档里的日志有一项不是记录，或者没有恢复成功。');
+      if (record instanceof JournalRecord) {
+        Journal.records.push(record);
+      } else {
+        console.error('存档里的日志有一条读不出来，跳过它');
       }
-      Journal.records.push(record);
     }
   }
 

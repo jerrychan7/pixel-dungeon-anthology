@@ -10,7 +10,7 @@ import { DungeonSaves } from '@logic/DungeonSaves';
 import { GamesInProgress } from '@logic/GamesInProgress';
 import { Gold } from '@logic/items/Gold';
 import { Dagger } from '@logic/items/weapon/melee/Dagger';
-import { Journal, JournalFeature } from '@logic/Journal';
+import { Journal, JournalFeature, JournalRecord } from '@logic/Journal';
 import { files } from '@logic/outside';
 import { Rankings, RankingsRecord } from '@logic/Rankings';
 import { registerAll, storedClasses } from '@logic/register-all';
@@ -19,6 +19,7 @@ import { newItemWorld } from '@logic/testing/item-world';
 import { registerStored } from '@logic/testing/register-stored';
 import { pick, useRolls } from '@logic/testing/rolls';
 import { present } from '@shared/at';
+import { NotRegisteredError } from '@shared/NotRegisteredError';
 import { beforeEach, describe, expect, test, vi } from 'vitest';
 
 let world: ItemWorld;
@@ -59,6 +60,30 @@ describe('日志', () => {
       'GHOST',
       'IMP',
     ]);
+  });
+
+  test('读不出来和不是记录的项跳过，其余照常读进来', () => {
+    Dungeon.depth = 4;
+    const broken = new JournalRecord();
+    Reflect.set(broken, 'feature', 'NOTHING');
+    const bundle = files.newBundle();
+    bundle.put('journal', [broken, new Gold(), new JournalRecord(JournalFeature.IMP, 2)]);
+    files.write('j', bundle);
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+    Journal.restoreFromBundle(present(files.read('j'), '文件'));
+    expect(Journal.records.map((r) => [r.feature, r.depth])).toEqual([['IMP', 2]]);
+    expect(error).toHaveBeenCalledTimes(2);
+  });
+
+  test('漏登记类编号的错误照常抛出', () => {
+    const bundle = files.newBundle();
+    bundle.put('journal', [new JournalRecord()]);
+    vi.spyOn(JournalRecord.prototype, 'restoreFromBundle').mockImplementation(() => {
+      throw new NotRegisteredError('漏登记');
+    });
+    expect(() => {
+      Journal.restoreFromBundle(bundle);
+    }).toThrow(NotRegisteredError);
   });
 });
 

@@ -214,7 +214,7 @@
 
 写进游戏文件的最外层，在统计之后、快捷栏之前。键是 `journal`，值是记录的列表。[Journal.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Journal.java#storeInBundle:90-92) [Journal.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Journal.java#JOURNAL) [Dungeon.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Dungeon.java#saveGame:398-401) 每条记录的键是 `feature` 和 `depth`，前者是枚举常量的名字。[Journal.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Journal.java#FEATURE,DEPTH) [Journal.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Journal.java#storeInBundle:75-79)
 
-读的时候先换成空列表，再逐条加；没有这个键时是空的。[Journal.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Journal.java#restoreFromBundle:94-99) 名字不认识时 `valueOf` 抛错，[Journal.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Journal.java#restoreFromBundle:69-73) 容器把这条变成 `null`，留在列表里，下一次 `add` 或者打开日志窗口时抛空指针。
+读的时候先换成空列表，再逐条加；没有这个键时是空的。[Journal.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Journal.java#restoreFromBundle:94-99) 名字不认识时 `valueOf` 抛错，[Journal.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Journal.java#restoreFromBundle:69-73) 容器把这条变成 `null`，留在列表里，下一次 `add` 或者打开日志窗口时抛空指针。网页版有意和原版不同，和排行榜里的坏记录同样处理：读不出来的记录，以及不是记录的项，跳过并用 `console.error` 记下，其余照常读进来，整局不会因此读不了。漏登记类编号的错误照常抛出。
 
 ### 谁记、谁去掉
 
