@@ -4,6 +4,13 @@ import { SaveOpenError, type SaveBackend } from './SaveStorage';
 
 const STORE = 'files';
 
+/**
+ * 启动时读存档，打开数据库第一次最多等这么久。超时一次，下一次多等一倍，最多 MAX_LOAD_TIMEOUT_MS：
+ * 机器慢时确实要很久。玩的途中重新打开不限时，等到了就接着写。
+ */
+export const LOAD_TIMEOUT_MS = 10_000;
+export const MAX_LOAD_TIMEOUT_MS = 40_000;
+
 // 下面几个接口只列出 IndexedDB 里用到的部分，浏览器自带的对象都对得上。
 interface EventSource {
   addEventListener(type: string, listener: () => void): void;
@@ -87,6 +94,7 @@ export class IndexedDbBackend implements SaveBackend {
   private database: Database | null = null;
   // 数据库是新建的，里面还什么都没有。读入以后又变成真，说明存档在玩的途中被清掉了。
   private empty = false;
+  private limit = LOAD_TIMEOUT_MS;
 
   constructor(factory: DatabaseFactory, name: string) {
     this.factory = factory;
@@ -95,7 +103,19 @@ export class IndexedDbBackend implements SaveBackend {
 
   async loadAll(): Promise<ReadonlyMap<string, string>> {
     const files = new Map<string, string>();
-    await this.transaction('readonly', async (transaction) => {
+    // 浏览器可能一直不回事件，例如别处要删这个数据库、还没删完。
+    const connecting = this.connect();
+    const database = await this.inTime(connecting, () => {
+      // 打开的请求不能取消，迟到的连接没有人用，关掉。
+      void connecting.then(
+        (late) => {
+          this.forget(late);
+          late.close();
+        },
+        () => {},
+      );
+    });
+    const reading = this.transaction('readonly', async (transaction) => {
       const invalid: unknown[] = [];
       await finish(transaction, (store) => {
         const request = store.openCursor();
@@ -117,8 +137,29 @@ export class IndexedDbBackend implements SaveBackend {
         throw new TypeError('存档的数据库里有不是文本的内容。');
       }
     });
+    // 读全部文件也可能一直没有结果。超时以后读到的内容丢掉，不能当成没有存档。
+    await this.inTime(reading, () => {
+      this.forget(database);
+      database.close();
+    });
     this.empty = false;
+    this.limit = LOAD_TIMEOUT_MS;
     return files;
+  }
+
+  // work 过了时限还没有结果就调用 onTimeout 并抛错，之后的结果丢掉。
+  private inTime<T>(work: Promise<T>, onTimeout: () => void): Promise<T> {
+    const limit = this.limit;
+    return new Promise((resolve, reject) => {
+      const timer = setTimeout(() => {
+        this.limit = Math.min(limit * 2, MAX_LOAD_TIMEOUT_MS);
+        onTimeout();
+        reject(new SaveOpenError(`读存档的数据库 ${limit / 1000} 秒没有结果。`));
+      }, limit);
+      void work.then(resolve, reject).finally(() => {
+        clearTimeout(timer);
+      });
+    });
   }
 
   async commit(
@@ -174,6 +215,12 @@ export class IndexedDbBackend implements SaveBackend {
       // 浏览器自己断开连接时才有这个事件，例如用户清掉了网站数据。
       database.addEventListener('close', () => {
         this.forget(database);
+      });
+      // 别的页面或脚本要删掉这个数据库时发这个事件。这个连接不关，删除就一直等着，之后的打开
+      // 也排在它后面。关掉以后，下一次写和 close 事件之后一样：重新打开，库是新建的就写回全部文件。
+      database.addEventListener('versionchange', () => {
+        this.forget(database);
+        database.close();
       });
     }
     return this.database;

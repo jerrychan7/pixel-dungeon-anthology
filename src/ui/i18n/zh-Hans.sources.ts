@@ -56,6 +56,7 @@ export default {
   'Failure.startFailed': { own: '沿用本项目原有的中文' },
   'Failure.unsupported': { own: '沿用本项目原有的中文' },
   'Failure.unsupportedDetail': { own: '沿用本项目原有的中文' },
+  'Failure.tooOldDetail': { own: '本项目自写的文字' },
   'Failure.readSaves': { own: '沿用本项目原有的中文' },
   'Failure.openElsewhere': { own: '沿用本项目原有的中文' },
   'Failure.images': { own: '沿用本项目原有的中文' },

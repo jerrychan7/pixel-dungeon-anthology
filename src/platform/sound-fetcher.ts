@@ -1,6 +1,7 @@
 // 页面怎样取一个声音文件的字节：内嵌在主程序里的直接解开；进了声音包的，整包只下载一次，
 // 那一段一到齐就给；别的单独下载。交出去的字节不再留着，再要时重新下载整包（一般从浏览器缓存里读）。包的格式见 [sound-pack.ts](/src/shared/sound-pack.ts)。新写的。
 
+import { asError, retryOnce, watched } from './download';
 import { isPacked, readSoundPack, SOUND_PACK } from '../shared/sound-pack';
 
 export interface SoundFetcherOptions {
@@ -28,47 +29,6 @@ function fromDataUrl(url: string): ArrayBuffer {
   return Uint8Array.from(text, (char) => char.charCodeAt(0)).buffer;
 }
 
-const asError = (error: unknown): Error =>
-  error instanceof Error ? error : new Error(String(error));
-
-/** 打开一个下载流。等应答和等下一块数据超过 stallMs 时中止下载，流以错误结束。 */
-async function watched(
-  open: (signal: AbortSignal) => Promise<ReadableStream<Uint8Array>>,
-  stallMs: number,
-): Promise<ReadableStream<Uint8Array>> {
-  const controller = new AbortController();
-  const inTime = <T>(work: Promise<T>): Promise<T> =>
-    new Promise((resolve, reject) => {
-      const timer = setTimeout(() => {
-        const error = new Error(`${stallMs / 1000} 秒没有收到声音包的新数据`);
-        controller.abort(error);
-        reject(error);
-      }, stallMs);
-      work.then(
-        (value) => {
-          clearTimeout(timer);
-          resolve(value);
-        },
-        (error: unknown) => {
-          clearTimeout(timer);
-          reject(asError(error));
-        },
-      );
-    });
-  const reader = (await inTime(open(controller.signal))).getReader();
-  return new ReadableStream({
-    async pull(stream) {
-      const { done, value } = await inTime(reader.read());
-      if (done) {
-        stream.close();
-      } else {
-        stream.enqueue(value);
-      }
-    },
-    cancel: () => reader.cancel(),
-  });
-}
-
 interface Waiter {
   resolve(content: ArrayBuffer): void;
   reject(error: Error): void;
@@ -82,6 +42,8 @@ export function createSoundFetcher(options: SoundFetcherOptions): SoundFetcher {
   // 包里有哪些文件，下完一次以后才知道。
   let known: ReadonlySet<string> | null = null;
   let downloading = false;
+  // 交给过请求的文件名。以后再下整包时不再存它们：多半没有人来取。
+  const handed = new Set<string>();
   // 两次都失败时的原因。记着，以后不再请求，刷新页面才重来。
   let failure: Error | null = null;
   let finishFirst: () => void = () => {};
@@ -95,16 +57,17 @@ export function createSoundFetcher(options: SoundFetcherOptions): SoundFetcher {
     downloading = true;
     const seen = new Set<string>();
     const deliver = (name: string, content: ArrayBuffer): void => {
-      seen.add(name);
       const waiters = waiting.get(name);
       if (waiters !== undefined) {
+        handed.add(name);
         for (const waiter of waiters) {
           waiter.resolve(content.slice(0));
         }
         waiting.delete(name);
-      } else if (inline[name] === undefined) {
+      } else if (inline[name] === undefined && !handed.has(name)) {
         arrived.set(name, content);
       }
+      seen.add(name);
     };
     const read = async (): Promise<void> => {
       await readSoundPack(
@@ -113,10 +76,7 @@ export function createSoundFetcher(options: SoundFetcherOptions): SoundFetcher {
       );
     };
     try {
-      await read().catch(async () => {
-        await beforeRetry();
-        await read();
-      });
+      await retryOnce(read, beforeRetry);
       known = seen;
     } catch (error) {
       failure = asError(error);
@@ -141,6 +101,7 @@ export function createSoundFetcher(options: SoundFetcherOptions): SoundFetcher {
     const content = arrived.get(name);
     if (content !== undefined) {
       arrived.delete(name);
+      handed.add(name);
       return Promise.resolve(content);
     }
     if (failure !== null || (known !== null && !known.has(name))) {

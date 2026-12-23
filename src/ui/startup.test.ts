@@ -1,5 +1,6 @@
 import { beforeEach, expect, test, vi, type Mock } from 'vitest';
 import { UnsupportedBrowserError } from '@platform/SaveOpener';
+import { NoCompressionError } from '@shared/encode-png';
 import { createStartup, SLOW_MS, type StartupState, type StartupSteps } from './startup';
 
 let states: StartupState[];
@@ -125,4 +126,16 @@ test('很久没有结果时提示，不另开一次读取，有结果以后照�
   expect(last()).toEqual({ phase: 'ready' });
   expect(vi.getTimerCount()).toBe(0);
   vi.useRealTimers();
+});
+
+test('浏览器没有 CompressionStream 时归到浏览器不支持，不能重试', async () => {
+  openSaves.mockRejectedValueOnce(new NoCompressionError('缺接口'));
+
+  await start()();
+
+  const state = last();
+  expect(state).toMatchObject({ phase: 'failed', retry: false });
+  expect(state?.phase === 'failed' ? state.message() : '').toContain("can't run");
+  expect(state?.phase === 'failed' ? state.detail?.() : '').toContain('too old');
+  expect(loadImages).not.toHaveBeenCalled();
 });

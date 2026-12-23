@@ -1,7 +1,7 @@
 import { expect, test, vi } from 'vitest';
 import { FONT_TIMEOUT_MS, loadUiFonts } from './load-fonts';
 
-test('载入五个字体，一个失败时报告并照常完成', async () => {
+test('载入五个字体，一个失败时报告、等的时候再下一次，照常完成', async () => {
   const report = vi.spyOn(console, 'error').mockImplementation(() => {});
   const made: { family: string; source: string }[] = [];
   const added: string[] = [];
@@ -18,7 +18,7 @@ test('载入五个字体，一个失败时报告并照常完成', async () => {
         : Promise.resolve(this.family);
     }
   }
-  await loadUiFonts(
+  const wait = loadUiFonts(
     { add: (face) => added.push(face) },
     (file) => `/assets/${file}`,
     Face,
@@ -26,13 +26,16 @@ test('载入五个字体，一个失败时报告并照常完成', async () => {
     { urlOf: (file) => file, code: 'en' },
   );
   expect(made).toHaveLength(5);
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  await wait();
+  expect(made).toHaveLength(6);
   expect(made[0]).toEqual({ family: 'pd-font1x', source: 'url("/assets/font1x.woff2")' });
   expect(added).toHaveLength(4);
-  expect(report).toHaveBeenCalledOnce();
+  expect(report).toHaveBeenCalledTimes(2);
   report.mockRestore();
 });
 
-test('一直不返回的字体到时间就放行，晚到了再换上', async () => {
+test('时限从开始等的时候算；一直不返回就放行，晚到了再换上', async () => {
   vi.useFakeTimers();
   const report = vi.spyOn(console, 'warn').mockImplementation(() => {});
   const arrive: (() => void)[] = [];
@@ -49,7 +52,7 @@ test('一直不返回的字体到时间就放行，晚到了再换上', async ()
   const added: string[] = [];
   let lateCalls = 0;
   let done = false;
-  const loading = loadUiFonts(
+  const wait = loadUiFonts(
     { add: (face: string) => added.push(face) },
     (file) => file,
     Face,
@@ -57,7 +60,11 @@ test('一直不返回的字体到时间就放行，晚到了再换上', async ()
       lateCalls += 1;
     },
     { urlOf: (file) => file, code: 'en' },
-  ).then(() => {
+  );
+  // 图片还在下的这段时间不算。
+  await vi.advanceTimersByTimeAsync(FONT_TIMEOUT_MS * 3);
+  expect(vi.getTimerCount()).toBe(0);
+  const loading = wait().then(() => {
     done = true;
   });
   await vi.advanceTimersByTimeAsync(FONT_TIMEOUT_MS - 1);
@@ -89,7 +96,7 @@ test.each([
       return Promise.resolve('');
     }
   }
-  await loadUiFonts(
+  const wait = loadUiFonts(
     { add: () => {} },
     (file) => file,
     Face,
@@ -99,5 +106,6 @@ test.each([
       code,
     },
   );
+  await wait();
   expect(sources.slice(5)).toEqual(files.map((file) => `url("${file}")`));
 });

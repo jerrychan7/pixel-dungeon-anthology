@@ -59,10 +59,12 @@ export default {
     unsupported: 'このブラウザではゲームを実行できません。',
     unsupportedDetail:
       '保存に必要な機能（navigator.locks と IndexedDB）がブラウザにありません。ブラウザが古い場合や、LAN内の http アドレスから開いた場合に起こります。https か localhost を使ってください。',
+    tooOldDetail: 'ブラウザが古すぎます。更新するか、別のブラウザを使ってください。',
     readSaves: 'セーブデータを読み込めませんでした。',
     openElsewhere:
       'ゲームは別のタブで開かれています。そのタブを閉じてから「再試行」を押してください。',
-    images: '画像を読み込めませんでした。',
+    images:
+      '画像を読み込めませんでした。再試行しても直らない場合は、ページを再読み込みしてください。',
     imagesDetail: '読み込めなかった画像：{count}件（{names}）。',
     crashed: 'ゲームで問題が発生しました。ページを再読み込みしてください。',
     screen: '画面で問題が発生しました。ページを再読み込みしてください。',

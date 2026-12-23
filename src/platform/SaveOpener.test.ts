@@ -1,9 +1,14 @@
-import { expect, test } from 'vitest';
+import { afterEach, expect, test, vi } from 'vitest';
 import { Bundle } from './Bundle';
-import type { DatabaseFactory } from './IndexedDbBackend';
+import {
+  type DatabaseFactory,
+  IndexedDbBackend,
+  LOAD_TIMEOUT_MS,
+  MAX_LOAD_TIMEOUT_MS,
+} from './IndexedDbBackend';
 import { SaveOpener, UnsupportedBrowserError } from './SaveOpener';
 import type { LockRequester } from './save-lock';
-import type { SaveStorage } from './SaveStorage';
+import { SaveOpenError, type SaveStorage } from './SaveStorage';
 
 // 内存里的假数据库，只照 IndexedDB 的规则做用得到的部分：
 // 事件都在以后才发出；事务里的改动先记着，完成时才一起生效，作废时全部丢掉。
@@ -35,6 +40,9 @@ type Row = readonly [key: unknown, value: unknown];
 
 class FakeTransaction extends Events {
   error: Error | null = null;
+  // 完成或者作废时结束。
+  private readonly ending = Promise.withResolvers<undefined>();
+  readonly ended = this.ending.promise;
   committed = false;
   private state: 'open' | 'done' = 'open';
   private readonly server: FakeServer;
@@ -90,6 +98,7 @@ class FakeTransaction extends Events {
   abort(): void {
     if (this.state === 'open') {
       this.state = 'done';
+      this.ending.resolve(undefined);
       setTimeout(() => {
         this.emit('abort');
       }, 0);
@@ -100,6 +109,7 @@ class FakeTransaction extends Events {
     if (this.state === 'open') {
       this.state = 'done';
       this.server.rows = this.draft;
+      this.ending.resolve(undefined);
       this.emit('complete');
     }
   }
@@ -145,7 +155,7 @@ class FakeTransaction extends Events {
         this.complete();
       }
     };
-    setTimeout(step, 0);
+    setTimeout(step, this.server.readDelay);
     return request;
   }
 }
@@ -190,6 +200,10 @@ class FakeServer implements DatabaseFactory {
   putError: { name: string; error: Error } | null = null;
   // 打开以后马上断开，模拟一直连不上。
   closeOnOpen = false;
+  // 打开的请求过这么久才有结果。
+  openDelay = 0;
+  // 读全部文件过这么久才开始有结果。
+  readDelay = 0;
   readonly connections: FakeDatabase[] = [];
   readonly transactions: FakeTransaction[] = [];
 
@@ -208,8 +222,25 @@ class FakeServer implements DatabaseFactory {
       this.connections.push(database);
       database.closed = this.closeOnOpen;
       request.emit('success');
-    }, 0);
+    }, this.openDelay);
     return request;
+  }
+
+  // 别的页面要删掉数据库：先通知开着的连接，全都关了、进行中的事务也结束了才删。
+  // 有连接不关时返回 false。
+  async deleteDatabase(): Promise<boolean> {
+    for (const database of this.connections) {
+      if (!database.closed) {
+        database.emit('versionchange');
+      }
+    }
+    if (this.connections.some(({ closed }) => !closed)) {
+      return false;
+    }
+    await Promise.all(this.transactions.map(({ ended }) => ended));
+    this.exists = false;
+    this.rows = new Map();
+    return true;
   }
 
   // 浏览器断开连接。notify 是假时不发事件，只有下一次开事务时才会发现。
@@ -461,6 +492,44 @@ test('玩的途中数据库被清掉，下一次写把内存里的全部文件�
   expect(server.rows).toEqual(new Map([['game', textOf(4)]]));
 });
 
+test('别处要删数据库时关掉连接让它删完，下一次写把全部文件写回去', async () => {
+  const { opener, server } = setUp({ game: textOf(1), depth1: textOf(2) });
+  const saves = await openSaves(opener);
+  expect(await server.deleteDatabase()).toBe(true);
+
+  saves.write('game', bundleOf(3));
+  await saves.flush();
+  expect(server.connections).toHaveLength(2);
+  expect(server.rows).toEqual(
+    new Map([
+      ['game', textOf(3)],
+      ['depth1', textOf(2)],
+    ]),
+  );
+});
+
+test('写到一半要删数据库：这次写完才删，下一次写把全部文件写回去', async () => {
+  const { opener, server } = setUp({ game: textOf(1), depth1: textOf(2) });
+  const saves = await openSaves(opener);
+  saves.write('game', bundleOf(3));
+  while (server.transactions.length < 2) {
+    await Promise.resolve();
+  }
+  const deleted = server.deleteDatabase();
+  expect(server.rows.get('game')).toBe(textOf(1));
+  expect(await deleted).toBe(true);
+  expect(server.rows.size).toBe(0);
+
+  saves.write('game', bundleOf(4));
+  await saves.flush();
+  expect(server.rows).toEqual(
+    new Map([
+      ['game', textOf(4)],
+      ['depth1', textOf(2)],
+    ]),
+  );
+});
+
 test('第一次玩时数据库是新建的，读入以后只写改过的', async () => {
   const { opener, server } = setUp();
   const saves = await openSaves(opener);
@@ -470,4 +539,112 @@ test('第一次玩时数据库是新建的，读入以后只写改过的', async
   saves.write('b', bundleOf(2));
   await saves.flush();
   expect(server.rows).toEqual(new Map([['b', textOf(2)]]));
+});
+
+afterEach(() => {
+  vi.useRealTimers();
+});
+
+test('打开一直没有结果时报错，不当成空存档；迟到的连接关掉，重试能读到原来的存档', async () => {
+  vi.useFakeTimers();
+  const { opener, server, opened, locks } = setUp({ a: textOf(1) });
+  server.openDelay = 60_000;
+  const first = expect(opener.open()).rejects.toBeInstanceOf(SaveOpenError);
+  await vi.advanceTimersByTimeAsync(LOAD_TIMEOUT_MS);
+  await first;
+  expect(opened).toEqual([]);
+  expect(server.transactions).toEqual([]);
+
+  await vi.advanceTimersByTimeAsync(60_000);
+  expect(server.connections.map(({ closed }) => closed)).toEqual([true]);
+
+  server.openDelay = 0;
+  const second = openSaves(opener);
+  await vi.advanceTimersByTimeAsync(100);
+  expect((await second).read('a')?.getInt('value')).toBe(1);
+  expect(server.rows).toEqual(new Map([['a', textOf(1)]]));
+  expect(locks.requests).toBe(1);
+});
+
+test('每次打开都要很久时，重试等得更久，能成功', async () => {
+  vi.useFakeTimers();
+  const { opener, server } = setUp({ a: textOf(1) });
+  server.openDelay = LOAD_TIMEOUT_MS * 1.5;
+  const first = expect(opener.open()).rejects.toThrow('没有结果');
+  await vi.advanceTimersByTimeAsync(LOAD_TIMEOUT_MS);
+  await first;
+
+  const second = openSaves(opener);
+  await vi.advanceTimersByTimeAsync(LOAD_TIMEOUT_MS * 2);
+  expect((await second).read('a')?.getInt('value')).toBe(1);
+  expect(server.connections.map(({ closed }) => closed)).toEqual([true, false]);
+});
+
+test('玩的途中重新打开很慢时一直等，打开了就写完；库是迟到才建的，写全部', async () => {
+  const { opener, server } = setUp({ game: textOf(1), depth1: textOf(2) });
+  const saves = await openSaves(opener);
+  const failures: (Error | null)[] = [];
+  saves.failure.add({ onSignal: (error) => failures.push(error) });
+  vi.useFakeTimers();
+  server.exists = false;
+  server.rows = new Map();
+  server.disconnect(true);
+  server.openDelay = MAX_LOAD_TIMEOUT_MS * 3;
+
+  saves.write('game', bundleOf(3));
+  await vi.advanceTimersByTimeAsync(MAX_LOAD_TIMEOUT_MS * 3 + 100);
+  expect(server.rows).toEqual(
+    new Map([
+      ['game', textOf(3)],
+      ['depth1', textOf(2)],
+    ]),
+  );
+  // 中间只提示过写得慢。
+  expect(failures.map((error) => error?.name ?? null)).toEqual(['SaveSlowError', null]);
+  expect(server.connections).toHaveLength(2);
+});
+
+test('时限每次加倍，最多 40 秒', async () => {
+  vi.useFakeTimers();
+  const { opener, server } = setUp({ a: textOf(1) });
+  server.openDelay = MAX_LOAD_TIMEOUT_MS * 100;
+  for (const seconds of [10, 20, 40, 40]) {
+    const failed = expect(opener.open()).rejects.toThrow(` ${seconds} 秒`);
+    await vi.advanceTimersByTimeAsync(seconds * 1000);
+    await failed;
+  }
+});
+
+test('读成功以后时限回到 10 秒', async () => {
+  vi.useFakeTimers();
+  const server = new FakeServer();
+  const backend = new IndexedDbBackend(server, 'db');
+  const load = async (delay: number, wait: number): Promise<unknown> => {
+    server.openDelay = delay;
+    const result = backend.loadAll().catch((error: unknown) => String(error));
+    await vi.advanceTimersByTimeAsync(wait);
+    return result;
+  };
+  await load(60_000, 60_000);
+  await load(0, 100);
+  server.disconnect(true);
+  expect(await load(60_000, LOAD_TIMEOUT_MS)).toContain(' 10 秒');
+});
+
+test('读全部文件一直没有结果时关掉连接报错，迟到的结果丢掉，重试能读到', async () => {
+  vi.useFakeTimers();
+  const { opener, server, opened } = setUp({ a: textOf(1) });
+  server.readDelay = 60_000;
+  const first = expect(opener.open()).rejects.toBeInstanceOf(SaveOpenError);
+  await vi.advanceTimersByTimeAsync(LOAD_TIMEOUT_MS + 100);
+  await first;
+  expect(server.connections.map(({ closed }) => closed)).toEqual([true]);
+  await vi.advanceTimersByTimeAsync(60_000);
+  expect(opened).toEqual([]);
+
+  server.readDelay = 0;
+  const second = openSaves(opener);
+  await vi.advanceTimersByTimeAsync(100);
+  expect((await second).read('a')?.getInt('value')).toBe(1);
+  expect(server.rows).toEqual(new Map([['a', textOf(1)]]));
 });

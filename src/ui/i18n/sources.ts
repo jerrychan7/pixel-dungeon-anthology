@@ -48,6 +48,7 @@ export const sources = {
   'Failure.startFailed': { own: '原版没有这句话；本项目原来只写了中文，英文是这次自译的' },
   'Failure.unsupported': { own: '原版没有这句话；本项目原来只写了中文，英文是这次自译的' },
   'Failure.unsupportedDetail': { own: '原版没有这句话；本项目原来只写了中文，英文是这次自译的' },
+  'Failure.tooOldDetail': { own: '原版没有这句话；英文是这次自译的' },
   'Failure.readSaves': { own: '原版没有这句话；本项目原来只写了中文，英文是这次自译的' },
   'Failure.openElsewhere': { own: '原版没有这句话；本项目原来只写了中文，英文是这次自译的' },
   'Failure.images': { own: '原版没有这句话；本项目原来只写了中文，英文是这次自译的' },

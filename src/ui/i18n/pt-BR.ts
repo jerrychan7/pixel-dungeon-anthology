@@ -60,9 +60,11 @@ export default {
     unsupported: 'Este navegador não consegue rodar o jogo.',
     unsupportedDetail:
       'Faltam ao navegador recursos necessários para salvar (navigator.locks e IndexedDB). Isso acontece quando o navegador é antigo demais ou quando o jogo é aberto por um endereço http em uma rede local: use https ou localhost.',
+    tooOldDetail: 'Este navegador é antigo demais. Atualize-o ou use outro.',
     readSaves: 'Não foi possível ler os jogos salvos.',
     openElsewhere: 'O jogo já está aberto em outra aba. Feche-a e toque em Tentar de novo.',
-    images: 'Não foi possível carregar as imagens.',
+    images:
+      'Não foi possível carregar as imagens. Se tentar de novo não resolver, recarregue a página.',
     imagesDetail: 'Imagens que não carregaram: {count} ({names}).',
     crashed: 'Algo deu errado no jogo. Recarregue a página.',
     screen: 'Algo deu errado na tela. Recarregue a página.',

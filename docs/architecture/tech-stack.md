@@ -26,6 +26,8 @@
 
 重新部署以后浏览器不能拿旧缓存来用，所以生成器在 `hashed` 里列出的产物，网址带内容哈希，例如 `fonts/ja-10.d0d8b332cb.woff2`、`original-assets/atlas.f4d7d756b6.json`。大图的文件名由它自己带哈希。页面用 [deployUrl](/src/ui/deploy-url.ts#deployUrl) 把部署路径换成网址，清单是插件给的 `virtual:asset-urls`。哈希由生成器的输入算出，不用先生成；开发服务器忽略请求里的哈希，总是给现在的内容。声音包和三首曲子的网址同样带哈希；编进主程序的点击声没有单独的网址。
 
+部署新版本时，旧版本带哈希的文件保留一段时间，不要马上删掉。页面不支持离线，开着旧页面的玩家仍然按旧网址请求图片、声音和语言文件；旧文件删了，图片失败页点重试一直失败（页面上写着请刷新页面），之后才下载的曲子没有声音。`index.html` 和 `languages.json` 不要长期缓存，刷新页面才能拿到新网址。
+
 ### 图片拼成的大图
 
 [atlas.ts](/scripts/lib/generated-assets/atlas.ts) 把 82 张 PNG 拼成一张无损 WebP（`atlas-<内容哈希>.webp`，2560×832，132240 字节），另出一份坐标表 `atlas.json`，页面只下载这两个。
@@ -56,7 +58,7 @@
 
 ### 页面怎样从大图切图
 
-[atlas-images.ts](/src/platform/atlas-images.ts)：取坐标表和大图，大图用脚本解码器 [webp.ts](/src/shared/webp.ts) 解出全部原值，按坐标表切出每张小图，写成 PNG（[encode-png.ts](/src/shared/encode-png.ts)），再像单独的图片文件一样用 `createImageBitmap` 解码（带 `premultiplyAlpha: 'none'` 和 `colorSpaceConversion: 'none'`），CSS 用同一个 PNG 的内存地址。整张大图的像素在图片都载入后丢掉；切出的小图一直留着，显卡上下文丢失后重新上传用的是它们。坐标表或大图取不到时，失败页写网址和状态。
+[atlas-images.ts](/src/platform/atlas-images.ts)：取坐标表和大图，大图用脚本解码器 [webp.ts](/src/shared/webp.ts) 解出全部原值，按坐标表切出每张小图，写成 PNG（[encode-png.ts](/src/shared/encode-png.ts)），再像单独的图片文件一样用 `createImageBitmap` 解码（带 `premultiplyAlpha: 'none'` 和 `colorSpaceConversion: 'none'`），CSS 用同一个 PNG 的内存地址。整张大图的像素在图片都载入后丢掉；切出的小图一直留着，显卡上下文丢失后重新上传用的是它们。下载这两个文件时 10 秒没有新数据就中止，失败后隔 2 秒再试一次，声音包也照这样做（[download.ts](/src/platform/download.ts)）；还是取不到时，失败页写网址和原因。
 
 大图不交给浏览器解码：要读回像素就得经过画布，实测 Firefox 159 用 `createImageBitmap(大图, x, y, 宽, 高)` 裁出来的像素是错的，WebKit 27.2 从画布导出的半透明像素和原来的不一样，防指纹的浏览器设置还会改读回的值。
 
@@ -114,7 +116,7 @@
 - 五张图 `font1x`、`font15x`、`font2x`、`font25x`、`font3x` 各生成一个 woff2，彩色字形用 COLRv0：白色和灰色部分跟着 CSS 的 `color`，黑描边固定是黑色。生成的代码在 `scripts/lib/bitmap-font/`，只用 Node 自带的模块。
 - 字符表、切字的方法、每张图的字高、基线、字距和按字号选图的判断都在 `src/shared/bitmap-font.ts`，画布、界面和生成字体的脚本共用。
 - 开发服务器收到 `original-assets/font1x.woff2` 这样的请求时，由版本库里同名的字体图生成；图的内容变了会重新生成。字体的响应头是 `no-cache`，改了生成代码或字体图以后刷新页面就能看到。打包时生成五个写进产物。
-- 启动时和图片一起载入五个字体，载好才进标题页：[load-fonts.ts](/src/ui/load-fonts.ts)。某一个载入失败时在控制台报告，用到它的字号退回系统字体；请求一直不返回时等 8 秒也先进页面，晚到了再换上。
+- 语言定下来就开始载五个字体和当前语言的像素字体，和图片同时下载，整个页面只下一次，载好才进标题页：[load-fonts.ts](/src/ui/load-fonts.ts)。某一个载入失败时在控制台报告，用到它的字号退回系统字体；图片载完以后请求还不返回时，再等 8 秒也先进页面，晚到了再换上。
 - 钥匙符号是 `\u007F`。WebKit 把它画成空白，所以字体在 `\uE000` 放了同一个字形，界面显示前要把 `\u007F` 换成 `\uE000`。
 - `src/ui/bitmap-font-css.ts` 的 `applyUiFonts` 把原版字号 6 到 9 写成 CSS 变量 `--font-6` 到 `--font-9`，另写一个 `--font-1x`，值都是 `font` 简写（字号、行高、字体名）。凡是调用 `applyUiScale` 的地方，紧接着用同样的参数调用它。窗口拖到密度不同的屏幕上时大小可能不变，[watch-density.ts](/src/ui/watch-density.ts) 监听到以后按窗口大小变了处理。
 

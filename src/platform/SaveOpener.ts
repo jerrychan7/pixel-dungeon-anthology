@@ -23,6 +23,8 @@ export interface SaveEnvironment {
 export class SaveOpener {
   private readonly environment: SaveEnvironment;
   private locked = false;
+  // 重试时用同一个：它记着上一次超时了，这一次要多等。
+  private backend: IndexedDbBackend | null = null;
   private opening: Promise<SaveStorage | null> | null = null;
 
   constructor(environment: SaveEnvironment) {
@@ -65,7 +67,8 @@ export class SaveOpener {
       return null;
     }
 
-    const saves = new SaveStorage(new IndexedDbBackend(indexedDB, DATABASE));
+    this.backend ??= new IndexedDbBackend(indexedDB, DATABASE);
+    const saves = new SaveStorage(this.backend);
     await saves.loadAll();
     this.environment.onOpened(saves);
     return saves;

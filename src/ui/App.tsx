@@ -8,6 +8,7 @@ import { FAILURE } from './failure-messages';
 import { t } from './i18n';
 import { createSignal, Errored, Match, onSettled, Show, Switch } from 'solid-js';
 import { GameInput } from '@logic/GameInput';
+import { requireCompression } from '@shared/encode-png';
 import { AtlasImages } from '@platform/atlas-images';
 import { browserAtlas, readPixels } from '@platform/browser-images';
 import { openBrowserSaves } from '@platform/browser-saves';
@@ -44,7 +45,13 @@ const assetUrlOf = (name: string) => deployUrl(`${ASSET_PATH}${name}`);
 const atlas = new AtlasImages(assetUrlOf, browserAtlas);
 provideAssets((name) => atlas.url(name));
 
-function loadFonts(): Promise<void> {
+// 缺了切图要用的接口时不往下走，归到浏览器不支持。
+async function openSaves(): Promise<SaveStorage | null> {
+  requireCompression();
+  return openBrowserSaves();
+}
+
+function loadFonts(): Promise<() => Promise<void>> {
   return loadInterfaceFonts(languageReady, (code) =>
     loadUiFonts(
       document.fonts,
@@ -59,6 +66,13 @@ function loadFonts(): Promise<void> {
       { urlOf: deployUrl, code },
     ),
   );
+}
+
+// 字体整个页面只下一次，图片重试时不重来。返回的 Promise 给出「等字体载好」的函数。
+let fonts: ReturnType<typeof loadFonts> | null = null;
+function startFonts(): ReturnType<typeof loadFonts> {
+  fonts ??= loadFonts();
+  return fonts;
 }
 
 // 语言定下来没有。定下来以前页面上不写字：读存档时语言文件可能还没下载完，先写英文再换掉不好看。
@@ -99,7 +113,7 @@ export default function App() {
   });
   const start = createStartup<SaveStorage>(
     {
-      openSaves: openBrowserSaves,
+      openSaves,
       prepare: (saves) => {
         // 参数是 null 表示以前没写成功的内容已经写进去了。
         saves.failure.add({
@@ -111,15 +125,16 @@ export default function App() {
         setSaveFlush(() => saves.flush());
       },
       loadImages: async (onProgress) => {
-        // 语言和图片同时下载。
-        await Promise.all([
+        // 语言、字体和图片同时下载；字体等语言定下来就开始。
+        const [, , waitFonts] = await Promise.all([
           images.load(imageNames(), onProgress).finally(() => {
             atlas.release();
           }),
           languageFailure.load(),
+          startFonts(),
         ]);
-        // 字体在进页面以前载好，页面第一次画出来就是它。按语言选字体要在语言定下来之后。
-        await Promise.all([installChrome(document), loadFonts()]);
+        // 字体在进页面以前载好，页面第一次画出来就是它。
+        await Promise.all([installChrome(document), waitFonts()]);
       },
     },
     setState,

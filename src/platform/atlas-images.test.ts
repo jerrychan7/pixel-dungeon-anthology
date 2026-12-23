@@ -1,4 +1,4 @@
-import { expect, test, vi } from 'vitest';
+import { afterEach, expect, test, vi } from 'vitest';
 import { decodePng } from '../../scripts/lib/bitmap-font/png';
 import { type AtlasEnvironment, AtlasImages } from './atlas-images';
 
@@ -43,11 +43,17 @@ function setup(respond = served) {
     decode: vi.fn<AtlasEnvironment<Fake>['decode']>((file) => Promise.resolve({ file })),
     pixels: vi.fn<AtlasEnvironment<Fake>['pixels']>(() => Promise.resolve(sheetPixels())),
     createUrl: vi.fn<AtlasEnvironment<Fake>['createUrl']>(() => `blob:${(next += 1)}`),
+    stallMs: 1000,
+    beforeRetry: vi.fn(() => Promise.resolve()),
   };
   const atlas = new AtlasImages<Fake>((file) => `/base/${file}`, environment);
   const load = (names: readonly string[]) => Promise.all(names.map(atlas.decode));
   return { atlas, load, environment, repair };
 }
+
+afterEach(() => {
+  vi.useRealTimers();
+});
 
 const NAMES = ['a.png', 'b.png'];
 const EXACT = { premultiplyAlpha: 'none', colorSpaceConversion: 'none' };
@@ -127,9 +133,53 @@ test('解码失败时不记地址', async () => {
 
 test('请求本身抛错时也写明网址', async () => {
   const { atlas, environment } = setup();
-  environment.fetch.mockRejectedValueOnce(new TypeError('Failed to fetch'));
+  environment.fetch.mockRejectedValue(new TypeError('Failed to fetch'));
 
   await expect(atlas.decode('a.png')).rejects.toThrow(
     '/base/atlas.json — TypeError: Failed to fetch',
   );
+});
+
+test('下载失败一次时自己再试一次', async () => {
+  const { load, environment } = setup();
+  environment.fetch.mockRejectedValueOnce(new TypeError('Failed to fetch'));
+
+  await load(NAMES);
+
+  expect(environment.beforeRetry).toHaveBeenCalledOnce();
+  expect(environment.fetch).toHaveBeenCalledTimes(3);
+});
+
+test.each([
+  ['应答一直不来', () => new Promise<Response>(() => {})],
+  [
+    '内容给了一点就不动',
+    () => {
+      const body = new ReadableStream<Uint8Array>({
+        start(controller) {
+          controller.enqueue(new Uint8Array(1));
+        },
+      });
+      return Promise.resolve(
+        new Response(body, { headers: { 'Content-Type': 'application/json' } }),
+      );
+    },
+  ],
+])('%s时中止，重试一次，还不行就失败', async (_, respond) => {
+  vi.useFakeTimers();
+  const { atlas, environment } = setup();
+  const signals: AbortSignal[] = [];
+  environment.fetch.mockImplementation((_url, signal) => {
+    signals.push(signal);
+    return respond();
+  });
+  const result = atlas.decode('a.png').catch((error: unknown) => String(error));
+
+  await vi.advanceTimersByTimeAsync(999);
+  expect([signals.length, signals[0]?.aborted]).toEqual([1, false]);
+  await vi.advanceTimersByTimeAsync(1);
+  expect([signals.length, signals[0]?.aborted]).toEqual([2, true]);
+  await vi.advanceTimersByTimeAsync(1000);
+  expect(signals[1]?.aborted).toBe(true);
+  await expect(result).resolves.toContain('/base/atlas.json — Error: no data for 1 s');
 });

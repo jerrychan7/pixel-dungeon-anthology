@@ -98,7 +98,7 @@ describe('按文件名取声音的字节', () => {
     expect([signals.length, signals[0]?.aborted, done]).toEqual([2, true, false]);
     await vi.advanceTimersByTimeAsync(1000);
     expect([signals[1]?.aborted, done]).toEqual([true, true]);
-    await expect(rest).resolves.toContain('没有收到');
+    await expect(rest).resolves.toContain('no data');
     vi.useRealTimers();
   });
 
@@ -114,7 +114,7 @@ describe('按文件名取声音的字节', () => {
     });
     const result = load('snd_a').catch((error: unknown) => String(error));
     await vi.advanceTimersByTimeAsync(2000);
-    await expect(result).resolves.toContain('没有收到');
+    await expect(result).resolves.toContain('no data');
     expect(fetchStream).toHaveBeenCalledTimes(2);
     vi.useRealTimers();
   });
@@ -151,6 +151,27 @@ describe('按文件名取声音的字节', () => {
       expect(beforeRetry).toHaveBeenCalledOnce();
       expect(fetchStream).toHaveBeenCalledTimes(2);
     }
+  });
+
+  it('重试从头下时，交出过的段不再存', async () => {
+    const { load, fetchStream } = create([chunked(PACK.slice(0, -1), 4), whole(), whole()]);
+    const [a, b] = await Promise.all([load('snd_a'), load('snd_b')]);
+    expect([decode(a), decode(b)]).toEqual(['aa', 'bbb']);
+    // 没有留着第二遍里的 snd_a，所以再要时重新下载。
+    expect(decode(await load('snd_a'))).toBe('aa');
+    expect(fetchStream).toHaveBeenCalledTimes(3);
+  });
+
+  it('又下一遍整包时，以前交出过的段也不再存', async () => {
+    // 整个包一次到齐。
+    const once = () => chunked(PACK, PACK.length);
+    const { load, fetchStream } = create([once(), once(), once()]);
+    await load('snd_a');
+    await load('snd_b');
+    // 第二遍：要的是 snd_a，snd_b 以前交出过。
+    await load('snd_a');
+    await load('snd_b');
+    expect(fetchStream).toHaveBeenCalledTimes(3);
   });
 
   it('两次都失败以后不再请求，已经到齐的段照样给', async () => {

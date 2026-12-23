@@ -59,9 +59,10 @@ export default {
     unsupported: '這個瀏覽器無法執行本遊戲。',
     unsupportedDetail:
       '瀏覽器缺少存檔所需的功能（navigator.locks 和 IndexedDB）。瀏覽器版本太舊，或以區域網路的 http 網址開啟遊戲時會發生這種情況：請改用 https 或 localhost。',
+    tooOldDetail: '瀏覽器版本太舊，請更新，或改用其他瀏覽器。',
     readSaves: '無法讀取存檔。',
     openElsewhere: '遊戲已在另一個分頁開啟。請關閉那個分頁，再按重試。',
-    images: '圖片載入失敗。',
+    images: '圖片載入失敗。如果重試無效，請重新整理頁面。',
     imagesDetail: '有 {count} 張圖片載入失敗：{names}。',
     crashed: '遊戲發生錯誤，請重新整理頁面。',
     screen: '畫面發生錯誤，請重新整理頁面。',

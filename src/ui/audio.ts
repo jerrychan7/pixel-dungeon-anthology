@@ -11,6 +11,7 @@ import type { GameEvent } from '@logic/GameEvent';
 import { Music } from '@platform/Music';
 import type { Settings } from '@platform/Settings';
 import { Sample } from '@platform/Sample';
+import { bodyOf, STALL_MS, waitBeforeRetry } from '@platform/download';
 import { createSoundFetcher } from '@platform/sound-fetcher';
 import { WebAudioOutput } from '@platform/web-audio';
 import { renderRandom } from '@render/render-random';
@@ -20,11 +21,6 @@ import { deployUrl } from './deploy-url';
 // 点击声只有几百字节，编进主程序，页面打开就能解码，不等声音包下载完。
 import clickSound from '../../assets/original/pixel-dungeon/snd_click.mp3?inline';
 
-// 声音包下载失败后隔这么久再试一次。
-const RETRY_MS = 2000;
-// 下载声音包时这么久没有收到新数据就当作断了。1 Mbps、300 毫秒延迟下整个包 3 到 4 秒下完，
-// 数据一直在来；10 秒一点不来，多半是连接死了。
-const STALL_MS = 10_000;
 // 曲子最多等声音包这么久。1 Mbps、300 毫秒延迟下从开始下到下完是 3 到 4 秒，8 秒留了一倍；
 // 比这还慢的网络上不再让曲子一直等。
 const MUSIC_WAIT_MS = 8000;
@@ -44,12 +40,9 @@ async function request(name: string, signal?: AbortSignal): Promise<Response> {
 const sounds = createSoundFetcher({
   inline: INLINE,
   fetchFile: async (name) => (await request(name)).arrayBuffer(),
-  fetchStream: async (name, signal) => {
-    const response = await request(name, signal);
-    return response.body ?? new Blob([await response.arrayBuffer()]).stream();
-  },
+  fetchStream: async (name, signal) => bodyOf(await request(name, signal)),
   stallMs: STALL_MS,
-  beforeRetry: () => new Promise((resolve) => setTimeout(resolve, RETRY_MS)),
+  beforeRetry: waitBeforeRetry,
 });
 
 const output = new WebAudioOutput({
