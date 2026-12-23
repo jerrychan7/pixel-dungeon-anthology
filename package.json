@@ -28,6 +28,7 @@
     "refs": "node scripts/check-refs.ts",
     "i18n": "node scripts/check-i18n.ts",
     "glossary": "node scripts/glossary.ts",
+    "i18n-match": "node scripts/i18n-match.ts",
     "fonts": "node scripts/build-fonts.ts"
   },
   "dependencies": {

@@ -87,9 +87,9 @@
 
 为什么不能只靠英文一样就抄：来源里同一句英文可能说的是另一样东西，来源也会译错、译反、恶搞，或者改过数值和机制。
 
-- 输入：各目录的 `en.ts`，来源仓库的译文，术语表，记着「哪些来源条目不能用」的表。
-- 自动能做的部分：按取用次序逐个来源找英文一样的句子（只差大小写、标点算同一句）。第一个给出干净译文的来源决定结果，即使后面的来源英文更接近原文。同一个来源里有几种译法时交给人。
-  - 命令（还没收进版本库）：`pnpm run i18n-match draft --lang=<代码>` 把能确定的写成草稿，`candidates` 列出要人挑的。
+- 输入：各目录的 `en.ts`，来源仓库的译文，术语表，记着「哪些来源条目不能用」的 [rejected.json](../../scripts/lib/i18n-match/data/rejected.json)。
+- 自动能做的部分：按取用次序逐个来源找英文一样的句子（只差大小写、标点算同一句）。第一个给出干净译文的来源决定结果，即使后面的来源英文更接近原文；名字例外，类名相同的条目跨来源优先。同一个来源里有几种译法时交给人。
+  - 命令：`pnpm run i18n-match draft --lang=<代码> --variant=<变体>` 把能确定的缺键写成草稿，`candidates` 列出要人挑的，`coverage` 按目录列出缺的里面有现成译文的和没有的。选项见 [i18n-match.ts](../../scripts/i18n-match.ts) 开头，取用次序见 [variants.ts](../../scripts/lib/i18n-match/variants.ts)。
   - 手工做法：在来源仓库的英文文件里搜这句英文，取同一个键的译文，在出处里记 `[仓库, 键]`。
 - 出处按实际写进词条的文字反查，不能默认记第一个候选：状态的名字配到过连击招式的名字。
 - 人看的部分：按来源自己的英文判断意思和效果与词条是否一致，一致才用。自己译的登记 `{ own: 原因 }`，取来改过字的登记 `{ from, edits, reason }`。
@@ -157,7 +157,7 @@
 - 英文和原文的核对只认 `pd.ignore/original/pixel-dungeon` 下的 Java 字符串：[tables.ts](../../scripts/lib/i18n/tables.ts) 的 `javaMismatches`。破碎版和 Remixed 的英文在 `.properties` 和 XML 里，要改成按资源键核对。
 - 没经过 `t` 的英文只扫 `src/` 下的四个目录：[check-i18n.ts](../../scripts/check-i18n.ts)。变体的代码放在别处时要加上。
 - Remixed 的译文现在只读 `strings_all.xml` 里的 `<string>` 条目，字符串数组读不到。
-- 出处核对认的仓库和先后次序：[translations.ts](../../scripts/lib/i18n/translations.ts) 的 `REPOS` 和 `PLACES`。变体的取用次序和它不同时（例如先用 Easier Sprouted），次序靠后的那条要写 `reason`。
+- 出处核对认的仓库和先后次序：[translations.ts](../../scripts/lib/i18n/translations.ts) 的 `REPOS` 和 `PLACES`。变体的取用次序和它不同时（例如先用 Easier Sprouted），核对时把它的次序传给 `translationProblems`。
 - 不是给玩家看的字符串所在的文件：[check.ts](../../scripts/lib/i18n/check.ts) 的 `IDENTIFIER_FILES`。
 - 填进句子的名字参数名：[i18n.ts](../../src/shared/i18n.ts) 的 `NAME_PARAMS`。
 

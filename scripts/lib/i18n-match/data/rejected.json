@@ -1,0 +1,110 @@
+[
+  {
+    "repo": "remixed",
+    "key": "DewVial_AutoDrink",
+    "lang": "zh-Hans",
+    "reason": "意思反了：说空瓶没法治疗"
+  },
+  {
+    "repo": "remixed",
+    "key": "DewVial_AutoDrink",
+    "lang": "zh-Hant",
+    "reason": "意思反了：说空瓶没法治疗"
+  },
+  {
+    "repo": "espd",
+    "key": "actors.mobs.thief.desc",
+    "lang": "zh-Hans",
+    "reason": "讲的是囚犯，和原版对小偷的说明不符"
+  },
+  {
+    "repo": "espd",
+    "key": "items.weapon.missiles.missileweapon.ready",
+    "lang": "zh-Hans",
+    "reason": "译成了力量刚好够用"
+  },
+  {
+    "repo": "espd",
+    "key": "actors.hero.herosubclass.warden_desc",
+    "lang": "zh-Hans",
+    "reason": "守望者的能力和原版英文不符"
+  },
+  {
+    "repo": "remixed",
+    "key": "Badges_NoMonsterSlain",
+    "lang": "zh-Hans",
+    "reason": "译成升级，原版是通过一层"
+  },
+  {
+    "repo": "remixed",
+    "key": "Badges_NoMonsterSlain",
+    "lang": "ja",
+    "reason": "译成达到等级上限"
+  },
+  {
+    "repo": "espd",
+    "key": "items.wands.wandofregrowth.desc",
+    "lang": "zh-Hans",
+    "reason": "是另一段法杖说明"
+  },
+  {
+    "repo": "remixed",
+    "key": "WandOfMagicMissile_Info1",
+    "lang": "zh-Hans",
+    "reason": "多出撞墙反弹的内容"
+  },
+  {
+    "repo": "remixed",
+    "key": "ResultDescriptions_Trap",
+    "lang": "ko",
+    "reason": "是两行的字段列表，不是死因句"
+  },
+  {
+    "repo": "remixed",
+    "key": "WndWandmaker_Message",
+    "lang": "zh-Hant",
+    "reason": "整句文言"
+  },
+  {
+    "repo": "remixed",
+    "key": "ResultDescriptions_Poison",
+    "lang": "zh-Hans",
+    "reason": "写成被毒气杀死，和毒气死因混了"
+  },
+  {
+    "repo": "remixed",
+    "key": "Badges_*",
+    "lang": "zh-Hant",
+    "reason": "徽章有恶搞译文，逐条看"
+  },
+  {
+    "repo": "remixed",
+    "key": "ResultDescriptions_*",
+    "lang": "zh-Hant",
+    "reason": "死因有恶搞译文，逐条看"
+  },
+  {
+    "repo": "remixed",
+    "key": "Torch_Info",
+    "lang": "zh-Hans",
+    "reason": "把恶魔大厅译成了该游戏"
+  },
+  {
+    "repo": "remixed",
+    "key": "Dreamweed_Desc",
+    "lang": "zh-Hans",
+    "reason": "把分泌译成了隐秘地释放"
+  },
+  {
+    "repo": "espd",
+    "key": "windows.wndstory.caves",
+    "lang": "zh-Hans",
+    "reason": "把人烟稀少译成早已空无一人"
+  },
+  {
+    "repo": "espd",
+    "key": "actors.mobs.elemental.desc",
+    "lang": "zh-Hans",
+    "reason": "开头多了一个等号，怪物叫法也和名字不一致"
+  }
+]

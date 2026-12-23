@@ -172,7 +172,13 @@ function notTuple(text: string, source: unknown, upstream: Upstream): string | n
 }
 
 /** 一条译文和登记的出处有什么问题；没有问题返回 null。 */
-function problem(en: string, text: string, source: unknown, upstream: Upstream): string | null {
+function problem(
+  en: string,
+  text: string,
+  source: unknown,
+  upstream: Upstream,
+  repos: readonly Repo[],
+): string | null {
   if (reasonOf(source) !== null) {
     return null;
   }
@@ -193,7 +199,7 @@ function problem(en: string, text: string, source: unknown, upstream: Upstream):
     return `和 ${found} 的 ${key} 不一致：${original}`;
   }
   // 优先级更高的仓库里有同一句英文（不论它的键叫什么），译法里又没有现在这一种时，应当用它的。
-  for (const higher of REPOS.slice(0, REPOS.indexOf(found))) {
+  for (const higher of repos.slice(0, Math.max(repos.indexOf(found), 0))) {
     const others = [...upstream[higher].values()].filter((other) => sameEnglish(other.en, en));
     if (others.length > 0 && others.every((other) => shape(other.text) !== shape(text))) {
       return `${higher} 有同一句英文而且译法不同：${others[0]?.text ?? ''}`;
@@ -202,18 +208,22 @@ function problem(en: string, text: string, source: unknown, upstream: Upstream):
   return null;
 }
 
-/** 只核对译了的条目；缺哪些键另外核对。复数的某种形式英文里没有时，和英文的 other 比。 */
+/**
+ * 只核对译了的条目；缺哪些键另外核对。复数的某种形式英文里没有时，和英文的 other 比。
+ * repos 是来源的先后次序，移植别的变体时传它自己的。
+ */
 export function translationProblems(
   english: ReadonlyMap<string, string>,
   translated: ReadonlyMap<string, string>,
   sources: unknown,
   upstream: Upstream,
+  repos: readonly Repo[] = REPOS,
 ): string[] {
   return [...translated].flatMap(([key, text]) => {
     const en = english.get(key) ?? english.get(key.replace(/[^.]*$/, 'other')) ?? '';
     const source: unknown =
       typeof sources === 'object' && sources !== null ? Reflect.get(sources, key) : undefined;
-    const found = problem(en, text, source, upstream);
+    const found = problem(en, text, source, upstream, repos);
     return found === null ? [] : [`${key}：${found}`];
   });
 }

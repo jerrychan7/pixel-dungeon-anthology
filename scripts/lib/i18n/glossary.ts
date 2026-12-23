@@ -40,8 +40,12 @@ const INFLECTED = /^(ru|de|fr|es|pt|it|pl|uk|cs|be|el|nl|sv)/;
 const FILE = (variant: string): string =>
   variant === '' ? 'glossary.json' : `glossary.${variant}.json`;
 
+export function glossaryFile(variant: string, dir = import.meta.dirname): string {
+  return join(dir, FILE(variant));
+}
+
 function read(dir: string, variant: string): TermEntry[] {
-  const file = join(dir, FILE(variant));
+  const file = glossaryFile(variant, dir);
   if (!existsSync(file)) {
     throw new Error(`没有术语表 ${file}`);
   }
