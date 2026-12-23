@@ -1,6 +1,5 @@
 // 中文。取自 pd.ignore 下几个仓库的简体中文（均为 GPLv3），取用次序：shattered-pixel-dungeon（提交 0fbf411d7）、
 // espd（提交 a370e2d7）、remixed-dungeon（提交 b2a2e03d4）。每一条取自哪里见同目录的 zh-Hans.sources.ts。2026-12-23 整理。
-// 飘字（status）要画在画布上，原版位图字体没有汉字，暂时保留英文。
 
 import type { en } from './en';
 import type { Translation } from '@shared/i18n';
@@ -62,7 +61,7 @@ export default {
     name: '根骨药剂',
     apply: '新生的力量在你体内喷薄而出。',
     desc: '这种强力的液体会冲刷你的根骨，永久性增加1点力量值和5点生命上限。',
-    status: '+1 str, +5 ht',
+    status: '+1力量，+5生命上限',
   },
   PotionOfMindVision: {
     name: '灵视药剂',
@@ -84,7 +83,7 @@ export default {
     name: '力量药剂',
     desc: '这种强力的液体会洗刷你的肌肉，永久性增加1点力量值。',
     apply: '新生的力量在你的体内喷薄而出。',
-    status: '+1 str',
+    status: '+1力量',
   },
   PotionOfToxicGas: {
     name: '毒气药剂',

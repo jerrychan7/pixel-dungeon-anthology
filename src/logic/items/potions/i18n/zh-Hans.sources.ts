@@ -54,7 +54,7 @@ export default {
   'PotionOfMight.name': ['espd', 'items.potions.potionofmight.name'],
   'PotionOfMight.desc': ['espd', 'items.potions.potionofmight.desc'],
   'PotionOfMight.apply': ['espd', 'items.potions.potionofmight.msg_2'],
-  'PotionOfMight.status': { own: '飘字画在画布上，位图字体没有汉字，保留英文' },
+  'PotionOfMight.status': ['remixed', 'PotionOfMight_StaApply'],
   'PotionOfHealing.apply': ['espd', 'items.potions.potionofhealing.heal'],
   'PotionOfInvisibility.apply': ['shattered', 'items.potions.potionofinvisibility.invisible'],
   'PotionOfMindVision.others': ['shattered', 'items.potions.potionofmindvision.see_mobs'],
@@ -62,5 +62,5 @@ export default {
   'PotionOfPurity.freshness': ['shattered', 'items.potions.potionofpurity.freshness'],
   'PotionOfPurity.noSmell': ['espd', 'items.potions.potionofpurity.no_smell'],
   'PotionOfStrength.apply': ['espd', 'items.potions.potionofstrength.msg_2'],
-  'PotionOfStrength.status': { own: '飘字画在画布上，位图字体没有汉字，保留英文' },
+  'PotionOfStrength.status': ['espd', 'items.potions.potionofstrength.msg_1'],
 } satisfies TranslationSources<typeof en>;
