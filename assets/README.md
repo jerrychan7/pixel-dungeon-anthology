@@ -10,7 +10,7 @@
 - 来源：<https://github.com/watabou/pixel-dungeon> 的 `assets/` 目录，提交 `ca458a28f053612973d5d6059dae5f6f2ca4fcb7`（版本 1.9.1）。
 - 作者：Watabou。原版的关于页另写了音乐作者 Cube_Code。
 - 许可：原版仓库按 GPLv3 发布，这里的文件同样按 GPLv3 分发，全文见 [LICENSE](../LICENSE)。
-- 改动：没有改动，和上游逐字节相同。
+- 改动：没有改动，和上游逐字节相同。每个文件的 sha256 见[许可记录](../docs/licenses.md#原版素材的校验值)。
 - 没有确认：素材有没有单独的授权约定，见 [许可记录](../docs/licenses.md#原版的代码和素材)。
 
 ## fusion-pixel

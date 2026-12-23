@@ -12,11 +12,11 @@ import {
 } from '../../../src/shared/sound-pack.ts';
 import { ASSET_PATH } from '../../../src/ui/asset-path.ts';
 import type { AssetGenerator } from './cache.ts';
-import { codeFiles } from './code-files.ts';
+import { snapshotCode } from './code-files.ts';
 import { ORIGINAL_ASSETS, sourceFiles } from './original.ts';
 
 // 改了这个文件或它引用的任何文件，声音包都要重新生成。
-const PACK_CODE = codeFiles(fileURLToPath(new URL('./audio.ts', import.meta.url)));
+const PACK_CODE = snapshotCode(fileURLToPath(new URL('./audio.ts', import.meta.url)));
 
 const soundFiles = (directory: string, packed: boolean): string[] =>
   sourceFiles(directory, '.mp3').filter((name) => isPacked(name) === packed);
@@ -28,7 +28,8 @@ export function soundPack(directory = ORIGINAL_ASSETS): AssetGenerator {
     name: 'sound-pack',
     hashed: () => [path],
     owns: (requested) => requested === path,
-    inputs: () => [...sources(), ...PACK_CODE],
+    inputs: sources,
+    code: PACK_CODE,
     generate: async () => {
       const files = soundFiles(directory, true).map(
         (name) => [name, readFileSync(join(directory, name))] as const,

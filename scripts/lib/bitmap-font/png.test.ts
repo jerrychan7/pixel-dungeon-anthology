@@ -1,4 +1,5 @@
 import { readdirSync, readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { crc32, deflateSync } from 'node:zlib';
 import { expect, test } from 'vitest';
@@ -62,5 +63,34 @@ test('原版的图片全部能解码', () => {
   expect(names.length).toBeGreaterThan(80);
   for (const name of names) {
     expect(() => decodePng(readFileSync(ASSETS + name)), name).not.toThrow();
+  }
+});
+
+type Sharp = typeof import('sharp').default;
+
+/** sharp 是可选依赖，这个平台装不上时是 null。 */
+function optionalSharp(): Sharp | null {
+  try {
+    // require('sharp') 拿到的就是这个类型。
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+    return createRequire(import.meta.url)('sharp') as Sharp;
+  } catch {
+    return null;
+  }
+}
+
+const sharp = optionalSharp();
+
+// 大图和界面字体的逐像素测试，原图一侧也是 decodePng 解的，它读错时两边一起错。
+test.skipIf(sharp === null)('原版的图片解出的像素和 sharp 解的逐字节相同', async () => {
+  const names = readdirSync(ASSETS).filter((name) => name.endsWith('.png'));
+
+  for (const name of names) {
+    const other = await sharp?.(ASSETS + name)
+      .toColourspace('srgb')
+      .ensureAlpha()
+      .raw()
+      .toBuffer();
+    expect(other?.equals(decodePng(readFileSync(ASSETS + name)).data), name).toBe(true);
   }
 });

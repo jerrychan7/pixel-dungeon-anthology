@@ -50,7 +50,9 @@ test.each([
     ],
   ],
 ])('%s的缓存键包括间接引用的代码', (_, generator, expected) => {
-  const inputs = generator.inputs().map((file) => relative(ROOT, file).replaceAll('\\', '/'));
+  const inputs = (generator.code?.files ?? []).map((file) =>
+    relative(ROOT, file).replaceAll('\\', '/'),
+  );
 
   expect(inputs).toEqual(expect.arrayContaining(expected));
 });
