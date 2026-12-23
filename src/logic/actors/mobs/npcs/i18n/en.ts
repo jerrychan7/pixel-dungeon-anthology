@@ -1,6 +1,6 @@
 // 对应 [Bee.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/npcs/Bee.java#Bee,description)。
 // 对应 [Blacksmith.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/npcs/Blacksmith.java#Blacksmith,TXT_GOLD_1,TXT_BLOOD_1,TXT2,TXT3,TXT4,TXT_COMPLETED,TXT_GET_LOST,TXT_LOOKS_BETTER,verify,description)。
-// 对应 [Ghost.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/npcs/Ghost.java#Ghost,defenseVerb,description,TXT_ROSE1,TXT_ROSE2,TXT_ROSE3,TXT_RAT1,TXT_RAT2,TXT_RAT3,TXT_CURSE1,TXT_CURSE2,TXT_YES,TXT_NO)。
+// 对应 [Ghost.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/npcs/Ghost.java#Ghost,defenseVerb,description,roseQuest,ratQuest,curseQuest)。
 // 对应 [Imp.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/npcs/Imp.java#Imp,defenseVerb,description,TXT_GOLEMS1,TXT_MONKS1,TXT_GOLEMS2,TXT_MONKS2,TXT_CYA,TXT_HEY)。
 // 对应 [ImpShopkeeper.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/npcs/ImpShopkeeper.java#TXT_GREETINGS,ImpShopkeeper,description)。
 // 对应 [MirrorImage.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/npcs/MirrorImage.java#MirrorImage,description)。

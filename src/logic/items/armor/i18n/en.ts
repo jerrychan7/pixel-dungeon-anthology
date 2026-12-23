@@ -6,9 +6,9 @@
 // 对应 [MageArmor.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/armor/MageArmor.java#TXT_NOT_MAGE,MageArmor,desc)。
 // 对应 [MailArmor.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/armor/MailArmor.java#MailArmor,desc)。
 // 对应 [PlateArmor.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/armor/PlateArmor.java#PlateArmor,desc)。
-// 对应 [RogueArmor.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/armor/RogueArmor.java#TXT_FOV,TXT_NOT_ROGUE,RogueArmor,prompt,desc)。
+// 对应 [RogueArmor.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/armor/RogueArmor.java#TXT_FOV,TXT_NOT_ROGUE,RogueArmor,teleporter,desc)。
 // 对应 [ScaleArmor.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/armor/ScaleArmor.java#ScaleArmor,desc)。
-// 对应 [WarriorArmor.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/armor/WarriorArmor.java#TXT_NOT_WARRIOR,WarriorArmor,prompt,desc)。
+// 对应 [WarriorArmor.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/armor/WarriorArmor.java#TXT_NOT_WARRIOR,WarriorArmor,leaper,desc)。
 
 export const en = {
   Armor: {

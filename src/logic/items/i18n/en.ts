@@ -9,7 +9,7 @@
 // 对应 [Gold.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/Gold.java#Gold,TXT_COLLECT,TXT_INFO,TXT_INFO_1)。
 // 对应 [Heap.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/Heap.java#TXT_MIMIC)。
 // 对应 [Honeypot.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/Honeypot.java#Honeypot,info)。
-// 对应 [Item.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/Item.java#TXT_PACK_FULL,prompt,TXT_BROKEN,TXT_GONNA_BREAK)。
+// 对应 [Item.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/Item.java#TXT_PACK_FULL,thrower,TXT_BROKEN,TXT_GONNA_BREAK)。
 // 对应 [KindOfWeapon.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/KindOfWeapon.java#TXT_EQUIP_CURSED)。
 // 对应 [LloydsBeacon.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/LloydsBeacon.java#TXT_PREVENTING,TXT_CREATURES,TXT_RETURN,TXT_INFO,TXT_SET,LloydsBeacon)。
 // 对应 [TomeOfMastery.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/TomeOfMastery.java#TXT_BLINDED,TomeOfMastery,info,choose)。

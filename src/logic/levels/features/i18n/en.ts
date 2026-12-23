@@ -1,5 +1,5 @@
 // 对应 [Sign.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/features/Sign.java#TXT_DEAD_END,TIPS,TXT_BURN)。
-// 对应 [Chasm.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/features/Chasm.java#TXT_CHASM,TXT_YES,TXT_NO,TXT_JUMP,onDeath)。
+// 对应 [Chasm.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/features/Chasm.java#TXT_CHASM,TXT_YES,TXT_NO,TXT_JUMP,heroLand)。
 // 对应 [AlchemyPot.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/features/AlchemyPot.java#TXT_SELECT_SEED)。
 
 export const en = {

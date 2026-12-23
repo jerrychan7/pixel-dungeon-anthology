@@ -1,4 +1,4 @@
-// 对应 [Wand.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/Wand.java#TXT_WOOD,TXT_DAMAGE,TXT_WEAPON,TXT_FIZZLES,TXT_SELF_TARGET,TXT_IDENTIFY,prompt,name,woods)。
+// 对应 [Wand.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/Wand.java#TXT_WOOD,TXT_DAMAGE,TXT_WEAPON,TXT_FIZZLES,TXT_SELF_TARGET,TXT_IDENTIFY,zapper,name,woods)。
 // 对应 [WandOfAmok.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/WandOfAmok.java#WandOfAmok,onZap,desc)。
 // 对应 [WandOfAvalanche.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/WandOfAvalanche.java#WandOfAvalanche,onZap,desc)。
 // 对应 [WandOfBlink.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/WandOfBlink.java#WandOfBlink,desc)。
