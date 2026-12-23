@@ -62,7 +62,7 @@ export default {
     name: '灵视',
   },
   Ooze: {
-    killed: '{name}杀害了你....',
+    killed: '{name}杀害了你……',
     name: '腐蚀淤泥',
   },
   Paralysis: {

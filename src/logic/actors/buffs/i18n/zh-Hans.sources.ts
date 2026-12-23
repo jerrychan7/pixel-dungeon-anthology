@@ -32,7 +32,14 @@ export default {
   'Levitation.name': ['shattered', 'actors.buffs.levitation.name'],
   'Light.name': ['shattered', 'actors.buffs.light.name'],
   'MindVision.name': ['shattered', 'actors.buffs.mindvision.name'],
-  'Ooze.killed': ['shattered', 'actors.char.kill'],
+  'Ooze.killed': {
+    from: ['shattered', 'actors.char.kill'],
+    edits: [
+      ['%s', '{name}'],
+      ['....', '……'],
+    ],
+    reason: '省略号统一成中文写法',
+  },
   'Ooze.name': ['shattered', 'actors.buffs.ooze.name'],
   'Paralysis.name': ['shattered', 'actors.buffs.paralysis.name'],
   'Poison.name': ['shattered', 'actors.buffs.poison.name'],

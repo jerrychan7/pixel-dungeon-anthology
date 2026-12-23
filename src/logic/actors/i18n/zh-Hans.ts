@@ -11,7 +11,7 @@ export default {
     smbMissed: '{enemy}{verb}了{attacker}的攻击',
     outOfParalysis: '疼痛使{name}从麻痹中解脱出来。',
     hit: '{attacker}攻击了{defender}',
-    kill: '{name}杀害了你....',
+    kill: '{name}杀害了你……',
     defeat: '{attacker}击败了{defender}。',
     dodged: '闪避',
     poisoned: '中毒',

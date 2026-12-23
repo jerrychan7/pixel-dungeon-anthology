@@ -10,7 +10,14 @@ export default {
   'Char.smbMissed': ['remixed', 'Char_SmbMissed'],
   'Char.outOfParalysis': ['espd', 'actors.char.np'],
   'Char.hit': ['remixed', 'Char_Hit_0'],
-  'Char.kill': ['shattered', 'actors.char.kill'],
+  'Char.kill': {
+    from: ['shattered', 'actors.char.kill'],
+    edits: [
+      ['%s', '{name}'],
+      ['....', '……'],
+    ],
+    reason: '省略号统一成中文写法',
+  },
   'Char.defeat': ['espd', 'actors.char.defeat'],
   'Char.dodged': ['shattered', 'actors.char.def_verb'],
   'Char.poisoned': ['shattered', 'actors.buffs.poison.name'],
