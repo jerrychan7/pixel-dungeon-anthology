@@ -1,24 +1,26 @@
-// 选职业页。打开网页先到这里（标题页还没做，所以没有退出按钮，返回键在没有窗口时不做什么）。
-// 背景的拱门和选职业时冒的光还没有画。点击声还没有接。
-// 对应 [StartScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/StartScene.java#StartScene,create,updateClass,startNewGame,ClassShield,ChallengeButton,GameButton,TXT_LOAD,TXT_NEW,TXT_ERASE,TXT_UNLOCK)。
+// 选职业页。背景的拱门由 App.tsx 画。
+// 对应 [StartScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/StartScene.java#StartScene,create,updateClass,startNewGame,ClassShield,onTouchDown:438-445,onBackPressed:314-316,ChallengeButton,GameButton,TXT_LOAD,TXT_NEW,TXT_ERASE,TXT_UNLOCK)。
 // 这一页开的窗口在 start-windows.tsx。
 
 import { Assets } from '@content/Assets';
 import { BannerSprites } from '@content/BannerSprites';
 import { Icons } from '@content/Icons';
+import { gridRect } from '@content/sheets';
 import { HeroClass } from '@logic/actors/hero/HeroClass';
 import { GameQueries } from '@logic/GameQueries';
 import type { Settings } from '@platform/Settings';
-import { PixelScene } from '@render/scenes/PixelScene';
 import type { JSX } from '@solidjs/web';
 import { createSignal, For, onSettled, Show } from 'solid-js';
 import { Button } from '../widgets/Button';
+import { playClick } from '../widgets/click';
 import { Icon } from '../widgets/Icon';
 import { isGameDamaged } from '../damaged-game';
-import { applyUiScale } from '../widgets/scale';
 import { WndError } from '../windows/WndError';
 import { WindowStack } from '../windows/window-stack';
 import { WindowHost } from '../windows/WindowHost';
+import { ExitButton } from './ExitButton';
+import { type LightSpeck, lightSpecks } from './page-data';
+import { fitScale, focusPage, listenEscape } from './page-frame';
 import type { Launch } from './pages';
 import { initialClass, newGameStep, startButtons } from './start-state';
 import {
@@ -30,27 +32,30 @@ import {
 } from './start-windows';
 import '../widgets/widgets.css';
 import './pages.css';
+import './scenes.css';
 
 const AVATAR_WIDTH = 24;
 const AVATAR_HEIGHT = 28;
 
-// 界面的像素和这块窗口上画地牢时默认的一样大。
-function fitScale(): () => void {
-  const fit = () => {
-    const density = window.devicePixelRatio;
-    const zoom = PixelScene.defaultZoomFor(
-      window.innerWidth * density,
-      window.innerHeight * density,
-      density,
-      false,
-    );
-    applyUiScale(document.documentElement, zoom, density);
-  };
-  fit();
-  window.addEventListener('resize', fit);
-  return () => {
-    window.removeEventListener('resize', fit);
-  };
+function Burst(props: { specks: readonly LightSpeck[] }) {
+  return (
+    <For each={props.specks}>
+      {(speck) => (
+        <span
+          class="pd-light"
+          aria-hidden="true"
+          style={{
+            left: `calc(var(--px) * ${speck.x * 2})`,
+            top: `calc(var(--px) * ${speck.y * 2})`,
+            'animation-delay': `${speck.delay}s`,
+            '--angle': `${speck.angle}deg`,
+          }}
+        >
+          <Icon rect={gridRect(Assets.SPECKS, 7, 2)} />
+        </span>
+      )}
+    </For>
+  );
 }
 
 export function StartScene(props: {
@@ -58,6 +63,7 @@ export function StartScene(props: {
   /** 上一次进地牢没有成功时要告诉玩家的话 */
   error: string | null;
   onLaunch: (launch: Launch) => void;
+  onBack: () => void;
 }) {
   // 这一页自己开的窗口没有逻辑提的问题。
   const stack = new WindowStack<() => JSX.Element>(() => {});
@@ -97,7 +103,15 @@ export function StartScene(props: {
     }
   };
 
+  // 每按一次换一个对象，光点重新放一遍。
+  const [burst, setBurst] = createSignal<{
+    heroClass: HeroClass;
+    specks: readonly LightSpeck[];
+  } | null>(null);
+
   const pick = (heroClass: HeroClass) => {
+    playClick('shield');
+    setBurst({ heroClass, specks: lightSpecks(AVATAR_WIDTH, AVATAR_HEIGHT, Math.random) });
     if (selected() === heroClass) {
       openClass(stack, heroClass);
     } else {
@@ -106,21 +120,22 @@ export function StartScene(props: {
   };
 
   onSettled(() => {
+    focusPage();
     const stopScale = fitScale();
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        event.preventDefault();
+    const stopKeys = listenEscape(() => {
+      if (stack.top === null) {
+        props.onBack();
+      } else {
         stack.back();
       }
-    };
-    window.addEventListener('keydown', onKey);
+    });
     if (props.error !== null) {
       const message = props.error;
       stack.open({ label: 'ERROR', content: () => <WndError message={message} /> });
     }
     return () => {
       stopScale();
-      window.removeEventListener('keydown', onKey);
+      stopKeys();
       stack.clear();
     };
   });
@@ -152,16 +167,21 @@ export function StartScene(props: {
                 }
               }}
             >
-              <Icon
-                class="pd-avatar"
-                rect={{
-                  sheet: Assets.AVATARS,
-                  x: index() * AVATAR_WIDTH,
-                  y: 0,
-                  width: AVATAR_WIDTH,
-                  height: AVATAR_HEIGHT,
-                }}
-              />
+              <span class="pd-shield-image">
+                <Icon
+                  class="pd-avatar"
+                  rect={{
+                    sheet: Assets.AVATARS,
+                    x: index() * AVATAR_WIDTH,
+                    y: 0,
+                    width: AVATAR_WIDTH,
+                    height: AVATAR_HEIGHT,
+                  }}
+                />
+                <Show when={burst()?.heroClass === heroClass ? burst() : null} keyed>
+                  {(current) => <Burst specks={current.specks} />}
+                </Show>
+              </span>
               <span>{HeroClass.title(heroClass)}</span>
             </button>
           )}
@@ -171,6 +191,7 @@ export function StartScene(props: {
           class={['pd-challenge', { 'pd-locked': !victory }]}
           aria-label="Challenges"
           onClick={() => {
+            playClick();
             if (victory) {
               openChallenges(stack, challenges(), (value) => {
                 setChallenges(value);
@@ -226,6 +247,11 @@ export function StartScene(props: {
           </Button>
         </Show>
       </div>
+      <ExitButton
+        onClick={() => {
+          props.onBack();
+        }}
+      />
       <WindowHost stack={stack} />
     </div>
   );

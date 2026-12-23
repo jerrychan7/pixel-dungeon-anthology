@@ -1,0 +1,33 @@
+/* 徽章上的星光：0.5 秒，先放大再缩小，一边转一边变淡。 */
+.pd-star {
+  position: absolute;
+  translate: -50% -50%;
+  line-height: 0;
+  pointer-events: none;
+  animation: pd-badge-star 0.5s linear both;
+}
+
+/* 名字不能叫 pd-star：hud.css 里已经有同名的动画，后载入的会盖掉先载入的。 */
+@keyframes pd-badge-star {
+  0% {
+    rotate: var(--angle);
+    scale: 0;
+    opacity: 1;
+  }
+
+  50% {
+    scale: 1;
+  }
+
+  100% {
+    rotate: calc(var(--angle) + 45deg);
+    scale: 0;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pd-star {
+    display: none;
+  }
+}

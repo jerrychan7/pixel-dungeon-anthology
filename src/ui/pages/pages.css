@@ -1,7 +1,9 @@
 /* 地牢以外的页面。长度是 --px 的倍数，和原版的排版大小一致：竖屏宽 116，横屏宽 224。 */
 
 .pd-page {
-  position: fixed;
+  /* 用 absolute 而不是 fixed：fixed 的元素总是单独成一个叠层，
+     里面的 plus-lighter 就加不到后面的拱门上。 */
+  position: absolute;
   inset: 0;
   overflow: auto;
   display: flex;
@@ -11,7 +13,6 @@
   gap: calc(var(--px) * 6);
   padding: calc(var(--px) * 3);
   box-sizing: border-box;
-  background: #000;
   color: #fff;
   font:
     calc(var(--px) * 7) / 1.3 system-ui,
@@ -148,5 +149,424 @@
 
   .pd-start-actions {
     width: calc(var(--px) * 224);
+  }
+}
+
+/* 拱门背景。长度里的 32、64 是两张图的边长。 */
+.pd-archs {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: #000;
+  image-rendering: pixelated;
+}
+
+.pd-archs-off {
+  visibility: hidden;
+}
+
+.pd-archs > div {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  background-repeat: repeat;
+  will-change: transform;
+}
+
+.pd-archs-back {
+  --tile: calc(var(--px) * 32);
+
+  height: calc(100% + var(--tile));
+  background-image: var(--archs-back);
+  animation: pd-archs 1.6s linear infinite;
+}
+
+.pd-archs-front {
+  --tile: calc(var(--px) * 64);
+
+  height: calc(100% + var(--tile));
+  background-image: var(--archs-front);
+  animation: pd-archs 1.6s linear infinite;
+}
+
+.pd-archs > div {
+  background-size: var(--tile) var(--tile);
+  background-position: calc(50% + var(--tile) / 4) 0;
+}
+
+@keyframes pd-archs {
+  to {
+    transform: translateY(calc(var(--tile) * -1));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pd-archs > div {
+    animation: none;
+  }
+}
+
+.pd-exit,
+.pd-prefs,
+.pd-dashboard-item,
+.pd-record,
+.pd-badge-cell {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+:is(.pd-exit, .pd-prefs, .pd-dashboard-item, .pd-record, button.pd-badge-cell) {
+  cursor: pointer;
+}
+
+:is(.pd-exit, .pd-prefs, .pd-dashboard-item, .pd-record, .pd-badge-cell):focus-visible {
+  outline: var(--px) solid var(--title-color);
+}
+
+:is(.pd-exit, .pd-prefs, .pd-dashboard-item img):active {
+  filter: brightness(1.5);
+}
+
+.pd-exit,
+.pd-prefs {
+  position: fixed;
+  top: 0;
+  line-height: 0;
+}
+
+.pd-exit {
+  right: 0;
+}
+
+.pd-prefs {
+  left: 0;
+}
+
+.pd-page-title {
+  margin: 0;
+  font-size: calc(var(--px) * 9);
+  color: var(--title-color);
+}
+
+/* 标题页 */
+.pd-title-page {
+  gap: 0;
+}
+
+.pd-logo {
+  position: relative;
+  margin: 0;
+  line-height: 0;
+}
+
+.pd-signs {
+  position: absolute;
+  left: 0;
+  top: 0;
+  mix-blend-mode: plus-lighter;
+  animation: pd-signs 6.283s linear infinite;
+}
+
+/* 亮度是 sin(-t)，负数时看不见。 */
+@keyframes pd-signs {
+  0%,
+  50% {
+    opacity: 0;
+  }
+
+  62.5%,
+  87.5% {
+    opacity: 0.7;
+  }
+
+  75% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+/* 火把的中心在标题图左右两边往里 18、往下 20 处。 */
+.pd-torch {
+  position: absolute;
+  top: calc(var(--px) * 4);
+  width: calc(var(--px) * 32);
+  height: calc(var(--px) * 32);
+  mix-blend-mode: plus-lighter;
+}
+
+.pd-torch-left {
+  left: calc(var(--px) * 2);
+}
+
+.pd-torch-right {
+  right: calc(var(--px) * 2);
+}
+
+.pd-torch > .pd-sprite {
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: plus-lighter;
+}
+
+.pd-torch > .pd-sprite:nth-child(2) {
+  translate: 0 calc(var(--px) * -6);
+}
+
+.pd-dashboard {
+  display: grid;
+  grid-template-columns: repeat(2, calc(var(--px) * 48));
+}
+
+.pd-dashboard-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--px) * 2);
+  height: calc(var(--px) * 48);
+  font-size: calc(var(--px) * 8);
+}
+
+.pd-dashboard-item:active .pd-sprite {
+  filter: brightness(1.5);
+}
+
+.pd-version {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  margin: 0;
+  font-size: calc(var(--px) * 6);
+  color: #888888;
+}
+
+@media (orientation: landscape) {
+  .pd-dashboard {
+    grid-template-columns: repeat(4, calc(var(--px) * 48));
+  }
+}
+
+/* 旋转的光芒。--rays 是一半的角度。 */
+.pd-flare {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  border-radius: 50%;
+  pointer-events: none;
+  mix-blend-mode: plus-lighter;
+  background: repeating-conic-gradient(
+    var(--color) 0 var(--half),
+    transparent 0 calc(var(--half) * 2)
+  );
+  mask-image: radial-gradient(closest-side, #000, transparent);
+  animation: pd-spin var(--period) linear infinite;
+}
+
+@keyframes pd-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+.pd-flare-record {
+  --color: #666666;
+  --half: 30deg;
+  --period: 4s;
+
+  width: calc(var(--px) * 48);
+  height: calc(var(--px) * 48);
+}
+
+.pd-record-win .pd-flare-record {
+  --color: #888866;
+}
+
+.pd-flare-about {
+  --color: #112233;
+  --half: calc(180deg / 7);
+  --period: 18s;
+
+  width: calc(var(--px) * 128);
+  height: calc(var(--px) * 128);
+}
+
+/* 关于页 */
+.pd-about-logo {
+  position: relative;
+  line-height: 0;
+}
+
+.pd-about-logo .pd-sprite {
+  position: relative;
+}
+
+.pd-about-text {
+  position: relative;
+  width: min(calc(var(--px) * 120), 100%);
+  font-size: calc(var(--px) * 6);
+}
+
+.pd-about-text p {
+  margin: 0;
+  white-space: pre-line;
+}
+
+.pd-about-text a {
+  display: block;
+  margin-bottom: calc(var(--px) * 8);
+  color: var(--title-color);
+}
+
+/* 排行榜页 */
+.pd-records {
+  width: min(calc(var(--px) * 172), 100%);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pd-record {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--px) * 4);
+  width: 100%;
+  min-height: calc(var(--px) * 28);
+  text-align: start;
+  color: #cccccc;
+}
+
+.pd-record-win {
+  color: #ffff88;
+}
+
+.pd-record-shield {
+  position: relative;
+  display: grid;
+  place-items: center;
+  line-height: 0;
+}
+
+.pd-record-shield > * {
+  grid-area: 1 / 1;
+}
+
+.pd-record-shield > .pd-flare {
+  position: absolute;
+}
+
+/* 光芒在墓碑后面。 */
+.pd-record-shield > .pd-sprite {
+  position: relative;
+}
+
+.pd-record-position {
+  position: relative;
+  font-size: calc(var(--px) * 6);
+  line-height: 1;
+  text-shadow: 0 0 var(--px) #000;
+}
+
+.pd-record-text {
+  position: relative;
+  flex: 1;
+}
+
+.pd-record > .pd-sprite {
+  position: relative;
+}
+
+.pd-total,
+.pd-no-games {
+  margin: 0;
+  color: #cccccc;
+}
+
+.pd-total em {
+  font-style: normal;
+  color: var(--title-color);
+}
+
+@media (orientation: landscape) {
+  .pd-record {
+    min-height: calc(var(--px) * 22);
+  }
+}
+
+/* 徽章页 */
+.pd-badge-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), calc(var(--px) * var(--cell)));
+  grid-auto-rows: calc(var(--px) * var(--cell));
+}
+
+.pd-badge-cell {
+  display: grid;
+  place-items: center;
+}
+
+.pd-badge-icon {
+  position: relative;
+  line-height: 0;
+}
+
+/* 选职业时冒的光点 */
+.pd-shield-image {
+  position: relative;
+  line-height: 0;
+}
+
+.pd-light {
+  position: absolute;
+  translate: -50% -50%;
+  pointer-events: none;
+  opacity: 0;
+  animation: pd-light 1s linear;
+}
+
+@keyframes pd-light {
+  0% {
+    opacity: 0;
+    scale: 0;
+    rotate: var(--angle);
+  }
+
+  20% {
+    opacity: 1;
+    scale: 1;
+  }
+
+  100% {
+    opacity: 0;
+    scale: 0;
+    rotate: calc(var(--angle) + 90deg);
+  }
+}
+
+/* 进页面时焦点放在标题上，给读屏软件报新页面。标题不能操作，不画焦点框。 */
+.pd-page h1:focus {
+  outline: none;
+}
+
+/* 系统开了「减少动态效果」时停掉这一页的动画：标题符号和光芒静止着显示，
+   光点（不放动画时是透明的）不出现，页面不淡入。拱门在上面单独停。 */
+@media (prefers-reduced-motion: reduce) {
+  .pd-page,
+  .pd-signs,
+  .pd-flare,
+  .pd-light {
+    animation: none;
+  }
+
+  .pd-shield .pd-avatar {
+    transition: none;
   }
 }

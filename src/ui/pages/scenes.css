@@ -1,0 +1,141 @@
+/* 过场、护身符和结局页，和选职业页上的介绍。长度是 --px 的倍数。 */
+
+.pd-black {
+  background: #000;
+}
+
+.pd-interlevel {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #000;
+  color: #fff;
+  font:
+    calc(var(--px) * 9) / 1.3 system-ui,
+    sans-serif;
+}
+
+.pd-interlevel[open] {
+  display: grid;
+  place-items: center;
+}
+
+.pd-interlevel p {
+  margin: 0;
+  opacity: 0;
+}
+
+.pd-amulet-page {
+  gap: calc(var(--px) * 8);
+}
+
+.pd-amulet {
+  position: relative;
+  line-height: 0;
+}
+
+.pd-amulet img {
+  position: relative;
+  width: calc(var(--px) * 32);
+  height: calc(var(--px) * 32);
+  image-rendering: pixelated;
+}
+
+.pd-flare-amulet {
+  --color: #ffddbb;
+  --half: 22.5deg;
+  --period: 12s;
+
+  width: calc(var(--px) * 96);
+  height: calc(var(--px) * 96);
+}
+
+.pd-amulet-star {
+  left: calc(var(--px) * 10.5);
+  top: calc(var(--px) * 5.5);
+}
+
+.pd-amulet-text {
+  position: relative;
+  width: min(calc(var(--px) * 120), 100%);
+  margin: 0;
+  font-size: calc(var(--px) * 8);
+}
+
+.pd-amulet-buttons {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--px) * 2);
+  width: calc(var(--px) * 120);
+}
+
+.pd-amulet-buttons > .pd-button {
+  min-height: calc(var(--px) * 18);
+}
+
+.pd-surface-page {
+  gap: calc(var(--px) * 4);
+}
+
+.pd-surface {
+  position: relative;
+  line-height: 0;
+}
+
+.pd-surface-canvas {
+  display: block;
+  width: calc(var(--px) * 88);
+  height: calc(var(--px) * 125);
+  image-rendering: pixelated;
+}
+
+/* 盖在画里天空的那一块上。 */
+.pd-surface-sky {
+  position: absolute;
+  left: calc(var(--px) * 4);
+  top: calc(var(--px) * 9);
+  width: calc(var(--px) * 80);
+  height: calc(var(--px) * 112);
+  padding: 0;
+  border: 0;
+  background: none;
+  touch-action: manipulation;
+}
+
+.pd-surface-sky:focus-visible {
+  outline: var(--px) solid var(--title-color);
+}
+
+.pd-surface-over {
+  display: grid;
+  width: calc(var(--px) * 72);
+  height: calc(var(--px) * 20);
+}
+
+.pd-archs-reversed > div {
+  animation-direction: reverse;
+}
+
+/* 原版的介绍是单独一个黑底场景；这里开在选职业页上，把后面遮黑。地牢里的故事窗口不在 .pd-page 里。 */
+.pd-page .pd-window[aria-label='Story']::backdrop {
+  background: #000;
+}
+
+/* 横屏高度只有 160，HTML 的字比原版的点阵字占地方，文字放宽、间距收小才放得下。 */
+@media (orientation: landscape) {
+  .pd-amulet-page {
+    gap: calc(var(--px) * 4);
+  }
+
+  .pd-amulet-text {
+    width: min(calc(var(--px) * 180), 100%);
+    font-size: calc(var(--px) * 7);
+  }
+}

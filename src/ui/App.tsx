@@ -1,20 +1,29 @@
 /**
  * 应用的最外层：启动过程中显示进度和失败原因，启动完成后放上画布。
  *
- * 现在是哪一页记在 page 里：选职业页，或者地牢页。别的页面还没做。
+ * 现在是哪一页记在 page 里，打开网页先到标题页。拱门背景放在这一层，菜单类的页面之间换页时不重建。
  */
-import { createSignal, Match, onSettled, Show, Switch } from 'solid-js';
+import { createSignal, Errored, Match, onSettled, Show, Switch } from 'solid-js';
+import { GameInput } from '@logic/GameInput';
 import { decodeImage, readPixels } from '@platform/browser-images';
 import { openBrowserSaves } from '@platform/browser-saves';
 import type { SaveStorage } from '@platform/SaveStorage';
-import { createSettings } from '@platform/Settings';
 import { ImageStore } from '@render/textures/ImageStore';
+import { appSettings as settings } from './app-settings';
 import { ASSET_PATH } from './asset-path';
 import { imageNames } from './image-names';
 import { keepUrl } from './keep-url';
+import { stopOnCrash } from './leave-dungeon';
+import { AboutScene } from './pages/AboutScene';
+import { Archs } from './pages/Archs';
+import { BadgesScene } from './pages/BadgesScene';
 import { DungeonPage } from './pages/DungeonPage';
+import { type Page, pageAfterDungeon } from './pages/navigation';
 import type { DungeonExit, Launch } from './pages/pages';
+import { RankingsScene } from './pages/RankingsScene';
 import { StartScene } from './pages/StartScene';
+import { StoryPages } from './pages/StoryPages';
+import { TitleScene, type TitleTarget } from './pages/TitleScene';
 import { prepareLogic } from './prepare-logic';
 import { createStartup, failed, type StartupState } from './startup';
 import { provideAssets } from './widgets/assets';
@@ -39,19 +48,6 @@ function decodeAndKeep(name: string): Promise<ImageBitmap> {
       },
     ),
   );
-}
-
-type Page =
-  | { readonly kind: 'start'; readonly error: string | null }
-  | { readonly kind: 'dungeon'; readonly launch: Launch };
-
-// 浏览器禁止存储时，读 localStorage 这个属性本身就抛错。
-function browserStorage(): Storage | null {
-  try {
-    return window.localStorage;
-  } catch {
-    return null;
-  }
 }
 
 export default function App() {
@@ -90,30 +86,27 @@ export default function App() {
   };
   onSettled(begin);
 
-  const [page, setPage] = createSignal<Page>({ kind: 'start', error: null });
-  const settings = createSettings(browserStorage());
+  const [page, setPage] = createSignal<Page>({ kind: 'title' });
 
-  const toStart = (error: string | null) => {
-    setPage({ kind: 'start', error });
+  const go = (next: Page) => {
+    setNotice('');
+    setPage(next);
+  };
+  const toTitle = () => {
+    go({ kind: 'title' });
   };
   const launch = (next: Launch) => {
-    setNotice('');
-    setPage({ kind: 'dungeon', launch: next });
+    go({ kind: 'dungeon', launch: next });
   };
   const exit = (to: DungeonExit) => {
+    if (to.kind === 'restart') {
+      // 和原版一样，把这一局的挑战存进设置。
+      settings.setChallenges(to.challenges);
+    }
+    go(pageAfterDungeon(to));
     if (to.kind === 'menu') {
       setNotice(to.notice ?? '');
-      toStart(null);
-      return;
     }
-    // 和原版一样，把这一局的挑战存进设置。
-    settings.setChallenges(to.challenges);
-    launch({
-      kind: 'new',
-      heroClass: to.heroClass,
-      challenges: to.challenges,
-      skipFirstStory: true,
-    });
   };
 
   const startPage = () => {
@@ -123,6 +116,9 @@ export default function App() {
   const dungeonLaunch = () => {
     const current = page();
     return current.kind === 'dungeon' ? current.launch : null;
+  };
+  const open = (target: TitleTarget) => {
+    go(target === 'start' ? { kind: target, error: null } : { kind: target });
   };
 
   const slow = () => {
@@ -142,25 +138,66 @@ export default function App() {
     <>
       <Switch>
         <Match when={state().phase === 'ready'}>
-          <Show when={startPage()} keyed>
-            {(current) => (
-              <StartScene settings={settings} error={current.error} onLaunch={launch} />
-            )}
-          </Show>
-          <Show when={dungeonLaunch()} keyed>
-            {(current) => (
-              <DungeonPage
-                launch={current}
-                images={images}
-                settings={settings}
-                onExit={exit}
-                onLaunchError={toStart}
-                onError={(message, error) => {
-                  setState(failed(message, error, false));
-                }}
-              />
-            )}
-          </Show>
+          <Errored
+            fallback={(error) => {
+              stopOnCrash(
+                error(),
+                () => {
+                  GameInput.save();
+                },
+                setState,
+              );
+              return null;
+            }}
+          >
+            <Archs
+              hidden={page().kind === 'dungeon' || page().kind === 'amulet'}
+              reversed={page().kind === 'surface'}
+            />
+            <Show when={page().kind === 'title'}>
+              <TitleScene onOpen={open} />
+            </Show>
+            <Show when={startPage()} keyed>
+              {(current) => (
+                <StartScene
+                  settings={settings}
+                  error={current.error}
+                  onLaunch={launch}
+                  onBack={toTitle}
+                />
+              )}
+            </Show>
+            <Show when={page().kind === 'rankings'}>
+              <RankingsScene onBack={toTitle} />
+            </Show>
+            <Show when={page().kind === 'badges'}>
+              <BadgesScene onBack={toTitle} />
+            </Show>
+            <Show when={page().kind === 'about'}>
+              <AboutScene onBack={toTitle} />
+            </Show>
+            <StoryPages
+              page={page()}
+              images={images}
+              go={go}
+              onError={(message, error) => {
+                setState(failed(message, error, false));
+              }}
+            />
+            <Show when={dungeonLaunch()} keyed>
+              {(current) => (
+                <DungeonPage
+                  launch={current}
+                  images={images}
+                  settings={settings}
+                  onExit={exit}
+                  onError={(message, error) => {
+                    setState(failed(message, error, false));
+                  }}
+                />
+              )}
+            </Show>
+          </Errored>
         </Match>
         <Match when={state().phase === 'opening'}>
           <main>

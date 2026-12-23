@@ -1,0 +1,76 @@
+// 结局页、护身符页接到页面切换上。新写的。
+
+import { GameInput } from '@logic/GameInput';
+import type { ImageStore } from '@render/textures/ImageStore';
+import { Show } from 'solid-js';
+import { AmuletScene } from './AmuletScene';
+import type { Page } from './navigation';
+import { pageAfterAmulet } from './scene-data';
+import { SurfaceScene } from './SurfaceScene';
+
+type PageOf<K extends Page['kind']> = Extract<Page, { readonly kind: K }>;
+
+function isPage<K extends Page['kind']>(page: Page, kind: K): page is PageOf<K> {
+  return page.kind === kind;
+}
+
+export function StoryPages(props: {
+  page: Page;
+  images: ImageStore<ImageBitmap>;
+  go: (page: Page) => void;
+  /** 出错，游戏停下了 */
+  onError: (message: string, error: unknown) => void;
+}) {
+  const pageOf = <K extends Page['kind']>(kind: K): PageOf<K> | null => {
+    const { page } = props;
+    return isPage(page, kind) ? page : null;
+  };
+
+  const endWithAmulet = (noText: boolean) => {
+    try {
+      GameInput.endWithAmulet();
+    } catch (error) {
+      console.error(error);
+      props.onError('结束这一局时出错，请刷新页面。', error);
+      return;
+    }
+    props.go({ kind: pageAfterAmulet(noText) });
+  };
+
+  return (
+    <>
+      <Show when={pageOf('surface')} keyed>
+        {(current) => (
+          <SurfaceScene
+            heroClass={current.heroClass}
+            night={current.night}
+            badge={current.badge}
+            images={props.images}
+            onGameOver={() => {
+              props.go({ kind: 'title' });
+            }}
+            onError={(message, error) => {
+              props.onError(message, error);
+            }}
+          />
+        )}
+      </Show>
+      <Show when={pageOf('amulet')} keyed>
+        {(current) => (
+          <AmuletScene
+            noText={current.noText}
+            onExit={() => {
+              endWithAmulet(current.noText);
+            }}
+            onStay={() => {
+              props.go({
+                kind: 'dungeon',
+                launch: { kind: 'continue', heroClass: current.heroClass },
+              });
+            }}
+          />
+        )}
+      </Show>
+    </>
+  );
+}
