@@ -100,7 +100,14 @@ export function generatedAssets(
           next();
           return;
         }
-        serve(path, generator, outputs, response).catch(next);
+        serve(path, generator, outputs, response).catch((error: unknown) => {
+          // 生成失败的原因写在终端和响应里，例如缺 cwebp 时的安装办法。
+          const message = error instanceof Error ? error.message : String(error);
+          server.config.logger.error(`生成 ${path} 失败：\n${message}`);
+          response.statusCode = 500;
+          response.setHeader('Content-Type', 'text/plain; charset=utf-8');
+          response.end(message);
+        });
       });
     },
     async generateBundle() {
