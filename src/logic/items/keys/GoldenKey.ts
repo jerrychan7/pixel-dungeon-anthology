@@ -2,18 +2,18 @@
 
 import { ItemSpriteSheet } from '@content/ItemSpriteSheet';
 import { Key } from '@logic/items/keys/Key';
+import { t } from '@logic/items/keys/i18n';
+
+const NAME = () => t('GoldenKey.name');
 
 export class GoldenKey extends Key {
   constructor() {
     super();
-    this.nameValue = 'golden key';
+    this.nameText = NAME;
     this.imageValue = ItemSpriteSheet.GOLDEN_KEY;
   }
 
   override info(): string {
-    return (
-      'The notches on this golden key are tiny and intricate. ' +
-      'Maybe it can open some chest lock?'
-    );
+    return t('GoldenKey.info');
   }
 }

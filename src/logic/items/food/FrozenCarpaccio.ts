@@ -14,11 +14,14 @@ import { Cripple } from '@logic/actors/buffs/Cripple';
 import { Invisibility } from '@logic/actors/buffs/Invisibility';
 import { Poison } from '@logic/actors/buffs/Poison';
 import { Weakness } from '@logic/actors/buffs/Weakness';
+import { t } from '@logic/items/food/i18n';
+
+const NAME = () => t('FrozenCarpaccio.name');
 
 export class FrozenCarpaccio extends Food {
   constructor() {
     super();
-    this.nameValue = 'frozen carpaccio';
+    this.nameText = NAME;
     this.imageValue = ItemSpriteSheet.CARPACCIO;
     this.energy = Hunger.STARVING - Hunger.HUNGRY;
   }
@@ -35,22 +38,22 @@ export class FrozenCarpaccio extends Food {
   private static effect(hero: Hero): void {
     switch (Random.Int(5)) {
       case 0:
-        GLog.i('You see your hands turn invisible!');
+        GLog.i(t('FrozenCarpaccio.invisible'));
         Buff.affect(hero, Invisibility, Invisibility.DURATION);
         break;
       case 1:
-        GLog.i('You feel your skin hardens!');
+        GLog.i(t('FrozenCarpaccio.harden'));
         Buff.affect(hero, Barkskin).raiseLevel(Math.trunc(hero.HT / 4));
         break;
       case 2:
-        GLog.i('Refreshing!');
+        GLog.i(t('FrozenCarpaccio.refresh'));
         Buff.detach(hero, Poison);
         Buff.detach(hero, Cripple);
         Buff.detach(hero, Weakness);
         Buff.detach(hero, Bleeding);
         break;
       case 3:
-        GLog.i('You feel better!');
+        GLog.i(t('FrozenCarpaccio.better'));
         if (hero.HP < hero.HT) {
           hero.HP = Math.min(hero.HP + Math.trunc(hero.HT / 4), hero.HT);
           hero.sprite.burst('healing', 1);
@@ -68,10 +71,7 @@ export class FrozenCarpaccio extends Food {
   }
 
   override info(): string {
-    return (
-      "It's a piece of frozen raw meat. The only way to eat it is " +
-      "by cutting thin slices of it. And this way it's suprisingly good."
-    );
+    return t('FrozenCarpaccio.info');
   }
 
   override price(): number {

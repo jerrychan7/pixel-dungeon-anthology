@@ -8,6 +8,9 @@ import { Invisibility } from '@logic/actors/buffs/Invisibility';
 import { GLog } from '@logic/GLog';
 import { Item } from '@logic/items/Item';
 import { notify } from '@logic/outside';
+import { t } from '@logic/items/quest/i18n';
+
+const NAME = () => t('PhantomFish.name');
 
 const AC_EAT = 'EAT';
 
@@ -17,7 +20,7 @@ const TIME_TO_EAT = 2;
 export class PhantomFish extends Item {
   constructor() {
     super();
-    this.nameValue = 'phantom fish';
+    this.nameText = NAME;
     this.imageValue = ItemSpriteSheet.PHANTOM;
 
     this.unique = true;
@@ -38,7 +41,7 @@ export class PhantomFish extends Item {
       notify({ kind: 'sound', name: Assets.SND_EAT });
       notify({ kind: 'sound', name: Assets.SND_MELD });
 
-      GLog.i('You see your hands turn invisible!');
+      GLog.i(t('PhantomFish.invisible'));
       Buff.affect(hero, Invisibility, Invisibility.DURATION);
 
       hero.spend(TIME_TO_EAT);
@@ -56,9 +59,6 @@ export class PhantomFish extends Item {
   }
 
   override info(): string {
-    return (
-      'You can barely see this tiny translucent fish in the air. ' +
-      'In the water it becomes effectively invisible.'
-    );
+    return t('PhantomFish.info');
   }
 }

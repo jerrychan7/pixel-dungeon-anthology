@@ -4,11 +4,14 @@ import type { Item } from '@logic/items/Item';
 import { ItemSpriteSheet } from '@content/ItemSpriteSheet';
 import { Bag } from '@logic/items/bags/Bag';
 import { Wand } from '@logic/items/wands/Wand';
+import { t } from '@logic/items/bags/i18n';
+
+const NAME = () => t('WandHolster.name');
 
 export class WandHolster extends Bag {
   constructor() {
     super();
-    this.nameValue = 'wand holster';
+    this.nameText = NAME;
     this.imageValue = ItemSpriteSheet.HOLSTER;
 
     this.size = 12;
@@ -51,9 +54,6 @@ export class WandHolster extends Bag {
   }
 
   override info(): string {
-    return (
-      'This slim holder is made of leather of some exotic animal. ' +
-      `It allows to compactly carry up to ${this.size} wands.`
-    );
+    return t('WandHolster.info', { size: this.size });
   }
 }

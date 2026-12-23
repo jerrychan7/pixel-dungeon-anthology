@@ -2,11 +2,14 @@
 
 import { ItemSpriteSheet } from '@content/ItemSpriteSheet';
 import { Item } from '@logic/items/Item';
+import { t } from '@logic/items/quest/i18n';
+
+const NAME = () => t('DriedRose.name');
 
 export class DriedRose extends Item {
   constructor() {
     super();
-    this.nameValue = 'dried rose';
+    this.nameText = NAME;
     this.imageValue = ItemSpriteSheet.ROSE;
 
     this.unique = true;
@@ -21,6 +24,6 @@ export class DriedRose extends Item {
   }
 
   override info(): string {
-    return 'The rose has dried long ago, but it has kept all its petals somehow.';
+    return t('DriedRose.info');
   }
 }

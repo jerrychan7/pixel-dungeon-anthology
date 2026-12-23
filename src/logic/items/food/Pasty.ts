@@ -3,17 +3,20 @@
 import { ItemSpriteSheet } from '@content/ItemSpriteSheet';
 import { Hunger } from '@logic/actors/buffs/Hunger';
 import { Food } from '@logic/items/food/Food';
+import { t } from '@logic/items/food/i18n';
+
+const NAME = () => t('Pasty.name');
 
 export class Pasty extends Food {
   constructor() {
     super();
-    this.nameValue = 'pasty';
+    this.nameText = NAME;
     this.imageValue = ItemSpriteSheet.PASTY;
     this.energy = Hunger.STARVING;
   }
 
   override info(): string {
-    return 'This is authentic Cornish pasty with traditional filling of beef and potato.';
+    return t('Pasty.info');
   }
 
   override price(): number {

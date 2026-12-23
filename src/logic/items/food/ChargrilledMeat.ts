@@ -4,11 +4,14 @@ import { ItemSpriteSheet } from '@content/ItemSpriteSheet';
 import { Hunger } from '@logic/actors/buffs/Hunger';
 import { Food } from '@logic/items/food/Food';
 import type { MysteryMeat } from '@logic/items/food/MysteryMeat';
+import { t } from '@logic/items/food/i18n';
+
+const NAME = () => t('ChargrilledMeat.name');
 
 export class ChargrilledMeat extends Food {
   constructor() {
     super();
-    this.nameValue = 'chargrilled meat';
+    this.nameText = NAME;
     this.imageValue = ItemSpriteSheet.STEAK;
     this.energy = Hunger.STARVING - Hunger.HUNGRY;
   }
@@ -21,7 +24,7 @@ export class ChargrilledMeat extends Food {
   }
 
   override info(): string {
-    return 'It looks like a decent steak.';
+    return t('ChargrilledMeat.info');
   }
 
   override price(): number {

@@ -4,11 +4,14 @@ import type { Item } from '@logic/items/Item';
 import { ItemSpriteSheet } from '@content/ItemSpriteSheet';
 import { Bag } from '@logic/items/bags/Bag';
 import { Key } from '@logic/items/keys/Key';
+import { t } from '@logic/items/bags/i18n';
+
+const NAME = () => t('Keyring.name');
 
 export class Keyring extends Bag {
   constructor() {
     super();
-    this.nameValue = 'key ring';
+    this.nameText = NAME;
     this.imageValue = ItemSpriteSheet.KEYRING;
 
     this.size = 12;
@@ -23,9 +26,6 @@ export class Keyring extends Bag {
   }
 
   override info(): string {
-    return (
-      'This is a copper key ring, that lets you keep all your keys ' +
-      'separately from the rest of your belongings.'
-    );
+    return t('Keyring.info');
   }
 }
