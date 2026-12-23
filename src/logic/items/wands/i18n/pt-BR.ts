@@ -7,11 +7,11 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   Wand: {
-    wood: 'Esta fina varinha de {wood} é quente ao seu toque. Quem sabe o que vai fazer quando usada?',
+    wood: 'Esta fina varinha de {wood} é morna ao toque. Quem sabe o que vai fazer quando usada?',
     damage:
       'Quando esta varinha é usada como uma arma branca, seu dano médio é de {damage} pontos por acerto.',
     weapon: 'Você pode usar esta varinha como uma arma branca.',
-    fizzles: 'sua varinha chiou; ele deve estar sem cargas por enquanto',
+    fizzles: 'sua varinha chiou; ela deve estar sem cargas por enquanto',
     selfTarget: 'Você não consegue mirar em si mesmo!',
     identify: 'Agora você conhece bem este item: {item}.',
     prompt: 'Escolha uma direção para atirar',
@@ -39,8 +39,8 @@ export default {
   },
   WandOfAvalanche: {
     name: 'Varinha de Avalanche',
-    killed: 'Você matou a si mesmo com a Varinha de Avalanche...',
-    info: 'Quando uma descarga desta varinha atinge uma parede(ou qualquer outro obstáculo sólido) provoca uma avalanche de pedras, causando danos e atordoando de todas as criaturas na área afetada.',
+    killed: 'Você matou a si mesmo com sua própria Varinha de Avalanche...',
+    info: 'Quando uma descarga desta varinha atinge uma parede (ou qualquer outro obstáculo sólido) provoca uma avalanche de pedras, causando danos e atordoando todas as criaturas na área afetada.',
   },
   WandOfBlink: {
     name: 'Varinha de Clarão',
@@ -48,20 +48,20 @@ export default {
   },
   WandOfDisintegration: {
     name: 'varinha de desintegração',
-    info: 'Esta varinha emite um feixe de energia destrutiva, que penetra em todas as criaturas no seu caminho. Quanto mais alvos ela atinge, mais dano causará a cada um deles.',
+    info: 'Esta varinha emite um feixe de energia destrutiva, que atravessa todas as criaturas no seu caminho. Quanto mais alvos ela atinge, mais dano causará a cada um deles.',
   },
   WandOfFirebolt: {
     name: 'Varinha de Fogo',
-    killed: 'Você matou a si mesmo com a Varinha de Fogo...',
-    info: 'Esta varinha solta rajadas de fogo mágico. Ela pode incendiar terrenos inflamáveis, e causar danos ou queimar uma criatura.',
+    killed: 'Você matou a si mesmo com sua própria Varinha de Fogo...',
+    info: 'Esta varinha solta rajadas de fogo mágico. Ela incendeia terrenos inflamáveis e causa dano e queimaduras à criatura que atingir.',
   },
   WandOfFlock: {
     baa1: 'Bééé!',
     baa2: 'Béé?',
-    baa3: 'Bééé!',
+    baa3: 'Béé.',
     baa4: 'Béé...',
     name: 'Varinha do Rebanho',
-    info: 'Um movimento desta varinha invoca um rebanho de ovelhas mágicas, criando obstáculos temporariamente impenetráveis.',
+    info: 'Um movimento desta varinha invoca um rebanho de ovelhas mágicas, criando um obstáculo temporário e impenetrável.',
     sheep: 'ovelha',
     sheepInfo:
       'Esta é uma ovelha mágica. O que há de tão mágico sobre ela? Você não pode matá-la. Ela vai ficar lá até que magicamente desapareça, e ficará o tempo todo ruminando com um olhar vazio.',
@@ -72,9 +72,9 @@ export default {
     info: 'Esta varinha evoca arcos mortais de energia elétrica, que causam dano a várias criaturas que estiverem próximas.',
   },
   WandOfMagicMissile: {
-    selectWand: 'Selecione uma varinha para atualizar',
+    selectWand: 'Selecione uma varinha para aprimorar',
     disenchanted:
-      'você desencantou a varinha de míssil mágico e usou a sua essência para atualizar {item}',
+      'você desencantou a varinha de míssil mágico e usou a sua essência para aprimorar {item}',
     name: 'varinha de míssil mágico',
     killed: 'Você se matou com sua própria varinha de míssil mágico...',
     info: 'Esta varinha lança mísseis de pura energia mágica, causando dano moderado a uma criatura alvo.',

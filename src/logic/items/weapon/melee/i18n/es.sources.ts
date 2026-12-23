@@ -102,7 +102,11 @@ export default {
   },
   'Mace.name': ['shattered', 'items.weapon.melee.mace.name'],
   'Mace.info': ['remixed', 'Mace_Info'],
-  'Quarterstaff.name': ['shattered', 'items.weapon.melee.quarterstaff.name'],
+  'Quarterstaff.name': {
+    from: ['shattered', 'items.weapon.melee.quarterstaff.name'],
+    edits: [['lanza larga', 'bastón']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Quarterstaff.info': ['shattered', 'items.weapon.melee.quarterstaff.desc'],
   'ShortSword.selectWeapon': ['remixed', 'ShortSword_Select'],
   'ShortSword.reforged': ['remixed', 'ShortSword_Reforged'],

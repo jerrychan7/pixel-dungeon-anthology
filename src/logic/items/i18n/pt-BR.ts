@@ -14,15 +14,15 @@ export default {
   },
   Amulet: {
     name: 'amuleto de yendor',
-    info: 'O Amuleto de Yendor é o artefato mais poderoso conhecido de origem desconhecida. Diz-se que o amuleto é capaz de cumprir qualquer desejo se a força de vontade do seu dono for forte o suficiente para "convencer" a fazê-lo.',
+    info: 'O Amuleto de Yendor é o artefato mais poderoso conhecido de origem desconhecida. Diz-se que o amuleto é capaz de cumprir qualquer desejo se a força de vontade do seu dono for forte o suficiente para "convencê-lo" a fazer isso.',
   },
   Ankh: {
     name: 'ankh',
     info: 'O antigo símbolo da imortalidade concede uma capacidade de voltar à vida após a morte. Após a ressurreição todos os itens não equipados são perdidos.',
   },
   ArmorKit: {
-    selectArmor: 'Selecione uma armadura para atualizar',
-    upgraded: 'você aplicou o kit armadura para atualizar seu {item}',
+    selectArmor: 'Selecione uma armadura para aprimorar',
+    upgraded: 'você usou o kit armadura para aprimorar este item: {item}',
     name: 'kit armadura',
     info: 'Usando este kit de pequenas ferramentas e materiais qualquer um pode transformar qualquer armadura em uma "Armadura Épica", que irá manter todas as propriedades da armadura original e também irá fornecer ao seu portador uma habilidade especial conforme sua classe. Nenhuma habilidade em costura, trabalho do couro ou de ferraria é necessária.',
   },
@@ -44,7 +44,7 @@ export default {
     info: 'Uma gota de orvalho cristalina.',
   },
   EquipableItem: {
-    unequipCursed: 'Você não pode remover {item} amaldiçoado!',
+    unequipCursed: 'Você não pode remover um item amaldiçoado: {item}!',
   },
   Gold: {
     name: 'ouro',
@@ -60,15 +60,16 @@ export default {
     info: 'Não há muito mel neste pequeno pote, mas há uma abelha dourada ali dentro que não quer deixá-lo.',
   },
   KindOfWeapon: {
-    equipCursed: 'você estremece com a aderencia involuntária reforçando seu {item}',
+    equipCursed:
+      'você estremece quando sua mão se fecha involuntariamente em torno deste item: {item}',
   },
   LloydsBeacon: {
     preventing: 'A forte aura mágica deste lugar impede que você use o Transmissor de Lloyd!',
     creatures:
-      'A aura psíquica de criaturas próximas impedem você de usar o Transmissor de Lloyd neste momento.',
+      'A aura psíquica de criaturas próximas impede você de usar o Transmissor de Lloyd neste momento.',
     set: 'O Transmissor de Lloyd está marcado na sua localização atual, agora você pode retornar aqui a qualquer momento.',
     info: 'O Transmissor de Lloyd é um dispositivo mágico complicado, que lhe permite voltar a um lugar em que você já esteve.',
-    setAt: '\n\nEste transmissor foi marcado em algum lugar no {depth} andar da masmorra.',
+    setAt: '\n\nEste transmissor foi marcado em algum lugar no andar {depth} de Pixel Dungeon.',
     name: 'Transmissor de Lloyd',
   },
   TomeOfMastery: {
@@ -80,18 +81,18 @@ export default {
     maybeLater: 'Talvez mais tarde',
     remasteryName: 'Livro da Nova Maestria',
     name: 'Livro Mestre',
-    info: 'Este livro de couro desgastado é muito grosso, mas você se sente de alguma forma, que você pode descobrir muito, lendo ele. Lembre-se que a leitura deste livro pode exigir algum tempo.',
-    chosen: 'Você escolheu o caminho do {way}!',
+    info: 'Este livro de couro desgastado não é tão grosso, mas de alguma forma você sente que pode aprender muito com ele. Lembre-se de que a leitura deste livro pode exigir algum tempo.',
+    chosen: 'Você escolheu este caminho: {way}!',
   },
   Torch: {
     name: 'tocha',
-    info: 'É um item indispensável no The Demon Halls, que são notórios por sua falta de iluminação ambiente.',
+    info: 'É um item indispensável nos Salões Demoníacos, conhecidos pela péssima iluminação.',
   },
   Weightstone: {
     selectWeapon: 'Escolha uma arma para balancear',
-    fast: 'você balanceou {item} para torná-la mais rápida',
-    accurate: 'você balanceou {item} para torná-la mais precisa',
-    choice: 'Como você gostaria de balancear a {item}?',
+    fast: 'você balanceou este item para torná-lo mais rápido: {item}',
+    accurate: 'você balanceou este item para torná-lo mais preciso: {item}',
+    choice: 'Como você quer balancear este item: {item}?',
     forSpeed: 'Para velocidade',
     forAccuracy: 'Para precisão',
     cancel: 'Não importa',
@@ -105,7 +106,7 @@ export default {
     sellOne: 'Vender 1 por {price}g',
     sellAll: 'Vender tudo por {price}g',
     cancel: 'Deixa pra lá',
-    sold: 'Você vendeu seu {item} por {price}g',
+    sold: 'Você vendeu {item} por {price}g',
     bought: 'Você comprou {item} por {price}g',
     selectItem: 'Selecione um item para vender',
   },

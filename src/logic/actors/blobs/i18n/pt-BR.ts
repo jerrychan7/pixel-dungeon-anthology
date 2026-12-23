@@ -47,6 +47,6 @@ export default {
       'O Poder da mudança irradia a partir da água deste poço. Jogue um item dentro do poço para transformá-lo em outra coisa.',
   },
   Web: {
-    tileDesc: 'Tudo está coberto com uma fina rede aqui.',
+    tileDesc: 'Tudo está coberto por uma teia grossa aqui.',
   },
 } satisfies Translation<typeof en, 'pt-BR'>;

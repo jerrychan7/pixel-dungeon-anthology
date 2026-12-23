@@ -5,7 +5,11 @@ import type { en } from './en';
 
 // own 是没照抄的原因。
 export default {
-  'Plant.info': ['remixed', 'Plant_Info'],
+  'Plant.info': {
+    from: ['remixed', 'Plant_Info'],
+    edits: [['dónde quieres que creza %1$s. %2$s', 'donde quieres que crezca {plant}. {desc}']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Plant.seedOf': ['shattered', 'plants.plant$seed.seed_of'],
   'Dreamweed.name': ['remixed', 'Dreamweed_Name'],
   'Dreamweed.desc': ['remixed', 'Dreamweed_Desc'],

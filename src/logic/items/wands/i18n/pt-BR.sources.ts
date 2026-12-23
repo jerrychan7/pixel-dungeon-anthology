@@ -5,10 +5,18 @@ import type { en } from './en';
 
 // 第三项是取用时去掉的后缀。own 是没照抄的原因。
 export default {
-  'Wand.wood': ['remixed', 'Wand_Wood'],
+  'Wand.wood': {
+    from: ['remixed', 'Wand_Wood'],
+    edits: [['%s é quente ao seu', '{wood} é morna ao']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Wand.damage': ['remixed', 'Wand_Damage'],
   'Wand.weapon': ['remixed', 'Wand_Weapon'],
-  'Wand.fizzles': ['remixed', 'Wand_Fizzles'],
+  'Wand.fizzles': {
+    from: ['remixed', 'Wand_Fizzles'],
+    edits: [['ele', 'ela']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Wand.selfTarget': ['shattered', 'items.wands.wand.self_target'],
   'Wand.identify': {
     own: '自译，未经母语者审校',
@@ -34,26 +42,63 @@ export default {
   'WandOfAmok.nothing': ['remixed', 'WandOfAmok_Info1'],
   'WandOfAmok.info': ['remixed', 'WandOfAmok_Info'],
   'WandOfAvalanche.name': ['remixed', 'WandOfAvalanche_Name'],
-  'WandOfAvalanche.killed': ['remixed', 'WandOfAvalanche_Info1'],
-  'WandOfAvalanche.info': ['remixed', 'WandOfAvalanche_Info'],
+  'WandOfAvalanche.killed': {
+    from: ['remixed', 'WandOfAvalanche_Info1'],
+    edits: [['com a', 'com sua própria']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
+  'WandOfAvalanche.info': {
+    from: ['remixed', 'WandOfAvalanche_Info'],
+    edits: [
+      [
+        'parede(ou qualquer outro obstáculo sólido) provoca uma avalanche de pedras, causando danos e atordoando de',
+        'parede (ou qualquer outro obstáculo sólido) provoca uma avalanche de pedras, causando danos e atordoando',
+      ],
+    ],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'WandOfBlink.name': ['remixed', 'WandOfBlink_Name'],
   'WandOfBlink.info': ['remixed', 'WandOfBlink_Info'],
   'WandOfDisintegration.name': ['shattered', 'items.wands.wandofdisintegration.name'],
-  'WandOfDisintegration.info': ['remixed', 'WandOfDisintegration_Info'],
+  'WandOfDisintegration.info': {
+    from: ['remixed', 'WandOfDisintegration_Info'],
+    edits: [['penetra em', 'atravessa']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'WandOfFirebolt.name': ['remixed', 'WandOfFirebolt_Name'],
-  'WandOfFirebolt.killed': ['remixed', 'WandOfFirebolt_Info1'],
-  'WandOfFirebolt.info': ['remixed', 'WandOfFirebolt_Info'],
+  'WandOfFirebolt.killed': {
+    from: ['remixed', 'WandOfFirebolt_Info1'],
+    edits: [['com a', 'com sua própria']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
+  'WandOfFirebolt.info': {
+    from: ['remixed', 'WandOfFirebolt_Info'],
+    edits: [
+      [
+        'pode incendiar terrenos inflamáveis, e causar danos ou queimar uma criatura.',
+        'incendeia terrenos inflamáveis e causa dano e queimaduras à criatura que atingir.',
+      ],
+    ],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'WandOfFlock.baa1': ['shattered', 'actors.mobs.npcs.sheep.baa!'],
   'WandOfFlock.baa2': ['shattered', 'actors.mobs.npcs.sheep.baa?'],
-  'WandOfFlock.baa3': ['shattered', 'actors.mobs.npcs.sheep.baa!'],
+  'WandOfFlock.baa3': {
+    from: ['shattered', 'actors.mobs.npcs.sheep.baa!'],
+    edits: [['Bééé!', 'Béé.']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'WandOfFlock.baa4': {
     own: '自译，未经母语者审校',
   },
   'WandOfFlock.name': ['remixed', 'WandOfFlock_Name'],
   'WandOfFlock.info': {
     from: ['remixed', 'WandOfFlock_Info'],
-    edits: [['impenetráveis', 'impenetráveis.']],
-    reason: '按术语表、上下文和原版意思改过',
+    edits: [
+      ['impenetráveis', 'impenetráveis.'],
+      ['obstáculos temporariamente impenetráveis.', 'um obstáculo temporário e impenetrável.'],
+    ],
+    reason: '按术语表、上下文和原版意思改过；按术语对照表、对照英文核对意思，改错译、错字和语法',
   },
   'WandOfFlock.sheep': ['shattered', 'actors.mobs.npcs.sheep.name'],
   'WandOfFlock.sheepInfo': {
@@ -64,7 +109,11 @@ export default {
   'WandOfLightning.name': ['shattered', 'items.wands.wandoflightning.name'],
   'WandOfLightning.killed': ['shattered', 'items.wands.wandoflightning.ondeath'],
   'WandOfLightning.info': ['remixed', 'WandOfLightning_Info'],
-  'WandOfMagicMissile.selectWand': ['remixed', 'WandOfMagicMissile_SelectWand'],
+  'WandOfMagicMissile.selectWand': {
+    from: ['remixed', 'WandOfMagicMissile_SelectWand'],
+    edits: [['atualizar', 'aprimorar']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'WandOfMagicMissile.disenchanted': {
     from: ['remixed', 'WandOfMagicMissile_Desinchanted'],
     edits: [
@@ -72,8 +121,10 @@ export default {
         'Varinha de Mísseis Mágicos e usou a sua essência para atualizar %s',
         'varinha de míssil mágico e usou a sua essência para atualizar {item}',
       ],
+      ['atualizar', 'aprimorar'],
     ],
-    reason: '按术语对照表统一，顺带改错字和语法',
+    reason:
+      '按术语对照表统一，顺带改错字和语法；按术语对照表、对照英文核对意思，改错译、错字和语法',
   },
   'WandOfMagicMissile.name': ['shattered', 'items.wands.wandofmagicmissile.name'],
   'WandOfMagicMissile.killed': {

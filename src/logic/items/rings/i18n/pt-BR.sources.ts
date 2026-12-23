@@ -5,20 +5,48 @@ import type { en } from './en';
 
 // 第三项是取用时去掉的后缀。own 是没照抄的原因。
 export default {
-  'Ring.identify': ['remixed', 'Ring_Identify'],
+  'Ring.identify': {
+    from: ['remixed', 'Ring_Identify'],
+    edits: [
+      [
+        'agora você está bastante familiarizado com seu %1$s e pode identificá-lo como %2$s.',
+        'você já conhece bem este item e o identificou: {result}.',
+      ],
+      ['item e', 'item ({item}) e'],
+    ],
+    reason:
+      '按术语对照表、对照英文核对意思，改错译、错字和语法；按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Ring.unequipTitle': {
     own: '自译，未经母语者审校',
   },
   'Ring.unequipMessage': {
     own: '自译，未经母语者审校',
   },
-  'Ring.known': ['shattered', 'items.rings.ring.known'],
-  'Ring.tightens': ['remixed', 'Ring_Info2'],
+  'Ring.known': {
+    from: ['shattered', 'items.rings.ring.known'],
+    edits: [['Isto é um %s', 'Este item é: {item}']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
+  'Ring.tightens': {
+    from: ['remixed', 'Ring_Info2'],
+    edits: [
+      [
+        'Seu %s aperta em torno de seu dedo dolorosamente.',
+        'este anel aperta seu dedo dolorosamente: {item}',
+      ],
+    ],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Ring.broken': {
     own: '自译，未经母语者审校',
   },
   'Ring.unknownName': ['remixed', 'Ring_Name'],
-  'Ring.unknownInfo': ['remixed', 'Ring_Info'],
+  'Ring.unknownInfo': {
+    from: ['remixed', 'Ring_Info'],
+    edits: [['jóia de %s', 'joia de {gem}']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Ring.onFinger': {
     own: '自译，未经母语者审校',
   },
@@ -56,13 +84,25 @@ export default {
   'RingOfEvasion.name': ['shattered', 'items.rings.ringofevasion.name'],
   'RingOfEvasion.info': ['remixed', 'RingOfEvasion_Info'],
   'RingOfHaggler.name': ['remixed', 'RingOfHaggler_Name'],
-  'RingOfHaggler.info': ['remixed', 'RingOfHaggler_Info'],
+  'RingOfHaggler.info': {
+    from: ['remixed', 'RingOfHaggler_Info'],
+    edits: [
+      ['Guild dos Ladrões. Normalmente, eles tem', 'Guilda dos Ladrões. Normalmente, eles têm'],
+      ['Atualizar', 'Aprimorar'],
+    ],
+    reason:
+      '按术语对照表、对照英文核对意思，改错译、错字和语法；按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'RingOfHaste.name': ['shattered', 'items.rings.ringofhaste.name'],
   'RingOfHaste.info': ['remixed', 'RingOfHaste_Info'],
   'RingOfHerbalism.name': ['remixed', 'RingOfHerbalism_Name'],
   'RingOfHerbalism.info': ['remixed', 'RingOfHerbalism_Info'],
   'RingOfMending.name': ['remixed', 'RingOfMending_Name'],
-  'RingOfMending.info': ['remixed', 'RingOfMending_Info'],
+  'RingOfMending.info': {
+    from: ['remixed', 'RingOfMending_Info'],
+    edits: [['degradadas', 'degradados']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'RingOfPower.name': ['remixed', 'RingOfPower_Name'],
   'RingOfPower.info': {
     from: ['remixed', 'RingOfPower_Info'],
@@ -97,5 +137,13 @@ export default {
     reason: '按术语对照表统一，顺带改错字和语法',
   },
   'RingOfThorns.name': ['remixed', 'RingOfThorns_Name'],
-  'RingOfThorns.info': ['remixed', 'RingOfThorns_Info'],
+  'RingOfThorns.info': {
+    from: ['remixed', 'RingOfThorns_Info'],
+    edits: [
+      ['vai se ser', 'será'],
+      ['Atualizar', 'Aprimorar'],
+    ],
+    reason:
+      '按术语对照表、对照英文核对意思，改错译、错字和语法；按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
 } satisfies TranslationSources<typeof en>;

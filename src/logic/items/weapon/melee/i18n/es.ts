@@ -8,10 +8,10 @@ import type { Translation } from '@shared/i18n';
 export default {
   MeleeWeapon: {
     intro: {
-      plain: 'Arma cuerpo a cuerpo de rango {tier}: {name}. ',
-      upgraded: 'Arma cuerpo a cuerpo mejorada de rango {tier}: {name}. ',
-      degraded: 'Arma cuerpo a cuerpo degradada de rango {tier}: {name}. ',
-      broken: 'Arma cuerpo a cuerpo rota de rango {tier}: {name}. ',
+      plain: 'Arma cuerpo a cuerpo de categoría {tier}: {name}. ',
+      upgraded: 'Arma cuerpo a cuerpo mejorada de categoría {tier}: {name}. ',
+      degraded: 'Arma cuerpo a cuerpo degradada de categoría {tier}: {name}. ',
+      broken: 'Arma cuerpo a cuerpo rota de categoría {tier}: {name}. ',
     },
     damage: 'Su daño promedio es de {damage} puntos por golpe ',
     typicalDamage:
@@ -31,11 +31,10 @@ export default {
     balancedAccuracy: 'Fue equilibrada para hacerla más certera. ',
     enchanted: 'Está encantada.',
     encumbered:
-      '\n\nComo no tienes la fuerza necesaria, tu precisión y tu velocidad de ataque disminuyen con este objeto: {name}.',
+      '\n\nTe falta fuerza: atacas con menos precisión y velocidad con esta arma: {name}.',
     strong: '\n\nGracias a tu gran fuerza, tu daño de ataque con {name} ha aumentado.',
-    held: '\n\nTienes en la mano, en guardia: {name}.',
-    heldCursed:
-      '\n\nTienes en la mano, en guardia: {name}. Como pesa sobre ella una maldición, no puedes soltarla.',
+    held: '\n\nEmpuñas esta arma: {name}.',
+    heldCursed: '\n\nEmpuñas esta arma: {name}. Esta arma está maldita y no puedes soltarla.',
     lurking: '\n\nSientes una magia malévola acechando en este objeto: {name}.',
   },
   BattleAxe: {
@@ -63,7 +62,7 @@ export default {
     info: 'El extremo de metal de este arma inflige un daño considerable.',
   },
   Quarterstaff: {
-    name: 'lanza larga',
+    name: 'bastón',
     info: 'Un bastón de madera endurecida, los extremos están reforzadas con hierro.',
   },
   ShortSword: {

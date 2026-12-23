@@ -7,7 +7,7 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   Wand: {
-    wood: 'Esta fina varita de {wood} está caliente al tacto. ¿Quién sabe que hará cuando sea utilizada?',
+    wood: 'Esta fina varita de {wood} está caliente al tacto. ¿Quién sabe qué hará cuando sea utilizada?',
     damage:
       'Cuando esta varita es utilizada como arma cuerpo a cuerpo, su promedio de daño es de {damage} puntos por golpe.',
     weapon: 'Puedes usar esta varita como arma cuerpo a cuerpo.',
@@ -56,9 +56,9 @@ export default {
     info: 'Esta varita desata ráfagas de fuego mágico. Prenderá el terreno inflamable, y hará daño y quemará a las criaturas a las que golpee.',
   },
   WandOfFlock: {
-    baa1: '¡Baa!',
-    baa2: '¿Baa?',
-    baa3: 'Baa.',
+    baa1: '¡Beee!',
+    baa2: '¿Beee?',
+    baa3: 'Beee.',
     baa4: 'Beee...',
     name: 'Varita de Rebaño',
     info: 'Un movimiento de esta varita convoca un rebaño de ovejas mágicas, creando temporalmente un obstáculo impenetrable.',

@@ -12,14 +12,14 @@ export default {
   Blacksmith: {
     name: 'herrero troll',
     gold1:
-      '¡Eh, humano! ¿Quieres ser útil? Coge este pico y extrae algo de _mineral de oro oscuro_ para mi. _15 piezas_ deberían bastar. ¿Qué dices? ¿Qué como voy a pagarte? Serás avaricioso... \n Vale, vale, no tengo dinero, pero puedo forjar algo para ti. Siéntete afortunado, ya que soy el único herrero de por aquí.',
+      '¡Eh, humano! ¿Quieres ser útil? Coge este pico y extrae algo de _mineral de oro oscuro_ para mí. _15 piezas_ deberían bastar. ¿Qué dices? ¿Que cómo voy a pagarte? Serás avaricioso... \n Vale, vale, no tengo dinero, pero puedo forjar algo para ti. Siéntete afortunado, ya que soy el único herrero de por aquí.',
     blood1:
-      '¡Eh, humano! ¿Quieres ser útil? Coge este pico y _mata a un murciélago_ con él. Necesito su sangre en la punta del pico. ¿Qué dices? ¿Qué como voy a pagarte? Serás avaricioso... \nVale, vale, no tengo dinero, pero puedo forjar algo para ti. Siéntete afortunado, ya que soy el único herrero de por aquí.',
-    noPickaxe: '¡Dime que es una broma! ¡¿Dónde esta mi pico?!',
+      '¡Eh, humano! ¿Quieres ser útil? Coge este pico y _mata a un murciélago_ con él. Necesito su sangre en la punta del pico. ¿Qué dices? ¿Que cómo voy a pagarte? Serás avaricioso... \nVale, vale, no tengo dinero, pero puedo forjar algo para ti. Siéntete afortunado, ya que soy el único herrero de por aquí.',
+    noPickaxe: '¡Dime que es una broma! ¡¿Dónde está mi pico?!',
     gold2: 'Mineral de oro oscuro. 15 piezas. En serio, ¿es tan difícil?',
     blood2: 'Te dije que necesitaba la sangre del murciélago en el pico. ¡Venga, venga!',
     completed: 'Oh, has vuelto... Mejor tarde que nunca.',
-    getLost: 'Estoy ocupado. ¡Pierdete!',
+    getLost: 'Estoy ocupado. ¡Piérdete!',
     looksBetter: 'tu {item} parece estar mejor ahora',
     differentItems: 'Selecciona 2 objetos diferentes, ¡no 2 veces el mismo objeto!',
     sameType: '¡Selecciona 2 objetos del mismo tipo!',
@@ -38,7 +38,7 @@ export default {
     rose2: 'Por favor... Ayúdame... _Encuentra la rosa_...',
     rose3:
       '¡Sí! ¡¡¡Sí!!! ¡Por favor dámela! Y podrás coger uno de estos objetos, quizás te sean útiles en tu viaje...',
-    rat1: 'Hola aventurero... Una vez fui como tu, fuerte y seguro... Y ahora estoy muerto... Pero no puedo dejar este lugar... No hasta que tenga mi venganza... Mata a la _rata fétida_ que acabó conmigo...',
+    rat1: 'Hola aventurero... Una vez fui como tú, fuerte y seguro... Y ahora estoy muerto... Pero no puedo dejar este lugar... No hasta que tenga mi venganza... Mata a la _rata fétida_ que acabó conmigo...',
     rat2: 'Por favor... Ayúdame... _Mata a la abominación_...',
     rat3: '¡Sí! Esa horrible criatura está muerta y puedo descansar al fin... Por favor, coge uno de esos objetos, quizá te sean útiles en tu viaje...',
     curse1:
@@ -61,7 +61,7 @@ export default {
       '¿Eres un aventurero? ¡Me encantan los aventureros! Siempre puedes confiar en ellos si quieres matar algo. ¿Tengo razón? Por una recompensa, claro ;)\nEn mi caso quiero acabar con estos _monjes_. Verás, voy a empezar un pequeño negocio aquí, pero esos lunáticos nunca compran nada y espantan a otros clientes. Así que por favor, mata a...digamos _8 de ellos_ y te daré una recompensa.',
     golems2: '¿Cómo vas con tu safari de golems?',
     monks2:
-      '¡Oh, sigues vivo! Ya sabía yo que tu kung-fu era fuerte!  ;) Pero no te olvides de coger esos simbolos de los monjes.',
+      '¡Oh, sigues vivo! Ya sabía yo que tu kung-fu era fuerte!  ;) Pero no te olvides de coger esos símbolos de los monjes.',
     cya: '¡Nos vemos, {hero}!',
     hey: '¡Psst, {hero}!',
     message:
@@ -75,7 +75,7 @@ export default {
   },
   MirrorImage: {
     name: 'reflejo',
-    desc: 'La ilusión se parece a ti, pero es mas pálida y vibra un poco.',
+    desc: 'La ilusión se parece a ti, pero es más pálida y vibra un poco.',
   },
   RatKing: {
     name: 'rey rata',
@@ -94,7 +94,7 @@ export default {
     message:
       '¡Oh, veo que lo has conseguido! Espero que no te haya causado demasiados problemas. Como prometí, puedes escoger una de mis varitas de alta calidad.',
     battle: 'Varita de Batalla',
-    nonBattle: 'Varita no de batalla',
+    nonBattle: 'Varita utilitaria',
     farewell: '¡Buena suerte en tu aventura, {hero}!',
     berry1:
       '¡Oh, qué agradable sorpresa conocer a alguien decente en un sitio así! He venido a buscar un ingrediente raro: una _semilla de Putrebaya_. Como uso magia, puedo defenderme de los monstruos de la zona, pero me pierdo enseguida, es muy embarazoso. ¿Quizá podrías ayudarme? Estaría encantado de pagar tu servicio con una de mis mejores varitas.',

@@ -12,11 +12,19 @@ export default {
     reason: '按术语对照表统一，顺带改错字和语法',
   },
   'DarkGold.name': ['shattered', 'items.quest.darkgold.name'],
-  'DarkGold.info': ['shattered', 'items.quest.darkgold.desc'],
+  'DarkGold.info': {
+    from: ['shattered', 'items.quest.darkgold.desc'],
+    edits: [['na luz do sol,', 'à luz do dia,']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'DriedRose.name': ['shattered', 'items.artifacts.driedrose.name'],
   'DriedRose.info': ['remixed', 'DriedRose_Info'],
   'DwarfToken.name': ['shattered', 'items.quest.dwarftoken.name'],
-  'DwarfToken.info': ['shattered', 'items.quest.dwarftoken.desc_old'],
+  'DwarfToken.info': {
+    from: ['shattered', 'items.quest.dwarftoken.desc_old'],
+    edits: [['joalheria', 'joia']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'PhantomFish.name': {
     own: '自译，未经母语者审校',
   },

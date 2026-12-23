@@ -16,7 +16,7 @@ export default {
     info: 'Os entalhes nesta chave de ferro antiga estão bem desgastados; seu cordão de couro está desgastado pela idade. Que porta poderia abrir?',
   },
   SkeletonKey: {
-    name: 'chave de crânio',
-    info: 'Esta chave parece importante: sua cabeça tem a forma de uma caveira. Provavelmente, ele pode abrir alguma porta importante.',
+    name: 'chave mestra',
+    info: 'Esta chave parece importante: sua cabeça tem a forma de uma caveira. Provavelmente, ela pode abrir alguma porta importante.',
   },
 } satisfies Translation<typeof en, 'pt-BR'>;

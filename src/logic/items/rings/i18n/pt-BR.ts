@@ -7,16 +7,15 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   Ring: {
-    identify:
-      'agora você está bastante familiarizado com seu {item} e pode identificá-lo como {result}.',
+    identify: 'você já conhece bem este item ({item}) e o identificou: {result}.',
     unequipTitle: 'Tirar um anel',
     unequipMessage: 'Você só pode usar dois anéis por vez. Desequipe um dos seus anéis.',
-    known: 'Isto é um {item}',
-    tightens: 'Seu {item} aperta em torno de seu dedo dolorosamente.',
+    known: 'Este item é: {item}',
+    tightens: 'este anel aperta seu dedo dolorosamente: {item}',
     broken: '{item} (se quebrou)',
     unknownName: 'anel de {gem}',
     unknownInfo:
-      'Esta tira de metal é adornada com uma grande jóia de {gem} que brilha na escuridão. Quem sabe o efeito que tem quando usado?',
+      'Esta tira de metal é adornada com uma grande joia de {gem} que brilha na escuridão. Quem sabe o efeito que tem quando usado?',
     onFinger: '{desc}\n\nVocê está com este anel no dedo: {name}.',
     onFingerCursed:
       '{desc}\n\nVocê está com este anel no dedo: {name}. Ele está amaldiçoado e você não consegue tirá-lo.',
@@ -54,7 +53,7 @@ export default {
   },
   RingOfHaggler: {
     name: 'Anel da Barganha',
-    info: 'Na verdade, este anel não fornece qualquer efeito mágico, mas demonstra a comerciantes e vendedores que o dono do anel é um membro da Guild dos Ladrões. Normalmente, eles tem o prazer de dar um desconto em troca de garantia de imunidade temporária. Atualizar este anel não vai dar nenhum bônus adicional.',
+    info: 'Na verdade, este anel não fornece qualquer efeito mágico, mas demonstra a comerciantes e vendedores que o dono do anel é um membro da Guilda dos Ladrões. Normalmente, eles têm o prazer de dar um desconto em troca de garantia de imunidade temporária. Aprimorar este anel não vai dar nenhum bônus adicional.',
   },
   RingOfHaste: {
     name: 'anel da pressa',
@@ -66,7 +65,7 @@ export default {
   },
   RingOfMending: {
     name: 'Anel da Regeneração',
-    info: 'Este anel aumenta propriedades regenerativas do corpo, permitindo que se possa recuperar a vida perdida em um ritmo acelerado. Anéis degradadas vão diminuir ou mesmo interromper sua regeneração natural.',
+    info: 'Este anel aumenta propriedades regenerativas do corpo, permitindo que se possa recuperar a vida perdida em um ritmo acelerado. Anéis degradados vão diminuir ou mesmo interromper sua regeneração natural.',
   },
   RingOfPower: {
     name: 'Anel do Poder',
@@ -82,6 +81,6 @@ export default {
   },
   RingOfThorns: {
     name: 'Anel de Espinhos',
-    info: 'Embora este anel não conjure espinhos reais, um inimigo que atacar você vai se ser ferido por uma fração do dano que ele infligiu. Atualizar este anel não vai dar nenhum bônus adicional.',
+    info: 'Embora este anel não conjure espinhos reais, um inimigo que atacar você será ferido por uma fração do dano que ele infligiu. Aprimorar este anel não vai dar nenhum bônus adicional.',
   },
 } satisfies Translation<typeof en, 'pt-BR'>;

@@ -13,14 +13,22 @@ export default {
   'Toolbar.search': ['shattered', 'actors.hero.hero.search'],
   'Toolbar.examine': ['shattered', 'scenes.gamescene.examine'],
   'Toolbar.inventory': ['shattered', 'windows.wndkeybindings.inventory'],
-  'QuickSlot.selectItem': ['remixed', 'QuickSlot_SelectedItem'],
+  'QuickSlot.selectItem': {
+    from: ['remixed', 'QuickSlot_SelectedItem'],
+    edits: [['QuickSlot', 'atalho']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'QuickSlot.empty': {
     own: '自译，未经母语者审校',
   },
   'AttackIndicator.attack': {
     own: '自译，未经母语者审校',
   },
-  'Banner.gameOver': ['shattered', 'scenes.surfacescene.exit'],
+  'Banner.gameOver': {
+    from: ['shattered', 'scenes.surfacescene.exit'],
+    edits: [['Game Over', 'Fim de Jogo']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Banner.bossSlain': {
     own: '自译，未经母语者审校',
   },

@@ -23,6 +23,14 @@ export default {
   },
   'IronKey.name': ['shattered', 'items.keys.ironkey.name'],
   'IronKey.info': ['shattered', 'items.keys.ironkey.desc'],
-  'SkeletonKey.name': ['shattered', 'items.artifacts.skeletonkey.name'],
-  'SkeletonKey.info': ['remixed', 'SkeletonKey_Info'],
+  'SkeletonKey.name': {
+    from: ['shattered', 'items.artifacts.skeletonkey.name'],
+    edits: [['de crânio', 'mestra']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
+  'SkeletonKey.info': {
+    from: ['remixed', 'SkeletonKey_Info'],
+    edits: [['ele', 'ela']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
 } satisfies TranslationSources<typeof en>;

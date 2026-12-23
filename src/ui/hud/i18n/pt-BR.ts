@@ -14,14 +14,14 @@ export default {
     inventory: 'Inventário',
   },
   QuickSlot: {
-    selectItem: 'Selecione um item para o QuickSlot',
+    selectItem: 'Selecione um item para o atalho',
     empty: 'Atalho vazio',
   },
   AttackIndicator: {
     attack: 'Atacar: {name}',
   },
   Banner: {
-    gameOver: 'Game Over',
+    gameOver: 'Fim de Jogo',
     bossSlain: 'Chefe derrotado',
   },
   BusyIndicator: {

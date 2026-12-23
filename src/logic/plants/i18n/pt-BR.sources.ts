@@ -5,7 +5,16 @@ import type { en } from './en';
 
 // own 是没照抄的原因。
 export default {
-  'Plant.info': ['remixed', 'Plant_Info'],
+  'Plant.info': {
+    from: ['remixed', 'Plant_Info'],
+    edits: [
+      [
+        'a semente de %1$s no lugar que você deseja planta-la. %2$s',
+        'esta semente no lugar onde quer cultivar {plant}. {desc}',
+      ],
+    ],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Plant.seedOf': ['shattered', 'plants.plant$seed.seed_of'],
   'Dreamweed.name': ['remixed', 'Dreamweed_Name'],
   'Dreamweed.desc': {
@@ -31,7 +40,11 @@ export default {
     reason: '按术语对照表统一，顺带改错字和语法',
   },
   'Rotberry.name': ['shattered', 'plants.rotberry.name'],
-  'Rotberry.desc': ['remixed', 'WandMaker_RotberryDesc'],
+  'Rotberry.desc': {
+    from: ['remixed', 'WandMaker_RotberryDesc'],
+    edits: [['Berries deste arbusto tem', 'As frutas deste arbusto têm']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Rotberry.roar': ['remixed', 'WandMaker_RotberryInfo'],
   'Sorrowmoss.name': ['shattered', 'plants.sorrowmoss.name'],
   'Sorrowmoss.desc': ['shattered', 'plants.sorrowmoss.desc'],

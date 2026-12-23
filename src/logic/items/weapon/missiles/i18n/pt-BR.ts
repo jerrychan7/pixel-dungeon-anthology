@@ -27,19 +27,18 @@ export default {
     info: 'Este pedaço comprido de metal tem o peso calculado para manter a ponta sempre à frente enquanto corta o ar.',
   },
   MissileWeapon: {
-    title: 'Arma de Misseis',
+    title: 'Arma de arremesso',
     yes: 'Sim, tenho certeza',
-    no: 'Não, eu mudei de idéia',
+    no: 'Não, eu mudei de ideia',
     sure: 'Você realmente quer equipar isto como uma arma?',
     average: '\n\nA média de dano desta arma é igual a {damage} pontos por acerto. ',
-    encumbered:
-      'Por falta de força, sua precisão e sua velocidade de ataque diminuem com este item: {name}.',
+    encumbered: 'Falta força: você ataca com menos precisão e velocidade com esta arma: {name}.',
     strong: 'Graças à sua força excedente, seu dano de ataque aumenta com este item: {name}.',
-    held: '\n\nVocê mantém o {name} pronto.',
+    held: '\n\nVocê está com esta arma pronta: {name}.',
   },
   Shuriken: {
     name: 'shuriken',
-    info: 'Peças de metal em forma de estrela com lâminas afiadas podem causar danos significativos quando atingem o alvo. Eles podem ser jogados em altas velocidades.',
+    info: 'Peças de metal em forma de estrela com lâminas afiadas podem causar danos significativos quando atingem o alvo. Elas podem ser arremessadas em ritmo muito rápido.',
   },
   Tamahawk: {
     name: 'machadinha',

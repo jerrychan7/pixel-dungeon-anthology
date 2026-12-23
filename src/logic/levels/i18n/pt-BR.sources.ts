@@ -5,7 +5,11 @@ import type { en } from './en';
 
 // 每条取自哪个仓库的哪一条；第三项是取用时去掉的后缀。own 是没照抄的原因。
 export default {
-  'Level.hiddenPlate': ['remixed', 'Level_HiddenPlate'],
+  'Level.hiddenPlate': {
+    from: ['remixed', 'Level_HiddenPlate'],
+    edits: [['click!', 'clique!']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Level.chasmName': ['shattered', 'levels.level.chasm_name'],
   'Level.floorName': ['shattered', 'levels.level.floor_name'],
   'Level.grassName': ['shattered', 'levels.level.grass_name'],
@@ -32,7 +36,11 @@ export default {
     own: '按译名表（remixed:Level_TileToxicTrap）',
   },
   'Level.fireTrapName': ['remixed', 'Level_TileFireTrap'],
-  'Level.paralyticTrapName': ['remixed', 'Level_TileParalyticTrap'],
+  'Level.paralyticTrapName': {
+    from: ['remixed', 'Level_TileParalyticTrap'],
+    edits: [['Armadílha', 'Armadilha']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Level.poisonTrapName': {
     own: '按译名表（remixed:Level_TilePoisonTrap）',
   },
@@ -40,7 +48,11 @@ export default {
     own: '按译名表（remixed:Level_TileAlarmTrap）',
   },
   'Level.lightningTrapName': ['remixed', 'LightningTrap_Name'],
-  'Level.grippingTrapName': ['shattered', 'levels.traps.grippingtrap.name'],
+  'Level.grippingTrapName': {
+    from: ['shattered', 'levels.traps.grippingtrap.name'],
+    edits: [['armadilha', 'Armadilha']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Level.summoningTrapName': {
     own: '按译名表（remixed:Level_TileSummoningTrap）',
   },
@@ -73,26 +85,58 @@ export default {
   },
   'SewerBossLevel.waterName': ['shattered', 'levels.sewerlevel.water_name'],
   'SewerBossLevel.emptyDecoDesc': ['shattered', 'levels.sewerlevel.empty_deco_desc'],
-  'PrisonLevel.waterName': ['shattered', 'levels.prisonlevel.water_name'],
+  'PrisonLevel.waterName': {
+    from: ['shattered', 'levels.prisonlevel.water_name'],
+    edits: [['fria escura', 'escura e fria']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'PrisonLevel.emptyDecoDesc': ['shattered', 'levels.prisonlevel.empty_deco_desc'],
   'PrisonLevel.bookshelfDesc': ['shattered', 'levels.prisonlevel.bookshelf_desc'],
-  'PrisonBossLevel.waterName': ['shattered', 'levels.prisonlevel.water_name'],
+  'PrisonBossLevel.waterName': {
+    from: ['shattered', 'levels.prisonlevel.water_name'],
+    edits: [['fria escura', 'escura e fria']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'PrisonBossLevel.emptyDecoDesc': ['shattered', 'levels.prisonlevel.empty_deco_desc'],
-  'CavesLevel.grassName': ['shattered', 'levels.caveslevel.grass_name'],
-  'CavesLevel.highGrassName': ['shattered', 'levels.caveslevel.high_grass_name'],
+  'CavesLevel.grassName': {
+    from: ['shattered', 'levels.caveslevel.grass_name'],
+    edits: [['fluorecente', 'fluorescente']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
+  'CavesLevel.highGrassName': {
+    from: ['shattered', 'levels.caveslevel.high_grass_name'],
+    edits: [['fluorecentes.', 'fluorescentes']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'CavesLevel.waterName': ['shattered', 'levels.caveslevel.water_name'],
   'CavesLevel.entranceDesc': ['shattered', 'levels.caveslevel.entrance_desc'],
   'CavesLevel.exitDesc': ['shattered', 'levels.caveslevel.exit_desc'],
   'CavesLevel.highGrassDesc': ['shattered', 'levels.caveslevel.high_grass_desc'],
-  'CavesLevel.wallDecoDesc': ['shattered', 'levels.caveslevel.wall_deco_desc'],
+  'CavesLevel.wallDecoDesc': {
+    from: ['shattered', 'levels.caveslevel.wall_deco_desc'],
+    edits: [['Um mineral está', 'Há um veio de algum minério']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'CavesLevel.bookshelfDesc': ['shattered', 'levels.caveslevel.bookshelf_desc'],
-  'CavesBossLevel.grassName': ['shattered', 'levels.caveslevel.grass_name'],
-  'CavesBossLevel.highGrassName': ['shattered', 'levels.caveslevel.high_grass_name'],
+  'CavesBossLevel.grassName': {
+    from: ['shattered', 'levels.caveslevel.grass_name'],
+    edits: [['fluorecente', 'fluorescente']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
+  'CavesBossLevel.highGrassName': {
+    from: ['shattered', 'levels.caveslevel.high_grass_name'],
+    edits: [['fluorecentes.', 'fluorescentes']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'CavesBossLevel.waterName': ['shattered', 'levels.caveslevel.water_name'],
   'CavesBossLevel.entranceDesc': ['shattered', 'levels.caveslevel.entrance_desc'],
   'CavesBossLevel.exitDesc': ['shattered', 'levels.caveslevel.exit_desc'],
   'CavesBossLevel.highGrassDesc': ['shattered', 'levels.caveslevel.high_grass_desc'],
-  'CavesBossLevel.wallDecoDesc': ['shattered', 'levels.caveslevel.wall_deco_desc'],
+  'CavesBossLevel.wallDecoDesc': {
+    from: ['shattered', 'levels.caveslevel.wall_deco_desc'],
+    edits: [['Um mineral está', 'Há um veio de algum minério']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'CityLevel.waterName': ['shattered', 'levels.citylevel.water_name'],
   'CityLevel.highGrassName': ['shattered', 'levels.citylevel.high_grass_name'],
   'CityLevel.entranceDesc': ['shattered', 'levels.citylevel.entrance_desc'],
@@ -102,8 +146,12 @@ export default {
   'CityLevel.statueDesc': ['shattered', 'levels.citylevel.statue_desc'],
   'CityLevel.bookshelfDesc': {
     from: ['shattered', 'levels.citylevel.bookshelf_desc'],
-    edits: [['estante.', 'estante de livros.']],
-    reason: '按术语对照表统一，顺带改错字和语法',
+    edits: [
+      ['estante.', 'estante de livros.'],
+      ['estante de livros.', 'estante.'],
+    ],
+    reason:
+      '按术语对照表统一，顺带改错字和语法；按术语对照表、对照英文核对意思，改错译、错字和语法',
   },
   'CityBossLevel.waterName': ['shattered', 'levels.citylevel.water_name'],
   'CityBossLevel.highGrassName': ['shattered', 'levels.citylevel.high_grass_name'],
@@ -114,8 +162,12 @@ export default {
   'CityBossLevel.statueDesc': ['shattered', 'levels.citylevel.statue_desc'],
   'CityBossLevel.bookshelfDesc': {
     from: ['shattered', 'levels.citylevel.bookshelf_desc'],
-    edits: [['estante.', 'estante de livros.']],
-    reason: '按术语对照表统一，顺带改错字和语法',
+    edits: [
+      ['estante.', 'estante de livros.'],
+      ['estante de livros.', 'estante.'],
+    ],
+    reason:
+      '按术语对照表统一，顺带改错字和语法；按术语对照表、对照英文核对意思，改错译、错字和语法',
   },
   'LastShopLevel.waterName': ['shattered', 'levels.citylevel.water_name'],
   'LastShopLevel.highGrassName': ['shattered', 'levels.citylevel.high_grass_name'],
@@ -123,7 +175,7 @@ export default {
     own: '自译，未经母语者审校',
   },
   'LastShopLevel.exitDesc': {
-    own: '取自 remixed 的 LastShopLevel_TileDescExit，去掉仓库译文首尾的空格',
+    own: '自译，未经母语者审校',
   },
   'LastShopLevel.decoDesc': {
     own: '取自 remixed 的 LastShopLevel_TileDescDeco，去掉仓库译文首尾的空格',
@@ -135,19 +187,39 @@ export default {
   'HallsLevel.grassName': ['shattered', 'levels.hallslevel.grass_name'],
   'HallsLevel.highGrassName': ['shattered', 'levels.hallslevel.high_grass_name'],
   'HallsLevel.statueName': ['shattered', 'levels.hallslevel.statue_name'],
-  'HallsLevel.waterDesc': ['shattered', 'levels.hallslevel.water_desc'],
-  'HallsLevel.statueDesc': ['shattered', 'levels.hallslevel.statue_desc'],
+  'HallsLevel.waterDesc': {
+    from: ['shattered', 'levels.hallslevel.water_desc'],
+    edits: [['frio', 'fria']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
+  'HallsLevel.statueDesc': {
+    from: ['shattered', 'levels.hallslevel.statue_desc'],
+    edits: [['reais de humanos. Ótimo.', 'humanoides de verdade. Impressionante.']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'HallsLevel.bookshelfDesc': {
     from: ['shattered', 'levels.hallslevel.bookshelf_desc'],
-    edits: [['estante.', 'estante de livros.']],
-    reason: '按术语对照表统一，顺带改错字和语法',
+    edits: [
+      ['estante.', 'estante de livros.'],
+      ['estante de livros.', 'estante.'],
+    ],
+    reason:
+      '按术语对照表统一，顺带改错字和语法；按术语对照表、对照英文核对意思，改错译、错字和语法',
   },
   'HallsBossLevel.waterName': ['shattered', 'levels.hallslevel.water_name'],
   'HallsBossLevel.grassName': ['shattered', 'levels.hallslevel.grass_name'],
   'HallsBossLevel.highGrassName': ['shattered', 'levels.hallslevel.high_grass_name'],
   'HallsBossLevel.statueName': ['shattered', 'levels.hallslevel.statue_name'],
-  'HallsBossLevel.waterDesc': ['shattered', 'levels.hallslevel.water_desc'],
-  'HallsBossLevel.statueDesc': ['shattered', 'levels.hallslevel.statue_desc'],
+  'HallsBossLevel.waterDesc': {
+    from: ['shattered', 'levels.hallslevel.water_desc'],
+    edits: [['frio', 'fria']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
+  'HallsBossLevel.statueDesc': {
+    from: ['shattered', 'levels.hallslevel.statue_desc'],
+    edits: [['reais de humanos. Ótimo.', 'humanoides de verdade. Impressionante.']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'LastLevel.waterName': {
     from: ['shattered', 'levels.hallslevel.water_name'],
     reason: '取自 remixed 的 LastLevel_TileWater，去掉仓库译文首尾的空格',
@@ -162,6 +234,6 @@ export default {
     own: '取自 remixed 的 LastLevel_TileDescWater，去掉仓库译文首尾的空格',
   },
   'LastLevel.statueDesc': {
-    own: '取自 remixed 的 LastLevel_TileDescStatue，去掉仓库译文首尾的空格',
+    own: '自译，未经母语者审校',
   },
 } satisfies TranslationSources<typeof en>;

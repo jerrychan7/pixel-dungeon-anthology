@@ -9,10 +9,26 @@ export default {
   'Badge.monstersSlain2': ['remixed', 'Badges_MonsterSlain2'],
   'Badge.monstersSlain3': ['remixed', 'Badges_MonsterSlain3'],
   'Badge.monstersSlain4': ['remixed', 'Badges_MonsterSlain4'],
-  'Badge.goldCollected1': ['remixed', 'Badges_GoldColleted1'],
-  'Badge.goldCollected2': ['remixed', 'Badges_GoldColleted2'],
-  'Badge.goldCollected3': ['remixed', 'Badges_GoldColleted3'],
-  'Badge.goldCollected4': ['remixed', 'Badges_GoldColleted4'],
+  'Badge.goldCollected1': {
+    from: ['remixed', 'Badges_GoldColleted1'],
+    edits: [['ouro coletado', 'moedas de ouro coletadas']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
+  'Badge.goldCollected2': {
+    from: ['remixed', 'Badges_GoldColleted2'],
+    edits: [['ouro coletado', 'moedas de ouro coletadas']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
+  'Badge.goldCollected3': {
+    from: ['remixed', 'Badges_GoldColleted3'],
+    edits: [['ouro coletado', 'moedas de ouro coletadas']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
+  'Badge.goldCollected4': {
+    from: ['remixed', 'Badges_GoldColleted4'],
+    edits: [['ouro coletado', 'moedas de ouro coletadas']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Badge.levelReached1': {
     from: ['remixed', 'Badges_LevelReached1'],
     edits: [['Level 6 conquistado', 'Nível 6 alcançado']],
@@ -50,7 +66,11 @@ export default {
   'Badge.deathFromGlyph': {
     own: '自译，未经母语者审校',
   },
-  'Badge.deathFromFalling': ['remixed', 'Badges_DeathFalling'],
+  'Badge.deathFromFalling': {
+    from: ['remixed', 'Badges_DeathFalling'],
+    edits: [['Queda.', 'Queda']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Badge.yasd': {
     from: ['remixed', 'Badges_Yasd'],
     edits: [['amp;', '']],
@@ -80,14 +100,46 @@ export default {
   'Badge.strengthAttained2': ['remixed', 'Badges_StrengthAttained2'],
   'Badge.strengthAttained3': ['remixed', 'Badges_StrengthAttained3'],
   'Badge.strengthAttained4': ['remixed', 'Badges_StrengthAttained4'],
-  'Badge.foodEaten1': ['remixed', 'Badges_FoodEaten1'],
-  'Badge.foodEaten2': ['remixed', 'Badges_FoodEaten2'],
-  'Badge.foodEaten3': ['remixed', 'Badges_FoodEaten3'],
-  'Badge.foodEaten4': ['remixed', 'Badges_FoodEaten4'],
-  'Badge.itemLevel1': ['remixed', 'Badges_ItemLvl1'],
-  'Badge.itemLevel2': ['remixed', 'Badges_ItemLvl2'],
-  'Badge.itemLevel3': ['remixed', 'Badges_ItemLvl3'],
-  'Badge.itemLevel4': ['remixed', 'Badges_ItemLvl4'],
+  'Badge.foodEaten1': {
+    from: ['remixed', 'Badges_FoodEaten1'],
+    edits: [['comidos', 'consumidos']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
+  'Badge.foodEaten2': {
+    from: ['remixed', 'Badges_FoodEaten2'],
+    edits: [['comidos', 'consumidos']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
+  'Badge.foodEaten3': {
+    from: ['remixed', 'Badges_FoodEaten3'],
+    edits: [['comidos', 'consumidos']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
+  'Badge.foodEaten4': {
+    from: ['remixed', 'Badges_FoodEaten4'],
+    edits: [['comidos', 'consumidos']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
+  'Badge.itemLevel1': {
+    from: ['remixed', 'Badges_ItemLvl1'],
+    edits: [['Level', 'nível']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
+  'Badge.itemLevel2': {
+    from: ['remixed', 'Badges_ItemLvl2'],
+    edits: [['Level', 'nível']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
+  'Badge.itemLevel3': {
+    from: ['remixed', 'Badges_ItemLvl3'],
+    edits: [['Level', 'nível']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
+  'Badge.itemLevel4': {
+    from: ['remixed', 'Badges_ItemLvl4'],
+    edits: [['Level', 'nível']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Badge.rare': ['remixed', 'Badges_RareAll'],
   'Badge.victory': ['remixed', 'Badges_Victory'],
   'Badge.victoryAllClasses': {
@@ -96,10 +148,26 @@ export default {
   'Badge.masteryCombo': {
     own: '自译，未经母语者审校',
   },
-  'Badge.potionsCooked1': ['remixed', 'Badges_PotionsCooked1'],
-  'Badge.potionsCooked2': ['remixed', 'Badges_PotionsCooked2'],
-  'Badge.potionsCooked3': ['remixed', 'Badges_PotionsCooked3'],
-  'Badge.potionsCooked4': ['remixed', 'Badges_PotionsCooked4'],
+  'Badge.potionsCooked1': {
+    from: ['remixed', 'Badges_PotionsCooked1'],
+    edits: [['realizadas', 'preparadas']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
+  'Badge.potionsCooked2': {
+    from: ['remixed', 'Badges_PotionsCooked2'],
+    edits: [['realizadas', 'preparadas']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
+  'Badge.potionsCooked3': {
+    from: ['remixed', 'Badges_PotionsCooked3'],
+    edits: [['realizadas', 'preparadas']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
+  'Badge.potionsCooked4': {
+    from: ['remixed', 'Badges_PotionsCooked4'],
+    edits: [['realizadas', 'preparadas']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Badge.noMonstersSlain': {
     from: ['remixed', 'Badges_NoMonsterSlain'],
     edits: [
@@ -107,7 +175,11 @@ export default {
     ],
     reason: '按术语对照表统一，顺带改错字和语法',
   },
-  'Badge.grimWeapon': ['remixed', 'Badges_GrimWepon'],
+  'Badge.grimWeapon': {
+    from: ['remixed', 'Badges_GrimWepon'],
+    edits: [['Grim', 'mortal']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Badge.piranhas': ['remixed', 'Badges_Piranhas'],
   'Badge.nightHunter': {
     own: '自译，未经母语者审校',
@@ -137,13 +209,21 @@ export default {
   'ResultDescriptions.bomb': {
     own: '自译，未经母语者审校',
   },
-  'ResultDescriptions.trap': ['remixed', 'ResultDescriptions_Trap'],
+  'ResultDescriptions.trap': {
+    from: ['remixed', 'ResultDescriptions_Trap'],
+    edits: [['descarga de %1$s no nível %2$d', 'uma descarga de {trap} no nível {depth}']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'ResultDescriptions.burning': ['remixed', 'ResultDescriptions_Burning'],
   'ResultDescriptions.hunger': ['remixed', 'ResultDescriptions_Hunger'],
   'ResultDescriptions.poison': ['remixed', 'ResultDescriptions_Poison'],
   'ResultDescriptions.gas': ['remixed', 'ResultDescriptions_Gas'],
   'ResultDescriptions.bleeding': ['remixed', 'ResultDescriptions_Bleeding'],
-  'ResultDescriptions.ooze': ['remixed', 'ResultDescriptions_Ooze'],
+  'ResultDescriptions.ooze': {
+    from: ['remixed', 'ResultDescriptions_Ooze'],
+    edits: [['Morreu com lodo tóxico no nível %d', 'Morto por muco cáustico no nível {depth}']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'ResultDescriptions.fall': ['remixed', 'ResultDescriptions_Fall'],
   'ResultDescriptions.win': ['shattered', 'rankings$record.won'],
   'ResultDescriptions.viscosity': {
@@ -151,16 +231,37 @@ export default {
   },
   'WndStory.sewers': {
     from: ['remixed', 'WndStory_Sewers'],
-    edits: [['magia negra', 'magia maligna']],
-    reason: '按术语表、上下文和原版意思改过',
+    edits: [
+      ['magia negra', 'magia maligna'],
+      ['perigosos.', 'tão perigosos.'],
+    ],
+    reason: '按术语表、上下文和原版意思改过；按术语对照表、对照英文核对意思，改错译、错字和语法',
   },
-  'WndStory.prison': ['remixed', 'WndStory_Prision'],
+  'WndStory.prison': {
+    from: ['remixed', 'WndStory_Prision'],
+    edits: [
+      [
+        'idéia muito inteligente já que era praticamente impossível fugir. Mas logo veio a Peste Negra, deixando os prisioneiros e guardas Loucos. No final, a prisão foi abandonada, apesar de alguns presos ficaram',
+        'ideia muito inteligente, já que era realmente muito difícil fugir deste lugar. Mas logo um miasma sombrio começou a subir das profundezas, enlouquecendo prisioneiros e guardas. No fim, a prisão foi abandonada, embora alguns condenados tenham sido deixados',
+      ],
+    ],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'WndStory.caves': {
     own: '自译，未经母语者审校',
   },
   'WndStory.metropolis': {
     own: '自译，未经母语者审校',
   },
-  'WndStory.halls': ['remixed', 'WndStory_Halls'],
+  'WndStory.halls': {
+    from: ['remixed', 'WndStory_Halls'],
+    edits: [
+      [
+        'de Metropolis. Após a vitória cara da guerra com os antigos deuses, os anões estavam muito fracos para eliminá-los dos demônios restantes. Aos poucos, os demônios aumentaram seu controle sobre esse lugar e agora é chamado Demon Halls. Muitos poucos aventureiros já desceram até aqui...',
+        'da Metrópole. Depois da custosa vitória na guerra contra o antigo deus, os anões estavam enfraquecidos demais para expulsar os demônios restantes. Aos poucos, os demônios apertaram seu domínio sobre este lugar, que agora é chamado de Salões Demoníacos. Pouquíssimos aventureiros já desceram tão fundo...',
+      ],
+    ],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'IntroScene.text': ['remixed', 'IntroScene_Txt'],
 } satisfies TranslationSources<typeof en>;

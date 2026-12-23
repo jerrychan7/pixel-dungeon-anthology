@@ -61,7 +61,11 @@ export default {
   'Eye.deathgaze': ['remixed', 'Eye_Kill'],
   'FetidRat.name': ['shattered', 'actors.mobs.fetidrat.name'],
   'FetidRat.defenseVerb': ['remixed', 'Bat_Defense'],
-  'FetidRat.desc': ['remixed', 'FetidRat_Desc'],
+  'FetidRat.desc': {
+    from: ['remixed', 'FetidRat_Desc'],
+    edits: [['mas', 'más']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Gnoll.name': ['shattered', 'actors.mobs.gnoll.name'],
   'Gnoll.desc': {
     from: ['shattered', 'actors.mobs.gnoll.desc'],
@@ -174,10 +178,15 @@ export default {
     reason: '去掉仓库译文首尾的空格',
   },
   'Skeleton.explosion': ['shattered', 'actors.mobs.skeleton.explo_kill'],
-  'Spinner.name': ['shattered', 'actors.mobs.spinner.name'],
+  'Spinner.name': {
+    from: ['shattered', 'actors.mobs.spinner.name'],
+    edits: [['rueda cuevas', 'araña de cueva']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Spinner.desc': {
     from: ['remixed', 'Spinner_Desc'],
-    reason: '去掉仓库译文首尾的空格',
+    edits: [['victima,', 'víctima,']],
+    reason: '去掉仓库译文首尾的空格；按术语对照表、对照英文核对意思，改错译、错字和语法',
   },
   'Statue.name': ['shattered', 'actors.mobs.statue.name'],
   'Statue.desc': ['remixed', 'Statue_Desc'],

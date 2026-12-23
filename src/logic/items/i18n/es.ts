@@ -7,7 +7,7 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   Item: {
-    packFull: 'Tu mochila esta demasiado llena para {item}',
+    packFull: 'Tu mochila está demasiado llena para {item}',
     throwPrompt: 'Elige la dirección para lanzar',
     broken: 'Por el uso frecuente se ha roto un objeto tuyo: {item}.',
     goingToBreak: 'Por el uso frecuente, pronto se romperá un objeto tuyo: {item}.',
@@ -37,14 +37,14 @@ export default {
     full: '¡El frasco de rocío está lleno!',
     empty: '¡El frasco de rocío está vacío!',
     name: 'frasco de rocío',
-    info: 'Puedes guardar rocío en este tarro para beberlo después. Si el frasco está lleno, cuando estés a punto de morir, consumirás todo el rocío automaticamente.',
+    info: 'Puedes guardar rocío en este tarro para beberlo después. Si el frasco está lleno, cuando estés a punto de morir, consumirás todo el rocío automáticamente.',
   },
   Dewdrop: {
     name: 'gota de rocío',
     info: 'Una gota de rocío cristalina.',
   },
   EquipableItem: {
-    unequipCursed: '¡No puedes quitarte {item} maldito!',
+    unequipCursed: '¡No puedes quitarte un objeto maldito: {item}!',
   },
   Gold: {
     name: 'oro',
@@ -89,8 +89,8 @@ export default {
   },
   Weightstone: {
     selectWeapon: 'Escoge un arma para equilibrar',
-    fast: 'Equilibraste tu {item} para hacerla mas rápida',
-    accurate: 'Equilibraste tu {item} para hacerla mas certera',
+    fast: 'Equilibraste tu {item} para hacerla más rápida',
+    accurate: 'Equilibraste tu {item} para hacerla más certera',
     choice: '¿Qué te gustaría equilibrar de tu {item}?',
     forSpeed: 'Velocidad',
     forAccuracy: 'Puntería',

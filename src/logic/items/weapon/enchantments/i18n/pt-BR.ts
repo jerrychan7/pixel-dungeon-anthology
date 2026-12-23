@@ -13,7 +13,7 @@ export default {
     name: '{item} flamejante',
   },
   Horror: {
-    name: '{item} eldritch',
+    name: '{item} sobrenatural',
   },
   Instability: {
     name: '{item} instável',
@@ -25,7 +25,7 @@ export default {
     name: '{item} da sorte',
   },
   Paralysis: {
-    name: '{item} do Atordoamento',
+    name: '{item} do atordoamento',
   },
   Poison: {
     name: '{item} pestilente',

@@ -9,8 +9,14 @@ export default {
     from: ['remixed', 'Weapon_Identify'],
     edits: [
       ['%1$s e pode indentificá-la como %2$s.', '{item} e pode identificá-la como {result}.'],
+      [
+        'Você agora está bastante familiarizado com sua {item} e pode identificá-la como',
+        'você já conhece bem este item e o identificou:',
+      ],
+      ['item e', 'item ({item}) e'],
     ],
-    reason: '按术语对照表统一，顺带改错字和语法',
+    reason:
+      '按术语对照表统一，顺带改错字和语法；按术语对照表、对照英文核对意思，改错译、错字和语法；按术语对照表、对照英文核对意思，改错译、错字和语法',
   },
   'Weapon.incompatible': ['shattered', 'items.weapon.weapon.incompatible'],
   'Weapon.broken': {

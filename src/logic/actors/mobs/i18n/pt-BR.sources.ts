@@ -5,7 +5,11 @@ import type { en } from './en';
 
 // own 是没照抄的原因。
 export default {
-  'Mob.died': ['shattered', 'actors.mobs.mob.died'],
+  'Mob.died': {
+    from: ['shattered', 'actors.mobs.mob.died'],
+    edits: [['morrer a', 'morrer à']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Mob.description': ['remixed', 'Mob_Desc'],
   'Mob.yell': {
     own: '自译，未经母语者审校',
@@ -17,13 +21,26 @@ export default {
   'Wandering.status': ['remixed', 'Mob_StaWanderingStatus'],
   'Hunting.status': ['remixed', 'Mob_StaHuntingStatus'],
   'Fleeing.status': ['remixed', 'Mob_StaFleeingStatus'],
-  'Passive.status': ['remixed', 'Mob_StaPassiveStatus'],
+  'Passive.status': {
+    from: ['remixed', 'Mob_StaPassiveStatus'],
+    edits: [['%s é', '{name} está']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Acidic.name': ['shattered', 'actors.mobs.acidic.name'],
   'Albino.name': ['shattered', 'actors.mobs.albino.name'],
   'Bandit.name': ['shattered', 'actors.mobs.bandit.name'],
   'Bat.name': ['shattered', 'actors.mobs.bat.name'],
   'Bat.defenseVerb': ['remixed', 'Bat_Defense'],
-  'Bat.desc': ['remixed', 'Bat_Desc'],
+  'Bat.desc': {
+    from: ['remixed', 'Bat_Desc'],
+    edits: [
+      [
+        'habitantes vivos e tenazes de cavernas podem derrotar adversários muito maiores, repondo a sua vida a cada ataque bem sucedido.',
+        'ágeis e tenazes habitantes das cúpulas das cavernas podem derrotar adversários muito maiores, recuperando vida a cada ataque bem-sucedido.',
+      ],
+    ],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Brute.name': ['shattered', 'actors.mobs.brute.name'],
   'Brute.desc': ['remixed', 'Brute_Desc'],
   'Brute.enraged': ['remixed', 'Brute_Enraged'],
@@ -38,7 +55,11 @@ export default {
     own: '自译，未经母语者审校',
   },
   'DM300.name': ['shattered', 'actors.mobs.dm300.name'],
-  'DM300.desc': ['remixed', 'DM300_Desc'],
+  'DM300.desc': {
+    from: ['remixed', 'DM300_Desc'],
+    edits: [['foram', 'eram']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'DM300.otherName': {
     own: '自译，未经母语者审校',
   },
@@ -60,10 +81,23 @@ export default {
   },
   'Eye.name': ['shattered', 'actors.mobs.eye.name'],
   'Eye.desc': ['remixed', 'Eye_Desc'],
-  'Eye.deathgaze': ['remixed', 'Eye_Kill'],
+  'Eye.deathgaze': {
+    from: ['remixed', 'Eye_Kill'],
+    edits: [['Olhar da Morte de %s', 'O Olhar da Morte de {name}']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'FetidRat.name': ['shattered', 'actors.mobs.fetidrat.name'],
   'FetidRat.defenseVerb': ['remixed', 'Bat_Defense'],
-  'FetidRat.desc': ['remixed', 'FetidRat_Desc'],
+  'FetidRat.desc': {
+    from: ['remixed', 'FetidRat_Desc'],
+    edits: [
+      [
+        'O rato marsupial é muito maior que um normal. É cercado por uma nuvem poluída.',
+        'Este rato marsupial é muito maior que um normal. Ele está cercado por uma nuvem fétida.',
+      ],
+    ],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Gnoll.name': ['shattered', 'actors.mobs.gnoll.name'],
   'Gnoll.desc': {
     from: ['shattered', 'actors.mobs.gnoll.desc'],
@@ -79,7 +113,16 @@ export default {
     own: '自译，未经母语者审校',
   },
   'Golem.defenseVerb': ['shattered', 'actors.mobs.golem.def_verb'],
-  'Golem.desc': ['remixed', 'Golem_Desc'],
+  'Golem.desc': {
+    from: ['remixed', 'Golem_Desc'],
+    edits: [
+      [
+        'uma "alma" dos órgãos mecânicos dos golems, que se acreditava ser mais controlável de todas.',
+        'a "alma" dos corpos mecânicos dos golems, que se acreditava serem os mais controláveis de todos.',
+      ],
+    ],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Goo.name': ['shattered', 'actors.mobs.goo.name'],
   'Goo.desc': {
     from: ['remixed', 'Goo_Desc'],
@@ -101,8 +144,11 @@ export default {
   'King.defenseVerb': ['shattered', 'actors.mobs.monk.parried'],
   'King.desc': {
     from: ['remixed', 'King_Desc'],
-    edits: [['zumbis', 'mortos-vivos']],
-    reason: '按术语表、上下文和原版意思改过',
+    edits: [
+      ['zumbis', 'mortos-vivos'],
+      ['para', 'a'],
+    ],
+    reason: '按术语表、上下文和原版意思改过；按术语对照表、对照英文核对意思，改错译、错字和语法',
   },
   'King.otherName': {
     own: '自译，未经母语者审校',
@@ -112,17 +158,39 @@ export default {
   'King.howDare': ['remixed', 'King_Info3'],
   'Undead.name': ['remixed', 'Undead_Name'],
   'Undead.defenseVerb': ['shattered', 'actors.mobs.npcs.blacksmith.def_verb'],
-  'Undead.desc': ['remixed', 'Undead_Desc'],
+  'Undead.desc': {
+    from: ['remixed', 'Undead_Desc'],
+    edits: [
+      [
+        'zumbi, aumentados pela vontade do rei dos anões, eram membros de sua corte. Eles aparecem como esqueletos com uma quantidade impressionante de cabelo em sua face.',
+        'mortos-vivos, erguidos pela vontade do rei dos anões, eram membros de sua corte. Eles aparecem como esqueletos com uma quantidade impressionante de pelos no rosto.',
+      ],
+    ],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Mimic.name': ['shattered', 'actors.mobs.mimic.name'],
   'Mimic.desc': {
     own: '自译，未经母语者审校',
   },
   'Monk.name': ['shattered', 'actors.mobs.monk.name'],
   'Monk.defenseVerb': ['shattered', 'actors.mobs.monk.parried'],
-  'Monk.desc': ['remixed', 'Monk_Desc'],
+  'Monk.desc': {
+    from: ['remixed', 'Monk_Desc'],
+    edits: [
+      [
+        'fanáticos, que se dedicaram a proteger segredos de suas cidades de todos os estrangeiros. Eles não usam nenhum tipo de armadura ou armas, contando apenas com a arte de combate corpo-a-corpo.',
+        'fanáticos que se dedicaram a proteger os segredos de sua cidade de todos os forasteiros. Eles não usam armaduras nem armas, contando apenas com a arte do combate corpo a corpo.',
+      ],
+    ],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Monk.disarm': ['remixed', 'Monk_Disarm'],
   'Piranha.name': ['shattered', 'actors.mobs.piranha.name'],
-  'Piranha.desc': ['remixed', 'Piranha_Desc'],
+  'Piranha.desc': {
+    from: ['remixed', 'Piranha_Desc'],
+    edits: [['cofres do', 'câmaras de']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Rat.name': ['shattered', 'actors.mobs.rat.name'],
   'Rat.desc': {
     from: ['remixed', 'Rat_Desc'],
@@ -135,7 +203,16 @@ export default {
     reason: '按术语对照表统一，顺带改错字和语法',
   },
   'Scorpio.name': ['shattered', 'actors.mobs.scorpio.name'],
-  'Scorpio.desc': ['remixed', 'Scorpio_Desc'],
+  'Scorpio.desc': {
+    from: ['remixed', 'Scorpio_Desc'],
+    edits: [
+      [
+        'o combate de perto, disparando pontas serrilhadas de longas distâncias.',
+        'a todo custo o combate de perto, disparando de longe espinhos serrilhados que aleijam.',
+      ],
+    ],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Senior.name': ['shattered', 'actors.mobs.senior.name'],
   'Shaman.name': ['shattered', 'actors.mobs.shaman.name'],
   'Shaman.desc': {
@@ -160,9 +237,27 @@ export default {
   },
   'Skeleton.explosion': ['shattered', 'actors.mobs.skeleton.explo_kill'],
   'Spinner.name': ['shattered', 'actors.mobs.spinner.name'],
-  'Spinner.desc': ['remixed', 'Spinner_Desc'],
+  'Spinner.desc': {
+    from: ['remixed', 'Spinner_Desc'],
+    edits: [
+      [
+        'na distância, enquanto a sua vítima fica presa na teia de aranha excretado e morre lentamente',
+        'à distância enquanto a vítima, presa na teia expelida pela aranha, morre lentamente por causa',
+      ],
+    ],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Statue.name': ['shattered', 'actors.mobs.statue.name'],
-  'Statue.desc': ['remixed', 'Statue_Desc'],
+  'Statue.desc': {
+    from: ['remixed', 'Statue_Desc'],
+    edits: [
+      [
+        'apenas uma outra estátua feia deste calabouço, mas os seus olhos vermelhos podem ser vistos à distância. Enquanto a estátua em si é feita de pedra, o _%s_ que está empunhando parece bem',
+        'só mais uma estátua feia deste calabouço, mas seus olhos vermelhos brilhantes a denunciam. Embora a estátua em si seja de pedra, a arma que ela empunha, _{weapon}_, parece',
+      ],
+    ],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Succubus.name': ['shattered', 'actors.mobs.succubus.name'],
   'Succubus.desc': ['remixed', 'Succubus_Desc'],
   'Swarm.name': ['shattered', 'actors.mobs.swarm.name'],
@@ -178,7 +273,11 @@ export default {
     reason: '按术语对照表统一，顺带改错字和语法',
   },
   'Tengu.name': ['shattered', 'actors.mobs.tengu.name'],
-  'Tengu.desc': ['remixed', 'Tengu_Desc'],
+  'Tengu.desc': {
+    from: ['remixed', 'Tengu_Desc'],
+    edits: [['por', 'pelo']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Tengu.otherName': {
     own: '自译，未经母语者审校',
   },
@@ -190,29 +289,60 @@ export default {
     edits: [
       ['masmorra sempre foram um esconderijo para', 'masmorra sempre foram um esconderijo para'],
       ['poderiam manter', 'conseguiram manter'],
+      [
+        'de luz do dia. Há muito tempo, esses ladrões loucos e bandidos se esqueceram',
+        'da luz do dia. Há muito tempo, esses ladrões loucos e bandidos se esqueceram de',
+      ],
     ],
-    reason: '按术语表、上下文和原版意思改过',
+    reason: '按术语表、上下文和原版意思改过；按术语对照表、对照英文核对意思，改错译、错字和语法',
   },
   'Thief.stole': ['remixed', 'Thief_Stole'],
-  'Thief.carries': ['remixed', 'Thief_Carries'],
+  'Thief.carries': {
+    from: ['remixed', 'Thief_Carries'],
+    edits: [
+      [
+        '%1$s é portador de _%2$s_. Roubado obviamente...',
+        '{name} está carregando _{item}_. Roubado, obviamente.',
+      ],
+    ],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Warlock.name': ['shattered', 'actors.mobs.warlock.name'],
   'Warlock.desc': {
     from: ['remixed', 'Warlock_Desc'],
     edits: [
       ['mágicos chegaram', 'os bruxos chegaram'],
       ['logo mudou', 'logo mudaram'],
+      ['elementar,', 'elemental,'],
     ],
-    reason: '按术语表、上下文和原版意思改过',
+    reason: '按术语表、上下文和原版意思改过；按术语对照表、对照英文核对意思，改错译、错字和语法',
   },
-  'Warlock.shadowBolt': ['remixed', 'Warlock_Killed'],
+  'Warlock.shadowBolt': {
+    from: ['remixed', 'Warlock_Killed'],
+    edits: [['Raio das sobras de %s', 'O raio das sombras de {name}']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Wraith.name': ['shattered', 'actors.mobs.wraith.name'],
   'Wraith.defenseVerb': ['remixed', 'Wraith_Defense'],
-  'Wraith.desc': ['shattered', 'actors.mobs.wraith.desc'],
+  'Wraith.desc': {
+    from: ['shattered', 'actors.mobs.wraith.desc'],
+    edits: [['atingi-los', 'atingi-lo']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Yog.name': ['remixed', 'Yog_Name'],
   'Yog.otherName': {
     own: '自译，未经母语者审校',
   },
-  'Yog.desc': ['remixed', 'Yog_Desc'],
+  'Yog.desc': {
+    from: ['remixed', 'Yog_Desc'],
+    edits: [
+      [
+        'quase venceram a guerra contra o seu exército de demônios, mas foram incapazes de matar o próprio deus. Em vez disso, eles então o aprisionaram nos salões abaixo sua cidade, acreditando ser fraco demais para subir outra vez.',
+        'mal conseguiram vencer a guerra contra o seu exército de demônios, mas foram incapazes de matar o próprio deus. Em vez disso, eles então o aprisionaram nos salões abaixo de sua cidade, acreditando ser fraco demais para se erguer novamente.',
+      ],
+    ],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Yog.hope': ['remixed', 'Yog_Info2'],
   'RottingFist.name': ['shattered', 'actors.mobs.yogfist$rottingfist.name'],
   'BurningFist.name': ['shattered', 'actors.mobs.yogfist$burningfist.name'],

@@ -18,7 +18,9 @@ export default {
   'ActionLabel.light': ['shattered', 'items.torch.ac_light'],
   'ActionLabel.spectralBlades': {
     from: ['remixed', 'HuntressArmor_ACSpecial'],
-    reason: '更高次序仓库里同一句英文用在别的东西上，不套用',
+    edits: [['SPECTRO DE BLADES', 'LÂMINAS ESPECTRAIS']],
+    reason:
+      '更高次序仓库里同一句英文用在别的东西上，不套用；按术语对照表、对照英文核对意思，改错译、错字和语法',
   },
   'ActionLabel.moltenEarth': ['remixed', 'MageArmor_ACSpecial'],
   'ActionLabel.smokeBomb': {
@@ -27,7 +29,9 @@ export default {
   },
   'ActionLabel.heroicLeap': {
     from: ['remixed', 'WarriorArmor_ACSpecial'],
-    reason: '更高次序仓库里同一句英文用在别的东西上，不套用',
+    edits: [['HERÓICO', 'HEROICO']],
+    reason:
+      '更高次序仓库里同一句英文用在别的东西上，不套用；按术语对照表、对照英文核对意思，改错译、错字和语法',
   },
   'ActionLabel.open': ['remixed', 'Bag_ACOpen'],
   'ActionLabel.eat': ['shattered', 'items.food.food.ac_eat'],

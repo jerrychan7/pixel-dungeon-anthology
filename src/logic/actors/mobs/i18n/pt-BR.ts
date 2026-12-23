@@ -6,7 +6,7 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   Mob: {
-    died: 'Você ouve algo morrer a distância.',
+    died: 'Você ouve algo morrer à distância.',
     description: 'A descrição real está chegando em breve!',
     yell: '{name}: "{line}" ',
     exp: '{exp}EXP',
@@ -24,7 +24,7 @@ export default {
     status: '{name} está fugindo',
   },
   Passive: {
-    status: '{name} é passivo',
+    status: '{name} está passivo',
   },
   Acidic: {
     name: 'escorpião ácido',
@@ -38,7 +38,7 @@ export default {
   Bat: {
     name: 'Morcego Vampiro',
     defenseVerb: 'evitou',
-    desc: 'Estes habitantes vivos e tenazes de cavernas podem derrotar adversários muito maiores, repondo a sua vida a cada ataque bem sucedido.',
+    desc: 'Estes ágeis e tenazes habitantes das cúpulas das cavernas podem derrotar adversários muito maiores, recuperando vida a cada ataque bem-sucedido.',
   },
   Brute: {
     name: 'Gnoll Bruto',
@@ -57,7 +57,7 @@ export default {
   },
   DM300: {
     name: 'DM-300',
-    desc: 'Esta máquina foi criada pelos anões há vários séculos. Mais tarde, os anões começaram a substituir as máquinas por golems, elementais e até mesmo demônios. Eventualmente, isso levou sua civilização ao declínio. O DM-300 e máquinas semelhantes foram normalmente utilizados para a construção e mineração e, em alguns casos, para a defesa da cidade.',
+    desc: 'Esta máquina foi criada pelos anões há vários séculos. Mais tarde, os anões começaram a substituir as máquinas por golems, elementais e até mesmo demônios. Eventualmente, isso levou sua civilização ao declínio. O DM-300 e máquinas semelhantes eram normalmente utilizados para a construção e mineração e, em alguns casos, para a defesa da cidade.',
     otherName: 'DM-350',
     repairs: 'DM-300 está se consertando!',
     missionFailed: 'Missão falhou. Desligando.',
@@ -70,12 +70,12 @@ export default {
   Eye: {
     name: 'Olho Demoníaco',
     desc: 'Um dos outros nomes deste demônio é "esfera de ódio", porque quando vê um inimigo, ele usa seu Olhar da Morte de forma imprudente, muitas vezes ignorando seus aliados e ferindo-os.',
-    deathgaze: 'Olhar da Morte de {name} matou você...',
+    deathgaze: 'O Olhar da Morte de {name} matou você...',
   },
   FetidRat: {
     name: 'Rato fétido',
     defenseVerb: 'evitou',
-    desc: 'O rato marsupial é muito maior que um normal. É cercado por uma nuvem poluída.',
+    desc: 'Este rato marsupial é muito maior que um normal. Ele está cercado por uma nuvem fétida.',
   },
   Gnoll: {
     name: 'Gnoll explorador',
@@ -84,7 +84,7 @@ export default {
   Golem: {
     name: 'golem',
     defenseVerb: 'bloqueou',
-    desc: 'Os Anões tentaram combinar seu conhecimento mecânico com o poder de elementais. Eles usaram espíritos da terra, como uma "alma" dos órgãos mecânicos dos golems, que se acreditava ser mais controlável de todas. Apesar disso, o menor erro no ritual poderia causar um surto.',
+    desc: 'Os Anões tentaram combinar seu conhecimento mecânico com o poder de elementais. Eles usaram espíritos da terra, como a "alma" dos corpos mecânicos dos golems, que se acreditava serem os mais controláveis de todos. Apesar disso, o menor erro no ritual poderia causar um surto.',
   },
   Goo: {
     name: 'Goo',
@@ -97,7 +97,7 @@ export default {
   King: {
     name: 'Rei dos Anões',
     defenseVerb: 'bloqueou',
-    desc: 'O último rei dos anões era conhecido por sua profunda compreensão dos processos de vida e morte. Ele convenceu os membros de sua corte para participar de um ritual, que deveria ter lhes concedido juventude eterna. No final, ele foi o único que conseguiu... E um exército de mortos-vivos como um bônus.',
+    desc: 'O último rei dos anões era conhecido por sua profunda compreensão dos processos de vida e morte. Ele convenceu os membros de sua corte a participar de um ritual, que deveria ter lhes concedido juventude eterna. No final, ele foi o único que conseguiu... E um exército de mortos-vivos como um bônus.',
     otherName: 'Rei dos Anões morto-vivo',
     cannotKill: 'Você não pode me matar, {hero}... eu sou... imortal...',
     arise: 'Levantem-se, escravos!',
@@ -106,7 +106,7 @@ export default {
   Undead: {
     name: 'anão morto-vivo',
     defenseVerb: 'bloqueou',
-    desc: 'Estes anões zumbi, aumentados pela vontade do rei dos anões, eram membros de sua corte. Eles aparecem como esqueletos com uma quantidade impressionante de cabelo em sua face.',
+    desc: 'Estes anões mortos-vivos, erguidos pela vontade do rei dos anões, eram membros de sua corte. Eles aparecem como esqueletos com uma quantidade impressionante de pelos no rosto.',
   },
   Mimic: {
     name: 'mímico',
@@ -115,12 +115,12 @@ export default {
   Monk: {
     name: 'monge anão',
     defenseVerb: 'bloqueou',
-    desc: 'Estes monges são fanáticos, que se dedicaram a proteger segredos de suas cidades de todos os estrangeiros. Eles não usam nenhum tipo de armadura ou armas, contando apenas com a arte de combate corpo-a-corpo.',
+    desc: 'Estes monges são fanáticos que se dedicaram a proteger os segredos de sua cidade de todos os forasteiros. Eles não usam armaduras nem armas, contando apenas com a arte do combate corpo a corpo.',
     disarm: '{name} derrubou {weapon} de suas mãos!',
   },
   Piranha: {
     name: 'piranha gigante',
-    desc: 'Estes peixes carnívoros não são habitantes naturais de poços subterrâneos. Eles foram criados especificamente para proteger cofres do tesouro alagadas.',
+    desc: 'Estes peixes carnívoros não são habitantes naturais de poços subterrâneos. Eles foram criados especificamente para proteger câmaras de tesouro alagadas.',
   },
   Rat: {
     name: 'rato marsupial',
@@ -128,7 +128,7 @@ export default {
   },
   Scorpio: {
     name: 'escorpião',
-    desc: 'Estas enormes criaturas demoníacas parecidas com aracnídeos evitam o combate de perto, disparando pontas serrilhadas de longas distâncias.',
+    desc: 'Estas enormes criaturas demoníacas parecidas com aracnídeos evitam a todo custo o combate de perto, disparando de longe espinhos serrilhados que aleijam.',
   },
   Senior: {
     name: 'monge sênior',
@@ -150,11 +150,11 @@ export default {
   },
   Spinner: {
     name: 'aranha da caverna',
-    desc: 'Estas aranhas de caverna de pelos esverdeados tentam evitar o combate direto, preferindo esperar na distância, enquanto a sua vítima fica presa na teia de aranha excretado e morre lentamente de sua mordida venenosa.',
+    desc: 'Estas aranhas de caverna de pelos esverdeados tentam evitar o combate direto, preferindo esperar à distância enquanto a vítima, presa na teia expelida pela aranha, morre lentamente por causa de sua mordida venenosa.',
   },
   Statue: {
     name: 'estátua animada',
-    desc: 'Você poderia pensar que é apenas uma outra estátua feia deste calabouço, mas os seus olhos vermelhos podem ser vistos à distância. Enquanto a estátua em si é feita de pedra, o _{weapon}_ que está empunhando parece bem real.',
+    desc: 'Você poderia pensar que é só mais uma estátua feia deste calabouço, mas seus olhos vermelhos brilhantes a denunciam. Embora a estátua em si seja de pedra, a arma que ela empunha, _{weapon}_, parece real.',
   },
   Succubus: {
     name: 'súcubo',
@@ -167,31 +167,31 @@ export default {
   },
   Tengu: {
     name: 'Tengu',
-    desc: 'Tengu são membros de um clã antigo de assassinos, que também é chamado de Tengu. Esses assassinos são conhecidos por uso extensivo de shuriken e armadilhas.',
+    desc: 'Tengu são membros de um clã antigo de assassinos, que também é chamado de Tengu. Esses assassinos são conhecidos pelo uso extensivo de shuriken e armadilhas.',
     otherName: 'lembrança de Tengu',
     freeAtLast: 'Finalmente livre...',
     gotcha: 'Peguei você, {hero}!',
   },
   Thief: {
     name: 'ladrão louco',
-    desc: 'Níveis mais profundos da masmorra sempre foram um esconderijo para todos os tipos de criminosos. Nem todos eles conseguiram manter uma mente clara durante os longos períodos longe de luz do dia. Há muito tempo, esses ladrões loucos e bandidos se esqueceram quem são e por que eles roubam.',
+    desc: 'Níveis mais profundos da masmorra sempre foram um esconderijo para todos os tipos de criminosos. Nem todos eles conseguiram manter uma mente clara durante os longos períodos longe da luz do dia. Há muito tempo, esses ladrões loucos e bandidos se esqueceram de quem são e por que eles roubam.',
     stole: '{name} roubou {item} de você!',
-    carries: '\n\n{name} é portador de _{item}_. Roubado obviamente...',
+    carries: '\n\n{name} está carregando _{item}_. Roubado, obviamente.',
   },
   Warlock: {
     name: 'anão bruxo',
-    desc: 'Quando os interesses dos anões passaram da engenharia para as artes arcanas, os bruxos chegaram ao poder na cidade. Eles começaram com magia elementar, mas logo mudaram para demonologia e necromancia.',
-    shadowBolt: 'Raio das sobras de {name} matou você...',
+    desc: 'Quando os interesses dos anões passaram da engenharia para as artes arcanas, os bruxos chegaram ao poder na cidade. Eles começaram com magia elemental, mas logo mudaram para demonologia e necromancia.',
+    shadowBolt: 'O raio das sombras de {name} matou você...',
   },
   Wraith: {
     name: 'espectro',
     defenseVerb: 'evitou',
-    desc: 'Um espectro é um espírito vingativo de um pecador, cujo túmulo foi perturbado. Sendo uma entidade etérea, é muito difícil atingi-los com uma arma comum.',
+    desc: 'Um espectro é um espírito vingativo de um pecador, cujo túmulo foi perturbado. Sendo uma entidade etérea, é muito difícil atingi-lo com uma arma comum.',
   },
   Yog: {
     name: 'Yog-Dzewa',
     otherName: 'eco de Yog-Dzewa',
-    desc: 'Yog-Dzewa é um Deus Antigo, uma poderosa entidade do Reino do Caos. Um século atrás, os anões antigos quase venceram a guerra contra o seu exército de demônios, mas foram incapazes de matar o próprio deus. Em vez disso, eles então o aprisionaram nos salões abaixo sua cidade, acreditando ser fraco demais para subir outra vez.',
+    desc: 'Yog-Dzewa é um Deus Antigo, uma poderosa entidade do Reino do Caos. Um século atrás, os anões antigos mal conseguiram vencer a guerra contra o seu exército de demônios, mas foram incapazes de matar o próprio deus. Em vez disso, eles então o aprisionaram nos salões abaixo de sua cidade, acreditando ser fraco demais para se erguer novamente.',
     hope: 'A esperança é uma ilusão...',
   },
   RottingFist: {

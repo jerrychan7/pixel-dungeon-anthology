@@ -21,7 +21,16 @@ export default {
     own: '自译，未经母语者审校',
   },
   'Ring.unknownName': ['remixed', 'Ring_Name'],
-  'Ring.unknownInfo': ['remixed', 'Ring_Info'],
+  'Ring.unknownInfo': {
+    from: ['remixed', 'Ring_Info'],
+    edits: [
+      [
+        '%s que brilla en la oscuridad. ¿Quién sabe que',
+        '{gem} que brilla en la oscuridad. ¿Quién sabe qué',
+      ],
+    ],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Ring.onFinger': {
     own: '自译，未经母语者审校',
   },
@@ -58,7 +67,11 @@ export default {
   'RingOfHaggler.name': ['remixed', 'RingOfHaggler_Name'],
   'RingOfHaggler.info': ['remixed', 'RingOfHaggler_Info'],
   'RingOfHaste.name': ['shattered', 'items.rings.ringofhaste.name'],
-  'RingOfHaste.info': ['remixed', 'RingOfHaste_Info'],
+  'RingOfHaste.info': {
+    from: ['remixed', 'RingOfHaste_Info'],
+    edits: [['mas', 'más']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'RingOfHerbalism.name': ['remixed', 'RingOfHerbalism_Name'],
   'RingOfHerbalism.info': ['remixed', 'RingOfHerbalism_Info'],
   'RingOfMending.name': ['remixed', 'RingOfMending_Name'],

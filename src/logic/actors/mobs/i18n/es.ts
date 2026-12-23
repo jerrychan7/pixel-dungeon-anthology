@@ -75,7 +75,7 @@ export default {
   FetidRat: {
     name: 'rata fétida',
     defenseVerb: 'esquivado',
-    desc: 'Esta rata marsupial es mucho mas grande que otras. Está rodeada por una nube fétida.',
+    desc: 'Esta rata marsupial es mucho más grande que otras. Está rodeada por una nube fétida.',
   },
   Gnoll: {
     name: 'gnoll explorador',
@@ -149,8 +149,8 @@ export default {
     explosion: 'Fuiste asesinado por la explosión de huesos...',
   },
   Spinner: {
-    name: 'rueda cuevas',
-    desc: 'Estas arañas verdes y peludas intentan evitar el combate directo, prefiriendo esperar en la distancia mientras su victima, enredada en su telaraña, muere lentamente por el veneno de su mordisco.',
+    name: 'araña de cueva',
+    desc: 'Estas arañas verdes y peludas intentan evitar el combate directo, prefiriendo esperar en la distancia mientras su víctima, enredada en su telaraña, muere lentamente por el veneno de su mordisco.',
   },
   Statue: {
     name: 'estatua animada',

@@ -16,7 +16,7 @@ export default {
     death: 'Você sangrou até a morte...',
   },
   Blindness: {
-    name: 'cegado',
+    name: 'cego',
   },
   Burning: {
     burnsUp: '{item} queimou!',

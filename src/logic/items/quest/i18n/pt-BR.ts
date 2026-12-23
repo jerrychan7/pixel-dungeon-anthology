@@ -12,7 +12,7 @@ export default {
   },
   DarkGold: {
     name: 'minério de ouro escuro',
-    info: 'Este metal não é chamado de escuro por causa de sua cor (que não é diferente de ouro normal), mas porque ele derrete na luz do sol, tornando-o inútil na superfície.',
+    info: 'Este metal não é chamado de escuro por causa de sua cor (que não é diferente de ouro normal), mas porque ele derrete à luz do dia, tornando-o inútil na superfície.',
   },
   DriedRose: {
     name: 'rosa murcha',
@@ -20,7 +20,7 @@ export default {
   },
   DwarfToken: {
     name: 'insígnia do anão',
-    info: 'Muitos anões e algumas de suas criações maiores carregam estas pequenas peças de metal de propósito desconhecido. Talvez sejam algum tipo de joalheria ou um documento de identificação. Anões são um povo estranho.',
+    info: 'Muitos anões e algumas de suas criações maiores carregam estas pequenas peças de metal de propósito desconhecido. Talvez sejam algum tipo de joia ou um documento de identificação. Anões são um povo estranho.',
   },
   PhantomFish: {
     name: 'peixe fantasma',

@@ -104,13 +104,13 @@ export default {
     prison:
       'Hace muchos años se construyó una prisión subterránea aquí, para los criminales más peligrosos. Entonces parecía una buena idea, porque era bastante difícil escapar de ahí. Pero pronto, unos vapores oscuros empezaron ha ascender de las profundidades, enloqueciendo a guardias y prisioneros. Al final la prisión fue abandonada, pero algunos convictos quedaron atrapados aquí.',
     caves:
-      'Las cuevas que se extienden bajo la prisión abandonada están escasamente pobladas. Están demasiado profundas para ser explotadas por la ciudad, y tienen muy pocos minerales para interesarle a los enanos. En el pasado había un puesto comercial en algún lugar de esta ruta entre ambos pueblos, pero ha sucumbido desde el declive de la metrópolis de los enanos. Ahora, solo los omnipresentes gnolls y animales subterráneos viven por aquí.',
+      'Las cuevas que se extienden bajo la prisión abandonada están escasamente pobladas. Están demasiado profundas para ser explotadas por la ciudad, y tienen muy pocos minerales para interesar a los enanos. En el pasado había un puesto comercial en algún lugar de esta ruta entre ambos pueblos, pero ha sucumbido desde el declive de la metrópolis de los enanos. Ahora, solo los omnipresentes gnolls y animales subterráneos viven por aquí.',
     metropolis:
       'La metrópolis de los enanos fue en otro tiempo la mayor de las ciudades-estado enanas. En su apogeo, el ejército mecanizado de los enanos logró repeler la invasión del viejo dios y su ejército demoníaco. Pero se dice que los guerreros que han regresado han traído consigo semillas de corrupción, y que esa victoria fue el inicio del fin para este reino subterráneo.',
     halls:
       'En el pasado estos niveles fueron la periferia de la Metrópolis. Después de la victoria en la guerra contra el viejo dios, los enanos estaban demasiado debilitados para librarse de los demonios que quedaron. Poco a poco los demonios han ganado presencia en este lugar, y ahora se le conoce como Pasillos Demoníacos.\n\nMuy pocos aventureros han descendido tan lejos...',
   },
   IntroScene: {
-    text: 'Muchos héroes de todo tipo se han aventurado en la mazmorra antes que tu. Algunos de ellos han vuelto con tesoros y artefactos mágicos, pero de la mayoría no se ha vuelto a saber nada. Pero ninguno ha logrado recuperar el Amuleto de Yendor, él cual dicen que se encuentra escondido en las profundidades de la Mazmorra.\n\nCrees que estás listo para este desafío, pero aún más importante, sientes que la fortuna te sonríe. ¡Hora de empezar tu aventura!',
+    text: 'Muchos héroes de todo tipo se han aventurado en la mazmorra antes que tú. Algunos de ellos han vuelto con tesoros y artefactos mágicos, pero de la mayoría no se ha vuelto a saber nada. Pero ninguno ha logrado recuperar el Amuleto de Yendor, el cual dicen que se encuentra escondido en las profundidades de la Mazmorra.\n\nCrees que estás listo para este desafío, pero aún más importante, sientes que la fortuna te sonríe. ¡Hora de empezar tu aventura!',
   },
 } satisfies Translation<typeof en, 'es'>;

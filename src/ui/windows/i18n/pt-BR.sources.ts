@@ -98,19 +98,31 @@ export default {
   'WndRanking.foodEaten': ['shattered', 'windows.wndranking$statstab.food'],
   'WndRanking.potionsCooked': ['remixed', 'WndRanking_StaAlchemy'],
   'WndRanking.ankhsUsed': ['remixed', 'WndRanking_StaAnkhs'],
-  'WndRanking.error': ['shattered', 'windows.wndranking.error'],
+  'WndRanking.error': {
+    from: ['shattered', 'windows.wndranking.error'],
+    edits: [['é', 'foi']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'WndSettings.label': ['shattered', 'scenes.titlescene.settings'],
   'WndSettings.zoomOut': {
     own: '自译，未经母语者审校',
   },
-  'WndSettings.defaultZoom': ['remixed', 'WndSettings_ZoomDef'],
+  'WndSettings.defaultZoom': {
+    from: ['remixed', 'WndSettings_ZoomDef'],
+    edits: [['Default', 'padrão']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'WndSettings.zoomIn': {
     own: '自译，未经母语者审校',
   },
   'WndSettings.scaleUp': ['remixed', 'WndSettings_ScaleUp'],
   'WndSettings.immersive': ['remixed', 'WndSettings_Immersive'],
   'WndSettings.brightness': ['shattered', 'windows.wndsettings$displaytab.brightness'],
-  'WndSettings.quickslot': ['remixed', 'WndSettings_SecondQuickslot'],
+  'WndSettings.quickslot': {
+    from: ['remixed', 'WndSettings_SecondQuickslot'],
+    edits: [['Slot Rápido', 'atalho']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'WndSettings.music': ['remixed', 'WndSettings_Music'],
   'WndSettings.sound': ['remixed', 'WndSettings_Sound'],
 } satisfies TranslationSources<typeof en>;

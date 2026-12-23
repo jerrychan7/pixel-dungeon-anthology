@@ -19,13 +19,27 @@ export default {
     edits: [
       ['é o mais poderoso artefato conhecido', 'é o artefato mais poderoso conhecido'],
       ['é forte o suficiente', 'for forte o suficiente'],
+      ['"convencer" a fazê-lo.', '"convencê-lo" a fazer isso.'],
     ],
-    reason: '按术语表、上下文和原版意思改过',
+    reason: '按术语表、上下文和原版意思改过；按术语对照表、对照英文核对意思，改错译、错字和语法',
   },
   'Ankh.name': ['shattered', 'items.ankh.name'],
   'Ankh.info': ['remixed', 'Ankh_Info'],
-  'ArmorKit.selectArmor': ['remixed', 'ArmorKit_SelectArmor'],
-  'ArmorKit.upgraded': ['remixed', 'ArmorKit_Upgraded'],
+  'ArmorKit.selectArmor': {
+    from: ['remixed', 'ArmorKit_SelectArmor'],
+    edits: [['atualizar', 'aprimorar']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
+  'ArmorKit.upgraded': {
+    from: ['remixed', 'ArmorKit_Upgraded'],
+    edits: [
+      [
+        'aplicou o kit armadura para atualizar seu %s',
+        'usou o kit armadura para aprimorar este item: {item}',
+      ],
+    ],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'ArmorKit.name': ['remixed', 'ArmorKit_Name'],
   'ArmorKit.info': {
     from: ['remixed', 'ArmorKit_Info'],
@@ -54,7 +68,11 @@ export default {
     edits: [['cristalina.', 'de orvalho cristalina.']],
     reason: '按术语对照表统一，顺带改错字和语法',
   },
-  'EquipableItem.unequipCursed': ['remixed', 'EquipableItem_Unequip'],
+  'EquipableItem.unequipCursed': {
+    from: ['remixed', 'EquipableItem_Unequip'],
+    edits: [['%s amaldiçoado!', 'um item amaldiçoado: {item}!']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Gold.name': ['shattered', 'items.gold.name'],
   'Gold.collect': ['remixed', 'Gold_Collect'],
   'Gold.pile': {
@@ -72,9 +90,22 @@ export default {
   'Honeypot.info': {
     own: '自译，未经母语者审校',
   },
-  'KindOfWeapon.equipCursed': ['remixed', 'KindOfWeapon_EquipCursed'],
+  'KindOfWeapon.equipCursed': {
+    from: ['remixed', 'KindOfWeapon_EquipCursed'],
+    edits: [
+      [
+        'com a aderencia involuntária reforçando seu %s',
+        'quando sua mão se fecha involuntariamente em torno deste item: {item}',
+      ],
+    ],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'LloydsBeacon.preventing': ['shattered', 'items.artifacts.lloydsbeacon.preventing'],
-  'LloydsBeacon.creatures': ['shattered', 'items.artifacts.lloydsbeacon.creatures'],
+  'LloydsBeacon.creatures': {
+    from: ['shattered', 'items.artifacts.lloydsbeacon.creatures'],
+    edits: [['impedem', 'impede']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'LloydsBeacon.set': ['shattered', 'items.artifacts.lloydsbeacon.return'],
   'LloydsBeacon.info': {
     from: ['remixed', 'LloidsBeacon_Info'],
@@ -88,7 +119,8 @@ export default {
   },
   'LloydsBeacon.setAt': {
     from: ['shattered', 'items.artifacts.lloydsbeacon.desc_set'],
-    reason: '只差引号和空白',
+    edits: [['%d andar da masmorra.', 'andar {depth} de Pixel Dungeon.']],
+    reason: '只差引号和空白；按术语对照表、对照英文核对意思，改错译、错字和语法',
   },
   'LloydsBeacon.name': ['shattered', 'items.artifacts.lloydsbeacon.name'],
   'TomeOfMastery.blinded': ['remixed', 'TomeOfMastery_Blinded'],
@@ -107,14 +139,48 @@ export default {
     own: '自译，未经母语者审校',
   },
   'TomeOfMastery.name': ['remixed', 'TomeOfMastery_Name'],
-  'TomeOfMastery.info': ['remixed', 'TomeOfMastery_Info'],
-  'TomeOfMastery.chosen': ['remixed', 'TomeOfMastery_Choose'],
+  'TomeOfMastery.info': {
+    from: ['remixed', 'TomeOfMastery_Info'],
+    edits: [
+      [
+        'é muito grosso, mas você se sente de alguma forma, que você pode descobrir muito, lendo ele. Lembre-se',
+        'não é tão grosso, mas de alguma forma você sente que pode aprender muito com ele. Lembre-se de',
+      ],
+    ],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
+  'TomeOfMastery.chosen': {
+    from: ['remixed', 'TomeOfMastery_Choose'],
+    edits: [['o caminho do %s!', 'este caminho: {way}!']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Torch.name': ['shattered', 'items.torch.name'],
-  'Torch.info': ['remixed', 'Torch_Info'],
+  'Torch.info': {
+    from: ['remixed', 'Torch_Info'],
+    edits: [
+      [
+        'no The Demon Halls, que são notórios por sua falta de iluminação ambiente.',
+        'nos Salões Demoníacos, conhecidos pela péssima iluminação.',
+      ],
+    ],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Weightstone.selectWeapon': ['remixed', 'Weightstone_Select'],
-  'Weightstone.fast': ['remixed', 'Weightstone_Fast'],
-  'Weightstone.accurate': ['remixed', 'Weightstone_Accurate'],
-  'Weightstone.choice': ['remixed', 'Weightstone_WndChoice'],
+  'Weightstone.fast': {
+    from: ['remixed', 'Weightstone_Fast'],
+    edits: [['%s para torná-la mais rápida', 'este item para torná-lo mais rápido: {item}']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
+  'Weightstone.accurate': {
+    from: ['remixed', 'Weightstone_Accurate'],
+    edits: [['%s para torná-la mais precisa', 'este item para torná-lo mais preciso: {item}']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
+  'Weightstone.choice': {
+    from: ['remixed', 'Weightstone_WndChoice'],
+    edits: [['gostaria de balancear a %s?', 'quer balancear este item: {item}?']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Weightstone.forSpeed': ['remixed', 'Weightstone_WndSpeed'],
   'Weightstone.forAccuracy': ['remixed', 'Weightstone_WndAccuracy'],
   'Weightstone.cancel': {
@@ -135,7 +201,11 @@ export default {
   'Trade.sellOne': ['shattered', 'windows.wndtradeitem.sell_1'],
   'Trade.sellAll': ['shattered', 'windows.wndtradeitem.sell_all'],
   'Trade.cancel': ['shattered', 'items.stones.stoneofaugmentation$wndaugment.cancel'],
-  'Trade.sold': ['remixed', 'WndTradeItem_Sold'],
+  'Trade.sold': {
+    from: ['remixed', 'WndTradeItem_Sold'],
+    edits: [['seu %1$s por %2$dg', '{item} por {price}g']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Trade.bought': ['remixed', 'WndTradeItem_Bought'],
   'Trade.selectItem': ['remixed', 'Shopkeeper_Sell'],
 } satisfies TranslationSources<typeof en>;

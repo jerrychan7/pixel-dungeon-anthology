@@ -26,14 +26,20 @@ export default {
   'Javelin.info': {
     own: '自译，未经母语者审校',
   },
-  'MissileWeapon.title': ['remixed', 'MissileWeapon_Missiles'],
+  'MissileWeapon.title': {
+    from: ['remixed', 'MissileWeapon_Missiles'],
+    edits: [['Misseis', 'arremesso']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'MissileWeapon.yes': {
     from: ['remixed', 'MissileWeapon_Yes'],
     reason: '更高次序仓库里同一句英文用在别的东西上，不套用',
   },
   'MissileWeapon.no': {
     from: ['remixed', 'MissileWeapon_No'],
-    reason: '更高次序仓库里同一句英文用在别的东西上，不套用',
+    edits: [['idéia', 'ideia']],
+    reason:
+      '更高次序仓库里同一句英文用在别的东西上，不套用；按术语对照表、对照英文核对意思，改错译、错字和语法',
   },
   'MissileWeapon.sure': ['remixed', 'MissileWeapon_Sure'],
   'MissileWeapon.average': {
@@ -46,11 +52,24 @@ export default {
   'MissileWeapon.strong': {
     own: '自译，未经母语者审校',
   },
-  'MissileWeapon.held': ['remixed', 'MissileWeapon_Info4'],
+  'MissileWeapon.held': {
+    from: ['remixed', 'MissileWeapon_Info4'],
+    edits: [['mantém o %s pronto.', 'está com esta arma pronta: {name}.']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Shuriken.name': {
     own: '自译，未经母语者审校',
   },
-  'Shuriken.info': ['remixed', 'Shuriken_Info'],
+  'Shuriken.info': {
+    from: ['remixed', 'Shuriken_Info'],
+    edits: [
+      [
+        'Eles podem ser jogados em altas velocidades.',
+        'Elas podem ser arremessadas em ritmo muito rápido.',
+      ],
+    ],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Tamahawk.name': {
     from: ['remixed', 'Tamahawk_Name'],
     reason: '更高次序仓库里同一句英文用在别的东西上，不套用',

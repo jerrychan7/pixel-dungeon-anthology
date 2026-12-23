@@ -16,7 +16,7 @@ export default {
     broken: '{item} (se rompió)',
     unknownName: 'anillo {gem}',
     unknownInfo:
-      'Este anillo está adornado con una gran gema {gem} que brilla en la oscuridad. ¿Quién sabe que efecto tendrá al usarlo?',
+      'Este anillo está adornado con una gran gema {gem} que brilla en la oscuridad. ¿Quién sabe qué efecto tendrá al usarlo?',
     onFinger: '{desc}\n\nLlevas en el dedo este anillo: {name}.',
     onFingerCursed:
       '{desc}\n\nLlevas en el dedo este anillo: {name}. Está maldito y no puedes quitártelo.',
@@ -58,7 +58,7 @@ export default {
   },
   RingOfHaste: {
     name: 'anillo de velocidad',
-    info: 'Este anillo acelera el flujo del tiempo del portador, permitiéndole a uno llevar a cabo todas las acciones un poco mas rápido.',
+    info: 'Este anillo acelera el flujo del tiempo del portador, permitiéndole a uno llevar a cabo todas las acciones un poco más rápido.',
   },
   RingOfHerbalism: {
     name: 'Anillo del Herbalismo',

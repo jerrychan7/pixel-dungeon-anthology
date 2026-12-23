@@ -9,7 +9,11 @@ export default {
   'Barkskin.name': ['shattered', 'actors.buffs.barkskin.name'],
   'Bleeding.name': ['shattered', 'actors.buffs.bleeding.name'],
   'Bleeding.death': ['shattered', 'actors.buffs.bleeding.ondeath'],
-  'Blindness.name': ['shattered', 'actors.buffs.blindness.name'],
+  'Blindness.name': {
+    from: ['shattered', 'actors.buffs.blindness.name'],
+    edits: [['cegado', 'cego']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Burning.burnsUp': ['shattered', 'actors.buffs.burning.burnsup'],
   'Burning.death': ['shattered', 'actors.buffs.burning.ondeath'],
   'Burning.name': ['shattered', 'actors.buffs.burning.name'],

@@ -5,7 +5,16 @@ import type { en } from './en';
 
 // 第三项是取用时去掉的后缀。own 是没照抄的原因。
 export default {
-  'Wand.wood': ['remixed', 'Wand_Wood'],
+  'Wand.wood': {
+    from: ['remixed', 'Wand_Wood'],
+    edits: [
+      [
+        '%s está caliente al tacto. ¿Quién sabe que',
+        '{wood} está caliente al tacto. ¿Quién sabe qué',
+      ],
+    ],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Wand.damage': ['remixed', 'Wand_Damage'],
   'Wand.weapon': {
     from: ['remixed', 'Wand_Weapon'],
@@ -60,9 +69,21 @@ export default {
     ],
     reason: '按术语对照表统一，顺带改错字和语法',
   },
-  'WandOfFlock.baa1': ['remixed', 'WandOfFlock_SheepBaa_0'],
-  'WandOfFlock.baa2': ['remixed', 'WandOfFlock_SheepBaa_1'],
-  'WandOfFlock.baa3': ['remixed', 'WandOfFlock_SheepBaa_2'],
+  'WandOfFlock.baa1': {
+    from: ['remixed', 'WandOfFlock_SheepBaa_0'],
+    edits: [['¡Baa!', '¡Beee!']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
+  'WandOfFlock.baa2': {
+    from: ['remixed', 'WandOfFlock_SheepBaa_1'],
+    edits: [['¿Baa?', '¿Beee?']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
+  'WandOfFlock.baa3': {
+    from: ['remixed', 'WandOfFlock_SheepBaa_2'],
+    edits: [['Baa.', 'Beee.']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'WandOfFlock.baa4': {
     own: '自译，未经母语者审校',
   },

@@ -90,7 +90,7 @@
         "de": ["Berserker"],
         "fr": ["berzerker"],
         "es": ["frenético"],
-        "pt-BR": ["furia"]
+        "pt-BR": ["berserker"]
       },
       "from": {
         "zh-Hans": "shattered:actors.hero.herosubclass.berserker",
@@ -101,7 +101,7 @@
         "de": "shattered:actors.hero.herosubclass.berserker",
         "fr": "remixed:HeroSubClass_NameBers（改过）",
         "es": "shattered:actors.hero.herosubclass.berserker",
-        "pt-BR": "remixed:HeroSubClass_NameBers（改过）"
+        "pt-BR": "shattered:actors.hero.herosubclass.berserker"
       }
     },
     {
@@ -1054,7 +1054,7 @@
         "de": ["aufwerten", "aufwert", "verbesser", "aufgewert", "verbessert"],
         "fr": ["améliorer", "amélior"],
         "es": ["mejorar", "mejor", "actualiz"],
-        "pt-BR": ["atualizar", "atualiz", "melhor", "aprimor"]
+        "pt-BR": ["aprimorar", "atualiz", "melhor", "aprimor", "atualizar"]
       },
       "from": {
         "zh-Hans": "现有译文通行",
@@ -1300,7 +1300,7 @@
         "ru": ["прожаренное мясо"],
         "de": ["Gebratenes Fleisch"],
         "fr": ["viande grillée"],
-        "es": ["carne tierna"],
+        "es": ["carne a la brasa"],
         "pt-BR": ["carne grelhada"]
       },
       "from": {
@@ -1311,7 +1311,7 @@
         "ru": "shattered:items.food.chargrilledmeat.name",
         "de": "shattered:items.food.chargrilledmeat.name",
         "fr": "shattered:items.food.chargrilledmeat.name",
-        "es": "shattered:items.food.chargrilledmeat.name",
+        "es": "remixed:ChargrilledMeat_Name",
         "pt-BR": "shattered:items.food.chargrilledmeat.name"
       }
     },
@@ -1640,7 +1640,7 @@
         "de": ["Glefe"],
         "fr": ["pertuisane"],
         "es": ["guja"],
-        "pt-BR": ["gládio"]
+        "pt-BR": ["glaive"]
       },
       "from": {
         "zh-Hans": "shattered:items.weapon.melee.glaive.name",
@@ -1651,7 +1651,7 @@
         "de": "shattered:items.weapon.melee.glaive.name",
         "fr": "remixed:Glaive_Name（改过）",
         "es": "shattered:items.weapon.melee.glaive.name",
-        "pt-BR": "shattered:items.weapon.melee.glaive.name"
+        "pt-BR": "remixed:Glaive_Name（改过）"
       }
     },
     {
@@ -2513,7 +2513,7 @@
         "ru": ["боевой посох"],
         "de": ["Kampfstab"],
         "fr": ["bâton"],
-        "es": ["lanza larga"],
+        "es": ["bastón"],
         "pt-BR": ["bastão"]
       },
       "from": {
@@ -2524,7 +2524,7 @@
         "ru": "shattered:items.weapon.melee.quarterstaff.name",
         "de": "shattered:items.weapon.melee.quarterstaff.name",
         "fr": "shattered:items.weapon.melee.quarterstaff.name",
-        "es": "shattered:items.weapon.melee.quarterstaff.name",
+        "es": "自译",
         "pt-BR": "shattered:items.weapon.melee.quarterstaff.name"
       }
     },
@@ -2961,7 +2961,7 @@
         "ru": ["Свиток Вызова"],
         "de": ["Schriftrolle der Herausforderung"],
         "fr": ["Parchemin de défi"],
-        "es": ["Pergamino de Desafio"],
+        "es": ["Pergamino de Desafío"],
         "pt-BR": ["Pergaminho do Desafio"]
       },
       "from": {
@@ -3350,7 +3350,7 @@
         "de": ["Skelettschlüssel"],
         "fr": ["clef squelette"],
         "es": ["llave maestra"],
-        "pt-BR": ["chave de crânio"]
+        "pt-BR": ["chave mestra"]
       },
       "from": {
         "zh-Hans": "shattered:items.artifacts.skeletonkey.name",
@@ -3361,7 +3361,7 @@
         "de": "shattered:items.artifacts.skeletonkey.name",
         "fr": "shattered:items.artifacts.skeletonkey.name",
         "es": "shattered:items.artifacts.skeletonkey.name",
-        "pt-BR": "shattered:items.artifacts.skeletonkey.name"
+        "pt-BR": "自译"
       }
     },
     {
@@ -4049,7 +4049,7 @@
         "ru": ["пещерный прядильщик"],
         "de": ["Höhlenspinner"],
         "fr": ["araignée des cavernes"],
-        "es": ["rueda cuevas"],
+        "es": ["araña de cueva"],
         "pt-BR": ["aranha da caverna"]
       },
       "from": {
@@ -4060,7 +4060,7 @@
         "ru": "shattered:actors.mobs.spinner.name",
         "de": "shattered:actors.mobs.spinner.name",
         "fr": "shattered:actors.mobs.spinner.name",
-        "es": "shattered:actors.mobs.spinner.name",
+        "es": "remixed:Spinner_Name",
         "pt-BR": "shattered:actors.mobs.spinner.name"
       }
     },
@@ -5260,7 +5260,7 @@
         "de": ["geblendet"],
         "fr": ["aveuglé"],
         "es": ["cegado"],
-        "pt-BR": ["cegado"]
+        "pt-BR": ["cego"]
       },
       "from": {
         "zh-Hans": "shattered:actors.buffs.blindness.name",
@@ -5271,7 +5271,7 @@
         "de": "shattered:actors.buffs.blindness.name",
         "fr": "shattered:actors.buffs.blindness.name",
         "es": "shattered:actors.buffs.blindness.name",
-        "pt-BR": "shattered:actors.buffs.blindness.name"
+        "pt-BR": "自译"
       },
       "sentences": false
     },
@@ -5959,7 +5959,24 @@
         "fr": "shattered:levels.level.bookshelf_name",
         "es": "shattered:levels.level.bookshelf_name",
         "pt-BR": "shattered:levels.level.bookshelf_name"
-      }
+      },
+      "except": [
+        {
+          "lang": "pt-BR",
+          "where": "logic/levels:CityLevel.bookshelfDesc",
+          "reason": "原句里已经有“livros”，只写“a estante”，免得重复"
+        },
+        {
+          "lang": "pt-BR",
+          "where": "logic/levels:CityBossLevel.bookshelfDesc",
+          "reason": "原句里已经有“livros”，只写“a estante”，免得重复"
+        },
+        {
+          "lang": "pt-BR",
+          "where": "logic/levels:HallsLevel.bookshelfDesc",
+          "reason": "原句里已经有“livros”，只写“a estante”，免得重复"
+        }
+      ]
     },
     {
       "en": "Chasm",
@@ -6262,7 +6279,7 @@
         "de": ["Fluoreszierendes Moos"],
         "fr": ["Mousse fluorescente"],
         "es": ["Musgo fluorescente"],
-        "pt-BR": ["Musgo fluorecente"]
+        "pt-BR": ["Musgo fluorescente"]
       },
       "from": {
         "zh-Hans": "shattered:levels.caveslevel.grass_name",
@@ -6288,7 +6305,7 @@
         "de": ["Fluoreszierende Pilze"],
         "fr": ["Champignons fluorescents"],
         "es": ["Hongos fluorescentes"],
-        "pt-BR": ["Cogumelos fluorecentes."]
+        "pt-BR": ["Cogumelos fluorescentes"]
       },
       "from": {
         "zh-Hans": "shattered:levels.caveslevel.high_grass_name",
@@ -6549,7 +6566,7 @@
         "de": ["Falle mit lähmendem Gas"],
         "fr": ["Piège de gaz paralysants"],
         "es": ["Trampa de gas paralizante"],
-        "pt-BR": ["Armadílha de gás paralisante"]
+        "pt-BR": ["Armadilha de gás paralisante"]
       },
       "from": {
         "zh-Hans": "espd:levels.traps.paralytictrap.name",

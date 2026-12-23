@@ -5,7 +5,11 @@ import type { en } from './en';
 
 // 第三项是取用时去掉的后缀。own 是没照抄的原因。
 export default {
-  'Item.packFull': ['remixed', 'Item_PackFull'],
+  'Item.packFull': {
+    from: ['remixed', 'Item_PackFull'],
+    edits: [['esta demasiado llena para %s', 'está demasiado llena para {item}']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Item.throwPrompt': ['shattered', 'items.item.prompt'],
   'Item.broken': {
     own: '自译，未经母语者审校',
@@ -45,10 +49,18 @@ export default {
   'DewVial.full': ['remixed', 'DewVial_Full'],
   'DewVial.empty': ['remixed', 'DewVial_Empty'],
   'DewVial.name': ['remixed', 'DewVial_Name'],
-  'DewVial.info': ['remixed', 'DewVial_Info'],
+  'DewVial.info': {
+    from: ['remixed', 'DewVial_Info'],
+    edits: [['automaticamente.', 'automáticamente.']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Dewdrop.name': ['shattered', 'items.dewdrop.name'],
   'Dewdrop.info': ['remixed', 'Dewdrop_Info'],
-  'EquipableItem.unequipCursed': ['remixed', 'EquipableItem_Unequip'],
+  'EquipableItem.unequipCursed': {
+    from: ['remixed', 'EquipableItem_Unequip'],
+    edits: [['%s maldito!', 'un objeto maldito: {item}!']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Gold.name': ['shattered', 'items.gold.name'],
   'Gold.collect': ['remixed', 'Gold_Collect'],
   'Gold.pile': {
@@ -93,8 +105,16 @@ export default {
   'Torch.name': ['shattered', 'items.torch.name'],
   'Torch.info': ['remixed', 'Torch_Info'],
   'Weightstone.selectWeapon': ['remixed', 'Weightstone_Select'],
-  'Weightstone.fast': ['remixed', 'Weightstone_Fast'],
-  'Weightstone.accurate': ['remixed', 'Weightstone_Accurate'],
+  'Weightstone.fast': {
+    from: ['remixed', 'Weightstone_Fast'],
+    edits: [['%s para hacerla mas', '{item} para hacerla más']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
+  'Weightstone.accurate': {
+    from: ['remixed', 'Weightstone_Accurate'],
+    edits: [['%s para hacerla mas', '{item} para hacerla más']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Weightstone.choice': ['remixed', 'Weightstone_WndChoice'],
   'Weightstone.forSpeed': ['remixed', 'Weightstone_WndSpeed'],
   'Weightstone.forAccuracy': ['remixed', 'Weightstone_WndAccuracy'],

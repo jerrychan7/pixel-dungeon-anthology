@@ -5,7 +5,11 @@ import type { en } from './en';
 
 // 第三项是取用时去掉的后缀。own 是没照抄的原因。
 export default {
-  'ChargrilledMeat.name': ['shattered', 'items.food.chargrilledmeat.name'],
+  'ChargrilledMeat.name': {
+    from: ['shattered', 'items.food.chargrilledmeat.name'],
+    edits: [['tierna', 'a la brasa']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'ChargrilledMeat.info': ['shattered', 'items.food.chargrilledmeat.desc'],
   'Food.eaten': ['shattered', 'items.food.food.eat_msg'],
   'Food.name': ['shattered', 'items.food.food.name'],

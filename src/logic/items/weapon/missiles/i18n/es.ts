@@ -32,14 +32,13 @@ export default {
     no: 'No, he cambiado de opinión',
     sure: '¿De verdad quieres equiparla como arma cuerpo a cuerpo?',
     average: '\n\nEl daño promedio de esta arma es de {damage} puntos por golpe. ',
-    encumbered:
-      'Como no tienes la fuerza necesaria, tu precisión y tu velocidad de ataque disminuyen con este objeto: {name}.',
+    encumbered: 'Te falta fuerza: atacas con menos precisión y velocidad con esta arma: {name}.',
     strong: 'Gracias a tu gran fuerza, tu daño de ataque con {name} ha aumentado.',
     held: '\n\nSostienes la {name} preparada.',
   },
   Shuriken: {
     name: 'shuriken',
-    info: 'Estas piezas de metal con forma de estrella y afiladas como cuchillas hacen un daño significativo al golpear a un enemigo. Pueden lanzarse a mucha velocidad.',
+    info: 'Estas piezas de metal con forma de estrella y afiladas como cuchillas hacen un daño significativo al golpear a un enemigo. Pueden lanzarse a un ritmo muy rápido.',
   },
   Tamahawk: {
     name: 'hacha arrojadiza',

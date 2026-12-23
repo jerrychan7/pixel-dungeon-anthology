@@ -10,7 +10,11 @@ export default {
     from: ['remixed', 'Scroll_Name'],
     reason: '只差引号和空白',
   },
-  'Scroll.unknownInfo': ['remixed', 'Scroll_Info'],
+  'Scroll.unknownInfo': {
+    from: ['remixed', 'Scroll_Info'],
+    edits: [['titulo de la runa %s ¿Quién sabe que', 'título de la runa {rune}. ¿Quién sabe qué']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'InventoryScroll.warning': ['remixed', 'InventoryScroll_Warning'],
   'InventoryScroll.yes': ['shattered', 'items.scrolls.inventoryscroll.yes'],
   'InventoryScroll.no': ['shattered', 'items.scrolls.inventoryscroll.no'],
@@ -20,7 +24,9 @@ export default {
   },
   'ScrollOfChallenge.name': {
     from: ['remixed', 'ScrollOfChallenge_Name'],
-    reason: '更高次序仓库里同一句英文用在别的东西上，不套用',
+    edits: [['Desafio', 'Desafío']],
+    reason:
+      '更高次序仓库里同一句英文用在别的东西上，不套用；按术语对照表、对照英文核对意思，改错译、错字和语法',
   },
   'ScrollOfChallenge.roar': ['remixed', 'ScrollOfChallenge_Info1'],
   'ScrollOfChallenge.info': {
@@ -73,7 +79,11 @@ export default {
   'ScrollOfTeleportation.teleported': ['shattered', 'items.scrolls.scrollofteleportation.tele'],
   'ScrollOfTeleportation.noTeleport': ['remixed', 'ScrollOfTeleportation_NoTeleport'],
   'ScrollOfTeleportation.name': ['shattered', 'items.scrolls.scrollofteleportation.name'],
-  'ScrollOfTeleportation.info': ['remixed', 'ScrollOfTeleportation_Info'],
+  'ScrollOfTeleportation.info': {
+    from: ['remixed', 'ScrollOfTeleportation_Info'],
+    edits: [['mas', 'más']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'ScrollOfTerror.name': ['shattered', 'items.scrolls.scrollofterror.name'],
   'ScrollOfTerror.flash': ['shattered', 'items.scrolls.scrollofterror.none'],
   'ScrollOfTerror.one': ['shattered', 'items.scrolls.scrollofterror.one'],
@@ -82,7 +92,16 @@ export default {
   'ScrollOfUpgrade.looksBetter': ['remixed', 'ScrollOfUpgrade_LooksBetter'],
   'ScrollOfUpgrade.name': ['shattered', 'items.scrolls.scrollofupgrade.name'],
   'ScrollOfUpgrade.title': ['remixed', 'ScrollOfUpgrade_InvTitle'],
-  'ScrollOfUpgrade.info': ['remixed', 'ScrollOfUpgrade_Info'],
+  'ScrollOfUpgrade.info': {
+    from: ['remixed', 'ScrollOfUpgrade_Info'],
+    edits: [
+      [
+        'incrementara su poder y su número de cargas; un arma infligirá mas',
+        'incrementará su poder y su número de cargas; un arma infligirá más',
+      ],
+    ],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'ScrollOfWipeOut.blinded': ['shattered', 'items.scrolls.scroll.blinded'],
   'ScrollOfWipeOut.name': {
     own: '自译，未经母语者审校',

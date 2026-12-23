@@ -129,8 +129,11 @@ export default {
   'WndStory.prison': ['remixed', 'WndStory_Prision'],
   'WndStory.caves': {
     from: ['remixed', 'WndStory_Caves'],
-    edits: [['gnolls y algunos animales', 'gnolls y animales']],
-    reason: '按术语表、上下文和原版意思改过',
+    edits: [
+      ['gnolls y algunos animales', 'gnolls y animales'],
+      ['interesarle', 'interesar'],
+    ],
+    reason: '按术语表、上下文和原版意思改过；按术语对照表、对照英文核对意思，改错译、错字和语法',
   },
   'WndStory.metropolis': {
     from: ['remixed', 'WndStory_Metropolis'],
@@ -145,6 +148,13 @@ export default {
   'WndStory.halls': ['remixed', 'WndStory_Halls'],
   'IntroScene.text': {
     from: ['remixed', 'IntroScene_Txt'],
-    reason: '取自 remixed 的 IntroScene_Txt，去掉仓库译文首尾的空格',
+    edits: [
+      [
+        'tu. Algunos de ellos han vuelto con tesoros y artefactos mágicos, pero de la mayoría no se ha vuelto a saber nada. Pero ninguno ha logrado recuperar el Amuleto de Yendor, él',
+        'tú. Algunos de ellos han vuelto con tesoros y artefactos mágicos, pero de la mayoría no se ha vuelto a saber nada. Pero ninguno ha logrado recuperar el Amuleto de Yendor, el',
+      ],
+    ],
+    reason:
+      '取自 remixed 的 IntroScene_Txt，去掉仓库译文首尾的空格；按术语对照表、对照英文核对意思，改错译、错字和语法',
   },
 } satisfies TranslationSources<typeof en>;

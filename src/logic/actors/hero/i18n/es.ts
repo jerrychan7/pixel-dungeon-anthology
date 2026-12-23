@@ -55,7 +55,7 @@ export default {
     magePerk5: 'El pergamino de identificación es reconocido desde el principio.',
     rogue: 'pícaro',
     roguePerk1: 'Los pícaros empiezan con un Anillo de Sombras +1.',
-    roguePerk2: 'Los pícaros identifican un tipo de anillo al equiparlo.',
+    roguePerk2: 'Los pícaros identifican el tipo de un anillo al equipárselo.',
     roguePerk3:
       'Los pícaros son más eficientes con armaduras ligeras, y esquivan mejor cuando llevan una.',
     roguePerk4: 'Los pícaros son mejores identificando puertas secretas y trampas.',
@@ -63,7 +63,7 @@ export default {
     roguePerk6: 'El pergamino de mapeo mágico está identificado desde el principio.',
     huntress: 'cazadora',
     huntressPerk1: 'Las cazadoras empiezan con 15 puntos de vida.',
-    huntressPerk2: 'Las cazadoras empiezan con un búmeran que puede ser mejorado.',
+    huntressPerk2: 'Las cazadoras empiezan con un búmeran único que puede ser mejorado.',
     huntressPerk3:
       'Las cazadoras son mejores con armas arrojadizas, y ganan daño adicional por el exceso de fuerza al usarlas.',
     huntressPerk4: 'Las cazadoras ganan más vida con cada gota de rocío.',
@@ -73,7 +73,7 @@ export default {
   HeroSubClass: {
     gladiator: 'gladiador',
     gladiatorDesc:
-      'Un ataque con exito con un arma cuerpo a cuerpo permite al _Gladiador_ empezar un combo, con lo que cada golpe consecutivo causa más daño.',
+      'Un ataque con éxito con un arma cuerpo a cuerpo permite al _Gladiador_ empezar un combo, con lo que cada golpe consecutivo causa más daño.',
     berserker: 'frenético',
     berserkerDesc:
       'Cuando está seriamente herido, el _Frenético_ entra en un estado de furia salvaje que aumenta mucho el daño que causa.',

@@ -27,11 +27,11 @@ export default {
       slowAccurate: 'É uma arma bastante lenta, mas precisa. ',
       slowInaccurate: 'É uma arma bastante lenta e imprecisa. ',
     },
-    balancedSpeed: 'Foi balanceada para deixa-la mais rápida. ',
-    balancedAccuracy: 'Foi balanceada para deixa-la mais precisa. ',
-    enchanted: 'Está Encantada',
+    balancedSpeed: 'Foi balanceada para deixá-la mais rápida. ',
+    balancedAccuracy: 'Foi balanceada para deixá-la mais precisa. ',
+    enchanted: 'Está encantada.',
     encumbered:
-      '\n\nPor falta de força, sua precisão e sua velocidade de ataque diminuem com este item: {name}.',
+      '\n\nFalta força: você ataca com menos precisão e velocidade com esta arma: {name}.',
     strong: '\n\nGraças à sua força excedente, seu dano de ataque aumenta com este item: {name}.',
     held: '\n\nVocê está empunhando: {name}.',
     heldCursed:
@@ -40,19 +40,19 @@ export default {
   },
   BattleAxe: {
     name: 'machado de batalha',
-    info: 'A enorme cabeça de ferro deste Machado de Batalha causa danos a cada golpe por causa do grande peso.',
+    info: 'A enorme cabeça de aço deste machado de batalha dá um peso considerável a cada golpe.',
   },
   Dagger: {
     name: 'adaga',
     info: 'Uma adaga de ferro simples com um cabo de madeira bem gasto.',
   },
   Glaive: {
-    name: 'gládio',
+    name: 'glaive',
     info: 'Uma arma de haste que consiste numa lâmina de espada na extremidade de uma vara.',
   },
   Knuckles: {
     name: 'Soco Inglês',
-    info: 'Também conhecido por Soqueira, é uma peça de ferro com formato específico para colocar em seus dedos.',
+    info: 'Uma peça de ferro moldada para se ajustar aos nós dos dedos.',
   },
   Longsword: {
     name: 'espada longa',
@@ -68,14 +68,14 @@ export default {
   },
   ShortSword: {
     selectWeapon: 'Selecione uma arma para aprimorar',
-    reforged: 'você refez a espada curta para melhorar seu {item}',
-    notBoomerang: 'você não pode atualizar um bumerangue dessa forma',
+    reforged: 'você reforjou a espada curta para aprimorar este item: {item}',
+    notBoomerang: 'você não pode aprimorar um bumerangue dessa forma',
     name: 'Espada Curta',
     info: 'Na verdade, é bastante curta, apenas alguns centímetros mais longa do que uma adaga.',
   },
   Spear: {
     name: 'lança',
-    info: 'Um bastão de madeira com aço afiado na ponta.',
+    info: 'Um bastão de madeira com ferro afiado na ponta.',
   },
   Sword: {
     name: 'espada',
@@ -83,6 +83,6 @@ export default {
   },
   WarHammer: {
     name: 'martelo de guerra',
-    info: 'Poucas criaturas podem suportar o golpe esmagador desta grande massa de chumbo e aço, mas só os mais fortes e aventureiros pode usá-lo de forma eficaz.',
+    info: 'Poucas criaturas podem suportar o golpe esmagador desta grande massa de chumbo e aço, mas só os aventureiros mais fortes conseguem usá-la com eficácia.',
   },
 } satisfies Translation<typeof en, 'pt-BR'>;

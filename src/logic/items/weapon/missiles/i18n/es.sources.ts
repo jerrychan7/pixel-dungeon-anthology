@@ -53,8 +53,11 @@ export default {
   },
   'Shuriken.info': {
     from: ['remixed', 'Shuriken_Info'],
-    edits: [['Pueden ser lanzados', 'Pueden lanzarse']],
-    reason: '按术语表、上下文和原版意思改过',
+    edits: [
+      ['Pueden ser lanzados', 'Pueden lanzarse'],
+      ['mucha velocidad.', 'un ritmo muy rápido.'],
+    ],
+    reason: '按术语表、上下文和原版意思改过；按术语对照表、对照英文核对意思，改错译、错字和语法',
   },
   'Tamahawk.name': {
     from: ['remixed', 'Tamahawk_Name'],

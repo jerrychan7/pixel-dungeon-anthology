@@ -14,7 +14,7 @@ export default {
     ooze: 'O muco cáustico está devorando a sua carne. Lave-o!',
     cantMove: 'Você não consegue se mover!',
     weakened: 'Você se sente enfraquecido!',
-    blinded: 'Você está cegado!',
+    blinded: 'Você está cego!',
     furious: 'Você ficou furioso!',
     furiousStatus: 'furioso',
     charmed: 'Você foi encantado!',
@@ -23,7 +23,7 @@ export default {
     spinning: 'Tudo está girando em torno de você!',
     leave: 'Não se sai de Pixel Dungeon assim tão facilmente.',
     somethingElse: 'Há algo mais aqui',
-    lockedChest: 'Este baú está bloqueado e você não tem a chave para abri-lo',
+    lockedChest: 'Este baú está trancado e você não tem a chave para abri-lo',
     lockedDoor: 'Você não tem uma chave correspondente.',
     noticed: 'Você percebeu algo.',
     search: 'procurar',
@@ -42,15 +42,15 @@ export default {
     warriorPerk2:
       'Guerreiros começam com uma espada curta única. Esta espada pode ser posteriormente "reforjada" para aprimorar outra arma corpo a corpo.',
     warriorPerk3: 'Guerreiros são menos hábeis com armas de arremesso.',
-    warriorPerk4: 'Qualquer pedaço de comida recupera um pouco de vida quando comidos.',
+    warriorPerk4: 'Qualquer pedaço de comida recupera um pouco de vida ao ser comido.',
     warriorPerk5: 'A poção da força é identificada desde o início.',
     mage: 'mago',
     magePerk1:
-      'Magos começam com uma única varinha de míssil mágico. Esta varinha pode ser posteriormente "desencantada" para melhorar outra varinha.',
+      'Magos começam com uma varinha de míssil mágico exclusiva. Esta varinha pode ser posteriormente "desencantada" para melhorar outra varinha.',
     magePerk2: 'Magos recarregam suas varinhas mais rápido.',
     magePerk3:
       'Quando ingerido, qualquer pedaço de comida recupera 1 carga de todas as varinhas no inventário.',
-    magePerk4: 'Magos podem usar varinhas como uma arma de combate.',
+    magePerk4: 'Magos podem usar varinhas como uma arma corpo a corpo.',
     magePerk5: 'O pergaminho de identificação é identificado desde o início.',
     rogue: 'ladino',
     roguePerk1: 'Ladinos começam com um Anel das Sombras +1.',
@@ -61,7 +61,7 @@ export default {
     roguePerk6: 'O pergaminho de mapeamento mágico é identificado desde o início.',
     huntress: 'caçadora',
     huntressPerk1: 'Caçadoras começam com 15 pontos de vida.',
-    huntressPerk2: 'Caçadoras começam com um Bumerangue, mas ele é atualizável.',
+    huntressPerk2: 'Caçadoras começam com um bumerangue único que pode ser aprimorado.',
     huntressPerk3:
       'Caçadoras são peritas em armas de arremesso e ganham dano adicional pelo excesso de força ao usá-las.',
     huntressPerk4: 'Caçadoras ganham mais vida com cada gota de orvalho.',
@@ -71,13 +71,13 @@ export default {
   HeroSubClass: {
     gladiator: 'gladiador',
     gladiatorDesc:
-      'Um ataque bem sucedido com arma branca permite que o _Gladiador_ inicie um combo, onde no próximo ataque causa mais danos',
-    berserker: 'furia',
+      'Um ataque bem-sucedido com arma corpo a corpo permite que o _Gladiador_ inicie um combo, em que cada golpe seguinte bem-sucedido causa mais dano.',
+    berserker: 'berserker',
     berserkerDesc:
-      'Quando gravemente ferido, o _Furia_ entra em um estado de fúria selvagem aumentando significativamente seu potencial de dano.',
+      'Quando gravemente ferido, o _Berserker_ entra em um estado de fúria selvagem aumentando significativamente seu potencial de dano.',
     warlock: 'bruxo',
     warlockDesc:
-      'Depois de matar um inimigo o _Bruxo_ consome a sua alma. Ele cura as feridas e preenche sua fome.',
+      'Depois de matar um inimigo, o _Bruxo_ consome a alma dele. Isso cura suas feridas e sacia sua fome.',
     battlemage: 'mago de batalha',
     battlemageDesc:
       'Ao lutar com uma varinha, o _Mago de Batalha_ causa dano adicional, dependendo do número atual de cargas. Cada ataque bem-sucedido restaura 1 carga desta varinha.',
@@ -86,10 +86,10 @@ export default {
       'Ao realizar um ataque surpresa, o _Assassino_ inflige danos adicionais ao seu alvo.',
     freerunner: 'corredor',
     freerunnerDesc:
-      'O _Corredor_ pode se mover quase duas vezes mais rápido do que a maioria dos monstros. Quando ele estiver em correndo, é muito mais difícil de acertá-lo. Para isso, ele deve estar livre e não ficar com fome.',
+      'O _Corredor_ pode se mover quase duas vezes mais rápido que a maioria dos monstros. Quando está correndo, é muito mais difícil acertá-lo. Para isso, ele não pode estar sobrecarregado nem morrendo de fome.',
     sniper: 'atiradora',
     sniperDesc:
-      '_Atirador_ é capaz de detectar pontos fracos na armadura de um inimigo mais efetivamente quando estiver usando uma arma de mísseis.',
+      'A _Atiradora_ é capaz de detectar pontos fracos na armadura do inimigo, ignorando-a ao usar armas de arremesso.',
     warden: 'Guardiã',
     wardenDesc:
       'A forte ligação com as forças da natureza permite à _Guardiã_ colher das plantas sementes e gotas de orvalho. Além disso, pisar em grama alta lhe concede um bônus temporário de armadura.',

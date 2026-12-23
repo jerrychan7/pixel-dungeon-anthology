@@ -7,7 +7,7 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   ChargrilledMeat: {
-    name: 'carne tierna',
+    name: 'carne a la brasa',
     info: 'Parece un filete decente comestible.',
   },
   Food: {

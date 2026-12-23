@@ -83,8 +83,11 @@ export default {
   },
   'HeroClass.roguePerk2': {
     from: ['remixed', 'HeroClass_RogPerks_1'],
-    edits: [['granujas', 'pícaros']],
-    reason: '按术语表、上下文和原版意思改过',
+    edits: [
+      ['granujas', 'pícaros'],
+      ['un tipo de anillo al equiparlo.', 'el tipo de un anillo al equipárselo.'],
+    ],
+    reason: '按术语表、上下文和原版意思改过；按术语对照表、对照英文核对意思，改错译、错字和语法',
   },
   'HeroClass.roguePerk3': {
     from: ['remixed', 'HeroClass_RogPerks_2'],
@@ -115,8 +118,12 @@ export default {
   'HeroClass.huntressPerk1': ['remixed', 'HeroClass_HunPerks_0'],
   'HeroClass.huntressPerk2': {
     from: ['remixed', 'HeroClass_HunPerks_1'],
-    edits: [['boomerang', 'búmeran']],
-    reason: '按术语对照表统一，顺带改错字和语法',
+    edits: [
+      ['boomerang', 'búmeran'],
+      ['que', 'único que'],
+    ],
+    reason:
+      '按术语对照表统一，顺带改错字和语法；按术语对照表、对照英文核对意思，改错译、错字和语法',
   },
   'HeroClass.huntressPerk3': {
     from: ['remixed', 'HeroClass_HunPerks_2'],
@@ -134,7 +141,11 @@ export default {
     reason: '去掉仓库译文首尾的空格；按术语对照表统一，顺带改错字和语法',
   },
   'HeroSubClass.gladiator': ['shattered', 'actors.hero.herosubclass.gladiator'],
-  'HeroSubClass.gladiatorDesc': ['remixed', 'HeroSubClass_DescGlad'],
+  'HeroSubClass.gladiatorDesc': {
+    from: ['remixed', 'HeroSubClass_DescGlad'],
+    edits: [['exito', 'éxito']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'HeroSubClass.berserker': ['shattered', 'actors.hero.herosubclass.berserker'],
   'HeroSubClass.berserkerDesc': {
     from: ['remixed', 'HeroSubClass_DescBers'],

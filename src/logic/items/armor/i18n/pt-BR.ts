@@ -7,24 +7,23 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   Armor: {
-    equipCursed: 'seu {item} se contrai em torno de você dolorosamente',
-    identify:
-      'agora você está bastante familiarizado com seu {item} e pode identificá-lo como {result}.',
+    equipCursed: 'este item se contrai em torno de você dolorosamente: {item}',
+    identify: 'você já conhece bem este item ({item}) e o identificou: {result}.',
     broken: '{item} (se quebrou) :{str}',
-    incompatible: 'A interação de diferentes tipos de magia anularam o glifo desta armadura!',
-    enchanted: 'Está Encantada',
-    absorb: '\n\nEsta {name} concede até {absorb} pontos de absorção de danos por ataque. ',
+    incompatible: 'A interação de diferentes tipos de magia apagou o glifo desta armadura!',
+    enchanted: 'Está encantada.',
+    absorb: '\n\nEsta peça ({name}) absorve até {absorb} pontos de dano por ataque. ',
     encumberedWorn:
-      '\n\nPor causa de sua força inadequada, sua velocidade de movimento e habilidade de defesa será diminuída. ',
+      '\n\nPor falta de força, sua velocidade de movimento e sua defesa estão reduzidas. ',
     encumberedUnworn:
-      '\n\nPor causa de sua força inadequada, vestindo esta armadura irá diminuir a sua velocidade de movimento e habilidade de defesa. ',
+      '\n\nPor falta de força, vestir esta armadura reduzirá sua velocidade de movimento e sua defesa. ',
     typical:
-      '\n\nUm típico {name} fornece absorção de danos de até {absorb} pontos por ataque e precisa de {str} pontos de força. ',
+      '\n\nNormalmente, {name} absorve até {absorb} pontos de dano por ataque e requer {str} pontos de força. ',
     tooHeavy: 'Provavelmente, esta armadura é pesada demais para você. ',
     wearing: '\n\nVocê está vestindo: {name}.',
     wearingCursed:
       '\n\nVocê está vestindo esta peça: {name}. Ela está amaldiçoada e você não consegue tirá-la.',
-    lurking: '\n\nVocê pode sentir a magia maléfica escondida dentro do {name}.',
+    lurking: '\n\nVocê pode sentir uma magia maléfica à espreita nesta peça: {name}.',
   },
   ClassArmor: {
     lowHealth: 'Sua vida está muito baixa!',
@@ -39,7 +38,7 @@ export default {
     noEnemies: 'Nenhum inimigo à vista',
     notHuntress: 'Só caçadoras podem usar esta armadura!',
     name: 'capa de caçadora',
-    info: 'Uma caçadora nesse manto pode criar um redemoinho de lâminas espectrais. Cada uma dessas lâminas terá como alvo um único inimigo no campo de vista da caçadora, causando dano dependendo sua arma atualmente equipada.',
+    info: 'Uma caçadora nesse manto pode criar um redemoinho de lâminas espectrais. Cada uma dessas lâminas terá como alvo um único inimigo no campo de visão da caçadora, causando dano dependendo da arma corpo a corpo que ela estiver usando.',
   },
   LeatherArmor: {
     name: 'armadura de couro',
@@ -63,7 +62,7 @@ export default {
     notRogue: 'Só ladinos podem usar esta armadura!',
     name: 'traje de ladrão',
     prompt: 'Escolha um lugar para pular',
-    info: 'Vestindo esta traje escura, um ladino pode realizar um truque que é chamado de "bomba de fumaça" (mesmo sem usar explosivos reais): ele cega inimigos que podem vê-lo e salta para o lado.',
+    info: 'Vestindo este traje escuro, um ladino pode realizar um truque que é chamado de "bomba de fumaça" (mesmo sem usar explosivos reais): ele cega inimigos que podem vê-lo e salta para o lado.',
   },
   ScaleArmor: {
     name: 'armadura de escamas',

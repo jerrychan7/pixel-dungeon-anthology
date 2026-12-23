@@ -10,7 +10,7 @@ export default {
     blinded: 'No puedes leer un pergamino estando cegado.',
     unknownName: 'pergamino "{rune}"',
     unknownInfo:
-      'Este pergamino es indescifrable, y porta el titulo de la runa {rune} ¿Quién sabe que hará cuando se lea en voz alta?',
+      'Este pergamino es indescifrable, y porta el título de la runa {rune}. ¿Quién sabe qué hará cuando se lea en voz alta?',
   },
   InventoryScroll: {
     warning: '¿De verdad quieres cancelar el uso de este pergamino? Se consumirá de todas formas.',
@@ -19,12 +19,12 @@ export default {
     title: 'Selecciona un objeto',
   },
   ScrollOfChallenge: {
-    name: 'Pergamino de Desafio',
+    name: 'Pergamino de Desafío',
     roar: '¡El pergamino emite un rugido desafiante que resuena por toda la mazmorra!',
     info: 'Cuando se lea en voz alta, este pergamino emitirá un rugido desafiante que despertará a todos los monstruos y los conducirá a la posición del lector.',
   },
   ScrollOfEnchantment: {
-    glows: 'algo brilla en la oscuridad: {item}',
+    glows: 'un objeto tuyo brilla en la oscuridad: {item}',
     name: 'pergamino de encantamiento',
     title: 'Elige un objeto que encantar',
     info: 'Este pergamino puede imbuir un arma o una armadura con un encantamiento aleatorio, otorgándole un poder especial.',
@@ -74,7 +74,7 @@ export default {
     teleported: 'En un abrir y cerrar de ojos, fuiste teletransportado a otra ubicación del nivel.',
     noTeleport: '¡El fuerte aura mágica de este lugar impide que te teletransportes!',
     name: 'pergamino de teletransporte',
-    info: 'El hechizo en este pergamino transporta instantáneamente al lector a un lugar al azar en el nivel actual de la mazmorra. Puede ser utilizado para escapar de una situación peligrosa, pero un lector poco afortunado podría transportarse a sí mismo a un lugar aún mas peligroso.',
+    info: 'El hechizo en este pergamino transporta instantáneamente al lector a un lugar al azar en el nivel actual de la mazmorra. Puede ser utilizado para escapar de una situación peligrosa, pero un lector poco afortunado podría transportarse a sí mismo a un lugar aún más peligroso.',
   },
   ScrollOfTerror: {
     name: 'pergamino de terror',
@@ -87,7 +87,7 @@ export default {
     looksBetter: 'tu {item} ciertamente se ve mejor ahora',
     name: 'pergamino de mejora',
     title: 'Selecciona un objeto para mejorarlo',
-    info: 'Este pergamino mejorará un solo objeto, aumentando su calidad. Una varita incrementara su poder y su número de cargas; un arma infligirá mas daño o será más precisa; una armadura desviará golpes adicionales; el efecto de un anillo se intensificará. Además, las armas y armaduras requerirán menos fuerza para usarlas, y cualquier maldición en el objeto será eliminada.',
+    info: 'Este pergamino mejorará un solo objeto, aumentando su calidad. Una varita incrementará su poder y su número de cargas; un arma infligirá más daño o será más precisa; una armadura desviará golpes adicionales; el efecto de un anillo se intensificará. Además, las armas y armaduras requerirán menos fuerza para usarlas, y cualquier maldición en el objeto será eliminada.',
   },
   ScrollOfWipeOut: {
     blinded: 'No puedes leer un pergamino estando cegado.',
