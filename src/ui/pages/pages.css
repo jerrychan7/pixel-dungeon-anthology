@@ -645,11 +645,6 @@
   transform: scaleX(-1);
 }
 
-/* 带换行的整段里可能夹着没译的整行英文：每一行按自己第一个有方向的字母排。 */
-[dir='rtl'] .pd-about-text p {
-  unicode-bidi: plaintext;
-}
-
 /* 阿拉伯语、希伯来语的行高大一些，最小的手机竖屏上选职业页会多出一两像素的滚动条，间距收小一点。 */
 @media (orientation: portrait) {
   :root:lang(ar) .pd-start,

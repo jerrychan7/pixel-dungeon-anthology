@@ -9,6 +9,7 @@ import { ItemSpriteSheet } from '@content/ItemSpriteSheet';
 import { GLog } from '@logic/GLog';
 import { Item } from '@logic/items/Item';
 import { notify } from '@logic/outside';
+import { keepSuffixLtr } from '@shared/i18n';
 import { Utils } from '@shared/Utils';
 import { t } from '@logic/items/i18n';
 
@@ -143,6 +144,7 @@ export class DewVial extends Item {
   }
 
   override toString(): string {
-    return `${super.toString()} (${this.status()})`;
+    const name = super.toString();
+    return keepSuffixLtr(`${name} (${this.status()})`, name);
   }
 }

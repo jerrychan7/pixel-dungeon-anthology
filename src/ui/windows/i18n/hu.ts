@@ -63,7 +63,7 @@ export default {
     settings: 'Beállítások',
     challenges: 'Kihívások',
     start: 'Új játék',
-    rankings: 'Eredmények',
+    rankings: 'Ranglista',
     mainMenu: 'Főmenü',
     return: 'Vissza a játékhoz',
   },

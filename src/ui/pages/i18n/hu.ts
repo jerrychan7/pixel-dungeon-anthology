@@ -37,7 +37,7 @@ export default {
     error: 'Valami rosszul sült el...',
   },
   RankingsScene: {
-    title: 'Toplista',
+    title: 'Ranglista',
     noGames: 'Még nincs lejátszott játék.',
     total: 'Lejátszott játékok: ',
     noInfo: 'Nincs további információ',

@@ -100,6 +100,20 @@ test('希伯来语直引号前面有句末标点时算收尾，别的语言不�
   expect(sentence('קראת "שלום"')).toBe('קראת "שלום".');
   for (const code of ['en', 'ar', 'de'] as const) {
     useLanguage(code, {}, root);
-    expect(sentence('He said "no!"')).toBe('He said "no!".');
+    expect(sentence('He said "no!"')).toContain('He said "no!".');
   }
+});
+
+test('从右往左时整句是英文的日志两边加隔离符，句点留在英文右端', () => {
+  useLanguage('he', {}, root);
+  expect(sentence('you die')).toBe('\u2068You die.\u2069');
+  expect(sentence('You die...')).toBe('\u2068You die...\u2069');
+  // 已经加过的不再加；有本地文字的句子按页面方向排。
+  expect(sentence('\u2068You die.\u2069')).toBe('\u2068You die.\u2069');
+  expect(sentence('DM-300 מתקן את עצמו!')).toBe('DM-300 מתקן את עצמו!');
+  expect(sentence('\u2068גיבור\u2069: "\u2068שלום\u2069" ')).toBe(
+    '\u2068גיבור\u2069: "\u2068שלום\u2069" ',
+  );
+  useLanguage('de', {}, root);
+  expect(sentence('you die')).toBe('You die.');
 });

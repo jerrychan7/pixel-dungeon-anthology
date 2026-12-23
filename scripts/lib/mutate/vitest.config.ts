@@ -60,8 +60,8 @@ export default {
   test: {
     ...projectConfig.test,
     fsModuleCache: false,
-    // host.ts 用 createVitest 启动，它不设 VITEST，这里自己传。
-    projects: (await testProjects({ ...process.env, VITEST: 'true' })).map((project) => ({
+    // testProjects 看到 VITEST 才给出全部测试项目；host.ts 用 createVitest 启动以前自己设好了。
+    projects: (await testProjects()).map((project) => ({
       ...project,
       test: { ...project.test, fsModuleCache: false },
     })),
