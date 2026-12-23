@@ -21,7 +21,10 @@ function strings(tokens: readonly string[]): string[] {
         terms
           .map((term) =>
             term.startsWith('"')
-              ? term.slice(1, -1).replaceAll(/\\(["'n])/g, (_, c: string) => (c === 'n' ? '\n' : c))
+              ? term
+                  .slice(1, -1)
+                  .replaceAll(/\\(["'])/g, '$1')
+                  .replaceAll(String.raw`\n`, '\n')
               : '%s',
           )
           .join(''),

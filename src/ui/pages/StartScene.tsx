@@ -192,8 +192,8 @@ export function StartScene(props: {
                   {(current) => <Burst specks={current.specks} />}
                 </Show>
               </span>
-              {/* 原版显示 cl.name()，是全大写的枚举名，不是 title()。 */}
-              <span>{heroClass}</span>
+              {/* 原版显示 cl.name()，是全大写的枚举名。英文里它就是 title() 的大写，别的语言跟着译名走。 */}
+              <span>{HeroClass.title(heroClass).toUpperCase()}</span>
             </button>
           )}
         </For>
