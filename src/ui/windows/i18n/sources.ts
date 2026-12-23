@@ -4,6 +4,7 @@ import type { JavaSources } from '@shared/i18n';
 import type { en } from './en';
 
 export const sources = {
+  'Language.unreviewed': { own: '原版没有选语言这一项' },
   'Language.label': { own: '原版没有选语言这一项' },
   'Language.saveFailed': { own: '原版没有选语言这一项' },
   'WndCatalogus.title': ['windows/WndCatalogus', 'TXT_TITLE'],

@@ -5,6 +5,7 @@ import type { en } from './en';
 
 // 第三项是取用时去掉的后缀。own 是没照抄的原因。
 export default {
+  'Language.unreviewed': { own: '本项目自写的文字' },
   'Language.label': { own: '本项目自写的文字' },
   'Language.saveFailed': { own: '本项目自写的文字' },
   'WndItem.durability': ['shattered', 'windows.wndupgrade.durability'],

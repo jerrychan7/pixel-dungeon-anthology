@@ -99,6 +99,8 @@ export default {
     reason: '对照英文复查后修改（术语、语体、人称或错误）',
   },
   'ScrollOfRecharging.charged.one': ['remixed', 'ScrollOfRecharging_Info1a'],
+  'ScrollOfRecharging.charged.few': ['remixed', 'ScrollOfRecharging_Info1b'],
+  'ScrollOfRecharging.charged.many': ['remixed', 'ScrollOfRecharging_Info1b'],
   'ScrollOfRecharging.charged.other': ['remixed', 'ScrollOfRecharging_Info1b'],
   'ScrollOfRemoveCurse.cleansed': ['remixed', 'ScrollOfRemoveCurse_Proced'],
   'ScrollOfRemoveCurse.notCleansed': ['remixed', 'ScrollOfRemoveCurse_NoProced'],

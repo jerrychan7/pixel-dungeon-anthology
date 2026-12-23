@@ -8,6 +8,7 @@ export default {
   Language: {
     label: 'Idioma',
     saveFailed: 'No se ha podido guardar la partida, así que no se ha cambiado el idioma.',
+    unreviewed: 'Parte sin revisar por un hablante nativo',
   },
   WndItem: {
     durability: 'Durabilidad',

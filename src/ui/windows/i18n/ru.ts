@@ -8,6 +8,7 @@ export default {
   Language: {
     label: 'Язык',
     saveFailed: 'Не удалось сохранить игру, поэтому язык не изменён.',
+    unreviewed: 'Часть перевода не проверена носителем языка',
   },
   WndItem: {
     durability: 'Прочность',

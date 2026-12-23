@@ -26,13 +26,15 @@ test('地址里的参数记进设置，下次不带参数也生效；原来的 z
   expect(choose('', settings).language).toBe('zh-Hans');
 });
 
-test('没选过时按浏览器语言挑：中文浏览器默认简体，还没译全的语言不自动选', () => {
+test('没选过时按浏览器语言挑：中文浏览器默认简体，译全的语言才自动选', () => {
   const settings = createSettings(null);
   const auto = (...preferred: string[]) => choose('', settings, preferred).language;
   expect(auto('zh-CN')).toBe('zh-Hans');
   expect(auto('zh')).toBe('zh-Hans');
-  expect(auto('ja-JP', 'zh')).toBe('zh-Hans');
-  expect(auto('ja-JP')).toBe('en');
+  expect(auto('ja-JP', 'zh')).toBe('ja');
+  // 没有译全的语言跳过，取列表里下一个能自动选的。
+  expect(auto('it-IT', 'zh')).toBe('zh-Hans');
+  expect(auto('it-IT')).toBe('en');
   expect(auto('en-US', 'zh-CN')).toBe('en');
   // 列的是繁体时，后面只写 zh 的那一项不算简体。
   expect(auto('zh-TW', 'zh', 'en')).toBe('en');

@@ -7,7 +7,7 @@ import { blockPage } from '../block-page';
 import { choices, switchLanguage, wantedLanguage } from '../language-session';
 import { Button } from '../widgets/Button';
 import { t } from './i18n';
-import { languageLabel } from './language-label';
+import { isUnreviewed, languageLabel } from './language-label';
 import { settingsGame } from './settings-game';
 
 /** 等存档写完的时候什么也动不了；在地牢里时先存档再停住地牢。返回放开的办法。 */
@@ -59,6 +59,9 @@ export function LanguageList(props: {
               }}
             >
               <span lang={code}>{languageLabel(code, percent)}</span>
+              <Show when={isUnreviewed(code)}>
+                <small>{t('Language.unreviewed')}</small>
+              </Show>
             </Button>
           );
         }}

@@ -74,14 +74,14 @@ test('按语言取词、填参数', () => {
   expect(t('Item.prompt')).toBe('[[Choose]]');
 });
 
-export const partial = { Color: { red: '赤' } } satisfies Translation<typeof en, 'ja'>;
+export const partial = { Color: { red: '赤' } } satisfies Translation<typeof en, 'it'>;
 export const partialExtra = {
   // @ts-expect-error 未完成的语言也不能多键
   Color: { pink: '桃' },
-} satisfies Translation<typeof en, 'ja'>;
+} satisfies Translation<typeof en, 'it'>;
 
 test('未完成的语言缺的键显示英文', () => {
-  setLanguage('ja', { x: partial });
+  setLanguage('it', { x: partial });
   expect([t('Color.red'), t('Color.blue'), t('Item.full', { item: '剣' })]).toEqual([
     '赤',
     'blue',
@@ -166,7 +166,7 @@ const japanese = {
 };
 
 test('整句退回英文时，填进去的名字也用英文', () => {
-  setLanguage('ja', japanese);
+  setLanguage('it', japanese);
   expect(named('Name.wearing', { item: named('Name.armor') })).toBe(
     'You are wearing the cloth armor.',
   );
@@ -176,7 +176,7 @@ test('整句退回英文时，填进去的名字也用英文', () => {
 });
 
 test('首字母改过大写的名字也换得回来；译文相同的两个英文按最后一次取的换', () => {
-  setLanguage('fr', { n: { Name: { ...japanese.n.Name, armor: 'armure' } } });
+  setLanguage('nl', { n: { Name: { ...japanese.n.Name, armor: 'armure' } } });
   named('Name.armor');
   expect(named('Name.found', { name: 'Armure' })).toBe('Cloth armor found.');
   expect(named('Name.found', { name: named('Name.crippled') })).toBe('Crippled found.');
@@ -184,7 +184,7 @@ test('首字母改过大写的名字也换得回来；译文相同的两个英�
 });
 
 test('译出来的整句和简体中文不换名字', () => {
-  setLanguage('ja', { n: { Name: { armor: '布の鎧', found: '{name}を見つけた。' } } });
+  setLanguage('it', { n: { Name: { armor: '布の鎧', found: '{name}を見つけた。' } } });
   expect(named('Name.found', { name: named('Name.armor') })).toBe('布の鎧を見つけた。');
   setLanguage('zh-Hans', { n: { Name: { armor: '布甲' } } });
   expect(named('Name.found', { name: named('Name.armor') })).toBe('布甲 found.');

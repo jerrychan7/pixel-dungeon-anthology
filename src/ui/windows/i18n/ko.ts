@@ -8,6 +8,7 @@ export default {
   Language: {
     label: '언어',
     saveFailed: '게임을 저장하지 못해 언어를 바꾸지 않았습니다.',
+    unreviewed: '일부 번역은 원어민 검수를 거치지 않았습니다',
   },
   WndItem: {
     durability: '내구도',

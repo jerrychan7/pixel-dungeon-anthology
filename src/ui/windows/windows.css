@@ -147,6 +147,13 @@
   gap: calc(var(--px) * 2);
 }
 
+/* 语言名字下面的小字另起一行，放不下时换行。 */
+.pd-languages small {
+  display: block;
+  font: var(--text-caption);
+  white-space: normal;
+}
+
 /* 「没有换成」那一句占满一行。 */
 .pd-languages p {
   grid-column: 1 / -1;

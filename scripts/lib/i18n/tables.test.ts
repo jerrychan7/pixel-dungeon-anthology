@@ -120,8 +120,11 @@ describe('核对本身能发现错误', () => {
     writeFileSync(join(temp, 'src/a/i18n/index.ts'), "import { en } from './en';");
     writeFileSync(join(temp, 'src/a/i18n/ja.ts'), "satisfies Translation<typeof en, 'zh-Hans'>");
     expect(i18nDirs(temp)).toEqual(['src/a/i18n']);
-    // 缺 zh-Hans.ts（完整的语言）、多 old.ts、index.ts、ja.ts 标错语言。
-    expect(layoutProblems(temp, 'src/a/i18n')).toHaveLength(4);
+    // 缺其余完整语言的文件、多 old.ts、index.ts、ja.ts 标错语言。
+    const lacking = LANGUAGE_CODES.filter(
+      (code) => code !== 'en' && code !== 'ja' && LANGUAGES[code].complete,
+    );
+    expect(layoutProblems(temp, 'src/a/i18n')).toHaveLength(lacking.length + 3);
   });
 
   test('参数名写错和漏写、缺键、多键、缺复数形式', () => {

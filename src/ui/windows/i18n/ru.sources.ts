@@ -5,6 +5,7 @@ import type { en } from './en';
 
 // 第三项是取用时去掉的后缀。own 是没照抄的原因。
 export default {
+  'Language.unreviewed': { own: '自译，未经母语者审校' },
   'Language.label': { own: '自译，未经母语者审校' },
   'Language.saveFailed': { own: '自译，未经母语者审校' },
   'WndItem.durability': { own: '自译，未经母语者审校' },

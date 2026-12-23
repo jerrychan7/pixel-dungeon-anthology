@@ -8,6 +8,7 @@ export default {
   Language: {
     label: 'Langue',
     saveFailed: "La sauvegarde a échoué, la langue n'a donc pas été changée.",
+    unreviewed: 'Traduction en partie non relue par un natif',
   },
   WndItem: {
     durability: 'Durabilité',

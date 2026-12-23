@@ -14,6 +14,7 @@ export const en = {
   Language: {
     label: 'Language',
     saveFailed: "Couldn't save the game, so the language wasn't changed.",
+    unreviewed: 'Partly not reviewed by a native speaker',
   },
   WndItem: {
     durability: 'Durability',
