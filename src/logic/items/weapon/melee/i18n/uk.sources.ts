@@ -1,0 +1,138 @@
+// 每条译文出自哪个仓库的哪一条，测试按它逐条核对。新写的。
+
+import type { TranslationSources } from '@shared/i18n';
+import type { en } from './en';
+
+// 第三项是取用时去掉的后缀。own 是没照抄的原因。
+export default {
+  'MeleeWeapon.intro.plain': {
+    own: '自译，未经母语者审校',
+  },
+  'MeleeWeapon.intro.upgraded': {
+    own: '自译，未经母语者审校',
+  },
+  'MeleeWeapon.intro.degraded': {
+    own: '自译，未经母语者审校',
+  },
+  'MeleeWeapon.intro.broken': {
+    own: '自译，未经母语者审校',
+  },
+  'MeleeWeapon.damage': {
+    from: ['remixed', 'MeleeWeapon_Info2a'],
+    edits: [],
+    reason: '首尾空白照英文',
+  },
+  'MeleeWeapon.typicalDamage': {
+    own: '自译，未经母语者审校',
+  },
+  'MeleeWeapon.tooHeavy': {
+    own: '自译，未经母语者审校',
+  },
+  'MeleeWeapon.balance.fast': {
+    from: ['shattered', 'items.weapon.melee.scimitar.stats_desc'],
+    edits: [],
+    reason: '首尾空白照英文',
+  },
+  'MeleeWeapon.balance.slow': {
+    own: '自译，未经母语者审校',
+  },
+  'MeleeWeapon.balance.accurate': {
+    own: '自译，未经母语者审校',
+  },
+  'MeleeWeapon.balance.inaccurate': {
+    from: ['shattered', 'items.weapon.melee.sickle.stats_desc'],
+    edits: [],
+    reason: '首尾空白照英文',
+  },
+  'MeleeWeapon.balance.fastAccurate': {
+    own: '自译，未经母语者审校',
+  },
+  'MeleeWeapon.balance.fastInaccurate': {
+    own: '自译，未经母语者审校',
+  },
+  'MeleeWeapon.balance.slowAccurate': {
+    own: '自译，未经母语者审校',
+  },
+  'MeleeWeapon.balance.slowInaccurate': {
+    own: '自译，未经母语者审校',
+  },
+  'MeleeWeapon.balancedSpeed': {
+    from: ['remixed', 'MeleeWeapon_Info4a'],
+    edits: [],
+    reason: '首尾空白照英文',
+  },
+  'MeleeWeapon.balancedAccuracy': {
+    from: ['remixed', 'MeleeWeapon_Info4b'],
+    edits: [],
+    reason: '首尾空白照英文',
+  },
+  'MeleeWeapon.enchanted': {
+    own: '自译，未经母语者审校',
+  },
+  'MeleeWeapon.encumbered': {
+    own: '自译，未经母语者审校',
+  },
+  'MeleeWeapon.strong': {
+    own: '自译，未经母语者审校',
+  },
+  'MeleeWeapon.held': {
+    own: '自译，未经母语者审校',
+  },
+  'MeleeWeapon.heldCursed': {
+    own: '自译，未经母语者审校',
+  },
+  'MeleeWeapon.lurking': {
+    own: '自译，未经母语者审校',
+  },
+  'BattleAxe.name': ['shattered', 'items.weapon.melee.battleaxe.name'],
+  'BattleAxe.info': {
+    own: '自译，未经母语者审校',
+  },
+  'Dagger.name': ['shattered', 'items.weapon.melee.dagger.name'],
+  'Dagger.info': {
+    from: ['remixed', 'Dagger_Info'],
+    edits: [['з зручною рукояткою', "із потертим дерев'яним руків'ям."]],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
+  },
+  'Glaive.name': ['shattered', 'items.weapon.melee.glaive.name'],
+  'Glaive.info': {
+    own: '自译，未经母语者审校',
+  },
+  'Knuckles.name': ['remixed', 'Knuckles_Name'],
+  'Knuckles.info': {
+    own: '自译，未经母语者审校',
+  },
+  'Longsword.name': ['shattered', 'items.weapon.melee.longsword.name'],
+  'Longsword.info': {
+    own: '自译，未经母语者审校',
+  },
+  'Mace.name': ['shattered', 'items.weapon.melee.mace.name'],
+  'Mace.info': {
+    own: '自译，未经母语者审校',
+  },
+  'Quarterstaff.name': ['shattered', 'items.weapon.melee.quarterstaff.name'],
+  'Quarterstaff.info': ['shattered', 'items.weapon.melee.quarterstaff.desc'],
+  'ShortSword.selectWeapon': ['remixed', 'ShortSword_Select'],
+  'ShortSword.reforged': {
+    own: '自译，未经母语者审校',
+  },
+  'ShortSword.notBoomerang': {
+    own: '自译，未经母语者审校',
+  },
+  'ShortSword.name': ['remixed', 'ShortSword_Name'],
+  'ShortSword.info': {
+    own: '自译，未经母语者审校',
+  },
+  'Spear.name': ['shattered', 'items.weapon.melee.spear.name'],
+  'Spear.info': {
+    own: '自译，未经母语者审校',
+  },
+  'Sword.name': ['shattered', 'items.weapon.melee.sword.name'],
+  'Sword.info': {
+    own: '自译，未经母语者审校',
+  },
+  'WarHammer.name': ['shattered', 'items.weapon.melee.warhammer.name'],
+  'WarHammer.info': {
+    own: '自译，未经母语者审校',
+  },
+} satisfies TranslationSources<typeof en>;

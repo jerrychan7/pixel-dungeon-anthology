@@ -1,0 +1,99 @@
+// 每条译文出自哪个仓库的哪一条，测试按它逐条核对。新写的。
+
+import type { TranslationSources } from '@shared/i18n';
+import type { en } from './en';
+
+// 第三项是取用时去掉的后缀。own 是没照抄的原因。
+export default {
+  'AboutScene.title': ['shattered', 'scenes.titlescene.about'],
+  'AboutScene.text': {
+    own: '自译，未经母语者审校',
+  },
+  'AboutScene.edition': {
+    own: '自译，未经母语者审校',
+  },
+  'AboutScene.translations': {
+    own: '自译，未经母语者审校',
+  },
+  'AmuletScene.amulet': ['shattered', 'items.amulet.name'],
+  'AmuletScene.text': {
+    own: '自译，未经母语者审校',
+  },
+  'AmuletScene.exit': {
+    own: '自译，未经母语者审校',
+  },
+  'AmuletScene.stay': ['shattered', 'scenes.amuletscene.stay'],
+  'BadgesScene.title': {
+    from: ['shattered', 'windows.wndjournal$badgestab.title_main_menu'],
+    edits: [['Ваші', 'Твої']],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
+  },
+  'BadgesScene.locked': {
+    own: '自译，未经母语者审校',
+  },
+  'ExitButton.back': ['shattered', 'windows.wndkeybindings.back'],
+  'InterlevelScene.descending': ['shattered', 'scenes.interlevelscene$mode.descend'],
+  'InterlevelScene.ascending': ['shattered', 'scenes.interlevelscene$mode.ascend'],
+  'InterlevelScene.loading': ['shattered', 'scenes.interlevelscene$mode.continue'],
+  'InterlevelScene.resurrecting': ['shattered', 'scenes.interlevelscene$mode.resurrect'],
+  'InterlevelScene.returning': ['shattered', 'scenes.interlevelscene$mode.return'],
+  'InterlevelScene.falling': ['shattered', 'scenes.interlevelscene$mode.fall'],
+  'InterlevelScene.fileNotFound': {
+    from: ['remixed', 'InterLevelScene_FileNotFound'],
+    edits: [['До чого б це...', 'Чомусь.']],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
+  },
+  'InterlevelScene.error': ['remixed', 'InterLevelScene_ErrorGeneric'],
+  'RankingsScene.title': {
+    own: '自译，未经母语者审校',
+  },
+  'RankingsScene.noGames': {
+    own: '自译，未经母语者审校',
+  },
+  'RankingsScene.total': {
+    from: ['shattered', 'scenes.rankingsscene.total'],
+    edits: [],
+    reason: '首尾空白照英文',
+  },
+  'RankingsScene.noInfo': ['shattered', 'scenes.rankingsscene.no_info'],
+  'RankingsScene.unreadable': {
+    own: '自译，未经母语者审校',
+  },
+  'StartScene.selectHero': {
+    own: '自译，未经母语者审校',
+  },
+  'StartScene.challenges': ['shattered', 'scenes.heroselectscene.randomize_chals_title'],
+  'StartScene.unlock': {
+    own: '自译，未经母语者审校',
+  },
+  'StartScene.load': ['remixed', 'StartScene_Load'],
+  'StartScene.newGame': ['shattered', 'scenes.startscene.new'],
+  'StartScene.erase': ['remixed', 'StartScene_Erase'],
+  'StartScene.depthLevel': {
+    own: '自译，未经母语者审校',
+  },
+  'StartScene.really': ['remixed', 'StartScene_Really'],
+  'StartScene.warning': ['remixed', 'StartScene_Warning'],
+  'StartScene.yes': ['remixed', 'StartScene_Yes'],
+  'StartScene.no': ['remixed', 'StartScene_No'],
+  'StartScene.winTheGame': {
+    own: '自译，未经母语者审校',
+  },
+  'StartScene.damagedSave': {
+    own: '自译，未经母语者审校',
+  },
+  'SurfaceScene.pet': {
+    own: '自译，未经母语者审校',
+  },
+  'SurfaceScene.gameOver': ['shattered', 'scenes.surfacescene.exit'],
+  'TitleScene.name': {
+    own: '自译，未经母语者审校',
+  },
+  'TitleScene.play': ['shattered', 'scenes.titlescene.play'],
+  'TitleScene.rankings': {
+    own: '自译，未经母语者审校',
+  },
+  'TitleScene.badges': ['shattered', 'windows.wndjournal$badgestab.title'],
+  'TitleScene.about': ['shattered', 'scenes.titlescene.about'],
+  'TitleScene.settings': ['shattered', 'scenes.titlescene.settings'],
+} satisfies TranslationSources<typeof en>;

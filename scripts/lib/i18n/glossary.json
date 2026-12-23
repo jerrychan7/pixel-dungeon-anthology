@@ -13,7 +13,8 @@
         "de": ["Attentäter"],
         "es": ["asesino"],
         "pt-BR": ["assassino"],
-        "pl": ["skrytobójca"]
+        "pl": ["skrytobójca"],
+        "uk": ["вбивця"]
       }
     },
     {
@@ -29,7 +30,8 @@
         "fr": ["sac à dos"],
         "es": ["mochila"],
         "pt-BR": ["mochila"],
-        "pl": ["plecak"]
+        "pl": ["plecak"],
+        "uk": ["рюкзак"]
       },
       "sentences": false
     },
@@ -46,7 +48,8 @@
         "fr": ["mage de guerre"],
         "es": ["mago de batalla"],
         "pt-BR": ["mago de batalha"],
-        "pl": ["mag bojowy"]
+        "pl": ["mag bojowy"],
+        "uk": ["бойовий маг"]
       }
     },
     {
@@ -62,7 +65,8 @@
         "fr": ["berserker"],
         "es": ["frenético"],
         "pt-BR": ["berserker"],
-        "pl": ["berserk"]
+        "pl": ["berserk"],
+        "uk": ["берсерк"]
       },
       "from": {
         "fr": "自译"
@@ -81,7 +85,8 @@
         "fr": ["traceur"],
         "es": ["acróbata"],
         "pt-BR": ["corredor"],
-        "pl": ["sprinter"]
+        "pl": ["sprinter"],
+        "uk": ["бігун"]
       },
       "from": {
         "ja": "自译"
@@ -100,7 +105,8 @@
         "fr": ["gladiateur"],
         "es": ["gladiador"],
         "pt-BR": ["gladiador"],
-        "pl": ["gladiator"]
+        "pl": ["gladiator"],
+        "uk": ["гладіатор"]
       }
     },
     {
@@ -116,7 +122,8 @@
         "fr": ["chasseresse"],
         "es": ["cazadora"],
         "pt-BR": ["caçadora"],
-        "pl": ["łowczyni"]
+        "pl": ["łowczyni"],
+        "uk": ["мисливиця"]
       },
       "note": "四个职业之一"
     },
@@ -132,7 +139,8 @@
         "de": ["Magier"],
         "es": ["mago"],
         "pt-BR": ["mago"],
-        "pl": ["mag"]
+        "pl": ["mag"],
+        "uk": ["маг"]
       },
       "note": "四个职业之一"
     },
@@ -149,7 +157,8 @@
         "fr": ["voleur"],
         "es": ["pícaro"],
         "pt-BR": ["ladino"],
-        "pl": ["łotrzyk", "łotrzykowie"]
+        "pl": ["łotrzyk", "łotrzykowie"],
+        "uk": ["розбійник"]
       },
       "note": "四个职业之一"
     },
@@ -166,7 +175,8 @@
         "fr": ["tireuse d'élite"],
         "es": ["francotiradora"],
         "pt-BR": ["atiradora"],
-        "pl": ["strzelczyni"]
+        "pl": ["strzelczyni"],
+        "uk": ["снайпер"]
       }
     },
     {
@@ -182,7 +192,8 @@
         "fr": ["gardienne"],
         "es": ["guardabosques"],
         "pt-BR": ["Guardiã"],
-        "pl": ["strażniczka"]
+        "pl": ["strażniczka"],
+        "uk": ["ліснича"]
       }
     },
     {
@@ -198,7 +209,8 @@
         "fr": ["sorcier"],
         "es": ["brujo"],
         "pt-BR": ["bruxo"],
-        "pl": ["czarnoksiężnik"]
+        "pl": ["czarnoksiężnik"],
+        "uk": ["чорнокнижник"]
       }
     },
     {
@@ -214,7 +226,8 @@
         "fr": ["guerrier"],
         "es": ["guerrero"],
         "pt-BR": ["guerreiro"],
-        "pl": ["wojownik"]
+        "pl": ["wojownik"],
+        "uk": ["воїн"]
       },
       "note": "四个职业之一"
     },
@@ -233,7 +246,8 @@
         "fr": ["précision", "précis"],
         "es": ["precisión", "precis", "puntería", "certer"],
         "pt-BR": ["precisão", "precis"],
-        "pl": ["celność"]
+        "pl": ["celność"],
+        "uk": ["влучність"]
       }
     },
     {
@@ -251,7 +265,8 @@
         "fr": ["armure"],
         "es": ["armadura"],
         "pt-BR": ["armadura"],
-        "pl": ["zbroja", "pancerz"]
+        "pl": ["zbroja", "pancerz"],
+        "uk": ["обладунок"]
       },
       "except": [
         {
@@ -276,7 +291,8 @@
         "fr": ["badge"],
         "es": ["medalla"],
         "pt-BR": ["emblema"],
-        "pl": ["odznaka"]
+        "pl": ["odznaka"],
+        "uk": ["відзнака"]
       },
       "except": [
         {
@@ -306,7 +322,8 @@
         "fr": ["boss"],
         "es": ["jefe"],
         "pt-BR": ["chefe", "boss"],
-        "pl": ["boss"]
+        "pl": ["boss"],
+        "uk": ["бос"]
       }
     },
     {
@@ -324,7 +341,8 @@
         "fr": ["cassé", "cass", "brisé"],
         "es": ["roto", "romp"],
         "pt-BR": ["quebrado", "quebr"],
-        "pl": ["zepsuty"]
+        "pl": ["zepsuty"],
+        "uk": ["зламаний"]
       },
       "except": [
         {
@@ -374,7 +392,8 @@
         "fr": ["niveau"],
         "es": ["nivel"],
         "pt-BR": ["nível"],
-        "pl": ["poziom"]
+        "pl": ["poziom"],
+        "uk": ["рівень"]
       },
       "from": {
         "de": "自译"
@@ -395,7 +414,8 @@
         "fr": ["malédiction", "maudit"],
         "es": ["maldición", "maldi", "maldito"],
         "pt-BR": ["maldição", "amaldiço", "maldi"],
-        "pl": ["klątwa"]
+        "pl": ["klątwa"],
+        "uk": ["прокляття"]
       }
     },
     {
@@ -413,7 +433,8 @@
         "fr": ["dommage", "dégât"],
         "es": ["daño"],
         "pt-BR": ["dano"],
-        "pl": ["obrażenia"]
+        "pl": ["obrażenia"],
+        "uk": ["шкода"]
       }
     },
     {
@@ -431,7 +452,8 @@
         "fr": ["étage", "profondeur"],
         "es": ["piso", "profundidad"],
         "pt-BR": ["andar"],
-        "pl": ["piętro"]
+        "pl": ["piętro"],
+        "uk": ["поверх"]
       }
     },
     {
@@ -449,7 +471,8 @@
         "fr": ["donjon"],
         "es": ["mazmorra"],
         "pt-BR": ["masmorra"],
-        "pl": ["lochy", "loch"]
+        "pl": ["lochy", "loch"],
+        "uk": ["підземелля"]
       },
       "except": [
         {
@@ -544,7 +567,8 @@
         "fr": ["enchantement", "enchant"],
         "es": ["encantamiento", "encant"],
         "pt-BR": ["encantamento", "encant"],
-        "pl": ["zaklinać", "zaklęcie"]
+        "pl": ["zaklinać", "zaklęcie"],
+        "uk": ["зачарувати", "чари"]
       },
       "except": [
         {
@@ -624,7 +648,8 @@
         "fr": ["équiper", "équip"],
         "es": ["equipar", "equip"],
         "pt-BR": ["equipar", "equip"],
-        "pl": ["załóż"]
+        "pl": ["załóż"],
+        "uk": ["надягти"]
       },
       "except": [
         {
@@ -684,7 +709,8 @@
         "fr": ["esquiver", "esquiv"],
         "es": ["esquivar", "esquiv", "evad"],
         "pt-BR": ["esquivar", "esquiv", "desvi", "evit"],
-        "pl": ["unik"]
+        "pl": ["unik"],
+        "uk": ["ухиляння"]
       }
     },
     {
@@ -702,7 +728,8 @@
         "fr": ["expérience"],
         "es": ["experiencia"],
         "pt-BR": ["experiência"],
-        "pl": ["doświadczenie"]
+        "pl": ["doświadczenie"],
+        "uk": ["досвід"]
       }
     },
     {
@@ -720,7 +747,8 @@
         "fr": ["glyphe"],
         "es": ["glifo"],
         "pt-BR": ["glifo"],
-        "pl": ["glif"]
+        "pl": ["glif"],
+        "uk": ["руна"]
       }
     },
     {
@@ -738,7 +766,8 @@
         "fr": ["santé", "vie", "PV"],
         "es": ["vida", "salud"],
         "pt-BR": ["vida", "saúde"],
-        "pl": ["zdrowie"]
+        "pl": ["zdrowie"],
+        "uk": ["здоров'я"]
       },
       "except": [
         {
@@ -768,7 +797,8 @@
         "fr": ["faim"],
         "es": ["hambre", "hambr"],
         "pt-BR": ["fome"],
-        "pl": ["głód"]
+        "pl": ["głód"],
+        "uk": ["голод"]
       }
     },
     {
@@ -786,7 +816,8 @@
         "fr": ["identifier", "identifi"],
         "es": ["identificar", "identific"],
         "pt-BR": ["identificar", "identific"],
-        "pl": ["zidentyfikować"]
+        "pl": ["zidentyfikować"],
+        "uk": ["розпізнати"]
       },
       "except": [
         {
@@ -816,7 +847,8 @@
         "fr": ["clé", "clef"],
         "es": ["llave"],
         "pt-BR": ["chave"],
-        "pl": ["klucz"]
+        "pl": ["klucz"],
+        "uk": ["ключ"]
       }
     },
     {
@@ -834,7 +866,8 @@
         "fr": ["monstre"],
         "es": ["monstruo"],
         "pt-BR": ["monstro"],
-        "pl": ["potwór"]
+        "pl": ["potwór"],
+        "uk": ["монстр"]
       }
     },
     {
@@ -852,7 +885,8 @@
         "fr": ["potion"],
         "es": ["poción", "pocion"],
         "pt-BR": ["poção", "poçõe"],
-        "pl": ["mikstura"]
+        "pl": ["mikstura"],
+        "uk": ["зілля"]
       }
     },
     {
@@ -870,7 +904,8 @@
         "fr": ["anneau"],
         "es": ["anillo"],
         "pt-BR": ["anel", "anéis"],
-        "pl": ["pierścień"]
+        "pl": ["pierścień"],
+        "uk": ["перстень"]
       },
       "from": {
         "ja": "自译"
@@ -891,7 +926,8 @@
         "fr": ["parchemin"],
         "es": ["pergamino"],
         "pt-BR": ["pergaminho"],
-        "pl": ["zwój"]
+        "pl": ["zwój"],
+        "uk": ["сувій"]
       },
       "from": {
         "ja": "自译"
@@ -919,7 +955,8 @@
         "fr": ["graine"],
         "es": ["semilla"],
         "pt-BR": ["semente"],
-        "pl": ["nasiono"]
+        "pl": ["nasiono"],
+        "uk": ["насіння"]
       },
       "except": [
         {
@@ -944,7 +981,8 @@
         "fr": ["force"],
         "es": ["fuerza"],
         "pt-BR": ["força"],
-        "pl": ["siła"]
+        "pl": ["siła"],
+        "uk": ["сила"]
       },
       "except": [
         {
@@ -974,7 +1012,8 @@
         "fr": ["piège"],
         "es": ["trampa"],
         "pt-BR": ["armadilha"],
-        "pl": ["pułapka"]
+        "pl": ["pułapka"],
+        "uk": ["пастка"]
       }
     },
     {
@@ -992,7 +1031,8 @@
         "fr": ["améliorer", "amélior"],
         "es": ["mejorar", "mejor", "actualiz"],
         "pt-BR": ["aprimorar", "atualiz", "melhor", "aprimor", "atualizar"],
-        "pl": ["ulepszenie"]
+        "pl": ["ulepszenie"],
+        "uk": ["покращення"]
       }
     },
     {
@@ -1010,7 +1050,8 @@
         "fr": ["baguette", "sceptre"],
         "es": ["varita"],
         "pt-BR": ["varinha"],
-        "pl": ["różdżka"]
+        "pl": ["różdżka"],
+        "uk": ["паличка"]
       }
     },
     {
@@ -1028,7 +1069,8 @@
         "fr": ["arme"],
         "es": ["arma"],
         "pt-BR": ["arma"],
-        "pl": ["broń"]
+        "pl": ["broń"],
+        "uk": ["зброя"]
       },
       "except": [
         {
@@ -1051,7 +1093,8 @@
         "fr": ["amulette de Yendor"],
         "es": ["amuleto de yendor"],
         "pt-BR": ["amuleto de yendor"],
-        "pl": ["Amulet Yendoru"]
+        "pl": ["Amulet Yendoru"],
+        "uk": ["Амулет Єндера"]
       },
       "replaces": {
         "zh-Hans": ["Yendor护身符"],
@@ -1071,7 +1114,8 @@
         "fr": ["ankh"],
         "es": ["ankh"],
         "pt-BR": ["ankh"],
-        "pl": ["ankh"]
+        "pl": ["ankh"],
+        "uk": ["анх"]
       },
       "replaces": {
         "zh-Hans": ["复活十字架", "十字架"]
@@ -1090,7 +1134,8 @@
         "fr": ["kit pour armure"],
         "es": ["Kit para armadura"],
         "pt-BR": ["kit armadura"],
-        "pl": ["zestaw narzędzi płatnerskich"]
+        "pl": ["zestaw narzędzi płatnerskich"],
+        "uk": ["набір зброяра"]
       }
     },
     {
@@ -1106,7 +1151,8 @@
         "fr": ["hache de guerre"],
         "es": ["hacha de combate"],
         "pt-BR": ["machado de batalha"],
-        "pl": ["topór bojowy"]
+        "pl": ["topór bojowy"],
+        "uk": ["бойова сокира"]
       }
     },
     {
@@ -1122,7 +1168,8 @@
         "fr": ["bombe"],
         "es": ["bomba"],
         "pt-BR": ["bomba"],
-        "pl": ["bomba"]
+        "pl": ["bomba"],
+        "uk": ["бомба"]
       },
       "sentences": false
     },
@@ -1138,7 +1185,8 @@
         "de": ["Bumerang"],
         "es": ["búmeran"],
         "pt-BR": ["bumerangue"],
-        "pl": ["bumerang"]
+        "pl": ["bumerang"],
+        "uk": ["бумеранг"]
       },
       "replaces": {
         "zh-Hans": ["回力镖"]
@@ -1157,7 +1205,8 @@
         "fr": ["viande grillée"],
         "es": ["carne a la brasa"],
         "pt-BR": ["carne grelhada"],
-        "pl": ["grillowane mięso"]
+        "pl": ["grillowane mięso"],
+        "uk": ["смажене м'ясо"]
       }
     },
     {
@@ -1173,7 +1222,8 @@
         "fr": ["armure en lin"],
         "es": ["armadura de tela"],
         "pt-BR": ["armadura de pano"],
-        "pl": ["płócienna zbroja"]
+        "pl": ["płócienna zbroja"],
+        "uk": ["тканинний обладунок"]
       },
       "except": [
         {
@@ -1196,7 +1246,8 @@
         "fr": ["poussière d'os"],
         "es": ["polvo cadavérico"],
         "pt-BR": ["pó de cadáver"],
-        "pl": ["trupi pył"]
+        "pl": ["trupi pył"],
+        "uk": ["трупний пил"]
       }
     },
     {
@@ -1212,7 +1263,8 @@
         "fr": ["fléchette paralysante"],
         "es": ["dardo paralizante"],
         "pt-BR": ["dardo envenenado"],
-        "pl": ["rzutka z kurarą"]
+        "pl": ["rzutka z kurarą"],
+        "uk": ["дротик з кураре"]
       }
     },
     {
@@ -1228,7 +1280,8 @@
         "fr": ["dague"],
         "es": ["daga"],
         "pt-BR": ["adaga"],
-        "pl": ["sztylet"]
+        "pl": ["sztylet"],
+        "uk": ["кинджал"]
       }
     },
     {
@@ -1244,7 +1297,8 @@
         "fr": ["minerai d'or sombre"],
         "es": ["mineral de oro oscuro"],
         "pt-BR": ["minério de ouro escuro"],
-        "pl": ["ruda ciemnego złota"]
+        "pl": ["ruda ciemnego złota"],
+        "uk": ["руда темного золота"]
       }
     },
     {
@@ -1260,7 +1314,8 @@
         "fr": ["fléchette"],
         "es": ["dardo"],
         "pt-BR": ["dardo"],
-        "pl": ["strzałka"]
+        "pl": ["strzałka"],
+        "uk": ["дротик"]
       },
       "sentences": false
     },
@@ -1277,7 +1332,8 @@
         "fr": ["Pot à rosée"],
         "es": ["frasco de rocío"],
         "pt-BR": ["frasco de orvalho"],
-        "pl": ["fiolka na rosę"]
+        "pl": ["fiolka na rosę"],
+        "uk": ["флакон для роси"]
       },
       "except": [
         {
@@ -1300,7 +1356,8 @@
         "fr": ["perle de rosée"],
         "es": ["gota de rocío"],
         "pt-BR": ["gota de orvalho"],
-        "pl": ["kropla rosy"]
+        "pl": ["kropla rosy"],
+        "uk": ["крапля роси"]
       }
     },
     {
@@ -1316,7 +1373,8 @@
         "fr": ["rose séchée"],
         "es": ["rosa marchita"],
         "pt-BR": ["rosa murcha"],
-        "pl": ["uschnięta róża"]
+        "pl": ["uschnięta róża"],
+        "uk": ["всохла троянда"]
       }
     },
     {
@@ -1332,7 +1390,8 @@
         "fr": ["jeton de nain"],
         "es": ["token de enano"],
         "pt-BR": ["insígnia do anão"],
-        "pl": ["krasnoludzki żeton"]
+        "pl": ["krasnoludzki żeton"],
+        "uk": ["дварфський жетон"]
       }
     },
     {
@@ -1348,7 +1407,8 @@
         "fr": ["carpaccio gelé"],
         "es": ["carpaccio congelado"],
         "pt-BR": ["carpaccio congelado"],
-        "pl": ["mrożone carpaccio"]
+        "pl": ["mrożone carpaccio"],
+        "uk": ["заморожене м'ясо"]
       }
     },
     {
@@ -1364,7 +1424,8 @@
         "fr": ["crâne de rat géant"],
         "es": ["cráneo de rata gigante"],
         "pt-BR": ["crânio de rato gigante"],
-        "pl": ["czaszka olbrzymiego szczura"]
+        "pl": ["czaszka olbrzymiego szczura"],
+        "uk": ["череп гігантського щура"]
       }
     },
     {
@@ -1380,7 +1441,8 @@
         "fr": ["pertuisane"],
         "es": ["guja"],
         "pt-BR": ["glaive"],
-        "pl": ["glewia"]
+        "pl": ["glewia"],
+        "uk": ["глефа"]
       }
     },
     {
@@ -1396,7 +1458,8 @@
         "fr": ["or"],
         "es": ["oro"],
         "pt-BR": ["ouro"],
-        "pl": ["złoto"]
+        "pl": ["złoto"],
+        "uk": ["золото"]
       },
       "sentences": false
     },
@@ -1413,7 +1476,8 @@
         "fr": ["clé dorée"],
         "es": ["llave dorada"],
         "pt-BR": ["chave dourada"],
-        "pl": ["złoty klucz"]
+        "pl": ["złoty klucz"],
+        "uk": ["золотий ключ"]
       },
       "from": {
         "fr": "自译"
@@ -1439,7 +1503,8 @@
         "fr": ["pot de miel"],
         "es": ["tarro de miel"],
         "pt-BR": ["pote de mel"],
-        "pl": ["dzban miodu"]
+        "pl": ["dzban miodu"],
+        "uk": ["медовий горщик"]
       }
     },
     {
@@ -1455,7 +1520,8 @@
         "fr": ["cape de la chasseresse"],
         "es": ["capa de cazadora"],
         "pt-BR": ["capa de caçadora"],
-        "pl": ["peleryna łowczyni"]
+        "pl": ["peleryna łowczyni"],
+        "uk": ["мисливський плащ"]
       },
       "from": {
         "ja": "自译"
@@ -1474,7 +1540,8 @@
         "fr": ["fléchette incendiaire"],
         "es": ["dardo incendiario"],
         "pt-BR": ["dardo incendiário"],
-        "pl": ["rzutka zapalająca"]
+        "pl": ["rzutka zapalająca"],
+        "uk": ["запальний дротик"]
       }
     },
     {
@@ -1490,7 +1557,8 @@
         "fr": ["clé en fer"],
         "es": ["llave de acero"],
         "pt-BR": ["chave de ferro"],
-        "pl": ["żelazny klucz"]
+        "pl": ["żelazny klucz"],
+        "uk": ["залізний ключ"]
       },
       "from": {
         "fr": "自译"
@@ -1516,7 +1584,8 @@
         "fr": ["javelot"],
         "es": ["jabalina"],
         "pt-BR": ["azagaia"],
-        "pl": ["oszczep"]
+        "pl": ["oszczep"],
+        "uk": ["метальний спис"]
       }
     },
     {
@@ -1532,7 +1601,8 @@
         "fr": ["anneau de clé"],
         "es": ["Llavero"],
         "pt-BR": ["chaveiro"],
-        "pl": ["kółko na klucze"]
+        "pl": ["kółko na klucze"],
+        "uk": ["кільце для ключів"]
       }
     },
     {
@@ -1548,7 +1618,8 @@
         "fr": ["poing américain"],
         "es": ["nudillera"],
         "pt-BR": ["Soco Inglês"],
-        "pl": ["kastet"]
+        "pl": ["kastet"],
+        "uk": ["кастет"]
       }
     },
     {
@@ -1564,7 +1635,8 @@
         "fr": ["armure de cuir"],
         "es": ["armadura de cuero"],
         "pt-BR": ["armadura de couro"],
-        "pl": ["skórzana zbroja"]
+        "pl": ["skórzana zbroja"],
+        "uk": ["шкіряний обладунок"]
       }
     },
     {
@@ -1580,7 +1652,8 @@
         "fr": ["balise de Lloyd"],
         "es": ["baliza de lloyd"],
         "pt-BR": ["Transmissor de Lloyd"],
-        "pl": ["latarnia Lloyda"]
+        "pl": ["latarnia Lloyda"],
+        "uk": ["маяк Ллойда"]
       },
       "from": {
         "de": "自译"
@@ -1599,7 +1672,8 @@
         "fr": ["épée longue"],
         "es": ["espada larga"],
         "pt-BR": ["espada longa"],
-        "pl": ["miecz półtoraręczny"]
+        "pl": ["miecz półtoraręczny"],
+        "uk": ["клеймор"]
       }
     },
     {
@@ -1615,7 +1689,8 @@
         "fr": ["masse"],
         "es": ["maza"],
         "pt-BR": ["clava"],
-        "pl": ["buława"]
+        "pl": ["buława"],
+        "uk": ["булава"]
       },
       "sentences": false
     },
@@ -1632,7 +1707,8 @@
         "fr": ["robe de mage"],
         "es": ["túnica de mago"],
         "pt-BR": ["robe de mago"],
-        "pl": ["szata maga"]
+        "pl": ["szata maga"],
+        "uk": ["мантія мага"]
       }
     },
     {
@@ -1648,7 +1724,8 @@
         "fr": ["armure de mailles"],
         "es": ["armadura de malla"],
         "pt-BR": ["armadura de malha"],
-        "pl": ["kolczuga"]
+        "pl": ["kolczuga"],
+        "uk": ["кольчуга"]
       }
     },
     {
@@ -1664,7 +1741,8 @@
         "fr": ["viande mystérieuse"],
         "es": ["carne misteriosa"],
         "pt-BR": ["carne misteriosa"],
-        "pl": ["tajemnicze mięso"]
+        "pl": ["tajemnicze mięso"],
+        "uk": ["загадкове м'ясо"]
       }
     },
     {
@@ -1680,7 +1758,8 @@
         "fr": ["ration hors de prix"],
         "es": ["ración de comida demasiado cara"],
         "pt-BR": ["ração acima do preço"],
-        "pl": ["zdzierska racja żywnościowa"]
+        "pl": ["zdzierska racja żywnościowa"],
+        "uk": ["задорогий сухпайок"]
       }
     },
     {
@@ -1696,7 +1775,8 @@
         "fr": ["tourte"],
         "es": ["empanada"],
         "pt-BR": ["salgado"],
-        "pl": ["pasztecik"]
+        "pl": ["pasztecik"],
+        "uk": ["пиріжок"]
       }
     },
     {
@@ -1712,7 +1792,8 @@
         "ja": ["幻の魚"],
         "ko": ["환영 물고기"],
         "ru": ["призрачная рыба", "призрачной рыбой"],
-        "pl": ["widmowa ryba"]
+        "pl": ["widmowa ryba"],
+        "uk": ["примарна риба"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -1739,7 +1820,8 @@
         "fr": ["pioche"],
         "es": ["pico"],
         "pt-BR": ["picareta"],
-        "pl": ["kilof"]
+        "pl": ["kilof"],
+        "uk": ["кирка"]
       }
     },
     {
@@ -1755,7 +1837,8 @@
         "fr": ["armure de plates"],
         "es": ["armadura laminada"],
         "pt-BR": ["armadura de placa"],
-        "pl": ["zbroja płytowa"]
+        "pl": ["zbroja płytowa"],
+        "uk": ["латний обладунок"]
       }
     },
     {
@@ -1771,7 +1854,8 @@
         "fr": ["potion d'expérience"],
         "es": ["Poción de experiencia"],
         "pt-BR": ["poção de experiência"],
-        "pl": ["mikstura doświadczenia"]
+        "pl": ["mikstura doświadczenia"],
+        "uk": ["зілля Досвіду"]
       }
     },
     {
@@ -1787,7 +1871,8 @@
         "fr": ["potion de froid"],
         "es": ["Poción de escarcha"],
         "pt-BR": ["poção gélida"],
-        "pl": ["mikstura mrozu"]
+        "pl": ["mikstura mrozu"],
+        "uk": ["зілля Морозу"]
       }
     },
     {
@@ -1803,7 +1888,8 @@
         "fr": ["potion de soins"],
         "es": ["Poción de curación"],
         "pt-BR": ["poção da cura"],
-        "pl": ["mikstura uzdrawiająca"]
+        "pl": ["mikstura uzdrawiająca"],
+        "uk": ["зілля Зцілення"]
       }
     },
     {
@@ -1819,7 +1905,8 @@
         "fr": ["potion d'invisibilité"],
         "es": ["Poción de invisibilidad"],
         "pt-BR": ["poção de invisibilidade"],
-        "pl": ["mikstura niewidzialności"]
+        "pl": ["mikstura niewidzialności"],
+        "uk": ["зілля Невидимості"]
       }
     },
     {
@@ -1835,7 +1922,8 @@
         "fr": ["potion de lévitation"],
         "es": ["Poción de levitación"],
         "pt-BR": ["poção de levitação"],
-        "pl": ["mikstura lewitacji"]
+        "pl": ["mikstura lewitacji"],
+        "uk": ["зілля Левітації"]
       }
     },
     {
@@ -1851,7 +1939,8 @@
         "fr": ["potion de feu liquide"],
         "es": ["Poción de llama líquida"],
         "pt-BR": ["poção da chama líquida"],
-        "pl": ["mikstura ciekłych płomieni"]
+        "pl": ["mikstura ciekłych płomieni"],
+        "uk": ["зілля Рідкого полум'я"]
       }
     },
     {
@@ -1867,7 +1956,8 @@
         "fr": ["Potion de Vigueur"],
         "es": ["Poción de Poder"],
         "pt-BR": ["Poção de Poder"],
-        "pl": ["mikstura potęgi"]
+        "pl": ["mikstura potęgi"],
+        "uk": ["зілля Могутності"]
       }
     },
     {
@@ -1883,7 +1973,8 @@
         "fr": ["potion de vision spirituelle"],
         "es": ["Poción de visión mental"],
         "pt-BR": ["poção de visão mental"],
-        "pl": ["mikstura wizji umysłów"]
+        "pl": ["mikstura wizji umysłów"],
+        "uk": ["зілля Ментального зору"]
       }
     },
     {
@@ -1899,7 +1990,8 @@
         "fr": ["potion de gaz paralysant"],
         "es": ["Poción de gas paralizante"],
         "pt-BR": ["poção de gás paralítico"],
-        "pl": ["mikstura paraliżującego gazu"]
+        "pl": ["mikstura paraliżującego gazu"],
+        "uk": ["зілля Паралітичного газу"]
       }
     },
     {
@@ -1915,7 +2007,8 @@
         "fr": ["Potion de Purification"],
         "es": ["Poción de Purificación"],
         "pt-BR": ["Poção da Purificação"],
-        "pl": ["mikstura oczyszczenia"]
+        "pl": ["mikstura oczyszczenia"],
+        "uk": ["зілля Очищення"]
       }
     },
     {
@@ -1931,7 +2024,8 @@
         "fr": ["potion de force"],
         "es": ["Poción de fuerza"],
         "pt-BR": ["poção da força"],
-        "pl": ["mikstura siły"]
+        "pl": ["mikstura siły"],
+        "uk": ["зілля Сили"]
       }
     },
     {
@@ -1947,7 +2041,8 @@
         "fr": ["potion de gaz toxique"],
         "es": ["Poción de gas tóxico"],
         "pt-BR": ["poção de gás tóxico"],
-        "pl": ["mikstura toksycznego gazu"]
+        "pl": ["mikstura toksycznego gazu"],
+        "uk": ["зілля Токсичного газу"]
       }
     },
     {
@@ -1963,7 +2058,8 @@
         "fr": ["bâton"],
         "es": ["bastón"],
         "pt-BR": ["bastão"],
-        "pl": ["pałka"]
+        "pl": ["pałka"],
+        "uk": ["ціпок"]
       },
       "from": {
         "es": "自译"
@@ -1982,7 +2078,8 @@
         "fr": ["ration de nourriture"],
         "es": ["ración de comida"],
         "pt-BR": ["ração"],
-        "pl": ["racja żywnościowa"]
+        "pl": ["racja żywnościowa"],
+        "uk": ["сухпайок"]
       }
     },
     {
@@ -1998,7 +2095,8 @@
         "fr": ["anneau de précision"],
         "es": ["anillo de precisión"],
         "pt-BR": ["anel da precisão"],
-        "pl": ["pierścień celności"]
+        "pl": ["pierścień celności"],
+        "uk": ["Перстень влучності"]
       },
       "from": {
         "fr": "自译"
@@ -2017,7 +2115,8 @@
         "fr": ["Anneau de détection"],
         "es": ["Anillo de Detección"],
         "pt-BR": ["Anel de Detecção"],
-        "pl": ["Pierścień Wykrywania"]
+        "pl": ["Pierścień Wykrywania"],
+        "uk": ["Перстень виявлення"]
       },
       "from": {
         "ja": "自译"
@@ -2046,7 +2145,8 @@
         "fr": ["anneau des éléments"],
         "es": ["anillo de los elementos"],
         "pt-BR": ["anel dos elementos"],
-        "pl": ["pierścień żywiołów"]
+        "pl": ["pierścień żywiołów"],
+        "uk": ["Перстень стихій"]
       },
       "from": {
         "fr": "自译"
@@ -2065,7 +2165,8 @@
         "fr": ["anneau d'évasion"],
         "es": ["anillo de evasión"],
         "pt-BR": ["anel da evasão"],
-        "pl": ["pierścień uników"]
+        "pl": ["pierścień uników"],
+        "uk": ["Перстень ухилення"]
       },
       "from": {
         "fr": "自译"
@@ -2084,7 +2185,8 @@
         "fr": ["Anneau du marchandeur"],
         "es": ["Anillo del Regateador"],
         "pt-BR": ["Anel da Barganha"],
-        "pl": ["Pierścień Targowania"]
+        "pl": ["Pierścień Targowania"],
+        "uk": ["Перстень торговця"]
       },
       "from": {
         "zh-Hant": "自译",
@@ -2104,7 +2206,8 @@
         "fr": ["anneau de célérité"],
         "es": ["anillo de velocidad"],
         "pt-BR": ["anel da pressa"],
-        "pl": ["pierścień szybkości"]
+        "pl": ["pierścień szybkości"],
+        "uk": ["Перстень швидкості"]
       },
       "from": {
         "fr": "自译"
@@ -2123,7 +2226,8 @@
         "fr": ["Anneau d'herboriste"],
         "es": ["Anillo del Herbalismo"],
         "pt-BR": ["Anel das Ervas"],
-        "pl": ["Pierścień Zielarstwa"]
+        "pl": ["Pierścień Zielarstwa"],
+        "uk": ["Перстень травництва"]
       },
       "from": {
         "ja": "自译"
@@ -2142,7 +2246,8 @@
         "fr": ["Anneau de régénération"],
         "es": ["Anillo de Remendadura"],
         "pt-BR": ["Anel da Regeneração"],
-        "pl": ["Pierścień Regeneracji"]
+        "pl": ["Pierścień Regeneracji"],
+        "uk": ["Перстень регенерації"]
       },
       "from": {
         "ja": "自译"
@@ -2164,7 +2269,8 @@
         "fr": ["Anneau de pouvoir"],
         "es": ["Anillo de Poder"],
         "pt-BR": ["Anel do Poder"],
-        "pl": ["Pierścień Mocy"]
+        "pl": ["Pierścień Mocy"],
+        "uk": ["Перстень сили"]
       },
       "from": {
         "ja": "自译"
@@ -2195,7 +2301,8 @@
         "fr": ["Anneau de satiété"],
         "es": ["Anillo de Saciedad"],
         "pt-BR": ["Anel de Saciedade"],
-        "pl": ["Pierścień Sytości"]
+        "pl": ["Pierścień Sytości"],
+        "uk": ["Перстень ситості"]
       },
       "from": {
         "ja": "自译"
@@ -2226,7 +2333,8 @@
         "fr": ["Anneau des ombres"],
         "es": ["Anillo de Sombras"],
         "pt-BR": ["Anel das Sombras"],
-        "pl": ["Pierścień Cieni"]
+        "pl": ["Pierścień Cieni"],
+        "uk": ["Перстень тіней"]
       },
       "from": {
         "ja": "自译"
@@ -2257,7 +2365,8 @@
         "fr": ["Anneau d'épines"],
         "es": ["Anillo de Espinas"],
         "pt-BR": ["Anel de Espinhos"],
-        "pl": ["Pierścień Cierni"]
+        "pl": ["Pierścień Cierni"],
+        "uk": ["Перстень шипів"]
       },
       "from": {
         "ja": "自译",
@@ -2277,7 +2386,8 @@
         "fr": ["costume de shinobi"],
         "es": ["ropa de granuja"],
         "pt-BR": ["traje de ladrão"],
-        "pl": ["strój łotrzyka"]
+        "pl": ["strój łotrzyka"],
+        "uk": ["убрання розбійника"]
       },
       "from": {
         "ja": "自译"
@@ -2296,7 +2406,8 @@
         "fr": ["armure d'écailles"],
         "es": ["armadura de escamas"],
         "pt-BR": ["armadura de escamas"],
-        "pl": ["zbroja łuskowa"]
+        "pl": ["zbroja łuskowa"],
+        "uk": ["лускатий обладунок"]
       }
     },
     {
@@ -2312,7 +2423,8 @@
         "fr": ["étui à parchemins"],
         "es": ["contenedor de pergaminos"],
         "pt-BR": ["canudo de pergaminhos"],
-        "pl": ["tuba na zwoje"]
+        "pl": ["tuba na zwoje"],
+        "uk": ["футляр для сувоїв"]
       }
     },
     {
@@ -2328,7 +2440,8 @@
         "fr": ["Parchemin de défi"],
         "es": ["Pergamino de Desafío"],
         "pt-BR": ["Pergaminho do Desafio"],
-        "pl": ["Zwój Wyzwania"]
+        "pl": ["Zwój Wyzwania"],
+        "uk": ["Сувій виклику"]
       },
       "from": {
         "ja": "自译"
@@ -2343,7 +2456,8 @@
         "ja": ["エンチャントの巻物"],
         "ko": ["마법 부여의 주문서"],
         "ru": ["свиток Зачарования"],
-        "pl": ["zwój zaklinania"]
+        "pl": ["zwój zaklinania"],
+        "uk": ["сувій зачарування"]
       },
       "from": {
         "zh-Hant": "自译",
@@ -2365,7 +2479,8 @@
         "fr": ["parchemin d'identification"],
         "es": ["pergamino de identificación"],
         "pt-BR": ["pergaminho de identificação"],
-        "pl": ["zwój identyfikacji"]
+        "pl": ["zwój identyfikacji"],
+        "uk": ["сувій розпізнавання"]
       }
     },
     {
@@ -2381,7 +2496,8 @@
         "fr": ["parchemin de berceuse"],
         "es": ["pergamino de canción de cuna"],
         "pt-BR": ["pergaminho do acalento"],
-        "pl": ["zwój kołysanki"]
+        "pl": ["zwój kołysanki"],
+        "uk": ["сувій колискової"]
       }
     },
     {
@@ -2397,7 +2513,8 @@
         "fr": ["parchemin de cartographie magique"],
         "es": ["pergamino de mapeo mágico"],
         "pt-BR": ["pergaminho de mapeamento mágico"],
-        "pl": ["zwój magicznej mapy"]
+        "pl": ["zwój magicznej mapy"],
+        "uk": ["сувій магічної карти"]
       },
       "replaces": {
         "zh-Hans": ["魔法地图卷轴"]
@@ -2416,7 +2533,8 @@
         "fr": ["parchemin d'image-miroir"],
         "es": ["pergamino de reflejo"],
         "pt-BR": ["pergaminho da imagem espelhada"],
-        "pl": ["zwój lustrzanego odbicia"]
+        "pl": ["zwój lustrzanego odbicia"],
+        "uk": ["сувій ілюзій"]
       }
     },
     {
@@ -2432,7 +2550,8 @@
         "fr": ["Parchemin de rafale psionique"],
         "es": ["Pergamino de estallido Psiónico"],
         "pt-BR": ["Pergaminho de Explosão Psiônica"],
-        "pl": ["Zwój Wybuchu Psionicznego"]
+        "pl": ["Zwój Wybuchu Psionicznego"],
+        "uk": ["Сувій ментального удару"]
       },
       "from": {
         "ja": "自译"
@@ -2451,7 +2570,8 @@
         "fr": ["parchemin de rechargement"],
         "es": ["pergamino de recarga"],
         "pt-BR": ["pergaminho da recarga"],
-        "pl": ["zwój naładowania"]
+        "pl": ["zwój naładowania"],
+        "uk": ["сувій перезарядки"]
       }
     },
     {
@@ -2467,7 +2587,8 @@
         "fr": ["parchemin de purification"],
         "es": ["pergamino de eliminar maldición"],
         "pt-BR": ["pergaminho de remover maldição"],
-        "pl": ["zwój zdjęcia klątwy"]
+        "pl": ["zwój zdjęcia klątwy"],
+        "uk": ["сувій очищення"]
       }
     },
     {
@@ -2483,7 +2604,8 @@
         "fr": ["parchemin de téléportation"],
         "es": ["pergamino de teletransporte"],
         "pt-BR": ["pergaminho de teletransportação"],
-        "pl": ["zwój teleportacji"]
+        "pl": ["zwój teleportacji"],
+        "uk": ["сувій телепортації"]
       }
     },
     {
@@ -2499,7 +2621,8 @@
         "fr": ["parchemin de terreur"],
         "es": ["pergamino de terror"],
         "pt-BR": ["pergaminho do terror"],
-        "pl": ["zwój grozy"]
+        "pl": ["zwój grozy"],
+        "uk": ["сувій жаху"]
       }
     },
     {
@@ -2515,7 +2638,8 @@
         "fr": ["parchemin d'amélioration"],
         "es": ["pergamino de mejora"],
         "pt-BR": ["Pergaminho do Aprimoramento"],
-        "pl": ["zwój ulepszenia"]
+        "pl": ["zwój ulepszenia"],
+        "uk": ["сувій покращення"]
       }
     },
     {
@@ -2531,7 +2655,8 @@
         "ja": ["殲滅の巻物"],
         "ko": ["말살의 주문서"],
         "ru": ["свиток Уничтожения"],
-        "pl": ["zwój zagłady"]
+        "pl": ["zwój zagłady"],
+        "uk": ["сувій знищення"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -2561,7 +2686,8 @@
         "fr": ["Poche à graines"],
         "es": ["bolsa de semillas"],
         "pt-BR": ["bolsa de sementes"],
-        "pl": ["torba na nasiona"]
+        "pl": ["torba na nasiona"],
+        "uk": ["мішечок для насіння"]
       }
     },
     {
@@ -2577,7 +2703,8 @@
         "fr": ["épée courte"],
         "es": ["espada corta"],
         "pt-BR": ["Espada Curta"],
-        "pl": ["krótki miecz"]
+        "pl": ["krótki miecz"],
+        "uk": ["короткий меч"]
       }
     },
     {
@@ -2590,7 +2717,8 @@
         "ko": ["수리검"],
         "ru": ["сюрикен"],
         "de": ["Wurfstern"],
-        "pl": ["shuriken"]
+        "pl": ["shuriken"],
+        "uk": ["сюрикен"]
       }
     },
     {
@@ -2606,7 +2734,8 @@
         "fr": ["clé squelette"],
         "es": ["llave maestra"],
         "pt-BR": ["chave mestra"],
-        "pl": ["kościany klucz"]
+        "pl": ["kościany klucz"],
+        "uk": ["скелетний ключ"]
       },
       "from": {
         "fr": "自译",
@@ -2626,7 +2755,8 @@
         "fr": ["lance"],
         "es": ["pica"],
         "pt-BR": ["lança"],
-        "pl": ["włócznia"]
+        "pl": ["włócznia"],
+        "uk": ["спис"]
       },
       "sentences": false
     },
@@ -2643,7 +2773,8 @@
         "fr": ["épée"],
         "es": ["espada"],
         "pt-BR": ["espada"],
-        "pl": ["miecz"]
+        "pl": ["miecz"],
+        "uk": ["меч"]
       },
       "sentences": false
     },
@@ -2659,7 +2790,8 @@
         "de": ["Tomahawk"],
         "es": ["hacha arrojadiza"],
         "pt-BR": ["machadinha"],
-        "pl": ["tomahawk"]
+        "pl": ["tomahawk"],
+        "uk": ["томагавк"]
       }
     },
     {
@@ -2675,7 +2807,8 @@
         "fr": ["Manuel de spécialisation"],
         "es": ["Tomo de Maestría"],
         "pt-BR": ["Livro Mestre"],
-        "pl": ["Księga Mistrzostwa"]
+        "pl": ["Księga Mistrzostwa"],
+        "uk": ["Том майстерності"]
       }
     },
     {
@@ -2685,7 +2818,8 @@
         "zh-Hans": ["改修之书"],
         "ko": ["재전직의 서"],
         "ru": ["Том Переобучения"],
-        "pl": ["Księga Przemiany"]
+        "pl": ["Księga Przemiany"],
+        "uk": ["Том перенавчання"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -2706,7 +2840,8 @@
         "fr": ["torche"],
         "es": ["antorcha"],
         "pt-BR": ["tocha"],
-        "pl": ["pochodnia"]
+        "pl": ["pochodnia"],
+        "uk": ["смолоскип"]
       },
       "sentences": false
     },
@@ -2723,7 +2858,8 @@
         "fr": ["Hotte à baguettes"],
         "es": ["funda para varita"],
         "pt-BR": ["estojo de varinhas"],
-        "pl": ["futerał na różdżki"]
+        "pl": ["futerał na różdżki"],
+        "uk": ["пенал для паличок"]
       },
       "from": {
         "fr": "自译"
@@ -2742,7 +2878,8 @@
         "fr": ["Baguette d'amok"],
         "es": ["Varita de Locura"],
         "pt-BR": ["Varinha de Fúria"],
-        "pl": ["różdżka szału"]
+        "pl": ["różdżka szału"],
+        "uk": ["паличка шаленства"]
       }
     },
     {
@@ -2758,7 +2895,8 @@
         "fr": ["Baguette d'avalanche"],
         "es": ["Varita de Avalancha"],
         "pt-BR": ["Varinha de Avalanche"],
-        "pl": ["różdżka lawiny"]
+        "pl": ["różdżka lawiny"],
+        "uk": ["паличка лавини"]
       }
     },
     {
@@ -2774,7 +2912,8 @@
         "fr": ["Baguette de clignement"],
         "es": ["Varita de Destello"],
         "pt-BR": ["Varinha de Clarão"],
-        "pl": ["różdżka mgnienia"]
+        "pl": ["różdżka mgnienia"],
+        "uk": ["паличка стрибка"]
       }
     },
     {
@@ -2790,7 +2929,8 @@
         "fr": ["baguette de désintégration"],
         "es": ["varita de desintegración"],
         "pt-BR": ["varinha de desintegração"],
-        "pl": ["różdżka dezintegracji"]
+        "pl": ["różdżka dezintegracji"],
+        "uk": ["паличка дезінтеграції"]
       }
     },
     {
@@ -2806,7 +2946,8 @@
         "fr": ["Baguette de feu"],
         "es": ["Varita de Fuego"],
         "pt-BR": ["Varinha de Fogo"],
-        "pl": ["różdżka ognistego gromu"]
+        "pl": ["różdżka ognistego gromu"],
+        "uk": ["паличка вогнеплюй"]
       }
     },
     {
@@ -2822,7 +2963,8 @@
         "fr": ["Baguette de troupeau"],
         "es": ["Varita de Rebaño"],
         "pt-BR": ["Varinha do Rebanho"],
-        "pl": ["różdżka stada"]
+        "pl": ["różdżka stada"],
+        "uk": ["паличка отари"]
       }
     },
     {
@@ -2838,7 +2980,8 @@
         "fr": ["baguette de foudre"],
         "es": ["varita de relámpago"],
         "pt-BR": ["varinha do relâmpago"],
-        "pl": ["różdżka burzy"]
+        "pl": ["różdżka burzy"],
+        "uk": ["паличка блискавок"]
       },
       "except": [
         {
@@ -2865,7 +3008,8 @@
         "fr": ["baguette de projectile magique"],
         "es": ["varita de proyectiles mágicos"],
         "pt-BR": ["varinha de míssil mágico"],
-        "pl": ["różdżka magicznego pocisku"]
+        "pl": ["różdżka magicznego pocisku"],
+        "uk": ["паличка магічних стріл"]
       }
     },
     {
@@ -2881,7 +3025,8 @@
         "fr": ["Baguette de poison"],
         "es": ["Varita de Veneno"],
         "pt-BR": ["Varinha de Veneno"],
-        "pl": ["różdżka trucizny"]
+        "pl": ["różdżka trucizny"],
+        "uk": ["паличка отрути"]
       }
     },
     {
@@ -2891,7 +3036,8 @@
         "zh-Hans": ["取物法杖"],
         "ko": ["포착의 마법 막대"],
         "ru": ["палочка Досягаемости"],
-        "pl": ["różdżka dalekiego zasięgu"]
+        "pl": ["różdżka dalekiego zasięgu"],
+        "uk": ["паличка досяжності"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -2912,7 +3058,8 @@
         "fr": ["baguette de repousse"],
         "es": ["varita de recrecimiento"],
         "pt-BR": ["varinha da maturação"],
-        "pl": ["różdżka odrodzenia"]
+        "pl": ["różdżka odrodzenia"],
+        "uk": ["паличка відродження"]
       }
     },
     {
@@ -2928,7 +3075,8 @@
         "fr": ["Baguette de lenteur"],
         "es": ["Varita de Lentitud"],
         "pt-BR": ["Varinha da Lentidão"],
-        "pl": ["różdżka spowolnienia"]
+        "pl": ["różdżka spowolnienia"],
+        "uk": ["паличка сповільнення"]
       }
     },
     {
@@ -2944,7 +3092,8 @@
         "fr": ["Baguette de téléportation"],
         "es": ["Varita de Teletransportación"],
         "pt-BR": ["Varinha do Teleporte"],
-        "pl": ["różdżka teleportacji"]
+        "pl": ["różdżka teleportacji"],
+        "uk": ["паличка телепортації"]
       }
     },
     {
@@ -2960,7 +3109,8 @@
         "fr": ["marteau de guerre"],
         "es": ["martillo de guerra"],
         "pt-BR": ["martelo de guerra"],
-        "pl": ["młot bitewny"]
+        "pl": ["młot bitewny"],
+        "uk": ["бойовий молот"]
       }
     },
     {
@@ -2976,7 +3126,8 @@
         "fr": ["armure du guerrier"],
         "es": ["armadura de guerrero"],
         "pt-BR": ["armadura do guerreiro"],
-        "pl": ["zbroja wojownika"]
+        "pl": ["zbroja wojownika"],
+        "uk": ["обладунок воїна"]
       },
       "from": {
         "ja": "自译"
@@ -2995,7 +3146,8 @@
         "fr": ["Pierre d'équilibre"],
         "es": ["piedra pesada"],
         "pt-BR": ["pedra de amolar"],
-        "pl": ["kamień do wyważania"]
+        "pl": ["kamień do wyważania"],
+        "uk": ["балансир"]
       },
       "replaces": {
         "zh-Hans": ["强化石"]
@@ -3014,7 +3166,8 @@
         "fr": ["scorpion acide"],
         "es": ["escorpión ácido"],
         "pt-BR": ["escorpião ácido"],
-        "pl": ["toksyczny skorpion"]
+        "pl": ["toksyczny skorpion"],
+        "uk": ["кислотний скорпіон"]
       }
     },
     {
@@ -3030,7 +3183,8 @@
         "fr": ["rat albinos"],
         "es": ["rata albina"],
         "pt-BR": ["rato albino"],
-        "pl": ["szczur albinos"]
+        "pl": ["szczur albinos"],
+        "uk": ["щур-альбінос"]
       }
     },
     {
@@ -3046,7 +3200,8 @@
         "fr": ["statue animée"],
         "es": ["estatua animada"],
         "pt-BR": ["estátua animada"],
-        "pl": ["ożywiona rzeźba"]
+        "pl": ["ożywiona rzeźba"],
+        "uk": ["жива статуя"]
       }
     },
     {
@@ -3062,7 +3217,8 @@
         "fr": ["poing enflammé"],
         "es": ["puño ardiente"],
         "pt-BR": ["punho flamejante"],
-        "pl": ["płonąca pięść"]
+        "pl": ["płonąca pięść"],
+        "uk": ["палаючий кулак"]
       }
     },
     {
@@ -3078,7 +3234,8 @@
         "fr": ["araignée des cavernes"],
         "es": ["araña de cueva"],
         "pt-BR": ["aranha da caverna"],
-        "pl": ["jaskiniowa prządka"]
+        "pl": ["jaskiniowa prządka"],
+        "uk": ["печерний павук"]
       }
     },
     {
@@ -3094,7 +3251,8 @@
         "fr": ["bandit fou"],
         "es": ["bandido loco"],
         "pt-BR": ["Bandido Louco"],
-        "pl": ["oszalały bandyta"]
+        "pl": ["oszalały bandyta"],
+        "uk": ["божевільний бандит"]
       }
     },
     {
@@ -3110,7 +3268,8 @@
         "fr": ["voleur fou"],
         "es": ["ladrón loco"],
         "pt-BR": ["ladrão louco"],
-        "pl": ["szalony złodziej"]
+        "pl": ["szalony złodziej"],
+        "uk": ["божевільний злодій"]
       }
     },
     {
@@ -3120,7 +3279,8 @@
         "zh-Hans": ["诅咒化身"],
         "ko": ["저주의 화신"],
         "ru": ["воплощение проклятия"],
-        "pl": ["ucieleśnienie klątwy"]
+        "pl": ["ucieleśnienie klątwy"],
+        "uk": ["уособлення прокляття"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -3141,7 +3301,8 @@
         "fr": ["DM-300"],
         "es": ["DM-300"],
         "pt-BR": ["DM-300"],
-        "pl": ["DM-300"]
+        "pl": ["DM-300"],
+        "uk": ["DM-300"]
       }
     },
     {
@@ -3151,7 +3312,8 @@
         "zh-Hans": ["DM-350"],
         "ko": ["DM-350"],
         "ru": ["DM-350"],
-        "pl": ["DM-350"]
+        "pl": ["DM-350"],
+        "uk": ["DM-350"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -3172,7 +3334,8 @@
         "fr": ["moine nain"],
         "es": ["enano monje"],
         "pt-BR": ["monge anão"],
-        "pl": ["krasnoludzki mnich"]
+        "pl": ["krasnoludzki mnich"],
+        "uk": ["дварф-чернець"]
       }
     },
     {
@@ -3188,7 +3351,8 @@
         "fr": ["nain sorcier"],
         "es": ["enano brujo"],
         "pt-BR": ["anão bruxo"],
-        "pl": ["krasnoludzki czarnoksiężnik"]
+        "pl": ["krasnoludzki czarnoksiężnik"],
+        "uk": ["дварф-чорнокнижник"]
       }
     },
     {
@@ -3198,7 +3362,8 @@
         "zh-Hans": ["Yog-Dzewa的回响"],
         "ko": ["요그-제바의 메아리"],
         "ru": ["эхо Йог-Джева"],
-        "pl": ["echo Yog-Dzewy"]
+        "pl": ["echo Yog-Dzewy"],
+        "uk": ["відлуння Йог-Дзеви"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -3219,7 +3384,8 @@
         "fr": ["œil maléfique"],
         "es": ["ojo del mal"],
         "pt-BR": ["Olho Demoníaco"],
-        "pl": ["złowieszcze oko"]
+        "pl": ["złowieszcze oko"],
+        "uk": ["зле око"]
       }
     },
     {
@@ -3235,7 +3401,8 @@
         "fr": ["rat fétide"],
         "es": ["rata fétida"],
         "pt-BR": ["Rato fétido"],
-        "pl": ["cuchnący szczur"]
+        "pl": ["cuchnący szczur"],
+        "uk": ["смердючий щур"]
       }
     },
     {
@@ -3251,7 +3418,8 @@
         "fr": ["élémentaire de feu"],
         "es": ["elemental de fuego"],
         "pt-BR": ["elemental de fogo"],
-        "pl": ["żywiołak ognia"]
+        "pl": ["żywiołak ognia"],
+        "uk": ["вогняний елементаль"]
       },
       "replaces": {
         "zh-Hans": ["火元素"]
@@ -3270,7 +3438,8 @@
         "fr": ["piranha géant"],
         "es": ["piraña gigante"],
         "pt-BR": ["piranha gigante"],
-        "pl": ["gigantyczna pirania"]
+        "pl": ["gigantyczna pirania"],
+        "uk": ["велика піранья"]
       }
     },
     {
@@ -3286,7 +3455,8 @@
         "fr": ["brute gnoll"],
         "es": ["gnoll fiero"],
         "pt-BR": ["Gnoll Bruto"],
-        "pl": ["gnoll berserk"]
+        "pl": ["gnoll berserk"],
+        "uk": ["гнолл-берсерк"]
       }
     },
     {
@@ -3302,7 +3472,8 @@
         "fr": ["éclaireur gnoll"],
         "es": ["gnoll explorador"],
         "pt-BR": ["Gnoll explorador"],
-        "pl": ["gnoll zwiadowca"]
+        "pl": ["gnoll zwiadowca"],
+        "uk": ["гнолл-розвідник"]
       }
     },
     {
@@ -3318,7 +3489,8 @@
         "fr": ["chaman gnoll"],
         "es": ["gnoll chamán"],
         "pt-BR": ["gnoll xamã"],
-        "pl": ["gnoll szaman"]
+        "pl": ["gnoll szaman"],
+        "uk": ["гнолл-шаман"]
       }
     },
     {
@@ -3334,7 +3506,8 @@
         "fr": ["larve de dieu"],
         "es": ["larva de dios"],
         "pt-BR": ["larva divina"],
-        "pl": ["larwa boga"]
+        "pl": ["larwa boga"],
+        "uk": ["личинка бога"]
       }
     },
     {
@@ -3349,7 +3522,8 @@
         "de": ["Golem"],
         "es": ["golem"],
         "pt-BR": ["golem"],
-        "pl": ["golem"]
+        "pl": ["golem"],
+        "uk": ["голем"]
       },
       "from": {
         "es": "自译",
@@ -3369,7 +3543,8 @@
         "fr": ["Goo"],
         "es": ["Gú"],
         "pt-BR": ["Goo"],
-        "pl": ["Szlam"]
+        "pl": ["Szlam"],
+        "uk": ["Хлюпень"]
       },
       "replaces": {
         "zh-Hans": ["黏咕"]
@@ -3388,7 +3563,8 @@
         "fr": ["Roi des nains"],
         "es": ["Rey de los Enanos"],
         "pt-BR": ["Rei dos Anões"],
-        "pl": ["Król Krasnoludów"]
+        "pl": ["Król Krasnoludów"],
+        "uk": ["Король Дварфів"]
       },
       "except": [
         {
@@ -3416,7 +3592,8 @@
         "fr": ["rat marsupial"],
         "es": ["rata marsupial"],
         "pt-BR": ["rato marsupial"],
-        "pl": ["szczur workowaty"]
+        "pl": ["szczur workowaty"],
+        "uk": ["сумчастий щур"]
       },
       "from": {
         "ja": "自译"
@@ -3429,7 +3606,8 @@
         "zh-Hans": ["天狗的残影"],
         "ko": ["텐구의 잔영"],
         "ru": ["воспоминание о Тенгу"],
-        "pl": ["wspomnienie o Tengu"]
+        "pl": ["wspomnienie o Tengu"],
+        "uk": ["спогад про Тенгу"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -3450,7 +3628,8 @@
         "fr": ["mimique"],
         "es": ["mímico"],
         "pt-BR": ["mímico"],
-        "pl": ["mimik"]
+        "pl": ["mimik"],
+        "uk": ["мімік"]
       }
     },
     {
@@ -3465,7 +3644,8 @@
         "de": ["Monster"],
         "fr": ["ennemi"],
         "es": ["enemigo"],
-        "pl": ["potwór"]
+        "pl": ["potwór"],
+        "uk": ["монстр"]
       },
       "sentences": false
     },
@@ -3482,7 +3662,8 @@
         "fr": ["poing pourrissant"],
         "es": ["puño podrido"],
         "pt-BR": ["punho pútrido"],
-        "pl": ["gnijąca pięść"]
+        "pl": ["gnijąca pięść"],
+        "uk": ["гниючий кулак"]
       }
     },
     {
@@ -3498,7 +3679,8 @@
         "fr": ["scorpion"],
         "es": ["escorpión"],
         "pt-BR": ["escorpião"],
-        "pl": ["skorpion"]
+        "pl": ["skorpion"],
+        "uk": ["скорпіон"]
       }
     },
     {
@@ -3514,7 +3696,8 @@
         "fr": ["moine supérieur"],
         "es": ["monje mayor"],
         "pt-BR": ["monge sênior"],
-        "pl": ["starszy mnich"]
+        "pl": ["starszy mnich"],
+        "uk": ["старший чернець"]
       }
     },
     {
@@ -3530,7 +3713,8 @@
         "fr": ["crabe d'égout"],
         "es": ["cangrejo de alcantarilla"],
         "pt-BR": ["caranguejo de esgoto"],
-        "pl": ["krab kanałowy"]
+        "pl": ["krab kanałowy"],
+        "uk": ["каналізаційний краб"]
       }
     },
     {
@@ -3546,7 +3730,8 @@
         "fr": ["brute en armure"],
         "es": ["bruto blindado"],
         "pt-BR": ["brutamonte blindado"],
-        "pl": ["gnoll berserk z tarczą"]
+        "pl": ["gnoll berserk z tarczą"],
+        "uk": ["гнолл-берсерк зі щитом"]
       }
     },
     {
@@ -3562,7 +3747,8 @@
         "fr": ["squelette"],
         "es": ["esqueleto"],
         "pt-BR": ["esqueleto"],
-        "pl": ["ożywiony szkielet", "szkielet"]
+        "pl": ["ożywiony szkielet", "szkielet"],
+        "uk": ["скелет"]
       }
     },
     {
@@ -3572,7 +3758,8 @@
         "zh-Hans": ["粘咕的子嗣"],
         "ko": ["구의 새끼"],
         "ru": ["отродье Слизня"],
-        "pl": ["pomiot Szlamu"]
+        "pl": ["pomiot Szlamu"],
+        "uk": ["поріддя Хлюпня"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -3593,7 +3780,8 @@
         "fr": ["succube"],
         "es": ["súcubo"],
         "pt-BR": ["súcubo"],
-        "pl": ["sukkub"]
+        "pl": ["sukkub"],
+        "uk": ["суккуб"]
       }
     },
     {
@@ -3609,7 +3797,8 @@
         "fr": ["essaim de mouches"],
         "es": ["enjambre de moscas"],
         "pt-BR": ["enxame de moscas"],
-        "pl": ["rój much"]
+        "pl": ["rój much"],
+        "uk": ["рій мух"]
       }
     },
     {
@@ -3625,7 +3814,8 @@
         "fr": ["Tengu"],
         "es": ["Tengu"],
         "pt-BR": ["Tengu"],
-        "pl": ["Tengu"]
+        "pl": ["Tengu"],
+        "uk": ["Тенгу"]
       }
     },
     {
@@ -3641,7 +3831,8 @@
         "fr": ["mort-vivant nain"],
         "es": ["enano no-muerto"],
         "pt-BR": ["anão morto-vivo"],
-        "pl": ["nieumarły krasnolud"]
+        "pl": ["nieumarły krasnolud"],
+        "uk": ["дварф-нежить"]
       }
     },
     {
@@ -3651,7 +3842,8 @@
         "zh-Hans": ["亡灵矮人国王"],
         "ko": ["언데드 드워프 왕"],
         "ru": ["мёртвый Царь Дворфов"],
-        "pl": ["nieumarły Król Krasnoludów"]
+        "pl": ["nieumarły Król Krasnoludów"],
+        "uk": ["мертвий Король Дварфів"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -3672,7 +3864,8 @@
         "fr": ["chauve-souris vampire"],
         "es": ["murciélago vampiro"],
         "pt-BR": ["Morcego Vampiro"],
-        "pl": ["wampiryczny nietoperz"]
+        "pl": ["wampiryczny nietoperz"],
+        "uk": ["кажан"]
       }
     },
     {
@@ -3688,7 +3881,8 @@
         "fr": ["spectre"],
         "es": ["espectro"],
         "pt-BR": ["espectro"],
-        "pl": ["upiór"]
+        "pl": ["upiór"],
+        "uk": ["примара"]
       }
     },
     {
@@ -3704,7 +3898,8 @@
         "fr": ["Yog-Dzewa"],
         "es": ["Yog-Dzewa"],
         "pt-BR": ["Yog-Dzewa"],
-        "pl": ["Yog-Dzewa"]
+        "pl": ["Yog-Dzewa"],
+        "uk": ["Йог-Дзева"]
       }
     },
     {
@@ -3720,7 +3915,8 @@
         "fr": ["diablotin ambitieux"],
         "es": ["diablillo ambicioso"],
         "pt-BR": ["imp ambicioso"],
-        "pl": ["ambitny diablik"]
+        "pl": ["ambitny diablik"],
+        "uk": ["амбітний біс"]
       }
     },
     {
@@ -3736,7 +3932,8 @@
         "fr": ["abeille dorée"],
         "es": ["abeja dorada"],
         "pt-BR": ["Abelha Dourada"],
-        "pl": ["złota pszczoła"]
+        "pl": ["złota pszczoła"],
+        "uk": ["золота бджола"]
       },
       "from": {
         "zh-Hant": "自译"
@@ -3755,7 +3952,8 @@
         "fr": ["image miroir"],
         "es": ["reflejo"],
         "pt-BR": ["cópia espelhada"],
-        "pl": ["lustrzane odbicie"]
+        "pl": ["lustrzane odbicie"],
+        "uk": ["ілюзія"]
       }
     },
     {
@@ -3771,7 +3969,8 @@
         "fr": ["vieux faiseur de baguettes"],
         "es": ["viejo artesano de varitas"],
         "pt-BR": ["Velho Fabricante de Varinhas"],
-        "pl": ["stary różdżkarz"]
+        "pl": ["stary różdżkarz"],
+        "uk": ["старий чарівник"]
       }
     },
     {
@@ -3787,7 +3986,8 @@
         "fr": ["roi des rats"],
         "es": ["rey rata"],
         "pt-BR": ["rei rato"],
-        "pl": ["szczurzy król"]
+        "pl": ["szczurzy król"],
+        "uk": ["король щурів"]
       }
     },
     {
@@ -3803,7 +4003,8 @@
         "fr": ["fantôme triste"],
         "es": ["fantasma triste"],
         "pt-BR": ["fantasma triste"],
-        "pl": ["smutny duch"]
+        "pl": ["smutny duch"],
+        "uk": ["сумний привид"]
       }
     },
     {
@@ -3819,7 +4020,8 @@
         "fr": ["marchand"],
         "es": ["tendero"],
         "pt-BR": ["vendedor"],
-        "pl": ["kupiec"]
+        "pl": ["kupiec"],
+        "uk": ["крамар"]
       }
     },
     {
@@ -3835,7 +4037,8 @@
         "fr": ["forgeron troll"],
         "es": ["herrero troll"],
         "pt-BR": ["Troll Ferreiro"],
-        "pl": ["troll kowal"]
+        "pl": ["troll kowal"],
+        "uk": ["троль-коваль"]
       }
     },
     {
@@ -3851,7 +4054,8 @@
         "fr": ["folie furieuse"],
         "es": ["locura"],
         "pt-BR": ["cólera"],
-        "pl": ["szał"]
+        "pl": ["szał"],
+        "uk": ["шаленство"]
       },
       "sentences": false
     },
@@ -3868,7 +4072,8 @@
         "fr": ["peau d'écorce"],
         "es": ["piel de roble"],
         "pt-BR": ["pele arbórea"],
-        "pl": ["dębowa skóra"]
+        "pl": ["dębowa skóra"],
+        "uk": ["дубова шкіра"]
       },
       "sentences": false
     },
@@ -3885,7 +4090,8 @@
         "fr": ["saignement"],
         "es": ["sangrando"],
         "pt-BR": ["sangrando"],
-        "pl": ["krwawienie", "krwotok"]
+        "pl": ["krwawienie", "krwotok"],
+        "uk": ["кровотеча"]
       },
       "sentences": false
     },
@@ -3902,7 +4108,8 @@
         "fr": ["aveuglé"],
         "es": ["cegado"],
         "pt-BR": ["cego"],
-        "pl": ["oślepienie"]
+        "pl": ["oślepienie"],
+        "uk": ["засліплення"]
       },
       "from": {
         "pt-BR": "自译"
@@ -3916,7 +4123,8 @@
         "zh-Hans": ["狂怒致盲"],
         "ko": ["분노로 눈이 멂"],
         "ru": ["Ослеплён яростью"],
-        "pl": ["ślepy szał"]
+        "pl": ["ślepy szał"],
+        "uk": ["сліпа лють"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -3938,7 +4146,8 @@
         "fr": ["en feu"],
         "es": ["ardiendo"],
         "pt-BR": ["queimando"],
-        "pl": ["podpalenie"]
+        "pl": ["podpalenie"],
+        "uk": ["горіння"]
       },
       "sentences": false
     },
@@ -3955,7 +4164,8 @@
         "fr": ["vase caustique"],
         "es": ["cieno cáustico"],
         "pt-BR": ["muco cáustico"],
-        "pl": ["żrący szlam"]
+        "pl": ["żrący szlam"],
+        "uk": ["їдкий слиз"]
       },
       "sentences": false
     },
@@ -3972,7 +4182,8 @@
         "fr": ["sous le charme"],
         "es": ["encantado"],
         "pt-BR": ["encantado"],
-        "pl": ["zauroczenie"]
+        "pl": ["zauroczenie"],
+        "uk": ["причарування"]
       },
       "sentences": false
     },
@@ -3986,7 +4197,8 @@
         "ko": ["연속 타격"],
         "ru": ["комбо"],
         "de": ["Kombi"],
-        "pl": ["seria"]
+        "pl": ["seria"],
+        "uk": ["комбо"]
       },
       "sentences": false
     },
@@ -4003,7 +4215,8 @@
         "fr": ["estropié"],
         "es": ["lisiado"],
         "pt-BR": ["aleijado"],
-        "pl": ["okaleczenie"]
+        "pl": ["okaleczenie"],
+        "uk": ["каліцтво"]
       },
       "sentences": false
     },
@@ -4020,7 +4233,8 @@
         "fr": ["gelé"],
         "es": ["congelado"],
         "pt-BR": ["congelado"],
-        "pl": ["zamrożenie"]
+        "pl": ["zamrożenie"],
+        "uk": ["замороження"]
       },
       "sentences": false
     },
@@ -4037,7 +4251,8 @@
         "fr": ["Furieux"],
         "es": ["Furia"],
         "pt-BR": ["Furioso"],
-        "pl": ["furia"]
+        "pl": ["furia"],
+        "uk": ["лють"]
       },
       "sentences": false
     },
@@ -4054,7 +4269,8 @@
         "fr": ["faim"],
         "es": ["hambriento"],
         "pt-BR": ["faminto"],
-        "pl": ["głód"]
+        "pl": ["głód"],
+        "uk": ["голод"]
       },
       "sentences": false
     },
@@ -4071,7 +4287,8 @@
         "fr": ["illuminé"],
         "es": ["iluminado"],
         "pt-BR": ["iluminado"],
-        "pl": ["rozświetlenie"]
+        "pl": ["rozświetlenie"],
+        "uk": ["освітлення"]
       },
       "sentences": false
     },
@@ -4082,7 +4299,8 @@
         "zh-Hans": ["气体免疫"],
         "ko": ["가스 면역"],
         "ru": ["Иммунитет к газам"],
-        "pl": ["odporność na gazy"]
+        "pl": ["odporność na gazy"],
+        "uk": ["імунітет до газів"]
       },
       "from": {
         "ko": "自译",
@@ -4101,7 +4319,8 @@
         "ru": ["невидим"],
         "de": ["unsichtbar"],
         "pt-BR": ["invisível"],
-        "pl": ["niewidzialność"]
+        "pl": ["niewidzialność"],
+        "uk": ["невидимість"]
       },
       "sentences": false
     },
@@ -4118,7 +4337,8 @@
         "fr": ["en lévitation"],
         "es": ["levitando"],
         "pt-BR": ["levitando"],
-        "pl": ["lewitacja"]
+        "pl": ["lewitacja"],
+        "uk": ["левітація"]
       },
       "sentences": false
     },
@@ -4135,7 +4355,8 @@
         "fr": ["vision spirituelle"],
         "es": ["visión mental"],
         "pt-BR": ["visão mental"],
-        "pl": ["wizja umysłów"]
+        "pl": ["wizja umysłów"],
+        "uk": ["ментальний зір"]
       }
     },
     {
@@ -4151,7 +4372,8 @@
         "fr": ["paralysé"],
         "es": ["paralizado"],
         "pt-BR": ["paralisado"],
-        "pl": ["paraliż"]
+        "pl": ["paraliż"],
+        "uk": ["параліч"]
       },
       "sentences": false
     },
@@ -4168,7 +4390,8 @@
         "fr": ["empoisonné"],
         "es": ["envenenado"],
         "pt-BR": ["envenenado"],
-        "pl": ["zatrucie"]
+        "pl": ["zatrucie"],
+        "uk": ["отруєння"]
       },
       "sentences": false
     },
@@ -4185,7 +4408,8 @@
         "fr": ["enraciné"],
         "es": ["enraizado"],
         "pt-BR": ["enraizado"],
-        "pl": ["ukorzenienie"]
+        "pl": ["ukorzenienie"],
+        "uk": ["укорінення"]
       },
       "sentences": false
     },
@@ -4202,7 +4426,8 @@
         "fr": ["camouflé dans l’ombre"],
         "es": ["fundido con las sombras"],
         "pt-BR": ["fundido às sombras"],
-        "pl": ["zlanie z cieniem"]
+        "pl": ["zlanie z cieniem"],
+        "uk": ["злиття з тінню"]
       },
       "sentences": false
     },
@@ -4219,7 +4444,8 @@
         "fr": ["ralenti"],
         "es": ["ralentizado"],
         "pt-BR": ["lentidão"],
-        "pl": ["spowolnienie"]
+        "pl": ["spowolnienie"],
+        "uk": ["уповільнення"]
       },
       "sentences": false
     },
@@ -4236,7 +4462,8 @@
         "fr": ["affamé"],
         "es": ["famélico"],
         "pt-BR": ["morrendo de fome"],
-        "pl": ["wygłodzenie"]
+        "pl": ["wygłodzenie"],
+        "uk": ["виснаження"]
       },
       "sentences": false
     },
@@ -4247,7 +4474,8 @@
         "zh-Hans": ["恐惧"],
         "ko": ["공포"],
         "ru": ["ужас"],
-        "pl": ["przerażenie"]
+        "pl": ["przerażenie"],
+        "uk": ["жах"]
       },
       "from": {
         "ko": "自译",
@@ -4268,7 +4496,8 @@
         "fr": ["vertige"],
         "es": ["vértigo"],
         "pt-BR": ["vertigem"],
-        "pl": ["zawroty głowy"]
+        "pl": ["zawroty głowy"],
+        "uk": ["запаморочення"]
       },
       "sentences": false
     },
@@ -4285,7 +4514,8 @@
         "fr": ["affaibli"],
         "es": ["debilitado"],
         "pt-BR": ["enfraquecido"],
-        "pl": ["osłabienie"]
+        "pl": ["osłabienie"],
+        "uk": ["слабкість"]
       },
       "sentences": false
     },
@@ -4296,7 +4526,8 @@
         "zh-Hans": ["狙击标记"],
         "ko": ["저격수의 표식"],
         "ru": ["метка снайпера"],
-        "pl": ["na celowniku"]
+        "pl": ["na celowniku"],
+        "uk": ["на прицілі"]
       },
       "from": {
         "ko": "自译",
@@ -4311,7 +4542,8 @@
         "zh-Hans": ["献祭标记"],
         "ko": ["제물 표식"],
         "ru": ["метка жертвы"],
-        "pl": ["piętno ofiary"]
+        "pl": ["piętno ofiary"],
+        "uk": ["мітка жертви"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -4332,7 +4564,8 @@
         "fr": ["Piège d'alarme"],
         "es": ["Trampa de alarma"],
         "pt-BR": ["Armadilha de alarme"],
-        "pl": ["pułapka alarmowa"]
+        "pl": ["pułapka alarmowa"],
+        "uk": ["сигнальна пастка"]
       },
       "from": {
         "ja": "自译",
@@ -4355,7 +4588,8 @@
         "fr": ["Chaudron d'alchimie"],
         "es": ["Olla de alquimia"],
         "pt-BR": ["Caldeirão de alquimia"],
-        "pl": ["tygiel alchemiczny"]
+        "pl": ["tygiel alchemiczny"],
+        "uk": ["алхімічний котел"]
       },
       "from": {
         "zh-Hant": "自译",
@@ -4376,7 +4610,8 @@
         "de": ["Barrikade"],
         "es": ["Barricada"],
         "pt-BR": ["Barricada"],
-        "pl": ["barykada"]
+        "pl": ["barykada"],
+        "uk": ["барикада"]
       },
       "sentences": false
     },
@@ -4393,7 +4628,8 @@
         "fr": ["Bibliothèque"],
         "es": ["Estantería"],
         "pt-BR": ["Estante de livros"],
-        "pl": ["biblioteczka"]
+        "pl": ["biblioteczka"],
+        "uk": ["книжкова полиця"]
       },
       "except": [
         {
@@ -4431,7 +4667,8 @@
         "fr": ["Gouffre"],
         "es": ["Abismo"],
         "pt-BR": ["Abismo"],
-        "pl": ["przepaść"]
+        "pl": ["przepaść"],
+        "uk": ["провалля"]
       },
       "sentences": false
     },
@@ -4448,7 +4685,8 @@
         "fr": ["Porte close"],
         "es": ["Puerta cerrada"],
         "pt-BR": ["Porta fechada"],
-        "pl": ["zamknięte drzwi"]
+        "pl": ["zamknięte drzwi"],
+        "uk": ["зачинені двері"]
       }
     },
     {
@@ -4464,7 +4702,8 @@
         "fr": ["Lave froide"],
         "es": ["Lava fría"],
         "pt-BR": ["Lava fria"],
-        "pl": ["zimna lawa"]
+        "pl": ["zimna lawa"],
+        "uk": ["холодна лава"]
       }
     },
     {
@@ -4480,7 +4719,8 @@
         "fr": ["Entrée de l'étage"],
         "es": ["Entrada del piso"],
         "pt-BR": ["Entrada do andar"],
-        "pl": ["wejście na piętro"]
+        "pl": ["wejście na piętro"],
+        "uk": ["вхід на поверх"]
       }
     },
     {
@@ -4496,7 +4736,8 @@
         "fr": ["Sortie de l'étage"],
         "es": ["Salida del piso"],
         "pt-BR": ["Saída do andar"],
-        "pl": ["zejście z piętra"]
+        "pl": ["zejście z piętra"],
+        "uk": ["вихід з поверху"]
       }
     },
     {
@@ -4512,7 +4753,8 @@
         "fr": ["Braisechampignon"],
         "es": ["Hongos de ascuas"],
         "pt-BR": ["Fungo-cinza"],
-        "pl": ["tlące grzyby"]
+        "pl": ["tlące grzyby"],
+        "uk": ["жарогриб"]
       }
     },
     {
@@ -4528,7 +4770,8 @@
         "fr": ["Braisemousse"],
         "es": ["Musgo de ascuas"],
         "pt-BR": ["Musgo-cinza"],
-        "pl": ["tlący mech"]
+        "pl": ["tlący mech"],
+        "uk": ["жаромох"]
       }
     },
     {
@@ -4544,7 +4787,8 @@
         "fr": ["Braises"],
         "es": ["Brasas"],
         "pt-BR": ["Brasas"],
-        "pl": ["zgliszcza"]
+        "pl": ["zgliszcza"],
+        "uk": ["жарини"]
       },
       "sentences": false
     },
@@ -4561,7 +4805,8 @@
         "fr": ["Puits vide"],
         "es": ["Pozo vacío"],
         "pt-BR": ["Poço vazio"],
-        "pl": ["pusta studnia"]
+        "pl": ["pusta studnia"],
+        "uk": ["висохлий колодязь"]
       }
     },
     {
@@ -4577,7 +4822,8 @@
         "fr": ["Piège de feu"],
         "es": ["Trampa de fuego"],
         "pt-BR": ["Armadilha de fogo"],
-        "pl": ["pułapka ognista"]
+        "pl": ["pułapka ognista"],
+        "uk": ["вогняна пастка"]
       }
     },
     {
@@ -4593,7 +4839,8 @@
         "fr": ["Sol"],
         "es": ["Suelo"],
         "pt-BR": ["Chão"],
-        "pl": ["podłoga"]
+        "pl": ["podłoga"],
+        "uk": ["підлога"]
       },
       "from": {
         "de": "自译"
@@ -4613,7 +4860,8 @@
         "fr": ["Mousse fluorescente"],
         "es": ["Musgo fluorescente"],
         "pt-BR": ["Musgo fluorescente"],
-        "pl": ["fluorescencyjny mech"]
+        "pl": ["fluorescencyjny mech"],
+        "uk": ["люмінесцентний мох"]
       }
     },
     {
@@ -4629,7 +4877,8 @@
         "fr": ["Champignons fluorescents"],
         "es": ["Hongos fluorescentes"],
         "pt-BR": ["Cogumelos fluorescentes"],
-        "pl": ["fluorescencyjne grzyby"]
+        "pl": ["fluorescencyjne grzyby"],
+        "uk": ["люмінесцентні гриби"]
       }
     },
     {
@@ -4645,7 +4894,8 @@
         "fr": ["Herbe"],
         "es": ["Hierba"],
         "pt-BR": ["Grama"],
-        "pl": ["trawa"]
+        "pl": ["trawa"],
+        "uk": ["трава"]
       },
       "sentences": false
     },
@@ -4662,7 +4912,8 @@
         "fr": ["Piège agrippant"],
         "es": ["trampa atrapadora"],
         "pt-BR": ["armadilha agarradora"],
-        "pl": ["chwytająca pułapka"]
+        "pl": ["chwytająca pułapka"],
+        "uk": ["хапальна пастка"]
       }
     },
     {
@@ -4678,7 +4929,8 @@
         "fr": ["Grandes fleurs épanouies"],
         "es": ["Altas flores florecientes"],
         "pt-BR": ["Flores altas desabrochando"],
-        "pl": ["wysokie kwitnące rośliny"]
+        "pl": ["wysokie kwitnące rośliny"],
+        "uk": ["високі квітучі рослини"]
       }
     },
     {
@@ -4694,7 +4946,8 @@
         "fr": ["Hautes herbes"],
         "es": ["Hierba alta"],
         "pt-BR": ["Grama alta"],
-        "pl": ["wysoka trawa"]
+        "pl": ["wysoka trawa"],
+        "uk": ["висока трава"]
       }
     },
     {
@@ -4710,7 +4963,8 @@
         "fr": ["Piège de foudre"],
         "es": ["trampa eléctrica"],
         "pt-BR": ["Armadilha de raios"],
-        "pl": ["pułapka elektryczna"]
+        "pl": ["pułapka elektryczna"],
+        "uk": ["електрична пастка"]
       }
     },
     {
@@ -4726,7 +4980,8 @@
         "fr": ["Sortie de l'étage verrouillée"],
         "es": ["Salida del piso bloqueada"],
         "pt-BR": ["Saída do andar trancada"],
-        "pl": ["zamknięte zejście"]
+        "pl": ["zamknięte zejście"],
+        "uk": ["замкнений вихід"]
       }
     },
     {
@@ -4742,7 +4997,8 @@
         "fr": ["Porte verrouillée"],
         "es": ["Puerta cerrada con llave"],
         "pt-BR": ["Porta trancada"],
-        "pl": ["drzwi zamknięte na klucz"]
+        "pl": ["drzwi zamknięte na klucz"],
+        "uk": ["замкнені двері"]
       }
     },
     {
@@ -4758,7 +5014,8 @@
         "fr": ["Eau sombre"],
         "es": ["Agua turbia"],
         "pt-BR": ["Água suja"],
-        "pl": ["mętna woda"]
+        "pl": ["mętna woda"],
+        "uk": ["мутна вода"]
       }
     },
     {
@@ -4774,7 +5031,8 @@
         "fr": ["Porte ouverte"],
         "es": ["Puerta abierta"],
         "pt-BR": ["Porta aberta"],
-        "pl": ["otwarte drzwi"]
+        "pl": ["otwarte drzwi"],
+        "uk": ["відчинені двері"]
       }
     },
     {
@@ -4790,7 +5048,8 @@
         "fr": ["Piège de gaz paralysants"],
         "es": ["Trampa de gas paralizante"],
         "pt-BR": ["Armadilha de gás paralisante"],
-        "pl": ["pułapka z gazem paraliżującym"]
+        "pl": ["pułapka z gazem paraliżującym"],
+        "uk": ["пастка з паралітичним газом"]
       }
     },
     {
@@ -4804,7 +5063,8 @@
         "ru": ["Пьедестал"],
         "de": ["Podest"],
         "fr": ["Piédestal"],
-        "pl": ["piedestał"]
+        "pl": ["piedestał"],
+        "uk": ["п'єдестал"]
       },
       "sentences": false
     },
@@ -4821,7 +5081,8 @@
         "fr": ["Pilier"],
         "es": ["Columna"],
         "pt-BR": ["Pilar"],
-        "pl": ["kolumna"]
+        "pl": ["kolumna"],
+        "uk": ["колона"]
       },
       "sentences": false
     },
@@ -4838,7 +5099,8 @@
         "fr": ["Piège d'aiguilles empoisonnées"],
         "es": ["Trampa de dardo envenenado"],
         "pt-BR": ["Armadilha de dardo venenoso"],
-        "pl": ["strzałkowa pułapka z trucizną"]
+        "pl": ["strzałkowa pułapka z trucizną"],
+        "uk": ["пастка з отруйними дротиками"]
       },
       "from": {
         "ja": "自译",
@@ -4862,7 +5124,8 @@
         "fr": ["Panneau"],
         "es": ["Señal"],
         "pt-BR": ["Placa"],
-        "pl": ["tabliczka"]
+        "pl": ["tabliczka"],
+        "uk": ["табличка"]
       },
       "sentences": false
     },
@@ -4877,7 +5140,8 @@
         "ru": ["Статуя"],
         "es": ["Estatua"],
         "pt-BR": ["Estátua"],
-        "pl": ["posąg"]
+        "pl": ["posąg"],
+        "uk": ["статуя"]
       },
       "sentences": false
     },
@@ -4894,7 +5158,8 @@
         "fr": ["Piège d'invocation"],
         "es": ["Trampa de invocación"],
         "pt-BR": ["Armadilha de invocação"],
-        "pl": ["pułapka przyzywająca"]
+        "pl": ["pułapka przyzywająca"],
+        "uk": ["пастка виклику"]
       },
       "from": {
         "ru": "自译",
@@ -4915,7 +5180,8 @@
         "fr": ["Eau de couleur douteuse"],
         "es": ["Agua de coloración sospechosa"],
         "pt-BR": ["Água de cor suspeita"],
-        "pl": ["podejrzanie zabarwiona woda"]
+        "pl": ["podejrzanie zabarwiona woda"],
+        "uk": ["вода підозрілого кольору"]
       }
     },
     {
@@ -4931,7 +5197,8 @@
         "fr": ["Piège de gaz toxiques"],
         "es": ["Trampa de gas tóxico"],
         "pt-BR": ["Armadilha de gás tóxico"],
-        "pl": ["pułapka z toksycznym gazem"]
+        "pl": ["pułapka z toksycznym gazem"],
+        "uk": ["пастка з отруйним газом"]
       },
       "from": {
         "ru": "自译",
@@ -4954,7 +5221,8 @@
         "fr": ["Piège déclenché"],
         "es": ["Trampa desactivada"],
         "pt-BR": ["Armadilha ativada"],
-        "pl": ["użyta pułapka"]
+        "pl": ["użyta pułapka"],
+        "uk": ["спрацьована пастка"]
       }
     },
     {
@@ -4970,7 +5238,8 @@
         "fr": ["Sortie de l'étage ouverte"],
         "es": ["Salida del piso desbloqueada"],
         "pt-BR": ["Saída do andar destrancada"],
-        "pl": ["otwarte zejście"]
+        "pl": ["otwarte zejście"],
+        "uk": ["відімкнений вихід"]
       }
     },
     {
@@ -4986,7 +5255,8 @@
         "fr": ["Mur"],
         "es": ["Pared"],
         "pt-BR": ["Parede"],
-        "pl": ["ściana"]
+        "pl": ["ściana"],
+        "uk": ["стіна"]
       },
       "sentences": false
     },
@@ -5003,7 +5273,8 @@
         "fr": ["Eau"],
         "es": ["Agua"],
         "pt-BR": ["Água"],
-        "pl": ["woda"]
+        "pl": ["woda"],
+        "uk": ["вода"]
       },
       "sentences": false
     },
@@ -5020,7 +5291,8 @@
         "fr": ["Puits"],
         "es": ["Pozo"],
         "pt-BR": ["Poço"],
-        "pl": ["studnia"]
+        "pl": ["studnia"],
+        "uk": ["колодязь"]
       },
       "sentences": false
     },
@@ -5037,7 +5309,8 @@
         "fr": ["Herberêve"],
         "es": ["Hierbasueño"],
         "pt-BR": ["planta da confusão"],
-        "pl": ["sennoziele"]
+        "pl": ["sennoziele"],
+        "uk": ["дурман"]
       }
     },
     {
@@ -5053,7 +5326,8 @@
         "fr": ["terracine"],
         "es": ["Raizterránea"],
         "pt-BR": ["terraíz"],
-        "pl": ["ziemiokorzeń"]
+        "pl": ["ziemiokorzeń"],
+        "uk": ["дубокорінь"]
       },
       "replaces": {
         "zh-Hans": ["地缚种"]
@@ -5072,7 +5346,8 @@
         "fr": ["roséclipse"],
         "es": ["Esfumahoja"],
         "pt-BR": ["folha-fantasma"],
-        "pl": ["znikoliść"]
+        "pl": ["znikoliść"],
+        "uk": ["порталець"]
       }
     },
     {
@@ -5088,7 +5363,8 @@
         "fr": ["pyroflore"],
         "es": ["Florígnea"],
         "pt-BR": ["flor-de-fogo"],
-        "pl": ["ogniokwiat"]
+        "pl": ["ogniokwiat"],
+        "uk": ["драконка"]
       }
     },
     {
@@ -5104,7 +5380,8 @@
         "fr": ["armure végétale"],
         "es": ["armadura vegetal"],
         "pt-BR": ["armadura herbácea"],
-        "pl": ["zielna zbroja"]
+        "pl": ["zielna zbroja"],
+        "uk": ["природний захист"]
       }
     },
     {
@@ -5120,7 +5397,8 @@
         "fr": ["phytoguérison"],
         "es": ["curación vegetal"],
         "pt-BR": ["cura herbácea"],
-        "pl": ["roślinne leczenie"]
+        "pl": ["roślinne leczenie"],
+        "uk": ["трав'яне зцілення"]
       }
     },
     {
@@ -5136,7 +5414,8 @@
         "fr": ["pistigel"],
         "es": ["Hongohielo"],
         "pt-BR": ["muda-de-gelo"],
-        "pl": ["szronogłówka"]
+        "pl": ["szronogłówka"],
+        "uk": ["морозяник"]
       }
     },
     {
@@ -5152,7 +5431,8 @@
         "fr": ["rancebaie"],
         "es": ["Putrebaya"],
         "pt-BR": ["putrifruta"],
-        "pl": ["gnilojagoda"]
+        "pl": ["gnilojagoda"],
+        "uk": ["гнилоягода"]
       },
       "from": {
         "zh-Hant": "自译"
@@ -5171,7 +5451,8 @@
         "fr": ["moussepeine"],
         "es": ["Musgopena"],
         "pt-BR": ["sofrimusgo"],
-        "pl": ["jadomech"]
+        "pl": ["jadomech"],
+        "uk": ["горемох"]
       }
     },
     {
@@ -5187,7 +5468,8 @@
         "fr": ["solherbe"],
         "es": ["Hierbasol"],
         "pt-BR": ["grama-solar"],
-        "pl": ["słoneczna trawa"]
+        "pl": ["słoneczna trawa"],
+        "uk": ["сонях"]
       }
     },
     {
