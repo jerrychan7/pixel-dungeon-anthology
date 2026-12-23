@@ -1,6 +1,7 @@
 // 对应 [WaterOfAwareness.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/blobs/WaterOfAwareness.java#WaterOfAwareness,TXT_PROCCED,affectHero,affectItem,tileDesc)。
 // 原版的 use 只设定粒子，归画面，不在这里。
 
+import { t } from '@logic/actors/blobs/i18n';
 import type { Hero } from '@logic/actors/hero/Hero';
 import type { Item } from '@logic/items/Item';
 import { Assets } from '@content/Assets';
@@ -16,11 +17,6 @@ import { LevelGrid } from '@logic/levels/LevelGrid';
 import { Terrain } from '@logic/levels/Terrain';
 import { notify } from '@logic/outside';
 import { at } from '@shared/at';
-
-const TXT_PROCCED =
-  'As you take a sip, you feel the knowledge pours into your mind. ' +
-  'Now you know everything about your equipped items. Also you sense ' +
-  'all items on the level and know all its secrets.';
 
 function discoverSecrets(): void {
   for (let i = 0; i < LevelGrid.LENGTH; i += 1) {
@@ -51,7 +47,7 @@ export class WaterOfAwareness extends WellWater {
 
     Dungeon.hero.interrupt();
 
-    GLog.p(TXT_PROCCED);
+    GLog.p(t('WaterOfAwareness.procced'));
 
     Journal.remove('WELL_OF_AWARENESS');
 
@@ -73,9 +69,6 @@ export class WaterOfAwareness extends WellWater {
   }
 
   override tileDesc(): string {
-    return (
-      'Power of knowledge radiates from the water of this well. ' +
-      'Take a sip from it to reveal all secrets of equipped items.'
-    );
+    return t('WaterOfAwareness.tileDesc');
   }
 }

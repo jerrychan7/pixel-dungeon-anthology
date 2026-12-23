@@ -1,6 +1,7 @@
 // 对应 [Web.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/blobs/Web.java#Web,evolve,seed,tileDesc)。
 // 原版的 use 只设定粒子，归画面，不在这里。
 
+import { t } from '@logic/actors/blobs/i18n';
 import { Actor } from '@logic/actors/Actor';
 import { Blob } from '@logic/actors/blobs/Blob';
 import { Buff } from '@logic/actors/buffs/Buff';
@@ -36,6 +37,6 @@ export class Web extends Blob {
   }
 
   override tileDesc(): string {
-    return 'Everything is covered with a thick web here.';
+    return t('Web.tileDesc');
   }
 }

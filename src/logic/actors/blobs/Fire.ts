@@ -1,6 +1,7 @@
 // 对应 [Fire.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/blobs/Fire.java#Fire,evolve,burn,seed,tileDesc)。
 // 原版的 use 归画面。
 
+import { t } from '@logic/actors/blobs/i18n';
 import { Actor } from '@logic/actors/Actor';
 import { Blob } from '@logic/actors/blobs/Blob';
 import { Buff } from '@logic/actors/buffs/Buff';
@@ -78,6 +79,6 @@ export class Fire extends Blob {
   }
 
   override tileDesc(): string {
-    return 'A fire is raging here.';
+    return t('Fire.tileDesc');
   }
 }

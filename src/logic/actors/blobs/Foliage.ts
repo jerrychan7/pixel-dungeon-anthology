@@ -1,6 +1,7 @@
 // 对应 [Foliage.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/blobs/Foliage.java#Foliage,evolve,tileDesc)。
 // 原版的 use 只设定粒子，归画面，不在这里。
 
+import { t } from '@logic/actors/blobs/i18n';
 import { Blob } from '@logic/actors/blobs/Blob';
 import { Buff } from '@logic/actors/buffs/Buff';
 import { Shadows } from '@logic/actors/buffs/Shadows';
@@ -54,6 +55,6 @@ export class Foliage extends Blob {
   }
 
   override tileDesc(): string {
-    return 'Shafts of light pierce the gloom of the underground garden.';
+    return t('Foliage.tileDesc');
   }
 }

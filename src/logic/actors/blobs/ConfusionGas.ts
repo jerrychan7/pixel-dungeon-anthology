@@ -1,6 +1,7 @@
 // 对应 [ConfusionGas.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/blobs/ConfusionGas.java#ConfusionGas,evolve,tileDesc)。
 // 原版的 use 只设定粒子，归画面，不在这里。
 
+import { t } from '@logic/actors/blobs/i18n';
 import { Actor } from '@logic/actors/Actor';
 import { Blob } from '@logic/actors/blobs/Blob';
 import { Buff } from '@logic/actors/buffs/Buff';
@@ -24,6 +25,6 @@ export class ConfusionGas extends Blob {
   }
 
   override tileDesc(): string {
-    return 'A cloud of confusion gas is swirling here.';
+    return t('ConfusionGas.tileDesc');
   }
 }

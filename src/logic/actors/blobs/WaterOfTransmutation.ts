@@ -1,6 +1,7 @@
 // 对应 [WaterOfTransmutation.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/blobs/WaterOfTransmutation.java#WaterOfTransmutation,affectItem,changeWeapon,changeRing,changeWand,changeSeed,changeScroll,changePotion,tileDesc)。
 // 原版的 use 只设定粒子，归画面，不在这里。
 
+import { t } from '@logic/actors/blobs/i18n';
 import type { ItemCategory } from '@content/ItemCategory';
 import type { GeneratedItems } from '@logic/items/Generator';
 import type { Item } from '@logic/items/Item';
@@ -167,9 +168,6 @@ export class WaterOfTransmutation extends WellWater {
   }
 
   override tileDesc(): string {
-    return (
-      'Power of change radiates from the water of this well. ' +
-      'Throw an item into the well to turn it into something else.'
-    );
+    return t('WaterOfTransmutation.tileDesc');
   }
 }

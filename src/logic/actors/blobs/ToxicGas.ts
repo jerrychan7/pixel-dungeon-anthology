@@ -1,6 +1,7 @@
 // 对应 [ToxicGas.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/blobs/ToxicGas.java#ToxicGas,evolve,tileDesc,onDeath)。
 // 原版的 use 只设定粒子，归画面，不在这里。
 
+import { t } from '@logic/actors/blobs/i18n';
 import type { Doom } from '@logic/actors/hero/HeroDeath';
 import { ResultDescriptions } from '@content/ResultDescriptions';
 import { Actor } from '@logic/actors/Actor';
@@ -63,13 +64,13 @@ export class ToxicGas extends Blob implements Doom {
   }
 
   override tileDesc(): string {
-    return 'A greenish cloud of toxic gas is swirling here.';
+    return t('ToxicGas.tileDesc');
   }
 
   onDeath(): void {
     Badges.validateDeathFromGas();
 
     Dungeon.fail(Utils.format(ResultDescriptions.GAS, Dungeon.depth));
-    GLog.n('You died from a toxic gas..');
+    GLog.n(t('ToxicGas.died'));
   }
 }

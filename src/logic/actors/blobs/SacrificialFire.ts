@@ -1,6 +1,7 @@
 // 对应 [SacrificialFire.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/blobs/SacrificialFire.java#SacrificialFire,TXT_WORTHY,TXT_UNWORTHY,TXT_REWARD,pos,restoreFromBundle,evolve,seed,sacrifice,tileDesc,Marked,DURATION,icon,toString,detach)。
 // 原版的 use 只设定粒子，归画面，不在这里。
 
+import { t } from '@logic/actors/blobs/i18n';
 import type { Char } from '@logic/actors/Char';
 import type { Bundle } from '@logic/Bundlable';
 import { Assets } from '@content/Assets';
@@ -15,10 +16,6 @@ import { ScrollOfWipeOut } from '@logic/items/scrolls/ScrollOfWipeOut';
 import { Journal } from '@logic/Journal';
 import { notify, Random } from '@logic/outside';
 import { at, setAt } from '@shared/at';
-
-const TXT_WORTHY = '"Your sacrifice is worthy..." ';
-const TXT_UNWORTHY = '"Your sacrifice is unworthy..." ';
-const TXT_REWARD = '"Your sacrifice is worthy and so you are!" ';
 
 function worth(ch: Char): number {
   if (ch.isMob()) {
@@ -80,12 +77,12 @@ export class SacrificialFire extends Blob {
         const volume = fire.volume - exp;
         if (volume > 0) {
           fire.seed(fire.pos, volume);
-          GLog.w(TXT_WORTHY);
+          GLog.w(t('SacrificialFire.worthy'));
         } else {
           fire.seed(fire.pos, 0);
           Journal.remove('SACRIFICIAL_FIRE');
 
-          GLog.w(TXT_REWARD);
+          GLog.w(t('SacrificialFire.reward'));
           notify({
             kind: 'rays',
             at: { cell: fire.pos, part: 'center' },
@@ -96,16 +93,13 @@ export class SacrificialFire extends Blob {
           Dungeon.level.drop(new ScrollOfWipeOut(), fire.pos).dropped();
         }
       } else {
-        GLog.w(TXT_UNWORTHY);
+        GLog.w(t('SacrificialFire.unworthy'));
       }
     }
   }
 
   override tileDesc(): string {
-    return (
-      'Sacrificial fire burns here. Every creature touched by this fire is marked as an offering ' +
-      'for the spirits of the dungeon.'
-    );
+    return t('SacrificialFire.tileDesc');
   }
 }
 
@@ -117,7 +111,7 @@ export class Marked extends FlavourBuff {
   }
 
   override toString(): string {
-    return 'Marked for sacrifice';
+    return t('Marked.name');
   }
 
   // 角色死时先把血量设成 0，再去掉状态，所以带着标记死掉就算献祭。

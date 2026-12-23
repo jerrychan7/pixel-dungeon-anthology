@@ -1,6 +1,7 @@
 // 对应 [WaterOfHealth.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/blobs/WaterOfHealth.java#WaterOfHealth,TXT_PROCCED,affectHero,affectItem,tileDesc)。
 // 原版的 use 只设定粒子，归画面，不在这里。
 
+import { t } from '@logic/actors/blobs/i18n';
 import type { Hero } from '@logic/actors/hero/Hero';
 import type { Item } from '@logic/items/Item';
 import { Assets } from '@content/Assets';
@@ -13,8 +14,6 @@ import { PotionOfHealing } from '@logic/items/potions/PotionOfHealing';
 import { Journal } from '@logic/Journal';
 import { notify } from '@logic/outside';
 import { present } from '@shared/at';
-
-const TXT_PROCCED = 'As you take a sip, you feel your wounds heal completely.';
 
 export class WaterOfHealth extends WellWater {
   protected override affectHero(hero: Hero): boolean {
@@ -34,7 +33,7 @@ export class WaterOfHealth extends WellWater {
 
     Dungeon.hero.interrupt();
 
-    GLog.p(TXT_PROCCED);
+    GLog.p(t('WaterOfHealth.procced'));
 
     Journal.remove('WELL_OF_HEALTH');
 
@@ -52,9 +51,6 @@ export class WaterOfHealth extends WellWater {
   }
 
   override tileDesc(): string {
-    return (
-      'Power of health radiates from the water of this well. ' +
-      'Take a sip from it to heal your wounds and satisfy hunger.'
-    );
+    return t('WaterOfHealth.tileDesc');
   }
 }
