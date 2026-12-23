@@ -17,7 +17,7 @@ const fetchUrl = async (url: string): Promise<ArrayBuffer> => {
   }
   return response.arrayBuffer();
 };
-const load = createSoundFetcher({
+const { load } = createSoundFetcher({
   inline: {},
   fetchFile: (name) => fetchUrl(`${import.meta.env.BASE_URL}${ASSET_PATH}${name}`),
   fetchStream: async (name) => {
@@ -28,6 +28,7 @@ const load = createSoundFetcher({
     }
     return response.body;
   },
+  stallMs: 30_000,
   beforeRetry: () => Promise.resolve(),
 });
 

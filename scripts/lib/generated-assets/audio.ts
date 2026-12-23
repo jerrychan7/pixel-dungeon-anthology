@@ -4,7 +4,12 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { encodeSoundPack, isPacked, SOUND_PACK } from '../../../src/shared/sound-pack.ts';
+import {
+  encodeSoundPack,
+  isPacked,
+  PACK_ORDER,
+  SOUND_PACK,
+} from '../../../src/shared/sound-pack.ts';
 import { ASSET_PATH } from '../../../src/ui/asset-path.ts';
 import type { AssetGenerator } from './cache.ts';
 import { ORIGINAL_ASSETS, sourceFiles } from './original.ts';
@@ -28,6 +33,12 @@ export function soundPack(directory = ORIGINAL_ASSETS): AssetGenerator {
       const files = soundFiles(directory, true).map(
         (name) => [name, readFileSync(join(directory, name))] as const,
       );
+      const names = new Set(files.map(([name]) => name));
+      // 排序表里写错的名字不会报错，只是那个声音悄悄排到后面去。
+      const unknown = PACK_ORDER.filter((name) => !names.has(name));
+      if (unknown.length > 0) {
+        throw new Error(`PACK_ORDER 里有不在声音包里的文件名：${unknown.join('、')}`);
+      }
       return new Map([[path, Buffer.from(encodeSoundPack(new Map(files)))]]);
     },
   };

@@ -1,4 +1,6 @@
 import { readFileSync } from 'node:fs';
+import { mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { expect, test } from 'vitest';
 import { Assets } from '../../../src/content/Assets.ts';
@@ -18,9 +20,15 @@ test('46 个短声音拼成一个包，每一段和源文件逐字节相同', as
     expect(Buffer.from(content).equals(source), name).toBe(true);
   });
   expect(names).toHaveLength(46);
-  // 排序表里的名字写错了会悄悄排到后面去。
   expect(names.slice(0, PACK_ORDER.length)).toEqual(PACK_ORDER);
   await expect(soundPack().generate()).resolves.toEqual(outputs);
+});
+
+test('PACK_ORDER 里有目录里没有的文件时生成器抛错', async () => {
+  const directory = await mkdtemp(join(tmpdir(), 'sounds-'));
+  await writeFile(join(directory, 'snd_step.mp3'), 'x');
+  await expect(soundPack(directory).generate()).rejects.toThrow(/PACK_ORDER.*snd_click\.mp3/);
+  await rm(directory, { recursive: true });
 });
 
 test('只有三首曲子单独复制', async () => {
