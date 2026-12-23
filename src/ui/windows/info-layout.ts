@@ -4,6 +4,7 @@
 // 对应 [WndInfoPlant.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndInfoPlant.java#WndInfoPlant)。
 // 对应 [WndHero.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndHero.java#TXT_EXP,TXT_STR,TXT_HEALTH,TXT_GOLD,TXT_DEPTH,statSlot)。
 
+import { t } from '@ui/windows/i18n';
 import { Assets } from '@content/Assets';
 import { gridRect, type SheetRect } from '@content/sheets';
 import type { HeroSheetView } from '@logic/queries/windows';
@@ -14,13 +15,13 @@ export type StatRow = readonly [label: string, value: string];
 export function heroStats(sheet: HeroSheetView): readonly (readonly StatRow[])[] {
   return [
     [
-      ['Strength', String(sheet.strength)],
-      ['Health', `${sheet.hp}/${sheet.ht}`],
-      ['Experience', `${sheet.exp}/${sheet.maxExp}`],
+      [t('WndHero.strength'), String(sheet.strength)],
+      [t('WndHero.health'), `${sheet.hp}/${sheet.ht}`],
+      [t('WndHero.experience'), `${sheet.exp}/${sheet.maxExp}`],
     ],
     [
-      ['Gold Collected', String(sheet.goldCollected)],
-      ['Maximum Depth', String(sheet.deepestFloor)],
+      [t('WndHero.goldCollected'), String(sheet.goldCollected)],
+      [t('WndHero.maximumDepth'), String(sheet.deepestFloor)],
     ],
   ];
 }

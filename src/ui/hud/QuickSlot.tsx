@@ -2,6 +2,7 @@
 // 对应 [Toolbar.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/Toolbar.java#QuickslotTool,slot,createChildren:302-307,layout:310-313,enable:316-319)。
 // 能用的物品点了使用；空的、用完的点了选物品；长按总是选物品。
 
+import { t } from '@ui/hud/i18n';
 import { Assets } from '@content/Assets';
 import { Icons } from '@content/Icons';
 import type { QuickslotView } from '@logic/queries/hud';
@@ -33,7 +34,7 @@ export function QuickSlot(props: {
       />
       <ItemSlot
         item={props.view.item}
-        label="Empty quickslot"
+        label={t('QuickSlot.empty')}
         // 原版的 ItemSlot 没有底色和耐久方块，那些只在 WndBag 的 ItemButton 里。
         plain
         dimmed={!props.view.usable}

@@ -1,5 +1,6 @@
 // 这个页面用哪种语言：启动时选定，进游戏前载入，换语言时先存档再刷新页面。新写的。
 
+import { SaveSlowError } from '@platform/SaveStorage';
 import list, { manifest } from 'virtual:languages';
 import { language as shownLanguage, type Language } from '@shared/i18n';
 import type { LanguageCode } from '@shared/languages';
@@ -78,7 +79,7 @@ async function flushInTime(): Promise<void> {
   let timer: ReturnType<typeof setTimeout> | undefined;
   const late = new Promise<never>((_resolve, reject) => {
     timer = setTimeout(() => {
-      reject(new Error('存档很久没有写完。'));
+      reject(new SaveSlowError('存档很久没有写完。'));
     }, SWITCH_TIMEOUT_MS);
   });
   try {

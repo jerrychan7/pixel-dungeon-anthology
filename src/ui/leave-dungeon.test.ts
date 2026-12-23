@@ -1,3 +1,4 @@
+import { FAILURE } from './failure-messages';
 import { Assets } from '@content/Assets';
 import { setSoundPlayer } from '@render/sound';
 import { expect, test, vi } from 'vitest';
@@ -39,7 +40,7 @@ test('出错时推迟一步，先存档再换成失败；存档抛错也照样�
   expect(save).not.toHaveBeenCalled();
   await Promise.resolve();
   expect(save).toHaveBeenCalledOnce();
-  expect(fail).toHaveBeenCalledWith(failed('游戏出错了，请刷新页面。', error, false));
+  expect(fail).toHaveBeenCalledWith(failed(FAILURE.crashed, error, false));
   vi.restoreAllMocks();
 });
 

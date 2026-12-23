@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -7,12 +7,14 @@
     <meta name="color-scheme" content="light dark" />
     <!-- 还没有网站图标。写一个空的，浏览器就不会去请求 /favicon.ico 然后在控制台报 404。 -->
     <link rel="icon" href="data:," />
-    <title>Pixel Dungeon Anthology: Web Edition（像素地牢合集·网页版）</title>
+    <title>Pixel Dungeon Anthology: Web Edition</title>
   </head>
   <body>
     <!-- 界面全部由 src/ui/main.tsx 生成并挂到 #app 上，这里只留一个空容器。 -->
     <div id="app"></div>
-    <noscript>这个页面需要启用 JavaScript 才能显示。</noscript>
+    <noscript>
+      This page needs JavaScript. <span lang="zh-CN">这个页面需要启用 JavaScript 才能显示。</span>
+    </noscript>
     <script type="module" src="/src/ui/main.tsx"></script>
   </body>
 </html>

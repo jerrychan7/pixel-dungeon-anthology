@@ -1,17 +1,18 @@
 // 画图接口的 WebGL2 实现。连续的、贴图和裁剪范围相同的四边形攒成一批，一次画完。
 
-import type {
-  AffineMatrix,
-  BlendMode,
-  CameraView,
-  ColorTransform,
-  Edges,
-  ImageLookup,
-  QuadDraw,
-  RaysDraw,
-  Renderer,
-  Texture,
-  TilesDraw,
+import {
+  RendererUnavailableError,
+  type AffineMatrix,
+  type BlendMode,
+  type CameraView,
+  type ColorTransform,
+  type Edges,
+  type ImageLookup,
+  type QuadDraw,
+  type RaysDraw,
+  type Renderer,
+  type Texture,
+  type TilesDraw,
 } from '../Renderer';
 import { BATCH_QUADS, Gpu, type Program } from './gpu';
 import {
@@ -360,7 +361,7 @@ export function createWebGL2Renderer(
     stencil: false,
   });
   if (gl === null || !('drawArraysInstanced' in gl)) {
-    throw new Error(
+    throw new RendererUnavailableError(
       '这个浏览器打不开 WebGL2，画不出地牢。请换用新版的浏览器，或者在浏览器设置里打开硬件加速。',
     );
   }

@@ -3,6 +3,7 @@
 // 对应 [InterlevelScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/InterlevelScene.java#TIME_TO_FADE,create,update,onBackPressed)。
 // 对应 [InterlevelScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/InterlevelScene.java#InterlevelScene,Phase,FADE_OUT,STATIC,FADE_IN,phase,timeLeft,message,error)。
 
+import { t as windowText } from '@ui/windows/i18n';
 import type { JSX } from '@solidjs/web';
 import { onSettled } from 'solid-js';
 import { music } from '../audio';
@@ -10,7 +11,7 @@ import { WindowStack } from '../windows/window-stack';
 import { WindowHost } from '../windows/WindowHost';
 import { WndError } from '../windows/WndError';
 import {
-  INTERLEVEL_TEXT,
+  interlevelText,
   interlevelErrorText,
   type InterlevelMode,
   runInterlevel,
@@ -78,7 +79,7 @@ export function InterlevelScene(props: {
       } else if (result.kind === 'error') {
         console.error(result.error);
         stack.open({
-          label: 'ERROR',
+          label: windowText('WndError.title'),
           onDismiss: () => {
             props.onError();
           },
@@ -98,7 +99,7 @@ export function InterlevelScene(props: {
       <dialog
         class="pd-interlevel"
         closedby="none"
-        aria-label={INTERLEVEL_TEXT[props.mode]}
+        aria-label={interlevelText(props.mode)}
         ref={(element) => {
           dialog = element;
         }}
@@ -112,7 +113,7 @@ export function InterlevelScene(props: {
             message = element;
           }}
         >
-          {INTERLEVEL_TEXT[props.mode]}
+          {interlevelText(props.mode)}
         </p>
       </dialog>
       <WindowHost stack={stack} />

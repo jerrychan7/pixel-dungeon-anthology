@@ -3,6 +3,8 @@
 // 这一页开的窗口在 start-windows.tsx。
 // 对应 [StartScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/StartScene.java#BUTTON_HEIGHT,GAP,WIDTH_P,WIDTH_L,shields,btnLoad,btnNewGame,huntressUnlocked,unlock,curClass,SECONDARY_COLOR_N,SECONDARY_COLOR_H,secondary,createChildren,layout,MIN_BRIGHTNESS,BASIC_NORMAL,BASIC_HIGHLIGHTED,MASTERY_NORMAL,MASTERY_HIGHLIGHTED,WIDTH,HEIGHT,SCALE,cl,avatar,name,emitter,brightness,normal,highlighted,update,highlight,updateBrightness,image)。
 
+import { t } from '@ui/pages/i18n';
+import { t as windowText } from '@ui/windows/i18n';
 import { Assets } from '@content/Assets';
 import { BannerSprites } from '@content/BannerSprites';
 import { Icons } from '@content/Icons';
@@ -134,7 +136,10 @@ export function StartScene(props: {
     });
     if (props.error !== null) {
       const message = props.error;
-      stack.open({ label: 'ERROR', content: () => <WndError message={message} /> });
+      stack.open({
+        label: windowText('WndError.title'),
+        content: () => <WndError message={message} />,
+      });
     }
     return () => {
       stopScale();
@@ -146,7 +151,7 @@ export function StartScene(props: {
   return (
     <div class="pd-page pd-start">
       <h1 class="pd-start-title">
-        <Icon rect={BannerSprites.SELECT_YOUR_HERO} label="Select Your Hero" />
+        <Icon rect={BannerSprites.SELECT_YOUR_HERO} label={t('StartScene.selectHero')} />
       </h1>
       <div class="pd-shields">
         <For each={HeroClass.values}>
@@ -187,15 +192,15 @@ export function StartScene(props: {
                   {(current) => <Burst specks={current.specks} />}
                 </Show>
               </span>
-              {/* 原版显示 cl.name()，是全大写的枚举名，不是 title()。 */}
-              <span>{heroClass}</span>
+              {/* 原版显示 cl.name()，是全大写的枚举名。英文里它就是 title() 的大写，别的语言跟着译名走。 */}
+              <span>{HeroClass.title(heroClass).toUpperCase()}</span>
             </button>
           )}
         </For>
         <button
           type="button"
           class={['pd-challenge', { 'pd-locked': !victory }]}
-          aria-label="Challenges"
+          aria-label={t('StartScene.challenges')}
           {...clickOnPress(() => {
             if (victory) {
               openChallenges(stack, challenges(), (value) => {
@@ -212,7 +217,7 @@ export function StartScene(props: {
       </div>
       <Show when={isGameDamaged(selected())}>
         <p class="pd-unlock" role="alert">
-          这个职业的存档读不出来。开新游戏时会把它另存一份。
+          {t('StartScene.damagedSave')}
         </p>
       </Show>
       <div class="pd-start-actions">
@@ -220,7 +225,7 @@ export function StartScene(props: {
           when={buttons().kind !== 'locked'}
           fallback={
             <p class="pd-unlock">
-              <Words text="To unlock this character class, slay the 3rd boss with any other class" />
+              <Words text={t('StartScene.unlock')} />
             </p>
           }
         >
@@ -232,7 +237,7 @@ export function StartScene(props: {
                 }}
               >
                 <span class="pd-two-lines">
-                  Load Game
+                  {t('StartScene.load')}
                   <small class={{ 'pd-challenged': info().challenges }}>{info().summary}</small>
                 </span>
               </Button>
@@ -244,9 +249,9 @@ export function StartScene(props: {
             }}
           >
             <span class="pd-two-lines">
-              New Game
+              {t('StartScene.newGame')}
               <Show when={summary()}>
-                <small>Erase current game</small>
+                <small>{t('StartScene.erase')}</small>
               </Show>
             </span>
           </Button>

@@ -1,5 +1,6 @@
 // 结局页、护身符页接到页面切换上。新写的。
 
+import { FAILURE, type Text } from '../failure-messages';
 import { GameInput } from '@logic/GameInput';
 import type { ImageStore } from '@render/textures/ImageStore';
 import { Show } from 'solid-js';
@@ -20,7 +21,7 @@ export function StoryPages(props: {
   images: ImageStore<ImageBitmap>;
   go: (page: Page) => void;
   /** 出错，游戏停下了 */
-  onError: (message: string, error: unknown) => void;
+  onError: (message: Text, error: unknown) => void;
 }) {
   const pageOf = <K extends Page['kind']>(kind: K): PageOf<K> | null => {
     const { page } = props;
@@ -32,7 +33,7 @@ export function StoryPages(props: {
       endWithAmulet(GameInput);
     } catch (error) {
       console.error(error);
-      props.onError('结束这一局时出错，请刷新页面。', error);
+      props.onError(FAILURE.endRun, error);
       return;
     }
     props.go({ kind: pageAfterAmulet(noText) });

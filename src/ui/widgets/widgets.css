@@ -55,7 +55,9 @@
   box-sizing: border-box;
   width: min(calc(var(--px) * var(--window-width, 130)), 100vw);
   max-height: 100dvh;
-  overflow: auto;
+  /* 只竖着滚。文字对齐用 transform 右移最多半个像素，算进可滚动范围会多出横向滚动条。
+     下面两处滚动区域同样。 */
+  overflow: hidden auto;
 }
 
 /* 窗口的影子，照原版 ShadowBox：铺在整个外框底下，四边各多 16，外框图透明的地方也被压暗。
@@ -348,7 +350,7 @@
 .pd-scroll {
   scrollbar-width: thin;
   scrollbar-color: rgb(255 255 255 / 50%) transparent;
-  overflow: auto;
+  overflow: hidden auto;
   overscroll-behavior: contain;
   max-height: calc(var(--px) * 100);
 }
@@ -356,7 +358,10 @@
 .pd-tab-panel {
   /* 窗口放不下时内容在这里滚动，下面的标签不动。 */
   min-height: 0;
-  overflow: auto;
+  overflow: hidden auto;
+  /* 竖直方向同理：最后一行往下挪半个像素不该算超出。留 1 像素余地，再用外边距抵掉。 */
+  padding-bottom: 1px;
+  margin-bottom: -1px;
   display: flex;
   flex-direction: column;
   gap: calc(var(--px) * 3);

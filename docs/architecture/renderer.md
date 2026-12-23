@@ -22,7 +22,7 @@ WebGL2 的实现全在 `src/render/webgl2/`。别处只能 import 它的入口�
 
 ## 换一种画法要做什么
 
-1. 新建和 `webgl2/` 并列的目录 `src/render/<新画法>/`，实现 `Renderer`，入口文件只导出创建函数。
+1. 新建和 `webgl2/` 并列的目录 `src/render/<新画法>/`，实现 `Renderer`，入口文件只导出创建函数。这个浏览器用不了时，创建函数抛 `Renderer.ts` 里的 `RendererUnavailableError`，界面按类认出它。
 2. 通过约定测试 [renderer-contract.ts](/src/render/renderer-contract.ts)。它是一串画图命令和画完以后某些像素应该是什么颜色，不依赖测试框架。要给它一个能新建画法、能读像素的 [ContractTarget](/src/render/renderer-contract.ts#ContractTarget)。Node 里拿 [参考画法](/src/render/reference-painter.ts) 跑它，保证测试本身和接口的公式一致。
 3. 自己测约定测试测不到的：图片里透明像素的颜色当成 0，图片没有载入时抛错，画面资源丢失以后能恢复。
 4. 改 [.oxlintrc.json](/.oxlintrc.json) 里的几处限制：
@@ -97,7 +97,7 @@ Node 里没有 WebGL。画出来对不对由 `scripts/renderer-check/` 下的页
 
 ### 打不开 WebGL2
 
-`createWebGL2Renderer` 抛错，消息是给玩家看的话，界面直接显示。不为此再维护一套画法。
+`createWebGL2Renderer` 抛 `RendererUnavailableError`，界面按类认出它，显示当前语言的说明。不为此再维护一套画法。
 
 ### 销毁
 

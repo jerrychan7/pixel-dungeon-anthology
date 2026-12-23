@@ -30,6 +30,7 @@ describe('应当报出来', () => {
     ["ask({ title: 'sword' });", 'sword'],
     ["ask({ kind: 'cell', prompt: 'aim' });", 'aim'],
     ["GLog.w('ouch');", 'ouch'],
+    ['const view = <button aria-label="Home" />;', 'Home'],
     ["GLog.i('HELLO');", 'HELLO'],
     ["present('Your sword', '说明');", 'Your sword'],
     ["class A { nameText = () => 'rat'; }", 'rat'],
@@ -49,6 +50,10 @@ describe('不应当报', () => {
     "import { x } from '@logic/items/Item';",
     "type Tone = 'positive' | 'negative';",
     "const AC = 'DRINK';",
+    "const Q = '(prefers-reduced-motion: reduce)';",
+    'const q = `(resolution: ${density}dppx)`;',
+    'const font = `${size}px/${line}px ${family}, system-ui, sans-serif`;',
+    "if (event.key !== 'Enter') { go(); }",
     "hero.sprite.showStatus('positive', t('PotionOfStrength.status'));",
     'const view = <div class="pd-actions pd-wide">{label}</div>;',
     "const kind = 'sound';",
@@ -115,6 +120,10 @@ test('剩余处数只许减少', () => {
 
 test('存进存档的标识不计数', () => {
   expect(findText('src/content/item-looks.ts', "const A = [{ label: 'holly' }];")).toEqual([]);
+});
+
+test('着色器源码不计数', () => {
+  expect(findText('src/render/webgl2/shaders.ts', "const A = 'out vec4 color;';")).toEqual([]);
 });
 
 test('动作名单独列出', () => {

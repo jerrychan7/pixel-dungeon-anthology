@@ -4,6 +4,8 @@
 // 进这一页以前要先调用 GameInput.reachSurface()，走出地牢的徽章由它给。
 // 对应 [SurfaceScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/SurfaceScene.java#SurfaceScene)。
 
+import { FAILURE, type Text } from '../failure-messages';
+import { t } from '@ui/pages/i18n';
 import type { HeroClass } from '@logic/actors/hero/HeroClass';
 import type { ImageStore } from '@render/textures/ImageStore';
 import { onSettled } from 'solid-js';
@@ -29,7 +31,7 @@ export function SurfaceScene(props: {
   badge: string | null;
   images: ImageStore<ImageBitmap>;
   onGameOver: () => void;
-  onError: (message: string, error: unknown) => void;
+  onError: (message: Text, error: unknown) => void;
 }) {
   let host: HTMLSpanElement | undefined;
   let surface: SurfaceHandle | null = null;
@@ -45,12 +47,12 @@ export function SurfaceScene(props: {
         heroClass: props.heroClass,
         night: props.night,
         onError: (error) => {
-          props.onError('画面出错，请刷新页面。', error);
+          props.onError(FAILURE.screen, error);
         },
       });
     } catch (error) {
       console.error(error);
-      props.onError('画面启动失败。', error);
+      props.onError(FAILURE.screenStart, error);
     }
     focusPage();
     return () => {
@@ -71,7 +73,7 @@ export function SurfaceScene(props: {
         <button
           type="button"
           class="pd-surface-sky"
-          aria-label="Pet"
+          aria-label={t('SurfaceScene.pet')}
           onClick={() => {
             surface?.jump();
           }}
@@ -83,7 +85,7 @@ export function SurfaceScene(props: {
             props.onGameOver();
           }}
         >
-          Game Over
+          {t('SurfaceScene.gameOver')}
         </Button>
       </div>
       <BadgeBanner badge={props.badge === null ? null : badgeShown(props.badge)} />

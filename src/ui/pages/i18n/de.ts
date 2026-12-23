@@ -1,0 +1,61 @@
+// de 的译文。取自 pd.ignore 下几个仓库的译文（均为 GPLv3）：shattered-pixel-dungeon（提交 0fbf411d7）、
+// espd（提交 a370e2d7）、remixed-dungeon（提交 b2a2e03d4）。每一条取自哪里见同目录的 de.sources.ts。2026-12-23 整理。
+
+import type { en } from './en';
+import type { Translation } from '@shared/i18n';
+
+export default {
+  AboutScene: {
+    title: 'Über',
+  },
+  AmuletScene: {
+    amulet: 'Amulett von Yendor',
+    text: 'Endlich hältst du es in deinen Händen, das Amulett von Yendor. Mit seiner Macht kannst du die Welt erobern oder allen Frieden und Reichtum bringen oder was auch immer. Jedenfalls wird sich dein Leben für immer verändern und dieses Spiel endet hier. Oder du kannst noch ein bisschen länger ein gewöhnlicher Sterblicher bleiben.',
+    exit: 'Schluss für heute',
+    stay: 'Ich bin noch nicht fertig',
+  },
+  BadgesScene: {
+    title: 'Deine Abzeichen',
+  },
+  ExitButton: {
+    back: 'Zurück',
+  },
+  InterlevelScene: {
+    descending: 'Steige hinab',
+    ascending: 'Steige auf',
+    loading: 'Lade',
+    resurrecting: 'Belebe wieder',
+    returning: 'Kehre zurück',
+    falling: 'Absturz!',
+    fileNotFound: 'Datei nicht gefunden, aus irgendeinem Grund ...',
+    error: 'Irgendwas ist schief gelaufen ...',
+  },
+  RankingsScene: {
+    title: 'Spitzenplatzierungen',
+    noGames: 'Es wurden noch keine Spiele gespielt.',
+    total: 'Spiele gespielt:',
+    noInfo: 'Keine weiteren Informationen',
+  },
+  StartScene: {
+    challenges: 'Herausforderungen',
+    load: 'Spiel laden',
+    newGame: 'Neues Spiel',
+    erase: 'Aktuelles Spiel löschen',
+    really: 'Willst du wirklich ein neues Spiel starten?',
+    warning: 'Dein aktueller Spielfortschritt wird gelöscht.',
+    yes: 'Ja, starte ein neues Spiel',
+    no: 'Nein, kehr zum Hauptmenü zurück',
+    winTheGame:
+      'Um »Herausforderungen« freizuschalten, gewinne das Spiel mit einer beliebigen Klasse.',
+  },
+  SurfaceScene: {
+    gameOver: 'Game Over',
+  },
+  TitleScene: {
+    play: 'Spielen',
+    rankings: 'Rangliste',
+    badges: 'Abzeichen',
+    about: 'Über',
+    settings: 'Einstellungen',
+  },
+} satisfies Translation<typeof en, 'de'>;

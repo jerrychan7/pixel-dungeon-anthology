@@ -22,4 +22,33 @@ export default {
     refresh: '游戏更新过了，请刷新页面。',
     close: '关闭',
   },
+  App: {
+    pageTitle: 'Pixel Dungeon Anthology: Web Edition（像素地牢合集·网页版）',
+    readingSaves: '正在读存档……',
+    loadingImages: '正在载入图片',
+    imageProgress: '载入图片的进度',
+    retry: '重试',
+    slow: '用了很久还没有结果。可以接着等，或者刷新页面。',
+    saveFailed: '存档没有写成功，现在关掉页面会丢进度。',
+  },
+  Failure: {
+    openSavesDetail: '打不开存档的数据库。',
+    saveSlowDetail: '存档很久没有写完。',
+    seeConsole: '详细原因写在浏览器控制台里。',
+    startFailed: '游戏启动失败，请刷新页面。',
+    unsupported: '这个浏览器玩不了。',
+    unsupportedDetail:
+      '浏览器不支持存档要用的功能（navigator.locks 和 IndexedDB）。浏览器太旧，或者网址是局域网里的 http 地址时会这样：要用 https 或者 localhost 打开。',
+    readSaves: '读存档失败。',
+    openElsewhere: '游戏已经在另一个标签页里打开。关掉那一个，再点重试。',
+    images: '图片没有载入成功。',
+    imagesDetail: '有 {count} 张图片没载入成功：{names}。',
+    crashed: '游戏出错了，请刷新页面。',
+    screen: '画面出错，请刷新页面。',
+    screenStart: '画面启动失败。',
+    webgl2:
+      '这个浏览器打不开 WebGL2，画不出地牢。请换用新版的浏览器，或者在浏览器设置里打开硬件加速。',
+    endRun: '结束这一局时出错，请刷新页面。',
+    listSeparator: '、',
+  },
 } satisfies Translation<typeof en, 'zh-Hans'>;

@@ -2,6 +2,7 @@
 // 对应 [BadgesScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/BadgesScene.java#create,update)
 // 对应 [WndRanking.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndRanking.java#StatsTab,ItemsTab)。
 
+import { t } from '@ui/windows/i18n';
 import type { RankingView } from '@logic/GameInput';
 import type { ItemRef } from '@logic/GameEvent';
 
@@ -39,19 +40,24 @@ export interface StatRow {
 export function statGroups(view: RankingView): readonly (readonly StatRow[])[] {
   return [
     [
-      { label: 'Strength', value: view.strength },
-      { label: 'Health', value: view.health },
-    ],
-    [{ label: 'Game Duration', value: Number.isNaN(view.duration) ? 0 : view.duration }],
-    [
-      { label: 'Maximum Depth', value: view.depth },
-      { label: 'Mobs Killed', value: view.enemiesSlain },
-      { label: 'Gold Collected', value: view.goldCollected },
+      { label: t('WndRanking.strength'), value: view.strength },
+      { label: t('WndRanking.health'), value: view.health },
     ],
     [
-      { label: 'Food Eaten', value: view.foodEaten },
-      { label: 'Potions Cooked', value: view.potionsCooked },
-      { label: 'Ankhs Used', value: view.ankhsUsed },
+      {
+        label: t('WndRanking.gameDuration'),
+        value: Number.isNaN(view.duration) ? 0 : view.duration,
+      },
+    ],
+    [
+      { label: t('WndRanking.maximumDepth'), value: view.depth },
+      { label: t('WndRanking.mobsKilled'), value: view.enemiesSlain },
+      { label: t('WndRanking.goldCollected'), value: view.goldCollected },
+    ],
+    [
+      { label: t('WndRanking.foodEaten'), value: view.foodEaten },
+      { label: t('WndRanking.potionsCooked'), value: view.potionsCooked },
+      { label: t('WndRanking.ankhsUsed'), value: view.ankhsUsed },
     ],
   ];
 }

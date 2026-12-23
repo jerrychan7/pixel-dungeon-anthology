@@ -4,6 +4,8 @@
  *
  * 现在是哪一页记在 page 里，打开网页先到标题页。拱门背景放在这一层，菜单类的页面之间换页时不重建。
  */
+import { FAILURE } from './failure-messages';
+import { t } from './i18n';
 import { createSignal, Errored, Match, onSettled, Show, Switch } from 'solid-js';
 import { GameInput } from '@logic/GameInput';
 import { decodeImage, readPixels } from '@platform/browser-images';
@@ -74,6 +76,32 @@ function loadFonts(): Promise<void> {
   );
 }
 
+// 语言定下来没有。定下来以前页面上不写字：读存档时语言文件可能还没下载完，先写英文再换掉不好看。
+// 页面标题也在这时换成当前语言的。
+function useSpoken(): () => boolean {
+  const [spoken, setSpoken] = createSignal(false);
+  onSettled(() => {
+    languageReady()
+      .then(() => {
+        document.title = t('App.pageTitle');
+        setSpoken(true);
+      })
+      .catch((error: unknown) => {
+        console.error(error);
+        setSpoken(true);
+      });
+  });
+  return spoken;
+}
+
+function Waiting() {
+  return (
+    <main>
+      <progress aria-hidden="true" />
+    </main>
+  );
+}
+
 export default function App() {
   const [state, setState] = createSignal<StartupState>({ phase: 'opening' });
   const [saveWarning, setSaveWarning] = createSignal(false);
@@ -109,10 +137,12 @@ export default function App() {
   const begin = () => {
     start().catch((error: unknown) => {
       console.error(error);
-      setState(failed('游戏启动失败，请刷新页面。', error, false));
+      setState(failed(FAILURE.start, error, false));
     });
   };
   onSettled(begin);
+
+  const spoken = useSpoken();
 
   const [page, setPage] = createSignal<Page>({ kind: 'title' });
 
@@ -170,8 +200,9 @@ export default function App() {
     return current.phase === 'loading' ? current : null;
   };
 
+  // 语言文件最长要等 8 秒，这期间放一个不带字的进度条。已经失败了就不等语言，先用英文。
   return (
-    <>
+    <Show when={spoken() || failure() !== null} fallback={<Waiting />}>
       <Switch>
         <Match when={state().phase === 'ready'}>
           <Errored
@@ -239,31 +270,35 @@ export default function App() {
         </Match>
         <Match when={state().phase === 'opening'}>
           <main>
-            <p role="status">正在读存档……</p>
+            <p role="status">{t('App.readingSaves')}</p>
           </main>
         </Match>
         <Match when={progress()}>
           {(current) => (
             <main>
-              <p role="status">正在载入图片</p>
-              <progress value={current().done} max={current().total} aria-label="载入图片的进度" />
+              <p role="status">{t('App.loadingImages')}</p>
+              <progress
+                value={current().done}
+                max={current().total}
+                aria-label={t('App.imageProgress')}
+              />
             </main>
           )}
         </Match>
         <Match when={failure()}>
           {(current) => (
             <main>
-              <p role="alert">{current().message}</p>
-              <p>{current().detail}</p>
+              <p role="alert">{current().message()}</p>
+              <p>{current().detail?.()}</p>
               <button type="button" hidden={!current().retry} onClick={begin}>
-                重试
+                {t('App.retry')}
               </button>
             </main>
           )}
         </Match>
       </Switch>
       <p class="slow-hint" role="status" hidden={!slow()}>
-        用了很久还没有结果。可以接着等，或者刷新页面。
+        {t('App.slow')}
       </p>
       <BottomNotices
         notice={notice()}
@@ -273,6 +308,6 @@ export default function App() {
           languageFailure.dismiss();
         }}
       />
-    </>
+    </Show>
   );
 }

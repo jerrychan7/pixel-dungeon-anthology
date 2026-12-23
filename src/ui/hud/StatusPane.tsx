@@ -2,6 +2,7 @@
 // 右边那一列标签和指示器由 Hud.tsx 摆。
 // 对应 [StatusPane.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/StatusPane.java#MenuButton,image,createChildren:255-261,layout:263-269,onTouchDown,onTouchUp,onClick)。
 
+import { t } from '@ui/hud/i18n';
 import { Assets } from '@content/Assets';
 import type { HudView } from '@logic/queries/hud';
 import type { JSX } from '@solidjs/web';
@@ -42,7 +43,7 @@ export function StatusPane(props: {
       <button
         type="button"
         class="pd-avatar"
-        aria-label="Hero"
+        aria-label={t('StatusPane.hero')}
         onClick={() => {
           props.onHero();
         }}
@@ -58,7 +59,7 @@ export function StatusPane(props: {
       <div
         class="pd-hp"
         role="meter"
-        aria-label="Health"
+        aria-label={t('StatusPane.health')}
         aria-valuemin="0"
         aria-valuemax={props.view.ht}
         aria-valuenow={props.view.hp}
@@ -77,17 +78,23 @@ export function StatusPane(props: {
           'background-image': `url("${assetUrl(Assets.XP_BAR)}")`,
         }}
       />
-      <span class="pd-level">{props.view.level}</span>
+      <span class="pd-level" dir="ltr">
+        {props.view.level}
+      </span>
       <Show when={props.levelUps > 0}>
         <For each={[props.levelUps]}>{() => <LevelStars />}</For>
       </Show>
-      <span class="pd-depth">{props.view.depth}</span>
-      <span class="pd-keys">{props.view.keys}</span>
+      <span class="pd-depth" dir="ltr">
+        {props.view.depth}
+      </span>
+      <span class="pd-keys" dir="ltr">
+        {props.view.keys}
+      </span>
       {props.buffs}
       <button
         type="button"
         class="pd-menu"
-        aria-label="Menu"
+        aria-label={t('StatusPane.menu')}
         {...clickOnPress(() => {
           props.onMenu();
         })}

@@ -1,5 +1,6 @@
 // 地牢页：画布、地牢界面层和窗口。进来按 launch 开新局或读档，离开时停掉循环、监听和窗口。新写的。
 
+import { FAILURE, type Text } from '../failure-messages';
 import type { Settings } from '@platform/Settings';
 import type { ImageStore } from '@render/textures/ImageStore';
 import { createSignal, onSettled, Show } from 'solid-js';
@@ -22,7 +23,7 @@ export function DungeonPage(props: {
   settings: Settings;
   onExit: (exit: DungeonExit) => void;
   /** 画面出错，游戏停下了 */
-  onError: (message: string, error: unknown) => void;
+  onError: (message: Text, error: unknown) => void;
 }) {
   const [session, setSession] = createSignal<Session<WindowContent> | null>(null);
   const [hud, setHud] = createSignal<HudState | null>(null);
@@ -39,7 +40,7 @@ export function DungeonPage(props: {
         launch: props.launch,
         onError: (error) => {
           music.mute();
-          props.onError('画面出错，请刷新页面。', error);
+          props.onError(FAILURE.screen, error);
         },
         ui: {
           onSession: (next) => {
@@ -60,7 +61,7 @@ export function DungeonPage(props: {
       });
     } catch (error) {
       console.error(error);
-      props.onError('画面启动失败。', error);
+      props.onError(FAILURE.screenStart, error);
       return undefined;
     }
   });

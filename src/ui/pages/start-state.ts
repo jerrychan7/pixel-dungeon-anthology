@@ -1,6 +1,7 @@
 // 选职业页里只做判断的部分，不碰页面。
 // 对应 [StartScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/StartScene.java#create,updateClass,onClick,startNewGame,TXT_DPTH_LVL)。
 
+import { t } from '@ui/pages/i18n';
 import { HeroClass } from '@logic/actors/hero/HeroClass';
 
 export interface Saved {
@@ -29,7 +30,7 @@ export function startButtons(
   }
   return {
     kind: 'saved',
-    summary: `Depth: ${saved.depth}, level: ${saved.level}`,
+    summary: t('StartScene.depthLevel', { depth: saved.depth, level: saved.level }),
     challenges: saved.challenges,
   };
 }

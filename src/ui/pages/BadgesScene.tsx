@@ -1,6 +1,7 @@
 // 徽章页。离开时不保存徽章：这一页不产生新的徽章。
 // 对应 [BadgesScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/BadgesScene.java#BadgesScene,TXT_TITLE,create,BadgeButton,badge,icon,layout,update,onClick,onBackPressed)。
 
+import { t } from '@ui/pages/i18n';
 import { Assets } from '@content/Assets';
 import { gridRect } from '@content/sheets';
 import { GameQueries } from '@logic/GameQueries';
@@ -87,7 +88,7 @@ export function BadgesScene(props: { onBack: () => void }) {
 
   return (
     <div class="pd-page">
-      <h1 class="pd-page-title">Your Badges</h1>
+      <h1 class="pd-page-title">{t('BadgesScene.title')}</h1>
       <div
         class="pd-badge-grid"
         style={{ '--columns': String(grid().columns), '--cell': String(grid().size) }}
@@ -98,7 +99,7 @@ export function BadgesScene(props: { onBack: () => void }) {
               when={badge}
               fallback={
                 <span class="pd-badge-cell">
-                  <Icon rect={gridRect(Assets.LOCKED, 16, 0)} label="Locked badge" />
+                  <Icon rect={gridRect(Assets.LOCKED, 16, 0)} label={t('BadgesScene.locked')} />
                 </span>
               }
             >

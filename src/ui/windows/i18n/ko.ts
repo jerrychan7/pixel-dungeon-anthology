@@ -1,0 +1,78 @@
+// ko 的译文。取自 pd.ignore 下几个仓库的译文（均为 GPLv3）：shattered-pixel-dungeon（提交 0fbf411d7）、
+// espd（提交 a370e2d7）、remixed-dungeon（提交 b2a2e03d4）。每一条取自哪里见同目录的 ko.sources.ts。2026-12-23 整理。
+
+import type { en } from './en';
+import type { Translation } from '@shared/i18n';
+
+export default {
+  BadgesList: {
+    title: '배지',
+  },
+  WndBag: {
+    backpack: '배낭',
+  },
+  WndBlacksmith: {
+    name: '트롤 대장장이',
+    prompt:
+      '알았다구, 약속은 약속이니깐, 내가 해줄 수 있는 건 이거야: 아이템 2개를 재련해서 더 나은 하나로 만들어주지.',
+    select: '재련할 아이템을 선택하세요',
+    reforge: '재련한다',
+  },
+  WndChallenges: {
+    title: '도전',
+  },
+  WndClass: {
+    mastery: '마스터리',
+  },
+  WndError: {
+    title: '오류',
+  },
+  WndGame: {
+    menuLabel: '메뉴',
+    settings: '설정',
+    challenges: '도전',
+    start: '새 게임',
+    rankings: '랭킹',
+    mainMenu: '메인 메뉴',
+    return: '게임으로 돌아가기',
+  },
+  WndHero: {
+    stats: '능력치',
+    buffs: '버프',
+    journal: '일지',
+    strength: '힘',
+    health: '체력',
+    experience: '경험치',
+    goldCollected: '획득한 골드',
+    maximumDepth: '최대 도달 층수',
+  },
+  WndJournal: {
+    title: '일지',
+  },
+  WndRanking: {
+    stats: '능력치',
+    items: '아이템',
+    badges: '배지',
+    levelTitle: '레벨 {level} 의 {className}',
+    challenges: '도전 항목',
+    strength: '힘',
+    health: '체력',
+    gameDuration: '게임 시간',
+    maximumDepth: '최대 도달 층수',
+    mobsKilled: '죽인 몬스터 수',
+    goldCollected: '획득한 골드',
+    foodEaten: '먹은 음식 수',
+    potionsCooked: '제조된 물약',
+    ankhsUsed: '사용한 앙크',
+    error: '추가 정보를 불러 올 수 없습니다.',
+  },
+  WndSettings: {
+    label: '설정',
+    defaultZoom: '기본 배율',
+    scaleUp: '확대 UI',
+    immersive: '실감 모드',
+    brightness: '밝기',
+    quickslot: '두 번째 퀵 슬롯',
+    music: '음악',
+  },
+} satisfies Translation<typeof en, 'ko'>;

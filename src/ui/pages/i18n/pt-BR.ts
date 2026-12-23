@@ -1,0 +1,59 @@
+// pt-BR 的译文。取自 pd.ignore 下几个仓库的译文（均为 GPLv3）：shattered-pixel-dungeon（提交 0fbf411d7）、
+// espd（提交 a370e2d7）、remixed-dungeon（提交 b2a2e03d4）。每一条取自哪里见同目录的 pt-BR.sources.ts。2026-12-23 整理。
+
+import type { en } from './en';
+import type { Translation } from '@shared/i18n';
+
+export default {
+  AboutScene: {
+    title: 'Sobre',
+  },
+  AmuletScene: {
+    amulet: 'amuleto de yendor',
+    text: 'Você finalmente segurou em suas mãos o Amuleto de Yendor. Usando o seu poder, você pode dominar o mundo ou trazer paz e prosperidade para as pessoas ou o que quiser. De qualquer forma, sua vida vai mudar para sempre e este jogo vai terminar aqui. Ou você pode continuar um mero mortal um pouco mais.',
+    exit: 'Já terminei',
+    stay: 'Ainda não terminei',
+  },
+  BadgesScene: {
+    title: 'Seus Emblemas',
+  },
+  ExitButton: {
+    back: 'Voltar',
+  },
+  InterlevelScene: {
+    descending: 'Descendo',
+    ascending: 'Subindo',
+    loading: 'Carregando',
+    resurrecting: 'Ressuscitando',
+    returning: 'Retornando',
+    falling: 'Caindo!',
+    fileNotFound: 'Arquivo não existe. Por alguma razão...',
+    error: 'Algo está errado...',
+  },
+  RankingsScene: {
+    title: 'Melhores Rankings',
+    noGames: 'Nenhum jogo foi iniciado ainda.',
+    total: 'Tentativas:',
+    noInfo: 'Sem informações adicionais.',
+  },
+  StartScene: {
+    challenges: 'Desafios',
+    load: 'Carregar Jogo',
+    newGame: 'Novo Jogo',
+    erase: 'Apagar jogo atual',
+    really: 'Você realmente quer começar um novo jogo?',
+    warning: 'O seu progresso no jogo atual será apagado.',
+    yes: 'Sim, iniciar novo jogo',
+    no: 'Não, voltar ao menu principal',
+    winTheGame: 'Para desbloquear "Desafios", ganhe o jogo com pelo menos uma classe de jogador.',
+  },
+  SurfaceScene: {
+    gameOver: 'Game Over',
+  },
+  TitleScene: {
+    play: 'Jogar',
+    badges: 'Emblemas',
+    about: 'Sobre',
+    settings: 'Ajustes',
+  },
+} satisfies Translation<typeof en, 'pt-BR'>;

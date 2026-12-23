@@ -23,8 +23,8 @@ export function WndHero(props: {
   const [tab, setTab] = createSignal(0);
   return (
     <Tabs
-      label="Hero"
-      tabs={[{ label: 'Stats' }, { label: 'Buffs' }]}
+      label={t('WndHero.hero')}
+      tabs={[{ label: t('WndHero.stats') }, { label: t('WndHero.buffs') }]}
       selected={tab()}
       onSelect={setTab}
     >
@@ -44,7 +44,7 @@ export function WndHero(props: {
                 props.onJournal();
               }}
             >
-              Journal
+              {t('WndHero.journal')}
             </Button>
           </div>
           <For each={heroStats(props.sheet)}>
@@ -54,7 +54,7 @@ export function WndHero(props: {
                   {([label, value]) => (
                     <>
                       <dt>{label}</dt>
-                      <dd>{value}</dd>
+                      <dd dir="ltr">{value}</dd>
                     </>
                   )}
                 </For>

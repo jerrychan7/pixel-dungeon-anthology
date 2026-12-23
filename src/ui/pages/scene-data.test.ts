@@ -1,7 +1,6 @@
 import { expect, test } from 'vitest';
 import {
   ERR_FILE_NOT_FOUND,
-  ERR_GENERIC,
   fadesMusic,
   interlevelErrorText,
   type InterlevelSteps,
@@ -55,8 +54,10 @@ test('页面已经拆掉时不换层', async () => {
 });
 
 test('错误窗口里的话', () => {
-  expect(interlevelErrorText(new Error(ERR_FILE_NOT_FOUND))).toBe(ERR_FILE_NOT_FOUND);
-  expect(interlevelErrorText(new Error('别的'))).toBe(ERR_GENERIC);
+  expect(interlevelErrorText(new Error(ERR_FILE_NOT_FOUND))).toBe(
+    'File not found. For some reason.',
+  );
+  expect(interlevelErrorText(new Error('别的'))).toBe('Something went wrong...');
 });
 
 test('读档和下到第一层时音乐跟着淡出', () => {

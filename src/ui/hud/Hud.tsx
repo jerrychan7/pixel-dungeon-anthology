@@ -2,6 +2,7 @@
 // 对应 [GameScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/GameScene.java#log,busy,toolbar,L208-L236) 里各部件的位置。
 // 对应 [GameScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/GameScene.java#prompt)、[QuickSlot.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/QuickSlot.java#primary,secondary)、[StatusPane.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/StatusPane.java#danger,loot,resume,buffs,compass,layoutTags,tagDanger,tagLoot,tagResume)。
 
+import { t as windowText } from '@ui/windows/i18n';
 import type { JSX } from '@solidjs/web';
 import type { CharLook } from '@logic/GameEvent';
 import { Show } from 'solid-js';
@@ -142,7 +143,7 @@ export function Hud(props: HudProps) {
           })}
         >
           <Icon rect={heroIcon(view().heroClass)} />
-          Start New Game
+          {windowText('WndGame.start')}
         </button>
       </Show>
     </div>

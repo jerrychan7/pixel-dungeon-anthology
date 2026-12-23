@@ -59,11 +59,13 @@ const SKIPPED_ATTRIBUTES = new Set([
 const TEXT_METHODS = new Set(['name', 'desc', 'info', 'description', 'defenseVerb']);
 const TEXT_CALLS = /^GLog\.[inpwh]$|\.(showStatus|yell)$|(^|\.)(tell|talk)$/;
 const SKIPPED_CALLS = /^(console\.\w+|classOf|onReset)$/;
-/** 这些文件里的字符串是存进存档的标识，不是给玩家看的文字，不计数。 */
-// upstream-table.ts 只给测试用，里面的字符串是拿来切 Java 源码的关键字。
+/** 这些文件里的字符串不是给玩家看的文字（存进存档的标识、着色器代码、测试用的关键字），不计数。 */
 const IDENTIFIER_FILES: ReadonlySet<string> = new Set([
   'src/content/item-looks.ts',
+  // upstream-table.ts 只给测试用，里面的字符串是拿来切 Java 源码的关键字。
   'src/content/upstream-table.ts',
+  // 这个文件里的字符串是着色器的源代码。
+  'src/render/webgl2/shaders.ts',
 ]);
 /** 这些属性名下面的字符串是给玩家看的。name 不算：事件里用它放标识。 */
 const TEXT_PROPERTIES = new Set(['title', 'prompt', 'text', 'label', 'desc', 'description']);
@@ -117,10 +119,26 @@ function literalText(node: unknown): string | null {
   return null;
 }
 
+/** 长得像文字、其实是给浏览器看的写法。shown 为真时按键名仍算文字。 */
+function isBrowserSyntax(text: string, shown: boolean): boolean {
+  return (
+    // 媒体查询，例如 (prefers-reduced-motion: reduce)。
+    /^\([\w-]+: [^()]*\)$/.test(text) ||
+    // CSS 的字体写法，以通用字体族结尾。
+    /, (sans-serif|serif|monospace)$/.test(text) ||
+    // 键盘事件的按键名。
+    (!shown && /^(Escape|Enter|Home|End|Tab|Arrow(Up|Down|Left|Right))$/.test(text))
+  );
+}
+
 /** shown：这个位置的字符串一定给玩家看，一个小写单词也算。 */
 function looksShown(text: string, shown: boolean): boolean {
   const trimmed = text.trim();
-  if (!/[A-Za-z]/.test(trimmed) || /[\u4e00-\u9fff]/.test(trimmed)) {
+  if (
+    !/[A-Za-z]/.test(trimmed) ||
+    /[\u4e00-\u9fff]/.test(trimmed) ||
+    isBrowserSyntax(trimmed, shown)
+  ) {
     return false;
   }
   // 词条键、常量名、路径和文件名、类名和样式值。

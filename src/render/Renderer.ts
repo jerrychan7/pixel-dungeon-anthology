@@ -176,3 +176,8 @@ export interface Renderer {
   /** 释放实现占用的资源。之后只能再调 destroy，它什么也不做；别的方法都抛错。 */
   destroy(): void;
 }
+
+/** 这个浏览器用不了画图实现时抛的错误。界面按类认出它，换成玩家的语言。 */
+export class RendererUnavailableError extends Error {
+  override readonly name = 'RendererUnavailableError';
+}

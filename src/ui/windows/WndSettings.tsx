@@ -34,7 +34,7 @@ function Zoom(props: { game: SettingsGame }) {
   return (
     <div class="pd-zoom">
       <Button
-        label="Zoom out"
+        label={t('WndSettings.zoomOut')}
         disabled={!enabled().out}
         onClick={() => {
           step(-1);
@@ -47,10 +47,10 @@ function Zoom(props: { game: SettingsGame }) {
           change(props.game.defaultZoom());
         }}
       >
-        Default Zoom
+        {t('WndSettings.defaultZoom')}
       </Button>
       <Button
-        label="Zoom in"
+        label={t('WndSettings.zoomIn')}
         disabled={!enabled().in}
         onClick={() => {
           step(1);
@@ -77,7 +77,7 @@ function TitleOptions() {
   return (
     <>
       <Checkbox
-        label="Scale up UI"
+        label={t('WndSettings.scaleUp')}
         checked={scaleUp()}
         onChange={(on) => {
           setScaleUp(on);
@@ -87,7 +87,7 @@ function TitleOptions() {
       />
       <Show when={document.fullscreenEnabled}>
         <Checkbox
-          label="Immersive mode"
+          label={t('WndSettings.immersive')}
           checked={fullscreen()}
           onChange={(on) => {
             const request = on
@@ -109,7 +109,7 @@ function GameOptions(props: { game: SettingsGame }) {
   return (
     <>
       <Checkbox
-        label="Brightness"
+        label={t('WndSettings.brightness')}
         checked={brightness()}
         onChange={(on) => {
           setBrightness(on);
@@ -118,7 +118,7 @@ function GameOptions(props: { game: SettingsGame }) {
         }}
       />
       <Checkbox
-        label="Second quickslot"
+        label={t('WndSettings.quickslot')}
         checked={quickslot()}
         onChange={(on) => {
           setQuickslot(on);
@@ -147,7 +147,7 @@ export function WndSettings(props: { game?: SettingsGame | undefined }) {
         {(game) => <Zoom game={game()} />}
       </Show>
       <Checkbox
-        label="Music"
+        label={t('WndSettings.music')}
         checked={musicOn()}
         onChange={(on) => {
           setMusicOn(on);
@@ -156,7 +156,7 @@ export function WndSettings(props: { game?: SettingsGame | undefined }) {
         }}
       />
       <Checkbox
-        label="Sound FX"
+        label={t('WndSettings.sound')}
         checked={soundOn()}
         onChange={(on) => {
           setSoundOn(on);

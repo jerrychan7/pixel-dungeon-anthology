@@ -3,6 +3,7 @@
 // 「Settings」在菜单自己的窗口里换成设置的内容，和原版关掉菜单再开设置看起来一样。
 // 网页不能关自己的标签页，没有「Exit Game」。
 
+import { t } from '@ui/windows/i18n';
 import { heroIcon } from '@content/Icons';
 import type { HeroClass } from '@logic/actors/hero/HeroClass';
 import { createSignal, Show } from 'solid-js';
@@ -31,20 +32,20 @@ export function WndGame(props: {
             setSettings(true);
           }}
         >
-          Settings
+          {t('WndGame.settings')}
         </Button>
       </Show>
       <Show when={props.challenged}>
-        <Button onClick={props.onChallenges}>Challenges</Button>
+        <Button onClick={props.onChallenges}>{t('WndGame.challenges')}</Button>
       </Show>
       <Show when={!props.alive}>
         <Button icon={heroIcon(props.heroClass)} onClick={props.onRestart}>
-          Start New Game
+          {t('WndGame.start')}
         </Button>
-        <Button onClick={props.onRankings}>Rankings</Button>
+        <Button onClick={props.onRankings}>{t('WndGame.rankings')}</Button>
       </Show>
-      <Button onClick={props.onMainMenu}>Main Menu</Button>
-      <Button onClick={props.onReturn}>Return to Game</Button>
+      <Button onClick={props.onMainMenu}>{t('WndGame.mainMenu')}</Button>
+      <Button onClick={props.onReturn}>{t('WndGame.return')}</Button>
     </>
   );
   return (

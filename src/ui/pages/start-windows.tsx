@@ -12,12 +12,14 @@ import { WndClass } from '../windows/WndClass';
 import { WndDialog } from '../windows/WndDialog';
 import { WndStory } from '../windows/WndStory';
 import type { WindowStack } from '../windows/window-stack';
+import { t } from '@ui/pages/i18n';
+import { t as windowText } from '@ui/windows/i18n';
 
 type Stack = WindowStack<() => JSX.Element>;
 
 export function openIntro(stack: Stack, start: () => void): void {
   const key: number = stack.open({
-    label: 'Story',
+    label: windowText('WndStory.label'),
     frame: 'scroll',
     // 按返回键或点外面关掉，也接着开局。
     onDismiss: start,
@@ -35,16 +37,16 @@ export function openIntro(stack: Stack, start: () => void): void {
 }
 
 export function openConfirm(stack: Stack, onYes: () => void): void {
-  const title = 'Do you really want to start new game?';
+  const title = t('StartScene.really');
   const key: number = stack.open({
     label: title,
     content: () => (
       <WndDialog
         title={title}
-        text="Your current game progress will be erased."
+        text={t('StartScene.warning')}
         options={[
-          { label: 'Yes, start new game', enabled: true },
-          { label: 'No, return to main menu', enabled: true },
+          { label: t('StartScene.yes'), enabled: true },
+          { label: t('StartScene.no'), enabled: true },
         ]}
         onOption={(index) => {
           // 原版的「No」只关窗口。
@@ -78,12 +80,12 @@ export function openChallenges(
   onChange: (checked: number) => void,
 ): void {
   stack.open({
-    label: 'Challenges',
+    label: windowText('WndChallenges.title'),
     content: () => <WndChallenges checked={checked} onChange={onChange} />,
   });
 }
 
 export function openLockedChallenges(stack: Stack): void {
-  const text = 'To unlock "Challenges", win the game with any character class.';
+  const text = t('StartScene.winTheGame');
   stack.open({ label: text, content: () => <WndDialog title="" text={text} /> });
 }
