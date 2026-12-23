@@ -115,7 +115,14 @@ export class IndexedDbBackend implements SaveBackend {
         () => {},
       );
     });
+    let current: Transaction | null = null;
+    let late = false;
     const reading = this.transaction('readonly', async (transaction) => {
+      // 超时以后才轮到这里：上面那个连接断了，重新打开的这一个很久才有结果。抛错让它关掉。
+      if (late) {
+        throw new Error('读存档已经超时。');
+      }
+      current = transaction;
       const invalid: unknown[] = [];
       await finish(transaction, (store) => {
         const request = store.openCursor();
@@ -139,6 +146,9 @@ export class IndexedDbBackend implements SaveBackend {
     });
     // 读全部文件也可能一直没有结果。超时以后读到的内容丢掉，不能当成没有存档。
     await this.inTime(reading, () => {
+      late = true;
+      // 只关连接的话，事务要等它自己结束；一直不结束时，后面的写事务都排在它后面。
+      current?.abort();
       this.forget(database);
       database.close();
     });

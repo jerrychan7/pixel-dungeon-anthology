@@ -44,6 +44,7 @@ class FakeTransaction extends Events {
   private readonly ending = Promise.withResolvers<undefined>();
   readonly ended = this.ending.promise;
   committed = false;
+  aborted = false;
   private state: 'open' | 'done' = 'open';
   private readonly server: FakeServer;
   private readonly mode: string;
@@ -98,6 +99,7 @@ class FakeTransaction extends Events {
   abort(): void {
     if (this.state === 'open') {
       this.state = 'done';
+      this.aborted = true;
       this.ending.resolve(undefined);
       setTimeout(() => {
         this.emit('abort');
@@ -202,6 +204,8 @@ class FakeServer implements DatabaseFactory {
   closeOnOpen = false;
   // 打开的请求过这么久才有结果。
   openDelay = 0;
+  // 排在前面的几次打开各用这里的时间。
+  readonly openDelays: number[] = [];
   // 读全部文件过这么久才开始有结果。
   readDelay = 0;
   readonly connections: FakeDatabase[] = [];
@@ -222,7 +226,7 @@ class FakeServer implements DatabaseFactory {
       this.connections.push(database);
       database.closed = this.closeOnOpen;
       request.emit('success');
-    }, this.openDelay);
+    }, this.openDelays.shift() ?? this.openDelay);
     return request;
   }
 
@@ -639,6 +643,7 @@ test('读全部文件一直没有结果时关掉连接报错，迟到的结果�
   await vi.advanceTimersByTimeAsync(LOAD_TIMEOUT_MS + 100);
   await first;
   expect(server.connections.map(({ closed }) => closed)).toEqual([true]);
+  expect(server.transactions[0]?.aborted).toBe(true);
   await vi.advanceTimersByTimeAsync(60_000);
   expect(opened).toEqual([]);
 
@@ -647,4 +652,18 @@ test('读全部文件一直没有结果时关掉连接报错，迟到的结果�
   await vi.advanceTimersByTimeAsync(100);
   expect((await second).read('a')?.getInt('value')).toBe(1);
   expect(server.rows).toEqual(new Map([['a', textOf(1)]]));
+});
+
+test('读的时候连接断了，重新打开超时以后才到的连接也关掉', async () => {
+  vi.useFakeTimers();
+  const { opener, server } = setUp({ a: textOf(1) });
+  server.closeOnOpen = true;
+  server.openDelays.push(0, 60_000);
+  const failed = expect(opener.open()).rejects.toBeInstanceOf(SaveOpenError);
+  await vi.advanceTimersByTimeAsync(0);
+  server.closeOnOpen = false;
+  await vi.advanceTimersByTimeAsync(LOAD_TIMEOUT_MS);
+  await failed;
+  await vi.advanceTimersByTimeAsync(60_000);
+  expect(server.connections.map(({ closed }) => closed)).toEqual([true, true]);
 });
