@@ -5,11 +5,18 @@ import type { en } from './en';
 
 // own 是没照抄的原因。
 export default {
-  'Hero.name': ['shattered', 'actors.hero.hero.name'],
+  'Hero.name': {
+    from: ['shattered', 'actors.hero.hero.name'],
+    edits: [['tú', 'héroe']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Hero.levelUp': ['shattered', 'actors.hero.hero.level_up'],
   'Hero.catchFire': ['shattered', 'actors.buffs.burning.heromsg'],
   'Hero.paralysed': ['remixed', 'Hero_StaParalysis'],
   'Hero.poisoned': ['remixed', 'Hero_StaPoison'],
+  'Hero.ooze': {
+    own: '自译，未经母语者审校',
+  },
   'Hero.cantMove': ['remixed', 'Hero_StaRoots'],
   'Hero.weakened': ['shattered', 'actors.buffs.weakness.heromsg'],
   'Hero.blinded': ['shattered', 'actors.buffs.blindness.heromsg'],
@@ -19,53 +26,192 @@ export default {
   'Hero.crippled': ['shattered', 'actors.buffs.cripple.heromsg'],
   'Hero.bleeding': ['remixed', 'Hero_StaBleeding'],
   'Hero.spinning': ['remixed', 'Hero_StaVertigo'],
+  'Hero.leave': {
+    own: '自译，未经母语者审校',
+  },
   'Hero.somethingElse': ['remixed', 'Hero_SomethingElse'],
   'Hero.lockedChest': ['remixed', 'Hero_LockedChest'],
   'Hero.lockedDoor': ['shattered', 'actors.hero.hero.locked_door'],
   'Hero.noticed': ['shattered', 'actors.hero.hero.noticed_smth'],
-  'WndResurrect.yes': ['remixed', 'WndResurrect_Yes'],
+  'Hero.search': ['shattered', 'actors.hero.hero.search'],
+  'Hero.newLevel': {
+    own: '自译，未经母语者审校',
+  },
+  'Hero.youNowHave': {
+    own: '自译，未经母语者审校',
+  },
+  'WndResurrect.message': {
+    from: ['remixed', 'WndResurrect_Message'],
+    edits: [
+      ['para completar esta mazmorra', 'de vencer esta mazmorra'],
+      ['¿La aceptas?', '¿La aprovecharás?'],
+    ],
+    reason: '按术语表、上下文和原版意思改过',
+  },
+  'WndResurrect.yes': {
+    from: ['remixed', 'WndResurrect_Yes'],
+    edits: [['Si,', 'Sí,']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'WndResurrect.no': ['remixed', 'WndResurrect_No'],
   'HeroClass.warrior': ['shattered', 'actors.hero.heroclass.warrior'],
   'HeroClass.warriorPerk1': ['remixed', 'HeroClass_WarPerks_0'],
   'HeroClass.warriorPerk2': ['remixed', 'HeroClass_WarPerks_1'],
   'HeroClass.warriorPerk3': ['remixed', 'HeroClass_WarPerks_2'],
   'HeroClass.warriorPerk4': ['remixed', 'HeroClass_WarPerks_3'],
-  'HeroClass.warriorPerk5': ['remixed', 'HeroClass_WarPerks_4'],
+  'HeroClass.warriorPerk5': {
+    from: ['remixed', 'HeroClass_WarPerks_4'],
+    edits: [['Pociones de Fuerza', 'la Poción de fuerza']],
+    reason: '按术语对照表统一，顺带改错字和语法',
+  },
   'HeroClass.mage': ['shattered', 'actors.hero.heroclass.mage'],
-  'HeroClass.magePerk1': ['remixed', 'HeroClass_MagPerks_0'],
+  'HeroClass.magePerk1': {
+    from: ['remixed', 'HeroClass_MagPerks_0'],
+    edits: [['única de Misiles mágicos.', 'de proyectiles mágicos única.']],
+    reason: '按术语对照表统一，顺带改错字和语法',
+  },
   'HeroClass.magePerk2': ['remixed', 'HeroClass_MagPerks_1'],
   'HeroClass.magePerk3': ['remixed', 'HeroClass_MagPerks_2'],
   'HeroClass.magePerk4': ['remixed', 'HeroClass_MagPerks_3'],
-  'HeroClass.magePerk5': ['remixed', 'HeroClass_MagPerks_5'],
+  'HeroClass.magePerk5': {
+    from: ['remixed', 'HeroClass_MagPerks_5'],
+    edits: [
+      [
+        'Los pergaminos de identificación son reconocidos',
+        'El pergamino de identificación es reconocido',
+      ],
+    ],
+    reason: '按术语对照表统一，顺带改错字和语法',
+  },
   'HeroClass.rogue': ['shattered', 'actors.hero.heroclass.rogue'],
-  'HeroClass.roguePerk1': ['remixed', 'HeroClass_RogPerks_0'],
-  'HeroClass.roguePerk4': ['remixed', 'HeroClass_RogPerks_3'],
-  'HeroClass.roguePerk5': ['remixed', 'HeroClass_RogPerks_4'],
-  'HeroClass.roguePerk6': ['remixed', 'HeroClass_RogPerks_5'],
+  'HeroClass.roguePerk1': {
+    from: ['remixed', 'HeroClass_RogPerks_0'],
+    edits: [['granujas empiezan con un Anillo de las', 'pícaros empiezan con un Anillo de']],
+    reason: '按术语对照表统一，顺带改错字和语法',
+  },
+  'HeroClass.roguePerk2': {
+    from: ['remixed', 'HeroClass_RogPerks_1'],
+    edits: [
+      ['granujas', 'pícaros'],
+      ['un tipo de anillo al equiparlo.', 'el tipo de un anillo al equipárselo.'],
+    ],
+    reason: '按术语表、上下文和原版意思改过；按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
+  'HeroClass.roguePerk3': {
+    from: ['remixed', 'HeroClass_RogPerks_2'],
+    edits: [['granujas', 'pícaros']],
+    reason: '按术语表、上下文和原版意思改过',
+  },
+  'HeroClass.roguePerk4': {
+    from: ['remixed', 'HeroClass_RogPerks_3'],
+    edits: [['granujas', 'pícaros']],
+    reason: '按术语对照表统一，顺带改错字和语法',
+  },
+  'HeroClass.roguePerk5': {
+    from: ['remixed', 'HeroClass_RogPerks_4'],
+    edits: [['granujas', 'pícaros']],
+    reason: '按术语对照表统一，顺带改错字和语法',
+  },
+  'HeroClass.roguePerk6': {
+    from: ['remixed', 'HeroClass_RogPerks_5'],
+    edits: [
+      [
+        'Los Pergaminos de mapeo mágico son identificados',
+        'El pergamino de mapeo mágico está identificado',
+      ],
+    ],
+    reason: '按术语对照表统一，顺带改错字和语法',
+  },
   'HeroClass.huntress': ['shattered', 'actors.hero.heroclass.huntress'],
   'HeroClass.huntressPerk1': ['remixed', 'HeroClass_HunPerks_0'],
-  'HeroClass.huntressPerk2': ['remixed', 'HeroClass_HunPerks_1'],
-  'HeroClass.huntressPerk3': ['remixed', 'HeroClass_HunPerks_2'],
-  'HeroClass.huntressPerk4': ['remixed', 'HeroClass_HunPerks_3'],
+  'HeroClass.huntressPerk2': {
+    from: ['remixed', 'HeroClass_HunPerks_1'],
+    edits: [
+      ['boomerang', 'búmeran'],
+      ['que', 'único que'],
+    ],
+    reason:
+      '按术语对照表统一，顺带改错字和语法；按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
+  'HeroClass.huntressPerk3': {
+    from: ['remixed', 'HeroClass_HunPerks_2'],
+    edits: [['un bonus de daño', 'daño adicional por el exceso de fuerza']],
+    reason: '按术语对照表统一，顺带改错字和语法',
+  },
+  'HeroClass.huntressPerk4': {
+    from: ['remixed', 'HeroClass_HunPerks_3'],
+    edits: [['las gotas', 'cada gota']],
+    reason: '按术语对照表统一，顺带改错字和语法',
+  },
   'HeroClass.huntressPerk5': {
     from: ['remixed', 'HeroClass_HunPerks_4'],
-    reason: '去掉仓库译文首尾的空格',
+    edits: [['enemigos', 'los monstruos']],
+    reason: '去掉仓库译文首尾的空格；按术语对照表统一，顺带改错字和语法',
   },
   'HeroSubClass.gladiator': ['shattered', 'actors.hero.herosubclass.gladiator'],
-  'HeroSubClass.gladiatorDesc': ['remixed', 'HeroSubClass_DescGlad'],
+  'HeroSubClass.gladiatorDesc': {
+    from: ['remixed', 'HeroSubClass_DescGlad'],
+    edits: [['exito', 'éxito']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'HeroSubClass.berserker': ['shattered', 'actors.hero.herosubclass.berserker'],
-  'HeroSubClass.berserkerDesc': ['remixed', 'HeroSubClass_DescBers'],
+  'HeroSubClass.berserkerDesc': {
+    from: ['remixed', 'HeroSubClass_DescBers'],
+    edits: [
+      [
+        '_Berserker_ entra en un estado de furia salvaje que aumente el daño causado.',
+        '_Frenético_ entra en un estado de furia salvaje que aumenta mucho el daño que causa.',
+      ],
+    ],
+    reason: '按术语对照表统一，顺带改错字和语法',
+  },
   'HeroSubClass.warlock': ['shattered', 'actors.hero.herosubclass.warlock'],
-  'HeroSubClass.warlockDesc': ['remixed', 'HeroSubClass_DescWarL'],
+  'HeroSubClass.warlockDesc': {
+    from: ['remixed', 'HeroSubClass_DescWarL'],
+    edits: [
+      [
+        'enemigo el _Brujo_ consume su alma. Esto cura sus heridas y llena su estómago.',
+        'enemigo, el _Brujo_ consume su alma. Esto cura sus heridas y sacia su hambre.',
+      ],
+    ],
+    reason: '按术语对照表统一，顺带改错字和语法',
+  },
   'HeroSubClass.battlemage': ['shattered', 'actors.hero.herosubclass.battlemage'],
   'HeroSubClass.battlemageDesc': ['remixed', 'HeroSubClass_DescBatM'],
   'HeroSubClass.assassin': ['shattered', 'actors.hero.herosubclass.assassin'],
   'HeroSubClass.assassinDesc': ['remixed', 'HeroSubClass_DescAssa'],
   'HeroSubClass.freerunner': ['shattered', 'actors.hero.herosubclass.freerunner'],
-  'HeroSubClass.freerunnerDesc': ['remixed', 'HeroSubClass_DescFreR'],
+  'HeroSubClass.freerunnerDesc': {
+    from: ['remixed', 'HeroSubClass_DescFreR'],
+    edits: [
+      [
+        '_Corredor_ puede moverse casi el doble de rápido que la mayoría de monstruos. Cuando está corriendo es más difícil acertarle. Para ello no puede estar impedido ni hambriento.',
+        '_Acróbata_ puede moverse casi el doble de rápido que la mayoría de monstruos. Cuando está corriendo es mucho más difícil acertarle. Para ello no puede llevar una carga excesiva ni estar famélico.',
+      ],
+    ],
+    reason: '按术语对照表统一，顺带改错字和语法',
+  },
   'HeroSubClass.sniper': ['shattered', 'actors.hero.herosubclass.sniper'],
-  'HeroSubClass.sniperDesc': ['remixed', 'HeroSubClass_DescSnip'],
+  'HeroSubClass.sniperDesc': {
+    from: ['remixed', 'HeroSubClass_DescSnip'],
+    edits: [
+      [
+        'Los _Tiradores_ son capaces de detectar los puntos débiles de la armadura de su enemigo, ignorándola cuando usan',
+        'La _Francotiradora_ es capaz de detectar los puntos débiles de la armadura del enemigo, ignorándola cuando usa',
+      ],
+    ],
+    reason: '按术语对照表统一，顺带改错字和语法',
+  },
   'HeroSubClass.warden': ['shattered', 'actors.hero.herosubclass.warden'],
-  'HeroSubClass.wardenDesc': ['remixed', 'HeroSubClass_DescWard'],
+  'HeroSubClass.wardenDesc': {
+    from: ['remixed', 'HeroSubClass_DescWard'],
+    edits: [
+      [
+        'gotas de rocío y semillas a partir de plantas.',
+        'de las plantas semillas y alguna que otra gota de rocío.',
+      ],
+    ],
+    reason: '按术语对照表统一，顺带改错字和语法',
+  },
   'Backpack.name': ['shattered', 'items.bags.bag.name'],
 } satisfies TranslationSources<typeof en>;

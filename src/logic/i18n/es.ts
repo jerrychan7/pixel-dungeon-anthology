@@ -10,10 +10,14 @@ export default {
     newSuper: 'Nuevo super logro: {badge}',
     new: 'Nuevo logro: {badge}',
   },
+  GameQueries: {
+    itemGone: 'El objeto ya no está',
+  },
   Journal: {
-    wellOfHealth: 'pozo de vitalidad',
+    wellOfHealth: 'pozo de vida',
     wellOfAwareness: 'pozo del conocimiento',
     wellOfTransmutation: 'Pozo de la Transmutación',
+    sacrificialFire: 'Cámara de sacrificios',
     alchemy: 'Olla de alquimia',
     garden: 'jardín',
     statue: 'estatua animada',
@@ -23,6 +27,8 @@ export default {
     imp: 'diablillo ambicioso',
   },
   LevelChange: {
+    welcome: '¡Bienvenido al nivel {depth} de Pixel Dungeon!',
+    welcomeBack: '¡Bienvenido de vuelta al nivel {depth} de Pixel Dungeon!',
     nightMode: '¡Ten cuidado, ya que la mazmorra es aún más peligrosa de noche!',
     chasm: 'Tus pasos hacen eco a través de la mazmorra.',
     water: 'Oyes el agua salpicando a tu alrededor.',

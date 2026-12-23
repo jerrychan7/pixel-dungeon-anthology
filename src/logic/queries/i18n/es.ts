@@ -6,8 +6,11 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   describeCell: {
+    crystalChest: 'Cofre de cristal',
+    inside: 'Dentro puedes ver {item}, pero para abrir el cofre necesitas una llave dorada.',
     unknown: 'No sabes lo que hay ahí.',
     nothing: 'No hay nada aquí.',
+    sale: 'EN VENTA: {item} - {price} de oro',
     chest: 'Cofre',
     lockedChest: 'Cofre cerrado con llave',
     tomb: 'Tumba',
@@ -17,6 +20,11 @@ export default {
       'Esta antigua tumba puede contener algo útil. Pero seguramente a su dueño no le gustará que la mires.',
     remains:
       'Esto es todo lo que queda de uno de tus predecesores. Quizás merece la pena comprobar si hay algo de valor.',
+    needKey:
+      '¡No sabrás lo que hay dentro hasta que lo abras! Pero para abrirlo necesitas una llave dorada.',
+    mobStatus: '{status}.',
   },
-  heroSheet: { title: 'Nivel {level} {className}' },
+  heroSheet: {
+    title: 'Nivel {level} {className}',
+  },
 } satisfies Translation<typeof en, 'es'>;

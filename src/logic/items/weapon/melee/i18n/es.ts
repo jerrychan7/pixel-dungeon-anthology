@@ -7,18 +7,39 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   MeleeWeapon: {
-    damage: 'Su daño promedio es de {damage} puntos por golpe ',
+    intro: {
+      plain: 'Arma cuerpo a cuerpo de categoría {tier}: {name}. ',
+      upgraded: 'Arma cuerpo a cuerpo mejorada de categoría {tier}: {name}. ',
+      degraded: 'Arma cuerpo a cuerpo degradada de categoría {tier}: {name}. ',
+      broken: 'Arma cuerpo a cuerpo rota de categoría {tier}: {name}. ',
+    },
+    damage: 'Su daño promedio es de {damage} puntos por golpe. ',
     typicalDamage:
       'Su daño promedio típico es {damage} puntos por golpe y usualmente requiere {str} puntos de fuerza. ',
-    tooHeavy: 'Probablemente este arma pese demasiado para ti. ',
+    tooHeavy: 'Probablemente esta arma pese demasiado para ti. ',
+    balance: {
+      fast: 'Es un arma bastante rápida. ',
+      slow: 'Es un arma bastante lenta. ',
+      accurate: 'Es un arma bastante precisa. ',
+      inaccurate: 'Es un arma bastante imprecisa. ',
+      fastAccurate: 'Es un arma bastante rápida y precisa. ',
+      fastInaccurate: 'Es un arma bastante rápida, pero imprecisa. ',
+      slowAccurate: 'Es un arma bastante lenta, pero precisa. ',
+      slowInaccurate: 'Es un arma bastante lenta e imprecisa. ',
+    },
     balancedSpeed: 'Fue equilibrada para hacerla más rápida. ',
     balancedAccuracy: 'Fue equilibrada para hacerla más certera. ',
     enchanted: 'Está encantada.',
-    strong: '\n\nGracias a tu gran fuerza, tu daño de ataque con {name} ha aumentado.',
+    encumbered:
+      '\n\nTe falta fuerza: atacas con menos precisión y velocidad con esta arma: {name}.',
+    strong: '\n\nGracias a tu gran fuerza, tu daño de ataque aumenta con esta arma: {name}.',
+    held: '\n\nEmpuñas esta arma: {name}.',
+    heldCursed: '\n\nEmpuñas esta arma: {name}. Esta arma está maldita y no puedes soltarla.',
+    lurking: '\n\nSientes una magia malévola acechando en este objeto: {name}.',
   },
   BattleAxe: {
     name: 'hacha de combate',
-    info: 'El peso de la enorme cabeza de metal de este hacha de batalla añade fuerza considerable en cada golpe.',
+    info: 'El peso de la enorme cabeza de acero de esta hacha de combate añade una fuerza considerable a cada golpe.',
   },
   Dagger: {
     name: 'daga',
@@ -38,16 +59,16 @@ export default {
   },
   Mace: {
     name: 'maza',
-    info: 'El extremo de metal de este arma inflige un daño considerable.',
+    info: 'El extremo de metal de esta arma inflige un daño considerable.',
   },
   Quarterstaff: {
-    name: 'lanza larga',
-    info: 'Un bastón de madera endurecida, los extremos están reforzadas con hierro.',
+    name: 'bastón',
+    info: 'Un bastón de madera endurecida, los extremos están reforzados con hierro.',
   },
   ShortSword: {
     selectWeapon: 'Selecciona un arma para mejorar',
     reforged: 'has reforjado la espada corta para mejorar tu {item}',
-    notBoomerang: 'no puedes mejorar un boomerang de esta forma',
+    notBoomerang: 'no puedes mejorar un búmeran de esta forma',
     name: 'espada corta',
     info: 'Es de hecho bastante corta, solo unos centímetros más larga que una daga.',
   },
@@ -57,6 +78,7 @@ export default {
   },
   Sword: {
     name: 'espada',
+    info: 'La afilada hoja de esta espada brilla de forma tranquilizadora.',
   },
   WarHammer: {
     name: 'martillo de guerra',

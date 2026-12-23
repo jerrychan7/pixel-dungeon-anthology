@@ -6,16 +6,16 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   Plant: {
-    info: 'Jogue a semente de {plant} no lugar que você deseja planta-la.\n\n{desc}',
+    info: 'Jogue esta semente no lugar onde quer cultivar {plant}.\n\n{desc}',
     seedOf: 'Semente de {plant}',
   },
   Dreamweed: {
     name: 'planta da confusão',
-    desc: 'Ela secreta uma nuvem brilhante de gás da confusão.',
+    desc: 'Ao ser tocada, a planta da confusão secreta uma nuvem brilhante de gás da confusão.',
   },
   Earthroot: {
     name: 'terraíz',
-    desc: 'Quando uma criatura toca uma planta da armadura, suas raízes criam uma espécie de armadura natural ao seu redor.',
+    desc: 'Quando uma criatura toca uma terraíz, suas raízes criam uma espécie de armadura natural ao seu redor.',
   },
   EarthrootArmor: {
     name: 'armadura herbácea',
@@ -30,11 +30,11 @@ export default {
   },
   Icecap: {
     name: 'muda-de-gelo',
-    desc: 'Ao tocar uma planta de gelo, ela excreta um pólen, que congela tudo em sua vizinhança.',
+    desc: 'Ao tocar uma muda-de-gelo, ela excreta um pólen, que congela tudo em sua vizinhança.',
   },
   Rotberry: {
     name: 'putrifruta',
-    desc: 'Berries deste arbusto tem gosto de doce, doce morte.',
+    desc: 'As frutas deste arbusto têm gosto de doce, doce morte.',
     roar: 'A semente emite um rugido que ecoa em todo o calabouço!',
   },
   Sorrowmoss: {
@@ -43,7 +43,7 @@ export default {
   },
   Sungrass: {
     name: 'grama-solar',
-    desc: 'A planta da vida é conhecida por propriedades curativas da sua seiva.',
+    desc: 'A grama-solar é conhecida pelas propriedades curativas da sua seiva.',
   },
   SungrassHealth: {
     name: 'cura herbácea',

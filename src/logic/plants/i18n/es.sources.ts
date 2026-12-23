@@ -5,25 +5,46 @@ import type { en } from './en';
 
 // own 是没照抄的原因。
 export default {
-  'Plant.info': ['remixed', 'Plant_Info'],
+  'Plant.info': {
+    from: ['remixed', 'Plant_Info'],
+    edits: [['dónde quieres que creza %1$s. %2$s', 'donde quieres que crezca {plant}. {desc}']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
+  'Plant.seedOf': ['shattered', 'plants.plant$seed.seed_of'],
   'Dreamweed.name': ['remixed', 'Dreamweed_Name'],
   'Dreamweed.desc': ['remixed', 'Dreamweed_Desc'],
   'Earthroot.name': ['shattered', 'plants.earthroot.name'],
-  'Earthroot.desc': ['remixed', 'Earthroot_Desc'],
+  'Earthroot.desc': {
+    from: ['remixed', 'Earthroot_Desc'],
+    edits: [
+      [
+        'Tierraíz, sus raíces le otorgan una armadura orgánica.',
+        'Raizterránea, sus raíces crean una especie de armadura natural a su alrededor.',
+      ],
+    ],
+    reason: '按术语对照表统一，顺带改错字和语法',
+  },
   'EarthrootArmor.name': ['shattered', 'plants.earthroot$armor.name'],
   'Fadeleaf.name': ['shattered', 'plants.fadeleaf.name'],
   'Fadeleaf.desc': ['shattered', 'plants.fadeleaf.desc'],
   'Firebloom.name': ['shattered', 'plants.firebloom.name'],
   'Firebloom.desc': ['shattered', 'plants.firebloom.desc'],
   'Icecap.name': ['shattered', 'plants.icecap.name'],
-  'Icecap.desc': ['remixed', 'Icecap_Desc'],
+  'Icecap.desc': {
+    from: ['remixed', 'Icecap_Desc'],
+    edits: [['una Heladora, esta', 'un Hongohielo, este']],
+    reason: '按术语对照表统一，顺带改错字和语法',
+  },
   'Rotberry.name': ['shattered', 'plants.rotberry.name'],
   'Rotberry.desc': ['remixed', 'WandMaker_RotberryDesc'],
   'Rotberry.roar': ['remixed', 'WandMaker_RotberryInfo'],
   'Sorrowmoss.name': ['shattered', 'plants.sorrowmoss.name'],
   'Sorrowmoss.desc': ['shattered', 'plants.sorrowmoss.desc'],
   'Sungrass.name': ['shattered', 'plants.sungrass.name'],
-  'Sungrass.desc': ['remixed', 'Sungrass_Desc'],
+  'Sungrass.desc': {
+    from: ['remixed', 'Sungrass_Desc'],
+    edits: [['El Curasol es conocido', 'La Hierbasol es conocida']],
+    reason: '按术语对照表统一，顺带改错字和语法',
+  },
   'SungrassHealth.name': ['shattered', 'plants.sungrass$health.name'],
-  'Plant.seedOf': ['shattered', 'plants.plant$seed.seed_of'],
 } satisfies TranslationSources<typeof en>;

@@ -36,4 +36,7 @@ export default {
   Slow: {
     name: '{item} enfriante',
   },
+  Tempering: {
+    name: '{item} de temple',
+  },
 } satisfies Translation<typeof en, 'es'>;

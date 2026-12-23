@@ -5,25 +5,54 @@ import type { en } from './en';
 
 // own 是没照抄的原因。
 export default {
-  'Plant.info': ['remixed', 'Plant_Info'],
+  'Plant.info': {
+    from: ['remixed', 'Plant_Info'],
+    edits: [
+      [
+        'a semente de %1$s no lugar que você deseja planta-la. %2$s',
+        'esta semente no lugar onde quer cultivar {plant}. {desc}',
+      ],
+    ],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
+  'Plant.seedOf': ['shattered', 'plants.plant$seed.seed_of'],
   'Dreamweed.name': ['remixed', 'Dreamweed_Name'],
-  'Dreamweed.desc': ['remixed', 'Dreamweed_Desc'],
+  'Dreamweed.desc': {
+    from: ['remixed', 'Dreamweed_Desc'],
+    edits: [['Ela', 'Ao ser tocada, a planta da confusão']],
+    reason: '按术语对照表统一，顺带改错字和语法',
+  },
   'Earthroot.name': ['shattered', 'plants.earthroot.name'],
-  'Earthroot.desc': ['remixed', 'Earthroot_Desc'],
+  'Earthroot.desc': {
+    from: ['remixed', 'Earthroot_Desc'],
+    edits: [['planta da armadura,', 'terraíz,']],
+    reason: '按术语对照表统一，顺带改错字和语法',
+  },
   'EarthrootArmor.name': ['shattered', 'plants.earthroot$armor.name'],
   'Fadeleaf.name': ['shattered', 'plants.fadeleaf.name'],
   'Fadeleaf.desc': ['shattered', 'plants.fadeleaf.desc'],
   'Firebloom.name': ['shattered', 'plants.firebloom.name'],
   'Firebloom.desc': ['shattered', 'plants.firebloom.desc'],
   'Icecap.name': ['shattered', 'plants.icecap.name'],
-  'Icecap.desc': ['remixed', 'Icecap_Desc'],
+  'Icecap.desc': {
+    from: ['remixed', 'Icecap_Desc'],
+    edits: [['planta de gelo,', 'muda-de-gelo,']],
+    reason: '按术语对照表统一，顺带改错字和语法',
+  },
   'Rotberry.name': ['shattered', 'plants.rotberry.name'],
-  'Rotberry.desc': ['remixed', 'WandMaker_RotberryDesc'],
+  'Rotberry.desc': {
+    from: ['remixed', 'WandMaker_RotberryDesc'],
+    edits: [['Berries deste arbusto tem', 'As frutas deste arbusto têm']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Rotberry.roar': ['remixed', 'WandMaker_RotberryInfo'],
   'Sorrowmoss.name': ['shattered', 'plants.sorrowmoss.name'],
   'Sorrowmoss.desc': ['shattered', 'plants.sorrowmoss.desc'],
   'Sungrass.name': ['shattered', 'plants.sungrass.name'],
-  'Sungrass.desc': ['remixed', 'Sungrass_Desc'],
+  'Sungrass.desc': {
+    from: ['remixed', 'Sungrass_Desc'],
+    edits: [['planta da vida é conhecida por', 'grama-solar é conhecida pelas']],
+    reason: '按术语对照表统一，顺带改错字和语法',
+  },
   'SungrassHealth.name': ['shattered', 'plants.sungrass$health.name'],
-  'Plant.seedOf': ['shattered', 'plants.plant$seed.seed_of'],
 } satisfies TranslationSources<typeof en>;

@@ -9,8 +9,41 @@ export default {
   'Fire.tileDesc': ['shattered', 'actors.blobs.fire.desc'],
   'Foliage.tileDesc': ['shattered', 'actors.blobs.foliage.desc'],
   'ParalyticGas.tileDesc': ['shattered', 'actors.blobs.paralyticgas.desc'],
+  'SacrificialFire.worthy': {
+    own: '自译，未经母语者审校',
+  },
+  'SacrificialFire.unworthy': {
+    own: '自译，未经母语者审校',
+  },
+  'SacrificialFire.reward': {
+    own: '自译，未经母语者审校',
+  },
+  'SacrificialFire.tileDesc': {
+    own: '自译，未经母语者审校',
+  },
+  'Marked.name': {
+    own: '自译，未经母语者审校',
+  },
   'ToxicGas.tileDesc': ['shattered', 'actors.blobs.toxicgas.desc'],
+  'ToxicGas.died': {
+    own: '自译，未经母语者审校',
+  },
+  'WaterOfAwareness.procced': {
+    from: ['remixed', 'WaterOfAwareness_Procced'],
+    edits: [['de este nivel y conoces sus secretos', 'del nivel y conoces todos sus secretos']],
+    reason: '按术语表、上下文和原版意思改过',
+  },
+  'WaterOfAwareness.tileDesc': ['remixed', 'WaterOfAwareness_Info'],
   'WaterOfHealth.procced': ['shattered', 'actors.blobs.waterofhealth.procced'],
+  'WaterOfHealth.tileDesc': {
+    from: ['remixed', 'WaterOfHealth_Info'],
+    edits: [['curativo', 'de salud']],
+    reason: '按术语表、上下文和原版意思改过',
+  },
   'WaterOfTransmutation.tileDesc': ['remixed', 'WaterOfTransmutation_Info'],
-  'Web.tileDesc': ['remixed', 'Web_Info'],
+  'Web.tileDesc': {
+    from: ['remixed', 'Web_Info'],
+    edits: [['esta', 'está']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
 } satisfies TranslationSources<typeof en>;

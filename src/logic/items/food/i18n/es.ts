@@ -7,7 +7,7 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   ChargrilledMeat: {
-    name: 'carne tierna',
+    name: 'carne a la brasa',
     info: 'Parece un filete decente comestible.',
   },
   Food: {
@@ -18,8 +18,10 @@ export default {
   FrozenCarpaccio: {
     name: 'carpaccio congelado',
     invisible: '¡Ves tus manos volverse invisibles!',
+    harden: '¡Sientes que tu piel se endurece!',
     refresh: '¡Refrescante!',
     better: '¡Te sientes mejor!',
+    info: 'Es un trozo de carne cruda congelada. La única forma de comerla es cortando rebanadas delgadas. Y así está sorprendentemente buena.',
   },
   MysteryMeat: {
     name: 'carne misteriosa',
@@ -32,9 +34,11 @@ export default {
   },
   OverpricedRation: {
     name: 'ración de comida demasiado cara',
+    eaten: 'Esa comida sabía bien.',
     info: 'Es exactamente igual que una ración de comida, pero más pequeña.',
   },
   Pasty: {
     name: 'empanada',
+    info: 'Esta es una auténtica empanada de Cornualles con el tradicional relleno de carne de res y patata.',
   },
 } satisfies Translation<typeof en, 'es'>;

@@ -6,10 +6,37 @@ import type { en } from './en';
 // 第三项是取用时去掉的后缀。own 是没照抄的原因。
 export default {
   'Ring.identify': ['remixed', 'Ring_Identify'],
+  'Ring.unequipTitle': {
+    own: '自译，未经母语者审校',
+  },
+  'Ring.unequipMessage': {
+    own: '自译，未经母语者审校',
+  },
   'Ring.known': ['shattered', 'items.rings.ring.known'],
-  'Ring.tightens': { from: ['remixed', 'Ring_Info2'], reason: '只差引号和空白' },
+  'Ring.tightens': {
+    from: ['remixed', 'Ring_Info2'],
+    reason: '只差引号和空白',
+  },
+  'Ring.broken': {
+    own: '自译，未经母语者审校',
+  },
   'Ring.unknownName': ['remixed', 'Ring_Name'],
-  'Ring.unknownInfo': ['remixed', 'Ring_Info'],
+  'Ring.unknownInfo': {
+    from: ['remixed', 'Ring_Info'],
+    edits: [
+      [
+        '%s que brilla en la oscuridad. ¿Quién sabe que',
+        '{gem} que brilla en la oscuridad. ¿Quién sabe qué',
+      ],
+    ],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
+  'Ring.onFinger': {
+    own: '自译，未经母语者审校',
+  },
+  'Ring.onFingerCursed': {
+    own: '自译，未经母语者审校',
+  },
   'Ring.lurking': ['remixed', 'Ring_Info4'],
   'Ring.gems.diamond': ['remixed', 'Ring_Gems_0'],
   'Ring.gems.opal': ['remixed', 'Ring_Gems_1'],
@@ -28,23 +55,54 @@ export default {
   'RingOfDetection.name': ['remixed', 'RingOfDetection_Name'],
   'RingOfDetection.info': ['remixed', 'RingOfDetection_Info'],
   'RingOfElements.name': ['shattered', 'items.rings.ringofelements.name'],
-  'RingOfElements.info': { from: ['remixed', 'RingOfElements_Info'], reason: '只差引号和空白' },
+  'RingOfElements.info': {
+    from: ['remixed', 'RingOfElements_Info'],
+    reason: '只差引号和空白',
+  },
   'RingOfEvasion.name': ['shattered', 'items.rings.ringofevasion.name'],
-  'RingOfEvasion.info': { from: ['remixed', 'RingOfEvasion_Info'], reason: '只差引号和空白' },
+  'RingOfEvasion.info': {
+    from: ['remixed', 'RingOfEvasion_Info'],
+    reason: '只差引号和空白',
+  },
   'RingOfHaggler.name': ['remixed', 'RingOfHaggler_Name'],
-  'RingOfHaggler.info': ['remixed', 'RingOfHaggler_Info'],
+  'RingOfHaggler.info': {
+    from: ['remixed', 'RingOfHaggler_Info'],
+    edits: [
+      [
+        'vendedores, que el dueño del anillo es miembro de El',
+        'vendedores que el dueño del anillo es miembro del',
+      ],
+    ],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'RingOfHaste.name': ['shattered', 'items.rings.ringofhaste.name'],
-  'RingOfHaste.info': ['remixed', 'RingOfHaste_Info'],
+  'RingOfHaste.info': {
+    from: ['remixed', 'RingOfHaste_Info'],
+    edits: [['mas', 'más']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'RingOfHerbalism.name': ['remixed', 'RingOfHerbalism_Name'],
   'RingOfHerbalism.info': ['remixed', 'RingOfHerbalism_Info'],
   'RingOfMending.name': ['remixed', 'RingOfMending_Name'],
-  'RingOfMending.info': ['remixed', 'RingOfMending_Info'],
+  'RingOfMending.info': {
+    from: ['remixed', 'RingOfMending_Info'],
+    edits: [['decrecerán', 'disminuirán']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'RingOfPower.name': ['remixed', 'RingOfPower_Name'],
-  'RingOfPower.info': ['remixed', 'RingOfPower_Info'],
+  'RingOfPower.info': {
+    from: ['remixed', 'RingOfPower_Info'],
+    edits: [['energia que irradia este anillo.', 'energía que irradia este Anillo de Poder.']],
+    reason: '按术语对照表统一，顺带改错字和语法',
+  },
   'RingOfSatiety.name': ['remixed', 'RingOfSatiety_Name'],
   'RingOfSatiety.info': ['remixed', 'RingOfSatiety_Info'],
   'RingOfShadows.name': ['remixed', 'RingOfShadows_Name'],
-  'RingOfShadows.info': ['remixed', 'RingOfShadows_Info'],
+  'RingOfShadows.info': {
+    from: ['remixed', 'RingOfShadows_Info'],
+    edits: [['este anillo.', 'un Anillo de Sombras.']],
+    reason: '按术语对照表统一，顺带改错字和语法',
+  },
   'RingOfThorns.name': ['remixed', 'RingOfThorns_Name'],
   'RingOfThorns.info': ['remixed', 'RingOfThorns_Info'],
 } satisfies TranslationSources<typeof en>;

@@ -6,7 +6,7 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   Level: {
-    hiddenPlate: 'Uma placa de pressão oculta faz click!',
+    hiddenPlate: 'Uma placa de pressão oculta faz clique!',
     chasmName: 'Abismo',
     floorName: 'Chão',
     grassName: 'Grama',
@@ -18,6 +18,7 @@ export default {
     exitName: 'Saída do andar',
     embersName: 'Brasas',
     lockedDoorName: 'Porta trancada',
+    pedestalName: 'Pedestal',
     barricadeName: 'Barricada',
     highGrassName: 'Grama alta',
     lockedExitName: 'Saída do andar trancada',
@@ -28,11 +29,11 @@ export default {
     statueName: 'Estátua',
     toxicTrapName: 'Armadilha de gás tóxico',
     fireTrapName: 'Armadilha de fogo',
-    paralyticTrapName: 'Armadílha de gás paralisante',
+    paralyticTrapName: 'Armadilha de gás paralisante',
     poisonTrapName: 'Armadilha de dardo venenoso',
     alarmTrapName: 'Armadilha de alarme',
     lightningTrapName: 'Armadilha de raios',
-    grippingTrapName: 'armadilha agarradora',
+    grippingTrapName: 'Armadilha agarradora',
     summoningTrapName: 'Armadilha de invocação',
     inactiveTrapName: 'Armadilha ativada',
     bookshelfName: 'Estante de livros',
@@ -48,6 +49,7 @@ export default {
     lockedExitDesc: 'Barras pesadas bloqueiam as escadas levando ao nível inferior.',
     barricadeDesc:
       'A barricada de madeira está presa firmemente, mas secou ao passar dos anos. Será que pega fogo?',
+    signDesc: 'Daqui você não consegue ler o texto.',
     trapDesc: 'Pisar em uma placa de pressão oculta irá ativar a armadilha.',
     inactiveTrapDesc: 'A armadilha já foi ativada e não é mais perigosa.',
     statueDesc:
@@ -58,40 +60,40 @@ export default {
   SewerLevel: {
     waterName: 'Água suja',
     emptyDecoDesc: 'Um musgo molhado e amarelo encobre o chão.',
-    bookshelfDesc: 'A estante está cheia de livros baratos e inúteis. Será que queima?',
+    bookshelfDesc: 'A estante de livros está cheia de livros baratos e inúteis. Será que queima?',
   },
   SewerBossLevel: {
     waterName: 'Água suja',
     emptyDecoDesc: 'Um musgo molhado e amarelo encobre o chão.',
   },
   PrisonLevel: {
-    waterName: 'Água fria escura',
+    waterName: 'Água escura e fria',
     emptyDecoDesc: 'Há manchas de sangue seco no chão.',
     bookshelfDesc:
       'Isto é provavelmente o vestígio de uma biblioteca da prisão. Será que pega fogo?',
   },
   PrisonBossLevel: {
-    waterName: 'Água fria escura',
+    waterName: 'Água escura e fria',
     emptyDecoDesc: 'Há manchas de sangue seco no chão.',
   },
   CavesLevel: {
-    grassName: 'Musgo fluorecente',
-    highGrassName: 'Cogumelos fluorecentes.',
+    grassName: 'Musgo fluorescente',
+    highGrassName: 'Cogumelos fluorescentes',
     waterName: 'Água fria congelante',
     entranceDesc: 'Esta escada leva ao andar superior.',
     exitDesc: 'Esta escada leva ao andar inferior.',
     highGrassDesc: 'Grandes cogumelos bloqueiam a vista.',
-    wallDecoDesc: 'Um mineral está visível na parede. Ouro?',
+    wallDecoDesc: 'Há um veio de algum minério visível na parede. Ouro?',
     bookshelfDesc: 'Quem precisaria de uma estante de livros numa caverna?',
   },
   CavesBossLevel: {
-    grassName: 'Musgo fluorecente',
-    highGrassName: 'Cogumelos fluorecentes.',
+    grassName: 'Musgo fluorescente',
+    highGrassName: 'Cogumelos fluorescentes',
     waterName: 'Água fria congelante',
     entranceDesc: 'Esta escada leva ao andar superior.',
     exitDesc: 'Esta escada leva ao andar inferior.',
     highGrassDesc: 'Grandes cogumelos bloqueiam a vista.',
-    wallDecoDesc: 'Um mineral está visível na parede. Ouro?',
+    wallDecoDesc: 'Há um veio de algum minério visível na parede. Ouro?',
   },
   CityLevel: {
     waterName: 'Água de cor suspeita',
@@ -116,8 +118,8 @@ export default {
   LastShopLevel: {
     waterName: 'Água de cor suspeita',
     highGrassName: 'Flores altas desabrochando',
-    entranceDesc: 'A rampa te levará ao piso superior.',
-    exitDesc: 'A rampa te levará a uma profundidade maior.',
+    entranceDesc: 'Uma rampa leva ao andar superior.',
+    exitDesc: 'Uma rampa leva ao Inferno.',
     decoDesc: 'Vários azulejos estão faltando aqui.',
     carpetDesc: 'O tapete grosso cobre o chão.',
   },
@@ -126,8 +128,8 @@ export default {
     grassName: 'Musgo-cinza',
     highGrassName: 'Fungo-cinza',
     statueName: 'Pilar',
-    waterDesc: 'Parece com lava, mas é frio e provavelmente é seguro tocar.',
-    statueDesc: 'Este pilar é feito de crânios reais de humanos. Ótimo.',
+    waterDesc: 'Parece com lava, mas é fria e provavelmente é seguro tocar.',
+    statueDesc: 'Este pilar é feito de crânios humanoides de verdade. Impressionante.',
     bookshelfDesc: 'Livros fumegantes em idiomas antigos enchem a estante.',
   },
   HallsBossLevel: {
@@ -135,8 +137,8 @@ export default {
     grassName: 'Musgo-cinza',
     highGrassName: 'Fungo-cinza',
     statueName: 'Pilar',
-    waterDesc: 'Parece com lava, mas é frio e provavelmente é seguro tocar.',
-    statueDesc: 'Este pilar é feito de crânios reais de humanos. Ótimo.',
+    waterDesc: 'Parece com lava, mas é fria e provavelmente é seguro tocar.',
+    statueDesc: 'Este pilar é feito de crânios humanoides de verdade. Impressionante.',
   },
   LastLevel: {
     waterName: 'Lava fria',
@@ -144,6 +146,6 @@ export default {
     highGrassName: 'Fungo-cinza',
     statueName: 'Pilar',
     waterDesc: 'Parece que é lava, mas fria e provavelmente segura para tocar.',
-    statueDesc: 'O pilar é feito de crânios humanóides reais. Impressionante.',
+    statueDesc: 'O pilar é feito de crânios humanoides reais. Impressionante.',
   },
 } satisfies Translation<typeof en, 'pt-BR'>;

@@ -17,17 +17,36 @@ export default {
   ParalyticGas: {
     tileDesc: 'Una nube de gas paralizante está arremolinándose aquí.',
   },
+  SacrificialFire: {
+    worthy: '"Tu sacrificio es digno..." ',
+    unworthy: '"Tu sacrificio es indigno..." ',
+    reward: '"¡Tu sacrificio es digno, y tú también!" ',
+    tileDesc:
+      'Aquí arde un fuego sacrificial. Toda criatura a la que toquen sus llamas queda marcada como ofrenda para los espíritus de la mazmorra.',
+  },
+  Marked: {
+    name: 'Marcado para el sacrificio',
+  },
   ToxicGas: {
     tileDesc: 'Una nube verdosa de gas tóxico se arremolina aquí.',
+    died: 'Has muerto por un gas tóxico..',
+  },
+  WaterOfAwareness: {
+    procced:
+      'Al beber un trago sientes que el conocimiento fluye en tu mente. Ahora lo sabes todo sobre los objetos que tienes equipados. También sientes todos los objetos del nivel y conoces todos sus secretos.',
+    tileDesc:
+      'El poder del conocimiento irradia de este pozo. Toma un trago para revelar todos los secretos de los objetos que lleves equipados.',
   },
   WaterOfHealth: {
     procced: 'Al tomar un trago, sientes que tus heridas se curan completamente.',
+    tileDesc:
+      'Un poder de salud irradia del agua de este pozo. Bebe un trago para curar tus heridas y satisfacer tu hambre.',
   },
   WaterOfTransmutation: {
     tileDesc:
       'El poder del cambio irradia del agua de este pozo. Tira un objeto al pozo para convertirlo en otra cosa.',
   },
   Web: {
-    tileDesc: 'Todo esta cubierto con una gruesa telaraña.',
+    tileDesc: 'Todo está cubierto con una gruesa telaraña.',
   },
 } satisfies Translation<typeof en, 'es'>;

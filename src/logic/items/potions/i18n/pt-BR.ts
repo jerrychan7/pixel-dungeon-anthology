@@ -14,8 +14,8 @@ export default {
       'Você tem certeza de que quer beber isso? Na maioria dos casos, você deve arremessar tais poções em seus inimigos.',
     sureThrow:
       'Tem certeza de que quer jogar isso? Na maioria dos casos, faria mais sentido beber.',
-    shatter: 'Ao quebrar o frasco o líquido {color} espirrará sem causar danos',
-    unknownName: 'poção {color}',
+    shatter: 'O frasco se quebra e o líquido {color} se espalha sem causar danos',
+    unknownName: 'poção de tom {color}',
     unknownInfo:
       'Este frasco contém um turbilhão de líquido {color}. Quem sabe o que vai fazer quando bebido ou jogado?',
     colors: {
@@ -26,9 +26,9 @@ export default {
       golden: 'dourado',
       magenta: 'magenta',
       charcoal: 'cinza',
-      ivory: 'marfin',
+      ivory: 'marfim',
       amber: 'âmbar',
-      bistre: 'marron escuro',
+      bistre: 'marrom escuro',
       indigo: 'azul escuro',
       silver: 'prata',
     },
@@ -39,11 +39,11 @@ export default {
   },
   PotionOfFrost: {
     name: 'poção gélida',
-    desc: 'Após a exposição ao ar este produto químico vai evaporar em uma nuvem de congelamento, fazendo com que qualquer criatura em contato com ele seja congelado no lugar incapaz de agir e se movimentar.',
+    desc: 'Após a exposição ao ar, este produto químico vai evaporar em uma nuvem congelante, fazendo com que qualquer criatura em contato com ela fique congelada no lugar, incapaz de agir e se movimentar.',
   },
   PotionOfHealing: {
     name: 'poção da cura',
-    desc: 'Um elixir que irá imediatamente te dar plena saúde e cura de venenos.',
+    desc: 'Um elixir que vai restaurar imediatamente toda a sua vida e curar envenenamento.',
     apply: 'Suas feridas cicatrizam completamente.',
   },
   PotionOfInvisibility: {
@@ -53,7 +53,7 @@ export default {
   },
   PotionOfLevitation: {
     name: 'poção de levitação',
-    desc: 'Beber este curioso líquido fará com que você paire no ar, podendo flutuar sem esforço sobre armadilhas. Chamas e gases no entanto estão no ar, e não pode ser ignorados.',
+    desc: 'Beber este curioso líquido fará com que você paire no ar, podendo flutuar sem esforço sobre armadilhas. Chamas e gases no entanto estão no ar, e não podem ser evitados.',
     apply: 'Você flutua no ar!',
   },
   PotionOfLiquidFlame: {
@@ -63,7 +63,7 @@ export default {
   PotionOfMight: {
     name: 'Poção de Poder',
     apply: 'Uma força recém-descoberta surge através de seu corpo.',
-    desc: 'Este líquido poderoso flui naturalmente através de seus músculos, aumentando permanentemente a sua força em um ponto e vida em cinco pontos.',
+    desc: 'Este líquido poderoso vai percorrer seus músculos, aumentando permanentemente a sua força em um ponto e vida em cinco pontos.',
     status: '+1 str, +5 ht',
   },
   PotionOfMindVision: {
@@ -90,6 +90,6 @@ export default {
   },
   PotionOfToxicGas: {
     name: 'poção de gás tóxico',
-    desc: 'Removendo a rolha ou quebrando este vidro pressurizado irá fazer com que seu conteúdo exploda numa nuvem mortal de gás tóxico esverdeado. Você pode optar por arremessar esta poção em inimigos distantes em vez de abri-la manualmente.',
+    desc: 'Abrir ou quebrar este frasco pressurizado fará seu conteúdo explodir em uma nuvem mortal de gás tóxico esverdeado. Você pode preferir arremessar esta poção em inimigos distantes em vez de abri-la com as mãos.',
   },
 } satisfies Translation<typeof en, 'pt-BR'>;

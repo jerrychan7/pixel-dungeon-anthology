@@ -6,14 +6,18 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   Badges: {
-    endorsed: 'Emblema endossado: {badge}.',
-    newSuper: 'Nova super medalha: {badge}',
-    new: 'Nova medalha: {badge}',
+    endorsed: 'Emblema obtido: {badge}.',
+    newSuper: 'Novo superemblema: {badge}',
+    new: 'Novo emblema: {badge}',
+  },
+  GameQueries: {
+    itemGone: 'O item sumiu',
   },
   Journal: {
     wellOfHealth: 'poço de saúde',
-    wellOfAwareness: 'poço de consciência',
-    wellOfTransmutation: 'Bem de transmutação',
+    wellOfAwareness: 'poço da percepção',
+    wellOfTransmutation: 'poço de transmutação',
+    sacrificialFire: 'Câmara de sacrifício',
     alchemy: 'Caldeirão de alquimia',
     garden: 'jardim',
     statue: 'estátua animada',
@@ -23,9 +27,11 @@ export default {
     imp: 'imp ambicioso',
   },
   LevelChange: {
+    welcome: 'Bem-vindo ao nível {depth} de Pixel Dungeon!',
+    welcomeBack: 'Bem-vindo de volta ao nível {depth} de Pixel Dungeon!',
     nightMode: 'Seja cauteloso, pois o calabouço é ainda mais perigoso à noite!',
     chasm: 'Seus passos ecoam pela masmorra.',
-    water: 'Você ouve o respingos de água ao seu redor.',
+    water: 'Você ouve os respingos de água ao seu redor.',
     grass: 'O cheiro de vegetação está bem forte no ar.',
     secrets: 'A atmosfera deste andar indica que ele contém vários segredos.',
   },

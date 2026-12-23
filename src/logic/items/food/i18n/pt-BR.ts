@@ -18,8 +18,10 @@ export default {
   FrozenCarpaccio: {
     name: 'carpaccio congelado',
     invisible: 'Você vê suas mãos tornarem-se invisíveis!',
+    harden: 'Você sente sua pele endurecer!',
     refresh: 'Revigorante!',
     better: 'Você se sente melhor!',
+    info: 'É um pedaço de carne crua congelada. A única maneira de comer é cortando em fatias bem finas. E desta forma, fica surpreendentemente bom.',
   },
   MysteryMeat: {
     name: 'carne misteriosa',
@@ -37,5 +39,6 @@ export default {
   },
   Pasty: {
     name: 'salgado',
+    info: 'Este é um autêntico salgado da Cornualha com o recheio tradicional de carne bovina e batata.',
   },
 } satisfies Translation<typeof en, 'pt-BR'>;

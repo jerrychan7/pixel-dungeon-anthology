@@ -13,7 +13,7 @@ export default {
     name: '{item} flamejante',
   },
   Horror: {
-    name: '{item} eldritch',
+    name: '{item} sobrenatural',
   },
   Instability: {
     name: '{item} instável',
@@ -25,7 +25,7 @@ export default {
     name: '{item} da sorte',
   },
   Paralysis: {
-    name: '{item} do Atordoamento',
+    name: '{item} do atordoamento',
   },
   Poison: {
     name: '{item} pestilente',
@@ -35,5 +35,8 @@ export default {
   },
   Slow: {
     name: '{item} congelante',
+  },
+  Tempering: {
+    name: '{item} de têmpera',
   },
 } satisfies Translation<typeof en, 'pt-BR'>;

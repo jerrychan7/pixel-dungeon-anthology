@@ -16,7 +16,7 @@ export default {
     death: 'Você sangrou até a morte...',
   },
   Blindness: {
-    name: 'cegado',
+    name: 'cego',
   },
   Burning: {
     burnsUp: '{item} queimou!',
@@ -28,6 +28,7 @@ export default {
   },
   Combo: {
     hit: 'Combo de {count} golpes!',
+    name: 'combo',
   },
   Cripple: {
     name: 'aleijado',
@@ -37,6 +38,9 @@ export default {
   },
   Fury: {
     name: 'Furioso',
+  },
+  GasesImmunity: {
+    name: 'Imune a gases',
   },
   Hunger: {
     hungry: 'Você está com fome.',
@@ -68,6 +72,9 @@ export default {
     name: 'envenenado',
     death: 'Você morreu por envenenamento...',
   },
+  Rage: {
+    name: 'Cego de raiva',
+  },
   Roots: {
     name: 'enraizado',
   },
@@ -76,6 +83,12 @@ export default {
   },
   Slow: {
     name: 'lentidão',
+  },
+  SnipersMark: {
+    name: 'Na mira',
+  },
+  Terror: {
+    name: 'Terror',
   },
   Vertigo: {
     name: 'vertigem',

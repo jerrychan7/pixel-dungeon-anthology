@@ -10,7 +10,7 @@ export default {
     blinded: 'No puedes leer un pergamino estando cegado.',
     unknownName: 'pergamino "{rune}"',
     unknownInfo:
-      'Este pergamino es indescifrable, y porta el titulo de la runa {rune} ¿Quién sabe que hará cuando se lea en voz alta?',
+      'Este pergamino es indescifrable, y porta el título de la runa {rune}. ¿Quién sabe qué hará cuando se lea en voz alta?',
   },
   InventoryScroll: {
     warning: '¿De verdad quieres cancelar el uso de este pergamino? Se consumirá de todas formas.',
@@ -19,9 +19,15 @@ export default {
     title: 'Selecciona un objeto',
   },
   ScrollOfChallenge: {
-    name: 'Pergamino de Desafio',
+    name: 'Pergamino de Desafío',
     roar: '¡El pergamino emite un rugido desafiante que resuena por toda la mazmorra!',
     info: 'Cuando se lea en voz alta, este pergamino emitirá un rugido desafiante que despertará a todos los monstruos y los conducirá a la posición del lector.',
+  },
+  ScrollOfEnchantment: {
+    glows: 'un objeto tuyo brilla en la oscuridad: {item}',
+    name: 'pergamino de encantamiento',
+    title: 'Elige un objeto que encantar',
+    info: 'Este pergamino puede imbuir un arma o una armadura con un encantamiento aleatorio, otorgándole un poder especial.',
   },
   ScrollOfIdentify: {
     name: 'pergamino de identificación',
@@ -32,7 +38,7 @@ export default {
   ScrollOfLullaby: {
     name: 'pergamino de canción de cuna',
     melody: 'El pergamino emite una melodía tranquilizadora.',
-    one: '¡El pergamino emite una melodía tranquilizadora y el {name} se duerme!',
+    one: '{name}: ¡la melodía tranquilizadora del pergamino le hace dormir!',
     many: '¡El pergamino emite una melodía tranquilizadora y los monstruos se duermen!',
     info: 'Una melodía tranquilizadora sumirá en un sueño profundo a todas las criaturas en tu campo de visión, permitiéndote efectuar un ataque por sorpresa sobre ellas.',
   },
@@ -47,12 +53,12 @@ export default {
   },
   ScrollOfPsionicBlast: {
     name: 'Pergamino de estallido Psiónico',
-    info: 'Este pergamino contiene energía destructiva, que puede ser canalizada psionicamente para infligir daño masivo a todas las criaturas que estén en tu campo visual. Además, un destello de luz cegará temporalmente a todos los que estén en el área de efecto, incluyendo al lector del pergamino.',
+    info: 'Este pergamino contiene energía destructiva, que puede ser canalizada psiónicamente para infligir daño masivo a todas las criaturas que estén en tu campo visual. Además, un destello de luz cegará temporalmente a todos los que estén en el área de efecto, incluyendo al lector del pergamino.',
   },
   ScrollOfRecharging: {
     name: 'pergamino de recarga',
     nothing: 'Una oleada de energía recorre tu mochila, pero no pasa nada',
-    info: 'Al ser liberado, el poder en bruto de este pergamino recargará todo el poder las varitas del lector.',
+    info: 'Al ser liberado, el poder en bruto de este pergamino recargará al máximo todas las varitas del lector.',
     charged: {
       one: 'Una oleada de energía recorre tu mochila, recargando tu varita',
       other: 'Una oleada de energía recorre tu mochila, recargando tus varitas',
@@ -62,18 +68,18 @@ export default {
     cleansed: 'Tu mochila brilla con una luz purificadora, y una energía malévola se dispersa.',
     notCleansed: 'Tu mochila brilla con una luz purificadora, pero no pasa nada.',
     name: 'pergamino de eliminar maldición',
-    info: 'El encantamiento en este pergamino eliminara instantáneamente cualquier encantamiento maligno que te impida deshacerte de tus armas, armaduras, anillos y objetos.',
+    info: 'El encantamiento en este pergamino eliminará instantáneamente cualquier encantamiento maligno que te impida deshacerte de tus armas, armaduras, anillos y objetos.',
   },
   ScrollOfTeleportation: {
     teleported: 'En un abrir y cerrar de ojos, fuiste teletransportado a otra ubicación del nivel.',
-    noTeleport: '¡El fuerte aura mágica de este lugar impide que te teletransportes!',
+    noTeleport: '¡La fuerte aura mágica de este lugar impide que te teletransportes!',
     name: 'pergamino de teletransporte',
-    info: 'El hechizo en este pergamino transporta instantáneamente al lector a un lugar al azar en el nivel actual de la mazmorra. Puede ser utilizado para escapar de una situación peligrosa, pero un lector poco afortunado podría transportarse a sí mismo a un lugar aún mas peligroso.',
+    info: 'El hechizo en este pergamino transporta instantáneamente al lector a un lugar al azar en el nivel actual de la mazmorra. Puede ser utilizado para escapar de una situación peligrosa, pero un lector poco afortunado podría transportarse a sí mismo a un lugar aún más peligroso.',
   },
   ScrollOfTerror: {
     name: 'pergamino de terror',
     flash: 'El pergamino emite un brillante resplandor de luz roja.',
-    one: '¡El pergamino emite una brillante luz roja y el {name} huye!',
+    one: '{name}: ¡huye ante el brillante resplandor rojo del pergamino!',
     many: '¡El pergamino emite un brillante resplandor de luz roja y los monstruos huyen!',
     info: 'Un destello de luz roja abrumará a todas las criaturas en tu campo visual, aterrorizándolas y haciendo que se den la vuelta y huyan. Atacar a un enemigo que está huyendo disipará el efecto.',
   },
@@ -81,9 +87,11 @@ export default {
     looksBetter: 'tu {item} ciertamente se ve mejor ahora',
     name: 'pergamino de mejora',
     title: 'Selecciona un objeto para mejorarlo',
-    info: 'Este pergamino mejorará un solo objeto, aumentando su calidad. Una varita incrementara su poder y su número de cargas; un arma infligirá mas daño o será más precisa; una armadura desviará golpes adicionales; el efecto de un anillo se intensificará. Además, las armas y armaduras requerirán menos fuerza para usarlas, y cualquier maldición en el objeto será eliminada.',
+    info: 'Este pergamino mejorará un solo objeto, aumentando su calidad. Una varita incrementará su poder y su número de cargas; un arma infligirá más daño o será más precisa; una armadura desviará golpes adicionales; el efecto de un anillo se intensificará. Además, las armas y armaduras requerirán menos fuerza para usarlas, y cualquier maldición en el objeto será eliminada.',
   },
   ScrollOfWipeOut: {
     blinded: 'No puedes leer un pergamino estando cegado.',
+    name: 'pergamino de aniquilación',
+    info: 'Lee este pergamino para desatar la ira de los espíritus de la mazmorra y matar todo lo que hay en el nivel actual. Bueno, casi todo. Puede que algunas de las criaturas más poderosas no se vean afectadas.',
   },
 } satisfies Translation<typeof en, 'es'>;
