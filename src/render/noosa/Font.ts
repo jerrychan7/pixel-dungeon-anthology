@@ -1,7 +1,9 @@
 // 对应 [BitmapText.java](/pd.ignore/original/PD-classes/com/watabou/noosa/BitmapText.java#Font:209-209,Font:226-230,LATIN_UPPER,LATIN_FULL,texture,tracking,baseLine:220-220,autoUppercase,lineHeight,splitBy,colorMarked,get)。
 // 从 BitmapText 里拆出来的内部类 Font，不依赖场景树。BitmapText 的其余部分不在这里。
+// 字符表和切字的循环在 src/shared/bitmap-font.ts。
 // 原版用位图对象当键取贴图，顺便量字宽；这里贴图和读像素的 Bitmap 分成两个参数。
 
+import { LATIN_FULL, LATIN_UPPER, splitColumns } from '@shared/bitmap-font';
 import { RectF } from '@shared/RectF';
 import type { Bitmap } from '../textures/Bitmap';
 import type { SmartTexture } from '../textures/SmartTexture';
@@ -19,10 +21,8 @@ function isSeparator(bitmap: Bitmap, x: number, height: number, color: number): 
 }
 
 export class Font extends TextureFilm {
-  public static readonly LATIN_UPPER =
-    ' !"#$%&\'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-  public static readonly LATIN_FULL =
-    ' !"#$%&\'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~\u007F';
+  public static readonly LATIN_UPPER = LATIN_UPPER;
+  public static readonly LATIN_FULL = LATIN_FULL;
 
   public readonly texture: SmartTexture;
   public tracking = 0;
@@ -68,25 +68,9 @@ export class Font extends TextureFilm {
     const width = bitmap.width;
     const vHeight = height / bitmap.height;
 
-    // 图左边第一段分隔列的宽度就是空格的宽度。
-    let pos = 0;
-    while (pos < width && isSeparator(bitmap, pos, height, color)) {
-      pos += 1;
-    }
-    this.add(' ', new RectF(0, 0, pos / width, vHeight));
-
-    for (let i = 0; i < chars.length; i += 1) {
-      const char = chars.charAt(i);
-      if (char === ' ') {
-        continue;
-      }
-      // 第 pos 列不检查，直接当成字的第一列；所以每个字至少一列宽，两列分隔色相邻时，第二列算成下一个字的开头。
-      let separator = pos + 1;
-      while (separator < width && !isSeparator(bitmap, separator, height, color)) {
-        separator += 1;
-      }
-      this.add(char, new RectF(pos / width, 0, separator / width, vHeight));
-      pos = separator + 1;
+    const columns = splitColumns(width, (x) => isSeparator(bitmap, x, height, color), chars);
+    for (const { char, left, right } of columns) {
+      this.add(char, new RectF(left / width, 0, right / width, vHeight));
     }
 
     const first = this.frames.get(chars.charAt(0));
