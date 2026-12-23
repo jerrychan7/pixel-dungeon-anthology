@@ -65,7 +65,9 @@ export default {
   'WndGame.settings': ['shattered', 'windows.wndgame.settings'],
   'WndGame.challenges': ['shattered', 'windows.wndgame.challenges'],
   'WndGame.start': ['shattered', 'windows.wndgame.start'],
-  'WndGame.rankings': ['shattered', 'windows.wndgame.rankings'],
+  'WndGame.rankings': {
+    own: '和匈牙利语标题页的排行榜叫法统一；自译，未经母语者审校',
+  },
   'WndGame.mainMenu': ['shattered', 'windows.wndgame.menu'],
   'WndGame.return': ['shattered', 'windows.wndgame.return'],
   'WndJournal.title': ['shattered', 'scenes.journalscene.title'],

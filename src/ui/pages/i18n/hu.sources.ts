@@ -51,7 +51,9 @@ export default {
   },
   'InterlevelScene.fileNotFound': ['remixed', 'InterLevelScene_FileNotFound'],
   'InterlevelScene.error': ['remixed', 'InterLevelScene_ErrorGeneric'],
-  'RankingsScene.title': ['remixed', 'RankingsScene_Title'],
+  'RankingsScene.title': {
+    own: '和匈牙利语标题页的排行榜叫法统一；自译，未经母语者审校',
+  },
   'RankingsScene.noGames': ['shattered', 'scenes.rankingsscene.no_games'],
   'RankingsScene.total': {
     from: ['shattered', 'scenes.rankingsscene.total'],
