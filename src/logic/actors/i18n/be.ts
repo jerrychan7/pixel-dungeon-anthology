@@ -14,7 +14,7 @@ export default {
     hit: '{attacker} → {defender}: удар',
     kill: '{name} забівае вас...',
     defeat: '{attacker} → {defender}: перамога',
-    dodged: 'ухіляецца',
+    dodged: 'ухіленне',
     poisoned: 'атручаны',
     amok: 'буянства',
     slowed: 'запаволены',

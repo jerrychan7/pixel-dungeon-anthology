@@ -10,7 +10,7 @@ export default {
     examinePrompt: 'Выберыце клетку, каб агледзець',
     label: 'Панэль інструментаў',
     wait: 'Чакаць',
-    search: 'пошук',
+    search: 'Пошук',
     examine: 'Даследаваць',
     inventory: 'Інвентар',
   },

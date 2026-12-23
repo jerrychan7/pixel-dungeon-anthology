@@ -10,7 +10,11 @@ export default {
   'describeCell.nothing': { own: '自译，未经母语者审校' },
   'describeCell.sale': { own: '自译，未经母语者审校' },
   'describeCell.chest': ['shattered', 'items.heap.chest'],
-  'describeCell.lockedChest': ['shattered', 'items.heap.locked_chest'],
+  'describeCell.lockedChest': {
+    from: ['shattered', 'items.heap.locked_chest'],
+    edits: [['чыне', 'мкнё']],
+    reason: '对照英文复查后修改：locked перакладзена як «зачынены»',
+  },
   'describeCell.tomb': ['shattered', 'items.heap.tomb'],
   'describeCell.skeleton': ['shattered', 'items.heap.skeleton'],
   'describeCell.wontKnow': ['shattered', 'items.heap.chest_desc'],

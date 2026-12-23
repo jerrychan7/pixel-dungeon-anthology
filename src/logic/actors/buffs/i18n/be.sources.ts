@@ -19,8 +19,16 @@ export default {
   'Frost.name': ['shattered', 'actors.buffs.frost.name'],
   'Fury.name': ['shattered', 'actors.buffs.combo$combomove.fury.name'],
   'GasesImmunity.name': { own: '自译，未经母语者审校' },
-  'Hunger.hungry': ['shattered', 'actors.buffs.hunger.onhungry'],
-  'Hunger.starving': ['shattered', 'actors.buffs.hunger.onstarving'],
+  'Hunger.hungry': {
+    from: ['shattered', 'actors.buffs.hunger.onhungry'],
+    edits: [['ны', 'ныя']],
+    reason: '对照英文复查后修改：пры ветлівым «вы» прыметнік павінен быць у множным ліку',
+  },
+  'Hunger.starving': {
+    from: ['shattered', 'actors.buffs.hunger.onstarving'],
+    edits: [['ны', 'ныя']],
+    reason: '对照英文复查后修改：пры ветлівым «вы» прыметнік павінен быць у множным ліку',
+  },
   'Hunger.death': {
     from: ['shattered', 'actors.buffs.hunger.ondeath'],
     edits: [['да', 'ду']],

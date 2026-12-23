@@ -7,7 +7,7 @@ export default {
   'Potion.harmfulTitle': ['shattered', 'items.potions.potion.harmful'],
   'Potion.beneficialTitle': ['shattered', 'items.potions.potion.beneficial'],
   'Potion.yes': ['shattered', 'items.potions.potion.yes'],
-  'Potion.no': ['shattered', 'items.potions.potion.no'],
+  'Potion.no': { own: '自译，未经母语者审校；旧译文不用：мужчынскі род, героем можа быць жанчына' },
   'Potion.sureDrink': {
     from: ['shattered', 'items.potions.potion.sure_drink'],
     edits: [[', варта кінуць ім у каго-небудзь іншага', ' такія зеллі варта кідаць у ворагаў']],
@@ -64,7 +64,11 @@ export default {
     edits: [['узроўні', 'паверсе']],
     reason: '对照英文复查后修改：术语、语法或正字法',
   },
-  'PotionOfParalyticGas.name': ['shattered', 'items.potions.potionofparalyticgas.name'],
+  'PotionOfParalyticGas.name': {
+    from: ['shattered', 'items.potions.potionofparalyticgas.name'],
+    edits: [['ча', 'чу']],
+    reason: '对照英文复查后修改：«Параліча» — памылковы склон',
+  },
   'PotionOfParalyticGas.desc': { own: '自译，未经母语者审校' },
   'PotionOfPurity.name': ['shattered', 'items.potions.potionofpurity.name'],
   'PotionOfPurity.desc': { own: '自译，未经母语者审校' },

@@ -48,7 +48,7 @@
         "fr": ["mage de guerre"],
         "es": ["mago de batalla"],
         "pt-BR": ["mago de batalha"],
-        "be": ["чараўнік"],
+        "be": ["баявы маг"],
         "eo": ["batalmagiisto"]
       }
     },
@@ -265,7 +265,7 @@
         "fr": ["armure"],
         "es": ["armadura"],
         "pt-BR": ["armadura"],
-        "be": ["даспех", "браня"],
+        "be": ["даспех"],
         "eo": ["defendaĵo", "kiraso"]
       },
       "except": [
@@ -1635,7 +1635,7 @@
         "fr": ["armure de cuir"],
         "es": ["armadura de cuero"],
         "pt-BR": ["armadura de couro"],
-        "be": ["скураная браня"],
+        "be": ["скураны даспех"],
         "eo": ["leda defendaĵo"]
       }
     },
@@ -1724,7 +1724,7 @@
         "fr": ["armure de mailles"],
         "es": ["armadura de malla"],
         "pt-BR": ["armadura de malha"],
-        "be": ["кальчужная браня"],
+        "be": ["кальчужны даспех"],
         "eo": ["maŝkiraso"]
       }
     },
@@ -1837,7 +1837,7 @@
         "fr": ["armure de plates"],
         "es": ["armadura laminada"],
         "pt-BR": ["armadura de placa"],
-        "be": ["латная браня"],
+        "be": ["латны даспех"],
         "eo": ["plateta kiraso"]
       }
     },
@@ -1990,7 +1990,7 @@
         "fr": ["potion de gaz paralysant"],
         "es": ["Poción de gas paralizante"],
         "pt-BR": ["poção de gás paralítico"],
-        "be": ["Зелле Параліча"],
+        "be": ["Зелле Паралічу"],
         "eo": ["eliksiro de paraliza gaso"]
       }
     },
@@ -2406,7 +2406,7 @@
         "fr": ["armure d'écailles"],
         "es": ["armadura de escamas"],
         "pt-BR": ["armadura de escamas"],
-        "be": ["пласціністая браня"],
+        "be": ["лускаваты даспех"],
         "eo": ["skvamkiraso"]
       }
     },
@@ -3217,7 +3217,7 @@
         "fr": ["poing enflammé"],
         "es": ["puño ardiente"],
         "pt-BR": ["punho flamejante"],
-        "be": ["палаючая далонь"],
+        "be": ["палаючы кулак"],
         "eo": ["flamiga pugno"]
       }
     },
@@ -3662,7 +3662,7 @@
         "fr": ["poing pourrissant"],
         "es": ["puño podrido"],
         "pt-BR": ["punho pútrido"],
-        "be": ["гніласная далонь"],
+        "be": ["гнілы кулак"],
         "eo": ["putriga pugno"]
       }
     },
@@ -3864,7 +3864,7 @@
         "fr": ["chauve-souris vampire"],
         "es": ["murciélago vampiro"],
         "pt-BR": ["Morcego Vampiro"],
-        "be": ["лятучая мыш-вампір"],
+        "be": ["кажан-вампір"],
         "eo": ["vampira vesperto"]
       }
     },
@@ -4003,7 +4003,7 @@
         "fr": ["fantôme triste"],
         "es": ["fantasma triste"],
         "pt-BR": ["fantasma triste"],
-        "be": ["сумная здань"],
+        "be": ["сумны прывід"],
         "eo": ["trista fantomino"]
       }
     },
@@ -5380,7 +5380,7 @@
         "fr": ["armure végétale"],
         "es": ["armadura vegetal"],
         "pt-BR": ["armadura herbácea"],
-        "be": ["даспех з берасты"],
+        "be": ["раслінны даспех"],
         "eo": ["vegetaĵa defendaĵo"]
       }
     },

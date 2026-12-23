@@ -13,7 +13,7 @@ export default {
     nothing: 'Тут нічога няма.',
     sale: 'ПРАДАЕЦЦА: {item} — {price} з.',
     chest: 'Куфар',
-    lockedChest: 'Зачынены куфар',
+    lockedChest: 'Замкнёны куфар',
     tomb: 'Магіла',
     skeleton: 'Куча костак',
     wontKnow: 'Вы не даведаецеся, што там, пакуль не адкрыеце!',

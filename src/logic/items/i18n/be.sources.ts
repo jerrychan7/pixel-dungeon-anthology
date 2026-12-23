@@ -55,8 +55,8 @@ export default {
   'LloydsBeacon.info': { own: '自译，未经母语者审校' },
   'LloydsBeacon.setAt': {
     from: ['shattered', 'items.artifacts.lloydsbeacon.desc_set'],
-    edits: [],
-    reason: '首尾空白照英文',
+    edits: [['%d паверсе', 'паверсе {depth}']],
+    reason: '对照英文复查后修改：без канчатка парадкавага лічэбніка',
   },
   'LloydsBeacon.name': ['shattered', 'items.artifacts.lloydsbeacon.name'],
   'TomeOfMastery.blinded': { own: '自译，未经母语者审校' },
@@ -77,7 +77,9 @@ export default {
   'Weightstone.choice': { own: '自译，未经母语者审校' },
   'Weightstone.forSpeed': { own: '自译，未经母语者审校' },
   'Weightstone.forAccuracy': { own: '自译，未经母语者审校' },
-  'Weightstone.cancel': ['shattered', 'items.stones.stoneofaugmentation$wndaugment.cancel'],
+  'Weightstone.cancel': {
+    own: '自译，未经母语者审校；旧译文不用：мужчынскі род, героем можа быць жанчына',
+  },
   'Weightstone.name': { own: '自译，未经母语者审校' },
   'Weightstone.info': { own: '自译，未经母语者审校' },
   'Trade.sale': { own: '自译，未经母语者审校' },
@@ -85,7 +87,9 @@ export default {
   'Trade.sell': ['shattered', 'windows.wndtradeitem.sell'],
   'Trade.sellOne': ['shattered', 'windows.wndtradeitem.sell_1'],
   'Trade.sellAll': ['shattered', 'windows.wndtradeitem.sell_all'],
-  'Trade.cancel': ['shattered', 'items.stones.stoneofaugmentation$wndaugment.cancel'],
+  'Trade.cancel': {
+    own: '自译，未经母语者审校；旧译文不用：мужчынскі род, героем можа быць жанчына',
+  },
   'Trade.sold': { own: '自译，未经母语者审校' },
   'Trade.bought': { own: '自译，未经母语者审校' },
   'Trade.selectItem': { own: '自译，未经母语者审校' },

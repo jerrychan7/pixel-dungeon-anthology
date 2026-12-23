@@ -8,8 +8,12 @@ export default {
   'Scroll.unknownName': { own: '自译，未经母语者审校' },
   'Scroll.unknownInfo': { own: '自译，未经母语者审校' },
   'InventoryScroll.warning': { own: '自译，未经母语者审校' },
-  'InventoryScroll.yes': ['shattered', 'items.scrolls.inventoryscroll.yes'],
-  'InventoryScroll.no': ['shattered', 'items.scrolls.inventoryscroll.no'],
+  'InventoryScroll.yes': {
+    own: '自译，未经母语者审校；旧译文不用：мужчынскі род, героем можа быць жанчына',
+  },
+  'InventoryScroll.no': {
+    own: '自译，未经母语者审校；旧译文不用：мужчынскі род, героем можа быць жанчына',
+  },
   'InventoryScroll.title': ['shattered', 'items.quest.escapecrystal.prompt'],
   'ScrollOfChallenge.name': { own: '自译，未经母语者审校' },
   'ScrollOfChallenge.roar': { own: '自译，未经母语者审校' },
@@ -27,7 +31,9 @@ export default {
   'ScrollOfLullaby.one': { own: '自译，未经母语者审校' },
   'ScrollOfLullaby.many': { own: '自译，未经母语者审校' },
   'ScrollOfLullaby.info': { own: '自译，未经母语者审校' },
-  'ScrollOfMagicMapping.layout': ['shattered', 'items.scrolls.scrollofmagicmapping.layout'],
+  'ScrollOfMagicMapping.layout': {
+    own: '自译，未经母语者审校；旧译文不用：паверх названы ўзроўнем',
+  },
   'ScrollOfMagicMapping.name': ['shattered', 'items.scrolls.scrollofmagicmapping.name'],
   'ScrollOfMagicMapping.info': {
     from: ['shattered', 'items.scrolls.scrollofmagicmapping.desc'],
@@ -59,7 +65,11 @@ export default {
   'ScrollOfTeleportation.info': { own: '自译，未经母语者审校' },
   'ScrollOfTerror.name': ['shattered', 'items.scrolls.scrollofterror.name'],
   'ScrollOfTerror.flash': ['shattered', 'items.scrolls.scrollofterror.none'],
-  'ScrollOfTerror.one': ['shattered', 'items.scrolls.scrollofterror.one'],
+  'ScrollOfTerror.one': {
+    from: ['shattered', 'items.scrolls.scrollofterror.one'],
+    edits: [['%s ўцякае', '{name} кідаецца наўцёкі']],
+    reason: '对照英文复查后修改：术语、语法或正字法',
+  },
   'ScrollOfTerror.many': {
     from: ['shattered', 'items.scrolls.scrollofterror.many'],
     edits: [['пачва', 'монст']],

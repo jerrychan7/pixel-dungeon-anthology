@@ -16,7 +16,9 @@ export default {
   'Javelin.info': { own: '自译，未经母语者审校' },
   'MissileWeapon.title': { own: '自译，未经母语者审校' },
   'MissileWeapon.yes': ['shattered', 'items.artifacts.chaliceofblood.yes'],
-  'MissileWeapon.no': ['shattered', 'items.artifacts.chaliceofblood.no'],
+  'MissileWeapon.no': {
+    own: '自译，未经母语者审校；旧译文不用：мужчынскі род, героем можа быць жанчына',
+  },
   'MissileWeapon.sure': { own: '自译，未经母语者审校' },
   'MissileWeapon.average': { own: '自译，未经母语者审校' },
   'MissileWeapon.encumbered': { own: '自译，未经母语者审校' },

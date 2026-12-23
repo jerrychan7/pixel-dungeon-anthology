@@ -29,7 +29,7 @@ export default {
   'Sign.burn': { own: '自译，未经母语者审校' },
   'Chasm.title': ['shattered', 'levels.level.chasm_name'],
   'Chasm.yes': ['shattered', 'levels.features.chasm.yes'],
-  'Chasm.no': ['shattered', 'levels.features.chasm.no'],
+  'Chasm.no': { own: '自译，未经母语者审校；旧译文不用：мужчынскі род, героем можа быць жанчына' },
   'Chasm.jump': { own: '自译，未经母语者审校' },
   'Chasm.onDeath': ['shattered', 'levels.features.chasm.ondeath'],
   'AlchemyPot.selectSeed': { own: '自译，未经母语者审校' },

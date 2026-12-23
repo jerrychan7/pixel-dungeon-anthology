@@ -18,7 +18,7 @@ export default {
   'MeleeWeapon.balance.fast': {
     from: ['shattered', 'items.weapon.melee.scimitar.stats_desc'],
     edits: [['і', 'і ']],
-    reason: '对照英文复查后修改：«даволіхуткая»',
+    reason: '对照英文复查后修改：згублены прабел у канцы, сказы зліпаюцца',
   },
   'MeleeWeapon.balance.slow': { own: '自译，未经母语者审校' },
   'MeleeWeapon.balance.accurate': {

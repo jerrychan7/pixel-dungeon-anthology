@@ -24,7 +24,7 @@ export default {
   'Blacksmith.desc': { own: '自译，未经母语者审校' },
   'Ghost.name': {
     from: ['shattered', 'actors.mobs.npcs.ghost.name'],
-    edits: [['ы', 'ая']],
+    edits: [['здань', 'прывід']],
     reason: '对照英文复查后修改：«здань» жаночага роду',
   },
   'Ghost.defenseVerb': { own: '自译，未经母语者审校' },

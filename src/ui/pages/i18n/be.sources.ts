@@ -4,14 +4,20 @@ import type { TranslationSources } from '@shared/i18n';
 import type { en } from './en';
 
 export default {
-  'AboutScene.title': ['shattered', 'scenes.titlescene.about'],
+  'AboutScene.title': {
+    from: ['shattered', 'scenes.titlescene.about'],
+    edits: [['е', 'і']],
+    reason: '对照英文复查后修改：«Аб гульне» — памылковы склон',
+  },
   'AboutScene.text': { own: '自译，未经母语者审校' },
   'AboutScene.edition': { own: '自译，未经母语者审校' },
   'AboutScene.translations': { own: '自译，未经母语者审校' },
   'AmuletScene.amulet': ['shattered', 'items.amulet.name'],
   'AmuletScene.text': { own: '自译，未经母语者审校' },
   'AmuletScene.exit': ['shattered', 'scenes.amuletscene.exit'],
-  'AmuletScene.stay': ['shattered', 'scenes.amuletscene.stay'],
+  'AmuletScene.stay': {
+    own: '自译，未经母语者审校；旧译文不用：мужчынскі род, героем можа быць жанчына',
+  },
   'BadgesScene.title': ['shattered', 'windows.wndjournal$badgestab.title_main_menu'],
   'BadgesScene.locked': { own: '自译，未经母语者审校' },
   'ExitButton.back': ['shattered', 'windows.wndkeybindings.back'],
@@ -24,7 +30,11 @@ export default {
   'InterlevelScene.fileNotFound': { own: '自译，未经母语者审校' },
   'InterlevelScene.error': { own: '自译，未经母语者审校' },
   'RankingsScene.title': { own: '自译，未经母语者审校' },
-  'RankingsScene.noGames': ['shattered', 'scenes.rankingsscene.no_games'],
+  'RankingsScene.noGames': {
+    from: ['shattered', 'scenes.rankingsscene.no_games'],
+    edits: [['ега', 'егу']],
+    reason: '对照英文复查后修改：«забега» — памылковы склон',
+  },
   'RankingsScene.total': {
     from: ['shattered', 'scenes.rankingsscene.total'],
     edits: [],
@@ -63,6 +73,10 @@ export default {
   },
   'TitleScene.rankings': ['shattered', 'scenes.titlescene.rankings'],
   'TitleScene.badges': ['shattered', 'windows.wndjournal$badgestab.title'],
-  'TitleScene.about': ['shattered', 'scenes.titlescene.about'],
+  'TitleScene.about': {
+    from: ['shattered', 'scenes.titlescene.about'],
+    edits: [['е', 'і']],
+    reason: '对照英文复查后修改：«Аб гульне» — памылковы склон',
+  },
   'TitleScene.settings': ['shattered', 'scenes.titlescene.settings'],
 } satisfies TranslationSources<typeof en>;

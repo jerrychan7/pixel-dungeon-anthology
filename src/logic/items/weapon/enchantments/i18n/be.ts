@@ -10,7 +10,7 @@ export default {
     name: '{item} загубства',
   },
   Fire: {
-    name: '{item} пламяні',
+    name: '{item} полымя',
   },
   Horror: {
     name: '{item} кашмару',

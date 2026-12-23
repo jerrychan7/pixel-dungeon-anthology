@@ -14,9 +14,15 @@ export default {
   'Dreamweed.desc': { own: '自译，未经母语者审校' },
   'Earthroot.name': ['shattered', 'plants.earthroot.name'],
   'Earthroot.desc': { own: '自译，未经母语者审校' },
-  'EarthrootArmor.name': ['shattered', 'plants.earthroot$armor.name'],
+  'EarthrootArmor.name': {
+    own: '自译，未经母语者审校；旧译文不用：herbal armor названы даспехам з берасты',
+  },
   'Fadeleaf.name': ['shattered', 'plants.fadeleaf.name'],
-  'Fadeleaf.desc': ['shattered', 'plants.fadeleaf.desc'],
+  'Fadeleaf.desc': {
+    from: ['shattered', 'plants.fadeleaf.desc'],
+    edits: [['бягучага ўзроўню', 'на бягучым паверсе']],
+    reason: '对照英文复查后修改：паверх названы ўзроўнем',
+  },
   'Firebloom.name': {
     from: ['shattered', 'plants.firebloom.name'],
     edits: [['ен', 'енн']],

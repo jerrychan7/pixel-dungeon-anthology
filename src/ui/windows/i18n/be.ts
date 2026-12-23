@@ -8,7 +8,7 @@ import type { Translation } from '@shared/i18n';
 export default {
   Language: {
     label: 'Мова',
-    saveFailed: 'Не ўдалося захаваць гульню, таму мову не зменена.',
+    saveFailed: 'Не ўдалося захаваць гульню, таму мова не змянілася.',
     unreviewed: 'Часткова не правераны носьбітам мовы',
   },
   WndItem: {

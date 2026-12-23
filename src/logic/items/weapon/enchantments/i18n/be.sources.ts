@@ -5,7 +5,7 @@ import type { en } from './en';
 
 export default {
   'Death.name': ['shattered', 'items.weapon.enchantments.grim.name'],
-  'Fire.name': ['shattered', 'items.weapon.enchantments.blazing.name'],
+  'Fire.name': { own: '自译，未经母语者审校；旧译文不用：«пламяні» — русізм' },
   'Horror.name': { own: '自译，未经母语者审校' },
   'Instability.name': ['shattered', 'items.weapon.enchantments.unstable.name'],
   'Leech.name': ['shattered', 'items.weapon.enchantments.vampiric.name'],

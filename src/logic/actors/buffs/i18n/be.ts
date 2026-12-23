@@ -44,8 +44,8 @@ export default {
     name: 'імунітэт да газаў',
   },
   Hunger: {
-    hungry: 'Вы злёгку галодны.',
-    starving: 'Вы вельмі галодны!',
+    hungry: 'Вы злёгку галодныя.',
+    starving: 'Вы вельмі галодныя!',
     death: 'Вы загінулі ад голаду...',
     hungryName: 'галодны',
     starvingName: 'знясілены',
