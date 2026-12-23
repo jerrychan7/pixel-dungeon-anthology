@@ -13,7 +13,7 @@ export default {
     name: 'Flammen-{item}',
   },
   Horror: {
-    name: '{item} des Grauens',
+    name: '{item} des Schreckens',
   },
   Instability: {
     name: '{item} des Chaos',

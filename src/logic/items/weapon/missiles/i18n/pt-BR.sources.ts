@@ -21,6 +21,7 @@ export default {
   'IncendiaryDart.info': ['remixed', 'IncendiaryDart_Info'],
   'Javelin.name': {
     from: ['remixed', 'Javelin_Name'],
+    edits: [['lança', 'azagaia']],
     reason: '译名表取 remixed 的叫法',
   },
   'Javelin.info': {

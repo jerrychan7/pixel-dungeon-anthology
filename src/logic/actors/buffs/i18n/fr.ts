@@ -31,7 +31,7 @@ export default {
     name: 'combo',
   },
   Cripple: {
-    name: 'ralenti',
+    name: 'estropié',
   },
   Frost: {
     name: 'gelé',

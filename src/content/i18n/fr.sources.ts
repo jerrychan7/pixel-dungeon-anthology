@@ -86,7 +86,11 @@ export default {
   'Badge.potionsCooked2': ['remixed', 'Badges_PotionsCooked2'],
   'Badge.potionsCooked3': ['remixed', 'Badges_PotionsCooked3'],
   'Badge.potionsCooked4': ['remixed', 'Badges_PotionsCooked4'],
-  'Badge.noMonstersSlain': ['remixed', 'Badges_NoMonsterSlain'],
+  'Badge.noMonstersSlain': {
+    from: ['remixed', 'Badges_NoMonsterSlain'],
+    edits: [['Niveau complété', 'Étage terminé']],
+    reason: '按术语对照表统一楼层的叫法，和角色、物品的等级分开',
+  },
   'Badge.grimWeapon': ['remixed', 'Badges_GrimWepon'],
   'Badge.piranhas': ['remixed', 'Badges_Piranhas'],
   'Badge.nightHunter': {

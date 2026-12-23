@@ -60,7 +60,7 @@ export default {
     potionsCooked2: '6 poções preparadas',
     potionsCooked3: '9 poções preparadas',
     potionsCooked4: '12 poções preparadas',
-    noMonstersSlain: 'Nível concluído sem matar nenhum monstro',
+    noMonstersSlain: 'Andar concluído sem matar nenhum monstro',
     grimWeapon: 'Monstro morto por uma arma mortal',
     piranhas: '6 piranhas mortas',
     nightHunter: '15 monstros mortos durante a noite',
@@ -100,7 +100,7 @@ export default {
   },
   WndStory: {
     sewers:
-      'A Masmorra situa-se abaixo da cidade e seus andares superiores constituem, na verdade, o sistema de esgoto da cidade. Sendo teoricamente uma parte da cidade, estes andares não são tão perigosos. Ninguém vai chamá-lo de um lugar seguro, mas pelo menos você não vai precisar lidar com magia maligna aqui.',
+      'A Masmorra situa-se abaixo da cidade e seus andares superiores constituem, na verdade, o sistema de esgoto da cidade. Sendo teoricamente uma parte da cidade, estes andares não são tão perigosos. Ninguém vai chamá-la de um lugar seguro, mas pelo menos você não vai precisar lidar com magia maligna aqui.',
     prison:
       'Muitos anos atrás, uma prisão subterrânea foi construída aqui para os criminosos mais perigosos. Na época parecia uma ideia muito inteligente, já que era realmente muito difícil fugir deste lugar. Mas logo um miasma sombrio começou a subir das profundezas, enlouquecendo prisioneiros e guardas. No fim, a prisão foi abandonada, embora alguns condenados tenham sido deixados trancados aqui.',
     caves:

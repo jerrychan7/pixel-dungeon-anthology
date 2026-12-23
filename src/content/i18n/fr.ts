@@ -60,7 +60,7 @@ export default {
     potionsCooked2: '6 potions préparées',
     potionsCooked3: '9 potions préparées',
     potionsCooked4: '12 potions préparées',
-    noMonstersSlain: 'Niveau complété sans avoir tué un seul monstre',
+    noMonstersSlain: 'Étage terminé sans avoir tué un seul monstre',
     grimWeapon: 'Monstre tué par une arme macabre',
     piranhas: '6 piranhas tués',
     nightHunter: '15 monstres tués pendant la nuit',

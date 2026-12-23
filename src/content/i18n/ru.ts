@@ -60,7 +60,7 @@ export default {
     potionsCooked2: '6 зелий изготовлено',
     potionsCooked3: '9 зелий изготовлено',
     potionsCooked4: '12 зелий изготовлено',
-    noMonstersSlain: 'Уровень пройден без единого убитого монстра',
+    noMonstersSlain: 'Этаж пройден без единого убитого монстра',
     grimWeapon: 'Монстр убит Мрачным оружием',
     piranhas: '6 пираний убито',
     nightHunter: '15 монстров убито ночью',

@@ -43,9 +43,9 @@ export default {
     info: 'Una melodía tranquilizadora sumirá en un sueño profundo a todas las criaturas en tu campo de visión, permitiéndote efectuar un ataque por sorpresa sobre ellas.',
   },
   ScrollOfMagicMapping: {
-    layout: 'Ahora eres consciente del mapeado del piso.',
+    layout: 'Ahora eres consciente del mapeado de este piso.',
     name: 'pergamino de mapeo mágico',
-    info: 'Cuando se lea este pergamino, se grabará en tu memoria una imagen de claridad cristalina, alertándote sobre el mapeado del piso y revelando todos los secretos ocultos. Las ubicaciones de los ítems y criaturas seguirán siendo desconocidas.',
+    info: 'Cuando se lea este pergamino, se grabará en tu memoria una imagen de claridad cristalina, alertándote sobre el mapeado de este piso y revelando todos los secretos ocultos. Las ubicaciones de los ítems y criaturas seguirán siendo desconocidas.',
   },
   ScrollOfMirrorImage: {
     name: 'pergamino de reflejo',

@@ -23,7 +23,7 @@ export default {
     info: 'A ponta de cada um desses dardos é projetada para fixar-se no alvo, enquanto os compostos instáveis amarrados em sua extensão explodem em chamas brilhantes.',
   },
   Javelin: {
-    name: 'lança',
+    name: 'azagaia',
     info: 'Este pedaço comprido de metal tem o peso calculado para manter a ponta sempre à frente enquanto corta o ar.',
   },
   MissileWeapon: {

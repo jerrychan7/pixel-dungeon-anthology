@@ -46,7 +46,11 @@ export default {
   'Char.paralysed': ['remixed', 'Char_StaParalysed'],
   'Char.frightened': ['remixed', 'Char_StaFrightened'],
   'Char.rooted': ['shattered', 'actors.buffs.roots.name'],
-  'Char.crippled': ['shattered', 'actors.buffs.cripple.name'],
+  'Char.crippled': {
+    from: ['shattered', 'actors.buffs.cripple.name'],
+    edits: [['ralenti', 'estropié']],
+    reason: '两样东西在这种语言里同名，改开',
+  },
   'Char.bleeding': ['shattered', 'actors.buffs.bleeding.name'],
   'Char.dizzy': ['remixed', 'Char_StaDizzy'],
   'Char.invisible': {
