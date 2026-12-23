@@ -49,6 +49,10 @@
 - 跑完的：怪物基类和状态、`LevelChange`、`GameInput`、怪物与首领关卡、部分 NPC、界面查询。
 - 写这份时正在跑：英雄、护甲、武器、法杖、存档。接手时先确认跑完没有、补的测试提交没有。
 
+## 声音包
+
+46 个短声音打包时拼成 `original-assets/sounds.pack`，做法、核对页和量到的时间见 `docs/architecture/tech-stack.md`「声音」。在分支 `audio-pack` 上（从 `assets-source` 开出），写这份时还没有合并。慢速网络下音效可用的时间没有变短，想改善可以让主题曲等声音包下完再下。
+
 ## 原版素材和大图
 
 原版的图片和声音源文件在版本库的 `assets/original/pixel-dungeon/`。大图、坐标表和界面字体不提交，打包和开发时生成，带磁盘缓存；页面只下载大图和坐标表，载入后切回各张。做法和核对方法见 `docs/architecture/tech-stack.md`「原版的图片和声音从哪里来」。

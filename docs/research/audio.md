@@ -33,7 +33,7 @@
 
 ## 启动时做什么
 
-先按设置开关两个类，再载入声音清单。[PixelDungeon.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/PixelDungeon.java#onCreate) 进入首领层前会再要一次首领的声音，幽灵造出来时会要一次幽灵的声音，清单里本来就有，重复的被跳过。[InterlevelScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/InterlevelScene.java#create) [Ghost.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/npcs/Ghost.java#Ghost) 网页版启动时一次载入 `Assets` 里全部 `SND_` 开头的文件，不再有另外两处。
+先按设置开关两个类，再载入声音清单。[PixelDungeon.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/PixelDungeon.java#onCreate) 进入首领层前会再要一次首领的声音，幽灵造出来时会要一次幽灵的声音，清单里本来就有，重复的被跳过。[InterlevelScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/InterlevelScene.java#create) [Ghost.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/npcs/Ghost.java#Ghost) 网页版启动时一次载入 `Assets` 里全部 `SND_` 开头的文件，不再有另外两处；音效关着时不载入，打开开关时才载入。
 
 设置里的两个开关默认都是开，改的时候马上生效。[PixelDungeon.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/PixelDungeon.java#music,soundFx) 网页版在页面入口读这两个设置，读完才开始放音乐。
 
@@ -185,6 +185,13 @@
 | `Sample.ts` | 短声音的规则，不碰浏览器 |
 | `Music.ts` | 背景音乐的规则，不碰浏览器 |
 | `web-audio.ts` | 用 Web Audio 实现 `audio-output.ts`，以及监听玩家操作和页面切到后台 |
+| `sound-fetcher.ts` | 按文件名取字节：内嵌的、声音包里的、单独下载的 |
+
+短声音怎样拼成一个文件见[技术选型的声音一节](/docs/architecture/tech-stack.md#声音)。载入时的做法：
+
+- 声音包等第一帧画出来以后才下载，音效关着时不下载。下载失败或长度不对时隔 2 秒再试一次；两次都失败就记下，以后放声音和再开音效都不再请求，刷新页面才重来。
+- 全部声音载完就解码，不等到第一次放时才解：`Sample.play` 只放解码好的（原版的 `SoundPool` 也是载入时解码），按需解码会让每个声音第一次放不出来。解码是异步的，2026-12-24 量得 46 个一起解在 Chromium 上约 14 毫秒，在 WKWebView 上几次在 0.1 到 1.7 秒之间；采样共约 9.2 MiB（48000 Hz）。
+- 点击声编在主程序里，页面脚本跑起来马上解码，音效关着时也解码，第一次点击和打开音效开关时都能响。
 
 和原版不同或原版没有的问题：
 

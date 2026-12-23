@@ -35,7 +35,7 @@
 - [Pixel Dungeon](https://github.com/watabou/pixel-dungeon) 和它的游戏库 [PD-classes](https://github.com/watabou/PD-classes)，作者 Watabou，GPLv3。本项目的代码是用 TypeScript 按它们重写的，按 GPLv3 的衍生作品对待。钉住的提交见 [upstream.lock.json](../upstream.lock.json)。
 - 图片和声音在原版仓库的 `assets/` 里，仓库整体是 GPLv3。界面字体是由原版的字体图生成的，同样对待。
 - **源文件在版本库里**（2026-12-23 起）：82 个 PNG 和 49 个 MP3 原样放在 [assets/original/pixel-dungeon/](../assets/README.md)，没有改动。
-- **打包产物里有**：图片拼成的大图和坐标表、由字体图生成的界面字体、声音。图片和声音出自 Watabou 的 Pixel Dungeon，按 GPLv3 分发。本项目的改动：82 张 PNG 拼成一张并转成无损 WebP，每张图的像素没有改，PNG 里附带的色彩信息块没有保留（页面载入时再按坐标切回各张）；字体图加黑描边、改成彩色字体；声音没有改。见[原版的图片和声音从哪里来](architecture/tech-stack.md#原版的图片和声音从哪里来)。
+- **打包产物里有**：图片拼成的大图和坐标表、由字体图生成的界面字体、声音。图片和声音出自 Watabou 的 Pixel Dungeon，按 GPLv3 分发。本项目的改动：82 张 PNG 拼成一张并转成无损 WebP，每张图的像素没有改，PNG 里附带的色彩信息块没有保留（页面载入时再按坐标切回各张）；字体图加黑描边、改成彩色字体；短声音在产物里拼成一个文件，声音数据没有改，也没有重新编码。见[原版的图片和声音从哪里来](architecture/tech-stack.md#原版的图片和声音从哪里来)。
 - 没有确认：素材有没有单独的授权约定。原版的关于页单独写了音乐作者 Cube_Code；仓库里没有找到只针对音乐的许可说明。
 
 ## 别的版本的译文

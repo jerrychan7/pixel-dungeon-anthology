@@ -11,20 +11,31 @@ import type { GameEvent } from '@logic/GameEvent';
 import { Music } from '@platform/Music';
 import type { Settings } from '@platform/Settings';
 import { Sample } from '@platform/Sample';
+import { createSoundFetcher } from '@platform/sound-fetcher';
 import { WebAudioOutput } from '@platform/web-audio';
 import { renderRandom } from '@render/render-random';
 import { setSoundPlayer } from '@render/sound';
 import { ASSET_PATH } from './asset-path';
+// 点击声只有几百字节，编进主程序，页面打开就能解码，不等声音包下载完。
+import clickSound from '../../assets/original/pixel-dungeon/snd_click.mp3?inline';
+
+// 声音包下载失败后隔这么久再试一次。
+const RETRY_MS = 2000;
+const INLINE = { [Assets.SND_CLICK]: clickSound };
 
 const output = new WebAudioOutput({
   createContext: () => new AudioContext(),
-  fetchFile: async (name) => {
-    const response = await fetch(`${import.meta.env.BASE_URL}${ASSET_PATH}${name}`);
-    if (!response.ok) {
-      throw new Error(`取不到 ${name}：${response.status}`);
-    }
-    return response.arrayBuffer();
-  },
+  fetchFile: createSoundFetcher({
+    inline: INLINE,
+    fetchFile: async (name) => {
+      const response = await fetch(`${import.meta.env.BASE_URL}${ASSET_PATH}${name}`);
+      if (!response.ok) {
+        throw new Error(`取不到 ${name}：${response.status}`);
+      }
+      return response.arrayBuffer();
+    },
+    beforeRetry: () => new Promise((resolve) => setTimeout(resolve, RETRY_MS)),
+  }),
 });
 
 /** 界面放声音和改开关都用这两个。 */
@@ -35,6 +46,14 @@ export function soundNames(): string[] {
   return Object.keys(Assets)
     .filter((key) => key.startsWith('SND_'))
     .map((key) => String(Reflect.get(Assets, key)));
+}
+
+/** 开关短声音。关着时启动不下载声音包，打开时才下载。 */
+export function setSoundEffects(on: boolean): void {
+  sample.enable(on);
+  if (on) {
+    void sample.load(...soundNames());
+  }
 }
 
 /** 把规则代码的 sound 事件放出来。地牢页接收事件时调用。 */
@@ -64,7 +83,8 @@ export function playSceneMusic(scene: keyof typeof SCENE_MUSIC): void {
 
 /**
  * 页面启动时调用一次，返回停止的函数。先按设置开关两样声音，再放标题页的音乐；
- * 短声音的文件等第一帧画出来以后才载入，不和画面抢。
+ * 短声音的文件等第一帧画出来以后才下载，不和画面抢，音效关着时不下载。内嵌的点击声不用下载，
+ * 马上解码，第一次点击就能响。
  */
 export function startAudio(
   target: Window,
@@ -76,9 +96,12 @@ export function startAudio(
   const stopListening = output.listen(target, page);
   setSoundPlayer((name, left, right, rate) => sample.play(name, left, right, rate));
   playSceneMusic('title');
+  void sample.load(...Object.keys(INLINE));
   let loading = 0;
   const load = () => {
-    void sample.load(...soundNames());
+    if (sample.isEnabled()) {
+      void sample.load(...soundNames());
+    }
   };
   // 第二次回调时第一帧已经画出来了。
   loading = target.requestAnimationFrame(() => {
