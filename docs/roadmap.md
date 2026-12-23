@@ -28,28 +28,20 @@
 
 ## 多语言的实现次序
 
-做法见 [architecture/i18n.md](architecture/i18n.md)。按目录铺开，每个目录单独提交，带上它的 `i18n/`；前一步验收通过再往下。
+做法见 [architecture/i18n.md](architecture/i18n.md)。
 
-| 步 | 内容 | 验收 | 能否并行 |
-|---|---|---|---|
-| 1（已完成） | `src/shared/i18n.ts`、检查脚本和跨目录测试；`Item`、`Char` 的名字过渡写法；`src/logic/items/potions/` | 现有测试不改期望值通过；切到中文时药水的名字、说明、日志、窗口是中文；写错键、漏参数、缺中文时编译失败 | 单独做 |
-| 2 | 中文字体、换行 | 全部窗口和飘字用中文不抛错、能换行 | 可以和后面几步同时 |
-| 3 | 父类和公共文字所在的目录：`src/logic/items/`、`src/logic/actors/`、`src/logic/actors/hero/`、`src/logic/levels/`、`src/logic/plants/` 和 `src/logic/` 根目录 | 现有测试、和 Java 原文的核对通过 | 一个目录一个人 |
-| 4 | 其余子目录：`items/` 下的护甲、背包、食物、钥匙、任务物品、戒指、卷轴、法杖、武器；`actors/` 下的状态、气体、怪物、NPC；`levels/` 下的机关、画师、陷阱；半句拼接的说明单独提交 | 同上，测试语言下没有漏 | 各目录之间可以并行 |
-| 5 | 界面和画面：`src/ui/`、`src/ui/windows/`、`src/ui/hud/`、`src/ui/pages/`、`src/logic/queries/` | 浏览器里逐页看 | 可以和第 4 步同时 |
-| 6 | 死因和排行榜 | 旧记录读得出来；死因编号和主语类编号有测试 | 在怪物和法杖迁完之后 |
-| 7 | 补齐和校对中文 | 类型检查通过，标点和缺字有测试，人工通读 | 某个目录迁完就可以开始 |
-| 8 | 关于页致谢、收紧 `GLog` 参数类型、删掉旧的名字字段、检查脚本对全部源码生效 | 浏览器里逐页看中英文 | 单独做 |
+已完成：给玩家看的文字全部迁到 `t`（`scripts/lib/i18n/remaining.json` 为空）；简体中文完整，中文浏览器默认显示它；繁体中文、日语、韩语、俄语、德语、法语、西班牙语、巴西葡萄牙语有约八成译文，缺的键显示英文；死因和通关语按当前语言显示；九种语言的像素字体。
 
-语言表、按语言分开的 JSON、复数和设置里的语言项已经做好。简体中文跟着每一步一起补。
+接下来：
 
-其他语言的次序：繁体中文、日语、韩语、俄语、德语、法语、西班牙语、巴西葡萄牙语，然后是语言表里剩下的。加一种语言的步骤见 [architecture/i18n.md](architecture/i18n.md#加一种语言)。阿拉伯语和希伯来语要先做从右往左的版面。
+1. 补齐上面八种语言缺的键（`pnpm run i18n` 按语言、按目录打印差多少条），译完整一种就在语言表里把它改成完整。
+2. 人工通读简体中文，看自译和改过的条目。
+3. 收紧 `GLog` 和 `showStatus` 的参数类型，删掉旧的名字字段。
+4. 语言表里剩下的语言。阿拉伯语和希伯来语要先做从右往左的版面。
 
-迁物品时要逐个改的、直接读 `nameValue` 的地方：`MeleeWeapon`、`MissileWeapon` 的说明；`Wand`、`Ring`、`Scroll` 的 `name()`；`WandOfMagicMissile`、`WandOfLightning`、`WandOfAvalanche`、`WandOfFirebolt` 拼死因处（这几处按死因的做法存编号，不能拼取好的词）。
-
-迁一个目录的步骤见 [architecture/i18n.md](architecture/i18n.md#迁一个目录)。
+加一种语言的步骤见 [architecture/i18n.md](architecture/i18n.md#加一种语言)。
 
 ## 还没定
 
 - 变体之间怎样共用代码；插件和内置 wiki 的具体形式。等游戏本体做完再定。
-- 多语言（做法见 [architecture/i18n.md](architecture/i18n.md)）：缝合像素字体裁出的子集是否提交进版本库；四块英文横幅图片是否保留。
+- 多语言（做法见 [architecture/i18n.md](architecture/i18n.md)）：四块英文横幅图片是否保留。
