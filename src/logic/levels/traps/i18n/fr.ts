@@ -5,7 +5,9 @@ import type { en } from './en';
 import type { Translation } from '@shared/i18n';
 
 export default {
-  AlarmTrap: { trigger: 'Le piège émet un son perçant qui se réverbère dans le donjon !' },
+  AlarmTrap: {
+    trigger: 'Le piège émet un son perçant qui se réverbère dans le donjon !',
+  },
   LightningTrap: {
     name: 'Piège de foudre',
     onDeath: "Vous avez été tué par une décharge d'un piège de foudre...",

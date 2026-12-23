@@ -7,34 +7,40 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   Scroll: {
-    blinded: 'Vous ne pouvez pas lire un parchemin en étant aveugle',
+    blinded: 'Vous ne pouvez pas lire un parchemin en étant aveuglé',
     unknownName: 'parchemin "{rune}"',
     unknownInfo:
-      "Le parchemin est couvert d'écritures indéchiffrables, et porte le titre de rune {rune}. Qui sait ce que ça fera une fois lu à voix haute ?",
+      "Le parchemin est couvert d'écritures indéchiffrables, et porte le titre de rune {rune}. Qui sait ce que ça fera une fois lu à voix haute ?",
   },
   InventoryScroll: {
     warning:
-      "Voulez vous vraiment annuler l'effet de ce parchemin ? Il sera consumé de toutes façons.",
+      "Voulez-vous vraiment annuler l'utilisation de ce parchemin ? Il sera consumé de toute façon.",
     yes: 'Oui, je suis sûr',
     no: "Non, j'ai changé d'avis",
     title: 'Choisissez un objet',
   },
   ScrollOfChallenge: {
     name: 'Parchemin de défi',
-    roar: "Le parchemin pousse un rugissement de défi sur tout l'étage !",
-    info: 'Quand il est lu à voix haute, ce parchemin va pousser un rugissement de défi qui réveillera tous les monstres et les attirer vers le lecteur.',
+    roar: 'Le parchemin pousse un rugissement de défi dans tout le donjon !',
+    info: 'Lu à voix haute, ce parchemin pousse un rugissement de défi qui réveille tous les monstres et leur révèle la position du lecteur.',
+  },
+  ScrollOfEnchantment: {
+    glows: '{item} luit dans le noir',
+    name: "parchemin d'enchantement",
+    title: 'Choisissez un objet à enchanter',
+    info: "Ce parchemin peut imprégner une arme ou une armure d'un enchantement aléatoire, lui conférant un pouvoir spécial.",
   },
   ScrollOfIdentify: {
     name: "parchemin d'identification",
     title: 'Choisissez un objet à identifier',
-    itIs: "C'est {item}",
+    itIs: 'Identification : {item}',
     info: "Révèle en permanence tous les secrets d'un objet.",
   },
   ScrollOfLullaby: {
     name: 'parchemin de berceuse',
     melody: 'Le parchemin fredonne une mélodie apaisante.',
-    one: "Le parchemin fredonne une mélodie apaisante et le {name} s'endort !",
-    many: "Le parchemin fredonne une douce mélodie et les monstres s'endorment !",
+    one: "Le parchemin fredonne une mélodie apaisante : {name} s'endort !",
+    many: "Le parchemin fredonne une douce mélodie et les monstres s'endorment !",
     info: "Une mélodie apaisante endormira toutes les créatures de votre champ de vision, vous donnant l'opportunité de fuir ou de faire une attaque surprise.",
   },
   ScrollOfMagicMapping: {
@@ -44,7 +50,7 @@ export default {
   },
   ScrollOfMirrorImage: {
     name: "parchemin d'image-miroir",
-    info: "L'incantation sur ce parchemin créera des jumeaux illusoires du lecteurs, qui pourchasseront ses ennemis.",
+    info: "L'incantation sur ce parchemin créera des jumeaux illusoires du lecteur, qui pourchasseront ses ennemis.",
   },
   ScrollOfPsionicBlast: {
     name: 'Parchemin de rafale psionique',
@@ -53,10 +59,10 @@ export default {
   ScrollOfRecharging: {
     name: 'parchemin de rechargement',
     nothing: "une décharge d'énergie parcourt vos affaires, mais rien ne se passe",
-    info: 'Le pouvoir magique contenu dans ce parchemin va , une fois relâché, recharger complètement tous les sceptres du lecteur.',
+    info: 'Le pouvoir magique contenu dans ce parchemin va, une fois relâché, recharger complètement toutes les baguettes du lecteur.',
     charged: {
-      one: "une décharge d'énergie parcourt vos affaires, rechargeant votre sceptre",
-      other: "une décharge d'énergie parcourt vos affaires, rechargeant vos sceptres",
+      one: "une décharge d'énergie parcourt vos affaires, rechargeant votre baguette",
+      other: "une décharge d'énergie parcourt vos affaires, rechargeant vos baguettes",
     },
   },
   ScrollOfRemoveCurse: {
@@ -64,28 +70,30 @@ export default {
       "Vos affaires brillent d'une lumière purificatrice, et une énergie maléfique se disperse.",
     notCleansed: "Vos affaires brillent d'une lumière purificatrice, mais rien ne se passe.",
     name: 'parchemin de purification',
-    info: "L'incantation de ce parchemin va extirper instantanément toutes les malédictions qui pourraient empêcher le lecteur d'enlever certains objets maudits.",
+    info: "L'incantation de ce parchemin retire instantanément de l'arme, de l'armure, des anneaux et des objets portés par le lecteur tout enchantement maléfique qui l'empêcherait de les enlever.",
   },
   ScrollOfTeleportation: {
     teleported: "Vous avez été téléporté en un clin d'œil à un autre endroit de l'étage.",
-    noTeleport: 'La forte aura magique de cet endroit empêche la téléportation !',
+    noTeleport: 'La forte aura magique de cet endroit empêche la téléportation !',
     name: 'parchemin de téléportation',
-    info: "Le sort de ce parchemin téléportera instantanément le lecteur à un endroit aléatoire de l'étage. Il peut être utilisé pour s'échapper d'une situation périlleuse, mais le lecteur malchanceux pourrait se retrouver dans un endroit encore plus dangereux.",
+    info: "Le sort de ce parchemin téléportera instantanément le lecteur à un endroit aléatoire de l'étage du donjon. Il peut être utilisé pour s'échapper d'une situation périlleuse, mais le lecteur malchanceux pourrait se retrouver dans un endroit encore plus dangereux.",
   },
   ScrollOfTerror: {
     name: 'parchemin de terreur',
     flash: 'Le parchemin émet un brillant éclair de lumière rouge.',
-    one: 'Le parchemin émet un brillant éclair de lumière rouge et le/la {name} fuit !',
-    many: 'Le parchemin émet un brillant éclair de lumière rouge et les monstres fuient !',
+    one: 'Le parchemin émet un brillant éclair de lumière rouge : {name} prend la fuite !',
+    many: 'Le parchemin émet un brillant éclair de lumière rouge et les monstres fuient !',
     info: "Un flash de lumière rouge va submerger de terreur toutes les créatures du champ de vision, qui fuiront. Attaquer un de ces fuyards dissipera l'effet.",
   },
   ScrollOfUpgrade: {
-    looksBetter: "votre {item} a l'air mieux maintenant",
+    looksBetter: '{item} a meilleure allure maintenant',
     name: "parchemin d'amélioration",
     title: 'Choisissez un objet à améliorer',
-    info: "Le parchemin améliorera un objet, augmentant sa qualité. Un sceptre sera plus puissant et aura plus de charges; une arme infligera plus de dommages et atteindra plus souvent sa cible; une armure résistera à plus de coups; l'effet dune bague s'intensifiera sur son porteur. Les armes et les armures vont requérir aussi moins de force, et les éventuelles malédictions de l'objet seront retirées.",
+    info: "Le parchemin améliorera un objet, augmentant sa qualité. Une baguette sera plus puissante et aura plus de charges ; une arme infligera plus de dommages et atteindra plus souvent sa cible ; une armure résistera à plus de coups ; l'effet d'un anneau s'intensifiera sur son porteur. Les armes et les armures vont requérir aussi moins de force, et les éventuelles malédictions de l'objet seront retirées.",
   },
   ScrollOfWipeOut: {
-    blinded: 'Vous ne pouvez pas lire un parchemin en étant aveugle',
+    blinded: 'Vous ne pouvez pas lire un parchemin en étant aveuglé',
+    name: "parchemin d'anéantissement",
+    info: "Lisez ce parchemin pour déchaîner le courroux des esprits du donjon, qui tue tout ce qui se trouve à l'étage. Enfin, presque tout. Certaines des créatures les plus puissantes pourraient y échapper.",
   },
 } satisfies Translation<typeof en, 'fr'>;

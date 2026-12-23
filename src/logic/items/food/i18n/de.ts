@@ -13,13 +13,15 @@ export default {
   Food: {
     eaten: 'Das hat echt lecker geschmeckt!',
     name: 'Essensration',
-    info: 'Nichts besonderes drin: getrocknetes Fleisch, einige Kekse - sowas halt.',
+    info: 'Nichts Besonderes: getrocknetes Fleisch, ein paar Kekse – so was eben.',
   },
   FrozenCarpaccio: {
     name: 'Gefrorenes Carpaccio',
     invisible: 'Du siehst, wie deine Hände unsichtbar werden!',
+    harden: 'Du spürst, wie deine Haut härter wird!',
     refresh: 'Erfrischend!',
     better: 'Dir geht es besser!',
+    info: 'Es ist ein Stück gefrorenes, rohes Fleisch. Man kann es nur essen, indem man dünne Scheiben davon abschneidet. Und so schmeckt es überraschend gut.',
   },
   MysteryMeat: {
     name: 'Mysteriöses Fleisch',
@@ -32,9 +34,11 @@ export default {
   },
   OverpricedRation: {
     name: 'Überteuerte Essensration',
+    eaten: 'Das Essen war ganz in Ordnung.',
     info: 'Es sieht genauso aus wie eine normale Essensration, nur kleiner.',
   },
   Pasty: {
     name: 'Pastete',
+    info: 'Das ist eine echte Cornwall-Pastete mit traditioneller Füllung aus Rindfleisch und Kartoffeln.',
   },
 } satisfies Translation<typeof en, 'de'>;

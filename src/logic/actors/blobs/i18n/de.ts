@@ -17,11 +17,30 @@ export default {
   ParalyticGas: {
     tileDesc: 'Eine Wolke aus Lähmungsgas wirbelt hier herum.',
   },
+  SacrificialFire: {
+    worthy: '„Dein Opfer ist würdig...“ ',
+    unworthy: '„Dein Opfer ist unwürdig...“ ',
+    reward: '„Dein Opfer ist würdig, und du bist es auch!“ ',
+    tileDesc:
+      'Hier brennt ein Opferfeuer. Jedes Wesen, das dieses Feuer berührt, wird als Opfergabe für die Geister des Dungeons markiert.',
+  },
+  Marked: {
+    name: 'als Opfer markiert',
+  },
   ToxicGas: {
     tileDesc: 'Eine grünliche Wolke aus toxischen Gasen wirbelt hier herum.',
+    died: 'Du bist durch giftiges Gas gestorben...',
+  },
+  WaterOfAwareness: {
+    procced:
+      'Als du einen Schluck nimmst, fühlst du, wie Wissen in deinen Geist strömt. Du weißt nun alles über deine ausgerüsteten Gegenstände. Außerdem spürst du alle Gegenstände auf dieser Ebene und kennst all ihre Geheimnisse.',
+    tileDesc:
+      'Die Kraft des Wissens strahlt aus dem Wasser dieses Brunnens. Nimm einen Schluck, um alle Geheimnisse deiner ausgerüsteten Gegenstände zu enthüllen.',
   },
   WaterOfHealth: {
     procced: 'Als du einen Schluck nimmst, fühlst du, wie alle deine Wunden verheilen.',
+    tileDesc:
+      'Die Kraft der Gesundheit strahlt aus dem Wasser dieses Brunnens. Nimm einen Schluck, um deine Wunden zu heilen und deinen Hunger zu stillen.',
   },
   WaterOfTransmutation: {
     tileDesc:

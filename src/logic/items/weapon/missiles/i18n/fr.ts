@@ -7,27 +7,42 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   Boomerang: {
+    name: 'boomerang',
     info: "Ce projectile de bois plat et incurvé reviendra dans la main de son lanceur une fois jeté sur l'ennemi.",
   },
   CurareDart: {
-    name: 'flèchette paralysante',
+    name: 'fléchette paralysante',
+    info: 'Ces méchantes petites fléchettes font peu de dégâts, mais elles peuvent paralyser la cible et la laisser un moment impuissante et immobile.',
   },
   Dart: {
     name: 'fléchette',
+    info: "Ces simples pointes de métal sont lestées pour voler droit et piquer leur proie d'un coup de poignet.",
   },
   IncendiaryDart: {
     name: 'fléchette incendiaire',
-    info: 'Les pointes de chacune de ces flèchettes sont conçues pour se ficher dans la cible pendant que les composants instables explosent en flammes brillantes.',
+    info: 'Les pointes de chacune de ces fléchettes sont conçues pour se ficher dans la cible pendant que les composants instables explosent en flammes brillantes.',
   },
   Javelin: {
     name: 'javelot',
+    info: 'Cette tige de métal est lestée pour garder sa pointe en avant quand elle fend les airs.',
   },
   MissileWeapon: {
     title: 'Arme à distance',
     yes: 'Oui, je sais ce que je fais',
     no: "Non, j'ai changé d'avis",
-    sure: "Voulez vous vraiment vous en équiper en tant qu'arme de mêlée ?",
+    sure: "Voulez-vous vraiment l'équiper comme arme de mêlée ?",
     average: '\n\nLes dommages moyens de cette arme sont de {damage} points par coup. ',
-    held: "\n\nVous maintenez le {name} prête à l'emploi.",
+    encumbered:
+      'Votre force insuffisante réduit la précision et la vitesse de vos attaques avec cette arme : {name}.',
+    strong: 'Votre excès de force augmente les dégâts de vos attaques avec cette arme : {name}.',
+    held: '\n\nVous tenez cette arme prête : {name}.',
+  },
+  Shuriken: {
+    name: 'shuriken',
+    info: 'Ces étoiles de métal aux lames acérées infligent des dégâts considérables quand elles atteignent leur cible. On peut les lancer à un rythme très rapide.',
+  },
+  Tamahawk: {
+    name: 'tomahawk',
+    info: "Cette hache de jet n'est pas si lourde, mais il faut tout de même une force considérable pour la manier efficacement.",
   },
 } satisfies Translation<typeof en, 'fr'>;

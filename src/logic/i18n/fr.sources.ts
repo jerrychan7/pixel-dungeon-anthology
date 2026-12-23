@@ -5,12 +5,30 @@ import type { en } from './en';
 
 // 每条取自哪个仓库的哪一条；第三项是取用时去掉的后缀。own 是没照抄的原因。
 export default {
-  'Badges.endorsed': ['shattered', 'badges.endorsed'],
-  'Badges.newSuper': ['remixed', 'Badges_Info2'],
-  'Badges.new': ['remixed', 'Badges_Info3'],
+  'Badges.endorsed': {
+    from: ['shattered', 'badges.endorsed'],
+    edits: [[' : %s', ' : {badge}']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
+  'Badges.newSuper': {
+    from: ['remixed', 'Badges_Info2'],
+    edits: [[' : %s', ' : {badge}']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
+  'Badges.new': {
+    from: ['remixed', 'Badges_Info3'],
+    edits: [[' : %s', ' : {badge}']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
+  'GameQueries.itemGone': {
+    own: '自译，未经母语者审校',
+  },
   'Journal.wellOfHealth': ['shattered', 'journal.notes$landmark.well_of_health'],
   'Journal.wellOfAwareness': ['shattered', 'journal.notes$landmark.well_of_awareness'],
   'Journal.wellOfTransmutation': ['remixed', 'Journal_WellTransmut'],
+  'Journal.sacrificialFire': {
+    own: '自译，未经母语者审校',
+  },
   'Journal.alchemy': ['remixed', 'Journal_Alchemy'],
   'Journal.garden': ['shattered', 'journal.notes$landmark.garden'],
   'Journal.statue': ['shattered', 'actors.mobs.statue.name'],
@@ -18,7 +36,17 @@ export default {
   'Journal.wandmaker': ['shattered', 'actors.mobs.npcs.wandmaker.name'],
   'Journal.troll': ['shattered', 'actors.mobs.npcs.blacksmith.name'],
   'Journal.imp': ['shattered', 'actors.mobs.npcs.imp.name'],
-  'LevelChange.nightMode': ['remixed', 'GameScene_NightMode'],
+  'LevelChange.welcome': {
+    own: '自译，未经母语者审校',
+  },
+  'LevelChange.welcomeBack': {
+    own: '自译，未经母语者审校',
+  },
+  'LevelChange.nightMode': {
+    from: ['remixed', 'GameScene_NightMode'],
+    edits: [['it ', 'it ']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'LevelChange.chasm': ['shattered', 'levels.level$feeling.chasm_desc'],
   'LevelChange.water': ['remixed', 'GameScene_Water'],
   'LevelChange.grass': ['shattered', 'levels.level$feeling.grass_desc'],

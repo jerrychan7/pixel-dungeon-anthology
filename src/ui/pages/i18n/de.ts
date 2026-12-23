@@ -7,6 +7,11 @@ import type { Translation } from '@shared/i18n';
 export default {
   AboutScene: {
     title: 'Über',
+    text: 'Code und Grafik: Watabou\nMusik: Cube_Code\n\nDieses Spiel ist von Brian Walkers Brogue inspiriert. Probier es unter Windows, Mac OS oder Linux aus – es ist großartig! ;)\n\nWeitere Infos auf der offiziellen Website:',
+    edition:
+      'Diese Version ist eine komplette Neuentwicklung von Pixel Dungeon in TypeScript, veröffentlicht unter der GPLv3.',
+    translations:
+      'Die Übersetzungen stammen aus Shattered Pixel Dungeon, Easier Sprouted PD und Remixed Dungeon, mit Änderungen und Ergänzungen.',
   },
   AmuletScene: {
     amulet: 'Amulett von Yendor',
@@ -16,6 +21,7 @@ export default {
   },
   BadgesScene: {
     title: 'Deine Abzeichen',
+    locked: 'Gesperrtes Abzeichen',
   },
   ExitButton: {
     back: 'Zurück',
@@ -24,34 +30,42 @@ export default {
     descending: 'Steige hinab',
     ascending: 'Steige auf',
     loading: 'Lade',
-    resurrecting: 'Belebe wieder',
+    resurrecting: 'Wiederbelebung...',
     returning: 'Kehre zurück',
     falling: 'Absturz!',
-    fileNotFound: 'Datei nicht gefunden, aus irgendeinem Grund ...',
-    error: 'Irgendwas ist schief gelaufen ...',
+    fileNotFound: 'Datei aus irgendeinem Grund nicht gefunden.',
+    error: 'Etwas ist schiefgelaufen...',
   },
   RankingsScene: {
     title: 'Spitzenplatzierungen',
     noGames: 'Es wurden noch keine Spiele gespielt.',
     total: 'Spiele gespielt:',
     noInfo: 'Keine weiteren Informationen',
+    unreadable: 'Die Rangliste konnte nicht gelesen werden.',
   },
   StartScene: {
+    selectHero: 'Wähle deinen Helden',
     challenges: 'Herausforderungen',
+    unlock: 'Um diese Klasse freizuschalten, besiege mit einer anderen Klasse den 3. Boss',
     load: 'Spiel laden',
     newGame: 'Neues Spiel',
     erase: 'Aktuelles Spiel löschen',
+    depthLevel: 'Ebene: {depth}, Stufe: {level}',
     really: 'Willst du wirklich ein neues Spiel starten?',
     warning: 'Dein aktueller Spielfortschritt wird gelöscht.',
     yes: 'Ja, starte ein neues Spiel',
-    no: 'Nein, kehr zum Hauptmenü zurück',
+    no: 'Nein, zurück zum Hauptmenü',
     winTheGame:
-      'Um »Herausforderungen« freizuschalten, gewinne das Spiel mit einer beliebigen Klasse.',
+      'Um „Herausforderungen“ freizuschalten, gewinne das Spiel mit einer beliebigen Klasse.',
+    damagedSave:
+      'Der Spielstand dieser Klasse kann nicht gelesen werden. Beim Start eines neuen Spiels wird eine Kopie aufbewahrt.',
   },
   SurfaceScene: {
+    pet: 'Haustier',
     gameOver: 'Game Over',
   },
   TitleScene: {
+    name: 'Pixel Dungeon',
     play: 'Spielen',
     rankings: 'Rangliste',
     badges: 'Abzeichen',

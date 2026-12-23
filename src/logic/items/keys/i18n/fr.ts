@@ -7,16 +7,16 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   GoldenKey: {
-    name: 'clef dorée',
-    info: 'Les encoches de cette clé dorée sont petites et complexes. Peut-être que ça peut ouvrir une serrure de coffre ?',
+    name: 'clé dorée',
+    info: 'Les encoches de cette clé dorée sont petites et complexes. Peut-être que ça peut ouvrir une serrure de coffre ?',
   },
   IronKey: {
-    fromDepth: 'Clé de fer du {depth}e étage',
-    name: 'clef en fer',
-    info: "Les rainures sur cette vieille clef en fer sont bien usées ; le cuir recouvrant sa tête se décompose avec l'âge. Quelle porte pourrait-elle bien ouvrir ?",
+    fromDepth: 'Clé en fer (étage {depth})',
+    name: 'clé en fer',
+    info: "Les rainures sur cette vieille clé en fer sont bien usées ; le cuir recouvrant sa tête se décompose avec l'âge. Quelle porte pourrait-elle bien ouvrir ?",
   },
   SkeletonKey: {
-    name: 'clef squelette',
-    info: 'Cette clé doit être importante : son anneau est taillé en forme de crâne. Elle ouvre sûrement une porte importante.',
+    name: 'clé squelette',
+    info: 'Cette clé doit être importante : son anneau est taillé en forme de crâne. Elle ouvre sûrement une porte importante.',
   },
 } satisfies Translation<typeof en, 'fr'>;

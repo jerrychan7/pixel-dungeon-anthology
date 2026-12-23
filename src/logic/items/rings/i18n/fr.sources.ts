@@ -5,12 +5,65 @@ import type { en } from './en';
 
 // 第三项是取用时去掉的后缀。own 是没照抄的原因。
 export default {
-  'Ring.identify': ['remixed', 'Ring_Identify'],
-  'Ring.known': ['shattered', 'items.rings.ring.known'],
-  'Ring.tightens': ['remixed', 'Ring_Info2'],
+  'Ring.identify': {
+    from: ['remixed', 'Ring_Identify'],
+    edits: [
+      [
+        "vous êtes assez familiarisé avec votre %1$s pour l'identifier. C'est %2$s",
+        "connaissez maintenant assez bien cet anneau ({item}) pour l'identifier : {result}",
+      ],
+    ],
+    reason:
+      '按术语对照表、统一称呼、填入名字用原形，订正原译文；按评审意见订正拼写、标点、语法和误译',
+  },
+  'Ring.unequipTitle': {
+    own: '自译，未经母语者审校',
+  },
+  'Ring.unequipMessage': {
+    own: '自译，未经母语者审校',
+  },
+  'Ring.known': {
+    from: ['shattered', 'items.rings.ring.known'],
+    edits: [[' une %s', ' : {item}']],
+    reason:
+      '按术语对照表、统一称呼、填入名字用原形，订正原译文；按评审意见订正拼写、标点、语法和误译',
+  },
+  'Ring.tightens': {
+    from: ['remixed', 'Ring_Info2'],
+    edits: [['Votre %s', '{item}']],
+    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+  },
+  'Ring.broken': {
+    own: '自译，未经母语者审校',
+  },
   'Ring.unknownName': ['remixed', 'Ring_Name'],
-  'Ring.unknownInfo': ['remixed', 'Ring_Info'],
-  'Ring.lurking': ['remixed', 'Ring_Info4'],
+  'Ring.unknownInfo': {
+    from: ['remixed', 'Ring_Info'],
+    edits: [
+      [
+        '%s qui scintille dans les ténèbres. Qui sait quels effets cela peut avoir mis au doigt ',
+        '{gem} qui scintille dans les ténèbres. Qui sait quels effets cela peut avoir mis au doigt ',
+      ],
+    ],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
+  'Ring.onFinger': {
+    own: '自译，未经母语者审校',
+  },
+  'Ring.onFingerCursed': {
+    own: '自译，未经母语者审校',
+  },
+  'Ring.lurking': {
+    from: ['remixed', 'Ring_Info4'],
+    edits: [
+      [
+        "%1$s Vous ressentez une magie maléfique cachée dans l'%2$s",
+        '{desc}\n\nVous ressentez une magie maléfique cachée dans cet anneau : {name}',
+      ],
+    ],
+    reason:
+      '按术语对照表、统一称呼、填入名字用原形，订正原译文；按评审意见订正拼写、标点、语法和误译',
+  },
   'Ring.gems.diamond': ['remixed', 'Ring_Gems_0'],
   'Ring.gems.opal': ['remixed', 'Ring_Gems_1'],
   'Ring.gems.garnet': ['remixed', 'Ring_Gems_2'],
@@ -23,28 +76,75 @@ export default {
   'Ring.gems.sapphire': ['remixed', 'Ring_Gems_9'],
   'Ring.gems.quartz': ['remixed', 'Ring_Gems_10'],
   'Ring.gems.agate': ['remixed', 'Ring_Gems_11'],
-  'RingOfAccuracy.name': ['shattered', 'items.rings.ringofaccuracy.name'],
+  'RingOfAccuracy.name': {
+    from: ['shattered', 'items.rings.ringofaccuracy.name'],
+    edits: [['bague', 'anneau']],
+    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+  },
   'RingOfAccuracy.info': ['remixed', 'RingOfAccuracy_Info'],
   'RingOfDetection.name': ['remixed', 'RingOfDetection_Name'],
-  'RingOfDetection.info': ['remixed', 'RingOfDetection_Info'],
-  'RingOfElements.name': ['shattered', 'items.rings.ringofelements.name'],
+  'RingOfDetection.info': {
+    from: ['remixed', 'RingOfDetection_Info'],
+    edits: [
+      [
+        'Les anneaux de détection dégradés engourdiront vos sens, rendant la détection des pièges et des portes cachées plus difficiles',
+        'Un anneau de détection dégradé engourdira vos sens, rendant la détection des pièges et des portes cachées plus difficile',
+      ],
+    ],
+    reason:
+      '按术语对照表、统一称呼、填入名字用原形，订正原译文；按评审意见订正拼写、标点、语法和误译',
+  },
+  'RingOfElements.name': {
+    from: ['shattered', 'items.rings.ringofelements.name'],
+    edits: [['bague', 'anneau']],
+    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+  },
   'RingOfElements.info': ['remixed', 'RingOfElements_Info'],
-  'RingOfEvasion.name': ['shattered', 'items.rings.ringofevasion.name'],
+  'RingOfEvasion.name': {
+    from: ['shattered', 'items.rings.ringofevasion.name'],
+    edits: [['bague', 'anneau']],
+    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+  },
   'RingOfEvasion.info': ['remixed', 'RingOfEvasion_Info'],
   'RingOfHaggler.name': ['remixed', 'RingOfHaggler_Name'],
   'RingOfHaggler.info': ['remixed', 'RingOfHaggler_Info'],
-  'RingOfHaste.name': ['shattered', 'items.rings.ringofhaste.name'],
+  'RingOfHaste.name': {
+    from: ['shattered', 'items.rings.ringofhaste.name'],
+    edits: [['bague', 'anneau']],
+    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+  },
   'RingOfHaste.info': ['remixed', 'RingOfHaste_Info'],
   'RingOfHerbalism.name': ['remixed', 'RingOfHerbalism_Name'],
   'RingOfHerbalism.info': ['remixed', 'RingOfHerbalism_Info'],
   'RingOfMending.name': ['remixed', 'RingOfMending_Name'],
   'RingOfMending.info': ['remixed', 'RingOfMending_Info'],
   'RingOfPower.name': ['remixed', 'RingOfPower_Name'],
-  'RingOfPower.info': ['remixed', 'RingOfPower_Info'],
+  'RingOfPower.info': {
+    from: ['remixed', 'RingOfPower_Info'],
+    edits: [['Les anneaux de pouvoir dégradés vont', 'Un Anneau de pouvoir dégradé va']],
+    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+  },
   'RingOfSatiety.name': ['remixed', 'RingOfSatiety_Name'],
-  'RingOfSatiety.info': ['remixed', 'RingOfSatiety_Info'],
+  'RingOfSatiety.info': {
+    from: ['remixed', 'RingOfSatiety_Info'],
+    edits: [['Les anneaux de satiété dégradés auront', 'Un Anneau de satiété dégradé aura']],
+    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+  },
   'RingOfShadows.name': ['remixed', 'RingOfShadows_Name'],
-  'RingOfShadows.info': { from: ['remixed', 'RingOfShadows_Info'], reason: '只差引号和空白' },
+  'RingOfShadows.info': {
+    from: ['remixed', 'RingOfShadows_Info'],
+    edits: [['ténè', 'om']],
+    reason: '只差引号和空白；按术语对照表、统一称呼、填入名字用原形，订正原译文',
+  },
   'RingOfThorns.name': ['remixed', 'RingOfThorns_Name'],
-  'RingOfThorns.info': ['remixed', 'RingOfThorns_Info'],
+  'RingOfThorns.info': {
+    from: ['remixed', 'RingOfThorns_Info'],
+    edits: [
+      [
+        'de donne pas de vraies épines, un ennemi qui vous attaque sera lui ',
+        'ne donne pas de vraies épines, un ennemi qui vous attaque sera lui-',
+      ],
+    ],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
 } satisfies TranslationSources<typeof en>;

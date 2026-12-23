@@ -12,6 +12,9 @@ export default {
   AntiEntropy: {
     name: "{item} d'anti-entropie",
   },
+  AutoRepair: {
+    name: "{item} d'auto-réparation",
+  },
   Bounce: {
     name: '{item} de rebond',
   },
@@ -36,5 +39,7 @@ export default {
   Viscosity: {
     name: '{item} de viscosité',
     status: '{damage} différé',
+    deferred: 'Dégâts différés ({damage})',
+    killed: "L'enchantement de viscosité vous a tué...",
   },
 } satisfies Translation<typeof en, 'fr'>;

@@ -10,7 +10,7 @@ export default {
     name: '{item} sinistre',
   },
   Fire: {
-    name: '{item} ardent(e)',
+    name: '{item} de feu',
   },
   Horror: {
     name: '{item} de terreur',
@@ -25,15 +25,18 @@ export default {
     name: '{item} de chance',
   },
   Paralysis: {
-    name: '{item} Etourdissante',
+    name: '{item} de paralysie',
   },
   Poison: {
-    name: '{item} venimeux/se',
+    name: '{item} de venin',
   },
   Shock: {
-    name: '{item} foudroyant(e)',
+    name: '{item} de foudre',
   },
   Slow: {
-    name: '{item} glaçant(e)',
+    name: '{item} de givre',
+  },
+  Tempering: {
+    name: '{item} inusable',
   },
 } satisfies Translation<typeof en, 'fr'>;

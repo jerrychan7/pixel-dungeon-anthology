@@ -17,17 +17,36 @@ export default {
   ParalyticGas: {
     tileDesc: 'Un nuage de gaz paralysant tourbillonne ici.',
   },
+  SacrificialFire: {
+    worthy: '« Votre sacrifice est digne... » ',
+    unworthy: '« Votre sacrifice est indigne... » ',
+    reward: '« Votre sacrifice est digne, et vous aussi ! » ',
+    tileDesc:
+      'Un feu sacrificiel brûle ici. Toute créature touchée par ce feu est marquée comme offrande aux esprits du donjon.',
+  },
+  Marked: {
+    name: 'marqué pour le sacrifice',
+  },
   ToxicGas: {
     tileDesc: 'Un nuage verdâtre empli de gaz toxique tourbillonne ici.',
+    died: 'Vous êtes mort empoisonné par un gaz toxique...',
+  },
+  WaterOfAwareness: {
+    procced:
+      "En buvant une gorgée, vous sentez le savoir affluer dans votre esprit. Vous savez maintenant tout de vos objets équipés. Vous percevez aussi tous les objets de l'étage et connaissez tous ses secrets.",
+    tileDesc:
+      "Le pouvoir du savoir rayonne de l'eau de ce puits. Prenez-en une gorgée pour révéler tous les secrets des objets équipés.",
   },
   WaterOfHealth: {
-    procced: 'Alors que vous buvez une gorgée, vos blessures guérissent complètement.',
+    procced: 'En buvant une gorgée, vous sentez vos blessures guérir complètement.',
+    tileDesc:
+      "Le pouvoir de la santé rayonne de l'eau de ce puits. Prenez-en une gorgée pour soigner vos blessures et calmer votre faim.",
   },
   WaterOfTransmutation: {
     tileDesc:
-      "Le pouvoir du changement rayonne de l'eau de ce puits. Jetez y un objet pour le transformer en autre chose.",
+      "Le pouvoir du changement rayonne de l'eau de ce puits. Jetez-y un objet pour le transformer en autre chose.",
   },
   Web: {
-    tileDesc: "Tout est couvert d'une toile épaisse ici",
+    tileDesc: "Tout est couvert d'une toile épaisse ici.",
   },
 } satisfies Translation<typeof en, 'fr'>;

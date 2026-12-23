@@ -25,7 +25,7 @@ export default {
     name: '{item} des Glücks',
   },
   Paralysis: {
-    name: 'Lähmender {item}',
+    name: '{item} der Lähmung',
   },
   Poison: {
     name: '{item} des Giftes',
@@ -35,5 +35,8 @@ export default {
   },
   Slow: {
     name: 'Frost-{item}',
+  },
+  Tempering: {
+    name: '{item} der Härtung',
   },
 } satisfies Translation<typeof en, 'de'>;

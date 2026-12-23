@@ -88,7 +88,7 @@
         "ko": ["광전사"],
         "ru": ["берсерк"],
         "de": ["Berserker"],
-        "fr": ["berzerker"],
+        "fr": ["berserker"],
         "es": ["frenético"],
         "pt-BR": ["furia"]
       },
@@ -99,7 +99,7 @@
         "ko": "shattered:actors.hero.herosubclass.berserker",
         "ru": "shattered:actors.hero.herosubclass.berserker",
         "de": "shattered:actors.hero.herosubclass.berserker",
-        "fr": "remixed:HeroSubClass_NameBers（改过）",
+        "fr": "自译",
         "es": "shattered:actors.hero.herosubclass.berserker",
         "pt-BR": "remixed:HeroSubClass_NameBers（改过）"
       }
@@ -450,7 +450,19 @@
         "fr": "现有译文通行",
         "es": "现有译文通行",
         "pt-BR": "现有译文通行"
-      }
+      },
+      "except": [
+        {
+          "lang": "de",
+          "where": "logic/actors/mobs/npcs:Ghost.curse2",
+          "reason": "指诅咒被解除"
+        },
+        {
+          "lang": "fr",
+          "where": "logic/items*",
+          "reason": "装备名阴阳性不定，用不变形的 hors d'usage"
+        }
+      ]
     },
     {
       "en": "character level",
@@ -463,7 +475,7 @@
         "ja": ["レベル"],
         "ko": ["레벨"],
         "ru": ["уровень", "уров"],
-        "de": ["Level", "Stufe"],
+        "de": ["Stufe"],
         "fr": ["niveau"],
         "es": ["nivel"],
         "pt-BR": ["nível"]
@@ -474,7 +486,7 @@
         "ja": "现有译文通行",
         "ko": "现有译文通行",
         "ru": "现有译文通行",
-        "de": "现有译文通行",
+        "de": "自译",
         "fr": "现有译文通行",
         "es": "现有译文通行",
         "pt-BR": "现有译文通行"
@@ -590,7 +602,24 @@
         "fr": "现有译文通行",
         "es": "现有译文通行",
         "pt-BR": "现有译文通行"
-      }
+      },
+      "except": [
+        {
+          "lang": "fr",
+          "where": "ui*",
+          "reason": "游戏名 Pixel Dungeon 不译"
+        },
+        {
+          "lang": "fr",
+          "where": "logic:LevelChange.welcome*",
+          "reason": "游戏名 Pixel Dungeon 不译"
+        },
+        {
+          "lang": "fr",
+          "where": "logic/actors/hero:Hero.leave",
+          "reason": "游戏名 Pixel Dungeon 不译"
+        }
+      ]
     },
     {
       "en": "enchant",
@@ -618,7 +647,14 @@
         "fr": "现有译文通行",
         "es": "现有译文通行",
         "pt-BR": "现有译文通行"
-      }
+      },
+      "except": [
+        {
+          "lang": "de",
+          "where": "ui:ActionLabel.disenchant",
+          "reason": "动词 ENTZAUBERN"
+        }
+      ]
     },
     {
       "en": "equip",
@@ -646,7 +682,14 @@
         "fr": "现有译文通行",
         "es": "现有译文通行",
         "pt-BR": "现有译文通行"
-      }
+      },
+      "except": [
+        {
+          "lang": "de",
+          "where": "ui:ActionLabel.unequip",
+          "reason": "按钮用短词 ABLEGEN"
+        }
+      ]
     },
     {
       "en": "evasion",
@@ -954,7 +997,14 @@
         "fr": "现有译文通行",
         "es": "现有译文通行",
         "pt-BR": "现有译文通行"
-      }
+      },
+      "except": [
+        {
+          "lang": "de",
+          "where": "ui/windows:WndCatalogus.scrolls",
+          "reason": "页签太窄，用短写 Rollen"
+        }
+      ]
     },
     {
       "en": "seed",
@@ -982,7 +1032,14 @@
         "fr": "现有译文通行",
         "es": "现有译文通行",
         "pt-BR": "现有译文通行"
-      }
+      },
+      "except": [
+        {
+          "lang": "de",
+          "where": "content:WndStory.metropolis",
+          "reason": "这里是比喻义的种子"
+        }
+      ]
     },
     {
       "en": "strength",
@@ -1377,7 +1434,7 @@
         "ko": ["큐라레 다트"],
         "ru": ["дротик с кураре"],
         "de": ["Lähmender Pfeil"],
-        "fr": ["flèchette paralysante"],
+        "fr": ["fléchette paralysante"],
         "es": ["dardo paralizante"],
         "pt-BR": ["dardo envenenado"]
       },
@@ -1691,7 +1748,7 @@
         "ko": ["황금 열쇠"],
         "ru": ["золотой ключ"],
         "de": ["Goldener Schlüssel"],
-        "fr": ["clef dorée"],
+        "fr": ["clé dorée"],
         "es": ["llave dorada"],
         "pt-BR": ["chave dourada"]
       },
@@ -1702,7 +1759,7 @@
         "ko": "shattered:items.keys.goldenkey.name",
         "ru": "shattered:items.keys.goldenkey.name",
         "de": "shattered:items.keys.goldenkey.name",
-        "fr": "shattered:items.keys.goldenkey.name",
+        "fr": "自译",
         "es": "shattered:items.keys.goldenkey.name",
         "pt-BR": "shattered:items.keys.goldenkey.name"
       }
@@ -1795,7 +1852,7 @@
         "ko": ["쇠 열쇠"],
         "ru": ["железный ключ"],
         "de": ["Eisenschlüssel"],
-        "fr": ["clef en fer"],
+        "fr": ["clé en fer"],
         "es": ["llave de acero"],
         "pt-BR": ["chave de ferro"]
       },
@@ -1806,7 +1863,7 @@
         "ko": "shattered:items.keys.ironkey.name",
         "ru": "shattered:items.keys.ironkey.name",
         "de": "shattered:items.keys.ironkey.name",
-        "fr": "shattered:items.keys.ironkey.name",
+        "fr": "自译",
         "es": "shattered:items.keys.ironkey.name",
         "pt-BR": "shattered:items.keys.ironkey.name"
       }
@@ -1924,7 +1981,7 @@
         "ja": ["保険標識"],
         "ko": ["로이드의 신호기"],
         "ru": ["маяк Ллойда"],
-        "de": ["Iloyds Leuchtfeuerstab"],
+        "de": ["Lloyds Leuchtfeuerstab"],
         "fr": ["balise de Lloyd"],
         "es": ["baliza de lloyd"],
         "pt-BR": ["Transmissor de Lloyd"]
@@ -1935,7 +1992,7 @@
         "ja": "shattered:items.artifacts.lloydsbeacon.name",
         "ko": "shattered:items.artifacts.lloydsbeacon.name",
         "ru": "shattered:items.artifacts.lloydsbeacon.name",
-        "de": "shattered:items.artifacts.lloydsbeacon.name",
+        "de": "自译",
         "fr": "shattered:items.artifacts.lloydsbeacon.name",
         "es": "shattered:items.artifacts.lloydsbeacon.name",
         "pt-BR": "shattered:items.artifacts.lloydsbeacon.name"
@@ -2128,10 +2185,14 @@
       "en": "phantom fish",
       "category": "物品",
       "tr": {
-        "zh-Hans": ["幻影鱼"]
+        "zh-Hans": ["幻影鱼"],
+        "de": ["Phantomfisch"],
+        "fr": ["poisson fantôme"]
       },
       "from": {
-        "zh-Hans": "自译"
+        "zh-Hans": "自译",
+        "de": "自译",
+        "fr": "自译"
       }
     },
     {
@@ -2560,7 +2621,7 @@
         "ko": ["정확성의 반지"],
         "ru": ["кольцо меткости"],
         "de": ["Ring der Zielgenauigkeit"],
-        "fr": ["bague de précision"],
+        "fr": ["anneau de précision"],
         "es": ["anillo de precisión"],
         "pt-BR": ["anel da precisão"]
       },
@@ -2571,7 +2632,7 @@
         "ko": "shattered:items.rings.ringofaccuracy.name",
         "ru": "shattered:items.rings.ringofaccuracy.name",
         "de": "shattered:items.rings.ringofaccuracy.name",
-        "fr": "shattered:items.rings.ringofaccuracy.name",
+        "fr": "自译",
         "es": "shattered:items.rings.ringofaccuracy.name",
         "pt-BR": "shattered:items.rings.ringofaccuracy.name"
       }
@@ -2615,7 +2676,7 @@
         "ko": ["원소의 반지"],
         "ru": ["кольцо стихий"],
         "de": ["Ring der Elemente"],
-        "fr": ["bague des éléments"],
+        "fr": ["anneau des éléments"],
         "es": ["anillo de los elementos"],
         "pt-BR": ["anel dos elementos"]
       },
@@ -2626,7 +2687,7 @@
         "ko": "shattered:items.rings.ringofelements.name",
         "ru": "shattered:items.rings.ringofelements.name",
         "de": "shattered:items.rings.ringofelements.name",
-        "fr": "shattered:items.rings.ringofelements.name",
+        "fr": "自译",
         "es": "shattered:items.rings.ringofelements.name",
         "pt-BR": "shattered:items.rings.ringofelements.name"
       }
@@ -2641,7 +2702,7 @@
         "ko": ["회피의 반지"],
         "ru": ["кольцо уклонения"],
         "de": ["Ring des Ausweichens"],
-        "fr": ["bague d'évasion"],
+        "fr": ["anneau d'évasion"],
         "es": ["anillo de evasión"],
         "pt-BR": ["anel da evasão"]
       },
@@ -2652,7 +2713,7 @@
         "ko": "shattered:items.rings.ringofevasion.name",
         "ru": "shattered:items.rings.ringofevasion.name",
         "de": "shattered:items.rings.ringofevasion.name",
-        "fr": "shattered:items.rings.ringofevasion.name",
+        "fr": "自译",
         "es": "shattered:items.rings.ringofevasion.name",
         "pt-BR": "shattered:items.rings.ringofevasion.name"
       }
@@ -2693,7 +2754,7 @@
         "ko": ["신속의 반지"],
         "ru": ["кольцо ускорения"],
         "de": ["Ring der Eile"],
-        "fr": ["bague de célérité"],
+        "fr": ["anneau de célérité"],
         "es": ["anillo de velocidad"],
         "pt-BR": ["anel da pressa"]
       },
@@ -2704,7 +2765,7 @@
         "ko": "shattered:items.rings.ringofhaste.name",
         "ru": "shattered:items.rings.ringofhaste.name",
         "de": "shattered:items.rings.ringofhaste.name",
-        "fr": "shattered:items.rings.ringofhaste.name",
+        "fr": "自译",
         "es": "shattered:items.rings.ringofhaste.name",
         "pt-BR": "shattered:items.rings.ringofhaste.name"
       }
@@ -2851,7 +2912,7 @@
         "ja": ["いばらのリング"],
         "ko": ["가시의 반지"],
         "ru": ["Кольцо Шипов"],
-        "de": ["Rind der Dornen"],
+        "de": ["Ring der Dornen"],
         "fr": ["Anneau d'épines"],
         "es": ["Anillo de Espinas"],
         "pt-BR": ["Anel de Espinhos"]
@@ -2862,7 +2923,7 @@
         "ja": "remixed:RingOfThorns_Name",
         "ko": "remixed:RingOfThorns_Name",
         "ru": "remixed:RingOfThorns_Name",
-        "de": "remixed:RingOfThorns_Name",
+        "de": "自译",
         "fr": "remixed:RingOfThorns_Name",
         "es": "remixed:RingOfThorns_Name",
         "pt-BR": "remixed:RingOfThorns_Name"
@@ -3249,10 +3310,14 @@
       "en": "Scroll of Wipe Out",
       "category": "物品",
       "tr": {
-        "zh-Hans": ["灭绝卷轴"]
+        "zh-Hans": ["灭绝卷轴"],
+        "de": ["Schriftrolle der Auslöschung"],
+        "fr": ["parchemin d'anéantissement"]
       },
       "from": {
-        "zh-Hans": "自译"
+        "zh-Hans": "自译",
+        "de": "自译",
+        "fr": "自译"
       },
       "replaces": {
         "zh-Hans": ["遗忘卷轴"]
@@ -3340,7 +3405,7 @@
         "ko": ["해골 열쇠"],
         "ru": ["костяной ключ"],
         "de": ["Skelettschlüssel"],
-        "fr": ["clef squelette"],
+        "fr": ["clé squelette"],
         "es": ["llave maestra"],
         "pt-BR": ["chave de crânio"]
       },
@@ -3351,7 +3416,7 @@
         "ko": "shattered:items.artifacts.skeletonkey.name",
         "ru": "shattered:items.artifacts.skeletonkey.name",
         "de": "shattered:items.artifacts.skeletonkey.name",
-        "fr": "shattered:items.artifacts.skeletonkey.name",
+        "fr": "自译",
         "es": "shattered:items.artifacts.skeletonkey.name",
         "pt-BR": "shattered:items.artifacts.skeletonkey.name"
       }
@@ -3507,7 +3572,7 @@
         "ko": ["마법 막대 보관함"],
         "ru": ["чехол для палочек"],
         "de": ["Stabtasche"],
-        "fr": ["Hotte à sceptres"],
+        "fr": ["Hotte à baguettes"],
         "es": ["funda para varita"],
         "pt-BR": ["estojo de varinhas"]
       },
@@ -3518,7 +3583,7 @@
         "ko": "remixed:WandHolster_Name",
         "ru": "remixed:WandHolster_Name",
         "de": "remixed:WandHolster_Name",
-        "fr": "remixed:WandHolster_Name",
+        "fr": "自译",
         "es": "remixed:WandHolster_Name",
         "pt-BR": "remixed:WandHolster_Name"
       }
@@ -6220,7 +6285,7 @@
         "ja": ["床"],
         "ko": ["땅바닥"],
         "ru": ["Пол"],
-        "de": ["Ebene"],
+        "de": ["Boden"],
         "fr": ["Sol"],
         "es": ["Piso"],
         "pt-BR": ["Chão"]
@@ -6231,7 +6296,7 @@
         "ja": "shattered:levels.level.floor_name",
         "ko": "shattered:levels.level.floor_name",
         "ru": "shattered:levels.level.floor_name",
-        "de": "shattered:levels.level.floor_name",
+        "de": "自译",
         "fr": "shattered:levels.level.floor_name",
         "es": "shattered:levels.level.floor_name",
         "pt-BR": "shattered:levels.level.floor_name"

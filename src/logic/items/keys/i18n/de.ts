@@ -11,9 +11,9 @@ export default {
     info: 'Die Einkerbungen dieses goldenen Schlüssels sind klein und verworren. Vielleicht kann er ein Truhenschloss öffnen?',
   },
   IronKey: {
-    fromDepth: 'Schlüssel von Ebene {depth}',
+    fromDepth: 'Eisenschlüssel von Ebene {depth}',
     name: 'Eisenschlüssel',
-    info: 'Der Bart dieses altertümlichen Schlüssels ist deutlich verschlissen. Welches Schloss kann dieser Schlüssel wohl öffnen?',
+    info: 'Die Kerben dieses alten Eisenschlüssels sind stark abgenutzt, und seine Lederschnur ist vom Alter mürbe. Welche Tür er wohl öffnet?',
   },
   SkeletonKey: {
     name: 'Skelettschlüssel',

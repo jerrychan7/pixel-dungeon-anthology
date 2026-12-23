@@ -11,6 +11,14 @@ export default {
   'ScrollHolder.info': ['remixed', 'ScrollHolder_Info'],
   'SeedPouch.name': ['remixed', 'SeedPouch_Name'],
   'SeedPouch.info': ['remixed', 'SeedPouch_Info'],
-  'WandHolster.name': ['remixed', 'WandHolster_Name'],
-  'WandHolster.info': ['remixed', 'WandHolster_Info'],
+  'WandHolster.name': {
+    from: ['remixed', 'WandHolster_Name'],
+    edits: [['sceptr', 'baguett']],
+    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+  },
+  'WandHolster.info': {
+    from: ['remixed', 'WandHolster_Info'],
+    edits: [['%d sceptr', '{size} baguett']],
+    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+  },
 } satisfies TranslationSources<typeof en>;

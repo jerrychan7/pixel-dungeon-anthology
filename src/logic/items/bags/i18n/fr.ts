@@ -19,7 +19,7 @@ export default {
     info: 'Cette petite poche en velours vous permet de stocker toutes vos graines. Très pratique.',
   },
   WandHolster: {
-    name: 'Hotte à sceptres',
-    info: "La fine hotte est faite du cuir d'un animal exotique. Elle vous permettra de porter jusqu'à {size} sceptres.",
+    name: 'Hotte à baguettes',
+    info: "La fine hotte est faite du cuir d'un animal exotique. Elle vous permettra de porter jusqu'à {size} baguettes.",
   },
 } satisfies Translation<typeof en, 'fr'>;

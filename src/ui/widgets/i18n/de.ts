@@ -7,5 +7,15 @@ import type { Translation } from '@shared/i18n';
 export default {
   ItemSlot: {
     empty: 'leer',
+    depth: 'Ebene {depth}',
+    strength: 'Stärke {strength}',
+    strengthTypical: 'Stärke {strength} (typisch)',
+    tooHeavy: 'zu schwer',
+    level: 'Stufe {level}',
+    equipped: 'ausgerüstet',
+    cursed: 'verflucht',
+    unidentified: 'nicht identifiziert',
+    durability: 'Haltbarkeit {green} von {total}',
+    separator: ', ',
   },
 } satisfies Translation<typeof en, 'de'>;

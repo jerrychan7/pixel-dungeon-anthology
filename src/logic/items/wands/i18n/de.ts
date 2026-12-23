@@ -7,14 +7,16 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   Wand: {
-    wood: 'Dieser {wood} Zauberstab fühlt sich warm an. Was wohl passiert wenn man ihn benutzt?',
+    wood: 'Dieser {wood}-Zauberstab fühlt sich warm an. Was wohl passiert, wenn man ihn benutzt?',
     damage:
-      'Wenn dieser Zauberstab im Nahkampf benutzt wird, beträgt der durchschnittliche Schaden {damage} Punkte pro Treffer.',
+      'Wenn dieser Zauberstab im Nahkampf benutzt wird, macht diese Waffe im Durchschnitt {damage} Punkte Schaden pro Treffer.',
     weapon: 'Du kannst diesen Zauberstab als Nahkampfwaffe benutzen.',
     fizzles: 'Dein Zauberstab funkelt nur, seine Ladungen sind wohl verbraucht.',
-    selfTarget: 'Du kannst dich selber nicht als Ziel bestimmen.',
-    prompt: 'Entscheide wohin du schießen möchtest',
-    unknownName: '{wood} Zauberstab',
+    selfTarget: 'Du kannst dich selbst nicht als Ziel bestimmen.',
+    identify: 'Du bist nun vertraut genug mit diesem Gegenstand: {item}.',
+    prompt: 'Wähle die Schussrichtung',
+    broken: '{item} (kaputt)',
+    unknownName: '{wood}-Zauberstab',
     woods: {
       holly: 'Stechpalmen',
       yew: 'Eiben',
@@ -33,10 +35,12 @@ export default {
   WandOfAmok: {
     name: 'Zauberstab des Amoklaufs',
     nothing: 'nichts ist geschehen',
+    info: 'Das violette Licht dieses Zauberstabs lässt das Ziel Amok laufen und zufällig Wesen in seiner Nähe angreifen.',
   },
   WandOfAvalanche: {
     name: 'Zauberstab der Lawine',
-    info: 'Wenn eine Ladung dieses Zauberstabs auf eine Wand trifft (oder ein anderes Hinderniss), entsteht eine Felslawine die allen Kreaturen im Effektbereich Schaden zufügt und betäubt.',
+    killed: 'Du hast dich mit deinem eigenen Zauberstab der Lawine getötet...',
+    info: 'Wenn eine Ladung dieses Zauberstabs auf eine Wand trifft (oder ein anderes Hindernis), entsteht eine Felslawine, die allen Kreaturen im Effektbereich Schaden zufügt und sie betäubt.',
   },
   WandOfBlink: {
     name: 'Zauberstab des Blinzelns',
@@ -48,32 +52,42 @@ export default {
   },
   WandOfFirebolt: {
     name: 'Zauberstab des Feuerballs',
-    info: 'Der Zauberstab entfesselt Stöße magischen Feuers. Er setzt entflammbares Gelände in Brand, und verletzt und verbrennt getroffene Kreaturen.',
+    killed: 'Du hast dich mit deinem eigenen Zauberstab des Feuerballs getötet...',
+    info: 'Der Zauberstab entfesselt Stöße magischen Feuers. Er setzt entflammbares Gelände in Brand, und fügt getroffenen Kreaturen Schaden zu und verbrennt sie.',
   },
   WandOfFlock: {
     baa1: 'Bäh!',
     baa2: 'Bäh?',
     baa3: 'Bäh.',
+    baa4: 'Bäh...',
     name: 'Zauberstab der Herde',
+    info: 'Ein Schnippen mit diesem Zauberstab beschwört eine Herde magischer Schafe, die ein vorübergehendes, unüberwindbares Hindernis bilden.',
     sheep: 'Schaf',
+    sheepInfo:
+      'Das ist ein magisches Schaf. Was ist daran so magisch? Du kannst es nicht töten. Es steht da, bis es auf magische Weise verschwindet, und kaut die ganze Zeit mit leerem Blick wieder.',
   },
   WandOfLightning: {
     name: 'Zauberstab des Blitzschlags',
-    killed: 'Du hast dich mithilfe deines Zauberstab des Blitzschlags selbst getötet...',
+    killed: 'Du hast dich mit deinem eigenen Zauberstab des Blitzschlags getötet...',
+    info: 'Dieser Zauberstab beschwört tödliche Lichtbögen, die mehreren nah beieinander stehenden Wesen Schaden zufügen.',
   },
   WandOfMagicMissile: {
-    selectWand: 'Wähle einen Zauberstab zum verbessern',
+    selectWand: 'Wähle einen Zauberstab zum Verbessern',
     disenchanted:
-      'Du entzauberst deinen Stab des Magischen Projektils und nutzt dessen Essenz um deinen {item} zu verbessern.',
+      'Du hast die Verzauberung deines Zauberstabs der magischen Geschosse gelöst und seine Essenz genutzt, um einen Gegenstand zu verbessern: {item}.',
     name: 'Zauberstab der magischen Geschosse',
-    killed: 'Du hast dich mit deinem eigenen Stab des Magischen Geschosses umgebracht...',
+    killed: 'Du hast dich mit deinem eigenen Zauberstab der magischen Geschosse getötet...',
+    info: 'Dieser Zauberstab verschießt Geschosse aus reiner magischer Energie, die dem getroffenen Wesen mäßigen Schaden zufügen.',
   },
   WandOfPoison: {
     name: 'Zauberstab des Giftes',
     nothing: 'nichts ist geschehen',
+    info: 'Der heimtückische Stoß dieses verdrehten Stücks Holz flößt seinem Ziel ein tödliches Gift ein. Ein vergiftetes Wesen erleidet immer wieder Schaden, bis die Wirkung endet. Die Wirkungsdauer steigt mit der Stufe des Zauberstabs.',
   },
   WandOfReach: {
-    transported: 'Du hast auf magische Weise {item} in deinen Rucksack befördert',
+    transported: 'Auf magische Weise in deinen Rucksack befördert: {item}',
+    name: 'Zauberstab des Greifens',
+    info: 'Mit diesem nützlichen Zauberstab kann man aus der Ferne Gegenstände greifen und mit Gegnern den Platz tauschen. Die von ihm ausgehenden magischen Wellen wirken auf alle Felder auf ihrem Weg: Sie lösen Fallen aus, trampeln hohes Gras nieder, öffnen geschlossene Türen und schließen offene.',
   },
   WandOfRegrowth: {
     name: 'Zauberstab des Wildwuchses',
@@ -83,12 +97,12 @@ export default {
   WandOfSlowness: {
     name: 'Zauberstab der Verlangsamung',
     nothing: 'nichts ist geschehen',
-    info: 'Dieser Stab zwingt eine Kreatur dazu, sich mit der halben Geschwindigkeit zu Bewegen und zu Attackieren, bis der Effekt endet.',
+    info: 'Dieser Stab zwingt eine Kreatur dazu, sich mit der halben Geschwindigkeit zu bewegen und anzugreifen, bis der Effekt endet.',
   },
   WandOfTeleportation: {
     name: 'Zauberstab der Teleportation',
-    teleported: '{name} hat {target} irgedwohin Teleportiert',
+    teleported: '{target} wurde irgendwohin teleportiert ({name})',
     nothing: 'nichts ist geschehen',
-    info: 'Ein Schuss von diesem Stab wird eine Kreatur gegen ihren Willen an einen zufälligen Platz auf dem momentanen Level Teleportieren.',
+    info: 'Ein Schuss dieses Zauberstabs teleportiert eine Kreatur gegen ihren Willen an einen zufälligen Ort auf der aktuellen Ebene.',
   },
 } satisfies Translation<typeof en, 'de'>;

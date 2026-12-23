@@ -7,8 +7,9 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   Weapon: {
-    identify: 'Du kannst dein {item} nun identifizieren. Es handelt sich um {result}.',
+    identify: 'Du kennst diese Waffe ({item}) nun gut genug, um sie zu identifizieren: {result}.',
     incompatible:
       'Die Interaktion mit verschiedenen Arten von Magie hat die Verzauberung von dieser Waffe entfernt!',
+    broken: '{item} (kaputt) :{str}',
   },
 } satisfies Translation<typeof en, 'de'>;

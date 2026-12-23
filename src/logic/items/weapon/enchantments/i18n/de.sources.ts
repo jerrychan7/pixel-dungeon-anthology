@@ -11,7 +11,11 @@ export default {
   'Instability.name': ['shattered', 'items.weapon.enchantments.unstable.name'],
   'Leech.name': ['shattered', 'items.weapon.enchantments.vampiric.name'],
   'Luck.name': ['shattered', 'items.weapon.enchantments.lucky.name'],
-  'Paralysis.name': ['remixed', 'Paralysis_Name_0'],
+  'Paralysis.name': {
+    from: ['remixed', 'Paralysis_Name_0'],
+    edits: [['Lähmender %s', '{item} der Lähmung']],
+    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+  },
   'Poison.name': {
     from: ['shattered', 'items.weapon.enchantments.venomous.name'],
     edits: [['s', 's ']],
@@ -19,4 +23,7 @@ export default {
   },
   'Shock.name': ['shattered', 'items.weapon.enchantments.shocking.name'],
   'Slow.name': ['shattered', 'items.weapon.enchantments.chilling.name'],
+  'Tempering.name': {
+    own: '自译，未经母语者审校',
+  },
 } satisfies TranslationSources<typeof en>;

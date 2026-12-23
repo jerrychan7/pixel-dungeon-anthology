@@ -10,10 +10,14 @@ export default {
     newSuper: 'Neue Super Medaille: {badge}',
     new: 'Neue Medaille: {badge}',
   },
+  GameQueries: {
+    itemGone: 'Der Gegenstand ist weg',
+  },
   Journal: {
     wellOfHealth: 'Brunnen der Gesundheit',
     wellOfAwareness: 'Brunnen der Wahrnehmung',
     wellOfTransmutation: 'Brunnen der Verwandlung',
+    sacrificialFire: 'Opferkammer',
     alchemy: 'Alchemiekessel',
     garden: 'Garten',
     statue: 'belebte Statue',
@@ -23,10 +27,12 @@ export default {
     imp: 'Ehrgeiziger Wicht',
   },
   LevelChange: {
+    welcome: 'Willkommen auf Ebene {depth} von Pixel Dungeon!',
+    welcomeBack: 'Willkommen zurück auf Ebene {depth} von Pixel Dungeon!',
     nightMode: 'Sei vorsichtig, der Dungeon ist nachts noch gefährlicher!',
-    chasm: 'Deine Schritte hallen durch das Dungeon.',
+    chasm: 'Deine Schritte hallen durch den Dungeon.',
     water: 'Du hörst Wasser um dich plätschern.',
-    grass: 'Ein beißender Geruch von Vegetation liegt in der Luft.',
+    grass: 'Der Geruch von Vegetation liegt schwer in der Luft.',
     secrets: 'Die Atmosphäre dieser Ebene deutet auf viele versteckte Geheimnisse hin.',
   },
 } satisfies Translation<typeof en, 'de'>;

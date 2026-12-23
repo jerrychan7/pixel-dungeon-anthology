@@ -6,8 +6,8 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   Plant: {
-    info: 'Wirf diesen Samen an den Ort, wo du dies wachsen lassen willst: {plant}.\n\n{desc}',
-    seedOf: '{plant}/n-Samen',
+    info: 'Wirf diesen Samen an den Ort, wo du diese Pflanze wachsen lassen willst: {plant}.\n\n{desc}',
+    seedOf: '{plant}-Samen',
   },
   Dreamweed: {
     name: 'Traumkraut',
@@ -30,12 +30,12 @@ export default {
   },
   Icecap: {
     name: 'Eiskappe',
-    desc: 'Nach dem Berühren einer Gletscherblume, scheidet sie Pollen aus, die alles in ihrer Nähe einfrieren.',
+    desc: 'Nach dem Berühren einer Eiskappe scheidet sie Pollen aus, die alles in ihrer Nähe einfrieren.',
   },
   Rotberry: {
     name: 'Faulbeere',
     desc: 'Die Beeren dieses Strauchs schmecken wie süßer, süßer Tod.',
-    roar: 'Der Samen entfesselt ein Brüllen das durch den gesamten Dungeon hallt!',
+    roar: 'Der Samen stößt ein Brüllen aus, das durch den gesamten Dungeon hallt!',
   },
   Sorrowmoss: {
     name: 'Trauermoos',
@@ -43,7 +43,7 @@ export default {
   },
   Sungrass: {
     name: 'Sonnengras',
-    desc: 'Der Samen des Sonnengrases ist für seine heilende Eigenschaft bekannt.',
+    desc: 'Sonnengras ist für die heilende Wirkung seines Safts bekannt.',
   },
   SungrassHealth: {
     name: 'Kräuterheilung',

@@ -7,12 +7,12 @@ import type { Translation } from '@shared/i18n';
 export default {
   Char: {
     name: 'ennemi',
-    youMissed: '{enemy} {verb} votre attaque',
-    smbMissed: "{enemy} {verb} l'attaque de {attacker}",
-    outOfParalysis: 'La douleur libère {name} de la paralysie',
-    hit: '{attacker} frappe {defender}',
+    youMissed: '{enemy} a {verb} votre attaque',
+    smbMissed: "{enemy} a {verb} l'attaque ({attacker})",
+    outOfParalysis: '{name} : la douleur dissipe la paralysie',
+    hit: '{attacker} touche {defender}',
     kill: '{name} vous a tué...',
-    defeat: '{attacker} avez vaincu {defender}',
+    defeat: '{attacker} a vaincu {defender}',
     dodged: 'esquivé',
     poisoned: 'empoisonné',
     amok: 'folie furieuse',
@@ -25,5 +25,6 @@ export default {
     crippled: 'ralenti',
     bleeding: 'saignement',
     dizzy: 'étourdi',
+    invisible: 'invisible',
   },
 } satisfies Translation<typeof en, 'fr'>;

@@ -8,9 +8,15 @@ export default {
   'Badges.endorsed': ['shattered', 'badges.endorsed'],
   'Badges.newSuper': ['remixed', 'Badges_Info2'],
   'Badges.new': ['remixed', 'Badges_Info3'],
+  'GameQueries.itemGone': {
+    own: '自译，未经母语者审校',
+  },
   'Journal.wellOfHealth': ['shattered', 'journal.notes$landmark.well_of_health'],
   'Journal.wellOfAwareness': ['shattered', 'journal.notes$landmark.well_of_awareness'],
   'Journal.wellOfTransmutation': ['remixed', 'Journal_WellTransmut'],
+  'Journal.sacrificialFire': {
+    own: '自译，未经母语者审校',
+  },
   'Journal.alchemy': ['remixed', 'Journal_Alchemy'],
   'Journal.garden': ['shattered', 'journal.notes$landmark.garden'],
   'Journal.statue': ['shattered', 'actors.mobs.statue.name'],
@@ -18,9 +24,25 @@ export default {
   'Journal.wandmaker': ['shattered', 'actors.mobs.npcs.wandmaker.name'],
   'Journal.troll': ['shattered', 'actors.mobs.npcs.blacksmith.name'],
   'Journal.imp': ['shattered', 'actors.mobs.npcs.imp.name'],
+  'LevelChange.welcome': {
+    own: '自译，未经母语者审校',
+  },
+  'LevelChange.welcomeBack': {
+    own: '自译，未经母语者审校',
+  },
   'LevelChange.nightMode': ['remixed', 'GameScene_NightMode'],
-  'LevelChange.chasm': ['shattered', 'levels.level$feeling.chasm_desc'],
+  'LevelChange.chasm': {
+    from: ['shattered', 'levels.level$feeling.chasm_desc'],
+    edits: [['as', 'en']],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'LevelChange.water': ['remixed', 'GameScene_Water'],
-  'LevelChange.grass': ['shattered', 'levels.level$feeling.grass_desc'],
+  'LevelChange.grass': {
+    from: ['shattered', 'levels.level$feeling.grass_desc'],
+    edits: [
+      ['Ein beißender Geruch von Vegetation liegt', 'Der Geruch von Vegetation liegt schwer'],
+    ],
+    reason: '按评审意见订正拼写、标点、语法和误译',
+  },
   'LevelChange.secrets': ['shattered', 'levels.level$feeling.secrets_desc'],
 } satisfies TranslationSources<typeof en>;

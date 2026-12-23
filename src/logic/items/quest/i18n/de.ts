@@ -8,7 +8,7 @@ import type { Translation } from '@shared/i18n';
 export default {
   CorpseDust: {
     name: 'Leichenstaub',
-    info: 'Dieser Ball aus Leichenstaub unterscheidet sich äußerlich nicht von einem normalen Staubball. Warum auch immer, weißt du, dass du diesen Ball so schnell wie möglich loswerden solltest.',
+    info: 'Dieser Ball aus Leichenstaub unterscheidet sich äußerlich nicht von einem normalen Staubball. Irgendwie weißt du, dass du diesen Ball so schnell wie möglich loswerden solltest.',
   },
   DarkGold: {
     name: 'Dunkelgold-Erz',
@@ -16,17 +16,21 @@ export default {
   },
   DriedRose: {
     name: 'Vertrocknete Rose',
+    info: 'Die Rose ist längst vertrocknet, hat aber irgendwie noch alle Blütenblätter.',
   },
   DwarfToken: {
     name: 'Zwergenmünze',
-    info: 'Viele Zwerge und einige ihrer größten Kreationen trugen diese kleinen Metallstücke mit unbekanntem Verwendungszweck mit sich. Vielleicht ist das Schmuck, oder eine Art Ausweis? Zwerge sind und bleiben eigenartig.',
+    info: 'Viele Zwerge und manche ihrer größeren Schöpfungen tragen diese kleinen Metallstücke unbekannten Zwecks bei sich. Vielleicht sind sie Schmuck oder eine Art Ausweis. Zwerge sind ein seltsames Volk.',
   },
   PhantomFish: {
+    name: 'Phantomfisch',
     invisible: 'Du siehst, wie deine Hände unsichtbar werden!',
+    info: 'Diesen winzigen durchscheinenden Fisch kann man an der Luft kaum sehen. Im Wasser wird er praktisch unsichtbar.',
   },
   Pickaxe: {
-    noVein: 'Es gibt keine Goldader in der Nähe.',
+    noVein: 'Es gibt keine Dunkelgold-Ader in deiner Nähe.',
     name: 'Spitzhacke',
+    info: 'Ein großes, stabiles Werkzeug zum Zerschlagen von Gestein. Wahrscheinlich lässt es sich auch als Waffe benutzen.',
   },
   RatSkull: {
     name: 'großer Rattenschädel',
