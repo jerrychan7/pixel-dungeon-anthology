@@ -5,14 +5,14 @@ import type { en } from './en';
 
 export default {
   'Ring.identify': {
-    from: ['remixed', 'Armor_Identify'],
+    from: ['remixed', 'Weapon_Identify'],
     edits: [
       [
-        'Anda sudah mengenal %1$s Anda dengan cukup baik untuk mengenalinya. Ini adalah %2$s.',
-        'kamu sudah mengenal {item} milikmu dengan cukup baik untuk mengenalinya. Ini adalah {result}.',
+        'Sekarang Anda sudah cukup kenal %1$s Anda untuk mengenalinya. Ini adalah %2$s.',
+        'kamu kini cukup mengenal {item} milikmu untuk mengidentifikasinya. Ternyata {result}.',
       ],
     ],
-    reason: '称呼统一成 kamu、aku',
+    reason: '来源句子不通顺、重复或漏了意思，用自己的译文',
   },
   'Ring.unequipTitle': { own: '自译，未经母语者审校' },
   'Ring.unequipMessage': { own: '自译，未经母语者审校' },

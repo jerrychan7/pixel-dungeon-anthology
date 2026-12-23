@@ -41,7 +41,11 @@ export default {
     edits: [['terpesona', 'Terpesona']],
     reason: '大小写、标点照英文',
   },
-  'Combo.hit': ['shattered', 'actors.buffs.combo.combo'],
+  'Combo.hit': {
+    from: ['shattered', 'actors.buffs.combo.combo'],
+    edits: [['%d kali kombo', '{count} kali kombo!']],
+    reason: '按英文补感叹号',
+  },
   'Combo.name': {
     from: ['remixed', 'ComboBuff_Name'],
     edits: [],

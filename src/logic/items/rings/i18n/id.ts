@@ -7,7 +7,7 @@ import type { Translation } from '@shared/i18n';
 export default {
   Ring: {
     identify:
-      'sekarang kamu sudah mengenal {item} milikmu dengan cukup baik untuk mengenalinya. Ini adalah {result}.',
+      'kamu kini cukup mengenal {item} milikmu untuk mengidentifikasinya. Ternyata {result}.',
     unequipTitle: 'Lepas satu cincin',
     unequipMessage:
       'Kamu hanya bisa memakai dua cincin sekaligus. Lepaskan salah satu cincin yang kamu pakai.',

@@ -5,7 +5,16 @@ import type { en } from './en';
 
 export default {
   'Boomerang.name': ['shattered', 'items.weapon.missiles.boomerang.name'],
-  'Boomerang.info': ['shattered', 'items.weapon.missiles.boomerang.desc'],
+  'Boomerang.info': {
+    from: ['shattered', 'items.weapon.missiles.boomerang.desc'],
+    edits: [
+      [
+        'Dilempar pada musuh, senjata lengkung kayu yang datar ini akan kembali pada tangan si pelempar.',
+        'Senjata kayu pipih melengkung ini, setelah dilemparkan ke musuh, akan kembali ke tangan pelemparnya.',
+      ],
+    ],
+    reason: '来源句子不通顺、重复或漏了意思，用自己的译文',
+  },
   'CurareDart.name': {
     from: ['remixed', 'CurareDart_Name'],
     edits: [['curare dart', 'anak panah curare']],
@@ -85,8 +94,8 @@ export default {
   },
   'MissileWeapon.held': {
     from: ['remixed', 'MissileWeapon_Info4'],
-    edits: [['Anda memegang %s', 'Kamu memegang {name}']],
-    reason: '称呼统一成 kamu、aku',
+    edits: [['Anda memegang %s dengan siap.', 'Kamu menggenggam {name}, siap dipakai.']],
+    reason: '来源句子不通顺、重复或漏了意思，用自己的译文',
   },
   'Shuriken.name': ['shattered', 'items.weapon.missiles.shuriken.name'],
   'Shuriken.info': {

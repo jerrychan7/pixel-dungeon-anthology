@@ -124,8 +124,8 @@ export default {
   },
   'MeleeWeapon.held': {
     from: ['remixed', 'MissileWeapon_Info4'],
-    edits: [['Anda memegang %s', 'Kamu memegang {name}']],
-    reason: '称呼统一成 kamu、aku',
+    edits: [['Anda memegang %s dengan siap.', 'Kamu menggenggam {name}, siap dipakai.']],
+    reason: '来源句子不通顺、重复或漏了意思，用自己的译文',
   },
   'MeleeWeapon.heldCursed': {
     from: ['remixed', 'MeleeWeapon_Info7b'],
@@ -152,7 +152,16 @@ export default {
     edits: [],
     reason: '英文只差大小写标点时取这一条，译文照抄',
   },
-  'BattleAxe.info': ['remixed', 'BattleAxe_Info'],
+  'BattleAxe.info': {
+    from: ['remixed', 'BattleAxe_Info'],
+    edits: [
+      [
+        'Ujung baja besar dari kapak perang ini memberikan berat yang banyak dari tiap serangan.',
+        'Kepala baja raksasa kapak perang ini membuat setiap ayunannya sangat berbobot.',
+      ],
+    ],
+    reason: '来源句子搭配不通',
+  },
   'Dagger.name': ['shattered', 'items.weapon.melee.dagger.name'],
   'Dagger.info': {
     from: ['remixed', 'Dagger_Info'],
@@ -183,8 +192,13 @@ export default {
   'Longsword.name': ['shattered', 'items.weapon.melee.longsword.name'],
   'Longsword.info': {
     from: ['remixed', 'Longsword_Info'],
-    edits: [['meletakan', 'meletakkan']],
-    reason: '武器说明直译不通或有错字（timah 是锡）',
+    edits: [
+      [
+        'Pedang panjang ini menyebabkan serangan berat dengan meletakan bebannya di tiap sabetan.',
+        'Bilah menjulang ini menimbulkan kerusakan berat karena bobotnya ikut tertumpah dalam setiap tebasan.',
+      ],
+    ],
+    reason: '来源句子搭配不通',
   },
   'Mace.name': {
     from: ['remixed', 'Mace_Name'],

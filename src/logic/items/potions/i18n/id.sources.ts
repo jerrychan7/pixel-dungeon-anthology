@@ -204,11 +204,11 @@ export default {
     from: ['remixed', 'PotionOfMight_Info'],
     edits: [
       [
-        'otot Anda, secara permanen meningkatkan kekuatan Anda sebanyak satu poin dan nyawa',
-        'ototmu, secara permanen meningkatkan kekuatanmu sebanyak satu poin dan HP',
+        'Ramuan kuat ini akan bergerak melalui otot Anda, secara permanen meningkatkan kekuatan Anda sebanyak satu poin dan nyawa sebanyak lima poin.',
+        'Cairan dahsyat ini mengalir ke otot-ototmu, menambah Kekuatan satu poin dan HP lima poin secara permanen.',
       ],
     ],
-    reason: '称呼统一成 kamu、aku；生命值全书统一写 HP',
+    reason: '来源句子不通顺、重复或漏了意思，用自己的译文',
   },
   'PotionOfMight.status': {
     from: ['remixed', 'PotionOfMight_StaApply'],
@@ -244,11 +244,11 @@ export default {
     from: ['shattered', 'items.potions.potionofmindvision.see_none'],
     edits: [
       [
-        'Kau dapat merasakan bahwa kau sendirian di level',
-        'Kamu dapat merasakan bahwa kamu sendirian di lantai',
+        'Kau dapat merasakan bahwa kau sendirian di level ini sekarang.',
+        'Entah bagaimana kamu tahu bahwa saat ini kamu sendirian di lantai ini.',
       ],
     ],
-    reason: '称呼统一成 kamu；地城层叫 lantai，角色和物品的等级叫 level',
+    reason: '来源句子不通顺、重复或漏了意思，用自己的译文',
   },
   'PotionOfParalyticGas.name': {
     from: ['remixed', 'PotionOfParalyticGas_Name'],

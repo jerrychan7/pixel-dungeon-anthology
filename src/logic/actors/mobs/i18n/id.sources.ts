@@ -50,11 +50,11 @@ export default {
     from: ['remixed', 'Bat_Desc'],
     edits: [
       [
-        'nyawa mereka dengan tiap serangan sukses mereka.',
-        'HP mereka setiap serangan yang berhasil.',
+        'Makhluk cepat dan gigih ini adalah penghuni dari gua yang dapat mengalahkan musuh yang lebih besar dengan cara mengisi nyawa mereka dengan tiap serangan sukses mereka.',
+        'Penghuni kubah gua yang lincah dan gigih ini bisa mengalahkan lawan yang jauh lebih besar dengan memulihkan HP setiap kali serangannya berhasil.',
       ],
     ],
-    reason: '生命值全书统一写 HP',
+    reason: '来源句子不通顺、重复或漏了意思，用自己的译文',
   },
   'Brute.name': ['shattered', 'actors.mobs.brute.name'],
   'Brute.desc': {
@@ -218,7 +218,11 @@ export default {
     reason: '占位符和敬语按本项目写法',
   },
   'King.howDare': ['remixed', 'King_Info3'],
-  'Undead.name': ['remixed', 'Undead_Name'],
+  'Undead.name': {
+    from: ['remixed', 'Undead_Name'],
+    edits: [['mayat hidup kurcaci', 'kurcaci mayat hidup']],
+    reason: '和说明、国王别名的词序一致',
+  },
   'Undead.defenseVerb': {
     from: ['shattered', 'actors.mobs.npcs.blacksmith.def_verb'],
     edits: [['ketahan', 'menahan']],
@@ -264,12 +268,9 @@ export default {
   'Monk.disarm': {
     from: ['remixed', 'Monk_Disarm'],
     edits: [
-      [
-        '%1$s telah menjatuhkan %2$s dari tangan Anda!',
-        '{name} telah menjatuhkan {weapon} dari tanganmu!',
-      ],
+      ['%1$s telah menjatuhkan %2$s dari tangan Anda!', '{name} menepis {weapon} dari tanganmu!'],
     ],
-    reason: '称呼统一成 kamu、aku',
+    reason: '来源句子不通顺、重复或漏了意思，用自己的译文',
   },
   'Piranha.name': ['shattered', 'actors.mobs.piranha.name'],
   'Piranha.desc': {
@@ -437,8 +438,13 @@ export default {
   },
   'Thief.carries': {
     from: ['remixed', 'Thief_Carries'],
-    edits: [['%1$s sedang membawa _%2$s_.', '{name} sedang membawa _{item}_.']],
-    reason: '大小写、标点照英文',
+    edits: [
+      [
+        '%1$s sedang membawa _%2$s_. Dicuri pastinya.',
+        '{name} membawa _{item}_. Jelas hasil curian.',
+      ],
+    ],
+    reason: '来源句子不通顺、重复或漏了意思，用自己的译文',
   },
   'Warlock.name': ['shattered', 'actors.mobs.warlock.name'],
   'Warlock.desc': {

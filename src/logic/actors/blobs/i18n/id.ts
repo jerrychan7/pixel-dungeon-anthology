@@ -28,7 +28,7 @@ export default {
     name: 'Ditandai untuk dipersembahkan',
   },
   ToxicGas: {
-    tileDesc: 'Awan racun kehijauan berterbangan di sini.',
+    tileDesc: 'Awan gas beracun kehijauan berputar-putar di sini.',
     died: 'Kamu mati karena gas beracun..',
   },
   WaterOfAwareness: {

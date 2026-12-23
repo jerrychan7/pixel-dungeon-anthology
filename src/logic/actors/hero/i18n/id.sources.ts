@@ -37,7 +37,11 @@ export default {
     ],
     reason: '来源写的是它自己的游戏名',
   },
-  'Hero.somethingElse': ['remixed', 'Hero_SomethingElse'],
+  'Hero.somethingElse': {
+    from: ['remixed', 'Hero_SomethingElse'],
+    edits: [['lagi', 'yang lain']],
+    reason: '来源句子不通顺、重复或漏了意思，用自己的译文',
+  },
   'Hero.lockedChest': {
     from: ['remixed', 'Hero_LockedChest'],
     edits: [['anda', 'kamu']],
@@ -139,7 +143,11 @@ export default {
     ],
     reason: '法杖统一叫 tongkat',
   },
-  'HeroClass.magePerk2': ['remixed', 'HeroClass_MagPerks_1'],
+  'HeroClass.magePerk2': {
+    from: ['remixed', 'HeroClass_MagPerks_1'],
+    edits: [['mereka lebih', 'lebih']],
+    reason: '来源句子不通顺、重复或漏了意思，用自己的译文',
+  },
   'HeroClass.magePerk3': {
     from: ['remixed', 'HeroClass_MagPerks_2'],
     edits: [

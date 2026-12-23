@@ -5,14 +5,14 @@ import type { en } from './en';
 
 export default {
   'Weapon.identify': {
-    from: ['remixed', 'Armor_Identify'],
+    from: ['remixed', 'Weapon_Identify'],
     edits: [
       [
-        'sekarang Anda sudah mengenal %1$s Anda dengan cukup baik untuk mengenalinya. Ini adalah %2$s.',
-        'Sekarang kamu sudah mengenal {item} milikmu dengan cukup baik untuk mengenalinya. Ini adalah {result}.',
+        'Sekarang Anda sudah cukup kenal %1$s Anda untuk mengenalinya. Ini adalah %2$s.',
+        'Kamu kini cukup mengenal {item} milikmu untuk mengidentifikasinya. Ternyata {result}.',
       ],
     ],
-    reason: '称呼统一成 kamu、aku',
+    reason: '来源句子不通顺、重复或漏了意思，用自己的译文',
   },
   'Weapon.incompatible': {
     from: ['shattered', 'items.weapon.weapon.incompatible'],

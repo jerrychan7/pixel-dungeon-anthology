@@ -206,7 +206,16 @@ export default {
     reason: '梯子和楼梯区分开',
   },
   'CavesLevel.highGrassDesc': ['shattered', 'levels.caveslevel.high_grass_desc'],
-  'CavesLevel.wallDecoDesc': ['shattered', 'levels.caveslevel.wall_deco_desc'],
+  'CavesLevel.wallDecoDesc': {
+    from: ['shattered', 'levels.caveslevel.wall_deco_desc'],
+    edits: [
+      [
+        'Lapisan sejenis bijih bahan tambang terlihat di tembok. Emas?',
+        'Urat bijih tampak di dinding. Emaskah itu?',
+      ],
+    ],
+    reason: '来源句子不通顺、重复或漏了意思，用自己的译文',
+  },
   'CavesLevel.bookshelfDesc': ['shattered', 'levels.caveslevel.bookshelf_desc'],
   'CavesBossLevel.grassName': ['shattered', 'levels.caveslevel.grass_name'],
   'CavesBossLevel.highGrassName': ['shattered', 'levels.caveslevel.high_grass_name'],
@@ -226,7 +235,16 @@ export default {
     reason: '梯子和楼梯区分开',
   },
   'CavesBossLevel.highGrassDesc': ['shattered', 'levels.caveslevel.high_grass_desc'],
-  'CavesBossLevel.wallDecoDesc': ['shattered', 'levels.caveslevel.wall_deco_desc'],
+  'CavesBossLevel.wallDecoDesc': {
+    from: ['shattered', 'levels.caveslevel.wall_deco_desc'],
+    edits: [
+      [
+        'Lapisan sejenis bijih bahan tambang terlihat di tembok. Emas?',
+        'Urat bijih tampak di dinding. Emaskah itu?',
+      ],
+    ],
+    reason: '来源句子不通顺、重复或漏了意思，用自己的译文',
+  },
   'CityLevel.waterName': ['shattered', 'levels.citylevel.water_name'],
   'CityLevel.highGrassName': {
     from: ['remixed', 'City_TileHighGrass'],

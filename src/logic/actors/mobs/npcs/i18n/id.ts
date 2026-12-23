@@ -19,7 +19,7 @@ export default {
     gold2: 'Bijih emas gelap. 15 buah. Serius, sesusah itukah?',
     blood2: 'Sudah kubilang aku butuh darah kelelawar di beliung itu. Cepat!',
     completed: 'Oh, kau sudah kembali... Lebih baik terlambat daripada tidak sama sekali.',
-    getLost: 'Aku sibuk. Enyahlah!',
+    getLost: 'Aku sibuk. Pergilah!',
     looksBetter: '{item} milikmu jelas tampak lebih bagus sekarang',
     differentItems: 'Pilih 2 barang yang berbeda, bukan barang yang sama dua kali!',
     sameType: 'Pilih 2 barang yang sejenis!',

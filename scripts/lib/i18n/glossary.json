@@ -1837,7 +1837,7 @@
         "fr": ["armure de plates"],
         "es": ["armadura laminada"],
         "pt-BR": ["armadura de placa"],
-        "id": ["lempeng zirah"],
+        "id": ["zirah pelat"],
         "ms": ["zirah plat"]
       }
     },
@@ -3831,7 +3831,7 @@
         "fr": ["mort-vivant nain"],
         "es": ["enano no-muerto"],
         "pt-BR": ["anão morto-vivo"],
-        "id": ["mayat hidup kurcaci"],
+        "id": ["kurcaci mayat hidup"],
         "ms": ["orang kerdil hidup semula"]
       }
     },

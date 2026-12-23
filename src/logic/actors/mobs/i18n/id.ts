@@ -38,7 +38,7 @@ export default {
   Bat: {
     name: 'kelelawar vampir',
     defenseVerb: 'menghindar',
-    desc: 'Makhluk cepat dan gigih ini adalah penghuni dari gua yang dapat mengalahkan musuh yang lebih besar dengan cara mengisi HP mereka setiap serangan yang berhasil.',
+    desc: 'Penghuni kubah gua yang lincah dan gigih ini bisa mengalahkan lawan yang jauh lebih besar dengan memulihkan HP setiap kali serangannya berhasil.',
   },
   Brute: {
     name: 'gnoll brutal',
@@ -104,7 +104,7 @@ export default {
     howDare: 'Beraninya kau!',
   },
   Undead: {
-    name: 'mayat hidup kurcaci',
+    name: 'kurcaci mayat hidup',
     defenseVerb: 'menahan',
     desc: 'Kurcaci mayat hidup ini, yang dibangkitkan oleh kehendak Raja Kurcaci, dulunya para pembesar istananya. Mereka tampak seperti kerangka dengan jenggot dan kumis yang luar biasa lebat.',
   },
@@ -116,7 +116,7 @@ export default {
     name: 'biksu kurcaci',
     defenseVerb: 'menangkis',
     desc: 'Para biksu ini adalah orang fanatik yang mengabdikan diri untuk menjaga rahasia kota mereka dari semua orang asing. Mereka tidak memakai zirah atau senjata, hanya mengandalkan seni bertarung tangan kosong.',
-    disarm: '{name} telah menjatuhkan {weapon} dari tanganmu!',
+    disarm: '{name} menepis {weapon} dari tanganmu!',
   },
   Piranha: {
     name: 'piranha raksasa',
@@ -176,7 +176,7 @@ export default {
     name: 'pencuri gila',
     desc: 'Lantai-lantai dungeon yang lebih dalam selalu menjadi tempat persembunyian berbagai penjahat. Tidak semuanya mampu tetap waras selama begitu lama jauh dari cahaya matahari. Sudah lama para pencuri dan bandit gila ini lupa siapa diri mereka dan mengapa mereka mencuri.',
     stole: '{name} mencuri {item} darimu!',
-    carries: '\n\n{name} sedang membawa _{item}_. Dicuri pastinya.',
+    carries: '\n\n{name} membawa _{item}_. Jelas hasil curian.',
   },
   Warlock: {
     name: 'penyihir kurcaci',

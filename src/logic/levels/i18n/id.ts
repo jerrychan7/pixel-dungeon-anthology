@@ -80,7 +80,7 @@ export default {
     entranceDesc: 'Tangga panjat mengarah ke lantai di atas.',
     exitDesc: 'Tangga panjat mengarah ke lantai di bawah.',
     highGrassDesc: 'Jamur besar menghalangi pandangan.',
-    wallDecoDesc: 'Lapisan sejenis bijih bahan tambang terlihat di tembok. Emas?',
+    wallDecoDesc: 'Urat bijih tampak di dinding. Emaskah itu?',
     bookshelfDesc: 'Siapa yang butuh rak buku di dalam gua?',
   },
   CavesBossLevel: {
@@ -90,7 +90,7 @@ export default {
     entranceDesc: 'Tangga panjat mengarah ke lantai di atas.',
     exitDesc: 'Tangga panjat mengarah ke lantai di bawah.',
     highGrassDesc: 'Jamur besar menghalangi pandangan.',
-    wallDecoDesc: 'Lapisan sejenis bijih bahan tambang terlihat di tembok. Emas?',
+    wallDecoDesc: 'Urat bijih tampak di dinding. Emaskah itu?',
   },
   CityLevel: {
     waterName: 'Air berwarna yang mencurigakan',

@@ -25,7 +25,11 @@ export default {
   'SacrificialFire.reward': { own: '自译，未经母语者审校' },
   'SacrificialFire.tileDesc': { own: '自译，未经母语者审校' },
   'Marked.name': { own: '自译，未经母语者审校' },
-  'ToxicGas.tileDesc': ['shattered', 'actors.blobs.toxicgas.desc'],
+  'ToxicGas.tileDesc': {
+    from: ['remixed', 'ToxicGas_Info'],
+    edits: [['beracun', 'gas beracun']],
+    reason: '来源句子不通顺、重复或漏了意思，用自己的译文',
+  },
   'ToxicGas.died': {
     from: ['shattered', 'actors.blobs.toxicgas.ondeath'],
     edits: [['beracun...', 'beracun..']],

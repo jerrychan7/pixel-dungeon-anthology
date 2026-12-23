@@ -20,7 +20,7 @@ export default {
     owner:
       'Makam kuno ini mungkin berisi sesuatu yang berguna, tetapi pemiliknya pasti akan keberatan jika diperiksa.',
     remains:
-      'Semua itu adalah peninggalan dari salah satu pendahulumu. Tidak ada salahnya mengecek mungkin ada sesuatu yang berguna.',
+      'Hanya ini yang tersisa dari salah satu pendahulumu. Mungkin ada barang berharga yang layak diperiksa.',
     needKey:
       'Kamu tidak akan tahu isinya sampai membukanya! Tetapi untuk membukanya kamu perlu kunci emas.',
     mobStatus: '{status}.',

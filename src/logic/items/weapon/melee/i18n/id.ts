@@ -32,14 +32,14 @@ export default {
     encumbered:
       '\n\nKarena Kekuatanmu kurang, akurasi dan kecepatan seranganmu dengan {name} ini berkurang.',
     strong: '\n\nKarena Kekuatanmu berlebih, kerusakan seranganmu dengan {name} ini bertambah.',
-    held: '\n\nKamu memegang {name} dengan siap.',
+    held: '\n\nKamu menggenggam {name}, siap dipakai.',
     heldCursed:
       '\n\nKamu menggenggam {name}, siap dipakai, dan karena terkutuk, kamu tidak berdaya melepaskannya.',
     lurking: '\n\nKamu bisa merasakan sihir jahat bersembunyi di dalam {name}.',
   },
   BattleAxe: {
     name: 'kapak perang',
-    info: 'Ujung baja besar dari kapak perang ini memberikan berat yang banyak dari tiap serangan.',
+    info: 'Kepala baja raksasa kapak perang ini membuat setiap ayunannya sangat berbobot.',
   },
   Dagger: {
     name: 'belati',
@@ -55,7 +55,7 @@ export default {
   },
   Longsword: {
     name: 'pedang panjang',
-    info: 'Pedang panjang ini menyebabkan serangan berat dengan meletakkan bebannya di tiap sabetan.',
+    info: 'Bilah menjulang ini menimbulkan kerusakan berat karena bobotnya ikut tertumpah dalam setiap tebasan.',
   },
   Mace: {
     name: 'gada',

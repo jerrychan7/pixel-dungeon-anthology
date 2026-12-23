@@ -32,7 +32,7 @@ export default {
     nightMode: 'Berhati-hatilah, dungeon lebih berbahaya lagi di malam hari!',
     chasm: 'Langkah kakimu bergema di seluruh dungeon.',
     water: 'Kamu mendengar percikan air di sekitarmu.',
-    grass: 'Bau tanam-tanaman sangat menyengat di udara.',
+    grass: 'Aroma tumbuhan terasa pekat di udara.',
     secrets: 'Suasananya mengisyaratkan bahwa lantai ini menyimpan banyak rahasia.',
   },
 } satisfies Translation<typeof en, 'id'>;

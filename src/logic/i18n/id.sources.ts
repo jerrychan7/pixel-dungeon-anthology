@@ -98,7 +98,11 @@ export default {
     ],
     reason: '称呼统一成 kamu、aku',
   },
-  'LevelChange.grass': ['shattered', 'levels.level$feeling.grass_desc'],
+  'LevelChange.grass': {
+    from: ['remixed', 'GameScene_Grass'],
+    edits: [['Bau dari tumbuhan tebal', 'Aroma tumbuhan terasa pekat']],
+    reason: '来源句子不通顺、重复或漏了意思，用自己的译文',
+  },
   'LevelChange.secrets': {
     from: ['remixed', 'GameScene_Secrets'],
     edits: [

@@ -7,22 +7,19 @@ export default {
   'Armor.equipCursed': {
     from: ['remixed', 'Armor_EquipCursed'],
     edits: [
-      [
-        '%s anda mengencangkan dirinya di sekeliling anda',
-        '{item} milikmu mengencangkan dirinya di sekelilingmu',
-      ],
+      ['%s anda mengencangkan dirinya di sekeliling anda', '{item} milikmu mencengkeram tubuhmu'],
     ],
-    reason: '称呼统一成 kamu、aku',
+    reason: '来源句子不通顺、重复或漏了意思，用自己的译文',
   },
   'Armor.identify': {
-    from: ['remixed', 'Armor_Identify'],
+    from: ['remixed', 'Weapon_Identify'],
     edits: [
       [
-        'Anda sudah mengenal %1$s Anda dengan cukup baik untuk mengenalinya. Ini adalah %2$s.',
-        'kamu sudah mengenal {item} milikmu dengan cukup baik untuk mengenalinya. Ini adalah {result}.',
+        'Sekarang Anda sudah cukup kenal %1$s Anda untuk mengenalinya. Ini adalah %2$s.',
+        'kamu kini cukup mengenal {item} milikmu untuk mengidentifikasinya. Ternyata {result}.',
       ],
     ],
-    reason: '称呼统一成 kamu、aku',
+    reason: '来源句子不通顺、重复或漏了意思，用自己的译文',
   },
   'Armor.broken': { own: '自译，未经母语者审校' },
   'Armor.incompatible': {
@@ -189,14 +186,19 @@ export default {
     reason: '英文只差大小写标点时取这一条，译文照抄',
   },
   'MailArmor.info': {
-    from: ['shattered', 'items.armor.mailarmor.desc'],
-    edits: [['armor', 'zirah']],
-    reason: '护甲统一叫 zirah',
+    from: ['remixed', 'MailArmor_Desc'],
+    edits: [
+      [
+        'Sambungan logam-logam yang terkait sebagai zirah yang kuat dan fleksibel.',
+        'Cincin-cincin logam yang saling terkait membentuk zirah yang tangguh tetapi lentur.',
+      ],
+    ],
+    reason: '来源句子不通顺、重复或漏了意思，用自己的译文',
   },
   'PlateArmor.name': {
-    from: ['remixed', 'town_deco_armorstand_plate_name'],
-    edits: [],
-    reason: '英文只差大小写标点时取这一条，译文照抄',
+    from: ['remixed', 'PlateArmor_Name'],
+    edits: [['Lempeng zirah', 'zirah pelat']],
+    reason: '来源条目是盔甲架装饰名，词序按护甲',
   },
   'PlateArmor.info': {
     from: ['remixed', 'PlateArmor_Desc'],

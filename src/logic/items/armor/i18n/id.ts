@@ -6,9 +6,9 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   Armor: {
-    equipCursed: '{item} milikmu mengencangkan dirinya di sekelilingmu dengan menyakitkan',
+    equipCursed: '{item} milikmu mencengkeram tubuhmu dengan menyakitkan',
     identify:
-      'sekarang kamu sudah mengenal {item} milikmu dengan cukup baik untuk mengenalinya. Ini adalah {result}.',
+      'kamu kini cukup mengenal {item} milikmu untuk mengidentifikasinya. Ternyata {result}.',
     broken: '{item} rusak :{str}',
     incompatible: 'Interaksi antara jenis sihir yang berbeda telah menghapus glyph pada zirah ini!',
     enchanted: 'Ini telah disihir.',
@@ -51,10 +51,10 @@ export default {
   },
   MailArmor: {
     name: 'zirah rantai',
-    info: 'Logam-logam saling terhubung menciptakan zirah yang cukup kuat dan fleksibel.',
+    info: 'Cincin-cincin logam yang saling terkait membentuk zirah yang tangguh tetapi lentur.',
   },
   PlateArmor: {
-    name: 'lempeng zirah',
+    name: 'zirah pelat',
     info: 'Lempengan logam yang sangat besar disatukan menjadi zirah yang memberi perlindungan tak tertandingi bagi petualang yang cukup kuat menahan beratnya.',
   },
   RogueArmor: {

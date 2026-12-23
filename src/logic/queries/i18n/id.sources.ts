@@ -58,7 +58,16 @@ export default {
     ],
     reason: '短句改顺',
   },
-  'describeCell.remains': ['shattered', 'items.heap.remains_desc'],
+  'describeCell.remains': {
+    from: ['remixed', 'WndInfoItem_Remains'],
+    edits: [
+      [
+        'Inilah yang tersisa dari salah satu pendahulu Anda. Mungkin layak diperiksa untuk barang berharga.',
+        'Hanya ini yang tersisa dari salah satu pendahulumu. Mungkin ada barang berharga yang layak diperiksa.',
+      ],
+    ],
+    reason: '来源句子不通顺、重复或漏了意思，用自己的译文',
+  },
   'describeCell.needKey': {
     from: ['shattered', 'items.heap.locked_chest_desc'],
     edits: [

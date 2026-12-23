@@ -32,7 +32,7 @@ export default {
     name: 'Gulungan Identifikasi',
     title: 'Pilih barang untuk diidentifikasi',
     itIs: 'Ini adalah {item}',
-    info: 'Secara permanen mengungkapkan semua rahasia dari satu item.',
+    info: 'Mengungkap semua rahasia sebuah barang secara permanen.',
   },
   ScrollOfLullaby: {
     name: 'Gulungan Nina Bobo',

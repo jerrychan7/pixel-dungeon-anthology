@@ -61,11 +61,7 @@ export default {
     edits: [['Anda telah', 'kau sudah']],
     reason: '称呼统一成 kamu、aku',
   },
-  'Blacksmith.getLost': {
-    from: ['shattered', 'actors.mobs.npcs.blacksmith.get_lost'],
-    edits: [['Pergilah!', 'Enyahlah!']],
-    reason: '铁匠台词里有错字（Biji、kalelawar、kapakku）和没译的 Chop chop',
-  },
+  'Blacksmith.getLost': ['shattered', 'actors.mobs.npcs.blacksmith.get_lost'],
   'Blacksmith.looksBetter': {
     from: ['remixed', 'Blacksmith_LooksBetter'],
     edits: [['Anda 1%s lebih terlihat membaik', '{item} milikmu jelas tampak lebih bagus']],

@@ -61,14 +61,14 @@ export default {
   PotionOfMight: {
     name: 'Ramuan Kehebatan',
     apply: 'Kekuatan baru mengalir deras di tubuhmu.',
-    desc: 'Ramuan kuat ini akan bergerak melalui ototmu, secara permanen meningkatkan kekuatanmu sebanyak satu poin dan HP sebanyak lima poin.',
+    desc: 'Cairan dahsyat ini mengalir ke otot-ototmu, menambah Kekuatan satu poin dan HP lima poin secara permanen.',
     status: '+1 Kekuatan, +5 HP',
   },
   PotionOfMindVision: {
     name: 'Ramuan Penglihatan Pikiran',
     desc: 'Setelah meminumnya, pikiranmu selaras dengan jejak batin makhluk di kejauhan, sehingga kamu bisa merasakan kehadiran makhluk hidup di balik dinding. Ramuan ini juga membuatmu bisa melihat menembus dinding dan pintu di dekatmu.',
     others: 'Entah bagaimana kamu bisa merasakan kehadiran pikiran makhluk lain!',
-    alone: 'Kamu dapat merasakan bahwa kamu sendirian di lantai ini sekarang.',
+    alone: 'Entah bagaimana kamu tahu bahwa saat ini kamu sendirian di lantai ini.',
   },
   PotionOfParalyticGas: {
     name: 'Ramuan Gas Pelumpuh',

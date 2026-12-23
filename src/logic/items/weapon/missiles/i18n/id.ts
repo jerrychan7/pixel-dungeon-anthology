@@ -7,7 +7,7 @@ import type { Translation } from '@shared/i18n';
 export default {
   Boomerang: {
     name: 'bumerang',
-    info: 'Dilempar pada musuh, senjata lengkung kayu yang datar ini akan kembali pada tangan si pelempar.',
+    info: 'Senjata kayu pipih melengkung ini, setelah dilemparkan ke musuh, akan kembali ke tangan pelemparnya.',
   },
   CurareDart: {
     name: 'anak panah curare',
@@ -34,7 +34,7 @@ export default {
     encumbered:
       'Karena Kekuatanmu kurang, akurasi dan kecepatan seranganmu dengan {name} ini berkurang.',
     strong: 'Karena Kekuatanmu berlebih, kerusakan seranganmu dengan {name} ini bertambah.',
-    held: '\n\nKamu memegang {name} dengan siap.',
+    held: '\n\nKamu menggenggam {name}, siap dipakai.',
   },
   Shuriken: {
     name: 'shuriken',

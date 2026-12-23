@@ -27,7 +27,7 @@ export default {
     name: 'Terpesona',
   },
   Combo: {
-    hit: '{count} kali kombo',
+    hit: '{count} kali kombo!',
     name: 'Kombo',
   },
   Cripple: {

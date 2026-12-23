@@ -82,7 +82,16 @@ export default {
     reason: 'item 改 barang，卷轴句子改顺',
   },
   'ScrollOfIdentify.itIs': ['remixed', 'ScrollOfIdentify_Info1'],
-  'ScrollOfIdentify.info': ['remixed', 'ScrollOfIdentify_Info'],
+  'ScrollOfIdentify.info': {
+    from: ['remixed', 'ScrollOfIdentify_Info'],
+    edits: [
+      [
+        'Secara permanen mengungkapkan semua rahasia dari satu item.',
+        'Mengungkap semua rahasia sebuah barang secara permanen.',
+      ],
+    ],
+    reason: '来源句子不通顺、重复或漏了意思，用自己的译文',
+  },
   'ScrollOfLullaby.name': {
     from: ['remixed', 'ScrollOfLullaby_Name'],
     edits: [],
