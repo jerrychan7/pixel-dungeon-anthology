@@ -736,5 +736,89 @@
     "key": "WndSettings_ZoomDef",
     "lang": "pt-BR",
     "reason": "没翻完，Default 仍是英文"
+  },
+  {
+    "repo": "remixed",
+    "key": "Wand_Wood",
+    "lang": "ko",
+    "reason": "「摸着温暖」译成「看起来很旧」"
+  },
+  {
+    "repo": "remixed",
+    "key": "KindOfWeapon_EquipCursed",
+    "lang": "ko",
+    "reason": "「手不由自主握紧」译成「涌来强烈的感觉」"
+  },
+  {
+    "repo": "shattered",
+    "key": "actors.buffs.burning.burnsup",
+    "lang": "ko",
+    "reason": "「烧毁」译成「着火」"
+  },
+  {
+    "repo": "shattered",
+    "key": "items.potions.potionofmindvision.desc",
+    "lang": "ko",
+    "reason": "「远处的生物」译成「附近的生物」"
+  },
+  {
+    "repo": "shattered",
+    "key": "items.potions.potionofmindvision.desc",
+    "lang": "ru",
+    "reason": "漏了「远处」"
+  },
+  {
+    "repo": "shattered",
+    "key": "items.potions.potionofmindvision.desc",
+    "lang": "fr",
+    "reason": "漏了「远处」"
+  },
+  {
+    "repo": "remixed",
+    "key": "Mob_Died",
+    "lang": "ja",
+    "reason": "漏了「在远处」"
+  },
+  {
+    "repo": "remixed",
+    "key": "Bat_Desc",
+    "lang": "es",
+    "reason": "「每次命中」译成「每次连续命中」"
+  },
+  {
+    "repo": "remixed",
+    "key": "HeroSubClass_DescBatM",
+    "lang": "es",
+    "reason": "「每次命中」译成「每次连续命中」"
+  },
+  {
+    "repo": "remixed",
+    "key": "DM300_Desc",
+    "lang": "de",
+    "reason": "eventually 译成「可能」"
+  },
+  {
+    "repo": "remixed",
+    "key": "DM300_Desc",
+    "lang": "pt-BR",
+    "reason": "eventually 译成「偶尔」"
+  },
+  {
+    "repo": "shattered",
+    "key": "items.weapon.enchantments.eldritch.name",
+    "lang": "de",
+    "reason": "Eldritch 没翻"
+  },
+  {
+    "repo": "remixed",
+    "key": "PotionOfMight_StaApply",
+    "lang": "pt-BR",
+    "reason": "str、ht 没翻"
+  },
+  {
+    "repo": "remixed",
+    "key": "PotionOfStrength_StaApply",
+    "lang": "pt-BR",
+    "reason": "str 没翻"
   }
 ]
