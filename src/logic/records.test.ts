@@ -9,6 +9,8 @@ import { Dungeon } from '@logic/Dungeon';
 import { DungeonSaves } from '@logic/DungeonSaves';
 import { GamesInProgress } from '@logic/GamesInProgress';
 import { Gold } from '@logic/items/Gold';
+import { Ring } from '@logic/items/rings/Ring';
+import { RingOfAccuracy } from '@logic/items/rings/RingOfAccuracy';
 import { Dagger } from '@logic/items/weapon/melee/Dagger';
 import { Journal, JournalFeature, JournalRecord } from '@logic/Journal';
 import { files } from '@logic/outside';
@@ -20,7 +22,7 @@ import { registerStored } from '@logic/testing/register-stored';
 import { pick, useRolls } from '@logic/testing/rolls';
 import { present } from '@shared/at';
 import { NotRegisteredError } from '@shared/NotRegisteredError';
-import { beforeEach, describe, expect, test, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
 let world: ItemWorld;
 beforeEach(() => {
@@ -28,6 +30,9 @@ beforeEach(() => {
   registerAll();
   registerStored(storedClasses());
   Journal.reset();
+});
+afterEach(() => {
+  vi.restoreAllMocks();
 });
 
 describe('日志', () => {
@@ -138,6 +143,56 @@ describe('遗骨', () => {
     ]);
     expect(Bones.get()).toBeNull();
     expect(files.read('bones.dat')).toBeNull();
+  });
+
+  // 宝石每局重新分配，遗骨里的戒指要换成这一局的样子。
+  test('遗骨里的戒指按这一局重新取外观', () => {
+    world.hero.belongings.ring1 = new RingOfAccuracy();
+    Dungeon.depth = 4;
+    useRolls(world.view, [pick(2, 4)]);
+    Bones.leave();
+    const syncGem = vi.spyOn(Ring.prototype, 'syncGem');
+    const found = present(Bones.get(), '遗骨');
+    expect(found).toBeInstanceOf(RingOfAccuracy);
+    // 恢复时构造函数调用一次，取出时再调用一次。
+    expect(syncGem.mock.contexts.filter((ring) => ring === found)).toHaveLength(2);
+  });
+
+  test('那一格空着时给的金币在 1 到身上金币数之间', () => {
+    Dungeon.gold = 100;
+    useRolls(world.view, [pick(2, 4), pick(0, 100)]);
+    Bones.leave();
+    expect(present(Bones.get(), '遗骨').quantity()).toBe(1);
+    useRolls(world.view, [pick(2, 4), pick(99, 100)]);
+    Bones.leave();
+    Dungeon.hero = new Hero();
+    expect(present(Bones.get(), '遗骨').quantity()).toBe(100);
+    Dungeon.gold = 1;
+    const rolls = useRolls(world.view, [pick(2, 4), 0.5]);
+    Bones.leave();
+    expect(rolls.rest()).toEqual([]);
+  });
+
+  test('读过一次以后又留下遗骨，取到的是新的那份', () => {
+    world.hero.belongings.weapon = new Dagger();
+    Dungeon.depth = 4;
+    useRolls(world.view, [pick(0, 4)]);
+    Bones.leave();
+    Dungeon.depth = 3;
+    expect(Bones.get()).toBeNull();
+    Dungeon.depth = 5;
+    useRolls(world.view, [pick(0, 4)]);
+    Bones.leave();
+    expect(Bones.get()).toBeInstanceOf(Dagger);
+  });
+
+  test('第 1 层取走以后，同一层再取也没有了', () => {
+    world.hero.belongings.weapon = new Dagger();
+    Dungeon.depth = 1;
+    useRolls(world.view, [pick(0, 4)]);
+    Bones.leave();
+    expect(Bones.get()).toBeInstanceOf(Dagger);
+    expect(Bones.get()).toBeNull();
   });
 
   test('那一格空着时给金币，没有金币给 1 个且不再取随机数', () => {

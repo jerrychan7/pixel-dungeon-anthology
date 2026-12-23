@@ -2,7 +2,7 @@
 
 import type { RegularLevel } from '@logic/levels/RegularLevel';
 import type { SmallScene } from '@logic/testing/small-level';
-import { beforeEach, describe, expect, test } from 'vitest';
+import { beforeEach, describe, expect, test, vi } from 'vitest';
 import { CharSprite } from '@logic/actors/CharSprite';
 import { CursePersonification } from '@logic/actors/mobs/CursePersonification';
 import { FetidRat } from '@logic/actors/mobs/FetidRat';
@@ -12,6 +12,8 @@ import { Ghost, GhostQuest } from '@logic/actors/mobs/npcs/Ghost';
 import { Imp, ImpQuest } from '@logic/actors/mobs/npcs/Imp';
 import { Dungeon } from '@logic/Dungeon';
 import { Food } from '@logic/items/food/Food';
+import { Generator } from '@logic/items/Generator';
+import { RingOfHaggler } from '@logic/items/rings/RingOfHaggler';
 import { DriedRose } from '@logic/items/quest/DriedRose';
 import { DwarfToken } from '@logic/items/quest/DwarfToken';
 import { RatSkull } from '@logic/items/quest/RatSkull';
@@ -26,6 +28,7 @@ import { present } from '@shared/at';
 let scene: SmallScene;
 
 beforeEach(() => {
+  vi.restoreAllMocks();
   scene = setMobScene();
   Journal.reset();
   scene.hero.live();
@@ -97,6 +100,22 @@ describe('幽灵', () => {
     expect(saved().getInt('depth')).toBe(4);
     expect(GhostQuest.weapon?.isIdentified()).toBe(true);
     expect(GhostQuest.armor).not.toBeNull();
+  });
+
+  test('第一层不出现时不取随机数', () => {
+    Dungeon.depth = 1;
+    useRolls(scene.view, []);
+    GhostQuest.spawn(level(HERO_POS + 3));
+    expect(saved().getBoolean('spawned')).toBe(false);
+  });
+
+  test('玫瑰任务：没掉出来的一次杀怪让剩下的次数减一', () => {
+    const ghost = spawnGhost(4, 0);
+    ghost.interact();
+    Dungeon.depth = 4;
+    useRolls(scene.view, [pick(1, 8)]);
+    GhostQuest.processSewersKill(HERO_POS + 6);
+    expect(saved().getInt('left2kill')).toBe(7);
   });
 
   test('不会受伤，闪避很高，不理会状态和召唤', () => {
@@ -209,6 +228,20 @@ function spawnImp(alternative: boolean): Imp {
 }
 
 describe('小恶魔', () => {
+  test('第 16 层不取随机数', () => {
+    Dungeon.depth = 16;
+    useRolls(scene.view, []);
+    ImpQuest.spawn(level(HERO_POS + 3));
+    expect([...scene.level.mobs]).toHaveLength(0);
+  });
+
+  test('奖励的戒指在生成出来的等级上再升两级', () => {
+    const ring = new RingOfHaggler();
+    vi.spyOn(Generator, 'randomOf').mockReturnValue(ring);
+    spawnImp(false);
+    expect([ImpQuest.reward, ring.level(), ring.cursed]).toEqual([ring, 2, true]);
+  });
+
   test('16 层以内不出现；出现时带一个诅咒的 +2 戒指', () => {
     Dungeon.depth = 16;
     ImpQuest.spawn(level(HERO_POS + 3));

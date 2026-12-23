@@ -3,7 +3,7 @@
 import type { GameEvent } from '@logic/GameEvent';
 import type { Loot } from '@logic/actors/mobs/Mob';
 import type { SmallScene } from '@logic/testing/small-level';
-import { beforeEach, describe, expect, test } from 'vitest';
+import { beforeEach, describe, expect, test, vi } from 'vitest';
 import { Amok } from '@logic/actors/buffs/Amok';
 import { Buff } from '@logic/actors/buffs/Buff';
 import { Paralysis } from '@logic/actors/buffs/Paralysis';
@@ -96,6 +96,20 @@ describe('睡着', () => {
     rolls(pick(3, 5));
     mob.act();
     expect(mob.state).toBe(mob.SLEEPEING);
+  });
+
+  // 原版：Random.Int(距离 + 潜行 + (会飞 ? 2 : 0)) 取到 0 才醒。距离 4 时写 1 / 5：不飞时取到 0，会飞时取到 1。
+  test.each([
+    [false, true],
+    [true, false],
+  ])('睡着的怪物看对手是否会飞：%o，醒不醒：%o', (flying, wakes) => {
+    const mob = mobAt(4);
+    mob.enemy = scene.hero;
+    scene.hero.flying = flying;
+    vi.spyOn(scene.hero, 'stealth').mockReturnValue(0);
+    useRolls(scene.view, [1 / 5]);
+    mob.SLEEPEING.act(true, false);
+    expect(mob.enemySeen).toBe(wakes);
   });
 
   test('群体智能挑战下叫醒其他怪物', () => {
@@ -319,6 +333,9 @@ describe('受伤、死亡、经验和掉落', () => {
     const mob = mobAt(3);
     scene.hero.lvl = 6;
     expect(mob.exp()).toBe(0);
+    // 原版的条件是英雄等级小于等于 maxLvl。
+    scene.hero.lvl = 5;
+    expect(mob.exp()).toBe(3);
   });
 
   test.each([

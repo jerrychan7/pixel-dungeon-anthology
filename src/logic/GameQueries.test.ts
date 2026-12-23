@@ -3,6 +3,7 @@
 import type { ItemWorld } from '@logic/testing/item-world';
 import { Actor } from '@logic/actors/Actor';
 import { Light } from '@logic/actors/buffs/Light';
+import { HeroActionMove } from '@logic/actors/hero/HeroAction';
 import { CharSprite } from '@logic/actors/CharSprite';
 import { Rat } from '@logic/actors/mobs/Rat';
 import { Badges } from '@logic/Badges';
@@ -15,6 +16,8 @@ import { HeapType } from '@logic/items/HeapType';
 import { PotionOfHealing } from '@logic/items/potions/PotionOfHealing';
 import { Potion } from '@logic/items/potions/Potion';
 import { Scroll } from '@logic/items/scrolls/Scroll';
+import { Javelin } from '@logic/items/weapon/missiles/Javelin';
+import { Pickaxe } from '@logic/items/quest/Pickaxe';
 import { ShortSword } from '@logic/items/weapon/melee/ShortSword';
 import { Journal } from '@logic/Journal';
 import { Random } from '@logic/outside';
@@ -22,6 +25,7 @@ import { QuickSlot } from '@logic/QuickSlot';
 import { Rankings } from '@logic/Rankings';
 import { registerAll } from '@logic/register-all';
 import { HERO_CELL, newItemWorld } from '@logic/testing/item-world';
+import { present } from '@shared/at';
 import { beforeEach, describe, expect, test, vi } from 'vitest';
 
 let world: ItemWorld;
@@ -80,6 +84,35 @@ describe('物品', () => {
     sword.cursed = true;
     expect(view()?.item.level).toEqual({ text: '-1', tone: 'degraded' });
     expect(view()?.item.mark).toBe('cursed');
+  });
+
+  // 原版 ItemSlot：投掷武器不用鉴定就写实际的力量要求；力量要求大于英雄的力量才变色。
+  test('没鉴定的投掷武器写实际的力量要求，刚好够时不变色', () => {
+    const javelin = new Javelin();
+    javelin.collectToBackpack();
+    javelin.STR = Dungeon.hero.STR();
+    const view = GameQueries.itemDetails(itemRef(javelin));
+    expect(view?.item.strength).toEqual({ text: `:${javelin.STR}`, tone: 'normal' });
+  });
+
+  // 矿镐不是近战武器类，没鉴定等级也写实际的力量要求。
+  test('矿镐写实际的力量要求', () => {
+    const pickaxe = new Pickaxe();
+    pickaxe.collectToBackpack();
+    const view = GameQueries.itemDetails(itemRef(pickaxe));
+    expect(view?.item.strength?.text).toBe(`:${pickaxe.STR}`);
+  });
+
+  test('知道有诅咒的 0 级写 +0；坏掉的升级装备用警告色', () => {
+    const sword = new ShortSword();
+    sword.collectToBackpack();
+    sword.identify();
+    sword.cursed = true;
+    const view = () => GameQueries.itemDetails(itemRef(sword))?.item.level;
+    expect(view()).toEqual({ text: '+0', tone: 'degraded' });
+    sword.upgrade();
+    vi.spyOn(sword, 'isBroken').mockReturnValue(true);
+    expect(view()?.tone).toBe('warning');
   });
 
   test('编号失效返回 null；英雄死了没有动作', () => {
@@ -175,6 +208,17 @@ describe('查看一格', () => {
     expect(GameQueries.describeCell(HERO_CELL + 1).kind).toBe('terrain');
   });
 
+  test('没去过但被地图画出来的格子也能查看', () => {
+    world.level.mapped[HERO_CELL + 2] = true;
+    expect(GameQueries.describeCell(HERO_CELL + 2).kind).toBe('terrain');
+  });
+
+  test('有被打断的动作时才能继续', () => {
+    expect(GameQueries.hud().canResume).toBe(false);
+    Dungeon.hero.lastAction = new HeroActionMove(HERO_CELL + 1);
+    expect(GameQueries.hud().canResume).toBe(true);
+  });
+
   test('英雄、怪物、卖的东西、物品堆的次序', () => {
     const cell = HERO_CELL + 1;
     expect(GameQueries.describeCell(HERO_CELL).kind).toBe('hero');
@@ -208,6 +252,20 @@ describe('窗口和页面', () => {
     expect(list[1]).toMatchObject({ known: false, image: 127, details: null });
     expect(list[1]?.name.startsWith('Potion of')).toBe(true);
     expect(GameQueries.catalogue('scrolls')).toHaveLength(12);
+  });
+
+  test('图鉴里认识的排到前面，即使登记的次序靠后', () => {
+    const last = Potion.allClasses().at(-1);
+    const potion = new (present(last, '药水的类'))();
+    potion.setKnown();
+    expect(GameQueries.catalogue('potions')[0]).toMatchObject({ known: true, name: potion.name() });
+  });
+
+  test('徽章页分全部的和这一局的', () => {
+    const filtered = vi.spyOn(Badges, 'filtered');
+    GameQueries.badges('global');
+    GameQueries.badges('local');
+    expect(filtered.mock.calls).toEqual([[true], [false]]);
   });
 
   test('日志簿给排好的副本，不改原来的次序', () => {
