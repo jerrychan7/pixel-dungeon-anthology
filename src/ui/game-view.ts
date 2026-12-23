@@ -122,7 +122,7 @@ function startDungeon({ images, launch, switchScene, exit, onError, ui }: Dungeo
   });
   const keys = {
     onSignal: (key: Key): void => {
-      if (!halted) {
+      if (!halted && !frozen) {
         session.key(key);
       }
     },
@@ -134,12 +134,16 @@ function startDungeon({ images, launch, switchScene, exit, onError, ui }: Dungeo
   let stopped = false;
   // 正在离开这一层或者还没进去：地牢不推进，按键不起作用。
   let halted = true;
+  // 换语言时等存档写完：地牢停住，存下的档才和画面上的一样。
+  let frozen = false;
 
   class DungeonScene extends GameScene {
     constructor() {
       super({
         onCell: (cell) => {
-          session.cell(cell);
+          if (!frozen) {
+            session.cell(cell);
+          }
         },
         onZoomChanged: (offset) => {
           appSettings.setZoom(offset);
@@ -183,6 +187,9 @@ function startDungeon({ images, launch, switchScene, exit, onError, ui }: Dungeo
           input.showSecondQuickslot(shown);
           hud?.reloadQuickslots();
         },
+        setFrozen: (on) => {
+          frozen = on;
+        },
       });
       ui.onEnter(queries.currentGame().heroClass);
       // 界面的像素和画面默认倍数下的一样大。
@@ -193,7 +200,7 @@ function startDungeon({ images, launch, switchScene, exit, onError, ui }: Dungeo
 
     override update(): void {
       // 没停下时一定进过 create，hud 已经建好。
-      if (!halted && hud !== null) {
+      if (!halted && !frozen && hud !== null) {
         hud.frame(() => {
           super.update();
         });
@@ -292,7 +299,8 @@ function startDungeon({ images, launch, switchScene, exit, onError, ui }: Dungeo
         launchGame(launch);
       });
     },
-    keyNow: (key: Key): boolean => session.keyNow(key),
+    // 停住时按键在这里吃掉，打开着的窗口也收不到。
+    keyNow: (key: Key): boolean => frozen || session.keyNow(key),
     stop: (): void => {
       stopped = true;
       stopUi();

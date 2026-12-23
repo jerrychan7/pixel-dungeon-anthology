@@ -7,6 +7,7 @@ import type { Translation } from '@shared/i18n';
 export default {
   Language: {
     label: '语言',
+    saveFailed: '存档没有写成功，语言没有换。',
   },
   WndItem: {
     durability: '耐久度',

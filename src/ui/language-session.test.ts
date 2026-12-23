@@ -1,44 +1,102 @@
-// 换语言和重试时设置什么时候写、页面什么时候刷新。
+// 换语言和重试时设置什么时候写、页面什么时候刷新、页面什么时候被按住。
 
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { appSettings } from './app-settings';
-import { retryLanguage, setSaveFlush, startLanguage, switchLanguage } from './language-session';
+import {
+  cancelRetry,
+  retryLanguage,
+  setSaveFlush,
+  startLanguage,
+  switchLanguage,
+} from './language-session';
 
 let done: string[];
 
 beforeEach(() => {
   done = [];
   vi.stubGlobal('window', { location: { reload: () => done.push('reload') } });
+  startLanguage('', []);
   appSettings.setLanguage('en');
 });
+
+const hold = (): (() => void) => {
+  done.push('hold');
+  return () => done.push('release');
+};
 
 afterEach(() => {
   setSaveFlush(() => Promise.resolve());
   vi.unstubAllGlobals();
 });
 
-test('存档写完才记下选择并刷新', async () => {
+test('存档写完才记下选择并刷新，刷新以前不放开', async () => {
   setSaveFlush(() => {
     done.push(`flush:${appSettings.language()}`);
     return Promise.resolve();
   });
-  await switchLanguage('zh-Hans');
-  expect([...done, appSettings.language()]).toEqual(['flush:en', 'reload', 'zh-Hans']);
+  expect(await switchLanguage('zh-Hans', hold)).toBe(true);
+  expect([...done, appSettings.language()]).toEqual(['hold', 'flush:en', 'reload', 'zh-Hans']);
 });
 
-test('存档写不进去时设置和页面都不动', async () => {
+test('等存档时再点另一种语言不起作用', async () => {
+  const written = Promise.withResolvers<undefined>();
+  setSaveFlush(() => written.promise);
+  const first = switchLanguage('zh-Hans', hold);
+  expect(await switchLanguage('ja', hold)).toBe(false);
+  expect([done, appSettings.language()]).toEqual([['hold'], 'en']);
+  written.resolve(undefined);
+  expect(await first).toBe(true);
+  // 页面刷新以前仍然不接受下一次。
+  expect(await switchLanguage('ja', hold)).toBe(false);
+  expect([done, appSettings.language()]).toEqual([['hold', 'reload'], 'zh-Hans']);
+});
+
+test('存档写不进去时放开，设置和页面都不动，可以再点', async () => {
   setSaveFlush(() => Promise.reject(new Error('满了')));
-  await expect(switchLanguage('zh-Hans')).rejects.toThrow('满了');
-  expect([done, appSettings.language()]).toEqual([[], 'en']);
+  await expect(switchLanguage('zh-Hans', hold)).rejects.toThrow('满了');
+  expect([done, appSettings.language()]).toEqual([['hold', 'release'], 'en']);
+  setSaveFlush(() => Promise.resolve());
+  expect(await switchLanguage('zh-Hans', hold)).toBe(true);
 });
 
-test('重试成功只刷新，不写设置', async () => {
+// 清单和语言文件都下载得到。
+function online(): void {
   startLanguage('?lang=zh', []);
   appSettings.setLanguage('en');
   const list = [{ code: 'zh-Hans', file: 'zh.json' }];
   vi.stubGlobal('fetch', (url: string) =>
     Promise.resolve(Response.json(url.endsWith('list.json') ? list : {})),
   );
-  expect(await retryLanguage()).toBe('loaded');
-  expect([done, appSettings.language()]).toEqual([['reload'], 'en']);
+  setSaveFlush(() => {
+    done.push('flush');
+    return Promise.resolve();
+  });
+}
+
+const save = (): void => {
+  done.push('save');
+};
+
+test('重试成功先存档、等写完再刷新，不写设置', async () => {
+  online();
+  expect(await retryLanguage(save)).toBe('loaded');
+  expect([done, appSettings.language()]).toEqual([['save', 'flush', 'reload'], 'en']);
+});
+
+test('结果回来前提示收起了，不刷新页面', async () => {
+  online();
+  const result = retryLanguage(save);
+  cancelRetry();
+  expect(await result).toBe('loaded');
+  expect(done).toEqual([]);
+});
+
+test('等存档时提示收起了，不刷新页面', async () => {
+  online();
+  setSaveFlush(() => {
+    cancelRetry();
+    return Promise.resolve();
+  });
+  await retryLanguage(save);
+  expect(done).toEqual(['save']);
 });

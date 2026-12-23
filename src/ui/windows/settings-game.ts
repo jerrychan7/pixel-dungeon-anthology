@@ -11,6 +11,8 @@ export interface SettingsGame {
   setBrightness(on: boolean): void;
   secondQuickslot(): boolean;
   setSecondQuickslot(shown: boolean): void;
+  /** true 时地牢停住：不推进，点格子和按键都不起作用。 */
+  setFrozen(on: boolean): void;
 }
 
 let current: SettingsGame | null = null;

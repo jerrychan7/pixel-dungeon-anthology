@@ -5,6 +5,7 @@ import type { en } from './en';
 
 export const sources = {
   'Language.label': { own: '原版没有选语言这一项' },
+  'Language.saveFailed': { own: '原版没有选语言这一项' },
   'WndCatalogus.title': ['windows/WndCatalogus', 'TXT_TITLE'],
   'WndCatalogus.potions': ['windows/WndCatalogus', 'TXT_POTIONS'],
   'WndCatalogus.scrolls': ['windows/WndCatalogus', 'TXT_SCROLLS'],

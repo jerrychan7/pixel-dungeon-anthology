@@ -15,8 +15,8 @@ import { ASSET_PATH } from './asset-path';
 import { BottomNotices } from './BottomNotices';
 import { imageNames } from './image-names';
 import { keepUrl } from './keep-url';
-import { loadWanted, setSaveFlush, wantedLanguage } from './language-session';
-import { LANGUAGES } from '@shared/languages';
+import { createLanguageFailure } from './language-failure';
+import { setSaveFlush } from './language-session';
 import { loadUiFonts } from './load-fonts';
 import { stopOnCrash } from './leave-dungeon';
 import { AboutScene } from './pages/AboutScene';
@@ -59,8 +59,7 @@ export default function App() {
   const [state, setState] = createSignal<StartupState>({ phase: 'opening' });
   const [saveWarning, setSaveWarning] = createSignal(false);
   const [notice, setNotice] = createSignal('');
-  // 语言文件没载到时是那种语言自己的名字。
-  const [languageFailed, setLanguageFailed] = createSignal<string | null>(null);
+  const languageFailure = createLanguageFailure();
 
   const images = new ImageStore<ImageBitmap>({
     decode: decodeAndKeep,
@@ -81,13 +80,7 @@ export default function App() {
       },
       loadImages: async (onProgress) => {
         // 语言和图片同时下载。
-        await Promise.all([
-          images.load(imageNames(), onProgress),
-          loadWanted().then((loaded) => {
-            const wanted = wantedLanguage();
-            setLanguageFailed(loaded || wanted === 'test' ? null : LANGUAGES[wanted].name);
-          }),
-        ]);
+        await Promise.all([images.load(imageNames(), onProgress), languageFailure.load()]);
         // 到这里语言已经定了（别处用 languageReady() 等它）。按语言选字体要在这之后。
         // 字体在进页面以前载好，页面第一次画出来就是它。
         await Promise.all([
@@ -119,7 +112,7 @@ export default function App() {
     setNotice('');
     // 语言没载到的提示在页面底部，进地牢时收起，不挡住工具栏。
     if (next.kind === 'dungeon') {
-      setLanguageFailed(null);
+      languageFailure.dismiss();
     }
     setPage(next);
   };
@@ -263,9 +256,9 @@ export default function App() {
       <BottomNotices
         notice={notice()}
         saveWarning={saveWarning()}
-        languageFailed={languageFailed()}
+        languageFailed={languageFailure.name()}
         onCloseLanguage={() => {
-          setLanguageFailed(null);
+          languageFailure.dismiss();
         }}
       />
     </>

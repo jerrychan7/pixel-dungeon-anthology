@@ -21,6 +21,10 @@ export const choices: readonly { readonly code: LanguageCode; readonly percent: 
 let wanted: Language = 'en';
 let flush: () => Promise<void> = () => Promise.resolve();
 let loading: Promise<boolean> | null = null;
+// 正在换语言：等存档写完到页面刷新之间。
+let switching = false;
+// 提示被收起的次数。重试的结果回来时次数变了，就不再刷新页面。
+let dismissals = 0;
 
 /** 玩家选的（或按浏览器挑的）语言。载入失败时界面是英文，这里仍是它。 */
 export function wantedLanguage(): Language {
@@ -37,6 +41,7 @@ export function startLanguage(search: string, preferred: readonly string[]): str
   );
   wanted = choice.language;
   loading = null;
+  switching = false;
   return choice.search;
 }
 
@@ -66,21 +71,47 @@ export function setSaveFlush(wait: () => Promise<void>): void {
 }
 
 /**
- * 存档写完才记下选择并刷新；写不进去时抛错，设置和页面都不动。
- * 在地牢里时调用处要先让规则代码存一次档。
+ * 存档写完才记下选择并刷新页面。hold 让玩家从现在起什么也动不了（在地牢里时还要先存档），
+ * 返回放开的办法。刷新以前不放开；写不进去时放开并抛错，设置和页面都不动。
+ * 已经在换时返回 false，什么也不做。
  */
-export async function switchLanguage(code: Language): Promise<void> {
-  await flush();
-  appSettings.setLanguage(code);
-  window.location.reload();
+export async function switchLanguage(code: Language, hold: () => () => void): Promise<boolean> {
+  if (switching) {
+    return false;
+  }
+  switching = true;
+  let release: (() => void) | null = null;
+  try {
+    release = hold();
+    await flush();
+    appSettings.setLanguage(code);
+    window.location.reload();
+    return true;
+  } catch (error) {
+    switching = false;
+    release?.();
+    throw error;
+  }
 }
 
-/** 启动时没载到语言文件，再试一次。下载得到才刷新页面；不改设置。 */
-export async function retryLanguage(): Promise<Probe> {
+/** 语言的提示收起了（玩家关掉，或进了地牢）：还没回来的重试不要再刷新页面。 */
+export function cancelRetry(): void {
+  dismissals += 1;
+}
+
+/**
+ * 启动时没载到语言文件，再试一次。下载得到、提示又没有收起过，才存档、等写完、刷新页面；不改设置。
+ */
+export async function retryLanguage(save: () => void): Promise<Probe> {
+  const before = dismissals;
   const result = await probeLanguage(wanted, import.meta.env.BASE_URL, manifest, request);
-  if (result === 'loaded') {
+  if (result === 'loaded' && dismissals === before) {
+    save();
     await flush();
-    window.location.reload();
+    // 等写完的时候也可能收起了。
+    if (dismissals === before) {
+      window.location.reload();
+    }
   }
   return result;
 }

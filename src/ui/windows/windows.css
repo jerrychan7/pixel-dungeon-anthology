@@ -137,6 +137,12 @@
   gap: calc(var(--px) * 2);
 }
 
+/* 「没有换成」那一句占满一行。 */
+.pd-languages p {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
 .pd-zoom {
   display: grid;
   grid-template-columns: calc(var(--px) * 20) 1fr calc(var(--px) * 20);
