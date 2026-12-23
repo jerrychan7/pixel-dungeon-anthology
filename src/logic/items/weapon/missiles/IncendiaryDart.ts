@@ -14,11 +14,14 @@ import { MissileWeapon } from '@logic/items/weapon/missiles/MissileWeapon';
 import { LevelGrid } from '@logic/levels/LevelGrid';
 import { Random } from '@logic/outside';
 import { at } from '@shared/at';
+import { t } from '@logic/items/weapon/missiles/i18n';
+
+const NAME = () => t('IncendiaryDart.name');
 
 export class IncendiaryDart extends MissileWeapon {
   constructor(number = 1) {
     super();
-    this.nameValue = 'incendiary dart';
+    this.nameText = NAME;
     this.imageValue = ItemSpriteSheet.INCENDIARY_DART;
 
     this.STR = 12;
@@ -53,10 +56,7 @@ export class IncendiaryDart extends MissileWeapon {
   }
 
   override desc(): string {
-    return (
-      'The spike on each of these darts is designed to pin it to its target while the unstable ' +
-      'compounds strapped to its length burst into brilliant flames.'
-    );
+    return t('IncendiaryDart.info');
   }
 
   override random(): this {

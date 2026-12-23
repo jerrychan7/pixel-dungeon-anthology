@@ -6,11 +6,14 @@ import { Bleeding } from '@logic/actors/buffs/Bleeding';
 import { Buff } from '@logic/actors/buffs/Buff';
 import { MissileWeapon } from '@logic/items/weapon/missiles/MissileWeapon';
 import { Random } from '@logic/outside';
+import { t } from '@logic/items/weapon/missiles/i18n';
+
+const NAME = () => t('Tamahawk.name');
 
 export class Tamahawk extends MissileWeapon {
   constructor(number = 1) {
     super();
-    this.nameValue = 'tomahawk';
+    this.nameText = NAME;
     this.imageValue = ItemSpriteSheet.TOMAHAWK;
 
     this.STR = 17;
@@ -32,10 +35,7 @@ export class Tamahawk extends MissileWeapon {
   }
 
   override desc(): string {
-    return (
-      'This throwing axe is not that heavy, but it still requires significant strength to be ' +
-      'used effectively.'
-    );
+    return t('Tamahawk.info');
   }
 
   override random(): this {

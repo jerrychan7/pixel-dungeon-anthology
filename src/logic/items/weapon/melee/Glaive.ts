@@ -2,15 +2,18 @@
 
 import { ItemSpriteSheet } from '@content/ItemSpriteSheet';
 import { MeleeWeapon } from '@logic/items/weapon/melee/MeleeWeapon';
+import { t } from '@logic/items/weapon/melee/i18n';
+
+const NAME = () => t('Glaive.name');
 
 export class Glaive extends MeleeWeapon {
   constructor() {
     super(5, 1, 1);
-    this.nameValue = 'glaive';
+    this.nameText = NAME;
     this.imageValue = ItemSpriteSheet.GLAIVE;
   }
 
   override desc(): string {
-    return 'A polearm consisting of a sword blade on the end of a pole.';
+    return t('Glaive.info');
   }
 }

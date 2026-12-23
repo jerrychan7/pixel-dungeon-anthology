@@ -12,11 +12,9 @@ import { Boomerang } from '@logic/items/weapon/missiles/Boomerang';
 import { notify } from '@logic/outside';
 import { ask } from '@logic/questions';
 import { present } from '@shared/at';
+import { t } from '@logic/items/weapon/melee/i18n';
 
-const TXT_SELECT_WEAPON = 'Select a weapon to upgrade';
-
-const TXT_REFORGED = 'you reforged the short sword to upgrade your %s';
-const TXT_NOT_BOOMERANG = "you can't upgrade a boomerang this way";
+const NAME = () => t('ShortSword.name');
 
 const TIME_TO_REFORGE = 2;
 
@@ -28,7 +26,7 @@ export class ShortSword extends MeleeWeapon {
 
   constructor() {
     super(1, 1, 1);
-    this.nameValue = 'short sword';
+    this.nameText = NAME;
     this.imageValue = ItemSpriteSheet.SHORT_SWORD;
 
     this.STR = 11;
@@ -58,7 +56,7 @@ export class ShortSword extends MeleeWeapon {
 
       Item.curUser = hero;
 
-      ask({ kind: 'item', mode: 'weapon', title: TXT_SELECT_WEAPON }, (answer) => {
+      ask({ kind: 'item', mode: 'weapon', title: t('ShortSword.selectWeapon') }, (answer) => {
         if (answer === null) {
           this.onSelect(null);
           return;
@@ -74,7 +72,7 @@ export class ShortSword extends MeleeWeapon {
   }
 
   override desc(): string {
-    return 'It is indeed quite short, just a few inches longer, than a dagger.';
+    return t('ShortSword.info');
   }
 
   // 原版的 itemSelector。
@@ -89,7 +87,7 @@ export class ShortSword extends MeleeWeapon {
       Item.curUser.sprite.start('up', 0.2, 3);
       Item.evoke(Item.curUser);
 
-      GLog.w(TXT_REFORGED, item.name());
+      GLog.w(t('ShortSword.reforged', { item: item.name() }));
 
       item.safeUpgrade();
       Item.curUser.spendAndNext(TIME_TO_REFORGE);
@@ -97,7 +95,7 @@ export class ShortSword extends MeleeWeapon {
       Badges.validateItemLevelAquired(item);
     } else {
       if (item instanceof Boomerang) {
-        GLog.w(TXT_NOT_BOOMERANG);
+        GLog.w(t('ShortSword.notBoomerang'));
       }
 
       if (this.equipped) {

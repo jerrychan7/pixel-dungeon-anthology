@@ -3,11 +3,14 @@
 import { ItemSpriteSheet } from '@content/ItemSpriteSheet';
 import { MissileWeapon } from '@logic/items/weapon/missiles/MissileWeapon';
 import { Random } from '@logic/outside';
+import { t } from '@logic/items/weapon/missiles/i18n';
+
+const NAME = () => t('Shuriken.name');
 
 export class Shuriken extends MissileWeapon {
   constructor(number = 1) {
     super();
-    this.nameValue = 'shuriken';
+    this.nameText = NAME;
     this.imageValue = ItemSpriteSheet.SHURIKEN;
 
     this.STR = 13;
@@ -26,10 +29,7 @@ export class Shuriken extends MissileWeapon {
   }
 
   override desc(): string {
-    return (
-      'Star-shaped pieces of metal with razor-sharp blades do significant damage when they hit ' +
-      'a target. They can be thrown at very high rate.'
-    );
+    return t('Shuriken.info');
   }
 
   override random(): this {

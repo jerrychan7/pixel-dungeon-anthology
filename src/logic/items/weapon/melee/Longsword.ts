@@ -2,15 +2,18 @@
 
 import { ItemSpriteSheet } from '@content/ItemSpriteSheet';
 import { MeleeWeapon } from '@logic/items/weapon/melee/MeleeWeapon';
+import { t } from '@logic/items/weapon/melee/i18n';
+
+const NAME = () => t('Longsword.name');
 
 export class Longsword extends MeleeWeapon {
   constructor() {
     super(4, 1, 1);
-    this.nameValue = 'longsword';
+    this.nameText = NAME;
     this.imageValue = ItemSpriteSheet.LONG_SWORD;
   }
 
   override desc(): string {
-    return 'This towering blade inflicts heavy damage by investing its heft into every cut.';
+    return t('Longsword.info');
   }
 }

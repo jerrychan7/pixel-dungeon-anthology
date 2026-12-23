@@ -1,0 +1,83 @@
+// zh-Hant 的译文。取自 pd.ignore 下几个仓库（均为 GPLv3）：shattered-pixel-dungeon（提交 0fbf411d7）、
+// espd（提交 a370e2d7）、remixed-dungeon（提交 b2a2e03d4）。
+// 每一条取自哪里见同目录的 zh-Hant.sources.ts。2026-12-23 整理。
+
+import type { en } from './en';
+import type { Translation } from '@shared/i18n';
+
+export default {
+  MeleeWeapon: {
+    intro: {
+      plain: '這把{name}是一把的{tier}階近戰武器。',
+      upgraded: '這把{name}是一把升級過的的{tier}階近戰武器。',
+      degraded: '這把{name}是一把負等級的的{tier}階近戰武器。',
+    },
+    damage: '它的平均傷害是{damage}點。',
+    typicalDamage:
+      '一般情況下這把武器每次攻擊能造成平均{damage}點的傷害，並需要 {str} 點力量才能正常使用。',
+    tooHeavy: '也許這把武器對您來說太重了。',
+    balance: {
+      fast: '這是一把比較快速的武器。',
+      slow: '這是一把比較緩慢的武器。',
+      accurate: '這是一把比較精準的武器。',
+      inaccurate: '這是一把比較不太精準的武器。',
+      fastAccurate: '這是一把比較快速並且精準的武器。',
+      fastInaccurate: '這是一把比較快速但是不太精準的武器。',
+      slowAccurate: '這是一把比較緩慢但是精準的武器。',
+      slowInaccurate: '這是一把比較緩慢並且不太精準的武器。',
+    },
+    balancedSpeed: '經打磨後，它更輕巧了。',
+    balancedAccuracy: '經打磨後，它變得更精準了。',
+    enchanted: '它已被附魔。',
+    encumbered: '\n\n因為你的力量不足，您在使用這把{name}攻擊時，精準度和攻速因而下降。',
+    strong: '\n\n因為您的力量已遠遠高過武器所需，您在使用這把{name}攻擊時傷害會增加。',
+    held: '\n\n您握著這把{name}。',
+    lurking: '\n\n您能感受到{name}中潛伏著一股惡意的魔力。',
+  },
+  BattleAxe: {
+    name: '戰斧',
+    info: '這把有著巨大鋼製頭部的戰斧能將龐大的力量傾註在每次揮擊之中。',
+  },
+  Dagger: {
+    name: '匕首',
+    info: '一把木柄嚴重磨損的普通鐵匕首。',
+  },
+  Glaive: {
+    name: '長柄刀',
+    info: '一把在末端嵌有劍刃的長柄武器。',
+  },
+  Knuckles: {
+    name: '指虎',
+    info: '一塊專門切合指節輪廓的鐵片。',
+  },
+  Longsword: {
+    name: '長劍',
+    info: '擎天巨刃，擊擊鏗鏘，削鐵如泥。',
+  },
+  Mace: {
+    name: '硬頭錘',
+    info: '鐵頭在上，腦袋開花。',
+  },
+  Quarterstaff: {
+    name: '鐵頭棍',
+    info: '以鐵包覆兩端的硬木棍。',
+  },
+  ShortSword: {
+    selectWeapon: '選擇你要強化的武器',
+    reforged: '您將您的短劍重鑄以升級你的{item}',
+    notBoomerang: '您不能以這個方式為回力鏢升級',
+    name: '短劍',
+    info: '它確實十分短，只比匕首長幾英寸。',
+  },
+  Spear: {
+    name: '長矛',
+    info: '這是一根裝著鋒銳鐵刺的細長木杆。',
+  },
+  Sword: {
+    name: '單手劍',
+  },
+  WarHammer: {
+    name: '戰錘',
+    info: '沒有多少生物可以承受這種武器的碾壓，但只有少數強者才可以精通它。',
+  },
+} satisfies Translation<typeof en, 'zh-Hant'>;

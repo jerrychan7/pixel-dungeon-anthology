@@ -3,9 +3,7 @@
 import type { Char } from '@logic/actors/Char';
 import type { Weapon } from '@logic/items/weapon/Weapon';
 import { Enchantment } from '@logic/items/weapon/Weapon';
-import { Utils } from '@shared/Utils';
-
-const TXT_UNSTABLE = 'unstable %s';
+import { t } from '@logic/items/weapon/enchantments/i18n';
 
 export class Instability extends Enchantment {
   override proc(weapon: Weapon, attacker: Char, defender: Char, damage: number): boolean {
@@ -13,6 +11,6 @@ export class Instability extends Enchantment {
   }
 
   override name(weaponName: string): string {
-    return Utils.format(TXT_UNSTABLE, weaponName);
+    return t('Instability.name', { item: weaponName });
   }
 }

@@ -6,11 +6,14 @@ import { Buff } from '@logic/actors/buffs/Buff';
 import { Cripple } from '@logic/actors/buffs/Cripple';
 import { MissileWeapon } from '@logic/items/weapon/missiles/MissileWeapon';
 import { Random } from '@logic/outside';
+import { t } from '@logic/items/weapon/missiles/i18n';
+
+const NAME = () => t('Javelin.name');
 
 export class Javelin extends MissileWeapon {
   constructor(number = 1) {
     super();
-    this.nameValue = 'javelin';
+    this.nameText = NAME;
     this.imageValue = ItemSpriteSheet.JAVELIN;
 
     this.STR = 15;
@@ -32,10 +35,7 @@ export class Javelin extends MissileWeapon {
   }
 
   override desc(): string {
-    return (
-      'This length of metal is weighted to keep the spike at its tip foremost as it sails ' +
-      'through the air.'
-    );
+    return t('Javelin.info');
   }
 
   override random(): this {

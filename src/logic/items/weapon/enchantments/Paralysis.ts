@@ -7,9 +7,7 @@ import { Buff } from '@logic/actors/buffs/Buff';
 import { Paralysis as ParalysisBuff } from '@logic/actors/buffs/Paralysis';
 import { Enchantment } from '@logic/items/weapon/Weapon';
 import { Random } from '@logic/outside';
-import { Utils } from '@shared/Utils';
-
-const TXT_STUNNING = 'stunning %s';
+import { t } from '@logic/items/weapon/enchantments/i18n';
 
 const YELLOW: Glowing = { color: 0xccaa44, period: 1 };
 
@@ -26,7 +24,7 @@ export class Paralysis extends Enchantment {
   }
 
   override name(weaponName: string): string {
-    return Utils.format(TXT_STUNNING, weaponName);
+    return t('Paralysis.name', { item: weaponName });
   }
 
   override glowing(): Glowing {

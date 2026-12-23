@@ -11,11 +11,7 @@ import { askOptions } from '@logic/items/ask-options';
 import { EquipableItem } from '@logic/items/EquipableItem';
 import { Item } from '@logic/items/Item';
 import { Weapon } from '@logic/items/weapon/Weapon';
-
-const TXT_MISSILES = 'Missile weapon';
-const TXT_YES = "Yes, I know what I'm doing";
-const TXT_NO = 'No, I changed my mind';
-const TXT_R_U_SURE = 'Do you really want to equip it as a melee weapon?';
+import { t } from '@logic/items/weapon/missiles/i18n';
 
 export abstract class MissileWeapon extends Weapon {
   override stackable = true;
@@ -82,11 +78,18 @@ export abstract class MissileWeapon extends Weapon {
 
   // 总是返回 false：玩家确认以后才真正装备。
   override doEquip(hero: Hero): boolean {
-    askOptions({ title: TXT_MISSILES, text: TXT_R_U_SURE, options: [TXT_YES, TXT_NO] }, (index) => {
-      if (index === 0) {
-        super.doEquip(hero);
-      }
-    });
+    askOptions(
+      {
+        title: t('MissileWeapon.title'),
+        text: t('MissileWeapon.sure'),
+        options: [t('MissileWeapon.yes'), t('MissileWeapon.no')],
+      },
+      (index) => {
+        if (index === 0) {
+          super.doEquip(hero);
+        }
+      },
+    );
 
     return false;
   }
@@ -107,24 +110,20 @@ export abstract class MissileWeapon extends Weapon {
     const min = this.min();
     const max = this.max();
     let info =
-      this.desc() +
-      `\n\nAverage damage of this weapon equals to ${min + Math.trunc((max - min) / 2)} points per hit. `;
+      this.desc() + t('MissileWeapon.average', { damage: min + Math.trunc((max - min) / 2) });
+    const words = { name: this.nameValue };
 
     if (Dungeon.hero.belongings.backpack.items.includes(this)) {
       if (this.STR > Dungeon.hero.STR()) {
-        info +=
-          'Because of your inadequate strength the accuracy and speed ' +
-          `of your attack with this ${this.nameValue} is decreased.`;
+        info += t('MissileWeapon.encumbered', words);
       }
       if (this.STR < Dungeon.hero.STR()) {
-        info +=
-          'Because of your excess strength the damage ' +
-          `of your attack with this ${this.nameValue} is increased.`;
+        info += t('MissileWeapon.strong', words);
       }
     }
 
     if (this.isEquipped(Dungeon.hero)) {
-      info += `\n\nYou hold the ${this.nameValue} at the ready.`;
+      info += t('MissileWeapon.held', words);
     }
 
     return info;

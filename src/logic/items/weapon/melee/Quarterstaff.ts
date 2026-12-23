@@ -2,15 +2,18 @@
 
 import { ItemSpriteSheet } from '@content/ItemSpriteSheet';
 import { MeleeWeapon } from '@logic/items/weapon/melee/MeleeWeapon';
+import { t } from '@logic/items/weapon/melee/i18n';
+
+const NAME = () => t('Quarterstaff.name');
 
 export class Quarterstaff extends MeleeWeapon {
   constructor() {
     super(2, 1, 1);
-    this.nameValue = 'quarterstaff';
+    this.nameText = NAME;
     this.imageValue = ItemSpriteSheet.QUARTERSTAFF;
   }
 
   override desc(): string {
-    return 'A staff of hardwood, its ends are shod with iron.';
+    return t('Quarterstaff.info');
   }
 }

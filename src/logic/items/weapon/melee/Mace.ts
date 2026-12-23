@@ -2,15 +2,18 @@
 
 import { ItemSpriteSheet } from '@content/ItemSpriteSheet';
 import { MeleeWeapon } from '@logic/items/weapon/melee/MeleeWeapon';
+import { t } from '@logic/items/weapon/melee/i18n';
+
+const NAME = () => t('Mace.name');
 
 export class Mace extends MeleeWeapon {
   constructor() {
     super(3, 1, 0.8);
-    this.nameValue = 'mace';
+    this.nameText = NAME;
     this.imageValue = ItemSpriteSheet.MACE;
   }
 
   override desc(): string {
-    return 'The iron head of this weapon inflicts substantial damage.';
+    return t('Mace.info');
   }
 }

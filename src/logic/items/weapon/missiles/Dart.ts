@@ -3,11 +3,14 @@
 import { ItemSpriteSheet } from '@content/ItemSpriteSheet';
 import { MissileWeapon } from '@logic/items/weapon/missiles/MissileWeapon';
 import { Random } from '@logic/outside';
+import { t } from '@logic/items/weapon/missiles/i18n';
+
+const NAME = () => t('Dart.name');
 
 export class Dart extends MissileWeapon {
   constructor(number = 1) {
     super();
-    this.nameValue = 'dart';
+    this.nameText = NAME;
     this.imageValue = ItemSpriteSheet.DART;
 
     this.quantityValue = number;
@@ -22,10 +25,7 @@ export class Dart extends MissileWeapon {
   }
 
   override desc(): string {
-    return (
-      'These simple metal spikes are weighted to fly true and sting their prey with a flick of ' +
-      'the wrist.'
-    );
+    return t('Dart.info');
   }
 
   override random(): this {

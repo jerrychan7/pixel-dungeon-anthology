@@ -2,15 +2,18 @@
 
 import { ItemSpriteSheet } from '@content/ItemSpriteSheet';
 import { MeleeWeapon } from '@logic/items/weapon/melee/MeleeWeapon';
+import { t } from '@logic/items/weapon/melee/i18n';
+
+const NAME = () => t('Knuckles.name');
 
 export class Knuckles extends MeleeWeapon {
   constructor() {
     super(1, 1, 0.5);
-    this.nameValue = 'knuckleduster';
+    this.nameText = NAME;
     this.imageValue = ItemSpriteSheet.KNUCKLEDUSTER;
   }
 
   override desc(): string {
-    return 'A piece of iron shaped to fit around the knuckles.';
+    return t('Knuckles.info');
   }
 }

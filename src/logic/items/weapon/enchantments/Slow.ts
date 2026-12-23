@@ -7,9 +7,7 @@ import { Buff } from '@logic/actors/buffs/Buff';
 import { Slow as SlowBuff } from '@logic/actors/buffs/Slow';
 import { Enchantment } from '@logic/items/weapon/Weapon';
 import { Random } from '@logic/outside';
-import { Utils } from '@shared/Utils';
-
-const TXT_CHILLING = 'chilling %s';
+import { t } from '@logic/items/weapon/enchantments/i18n';
 
 const BLUE: Glowing = { color: 0x0044ff, period: 1 };
 
@@ -26,7 +24,7 @@ export class Slow extends Enchantment {
   }
 
   override name(weaponName: string): string {
-    return Utils.format(TXT_CHILLING, weaponName);
+    return t('Slow.name', { item: weaponName });
   }
 
   override glowing(): Glowing {

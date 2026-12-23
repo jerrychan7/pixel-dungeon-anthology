@@ -17,6 +17,7 @@ import { onReset } from '@logic/reset';
 import { at } from '@shared/at';
 import { NotRegisteredError } from '@shared/NotRegisteredError';
 import { Utils } from '@shared/Utils';
+import { t } from '@logic/items/weapon/i18n';
 
 // 按原版的声明次序排列。
 const weaponImbueNames = {
@@ -33,12 +34,7 @@ export const WeaponImbue = { ...weaponImbueNames, values: weaponImbueValues };
 
 const HITS_TO_KNOW = 20;
 
-const TXT_IDENTIFY = 'You are now familiar enough with your %s to identify it. It is %s.';
-const TXT_INCOMPATIBLE =
-  'Interaction of different types of magic has negated the enchantment on this weapon!';
-
 const TXT_TO_STRING = '%s :%d';
-const TXT_BROKEN = 'broken %s :%d';
 
 const UNFAMILIRIARITY = 'unfamiliarity';
 const ENCHANTMENT = 'enchantment';
@@ -121,7 +117,7 @@ export abstract class Weapon extends KindOfWeapon {
       this.hitsToKnow -= 1;
       if (this.hitsToKnow <= 0) {
         this.levelKnown = true;
-        GLog.i(TXT_IDENTIFY, this.name(), this.toString());
+        GLog.i(t('Weapon.identify', { item: this.name(), result: this.toString() }));
         Badges.validateItemLevelAquired(this);
       }
     }
@@ -198,7 +194,7 @@ export abstract class Weapon extends KindOfWeapon {
   upgradeWithEnchantment(enchant: boolean): this {
     if (this.enchantment !== null) {
       if (!enchant && Random.Int(this.level()) > 0) {
-        GLog.w(TXT_INCOMPATIBLE);
+        GLog.w(t('Weapon.incompatible'));
         this.enchantWith(null);
       }
     } else if (enchant) {
@@ -214,9 +210,12 @@ export abstract class Weapon extends KindOfWeapon {
   }
 
   override toString(): string {
-    return this.levelKnown
-      ? Utils.format(this.isBroken() ? TXT_BROKEN : TXT_TO_STRING, super.toString(), this.STR)
-      : super.toString();
+    if (!this.levelKnown) {
+      return super.toString();
+    }
+    return this.isBroken()
+      ? t('Weapon.broken', { item: super.toString(), str: this.STR })
+      : Utils.format(TXT_TO_STRING, super.toString(), this.STR);
   }
 
   override name(): string {
