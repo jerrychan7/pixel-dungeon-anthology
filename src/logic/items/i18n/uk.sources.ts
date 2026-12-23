@@ -21,13 +21,15 @@ export default {
   'Amulet.info': {
     own: '自译，未经母语者审校',
   },
-  'Ankh.name': ['shattered', 'items.ankh.name'],
+  'Ankh.name': {
+    own: '自译，未经母语者审校',
+  },
   'Ankh.info': {
     own: '自译，未经母语者审校',
   },
   'ArmorKit.selectArmor': {
     from: ['remixed', 'ArmorKit_SelectArmor'],
-    edits: [['Оберіть броню', 'Обери обладунок']],
+    edits: [['Оберіть броню ', 'Обери обладунок ']],
     reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'ArmorKit.upgraded': {
@@ -39,7 +41,9 @@ export default {
   'ArmorKit.info': {
     own: '自译，未经母语者审校',
   },
-  'Bomb.name': ['shattered', 'items.bombs.bomb.name'],
+  'Bomb.name': {
+    own: '自译，未经母语者审校',
+  },
   'Bomb.killed': {
     own: '自译，未经母语者审校',
   },
@@ -60,20 +64,31 @@ export default {
   },
   'DewVial.name': {
     from: ['remixed', 'DewVial_Name'],
-    edits: [['фіал', 'флакон']],
+    edits: [['фіал ', 'флакон ']],
     reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'DewVial.info': {
     own: '自译，未经母语者审校',
   },
-  'Dewdrop.name': ['shattered', 'items.dewdrop.name'],
-  'Dewdrop.info': ['remixed', 'Dewdrop_Info'],
+  'Dewdrop.name': {
+    own: '自译，未经母语者审校',
+  },
+  'Dewdrop.info': {
+    from: ['remixed', 'Dewdrop_Info'],
+    edits: [['роси', 'роси.']],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
+  },
   'EquipableItem.unequipCursed': {
     own: '自译，未经母语者审校',
   },
   'Gold.name': ['shattered', 'items.gold.name'],
   'Gold.collect': {
-    own: '自译，未经母语者审校',
+    from: ['remixed', 'Gold_Collect'],
+    edits: [
+      ['аби пізніше ', 'щоб згодом '],
+      ['в торговця.', 'у крамниці.'],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'Gold.pile': {
     own: '自译，未经母语者审校',
@@ -125,11 +140,21 @@ export default {
     own: '自译，未经母语者审校',
   },
   'TomeOfMastery.name': ['remixed', 'TomeOfMastery_Name'],
-  'TomeOfMastery.info': ['remixed', 'TomeOfMastery_Info'],
+  'TomeOfMastery.info': {
+    from: ['remixed', 'TomeOfMastery_Info'],
+    edits: [
+      ['чому ', 'чого '],
+      ["пам'ятай, на те, ", "пам'ятай: "],
+      ['її ', 'її, '],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
+  },
   'TomeOfMastery.chosen': {
     own: '自译，未经母语者审校',
   },
-  'Torch.name': ['shattered', 'items.torch.name'],
+  'Torch.name': {
+    own: '自译，未经母语者审校',
+  },
   'Torch.info': {
     own: '自译，未经母语者审校',
   },
@@ -145,7 +170,9 @@ export default {
   },
   'Weightstone.forSpeed': ['remixed', 'Weightstone_WndSpeed'],
   'Weightstone.forAccuracy': ['remixed', 'Weightstone_WndAccuracy'],
-  'Weightstone.cancel': ['shattered', 'items.stones.stoneofaugmentation$wndaugment.cancel'],
+  'Weightstone.cancel': {
+    own: '自译，未经母语者审校',
+  },
   'Weightstone.name': {
     own: '自译，未经母语者审校',
   },
@@ -153,21 +180,34 @@ export default {
     own: '自译，未经母语者审校',
   },
   'Trade.sale': {
-    own: '自译，未经母语者审校',
+    from: ['remixed', 'WndTradeItem_Sale'],
+    edits: [
+      ['%1$s ', '{item} '],
+      ['%2$dз', '{price} зол.'],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'Trade.buy': {
-    own: '自译，未经母语者审校',
+    from: ['shattered', 'windows.wndtradeitem.buy'],
+    edits: [['%d золотих', '{price} зол.']],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'Trade.sell': {
-    own: '自译，未经母语者审校',
+    from: ['shattered', 'windows.wndtradeitem.sell'],
+    edits: [['%d золотих', '{price} зол.']],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'Trade.sellOne': {
-    own: '自译，未经母语者审校',
+    from: ['shattered', 'windows.wndtradeitem.sell_1'],
+    edits: [['%d золотих', '{price} зол.']],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'Trade.sellAll': {
     own: '自译，未经母语者审校',
   },
-  'Trade.cancel': ['shattered', 'items.stones.stoneofaugmentation$wndaugment.cancel'],
+  'Trade.cancel': {
+    own: '自译，未经母语者审校',
+  },
   'Trade.sold': {
     own: '自译，未经母语者审校',
   },

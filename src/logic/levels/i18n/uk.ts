@@ -1,4 +1,4 @@
-// 俄语。取自 pd.ignore 下的 shattered-pixel-dungeon（提交 0fbf411d7）和 remixed-dungeon（提交 b2a2e03d4），均为 GPLv3。
+// 乌克兰语。取自 pd.ignore 下的 shattered-pixel-dungeon（提交 0fbf411d7）和 remixed-dungeon（提交 b2a2e03d4），均为 GPLv3。
 // 每一条取自哪里见同目录的 uk.sources.ts。没有译文的键显示英文。2026-12-24 整理。
 
 import type { en } from './en';
@@ -6,7 +6,7 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   Level: {
-    hiddenPlate: 'Клацнула прихована натисна плита!',
+    hiddenPlate: 'Клацнула прихована натискна плита!',
     chasmName: 'Провалля',
     floorName: 'Підлога',
     grassName: 'Трава',
@@ -27,7 +27,7 @@ export default {
     wellName: 'Колодязь',
     emptyWellName: 'Висохлий колодязь',
     statueName: 'Статуя',
-    toxicTrapName: 'Пастка з отруйним газом',
+    toxicTrapName: 'Пастка з токсичним газом',
     fireTrapName: 'Вогняна пастка',
     paralyticTrapName: 'Пастка з паралітичним газом',
     poisonTrapName: 'Пастка з отруйними дротиками',
@@ -48,7 +48,7 @@ export default {
     lockedExitDesc: 'Важкі ґрати перекривають сходи вниз.',
     barricadeDesc: "Дерев'яна барикада стоїть міцно, але з роками всохла. Може, згорить?",
     signDesc: 'Звідси напис не прочитати.',
-    trapDesc: 'Ставши на приховану пружинну плиту, ти активуєш пастку.',
+    trapDesc: 'Ставши на приховану натискну плиту, ти активуєш пастку.',
     inactiveTrapDesc: 'Пастка вже спрацювала й більше не небезпечна.',
     statueDesc: 'Хтось хотів прикрасити це місце, але йому це не вдалося.',
     alchemyDesc: 'Закинь сюди насіння, аби зварити зілля.',
@@ -124,8 +124,8 @@ export default {
     grassName: 'Жаромох',
     highGrassName: 'Жарогриб',
     statueName: 'Колона',
-    waterDesc: 'Виглядає, як лава, але холодна і, здається, безпечна.',
-    statueDesc: 'Колону складено зі справжніх черепів. Чудово.',
+    waterDesc: 'Схоже на лаву, але холодна і, здається, безпечна.',
+    statueDesc: 'Колону складено зі справжніх черепів гуманоїдів. Чудово.',
     bookshelfDesc: 'Книжки, написані забутими мовами, тліють на полиці.',
   },
   HallsBossLevel: {
@@ -133,15 +133,15 @@ export default {
     grassName: 'Жаромох',
     highGrassName: 'Жарогриб',
     statueName: 'Колона',
-    waterDesc: 'Виглядає, як лава, але холодна і, здається, безпечна.',
-    statueDesc: 'Колону складено зі справжніх черепів. Чудово.',
+    waterDesc: 'Схоже на лаву, але холодна і, здається, безпечна.',
+    statueDesc: 'Колону складено зі справжніх черепів гуманоїдів. Чудово.',
   },
   LastLevel: {
     waterName: 'Холодна лава',
     grassName: 'Жаромох',
     highGrassName: 'Жарогриб',
     statueName: 'Колона',
-    waterDesc: 'Виглядає, як лава, але холодна і, здається, безпечна.',
-    statueDesc: 'Колону складено зі справжніх черепів. Чудово.',
+    waterDesc: 'Схоже на лаву, але холодна і, здається, безпечна.',
+    statueDesc: 'Колону складено зі справжніх черепів гуманоїдів. Чудово.',
   },
 } satisfies Translation<typeof en, 'uk'>;

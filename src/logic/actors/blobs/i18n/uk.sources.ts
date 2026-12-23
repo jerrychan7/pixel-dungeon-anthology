@@ -1,4 +1,4 @@
-// 每条 ru 译文出自哪个仓库的哪一条，测试按它逐条核对。新写的。
+// 每条 uk 译文出自哪个仓库的哪一条，测试按它逐条核对。新写的。
 
 import type { TranslationSources } from '@shared/i18n';
 import type { en } from './en';
@@ -32,7 +32,7 @@ export default {
   },
   'ToxicGas.tileDesc': {
     from: ['shattered', 'actors.blobs.toxicgas.desc'],
-    edits: [['купчиться', 'клубочиться']],
+    edits: [['купчиться ', 'клубочиться ']],
     reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'ToxicGas.died': {
@@ -51,7 +51,14 @@ export default {
     own: '自译，未经母语者审校',
   },
   'WaterOfTransmutation.tileDesc': {
-    own: '自译，未经母语者审校',
+    from: ['remixed', 'WaterOfTransmutation_Info'],
+    edits: [
+      ['змін. ', 'перетворення. '],
+      ['в ', 'у '],
+      ['аби змінити ', 'щоб перетворити '],
+      ['дещо ', 'щось '],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'Web.tileDesc': {
     own: '自译，未经母语者审校',

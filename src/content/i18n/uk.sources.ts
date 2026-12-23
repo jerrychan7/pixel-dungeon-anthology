@@ -1,4 +1,4 @@
-// 每条俄语出自哪个仓库的哪一条，测试按它逐条核对。新写的。
+// 每条乌克兰语出自哪个仓库的哪一条，测试按它逐条核对。新写的。
 
 import type { TranslationSources } from '@shared/i18n';
 import type { en } from './en';
@@ -17,20 +17,26 @@ export default {
   'Badge.levelReached2': ['remixed', 'Badges_LevelReached2'],
   'Badge.levelReached3': ['remixed', 'Badges_LevelReached3'],
   'Badge.levelReached4': ['remixed', 'Badges_LevelReached4'],
-  'Badge.allPotionsIdentified': ['remixed', 'Badges_AllPotions'],
-  'Badge.allScrollsIdentified': ['remixed', 'Badges_AllScrolls'],
+  'Badge.allPotionsIdentified': {
+    own: '自译，未经母语者审校',
+  },
+  'Badge.allScrollsIdentified': {
+    own: '自译，未经母语者审校',
+  },
   'Badge.allRingsIdentified': {
-    from: ['remixed', 'Badges_AllRings'],
-    edits: [['кільця', 'персні']],
+    own: '自译，未经母语者审校',
+  },
+  'Badge.allWandsIdentified': {
+    from: ['remixed', 'Badges_AllWands'],
+    edits: [['ідентифіковано', 'розпізнано']],
     reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
-  'Badge.allWandsIdentified': ['remixed', 'Badges_AllWands'],
   'Badge.allItemsIdentified': {
     own: '自译，未经母语者审校',
   },
   'Badge.allBagsBought': {
     from: ['remixed', 'Badges_AllBags'],
-    edits: [['Всі', 'Усі']],
+    edits: [['Всі ', 'Усі ']],
     reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'Badge.deathFromFire': ['remixed', 'Badges_DeathFire'],
@@ -62,12 +68,12 @@ export default {
   },
   'Badge.ringOfHaggler': {
     from: ['remixed', 'Badges_RingHaggler'],
-    edits: [['перстень', 'Перстень']],
+    edits: [['Торговця', 'торговця']],
     reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'Badge.ringOfThorns': {
     from: ['remixed', 'Badges_RingThorns'],
-    edits: [['перстень', 'Перстень']],
+    edits: [['Шипів', 'шипів']],
     reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'Badge.strengthAttained1': {
@@ -108,13 +114,11 @@ export default {
   'Badge.potionsCooked4': ['remixed', 'Badges_PotionsCooked4'],
   'Badge.noMonstersSlain': {
     from: ['remixed', 'Badges_NoMonsterSlain'],
-    edits: [['Рівень завершено', 'Поверх пройдено']],
+    edits: [['Рівень завершено ', 'Поверх пройдено ']],
     reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'Badge.grimWeapon': {
-    from: ['remixed', 'Badges_GrimWepon'],
-    edits: [['Монстр убитий', 'Монстра вбито']],
-    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
+    own: '自译，未经母语者审校',
   },
   'Badge.piranhas': ['remixed', 'Badges_Piranhas'],
   'Badge.nightHunter': {
@@ -128,14 +132,20 @@ export default {
   'Badge.champion': ['remixed', 'Badges_Champion'],
   'Badge.supporter': ['remixed', 'Badges_Supporter'],
   'Challenges.noFood': ['shattered', 'challenges.no_food'],
-  'Challenges.noArmor': ['shattered', 'challenges.no_armor'],
+  'Challenges.noArmor': {
+    from: ['shattered', 'challenges.no_armor'],
+    edits: [['- ', '— ']],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
+  },
   'Challenges.noHealing': ['shattered', 'challenges.no_healing'],
   'Challenges.noHerbalism': ['shattered', 'challenges.no_herbalism'],
   'Challenges.swarmIntelligence': {
     own: '自译，未经母语者审校',
   },
   'Challenges.darkness': ['shattered', 'challenges.darkness'],
-  'Challenges.noScrolls': ['shattered', 'challenges.no_scrolls'],
+  'Challenges.noScrolls': {
+    own: '自译，未经母语者审校',
+  },
   'ResultDescriptions.mob': {
     own: '自译，未经母语者审校',
   },
@@ -164,7 +174,12 @@ export default {
     own: '自译，未经母语者审校',
   },
   'ResultDescriptions.gas': {
-    own: '自译，未经母语者审校',
+    from: ['remixed', 'ResultDescriptions_Gas'],
+    edits: [
+      ['Загинув ', 'Смерть '],
+      ['рівні %d', 'поверсі {depth}'],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'ResultDescriptions.bleeding': {
     own: '自译，未经母语者审校',
@@ -177,7 +192,7 @@ export default {
   },
   'ResultDescriptions.win': {
     from: ['shattered', 'rankings$record.won'],
-    edits: [['Здобув', 'Здобуто']],
+    edits: [['Здобув ', 'Здобуто ']],
     reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'ResultDescriptions.viscosity': {

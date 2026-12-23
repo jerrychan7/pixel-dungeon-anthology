@@ -1,4 +1,4 @@
-// 俄语。取自 pd.ignore 下的 shattered-pixel-dungeon（提交 0fbf411d7）和 remixed-dungeon（提交 b2a2e03d4），均为 GPLv3。
+// 乌克兰语。取自 pd.ignore 下的 shattered-pixel-dungeon（提交 0fbf411d7）和 remixed-dungeon（提交 b2a2e03d4），均为 GPLv3。
 // 每一条取自哪里见同目录的 uk.sources.ts。没有译文的键显示英文。2026-12-24 整理。
 
 import type { en } from './en';
@@ -18,11 +18,11 @@ export default {
     levelReached2: 'Досягнуто 12-го рівня',
     levelReached3: 'Досягнуто 18-го рівня',
     levelReached4: 'Досягнуто 24-го рівня',
-    allPotionsIdentified: 'Усі зілля ідентифіковано',
-    allScrollsIdentified: 'Усі сувої ідентифіковано',
-    allRingsIdentified: 'Усі персні ідентифіковано',
-    allWandsIdentified: 'Усі чарівні палички ідентифіковано',
-    allItemsIdentified: 'Усі зілля, сувої, персні та чарівні палички ідентифіковано',
+    allPotionsIdentified: 'Усі зілля розпізнано',
+    allScrollsIdentified: 'Усі сувої розпізнано',
+    allRingsIdentified: 'Усі персні розпізнано',
+    allWandsIdentified: 'Усі чарівні палички розпізнано',
+    allItemsIdentified: 'Усі зілля, сувої, персні та чарівні палички розпізнано',
     allBagsBought: 'Усі торби придбано',
     deathFromFire: 'Смерть від вогню',
     deathFromPoison: 'Смерть від отрути',
@@ -38,8 +38,8 @@ export default {
     bossSlain1AllClasses: '1-го боса переможено за класи: воїн, маг, розбійник і мисливиця',
     bossSlain3AllSubclasses:
       '3-го боса переможено за підкласи: гладіатор, берсерк, чорнокнижник, бойовий маг, бігун, вбивця, снайпер і ліснича',
-    ringOfHaggler: 'Отримано Перстень Торговця',
-    ringOfThorns: 'Отримано Перстень Шипів',
+    ringOfHaggler: 'Отримано перстень торговця',
+    ringOfThorns: 'Отримано перстень шипів',
     strengthAttained1: 'Досягнута сила: 13',
     strengthAttained2: 'Досягнута сила: 15',
     strengthAttained3: 'Досягнута сила: 17',
@@ -61,7 +61,7 @@ export default {
     potionsCooked3: 'Приготовлено 9 зіль',
     potionsCooked4: 'Приготовлено 12 зіль',
     noMonstersSlain: 'Поверх пройдено без жодного вбитого монстра',
-    grimWeapon: 'Монстра вбито Зловісною зброєю',
+    grimWeapon: 'Монстра вбито зброєю вироку',
     piranhas: 'Вбито 6 пірань',
     nightHunter: '15 монстрів вбито вночі',
     gamesPlayed1: 'Зіграно 10 ігор',
@@ -74,12 +74,12 @@ export default {
   },
   Challenges: {
     noFood: 'На дієті',
-    noArmor: 'Віра - мій обладунок',
+    noArmor: 'Віра — мій обладунок',
     noHealing: 'Фармакофобія',
     noHerbalism: 'Випалена земля',
     swarmIntelligence: 'Ройовий інтелект',
     darkness: 'У пітьмі',
-    noScrolls: 'Закляті руни',
+    noScrolls: 'Заборонені руни',
   },
   ResultDescriptions: {
     mob: 'Вбивця: {mob}. Поверх {depth}',

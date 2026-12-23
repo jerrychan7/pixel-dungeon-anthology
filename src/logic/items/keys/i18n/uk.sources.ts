@@ -10,10 +10,16 @@ export default {
     own: '自译，未经母语者审校',
   },
   'IronKey.fromDepth': {
-    own: '自译，未经母语者审校',
+    from: ['remixed', 'IronKey_FromDepth'],
+    edits: [['від рівня %d', 'із поверху {depth}']],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'IronKey.name': ['shattered', 'items.keys.ironkey.name'],
-  'IronKey.info': ['shattered', 'items.keys.ironkey.desc'],
+  'IronKey.info': {
+    from: ['shattered', 'items.keys.ironkey.desc'],
+    edits: [['відкрити?', 'відчинити?']],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
+  },
   'SkeletonKey.name': ['shattered', 'items.artifacts.skeletonkey.name'],
   'SkeletonKey.info': {
     own: '自译，未经母语者审校',

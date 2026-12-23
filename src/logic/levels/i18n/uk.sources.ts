@@ -1,11 +1,15 @@
-// 每条俄语出自哪个仓库的哪一条，测试按它逐条核对。新写的。
+// 每条乌克兰语出自哪个仓库的哪一条，测试按它逐条核对。新写的。
 
 import type { TranslationSources } from '@shared/i18n';
 import type { en } from './en';
 
 // 每条取自哪个仓库的哪一条；第三项是取用时去掉的后缀。own 是没照抄的原因。
 export default {
-  'Level.hiddenPlate': ['remixed', 'Level_HiddenPlate'],
+  'Level.hiddenPlate': {
+    from: ['remixed', 'Level_HiddenPlate'],
+    edits: [['натисна ', 'натискна ']],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
+  },
   'Level.chasmName': ['shattered', 'levels.level.chasm_name'],
   'Level.floorName': ['shattered', 'levels.level.floor_name'],
   'Level.grassName': ['shattered', 'levels.level.grass_name'],
@@ -31,9 +35,7 @@ export default {
   'Level.emptyWellName': ['shattered', 'levels.level.empty_well_name'],
   'Level.statueName': ['shattered', 'levels.level.statue_name'],
   'Level.toxicTrapName': {
-    from: ['shattered', 'levels.traps.toxictrap.name'],
-    edits: [['пастка', 'Пастка']],
-    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
+    own: '自译，未经母语者审校',
   },
   'Level.fireTrapName': ['remixed', 'Level_TileFireTrap'],
   'Level.paralyticTrapName': ['remixed', 'Level_TileParalyticTrap'],
@@ -51,7 +53,7 @@ export default {
   },
   'Level.summoningTrapName': {
     from: ['shattered', 'levels.traps.summoningtrap.name'],
-    edits: [['пастка', 'Пастка']],
+    edits: [['пастка ', 'Пастка ']],
     reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'Level.inactiveTrapName': {
@@ -69,7 +71,7 @@ export default {
   'Level.highGrassDesc': ['shattered', 'levels.level.high_grass_desc'],
   'Level.lockedDoorDesc': {
     from: ['shattered', 'levels.level.locked_door_desc'],
-    edits: [['вам потрібен', 'потрібен']],
+    edits: [['вам ', '']],
     reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'Level.lockedExitDesc': {
@@ -81,7 +83,11 @@ export default {
   'Level.signDesc': {
     own: '自译，未经母语者审校',
   },
-  'Level.trapDesc': ['remixed', 'Level_TileDescTrap'],
+  'Level.trapDesc': {
+    from: ['remixed', 'Level_TileDescTrap'],
+    edits: [['пружинну ', 'натискну ']],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
+  },
   'Level.inactiveTrapDesc': {
     from: ['shattered', 'levels.level.inactive_trap_desc'],
     edits: [['раз і є безпечною.', 'й більше не небезпечна.']],
@@ -100,7 +106,12 @@ export default {
   'PrisonLevel.waterName': ['shattered', 'levels.prisonlevel.water_name'],
   'PrisonLevel.emptyDecoDesc': ['shattered', 'levels.prisonlevel.empty_deco_desc'],
   'PrisonLevel.bookshelfDesc': {
-    own: '自译，未经母语者审校',
+    from: ['shattered', 'levels.prisonlevel.bookshelf_desc'],
+    edits: [
+      ['рештки ', 'залишки '],
+      ['Може спалити?', 'Може, згорить?'],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'PrisonBossLevel.waterName': ['shattered', 'levels.prisonlevel.water_name'],
   'PrisonBossLevel.emptyDecoDesc': ['shattered', 'levels.prisonlevel.empty_deco_desc'],
@@ -173,7 +184,11 @@ export default {
   'HallsLevel.grassName': ['shattered', 'levels.hallslevel.grass_name'],
   'HallsLevel.highGrassName': ['shattered', 'levels.hallslevel.high_grass_name'],
   'HallsLevel.statueName': ['shattered', 'levels.hallslevel.statue_name'],
-  'HallsLevel.waterDesc': ['shattered', 'levels.hallslevel.water_desc'],
+  'HallsLevel.waterDesc': {
+    from: ['shattered', 'levels.hallslevel.water_desc'],
+    edits: [['Виглядає, як лава, ', 'Схоже на лаву, ']],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
+  },
   'HallsLevel.statueDesc': {
     own: '自译，未经母语者审校',
   },
@@ -182,7 +197,11 @@ export default {
   'HallsBossLevel.grassName': ['shattered', 'levels.hallslevel.grass_name'],
   'HallsBossLevel.highGrassName': ['shattered', 'levels.hallslevel.high_grass_name'],
   'HallsBossLevel.statueName': ['shattered', 'levels.hallslevel.statue_name'],
-  'HallsBossLevel.waterDesc': ['shattered', 'levels.hallslevel.water_desc'],
+  'HallsBossLevel.waterDesc': {
+    from: ['shattered', 'levels.hallslevel.water_desc'],
+    edits: [['Виглядає, як лава, ', 'Схоже на лаву, ']],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
+  },
   'HallsBossLevel.statueDesc': {
     own: '自译，未经母语者审校',
   },
@@ -190,7 +209,11 @@ export default {
   'LastLevel.grassName': ['shattered', 'levels.hallslevel.grass_name'],
   'LastLevel.highGrassName': ['shattered', 'levels.hallslevel.high_grass_name'],
   'LastLevel.statueName': ['shattered', 'levels.hallslevel.statue_name'],
-  'LastLevel.waterDesc': ['shattered', 'levels.hallslevel.water_desc'],
+  'LastLevel.waterDesc': {
+    from: ['shattered', 'levels.hallslevel.water_desc'],
+    edits: [['Виглядає, як лава, ', 'Схоже на лаву, ']],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
+  },
   'LastLevel.statueDesc': {
     own: '自译，未经母语者审校',
   },

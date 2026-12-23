@@ -9,7 +9,10 @@ export default {
   'Potion.beneficialTitle': ['shattered', 'items.potions.potion.beneficial'],
   'Potion.yes': {
     from: ['shattered', 'items.potions.potion.yes'],
-    edits: [['розумію, що я', 'знаю, що']],
+    edits: [
+      ['розумію, ', 'знаю, '],
+      ['о я ', 'о '],
+    ],
     reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'Potion.no': {
@@ -21,7 +24,14 @@ export default {
   'Potion.sureThrow': {
     own: '自译，未经母语者审校',
   },
-  'Potion.shatter': ['remixed', 'Potion_Shatter'],
+  'Potion.shatter': {
+    from: ['remixed', 'Potion_Shatter'],
+    edits: [
+      ['розбилася ', 'розбивається, '],
+      ['%s ', '{color} '],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
+  },
   'Potion.unknownName': ['remixed', 'Potion_Name'],
   'Potion.unknownInfo': {
     own: '自译，未经母语者审校',
@@ -59,7 +69,7 @@ export default {
   },
   'PotionOfInvisibility.apply': {
     from: ['shattered', 'items.potions.potionofinvisibility.invisible'],
-    edits: [['Ви бачите, як ваші', 'Твої']],
+    edits: [['Ви бачите, як ваші ', 'Твої ']],
     reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'PotionOfLevitation.name': ['shattered', 'items.potions.potionoflevitation.name'],
@@ -67,16 +77,18 @@ export default {
     own: '自译，未经母语者审校',
   },
   'PotionOfLevitation.apply': {
-    from: ['shattered', 'items.potions.potionoflevitation.float'],
-    edits: [['Ви злітаєте', 'Ти злітаєш']],
-    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
+    own: '自译，未经母语者审校',
   },
   'PotionOfLiquidFlame.name': {
     from: ['shattered', 'items.potions.potionofliquidflame.name'],
     edits: [['полум’я', "полум'я"]],
     reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
-  'PotionOfLiquidFlame.desc': ['shattered', 'items.potions.potionofliquidflame.desc'],
+  'PotionOfLiquidFlame.desc': {
+    from: ['shattered', 'items.potions.potionofliquidflame.desc'],
+    edits: [['полум’ям ', "полум'ям "]],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
+  },
   'PotionOfMight.name': {
     own: '自译，未经母语者审校',
   },
@@ -87,7 +99,15 @@ export default {
   'PotionOfMight.status': ['remixed', 'PotionOfMight_StaApply'],
   'PotionOfMindVision.name': ['shattered', 'items.potions.potionofmindvision.name'],
   'PotionOfMindVision.desc': {
-    own: '自译，未经母语者审校',
+    from: ['shattered', 'items.potions.potionofmindvision.desc'],
+    edits: [
+      ['ваш ', 'ти налаштуєш свій '],
+      ['налаштується ', ''],
+      ['сигнали віддалених істот, що дозволить вам ', 'сліди далеких істот і зможеш '],
+      ['біологічну присутність ', 'живих '],
+      ['дозволить вам ', 'дозволяє '],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'PotionOfMindVision.others': ['shattered', 'items.potions.potionofmindvision.see_mobs'],
   'PotionOfMindVision.alone': {
@@ -101,7 +121,13 @@ export default {
     own: '自译，未经母语者审校',
   },
   'PotionOfPurity.desc': {
-    own: '自译，未经母语者审校',
+    from: ['remixed', 'PotionOfPurity_Info'],
+    edits: [
+      ['миттєво нейтралізує ', 'швидко знешкоджує '],
+      ['приміщенні. ', 'зоні дії. '],
+      ['подібних ', 'таких '],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'PotionOfPurity.freshness': {
     own: '自译，未经母语者审校',

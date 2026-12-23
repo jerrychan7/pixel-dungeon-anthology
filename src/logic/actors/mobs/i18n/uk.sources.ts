@@ -1,4 +1,4 @@
-// 每条 ru 译文出自哪个仓库的哪一条，测试按它逐条核对。新写的。
+// 每条 uk 译文出自哪个仓库的哪一条，测试按它逐条核对。新写的。
 
 import type { TranslationSources } from '@shared/i18n';
 import type { en } from './en';
@@ -26,14 +26,18 @@ export default {
     own: '自译，未经母语者审校',
   },
   'Passive.status': ['remixed', 'Mob_StaPassiveStatus'],
-  'Acidic.name': ['shattered', 'actors.mobs.acidic.name'],
-  'Albino.name': ['shattered', 'actors.mobs.albino.name'],
-  'Bandit.name': {
-    from: ['shattered', 'actors.mobs.bandit.name'],
-    edits: [['злодій', 'бандит']],
-    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
+  'Acidic.name': {
+    own: '自译，未经母语者审校',
   },
-  'Bat.name': ['shattered', 'actors.mobs.bat.name'],
+  'Albino.name': {
+    own: '自译，未经母语者审校',
+  },
+  'Bandit.name': {
+    own: '自译，未经母语者审校',
+  },
+  'Bat.name': {
+    own: '自译，未经母语者审校',
+  },
   'Bat.defenseVerb': {
     own: '自译，未经母语者审校',
   },
@@ -50,7 +54,9 @@ export default {
   'Brute.enragedStatus': {
     own: '自译，未经母语者审校',
   },
-  'Crab.name': ['shattered', 'actors.mobs.crab.name'],
+  'Crab.name': {
+    own: '自译，未经母语者审校',
+  },
   'Crab.defenseVerb': {
     own: '自译，未经母语者审校',
   },
@@ -81,7 +87,9 @@ export default {
   'Elemental.desc': {
     own: '自译，未经母语者审校',
   },
-  'Eye.name': ['shattered', 'actors.mobs.eye.name'],
+  'Eye.name': {
+    own: '自译，未经母语者审校',
+  },
   'Eye.desc': {
     own: '自译，未经母语者审校',
   },
@@ -92,9 +100,21 @@ export default {
   'FetidRat.defenseVerb': {
     own: '自译，未经母语者审校',
   },
-  'FetidRat.desc': ['remixed', 'FetidRat_Desc'],
-  'Gnoll.name': ['shattered', 'actors.mobs.gnoll.name'],
-  'Gnoll.desc': ['shattered', 'actors.mobs.gnoll.desc'],
+  'FetidRat.desc': {
+    own: '自译，未经母语者审校',
+  },
+  'Gnoll.name': {
+    own: '自译，未经母语者审校',
+  },
+  'Gnoll.desc': {
+    from: ['shattered', 'actors.mobs.gnoll.desc'],
+    edits: [
+      ['- ', '— '],
+      ['нальоту. ', 'нальотів. '],
+      ['берсерки ', 'берсерки, '],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
+  },
   'Golem.name': ['shattered', 'actors.mobs.golem.name'],
   'Golem.defenseVerb': {
     own: '自译，未经母语者审校',
@@ -112,7 +132,9 @@ export default {
   'Goo.pumping': {
     own: '自译，未经母语者审校',
   },
-  'Goo.glurp': ['shattered', 'actors.mobs.goo.defeated'],
+  'Goo.glurp': {
+    own: '自译，未经母语者审校',
+  },
   'Goo.glurpGlurp': ['shattered', 'actors.mobs.goo.notice'],
   'King.name': {
     from: ['remixed', 'King_Name'],
@@ -129,7 +151,12 @@ export default {
     own: '自译，未经母语者审校',
   },
   'King.cannotKill': {
-    own: '自译，未经母语者审校',
+    from: ['remixed', 'King_Info1'],
+    edits: [
+      ['вбити ', 'убити '],
+      ['%s... ', '{hero}... '],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'King.arise': {
     own: '自译，未经母语者审校',
@@ -137,7 +164,9 @@ export default {
   'King.howDare': {
     own: '自译，未经母语者审校',
   },
-  'Undead.name': ['remixed', 'Undead_Name'],
+  'Undead.name': {
+    own: '自译，未经母语者审校',
+  },
   'Undead.defenseVerb': {
     own: '自译，未经母语者审校',
   },
@@ -160,22 +189,28 @@ export default {
   'Monk.disarm': {
     own: '自译，未经母语者审校',
   },
-  'Piranha.name': ['shattered', 'actors.mobs.piranha.name'],
+  'Piranha.name': {
+    from: ['shattered', 'actors.mobs.piranha.name'],
+    edits: [['Велика ', 'велика ']],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
+  },
   'Piranha.desc': {
     own: '自译，未经母语者审校',
   },
-  'Rat.name': ['shattered', 'actors.mobs.rat.name'],
+  'Rat.name': {
+    own: '自译，未经母语者审校',
+  },
   'Rat.desc': {
     own: '自译，未经母语者审校',
   },
-  'Scorpio.name': ['shattered', 'actors.mobs.scorpio.name'],
+  'Scorpio.name': {
+    own: '自译，未经母语者审校',
+  },
   'Scorpio.desc': {
     own: '自译，未经母语者审校',
   },
   'Senior.name': {
-    from: ['shattered', 'actors.mobs.senior.name'],
-    edits: [['монах', 'чернець']],
-    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
+    own: '自译，未经母语者审校',
   },
   'Shaman.name': {
     own: '自译，未经母语者审校',
@@ -190,7 +225,9 @@ export default {
   'Shielded.defenseVerb': {
     own: '自译，未经母语者审校',
   },
-  'Skeleton.name': ['shattered', 'actors.mobs.skeleton.name'],
+  'Skeleton.name': {
+    own: '自译，未经母语者审校',
+  },
   'Skeleton.defenseVerb': {
     own: '自译，未经母语者审校',
   },
@@ -200,24 +237,47 @@ export default {
   'Skeleton.explosion': {
     own: '自译，未经母语者审校',
   },
-  'Spinner.name': ['shattered', 'actors.mobs.spinner.name'],
-  'Spinner.desc': ['remixed', 'Spinner_Desc'],
-  'Statue.name': ['shattered', 'actors.mobs.statue.name'],
+  'Spinner.name': {
+    own: '自译，未经母语者审校',
+  },
+  'Spinner.desc': {
+    from: ['remixed', 'Spinner_Desc'],
+    edits: [
+      [' ', ' зеленкуваті '],
+      ['зелені ', 'печерні '],
+      ['сутичок, даючи перевагу очікуванню, ', 'сутичок. Вони воліють чекати віддалік, '],
+      ['їхня ', ''],
+      ['в ', 'в їхньому '],
+      ['загине ', 'гине '],
+      ['отрути.', 'отруйного укусу.'],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
+  },
+  'Statue.name': {
+    from: ['shattered', 'actors.mobs.statue.name'],
+    edits: [['Жива ', 'жива ']],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
+  },
   'Statue.desc': {
     own: '自译，未经母语者审校',
   },
-  'Succubus.name': ['shattered', 'actors.mobs.succubus.name'],
+  'Succubus.name': {
+    own: '自译，未经母语者审校',
+  },
   'Succubus.desc': {
     own: '自译，未经母语者审校',
   },
-  'Swarm.name': ['shattered', 'actors.mobs.swarm.name'],
+  'Swarm.name': {
+    own: '自译，未经母语者审校',
+  },
   'Swarm.defenseVerb': {
     own: '自译，未经母语者审校',
   },
   'Swarm.desc': {
     from: ['shattered', 'actors.mobs.swarm.desc'],
     edits: [
-      ['розділить його на два дрібніші,але однаково', 'розділяє його на два менші, але не менш'],
+      ['розділить ', 'розділяє '],
+      ['дрібніші,але однаково ', 'менші, але не менш '],
     ],
     reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
@@ -228,7 +288,9 @@ export default {
   'Tengu.otherName': {
     own: '自译，未经母语者审校',
   },
-  'Tengu.freeAtLast': ['shattered', 'actors.mobs.tengu.defeated'],
+  'Tengu.freeAtLast': {
+    own: '自译，未经母语者审校',
+  },
   'Tengu.gotcha': {
     own: '自译，未经母语者审校',
   },
@@ -244,7 +306,9 @@ export default {
   'Thief.carries': {
     own: '自译，未经母语者审校',
   },
-  'Warlock.name': ['shattered', 'actors.mobs.warlock.name'],
+  'Warlock.name': {
+    own: '自译，未经母语者审校',
+  },
   'Warlock.desc': {
     own: '自译，未经母语者审校',
   },
@@ -270,8 +334,12 @@ export default {
   'Yog.hope': {
     own: '自译，未经母语者审校',
   },
-  'RottingFist.name': ['shattered', 'actors.mobs.yogfist$rottingfist.name'],
-  'BurningFist.name': ['shattered', 'actors.mobs.yogfist$burningfist.name'],
+  'RottingFist.name': {
+    own: '自译，未经母语者审校',
+  },
+  'BurningFist.name': {
+    own: '自译，未经母语者审校',
+  },
   'Larva.name': {
     own: '自译，未经母语者审校',
   },

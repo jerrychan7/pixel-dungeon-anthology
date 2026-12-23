@@ -7,7 +7,7 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   Weapon: {
-    identify: 'Тепер тобі досить добре відомий предмет „{item}“, щоб розпізнати його. Це {result}.',
+    identify: 'Тепер тобі досить добре відомий предмет «{item}», щоб розпізнати його. Це {result}.',
     incompatible: 'Взаємодія різних типів магії знищує чари на цій зброї!',
     broken: '{item} (зламано) :{str}',
   },

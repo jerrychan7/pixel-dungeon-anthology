@@ -18,9 +18,7 @@ export default {
     own: '自译，未经母语者审校',
   },
   'MeleeWeapon.damage': {
-    from: ['remixed', 'MeleeWeapon_Info2a'],
-    edits: [],
-    reason: '首尾空白照英文',
+    own: '自译，未经母语者审校',
   },
   'MeleeWeapon.typicalDamage': {
     own: '自译，未经母语者审校',
@@ -84,7 +82,9 @@ export default {
   'MeleeWeapon.lurking': {
     own: '自译，未经母语者审校',
   },
-  'BattleAxe.name': ['shattered', 'items.weapon.melee.battleaxe.name'],
+  'BattleAxe.name': {
+    own: '自译，未经母语者审校',
+  },
   'BattleAxe.info': {
     own: '自译，未经母语者审校',
   },
@@ -102,7 +102,11 @@ export default {
   'Knuckles.info': {
     own: '自译，未经母语者审校',
   },
-  'Longsword.name': ['shattered', 'items.weapon.melee.longsword.name'],
+  'Longsword.name': {
+    from: ['remixed', 'Longsword_Name'],
+    edits: [],
+    reason: '破碎版译成苏格兰大剑（Клеймор），对照英文改用 Remixed 的叫法',
+  },
   'Longsword.info': {
     own: '自译，未经母语者审校',
   },
@@ -121,13 +125,21 @@ export default {
   },
   'ShortSword.name': ['remixed', 'ShortSword_Name'],
   'ShortSword.info': {
-    own: '自译，未经母语者审校',
+    from: ['remixed', 'ShortSword_Info'],
+    edits: [
+      ['Дійсно ', 'Справді досить '],
+      ['буквально ', 'лише '],
+      ['сантиметрів ', 'дюймів '],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'Spear.name': ['shattered', 'items.weapon.melee.spear.name'],
   'Spear.info': {
     own: '自译，未经母语者审校',
   },
-  'Sword.name': ['shattered', 'items.weapon.melee.sword.name'],
+  'Sword.name': {
+    own: '自译，未经母语者审校',
+  },
   'Sword.info': {
     own: '自译，未经母语者审校',
   },

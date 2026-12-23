@@ -1673,7 +1673,7 @@
         "es": ["espada larga"],
         "pt-BR": ["espada longa"],
         "pl": ["miecz półtoraręczny"],
-        "uk": ["клеймор"]
+        "uk": ["довгий меч"]
       }
     },
     {
@@ -2096,7 +2096,7 @@
         "es": ["anillo de precisión"],
         "pt-BR": ["anel da precisão"],
         "pl": ["pierścień celności"],
-        "uk": ["Перстень влучності"]
+        "uk": ["перстень влучності"]
       },
       "from": {
         "fr": "自译"
@@ -2116,7 +2116,7 @@
         "es": ["Anillo de Detección"],
         "pt-BR": ["Anel de Detecção"],
         "pl": ["pierścień wykrywania"],
-        "uk": ["Перстень виявлення"]
+        "uk": ["перстень виявлення"]
       },
       "from": {
         "ja": "自译"
@@ -2146,7 +2146,7 @@
         "es": ["anillo de los elementos"],
         "pt-BR": ["anel dos elementos"],
         "pl": ["pierścień żywiołów"],
-        "uk": ["Перстень стихій"]
+        "uk": ["перстень стихій"]
       },
       "from": {
         "fr": "自译"
@@ -2166,7 +2166,7 @@
         "es": ["anillo de evasión"],
         "pt-BR": ["anel da evasão"],
         "pl": ["pierścień uników"],
-        "uk": ["Перстень ухилення"]
+        "uk": ["перстень ухиляння"]
       },
       "from": {
         "fr": "自译"
@@ -2186,7 +2186,7 @@
         "es": ["Anillo del Regateador"],
         "pt-BR": ["Anel da Barganha"],
         "pl": ["pierścień targowania"],
-        "uk": ["Перстень торговця"]
+        "uk": ["перстень торговця"]
       },
       "from": {
         "zh-Hant": "自译",
@@ -2207,7 +2207,7 @@
         "es": ["anillo de velocidad"],
         "pt-BR": ["anel da pressa"],
         "pl": ["pierścień szybkości"],
-        "uk": ["Перстень швидкості"]
+        "uk": ["перстень швидкості"]
       },
       "from": {
         "fr": "自译"
@@ -2227,7 +2227,7 @@
         "es": ["Anillo del Herbalismo"],
         "pt-BR": ["Anel das Ervas"],
         "pl": ["pierścień zielarstwa"],
-        "uk": ["Перстень травництва"]
+        "uk": ["перстень травництва"]
       },
       "from": {
         "ja": "自译"
@@ -2247,7 +2247,7 @@
         "es": ["Anillo de Remendadura"],
         "pt-BR": ["Anel da Regeneração"],
         "pl": ["pierścień regeneracji"],
-        "uk": ["Перстень регенерації"]
+        "uk": ["перстень регенерації"]
       },
       "from": {
         "ja": "自译"
@@ -2270,7 +2270,7 @@
         "es": ["Anillo de Poder"],
         "pt-BR": ["Anel do Poder"],
         "pl": ["pierścień mocy"],
-        "uk": ["Перстень сили"]
+        "uk": ["перстень сили"]
       },
       "from": {
         "ja": "自译"
@@ -2302,7 +2302,7 @@
         "es": ["Anillo de Saciedad"],
         "pt-BR": ["Anel de Saciedade"],
         "pl": ["pierścień sytości"],
-        "uk": ["Перстень ситості"]
+        "uk": ["перстень ситості"]
       },
       "from": {
         "ja": "自译"
@@ -2334,7 +2334,7 @@
         "es": ["Anillo de Sombras"],
         "pt-BR": ["Anel das Sombras"],
         "pl": ["pierścień cieni"],
-        "uk": ["Перстень тіней"]
+        "uk": ["перстень тіней"]
       },
       "from": {
         "ja": "自译"
@@ -2366,7 +2366,7 @@
         "es": ["Anillo de Espinas"],
         "pt-BR": ["Anel de Espinhos"],
         "pl": ["pierścień cierni"],
-        "uk": ["Перстень шипів"]
+        "uk": ["перстень шипів"]
       },
       "from": {
         "ja": "自译",
@@ -2441,7 +2441,7 @@
         "es": ["Pergamino de Desafío"],
         "pt-BR": ["Pergaminho do Desafio"],
         "pl": ["zwój wyzwania"],
-        "uk": ["Сувій виклику"]
+        "uk": ["сувій виклику"]
       },
       "from": {
         "ja": "自译"
@@ -2551,7 +2551,7 @@
         "es": ["Pergamino de estallido Psiónico"],
         "pt-BR": ["Pergaminho de Explosão Psiônica"],
         "pl": ["zwój wybuchu psionicznego"],
-        "uk": ["Сувій ментального удару"]
+        "uk": ["сувій ментального удару"]
       },
       "from": {
         "ja": "自译"
@@ -2947,7 +2947,7 @@
         "es": ["Varita de Fuego"],
         "pt-BR": ["Varinha de Fogo"],
         "pl": ["różdżka ognistego gromu"],
-        "uk": ["паличка вогнеплюй"]
+        "uk": ["паличка-вогнеплюй"]
       }
     },
     {
@@ -4445,7 +4445,7 @@
         "es": ["ralentizado"],
         "pt-BR": ["lentidão"],
         "pl": ["spowolnienie"],
-        "uk": ["уповільнення"]
+        "uk": ["сповільнення"]
       },
       "sentences": false
     },

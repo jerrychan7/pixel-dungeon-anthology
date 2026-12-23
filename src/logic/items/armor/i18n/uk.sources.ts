@@ -6,7 +6,12 @@ import type { en } from './en';
 // 第三项是取用时去掉的后缀。own 是没照抄的原因。
 export default {
   'Armor.equipCursed': {
-    own: '自译，未经母语者审校',
+    from: ['remixed', 'Armor_EquipCursed'],
+    edits: [
+      ['%s ', '{item}: '],
+      ['твою шкіру', 'тебе'],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'Armor.identify': {
     own: '自译，未经母语者审校',
@@ -15,7 +20,12 @@ export default {
     own: '自译，未经母语者审校',
   },
   'Armor.incompatible': {
-    own: '自译，未经母语者审校',
+    from: ['shattered', 'items.armor.armor.incompatible'],
+    edits: [
+      ['Несумісність ', 'Взаємодія '],
+      ['з цього ', 'на цьому '],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'Armor.enchanted': {
     own: '自译，未经母语者审校',
@@ -34,7 +44,7 @@ export default {
   },
   'Armor.tooHeavy': {
     from: ['shattered', 'items.armor.armor.probably_too_heavy'],
-    edits: [['Здається,', 'Мабуть,']],
+    edits: [['Здається, ', 'Мабуть, ']],
     reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'Armor.wearing': {
@@ -75,9 +85,7 @@ export default {
     own: '自译，未经母语者审校',
   },
   'MageArmor.name': {
-    from: ['remixed', 'MageArmor_Name'],
-    edits: [['роба', 'мантія']],
-    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
+    own: '自译，未经母语者审校',
   },
   'MageArmor.info': {
     own: '自译，未经母语者审校',

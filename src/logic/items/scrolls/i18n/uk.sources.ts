@@ -8,7 +8,11 @@ export default {
   'Scroll.blinded': {
     own: '自译，未经母语者审校',
   },
-  'Scroll.unknownName': ['remixed', 'Scroll_Name'],
+  'Scroll.unknownName': {
+    from: ['remixed', 'Scroll_Name'],
+    edits: [['"%s"', '«{rune}»']],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
+  },
   'Scroll.unknownInfo': {
     own: '自译，未经母语者审校',
   },
@@ -21,11 +25,15 @@ export default {
   'InventoryScroll.no': {
     own: '自译，未经母语者审校',
   },
-  'InventoryScroll.title': ['shattered', 'items.quest.escapecrystal.prompt'],
+  'InventoryScroll.title': {
+    from: ['shattered', 'items.quest.escapecrystal.prompt'],
+    edits: [['Оберіть', 'Обери']],
+    reason: '全篇用 ти 称呼玩家',
+  },
   'ScrollOfChallenge.name': {
     from: ['remixed', 'ScrollOfChallenge_Name'],
-    edits: [],
-    reason: '次序更高的仓库里同一句英文用在别的东西上，不套用',
+    edits: [['Сувій ', 'сувій ']],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'ScrollOfChallenge.roar': {
     own: '自译，未经母语者审校',
@@ -53,14 +61,25 @@ export default {
   },
   'ScrollOfLullaby.name': ['shattered', 'items.scrolls.scrolloflullaby.name'],
   'ScrollOfLullaby.melody': ['remixed', 'ScrollOfLullaby_Info1'],
-  'ScrollOfLullaby.one': ['remixed', 'ScrollOfLullaby_Info2'],
-  'ScrollOfLullaby.many': ['remixed', 'ScrollOfLullaby_Info3'],
+  'ScrollOfLullaby.one': {
+    from: ['remixed', 'ScrollOfLullaby_Info2'],
+    edits: [
+      ['колискову ', 'колискову, '],
+      ['%s ', '{name} '],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
+  },
+  'ScrollOfLullaby.many': {
+    from: ['remixed', 'ScrollOfLullaby_Info3'],
+    edits: [['колискову ', 'колискову, ']],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
+  },
   'ScrollOfLullaby.info': {
     own: '自译，未经母语者审校',
   },
   'ScrollOfMagicMapping.layout': {
     from: ['shattered', 'items.scrolls.scrollofmagicmapping.layout'],
-    edits: [['ви знаєте', 'тобі відомий']],
+    edits: [['ви знаєте ', 'тобі відомий ']],
     reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'ScrollOfMagicMapping.name': ['shattered', 'items.scrolls.scrollofmagicmapping.name'],
@@ -73,8 +92,8 @@ export default {
   },
   'ScrollOfPsionicBlast.name': {
     from: ['remixed', 'ScrollOfPsionicBlast_Name'],
-    edits: [],
-    reason: '次序更高的仓库里同一句英文用在别的东西上，不套用',
+    edits: [['Сувій ', 'сувій ']],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'ScrollOfPsionicBlast.info': {
     own: '自译，未经母语者审校',
@@ -110,7 +129,7 @@ export default {
   },
   'ScrollOfTeleportation.teleported': {
     from: ['shattered', 'items.scrolls.scrollofteleportation.tele'],
-    edits: [['Вас', 'Умить тебе']],
+    edits: [['Вас ', 'Умить тебе ']],
     reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'ScrollOfTeleportation.noTeleport': {
@@ -122,7 +141,12 @@ export default {
   },
   'ScrollOfTerror.name': ['shattered', 'items.scrolls.scrollofterror.name'],
   'ScrollOfTerror.flash': {
-    own: '自译，未经母语者审校',
+    from: ['shattered', 'items.scrolls.scrollofterror.none'],
+    edits: [
+      ['блискучий ', 'сліпучий '],
+      ['світла.', 'світла'],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'ScrollOfTerror.one': ['shattered', 'items.scrolls.scrollofterror.one'],
   'ScrollOfTerror.many': ['shattered', 'items.scrolls.scrollofterror.many'],
@@ -130,7 +154,13 @@ export default {
     own: '自译，未经母语者审校',
   },
   'ScrollOfUpgrade.looksBetter': {
-    own: '自译，未经母语者审校',
+    from: ['remixed', 'ScrollOfUpgrade_LooksBetter'],
+    edits: [
+      ['%s ', '{item}: '],
+      ['дійсно ', ''],
+      ['є ', 'є значно '],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'ScrollOfUpgrade.name': ['shattered', 'items.scrolls.scrollofupgrade.name'],
   'ScrollOfUpgrade.title': ['remixed', 'ScrollOfUpgrade_InvTitle'],

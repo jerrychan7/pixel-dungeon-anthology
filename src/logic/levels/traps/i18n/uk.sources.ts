@@ -1,4 +1,4 @@
-// 每条俄语出自哪个仓库的哪一条，测试按它逐条核对。新写的。
+// 每条乌克兰语出自哪个仓库的哪一条，测试按它逐条核对。新写的。
 
 import type { TranslationSources } from '@shared/i18n';
 import type { en } from './en';
@@ -9,7 +9,7 @@ export default {
   'LightningTrap.name': ['remixed', 'LightningTrap_Name'],
   'LightningTrap.onDeath': {
     from: ['remixed', 'LightningTrap_Desc'],
-    edits: [['прибило розрядом', 'вбиває розряд']],
+    edits: [['прибило розрядом ', 'вбиває розряд ']],
     reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
 } satisfies TranslationSources<typeof en>;

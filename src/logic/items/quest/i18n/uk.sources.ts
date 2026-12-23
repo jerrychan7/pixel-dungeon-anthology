@@ -23,14 +23,25 @@ export default {
   },
   'DwarfToken.name': ['shattered', 'items.quest.dwarftoken.name'],
   'DwarfToken.info': {
-    own: '自译，未经母语者审校',
+    from: ['shattered', 'items.quest.dwarftoken.desc_old'],
+    edits: [
+      ['а також ', 'і '],
+      ['їх творіння ', 'з їхніх більших творінь '],
+      ['маленькі ', ''],
+      [
+        'ювелірні вироби, чи, можливо, якесь посвідчення особи. ',
+        'прикраси, а може, якісь посвідчення. ',
+      ],
+      ['- ', '— '],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'PhantomFish.name': {
     own: '自译，未经母语者审校',
   },
   'PhantomFish.invisible': {
     from: ['shattered', 'items.food.frozencarpaccio.invis'],
-    edits: [['Ви бачите, як ваші', 'Твої']],
+    edits: [['Ви бачите, як ваші ', 'Твої ']],
     reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'PhantomFish.info': {

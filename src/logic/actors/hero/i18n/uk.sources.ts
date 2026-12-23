@@ -1,4 +1,4 @@
-// 每条 ru 译文出自哪个仓库的哪一条，测试按它逐条核对。新写的。
+// 每条 uk 译文出自哪个仓库的哪一条，测试按它逐条核对。新写的。
 
 import type { TranslationSources } from '@shared/i18n';
 import type { en } from './en';
@@ -48,10 +48,14 @@ export default {
     own: '自译，未经母语者审校',
   },
   'Hero.somethingElse': ['remixed', 'Hero_SomethingElse'],
-  'Hero.lockedChest': ['remixed', 'Hero_LockedChest'],
+  'Hero.lockedChest': {
+    from: ['remixed', 'Hero_LockedChest'],
+    edits: [['є ', 'є відповідного ']],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
+  },
   'Hero.lockedDoor': {
     from: ['shattered', 'actors.hero.hero.locked_door'],
-    edits: [['вас', 'тебе']],
+    edits: [['вас ', 'тебе ']],
     reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'Hero.noticed': {
@@ -70,18 +74,23 @@ export default {
   'HeroClass.warrior': ['shattered', 'actors.hero.heroclass.warrior'],
   'HeroClass.warriorPerk1': {
     from: ['remixed', 'HeroClass_WarPerks_0'],
-    edits: [['балами', 'очками']],
+    edits: [['балами ', 'очками ']],
     reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'HeroClass.warriorPerk2': {
-    own: '自译，未经母语者审校',
+    from: ['remixed', 'HeroClass_WarPerks_1'],
+    edits: [
+      ['Який, в майбутньому, ', 'Згодом його '],
+      ['"перекувати" для покращення іншої зброї ', '«перекувати», щоб покращити іншу зброю '],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'HeroClass.warriorPerk3': {
     own: '自译，未经母语者审校',
   },
   'HeroClass.warriorPerk4': {
     from: ['remixed', 'HeroClass_WarPerks_3'],
-    edits: [['Під час їжі воїн', "Будь-яка з'їдена їжа"]],
+    edits: [['Під час їжі воїн ', "Будь-яка з'їдена їжа "]],
     reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'HeroClass.warriorPerk5': ['remixed', 'HeroClass_WarPerks_4'],
@@ -96,12 +105,17 @@ export default {
   'HeroClass.magePerk4': ['remixed', 'HeroClass_MagPerks_3'],
   'HeroClass.magePerk5': {
     from: ['remixed', 'HeroClass_MagPerks_5'],
-    edits: [['"розпізнавання"', 'розпізнавання']],
+    edits: [['"розпізнавання" ', 'розпізнавання ']],
     reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'HeroClass.rogue': ['shattered', 'actors.hero.heroclass.rogue'],
   'HeroClass.roguePerk1': {
-    own: '自译，未经母语者审校',
+    from: ['remixed', 'HeroClass_RogPerks_0'],
+    edits: [
+      ['Крадії ', 'Розбійники '],
+      ['кільцем ', 'перснем '],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'HeroClass.roguePerk2': {
     own: '自译，未经母语者审校',
@@ -126,12 +140,18 @@ export default {
   },
   'HeroClass.huntressPerk4': {
     from: ['remixed', 'HeroClass_HunPerks_3'],
-    edits: [["одиниць здоров'я з краплин", "здоров'я з крапель"]],
+    edits: [
+      ['одиниць ', ''],
+      ['краплин ', 'крапель '],
+    ],
     reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'HeroClass.huntressPerk5': {
     from: ['remixed', 'HeroClass_HunPerks_4'],
-    edits: [['монстрів, що поряд, навіть якщо вони', 'монстрів поблизу, навіть якщо ті']],
+    edits: [
+      ['монстрів, що поряд, ', 'монстрів поблизу, '],
+      ['вони ', 'ті '],
+    ],
     reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'HeroSubClass.gladiator': ['shattered', 'actors.hero.herosubclass.gladiator'],
@@ -144,7 +164,13 @@ export default {
   },
   'HeroSubClass.warlock': ['shattered', 'actors.hero.herosubclass.warlock'],
   'HeroSubClass.warlockDesc': {
-    own: '自译，未经母语者审校',
+    from: ['remixed', 'HeroSubClass_DescWarL'],
+    edits: [
+      ['Після вбивства ', 'Убивши '],
+      ['душу, лікуючи себе ', 'душу. Це гоїть його рани '],
+      ['вгамовуючи ', 'вгамовує '],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'HeroSubClass.battlemage': ['shattered', 'actors.hero.herosubclass.battlemage'],
   'HeroSubClass.battlemageDesc': {

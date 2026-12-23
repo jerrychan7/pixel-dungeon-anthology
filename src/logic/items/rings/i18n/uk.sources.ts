@@ -15,7 +15,9 @@ export default {
     own: '自译，未经母语者审校',
   },
   'Ring.known': {
-    own: '自译，未经母语者审校',
+    from: ['shattered', 'items.rings.ring.known'],
+    edits: [['%s', '{item}']],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'Ring.tightens': {
     own: '自译，未经母语者审校',
@@ -49,60 +51,88 @@ export default {
   'Ring.gems.quartz': ['remixed', 'Ring_Gems_10'],
   'Ring.gems.agate': ['remixed', 'Ring_Gems_11'],
   'RingOfAccuracy.name': {
-    from: ['shattered', 'items.rings.ringofaccuracy.name'],
-    edits: [['точності', 'влучності']],
-    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
-  },
-  'RingOfAccuracy.info': {
     own: '自译，未经母语者审校',
   },
-  'RingOfDetection.name': ['remixed', 'RingOfDetection_Name'],
+  'RingOfAccuracy.info': {
+    from: ['remixed', 'RingOfAccuracy_Info'],
+    edits: [
+      ['покращить ', 'збільшує '],
+      ['попасти ', 'влучити '],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
+  },
+  'RingOfDetection.name': {
+    from: ['remixed', 'RingOfDetection_Name'],
+    edits: [['Перстень ', 'перстень ']],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
+  },
   'RingOfDetection.info': {
     own: '自译，未经母语者审校',
   },
   'RingOfElements.name': {
-    from: ['shattered', 'items.rings.ringofelements.name'],
-    edits: [['елементів', 'стихій']],
-    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
+    own: '自译，未经母语者审校',
   },
   'RingOfElements.info': {
     own: '自译，未经母语者审校',
   },
-  'RingOfEvasion.name': ['shattered', 'items.rings.ringofevasion.name'],
-  'RingOfEvasion.info': {
+  'RingOfEvasion.name': {
     own: '自译，未经母语者审校',
   },
-  'RingOfHaggler.name': ['remixed', 'RingOfHaggler_Name'],
+  'RingOfEvasion.info': {
+    from: ['remixed', 'RingOfEvasion_Info'],
+    edits: [
+      ['збільшить ', 'збільшує '],
+      ['ворожої атаки.', 'атаки ворога.'],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
+  },
+  'RingOfHaggler.name': {
+    own: '自译，未经母语者审校',
+  },
   'RingOfHaggler.info': {
     own: '自译，未经母语者审校',
   },
-  'RingOfHaste.name': ['shattered', 'items.rings.ringofhaste.name'],
+  'RingOfHaste.name': {
+    from: ['shattered', 'items.rings.ringofhaste.name'],
+    edits: [['Перстень ', 'перстень ']],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
+  },
   'RingOfHaste.info': {
     own: '自译，未经母语者审校',
   },
   'RingOfHerbalism.name': {
-    from: ['remixed', 'RingOfHerbalism_Name'],
-    edits: [['травник', 'травництва']],
-    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
+    own: '自译，未经母语者审校',
   },
   'RingOfHerbalism.info': ['remixed', 'RingOfHerbalism_Info'],
-  'RingOfMending.name': ['remixed', 'RingOfMending_Name'],
+  'RingOfMending.name': {
+    from: ['remixed', 'RingOfMending_Name'],
+    edits: [['Перстень ', 'перстень ']],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
+  },
   'RingOfMending.info': {
     own: '自译，未经母语者审校',
   },
-  'RingOfPower.name': ['remixed', 'RingOfPower_Name'],
+  'RingOfPower.name': {
+    own: '自译，未经母语者审校',
+  },
   'RingOfPower.info': {
     own: '自译，未经母语者审校',
   },
-  'RingOfSatiety.name': ['remixed', 'RingOfSatiety_Name'],
+  'RingOfSatiety.name': {
+    own: '自译，未经母语者审校',
+  },
   'RingOfSatiety.info': {
     own: '自译，未经母语者审校',
   },
-  'RingOfShadows.name': ['remixed', 'RingOfShadows_Name'],
+  'RingOfShadows.name': {
+    own: '自译，未经母语者审校',
+  },
   'RingOfShadows.info': {
     own: '自译，未经母语者审校',
   },
-  'RingOfThorns.name': ['remixed', 'RingOfThorns_Name'],
+  'RingOfThorns.name': {
+    own: '自译，未经母语者审校',
+  },
   'RingOfThorns.info': {
     own: '自译，未经母语者审校',
   },

@@ -57,7 +57,11 @@ export default {
     own: '自译，未经母语者审校',
   },
   'WndBlacksmith.name': ['shattered', 'actors.mobs.npcs.blacksmith.name'],
-  'WndBlacksmith.prompt': ['remixed', 'WndBlacksmith_Prompt'],
+  'WndBlacksmith.prompt': {
+    from: ['remixed', 'WndBlacksmith_Prompt'],
+    edits: [['у ', 'в ']],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
+  },
   'WndBlacksmith.select': ['remixed', 'WndBlacksmith_Select'],
   'WndBlacksmith.firstItem': {
     own: '自译，未经母语者审校',
@@ -104,7 +108,7 @@ export default {
   'WndRanking.potionsCooked': ['remixed', 'WndRanking_StaAlchemy'],
   'WndRanking.ankhsUsed': {
     from: ['remixed', 'WndRanking_StaAnkhs'],
-    edits: [['Анкхів', 'Анхів']],
+    edits: [['Анкхів ', 'Анхів ']],
     reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'WndRanking.error': ['shattered', 'windows.wndranking.error'],
@@ -121,7 +125,9 @@ export default {
   },
   'WndSettings.immersive': ['remixed', 'WndSettings_Immersive'],
   'WndSettings.brightness': ['shattered', 'windows.wndsettings$displaytab.brightness'],
-  'WndSettings.quickslot': ['remixed', 'WndSettings_SecondQuickslot'],
+  'WndSettings.quickslot': {
+    own: '自译，未经母语者审校',
+  },
   'WndSettings.music': ['remixed', 'WndSettings_Music'],
   'WndSettings.sound': ['remixed', 'WndSettings_Sound'],
 } satisfies TranslationSources<typeof en>;

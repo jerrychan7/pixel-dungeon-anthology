@@ -1,4 +1,4 @@
-// 每条俄语出自哪个仓库的哪一条，测试按它逐条核对。新写的。
+// 每条乌克兰语出自哪个仓库的哪一条，测试按它逐条核对。新写的。
 
 import type { TranslationSources } from '@shared/i18n';
 import type { en } from './en';
@@ -18,9 +18,7 @@ export default {
     own: '自译，未经母语者审校',
   },
   'Journal.wellOfHealth': {
-    from: ['shattered', 'journal.notes$landmark.well_of_health'],
-    edits: [['колодязь', 'Колодязь']],
-    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
+    own: '自译，未经母语者审校',
   },
   'Journal.wellOfAwareness': {
     own: '自译，未经母语者审校',
@@ -35,7 +33,9 @@ export default {
   },
   'Journal.statue': ['shattered', 'actors.mobs.statue.name'],
   'Journal.ghost': ['shattered', 'actors.mobs.npcs.ghost.name'],
-  'Journal.wandmaker': ['shattered', 'actors.mobs.npcs.wandmaker.name'],
+  'Journal.wandmaker': {
+    own: '自译，未经母语者审校',
+  },
   'Journal.troll': ['shattered', 'actors.mobs.npcs.blacksmith.name'],
   'Journal.imp': {
     own: '自译，未经母语者审校',
@@ -48,7 +48,12 @@ export default {
   },
   'LevelChange.nightMode': ['remixed', 'GameScene_NightMode'],
   'LevelChange.chasm': {
-    own: '自译，未经母语者审校',
+    from: ['shattered', 'levels.level$feeling.chasm_desc'],
+    edits: [
+      ['Ваші ', 'Твої '],
+      ['підземеллі', 'підземеллі.'],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'LevelChange.water': ['remixed', 'GameScene_Water'],
   'LevelChange.grass': {
@@ -58,7 +63,10 @@ export default {
   },
   'LevelChange.secrets': {
     from: ['shattered', 'levels.level$feeling.secrets_desc'],
-    edits: [['ховає багато таємниць', 'приховує багато таємниць.']],
+    edits: [
+      ['ховає ', 'приховує '],
+      ['таємниць', 'таємниць.'],
+    ],
     reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
 } satisfies TranslationSources<typeof en>;

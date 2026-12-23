@@ -25,7 +25,7 @@ export default {
   'AmuletScene.stay': ['shattered', 'scenes.amuletscene.stay'],
   'BadgesScene.title': {
     from: ['shattered', 'windows.wndjournal$badgestab.title_main_menu'],
-    edits: [['Ваші', 'Твої']],
+    edits: [['Ваші ', 'Твої ']],
     reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'BadgesScene.locked': {

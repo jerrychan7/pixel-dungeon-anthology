@@ -7,20 +7,43 @@ import type { en } from './en';
 export default {
   'Keyring.name': {
     from: ['remixed', 'Keyring_Name'],
-    edits: [["зв'язка", 'кільце']],
+    edits: [["зв'язка ", 'кільце ']],
     reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'Keyring.info': {
-    own: '自译，未经母语者审校',
+    from: ['remixed', 'Keyring_Info'],
+    edits: [
+      ["Ця мідна зв'язка ", 'Це мідне кільце '],
+      ['дозволить ', 'дозволяє '],
+      ['твої ', ''],
+      ['інших ', 'решти '],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
-  'ScrollHolder.name': ['shattered', 'items.bags.scrollholder.name'],
+  'ScrollHolder.name': {
+    from: ['shattered', 'items.bags.scrollholder.name'],
+    edits: [['Футляр ', 'футляр ']],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
+  },
   'ScrollHolder.info': {
     own: '自译，未经母语者审校',
   },
   'SeedPouch.name': ['remixed', 'SeedPouch_Name'],
-  'SeedPouch.info': ['remixed', 'SeedPouch_Info'],
+  'SeedPouch.info': {
+    from: ['remixed', 'SeedPouch_Info'],
+    edits: [['велику ', 'будь-яку ']],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
+  },
   'WandHolster.name': ['remixed', 'WandHolster_Name'],
   'WandHolster.info': {
-    own: '自译，未经母语者审校',
+    from: ['remixed', 'WandHolster_Info'],
+    edits: [
+      ['Це - ', 'Цей '],
+      ['л ', 'л зроблено '],
+      ['и ', 'и якоїсь '],
+      ['Він дозволяє компактно тримати ', 'У ньому зручно носити '],
+      ['%d ', '{size} '],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
 } satisfies TranslationSources<typeof en>;

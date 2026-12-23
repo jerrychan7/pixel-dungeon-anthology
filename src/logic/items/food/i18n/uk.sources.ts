@@ -11,11 +11,15 @@ export default {
     own: '自译，未经母语者审校',
   },
   'Food.name': ['shattered', 'items.food.food.name'],
-  'Food.info': ['shattered', 'items.food.food.desc'],
+  'Food.info': {
+    from: ['shattered', 'items.food.food.desc'],
+    edits: [['м’ясо, ', "м'ясо, "]],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
+  },
   'FrozenCarpaccio.name': ['shattered', 'items.food.frozencarpaccio.name'],
   'FrozenCarpaccio.invisible': {
     from: ['shattered', 'items.food.frozencarpaccio.invis'],
-    edits: [['Ви бачите, як ваші', 'Твої']],
+    edits: [['Ви бачите, як ваші ', 'Твої ']],
     reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'FrozenCarpaccio.harden': {
@@ -33,7 +37,7 @@ export default {
   'MysteryMeat.name': ['shattered', 'items.food.mysterymeat.name'],
   'MysteryMeat.eaten': {
     from: ['shattered', 'items.food.mysterymeat.eat_msg'],
-    edits: [['мала', 'мала...']],
+    edits: [['мала ', 'мала... ']],
     reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'MysteryMeat.hot': ['shattered', 'items.food.mysterymeat.hot'],
@@ -48,7 +52,7 @@ export default {
   },
   'MysteryMeat.info': {
     from: ['shattered', 'items.food.mysterymeat.desc'],
-    edits: [['Їжте', 'Їж']],
+    edits: [['Їжте ', 'Їж ']],
     reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'OverpricedRation.name': {

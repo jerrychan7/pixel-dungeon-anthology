@@ -1,4 +1,4 @@
-// 每条 ru 译文出自哪个仓库的哪一条，测试按它逐条核对。新写的。
+// 每条 uk 译文出自哪个仓库的哪一条，测试按它逐条核对。新写的。
 
 import type { TranslationSources } from '@shared/i18n';
 import type { en } from './en';
@@ -18,9 +18,7 @@ export default {
     own: '自译，未经母语者审校',
   },
   'Burning.death': {
-    from: ['shattered', 'actors.buffs.burning.ondeath'],
-    edits: [['Ви згоріли', 'Ти гориш']],
-    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
+    own: '自译，未经母语者审校',
   },
   'Burning.name': {
     own: '自译，未经母语者审校',
@@ -52,7 +50,7 @@ export default {
   },
   'Hunger.death': {
     from: ['shattered', 'actors.buffs.hunger.ondeath'],
-    edits: [['Ви померли', 'Ти вмираєш']],
+    edits: [['Ви померли ', 'Ти вмираєш ']],
     reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'Hunger.hungryName': {
@@ -85,7 +83,7 @@ export default {
   },
   'Poison.death': {
     from: ['shattered', 'actors.buffs.poison.ondeath'],
-    edits: [['Ви померли', 'Ти вмираєш']],
+    edits: [['Ви померли ', 'Ти вмираєш ']],
     reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'Rage.name': {

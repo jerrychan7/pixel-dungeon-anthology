@@ -6,13 +6,25 @@ import type { en } from './en';
 // 第三项是取用时去掉的后缀。own 是没照抄的原因。
 export default {
   'Wand.wood': {
-    own: '自译，未经母语者审校',
+    from: ['remixed', 'Wand_Wood'],
+    edits: [
+      ['тоненька ', 'тонка '],
+      ['%s ', '{wood} '],
+      ['трапиться, ', 'станеться, '],
+      ['махнути нею.', 'нею скористатися?'],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'Wand.damage': {
     own: '自译，未经母语者审校',
   },
   'Wand.weapon': {
-    own: '自译，未经母语者审校',
+    from: ['remixed', 'Wand_Weapon'],
+    edits: [
+      ['Ти не можеш ', 'Цю паличку можна '],
+      ['цю паличку ', ''],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'Wand.fizzles': {
     own: '自译，未经母语者审校',
@@ -32,7 +44,9 @@ export default {
   },
   'Wand.woods.holly': ['remixed', 'Wand_Wood_Types_0'],
   'Wand.woods.yew': ['remixed', 'Wand_Wood_Types_1'],
-  'Wand.woods.ebony': ['remixed', 'Wand_Wood_Types_2'],
+  'Wand.woods.ebony': {
+    own: '自译，未经母语者审校',
+  },
   'Wand.woods.cherry': ['remixed', 'Wand_Wood_Types_3'],
   'Wand.woods.teak': ['remixed', 'Wand_Wood_Types_4'],
   'Wand.woods.rowan': ['remixed', 'Wand_Wood_Types_5'],
@@ -66,16 +80,23 @@ export default {
   },
   'WandOfDisintegration.name': {
     from: ['shattered', 'items.wands.wandofdisintegration.name'],
-    edits: [['жезл', 'паличка']],
+    edits: [['жезл ', 'паличка ']],
     reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'WandOfDisintegration.info': {
-    own: '自译，未经母语者审校',
+    from: ['remixed', 'WandOfDisintegration_Info'],
+    edits: [
+      ['генерує руйнівний ', 'випромінює '],
+      ['ь ', 'ь руйнівної '],
+      ['який проникає крізь ', 'що пронизує '],
+      ['Чим ', 'Що '],
+      ['пройде, тим більше ', 'вразить, то більшої '],
+      ['кожній з них.', 'кожній.'],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'WandOfFirebolt.name': {
-    from: ['remixed', 'WandOfFirebolt_Name'],
-    edits: [['Паличка', 'паличка']],
-    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
+    own: '自译，未经母语者审校',
   },
   'WandOfFirebolt.killed': {
     own: '自译，未经母语者审校',
@@ -99,7 +120,7 @@ export default {
   },
   'WandOfLightning.name': {
     from: ['shattered', 'items.wands.wandoflightning.name'],
-    edits: [['жезл', 'паличка']],
+    edits: [['жезл ', 'паличка ']],
     reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'WandOfLightning.killed': {
@@ -114,7 +135,7 @@ export default {
   },
   'WandOfMagicMissile.name': {
     from: ['shattered', 'items.wands.wandofmagicmissile.name'],
-    edits: [['жезл', 'паличка']],
+    edits: [['жезл ', 'паличка ']],
     reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'WandOfMagicMissile.killed': {
@@ -124,9 +145,7 @@ export default {
     own: '自译，未经母语者审校',
   },
   'WandOfPoison.name': {
-    from: ['remixed', 'WandOfPoison_Name'],
-    edits: [['Паличка', 'паличка']],
-    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
+    own: '自译，未经母语者审校',
   },
   'WandOfPoison.nothing': ['remixed', 'WandOfPoison_Info1'],
   'WandOfPoison.info': {
@@ -143,14 +162,21 @@ export default {
   },
   'WandOfRegrowth.name': {
     from: ['shattered', 'items.wands.wandofregrowth.name'],
-    edits: [['жезл', 'паличка']],
+    edits: [['жезл ', 'паличка ']],
     reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'WandOfRegrowth.nothing': ['remixed', 'WandOfRegrowth_Info1'],
-  'WandOfRegrowth.info': ['remixed', 'WandOfRegrowth_Info'],
+  'WandOfRegrowth.info': {
+    from: ['remixed', 'WandOfRegrowth_Info'],
+    edits: [
+      ['"Коли ', '«Коли '],
+      ['перервати!"', 'перервати!»'],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
+  },
   'WandOfSlowness.name': {
     from: ['remixed', 'WandOfSlowness_Name'],
-    edits: [['Паличка', 'паличка']],
+    edits: [['Паличка ', 'паличка ']],
     reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
   'WandOfSlowness.nothing': ['remixed', 'WandOfSlowness_Info1'],

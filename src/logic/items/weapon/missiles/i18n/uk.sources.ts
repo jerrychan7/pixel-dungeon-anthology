@@ -5,7 +5,9 @@ import type { en } from './en';
 
 // 第三项是取用时去掉的后缀。own 是没照抄的原因。
 export default {
-  'Boomerang.name': ['shattered', 'items.weapon.missiles.boomerang.name'],
+  'Boomerang.name': {
+    own: '自译，未经母语者审校',
+  },
   'Boomerang.info': {
     own: '自译，未经母语者审校',
   },
@@ -13,25 +15,38 @@ export default {
   'CurareDart.info': {
     own: '自译，未经母语者审校',
   },
-  'Dart.name': ['shattered', 'items.weapon.missiles.darts.dart.name'],
+  'Dart.name': {
+    own: '自译，未经母语者审校',
+  },
   'Dart.info': {
     own: '自译，未经母语者审校',
   },
-  'IncendiaryDart.name': ['shattered', 'items.weapon.missiles.darts.incendiarydart.name'],
+  'IncendiaryDart.name': {
+    own: '自译，未经母语者审校',
+  },
   'IncendiaryDart.info': {
     own: '自译，未经母语者审校',
   },
-  'Javelin.name': ['shattered', 'items.weapon.missiles.javelin.name'],
+  'Javelin.name': {
+    own: '自译，未经母语者审校',
+  },
   'Javelin.info': {
     own: '自译，未经母语者审校',
   },
-  'MissileWeapon.title': ['remixed', 'MissileWeapon_Missiles'],
+  'MissileWeapon.title': {
+    own: '自译，未经母语者审校',
+  },
   'MissileWeapon.yes': {
     from: ['shattered', 'items.artifacts.chaliceofblood.yes'],
-    edits: [['розумію, що я', 'знаю, що']],
+    edits: [
+      ['розумію, ', 'знаю, '],
+      ['о я ', 'о '],
+    ],
     reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },
-  'MissileWeapon.no': ['shattered', 'items.weapon.melee.magesstaff.no'],
+  'MissileWeapon.no': {
+    own: '自译，未经母语者审校',
+  },
   'MissileWeapon.sure': {
     own: '自译，未经母语者审校',
   },

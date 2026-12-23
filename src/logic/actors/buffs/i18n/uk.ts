@@ -37,10 +37,10 @@ export default {
     name: 'замороження',
   },
   Fury: {
-    name: 'Лють',
+    name: 'лють',
   },
   GasesImmunity: {
-    name: 'Імунітет до газів',
+    name: 'імунітет до газів',
   },
   Hunger: {
     hungry: 'Тобі хочеться їсти.',
@@ -62,8 +62,8 @@ export default {
     name: 'ментальний зір',
   },
   Ooze: {
-    killed: '{name}: ось хто тебе вбиває...',
-    name: 'Їдкий слиз',
+    killed: '{name} вбиває тебе...',
+    name: 'їдкий слиз',
   },
   Paralysis: {
     name: 'параліч',
@@ -73,7 +73,7 @@ export default {
     death: 'Ти вмираєш від отрути...',
   },
   Rage: {
-    name: 'Сліпа лють',
+    name: 'сліпа лють',
   },
   Roots: {
     name: 'укорінення',
@@ -82,13 +82,13 @@ export default {
     name: 'злиття з тінню',
   },
   Slow: {
-    name: 'уповільнення',
+    name: 'сповільнення',
   },
   SnipersMark: {
-    name: 'На прицілі',
+    name: 'на прицілі',
   },
   Terror: {
-    name: 'Жах',
+    name: 'жах',
   },
   Vertigo: {
     name: 'запаморочення',
