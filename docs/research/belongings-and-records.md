@@ -181,6 +181,7 @@
 - `load` 只在列表是 `null` 时读一次。[Rankings.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Rankings.java#load:125-129) 任何异常都吞掉：文件不存在时，列表是空的，其余是 0。[Rankings.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Rankings.java#load) 内容坏了时结果一样，下一次提交会把坏文件覆盖掉。
 - 局数读出来是 0 时用记录的条数代替；胜局数是 0 时数一遍列表里的胜利。[Rankings.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Rankings.java#load:141-153) 这是给没有这两个键的旧文件用的。
 - 列表里恢复失败的记录是 `null`，原样加进去，以后读它的时候才抛错。[Rankings.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Rankings.java#load:136-138)
+- 网页版有意不同：恢复失败的记录，以及不是记录的项，读的时候跳过，原版是整个榜打不开。最近一局的位置跟着前移；坏的正是它时记成 -1，不标任何一条。局数和胜局数用文件里存的，不减。跳过时先把原文件另存一份，再马上写回读出来的记录。漏登记类编号的错误照常抛出。
 
 ### 页面怎么用
 

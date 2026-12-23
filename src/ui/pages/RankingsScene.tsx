@@ -20,7 +20,7 @@ import { fitScale, focusPage, listenEscape } from './page-frame';
 import '../widgets/widgets.css';
 import './pages.css';
 
-// 有一条记录坏了时查询会抛错。渲染途中抛错会让整个界面不再响应，所以在这里接住，返回 null。
+// 单条坏记录由逻辑跳过。查询仍然抛错时，渲染途中抛错会让整个界面不再响应，所以在这里接住，返回 null。
 function readRankings() {
   try {
     return GameQueries.rankings();

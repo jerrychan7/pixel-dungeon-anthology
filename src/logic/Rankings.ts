@@ -90,7 +90,7 @@ export class Rankings {
 
   // 还没有读过文件时是 null。
   static recordsOrNull: RankingsRecord[] | null = null;
-  // 最近一局在 records 里的位置。
+  // 最近一局在 records 里的位置。那一条读不出来被跳过时是 -1。
   static lastRecord = 0;
   static totalNumber = 0;
   static wonNumber = 0;
@@ -165,19 +165,35 @@ export class Rankings {
       return;
     }
 
+    // 有意和原版不同：某一项读不出来时跳过它，其余照常用。原版把它当成空项留在列表里，读到时出错，整个榜打不开。
+    const stored = bundle.getCollection(RECORDS);
+    const storedLatest = bundle.getInt(LATEST);
     const records: RankingsRecord[] = [];
-    for (const record of bundle.getCollection(RECORDS)) {
-      if (!(record instanceof RankingsRecord)) {
-        throw new TypeError('排行榜文件有一项不是记录，或者没有恢复成功。');
+    // 最近一局在跳过以后的列表里的位置。它自己读不出来时是 -1，不标任何一条。
+    let latest = storedLatest;
+    stored.forEach((record, index) => {
+      if (record instanceof RankingsRecord) {
+        records.push(record);
+      } else if (index < storedLatest) {
+        latest -= 1;
+      } else if (index === storedLatest) {
+        latest = -1;
       }
-      records.push(record);
-    }
+    });
 
     Rankings.recordsOrNull = records;
-    Rankings.lastRecord = bundle.getInt(LATEST);
-    // 旧文件没有后面两个数，用列表里的代替。
+    Rankings.lastRecord = latest;
+    // 旧文件没有后面两个数，用列表里的代替。跳过了记录时，文件里存的数不减。
     Rankings.totalNumber = bundle.getInt(TOTAL) || records.length;
     Rankings.wonNumber = bundle.getInt(WON) || records.filter((rec) => rec.win).length;
+
+    const skipped = stored.length - records.length;
+    if (skipped > 0) {
+      console.error(`排行榜文件有 ${skipped} 条记录读不出来，跳过它们，原文件另存一份`);
+      // setAside 会删掉原文件，所以马上把读出来的记录写回去。写回以后文件里没有坏记录，不会再另存第二次。
+      files.setAside(Rankings.RANKINGS_FILE);
+      Rankings.save();
+    }
   }
 }
 

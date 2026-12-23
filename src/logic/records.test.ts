@@ -3,6 +3,7 @@
 import type { ItemWorld } from '@logic/testing/item-world';
 import { Hero } from '@logic/actors/hero/Hero';
 import { HeroClass } from '@logic/actors/hero/HeroClass';
+import { Badges } from '@logic/Badges';
 import { Bones } from '@logic/Bones';
 import { Dungeon } from '@logic/Dungeon';
 import { DungeonSaves } from '@logic/DungeonSaves';
@@ -11,7 +12,7 @@ import { Gold } from '@logic/items/Gold';
 import { Dagger } from '@logic/items/weapon/melee/Dagger';
 import { Journal, JournalFeature } from '@logic/Journal';
 import { files } from '@logic/outside';
-import { Rankings } from '@logic/Rankings';
+import { Rankings, RankingsRecord } from '@logic/Rankings';
 import { registerAll, storedClasses } from '@logic/register-all';
 import { Statistics } from '@logic/Statistics';
 import { newItemWorld } from '@logic/testing/item-world';
@@ -164,6 +165,73 @@ describe('排行榜', () => {
     Rankings.load();
     expect(setAside).toHaveBeenCalledWith(Rankings.RANKINGS_FILE);
     expect(Rankings.records).toEqual([]);
+  });
+
+  // 分数依次是 40、30、20、10 的榜，broken 里的位置读不出来，最近一局在第 latest 条。
+  function writeBroken(broken: readonly number[], latest: number): void {
+    const records = [40, 30, 20, 10].map((score, index) => {
+      const record = new RankingsRecord();
+      record.score = score;
+      if (broken.includes(index)) {
+        Reflect.set(record, 'heroClass', 'NOBODY');
+      }
+      return record;
+    });
+    const bundle = files.newBundle();
+    bundle.put('records', records);
+    bundle.put('latest', latest);
+    bundle.put('total', 9);
+    bundle.put('won', 2);
+    files.write(Rankings.RANKINGS_FILE, bundle);
+  }
+
+  const storedCount = (name: string) => files.read(name)?.getCollection('records').length;
+
+  test.each([
+    ['坏的在最近一局前面', [0], 2, [30, 20, 10], 1],
+    ['坏的在最近一局后面', [3], 1, [40, 30, 20], 1],
+    ['坏的正是最近一局', [1], 1, [40, 20, 10], -1],
+    ['多条坏', [0, 1, 3], 2, [20], 0],
+    ['全部坏', [0, 1, 2, 3], 2, [], -1],
+  ])('记录读不出来时跳过：%s', (_name, broken, latest, scores, expected) => {
+    writeBroken(broken, latest);
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const setAside = vi.spyOn(files, 'setAside');
+    Rankings.load();
+    expect(Rankings.records.map((r) => r.score)).toEqual(scores);
+    expect([Rankings.lastRecord, Rankings.totalNumber, Rankings.wonNumber]).toEqual([
+      expected,
+      9,
+      2,
+    ]);
+    expect(storedCount(Rankings.RANKINGS_FILE)).toBe(scores.length);
+    expect(storedCount(`${Rankings.RANKINGS_FILE}.bad`)).toBe(4);
+
+    Rankings.recordsOrNull = null;
+    Rankings.load();
+    expect(Rankings.lastRecord).toBe(expected);
+    expect(setAside).toHaveBeenCalledTimes(1);
+    expect(error).toHaveBeenCalledTimes(1);
+  });
+
+  test('有坏记录时照样能提交，好记录、新记录和另存的文件都在', () => {
+    writeBroken([1], 1);
+    Badges.loadGlobal();
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    submit(5);
+    expect(Rankings.records.map((r) => r.score)).toEqual([105, 40, 20, 10]);
+    expect([Rankings.lastRecord, Rankings.totalNumber]).toEqual([0, 10]);
+    expect(storedCount(Rankings.RANKINGS_FILE)).toBe(4);
+    expect(storedCount(`${Rankings.RANKINGS_FILE}.bad`)).toBe(4);
+  });
+
+  test('不是记录的项也跳过', () => {
+    const bundle = files.newBundle();
+    bundle.put('records', [new Gold(), new RankingsRecord()]);
+    files.write(Rankings.RANKINGS_FILE, bundle);
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    Rankings.load();
+    expect(Rankings.records).toHaveLength(1);
   });
 
   test('超过上限时新的一局总留下', () => {

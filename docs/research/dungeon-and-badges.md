@@ -559,7 +559,7 @@ export interface SaveStorage extends SaveFiles {
 
 - 游戏文件和关卡文件：读档时错误往外抛，过场页提示玩家，和原版一样。[InterlevelScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/InterlevelScene.java#create:144-152) 选职业页当作没有存档。[GamesInProgress.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/GamesInProgress.java#check)
 - 游戏文件读不出摘要时，选职业页当作没有存档，另外显示一句提示。在这个职业上开新局之前，先把坏的游戏文件另存一份，新局才不会把它盖掉。读得出摘要的文件不动。原版没有提示，新局直接盖掉坏文件。
-- 徽章文件和排行榜文件：先把坏的内容另存一份，再从空的开始。排行榜文件只有整个读不出来时这样做；能读出来、其中某一项记录坏了时仍然抛错。
+- 徽章文件和排行榜文件：先把坏的内容另存一份，再从空的开始。排行榜文件能读出来、只是其中某些记录坏了时，也先把原文件另存一份，再跳过坏记录、写回其余的，见[记录的读和写](belongings-and-records.md#读和写)。
 
 ### 放在哪里、怎么拆
 
@@ -621,4 +621,5 @@ export interface SaveStorage extends SaveFiles {
 - **护身符页选结束时保存徽章。** 网页版在 `endWithAmulet` 末尾调用 `Badges.saveGlobal`，否则带挑战通关的徽章要等下次离开地牢才写，中间刷新页面就没了。
 - **多存几次。** 每次进入地牢页都存一次，见[「什么时候调用 saveAll」](#什么时候调用-saveall)。
 - **坏掉的徽章文件和排行榜文件先另存一份，再新建。** 原版徽章文件坏了时抛空指针；[Badges.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Badges.java#loadGlobal) 排行榜文件坏了时直接当成空的，下次提交就把它盖掉。[Rankings.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Rankings.java#load:131-156)
+- **排行榜里的坏记录跳过。** 原版有一条记录读不出来时整个榜打不开。网页版跳过那一条，另存原文件，其余照常显示，死亡和通关时写排行榜也不因此出错。
 - **写失败会重试，并且提示玩家。** 原版两样都没有。
