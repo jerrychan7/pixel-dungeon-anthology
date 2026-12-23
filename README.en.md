@@ -22,7 +22,7 @@ Node.js 26 or newer is required, and the `engines` field in `package.json` requi
 
 ```sh
 pnpm install      # install dependencies
-pnpm dev          # start the dev server at http://127.0.0.1:5173
+pnpm dev          # start the dev server at http://127.0.0.1:5173 (plus https addresses on the LAN, see below)
 pnpm test         # run all tests
 pnpm run test:src # run only the tests under src/; test:scripts runs only those under scripts/
 pnpm run mutate <source file> <mutations file>  # break the implementation one edit at a time and see whether the tests fail
@@ -35,6 +35,17 @@ pnpm run md-graph # query docs section by section (md-graph subcommands)
 pnpm run build    # type-check, then bundle into dist/
 pnpm run fonts    # report the pixel font subsets the build will cut, and any missing characters
 ```
+
+### Opening it from another device on the LAN
+
+After `pnpm dev` or `pnpm preview` starts, every LAN IPv4 address of this machine (`10.*`, `172.16.*` to `172.31.*`, `192.168.*`) accepts `https` connections on the same port and forwards them unchanged to the local server. They are listed as the `Network:` lines. On this machine, keep using `http`.
+
+- While this is on, **anyone on the same network can open the game**; with `pnpm dev` they can also read the project source and make this machine's editor open project files. Use it only on networks you trust. Set `PD_LAN=off` to turn it off, for example `PD_LAN=off pnpm dev`.
+- It has to be `https`: saving needs `navigator.locks`, which browsers do not provide on `http` LAN addresses.
+- The certificate is generated on this machine with `openssl` on first use and kept in `.lan-cert.ignore/` (not committed). It is regenerated when the machine gets an address that the certificate does not list. The browser warns that it is not trusted the first time; choose to continue.
+- Saves belong to the address: `localhost` and each LAN address have their own. After this machine's LAN address changes, saves made under the old address are not visible under the new one.
+- Without `openssl`, a message is printed and LAN access stays off. With `--host`, Vite listens on the network itself and none of the above applies.
+- Only tried on macOS. Linux, Windows and Termux are untested. On Windows `openssl` must be on `PATH`; on Termux, if Node cannot read the network interfaces, only a message is printed.
 
 The original images and sounds are committed under `assets/original/pixel-dungeon/`, and the source pixel fonts under `assets/fusion-pixel/`. The sprite atlas, the sound pack, the UI fonts and the pixel font subsets are generated from them by the build and the dev server and are not committed (see [tech-stack.md](docs/architecture/tech-stack.md#原版的图片和声音从哪里来), in Chinese), so development, tests and builds do not need `pd.ignore/`.
 
