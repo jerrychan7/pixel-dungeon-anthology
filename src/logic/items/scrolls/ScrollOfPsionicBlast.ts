@@ -10,11 +10,14 @@ import { Scroll } from '@logic/items/scrolls/Scroll';
 import { LevelGrid } from '@logic/levels/LevelGrid';
 import { Random, notify } from '@logic/outside';
 import { at } from '@shared/at';
+import { t } from '@logic/items/scrolls/i18n';
+
+const NAME = () => t('ScrollOfPsionicBlast.name');
 
 export class ScrollOfPsionicBlast extends Scroll {
   constructor() {
     super();
-    this.nameValue = 'Scroll of Psionic Blast';
+    this.nameText = NAME;
   }
 
   protected override doRead(): void {
@@ -42,11 +45,7 @@ export class ScrollOfPsionicBlast extends Scroll {
   }
 
   override desc(): string {
-    return (
-      'This scroll contains destructive energy, that can be psionically channeled to inflict a ' +
-      'massive damage to all creatures within a field of view. An accompanying flash of light will ' +
-      'temporarily blind everybody in the area of effect including the reader of the scroll.'
-    );
+    return t('ScrollOfPsionicBlast.info');
   }
 
   override price(): number {

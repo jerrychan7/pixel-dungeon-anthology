@@ -29,8 +29,7 @@ import { notify, Random } from '@logic/outside';
 import { PlantSeed } from '@logic/plants/Plant';
 import { Statistics } from '@logic/Statistics';
 import { at, present } from '@shared/at';
-
-const TXT_MIMIC = 'This is a mimic!';
+import { t } from '@logic/items/i18n';
 
 const SEEDS_TO_POTION = 3;
 
@@ -92,7 +91,7 @@ export class Heap implements Bundlable {
           // 没有地方站，当成普通箱子打开。
           this.type = HeapType.CHEST;
         } else {
-          GLog.n(TXT_MIMIC);
+          GLog.n(t('Heap.mimic'));
           this.destroy();
           return;
         }

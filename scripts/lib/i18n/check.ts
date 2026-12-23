@@ -66,6 +66,8 @@ const IDENTIFIER_FILES: ReadonlySet<string> = new Set([
   'src/content/upstream-table.ts',
   // 这个文件里的字符串是着色器的源代码。
   'src/render/webgl2/shaders.ts',
+  // 只有存档里键名的后缀（例如 '_label'）。
+  'src/logic/items/ItemStatusHandler.ts',
 ]);
 /** 这些属性名下面的字符串是给玩家看的。name 不算：事件里用它放标识。 */
 const TEXT_PROPERTIES = new Set(['title', 'prompt', 'text', 'label', 'desc', 'description']);

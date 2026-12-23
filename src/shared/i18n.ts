@@ -180,11 +180,24 @@ export type JavaSources<E> = Record<
   | { readonly own: string }
 >;
 
-/** 词条的键 → 译文取自哪个仓库的哪一条，第三项是去掉的后缀；没有照抄时写 own 和原因。 */
+type Repository = 'shattered' | 'espd' | 'remixed';
+
+/** 以某个仓库的某一条为底改过字：edits 依次把原译文里的一段换掉，改完要和词条一致。 */
+export interface EditedSource {
+  readonly from: readonly [repo: Repository, key: string];
+  readonly edits?: readonly (readonly [before: string, after: string])[];
+  readonly reason: string;
+}
+
+/**
+ * 词条的键 → 译文取自哪个仓库的哪一条，第三项是去掉的后缀；取来改过字，或者没有套用更高次序仓库里
+ * 同一句英文的译法时写 EditedSource；三个仓库里没有可用的、自己写的写 own 和原因。
+ */
 export type TranslationSources<E> = Partial<
   Record<
     StringKeys<E> | `${Leaves<E>}.${Category}`,
-    | readonly [repo: 'shattered' | 'espd' | 'remixed', key: string, drop?: string]
+    | readonly [repo: Repository, key: string, drop?: string]
+    | EditedSource
     | { readonly own: string }
   >
 >;

@@ -29,10 +29,4 @@ export default {
     grass: 'O cheiro de vegetação está bem forte no ar.',
     secrets: 'A atmosfera deste andar indica que ele contém vários segredos.',
   },
-  DeathSubject: {
-    wandOfMagicMissile: 'varinha de míssil mágico',
-    wandOfLightning: 'varinha do relâmpago',
-    wandOfAvalanche: 'Varinha de Avalanche',
-    wandOfFirebolt: 'Varinha de Fogo',
-  },
 } satisfies Translation<typeof en, 'pt-BR'>;

@@ -15,15 +15,16 @@ import { Item } from '@logic/items/Item';
 import { LevelGrid } from '@logic/levels/LevelGrid';
 import { notify } from '@logic/outside';
 import { at } from '@shared/at';
+import { t } from '@logic/items/armor/i18n';
+
+const NAME = () => t('MageArmor.name');
 
 const AC_SPECIAL = 'MOLTEN EARTH';
-
-const TXT_NOT_MAGE = 'Only mages can use this armor!';
 
 export class MageArmor extends ClassArmor {
   constructor() {
     super();
-    this.nameValue = 'mage robe';
+    this.nameText = NAME;
     this.imageValue = ItemSpriteSheet.ARMOR_MAGE;
   }
 
@@ -57,14 +58,11 @@ export class MageArmor extends ClassArmor {
     if (hero.heroClass === HeroClass.MAGE) {
       return super.doEquip(hero);
     }
-    GLog.w(TXT_NOT_MAGE);
+    GLog.w(t('MageArmor.notMage'));
     return false;
   }
 
   override desc(): string {
-    return (
-      'Wearing this gorgeous robe, a mage can cast a spell of molten earth: all the enemies ' +
-      'in his field of view will be set on fire and unable to move at the same time.'
-    );
+    return t('MageArmor.info');
   }
 }

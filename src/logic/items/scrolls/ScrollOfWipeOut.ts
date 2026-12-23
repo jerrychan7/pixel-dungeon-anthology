@@ -11,8 +11,9 @@ import { HeapType } from '@logic/items/HeapType';
 import { Item } from '@logic/items/Item';
 import { notify } from '@logic/outside';
 import { at } from '@shared/at';
+import { t } from '@logic/items/scrolls/i18n';
 
-const TXT_BLINDED = "You can't read a scroll while blinded";
+const NAME = () => t('ScrollOfWipeOut.name');
 
 export class ScrollOfWipeOut extends Item {
   static readonly AC_READ = 'READ';
@@ -21,7 +22,7 @@ export class ScrollOfWipeOut extends Item {
 
   constructor() {
     super();
-    this.nameValue = 'Scroll of Wipe Out';
+    this.nameText = NAME;
     this.imageValue = ItemSpriteSheet.SCROLL_WIPE_OUT;
 
     this.stackable = true;
@@ -37,7 +38,7 @@ export class ScrollOfWipeOut extends Item {
   override execute(hero: Hero, action: string): void {
     if (action === ScrollOfWipeOut.AC_READ) {
       if (hero.buff(Blindness) !== null) {
-        GLog.w(TXT_BLINDED);
+        GLog.w(t('ScrollOfWipeOut.blinded'));
       } else {
         Item.curUser = hero;
         Item.curItemOrNull = this.detach(hero.belongings.backpack);
@@ -105,10 +106,7 @@ export class ScrollOfWipeOut extends Item {
   }
 
   override desc(): string {
-    return (
-      'Read this scroll to unleash the wrath of the dungeon spirits, killing everything on the current level. ' +
-      'Well, almost everything. Some of the more powerful creatures may be not affected.'
-    );
+    return t('ScrollOfWipeOut.info');
   }
 
   override price(): number {

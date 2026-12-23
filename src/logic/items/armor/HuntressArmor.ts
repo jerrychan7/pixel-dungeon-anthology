@@ -13,17 +13,16 @@ import { LevelGrid } from '@logic/levels/LevelGrid';
 import { notify } from '@logic/outside';
 import { waitFor } from '@logic/waits';
 import { at } from '@shared/at';
+import { t } from '@logic/items/armor/i18n';
 
-const TXT_NO_ENEMIES = 'No enemies in sight';
+const NAME = () => t('HuntressArmor.name');
 
 const AC_SPECIAL = 'SPECTRAL BLADES';
-
-const TXT_NOT_HUNTRESS = 'Only huntresses can use this armor!';
 
 export class HuntressArmor extends ClassArmor {
   constructor() {
     super();
-    this.nameValue = 'huntress cloak';
+    this.nameText = NAME;
     this.imageValue = ItemSpriteSheet.ARMOR_HUNTRESS;
   }
 
@@ -59,7 +58,7 @@ export class HuntressArmor extends ClassArmor {
     }
 
     if (this.targets === 0) {
-      GLog.w(TXT_NO_ENEMIES);
+      GLog.w(t('HuntressArmor.noEnemies'));
       return;
     }
 
@@ -74,15 +73,11 @@ export class HuntressArmor extends ClassArmor {
     if (hero.heroClass === HeroClass.HUNTRESS) {
       return super.doEquip(hero);
     }
-    GLog.w(TXT_NOT_HUNTRESS);
+    GLog.w(t('HuntressArmor.notHuntress'));
     return false;
   }
 
   override desc(): string {
-    return (
-      'A huntress in such cloak can create a fan of spectral blades. Each of these blades ' +
-      "will target a single enemy in the huntress's field of view, inflicting damage depending " +
-      'on her currently equipped melee weapon.'
-    );
+    return t('HuntressArmor.info');
   }
 }

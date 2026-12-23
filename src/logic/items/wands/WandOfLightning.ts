@@ -12,6 +12,9 @@ import { LightningTrap } from '@logic/levels/traps/LightningTrap';
 import { notify, Random } from '@logic/outside';
 import { waitFor } from '@logic/waits';
 import { at, setAt } from '@shared/at';
+import { t } from '@logic/items/wands/i18n';
+
+const NAME = () => t('WandOfLightning.name');
 
 export class WandOfLightning extends Wand {
   // 这一次已经打过的角色。
@@ -23,14 +26,14 @@ export class WandOfLightning extends Wand {
 
   constructor() {
     super();
-    this.nameValue = 'Wand of Lightning';
+    this.nameText = NAME;
   }
 
   // 伤害在 fx 里就算完了。
   protected override onZap(_cell: number): void {
     if (!Item.curUser.isAlive()) {
       Dungeon.fail(killedByWand(this, Dungeon.depth));
-      GLog.n('You killed yourself with your own Wand of Lightning...');
+      GLog.n(t('WandOfLightning.killed'));
     }
   }
 
@@ -101,9 +104,6 @@ export class WandOfLightning extends Wand {
   }
 
   override desc(): string {
-    return (
-      'This wand conjures forth deadly arcs of electricity, which deal damage ' +
-      'to several creatures standing close to each other.'
-    );
+    return t('WandOfLightning.info');
   }
 }

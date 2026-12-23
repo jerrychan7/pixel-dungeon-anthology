@@ -4,11 +4,14 @@ import type { Item } from '@logic/items/Item';
 import { ItemSpriteSheet } from '@content/ItemSpriteSheet';
 import { Bag } from '@logic/items/bags/Bag';
 import { Scroll } from '@logic/items/scrolls/Scroll';
+import { t } from '@logic/items/bags/i18n';
+
+const NAME = () => t('ScrollHolder.name');
 
 export class ScrollHolder extends Bag {
   constructor() {
     super();
-    this.nameValue = 'scroll holder';
+    this.nameText = NAME;
     this.imageValue = ItemSpriteSheet.HOLDER;
 
     this.size = 12;
@@ -23,9 +26,6 @@ export class ScrollHolder extends Bag {
   }
 
   override info(): string {
-    return (
-      'You can place any number of scrolls into this tubular container. ' +
-      'It saves room in your backpack and protects scrolls from fire.'
-    );
+    return t('ScrollHolder.info');
   }
 }

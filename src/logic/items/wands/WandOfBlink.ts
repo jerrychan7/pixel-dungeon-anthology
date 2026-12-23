@@ -10,11 +10,14 @@ import { Ballistica } from '@logic/mechanics/Ballistica';
 import { notify } from '@logic/outside';
 import { waitFor } from '@logic/waits';
 import { at } from '@shared/at';
+import { t } from '@logic/items/wands/i18n';
+
+const NAME = () => t('WandOfBlink.name');
 
 export class WandOfBlink extends Wand {
   constructor() {
     super();
-    this.nameValue = 'Wand of Blink';
+    this.nameText = NAME;
   }
 
   protected override onZap(cell: number): void {
@@ -62,9 +65,6 @@ export class WandOfBlink extends Wand {
   }
 
   override desc(): string {
-    return (
-      'This wand will allow you to teleport in the chosen direction. ' +
-      'Creatures and inanimate obstructions will block the teleportation.'
-    );
+    return t('WandOfBlink.info');
   }
 }

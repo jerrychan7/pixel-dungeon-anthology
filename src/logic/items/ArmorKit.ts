@@ -10,9 +10,9 @@ import { ClassArmor } from '@logic/items/armor/ClassArmor';
 import { Item } from '@logic/items/Item';
 import { notify } from '@logic/outside';
 import { ask } from '@logic/questions';
+import { t } from '@logic/items/i18n';
 
-const TXT_SELECT_ARMOR = 'Select an armor to upgrade';
-const TXT_UPGRADED = 'you applied the armor kit to upgrade your %s';
+const NAME = () => t('ArmorKit.name');
 
 const TIME_TO_UPGRADE = 2;
 
@@ -21,7 +21,7 @@ const AC_APPLY = 'APPLY';
 export class ArmorKit extends Item {
   constructor() {
     super();
-    this.nameValue = 'armor kit';
+    this.nameText = NAME;
     this.imageValue = ItemSpriteSheet.KIT;
     this.unique = true;
   }
@@ -39,7 +39,7 @@ export class ArmorKit extends Item {
     }
 
     Item.curUser = hero;
-    ask({ kind: 'item', mode: 'armor', title: TXT_SELECT_ARMOR }, (answer) => {
+    ask({ kind: 'item', mode: 'armor', title: t('ArmorKit.selectArmor') }, (answer) => {
       if (answer === null) {
         return;
       }
@@ -71,7 +71,7 @@ export class ArmorKit extends Item {
     hero.spend(TIME_TO_UPGRADE);
     hero.busy();
 
-    GLog.w(TXT_UPGRADED, armor.name());
+    GLog.w(t('ArmorKit.upgraded', { item: armor.name() }));
 
     const classArmor = ClassArmor.upgrade(hero, armor);
     if (hero.belongings.armor === armor) {
@@ -88,10 +88,6 @@ export class ArmorKit extends Item {
   }
 
   override info(): string {
-    return (
-      'Using this kit of small tools and materials anybody can transform any armor into an "epic armor", ' +
-      'which will keep all properties of the original armor, but will also provide its wearer a special ability ' +
-      'depending on his class. No skills in tailoring, leatherworking or blacksmithing are required.'
-    );
+    return t('ArmorKit.info');
   }
 }

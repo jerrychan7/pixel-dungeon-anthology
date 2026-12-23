@@ -2,11 +2,14 @@
 
 import { ItemSpriteSheet } from '@content/ItemSpriteSheet';
 import { Item } from '@logic/items/Item';
+import { t } from '@logic/items/quest/i18n';
+
+const NAME = () => t('DarkGold.name');
 
 export class DarkGold extends Item {
   constructor() {
     super();
-    this.nameValue = 'dark gold ore';
+    this.nameText = NAME;
     this.imageValue = ItemSpriteSheet.ORE;
 
     this.stackable = true;
@@ -22,10 +25,7 @@ export class DarkGold extends Item {
   }
 
   override info(): string {
-    return (
-      "This metal is called dark not because of its color (it doesn't differ from the normal gold), " +
-      'but because it melts under the daylight, making it useless on the surface.'
-    );
+    return t('DarkGold.info');
   }
 
   override price(): number {

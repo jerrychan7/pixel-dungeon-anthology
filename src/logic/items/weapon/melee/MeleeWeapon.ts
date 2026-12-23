@@ -3,7 +3,7 @@
 import { Dungeon } from '@logic/Dungeon';
 import { Weapon, WeaponImbue } from '@logic/items/weapon/Weapon';
 import { Random } from '@logic/outside';
-import { Utils } from '@shared/Utils';
+import { t } from '@logic/items/weapon/melee/i18n';
 
 const P = '\n\n';
 
@@ -70,61 +70,70 @@ export abstract class MeleeWeapon extends Weapon {
     return (
       this.desc() +
       P +
-      `This ${this.nameValue} is ${Utils.indefinite(this.quality())} tier-${this.tier} melee weapon. ` +
+      this.qualityInfo() +
       this.damageInfo() +
       this.balanceInfo() +
-      (this.enchantment === null ? '' : 'It is enchanted.') +
+      (this.enchantment === null ? '' : t('MeleeWeapon.enchanted')) +
       this.strengthInfo() +
       this.equippedInfo()
     );
   }
 
   // 下面五个方法是原版 info() 拆出来的，次序和 info() 里相同。
-  private quality(): string {
+  private qualityInfo(): string {
+    const words = { name: this.nameValue, tier: this.tier };
     const lvl = this.visiblyUpgraded();
     if (lvl === 0) {
-      return '';
+      return t('MeleeWeapon.intro.plain', words);
     }
     if (lvl < 0) {
-      return 'degraded';
+      return t('MeleeWeapon.intro.degraded', words);
     }
-    return this.isBroken() ? 'broken' : 'upgraded';
+    return this.isBroken()
+      ? t('MeleeWeapon.intro.broken', words)
+      : t('MeleeWeapon.intro.upgraded', words);
   }
 
   private damageInfo(): string {
     if (this.levelKnown) {
       const min = this.min();
       const max = this.max();
-      return `Its average damage is ${min + Math.trunc((max - min) / 2)} points per hit. `;
+      return t('MeleeWeapon.damage', { damage: min + Math.trunc((max - min) / 2) });
     }
     const min = this.min0();
     const max = this.max0();
-    return (
-      `Its typical average damage is ${min + Math.trunc((max - min) / 2)} points per hit ` +
-      `and usually it requires ${this.typicalSTR()} points of strength. ` +
-      (this.typicalSTR() > Dungeon.hero.STR() ? 'Probably this weapon is too heavy for you. ' : '')
-    );
+    const info = t('MeleeWeapon.typicalDamage', {
+      damage: min + Math.trunc((max - min) / 2),
+      str: this.typicalSTR(),
+    });
+    return info + (this.typicalSTR() > Dungeon.hero.STR() ? t('MeleeWeapon.tooHeavy') : '');
   }
 
   private balanceInfo(): string {
     let info = '';
-    const accuracy = this.ACU > 1 ? 'accurate' : 'inaccurate';
+    const accurate = this.ACU > 1;
     if (this.DLY !== 1) {
-      info += `This is a rather ${this.DLY < 1 ? 'fast' : 'slow'}`;
-      if (this.ACU !== 1) {
-        info += this.ACU > 1 === this.DLY < 1 ? ' and ' : ' but ';
-        info += accuracy;
+      const fast = this.DLY < 1;
+      if (this.ACU === 1) {
+        info += fast ? t('MeleeWeapon.balance.fast') : t('MeleeWeapon.balance.slow');
+      } else if (fast) {
+        info += accurate
+          ? t('MeleeWeapon.balance.fastAccurate')
+          : t('MeleeWeapon.balance.fastInaccurate');
+      } else {
+        info += accurate
+          ? t('MeleeWeapon.balance.slowAccurate')
+          : t('MeleeWeapon.balance.slowInaccurate');
       }
-      info += ' weapon. ';
     } else if (this.ACU !== 1) {
-      info += `This is a rather ${accuracy} weapon. `;
+      info += accurate ? t('MeleeWeapon.balance.accurate') : t('MeleeWeapon.balance.inaccurate');
     }
     switch (this.imbue) {
       case WeaponImbue.SPEED:
-        info += 'It was balanced to make it faster. ';
+        info += t('MeleeWeapon.balancedSpeed');
         break;
       case WeaponImbue.ACCURACY:
-        info += 'It was balanced to make it more accurate. ';
+        info += t('MeleeWeapon.balancedAccuracy');
         break;
       case WeaponImbue.NONE:
     }
@@ -136,29 +145,21 @@ export abstract class MeleeWeapon extends Weapon {
       return '';
     }
     if (this.STR > Dungeon.hero.STR()) {
-      return (
-        `${P}Because of your inadequate strength the accuracy and speed ` +
-        `of your attack with this ${this.nameValue} is decreased.`
-      );
+      return t('MeleeWeapon.encumbered', { name: this.nameValue });
     }
     if (this.STR < Dungeon.hero.STR()) {
-      return (
-        `${P}Because of your excess strength the damage ` +
-        `of your attack with this ${this.nameValue} is increased.`
-      );
+      return t('MeleeWeapon.strong', { name: this.nameValue });
     }
     return '';
   }
 
   private equippedInfo(): string {
     if (this.isEquipped(Dungeon.hero)) {
-      return (
-        `${P}You hold the ${this.nameValue} at the ready` +
-        (this.cursed ? ', and because it is cursed, you are powerless to let go.' : '.')
-      );
+      const words = { name: this.nameValue };
+      return this.cursed ? t('MeleeWeapon.heldCursed', words) : t('MeleeWeapon.held', words);
     }
     if (this.cursedKnown && this.cursed) {
-      return `${P}You can feel a malevolent magic lurking within ${this.nameValue}.`;
+      return t('MeleeWeapon.lurking', { name: this.nameValue });
     }
     return '';
   }

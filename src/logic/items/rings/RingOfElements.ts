@@ -10,6 +10,9 @@ import { classSet } from '@logic/classes';
 import { Ring, RingBuff } from '@logic/items/rings/Ring';
 import { Electricity } from '@logic/levels/traps/LightningTrap';
 import { Random } from '@logic/outside';
+import { t } from '@logic/items/rings/i18n';
+
+const NAME = () => t('RingOfElements.name');
 
 const EMPTY: ReadonlySet<unknown> = new Set();
 const FULL = classSet(() => [Burning, ToxicGas, Poison, Electricity, Warlock, Eye, BurningFist]);
@@ -17,7 +20,7 @@ const FULL = classSet(() => [Burning, ToxicGas, Poison, Electricity, Warlock, Ey
 export class RingOfElements extends Ring {
   constructor() {
     super();
-    this.nameValue = 'Ring of Elements';
+    this.nameText = NAME;
   }
 
   protected override buff(): RingBuff {
@@ -25,10 +28,7 @@ export class RingOfElements extends Ring {
   }
 
   override desc(): string {
-    return this.isKnown()
-      ? 'This ring provides resistance to different elements, such as fire, ' +
-          'electricity, gases etc. Also it decreases duration of negative effects.'
-      : super.desc();
+    return this.isKnown() ? t('RingOfElements.info') : super.desc();
   }
 }
 

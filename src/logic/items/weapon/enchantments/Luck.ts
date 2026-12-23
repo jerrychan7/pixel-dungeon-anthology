@@ -4,9 +4,7 @@ import type { Char } from '@logic/actors/Char';
 import type { Glowing } from '@logic/items/Item';
 import type { Weapon } from '@logic/items/weapon/Weapon';
 import { Enchantment } from '@logic/items/weapon/Weapon';
-import { Utils } from '@shared/Utils';
-
-const TXT_LUCKY = 'lucky %s';
+import { t } from '@logic/items/weapon/enchantments/i18n';
 
 const GREEN: Glowing = { color: 0x00ff00, period: 1 };
 
@@ -27,7 +25,7 @@ export class Luck extends Enchantment {
   }
 
   override name(weaponName: string): string {
-    return Utils.format(TXT_LUCKY, weaponName);
+    return t('Luck.name', { item: weaponName });
   }
 
   override glowing(): Glowing {

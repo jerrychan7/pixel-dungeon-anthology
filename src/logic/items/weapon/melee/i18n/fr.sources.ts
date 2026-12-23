@@ -1,0 +1,50 @@
+// 每条译文出自哪个仓库的哪一条，测试按它逐条核对。新写的。
+
+import type { TranslationSources } from '@shared/i18n';
+import type { en } from './en';
+
+// 第三项是取用时去掉的后缀。own 是没照抄的原因。
+export default {
+  'MeleeWeapon.damage': { from: ['remixed', 'MeleeWeapon_Info2a'], reason: '只差引号和空白' },
+  'MeleeWeapon.typicalDamage': {
+    from: ['remixed', 'MeleeWeapon_Info2b'],
+    reason: '把 MeleeWeapon_Info2b 几段拼成整句',
+  },
+  'MeleeWeapon.tooHeavy': {
+    from: ['remixed', 'MeleeWeapon_Info2c'],
+    reason: '把 MeleeWeapon_Info2c 几段拼成整句',
+  },
+  'MeleeWeapon.balancedSpeed': {
+    from: ['remixed', 'MeleeWeapon_Info4a'],
+    reason: '只差引号和空白',
+  },
+  'MeleeWeapon.balancedAccuracy': {
+    from: ['remixed', 'MeleeWeapon_Info4b'],
+    reason: '只差引号和空白',
+  },
+  'MeleeWeapon.enchanted': ['remixed', 'MeleeWeapon_Info5'],
+  'BattleAxe.name': ['shattered', 'items.weapon.melee.battleaxe.name'],
+  'BattleAxe.info': ['remixed', 'BattleAxe_Info'],
+  'Dagger.name': ['shattered', 'items.weapon.melee.dagger.name'],
+  'Dagger.info': ['remixed', 'Dagger_Info'],
+  'Glaive.name': { from: ['remixed', 'Glaive_Name'], reason: '译名表取 remixed 的叫法' },
+  'Glaive.info': ['remixed', 'Glaive_Info'],
+  'Knuckles.name': ['remixed', 'Knuckles_Name'],
+  'Knuckles.info': ['remixed', 'Knuckles_Info'],
+  'Longsword.name': ['shattered', 'items.weapon.melee.longsword.name'],
+  'Longsword.info': ['remixed', 'Longsword_Info'],
+  'Mace.name': ['shattered', 'items.weapon.melee.mace.name'],
+  'Mace.info': ['remixed', 'Mace_Info'],
+  'Quarterstaff.name': ['shattered', 'items.weapon.melee.quarterstaff.name'],
+  'Quarterstaff.info': ['shattered', 'items.weapon.melee.quarterstaff.desc'],
+  'ShortSword.selectWeapon': ['remixed', 'ShortSword_Select'],
+  'ShortSword.reforged': ['remixed', 'ShortSword_Reforged'],
+  'ShortSword.notBoomerang': ['remixed', 'ShortSword_NotBoomerang'],
+  'ShortSword.name': ['remixed', 'ShortSword_Name'],
+  'ShortSword.info': ['remixed', 'ShortSword_Info'],
+  'Spear.name': ['shattered', 'items.weapon.melee.spear.name'],
+  'Spear.info': ['shattered', 'items.weapon.melee.spear.desc'],
+  'Sword.name': ['shattered', 'items.weapon.melee.sword.name'],
+  'WarHammer.name': ['shattered', 'items.weapon.melee.warhammer.name'],
+  'WarHammer.info': ['remixed', 'WarHammer_Info'],
+} satisfies TranslationSources<typeof en>;

@@ -29,10 +29,4 @@ export default {
     grass: '당신은 진한 풀 냄새를 맡았다.',
     secrets: '이 층엔 많은 비밀이 숨겨져 있는 것 같다...',
   },
-  DeathSubject: {
-    wandOfMagicMissile: '마탄의 마법 막대',
-    wandOfLightning: '번개의 마법 막대',
-    wandOfAvalanche: '낙석의 마법 막대',
-    wandOfFirebolt: '화염 화살의 마법 막대',
-  },
 } satisfies Translation<typeof en, 'ko'>;

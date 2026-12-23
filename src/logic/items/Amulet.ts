@@ -8,13 +8,16 @@ import { Item } from '@logic/items/Item';
 import { leaveToAmulet } from '@logic/leaving';
 import { Statistics } from '@logic/Statistics';
 import { NotRegisteredError } from '@shared/NotRegisteredError';
+import { t } from '@logic/items/i18n';
+
+const NAME = () => t('Amulet.name');
 
 const AC_END = 'END THE GAME';
 
 export class Amulet extends Item {
   constructor() {
     super();
-    this.nameValue = 'Amulet of Yendor';
+    this.nameText = NAME;
     this.imageValue = ItemSpriteSheet.AMULET;
     this.unique = true;
   }
@@ -71,9 +74,6 @@ export class Amulet extends Item {
   }
 
   override info(): string {
-    return (
-      'The Amulet of Yendor is the most powerful known artifact of unknown origin. It is said that the amulet ' +
-      'is able to fulfil any wish if its owner\'s will-power is strong enough to "persuade" it to do it.'
-    );
+    return t('Amulet.info');
   }
 }

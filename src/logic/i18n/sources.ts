@@ -26,8 +26,4 @@ export const sources = {
   'LevelChange.water': ['scenes/GameScene', 'TXT_WATER'],
   'LevelChange.grass': ['scenes/GameScene', 'TXT_GRASS'],
   'LevelChange.secrets': ['scenes/GameScene', 'TXT_SECRETS'],
-  'DeathSubject.wandOfMagicMissile': ['items/wands/WandOfMagicMissile', 'name'],
-  'DeathSubject.wandOfLightning': ['items/wands/WandOfLightning', 'name'],
-  'DeathSubject.wandOfAvalanche': ['items/wands/WandOfAvalanche', 'name'],
-  'DeathSubject.wandOfFirebolt': ['items/wands/WandOfFirebolt', 'name'],
 } satisfies JavaSources<typeof en>;

@@ -5,9 +5,9 @@ import { Key } from '@logic/items/keys/Key';
 import type { Bag } from '@logic/items/bags/Bag';
 import { Dungeon } from '@logic/Dungeon';
 import { onReset } from '@logic/reset';
-import { Utils } from '@shared/Utils';
+import { t } from '@logic/items/keys/i18n';
 
-const TXT_FROM_DEPTH = 'iron key from depth %d';
+const NAME = () => t('IronKey.name');
 
 export class IronKey extends Key {
   // 背包里有几把当前层的铁钥匙，给状态栏显示，由 Belongings.countIronKeys 数。
@@ -15,7 +15,7 @@ export class IronKey extends Key {
 
   constructor() {
     super();
-    this.nameValue = 'iron key';
+    this.nameText = NAME;
     this.imageValue = ItemSpriteSheet.IRON_KEY;
   }
 
@@ -35,14 +35,11 @@ export class IronKey extends Key {
   }
 
   override toString(): string {
-    return Utils.format(TXT_FROM_DEPTH, this.depth);
+    return t('IronKey.fromDepth', { depth: this.depth });
   }
 
   override info(): string {
-    return (
-      'The notches on this ancient iron key are well worn; its leather lanyard ' +
-      'is battered by age. What door might it open?'
-    );
+    return t('IronKey.info');
   }
 }
 

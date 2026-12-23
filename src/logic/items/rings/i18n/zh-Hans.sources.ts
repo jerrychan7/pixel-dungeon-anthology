@@ -1,0 +1,86 @@
+// 每条译文出自哪个仓库的哪一条，测试按它逐条核对。新写的。
+
+import type { TranslationSources } from '@shared/i18n';
+import type { en } from './en';
+
+// 第三项是取用时去掉的后缀。own 是没照抄的原因。
+export default {
+  'Ring.identify': ['espd', 'items.rings.ring.identify'],
+  'Ring.unequipTitle': { own: '自译：三家没有这句英文的现成译文' },
+  'Ring.unequipMessage': { own: '自译：三家没有这句英文的现成译文' },
+  'Ring.known': ['shattered', 'items.rings.ring.known'],
+  'Ring.tightens': ['remixed', 'Ring_Info2'],
+  'Ring.broken': { own: '自译：三家没有这句英文的现成译文' },
+  'Ring.unknownName': ['espd', 'items.rings.ring.unknown_name'],
+  'Ring.unknownInfo': ['espd', 'items.rings.ring.unknown_desc'],
+  'Ring.onFinger': {
+    from: ['remixed', 'Ring_Info3a'],
+    edits: [['%3$s', '。']],
+    reason: '把 Ring_Info3a 几段拼成整句',
+  },
+  'Ring.onFingerCursed': {
+    from: ['remixed', 'Ring_Info3a'],
+    edits: [['%3$s', '，同时因为它被诅咒了，你无力将其摘下。']],
+    reason: '把 Ring_Info3a、Ring_Info3b 几段拼成整句',
+  },
+  'Ring.lurking': { own: '自译：三家没有这句英文的现成译文' },
+  'Ring.gems.diamond': ['espd', 'items.rings.ring.diamond'],
+  'Ring.gems.opal': ['espd', 'items.rings.ring.opal'],
+  'Ring.gems.garnet': ['espd', 'items.rings.ring.garnet'],
+  'Ring.gems.ruby': ['espd', 'items.rings.ring.ruby'],
+  'Ring.gems.amethyst': ['espd', 'items.rings.ring.amethyst'],
+  'Ring.gems.topaz': ['espd', 'items.rings.ring.topaz'],
+  'Ring.gems.onyx': {
+    from: ['shattered', 'items.rings.ring.onyx'],
+    edits: [['戒指', '']],
+    reason: '和破碎版戒指名一致，去掉「戒指」',
+  },
+  'Ring.gems.tourmaline': ['espd', 'items.rings.ring.tourmaline'],
+  'Ring.gems.emerald': {
+    from: ['shattered', 'items.rings.ring.emerald'],
+    edits: [['戒指', '']],
+    reason: '和破碎版戒指名一致，去掉「戒指」',
+  },
+  'Ring.gems.sapphire': ['espd', 'items.rings.ring.sapphire'],
+  'Ring.gems.quartz': ['espd', 'items.rings.ring.quartz'],
+  'Ring.gems.agate': ['espd', 'items.rings.ring.agate'],
+  'RingOfAccuracy.name': ['shattered', 'items.rings.ringofaccuracy.name'],
+  'RingOfAccuracy.info': ['remixed', 'RingOfAccuracy_Info'],
+  'RingOfDetection.name': ['remixed', 'RingOfDetection_Name'],
+  'RingOfDetection.info': {
+    from: ['remixed', 'RingOfDetection_Info'],
+    edits: [
+      ['是发', '是花'],
+      ['探查', '侦测'],
+    ],
+    reason: '原译有错字',
+  },
+  'RingOfElements.name': ['shattered', 'items.rings.ringofelements.name'],
+  'RingOfElements.info': ['espd', 'items.rings.ringofelements.desc'],
+  'RingOfEvasion.name': ['shattered', 'items.rings.ringofevasion.name'],
+  'RingOfEvasion.info': ['remixed', 'RingOfEvasion_Info'],
+  'RingOfHaggler.name': ['remixed', 'RingOfHaggler_Name'],
+  'RingOfHaggler.info': ['remixed', 'RingOfHaggler_Info'],
+  'RingOfHaste.name': ['shattered', 'items.rings.ringofhaste.name'],
+  'RingOfHaste.info': ['remixed', 'RingOfHaste_Info'],
+  'RingOfHerbalism.name': ['remixed', 'RingOfHerbalism_Name'],
+  'RingOfHerbalism.info': ['remixed', 'RingOfHerbalism_Info'],
+  'RingOfMending.name': ['remixed', 'RingOfMending_Name'],
+  'RingOfMending.info': {
+    from: ['remixed', 'RingOfMending_Info'],
+    edits: [['愈合之戒', '代谢戒指']],
+    reason: '改过字',
+  },
+  'RingOfPower.name': ['remixed', 'RingOfPower_Name'],
+  'RingOfPower.info': ['remixed', 'RingOfPower_Info'],
+  'RingOfSatiety.name': ['remixed', 'RingOfSatiety_Name'],
+  'RingOfSatiety.info': {
+    from: ['remixed', 'RingOfSatiety_Info'],
+    edits: [['果', '果。']],
+    reason: '原译句末缺句号',
+  },
+  'RingOfShadows.name': ['remixed', 'RingOfShadows_Name'],
+  'RingOfShadows.info': ['remixed', 'RingOfShadows_Info'],
+  'RingOfThorns.name': ['remixed', 'RingOfThorns_Name'],
+  'RingOfThorns.info': ['remixed', 'RingOfThorns_Info'],
+} satisfies TranslationSources<typeof en>;

@@ -1,0 +1,97 @@
+// ko 的译文。取自 pd.ignore 下几个仓库（均为 GPLv3）：shattered-pixel-dungeon（提交 0fbf411d7）、
+// espd（提交 a370e2d7）、remixed-dungeon（提交 b2a2e03d4）。
+// 每一条取自哪里见同目录的 ko.sources.ts。2026-12-23 整理。
+
+import type { en } from './en';
+import type { Translation } from '@shared/i18n';
+
+export default {
+  Item: {
+    packFull: '가방이 가득차서 {item}을/를 넣을 수 없습니다.',
+    throwPrompt: '던질 방향을 선택하세요',
+  },
+  Amulet: {
+    name: '옌더의 부적',
+  },
+  Ankh: {
+    name: '앙크',
+  },
+  ArmorKit: {
+    selectArmor: '강화할 방어구를 선택하세요.',
+    upgraded: '{item} 에 방어구 키트를 적용했습니다.',
+    name: '방어구 키트',
+  },
+  Bomb: {
+    name: '폭탄',
+  },
+  DewVial: {
+    autoDrink: '이슬병이 당신의 상처를 치유하기 위해 비워졌습니다.',
+    collected: '이슬을 이슬병에 모았습니다.',
+    full: '이슬병이 가득 찼습니다.',
+    empty: '이슬병이 비어있습니다.',
+    name: '이슬병',
+    info: '이 작은 병에 넘치는 이슬을 저장할 수 있습니다. 나중에 병이 가득 차면, 치명적인 위험이 닥친 순간에 이슬이 자동으로 소비됩니다.',
+  },
+  Dewdrop: {
+    name: '이슬',
+    info: '수정처럼 맑은 이슬입니다.',
+  },
+  EquipableItem: {
+    unequipCursed: '{item} 은/는 저주로 인해 해제 할 수 없습니다!',
+  },
+  Gold: {
+    name: '금화',
+    collect: '나중에 상점에서 사용할 수 있는 금화를 수집하세요.',
+  },
+  Heap: {
+    mimic: '이것은 미믹이다!',
+  },
+  Honeypot: {
+    name: '꿀단지',
+  },
+  KindOfWeapon: {
+    equipCursed: '{item} 주위로 몰려드는 강한 느낌에 당신은 잠시 주춤했습니다.',
+  },
+  LloydsBeacon: {
+    preventing: '이 장소에 있는 강력한 마법 오라가 로이드의 신호기 사용을 방해했다!',
+    creatures:
+      '근처의 생물체가 내는 정신적인 오라 때문에 일시적으로 로이드의 신호기를 사용할 수가 없다.',
+    set: '로이드의 신호기에 현재 위치를 등록시켰다. 언제라도 이 위치로 돌아갈 수 있다.',
+    info: '로이드의 신호기는 저장된 위치로 귀환할 수 있는 복잡한 마법 장치 입니다.',
+    setAt: '\n\n이 신호기는 픽셀 던전의 {depth}층 어딘가에 등록되어 있습니다.',
+    name: '로이드의 신호기',
+  },
+  TomeOfMastery: {
+    blinded: '눈이 먼 상태에서는 읽을 수 없습니다.',
+    mastery: '어느 길을 걸으시겠습니까?',
+    decideLater: '나중에 결정',
+    name: '전직의 서',
+    info: '두껍지 않지만 가죽으로 마감된 이 책은 읽는데 시간이 좀 걸리겠지만 당신에게 많은 영감을 줄 수 있다는 걸 명심하세요.',
+    chosen: '{way}의 길을 선택했습니다.',
+  },
+  Torch: {
+    name: '횃불',
+    info: '이건 어두침침한 악마의 회랑 에서는 필수적인 아이템입니다.',
+  },
+  Weightstone: {
+    selectWeapon: '무게중심을 조절할 무기를 선택하세요.',
+    fast: '{item}의 무게중심을 공격 속도에 맞췄다.',
+    accurate: '{item}의 무게중심을 정확성에 맞췄다.',
+    choice: '{item} 의 무게중심을 어떻게 조절하시겠습니까?',
+    forSpeed: '공격 속도',
+    forAccuracy: '정확성',
+    cancel: '나중에',
+    name: '무게추',
+    info: '무게추를 사용해 근접 무기의 무게중심을 조절하여 무기의 공격 속도나 정확성을 높일 수 있습니다.',
+  },
+  Trade: {
+    buy: '구매 가격 {price}g',
+    sell: '판매 가격 {price}g',
+    sellOne: '1개당 판매 가격 {price}g',
+    sellAll: '모두 판매 가격 {price}g',
+    cancel: '돌아가기',
+    sold: '{item} 을/를 {price}g 에 판매했습니다.',
+    bought: '{item} 을/를 {price}g 에 구매했습니다.',
+    selectItem: '판매할 아이템을 선택 하세요',
+  },
+} satisfies Translation<typeof en, 'ko'>;

@@ -14,11 +14,14 @@ import { LevelGrid } from '@logic/levels/LevelGrid';
 import { notify, Random } from '@logic/outside';
 import { at } from '@shared/at';
 import { Utils } from '@shared/Utils';
+import { t } from '@logic/items/i18n';
+
+const NAME = () => t('Bomb.name');
 
 export class Bomb extends Item {
   constructor() {
     super();
-    this.nameValue = 'bomb';
+    this.nameText = NAME;
     this.imageValue = ItemSpriteSheet.BOMB;
     this.defaultAction = Item.AC_THROW;
     this.stackable = true;
@@ -89,7 +92,7 @@ export class Bomb extends Item {
       Buff.prolong(ch, Paralysis, 2);
     } else if (ch === Dungeon.hero) {
       Dungeon.fail(Utils.format(ResultDescriptions.BOMB, Dungeon.depth));
-      GLog.n('You killed yourself with a bomb...');
+      GLog.n(t('Bomb.killed'));
     }
   }
 
@@ -111,6 +114,6 @@ export class Bomb extends Item {
   }
 
   override info(): string {
-    return 'This is a relatively small bomb, filled with black powder. Conveniently, its fuse is lit automatically when the bomb is thrown.';
+    return t('Bomb.info');
   }
 }

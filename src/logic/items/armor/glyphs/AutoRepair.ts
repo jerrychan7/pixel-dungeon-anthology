@@ -5,9 +5,7 @@ import type { Armor } from '@logic/items/armor/Armor';
 import type { Glowing } from '@logic/items/Item';
 import { Dungeon } from '@logic/Dungeon';
 import { Glyph } from '@logic/items/armor/Armor';
-import { Utils } from '@shared/Utils';
-
-const TXT_AUTO_REPAIR = '%s of auto-repair';
+import { t } from '@logic/items/armor/glyphs/i18n';
 
 const GRAY: Glowing = { color: 0xcc8888, period: 1 };
 
@@ -21,7 +19,7 @@ export class AutoRepair extends Glyph {
   }
 
   override name(weaponName: string): string {
-    return Utils.format(TXT_AUTO_REPAIR, weaponName);
+    return t('AutoRepair.name', { item: weaponName });
   }
 
   override glowing(): Glowing {

@@ -35,10 +35,6 @@
 // 对应 [Wraith.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Wraith.java#L42)。
 // 对应 [Yog.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Yog.java#L60,L190,L284,L400)。
 // 对应 [Bee.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/npcs/Bee.java#L35)。
-// 对应 [WandOfMagicMissile.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/WandOfMagicMissile.java#L53)。
-// 对应 [WandOfLightning.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/WandOfLightning.java#L41)。
-// 对应 [WandOfAvalanche.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/WandOfAvalanche.java#L46)。
-// 对应 [WandOfFirebolt.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/WandOfFirebolt.java#L43)。
 
 export const en = {
   Badges: {
@@ -68,11 +64,5 @@ export const en = {
     water: 'You hear the water splashing around you.',
     grass: 'The smell of vegetation is thick in the air.',
     secrets: 'The atmosphere hints that this floor hides many secrets.',
-  },
-  DeathSubject: {
-    wandOfMagicMissile: 'Wand of Magic Missile',
-    wandOfLightning: 'Wand of Lightning',
-    wandOfAvalanche: 'Wand of Avalanche',
-    wandOfFirebolt: 'Wand of Firebolt',
   },
 } as const;

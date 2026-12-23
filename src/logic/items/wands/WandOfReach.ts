@@ -20,13 +20,14 @@ import { Ballistica } from '@logic/mechanics/Ballistica';
 import { notify } from '@logic/outside';
 import { waitFor } from '@logic/waits';
 import { at } from '@shared/at';
+import { t } from '@logic/items/wands/i18n';
 
-const TXT_YOU_NOW_HAVE = 'You have magically transported %s into your backpack';
+const NAME = () => t('WandOfReach.name');
 
 export class WandOfReach extends Wand {
   constructor() {
     super();
-    this.nameValue = 'Wand of Reach';
+    this.nameText = NAME;
     this.hitChars = false;
   }
 
@@ -99,9 +100,9 @@ export class WandOfReach extends Wand {
             item instanceof PotionOfStrength) &&
           item.isKnown();
         if (important) {
-          GLog.p(TXT_YOU_NOW_HAVE, item.name());
+          GLog.p(t('WandOfReach.transported', { item: item.name() }));
         } else {
-          GLog.i(TXT_YOU_NOW_HAVE, item.name());
+          GLog.i(t('WandOfReach.transported', { item: item.name() }));
         }
       }
     } else {
@@ -116,10 +117,6 @@ export class WandOfReach extends Wand {
   }
 
   override desc(): string {
-    return (
-      'This utility wand can be used to grab objects from a distance and to switch places with enemies. ' +
-      'Waves of magic force radiated from it will affect all cells on their way triggering traps, ' +
-      'trampling high vegetation, opening closed doors and closing open ones.'
-    );
+    return t('WandOfReach.info');
   }
 }

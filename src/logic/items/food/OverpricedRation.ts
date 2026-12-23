@@ -3,18 +3,22 @@
 import { ItemSpriteSheet } from '@content/ItemSpriteSheet';
 import { Hunger } from '@logic/actors/buffs/Hunger';
 import { Food } from '@logic/items/food/Food';
+import { t } from '@logic/items/food/i18n';
+
+const NAME = () => t('OverpricedRation.name');
+const EATEN = () => t('OverpricedRation.eaten');
 
 export class OverpricedRation extends Food {
   constructor() {
     super();
-    this.nameValue = 'overpriced food ration';
+    this.nameText = NAME;
     this.imageValue = ItemSpriteSheet.OVERPRICED;
     this.energy = Hunger.STARVING - Hunger.HUNGRY;
-    this.message = 'That food tasted ok.';
+    this.message = EATEN;
   }
 
   override info(): string {
-    return 'It looks exactly like a standard ration of food but smaller.';
+    return t('OverpricedRation.info');
   }
 
   override price(): number {

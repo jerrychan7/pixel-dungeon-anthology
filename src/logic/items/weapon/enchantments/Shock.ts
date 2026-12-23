@@ -8,9 +8,7 @@ import { LevelGrid } from '@logic/levels/LevelGrid';
 import { LightningTrap } from '@logic/levels/traps/LightningTrap';
 import { Random, notify } from '@logic/outside';
 import { at, present, setAt } from '@shared/at';
-import { Utils } from '@shared/Utils';
-
-const TXT_SHOCKING = 'shocking %s';
+import { t } from '@logic/items/weapon/enchantments/i18n';
 
 export class Shock extends Enchantment {
   // 三个字段只在一次触发里有用，每次开头重置，不进存档。
@@ -39,7 +37,7 @@ export class Shock extends Enchantment {
   }
 
   override name(weaponName: string): string {
-    return Utils.format(TXT_SHOCKING, weaponName);
+    return t('Shock.name', { item: weaponName });
   }
 
   private hit(ch: Char, damage: number): void {

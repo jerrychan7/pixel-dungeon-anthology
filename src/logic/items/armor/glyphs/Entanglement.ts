@@ -8,9 +8,7 @@ import { Roots } from '@logic/actors/buffs/Roots';
 import { Glyph } from '@logic/items/armor/Armor';
 import { Random, notify } from '@logic/outside';
 import { EarthrootArmor } from '@logic/plants/Earthroot';
-import { Utils } from '@shared/Utils';
-
-const TXT_ENTANGLEMENT = '%s of entanglement';
+import { t } from '@logic/items/armor/glyphs/i18n';
 
 const GREEN: Glowing = { color: 0x448822, period: 1 };
 
@@ -35,7 +33,7 @@ export class Entanglement extends Glyph {
   }
 
   override name(weaponName: string): string {
-    return Utils.format(TXT_ENTANGLEMENT, weaponName);
+    return t('Entanglement.name', { item: weaponName });
   }
 
   override glowing(): Glowing {

@@ -1,0 +1,23 @@
+// 每条译文出自哪个仓库的哪一条，测试按它逐条核对。新写的。
+
+import type { TranslationSources } from '@shared/i18n';
+import type { en } from './en';
+
+// 第三项是取用时去掉的后缀。own 是没照抄的原因。
+export default {
+  'Boomerang.info': ['shattered', 'items.weapon.missiles.boomerang.desc'],
+  'CurareDart.name': ['remixed', 'CurareDart_Name'],
+  'Dart.name': ['shattered', 'items.weapon.missiles.darts.dart.name'],
+  'IncendiaryDart.name': ['shattered', 'items.weapon.missiles.darts.incendiarydart.name'],
+  'IncendiaryDart.info': ['remixed', 'IncendiaryDart_Info'],
+  'Javelin.name': ['shattered', 'items.weapon.missiles.javelin.name'],
+  'MissileWeapon.title': ['remixed', 'MissileWeapon_Missiles'],
+  'MissileWeapon.yes': ['remixed', 'MissileWeapon_Yes'],
+  'MissileWeapon.no': ['remixed', 'MissileWeapon_No'],
+  'MissileWeapon.sure': ['remixed', 'MissileWeapon_Sure'],
+  'MissileWeapon.average': {
+    from: ['remixed', 'MissileWeapon_Info1'],
+    reason: '把 MissileWeapon_Info1 几段拼成整句',
+  },
+  'MissileWeapon.held': { from: ['remixed', 'MissileWeapon_Info4'], reason: '只差引号和空白' },
+} satisfies TranslationSources<typeof en>;

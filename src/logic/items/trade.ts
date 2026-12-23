@@ -13,16 +13,7 @@ import { EquipableItem } from '@logic/items/EquipableItem';
 import { ask, withdraw } from '@logic/questions';
 import { present } from '@shared/at';
 import { Utils } from '@shared/Utils';
-
-const TXT_SALE = 'FOR SALE: %s - %dg';
-const TXT_BUY = 'Buy for %dg';
-const TXT_SELL = 'Sell for %dg';
-const TXT_SELL_1 = 'Sell 1 for %dg';
-const TXT_SELL_ALL = 'Sell all for %dg';
-const TXT_CANCEL = 'Never mind';
-
-const TXT_SOLD = "You've sold your %s for %dg";
-const TXT_BOUGHT = "You've bought %s for %dg";
+import { t } from '@logic/items/i18n';
 
 // 原版的 price(Item)。卖出时不用它，用物品自己的 price()。
 export function buyPrice(item: Item): number {
@@ -34,7 +25,7 @@ export function buyPrice(item: Item): number {
 
 function earn(item: Item, price: number): void {
   new (classOf('Gold'))(price).doPickUp(Dungeon.hero);
-  GLog.i(TXT_SOLD, item.name(), price);
+  GLog.i(t('Trade.sold', { item: item.name(), price }));
 }
 
 // 整堆卖掉。穿着的卸不下来时什么也不做。
@@ -71,7 +62,7 @@ export function buy(heap: Heap): void {
   const price = buyPrice(item);
   Dungeon.gold -= price;
 
-  GLog.i(TXT_BOUGHT, item.name(), price);
+  GLog.i(t('Trade.bought', { item: item.name(), price }));
 
   if (!item.doPickUp(hero)) {
     Dungeon.level.drop(item, heap.pos).dropped();
@@ -99,7 +90,7 @@ interface Choice {
 // 问怎么处理一件物品，最后总有一个「算了」。after 在选完以后执行，不管选了什么、有没有选。
 function askTrade(item: Item, title: string, choices: readonly Choice[], after: () => void): void {
   const options = choices.map(({ label, enabled }) => ({ label, enabled }));
-  options.push({ label: TXT_CANCEL, enabled: true });
+  options.push({ label: t('Trade.cancel'), enabled: true });
   ask(
     {
       kind: 'dialog',
@@ -127,7 +118,7 @@ function askHowMany(item: Item, choosing: QuestionId): void {
   const choices: Choice[] = [];
   if (item.quantity() === 1) {
     choices.push({
-      label: Utils.format(TXT_SELL, all),
+      label: t('Trade.sell', { price: all }),
       enabled: true,
       run: () => {
         sell(item);
@@ -136,14 +127,14 @@ function askHowMany(item: Item, choosing: QuestionId): void {
   } else {
     choices.push(
       {
-        label: Utils.format(TXT_SELL_1, Math.trunc(all / item.quantity())),
+        label: t('Trade.sellOne', { price: Math.trunc(all / item.quantity()) }),
         enabled: true,
         run: () => {
           sellOne(item);
         },
       },
       {
-        label: Utils.format(TXT_SELL_ALL, all),
+        label: t('Trade.sellAll', { price: all }),
         enabled: true,
         run: () => {
           sell(item);
@@ -160,7 +151,7 @@ function askHowMany(item: Item, choosing: QuestionId): void {
 
 // 原版的 Shopkeeper.sell()。选中一件以后，先重新问一次选物品，再在上面问这一件卖几个。
 export function askToSell(): QuestionId {
-  return ask({ kind: 'item', mode: 'forSale', title: 'Select an item to sell' }, (answer) => {
+  return ask({ kind: 'item', mode: 'forSale', title: t('Trade.selectItem') }, (answer) => {
     if (answer !== null && !('item' in answer)) {
       throw new TypeError('选物品的问题，回答里没有物品。');
     }
@@ -176,11 +167,11 @@ export function askToBuy(heap: Heap): void {
   const item = present(heap.peek(), '要买的物品');
   const price = buyPrice(item);
   const buyIt: Choice = {
-    label: Utils.format(TXT_BUY, price),
+    label: t('Trade.buy', { price }),
     enabled: price <= Dungeon.gold,
     run: () => {
       buy(heap);
     },
   };
-  askTrade(item, Utils.format(TXT_SALE, item.toString(), price), [buyIt], () => {});
+  askTrade(item, t('Trade.sale', { item: item.toString(), price }), [buyIt], () => {});
 }

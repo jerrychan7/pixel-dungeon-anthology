@@ -18,8 +18,9 @@ import { LevelGrid } from '@logic/levels/LevelGrid';
 import { Terrain } from '@logic/levels/Terrain';
 import { notify } from '@logic/outside';
 import { at } from '@shared/at';
+import { t } from '@logic/items/quest/i18n';
 
-const TXT_NO_VEIN = 'There is no dark gold vein near you to mine';
+const NAME = () => t('Pickaxe.name');
 
 const BLOODY: Glowing = { color: 0x550000, period: 1 };
 
@@ -34,7 +35,7 @@ export class Pickaxe extends Weapon {
 
   constructor() {
     super();
-    this.nameValue = 'pickaxe';
+    this.nameText = NAME;
     this.imageValue = ItemSpriteSheet.PICKAXE;
 
     this.unique = true;
@@ -70,7 +71,7 @@ export class Pickaxe extends Weapon {
       (cell) => inCaves && at(Dungeon.level.map, cell) === Terrain.WALL_DECO,
     );
     if (vein === undefined) {
-      GLog.w(TXT_NO_VEIN);
+      GLog.w(t('Pickaxe.noVein'));
       return;
     }
 
@@ -146,6 +147,6 @@ export class Pickaxe extends Weapon {
   }
 
   override info(): string {
-    return 'This is a large and sturdy tool for breaking rocks. Probably it can be used as a weapon.';
+    return t('Pickaxe.info');
   }
 }

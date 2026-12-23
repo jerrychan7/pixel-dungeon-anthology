@@ -18,18 +18,19 @@ import { Ballistica } from '@logic/mechanics/Ballistica';
 import { notify } from '@logic/outside';
 import { ask } from '@logic/questions';
 import { at } from '@shared/at';
+import { t } from '@logic/items/armor/i18n';
+
+const NAME = () => t('WarriorArmor.name');
 
 const LEAP_TIME = 1;
 const SHOCK_TIME = 3;
 
 const AC_SPECIAL = 'HEROIC LEAP';
 
-const TXT_NOT_WARRIOR = 'Only warriors can use this armor!';
-
 export class WarriorArmor extends ClassArmor {
   constructor() {
     super();
-    this.nameValue = 'warrior suit of armor';
+    this.nameText = NAME;
     this.imageValue = ItemSpriteSheet.ARMOR_WARRIOR;
   }
 
@@ -38,7 +39,7 @@ export class WarriorArmor extends ClassArmor {
   }
 
   override doSpecial(): void {
-    ask({ kind: 'cell', prompt: 'Choose direction to leap' }, (answer) => {
+    ask({ kind: 'cell', prompt: t('WarriorArmor.prompt') }, (answer) => {
       if (answer === null) {
         return;
       }
@@ -105,14 +106,11 @@ export class WarriorArmor extends ClassArmor {
     if (hero.heroClass === HeroClass.WARRIOR) {
       return super.doEquip(hero);
     }
-    GLog.w(TXT_NOT_WARRIOR);
+    GLog.w(t('WarriorArmor.notWarrior'));
     return false;
   }
 
   override desc(): string {
-    return (
-      'While this armor looks heavy, it allows a warrior to perform heroic leap towards ' +
-      'a targeted location, slamming down to stun all neighbouring enemies.'
-    );
+    return t('WarriorArmor.info');
   }
 }

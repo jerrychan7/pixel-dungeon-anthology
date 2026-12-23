@@ -2,15 +2,18 @@
 
 import { ItemSpriteSheet } from '@content/ItemSpriteSheet';
 import { MeleeWeapon } from '@logic/items/weapon/melee/MeleeWeapon';
+import { t } from '@logic/items/weapon/melee/i18n';
+
+const NAME = () => t('Spear.name');
 
 export class Spear extends MeleeWeapon {
   constructor() {
     super(2, 1, 1.5);
-    this.nameValue = 'spear';
+    this.nameText = NAME;
     this.imageValue = ItemSpriteSheet.SPEAR;
   }
 
   override desc(): string {
-    return 'A slender wooden rod tipped with sharpened iron.';
+    return t('Spear.info');
   }
 }

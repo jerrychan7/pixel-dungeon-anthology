@@ -25,9 +25,6 @@ import { waitFor } from '@logic/waits';
 import { present } from '@shared/at';
 import { Utils } from '@shared/Utils';
 
-const TXT_BROKEN = 'Because of frequent use, your %s has broken.';
-const TXT_GONNA_BREAK = 'Because of frequent use, your %s is going to break soon.';
-
 const TXT_TO_STRING = '%s';
 const TXT_TO_STRING_X = '%s x%d';
 const TXT_TO_STRING_LVL = '%s%+d';
@@ -320,13 +317,13 @@ export class Item implements Bundlable {
     const before = this.durabilityValue;
     this.durabilityValue -= 1;
     if (before >= threshold && threshold > this.durabilityValue && this.levelKnown) {
-      GLog.w(TXT_GONNA_BREAK, this.name());
+      GLog.w(t('Item.goingToBreak', { item: this.name() }));
     }
 
     if (this.isBroken()) {
       this.getBroken();
       if (this.levelKnown) {
-        GLog.n(TXT_BROKEN, this.name());
+        GLog.n(t('Item.broken', { item: this.name() }));
         Dungeon.hero.interrupt();
 
         const at = { char: Dungeon.hero.sprite.ref, part: 'above' } as const;

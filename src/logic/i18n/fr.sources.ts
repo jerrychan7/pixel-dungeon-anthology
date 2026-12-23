@@ -23,8 +23,4 @@ export default {
   'LevelChange.water': ['remixed', 'GameScene_Water'],
   'LevelChange.grass': ['shattered', 'levels.level$feeling.grass_desc'],
   'LevelChange.secrets': ['shattered', 'levels.level$feeling.secrets_desc'],
-  'DeathSubject.wandOfMagicMissile': ['shattered', 'items.wands.wandofmagicmissile.name'],
-  'DeathSubject.wandOfLightning': ['shattered', 'items.wands.wandoflightning.name'],
-  'DeathSubject.wandOfAvalanche': ['remixed', 'WandOfAvalanche_Name'],
-  'DeathSubject.wandOfFirebolt': ['remixed', 'WandOfFirebolt_Name'],
 } satisfies TranslationSources<typeof en>;

@@ -148,8 +148,9 @@ for (const dir of i18nDirs(root)) {
     for (const [key, source] of Object.entries(
       typeof sources === 'object' && sources !== null ? sources : {},
     )) {
-      if (typeof source === 'object' && source !== null && 'own' in source) {
-        console.log(`没照抄：${dir} ${code} ${key}：${String(Reflect.get(source, 'own'))}`);
+      if (typeof source === 'object' && source !== null && !Array.isArray(source)) {
+        const reason: unknown = Reflect.get(source, 'own') ?? Reflect.get(source, 'reason');
+        console.log(`没照抄：${dir} ${code} ${key}：${String(reason)}`);
       }
     }
   }

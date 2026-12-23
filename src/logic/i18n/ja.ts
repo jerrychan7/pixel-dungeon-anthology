@@ -29,10 +29,4 @@ export default {
     grass: '植物の濃い匂いが漂っている。',
     secrets: 'この階は多くの秘密が隠されていそうな雰囲気だ。',
   },
-  DeathSubject: {
-    wandOfMagicMissile: '魔力の矢の杖',
-    wandOfLightning: '稲妻の杖',
-    wandOfAvalanche: '崩落の杖',
-    wandOfFirebolt: '火矢の杖',
-  },
 } satisfies Translation<typeof en, 'ja'>;

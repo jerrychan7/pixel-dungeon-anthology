@@ -1,11 +1,14 @@
 // 对应 [RingOfSatiety.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/rings/RingOfSatiety.java#RingOfSatiety,buff,desc,Satiety)。
 
 import { Ring, RingBuff } from '@logic/items/rings/Ring';
+import { t } from '@logic/items/rings/i18n';
+
+const NAME = () => t('RingOfSatiety.name');
 
 export class RingOfSatiety extends Ring {
   constructor() {
     super();
-    this.nameValue = 'Ring of Satiety';
+    this.nameText = NAME;
   }
 
   protected override buff(): RingBuff {
@@ -13,9 +16,7 @@ export class RingOfSatiety extends Ring {
   }
 
   override desc(): string {
-    return this.isKnown()
-      ? 'Wearing this ring you can go without food longer. Degraded rings of satiety will cause the opposite effect.'
-      : super.desc();
+    return this.isKnown() ? t('RingOfSatiety.info') : super.desc();
   }
 }
 

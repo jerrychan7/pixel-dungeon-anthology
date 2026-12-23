@@ -29,10 +29,4 @@ export default {
     grass: 'Ein beißender Geruch von Vegetation liegt in der Luft.',
     secrets: 'Die Atmosphäre dieser Ebene deutet auf viele versteckte Geheimnisse hin.',
   },
-  DeathSubject: {
-    wandOfMagicMissile: 'Zauberstab der magischen Geschosse',
-    wandOfLightning: 'Zauberstab des Blitzschlags',
-    wandOfAvalanche: 'Zauberstab der Lawine',
-    wandOfFirebolt: 'Zauberstab des Feuerballs',
-  },
 } satisfies Translation<typeof en, 'de'>;

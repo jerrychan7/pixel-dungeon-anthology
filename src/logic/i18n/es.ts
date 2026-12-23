@@ -29,10 +29,4 @@ export default {
     grass: 'El aroma de la vegetación es denso en el aire.',
     secrets: 'El ambiente sugiere que este piso esconde muchos secretos.',
   },
-  DeathSubject: {
-    wandOfMagicMissile: 'varita de proyectiles mágicos',
-    wandOfLightning: 'varita de relámpago',
-    wandOfAvalanche: 'Varita de Avalancha',
-    wandOfFirebolt: 'Varita de Fuego',
-  },
 } satisfies Translation<typeof en, 'es'>;

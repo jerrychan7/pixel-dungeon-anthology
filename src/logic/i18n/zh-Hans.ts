@@ -33,10 +33,4 @@ export default {
     grass: '浓郁的草木气息弥漫在空气中。',
     secrets: '这层地牢的气氛暗示着潜藏其中的秘密。',
   },
-  DeathSubject: {
-    wandOfMagicMissile: '魔弹法杖',
-    wandOfLightning: '雷霆法杖',
-    wandOfAvalanche: '落石法杖',
-    wandOfFirebolt: '火球法杖',
-  },
 } satisfies Translation<typeof en, 'zh-Hans'>;

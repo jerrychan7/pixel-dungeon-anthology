@@ -1,11 +1,14 @@
 // 对应 [RingOfHerbalism.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/rings/RingOfHerbalism.java#RingOfHerbalism,buff,desc,Herbalism)。
 
 import { Ring, RingBuff } from '@logic/items/rings/Ring';
+import { t } from '@logic/items/rings/i18n';
+
+const NAME = () => t('RingOfHerbalism.name');
 
 export class RingOfHerbalism extends Ring {
   constructor() {
     super();
-    this.nameValue = 'Ring of Herbalism';
+    this.nameText = NAME;
   }
 
   protected override buff(): RingBuff {
@@ -13,9 +16,7 @@ export class RingOfHerbalism extends Ring {
   }
 
   override desc(): string {
-    return this.isKnown()
-      ? 'This ring increases your chance to gather dew and seeds from trampled grass.'
-      : super.desc();
+    return this.isKnown() ? t('RingOfHerbalism.info') : super.desc();
   }
 }
 

@@ -9,14 +9,14 @@ import { GLog } from '@logic/GLog';
 import { Item } from '@logic/items/Item';
 import { Scroll } from '@logic/items/scrolls/Scroll';
 import { notify } from '@logic/outside';
+import { t } from '@logic/items/scrolls/i18n';
 
-const TXT_PROCCED = 'Your pack glows with a cleansing light, and a malevolent energy disperses.';
-const TXT_NOT_PROCCED = 'Your pack glows with a cleansing light, but nothing happens.';
+const NAME = () => t('ScrollOfRemoveCurse.name');
 
 export class ScrollOfRemoveCurse extends Scroll {
   constructor() {
     super();
-    this.nameValue = 'Scroll of Remove Curse';
+    this.nameText = NAME;
   }
 
   protected override doRead(): void {
@@ -34,9 +34,9 @@ export class ScrollOfRemoveCurse extends Scroll {
     Buff.detach(hero, Weakness);
 
     if (inBackpack || equipped) {
-      GLog.p(TXT_PROCCED);
+      GLog.p(t('ScrollOfRemoveCurse.cleansed'));
     } else {
-      GLog.i(TXT_NOT_PROCCED);
+      GLog.i(t('ScrollOfRemoveCurse.notCleansed'));
     }
 
     this.setKnown();
@@ -62,11 +62,7 @@ export class ScrollOfRemoveCurse extends Scroll {
   }
 
   override desc(): string {
-    return (
-      'The incantation on this scroll will instantly strip from ' +
-      "the reader's weapon, armor, rings and carried items any evil " +
-      'enchantments that might prevent the wearer from removing them.'
-    );
+    return t('ScrollOfRemoveCurse.info');
   }
 
   override price(): number {

@@ -9,9 +9,7 @@ import { Vertigo } from '@logic/actors/buffs/Vertigo';
 import { Dungeon } from '@logic/Dungeon';
 import { Enchantment } from '@logic/items/weapon/Weapon';
 import { Random } from '@logic/outside';
-import { Utils } from '@shared/Utils';
-
-const TXT_ELDRITCH = 'eldritch %s';
+import { t } from '@logic/items/weapon/enchantments/i18n';
 
 const GREY: Glowing = { color: 0x222222, period: 1 };
 
@@ -32,7 +30,7 @@ export class Horror extends Enchantment {
   }
 
   override name(weaponName: string): string {
-    return Utils.format(TXT_ELDRITCH, weaponName);
+    return t('Horror.name', { item: weaponName });
   }
 
   override glowing(): Glowing {

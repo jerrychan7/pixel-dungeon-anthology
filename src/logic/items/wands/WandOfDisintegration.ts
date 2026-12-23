@@ -10,11 +10,14 @@ import { Terrain } from '@logic/levels/Terrain';
 import { Ballistica } from '@logic/mechanics/Ballistica';
 import { notify, Random } from '@logic/outside';
 import { at } from '@shared/at';
+import { t } from '@logic/items/wands/i18n';
+
+const NAME = () => t('WandOfDisintegration.name');
 
 export class WandOfDisintegration extends Wand {
   constructor() {
     super();
-    this.nameValue = 'Wand of Disintegration';
+    this.nameText = NAME;
     this.hitChars = false;
   }
 
@@ -83,9 +86,6 @@ export class WandOfDisintegration extends Wand {
   }
 
   override desc(): string {
-    return (
-      'This wand emits a beam of destructive energy, which pierces all creatures in its way. ' +
-      'The more targets it hits, the more damage it inflicts to each of them.'
-    );
+    return t('WandOfDisintegration.info');
   }
 }

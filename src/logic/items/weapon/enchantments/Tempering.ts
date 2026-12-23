@@ -4,9 +4,7 @@ import type { Char } from '@logic/actors/Char';
 import type { Glowing } from '@logic/items/Item';
 import type { Weapon } from '@logic/items/weapon/Weapon';
 import { Enchantment } from '@logic/items/weapon/Weapon';
-import { Utils } from '@shared/Utils';
-
-const TXT_TEMPERED = 'tempered %s';
+import { t } from '@logic/items/weapon/enchantments/i18n';
 
 const GRAY: Glowing = { color: 0xcc8888, period: 1 };
 
@@ -17,7 +15,7 @@ export class Tempering extends Enchantment {
   }
 
   override name(weaponName: string): string {
-    return Utils.format(TXT_TEMPERED, weaponName);
+    return t('Tempering.name', { item: weaponName });
   }
 
   override glowing(): Glowing {

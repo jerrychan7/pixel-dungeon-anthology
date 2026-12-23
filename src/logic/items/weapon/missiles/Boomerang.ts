@@ -9,6 +9,9 @@ import { Item } from '@logic/items/Item';
 import { KindOfWeapon } from '@logic/items/KindOfWeapon';
 import { MissileWeapon } from '@logic/items/weapon/missiles/MissileWeapon';
 import { notify } from '@logic/outside';
+import { t } from '@logic/items/weapon/missiles/i18n';
+
+const NAME = () => t('Boomerang.name');
 
 export class Boomerang extends MissileWeapon {
   // 扔出去的时候是不是装备着，决定飞回来放进武器格还是背包。
@@ -16,7 +19,7 @@ export class Boomerang extends MissileWeapon {
 
   constructor() {
     super();
-    this.nameValue = 'boomerang';
+    this.nameText = NAME;
     this.imageValue = ItemSpriteSheet.BOOMERANG;
 
     this.STR = 10;
@@ -83,6 +86,6 @@ export class Boomerang extends MissileWeapon {
   }
 
   override desc(): string {
-    return 'Thrown to the enemy this flat curved wooden missile will return to the hands of its thrower.';
+    return t('Boomerang.info');
   }
 }

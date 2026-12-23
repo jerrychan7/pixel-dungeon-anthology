@@ -4,11 +4,14 @@ import type { Item } from '@logic/items/Item';
 import { ItemSpriteSheet } from '@content/ItemSpriteSheet';
 import { Bag } from '@logic/items/bags/Bag';
 import { PlantSeed } from '@logic/plants/Plant';
+import { t } from '@logic/items/bags/i18n';
+
+const NAME = () => t('SeedPouch.name');
 
 export class SeedPouch extends Bag {
   constructor() {
     super();
-    this.nameValue = 'seed pouch';
+    this.nameText = NAME;
     this.imageValue = ItemSpriteSheet.POUCH;
 
     this.size = 8;
@@ -23,6 +26,6 @@ export class SeedPouch extends Bag {
   }
 
   override info(): string {
-    return 'This small velvet pouch allows you to store any number of seeds in it. Very convenient.';
+    return t('SeedPouch.info');
   }
 }

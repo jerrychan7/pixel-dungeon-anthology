@@ -2,15 +2,18 @@
 
 import { ItemSpriteSheet } from '@content/ItemSpriteSheet';
 import { Armor } from '@logic/items/armor/Armor';
+import { t } from '@logic/items/armor/i18n';
+
+const NAME = () => t('ClothArmor.name');
 
 export class ClothArmor extends Armor {
   constructor() {
     super(1);
-    this.nameValue = 'cloth armor';
+    this.nameText = NAME;
     this.imageValue = ItemSpriteSheet.ARMOR_CLOTH;
   }
 
   override desc(): string {
-    return 'This lightweight armor offers basic protection.';
+    return t('ClothArmor.info');
   }
 }

@@ -3,11 +3,14 @@
 import type { Hero } from '@logic/actors/hero/Hero';
 import { Dungeon } from '@logic/Dungeon';
 import { Ring, RingBuff } from '@logic/items/rings/Ring';
+import { t } from '@logic/items/rings/i18n';
+
+const NAME = () => t('RingOfDetection.name');
 
 export class RingOfDetection extends Ring {
   constructor() {
     super();
-    this.nameValue = 'Ring of Detection';
+    this.nameText = NAME;
   }
 
   protected override buff(): RingBuff {
@@ -24,11 +27,7 @@ export class RingOfDetection extends Ring {
   }
 
   override desc(): string {
-    return this.isKnown()
-      ? 'Wearing this ring will allow the wearer to notice hidden secrets - ' +
-          'traps and secret doors - without taking time to search. Degraded rings of detection ' +
-          'will dull your senses, making it harder to notice secrets even when actively searching for them.'
-      : super.desc();
+    return this.isKnown() ? t('RingOfDetection.info') : super.desc();
   }
 }
 

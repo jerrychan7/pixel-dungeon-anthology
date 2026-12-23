@@ -7,14 +7,16 @@ import { Item } from '@logic/items/Item';
 import { InventoryScroll } from '@logic/items/scrolls/InventoryScroll';
 import { ScrollOfRemoveCurse } from '@logic/items/scrolls/ScrollOfRemoveCurse';
 import { Weapon } from '@logic/items/weapon/Weapon';
+import { t } from '@logic/items/scrolls/i18n';
 
-const TXT_GLOWS = 'your %s glows in the dark';
+const NAME = () => t('ScrollOfEnchantment.name');
+const TITLE = () => t('ScrollOfEnchantment.title');
 
 export class ScrollOfEnchantment extends InventoryScroll {
   constructor() {
     super();
-    this.nameValue = 'Scroll of Enchantment';
-    this.inventoryTitle = 'Select an enchantable item';
+    this.nameText = NAME;
+    this.inventoryTitle = TITLE;
     this.mode = 'enchantable';
   }
 
@@ -34,13 +36,10 @@ export class ScrollOfEnchantment extends InventoryScroll {
     const { sprite } = Item.curUser;
     sprite.start('light', 0.1, 5);
     sprite.enchanting(item.look());
-    GLog.w(TXT_GLOWS, item.name());
+    GLog.w(t('ScrollOfEnchantment.glows', { item: item.name() }));
   }
 
   override desc(): string {
-    return (
-      'This scroll is able to imbue a weapon or an armor ' +
-      'with a random enchantment, granting it a special power.'
-    );
+    return t('ScrollOfEnchantment.info');
   }
 }

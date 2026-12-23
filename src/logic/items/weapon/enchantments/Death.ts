@@ -6,9 +6,7 @@ import type { Weapon } from '@logic/items/weapon/Weapon';
 import { Badges } from '@logic/Badges';
 import { Enchantment } from '@logic/items/weapon/Weapon';
 import { Random } from '@logic/outside';
-import { Utils } from '@shared/Utils';
-
-const TXT_GRIM = 'grim %s';
+import { t } from '@logic/items/weapon/enchantments/i18n';
 
 const BLACK: Glowing = { color: 0x000000, period: 1 };
 
@@ -30,7 +28,7 @@ export class Death extends Enchantment {
   }
 
   override name(weaponName: string): string {
-    return Utils.format(TXT_GRIM, weaponName);
+    return t('Death.name', { item: weaponName });
   }
 
   override glowing(): Glowing {

@@ -7,9 +7,7 @@ import { Buff } from '@logic/actors/buffs/Buff';
 import { Burning } from '@logic/actors/buffs/Burning';
 import { Enchantment } from '@logic/items/weapon/Weapon';
 import { Random } from '@logic/outside';
-import { Utils } from '@shared/Utils';
-
-const TXT_BLAZING = 'blazing %s';
+import { t } from '@logic/items/weapon/enchantments/i18n';
 
 const ORANGE: Glowing = { color: 0xff4400, period: 1 };
 
@@ -31,7 +29,7 @@ export class Fire extends Enchantment {
   }
 
   override name(weaponName: string): string {
-    return Utils.format(TXT_BLAZING, weaponName);
+    return t('Fire.name', { item: weaponName });
   }
 
   override glowing(): Glowing {

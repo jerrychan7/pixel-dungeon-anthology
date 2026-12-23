@@ -5,7 +5,7 @@ import { ResultDescriptions } from '@content/ResultDescriptions';
 import { t as contentText } from '@content/i18n';
 import { en as contentEnglish } from '@content/i18n/en';
 import { idOfClass } from '@logic/class-ids';
-import { t } from '@logic/i18n';
+import { t as wandText } from '@logic/items/wands/i18n';
 import { t as mobText } from '@logic/actors/mobs/i18n';
 import { en as mobs } from '@logic/actors/mobs/i18n/en';
 import { t as npcText } from '@logic/actors/mobs/npcs/i18n';
@@ -87,10 +87,10 @@ export const SUBJECTS: ReadonlyMap<string, () => string> = new Map([
   ['actors.mobs.Yog.BurningFist', () => mobText('BurningFist.name')],
   ['actors.mobs.Yog.Larva', () => mobText('Larva.name')],
   ['actors.mobs.npcs.Bee', () => npcText('Bee.name')],
-  ['items.wands.WandOfMagicMissile', () => t('DeathSubject.wandOfMagicMissile')],
-  ['items.wands.WandOfLightning', () => t('DeathSubject.wandOfLightning')],
-  ['items.wands.WandOfAvalanche', () => t('DeathSubject.wandOfAvalanche')],
-  ['items.wands.WandOfFirebolt', () => t('DeathSubject.wandOfFirebolt')],
+  ['items.wands.WandOfMagicMissile', () => wandText('WandOfMagicMissile.name')],
+  ['items.wands.WandOfLightning', () => wandText('WandOfLightning.name')],
+  ['items.wands.WandOfAvalanche', () => wandText('WandOfAvalanche.name')],
+  ['items.wands.WandOfFirebolt', () => wandText('WandOfFirebolt.name')],
 ]);
 
 interface OtherName {

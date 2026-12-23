@@ -6,8 +6,7 @@ import { Dungeon } from '@logic/Dungeon';
 import { GLog } from '@logic/GLog';
 import { Item } from '@logic/items/Item';
 import { notify } from '@logic/outside';
-
-const TXT_UNEQUIP_CURSED = "You can't remove cursed %s!";
+import { t } from '@logic/items/i18n';
 
 export abstract class EquipableItem extends Item {
   static readonly AC_EQUIP: string = 'EQUIP';
@@ -54,7 +53,7 @@ export abstract class EquipableItem extends Item {
   // single 是真时花完时间就轮到别人，后面还有别的动作时传 false。子类覆盖时要写同样的默认值。
   doUnequip(hero: Hero, collect: boolean, single = true): boolean {
     if (this.cursed) {
-      GLog.w(TXT_UNEQUIP_CURSED, this.name());
+      GLog.w(t('EquipableItem.unequipCursed', { item: this.name() }));
       return false;
     }
 

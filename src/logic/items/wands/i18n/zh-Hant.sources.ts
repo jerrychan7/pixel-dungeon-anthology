@@ -1,0 +1,107 @@
+// 每条译文出自哪个仓库的哪一条，测试按它逐条核对。新写的。
+
+import type { TranslationSources } from '@shared/i18n';
+import type { en } from './en';
+
+// 第三项是取用时去掉的后缀。own 是没照抄的原因。
+export default {
+  'Wand.wood': ['remixed', 'Wand_Wood'],
+  'Wand.damage': ['remixed', 'Wand_Damage'],
+  'Wand.weapon': ['remixed', 'Wand_Weapon'],
+  'Wand.fizzles': ['remixed', 'Wand_Fizzles'],
+  'Wand.selfTarget': ['shattered', 'items.wands.wand.self_target'],
+  'Wand.prompt': ['remixed', 'Wand_Prompt'],
+  'Wand.unknownName': ['remixed', 'Wand_Name'],
+  'Wand.woods.holly': {
+    from: ['remixed', 'Wand_Wood_Types_0'],
+    edits: [['"冬青"', '冬青']],
+    reason: '改过字',
+  },
+  'Wand.woods.yew': {
+    from: ['remixed', 'Wand_Wood_Types_1'],
+    edits: [['"紅豆杉"', '紅豆杉']],
+    reason: '改过字',
+  },
+  'Wand.woods.ebony': {
+    from: ['remixed', 'Wand_Wood_Types_2'],
+    edits: [['"烏木"', '烏木']],
+    reason: '改过字',
+  },
+  'Wand.woods.cherry': {
+    from: ['remixed', 'Wand_Wood_Types_3'],
+    edits: [['"櫻桃"', '櫻桃']],
+    reason: '改过字',
+  },
+  'Wand.woods.teak': {
+    from: ['remixed', 'Wand_Wood_Types_4'],
+    edits: [['"柚木"', '柚木']],
+    reason: '改过字',
+  },
+  'Wand.woods.rowan': ['remixed', 'Wand_Wood_Types_5'],
+  'Wand.woods.willow': {
+    from: ['remixed', 'Wand_Wood_Types_6'],
+    edits: [['"柳"', '柳']],
+    reason: '改过字',
+  },
+  'Wand.woods.mahogany': {
+    from: ['remixed', 'Wand_Wood_Types_7'],
+    edits: [
+      ['"', ''],
+      ['"', ''],
+    ],
+    reason: '改过字',
+  },
+  'Wand.woods.bamboo': {
+    from: ['remixed', 'Wand_Wood_Types_8'],
+    edits: [['"竹"', '竹']],
+    reason: '改过字',
+  },
+  'Wand.woods.purpleheart': {
+    from: ['remixed', 'Wand_Wood_Types_9'],
+    edits: [['"紫心"', '紫心']],
+    reason: '改过字',
+  },
+  'Wand.woods.oak': {
+    from: ['remixed', 'Wand_Wood_Types_10'],
+    edits: [['"橡木"', '橡木']],
+    reason: '改过字',
+  },
+  'Wand.woods.birch': {
+    from: ['remixed', 'Wand_Wood_Types_11'],
+    edits: [['"樺木"', '樺木']],
+    reason: '改过字',
+  },
+  'WandOfAmok.name': ['remixed', 'WandOfAmok_Name'],
+  'WandOfAmok.nothing': ['remixed', 'WandOfAmok_Info1'],
+  'WandOfAvalanche.name': ['remixed', 'WandOfAvalanche_Name'],
+  'WandOfAvalanche.info': ['remixed', 'WandOfAvalanche_Info'],
+  'WandOfBlink.name': ['remixed', 'WandOfBlink_Name'],
+  'WandOfBlink.info': ['remixed', 'WandOfBlink_Info'],
+  'WandOfDisintegration.name': ['shattered', 'items.wands.wandofdisintegration.name'],
+  'WandOfDisintegration.info': ['remixed', 'WandOfDisintegration_Info'],
+  'WandOfFirebolt.name': ['remixed', 'WandOfFirebolt_Name'],
+  'WandOfFirebolt.info': ['remixed', 'WandOfFirebolt_Info'],
+  'WandOfFlock.baa1': ['shattered', 'actors.mobs.npcs.sheep.baa!'],
+  'WandOfFlock.baa2': ['shattered', 'actors.mobs.npcs.sheep.baa?'],
+  'WandOfFlock.baa3': ['remixed', 'WandOfFlock_SheepBaa_2'],
+  'WandOfFlock.name': ['remixed', 'WandOfFlock_Name'],
+  'WandOfFlock.sheep': ['shattered', 'actors.mobs.npcs.sheep.name'],
+  'WandOfLightning.name': ['shattered', 'items.wands.wandoflightning.name'],
+  'WandOfLightning.killed': ['shattered', 'items.wands.wandoflightning.ondeath'],
+  'WandOfMagicMissile.selectWand': ['remixed', 'WandOfMagicMissile_SelectWand'],
+  'WandOfMagicMissile.disenchanted': ['remixed', 'WandOfMagicMissile_Desinchanted'],
+  'WandOfMagicMissile.name': ['shattered', 'items.wands.wandofmagicmissile.name'],
+  'WandOfPoison.name': ['remixed', 'WandOfPoison_Name'],
+  'WandOfPoison.nothing': ['remixed', 'WandOfAmok_Info1'],
+  'WandOfReach.transported': ['remixed', 'WandOfTelekinesis_YouNowHave'],
+  'WandOfRegrowth.name': ['shattered', 'items.wands.wandofregrowth.name'],
+  'WandOfRegrowth.nothing': ['remixed', 'WandOfAmok_Info1'],
+  'WandOfRegrowth.info': ['remixed', 'WandOfRegrowth_Info'],
+  'WandOfSlowness.name': ['remixed', 'WandOfSlowness_Name'],
+  'WandOfSlowness.nothing': ['remixed', 'WandOfAmok_Info1'],
+  'WandOfSlowness.info': ['remixed', 'WandOfSlowness_Info'],
+  'WandOfTeleportation.name': ['remixed', 'WandOfTeleportation_Name'],
+  'WandOfTeleportation.teleported': ['remixed', 'WandOfTeleportation_Info1'],
+  'WandOfTeleportation.nothing': ['remixed', 'WandOfAmok_Info1'],
+  'WandOfTeleportation.info': ['remixed', 'WandOfTeleportation_Info'],
+} satisfies TranslationSources<typeof en>;

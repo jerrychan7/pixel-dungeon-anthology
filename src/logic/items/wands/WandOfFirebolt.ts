@@ -17,11 +17,14 @@ import { Ballistica } from '@logic/mechanics/Ballistica';
 import { notify, Random } from '@logic/outside';
 import { waitFor } from '@logic/waits';
 import { at } from '@shared/at';
+import { t } from '@logic/items/wands/i18n';
+
+const NAME = () => t('WandOfFirebolt.name');
 
 export class WandOfFirebolt extends Wand {
   constructor() {
     super();
-    this.nameValue = 'Wand of Firebolt';
+    this.nameText = NAME;
   }
 
   protected override onZap(cell: number): void {
@@ -45,7 +48,7 @@ export class WandOfFirebolt extends Wand {
 
       if (ch === Item.curUser && !ch.isAlive()) {
         Dungeon.fail(killedByWand(this, Dungeon.depth));
-        GLog.n('You killed yourself with your own Wand of Firebolt...');
+        GLog.n(t('WandOfFirebolt.killed'));
       }
     }
   }
@@ -57,9 +60,6 @@ export class WandOfFirebolt extends Wand {
   }
 
   override desc(): string {
-    return (
-      'This wand unleashes bursts of magical fire. It will ignite ' +
-      'flammable terrain, and will damage and burn a creature it hits.'
-    );
+    return t('WandOfFirebolt.info');
   }
 }

@@ -12,6 +12,10 @@ import { Item } from '@logic/items/Item';
 import { notify } from '@logic/outside';
 import { Statistics } from '@logic/Statistics';
 import { present } from '@shared/at';
+import { t } from '@logic/items/food/i18n';
+
+const NAME = () => t('Food.name');
+const EATEN = () => t('Food.eaten');
 
 const TIME_TO_EAT = 3;
 
@@ -19,12 +23,13 @@ export class Food extends Item {
   static readonly AC_EAT: string = 'EAT';
 
   energy = classOf('Hunger').HUNGRY;
-  message = 'That food tasted delicious!';
+  // 吃完时说的话，说的时候才取词。
+  message = EATEN;
 
   constructor() {
     super();
     this.stackable = true;
-    this.nameValue = 'ration of food';
+    this.nameText = NAME;
     this.imageValue = ItemSpriteSheet.RATION;
   }
 
@@ -43,7 +48,7 @@ export class Food extends Item {
       this.detach(hero.belongings.backpack);
 
       present(hero.buff(classOf('Hunger')), '英雄的饥饿状态').satisfy(this.energy);
-      GLog.i(this.message);
+      GLog.i(this.message());
 
       switch (hero.heroClass) {
         case HeroClass.WARRIOR:
@@ -77,7 +82,7 @@ export class Food extends Item {
   }
 
   override info(): string {
-    return 'Nothing fancy here: dried meat, some biscuits - things like that.';
+    return t('Food.info');
   }
 
   override isUpgradable(): boolean {

@@ -1,12 +1,52 @@
 // 对应 [Potion.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/potions/Potion.java#AC_DRINK)。
 // 对应 [Item.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/Item.java#AC_DROP,AC_THROW)。
-// 出处写 own 的几条是本项目自己写的文字。
+// 对应 [Amulet.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/Amulet.java#AC_END)。
+// 对应 [ArmorKit.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/ArmorKit.java#AC_APPLY)。
+// 对应 [EquipableItem.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/EquipableItem.java#AC_EQUIP)。
+// 对应 [EquipableItem.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/EquipableItem.java#AC_UNEQUIP)。
+// 对应 [Honeypot.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/Honeypot.java#AC_SHATTER)。
+// 对应 [LloydsBeacon.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/LloydsBeacon.java#AC_SET)。
+// 对应 [LloydsBeacon.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/LloydsBeacon.java#AC_RETURN)。
+// 对应 [Scroll.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/scrolls/Scroll.java#AC_READ)。
+// 对应 [Torch.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/Torch.java#AC_LIGHT)。
+// 对应 [HuntressArmor.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/armor/HuntressArmor.java#AC_SPECIAL)。
+// 对应 [MageArmor.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/armor/MageArmor.java#AC_SPECIAL)。
+// 对应 [RogueArmor.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/armor/RogueArmor.java#AC_SPECIAL)。
+// 对应 [WarriorArmor.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/armor/WarriorArmor.java#AC_SPECIAL)。
+// 对应 [Bag.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/bags/Bag.java#AC_OPEN)。
+// 对应 [Food.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/food/Food.java#AC_EAT)。
+// 对应 [Pickaxe.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/quest/Pickaxe.java#AC_MINE)。
+// 对应 [Wand.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/Wand.java#AC_ZAP)。
+// 对应 [WandOfMagicMissile.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/WandOfMagicMissile.java#AC_DISENCHANT)。
+// 对应 [ShortSword.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/weapon/melee/ShortSword.java#AC_REFORGE)。
+// 对应 [Plant.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/plants/Plant.java#AC_PLANT)。
+// About 和 Language 下的几条是本项目自己写的。
 
 export const en = {
   ActionLabel: {
     drink: 'DRINK',
     drop: 'DROP',
     throw: 'THROW',
+    endTheGame: 'END THE GAME',
+    apply: 'APPLY',
+    equip: 'EQUIP',
+    unequip: 'UNEQUIP',
+    shatter: 'SHATTER',
+    set: 'SET',
+    return: 'RETURN',
+    read: 'READ',
+    light: 'LIGHT',
+    spectralBlades: 'SPECTRAL BLADES',
+    moltenEarth: 'MOLTEN EARTH',
+    smokeBomb: 'SMOKE BOMB',
+    heroicLeap: 'HEROIC LEAP',
+    open: 'OPEN',
+    eat: 'EAT',
+    mine: 'MINE',
+    zap: 'ZAP',
+    disenchant: 'DISENCHANT',
+    reforge: 'REFORGE',
+    plant: 'PLANT',
   },
   About: {
     sourceCode: 'Source code of this edition',

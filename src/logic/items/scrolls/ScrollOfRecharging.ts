@@ -7,11 +7,14 @@ import { GLog } from '@logic/GLog';
 import { Item } from '@logic/items/Item';
 import { Scroll } from '@logic/items/scrolls/Scroll';
 import { notify } from '@logic/outside';
+import { t } from '@logic/items/scrolls/i18n';
+
+const NAME = () => t('ScrollOfRecharging.name');
 
 export class ScrollOfRecharging extends Scroll {
   constructor() {
     super();
-    this.nameValue = 'Scroll of Recharging';
+    this.nameText = NAME;
   }
 
   protected override doRead(): void {
@@ -22,12 +25,10 @@ export class ScrollOfRecharging extends Scroll {
     Invisibility.dispel();
 
     if (count > 0) {
-      GLog.i(
-        `a surge of energy courses through your pack, recharging your wand${count > 1 ? 's' : ''}`,
-      );
+      GLog.i(t('ScrollOfRecharging.charged', { count }));
       Item.curUser.sprite.spellIcon('charge');
     } else {
-      GLog.i('a surge of energy courses through your pack, but nothing happens');
+      GLog.i(t('ScrollOfRecharging.nothing'));
     }
     this.setKnown();
 
@@ -40,10 +41,7 @@ export class ScrollOfRecharging extends Scroll {
   }
 
   override desc(): string {
-    return (
-      'The raw magical power bound up in this parchment will, when released, ' +
-      "recharge all of the reader's wands to full power."
-    );
+    return t('ScrollOfRecharging.info');
   }
 
   override price(): number {

@@ -8,9 +8,7 @@ import { Armor } from '@logic/items/armor/Armor';
 import { Item } from '@logic/items/Item';
 import { onReset } from '@logic/reset';
 import { NotRegisteredError } from '@shared/NotRegisteredError';
-
-const TXT_LOW_HEALTH = 'Your health is too low!';
-const TXT_NOT_EQUIPPED = 'You need to be wearing this armor to use its special power!';
+import { t } from '@logic/items/armor/i18n';
 
 const ARMOR_STR = 'STR';
 const ARMOR_DR = 'DR';
@@ -82,9 +80,9 @@ export abstract class ClassArmor extends Armor {
     }
 
     if (hero.HP < 3) {
-      GLog.w(TXT_LOW_HEALTH);
+      GLog.w(t('ClassArmor.lowHealth'));
     } else if (!this.isEquipped(hero)) {
-      GLog.w(TXT_NOT_EQUIPPED);
+      GLog.w(t('ClassArmor.notEquipped'));
     } else {
       Item.curUser = hero;
       this.doSpecial();
@@ -112,6 +110,6 @@ export abstract class ClassArmor extends Armor {
   }
 
   override desc(): string {
-    return 'The thing looks awesome!';
+    return t('ClassArmor.info');
   }
 }

@@ -13,21 +13,9 @@ import { WandOfBlink } from '@logic/items/wands/WandOfBlink';
 import { leaveByReturning } from '@logic/leaving';
 import { LevelGrid } from '@logic/levels/LevelGrid';
 import { notify } from '@logic/outside';
-import { Utils } from '@shared/Utils';
+import { t } from '@logic/items/i18n';
 
-const TXT_PREVENTING =
-  "Strong magic aura of this place prevents you from using the lloyd's beacon!";
-
-const TXT_CREATURES =
-  "Psychic aura of neighbouring creatures doesn't allow you to use the lloyd's beacon at this moment.";
-
-const TXT_RETURN =
-  "The lloyd's beacon is successfully set at your current location, now you can return here anytime.";
-
-const TXT_INFO =
-  "Lloyd's beacon is an intricate magic device, that allows you to return to a place you have already been.";
-
-const TXT_SET = '\n\nThis beacon was set somewhere on the level %d of Pixel Dungeon.';
+const NAME = () => t('LloydsBeacon.name');
 
 const TIME_TO_USE = 1;
 
@@ -46,7 +34,7 @@ export class LloydsBeacon extends Item {
 
   constructor() {
     super();
-    this.nameValue = "lloyd's beacon";
+    this.nameText = NAME;
     this.imageValue = ItemSpriteSheet.BEACON;
     this.unique = true;
   }
@@ -83,12 +71,12 @@ export class LloydsBeacon extends Item {
     if (Dungeon.bossLevel()) {
       // 花了时间但没有交出回合。
       hero.spend(TIME_TO_USE);
-      GLog.w(TXT_PREVENTING);
+      GLog.w(t('LloydsBeacon.preventing'));
       return;
     }
 
     if (LevelGrid.NEIGHBOURS8.some((offset) => Actor.findChar(hero.pos + offset) !== null)) {
-      GLog.w(TXT_CREATURES);
+      GLog.w(t('LloydsBeacon.creatures'));
       return;
     }
 
@@ -102,7 +90,7 @@ export class LloydsBeacon extends Item {
       hero.sprite.operate(hero.pos);
       notify({ kind: 'sound', name: Assets.SND_BEACON });
 
-      GLog.i(TXT_RETURN);
+      GLog.i(t('LloydsBeacon.set'));
     } else if (this.returnDepth === Dungeon.depth) {
       this.reset();
       WandOfBlink.appear(hero, this.returnPos);
@@ -133,6 +121,9 @@ export class LloydsBeacon extends Item {
   }
 
   override info(): string {
-    return TXT_INFO + (this.returnDepth === -1 ? '' : Utils.format(TXT_SET, this.returnDepth));
+    return (
+      t('LloydsBeacon.info') +
+      (this.returnDepth === -1 ? '' : t('LloydsBeacon.setAt', { depth: this.returnDepth }))
+    );
   }
 }

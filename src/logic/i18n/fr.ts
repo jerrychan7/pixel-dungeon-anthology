@@ -30,10 +30,4 @@ export default {
     secrets:
       "L'atmosphère particulière vous laisse deviner que ce niveau recèle de nombreux secrets.",
   },
-  DeathSubject: {
-    wandOfMagicMissile: 'baguette de projectile magique',
-    wandOfLightning: 'baguette de foudre',
-    wandOfAvalanche: "Baguette d'avalanche",
-    wandOfFirebolt: 'Baguette de feu',
-  },
 } satisfies Translation<typeof en, 'fr'>;

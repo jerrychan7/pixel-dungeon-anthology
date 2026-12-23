@@ -11,10 +11,7 @@ import { notify } from '@logic/outside';
 import { ask } from '@logic/questions';
 import { onReset } from '@logic/reset';
 import { present } from '@shared/at';
-
-const TXT_WARNING = 'Do you really want to cancel this scroll usage? It will be consumed anyway.';
-const TXT_YES = "Yes, I'm positive";
-const TXT_NO = 'No, I changed my mind';
+import { t } from '@logic/items/scrolls/i18n';
 
 // 是不是靠这次阅读才知道是哪种卷轴。
 let identifiedByUse = false;
@@ -23,8 +20,10 @@ onReset(() => {
   identifiedByUse = false;
 });
 
+const TITLE = () => t('InventoryScroll.title');
+
 export abstract class InventoryScroll extends Scroll {
-  protected inventoryTitle = 'Select an item';
+  protected inventoryTitle = TITLE;
   protected mode: BagMode = 'all';
 
   protected override doRead(): void {
@@ -39,7 +38,7 @@ export abstract class InventoryScroll extends Scroll {
   }
 
   private selectItem(): void {
-    ask({ kind: 'item', mode: this.mode, title: this.inventoryTitle }, (answer) => {
+    ask({ kind: 'item', mode: this.mode, title: this.inventoryTitle() }, (answer) => {
       if (answer === null) {
         InventoryScroll.itemSelector(null);
       } else if ('item' in answer) {
@@ -52,7 +51,12 @@ export abstract class InventoryScroll extends Scroll {
 
   protected confirmCancelation(): void {
     askOptions(
-      { title: this.name(), text: TXT_WARNING, options: [TXT_YES, TXT_NO], closable: false },
+      {
+        title: this.name(),
+        text: t('InventoryScroll.warning'),
+        options: [t('InventoryScroll.yes'), t('InventoryScroll.no')],
+        closable: false,
+      },
       (index) => {
         if (index === 0) {
           Item.curUser.spendAndNext(Scroll.TIME_TO_READ);

@@ -2,18 +2,18 @@
 
 import { ItemSpriteSheet } from '@content/ItemSpriteSheet';
 import { Key } from '@logic/items/keys/Key';
+import { t } from '@logic/items/keys/i18n';
+
+const NAME = () => t('SkeletonKey.name');
 
 export class SkeletonKey extends Key {
   constructor() {
     super();
-    this.nameValue = 'skeleton key';
+    this.nameText = NAME;
     this.imageValue = ItemSpriteSheet.SKELETON_KEY;
   }
 
   override info(): string {
-    return (
-      'This key looks serious: its head is shaped like a skull. ' +
-      'Probably it can open some serious door.'
-    );
+    return t('SkeletonKey.info');
   }
 }

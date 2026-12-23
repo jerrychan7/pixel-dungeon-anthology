@@ -9,11 +9,14 @@ import { Item } from '@logic/items/Item';
 import { Wand } from '@logic/items/wands/Wand';
 import { notify } from '@logic/outside';
 import { waitFor } from '@logic/waits';
+import { t } from '@logic/items/wands/i18n';
+
+const NAME = () => t('WandOfPoison.name');
 
 export class WandOfPoison extends Wand {
   constructor() {
     super();
-    this.nameValue = 'Wand of Poison';
+    this.nameText = NAME;
   }
 
   protected override onZap(cell: number): void {
@@ -21,7 +24,7 @@ export class WandOfPoison extends Wand {
     if (ch !== null) {
       Buff.affect(ch, Poison).set(Poison.durationFactor(ch) * (5 + this.power()));
     } else {
-      GLog.i('nothing happened');
+      GLog.i(t('WandOfPoison.nothing'));
     }
   }
 
@@ -32,11 +35,6 @@ export class WandOfPoison extends Wand {
   }
 
   override desc(): string {
-    return (
-      'The vile blast of this twisted bit of wood will imbue its target ' +
-      'with a deadly venom. A creature that is poisoned will suffer periodic ' +
-      'damage until the effect ends. The duration of the effect increases ' +
-      'with the level of the staff.'
-    );
+    return t('WandOfPoison.info');
   }
 }

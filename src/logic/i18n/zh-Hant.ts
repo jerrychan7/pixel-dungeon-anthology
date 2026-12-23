@@ -25,10 +25,4 @@ export default {
     grass: '空氣中瀰漫著濃郁的植物清香。',
     secrets: '詭異的氣氛正暗示這層隱藏著很多祕密。',
   },
-  DeathSubject: {
-    wandOfMagicMissile: '魔彈法杖',
-    wandOfLightning: '雷霆法杖',
-    wandOfAvalanche: '落石法杖',
-    wandOfFirebolt: '火球法杖',
-  },
 } satisfies Translation<typeof en, 'zh-Hant'>;

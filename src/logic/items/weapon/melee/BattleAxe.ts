@@ -2,15 +2,18 @@
 
 import { ItemSpriteSheet } from '@content/ItemSpriteSheet';
 import { MeleeWeapon } from '@logic/items/weapon/melee/MeleeWeapon';
+import { t } from '@logic/items/weapon/melee/i18n';
+
+const NAME = () => t('BattleAxe.name');
 
 export class BattleAxe extends MeleeWeapon {
   constructor() {
     super(4, 1.2, 1);
-    this.nameValue = 'battle axe';
+    this.nameText = NAME;
     this.imageValue = ItemSpriteSheet.BATTLE_AXE;
   }
 
   override desc(): string {
-    return 'The enormous steel head of this battle axe puts considerable heft behind each stroke.';
+    return t('BattleAxe.info');
   }
 }

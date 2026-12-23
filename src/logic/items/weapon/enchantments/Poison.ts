@@ -7,9 +7,7 @@ import { Buff } from '@logic/actors/buffs/Buff';
 import { Poison as PoisonBuff } from '@logic/actors/buffs/Poison';
 import { Enchantment } from '@logic/items/weapon/Weapon';
 import { Random } from '@logic/outside';
-import { Utils } from '@shared/Utils';
-
-const TXT_VENOMOUS = 'venomous %s';
+import { t } from '@logic/items/weapon/enchantments/i18n';
 
 const PURPLE: Glowing = { color: 0x4400aa, period: 1 };
 
@@ -26,7 +24,7 @@ export class Poison extends Enchantment {
   }
 
   override name(weaponName: string): string {
-    return Utils.format(TXT_VENOMOUS, weaponName);
+    return t('Poison.name', { item: weaponName });
   }
 
   override glowing(): Glowing {

@@ -16,11 +16,14 @@ import { notify, Random } from '@logic/outside';
 import { waitFor } from '@logic/waits';
 import { BArray } from '@shared/BArray';
 import { at } from '@shared/at';
+import { t } from '@logic/items/wands/i18n';
+
+const NAME = () => t('WandOfAvalanche.name');
 
 export class WandOfAvalanche extends Wand {
   constructor() {
     super();
-    this.nameValue = 'Wand of Avalanche';
+    this.nameText = NAME;
     this.hitChars = false;
   }
 
@@ -66,7 +69,7 @@ export class WandOfAvalanche extends Wand {
 
     if (!Item.curUser.isAlive()) {
       Dungeon.fail(killedByWand(this, Dungeon.depth));
-      GLog.n('You killed yourself with your own Wand of Avalanche...');
+      GLog.n(t('WandOfAvalanche.killed'));
     }
   }
 
@@ -100,9 +103,6 @@ export class WandOfAvalanche extends Wand {
   }
 
   override desc(): string {
-    return (
-      'When a discharge of this wand hits a wall (or any other solid obstacle) it causes ' +
-      'an avalanche of stones, damaging and stunning all creatures in the affected area.'
-    );
+    return t('WandOfAvalanche.info');
   }
 }

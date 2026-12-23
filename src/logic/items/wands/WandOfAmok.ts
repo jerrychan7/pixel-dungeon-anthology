@@ -11,11 +11,14 @@ import { Item } from '@logic/items/Item';
 import { Wand } from '@logic/items/wands/Wand';
 import { notify } from '@logic/outside';
 import { waitFor } from '@logic/waits';
+import { t } from '@logic/items/wands/i18n';
+
+const NAME = () => t('WandOfAmok.name');
 
 export class WandOfAmok extends Wand {
   constructor() {
     super();
-    this.nameValue = 'Wand of Amok';
+    this.nameText = NAME;
   }
 
   protected override onZap(cell: number): void {
@@ -27,7 +30,7 @@ export class WandOfAmok extends Wand {
         Buff.affect(ch, Amok, 3 + this.power());
       }
     } else {
-      GLog.i('nothing happened');
+      GLog.i(t('WandOfAmok.nothing'));
     }
   }
 
@@ -44,9 +47,6 @@ export class WandOfAmok extends Wand {
   }
 
   override desc(): string {
-    return (
-      'The purple light from this wand will make the target run amok ' +
-      'attacking random creatures in its vicinity.'
-    );
+    return t('WandOfAmok.info');
   }
 }

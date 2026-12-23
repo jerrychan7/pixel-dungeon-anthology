@@ -2,15 +2,18 @@
 
 import { ItemSpriteSheet } from '@content/ItemSpriteSheet';
 import { MeleeWeapon } from '@logic/items/weapon/melee/MeleeWeapon';
+import { t } from '@logic/items/weapon/melee/i18n';
+
+const NAME = () => t('Dagger.name');
 
 export class Dagger extends MeleeWeapon {
   constructor() {
     super(1, 1.2, 1);
-    this.nameValue = 'dagger';
+    this.nameText = NAME;
     this.imageValue = ItemSpriteSheet.DAGGER;
   }
 
   override desc(): string {
-    return 'A simple iron dagger with a well worn wooden handle.';
+    return t('Dagger.info');
   }
 }

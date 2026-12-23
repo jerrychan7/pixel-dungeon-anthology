@@ -12,11 +12,14 @@ import { Scroll } from '@logic/items/scrolls/Scroll';
 import { LevelGrid } from '@logic/levels/LevelGrid';
 import { notify } from '@logic/outside';
 import { at } from '@shared/at';
+import { t } from '@logic/items/scrolls/i18n';
+
+const NAME = () => t('ScrollOfLullaby.name');
 
 export class ScrollOfLullaby extends Scroll {
   constructor() {
     super();
-    this.nameValue = 'Scroll of Lullaby';
+    this.nameText = NAME;
   }
 
   protected override doRead(): void {
@@ -40,11 +43,11 @@ export class ScrollOfLullaby extends Scroll {
     }
 
     if (affected === null) {
-      GLog.i('The scroll utters a soothing melody.');
+      GLog.i(t('ScrollOfLullaby.melody'));
     } else if (count === 1) {
-      GLog.i(`The scroll utters a soothing melody and the ${affected.name} falls asleep!`);
+      GLog.i(t('ScrollOfLullaby.one', { name: affected.name }));
     } else {
-      GLog.i('The scroll utters a soothing melody and the monsters fall asleep!');
+      GLog.i(t('ScrollOfLullaby.many'));
     }
     this.setKnown();
 
@@ -52,10 +55,7 @@ export class ScrollOfLullaby extends Scroll {
   }
 
   override desc(): string {
-    return (
-      'A soothing melody will put all creatures in your field of view into a deep sleep, ' +
-      'giving you a chance to flee or make a surprise attack on them.'
-    );
+    return t('ScrollOfLullaby.info');
   }
 
   override price(): number {

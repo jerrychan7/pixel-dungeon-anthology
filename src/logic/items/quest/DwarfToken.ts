@@ -2,11 +2,14 @@
 
 import { ItemSpriteSheet } from '@content/ItemSpriteSheet';
 import { Item } from '@logic/items/Item';
+import { t } from '@logic/items/quest/i18n';
+
+const NAME = () => t('DwarfToken.name');
 
 export class DwarfToken extends Item {
   constructor() {
     super();
-    this.nameValue = 'dwarf token';
+    this.nameText = NAME;
     this.imageValue = ItemSpriteSheet.TOKEN;
 
     this.stackable = true;
@@ -22,10 +25,7 @@ export class DwarfToken extends Item {
   }
 
   override info(): string {
-    return (
-      'Many dwarves and some of their larger creations carry these small pieces of metal of unknown purpose. ' +
-      'Maybe they are jewelry or maybe some kind of ID. Dwarves are strange folk.'
-    );
+    return t('DwarfToken.info');
   }
 
   override price(): number {

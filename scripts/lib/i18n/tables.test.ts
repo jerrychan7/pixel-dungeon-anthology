@@ -175,6 +175,11 @@ describe('核对本身能发现错误', () => {
     expect(check('治疗药水', ['shattered', 'k'])).toBe(1);
     expect(check('治疗药水', { own: '说明原因' })).toBe(0);
     expect(check('治疗药剂', undefined)).toBe(1);
+    const edited = { from: ['shattered', 'k'], edits: [['药剂', '药水']], reason: '说明原因' };
+    expect(check('治疗药水', edited)).toBe(0);
+    expect(check('治疗药剂', edited)).toBe(1);
+    expect(check('治疗药水', { ...edited, edits: [['没有', '']] })).toBe(1);
+    expect(check('治疗药水', { ...edited, reason: '' })).toBe(1);
     const lower = { ...repos, espd: new Map([['k', { en: 'Potion of Healing', text: '补血药' }]]) };
     expect(
       translationProblems(english, new Map([['a', '补血药']]), { a: ['espd', 'k'] }, lower),

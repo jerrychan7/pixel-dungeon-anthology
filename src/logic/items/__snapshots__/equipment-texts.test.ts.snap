@@ -1,0 +1,1164 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`戒指 1`] = `
+[
+  "unknown floor: tourmaline ring | tourmaline ring | This metal band is adorned with a large tourmaline gem that glitters in the darkness. Who knows what effect it has when worn?",
+  "unknown backpack: tourmaline ring | tourmaline ring | This metal band is adorned with a large tourmaline gem that glitters in the darkness. Who knows what effect it has when worn?",
+  "unknown equipped: tourmaline ring | tourmaline ring | This metal band is adorned with a large tourmaline gem that glitters in the darkness. Who knows what effect it has when worn?
+
+The tourmaline ring is on your finger.",
+  "unknown equippedCursed: tourmaline ring | tourmaline ring | This metal band is adorned with a large tourmaline gem that glitters in the darkness. Who knows what effect it has when worn?
+
+The tourmaline ring is on your finger, and because it is cursed, you are powerless to remove it.",
+  "unknown knownCursed: tourmaline ring | tourmaline ring | This metal band is adorned with a large tourmaline gem that glitters in the darkness. Who knows what effect it has when worn?
+
+You can feel a malevolent magic lurking within the tourmaline ring.",
+  "plain floor: Ring of Mending | Ring of Mending | This ring increases the body's regenerative properties, allowing one to recover lost health at an accelerated rate. Degraded rings will decrease or even halt one's natural regeneration.",
+  "plain backpack: Ring of Mending | Ring of Mending | This ring increases the body's regenerative properties, allowing one to recover lost health at an accelerated rate. Degraded rings will decrease or even halt one's natural regeneration.",
+  "plain equipped: Ring of Mending | Ring of Mending | This ring increases the body's regenerative properties, allowing one to recover lost health at an accelerated rate. Degraded rings will decrease or even halt one's natural regeneration.
+
+The Ring of Mending is on your finger.",
+  "plain equippedCursed: Ring of Mending | Ring of Mending | This ring increases the body's regenerative properties, allowing one to recover lost health at an accelerated rate. Degraded rings will decrease or even halt one's natural regeneration.
+
+The Ring of Mending is on your finger, and because it is cursed, you are powerless to remove it.",
+  "plain knownCursed: Ring of Mending | Ring of Mending | This ring increases the body's regenerative properties, allowing one to recover lost health at an accelerated rate. Degraded rings will decrease or even halt one's natural regeneration.
+
+You can feel a malevolent magic lurking within the Ring of Mending.",
+  "upgraded floor: Ring of Mending | Ring of Mending+1 | This ring increases the body's regenerative properties, allowing one to recover lost health at an accelerated rate. Degraded rings will decrease or even halt one's natural regeneration.",
+  "upgraded backpack: Ring of Mending | Ring of Mending+1 | This ring increases the body's regenerative properties, allowing one to recover lost health at an accelerated rate. Degraded rings will decrease or even halt one's natural regeneration.",
+  "upgraded equipped: Ring of Mending | Ring of Mending+1 | This ring increases the body's regenerative properties, allowing one to recover lost health at an accelerated rate. Degraded rings will decrease or even halt one's natural regeneration.
+
+The Ring of Mending is on your finger.",
+  "upgraded equippedCursed: Ring of Mending | Ring of Mending+1 | This ring increases the body's regenerative properties, allowing one to recover lost health at an accelerated rate. Degraded rings will decrease or even halt one's natural regeneration.
+
+The Ring of Mending is on your finger, and because it is cursed, you are powerless to remove it.",
+  "upgraded knownCursed: Ring of Mending | Ring of Mending+1 | This ring increases the body's regenerative properties, allowing one to recover lost health at an accelerated rate. Degraded rings will decrease or even halt one's natural regeneration.
+
+You can feel a malevolent magic lurking within the Ring of Mending.",
+  "broken floor: Ring of Mending | broken Ring of Mending+2 | This ring increases the body's regenerative properties, allowing one to recover lost health at an accelerated rate. Degraded rings will decrease or even halt one's natural regeneration.",
+  "broken backpack: Ring of Mending | broken Ring of Mending+2 | This ring increases the body's regenerative properties, allowing one to recover lost health at an accelerated rate. Degraded rings will decrease or even halt one's natural regeneration.",
+  "broken equipped: Ring of Mending | broken Ring of Mending+2 | This ring increases the body's regenerative properties, allowing one to recover lost health at an accelerated rate. Degraded rings will decrease or even halt one's natural regeneration.
+
+The Ring of Mending is on your finger.",
+  "broken equippedCursed: Ring of Mending | broken Ring of Mending+2 | This ring increases the body's regenerative properties, allowing one to recover lost health at an accelerated rate. Degraded rings will decrease or even halt one's natural regeneration.
+
+The Ring of Mending is on your finger, and because it is cursed, you are powerless to remove it.",
+  "broken knownCursed: Ring of Mending | broken Ring of Mending+2 | This ring increases the body's regenerative properties, allowing one to recover lost health at an accelerated rate. Degraded rings will decrease or even halt one's natural regeneration.
+
+You can feel a malevolent magic lurking within the Ring of Mending.",
+  "degraded floor: Ring of Mending | Ring of Mending-1 | This ring increases the body's regenerative properties, allowing one to recover lost health at an accelerated rate. Degraded rings will decrease or even halt one's natural regeneration.",
+  "degraded backpack: Ring of Mending | Ring of Mending-1 | This ring increases the body's regenerative properties, allowing one to recover lost health at an accelerated rate. Degraded rings will decrease or even halt one's natural regeneration.",
+  "degraded equipped: Ring of Mending | Ring of Mending-1 | This ring increases the body's regenerative properties, allowing one to recover lost health at an accelerated rate. Degraded rings will decrease or even halt one's natural regeneration.
+
+The Ring of Mending is on your finger.",
+  "degraded equippedCursed: Ring of Mending | Ring of Mending-1 | This ring increases the body's regenerative properties, allowing one to recover lost health at an accelerated rate. Degraded rings will decrease or even halt one's natural regeneration.
+
+The Ring of Mending is on your finger, and because it is cursed, you are powerless to remove it.",
+  "degraded knownCursed: Ring of Mending | Ring of Mending-1 | This ring increases the body's regenerative properties, allowing one to recover lost health at an accelerated rate. Degraded rings will decrease or even halt one's natural regeneration.
+
+You can feel a malevolent magic lurking within the Ring of Mending.",
+  "hiddenUpgrade floor: tourmaline ring | tourmaline ring | This metal band is adorned with a large tourmaline gem that glitters in the darkness. Who knows what effect it has when worn?",
+  "hiddenUpgrade backpack: tourmaline ring | tourmaline ring | This metal band is adorned with a large tourmaline gem that glitters in the darkness. Who knows what effect it has when worn?",
+  "hiddenUpgrade equipped: tourmaline ring | tourmaline ring | This metal band is adorned with a large tourmaline gem that glitters in the darkness. Who knows what effect it has when worn?
+
+The tourmaline ring is on your finger.",
+  "hiddenUpgrade equippedCursed: tourmaline ring | tourmaline ring | This metal band is adorned with a large tourmaline gem that glitters in the darkness. Who knows what effect it has when worn?
+
+The tourmaline ring is on your finger, and because it is cursed, you are powerless to remove it.",
+  "hiddenUpgrade knownCursed: tourmaline ring | tourmaline ring | This metal band is adorned with a large tourmaline gem that glitters in the darkness. Who knows what effect it has when worn?
+
+You can feel a malevolent magic lurking within the tourmaline ring.",
+  "unknown floor: Ring of Mending | Ring of Mending | This ring increases the body's regenerative properties, allowing one to recover lost health at an accelerated rate. Degraded rings will decrease or even halt one's natural regeneration.",
+  "unknown backpack: Ring of Mending | Ring of Mending | This ring increases the body's regenerative properties, allowing one to recover lost health at an accelerated rate. Degraded rings will decrease or even halt one's natural regeneration.",
+  "unknown equipped: Ring of Mending | Ring of Mending | This ring increases the body's regenerative properties, allowing one to recover lost health at an accelerated rate. Degraded rings will decrease or even halt one's natural regeneration.
+
+The Ring of Mending is on your finger.",
+  "unknown equippedCursed: Ring of Mending | Ring of Mending | This ring increases the body's regenerative properties, allowing one to recover lost health at an accelerated rate. Degraded rings will decrease or even halt one's natural regeneration.
+
+The Ring of Mending is on your finger, and because it is cursed, you are powerless to remove it.",
+  "unknown knownCursed: Ring of Mending | Ring of Mending | This ring increases the body's regenerative properties, allowing one to recover lost health at an accelerated rate. Degraded rings will decrease or even halt one's natural regeneration.
+
+You can feel a malevolent magic lurking within the Ring of Mending.",
+  "plain floor: Ring of Mending | Ring of Mending | This ring increases the body's regenerative properties, allowing one to recover lost health at an accelerated rate. Degraded rings will decrease or even halt one's natural regeneration.",
+  "plain backpack: Ring of Mending | Ring of Mending | This ring increases the body's regenerative properties, allowing one to recover lost health at an accelerated rate. Degraded rings will decrease or even halt one's natural regeneration.",
+  "plain equipped: Ring of Mending | Ring of Mending | This ring increases the body's regenerative properties, allowing one to recover lost health at an accelerated rate. Degraded rings will decrease or even halt one's natural regeneration.
+
+The Ring of Mending is on your finger.",
+  "plain equippedCursed: Ring of Mending | Ring of Mending | This ring increases the body's regenerative properties, allowing one to recover lost health at an accelerated rate. Degraded rings will decrease or even halt one's natural regeneration.
+
+The Ring of Mending is on your finger, and because it is cursed, you are powerless to remove it.",
+  "plain knownCursed: Ring of Mending | Ring of Mending | This ring increases the body's regenerative properties, allowing one to recover lost health at an accelerated rate. Degraded rings will decrease or even halt one's natural regeneration.
+
+You can feel a malevolent magic lurking within the Ring of Mending.",
+  "upgraded floor: Ring of Mending | Ring of Mending+1 | This ring increases the body's regenerative properties, allowing one to recover lost health at an accelerated rate. Degraded rings will decrease or even halt one's natural regeneration.",
+  "upgraded backpack: Ring of Mending | Ring of Mending+1 | This ring increases the body's regenerative properties, allowing one to recover lost health at an accelerated rate. Degraded rings will decrease or even halt one's natural regeneration.",
+  "upgraded equipped: Ring of Mending | Ring of Mending+1 | This ring increases the body's regenerative properties, allowing one to recover lost health at an accelerated rate. Degraded rings will decrease or even halt one's natural regeneration.
+
+The Ring of Mending is on your finger.",
+  "upgraded equippedCursed: Ring of Mending | Ring of Mending+1 | This ring increases the body's regenerative properties, allowing one to recover lost health at an accelerated rate. Degraded rings will decrease or even halt one's natural regeneration.
+
+The Ring of Mending is on your finger, and because it is cursed, you are powerless to remove it.",
+  "upgraded knownCursed: Ring of Mending | Ring of Mending+1 | This ring increases the body's regenerative properties, allowing one to recover lost health at an accelerated rate. Degraded rings will decrease or even halt one's natural regeneration.
+
+You can feel a malevolent magic lurking within the Ring of Mending.",
+  "broken floor: Ring of Mending | broken Ring of Mending+2 | This ring increases the body's regenerative properties, allowing one to recover lost health at an accelerated rate. Degraded rings will decrease or even halt one's natural regeneration.",
+  "broken backpack: Ring of Mending | broken Ring of Mending+2 | This ring increases the body's regenerative properties, allowing one to recover lost health at an accelerated rate. Degraded rings will decrease or even halt one's natural regeneration.",
+  "broken equipped: Ring of Mending | broken Ring of Mending+2 | This ring increases the body's regenerative properties, allowing one to recover lost health at an accelerated rate. Degraded rings will decrease or even halt one's natural regeneration.
+
+The Ring of Mending is on your finger.",
+  "broken equippedCursed: Ring of Mending | broken Ring of Mending+2 | This ring increases the body's regenerative properties, allowing one to recover lost health at an accelerated rate. Degraded rings will decrease or even halt one's natural regeneration.
+
+The Ring of Mending is on your finger, and because it is cursed, you are powerless to remove it.",
+  "broken knownCursed: Ring of Mending | broken Ring of Mending+2 | This ring increases the body's regenerative properties, allowing one to recover lost health at an accelerated rate. Degraded rings will decrease or even halt one's natural regeneration.
+
+You can feel a malevolent magic lurking within the Ring of Mending.",
+  "degraded floor: Ring of Mending | Ring of Mending-1 | This ring increases the body's regenerative properties, allowing one to recover lost health at an accelerated rate. Degraded rings will decrease or even halt one's natural regeneration.",
+  "degraded backpack: Ring of Mending | Ring of Mending-1 | This ring increases the body's regenerative properties, allowing one to recover lost health at an accelerated rate. Degraded rings will decrease or even halt one's natural regeneration.",
+  "degraded equipped: Ring of Mending | Ring of Mending-1 | This ring increases the body's regenerative properties, allowing one to recover lost health at an accelerated rate. Degraded rings will decrease or even halt one's natural regeneration.
+
+The Ring of Mending is on your finger.",
+  "degraded equippedCursed: Ring of Mending | Ring of Mending-1 | This ring increases the body's regenerative properties, allowing one to recover lost health at an accelerated rate. Degraded rings will decrease or even halt one's natural regeneration.
+
+The Ring of Mending is on your finger, and because it is cursed, you are powerless to remove it.",
+  "degraded knownCursed: Ring of Mending | Ring of Mending-1 | This ring increases the body's regenerative properties, allowing one to recover lost health at an accelerated rate. Degraded rings will decrease or even halt one's natural regeneration.
+
+You can feel a malevolent magic lurking within the Ring of Mending.",
+  "hiddenUpgrade floor: Ring of Mending | Ring of Mending | This ring increases the body's regenerative properties, allowing one to recover lost health at an accelerated rate. Degraded rings will decrease or even halt one's natural regeneration.",
+  "hiddenUpgrade backpack: Ring of Mending | Ring of Mending | This ring increases the body's regenerative properties, allowing one to recover lost health at an accelerated rate. Degraded rings will decrease or even halt one's natural regeneration.",
+  "hiddenUpgrade equipped: Ring of Mending | Ring of Mending | This ring increases the body's regenerative properties, allowing one to recover lost health at an accelerated rate. Degraded rings will decrease or even halt one's natural regeneration.
+
+The Ring of Mending is on your finger.",
+  "hiddenUpgrade equippedCursed: Ring of Mending | Ring of Mending | This ring increases the body's regenerative properties, allowing one to recover lost health at an accelerated rate. Degraded rings will decrease or even halt one's natural regeneration.
+
+The Ring of Mending is on your finger, and because it is cursed, you are powerless to remove it.",
+  "hiddenUpgrade knownCursed: Ring of Mending | Ring of Mending | This ring increases the body's regenerative properties, allowing one to recover lost health at an accelerated rate. Degraded rings will decrease or even halt one's natural regeneration.
+
+You can feel a malevolent magic lurking within the Ring of Mending.",
+]
+`;
+
+exports[`投掷武器 1`] = `
+{
+  "backpack str10": "dart :10 | These simple metal spikes are weighted to fly true and sting their prey with a flick of the wrist.
+
+Average damage of this weapon equals to 2 points per hit. ",
+  "backpack str20": "dart :10 | These simple metal spikes are weighted to fly true and sting their prey with a flick of the wrist.
+
+Average damage of this weapon equals to 2 points per hit. Because of your excess strength the damage of your attack with this dart is increased.",
+  "backpack str8": "dart :10 | These simple metal spikes are weighted to fly true and sting their prey with a flick of the wrist.
+
+Average damage of this weapon equals to 2 points per hit. Because of your inadequate strength the accuracy and speed of your attack with this dart is decreased.",
+  "equipped str10": "dart :10 | These simple metal spikes are weighted to fly true and sting their prey with a flick of the wrist.
+
+Average damage of this weapon equals to 2 points per hit. 
+
+You hold the dart at the ready.",
+  "equipped str20": "dart :10 | These simple metal spikes are weighted to fly true and sting their prey with a flick of the wrist.
+
+Average damage of this weapon equals to 2 points per hit. Because of your excess strength the damage of your attack with this dart is increased.
+
+You hold the dart at the ready.",
+  "equipped str8": "dart :10 | These simple metal spikes are weighted to fly true and sting their prey with a flick of the wrist.
+
+Average damage of this weapon equals to 2 points per hit. Because of your inadequate strength the accuracy and speed of your attack with this dart is decreased.
+
+You hold the dart at the ready.",
+  "floor str10": "dart :10 | These simple metal spikes are weighted to fly true and sting their prey with a flick of the wrist.
+
+Average damage of this weapon equals to 2 points per hit. ",
+  "floor str20": "dart :10 | These simple metal spikes are weighted to fly true and sting their prey with a flick of the wrist.
+
+Average damage of this weapon equals to 2 points per hit. ",
+  "floor str8": "dart :10 | These simple metal spikes are weighted to fly true and sting their prey with a flick of the wrist.
+
+Average damage of this weapon equals to 2 points per hit. ",
+}
+`;
+
+exports[`护甲 1`] = `
+{
+  "broken backpack str20": "broken cloth armor+2 :7 | This lightweight armor offers basic protection.
+
+This cloth armor provides damage absorption up to 2 points per attack. ",
+  "broken backpack str5": "broken cloth armor+2 :7 | This lightweight armor offers basic protection.
+
+This cloth armor provides damage absorption up to 2 points per attack. 
+
+Because of your inadequate strength wearing this armor will decrease your movement speed and defense skill. ",
+  "broken equipped str20": "broken cloth armor+2 :7 | This lightweight armor offers basic protection.
+
+This cloth armor provides damage absorption up to 2 points per attack. 
+
+You are wearing the cloth armor.",
+  "broken equipped str5": "broken cloth armor+2 :7 | This lightweight armor offers basic protection.
+
+This cloth armor provides damage absorption up to 2 points per attack. 
+
+Because of your inadequate strength your movement speed and defense skill is decreased. 
+
+You are wearing the cloth armor.",
+  "broken equippedCursed str20": "broken cloth armor+2 :7 | This lightweight armor offers basic protection.
+
+This cloth armor provides damage absorption up to 2 points per attack. 
+
+You are wearing the cloth armor, and because it is cursed, you are powerless to remove it.",
+  "broken equippedCursed str5": "broken cloth armor+2 :7 | This lightweight armor offers basic protection.
+
+This cloth armor provides damage absorption up to 2 points per attack. 
+
+Because of your inadequate strength your movement speed and defense skill is decreased. 
+
+You are wearing the cloth armor, and because it is cursed, you are powerless to remove it.",
+  "broken floor str20": "broken cloth armor+2 :7 | This lightweight armor offers basic protection.
+
+This cloth armor provides damage absorption up to 2 points per attack. ",
+  "broken floor str5": "broken cloth armor+2 :7 | This lightweight armor offers basic protection.
+
+This cloth armor provides damage absorption up to 2 points per attack. 
+
+Because of your inadequate strength wearing this armor will decrease your movement speed and defense skill. ",
+  "broken knownCursed str20": "broken cloth armor+2 :7 | This lightweight armor offers basic protection.
+
+This cloth armor provides damage absorption up to 2 points per attack. 
+
+You can feel a malevolent magic lurking within the cloth armor.",
+  "broken knownCursed str5": "broken cloth armor+2 :7 | This lightweight armor offers basic protection.
+
+This cloth armor provides damage absorption up to 2 points per attack. 
+
+Because of your inadequate strength wearing this armor will decrease your movement speed and defense skill. 
+
+You can feel a malevolent magic lurking within the cloth armor.",
+  "degraded backpack str20": "cloth armor-1 :10 | This lightweight armor offers basic protection.
+
+This cloth armor provides damage absorption up to 1 points per attack. ",
+  "degraded backpack str5": "cloth armor-1 :10 | This lightweight armor offers basic protection.
+
+This cloth armor provides damage absorption up to 1 points per attack. 
+
+Because of your inadequate strength wearing this armor will decrease your movement speed and defense skill. ",
+  "degraded equipped str20": "cloth armor-1 :10 | This lightweight armor offers basic protection.
+
+This cloth armor provides damage absorption up to 1 points per attack. 
+
+You are wearing the cloth armor.",
+  "degraded equipped str5": "cloth armor-1 :10 | This lightweight armor offers basic protection.
+
+This cloth armor provides damage absorption up to 1 points per attack. 
+
+Because of your inadequate strength your movement speed and defense skill is decreased. 
+
+You are wearing the cloth armor.",
+  "degraded equippedCursed str20": "cloth armor-1 :10 | This lightweight armor offers basic protection.
+
+This cloth armor provides damage absorption up to 1 points per attack. 
+
+You are wearing the cloth armor, and because it is cursed, you are powerless to remove it.",
+  "degraded equippedCursed str5": "cloth armor-1 :10 | This lightweight armor offers basic protection.
+
+This cloth armor provides damage absorption up to 1 points per attack. 
+
+Because of your inadequate strength your movement speed and defense skill is decreased. 
+
+You are wearing the cloth armor, and because it is cursed, you are powerless to remove it.",
+  "degraded floor str20": "cloth armor-1 :10 | This lightweight armor offers basic protection.
+
+This cloth armor provides damage absorption up to 1 points per attack. ",
+  "degraded floor str5": "cloth armor-1 :10 | This lightweight armor offers basic protection.
+
+This cloth armor provides damage absorption up to 1 points per attack. 
+
+Because of your inadequate strength wearing this armor will decrease your movement speed and defense skill. ",
+  "degraded knownCursed str20": "cloth armor-1 :10 | This lightweight armor offers basic protection.
+
+This cloth armor provides damage absorption up to 1 points per attack. 
+
+You can feel a malevolent magic lurking within the cloth armor.",
+  "degraded knownCursed str5": "cloth armor-1 :10 | This lightweight armor offers basic protection.
+
+This cloth armor provides damage absorption up to 1 points per attack. 
+
+Because of your inadequate strength wearing this armor will decrease your movement speed and defense skill. 
+
+You can feel a malevolent magic lurking within the cloth armor.",
+  "hiddenUpgrade backpack str20": "cloth armor | This lightweight armor offers basic protection.
+
+Typical cloth armor provides damage absorption up to 2 points per attack  and requires 9 points of strength. ",
+  "hiddenUpgrade backpack str5": "cloth armor | This lightweight armor offers basic protection.
+
+Typical cloth armor provides damage absorption up to 2 points per attack  and requires 9 points of strength. Probably this armor is too heavy for you. ",
+  "hiddenUpgrade equipped str20": "cloth armor | This lightweight armor offers basic protection.
+
+Typical cloth armor provides damage absorption up to 2 points per attack  and requires 9 points of strength. 
+
+You are wearing the cloth armor.",
+  "hiddenUpgrade equipped str5": "cloth armor | This lightweight armor offers basic protection.
+
+Typical cloth armor provides damage absorption up to 2 points per attack  and requires 9 points of strength. Probably this armor is too heavy for you. 
+
+You are wearing the cloth armor.",
+  "hiddenUpgrade equippedCursed str20": "cloth armor | This lightweight armor offers basic protection.
+
+Typical cloth armor provides damage absorption up to 2 points per attack  and requires 9 points of strength. 
+
+You are wearing the cloth armor, and because it is cursed, you are powerless to remove it.",
+  "hiddenUpgrade equippedCursed str5": "cloth armor | This lightweight armor offers basic protection.
+
+Typical cloth armor provides damage absorption up to 2 points per attack  and requires 9 points of strength. Probably this armor is too heavy for you. 
+
+You are wearing the cloth armor, and because it is cursed, you are powerless to remove it.",
+  "hiddenUpgrade floor str20": "cloth armor | This lightweight armor offers basic protection.
+
+Typical cloth armor provides damage absorption up to 2 points per attack  and requires 9 points of strength. ",
+  "hiddenUpgrade floor str5": "cloth armor | This lightweight armor offers basic protection.
+
+Typical cloth armor provides damage absorption up to 2 points per attack  and requires 9 points of strength. Probably this armor is too heavy for you. ",
+  "hiddenUpgrade knownCursed str20": "cloth armor | This lightweight armor offers basic protection.
+
+Typical cloth armor provides damage absorption up to 2 points per attack  and requires 9 points of strength. 
+
+You can feel a malevolent magic lurking within the cloth armor.",
+  "hiddenUpgrade knownCursed str5": "cloth armor | This lightweight armor offers basic protection.
+
+Typical cloth armor provides damage absorption up to 2 points per attack  and requires 9 points of strength. Probably this armor is too heavy for you. 
+
+You can feel a malevolent magic lurking within the cloth armor.",
+  "inscribed": "This lightweight armor offers basic protection.
+
+Typical cloth armor of bounce provides damage absorption up to 2 points per attack  and requires 9 points of strength. It is enchanted.",
+  "plain backpack str20": "cloth armor :9 | This lightweight armor offers basic protection.
+
+This cloth armor provides damage absorption up to 2 points per attack. ",
+  "plain backpack str5": "cloth armor :9 | This lightweight armor offers basic protection.
+
+This cloth armor provides damage absorption up to 2 points per attack. 
+
+Because of your inadequate strength wearing this armor will decrease your movement speed and defense skill. ",
+  "plain equipped str20": "cloth armor :9 | This lightweight armor offers basic protection.
+
+This cloth armor provides damage absorption up to 2 points per attack. 
+
+You are wearing the cloth armor.",
+  "plain equipped str5": "cloth armor :9 | This lightweight armor offers basic protection.
+
+This cloth armor provides damage absorption up to 2 points per attack. 
+
+Because of your inadequate strength your movement speed and defense skill is decreased. 
+
+You are wearing the cloth armor.",
+  "plain equippedCursed str20": "cloth armor :9 | This lightweight armor offers basic protection.
+
+This cloth armor provides damage absorption up to 2 points per attack. 
+
+You are wearing the cloth armor, and because it is cursed, you are powerless to remove it.",
+  "plain equippedCursed str5": "cloth armor :9 | This lightweight armor offers basic protection.
+
+This cloth armor provides damage absorption up to 2 points per attack. 
+
+Because of your inadequate strength your movement speed and defense skill is decreased. 
+
+You are wearing the cloth armor, and because it is cursed, you are powerless to remove it.",
+  "plain floor str20": "cloth armor :9 | This lightweight armor offers basic protection.
+
+This cloth armor provides damage absorption up to 2 points per attack. ",
+  "plain floor str5": "cloth armor :9 | This lightweight armor offers basic protection.
+
+This cloth armor provides damage absorption up to 2 points per attack. 
+
+Because of your inadequate strength wearing this armor will decrease your movement speed and defense skill. ",
+  "plain knownCursed str20": "cloth armor :9 | This lightweight armor offers basic protection.
+
+This cloth armor provides damage absorption up to 2 points per attack. 
+
+You can feel a malevolent magic lurking within the cloth armor.",
+  "plain knownCursed str5": "cloth armor :9 | This lightweight armor offers basic protection.
+
+This cloth armor provides damage absorption up to 2 points per attack. 
+
+Because of your inadequate strength wearing this armor will decrease your movement speed and defense skill. 
+
+You can feel a malevolent magic lurking within the cloth armor.",
+  "unknown backpack str20": "cloth armor | This lightweight armor offers basic protection.
+
+Typical cloth armor provides damage absorption up to 2 points per attack  and requires 9 points of strength. ",
+  "unknown backpack str5": "cloth armor | This lightweight armor offers basic protection.
+
+Typical cloth armor provides damage absorption up to 2 points per attack  and requires 9 points of strength. Probably this armor is too heavy for you. ",
+  "unknown equipped str20": "cloth armor | This lightweight armor offers basic protection.
+
+Typical cloth armor provides damage absorption up to 2 points per attack  and requires 9 points of strength. 
+
+You are wearing the cloth armor.",
+  "unknown equipped str5": "cloth armor | This lightweight armor offers basic protection.
+
+Typical cloth armor provides damage absorption up to 2 points per attack  and requires 9 points of strength. Probably this armor is too heavy for you. 
+
+You are wearing the cloth armor.",
+  "unknown equippedCursed str20": "cloth armor | This lightweight armor offers basic protection.
+
+Typical cloth armor provides damage absorption up to 2 points per attack  and requires 9 points of strength. 
+
+You are wearing the cloth armor, and because it is cursed, you are powerless to remove it.",
+  "unknown equippedCursed str5": "cloth armor | This lightweight armor offers basic protection.
+
+Typical cloth armor provides damage absorption up to 2 points per attack  and requires 9 points of strength. Probably this armor is too heavy for you. 
+
+You are wearing the cloth armor, and because it is cursed, you are powerless to remove it.",
+  "unknown floor str20": "cloth armor | This lightweight armor offers basic protection.
+
+Typical cloth armor provides damage absorption up to 2 points per attack  and requires 9 points of strength. ",
+  "unknown floor str5": "cloth armor | This lightweight armor offers basic protection.
+
+Typical cloth armor provides damage absorption up to 2 points per attack  and requires 9 points of strength. Probably this armor is too heavy for you. ",
+  "unknown knownCursed str20": "cloth armor | This lightweight armor offers basic protection.
+
+Typical cloth armor provides damage absorption up to 2 points per attack  and requires 9 points of strength. 
+
+You can feel a malevolent magic lurking within the cloth armor.",
+  "unknown knownCursed str5": "cloth armor | This lightweight armor offers basic protection.
+
+Typical cloth armor provides damage absorption up to 2 points per attack  and requires 9 points of strength. Probably this armor is too heavy for you. 
+
+You can feel a malevolent magic lurking within the cloth armor.",
+  "upgraded backpack str20": "cloth armor+1 :8 | This lightweight armor offers basic protection.
+
+This cloth armor provides damage absorption up to 3 points per attack. ",
+  "upgraded backpack str5": "cloth armor+1 :8 | This lightweight armor offers basic protection.
+
+This cloth armor provides damage absorption up to 3 points per attack. 
+
+Because of your inadequate strength wearing this armor will decrease your movement speed and defense skill. ",
+  "upgraded equipped str20": "cloth armor+1 :8 | This lightweight armor offers basic protection.
+
+This cloth armor provides damage absorption up to 3 points per attack. 
+
+You are wearing the cloth armor.",
+  "upgraded equipped str5": "cloth armor+1 :8 | This lightweight armor offers basic protection.
+
+This cloth armor provides damage absorption up to 3 points per attack. 
+
+Because of your inadequate strength your movement speed and defense skill is decreased. 
+
+You are wearing the cloth armor.",
+  "upgraded equippedCursed str20": "cloth armor+1 :8 | This lightweight armor offers basic protection.
+
+This cloth armor provides damage absorption up to 3 points per attack. 
+
+You are wearing the cloth armor, and because it is cursed, you are powerless to remove it.",
+  "upgraded equippedCursed str5": "cloth armor+1 :8 | This lightweight armor offers basic protection.
+
+This cloth armor provides damage absorption up to 3 points per attack. 
+
+Because of your inadequate strength your movement speed and defense skill is decreased. 
+
+You are wearing the cloth armor, and because it is cursed, you are powerless to remove it.",
+  "upgraded floor str20": "cloth armor+1 :8 | This lightweight armor offers basic protection.
+
+This cloth armor provides damage absorption up to 3 points per attack. ",
+  "upgraded floor str5": "cloth armor+1 :8 | This lightweight armor offers basic protection.
+
+This cloth armor provides damage absorption up to 3 points per attack. 
+
+Because of your inadequate strength wearing this armor will decrease your movement speed and defense skill. ",
+  "upgraded knownCursed str20": "cloth armor+1 :8 | This lightweight armor offers basic protection.
+
+This cloth armor provides damage absorption up to 3 points per attack. 
+
+You can feel a malevolent magic lurking within the cloth armor.",
+  "upgraded knownCursed str5": "cloth armor+1 :8 | This lightweight armor offers basic protection.
+
+This cloth armor provides damage absorption up to 3 points per attack. 
+
+Because of your inadequate strength wearing this armor will decrease your movement speed and defense skill. 
+
+You can feel a malevolent magic lurking within the cloth armor.",
+}
+`;
+
+exports[`法杖 1`] = `
+[
+  "teak wand | teak wand | This thin teak wand is warm to the touch. Who knows what it will do when used?
+
+You can use this wand as a melee weapon.",
+  "Wand of Poison | Wand of Poison | The vile blast of this twisted bit of wood will imbue its target with a deadly venom. A creature that is poisoned will suffer periodic damage until the effect ends. The duration of the effect increases with the level of the staff.
+
+You can use this wand as a melee weapon.",
+  "Wand of Poison | Wand of Poison (2/2) | The vile blast of this twisted bit of wood will imbue its target with a deadly venom. A creature that is poisoned will suffer periodic damage until the effect ends. The duration of the effect increases with the level of the staff.
+
+When this wand is used as a melee weapon, its average damage is 3 points per hit.",
+  "Wand of Poison | Wand of Poison (2/2) | The vile blast of this twisted bit of wood will imbue its target with a deadly venom. A creature that is poisoned will suffer periodic damage until the effect ends. The duration of the effect increases with the level of the staff.
+
+When this wand is used as a melee weapon, its average damage is 3 points per hit.",
+  "Wand of Poison | Wand of Poison+1 (3/3) | The vile blast of this twisted bit of wood will imbue its target with a deadly venom. A creature that is poisoned will suffer periodic damage until the effect ends. The duration of the effect increases with the level of the staff.
+
+When this wand is used as a melee weapon, its average damage is 3 points per hit.",
+  "Wand of Poison | Wand of Poison+1 (3/3) | The vile blast of this twisted bit of wood will imbue its target with a deadly venom. A creature that is poisoned will suffer periodic damage until the effect ends. The duration of the effect increases with the level of the staff.
+
+When this wand is used as a melee weapon, its average damage is 3 points per hit.",
+  "Wand of Poison | broken Wand of Poison+2 (4/4) | The vile blast of this twisted bit of wood will imbue its target with a deadly venom. A creature that is poisoned will suffer periodic damage until the effect ends. The duration of the effect increases with the level of the staff.
+
+When this wand is used as a melee weapon, its average damage is 3 points per hit.",
+  "Wand of Poison | broken Wand of Poison+2 (4/4) | The vile blast of this twisted bit of wood will imbue its target with a deadly venom. A creature that is poisoned will suffer periodic damage until the effect ends. The duration of the effect increases with the level of the staff.
+
+When this wand is used as a melee weapon, its average damage is 3 points per hit.",
+  "Wand of Poison | Wand of Poison-1 (1/1) | The vile blast of this twisted bit of wood will imbue its target with a deadly venom. A creature that is poisoned will suffer periodic damage until the effect ends. The duration of the effect increases with the level of the staff.
+
+When this wand is used as a melee weapon, its average damage is 2 points per hit.",
+  "Wand of Poison | Wand of Poison-1 (1/1) | The vile blast of this twisted bit of wood will imbue its target with a deadly venom. A creature that is poisoned will suffer periodic damage until the effect ends. The duration of the effect increases with the level of the staff.
+
+When this wand is used as a melee weapon, its average damage is 2 points per hit.",
+  "teak wand | teak wand | This thin teak wand is warm to the touch. Who knows what it will do when used?
+
+You can use this wand as a melee weapon.",
+  "Wand of Poison | Wand of Poison | The vile blast of this twisted bit of wood will imbue its target with a deadly venom. A creature that is poisoned will suffer periodic damage until the effect ends. The duration of the effect increases with the level of the staff.
+
+You can use this wand as a melee weapon.",
+  "teak wand | teak wand | This thin teak wand is warm to the touch. Who knows what it will do when used?",
+  "Wand of Poison | Wand of Poison | The vile blast of this twisted bit of wood will imbue its target with a deadly venom. A creature that is poisoned will suffer periodic damage until the effect ends. The duration of the effect increases with the level of the staff.",
+  "Wand of Poison | Wand of Poison (2/2) | The vile blast of this twisted bit of wood will imbue its target with a deadly venom. A creature that is poisoned will suffer periodic damage until the effect ends. The duration of the effect increases with the level of the staff.",
+  "Wand of Poison | Wand of Poison (2/2) | The vile blast of this twisted bit of wood will imbue its target with a deadly venom. A creature that is poisoned will suffer periodic damage until the effect ends. The duration of the effect increases with the level of the staff.",
+  "Wand of Poison | Wand of Poison+1 (3/3) | The vile blast of this twisted bit of wood will imbue its target with a deadly venom. A creature that is poisoned will suffer periodic damage until the effect ends. The duration of the effect increases with the level of the staff.",
+  "Wand of Poison | Wand of Poison+1 (3/3) | The vile blast of this twisted bit of wood will imbue its target with a deadly venom. A creature that is poisoned will suffer periodic damage until the effect ends. The duration of the effect increases with the level of the staff.",
+  "Wand of Poison | broken Wand of Poison+2 (4/4) | The vile blast of this twisted bit of wood will imbue its target with a deadly venom. A creature that is poisoned will suffer periodic damage until the effect ends. The duration of the effect increases with the level of the staff.",
+  "Wand of Poison | broken Wand of Poison+2 (4/4) | The vile blast of this twisted bit of wood will imbue its target with a deadly venom. A creature that is poisoned will suffer periodic damage until the effect ends. The duration of the effect increases with the level of the staff.",
+  "Wand of Poison | Wand of Poison-1 (1/1) | The vile blast of this twisted bit of wood will imbue its target with a deadly venom. A creature that is poisoned will suffer periodic damage until the effect ends. The duration of the effect increases with the level of the staff.",
+  "Wand of Poison | Wand of Poison-1 (1/1) | The vile blast of this twisted bit of wood will imbue its target with a deadly venom. A creature that is poisoned will suffer periodic damage until the effect ends. The duration of the effect increases with the level of the staff.",
+  "teak wand | teak wand | This thin teak wand is warm to the touch. Who knows what it will do when used?",
+  "Wand of Poison | Wand of Poison | The vile blast of this twisted bit of wood will imbue its target with a deadly venom. A creature that is poisoned will suffer periodic damage until the effect ends. The duration of the effect increases with the level of the staff.",
+  "Wand of Magic Missile | Wand of Magic Missile | This wand launches missiles of pure magical energy, dealing moderate damage to a target creature.
+
+You can use this wand as a melee weapon.",
+  "Wand of Magic Missile | Wand of Magic Missile | This wand launches missiles of pure magical energy, dealing moderate damage to a target creature.
+
+You can use this wand as a melee weapon.",
+  "Wand of Magic Missile | Wand of Magic Missile (3/3) | This wand launches missiles of pure magical energy, dealing moderate damage to a target creature.
+
+When this wand is used as a melee weapon, its average damage is 3 points per hit.",
+  "Wand of Magic Missile | Wand of Magic Missile (3/3) | This wand launches missiles of pure magical energy, dealing moderate damage to a target creature.
+
+When this wand is used as a melee weapon, its average damage is 3 points per hit.",
+  "Wand of Magic Missile | Wand of Magic Missile+1 (4/4) | This wand launches missiles of pure magical energy, dealing moderate damage to a target creature.
+
+When this wand is used as a melee weapon, its average damage is 3 points per hit.",
+  "Wand of Magic Missile | Wand of Magic Missile+1 (4/4) | This wand launches missiles of pure magical energy, dealing moderate damage to a target creature.
+
+When this wand is used as a melee weapon, its average damage is 3 points per hit.",
+  "Wand of Magic Missile | broken Wand of Magic Missile+2 (5/5) | This wand launches missiles of pure magical energy, dealing moderate damage to a target creature.
+
+When this wand is used as a melee weapon, its average damage is 3 points per hit.",
+  "Wand of Magic Missile | broken Wand of Magic Missile+2 (5/5) | This wand launches missiles of pure magical energy, dealing moderate damage to a target creature.
+
+When this wand is used as a melee weapon, its average damage is 3 points per hit.",
+  "Wand of Magic Missile | Wand of Magic Missile-1 (2/2) | This wand launches missiles of pure magical energy, dealing moderate damage to a target creature.
+
+When this wand is used as a melee weapon, its average damage is 2 points per hit.",
+  "Wand of Magic Missile | Wand of Magic Missile-1 (2/2) | This wand launches missiles of pure magical energy, dealing moderate damage to a target creature.
+
+When this wand is used as a melee weapon, its average damage is 2 points per hit.",
+  "Wand of Magic Missile | Wand of Magic Missile | This wand launches missiles of pure magical energy, dealing moderate damage to a target creature.
+
+You can use this wand as a melee weapon.",
+  "Wand of Magic Missile | Wand of Magic Missile | This wand launches missiles of pure magical energy, dealing moderate damage to a target creature.
+
+You can use this wand as a melee weapon.",
+  "Wand of Magic Missile | Wand of Magic Missile | This wand launches missiles of pure magical energy, dealing moderate damage to a target creature.",
+  "Wand of Magic Missile | Wand of Magic Missile | This wand launches missiles of pure magical energy, dealing moderate damage to a target creature.",
+  "Wand of Magic Missile | Wand of Magic Missile (3/3) | This wand launches missiles of pure magical energy, dealing moderate damage to a target creature.",
+  "Wand of Magic Missile | Wand of Magic Missile (3/3) | This wand launches missiles of pure magical energy, dealing moderate damage to a target creature.",
+  "Wand of Magic Missile | Wand of Magic Missile+1 (4/4) | This wand launches missiles of pure magical energy, dealing moderate damage to a target creature.",
+  "Wand of Magic Missile | Wand of Magic Missile+1 (4/4) | This wand launches missiles of pure magical energy, dealing moderate damage to a target creature.",
+  "Wand of Magic Missile | broken Wand of Magic Missile+2 (5/5) | This wand launches missiles of pure magical energy, dealing moderate damage to a target creature.",
+  "Wand of Magic Missile | broken Wand of Magic Missile+2 (5/5) | This wand launches missiles of pure magical energy, dealing moderate damage to a target creature.",
+  "Wand of Magic Missile | Wand of Magic Missile-1 (2/2) | This wand launches missiles of pure magical energy, dealing moderate damage to a target creature.",
+  "Wand of Magic Missile | Wand of Magic Missile-1 (2/2) | This wand launches missiles of pure magical energy, dealing moderate damage to a target creature.",
+  "Wand of Magic Missile | Wand of Magic Missile | This wand launches missiles of pure magical energy, dealing moderate damage to a target creature.",
+  "Wand of Magic Missile | Wand of Magic Missile | This wand launches missiles of pure magical energy, dealing moderate damage to a target creature.",
+]
+`;
+
+exports[`近战武器：命中、速度、磨制、附魔 1`] = `
+{
+  "acu0.8 dly0.5 ACCURACY": "The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a tier-3 melee weapon. Its typical average damage is 6 points per hit and usually it requires 14 points of strength. Probably this weapon is too heavy for you. This is a rather fast but inaccurate weapon. It was balanced to make it more accurate. ",
+  "acu0.8 dly0.5 NONE": "The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a tier-3 melee weapon. Its typical average damage is 6 points per hit and usually it requires 14 points of strength. Probably this weapon is too heavy for you. This is a rather fast but inaccurate weapon. ",
+  "acu0.8 dly0.5 SPEED": "The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a tier-3 melee weapon. Its typical average damage is 6 points per hit and usually it requires 14 points of strength. Probably this weapon is too heavy for you. This is a rather fast but inaccurate weapon. It was balanced to make it faster. ",
+  "acu0.8 dly1 ACCURACY": "The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a tier-3 melee weapon. Its typical average damage is 11 points per hit and usually it requires 14 points of strength. Probably this weapon is too heavy for you. This is a rather inaccurate weapon. It was balanced to make it more accurate. ",
+  "acu0.8 dly1 NONE": "The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a tier-3 melee weapon. Its typical average damage is 11 points per hit and usually it requires 14 points of strength. Probably this weapon is too heavy for you. This is a rather inaccurate weapon. ",
+  "acu0.8 dly1 SPEED": "The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a tier-3 melee weapon. Its typical average damage is 11 points per hit and usually it requires 14 points of strength. Probably this weapon is too heavy for you. This is a rather inaccurate weapon. It was balanced to make it faster. ",
+  "acu0.8 dly1.5 ACCURACY": "The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a tier-3 melee weapon. Its typical average damage is 16 points per hit and usually it requires 14 points of strength. Probably this weapon is too heavy for you. This is a rather slow and inaccurate weapon. It was balanced to make it more accurate. ",
+  "acu0.8 dly1.5 NONE": "The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a tier-3 melee weapon. Its typical average damage is 16 points per hit and usually it requires 14 points of strength. Probably this weapon is too heavy for you. This is a rather slow and inaccurate weapon. ",
+  "acu0.8 dly1.5 SPEED": "The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a tier-3 melee weapon. Its typical average damage is 16 points per hit and usually it requires 14 points of strength. Probably this weapon is too heavy for you. This is a rather slow and inaccurate weapon. It was balanced to make it faster. ",
+  "acu1 dly0.5 ACCURACY": "The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a tier-3 melee weapon. Its typical average damage is 5 points per hit and usually it requires 14 points of strength. Probably this weapon is too heavy for you. This is a rather fast weapon. It was balanced to make it more accurate. ",
+  "acu1 dly0.5 NONE": "The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a tier-3 melee weapon. Its typical average damage is 5 points per hit and usually it requires 14 points of strength. Probably this weapon is too heavy for you. This is a rather fast weapon. ",
+  "acu1 dly0.5 SPEED": "The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a tier-3 melee weapon. Its typical average damage is 5 points per hit and usually it requires 14 points of strength. Probably this weapon is too heavy for you. This is a rather fast weapon. It was balanced to make it faster. ",
+  "acu1 dly1 ACCURACY": "The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a tier-3 melee weapon. Its typical average damage is 9 points per hit and usually it requires 14 points of strength. Probably this weapon is too heavy for you. It was balanced to make it more accurate. ",
+  "acu1 dly1 NONE": "The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a tier-3 melee weapon. Its typical average damage is 9 points per hit and usually it requires 14 points of strength. Probably this weapon is too heavy for you. ",
+  "acu1 dly1 SPEED": "The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a tier-3 melee weapon. Its typical average damage is 9 points per hit and usually it requires 14 points of strength. Probably this weapon is too heavy for you. It was balanced to make it faster. ",
+  "acu1 dly1.5 ACCURACY": "The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a tier-3 melee weapon. Its typical average damage is 13 points per hit and usually it requires 14 points of strength. Probably this weapon is too heavy for you. This is a rather slow weapon. It was balanced to make it more accurate. ",
+  "acu1 dly1.5 NONE": "The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a tier-3 melee weapon. Its typical average damage is 13 points per hit and usually it requires 14 points of strength. Probably this weapon is too heavy for you. This is a rather slow weapon. ",
+  "acu1 dly1.5 SPEED": "The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a tier-3 melee weapon. Its typical average damage is 13 points per hit and usually it requires 14 points of strength. Probably this weapon is too heavy for you. This is a rather slow weapon. It was balanced to make it faster. ",
+  "acu1.2 dly0.5 ACCURACY": "The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a tier-3 melee weapon. Its typical average damage is 4 points per hit and usually it requires 14 points of strength. Probably this weapon is too heavy for you. This is a rather fast and accurate weapon. It was balanced to make it more accurate. ",
+  "acu1.2 dly0.5 NONE": "The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a tier-3 melee weapon. Its typical average damage is 4 points per hit and usually it requires 14 points of strength. Probably this weapon is too heavy for you. This is a rather fast and accurate weapon. ",
+  "acu1.2 dly0.5 SPEED": "The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a tier-3 melee weapon. Its typical average damage is 4 points per hit and usually it requires 14 points of strength. Probably this weapon is too heavy for you. This is a rather fast and accurate weapon. It was balanced to make it faster. ",
+  "acu1.2 dly1 ACCURACY": "The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a tier-3 melee weapon. Its typical average damage is 8 points per hit and usually it requires 14 points of strength. Probably this weapon is too heavy for you. This is a rather accurate weapon. It was balanced to make it more accurate. ",
+  "acu1.2 dly1 NONE": "The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a tier-3 melee weapon. Its typical average damage is 8 points per hit and usually it requires 14 points of strength. Probably this weapon is too heavy for you. This is a rather accurate weapon. ",
+  "acu1.2 dly1 SPEED": "The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a tier-3 melee weapon. Its typical average damage is 8 points per hit and usually it requires 14 points of strength. Probably this weapon is too heavy for you. This is a rather accurate weapon. It was balanced to make it faster. ",
+  "acu1.2 dly1.5 ACCURACY": "The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a tier-3 melee weapon. Its typical average damage is 11 points per hit and usually it requires 14 points of strength. Probably this weapon is too heavy for you. This is a rather slow but accurate weapon. It was balanced to make it more accurate. ",
+  "acu1.2 dly1.5 NONE": "The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a tier-3 melee weapon. Its typical average damage is 11 points per hit and usually it requires 14 points of strength. Probably this weapon is too heavy for you. This is a rather slow but accurate weapon. ",
+  "acu1.2 dly1.5 SPEED": "The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a tier-3 melee weapon. Its typical average damage is 11 points per hit and usually it requires 14 points of strength. Probably this weapon is too heavy for you. This is a rather slow but accurate weapon. It was balanced to make it faster. ",
+  "enchanted": "The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a tier-3 melee weapon. Its typical average damage is 9 points per hit and usually it requires 14 points of strength. Probably this weapon is too heavy for you. It is enchanted.",
+}
+`;
+
+exports[`近战武器：鉴定状态、放在哪里、力量够不够 1`] = `
+{
+  "broken backpack str14": "broken sword+2 :12 | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a broken tier-3 melee weapon. Its average damage is 9 points per hit. 
+
+Because of your excess strength the damage of your attack with this sword is increased.",
+  "broken backpack str20": "broken sword+2 :12 | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a broken tier-3 melee weapon. Its average damage is 9 points per hit. 
+
+Because of your excess strength the damage of your attack with this sword is increased.",
+  "broken backpack str8": "broken sword+2 :12 | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a broken tier-3 melee weapon. Its average damage is 9 points per hit. 
+
+Because of your inadequate strength the accuracy and speed of your attack with this sword is decreased.",
+  "broken equipped str14": "broken sword+2 :12 | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a broken tier-3 melee weapon. Its average damage is 9 points per hit. 
+
+Because of your excess strength the damage of your attack with this sword is increased.
+
+You hold the sword at the ready.",
+  "broken equipped str20": "broken sword+2 :12 | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a broken tier-3 melee weapon. Its average damage is 9 points per hit. 
+
+Because of your excess strength the damage of your attack with this sword is increased.
+
+You hold the sword at the ready.",
+  "broken equipped str8": "broken sword+2 :12 | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a broken tier-3 melee weapon. Its average damage is 9 points per hit. 
+
+Because of your inadequate strength the accuracy and speed of your attack with this sword is decreased.
+
+You hold the sword at the ready.",
+  "broken equippedCursed str14": "broken sword+2 :12 | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a broken tier-3 melee weapon. Its average damage is 9 points per hit. 
+
+Because of your excess strength the damage of your attack with this sword is increased.
+
+You hold the sword at the ready, and because it is cursed, you are powerless to let go.",
+  "broken equippedCursed str20": "broken sword+2 :12 | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a broken tier-3 melee weapon. Its average damage is 9 points per hit. 
+
+Because of your excess strength the damage of your attack with this sword is increased.
+
+You hold the sword at the ready, and because it is cursed, you are powerless to let go.",
+  "broken equippedCursed str8": "broken sword+2 :12 | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a broken tier-3 melee weapon. Its average damage is 9 points per hit. 
+
+Because of your inadequate strength the accuracy and speed of your attack with this sword is decreased.
+
+You hold the sword at the ready, and because it is cursed, you are powerless to let go.",
+  "broken floor str14": "broken sword+2 :12 | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a broken tier-3 melee weapon. Its average damage is 9 points per hit. ",
+  "broken floor str20": "broken sword+2 :12 | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a broken tier-3 melee weapon. Its average damage is 9 points per hit. ",
+  "broken floor str8": "broken sword+2 :12 | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a broken tier-3 melee weapon. Its average damage is 9 points per hit. ",
+  "broken knownCursed str14": "broken sword+2 :12 | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a broken tier-3 melee weapon. Its average damage is 9 points per hit. 
+
+You can feel a malevolent magic lurking within sword.",
+  "broken knownCursed str20": "broken sword+2 :12 | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a broken tier-3 melee weapon. Its average damage is 9 points per hit. 
+
+You can feel a malevolent magic lurking within sword.",
+  "broken knownCursed str8": "broken sword+2 :12 | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a broken tier-3 melee weapon. Its average damage is 9 points per hit. 
+
+You can feel a malevolent magic lurking within sword.",
+  "degraded backpack str14": "sword-1 :15 | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a degraded tier-3 melee weapon. Its average damage is 7 points per hit. 
+
+Because of your inadequate strength the accuracy and speed of your attack with this sword is decreased.",
+  "degraded backpack str20": "sword-1 :15 | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a degraded tier-3 melee weapon. Its average damage is 7 points per hit. 
+
+Because of your excess strength the damage of your attack with this sword is increased.",
+  "degraded backpack str8": "sword-1 :15 | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a degraded tier-3 melee weapon. Its average damage is 7 points per hit. 
+
+Because of your inadequate strength the accuracy and speed of your attack with this sword is decreased.",
+  "degraded equipped str14": "sword-1 :15 | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a degraded tier-3 melee weapon. Its average damage is 7 points per hit. 
+
+Because of your inadequate strength the accuracy and speed of your attack with this sword is decreased.
+
+You hold the sword at the ready.",
+  "degraded equipped str20": "sword-1 :15 | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a degraded tier-3 melee weapon. Its average damage is 7 points per hit. 
+
+Because of your excess strength the damage of your attack with this sword is increased.
+
+You hold the sword at the ready.",
+  "degraded equipped str8": "sword-1 :15 | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a degraded tier-3 melee weapon. Its average damage is 7 points per hit. 
+
+Because of your inadequate strength the accuracy and speed of your attack with this sword is decreased.
+
+You hold the sword at the ready.",
+  "degraded equippedCursed str14": "sword-1 :15 | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a degraded tier-3 melee weapon. Its average damage is 7 points per hit. 
+
+Because of your inadequate strength the accuracy and speed of your attack with this sword is decreased.
+
+You hold the sword at the ready, and because it is cursed, you are powerless to let go.",
+  "degraded equippedCursed str20": "sword-1 :15 | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a degraded tier-3 melee weapon. Its average damage is 7 points per hit. 
+
+Because of your excess strength the damage of your attack with this sword is increased.
+
+You hold the sword at the ready, and because it is cursed, you are powerless to let go.",
+  "degraded equippedCursed str8": "sword-1 :15 | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a degraded tier-3 melee weapon. Its average damage is 7 points per hit. 
+
+Because of your inadequate strength the accuracy and speed of your attack with this sword is decreased.
+
+You hold the sword at the ready, and because it is cursed, you are powerless to let go.",
+  "degraded floor str14": "sword-1 :15 | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a degraded tier-3 melee weapon. Its average damage is 7 points per hit. ",
+  "degraded floor str20": "sword-1 :15 | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a degraded tier-3 melee weapon. Its average damage is 7 points per hit. ",
+  "degraded floor str8": "sword-1 :15 | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a degraded tier-3 melee weapon. Its average damage is 7 points per hit. ",
+  "degraded knownCursed str14": "sword-1 :15 | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a degraded tier-3 melee weapon. Its average damage is 7 points per hit. 
+
+You can feel a malevolent magic lurking within sword.",
+  "degraded knownCursed str20": "sword-1 :15 | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a degraded tier-3 melee weapon. Its average damage is 7 points per hit. 
+
+You can feel a malevolent magic lurking within sword.",
+  "degraded knownCursed str8": "sword-1 :15 | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a degraded tier-3 melee weapon. Its average damage is 7 points per hit. 
+
+You can feel a malevolent magic lurking within sword.",
+  "hiddenUpgrade backpack str14": "sword | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a tier-3 melee weapon. Its typical average damage is 9 points per hit and usually it requires 14 points of strength. ",
+  "hiddenUpgrade backpack str20": "sword | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a tier-3 melee weapon. Its typical average damage is 9 points per hit and usually it requires 14 points of strength. ",
+  "hiddenUpgrade backpack str8": "sword | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a tier-3 melee weapon. Its typical average damage is 9 points per hit and usually it requires 14 points of strength. Probably this weapon is too heavy for you. ",
+  "hiddenUpgrade equipped str14": "sword | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a tier-3 melee weapon. Its typical average damage is 9 points per hit and usually it requires 14 points of strength. 
+
+You hold the sword at the ready.",
+  "hiddenUpgrade equipped str20": "sword | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a tier-3 melee weapon. Its typical average damage is 9 points per hit and usually it requires 14 points of strength. 
+
+You hold the sword at the ready.",
+  "hiddenUpgrade equipped str8": "sword | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a tier-3 melee weapon. Its typical average damage is 9 points per hit and usually it requires 14 points of strength. Probably this weapon is too heavy for you. 
+
+You hold the sword at the ready.",
+  "hiddenUpgrade equippedCursed str14": "sword | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a tier-3 melee weapon. Its typical average damage is 9 points per hit and usually it requires 14 points of strength. 
+
+You hold the sword at the ready, and because it is cursed, you are powerless to let go.",
+  "hiddenUpgrade equippedCursed str20": "sword | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a tier-3 melee weapon. Its typical average damage is 9 points per hit and usually it requires 14 points of strength. 
+
+You hold the sword at the ready, and because it is cursed, you are powerless to let go.",
+  "hiddenUpgrade equippedCursed str8": "sword | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a tier-3 melee weapon. Its typical average damage is 9 points per hit and usually it requires 14 points of strength. Probably this weapon is too heavy for you. 
+
+You hold the sword at the ready, and because it is cursed, you are powerless to let go.",
+  "hiddenUpgrade floor str14": "sword | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a tier-3 melee weapon. Its typical average damage is 9 points per hit and usually it requires 14 points of strength. ",
+  "hiddenUpgrade floor str20": "sword | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a tier-3 melee weapon. Its typical average damage is 9 points per hit and usually it requires 14 points of strength. ",
+  "hiddenUpgrade floor str8": "sword | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a tier-3 melee weapon. Its typical average damage is 9 points per hit and usually it requires 14 points of strength. Probably this weapon is too heavy for you. ",
+  "hiddenUpgrade knownCursed str14": "sword | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a tier-3 melee weapon. Its typical average damage is 9 points per hit and usually it requires 14 points of strength. 
+
+You can feel a malevolent magic lurking within sword.",
+  "hiddenUpgrade knownCursed str20": "sword | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a tier-3 melee weapon. Its typical average damage is 9 points per hit and usually it requires 14 points of strength. 
+
+You can feel a malevolent magic lurking within sword.",
+  "hiddenUpgrade knownCursed str8": "sword | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a tier-3 melee weapon. Its typical average damage is 9 points per hit and usually it requires 14 points of strength. Probably this weapon is too heavy for you. 
+
+You can feel a malevolent magic lurking within sword.",
+  "plain backpack str14": "sword :14 | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a tier-3 melee weapon. Its average damage is 9 points per hit. ",
+  "plain backpack str20": "sword :14 | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a tier-3 melee weapon. Its average damage is 9 points per hit. 
+
+Because of your excess strength the damage of your attack with this sword is increased.",
+  "plain backpack str8": "sword :14 | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a tier-3 melee weapon. Its average damage is 9 points per hit. 
+
+Because of your inadequate strength the accuracy and speed of your attack with this sword is decreased.",
+  "plain equipped str14": "sword :14 | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a tier-3 melee weapon. Its average damage is 9 points per hit. 
+
+You hold the sword at the ready.",
+  "plain equipped str20": "sword :14 | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a tier-3 melee weapon. Its average damage is 9 points per hit. 
+
+Because of your excess strength the damage of your attack with this sword is increased.
+
+You hold the sword at the ready.",
+  "plain equipped str8": "sword :14 | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a tier-3 melee weapon. Its average damage is 9 points per hit. 
+
+Because of your inadequate strength the accuracy and speed of your attack with this sword is decreased.
+
+You hold the sword at the ready.",
+  "plain equippedCursed str14": "sword :14 | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a tier-3 melee weapon. Its average damage is 9 points per hit. 
+
+You hold the sword at the ready, and because it is cursed, you are powerless to let go.",
+  "plain equippedCursed str20": "sword :14 | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a tier-3 melee weapon. Its average damage is 9 points per hit. 
+
+Because of your excess strength the damage of your attack with this sword is increased.
+
+You hold the sword at the ready, and because it is cursed, you are powerless to let go.",
+  "plain equippedCursed str8": "sword :14 | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a tier-3 melee weapon. Its average damage is 9 points per hit. 
+
+Because of your inadequate strength the accuracy and speed of your attack with this sword is decreased.
+
+You hold the sword at the ready, and because it is cursed, you are powerless to let go.",
+  "plain floor str14": "sword :14 | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a tier-3 melee weapon. Its average damage is 9 points per hit. ",
+  "plain floor str20": "sword :14 | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a tier-3 melee weapon. Its average damage is 9 points per hit. ",
+  "plain floor str8": "sword :14 | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a tier-3 melee weapon. Its average damage is 9 points per hit. ",
+  "plain knownCursed str14": "sword :14 | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a tier-3 melee weapon. Its average damage is 9 points per hit. 
+
+You can feel a malevolent magic lurking within sword.",
+  "plain knownCursed str20": "sword :14 | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a tier-3 melee weapon. Its average damage is 9 points per hit. 
+
+You can feel a malevolent magic lurking within sword.",
+  "plain knownCursed str8": "sword :14 | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a tier-3 melee weapon. Its average damage is 9 points per hit. 
+
+You can feel a malevolent magic lurking within sword.",
+  "unknown backpack str14": "sword | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a tier-3 melee weapon. Its typical average damage is 9 points per hit and usually it requires 14 points of strength. ",
+  "unknown backpack str20": "sword | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a tier-3 melee weapon. Its typical average damage is 9 points per hit and usually it requires 14 points of strength. ",
+  "unknown backpack str8": "sword | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a tier-3 melee weapon. Its typical average damage is 9 points per hit and usually it requires 14 points of strength. Probably this weapon is too heavy for you. ",
+  "unknown equipped str14": "sword | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a tier-3 melee weapon. Its typical average damage is 9 points per hit and usually it requires 14 points of strength. 
+
+You hold the sword at the ready.",
+  "unknown equipped str20": "sword | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a tier-3 melee weapon. Its typical average damage is 9 points per hit and usually it requires 14 points of strength. 
+
+You hold the sword at the ready.",
+  "unknown equipped str8": "sword | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a tier-3 melee weapon. Its typical average damage is 9 points per hit and usually it requires 14 points of strength. Probably this weapon is too heavy for you. 
+
+You hold the sword at the ready.",
+  "unknown equippedCursed str14": "sword | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a tier-3 melee weapon. Its typical average damage is 9 points per hit and usually it requires 14 points of strength. 
+
+You hold the sword at the ready, and because it is cursed, you are powerless to let go.",
+  "unknown equippedCursed str20": "sword | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a tier-3 melee weapon. Its typical average damage is 9 points per hit and usually it requires 14 points of strength. 
+
+You hold the sword at the ready, and because it is cursed, you are powerless to let go.",
+  "unknown equippedCursed str8": "sword | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a tier-3 melee weapon. Its typical average damage is 9 points per hit and usually it requires 14 points of strength. Probably this weapon is too heavy for you. 
+
+You hold the sword at the ready, and because it is cursed, you are powerless to let go.",
+  "unknown floor str14": "sword | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a tier-3 melee weapon. Its typical average damage is 9 points per hit and usually it requires 14 points of strength. ",
+  "unknown floor str20": "sword | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a tier-3 melee weapon. Its typical average damage is 9 points per hit and usually it requires 14 points of strength. ",
+  "unknown floor str8": "sword | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a tier-3 melee weapon. Its typical average damage is 9 points per hit and usually it requires 14 points of strength. Probably this weapon is too heavy for you. ",
+  "unknown knownCursed str14": "sword | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a tier-3 melee weapon. Its typical average damage is 9 points per hit and usually it requires 14 points of strength. 
+
+You can feel a malevolent magic lurking within sword.",
+  "unknown knownCursed str20": "sword | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a tier-3 melee weapon. Its typical average damage is 9 points per hit and usually it requires 14 points of strength. 
+
+You can feel a malevolent magic lurking within sword.",
+  "unknown knownCursed str8": "sword | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is a tier-3 melee weapon. Its typical average damage is 9 points per hit and usually it requires 14 points of strength. Probably this weapon is too heavy for you. 
+
+You can feel a malevolent magic lurking within sword.",
+  "upgraded backpack str14": "sword+1 :13 | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is an upgraded tier-3 melee weapon. Its average damage is 11 points per hit. 
+
+Because of your excess strength the damage of your attack with this sword is increased.",
+  "upgraded backpack str20": "sword+1 :13 | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is an upgraded tier-3 melee weapon. Its average damage is 11 points per hit. 
+
+Because of your excess strength the damage of your attack with this sword is increased.",
+  "upgraded backpack str8": "sword+1 :13 | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is an upgraded tier-3 melee weapon. Its average damage is 11 points per hit. 
+
+Because of your inadequate strength the accuracy and speed of your attack with this sword is decreased.",
+  "upgraded equipped str14": "sword+1 :13 | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is an upgraded tier-3 melee weapon. Its average damage is 11 points per hit. 
+
+Because of your excess strength the damage of your attack with this sword is increased.
+
+You hold the sword at the ready.",
+  "upgraded equipped str20": "sword+1 :13 | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is an upgraded tier-3 melee weapon. Its average damage is 11 points per hit. 
+
+Because of your excess strength the damage of your attack with this sword is increased.
+
+You hold the sword at the ready.",
+  "upgraded equipped str8": "sword+1 :13 | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is an upgraded tier-3 melee weapon. Its average damage is 11 points per hit. 
+
+Because of your inadequate strength the accuracy and speed of your attack with this sword is decreased.
+
+You hold the sword at the ready.",
+  "upgraded equippedCursed str14": "sword+1 :13 | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is an upgraded tier-3 melee weapon. Its average damage is 11 points per hit. 
+
+Because of your excess strength the damage of your attack with this sword is increased.
+
+You hold the sword at the ready, and because it is cursed, you are powerless to let go.",
+  "upgraded equippedCursed str20": "sword+1 :13 | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is an upgraded tier-3 melee weapon. Its average damage is 11 points per hit. 
+
+Because of your excess strength the damage of your attack with this sword is increased.
+
+You hold the sword at the ready, and because it is cursed, you are powerless to let go.",
+  "upgraded equippedCursed str8": "sword+1 :13 | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is an upgraded tier-3 melee weapon. Its average damage is 11 points per hit. 
+
+Because of your inadequate strength the accuracy and speed of your attack with this sword is decreased.
+
+You hold the sword at the ready, and because it is cursed, you are powerless to let go.",
+  "upgraded floor str14": "sword+1 :13 | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is an upgraded tier-3 melee weapon. Its average damage is 11 points per hit. ",
+  "upgraded floor str20": "sword+1 :13 | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is an upgraded tier-3 melee weapon. Its average damage is 11 points per hit. ",
+  "upgraded floor str8": "sword+1 :13 | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is an upgraded tier-3 melee weapon. Its average damage is 11 points per hit. ",
+  "upgraded knownCursed str14": "sword+1 :13 | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is an upgraded tier-3 melee weapon. Its average damage is 11 points per hit. 
+
+You can feel a malevolent magic lurking within sword.",
+  "upgraded knownCursed str20": "sword+1 :13 | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is an upgraded tier-3 melee weapon. Its average damage is 11 points per hit. 
+
+You can feel a malevolent magic lurking within sword.",
+  "upgraded knownCursed str8": "sword+1 :13 | The razor-sharp length of steel blade shines reassuringly.
+
+This sword is an upgraded tier-3 melee weapon. Its average damage is 11 points per hit. 
+
+You can feel a malevolent magic lurking within sword.",
+}
+`;
+
+exports[`附魔和刻印给名字加的字 1`] = `
+[
+  "grim sword",
+  "grim sword+1 :13",
+  "blazing sword",
+  "blazing sword+1 :13",
+  "eldritch sword",
+  "eldritch sword+1 :13",
+  "unstable sword",
+  "unstable sword+1 :13",
+  "vampiric sword",
+  "vampiric sword+1 :13",
+  "lucky sword",
+  "lucky sword+1 :13",
+  "stunning sword",
+  "stunning sword+1 :13",
+  "venomous sword",
+  "venomous sword+1 :13",
+  "shocking sword",
+  "shocking sword+1 :13",
+  "chilling sword",
+  "chilling sword+1 :13",
+  "tempered sword",
+  "tempered sword+1 :13",
+  "cloth armor of affection",
+  "cloth armor of affection+1 :8",
+  "cloth armor of anti-entropy",
+  "cloth armor of anti-entropy+1 :8",
+  "cloth armor of auto-repair",
+  "cloth armor of auto-repair+1 :8",
+  "cloth armor of bounce",
+  "cloth armor of bounce+1 :8",
+  "cloth armor of displacement",
+  "cloth armor of displacement+1 :8",
+  "cloth armor of entanglement",
+  "cloth armor of entanglement+1 :8",
+  "cloth armor of metabolism",
+  "cloth armor of metabolism+1 :8",
+  "cloth armor of multiplicity",
+  "cloth armor of multiplicity+1 :8",
+  "cloth armor of potential",
+  "cloth armor of potential+1 :8",
+  "cloth armor of stench",
+  "cloth armor of stench+1 :8",
+  "cloth armor of viscosity",
+  "cloth armor of viscosity+1 :8",
+]
+`;

@@ -12,14 +12,18 @@ import { Paralysis } from '@logic/actors/buffs/Paralysis';
 import { Poison } from '@logic/actors/buffs/Poison';
 import { Roots } from '@logic/actors/buffs/Roots';
 import { Slow } from '@logic/actors/buffs/Slow';
+import { t } from '@logic/items/food/i18n';
+
+const NAME = () => t('MysteryMeat.name');
+const EATEN = () => t('MysteryMeat.eaten');
 
 export class MysteryMeat extends Food {
   constructor() {
     super();
-    this.nameValue = 'mystery meat';
+    this.nameText = NAME;
     this.imageValue = ItemSpriteSheet.MEAT;
     this.energy = Hunger.STARVING - Hunger.HUNGRY;
-    this.message = 'That food tasted... strange.';
+    this.message = EATEN;
   }
 
   override execute(hero: Hero, action: string): void {
@@ -34,20 +38,20 @@ export class MysteryMeat extends Food {
   private static effect(hero: Hero): void {
     switch (Random.Int(5)) {
       case 0:
-        GLog.w("Oh it's hot!");
+        GLog.w(t('MysteryMeat.hot'));
         Buff.affect(hero, Burning).reignite(hero);
         break;
       case 1:
-        GLog.w("You can't feel your legs!");
+        GLog.w(t('MysteryMeat.legs'));
         Buff.prolong(hero, Roots, Paralysis.duration(hero));
         break;
       case 2:
-        GLog.w('You are not feeling well.');
+        GLog.w(t('MysteryMeat.notWell'));
         // 系数是小数，所以不截断。
         Buff.affect(hero, Poison).set((Poison.durationFactor(hero) * hero.HT) / 5);
         break;
       case 3:
-        GLog.w('You are stuffed.');
+        GLog.w(t('MysteryMeat.stuffed'));
         Buff.prolong(hero, Slow, Slow.duration(hero));
         break;
       default:
@@ -55,7 +59,7 @@ export class MysteryMeat extends Food {
   }
 
   override info(): string {
-    return 'Eat at your own risk!';
+    return t('MysteryMeat.info');
   }
 
   override price(): number {

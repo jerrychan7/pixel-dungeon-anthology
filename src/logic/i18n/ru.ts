@@ -29,10 +29,4 @@ export default {
     grass: 'Запах растительности заполняет воздух.',
     secrets: 'Что-то подсказывает вам, что на этом уровне немало тайников.',
   },
-  DeathSubject: {
-    wandOfMagicMissile: 'палочка Магической стрелы',
-    wandOfLightning: 'палочка Молний',
-    wandOfAvalanche: 'Палочка Камнепада',
-    wandOfFirebolt: 'Палочка Огнеплюя',
-  },
 } satisfies Translation<typeof en, 'ru'>;

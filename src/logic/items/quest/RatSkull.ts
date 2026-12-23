@@ -2,11 +2,14 @@
 
 import { ItemSpriteSheet } from '@content/ItemSpriteSheet';
 import { Item } from '@logic/items/Item';
+import { t } from '@logic/items/quest/i18n';
+
+const NAME = () => t('RatSkull.name');
 
 export class RatSkull extends Item {
   constructor() {
     super();
-    this.nameValue = 'giant rat skull';
+    this.nameText = NAME;
     this.imageValue = ItemSpriteSheet.SKULL;
 
     this.unique = true;
@@ -21,7 +24,7 @@ export class RatSkull extends Item {
   }
 
   override info(): string {
-    return 'It could be a nice hunting trophy, but it smells too bad to place it on a wall.';
+    return t('RatSkull.info');
   }
 
   override price(): number {

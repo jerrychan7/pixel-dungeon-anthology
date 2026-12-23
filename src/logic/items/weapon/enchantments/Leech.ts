@@ -5,9 +5,7 @@ import type { Glowing } from '@logic/items/Item';
 import type { Weapon } from '@logic/items/weapon/Weapon';
 import { Enchantment } from '@logic/items/weapon/Weapon';
 import { Random } from '@logic/outside';
-import { Utils } from '@shared/Utils';
-
-const TXT_VAMPIRIC = 'vampiric %s';
+import { t } from '@logic/items/weapon/enchantments/i18n';
 
 const RED: Glowing = { color: 0x660022, period: 1 };
 
@@ -29,7 +27,7 @@ export class Leech extends Enchantment {
   }
 
   override name(weaponName: string): string {
-    return Utils.format(TXT_VAMPIRIC, weaponName);
+    return t('Leech.name', { item: weaponName });
   }
 
   override glowing(): Glowing {

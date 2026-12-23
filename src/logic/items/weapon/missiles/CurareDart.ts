@@ -6,13 +6,16 @@ import { Buff } from '@logic/actors/buffs/Buff';
 import { Paralysis } from '@logic/actors/buffs/Paralysis';
 import { MissileWeapon } from '@logic/items/weapon/missiles/MissileWeapon';
 import { Random } from '@logic/outside';
+import { t } from '@logic/items/weapon/missiles/i18n';
+
+const NAME = () => t('CurareDart.name');
 
 export class CurareDart extends MissileWeapon {
   static readonly DURATION = 3;
 
   constructor(number = 1) {
     super();
-    this.nameValue = 'curare dart';
+    this.nameText = NAME;
     this.imageValue = ItemSpriteSheet.CURARE_DART;
 
     this.STR = 14;
@@ -34,10 +37,7 @@ export class CurareDart extends MissileWeapon {
   }
 
   override desc(): string {
-    return (
-      "These little evil darts don't do much damage but they can paralyze the target leaving " +
-      'it helpless and motionless for some time.'
-    );
+    return t('CurareDart.info');
   }
 
   override random(): this {
