@@ -68,7 +68,7 @@ export function boxes(root: Element = document.body): Box[] {
 }
 
 // 量位置时允许差的页面像素。snap-text.ts 在文字元素右边补过宽度，两个方向都补在右边，它自己
-// 和里面的元素再放宽那么多。
+// 和里面的元素在横向上再放宽那么多；上下位置和高度不放宽。
 const SLACK = 1;
 
 const show = ({ x, y, width, height }: Box): string =>
@@ -76,9 +76,9 @@ const show = ({ x, y, width, height }: Box): string =>
 
 // 带隔离符的元素宽度量不准，只比上下位置和高度，再比靠边的那一侧（居中的比中线）。
 function matches(want: Box, got: Box): boolean {
-  const slack = SLACK + got.overhang;
-  const near = (a: number, b: number): boolean => Math.abs(a - b) <= slack;
-  if (!near(want.y, got.y) || !near(want.height, got.height)) {
+  const near = (a: number, b: number, extra = got.overhang): boolean =>
+    Math.abs(a - b) <= SLACK + extra;
+  if (!near(want.y, got.y, 0) || !near(want.height, got.height, 0)) {
     return false;
   }
   return got.isolated

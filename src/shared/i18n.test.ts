@@ -238,6 +238,7 @@ test('给玩家看的大写按当前语言转，英文和首字母带重音的�
 test('从右往左的语言里退回英文的整句加隔离符，名字不加；句首大写越过隔离符', () => {
   const t = translator('test/rtl', {
     Item: { name: 'potion', done: 'You are healed.\n\n{name} is gone!', title: 'Healing' },
+    About: { text: 'Try it! ;)\nVisit the website:' },
   });
   setLanguage('ar');
   expect(t('Item.name')).toBe('potion');
@@ -245,6 +246,7 @@ test('从右往左的语言里退回英文的整句加隔离符，名字不加�
   expect(t('Item.done', { name: 'x' })).toBe(
     '\u2068You are healed.\u2069\n\n\u2068x is gone!\u2069',
   );
+  expect(t('About.text')).toBe('\u2068Try it! ;)\u2069\n\u2068Visit the website:\u2069');
   expect(capitalizeShown('\u2068potion\u2069 x')).toBe('\u2068Potion\u2069 x');
   setLanguage('de');
   expect(t('Item.done', { name: 'x' })).toBe('You are healed.\n\nx is gone!');

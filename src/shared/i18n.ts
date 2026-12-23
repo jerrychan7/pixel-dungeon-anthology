@@ -74,12 +74,12 @@ export function keepSuffixLtr(full: string, name: string): string {
     : full;
 }
 
-/** 找不到对应的英文时原样返回。 */
 // 隔离符只管显示：查英文用的键和要查的名字都去掉它们，按英文拼的整句里也不留。
 function withoutIsolates(text: string): string {
   return text.replaceAll(/[\u2066-\u2069]/g, '');
 }
 
+/** 找不到对应的英文时原样返回。 */
 function englishName(text: string): string {
   const shown = withoutIsolates(text);
   const suffix = ITEM_SUFFIX.exec(shown)?.[0] ?? '';
@@ -371,10 +371,11 @@ function fill(key: string, text: string, params: Values, isolate: boolean): stri
 }
 
 // 整句以句末标点结尾。后面可能跟着引号或括号。
-const SENTENCE_END = /[.!?…]["'”)\]]*$/;
+// `;)` 和 `:` 是关于页里两行的结尾。
+const SENTENCE_END = /(?:[.!?…]["'”)\]]*|;\)|:)$/;
 
 /**
- * 从右往左的语言里退回英文的整句，每一行两边加隔离符：拼在译文旁边时，它的句末标点仍在
+ * 从右往左的语言里退回英文的整句，每一行两边加隔离符：拼在译文旁边时，它行末的标点仍在
  * 英文的右端。名字和词不加，它们还要拿来拼别的句子。
  */
 function isolateLines(text: string): string {

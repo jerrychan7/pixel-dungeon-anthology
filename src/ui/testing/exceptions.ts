@@ -45,6 +45,7 @@ const EXCEPTIONS: readonly Exception[] = [
     screens: ['地牢界面加选格子的提示', '地牢界面加投掷的提示', '地牢界面加法杖的提示'],
     sizes: PHONES,
     codes: [
+      'ar',
       'be',
       'cs',
       'de',
@@ -53,6 +54,7 @@ const EXCEPTIONS: readonly Exception[] = [
       'eo',
       'es',
       'fr',
+      'he',
       'hu',
       'id',
       'it',
