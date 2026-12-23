@@ -14,7 +14,7 @@
     "test:scripts": "vitest run scripts",
     "test:watch": "vitest",
     "coverage": "vitest run src --coverage",
-    "lint": "pnpm run lint:code && pnpm run logic-imports && pnpm run refs",
+    "lint": "pnpm run lint:code && pnpm run logic-imports && pnpm run refs && pnpm run i18n",
     "lint:code": "oxlint",
     "lint:fix": "oxlint --fix",
     "fmt": "oxfmt",
@@ -25,7 +25,8 @@
     "untested": "node scripts/test-coverage.ts",
     "md-graph": "node scripts/md-graph.ts",
     "logic-imports": "node scripts/check-logic-imports.ts",
-    "refs": "node scripts/check-refs.ts"
+    "refs": "node scripts/check-refs.ts",
+    "i18n": "node scripts/check-i18n.ts"
   },
   "dependencies": {
     "@solidjs/web": "2.0.6",
