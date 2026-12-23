@@ -4,8 +4,12 @@ import { SaveOpenError, type SaveBackend } from './SaveStorage';
 
 const STORE = 'files';
 
-/** 打开数据库第一次最多等这么久。超时一次，下一次多等一倍：机器慢时打开确实要很久。 */
-export const OPEN_TIMEOUT_MS = 10_000;
+/**
+ * 启动时读存档，打开数据库第一次最多等这么久。超时一次，下一次多等一倍，最多 MAX_LOAD_TIMEOUT_MS：
+ * 机器慢时确实要很久。玩的途中重新打开不限时，等到了就接着写。
+ */
+export const LOAD_TIMEOUT_MS = 10_000;
+export const MAX_LOAD_TIMEOUT_MS = 40_000;
 
 // 下面几个接口只列出 IndexedDB 里用到的部分，浏览器自带的对象都对得上。
 interface EventSource {
@@ -90,7 +94,7 @@ export class IndexedDbBackend implements SaveBackend {
   private database: Database | null = null;
   // 数据库是新建的，里面还什么都没有。读入以后又变成真，说明存档在玩的途中被清掉了。
   private empty = false;
-  private openTimeout = OPEN_TIMEOUT_MS;
+  private limit = LOAD_TIMEOUT_MS;
 
   constructor(factory: DatabaseFactory, name: string) {
     this.factory = factory;
@@ -99,6 +103,18 @@ export class IndexedDbBackend implements SaveBackend {
 
   async loadAll(): Promise<ReadonlyMap<string, string>> {
     const files = new Map<string, string>();
+    // 浏览器可能一直不回事件，例如别处要删这个数据库、还没删完。
+    const connecting = this.connect();
+    await this.inTime(connecting, () => {
+      // 打开的请求不能取消，迟到的连接没有人用，关掉。
+      void connecting.then(
+        (late) => {
+          this.forget(late);
+          late.close();
+        },
+        () => {},
+      );
+    });
     await this.transaction('readonly', async (transaction) => {
       const invalid: unknown[] = [];
       await finish(transaction, (store) => {
@@ -122,7 +138,23 @@ export class IndexedDbBackend implements SaveBackend {
       }
     });
     this.empty = false;
+    this.limit = LOAD_TIMEOUT_MS;
     return files;
+  }
+
+  // work 过了时限还没有结果就调用 onTimeout 并抛错，之后的结果丢掉。
+  private inTime<T>(work: Promise<T>, onTimeout: () => void): Promise<T> {
+    const limit = this.limit;
+    return new Promise((resolve, reject) => {
+      const timer = setTimeout(() => {
+        this.limit = Math.min(limit * 2, MAX_LOAD_TIMEOUT_MS);
+        onTimeout();
+        reject(new SaveOpenError(`读存档的数据库 ${limit / 1000} 秒没有结果。`));
+      }, limit);
+      void work.then(resolve, reject).finally(() => {
+        clearTimeout(timer);
+      });
+    });
   }
 
   async commit(
@@ -198,30 +230,14 @@ export class IndexedDbBackend implements SaveBackend {
   private open(): Promise<Database> {
     return new Promise((resolve, reject) => {
       const request = this.factory.open(this.name, 1);
-      // 浏览器可能一直不回事件，例如别处要删这个数据库、还没删完。打开的请求不能取消，
-      // 过了时限先报失败，让玩家重试。
-      const timeout = this.openTimeout;
-      let late = false;
-      const timer = setTimeout(() => {
-        late = true;
-        this.openTimeout = timeout * 2;
-        reject(new SaveOpenError(`打开存档的数据库 ${timeout / 1000} 秒没有结果。`));
-      }, timeout);
       request.addEventListener('upgradeneeded', () => {
         this.empty = true;
         request.result.createObjectStore(STORE);
       });
       request.addEventListener('success', () => {
-        clearTimeout(timer);
-        if (late) {
-          // 已经报过失败，这个连接没有人用。
-          request.result.close();
-        } else {
-          resolve(request.result);
-        }
+        resolve(request.result);
       });
       request.addEventListener('error', () => {
-        clearTimeout(timer);
         reject(
           new SaveOpenError(toError(request.error, '打不开存档的数据库').message, {
             cause: request.error,

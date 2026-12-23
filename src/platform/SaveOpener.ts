@@ -23,7 +23,7 @@ export interface SaveEnvironment {
 export class SaveOpener {
   private readonly environment: SaveEnvironment;
   private locked = false;
-  // 重试时用同一个：它记着上一次打开超时了，这一次要多等。
+  // 重试时用同一个：它记着上一次超时了，这一次要多等。
   private backend: IndexedDbBackend | null = null;
   private opening: Promise<SaveStorage | null> | null = null;
 
