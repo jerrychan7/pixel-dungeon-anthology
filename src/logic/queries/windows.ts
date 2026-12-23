@@ -126,11 +126,16 @@ function entry(item: Item): CatalogueEntry {
     return {
       known: true,
       image: item.image(),
-      name: item.name(),
+      name: capitalizeShown(item.name()),
       details: { title: capitalizeShown(item.toString()), info: item.info() },
     };
   }
-  return { known: false, image: UNKNOWN_IMAGE, name: item.trueName(), details: null };
+  return {
+    known: false,
+    image: UNKNOWN_IMAGE,
+    name: capitalizeShown(item.trueName()),
+    details: null,
+  };
 }
 
 // 认识的排在前面，两组里面都按登记的次序。
@@ -146,7 +151,7 @@ export function journal(): JournalEntry[] {
   return Journal.records
     .toSorted((a, b) => a.compareTo(b))
     .map((record) => ({
-      text: JournalFeature.desc(record.feature),
+      text: capitalizeShown(JournalFeature.desc(record.feature)),
       depth: record.depth,
       current: record.depth === Dungeon.depth,
     }));

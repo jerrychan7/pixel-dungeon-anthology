@@ -123,7 +123,7 @@ export class TomeOfMastery extends Item {
       {
         kind: 'dialog',
         icon: { item: { image: this.image(), glowing: null } },
-        title: this.name(),
+        title: capitalizeShown(this.name()),
         text,
         options: [...labels, cancel].map((label) => ({ label, enabled: true })),
         closable: true,

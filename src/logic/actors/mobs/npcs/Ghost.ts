@@ -162,9 +162,14 @@ function talk(
 }
 
 function askForReward(ghost: Ghost, questItem: Item | null, text: string): void {
-  talk(ghost, text, [t('Ghost.weapon'), t('Ghost.armor')], (index) => {
-    GhostQuest.takeReward(ghost, questItem, index);
-  });
+  talk(
+    ghost,
+    text,
+    [capitalizeShown(t('Ghost.weapon')), capitalizeShown(t('Ghost.armor'))],
+    (index) => {
+      GhostQuest.takeReward(ghost, questItem, index);
+    },
+  );
 }
 
 // 幽灵换个地方。找十次都没有空位就不动。

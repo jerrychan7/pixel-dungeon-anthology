@@ -2,6 +2,7 @@
 // 打开时 frame 给 'tab-set'。认识的点开说明，不认识的点了没有反应。
 // 对应 [WndCatalogus.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndCatalogus.java#txtTitle,list,items,item,identified,sprite,label,createChildren,layout)。
 
+import { capitalizeShown } from '@shared/i18n';
 import { t } from '@ui/windows/i18n';
 import type { CatalogueEntry } from '@logic/queries/windows';
 import { createSignal, For, Show } from 'solid-js';
@@ -62,7 +63,10 @@ export function WndCatalogus(props: {
   return (
     <Tabs
       label={t('WndCatalogus.title')}
-      tabs={[{ label: t('WndCatalogus.potions') }, { label: t('WndCatalogus.scrolls') }]}
+      tabs={[
+        { label: capitalizeShown(t('WndCatalogus.potions')) },
+        { label: capitalizeShown(t('WndCatalogus.scrolls')) },
+      ]}
       selected={tab()}
       onSelect={(index) => {
         lastShown = index;

@@ -78,7 +78,7 @@ function terrain(cell: number): CellView {
     tile,
     tiles: level.tilesTex(),
     water: tile === Terrain.WATER ? level.waterTex() : null,
-    title: level.tileName(tile),
+    title: capitalizeShown(level.tileName(tile)),
     text: text === '' ? t('describeCell.nothing') : text,
   };
 }
@@ -123,7 +123,13 @@ function containerTexts(heap: Heap): readonly [title: string, text: string] {
 function heapView(heap: Heap): CellView {
   if (heap.type !== HeapType.HEAP && heap.type !== HeapType.FOR_SALE) {
     const [title, text] = containerTexts(heap);
-    return { kind: 'heap', look: heap.look(), title, titleTone: 'normal', text };
+    return {
+      kind: 'heap',
+      look: heap.look(),
+      title: capitalizeShown(title),
+      titleTone: 'normal',
+      text,
+    };
   }
 
   const item = present(heap.peek(), '物品堆最上面的物品');
@@ -170,7 +176,12 @@ export function describeCell(cell: number): CellView {
 
   const plant = level.plants.get(cell);
   if (plant !== null) {
-    return { kind: 'plant', image: plant.image, title: plant.plantName, text: plant.desc() ?? '' };
+    return {
+      kind: 'plant',
+      image: plant.image,
+      title: capitalizeShown(plant.plantName),
+      text: plant.desc() ?? '',
+    };
   }
 
   return terrain(cell);
