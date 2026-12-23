@@ -2,6 +2,7 @@
 // 尺寸、相邻格子、标志数组、distance、adjacent 在 LevelGrid.ts，addVisuals 归画面。
 // 旧存档的地图尺寸换算（adjustMapSize、adjustPos 等）不移植。
 
+import { t } from '@logic/levels/i18n';
 import type { Char } from '@logic/actors/Char';
 import type { Bundlable, Bundle } from '@logic/Bundlable';
 import type { Classes } from '@logic/classes';
@@ -52,8 +53,6 @@ export const LevelFeeling = { ...levelFeelingNames };
 
 const { WIDTH, HEIGHT, LENGTH, NEIGHBOURS4, NEIGHBOURS8, NEIGHBOURS9 } = LevelGrid;
 
-const TXT_HIDDEN_PLATE_CLICKS = 'A hidden pressure plate clicks!';
-
 // 存档里的键名。
 const MAP = 'map';
 const VISITED = 'visited';
@@ -102,77 +101,76 @@ const SECRET_TRAPS: ReadonlyMap<number, TrapName> = new Map<number, TrapName>([
 ]);
 
 // 原版漏了隐藏的抓捕陷阱和召唤陷阱，它们显示成三个问号，照原版。
-const TILE_NAMES: Readonly<Record<number, string>> = {
-  [Terrain.CHASM]: 'Chasm',
-  [Terrain.EMPTY]: 'Floor',
-  [Terrain.EMPTY_SP]: 'Floor',
-  [Terrain.EMPTY_DECO]: 'Floor',
-  [Terrain.SECRET_TOXIC_TRAP]: 'Floor',
-  [Terrain.SECRET_FIRE_TRAP]: 'Floor',
-  [Terrain.SECRET_PARALYTIC_TRAP]: 'Floor',
-  [Terrain.SECRET_POISON_TRAP]: 'Floor',
-  [Terrain.SECRET_ALARM_TRAP]: 'Floor',
-  [Terrain.SECRET_LIGHTNING_TRAP]: 'Floor',
-  [Terrain.GRASS]: 'Grass',
-  [Terrain.WATER]: 'Water',
-  [Terrain.WALL]: 'Wall',
-  [Terrain.WALL_DECO]: 'Wall',
-  [Terrain.SECRET_DOOR]: 'Wall',
-  [Terrain.DOOR]: 'Closed door',
-  [Terrain.OPEN_DOOR]: 'Open door',
-  [Terrain.ENTRANCE]: 'Depth entrance',
-  [Terrain.EXIT]: 'Depth exit',
-  [Terrain.EMBERS]: 'Embers',
-  [Terrain.LOCKED_DOOR]: 'Locked door',
-  [Terrain.PEDESTAL]: 'Pedestal',
-  [Terrain.BARRICADE]: 'Barricade',
-  [Terrain.HIGH_GRASS]: 'High grass',
-  [Terrain.LOCKED_EXIT]: 'Locked depth exit',
-  [Terrain.UNLOCKED_EXIT]: 'Unlocked depth exit',
-  [Terrain.SIGN]: 'Sign',
-  [Terrain.WELL]: 'Well',
-  [Terrain.EMPTY_WELL]: 'Empty well',
-  [Terrain.STATUE]: 'Statue',
-  [Terrain.STATUE_SP]: 'Statue',
-  [Terrain.TOXIC_TRAP]: 'Toxic gas trap',
-  [Terrain.FIRE_TRAP]: 'Fire trap',
-  [Terrain.PARALYTIC_TRAP]: 'Paralytic gas trap',
-  [Terrain.POISON_TRAP]: 'Poison dart trap',
-  [Terrain.ALARM_TRAP]: 'Alarm trap',
-  [Terrain.LIGHTNING_TRAP]: 'Lightning trap',
-  [Terrain.GRIPPING_TRAP]: 'Gripping trap',
-  [Terrain.SUMMONING_TRAP]: 'Summoning trap',
-  [Terrain.INACTIVE_TRAP]: 'Triggered trap',
-  [Terrain.BOOKSHELF]: 'Bookshelf',
-  [Terrain.ALCHEMY]: 'Alchemy pot',
+const TILE_NAMES: Readonly<Record<number, () => string>> = {
+  [Terrain.CHASM]: () => t('Level.chasmName'),
+  [Terrain.EMPTY]: () => t('Level.floorName'),
+  [Terrain.EMPTY_SP]: () => t('Level.floorName'),
+  [Terrain.EMPTY_DECO]: () => t('Level.floorName'),
+  [Terrain.SECRET_TOXIC_TRAP]: () => t('Level.floorName'),
+  [Terrain.SECRET_FIRE_TRAP]: () => t('Level.floorName'),
+  [Terrain.SECRET_PARALYTIC_TRAP]: () => t('Level.floorName'),
+  [Terrain.SECRET_POISON_TRAP]: () => t('Level.floorName'),
+  [Terrain.SECRET_ALARM_TRAP]: () => t('Level.floorName'),
+  [Terrain.SECRET_LIGHTNING_TRAP]: () => t('Level.floorName'),
+  [Terrain.GRASS]: () => t('Level.grassName'),
+  [Terrain.WATER]: () => t('Level.waterName'),
+  [Terrain.WALL]: () => t('Level.wallName'),
+  [Terrain.WALL_DECO]: () => t('Level.wallName'),
+  [Terrain.SECRET_DOOR]: () => t('Level.wallName'),
+  [Terrain.DOOR]: () => t('Level.closedDoorName'),
+  [Terrain.OPEN_DOOR]: () => t('Level.openDoorName'),
+  [Terrain.ENTRANCE]: () => t('Level.entranceName'),
+  [Terrain.EXIT]: () => t('Level.exitName'),
+  [Terrain.EMBERS]: () => t('Level.embersName'),
+  [Terrain.LOCKED_DOOR]: () => t('Level.lockedDoorName'),
+  [Terrain.PEDESTAL]: () => t('Level.pedestalName'),
+  [Terrain.BARRICADE]: () => t('Level.barricadeName'),
+  [Terrain.HIGH_GRASS]: () => t('Level.highGrassName'),
+  [Terrain.LOCKED_EXIT]: () => t('Level.lockedExitName'),
+  [Terrain.UNLOCKED_EXIT]: () => t('Level.unlockedExitName'),
+  [Terrain.SIGN]: () => t('Level.signName'),
+  [Terrain.WELL]: () => t('Level.wellName'),
+  [Terrain.EMPTY_WELL]: () => t('Level.emptyWellName'),
+  [Terrain.STATUE]: () => t('Level.statueName'),
+  [Terrain.STATUE_SP]: () => t('Level.statueName'),
+  [Terrain.TOXIC_TRAP]: () => t('Level.toxicTrapName'),
+  [Terrain.FIRE_TRAP]: () => t('Level.fireTrapName'),
+  [Terrain.PARALYTIC_TRAP]: () => t('Level.paralyticTrapName'),
+  [Terrain.POISON_TRAP]: () => t('Level.poisonTrapName'),
+  [Terrain.ALARM_TRAP]: () => t('Level.alarmTrapName'),
+  [Terrain.LIGHTNING_TRAP]: () => t('Level.lightningTrapName'),
+  [Terrain.GRIPPING_TRAP]: () => t('Level.grippingTrapName'),
+  [Terrain.SUMMONING_TRAP]: () => t('Level.summoningTrapName'),
+  [Terrain.INACTIVE_TRAP]: () => t('Level.inactiveTrapName'),
+  [Terrain.BOOKSHELF]: () => t('Level.bookshelfName'),
+  [Terrain.ALCHEMY]: () => t('Level.alchemyName'),
 };
 
-const TILE_DESCS: Readonly<Record<number, string>> = {
-  [Terrain.CHASM]: "You can't see the bottom.",
-  [Terrain.WATER]: 'In case of burning step into the water to extinguish the fire.',
-  [Terrain.ENTRANCE]: 'Stairs lead up to the upper depth.',
-  [Terrain.EXIT]: 'Stairs lead down to the lower depth.',
-  [Terrain.UNLOCKED_EXIT]: 'Stairs lead down to the lower depth.',
-  [Terrain.EMBERS]: 'Embers cover the floor.',
-  [Terrain.HIGH_GRASS]: 'Dense vegetation blocks the view.',
-  [Terrain.LOCKED_DOOR]: 'This door is locked, you need a matching key to unlock it.',
-  [Terrain.LOCKED_EXIT]: 'Heavy bars block the stairs leading down.',
-  [Terrain.BARRICADE]:
-    'The wooden barricade is firmly set but has dried over the years. Might it burn?',
-  [Terrain.SIGN]: "You can't read the text from here.",
-  [Terrain.TOXIC_TRAP]: 'Stepping onto a hidden pressure plate will activate the trap.',
-  [Terrain.FIRE_TRAP]: 'Stepping onto a hidden pressure plate will activate the trap.',
-  [Terrain.PARALYTIC_TRAP]: 'Stepping onto a hidden pressure plate will activate the trap.',
-  [Terrain.POISON_TRAP]: 'Stepping onto a hidden pressure plate will activate the trap.',
-  [Terrain.ALARM_TRAP]: 'Stepping onto a hidden pressure plate will activate the trap.',
-  [Terrain.LIGHTNING_TRAP]: 'Stepping onto a hidden pressure plate will activate the trap.',
-  [Terrain.GRIPPING_TRAP]: 'Stepping onto a hidden pressure plate will activate the trap.',
-  [Terrain.SUMMONING_TRAP]: 'Stepping onto a hidden pressure plate will activate the trap.',
-  [Terrain.INACTIVE_TRAP]: "The trap has been triggered before and it's not dangerous anymore.",
-  [Terrain.STATUE]: 'Someone wanted to adorn this place, but failed, obviously.',
-  [Terrain.STATUE_SP]: 'Someone wanted to adorn this place, but failed, obviously.',
-  [Terrain.ALCHEMY]: 'Drop some seeds here to cook a potion.',
-  [Terrain.EMPTY_WELL]: 'The well has run dry.',
+const TILE_DESCS: Readonly<Record<number, () => string>> = {
+  [Terrain.CHASM]: () => t('Level.chasmDesc'),
+  [Terrain.WATER]: () => t('Level.waterDesc'),
+  [Terrain.ENTRANCE]: () => t('Level.entranceDesc'),
+  [Terrain.EXIT]: () => t('Level.exitDesc'),
+  [Terrain.UNLOCKED_EXIT]: () => t('Level.exitDesc'),
+  [Terrain.EMBERS]: () => t('Level.embersDesc'),
+  [Terrain.HIGH_GRASS]: () => t('Level.highGrassDesc'),
+  [Terrain.LOCKED_DOOR]: () => t('Level.lockedDoorDesc'),
+  [Terrain.LOCKED_EXIT]: () => t('Level.lockedExitDesc'),
+  [Terrain.BARRICADE]: () => t('Level.barricadeDesc'),
+  [Terrain.SIGN]: () => t('Level.signDesc'),
+  [Terrain.TOXIC_TRAP]: () => t('Level.trapDesc'),
+  [Terrain.FIRE_TRAP]: () => t('Level.trapDesc'),
+  [Terrain.PARALYTIC_TRAP]: () => t('Level.trapDesc'),
+  [Terrain.POISON_TRAP]: () => t('Level.trapDesc'),
+  [Terrain.ALARM_TRAP]: () => t('Level.trapDesc'),
+  [Terrain.LIGHTNING_TRAP]: () => t('Level.trapDesc'),
+  [Terrain.GRIPPING_TRAP]: () => t('Level.trapDesc'),
+  [Terrain.SUMMONING_TRAP]: () => t('Level.trapDesc'),
+  [Terrain.INACTIVE_TRAP]: () => t('Level.inactiveTrapDesc'),
+  [Terrain.STATUE]: () => t('Level.statueDesc'),
+  [Terrain.STATUE_SP]: () => t('Level.statueDesc'),
+  [Terrain.ALCHEMY]: () => t('Level.alchemyDesc'),
+  [Terrain.EMPTY_WELL]: () => t('Level.emptyWellDesc'),
 };
 
 function newFlags(): boolean[] {
@@ -649,7 +647,7 @@ export abstract class Level implements Bundlable {
     const terrain = at(this.map, cell);
     const secretTrap = SECRET_TRAPS.get(terrain);
     if (secretTrap !== undefined) {
-      GLog.i(TXT_HIDDEN_PLATE_CLICKS);
+      GLog.i(t('Level.hiddenPlate'));
     }
 
     const trap = secretTrap ?? TRAPS.get(terrain);
@@ -797,11 +795,11 @@ export abstract class Level implements Bundlable {
       return this.tileName(Terrain.CHASM);
     }
 
-    return TILE_NAMES[tile] ?? '???';
+    return TILE_NAMES[tile]?.() ?? '???';
   }
 
   tileDesc(tile: number): string {
-    const desc = TILE_DESCS[tile];
+    const desc = TILE_DESCS[tile]?.();
     if (desc !== undefined) {
       return desc;
     }

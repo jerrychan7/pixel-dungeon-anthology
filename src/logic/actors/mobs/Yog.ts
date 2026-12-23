@@ -2,6 +2,7 @@
 
 import { t as charText } from '@logic/actors/i18n';
 import { t } from '@logic/actors/mobs/i18n';
+import { killedByBoss } from '@logic/result-cause';
 import { Actor } from '@logic/actors/Actor';
 import { Blob } from '@logic/actors/blobs/Blob';
 import { Fire } from '@logic/actors/blobs/Fire';
@@ -17,7 +18,6 @@ import { Terror } from '@logic/actors/buffs/Terror';
 import { Vertigo } from '@logic/actors/buffs/Vertigo';
 import { Char } from '@logic/actors/Char';
 import { Mob } from '@logic/actors/mobs/Mob';
-import { ResultDescriptions } from '@content/ResultDescriptions';
 import { classSet } from '@logic/classes';
 import { Dungeon } from '@logic/Dungeon';
 import { Pushing } from '@logic/effects/Pushing';
@@ -32,7 +32,6 @@ import { Random } from '@logic/outside';
 import { onReset } from '@logic/reset';
 import { Statistics } from '@logic/Statistics';
 import { at } from '@shared/at';
-import { Utils } from '@shared/Utils';
 
 const REGENERATION = 4;
 
@@ -188,7 +187,7 @@ export class BurningFist extends Mob {
       enemy.sprite.flash();
 
       if (!enemy.isAlive() && enemy === Dungeon.hero) {
-        Dungeon.fail(Utils.format(ResultDescriptions.BOSS, this.name, Dungeon.depth));
+        Dungeon.fail(killedByBoss(this, Dungeon.depth));
         GLog.n(charText('Char.kill', { name: this.name }));
       }
       return true;

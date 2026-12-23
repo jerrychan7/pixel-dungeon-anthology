@@ -1,5 +1,6 @@
 // 对应 [Chasm.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/features/Chasm.java#Chasm,TXT_CHASM,TXT_YES,TXT_NO,TXT_JUMP,jumpConfirmed,heroJump,heroFall,heroLand,mobFall)。
 
+import { t } from '@logic/levels/features/i18n';
 import type { Hero } from '@logic/actors/hero/Hero';
 import type { Doom } from '@logic/actors/hero/HeroDeath';
 import type { Mob } from '@logic/actors/mobs/Mob';
@@ -16,11 +17,6 @@ import { ask } from '@logic/questions';
 import { onReset } from '@logic/reset';
 import { Utils } from '@shared/Utils';
 
-const TXT_CHASM = 'Chasm';
-const TXT_YES = "Yes, I know what I'm doing";
-const TXT_NO = 'No, I changed my mind';
-const TXT_JUMP = 'Do you really want to jump into the chasm? You can probably die.';
-
 export class Chasm {
   // 玩家同意跳了。只有 heroFall 会清掉它，开新局也不清，和原版一样。
   static jumpConfirmed = false;
@@ -30,11 +26,11 @@ export class Chasm {
       {
         kind: 'dialog',
         icon: null,
-        title: TXT_CHASM,
-        text: TXT_JUMP,
+        title: t('Chasm.title'),
+        text: t('Chasm.jump'),
         options: [
-          { label: TXT_YES, enabled: true },
-          { label: TXT_NO, enabled: true },
+          { label: t('Chasm.yes'), enabled: true },
+          { label: t('Chasm.no'), enabled: true },
         ],
         closable: true,
       },
@@ -76,7 +72,7 @@ export class Chasm {
         Badges.validateDeathFromFalling();
 
         Dungeon.fail(Utils.format(ResultDescriptions.FALL, Dungeon.depth));
-        GLog.n('You fell to death...');
+        GLog.n(t('Chasm.onDeath'));
       },
     };
     hero.damage(Random.IntRange(Math.trunc(hero.HT / 3), Math.trunc(hero.HT / 2)), fall);

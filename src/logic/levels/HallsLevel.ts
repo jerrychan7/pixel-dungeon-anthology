@@ -1,6 +1,7 @@
 // 对应 [HallsLevel.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/HallsLevel.java#HallsLevel,L37-L44,create,tilesTex,waterTex,water,grass,decorate,tileName,tileDesc)。
 // 熔岩火星和 addVisuals 归画面。
 
+import { t } from '@logic/levels/i18n';
 import { Assets } from '@content/Assets';
 import { Dungeon } from '@logic/Dungeon';
 import { Torch } from '@logic/items/Torch';
@@ -79,14 +80,14 @@ export class HallsLevel extends RegularLevel {
   override tileName(tile: number): string {
     switch (tile) {
       case Terrain.WATER:
-        return 'Cold lava';
+        return t('HallsLevel.waterName');
       case Terrain.GRASS:
-        return 'Embermoss';
+        return t('HallsLevel.grassName');
       case Terrain.HIGH_GRASS:
-        return 'Emberfungi';
+        return t('HallsLevel.highGrassName');
       case Terrain.STATUE:
       case Terrain.STATUE_SP:
-        return 'Pillar';
+        return t('HallsLevel.statueName');
       default:
         return super.tileName(tile);
     }
@@ -95,12 +96,12 @@ export class HallsLevel extends RegularLevel {
   override tileDesc(tile: number): string {
     switch (tile) {
       case Terrain.WATER:
-        return "It looks like lava, but it's cold and probably safe to touch.";
+        return t('HallsLevel.waterDesc');
       case Terrain.STATUE:
       case Terrain.STATUE_SP:
-        return 'The pillar is made of real humanoid skulls. Awesome.';
+        return t('HallsLevel.statueDesc');
       case Terrain.BOOKSHELF:
-        return 'Books in ancient languages smoulder in the bookshelf.';
+        return t('HallsLevel.bookshelfDesc');
       default:
         return super.tileDesc(tile);
     }

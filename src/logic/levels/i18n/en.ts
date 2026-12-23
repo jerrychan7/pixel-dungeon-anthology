@@ -1,0 +1,156 @@
+// 对应 [Level.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/Level.java#TXT_HIDDEN_PLATE_CLICKS,tileName,tileDesc)。
+// 对应 [SewerLevel.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/SewerLevel.java#tileName,tileDesc)。
+// 对应 [SewerBossLevel.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/SewerBossLevel.java#tileName,tileDesc)。
+// 对应 [PrisonLevel.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/PrisonLevel.java#tileName,tileDesc)。
+// 对应 [PrisonBossLevel.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/PrisonBossLevel.java#tileName,tileDesc)。
+// 对应 [CavesLevel.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/CavesLevel.java#tileName,tileDesc)。
+// 对应 [CavesBossLevel.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/CavesBossLevel.java#tileName,tileDesc)。
+// 对应 [CityLevel.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/CityLevel.java#tileName,tileDesc)。
+// 对应 [CityBossLevel.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/CityBossLevel.java#tileName,tileDesc)。
+// 对应 [LastShopLevel.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/LastShopLevel.java#tileName,tileDesc)。
+// 对应 [HallsLevel.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/HallsLevel.java#tileName,tileDesc)。
+// 对应 [HallsBossLevel.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/HallsBossLevel.java#tileName,tileDesc)。
+// 对应 [LastLevel.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/LastLevel.java#tileName,tileDesc)。
+
+export const en = {
+  Level: {
+    hiddenPlate: 'A hidden pressure plate clicks!',
+    chasmName: 'Chasm',
+    floorName: 'Floor',
+    grassName: 'Grass',
+    waterName: 'Water',
+    wallName: 'Wall',
+    closedDoorName: 'Closed door',
+    openDoorName: 'Open door',
+    entranceName: 'Depth entrance',
+    exitName: 'Depth exit',
+    embersName: 'Embers',
+    lockedDoorName: 'Locked door',
+    pedestalName: 'Pedestal',
+    barricadeName: 'Barricade',
+    highGrassName: 'High grass',
+    lockedExitName: 'Locked depth exit',
+    unlockedExitName: 'Unlocked depth exit',
+    signName: 'Sign',
+    wellName: 'Well',
+    emptyWellName: 'Empty well',
+    statueName: 'Statue',
+    toxicTrapName: 'Toxic gas trap',
+    fireTrapName: 'Fire trap',
+    paralyticTrapName: 'Paralytic gas trap',
+    poisonTrapName: 'Poison dart trap',
+    alarmTrapName: 'Alarm trap',
+    lightningTrapName: 'Lightning trap',
+    grippingTrapName: 'Gripping trap',
+    summoningTrapName: 'Summoning trap',
+    inactiveTrapName: 'Triggered trap',
+    bookshelfName: 'Bookshelf',
+    alchemyName: 'Alchemy pot',
+    chasmDesc: "You can't see the bottom.",
+    waterDesc: 'In case of burning step into the water to extinguish the fire.',
+    entranceDesc: 'Stairs lead up to the upper depth.',
+    exitDesc: 'Stairs lead down to the lower depth.',
+    embersDesc: 'Embers cover the floor.',
+    highGrassDesc: 'Dense vegetation blocks the view.',
+    lockedDoorDesc: 'This door is locked, you need a matching key to unlock it.',
+    lockedExitDesc: 'Heavy bars block the stairs leading down.',
+    barricadeDesc:
+      'The wooden barricade is firmly set but has dried over the years. Might it burn?',
+    signDesc: "You can't read the text from here.",
+    trapDesc: 'Stepping onto a hidden pressure plate will activate the trap.',
+    inactiveTrapDesc: "The trap has been triggered before and it's not dangerous anymore.",
+    statueDesc: 'Someone wanted to adorn this place, but failed, obviously.',
+    alchemyDesc: 'Drop some seeds here to cook a potion.',
+    emptyWellDesc: 'The well has run dry.',
+  },
+  SewerLevel: {
+    waterName: 'Murky water',
+    emptyDecoDesc: 'Wet yellowish moss covers the floor.',
+    bookshelfDesc: 'The bookshelf is packed with cheap useless books. Might it burn?',
+  },
+  SewerBossLevel: {
+    waterName: 'Murky water',
+    emptyDecoDesc: 'Wet yellowish moss covers the floor.',
+  },
+  PrisonLevel: {
+    waterName: 'Dark cold water.',
+    emptyDecoDesc: 'There are old blood stains on the floor.',
+    bookshelfDesc: 'This is probably a vestige of a prison library. Might it burn?',
+  },
+  PrisonBossLevel: {
+    waterName: 'Dark cold water.',
+    emptyDecoDesc: 'There are old blood stains on the floor.',
+  },
+  CavesLevel: {
+    grassName: 'Fluorescent moss',
+    highGrassName: 'Fluorescent mushrooms',
+    waterName: 'Freezing cold water.',
+    entranceDesc: 'The ladder leads up to the upper depth.',
+    exitDesc: 'The ladder leads down to the lower depth.',
+    highGrassDesc: 'Huge mushrooms block the view.',
+    wallDecoDesc: 'A vein of some ore is visible on the wall. Gold?',
+    bookshelfDesc: 'Who would need a bookshelf in a cave?',
+  },
+  CavesBossLevel: {
+    grassName: 'Fluorescent moss',
+    highGrassName: 'Fluorescent mushrooms',
+    waterName: 'Freezing cold water.',
+    entranceDesc: 'The ladder leads up to the upper depth.',
+    exitDesc: 'The ladder leads down to the lower depth.',
+    highGrassDesc: 'Huge mushrooms block the view.',
+    wallDecoDesc: 'A vein of some ore is visible on the wall. Gold?',
+  },
+  CityLevel: {
+    waterName: 'Suspiciously colored water',
+    highGrassName: 'High blooming flowers',
+    entranceDesc: 'A ramp leads up to the upper depth.',
+    exitDesc: 'A ramp leads down to the lower depth.',
+    decoDesc: 'Several tiles are missing here.',
+    carpetDesc: 'Thick carpet covers the floor.',
+    statueDesc: 'The statue depicts some dwarf standing in a heroic stance.',
+    bookshelfDesc: 'The rows of books on different disciplines fill the bookshelf.',
+  },
+  CityBossLevel: {
+    waterName: 'Suspiciously colored water',
+    highGrassName: 'High blooming flowers',
+    entranceDesc: 'A ramp leads up to the upper depth.',
+    exitDesc: 'A ramp leads down to the lower depth.',
+    decoDesc: 'Several tiles are missing here.',
+    carpetDesc: 'Thick carpet covers the floor.',
+    statueDesc: 'The statue depicts some dwarf standing in a heroic stance.',
+    bookshelfDesc: 'The rows of books on different disciplines fill the bookshelf.',
+  },
+  LastShopLevel: {
+    waterName: 'Suspiciously colored water',
+    highGrassName: 'High blooming flowers',
+    entranceDesc: 'A ramp leads up to the upper depth.',
+    exitDesc: 'A ramp leads down to the Inferno.',
+    decoDesc: 'Several tiles are missing here.',
+    carpetDesc: 'Thick carpet covers the floor.',
+  },
+  HallsLevel: {
+    waterName: 'Cold lava',
+    grassName: 'Embermoss',
+    highGrassName: 'Emberfungi',
+    statueName: 'Pillar',
+    waterDesc: "It looks like lava, but it's cold and probably safe to touch.",
+    statueDesc: 'The pillar is made of real humanoid skulls. Awesome.',
+    bookshelfDesc: 'Books in ancient languages smoulder in the bookshelf.',
+  },
+  HallsBossLevel: {
+    waterName: 'Cold lava',
+    grassName: 'Embermoss',
+    highGrassName: 'Emberfungi',
+    statueName: 'Pillar',
+    waterDesc: "It looks like lava, but it's cold and probably safe to touch.",
+    statueDesc: 'The pillar is made of real humanoid skulls. Awesome.',
+  },
+  LastLevel: {
+    waterName: 'Cold lava',
+    grassName: 'Embermoss',
+    highGrassName: 'Emberfungi',
+    statueName: 'Pillar',
+    waterDesc: "It looks like lava, but it's cold and probably safe to touch.",
+    statueDesc: 'The pillar is made of real humanoid skulls. Awesome.',
+  },
+} as const;

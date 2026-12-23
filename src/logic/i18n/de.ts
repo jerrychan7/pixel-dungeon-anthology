@@ -1,0 +1,38 @@
+// 德语。取自 pd.ignore 下的 shattered-pixel-dungeon（提交 0fbf411d7）和 remixed-dungeon（提交 b2a2e03d4），均为 GPLv3。
+// 每一条取自哪里见同目录的 de.sources.ts。没有译文的键显示英文。2026-12-23 整理。
+
+import type { en } from './en';
+import type { Translation } from '@shared/i18n';
+
+export default {
+  Badges: {
+    endorsed: 'Abzeichen verliehen: {badge}.',
+    newSuper: 'Neue Super Medaille: {badge}',
+    new: 'Neue Medaille: {badge}',
+  },
+  Journal: {
+    wellOfHealth: 'Brunnen der Gesundheit',
+    wellOfAwareness: 'Brunnen der Wahrnehmung',
+    wellOfTransmutation: 'Brunnen der Verwandlung',
+    alchemy: 'Alchemiekessel',
+    garden: 'Garten',
+    statue: 'belebte Statue',
+    ghost: 'Trauriger Geist',
+    wandmaker: 'Alter Stabmacher',
+    troll: 'Trollschmied',
+    imp: 'Ehrgeiziger Wicht',
+  },
+  LevelChange: {
+    nightMode: 'Sei vorsichtig, der Dungeon ist nachts noch gefährlicher!',
+    chasm: 'Deine Schritte hallen durch das Dungeon.',
+    water: 'Du hörst Wasser um dich plätschern.',
+    grass: 'Ein beißender Geruch von Vegetation liegt in der Luft.',
+    secrets: 'Die Atmosphäre dieser Ebene deutet auf viele versteckte Geheimnisse hin.',
+  },
+  DeathSubject: {
+    wandOfMagicMissile: 'Zauberstab der magischen Geschosse',
+    wandOfLightning: 'Zauberstab des Blitzschlags',
+    wandOfAvalanche: 'Zauberstab der Lawine',
+    wandOfFirebolt: 'Zauberstab des Feuerballs',
+  },
+} satisfies Translation<typeof en, 'de'>;

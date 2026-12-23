@@ -1,5 +1,7 @@
 // 对应 [LightningTrap.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/traps/LightningTrap.java#LightningTrap,name,trigger,LIGHTNING,Electricity)。
 
+import { t } from '@logic/levels/traps/i18n';
+import { en } from '@logic/levels/traps/i18n/en';
 import type { Char } from '@logic/actors/Char';
 import { ResultDescriptions } from '@content/ResultDescriptions';
 import { Dungeon } from '@logic/Dungeon';
@@ -8,7 +10,8 @@ import { LevelGrid } from '@logic/levels/LevelGrid';
 import { notify, Random } from '@logic/outside';
 import { Utils } from '@shared/Utils';
 
-const NAME = 'lightning trap';
+// 死因里用英文名，写进存档的整句固定是英文。
+const NAME = en.LightningTrap.name;
 
 // 只用来按类判断免疫和抗性。
 export class Electricity {}
@@ -31,7 +34,7 @@ export class LightningTrap {
 
         if (!ch.isAlive()) {
           Dungeon.fail(Utils.format(ResultDescriptions.TRAP, NAME, Dungeon.depth));
-          GLog.n('You were killed by a discharge of a lightning trap...');
+          GLog.n(t('LightningTrap.onDeath'));
         } else {
           ch.belongings.charge(false);
         }

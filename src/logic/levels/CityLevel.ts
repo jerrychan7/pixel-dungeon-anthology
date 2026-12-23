@@ -1,6 +1,7 @@
 // 对应 [CityLevel.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/CityLevel.java#CityLevel,L33-L36,tilesTex,waterTex,water,grass,assignRoomType,decorate,createItems,tileName,tileDesc)。
 // 烟和 addVisuals 归画面。
 
+import { t } from '@logic/levels/i18n';
 import { Assets } from '@content/Assets';
 import { ImpQuest } from '@logic/actors/mobs/npcs/Imp';
 import { LevelFeeling } from '@logic/levels/Level';
@@ -73,9 +74,9 @@ export class CityLevel extends RegularLevel {
   override tileName(tile: number): string {
     switch (tile) {
       case Terrain.WATER:
-        return 'Suspiciously colored water';
+        return t('CityLevel.waterName');
       case Terrain.HIGH_GRASS:
-        return 'High blooming flowers';
+        return t('CityLevel.highGrassName');
       default:
         return super.tileName(tile);
     }
@@ -84,19 +85,19 @@ export class CityLevel extends RegularLevel {
   override tileDesc(tile: number): string {
     switch (tile) {
       case Terrain.ENTRANCE:
-        return 'A ramp leads up to the upper depth.';
+        return t('CityLevel.entranceDesc');
       case Terrain.EXIT:
-        return 'A ramp leads down to the lower depth.';
+        return t('CityLevel.exitDesc');
       case Terrain.WALL_DECO:
       case Terrain.EMPTY_DECO:
-        return 'Several tiles are missing here.';
+        return t('CityLevel.decoDesc');
       case Terrain.EMPTY_SP:
-        return 'Thick carpet covers the floor.';
+        return t('CityLevel.carpetDesc');
       case Terrain.STATUE:
       case Terrain.STATUE_SP:
-        return 'The statue depicts some dwarf standing in a heroic stance.';
+        return t('CityLevel.statueDesc');
       case Terrain.BOOKSHELF:
-        return 'The rows of books on different disciplines fill the bookshelf.';
+        return t('CityLevel.bookshelfDesc');
       default:
         return super.tileDesc(tile);
     }

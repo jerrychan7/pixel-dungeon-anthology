@@ -1,6 +1,7 @@
 // 对应 [LastLevel.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/LastLevel.java#LastLevel,L32-L35,SIZE,pedestal,tilesTex,waterTex,build,decorate,createMobs,createItems,randomRespawnCell,tileName,tileDesc)。
 // addVisuals 归画面。
 
+import { t } from '@logic/levels/i18n';
 import { Assets } from '@content/Assets';
 import { Amulet } from '@logic/items/Amulet';
 import { Level, LevelFeeling } from '@logic/levels/Level';
@@ -76,14 +77,14 @@ export class LastLevel extends Level {
   override tileName(tile: number): string {
     switch (tile) {
       case Terrain.WATER:
-        return 'Cold lava';
+        return t('LastLevel.waterName');
       case Terrain.GRASS:
-        return 'Embermoss';
+        return t('LastLevel.grassName');
       case Terrain.HIGH_GRASS:
-        return 'Emberfungi';
+        return t('LastLevel.highGrassName');
       case Terrain.STATUE:
       case Terrain.STATUE_SP:
-        return 'Pillar';
+        return t('LastLevel.statueName');
       default:
         return super.tileName(tile);
     }
@@ -92,10 +93,10 @@ export class LastLevel extends Level {
   override tileDesc(tile: number): string {
     switch (tile) {
       case Terrain.WATER:
-        return "It looks like lava, but it's cold and probably safe to touch.";
+        return t('LastLevel.waterDesc');
       case Terrain.STATUE:
       case Terrain.STATUE_SP:
-        return 'The pillar is made of real humanoid skulls. Awesome.';
+        return t('LastLevel.statueDesc');
       default:
         return super.tileDesc(tile);
     }

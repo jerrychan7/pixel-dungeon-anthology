@@ -1,6 +1,7 @@
 // 对应 [SewerLevel.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/SewerLevel.java#SewerLevel,L36-L39,tilesTex,waterTex,water,grass,decorate,createMobs,createItems,tileName,tileDesc)。
 // 出水口、水滴和 addVisuals 归画面。
 
+import { t } from '@logic/levels/i18n';
 import { Assets } from '@content/Assets';
 import { GhostQuest } from '@logic/actors/mobs/npcs/Ghost';
 import { Dungeon } from '@logic/Dungeon';
@@ -95,7 +96,7 @@ export class SewerLevel extends RegularLevel {
   override tileName(tile: number): string {
     switch (tile) {
       case Terrain.WATER:
-        return 'Murky water';
+        return t('SewerLevel.waterName');
       default:
         return super.tileName(tile);
     }
@@ -104,9 +105,9 @@ export class SewerLevel extends RegularLevel {
   override tileDesc(tile: number): string {
     switch (tile) {
       case Terrain.EMPTY_DECO:
-        return 'Wet yellowish moss covers the floor.';
+        return t('SewerLevel.emptyDecoDesc');
       case Terrain.BOOKSHELF:
-        return 'The bookshelf is packed with cheap useless books. Might it burn?';
+        return t('SewerLevel.bookshelfDesc');
       default:
         return super.tileDesc(tile);
     }

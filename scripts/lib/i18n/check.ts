@@ -60,7 +60,11 @@ const TEXT_METHODS = new Set(['name', 'desc', 'info', 'description', 'defenseVer
 const TEXT_CALLS = /^GLog\.[inpwh]$|\.showStatus$/;
 const SKIPPED_CALLS = /^(console\.\w+|classOf|onReset)$/;
 /** 这些文件里的字符串是存进存档的标识，不是给玩家看的文字，不计数。 */
-const IDENTIFIER_FILES: ReadonlySet<string> = new Set(['src/content/item-looks.ts']);
+// upstream-table.ts 只给测试用，里面的字符串是拿来切 Java 源码的关键字。
+const IDENTIFIER_FILES: ReadonlySet<string> = new Set([
+  'src/content/item-looks.ts',
+  'src/content/upstream-table.ts',
+]);
 /** 这些属性名下面的字符串是给玩家看的。name 不算：事件里用它放标识。 */
 const TEXT_PROPERTIES = new Set(['title', 'prompt', 'text', 'label', 'desc', 'description']);
 const TEXT_CONSTANT = /^[A-Z0-9_]*(NAME|TITLE|TEXT|DESC|LABEL|PROMPT)[A-Z0-9_]*$/;

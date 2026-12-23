@@ -1,6 +1,7 @@
 // 对应 [Badges.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Badges.java#Badges,global,local,saveNeeded,reset,BADGES_FILE,BADGES,restore,store,loadLocal,saveLocal,loadGlobal,saveGlobal,validateMonstersSlain,validateGoldCollected,validateLevelReached,validateStrengthAttained,validateFoodEaten,validatePotionsCooked,validatePiranhasKilled,validateItemLevelAquired,validateAllPotionsIdentified,validateAllScrollsIdentified,validateAllRingsIdentified,validateAllWandsIdentified,validateAllBagsBought,validateAllItemsIdentified,validateDeathFromFire,validateDeathFromPoison,validateDeathFromGas,validateDeathFromHunger,validateDeathFromGlyph,validateDeathFromFalling,validateYASD,validateBossSlain,validateMastery,validateMasteryCombo,validateRingOfHaggler,validateRingOfThorns,validateRare,validateVictory,validateNoKilling,validateGrimWeapon,validateNightHunter,validateGamesPlayed,validateHappyEnd,validateChampion,displayBadge,isUnlocked,filtered,leaveBest)。
 // 徽章表在 src/content/Badge.ts。物品和怪物的父类都 import 这个文件，用到具体的类时用 classOf。
 
+import { t } from '@logic/i18n';
 import type { HeroClass } from '@logic/actors/hero/HeroClass';
 import type { HeroSubClass } from '@logic/actors/hero/HeroSubClass';
 import type { Mob } from '@logic/actors/mobs/Mob';
@@ -71,16 +72,16 @@ function displayBadge(badge: Badge | null): void {
 
   if (globalBadges().has(badge)) {
     if (!Badge.meta(badge)) {
-      GLog.h('Badge endorsed: %s', Badge.description(badge));
+      GLog.h(t('Badges.endorsed', { badge: Badge.description(badge) }));
     }
   } else {
     globalBadges().add(badge);
     saveNeeded = true;
 
     if (Badge.meta(badge)) {
-      GLog.h('New super badge: %s', Badge.description(badge));
+      GLog.h(t('Badges.newSuper', { badge: Badge.description(badge) }));
     } else {
-      GLog.h('New badge: %s', Badge.description(badge));
+      GLog.h(t('Badges.new', { badge: Badge.description(badge) }));
     }
     notify({ kind: 'badge', badge });
   }

@@ -6,7 +6,7 @@ import type { ItemScene } from '@logic/testing/item-scene';
 import { setLanguage } from '@shared/i18n';
 import { HeroClass } from '@logic/actors/hero/HeroClass';
 import { HeroSubClass } from '@logic/actors/hero/HeroSubClass';
-import { MOB_NAMES } from '@logic/actors/mobs/names-by-id';
+import { SUBJECTS } from '@logic/result-cause';
 import { Mob } from '@logic/actors/mobs/Mob';
 import { classOfId } from '@logic/class-ids';
 import { Item } from '@logic/items/Item';
@@ -41,6 +41,9 @@ function leaked(text: string): boolean {
   return /[A-Za-z]/.test(rest);
 }
 
+// 能打到英雄的怪物，法杖不算。
+const MOB_IDS = [...SUBJECTS.keys()].filter((id) => id.startsWith('actors.'));
+
 function makeMob(id: string): Mob {
   const cl: unknown = classOfId(id);
   const made: unknown = typeof cl === 'function' ? Reflect.construct(cl, []) : null;
@@ -62,10 +65,10 @@ function ofType<T>(type: abstract new (...args: never[]) => T, prefix: string): 
 
 test('怪物的名字、说明、格挡说法和状态里没有漏迁的文字', () => {
   const seen: string[] = [];
-  for (const id of MOB_NAMES.keys()) {
+  for (const id of MOB_IDS) {
     const mob = makeMob(id);
     seen.push(mob.name, mob.description(), mob.defenseVerb(), mob.state.status());
-    seen.push(MOB_NAMES.get(id)?.() ?? '');
+    seen.push(SUBJECTS.get(id)?.() ?? '');
   }
   expect([...new Set(seen.filter(leaked))]).toEqual([]);
 });
@@ -101,7 +104,7 @@ test('状态、气体、植物、种子、职业里没有漏迁的文字', () =>
 test('打斗、上状态、任务角色说话里没有漏迁的文字', () => {
   const seen: string[] = [];
   const { hero } = scene;
-  for (const id of MOB_NAMES.keys()) {
+  for (const id of MOB_IDS) {
     const mob = makeMob(id);
     putMob(mob, scene.center + 1);
     if (id.includes('npcs')) {

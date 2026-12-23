@@ -4,13 +4,13 @@
 // 对应 [Bestiary.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Bestiary.java#isBoss)。
 
 import { t } from '@logic/actors/i18n';
+import { killedByBoss, killedByMob } from '@logic/result-cause';
 import type { CharSprite, SpriteOwner } from '@logic/actors/CharSprite';
 import type { Hero } from '@logic/actors/hero/Hero';
 import type { Mob } from '@logic/actors/mobs/Mob';
 import type { Bundle } from '@logic/Bundlable';
 import type { CharState, Tone } from '@logic/GameEvent';
 import { Assets } from '@content/Assets';
-import { ResultDescriptions } from '@content/ResultDescriptions';
 import { Actor } from '@logic/actors/Actor';
 import { Buff } from '@logic/actors/buffs/Buff';
 import { HeroSubClass } from '@logic/actors/hero/HeroSubClass';
@@ -23,7 +23,6 @@ import { Terrain } from '@logic/levels/Terrain';
 import { notify, Random } from '@logic/outside';
 import { at, present } from '@shared/at';
 import { GameMath } from '@shared/GameMath';
-import { Utils } from '@shared/Utils';
 
 const POS = 'pos';
 const TAG_HP = 'HP';
@@ -208,9 +207,7 @@ export abstract class Char extends Actor implements SpriteOwner {
       GLog.i(t('Char.defeat', { attacker: this.name, defender: enemy.name }));
     } else if (Dungeon.hero.killerGlyph === null) {
       Dungeon.fail(
-        this.isBoss()
-          ? Utils.format(ResultDescriptions.BOSS, this.name, Dungeon.depth)
-          : Utils.format(ResultDescriptions.MOB, Utils.indefinite(this.name), Dungeon.depth),
+        this.isBoss() ? killedByBoss(this, Dungeon.depth) : killedByMob(this, Dungeon.depth),
       );
       GLog.n(t('Char.kill', { name: this.name }));
     }

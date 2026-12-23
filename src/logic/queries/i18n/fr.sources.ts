@@ -1,0 +1,17 @@
+// 每条法语出自哪个仓库的哪一条，测试按它逐条核对。新写的。
+
+import type { TranslationSources } from '@shared/i18n';
+import type { en } from './en';
+
+// 每条取自哪个仓库的哪一条；第三项是取用时去掉的后缀。own 是没照抄的原因。
+export default {
+  'describeCell.unknown': ['shattered', 'scenes.gamescene.dont_know'],
+  'describeCell.nothing': ['remixed', 'WndInfoCell_Nothing'],
+  'describeCell.chest': ['shattered', 'items.heap.chest'],
+  'describeCell.lockedChest': ['shattered', 'items.heap.locked_chest'],
+  'describeCell.tomb': ['shattered', 'items.heap.tomb'],
+  'describeCell.skeleton': ['shattered', 'items.heap.skeleton'],
+  'describeCell.wontKnow': ['shattered', 'items.heap.chest_desc'],
+  'describeCell.owner': ['shattered', 'items.heap.tomb_desc'],
+  'describeCell.remains': ['shattered', 'items.heap.remains_desc'],
+} satisfies TranslationSources<typeof en>;

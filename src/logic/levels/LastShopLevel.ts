@@ -1,6 +1,7 @@
 // 对应 [LastShopLevel.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/LastShopLevel.java#LastShopLevel,L35-L38,tilesTex,waterTex,build,decorate,createMobs,respawner,createItems,randomRespawnCell,tileName,tileDesc,water,grass)。
 // addVisuals 归画面。build 里选入口和出口的循环抽成了 chooseShopEnds 和 pickRoom。
 
+import { t } from '@logic/levels/i18n';
 import type { Actor } from '@logic/actors/Actor';
 import type { Room } from '@logic/levels/Room';
 import { Assets } from '@content/Assets';
@@ -176,9 +177,9 @@ export class LastShopLevel extends RegularLevel {
   override tileName(tile: number): string {
     switch (tile) {
       case Terrain.WATER:
-        return 'Suspiciously colored water';
+        return t('LastShopLevel.waterName');
       case Terrain.HIGH_GRASS:
-        return 'High blooming flowers';
+        return t('LastShopLevel.highGrassName');
       default:
         return super.tileName(tile);
     }
@@ -187,14 +188,14 @@ export class LastShopLevel extends RegularLevel {
   override tileDesc(tile: number): string {
     switch (tile) {
       case Terrain.ENTRANCE:
-        return 'A ramp leads up to the upper depth.';
+        return t('LastShopLevel.entranceDesc');
       case Terrain.EXIT:
-        return 'A ramp leads down to the Inferno.';
+        return t('LastShopLevel.exitDesc');
       case Terrain.WALL_DECO:
       case Terrain.EMPTY_DECO:
-        return 'Several tiles are missing here.';
+        return t('LastShopLevel.decoDesc');
       case Terrain.EMPTY_SP:
-        return 'Thick carpet covers the floor.';
+        return t('LastShopLevel.carpetDesc');
       default:
         return super.tileDesc(tile);
     }

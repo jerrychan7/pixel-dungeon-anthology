@@ -3,7 +3,7 @@
 // 对应 [IntroScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/IntroScene.java#create)。介绍只是一个故事窗口，在这一页上开。
 // 对应 [IntroScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/IntroScene.java#IntroScene)。
 
-import { INTRO_TEXT } from '@content/story-texts';
+import { introText } from '@content/story-texts';
 import type { HeroClass } from '@logic/actors/hero/HeroClass';
 import { GameQueries } from '@logic/GameQueries';
 import type { JSX } from '@solidjs/web';
@@ -23,7 +23,7 @@ export function openIntro(stack: Stack, start: () => void): void {
     onDismiss: start,
     content: () => (
       <WndStory
-        text={INTRO_TEXT}
+        text={introText()}
         onClose={() => {
           if (stack.close(key)) {
             start();

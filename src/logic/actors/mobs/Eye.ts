@@ -1,12 +1,12 @@
 // 对应 [Eye.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Eye.java#Eye,TXT_DEATHGAZE_KILLED,dr,hitCell,canAttack,attackSkill,attackDelay,doAttack,attack,description,RESISTANCES,resistances,IMMUNITIES,immunities)。
 
 import { t } from '@logic/actors/mobs/i18n';
+import { killedByMob } from '@logic/result-cause';
 import { Actor } from '@logic/actors/Actor';
 import { Light } from '@logic/actors/buffs/Light';
 import { Terror } from '@logic/actors/buffs/Terror';
 import { Char } from '@logic/actors/Char';
 import { Mob } from '@logic/actors/mobs/Mob';
-import { ResultDescriptions } from '@content/ResultDescriptions';
 import { classSet } from '@logic/classes';
 import { Dungeon } from '@logic/Dungeon';
 import { GLog } from '@logic/GLog';
@@ -17,7 +17,6 @@ import { Leech } from '@logic/items/weapon/enchantments/Leech';
 import { Ballistica } from '@logic/mechanics/Ballistica';
 import { notify, Random } from '@logic/outside';
 import { at } from '@shared/at';
-import { Utils } from '@shared/Utils';
 
 const RESISTANCES = classSet(() => [WandOfDisintegration, Death, Leech]);
 const IMMUNITIES = classSet(() => [Terror]);
@@ -112,9 +111,7 @@ export class Eye extends Mob {
         }
 
         if (!ch.isAlive() && ch === Dungeon.hero) {
-          Dungeon.fail(
-            Utils.format(ResultDescriptions.MOB, Utils.indefinite(this.name), Dungeon.depth),
-          );
+          Dungeon.fail(killedByMob(this, Dungeon.depth));
           GLog.n(t('Eye.deathgaze', { name: this.name }));
         }
       } else {

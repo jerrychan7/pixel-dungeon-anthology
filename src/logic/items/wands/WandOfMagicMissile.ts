@@ -1,10 +1,10 @@
 // 对应 [WandOfMagicMissile.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/WandOfMagicMissile.java#WandOfMagicMissile,AC_DISENCHANT,TXT_SELECT_WAND,TXT_DISENCHANTED,TIME_TO_DISENCHANT,disenchantEquipped,L52-L55,actions,onZap,execute,isKnown,setKnown,initialCharges,itemSelector,desc)。
 // 原版的字段 disenchantEquipped 只在提问前后用，这里是 execute 里的局部变量。
 
+import { killedByWand } from '@logic/result-cause';
 import type { Hero } from '@logic/actors/hero/Hero';
 import { Assets } from '@content/Assets';
 import { ItemSpriteSheet } from '@content/ItemSpriteSheet';
-import { ResultDescriptions } from '@content/ResultDescriptions';
 import { Badges } from '@logic/Badges';
 import { Dungeon } from '@logic/Dungeon';
 import { GLog } from '@logic/GLog';
@@ -15,7 +15,6 @@ import { ScrollOfUpgrade } from '@logic/items/scrolls/ScrollOfUpgrade';
 import { Wand } from '@logic/items/wands/Wand';
 import { notify, Random } from '@logic/outside';
 import { ask } from '@logic/questions';
-import { Utils } from '@shared/Utils';
 import { present } from '@shared/at';
 
 const TXT_SELECT_WAND = 'Select a wand to upgrade';
@@ -51,7 +50,7 @@ export class WandOfMagicMissile extends Wand {
       ch.sprite.splash(0x99ccff, Math.trunc(level / 2) + 2);
 
       if (ch === Item.curUser && !ch.isAlive()) {
-        Dungeon.fail(Utils.format(ResultDescriptions.WAND, this.nameValue, Dungeon.depth));
+        Dungeon.fail(killedByWand(this, Dungeon.depth));
         GLog.n('You killed yourself with your own Wand of Magic Missile...');
       }
     }

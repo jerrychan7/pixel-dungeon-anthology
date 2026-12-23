@@ -1,6 +1,7 @@
 // 对应 [PrisonLevel.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/PrisonLevel.java#PrisonLevel,L34-L37,tilesTex,waterTex,water,grass,assignRoomType,createMobs,decorate,tileName,tileDesc)。
 // 火把和 addVisuals 归画面。
 
+import { t } from '@logic/levels/i18n';
 import { Assets } from '@content/Assets';
 import { WandmakerQuest } from '@logic/actors/mobs/npcs/Wandmaker';
 import { LevelFeeling } from '@logic/levels/Level';
@@ -119,7 +120,7 @@ export class PrisonLevel extends RegularLevel {
   override tileName(tile: number): string {
     switch (tile) {
       case Terrain.WATER:
-        return 'Dark cold water.';
+        return t('PrisonLevel.waterName');
       default:
         return super.tileName(tile);
     }
@@ -128,9 +129,9 @@ export class PrisonLevel extends RegularLevel {
   override tileDesc(tile: number): string {
     switch (tile) {
       case Terrain.EMPTY_DECO:
-        return 'There are old blood stains on the floor.';
+        return t('PrisonLevel.emptyDecoDesc');
       case Terrain.BOOKSHELF:
-        return 'This is probably a vestige of a prison library. Might it burn?';
+        return t('PrisonLevel.bookshelfDesc');
       default:
         return super.tileDesc(tile);
     }
