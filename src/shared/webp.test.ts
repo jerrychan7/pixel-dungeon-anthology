@@ -1,4 +1,3 @@
-import sharp from 'sharp';
 import { expect, test } from 'vitest';
 import { decodeWebp } from './webp';
 
@@ -11,13 +10,24 @@ const KINDS: readonly [string, (x: number, y: number, random: number) => number[
   ['相关的通道', (x, y, r) => [(x * y) >> 3, ((x * y) >> 3) + 40 + (r & 3), x * y, 200 + (r & 7)]],
 ];
 
+// 装不上 sharp 的平台上跳过要编码的用例。
+const sharp = await import('sharp').then(
+  (module) => module.default,
+  () => null,
+);
+const missing = sharp === null;
+test.runIf(missing)('说明跳过了什么', () => {
+  console.log('跳过：sharp 载入不了，不测解码器解编出的图。');
+});
+
 async function encode(width: number, height: number, data: Uint8Array, effort: number) {
+  if (sharp === null) throw new Error('没有 sharp');
   return sharp(data, { raw: { width, height, channels: 4 } })
     .webp({ lossless: true, exact: true, effort })
     .toBuffer();
 }
 
-test('编出的图解回原来的像素', async () => {
+test.skipIf(missing)('编出的图解回原来的像素', async () => {
   let seed = 1;
   for (const [kind, color] of KINDS) {
     for (const [width, height, effort] of [
@@ -47,7 +57,7 @@ test('不是无损 WebP 时抛错', () => {
   expect(() => decodeWebp(Buffer.from('RIFF\0\0\0\0WEBPVP8 \0\0\0\0', 'latin1'))).toThrow('VP8L');
 });
 
-test('坏的码流抛错，不返回图，也不死循环', async () => {
+test.skipIf(missing)('坏的码流抛错，不返回图，也不死循环', async () => {
   // 噪声压不小，截断一定丢掉数据。
   let seed = 3;
   const data = new Uint8Array(64 * 64 * 4).map(() => {
@@ -69,7 +79,7 @@ test('坏的码流抛错，不返回图，也不死循环', async () => {
   }
 });
 
-test('随机改坏的字节要么抛错要么返回尺寸正确的图', async () => {
+test.skipIf(missing)('随机改坏的字节要么抛错要么返回尺寸正确的图', async () => {
   const data = new Uint8Array(40 * 30 * 4).map((_, i) => (i * 13) & 255);
   const good = Buffer.from(await encode(40, 30, data, 4));
   let seed = 7;

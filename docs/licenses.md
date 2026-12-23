@@ -74,7 +74,7 @@
 列出方法：`pnpm licenses list --prod` 是进产物的，`pnpm licenses list --dev` 是只在开发时用的。
 
 - 按 `--prod` 列出的有 `solid-js`、`@solidjs/web`、`@solidjs/signals`、`seroval`、`seroval-plugins`、`csstype`，都是 MIT；MIT 要求分发时带上版权声明和许可文本，打包时复制到 `licenses/npm/`。`csstype` 是 `@solidjs/web` 依赖的类型声明，编译后没有任何代码进产物，所以不带它的许可；其余几个不管打包时用到多少都带上。
-- 生成大图用的 `sharp`（Apache-2.0）带着 libvips 的预编译包（LGPL-3.0-or-later），只在开发和打包时运行，不进产物。
+- 生成大图用的 `sharp`（Apache-2.0，可选依赖）带着 libvips 的预编译包（LGPL-3.0-or-later）；装不上它的平台用系统装的 `cwebp`（libwebp，BSD-3-Clause）。两者都只在开发和打包时运行，不进产物。
 - 只在开发时用：大部分是 MIT，另有 Apache-2.0（TypeScript 等）、MPL-2.0（Vite 用的 `lightningcss`）、ISC、BSD-3-Clause、0BSD。它们的代码不进产物。
 - 加了进产物的依赖，要在 [licenses.plugin.ts](../scripts/licenses.plugin.ts) 里加上它的许可文件。
 
