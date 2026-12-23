@@ -31,6 +31,7 @@ test('每种怪物和任务角色的种类标识都有译名', () => {
   });
   expect(missing).toEqual([]);
   expect(lookName({ kind: 'RatSprite' })).toBe('啮齿小鼠');
+  expect(lookName({ kind: 'SheepSprite' })).toBe('绵羊');
 });
 
 test('选职业页用的职业名跟着语言走', () => {

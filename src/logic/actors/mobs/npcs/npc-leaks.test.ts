@@ -190,13 +190,7 @@ test.each([false, true])('小恶魔：任务种类 %s 的交代、催促、奖�
   read();
   give(new DwarfToken()).setQuantity(8);
   imp.interact();
-  // 奖励窗口的标题是任务物品的名字，物品的文字不在 actors 下，这里不查。
-  const offer = lastQuestion(scene);
-  if (offer.kind !== 'dialog') {
-    throw new Error('没有奖励窗口。');
-  }
-  seen.push(offer.text, ...offer.options.map((option) => option.label));
-  answerQuestion(offer.id, { option: 0 });
+  read({ option: 0 });
   check();
 });
 

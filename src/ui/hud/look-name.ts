@@ -3,6 +3,7 @@
 import type { CharLook } from '@logic/GameEvent';
 import { t as mobText } from '@logic/actors/mobs/i18n';
 import { t as npcText } from '@logic/actors/mobs/npcs/i18n';
+import { t as wandText } from '@logic/items/wands/i18n';
 
 // 几个首领回到浅层时叫另一个名字，种类标识相同，这里给的是本来的名字。
 const NAMES: Readonly<Record<string, () => string>> = {
@@ -26,6 +27,7 @@ const NAMES: Readonly<Record<string, () => string>> = {
   MonkSprite: () => mobText('Monk.name'),
   PiranhaSprite: () => mobText('Piranha.name'),
   RatSprite: () => mobText('Rat.name'),
+  SheepSprite: () => wandText('WandOfFlock.sheep'),
   ScorpioSprite: () => mobText('Scorpio.name'),
   SeniorSprite: () => mobText('Senior.name'),
   ShamanSprite: () => mobText('Shaman.name'),
