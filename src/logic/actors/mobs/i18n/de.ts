@@ -91,7 +91,7 @@ export default {
     desc: 'Über den Schleim ist wenig bekannt. Gut möglich, dass er nicht einmal ein Lebewesen ist, sondern eher eine Anhäufung von Stoffen aus der Kanalisation, die Ansätze eines freien Willens entwickelt hat.',
     spawnName: 'Schleimbrut',
     pumping: 'Der Schleim bläht sich auf!',
-    glurp: 'glupp.... glupp...',
+    glurp: 'glupp... glupp...',
     glurpGlurp: 'GLUCK-GLUCK!',
   },
   King: {

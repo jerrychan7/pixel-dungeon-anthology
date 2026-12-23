@@ -142,7 +142,11 @@ export default {
     own: '自译，未经母语者审校',
   },
   'Goo.pumping': ['shattered', 'actors.mobs.goo.pumpup'],
-  'Goo.glurp': ['shattered', 'actors.mobs.goo.defeated'],
+  'Goo.glurp': {
+    from: ['shattered', 'actors.mobs.goo.defeated'],
+    edits: [['glupp....', 'glupp...']],
+    reason: '多出一个句点',
+  },
   'Goo.glurpGlurp': {
     own: '自译，未经母语者审校',
   },
