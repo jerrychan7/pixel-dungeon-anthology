@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { build, createServer, type ViteDevServer } from 'vite';
 import { afterAll, beforeAll, expect, test, vi } from 'vitest';
-import { generatedAssets } from './generated-assets.plugin.ts';
+import { generatedAssets, hashedPaths } from './generated-assets.plugin.ts';
 import type { AssetGenerator } from './lib/generated-assets/cache.ts';
 
 let root: string;
@@ -111,4 +111,34 @@ test('打包时产物写进输出目录；源文件没变时用磁盘缓存', as
   await expect(pack()).resolves.toBe('packed');
 
   expect(generate).toHaveBeenCalledOnce();
+});
+
+test('要带哈希的产物：清单、打包的文件名、开发服务器认的地址一致', async () => {
+  await writeFile(source, 'hashed');
+  const hashed: AssetGenerator = { ...generator, hashed: () => ['original-assets/out.json'] };
+  const urls = hashedPaths([hashed]);
+  const name = urls['original-assets/out.json'] ?? '';
+  expect(name).toMatch(/^original-assets\/out\.[0-9a-f]{10}\.json$/);
+
+  const outDir = await mkdtemp(join(root, 'dist-'));
+  await writeFile(
+    join(root, 'main.js'),
+    "import urls from 'virtual:asset-urls';\nglobalThis.urls = urls;\n",
+  );
+  await writeFile(join(root, 'page.html'), '<script type="module" src="./main.js"></script>');
+  await build({
+    configFile: false,
+    root,
+    logLevel: 'silent',
+    plugins: [generatedAssets([hashed])],
+    build: { outDir, emptyOutDir: true, rolldownOptions: { input: join(root, 'page.html') } },
+  });
+  await expect(readFile(join(outDir, name), 'utf8')).resolves.toBe('hashed');
+  const [script = ''] = (await readdir(join(outDir, 'assets'))).filter((f) => f.endsWith('.js'));
+  await expect(readFile(join(outDir, 'assets', script), 'utf8')).resolves.toContain(name);
+
+  // 内容变了哈希就变；开发服务器不看哈希的值。
+  await writeFile(source, 'changed');
+  expect(hashedPaths([hashed])).not.toEqual(urls);
+  await expect((await get(name)).text()).resolves.toBe('changed');
 });

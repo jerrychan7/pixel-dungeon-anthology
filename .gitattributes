@@ -1,0 +1,4 @@
+# 打包时用到的二进制源素材。
+*.png binary
+*.mp3 binary
+*.woff2 binary

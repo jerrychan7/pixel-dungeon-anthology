@@ -17,6 +17,7 @@ import { appSettings as settings } from './app-settings';
 import { ASSET_PATH } from './asset-path';
 import { BottomNotices } from './BottomNotices';
 import { imageNames } from './image-names';
+import { deployUrl } from './deploy-url';
 import { createLanguageFailure } from './language-failure';
 import { languageReady, setSaveFlush } from './language-session';
 import { loadInterfaceFonts } from './load-interface-fonts';
@@ -38,7 +39,7 @@ import { createStartup, failed, type StartupState } from './startup';
 import { provideAssets } from './widgets/assets';
 import { installChrome } from './widgets/chrome';
 
-const assetUrlOf = (name: string) => `${import.meta.env.BASE_URL}${ASSET_PATH}${name}`;
+const assetUrlOf = (name: string) => deployUrl(`${ASSET_PATH}${name}`);
 // 图片从一张大图里裁出来，界面画图用裁出的图的内存地址。
 const atlas = new AtlasImages(assetUrlOf, browserAtlas);
 provideAssets((name) => atlas.url(name));
@@ -55,7 +56,7 @@ function loadFonts(): Promise<void> {
         // 字体晚到时文字重新排版，让按窗口大小调整的地方都再走一遍。
         window.dispatchEvent(new Event('resize'));
       },
-      { urlOf: (file) => `${import.meta.env.BASE_URL}${file}`, code },
+      { urlOf: deployUrl, code },
     ),
   );
 }

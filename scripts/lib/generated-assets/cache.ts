@@ -13,13 +13,19 @@ import {
   statSync,
   writeFileSync,
 } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { dirname, join, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 export interface AssetGenerator {
   /** 缓存的子目录名。只用字母、数字和连字符。 */
   readonly name: string;
   /** 这个部署路径归不归它生成。路径相对部署的根，例如 `original-assets/atlas.json`。 */
   readonly owns: (path: string) => boolean;
+  /**
+   * 产物里哪些部署路径的网址要带内容哈希，见 [generated-assets.plugin.ts](/scripts/generated-assets.plugin.ts)。
+   * 不用生成就能列出来。
+   */
+  readonly hashed?: () => readonly string[];
   /** 决定产物的全部文件的绝对路径：源素材和生成它的代码。有一个变了就重新生成。 */
   readonly inputs: () => readonly string[];
   /** 文件以外还影响产物的东西，例如编码库的版本号。 */
@@ -35,11 +41,14 @@ export type Outputs = ReadonlyMap<string, Buffer>;
 /** 缓存里记录有哪些产物的文件。最后写它，有它才算写完整了。 */
 const INDEX = 'index.json';
 
-function contentKey({ inputs, salt = '' }: AssetGenerator): string {
+const ROOT = fileURLToPath(new URL('../../..', import.meta.url));
+
+/** 由 salt 和每个输入文件的内容算出，和项目放在机器上的哪个目录无关。 */
+export function contentKey({ inputs, salt = '' }: AssetGenerator): string {
   const hash = createHash('sha256').update(salt);
   for (const path of inputs().toSorted()) {
     const content = readFileSync(path);
-    hash.update(`\0${path}\0${content.length}\0`).update(content);
+    hash.update(`\0${relative(ROOT, path)}\0${content.length}\0`).update(content);
   }
   return hash.digest('hex').slice(0, 32);
 }
@@ -69,27 +78,38 @@ function readStored(directory: string): Outputs | null {
   }
 }
 
-/** 先写进临时目录再改名，读的一方看不到写了一半的缓存。旧的键删掉。 */
+/** 别的进程可能正在写它的临时目录，放了这么久还在的才是上次中断留下的。 */
+const ABANDONED_MS = 60 * 60 * 1000;
+
+/** 先写进临时目录再改名，读的一方看不到写了一半的缓存。旧的键和中断留下的临时目录删掉。 */
 function store(parent: string, key: string, outputs: Outputs): void {
   const temporary = join(parent, `.${randomUUID()}`);
-  for (const [path, content] of outputs) {
-    const file = join(temporary, 'files', path);
-    mkdirSync(dirname(file), { recursive: true });
-    writeFileSync(file, content);
-  }
-  mkdirSync(temporary, { recursive: true });
-  writeFileSync(join(temporary, INDEX), JSON.stringify([...outputs.keys()]));
-  rmSync(join(parent, key), { recursive: true, force: true });
   try {
-    renameSync(temporary, join(parent, key));
-  } catch {
-    // 另一个进程刚写好了同一个键。
-    rmSync(temporary, { recursive: true, force: true });
-  }
-  for (const old of readdirSync(parent)) {
-    if (old !== key && !old.startsWith('.')) {
-      rmSync(join(parent, old), { recursive: true, force: true });
+    mkdirSync(temporary, { recursive: true });
+    for (const [path, content] of outputs) {
+      const file = join(temporary, 'files', path);
+      mkdirSync(dirname(file), { recursive: true });
+      writeFileSync(file, content);
     }
+    writeFileSync(join(temporary, INDEX), JSON.stringify([...outputs.keys()]));
+    rmSync(join(parent, key), { recursive: true, force: true });
+    try {
+      renameSync(temporary, join(parent, key));
+    } catch (error) {
+      // 另一个进程刚写好了同一个键时改名失败是正常的。
+      if (readStored(join(parent, key)) === null) {
+        throw error;
+      }
+    }
+    for (const name of readdirSync(parent)) {
+      const path = join(parent, name);
+      const inUse = name.startsWith('.') && Date.now() - statSync(path).mtimeMs < ABANDONED_MS;
+      if (name !== key && !inUse) {
+        rmSync(path, { recursive: true, force: true });
+      }
+    }
+  } finally {
+    rmSync(temporary, { recursive: true, force: true });
   }
 }
 
@@ -104,7 +124,14 @@ async function load(generator: AssetGenerator, directory: string): Promise<Outpu
     return stored;
   }
   const outputs = await generator.generate();
-  store(parent, key, outputs);
+  // 生成途中源文件又改了的话，这份结果对应哪个内容说不清，不记。
+  if (contentKey(generator) === key) {
+    try {
+      store(parent, key, outputs);
+    } catch (error) {
+      console.warn(`生成缓存写不进 ${parent}，下次重新生成。`, error);
+    }
+  }
   return outputs;
 }
 

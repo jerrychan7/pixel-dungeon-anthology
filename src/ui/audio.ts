@@ -15,11 +15,12 @@ import { WebAudioOutput } from '@platform/web-audio';
 import { renderRandom } from '@render/render-random';
 import { setSoundPlayer } from '@render/sound';
 import { ASSET_PATH } from './asset-path';
+import { deployUrl } from './deploy-url';
 
 const output = new WebAudioOutput({
   createContext: () => new AudioContext(),
   fetchFile: async (name) => {
-    const response = await fetch(`${import.meta.env.BASE_URL}${ASSET_PATH}${name}`);
+    const response = await fetch(deployUrl(`${ASSET_PATH}${name}`));
     if (!response.ok) {
       throw new Error(`取不到 ${name}：${response.status}`);
     }

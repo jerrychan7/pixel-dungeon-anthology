@@ -7,7 +7,7 @@ import { generatedAssets } from './scripts/generated-assets.plugin.ts';
 import { atlas } from './scripts/lib/generated-assets/atlas.ts';
 import { copiedFiles, uiFonts } from './scripts/lib/generated-assets/original.ts';
 import { publishLicenses } from './scripts/licenses.plugin.ts';
-import { PIXEL_LANGUAGES, pixelFontGenerator } from './scripts/lib/pixel-font/generator.ts';
+import { PIXEL_LANGUAGES, pixelFontGenerators } from './scripts/lib/pixel-font/generator.ts';
 
 export default defineConfig({
   // 界面用 Solid 2 写，代码里嵌的页面结构由这个插件在构建时转换。
@@ -22,7 +22,7 @@ export default defineConfig({
       atlas(),
       uiFonts(),
       copiedFiles('sounds', '.mp3'),
-      ...PIXEL_LANGUAGES.map((language) => pixelFontGenerator(language)),
+      ...PIXEL_LANGUAGES.flatMap((language) => pixelFontGenerators(language)),
     ]),
   ],
   resolve: {

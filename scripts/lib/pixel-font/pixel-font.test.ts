@@ -8,8 +8,8 @@ import { pixelLanguage } from '../../../src/shared/pixel-font.ts';
 import { buildPixelFont } from './build.ts';
 import { baseChars, charsOf } from './charset.ts';
 import { readCmap, type SourceFont, woff2Tables } from './source.ts';
-import { PIXEL_LANGUAGES, pixelFontGenerator, plannedSubsets } from './generator.ts';
-import { missingProblems } from './subsets.ts';
+import { PIXEL_LANGUAGES, pixelFontGenerators, plannedSubsets } from './generator.ts';
+import { buildSubset, missingProblems } from './subsets.ts';
 import { vendorFont } from './vendor.ts';
 
 const root = fileURLToPath(new URL('../../..', import.meta.url));
@@ -49,14 +49,26 @@ test('latin 变体读 zh_hans 的文件，只换掉记下来的标点', () => {
   expect(hans.glyph(code('’')).advance).not.toBe(5);
 });
 
-test('生成器认自己语言的文件名，译文文件和源字体都算进输入', () => {
-  const ja = present(pixelLanguage('ja'), 'ja');
-  const generator = pixelFontGenerator(ja);
-  expect(generator.owns('fonts/ja-10.woff2')).toBe(true);
-  expect(['fonts/ko-10.woff2', 'fonts/ja-11.woff2'].some(generator.owns)).toBe(false);
-  const inputs = generator.inputs().map((file) => file.replaceAll('\\', '/'));
+test('每个字号一个生成器，只认自己的文件名，译文文件和要用的源字体都算进输入', () => {
+  const generators = pixelFontGenerators(present(pixelLanguage('ja'), 'ja'));
+  const names = ['fonts/ja-8.woff2', 'fonts/ja-10.woff2', 'fonts/ja-12.woff2'];
+  expect(generators.map((one) => names.filter(one.owns))).toEqual(names.map((name) => [name]));
+  expect(generators.flatMap((one) => one.hashed?.() ?? [])).toEqual(names);
+
+  const inputs = present(generators[1], '10 像素')
+    .inputs()
+    .map((file) => file.replaceAll('\\', '/'));
   expect(inputs.filter((file) => file.endsWith('/i18n/ja.ts')).length).toBeGreaterThan(0);
-  expect(inputs.filter((file) => file.endsWith('-ja.otf.woff2'))).toHaveLength(3);
+  // 10 像素缺字时借 12 像素的。
+  expect(inputs.filter((file) => file.endsWith('-ja.otf.woff2'))).toHaveLength(2);
+});
+
+test('工作线程里切出的字体和直接切的字节相同', async () => {
+  const korean = present(pixelLanguage('ko'), 'ko');
+  const [subset] = await plannedSubsets(korean);
+  const outputs = await present(pixelFontGenerators(korean)[0], '8 像素').generate();
+
+  expect(outputs.get('fonts/ko-8.woff2')).toEqual(buildSubset(root, present(subset, '子集')));
 });
 
 test('缺字时生成器抛错，报出缺哪些字', async () => {

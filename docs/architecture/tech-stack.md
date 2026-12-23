@@ -20,7 +20,11 @@
 
 每一种产物由一个生成器给出，接口是 [AssetGenerator](/scripts/lib/generated-assets/cache.ts#AssetGenerator)：归它的部署路径、决定产物的全部文件、生成函数。[generated-assets.plugin.ts](/scripts/generated-assets.plugin.ts) 把生成器接到 vite 上：开发服务器第一次收到请求时生成，打包时写进 `dist/`。新增一种产物，写一个生成器，在 `vite.config.ts` 里登记。
 
-生成结果记在 `node_modules/.cache/generated-assets/<名字>/`，键是生成器的 `salt` 和 `inputs` 里每个文件内容的 sha256。源素材和生成代码都没变时直接读缓存。`inputs` 要写全：生成代码漏写了，改代码以后拿到的还是旧产物。
+生成结果记在 `node_modules/.cache/generated-assets/<名字>/`，键是生成器的 `salt` 和 `inputs` 里每个文件内容的 sha256。源素材和生成代码都没变时直接读缓存。`inputs` 里的代码不手写清单，用 [codeFiles](/scripts/lib/generated-assets/code-files.ts#codeFiles) 沿 import 找；不经 import 引用的文件（例如工作线程的入口）要单独写上。生成途中源文件又改了，结果不记；缓存目录写不进时警告后照常继续。
+
+### 网址里的内容哈希
+
+重新部署以后浏览器不能拿旧缓存来用，所以生成器在 `hashed` 里列出的产物，网址带内容哈希，例如 `fonts/ja-10.d0d8b332cb.woff2`、`original-assets/atlas.f4d7d756b6.json`。大图的文件名由它自己带哈希。页面用 [deployUrl](/src/ui/deploy-url.ts#deployUrl) 把部署路径换成网址，清单是插件给的 `virtual:asset-urls`。哈希由生成器的输入算出，不用先生成；开发服务器忽略请求里的哈希，总是给现在的内容。声音文件现在不带哈希。
 
 ### 图片拼成的大图
 
@@ -28,7 +32,7 @@
 
 编码用开发依赖 `sharp`：它带预编译的 libvips 和 libwebp，机器上不用装 `cwebp`，也没有安装脚本。`lossless`、`exact`（保留透明像素的颜色）、`effort: 4`、`quality: 100`，编出的文件和 `cwebp -z 9` 逐字节相同，编完解回来逐像素核对。另一个看过的选择是纯 WASM 的 `@jsquash/webp`（Apache-2.0，解包约 0.9 MB，2025-08 之后没有发布）：它要另外下载，在 Node 里要自己载入 wasm，没有实际试。
 
-打包比原来多花的时间（Apple M2）：大图第一次约 3 秒，五个界面字体约 1 秒；缓存还在时两者都只要读文件。
+打包时间（Apple M2，2026-12-24）：没有缓存时约 8 秒（原来约 1.4 秒），缓存还在时约 1.8 秒。多数时间花在像素字体上，各个字体在工作线程里同时切。
 
 ### 页面怎样从大图切图
 
@@ -108,7 +112,7 @@
 
 ### 字体文件
 
-版本库里放的是缝合像素字体的源文件，在 `assets/fusion-pixel/`，版本和校验值见[许可记录](../licenses.md#缝合像素字体)。页面取的 `fonts/语言-字号.woff2` 不进版本库，按现在的词条从源文件切出来，走和别的生成产物同一套接口和缓存：打包时写进产物，开发服务器收到请求时生成。每种语言一个生成器（[generator.ts](/scripts/lib/pixel-font/generator.ts)），改了哪种语言的译文只重新生成哪种。启动时页面只取当前语言的那几个。
+版本库里放的是缝合像素字体的源文件，在 `assets/fusion-pixel/`，版本和校验值见[许可记录](../licenses.md#缝合像素字体)。页面取的 `fonts/语言-字号.woff2` 不进版本库，按现在的词条从源文件切出来，走和别的生成产物同一套接口和缓存：打包时写进产物，开发服务器收到请求时生成。每种语言的每个字号一个生成器（[generator.ts](/scripts/lib/pixel-font/generator.ts)），改了哪种语言的译文只重新生成哪种；一个字体要算一秒多，在工作线程里切，开发服务器这期间照常响应。启动时页面只取当前语言的那几个。
 
 源文件只放 `zh_hans`、`zh_hant`、`ja`、`ko` 四种变体：字母文字用的 `latin` 变体只有几个标点和 `zh_hans` 不一样，[vendor.ts](/scripts/lib/pixel-font/vendor.ts) 读 `zh_hans` 再换掉它们。
 

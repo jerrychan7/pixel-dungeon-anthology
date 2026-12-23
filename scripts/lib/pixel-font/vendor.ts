@@ -1,6 +1,6 @@
 // 读版本库里的缝合像素字体源文件（assets/fusion-pixel/，发布包里的原样文件）。新写的。
 
-import { readFileSync } from 'node:fs';
+import { readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import type { PixelLanguage, PixelSize } from '../../../src/shared/pixel-font.ts';
 import { LATIN_PUNCTUATION, type PackedGlyph } from './latin-punctuation.ts';
@@ -39,13 +39,15 @@ function asLatin(font: SourceFont, size: PixelSize): SourceFont {
 
 const opened = new Map<string, SourceFont>();
 
-/** root 是项目根目录。同一个文件只解一次。 */
+/** root 是项目根目录。同一个文件只解一次；开发中换了源字体会重新读。 */
 export function vendorFont(root: string, variant: Variant, size: PixelSize): SourceFont {
   const file = join(root, sourceFile(variant, size));
-  let font = opened.get(file);
+  const { size: length, mtimeMs } = statSync(file);
+  const key = `${file}\0${length}\0${mtimeMs}`;
+  let font = opened.get(key);
   if (font === undefined) {
     font = openSourceFont(readFileSync(file), size);
-    opened.set(file, font);
+    opened.set(key, font);
   }
   return variant === 'latin' ? asLatin(font, size) : font;
 }

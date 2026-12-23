@@ -4,7 +4,11 @@
 
 import { join } from 'node:path';
 import { createAssetCache } from './lib/generated-assets/cache.ts';
-import { PIXEL_LANGUAGES, pixelFontGenerator, plannedSubsets } from './lib/pixel-font/generator.ts';
+import {
+  PIXEL_LANGUAGES,
+  pixelFontGenerators,
+  plannedSubsets,
+} from './lib/pixel-font/generator.ts';
 
 const outputs = createAssetCache(join(process.cwd(), 'node_modules/.cache/generated-assets'));
 let total = 0;
@@ -14,10 +18,11 @@ for (const language of PIXEL_LANGUAGES) {
   if (subsets.length === 0) continue;
   // 有缺字时生成器抛错，只报缺哪些。
   const complete = subsets.every((subset) => subset.missing.length === 0);
-  const fonts = complete ? await outputs(pixelFontGenerator(language)) : null;
+  const built = complete ? await Promise.all(pixelFontGenerators(language).map(outputs)) : [];
+  const fonts = new Map(built.flatMap((one) => [...one]));
   failed ||= !complete;
   for (const { file, used, borrowed, missing } of subsets) {
-    const length = fonts?.get(file)?.length;
+    const length = fonts.get(file)?.length;
     total += length ?? 0;
     console.log(
       `${file}  ${length === undefined ? '没有生成' : `${length} 字节`}，词条用字 ${used} 个`,

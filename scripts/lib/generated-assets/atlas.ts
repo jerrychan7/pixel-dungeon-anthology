@@ -12,16 +12,15 @@ import { ATLAS_IMAGE, ATLAS_MANIFEST, type AtlasManifest } from '../../../src/sh
 import type { RawImage } from '../../../src/shared/encode-png.ts';
 import { ASSET_PATH } from '../../../src/ui/asset-path.ts';
 import type { AssetGenerator } from './cache.ts';
+import { codeFiles } from './code-files.ts';
 import { ORIGINAL_ASSETS, sourceFiles } from './original.ts';
 import { packImages } from './pack.ts';
 
-// 改了这些文件里任何一个，大图都要重新生成。sharp 的 package.json 在里面，换版本时也重新生成。
+// 改了这个文件或它引用的任何文件，大图都要重新生成。sharp 的 package.json 也算，换版本时重新生成。
 const CODE = [
-  './atlas.ts',
-  './pack.ts',
-  '../../../src/shared/atlas.ts',
-  '../../../node_modules/sharp/package.json',
-].map((path) => fileURLToPath(new URL(path, import.meta.url)));
+  ...codeFiles(fileURLToPath(new URL('./atlas.ts', import.meta.url))),
+  fileURLToPath(new URL('../../../node_modules/sharp/package.json', import.meta.url)),
+];
 
 const sha256 = (data: Uint8Array): string => createHash('sha256').update(data).digest('hex');
 
@@ -61,6 +60,7 @@ export function atlas(directory = ORIGINAL_ASSETS): AssetGenerator {
   const manifestPath = `${ASSET_PATH}${ATLAS_MANIFEST}`;
   return {
     name: 'atlas',
+    hashed: () => [manifestPath],
     owns: (path) =>
       path === manifestPath ||
       (path.startsWith(ASSET_PATH) && ATLAS_IMAGE.test(path.slice(ASSET_PATH.length))),

@@ -33,31 +33,39 @@ export function sizesFor({ sizes }: PixelLanguage, size: PixelSize): PixelSize[]
 const sourcesOf = (root: string, language: PixelLanguage, size: PixelSize) =>
   sizesFor(language, size).map((s) => vendorFont(root, language.variant, s));
 
-/** root 是项目根目录；texts 是这种语言的全部词条。每个字号一项。 */
+/** root 是项目根目录；texts 是这种语言的全部词条。 */
+export function planSubset(
+  root: string,
+  language: PixelLanguage,
+  size: PixelSize,
+  texts: readonly string[],
+): Subset {
+  const used = charsOf(texts);
+  const { always, ifPresent } = baseChars(language);
+  const sources = sourcesOf(root, language, size);
+  const main = present(sources[0], '源字体');
+  const has = (font: typeof main, char: string): boolean => font.has(char.codePointAt(0) ?? 0);
+  const chars = new Set([...always, ...ifPresent.filter((c) => has(main, c)), ...used]);
+  const absent = [...chars].filter((c) => !has(main, c));
+  const missing = absent.filter((c) => !sources.some((font) => has(font, c)));
+  return {
+    language,
+    size,
+    file: pixelFontFile(language, size),
+    chars,
+    used: used.size,
+    borrowed: absent.filter((c) => !missing.includes(c)),
+    missing,
+  };
+}
+
+/** 每个字号一项。 */
 export function planSubsets(
   root: string,
   language: PixelLanguage,
   texts: readonly string[],
 ): Subset[] {
-  const used = charsOf(texts);
-  const { always, ifPresent } = baseChars(language);
-  return language.sizes.map((size) => {
-    const sources = sourcesOf(root, language, size);
-    const main = present(sources[0], '源字体');
-    const has = (font: typeof main, char: string): boolean => font.has(char.codePointAt(0) ?? 0);
-    const chars = new Set([...always, ...ifPresent.filter((c) => has(main, c)), ...used]);
-    const absent = [...chars].filter((c) => !has(main, c));
-    const missing = absent.filter((c) => !sources.some((font) => has(font, c)));
-    return {
-      language,
-      size,
-      file: pixelFontFile(language, size),
-      chars,
-      used: used.size,
-      borrowed: absent.filter((c) => !missing.includes(c)),
-      missing,
-    };
-  });
+  return language.sizes.map((size) => planSubset(root, language, size, texts));
 }
 
 export function buildSubset(root: string, { language, size, chars }: Subset): Buffer {
