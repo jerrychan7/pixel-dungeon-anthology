@@ -94,6 +94,14 @@ export function writeDraft(draft: Draft, dir: string, lines: readonly Line[]): s
   return `${where}：写了 ${lines.length} 条`;
 }
 
+/**
+ * 写到 out 时能不能覆盖已经有的文件。只有专放草稿的目录可以；out 本身是一个项目的根目录
+ * （不论是不是正在读的这一个，别的检出也算）时不可以，免得用只含缺键的草稿盖掉人工改过的译文。
+ */
+export function mayOverwrite(out: string): boolean {
+  return !existsSync(join(out, 'src', 'shared', 'languages.ts'));
+}
+
 /** 目录里现在缺这个键。 */
 export function lacks(table: unknown, key: string): boolean {
   return textAt(table, key) === undefined;

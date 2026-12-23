@@ -1,9 +1,9 @@
-import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, writeFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, describe, expect, test } from 'vitest';
 import { translationProblems } from '../i18n/translations.ts';
-import { lacks, writeDraft } from './draft.ts';
+import { lacks, mayOverwrite, writeDraft } from './draft.ts';
 import { flagsOf } from './flags.ts';
 import { rejected, terms } from './load.ts';
 import {
@@ -185,6 +185,38 @@ test('机器能查出的译文问题', () => {
   expect(flagsOf('zh-Hans', 'You die', '你死了')).toEqual([]);
 });
 
+test('数字按整个数比', () => {
+  const wrong = '数字和英文对不上';
+  expect(flagsOf('de', 'Heals 10 HP', 'Heilt 100 HP')).toContain(wrong);
+  expect(flagsOf('de', 'Costs 25 gold', 'Kostet 125 Gold')).toContain(wrong);
+  expect(flagsOf('de', 'Level 6 reached', 'Stufe 6 und 12 erreicht')).toContain(wrong);
+  // 千分位和小数逗号写法不同的仍是同一个数。
+  expect(flagsOf('de', 'Costs 1000 gold', 'Kostet 1.000 Gold')).toEqual([]);
+  expect(flagsOf('fr', 'Costs 1,000 gold', "Coûte 1 000 pièces d'or")).toEqual([]);
+  expect(flagsOf('de', 'Takes 1.5 turns', 'Dauert 1,5 Runden')).toEqual([]);
+});
+
+test('反斜杠、四个句点、别的字母表', () => {
+  expect(flagsOf('it', 'All rings identified', 'Tutti identificati\\')).toContain('多出反斜杠');
+  expect(flagsOf('it', 'Wait...', 'Aspetta....')).toContain('连着四个句点');
+  expect(flagsOf('vi', 'A ring', 'Một chiếc nhẫn خ')).toContain('混有阿拉伯字母');
+  expect(flagsOf('uk', 'A ring', 'Кольцо эльфа')).toContain('混有俄语字母');
+  expect(flagsOf('be', 'A ring', 'Кольцо защиты')).toContain('混有俄语字母');
+  expect(flagsOf('el', 'A small ring', 'Ένα small δαχτυλίδι')).toContain('混有拉丁字母词');
+  expect(flagsOf('uk', 'Welcome to Pixel Dungeon', 'Вітаємо в Pixel Dungeon')).toEqual([]);
+});
+
+test('记成全部语言的不能用条目对每种语言都生效', () => {
+  const lists = [[entry('remixed', 'A_Info', 'An ankh.', '護符')]];
+  const rejectedEverywhere = [{ repo: 'remixed', key: 'A_Info', lang: '*', reason: '另一样东西' }];
+  const found = run('Ankh.info', 'An ankh.', lists, {
+    code: 'ja',
+    rejected: rejectedEverywhere,
+    terms: [],
+  });
+  expect(found.status).not.toBe('auto');
+});
+
 test('译名表里的专名换进句子，已经是定下来的写法时不换', () => {
   const list = [{ en: 'ankh', adopted: '重生十字架', others: ['十字架'] }];
   expect(applyTerms('An ankh.', '一个十字架。', list)).toEqual({
@@ -261,6 +293,25 @@ test('写草稿：嵌套成对象，已经有的文件一个字不动', () => {
   expect(readFileSync(file, 'utf8')).toBe(first);
   expect(lacks({ Ring: { name: 'a' } }, 'Ring.name')).toBe(false);
   expect(lacks({}, 'Ring.name')).toBe(true);
+});
+
+test('输出目录是一个项目的根目录时不覆盖人工改过的译文，是草稿目录时覆盖', () => {
+  const checkout = join(scratch, 'other-checkout');
+  const drafts = join(scratch, 'drafts');
+  for (const out of [checkout, drafts]) {
+    mkdirSync(join(out, 'src/a/i18n'), { recursive: true });
+    writeFileSync(join(out, 'src/a/i18n/it.ts'), '人工改过的');
+  }
+  mkdirSync(join(checkout, 'src/shared'), { recursive: true });
+  writeFileSync(join(checkout, 'src/shared/languages.ts'), '');
+  const lines = [{ key: 'Ring.name', text: 'anello', origin: {} }];
+  const write = (out: string): string => {
+    const draft = { root: scratch, out, code: 'it', name: 'Italiano', header: '// h' } as const;
+    writeDraft({ ...draft, overwrite: mayOverwrite(out) }, 'src/a/i18n', lines);
+    return readFileSync(join(out, 'src/a/i18n/it.ts'), 'utf8');
+  };
+  expect(write(checkout)).toBe('人工改过的');
+  expect(write(drafts)).toContain('anello');
 });
 
 test('拒用表和术语表读得进来', () => {

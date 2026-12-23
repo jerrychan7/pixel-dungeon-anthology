@@ -1,13 +1,13 @@
 // 排行榜页。
 // 对应 [RankingsScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/RankingsScene.java#RankingsScene,DEFAULT_COLOR,TXT_TITLE,TXT_TOTAL,TXT_NO_GAMES,ROW_HEIGHT_L,ROW_HEIGHT_P,MAX_ROW_WIDTH,GAP,create,onBackPressed,Record,TEXT_WIN,TEXT_LOSE,FLARE_WIN,FLARE_LOSE,rec,shield,flare,position,desc,classIcon,createChildren,layout)。
 
+import { capitalizeShown } from '@shared/i18n';
 import { t } from '@ui/pages/i18n';
 import { heroIcon } from '@content/Icons';
 import { ItemSpriteSheet } from '@content/ItemSpriteSheet';
 import { HeroClass } from '@logic/actors/hero/HeroClass';
 import { GameQueries } from '@logic/GameQueries';
 import { NotRegisteredError } from '@shared/NotRegisteredError';
-import { Utils } from '@shared/Utils';
 import type { JSX } from '@solidjs/web';
 import { For, onSettled, Show } from 'solid-js';
 import { playSceneMusic } from '../audio';
@@ -108,7 +108,7 @@ export function RankingsScene(props: { onBack: () => void }) {
                       <span class="pd-record-text">{record.info}</span>
                       <Icon
                         rect={heroIcon(record.heroClass)}
-                        label={Utils.capitalize(HeroClass.title(record.heroClass))}
+                        label={capitalizeShown(HeroClass.title(record.heroClass))}
                       />
                     </button>
                   </li>

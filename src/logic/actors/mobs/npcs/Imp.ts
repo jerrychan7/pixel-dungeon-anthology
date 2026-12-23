@@ -1,5 +1,6 @@
 // 对应 [Imp.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/npcs/Imp.java#Imp,TXT_GOLEMS1,TXT_MONKS1,TXT_GOLEMS2,TXT_MONKS2,TXT_CYA,TXT_HEY,seenBefore,act,defenseSkill,defenseVerb,damage,add,reset,interact,tell,flee,description,Quest,alternative,spawned,given,completed,reward,NODE,ALTERNATIVE,SPAWNED,GIVEN,COMPLETED,REWARD,storeInBundle,restoreFromBundle,spawn,process,complete,isCompleted)和 [WndImp.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndImp.java#TXT_MESSAGE,TXT_REWARD,WndImp,takeReward) 里领奖的规则。
 
+import { capitalizeShown } from '@shared/i18n';
 import { t } from '@logic/actors/mobs/npcs/i18n';
 import { t as heroText } from '@logic/actors/hero/i18n';
 import type { Buff } from '@logic/actors/buffs/Buff';
@@ -21,7 +22,6 @@ import { files, Random } from '@logic/outside';
 import { ask } from '@logic/questions';
 import { onReset } from '@logic/reset';
 import { at, present } from '@shared/at';
-import { Utils } from '@shared/Utils';
 
 const NODE = 'demon';
 
@@ -104,7 +104,7 @@ export class Imp extends NPC {
       {
         kind: 'dialog',
         icon: { char: this.look() },
-        title: Utils.capitalize(this.name),
+        title: capitalizeShown(this.name),
         text,
         options: [],
         closable: true,
@@ -121,7 +121,7 @@ export class Imp extends NPC {
       {
         kind: 'dialog',
         icon: { item: { image: tokens.image(), glowing: null } },
-        title: Utils.capitalize(tokens.name()),
+        title: capitalizeShown(tokens.name()),
         text: t('Imp.message'),
         options: [{ label: t('Imp.reward'), enabled: true }],
         closable: true,

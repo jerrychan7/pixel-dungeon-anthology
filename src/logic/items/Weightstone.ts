@@ -1,5 +1,6 @@
 // 对应 [Weightstone.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/Weightstone.java#Weightstone,TXT_SELECT_WEAPON,TXT_FAST,TXT_ACCURATE,TIME_TO_APPLY,AC_APPLY,actions,execute,isUpgradable,isIdentified,apply,price,info,itemSelector,WndBalance,TXT_CHOICE,TXT_SPEED,TXT_ACCURACY,TXT_CANCEL,WIDTH,MARGIN,BUTTON_WIDTH,BUTTON_HEIGHT,onSelect)。
 
+import { capitalizeShown } from '@shared/i18n';
 import type { Hero } from '@logic/actors/hero/Hero';
 import { Assets } from '@content/Assets';
 import { ItemSpriteSheet } from '@content/ItemSpriteSheet';
@@ -10,7 +11,6 @@ import { Weapon, WeaponImbue } from '@logic/items/weapon/Weapon';
 import { notify } from '@logic/outside';
 import { ask } from '@logic/questions';
 import { at } from '@shared/at';
-import { Utils } from '@shared/Utils';
 import { t } from '@logic/items/i18n';
 
 const NAME = () => t('Weightstone.name');
@@ -78,7 +78,7 @@ export class Weightstone extends Item {
       {
         kind: 'dialog',
         icon: { item: weapon.look() },
-        title: Utils.capitalize(weapon.toString()),
+        title: capitalizeShown(weapon.toString()),
         text: t('Weightstone.choice', { item: weapon.name() }),
         largeText: true,
         options: choices.map(({ label }) => ({ label, enabled: true })),

@@ -16,6 +16,7 @@ import {
 } from './lib/i18n/check.ts';
 import { defaultExport, english } from './lib/i18n/bundle.ts';
 import {
+  emptyKeys,
   extraKeys,
   i18nDirs,
   keys,
@@ -23,6 +24,7 @@ import {
   leaves,
   missingForms,
   missingKeys,
+  sameAsEnglish,
   scopeOf,
   translatedCodes,
 } from './lib/i18n/tables.ts';
@@ -34,7 +36,7 @@ import { LANGUAGES, type LanguageCode } from '../src/shared/languages.ts';
 const root = process.cwd();
 const all = process.argv.includes('--all');
 
-const files = ['content', 'logic', 'render', 'ui']
+const files = ['content', 'logic', 'platform', 'render', 'shared', 'ui']
   .flatMap((part) =>
     readdirSync(join(root, 'src', part), { recursive: true, encoding: 'utf8' }).map(
       (file) => `src/${part}/${file}`,
@@ -134,6 +136,7 @@ for (const dir of i18nDirs(root)) {
             ...missingForms(translation, code).map((key) => `缺复数形式 ${key}`),
           ]
         : []),
+      ...emptyKeys(en, translation).map((key) => `空的译文 ${key}`),
       ...(code === 'zh-Hans' || code === 'zh-Hant'
         ? leaves(translation).flatMap(([key, text]) =>
             punctuationProblems(scopeOf(dir), key, text).map(
@@ -147,6 +150,10 @@ for (const dir of i18nDirs(root)) {
           )
         : []),
     ];
+    // 和英文一字不差的只列出来：有的本来就该一样（专名），有的是漏译，要人看。
+    for (const key of sameAsEnglish(en, translation)) {
+      console.log(`和英文相同：${dir} ${code} ${key}`);
+    }
     for (const problem of wrong) {
       console.log(`${dir}/${code}.ts：${problem}`);
       failed += 1;

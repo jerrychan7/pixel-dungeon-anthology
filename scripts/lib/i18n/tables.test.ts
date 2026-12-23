@@ -15,6 +15,8 @@ import {
   paramMismatches,
   scopeOf,
   translatedCodes,
+  emptyKeys,
+  sameAsEnglish,
 } from './tables.ts';
 import { hasTranslations, readUpstream, translationProblems } from './translations.ts';
 
@@ -199,4 +201,11 @@ describe('核对本身能发现错误', () => {
       translationProblems(english, new Map([['a', '补血药']]), { a: ['espd', 'k'] }, renamed),
     ).toHaveLength(1);
   });
+});
+
+test('空白的译文和与英文一字不差的译文分别找得出来', () => {
+  const en = { A: { name: 'Ring of {gem}', hp: '+{n}', yog: 'Yog', turns: { one: 'turn' } } };
+  const it = { A: { name: 'Ring of {gem}', hp: '+{n}', yog: ' ', turns: { one: '' } } };
+  expect(emptyKeys(en, it)).toEqual(['A.yog', 'A.turns.one']);
+  expect(sameAsEnglish(en, it)).toEqual(['A.name']);
 });

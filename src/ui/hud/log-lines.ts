@@ -1,9 +1,8 @@
 // 日志怎样合并和丢掉旧段落。
 // 对应 [GameLog.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/GameLog.java#MAX_LINES,PUNCTUATION,recreateLines,lastEntry,lastColor,entries,onSignal,newLine,wipe,Entry,text,color)。
 
-import { language } from '@shared/i18n';
+import { language, capitalizeShown } from '@shared/i18n';
 import type { LogKind, LogMessage } from '@logic/GLog';
-import { Utils } from '@shared/Utils';
 
 export const MAX_LINES = 3;
 
@@ -28,7 +27,7 @@ export function sentence(text: string): string {
     /\p{Script=Han}|\p{Script=Hiragana}|\p{Script=Katakana}/u.test(text)
       ? '。'
       : '.';
-  return Utils.capitalize(text) + (/[.,;?! 。，！？；…”」』]$/.test(text) ? '' : stop);
+  return capitalizeShown(text) + (/[.,;?! 。，！？；…”」』]$/.test(text) ? '' : stop);
 }
 
 /** 中文句子之间不加空格。 */

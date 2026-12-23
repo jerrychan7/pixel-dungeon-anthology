@@ -1,6 +1,7 @@
 // 键和参数的类型检查。下面标了 @ts-expect-error 的每一行都必须编译报错，由 pnpm run typecheck 核对。
 
-import { afterEach, expect, test } from 'vitest';
+import { LANGUAGES } from '@shared/languages';
+import { afterEach, expect, onTestFinished, test } from 'vitest';
 import {
   indefinite,
   setLanguage,
@@ -8,6 +9,8 @@ import {
   type Shape,
   type Translation,
   type TranslationSources,
+  capitalizeShown,
+  upperShown,
 } from './i18n';
 
 const en = {
@@ -165,7 +168,19 @@ const japanese = {
   n: { Name: { armor: '布の鎧', broken: '壊れた{item}', crippled: 'Ralenti', slowed: 'Ralenti' } },
 };
 
+/** 下面几条测的是没译完的语言：语言表里哪些语言没译完会变，这里临时定下来。 */
+function asIncomplete(...codes: readonly ('it' | 'nl')[]): void {
+  for (const code of codes) {
+    const before = LANGUAGES[code].complete;
+    Object.assign(LANGUAGES[code], { complete: false });
+    onTestFinished(() => {
+      Object.assign(LANGUAGES[code], { complete: before });
+    });
+  }
+}
+
 test('整句退回英文时，填进去的名字也用英文', () => {
+  asIncomplete('it');
   setLanguage('it', japanese);
   expect(named('Name.wearing', { item: named('Name.armor') })).toBe(
     'You are wearing the cloth armor.',
@@ -176,6 +191,7 @@ test('整句退回英文时，填进去的名字也用英文', () => {
 });
 
 test('首字母改过大写的名字也换得回来；译文相同的两个英文按最后一次取的换', () => {
+  asIncomplete('nl');
   setLanguage('nl', { n: { Name: { ...japanese.n.Name, armor: 'armure' } } });
   named('Name.armor');
   expect(named('Name.found', { name: 'Armure' })).toBe('Cloth armor found.');
@@ -184,8 +200,19 @@ test('首字母改过大写的名字也换得回来；译文相同的两个英�
 });
 
 test('译出来的整句和简体中文不换名字', () => {
+  asIncomplete('it');
   setLanguage('it', { n: { Name: { armor: '布の鎧', found: '{name}を見つけた。' } } });
   expect(named('Name.found', { name: named('Name.armor') })).toBe('布の鎧を見つけた。');
   setLanguage('zh-Hans', { n: { Name: { armor: '布甲' } } });
   expect(named('Name.found', { name: named('Name.armor') })).toBe('布甲 found.');
+});
+
+test('给玩家看的大写按当前语言转，英文和首字母带重音的希腊语不变样', () => {
+  const both = (): string[] => [upperShown('iksir'), capitalizeShown('iksir')];
+  setLanguage('tr');
+  expect(both()).toEqual(['İKSİR', 'İksir']);
+  setLanguage('el');
+  expect([upperShown('μάγος'), capitalizeShown('άγριος')]).toEqual(['ΜΑΓΟΣ', 'Άγριος']);
+  setLanguage('en');
+  expect(both()).toEqual(['IKSIR', 'Iksir']);
 });

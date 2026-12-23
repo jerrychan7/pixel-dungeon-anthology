@@ -1,5 +1,6 @@
 // 对应 [Thief.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Thief.java#Thief,TXT_STOLE,TXT_CARRIES,item,ITEM,storeInBundle,restoreFromBundle,damageRoll,attackDelay,die,attackSkill,dr,attackProc,defenseProc,steal,description,Fleeing,nowhereToRun)。
 
+import { capitalizeShown } from '@shared/i18n';
 import { t } from '@logic/actors/mobs/i18n';
 import type { Char } from '@logic/actors/Char';
 import type { Hero } from '@logic/actors/hero/Hero';
@@ -11,7 +12,6 @@ import { Dungeon } from '@logic/Dungeon';
 import { GLog } from '@logic/GLog';
 import { Item } from '@logic/items/Item';
 import { Random } from '@logic/outside';
-import { Utils } from '@shared/Utils';
 
 const ITEM = 'item';
 
@@ -111,7 +111,7 @@ export class Thief extends Mob {
     let desc = t('Thief.desc');
 
     if (this.item !== null) {
-      desc += t('Thief.carries', { name: Utils.capitalize(this.name), item: this.item.name() });
+      desc += t('Thief.carries', { name: capitalizeShown(this.name), item: this.item.name() });
     }
 
     return desc;

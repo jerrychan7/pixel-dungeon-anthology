@@ -3,6 +3,7 @@
 // 这一页开的窗口在 start-windows.tsx。
 // 对应 [StartScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/StartScene.java#BUTTON_HEIGHT,GAP,WIDTH_P,WIDTH_L,shields,btnLoad,btnNewGame,huntressUnlocked,unlock,curClass,SECONDARY_COLOR_N,SECONDARY_COLOR_H,secondary,createChildren,layout,MIN_BRIGHTNESS,BASIC_NORMAL,BASIC_HIGHLIGHTED,MASTERY_NORMAL,MASTERY_HIGHLIGHTED,WIDTH,HEIGHT,SCALE,cl,avatar,name,emitter,brightness,normal,highlighted,update,highlight,updateBrightness,image)。
 
+import { upperShown } from '@shared/i18n';
 import { t } from '@ui/pages/i18n';
 import { t as windowText } from '@ui/windows/i18n';
 import { Assets } from '@content/Assets';
@@ -193,7 +194,7 @@ export function StartScene(props: {
                 </Show>
               </span>
               {/* 原版显示 cl.name()，是全大写的枚举名。英文里它就是 title() 的大写，别的语言跟着译名走。 */}
-              <span>{HeroClass.title(heroClass).toUpperCase()}</span>
+              <span>{upperShown(HeroClass.title(heroClass))}</span>
             </button>
           )}
         </For>

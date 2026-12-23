@@ -328,7 +328,7 @@ function judge(target: Target, candidate: Candidate, options: Options): Judged {
       : toNamed(target.en, candidate.en, candidate.text);
   const known = options.rejected.filter(
     (one) =>
-      one.lang === options.code &&
+      (one.lang === '*' || one.lang === options.code) &&
       one.repo === candidate.source &&
       isRejectedKey(one.key, candidate.key),
   );

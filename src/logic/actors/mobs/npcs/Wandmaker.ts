@@ -2,6 +2,7 @@
 // 原版的内部类 Quest 在这里叫 WandmakerQuest，Quest.Type 叫 WandmakerQuestType。
 // 对应 [WndWandmaker.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndWandmaker.java#wandmaker,questItem)。
 
+import { capitalizeShown } from '@shared/i18n';
 import { t } from '@logic/actors/mobs/npcs/i18n';
 import { t as heroText } from '@logic/actors/hero/i18n';
 import type { Buff } from '@logic/actors/buffs/Buff';
@@ -37,7 +38,6 @@ import { RotberrySeed } from '@logic/plants/Rotberry';
 import { ask } from '@logic/questions';
 import { onReset } from '@logic/reset';
 import { at, present } from '@shared/at';
-import { Utils } from '@shared/Utils';
 
 const NAME = () => t('Wandmaker.name');
 
@@ -101,7 +101,7 @@ export class Wandmaker extends NPC {
       {
         kind: 'dialog',
         icon: { char: this.look() },
-        title: Utils.capitalize(this.name),
+        title: capitalizeShown(this.name),
         text,
         options: [],
         closable: true,
@@ -115,7 +115,7 @@ export class Wandmaker extends NPC {
       {
         kind: 'dialog',
         icon: { char: this.look() },
-        title: Utils.capitalize(this.name),
+        title: capitalizeShown(this.name),
         text: t('Wandmaker.message'),
         options: [
           { label: t('Wandmaker.battle'), enabled: true },

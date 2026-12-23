@@ -2,6 +2,7 @@
 // 原版的 QuestHandler 是抽象类，三个任务各是一个匿名子类；这里每个任务一个 interact 函数。提前加载声音由画面做。
 // 对应 [WndSadGhost.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndSadGhost.java#ghost,questItem)。
 
+import { capitalizeShown } from '@shared/i18n';
 import { t } from '@logic/actors/mobs/npcs/i18n';
 import { t as heroText } from '@logic/actors/hero/i18n';
 import type { Buff } from '@logic/actors/buffs/Buff';
@@ -35,7 +36,6 @@ import { onReset } from '@logic/reset';
 import { Assets } from '@content/Assets';
 import { Challenges } from '@content/Challenges';
 import { present } from '@shared/at';
-import { Utils } from '@shared/Utils';
 
 const IMMUNITIES = classSet(() => [Paralysis, Roots]);
 
@@ -144,7 +144,7 @@ function talk(
     {
       kind: 'dialog',
       icon: { char: ghost.look() },
-      title: Utils.capitalize(ghost.name),
+      title: capitalizeShown(ghost.name),
       text,
       options: labels.map((label) => ({ label, enabled: true })),
       closable: true,

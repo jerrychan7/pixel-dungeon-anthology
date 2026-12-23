@@ -1,6 +1,7 @@
 // 把一件物品换成界面要的普通数据。
 // 对应 [ItemSlot.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/ItemSlot.java#item,TXT_STRENGTH,TXT_TYPICAL_STR,TXT_LEVEL,TXT_CURSED)、[WndBag.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBag.java#item:313-313,item:354-400) 和 [WndItem.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndItem.java#WndItem)。
 
+import { capitalizeShown } from '@shared/i18n';
 import type { ItemLook, ItemRef } from '@logic/GameEvent';
 import type { Item } from '@logic/items/Item';
 import { Dungeon } from '@logic/Dungeon';
@@ -8,7 +9,6 @@ import { itemRef } from '@logic/item-refs';
 import { Armor } from '@logic/items/armor/Armor';
 import { MeleeWeapon } from '@logic/items/weapon/melee/MeleeWeapon';
 import { Weapon } from '@logic/items/weapon/Weapon';
-import { Utils } from '@shared/Utils';
 
 export interface ItemView {
   readonly ref: ItemRef;
@@ -120,7 +120,7 @@ export function titleToneOf(item: Item): TitleTone {
 export function detailsOf(item: Item): ItemDetails {
   return {
     item: viewOf(item),
-    title: Utils.capitalize(item.toString()),
+    title: capitalizeShown(item.toString()),
     titleTone: titleToneOf(item),
     info: item.info(),
     actions: Dungeon.hero.isAlive() ? item.actions(Dungeon.hero) : [],

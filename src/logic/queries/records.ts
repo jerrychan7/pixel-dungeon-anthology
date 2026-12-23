@@ -2,6 +2,7 @@
 // 对应 [StartScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/StartScene.java#updateClass)、[WndClass.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndClass.java#WndClass,PerksTab,MasteryTab)、[RankingsScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/RankingsScene.java#create)。
 // 这里的查询第一次调用时可能读文件，读到的内容记在内存里，不影响规则。
 
+import { capitalizeShown } from '@shared/i18n';
 import { describeResult } from '@logic/result-cause';
 import type { HeroClass as HeroClassName } from '@logic/actors/hero/HeroClass';
 import type { GamesInProgressInfo } from '@logic/GamesInProgress';
@@ -11,7 +12,6 @@ import { HeroSubClass } from '@logic/actors/hero/HeroSubClass';
 import { Badges } from '@logic/Badges';
 import { GamesInProgress } from '@logic/GamesInProgress';
 import { Rankings } from '@logic/Rankings';
-import { Utils } from '@shared/Utils';
 
 export interface SavedGameView {
   readonly depth: number;
@@ -72,7 +72,7 @@ export function isBadgeUnlocked(badge: Badge): boolean {
 
 export function classInfo(cl: HeroClassName): ClassInfoView {
   return {
-    title: Utils.capitalize(HeroClass.title(cl)),
+    title: capitalizeShown(HeroClass.title(cl)),
     perks: [...HeroClass.perks(cl)],
     masteryUnlocked: isBadgeUnlocked(HeroClass.masteryBadge(cl)),
     mastery: SUBCLASSES[cl].map((sub) => HeroSubClass.desc(sub)).join('\n\n'),

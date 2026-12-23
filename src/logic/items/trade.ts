@@ -2,6 +2,7 @@
 // [买](/docs/research/rules-in-windows-and-scenes.md#买)。查看货物时没有按钮的那种窗口由界面自己显示，价格用 buyPrice。
 // 对应 [WndTradeItem.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndTradeItem.java#owner)。
 
+import { capitalizeShown } from '@shared/i18n';
 import type { QuestionId } from '@logic/GameEvent';
 import type { Heap } from '@logic/items/Heap';
 import type { Item } from '@logic/items/Item';
@@ -12,7 +13,6 @@ import { itemOf } from '@logic/item-refs';
 import { EquipableItem } from '@logic/items/EquipableItem';
 import { ask, withdraw } from '@logic/questions';
 import { present } from '@shared/at';
-import { Utils } from '@shared/Utils';
 import { t } from '@logic/items/i18n';
 
 // 原版的 price(Item)。卖出时不用它，用物品自己的 price()。
@@ -142,7 +142,7 @@ function askHowMany(item: Item, choosing: QuestionId): void {
       },
     );
   }
-  askTrade(item, Utils.capitalize(item.toString()), choices, () => {
+  askTrade(item, capitalizeShown(item.toString()), choices, () => {
     // 关掉下面那个选物品的窗口，再重新打开，接着卖。
     withdraw(choosing);
     askToSell();

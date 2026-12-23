@@ -1,7 +1,7 @@
 // 对应 [TomeOfMastery.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/TomeOfMastery.java#TomeOfMastery,TXT_BLINDED,TIME_TO_READ,AC_READ,actions,execute,doPickUp,isUpgradable,isIdentified,info,read,choose)。
 // 对应 [WndChooseWay.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndChooseWay.java#createCommonStuff)。
 
-import { indefinite } from '@shared/i18n';
+import { indefinite, capitalizeShown } from '@shared/i18n';
 import type { Hero } from '@logic/actors/hero/Hero';
 import { Assets } from '@content/Assets';
 import { ItemSpriteSheet } from '@content/ItemSpriteSheet';
@@ -17,7 +17,6 @@ import { Item } from '@logic/items/Item';
 import { notify } from '@logic/outside';
 import { ask } from '@logic/questions';
 import { at } from '@shared/at';
-import { Utils } from '@shared/Utils';
 import { t } from '@logic/items/i18n';
 
 // 原版的 [WndChooseWay.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndChooseWay.java#WndChooseWay) 里的文字和选项写在这里。
@@ -97,7 +96,7 @@ export class TomeOfMastery extends Item {
       this.askWay(
         `${HeroSubClass.desc(first)}\n\n${HeroSubClass.desc(second)}\n\n${t('TomeOfMastery.mastery')}`,
         [first, second],
-        [first, second].map((way) => Utils.capitalize(HeroSubClass.title(way))),
+        [first, second].map((way) => capitalizeShown(HeroSubClass.title(way))),
         t('TomeOfMastery.decideLater'),
       );
     }
@@ -157,7 +156,7 @@ export class TomeOfMastery extends Item {
 
     hero.sprite.spellIcon('mastery');
     hero.sprite.burst('mastery', 12);
-    GLog.w(t('TomeOfMastery.chosen', { way: Utils.capitalize(HeroSubClass.title(way)) }));
+    GLog.w(t('TomeOfMastery.chosen', { way: capitalizeShown(HeroSubClass.title(way)) }));
 
     if (way === HeroSubClass.BERSERKER && hero.HP <= hero.HT * Fury.LEVEL) {
       Buff.affect(hero, Fury);

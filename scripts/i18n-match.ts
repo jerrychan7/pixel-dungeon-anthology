@@ -22,7 +22,7 @@ import { resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import type { Repo } from './lib/i18n/translations.ts';
 import { isLanguageCode, LANGUAGES, type LanguageCode } from '../src/shared/languages.ts';
-import { lacks, type Line, writeDraft } from './lib/i18n-match/draft.ts';
+import { lacks, type Line, mayOverwrite, writeDraft } from './lib/i18n-match/draft.ts';
 import {
   type Catalog,
   catalogs,
@@ -189,7 +189,7 @@ async function draft(list: readonly Catalog[], code: LanguageCode): Promise<void
     if (lines.length > 0) {
       console.log(
         writeDraft(
-          { root, out, code, name: LANGUAGES[code].name, header, overwrite: out !== root },
+          { root, out, code, name: LANGUAGES[code].name, header, overwrite: mayOverwrite(out) },
           dir,
           lines,
         ),

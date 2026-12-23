@@ -1,6 +1,7 @@
 // 对应 [Ring.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/rings/Ring.java#Ring,TICKS_TO_KNOW,TIME_TO_EQUIP,TXT_IDENTIFY,TXT_UNEQUIP_TITLE,TXT_UNEQUIP_MESSAGE,buff,rings,handler,gem,ticksToKnow,initGems,save,restore,syncGem,actions,doEquip,activate,doUnequip,isEquipped,effectiveLevel,renewBuff,getBroken,fix,maxDurability,isKnown,setKnown,toString,name,desc,info,isIdentified,identify,random,allKnown,price,UNFAMILIRIARITY,storeInBundle,restoreFromBundle,RingBuff,TXT_KNOWN,level,attachTo,act)。
 // 原版的外观名字和图两张表在 src/content/item-looks.ts，参加分配的类由 register 收下。
 
+import { capitalizeShown } from '@shared/i18n';
 import type { Char } from '@logic/actors/Char';
 import type { Hero } from '@logic/actors/hero/Hero';
 import type { Bundle } from '@logic/Bundlable';
@@ -20,7 +21,6 @@ import { Random } from '@logic/outside';
 import { onReset } from '@logic/reset';
 import { present } from '@shared/at';
 import { NotRegisteredError } from '@shared/NotRegisteredError';
-import { Utils } from '@shared/Utils';
 import { t } from '@logic/items/rings/i18n';
 import type { en } from '@logic/items/rings/i18n/en';
 
@@ -160,7 +160,7 @@ export abstract class Ring extends EquipableItem {
       {
         title: t('Ring.unequipTitle'),
         text: t('Ring.unequipMessage'),
-        options: [Utils.capitalize(r1.toString()), Utils.capitalize(r2.toString())],
+        options: [capitalizeShown(r1.toString()), capitalizeShown(r2.toString())],
       },
       (index) => {
         // 先取出新的，背包满的时候才放得下摘下来的。

@@ -1,6 +1,7 @@
 // 对应 [Blacksmith.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/npcs/Blacksmith.java#Blacksmith,TXT_GOLD_1,TXT_BLOOD_1,TXT2,TXT3,TXT4,TXT_COMPLETED,TXT_GET_LOST,TXT_LOOKS_BETTER,act,interact,tell,verify,upgrade,defenseSkill,damage,add,reset,description,Quest,spawned,alternative,given,completed,reforged,NODE,SPAWNED,ALTERNATIVE,GIVEN,COMPLETED,REFORGED,storeInBundle,restoreFromBundle,spawn)。
 // 原版的内部类 Quest 在这里叫 BlacksmithQuest。选两件物品的窗口归界面，点重铸以后的规则见 [WndBlacksmith.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBlacksmith.java#WndBlacksmith:93-99)。
 
+import { capitalizeShown } from '@shared/i18n';
 import { t } from '@logic/actors/mobs/npcs/i18n';
 import { t as heroText } from '@logic/actors/hero/i18n';
 import type { Buff } from '@logic/actors/buffs/Buff';
@@ -24,7 +25,6 @@ import { ask } from '@logic/questions';
 import { onReset } from '@logic/reset';
 import { Assets } from '@content/Assets';
 import { present } from '@shared/at';
-import { Utils } from '@shared/Utils';
 
 const NAME = () => t('Blacksmith.name');
 
@@ -127,7 +127,7 @@ export class Blacksmith extends NPC {
       {
         kind: 'dialog',
         icon: { char: this.look() },
-        title: Utils.capitalize(this.name),
+        title: capitalizeShown(this.name),
         text,
         options: [],
         closable: true,

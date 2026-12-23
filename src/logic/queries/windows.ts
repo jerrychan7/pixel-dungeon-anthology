@@ -1,6 +1,7 @@
 // 背包、英雄、图鉴、日志簿窗口要的数据。
 // 对应 [WndBag.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBag.java#WndBag,placeItems)、[WndHero.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndHero.java#StatsTab,TXT_TITLE)、[WndCatalogus.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndCatalogus.java#updateList,ListItem)、[WndJournal.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndJournal.java#WndJournal)。
 
+import { capitalizeShown, upperShown } from '@shared/i18n';
 import { t } from '@logic/queries/i18n';
 import type { HeroClass } from '@logic/actors/hero/HeroClass';
 import type { ItemRef } from '@logic/GameEvent';
@@ -19,7 +20,6 @@ import { Gold } from '@logic/items/Gold';
 import { Journal, JournalFeature } from '@logic/Journal';
 import { detailsOf, viewOf } from '@logic/queries/item-view';
 import { Statistics } from '@logic/Statistics';
-import { Utils } from '@shared/Utils';
 
 export type BagKind = 'backpack' | 'seedPouch' | 'scrollHolder' | 'wandHolster' | 'keyring';
 
@@ -81,7 +81,7 @@ function bagView(kind: BagKind, bag: Bag): BagView {
   return {
     kind,
     ref: itemRef(bag),
-    title: Utils.capitalize(bag.name()),
+    title: capitalizeShown(bag.name()),
     size: bag.size,
     items: bag.items.map(viewOf),
   };
@@ -110,7 +110,7 @@ export function bags(): BagsView {
 export function heroSheet(): HeroSheetView {
   const { hero } = Dungeon;
   return {
-    title: t('heroSheet.title', { level: hero.lvl, className: hero.className() }).toUpperCase(),
+    title: upperShown(t('heroSheet.title', { level: hero.lvl, className: hero.className() })),
     strength: hero.STR(),
     hp: hero.HP,
     ht: hero.HT,
@@ -127,7 +127,7 @@ function entry(item: Item): CatalogueEntry {
       known: true,
       image: item.image(),
       name: item.name(),
-      details: { title: Utils.capitalize(item.toString()), info: item.info() },
+      details: { title: capitalizeShown(item.toString()), info: item.info() },
     };
   }
   return { known: false, image: UNKNOWN_IMAGE, name: item.trueName(), details: null };

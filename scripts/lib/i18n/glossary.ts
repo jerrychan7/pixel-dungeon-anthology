@@ -35,7 +35,7 @@ export interface TermEntry {
 /** 这些语言没有词形变化，不按表翻译能严格查出来，接进 lint。其余语言只出报告。 */
 export const STRICT: readonly LanguageCode[] = ['zh-Hans', 'zh-Hant', 'ja'];
 /** 有词形变化的语言按词干找。 */
-const INFLECTED = /^(ru|de|fr|es|pt|it|pl|uk|cs|be|el|nl|sv)/;
+const INFLECTED = /^(ru|de|fr|es|pt|it|pl|uk|cs|be|el|nl|sv|hu|tr|eo)/;
 
 const FILE = (variant: string): string =>
   variant === '' ? 'glossary.json' : `glossary.${variant}.json`;
@@ -112,10 +112,11 @@ function stem(form: string): string {
 
 /** 译文里有没有用表里的译法。 */
 export function uses(lang: string, text: string, forms: readonly string[]): boolean {
-  const lower = text.toLocaleLowerCase();
+  // 按这种语言自己的规则转小写：土耳其语的 İ 对应 i，不能用运行机器的语言。
+  const lower = text.toLocaleLowerCase(lang);
   const inflected = INFLECTED.test(lang);
   return forms.some((form) => {
-    const wanted = form.toLocaleLowerCase();
+    const wanted = form.toLocaleLowerCase(lang);
     // 词组里每个词都可能变格、变数，逐词按词干加任意词尾找。
     return (
       lower.includes(wanted) ||

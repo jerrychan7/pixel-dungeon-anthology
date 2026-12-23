@@ -106,5 +106,635 @@
     "key": "actors.mobs.elemental.desc",
     "lang": "zh-Hans",
     "reason": "开头多了一个等号，怪物叫法也和名字不一致"
+  },
+  {
+    "repo": "remixed",
+    "key": "WndStory_Prision",
+    "lang": "de",
+    "reason": "把“使囚犯和狱卒发疯”译成了“杀死”囚犯和狱卒"
+  },
+  {
+    "repo": "remixed",
+    "key": "WndStory_Metropolis",
+    "lang": "de",
+    "reason": "把单数的“旧神”译成“诸旧神”，并把“最伟大的”译成“最伟大的之一”"
+  },
+  {
+    "repo": "remixed",
+    "key": "WndStory_Halls",
+    "lang": "de",
+    "reason": "把单数的“旧神”译成复数的“诸旧神”"
+  },
+  {
+    "repo": "remixed",
+    "key": "HeroClass_MagPerks_1",
+    "lang": "de",
+    "reason": "把“法杖充能更快”译成“能更快伸手拿到法杖”，效果说错"
+  },
+  {
+    "repo": "remixed",
+    "key": "King_Desc",
+    "lang": "de",
+    "reason": "把国王的“宫廷”（court）译成“法庭”（Gericht）"
+  },
+  {
+    "repo": "remixed",
+    "key": "Scorpio_Desc",
+    "lang": "de",
+    "reason": "把“致残”的尖刺译成“使麻痹”的尖刺，效果不对"
+  },
+  {
+    "repo": "remixed",
+    "key": "Spinner_Desc",
+    "lang": "de",
+    "reason": "把“毛茸茸的”（furry）译成“胆小的”（ängstlich）"
+  },
+  {
+    "repo": "remixed",
+    "key": "Thief_Carries",
+    "lang": "de",
+    "reason": "把“显然是偷来的”译成“大概是偷来的”"
+  },
+  {
+    "repo": "remixed",
+    "key": "Yog_Desc",
+    "lang": "de",
+    "reason": "把“勉强打赢”（barely won）译成“终于打赢”"
+  },
+  {
+    "repo": "remixed",
+    "key": "Ghost_Rose1",
+    "lang": "de",
+    "reason": "把“某个怪物”偷走译成“一些怪物”偷走"
+  },
+  {
+    "repo": "remixed",
+    "key": "MirrorImage_Desc",
+    "lang": "de",
+    "reason": "把“与你非常相像”译成“靠近你”，抽搐也译成了闪烁"
+  },
+  {
+    "repo": "remixed",
+    "key": "ScrollOfChallenge_Info",
+    "lang": "de",
+    "reason": "把唤醒“所有怪物”译成只惊动“周围的所有怪物”，范围不对，也漏了唤醒"
+  },
+  {
+    "repo": "remixed",
+    "key": "MeleeWeapon_Info6b",
+    "lang": "de",
+    "reason": "把力量过剩时“伤害提高”译成“命中和速度提高”，效果不对"
+  },
+  {
+    "repo": "remixed",
+    "key": "IncendiaryDart_Info",
+    "lang": "de",
+    "reason": "意思错：译成尖头留在敌人体内直到敌人烧起来，原文是把飞镖钉在目标上、绑着的不稳定化合物燃起烈焰"
+  },
+  {
+    "repo": "remixed",
+    "key": "MissileWeapon_Info3",
+    "lang": "de",
+    "reason": "把力量过剩时“伤害提高”译成“命中和速度提高”，效果不对"
+  },
+  {
+    "repo": "shattered",
+    "key": "levels.level.floor_name",
+    "lang": "de",
+    "reason": "把地面（floor）译成了楼层（Ebene）"
+  },
+  {
+    "repo": "shattered",
+    "key": "plants.plant$seed.seed_of",
+    "lang": "de",
+    "reason": "占位符后多出“/n”，格式损坏"
+  },
+  {
+    "repo": "remixed",
+    "key": "Sungrass_Desc",
+    "lang": "de",
+    "reason": "把有疗效的“汁液”译成了“种子”"
+  },
+  {
+    "repo": "remixed",
+    "key": "Badges_AllItems",
+    "lang": "es",
+    "reason": "漏掉了“卷轴”，只说药水、戒指和法杖"
+  },
+  {
+    "repo": "remixed",
+    "key": "WndStory_Metropolis",
+    "lang": "es",
+    "reason": "把“最伟大的城邦”译成“最大的城邦之一”"
+  },
+  {
+    "repo": "remixed",
+    "key": "HeroClass_HunPerks_2",
+    "lang": "es",
+    "reason": "漏掉伤害加成的条件“力量超出需求时”"
+  },
+  {
+    "repo": "remixed",
+    "key": "Crab_Desc",
+    "lang": "es",
+    "reason": "把能承受“重击”译成能承受“箭”"
+  },
+  {
+    "repo": "remixed",
+    "key": "Mimic_Desc",
+    "lang": "es",
+    "reason": "译文中混入多余的“ \";”字符，格式损坏"
+  },
+  {
+    "repo": "remixed",
+    "key": "Scorpio_Desc",
+    "lang": "es",
+    "reason": "把“致残的锯齿尖刺”译成“使麻痹的投射物”，效果不对"
+  },
+  {
+    "repo": "shattered",
+    "key": "actors.mobs.spinner.name",
+    "lang": "es",
+    "reason": "把洞穴蜘蛛（cave spinner）逐字译成“转动洞穴”，不成意思"
+  },
+  {
+    "repo": "remixed",
+    "key": "Blacksmith_Desc",
+    "lang": "es",
+    "reason": "把“瘦”（lean）译成“肌肉发达”"
+  },
+  {
+    "repo": "remixed",
+    "key": "Ghost_Rose1",
+    "lang": "es",
+    "reason": "把“某个怪物”偷走译成“一些怪物”偷走"
+  },
+  {
+    "repo": "shattered",
+    "key": "items.food.chargrilledmeat.name",
+    "lang": "es",
+    "reason": "把“炭烤的肉”译成“嫩肉”"
+  },
+  {
+    "repo": "shattered",
+    "key": "items.weapon.melee.quarterstaff.name",
+    "lang": "es",
+    "reason": "把“长棍”（quarterstaff）译成“长矛”"
+  },
+  {
+    "repo": "remixed",
+    "key": "Shuriken_Info",
+    "lang": "es",
+    "reason": "把“投掷频率很高”译成“以很高的速度投出”"
+  },
+  {
+    "repo": "remixed",
+    "key": "Dungeon_Tips_6",
+    "lang": "es",
+    "reason": "说反：把“别拖到真正需要时才鉴定”译成“真正需要时不要用”"
+  },
+  {
+    "repo": "shattered",
+    "key": "challenges.no_armor",
+    "lang": "ru",
+    "reason": "把“信仰是我的护甲”恶搞成“露阴癖”"
+  },
+  {
+    "repo": "shattered",
+    "key": "challenges.no_scrolls",
+    "lang": "ru",
+    "reason": "把“禁忌符文”恶搞成“文盲”"
+  },
+  {
+    "repo": "remixed",
+    "key": "Hero_NewLevel",
+    "lang": "ru",
+    "reason": "漏掉“更专注”，换成玩笑“也许甚至更聪明了”"
+  },
+  {
+    "repo": "remixed",
+    "key": "Scorpio_Desc",
+    "lang": "ru",
+    "reason": "把“致残的锯齿尖刺”译成“有毒的针”，效果不对"
+  },
+  {
+    "repo": "remixed",
+    "key": "Blacksmith_Desc",
+    "lang": "ru",
+    "reason": "把“瘦”（lean）译成“驼背”"
+  },
+  {
+    "repo": "shattered",
+    "key": "items.armor.clotharmor.desc",
+    "lang": "ru",
+    "reason": "多出英文没有的一句“聊胜于无”"
+  },
+  {
+    "repo": "remixed",
+    "key": "ArmorKit_Info",
+    "lang": "ru",
+    "reason": "把“裁缝”技能译成“刺绣”"
+  },
+  {
+    "repo": "remixed",
+    "key": "Weightstone_Info",
+    "lang": "ru",
+    "reason": "把提高速度“或”精准译成速度“和”精准同时提高，效果不对"
+  },
+  {
+    "repo": "remixed",
+    "key": "Ring_Info2",
+    "lang": "ru",
+    "reason": "没有译出戒指勒紧手指，改成了“被诅咒的……摘不下来。疼。”"
+  },
+  {
+    "repo": "remixed",
+    "key": "Ring_Info",
+    "lang": "ru",
+    "reason": "把“在黑暗中闪烁”译成“在光照下闪耀”，说反"
+  },
+  {
+    "repo": "remixed",
+    "key": "ScrollOfMirrorImage_Info",
+    "lang": "ru",
+    "reason": "把多个幻影分身译成只有一个分身，数量不对"
+  },
+  {
+    "repo": "remixed",
+    "key": "Wand_Wood_Types_0",
+    "lang": "ru",
+    "reason": "把冬青木（holly）译成了白蜡木"
+  },
+  {
+    "repo": "remixed",
+    "key": "Wand_Wood_Types_7",
+    "lang": "ru",
+    "reason": "把桃花心木（mahogany）译成了檀香木"
+  },
+  {
+    "repo": "remixed",
+    "key": "WandOfSlowness_Info",
+    "lang": "ru",
+    "reason": "漏掉“减半”，只说降低速度"
+  },
+  {
+    "repo": "remixed",
+    "key": "Shuriken_Info",
+    "lang": "ru",
+    "reason": "把“投掷频率很高”译成“以很高的速度投出”"
+  },
+  {
+    "repo": "shattered",
+    "key": "levels.hallslevel.bookshelf_desc",
+    "lang": "ru",
+    "reason": "把书“在阴燃”译成“堆放着”，漏掉关键信息"
+  },
+  {
+    "repo": "remixed",
+    "key": "ResultDescriptions_Bleeding",
+    "lang": "fr",
+    "reason": "把失血而死译成死于贫血（anémie）"
+  },
+  {
+    "repo": "remixed",
+    "key": "Mimic_Desc",
+    "lang": "fr",
+    "reason": "把拟态怪（mimics）译成 ophrys（一种兰花），说的是别的东西"
+  },
+  {
+    "repo": "remixed",
+    "key": "Rat_Desc",
+    "lang": "fr",
+    "reason": "把有袋鼠（marsupial rats）译成巨型老鼠（rats géants）"
+  },
+  {
+    "repo": "remixed",
+    "key": "Scorpio_Desc",
+    "lang": "fr",
+    "reason": "漏掉尖刺致残（crippling）的效果，换成英文没有的“有毒”（empoisonnées）"
+  },
+  {
+    "repo": "remixed",
+    "key": "Bee_Desc",
+    "lang": "fr",
+    "reason": "英文是金蜂保护主人，译成保护蜂巢（ruche）"
+  },
+  {
+    "repo": "remixed",
+    "key": "Blacksmith_Txt3",
+    "lang": "fr",
+    "reason": "暗金矿石（dark gold ore）译成“黑矿石”（minerai noir），漏掉了金"
+  },
+  {
+    "repo": "remixed",
+    "key": "Heap_Mimic",
+    "lang": "fr",
+    "reason": "“这是拟态怪”译成“这是 ophrys（一种兰花）”，说的是别的东西"
+  },
+  {
+    "repo": "remixed",
+    "key": "WandOfMagicMissile_Info1",
+    "lang": "fr",
+    "reason": "英文是“你用自己的魔法飞弹法杖杀死了自己”，译成玩笑话“你的法杖看来在生你的气”，没说死亡"
+  },
+  {
+    "repo": "remixed",
+    "key": "Dungeon_Tips_7",
+    "lang": "fr",
+    "reason": "英文是饥饿不伤人、饿极了才伤人，译成“小饿不致命，饥荒只会了结体弱的人”，改成玩笑话且意思不符"
+  },
+  {
+    "repo": "remixed",
+    "key": "Dungeon_Tips_15",
+    "lang": "fr",
+    "reason": "漏掉“在地牢里更安全”，译成“生活所需应有尽有”（De tout pour la vie）"
+  },
+  {
+    "repo": "remixed",
+    "key": "StartScene_UnlockElf",
+    "lang": "fr",
+    "reason": "英文是击败第 3 个首领，译成击败国王（le Roi），解锁条件说的是另一个首领"
+  },
+  {
+    "repo": "remixed",
+    "key": "Badges_AllItems",
+    "lang": "pt-BR",
+    "reason": "& 被重复转义，译文里多出 amp; 字样，格式损坏"
+  },
+  {
+    "repo": "remixed",
+    "key": "Badges_Yasd",
+    "lang": "pt-BR",
+    "reason": "& 被重复转义，译文里多出 amp; 字样，格式损坏"
+  },
+  {
+    "repo": "remixed",
+    "key": "Badges_LevelReached1",
+    "lang": "pt-BR",
+    "reason": "没翻完，等级一词仍是英文 Level"
+  },
+  {
+    "repo": "remixed",
+    "key": "Badges_LevelReached2",
+    "lang": "pt-BR",
+    "reason": "没翻完，等级一词仍是英文 Level"
+  },
+  {
+    "repo": "remixed",
+    "key": "Badges_LevelReached3",
+    "lang": "pt-BR",
+    "reason": "没翻完，等级一词仍是英文 Level"
+  },
+  {
+    "repo": "remixed",
+    "key": "Badges_LevelReached4",
+    "lang": "pt-BR",
+    "reason": "没翻完，等级一词仍是英文 Level"
+  },
+  {
+    "repo": "remixed",
+    "key": "Badges_ItemLvl1",
+    "lang": "pt-BR",
+    "reason": "没翻完，等级一词仍是英文 Level"
+  },
+  {
+    "repo": "remixed",
+    "key": "Badges_ItemLvl2",
+    "lang": "pt-BR",
+    "reason": "没翻完，等级一词仍是英文 Level"
+  },
+  {
+    "repo": "remixed",
+    "key": "Badges_ItemLvl3",
+    "lang": "pt-BR",
+    "reason": "没翻完，等级一词仍是英文 Level"
+  },
+  {
+    "repo": "remixed",
+    "key": "Badges_ItemLvl4",
+    "lang": "pt-BR",
+    "reason": "没翻完，等级一词仍是英文 Level"
+  },
+  {
+    "repo": "remixed",
+    "key": "Badges_NoMonsterSlain",
+    "lang": "pt-BR",
+    "reason": "没翻完，等级一词仍是英文 Level"
+  },
+  {
+    "repo": "remixed",
+    "key": "Badges_GrimWepon",
+    "lang": "pt-BR",
+    "reason": "没翻完，Grim 仍是英文"
+  },
+  {
+    "repo": "remixed",
+    "key": "WndStory_Prision",
+    "lang": "pt-BR",
+    "reason": "把深处升起的黑暗瘴气（dark miasma）译成黑死病（Peste Negra）"
+  },
+  {
+    "repo": "remixed",
+    "key": "WndStory_Halls",
+    "lang": "pt-BR",
+    "reason": "没翻完，Demon Halls 仍是英文"
+  },
+  {
+    "repo": "remixed",
+    "key": "Web_Info",
+    "lang": "pt-BR",
+    "reason": "英文是厚厚的蛛网，译成“一张细薄的网”（fina rede），说反"
+  },
+  {
+    "repo": "remixed",
+    "key": "HeroClass_HunPerks_2",
+    "lang": "pt-BR",
+    "reason": "漏掉伤害加成来自多余力量这一条件，只说使用时有攻击加成"
+  },
+  {
+    "repo": "remixed",
+    "key": "HeroSubClass_DescFreR",
+    "lang": "pt-BR",
+    "reason": "条件译错：没有超重译成“自由”（livre），没有饿极译成不能饿（com fome）"
+  },
+  {
+    "repo": "remixed",
+    "key": "HeroSubClass_DescSnip",
+    "lang": "pt-BR",
+    "reason": "漏掉无视护甲的效果，译成更有效地发现弱点"
+  },
+  {
+    "repo": "remixed",
+    "key": "Char_OutParalysis",
+    "lang": "pt-BR",
+    "reason": "意思说反：英文是疼痛让对方脱离麻痹，译成疼痛造成了麻痹"
+  },
+  {
+    "repo": "remixed",
+    "key": "FireElemental_Desc",
+    "lang": "pt-BR",
+    "reason": "英文是火元素是召唤更强存在时的副产物，译成它们以召唤其他存在闻名"
+  },
+  {
+    "repo": "remixed",
+    "key": "Golem_Desc",
+    "lang": "pt-BR",
+    "reason": "把魔像的机械身体（bodies）译成机械器官（órgãos）"
+  },
+  {
+    "repo": "remixed",
+    "key": "Goo_Desc",
+    "lang": "pt-BR",
+    "reason": "多出英文没有的一句“显然有黑魔法在这里起作用”"
+  },
+  {
+    "repo": "remixed",
+    "key": "Undead_Desc",
+    "lang": "pt-BR",
+    "reason": "把被国王意志唤起（risen）译成被增大（aumentados）"
+  },
+  {
+    "repo": "remixed",
+    "key": "Scorpio_Desc",
+    "lang": "pt-BR",
+    "reason": "漏掉尖刺致残（crippling）的效果"
+  },
+  {
+    "repo": "remixed",
+    "key": "Shaman_Desc",
+    "lang": "pt-BR",
+    "reason": "把缺乏力量（might）译成缺乏勇气（coragem），偏好战斗法术译成偏好“法术之战”"
+  },
+  {
+    "repo": "remixed",
+    "key": "Statue_Desc",
+    "lang": "pt-BR",
+    "reason": "英文是发光的红眼睛暴露了它，译成红眼睛从远处就能看见"
+  },
+  {
+    "repo": "remixed",
+    "key": "Warlock_Killed",
+    "lang": "pt-BR",
+    "reason": "暗影箭译成“剩余物之箭”（sobras，应为 sombras），意思变了"
+  },
+  {
+    "repo": "remixed",
+    "key": "Yog_Desc",
+    "lang": "pt-BR",
+    "reason": "英文是勉强打赢了战争，译成差一点打赢（quase venceram），说反"
+  },
+  {
+    "repo": "remixed",
+    "key": "Bee_Desc",
+    "lang": "pt-BR",
+    "reason": "英文是金蜂保护主人，译成保护蜂巢（colmeia）"
+  },
+  {
+    "repo": "remixed",
+    "key": "WandMaker_Berry1",
+    "lang": "pt-BR",
+    "reason": "英文是很快就会迷路（in no time），译成迷路了而且时间不多；Rotberry 也没有翻译"
+  },
+  {
+    "repo": "remixed",
+    "key": "WandMaker_Dust1",
+    "lang": "pt-BR",
+    "reason": "英文是很快就会迷路（in no time），译成迷路了而且时间不多"
+  },
+  {
+    "repo": "remixed",
+    "key": "Journal_WellTransmut",
+    "lang": "pt-BR",
+    "reason": "把井（Well）译成“好”（Bem）"
+  },
+  {
+    "repo": "remixed",
+    "key": "TomeOfMastery_Info",
+    "lang": "pt-BR",
+    "reason": "英文是书并不厚，译成书很厚（é muito grosso），说反"
+  },
+  {
+    "repo": "remixed",
+    "key": "Torch_Info",
+    "lang": "pt-BR",
+    "reason": "没翻完，The Demon Halls 仍是英文"
+  },
+  {
+    "repo": "remixed",
+    "key": "RingOfDetection_Info",
+    "lang": "pt-BR",
+    "reason": "把使感官迟钝（dull your senses）译成对感官来说很乏味（maçantes）"
+  },
+  {
+    "repo": "remixed",
+    "key": "RingOfHaggler_Info",
+    "lang": "pt-BR",
+    "reason": "没翻完，Guild 仍是英文"
+  },
+  {
+    "repo": "remixed",
+    "key": "RingOfShadows_Info",
+    "lang": "pt-BR",
+    "reason": "暗影戒指译成“剩余物戒指”（Sobras，应为 Sombras），意思变了"
+  },
+  {
+    "repo": "remixed",
+    "key": "ScrollOfUpgrade_Info",
+    "lang": "pt-BR",
+    "reason": "英文是解除物品上的诅咒，译成移除任何附魔（encantamento），效果不对"
+  },
+  {
+    "repo": "remixed",
+    "key": "WandOfPoison_Info",
+    "lang": "pt-BR",
+    "reason": "没翻完，level 仍是英文"
+  },
+  {
+    "repo": "shattered",
+    "key": "items.weapon.enchantments.eldritch.name",
+    "lang": "pt-BR",
+    "reason": "没翻完，eldritch 仍是英文"
+  },
+  {
+    "repo": "shattered",
+    "key": "items.weapon.melee.glaive.name",
+    "lang": "pt-BR",
+    "reason": "把长柄刀 glaive 译成罗马短剑（gládio），是另一种武器"
+  },
+  {
+    "repo": "remixed",
+    "key": "Knuckles_Info",
+    "lang": "pt-BR",
+    "reason": "多出英文没有的内容“又称 Soqueira”"
+  },
+  {
+    "repo": "remixed",
+    "key": "WandMaker_RotberryDesc",
+    "lang": "pt-BR",
+    "reason": "没翻完，Berries 仍是英文"
+  },
+  {
+    "repo": "remixed",
+    "key": "WndInfoItem_Inside",
+    "lang": "pt-BR",
+    "reason": "英文是能看见里面有某物品，译成能看见该物品的内部"
+  },
+  {
+    "repo": "remixed",
+    "key": "QuickSlot_SelectedItem",
+    "lang": "pt-BR",
+    "reason": "没翻完，QuickSlot 仍是英文"
+  },
+  {
+    "repo": "remixed",
+    "key": "HuntressArmor_ACSpecial",
+    "lang": "pt-BR",
+    "reason": "没翻完且说错：BLADES 仍是英文，“幽灵之刃”成了“刀刃的幽灵”"
+  },
+  {
+    "repo": "remixed",
+    "key": "WndSettings_ZoomDef",
+    "lang": "pt-BR",
+    "reason": "没翻完，Default 仍是英文"
   }
 ]

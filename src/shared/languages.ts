@@ -18,7 +18,8 @@ export interface LanguageInfo {
   readonly direction: Direction;
   /**
    * 译词条时必须写齐的复数形式名。是 Intl.PluralRules 给出的类别；es、fr、it、pt-BR 的 many
-   * 只在一百万的倍数上用到，没有列，可以不写（缺了用 other）。
+   * 只在一百万的倍数上用到，cs 的 many 只在小数上
+   * 用到，都没有列，可以不写（缺了用 other）。
    */
   readonly plurals: readonly ('zero' | 'one' | 'two' | 'few' | 'many' | 'other')[];
   /**
@@ -211,7 +212,8 @@ export const LANGUAGES = {
     complete: false,
     autoSelect: false,
     direction: 'ltr',
-    plurals: SLAVIC,
+    // many 只用在小数上，词条里的数都是整数。
+    plurals: ['one', 'few', 'other'],
     upstream: { shattered: 'cs' },
   },
   sv: {

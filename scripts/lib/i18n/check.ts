@@ -68,6 +68,11 @@ const IDENTIFIER_FILES: ReadonlySet<string> = new Set([
   'src/render/webgl2/shaders.ts',
   // 只有存档里键名的后缀（例如 '_label'）。
   'src/logic/items/ItemStatusHandler.ts',
+  // 语言表：各语言自己的名字就该照原样显示，别的是语言代码里的部分。
+  'src/shared/languages.ts',
+  // 这两个文件里只有拿来认系统的浏览器标识和出错信息里的方法名。
+  'src/platform/browser-input.ts',
+  'src/platform/Random.ts',
 ]);
 /** 这些属性名下面的字符串是给玩家看的。name 不算：事件里用它放标识。 */
 const TEXT_PROPERTIES = new Set(['title', 'prompt', 'text', 'label', 'desc', 'description']);

@@ -11,7 +11,21 @@ const SCRIPTS: Partial<Record<LanguageCode, RegExp>> = {
   ja: /[\u3040-\u30ff\u4e00-\u9fff]/,
   ko: /[\uac00-\ud7af]/,
   ru: /[\u0400-\u04ff]/,
+  uk: /[\u0400-\u04ff]/,
+  be: /[\u0400-\u04ff]/,
+  el: /[\u0370-\u03ff\u1f00-\u1fff]/,
+  ar: /[\u0600-\u06ff]/,
+  he: /[\u0590-\u05ff]/,
 };
+
+/** 这种语言的字母表里没有、俄语里有的字母。 */
+const RUSSIAN_ONLY: Partial<Record<LanguageCode, RegExp>> = {
+  uk: /[ыэъё]/i,
+  be: /[ищъ]/i,
+};
+
+/** 由几个普通词组成、在译文里原样出现的专名。 */
+const PROPER_PHRASE = /Pixel[- ](?:Dungeon|Mart)/gi;
 
 /** 译文里可以原样出现的专有名词。 */
 const PROPER = /^(DM|HP|XP|EXP|Yog|Dzewa|Yendor|Goo|Tengu|Ankh)$/i;
@@ -39,6 +53,12 @@ function shapeFlags(en: string, text: string, bare: string, enBare: string): str
   if (count(text.trim(), '\n') !== count(en.trim(), '\n')) {
     found.push('换行数和英文不同');
   }
+  if (text.includes('\\') && !en.includes('\\')) {
+    found.push('多出反斜杠');
+  }
+  if (text.includes('....') && !en.includes('....')) {
+    found.push('连着四个句点');
+  }
   if (text.trim().startsWith('=') && !en.trim().startsWith('=')) {
     found.push('开头多了等号');
   }
@@ -52,13 +72,14 @@ function leftoverEnglish(code: LanguageCode, bare: string): string[] {
     const words = bare.match(/\b(the|you|your|with|this)\b/gi) ?? [];
     return words.length >= 2 ? ['疑似混有英文'] : [];
   }
-  if (!/[a-z]{3}/i.test(bare)) {
+  const rest = bare.replaceAll(PROPER_PHRASE, ' ');
+  if (!/[a-z]{3}/i.test(rest)) {
     return [];
   }
-  if (!script.test(bare)) {
+  if (!script.test(rest)) {
     return ['整条不是该语言的文字'];
   }
-  const words = bare.match(/[A-Za-z]{3,}/g) ?? [];
+  const words = rest.match(/[A-Za-z]{3,}/g) ?? [];
   return words.some((word) => !PROPER.test(word)) ? ['混有拉丁字母词'] : [];
 }
 
@@ -68,6 +89,8 @@ function foreignScript(code: LanguageCode, bare: string): string[] {
     [!['zh-Hans', 'zh-Hant', 'ja'].includes(code), /[\u3040-\u30ff\u4e00-\u9fff]/, '混有中日文字'],
     [code !== 'ru' && code !== 'uk' && code !== 'be', /[\u0400-\u04ff]{2}/, '混有俄文'],
     [code !== 'ko', /[\uac00-\ud7af]/, '混有韩文'],
+    [code !== 'ar', /[\u0600-\u06ff]/, '混有阿拉伯字母'],
+    [true, RUSSIAN_ONLY[code] ?? /(?!)/, '混有俄语字母'],
     [code.startsWith('zh'), /[\u3040-\u30ff]/, '混有假名'],
     [code === 'zh-Hant', SIMPLIFIED, '混有简体字'],
     [code === 'zh-Hans', TRADITIONAL, '混有繁体字'],
@@ -77,13 +100,24 @@ function foreignScript(code: LanguageCode, bare: string): string[] {
   );
 }
 
-/** 数字对不上多半是来源改过数值，它的译文不能配这句英文。 */
+/** 文字里的每个数。千分位的分隔符去掉，小数逗号改成点，全角数字改成半角。 */
+function numbersIn(text: string): string[] {
+  const plain = text
+    .normalize('NFKC')
+    .replaceAll(/(\d)[.,\s](?=\d{3}(?!\d))/g, '$1')
+    .replaceAll(/(\d),(?=\d)/g, '$1.');
+  return plain.match(/\d+(?:\.\d+)?/g) ?? [];
+}
+
+/** 数字对不上多半是来源改过数值，它的译文不能配这句英文。按整个数比，10 和 100 不算同一个。 */
 function numberFlags(text: string, enBare: string): string[] {
-  const wanted = enBare.match(/\d+/g) ?? [];
-  const plain = text.replaceAll(/[\s.,\u00a0]/g, '');
-  const extra = text.match(/\d+\.\d+|[2-9]/g) ?? [];
-  const missing = wanted.some((number) => !plain.includes(number));
-  const added = !NUMBER_WORDS.test(enBare) && extra.some((number) => !enBare.includes(number));
+  const wanted = numbersIn(enBare);
+  const got = numbersIn(text);
+  const missing = wanted.some((number) => !got.includes(number));
+  // 译文里多出的 0 和 1 多半是把 a、no 这类词写成了数字，不算。
+  const added =
+    !NUMBER_WORDS.test(enBare) &&
+    got.some((number) => number !== '0' && number !== '1' && !wanted.includes(number));
   return missing || added ? ['数字和英文对不上'] : [];
 }
 

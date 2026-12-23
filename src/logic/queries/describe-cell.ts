@@ -3,7 +3,7 @@
 // 对应 [WndInfoItem.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndInfoItem.java#TXT_CHEST,TXT_LOCKED_CHEST,TXT_CRYSTAL_CHEST,TXT_TOMB,TXT_SKELETON,TXT_WONT_KNOW,TXT_NEED_KEY,TXT_INSIDE,TXT_OWNER,TXT_REMAINS)。
 
 import { t } from '@logic/queries/i18n';
-import { indefinite } from '@shared/i18n';
+import { indefinite, capitalizeShown } from '@shared/i18n';
 import type { Mob } from '@logic/actors/mobs/Mob';
 import type { CharLook, ItemLook } from '@logic/GameEvent';
 import type { Heap } from '@logic/items/Heap';
@@ -18,7 +18,6 @@ import { Terrain } from '@logic/levels/Terrain';
 import { buffsOfChar } from '@logic/queries/hud';
 import { titleToneOf } from '@logic/queries/item-view';
 import { at, present } from '@shared/at';
-import { Utils } from '@shared/Utils';
 
 export type CellView =
   | { readonly kind: 'unknown'; readonly text: string }
@@ -88,7 +87,7 @@ function mobView(mob: Mob): CellView {
   return {
     kind: 'mob',
     look: mob.look(),
-    title: Utils.capitalize(mob.name),
+    title: capitalizeShown(mob.name),
     text: `${mob.description()}\n\n${t('describeCell.mobStatus', { status: mob.state.status() })}`,
     health: mob.HP / mob.HT,
     buffs: buffsOfChar(mob),
@@ -134,7 +133,7 @@ function heapView(heap: Heap): CellView {
     look: item.look(),
     title: forSale
       ? t('describeCell.sale', { item: item.toString(), price: buyPrice(item) })
-      : Utils.capitalize(item.toString()),
+      : capitalizeShown(item.toString()),
     titleTone: titleToneOf(item),
     text: item.info(),
   };

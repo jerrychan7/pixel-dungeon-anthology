@@ -118,6 +118,22 @@ export function extraKeys(en: unknown, translation: unknown): string[] {
   return missingKeys(translation, en);
 }
 
+/** 英文有字、译文是空白的键。复数词条按每种形式查。 */
+export function emptyKeys(en: unknown, translation: unknown): string[] {
+  const english = new Map(leaves(en));
+  return leaves(translation).flatMap(([key, text]) =>
+    text.trim() === '' && (english.get(key) ?? '').trim() !== '' ? [key] : [],
+  );
+}
+
+/** 和英文一字不差的键。英文里除了占位没有两个连着的字母时不算。 */
+export function sameAsEnglish(en: unknown, translation: unknown): string[] {
+  const english = new Map(leaves(en));
+  return leaves(translation).flatMap(([key, text]) =>
+    english.get(key) === text && /[a-z]{2}/i.test(text.replaceAll(/\{\w*\}/g, ' ')) ? [key] : [],
+  );
+}
+
 function names(text: string): Set<string> {
   return new Set([...text.matchAll(/\{(\w*)\}/g)].map((match) => match[1] ?? ''));
 }

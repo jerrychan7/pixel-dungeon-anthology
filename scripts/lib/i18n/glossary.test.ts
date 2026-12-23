@@ -90,3 +90,9 @@ describe('仓库里的表', () => {
     expect(markdown(table, ['ja'])).toContain('## 机制用词');
   });
 });
+
+test('转小写按那种语言的规则，土耳其语的词形按词干找', () => {
+  expect(uses('tr', 'İksir içtin.', ['iksir'])).toBe(true);
+  expect(uses('tr', 'Yüzüğü aldın.', ['yüzük'])).toBe(true);
+  expect(uses('hu', 'gyűrűt', ['gyűrű'])).toBe(true);
+});

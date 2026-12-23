@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import type { Bundlable } from '@logic/Bundlable';
 import { Mob } from '@logic/actors/mobs/Mob';
 import { setLanguage } from '@shared/i18n';
+import { LANGUAGE_CODES, LANGUAGES } from '@shared/languages';
 import { idOfClass } from '@logic/class-ids';
 import { Dungeon } from '@logic/Dungeon';
 import { Generator } from '@logic/items/Generator';
@@ -174,29 +175,31 @@ describe('中英切换', () => {
     expect(record(killedByBoss(mob(id), DEPTH)).cause?.otherName).toBe(false);
   });
 
-  test.each(['zh-Hant', 'ja', 'ko', 'ru', 'de', 'fr', 'es', 'pt-BR'] as const)(
-    '%s 缺译文时整句用英文，不夹着别的语言',
-    (code) => {
-      const reasons = [
-        killedByMob(mob('actors.mobs.Gnoll'), DEPTH),
-        killedByBoss(mob('actors.mobs.Goo'), DEPTH),
-        killedByWand(new WandOfLightning(), DEPTH),
-        'Killed by discharge of lightning trap on level 3',
-        'Fell to death on level 3',
-        'Obtained the Amulet of Yendor',
-      ];
-      for (const reason of reasons) {
-        // 带主语的几句要重新生成一次才认得出来，这里直接按种类写 cause。
-        const cause = causeFor(reason);
-        useTestLanguage(code);
-        const text = describeResult(reason, cause);
-        setLanguage('en');
-        if (text !== reason) {
-          expect(text).not.toMatch(/Killed|on level|Fell|Obtained|scout|discharge/);
-        }
+  test.each(
+    // 有译文的语言从语言表读；简体中文的样子上面几条已经按原句核对过。
+    LANGUAGE_CODES.filter(
+      (code) => LANGUAGES[code].complete && code !== 'en' && code !== 'zh-Hans',
+    ),
+  )('%s 缺译文时整句用英文，不夹着别的语言', (code) => {
+    const reasons = [
+      killedByMob(mob('actors.mobs.Gnoll'), DEPTH),
+      killedByBoss(mob('actors.mobs.Goo'), DEPTH),
+      killedByWand(new WandOfLightning(), DEPTH),
+      'Killed by discharge of lightning trap on level 3',
+      'Fell to death on level 3',
+      'Obtained the Amulet of Yendor',
+    ];
+    for (const reason of reasons) {
+      // 带主语的几句要重新生成一次才认得出来，这里直接按种类写 cause。
+      const cause = causeFor(reason);
+      useTestLanguage(code);
+      const text = describeResult(reason, cause);
+      setLanguage('en');
+      if (text !== reason) {
+        expect(text).not.toMatch(/Killed|on level|Fell|Obtained|scout|discharge/);
       }
-    },
-  );
+    }
+  });
 
   test('语言缺怪物死因的模板时原样显示', () => {
     const rec = record(killedByMob(mob('actors.mobs.Gnoll'), DEPTH));

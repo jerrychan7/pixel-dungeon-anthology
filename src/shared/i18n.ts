@@ -67,7 +67,8 @@ function englishName(text: string): string {
     return exact + suffix;
   }
   // 句首或标题里的名字改过首字母大写。
-  const lower = produced.get(name.charAt(0).toLowerCase() + name.slice(1));
+  const first = name.charAt(0).toLocaleLowerCase(current === 'test' ? 'en' : current);
+  const lower = produced.get(first + name.slice(1));
   return lower === undefined ? text : Utils.capitalize(lower) + suffix;
 }
 
@@ -82,6 +83,22 @@ function englishParams(params: Values): Values {
 
 export function language(): Language {
   return current;
+}
+
+/**
+ * 给玩家看的全大写文字。按当前语言转：土耳其语的 i 是 İ，希腊语全大写不带重音。
+ * 只用在显示上；进存档、拿来比较的文字不随语言变。
+ */
+export function upperShown(text: string): string {
+  return text.toLocaleUpperCase(current === 'test' ? 'en' : current);
+}
+
+/**
+ * 给玩家看的文字首字母大写，做法同原版的 Utils.capitalize，只多认土耳其语的 i。
+ * 不用 toLocaleUpperCase：希腊语首字母要留着重音。
+ */
+export function capitalizeShown(text: string): string {
+  return current === 'tr' && text.startsWith('i') ? `İ${text.slice(1)}` : Utils.capitalize(text);
 }
 
 /**

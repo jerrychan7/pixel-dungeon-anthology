@@ -2,8 +2,12 @@
 
 import { LANGUAGES, type LanguageCode, type LanguageInfo } from '@shared/languages';
 
-export function languageLabel(code: LanguageCode, percent: number): string {
-  const { name, complete } = LANGUAGES[code];
+export function languageLabel(
+  code: LanguageCode,
+  percent: number,
+  info: Pick<LanguageInfo, 'name' | 'complete'> = LANGUAGES[code],
+): string {
+  const { name, complete } = info;
   return complete ? name : `${name} (${percent}%)`;
 }
 
