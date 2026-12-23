@@ -16,7 +16,9 @@ import {
 } from './lib/i18n/check.ts';
 import { defaultExport, english } from './lib/i18n/bundle.ts';
 import {
+  duplicateNames,
   emptyKeys,
+  NAME_GROUPS,
   extraKeys,
   i18nDirs,
   keys,
@@ -162,6 +164,21 @@ for (const dir of i18nDirs(root)) {
 }
 for (const [code, dirs] of missing) {
   console.log(`${code} 还差 ${totals.get(code)} 条：${dirs.join('，')}`);
+}
+
+// 同一类里两样东西的名字不能译成一样的。没译完的语言只列出来。
+for (const [group, dirs] of Object.entries(NAME_GROUPS)) {
+  for (const code of started) {
+    const tables: [unknown, unknown][] = [];
+    for (const dir of dirs) {
+      const file = join(root, dir, `${code}.ts`);
+      tables.push([await english(root, dir), existsSync(file) ? await defaultExport(file) : {}]);
+    }
+    for (const same of duplicateNames(tables)) {
+      console.log(`${code} ${group}译名相同：${same.join('、')}`);
+      failed += LANGUAGES[code].complete ? 1 : 0;
+    }
+  }
 }
 
 // 术语按对照表翻译。现有不符合的记在 glossary-remaining.json，只许减少。

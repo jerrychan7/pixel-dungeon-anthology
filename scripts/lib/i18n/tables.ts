@@ -134,6 +134,39 @@ export function sameAsEnglish(en: unknown, translation: unknown): string[] {
   );
 }
 
+/** 同一类东西的名字放在哪些词条目录里；同一类里两样东西的名字不该译成一样的。 */
+export const NAME_GROUPS: Readonly<Record<string, readonly string[]>> = {
+  附魔: ['src/logic/items/weapon/enchantments/i18n'],
+  刻印: ['src/logic/items/armor/glyphs/i18n'],
+  戒指: ['src/logic/items/rings/i18n'],
+  药水: ['src/logic/items/potions/i18n'],
+  卷轴: ['src/logic/items/scrolls/i18n'],
+  法杖: ['src/logic/items/wands/i18n'],
+  武器: ['src/logic/items/weapon/melee/i18n', 'src/logic/items/weapon/missiles/i18n'],
+  状态: ['src/logic/actors/buffs/i18n'],
+};
+
+/**
+ * 一类里译名相同、英文名不同的几个键（不分大小写）。只看 `类名.name`；原文本来就同名的不算。
+ * 每一对 [英文词条, 译文词条] 是一个目录的。
+ */
+export function duplicateNames(tables: readonly (readonly [unknown, unknown])[]): string[][] {
+  const found = new Map<string, { key: string; english: string }[]>();
+  for (const [en, translation] of tables) {
+    const english = new Map(leaves(en));
+    for (const [key, text] of leaves(translation)) {
+      if (/^\w+\.name$/.test(key)) {
+        const same = found.get(text.toLowerCase()) ?? [];
+        same.push({ key, english: (english.get(key) ?? '').toLowerCase() });
+        found.set(text.toLowerCase(), same);
+      }
+    }
+  }
+  return [...found.values()]
+    .filter((same) => new Set(same.map((one) => one.english)).size > 1)
+    .map((same) => same.map((one) => one.key));
+}
+
 function names(text: string): Set<string> {
   return new Set([...text.matchAll(/\{(\w*)\}/g)].map((match) => match[1] ?? ''));
 }

@@ -17,6 +17,7 @@ import {
   translatedCodes,
   emptyKeys,
   sameAsEnglish,
+  duplicateNames,
 } from './tables.ts';
 import { hasTranslations, readUpstream, translationProblems } from './translations.ts';
 
@@ -208,4 +209,15 @@ test('空白的译文和与英文一字不差的译文分别找得出来', () =>
   const it = { A: { name: 'Ring of {gem}', hp: '+{n}', yog: ' ', turns: { one: '' } } };
   expect(emptyKeys(en, it)).toEqual(['A.yog', 'A.turns.one']);
   expect(sameAsEnglish(en, it)).toEqual(['A.name']);
+});
+
+test('同一类里译名撞在一起的找得出来，跨目录也算，英文本来同名的不算', () => {
+  const melee = { Spear: { name: 'spear' }, Sword: { name: 'sword', info: 'x' } };
+  const missiles = { Javelin: { name: 'javelin' }, Blade: { name: 'Sword' } };
+  expect(
+    duplicateNames([
+      [melee, { Spear: { name: 'lança' }, Sword: { name: 'espada', info: 'lança' } }],
+      [missiles, { Javelin: { name: 'Lança' }, Blade: { name: 'espada' } }],
+    ]),
+  ).toEqual([['Spear.name', 'Javelin.name']]);
 });

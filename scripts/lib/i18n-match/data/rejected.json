@@ -820,5 +820,11 @@
     "key": "PotionOfStrength_StaApply",
     "lang": "pt-BR",
     "reason": "str 没翻"
+  },
+  {
+    "repo": "shattered",
+    "key": "actors.buffs.cripple.name",
+    "lang": "fr",
+    "reason": "Crippled 和 Slowed 译成同一个词，说成了另一种状态"
   }
 ]
