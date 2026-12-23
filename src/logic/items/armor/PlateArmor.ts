@@ -2,18 +2,18 @@
 
 import { ItemSpriteSheet } from '@content/ItemSpriteSheet';
 import { Armor } from '@logic/items/armor/Armor';
+import { t } from '@logic/items/armor/i18n';
+
+const NAME = () => t('PlateArmor.name');
 
 export class PlateArmor extends Armor {
   constructor() {
     super(5);
-    this.nameValue = 'plate armor';
+    this.nameText = NAME;
     this.imageValue = ItemSpriteSheet.ARMOR_PLATE;
   }
 
   override desc(): string {
-    return (
-      'Enormous plates of metal are joined together into a suit that provides unmatched ' +
-      'protection to any adventurer strong enough to bear its staggering weight.'
-    );
+    return t('PlateArmor.info');
   }
 }

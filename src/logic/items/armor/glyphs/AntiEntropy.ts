@@ -9,9 +9,7 @@ import { Frost } from '@logic/actors/buffs/Frost';
 import { Glyph } from '@logic/items/armor/Armor';
 import { LevelGrid } from '@logic/levels/LevelGrid';
 import { Random, notify } from '@logic/outside';
-import { Utils } from '@shared/Utils';
-
-const TXT_ANTI_ENTROPY = '%s of anti-entropy';
+import { t } from '@logic/items/armor/glyphs/i18n';
 
 const BLUE: Glowing = { color: 0x0000ff, period: 1 };
 
@@ -37,7 +35,7 @@ export class AntiEntropy extends Glyph {
   }
 
   override name(weaponName: string): string {
-    return Utils.format(TXT_ANTI_ENTROPY, weaponName);
+    return t('AntiEntropy.name', { item: weaponName });
   }
 
   override glowing(): Glowing {

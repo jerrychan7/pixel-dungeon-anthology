@@ -10,9 +10,7 @@ import { WandOfBlink } from '@logic/items/wands/WandOfBlink';
 import { LevelGrid } from '@logic/levels/LevelGrid';
 import { Random } from '@logic/outside';
 import { at } from '@shared/at';
-import { Utils } from '@shared/Utils';
-
-const TXT_DISPLACEMENT = '%s of displacement';
+import { t } from '@logic/items/armor/glyphs/i18n';
 
 const BLUE: Glowing = { color: 0x66aaff, period: 1 };
 
@@ -39,7 +37,7 @@ export class Displacement extends Glyph {
   }
 
   override name(weaponName: string): string {
-    return Utils.format(TXT_DISPLACEMENT, weaponName);
+    return t('Displacement.name', { item: weaponName });
   }
 
   override glowing(): Glowing {

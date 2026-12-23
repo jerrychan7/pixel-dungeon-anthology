@@ -17,18 +17,11 @@ import { onReset } from '@logic/reset';
 import { at } from '@shared/at';
 import { NotRegisteredError } from '@shared/NotRegisteredError';
 import { Utils } from '@shared/Utils';
+import { t } from '@logic/items/armor/i18n';
 
 const HITS_TO_KNOW = 10;
 
-const TXT_EQUIP_CURSED = 'your %s constricts around you painfully';
-
-const TXT_IDENTIFY = 'you are now familiar enough with your %s to identify it. It is %s.';
-
 const TXT_TO_STRING = '%s :%d';
-const TXT_BROKEN = 'broken %s :%d';
-
-const TXT_INCOMPATIBLE =
-  'Interaction of different types of magic has erased the glyph on this armor!';
 
 const UNFAMILIRIARITY = 'unfamiliarity';
 const GLYPH = 'glyph';
@@ -145,7 +138,7 @@ export abstract class Armor extends EquipableItem {
       this.cursedKnown = true;
       if (this.cursed) {
         EquipableItem.equipCursed(hero);
-        GLog.n(TXT_EQUIP_CURSED, this.toString());
+        GLog.n(t('Armor.equipCursed', { item: this.toString() }));
       }
 
       hero.sprite.updateArmor(hero.tier());
@@ -189,7 +182,7 @@ export abstract class Armor extends EquipableItem {
   upgradeWithGlyph(inscribe: boolean): this {
     if (this.glyph !== null) {
       if (!inscribe && Random.Int(this.level()) > 0) {
-        GLog.w(TXT_INCOMPATIBLE);
+        GLog.w(t('Armor.incompatible'));
         this.inscribeWith(null);
       }
     } else if (inscribe) {
@@ -225,7 +218,7 @@ export abstract class Armor extends EquipableItem {
       this.hitsToKnow -= 1;
       if (this.hitsToKnow <= 0) {
         this.levelKnown = true;
-        GLog.w(TXT_IDENTIFY, this.name(), this.toString());
+        GLog.w(t('Armor.identify', { item: this.name(), result: this.toString() }));
         Badges.validateItemLevelAquired(this);
       }
     }
@@ -236,9 +229,12 @@ export abstract class Armor extends EquipableItem {
   }
 
   override toString(): string {
-    return this.levelKnown
-      ? Utils.format(this.isBroken() ? TXT_BROKEN : TXT_TO_STRING, super.toString(), this.STR)
-      : super.toString();
+    if (!this.levelKnown) {
+      return super.toString();
+    }
+    return this.isBroken()
+      ? t('Armor.broken', { item: super.toString(), str: this.STR })
+      : Utils.format(TXT_TO_STRING, super.toString(), this.STR);
   }
 
   override name(): string {
@@ -249,44 +245,39 @@ export abstract class Armor extends EquipableItem {
     return (
       this.desc() +
       (this.levelKnown ? this.knownInfo() : this.typicalInfo()) +
-      (this.glyph === null ? '' : 'It is enchanted.') +
+      (this.glyph === null ? '' : t('Armor.enchanted')) +
       this.equippedInfo()
     );
   }
 
   // 下面三个方法是原版 info() 拆出来的。
   private knownInfo(): string {
-    let info =
-      `\n\nThis ${this.name()} provides damage absorption up to ` +
-      `${Math.max(this.DR(), 0)} points per attack. `;
+    let info = t('Armor.absorb', { name: this.name(), absorb: Math.max(this.DR(), 0) });
 
     if (this.STR > Dungeon.hero.STR()) {
       info += this.isEquipped(Dungeon.hero)
-        ? '\n\nBecause of your inadequate strength your ' +
-          'movement speed and defense skill is decreased. '
-        : '\n\nBecause of your inadequate strength wearing this armor ' +
-          'will decrease your movement speed and defense skill. ';
+        ? t('Armor.encumberedWorn')
+        : t('Armor.encumberedUnworn');
     }
     return info;
   }
 
   private typicalInfo(): string {
-    return (
-      `\n\nTypical ${this.name()} provides damage absorption up to ${this.typicalDR()} points per attack ` +
-      ` and requires ${this.typicalSTR()} points of strength. ` +
-      (this.typicalSTR() > Dungeon.hero.STR() ? 'Probably this armor is too heavy for you. ' : '')
-    );
+    const info = t('Armor.typical', {
+      name: this.name(),
+      absorb: this.typicalDR(),
+      str: this.typicalSTR(),
+    });
+    return info + (this.typicalSTR() > Dungeon.hero.STR() ? t('Armor.tooHeavy') : '');
   }
 
   private equippedInfo(): string {
     if (this.isEquipped(Dungeon.hero)) {
-      return (
-        `\n\nYou are wearing the ${this.name()}` +
-        (this.cursed ? ', and because it is cursed, you are powerless to remove it.' : '.')
-      );
+      const words = { name: this.name() };
+      return this.cursed ? t('Armor.wearingCursed', words) : t('Armor.wearing', words);
     }
     if (this.cursedKnown && this.cursed) {
-      return `\n\nYou can feel a malevolent magic lurking within the ${this.name()}.`;
+      return t('Armor.lurking', { name: this.name() });
     }
     return '';
   }

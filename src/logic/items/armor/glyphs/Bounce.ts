@@ -9,9 +9,7 @@ import { Glyph } from '@logic/items/armor/Armor';
 import { LevelGrid } from '@logic/levels/LevelGrid';
 import { Random } from '@logic/outside';
 import { at } from '@shared/at';
-import { Utils } from '@shared/Utils';
-
-const TXT_BOUNCE = '%s of bounce';
+import { t } from '@logic/items/armor/glyphs/i18n';
 
 export class Bounce extends Glyph {
   override proc(armor: Armor, attacker: Char, defender: Char, damage: number): number {
@@ -43,6 +41,6 @@ export class Bounce extends Glyph {
   }
 
   override name(weaponName: string): string {
-    return Utils.format(TXT_BOUNCE, weaponName);
+    return t('Bounce.name', { item: weaponName });
   }
 }

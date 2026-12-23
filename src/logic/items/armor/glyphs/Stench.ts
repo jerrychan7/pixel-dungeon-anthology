@@ -9,9 +9,7 @@ import { GameScene } from '@logic/GameScene';
 import { Glyph } from '@logic/items/armor/Armor';
 import { LevelGrid } from '@logic/levels/LevelGrid';
 import { Random } from '@logic/outside';
-import { Utils } from '@shared/Utils';
-
-const TXT_STENCH = '%s of stench';
+import { t } from '@logic/items/armor/glyphs/i18n';
 
 const GREEN: Glowing = { color: 0x22cc44, period: 1 };
 
@@ -27,7 +25,7 @@ export class Stench extends Glyph {
   }
 
   override name(weaponName: string): string {
-    return Utils.format(TXT_STENCH, weaponName);
+    return t('Stench.name', { item: weaponName });
   }
 
   override glowing(): Glowing {

@@ -8,9 +8,7 @@ import { Glyph } from '@logic/items/armor/Armor';
 import { LevelGrid } from '@logic/levels/LevelGrid';
 import { LightningTrap } from '@logic/levels/traps/LightningTrap';
 import { Random, notify } from '@logic/outside';
-import { Utils } from '@shared/Utils';
-
-const TXT_POTENTIAL = '%s of potential';
+import { t } from '@logic/items/armor/glyphs/i18n';
 
 const BLUE: Glowing = { color: 0x66ccee, period: 1 };
 
@@ -36,7 +34,7 @@ export class Potential extends Glyph {
   }
 
   override name(weaponName: string): string {
-    return Utils.format(TXT_POTENTIAL, weaponName);
+    return t('Potential.name', { item: weaponName });
   }
 
   override glowing(): Glowing {

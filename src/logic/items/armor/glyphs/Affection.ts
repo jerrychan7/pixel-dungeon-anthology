@@ -9,9 +9,7 @@ import { Glyph } from '@logic/items/armor/Armor';
 import { LevelGrid } from '@logic/levels/LevelGrid';
 import { Random } from '@logic/outside';
 import { GameMath } from '@shared/GameMath';
-import { Utils } from '@shared/Utils';
-
-const TXT_AFFECTION = '%s of affection';
+import { t } from '@logic/items/armor/glyphs/i18n';
 
 const PINK: Glowing = { color: 0xff4488, period: 1 };
 
@@ -40,7 +38,7 @@ export class Affection extends Glyph {
   }
 
   override name(weaponName: string): string {
-    return Utils.format(TXT_AFFECTION, weaponName);
+    return t('Affection.name', { item: weaponName });
   }
 
   override glowing(): Glowing {

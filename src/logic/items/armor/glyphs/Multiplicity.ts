@@ -11,9 +11,7 @@ import { WandOfBlink } from '@logic/items/wands/WandOfBlink';
 import { LevelGrid } from '@logic/levels/LevelGrid';
 import { Random } from '@logic/outside';
 import { at, present } from '@shared/at';
-import { Utils } from '@shared/Utils';
-
-const TXT_MULTIPLICITY = '%s of multiplicity';
+import { t } from '@logic/items/armor/glyphs/i18n';
 
 const PINK: Glowing = { color: 0xccaa88, period: 1 };
 
@@ -49,7 +47,7 @@ export class Multiplicity extends Glyph {
   }
 
   override name(weaponName: string): string {
-    return Utils.format(TXT_MULTIPLICITY, weaponName);
+    return t('Multiplicity.name', { item: weaponName });
   }
 
   override glowing(): Glowing {

@@ -14,8 +14,7 @@ import { GLog } from '@logic/GLog';
 import { Glyph } from '@logic/items/armor/Armor';
 import { Random } from '@logic/outside';
 import { Utils } from '@shared/Utils';
-
-const TXT_VISCOSITY = '%s of viscosity';
+import { t } from '@logic/items/armor/glyphs/i18n';
 
 const PURPLE: Glowing = { color: 0x8844cc, period: 1 };
 
@@ -35,7 +34,7 @@ export class Viscosity extends Glyph {
       }
       debuff.prolong(damage);
 
-      defender.sprite.showStatus('warning', 'deferred %d', damage);
+      defender.sprite.showStatus('warning', t('Viscosity.status', { damage }));
 
       return 0;
     }
@@ -43,7 +42,7 @@ export class Viscosity extends Glyph {
   }
 
   override name(weaponName: string): string {
-    return Utils.format(TXT_VISCOSITY, weaponName);
+    return t('Viscosity.name', { item: weaponName });
   }
 
   override glowing(): Glowing {
@@ -83,7 +82,7 @@ export class DeferedDamage extends Buff {
   }
 
   override toString(): string {
-    return Utils.format('Defered damage (%d)', this.damage);
+    return t('Viscosity.deferred', { damage: this.damage });
   }
 
   override act(): boolean {
@@ -94,7 +93,7 @@ export class DeferedDamage extends Buff {
         Dungeon.fail(
           Utils.format(ResultDescriptions.GLYPH, 'enchantment of viscosity', Dungeon.depth),
         );
-        GLog.n('The enchantment of viscosity killed you...');
+        GLog.n(t('Viscosity.killed'));
 
         Badges.validateDeathFromGlyph();
       }

@@ -16,17 +16,16 @@ import { LevelGrid } from '@logic/levels/LevelGrid';
 import { notify } from '@logic/outside';
 import { ask } from '@logic/questions';
 import { at } from '@shared/at';
+import { t } from '@logic/items/armor/i18n';
 
-const TXT_FOV = 'You can only jump to an empty location in your field of view';
+const NAME = () => t('RogueArmor.name');
 
 const AC_SPECIAL = 'SMOKE BOMB';
-
-const TXT_NOT_ROGUE = 'Only rogues can use this armor!';
 
 export class RogueArmor extends ClassArmor {
   constructor() {
     super();
-    this.nameValue = 'rogue garb';
+    this.nameText = NAME;
     this.imageValue = ItemSpriteSheet.ARMOR_ROGUE;
   }
 
@@ -35,7 +34,7 @@ export class RogueArmor extends ClassArmor {
   }
 
   override doSpecial(): void {
-    ask({ kind: 'cell', prompt: 'Choose a location to jump to' }, (answer) => {
+    ask({ kind: 'cell', prompt: t('RogueArmor.prompt') }, (answer) => {
       if (answer === null) {
         return;
       }
@@ -55,7 +54,7 @@ export class RogueArmor extends ClassArmor {
       !(at(LevelGrid.passable, target) || at(LevelGrid.avoid, target)) ||
       Actor.findChar(target) !== null
     ) {
-      GLog.w(TXT_FOV);
+      GLog.w(t('RogueArmor.fov'));
       return;
     }
 
@@ -90,14 +89,11 @@ export class RogueArmor extends ClassArmor {
     if (hero.heroClass === HeroClass.ROGUE) {
       return super.doEquip(hero);
     }
-    GLog.w(TXT_NOT_ROGUE);
+    GLog.w(t('RogueArmor.notRogue'));
     return false;
   }
 
   override desc(): string {
-    return (
-      'Wearing this dark garb, a rogue can perform a trick, that is called "smoke bomb" ' +
-      '(though no real explosives are used): he blinds enemies who could see him and jumps aside.'
-    );
+    return t('RogueArmor.info');
   }
 }

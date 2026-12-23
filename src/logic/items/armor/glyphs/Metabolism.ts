@@ -6,9 +6,7 @@ import type { Glowing } from '@logic/items/Item';
 import { Hunger } from '@logic/actors/buffs/Hunger';
 import { Glyph } from '@logic/items/armor/Armor';
 import { Random, notify } from '@logic/outside';
-import { Utils } from '@shared/Utils';
-
-const TXT_METABOLISM = '%s of metabolism';
+import { t } from '@logic/items/armor/glyphs/i18n';
 
 const RED: Glowing = { color: 0xcc0000, period: 1 };
 
@@ -39,7 +37,7 @@ export class Metabolism extends Glyph {
   }
 
   override name(weaponName: string): string {
-    return Utils.format(TXT_METABOLISM, weaponName);
+    return t('Metabolism.name', { item: weaponName });
   }
 
   override glowing(): Glowing {
