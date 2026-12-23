@@ -36,7 +36,21 @@
 
 - 点头像：英雄不在镜头里就先移过去，用画面的 `focusHeroIfHidden()`，再打开英雄窗口。[StatusPane.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/StatusPane.java#L74-L83) 不要求英雄准备好。
 - 打开状态栏时数一遍铁钥匙，这是规则，已经归进入一层的结算，见[到达以后的结算](rules-in-windows-and-scenes.md#到达以后的结算)。
-- 滴血和升级的星星用 CSS 动画代替，不另开画布。
+- 滴血和升级的星星用 CSS 动画代替，不另开画布，在 [status-particles.tsx](/src/ui/hud/status-particles.tsx)。血滴的大小、颜色、下落、淡入和出现的间隔照原版 [BloodParticle.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/effects/particles/BloodParticle.java#BloodParticle,reset,update)，星星的个数、速度、下落、大小和透明度照原版 [Speck.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/effects/Speck.java#reset,update)。和原版的差别：
+  - 原版每滴血从头像里随机一个不透明的像素出来，网页版轮流从固定的 8 个点出来。
+  - 浏览器开了「减少动态效果」时，不画血滴和星星，见[减少动态效果](#减少动态效果)。
+- 低于四分之一时头像是固定的一层红（`0xcc0000`，40%），生命条和经验条用原版的 `hp_bar.png`、`exp_bar.png` 横向拉伸。[StatusPane.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/StatusPane.java#update,hp,exp)
+
+### 减少动态效果
+
+原版没有这个设置。浏览器开了「减少动态效果」时，地牢界面里停掉这些：
+
+- 低血量的血滴和升级的星星不画。
+- 忙碌图标不转，仍然显示。
+- 物品的发光不闪，固定在一半的颜色上。
+- 徽章横幅上的星光不画。
+
+下面这些只出现一下，用来告诉玩家发生了什么，仍然保留：消失的状态图标放大淡出、标签出现时闪一下白、金币数淡出、捡起的物品飞向背包按钮、首领死亡和游戏结束的横幅、徽章横幅。
 
 ### 状态图标 BuffIndicator
 
@@ -85,7 +99,7 @@
 - 英雄没准备好时全部变暗不能点，死了以后只有背包能点。[Toolbar.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/Toolbar.java#lastEnabled,update:143-159)
 - 第二格不一定显示。显示时背包按钮往左让。[Toolbar.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/Toolbar.java#secondQuickslot:167-169,secondQuickslot:171-176) 显不显示的规则见[两边各实现什么](logic-to-view-calls.md#两边各实现什么)。
 - 捡起物品时，物品的图从左上方飞进背包按钮并缩小，0.2 秒。连着捡时后一件顶掉前一件。[Toolbar.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/Toolbar.java#pickedUp,pickup,PickedUpItem,DISTANCE,DURATION,dstX,dstY,left,reset,update:358-374) 由 `pickedUp` 事件触发，用 CSS 动画。
-- 金币数在变化后显示两秒，后一秒淡出，叠在背包按钮上。[GoldIndicator.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/GoldIndicator.java#GoldIndicator,TIME,lastValue,tf,time,createChildren,layout,update) 每次建地牢界面时上次的值从 0 开始，所以有金币时一进来就显示一次。
+- 金币数在变化后显示两秒，后一秒淡出，叠在背包按钮上。[GoldIndicator.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/GoldIndicator.java#GoldIndicator,TIME,lastValue,tf,time,createChildren,layout,update) 数字水平居中，贴着按钮的底边。每次建地牢界面时上次的值从 0 开始，所以有金币时一进来就显示一次。
 
 ### 点到的格子给谁
 
@@ -105,7 +119,7 @@
 ### 查看一格
 
 1. 如果逻辑正在问格子，先用 `null` 回答。
-2. 界面记下「正在查看」，显示提示条。这个状态只在界面里，画面和逻辑都不知道。
+2. 界面记下「正在查看」，显示提示条。提示条盖在日志、攻击按钮和工具栏上面。提示条的上沿固定在屏幕底往上 60 个原版像素处，不挤开日志和攻击按钮。[GameScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/GameScene.java#prompt:433-434)这个状态只在界面里，画面和逻辑都不知道。
 3. 收到格子以后调用 `GameQueries.describeCell(格子)`，按结果打开窗口。[Toolbar.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/Toolbar.java#informer,onSelect,prompt)
 4. 收到任何 `ask`，或者英雄的 `idle` 事件，就结束查看，收起提示条。
 
@@ -113,8 +127,11 @@
 
 [QuickSlot.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/QuickSlot.java#QuickSlot,TXT_SELECT_ITEM,primary:39-39,secondary:40-40,itemInSlot,slot,crossB,createChildren,layout) 外面的工具按钮只提供底图和位置。[Toolbar.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/Toolbar.java#QuickslotTool,slot,createChildren:302-307,layout:310-313,enable:316-319)
 
-- 钥匙的 `status()` 末尾是字符 `\u007F`，原版的位图字体把它画成一个图形，网页字体里没有，界面换成别的符号。
+- 钥匙的 `status()` 末尾是字符 `\u007F`，原版的位图字体把它画成一个图形，系统字体里没有，界面现在换成别的符号。系统字体将替换为[由原版字体图生成的字体](../architecture/tech-stack.md#界面文字用的字体)，替换以后改用这个字体里的 `\uE000`。
 - 里面是一个物品格。物品能用（有数量，并且在身上）时，点它调用 `tapQuickslot`；空的、用完的、不在身上的，点了打开选物品的窗口，范围是 `quickslot`，选好以后调用 `setQuickslot`。长按总是打开选物品的窗口。[QuickSlot.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/QuickSlot.java#onClick:125-127,onLongClick:130-133,onSelect,L81-L103) 用完的格子变淡，但点击会落到外面那层按钮上，所以仍然有反应。
+- 按下能用的格子时只把物品图标提白（`lightness(0.7)`），三个角的文字不变。[QuickSlot.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/QuickSlot.java#createChildren)
+- 能不能用除了在 `quickslotChanged` 时更新，英雄每次从没准备好变成准备好时也要重读：原版这时给每个工具按钮调用 `enable`，快捷栏跟着重算。只靠事件的话，事件发出时装备可能还没放到位。[Toolbar.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/Toolbar.java#update,enable:316-319)
+- 工具按钮和快捷栏的底框不能点时盖一层 `0x7B8073`、70%。[Toolbar.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/Toolbar.java#BGCOLOR,enable:276-285)
 - 工具栏不能点时两格都不能点。[QuickSlot.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/QuickSlot.java#enable,enableSlot)
 - 内容在 `quickslotChanged` 时更新。[QuickSlot.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/QuickSlot.java#primary:54-57,secondary:59-62,item,refresh)
 - 瞄准时格子上叠一个准星，由 `aim` 事件开关；目标身上的准星由画布画。[QuickSlot.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/QuickSlot.java#crossM,targeting,cancel)
@@ -132,7 +149,7 @@
 - 英雄准备好、没有麻痹的每一帧都断开，所以每个回合的消息另起一段。[GameLog.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/GameLog.java#newLine) [GameScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/GameScene.java#update) 网页版在每帧 `hud()` 以后做。
 - 监听者只在地牢界面存在时登记，要在 `enterLevel()` 之前登记好，进层的几条消息在那里面发出。
 - 段落跨楼层保留，开新局和读档时清空。[GameLog.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/GameLog.java#Entry,text,color,wipe)
-- 行数取决于宽度和字体。HTML 里要量：渲染以后用元素高度除以行高。
+- 行数取决于宽度和字体。HTML 里要量：渲染以后用元素高度除以行高。现在用的是系统字体，将替换为[由原版字体图生成的字体](../architecture/tech-stack.md#界面文字用的字体)，替换以后每行的字数会变。
 
 ## 选格子的提示
 
@@ -164,7 +181,7 @@
 
 ## 地牢以外的页面
 
-页面之间怎样切换，由 `src/ui/` 里一个信号记着现在是哪一页。原版有两种切换：菜单类页面之间直接换，其余从黑色淡入一秒。[PixelScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/PixelScene.java#noFade,fadeIn:252-258) [PixelDungeon.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/PixelDungeon.java#switchNoFade) 网页版用 CSS 做淡入。
+页面之间怎样切换，由 `src/ui/` 里一个信号记着现在是哪一页。原版有两种切换：菜单类页面之间直接换，其余从黑色淡入一秒。[PixelScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/PixelScene.java#noFade,fadeIn:252-258) [PixelDungeon.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/PixelDungeon.java#switchNoFade) 网页版用 CSS 做淡入：和原版一样在整个窗口上盖一层黑色，一秒里变透明。页面本身的透明度不动，页面里的加法混合在淡入期间才能照常加到拱门上。哪次换页要淡入由 `src/ui/pages/navigation.ts` 的 `fadesIn` 决定。
 
 共用的装饰：
 
@@ -186,7 +203,7 @@
 
 - 标题图、会明暗变化的符号、两支火把、四个大按钮（开始、排行榜、徽章、关于）、版本号、左上角的设置按钮。[TitleScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/TitleScene.java#TitleScene,TXT_PLAY,TXT_HIGHSCORES,TXT_BADGES,TXT_ABOUT,create,placeTorch,DashboardItem,SIZE,IMAGE_SIZE,image,label,createChildren,layout,onTouchDown,onTouchUp) 设置按钮打开标题页那一版[设置](html-windows.md#设置-wndsettings)。[PrefsButton.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/PrefsButton.java#PrefsButton,image,createChildren,layout,onTouchDown,onTouchUp,onClick)
 - 四个按钮横屏排一行，竖屏排两行两列。
-- 火把是画布上的粒子效果，归画面的 `Fireball`。
+- 火把是画布上的粒子效果，归画面的 `Fireball`。网页版用一块只盖住标题图周围的小画布，经画图接口画，底是黑色，用 `mix-blend-mode: plus-lighter` 加到页面上；离开标题页时停掉。系统开了减少动态效果，或者画布画不起来时，显示静止的图。光晕、火焰、火星和它们的参数见 [Fireball.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/effects/Fireball.java#createChildren,layout,update,draw)。
 - 数据只有版本号。
 
 ### 选职业页 StartScene
@@ -242,14 +259,14 @@
 - 护身符的图、光芒、隔一段时间闪一下的星星；第一次捡到时还有一段话。[AmuletScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/AmuletScene.java#AmuletScene,WIDTH,BTN_HEIGHT,SMALL_GAP,LARGE_GAP,TXT,noText,amulet,create,timer,update) 有没有这段话由 `leave` 事件的 `noText` 给。
 - 选结束：`endWithAmulet()`，再去标题页或排行榜页；选留下，或者按返回键：去过场页，`loadGame(职业)`。[AmuletScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/AmuletScene.java#TXT_EXIT,TXT_STAY,onBackPressed) 规则见[护身符页和结局页](rules-in-windows-and-scenes.md#护身符页和结局页)。
 - `leave` 事件的 `noText` 是真时，选结束以后去标题页，否则去排行榜页。
-- `endWithAmulet()` 在 `closeLevel()` 之后调用，它给的徽章不发事件，没有横幅。原版的横幅加在马上被换掉的页面上，也看不到。
+- `endWithAmulet()` 在 `closeLevel()` 之后调用，这一步新得到的徽章照样发 `badge` 事件。界面只放徽章声，不显示横幅：原版把横幅加在马上被换掉的护身符页上，玩家只听得到声音。
 - 数据：现在这一局的职业。
 
 ### 结局页 SurfaceScene
 
 - 一个带框的小窗，里面是天空、星星、云、随风摆的草、英雄和宠物；点整片天空的任何地方宠物都会跳。[SurfaceScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/SurfaceScene.java#SurfaceScene,FRAME_WIDTH,FRAME_HEIGHT,FRAME_MARGIN_TOP,FRAME_MARGIN_X,BUTTON_HEIGHT,SKY_WIDTH,SKY_HEIGHT,NSTARS,NCLOUDS,viewport,create) 白天和夜里样子不同，由夜间标记决定，星星只有夜里有。
 - 下面一个「Game Over」按钮，回标题页。返回键没有作用。[SurfaceScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/SurfaceScene.java#onBackPressed)
-- 进来时给走出地牢的徽章，离开时保存徽章。网页版由 `reachSurface()` 做，见[缺的方法](#gamequeries-还缺哪些查询)。[SurfaceScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/SurfaceScene.java#destroy)
+- 进来时给走出地牢的徽章，第一次得到时这一页上有横幅和声音；离开时保存徽章。网页版由 `reachSurface()` 做，见[缺的方法](#gamequeries-还缺哪些查询)。[SurfaceScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/SurfaceScene.java#destroy)
 
 **建议：小窗里的画归画面，用一张单独的小画布；外框、按钮、页面归界面。** 里面的东西是：渐变的天空，[SurfaceScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/SurfaceScene.java#Sky,day,night,texture,verticesBuffer,draw) 飘动的云，[SurfaceScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/SurfaceScene.java#Cloud,lastIndex,update:290-297) 英雄的头像，[SurfaceScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/SurfaceScene.java#Avatar,WIDTH:302-302,HEIGHT:303-303) 逐帧动画的宠物，[SurfaceScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/SurfaceScene.java#Pet,idle,jump:314-314,jump:332-334,onComplete) 每帧随机摆动、带斜切的草。[SurfaceScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/SurfaceScene.java#GrassPatch,WIDTH:346-346,HEIGHT:347-347,tx,ty,a,angle,forward,update:370-379,updateMatrix)
 
@@ -387,5 +404,4 @@ interface ItemDetails {
 
 ## 还没定的事
 
-1. **标题页的火把。** 建议第一版用静止的图，以后再用小画布放粒子。
-2. **选职业页和徽章页离开时要不要保存徽章。** 原版都保存。[StartScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/StartScene.java#destroy) [BadgesScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/BadgesScene.java#destroy) 这两页不产生新的徽章，建议不保存。
+1. **选职业页和徽章页离开时要不要保存徽章。** 原版都保存。[StartScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/StartScene.java#destroy) [BadgesScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/BadgesScene.java#destroy) 这两页不产生新的徽章，建议不保存。

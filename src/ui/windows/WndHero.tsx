@@ -1,12 +1,14 @@
 // 对应 [WndHero.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndHero.java#WndHero,TXT_STATS,TXT_BUFFS,StatsTab,TXT_CATALOGUS,TXT_JOURNAL,BuffsTab,buffSlot)。
 // 打开时 frame 给 'tab-set'。内容是打开那一刻的样子。
+// 对应 [WndHero.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndHero.java#stats,buffs,icons,film)。
 
 import type { BuffView } from '@logic/queries/hud';
 import type { HeroSheetView } from '@logic/queries/windows';
-import { createSignal, For, Show } from 'solid-js';
+import { createSignal, For } from 'solid-js';
 import { Button } from '../widgets/Button';
 import { Icon } from '../widgets/Icon';
 import { IconTitle } from '../widgets/IconTitle';
+import { TabPage, TabPages } from '../widgets/TabPages';
 import { Tabs } from '../widgets/Tabs';
 import { heroStats, largeBuffRect } from './info-layout';
 import './windows.css';
@@ -25,9 +27,41 @@ export function WndHero(props: {
       selected={tab()}
       onSelect={setTab}
     >
-      <Show
-        when={tab() === 0}
-        fallback={
+      <TabPages>
+        <TabPage shown={tab() === 0}>
+          <IconTitle title={props.sheet.title} />
+          <div class="pd-actions">
+            <Button
+              onClick={() => {
+                props.onCatalogue();
+              }}
+            >
+              Catalogus
+            </Button>
+            <Button
+              onClick={() => {
+                props.onJournal();
+              }}
+            >
+              Journal
+            </Button>
+          </div>
+          <For each={heroStats(props.sheet)}>
+            {(group) => (
+              <dl class="pd-hero-stats">
+                <For each={group}>
+                  {([label, value]) => (
+                    <>
+                      <dt>{label}</dt>
+                      <dd>{value}</dd>
+                    </>
+                  )}
+                </For>
+              </dl>
+            )}
+          </For>
+        </TabPage>
+        <TabPage shown={tab() === 1}>
           <ul class="pd-rows">
             <For each={props.buffs}>
               {(buff) => (
@@ -38,40 +72,8 @@ export function WndHero(props: {
               )}
             </For>
           </ul>
-        }
-      >
-        <IconTitle title={props.sheet.title} />
-        <div class="pd-actions">
-          <Button
-            onClick={() => {
-              props.onCatalogue();
-            }}
-          >
-            Catalogus
-          </Button>
-          <Button
-            onClick={() => {
-              props.onJournal();
-            }}
-          >
-            Journal
-          </Button>
-        </div>
-        <For each={heroStats(props.sheet)}>
-          {(group) => (
-            <dl class="pd-hero-stats">
-              <For each={group}>
-                {([label, value]) => (
-                  <>
-                    <dt>{label}</dt>
-                    <dd>{value}</dd>
-                  </>
-                )}
-              </For>
-            </dl>
-          )}
-        </For>
-      </Show>
+        </TabPage>
+      </TabPages>
     </Tabs>
   );
 }

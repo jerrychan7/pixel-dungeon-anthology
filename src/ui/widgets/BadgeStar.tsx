@@ -1,12 +1,12 @@
-// 徽章图标上的星光。放在和图标同样大小的定位容器里。
+// 徽章图标上的星光。放在和放大后的图标同样大小的定位容器里。徽章页、徽章窗口和得到徽章的横幅共用。
 // 对应 [BadgeBanner.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/effects/BadgeBanner.java#highlight)
-// 和 [Speck.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/effects/Speck.java#DISCOVER,LIGHT) 里这种光点的样子。
+// 对应 [Speck.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/effects/Speck.java#DISCOVER,LIGHT) 里这种光点的样子。
 
 import { Assets } from '@content/Assets';
 import { badgeHighlight } from '@content/badge-highlight';
 import { gridRect } from '@content/sheets';
-import { Icon } from '../widgets/Icon';
-import './star.css';
+import { Icon } from './Icon';
+import './badge-star.css';
 
 export function BadgeStar(props: {
   image: number;

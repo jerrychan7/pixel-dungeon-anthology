@@ -17,12 +17,24 @@
   font:
     calc(var(--px) * 7) / 1.3 system-ui,
     sans-serif;
-  animation: pd-fade-in 1s;
+}
+
+/* 从黑色淡入：整个窗口盖一层黑色，一秒里变透明，菜单类页面之间换页时不盖（见 navigation.ts）。
+   不能改页面自己的透明度，那样页面里的加法混合在淡入期间加不到后面的拱门上。 */
+.pd-fading .pd-page::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: #000;
+  pointer-events: none;
+  opacity: 0;
+  animation: pd-fade-in 1s linear;
 }
 
 @keyframes pd-fade-in {
   from {
-    opacity: 0;
+    opacity: 1;
   }
 }
 
@@ -257,6 +269,7 @@
 /* 标题页 */
 .pd-title-page {
   gap: 0;
+  overflow-x: hidden;
 }
 
 .pd-logo {
@@ -294,21 +307,12 @@
   }
 }
 
-/* 火把的中心在标题图左右两边往里 18、往下 20 处。 */
+/* 系统开了减少动态效果时的静止火把。 */
 .pd-torch {
   position: absolute;
-  top: calc(var(--px) * 4);
   width: calc(var(--px) * 32);
   height: calc(var(--px) * 32);
   mix-blend-mode: plus-lighter;
-}
-
-.pd-torch-left {
-  left: calc(var(--px) * 2);
-}
-
-.pd-torch-right {
-  right: calc(var(--px) * 2);
 }
 
 .pd-torch > .pd-sprite {
@@ -321,7 +325,21 @@
   translate: 0 calc(var(--px) * -6);
 }
 
+/* 画火把的画布，底是黑色，加到后面的拱门和标题图上。 */
+.pd-torches {
+  position: absolute;
+  mix-blend-mode: plus-lighter;
+  pointer-events: none;
+}
+
+.pd-torch-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 .pd-dashboard {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(2, calc(var(--px) * 48));
 }
@@ -559,7 +577,6 @@
 /* 系统开了「减少动态效果」时停掉这一页的动画：标题符号和光芒静止着显示，
    光点（不放动画时是透明的）不出现，页面不淡入。拱门在上面单独停。 */
 @media (prefers-reduced-motion: reduce) {
-  .pd-page,
   .pd-signs,
   .pd-flare,
   .pd-light {
@@ -568,5 +585,9 @@
 
   .pd-shield .pd-avatar {
     transition: none;
+  }
+
+  .pd-fading .pd-page::after {
+    content: none;
   }
 }

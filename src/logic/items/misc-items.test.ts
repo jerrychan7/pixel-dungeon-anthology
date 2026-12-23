@@ -81,6 +81,12 @@ describe('金币', () => {
     expect(new Gold(7).doPickUp(world.hero)).toBe(true);
     expect([Dungeon.gold, Statistics.goldCollected]).toEqual([12, 7]);
     expect(world.hero.belongings.backpack.items).toEqual([]);
+    expect(world.view.events).toContainEqual({
+      kind: 'sound',
+      name: 'snd_gold.mp3',
+      volume: 1,
+      rate: { min: 0.9, max: 1.1 },
+    });
   });
 
   test('存档保住金额', () => {

@@ -14,8 +14,12 @@ export function WndInfoMob(props: {
 }) {
   return (
     <>
-      <IconTitle icon={props.icon} title={props.view.title} health={props.view.health} />
-      <BuffIndicator buffs={props.view.buffs} />
+      <IconTitle
+        icon={props.icon}
+        title={props.view.title}
+        health={props.view.health}
+        beside={<BuffIndicator buffs={props.view.buffs} />}
+      />
       <HighlightedText text={props.view.text} />
     </>
   );

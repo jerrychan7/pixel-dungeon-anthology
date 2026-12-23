@@ -1,10 +1,11 @@
 // 地牢页里开什么窗口、问题和点到的格子交给谁、按键做什么。这里不碰页面，窗口的内容只是数据，
 // 画出来由 DungeonUi.tsx 做。
 // 对应 [GameScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/GameScene.java#selectItem,handleCell,onBackPressed,onMenuPressed)、
-// [WndBag.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBag.java#lastBag,lastMode,seedPouch)、
-// [WndBlacksmith.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBlacksmith.java#WndBlacksmith)、
-// [WndGame.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndGame.java#WndGame)。
+// 对应 [WndBag.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBag.java#lastBag,lastMode,seedPouch)、
+// 对应 [WndBlacksmith.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBlacksmith.java#WndBlacksmith)、
+// 对应 [WndGame.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndGame.java#WndGame)。
 // 点格子算什么在 cell-selection.ts，英雄、图鉴、日志簿、查看的窗口在 info-windows.ts。
+// 对应 [QuickSlot.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/QuickSlot.java#TXT_SELECT_ITEM)、[WndBag.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBag.java#onMenuPressed,onBackPressed)、[WndBlacksmith.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBlacksmith.java#TXT_SELECT)。
 
 import { CHAPTERS } from '@content/story-texts';
 import type { HeroClass } from '@logic/actors/hero/HeroClass';
@@ -305,7 +306,7 @@ export function createSession<C>(deps: SessionDeps<C>) {
   const openBag = (bag?: BagKind): void => {
     selection.drop();
     let bagKey = 0;
-    // 动作按钮和长按都要先收起窗口，再用物品：用的过程中可能接着开新窗口。
+    // 点动作按钮要先收起窗口，再用物品：用的过程中可能接着开新窗口。
     const use = (ref: ItemRef, action: string): void => {
       if (stack.close(bagKey)) {
         input.useItem(ref, action);
@@ -338,10 +339,12 @@ export function createSession<C>(deps: SessionDeps<C>) {
           const details = queries.bags().goldDetails;
           open(details.title, { kind: 'item', details });
         },
+        // 长按只把物品放进第一格快捷栏并关窗口，不用它。
+        // 原版见 [WndBag.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBag.java#onLongClick)。
         onLongPress: (item) => {
           const action = queries.itemDetails(item.ref)?.defaultAction;
-          if (action !== null && action !== undefined) {
-            use(item.ref, action);
+          if (action !== null && action !== undefined && stack.close(bagKey)) {
+            input.setQuickslot(1, item.ref);
           }
         },
       }),

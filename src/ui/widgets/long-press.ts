@@ -1,8 +1,11 @@
-// 对应 [Button.java](/pd.ignore/original/PD-classes/com/watabou/noosa/ui/Button.java#longClick,pressed,pressTime,processed,update,onTouchDown:81-81,onTouchUp:82-82,onClick:83-83,onLongClick)。
+// 对应 [Button.java](/pd.ignore/original/PD-classes/com/watabou/noosa/ui/Button.java#longClick,pressed,pressTime,processed,update,onTouchDown:81-81,onTouchUp:82-82,onClick:83-83,onLongClick,Button)。
 // HTML 没有长按事件，这里用指针按下、抬起和定时器做。处理了长按就不再算点击；没处理的松开时仍算点击。
-// 原版长按时震动一下，由 onLongPress 自己决定。
+// 原版处理了长按时震动 50 毫秒。这里只在定时器到时且处理了长按时震动，浏览器没有
+// navigator.vibrate 时不震动；鼠标右键和键盘的长按（longPress()）不震动。
+// 对应 [Game.java](/pd.ignore/original/PD-classes/com/watabou/noosa/Game.java#vibrate)。
 
 export const LONG_PRESS_MS = 1000;
+const VIBRATE_MS = 50;
 
 export interface LongPressOptions {
   readonly onClick: () => void;
@@ -51,6 +54,9 @@ export function createLongPress(options: LongPressOptions): LongPress {
         cancel = schedule(() => {
           cancel = null;
           handled = options.onLongPress?.() ?? false;
+          if (handled && 'vibrate' in navigator) {
+            navigator.vibrate(VIBRATE_MS);
+          }
         }, LONG_PRESS_MS);
       }
     },

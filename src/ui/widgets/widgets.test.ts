@@ -1,10 +1,14 @@
 // 覆盖：[Chrome.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Chrome.java#get)、[Button.java](/pd.ignore/original/PD-classes/com/watabou/noosa/ui/Button.java#longClick,processed,onLongClick)、[Highlighter.java](/pd.ignore/original/PD-classes/com/watabou/utils/Highlighter.java#text)。
 
+import { Assets } from '@content/Assets';
 import { Icons } from '@content/Icons';
 import type { ItemView } from '@logic/queries/item-view';
-import { describe, expect, test } from 'vitest';
+import { setSoundPlayer } from '@render/sound';
+import { describe, expect, test, vi } from 'vitest';
 import { assetUrl, provideAssets } from './assets';
 import { Chrome, chromeCss } from './chrome';
+import { clickOnPress, pressSound } from './click';
+import { pressHandlers } from './press-handlers';
 import { splitHighlighted } from './highlight';
 import { keyAction } from './key-action';
 import { greenBars, slotClasses, slotLabel, splitDepthMark } from './item-slot';
@@ -107,6 +111,19 @@ describe('长按', () => {
     press.click();
     press.click();
     expect(log).toEqual(['long', 'click']);
+  });
+
+  test('处理了长按才震动 50 毫秒', () => {
+    const vibrate = vi.fn();
+    vi.stubGlobal('navigator', { vibrate });
+    for (const handled of [false, true]) {
+      const { press, elapse } = setUp(handled);
+      press.press();
+      elapse();
+      press.release();
+    }
+    expect(vibrate.mock.calls).toEqual([[50]]);
+    vi.unstubAllGlobals();
   });
 
   test('没处理长按时松开仍算点击', () => {
@@ -248,4 +265,79 @@ test('占位格用穿着的底色，plain 的格子不要底色和偏色', () =>
     'pd-cursed': false,
     'pd-plain': true,
   });
+});
+
+test('按下就出声的按钮：按下时响，松开不再响；键盘点击时响一次', () => {
+  const played: unknown[][] = [];
+  setSoundPlayer((...args) => {
+    played.push(args);
+  });
+  let clicks = 0;
+  const handlers = clickOnPress(() => {
+    clicks += 1;
+  }, 'title');
+  handlers.onPointerDown({ button: 2 });
+  expect(played).toHaveLength(0);
+  handlers.onPointerDown({ button: 0 });
+  expect(played).toEqual([[Assets.SND_CLICK, 1, 1, 0.8]]);
+  expect(clicks).toBe(0);
+  handlers.onClick({ detail: 1 });
+  expect([played.length, clicks]).toEqual([1, 1]);
+  handlers.onClick({ detail: 0 });
+  expect([played.length, clicks]).toEqual([2, 2]);
+  setSoundPlayer(() => {});
+});
+
+test('手指第一次按下时放不出来的，点击时补放一次，不响两次', () => {
+  let unlocked = false;
+  let heard = 0;
+  setSoundPlayer(() => {
+    if (unlocked) {
+      heard += 1;
+    }
+    return unlocked;
+  });
+  const handlers = clickOnPress(() => {});
+  handlers.onPointerDown({ button: 0 });
+  // 抬起时浏览器才放行。
+  unlocked = true;
+  handlers.onClick({ detail: 1 });
+  expect(heard).toBe(1);
+  handlers.onPointerDown({ button: 0 });
+  handlers.onClick({ detail: 1 });
+  expect(heard).toBe(2);
+  setSoundPlayer(() => {});
+});
+
+test('普通按钮按下时没放出来，点击时补放一次', () => {
+  const results = [false, true, true];
+  let calls = 0;
+  const handlers = pressHandlers(
+    () => {},
+    undefined,
+    () => results[calls++],
+  );
+  // oxlint-disable typescript/no-unsafe-type-assertion, typescript/consistent-type-assertions -- 只用到这一个字段。
+  const press = () => {
+    handlers.onPointerDown({ button: 0 } as PointerEvent);
+    handlers.onClick({ detail: 1 } as MouseEvent);
+  };
+  // oxlint-enable typescript/no-unsafe-type-assertion, typescript/consistent-type-assertions
+  press();
+  expect(calls).toBe(2);
+  press();
+  expect(calls).toBe(3);
+});
+
+test('按下后移出、接着用键盘操作，只响一次', () => {
+  let calls = 0;
+  const sound = pressSound(() => {
+    calls += 1;
+    return false;
+  });
+  sound.press();
+  // 移出后松开没有 click。键盘放一次，随后控件自己发出的 click 不再补放。
+  sound.click(true);
+  sound.click(false);
+  expect(calls).toBe(2);
 });

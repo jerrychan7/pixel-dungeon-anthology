@@ -3,7 +3,6 @@
 
 import type { ItemDetails } from '@logic/queries/item-view';
 import { For, Show } from 'solid-js';
-import { Bar } from '../widgets/Bar';
 import { Button } from '../widgets/Button';
 import { HighlightedText } from '../widgets/HighlightedText';
 import { IconTitle } from '../widgets/IconTitle';
@@ -21,10 +20,9 @@ export function WndItem(props: {
         icon={<ItemIcon look={props.details.item.look} />}
         title={props.details.title}
         tone={props.details.titleTone}
+        health={props.details.item.durability}
+        healthLabel="Durability"
       />
-      <Show when={props.details.item.durability !== null}>
-        <Bar level={props.details.item.durability ?? 0} label="Durability" />
-      </Show>
       <HighlightedText text={props.details.info} />
       <Show when={props.onAction !== undefined && props.details.actions.length > 0}>
         <div class="pd-actions">

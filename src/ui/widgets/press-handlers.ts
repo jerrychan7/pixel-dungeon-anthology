@@ -1,15 +1,20 @@
 // 把长按接到一个 <button> 上。键盘用 Shift 加 Enter，鼠标也可以用右键。
 
 import { getOwner, onCleanup } from 'solid-js';
+import { pressSound } from './click';
 import { keyAction } from './key-action';
 import { createLongPress } from './long-press';
 
-/** onPress 在按下的那一刻调用，键盘触发的点击在点击时调用。点击声放在这里。 */
+/**
+ * onPress 放点击声：在按下的那一刻调用，键盘触发的点击在点击时调用。
+ * 返回 false 表示没有放出来，点击时再调用一次。
+ */
 export function pressHandlers(
   onClick: () => void,
   onLongPress?: () => boolean,
-  onPress?: () => void,
+  onPress?: () => boolean | void,
 ) {
+  const sound = pressSound(() => onPress?.());
   const press = createLongPress({ onClick, onLongPress });
   // 按钮在长按中途被拿掉时收不到抬起事件，定时器要在这里取消。
   if (getOwner() !== null) {
@@ -20,7 +25,7 @@ export function pressHandlers(
   return {
     onPointerDown: (event: PointerEvent) => {
       if (event.button === 0) {
-        onPress?.();
+        sound.press();
         press.press();
       }
     },
@@ -35,9 +40,7 @@ export function pressHandlers(
     },
     onClick: (event: MouseEvent) => {
       // 键盘触发的 click，detail 是 0。
-      if (event.detail === 0) {
-        onPress?.();
-      }
+      sound.click(event.detail === 0);
       press.click(event.detail === 0);
     },
     onContextMenu: (event: Event) => {

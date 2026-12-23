@@ -54,11 +54,11 @@ export class Sample<B> {
     }
   }
 
-  /** 没开声音、没载完、或现在听不到时什么也不做。 */
-  public play(name: string, left = 1, right = left, rate = 1): void {
+  /** 没开声音、没载完、或现在听不到时什么也不做，返回 false；放了返回 true。 */
+  public play(name: string, left = 1, right = left, rate = 1): boolean {
     const data = this.ids.get(name);
     if (!this.enabled || data === undefined || data === null || !this.output.audible()) {
-      return;
+      return false;
     }
     if (this.playing.length >= MAX_STREAMS) {
       this.playing.shift()?.voice?.stop();
@@ -75,6 +75,7 @@ export class Sample<B> {
         this.playing = this.playing.filter((other) => other !== slot);
       },
     });
+    return true;
   }
 
   public enable(value: boolean): void {

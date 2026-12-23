@@ -190,9 +190,11 @@ function startDungeon({ images, launch, switchScene, exit, onError, ui }: Dungeo
     }
 
     override update(): void {
-      if (!halted) {
-        super.update();
-        hud?.refresh();
+      // 没停下时一定进过 create，hud 已经建好。
+      if (!halted && hud !== null) {
+        hud.frame(() => {
+          super.update();
+        });
       }
     }
   }

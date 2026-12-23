@@ -30,11 +30,7 @@ export function Button(props: ButtonProps) {
     },
     // 按钮有没有长按在建出来时就定了。
     props.onLongPress === undefined ? undefined : () => props.onLongPress?.() ?? false,
-    () => {
-      if (props.disabled !== true && props.silent !== true) {
-        playClick();
-      }
-    },
+    () => (props.disabled !== true && props.silent !== true ? playClick() : true),
   );
   return (
     <button

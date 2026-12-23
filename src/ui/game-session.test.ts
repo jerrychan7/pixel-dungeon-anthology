@@ -1,5 +1,11 @@
 // oxlint-disable typescript/consistent-type-assertions, typescript/no-unsafe-type-assertion -- 假的查询结果只给用到的字段
+import { Dungeon } from '@logic/Dungeon';
+import { GameInput } from '@logic/GameInput';
+import { GameQueries } from '@logic/GameQueries';
+import { PotionOfHealing } from '@logic/items/potions/PotionOfHealing';
 import type { ItemView } from '@logic/queries/item-view';
+import { QuickSlot } from '@logic/QuickSlot';
+import { Play } from '@logic/testing/play';
 import type { BagKind, BagsView } from '@logic/queries/windows';
 import type { Question } from '@logic/questions';
 import { Key, Keys } from '@platform/Keys';
@@ -22,7 +28,7 @@ const exit = vi.fn();
 let ready = true;
 let game = { heroClass: 'MAGE' as const, challenges: 0, alive: true };
 
-function make(kinds: readonly BagKind[] = ['backpack']) {
+function make(kinds: readonly BagKind[] = ['backpack'], defaultAction: string | null = 'EAT') {
   const input = {
     answer: vi.fn(),
     cancel: vi.fn(() => false),
@@ -34,7 +40,7 @@ function make(kinds: readonly BagKind[] = ['backpack']) {
     queries: {
       bags: () => view(kinds),
       itemDetails: () =>
-        ({ title: 'Ration', defaultAction: 'EAT' }) as ReturnType<
+        ({ title: 'Ration', defaultAction }) as ReturnType<
           Parameters<typeof createSession>[0]['queries']['itemDetails']
         >,
       isSelectable: () => true,
@@ -84,12 +90,22 @@ describe('背包', () => {
     expect(input.useItem).toHaveBeenCalledWith(3, 'DROP');
   });
 
-  test('长按做默认动作', () => {
+  test('长按把物品放进第一格快捷栏并关窗口，不用掉它', () => {
     const input = make();
     session.openBag();
     top('bag').onLongPress?.(item(3));
-    expect(input.useItem).toHaveBeenCalledWith(3, 'EAT');
+    expect(input.setQuickslot).toHaveBeenCalledWith(1, 3);
+    expect(input.useItem).not.toHaveBeenCalled();
     expect(count()).toBe(0);
+  });
+
+  test('没有默认动作时长按不做事', () => {
+    const input = make(['backpack'], null);
+    session.openBag();
+    top('bag').onLongPress?.(item(3));
+    expect(input.setQuickslot).not.toHaveBeenCalled();
+    expect(input.useItem).not.toHaveBeenCalled();
+    expect(count()).toBe(1);
   });
 
   test('bagOpened 打开对应的小包，选种子时先看种子袋', async () => {
@@ -109,6 +125,50 @@ describe('背包', () => {
     expect(input.setQuickslot).toHaveBeenCalledWith(2, 5);
     expect(count()).toBe(0);
   });
+});
+
+test('用真的游戏：长按药水，药水不减少，快捷栏变成它，窗口关掉', () => {
+  const play = new Play();
+  play.start();
+  const potion = new PotionOfHealing();
+  potion.collect(Dungeon.hero.belongings.backpack);
+  const real = createSession<WindowData>({
+    queries: GameQueries,
+    exit,
+    input: GameInput,
+    content: (data) => data,
+    wide: () => false,
+  });
+  real.openBag();
+  const bag = real.stack.top?.content;
+  if (bag?.kind !== 'bag') {
+    throw new Error('背包没有打开');
+  }
+  const found = GameQueries.bags()
+    .bags.flatMap((one) => one.items)
+    .find((one) => one.name === potion.name());
+  if (found === undefined) {
+    throw new Error('背包里没有这瓶药水');
+  }
+  bag.onLongPress?.(found);
+  play.settle();
+  expect(potion.quantity()).toBe(1);
+  expect(Dungeon.hero.belongings.backpack.contains(potion)).toBe(true);
+  expect(QuickSlot.primaryValue).toBe(PotionOfHealing);
+  expect(real.stack.entries).toHaveLength(0);
+});
+
+test('背包按钮固定打开主背包，菜单键打开上次看的包', () => {
+  make(['backpack', 'seedPouch']);
+  session.openBag();
+  top('bag').onBagChange('seedPouch');
+  session.stack.clear();
+  session.key({ code: Keys.MENU, pressed: true });
+  expect(top('bag').initialBag).toBe('seedPouch');
+  session.stack.clear();
+  // 地牢界面层的背包按钮传 'backpack'。
+  session.openBag('backpack');
+  expect(top('bag').initialBag).toBe('backpack');
 });
 
 describe('窗口和选格子', () => {
@@ -145,6 +205,7 @@ describe('窗口和选格子', () => {
     session.stack.clear();
     bag.onLongPress?.(item(3));
     expect(input.useItem).not.toHaveBeenCalled();
+    expect(input.setQuickslot).not.toHaveBeenCalled();
   });
 
   test('章节故事开窗口，关掉就没了', () => {

@@ -14,6 +14,7 @@ export interface SheetRect {
 // 图片的宽和高。CSS 放大背景图时要写整张图放大以后的尺寸。
 export const SHEET_SIZES: Readonly<Record<string, readonly [width: number, height: number]>> = {
   [Assets.ICONS]: [128, 64],
+  [Assets.STATUS]: [128, 64],
   [Assets.CHROME]: [128, 64],
   [Assets.BANNERS]: [128, 256],
   [Assets.BADGES]: [128, 128],

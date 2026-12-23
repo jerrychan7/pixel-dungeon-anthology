@@ -213,7 +213,13 @@ export function loadGame(heroClass: HeroClass): void {
 }
 
 export function endWithAmulet(): void {
-  Dungeon.win(ResultDescriptions.WIN);
+  // 这时这一层已经关掉，事件是停发的。通关得到的徽章要发出去，下一页显示它。
+  setEventsOn(true);
+  try {
+    Dungeon.win(ResultDescriptions.WIN);
+  } finally {
+    setEventsOn(false);
+  }
   DungeonSaves.deleteGame(Dungeon.hero.heroClass, true);
   // 有意和原版不同：护身符页后面没有离开地牢的那次保存，不在这里写，带挑战通关的徽章刷新页面后就没了。
   Badges.saveGlobal();

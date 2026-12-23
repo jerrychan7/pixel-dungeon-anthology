@@ -1,10 +1,9 @@
 // 对应 [WndCatalogus.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndCatalogus.java#WndCatalogus,TXT_POTIONS,TXT_SCROLLS,TXT_TITLE,showPotions,updateList,ListItem,onClick:190-197)。
 // 打开时 frame 给 'tab-set'。认识的点开说明，不认识的点了没有反应。
+// 对应 [WndCatalogus.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndCatalogus.java#txtTitle,list,items,item,identified,sprite,label,createChildren,layout)。
 
 import type { CatalogueEntry } from '@logic/queries/windows';
 import { createSignal, For, Show } from 'solid-js';
-import { Button } from '../widgets/Button';
-import { IconTitle } from '../widgets/IconTitle';
 import { ItemIcon } from '../widgets/ItemIcon';
 import { ScrollList } from '../widgets/ScrollList';
 import { Tabs } from '../widgets/Tabs';
@@ -25,14 +24,17 @@ function Entry(props: { entry: CatalogueEntry; onSelect: (entry: CatalogueEntry)
         </span>
       }
     >
-      <Button
+      {/* 原版的一行不是按钮部件：没有外框，点了没有声音。 */}
+      <button
+        type="button"
+        class="pd-plain-row"
         onClick={() => {
           props.onSelect(props.entry);
         }}
       >
         {icon()}
         {props.entry.name}
-      </Button>
+      </button>
     </Show>
   );
 }
@@ -66,7 +68,7 @@ export function WndCatalogus(props: {
         setTab(index);
       }}
     >
-      <IconTitle title="Catalogus" />
+      <h2 class="pd-title pd-centered">Catalogus</h2>
       {/* 换页时整个列表重建，滚动回到顶上。 */}
       <Show when={tab() === 0} fallback={list(props.scrolls, 'Scrolls')}>
         {list(props.potions, 'Potions')}

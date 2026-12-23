@@ -1,6 +1,7 @@
 // 对应 [ItemSlot.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/ItemSlot.java#ItemSlot,DEGRADED,UPGRADED,WARNING,ENABLED,DISABLED,icon,topLeft,topRight,bottomRight,createChildren,layout,item,enable,showParams)
-// 和 [WndBag.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBag.java#NORMAL,EQUIPPED,bg,durability) 里格子的底色和耐久方块。
+// 对应 [WndBag.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBag.java#NORMAL,EQUIPPED,bg,durability) 里格子的底色和耐久方块。
 // 三个角的文字和颜色由查询算好，这里只显示。空格子和占位格不造假物品：item 是 null，可以给一张占位图。
+// 对应 [WndBag.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBag.java#ItemButton,createChildren,layout:338-351,onTouchDown,onTouchUp)。
 
 import { Icons } from '@content/Icons';
 import type { ItemView } from '@logic/queries/item-view';
@@ -67,11 +68,7 @@ export function ItemSlot(props: ItemSlotProps) {
     untrack(() => props.onLongClick) === undefined
       ? undefined
       : () => props.onLongClick?.() ?? false,
-    () => {
-      if (props.disabled !== true && props.click !== undefined) {
-        playClick(props.click);
-      }
-    },
+    () => (props.disabled !== true && props.click !== undefined ? playClick(props.click) : true),
   );
   return (
     <button

@@ -1,5 +1,6 @@
 // 护身符页：结束这一局，或者留下（重新读档）。Esc 等于留下。
 // 对应 [AmuletScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/AmuletScene.java#WIDTH,BTN_HEIGHT,SMALL_GAP,LARGE_GAP,amulet,create,onBackPressed,timer,update)。
+// 对应 [AmuletScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/AmuletScene.java#AmuletScene,noText)。
 
 import { Assets } from '@content/Assets';
 import { gridRect } from '@content/sheets';
@@ -11,7 +12,7 @@ import { fitScale, listenEscape } from './page-frame';
 import { AMULET_EXIT, AMULET_STAY, AMULET_TEXT } from './scene-data';
 import '../widgets/widgets.css';
 import './pages.css';
-import './star.css';
+import '../widgets/badge-star.css';
 import './scenes.css';
 
 export function AmuletScene(props: { noText: boolean; onExit: () => void; onStay: () => void }) {

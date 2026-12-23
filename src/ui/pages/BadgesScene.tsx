@@ -13,7 +13,7 @@ import { Icon } from '../widgets/Icon';
 import { badgeRect, WndBadge } from '../windows/WndBadge';
 import { WindowStack } from '../windows/window-stack';
 import { WindowHost } from '../windows/WindowHost';
-import { BadgeStar } from './BadgeStar';
+import { BadgeStar } from '../widgets/BadgeStar';
 import { ExitButton } from './ExitButton';
 import { badgeGrid, nextSparkDelay } from './page-data';
 import { fitScale, focusPage, listenEscape, pageSize } from './page-frame';

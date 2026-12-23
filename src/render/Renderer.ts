@@ -88,7 +88,7 @@ export interface Texture {
   readonly height: number;
   /**
    * 放大时怎样取色：nearest 取最近的像素；linear 在相邻像素之间插值，插值发生在颜色变换之前，并且不预先乘透明度。
-   * 地牢里只有雾用 linear，来源是 pixels，不翻转也不旋转；其余的 linear 实现可以抛错。
+   * 地牢里只有雾用 linear，来源是 pixels，不翻转也不旋转。另外标题页火把的图片用 linear，会旋转。其余的 linear 实现可以抛错。
    */
   readonly filter: 'nearest' | 'linear';
   /** 贴图坐标超出 0 到 1 时怎样取色：clamp 取边上的像素，repeat 重复平铺。地牢里只有水面用 repeat，不翻转也不旋转。 */

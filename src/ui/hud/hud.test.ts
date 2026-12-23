@@ -1,11 +1,12 @@
 import type { EnemyView } from '@logic/queries/hud';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import {
   avatarFrame,
   compassAngle,
   fadedBuffs,
   pickTarget,
   portrait,
+  longPressUnlessDisabled,
   ratio,
   toolsEnabled,
 } from './hud-data';
@@ -87,4 +88,12 @@ describe('日志合并', () => {
     const state = add(EMPTY_LOG, 'x'.repeat(40));
     expect(state).toEqual(EMPTY_LOG);
   });
+});
+
+it('不能点的工具按钮和快捷栏格子，长按不做事也不算处理过', () => {
+  const run = vi.fn();
+  expect(longPressUnlessDisabled(true, run)).toBe(false);
+  expect(run).not.toHaveBeenCalled();
+  expect(longPressUnlessDisabled(false, run)).toBe(true);
+  expect(run).toHaveBeenCalledTimes(1);
 });

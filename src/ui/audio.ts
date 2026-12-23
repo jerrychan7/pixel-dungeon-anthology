@@ -2,9 +2,9 @@
 // 各场景换背景音乐。
 // 对应 [PixelDungeon.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/PixelDungeon.java#onCreate)
 // 里开关和载入声音的部分，以及
-// [TitleScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/TitleScene.java#create)、
-// [GameScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/GameScene.java#create)、
-// [SurfaceScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/SurfaceScene.java#create) 里放音乐的部分。
+// 对应 [TitleScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/TitleScene.java#create)、
+// 对应 [GameScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/GameScene.java#create)、
+// 对应 [SurfaceScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/SurfaceScene.java#create) 里放音乐的部分。
 
 import { Assets } from '@content/Assets';
 import type { GameEvent } from '@logic/GameEvent';
@@ -74,9 +74,7 @@ export function startAudio(
   music.enable(settings.music());
   sample.enable(settings.soundFx());
   const stopListening = output.listen(target, page);
-  setSoundPlayer((name, left, right, rate) => {
-    sample.play(name, left, right, rate);
-  });
+  setSoundPlayer((name, left, right, rate) => sample.play(name, left, right, rate));
   playSceneMusic('title');
   let loading = 0;
   const load = () => {

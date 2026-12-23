@@ -1,8 +1,9 @@
 // 地牢界面要显示的东西：每帧读一次 hud()，事件来了再读对应的查询；点界面件做什么。
 // 对应 [AttackIndicator.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/AttackIndicator.java#lastTarget,candidates,checkEnemies,target,updateState,update,enabled,enable)、
-// [DangerIndicator.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/DangerIndicator.java#enemyIndex,onClick)、
-// [StatusPane.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/StatusPane.java#L74-L83)。
+// 对应 [DangerIndicator.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/DangerIndicator.java#enemyIndex,onClick)、
+// 对应 [StatusPane.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/StatusPane.java#L74-L83)。
 // 建一次地牢画面建一个。窗口不在这里开，见 Hud.tsx 的回调。
+// 对应 [GameScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/GameScene.java#showBanner,pickUp)、[PixelScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/PixelScene.java#showBadge)、[BuffIndicator.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/BuffIndicator.java#refreshHero)。
 
 import type { CharLook, CharRef, GameEvent, ItemLook } from '@logic/GameEvent';
 import type { GameInput } from '@logic/GameInput';
@@ -116,9 +117,21 @@ export function createHud(deps: HudDeps) {
     badge,
     levelUps,
 
-    /** 每帧 GameInput.process() 返回以后调用。 */
-    refresh(): void {
+    /**
+     * 画面循环每帧用它包住推进逻辑的那一步（process 里调用 GameInput.process()），然后读 hud()。
+     * 点按钮是在两帧之间生效的：英雄当场变成没准备好，下一帧推进完可能已经又准备好了，
+     * 所以推进之前也要看一次。原版的工具栏在 Actor.process 前面更新，看得到这次变化。
+     * 原版见 [GameScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/GameScene.java#update)。
+     */
+    frame(process: () => void): void {
+      const wasBusy = !queries.hud().ready;
+      process();
       const next = queries.hud();
+      // 原版每次从没准备好变成准备好，都重算快捷栏能不能用。穿上、丢掉装备以后靠这一步跟上。
+      // 原版见 [Toolbar.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/Toolbar.java#update,enable:316-319)。
+      if (next.ready && (wasBusy || !current.ready)) {
+        setQuickslots(() => queries.quickslots());
+      }
       const changed = JSON.stringify(next) !== JSON.stringify(current);
       current = next;
       if (next.ready && !next.paralysed) {

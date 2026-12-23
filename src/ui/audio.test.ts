@@ -13,7 +13,7 @@ describe('声音的接线', () => {
   });
 
   it('sound 事件换成 play 的参数，速度是范围时在范围里抽', () => {
-    const play = vi.spyOn(sample, 'play').mockImplementation(() => {});
+    const play = vi.spyOn(sample, 'play').mockReturnValue(true);
     playSoundEvent({ kind: 'sound', name: 'a' });
     playSoundEvent({ kind: 'sound', name: 'b', volume: 0.6, rate: 1.5 });
     playSoundEvent({ kind: 'sound', name: 'c', rate: { min: 0.8, max: 1.25 } });
@@ -30,7 +30,7 @@ describe('声音的接线', () => {
 
   it('开始时放主题曲、接上画面的出口，画出第一帧后载入清单；停止时撤掉', () => {
     const load = vi.spyOn(sample, 'load').mockResolvedValue();
-    const play = vi.spyOn(sample, 'play').mockImplementation(() => {});
+    const play = vi.spyOn(sample, 'play').mockReturnValue(true);
     const reset = vi.spyOn(sample, 'reset');
     const theme = vi.spyOn(music, 'play').mockImplementation(() => {});
     const mute = vi.spyOn(music, 'mute');

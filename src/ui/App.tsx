@@ -1,3 +1,4 @@
+// 对应 [RankingsScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/RankingsScene.java#archs)。
 /**
  * 应用的最外层：启动过程中显示进度和失败原因，启动完成后放上画布。
  *
@@ -18,7 +19,7 @@ import { AboutScene } from './pages/AboutScene';
 import { Archs } from './pages/Archs';
 import { BadgesScene } from './pages/BadgesScene';
 import { DungeonPage } from './pages/DungeonPage';
-import { type Page, pageAfterDungeon } from './pages/navigation';
+import { fadesIn, type Page, pageAfterDungeon } from './pages/navigation';
 import type { DungeonExit, Launch } from './pages/pages';
 import { RankingsScene } from './pages/RankingsScene';
 import { StartScene } from './pages/StartScene';
@@ -88,7 +89,11 @@ export default function App() {
 
   const [page, setPage] = createSignal<Page>({ kind: 'title' });
 
+  // 现在这一页进来时要不要从黑色淡入。
+  const [fading, setFading] = createSignal(fadesIn(null, 'title'));
+
   const go = (next: Page) => {
+    setFading(fadesIn(page().kind, next.kind));
     setNotice('');
     setPage(next);
   };
@@ -154,36 +159,38 @@ export default function App() {
               hidden={page().kind === 'dungeon' || page().kind === 'amulet'}
               reversed={page().kind === 'surface'}
             />
-            <Show when={page().kind === 'title'}>
-              <TitleScene onOpen={open} />
-            </Show>
-            <Show when={startPage()} keyed>
-              {(current) => (
-                <StartScene
-                  settings={settings}
-                  error={current.error}
-                  onLaunch={launch}
-                  onBack={toTitle}
-                />
-              )}
-            </Show>
-            <Show when={page().kind === 'rankings'}>
-              <RankingsScene onBack={toTitle} />
-            </Show>
-            <Show when={page().kind === 'badges'}>
-              <BadgesScene onBack={toTitle} />
-            </Show>
-            <Show when={page().kind === 'about'}>
-              <AboutScene onBack={toTitle} />
-            </Show>
-            <StoryPages
-              page={page()}
-              images={images}
-              go={go}
-              onError={(message, error) => {
-                setState(failed(message, error, false));
-              }}
-            />
+            <div class={{ 'pd-fading': fading() }}>
+              <Show when={page().kind === 'title'}>
+                <TitleScene images={images} onOpen={open} />
+              </Show>
+              <Show when={startPage()} keyed>
+                {(current) => (
+                  <StartScene
+                    settings={settings}
+                    error={current.error}
+                    onLaunch={launch}
+                    onBack={toTitle}
+                  />
+                )}
+              </Show>
+              <Show when={page().kind === 'rankings'}>
+                <RankingsScene onBack={toTitle} />
+              </Show>
+              <Show when={page().kind === 'badges'}>
+                <BadgesScene onBack={toTitle} />
+              </Show>
+              <Show when={page().kind === 'about'}>
+                <AboutScene onBack={toTitle} />
+              </Show>
+              <StoryPages
+                page={page()}
+                images={images}
+                go={go}
+                onError={(message, error) => {
+                  setState(failed(message, error, false));
+                }}
+              />
+            </div>
             <Show when={dungeonLaunch()} keyed>
               {(current) => (
                 <DungeonPage

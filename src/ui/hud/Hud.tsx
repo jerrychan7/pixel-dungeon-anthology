@@ -1,9 +1,11 @@
 // 地牢画布上面的那一层。数据和操作来自 hud-state.ts，要开窗口的地方只发回调。
 // 对应 [GameScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/GameScene.java#log,busy,toolbar,L208-L236) 里各部件的位置。
+// 对应 [GameScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/GameScene.java#prompt)、[QuickSlot.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/QuickSlot.java#primary,secondary)、[StatusPane.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/StatusPane.java#danger,loot,resume,buffs,compass,layoutTags,tagDanger,tagLoot,tagResume)。
 
 import type { JSX } from '@solidjs/web';
 import type { CharLook } from '@logic/GameEvent';
 import { Show } from 'solid-js';
+import { clickOnPress } from '../widgets/click';
 import { TopLayer } from '../widgets/TopLayer';
 import { AttackIndicator } from './AttackIndicator';
 import { BadgeBanner } from './BadgeBanner';
@@ -94,6 +96,9 @@ export function Hud(props: HudProps) {
           <ResumeButton disabled={!view().ready} onClick={props.hud.resume} />
         </Show>
       </div>
+      <Show when={props.prompt}>
+        {(text) => <Toast text={text()} onClose={props.onPromptClose} />}
+      </Show>
       <div class="pd-bottom">
         <div class="pd-above-toolbar">
           <GameLog />
@@ -109,9 +114,6 @@ export function Hud(props: HudProps) {
             )}
           </Show>
         </div>
-        <Show when={props.prompt}>
-          {(text) => <Toast text={text()} onClose={props.onPromptClose} />}
-        </Show>
         <Toolbar
           ready={view().ready}
           alive={view().alive}
@@ -137,7 +139,13 @@ export function Hud(props: HudProps) {
       </TopLayer>
       {/* 原版只能从菜单开新局；这里死了以后在横幅下面另放一个同样的按钮。 */}
       <Show when={props.hud.banner()?.kind === 'gameOver'}>
-        <button type="button" class="pd-button pd-restart frame--button" onClick={props.onRestart}>
+        <button
+          type="button"
+          class="pd-button pd-restart frame--button"
+          {...clickOnPress(() => {
+            props.onRestart();
+          })}
+        >
           <Icon rect={heroIcon(view().heroClass)} />
           Start New Game
         </button>

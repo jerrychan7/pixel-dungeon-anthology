@@ -1,11 +1,11 @@
 // 对应 [WndBag.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBag.java#WndBag,title,listener,mode,onLongClick,onClick:225-228,onClick:413-424)。
 // 打开时 frame 给 'tab-set'，width 给 bagWindowWidth(wide)。点了什么只发回调；换标签页只换内容，不回答任何问题。
+// 对应 [WndBag.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBag.java#SLOT_SIZE,SLOT_MARGIN,Listener,onSelect)。
 
 import type { ItemRef } from '@logic/GameEvent';
 import type { ItemView } from '@logic/queries/item-view';
 import type { BagKind, BagsView } from '@logic/queries/windows';
 import { createSignal, For, Show } from 'solid-js';
-import { IconTitle } from '../widgets/IconTitle';
 import { ItemSlot } from '../widgets/ItemSlot';
 import { Tabs } from '../widgets/Tabs';
 import { bagColumns, bagSlots, bagTabs, inBag, shownBag } from './bag-layout';
@@ -53,9 +53,9 @@ export function WndBag(props: WndBagProps) {
         }
       }}
     >
-      <IconTitle
-        title={props.title === undefined || props.title === '' ? bag().title : props.title}
-      />
+      <h2 class="pd-title pd-centered">
+        {props.title === undefined || props.title === '' ? bag().title : props.title}
+      </h2>
       <div class="pd-bag" style={{ '--columns': String(bagColumns(props.wide)) }}>
         <For each={bagSlots(props.view, kind())}>
           {(slot) => (

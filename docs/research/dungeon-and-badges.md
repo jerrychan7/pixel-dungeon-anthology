@@ -619,6 +619,7 @@ export interface SaveStorage extends SaveFiles {
 - **转到后台不算放弃复活。** 原版在复活窗口开着时转到后台，就当作玩家放弃。[Dungeon.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Dungeon.java#saveAll:440-445) 网页上切换标签页就会触发，太容易误触。网页版切到后台时调用的 `GameInput.save()` 不放弃复活，窗口留着等玩家回答，也不写存档。从菜单退出调用 `GameInput.saveBeforeQuit()`，仍然算放弃。这时游戏文件已经删掉，在选「是」以前关掉页面仍然等于这一局结束。
 - **复活的过场里就写存档。** 原版死的时候删掉游戏文件，[Hero.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/hero/Hero.java#die:1161-1161) 复活换层只重建关卡，不写游戏文件。[InterlevelScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/InterlevelScene.java#resurrect) 网页版在这一步末尾把两个文件一起写，读档得到活着的英雄，在复活后的位置。没选「是」以前不写；复活途中抛错时也不写。
 - **护身符页选结束时保存徽章。** 网页版在 `endWithAmulet` 末尾调用 `Badges.saveGlobal`，否则带挑战通关的徽章要等下次离开地牢才写，中间刷新页面就没了。
+- **护身符页选结束时得到的徽章。** `endWithAmulet` 执行时这一层已经关掉、事件停发，网页版在胜利结算期间打开事件。界面收到 `badge` 事件只放徽章声，不显示横幅，和原版看到的一样。
 - **多存几次。** 每次进入地牢页都存一次，见[「什么时候调用 saveAll」](#什么时候调用-saveall)。
 - **坏掉的徽章文件和排行榜文件先另存一份，再新建。** 原版徽章文件坏了时抛空指针；[Badges.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Badges.java#loadGlobal) 排行榜文件坏了时直接当成空的，下次提交就把它盖掉。[Rankings.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Rankings.java#load:131-156)
 - **排行榜里的坏记录跳过。** 原版有一条记录读不出来时整个榜打不开。网页版跳过那一条，另存原文件，其余照常显示，死亡和通关时写排行榜也不因此出错。

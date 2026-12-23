@@ -11,6 +11,7 @@
 ### 外框和关闭
 
 - 窗口由三层组成：盖住整个屏幕的点击区、半透明的影子、外框图。[Window.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/Window.java#Window,width,height,blocker,shadow,chrome,resize) 大小先由内容定，再套上外框的边距，整体居中。标题文字统一用黄色。[Window.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/Window.java#TITLE_COLOR)
+- 影子只在外框四周 16 个原版像素内，屏幕的其余部分不变暗。[ShadowBox.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/effects/ShadowBox.java#ShadowBox,SIZE,boxRect) 网页版给外框加 `box-shadow`，`dialog::backdrop` 保持透明，只用来挡住点击。
 - 点外框以外的地方等于按返回键。[Window.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/Window.java#L56-L66) 外框以内没有按钮的地方，点了没有反应。
 - 窗口打开时登记按键监听，关掉时取消。收到任何键都拦住下面的窗口和页面，所以几层窗口叠着时只有最上面的收到。[Window.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/Window.java#onSignal,destroy)
 - `hide` 直接关掉；返回键走 `onBackPressed`，默认就是 `hide`；菜单键默认没有作用。[Window.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/Window.java#hide,onBackPressed,onMenuPressed)
@@ -24,6 +25,7 @@
 
 - `WndTabbed` 在外框下方加一排标签。选中的标签自己不能再点，别的变暗。[WndTabbed.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndTabbed.java#WndTabbed,tabs,selected:35-35,add,select:54-56,select:58-70,resize,tabHeight,onClick:108-110)
 - 标签分两种：只有底图的 `Tab`，和带文字的 `LabeledTab`。点标签有声音。[WndTabbed.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndTabbed.java#Tab,CUT,selected:116-116,bg,layout:121-129,select:131-145,onClick:148-151,LabeledTab,btLabel,createChildren,layout:175-183,select:186-189)
+- 英雄窗口和职业窗口的两页按较高、较宽的那一页定大小，换页时窗口不变。[WndHero.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndHero.java#WndHero) [WndClass.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndClass.java#WndClass)
 
 ## 界面件
 
@@ -39,7 +41,7 @@
 
 引擎的界面基类也不移植。`Component` 管位置和大小，CSS 代替它。[Component.java](/pd.ignore/original/PD-classes/com/watabou/noosa/ui/Component.java#Component,x,y,width:26-26,height:27-27,setPos,setSize,setRect,inside,fill,left,right,centerX,top,bottom,centerY,width:92-94,height:96-98,createChildren,layout) 引擎自己的 `CheckBox` 没有地方使用。[CheckBox.java](/pd.ignore/original/PD-classes/com/watabou/noosa/ui/CheckBox.java#CheckBox,checked:22-22,checked:24-26,checked:28-33,updateState,onClick,onChange)
 
-**长按。** `Button` 按住满一秒算长按：处理了长按就不再算点击，并震动一下；没有处理的，松开时仍算点击。[Button.java](/pd.ignore/original/PD-classes/com/watabou/noosa/ui/Button.java#Button,longClick,hotArea,pressed,pressTime,processed,createChildren,update,onTouchDown:81-81,onTouchUp:82-82,onClick:83-83,onLongClick,layout) 有长按的只有等待、背包、快捷栏三种按钮，和背包窗口里的物品格。HTML 没有长按事件，要自己用指针事件和定时器做一个，几处共用。
+**长按。** `Button` 按住满一秒算长按：处理了长按就不再算点击，并震动 50 毫秒（网页版在浏览器支持 `navigator.vibrate` 时照做，鼠标右键和键盘的长按不震动）；没有处理的，松开时仍算点击。[Button.java](/pd.ignore/original/PD-classes/com/watabou/noosa/ui/Button.java#Button,longClick,hotArea,pressed,pressTime,processed,createChildren,update,onTouchDown:81-81,onTouchUp:82-82,onClick:83-83,onLongClick,layout) 有长按的只有等待、背包、快捷栏三种按钮，和背包窗口里的物品格。HTML 没有长按事件，要自己用指针事件和定时器做一个，几处共用。
 
 **强调文字。** 文字里用一对下划线括起来的部分显示成黄色，下划线自己不显示。[Highlighter.java](/pd.ignore/original/PD-classes/com/watabou/utils/Highlighter.java#Highlighter,HIGHLIGHTER,STRIPPER,text,mask,inverted,isHighlighted) 遮罩按去掉空格和换行以后的字数算，是因为位图文字不画空格；换成 HTML 以后只要按正则切开。用它的有任务对话、专精的说明、怪物说明、出错窗口。别的窗口用普通文字，那些文字里没有成对的下划线，所以网页版可以一律支持强调。
 
@@ -127,7 +129,7 @@
 - **耐久**：包的主人活着、物品能升级、等级已知时（物品窗口的耐久条不看死活），左下角画三个小方块，绿的个数是耐久比例乘三、四舍五入，其余红色。
 - **能不能选**：每格调用 `GameQueries.isSelectable`，条件见[选物品的窗口](rules-in-windows-and-scenes.md#选物品的窗口)。[WndBag.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBag.java#Mode,ALL,UNIDENTIFED,UPGRADEABLE,QUICKSLOT,FOR_SALE,WEAPON,ARMOR,ENCHANTABLE,WAND,SEED)
 - **标签页**：背包、种子袋、卷轴筒、法杖套、钥匙圈，身上有的才出现，次序固定。标签上是包的图标。[WndBag.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBag.java#BagTab,icon:237-237,bag,select,layout:257-269,icon:271-283,tabHeight) 点标签换一个包，原版把窗口关掉重开，但**不算取消选择**。[WndBag.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBag.java#onClick:225-228) 网页版直接换内容，不关窗口。
-- **先打开哪个包**：由界面决定，见[选物品的窗口](rules-in-windows-and-scenes.md#选物品的窗口)。上次的范围和上次的包在界面里记着，刷新页面就没了，和原版重开程序一样。[WndBag.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBag.java#lastMode,lastBag:90-90,lastBag:139-151,seedPouch)
+- **先打开哪个包**：由界面决定，见[选物品的窗口](rules-in-windows-and-scenes.md#选物品的窗口)。工具栏的背包按钮固定打开背包（主包），只有菜单键接着打开上次看的包。[Toolbar.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/Toolbar.java#createChildren:98-101) [GameScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/GameScene.java#onMenuPressed)上次的范围和上次的包在界面里记着，刷新页面就没了，和原版重开程序一样。[WndBag.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBag.java#lastMode,lastBag:90-90,lastBag:139-151,seedPouch)
 - **关掉**：有监听器时先通知没有选，再关。[WndBag.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBag.java#onBackPressed) 菜单键只在没有监听器时关窗口。[WndBag.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBag.java#onMenuPressed)
 - **长按**：没有监听器、物品有默认动作时，放进第一格快捷栏并关窗口，调用 `setQuickslot(1, …)`。[WndBag.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBag.java#onLongClick) 按下时变亮、有声音。[WndBag.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBag.java#onTouchDown,onTouchUp)
 

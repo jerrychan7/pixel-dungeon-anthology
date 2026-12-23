@@ -64,7 +64,7 @@
 
 - `FOR_SALE` 判断诅咒时读的是真实的值，不看玩家知不知道。穿着的物品选不了，等于告诉玩家它被诅咒。[WndBag.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBag.java#item:386-386)
 - 四件装备总是列出来，背包里的金币也列出来，范围是 `ALL` 时可以点。[WndBag.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBag.java#placeItems)
-- 先打开哪个包：选种子时有种子袋就开种子袋；其他范围和上次相同，并且上次的包还在身上，就开上次的，否则开背包。[GameScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/GameScene.java#selectItem:596-605) [WndBag.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBag.java#lastBag:139-151,seedPouch) 换标签页只是换一个包，不通知监听器。[WndBag.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBag.java#onClick:225-228)
+- 先打开哪个包：选种子时有种子袋就开种子袋；其他范围和上次相同，并且上次的包还在身上，就开上次的，否则开背包。这条用于菜单键和逻辑、快捷栏、铁匠要选物品时；工具栏的背包按钮不看上次的包，固定打开背包（主包）。[Toolbar.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/Toolbar.java#createChildren:98-101) [GameScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/GameScene.java#onMenuPressed) [GameScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/GameScene.java#selectItem:596-605) [WndBag.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBag.java#lastBag:139-151,seedPouch) 换标签页只是换一个包，不通知监听器。[WndBag.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBag.java#onClick:225-228)
 - 没有监听器时，长按一件有默认动作的物品，把它放进**第一个**快捷栏。[WndBag.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBag.java#onLongClick)
 
 ## 对物品做动作

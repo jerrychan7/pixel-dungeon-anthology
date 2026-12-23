@@ -1,8 +1,10 @@
 // 对应 [WndClass.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndClass.java#WndClass,TXT_MASTERY,PerksTab,MasteryTab,RankingTab)。
 // 打开时 frame 给 'tab-set'。
+// 对应 [WndClass.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndClass.java#cl,tabPerks,tabMastery,page,select,GAP,DOT)。
 
 import { createSignal, For, Show } from 'solid-js';
 import { HighlightedText } from '../widgets/HighlightedText';
+import { TabPage, TabPages } from '../widgets/TabPages';
 import { Tabs } from '../widgets/Tabs';
 import './windows.css';
 
@@ -20,11 +22,18 @@ export function WndClass(props: {
       selected={selected()}
       onSelect={setSelected}
     >
-      <Show when={selected() === 0} fallback={<HighlightedText text={props.mastery ?? ''} />}>
-        <ul class="pd-perks">
-          <For each={props.perks}>{(perk) => <li>{perk}</li>}</For>
-        </ul>
-      </Show>
+      <TabPages>
+        <TabPage shown={selected() === 0}>
+          <ul class="pd-perks">
+            <For each={props.perks}>{(perk) => <li>{perk}</li>}</For>
+          </ul>
+        </TabPage>
+        <Show when={props.mastery !== null}>
+          <TabPage shown={selected() === 1}>
+            <HighlightedText text={props.mastery ?? ''} />
+          </TabPage>
+        </Show>
+      </TabPages>
     </Tabs>
   );
 }

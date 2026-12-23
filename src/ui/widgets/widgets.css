@@ -41,10 +41,13 @@
   max-width: 100vw;
   max-height: 100dvh;
   overflow: visible;
+  /* 窗口里没有能接焦点的东西时，浏览器把焦点给 <dialog>，不画它默认的外框。里面的按钮照常画。 */
+  outline: none;
 }
 
+/* 原版只在窗口四周 16 像素有影子，别处不变暗。透明的 backdrop 仍然挡住点击。 */
 .pd-window::backdrop {
-  background: rgb(0 0 0 / 50%);
+  background: transparent;
 }
 
 .pd-window-frame {
@@ -55,6 +58,8 @@
   width: min(calc(var(--px) * var(--window-width, 130)), 100vw);
   max-height: 100dvh;
   overflow: auto;
+  /* 从外框边上的半透明黑往外 16 像素淡到没有。 */
+  box-shadow: 0 0 calc(var(--px) * 16) calc(var(--px) * 8) rgb(0 0 0 / 50%);
 }
 
 /* 带标签页时标签挂在外框下面，外框不能裁掉它们。 */
@@ -101,13 +106,17 @@
 
 .pd-button:active:enabled,
 .pd-tab:active,
-.pd-checkbox:active {
+.pd-checkbox:active:not(:has(:disabled)) {
   filter: brightness(1.2);
 }
 
-.pd-button:disabled,
-.pd-checkbox:has(:disabled) {
+.pd-button:disabled {
   color: rgb(255 255 255 / 30%);
+  cursor: default;
+}
+
+/* 只读的勾选框只是点不动，样子不变。 */
+.pd-checkbox:has(:disabled) {
   cursor: default;
 }
 
@@ -204,6 +213,14 @@
   }
 }
 
+/* 不闪，固定在一半的颜色上，仍看得出物品发光。 */
+@media (prefers-reduced-motion: reduce) {
+  .pd-glow {
+    opacity: 0.3;
+    animation: none;
+  }
+}
+
 .pd-slot-top-left,
 .pd-slot-top-right,
 .pd-slot-bottom-right {
@@ -275,6 +292,13 @@
   flex: 1;
 }
 
+.pd-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: calc(var(--px) * 2);
+}
+
 .pd-title {
   margin: 0;
   font-size: calc(var(--px) * 7);
@@ -318,6 +342,22 @@
   display: flex;
   flex-direction: column;
   gap: calc(var(--px) * 3);
+}
+
+.pd-tab-pages {
+  display: grid;
+}
+
+.pd-tab-page {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--px) * 3);
+}
+
+/* 不显示的页仍然占位置。 */
+.pd-tab-page-hidden {
+  visibility: hidden;
 }
 
 .pd-tabs {

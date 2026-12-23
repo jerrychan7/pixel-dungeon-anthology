@@ -7,7 +7,7 @@
   animation: pd-badge-star 0.5s linear both;
 }
 
-/* 名字不能叫 pd-star：hud.css 里已经有同名的动画，后载入的会盖掉先载入的。 */
+/* 动画名带 badge，和状态栏、横幅的动画名分开。 */
 @keyframes pd-badge-star {
   0% {
     rotate: var(--angle);

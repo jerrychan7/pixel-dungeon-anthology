@@ -47,8 +47,13 @@
   filter: brightness(0.4);
 }
 .pd-portrait-bleeding {
-  filter: sepia(1) saturate(5) hue-rotate(-40deg);
-  animation: pd-bleed 0.6s ease-in-out infinite alternate;
+  filter: url(#pd-bleeding);
+}
+/* 只放滤镜的 <svg>，不占位置。用 display: none 的话有的浏览器里滤镜会失效。 */
+.pd-filters {
+  position: absolute;
+  width: 0;
+  height: 0;
 }
 .pd-compass {
   position: absolute;
@@ -67,26 +72,61 @@
   width: calc(var(--px) * 64);
   height: calc(var(--px) * 4);
 }
+/* 两条的图和原版一样整张横向拉伸。 */
 .pd-hp > div {
   height: 100%;
-  background: #c0302b;
+  background-size: 100% 100%;
+  image-rendering: pixelated;
 }
 .pd-exp {
   left: 0;
   top: 0;
   height: var(--px);
-  background: #e8e060;
+  background-size: 100% 100%;
+  image-rendering: pixelated;
 }
 .pd-level {
   left: calc(var(--px) * 24);
   top: calc(var(--px) * 22);
   color: #ffeba4;
 }
-.pd-level-star {
-  left: calc(var(--px) * 24);
-  top: calc(var(--px) * 18);
-  color: #ffeba4;
-  animation: pd-star 1s forwards;
+/* 头像那么大的一块，和头像叠在一起。 */
+.pd-blood {
+  position: absolute;
+  left: calc(var(--px) * 9);
+  top: calc(var(--px) * 8.5);
+  pointer-events: none;
+}
+.pd-blood i {
+  position: absolute;
+  width: calc(var(--px) * 4);
+  height: calc(var(--px) * 4);
+  background: #c00;
+  opacity: 0;
+  animation: pd-drop 2.4s linear infinite;
+}
+/* 星星从等级数字上飞出去，只放一次。 */
+.pd-level-stars {
+  left: calc(var(--px) * 27);
+  top: calc(var(--px) * 27);
+  pointer-events: none;
+}
+.pd-level-stars > span {
+  position: absolute;
+  left: calc(var(--px) * -3.5);
+  top: calc(var(--px) * -3.5);
+  width: calc(var(--px) * 7);
+  height: calc(var(--px) * 7);
+  animation: pd-level-star 1s linear forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pd-blood,
+  .pd-level-stars {
+    display: none;
+  }
+  .pd-hud .pd-busy {
+    animation: none;
+  }
 }
 .pd-depth,
 .pd-keys {
@@ -97,11 +137,20 @@
 .pd-keys {
   right: calc(var(--px) * 26);
 }
+/* 图在按钮里左上各空 2。 */
 .pd-menu {
   right: 0;
   top: var(--px);
   width: calc(var(--px) * 16);
-  height: calc(var(--px) * 14);
+  height: calc(var(--px) * 15);
+}
+.pd-menu > .pd-sprite {
+  position: absolute;
+  left: calc(var(--px) * 2);
+  top: calc(var(--px) * 2);
+}
+.pd-menu:active > .pd-sprite {
+  filter: brightness(1.5);
 }
 .pd-buffs {
   left: calc(var(--px) * 32);
@@ -226,7 +275,15 @@
   color: #ff0;
 }
 .pd-toast {
-  align-self: center;
+  /* 原版的提示条最后加进场景，盖在日志、攻击按钮和工具栏上面。 */
+  z-index: 2;
+  /* 上沿固定在屏幕底往上 60 处，不推动日志和攻击按钮。 */
+  position: absolute;
+  left: 50%;
+  top: calc(100% - var(--px) * 60);
+  translate: -50% 0;
+  width: max-content;
+  max-width: 100%;
   display: flex;
   align-items: center;
   gap: calc(var(--px) * 2);
@@ -236,6 +293,9 @@
   padding: 0;
   border: 0;
   background: none;
+}
+.pd-toast button:active {
+  filter: brightness(1.2);
 }
 
 .pd-toolbar {
@@ -250,7 +310,7 @@
 }
 .pd-tool[aria-disabled='true'],
 .pd-quickslot[aria-disabled='true'] > .pd-quickslot-base {
-  filter: grayscale(1) brightness(0.8);
+  filter: url(#pd-tool-off);
 }
 .pd-toolbar-gap {
   flex: 1;
@@ -287,6 +347,13 @@
 .pd-quickslot[aria-disabled='true'] .pd-slot > span:not(.pd-slot-durability) {
   opacity: 0.3;
 }
+/* 按下时只把物品图标提白，底和文字不变；不能用的格子没有反应。 */
+.pd-quickslot .pd-slot:active:enabled {
+  filter: none;
+}
+.pd-quickslot:not([aria-disabled='true']) .pd-slot:active:not(.pd-dimmed) .pd-item-icon {
+  filter: url(#pd-item-press);
+}
 .pd-crosshair {
   position: absolute;
   inset: 0;
@@ -294,11 +361,12 @@
   place-items: center;
   pointer-events: none;
 }
+/* 水平居中，贴着背包按钮的底边。 */
 .pd-gold {
   position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
+  inset: auto 0 0;
+  text-align: center;
+  line-height: 1;
   color: #ff0;
   font-size: calc(var(--px) * 6);
   pointer-events: none;
@@ -353,6 +421,19 @@
   }
 }
 
+/* 和放大 3 倍后的横幅图标重合。星光在图标淡入结束时（0.2 秒）出现。 */
+.pd-badge-banner-star {
+  position: fixed;
+  left: calc(50% - var(--px) * 24);
+  top: calc((100% - var(--px) * 48) / 3);
+  width: calc(var(--px) * 48);
+  height: calc(var(--px) * 48);
+  pointer-events: none;
+}
+.pd-badge-banner-star .pd-star {
+  animation-delay: 0.2s;
+}
+
 .pd-restart {
   position: absolute;
   left: 50%;
@@ -361,15 +442,66 @@
   padding: 0 calc(var(--px) * 6);
 }
 
-@keyframes pd-bleed {
-  to {
-    filter: sepia(1) saturate(8) hue-rotate(-50deg) brightness(0.7);
+/* 一滴血活 0.8 秒（周期的三分之一）：按每秒每秒 40 的加速度下落，边落边缩小，前 0.32 秒淡入。 */
+@keyframes pd-drop {
+  0% {
+    opacity: 0;
+    translate: 0 0;
+    scale: 1;
+  }
+  6.67% {
+    translate: 0 calc(var(--px) * 0.51);
+  }
+  13.33% {
+    opacity: 1;
+    translate: 0 calc(var(--px) * 2.05);
+  }
+  20% {
+    translate: 0 calc(var(--px) * 4.61);
+  }
+  26.67% {
+    translate: 0 calc(var(--px) * 8.19);
+  }
+  33.33% {
+    opacity: 1;
+    translate: 0 calc(var(--px) * 12.8);
+    scale: 0;
+  }
+  33.34%,
+  100% {
+    opacity: 0;
+    scale: 0;
   }
 }
-@keyframes pd-star {
-  to {
-    transform: scale(3);
+/* 位置是 速度 × t，竖直方向再加 64 × t²；大小是 1 - t。 */
+@keyframes pd-level-star {
+  0% {
     opacity: 0;
+    translate: 0 0;
+    rotate: var(--angle);
+    scale: 1;
+  }
+  20% {
+    opacity: 1;
+    translate: calc(var(--px) * var(--vx) * 0.2) calc(var(--px) * (var(--vy) * 0.2 + 2.56));
+  }
+  40% {
+    opacity: 0.75;
+    translate: calc(var(--px) * var(--vx) * 0.4) calc(var(--px) * (var(--vy) * 0.4 + 10.24));
+  }
+  60% {
+    opacity: 0.5;
+    translate: calc(var(--px) * var(--vx) * 0.6) calc(var(--px) * (var(--vy) * 0.6 + 23.04));
+  }
+  80% {
+    opacity: 0.25;
+    translate: calc(var(--px) * var(--vx) * 0.8) calc(var(--px) * (var(--vy) * 0.8 + 40.96));
+  }
+  100% {
+    opacity: 0;
+    translate: calc(var(--px) * var(--vx) * 1) calc(var(--px) * (var(--vy) * 1 + 64));
+    rotate: calc(var(--angle) + var(--spin));
+    scale: 0;
   }
 }
 @keyframes pd-buff-out {

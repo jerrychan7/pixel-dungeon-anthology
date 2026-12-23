@@ -1,6 +1,7 @@
 // 选职业页。背景的拱门由 App.tsx 画。
 // 对应 [StartScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/StartScene.java#StartScene,create,updateClass,startNewGame,ClassShield,onTouchDown:438-445,onBackPressed:314-316,ChallengeButton,GameButton,TXT_LOAD,TXT_NEW,TXT_ERASE,TXT_UNLOCK)。
 // 这一页开的窗口在 start-windows.tsx。
+// 对应 [StartScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/StartScene.java#BUTTON_HEIGHT,GAP,WIDTH_P,WIDTH_L,shields,btnLoad,btnNewGame,huntressUnlocked,unlock,curClass,SECONDARY_COLOR_N,SECONDARY_COLOR_H,secondary,createChildren,layout,MIN_BRIGHTNESS,BASIC_NORMAL,BASIC_HIGHLIGHTED,MASTERY_NORMAL,MASTERY_HIGHLIGHTED,WIDTH,HEIGHT,SCALE,cl,avatar,name,emitter,brightness,normal,highlighted,update,highlight,updateBrightness,image)。
 
 import { Assets } from '@content/Assets';
 import { BannerSprites } from '@content/BannerSprites';
@@ -12,7 +13,7 @@ import type { Settings } from '@platform/Settings';
 import type { JSX } from '@solidjs/web';
 import { createSignal, For, onSettled, Show } from 'solid-js';
 import { Button } from '../widgets/Button';
-import { playClick } from '../widgets/click';
+import { clickOnPress, playClick, pressSound } from '../widgets/click';
 import { Icon } from '../widgets/Icon';
 import { isGameDamaged } from '../damaged-game';
 import { WndError } from '../windows/WndError';
@@ -109,8 +110,9 @@ export function StartScene(props: {
     specks: readonly LightSpeck[];
   } | null>(null);
 
+  const shieldSound = pressSound(() => playClick('shield'));
+
   const pick = (heroClass: HeroClass) => {
-    playClick('shield');
     setBurst({ heroClass, specks: lightSpecks(AVATAR_WIDTH, AVATAR_HEIGHT, Math.random) });
     if (selected() === heroClass) {
       openClass(stack, heroClass);
@@ -158,10 +160,12 @@ export function StartScene(props: {
               // 原版按下就切换。键盘触发的点击 detail 是 0。
               onPointerDown={(event) => {
                 if (event.button === 0) {
+                  shieldSound.press();
                   pick(heroClass);
                 }
               }}
               onClick={(event) => {
+                shieldSound.click(event.detail === 0);
                 if (event.detail === 0) {
                   pick(heroClass);
                 }
@@ -182,7 +186,8 @@ export function StartScene(props: {
                   {(current) => <Burst specks={current.specks} />}
                 </Show>
               </span>
-              <span>{HeroClass.title(heroClass)}</span>
+              {/* 原版显示 cl.name()，是全大写的枚举名，不是 title()。 */}
+              <span>{heroClass}</span>
             </button>
           )}
         </For>
@@ -190,8 +195,7 @@ export function StartScene(props: {
           type="button"
           class={['pd-challenge', { 'pd-locked': !victory }]}
           aria-label="Challenges"
-          onClick={() => {
-            playClick();
+          {...clickOnPress(() => {
             if (victory) {
               openChallenges(stack, challenges(), (value) => {
                 setChallenges(value);
@@ -200,7 +204,7 @@ export function StartScene(props: {
             } else {
               openLockedChallenges(stack);
             }
-          }}
+          })}
         >
           <Icon rect={challenges() > 0 ? Icons.CHALLENGE_ON : Icons.CHALLENGE_OFF} />
         </button>

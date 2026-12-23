@@ -1,5 +1,8 @@
+import { Assets } from '@content/Assets';
+import { setSoundPlayer } from '@render/sound';
 import { expect, test, vi } from 'vitest';
-import { closeForTravel, createSurfaceBadge, stopOnCrash } from './leave-dungeon';
+import { gameOutput } from './game-output';
+import { closeForTravel, createSurfaceBadge, endWithAmulet, stopOnCrash } from './leave-dungeon';
 import { failed } from './startup';
 
 test('换层前先存档再关掉这一层', () => {
@@ -38,4 +41,20 @@ test('出错时推迟一步，先存档再换成失败；存档抛错也照样�
   expect(save).toHaveBeenCalledOnce();
   expect(fail).toHaveBeenCalledWith(failed('游戏出错了，请刷新页面。', error, false));
   vi.restoreAllMocks();
+});
+
+test('护身符页结束时每个新徽章放一次声音，之后不再接事件', () => {
+  const played: string[] = [];
+  setSoundPlayer((name) => {
+    played.push(name);
+  });
+  endWithAmulet({
+    endWithAmulet: () => {
+      gameOutput.notify({ kind: 'badge', badge: 'CHAMPION' });
+      gameOutput.notify({ kind: 'badge', badge: 'GAMES_PLAYED_1' });
+    },
+  });
+  gameOutput.notify({ kind: 'badge', badge: 'HAPPY_END' });
+  expect(played).toEqual([Assets.SND_BADGE, Assets.SND_BADGE]);
+  setSoundPlayer(() => {});
 });

@@ -2,7 +2,7 @@
 
 import { Assets } from '@content/Assets';
 import { gridRect } from '@content/sheets';
-import { BadgeStar } from '../pages/BadgeStar';
+import { BadgeStar } from '../widgets/BadgeStar';
 import { Icon } from '../widgets/Icon';
 import './windows.css';
 

@@ -642,7 +642,10 @@ describe('护身符、地面、排行榜', () => {
     play.start('WARRIOR', 1);
     leaveToAmulet(false);
     GameInput.closeLevel();
-    GameInput.endWithAmulet();
+    const events = play.eventsOf(() => {
+      GameInput.endWithAmulet();
+    });
+    expect(events).toContainEqual({ kind: 'badge', badge: 'CHAMPION' });
     expect(files.read('badges.dat')?.getStringArray('badges')).toContain('CHAMPION');
   });
 

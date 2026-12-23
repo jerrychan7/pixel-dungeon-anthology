@@ -1,9 +1,10 @@
 // 界面件的排版数据和挑选规则，都是纯函数。
 // 对应 [StatusPane.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/StatusPane.java#update)、
-// [Toolbar.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/Toolbar.java#update:143-159)、
-// [AttackIndicator.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/AttackIndicator.java#checkEnemies)、
-// [Compass.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/Compass.java#update)、
-// [HeroSprite.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/sprites/HeroSprite.java#avatar)。
+// 对应 [Toolbar.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/Toolbar.java#update:143-159)、
+// 对应 [AttackIndicator.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/AttackIndicator.java#checkEnemies)、
+// 对应 [Compass.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/Compass.java#update)、
+// 对应 [HeroSprite.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/sprites/HeroSprite.java#avatar)。
+// 对应 [Toolbar.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/Toolbar.java#lastEnabled)。
 
 import type { BuffView, EnemyView } from '@logic/queries/hud';
 import type { CharRef } from '@logic/GameEvent';
@@ -68,4 +69,16 @@ export function fadedBuffs(previous: readonly BuffView[], next: readonly BuffVie
     last.set(buff.icon, { index, buff });
   });
   return [...last.values()].filter((slot) => next.every((buff) => buff.icon !== slot.buff.icon));
+}
+
+/**
+ * 工具按钮和快捷栏格子的长按，返回有没有处理。不能点时原版的按钮收不到触摸，
+ * 所以什么也不做，也不算处理过（处理过会震动）。
+ */
+export function longPressUnlessDisabled(disabled: boolean, run: () => void): boolean {
+  if (disabled) {
+    return false;
+  }
+  run();
+  return true;
 }

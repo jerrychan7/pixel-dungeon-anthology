@@ -3,6 +3,7 @@
 import { GameInput } from '@logic/GameInput';
 import type { ImageStore } from '@render/textures/ImageStore';
 import { Show } from 'solid-js';
+import { endWithAmulet } from '../leave-dungeon';
 import { AmuletScene } from './AmuletScene';
 import type { Page } from './navigation';
 import { pageAfterAmulet } from './scene-data';
@@ -26,9 +27,9 @@ export function StoryPages(props: {
     return isPage(page, kind) ? page : null;
   };
 
-  const endWithAmulet = (noText: boolean) => {
+  const endGame = (noText: boolean) => {
     try {
-      GameInput.endWithAmulet();
+      endWithAmulet(GameInput);
     } catch (error) {
       console.error(error);
       props.onError('结束这一局时出错，请刷新页面。', error);
@@ -60,7 +61,7 @@ export function StoryPages(props: {
           <AmuletScene
             noText={current.noText}
             onExit={() => {
-              endWithAmulet(current.noText);
+              endGame(current.noText);
             }}
             onStay={() => {
               props.go({

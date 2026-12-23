@@ -1,7 +1,10 @@
 // 离开地牢画面时先要做的事，和程序出错时停掉游戏的做法。新写的。
 
 import type { GameEvent } from '@logic/GameEvent';
+import { Assets } from '@content/Assets';
 import type { GameInput } from '@logic/GameInput';
+import { playSound } from '@render/sound';
+import { setGameOutput } from './game-output';
 import { failed, type StartupState } from './startup';
 
 const TXT_CRASHED = '游戏出错了，请刷新页面。';
@@ -13,6 +16,29 @@ const TXT_CRASHED = '游戏出错了，请刷新页面。';
 export function closeForTravel(input: Pick<GameInput, 'save' | 'closeLevel'>): void {
   input.save();
   input.closeLevel();
+}
+
+/**
+ * 在护身符页选结束。这一步得到的徽章只放声音：原版把横幅加在马上被换掉的护身符页上，玩家看不到。
+ * 这时没有地牢画面接事件，这里临时接一下。
+ */
+export function endWithAmulet(input: Pick<GameInput, 'endWithAmulet'>): void {
+  setGameOutput({
+    notify: (event) => {
+      if (event.kind === 'badge') {
+        playSound(Assets.SND_BADGE);
+      }
+    },
+    ask: (question) => {
+      throw new Error(`结束这一局时不该提问：${question.kind}。`);
+    },
+    withdraw: () => {},
+  });
+  try {
+    input.endWithAmulet();
+  } finally {
+    setGameOutput();
+  }
 }
 
 /** 记着走到地面时得到的徽章，结局页要显示它。 */

@@ -48,7 +48,7 @@ export class Gold extends Item {
     hero.sprite.showStatus('neutral', TXT_VALUE, this.quantityValue);
     hero.spendAndNext(Item.TIME_TO_PICK_UP);
 
-    notify({ kind: 'sound', name: Assets.SND_GOLD, volume: 1, rate: Random.Float(0.9, 1.1) });
+    notify({ kind: 'sound', name: Assets.SND_GOLD, volume: 1, rate: { min: 0.9, max: 1.1 } });
 
     return true;
   }

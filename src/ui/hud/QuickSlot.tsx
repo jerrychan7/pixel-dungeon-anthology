@@ -1,5 +1,5 @@
 // 对应 [QuickSlot.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/QuickSlot.java#QuickSlot,itemInSlot,slot,crossB,createChildren,layout,onClick:125-127,onLongClick:130-133,enable,enableSlot,item,refresh,crossM,targeting,cancel)
-// 和 [Toolbar.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/Toolbar.java#QuickslotTool,slot,createChildren:302-307,layout:310-313,enable:316-319)。
+// 对应 [Toolbar.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/Toolbar.java#QuickslotTool,slot,createChildren:302-307,layout:310-313,enable:316-319)。
 // 能用的物品点了使用；空的、用完的点了选物品；长按总是选物品。
 
 import { Assets } from '@content/Assets';
@@ -8,6 +8,7 @@ import type { QuickslotView } from '@logic/queries/hud';
 import { Show } from 'solid-js';
 import { Icon } from '../widgets/Icon';
 import { ItemSlot } from '../widgets/ItemSlot';
+import { longPressUnlessDisabled } from './hud-data';
 import { HudSprite } from './hud-sprite';
 import './hud.css';
 
@@ -33,6 +34,8 @@ export function QuickSlot(props: {
       <ItemSlot
         item={props.view.item}
         label="Empty quickslot"
+        // 原版的 ItemSlot 没有底色和耐久方块，那些只在 WndBag 的 ItemButton 里。
+        plain
         dimmed={!props.view.usable}
         onClick={() => {
           if (props.disabled) {
@@ -44,12 +47,11 @@ export function QuickSlot(props: {
             props.onSelect();
           }
         }}
-        onLongClick={() => {
-          if (!props.disabled) {
+        onLongClick={() =>
+          longPressUnlessDisabled(props.disabled, () => {
             props.onSelect();
-          }
-          return true;
-        }}
+          })
+        }
       />
       <Show when={props.aiming}>
         <span class="pd-crosshair">

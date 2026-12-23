@@ -1,9 +1,10 @@
 // 对应 [Toolbar.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/Toolbar.java#Toolbar,btnWait,btnSearch,btnInfo,btnInventory,btnQuick1,btnQuick2,createChildren:71-126,layout:129-140,Tool,BGCOLOR,base,createChildren:247-252,layout:255-260,enable:276-285,update:143-159,secondQuickslot:167-169,secondQuickslot:171-176)。
+// 对应 [Toolbar.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/Toolbar.java#onTouchDown,onTouchUp)。
 
 import { Assets } from '@content/Assets';
 import type { JSX } from '@solidjs/web';
 import { pressHandlers } from '../widgets/press-handlers';
-import { toolsEnabled } from './hud-data';
+import { longPressUnlessDisabled, toolsEnabled } from './hud-data';
 import { HudSprite } from './hud-sprite';
 import './hud.css';
 
@@ -24,12 +25,7 @@ function Tool(props: {
     },
     props.onLongPress === undefined
       ? undefined
-      : () => {
-          if (!props.disabled) {
-            props.onLongPress?.();
-          }
-          return true;
-        },
+      : () => longPressUnlessDisabled(props.disabled, () => props.onLongPress?.()),
   );
   return (
     <button
@@ -71,6 +67,15 @@ export function Toolbar(props: {
   const enabled = () => toolsEnabled(props.ready, props.alive);
   return (
     <nav class="pd-toolbar" aria-label="Toolbar">
+      {/* 原版不能点时 tint(0x7B8073, 0.7)；快捷栏按下时把物品图标 lightness(0.7)。 */}
+      <svg class="pd-filters" aria-hidden="true">
+        <filter id="pd-tool-off" color-interpolation-filters="sRGB">
+          <feColorMatrix values="0.3 0 0 0 0.3376  0 0.3 0 0 0.3514  0 0 0.3 0 0.3157  0 0 0 1 0" />
+        </filter>
+        <filter id="pd-item-press" color-interpolation-filters="sRGB">
+          <feColorMatrix values="0.6 0 0 0 0.4  0 0.6 0 0 0.4  0 0 0.6 0 0.4  0 0 0 1 0" />
+        </filter>
+      </svg>
       <Tool
         x={0}
         width={20}
