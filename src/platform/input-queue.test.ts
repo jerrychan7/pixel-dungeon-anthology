@@ -1,7 +1,7 @@
 // 覆盖：[Game.java](/pd.ignore/original/PD-classes/com/watabou/noosa/Game.java#motionEvents,keysEvents,onTouch,onKeyDown,onKeyUp,update:292-299)。
 
 import { beforeEach, expect, test } from 'vitest';
-import { processInput, queueKey, queueTouch } from './input-queue';
+import { clearInput, processInput, queueKey, queueTouch } from './input-queue';
 import { Key, Keys } from './Keys';
 import { Touchscreen } from './Touchscreen';
 
@@ -48,4 +48,15 @@ test('监听者抛错以后，下一帧不会把同一批再处理一遍', () =>
   expect(processInput).toThrow('监听者出错');
   processInput();
   expect(log).toEqual(['抛错']);
+});
+
+test('清掉以后什么都不处理，按着的手指也忘掉', () => {
+  queueTouch({ kind: 'down', id: 1, x: 1, y: 1 });
+  processInput();
+  queueTouch({ kind: 'up', id: 1 });
+  queueKey(new Key(Keys.BACK, true));
+  clearInput();
+  processInput();
+  expect(log).toEqual(['触摸按下']);
+  expect(Touchscreen.pointers.size).toBe(0);
 });

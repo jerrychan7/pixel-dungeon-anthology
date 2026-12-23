@@ -13,7 +13,9 @@ import type { SheetSize } from './hud/mob-frame';
 import { ItemIcon } from './widgets/ItemIcon';
 import { WndBag } from './windows/WndBag';
 import { WndBlacksmith } from './windows/WndBlacksmith';
+import { WndChallenges } from './windows/WndChallenges';
 import { WndDialog } from './windows/WndDialog';
+import { WndGame } from './windows/WndGame';
 import { WndItem } from './windows/WndItem';
 import { WndStory } from './windows/WndStory';
 import './widgets/widgets.css';
@@ -94,6 +96,20 @@ export function windowContent(data: WindowData): WindowContent {
       );
     case 'blacksmith':
       return () => <Reforge data={data} />;
+    case 'menu':
+      return () => (
+        <WndGame
+          heroClass={data.heroClass}
+          challenged={data.challenged}
+          alive={data.alive}
+          onChallenges={data.onChallenges}
+          onRestart={data.onRestart}
+          onMainMenu={data.onMainMenu}
+          onReturn={data.onReturn}
+        />
+      );
+    case 'challenges':
+      return () => <WndChallenges checked={data.checked} />;
     case 'message':
       return () => <WndDialog title="" text={data.text} />;
     case 'story':
@@ -109,7 +125,6 @@ export function DungeonHud(props: {
   hud: HudState;
   /** 已经载入的图片的大小 */
   sheetSize: (name: string) => SheetSize | undefined;
-  onRestart: () => void;
 }) {
   const [prompt, setPrompt] = createSignal<string | null>(null);
   onSettled(() =>
@@ -126,7 +141,9 @@ export function DungeonHud(props: {
         props.session.closePrompt();
       }}
       onHero={notYet}
-      onMenu={notYet}
+      onMenu={() => {
+        props.session.openMenu();
+      }}
       onCatalogue={notYet}
       onExamine={notYet}
       onInventory={() => {
@@ -136,7 +153,9 @@ export function DungeonHud(props: {
         props.session.selectQuickslot(slot);
       }}
       portrait={(look) => <MobPortrait kind={look.kind} sheetSize={props.sheetSize} />}
-      onRestart={props.onRestart}
+      onRestart={() => {
+        props.session.restart();
+      }}
     />
   );
 }

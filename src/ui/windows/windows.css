@@ -78,3 +78,22 @@
     visibility: hidden;
   }
 }
+
+.pd-centered {
+  text-align: center;
+}
+
+.pd-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--px);
+}
+
+.pd-perks {
+  margin: 0;
+  padding-inline-start: calc(var(--px) * 8);
+}
+
+.pd-perks li + li {
+  margin-top: calc(var(--px) * 4);
+}

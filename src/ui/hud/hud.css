@@ -267,12 +267,18 @@
   left: 0;
   top: 0;
 }
+/* 原版的格子比外框左右各小 1、上下各小 1 个像素，往下偏 1 个，三个角的文字才不会贴到屏幕边上。 */
+.pd-quickslot {
+  width: calc(var(--px) * 22);
+  height: calc(var(--px) * 25);
+}
 .pd-quickslot .pd-slot {
   position: relative;
   background: none;
   border: 0;
-  width: calc(var(--px) * 22);
-  height: calc(var(--px) * 25);
+  margin: calc(var(--px) * 2) var(--px) 0;
+  width: calc(var(--px) * 20);
+  height: calc(var(--px) * 23);
 }
 .pd-quickslot[aria-disabled='true'] .pd-slot:enabled {
   cursor: default;

@@ -18,6 +18,8 @@ const view = (kinds: readonly BagKind[]) => {
 };
 
 let session: Session<WindowData>;
+const exit = vi.fn();
+let game = { heroClass: 'MAGE' as const, challenges: 0, alive: true };
 
 function make(kinds: readonly BagKind[] = ['backpack']) {
   const input = {
@@ -37,7 +39,9 @@ function make(kinds: readonly BagKind[] = ['backpack']) {
       isSelectable: () => true,
       verifyReforge: () => 'no',
       hud: () => ({ ready: true }) as never,
+      currentGame: () => ({ ...game, nightMode: false }),
     },
+    exit,
     input,
     content: (data) => data,
     wide: () => false,
@@ -208,10 +212,86 @@ describe('提问', () => {
 describe('按键', () => {
   test('没有窗口时返回键取消、菜单键开背包；有窗口时不管', () => {
     const input = make();
+    input.cancel.mockReturnValue(true);
     session.key(new Key(Keys.BACK, true));
     session.key(new Key(Keys.MENU, true));
     session.key(new Key(Keys.BACK, true));
     expect(input.cancel).toHaveBeenCalledTimes(1);
     expect(top('bag').initialBag).toBe('backpack');
+  });
+});
+
+// oxlint-disable-next-line typescript/consistent-type-assertions -- 只给用到的字段
+const cellQuestion = (id: number) => ({ id, kind: 'cell', prompt: 'x' }) as Question;
+
+describe('菜单', () => {
+  const back = () => {
+    session.key(new Key(Keys.BACK, true));
+  };
+
+  test('返回键没有可取消的事时开菜单，能取消时不开', () => {
+    const input = make();
+    input.cancel.mockReturnValueOnce(true);
+    back();
+    expect(count()).toBe(0);
+    back();
+    expect(top('menu').alive).toBe(true);
+  });
+
+  test('打开菜单先回答没选格子', () => {
+    const input = make();
+    session.ask(cellQuestion(7));
+    session.openMenu();
+    expect(input.answer).toHaveBeenCalledWith(7, null);
+  });
+
+  test('reset 收起窗口和选格子的提示，不回答', () => {
+    const input = make();
+    const prompts: (string | null)[] = [];
+    session.subscribePrompt((prompt) => {
+      prompts.push(prompt);
+    });
+    session.openMenu();
+    session.ask(cellQuestion(8));
+    session.reset();
+    expect(count()).toBe(0);
+    expect(prompts.at(-1)).toBe(null);
+    expect(input.answer).not.toHaveBeenCalled();
+    session.cell(5);
+    expect(input.tapCell).toHaveBeenCalledWith(5);
+  });
+
+  test('回主菜单和重新开始：先收起菜单，带上这一局的职业和挑战', () => {
+    make();
+    session.openMenu();
+    top('menu').onMainMenu();
+    expect(count()).toBe(0);
+    expect(exit).toHaveBeenLastCalledWith({ kind: 'menu' });
+    game = { heroClass: 'MAGE', challenges: 3, alive: false };
+    session.openMenu();
+    expect(top('menu').challenged).toBe(true);
+    top('menu').onRestart();
+    expect(exit).toHaveBeenLastCalledWith({ kind: 'restart', heroClass: 'MAGE', challenges: 3 });
+  });
+
+  test('挑战窗口是只读的这一局的挑战', () => {
+    make();
+    game = { heroClass: 'MAGE', challenges: 5, alive: true };
+    session.openMenu();
+    top('menu').onChallenges();
+    expect(top('challenges').checked).toBe(5);
+    expect(count()).toBe(1);
+  });
+});
+
+describe('刚到的按键', () => {
+  test('有窗口时当场交给最上面的窗口，没有窗口时照常排队', () => {
+    make();
+    expect(session.keyNow(new Key(Keys.BACK, true))).toBe(false);
+    session.openBag();
+    top('bag').onItem(item(3));
+    expect(count()).toBe(2);
+    expect(session.keyNow(new Key(Keys.BACK, true))).toBe(true);
+    expect(count()).toBe(1);
   });
 });

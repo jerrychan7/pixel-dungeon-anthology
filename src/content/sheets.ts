@@ -19,6 +19,7 @@ export const SHEET_SIZES: Readonly<Record<string, readonly [width: number, heigh
   [Assets.BADGES]: [128, 128],
   [Assets.ITEMS]: [128, 256],
   [Assets.BUFFS_SMALL]: [128, 16],
+  [Assets.AVATARS]: [128, 32],
 };
 
 // 一张图按固定大小排成格子，从左到右、从上到下编号。

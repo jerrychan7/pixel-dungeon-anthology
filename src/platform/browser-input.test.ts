@@ -395,3 +395,18 @@ test('停止以后不再接收，还按着的手指当成取消', () => {
   expect(keys).toEqual([]);
   expect(Touchscreen.pointers.size).toBe(0);
 });
+
+test('当场处理掉的按键不进队列', () => {
+  const target = new EventTarget();
+  const now: boolean[] = [];
+  // oxlint-disable-next-line eslint-js/no-restricted-syntax, typescript/no-unsafe-type-assertion -- 只当事件的来源
+  const stop = listenToKeys(target as unknown as Window, ({ pressed }) => {
+    now.push(pressed);
+    return true;
+  });
+  send(target, 'keydown', { key: 'Escape', isComposing: false, repeat: false });
+  processInput();
+  stop();
+  expect(now).toEqual([true]);
+  expect(keys).toEqual([]);
+});

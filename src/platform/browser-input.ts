@@ -199,8 +199,14 @@ function isImeKey(event: KeyboardEvent): boolean {
   return event.isComposing || event.keyCode === 229;
 }
 
-/** 开始接收键盘，一般传 window。没有对应关系的键留给浏览器处理。返回的函数停止接收。 */
-export function listenToKeys(target: Window): () => void {
+/**
+ * 开始接收键盘，一般传 window。没有对应关系的键留给浏览器处理。返回的函数停止接收。
+ * handleNow 返回真表示这个按键它已经处理掉了，不再放进队列。
+ */
+export function listenToKeys(
+  target: Window,
+  handleNow: (key: Key) => boolean = () => false,
+): () => void {
   const controller = new AbortController();
   const { signal } = controller;
 
@@ -214,7 +220,10 @@ export function listenToKeys(target: Window): () => void {
     event.preventDefault();
     // 一直按着时浏览器会反复发出按下，只取第一次，否则会一口气关掉好几层窗口。
     if (!event.repeat) {
-      queueKey(new Key(code, pressed));
+      const key = new Key(code, pressed);
+      if (!handleNow(key)) {
+        queueKey(key);
+      }
     }
   };
 

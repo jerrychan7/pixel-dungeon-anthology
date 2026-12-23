@@ -1,24 +1,24 @@
 /**
  * 应用的最外层：启动过程中显示进度和失败原因，启动完成后放上画布。
  *
- * 别的页面还没做，进来直接是地牢，见 game-view.ts。
+ * 现在是哪一页记在 page 里：选职业页，或者地牢页。别的页面还没做。
  */
 import { createSignal, Match, onSettled, Show, Switch } from 'solid-js';
 import { decodeImage, readPixels } from '@platform/browser-images';
 import { openBrowserSaves } from '@platform/browser-saves';
 import type { SaveStorage } from '@platform/SaveStorage';
+import { createSettings } from '@platform/Settings';
 import { ImageStore } from '@render/textures/ImageStore';
 import { ASSET_PATH } from './asset-path';
-import { startGame } from './game-view';
-import { DungeonHud, type WindowContent } from './DungeonUi';
-import type { Session } from './game-session';
-import type { HudState } from './hud/hud-state';
 import { imageNames } from './image-names';
+import { keepUrl } from './keep-url';
+import { DungeonPage } from './pages/DungeonPage';
+import type { DungeonExit, Launch } from './pages/pages';
+import { StartScene } from './pages/StartScene';
 import { prepareLogic } from './prepare-logic';
 import { createStartup, failed, type StartupState } from './startup';
 import { provideAssets } from './widgets/assets';
 import { installChrome } from './widgets/chrome';
-import { WindowHost } from './windows/WindowHost';
 
 const assetUrlOf = (name: string) => `${import.meta.env.BASE_URL}${ASSET_PATH}${name}`;
 // 载入过的图片转成内存里的地址，界面画图时不再请求一次。
@@ -26,13 +26,32 @@ const loadedUrls = new Map<string, string>();
 provideAssets((name) => loadedUrls.get(name) ?? assetUrlOf(name));
 
 function decodeAndKeep(name: string): Promise<ImageBitmap> {
-  return decodeImage(assetUrlOf(name), {
-    fetch: (url) => fetch(url),
-    createImageBitmap: (blob, options) => {
-      loadedUrls.set(name, URL.createObjectURL(blob));
-      return createImageBitmap(blob, options);
-    },
-  });
+  return decodeImage(
+    assetUrlOf(name),
+    keepUrl(
+      {
+        fetch: (url) => fetch(url),
+        createImageBitmap: (blob, options) => createImageBitmap(blob, options),
+      },
+      (blob) => URL.createObjectURL(blob),
+      (url) => {
+        loadedUrls.set(name, url);
+      },
+    ),
+  );
+}
+
+type Page =
+  | { readonly kind: 'start'; readonly error: string | null }
+  | { readonly kind: 'dungeon'; readonly launch: Launch };
+
+// 浏览器禁止存储时，读 localStorage 这个属性本身就抛错。
+function browserStorage(): Storage | null {
+  try {
+    return window.localStorage;
+  } catch {
+    return null;
+  }
 }
 
 export default function App() {
@@ -71,72 +90,40 @@ export default function App() {
   };
   onSettled(begin);
 
-  function GameCanvas() {
-    const [session, setSession] = createSignal<Session<WindowContent> | null>(null);
-    const [hud, setHud] = createSignal<HudState | null>(null);
-    let canvas: HTMLCanvasElement | undefined;
-    let restart = () => {};
-    onSettled(() => {
-      if (canvas === undefined) {
-        return undefined;
-      }
-      try {
-        // 运行中的错误由 runGame 照常抛给浏览器，控制台里有，这里不再打印。
-        return startGame(
-          canvas,
-          images,
-          (error) => {
-            setState(failed('画面出错，请刷新页面。', error, false));
-          },
-          setNotice,
-          {
-            onRestart: (next) => {
-              restart = next;
-            },
-            onSession: (next) => {
-              setSession(() => next);
-            },
-            onHud: (next) => {
-              setHud(() => next);
-            },
-          },
-        );
-      } catch (error) {
-        console.error(error);
-        setState(failed('画面启动失败。', error, false));
-        return undefined;
-      }
+  const [page, setPage] = createSignal<Page>({ kind: 'start', error: null });
+  const settings = createSettings(browserStorage());
+
+  const toStart = (error: string | null) => {
+    setPage({ kind: 'start', error });
+  };
+  const launch = (next: Launch) => {
+    setNotice('');
+    setPage({ kind: 'dungeon', launch: next });
+  };
+  const exit = (to: DungeonExit) => {
+    if (to.kind === 'menu') {
+      setNotice(to.notice ?? '');
+      toStart(null);
+      return;
+    }
+    // 和原版一样，把这一局的挑战存进设置。
+    settings.setChallenges(to.challenges);
+    launch({
+      kind: 'new',
+      heroClass: to.heroClass,
+      challenges: to.challenges,
+      skipFirstStory: true,
     });
-    return (
-      <>
-        <canvas
-          class="game-canvas"
-          ref={(element: HTMLCanvasElement) => {
-            canvas = element;
-          }}
-        />
-        <Show when={session()}>
-          {(current) => (
-            <>
-              <Show when={hud()} keyed>
-                {(state) => (
-                  <DungeonHud
-                    session={current()}
-                    hud={state}
-                    sheetSize={images.lookup}
-                    onRestart={() => {
-                      restart();
-                    }}
-                  />
-                )}
-              </Show>
-              <WindowHost stack={current().stack} />
-            </>
-          )}
-        </Show>
-      </>
-    );
-  }
+  };
+
+  const startPage = () => {
+    const current = page();
+    return current.kind === 'start' ? current : null;
+  };
+  const dungeonLaunch = () => {
+    const current = page();
+    return current.kind === 'dungeon' ? current.launch : null;
+  };
 
   const slow = () => {
     const current = state();
@@ -155,7 +142,25 @@ export default function App() {
     <>
       <Switch>
         <Match when={state().phase === 'ready'}>
-          <GameCanvas />
+          <Show when={startPage()} keyed>
+            {(current) => (
+              <StartScene settings={settings} error={current.error} onLaunch={launch} />
+            )}
+          </Show>
+          <Show when={dungeonLaunch()} keyed>
+            {(current) => (
+              <DungeonPage
+                launch={current}
+                images={images}
+                settings={settings}
+                onExit={exit}
+                onLaunchError={toStart}
+                onError={(message, error) => {
+                  setState(failed(message, error, false));
+                }}
+              />
+            )}
+          </Show>
         </Match>
         <Match when={state().phase === 'opening'}>
           <main>

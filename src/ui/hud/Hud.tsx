@@ -22,6 +22,8 @@ import { ResumeButton } from './ResumeButton';
 import { StatusPane } from './StatusPane';
 import { Toast } from './Toast';
 import { Toolbar } from './Toolbar';
+import { heroIcon } from '@content/Icons';
+import { Icon } from '../widgets/Icon';
 import './hud.css';
 
 export interface HudProps {
@@ -133,10 +135,11 @@ export function Hud(props: HudProps) {
         <Banner banner={props.hud.banner()} />
         <BadgeBanner badge={props.hud.badge()} />
       </TopLayer>
-      {/* 菜单还没有，死了以后先在这里重新开始。 */}
+      {/* 原版只能从菜单开新局；这里死了以后在横幅下面另放一个同样的按钮。 */}
       <Show when={props.hud.banner()?.kind === 'gameOver'}>
         <button type="button" class="pd-button pd-restart frame--button" onClick={props.onRestart}>
-          重新开始
+          <Icon rect={heroIcon(view().heroClass)} />
+          Start New Game
         </button>
       </Show>
     </div>

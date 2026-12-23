@@ -17,6 +17,20 @@ export function queueKey(event: Key): void {
   keysEvents.push(event);
 }
 
+/** 丢掉还没处理的按键。页面转到后台、从后台回来时用：没有帧在跑，攒着的按键回来以后再生效就晚了。 */
+export function clearKeys(): void {
+  keysEvents.length = 0;
+}
+
+/**
+ * 画面停掉时用：丢掉还没处理的触摸和按键，免得下一次进地牢时生效。按着的手指也一起忘掉，它的抬起不会再来。
+ */
+export function clearInput(): void {
+  motionEvents.length = 0;
+  clearKeys();
+  Touchscreen.pointers.clear();
+}
+
 /** 先处理全部触摸，再处理全部按键，不管它们到来的先后。 */
 export function processInput(): void {
   // 先取出再处理：原版处理完才清空，中途抛错时程序就退出了；网页版的主循环可能还会继续，不能把同一批再处理一遍。

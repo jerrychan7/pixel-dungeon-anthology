@@ -1,6 +1,8 @@
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { Game } from './Game';
 import { runGame } from './game-host';
+import { processInput, queueKey } from './input-queue';
+import { Key, Keys } from './Keys';
 
 // 测试在 Node 里跑，没有浏览器，这里只做出用到的那几样。
 type ObserverCallback = (entries: readonly Partial<ResizeObserverEntry>[]) => void;
@@ -267,4 +269,22 @@ test('一帧里抛了错就停下，告诉调用方，错误照常抛出', () =>
   expect(disconnected).toBe(true);
   setVisibility('visible');
   expect(frames.size).toBe(0);
+});
+
+test('页面转到后台和回来时丢掉还没处理的按键', () => {
+  const seen: string[] = [];
+  Keys.event.replace({
+    onSignal({ code }) {
+      seen.push(code);
+    },
+  });
+  const stop = start();
+  queueKey(new Key(Keys.BACK, true));
+  setVisibility('hidden');
+  processInput();
+  queueKey(new Key(Keys.BACK, true));
+  setVisibility('visible');
+  processInput();
+  stop();
+  expect(seen).toEqual([]);
 });

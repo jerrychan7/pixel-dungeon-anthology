@@ -557,8 +557,9 @@ export interface SaveStorage extends SaveFiles {
 
 `Bundle.read` 遇到坏的内容返回 `null`，`SaveFiles.read` 要把它变成抛错，`null` 只表示文件不存在。各处的处理：
 
-- 游戏文件和关卡文件：错误往外抛，过场页提示玩家，和原版一样。[InterlevelScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/InterlevelScene.java#create:144-152) 选职业页当作没有存档。[GamesInProgress.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/GamesInProgress.java#check)
-- 徽章文件和排行榜文件：先把坏的内容另存一份，再从空的开始。
+- 游戏文件和关卡文件：读档时错误往外抛，过场页提示玩家，和原版一样。[InterlevelScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/InterlevelScene.java#create:144-152) 选职业页当作没有存档。[GamesInProgress.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/GamesInProgress.java#check)
+- 游戏文件读不出摘要时，选职业页当作没有存档，另外显示一句提示。在这个职业上开新局之前，先把坏的游戏文件另存一份，新局才不会把它盖掉。读得出摘要的文件不动。原版没有提示，新局直接盖掉坏文件。
+- 徽章文件和排行榜文件：先把坏的内容另存一份，再从空的开始。排行榜文件只有整个读不出来时这样做；能读出来、其中某一项记录坏了时仍然抛错。
 
 ### 放在哪里、怎么拆
 

@@ -2,13 +2,15 @@
 // 画出来由 DungeonUi.tsx 做。
 // 对应 [GameScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/GameScene.java#selectItem,handleCell,onBackPressed,onMenuPressed)、
 // [WndBag.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBag.java#lastBag,lastMode,seedPouch)、
-// [WndBlacksmith.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBlacksmith.java#WndBlacksmith)。
+// [WndBlacksmith.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBlacksmith.java#WndBlacksmith)、
+// [WndGame.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndGame.java#WndGame)。
 
 import { CHAPTERS } from '@content/story-texts';
+import type { HeroClass } from '@logic/actors/hero/HeroClass';
 import type { GameEvent, ItemRef, QuestionId } from '@logic/GameEvent';
 import type { GameInput } from '@logic/GameInput';
 import type { GameQueries } from '@logic/GameQueries';
-import type { BagMode, Question } from '@logic/questions';
+import type { Answer, BagMode, Question } from '@logic/questions';
 import type { ItemDetails, ItemView } from '@logic/queries/item-view';
 import type { BagKind, BagsView } from '@logic/queries/windows';
 import { type Key, Keys } from '@platform/Keys';
@@ -50,14 +52,31 @@ export type WindowData =
       readonly verify: (first: ItemRef, second: ItemRef) => boolean;
       readonly reforge: (first: ItemRef, second: ItemRef) => void;
     }
+  | {
+      readonly kind: 'menu';
+      readonly heroClass: HeroClass;
+      readonly challenged: boolean;
+      readonly alive: boolean;
+      readonly onChallenges: () => void;
+      readonly onRestart: () => void;
+      readonly onMainMenu: () => void;
+      readonly onReturn: () => void;
+    }
+  | { readonly kind: 'challenges'; readonly checked: number }
   | { readonly kind: 'message'; readonly text: string }
   | { readonly kind: 'story'; readonly text: string; readonly onClose: () => void };
 
 export interface SessionDeps<C> {
   readonly queries: Pick<
     typeof GameQueries,
-    'bags' | 'itemDetails' | 'isSelectable' | 'verifyReforge' | 'hud'
+    'bags' | 'itemDetails' | 'isSelectable' | 'verifyReforge' | 'hud' | 'currentGame'
   >;
+  /** 离开地牢：回选职业页，或者用同一个职业和挑战重新开一局 */
+  readonly exit: (
+    to:
+      | { readonly kind: 'menu' }
+      | { readonly kind: 'restart'; readonly heroClass: HeroClass; readonly challenges: number },
+  ) => void;
   readonly input: Pick<GameInput, 'answer' | 'cancel' | 'tapCell' | 'useItem' | 'setQuickslot'>;
   /** 把窗口的数据换成窗口栈里放的内容 */
   readonly content: (data: WindowData) => C;
@@ -142,6 +161,78 @@ function openStory<C>(stack: WindowStack<C>, deps: SessionDeps<C>, chapter: numb
   });
 }
 
+// 打开地牢里的菜单，和用同一个职业重新开一局。
+function createMenu<C>(stack: WindowStack<C>, deps: SessionDeps<C>) {
+  const open = (label: string, data: WindowData): number =>
+    stack.open({ label, content: deps.content(data) });
+
+  const restart = (): void => {
+    const { heroClass, challenges } = deps.queries.currentGame();
+    deps.exit({ kind: 'restart', heroClass, challenges });
+  };
+
+  const show = (): void => {
+    const game = deps.queries.currentGame();
+    let key = 0;
+    // 先收起菜单，再做按钮的事。
+    const then = (run: () => void) => () => {
+      if (stack.close(key)) {
+        run();
+      }
+    };
+    key = open('Menu', {
+      kind: 'menu',
+      heroClass: game.heroClass,
+      challenged: game.challenges > 0,
+      alive: game.alive,
+      onChallenges: then(() => {
+        open('Challenges', { kind: 'challenges', checked: game.challenges });
+      }),
+      onRestart: then(restart),
+      onMainMenu: then(() => {
+        deps.exit({ kind: 'menu' });
+      }),
+      onReturn: then(() => {}),
+    });
+  };
+
+  return { show, restart };
+}
+
+interface SmithWindows {
+  readonly pickItem: (mode: BagMode, title: string, picked: (item: ItemView) => void) => void;
+  readonly open: (label: string, data: WindowData) => number;
+}
+
+// 铁匠问两件装备时开的窗口。
+function blacksmithSpec<C>(
+  deps: SessionDeps<C>,
+  windows: SmithWindows,
+  question: Extract<Question, { readonly kind: 'reforge' }>,
+  resolve: (answer: Answer) => void,
+): WindowSpec<C> {
+  return {
+    label: 'Troll blacksmith',
+    content: deps.content({
+      kind: 'blacksmith',
+      question,
+      pick: (picked) => {
+        windows.pickItem('upgradeable', REFORGE_TITLE, picked);
+      },
+      verify: (first, second) => {
+        const reason = deps.queries.verifyReforge(first, second);
+        if (reason !== null) {
+          windows.open(reason, { kind: 'message', text: reason });
+        }
+        return reason === null;
+      },
+      reforge: (first, second) => {
+        resolve({ items: [first, second] });
+      },
+    }),
+  };
+}
+
 export function createSession<C>(deps: SessionDeps<C>) {
   const { queries, input } = deps;
   const stack = new WindowStack<C>((question, given) => {
@@ -158,6 +249,7 @@ export function createSession<C>(deps: SessionDeps<C>) {
   };
 
   const bagSpec = createBagSpec(deps);
+  const menu = createMenu(stack, deps);
 
   const open = (label: string, data: WindowData): number =>
     stack.open({ label, content: deps.content(data) });
@@ -232,6 +324,17 @@ export function createSession<C>(deps: SessionDeps<C>) {
     });
   };
 
+  const openMenu = (): void => {
+    dropCellQuestion();
+    menu.show();
+  };
+
+  // 换层和离开地牢时用：收起全部窗口和提示，都不回答。
+  const reset = (): void => {
+    stack.clear();
+    setCellQuestion(null);
+  };
+
   const ask = (question: Question): void => {
     if (question.kind === 'cell') {
       setCellQuestion({ id: question.id, prompt: question.prompt });
@@ -257,26 +360,7 @@ export function createSession<C>(deps: SessionDeps<C>) {
         }),
       );
     } else {
-      stack.ask(question, (resolve) => ({
-        label: 'Troll blacksmith',
-        content: deps.content({
-          kind: 'blacksmith',
-          question,
-          pick: (picked) => {
-            pickItem('upgradeable', REFORGE_TITLE, picked);
-          },
-          verify: (first, second) => {
-            const reason = queries.verifyReforge(first, second);
-            if (reason !== null) {
-              open(reason, { kind: 'message', text: reason });
-            }
-            return reason === null;
-          },
-          reforge: (first, second) => {
-            resolve({ items: [first, second] });
-          },
-        }),
-      }));
+      stack.ask(question, (resolve) => blacksmithSpec(deps, { pickItem, open }, question, resolve));
     }
   };
 
@@ -284,6 +368,9 @@ export function createSession<C>(deps: SessionDeps<C>) {
     stack,
     ask,
     openBag,
+    openMenu,
+    restart: menu.restart,
+    reset,
 
     subscribePrompt(listener: (prompt: string | null) => void): () => void {
       promptListeners.add(listener);
@@ -327,13 +414,28 @@ export function createSession<C>(deps: SessionDeps<C>) {
       });
     },
 
+    /**
+     * 浏览器的按键刚到时调用。有窗口开着时当场交给窗口，返回真：点窗口外面是当场生效的，
+     * 按键等到下一帧才处理的话，先按的返回键会落在后点开的窗口上。没有窗口时返回假，照常排队。
+     */
+    keyNow(key: Key): boolean {
+      if (stack.top === null) {
+        return false;
+      }
+      Keys.event.dispatch(key);
+      return true;
+    },
+
     /** 没有窗口时的按键；有窗口时按键先被窗口栈拦走。 */
     key(key: Key): void {
       if (!key.pressed || stack.top !== null) {
         return;
       }
       if (key.code === Keys.BACK) {
-        input.cancel();
+        // 没有可以取消的事时开菜单。
+        if (!input.cancel()) {
+          openMenu();
+        }
       } else if (queries.hud().ready) {
         openBag();
       }
@@ -342,8 +444,7 @@ export function createSession<C>(deps: SessionDeps<C>) {
     /** notify 里调用，只改界面自己的状态。 */
     handle(event: GameEvent): void {
       if (event.kind === 'leave') {
-        stack.clear();
-        setCellQuestion(null);
+        reset();
       } else if (event.kind === 'bagOpened') {
         const bag = queries.bags().bags.find((one) => one.ref === event.bag);
         if (bag !== undefined) {

@@ -2,6 +2,7 @@
 // 代替原版 Game 里的 GLSurfaceView 和安卓的暂停、恢复通知。
 
 import { Game } from './Game';
+import { clearKeys } from './input-queue';
 
 interface CanvasSize {
   readonly width: number;
@@ -113,6 +114,8 @@ export function runGame(
 
   function onVisibilityChange(): void {
     cancel();
+    // 转到后台时丢掉还没处理的，回来时丢掉在后台期间收到的。
+    clearKeys();
     if (document.visibilityState === 'hidden') {
       game.onPause();
     } else {
