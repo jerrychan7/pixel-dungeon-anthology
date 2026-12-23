@@ -49,8 +49,8 @@ test('根元素标语言；书写方向由 textDirection 给', () => {
     root.lang,
     textDirection(),
     actionLabel('DRINK'),
-    actionLabel('ZAP'),
-  ]).toEqual(['zh-Hans', 'zh-Hans', 'ltr', '饮用', 'ZAP']);
+    actionLabel('PLANT'),
+  ]).toEqual(['zh-Hans', 'zh-Hans', 'ltr', '饮用', 'PLANT']);
   useLanguage('he', {}, root);
   expect([root.lang, textDirection(), actionLabel('DRINK')]).toEqual(['he', 'rtl', 'DRINK']);
 });
