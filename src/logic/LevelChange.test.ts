@@ -286,6 +286,56 @@ describe('换层', () => {
     expect(DungeonSaves.playing).toBe(true);
   });
 
+  // 死掉、选「是」、换层做完但还没进层时刷新页面，读档要能接着玩。
+  function reloadDuringResurrect(): void {
+    new Ankh().collect(Dungeon.hero.belongings.backpack);
+    Dungeon.hero.HP = 0;
+    Dungeon.hero.die(null);
+    expect(files.read('warrior.dat')).toBeNull();
+    GameInput.answer(play.view.questions.at(-1)?.id ?? -1, { option: 0 });
+    expect(files.read('warrior.dat')).toBeNull();
+    GameInput.closeLevel();
+    GameInput.changeLevel();
+    const { depth } = Dungeon;
+    const { pos, HT } = Dungeon.hero;
+    expect(GamesInProgress.check('WARRIOR')).toMatchObject({ depth });
+    GameInput.loadGame('WARRIOR');
+    play.enter();
+    expect([Dungeon.depth, Dungeon.hero.pos, Dungeon.hero.HP]).toEqual([depth, pos, HT]);
+    expect(Dungeon.hero.pos).toBe(Dungeon.level.entrance);
+    expect(Statistics.ankhsUsed).toBe(1);
+  }
+
+  test('普通层复活的过场里刷新，还能接着玩', () => {
+    reloadDuringResurrect();
+    expect(Dungeon.depth).toBe(1);
+  });
+
+  test('首领层复活的过场里刷新，读到重新生成的这一层', () => {
+    for (let depth = 2; depth <= 5; depth += 1) {
+      descend();
+    }
+    reloadDuringResurrect();
+    expect(Dungeon.depth).toBe(5);
+  });
+
+  test('复活途中抛错时什么都不写', () => {
+    new Ankh().collect(Dungeon.hero.belongings.backpack);
+    Dungeon.hero.HP = 0;
+    Dungeon.hero.die(null);
+    GameInput.answer(play.view.questions.at(-1)?.id ?? -1, { option: 0 });
+    GameInput.closeLevel();
+    vi.spyOn(DungeonSetup, 'resetLevel').mockImplementation(() => {
+      throw new Error('boom');
+    });
+    const write = vi.spyOn(files, 'write');
+    expect(() => {
+      GameInput.changeLevel();
+    }).toThrow('boom');
+    expect(write).not.toHaveBeenCalledWith('warrior.dat', expect.anything());
+    expect(write).not.toHaveBeenCalledWith('warrior1.dat', expect.anything());
+  });
+
   test('在首领层复活：重新生成这一层', () => {
     for (let depth = 2; depth <= 5; depth += 1) {
       descend();
@@ -585,6 +635,15 @@ describe('护身符、地面、排行榜', () => {
     expect(Rankings.wonNumber).toBe(1);
     expect(files.read('warrior.dat')).toBeNull();
     expect(files.read('warrior1.dat')).toBeNull();
+  });
+
+  test('带挑战在护身符页结束，徽章写进徽章文件', () => {
+    GameInput.closeLevel();
+    play.start('WARRIOR', 1);
+    leaveToAmulet(false);
+    GameInput.closeLevel();
+    GameInput.endWithAmulet();
+    expect(files.read('badges.dat')?.getStringArray('badges')).toContain('CHAMPION');
   });
 
   test('护身符页选留下：读刚存的档', () => {

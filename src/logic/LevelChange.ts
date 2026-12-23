@@ -14,6 +14,7 @@ import { Badges } from '@logic/Badges';
 import { Dungeon } from '@logic/Dungeon';
 import { DungeonSaves } from '@logic/DungeonSaves';
 import { DungeonSetup } from '@logic/DungeonSetup';
+import { GamesInProgress } from '@logic/GamesInProgress';
 import { GameScene } from '@logic/GameScene';
 import { GLog } from '@logic/GLog';
 import { Generator } from '@logic/items/Generator';
@@ -123,6 +124,18 @@ function resurrect(): void {
     Dungeon.hero.resurrect(-1);
     DungeonSetup.resetLevel();
   }
+  saveAfterResurrect();
+}
+
+// 有意和原版不同：原版复活以后到下次切到后台或换层才写游戏文件。死的时候游戏文件已经删掉，
+// 网页在过场里被刷新的话整局就没了，所以英雄和关卡都恢复好以后马上写。
+// 两次写之间不能有 await，这样它们进浏览器存储的同一个事务。
+function saveAfterResurrect(): void {
+  DungeonSaves.saveLevel();
+  const { heroClass } = Dungeon.hero;
+  DungeonSaves.saveGame(DungeonSaves.gameFile(heroClass));
+  // 删游戏文件时摘要记成了没有存档，改成不知道，选职业页会重新读文件。
+  GamesInProgress.setUnknown(heroClass);
 }
 
 // 有意和原版不同：原版换层时只写关卡文件，这里把同一时刻的游戏文件也写进去。网页换层途中可能被刷新，
@@ -202,6 +215,8 @@ export function loadGame(heroClass: HeroClass): void {
 export function endWithAmulet(): void {
   Dungeon.win(ResultDescriptions.WIN);
   DungeonSaves.deleteGame(Dungeon.hero.heroClass, true);
+  // 有意和原版不同：护身符页后面没有离开地牢的那次保存，不在这里写，带挑战通关的徽章刷新页面后就没了。
+  Badges.saveGlobal();
 }
 
 function showChapter(): void {
