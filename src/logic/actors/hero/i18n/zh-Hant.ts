@@ -14,8 +14,8 @@ export default {
     cantMove: '你不能動了!',
     weakened: '你感到力量正在流失!',
     blinded: '你失明了!',
-    furious: '你已憤怒不已!',
-    furiousStatus: '憤怒',
+    furious: '你已暴怒不已!',
+    furiousStatus: '暴怒',
     charmed: '你被魅惑了!',
     crippled: '你殘廢了!',
     bleeding: '你正在流血!',
@@ -27,7 +27,7 @@ export default {
   },
   WndResurrect: {
     yes: '是的，我要繼續戰鬥！',
-    no: ' 不，我放棄。',
+    no: '不，我放棄。',
   },
   HeroClass: {
     warrior: '戰士',
@@ -75,7 +75,7 @@ export default {
       '_狙擊手_見微知著，能夠找出敵人護甲的脆弱點，使用遠程武器攻擊時，能有效地無視敵人護甲打出傷害。',
     warden: '守望者',
     wardenDesc:
-      '跟自然之力強大的聯繫讓_守望者_能從植物中收集露珠和種子，並且在踩踏高草時獲得短暫的根甲保護。',
+      '跟自然之力強大的聯繫讓_守望者_能從植物中收集露珠和種子，並且在踩踏高草時獲得短暫的樹膚保護。',
   },
   Backpack: {
     name: '背包',

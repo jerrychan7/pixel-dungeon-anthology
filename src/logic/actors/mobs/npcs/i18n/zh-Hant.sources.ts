@@ -51,7 +51,7 @@ export default {
   'Shopkeeper.name': ['shattered', 'actors.mobs.npcs.shopkeeper.name'],
   'Shopkeeper.desc': ['shattered', 'actors.mobs.npcs.shopkeeper.desc'],
   'Wandmaker.name': ['shattered', 'actors.mobs.npcs.wandmaker.name'],
-  'Wandmaker.defenseVerb': ['remixed', 'WandMaker_Defense'],
+  'Wandmaker.defenseVerb': { own: 'remixed 译成了「全神贯注」，意思不对' },
   'Wandmaker.desc': ['remixed', 'WandMaker_Desc'],
   'Wandmaker.battle': ['remixed', 'WndWandmaker_Battle'],
   'Wandmaker.farewell': ['shattered', 'windows.wndwandmaker.farewell'],

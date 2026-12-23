@@ -10,7 +10,7 @@ export default {
     description: '진짜 설명은 곧 나올 예정입니다!',
   },
   Sleeping: {
-    status: '이 {name} 은/는 자고 있습니다.',
+    status: '이 {name} 은/는 자고 있습니다',
   },
   Wandering: {
     status: '이 {name} 은/는 방랑중 입니다',
@@ -19,7 +19,7 @@ export default {
     status: '이 {name} 은/는 사냥중 입니다',
   },
   Fleeing: {
-    status: '이 {name} 은/는 혼비백산하고 있습니다.',
+    status: '이 {name} 은/는 혼비백산하고 있습니다',
   },
   Passive: {
     status: '이 {name} 은/는 소극적입니다',
@@ -84,7 +84,7 @@ export default {
     glurp: '꾸륵...꾸륵...',
   },
   King: {
-    name: '드워프 제왕',
+    name: '드워프 왕',
     defenseVerb: '막음',
     cannotKill: '넌 나를 죽일 수 없다, {hero}... 나는... 불사신이다...',
     arise: '일어나라, 노예들아!',
@@ -171,7 +171,7 @@ export default {
     desc: '망령은 자신의 무덤을 파헤친 자를 쫓는 복수심 가득한 영혼입니다. 완전한 영체로 이루어져 있어 일반적인 무기로 공격하는 것은 매우 힘듭니다.',
   },
   Yog: {
-    name: '요그제바',
+    name: '요그-제바',
     desc: '요그-제바는 혼돈의 왕국의 강력한 고대의 신이다. 한 세기 전, 고대 드워프들은 악마의 군대와 싸워 간신히 이겼지만, 신을 죽이지 못했다. 그 대신, 그들은 자신들의 도시 아래에 있는 홀에 이 신을 가두고는, 그가 다시는 일어서지 못할 정도로 약해지기를 바랬다.',
     hope: '희망은 환상에 불과하리...',
   },

@@ -70,7 +70,7 @@ export default {
   },
   Wandmaker: {
     name: '老杖匠',
-    defenseVerb: '全神貫註',
+    defenseVerb: '吸收',
     desc: '這位老當益壯的紳士一臉懵逼。他被一層魔法護盾保護著。',
     battle: '戰鬥法杖',
     farewell: '祝你在試煉中好運，{hero}!',

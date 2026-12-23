@@ -57,7 +57,7 @@ export default {
   },
   Elemental: {
     name: 'Feuerelementar',
-    desc: 'Umherziehende Feuergeister sind ein Nebenprodukt von mächtigeren Beschwörungen. Ihre chaotische Natur macht es selbst den mächtigsten Dämonologen nahezu unmöglich, sie zu kontrollieren. ',
+    desc: 'Umherziehende Feuergeister sind ein Nebenprodukt von mächtigeren Beschwörungen. Ihre chaotische Natur macht es selbst den mächtigsten Dämonologen nahezu unmöglich, sie zu kontrollieren.',
   },
   Eye: {
     name: 'Übles Auge',
@@ -84,7 +84,7 @@ export default {
     glurp: 'glupp.... glupp...',
   },
   King: {
-    name: 'König der Zwerge',
+    name: 'Zwergenkönig',
     defenseVerb: 'pariert',
     cannotKill: 'Ihr könnt mich nicht töten, {hero}... ich bin... unsterblich...',
     arise: 'Erhebt euch, Sklaven!',
@@ -140,7 +140,7 @@ export default {
   },
   Statue: {
     name: 'belebte Statue',
-    desc: 'Während du denkst, dass es wieder nur eine hässliche Statue ist, stellst du fest, dass die Augen rot leuchten.\nDie Statue ist aus Stein während das _{weapon}_ echt aussieht.',
+    desc: 'Während du denkst, dass es wieder nur eine hässliche Statue ist, stellst du fest, dass die Augen rot leuchten. Die Statue ist aus Stein während das _{weapon}_ echt aussieht.',
   },
   Succubus: {
     name: 'Succubus',

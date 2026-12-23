@@ -17,7 +17,7 @@ export default {
     noPickaxe: '¡Dime que es una broma! ¡¿Dónde esta mi pico?!',
     gold2: 'Mineral de oro oscuro. 15 piezas. En serio, ¿es tan difícil?',
     blood2: 'Te dije que necesitaba la sangre del murciélago en el pico. ¡Venga, venga!',
-    completed: 'Oh, has vuelto... Mejor tarde que nunca. ',
+    completed: 'Oh, has vuelto... Mejor tarde que nunca.',
     getLost: 'Estoy ocupado. ¡Pierdete!',
     looksBetter: 'tu {item} parece estar mejor ahora',
     differentItems: 'Selecciona 2 objetos diferentes, ¡no 2 veces el mismo objeto!',
@@ -78,8 +78,8 @@ export default {
   },
   Wandmaker: {
     name: 'viejo artesano de varitas',
-    defenseVerb: 'absorbido ',
-    desc: 'Este viejo pero robusto caballero tiene una expresión un tanto confusa. Está protegido por un escudo mágico. ',
+    defenseVerb: 'absorbido',
+    desc: 'Este viejo pero robusto caballero tiene una expresión un tanto confusa. Está protegido por un escudo mágico.',
     message:
       '¡Oh, veo que lo has conseguido! Espero que no te haya causado demasiados problemas. Como prometí, puedes escoger una de mis varitas de alta calidad.',
     battle: 'Varita de Batalla',

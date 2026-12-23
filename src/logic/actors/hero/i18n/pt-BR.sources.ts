@@ -50,7 +50,7 @@ export default {
   'HeroClass.huntressPerk5': ['remixed', 'HeroClass_HunPerks_4'],
   'HeroSubClass.gladiator': ['shattered', 'actors.hero.herosubclass.gladiator'],
   'HeroSubClass.gladiatorDesc': ['remixed', 'HeroSubClass_DescGlad'],
-  'HeroSubClass.berserker': ['shattered', 'actors.hero.herosubclass.berserker'],
+  'HeroSubClass.berserker': { own: '按译名表（remixed:HeroSubClass_NameBers）' },
   'HeroSubClass.berserkerDesc': ['remixed', 'HeroSubClass_DescBers'],
   'HeroSubClass.warlock': ['shattered', 'actors.hero.herosubclass.warlock'],
   'HeroSubClass.warlockDesc': ['remixed', 'HeroSubClass_DescWarL'],

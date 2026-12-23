@@ -11,7 +11,7 @@ export default {
   },
   Earthroot: {
     name: 'terracine',
-    desc: "Quand une créature touche une Terracine, ses racines créent une sorte d'armure autour d'elle. ",
+    desc: "Quand une créature touche une Terracine, ses racines créent une sorte d'armure autour d'elle.",
   },
   EarthrootArmor: {
     name: 'armure végétale',

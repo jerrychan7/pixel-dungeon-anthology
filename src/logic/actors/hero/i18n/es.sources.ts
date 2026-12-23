@@ -47,7 +47,7 @@ export default {
   'HeroClass.huntressPerk2': ['remixed', 'HeroClass_HunPerks_1'],
   'HeroClass.huntressPerk3': ['remixed', 'HeroClass_HunPerks_2'],
   'HeroClass.huntressPerk4': ['remixed', 'HeroClass_HunPerks_3'],
-  'HeroClass.huntressPerk5': ['remixed', 'HeroClass_HunPerks_4'],
+  'HeroClass.huntressPerk5': { own: '去掉仓库译文首尾的空格' },
   'HeroSubClass.gladiator': ['shattered', 'actors.hero.herosubclass.gladiator'],
   'HeroSubClass.gladiatorDesc': ['remixed', 'HeroSubClass_DescGlad'],
   'HeroSubClass.berserker': ['shattered', 'actors.hero.herosubclass.berserker'],

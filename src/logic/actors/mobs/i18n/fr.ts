@@ -51,7 +51,7 @@ export default {
   },
   DM300: {
     name: 'DM-300',
-    desc: "Cette machine fut créée par les nains il y a bien des siècles. Puis les nains ont commencé à remplacer les machines par des golems, des élémentaires et même des démons. Cela a mené à la perte de leur civilisation. Le DM-300 et les autres machines étaient utilisés pour la construction, l'exploitation des mines, et dans certains cas, à la défense de la ville. ",
+    desc: "Cette machine fut créée par les nains il y a bien des siècles. Puis les nains ont commencé à remplacer les machines par des golems, des élémentaires et même des démons. Cela a mené à la perte de leur civilisation. Le DM-300 et les autres machines étaient utilisés pour la construction, l'exploitation des mines, et dans certains cas, à la défense de la ville.",
     repairs: 'Le DM-300 se répare !',
     missionFailed: 'Echec de la mission. Extinction du système.',
   },
@@ -82,7 +82,7 @@ export default {
     pumping: 'Le Goo commence à pomper son énergie !',
   },
   King: {
-    name: 'Roi des Nains',
+    name: 'Roi des nains',
     defenseVerb: 'paré',
     cannotKill: 'Tu ne peux pas me tuer, {hero}... Je suis... immortel...',
     arise: 'Levez-vous, esclaves !',

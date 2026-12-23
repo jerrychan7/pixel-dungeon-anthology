@@ -15,8 +15,8 @@ export default {
     cantMove: '你不能移动了！',
     weakened: '你感到力量正在被抽走！',
     blinded: '你失明了！',
-    furious: '你陷入了暴怒之中！',
-    furiousStatus: '愤怒',
+    furious: '你陷入了狂暴之中！',
+    furiousStatus: '狂暴',
     charmed: '你被魅惑了！',
     crippled: '你残废了！',
     bleeding: '你正在流血！',
@@ -45,7 +45,7 @@ export default {
     warriorPerk5: '力量药水在游戏开始就已鉴定。',
     mage: '法师',
     magePerk1: '法师开始时拥有一把独特的魔弹法杖。这把法杖可以在以后被“分解”来升级另一把法杖。',
-    magePerk2: '法师的魔杖充能速度更快。',
+    magePerk2: '法师的法杖充能速度更快。',
     magePerk3: '食用任何食物时都会使所有背包里的法杖回复1点充能。',
     magePerk4: '法师能将法杖做为近战武器使用。',
     magePerk5: '鉴定卷轴在游戏开始就已鉴定。',
@@ -82,7 +82,7 @@ export default {
     sniperDesc: '_狙击手_能够发现敌人的装甲的薄弱点，使用投掷武器的时候有效地无视敌人护甲。',
     warden: '守望者',
     wardenDesc:
-      '跟自然之力强大的联系让_守望者_能从植物中收集露珠和种子，并且在踩踏高草时获得短暂的根甲保护。',
+      '跟自然之力强大的联系让_守望者_能从植物中收集露珠和种子，并且在踩踏高草时获得短暂的树肤保护。',
   },
   Backpack: {
     name: '背包',

@@ -11,11 +11,11 @@ export default {
   },
   Dreamweed: {
     name: '致幻草',
-    desc: '一旦接觸到致幻草，它將隱秘地釋放出一片閃光的混亂氣體雲。',
+    desc: '一旦接觸到致幻草，它就會分泌出一團閃光的致亂氣體雲。',
   },
   Earthroot: {
     name: '地縛根',
-    desc: '當碰到地縛種後，它的根系會在你周邊形成某種無法移動的天然護甲。',
+    desc: '當碰到地縛根後，它的根系會在你周邊形成某種無法移動的天然護甲。',
   },
   EarthrootArmor: {
     name: '植被護甲',
@@ -43,7 +43,7 @@ export default {
   },
   Sungrass: {
     name: '陽春草',
-    desc: '陽春草因其汁液緩慢但顯著的療傷效果而家喻戶曉。',
+    desc: '陽春草因其汁液療傷效果而家喻戶曉。',
   },
   SungrassHealth: {
     name: '草藥療養',

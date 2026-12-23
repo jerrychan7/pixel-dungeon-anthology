@@ -8,7 +8,6 @@ export default {
   Char: {
     youMissed: '{enemy} {verb} seu ataque',
     smbMissed: '{enemy} {verb} o ataque de {attacker}',
-    outOfParalysis: 'A dor de {name} causou paralisia',
     hit: '{attacker} bateu em {defender}',
     kill: '{name} matou você...',
     defeat: '{attacker} derrotou {defender}',

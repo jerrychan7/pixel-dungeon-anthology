@@ -6,7 +6,7 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   Plant: {
-    info: ' {plant}를 심고 싶은 곳에 이 씨앗을 던지십시오.\n\n{desc}',
+    info: '{plant}를 심고 싶은 곳에 이 씨앗을 던지십시오.\n\n{desc}',
     seedOf: '{plant}의 씨앗',
   },
   Dreamweed: {

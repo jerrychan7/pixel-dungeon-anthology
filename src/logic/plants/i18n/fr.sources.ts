@@ -8,7 +8,7 @@ export default {
   'Dreamweed.name': ['remixed', 'Dreamweed_Name'],
   'Dreamweed.desc': ['remixed', 'Dreamweed_Desc'],
   'Earthroot.name': ['shattered', 'plants.earthroot.name'],
-  'Earthroot.desc': ['remixed', 'Earthroot_Desc'],
+  'Earthroot.desc': { own: '去掉仓库译文首尾的空格' },
   'EarthrootArmor.name': ['shattered', 'plants.earthroot$armor.name'],
   'Fadeleaf.name': ['shattered', 'plants.fadeleaf.name'],
   'Fadeleaf.desc': ['shattered', 'plants.fadeleaf.desc'],

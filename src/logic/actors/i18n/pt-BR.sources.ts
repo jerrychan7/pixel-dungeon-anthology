@@ -7,7 +7,6 @@ import type { en } from './en';
 export default {
   'Char.youMissed': ['remixed', 'Char_YouMissed'],
   'Char.smbMissed': ['remixed', 'Char_SmbMissed'],
-  'Char.outOfParalysis': ['remixed', 'Char_OutParalysis'],
   'Char.hit': ['remixed', 'Char_Hit_0'],
   'Char.kill': ['shattered', 'actors.char.kill'],
   'Char.defeat': ['remixed', 'Char_Defeat_0'],

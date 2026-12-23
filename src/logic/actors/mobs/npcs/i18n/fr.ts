@@ -43,7 +43,7 @@ export default {
     defenseVerb: 'esquivé',
     desc: 'Les diablotins sont des démons mineurs. On ne les remarque pas pour leur force ou leur aptitude à la magie, mais plutôt pour leur intelligence et leur sociabilité. Beaucoup de diablotins préfèrent vivre parmi les non-démons.',
     monks1:
-      "Etes vous un aventurier ? J'adooore les aventuriers ! On peut toujours compter sur eux quand on a besoin de tuer un truc ! Pas vrai ? Avec une prime à la clé bien sûr ;)\nMoi, j'aurai besoin qu'on me débarasse des _moines_. Vous voyez, j'aimerais établir un petit commerce par ici, mais ces dingues n'achètent jamais rien et effrayent les autres clients... Alors, s'il vous plaît, tuez... disons _8_ d'entre eux, et la récompense est à vous. ",
+      "Etes vous un aventurier ? J'adooore les aventuriers ! On peut toujours compter sur eux quand on a besoin de tuer un truc ! Pas vrai ? Avec une prime à la clé bien sûr ;)\nMoi, j'aurai besoin qu'on me débarasse des _moines_. Vous voyez, j'aimerais établir un petit commerce par ici, mais ces dingues n'achètent jamais rien et effrayent les autres clients... Alors, s'il vous plaît, tuez... disons _8_ d'entre eux, et la récompense est à vous.",
     golems2: 'Comment se passe votre safari avec les golems ?',
     monks2:
       "Oh, vous êtes encore en vie ! Je savais que votre kung-fu était plus fort ;) Au fait, n'oubliez pas de ramasser les jetons de ces moines.",

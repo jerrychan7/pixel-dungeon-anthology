@@ -11,7 +11,7 @@ export default {
   },
   Dreamweed: {
     name: '致幻草',
-    desc: '一旦接触到致幻草，它将隐秘地释放出一片闪光的混乱气体云。',
+    desc: '一旦接触到致幻草，它就会分泌出一团闪光的致乱气体云。',
   },
   Earthroot: {
     name: '地缚根',
@@ -43,7 +43,7 @@ export default {
   },
   Sungrass: {
     name: '阳春草',
-    desc: '阳春草因其汁液缓慢但显著的疗伤效果而家喻户晓。',
+    desc: '阳春草因其汁液疗伤效果而家喻户晓。',
   },
   SungrassHealth: {
     name: '草药疗养',

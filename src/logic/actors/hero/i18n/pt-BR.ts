@@ -63,7 +63,7 @@ export default {
     gladiator: 'gladiador',
     gladiatorDesc:
       'Um ataque bem sucedido com arma branca permite que o _Gladiador_ inicie um combo, onde no próximo ataque causa mais danos',
-    berserker: 'berserker',
+    berserker: 'furia',
     berserkerDesc:
       'Quando gravemente ferido, o _Furia_ entra em um estado de fúria selvagem aumentando significativamente seu potencial de dano.',
     warlock: 'bruxo',

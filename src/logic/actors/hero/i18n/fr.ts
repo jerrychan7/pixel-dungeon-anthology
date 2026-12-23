@@ -53,7 +53,7 @@ export default {
     huntressPerk1: "Les chasseresses ne commencent qu'avec 15 points de Vie.",
     huntressPerk2: 'Les chasseresses commencent avec un boomerang exclusif améliorable.',
     huntressPerk3:
-      "Les chasseresses sont expertes dans l'utilisation d'armes à distance et leur excès de force inflige des dommages supplémentaires lorsqu\\’elles y ont recours.",
+      "Les chasseresses sont expertes dans l'utilisation d'armes à distance et leur excès de force inflige des dommages supplémentaires lorsqu’elles y ont recours.",
     huntressPerk4: 'Les chasseresses gagnent plus de points de vie en buvant la rosée.',
     huntressPerk5:
       "Les chasseresses détectent les monstres à proximité même s'ils sont cachés par des obstacles.",
@@ -62,7 +62,7 @@ export default {
     gladiator: 'gladiateur',
     gladiatorDesc:
       'Une attaque réussie avec une arme de mélée permet au _Gladiateur_ de commencer un combo, durant lequel chaque nouvelle attaque réussie inflige plus de dégâts.',
-    berserker: 'berserker',
+    berserker: 'berzerker',
     berserkerDesc:
       "Quand il est sévèrement blessé, le _Berzerker_ entre dans un état de furie sauvage et augmente significativement les dégâts qu'il inflige.",
     warlock: 'sorcier',
@@ -78,7 +78,7 @@ export default {
       'Le _Coureur_ se déplace presque deux fois plus vite que la plupart des monstres. Quand il court, le coureur est beaucoup plus dur à toucher. Mais pour cela, il ne doit pas être encombré et ne pas être affamé.',
     sniper: "tireuse d'élite",
     sniperDesc:
-      "Les _Snipers_ sont capables de détecter les points faibles dans l'armure d'un ennemi, infligeant des dégats ignorant cette protection lors de l'utilisation d'armes à distance. ",
+      "Les _Snipers_ sont capables de détecter les points faibles dans l'armure d'un ennemi, infligeant des dégats ignorant cette protection lors de l'utilisation d'armes à distance.",
     warden: 'gardienne',
     wardenDesc:
       "Les _Gardiennes_ ont une forte connexion avec les forces de la nature, ce qui leur donne la possibilité de collecter plus de rosée et des graines sur les plantes. Fouler des herbes hautes leur octroie par ailleurs un bonus d'armure temporaire.",

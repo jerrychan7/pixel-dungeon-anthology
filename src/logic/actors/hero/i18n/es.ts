@@ -57,7 +57,7 @@ export default {
       'Las cazadoras son mejores con armas arrojadizas, y ganan un bonus de daño al usarlas.',
     huntressPerk4: 'Las cazadoras ganan más vida con las gotas de rocío.',
     huntressPerk5:
-      'Las cazadoras sienten a enemigos cercanos incluso si están escondidos tras obstáculos. ',
+      'Las cazadoras sienten a enemigos cercanos incluso si están escondidos tras obstáculos.',
   },
   HeroSubClass: {
     gladiator: 'gladiador',

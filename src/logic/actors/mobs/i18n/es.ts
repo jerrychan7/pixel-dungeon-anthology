@@ -53,7 +53,7 @@ export default {
     name: 'DM-300',
     desc: 'Estas máquinas fueron creadas por los enanos hace siglos. Más tarde, los enanos las reemplazaron por golems, elementales e incluso demonios. Finalmente esto llevo al declive de su civilización. El DM-300 y otras máquinas similares eran usadas para la construcción y minería, y en algunos casos, para defender la ciudad.',
     repairs: '¡El DM-300 se repara a sí mismo!',
-    missionFailed: 'Misión fallida. Apagando sistema. ',
+    missionFailed: 'Misión fallida. Apagando sistema.',
   },
   Elemental: {
     name: 'elemental de fuego',
@@ -100,7 +100,7 @@ export default {
     name: 'enano monje',
     defenseVerb: 'desviado',
     desc: 'Estos monjes son fanáticos, que se dedicaron a proteger los secretos de su ciudad de cualquier extranjero. No usan armadura o armas, confiando plenamente en el arte del combate mano a mano.',
-    disarm: '¡ {name} te ha quitado{weapon} de las manos!',
+    disarm: '¡{name} te ha quitado {weapon} de las manos!',
   },
   Piranha: {
     name: 'piraña gigante',
@@ -129,12 +129,12 @@ export default {
   Skeleton: {
     name: 'esqueleto',
     defenseVerb: 'bloqueado',
-    desc: 'Los esqueletos están compuestos de huesos de los cadáveres de desafortunados aventureros y habitantes de la mazmorra, y viven gracias a las emanaciones de magia maligna de las profundidades. Cuando reciben suficiente daño se desintegran en una explosión de huesos. ',
+    desc: 'Los esqueletos están compuestos de huesos de los cadáveres de desafortunados aventureros y habitantes de la mazmorra, y viven gracias a las emanaciones de magia maligna de las profundidades. Cuando reciben suficiente daño se desintegran en una explosión de huesos.',
     explosion: 'Fuiste asesinado por la explosión de huesos...',
   },
   Spinner: {
     name: 'rueda cuevas',
-    desc: 'Estas arañas verdes y peludas intentan evitar el combate directo, prefiriendo esperar en la distancia mientras su victima, enredada en su telaraña, muere lentamente por el veneno de su mordisco. ',
+    desc: 'Estas arañas verdes y peludas intentan evitar el combate directo, prefiriendo esperar en la distancia mientras su victima, enredada en su telaraña, muere lentamente por el veneno de su mordisco.',
   },
   Statue: {
     name: 'estatua animada',

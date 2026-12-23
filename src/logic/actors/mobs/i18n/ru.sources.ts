@@ -44,7 +44,7 @@ export default {
   'Goo.name': ['shattered', 'actors.mobs.goo.name'],
   'Goo.pumping': ['shattered', 'actors.mobs.goo.pumpup'],
   'Goo.glurp': ['shattered', 'actors.mobs.goo.defeated'],
-  'King.name': ['shattered', 'actors.mobs.dwarfking.name'],
+  'King.name': { own: '按译名表（remixed:King_Name）' },
   'King.defenseVerb': ['shattered', 'actors.mobs.monk.parried'],
   'King.cannotKill': ['remixed', 'King_Info1'],
   'King.arise': ['remixed', 'King_Info2'],

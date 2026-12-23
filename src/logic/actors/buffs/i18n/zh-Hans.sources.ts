@@ -18,7 +18,7 @@ export default {
   'Combo.name': ['shattered', 'actors.buffs.combo.name'],
   'Cripple.name': ['shattered', 'actors.buffs.cripple.name'],
   'Frost.name': ['shattered', 'actors.buffs.frost.name'],
-  'Fury.name': ['shattered', 'actors.buffs.berserk.berserk'],
+  'Fury.name': { own: '取自 espd:actors.buffs.fury.name；破碎版里同一个英文词是连击招式的名字' },
   'GasesImmunity.name': ['espd', 'actors.buffs.gasesimmunity.name'],
   'Hunger.hungry': ['shattered', 'actors.buffs.hunger.onhungry'],
   'Hunger.starving': ['shattered', 'actors.buffs.hunger.onstarving'],

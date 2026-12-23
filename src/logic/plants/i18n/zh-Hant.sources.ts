@@ -7,9 +7,9 @@ import type { en } from './en';
 export default {
   'Plant.info': ['remixed', 'Plant_Info'],
   'Dreamweed.name': ['remixed', 'Dreamweed_Name'],
-  'Dreamweed.desc': ['remixed', 'Dreamweed_Desc'],
+  'Dreamweed.desc': { own: '改自 remixed:Dreamweed_Desc：secretes 是分泌，不是隱秘地' },
   'Earthroot.name': ['shattered', 'plants.earthroot.name'],
-  'Earthroot.desc': ['remixed', 'Earthroot_Desc'],
+  'Earthroot.desc': { own: '改自 remixed:Earthroot_Desc：地缚根错写成地缚种' },
   'EarthrootArmor.name': ['shattered', 'plants.earthroot$armor.name'],
   'Fadeleaf.name': ['shattered', 'plants.fadeleaf.name'],
   'Fadeleaf.desc': ['shattered', 'plants.fadeleaf.desc'],
@@ -23,7 +23,7 @@ export default {
   'Sorrowmoss.name': ['shattered', 'plants.sorrowmoss.name'],
   'Sorrowmoss.desc': ['remixed', 'Sorrowmoss_Desc'],
   'Sungrass.name': ['shattered', 'plants.sungrass.name'],
-  'Sungrass.desc': ['shattered', 'plants.sungrass.desc'],
+  'Sungrass.desc': { own: '破碎版多出了「缓慢但显著」，原版没有' },
   'SungrassHealth.name': ['shattered', 'plants.sungrass$health.name'],
   'Plant.seedOf': ['shattered', 'plants.plant$seed.seed_of'],
 } satisfies TranslationSources<typeof en>;
