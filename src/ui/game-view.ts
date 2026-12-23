@@ -32,6 +32,7 @@ import {
   type InterlevelMode,
 } from './pages/scene-data';
 import { setAsideDamagedGame } from './damaged-game';
+import { createDiagnostics } from './dungeon-diagnostics';
 import { reportThrows } from './report-throws';
 import { setGameOutput } from './game-output';
 import { closeForTravel, createSurfaceBadge } from './leave-dungeon';
@@ -100,8 +101,10 @@ interface DungeonOptions {
 function startDungeon({ images, launch, switchScene, exit, onError, ui }: DungeonOptions) {
   let hud: HudState | null = null;
   let stopLog = () => {};
+  const diagnostics = createDiagnostics(launch.kind, () => ({ halted, leaving }));
   // 报告推迟一步：停游戏要等点击里的代码走完。
   const report = (error: unknown): void => {
+    diagnostics.report('界面调用', error);
     queueMicrotask(() => {
       onError(error);
     });
@@ -163,6 +166,7 @@ function startDungeon({ images, launch, switchScene, exit, onError, ui }: Dungeo
       // create 的最后会调用 enterLevel，它马上发事件，要先接上。
       // oxlint-disable-next-line typescript/no-this-alias -- 事件要交给现在的场景，场景由 SceneLoop 建，外面拿不到
       scene = this;
+      diagnostics.scene = 'DungeonScene';
       // 每层重新登记，换层后的第一条消息才接在上一段后面。
       stopLog();
       stopLog = listenToLog();
@@ -173,6 +177,7 @@ function startDungeon({ images, launch, switchScene, exit, onError, ui }: Dungeo
         random: Math.random,
       });
       super.create();
+      diagnostics.depth = queries.hud().depth;
       playSceneMusic('game');
       setSettingsGame({
         zoom: () => this.zoom,
@@ -220,6 +225,7 @@ function startDungeon({ images, launch, switchScene, exit, onError, ui }: Dungeo
   class BlankScene extends Scene {}
 
   const travel = (mode: InterlevelMode, run: () => void): void => {
+    diagnostics.scene = 'travel';
     ui.onTravel({
       mode,
       run,
@@ -247,6 +253,7 @@ function startDungeon({ images, launch, switchScene, exit, onError, ui }: Dungeo
 
   setGameOutput({
     notify: (event) => {
+      diagnostics.record(event);
       scene?.handleEvent(event);
       hud?.handle(event);
       session.handle(event);
@@ -300,6 +307,7 @@ function startDungeon({ images, launch, switchScene, exit, onError, ui }: Dungeo
 
   return {
     Scene: BlankScene,
+    diagnostics,
     /** 场景循环建好以后调用：过场页盖上，开新局或读档。 */
     begin: (): void => {
       travel(launch.kind === 'new' ? 'descend' : 'continue', () => {
@@ -382,7 +390,12 @@ export function startGame({ canvas, images, launch, onError, ui }: GameOptions):
     undo.push(clearInput);
     undo.push(listenToPointers(canvas));
     undo.push(listenToKeys(window, dungeon.keyNow));
-    undo.push(runGame(new Game(created), canvas, onError));
+    undo.push(
+      runGame(new Game(created), canvas, (error) => {
+        dungeon.diagnostics.report('游戏帧', error);
+        onError(error);
+      }),
+    );
     dungeon.begin();
   } catch (error) {
     stop();
