@@ -13,7 +13,11 @@ export default {
   },
   'Wand.weapon': ['remixed', 'Wand_Weapon'],
   'Wand.fizzles': ['remixed', 'Wand_Fizzles'],
-  'Wand.selfTarget': ['shattered', 'items.wands.wand.self_target'],
+  'Wand.selfTarget': {
+    from: ['shattered', 'items.wands.wand.self_target'],
+    edits: [['없다.', '없습니다.']],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
   'Wand.identify': { own: '自译，未经母语者审校' },
   'Wand.prompt': ['remixed', 'Wand_Prompt'],
   'Wand.broken': { own: '自译，未经母语者审校' },
@@ -57,10 +61,22 @@ export default {
   'WandOfFlock.name': ['remixed', 'WandOfFlock_Name'],
   'WandOfFlock.info': ['remixed', 'WandOfFlock_Info'],
   'WandOfFlock.sheep': ['shattered', 'actors.mobs.npcs.sheep.name'],
-  'WandOfFlock.sheepInfo': ['shattered', 'actors.mobs.npcs.sheep.desc'],
+  'WandOfFlock.sheepInfo': {
+    from: ['shattered', 'actors.mobs.npcs.sheep.desc'],
+    edits: [['있을겁니다.', '있을 겁니다.']],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
   'WandOfLightning.name': ['shattered', 'items.wands.wandoflightning.name'],
-  'WandOfLightning.killed': ['shattered', 'items.wands.wandoflightning.ondeath'],
-  'WandOfLightning.info': ['remixed', 'WandOfLightning_Info'],
+  'WandOfLightning.killed': {
+    from: ['shattered', 'items.wands.wandoflightning.ondeath'],
+    edits: [['죽었다...', '죽었습니다...']],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
+  'WandOfLightning.info': {
+    from: ['remixed', 'WandOfLightning_Info'],
+    edits: [['적들에', '적들에게']],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
   'WandOfMagicMissile.selectWand': ['remixed', 'WandOfMagicMissile_SelectWand'],
   'WandOfMagicMissile.disenchanted': {
     from: ['remixed', 'WandOfMagicMissile_Desinchanted'],
@@ -69,7 +85,11 @@ export default {
   },
   'WandOfMagicMissile.name': ['shattered', 'items.wands.wandofmagicmissile.name'],
   'WandOfMagicMissile.killed': ['remixed', 'WandOfMagicMissile_Info1'],
-  'WandOfMagicMissile.info': ['remixed', 'WandOfMagicMissile_Info'],
+  'WandOfMagicMissile.info': {
+    from: ['remixed', 'WandOfMagicMissile_Info'],
+    edits: [['평범한 ', '보통 수준의 ']],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
   'WandOfPoison.name': ['remixed', 'WandOfPoison_Name'],
   'WandOfPoison.nothing': ['remixed', 'WandOfAmok_Info1'],
   'WandOfPoison.info': {
@@ -79,8 +99,11 @@ export default {
   },
   'WandOfReach.transported': {
     from: ['remixed', 'WandOfTelekinesis_YouNowHave'],
-    edits: [['%s 를', '%s을(를)']],
-    reason: '统一韩语助词写法',
+    edits: [
+      ['%s 를', '%s을(를)'],
+      ['넣었다.', '넣었습니다.'],
+    ],
+    reason: '统一韩语助词写法；对照英文复查后修改（术语、语体、人称或错误）',
   },
   'WandOfReach.name': { own: '自译，未经母语者审校' },
   'WandOfReach.info': { own: '自译，未经母语者审校' },
@@ -97,5 +120,9 @@ export default {
     edits: [['%1$s이/가 %2$s를', '%1$s이(가) %2$s을(를)']],
   },
   'WandOfTeleportation.nothing': ['remixed', 'WandOfAmok_Info1'],
-  'WandOfTeleportation.info': ['remixed', 'WandOfTeleportation_Info'],
+  'WandOfTeleportation.info': {
+    from: ['remixed', 'WandOfTeleportation_Info'],
+    edits: [['것입니다', '것입니다.']],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
 } satisfies TranslationSources<typeof en>;

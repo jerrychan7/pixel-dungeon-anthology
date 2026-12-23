@@ -4,25 +4,61 @@ import type { TranslationSources } from '@shared/i18n';
 import type { en } from './en';
 
 export default {
-  'ActionLabel.drink': ['shattered', 'items.potions.potion.ac_drink'],
-  'ActionLabel.drop': ['shattered', 'items.item.ac_drop'],
-  'ActionLabel.throw': ['shattered', 'items.item.ac_throw'],
-  'ActionLabel.endTheGame': ['shattered', 'items.amulet.ac_end'],
+  'ActionLabel.drink': {
+    from: ['shattered', 'items.potions.potion.ac_drink'],
+    edits: [['마신다', '마시기']],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
+  'ActionLabel.drop': {
+    from: ['shattered', 'items.item.ac_drop'],
+    edits: [['떨어트린다', '떨어뜨리기']],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
+  'ActionLabel.throw': {
+    from: ['shattered', 'items.item.ac_throw'],
+    edits: [['던진다', '던지기']],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
+  'ActionLabel.endTheGame': {
+    from: ['shattered', 'items.amulet.ac_end'],
+    edits: [['게임을 끝낸다', '게임 끝내기']],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
   'ActionLabel.apply': {
     from: ['remixed', 'ArmorKit_ACAplly'],
     reason: '更高次序仓库里同一句英文用在别的东西上，不套用',
   },
   'ActionLabel.equip': {
     from: ['shattered', 'items.equipableitem.ac_equip'],
-    edits: [['착용한다', '장착한다']],
-    reason: '按术语表统一用词',
+    edits: [['착용한다', '장착']],
+    reason: '按术语表统一用词；对照英文复查后修改（术语、语体、人称或错误）',
   },
-  'ActionLabel.unequip': ['shattered', 'items.equipableitem.ac_unequip'],
-  'ActionLabel.shatter': ['shattered', 'items.honeypot.ac_shatter'],
+  'ActionLabel.unequip': {
+    from: ['shattered', 'items.equipableitem.ac_unequip'],
+    edits: [['해제한다', '해제']],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
+  'ActionLabel.shatter': {
+    from: ['shattered', 'items.honeypot.ac_shatter'],
+    edits: [['깨트린다', '깨뜨리기']],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
   'ActionLabel.set': ['shattered', 'items.artifacts.lloydsbeacon.ac_set'],
-  'ActionLabel.return': ['shattered', 'items.artifacts.lloydsbeacon.ac_return'],
-  'ActionLabel.read': ['shattered', 'items.scrolls.scroll.ac_read'],
-  'ActionLabel.light': ['shattered', 'items.torch.ac_light'],
+  'ActionLabel.return': {
+    from: ['shattered', 'items.artifacts.lloydsbeacon.ac_return'],
+    edits: [['귀환하기', '귀환']],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
+  'ActionLabel.read': {
+    from: ['shattered', 'items.scrolls.scroll.ac_read'],
+    edits: [['읽는다', '읽기']],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
+  'ActionLabel.light': {
+    from: ['shattered', 'items.torch.ac_light'],
+    edits: [['불을 붙인다', '불 붙이기']],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
   'ActionLabel.spectralBlades': {
     from: ['remixed', 'HuntressArmor_ACSpecial'],
     reason: '更高次序仓库里同一句英文用在别的东西上，不套用',
@@ -31,12 +67,24 @@ export default {
   'ActionLabel.smokeBomb': ['remixed', 'RogueArmor_ACSpecial'],
   'ActionLabel.heroicLeap': ['remixed', 'WarriorArmor_ACSpecial'],
   'ActionLabel.open': ['remixed', 'Bag_ACOpen'],
-  'ActionLabel.eat': ['shattered', 'items.food.food.ac_eat'],
+  'ActionLabel.eat': {
+    from: ['shattered', 'items.food.food.ac_eat'],
+    edits: [['먹는다', '먹기']],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
   'ActionLabel.mine': { own: '自译，未经母语者审校' },
-  'ActionLabel.zap': ['shattered', 'items.wands.wand.ac_zap'],
+  'ActionLabel.zap': {
+    from: ['shattered', 'items.wands.wand.ac_zap'],
+    edits: [['발사한다', '발사']],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
   'ActionLabel.disenchant': ['remixed', 'WandOfMagicMissile_ACDisenchant'],
   'ActionLabel.reforge': ['remixed', 'ShortSword_ACReforge'],
-  'ActionLabel.plant': ['shattered', 'plants.plant$seed.ac_plant'],
+  'ActionLabel.plant': {
+    from: ['shattered', 'plants.plant$seed.ac_plant'],
+    edits: [['심는다', '심기']],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
   'About.sourceCode': { own: '自译，未经母语者审校' },
   'About.licenses': { own: '自译，未经母语者审校' },
   'Language.loadFailed': { own: '自译，未经母语者审校' },

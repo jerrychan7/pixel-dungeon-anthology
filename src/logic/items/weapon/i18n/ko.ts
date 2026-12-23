@@ -9,7 +9,7 @@ export default {
   Weapon: {
     identify:
       '당신은 이제 {item}에 충분히 익숙해졌기 때문에 그 정체를 감정하게 되었습니다. 이것은 {result} 입니다.',
-    incompatible: '서로 다른 마법의 상호 작용으로 인하여 이 무기에 깃든 마법이 사라졌다!',
+    incompatible: '서로 다른 마법의 상호 작용으로 인하여 이 무기에 깃든 마법이 사라졌습니다!',
     broken: '망가진 {item} :{str}',
   },
 } satisfies Translation<typeof en, 'ko'>;

@@ -5,7 +5,11 @@ import type { en } from './en';
 
 // 第三项是取用时去掉的后缀。own 是没照抄的原因。
 export default {
-  'Scroll.blinded': ['shattered', 'items.scrolls.scroll.blinded'],
+  'Scroll.blinded': {
+    from: ['shattered', 'items.scrolls.scroll.blinded'],
+    edits: [['없다.', '없습니다.']],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
   'Scroll.unknownName': {
     from: ['remixed', 'Scroll_Name'],
     reason: '只差引号和空白；按术语表统一用词',
@@ -32,17 +36,24 @@ export default {
   },
   'ScrollOfChallenge.name': {
     from: ['remixed', 'ScrollOfChallenge_Name'],
-    reason: '更高次序仓库里同一句英文用在别的东西上，不套用',
+    edits: [['두루마리', '주문서']],
+    reason:
+      '更高次序仓库里同一句英文用在别的东西上，不套用；对照英文复查后修改（术语、语体、人称或错误）',
   },
   'ScrollOfChallenge.roar': {
     from: ['remixed', 'ScrollOfChallenge_Info1'],
-    reason: '只差引号和空白；按术语表统一用词',
-    edits: [['두루마리가', '주문서가']],
+    edits: [
+      ['두루마리가', '주문서가'],
+      ['표효를', '포효를'],
+    ],
+    reason: '只差引号和空白；按术语表统一用词；对照英文复查后修改（术语、语体、人称或错误）',
   },
   'ScrollOfChallenge.info': {
     from: ['remixed', 'ScrollOfChallenge_Info'],
-    edits: [['이 두루마리는', '이 주문서는']],
-    reason: '按术语表统一用词',
+    edits: [
+      ['두루마리를 소리내어 읽을때,이 두루마리는 ', '주문서를 소리 내어 읽으면, 이 주문서는 '],
+    ],
+    reason: '按术语表统一用词；对照英文复查后修改（术语、语体、人称或错误）',
   },
   'ScrollOfEnchantment.glows': { own: '自译，未经母语者审校' },
   'ScrollOfEnchantment.name': { own: '自译，未经母语者审校' },
@@ -72,8 +83,19 @@ export default {
     edits: [['두루마리에서', '주문서에서']],
     reason: '按术语表统一用词',
   },
-  'ScrollOfLullaby.info': ['remixed', 'ScrollOfLullaby_Info'],
-  'ScrollOfMagicMapping.layout': ['shattered', 'items.scrolls.scrollofmagicmapping.layout'],
+  'ScrollOfLullaby.info': {
+    from: ['remixed', 'ScrollOfLullaby_Info'],
+    edits: [
+      ['시야안에 ', '시야 안에 '],
+      ['기습공격를 ', '기습 공격을 '],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
+  'ScrollOfMagicMapping.layout': {
+    from: ['shattered', 'items.scrolls.scrollofmagicmapping.layout'],
+    edits: [['되었다.', '되었습니다.']],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
   'ScrollOfMagicMapping.name': ['shattered', 'items.scrolls.scrollofmagicmapping.name'],
   'ScrollOfMagicMapping.info': ['shattered', 'items.scrolls.scrollofmagicmapping.desc'],
   'ScrollOfMirrorImage.name': ['shattered', 'items.scrolls.scrollofmirrorimage.name'],
@@ -87,7 +109,9 @@ export default {
   },
   'ScrollOfPsionicBlast.name': {
     from: ['remixed', 'ScrollOfPsionicBlast_Name'],
-    reason: '更高次序仓库里同一句英文用在别的东西上，不套用',
+    edits: [['두루마리', '주문서']],
+    reason:
+      '更高次序仓库里同一句英文用在别的东西上，不套用；对照英文复查后修改（术语、语体、人称或错误）',
   },
   'ScrollOfPsionicBlast.info': {
     from: ['remixed', 'ScrollOfPsionicBlast_Info'],
@@ -128,7 +152,11 @@ export default {
       ['방어구', '갑옷'],
     ],
   },
-  'ScrollOfTeleportation.teleported': ['shattered', 'items.scrolls.scrollofteleportation.tele'],
+  'ScrollOfTeleportation.teleported': {
+    from: ['shattered', 'items.scrolls.scrollofteleportation.tele'],
+    edits: [['이동했다.', '이동했습니다.']],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
   'ScrollOfTeleportation.noTeleport': ['remixed', 'ScrollOfTeleportation_NoTeleport'],
   'ScrollOfTeleportation.name': ['shattered', 'items.scrolls.scrollofteleportation.name'],
   'ScrollOfTeleportation.info': {
@@ -140,9 +168,21 @@ export default {
     reason: '按术语表统一用词',
   },
   'ScrollOfTerror.name': ['shattered', 'items.scrolls.scrollofterror.name'],
-  'ScrollOfTerror.flash': ['shattered', 'items.scrolls.scrollofterror.none'],
-  'ScrollOfTerror.one': ['shattered', 'items.scrolls.scrollofterror.one'],
-  'ScrollOfTerror.many': ['shattered', 'items.scrolls.scrollofterror.many'],
+  'ScrollOfTerror.flash': {
+    from: ['shattered', 'items.scrolls.scrollofterror.none'],
+    edits: [['나왔다.', '나왔습니다.']],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
+  'ScrollOfTerror.one': {
+    from: ['shattered', 'items.scrolls.scrollofterror.one'],
+    edits: [['도망쳤다!', '도망쳤습니다!']],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
+  'ScrollOfTerror.many': {
+    from: ['shattered', 'items.scrolls.scrollofterror.many'],
+    edits: [['도망쳤다!', '도망쳤습니다!']],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
   'ScrollOfTerror.info': ['remixed', 'ScrollOfTerror_Info'],
   'ScrollOfUpgrade.looksBetter': {
     from: ['remixed', 'ScrollOfUpgrade_LooksBetter'],
@@ -158,12 +198,17 @@ export default {
   'ScrollOfUpgrade.info': {
     from: ['remixed', 'ScrollOfUpgrade_Info'],
     edits: [
-      ['이 두루마리는', '이 주문서는'],
-      ['마법봉은', '마법 막대는'],
+      ['두루마리는', '주문서는'],
+      ['마법봉은 ', '마법 막대는 '],
+      ['막을수 ', '막을 수 '],
     ],
-    reason: '按术语表统一用词',
+    reason: '按术语表统一用词；对照英文复查后修改（术语、语体、人称或错误）',
   },
-  'ScrollOfWipeOut.blinded': ['shattered', 'items.scrolls.scroll.blinded'],
+  'ScrollOfWipeOut.blinded': {
+    from: ['shattered', 'items.scrolls.scroll.blinded'],
+    edits: [['없다.', '없습니다.']],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
   'ScrollOfWipeOut.name': { own: '自译，未经母语者审校' },
   'ScrollOfWipeOut.info': { own: '自译，未经母语者审校' },
 } satisfies TranslationSources<typeof en>;

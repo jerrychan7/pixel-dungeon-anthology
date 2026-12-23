@@ -27,7 +27,11 @@ export default {
   'InterlevelScene.returning': ['shattered', 'scenes.interlevelscene$mode.return'],
   'InterlevelScene.falling': ['shattered', 'scenes.interlevelscene$mode.fall'],
   'InterlevelScene.fileNotFound': ['remixed', 'InterLevelScene_FileNotFound'],
-  'InterlevelScene.error': ['remixed', 'InterLevelScene_ErrorGeneric'],
+  'InterlevelScene.error': {
+    from: ['remixed', 'InterLevelScene_ErrorGeneric'],
+    edits: [['잘못 되었다...', '잘못되었습니다...']],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
   'RankingsScene.title': ['remixed', 'RankingsScene_Title'],
   'RankingsScene.noGames': ['shattered', 'scenes.rankingsscene.no_games'],
   'RankingsScene.total': ['shattered', 'scenes.rankingsscene.total'],

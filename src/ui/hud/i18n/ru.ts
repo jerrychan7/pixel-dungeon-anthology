@@ -15,7 +15,7 @@ export default {
   },
   QuickSlot: {
     selectItem: 'Выбери предмет для быстрой ячейки',
-    empty: 'Пустой быстрый слот',
+    empty: 'Пустая быстрая ячейка',
   },
   AttackIndicator: {
     attack: 'Атаковать: {name}',

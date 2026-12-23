@@ -35,7 +35,11 @@ export default {
   'WndBlacksmith.select': ['remixed', 'WndBlacksmith_Select'],
   'WndBlacksmith.firstItem': { own: '自译，未经母语者审校' },
   'WndBlacksmith.secondItem': { own: '自译，未经母语者审校' },
-  'WndBlacksmith.reforge': ['shattered', 'windows.wndblacksmith$wndreforge.reforge'],
+  'WndBlacksmith.reforge': {
+    from: ['shattered', 'windows.wndblacksmith$wndreforge.reforge'],
+    edits: [['재련한다', '재련하기']],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
   'WndChallenges.title': ['shattered', 'windows.wndchallenges.title'],
   'WndClass.mastery': ['shattered', 'windows.wndclass.mastery'],
   'WndError.title': ['shattered', 'windows.wnderror.title'],

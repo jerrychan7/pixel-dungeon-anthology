@@ -7,19 +7,19 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   Ring: {
-    identify:
-      '당신은 {item}에 충분히 친숙해져서 그것의 정체를 감정하게 되었다. 그것은 {result}(이)다.',
+    identify: '{item}에 충분히 익숙해져 감정할 수 있게 되었습니다. 이것은 {result}입니다.',
     unequipTitle: '반지 하나 빼기',
-    unequipMessage: '반지는 두 개까지만 낄 수 있다. 착용 중인 반지 중 하나를 빼라.',
+    unequipMessage: '반지는 두 개까지만 낄 수 있습니다. 착용 중인 반지 중 하나를 빼야 합니다.',
     known: '이것은 {item} 입니다.',
     tightens: '{item}이(가) 당신의 손가락을 고통스럽게 조여옵니다.',
     broken: '망가진 {item}',
     unknownName: '{gem} 반지',
     unknownInfo:
       '이 금속 고리는 어둠 속에서 빛나는 커다란 {gem} 보석으로 장식되어 있습니다. 착용했을 때 어떤 효과가 나타날까요?',
-    onFinger: '{desc}\n\n당신은 손가락에 {name}을(를) 끼고 있다.',
-    onFingerCursed: '{desc}\n\n당신은 손가락에 {name}을(를) 끼고 있으며, 저주를 받아 뺄 수 없다.',
-    lurking: '{desc}\n\n당신의 {name}안에 숨어있는 마법의 기운을 느낄 수 있습니다.',
+    onFinger: '{desc}\n\n당신은 손가락에 {name}을(를) 끼고 있습니다.',
+    onFingerCursed:
+      '{desc}\n\n당신은 손가락에 {name}을(를) 끼고 있으며, 저주받은 물건이라 뺄 수 없습니다.',
+    lurking: '{desc}\n\n당신의 {name} 안에 숨어있는 마법의 기운을 느낄 수 있습니다.',
     gems: {
       diamond: '다이아몬드',
       opal: '오팔',

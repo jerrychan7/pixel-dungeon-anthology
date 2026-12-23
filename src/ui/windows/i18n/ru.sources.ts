@@ -32,7 +32,11 @@ export default {
   'WndBlacksmith.select': ['remixed', 'WndBlacksmith_Select'],
   'WndBlacksmith.firstItem': { own: '自译，未经母语者审校' },
   'WndBlacksmith.secondItem': { own: '自译，未经母语者审校' },
-  'WndBlacksmith.reforge': ['shattered', 'windows.wndblacksmith$wndreforge.reforge'],
+  'WndBlacksmith.reforge': {
+    from: ['shattered', 'windows.wndblacksmith$wndreforge.reforge'],
+    edits: [['предмет', 'их']],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
   'WndChallenges.title': ['shattered', 'windows.wndchallenges.title'],
   'WndClass.mastery': ['shattered', 'windows.wndclass.mastery'],
   'WndError.title': ['shattered', 'windows.wnderror.title'],
@@ -67,12 +71,15 @@ export default {
   'WndSettings.zoomIn': { own: '自译，未经母语者审校' },
   'WndSettings.scaleUp': {
     from: ['remixed', 'WndSettings_ScaleUp'],
-    edits: [['c', 'с']],
-    reason: '改自 remixed:WndSettings_ScaleUp：把混入的拉丁字母换成俄文字母',
+    edits: [['Маcштабировать ГУИ', 'Увеличить интерфейс']],
+    reason:
+      '改自 remixed:WndSettings_ScaleUp：把混入的拉丁字母换成俄文字母；对照英文复查后修改（术语、语体、人称或错误）',
   },
   'WndSettings.immersive': {
     from: ['remixed', 'WndSettings_Immersive'],
-    reason: '改自 remixed:WndSettings_Immersive：只整理了文件里转义的引号或多余的空格',
+    edits: [['"погружение"', '«погружение»']],
+    reason:
+      '改自 remixed:WndSettings_Immersive：只整理了文件里转义的引号或多余的空格；对照英文复查后修改（术语、语体、人称或错误）',
   },
   'WndSettings.brightness': ['shattered', 'windows.wndsettings$displaytab.brightness'],
   'WndSettings.quickslot': ['remixed', 'WndSettings_SecondQuickslot'],

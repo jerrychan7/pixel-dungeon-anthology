@@ -6,7 +6,11 @@ import type { en } from './en';
 // own 是没照抄的原因。
 export default {
   'Plant.info': ['remixed', 'Plant_Info'],
-  'Plant.seedOf': ['shattered', 'plants.plant$seed.seed_of'],
+  'Plant.seedOf': {
+    from: ['shattered', 'plants.plant$seed.seed_of'],
+    edits: [['"%s"', '«%s»']],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
   'Dreamweed.name': ['remixed', 'Dreamweed_Name'],
   'Dreamweed.desc': ['remixed', 'Dreamweed_Desc'],
   'Earthroot.name': ['shattered', 'plants.earthroot.name'],
@@ -23,8 +27,8 @@ export default {
   'Icecap.name': ['shattered', 'plants.icecap.name'],
   'Icecap.desc': {
     from: ['remixed', 'Icecap_Desc'],
-    edits: [['Ледовик испускает', 'Ледяная лилия испускает']],
-    reason: '按术语表统一用词',
+    edits: [['При касании Ледовик испускает ', 'Если коснуться Ледяной лилии, она испустит ']],
+    reason: '按术语表统一用词；对照英文复查后修改（术语、语体、人称或错误）',
   },
   'Rotberry.name': ['shattered', 'plants.rotberry.name'],
   'Rotberry.desc': ['remixed', 'WandMaker_RotberryDesc'],

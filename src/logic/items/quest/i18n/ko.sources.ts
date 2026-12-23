@@ -18,7 +18,11 @@ export default {
   'DwarfToken.name': ['shattered', 'items.quest.dwarftoken.name'],
   'DwarfToken.info': ['shattered', 'items.quest.dwarftoken.desc_old'],
   'PhantomFish.name': { own: '自译，未经母语者审校' },
-  'PhantomFish.invisible': ['shattered', 'items.food.frozencarpaccio.invis'],
+  'PhantomFish.invisible': {
+    from: ['shattered', 'items.food.frozencarpaccio.invis'],
+    edits: [['보았다!', '보았습니다!']],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
   'PhantomFish.info': { own: '自译，未经母语者审校' },
   'Pickaxe.noVein': ['remixed', 'Pickaxe_NoVein'],
   'Pickaxe.name': ['shattered', 'items.quest.pickaxe.name'],

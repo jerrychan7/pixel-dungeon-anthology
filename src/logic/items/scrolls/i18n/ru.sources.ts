@@ -5,11 +5,34 @@ import type { en } from './en';
 
 // 第三项是取用时去掉的后缀。own 是没照抄的原因。
 export default {
-  'Scroll.blinded': ['shattered', 'items.scrolls.scroll.blinded'],
-  'Scroll.unknownName': { from: ['remixed', 'Scroll_Name'], reason: '只差引号和空白' },
-  'Scroll.unknownInfo': ['remixed', 'Scroll_Info'],
-  'InventoryScroll.warning': ['remixed', 'InventoryScroll_Warning'],
-  'InventoryScroll.yes': ['shattered', 'items.scrolls.inventoryscroll.yes'],
+  'Scroll.blinded': {
+    from: ['shattered', 'items.scrolls.scroll.blinded'],
+    edits: [
+      ['Вы ослеплены и', 'Вслепую свиток'],
+      ['можете разобрать, что написано на этом свитке.', 'прочесть.'],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
+  'Scroll.unknownName': {
+    from: ['remixed', 'Scroll_Name'],
+    edits: [['"%s"', '«%s»']],
+    reason: '只差引号和空白；对照英文复查后修改（术语、语体、人称或错误）',
+  },
+  'Scroll.unknownInfo': {
+    from: ['remixed', 'Scroll_Info'],
+    edits: [['случится', 'случится,']],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
+  'InventoryScroll.warning': {
+    from: ['remixed', 'InventoryScroll_Warning'],
+    edits: [['Ты уверен, что хочешь', 'Точно']],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
+  'InventoryScroll.yes': {
+    from: ['shattered', 'items.scrolls.inventoryscroll.yes'],
+    edits: [['я уверен', 'точно']],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
   'InventoryScroll.no': ['shattered', 'items.scrolls.inventoryscroll.no'],
   'InventoryScroll.title': {
     from: ['remixed', 'InventoryScroll_Title'],
@@ -20,7 +43,11 @@ export default {
     reason: '更高次序仓库里同一句英文用在别的东西上，不套用',
   },
   'ScrollOfChallenge.roar': ['remixed', 'ScrollOfChallenge_Info1'],
-  'ScrollOfChallenge.info': ['remixed', 'ScrollOfChallenge_Info'],
+  'ScrollOfChallenge.info': {
+    from: ['remixed', 'ScrollOfChallenge_Info'],
+    edits: [['указывая место твоего положения', 'выдавая твоё местоположение']],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
   'ScrollOfEnchantment.glows': { own: '自译，未经母语者审校' },
   'ScrollOfEnchantment.name': { own: '自译，未经母语者审校' },
   'ScrollOfEnchantment.title': { own: '自译，未经母语者审校' },
@@ -34,11 +61,31 @@ export default {
   'ScrollOfLullaby.one': ['remixed', 'ScrollOfLullaby_Info2'],
   'ScrollOfLullaby.many': ['remixed', 'ScrollOfLullaby_Info3'],
   'ScrollOfLullaby.info': ['remixed', 'ScrollOfLullaby_Info'],
-  'ScrollOfMagicMapping.layout': ['shattered', 'items.scrolls.scrollofmagicmapping.layout'],
+  'ScrollOfMagicMapping.layout': {
+    from: ['shattered', 'items.scrolls.scrollofmagicmapping.layout'],
+    edits: [['вы знакомы с планировкой', 'тебе известна планировка']],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
   'ScrollOfMagicMapping.name': ['shattered', 'items.scrolls.scrollofmagicmapping.name'],
-  'ScrollOfMagicMapping.info': ['shattered', 'items.scrolls.scrollofmagicmapping.desc'],
+  'ScrollOfMagicMapping.info': {
+    from: ['shattered', 'items.scrolls.scrollofmagicmapping.desc'],
+    edits: [
+      ['ваш', 'твой'],
+      ['Вам', 'Тебе'],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
   'ScrollOfMirrorImage.name': ['shattered', 'items.scrolls.scrollofmirrorimage.name'],
-  'ScrollOfMirrorImage.info': ['remixed', 'ScrollOfMirrorImage_Info'],
+  'ScrollOfMirrorImage.info': {
+    from: ['remixed', 'ScrollOfMirrorImage_Info'],
+    edits: [
+      [
+        'твоего иллюзорного близнеца, который устремится',
+        'твоих иллюзорных близнецов, которые устремятся',
+      ],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
   'ScrollOfPsionicBlast.name': {
     from: ['remixed', 'ScrollOfPsionicBlast_Name'],
     reason: '更高次序仓库里同一句英文用在别的东西上，不套用',
@@ -46,7 +93,11 @@ export default {
   'ScrollOfPsionicBlast.info': ['remixed', 'ScrollOfPsionicBlast_Info'],
   'ScrollOfRecharging.name': ['shattered', 'items.scrolls.scrollofrecharging.name'],
   'ScrollOfRecharging.nothing': ['remixed', 'ScrollOfRecharging_Info2'],
-  'ScrollOfRecharging.info': ['remixed', 'ScrollOfRecharging_Info'],
+  'ScrollOfRecharging.info': {
+    from: ['remixed', 'ScrollOfRecharging_Info'],
+    edits: [['свитке', 'свитке,']],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
   'ScrollOfRecharging.charged.one': ['remixed', 'ScrollOfRecharging_Info1a'],
   'ScrollOfRecharging.charged.other': ['remixed', 'ScrollOfRecharging_Info1b'],
   'ScrollOfRemoveCurse.cleansed': ['remixed', 'ScrollOfRemoveCurse_Proced'],
@@ -64,7 +115,14 @@ export default {
     ],
     reason: '原译漏了武器、护甲和戒指；按术语表统一用词',
   },
-  'ScrollOfTeleportation.teleported': ['shattered', 'items.scrolls.scrollofteleportation.tele'],
+  'ScrollOfTeleportation.teleported': {
+    from: ['shattered', 'items.scrolls.scrollofteleportation.tele'],
+    edits: [
+      ['мгновенье', 'мгновение'],
+      ['вы оказываетесь', 'ты оказываешься'],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
   'ScrollOfTeleportation.noTeleport': ['remixed', 'ScrollOfTeleportation_NoTeleport'],
   'ScrollOfTeleportation.name': ['shattered', 'items.scrolls.scrollofteleportation.name'],
   'ScrollOfTeleportation.info': {
@@ -80,8 +138,19 @@ export default {
   'ScrollOfUpgrade.looksBetter': ['remixed', 'ScrollOfUpgrade_LooksBetter'],
   'ScrollOfUpgrade.name': ['shattered', 'items.scrolls.scrollofupgrade.name'],
   'ScrollOfUpgrade.title': ['remixed', 'ScrollOfUpgrade_InvTitle'],
-  'ScrollOfUpgrade.info': ['remixed', 'ScrollOfUpgrade_Info'],
-  'ScrollOfWipeOut.blinded': ['shattered', 'items.scrolls.scroll.blinded'],
+  'ScrollOfUpgrade.info': {
+    from: ['remixed', 'ScrollOfUpgrade_Info'],
+    edits: [['возрастёт;', 'возрастут;']],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
+  'ScrollOfWipeOut.blinded': {
+    from: ['shattered', 'items.scrolls.scroll.blinded'],
+    edits: [
+      ['Вы ослеплены и', 'Вслепую свиток'],
+      ['можете разобрать, что написано на этом свитке.', 'прочесть.'],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
   'ScrollOfWipeOut.name': { own: '自译，未经母语者审校' },
   'ScrollOfWipeOut.info': { own: '自译，未经母语者审校' },
 } satisfies TranslationSources<typeof en>;

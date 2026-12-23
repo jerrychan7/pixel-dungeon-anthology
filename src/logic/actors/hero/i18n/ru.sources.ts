@@ -5,24 +5,79 @@ import type { en } from './en';
 
 // own 是没照抄的原因。
 export default {
-  'Hero.name': ['shattered', 'actors.hero.hero.name'],
+  'Hero.name': {
+    from: ['shattered', 'actors.hero.hero.name'],
+    edits: [['вы', 'ты']],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
   'Hero.levelUp': ['shattered', 'actors.hero.hero.level_up'],
-  'Hero.catchFire': ['shattered', 'actors.buffs.burning.heromsg'],
-  'Hero.paralysed': ['shattered', 'actors.buffs.paralysis.heromsg'],
-  'Hero.poisoned': ['shattered', 'actors.buffs.poison.heromsg'],
+  'Hero.catchFire': {
+    from: ['shattered', 'actors.buffs.burning.heromsg'],
+    edits: [['Вы загорелись!', 'Тебя охватывает огонь!']],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
+  'Hero.paralysed': {
+    from: ['shattered', 'actors.buffs.paralysis.heromsg'],
+    edits: [['Вы парализованы!', 'Тебя сковал паралич!']],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
+  'Hero.poisoned': {
+    from: ['shattered', 'actors.buffs.poison.heromsg'],
+    edits: [['Вы отравлены!', 'Тебя отравили!']],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
   'Hero.ooze': {
     from: ['shattered', 'actors.buffs.ooze.heromsg'],
-    edits: [['Ядовитая слизь', 'Едкая слизь']],
-    reason: '按术语表统一用词',
+    edits: [
+      ['Ядовитая', 'Едкая'],
+      ['вашу', 'твою'],
+      ['Надо её смыть!', 'Смой её!'],
+    ],
+    reason: '按术语表统一用词；对照英文复查后修改（术语、语体、人称或错误）',
   },
-  'Hero.cantMove': ['shattered', 'actors.buffs.roots.heromsg'],
-  'Hero.weakened': ['shattered', 'actors.buffs.weakness.heromsg'],
-  'Hero.blinded': ['shattered', 'actors.buffs.blindness.heromsg'],
-  'Hero.furious': ['shattered', 'actors.buffs.fury.heromsg'],
-  'Hero.furiousStatus': ['shattered', 'actors.buffs.fury.name'],
-  'Hero.charmed': ['shattered', 'actors.buffs.charm.heromsg'],
-  'Hero.crippled': ['shattered', 'actors.buffs.cripple.heromsg'],
-  'Hero.bleeding': ['shattered', 'actors.buffs.bleeding.heromsg'],
+  'Hero.cantMove': {
+    from: ['shattered', 'actors.buffs.roots.heromsg'],
+    edits: [
+      ['Вы', 'Ты'],
+      ['можете', 'можешь'],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
+  'Hero.weakened': {
+    from: ['shattered', 'actors.buffs.weakness.heromsg'],
+    edits: [['Вы чувствуете', 'Ты чувствуешь']],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
+  'Hero.blinded': {
+    from: ['shattered', 'actors.buffs.blindness.heromsg'],
+    edits: [['Вас', 'Тебя']],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
+  'Hero.furious': {
+    from: ['shattered', 'actors.buffs.fury.heromsg'],
+    edits: [['Вы в ярости!', 'Тебя охватывает ярость!']],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
+  'Hero.furiousStatus': {
+    from: ['shattered', 'actors.buffs.fury.name'],
+    edits: [['ожесточен', 'ожесточён']],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
+  'Hero.charmed': {
+    from: ['shattered', 'actors.buffs.charm.heromsg'],
+    edits: [['Вы очарованы!', 'Тебя очаровали!']],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
+  'Hero.crippled': {
+    from: ['shattered', 'actors.buffs.cripple.heromsg'],
+    edits: [['Вы покалечены!', 'Тебя покалечили!']],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
+  'Hero.bleeding': {
+    from: ['shattered', 'actors.buffs.bleeding.heromsg'],
+    edits: [['вас', 'тебя']],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
   'Hero.spinning': ['remixed', 'Hero_StaVertigo'],
   'Hero.leave': {
     from: ['remixed', 'Hero_Leave'],
@@ -31,17 +86,43 @@ export default {
   },
   'Hero.somethingElse': ['remixed', 'Hero_SomethingElse'],
   'Hero.lockedChest': ['remixed', 'Hero_LockedChest'],
-  'Hero.lockedDoor': ['shattered', 'actors.hero.hero.locked_door'],
-  'Hero.noticed': ['shattered', 'actors.hero.hero.noticed_smth'],
+  'Hero.lockedDoor': {
+    from: ['shattered', 'actors.hero.hero.locked_door'],
+    edits: [['вас', 'тебя']],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
+  'Hero.noticed': {
+    from: ['shattered', 'actors.hero.hero.noticed_smth'],
+    edits: [
+      ['Вы', 'Ты'],
+      ['заметили.', 'замечаешь.'],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
   'Hero.search': { own: '自译，未经母语者审校' },
   'Hero.newLevel': { own: '自译，未经母语者审校' },
   'Hero.youNowHave': { own: '自译，未经母语者审校' },
-  'WndResurrect.message': ['remixed', 'WndResurrect_Message'],
+  'WndResurrect.message': {
+    from: ['remixed', 'WndResurrect_Message'],
+    edits: [
+      ['погиб,', 'умираешь,'],
+      ['ли ты ', ''],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
   'WndResurrect.yes': ['remixed', 'WndResurrect_Yes'],
   'WndResurrect.no': ['remixed', 'WndResurrect_No'],
   'HeroClass.warrior': ['shattered', 'actors.hero.heroclass.warrior'],
   'HeroClass.warriorPerk1': ['remixed', 'HeroClass_WarPerks_0'],
-  'HeroClass.warriorPerk2': ['remixed', 'HeroClass_WarPerks_1'],
+  'HeroClass.warriorPerk2': {
+    from: ['remixed', 'HeroClass_WarPerks_1'],
+    edits: [
+      ['мечом. Который,', 'мечом, который'],
+      ['дальнейшем,', 'дальнейшем'],
+      ['"перековать" для улучшения другого оружия', '«перековать», чтобы улучшить другое оружие'],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
   'HeroClass.warriorPerk3': ['remixed', 'HeroClass_WarPerks_2'],
   'HeroClass.warriorPerk4': ['remixed', 'HeroClass_WarPerks_3'],
   'HeroClass.warriorPerk5': ['remixed', 'HeroClass_WarPerks_4'],
@@ -49,12 +130,14 @@ export default {
   'HeroClass.magePerk1': {
     from: ['remixed', 'HeroClass_MagPerks_0'],
     edits: [
+      ['Волшебных Снарядов. Которую,', 'Магической стрелы, которую'],
+      ['дальнейшем,', 'дальнейшем'],
       [
-        'уникальной Палочкой Волшебных Снарядов. Которую',
-        'уникальной Палочкой Магической стрелы. Которую',
+        '"развоплотить" для улучшения другой палочки.',
+        '«развоплотить», чтобы улучшить другую палочку.',
       ],
     ],
-    reason: '按术语表统一用词',
+    reason: '按术语表统一用词；对照英文复查后修改（术语、语体、人称或错误）',
   },
   'HeroClass.magePerk2': ['remixed', 'HeroClass_MagPerks_1'],
   'HeroClass.magePerk3': ['remixed', 'HeroClass_MagPerks_2'],
@@ -102,7 +185,11 @@ export default {
   'HeroClass.huntressPerk4': ['remixed', 'HeroClass_HunPerks_3'],
   'HeroClass.huntressPerk5': ['remixed', 'HeroClass_HunPerks_4'],
   'HeroSubClass.gladiator': ['shattered', 'actors.hero.herosubclass.gladiator'],
-  'HeroSubClass.gladiatorDesc': ['remixed', 'HeroSubClass_DescGlad'],
+  'HeroSubClass.gladiatorDesc': {
+    from: ['remixed', 'HeroSubClass_DescGlad'],
+    edits: [['позволяет,', 'позволяет']],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
   'HeroSubClass.berserker': ['shattered', 'actors.hero.herosubclass.berserker'],
   'HeroSubClass.berserkerDesc': ['remixed', 'HeroSubClass_DescBers'],
   'HeroSubClass.warlock': ['shattered', 'actors.hero.herosubclass.warlock'],

@@ -7,11 +7,20 @@ import type { en } from './en';
 export default {
   'Badges.endorsed': {
     from: ['remixed', 'Badges_Info1'],
-    edits: [['%s', '{badge}']],
-    reason: '取自 remixed 的 Badges_Info1，去掉仓库译文首尾的空格',
+    edits: [['뱃지를 획득했다.', '배지를 획득했습니다.']],
+    reason:
+      '取自 remixed 的 Badges_Info1，去掉仓库译文首尾的空格；对照英文复查后修改（术语、语体、人称或错误）',
   },
-  'Badges.newSuper': ['remixed', 'Badges_Info2'],
-  'Badges.new': ['remixed', 'Badges_Info3'],
+  'Badges.newSuper': {
+    from: ['remixed', 'Badges_Info2'],
+    edits: [['뱃지', '배지']],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
+  'Badges.new': {
+    from: ['remixed', 'Badges_Info3'],
+    edits: [['뱃지', '배지']],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
   'GameQueries.itemGone': { own: '自译，未经母语者审校' },
   'Journal.wellOfHealth': {
     from: ['shattered', 'journal.notes$landmark.well_of_health'],
@@ -31,8 +40,20 @@ export default {
   'LevelChange.welcome': { own: '自译，未经母语者审校' },
   'LevelChange.welcomeBack': { own: '自译，未经母语者审校' },
   'LevelChange.nightMode': ['remixed', 'GameScene_NightMode'],
-  'LevelChange.chasm': ['shattered', 'levels.level$feeling.chasm_desc'],
+  'LevelChange.chasm': {
+    from: ['shattered', 'levels.level$feeling.chasm_desc'],
+    edits: [['퍼졌다.', '퍼졌습니다.']],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
   'LevelChange.water': ['remixed', 'GameScene_Water'],
-  'LevelChange.grass': ['shattered', 'levels.level$feeling.grass_desc'],
-  'LevelChange.secrets': ['shattered', 'levels.level$feeling.secrets_desc'],
+  'LevelChange.grass': {
+    from: ['shattered', 'levels.level$feeling.grass_desc'],
+    edits: [['맡았다.', '맡았습니다.']],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
+  'LevelChange.secrets': {
+    from: ['shattered', 'levels.level$feeling.secrets_desc'],
+    edits: [['같다...', '같습니다...']],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
 } satisfies TranslationSources<typeof en>;

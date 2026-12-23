@@ -68,9 +68,17 @@ export default {
   'ShortSword.name': ['remixed', 'ShortSword_Name'],
   'ShortSword.info': ['remixed', 'ShortSword_Info'],
   'Spear.name': ['shattered', 'items.weapon.melee.spear.name'],
-  'Spear.info': ['shattered', 'items.weapon.melee.spear.desc'],
+  'Spear.info': {
+    from: ['shattered', 'items.weapon.melee.spear.desc'],
+    edits: [['заостренного', 'заострённого']],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
   'Sword.name': ['shattered', 'items.weapon.melee.sword.name'],
   'Sword.info': ['remixed', 'Sword_Info'],
   'WarHammer.name': ['shattered', 'items.weapon.melee.warhammer.name'],
-  'WarHammer.info': ['remixed', 'WarHammer_Info'],
+  'WarHammer.info': {
+    from: ['remixed', 'WarHammer_Info'],
+    edits: [['использовать .', 'использовать.']],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
 } satisfies TranslationSources<typeof en>;

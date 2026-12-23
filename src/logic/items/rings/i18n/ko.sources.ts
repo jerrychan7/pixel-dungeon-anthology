@@ -8,11 +8,13 @@ export default {
   'Ring.identify': {
     from: ['remixed', 'Ring_Identify'],
     edits: [
-      ['%1$s 에', '%1$s에'],
-      ['%2$s이다', '%2$s(이)다'],
-      ['정체를 알게', '정체를 감정하게'],
+      ['당신은 %1$s 에', '%1$s에'],
+      [
+        '친숙해져서 그것의 정체를 알게 되었다. 그것은 %2$s이다.',
+        '익숙해져 감정할 수 있게 되었습니다. 이것은 %2$s입니다.',
+      ],
     ],
-    reason: '按术语表统一用词',
+    reason: '按术语表统一用词；对照英文复查后修改（术语、语体、人称或错误）',
   },
   'Ring.unequipTitle': { own: '自译，未经母语者审校' },
   'Ring.unequipMessage': { own: '自译，未经母语者审校' },
@@ -27,7 +29,11 @@ export default {
   'Ring.unknownInfo': ['remixed', 'Ring_Info'],
   'Ring.onFinger': { own: '自译，未经母语者审校' },
   'Ring.onFingerCursed': { own: '自译，未经母语者审校' },
-  'Ring.lurking': ['remixed', 'Ring_Info4'],
+  'Ring.lurking': {
+    from: ['remixed', 'Ring_Info4'],
+    edits: [['%2$s안에 ', '%2$s 안에 ']],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
   'Ring.gems.diamond': ['remixed', 'Ring_Gems_0'],
   'Ring.gems.opal': ['remixed', 'Ring_Gems_1'],
   'Ring.gems.garnet': ['remixed', 'Ring_Gems_2'],

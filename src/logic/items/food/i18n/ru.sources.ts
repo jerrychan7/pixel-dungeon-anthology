@@ -11,18 +11,55 @@ export default {
   'Food.name': ['shattered', 'items.food.food.name'],
   'Food.info': ['shattered', 'items.food.food.desc'],
   'FrozenCarpaccio.name': ['shattered', 'items.food.frozencarpaccio.name'],
-  'FrozenCarpaccio.invisible': ['shattered', 'items.food.frozencarpaccio.invis'],
-  'FrozenCarpaccio.harden': ['shattered', 'items.food.frozencarpaccio.hard'],
+  'FrozenCarpaccio.invisible': {
+    from: ['shattered', 'items.food.frozencarpaccio.invis'],
+    edits: [
+      ['Вы видите,', 'Ты видишь,'],
+      ['ваши', 'твои'],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
+  'FrozenCarpaccio.harden': {
+    from: ['shattered', 'items.food.frozencarpaccio.hard'],
+    edits: [
+      ['Вы чувствуете, что ваша', 'Ты чувствуешь, как твоя'],
+      ['затвердела!', 'твердеет!'],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
   'FrozenCarpaccio.refresh': ['shattered', 'items.food.frozencarpaccio.refresh'],
-  'FrozenCarpaccio.better': ['shattered', 'items.food.frozencarpaccio.better'],
+  'FrozenCarpaccio.better': {
+    from: ['shattered', 'items.food.frozencarpaccio.better'],
+    edits: [['Вы чувствуете себя', 'Тебе стало']],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
   'FrozenCarpaccio.info': ['shattered', 'items.food.frozencarpaccio.desc'],
   'MysteryMeat.name': ['shattered', 'items.food.mysterymeat.name'],
   'MysteryMeat.eaten': ['shattered', 'items.food.mysterymeat.eat_msg'],
   'MysteryMeat.hot': ['shattered', 'items.food.mysterymeat.hot'],
-  'MysteryMeat.legs': ['shattered', 'items.food.mysterymeat.legs'],
-  'MysteryMeat.notWell': ['shattered', 'items.food.mysterymeat.not_well'],
-  'MysteryMeat.stuffed': ['shattered', 'items.food.mysterymeat.stuffed'],
-  'MysteryMeat.info': ['shattered', 'items.food.mysterymeat.desc'],
+  'MysteryMeat.legs': {
+    from: ['shattered', 'items.food.mysterymeat.legs'],
+    edits: [
+      ['Вы', 'Ты'],
+      ['чувствуете', 'чувствуешь'],
+    ],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
+  'MysteryMeat.notWell': {
+    from: ['shattered', 'items.food.mysterymeat.not_well'],
+    edits: [['Вы чувствуете себя не очень хорошо.', 'Тебе нехорошо.']],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
+  'MysteryMeat.stuffed': {
+    from: ['shattered', 'items.food.mysterymeat.stuffed'],
+    edits: [['Вы наелись.', 'В тебя больше не лезет.']],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
+  'MysteryMeat.info': {
+    from: ['shattered', 'items.food.mysterymeat.desc'],
+    edits: [['Ешьте', 'Ешь']],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
   'OverpricedRation.name': ['remixed', 'OverpricedRation_Name'],
   'OverpricedRation.eaten': ['shattered', 'items.food.pasty$fishleftover.eat_msg'],
   'OverpricedRation.info': {
@@ -31,5 +68,9 @@ export default {
     edits: [['обычный сухпаёк', 'обычный рацион пищи']],
   },
   'Pasty.name': ['shattered', 'items.food.pasty.name'],
-  'Pasty.info': ['remixed', 'Pasty_Info'],
+  'Pasty.info': {
+    from: ['remixed', 'Pasty_Info'],
+    edits: [['Корнуоллский', 'корнуоллский']],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
 } satisfies TranslationSources<typeof en>;

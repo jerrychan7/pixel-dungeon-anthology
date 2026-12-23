@@ -46,7 +46,7 @@ export default {
     select: '재련할 아이템을 선택하세요',
     firstItem: '첫 번째 아이템',
     secondItem: '두 번째 아이템',
-    reforge: '재련한다',
+    reforge: '재련하기',
   },
   WndChallenges: {
     title: '도전',

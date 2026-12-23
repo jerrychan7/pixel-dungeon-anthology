@@ -38,7 +38,7 @@ export default {
   },
   Viscosity: {
     name: '점성의 {item}',
-    status: '{damage}의 피해 지연',
+    status: '{damage} 피해 지연',
     deferred: '지연된 피해 ({damage})',
     killed: '점성의 상형문자가 당신을 죽였습니다...',
   },

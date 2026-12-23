@@ -13,6 +13,10 @@ export default {
       ['정체를 알게', '정체를 감정하게'],
     ],
   },
-  'Weapon.incompatible': ['shattered', 'items.weapon.weapon.incompatible'],
+  'Weapon.incompatible': {
+    from: ['shattered', 'items.weapon.weapon.incompatible'],
+    edits: [['사라졌다!', '사라졌습니다!']],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
   'Weapon.broken': { own: '自译，未经母语者审校' },
 } satisfies TranslationSources<typeof en>;

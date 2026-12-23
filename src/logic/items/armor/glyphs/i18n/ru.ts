@@ -40,6 +40,6 @@ export default {
     name: '{item} вязкости',
     status: 'отложено {damage}',
     deferred: 'Отложенный урон ({damage})',
-    killed: 'Руна вязкости убила вас...',
+    killed: 'Руна вязкости убивает тебя...',
   },
 } satisfies Translation<typeof en, 'ru'>;

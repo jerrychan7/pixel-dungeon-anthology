@@ -34,7 +34,7 @@ export default {
     returning: '돌아오는 중',
     falling: '떨어지는 중!',
     fileNotFound: '파일을 찾지 못함. 어떠한 이유로...',
-    error: '무언가 잘못 되었다...',
+    error: '무언가 잘못되었습니다...',
   },
   RankingsScene: {
     title: '최고 랭킹',

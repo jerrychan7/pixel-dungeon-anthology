@@ -5,7 +5,11 @@ import type { en } from './en';
 
 // 每条取自哪个仓库的哪一条；第三项是取用时去掉的后缀。own 是没照抄的原因。
 export default {
-  'AlarmTrap.trigger': ['shattered', 'levels.traps.alarmtrap.alarm'],
+  'AlarmTrap.trigger': {
+    from: ['shattered', 'levels.traps.alarmtrap.alarm'],
+    edits: [['내었다!', '냈습니다!']],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
   'LightningTrap.name': ['remixed', 'LightningTrap_Name'],
   'LightningTrap.onDeath': ['remixed', 'LightningTrap_Desc'],
 } satisfies TranslationSources<typeof en>;

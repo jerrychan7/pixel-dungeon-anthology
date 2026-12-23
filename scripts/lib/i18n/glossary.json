@@ -1627,7 +1627,14 @@
         "fr": "remixed:DewVial_Name",
         "es": "remixed:DewVial_Name",
         "pt-BR": "remixed:DewVial_Name"
-      }
+      },
+      "except": [
+        {
+          "lang": "ru",
+          "where": "logic/items:DewVial.collected",
+          "reason": "前半句已经说了“露水”，只说小瓶"
+        }
+      ]
     },
     {
       "en": "dewdrop",
@@ -3145,7 +3152,7 @@
         "zh-Hans": ["挑战卷轴"],
         "zh-Hant": ["挑戰卷軸"],
         "ja": ["挑戦のスクロール"],
-        "ko": ["도전의 두루마리"],
+        "ko": ["도전의 주문서"],
         "ru": ["Свиток Вызова"],
         "de": ["Schriftrolle der Herausforderung"],
         "fr": ["Parchemin de défi"],
@@ -3292,7 +3299,7 @@
         "zh-Hans": ["灵能震爆卷轴"],
         "zh-Hant": ["靈能爆破卷軸"],
         "ja": ["精神のスクロール"],
-        "ko": ["정신 폭발의 두루마리"],
+        "ko": ["정신 폭발의 주문서"],
         "ru": ["Свиток Ментального Удара"],
         "de": ["Schriftrolle der psionischen Zersprengung"],
         "fr": ["Parchemin de rafale psionique"],
@@ -3761,7 +3768,7 @@
         "zh-Hant": ["落石法杖"],
         "ja": ["崩落の杖"],
         "ko": ["낙석의 마법 막대"],
-        "ru": ["Палочка Камнепада", "Палочкой Камнепада"],
+        "ru": ["Палочка Камнепада", "Палочкой Камнепада", "Палочки Камнепада"],
         "de": ["Zauberstab der Lawine"],
         "fr": ["Baguette d'avalanche"],
         "es": ["Varita de Avalancha"],
@@ -5524,7 +5531,7 @@
       "tr": {
         "zh-Hans": ["狂怒致盲"],
         "ko": ["분노로 눈이 멂"],
-        "ru": ["Ослеплен яростью"]
+        "ru": ["Ослеплён яростью"]
       },
       "from": {
         "zh-Hans": "自译",

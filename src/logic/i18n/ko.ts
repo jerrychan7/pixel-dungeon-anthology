@@ -6,12 +6,12 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   Badges: {
-    endorsed: '{badge} 뱃지를 획득했다.',
-    newSuper: '새로운 슈퍼 뱃지 획득 : {badge}',
-    new: '새로운 뱃지 획득 : {badge}',
+    endorsed: '{badge} 배지를 획득했습니다.',
+    newSuper: '새로운 슈퍼 배지 획득 : {badge}',
+    new: '새로운 배지 획득 : {badge}',
   },
   GameQueries: {
-    itemGone: '아이템이 이미 없어졌다',
+    itemGone: '아이템이 이미 없어졌습니다',
   },
   Journal: {
     wellOfHealth: '체력의 우물',
@@ -30,9 +30,9 @@ export default {
     welcome: '픽셀 던전 {depth}층에 오신 것을 환영합니다!',
     welcomeBack: '픽셀 던전 {depth}층에 다시 오신 것을 환영합니다!',
     nightMode: '조심하세요, 던전은 밤 중에 보다 더 위험하답니다.',
-    chasm: '당신의 발걸음이 던전에 울려 퍼졌다.',
+    chasm: '당신의 발걸음이 던전에 울려 퍼졌습니다.',
     water: '물 소리가 당신 주위에서 들려옵니다.',
-    grass: '당신은 진한 풀 냄새를 맡았다.',
-    secrets: '이 층엔 많은 비밀이 숨겨져 있는 것 같다...',
+    grass: '당신은 진한 풀 냄새를 맡았습니다.',
+    secrets: '이 층엔 많은 비밀이 숨겨져 있는 것 같습니다...',
   },
 } satisfies Translation<typeof en, 'ko'>;

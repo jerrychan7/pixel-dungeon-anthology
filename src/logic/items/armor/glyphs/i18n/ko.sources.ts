@@ -16,7 +16,11 @@ export default {
   'Potential.name': ['shattered', 'items.armor.glyphs.potential.name'],
   'Stench.name': ['shattered', 'items.armor.curses.stench.name'],
   'Viscosity.name': ['shattered', 'items.armor.glyphs.viscosity.name'],
-  'Viscosity.status': ['shattered', 'items.armor.glyphs.viscosity.deferred'],
+  'Viscosity.status': {
+    from: ['shattered', 'items.armor.glyphs.viscosity.deferred'],
+    edits: [['%d의', '%d']],
+    reason: '对照英文复查后修改（术语、语体、人称或错误）',
+  },
   'Viscosity.deferred': { own: '自译，未经母语者审校' },
   'Viscosity.killed': { own: '自译，未经母语者审校' },
 } satisfies TranslationSources<typeof en>;
