@@ -10,5 +10,6 @@ export default {
     identify: 'Te has familiarizado con {item} y lo identificas. Es {result}.',
     incompatible:
       '¡La interacción con diferentes tipos de magia ha anulado el encantamiento de esta arma!',
+    broken: '{item} (se rompió) :{str}',
   },
 } satisfies Translation<typeof en, 'es'>;

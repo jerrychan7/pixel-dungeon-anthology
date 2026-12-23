@@ -5,28 +5,86 @@ import type { en } from './en';
 
 // 第三项是取用时去掉的后缀。own 是没照抄的原因。
 export default {
-  'BadgesList.title': ['shattered', 'windows.wndjournal$badgestab.title'],
-  'WndBag.backpack': ['shattered', 'items.bags.bag.name'],
-  'WndBlacksmith.name': ['remixed', 'Journal_Troll'],
-  'WndBlacksmith.prompt': ['remixed', 'WndBlacksmith_Prompt'],
-  'WndBlacksmith.select': ['remixed', 'WndBlacksmith_Select'],
-  'WndBlacksmith.reforge': ['shattered', 'windows.wndblacksmith$wndreforge.reforge'],
-  'WndChallenges.title': ['shattered', 'windows.wndchallenges.title'],
-  'WndClass.mastery': ['shattered', 'windows.wndclass.mastery'],
-  'WndError.title': ['shattered', 'windows.wnderror.title'],
-  'WndGame.settings': ['shattered', 'windows.wndgame.settings'],
-  'WndGame.challenges': ['shattered', 'windows.wndgame.challenges'],
-  'WndGame.start': ['shattered', 'windows.wndgame.start'],
-  'WndGame.mainMenu': ['shattered', 'windows.wndgame.menu'],
-  'WndGame.return': ['shattered', 'windows.wndgame.return'],
+  'Language.label': {
+    own: '自译，未经母语者审校',
+  },
+  'Language.saveFailed': {
+    own: '自译，未经母语者审校',
+  },
+  'WndItem.durability': {
+    own: '自译，未经母语者审校',
+  },
+  'WndHero.catalogus': {
+    own: '自译，未经母语者审校',
+  },
+  'WndHero.hero': {
+    own: '自译，未经母语者审校',
+  },
   'WndHero.stats': ['shattered', 'windows.wndhero.stats'],
+  'WndHero.buffs': {
+    own: '自译，未经母语者审校',
+  },
   'WndHero.journal': ['shattered', 'scenes.journalscene.title'],
   'WndHero.strength': ['shattered', 'journal.document.adventurers_guide.strength.title'],
   'WndHero.health': ['shattered', 'windows.wndgameinprogress.health'],
   'WndHero.experience': ['shattered', 'windows.wndgameinprogress.exp'],
   'WndHero.goldCollected': ['shattered', 'windows.wndgameinprogress.gold'],
   'WndHero.maximumDepth': ['shattered', 'windows.wndgameinprogress.depth'],
+  'WndCatalogus.title': {
+    own: '自译，未经母语者审校',
+  },
+  'WndCatalogus.potions': {
+    own: '自译，未经母语者审校',
+  },
+  'WndCatalogus.scrolls': {
+    own: '自译，未经母语者审校',
+  },
+  'BadgesList.title': ['shattered', 'windows.wndjournal$badgestab.title'],
+  'WndBag.bags': {
+    own: '自译，未经母语者审校',
+  },
+  'WndBag.backpack': ['shattered', 'items.bags.bag.name'],
+  'WndBag.noWeapon': {
+    own: '自译，未经母语者审校',
+  },
+  'WndBag.noArmor': {
+    own: '自译，未经母语者审校',
+  },
+  'WndBag.noRing': {
+    own: '自译，未经母语者审校',
+  },
+  'WndBlacksmith.name': ['remixed', 'Journal_Troll'],
+  'WndBlacksmith.prompt': ['remixed', 'WndBlacksmith_Prompt'],
+  'WndBlacksmith.select': ['remixed', 'WndBlacksmith_Select'],
+  'WndBlacksmith.firstItem': {
+    own: '自译，未经母语者审校',
+  },
+  'WndBlacksmith.secondItem': {
+    own: '自译，未经母语者审校',
+  },
+  'WndBlacksmith.reforge': ['shattered', 'windows.wndblacksmith$wndreforge.reforge'],
+  'WndChallenges.title': ['shattered', 'windows.wndchallenges.title'],
+  'WndClass.mastery': ['shattered', 'windows.wndclass.mastery'],
+  'WndError.title': ['shattered', 'windows.wnderror.title'],
+  'WndGame.menuLabel': {
+    own: '自译，未经母语者审校',
+  },
+  'WndGame.settings': ['shattered', 'windows.wndgame.settings'],
+  'WndGame.challenges': ['shattered', 'windows.wndgame.challenges'],
+  'WndGame.start': ['shattered', 'windows.wndgame.start'],
+  'WndGame.rankings': {
+    own: '自译，未经母语者审校',
+  },
+  'WndGame.mainMenu': ['shattered', 'windows.wndgame.menu'],
+  'WndGame.return': ['shattered', 'windows.wndgame.return'],
   'WndJournal.title': ['remixed', 'WndJournal_Title'],
+  'WndStory.label': {
+    own: '自译，未经母语者审校',
+  },
+  'WndRanking.label': {
+    own: '自译，未经母语者审校',
+  },
+  'WndRanking.stats': ['shattered', 'windows.wndhero.stats'],
   'WndRanking.items': ['shattered', 'windows.wndranking.items'],
   'WndRanking.badges': ['shattered', 'windows.wndranking.badges'],
   'WndRanking.levelTitle': ['shattered', 'windows.wndgameinprogress.title'],
@@ -42,7 +100,13 @@ export default {
   'WndRanking.ankhsUsed': ['remixed', 'WndRanking_StaAnkhs'],
   'WndRanking.error': ['shattered', 'windows.wndranking.error'],
   'WndSettings.label': ['shattered', 'scenes.titlescene.settings'],
+  'WndSettings.zoomOut': {
+    own: '自译，未经母语者审校',
+  },
   'WndSettings.defaultZoom': ['remixed', 'WndSettings_ZoomDef'],
+  'WndSettings.zoomIn': {
+    own: '自译，未经母语者审校',
+  },
   'WndSettings.scaleUp': ['remixed', 'WndSettings_ScaleUp'],
   'WndSettings.immersive': ['remixed', 'WndSettings_Immersive'],
   'WndSettings.brightness': ['shattered', 'windows.wndsettings$displaytab.brightness'],

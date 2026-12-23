@@ -23,6 +23,12 @@ export default {
     roar: '¡El pergamino emite un rugido desafiante que resuena por toda la mazmorra!',
     info: 'Cuando se lea en voz alta, este pergamino emitirá un rugido desafiante que despertará a todos los monstruos y los conducirá a la posición del lector.',
   },
+  ScrollOfEnchantment: {
+    glows: 'algo brilla en la oscuridad: {item}',
+    name: 'pergamino de encantamiento',
+    title: 'Elige un objeto que encantar',
+    info: 'Este pergamino puede imbuir un arma o una armadura con un encantamiento aleatorio, otorgándole un poder especial.',
+  },
   ScrollOfIdentify: {
     name: 'pergamino de identificación',
     title: 'Selecciona el objeto a identificar',
@@ -85,5 +91,7 @@ export default {
   },
   ScrollOfWipeOut: {
     blinded: 'No puedes leer un pergamino estando cegado.',
+    name: 'pergamino de aniquilación',
+    info: 'Lee este pergamino para desatar la ira de los espíritus de la mazmorra y matar todo lo que hay en el nivel actual. Bueno, casi todo. Puede que algunas de las criaturas más poderosas no se vean afectadas.',
   },
 } satisfies Translation<typeof en, 'es'>;

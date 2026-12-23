@@ -7,9 +7,17 @@ import type { en } from './en';
 export default {
   'GoldenKey.name': ['shattered', 'items.keys.goldenkey.name'],
   'GoldenKey.info': ['remixed', 'GoldenKey_Info'],
-  'IronKey.fromDepth': ['remixed', 'IronKey_FromDepth'],
+  'IronKey.fromDepth': {
+    from: ['remixed', 'IronKey_FromDepth'],
+    edits: [['hierro de la profundidad %d', 'acero de la profundidad {depth}']],
+    reason: '按术语对照表统一，顺带改错字和语法',
+  },
   'IronKey.name': ['shattered', 'items.keys.ironkey.name'],
-  'IronKey.info': ['shattered', 'items.keys.ironkey.desc'],
+  'IronKey.info': {
+    from: ['shattered', 'items.keys.ironkey.desc'],
+    edits: [['hierro están bien gastadas; Su', 'acero están bien gastadas; su']],
+    reason: '按术语对照表统一，顺带改错字和语法',
+  },
   'SkeletonKey.name': ['shattered', 'items.artifacts.skeletonkey.name'],
   'SkeletonKey.info': ['remixed', 'SkeletonKey_Info'],
 } satisfies TranslationSources<typeof en>;

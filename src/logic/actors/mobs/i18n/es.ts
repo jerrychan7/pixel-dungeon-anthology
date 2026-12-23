@@ -8,6 +8,8 @@ export default {
   Mob: {
     died: 'Oyes algo morir a lo lejos.',
     description: '¡Pronto tendremos una descripción más fiable!',
+    yell: '{name}: "{line}" ',
+    exp: '{exp}EXP',
   },
   Sleeping: {
     status: '{name} está durmiendo',
@@ -49,15 +51,21 @@ export default {
     defenseVerb: 'desviado',
     desc: 'Estos grandes cangrejos están en lo alto de la cadena alimenticia de las alcantarillas. Son extremadamente rápidos y su duro exoesqueleto puede resistir flechas potentes.',
   },
+  CursePersonification: {
+    name: 'encarnación de la maldición',
+    desc: 'Esta criatura se parece al fantasma triste, pero la envuelve un remolino de oscuridad. Su rostro muestra una expresión de desesperación.',
+  },
   DM300: {
     name: 'DM-300',
     desc: 'Estas máquinas fueron creadas por los enanos hace siglos. Más tarde, los enanos las reemplazaron por golems, elementales e incluso demonios. Finalmente esto llevo al declive de su civilización. El DM-300 y otras máquinas similares eran usadas para la construcción y minería, y en algunos casos, para defender la ciudad.',
+    otherName: 'DM-350',
     repairs: '¡El DM-300 se repara a sí mismo!',
     missionFailed: 'Misión fallida. Apagando sistema.',
+    unauthorised: 'Detectado personal no autorizado.',
   },
   Elemental: {
     name: 'elemental de fuego',
-    desc: 'Los elementales de fuego son la consecuencia de invocar entidades mayores. Su naturaleza es demasiado caótica para ser controlada incluso por el demonólogo más poderoso.',
+    desc: 'Los elementales de fuego errantes son un subproducto de invocar entidades mayores. Su naturaleza es demasiado caótica para ser controlada incluso por el demonólogo más poderoso.',
   },
   Eye: {
     name: 'ojo del mal',
@@ -71,19 +79,26 @@ export default {
   },
   Gnoll: {
     name: 'gnoll explorador',
-    desc: 'Los gnolls son humanoides parecidos a las hienas. Se encuentran en las alcantarillas y las mazmorras, aventurándose a la superficie de vez en cuando. Los exploradores gnoll son miembros regulares de su manada, no son tan fuertes como los fieros ni tan inteligentes como los chamanes.',
+    desc: 'Los gnolls son humanoides parecidos a las hienas. Se encuentran en las alcantarillas y las mazmorras, aventurándose a la superficie de vez en cuando. El gnoll explorador es un miembro regular de su manada: no es tan fuerte como el fiero ni tan inteligente como el chamán.',
   },
   Golem: {
+    name: 'golem',
     defenseVerb: 'bloqueado',
     desc: 'Los enanos trataron de combinar su conocimiento de la mecánica con la vinculación elemental que acababan de descubrir. Usaban los espíritus de la tierra como almas para los cuerpos mecánicos de los golems, pensando que podrían controlarlos mejor. A pesar de esto, el error más pequeño en el ritual podía echarlo todo a perder.',
   },
   Goo: {
     name: 'Gú',
+    desc: 'Poco se sabe sobre Gú. Es muy posible que ni siquiera sea una criatura, sino un conglomerado de sustancias de las cloacas que adquirieron rudimentos de libre albedrío.',
+    spawnName: 'engendro de Gú',
     pumping: '¡Gú se está bombeando a sí mismo!',
+    glurp: 'glurp... glurp...',
+    glurpGlurp: '¡GLURP-GLURP!',
   },
   King: {
     name: 'Rey de los Enanos',
     defenseVerb: 'desviado',
+    desc: 'El último rey de los enanos fue conocido por su profundo conocimiento de los procesos de la vida y la muerte. Persuadió a miembros de su corte para que participasen en un ritual que debía haberles concedido la juventud eterna. Al final él fue el único que la consiguió... y además un ejército de no-muertos como premio.',
+    otherName: 'Rey de los Enanos no-muerto',
     cannotKill: 'No puedes matarme, {hero}... Soy... inmortal...',
     arise: '¡Alzaos, esclavos!',
     howDare: '¡Cómo te atreves!',
@@ -95,6 +110,7 @@ export default {
   },
   Mimic: {
     name: 'mímico',
+    desc: 'Los mímicos son criaturas mágicas que pueden adoptar la forma que deseen. En las mazmorras casi siempre eligen la forma de cofres del tesoro, ya que saben cómo atraer a un aventurero.',
   },
   Monk: {
     name: 'enano monje',
@@ -108,7 +124,7 @@ export default {
   },
   Rat: {
     name: 'rata marsupial',
-    desc: 'Las ratas marsupiales son agresivas, pero son los habitantes más debiles de las alcantarillas. Solo son un problema cuando son muchas.',
+    desc: 'La rata marsupial es un habitante agresivo, pero bastante débil, de las alcantarillas. Solo es peligrosa cuando ataca en gran número.',
   },
   Scorpio: {
     name: 'escorpión',
@@ -119,7 +135,7 @@ export default {
   },
   Shaman: {
     name: 'gnoll chamán',
-    desc: 'Los gnolls más inteligentes pueden dominar la magia chamánica. Los chamanes gnoll prefieren luchar con hechizos para compensar su falta de fuerza, y no dudan en usarlos contra aquellos que cuestionan su posición en la tribu.',
+    desc: 'Los gnolls más inteligentes pueden dominar la magia chamánica. El gnoll chamán prefiere luchar con hechizos para compensar su falta de fuerza, y no duda en usarlos contra quienes cuestionan su posición en la tribu.',
     lightning: 'El rayo del {name} te ha matado...',
   },
   Shielded: {
@@ -147,20 +163,24 @@ export default {
   Swarm: {
     name: 'enjambre de moscas',
     defenseVerb: 'esquivado',
-    desc: 'El enjambre mortal de moscas zumba enojado. Cada ataque no mágico lo dividirá en dos enjambres más pequeños pero igualmente peligrosos.',
+    desc: 'El mortal enjambre de moscas zumba enojado. Cada ataque no mágico lo dividirá en dos más pequeños pero igualmente peligrosos.',
   },
   Tengu: {
     name: 'Tengu',
+    desc: 'Los Tengu son miembros de un antiguo clan de asesinos, también llamado Tengu. Estos asesinos son conocidos por su uso del shuriken y las trampas.',
+    otherName: 'recuerdo de Tengu',
     freeAtLast: 'Libre al fin...',
     gotcha: '¡Te atrapé, {hero}!',
   },
   Thief: {
     name: 'ladrón loco',
+    desc: 'Los niveles más bajos de la mazmorra siempre han sido escondite de todo tipo de criminales. No todos ellos pueden mantener la mente lúcida durante sus largos periodos sin luz solar. Hace mucho que esos bandidos y ladrones olvidaron quiénes son y por qué roban.',
     stole: '¡ {name} te ha robado {item} !',
     carries: '\n\n{name} lleva un _{item}_. Obviamente, robado.',
   },
   Warlock: {
     name: 'enano brujo',
+    desc: 'Cuando el interés de los enanos cambió de la ingeniería a las artes arcanas, los brujos ganaron poder en la ciudad. Empezaron con la magia elemental, pero pronto se cambiaron a la demonología y la necromancia.',
     shadowBolt: 'El rayo de {name} te ha matado...',
   },
   Wraith: {
@@ -170,6 +190,7 @@ export default {
   },
   Yog: {
     name: 'Yog-Dzewa',
+    otherName: 'eco de Yog-Dzewa',
     desc: 'Yog-Dzewa es un antiguo dios, una poderosa entidad de los reinos del caos. Hace un siglo, los antiguos enanos ganaron con dificultad la guerra contra su ejército de demonios, pero fueron incapaces de matar al dios en sí. En cambio lo encarcelaron en los salones bajo la ciudad, creyendo que estaba demasiado débil para alzarse de nuevo.',
     hope: 'La esperanza es una ilusión...',
   },

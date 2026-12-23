@@ -7,6 +7,7 @@ import type { Translation } from '@shared/i18n';
 export default {
   Toolbar: {
     examinePrompt: 'Selecione uma célula para examinar',
+    label: 'Barra de ferramentas',
     wait: 'Esperar',
     search: 'procurar',
     examine: 'Examinar',
@@ -14,15 +15,31 @@ export default {
   },
   QuickSlot: {
     selectItem: 'Selecione um item para o QuickSlot',
+    empty: 'Atalho vazio',
+  },
+  AttackIndicator: {
+    attack: 'Atacar: {name}',
   },
   Banner: {
     gameOver: 'Game Over',
+    bossSlain: 'Chefe derrotado',
+  },
+  BusyIndicator: {
+    busy: 'Ocupado',
+  },
+  DangerIndicator: {
+    visibleEnemies: 'Inimigos à vista: {count}',
   },
   LootIndicator: {
     pickUp: 'Pegar',
   },
+  ResumeButton: {
+    resume: 'Continuar',
+  },
   StatusPane: {
+    hero: 'Herói',
     health: 'Vida',
+    menu: 'Menu',
   },
   Toast: {
     close: 'Fechar',

@@ -8,11 +8,18 @@ import type { Translation } from '@shared/i18n';
 export default {
   Ring: {
     identify: 'te has familiarizado suficientemente con tu {item} y lo identificas. Es {result}.',
+    unequipTitle: 'Quitarse un anillo',
+    unequipMessage:
+      'Solo puedes llevar dos anillos a la vez. Quítate uno de los que tienes equipados.',
     known: 'Esto es un {item}',
     tightens: 'Tu {item} se aprieta dolorosamente alrededor de tu dedo',
+    broken: '{item} (se rompió)',
     unknownName: 'anillo {gem}',
     unknownInfo:
       'Este anillo está adornado con una gran gema {gem} que brilla en la oscuridad. ¿Quién sabe que efecto tendrá al usarlo?',
+    onFinger: '{desc}\n\nLlevas en el dedo este anillo: {name}.',
+    onFingerCursed:
+      '{desc}\n\nLlevas en el dedo este anillo: {name}. Está maldito y no puedes quitártelo.',
     lurking: '{desc}\n\nPuedes sentir una malevolente magia acechando dentro del {name}.',
     gems: {
       diamond: 'de diamante',
@@ -63,7 +70,7 @@ export default {
   },
   RingOfPower: {
     name: 'Anillo de Poder',
-    info: 'Tus varitas se volverán más poderosas en el campo de energia que irradia este anillo. Los anillos de poder degradados debilitarán tus varitas.',
+    info: 'Tus varitas se volverán más poderosas en el campo de energía que irradia este Anillo de Poder. Los anillos de poder degradados debilitarán tus varitas.',
   },
   RingOfSatiety: {
     name: 'Anillo de Saciedad',
@@ -71,7 +78,7 @@ export default {
   },
   RingOfShadows: {
     name: 'Anillo de Sombras',
-    info: 'Será menos probable que los enemigos te noten si llevas este anillo. Los anillos de sombras degradados alertarán a enemigos que de otra manera no hubieran notado tu presencia.',
+    info: 'Será menos probable que los enemigos te noten si llevas un Anillo de Sombras. Los anillos de sombras degradados alertarán a enemigos que de otra manera no hubieran notado tu presencia.',
   },
   RingOfThorns: {
     name: 'Anillo de Espinas',

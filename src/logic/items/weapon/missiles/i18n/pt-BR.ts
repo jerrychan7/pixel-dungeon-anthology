@@ -12,9 +12,11 @@ export default {
   },
   CurareDart: {
     name: 'dardo envenenado',
+    info: 'Estes pequenos dardos malignos não causam muito dano, mas eles podem paralisar o alvo deixando-o indefeso e imóvel por algum tempo.',
   },
   Dart: {
     name: 'dardo',
+    info: 'Estas simples pontas de metal têm o peso calculado para voar em linha reta e ferroar a presa com um giro do pulso.',
   },
   IncendiaryDart: {
     name: 'dardo incendiário',
@@ -22,6 +24,7 @@ export default {
   },
   Javelin: {
     name: 'lança',
+    info: 'Este pedaço comprido de metal tem o peso calculado para manter a ponta sempre à frente enquanto corta o ar.',
   },
   MissileWeapon: {
     title: 'Arma de Misseis',
@@ -29,9 +32,17 @@ export default {
     no: 'Não, eu mudei de idéia',
     sure: 'Você realmente quer equipar isto como uma arma?',
     average: '\n\nA média de dano desta arma é igual a {damage} pontos por acerto. ',
+    encumbered:
+      'Por falta de força, sua precisão e sua velocidade de ataque diminuem com este item: {name}.',
+    strong: 'Graças à sua força excedente, seu dano de ataque aumenta com este item: {name}.',
     held: '\n\nVocê mantém o {name} pronto.',
+  },
+  Shuriken: {
+    name: 'shuriken',
+    info: 'Peças de metal em forma de estrela com lâminas afiadas podem causar danos significativos quando atingem o alvo. Eles podem ser jogados em altas velocidades.',
   },
   Tamahawk: {
     name: 'machadinha',
+    info: 'Este machado de arremesso não é tão pesado, mas ainda exige força significativa para ser usado de forma eficaz.',
   },
 } satisfies Translation<typeof en, 'pt-BR'>;

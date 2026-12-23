@@ -8,10 +8,23 @@ export default {
   'Boomerang.name': ['shattered', 'items.weapon.missiles.boomerang.name'],
   'Boomerang.info': ['shattered', 'items.weapon.missiles.boomerang.desc'],
   'CurareDart.name': ['remixed', 'CurareDart_Name'],
+  'CurareDart.info': {
+    from: ['remixed', 'CurareDart_Info'],
+    edits: [['Estos pequeños dardos', 'Estos pequeños y malvados dardos']],
+    reason: '按术语表、上下文和原版意思改过',
+  },
   'Dart.name': ['shattered', 'items.weapon.missiles.darts.dart.name'],
+  'Dart.info': {
+    own: '自译，未经母语者审校',
+  },
   'IncendiaryDart.name': ['shattered', 'items.weapon.missiles.darts.incendiarydart.name'],
   'IncendiaryDart.info': ['remixed', 'IncendiaryDart_Info'],
   'Javelin.name': ['shattered', 'items.weapon.missiles.javelin.name'],
+  'Javelin.info': {
+    from: ['remixed', 'Javelin_Info'],
+    edits: [['mantener su punta recta', 'mantener la punta por delante']],
+    reason: '按术语表、上下文和原版意思改过',
+  },
   'MissileWeapon.title': ['remixed', 'MissileWeapon_Missiles'],
   'MissileWeapon.yes': {
     from: ['remixed', 'MissileWeapon_Yes'],
@@ -27,10 +40,29 @@ export default {
     edits: [['ma ', 'ma es ']],
     reason: '原译漏了 es',
   },
+  'MissileWeapon.encumbered': {
+    own: '自译，未经母语者审校',
+  },
   'MissileWeapon.strong': ['remixed', 'MissileWeapon_Info3'],
-  'MissileWeapon.held': { from: ['remixed', 'MissileWeapon_Info4'], reason: '只差引号和空白' },
+  'MissileWeapon.held': {
+    from: ['remixed', 'MissileWeapon_Info4'],
+    reason: '只差引号和空白',
+  },
+  'Shuriken.name': {
+    own: '自译，未经母语者审校',
+  },
+  'Shuriken.info': {
+    from: ['remixed', 'Shuriken_Info'],
+    edits: [['Pueden ser lanzados', 'Pueden lanzarse']],
+    reason: '按术语表、上下文和原版意思改过',
+  },
   'Tamahawk.name': {
     from: ['remixed', 'Tamahawk_Name'],
     reason: '更高次序仓库里同一句英文用在别的东西上，不套用',
+  },
+  'Tamahawk.info': {
+    from: ['remixed', 'Tamahawk_Info'],
+    edits: [['no no es', 'no es']],
+    reason: '按术语表、上下文和原版意思改过',
   },
 } satisfies TranslationSources<typeof en>;

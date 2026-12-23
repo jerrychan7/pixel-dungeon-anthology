@@ -12,8 +12,10 @@ export default {
   'Food.info': ['shattered', 'items.food.food.desc'],
   'FrozenCarpaccio.name': ['shattered', 'items.food.frozencarpaccio.name'],
   'FrozenCarpaccio.invisible': ['shattered', 'items.food.frozencarpaccio.invis'],
+  'FrozenCarpaccio.harden': ['shattered', 'items.food.frozencarpaccio.hard'],
   'FrozenCarpaccio.refresh': ['shattered', 'items.food.frozencarpaccio.refresh'],
   'FrozenCarpaccio.better': ['shattered', 'items.food.frozencarpaccio.better'],
+  'FrozenCarpaccio.info': ['shattered', 'items.food.frozencarpaccio.desc'],
   'MysteryMeat.name': ['shattered', 'items.food.mysterymeat.name'],
   'MysteryMeat.eaten': ['shattered', 'items.food.mysterymeat.eat_msg'],
   'MysteryMeat.hot': ['shattered', 'items.food.mysterymeat.hot'],
@@ -28,4 +30,7 @@ export default {
     reason: '更高次序仓库里同一句英文用在别的东西上，不套用',
   },
   'Pasty.name': ['shattered', 'items.food.pasty.name'],
+  'Pasty.info': {
+    own: '自译，未经母语者审校',
+  },
 } satisfies TranslationSources<typeof en>;

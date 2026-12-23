@@ -9,24 +9,31 @@ export default {
   Item: {
     packFull: 'Tu mochila esta demasiado llena para {item}',
     throwPrompt: 'Elige la dirección para lanzar',
+    broken: 'Por el uso frecuente se ha roto un objeto tuyo: {item}.',
+    goingToBreak: 'Por el uso frecuente, pronto se romperá un objeto tuyo: {item}.',
   },
   Amulet: {
     name: 'amuleto de yendor',
+    info: 'El Amuleto de Yendor es el artefacto de origen desconocido más poderoso que existe. Se dice que el amuleto es capaz de cumplir cualquier deseo si la fuerza de voluntad del dueño es suficiente para "persuadirlo" de que lo haga.',
   },
   Ankh: {
     name: 'ankh',
+    info: 'El antiguo símbolo de inmortalidad concede la habilidad de volver después de la muerte. Cuando resucitas pierdes todos los objetos que no tenías equipados.',
   },
   ArmorKit: {
     selectArmor: 'Escoge una armadura para mejorar',
     upgraded: 'has usado el kit para armaduras para mejorar tu {item}',
     name: 'Kit para armadura',
+    info: 'Usando este kit de pequeñas herramientas y materiales cualquiera puede transformar una armadura en una "armadura épica", que mantendrá las propiedades de la original pero también tendrá una habilidad especial que dependerá de la clase del portador. Para usar este objeto no necesitas habilidad en sastrería, peletería o herrería.',
   },
   Bomb: {
     name: 'bomba',
+    killed: 'Te has suicidado con una bomba...',
+    info: 'Es una bomba relativamente pequeña, llena de pólvora negra. Por comodidad, su mecha se enciende sola al lanzarla.',
   },
   DewVial: {
     autoDrink: 'Has vaciado el frasco de rocío para curar tus heridas.',
-    collected: 'Has recogido una gota de rocío en el frasco.',
+    collected: 'Has recogido una gota de rocío en el frasco de rocío.',
     full: '¡El frasco de rocío está lleno!',
     empty: '¡El frasco de rocío está vacío!',
     name: 'frasco de rocío',
@@ -42,12 +49,15 @@ export default {
   Gold: {
     name: 'oro',
     collect: 'Recoge monedas de oro para gastarlas luego en una tienda.',
+    pile: 'Un montón de {amount} monedas de oro. {hint}',
+    one: 'Una moneda de oro. {hint}',
   },
   Heap: {
     mimic: '¡Es un mímico!',
   },
   Honeypot: {
     name: 'tarro de miel',
+    info: 'No queda mucha miel en este pequeño tarro, pero dentro hay una abeja dorada que no quiere dejarlo.',
   },
   KindOfWeapon: {
     equipCursed: 'haces una mueca de dolor cuando involuntariamente agarras con fuerza tu {item}',
@@ -65,6 +75,10 @@ export default {
     blinded: 'No puedes leer mientras estás cegado.',
     mastery: '¿Qué camino seguirás?',
     decideLater: 'Lo decidiré más tarde',
+    remastery: '¿Quieres cambiar tu especialización a {way}?',
+    ok: 'Sí, quiero cambiar',
+    maybeLater: 'Quizá más tarde',
+    remasteryName: 'Tomo de Nueva Maestría',
     name: 'Tomo de Maestría',
     info: 'Este libro de cuero usado no es muy gordo, pero de alguna manera sientes que puedes conseguir mucho de él. Recuerda que leer este tomo puede llevarte algo de tiempo.',
     chosen: '¡Has escogido el camino del {way}!',
@@ -85,6 +99,7 @@ export default {
     info: 'Usando una piedra pesada puedes equilibrar tu arma cuerpo a cuerpo para mejorar su velocidad o su puntería.',
   },
   Trade: {
+    sale: 'EN VENTA: {item} - {price} de oro',
     buy: 'Comprar por {price}g',
     sell: 'Vender por {price}g',
     sellOne: 'Vender 1 por {price}g',

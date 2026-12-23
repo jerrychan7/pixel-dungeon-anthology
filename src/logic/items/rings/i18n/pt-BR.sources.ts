@@ -6,10 +6,25 @@ import type { en } from './en';
 // 第三项是取用时去掉的后缀。own 是没照抄的原因。
 export default {
   'Ring.identify': ['remixed', 'Ring_Identify'],
+  'Ring.unequipTitle': {
+    own: '自译，未经母语者审校',
+  },
+  'Ring.unequipMessage': {
+    own: '自译，未经母语者审校',
+  },
   'Ring.known': ['shattered', 'items.rings.ring.known'],
   'Ring.tightens': ['remixed', 'Ring_Info2'],
+  'Ring.broken': {
+    own: '自译，未经母语者审校',
+  },
   'Ring.unknownName': ['remixed', 'Ring_Name'],
   'Ring.unknownInfo': ['remixed', 'Ring_Info'],
+  'Ring.onFinger': {
+    own: '自译，未经母语者审校',
+  },
+  'Ring.onFingerCursed': {
+    own: '自译，未经母语者审校',
+  },
   'Ring.lurking': ['remixed', 'Ring_Info4'],
   'Ring.gems.diamond': ['remixed', 'Ring_Gems_0'],
   'Ring.gems.opal': ['remixed', 'Ring_Gems_1'],
@@ -26,7 +41,16 @@ export default {
   'RingOfAccuracy.name': ['shattered', 'items.rings.ringofaccuracy.name'],
   'RingOfAccuracy.info': ['remixed', 'RingOfAccuracy_Info'],
   'RingOfDetection.name': ['remixed', 'RingOfDetection_Name'],
-  'RingOfDetection.info': ['remixed', 'RingOfDetection_Info'],
+  'RingOfDetection.info': {
+    from: ['remixed', 'RingOfDetection_Info'],
+    edits: [
+      [
+        'este anel permitirá que o usuário note segredos escondidos -armadilhas e portas secretas- sem perder tempo para pesquisar. Anéis de detecção degradados são maçantes para seus sentidos, tornando-o mais difícil de encontrar segredos mesmo quando busca ativamente por eles.',
+        'um Anel de Detecção permite notar segredos escondidos - armadilhas e portas secretas - sem perder tempo procurando. Anéis de detecção degradados embotam seus sentidos, tornando mais difícil encontrar segredos mesmo quando você os procura ativamente.',
+      ],
+    ],
+    reason: '按术语对照表统一，顺带改错字和语法',
+  },
   'RingOfElements.name': ['shattered', 'items.rings.ringofelements.name'],
   'RingOfElements.info': ['remixed', 'RingOfElements_Info'],
   'RingOfEvasion.name': ['shattered', 'items.rings.ringofevasion.name'],
@@ -40,11 +64,38 @@ export default {
   'RingOfMending.name': ['remixed', 'RingOfMending_Name'],
   'RingOfMending.info': ['remixed', 'RingOfMending_Info'],
   'RingOfPower.name': ['remixed', 'RingOfPower_Name'],
-  'RingOfPower.info': ['remixed', 'RingOfPower_Info'],
+  'RingOfPower.info': {
+    from: ['remixed', 'RingOfPower_Info'],
+    edits: [
+      [
+        'a partir deste anel. Anéis de Poder degradados,',
+        'deste Anel do Poder. Anéis de poder degradados',
+      ],
+    ],
+    reason: '按术语对照表统一，顺带改错字和语法',
+  },
   'RingOfSatiety.name': ['remixed', 'RingOfSatiety_Name'],
-  'RingOfSatiety.info': ['remixed', 'RingOfSatiety_Info'],
+  'RingOfSatiety.info': {
+    from: ['remixed', 'RingOfSatiety_Info'],
+    edits: [
+      [
+        'este anel, você pode ficar sem comida por mais tempo. Anéis de Saciedade',
+        'um Anel de Saciedade, você pode ficar sem comida por mais tempo. Anéis de saciedade',
+      ],
+    ],
+    reason: '按术语对照表统一，顺带改错字和语法',
+  },
   'RingOfShadows.name': ['remixed', 'RingOfShadows_Name'],
-  'RingOfShadows.info': ['remixed', 'RingOfShadows_Info'],
+  'RingOfShadows.info': {
+    from: ['remixed', 'RingOfShadows_Info'],
+    edits: [
+      [
+        'Inimigos serão menos propensos a notar você se você usar este anel. Anéis das Sobras degradados irão alertar os',
+        'Os inimigos terão menos chance de notar você se usar um Anel das Sombras. Anéis das sombras degradados alertarão',
+      ],
+    ],
+    reason: '按术语对照表统一，顺带改错字和语法',
+  },
   'RingOfThorns.name': ['remixed', 'RingOfThorns_Name'],
   'RingOfThorns.info': ['remixed', 'RingOfThorns_Info'],
 } satisfies TranslationSources<typeof en>;

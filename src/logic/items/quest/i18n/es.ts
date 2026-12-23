@@ -8,7 +8,7 @@ import type { Translation } from '@shared/i18n';
 export default {
   CorpseDust: {
     name: 'polvo cadavérico',
-    info: 'Este montón de polvo de cadáver no es diferente de cualquier otro. Sin embargo, sabes de alguna manera que cuanto antes te deshagas de él, mejor.',
+    info: 'Este montón de polvo cadavérico no parece diferente de cualquier otra bola de polvo. Sin embargo, sabes de alguna manera que cuanto antes te deshagas de él, mejor.',
   },
   DarkGold: {
     name: 'mineral de oro oscuro',
@@ -16,17 +16,21 @@ export default {
   },
   DriedRose: {
     name: 'rosa marchita',
+    info: 'Esta rosa se secó hace mucho, pero de alguna manera aún conserva sus pétalos.',
   },
   DwarfToken: {
     name: 'token de enano',
     info: 'Muchos enanos y algunas de sus mayores creaciones llevan estas pequeñas piezas de metal de propósito desconocido. Tal vez son joyería o algún tipo de identificación. Los enanos son gente extraña.',
   },
   PhantomFish: {
+    name: 'pez fantasma',
     invisible: '¡Ves tus manos volverse invisibles!',
+    info: 'Apenas puedes ver este pequeño pez translúcido en el aire. En el agua se vuelve prácticamente invisible.',
   },
   Pickaxe: {
     noVein: 'No hay ninguna veta de oro oscuro cerca',
     name: 'pico',
+    info: 'Es una herramienta grande y robusta para romper rocas. Probablemente pueda usarse como arma.',
   },
   RatSkull: {
     name: 'cráneo de rata gigante',

@@ -18,6 +18,7 @@ export default {
     exitName: 'Saída do andar',
     embersName: 'Brasas',
     lockedDoorName: 'Porta trancada',
+    pedestalName: 'Pedestal',
     barricadeName: 'Barricada',
     highGrassName: 'Grama alta',
     lockedExitName: 'Saída do andar trancada',
@@ -48,6 +49,7 @@ export default {
     lockedExitDesc: 'Barras pesadas bloqueiam as escadas levando ao nível inferior.',
     barricadeDesc:
       'A barricada de madeira está presa firmemente, mas secou ao passar dos anos. Será que pega fogo?',
+    signDesc: 'Daqui você não consegue ler o texto.',
     trapDesc: 'Pisar em uma placa de pressão oculta irá ativar a armadilha.',
     inactiveTrapDesc: 'A armadilha já foi ativada e não é mais perigosa.',
     statueDesc:
@@ -58,7 +60,7 @@ export default {
   SewerLevel: {
     waterName: 'Água suja',
     emptyDecoDesc: 'Um musgo molhado e amarelo encobre o chão.',
-    bookshelfDesc: 'A estante está cheia de livros baratos e inúteis. Será que queima?',
+    bookshelfDesc: 'A estante de livros está cheia de livros baratos e inúteis. Será que queima?',
   },
   SewerBossLevel: {
     waterName: 'Água suja',
@@ -101,7 +103,7 @@ export default {
     decoDesc: 'Vários tijolos estão faltando aqui.',
     carpetDesc: 'O tapete grosso cobre o chão.',
     statueDesc: 'A estátua retrata algum anão em uma postura heroica.',
-    bookshelfDesc: 'Várias fileiras de livros de diferentes assuntos enchem a estante.',
+    bookshelfDesc: 'Várias fileiras de livros de diferentes assuntos enchem a estante de livros.',
   },
   CityBossLevel: {
     waterName: 'Água de cor suspeita',
@@ -111,12 +113,12 @@ export default {
     decoDesc: 'Vários tijolos estão faltando aqui.',
     carpetDesc: 'O tapete grosso cobre o chão.',
     statueDesc: 'A estátua retrata algum anão em uma postura heroica.',
-    bookshelfDesc: 'Várias fileiras de livros de diferentes assuntos enchem a estante.',
+    bookshelfDesc: 'Várias fileiras de livros de diferentes assuntos enchem a estante de livros.',
   },
   LastShopLevel: {
     waterName: 'Água de cor suspeita',
     highGrassName: 'Flores altas desabrochando',
-    entranceDesc: 'A rampa te levará ao piso superior.',
+    entranceDesc: 'Uma rampa leva ao andar superior.',
     exitDesc: 'A rampa te levará a uma profundidade maior.',
     decoDesc: 'Vários azulejos estão faltando aqui.',
     carpetDesc: 'O tapete grosso cobre o chão.',
@@ -128,7 +130,7 @@ export default {
     statueName: 'Pilar',
     waterDesc: 'Parece com lava, mas é frio e provavelmente é seguro tocar.',
     statueDesc: 'Este pilar é feito de crânios reais de humanos. Ótimo.',
-    bookshelfDesc: 'Livros fumegantes em idiomas antigos enchem a estante.',
+    bookshelfDesc: 'Livros fumegantes em idiomas antigos enchem a estante de livros.',
   },
   HallsBossLevel: {
     waterName: 'Lava fria',

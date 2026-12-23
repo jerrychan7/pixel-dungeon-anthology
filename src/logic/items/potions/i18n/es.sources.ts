@@ -32,6 +32,9 @@ export default {
   'PotionOfFrost.desc': ['remixed', 'PotionOfFrost_Info'],
   'PotionOfHealing.name': ['shattered', 'items.potions.potionofhealing.name'],
   'PotionOfHealing.desc': ['remixed', 'PotionOfHealing_Info'],
+  'PotionOfHealing.apply': {
+    own: '自译，未经母语者审校',
+  },
   'PotionOfInvisibility.name': ['shattered', 'items.potions.potionofinvisibility.name'],
   'PotionOfInvisibility.desc': ['remixed', 'PotionOfInvisibility_Info'],
   'PotionOfInvisibility.apply': ['shattered', 'items.potions.potionofinvisibility.invisible'],

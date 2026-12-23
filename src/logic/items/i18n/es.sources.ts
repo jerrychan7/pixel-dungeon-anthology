@@ -7,14 +7,41 @@ import type { en } from './en';
 export default {
   'Item.packFull': ['remixed', 'Item_PackFull'],
   'Item.throwPrompt': ['shattered', 'items.item.prompt'],
+  'Item.broken': {
+    own: '自译，未经母语者审校',
+  },
+  'Item.goingToBreak': {
+    own: '自译，未经母语者审校',
+  },
   'Amulet.name': ['shattered', 'items.amulet.name'],
+  'Amulet.info': ['remixed', 'Amulet_Info'],
   'Ankh.name': ['shattered', 'items.ankh.name'],
+  'Ankh.info': {
+    from: ['remixed', 'Ankh_Info'],
+    edits: [['artículos', 'objetos']],
+    reason: '按术语表、上下文和原版意思改过',
+  },
   'ArmorKit.selectArmor': ['remixed', 'ArmorKit_SelectArmor'],
   'ArmorKit.upgraded': ['remixed', 'ArmorKit_Upgraded'],
   'ArmorKit.name': ['remixed', 'ArmorKit_Name'],
+  'ArmorKit.info': {
+    from: ['remixed', 'ArmorKit_Info'],
+    edits: [['del héroe', 'del portador']],
+    reason: '按术语表、上下文和原版意思改过',
+  },
   'Bomb.name': ['shattered', 'items.bombs.bomb.name'],
+  'Bomb.killed': {
+    own: '自译，未经母语者审校',
+  },
+  'Bomb.info': {
+    own: '自译，未经母语者审校',
+  },
   'DewVial.autoDrink': ['remixed', 'DewVial_AutoDrink'],
-  'DewVial.collected': ['remixed', 'DewVial_Collected'],
+  'DewVial.collected': {
+    from: ['remixed', 'DewVial_Collected'],
+    edits: [['frasco.', 'frasco de rocío.']],
+    reason: '按术语对照表统一，顺带改错字和语法',
+  },
   'DewVial.full': ['remixed', 'DewVial_Full'],
   'DewVial.empty': ['remixed', 'DewVial_Empty'],
   'DewVial.name': ['remixed', 'DewVial_Name'],
@@ -24,8 +51,17 @@ export default {
   'EquipableItem.unequipCursed': ['remixed', 'EquipableItem_Unequip'],
   'Gold.name': ['shattered', 'items.gold.name'],
   'Gold.collect': ['remixed', 'Gold_Collect'],
+  'Gold.pile': {
+    own: '自译，未经母语者审校',
+  },
+  'Gold.one': {
+    own: '自译，未经母语者审校',
+  },
   'Heap.mimic': ['remixed', 'Heap_Mimic'],
   'Honeypot.name': ['shattered', 'items.honeypot.name'],
+  'Honeypot.info': {
+    own: '自译，未经母语者审校',
+  },
   'KindOfWeapon.equipCursed': ['remixed', 'KindOfWeapon_EquipCursed'],
   'LloydsBeacon.preventing': ['shattered', 'items.artifacts.lloydsbeacon.preventing'],
   'LloydsBeacon.creatures': ['shattered', 'items.artifacts.lloydsbeacon.creatures'],
@@ -39,6 +75,18 @@ export default {
   'TomeOfMastery.blinded': ['remixed', 'TomeOfMastery_Blinded'],
   'TomeOfMastery.mastery': ['remixed', 'WndChooseWay_Message'],
   'TomeOfMastery.decideLater': ['shattered', 'windows.wndchooseability.cancel'],
+  'TomeOfMastery.remastery': {
+    own: '自译，未经母语者审校',
+  },
+  'TomeOfMastery.ok': {
+    own: '自译，未经母语者审校',
+  },
+  'TomeOfMastery.maybeLater': {
+    own: '自译，未经母语者审校',
+  },
+  'TomeOfMastery.remasteryName': {
+    own: '自译，未经母语者审校',
+  },
   'TomeOfMastery.name': ['remixed', 'TomeOfMastery_Name'],
   'TomeOfMastery.info': ['remixed', 'TomeOfMastery_Info'],
   'TomeOfMastery.chosen': ['remixed', 'TomeOfMastery_Choose'],
@@ -52,7 +100,13 @@ export default {
   'Weightstone.forAccuracy': ['remixed', 'Weightstone_WndAccuracy'],
   'Weightstone.cancel': ['remixed', 'Weightstone_WndCancel'],
   'Weightstone.name': ['remixed', 'Weightstone_Name'],
-  'Weightstone.info': { from: ['remixed', 'Weightstone_Info'], reason: '只差引号和空白' },
+  'Weightstone.info': {
+    from: ['remixed', 'Weightstone_Info'],
+    reason: '只差引号和空白',
+  },
+  'Trade.sale': {
+    own: '自译，未经母语者审校',
+  },
   'Trade.buy': ['shattered', 'windows.wndtradeitem.buy'],
   'Trade.sell': ['shattered', 'windows.wndtradeitem.sell'],
   'Trade.sellOne': ['shattered', 'windows.wndtradeitem.sell_1'],

@@ -44,6 +44,7 @@ export default {
   PotionOfHealing: {
     name: 'Poción de curación',
     desc: 'Un elixir que restaura inmediatamente toda tu vida y te cura del veneno.',
+    apply: 'Tus heridas se curan por completo.',
   },
   PotionOfInvisibility: {
     name: 'Poción de invisibilidad',

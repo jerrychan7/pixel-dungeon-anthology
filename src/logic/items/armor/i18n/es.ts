@@ -9,6 +9,7 @@ export default {
   Armor: {
     equipCursed: 'tu {item} se encoge alrededor de ti dolorosamente',
     identify: 'te has familiarizado con {item} y la identificas. Es {result}.',
+    broken: '{item} (se rompió) :{str}',
     incompatible:
       '¡La interacción de diferentes tipos de magia ha borrado el glifo de esta armadura!',
     enchanted: 'Está encantada.',
@@ -20,6 +21,8 @@ export default {
     typical:
       '\n\nLa típica {name} te protege de hasta {absorb} puntos de daño por ataque y requiere {str} puntos de fuerza. ',
     tooHeavy: 'Probablemente esta armadura pese demasiado para ti. ',
+    wearing: '\n\nLlevas esta pieza puesta: {name}.',
+    wearingCursed: '\n\nLlevas esta pieza puesta: {name}. Está maldita y no puedes quitártela.',
     lurking: '\n\nPuedes sentir una malevolente magia acechando dentro de la {name}.',
   },
   ClassArmor: {
@@ -44,6 +47,7 @@ export default {
   MageArmor: {
     notMage: '¡Sólo los magos pueden usar esta armadura!',
     name: 'túnica de mago',
+    info: 'Al llevar esta hermosa túnica un mago puede lanzar un hechizo de tierra fundida: todos los enemigos en su campo de visión arderán en llamas y no podrán moverse.',
   },
   MailArmor: {
     name: 'armadura de malla',
@@ -55,9 +59,10 @@ export default {
   },
   RogueArmor: {
     fov: 'Sólo puedes saltar a una casilla vacía de tu campo de visión',
-    notRogue: '¡Sólo los granujas puede usar esta armadura!',
+    notRogue: '¡Sólo los pícaros pueden usar esta armadura!',
     name: 'ropa de granuja',
     prompt: 'Escoge dónde quieres saltar',
+    info: 'Vistiendo este oscuro atuendo, un pícaro puede llevar a cabo un truco, que se llama "bomba de humo" (aunque no se usa ningún explosivo real): ciega a los enemigos que podían verle y salta a un lado.',
   },
   ScaleArmor: {
     name: 'armadura de escamas',
@@ -67,5 +72,6 @@ export default {
     notWarrior: '¡Sólo los guerreros pueden usar esta armadura!',
     name: 'armadura de guerrero',
     prompt: 'Escoge una dirección para saltar',
+    info: 'Aunque esta armadura parezca pesada, permite a un guerrero realizar un heroico salto al lugar seleccionado, dando un golpe en el suelo y aturdiendo a todos los enemigos cercanos.',
   },
 } satisfies Translation<typeof en, 'es'>;

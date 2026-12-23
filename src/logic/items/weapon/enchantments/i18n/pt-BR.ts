@@ -36,4 +36,7 @@ export default {
   Slow: {
     name: '{item} congelante',
   },
+  Tempering: {
+    name: '{item} de têmpera',
+  },
 } satisfies Translation<typeof en, 'pt-BR'>;

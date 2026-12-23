@@ -8,10 +8,10 @@ import type { Translation } from '@shared/i18n';
 export default {
   GoldenKey: {
     name: 'chave dourada',
-    info: 'Os entalhes nesta chave de ouro são minúsculos e intrincados. Talvez ele pode abrir alguns cofres fechados!?',
+    info: 'Os entalhes nesta chave dourada são minúsculos e intrincados. Talvez ela possa abrir a fechadura de algum baú?',
   },
   IronKey: {
-    fromDepth: 'chave do nível {depth}',
+    fromDepth: 'chave de ferro do nível {depth}',
     name: 'chave de ferro',
     info: 'Os entalhes nesta chave de ferro antiga estão bem desgastados; seu cordão de couro está desgastado pela idade. Que porta poderia abrir?',
   },

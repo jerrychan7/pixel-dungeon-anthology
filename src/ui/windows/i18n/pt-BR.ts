@@ -5,17 +5,47 @@ import type { en } from './en';
 import type { Translation } from '@shared/i18n';
 
 export default {
+  Language: {
+    label: 'Idioma',
+    saveFailed: 'Não foi possível salvar o jogo, então o idioma não foi alterado.',
+  },
+  WndItem: {
+    durability: 'Durabilidade',
+  },
+  WndHero: {
+    catalogus: 'Catálogo',
+    hero: 'Herói',
+    stats: 'Dados',
+    buffs: 'Efeitos',
+    journal: 'Diário',
+    strength: 'Força',
+    health: 'Vida',
+    experience: 'Experiência',
+    goldCollected: 'Ouro Coletado',
+    maximumDepth: 'Andar Máximo',
+  },
+  WndCatalogus: {
+    title: 'Catálogo',
+    potions: 'Poções',
+    scrolls: 'Pergaminhos',
+  },
   BadgesList: {
     title: 'Emblemas',
   },
   WndBag: {
+    bags: 'Bolsas',
     backpack: 'mochila',
+    noWeapon: 'sem arma',
+    noArmor: 'sem armadura',
+    noRing: 'sem anel',
   },
   WndBlacksmith: {
     name: 'Troll Ferreiro',
     prompt:
       'Ok, negócios são negócios, então o que eu posso fazer por você é reforjar 2 itens e transformá-los em um de melhor qualidade.',
     select: 'Selecione um item para reforjar',
+    firstItem: 'primeiro item',
+    secondItem: 'segundo item',
     reforge: 'Reforjá-los',
   },
   WndChallenges: {
@@ -28,25 +58,23 @@ export default {
     title: 'ERRO',
   },
   WndGame: {
+    menuLabel: 'Menu',
     settings: 'Ajustes',
     challenges: 'Desafios',
     start: 'Começar Novo Jogo',
+    rankings: 'Classificação',
     mainMenu: 'Menu',
     return: 'Retornar ao Jogo',
-  },
-  WndHero: {
-    stats: 'Dados',
-    journal: 'Diário',
-    strength: 'Força',
-    health: 'Vida',
-    experience: 'Experiência',
-    goldCollected: 'Ouro Coletado',
-    maximumDepth: 'Andar Máximo',
   },
   WndJournal: {
     title: 'Diário',
   },
+  WndStory: {
+    label: 'História',
+  },
   WndRanking: {
+    label: 'Classificação',
+    stats: 'Dados',
     items: 'Itens',
     badges: 'Emblemas',
     levelTitle: 'Nível {level} {className}',
@@ -64,7 +92,9 @@ export default {
   },
   WndSettings: {
     label: 'Ajustes',
+    zoomOut: 'Afastar',
     defaultZoom: 'Zoom Default',
+    zoomIn: 'Aproximar',
     scaleUp: 'Menu Maior',
     immersive: 'Modo Imersivo',
     brightness: 'Brilho',

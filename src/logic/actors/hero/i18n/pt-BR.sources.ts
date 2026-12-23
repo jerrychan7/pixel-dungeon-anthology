@@ -10,6 +10,9 @@ export default {
   'Hero.catchFire': ['shattered', 'actors.buffs.burning.heromsg'],
   'Hero.paralysed': ['remixed', 'Hero_StaParalysis'],
   'Hero.poisoned': ['remixed', 'Hero_StaPoison'],
+  'Hero.ooze': {
+    own: '自译，未经母语者审校',
+  },
   'Hero.cantMove': ['shattered', 'actors.buffs.roots.heromsg'],
   'Hero.weakened': ['shattered', 'actors.buffs.weakness.heromsg'],
   'Hero.blinded': ['shattered', 'actors.buffs.blindness.heromsg'],
@@ -19,10 +22,23 @@ export default {
   'Hero.crippled': ['shattered', 'actors.buffs.cripple.heromsg'],
   'Hero.bleeding': ['remixed', 'Hero_StaBleeding'],
   'Hero.spinning': ['remixed', 'Hero_StaVertigo'],
+  'Hero.leave': {
+    own: '自译，未经母语者审校',
+  },
   'Hero.somethingElse': ['remixed', 'Hero_SomethingElse'],
   'Hero.lockedChest': ['remixed', 'Hero_LockedChest'],
   'Hero.lockedDoor': ['shattered', 'actors.hero.hero.locked_door'],
   'Hero.noticed': ['shattered', 'actors.hero.hero.noticed_smth'],
+  'Hero.search': ['shattered', 'actors.hero.hero.search'],
+  'Hero.newLevel': {
+    own: '自译，未经母语者审校',
+  },
+  'Hero.youNowHave': {
+    own: '自译，未经母语者审校',
+  },
+  'WndResurrect.message': {
+    own: '自译，未经母语者审校',
+  },
   'WndResurrect.yes': ['remixed', 'WndResurrect_Yes'],
   'WndResurrect.no': ['remixed', 'WndResurrect_No'],
   'HeroClass.warrior': ['shattered', 'actors.hero.heroclass.warrior'],
@@ -30,23 +46,80 @@ export default {
   'HeroClass.warriorPerk2': ['remixed', 'HeroClass_WarPerks_1'],
   'HeroClass.warriorPerk3': ['remixed', 'HeroClass_WarPerks_2'],
   'HeroClass.warriorPerk4': ['remixed', 'HeroClass_WarPerks_3'],
-  'HeroClass.warriorPerk5': ['remixed', 'HeroClass_WarPerks_4'],
+  'HeroClass.warriorPerk5': {
+    from: ['remixed', 'HeroClass_WarPerks_4'],
+    edits: [['Poções de Força são identificadas', 'A poção da força é identificada']],
+    reason: '按术语对照表统一，顺带改错字和语法',
+  },
   'HeroClass.mage': ['shattered', 'actors.hero.heroclass.mage'],
-  'HeroClass.magePerk1': ['remixed', 'HeroClass_MagPerks_0'],
+  'HeroClass.magePerk1': {
+    from: ['remixed', 'HeroClass_MagPerks_0'],
+    edits: [['Varinha de Mísseis Mágicos.', 'varinha de míssil mágico.']],
+    reason: '按术语对照表统一，顺带改错字和语法',
+  },
   'HeroClass.magePerk2': ['remixed', 'HeroClass_MagPerks_1'],
   'HeroClass.magePerk3': ['remixed', 'HeroClass_MagPerks_2'],
   'HeroClass.magePerk4': ['remixed', 'HeroClass_MagPerks_3'],
-  'HeroClass.magePerk5': ['remixed', 'HeroClass_MagPerks_5'],
+  'HeroClass.magePerk5': {
+    from: ['remixed', 'HeroClass_MagPerks_5'],
+    edits: [
+      [
+        'Pergaminhos de Identificação são identificados',
+        'O pergaminho de identificação é identificado',
+      ],
+    ],
+    reason: '按术语对照表统一，顺带改错字和语法',
+  },
   'HeroClass.rogue': ['shattered', 'actors.hero.heroclass.rogue'],
-  'HeroClass.roguePerk1': ['remixed', 'HeroClass_RogPerks_0'],
-  'HeroClass.roguePerk4': ['remixed', 'HeroClass_RogPerks_3'],
-  'HeroClass.roguePerk5': ['remixed', 'HeroClass_RogPerks_4'],
-  'HeroClass.roguePerk6': ['remixed', 'HeroClass_RogPerks_5'],
+  'HeroClass.roguePerk1': {
+    from: ['remixed', 'HeroClass_RogPerks_0'],
+    edits: [['Ladrões começam com um Anel de', 'Ladinos começam com um Anel das']],
+    reason: '按术语对照表统一，顺带改错字和语法',
+  },
+  'HeroClass.roguePerk2': {
+    own: '自译，未经母语者审校',
+  },
+  'HeroClass.roguePerk3': {
+    own: '自译，未经母语者审校',
+  },
+  'HeroClass.roguePerk4': {
+    from: ['remixed', 'HeroClass_RogPerks_3'],
+    edits: [['Ladrões', 'Ladinos']],
+    reason: '按术语对照表统一，顺带改错字和语法',
+  },
+  'HeroClass.roguePerk5': {
+    from: ['remixed', 'HeroClass_RogPerks_4'],
+    edits: [['Ladrões', 'Ladinos']],
+    reason: '按术语对照表统一，顺带改错字和语法',
+  },
+  'HeroClass.roguePerk6': {
+    from: ['remixed', 'HeroClass_RogPerks_5'],
+    edits: [
+      [
+        'Pergaminhos de Mapeamento de Magia são identificados',
+        'O pergaminho de mapeamento mágico é identificado',
+      ],
+    ],
+    reason: '按术语对照表统一，顺带改错字和语法',
+  },
   'HeroClass.huntress': ['shattered', 'actors.hero.heroclass.huntress'],
   'HeroClass.huntressPerk1': ['remixed', 'HeroClass_HunPerks_0'],
   'HeroClass.huntressPerk2': ['remixed', 'HeroClass_HunPerks_1'],
-  'HeroClass.huntressPerk3': ['remixed', 'HeroClass_HunPerks_2'],
-  'HeroClass.huntressPerk4': ['remixed', 'HeroClass_HunPerks_3'],
+  'HeroClass.huntressPerk3': {
+    from: ['remixed', 'HeroClass_HunPerks_2'],
+    edits: [
+      [
+        'aremesso, e tem bonus de ataque quando usadas.',
+        'arremesso e ganham dano adicional pelo excesso de força ao usá-las.',
+      ],
+    ],
+    reason: '按术语对照表统一，顺带改错字和语法',
+  },
+  'HeroClass.huntressPerk4': {
+    from: ['remixed', 'HeroClass_HunPerks_3'],
+    edits: [['a partir de gotas', 'com cada gota']],
+    reason: '按术语对照表统一，顺带改错字和语法',
+  },
   'HeroClass.huntressPerk5': ['remixed', 'HeroClass_HunPerks_4'],
   'HeroSubClass.gladiator': ['shattered', 'actors.hero.herosubclass.gladiator'],
   'HeroSubClass.gladiatorDesc': ['remixed', 'HeroSubClass_DescGlad'],
@@ -58,7 +131,16 @@ export default {
   'HeroSubClass.warlock': ['shattered', 'actors.hero.herosubclass.warlock'],
   'HeroSubClass.warlockDesc': ['remixed', 'HeroSubClass_DescWarL'],
   'HeroSubClass.battlemage': ['shattered', 'actors.hero.herosubclass.battlemage'],
-  'HeroSubClass.battlemageDesc': ['remixed', 'HeroSubClass_DescBatM'],
+  'HeroSubClass.battlemageDesc': {
+    from: ['remixed', 'HeroSubClass_DescBatM'],
+    edits: [
+      [
+        '_Mago_ causa dano adicional, dependendo do número atual de cargas. Cada ataque bem sucedido restaura 1 carga para esta',
+        '_Mago de Batalha_ causa dano adicional, dependendo do número atual de cargas. Cada ataque bem-sucedido restaura 1 carga desta',
+      ],
+    ],
+    reason: '按术语对照表统一，顺带改错字和语法',
+  },
   'HeroSubClass.assassin': ['shattered', 'actors.hero.herosubclass.assassin'],
   'HeroSubClass.assassinDesc': ['remixed', 'HeroSubClass_DescAssa'],
   'HeroSubClass.freerunner': ['shattered', 'actors.hero.herosubclass.freerunner'],
@@ -66,6 +148,15 @@ export default {
   'HeroSubClass.sniper': ['shattered', 'actors.hero.herosubclass.sniper'],
   'HeroSubClass.sniperDesc': ['remixed', 'HeroSubClass_DescSnip'],
   'HeroSubClass.warden': ['shattered', 'actors.hero.herosubclass.warden'],
-  'HeroSubClass.wardenDesc': ['remixed', 'HeroSubClass_DescWard'],
+  'HeroSubClass.wardenDesc': {
+    from: ['remixed', 'HeroSubClass_DescWard'],
+    edits: [
+      [
+        'Tendo uma forte ligação com as forças da natureza o _Guarda_ tem uma capacidade de conseguir gotas de orvalho e sementes de plantas. Também, pisar em grama alta concede um escudo temporário.',
+        'A forte ligação com as forças da natureza permite à _Guardiã_ colher das plantas sementes e gotas de orvalho. Além disso, pisar em grama alta lhe concede um bônus temporário de armadura.',
+      ],
+    ],
+    reason: '按术语对照表统一，顺带改错字和语法',
+  },
   'Backpack.name': ['shattered', 'items.bags.bag.name'],
 } satisfies TranslationSources<typeof en>;

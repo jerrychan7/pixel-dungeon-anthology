@@ -8,6 +8,8 @@ export default {
   Mob: {
     died: 'Você ouve algo morrer a distância.',
     description: 'A descrição real está chegando em breve!',
+    yell: '{name}: "{line}" ',
+    exp: '{exp}EXP',
   },
   Sleeping: {
     status: '{name} está dormindo',
@@ -49,15 +51,21 @@ export default {
     defenseVerb: 'bloqueou',
     desc: 'Estes enormes caranguejos estão no topo da cadeia alimentar nos esgotos. Eles são extremamente rápidos e seu exoesqueleto grosso pode resistir a golpes pesados.',
   },
+  CursePersonification: {
+    name: 'personificação da maldição',
+    desc: 'Esta criatura lembra o fantasma triste, mas está envolta em um redemoinho de escuridão. Seu rosto exibe uma expressão de desespero.',
+  },
   DM300: {
     name: 'DM-300',
     desc: 'Esta máquina foi criada pelos anões há vários séculos. Mais tarde, os anões começaram a substituir as máquinas por golems, elementais e até mesmo demônios. Eventualmente, isso levou sua civilização ao declínio. O DM-300 e máquinas semelhantes foram normalmente utilizados para a construção e mineração e, em alguns casos, para a defesa da cidade.',
+    otherName: 'DM-350',
     repairs: 'DM-300 está se consertando!',
     missionFailed: 'Missão falhou. Desligando.',
+    unauthorised: 'Pessoal não autorizado detectado.',
   },
   Elemental: {
     name: 'elemental de fogo',
-    desc: 'Elementais do fogo errantes são conhecidas por convocar outras entidades. Eles são muito caóticos e são dificeis de serem controlados até pelo mais poderoso Demonologista.',
+    desc: 'Os elementais de fogo errantes são um subproduto da invocação de entidades maiores. Sua natureza é caótica demais para ser controlada até pelo mais poderoso demonologista.',
   },
   Eye: {
     name: 'Olho Demoníaco',
@@ -71,20 +79,26 @@ export default {
   },
   Gnoll: {
     name: 'Gnoll explorador',
-    desc: 'Gnolls são criaturas que lembram hienas humanoides. Eles moram em esgotos e masmorras, aventurando-se para invadir a superfície de tempos em tempos. Gnolls exploradores são membros comuns em seus grupos. Eles não são tão fortes como os brutos e não tão inteligentes quanto os xamãs.',
+    desc: 'Gnolls são criaturas que lembram hienas humanoides. Eles moram em esgotos e masmorras, aventurando-se para invadir a superfície de tempos em tempos. O Gnoll explorador é um membro comum do bando: não é tão forte quanto o bruto nem tão inteligente quanto o xamã.',
   },
   Golem: {
+    name: 'golem',
     defenseVerb: 'bloqueou',
     desc: 'Os Anões tentaram combinar seu conhecimento mecânico com o poder de elementais. Eles usaram espíritos da terra, como uma "alma" dos órgãos mecânicos dos golems, que se acreditava ser mais controlável de todas. Apesar disso, o menor erro no ritual poderia causar um surto.',
   },
   Goo: {
     name: 'Goo',
+    desc: 'Pouco se sabe sobre o Goo. É bem possível que ele não seja nem mesmo uma criatura, mas sim um conglomerado de substâncias provenientes dos esgotos que ganharam rudimentos de livre-arbítrio.',
+    spawnName: 'cria de Goo',
     pumping: 'Goo está bombeando!',
     glurp: 'gulp... gulp...',
+    glurpGlurp: 'GLURP-GLURP!',
   },
   King: {
     name: 'Rei dos Anões',
     defenseVerb: 'bloqueou',
+    desc: 'O último rei dos anões era conhecido por sua profunda compreensão dos processos de vida e morte. Ele convenceu os membros de sua corte para participar de um ritual, que deveria ter lhes concedido juventude eterna. No final, ele foi o único que conseguiu... E um exército de mortos-vivos como um bônus.',
+    otherName: 'Rei dos Anões morto-vivo',
     cannotKill: 'Você não pode me matar, {hero}... eu sou... imortal...',
     arise: 'Levantem-se, escravos!',
     howDare: 'Como se atreve!',
@@ -96,6 +110,7 @@ export default {
   },
   Mimic: {
     name: 'mímico',
+    desc: 'Mímicos são criaturas mágicas que podem assumir a forma que quiserem. Nas masmorras, quase sempre escolhem a forma de um baú de tesouro, porque sabem como atrair um aventureiro.',
   },
   Monk: {
     name: 'monge anão',
@@ -109,7 +124,7 @@ export default {
   },
   Rat: {
     name: 'rato marsupial',
-    desc: 'Ratos marsupiais são habitantes agressivos, mas fracos de esgotos. Eles só podem ser perigosos em grandes números.',
+    desc: 'O rato marsupial é um habitante agressivo, mas fraco, dos esgotos. Ele só pode ser perigoso em grandes números.',
   },
   Scorpio: {
     name: 'escorpião',
@@ -120,7 +135,7 @@ export default {
   },
   Shaman: {
     name: 'gnoll xamã',
-    desc: 'Os gnolls mais inteligentes podem dominar magia Xamã. Gnolls Xamãs preferem uma batalha de feitiços para compensar a falta de coragem, não hesitando em usá-los sobre aqueles que questionam o seu status na tribo.',
+    desc: 'Os gnolls mais inteligentes podem dominar a magia xamânica. O gnoll xamã prefere feitiços de batalha para compensar a falta de força, não hesitando em usá-los contra quem questiona seu status na tribo.',
     lightning: 'O raio de {name} matou você...',
   },
   Shielded: {
@@ -130,7 +145,7 @@ export default {
   Skeleton: {
     name: 'esqueleto',
     defenseVerb: 'bloqueou',
-    desc: 'Esqueletos são compostos de ossos de cadáveres de aventureiros azarados e moradores da masmorra, animados por emanações de magia negra das profundezas abaixo. Depois de terem sido danificados o suficiente, eles se desintegram em uma explosão de ossos.',
+    desc: 'Esqueletos são compostos de ossos de cadáveres de aventureiros azarados e moradores da masmorra, animados por emanações de magia negra das profundezas abaixo. Depois de sofrerem dano suficiente, eles se desintegram em uma explosão de ossos.',
     explosion: 'Você foi morto por uma explosão de ossos...',
   },
   Spinner: {
@@ -148,20 +163,24 @@ export default {
   Swarm: {
     name: 'enxame de moscas',
     defenseVerb: 'evitou',
-    desc: 'O enxame mortal de moscas zune furiosamente. Cada ataque não mágico irá dividi-lo em dois menores, porém, igualmente perigosos enxames.',
+    desc: 'O mortal enxame de moscas zune furiosamente. Cada ataque não mágico irá dividi-lo em dois menores, porém igualmente perigosos.',
   },
   Tengu: {
     name: 'Tengu',
+    desc: 'Tengu são membros de um clã antigo de assassinos, que também é chamado de Tengu. Esses assassinos são conhecidos por uso extensivo de shuriken e armadilhas.',
+    otherName: 'lembrança de Tengu',
     freeAtLast: 'Finalmente livre...',
     gotcha: 'Peguei você, {hero}!',
   },
   Thief: {
     name: 'ladrão louco',
+    desc: 'Níveis mais profundos da masmorra sempre foram um esconderijo para todos os tipos de criminosos. Nem todos eles conseguiram manter uma mente clara durante os longos períodos longe de luz do dia. Há muito tempo, esses ladrões loucos e bandidos se esqueceram quem são e por que eles roubam.',
     stole: '{name} roubou {item} de você!',
     carries: '\n\n{name} é portador de _{item}_. Roubado obviamente...',
   },
   Warlock: {
     name: 'anão bruxo',
+    desc: 'Quando os interesses dos anões passaram da engenharia para as artes arcanas, os bruxos chegaram ao poder na cidade. Eles começaram com magia elementar, mas logo mudaram para demonologia e necromancia.',
     shadowBolt: 'Raio das sobras de {name} matou você...',
   },
   Wraith: {
@@ -171,6 +190,7 @@ export default {
   },
   Yog: {
     name: 'Yog-Dzewa',
+    otherName: 'eco de Yog-Dzewa',
     desc: 'Yog-Dzewa é um Deus Antigo, uma poderosa entidade do Reino do Caos. Um século atrás, os anões antigos quase venceram a guerra contra o seu exército de demônios, mas foram incapazes de matar o próprio deus. Em vez disso, eles então o aprisionaram nos salões abaixo sua cidade, acreditando ser fraco demais para subir outra vez.',
     hope: 'A esperança é uma ilusão...',
   },

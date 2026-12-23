@@ -24,6 +24,12 @@ export default {
     roar: 'O pergaminho emite um rugido desafiador que ecoa em todo o calabouço!',
     info: 'Ao ler em voz alta, este pergaminho irá desencadear um rugido desafiador que vai despertar todos os monstros e alertá-los para a localização do leitor.',
   },
+  ScrollOfEnchantment: {
+    glows: 'algo seu brilha no escuro: {item}',
+    name: 'pergaminho de encantamento',
+    title: 'Escolha um item para encantar',
+    info: 'Este pergaminho é capaz de imbuir uma arma ou uma armadura com um encantamento aleatório, concedendo-lhe um poder especial.',
+  },
   ScrollOfIdentify: {
     name: 'pergaminho de identificação',
     title: 'Escolha um item para identificar',
@@ -69,7 +75,7 @@ export default {
     teleported: 'Em um piscar de olhos, você foi teletransportado para outro lugar no andar.',
     noTeleport: 'A forte aura magia deste lugar impede seu teletransporte!',
     name: 'pergaminho de teletransportação',
-    info: 'O feitiço neste pergaminho transporta instantaneamente o leitor para um local aleatório no nível atual. Ele pode ser usado para escapar de uma situação perigosa, mas um leitor azarado pode acabar em um lugar ainda mais perigoso.',
+    info: 'O feitiço neste pergaminho transporta instantaneamente o leitor para um local aleatório no nível da masmorra. Ele pode ser usado para escapar de uma situação perigosa, mas um leitor azarado pode acabar em um lugar ainda mais perigoso.',
   },
   ScrollOfTerror: {
     name: 'pergaminho do terror',
@@ -82,9 +88,11 @@ export default {
     looksBetter: 'seu {item} certamente está melhor agora.',
     name: 'Pergaminho do Aprimoramento',
     title: 'Escolha um item para atualizar',
-    info: 'Este pergaminho irá atualizar um único item melhorando sua qualidade. Varinhas irão aumentar em poder em um número de cargas; Uma arma vai causar mais dano ou encontra sua marca com mais frequencia; Uma armadura irá desviar golpes adicionais; O efeito de um anel será intensificado. Armas e armaduras também exigirã menos força para sua utilização, e qualquer encantamento sobre o item será removida.',
+    info: 'Este pergaminho irá aprimorar um único item, melhorando sua qualidade. Uma varinha ganhará poder e número de cargas; uma arma causará mais dano ou acertará o alvo com mais frequência; uma armadura desviará golpes adicionais; o efeito de um anel será intensificado. Armas e armaduras também exigirão menos força para serem usadas, e qualquer maldição sobre o item será removida.',
   },
   ScrollOfWipeOut: {
     blinded: 'Você não pode ler um pergaminho enquanto estiver cego.',
+    name: 'pergaminho da aniquilação',
+    info: 'Leia este pergaminho para liberar a ira dos espíritos da masmorra, matando tudo no nível atual. Bem, quase tudo. Algumas das criaturas mais poderosas podem não ser afetadas.',
   },
 } satisfies Translation<typeof en, 'pt-BR'>;

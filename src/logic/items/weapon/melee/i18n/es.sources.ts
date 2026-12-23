@@ -5,7 +5,22 @@ import type { en } from './en';
 
 // 第三项是取用时去掉的后缀。own 是没照抄的原因。
 export default {
-  'MeleeWeapon.damage': { from: ['remixed', 'MeleeWeapon_Info2a'], reason: '只差引号和空白' },
+  'MeleeWeapon.intro.plain': {
+    own: '自译，未经母语者审校',
+  },
+  'MeleeWeapon.intro.upgraded': {
+    own: '自译，未经母语者审校',
+  },
+  'MeleeWeapon.intro.degraded': {
+    own: '自译，未经母语者审校',
+  },
+  'MeleeWeapon.intro.broken': {
+    own: '自译，未经母语者审校',
+  },
+  'MeleeWeapon.damage': {
+    from: ['remixed', 'MeleeWeapon_Info2a'],
+    reason: '只差引号和空白',
+  },
   'MeleeWeapon.typicalDamage': {
     from: ['remixed', 'MeleeWeapon_Info2b'],
     reason: '把 MeleeWeapon_Info2b 几段拼成整句',
@@ -13,6 +28,30 @@ export default {
   'MeleeWeapon.tooHeavy': {
     from: ['remixed', 'MeleeWeapon_Info2c'],
     reason: '把 MeleeWeapon_Info2c 几段拼成整句',
+  },
+  'MeleeWeapon.balance.fast': {
+    own: '自译，未经母语者审校',
+  },
+  'MeleeWeapon.balance.slow': {
+    own: '自译，未经母语者审校',
+  },
+  'MeleeWeapon.balance.accurate': {
+    own: '自译，未经母语者审校',
+  },
+  'MeleeWeapon.balance.inaccurate': {
+    own: '自译，未经母语者审校',
+  },
+  'MeleeWeapon.balance.fastAccurate': {
+    own: '自译，未经母语者审校',
+  },
+  'MeleeWeapon.balance.fastInaccurate': {
+    own: '自译，未经母语者审校',
+  },
+  'MeleeWeapon.balance.slowAccurate': {
+    own: '自译，未经母语者审校',
+  },
+  'MeleeWeapon.balance.slowInaccurate': {
+    own: '自译，未经母语者审校',
   },
   'MeleeWeapon.balancedSpeed': {
     from: ['remixed', 'MeleeWeapon_Info4a'],
@@ -23,12 +62,33 @@ export default {
     reason: '只差引号和空白',
   },
   'MeleeWeapon.enchanted': ['remixed', 'MeleeWeapon_Info5'],
+  'MeleeWeapon.encumbered': {
+    own: '自译，未经母语者审校',
+  },
   'MeleeWeapon.strong': {
     from: ['remixed', 'MeleeWeapon_Info6b'],
     reason: '把 MeleeWeapon_Info6b 几段拼成整句',
   },
+  'MeleeWeapon.held': {
+    own: '自译，未经母语者审校',
+  },
+  'MeleeWeapon.heldCursed': {
+    own: '自译，未经母语者审校',
+  },
+  'MeleeWeapon.lurking': {
+    own: '自译，未经母语者审校',
+  },
   'BattleAxe.name': ['shattered', 'items.weapon.melee.battleaxe.name'],
-  'BattleAxe.info': ['remixed', 'BattleAxe_Info'],
+  'BattleAxe.info': {
+    from: ['remixed', 'BattleAxe_Info'],
+    edits: [
+      [
+        'metal de este hacha de batalla añade fuerza considerable en',
+        'acero de esta hacha de combate añade una fuerza considerable a',
+      ],
+    ],
+    reason: '按术语对照表统一，顺带改错字和语法',
+  },
   'Dagger.name': ['shattered', 'items.weapon.melee.dagger.name'],
   'Dagger.info': ['remixed', 'Dagger_Info'],
   'Glaive.name': ['shattered', 'items.weapon.melee.glaive.name'],
@@ -36,19 +96,34 @@ export default {
   'Knuckles.name': ['remixed', 'Knuckles_Name'],
   'Knuckles.info': ['remixed', 'Knuckles_Info'],
   'Longsword.name': ['shattered', 'items.weapon.melee.longsword.name'],
-  'Longsword.info': { from: ['remixed', 'Longsword_Info'], reason: '只差引号和空白' },
+  'Longsword.info': {
+    from: ['remixed', 'Longsword_Info'],
+    reason: '只差引号和空白',
+  },
   'Mace.name': ['shattered', 'items.weapon.melee.mace.name'],
   'Mace.info': ['remixed', 'Mace_Info'],
   'Quarterstaff.name': ['shattered', 'items.weapon.melee.quarterstaff.name'],
   'Quarterstaff.info': ['shattered', 'items.weapon.melee.quarterstaff.desc'],
   'ShortSword.selectWeapon': ['remixed', 'ShortSword_Select'],
   'ShortSword.reforged': ['remixed', 'ShortSword_Reforged'],
-  'ShortSword.notBoomerang': ['remixed', 'ShortSword_NotBoomerang'],
+  'ShortSword.notBoomerang': {
+    from: ['remixed', 'ShortSword_NotBoomerang'],
+    edits: [['boomerang', 'búmeran']],
+    reason: '按术语对照表统一，顺带改错字和语法',
+  },
   'ShortSword.name': ['remixed', 'ShortSword_Name'],
   'ShortSword.info': ['remixed', 'ShortSword_Info'],
   'Spear.name': ['shattered', 'items.weapon.melee.spear.name'],
   'Spear.info': ['shattered', 'items.weapon.melee.spear.desc'],
   'Sword.name': ['shattered', 'items.weapon.melee.sword.name'],
+  'Sword.info': {
+    from: ['remixed', 'Sword_Info'],
+    edits: [],
+    reason: '只整理了引号和首尾空格',
+  },
   'WarHammer.name': ['shattered', 'items.weapon.melee.warhammer.name'],
-  'WarHammer.info': { from: ['remixed', 'WarHammer_Info'], reason: '只差引号和空白' },
+  'WarHammer.info': {
+    from: ['remixed', 'WarHammer_Info'],
+    reason: '只差引号和空白',
+  },
 } satisfies TranslationSources<typeof en>;

@@ -2128,10 +2128,14 @@
       "en": "phantom fish",
       "category": "物品",
       "tr": {
-        "zh-Hans": ["幻影鱼"]
+        "zh-Hans": ["幻影鱼"],
+        "es": ["pez fantasma"],
+        "pt-BR": ["peixe fantasma"]
       },
       "from": {
-        "zh-Hans": "自译"
+        "zh-Hans": "自译",
+        "es": "自译",
+        "pt-BR": "自译"
       }
     },
     {
@@ -3249,10 +3253,14 @@
       "en": "Scroll of Wipe Out",
       "category": "物品",
       "tr": {
-        "zh-Hans": ["灭绝卷轴"]
+        "zh-Hans": ["灭绝卷轴"],
+        "es": ["pergamino de aniquilación"],
+        "pt-BR": ["pergaminho da aniquilação"]
       },
       "from": {
-        "zh-Hans": "自译"
+        "zh-Hans": "自译",
+        "es": "自译",
+        "pt-BR": "自译"
       },
       "replaces": {
         "zh-Hans": ["遗忘卷轴"]
@@ -4436,7 +4444,9 @@
         "ja": ["ゴーレム"],
         "ko": ["골렘"],
         "ru": ["голем"],
-        "de": ["Golem"]
+        "de": ["Golem"],
+        "es": ["golem"],
+        "pt-BR": ["golem"]
       },
       "from": {
         "zh-Hans": "shattered:actors.mobs.golem.name",
@@ -4444,7 +4454,9 @@
         "ja": "shattered:actors.mobs.golem.name",
         "ko": "shattered:actors.mobs.golem.name",
         "ru": "shattered:actors.mobs.golem.name",
-        "de": "shattered:actors.mobs.golem.name"
+        "de": "shattered:actors.mobs.golem.name",
+        "es": "自译",
+        "pt-BR": "自译"
       }
     },
     {

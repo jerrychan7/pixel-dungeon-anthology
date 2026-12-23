@@ -25,5 +25,6 @@ export default {
     crippled: 'lisiado',
     bleeding: 'sangrando',
     dizzy: 'mareado',
+    invisible: 'invisible',
   },
 } satisfies Translation<typeof en, 'es'>;

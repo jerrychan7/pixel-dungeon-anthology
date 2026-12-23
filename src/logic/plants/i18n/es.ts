@@ -15,7 +15,7 @@ export default {
   },
   Earthroot: {
     name: 'Raizterránea',
-    desc: 'Cuando una criatura toca una Tierraíz, sus raíces le otorgan una armadura orgánica.',
+    desc: 'Cuando una criatura toca una Raizterránea, sus raíces crean una especie de armadura natural a su alrededor.',
   },
   EarthrootArmor: {
     name: 'armadura vegetal',
@@ -30,7 +30,7 @@ export default {
   },
   Icecap: {
     name: 'Hongohielo',
-    desc: 'Al tocar una Heladora, esta suelta un polen, el cual congela todo a su alrededor.',
+    desc: 'Al tocar un Hongohielo, este suelta un polen, el cual congela todo a su alrededor.',
   },
   Rotberry: {
     name: 'Putrebaya',
@@ -43,7 +43,7 @@ export default {
   },
   Sungrass: {
     name: 'Hierbasol',
-    desc: 'El Curasol es conocido por las propiedades curativas de su savia.',
+    desc: 'La Hierbasol es conocida por las propiedades curativas de su savia.',
   },
   SungrassHealth: {
     name: 'curación vegetal',

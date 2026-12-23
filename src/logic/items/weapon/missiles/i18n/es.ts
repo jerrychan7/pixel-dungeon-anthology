@@ -12,9 +12,11 @@ export default {
   },
   CurareDart: {
     name: 'dardo paralizante',
+    info: 'Estos pequeños y malvados dardos no hacen mucho daño, pero pueden paralizar al objetivo dejándolo indefenso y sin movimiento por algún tiempo.',
   },
   Dart: {
     name: 'dardo',
+    info: 'Estas sencillas púas de metal están contrapesadas para volar rectas y clavarse en su presa con un golpe de muñeca.',
   },
   IncendiaryDart: {
     name: 'dardo incendiario',
@@ -22,6 +24,7 @@ export default {
   },
   Javelin: {
     name: 'jabalina',
+    info: 'Esta arma metálica está diseñada para mantener la punta por delante mientras viaja por el aire.',
   },
   MissileWeapon: {
     title: 'arma a distancia',
@@ -29,10 +32,17 @@ export default {
     no: 'No, he cambiado de opinión',
     sure: '¿De verdad quieres equiparla como arma cuerpo a cuerpo?',
     average: '\n\nEl daño promedio de esta arma es de {damage} puntos por golpe. ',
+    encumbered:
+      'Como no tienes la fuerza necesaria, tu precisión y tu velocidad de ataque disminuyen con este objeto: {name}.',
     strong: 'Gracias a tu gran fuerza, tu daño de ataque con {name} ha aumentado.',
     held: '\n\nSostienes la {name} preparada.',
   },
+  Shuriken: {
+    name: 'shuriken',
+    info: 'Estas piezas de metal con forma de estrella y afiladas como cuchillas hacen un daño significativo al golpear a un enemigo. Pueden lanzarse a mucha velocidad.',
+  },
   Tamahawk: {
     name: 'hacha arrojadiza',
+    info: 'Esta hacha arrojadiza no es demasiado pesada, pero aun así requiere bastante fuerza para ser usada efectivamente.',
   },
 } satisfies Translation<typeof en, 'es'>;

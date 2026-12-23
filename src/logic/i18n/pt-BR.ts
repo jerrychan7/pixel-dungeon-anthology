@@ -10,10 +10,14 @@ export default {
     newSuper: 'Nova super medalha: {badge}',
     new: 'Nova medalha: {badge}',
   },
+  GameQueries: {
+    itemGone: 'O item sumiu',
+  },
   Journal: {
     wellOfHealth: 'poço de saúde',
     wellOfAwareness: 'poço de consciência',
     wellOfTransmutation: 'Bem de transmutação',
+    sacrificialFire: 'Câmara de sacrifício',
     alchemy: 'Caldeirão de alquimia',
     garden: 'jardim',
     statue: 'estátua animada',
@@ -23,6 +27,8 @@ export default {
     imp: 'imp ambicioso',
   },
   LevelChange: {
+    welcome: 'Bem-vindo ao nível {depth} de Pixel Dungeon!',
+    welcomeBack: 'Bem-vindo de volta ao nível {depth} de Pixel Dungeon!',
     nightMode: 'Seja cauteloso, pois o calabouço é ainda mais perigoso à noite!',
     chasm: 'Seus passos ecoam pela masmorra.',
     water: 'Você ouve o respingos de água ao seu redor.',

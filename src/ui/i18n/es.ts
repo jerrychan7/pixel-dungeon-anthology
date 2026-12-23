@@ -30,4 +30,46 @@ export default {
     reforge: 'REFORJAR',
     plant: 'PLANTAR',
   },
+  About: {
+    sourceCode: 'Código fuente de esta edición',
+    licenses: 'Licencias',
+  },
+  Language: {
+    loadFailed: 'No se ha podido cargar {name}. Se muestra en inglés.',
+    retry: 'Reintentar',
+    retrying: 'Reintentando…',
+    stillFailed: 'Sigue sin poder cargarse {name}. Comprueba tu conexión.',
+    refresh: 'El juego se ha actualizado. Recarga la página.',
+    close: 'Cerrar',
+  },
+  App: {
+    pageTitle: 'Pixel Dungeon Anthology: Edición web',
+    readingSaves: 'Leyendo partidas guardadas...',
+    loadingImages: 'Cargando imágenes',
+    imageProgress: 'Progreso de carga de imágenes',
+    retry: 'Reintentar',
+    slow: 'Está tardando mucho. Puedes seguir esperando o recargar la página.',
+    saveFailed:
+      'No se ha podido guardar la partida. Si cierras la página ahora, perderás el progreso.',
+  },
+  Failure: {
+    openSavesDetail: 'El navegador no ha podido abrir la base de datos de partidas guardadas.',
+    saveSlowDetail: 'Guardar la partida está tardando demasiado.',
+    seeConsole: 'Los detalles están en la consola del navegador.',
+    startFailed: 'El juego no ha podido iniciarse. Recarga la página.',
+    unsupported: 'Este navegador no puede ejecutar el juego.',
+    unsupportedDetail:
+      'Al navegador le faltan funciones necesarias para guardar (navigator.locks e IndexedDB). Ocurre cuando el navegador es demasiado antiguo o cuando el juego se abre desde una dirección http de una red local: usa https o localhost.',
+    readSaves: 'No se han podido leer las partidas guardadas.',
+    openElsewhere: 'El juego ya está abierto en otra pestaña. Cierra esa y pulsa Reintentar.',
+    images: 'No se han podido cargar las imágenes.',
+    imagesDetail: 'Imágenes que no se han podido cargar: {count} ({names}).',
+    crashed: 'Algo ha fallado en el juego. Recarga la página.',
+    screen: 'Algo ha fallado en la pantalla. Recarga la página.',
+    screenStart: 'No se ha podido iniciar la pantalla.',
+    webgl2:
+      'Este navegador no puede abrir WebGL2, así que no se puede dibujar la mazmorra. Usa un navegador más reciente o activa la aceleración por hardware en los ajustes del navegador.',
+    endRun: 'Algo ha fallado al terminar la partida. Recarga la página.',
+    listSeparator: ', ',
+  },
 } satisfies Translation<typeof en, 'es'>;

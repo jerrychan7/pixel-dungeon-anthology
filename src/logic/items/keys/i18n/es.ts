@@ -11,9 +11,9 @@ export default {
     info: 'Las muescas en esta llave dorada son pequeñas y complejas. ¿Podría abrir algún tipo de cofre?',
   },
   IronKey: {
-    fromDepth: 'llave de hierro de la profundidad {depth}',
+    fromDepth: 'llave de acero de la profundidad {depth}',
     name: 'llave de acero',
-    info: 'Las muescas en esta antigua llave de hierro están bien gastadas; Su cordón de cuero está maltratado por la edad. ¿Qué puerta podría abrir?',
+    info: 'Las muescas en esta antigua llave de acero están bien gastadas; su cordón de cuero está maltratado por la edad. ¿Qué puerta podría abrir?',
   },
   SkeletonKey: {
     name: 'llave maestra',

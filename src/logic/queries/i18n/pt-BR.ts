@@ -6,8 +6,11 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   describeCell: {
+    crystalChest: 'Baú de cristal',
+    inside: 'Você consegue ver {item} lá dentro, mas para abrir o baú é preciso uma chave dourada.',
     unknown: 'Você não sabe o que há ali.',
     nothing: 'Não há nada aqui!',
+    sale: 'À VENDA: {item} - {price} de ouro',
     chest: 'Baú',
     lockedChest: 'Baú trancado',
     tomb: 'Tumba',
@@ -17,6 +20,11 @@ export default {
       'Esta tumba antiga pode conter algo útil, mas seu dono certamente irá se opor à sua perturbação.',
     remains:
       'Isto é tudo o que resta de algum de seus predecessores. Talvez valha a pena verificar se há algo de valor.',
+    needKey:
+      'Você não saberá o que há dentro até abri-lo! Mas, para abrir, é preciso uma chave dourada.',
+    mobStatus: '{status}.',
   },
-  heroSheet: { title: 'Nível {level} {className}' },
+  heroSheet: {
+    title: 'Nível {level} {className}',
+  },
 } satisfies Translation<typeof en, 'pt-BR'>;

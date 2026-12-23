@@ -21,17 +21,42 @@ export default {
   'Badge.allScrollsIdentified': ['remixed', 'Badges_AllScrolls'],
   'Badge.allRingsIdentified': ['remixed', 'Badges_AllRings'],
   'Badge.allWandsIdentified': ['remixed', 'Badges_AllWands'],
-  'Badge.allItemsIdentified': ['remixed', 'Badges_AllItems'],
+  'Badge.allItemsIdentified': {
+    from: ['remixed', 'Badges_AllItems'],
+    edits: [['anillos y varitas identificadas', 'pergaminos, anillos y varitas identificados']],
+    reason: '按术语对照表统一，顺带改错字和语法',
+  },
   'Badge.allBagsBought': ['remixed', 'Badges_AllBags'],
   'Badge.deathFromFire': ['remixed', 'Badges_DeathFire'],
   'Badge.deathFromPoison': ['remixed', 'Badges_DeathPoison'],
   'Badge.deathFromGas': ['remixed', 'Badges_DeathGas'],
   'Badge.deathFromHunger': ['remixed', 'Badges_DeathHunger'],
+  'Badge.deathFromGlyph': {
+    own: '自译，未经母语者审校',
+  },
   'Badge.deathFromFalling': ['remixed', 'Badges_DeathFalling'],
   'Badge.yasd': {
     from: ['remixed', 'Badges_Yasd'],
     edits: [['amp;', '']],
     reason: '取自 remixed 的 Badges_Yasd，仓库里的 & 写成实体，这里还原',
+  },
+  'Badge.bossSlain1': {
+    own: '自译，未经母语者审校',
+  },
+  'Badge.bossSlain2': {
+    own: '自译，未经母语者审校',
+  },
+  'Badge.bossSlain3': {
+    own: '自译，未经母语者审校',
+  },
+  'Badge.bossSlain4': {
+    own: '自译，未经母语者审校',
+  },
+  'Badge.bossSlain1AllClasses': {
+    own: '自译，未经母语者审校',
+  },
+  'Badge.bossSlain3AllSubclasses': {
+    own: '自译，未经母语者审校',
   },
   'Badge.ringOfHaggler': ['remixed', 'Badges_RingHaggler'],
   'Badge.ringOfThorns': ['remixed', 'Badges_RingThorns'],
@@ -49,6 +74,9 @@ export default {
   'Badge.itemLevel4': ['remixed', 'Badges_ItemLvl4'],
   'Badge.rare': ['remixed', 'Badges_RareAll'],
   'Badge.victory': ['remixed', 'Badges_Victory'],
+  'Badge.victoryAllClasses': {
+    own: '自译，未经母语者审校',
+  },
   'Badge.masteryCombo': ['remixed', 'Badges_MasteryCombo'],
   'Badge.potionsCooked1': ['remixed', 'Badges_PotionsCooked1'],
   'Badge.potionsCooked2': ['remixed', 'Badges_PotionsCooked2'],
@@ -57,6 +85,9 @@ export default {
   'Badge.noMonstersSlain': ['remixed', 'Badges_NoMonsterSlain'],
   'Badge.grimWeapon': ['remixed', 'Badges_GrimWepon'],
   'Badge.piranhas': ['remixed', 'Badges_Piranhas'],
+  'Badge.nightHunter': {
+    own: '自译，未经母语者审校',
+  },
   'Badge.gamesPlayed1': ['remixed', 'Badges_GamesPlayed1'],
   'Badge.gamesPlayed2': ['remixed', 'Badges_GamesPlayed2'],
   'Badge.gamesPlayed3': ['remixed', 'Badges_GamesPlayed3'],
@@ -73,8 +104,15 @@ export default {
   'Challenges.noScrolls': ['shattered', 'challenges.no_scrolls'],
   'ResultDescriptions.mob': ['remixed', 'ResultDescriptions_Mob'],
   'ResultDescriptions.boss': ['remixed', 'ResultDescriptions_Boss'],
-  'ResultDescriptions.wand': ['remixed', 'ResultDescriptions_Wand'],
+  'ResultDescriptions.wand': {
+    from: ['remixed', 'ResultDescriptions_Wand'],
+    edits: [['pot tu propio %1$s en el nivel %2$d', 'por tu propia {wand} en el nivel {depth}']],
+    reason: '按术语对照表统一，顺带改错字和语法',
+  },
   'ResultDescriptions.glyph': ['remixed', 'ResultDescriptions_Boss'],
+  'ResultDescriptions.bomb': {
+    own: '自译，未经母语者审校',
+  },
   'ResultDescriptions.trap': ['remixed', 'ResultDescriptions_Trap'],
   'ResultDescriptions.burning': ['remixed', 'ResultDescriptions_Burning'],
   'ResultDescriptions.hunger': ['remixed', 'ResultDescriptions_Hunger'],
@@ -84,7 +122,26 @@ export default {
   'ResultDescriptions.ooze': ['remixed', 'ResultDescriptions_Ooze'],
   'ResultDescriptions.fall': ['remixed', 'ResultDescriptions_Fall'],
   'ResultDescriptions.win': ['shattered', 'rankings$record.won'],
+  'ResultDescriptions.viscosity': {
+    own: '自译，未经母语者审校',
+  },
+  'WndStory.sewers': ['remixed', 'WndStory_Sewers'],
   'WndStory.prison': ['remixed', 'WndStory_Prision'],
+  'WndStory.caves': {
+    from: ['remixed', 'WndStory_Caves'],
+    edits: [['gnolls y algunos animales', 'gnolls y animales']],
+    reason: '按术语表、上下文和原版意思改过',
+  },
+  'WndStory.metropolis': {
+    from: ['remixed', 'WndStory_Metropolis'],
+    edits: [
+      [
+        'en una ocasión una de las ciudades-estado mas grandes',
+        'en otro tiempo la mayor de las ciudades-estado enanas',
+      ],
+    ],
+    reason: '按术语表、上下文和原版意思改过',
+  },
   'WndStory.halls': ['remixed', 'WndStory_Halls'],
   'IntroScene.text': {
     from: ['remixed', 'IntroScene_Txt'],

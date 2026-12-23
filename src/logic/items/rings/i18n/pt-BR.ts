@@ -9,11 +9,17 @@ export default {
   Ring: {
     identify:
       'agora você está bastante familiarizado com seu {item} e pode identificá-lo como {result}.',
+    unequipTitle: 'Tirar um anel',
+    unequipMessage: 'Você só pode usar dois anéis por vez. Desequipe um dos seus anéis.',
     known: 'Isto é um {item}',
     tightens: 'Seu {item} aperta em torno de seu dedo dolorosamente.',
+    broken: '{item} (se quebrou)',
     unknownName: 'anel de {gem}',
     unknownInfo:
       'Esta tira de metal é adornada com uma grande jóia de {gem} que brilha na escuridão. Quem sabe o efeito que tem quando usado?',
+    onFinger: '{desc}\n\nVocê está com este anel no dedo: {name}.',
+    onFingerCursed:
+      '{desc}\n\nVocê está com este anel no dedo: {name}. Ele está amaldiçoado e você não consegue tirá-lo.',
     lurking: '{desc}\n\nVocê pode sentir a magia maléfica escondida dentro do {name}.',
     gems: {
       diamond: 'diamante',
@@ -36,7 +42,7 @@ export default {
   },
   RingOfDetection: {
     name: 'Anel de Detecção',
-    info: 'Usar este anel permitirá que o usuário note segredos escondidos -armadilhas e portas secretas- sem perder tempo para pesquisar. Anéis de detecção degradados são maçantes para seus sentidos, tornando-o mais difícil de encontrar segredos mesmo quando busca ativamente por eles.',
+    info: 'Usar um Anel de Detecção permite notar segredos escondidos - armadilhas e portas secretas - sem perder tempo procurando. Anéis de detecção degradados embotam seus sentidos, tornando mais difícil encontrar segredos mesmo quando você os procura ativamente.',
   },
   RingOfElements: {
     name: 'anel dos elementos',
@@ -64,15 +70,15 @@ export default {
   },
   RingOfPower: {
     name: 'Anel do Poder',
-    info: 'Suas varinhas se tornarão mais poderosas no campo de energia que irradia a partir deste anel. Anéis de Poder degradados, enfraquecem suas varinhas.',
+    info: 'Suas varinhas se tornarão mais poderosas no campo de energia que irradia deste Anel do Poder. Anéis de poder degradados enfraquecem suas varinhas.',
   },
   RingOfSatiety: {
     name: 'Anel de Saciedade',
-    info: 'Ao usar este anel, você pode ficar sem comida por mais tempo. Anéis de Saciedade degradados terão o efeito oposto.',
+    info: 'Ao usar um Anel de Saciedade, você pode ficar sem comida por mais tempo. Anéis de saciedade degradados terão o efeito oposto.',
   },
   RingOfShadows: {
     name: 'Anel das Sombras',
-    info: 'Inimigos serão menos propensos a notar você se você usar este anel. Anéis das Sobras degradados irão alertar os inimigos que poderiam não ter notado sua presença.',
+    info: 'Os inimigos terão menos chance de notar você se usar um Anel das Sombras. Anéis das sombras degradados alertarão inimigos que poderiam não ter notado sua presença.',
   },
   RingOfThorns: {
     name: 'Anel de Espinhos',

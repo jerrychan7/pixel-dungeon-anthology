@@ -22,14 +22,22 @@ export default {
     allScrollsIdentified: 'Todos los pergaminos identificados',
     allRingsIdentified: 'Todos los anillos identificados',
     allWandsIdentified: 'Todas las varitas identificadas',
-    allItemsIdentified: 'Todas las pociones, anillos y varitas identificadas',
+    allItemsIdentified: 'Todas las pociones, pergaminos, anillos y varitas identificados',
     allBagsBought: 'Todas las bolsas compradas',
     deathFromFire: 'Muerte por fuego',
     deathFromPoison: 'Muerte por veneno',
     deathFromGas: 'Muerte por gas tóxico',
     deathFromHunger: 'Muerte por hambre',
+    deathFromGlyph: 'Muerte por un glifo',
     deathFromFalling: 'Muerte por caída',
     yasd: 'Muerte por el fuego, veneno, gas tóxico & hambre',
+    bossSlain1: '1.er jefe derrotado',
+    bossSlain2: '2.º jefe derrotado',
+    bossSlain3: '3.er jefe derrotado',
+    bossSlain4: '4.º jefe derrotado',
+    bossSlain1AllClasses: '1.er jefe derrotado por Guerrero, Mago, Pícaro y Cazadora',
+    bossSlain3AllSubclasses:
+      '3.er jefe derrotado por Gladiador, Frenético, Brujo, Mago de Batalla, Acróbata, Asesino, Francotiradora y Guardabosques',
     ringOfHaggler: 'Anillo del Regateador obtenido',
     ringOfThorns: 'Anillo de Espinas obtenido',
     strengthAttained1: '13 puntos de Fuerza obtenidos',
@@ -46,6 +54,7 @@ export default {
     itemLevel4: 'Objeto de nivel 12 conseguido',
     rare: 'Todos los monstruos raros derrotados',
     victory: 'Amuleto de Yendor conseguido',
+    victoryAllClasses: 'Amuleto de Yendor conseguido por Guerrero, Mago, Pícaro y Cazadora',
     masteryCombo: 'Combo de 7 golpes',
     potionsCooked1: '3 pociones cocinadas',
     potionsCooked2: '6 pociones cocinadas',
@@ -54,6 +63,7 @@ export default {
     noMonstersSlain: 'Nivel completado sin matar a ningún monstruo',
     grimWeapon: 'Monstruo asesinado con un arma macabra.',
     piranhas: '6 pirañas asesinadas',
+    nightHunter: '15 monstruos asesinados de noche',
     gamesPlayed1: '10 partidas jugadas',
     gamesPlayed2: '100 partidas jugadas',
     gamesPlayed3: '500 partidas jugadas',
@@ -74,8 +84,9 @@ export default {
   ResultDescriptions: {
     mob: 'Asesinado por {mob} en el nivel {depth}',
     boss: 'Asesinado por el {boss} en el nivel {depth}',
-    wand: 'Asesinado pot tu propio {wand} en el nivel {depth}',
+    wand: 'Asesinado por tu propia {wand} en el nivel {depth}',
     glyph: 'Asesinado por el {glyph} en el nivel {depth}',
+    bomb: 'Muerto por la explosión de una bomba en el nivel {depth}',
     trap: 'Asesinado por una descarga de {trap} en el nivel {depth}',
     burning: 'Quemado hasta la muerte en el nivel {depth}',
     hunger: 'Muerto de hambre en el nivel {depth}',
@@ -85,10 +96,17 @@ export default {
     ooze: 'Asesinado por el cieno caústico en el nivel {depth}',
     fall: 'Muerto al caer en el nivel {depth}',
     win: 'Obtenido el Amuleto de Yendor',
+    viscosity: 'glifo de viscosidad',
   },
   WndStory: {
+    sewers:
+      'La mazmorra descansa justo bajo la ciudad, y sus niveles superiores constituyen el alcantarillado de la misma. Al ser teóricamente parte de la ciudad, estos niveles no son muy peligrosos. Nadie diría que son un sitio seguro, pero al menos no encontrarás magia maligna por aquí.',
     prison:
       'Hace muchos años se construyó una prisión subterránea aquí, para los criminales más peligrosos. Entonces parecía una buena idea, porque era bastante difícil escapar de ahí. Pero pronto, unos vapores oscuros empezaron ha ascender de las profundidades, enloqueciendo a guardias y prisioneros. Al final la prisión fue abandonada, pero algunos convictos quedaron atrapados aquí.',
+    caves:
+      'Las cuevas que se extienden bajo la prisión abandonada están escasamente pobladas. Están demasiado profundas para ser explotadas por la ciudad, y tienen muy pocos minerales para interesarle a los enanos. En el pasado había un puesto comercial en algún lugar de esta ruta entre ambos pueblos, pero ha sucumbido desde el declive de la metrópolis de los enanos. Ahora, solo los omnipresentes gnolls y animales subterráneos viven por aquí.',
+    metropolis:
+      'La metrópolis de los enanos fue en otro tiempo la mayor de las ciudades-estado enanas. En su apogeo, el ejército mecanizado de los enanos logró repeler la invasión del viejo dios y su ejército demoníaco. Pero se dice que los guerreros que han regresado han traído consigo semillas de corrupción, y que esa victoria fue el inicio del fin para este reino subterráneo.',
     halls:
       'En el pasado estos niveles fueron la periferia de la Metrópolis. Después de la victoria en la guerra contra el viejo dios, los enanos estaban demasiado debilitados para librarse de los demonios que quedaron. Poco a poco los demonios han ganado presencia en este lugar, y ahora se le conoce como Pasillos Demoníacos.\n\nMuy pocos aventureros han descendido tan lejos...',
   },

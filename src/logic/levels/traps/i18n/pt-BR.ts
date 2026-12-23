@@ -5,9 +5,11 @@ import type { en } from './en';
 import type { Translation } from '@shared/i18n';
 
 export default {
-  AlarmTrap: { trigger: 'A armadilha emite um som perfurante que ecoa por toda a masmorra!' },
+  AlarmTrap: {
+    trigger: 'A armadilha emite um som perfurante que ecoa por toda a masmorra!',
+  },
   LightningTrap: {
     name: 'Armadilha de raios',
-    onDeath: 'Você foi morto por uma descarga de armadilha de raio...',
+    onDeath: 'Você foi morto por uma descarga de armadilha de raios...',
   },
 } satisfies Translation<typeof en, 'pt-BR'>;

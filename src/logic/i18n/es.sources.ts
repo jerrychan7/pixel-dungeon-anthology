@@ -8,16 +8,34 @@ export default {
   'Badges.endorsed': ['shattered', 'badges.endorsed'],
   'Badges.newSuper': ['remixed', 'Badges_Info2'],
   'Badges.new': ['remixed', 'Badges_Info3'],
-  'Journal.wellOfHealth': ['shattered', 'journal.notes$landmark.well_of_health'],
+  'GameQueries.itemGone': {
+    own: '自译，未经母语者审校',
+  },
+  'Journal.wellOfHealth': {
+    from: ['shattered', 'journal.notes$landmark.well_of_health'],
+    edits: [['vitalidad', 'vida']],
+    reason: '按术语对照表统一，顺带改错字和语法',
+  },
   'Journal.wellOfAwareness': ['shattered', 'journal.notes$landmark.well_of_awareness'],
   'Journal.wellOfTransmutation': ['remixed', 'Journal_WellTransmut'],
-  'Journal.alchemy': { own: '按译名表（remixed:Journal_Alchemy）' },
+  'Journal.sacrificialFire': {
+    own: '自译，未经母语者审校',
+  },
+  'Journal.alchemy': {
+    own: '按译名表（remixed:Journal_Alchemy）',
+  },
   'Journal.garden': ['shattered', 'journal.notes$landmark.garden'],
   'Journal.statue': ['shattered', 'actors.mobs.statue.name'],
   'Journal.ghost': ['shattered', 'actors.mobs.npcs.ghost.name'],
   'Journal.wandmaker': ['shattered', 'actors.mobs.npcs.wandmaker.name'],
   'Journal.troll': ['shattered', 'actors.mobs.npcs.blacksmith.name'],
   'Journal.imp': ['shattered', 'actors.mobs.npcs.imp.name'],
+  'LevelChange.welcome': {
+    own: '自译，未经母语者审校',
+  },
+  'LevelChange.welcomeBack': {
+    own: '自译，未经母语者审校',
+  },
   'LevelChange.nightMode': ['remixed', 'GameScene_NightMode'],
   'LevelChange.chasm': ['shattered', 'levels.level$feeling.chasm_desc'],
   'LevelChange.water': ['remixed', 'GameScene_Water'],

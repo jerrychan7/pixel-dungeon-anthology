@@ -7,6 +7,11 @@ import type { Translation } from '@shared/i18n';
 export default {
   AboutScene: {
     title: 'Acerca de',
+    text: 'Código y gráficos: Watabou\nMúsica: Cube_Code\n\nEste juego está inspirado en Brogue, de Brian Walker. Pruébalo en Windows, Mac OS o Linux: ¡es genial! ;)\n\nVisita la web oficial para más información:',
+    edition:
+      'Esta edición es una reescritura desde cero de Pixel Dungeon en TypeScript, publicada bajo GPLv3.',
+    translations:
+      'Las traducciones proceden de Shattered Pixel Dungeon, Easier Sprouted PD y Remixed Dungeon, con cambios y añadidos.',
   },
   AmuletScene: {
     amulet: 'amuleto de yendor',
@@ -16,6 +21,7 @@ export default {
   },
   BadgesScene: {
     title: 'Tus Medallas',
+    locked: 'Medalla bloqueada',
   },
   ExitButton: {
     back: 'Atrás',
@@ -35,23 +41,32 @@ export default {
     noGames: 'No se han jugado partidas todavía.',
     total: 'Partidas Jugadas:',
     noInfo: 'No hay información adicional.',
+    unreadable: 'No se ha podido leer la clasificación.',
   },
   StartScene: {
+    selectHero: 'Elige tu héroe',
     challenges: 'Desafíos',
+    unlock: 'Para desbloquear esta clase, derrota al 3.er jefe con cualquier otra clase',
     load: 'Cargar partida',
     newGame: 'Nueva Partida',
     erase: 'Borrar partida actual',
+    depthLevel: 'Profundidad: {depth}, nivel: {level}',
     really: '¿De verdad quieres empezar una nueva partida?',
     warning: 'Tu progreso actual será borrado.',
     yes: 'Si, empezar una nueva partida.',
     no: 'No, volver al menú principal.',
     winTheGame: 'Para desbloquear los "Desafíos" gana una partida con cualquier personaje.',
+    damagedSave:
+      'No se puede leer la partida guardada de esta clase. Se conservará una copia cuando empieces una partida nueva.',
   },
   SurfaceScene: {
+    pet: 'Mascota',
     gameOver: 'Fin del Juego',
   },
   TitleScene: {
+    name: 'Pixel Dungeon',
     play: 'Jugar',
+    rankings: 'Clasificación',
     badges: 'Medallas',
     about: 'Acerca de',
     settings: 'Opciones',

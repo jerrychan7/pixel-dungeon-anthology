@@ -5,8 +5,14 @@ import type { en } from './en';
 
 // own 是没照抄的原因。
 export default {
+  'Char.name': {
+    own: '自译，未经母语者审校',
+  },
   'Char.youMissed': ['remixed', 'Char_YouMissed'],
   'Char.smbMissed': ['remixed', 'Char_SmbMissed'],
+  'Char.outOfParalysis': {
+    own: '自译，未经母语者审校',
+  },
   'Char.hit': ['remixed', 'Char_Hit_0'],
   'Char.kill': ['shattered', 'actors.char.kill'],
   'Char.defeat': ['remixed', 'Char_Defeat_0'],

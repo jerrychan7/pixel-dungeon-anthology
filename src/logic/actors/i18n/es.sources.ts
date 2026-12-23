@@ -24,4 +24,7 @@ export default {
   'Char.crippled': ['shattered', 'actors.buffs.cripple.name'],
   'Char.bleeding': ['shattered', 'actors.buffs.bleeding.name'],
   'Char.dizzy': ['remixed', 'Char_StaDizzy'],
+  'Char.invisible': {
+    own: '自译，未经母语者审校',
+  },
 } satisfies TranslationSources<typeof en>;

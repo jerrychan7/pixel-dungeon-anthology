@@ -7,13 +7,36 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   MeleeWeapon: {
+    intro: {
+      plain: 'Arma corpo a corpo de categoria {tier}: {name}. ',
+      upgraded: 'Arma corpo a corpo aprimorada de categoria {tier}: {name}. ',
+      degraded: 'Arma corpo a corpo degradada de categoria {tier}: {name}. ',
+      broken: 'Arma corpo a corpo quebrada de categoria {tier}: {name}. ',
+    },
     damage: 'O dano médio é de {damage} pontos por acerto. ',
     typicalDamage:
       'O dano médio normal é de {damage} pontos por acerto e, geralmente, requer {str} pontos de força. ',
     tooHeavy: 'Provavelmente, esta arma é muito pesada para você. ',
+    balance: {
+      fast: 'É uma arma bastante rápida. ',
+      slow: 'É uma arma bastante lenta. ',
+      accurate: 'É uma arma bastante precisa. ',
+      inaccurate: 'É uma arma bastante imprecisa. ',
+      fastAccurate: 'É uma arma bastante rápida e precisa. ',
+      fastInaccurate: 'É uma arma bastante rápida, mas imprecisa. ',
+      slowAccurate: 'É uma arma bastante lenta, mas precisa. ',
+      slowInaccurate: 'É uma arma bastante lenta e imprecisa. ',
+    },
     balancedSpeed: 'Foi balanceada para deixa-la mais rápida. ',
     balancedAccuracy: 'Foi balanceada para deixa-la mais precisa. ',
     enchanted: 'Está Encantada',
+    encumbered:
+      '\n\nPor falta de força, sua precisão e sua velocidade de ataque diminuem com este item: {name}.',
+    strong: '\n\nGraças à sua força excedente, seu dano de ataque aumenta com este item: {name}.',
+    held: '\n\nVocê está empunhando: {name}.',
+    heldCursed:
+      '\n\nVocê está empunhando: {name}. Como há uma maldição nesta arma, você não consegue soltá-la.',
+    lurking: '\n\nVocê sente uma magia malévola à espreita neste item: {name}.',
   },
   BattleAxe: {
     name: 'machado de batalha',
@@ -48,7 +71,7 @@ export default {
     reforged: 'você refez a espada curta para melhorar seu {item}',
     notBoomerang: 'você não pode atualizar um bumerangue dessa forma',
     name: 'Espada Curta',
-    info: 'Na verdade, é bastante curta, apenas alguns centímetros mais longo do que um punhal.',
+    info: 'Na verdade, é bastante curta, apenas alguns centímetros mais longa do que uma adaga.',
   },
   Spear: {
     name: 'lança',
@@ -56,6 +79,7 @@ export default {
   },
   Sword: {
     name: 'espada',
+    info: 'A lâmina de aço, afiada como uma navalha, brilha de forma tranquilizadora.',
   },
   WarHammer: {
     name: 'martelo de guerra',

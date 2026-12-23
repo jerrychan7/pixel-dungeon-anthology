@@ -5,34 +5,16 @@ import type { en } from './en';
 import type { Translation } from '@shared/i18n';
 
 export default {
-  BadgesList: {
-    title: 'Medallas',
+  Language: {
+    label: 'Idioma',
+    saveFailed: 'No se ha podido guardar la partida, así que no se ha cambiado el idioma.',
   },
-  WndBag: {
-    backpack: 'mochila',
-  },
-  WndBlacksmith: {
-    name: 'herrero troll',
-    prompt:
-      'De acuerdo, un trato es un trato. Esto es lo que puedo hacer por ti: puedo re-forjar 2 objetos y convertirlos en uno de mejor calidad.',
-    select: 'Selecciona un articulo para re-forjar',
-    reforge: 'Forjarlos',
-  },
-  WndChallenges: {
-    title: 'Desafíos',
-  },
-  WndClass: {
-    mastery: 'Maestría',
-  },
-  WndGame: {
-    menuLabel: 'Menú',
-    settings: 'Opciones',
-    challenges: 'Desafíos',
-    start: 'Empezar Nueva Partida',
-    mainMenu: 'Menú Principal',
-    return: 'Volver al Juego',
+  WndItem: {
+    durability: 'Durabilidad',
   },
   WndHero: {
+    catalogus: 'Catálogo',
+    hero: 'Héroe',
     stats: 'Estado',
     buffs: 'Efectos',
     journal: 'Diario',
@@ -42,10 +24,56 @@ export default {
     goldCollected: 'Oro Recolectado',
     maximumDepth: 'Profundidad Máxima',
   },
+  WndCatalogus: {
+    title: 'Catálogo',
+    potions: 'Pociones',
+    scrolls: 'Pergaminos',
+  },
+  BadgesList: {
+    title: 'Medallas',
+  },
+  WndBag: {
+    bags: 'Bolsas',
+    backpack: 'mochila',
+    noWeapon: 'sin arma',
+    noArmor: 'sin armadura',
+    noRing: 'sin anillo',
+  },
+  WndBlacksmith: {
+    name: 'herrero troll',
+    prompt:
+      'De acuerdo, un trato es un trato. Esto es lo que puedo hacer por ti: puedo re-forjar 2 objetos y convertirlos en uno de mejor calidad.',
+    select: 'Selecciona un articulo para re-forjar',
+    firstItem: 'primer objeto',
+    secondItem: 'segundo objeto',
+    reforge: 'Forjarlos',
+  },
+  WndChallenges: {
+    title: 'Desafíos',
+  },
+  WndClass: {
+    mastery: 'Maestría',
+  },
+  WndError: {
+    title: 'ERROR',
+  },
+  WndGame: {
+    menuLabel: 'Menú',
+    settings: 'Opciones',
+    challenges: 'Desafíos',
+    start: 'Empezar Nueva Partida',
+    rankings: 'Clasificación',
+    mainMenu: 'Menú Principal',
+    return: 'Volver al Juego',
+  },
   WndJournal: {
     title: 'Diario',
   },
+  WndStory: {
+    label: 'Historia',
+  },
   WndRanking: {
+    label: 'Clasificación',
     stats: 'Estado',
     items: 'Ítems',
     badges: 'Medallas',
@@ -64,10 +92,13 @@ export default {
   },
   WndSettings: {
     label: 'Opciones',
+    zoomOut: 'Alejar',
     defaultZoom: 'Zoom por defecto',
+    zoomIn: 'Acercar',
     scaleUp: 'Escalar UI',
     immersive: 'Modo inmersivo',
     brightness: 'Brillo',
+    quickslot: '2.º acceso rápido',
     music: 'Musica',
     sound: 'Sonido',
   },

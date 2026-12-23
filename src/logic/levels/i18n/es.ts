@@ -18,6 +18,7 @@ export default {
     exitName: 'Salida del nivel',
     embersName: 'Brasas',
     lockedDoorName: 'Puerta cerrada con llave',
+    pedestalName: 'Pedestal',
     barricadeName: 'Barricada',
     highGrassName: 'Hierba alta',
     lockedExitName: 'Salida del nivel bloqueada',
@@ -47,6 +48,7 @@ export default {
     lockedExitDesc: 'Unos barrotes pesados bloquean las escaleras hacia abajo.',
     barricadeDesc:
       'La barricada de madera está firmemente asentada pero se ha secado con el paso de los años. ¿Podría arder?',
+    signDesc: 'Desde aquí no puedes leer el texto.',
     trapDesc: 'Andar sobre una placa de presión oculta activará la trampa.',
     inactiveTrapDesc: 'La trampa se ha activado antes y ya no es peligrosa.',
     statueDesc: 'Alguien quería adornar este lugar, pero fracasó, obviamente.',
@@ -56,7 +58,7 @@ export default {
   SewerLevel: {
     waterName: 'Agua turbia',
     emptyDecoDesc: 'Un musgo amarillento y mojado cubre el suelo.',
-    bookshelfDesc: 'El estante está lleno de inútiles libros baratos. ¿Podría arder?',
+    bookshelfDesc: 'La estantería está llena de libros baratos e inútiles. ¿Podría arder?',
   },
   SewerBossLevel: {
     waterName: 'Agua turbia',
@@ -80,7 +82,7 @@ export default {
     exitDesc: 'La escalera conduce al nivel inferior.',
     highGrassDesc: 'Grandes hongos bloquean la vista.',
     wallDecoDesc: 'Una veta de algún mineral es visible en la pared. ¿Oro?',
-    bookshelfDesc: '¿Quién necesitaría un estante para libros en una cueva?',
+    bookshelfDesc: '¿Quién necesitaría una estantería en una cueva?',
   },
   CavesBossLevel: {
     grassName: 'Musgo fluorescente',

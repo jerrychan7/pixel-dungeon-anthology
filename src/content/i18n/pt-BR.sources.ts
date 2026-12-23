@@ -13,10 +13,26 @@ export default {
   'Badge.goldCollected2': ['remixed', 'Badges_GoldColleted2'],
   'Badge.goldCollected3': ['remixed', 'Badges_GoldColleted3'],
   'Badge.goldCollected4': ['remixed', 'Badges_GoldColleted4'],
-  'Badge.levelReached1': ['remixed', 'Badges_LevelReached1'],
-  'Badge.levelReached2': ['remixed', 'Badges_LevelReached2'],
-  'Badge.levelReached3': ['remixed', 'Badges_LevelReached3'],
-  'Badge.levelReached4': ['remixed', 'Badges_LevelReached4'],
+  'Badge.levelReached1': {
+    from: ['remixed', 'Badges_LevelReached1'],
+    edits: [['Level 6 conquistado', 'Nível 6 alcançado']],
+    reason: '按术语对照表统一，顺带改错字和语法',
+  },
+  'Badge.levelReached2': {
+    from: ['remixed', 'Badges_LevelReached2'],
+    edits: [['Level 12 conquistado', 'Nível 12 alcançado']],
+    reason: '按术语对照表统一，顺带改错字和语法',
+  },
+  'Badge.levelReached3': {
+    from: ['remixed', 'Badges_LevelReached3'],
+    edits: [['Level 18 conquistado', 'Nível 18 alcançado']],
+    reason: '按术语对照表统一，顺带改错字和语法',
+  },
+  'Badge.levelReached4': {
+    from: ['remixed', 'Badges_LevelReached4'],
+    edits: [['Level 24 conquistado', 'Nível 24 alcançado']],
+    reason: '按术语对照表统一，顺带改错字和语法',
+  },
   'Badge.allPotionsIdentified': ['remixed', 'Badges_AllPotions'],
   'Badge.allScrollsIdentified': ['remixed', 'Badges_AllScrolls'],
   'Badge.allRingsIdentified': ['remixed', 'Badges_AllRings'],
@@ -31,11 +47,32 @@ export default {
   'Badge.deathFromPoison': ['remixed', 'Badges_DeathPoison'],
   'Badge.deathFromGas': ['remixed', 'Badges_DeathGas'],
   'Badge.deathFromHunger': ['remixed', 'Badges_DeathHunger'],
+  'Badge.deathFromGlyph': {
+    own: '自译，未经母语者审校',
+  },
   'Badge.deathFromFalling': ['remixed', 'Badges_DeathFalling'],
   'Badge.yasd': {
     from: ['remixed', 'Badges_Yasd'],
     edits: [['amp;', '']],
     reason: '取自 remixed 的 Badges_Yasd，仓库里的 & 写成实体，这里还原',
+  },
+  'Badge.bossSlain1': {
+    own: '自译，未经母语者审校',
+  },
+  'Badge.bossSlain2': {
+    own: '自译，未经母语者审校',
+  },
+  'Badge.bossSlain3': {
+    own: '自译，未经母语者审校',
+  },
+  'Badge.bossSlain4': {
+    own: '自译，未经母语者审校',
+  },
+  'Badge.bossSlain1AllClasses': {
+    own: '自译，未经母语者审校',
+  },
+  'Badge.bossSlain3AllSubclasses': {
+    own: '自译，未经母语者审校',
   },
   'Badge.ringOfHaggler': ['remixed', 'Badges_RingHaggler'],
   'Badge.ringOfThorns': ['remixed', 'Badges_RingThorns'],
@@ -53,13 +90,28 @@ export default {
   'Badge.itemLevel4': ['remixed', 'Badges_ItemLvl4'],
   'Badge.rare': ['remixed', 'Badges_RareAll'],
   'Badge.victory': ['remixed', 'Badges_Victory'],
+  'Badge.victoryAllClasses': {
+    own: '自译，未经母语者审校',
+  },
+  'Badge.masteryCombo': {
+    own: '自译，未经母语者审校',
+  },
   'Badge.potionsCooked1': ['remixed', 'Badges_PotionsCooked1'],
   'Badge.potionsCooked2': ['remixed', 'Badges_PotionsCooked2'],
   'Badge.potionsCooked3': ['remixed', 'Badges_PotionsCooked3'],
   'Badge.potionsCooked4': ['remixed', 'Badges_PotionsCooked4'],
-  'Badge.noMonstersSlain': ['remixed', 'Badges_NoMonsterSlain'],
+  'Badge.noMonstersSlain': {
+    from: ['remixed', 'Badges_NoMonsterSlain'],
+    edits: [
+      ['Level concluído sem matar nenhum mostro', 'Nível concluído sem matar nenhum monstro'],
+    ],
+    reason: '按术语对照表统一，顺带改错字和语法',
+  },
   'Badge.grimWeapon': ['remixed', 'Badges_GrimWepon'],
   'Badge.piranhas': ['remixed', 'Badges_Piranhas'],
+  'Badge.nightHunter': {
+    own: '自译，未经母语者审校',
+  },
   'Badge.gamesPlayed1': ['remixed', 'Badges_GamesPlayed1'],
   'Badge.gamesPlayed2': ['remixed', 'Badges_GamesPlayed2'],
   'Badge.gamesPlayed3': ['remixed', 'Badges_GamesPlayed3'],
@@ -76,8 +128,15 @@ export default {
   'Challenges.noScrolls': ['shattered', 'challenges.no_scrolls'],
   'ResultDescriptions.mob': ['remixed', 'ResultDescriptions_Mob'],
   'ResultDescriptions.boss': ['remixed', 'ResultDescriptions_Boss'],
-  'ResultDescriptions.wand': ['remixed', 'ResultDescriptions_Wand'],
+  'ResultDescriptions.wand': {
+    from: ['remixed', 'ResultDescriptions_Wand'],
+    edits: [['por você mesmo %1$s no nível %2$d', 'pela sua própria {wand} no nível {depth}']],
+    reason: '按术语对照表统一，顺带改错字和语法',
+  },
   'ResultDescriptions.glyph': ['remixed', 'ResultDescriptions_Boss'],
+  'ResultDescriptions.bomb': {
+    own: '自译，未经母语者审校',
+  },
   'ResultDescriptions.trap': ['remixed', 'ResultDescriptions_Trap'],
   'ResultDescriptions.burning': ['remixed', 'ResultDescriptions_Burning'],
   'ResultDescriptions.hunger': ['remixed', 'ResultDescriptions_Hunger'],
@@ -87,7 +146,21 @@ export default {
   'ResultDescriptions.ooze': ['remixed', 'ResultDescriptions_Ooze'],
   'ResultDescriptions.fall': ['remixed', 'ResultDescriptions_Fall'],
   'ResultDescriptions.win': ['shattered', 'rankings$record.won'],
+  'ResultDescriptions.viscosity': {
+    own: '自译，未经母语者审校',
+  },
+  'WndStory.sewers': {
+    from: ['remixed', 'WndStory_Sewers'],
+    edits: [['magia negra', 'magia maligna']],
+    reason: '按术语表、上下文和原版意思改过',
+  },
   'WndStory.prison': ['remixed', 'WndStory_Prision'],
+  'WndStory.caves': {
+    own: '自译，未经母语者审校',
+  },
+  'WndStory.metropolis': {
+    own: '自译，未经母语者审校',
+  },
   'WndStory.halls': ['remixed', 'WndStory_Halls'],
   'IntroScene.text': ['remixed', 'IntroScene_Txt'],
 } satisfies TranslationSources<typeof en>;

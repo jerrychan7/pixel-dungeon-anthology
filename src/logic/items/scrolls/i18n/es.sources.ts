@@ -6,7 +6,10 @@ import type { en } from './en';
 // 第三项是取用时去掉的后缀。own 是没照抄的原因。
 export default {
   'Scroll.blinded': ['shattered', 'items.scrolls.scroll.blinded'],
-  'Scroll.unknownName': { from: ['remixed', 'Scroll_Name'], reason: '只差引号和空白' },
+  'Scroll.unknownName': {
+    from: ['remixed', 'Scroll_Name'],
+    reason: '只差引号和空白',
+  },
   'Scroll.unknownInfo': ['remixed', 'Scroll_Info'],
   'InventoryScroll.warning': ['remixed', 'InventoryScroll_Warning'],
   'InventoryScroll.yes': ['shattered', 'items.scrolls.inventoryscroll.yes'],
@@ -23,6 +26,18 @@ export default {
   'ScrollOfChallenge.info': {
     from: ['remixed', 'ScrollOfChallenge_Info'],
     reason: '只差引号和空白',
+  },
+  'ScrollOfEnchantment.glows': {
+    own: '自译，未经母语者审校',
+  },
+  'ScrollOfEnchantment.name': {
+    own: '自译，未经母语者审校',
+  },
+  'ScrollOfEnchantment.title': {
+    own: '自译，未经母语者审校',
+  },
+  'ScrollOfEnchantment.info': {
+    own: '自译，未经母语者审校',
   },
   'ScrollOfIdentify.name': ['shattered', 'items.scrolls.scrollofidentify.name'],
   'ScrollOfIdentify.title': ['remixed', 'ScrollOfIdentify_InvTitle'],
@@ -69,4 +84,10 @@ export default {
   'ScrollOfUpgrade.title': ['remixed', 'ScrollOfUpgrade_InvTitle'],
   'ScrollOfUpgrade.info': ['remixed', 'ScrollOfUpgrade_Info'],
   'ScrollOfWipeOut.blinded': ['shattered', 'items.scrolls.scroll.blinded'],
+  'ScrollOfWipeOut.name': {
+    own: '自译，未经母语者审校',
+  },
+  'ScrollOfWipeOut.info': {
+    own: '自译，未经母语者审校',
+  },
 } satisfies TranslationSources<typeof en>;
