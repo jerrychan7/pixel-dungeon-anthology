@@ -8,7 +8,7 @@ export type Source = 'project' | Repo;
 export const VARIANTS = {
   /** 原版。首批词条就是这个次序配的，verify 重跑时用它，所以不含 project。 */
   'pixel-dungeon': ['shattered', 'espd', 'remixed'],
-  /** 破碎版和 Remixed 自带多语言：先用它自己的，键和英文都能直接对上。 */
+  /** 破碎版和 Remixed 自带多语言：先用它自己的。按英文一样来配，不按它的资源键。 */
   shattered: ['shattered', 'project'],
   remixed: ['remixed', 'project'],
   espd: ['espd', 'project', 'shattered', 'remixed'],

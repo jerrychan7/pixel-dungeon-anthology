@@ -1,7 +1,7 @@
 // 给一条英文词条在几个来源里找译文。不读文件，输入都由调用处给。新写的。
 
 import type { LanguageCode } from '../../../src/shared/languages.ts';
-import { type Repo, REPOS, sameEnglish, shape } from '../i18n/translations.ts';
+import { type Repo, REPOS, sameEnglish, shape, tidy } from '../i18n/translations.ts';
 import { flagsOf, HOLE } from './flags.ts';
 import type { Source } from './variants.ts';
 
@@ -370,6 +370,18 @@ function isPairs(value: unknown): value is [string, string][] {
   return Array.isArray(value) && value.every((one) => Array.isArray(one) && one.length === 2);
 }
 
+/**
+ * 出处核对照 edits 依次只换第一处。照记下的几对词重放得不出结果时（同一个词出现几处、只换其中几处），
+ * 改记成整段换整段。
+ */
+function replayable(base: string, edits: [string, string][], result: string): [string, string][] {
+  const replayed = edits.reduce(
+    (text, [before, after]) => text.replace(before, () => after),
+    tidy(base),
+  );
+  return shape(tidy(replayed)) === shape(tidy(result)) ? edits : [[tidy(base), tidy(result)]];
+}
+
 /** 这条译文实际出自哪个来源仓库；复用本项目的译文时看它登记的出处。 */
 function repoOf(candidate: Candidate): unknown {
   if (candidate.source !== 'project') {
@@ -392,6 +404,7 @@ function reused(
   reasons: readonly string[],
 ): unknown {
   const origin = candidate.origin;
+  const changes = replayable(candidate.text, edits, text);
   const added = [
     ...(edits.length > 0 ? ['专名照译名表'] : []),
     ...reasons,
@@ -404,13 +417,13 @@ function reused(
   if (Array.isArray(origin)) {
     const [repo, key, drop] = origin as unknown[];
     const dropped: [string, string][] = typeof drop === 'string' ? [[drop, '']] : [];
-    return { from: [repo, key], edits: [...dropped, ...edits], reason };
+    return { from: [repo, key], edits: [...dropped, ...changes], reason };
   }
   if (typeof origin === 'object' && origin !== null && 'from' in origin) {
     const before: unknown = Reflect.get(origin, 'edits');
     return {
       from: origin.from,
-      edits: [...(isPairs(before) ? before : []), ...edits],
+      edits: [...(isPairs(before) ? before : []), ...changes],
       reason: [String(Reflect.get(origin, 'reason')), ...added].join('；'),
     };
   }
@@ -434,7 +447,9 @@ function originOf(
     ...(shape(candidate.text) === shape(text) ? [] : ['首尾空白照英文']),
   ];
   const from = [candidate.source, candidate.key];
-  return listed.length === 0 ? from : { from, edits, reason: listed.join('；') };
+  return listed.length === 0
+    ? from
+    : { from, edits: replayable(candidate.text, edits, text), reason: listed.join('；') };
 }
 
 function pick(

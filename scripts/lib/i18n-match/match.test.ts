@@ -2,6 +2,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, describe, expect, test } from 'vitest';
+import { translationProblems } from '../i18n/translations.ts';
 import { lacks, writeDraft } from './draft.ts';
 import { flagsOf } from './flags.ts';
 import { rejected, terms } from './load.ts';
@@ -133,6 +134,27 @@ test('类名相同的条目跨来源优先', () => {
     [entry('espd', 'items.ankh.name', 'ankh', '重生十字架')],
   ]);
   expect(picked(found)?.text).toBe('重生十字架');
+});
+
+test('同一句里新旧叫法混用时，登记的改法照着重放得出结果', () => {
+  const list = [[entry('remixed', 'Ankh_Info', 'An ankh.', '重生十字架，又是十字架，还是十字架')]];
+  const options: Options = {
+    ...zh,
+    terms: [{ en: 'ankh', adopted: '重生十字架', others: ['十字架'] }],
+  };
+  const found = picked(run('Ankh.info', 'An ankh.', list, options));
+  expect(found?.text).toBe('重生十字架，又是重生十字架，还是重生十字架');
+  const problems = translationProblems(
+    new Map([['a', 'An ankh.']]),
+    new Map([['a', found?.text ?? '']]),
+    { a: found?.origin },
+    {
+      shattered: new Map(),
+      espd: new Map(),
+      remixed: new Map([['Ankh_Info', { en: 'An ankh.', text: list[0]?.[0]?.text ?? '' }]]),
+    },
+  );
+  expect(problems).toEqual([]);
 });
 
 test('degraded 和 upgraded 交给人', () => {
