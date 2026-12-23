@@ -101,13 +101,21 @@ export default {
   'PotionOfMight.desc': ['remixed', 'PotionOfMight_Info'],
   'PotionOfMight.status': ['remixed', 'PotionOfMight_StaApply'],
   'PotionOfMindVision.name': ['shattered', 'items.potions.potionofmindvision.name'],
-  'PotionOfMindVision.desc': ['shattered', 'items.potions.potionofmindvision.desc'],
+  'PotionOfMindVision.desc': {
+    from: ['shattered', 'items.potions.potionofmindvision.desc'],
+    edits: [['des autres créatures', 'des créatures lointaines']],
+    reason: '对照英文改错译、漏译',
+  },
   'PotionOfMindVision.others': {
     from: ['shattered', 'items.potions.potionofmindvision.see_mobs'],
     edits: [['ures ', 'ures ']],
     reason: '按评审意见订正拼写、标点、语法和误译',
   },
-  'PotionOfMindVision.alone': ['shattered', 'items.potions.potionofmindvision.see_none'],
+  'PotionOfMindVision.alone': {
+    from: ['shattered', 'items.potions.potionofmindvision.see_none'],
+    edits: [['dans ce niveau', 'à cet étage']],
+    reason: '按术语对照表统一楼层的叫法，和角色、物品的等级分开',
+  },
   'PotionOfParalyticGas.name': ['shattered', 'items.potions.potionofparalyticgas.name'],
   'PotionOfParalyticGas.desc': {
     from: ['shattered', 'items.potions.potionofparalyticgas.desc'],

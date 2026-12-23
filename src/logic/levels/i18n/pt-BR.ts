@@ -46,7 +46,7 @@ export default {
     highGrassDesc: 'Vegetação densa bloqueia a visão.',
     lockedDoorDesc:
       'Esta porta está trancada. Você precisa de uma chave correspondente para destrancá-la.',
-    lockedExitDesc: 'Barras pesadas bloqueiam as escadas levando ao nível inferior.',
+    lockedExitDesc: 'Barras pesadas bloqueiam as escadas levando ao andar inferior.',
     barricadeDesc:
       'A barricada de madeira está presa firmemente, mas secou ao passar dos anos. Será que pega fogo?',
     signDesc: 'Daqui você não consegue ler o texto.',
@@ -99,7 +99,7 @@ export default {
     waterName: 'Água de cor suspeita',
     highGrassName: 'Flores altas desabrochando',
     entranceDesc: 'Uma rampa leva ao andar superior.',
-    exitDesc: 'Uma rampa leva ao nível inferior.',
+    exitDesc: 'Uma rampa leva ao andar inferior.',
     decoDesc: 'Vários tijolos estão faltando aqui.',
     carpetDesc: 'O tapete grosso cobre o chão.',
     statueDesc: 'A estátua retrata algum anão em uma postura heroica.',
@@ -109,7 +109,7 @@ export default {
     waterName: 'Água de cor suspeita',
     highGrassName: 'Flores altas desabrochando',
     entranceDesc: 'Uma rampa leva ao andar superior.',
-    exitDesc: 'Uma rampa leva ao nível inferior.',
+    exitDesc: 'Uma rampa leva ao andar inferior.',
     decoDesc: 'Vários tijolos estão faltando aqui.',
     carpetDesc: 'O tapete grosso cobre o chão.',
     statueDesc: 'A estátua retrata algum anão em uma postura heroica.',

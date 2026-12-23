@@ -177,7 +177,11 @@ export default {
     reason: '按术语对照表统一，顺带改错字和语法',
   },
   'HeroSubClass.battlemage': ['shattered', 'actors.hero.herosubclass.battlemage'],
-  'HeroSubClass.battlemageDesc': ['remixed', 'HeroSubClass_DescBatM'],
+  'HeroSubClass.battlemageDesc': {
+    from: ['remixed', 'HeroSubClass_DescBatM'],
+    edits: [['golpe consecutivo', 'golpe que acierta']],
+    reason: '对照英文改错译、漏译',
+  },
   'HeroSubClass.assassin': ['shattered', 'actors.hero.herosubclass.assassin'],
   'HeroSubClass.assassinDesc': ['remixed', 'HeroSubClass_DescAssa'],
   'HeroSubClass.freerunner': ['shattered', 'actors.hero.herosubclass.freerunner'],

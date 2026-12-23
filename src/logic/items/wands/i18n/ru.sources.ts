@@ -143,5 +143,9 @@ export default {
     reason: '对照英文复查后修改（术语、语体、人称或错误）',
   },
   'WandOfTeleportation.nothing': ['remixed', 'WandOfAmok_Info1'],
-  'WandOfTeleportation.info': ['remixed', 'WandOfTeleportation_Info'],
+  'WandOfTeleportation.info': {
+    from: ['remixed', 'WandOfTeleportation_Info'],
+    edits: [['текущего уровня', 'текущего этажа']],
+    reason: '按术语对照表统一楼层的叫法，和角色、物品的等级分开',
+  },
 } satisfies TranslationSources<typeof en>;

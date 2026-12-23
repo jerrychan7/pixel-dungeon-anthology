@@ -50,7 +50,11 @@ export default {
   'LevelChange.welcomeBack': {
     own: '自译，未经母语者审校',
   },
-  'LevelChange.nightMode': ['remixed', 'GameScene_NightMode'],
+  'LevelChange.nightMode': {
+    from: ['remixed', 'GameScene_NightMode'],
+    edits: [['o calabouço é ainda mais perigoso', 'a masmorra é ainda mais perigosa']],
+    reason: '按术语对照表统一叫法',
+  },
   'LevelChange.chasm': ['shattered', 'levels.level$feeling.chasm_desc'],
   'LevelChange.water': {
     from: ['remixed', 'GameScene_Water'],

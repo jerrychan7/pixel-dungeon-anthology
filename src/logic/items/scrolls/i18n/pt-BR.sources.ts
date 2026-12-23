@@ -35,7 +35,11 @@ export default {
     from: ['remixed', 'ScrollOfChallenge_Name'],
     reason: '更高次序仓库里同一句英文用在别的东西上，不套用',
   },
-  'ScrollOfChallenge.roar': ['remixed', 'ScrollOfChallenge_Info1'],
+  'ScrollOfChallenge.roar': {
+    from: ['remixed', 'ScrollOfChallenge_Info1'],
+    edits: [['todo o calabouço', 'toda a masmorra']],
+    reason: '按术语对照表统一叫法',
+  },
   'ScrollOfChallenge.info': ['remixed', 'ScrollOfChallenge_Info'],
   'ScrollOfEnchantment.glows': {
     own: '自译，未经母语者审校',
@@ -75,6 +79,7 @@ export default {
         'A localização de itens e de criaturas permanecerão desconhecidos.',
         'As localizações de itens e de criaturas permanecerão desconhecidas.',
       ],
+      ['deste nível', 'deste andar'],
     ],
     reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
   },
@@ -133,7 +138,10 @@ export default {
   'ScrollOfTeleportation.name': ['shattered', 'items.scrolls.scrollofteleportation.name'],
   'ScrollOfTeleportation.info': {
     from: ['remixed', 'ScrollOfTeleportation_Info'],
-    edits: [['atual.', 'da masmorra.']],
+    edits: [
+      ['atual.', 'da masmorra.'],
+      ['no nível da masmorra', 'no andar da masmorra'],
+    ],
     reason: '按术语对照表统一，顺带改错字和语法',
   },
   'ScrollOfTerror.name': ['shattered', 'items.scrolls.scrollofterror.name'],

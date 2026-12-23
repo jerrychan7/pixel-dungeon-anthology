@@ -19,7 +19,7 @@ export default {
     edits: [['レベル %1$d %2$s', 'レベル{level} {className}']],
     reason: '对着英文复读后改正，统一用字、标点和术语',
   },
-  'describeCell.mobStatus': { own: '原版在代码里接的句点，这种文字用全角句号' },
+  'describeCell.mobStatus': { own: '原版在代码里接的句点，这种文字用全角句号，未经母语者审校' },
   'describeCell.crystalChest': { own: '自译，未经母语者审校' },
   'describeCell.inside': { own: '自译，未经母语者审校' },
   'describeCell.sale': { own: '自译，未经母语者审校' },

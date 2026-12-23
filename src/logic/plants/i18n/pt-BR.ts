@@ -35,7 +35,7 @@ export default {
   Rotberry: {
     name: 'putrifruta',
     desc: 'As frutas deste arbusto têm gosto de doce, doce morte.',
-    roar: 'A semente emite um rugido que ecoa em todo o calabouço!',
+    roar: 'A semente emite um rugido que ecoa em toda a masmorra!',
   },
   Sorrowmoss: {
     name: 'sofrimusgo',

@@ -101,6 +101,6 @@ export default {
     name: '追放の杖',
     teleported: '{name}は{target}をどこかへテレポートさせた',
     nothing: '何も起こらなかった',
-    info: 'この杖からの一吹きは、生き物の意思を無視して、現在の階層のランダムな場所へテレポートさせる。',
+    info: 'この杖からの一吹きは、生き物の意思を無視して、現在の階のランダムな場所へテレポートさせる。',
   },
 } satisfies Translation<typeof en, 'ja'>;

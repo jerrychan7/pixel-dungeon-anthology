@@ -6,8 +6,16 @@ import type { en } from './en';
 // 每条取自哪个仓库的哪一条；第三项是取用时去掉的后缀。own 是没照抄的原因。
 export default {
   'Badges.endorsed': ['shattered', 'badges.endorsed'],
-  'Badges.newSuper': ['remixed', 'Badges_Info2'],
-  'Badges.new': ['remixed', 'Badges_Info3'],
+  'Badges.newSuper': {
+    from: ['remixed', 'Badges_Info2'],
+    edits: [['Nuevo super logro', 'Nueva supermedalla']],
+    reason: '按术语对照表统一叫法',
+  },
+  'Badges.new': {
+    from: ['remixed', 'Badges_Info3'],
+    edits: [['Nuevo logro', 'Nueva medalla']],
+    reason: '按术语对照表统一叫法',
+  },
   'GameQueries.itemGone': {
     own: '自译，未经母语者审校',
   },
@@ -22,7 +30,7 @@ export default {
     own: '自译，未经母语者审校',
   },
   'Journal.alchemy': {
-    own: '按译名表（remixed:Journal_Alchemy）',
+    own: '按译名表（remixed:Journal_Alchemy），未经母语者审校',
   },
   'Journal.garden': ['shattered', 'journal.notes$landmark.garden'],
   'Journal.statue': ['shattered', 'actors.mobs.statue.name'],

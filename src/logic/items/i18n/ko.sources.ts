@@ -56,7 +56,7 @@ export default {
   },
   'Honeypot.name': ['shattered', 'items.honeypot.name'],
   'Honeypot.info': { own: '自译，未经母语者审校' },
-  'KindOfWeapon.equipCursed': ['remixed', 'KindOfWeapon_EquipCursed'],
+  'KindOfWeapon.equipCursed': { own: '自译，未经母语者审校' },
   'LloydsBeacon.preventing': {
     from: ['shattered', 'items.artifacts.lloydsbeacon.preventing'],
     edits: [['방해했다!', '방해했습니다!']],

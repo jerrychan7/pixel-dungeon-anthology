@@ -19,7 +19,11 @@ export default {
   'SacrificialFire.tileDesc': { own: '自译，未经母语者审校' },
   'Marked.name': { own: '自译，未经母语者审校' },
   'ToxicGas.died': ['shattered', 'actors.blobs.toxicgas.ondeath'],
-  'WaterOfAwareness.procced': ['remixed', 'WaterOfAwareness_Procced'],
+  'WaterOfAwareness.procced': {
+    from: ['remixed', 'WaterOfAwareness_Procced'],
+    edits: [['階層', '階']],
+    reason: '按术语对照表统一楼层的叫法，和角色、物品的等级分开',
+  },
   'WaterOfAwareness.tileDesc': ['remixed', 'WaterOfAwareness_Info'],
   'WaterOfHealth.tileDesc': ['remixed', 'WaterOfHealth_Info'],
 } satisfies TranslationSources<typeof en>;

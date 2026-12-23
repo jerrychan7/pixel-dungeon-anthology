@@ -50,7 +50,7 @@ export default {
     load: 'Cargar partida',
     newGame: 'Nueva Partida',
     erase: 'Borrar partida actual',
-    depthLevel: 'Profundidad: {depth}, nivel: {level}',
+    depthLevel: 'Piso: {depth}, nivel: {level}',
     really: '¿De verdad quieres empezar una nueva partida?',
     warning: 'Tu progreso actual será borrado.',
     yes: 'Sí, empezar una nueva partida.',

@@ -41,7 +41,11 @@ export default {
   'Ring.gems.diamond': ['remixed', 'Ring_Gems_0'],
   'Ring.gems.opal': ['remixed', 'Ring_Gems_1'],
   'Ring.gems.garnet': ['remixed', 'Ring_Gems_2'],
-  'Ring.gems.ruby': ['remixed', 'Ring_Gems_3'],
+  'Ring.gems.ruby': {
+    from: ['remixed', 'Ring_Gems_3'],
+    edits: [['rubí', 'de rubí']],
+    reason: '对照英文改语法：填进去的词要接得通',
+  },
   'Ring.gems.amethyst': ['remixed', 'Ring_Gems_4'],
   'Ring.gems.topaz': ['remixed', 'Ring_Gems_5'],
   'Ring.gems.onyx': ['remixed', 'Ring_Gems_6'],

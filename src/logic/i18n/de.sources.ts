@@ -6,8 +6,16 @@ import type { en } from './en';
 // 每条取自哪个仓库的哪一条；第三项是取用时去掉的后缀。own 是没照抄的原因。
 export default {
   'Badges.endorsed': ['shattered', 'badges.endorsed'],
-  'Badges.newSuper': ['remixed', 'Badges_Info2'],
-  'Badges.new': ['remixed', 'Badges_Info3'],
+  'Badges.newSuper': {
+    from: ['remixed', 'Badges_Info2'],
+    edits: [['Neue Super Medaille', 'Neues Super-Abzeichen']],
+    reason: '按术语对照表统一叫法',
+  },
+  'Badges.new': {
+    from: ['remixed', 'Badges_Info3'],
+    edits: [['Neue Medaille', 'Neues Abzeichen']],
+    reason: '按术语对照表统一叫法',
+  },
   'GameQueries.itemGone': {
     own: '自译，未经母语者审校',
   },

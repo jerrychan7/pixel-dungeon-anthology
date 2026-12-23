@@ -96,9 +96,17 @@ export default {
     reason: '按评审意见订正拼写、标点、语法和误译',
   },
   'ScrollOfLullaby.info': ['remixed', 'ScrollOfLullaby_Info'],
-  'ScrollOfMagicMapping.layout': ['shattered', 'items.scrolls.scrollofmagicmapping.layout'],
+  'ScrollOfMagicMapping.layout': {
+    from: ['shattered', 'items.scrolls.scrollofmagicmapping.layout'],
+    edits: [['du niveau', "de l'étage"]],
+    reason: '按术语对照表统一楼层的叫法，和角色、物品的等级分开',
+  },
   'ScrollOfMagicMapping.name': ['shattered', 'items.scrolls.scrollofmagicmapping.name'],
-  'ScrollOfMagicMapping.info': ['shattered', 'items.scrolls.scrollofmagicmapping.desc'],
+  'ScrollOfMagicMapping.info': {
+    from: ['shattered', 'items.scrolls.scrollofmagicmapping.desc'],
+    edits: [['du niveau', "de l'étage"]],
+    reason: '按术语对照表统一楼层的叫法，和角色、物品的等级分开',
+  },
   'ScrollOfMirrorImage.name': ['shattered', 'items.scrolls.scrollofmirrorimage.name'],
   'ScrollOfMirrorImage.info': {
     from: ['remixed', 'ScrollOfMirrorImage_Info'],

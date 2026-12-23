@@ -25,7 +25,7 @@ export default {
   'Journal.wellOfAwareness': ['shattered', 'journal.notes$landmark.well_of_awareness'],
   'Journal.wellOfTransmutation': ['remixed', 'Journal_WellTransmut'],
   'Journal.sacrificialFire': { own: '自译，未经母语者审校' },
-  'Journal.alchemy': { own: '按译名表（remixed:Journal_Alchemy）' },
+  'Journal.alchemy': { own: '按译名表（remixed:Journal_Alchemy），未经母语者审校' },
   'Journal.garden': {
     from: ['shattered', 'journal.notes$landmark.garden'],
     edits: [['тайный ', '']],
@@ -48,7 +48,10 @@ export default {
   'LevelChange.grass': ['shattered', 'levels.level$feeling.grass_desc'],
   'LevelChange.secrets': {
     from: ['shattered', 'levels.level$feeling.secrets_desc'],
-    edits: [['вам,', 'тебе,']],
+    edits: [
+      ['вам,', 'тебе,'],
+      ['этом уровне', 'этом этаже'],
+    ],
     reason: '对照英文复查后修改（术语、语体、人称或错误）',
   },
 } satisfies TranslationSources<typeof en>;

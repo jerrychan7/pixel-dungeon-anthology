@@ -7,8 +7,8 @@ import type { Translation } from '@shared/i18n';
 export default {
   Badges: {
     endorsed: 'Badge obtenu : {badge}.',
-    newSuper: 'Nouvelle super médaille : {badge}',
-    new: 'Nouvelle médaille : {badge}',
+    newSuper: 'Nouveau super badge : {badge}',
+    new: 'Nouveau badge : {badge}',
   },
   GameQueries: {
     itemGone: "L'objet n'est plus là",
@@ -34,6 +34,6 @@ export default {
     water: "Vous entendez de l'eau ruisseler autour de vous.",
     grass: "Vous sentez une forte odeur de végétation dans l'air.",
     secrets:
-      "L'atmosphère particulière vous laisse deviner que ce niveau recèle de nombreux secrets.",
+      "L'atmosphère particulière vous laisse deviner que cet étage recèle de nombreux secrets.",
   },
 } satisfies Translation<typeof en, 'fr'>;

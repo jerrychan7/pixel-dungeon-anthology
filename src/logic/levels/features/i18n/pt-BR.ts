@@ -10,7 +10,7 @@ export default {
     tip1: 'Não superestime sua força, use armas e armaduras que você consiga manejar.',
     tip2: 'Nem todas as portas da masmorra são visíveis à primeira vista. Se você estiver preso, procure por algo oculto, como portas escondidas.',
     tip3: 'Lembre-se de que aumentar a sua força não é a única maneira de usar equipamentos melhores, você pode conseguir de outra forma, reduzindo o requisito de força com Pergaminhos do Aprimoramento.',
-    tip4: 'Você pode gastar seu ouro em lojas nos níveis mais profundos da masmorra. A primeira fica no 6º nível.',
+    tip4: 'Você pode gastar seu ouro em lojas nos andares mais profundos da masmorra. A primeira fica no 6º andar.',
     tip5: 'Cuidado com o Goo!',
     tip6: 'Pixel-Mart - tudo que você precisa para ter sucesso em sua aventura!',
     tip7: 'Identifique suas poções e pergaminhos o mais rápido possível. Não adie para o momento em que você realmente precisar deles.',

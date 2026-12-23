@@ -27,9 +27,9 @@ export default {
     imp: 'imp ambicioso',
   },
   LevelChange: {
-    welcome: 'Bem-vindo ao nível {depth} de Pixel Dungeon!',
-    welcomeBack: 'Bem-vindo de volta ao nível {depth} de Pixel Dungeon!',
-    nightMode: 'Seja cauteloso, pois o calabouço é ainda mais perigoso à noite!',
+    welcome: 'Bem-vindo ao andar {depth} de Pixel Dungeon!',
+    welcomeBack: 'Bem-vindo de volta ao andar {depth} de Pixel Dungeon!',
+    nightMode: 'Seja cauteloso, pois a masmorra é ainda mais perigosa à noite!',
     chasm: 'Seus passos ecoam pela masmorra.',
     water: 'Você ouve os respingos de água ao seu redor.',
     grass: 'O cheiro de vegetação está bem forte no ar.',

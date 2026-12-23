@@ -168,5 +168,9 @@ export default {
   'WandOfTeleportation.name': ['remixed', 'WandOfTeleportation_Name'],
   'WandOfTeleportation.teleported': ['remixed', 'WandOfTeleportation_Info1'],
   'WandOfTeleportation.nothing': ['remixed', 'WandOfAmok_Info1'],
-  'WandOfTeleportation.info': ['remixed', 'WandOfTeleportation_Info'],
+  'WandOfTeleportation.info': {
+    from: ['remixed', 'WandOfTeleportation_Info'],
+    edits: [['no nível atual', 'no andar atual']],
+    reason: '按术语对照表统一楼层的叫法，和角色、物品的等级分开',
+  },
 } satisfies TranslationSources<typeof en>;

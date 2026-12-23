@@ -45,7 +45,10 @@ export default {
   'ScrollOfChallenge.roar': ['remixed', 'ScrollOfChallenge_Info1'],
   'ScrollOfChallenge.info': {
     from: ['remixed', 'ScrollOfChallenge_Info'],
-    edits: [['указывая место твоего положения', 'выдавая твоё местоположение']],
+    edits: [
+      ['указывая место твоего положения', 'выдавая твоё местоположение'],
+      ['на уровне', 'на этаже'],
+    ],
     reason: '对照英文复查后修改（术语、语体、人称或错误）',
   },
   'ScrollOfEnchantment.glows': { own: '自译，未经母语者审校' },
@@ -63,7 +66,10 @@ export default {
   'ScrollOfLullaby.info': ['remixed', 'ScrollOfLullaby_Info'],
   'ScrollOfMagicMapping.layout': {
     from: ['shattered', 'items.scrolls.scrollofmagicmapping.layout'],
-    edits: [['вы знакомы с планировкой', 'тебе известна планировка']],
+    edits: [
+      ['вы знакомы с планировкой', 'тебе известна планировка'],
+      ['этого уровня', 'этого этажа'],
+    ],
     reason: '对照英文复查后修改（术语、语体、人称或错误）',
   },
   'ScrollOfMagicMapping.name': ['shattered', 'items.scrolls.scrollofmagicmapping.name'],
@@ -72,6 +78,7 @@ export default {
     edits: [
       ['ваш', 'твой'],
       ['Вам', 'Тебе'],
+      ['картина уровня', 'картина этажа'],
     ],
     reason: '对照英文复查后修改（术语、语体、人称或错误）',
   },
@@ -122,6 +129,7 @@ export default {
     edits: [
       ['мгновенье', 'мгновение'],
       ['вы оказываетесь', 'ты оказываешься'],
+      ['месте уровня', 'месте этажа'],
     ],
     reason: '对照英文复查后修改（术语、语体、人称或错误）',
   },
@@ -129,7 +137,10 @@ export default {
   'ScrollOfTeleportation.name': ['shattered', 'items.scrolls.scrollofteleportation.name'],
   'ScrollOfTeleportation.info': {
     from: ['remixed', 'ScrollOfTeleportation_Info'],
-    edits: [['текущего уровня', 'уровня подземелья']],
+    edits: [
+      ['текущего уровня', 'уровня подземелья'],
+      ['точку уровня', 'точку этажа'],
+    ],
     reason: '按术语表统一用词',
   },
   'ScrollOfTerror.name': ['shattered', 'items.scrolls.scrollofterror.name'],

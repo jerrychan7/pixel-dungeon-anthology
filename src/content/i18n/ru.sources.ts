@@ -125,6 +125,7 @@ export default {
     edits: [
       ['Убит монстром (%1$s)', 'Смерть'],
       ['%2$d', '%2$d. Убийца: %1$s'],
+      ['на уровне', 'на этаже'],
     ],
     reason: '对照英文复查后修改（术语、语体、人称或错误）',
   },
@@ -134,6 +135,7 @@ export default {
     edits: [
       ['Убит собственной палочкой (%1$s)', 'Смерть'],
       ['%2$d', '%2$d от собственной палочки (%1$s)'],
+      ['на уровне', 'на этаже'],
     ],
     reason: '对照英文复查后修改（术语、语体、人称或错误）',
   },
@@ -144,32 +146,48 @@ export default {
     edits: [
       ['Убит ловушкой (%1$s)', 'Смерть'],
       ['%2$d', '%2$d. Причина: %1$s'],
+      ['на уровне', 'на этаже'],
     ],
     reason: '对照英文复查后修改（术语、语体、人称或错误）',
   },
   'ResultDescriptions.burning': {
     from: ['remixed', 'ResultDescriptions_Burning'],
-    edits: [['Сгорел живьём ', 'Смерть в огне ']],
+    edits: [
+      ['Сгорел живьём ', 'Смерть в огне '],
+      ['на уровне', 'на этаже'],
+    ],
     reason: '对照英文复查后修改（术语、语体、人称或错误）',
   },
   'ResultDescriptions.hunger': {
     from: ['remixed', 'ResultDescriptions_Hunger'],
-    edits: [['Помер с голоду', 'Голодная смерть']],
+    edits: [
+      ['Помер с голоду', 'Голодная смерть'],
+      ['на уровне', 'на этаже'],
+    ],
     reason: '对照英文复查后修改（术语、语体、人称或错误）',
   },
   'ResultDescriptions.poison': {
     from: ['remixed', 'ResultDescriptions_Poison'],
-    edits: [['Отравился ', 'Смерть от яда ']],
+    edits: [
+      ['Отравился ', 'Смерть от яда '],
+      ['на уровне', 'на этаже'],
+    ],
     reason: '对照英文复查后修改（术语、语体、人称或错误）',
   },
   'ResultDescriptions.gas': {
     from: ['remixed', 'ResultDescriptions_Gas'],
-    edits: [['Погиб', 'Смерть']],
+    edits: [
+      ['Погиб', 'Смерть'],
+      ['на уровне', 'на этаже'],
+    ],
     reason: '对照英文复查后修改（术语、语体、人称或错误）',
   },
   'ResultDescriptions.bleeding': {
     from: ['remixed', 'ResultDescriptions_Bleeding'],
-    edits: [['Истёк кровью ', 'Смерть от потери крови ']],
+    edits: [
+      ['Истёк кровью ', 'Смерть от потери крови '],
+      ['на уровне', 'на этаже'],
+    ],
     reason: '对照英文复查后修改（术语、语体、人称或错误）',
   },
   'ResultDescriptions.ooze': {
@@ -177,19 +195,27 @@ export default {
     edits: [
       ['Убит ', 'Смерть от '],
       ['слизью', 'слизи'],
+      ['на уровне', 'на этаже'],
     ],
     reason: '对照英文复查后修改（术语、语体、人称或错误）',
   },
   'ResultDescriptions.fall': {
     from: ['remixed', 'ResultDescriptions_Fall'],
-    edits: [['Разбился насмерть об уровень ', 'Смерть от падения на уровне ']],
+    edits: [
+      ['Разбился насмерть об уровень ', 'Смерть от падения на уровне '],
+      ['на уровне', 'на этаже'],
+    ],
     reason: '对照英文复查后修改（术语、语体、人称或错误）',
   },
   'ResultDescriptions.win': ['shattered', 'rankings$record.won'],
   'ResultDescriptions.viscosity': { own: '自译，未经母语者审校' },
   'WndStory.sewers': {
     from: ['remixed', 'WndStory_Sewers'],
-    edits: [['Конечно', 'Конечно,']],
+    edits: [
+      ['Конечно', 'Конечно,'],
+      ['верхние уровни', 'верхние этажи'],
+      ['эти уровни', 'эти этажи'],
+    ],
     reason: '对照英文复查后修改（术语、语体、人称或错误）',
   },
   'WndStory.prison': ['remixed', 'WndStory_Prision'],
@@ -213,7 +239,10 @@ export default {
   },
   'WndStory.halls': {
     from: ['remixed', 'WndStory_Halls'],
-    edits: [['этими', 'этим']],
+    edits: [
+      ['этими', 'этим'],
+      ['эти уровни', 'эти этажи'],
+    ],
     reason: '对照英文复查后修改（术语、语体、人称或错误）',
   },
   'IntroScene.text': {

@@ -20,7 +20,11 @@ export default {
     edits: [['Вы умерли', 'Ты умираешь']],
     reason: '对照英文复查后修改（术语、语体、人称或错误）',
   },
-  'WaterOfAwareness.procced': ['remixed', 'WaterOfAwareness_Procced'],
+  'WaterOfAwareness.procced': {
+    from: ['remixed', 'WaterOfAwareness_Procced'],
+    edits: [['этом уровне', 'этом этаже']],
+    reason: '按术语对照表统一楼层的叫法，和角色、物品的等级分开',
+  },
   'WaterOfAwareness.tileDesc': ['remixed', 'WaterOfAwareness_Info'],
   'WaterOfHealth.procced': {
     from: ['shattered', 'actors.blobs.waterofhealth.procced'],

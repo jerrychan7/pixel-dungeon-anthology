@@ -33,7 +33,7 @@ export default {
   },
   WaterOfAwareness: {
     procced:
-      'Ao tomar um gole, você sente o conhecimento fluir para a sua mente. Agora você sabe tudo sobre os itens que está equipando. Além disso, você sente todos os itens do nível e conhece todos os seus segredos.',
+      'Ao tomar um gole, você sente o conhecimento fluir para a sua mente. Agora você sabe tudo sobre os itens que está equipando. Além disso, você sente todos os itens do andar e conhece todos os seus segredos.',
     tileDesc:
       'O poder do conhecimento irradia da água deste poço. Tome um gole para revelar todos os segredos dos itens equipados.',
   },

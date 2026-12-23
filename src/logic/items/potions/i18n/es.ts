@@ -70,7 +70,7 @@ export default {
     name: 'Poción de visión mental',
     desc: 'Después de beber esto, tu mente estará en sintonía con el aura psíquica de las criaturas distantes, permitiéndote sentir presencias biológicas a través de las paredes. También esta poción te permitirá ver a través de las paredes y puertas cercanas.',
     others: '¡De algún modo puedes sentir la presencia de las mentes de otras criaturas!',
-    alone: 'De algún modo sabes que ahora mismo estás solo en este nivel.',
+    alone: 'De algún modo sabes que ahora mismo estás solo en este piso.',
   },
   PotionOfParalyticGas: {
     name: 'Poción de gas paralizante',

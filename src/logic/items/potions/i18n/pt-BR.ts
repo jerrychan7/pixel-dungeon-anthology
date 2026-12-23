@@ -64,13 +64,13 @@ export default {
     name: 'Poção de Poder',
     apply: 'Uma força recém-descoberta surge através de seu corpo.',
     desc: 'Este líquido poderoso vai percorrer seus músculos, aumentando permanentemente a sua força em um ponto e vida em cinco pontos.',
-    status: '+1 str, +5 ht',
+    status: '+1 força, +5 vida',
   },
   PotionOfMindVision: {
     name: 'poção de visão mental',
     desc: 'Após beber isto, sua mente se tornará sintonizada à assinatura psíquica de criaturas distantes, possibilitando a você pressentir presenças biológicas através de paredes. Além disso, esta poção te permitirá ver através de paredes e portas próximas.',
     others: 'De alguma forma, você consegue sentir a presença das mentes de outras criaturas!',
-    alone: 'De alguma maneira, você tem certeza de que está sozinho neste nível no momento.',
+    alone: 'De alguma maneira, você tem certeza de que está sozinho neste andar no momento.',
   },
   PotionOfParalyticGas: {
     name: 'poção de gás paralítico',
@@ -86,7 +86,7 @@ export default {
     name: 'poção da força',
     desc: 'Este líquido poderoso vai percorrer seus músculos, permanentemente aumentando sua força em um ponto.',
     apply: 'Uma força recém-descoberta surge através de seu corpo.',
-    status: '+1 str',
+    status: '+1 força',
   },
   PotionOfToxicGas: {
     name: 'poção de gás tóxico',

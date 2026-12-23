@@ -5,7 +5,11 @@ import type { en } from './en';
 
 // own 是没照抄的原因。
 export default {
-  'Mob.died': ['remixed', 'Mob_Died'],
+  'Mob.died': {
+    from: ['remixed', 'Mob_Died'],
+    edits: [['あなたは何か', 'あなたは遠くで何か']],
+    reason: '对照英文改错译、漏译',
+  },
   'Mob.description': ['remixed', 'Mob_Desc'],
   'Sleeping.status': ['remixed', 'Mob_StaSleepingStatus'],
   'Wandering.status': ['remixed', 'Mob_StaWanderingStatus'],
@@ -214,7 +218,11 @@ export default {
   'Mimic.desc': ['remixed', 'Mimic_Desc'],
   'Tengu.desc': ['remixed', 'Tengu_Desc'],
   'Tengu.otherName': { own: '自译，未经母语者审校' },
-  'Thief.desc': ['remixed', 'Thief_Desc'],
+  'Thief.desc': {
+    from: ['remixed', 'Thief_Desc'],
+    edits: [['深い階層', '深い階']],
+    reason: '按术语对照表统一楼层的叫法，和角色、物品的等级分开',
+  },
   'Warlock.desc': {
     from: ['remixed', 'Warlock_Desc'],
     edits: [['ウォーロック', '黒魔術師']],

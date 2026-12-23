@@ -199,7 +199,11 @@ export default {
   'Tengu.freeAtLast': ['shattered', 'actors.mobs.tengu.defeated'],
   'Tengu.gotcha': ['shattered', 'actors.mobs.tengu.notice_gotcha'],
   'Thief.name': ['shattered', 'actors.mobs.thief.name'],
-  'Thief.desc': ['remixed', 'Thief_Desc'],
+  'Thief.desc': {
+    from: ['remixed', 'Thief_Desc'],
+    edits: [['Глубинные уровни', 'Глубинные этажи']],
+    reason: '按术语对照表统一楼层的叫法，和角色、物品的等级分开',
+  },
   'Thief.stole': ['remixed', 'Thief_Stole'],
   'Thief.carries': ['remixed', 'Thief_Carries'],
   'Warlock.name': ['shattered', 'actors.mobs.warlock.name'],

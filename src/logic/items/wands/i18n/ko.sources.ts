@@ -5,7 +5,11 @@ import type { en } from './en';
 
 // 第三项是取用时去掉的后缀。own 是没照抄的原因。
 export default {
-  'Wand.wood': ['remixed', 'Wand_Wood'],
+  'Wand.wood': {
+    from: ['remixed', 'Wand_Wood'],
+    edits: [['오래된 것 같습니다', '만지면 따뜻합니다']],
+    reason: '对照英文改错译、漏译',
+  },
   'Wand.damage': {
     from: ['remixed', 'Wand_Damage'],
     edits: [['데미지는', '피해는']],

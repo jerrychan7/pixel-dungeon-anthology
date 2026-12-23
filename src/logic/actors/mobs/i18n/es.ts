@@ -38,7 +38,7 @@ export default {
   Bat: {
     name: 'murciélago vampiro',
     defenseVerb: 'esquivó',
-    desc: 'Estos enérgicos y tenaces habitantes de los techos de las cuevas pueden derrotar a enemigos mucho mayores que ellos, ya que se curan vida con cada ataque consecutivo.',
+    desc: 'Estos enérgicos y tenaces habitantes de los techos de las cuevas pueden derrotar a enemigos mucho mayores que ellos, ya que se curan vida con cada ataque que acierta.',
   },
   Brute: {
     name: 'gnoll fiero',
@@ -174,7 +174,7 @@ export default {
   },
   Thief: {
     name: 'ladrón loco',
-    desc: 'Los niveles más bajos de la mazmorra siempre han sido escondite de todo tipo de criminales. No todos ellos pueden mantener la mente lúcida durante sus largos periodos sin luz solar. Hace mucho que esos bandidos y ladrones olvidaron quiénes son y por qué roban.',
+    desc: 'Los pisos más bajos de la mazmorra siempre han sido escondite de todo tipo de criminales. No todos ellos pueden mantener la mente lúcida durante sus largos periodos sin luz solar. Hace mucho que esos bandidos y ladrones olvidaron quiénes son y por qué roban.',
     stole: '¡{name} te ha robado {item}!',
     carries: '\n\n{name} lleva algo encima: _{item}_. Obviamente, robado.',
   },

@@ -26,8 +26,12 @@ export default {
   },
   'Ring.unknownName': ['remixed', 'Ring_Name'],
   'Ring.unknownInfo': ['remixed', 'Ring_Info'],
-  'Ring.onFinger': { own: '照简体对应句写：来源由几段拼成的句子不通顺，或意思和原版不符' },
-  'Ring.onFingerCursed': { own: '照简体对应句写：来源由几段拼成的句子不通顺，或意思和原版不符' },
+  'Ring.onFinger': {
+    own: '照简体对应句写：来源由几段拼成的句子不通顺，或意思和原版不符，未经母语者审校',
+  },
+  'Ring.onFingerCursed': {
+    own: '照简体对应句写：来源由几段拼成的句子不通顺，或意思和原版不符，未经母语者审校',
+  },
   'Ring.lurking': {
     from: ['remixed', 'Ring_Info4'],
     edits: [['s', 's ']],

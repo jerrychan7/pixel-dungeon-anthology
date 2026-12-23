@@ -7,8 +7,8 @@ import type { Translation } from '@shared/i18n';
 export default {
   Badges: {
     endorsed: 'Abzeichen verliehen: {badge}.',
-    newSuper: 'Neue Super Medaille: {badge}',
-    new: 'Neue Medaille: {badge}',
+    newSuper: 'Neues Super-Abzeichen: {badge}',
+    new: 'Neues Abzeichen: {badge}',
   },
   GameQueries: {
     itemGone: 'Der Gegenstand ist weg',

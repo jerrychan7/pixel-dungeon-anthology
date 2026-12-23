@@ -21,7 +21,7 @@ export default {
   },
   ScrollOfChallenge: {
     name: 'Pergaminho do Desafio',
-    roar: 'O pergaminho emite um rugido desafiador que ecoa em todo o calabouço!',
+    roar: 'O pergaminho emite um rugido desafiador que ecoa em toda a masmorra!',
     info: 'Ao ler em voz alta, este pergaminho irá desencadear um rugido desafiador que vai despertar todos os monstros e alertá-los para a localização do leitor.',
   },
   ScrollOfEnchantment: {
@@ -46,7 +46,7 @@ export default {
   ScrollOfMagicMapping: {
     layout: 'Você agora sabe o formato deste andar.',
     name: 'pergaminho de mapeamento mágico',
-    info: 'Quando este pergaminho for lido, uma imagem de clareza cristalina será entalhada em sua memória, alertando você sobre a configuração precisa deste nível e revelando todos os seus segredos ocultos. As localizações de itens e de criaturas permanecerão desconhecidas.',
+    info: 'Quando este pergaminho for lido, uma imagem de clareza cristalina será entalhada em sua memória, alertando você sobre a configuração precisa deste andar e revelando todos os seus segredos ocultos. As localizações de itens e de criaturas permanecerão desconhecidas.',
   },
   ScrollOfMirrorImage: {
     name: 'pergaminho da imagem espelhada',
@@ -75,7 +75,7 @@ export default {
     teleported: 'Em um piscar de olhos, você foi teletransportado para outro lugar no andar.',
     noTeleport: 'A forte aura mágica deste lugar impede seu teletransporte!',
     name: 'pergaminho de teletransportação',
-    info: 'O feitiço neste pergaminho transporta instantaneamente o leitor para um local aleatório no nível da masmorra. Ele pode ser usado para escapar de uma situação perigosa, mas um leitor azarado pode acabar em um lugar ainda mais perigoso.',
+    info: 'O feitiço neste pergaminho transporta instantaneamente o leitor para um local aleatório no andar da masmorra. Ele pode ser usado para escapar de uma situação perigosa, mas um leitor azarado pode acabar em um lugar ainda mais perigoso.',
   },
   ScrollOfTerror: {
     name: 'pergaminho do terror',
@@ -93,6 +93,6 @@ export default {
   ScrollOfWipeOut: {
     blinded: 'Você não pode ler um pergaminho enquanto estiver cego.',
     name: 'pergaminho da aniquilação',
-    info: 'Leia este pergaminho para liberar a ira dos espíritos da masmorra, matando tudo no nível atual. Bem, quase tudo. Algumas das criaturas mais poderosas podem não ser afetadas.',
+    info: 'Leia este pergaminho para liberar a ira dos espíritos da masmorra, matando tudo no andar atual. Bem, quase tudo. Algumas das criaturas mais poderosas podem não ser afetadas.',
   },
 } satisfies Translation<typeof en, 'pt-BR'>;

@@ -23,7 +23,9 @@ export default {
     reason: '对着英文复读后改正，统一用字、标点和术语',
   },
   'Armor.enchanted': ['remixed', 'MeleeWeapon_Info5'],
-  'Armor.absorb': { own: '照简体对应句写：来源由几段拼成的句子不通顺，或意思和原版不符' },
+  'Armor.absorb': {
+    own: '照简体对应句写：来源由几段拼成的句子不通顺，或意思和原版不符，未经母语者审校',
+  },
   'Armor.encumberedWorn': { from: ['remixed', 'Armor_Info2'], reason: '只差引号和空白' },
   'Armor.encumberedUnworn': {
     from: ['remixed', 'Armor_Info3'],
@@ -45,8 +47,12 @@ export default {
     edits: [['對您', '對你']],
     reason: '把 Armor_Info5 几段拼成整句；对着英文复读后改正，统一用字、标点和术语',
   },
-  'Armor.wearing': { own: '照简体对应句写：来源由几段拼成的句子不通顺，或意思和原版不符' },
-  'Armor.wearingCursed': { own: '照简体对应句写：来源由几段拼成的句子不通顺，或意思和原版不符' },
+  'Armor.wearing': {
+    own: '照简体对应句写：来源由几段拼成的句子不通顺，或意思和原版不符，未经母语者审校',
+  },
+  'Armor.wearingCursed': {
+    own: '照简体对应句写：来源由几段拼成的句子不通顺，或意思和原版不符，未经母语者审校',
+  },
   'Armor.lurking': {
     from: ['remixed', 'Armor_Info8'],
     edits: [

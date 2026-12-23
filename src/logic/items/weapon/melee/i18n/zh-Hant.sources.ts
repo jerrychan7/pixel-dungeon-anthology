@@ -6,16 +6,16 @@ import type { en } from './en';
 // 第三项是取用时去掉的后缀。own 是没照抄的原因。
 export default {
   'MeleeWeapon.intro.plain': {
-    own: '照简体对应句写：来源由几段拼成的句子不通顺，或意思和原版不符',
+    own: '照简体对应句写：来源由几段拼成的句子不通顺，或意思和原版不符，未经母语者审校',
   },
   'MeleeWeapon.intro.upgraded': {
-    own: '照简体对应句写：来源由几段拼成的句子不通顺，或意思和原版不符',
+    own: '照简体对应句写：来源由几段拼成的句子不通顺，或意思和原版不符，未经母语者审校',
   },
   'MeleeWeapon.intro.degraded': {
-    own: '照简体对应句写：来源由几段拼成的句子不通顺，或意思和原版不符',
+    own: '照简体对应句写：来源由几段拼成的句子不通顺，或意思和原版不符，未经母语者审校',
   },
   'MeleeWeapon.intro.broken': {
-    own: '照简体对应句写：来源由几段拼成的句子不通顺，或意思和原版不符',
+    own: '照简体对应句写：来源由几段拼成的句子不通顺，或意思和原版不符，未经母语者审校',
   },
   'MeleeWeapon.damage': ['remixed', 'MeleeWeapon_Info2a', '\\s+'],
   'MeleeWeapon.typicalDamage': ['remixed', 'MeleeWeapon_Info2b'],
@@ -30,7 +30,7 @@ export default {
     reason: '照简体对应句写：来源由几段拼成的句子不通顺，或意思和原版不符',
   },
   'MeleeWeapon.balance.slow': {
-    own: '照简体对应句写：来源由几段拼成的句子不通顺，或意思和原版不符',
+    own: '照简体对应句写：来源由几段拼成的句子不通顺，或意思和原版不符，未经母语者审校',
   },
   'MeleeWeapon.balance.accurate': {
     from: ['shattered', 'items.weapon.melee.battleaxe.stats_desc'],
@@ -41,16 +41,16 @@ export default {
     reason: '照简体对应句写：来源由几段拼成的句子不通顺，或意思和原版不符',
   },
   'MeleeWeapon.balance.fastAccurate': {
-    own: '照简体对应句写：来源由几段拼成的句子不通顺，或意思和原版不符',
+    own: '照简体对应句写：来源由几段拼成的句子不通顺，或意思和原版不符，未经母语者审校',
   },
   'MeleeWeapon.balance.fastInaccurate': {
-    own: '照简体对应句写：来源由几段拼成的句子不通顺，或意思和原版不符',
+    own: '照简体对应句写：来源由几段拼成的句子不通顺，或意思和原版不符，未经母语者审校',
   },
   'MeleeWeapon.balance.slowAccurate': {
-    own: '照简体对应句写：来源由几段拼成的句子不通顺，或意思和原版不符',
+    own: '照简体对应句写：来源由几段拼成的句子不通顺，或意思和原版不符，未经母语者审校',
   },
   'MeleeWeapon.balance.slowInaccurate': {
-    own: '照简体对应句写：来源由几段拼成的句子不通顺，或意思和原版不符',
+    own: '照简体对应句写：来源由几段拼成的句子不通顺，或意思和原版不符，未经母语者审校',
   },
   'MeleeWeapon.balancedSpeed': ['remixed', 'MeleeWeapon_Info4a', '\\s+'],
   'MeleeWeapon.balancedAccuracy': ['remixed', 'MeleeWeapon_Info4b', '\\s+'],
@@ -80,7 +80,9 @@ export default {
     edits: [['您已經握著這件%s', '你正握著這把{name}']],
     reason: '照简体对应句写：来源由几段拼成的句子不通顺，或意思和原版不符',
   },
-  'MeleeWeapon.heldCursed': { own: '照简体对应句写：来源由几段拼成的句子不通顺，或意思和原版不符' },
+  'MeleeWeapon.heldCursed': {
+    own: '照简体对应句写：来源由几段拼成的句子不通顺，或意思和原版不符，未经母语者审校',
+  },
   'MeleeWeapon.lurking': {
     from: ['remixed', 'MeleeWeapon_Info7c'],
     edits: [

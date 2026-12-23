@@ -45,7 +45,11 @@ export default {
     edits: [['Berries deste arbusto tem', 'As frutas deste arbusto têm']],
     reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
   },
-  'Rotberry.roar': ['remixed', 'WandMaker_RotberryInfo'],
+  'Rotberry.roar': {
+    from: ['remixed', 'WandMaker_RotberryInfo'],
+    edits: [['todo o calabouço', 'toda a masmorra']],
+    reason: '按术语对照表统一叫法',
+  },
   'Sorrowmoss.name': ['shattered', 'plants.sorrowmoss.name'],
   'Sorrowmoss.desc': ['shattered', 'plants.sorrowmoss.desc'],
   'Sungrass.name': ['shattered', 'plants.sungrass.name'],

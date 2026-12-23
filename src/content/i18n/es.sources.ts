@@ -102,34 +102,87 @@ export default {
   'Challenges.swarmIntelligence': ['shattered', 'challenges.swarm_intelligence'],
   'Challenges.darkness': ['shattered', 'challenges.darkness'],
   'Challenges.noScrolls': ['shattered', 'challenges.no_scrolls'],
-  'ResultDescriptions.mob': ['remixed', 'ResultDescriptions_Mob'],
-  'ResultDescriptions.boss': ['remixed', 'ResultDescriptions_Boss'],
+  'ResultDescriptions.mob': {
+    from: ['remixed', 'ResultDescriptions_Mob'],
+    edits: [['en el nivel', 'en el piso']],
+    reason: '按术语对照表统一楼层的叫法，和角色、物品的等级分开',
+  },
+  'ResultDescriptions.boss': {
+    from: ['remixed', 'ResultDescriptions_Boss'],
+    edits: [['en el nivel', 'en el piso']],
+    reason: '按术语对照表统一楼层的叫法，和角色、物品的等级分开',
+  },
   'ResultDescriptions.wand': {
     from: ['remixed', 'ResultDescriptions_Wand'],
-    edits: [['pot tu propio %1$s en el nivel %2$d', 'por tu propia {wand} en el nivel {depth}']],
+    edits: [
+      ['pot tu propio %1$s en el nivel %2$d', 'por tu propia {wand} en el nivel {depth}'],
+      ['en el nivel', 'en el piso'],
+    ],
     reason: '按术语对照表统一，顺带改错字和语法',
   },
-  'ResultDescriptions.glyph': ['remixed', 'ResultDescriptions_Boss'],
+  'ResultDescriptions.glyph': {
+    from: ['remixed', 'ResultDescriptions_Boss'],
+    edits: [['en el nivel', 'en el piso']],
+    reason: '按术语对照表统一楼层的叫法，和角色、物品的等级分开',
+  },
   'ResultDescriptions.bomb': {
     own: '自译，未经母语者审校',
   },
-  'ResultDescriptions.trap': ['remixed', 'ResultDescriptions_Trap'],
-  'ResultDescriptions.burning': ['remixed', 'ResultDescriptions_Burning'],
-  'ResultDescriptions.hunger': ['remixed', 'ResultDescriptions_Hunger'],
-  'ResultDescriptions.poison': ['remixed', 'ResultDescriptions_Poison'],
-  'ResultDescriptions.gas': ['remixed', 'ResultDescriptions_Gas'],
-  'ResultDescriptions.bleeding': ['remixed', 'ResultDescriptions_Bleeding'],
+  'ResultDescriptions.trap': {
+    from: ['remixed', 'ResultDescriptions_Trap'],
+    edits: [['en el nivel', 'en el piso']],
+    reason: '按术语对照表统一楼层的叫法，和角色、物品的等级分开',
+  },
+  'ResultDescriptions.burning': {
+    from: ['remixed', 'ResultDescriptions_Burning'],
+    edits: [['en el nivel', 'en el piso']],
+    reason: '按术语对照表统一楼层的叫法，和角色、物品的等级分开',
+  },
+  'ResultDescriptions.hunger': {
+    from: ['remixed', 'ResultDescriptions_Hunger'],
+    edits: [['en el nivel', 'en el piso']],
+    reason: '按术语对照表统一楼层的叫法，和角色、物品的等级分开',
+  },
+  'ResultDescriptions.poison': {
+    from: ['remixed', 'ResultDescriptions_Poison'],
+    edits: [['en el nivel', 'en el piso']],
+    reason: '按术语对照表统一楼层的叫法，和角色、物品的等级分开',
+  },
+  'ResultDescriptions.gas': {
+    from: ['remixed', 'ResultDescriptions_Gas'],
+    edits: [['en el nivel', 'en el piso']],
+    reason: '按术语对照表统一楼层的叫法，和角色、物品的等级分开',
+  },
+  'ResultDescriptions.bleeding': {
+    from: ['remixed', 'ResultDescriptions_Bleeding'],
+    edits: [['en el nivel', 'en el piso']],
+    reason: '按术语对照表统一楼层的叫法，和角色、物品的等级分开',
+  },
   'ResultDescriptions.ooze': {
     from: ['remixed', 'ResultDescriptions_Ooze'],
-    edits: [['caústico en el nivel %d', 'cáustico en el nivel {depth}']],
+    edits: [
+      ['caústico en el nivel %d', 'cáustico en el nivel {depth}'],
+      ['en el nivel', 'en el piso'],
+    ],
     reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
   },
-  'ResultDescriptions.fall': ['remixed', 'ResultDescriptions_Fall'],
+  'ResultDescriptions.fall': {
+    from: ['remixed', 'ResultDescriptions_Fall'],
+    edits: [['en el nivel', 'en el piso']],
+    reason: '按术语对照表统一楼层的叫法，和角色、物品的等级分开',
+  },
   'ResultDescriptions.win': ['shattered', 'rankings$record.won'],
   'ResultDescriptions.viscosity': {
     own: '自译，未经母语者审校',
   },
-  'WndStory.sewers': ['remixed', 'WndStory_Sewers'],
+  'WndStory.sewers': {
+    from: ['remixed', 'WndStory_Sewers'],
+    edits: [
+      ['sus niveles superiores', 'sus pisos superiores'],
+      ['estos niveles', 'estos pisos'],
+    ],
+    reason: '按术语对照表统一楼层的叫法，和角色、物品的等级分开',
+  },
   'WndStory.prison': {
     from: ['remixed', 'WndStory_Prision'],
     edits: [['ha', 'a']],
@@ -153,7 +206,11 @@ export default {
     ],
     reason: '按术语表、上下文和原版意思改过',
   },
-  'WndStory.halls': ['remixed', 'WndStory_Halls'],
+  'WndStory.halls': {
+    from: ['remixed', 'WndStory_Halls'],
+    edits: [['estos niveles', 'estos pisos']],
+    reason: '按术语对照表统一楼层的叫法，和角色、物品的等级分开',
+  },
   'IntroScene.text': {
     from: ['remixed', 'IntroScene_Txt'],
     edits: [

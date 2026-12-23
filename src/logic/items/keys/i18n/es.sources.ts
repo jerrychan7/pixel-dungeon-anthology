@@ -9,7 +9,10 @@ export default {
   'GoldenKey.info': ['remixed', 'GoldenKey_Info'],
   'IronKey.fromDepth': {
     from: ['remixed', 'IronKey_FromDepth'],
-    edits: [['hierro de la profundidad %d', 'acero de la profundidad {depth}']],
+    edits: [
+      ['hierro de la profundidad %d', 'acero de la profundidad {depth}'],
+      ['de la profundidad', 'del piso'],
+    ],
     reason: '按术语对照表统一，顺带改错字和语法',
   },
   'IronKey.name': ['shattered', 'items.keys.ironkey.name'],

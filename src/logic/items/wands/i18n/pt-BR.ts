@@ -103,6 +103,6 @@ export default {
     name: 'Varinha do Teleporte',
     teleported: '{name} teleportou {target} para algum lugar',
     nothing: 'nada aconteceu',
-    info: 'Uma explosão desta varinha teleportará uma criatura contra a sua vontade para um lugar aleatório no nível atual.',
+    info: 'Uma explosão desta varinha teleportará uma criatura contra a sua vontade para um lugar aleatório no andar atual.',
   },
 } satisfies Translation<typeof en, 'pt-BR'>;

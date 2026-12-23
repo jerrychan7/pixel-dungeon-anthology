@@ -32,7 +32,11 @@ export default {
   },
   'EarthrootArmor.name': ['shattered', 'plants.earthroot$armor.name'],
   'Fadeleaf.name': ['shattered', 'plants.fadeleaf.name'],
-  'Fadeleaf.desc': ['shattered', 'plants.fadeleaf.desc'],
+  'Fadeleaf.desc': {
+    from: ['shattered', 'plants.fadeleaf.desc'],
+    edits: [['dans le niveau actuel', "de l'étage actuel"]],
+    reason: '按术语对照表统一楼层的叫法，和角色、物品的等级分开',
+  },
   'Firebloom.name': ['shattered', 'plants.firebloom.name'],
   'Firebloom.desc': ['shattered', 'plants.firebloom.desc'],
   'Icecap.name': ['shattered', 'plants.icecap.name'],

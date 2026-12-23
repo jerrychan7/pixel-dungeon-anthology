@@ -22,7 +22,7 @@ export default {
   },
   Fadeleaf: {
     name: 'roséclipse',
-    desc: 'Toute créature touchant une roséclipse est immédiatement téléportée de manière aléatoire vers un autre endroit dans le niveau actuel.',
+    desc: "Toute créature touchant une roséclipse est immédiatement téléportée de manière aléatoire vers un autre endroit de l'étage actuel.",
   },
   Firebloom: {
     name: 'pyroflore',

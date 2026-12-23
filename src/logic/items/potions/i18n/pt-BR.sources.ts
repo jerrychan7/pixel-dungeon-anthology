@@ -91,11 +91,22 @@ export default {
     edits: [['flui naturalmente através de', 'vai percorrer']],
     reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
   },
-  'PotionOfMight.status': ['remixed', 'PotionOfMight_StaApply'],
+  'PotionOfMight.status': {
+    from: ['remixed', 'PotionOfMight_StaApply'],
+    edits: [
+      ['str', 'força'],
+      ['ht', 'vida'],
+    ],
+    reason: '仓库译文没译 str、ht',
+  },
   'PotionOfMindVision.name': ['shattered', 'items.potions.potionofmindvision.name'],
   'PotionOfMindVision.desc': ['shattered', 'items.potions.potionofmindvision.desc'],
   'PotionOfMindVision.others': ['shattered', 'items.potions.potionofmindvision.see_mobs'],
-  'PotionOfMindVision.alone': ['shattered', 'items.potions.potionofmindvision.see_none'],
+  'PotionOfMindVision.alone': {
+    from: ['shattered', 'items.potions.potionofmindvision.see_none'],
+    edits: [['neste nível', 'neste andar']],
+    reason: '按术语对照表统一楼层的叫法，和角色、物品的等级分开',
+  },
   'PotionOfParalyticGas.name': ['shattered', 'items.potions.potionofparalyticgas.name'],
   'PotionOfParalyticGas.desc': ['shattered', 'items.potions.potionofparalyticgas.desc'],
   'PotionOfPurity.name': ['remixed', 'PotionOfPurity_Name'],
@@ -105,7 +116,11 @@ export default {
   'PotionOfStrength.name': ['shattered', 'items.potions.potionofstrength.name'],
   'PotionOfStrength.desc': ['shattered', 'items.potions.potionofstrength.desc'],
   'PotionOfStrength.apply': ['remixed', 'PotionOfMight_Apply'],
-  'PotionOfStrength.status': ['remixed', 'PotionOfStrength_StaApply'],
+  'PotionOfStrength.status': {
+    from: ['remixed', 'PotionOfStrength_StaApply'],
+    edits: [['str', 'força']],
+    reason: '仓库译文没译 str',
+  },
   'PotionOfToxicGas.name': ['shattered', 'items.potions.potionoftoxicgas.name'],
   'PotionOfToxicGas.desc': {
     from: ['shattered', 'items.potions.potionoftoxicgas.desc'],

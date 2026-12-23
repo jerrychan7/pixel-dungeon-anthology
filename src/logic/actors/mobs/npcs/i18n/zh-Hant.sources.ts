@@ -206,7 +206,7 @@ export default {
     reason: '按术语表统一称呼和写法',
   },
   'Wandmaker.name': ['shattered', 'actors.mobs.npcs.wandmaker.name'],
-  'Wandmaker.defenseVerb': { own: 'remixed 译成了「全神贯注」，意思不对' },
+  'Wandmaker.defenseVerb': { own: 'remixed 译成了「全神贯注」，意思不对，未经母语者审校' },
   'Wandmaker.desc': {
     from: ['remixed', 'WandMaker_Desc'],
     edits: [

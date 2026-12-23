@@ -7,7 +7,7 @@ import type { Translation } from '@shared/i18n';
 export default {
   ItemSlot: {
     empty: 'пусто',
-    depth: 'уровень {depth}',
+    depth: 'этаж {depth}',
     strength: 'сила {strength}',
     strengthTypical: 'сила {strength} (обычно)',
     tooHeavy: 'слишком тяжело',

@@ -60,7 +60,7 @@ export default {
     info: '이 작은 꿀단지에는 꿀이 많지 않지만, 황금 벌 한 마리가 들어 있으며 떠나려 하지 않습니다.',
   },
   KindOfWeapon: {
-    equipCursed: '{item} 주위로 몰려드는 강한 느낌에 당신은 잠시 주춤했습니다.',
+    equipCursed: '당신은 움찔했습니다. 손이 저도 모르게 {item}을(를) 꽉 움켜쥡니다.',
   },
   LloydsBeacon: {
     preventing: '이 장소에 있는 강력한 마법 오라가 로이드의 신호기 사용을 방해했습니다!',

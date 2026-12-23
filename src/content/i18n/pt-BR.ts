@@ -82,25 +82,25 @@ export default {
     noScrolls: 'Runas proibidas',
   },
   ResultDescriptions: {
-    mob: 'Morto por {mob} no nível {depth}',
-    boss: 'Morto pelo {boss} no nível {depth}',
-    wand: 'Morto pela sua própria {wand} no nível {depth}',
-    glyph: 'Morto pelo {glyph} no nível {depth}',
-    bomb: 'Morto pela explosão de uma bomba no nível {depth}',
-    trap: 'Morto por uma descarga de {trap} no nível {depth}',
-    burning: 'Queimou até a morte no nível {depth}',
-    hunger: 'Passou fome até a morte no nível {depth}',
-    poison: 'Morreu por envenenamento no nível {depth}',
-    gas: 'Morreu por gás tóxico no nível {depth}',
-    bleeding: 'Sangrou até a morte no nível {depth}',
-    ooze: 'Morto por muco cáustico no nível {depth}',
-    fall: 'Morreu caindo no nível {depth}',
+    mob: 'Morto por {mob} no andar {depth}',
+    boss: 'Morto pelo {boss} no andar {depth}',
+    wand: 'Morto pela sua própria {wand} no andar {depth}',
+    glyph: 'Morto pelo {glyph} no andar {depth}',
+    bomb: 'Morto pela explosão de uma bomba no andar {depth}',
+    trap: 'Morto por uma descarga de {trap} no andar {depth}',
+    burning: 'Queimou até a morte no andar {depth}',
+    hunger: 'Passou fome até a morte no andar {depth}',
+    poison: 'Morreu por envenenamento no andar {depth}',
+    gas: 'Morreu por gás tóxico no andar {depth}',
+    bleeding: 'Sangrou até a morte no andar {depth}',
+    ooze: 'Morto por muco cáustico no andar {depth}',
+    fall: 'Morreu caindo no andar {depth}',
     win: 'Amuleto de Yendor obtido',
     viscosity: 'glifo de viscosidade',
   },
   WndStory: {
     sewers:
-      'O Calabouço situa-se abaixo da cidade e seus níveis superiores constituem, na verdade, o sistema de esgoto da cidade. Sendo teoricamente uma parte da cidade, estes níveis não são tão perigosos. Ninguém vai chamá-lo de um lugar seguro, mas pelo menos você não vai precisar lidar com magia maligna aqui.',
+      'A Masmorra situa-se abaixo da cidade e seus andares superiores constituem, na verdade, o sistema de esgoto da cidade. Sendo teoricamente uma parte da cidade, estes andares não são tão perigosos. Ninguém vai chamá-lo de um lugar seguro, mas pelo menos você não vai precisar lidar com magia maligna aqui.',
     prison:
       'Muitos anos atrás, uma prisão subterrânea foi construída aqui para os criminosos mais perigosos. Na época parecia uma ideia muito inteligente, já que era realmente muito difícil fugir deste lugar. Mas logo um miasma sombrio começou a subir das profundezas, enlouquecendo prisioneiros e guardas. No fim, a prisão foi abandonada, embora alguns condenados tenham sido deixados trancados aqui.',
     caves:
@@ -108,9 +108,9 @@ export default {
     metropolis:
       'A Metrópole dos Anões já foi a maior das cidades-estado anãs. Em seu auge, o exército mecanizado dos anões repeliu com sucesso a invasão do antigo deus e de seu exército de demônios. Mas dizem que os guerreiros que retornaram trouxeram consigo sementes de corrupção, e que aquela vitória foi o começo do fim para o reino subterrâneo.',
     halls:
-      'No passado, estes níveis eram os arredores da Metrópole. Depois da custosa vitória na guerra contra o antigo deus, os anões estavam enfraquecidos demais para expulsar os demônios restantes. Aos poucos, os demônios apertaram seu domínio sobre este lugar, que agora é chamado de Salões Demoníacos.\n\nPouquíssimos aventureiros já desceram tão fundo...',
+      'No passado, estes andares eram os arredores da Metrópole. Depois da custosa vitória na guerra contra o antigo deus, os anões estavam enfraquecidos demais para expulsar os demônios restantes. Aos poucos, os demônios apertaram seu domínio sobre este lugar, que agora é chamado de Salões Demoníacos.\n\nPouquíssimos aventureiros já desceram tão fundo...',
   },
   IntroScene: {
-    text: 'Muitos heróis de todos os tipos se aventuraram no calabouço antes de você. Alguns deles voltaram com tesouros e artefatos mágicos, mas nunca mais se ouviu falar da maioria deles. E nenhum conseguiu recuperar o Amuleto de Yendor, que dizem estar oculto nas profundezas do calabouço.\n\nVocê se considera pronto para o desafio, e o mais importante, você sente que a sorte sorri para você. Está na hora de iniciar a sua própria aventura!',
+    text: 'Muitos heróis de todos os tipos se aventuraram na masmorra antes de você. Alguns deles voltaram com tesouros e artefatos mágicos, mas nunca mais se ouviu falar da maioria deles. E nenhum conseguiu recuperar o Amuleto de Yendor, que dizem estar oculto nas profundezas da masmorra.\n\nVocê se considera pronto para o desafio, e o mais importante, você sente que a sorte sorri para você. Está na hora de iniciar a sua própria aventura!',
   },
 } satisfies Translation<typeof en, 'pt-BR'>;

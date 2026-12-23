@@ -19,7 +19,7 @@ export default {
     name: '실명',
   },
   Burning: {
-    burnsUp: '{item}에 불이 붙었습니다!',
+    burnsUp: '{item}이(가) 불타 없어졌습니다!',
     death: '당신은 불타 사망했습니다...',
     name: '연소',
   },

@@ -30,7 +30,11 @@ export default {
   'Wand.broken': {
     own: '自译，未经母语者审校',
   },
-  'Wand.unknownName': ['remixed', 'Wand_Name'],
+  'Wand.unknownName': {
+    from: ['remixed', 'Wand_Name'],
+    edits: [['varita %s', 'varita de %s']],
+    reason: '对照英文改语法：填进去的词要接得通',
+  },
   'Wand.woods.holly': ['remixed', 'Wand_Wood_Types_0'],
   'Wand.woods.yew': ['remixed', 'Wand_Wood_Types_1'],
   'Wand.woods.ebony': ['remixed', 'Wand_Wood_Types_2'],
@@ -157,5 +161,9 @@ export default {
     reason: '原译漏了 ha；按术语对照表、对照英文核对意思，改错译、错字和语法',
   },
   'WandOfTeleportation.nothing': ['remixed', 'WandOfAmok_Info1'],
-  'WandOfTeleportation.info': ['remixed', 'WandOfTeleportation_Info'],
+  'WandOfTeleportation.info': {
+    from: ['remixed', 'WandOfTeleportation_Info'],
+    edits: [['mismo nivel', 'mismo piso']],
+    reason: '按术语对照表统一楼层的叫法，和角色、物品的等级分开',
+  },
 } satisfies TranslationSources<typeof en>;

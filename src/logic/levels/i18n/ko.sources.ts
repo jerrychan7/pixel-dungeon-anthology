@@ -36,7 +36,7 @@ export default {
     from: ['remixed', 'Level_TileParalyticTrap'],
     reason: '对照英文复查后修改（术语、语体、人称或错误）',
   },
-  'Level.poisonTrapName': { own: '按译名表（remixed:Level_TilePoisonTrap）' },
+  'Level.poisonTrapName': { own: '按译名表（remixed:Level_TilePoisonTrap），未经母语者审校' },
   'Level.alarmTrapName': ['remixed', 'Level_TileAlarmTrap'],
   'Level.lightningTrapName': ['remixed', 'LightningTrap_Name'],
   'Level.grippingTrapName': ['shattered', 'levels.traps.grippingtrap.name'],

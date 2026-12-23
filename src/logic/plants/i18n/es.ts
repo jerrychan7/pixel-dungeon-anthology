@@ -22,7 +22,7 @@ export default {
   },
   Fadeleaf: {
     name: 'Esfumahoja',
-    desc: 'Tocar una Esfumahoja teletransportará a cualquier criatura a un lugar aleatorio del nivel actual.',
+    desc: 'Tocar una Esfumahoja teletransportará a cualquier criatura a un lugar aleatorio del piso actual.',
   },
   Firebloom: {
     name: 'Florígnea',
@@ -35,7 +35,7 @@ export default {
   Rotberry: {
     name: 'Putrebaya',
     desc: 'Las bayas de este arbusto tienen un sabor dulce, dulce como la muerte.',
-    roar: '¡La semilla emite un rugido que resuena a través del calabozo!',
+    roar: '¡La semilla emite un rugido que resuena a través de la mazmorra!',
   },
   Sorrowmoss: {
     name: 'Musgopena',

@@ -25,7 +25,7 @@ export default {
       diamond: 'de diamante',
       opal: 'de ópalo',
       garnet: 'de granate',
-      ruby: 'rubí',
+      ruby: 'de rubí',
       amethyst: 'de amatista',
       topaz: 'de topacio',
       onyx: 'de ónix',

@@ -21,7 +21,7 @@ export default {
   },
   BadgesScene: {
     title: 'Seus Emblemas',
-    locked: 'Medalha bloqueada',
+    locked: 'Emblema bloqueado',
   },
   ExitButton: {
     back: 'Voltar',
