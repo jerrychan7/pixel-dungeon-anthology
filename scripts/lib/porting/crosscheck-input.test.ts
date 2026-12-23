@@ -437,8 +437,8 @@ describe('status 的互查：能算的时候', () => {
     ]);
     expect(run.md).toContain(`## ${TITLE}\n\n共 0 个条目没有被调研文档指到，互查通过。`);
     expect(run.coverage?.errors).toEqual([]);
-    expect(run.text).toContain('已移植 1');
-    expect(run.text).toContain('已验证 1');
+    expect(run.text).toContain('只有「对应」声明的条目 1');
+    expect(run.text).toContain('有「覆盖」声明的条目 1');
   });
 
   it('没有调研文档指到时条目列出来，退出 1；类自己未开始、但成员有已移植的，类声明也列；coverage.md 里也有这一段，已验证的写已验证', async () => {

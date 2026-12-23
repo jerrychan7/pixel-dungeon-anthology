@@ -1,7 +1,7 @@
 // 从 Java 文本里找类声明的结束行：类体左花括号所在的那一行，注解参数、注释、字符串里的花括号都不算。
 // 也找字段、常量、枚举常量紧挨在前面的注解从哪一行开始：连续注解、跨行注解都算，空行、Javadoc、普通注释不算。
 import { describe, expect, it } from 'vitest';
-import { annotationStartLine, declEndLine } from './java-source.ts';
+import { annotationStartLine, declEndLine, hasMethodBody } from './java-source.ts';
 
 describe('declEndLine', () => {
   it('左花括号和声明在同一行时就是这一行', () => {
@@ -126,5 +126,17 @@ describe('annotationStartLine', () => {
   it('带包名的注解和前后有空白的注解写法', () => {
     expect(annotationStartLine(['@java.lang.Deprecated', 'int x;'], 2)).toBe(1);
     expect(annotationStartLine(['    @Deprecated   ', 'int x;'], 2)).toBe(1);
+  });
+});
+
+describe('hasMethodBody', () => {
+  it.each([
+    ['有花括号', ['void a() {', '}'], true],
+    ['抽象方法', ['public abstract void a();'], false],
+    ['接口方法，参数折行', ['void a( int x,', '\tint y );'], false],
+    ['注解参数里的花括号和分号不算', ['@SuppressWarnings({";"})', 'void a() {}'], true],
+    ['注释里的花括号不算', ['abstract void a() /* { */ // {', ';'], false],
+  ])('%s', (_, lines, expected) => {
+    expect(hasMethodBody(lines, 1)).toBe(expected);
   });
 });

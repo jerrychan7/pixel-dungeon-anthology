@@ -51,7 +51,12 @@ describe('ledgerShapeErrors：清单的形状', () => {
     );
     const legacy = {
       repos: [
-        { ...REPO, java: [{ file: 'src/Hero.java', items: [withoutDeclEnd, { kind: 'method' }] }] },
+        {
+          ...REPO,
+          java: [
+            { file: 'src/Hero.java', items: [withoutDeclEnd, { kind: 'method', hasBody: true }] },
+          ],
+        },
       ],
     };
     expect(ledgerShapeErrors(legacy)).toEqual([
@@ -62,11 +67,25 @@ describe('ledgerShapeErrors：清单的形状', () => {
     expect(ledgerShapeErrors({ repos: [{ ...REPO, java: [null, { items: 'x' }] }] })).toEqual([]);
   });
 
+  it('方法条目要有布尔的 hasBody（清单）和 testable（覆盖率）：旧代码生成的文件不认', () => {
+    const item = { id: 'x#A', kind: 'method', status: '未开始' };
+    const ledger = { repos: [{ ...REPO, java: [{ items: [item, { ...item, hasBody: 1 }] }] }] };
+    expect(ledgerShapeErrors(ledger)).toEqual([
+      'repos[0].java[0].items[0]: 缺少必填的属性 hasBody',
+      'repos[0].java[0].items[1].hasBody: 必须是布尔值，现在是「1」',
+    ]);
+    expect(coverageShapeErrors({ ...COVERAGE, items: [item] })).toEqual([
+      'items[0]: 缺少必填的属性 testable',
+    ]);
+  });
+
   it.each(['class', 'interface', 'enum', 'method', 'field', 'constant', 'enumMember'])(
     '清单里条目的 kind 是「%s」时算对',
     (kind) => {
       expect(
-        ledgerShapeErrors({ repos: [{ ...REPO, java: [{ items: [{ ...CLASS_ITEM, kind }] }] }] }),
+        ledgerShapeErrors({
+          repos: [{ ...REPO, java: [{ items: [{ ...CLASS_ITEM, kind, hasBody: true }] }] }],
+        }),
       ).toEqual([]);
     },
   );
@@ -76,7 +95,7 @@ describe('ledgerShapeErrors：清单的形状', () => {
       { id: 'x#A', name: 'A' },
       { id: 'x#B', kind: '成员', name: 'B' },
       { id: 'x#C', kind: 7, name: 'C' },
-      { id: 'x#D', kind: 'method', name: 'D' },
+      { id: 'x#D', kind: 'method', name: 'D', hasBody: true },
     ];
     const broken = { repos: [{ ...REPO, java: [{ items }] }] };
     expect(ledgerShapeErrors(broken)).toEqual([
@@ -177,14 +196,20 @@ describe('coverageShapeErrors：覆盖率的形状', () => {
     '条目的 kind 是「%s」时算对',
     (kind) => {
       expect(
-        coverageShapeErrors({ ...COVERAGE, items: [{ id: 'x#A', kind, status: '未开始' }] }),
+        coverageShapeErrors({
+          ...COVERAGE,
+          items: [{ id: 'x#A', kind, status: '未开始', testable: true }],
+        }),
       ).toEqual([]);
     },
   );
 
   it.each(['未开始', '已移植', '已验证', '排除'])('条目的状态是「%s」时算对', (status) => {
     expect(
-      coverageShapeErrors({ ...COVERAGE, items: [{ id: 'x#A', kind: 'method', status }] }),
+      coverageShapeErrors({
+        ...COVERAGE,
+        items: [{ id: 'x#A', kind: 'method', status, testable: true }],
+      }),
     ).toEqual([]);
   });
 
@@ -203,8 +228,8 @@ describe('coverageShapeErrors：覆盖率的形状', () => {
 
   it('条目的状态不合法、id 不是字符串、缺 status，各记一句', () => {
     const items = [
-      { id: 'x#A', kind: 'method', status: '完成' },
-      { id: 7, kind: 'method', status: '排除' },
+      { id: 'x#A', kind: 'method', status: '完成', testable: true },
+      { id: 7, kind: 'method', status: '排除', testable: false },
       { id: 'x#C', kind: 'field' },
       { id: 'x#D', kind: 'enumMember', status: null },
     ];

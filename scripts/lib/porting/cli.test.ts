@@ -96,6 +96,7 @@ const LEDGER = {
               startLine: line,
               endLine: line + 1,
               constructor: false,
+              hasBody: true,
               signature: 'public boolean ready()',
               anonymous: 0,
             })),
@@ -107,6 +108,7 @@ const LEDGER = {
               startLine: 18,
               endLine: 24,
               constructor: false,
+              hasBody: true,
               signature: 'public boolean actInteract()',
               anonymous: 0,
             },
@@ -226,7 +228,10 @@ const HERO_JAVA = [
   '',
   'public class Hero {',
   '\tpublic String STR;',
-  ...Array.from({ length: 31 }, (_, index) => `\t// 第 ${index + 5} 行`),
+  // 第 10、14、18 行是三个方法的声明，都带方法体。
+  ...Array.from({ length: 31 }, (_, index) =>
+    [10, 14, 18].includes(index + 5) ? '\tpublic boolean m() {}' : `\t// 第 ${index + 5} 行`,
+  ),
   '}',
 ].join('\n');
 
@@ -599,8 +604,8 @@ describe('status', () => {
     write('src/hero/Hero.test.ts', HERO_TEST);
     const result = await statusInProcess();
     expect(result.status).toBe(0);
-    expect(result.stdout).toContain('已移植 1');
-    expect(result.stdout).toContain('已验证 1');
+    expect(result.stdout).toContain('只有「对应」声明的条目 1');
+    expect(result.stdout).toContain('有「覆盖」声明的条目 1');
     expect(result.stdout).toContain('未开始 3');
     expect(result.stdout).toContain('进行 1');
     // 源文件与测试文件的声明对得上：这一节是 0 处。
@@ -679,7 +684,7 @@ describe('status', () => {
       `src/hero/Hero.test.ts:1:7 条目 ${ACT} 只有测试的「覆盖：」声明，没有任何源文件的「对应」声明。在对应源文件开头的「对应」里补上它，或去掉测试里的这条。`,
     );
     // 状态照样算已验证：这一条只报出来，不改状态的算法。
-    expect(result.stdout).toContain('已验证 1');
+    expect(result.stdout).toContain('有「覆盖」声明的条目 1');
     const md = readFileSync(join(root, 'porting.ignore/coverage.md'), 'utf8');
     expect(md).toContain(
       `## ${TEST_ONLY}\n- \`src/hero/Hero.test.ts:1:7\`：条目 ${ACT} 只有测试的「覆盖：」声明`,
@@ -691,8 +696,8 @@ describe('status', () => {
     const result = await statusInProcess();
     expect(result.status).toBe(0);
     expect(result.stdout).toContain(`${TEST_ONLY}：0 处`);
-    expect(result.stdout).toContain('已移植 1');
-    expect(result.stdout).toContain('已验证 0');
+    expect(result.stdout).toContain('只有「对应」声明的条目 1');
+    expect(result.stdout).toContain('有「覆盖」声明的条目 0');
   });
 
   it('声明写在文件头之外的不采信，列出来但不影响退出码', () => {
@@ -700,7 +705,7 @@ describe('status', () => {
     const result = run('status');
     expect(result.status).toBe(0);
     expect(result.stdout).toContain('声明不在文件头（文件开头连续的注释才算文件头），没有采信');
-    expect(result.stdout).toContain('已移植 0');
+    expect(result.stdout).toContain('只有「对应」声明的条目 0');
   });
 
   it('--json：stdout 只有汇总的 JSON，文字汇总挪到 stderr', async () => {
@@ -717,11 +722,13 @@ describe('status', () => {
       attributes: 1,
       started: 1,
       verified: 1,
+      testable: 3,
+      tested: 1,
       excluded: 0,
       untouched: 3,
       classes: { untouched: 0, ongoing: 1, complete: 0, verified: 0, excluded: 0 },
       portedRate: 0.4,
-      verifiedRate: 0.2,
+      testedRate: 1 / 3,
     });
     expect(Array.isArray(summary.byRepo)).toBe(true);
     expect(summary.counts).toEqual({
@@ -732,7 +739,7 @@ describe('status', () => {
       errors: 0,
     });
     // stdout 里除了 JSON 没有别的文字。
-    expect(result.stderr).toContain('已移植 1');
+    expect(result.stderr).toContain('只有「对应」声明的条目 1');
   });
 
   it('条目只有测试的「覆盖：」声明、别的都没有时：--json 的 counts 里只有 testOnly 是 1，退出码 1', async () => {

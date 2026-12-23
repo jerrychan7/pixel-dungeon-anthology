@@ -4,7 +4,7 @@
 // 匿名类里声明的字段与常量不单列，只算进所在文件的计数。
 import type { IndexNode } from './index-reader.ts';
 import { isLombokGenerated } from './codegraph.ts';
-import { annotationStartLine, declEndLine } from './java-source.ts';
+import { annotationStartLine, declEndLine, hasMethodBody } from './java-source.ts';
 import { isAttributeNode, isTypeKind, attributeKindOf } from './kinds.ts';
 import type { LedgerItem, AttributeItem, AttributeKind, MethodItem, TypeItem } from './members.ts';
 
@@ -109,7 +109,9 @@ export function fileItemsOf(
       ids,
     ),
   );
-  const methods: Owned<MethodItem>[] = collected.methods.map((decl) => methodItemOf(decl, ids));
+  const methods: Owned<MethodItem>[] = collected.methods.map((decl) =>
+    methodItemOf(decl, textLines, ids),
+  );
   const attributed = attribute(collected.anonymous, types, methods);
   const items: LedgerItem[] = [
     ...types.map((owned) => withAnonymous(owned, attributed.counts)),
@@ -300,7 +302,11 @@ function typeKindOf(kind: string): TypeItem['kind'] {
 }
 
 /** 构造器的名字与所属类型相同，签名以括号开头（没有返回类型）。 */
-function methodItemOf(decl: Decl, ids: IdAllocator): Owned<MethodItem> {
+function methodItemOf(
+  decl: Decl,
+  lines: readonly string[] | null,
+  ids: IdAllocator,
+): Owned<MethodItem> {
   const owner = chainKey(decl.chain.slice(0, -1));
   const item: MethodItem = {
     id: ids.next(decl.name, decl.startLine, decl.endLine, true),
@@ -311,6 +317,8 @@ function methodItemOf(decl: Decl, ids: IdAllocator): Owned<MethodItem> {
     endLine: decl.endLine,
     constructor:
       decl.name === (decl.chain[decl.chain.length - 2] ?? '') && decl.signature.startsWith('('),
+    // 读不到文件内容时 generate 和互查都另外报错，这里的值用不上。
+    hasBody: lines === null || hasMethodBody(lines, decl.startLine),
     signature: decl.signature,
     anonymous: 0,
   };

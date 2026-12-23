@@ -41,8 +41,9 @@ export function statusLines(coverage: Coverage): string[] {
   const summary = coverage.summary;
   return [
     `条目：类型 ${summary.types}、方法 ${summary.methods}、属性 ${summary.attributes}；排除 ${summary.excluded}。`,
-    `已移植 ${summary.started}（${percent(summary.portedRate)}），已验证 ${summary.verified}（${percent(summary.verifiedRate)}），未开始 ${summary.untouched}。`,
-    `类：${classText(summary.classes)}。`,
+    `已移植 ${percent(summary.portedRate)}（只有「对应」声明的条目 ${summary.started}，有「覆盖」声明的条目 ${summary.verified}），未开始 ${summary.untouched}。`,
+    `${testedText(summary)}，只数有方法体的方法和构造器。`,
+    `类：${classText(summary.classes)}。「已验证」指类里可测试的方法都有测试，没有可测试的方法的类移植完也算。`,
     ...coverage.byRepo.map(repoLine),
     ...issueLines('接不上的引用', coverage.unresolved),
     ...issueLines('被排除的条目又有声明', coverage.conflicts),
@@ -54,7 +55,13 @@ export function statusLines(coverage: Coverage): string[] {
 }
 
 function repoLine(repo: RepoSummary): string {
-  return `  ${repo.repo}（${shortCommit(repo.commit)}）：类型 ${repo.types}、方法 ${repo.methods}、属性 ${repo.attributes}；已移植 ${repo.started}（${percent(repo.portedRate)}）、已验证 ${repo.verified}（${percent(repo.verifiedRate)}）、未开始 ${repo.untouched}、排除 ${repo.excluded}。`;
+  return `  ${repo.repo}（${shortCommit(repo.commit)}）：类型 ${repo.types}、方法 ${repo.methods}、属性 ${repo.attributes}；已移植 ${percent(repo.portedRate)}、未开始 ${repo.untouched}、排除 ${repo.excluded}；${testedText(repo)}。`;
+}
+
+/** 分子、分母和占比：分母是可测试的方法。 */
+function testedText(counts: { tested: number; testable: number }): string {
+  const rate = counts.testable === 0 ? 0 : counts.tested / counts.testable;
+  return `有测试的方法 ${counts.tested} / ${counts.testable}（${percent(rate)}）`;
 }
 
 function issueLines(title: string, issues: readonly Issue[]): string[] {
@@ -66,8 +73,8 @@ function issueLines(title: string, issues: readonly Issue[]): string[] {
 
 const INTRO = [
   '由 `pnpm run porting status` 生成，不要手改；这个文件不进版本库。',
-  '依据 `porting.ignore/ledger.json` 的清单，统计我方源码与测试文件头的声明：源文件头的「对应」算已移植，测试文件头的「覆盖：」算已验证。移植率与验证率的分母不含排除的条目。',
-  '类的进度从它直接声明的方法、字段、常量、枚举常量推：一个都没开始是未开始，做了一部分是进行，全部移植了是完成，全部有测试是已验证；一个方法和属性都没有的类用自己的状态。',
+  '依据 `porting.ignore/ledger.json` 的清单，统计我方源码与测试文件头的声明：源文件头的「对应」算已移植，测试文件头的「覆盖：」算已验证。移植率的分母是全部条目；「有测试的方法」的分子和分母只数有方法体的方法和构造器，字段、常量、枚举常量、类型声明、抽象方法和接口方法都不算。两个分母都不含排除的条目。',
+  '类的进度从它直接声明的方法、字段、常量、枚举常量推：一个都没开始是未开始，做了一部分是进行，全部移植了是完成；全部移植了而且可测试的方法都有测试是已验证，没有可测试的方法时也是。一个方法和属性都没有的类看自己的状态。',
 ].join('\n\n');
 
 /**
@@ -111,7 +118,8 @@ function summaryTable(coverage: Coverage): string[] {
     shortCommit(row.commit),
     ...countCells(row),
     percent(row.portedRate),
-    percent(row.verifiedRate),
+    `${row.tested} / ${row.testable}`,
+    percent(row.testedRate),
   ]);
   return table(
     [
@@ -121,14 +129,15 @@ function summaryTable(coverage: Coverage): string[] {
       '方法',
       '属性',
       '已移植',
-      '已验证',
+      '有覆盖声明',
       '未开始',
       '排除',
       '移植率',
-      '验证率',
+      '有测试的方法 / 可测试的方法',
+      '占可测试的方法',
     ],
     rows,
-    [2, 3, 4, 5, 6, 7, 8, 9, 10],
+    [2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
   );
 }
 
@@ -182,9 +191,25 @@ function packageSections(coverage: Coverage): string[] {
 
 function packageTable(packages: readonly PackageSummary[]): string[] {
   return table(
-    ['包', 'Java 文件', '类型', '方法', '属性', '已移植', '已验证', '未开始', '排除'],
-    packages.map((pkg) => [pkg.pkg, String(pkg.files), ...countCells(pkg)]),
-    [1, 2, 3, 4, 5, 6, 7, 8],
+    [
+      '包',
+      'Java 文件',
+      '类型',
+      '方法',
+      '属性',
+      '已移植',
+      '有覆盖声明',
+      '未开始',
+      '排除',
+      '有测试的方法 / 可测试的方法',
+    ],
+    packages.map((pkg) => [
+      pkg.pkg,
+      String(pkg.files),
+      ...countCells(pkg),
+      `${pkg.tested} / ${pkg.testable}`,
+    ]),
+    [1, 2, 3, 4, 5, 6, 7, 8, 9],
   );
 }
 
@@ -217,7 +242,7 @@ function fileSection(
     `#### [${file.file}](/${UPSTREAM_DIR}/${repo}/${file.file})`,
     '',
     file.parsed
-      ? `类型 ${file.types}、方法 ${file.methods}、属性 ${tally.attributes}：${progressText(tally)}。类的进度：${classText(counts)}。`
+      ? `类型 ${file.types}、方法 ${file.methods}、属性 ${tally.attributes}：${progressText(tally)}；${testedText(tally)}。类的进度：${classText(counts)}。`
       : '索引里有这个文件，但一个条目都解析不出来。',
   ];
   const touched = items.filter((item) => item.status !== '未开始');
@@ -231,7 +256,7 @@ function progressText(counts: {
   untouched: number;
   excluded: number;
 }): string {
-  return `已移植 ${counts.started}、已验证 ${counts.verified}、未开始 ${counts.untouched}、排除 ${counts.excluded}`;
+  return `已移植 ${counts.started}、有覆盖声明 ${counts.verified}、未开始 ${counts.untouched}、排除 ${counts.excluded}`;
 }
 
 function statusLine(item: ItemCoverage, items: ReadonlyMap<string, LedgerItem>): string {
@@ -239,7 +264,10 @@ function statusLine(item: ItemCoverage, items: ReadonlyMap<string, LedgerItem>):
   const label = ledgerItem === undefined ? item.id : itemLabel(ledgerItem);
   if (item.status === '排除') return `- 排除 ${label}`;
   const sources = (item.sources ?? []).map((source) => `${source.file}:${source.line}`);
-  const extra = item.classStatus === undefined ? '' : `（类：${item.classStatus}）`;
+  const extra =
+    item.classStatus === undefined
+      ? ''
+      : `（类：${item.classStatus}，有测试的方法 ${item.classTested} / ${item.classTestable}）`;
   return `- ${item.status} ${label}${extra}：${sources.join('、')}`;
 }
 

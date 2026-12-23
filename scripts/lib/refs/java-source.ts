@@ -13,9 +13,29 @@ interface Scan {
  * 到文件末尾都没找到时是 null。lines 是文件按行拆开的内容。
  */
 export function declEndLine(lines: readonly string[], startLine: number): number | null {
+  return firstStop(lines, startLine, '{')?.line ?? null;
+}
+
+/**
+ * 从 startLine 起（从 1 数）的方法声明有没有方法体：圆括号外先遇到 `{` 是有，
+ * 先遇到 `;` 是没有（抽象方法、接口方法、native 方法）。
+ * 两个都没遇到只会是内容对不上，按有算，那种情况由核对内容的地方报出来。
+ */
+export function hasMethodBody(lines: readonly string[], startLine: number): boolean {
+  return firstStop(lines, startLine, '{;')?.char !== ';';
+}
+
+/** 从 startLine 起找第一个圆括号深度为 0、属于 stops 的字符。 */
+function firstStop(
+  lines: readonly string[],
+  startLine: number,
+  stops: string,
+): { readonly line: number; readonly char: string } | null {
   const scan: Scan = { depth: 0, inBlockComment: false };
-  for (let index = startLine - 1; index < lines.length; index += 1)
-    if (braceInLine(lines[index] ?? '', scan)) return index + 1;
+  for (let index = startLine - 1; index < lines.length; index += 1) {
+    const char = stopInLine(lines[index] ?? '', scan, stops);
+    if (char !== null) return { line: index + 1, char };
+  }
   return null;
 }
 
@@ -175,8 +195,8 @@ function endsWithClosingParen(line: string): boolean {
   return last === ')';
 }
 
-/** 扫过一行：跳过注释与字符串、字符字面量，数圆括号。遇到圆括号深度为 0 的 `{` 时返回 true。 */
-function braceInLine(line: string, scan: Scan): boolean {
+/** 扫过一行：跳过注释与字符串、字符字面量，数圆括号。遇到圆括号深度为 0、属于 stops 的字符时返回它。 */
+function stopInLine(line: string, scan: Scan, stops: string): string | null {
   for (let col = 0; col < line.length; col += 1) {
     const char = line.charAt(col);
     const next = line.charAt(col + 1);
@@ -185,16 +205,16 @@ function braceInLine(line: string, scan: Scan): boolean {
         scan.inBlockComment = false;
         col += 1;
       }
-    } else if (char === '/' && next === '/') return false;
+    } else if (char === '/' && next === '/') return null;
     else if (char === '/' && next === '*') {
       scan.inBlockComment = true;
       col += 1;
     } else if (char === '"' || char === "'") col = endOfLiteral(line, col);
     else if (char === '(') scan.depth += 1;
     else if (char === ')') scan.depth -= 1;
-    else if (char === '{' && scan.depth === 0) return true;
+    else if (scan.depth === 0 && stops.includes(char)) return char;
   }
-  return false;
+  return null;
 }
 
 /** 字符串或字符字面量从 open 这一列起到结束引号所在的列；这一行里没有结束引号时是行的长度。 */

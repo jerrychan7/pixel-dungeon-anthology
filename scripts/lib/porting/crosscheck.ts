@@ -255,6 +255,7 @@ function methodDifference(item: MethodItem, member: MethodItem): string | null {
   return (
     fieldDifference('是不是构造器不同', item.constructor, member.constructor) ??
     fieldDifference('签名不同', item.signature, member.signature) ??
+    fieldDifference('有没有方法体不同', item.hasBody, member.hasBody) ??
     fieldDifference('匿名类及方法的个数不同', item.anonymous, member.anonymous)
   );
 }

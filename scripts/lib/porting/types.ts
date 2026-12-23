@@ -75,7 +75,10 @@ export interface Ledger {
 /** 条目状态：排除优先，其次看有没有「覆盖」声明，再看有没有「对应」声明。 */
 export type ItemStatus = '未开始' | '已移植' | '已验证' | '排除';
 
-/** 类型的状态，从它直接声明的方法、字段、常量、枚举常量推出来；一个方法和属性都没有时用它自己的状态。 */
+/**
+ * 类型的状态，从它直接声明的方法、字段、常量、枚举常量推出来；一个方法和属性都没有时看它自己的状态。
+ * 「已验证」只要求可测试的方法都有「覆盖」声明，一个可测试的方法都没有时移植完就是「已验证」。
+ */
 export type ClassStatus = '未开始' | '进行' | '完成' | '已验证' | '排除';
 
 /** 声明用的标记：「对应」是移植过了，「覆盖」是有测试覆盖。 */
@@ -103,6 +106,12 @@ export interface ItemCoverage {
   readonly status: ItemStatus;
   /** 类型自己的进度，由它直接声明的方法和属性的状态推出来；只有类型有。 */
   readonly classStatus?: ClassStatus;
+  /** 可测试：有方法体的方法和构造器，只有它们进「有测试的方法」的比例。只有方法条目有。 */
+  readonly testable?: boolean;
+  /** 类型直接声明的可测试方法有多少个，不含排除的；只有类型有。 */
+  readonly classTestable?: number;
+  /** 上面那些里有「覆盖」声明的有多少个；只有类型有。 */
+  readonly classTested?: number;
   /** 声明这个条目的位置；未开始的条目没有这一项。 */
   readonly sources?: readonly ClaimSource[];
 }
@@ -120,8 +129,12 @@ export interface Counts {
   readonly attributes: number;
   /** 有「对应」声明、还没有「覆盖」声明的条目数。 */
   readonly started: number;
-  /** 有「覆盖」声明的条目数。 */
+  /** 有「覆盖」声明的条目数，字段、常量、类型声明也算在内；不用来算比例。 */
   readonly verified: number;
+  /** 可测试的方法数：有方法体的方法和构造器，不含排除的。 */
+  readonly testable: number;
+  /** 可测试的方法里有「覆盖」声明的个数。 */
+  readonly tested: number;
   /** 状态是「排除」的条目数。 */
   readonly excluded: number;
   /** 状态是「未开始」的条目数。 */
@@ -148,8 +161,8 @@ export interface Summary extends Counts {
   readonly classes: ClassCounts;
   /** 已移植或已验证的条目占（全部条目 − 排除）的比例，0 到 1。 */
   readonly portedRate: number;
-  /** 已验证的条目占（全部条目 − 排除）的比例，0 到 1。 */
-  readonly verifiedRate: number;
+  /** tested ÷ testable，0 到 1。 */
+  readonly testedRate: number;
 }
 
 /** 一个仓库的小计。 */

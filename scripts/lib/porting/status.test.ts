@@ -203,11 +203,13 @@ describe('条目的状态', () => {
       attributes: 2,
       started: 0,
       verified: 0,
+      testable: 6,
+      tested: 0,
       excluded: 0,
       untouched: 13,
       classes: { untouched: 5, ongoing: 0, complete: 0, verified: 0, excluded: 0 },
       portedRate: 0,
-      verifiedRate: 0,
+      testedRate: 0,
     });
     expect(coverage.excluded).toEqual([]);
     expect(coverage.conflicts).toEqual([]);
@@ -221,6 +223,7 @@ describe('条目的状态', () => {
       id: READY,
       kind: 'method',
       status: '已移植',
+      testable: true,
       sources: [source('src/hero/Hero.ts', '对应')],
     });
     expect(coverage.summary.started).toBe(1);
@@ -278,6 +281,7 @@ describe('条目的状态', () => {
       id: READY,
       kind: 'method',
       status: '未开始',
+      testable: true,
     });
     expect(coverage.items.find((item) => item.id === STR)).toEqual({
       id: STR,
@@ -289,6 +293,8 @@ describe('条目的状态', () => {
       kind: 'class',
       status: '未开始',
       classStatus: '未开始',
+      classTestable: 4,
+      classTested: 0,
     });
   });
 });
@@ -335,6 +341,15 @@ describe('类的状态从它直接声明的条目推', () => {
     ).toBe('完成');
   });
 
+  it('字段、常量不要求测试：可测试的方法都有测试就是已验证', () => {
+    const methods = [CTOR, READY, READY_OVERLOAD, ACT_INTERACT];
+    const hits = [
+      ...methods.map((id) => hit(id, 'src/hero/Hero.test.ts', '覆盖')),
+      ...[STR, TXT].map((id) => hit(id, 'src/hero/Hero.ts')),
+    ];
+    expect(classOf(hits)).toBe('已验证');
+  });
+
   it('排除的不计入：其余的都移植了就是完成，排除一个常量也一样；类型自己被排除就是排除', () => {
     const entry: ExcludeEntry = {
       repo: GAME,
@@ -357,7 +372,8 @@ describe('类的状态从它直接声明的条目推', () => {
     const classOf = (hits: readonly Hit[]) =>
       coverageOf(hits).coverage.items.find((item) => item.id === KIND)?.classStatus;
     expect(classOf([])).toBe('未开始');
-    expect(classOf([hit(KIND, 'src/hero/Kind.ts')])).toBe('完成');
+    // 它一个可测试的方法都没有，移植完就是已验证。
+    expect(classOf([hit(KIND, 'src/hero/Kind.ts')])).toBe('已验证');
     expect(classOf([hit(KIND, 'src/hero/Kind.test.ts', '覆盖')])).toBe('已验证');
   });
 
@@ -372,7 +388,7 @@ describe('类的状态从它直接声明的条目推', () => {
     const doomOf = (hits: readonly Hit[], entries: readonly ExcludeEntry[]) =>
       coverageOf(hits, entries).coverage.items.find((item) => item.id === DOOM)?.classStatus;
     expect(doomOf([], [onDeath])).toBe('未开始');
-    expect(doomOf([hit(DOOM, 'src/doom/Doom.ts')], [onDeath])).toBe('完成');
+    expect(doomOf([hit(DOOM, 'src/doom/Doom.ts')], [onDeath])).toBe('已验证');
     expect(doomOf([hit(DOOM, 'src/doom/Doom.test.ts', '覆盖')], [onDeath])).toBe('已验证');
   });
 });
@@ -388,7 +404,7 @@ describe('汇总', () => {
     const { coverage } = coverageOf([hit(READY, 'src/hero/Hero.ts')], [entry]);
     // 13 个条目，排除 1 个，分母是 12。
     expect(coverage.summary.portedRate).toBeCloseTo(1 / 12);
-    expect(coverage.summary.verifiedRate).toBe(0);
+    expect(coverage.summary.testedRate).toBe(0);
   });
 
   it('已移植比例的分子含已验证的条目', () => {
@@ -397,7 +413,41 @@ describe('汇总', () => {
       hit(MOB_ACT, 'src/mobs/Mob.test.ts', '覆盖'),
     ]);
     expect(coverage.summary.portedRate).toBeCloseTo(2 / 13);
-    expect(coverage.summary.verifiedRate).toBeCloseTo(1 / 13);
+    expect(coverage.summary.testedRate).toBeCloseTo(1 / 6);
+  });
+
+  it('有测试的比例只数有方法体的方法和构造器：字段有测试、接口方法和抽象方法都不进分子分母', () => {
+    const text = [
+      'public abstract class Mob {',
+      '\tpublic int hp;',
+      '\tpublic abstract void a(',
+      '\t\tint n );',
+      '\tpublic void b() {',
+      '\t}',
+      '}',
+    ].join('\n');
+    const file = 'src/Mob.java';
+    const record = javaFileOf(
+      `${GAME}:${file}`,
+      file,
+      [
+        node('class', 'Mob', 'src::Mob', [1, 7]),
+        node('field', 'hp', 'src::Mob::hp', [2, 2]),
+        node('method', 'a', 'src::Mob::a', [3, 4]),
+        node('method', 'b', 'src::Mob::b', [5, 6]),
+      ],
+      text,
+    ).record;
+    const prefix = `${GAME}:${file}#`;
+    const hits = ['Mob', 'hp@2', 'a@3'].map((name) => hit(prefix + name, 't.test.ts', '覆盖'));
+    const coverage = computeCoverage(
+      { repos: [repoOf([record])] },
+      [...hits, hit(`${prefix}b@5`, 'm.ts')],
+      new Map(),
+    );
+    expect(coverage.summary).toMatchObject({ verified: 3, testable: 1, tested: 0, testedRate: 0 });
+    expect(statusLines(coverage).join('\n')).toContain('有测试的方法 0 / 1（0.00%）');
+    expect(coverage.items[0]).toMatchObject({ classStatus: '完成', classTestable: 1 });
   });
 
   it('countsOf 按条目自己记的种类数类型、方法、属性', () => {
@@ -408,6 +458,8 @@ describe('汇总', () => {
       attributes: 2,
       started: 2,
       verified: 0,
+      testable: 6,
+      tested: 0,
       excluded: 0,
       untouched: 11,
     });
@@ -427,13 +479,15 @@ describe('汇总', () => {
   });
 
   it('没有任何条目时比例是 0，不是 NaN', () => {
-    expect(summaryOf([])).toMatchObject({ portedRate: 0, verifiedRate: 0 });
+    expect(summaryOf([])).toMatchObject({ portedRate: 0, testedRate: 0 });
     expect(countsOf([])).toEqual({
       types: 0,
       methods: 0,
       attributes: 0,
       started: 0,
       verified: 0,
+      testable: 0,
+      tested: 0,
       excluded: 0,
       untouched: 0,
     });
@@ -453,8 +507,8 @@ describe('汇总', () => {
     ]);
     const lines = statusLines(coverage).join('\n');
     expect(lines).toContain('类型 5、方法 6、属性 2；排除 0。');
-    expect(lines).toContain('已移植 1');
-    expect(lines).toContain('已验证 1');
+    expect(lines).toContain('只有「对应」声明的条目 1，有「覆盖」声明的条目 1');
+    expect(lines).toContain('有测试的方法 1 / 6（16.67%）');
     expect(lines).toContain('未开始 11');
     expect(lines).toContain('进行 1');
     const md = renderCoverageMd(coverage, ledgerOf());
@@ -465,10 +519,10 @@ describe('汇总', () => {
       .split('\n')
       .filter((line) => line.startsWith('|'));
     expect(tableLines).toEqual([
-      '| 范围 | 提交 | 类型 | 方法 | 属性 | 已移植 | 已验证 | 未开始 | 排除 | 移植率 | 验证率 |',
-      '| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |',
-      `| ${GAME} | aaaa111 | 5 | 6 | 2 | 1 | 1 | 11 | 0 | 15.38% | 7.69% |`,
-      '| 合计 |  | 5 | 6 | 2 | 1 | 1 | 11 | 0 | 15.38% | 7.69% |',
+      '| 范围 | 提交 | 类型 | 方法 | 属性 | 已移植 | 有覆盖声明 | 未开始 | 排除 | 移植率 | 有测试的方法 / 可测试的方法 | 占可测试的方法 |',
+      '| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |',
+      `| ${GAME} | aaaa111 | 5 | 6 | 2 | 1 | 1 | 11 | 0 | 15.38% | 1 / 6 | 16.67% |`,
+      '| 合计 |  | 5 | 6 | 2 | 1 | 1 | 11 | 0 | 15.38% | 1 / 6 | 16.67% |',
     ]);
     // 每一行按 | 切开后的格数都与表头相同：少写一格、多写一格都对不上。
     const headerCells = (tableLines[0] ?? '').split('|').length;
@@ -480,7 +534,9 @@ describe('汇总', () => {
     const hero = ledgerOf().repos[0]?.java[0];
     expect(hero?.fields).toBe(2);
     expect(hero?.items.filter(isAttributeItem)).toHaveLength(2);
-    expect(md).toContain('类型 3、方法 5、属性 2：已移植 1、已验证 1、未开始 8、排除 0。');
+    expect(md).toContain(
+      '类型 3、方法 5、属性 2：已移植 1、有覆盖声明 1、未开始 8、排除 0；有测试的方法 1 / 5（20.00%）。',
+    );
     expect(md).toContain('类的进度：未开始 1、进行 1、完成 0、已验证 1、排除 0。');
     expect(md).toContain('src/hero/Hero.ts');
     expect(md).toContain('src/doom/Doom.test.ts');

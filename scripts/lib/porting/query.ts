@@ -417,6 +417,8 @@ function pendingRows(
     const placed = index.get(entry.id);
     if (entry.status !== options.status || placed === undefined || !keys.has(placed.repo))
       return [];
+    // 「已移植」列的是还没写测试的，只有可测试的方法要写。
+    if (options.status === '已移植' && entry.testable !== true) return [];
     return options.pkg !== undefined && !placed.file.startsWith(options.pkg)
       ? []
       : [{ ...placed, id: entry.id, status: entry.status }];

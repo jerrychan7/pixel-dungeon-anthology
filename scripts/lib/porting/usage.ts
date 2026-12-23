@@ -15,7 +15,7 @@ export const USAGE: readonly string[] = [
   '      pnpm run porting find <名字> [--limit <n>] [--json]',
   '          按名字找条目；没有精确匹配时列出名字包含它的条目。',
   '      pnpm run porting pending [--repo <仓库键>] [--pkg <路径前缀>] [--status 未开始|已移植] [--limit <n>] [--json]',
-  '          列出还没有开始的条目（默认），或已移植但还没有验证的条目。',
+  '          列出还没有开始的条目（默认），或已移植但还没有测试的可测试方法。',
   '',
   '选项：',
   '  --json                  只用于 status、show、find、pending：结果以 JSON 打到 stdout，提示打到 stderr。',

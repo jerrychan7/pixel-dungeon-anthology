@@ -2,8 +2,9 @@
 // 这两个文件是 generate 与 status 自己写出来的，只用来重新生成，不当成可以信的输入，所以只核对最上面几层：
 // 顶层的每个键是不是它该是的那种 JSON 值，清单里每个仓库有没有 repo、commit、java，
 // 覆盖率里每个条目的 id 和 status 对不对。更深处的字段由写文件那一头的类型检查保证，数据结构见 types.ts。
-// 另外核对两处：清单里的类型条目要有 declEndLine；清单和覆盖率里每个条目的 kind 都要是认识的种类。
-// 旧代码生成的文件缺这两样，命令照常退出 0、比例按旧的样子算，不会有人发现，所以在这里拦下来。
+// 另外核对三处：清单里的类型条目要有 declEndLine；清单和覆盖率里每个条目的 kind 都要是认识的种类；
+// 清单里的方法条目要有 hasBody，覆盖率里的要有 testable。
+// 旧代码生成的文件缺这几样，命令照常退出 0、比例按旧的样子算，不会有人发现，所以在这里拦下来。
 // 不用 as：收窄靠类型守卫。形状不对时每处记一句，写法如「repos[0]: 缺少必填的属性 commit」。
 import { isAttributeKind, isTypeKind } from '../refs/kinds.ts';
 import type { CoverageFile, ItemStatus, Ledger } from './types.ts';
@@ -82,7 +83,11 @@ function fileProblems(file: unknown, where: string): readonly string[] {
   return file.items.flatMap((item, index) => {
     const at = `${where}.items[${index}]`;
     if (!isRecord(item)) return [`${at}: ${mustBe('object', item)}`];
-    return [...kindProblems(item, at), ...declEndProblems(item, at)];
+    return [
+      ...kindProblems(item, at),
+      ...declEndProblems(item, at),
+      ...methodFlagProblems(item, 'hasBody', at),
+    ];
   });
 }
 
@@ -102,6 +107,19 @@ function declEndProblems(
   return [`${where}.declEndLine: 必须是数字或 null，现在是${describe(declEndLine)}`];
 }
 
+/** 方法条目要有这个布尔字段；缺了说明文件是旧代码生成的，可测试的方法数不出来。 */
+function methodFlagProblems(
+  item: Readonly<Record<string, unknown>>,
+  key: 'hasBody' | 'testable',
+  where: string,
+): readonly string[] {
+  if (item.kind !== 'method') return [];
+  const value = item[key];
+  if (value === undefined) return [`${where}: 缺少必填的属性 ${key}`];
+  if (typeof value === 'boolean') return [];
+  return [`${where}.${key}: 必须是布尔值，现在是${describe(value)}`];
+}
+
 /** 覆盖率的形状不对的地方，每处一句；形状对时是空数组。 */
 export function coverageShapeErrors(value: unknown): readonly string[] {
   if (!isRecord(value)) return [`${ROOT}: ${mustBe('object', value)}`];
@@ -119,7 +137,11 @@ function itemProblems(item: unknown, index: number): readonly string[] {
   const where = `items[${index}]`;
   if (!isRecord(item)) return [`${where}: ${mustBe('object', item)}`];
   const { id, status } = item;
-  const problems = [...fieldProblems(where, 'id', 'string', id), ...kindProblems(item, where)];
+  const problems = [
+    ...fieldProblems(where, 'id', 'string', id),
+    ...kindProblems(item, where),
+    ...methodFlagProblems(item, 'testable', where),
+  ];
   if (status === undefined) return [...problems, `${where}: 缺少必填的属性 status`];
   if (typeof status !== 'string' || !ITEM_STATUSES.has(status))
     problems.push(`${where}.status: 必须是${STATUS_WORDS}之一，现在是${describe(status)}`);

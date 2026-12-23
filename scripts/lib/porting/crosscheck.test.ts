@@ -380,6 +380,11 @@ describe('crossCheck：清单和索引对不上', () => {
       ['是不是构造器不同：清单里是 true，索引里是 false'],
     ],
     [
+      '有没有方法体不同',
+      withMember(CTOR, { hasBody: false }),
+      ['有没有方法体不同：清单里是 true，索引里是 false'],
+    ],
+    [
       '个数不同',
       { ...TABLE, items: TABLE.items.slice(0, -1) },
       ['在清单里有 10 个条目，索引里有 9 个'],

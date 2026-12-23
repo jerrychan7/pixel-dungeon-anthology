@@ -101,6 +101,7 @@ function method(name: string, startLine: number, endLine: number, constructor = 
     startLine,
     endLine,
     constructor,
+    hasBody: true,
     signature: '',
     anonymous: 0,
   };

@@ -1,6 +1,7 @@
 // 覆盖率：把头注释里的声明接到清单条目上，算出每个条目、每个类型、每个包和每个仓库的进度。
 // 条目的状态看声明：有「覆盖」是已验证，只有「对应」是已移植，在排除清单里是排除，都没有是未开始。
 // 类型的进度从它直接声明的方法、字段、常量、枚举常量推。
+// 有测试的比例只数可测试的方法（有方法体的方法和构造器）。
 import { isAttributeKind, isTypeItem, isTypeKind } from '../refs/kinds.ts';
 import { itemTitle } from './label.ts';
 import type {
@@ -126,8 +127,10 @@ function coverageOfItem(work: RepoWork, item: LedgerItem, file: LedgerJavaFile):
   const status = work.statuses.get(id) ?? '未开始';
   // 种类记在条目上，汇总时方法和属性靠它分开数。类型另带类状态。
   const coverage: ItemCoverage = isTypeItem(item)
-    ? { id, kind: item.kind, status, classStatus: classStatusOf(item, file, work.statuses) }
-    : { id, kind: item.kind, status };
+    ? { id, kind: item.kind, status, ...classProgressOf(item, file, work.statuses) }
+    : item.kind === 'method'
+      ? { id, kind: item.kind, status, testable: item.hasBody }
+      : { id, kind: item.kind, status };
   if (status === '排除') {
     const reason = work.excluded.get(id) ?? '';
     work.excludedItems.push({ id, reason });
@@ -162,23 +165,33 @@ function itemStatus(id: string, claims: Claims, excluded: Excluded): ItemStatus 
 }
 
 /**
- * 类的状态从它直接声明的条目推：方法、字段、常量、枚举常量都算，一个都没开始是未开始，做了一部分是进行，
- * 全部移植了是完成，全部有测试是已验证。嵌套类型是独立的条目，推这个类型的状态时不算它。
- * 一个方法和属性都没有的类型用自己的状态。
+ * 类的状态从它直接声明的条目推：方法、字段、常量、枚举常量都算，一个都没开始是未开始，做了一部分是进行。
+ * 全部移植了以后，可测试的方法都有测试是已验证，否则是完成；字段这些不要求测试，
+ * 所以一个可测试的方法都没有时移植完就是已验证。嵌套类型是独立的条目，推这个类型的状态时不算它。
+ * 一个方法和属性都没有的类型看自己的状态。
  */
-function classStatusOf(type: TypeItem, file: LedgerJavaFile, statuses: Statuses): ClassStatus {
-  const own = statuses.get(type.id) ?? '未开始';
-  if (own === '排除') return '排除';
+function classProgressOf(
+  type: TypeItem,
+  file: LedgerJavaFile,
+  statuses: Statuses,
+): { classStatus: ClassStatus; classTestable: number; classTested: number } {
   const owner = ownerKey(type);
-  const states = file.items
-    .filter((item) => !isTypeItem(item) && item.owner === owner && statuses.get(item.id) !== '排除')
-    .map((item) => statuses.get(item.id) ?? '未开始');
-  if (states.length === 0)
-    return own === '已移植' ? '完成' : own === '已验证' ? '已验证' : '未开始';
-  const done = states.filter((state) => state !== '未开始');
-  if (done.length === 0) return '未开始';
-  if (done.length < states.length) return '进行';
-  return done.every((state) => state === '已验证') ? '已验证' : '完成';
+  const members = file.items.filter(
+    (item) => !isTypeItem(item) && item.owner === owner && statuses.get(item.id) !== '排除',
+  );
+  const testable = members.filter((item) => item.kind === 'method' && item.hasBody);
+  const tested = testable.filter((item) => statuses.get(item.id) === '已验证');
+  const states = members.map((item) => statuses.get(item.id) ?? '未开始');
+  const own = statuses.get(type.id) ?? '未开始';
+  const finished = tested.length === testable.length ? '已验证' : '完成';
+  const classStatus = ((): ClassStatus => {
+    if (own === '排除') return '排除';
+    if (states.length === 0) return own === '未开始' ? '未开始' : finished;
+    const done = states.filter((state) => state !== '未开始').length;
+    if (done === 0) return '未开始';
+    return done < states.length ? '进行' : finished;
+  })();
+  return { classStatus, classTestable: testable.length, classTested: tested.length };
 }
 
 /** 方法和属性的 owner 是「外层类型.自己」，这里按同样的写法拼出类型的名字链。 */
@@ -186,7 +199,10 @@ function ownerKey(type: TypeItem): string {
   return type.owner === null ? type.name : `${type.owner}.${type.name}`;
 }
 
-/** 汇总一批条目：数出各种状态各有多少，再算比例。比例的分母不含排除的条目。 */
+/**
+ * 汇总一批条目：数出各种状态各有多少，再算两个比例。移植比例的分母是全部条目，
+ * 有测试比例的分母是可测试的方法，两个分母都不含排除的。
+ */
 export function summaryOf(items: readonly ItemCoverage[]): Summary {
   const counts = countsOf(items);
   const scope = counts.types + counts.methods + counts.attributes - counts.excluded;
@@ -194,7 +210,7 @@ export function summaryOf(items: readonly ItemCoverage[]): Summary {
     ...counts,
     classes: classCountsOf(items),
     portedRate: scope === 0 ? 0 : (counts.started + counts.verified) / scope,
-    verifiedRate: scope === 0 ? 0 : counts.verified / scope,
+    testedRate: counts.testable === 0 ? 0 : counts.tested / counts.testable,
   };
 }
 
@@ -205,6 +221,8 @@ export function countsOf(items: readonly ItemCoverage[]): Counts {
     attributes: 0,
     started: 0,
     verified: 0,
+    testable: 0,
+    tested: 0,
     excluded: 0,
     untouched: 0,
   };
@@ -218,6 +236,10 @@ export function countsOf(items: readonly ItemCoverage[]): Counts {
     // 留着是防止有人绕过核对直接调用这个函数。
     else throw new Error(`条目 ${item.id} 的种类不认识：${String(item.kind)}`);
     countStatus(counts, item.status);
+    if (item.testable === true && item.status !== '排除') {
+      counts.testable += 1;
+      if (item.status === '已验证') counts.tested += 1;
+    }
   }
   return counts;
 }

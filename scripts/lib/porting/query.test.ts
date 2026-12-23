@@ -66,6 +66,7 @@ const method = (prefix: string, spec: MethodSpec): Entry => ({
   startLine: spec.startLine,
   endLine: spec.endLine,
   constructor: spec.isConstructor ?? false,
+  hasBody: true,
   signature: spec.signature,
   anonymous: 0,
 });
@@ -229,10 +230,10 @@ function ledgerOf(value: unknown): Ledger {
 }
 
 /** 按清单样本算出来的覆盖率：用 status 里的真实代码算，各种数字不用手写。 */
-function coverageJson(): string {
-  const ledger = ledgerOf(LEDGER);
+function coverageJson(value: unknown = LEDGER, hits: readonly Hit[] = HITS): string {
+  const ledger = ledgerOf(value);
   const coverage: CoverageFile = {
-    ...computeCoverage(ledger, HITS, excludeIds(ledger, EXCLUDES).ids),
+    ...computeCoverage(ledger, hits, excludeIds(ledger, EXCLUDES).ids),
     unresolved: [],
     ignored: [],
     testOnly: [],
@@ -657,11 +658,27 @@ describe('pending', () => {
     expect(result.err).toEqual([]);
   });
 
-  it('--status 已移植 只列已移植但还没有验证的条目', () => {
+  it('--status 已移植 只列已移植、还没有测试的可测试方法', () => {
     const result = query('pending', ['--status', '已移植']);
     expect(result.code).toBe(0);
     expect(result.out).toEqual([`${GAME}  ${HERO}  \`ready\` L12–13  已移植`]);
     // 已验证的枚举 Kind 与它的 label 不在其中。
+  });
+
+  it('--status 已移植 不列字段，也不列没有方法体的方法', () => {
+    const labelId = `${HERO_PREFIX}#label@33`;
+    // label 是第 10 个条目：改成没有方法体，只留「对应」声明；字段 x 也只有「对应」声明。
+    const ledger = patched(LEDGER, ['repos', '0', 'java', '0', 'items', '9', 'hasBody'], false);
+    const hits: readonly Hit[] = [
+      ...HITS.filter((hit) => hit.id !== labelId),
+      { id: labelId, source: PORTED },
+      { id: `${HERO_PREFIX}#x@4`, source: PORTED },
+    ];
+    write('porting.ignore/ledger.json', JSON.stringify(ledger));
+    write('porting.ignore/coverage.json', coverageJson(ledger, hits));
+    const result = query('pending', ['--status', '已移植']);
+    expect(result.code).toBe(0);
+    expect(result.out).toEqual([`${GAME}  ${HERO}  \`ready\` L12–13  已移植`]);
   });
 
   it('--pkg 按文件路径前缀过滤；--repo 按仓库过滤', () => {

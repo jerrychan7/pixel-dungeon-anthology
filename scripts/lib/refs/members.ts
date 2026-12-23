@@ -51,6 +51,8 @@ export interface MethodItem {
   readonly endLine: number;
   /** 构造器：名字与所属类型相同。 */
   readonly constructor: boolean;
+  /** 有方法体（有代码可执行）。抽象方法、接口方法、native 方法没有方法体。 */
+  readonly hasBody: boolean;
   /** 索引给的签名，空白压成一个空格。 */
   readonly signature: string;
   /** 归到这一项的匿名类和匿名类里的方法一共多少个：声明在方法体里的。 */
