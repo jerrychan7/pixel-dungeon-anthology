@@ -24,7 +24,9 @@
         "hu": ["orgyilkos"],
         "vi": ["sát thủ"],
         "it": ["assassino"],
-        "nl": ["sluipmoordenaar"]
+        "nl": ["sluipmoordenaar"],
+        "id": ["pembunuh"],
+        "ms": ["pembunuh"]
       }
     },
     {
@@ -51,7 +53,9 @@
         "hu": ["hátizsák"],
         "vi": ["ba lô"],
         "it": ["zaino"],
-        "nl": ["rugzak"]
+        "nl": ["rugzak"],
+        "id": ["tas punggung"],
+        "ms": ["beg galas"]
       },
       "sentences": false
     },
@@ -79,7 +83,9 @@
         "hu": ["harci mágus"],
         "vi": ["chiến sư"],
         "it": ["mago da battaglia"],
-        "nl": ["strijdmagiër"]
+        "nl": ["strijdmagiër"],
+        "id": ["penyihir tarung"],
+        "ms": ["ahli sihir perang"]
       }
     },
     {
@@ -106,7 +112,9 @@
         "hu": ["vérengző"],
         "vi": ["kẻ điên cuồng"],
         "it": ["berserker"],
-        "nl": ["berserker"]
+        "nl": ["berserker"],
+        "id": ["berserker"],
+        "ms": ["berserker"]
       },
       "from": {
         "fr": "自译"
@@ -136,7 +144,9 @@
         "hu": ["szerfutó"],
         "vi": ["vận động viên"],
         "it": ["corridore"],
-        "nl": ["freerunner"]
+        "nl": ["freerunner"],
+        "id": ["pelari bebas"],
+        "ms": ["pelari bebas"]
       },
       "from": {
         "ja": "自译"
@@ -166,7 +176,9 @@
         "hu": ["gladiátor"],
         "vi": ["đấu sĩ"],
         "it": ["gladiatore"],
-        "nl": ["gladiator"]
+        "nl": ["gladiator"],
+        "id": ["gladiator"],
+        "ms": ["gladiator"]
       }
     },
     {
@@ -193,7 +205,9 @@
         "hu": ["vadásznő"],
         "vi": ["nữ thợ săn"],
         "it": ["cacciatrice", "cacciatrici"],
-        "nl": ["jageres", "jageressen"]
+        "nl": ["jageres", "jageressen"],
+        "id": ["pemburu"],
+        "ms": ["pemburu"]
       },
       "note": "四个职业之一"
     },
@@ -220,7 +234,9 @@
         "hu": ["mágus"],
         "vi": ["pháp sư"],
         "it": ["mago", "maghi"],
-        "nl": ["magiër", "magiërs"]
+        "nl": ["magiër", "magiërs"],
+        "id": ["penyihir"],
+        "ms": ["ahli sihir"]
       },
       "note": "四个职业之一"
     },
@@ -248,7 +264,9 @@
         "hu": ["zsivány"],
         "vi": ["kẻ cướp"],
         "it": ["ladro", "ladri"],
-        "nl": ["schurk", "schurken"]
+        "nl": ["schurk", "schurken"],
+        "id": ["pengembara"],
+        "ms": ["pengembara"]
       },
       "note": "四个职业之一"
     },
@@ -276,7 +294,9 @@
         "hu": ["orvlövész"],
         "vi": ["xạ thủ"],
         "it": ["cecchino", "cecchini"],
-        "nl": ["sluipschutter", "sluipschutters"]
+        "nl": ["sluipschutter", "sluipschutters"],
+        "id": ["penembak jitu"],
+        "ms": ["penembak hendap"]
       }
     },
     {
@@ -303,7 +323,9 @@
         "hu": ["vadőr"],
         "vi": ["hộ vệ"],
         "it": ["guardiano", "guardiani"],
-        "nl": ["wachter", "wachters"]
+        "nl": ["wachter", "wachters"],
+        "id": ["penjaga"],
+        "ms": ["pelindung"]
       }
     },
     {
@@ -330,7 +352,9 @@
         "hu": ["boszorkánymester"],
         "vi": ["hắc pháp sư"],
         "it": ["stregone"],
-        "nl": ["heksenmeester", "heksenmeesters"]
+        "nl": ["heksenmeester", "heksenmeesters"],
+        "id": ["dukun"],
+        "ms": ["dukun"]
       }
     },
     {
@@ -357,7 +381,9 @@
         "hu": ["harcos"],
         "vi": ["chiến binh"],
         "it": ["guerriero", "guerrieri"],
-        "nl": ["krijger", "krijgers"]
+        "nl": ["krijger", "krijgers"],
+        "id": ["pejuang"],
+        "ms": ["satria"]
       },
       "note": "四个职业之一"
     },
@@ -385,7 +411,9 @@
         "hu": ["pontosság"],
         "vi": ["chính xác"],
         "it": ["precisione"],
-        "nl": ["nauwkeurigheid"]
+        "nl": ["nauwkeurigheid"],
+        "id": ["akurasi", "akurat"],
+        "ms": ["ketepatan", "tepat"]
       }
     },
     {
@@ -414,7 +442,9 @@
         "hu": ["páncél"],
         "vi": ["giáp"],
         "it": ["armatura", "armature"],
-        "nl": ["harnas", "harnassen"]
+        "nl": ["harnas", "harnassen"],
+        "id": ["zirah"],
+        "ms": ["zirah"]
       },
       "except": [
         {
@@ -450,7 +480,9 @@
         "hu": ["medál"],
         "vi": ["huy hiệu"],
         "it": ["medaglia", "medaglie"],
-        "nl": ["insigne", "insignes"]
+        "nl": ["insigne", "insignes"],
+        "id": ["lencana"],
+        "ms": ["lencana"]
       },
       "except": [
         {
@@ -491,7 +523,9 @@
         "hu": ["főellenség"],
         "vi": ["trùm"],
         "it": ["boss"],
-        "nl": ["eindbaas"]
+        "nl": ["eindbaas"],
+        "id": ["bos"],
+        "ms": ["bos"]
       }
     },
     {
@@ -518,7 +552,9 @@
         "hu": ["törött"],
         "vi": ["hỏng"],
         "it": ["rotto", "fuori uso", "rotta"],
-        "nl": ["kapot"]
+        "nl": ["kapot"],
+        "id": ["rusak", "patah"],
+        "ms": ["rosak"]
       },
       "except": [
         {
@@ -579,7 +615,9 @@
         "hu": ["szint"],
         "vi": ["cấp"],
         "it": ["livello"],
-        "nl": ["niveau", "ervaringsniveau"]
+        "nl": ["niveau", "ervaringsniveau"],
+        "id": ["level"],
+        "ms": ["tahap"]
       },
       "from": {
         "de": "自译"
@@ -611,7 +649,9 @@
         "hu": ["átok", "átkozott"],
         "vi": ["nguyền"],
         "it": ["maledizione", "maledett"],
-        "nl": ["vloek", "vervloekt"]
+        "nl": ["vloek", "vervloekt"],
+        "id": ["kutuk"],
+        "ms": ["sumpah"]
       }
     },
     {
@@ -640,7 +680,9 @@
         "hu": ["sebzés", "sebez"],
         "vi": ["sát thương"],
         "it": ["danno", "danni"],
-        "nl": ["schade"]
+        "nl": ["schade"],
+        "id": ["kerusakan", "rusak", "melukai", "terluka"],
+        "ms": ["kecederaan", "cedera"]
       }
     },
     {
@@ -669,7 +711,9 @@
         "hu": ["emelet"],
         "vi": ["tầng"],
         "it": ["piano", "piani"],
-        "nl": ["verdieping", "verdiepingen"]
+        "nl": ["verdieping", "verdiepingen"],
+        "id": ["lantai", "kedalaman"],
+        "ms": ["aras", "kedalaman"]
       }
     },
     {
@@ -698,7 +742,9 @@
         "hu": ["kazamata"],
         "vi": ["hầm ngục"],
         "it": ["dungeon"],
-        "nl": ["kerker", "kerkers"]
+        "nl": ["kerker", "kerkers"],
+        "id": ["dungeon"],
+        "ms": ["kurungan bawah tanah"]
       },
       "except": [
         {
@@ -804,7 +850,9 @@
         "hu": ["bűbáj", "bűvöl"],
         "vi": ["phù phép"],
         "it": ["incantamento", "incantat", "incantar"],
-        "nl": ["betoveren", "betovering", "betoverd"]
+        "nl": ["betoveren", "betovering", "betoverd"],
+        "id": ["enchantment", "sihir"],
+        "ms": ["sihir"]
       },
       "except": [
         {
@@ -895,7 +943,9 @@
         "hu": ["visel", "felvesz"],
         "vi": ["trang bị", "đeo", "mặc", "tháo"],
         "it": ["equipaggiare", "equipaggiat", "indoss"],
-        "nl": ["draag", "uitrusten", "gedragen"]
+        "nl": ["draag", "uitrusten", "gedragen"],
+        "id": ["pakai", "dipakai", "memakai", "lepas"],
+        "ms": ["pakai", "memakai", "dipakai"]
       },
       "except": [
         {
@@ -964,7 +1014,9 @@
         "hu": ["kitérés", "kijátszás", "kikerül", "kitér"],
         "vi": ["né", "tránh"],
         "it": ["evasione", "schivat", "schivar"],
-        "nl": ["ontwijking", "ontwijken"]
+        "nl": ["ontwijking", "ontwijken"],
+        "id": ["hindar", "elak"],
+        "ms": ["elak"]
       }
     },
     {
@@ -993,7 +1045,9 @@
         "hu": ["tapasztalat"],
         "vi": ["kinh nghiệm"],
         "it": ["esperienza"],
-        "nl": ["ervaring"]
+        "nl": ["ervaring"],
+        "id": ["pengalaman"],
+        "ms": ["pengalaman"]
       }
     },
     {
@@ -1022,7 +1076,9 @@
         "hu": ["bűbáj", "varázsjel"],
         "vi": ["khắc ấn", "ấn khắc", "phù phép", "ấn"],
         "it": ["glifo"],
-        "nl": ["symbool", "betovering"]
+        "nl": ["symbool", "betovering"],
+        "id": ["glyph"],
+        "ms": ["glif"]
       }
     },
     {
@@ -1051,7 +1107,9 @@
         "hu": ["életerő", "élet"],
         "vi": ["máu"],
         "it": ["salute"],
-        "nl": ["gezondheid"]
+        "nl": ["gezondheid"],
+        "id": ["HP", "kesehatan", "penyembuhan"],
+        "ms": ["hayat", "kesihatan"]
       },
       "except": [
         {
@@ -1092,7 +1150,9 @@
         "hu": ["éhség", "éhes", "éhez"],
         "vi": ["đói"],
         "it": ["fame"],
-        "nl": ["honger"]
+        "nl": ["honger"],
+        "id": ["lapar"],
+        "ms": ["lapar"]
       }
     },
     {
@@ -1121,7 +1181,9 @@
         "hu": ["azonosít"],
         "vi": ["nhận diện"],
         "it": ["identificare", "identific"],
-        "nl": ["identificeren", "identificeer", "geïdentificeerd", "identificatie"]
+        "nl": ["identificeren", "identificeer", "geïdentificeerd", "identificatie"],
+        "id": ["identifikasi", "mengenali", "dikenali"],
+        "ms": ["kenal pasti", "dikenal pasti", "pengecaman", "mengenal pasti"]
       },
       "except": [
         {
@@ -1162,7 +1224,9 @@
         "hu": ["kulcs"],
         "vi": ["chìa khóa"],
         "it": ["chiave", "chiavi"],
-        "nl": ["sleutel", "sleutels"]
+        "nl": ["sleutel", "sleutels"],
+        "id": ["kunci"],
+        "ms": ["kunci"]
       }
     },
     {
@@ -1191,7 +1255,9 @@
         "hu": ["szörny", "lény"],
         "vi": ["quái"],
         "it": ["mostro", "mostri"],
-        "nl": ["monster", "monsters"]
+        "nl": ["monster", "monsters"],
+        "id": ["monster"],
+        "ms": ["raksasa"]
       }
     },
     {
@@ -1220,7 +1286,9 @@
         "hu": ["ital", "bájital", "főzet"],
         "vi": ["thuốc"],
         "it": ["pozione", "pozioni"],
-        "nl": ["toverdrank", "toverdranken", "drank", "drankje"]
+        "nl": ["toverdrank", "toverdranken", "drank", "drankje"],
+        "id": ["ramuan"],
+        "ms": ["posyen"]
       }
     },
     {
@@ -1249,7 +1317,9 @@
         "hu": ["gyűrű"],
         "vi": ["nhẫn"],
         "it": ["anello", "anelli"],
-        "nl": ["ring", "ringen"]
+        "nl": ["ring", "ringen"],
+        "id": ["cincin"],
+        "ms": ["cincin"]
       },
       "from": {
         "ja": "自译"
@@ -1281,7 +1351,9 @@
         "hu": ["tekercs"],
         "vi": ["cuộn"],
         "it": ["pergamena", "pergamene"],
-        "nl": ["rol", "rollen"]
+        "nl": ["rol", "rollen"],
+        "id": ["gulungan"],
+        "ms": ["skrol"]
       },
       "from": {
         "ja": "自译"
@@ -1320,7 +1392,9 @@
         "hu": ["mag"],
         "vi": ["hạt"],
         "it": ["seme", "semi"],
-        "nl": ["zaad", "zaadje", "zaden"]
+        "nl": ["zaad", "zaadje", "zaden"],
+        "id": ["benih", "biji"],
+        "ms": ["benih"]
       },
       "except": [
         {
@@ -1356,7 +1430,9 @@
         "hu": ["erő", "erej"],
         "vi": ["sức mạnh"],
         "it": ["forza"],
-        "nl": ["kracht"]
+        "nl": ["kracht"],
+        "id": ["kekuatan"],
+        "ms": ["kekuatan", "kkt"]
       },
       "except": [
         {
@@ -1397,7 +1473,9 @@
         "hu": ["csapda"],
         "vi": ["bẫy"],
         "it": ["trappola", "trappole"],
-        "nl": ["val", "vallen"]
+        "nl": ["val", "vallen"],
+        "id": ["jebakan"],
+        "ms": ["perangkap"]
       }
     },
     {
@@ -1426,7 +1504,9 @@
         "hu": ["fejleszt"],
         "vi": ["nâng cấp"],
         "it": ["migliorare", "miglior"],
-        "nl": ["verbeteren", "verbeterd", "verbetering"]
+        "nl": ["verbeteren", "verbeterd", "verbetering"],
+        "id": ["tingkatkan", "peningkatan", "meningkatkan"],
+        "ms": ["naik taraf", "dinaik taraf", "menaik taraf"]
       }
     },
     {
@@ -1455,7 +1535,9 @@
         "hu": ["pálca"],
         "vi": ["đũa phép"],
         "it": ["bacchetta", "bacchette"],
-        "nl": ["toverstaf", "toverstaven"]
+        "nl": ["toverstaf", "toverstaven"],
+        "id": ["tongkat"],
+        "ms": ["tongkat sakti"]
       }
     },
     {
@@ -1484,7 +1566,9 @@
         "hu": ["fegyver"],
         "vi": ["vũ khí"],
         "it": ["arma", "armi"],
-        "nl": ["wapen", "wapens"]
+        "nl": ["wapen", "wapens"],
+        "id": ["senjata"],
+        "ms": ["senjata"]
       },
       "except": [
         {
@@ -1518,7 +1602,9 @@
         "hu": ["Yendor amulettje", "Yendor amulett"],
         "vi": ["Bùa Yendor"],
         "it": ["amuleto di Yendor"],
-        "nl": ["Amulet van Yendor"]
+        "nl": ["Amulet van Yendor"],
+        "id": ["Jimat Yendor"],
+        "ms": ["Azimat Yendor"]
       },
       "replaces": {
         "zh-Hans": ["Yendor护身符"],
@@ -1549,7 +1635,9 @@
         "hu": ["ankh"],
         "vi": ["Ankh"],
         "it": ["ankh"],
-        "nl": ["Ankh"]
+        "nl": ["Ankh"],
+        "id": ["Ankh"],
+        "ms": ["Ankh"]
       },
       "replaces": {
         "zh-Hans": ["复活十字架", "十字架"]
@@ -1579,7 +1667,9 @@
         "hu": ["páncélkészlet"],
         "vi": ["bộ đồ nghề làm giáp"],
         "it": ["kit per armature"],
-        "nl": ["harnasset"]
+        "nl": ["harnasset"],
+        "id": ["perangkat zirah"],
+        "ms": ["kit zirah"]
       }
     },
     {
@@ -1606,7 +1696,9 @@
         "hu": ["csatabárd"],
         "vi": ["rìu chiến"],
         "it": ["ascia da battaglia"],
-        "nl": ["strijdbijl"]
+        "nl": ["strijdbijl"],
+        "id": ["kapak perang"],
+        "ms": ["kapak perang"]
       }
     },
     {
@@ -1633,7 +1725,9 @@
         "hu": ["bomba"],
         "vi": ["bom"],
         "it": ["bomba"],
-        "nl": ["bom"]
+        "nl": ["bom"],
+        "id": ["bom"],
+        "ms": ["bom"]
       },
       "sentences": false
     },
@@ -1660,7 +1754,9 @@
         "hu": ["bumeráng"],
         "vi": ["bumerang"],
         "it": ["boomerang"],
-        "nl": ["boemerang"]
+        "nl": ["boemerang"],
+        "id": ["bumerang"],
+        "ms": ["boomerang"]
       },
       "replaces": {
         "zh-Hans": ["回力镖"]
@@ -1690,7 +1786,9 @@
         "hu": ["rostélyos hús"],
         "vi": ["thịt nướng cháy"],
         "it": ["carne alla griglia"],
-        "nl": ["gegrild vlees"]
+        "nl": ["gegrild vlees"],
+        "id": ["daging panggang"],
+        "ms": ["daging dibakar dengan arang"]
       }
     },
     {
@@ -1717,7 +1815,9 @@
         "hu": ["szövetpáncél"],
         "vi": ["áo giáp vải"],
         "it": ["armatura di stoffa"],
-        "nl": ["stoffen harnas"]
+        "nl": ["stoffen harnas"],
+        "id": ["zirah kain"],
+        "ms": ["zirah kain"]
       },
       "except": [
         {
@@ -1751,7 +1851,9 @@
         "hu": ["hullapor"],
         "vi": ["bụi xác chết"],
         "it": ["polvere di cadavere"],
-        "nl": ["lijkenstof"]
+        "nl": ["lijkenstof"],
+        "id": ["debu mayat"],
+        "ms": ["debu mayat"]
       }
     },
     {
@@ -1778,7 +1880,9 @@
         "hu": ["kurárés dárda"],
         "vi": ["phi tiêu tẩm curare"],
         "it": ["dardo al curaro"],
-        "nl": ["curarepijltje"]
+        "nl": ["curarepijltje"],
+        "id": ["anak panah curare"],
+        "ms": ["damak kurare"]
       }
     },
     {
@@ -1805,7 +1909,9 @@
         "hu": ["tőr"],
         "vi": ["dao găm"],
         "it": ["pugnale"],
-        "nl": ["dolk"]
+        "nl": ["dolk"],
+        "id": ["belati"],
+        "ms": ["pisau"]
       }
     },
     {
@@ -1832,7 +1938,9 @@
         "hu": ["sötétarany-érc"],
         "vi": ["quặng vàng tối"],
         "it": ["minerale d'oro oscuro"],
-        "nl": ["donker gouderts"]
+        "nl": ["donker gouderts"],
+        "id": ["bijih emas gelap"],
+        "ms": ["bijih emas gelap"]
       }
     },
     {
@@ -1859,7 +1967,9 @@
         "hu": ["dárda"],
         "vi": ["phi tiêu"],
         "it": ["dardo", "dardi"],
-        "nl": ["pijltje"]
+        "nl": ["pijltje"],
+        "id": ["anak panah"],
+        "ms": ["damak"]
       },
       "sentences": false
     },
@@ -1887,7 +1997,9 @@
         "hu": ["harmatfiola"],
         "vi": ["lọ sương"],
         "it": ["fiala di rugiada"],
-        "nl": ["dauwflesje"]
+        "nl": ["dauwflesje"],
+        "id": ["botol embun"],
+        "ms": ["bebuli embun"]
       },
       "except": [
         {
@@ -1921,7 +2033,9 @@
         "hu": ["harmatcsepp"],
         "vi": ["giọt sương"],
         "it": ["goccia di rugiada", "gocce di rugiada"],
-        "nl": ["dauwdruppel"]
+        "nl": ["dauwdruppel"],
+        "id": ["tetesan embun", "setetes embun"],
+        "ms": ["titisan embun"]
       }
     },
     {
@@ -1948,7 +2062,9 @@
         "hu": ["elszáradt rózsa"],
         "vi": ["hoa hồng khô"],
         "it": ["rosa essiccata"],
-        "nl": ["gedroogde roos"]
+        "nl": ["gedroogde roos"],
+        "id": ["mawar kering"],
+        "ms": ["bunga mawar kering"]
       }
     },
     {
@@ -1975,7 +2091,9 @@
         "hu": ["törpe fémlap"],
         "vi": ["thẻ người lùn"],
         "it": ["gettone nanico"],
-        "nl": ["dwergfiche"]
+        "nl": ["dwergfiche"],
+        "id": ["token kurcaci"],
+        "ms": ["token orang kerdil"]
       }
     },
     {
@@ -2002,7 +2120,9 @@
         "hu": ["fagyott carpaccio"],
         "vi": ["thịt đông lạnh"],
         "it": ["carpaccio congelato"],
-        "nl": ["bevroren carpaccio"]
+        "nl": ["bevroren carpaccio"],
+        "id": ["carpaccio beku"],
+        "ms": ["carpaccio beku"]
       }
     },
     {
@@ -2029,7 +2149,9 @@
         "hu": ["óriási patkánykoponya"],
         "vi": ["hộp sọ chuột khổng lồ"],
         "it": ["teschio di ratto gigante"],
-        "nl": ["schedel van een reuzenrat"]
+        "nl": ["schedel van een reuzenrat"],
+        "id": ["tengkorak tikus raksasa"],
+        "ms": ["tengkorak tikus gergasi"]
       }
     },
     {
@@ -2056,7 +2178,9 @@
         "hu": ["gléfe"],
         "vi": ["đại đao"],
         "it": ["falcione"],
-        "nl": ["glaive"]
+        "nl": ["glaive"],
+        "id": ["glaive"],
+        "ms": ["glaive"]
       }
     },
     {
@@ -2083,7 +2207,9 @@
         "hu": ["arany"],
         "vi": ["vàng"],
         "it": ["oro"],
-        "nl": ["goud"]
+        "nl": ["goud"],
+        "id": ["emas"],
+        "ms": ["emas"]
       },
       "sentences": false
     },
@@ -2111,7 +2237,9 @@
         "hu": ["aranykulcs"],
         "vi": ["chìa khóa vàng"],
         "it": ["chiave d'oro"],
-        "nl": ["gouden sleutel"]
+        "nl": ["gouden sleutel"],
+        "id": ["kunci emas"],
+        "ms": ["kunci emas"]
       },
       "from": {
         "fr": "自译"
@@ -2148,7 +2276,9 @@
         "hu": ["mézesbödön"],
         "vi": ["hũ mật ong"],
         "it": ["vaso di miele"],
-        "nl": ["honingpot"]
+        "nl": ["honingpot"],
+        "id": ["pot madu"],
+        "ms": ["pot madu"]
       }
     },
     {
@@ -2175,7 +2305,9 @@
         "hu": ["vadásznőköpeny"],
         "vi": ["áo choàng nữ thợ săn"],
         "it": ["mantello della cacciatrice"],
-        "nl": ["mantel van de jageres"]
+        "nl": ["mantel van de jageres"],
+        "id": ["jubah pemburu"],
+        "ms": ["selubung pemburu"]
       },
       "from": {
         "ja": "自译"
@@ -2205,7 +2337,9 @@
         "hu": ["gyújtódárda"],
         "vi": ["phi tiêu gây cháy"],
         "it": ["dardo incendiario", "dardi incendiari"],
-        "nl": ["brandend pijltje"]
+        "nl": ["brandend pijltje"],
+        "id": ["anak panah pembakar"],
+        "ms": ["damak pembakar"]
       }
     },
     {
@@ -2232,7 +2366,9 @@
         "hu": ["vaskulcs"],
         "vi": ["chìa khóa sắt"],
         "it": ["chiave di ferro"],
-        "nl": ["ijzeren sleutel"]
+        "nl": ["ijzeren sleutel"],
+        "id": ["kunci besi"],
+        "ms": ["kunci besi"]
       },
       "from": {
         "fr": "自译"
@@ -2269,7 +2405,9 @@
         "hu": ["gerely"],
         "vi": ["lao"],
         "it": ["giavellotto"],
-        "nl": ["werpspies"]
+        "nl": ["werpspies"],
+        "id": ["lembing"],
+        "ms": ["lembing"]
       }
     },
     {
@@ -2296,7 +2434,9 @@
         "hu": ["kulcskarika"],
         "vi": ["vòng chìa khóa"],
         "it": ["portachiavi"],
-        "nl": ["sleutelring"]
+        "nl": ["sleutelring"],
+        "id": ["gantungan kunci"],
+        "ms": ["gelang kunci"]
       }
     },
     {
@@ -2323,7 +2463,9 @@
         "hu": ["bokszer"],
         "vi": ["tay gấu sắt"],
         "it": ["tirapugni"],
-        "nl": ["boksbeugel"]
+        "nl": ["boksbeugel"],
+        "id": ["buku jari besi"],
+        "ms": ["buku lima besi"]
       }
     },
     {
@@ -2350,7 +2492,9 @@
         "hu": ["bőrvért"],
         "vi": ["áo giáp da"],
         "it": ["armatura di cuoio"],
-        "nl": ["leren harnas"]
+        "nl": ["leren harnas"],
+        "id": ["zirah kulit"],
+        "ms": ["zirah kulit"]
       }
     },
     {
@@ -2377,7 +2521,9 @@
         "hu": ["lloydjeladó"],
         "vi": ["đèn hiệu Lloyd"],
         "it": ["faro di Lloyd"],
-        "nl": ["baken van Lloyd"]
+        "nl": ["baken van Lloyd"],
+        "id": ["suar Lloyd"],
+        "ms": ["suar Lloyd"]
       },
       "from": {
         "de": "自译"
@@ -2407,7 +2553,9 @@
         "hu": ["hosszúkard"],
         "vi": ["kiếm dài"],
         "it": ["spadone"],
-        "nl": ["langzwaard"]
+        "nl": ["langzwaard"],
+        "id": ["pedang panjang"],
+        "ms": ["pedang panjang"]
       }
     },
     {
@@ -2434,7 +2582,9 @@
         "hu": ["buzogány"],
         "vi": ["chùy"],
         "it": ["mazza"],
-        "nl": ["strijdknots"]
+        "nl": ["strijdknots"],
+        "id": ["gada"],
+        "ms": ["cokmar"]
       },
       "sentences": false
     },
@@ -2462,7 +2612,9 @@
         "hu": ["mágusköntös"],
         "vi": ["áo choàng pháp sư"],
         "it": ["tunica del mago"],
-        "nl": ["magiërsgewaad"]
+        "nl": ["magiërsgewaad"],
+        "id": ["jubah penyihir"],
+        "ms": ["jubah ahli sihir"]
       }
     },
     {
@@ -2489,7 +2641,9 @@
         "hu": ["sodronying"],
         "vi": ["áo giáp xích"],
         "it": ["armatura a maglie"],
-        "nl": ["maliënkolder"]
+        "nl": ["maliënkolder"],
+        "id": ["zirah rantai"],
+        "ms": ["zirah rantai"]
       }
     },
     {
@@ -2516,7 +2670,9 @@
         "hu": ["ismeretlen hús"],
         "vi": ["thịt bí ẩn"],
         "it": ["carne misteriosa"],
-        "nl": ["mysterieus vlees"]
+        "nl": ["mysterieus vlees"],
+        "id": ["daging misterius"],
+        "ms": ["daging misteri"]
       }
     },
     {
@@ -2543,7 +2699,9 @@
         "hu": ["túlárazott ételadag"],
         "vi": ["khẩu phần giá cắt cổ"],
         "it": ["razione di cibo troppo cara"],
-        "nl": ["te duur voedselrantsoen"]
+        "nl": ["te duur voedselrantsoen"],
+        "id": ["jatah makanan kemahalan"],
+        "ms": ["bekalan makanan terlalu mahal"]
       }
     },
     {
@@ -2570,7 +2728,9 @@
         "hu": ["pástétom"],
         "vi": ["bánh pasty"],
         "it": ["pasty"],
-        "nl": ["pastei"]
+        "nl": ["pastei"],
+        "id": ["pastel"],
+        "ms": ["pai"]
       }
     },
     {
@@ -2597,7 +2757,9 @@
         "hu": ["fantomhal"],
         "vi": ["cá ma"],
         "it": ["pesce fantasma"],
-        "nl": ["spookvis"]
+        "nl": ["spookvis"],
+        "id": ["ikan hantu"],
+        "ms": ["ikan hantu"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -2635,7 +2797,9 @@
         "hu": ["csákány"],
         "vi": ["cuốc chim"],
         "it": ["piccone"],
-        "nl": ["houweel"]
+        "nl": ["houweel"],
+        "id": ["beliung"],
+        "ms": ["beliung"]
       }
     },
     {
@@ -2662,7 +2826,9 @@
         "hu": ["lemezvért"],
         "vi": ["áo giáp tấm"],
         "it": ["armatura a piastre"],
-        "nl": ["plaatharnas"]
+        "nl": ["plaatharnas"],
+        "id": ["zirah pelat"],
+        "ms": ["zirah plat"]
       }
     },
     {
@@ -2689,7 +2855,9 @@
         "hu": ["tapasztalatital"],
         "vi": ["thuốc kinh nghiệm"],
         "it": ["pozione dell'esperienza"],
-        "nl": ["Toverdrank van ervaring"]
+        "nl": ["Toverdrank van ervaring"],
+        "id": ["Ramuan Pengalaman"],
+        "ms": ["Posyen Pengalaman"]
       }
     },
     {
@@ -2716,7 +2884,9 @@
         "hu": ["fagyital"],
         "vi": ["thuốc băng giá"],
         "it": ["pozione del congelamento"],
-        "nl": ["Toverdrank van vorst"]
+        "nl": ["Toverdrank van vorst"],
+        "id": ["Ramuan Pembekuan"],
+        "ms": ["Posyen Pembekuan"]
       }
     },
     {
@@ -2743,7 +2913,9 @@
         "hu": ["gyógyital"],
         "vi": ["thuốc hồi phục"],
         "it": ["pozione della guarigione"],
-        "nl": ["Toverdrank van genezing"]
+        "nl": ["Toverdrank van genezing"],
+        "id": ["Ramuan Penyembuhan"],
+        "ms": ["Posyen Penyembuhan"]
       }
     },
     {
@@ -2770,7 +2942,9 @@
         "hu": ["láthatatlanság itala"],
         "vi": ["thuốc tàng hình"],
         "it": ["pozione dell'invisibilità"],
-        "nl": ["Toverdrank van onzichtbaarheid"]
+        "nl": ["Toverdrank van onzichtbaarheid"],
+        "id": ["Ramuan Tak Terlihat"],
+        "ms": ["Posyen Halimunan"]
       }
     },
     {
@@ -2797,7 +2971,9 @@
         "hu": ["lebegésital"],
         "vi": ["thuốc bay"],
         "it": ["pozione della levitazione"],
-        "nl": ["Toverdrank van levitatie"]
+        "nl": ["Toverdrank van levitatie"],
+        "id": ["Ramuan Melayang"],
+        "ms": ["Posyen Apungan"]
       }
     },
     {
@@ -2824,7 +3000,9 @@
         "hu": ["folyékony tűz itala"],
         "vi": ["thuốc lửa lỏng"],
         "it": ["pozione della fiamma liquida"],
-        "nl": ["Toverdrank van vloeibare vlam"]
+        "nl": ["Toverdrank van vloeibare vlam"],
+        "id": ["Ramuan Api Cair"],
+        "ms": ["Posyen Cecair Berapi"]
       }
     },
     {
@@ -2851,7 +3029,9 @@
         "hu": ["hatalomital"],
         "vi": ["thuốc cường lực"],
         "it": ["pozione del vigore"],
-        "nl": ["Toverdrank van macht"]
+        "nl": ["Toverdrank van macht"],
+        "id": ["Ramuan Kehebatan"],
+        "ms": ["Posyen Keperkasaan"]
       }
     },
     {
@@ -2878,7 +3058,9 @@
         "hu": ["belső látás itala"],
         "vi": ["thuốc tâm nhãn"],
         "it": ["pozione della visione mentale"],
-        "nl": ["Toverdrank van geestzicht"]
+        "nl": ["Toverdrank van geestzicht"],
+        "id": ["Ramuan Penglihatan Pikiran"],
+        "ms": ["Posyen Penglihatan Minda"]
       }
     },
     {
@@ -2905,7 +3087,9 @@
         "hu": ["bénítógázital"],
         "vi": ["thuốc khí gây tê liệt"],
         "it": ["pozione del gas paralizzante"],
-        "nl": ["Toverdrank van verlammend gas"]
+        "nl": ["Toverdrank van verlammend gas"],
+        "id": ["Ramuan Gas Pelumpuh"],
+        "ms": ["Posyen Gas Kelumpuhan"]
       }
     },
     {
@@ -2932,7 +3116,9 @@
         "hu": ["tisztítás itala"],
         "vi": ["thuốc thanh tẩy"],
         "it": ["pozione della purificazione"],
-        "nl": ["Toverdrank van zuivering"]
+        "nl": ["Toverdrank van zuivering"],
+        "id": ["Ramuan Pemurnian"],
+        "ms": ["Posyen Pembersihan"]
       }
     },
     {
@@ -2959,7 +3145,9 @@
         "hu": ["erőital"],
         "vi": ["thuốc sức mạnh"],
         "it": ["pozione della forza", "pozioni della forza"],
-        "nl": ["Toverdrank van kracht"]
+        "nl": ["Toverdrank van kracht"],
+        "id": ["Ramuan Kekuatan"],
+        "ms": ["Posyen Kekuatan"]
       }
     },
     {
@@ -2986,7 +3174,9 @@
         "hu": ["mérgezőgáz-ital"],
         "vi": ["thuốc khí độc"],
         "it": ["pozione del gas tossico"],
-        "nl": ["Toverdrank van giftig gas"]
+        "nl": ["Toverdrank van giftig gas"],
+        "id": ["Ramuan Gas Beracun"],
+        "ms": ["Posyen Gas Toksik"]
       }
     },
     {
@@ -3013,7 +3203,9 @@
         "hu": ["vívóbot"],
         "vi": ["trường côn"],
         "it": ["bastone ferrato"],
-        "nl": ["vechtstok"]
+        "nl": ["vechtstok"],
+        "id": ["toya"],
+        "ms": ["tongkat panjang"]
       },
       "from": {
         "es": "自译"
@@ -3043,7 +3235,9 @@
         "hu": ["ételcsomag"],
         "vi": ["khẩu phần thức ăn"],
         "it": ["razione di cibo"],
-        "nl": ["voedselrantsoen"]
+        "nl": ["voedselrantsoen"],
+        "id": ["jatah makanan"],
+        "ms": ["bekalan makanan"]
       }
     },
     {
@@ -3070,7 +3264,9 @@
         "hu": ["pontossággyűrű"],
         "vi": ["Nhẫn Chính xác"],
         "it": ["anello della precisione"],
-        "nl": ["Ring van nauwkeurigheid"]
+        "nl": ["Ring van nauwkeurigheid"],
+        "id": ["Cincin Akurasi"],
+        "ms": ["Cincin Ketepatan"]
       },
       "from": {
         "fr": "自译"
@@ -3100,7 +3296,9 @@
         "hu": ["érzékelés gyűrűje"],
         "vi": ["Nhẫn Phát hiện"],
         "it": ["anello del rilevamento"],
-        "nl": ["Ring van detectie"]
+        "nl": ["Ring van detectie"],
+        "id": ["Cincin Deteksi"],
+        "ms": ["Cincin Pengesanan"]
       },
       "from": {
         "ja": "自译"
@@ -3140,7 +3338,9 @@
         "hu": ["elemek gyűrűje"],
         "vi": ["Nhẫn Nguyên tố"],
         "it": ["anello degli elementi"],
-        "nl": ["Ring van de elementen"]
+        "nl": ["Ring van de elementen"],
+        "id": ["Cincin Elemen"],
+        "ms": ["Cincin Unsur"]
       },
       "from": {
         "fr": "自译"
@@ -3170,7 +3370,9 @@
         "hu": ["kijátszás gyűrűje"],
         "vi": ["Nhẫn Né tránh"],
         "it": ["anello dell'evasione"],
-        "nl": ["Ring van ontwijking"]
+        "nl": ["Ring van ontwijking"],
+        "id": ["Cincin Penghindaran"],
+        "ms": ["Cincin Pengelakan"]
       },
       "from": {
         "fr": "自译"
@@ -3200,7 +3402,9 @@
         "hu": ["alkudozó gyűrűje"],
         "vi": ["Nhẫn Thương gia"],
         "it": ["anello del mercanteggio"],
-        "nl": ["Ring van de afdinger"]
+        "nl": ["Ring van de afdinger"],
+        "id": ["Cincin Tawar-Menawar"],
+        "ms": ["Cincin Tawar-Menawar"]
       },
       "from": {
         "zh-Hant": "自译",
@@ -3231,7 +3435,9 @@
         "hu": ["sietséggyűrű"],
         "vi": ["Nhẫn Nhanh nhẹn"],
         "it": ["anello della fretta"],
-        "nl": ["Ring van haast"]
+        "nl": ["Ring van haast"],
+        "id": ["Cincin Kecepatan"],
+        "ms": ["Cincin Pantas"]
       },
       "from": {
         "fr": "自译"
@@ -3261,7 +3467,9 @@
         "hu": ["gyógynövények gyűrűje"],
         "vi": ["Nhẫn Thảo dược"],
         "it": ["anello dell'erboristeria"],
-        "nl": ["Ring van kruidkunde"]
+        "nl": ["Ring van kruidkunde"],
+        "id": ["Cincin Herbal"],
+        "ms": ["Cincin Herba"]
       },
       "from": {
         "ja": "自译"
@@ -3291,7 +3499,9 @@
         "hu": ["gyógyulás gyűrűje"],
         "vi": ["Nhẫn Chữa lành"],
         "it": ["anello della rigenerazione"],
-        "nl": ["Ring van herstel"]
+        "nl": ["Ring van herstel"],
+        "id": ["Cincin Pemulihan"],
+        "ms": ["Cincin Membaiki"]
       },
       "from": {
         "ja": "自译"
@@ -3324,7 +3534,9 @@
         "hu": ["hatalom gyűrűje"],
         "vi": ["Nhẫn Quyền năng"],
         "it": ["anello del potere"],
-        "nl": ["Ring van macht"]
+        "nl": ["Ring van macht"],
+        "id": ["Cincin Daya"],
+        "ms": ["Cincin Kuasa"]
       },
       "from": {
         "ja": "自译"
@@ -3366,7 +3578,9 @@
         "hu": ["jóllakottság gyűrűje"],
         "vi": ["Nhẫn No đủ"],
         "it": ["anello della sazietà"],
-        "nl": ["Ring van verzadiging"]
+        "nl": ["Ring van verzadiging"],
+        "id": ["Cincin Rasa Kenyang"],
+        "ms": ["Cincin Kekenyangan"]
       },
       "from": {
         "ja": "自译"
@@ -3408,7 +3622,9 @@
         "hu": ["árnyak gyűrűje"],
         "vi": ["Nhẫn Bóng tối"],
         "it": ["anello dell'ombra"],
-        "nl": ["Ring van schaduwen"]
+        "nl": ["Ring van schaduwen"],
+        "id": ["Cincin Bayangan"],
+        "ms": ["Cincin Bayang"]
       },
       "from": {
         "ja": "自译"
@@ -3450,7 +3666,9 @@
         "hu": ["tüskék gyűrűje"],
         "vi": ["Nhẫn Gai"],
         "it": ["anello delle spine"],
-        "nl": ["Ring van doornen"]
+        "nl": ["Ring van doornen"],
+        "id": ["Cincin Duri"],
+        "ms": ["Cincin Berduri"]
       },
       "from": {
         "ja": "自译",
@@ -3481,7 +3699,9 @@
         "hu": ["zsiványöltözet"],
         "vi": ["trang phục kẻ cướp"],
         "it": ["veste da ladro"],
-        "nl": ["schurkenkleding"]
+        "nl": ["schurkenkleding"],
+        "id": ["busana pengembara"],
+        "ms": ["pakaian pengembara"]
       },
       "from": {
         "ja": "自译"
@@ -3511,7 +3731,9 @@
         "hu": ["pikkelyvért"],
         "vi": ["áo giáp vảy"],
         "it": ["armatura a scaglie"],
-        "nl": ["schubbenharnas"]
+        "nl": ["schubbenharnas"],
+        "id": ["zirah sisik"],
+        "ms": ["zirah sisik"]
       }
     },
     {
@@ -3538,7 +3760,9 @@
         "hu": ["tekercstartó"],
         "vi": ["ống đựng cuộn giấy"],
         "it": ["tubo portapergamene"],
-        "nl": ["rollenkoker"]
+        "nl": ["rollenkoker"],
+        "id": ["tabung gulungan"],
+        "ms": ["pemegang skrol"]
       }
     },
     {
@@ -3565,7 +3789,9 @@
         "hu": ["kihívás tekercse"],
         "vi": ["cuộn giấy Khiêu chiến"],
         "it": ["pergamena della sfida"],
-        "nl": ["Rol van uitdaging"]
+        "nl": ["Rol van uitdaging"],
+        "id": ["Gulungan Tantangan"],
+        "ms": ["Skrol Cabaran"]
       },
       "from": {
         "ja": "自译"
@@ -3591,7 +3817,9 @@
         "hu": ["bűbájtekercs"],
         "vi": ["cuộn giấy Phù phép"],
         "it": ["pergamena dell'incantamento"],
-        "nl": ["Rol van betovering"]
+        "nl": ["Rol van betovering"],
+        "id": ["Gulungan Enchantment"],
+        "ms": ["Skrol Sihir"]
       },
       "from": {
         "zh-Hant": "自译",
@@ -3624,7 +3852,9 @@
         "hu": ["azonosítótekercs"],
         "vi": ["cuộn giấy Nhận diện"],
         "it": ["pergamena dell'identificazione", "pergamene dell'identificazione"],
-        "nl": ["Rol van identificatie"]
+        "nl": ["Rol van identificatie"],
+        "id": ["Gulungan Identifikasi"],
+        "ms": ["Skrol Pengecaman"]
       }
     },
     {
@@ -3651,7 +3881,9 @@
         "hu": ["altatódaltekercs"],
         "vi": ["cuộn giấy Hát ru"],
         "it": ["pergamena della ninna nanna"],
-        "nl": ["Rol van het slaaplied"]
+        "nl": ["Rol van het slaaplied"],
+        "id": ["Gulungan Nina Bobo"],
+        "ms": ["Skrol Dodoi"]
       }
     },
     {
@@ -3678,7 +3910,9 @@
         "hu": ["varázstérképtekercs"],
         "vi": ["cuộn giấy Bản đồ Ma thuật"],
         "it": ["pergamena della mappatura magica", "pergamene della mappatura magica"],
-        "nl": ["Rol van magische kaartkennis"]
+        "nl": ["Rol van magische kaartkennis"],
+        "id": ["Gulungan Pemetaan Sihir"],
+        "ms": ["Skrol Pemetaan Ajaib"]
       },
       "replaces": {
         "zh-Hans": ["魔法地图卷轴"]
@@ -3708,7 +3942,9 @@
         "hu": ["tükörképtekercs"],
         "vi": ["cuộn giấy Ảnh phản chiếu"],
         "it": ["pergamena dell'immagine speculare"],
-        "nl": ["Rol van het spiegelbeeld"]
+        "nl": ["Rol van het spiegelbeeld"],
+        "id": ["Gulungan Bayangan Cermin"],
+        "ms": ["Skrol Imej Cermin"]
       }
     },
     {
@@ -3735,7 +3971,9 @@
         "hu": ["pszionikus robbanás tekercse"],
         "vi": ["cuộn giấy Chấn động Tâm linh"],
         "it": ["pergamena dell'esplosione psionica"],
-        "nl": ["Rol van de psionische schok"]
+        "nl": ["Rol van de psionische schok"],
+        "id": ["Gulungan Ledakan Psionik"],
+        "ms": ["Skrol Ledakan Psionik"]
       },
       "from": {
         "ja": "自译"
@@ -3765,7 +4003,9 @@
         "hu": ["energiatekercs"],
         "vi": ["cuộn giấy Nạp năng lượng"],
         "it": ["pergamena della ricarica"],
-        "nl": ["Rol van opladen"]
+        "nl": ["Rol van opladen"],
+        "id": ["Gulungan Isi Ulang"],
+        "ms": ["Skrol Pengecasan Semula"]
       }
     },
     {
@@ -3792,7 +4032,9 @@
         "hu": ["átoklevétel-tekercs"],
         "vi": ["cuộn giấy Giải nguyền"],
         "it": ["pergamena della rimozione delle maledizioni"],
-        "nl": ["Rol van vloekverwijdering"]
+        "nl": ["Rol van vloekverwijdering"],
+        "id": ["Gulungan Penghapus Kutukan"],
+        "ms": ["Skrol Pembatalan Sumpahan"]
       }
     },
     {
@@ -3819,7 +4061,9 @@
         "hu": ["teleporttekercs"],
         "vi": ["cuộn giấy Dịch chuyển"],
         "it": ["pergamena del teletrasporto"],
-        "nl": ["Rol van teleportatie"]
+        "nl": ["Rol van teleportatie"],
+        "id": ["Gulungan Teleportasi"],
+        "ms": ["Skrol Teleportasi"]
       }
     },
     {
@@ -3846,7 +4090,9 @@
         "hu": ["rémülettekercs"],
         "vi": ["cuộn giấy Khiếp sợ"],
         "it": ["pergamena del terrore"],
-        "nl": ["Rol van terreur"]
+        "nl": ["Rol van terreur"],
+        "id": ["Gulungan Teror"],
+        "ms": ["Skrol Ketakutan"]
       }
     },
     {
@@ -3873,7 +4119,9 @@
         "hu": ["fejlesztéstekercs"],
         "vi": ["cuộn giấy Nâng cấp"],
         "it": ["pergamena del miglioramento", "pergamene del miglioramento"],
-        "nl": ["Rol van verbetering"]
+        "nl": ["Rol van verbetering"],
+        "id": ["Gulungan Peningkatan"],
+        "ms": ["Skrol Naik Taraf"]
       }
     },
     {
@@ -3900,7 +4148,9 @@
         "hu": ["eltörlés tekercse"],
         "vi": ["cuộn giấy Quét sạch"],
         "it": ["pergamena dello sterminio"],
-        "nl": ["Rol van uitroeiing"]
+        "nl": ["Rol van uitroeiing"],
+        "id": ["Gulungan Pemusnahan"],
+        "ms": ["Skrol Pemusnahan"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -3941,7 +4191,9 @@
         "hu": ["magtarisznya"],
         "vi": ["túi hạt giống"],
         "it": ["sacchetto dei semi"],
-        "nl": ["zadenbuidel"]
+        "nl": ["zadenbuidel"],
+        "id": ["kantong benih"],
+        "ms": ["kantung benih"]
       }
     },
     {
@@ -3968,7 +4220,9 @@
         "hu": ["rövidkard"],
         "vi": ["kiếm ngắn"],
         "it": ["spada corta"],
-        "nl": ["kort zwaard", "korte zwaard"]
+        "nl": ["kort zwaard", "korte zwaard"],
+        "id": ["pedang pendek"],
+        "ms": ["pedang pendek"]
       }
     },
     {
@@ -3992,7 +4246,9 @@
         "hu": ["shuriken"],
         "vi": ["shuriken"],
         "it": ["shuriken"],
-        "nl": ["werpster"]
+        "nl": ["werpster"],
+        "id": ["shuriken"],
+        "ms": ["shuriken"]
       }
     },
     {
@@ -4019,7 +4275,9 @@
         "hu": ["csontvázkulcs"],
         "vi": ["chìa khóa xương"],
         "it": ["chiave a teschio"],
-        "nl": ["schedelsleutel"]
+        "nl": ["schedelsleutel"],
+        "id": ["kunci tengkorak"],
+        "ms": ["kunci rangka"]
       },
       "from": {
         "fr": "自译",
@@ -4050,7 +4308,9 @@
         "hu": ["lándzsa"],
         "vi": ["giáo"],
         "it": ["lancia"],
-        "nl": ["speer"]
+        "nl": ["speer"],
+        "id": ["tombak"],
+        "ms": ["lembing panjang"]
       },
       "sentences": false
     },
@@ -4078,7 +4338,9 @@
         "hu": ["kard"],
         "vi": ["kiếm"],
         "it": ["spada"],
-        "nl": ["zwaard"]
+        "nl": ["zwaard"],
+        "id": ["pedang"],
+        "ms": ["pedang"]
       },
       "sentences": false
     },
@@ -4105,7 +4367,9 @@
         "hu": ["tomahawk"],
         "vi": ["rìu tomahawk"],
         "it": ["tomahawk"],
-        "nl": ["tomahawk"]
+        "nl": ["tomahawk"],
+        "id": ["tomahawk"],
+        "ms": ["tomahawk"]
       }
     },
     {
@@ -4132,7 +4396,9 @@
         "hu": ["A kiválóság kötete"],
         "vi": ["Sách Tinh thông"],
         "it": ["tomo della maestria"],
-        "nl": ["Boek van Meesterschap"]
+        "nl": ["Boek van Meesterschap"],
+        "id": ["Buku Penguasaan", "Buku tentang Penguasaan"],
+        "ms": ["Buku Besar Kepakaran"]
       }
     },
     {
@@ -4153,7 +4419,9 @@
         "hu": ["Az átképzés kötete"],
         "vi": ["Sách Tái tinh thông"],
         "it": ["tomo della nuova maestria"],
-        "nl": ["Boek van Hernieuwd Meesterschap"]
+        "nl": ["Boek van Hernieuwd Meesterschap"],
+        "id": ["Buku Penguasaan Ulang"],
+        "ms": ["Buku Kepakaran Semula"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -4185,7 +4453,9 @@
         "hu": ["fáklya"],
         "vi": ["đuốc"],
         "it": ["torcia"],
-        "nl": ["fakkel"]
+        "nl": ["fakkel"],
+        "id": ["obor"],
+        "ms": ["obor"]
       },
       "sentences": false
     },
@@ -4213,7 +4483,9 @@
         "hu": ["pálcatok"],
         "vi": ["bao đựng đũa phép"],
         "it": ["custodia per bacchette"],
-        "nl": ["toverstafhouder"]
+        "nl": ["toverstafhouder"],
+        "id": ["sarung tongkat"],
+        "ms": ["sarung tongkat sakti"]
       },
       "from": {
         "fr": "自译"
@@ -4243,7 +4515,9 @@
         "hu": ["ámok pálcája"],
         "vi": ["Đũa phép Cuồng loạn"],
         "it": ["bacchetta della frenesia"],
-        "nl": ["Toverstaf van razernij"]
+        "nl": ["Toverstaf van razernij"],
+        "id": ["Tongkat Amuk"],
+        "ms": ["Tongkat Sakti Amuk"]
       }
     },
     {
@@ -4270,7 +4544,9 @@
         "hu": ["lavina pálcája"],
         "vi": ["Đũa phép Tuyết lở"],
         "it": ["bacchetta della valanga"],
-        "nl": ["Toverstaf van de lawine"]
+        "nl": ["Toverstaf van de lawine"],
+        "id": ["Tongkat Longsor"],
+        "ms": ["Tongkat Sakti Runtuhan"]
       }
     },
     {
@@ -4297,7 +4573,9 @@
         "hu": ["villanás pálcája"],
         "vi": ["Đũa phép Chớp nhoáng"],
         "it": ["bacchetta del balzo"],
-        "nl": ["Toverstaf van de flitssprong"]
+        "nl": ["Toverstaf van de flitssprong"],
+        "id": ["Tongkat Kedip"],
+        "ms": ["Tongkat Sakti Kerdipan"]
       }
     },
     {
@@ -4324,7 +4602,9 @@
         "hu": ["porlasztás pálcája"],
         "vi": ["Đũa phép Phân rã"],
         "it": ["bacchetta della disintegrazione"],
-        "nl": ["Toverstaf van desintegratie"]
+        "nl": ["Toverstaf van desintegratie"],
+        "id": ["Tongkat Penghancur"],
+        "ms": ["Tongkat Sakti Penguraian"]
       }
     },
     {
@@ -4351,7 +4631,9 @@
         "hu": ["lángcsóva pálcája"],
         "vi": ["Đũa phép Tia lửa"],
         "it": ["bacchetta del dardo di fuoco"],
-        "nl": ["Toverstaf van de vuurschicht"]
+        "nl": ["Toverstaf van de vuurschicht"],
+        "id": ["Tongkat Api"],
+        "ms": ["Tongkat Sakti Bebola Api"]
       }
     },
     {
@@ -4378,7 +4660,9 @@
         "hu": ["nyáj pálcája"],
         "vi": ["Đũa phép Bầy Cừu"],
         "it": ["bacchetta del gregge"],
-        "nl": ["Toverstaf van de kudde"]
+        "nl": ["Toverstaf van de kudde"],
+        "id": ["Tongkat Kawanan"],
+        "ms": ["Tongkat Sakti Kawanan"]
       }
     },
     {
@@ -4405,7 +4689,9 @@
         "hu": ["villámlás pálcája"],
         "vi": ["Đũa phép Tia sét"],
         "it": ["bacchetta del fulmine"],
-        "nl": ["Toverstaf van de bliksem"]
+        "nl": ["Toverstaf van de bliksem"],
+        "id": ["Tongkat Petir"],
+        "ms": ["Tongkat Sakti Kilat"]
       },
       "except": [
         {
@@ -4443,7 +4729,9 @@
         "hu": ["varázslövedék pálcája"],
         "vi": ["Đũa phép Đạn Ma thuật"],
         "it": ["bacchetta del missile magico"],
-        "nl": ["Toverstaf van het magische projectiel"]
+        "nl": ["Toverstaf van het magische projectiel"],
+        "id": ["Tongkat Misil Sihir"],
+        "ms": ["Tongkat Sakti Misil Magik"]
       }
     },
     {
@@ -4470,7 +4758,9 @@
         "hu": ["méreg pálcája"],
         "vi": ["Đũa phép Độc"],
         "it": ["bacchetta del veleno"],
-        "nl": ["Toverstaf van gif"]
+        "nl": ["Toverstaf van gif"],
+        "id": ["Tongkat Racun"],
+        "ms": ["Tongkat Sakti Beracun"]
       }
     },
     {
@@ -4491,7 +4781,9 @@
         "hu": ["elérés pálcája"],
         "vi": ["Đũa phép Vươn xa"],
         "it": ["bacchetta della presa"],
-        "nl": ["Toverstaf van het bereik"]
+        "nl": ["Toverstaf van het bereik"],
+        "id": ["Tongkat Jangkau"],
+        "ms": ["Tongkat Sakti Jangkauan"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -4523,7 +4815,9 @@
         "hu": ["újranövés pálcája"],
         "vi": ["Đũa phép Tái sinh"],
         "it": ["bacchetta della ricrescita"],
-        "nl": ["Toverstaf van hergroei"]
+        "nl": ["Toverstaf van hergroei"],
+        "id": ["Tongkat Pertumbuhan"],
+        "ms": ["Tongkat Sakti Pertumbuhan Semula"]
       }
     },
     {
@@ -4550,7 +4844,9 @@
         "hu": ["lassúság pálcája"],
         "vi": ["Đũa phép Làm chậm"],
         "it": ["bacchetta della lentezza"],
-        "nl": ["Toverstaf van vertraging"]
+        "nl": ["Toverstaf van vertraging"],
+        "id": ["Tongkat Pelambat"],
+        "ms": ["Tongkat Sakti Kelembapan"]
       }
     },
     {
@@ -4577,7 +4873,9 @@
         "hu": ["teleportáció pálcája"],
         "vi": ["Đũa phép Dịch chuyển"],
         "it": ["bacchetta del teletrasporto"],
-        "nl": ["Toverstaf van teleportatie"]
+        "nl": ["Toverstaf van teleportatie"],
+        "id": ["Tongkat Teleportasi"],
+        "ms": ["Tongkat Sakti Teleportasi"]
       }
     },
     {
@@ -4604,7 +4902,9 @@
         "hu": ["harci kalapács"],
         "vi": ["búa chiến"],
         "it": ["martello da guerra"],
-        "nl": ["oorlogshamer"]
+        "nl": ["oorlogshamer"],
+        "id": ["palu perang"],
+        "ms": ["tukul perang"]
       }
     },
     {
@@ -4629,7 +4929,9 @@
         "hu": ["harcospáncél"],
         "vi": ["bộ giáp chiến binh"],
         "it": ["armatura del guerriero"],
-        "nl": ["krijgersharnas"]
+        "nl": ["krijgersharnas"],
+        "id": ["setelan zirah pejuang"],
+        "ms": ["suit zirah satria"]
       },
       "from": {
         "ja": "自译"
@@ -4659,7 +4961,9 @@
         "hu": ["súlykő"],
         "vi": ["đá cân"],
         "it": ["pietra bilanciante"],
-        "nl": ["gewichtssteen"]
+        "nl": ["gewichtssteen"],
+        "id": ["pemberat"],
+        "ms": ["batu timbang"]
       },
       "replaces": {
         "zh-Hans": ["强化石"]
@@ -4689,7 +4993,9 @@
         "hu": ["savas skorpió"],
         "vi": ["bọ cạp có tính axit"],
         "it": ["scorpione acido"],
-        "nl": ["zure schorpioen"]
+        "nl": ["zure schorpioen"],
+        "id": ["kalajengking asam"],
+        "ms": ["jengking berasid"]
       }
     },
     {
@@ -4716,7 +5022,9 @@
         "hu": ["albínó patkány"],
         "vi": ["chuột bạch tạng"],
         "it": ["ratto albino"],
-        "nl": ["albinorat"]
+        "nl": ["albinorat"],
+        "id": ["tikus albino"],
+        "ms": ["tikus balar"]
       }
     },
     {
@@ -4743,7 +5051,9 @@
         "hu": ["élő szobor"],
         "vi": ["tượng sống"],
         "it": ["statua animata"],
-        "nl": ["levend standbeeld"]
+        "nl": ["levend standbeeld"],
+        "id": ["patung tersihir"],
+        "ms": ["patung hidup"]
       }
     },
     {
@@ -4770,7 +5080,9 @@
         "hu": ["égő ököl"],
         "vi": ["nắm đấm cháy"],
         "it": ["pugno ardente"],
-        "nl": ["brandende vuist"]
+        "nl": ["brandende vuist"],
+        "id": ["tinju api"],
+        "ms": ["tinju api"]
       }
     },
     {
@@ -4797,7 +5109,9 @@
         "hu": ["barlangi pók"],
         "vi": ["nhện hang"],
         "it": ["ragno delle caverne"],
-        "nl": ["grotspinner"]
+        "nl": ["grotspinner"],
+        "id": ["laba-laba gua"],
+        "ms": ["pemintal gua"]
       }
     },
     {
@@ -4824,7 +5138,9 @@
         "hu": ["őrült bandita"],
         "vi": ["tên cướp điên"],
         "it": ["bandito pazzo"],
-        "nl": ["krankzinnige bandiet"]
+        "nl": ["krankzinnige bandiet"],
+        "id": ["bandit gila"],
+        "ms": ["perompak gila"]
       }
     },
     {
@@ -4851,7 +5167,9 @@
         "hu": ["őrült tolvaj"],
         "vi": ["tên trộm điên"],
         "it": ["ladro pazzo"],
-        "nl": ["krankzinnige dief"]
+        "nl": ["krankzinnige dief"],
+        "id": ["pencuri gila"],
+        "ms": ["pencuri gila"]
       }
     },
     {
@@ -4872,7 +5190,9 @@
         "hu": ["megtestesült átok"],
         "vi": ["hiện thân lời nguyền"],
         "it": ["personificazione della maledizione"],
-        "nl": ["belichaming van de vloek"]
+        "nl": ["belichaming van de vloek"],
+        "id": ["perwujudan kutukan"],
+        "ms": ["jelmaan sumpahan"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -4902,7 +5222,9 @@
         "hu": ["DM-300"],
         "vi": ["DM-300"],
         "it": ["DM-300"],
-        "nl": ["DM-300"]
+        "nl": ["DM-300"],
+        "id": ["DM-300"],
+        "ms": ["DM-300"]
       }
     },
     {
@@ -4921,7 +5243,9 @@
         "hu": ["DM-350"],
         "vi": ["DM-350"],
         "it": ["DM-350"],
-        "nl": ["DM-350"]
+        "nl": ["DM-350"],
+        "id": ["DM-350"],
+        "ms": ["DM-350"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -4953,7 +5277,9 @@
         "hu": ["szerzetes törpe"],
         "vi": ["thầy tu người lùn"],
         "it": ["nano monaco"],
-        "nl": ["dwergenmonnik"]
+        "nl": ["dwergenmonnik"],
+        "id": ["biksu kurcaci"],
+        "ms": ["sami orang kerdil"]
       }
     },
     {
@@ -4980,7 +5306,9 @@
         "hu": ["törpe boszorkánymester"],
         "vi": ["thầy phù thủy người lùn"],
         "it": ["nano stregone"],
-        "nl": ["dwergheksenmeester"]
+        "nl": ["dwergheksenmeester"],
+        "id": ["penyihir kurcaci"],
+        "ms": ["dukun orang kerdil"]
       }
     },
     {
@@ -5001,7 +5329,9 @@
         "hu": ["Yog-Dzewa visszhangja"],
         "vi": ["tiếng vọng của Yog-Dzewa"],
         "it": ["eco di Yog-Dzewa"],
-        "nl": ["echo van Yog-Dzewa"]
+        "nl": ["echo van Yog-Dzewa"],
+        "id": ["gema Yog-Dzewa"],
+        "ms": ["gema Yog-Dzewa"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -5033,7 +5363,9 @@
         "hu": ["gonosz szem"],
         "vi": ["mắt quỷ"],
         "it": ["occhio maligno"],
-        "nl": ["kwaadaardig oog"]
+        "nl": ["kwaadaardig oog"],
+        "id": ["mata jahat"],
+        "ms": ["mata jahat"]
       }
     },
     {
@@ -5060,7 +5392,9 @@
         "hu": ["poshadó patkány"],
         "vi": ["chuột thối"],
         "it": ["ratto fetido"],
-        "nl": ["stinkende rat"]
+        "nl": ["stinkende rat"],
+        "id": ["tikus busuk"],
+        "ms": ["tikus kohong"]
       }
     },
     {
@@ -5087,7 +5421,9 @@
         "hu": ["tűzelementál"],
         "vi": ["nguyên tố lửa"],
         "it": ["elementale del fuoco"],
-        "nl": ["vuurelementaal"]
+        "nl": ["vuurelementaal"],
+        "id": ["elemental api"],
+        "ms": ["elemental api"]
       },
       "replaces": {
         "zh-Hans": ["火元素"]
@@ -5117,7 +5453,9 @@
         "hu": ["óriáspirája"],
         "vi": ["piranha khổng lồ"],
         "it": ["piranha gigante"],
-        "nl": ["gigantische piranha"]
+        "nl": ["gigantische piranha"],
+        "id": ["piranha raksasa"],
+        "ms": ["pirana gergasi"]
       }
     },
     {
@@ -5144,7 +5482,9 @@
         "hu": ["gnoll vadállat"],
         "vi": ["gnoll chiến binh"],
         "it": ["gnoll bruto"],
-        "nl": ["gnollbruut"]
+        "nl": ["gnollbruut"],
+        "id": ["gnoll brutal"],
+        "ms": ["gnoll ganas"]
       }
     },
     {
@@ -5171,7 +5511,9 @@
         "hu": ["gnoll felderítő"],
         "vi": ["gnoll trinh sát"],
         "it": ["gnoll esploratore"],
-        "nl": ["gnollverkenner"]
+        "nl": ["gnollverkenner"],
+        "id": ["gnoll pengintai"],
+        "ms": ["peninjau gnoll"]
       }
     },
     {
@@ -5198,7 +5540,9 @@
         "hu": ["gnoll sámán"],
         "vi": ["thầy tế gnoll"],
         "it": ["gnoll sciamano"],
-        "nl": ["gnollsjamaan"]
+        "nl": ["gnollsjamaan"],
+        "id": ["dukun gnoll"],
+        "ms": ["pawang gnoll"]
       }
     },
     {
@@ -5225,7 +5569,9 @@
         "hu": ["istenség lárvája"],
         "vi": ["ấu trùng của thần"],
         "it": ["larva del dio"],
-        "nl": ["larve van de god"]
+        "nl": ["larve van de god"],
+        "id": ["larva dewa"],
+        "ms": ["larva dewa"]
       }
     },
     {
@@ -5251,7 +5597,9 @@
         "hu": ["gólem"],
         "vi": ["golem"],
         "it": ["golem"],
-        "nl": ["golem"]
+        "nl": ["golem"],
+        "id": ["golem"],
+        "ms": ["golem"]
       },
       "from": {
         "es": "自译",
@@ -5280,7 +5628,9 @@
         "hu": ["Ragacs"],
         "vi": ["Goo"],
         "it": ["Goo"],
-        "nl": ["Smurrie"]
+        "nl": ["Smurrie"],
+        "id": ["Goo"],
+        "ms": ["Goo"]
       },
       "replaces": {
         "zh-Hans": ["黏咕"]
@@ -5310,7 +5660,9 @@
         "hu": ["törpekirály"],
         "vi": ["Vua Người lùn"],
         "it": ["Re dei Nani"],
-        "nl": ["Koning der Dwergen"]
+        "nl": ["Koning der Dwergen"],
+        "id": ["Raja Kurcaci"],
+        "ms": ["Raja Orang Kerdil"]
       },
       "except": [
         {
@@ -5349,7 +5701,9 @@
         "hu": ["erszényes patkány"],
         "vi": ["chuột có túi"],
         "it": ["ratto marsupiale"],
-        "nl": ["buidelrat"]
+        "nl": ["buidelrat"],
+        "id": ["tikus marsupial"],
+        "ms": ["tikus marsupial"]
       },
       "from": {
         "ja": "自译"
@@ -5373,7 +5727,9 @@
         "hu": ["Tengu emléke"],
         "vi": ["ký ức về Tengu"],
         "it": ["ricordo di Tengu"],
-        "nl": ["herinnering aan Tengu"]
+        "nl": ["herinnering aan Tengu"],
+        "id": ["kenangan Tengu"],
+        "ms": ["kenangan Tengu"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -5405,7 +5761,9 @@
         "hu": ["utánzó"],
         "vi": ["quái giả dạng"],
         "it": ["mimic"],
-        "nl": ["mimic"]
+        "nl": ["mimic"],
+        "id": ["mimik"],
+        "ms": ["mimik"]
       }
     },
     {
@@ -5431,7 +5789,9 @@
         "hu": ["szörny"],
         "vi": ["quái vật"],
         "it": ["mostro", "mostri", "nemic"],
-        "nl": ["monster"]
+        "nl": ["monster"],
+        "id": ["monster"],
+        "ms": ["raksasa"]
       },
       "sentences": false
     },
@@ -5459,7 +5819,9 @@
         "hu": ["rothadó ököl"],
         "vi": ["nắm đấm thối rữa"],
         "it": ["pugno putrefatto"],
-        "nl": ["rottende vuist"]
+        "nl": ["rottende vuist"],
+        "id": ["tinju busuk"],
+        "ms": ["tinju reput"]
       }
     },
     {
@@ -5486,7 +5848,9 @@
         "hu": ["skorpió"],
         "vi": ["bọ cạp"],
         "it": ["scorpione"],
-        "nl": ["schorpioen"]
+        "nl": ["schorpioen"],
+        "id": ["kalajengking"],
+        "ms": ["jengking"]
       }
     },
     {
@@ -5513,7 +5877,9 @@
         "hu": ["rangidős szerzetes"],
         "vi": ["tu sĩ già"],
         "it": ["monaco anziano"],
-        "nl": ["seniormonnik"]
+        "nl": ["seniormonnik"],
+        "id": ["biksu senior"],
+        "ms": ["sami kanan"]
       }
     },
     {
@@ -5540,7 +5906,9 @@
         "hu": ["csatornarák"],
         "vi": ["cua cống"],
         "it": ["granchio delle fogne"],
-        "nl": ["rioolkrab"]
+        "nl": ["rioolkrab"],
+        "id": ["kepiting selokan"],
+        "ms": ["ketam pembentung"]
       }
     },
     {
@@ -5567,7 +5935,9 @@
         "hu": ["pajzsos vadállat"],
         "vi": ["gnoll chiến binh mang khiên"],
         "it": ["bruto corazzato"],
-        "nl": ["bruut met schild"]
+        "nl": ["bruut met schild"],
+        "id": ["gnoll brutal berperisai"],
+        "ms": ["gnoll ganas berperisai"]
       }
     },
     {
@@ -5594,7 +5964,9 @@
         "hu": ["csontváz"],
         "vi": ["bộ xương"],
         "it": ["scheletro", "scheletri", "scheletric"],
-        "nl": ["skelet"]
+        "nl": ["skelet"],
+        "id": ["kerangka"],
+        "ms": ["rangka"]
       }
     },
     {
@@ -5615,7 +5987,9 @@
         "hu": ["Ragacs ivadéka"],
         "vi": ["con của Goo"],
         "it": ["progenie di Goo"],
-        "nl": ["kroost van Smurrie"]
+        "nl": ["kroost van Smurrie"],
+        "id": ["anak Goo"],
+        "ms": ["anak Goo"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -5647,7 +6021,9 @@
         "hu": ["szukkubusz"],
         "vi": ["yêu nữ"],
         "it": ["succuba", "succubi"],
-        "nl": ["succubus"]
+        "nl": ["succubus"],
+        "id": ["succubus"],
+        "ms": ["succubus"]
       }
     },
     {
@@ -5674,7 +6050,9 @@
         "hu": ["légyraj"],
         "vi": ["bầy ruồi"],
         "it": ["sciame di mosche"],
-        "nl": ["zwerm vliegen"]
+        "nl": ["zwerm vliegen"],
+        "id": ["gerombolan lalat"],
+        "ms": ["kawanan lalat"]
       }
     },
     {
@@ -5699,7 +6077,9 @@
         "hu": ["Tengu"],
         "vi": ["Tengu"],
         "it": ["Tengu"],
-        "nl": ["Tengu"]
+        "nl": ["Tengu"],
+        "id": ["Tengu"],
+        "ms": ["Tengu"]
       }
     },
     {
@@ -5726,7 +6106,9 @@
         "hu": ["élőholt törpe"],
         "vi": ["người lùn xác sống"],
         "it": ["nano non-morto", "nani non-morti"],
-        "nl": ["ondode dwerg"]
+        "nl": ["ondode dwerg"],
+        "id": ["kurcaci mayat hidup"],
+        "ms": ["orang kerdil hidup semula"]
       }
     },
     {
@@ -5747,7 +6129,9 @@
         "hu": ["élőholt törpekirály"],
         "vi": ["Vua Người lùn xác sống"],
         "it": ["Re dei Nani non-morto"],
-        "nl": ["ondode Koning der Dwergen"]
+        "nl": ["ondode Koning der Dwergen"],
+        "id": ["Raja Kurcaci mayat hidup"],
+        "ms": ["Raja Orang Kerdil mayat hidup"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -5779,7 +6163,9 @@
         "hu": ["vámpírdenevér"],
         "vi": ["dơi hút máu"],
         "it": ["pipistrello vampiro"],
-        "nl": ["vampiervleermuis"]
+        "nl": ["vampiervleermuis"],
+        "id": ["kelelawar vampir"],
+        "ms": ["kelawar pontianak"]
       }
     },
     {
@@ -5806,7 +6192,9 @@
         "hu": ["lidérc"],
         "vi": ["bóng ma"],
         "it": ["spettro"],
-        "nl": ["schim"]
+        "nl": ["schim"],
+        "id": ["hantu"],
+        "ms": ["hantu"]
       }
     },
     {
@@ -5831,7 +6219,9 @@
         "hu": ["Yog-Dzewa"],
         "vi": ["Yog-Dzewa"],
         "it": ["Yog-Dzewa"],
-        "nl": ["Yog-Dzewa"]
+        "nl": ["Yog-Dzewa"],
+        "id": ["Yog-Dzewa"],
+        "ms": ["Yog-Dzewa"]
       }
     },
     {
@@ -5858,7 +6248,9 @@
         "hu": ["becsvágyó kisördög"],
         "vi": ["tiểu quỷ tham vọng"],
         "it": ["diavoletto ambizioso"],
-        "nl": ["ambitieuze imp"]
+        "nl": ["ambitieuze imp"],
+        "id": ["imp ambisius"],
+        "ms": ["momok bercita-cita tinggi"]
       }
     },
     {
@@ -5885,7 +6277,9 @@
         "hu": ["aranyméh"],
         "vi": ["ong vàng"],
         "it": ["ape dorata", "api dorate"],
-        "nl": ["gouden bij"]
+        "nl": ["gouden bij"],
+        "id": ["lebah emas"],
+        "ms": ["lebah"]
       },
       "from": {
         "zh-Hant": "自译"
@@ -5915,7 +6309,9 @@
         "hu": ["tükörkép"],
         "vi": ["ảnh phản chiếu"],
         "it": ["immagine speculare"],
-        "nl": ["spiegelbeeld"]
+        "nl": ["spiegelbeeld"],
+        "id": ["bayangan cermin"],
+        "ms": ["imej cermin"]
       }
     },
     {
@@ -5942,7 +6338,9 @@
         "hu": ["öreg pálcakészítő"],
         "vi": ["người làm đũa phép già"],
         "it": ["vecchio fabbricante di bacchette"],
-        "nl": ["oude toverstafmaker"]
+        "nl": ["oude toverstafmaker"],
+        "id": ["pembuat tongkat tua"],
+        "ms": ["pembuat tongkat sakti tua"]
       }
     },
     {
@@ -5969,7 +6367,9 @@
         "hu": ["patkánykirály"],
         "vi": ["vua chuột"],
         "it": ["re dei topi"],
-        "nl": ["rattenkoning"]
+        "nl": ["rattenkoning"],
+        "id": ["raja tikus"],
+        "ms": ["raja tikus"]
       }
     },
     {
@@ -5996,7 +6396,9 @@
         "hu": ["bánatos kísértet"],
         "vi": ["hồn ma buồn"],
         "it": ["fantasma triste"],
-        "nl": ["droevige geest"]
+        "nl": ["droevige geest"],
+        "id": ["hantu sedih"],
+        "ms": ["hantu sedih"]
       }
     },
     {
@@ -6023,7 +6425,9 @@
         "hu": ["boltos"],
         "vi": ["chủ cửa hàng"],
         "it": ["negoziante"],
-        "nl": ["winkelier"]
+        "nl": ["winkelier"],
+        "id": ["penjaga toko"],
+        "ms": ["pekedai"]
       }
     },
     {
@@ -6050,7 +6454,9 @@
         "hu": ["troll kovács"],
         "vi": ["Thợ rèn troll"],
         "it": ["fabbro troll"],
-        "nl": ["trollensmid"]
+        "nl": ["trollensmid"],
+        "id": ["pandai besi troll"],
+        "ms": ["tukang besi troll"]
       }
     },
     {
@@ -6075,7 +6481,9 @@
         "hu": ["ámok"],
         "vi": ["Điên cuồng"],
         "it": ["frenesia"],
-        "nl": ["razend"]
+        "nl": ["razend"],
+        "id": ["amuk"],
+        "ms": ["mengamok", "amuk"]
       },
       "sentences": false
     },
@@ -6101,7 +6509,9 @@
         "hu": ["kéregbőr"],
         "vi": ["Da vỏ cây"],
         "it": ["pelle coriacea"],
-        "nl": ["schorshuid"]
+        "nl": ["schorshuid"],
+        "id": ["kulit kayu"],
+        "ms": ["kulit kayu"]
       },
       "sentences": false
     },
@@ -6127,7 +6537,9 @@
         "hu": ["vérzés"],
         "vi": ["Chảy máu"],
         "it": ["sanguinante"],
-        "nl": ["bloedend"]
+        "nl": ["bloedend"],
+        "id": ["berdarah"],
+        "ms": ["berdarah"]
       },
       "sentences": false
     },
@@ -6153,7 +6565,9 @@
         "hu": ["elvakított"],
         "vi": ["Mù"],
         "it": ["accecato"],
-        "nl": ["verblind"]
+        "nl": ["verblind"],
+        "id": ["buta"],
+        "ms": ["buta"]
       },
       "from": {
         "pt-BR": "自译"
@@ -6176,7 +6590,9 @@
         "hu": ["dühtől elvakult"],
         "vi": ["Mù vì cuồng nộ"],
         "it": ["accecato dall'ira"],
-        "nl": ["verblind van woede"]
+        "nl": ["verblind van woede"],
+        "id": ["buta karena amarah"],
+        "ms": ["buta kerana berang"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -6207,7 +6623,9 @@
         "hu": ["lángol"],
         "vi": ["Cháy"],
         "it": ["in fiamme"],
-        "nl": ["brandend"]
+        "nl": ["brandend"],
+        "id": ["terbakar"],
+        "ms": ["terbakar"]
       },
       "sentences": false
     },
@@ -6233,7 +6651,9 @@
         "hu": ["maró váladék"],
         "vi": ["Chất nhầy ăn mòn"],
         "it": ["melma caustica"],
-        "nl": ["bijtend slijm"]
+        "nl": ["bijtend slijm"],
+        "id": ["cairan kaustik"],
+        "ms": ["lendir kaustik", "lendir kakisan"]
       },
       "sentences": false
     },
@@ -6259,7 +6679,9 @@
         "hu": ["elbájolt"],
         "vi": ["Mê hoặc"],
         "it": ["ammaliato"],
-        "nl": ["bekoord"]
+        "nl": ["bekoord"],
+        "id": ["terpesona"],
+        "ms": ["terpukau", "dipukau"]
       },
       "sentences": false
     },
@@ -6282,7 +6704,9 @@
         "hu": ["kombó"],
         "vi": ["Chuỗi tấn công"],
         "it": ["combo"],
-        "nl": ["combo"]
+        "nl": ["combo"],
+        "id": ["kombo"],
+        "ms": ["kombo"]
       },
       "sentences": false
     },
@@ -6308,7 +6732,9 @@
         "hu": ["lerokkant"],
         "vi": ["Què"],
         "it": ["azzoppato"],
-        "nl": ["kreupel"]
+        "nl": ["kreupel"],
+        "id": ["pincang"],
+        "ms": ["tempang"]
       },
       "sentences": false
     },
@@ -6334,7 +6760,9 @@
         "hu": ["megfagyva"],
         "vi": ["Đóng băng"],
         "it": ["congelato"],
-        "nl": ["bevroren"]
+        "nl": ["bevroren"],
+        "id": ["membeku"],
+        "ms": ["membeku"]
       },
       "sentences": false
     },
@@ -6360,7 +6788,9 @@
         "hu": ["harag"],
         "vi": ["Cuồng nộ"],
         "it": ["furia"],
-        "nl": ["woede"]
+        "nl": ["woede"],
+        "id": ["kemarahan", "murka"],
+        "ms": ["berang"]
       },
       "sentences": false
     },
@@ -6386,7 +6816,9 @@
         "hu": ["éhség"],
         "vi": ["đói"],
         "it": ["affamato"],
-        "nl": ["hongerig"]
+        "nl": ["hongerig"],
+        "id": ["lapar"],
+        "ms": ["lapar"]
       },
       "sentences": false
     },
@@ -6412,7 +6844,9 @@
         "hu": ["megvilágított"],
         "vi": ["Được chiếu sáng"],
         "it": ["illuminato"],
-        "nl": ["verlicht"]
+        "nl": ["verlicht"],
+        "id": ["diterangi cahaya"],
+        "ms": ["bercahaya"]
       },
       "sentences": false
     },
@@ -6432,7 +6866,9 @@
         "hu": ["Gázokra immunis"],
         "vi": ["Miễn nhiễm khí độc"],
         "it": ["immune ai gas"],
-        "nl": ["immuun voor gas"]
+        "nl": ["immuun voor gas"],
+        "id": ["kebal gas"],
+        "ms": ["kebal gas"]
       },
       "from": {
         "ko": "自译",
@@ -6460,7 +6896,9 @@
         "hu": ["láthatatlan"],
         "vi": ["Tàng hình"],
         "it": ["invisibile"],
-        "nl": ["onzichtbaar"]
+        "nl": ["onzichtbaar"],
+        "id": ["tak terlihat"],
+        "ms": ["halimunan"]
       },
       "sentences": false
     },
@@ -6486,7 +6924,9 @@
         "hu": ["lebegés"],
         "vi": ["Lơ lửng"],
         "it": ["in levitazione"],
-        "nl": ["zwevend"]
+        "nl": ["zwevend"],
+        "id": ["melayang"],
+        "ms": ["terapung"]
       },
       "sentences": false
     },
@@ -6512,7 +6952,9 @@
         "hu": ["belső látás"],
         "vi": ["Tâm nhãn"],
         "it": ["visione mentale"],
-        "nl": ["geestzicht"]
+        "nl": ["geestzicht"],
+        "id": ["penglihatan pikiran"],
+        "ms": ["penglihatan batin"]
       }
     },
     {
@@ -6537,7 +6979,9 @@
         "hu": ["bénult"],
         "vi": ["Tê liệt"],
         "it": ["paralizzato"],
-        "nl": ["verlamd"]
+        "nl": ["verlamd"],
+        "id": ["lumpuh"],
+        "ms": ["lumpuh"]
       },
       "sentences": false
     },
@@ -6563,7 +7007,9 @@
         "hu": ["mérgezett"],
         "vi": ["Trúng độc"],
         "it": ["avvelenato"],
-        "nl": ["vergiftigd"]
+        "nl": ["vergiftigd"],
+        "id": ["keracunan"],
+        "ms": ["keracunan", "Terkena Racun", "diracun"]
       },
       "sentences": false
     },
@@ -6589,7 +7035,9 @@
         "hu": ["meggyökerezett"],
         "vi": ["Bám rễ"],
         "it": ["radicato"],
-        "nl": ["geworteld"]
+        "nl": ["geworteld"],
+        "id": ["berakar"],
+        "ms": ["diakarkan"]
       },
       "sentences": false
     },
@@ -6615,7 +7063,9 @@
         "hu": ["beárnyékolt"],
         "vi": ["Hòa vào bóng tối"],
         "it": ["fuso con le ombre"],
-        "nl": ["versmolten met schaduw"]
+        "nl": ["versmolten met schaduw"],
+        "id": ["menyatu dengan bayangan"],
+        "ms": ["menyatu dengan bayang"]
       },
       "sentences": false
     },
@@ -6641,7 +7091,9 @@
         "hu": ["lelassított"],
         "vi": ["Bị làm chậm"],
         "it": ["rallentato"],
-        "nl": ["vertraagd"]
+        "nl": ["vertraagd"],
+        "id": ["melambat"],
+        "ms": ["lembab", "lembap"]
       },
       "sentences": false
     },
@@ -6667,7 +7119,9 @@
         "hu": ["éhezés"],
         "vi": ["chết đói"],
         "it": ["morendo di fame"],
-        "nl": ["uitgehongerd"]
+        "nl": ["uitgehongerd"],
+        "id": ["kelaparan"],
+        "ms": ["kebuluran"]
       },
       "sentences": false
     },
@@ -6687,7 +7141,9 @@
         "hu": ["rettegés"],
         "vi": ["Khiếp sợ"],
         "it": ["terrore"],
-        "nl": ["doodsangst"]
+        "nl": ["doodsangst"],
+        "id": ["teror"],
+        "ms": ["ketakutan"]
       },
       "from": {
         "ko": "自译",
@@ -6717,7 +7173,9 @@
         "hu": ["szédülés"],
         "vi": ["Chóng mặt"],
         "it": ["vertigini"],
-        "nl": ["duizelig"]
+        "nl": ["duizelig"],
+        "id": ["pusing"],
+        "ms": ["pening"]
       },
       "sentences": false
     },
@@ -6743,7 +7201,9 @@
         "hu": ["legyengítve"],
         "vi": ["Suy yếu"],
         "it": ["indebolito"],
-        "nl": ["verzwakt"]
+        "nl": ["verzwakt"],
+        "id": ["melemah"],
+        "ms": ["lemah"]
       },
       "sentences": false
     },
@@ -6763,7 +7223,9 @@
         "hu": ["Célba véve"],
         "vi": ["Đã bị ngắm"],
         "it": ["nel mirino"],
-        "nl": ["in het vizier"]
+        "nl": ["in het vizier"],
+        "id": ["dibidik"],
+        "ms": ["disasarkan"]
       },
       "from": {
         "ko": "自译",
@@ -6787,7 +7249,9 @@
         "hu": ["Áldozatnak jelölve"],
         "vi": ["Đã bị đánh dấu hiến tế"],
         "it": ["destinato al sacrificio"],
-        "nl": ["gemerkt"]
+        "nl": ["gemerkt"],
+        "id": ["ditandai untuk dipersembahkan"],
+        "ms": ["ditanda untuk dikorbankan"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -6817,7 +7281,9 @@
         "hu": ["Riasztócsapda"],
         "vi": ["Bẫy báo động"],
         "it": ["trappola d'allarme"],
-        "nl": ["Alarmval"]
+        "nl": ["Alarmval"],
+        "id": ["jebakan alarm"],
+        "ms": ["perangkap penggera"]
       },
       "from": {
         "ja": "自译",
@@ -6849,7 +7315,9 @@
         "hu": ["Alkimista üst"],
         "vi": ["Nồi giả kim"],
         "it": ["calderone alchemico"],
-        "nl": ["Alchemieketel"]
+        "nl": ["Alchemieketel"],
+        "id": ["panci peracik"],
+        "ms": ["periuk alkimia"]
       },
       "from": {
         "zh-Hant": "自译",
@@ -6879,7 +7347,9 @@
         "hu": ["Torlasz"],
         "vi": ["Rào chắn"],
         "it": ["barricata"],
-        "nl": ["Barricade"]
+        "nl": ["Barricade"],
+        "id": ["barikade"],
+        "ms": ["sekatan"]
       },
       "sentences": false
     },
@@ -6905,7 +7375,9 @@
         "hu": ["Könyvespolc"],
         "vi": ["Giá sách"],
         "it": ["libreria"],
-        "nl": ["Boekenkast"]
+        "nl": ["Boekenkast"],
+        "id": ["rak buku"],
+        "ms": ["rak buku"]
       },
       "except": [
         {
@@ -6952,7 +7424,9 @@
         "hu": ["Szakadék"],
         "vi": ["Hố sâu"],
         "it": ["baratro"],
-        "nl": ["Afgrond"]
+        "nl": ["Afgrond"],
+        "id": ["jurang"],
+        "ms": ["jurang"]
       },
       "sentences": false
     },
@@ -6978,7 +7452,9 @@
         "hu": ["Csukott ajtó"],
         "vi": ["Cửa đóng"],
         "it": ["porta chiusa"],
-        "nl": ["Gesloten deur"]
+        "nl": ["Gesloten deur"],
+        "id": ["pintu tertutup"],
+        "ms": ["pintu tertutup"]
       }
     },
     {
@@ -7003,7 +7479,9 @@
         "hu": ["Hideg láva"],
         "vi": ["Dung nham nguội"],
         "it": ["lava fredda"],
-        "nl": ["Koude lava"]
+        "nl": ["Koude lava"],
+        "id": ["lava dingin"],
+        "ms": ["lahar sejuk"]
       }
     },
     {
@@ -7028,7 +7506,9 @@
         "hu": ["Az emelet bejárata"],
         "vi": ["Lối vào tầng"],
         "it": ["ingresso del piano"],
-        "nl": ["Ingang van de verdieping"]
+        "nl": ["Ingang van de verdieping"],
+        "id": ["pintu masuk lantai"],
+        "ms": ["pintu masuk aras"]
       }
     },
     {
@@ -7053,7 +7533,9 @@
         "hu": ["Az emelet kijárata"],
         "vi": ["Lối ra tầng"],
         "it": ["uscita del piano"],
-        "nl": ["Uitgang van de verdieping"]
+        "nl": ["Uitgang van de verdieping"],
+        "id": ["pintu keluar lantai"],
+        "ms": ["pintu keluar aras"]
       }
     },
     {
@@ -7078,7 +7560,9 @@
         "hu": ["Zsarátnokgomba"],
         "vi": ["Nấm cháy"],
         "it": ["fungobrace"],
-        "nl": ["Sintelfungi"]
+        "nl": ["Sintelfungi"],
+        "id": ["jamur bara"],
+        "ms": ["kulat bara"]
       }
     },
     {
@@ -7103,7 +7587,9 @@
         "hu": ["Zsarátnokmoha"],
         "vi": ["Rêu cháy"],
         "it": ["muschiobrace"],
-        "nl": ["Sintelmos"]
+        "nl": ["Sintelmos"],
+        "id": ["lumut bara"],
+        "ms": ["lumut bara"]
       }
     },
     {
@@ -7128,7 +7614,9 @@
         "hu": ["Parázs"],
         "vi": ["Than hồng"],
         "it": ["braci"],
-        "nl": ["Sintels"]
+        "nl": ["Sintels"],
+        "id": ["bara"],
+        "ms": ["bara"]
       },
       "sentences": false
     },
@@ -7154,7 +7642,9 @@
         "hu": ["Üres kút"],
         "vi": ["Giếng trống"],
         "it": ["pozzo vuoto"],
-        "nl": ["Lege put"]
+        "nl": ["Lege put"],
+        "id": ["sumur kosong"],
+        "ms": ["perigi kering"]
       }
     },
     {
@@ -7179,7 +7669,9 @@
         "hu": ["Tűzcsapda"],
         "vi": ["Bẫy lửa"],
         "it": ["trappola di fuoco"],
-        "nl": ["Vuurval"]
+        "nl": ["Vuurval"],
+        "id": ["jebakan api"],
+        "ms": ["perangkap api"]
       }
     },
     {
@@ -7204,7 +7696,9 @@
         "hu": ["Padló"],
         "vi": ["Sàn"],
         "it": ["pavimento"],
-        "nl": ["Vloer"]
+        "nl": ["Vloer"],
+        "id": ["lantai"],
+        "ms": ["lantai"]
       },
       "from": {
         "de": "自译"
@@ -7233,7 +7727,9 @@
         "hu": ["Fluoreszkáló moha"],
         "vi": ["Rêu huỳnh quang"],
         "it": ["muschio fluorescente"],
-        "nl": ["Fluorescerend mos"]
+        "nl": ["Fluorescerend mos"],
+        "id": ["lumut berpijar"],
+        "ms": ["lumut berpendar"]
       }
     },
     {
@@ -7258,7 +7754,9 @@
         "hu": ["Fluoreszkáló gombák"],
         "vi": ["Nấm huỳnh quang"],
         "it": ["funghi fluorescenti"],
-        "nl": ["Fluorescerende paddenstoelen"]
+        "nl": ["Fluorescerende paddenstoelen"],
+        "id": ["jamur berpijar"],
+        "ms": ["cendawan berpendar"]
       }
     },
     {
@@ -7283,7 +7781,9 @@
         "hu": ["Fű"],
         "vi": ["Cỏ"],
         "it": ["erba"],
-        "nl": ["Gras"]
+        "nl": ["Gras"],
+        "id": ["rumput"],
+        "ms": ["rumput"]
       },
       "sentences": false
     },
@@ -7309,7 +7809,9 @@
         "hu": ["Szorító csapda"],
         "vi": ["Bẫy bám"],
         "it": ["trappola a tagliola"],
-        "nl": ["Klemval"]
+        "nl": ["Klemval"],
+        "id": ["jebakan pengait"],
+        "ms": ["perangkap sepit"]
       }
     },
     {
@@ -7334,7 +7836,9 @@
         "hu": ["Magas, virágba borult növények"],
         "vi": ["Hoa nở cao"],
         "it": ["alti fiori sbocciati"],
-        "nl": ["Hoge bloeiende bloemen"]
+        "nl": ["Hoge bloeiende bloemen"],
+        "id": ["bunga mekar tinggi"],
+        "ms": ["bunga berkembang mekar"]
       }
     },
     {
@@ -7359,7 +7863,9 @@
         "hu": ["Magas fű"],
         "vi": ["Cỏ cao"],
         "it": ["erba alta"],
-        "nl": ["Hoog gras"]
+        "nl": ["Hoog gras"],
+        "id": ["rumput tinggi"],
+        "ms": ["lalang"]
       }
     },
     {
@@ -7384,7 +7890,9 @@
         "hu": ["Villámcsapda"],
         "vi": ["Bẫy sét"],
         "it": ["trappola fulminante"],
-        "nl": ["Bliksemval"]
+        "nl": ["Bliksemval"],
+        "id": ["jebakan petir"],
+        "ms": ["perangkap panahan kilat"]
       }
     },
     {
@@ -7409,7 +7917,9 @@
         "hu": ["Az emelet lezárt kijárata"],
         "vi": ["Lối ra tầng bị khóa"],
         "it": ["uscita del piano bloccata"],
-        "nl": ["Afgesloten uitgang van de verdieping"]
+        "nl": ["Afgesloten uitgang van de verdieping"],
+        "id": ["pintu keluar terkunci"],
+        "ms": ["pintu keluar aras berkunci"]
       }
     },
     {
@@ -7434,7 +7944,9 @@
         "hu": ["Bezárt ajtó"],
         "vi": ["Cửa khóa"],
         "it": ["porta chiusa a chiave"],
-        "nl": ["Afgesloten deur"]
+        "nl": ["Afgesloten deur"],
+        "id": ["pintu terkunci"],
+        "ms": ["pintu terkunci"]
       }
     },
     {
@@ -7459,7 +7971,9 @@
         "hu": ["Zavaros víz"],
         "vi": ["Nước đục"],
         "it": ["acqua torbida"],
-        "nl": ["Troebel water"]
+        "nl": ["Troebel water"],
+        "id": ["air kotor"],
+        "ms": ["air keruh"]
       }
     },
     {
@@ -7484,7 +7998,9 @@
         "hu": ["Nyitott ajtó"],
         "vi": ["Cửa mở"],
         "it": ["porta aperta"],
-        "nl": ["Open deur"]
+        "nl": ["Open deur"],
+        "id": ["pintu terbuka"],
+        "ms": ["pintu terbuka"]
       }
     },
     {
@@ -7509,7 +8025,9 @@
         "hu": ["Bénítógáz-csapda"],
         "vi": ["Bẫy khí gây tê liệt"],
         "it": ["trappola a gas paralizzante"],
-        "nl": ["Val met verlammend gas"]
+        "nl": ["Val met verlammend gas"],
+        "id": ["jebakan gas pelumpuh"],
+        "ms": ["perangkap gas kelumpuhan"]
       }
     },
     {
@@ -7532,7 +8050,9 @@
         "hu": ["Lábazat"],
         "vi": ["Bệ"],
         "it": ["piedistallo"],
-        "nl": ["Voetstuk"]
+        "nl": ["Voetstuk"],
+        "id": ["alas"],
+        "ms": ["kekaki"]
       },
       "sentences": false
     },
@@ -7558,7 +8078,9 @@
         "hu": ["Oszlop"],
         "vi": ["Cột"],
         "it": ["pilastro"],
-        "nl": ["Pilaar"]
+        "nl": ["Pilaar"],
+        "id": ["pilar"],
+        "ms": ["tiang"]
       },
       "sentences": false
     },
@@ -7584,7 +8106,9 @@
         "hu": ["Mérgezettdárda-csapda"],
         "vi": ["Bẫy phi tiêu độc"],
         "it": ["trappola a dardi avvelenati"],
-        "nl": ["Val met gifpijlen"]
+        "nl": ["Val met gifpijlen"],
+        "id": ["jebakan anak panah beracun"],
+        "ms": ["perangkap damak beracun"]
       },
       "from": {
         "ja": "自译",
@@ -7617,7 +8141,9 @@
         "hu": ["Tábla"],
         "vi": ["Biển hiệu"],
         "it": ["cartello"],
-        "nl": ["Bord"]
+        "nl": ["Bord"],
+        "id": ["papan petunjuk"],
+        "ms": ["papan tanda"]
       },
       "sentences": false
     },
@@ -7641,7 +8167,9 @@
         "hu": ["Szobor"],
         "vi": ["Bức tượng"],
         "it": ["statua"],
-        "nl": ["Standbeeld"]
+        "nl": ["Standbeeld"],
+        "id": ["patung"],
+        "ms": ["patung"]
       },
       "sentences": false
     },
@@ -7667,7 +8195,9 @@
         "hu": ["Idézőcsapda"],
         "vi": ["Bẫy triệu hồi"],
         "it": ["trappola evocatrice"],
-        "nl": ["Oproepval"]
+        "nl": ["Oproepval"],
+        "id": ["jebakan pemanggil"],
+        "ms": ["perangkap penyeruan"]
       },
       "from": {
         "ru": "自译",
@@ -7697,7 +8227,9 @@
         "hu": ["Gyanús színű víz"],
         "vi": ["Nước màu đáng nghi"],
         "it": ["acqua colorata sospetta"],
-        "nl": ["Verdacht gekleurd water"]
+        "nl": ["Verdacht gekleurd water"],
+        "id": ["air berwarna yang mencurigakan"],
+        "ms": ["air berwarna yang pelik"]
       }
     },
     {
@@ -7722,7 +8254,9 @@
         "hu": ["Mérgezőgázcsapda"],
         "vi": ["Bẫy khí độc"],
         "it": ["trappola a gas tossico"],
-        "nl": ["Val met giftig gas"]
+        "nl": ["Val met giftig gas"],
+        "id": ["jebakan gas beracun"],
+        "ms": ["perangkap gas toksik"]
       },
       "from": {
         "ru": "自译",
@@ -7754,7 +8288,9 @@
         "hu": ["Elműködött csapda"],
         "vi": ["Bẫy đã kích hoạt"],
         "it": ["trappola scattata"],
-        "nl": ["Geactiveerde val"]
+        "nl": ["Geactiveerde val"],
+        "id": ["jebakan yang sudah terpicu"],
+        "ms": ["perangkap yang sudah dicetuskan"]
       }
     },
     {
@@ -7779,7 +8315,9 @@
         "hu": ["Az emelet nyitott kijárata"],
         "vi": ["Lối ra tầng đã mở khóa"],
         "it": ["uscita del piano sbloccata"],
-        "nl": ["Geopende uitgang van de verdieping"]
+        "nl": ["Geopende uitgang van de verdieping"],
+        "id": ["pintu keluar terbuka"],
+        "ms": ["pintu keluar aras tidak berkunci"]
       }
     },
     {
@@ -7804,7 +8342,9 @@
         "hu": ["Fal"],
         "vi": ["Tường"],
         "it": ["muro"],
-        "nl": ["Muur"]
+        "nl": ["Muur"],
+        "id": ["tembok"],
+        "ms": ["dinding"]
       },
       "sentences": false
     },
@@ -7830,7 +8370,9 @@
         "hu": ["Víz"],
         "vi": ["Nước"],
         "it": ["acqua"],
-        "nl": ["Water"]
+        "nl": ["Water"],
+        "id": ["air"],
+        "ms": ["air"]
       },
       "sentences": false
     },
@@ -7856,7 +8398,9 @@
         "hu": ["Kút"],
         "vi": ["Giếng"],
         "it": ["pozzo"],
-        "nl": ["Put"]
+        "nl": ["Put"],
+        "id": ["sumur"],
+        "ms": ["perigi"]
       },
       "sentences": false
     },
@@ -7882,7 +8426,9 @@
         "hu": ["álomfű"],
         "vi": ["Cỏ Mơ"],
         "it": ["erbasogno"],
-        "nl": ["Droomkruid"]
+        "nl": ["Droomkruid"],
+        "id": ["rumput mimpi"],
+        "ms": ["Rumpai Mimpi"]
       }
     },
     {
@@ -7907,7 +8453,9 @@
         "hu": ["földgyökér"],
         "vi": ["Rễ đất"],
         "it": ["radicaterra"],
-        "nl": ["Aardwortel"]
+        "nl": ["Aardwortel"],
+        "id": ["akar tanah"],
+        "ms": ["Akar Tanah"]
       },
       "replaces": {
         "zh-Hans": ["地缚种"]
@@ -7935,7 +8483,9 @@
         "hu": ["illólevél"],
         "vi": ["Lá biến mất"],
         "it": ["fiocafoglia"],
-        "nl": ["Vaagblad"]
+        "nl": ["Vaagblad"],
+        "id": ["daun hilang"],
+        "ms": ["Daun Lenyap"]
       }
     },
     {
@@ -7960,7 +8510,9 @@
         "hu": ["tűzvirág"],
         "vi": ["Hoa lửa"],
         "it": ["fuocofiore"],
-        "nl": ["Vuurbloem"]
+        "nl": ["Vuurbloem"],
+        "id": ["bunga api"],
+        "ms": ["Bebunga Api"]
       }
     },
     {
@@ -7985,7 +8537,9 @@
         "hu": ["gyógynövénypáncél"],
         "vi": ["áo giáp thảo mộc"],
         "it": ["armatura vegetale"],
-        "nl": ["plantenharnas"]
+        "nl": ["plantenharnas"],
+        "id": ["zirah herbal"],
+        "ms": ["Zirah Herba"]
       }
     },
     {
@@ -8010,7 +8564,9 @@
         "hu": ["növényi gyógyulás"],
         "vi": ["hồi phục thảo mộc"],
         "it": ["guarigione erboristica"],
-        "nl": ["kruidengenezing"]
+        "nl": ["kruidengenezing"],
+        "id": ["penyembuhan herbal"],
+        "ms": ["penyembuhan herba"]
       }
     },
     {
@@ -8035,7 +8591,9 @@
         "hu": ["jégsüveg"],
         "vi": ["Chỏm băng"],
         "it": ["calotta glaciale"],
-        "nl": ["IJsklokje"]
+        "nl": ["IJsklokje"],
+        "id": ["tudung es"],
+        "ms": ["Kulat Ais"]
       }
     },
     {
@@ -8060,7 +8618,9 @@
         "hu": ["mállóbogyó"],
         "vi": ["Rotberry"],
         "it": ["baccamarcia"],
-        "nl": ["Rotbes"]
+        "nl": ["Rotbes"],
+        "id": ["Rotberry"],
+        "ms": ["Rotberi"]
       },
       "from": {
         "zh-Hant": "自译"
@@ -8088,7 +8648,9 @@
         "hu": ["szomorúmoha"],
         "vi": ["Rêu đau buồn"],
         "it": ["tristemuschio"],
-        "nl": ["Treurmos"]
+        "nl": ["Treurmos"],
+        "id": ["lumut kesedihan"],
+        "ms": ["Lumut Duka"]
       }
     },
     {
@@ -8113,7 +8675,9 @@
         "hu": ["napfű"],
         "vi": ["Cỏ mặt trời"],
         "it": ["erbasole"],
-        "nl": ["Zonnegras"]
+        "nl": ["Zonnegras"],
+        "id": ["rumput matahari"],
+        "ms": ["Rumput Suria"]
       }
     },
     {
@@ -8130,7 +8694,9 @@
         "hu": ["amulett"],
         "vi": ["bùa"],
         "it": ["amuleto"],
-        "nl": ["amulet"]
+        "nl": ["amulet"],
+        "id": ["jimat"],
+        "ms": ["azimat"]
       },
       "from": {
         "zh-Hant": "自译",
@@ -8152,7 +8718,9 @@
         "hu": ["hősi ugrás"],
         "vi": ["cú nhảy anh dũng"],
         "it": ["balzo eroico"],
-        "nl": ["heldensprong"]
+        "nl": ["heldensprong"],
+        "id": ["lompatan heroik"],
+        "ms": ["lompatan adiwira", "lompatan wira"]
       },
       "replaces": {
         "zh-Hans": ["英勇跳跃"]
@@ -8170,7 +8738,9 @@
         "hu": ["kísértetpengék"],
         "vi": ["dao ma"],
         "it": ["lame spettrali"],
-        "nl": ["spookklingen"]
+        "nl": ["spookklingen"],
+        "id": ["bilah spektral"],
+        "ms": ["bilah spektrum"]
       },
       "replaces": {
         "zh-Hans": ["幻影之刃", "幻影飞刀", "幻影飞刃"]
@@ -8188,7 +8758,9 @@
         "hu": ["Csordaszellem"],
         "vi": ["Trí tuệ bầy đàn"],
         "it": ["sciame intelligente"],
-        "nl": ["Zwermintelligentie"]
+        "nl": ["Zwermintelligentie"],
+        "id": ["kecerdasan gerombolan"],
+        "ms": ["kepintaran kerumun"]
       }
     }
   ]
