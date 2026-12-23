@@ -10,6 +10,10 @@ export default {
     drop: '放下',
     throw: '扔出',
   },
+  About: {
+    sourceCode: '本版源代码',
+    licenses: '开源许可',
+  },
   Language: {
     loadFailed: '{name}没有载入成功，先显示英文。',
     retry: '重试',

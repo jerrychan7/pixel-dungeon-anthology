@@ -7,6 +7,8 @@ export const sources = {
   'ActionLabel.drink': ['items/potions/Potion', 'AC_DRINK'],
   'ActionLabel.drop': ['items/Item', 'AC_DROP'],
   'ActionLabel.throw': ['items/Item', 'AC_THROW'],
+  'About.sourceCode': { own: '原版的关于页没有本版源码和许可的链接' },
+  'About.licenses': { own: '原版的关于页没有本版源码和许可的链接' },
   'Language.loadFailed': { own: '原版只有英文，没有载入语言这件事' },
   'Language.retry': { own: '原版只有英文，没有载入语言这件事' },
   'Language.retrying': { own: '原版只有英文，没有载入语言这件事' },

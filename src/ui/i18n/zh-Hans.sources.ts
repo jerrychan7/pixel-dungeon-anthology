@@ -8,6 +8,8 @@ export default {
   'ActionLabel.drink': ['shattered', 'items.potions.potion.ac_drink'],
   'ActionLabel.drop': ['shattered', 'items.item.ac_drop'],
   'ActionLabel.throw': ['shattered', 'items.item.ac_throw'],
+  'About.sourceCode': { own: '本项目自写的文字' },
+  'About.licenses': { own: '本项目自写的文字' },
   'Language.loadFailed': { own: '本项目自写的文字' },
   'Language.retry': { own: '本项目自写的文字' },
   'Language.retrying': { own: '本项目自写的文字' },

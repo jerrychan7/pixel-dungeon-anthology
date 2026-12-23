@@ -1,8 +1,10 @@
-// 关于页。署名照原版，另加一段说明本项目是重写。
+// 关于页。署名照原版，另加一段说明本项目是重写，和本版源码、开源许可两个链接。
 // 对应 [AboutScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/AboutScene.java#AboutScene,TXT,LNK,create,onBackPressed)。
 
 import { Icons } from '@content/Icons';
+import { LICENSES_PATH, SOURCE_URL } from '@shared/project-url';
 import { onSettled } from 'solid-js';
+import { t } from '../i18n';
 import { Icon } from '../widgets/Icon';
 import { ExitButton } from './ExitButton';
 import { fitScale, focusPage, listenEscape } from './page-frame';
@@ -46,6 +48,12 @@ export function AboutScene(props: { onBack: () => void }) {
         <p>
           This edition is a from-scratch TypeScript rewrite of Pixel Dungeon, released under GPLv3.
         </p>
+        <a href={SOURCE_URL} target="_blank" rel="noopener">
+          {t('About.sourceCode')}
+        </a>
+        <a href={`${import.meta.env.BASE_URL}${LICENSES_PATH}`} target="_blank" rel="noopener">
+          {t('About.licenses')}
+        </a>
       </div>
       <ExitButton
         onClick={() => {
