@@ -1,6 +1,7 @@
 // 对应 [HallsBossLevel.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/HallsBossLevel.java#HallsBossLevel,ROOM_LEFT,ROOM_RIGHT,ROOM_TOP,ROOM_BOTTOM,stairs,enteredArena,keyDropped,tilesTex,waterTex,STAIRS,ENTERED,DROPPED,storeInBundle,restoreFromBundle,build,decorate,createMobs,respawner,createItems,randomRespawnCell,press,doMagic,drop,tileName,tileDesc)。
 // addVisuals 归画面。
 
+import { t } from '@logic/levels/i18n';
 import type { Actor } from '@logic/actors/Actor';
 import type { Char } from '@logic/actors/Char';
 import type { Bundle } from '@logic/Bundlable';
@@ -205,14 +206,14 @@ export class HallsBossLevel extends Level {
   override tileName(tile: number): string {
     switch (tile) {
       case Terrain.WATER:
-        return 'Cold lava';
+        return t('HallsBossLevel.waterName');
       case Terrain.GRASS:
-        return 'Embermoss';
+        return t('HallsBossLevel.grassName');
       case Terrain.HIGH_GRASS:
-        return 'Emberfungi';
+        return t('HallsBossLevel.highGrassName');
       case Terrain.STATUE:
       case Terrain.STATUE_SP:
-        return 'Pillar';
+        return t('HallsBossLevel.statueName');
       default:
         return super.tileName(tile);
     }
@@ -221,10 +222,10 @@ export class HallsBossLevel extends Level {
   override tileDesc(tile: number): string {
     switch (tile) {
       case Terrain.WATER:
-        return "It looks like lava, but it's cold and probably safe to touch.";
+        return t('HallsBossLevel.waterDesc');
       case Terrain.STATUE:
       case Terrain.STATUE_SP:
-        return 'The pillar is made of real humanoid skulls. Awesome.';
+        return t('HallsBossLevel.statueDesc');
       default:
         return super.tileDesc(tile);
     }

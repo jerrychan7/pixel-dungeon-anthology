@@ -1,6 +1,7 @@
 // 对应 [CityBossLevel.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/CityBossLevel.java#CityBossLevel,TOP,HALL_WIDTH,HALL_HEIGHT,CHAMBER_HEIGHT,LEFT,CENTER,arenaDoor,enteredArena,keyDropped,tilesTex,waterTex,DOOR,ENTERED,DROPPED,storeInBundle,restoreFromBundle,build,decorate,pedestal,createMobs,respawner,createItems,randomRespawnCell,press,drop,outsideEntraceRoom,tileName,tileDesc)。
 // addVisuals 归画面。
 
+import { t } from '@logic/levels/i18n';
 import type { Actor } from '@logic/actors/Actor';
 import type { Char } from '@logic/actors/Char';
 import type { Bundle } from '@logic/Bundlable';
@@ -209,9 +210,9 @@ export class CityBossLevel extends Level {
   override tileName(tile: number): string {
     switch (tile) {
       case Terrain.WATER:
-        return 'Suspiciously colored water';
+        return t('CityBossLevel.waterName');
       case Terrain.HIGH_GRASS:
-        return 'High blooming flowers';
+        return t('CityBossLevel.highGrassName');
       default:
         return super.tileName(tile);
     }
@@ -220,19 +221,19 @@ export class CityBossLevel extends Level {
   override tileDesc(tile: number): string {
     switch (tile) {
       case Terrain.ENTRANCE:
-        return 'A ramp leads up to the upper depth.';
+        return t('CityBossLevel.entranceDesc');
       case Terrain.EXIT:
-        return 'A ramp leads down to the lower depth.';
+        return t('CityBossLevel.exitDesc');
       case Terrain.WALL_DECO:
       case Terrain.EMPTY_DECO:
-        return 'Several tiles are missing here.';
+        return t('CityBossLevel.decoDesc');
       case Terrain.EMPTY_SP:
-        return 'Thick carpet covers the floor.';
+        return t('CityBossLevel.carpetDesc');
       case Terrain.STATUE:
       case Terrain.STATUE_SP:
-        return 'The statue depicts some dwarf standing in a heroic stance.';
+        return t('CityBossLevel.statueDesc');
       case Terrain.BOOKSHELF:
-        return 'The rows of books on different disciplines fill the bookshelf.';
+        return t('CityBossLevel.bookshelfDesc');
       default:
         return super.tileDesc(tile);
     }

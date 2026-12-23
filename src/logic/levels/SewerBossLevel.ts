@@ -1,6 +1,7 @@
 // 对应 [SewerBossLevel.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/SewerBossLevel.java#SewerBossLevel,stairs,tilesTex,waterTex,build,water,grass,decorate,createMobs,respawner,createItems,seal,unseal,STAIRS,storeInBundle,restoreFromBundle,tileName,tileDesc)。
 // addVisuals 归画面。
 
+import { t } from '@logic/levels/i18n';
 import type { Actor } from '@logic/actors/Actor';
 import type { Bundle } from '@logic/Bundlable';
 import { Assets } from '@content/Assets';
@@ -235,7 +236,7 @@ export class SewerBossLevel extends RegularLevel {
   override tileName(tile: number): string {
     switch (tile) {
       case Terrain.WATER:
-        return 'Murky water';
+        return t('SewerBossLevel.waterName');
       default:
         return super.tileName(tile);
     }
@@ -244,7 +245,7 @@ export class SewerBossLevel extends RegularLevel {
   override tileDesc(tile: number): string {
     switch (tile) {
       case Terrain.EMPTY_DECO:
-        return 'Wet yellowish moss covers the floor.';
+        return t('SewerBossLevel.emptyDecoDesc');
       default:
         return super.tileDesc(tile);
     }

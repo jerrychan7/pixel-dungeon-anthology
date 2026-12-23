@@ -1,6 +1,7 @@
 // 对应 [CavesLevel.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/CavesLevel.java#CavesLevel,L36-L41,tilesTex,waterTex,water,grass,assignRoomType,decorate,tileName,tileDesc)。
 // 矿脉的闪光和 addVisuals 归画面。decorate 的几段抽成了 fillCorners、removeDoors、openChasms。
 
+import { t } from '@logic/levels/i18n';
 import type { Room } from '@logic/levels/Room';
 import { Assets } from '@content/Assets';
 import { BlacksmithQuest } from '@logic/actors/mobs/npcs/Blacksmith';
@@ -143,11 +144,11 @@ export class CavesLevel extends RegularLevel {
   override tileName(tile: number): string {
     switch (tile) {
       case Terrain.GRASS:
-        return 'Fluorescent moss';
+        return t('CavesLevel.grassName');
       case Terrain.HIGH_GRASS:
-        return 'Fluorescent mushrooms';
+        return t('CavesLevel.highGrassName');
       case Terrain.WATER:
-        return 'Freezing cold water.';
+        return t('CavesLevel.waterName');
       default:
         return super.tileName(tile);
     }
@@ -156,15 +157,15 @@ export class CavesLevel extends RegularLevel {
   override tileDesc(tile: number): string {
     switch (tile) {
       case Terrain.ENTRANCE:
-        return 'The ladder leads up to the upper depth.';
+        return t('CavesLevel.entranceDesc');
       case Terrain.EXIT:
-        return 'The ladder leads down to the lower depth.';
+        return t('CavesLevel.exitDesc');
       case Terrain.HIGH_GRASS:
-        return 'Huge mushrooms block the view.';
+        return t('CavesLevel.highGrassDesc');
       case Terrain.WALL_DECO:
-        return 'A vein of some ore is visible on the wall. Gold?';
+        return t('CavesLevel.wallDecoDesc');
       case Terrain.BOOKSHELF:
-        return 'Who would need a bookshelf in a cave?';
+        return t('CavesLevel.bookshelfDesc');
       default:
         return super.tileDesc(tile);
     }

@@ -1,6 +1,7 @@
 // 对应 [PrisonBossLevel.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/PrisonBossLevel.java#PrisonBossLevel,anteroom,arenaDoor,enteredArena,keyDropped,tilesTex,waterTex,ARENA,DOOR,ENTERED,DROPPED,storeInBundle,restoreFromBundle,build,water,grass,paintDoors,placeTraps,decorate,createMobs,respawner,createItems,press,drop,randomRespawnCell,tileName,tileDesc)。
 // addVisuals 归画面。
 
+import { t } from '@logic/levels/i18n';
 import type { Char } from '@logic/actors/Char';
 import type { Bundle } from '@logic/Bundlable';
 import type { Heap } from '@logic/items/Heap';
@@ -352,7 +353,7 @@ export class PrisonBossLevel extends RegularLevel {
   override tileName(tile: number): string {
     switch (tile) {
       case Terrain.WATER:
-        return 'Dark cold water.';
+        return t('PrisonBossLevel.waterName');
       default:
         return super.tileName(tile);
     }
@@ -361,7 +362,7 @@ export class PrisonBossLevel extends RegularLevel {
   override tileDesc(tile: number): string {
     switch (tile) {
       case Terrain.EMPTY_DECO:
-        return 'There are old blood stains on the floor.';
+        return t('PrisonBossLevel.emptyDecoDesc');
       default:
         return super.tileDesc(tile);
     }

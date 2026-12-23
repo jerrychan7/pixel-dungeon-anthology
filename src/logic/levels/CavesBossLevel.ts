@@ -1,6 +1,7 @@
 // 对应 [CavesBossLevel.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/CavesBossLevel.java#CavesBossLevel,ROOM_LEFT,ROOM_RIGHT,ROOM_TOP,ROOM_BOTTOM,arenaDoor,enteredArena,keyDropped,tilesTex,waterTex,DOOR,ENTERED,DROPPED,storeInBundle,restoreFromBundle,build,decorate,createMobs,respawner,createItems,randomRespawnCell,press,drop,outsideEntraceRoom,tileName,tileDesc)。
 // addVisuals 归画面。
 
+import { t } from '@logic/levels/i18n';
 import type { Actor } from '@logic/actors/Actor';
 import type { Char } from '@logic/actors/Char';
 import type { Bundle } from '@logic/Bundlable';
@@ -251,11 +252,11 @@ export class CavesBossLevel extends Level {
   override tileName(tile: number): string {
     switch (tile) {
       case Terrain.GRASS:
-        return 'Fluorescent moss';
+        return t('CavesBossLevel.grassName');
       case Terrain.HIGH_GRASS:
-        return 'Fluorescent mushrooms';
+        return t('CavesBossLevel.highGrassName');
       case Terrain.WATER:
-        return 'Freezing cold water.';
+        return t('CavesBossLevel.waterName');
       default:
         return super.tileName(tile);
     }
@@ -264,13 +265,13 @@ export class CavesBossLevel extends Level {
   override tileDesc(tile: number): string {
     switch (tile) {
       case Terrain.ENTRANCE:
-        return 'The ladder leads up to the upper depth.';
+        return t('CavesBossLevel.entranceDesc');
       case Terrain.EXIT:
-        return 'The ladder leads down to the lower depth.';
+        return t('CavesBossLevel.exitDesc');
       case Terrain.HIGH_GRASS:
-        return 'Huge mushrooms block the view.';
+        return t('CavesBossLevel.highGrassDesc');
       case Terrain.WALL_DECO:
-        return 'A vein of some ore is visible on the wall. Gold?';
+        return t('CavesBossLevel.wallDecoDesc');
       default:
         return super.tileDesc(tile);
     }
