@@ -26,6 +26,16 @@
   flex: 1 0 calc(var(--px) * 36);
 }
 
+/* 日文能在任意两个字之间换行，按钮会把一个词拆成两行。不许拆，放不下时整个按钮换到下一行。 */
+.pd-actions > .pd-button:lang(ja) {
+  word-break: keep-all;
+}
+
+/* 韩文按词换行，不在词中间断开。 */
+:lang(ko) {
+  word-break: keep-all;
+}
+
 .pd-reforge {
   display: flex;
   justify-content: center;
