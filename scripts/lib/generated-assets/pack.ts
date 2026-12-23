@@ -4,19 +4,19 @@ import type { AtlasRect } from '../../../src/shared/atlas.ts';
 import { present } from '../../../src/shared/at.ts';
 import type { RawImage } from '../../../src/shared/encode-png.ts';
 
-/** 原版最宽的图 font3x.png 是 2048，大图不能更窄。 */
-export const ATLAS_WIDTH = 2048;
+/** 试过的几种宽度里编出的文件最小。原版最宽的图 font3x.png 是 2048，大图不能更窄。 */
+export const ATLAS_WIDTH = 2560;
 
 /**
- * 图按高从大到小、宽从大到小、名字排序，从左到右放，放不下另起一行，图之间不留空隙。
- * 同样的输入得到同样的结果。
+ * 图按面积从大到小、名字排序，从左到右放，放不下另起一行，图之间不留空隙。同样的输入得到同样的结果。
+ * 这个次序和宽度是试过的十几种里编出文件最小的。
  */
 export function packImages(
   images: ReadonlyMap<string, RawImage>,
   width = ATLAS_WIDTH,
 ): { image: RawImage; rects: Map<string, AtlasRect> } {
   const order = [...images].toSorted(
-    ([a, one], [b, two]) => two.height - one.height || two.width - one.width || (a < b ? -1 : 1),
+    ([a, one], [b, two]) => two.width * two.height - one.width * one.height || (a < b ? -1 : 1),
   );
   const rects = new Map<string, AtlasRect>();
   let [x, y, row] = [0, 0, 0];

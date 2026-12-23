@@ -18,6 +18,8 @@ The project has just started: the development toolchain is set up, but there is 
 
 The project uses TypeScript 7, Vite 8, Vitest 5, Solid 2, oxlint, oxfmt, and codegraph (which builds code indexes for the upstream Java repositories).
 
+The game images are packed with the `sharp` npm package. On platforms it has no prebuilt binary for (Termux, for example), install `cwebp` yourself (`pkg install libwebp`); the error message lists the commands for other systems.
+
 Node.js 26 or newer is required, and the `engines` field in `package.json` requires the same (`scripts/check-refs.ts` runs TypeScript directly, which Node 26 supports by default). The package manager is pnpm. With nvm, run `nvm install` in the repository root to install and switch to the version in `.nvmrc`; after that, `nvm use` switches to it.
 
 ```sh

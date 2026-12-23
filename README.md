@@ -18,6 +18,8 @@
 
 用到的工具是 TypeScript 7、Vite 8、Vitest 5、Solid 2、oxlint、oxfmt 和 codegraph（给上游的 Java 仓库建代码索引）。
 
+拼游戏图片用 npm 依赖 `sharp`。它没有预编译包的平台（例如 Termux）要自己装 `cwebp`，例如 `pkg install libwebp`；别的系统的命令在缺它时的报错里。
+
 需要 Node.js 26 或更高版本，`package.json` 的 `engines` 字段也是这样要求的（`scripts/check-refs.ts` 直接跑 TypeScript，Node 26 默认支持）。包管理器用 pnpm。用 nvm 的话，在仓库根目录运行 `nvm install` 会按 `.nvmrc` 装好并切到合适的版本，以后用 `nvm use` 切换。
 
 ```sh

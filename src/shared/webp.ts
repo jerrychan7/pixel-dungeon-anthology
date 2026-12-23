@@ -4,8 +4,8 @@
 // 见 [atlas-images.ts](/src/platform/atlas-images.ts)。格式见 https://developers.google.com/speed/webp/docs/webp_lossless_bitstream_specification。
 // 只解静态的无损图片，有损和动画的文件抛错。像素在内部按 0xAARRGGBB 存在 Uint32Array 里。
 
-import { at, present } from './at';
-import type { RawImage } from './encode-png';
+import { at, present } from './at.ts';
+import type { RawImage } from './encode-png.ts';
 
 // 下面读带类型数组时下标都由图的宽高算出，读越界只会得到 0。
 const get = (array: Int32Array | Uint32Array, index: number): number => array[index] ?? 0;
