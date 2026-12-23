@@ -1,11 +1,10 @@
-// 打包时核对像素字体装得下全部词条，并把许可文本放进产物；开发服务器按同样的路径提供它们。新写的。
-// 字体和它们的许可在 public/ 下，打包时原样复制。
+// 把许可文本放进产物，开发服务器按同样的路径提供。新写的。
+// 字体的许可在 public/ 下，打包时原样复制。
 
 import { readFileSync, realpathSync } from 'node:fs';
 import { join, posix } from 'node:path';
 import type { Plugin } from 'vite';
 import { LICENSES_PATH, SOURCE_URL } from '../src/shared/project-url.ts';
-import { checkPixelFonts } from './lib/pixel-font/check.ts';
 
 /**
  * docs/licenses.md 放进产物的 licenses/ 以后，相对链接指的地方不一样了：产物里有的文件改指产物里的那份，
@@ -42,9 +41,9 @@ export function licenseFiles(root: string): Map<string, () => Buffer | string> {
   ]);
 }
 
-export function pixelFonts(root: string): Plugin {
+export function publishLicenses(root: string): Plugin {
   return {
-    name: 'pixel-fonts',
+    name: 'publish-licenses',
     configureServer(server) {
       const files = licenseFiles(root);
       server.middlewares.use((request, response, next) => {
@@ -58,12 +57,8 @@ export function pixelFonts(root: string): Plugin {
         response.end(read());
       });
     },
-    async buildStart() {
+    buildStart() {
       if (this.environment.mode !== 'build') return;
-      const problems = await checkPixelFonts(root);
-      if (problems.length > 0) {
-        this.error(`像素字体和词条对不上：\n${problems.join('\n')}`);
-      }
       for (const [fileName, read] of licenseFiles(root)) {
         this.emitFile({ type: 'asset', fileName, source: read() });
       }

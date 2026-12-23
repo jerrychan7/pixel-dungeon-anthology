@@ -1,10 +1,7 @@
-// 一种语言的像素字体要放哪些字，和这些字从哪些词条来。新写的。
+// 一种语言的像素字体要放哪些字。新写的。
 
-import { readdirSync } from 'node:fs';
-import { join } from 'node:path';
-import { pathToFileURL } from 'node:url';
 import { LANGUAGES } from '../../../src/shared/languages.ts';
-import { isCjk, type PixelLanguage, pixelLanguage } from '../../../src/shared/pixel-font.ts';
+import { isCjk, type PixelLanguage } from '../../../src/shared/pixel-font.ts';
 
 /** [起, 止] 两端都含。 */
 type Range = readonly [number, number];
@@ -70,28 +67,4 @@ export function charsOf(texts: Iterable<string>): Set<string> {
     }
   }
   return chars;
-}
-
-function strings(value: unknown): string[] {
-  if (typeof value === 'string') return [value];
-  return typeof value === 'object' && value !== null ? Object.values(value).flatMap(strings) : [];
-}
-
-/**
- * src 下所有 i18n/ 目录里要用像素字体的词条，按语言代码归在一起。
- * 文件名就是语言代码，例如 i18n/zh-Hans.ts；导出的对象里所有字符串都算。
- */
-export async function translationTexts(src: string): Promise<Map<string, string[]>> {
-  const texts = new Map<string, string[]>();
-  const files = readdirSync(src, { recursive: true, encoding: 'utf8' }).toSorted();
-  for (const file of files) {
-    const code = /(?:^|\/)i18n\/([^/]+)\.ts$/.exec(file.replaceAll('\\', '/'))?.[1];
-    const language = code === undefined ? null : pixelLanguage(code);
-    if (language === null) continue;
-    const module: unknown = await import(pathToFileURL(join(src, file)).href);
-    const list = texts.get(language.id) ?? [];
-    list.push(...strings(module));
-    texts.set(language.id, list);
-  }
-  return texts;
 }

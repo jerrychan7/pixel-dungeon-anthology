@@ -33,6 +33,7 @@ pnpm run refs     # 核对文档与源码注释里的引用
 pnpm run refs -- coverage <仓库>     # 列出某仓库里还没被调研文档引用的 Java 文件，和被引用的文件里还没被指到的成员
 pnpm run md-graph # 按小节查询文档（md-graph 子命令）
 pnpm run build    # 类型检查加打包，产物在 dist/
+pnpm run fonts    # 报告打包时会切出哪些像素字体、有没有缺字
 ```
 
 原版的图片和声音源文件在 `assets/original/pixel-dungeon/`，大图和界面字体在打包和开发时由它们生成（见 [tech-stack.md](docs/architecture/tech-stack.md#原版的图片和声音从哪里来)），开发、测试、打包都不需要 `pd.ignore/`。

@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { expect, test } from 'vitest';
-import { licenseFiles, publishedLinks } from './pixel-fonts.plugin.ts';
+import { licenseFiles, publishedLinks } from './licenses.plugin.ts';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 

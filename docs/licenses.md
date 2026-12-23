@@ -14,8 +14,26 @@
 | `fusion-pixel-font-10px-proportional-otf.woff2-v2026.11.10.zip` | `210477df6415e4c87fee126ff185e3dd43116cb52e4fb3cabf604ecc90523101` |
 | `fusion-pixel-font-12px-proportional-otf.woff2-v2026.11.10.zip` | `4a0bab32ebb6ca0525f87024f3adbacf409a74b0fc8373d5345c93b1b7cbb075` |
 
+- 版本库里放的是这三个包里的原样文件，在 `assets/fusion-pixel/`，内容和名字都没有改。每个包取 `zh_hans`、`zh_hant`、`ja`、`ko` 四个文件：
+
+| 文件 | sha256 |
+|---|---|
+| [px8/fusion-pixel-8px-proportional-ja.otf.woff2](../assets/fusion-pixel/px8/fusion-pixel-8px-proportional-ja.otf.woff2) | `3662ae3023bc1a0549ed696accdebbdc460369d77b22cc2b170d64e7b93e526a` |
+| [px8/fusion-pixel-8px-proportional-ko.otf.woff2](../assets/fusion-pixel/px8/fusion-pixel-8px-proportional-ko.otf.woff2) | `2fcae456e1fd3a7e377b746b8d16078ebff8151e70f14ba212ec1922cdf91012` |
+| [px8/fusion-pixel-8px-proportional-zh_hans.otf.woff2](../assets/fusion-pixel/px8/fusion-pixel-8px-proportional-zh_hans.otf.woff2) | `6fe4e0fdfdf00dd1c8175f68ffa8898298bba467f8259c82663432961074a301` |
+| [px8/fusion-pixel-8px-proportional-zh_hant.otf.woff2](../assets/fusion-pixel/px8/fusion-pixel-8px-proportional-zh_hant.otf.woff2) | `e9a0d5f61f0dd751a9f4fafc2d6407cc8280db478e5d94d2aaab15532d2e2fae` |
+| [px10/fusion-pixel-10px-proportional-ja.otf.woff2](../assets/fusion-pixel/px10/fusion-pixel-10px-proportional-ja.otf.woff2) | `1b1c53b281356d5e17f047649dff9ebe582d8ad97a05f0b65d31f09a106e6ca2` |
+| [px10/fusion-pixel-10px-proportional-ko.otf.woff2](../assets/fusion-pixel/px10/fusion-pixel-10px-proportional-ko.otf.woff2) | `fba5a156ff1e0786ecd9089ad5fae6b672b2da83df2725756caabdeec3fe035f` |
+| [px10/fusion-pixel-10px-proportional-zh_hans.otf.woff2](../assets/fusion-pixel/px10/fusion-pixel-10px-proportional-zh_hans.otf.woff2) | `d9c57caf1008bafa9cdfff747c8a3c64818a1edd2494c421c5133e2ca760d544` |
+| [px10/fusion-pixel-10px-proportional-zh_hant.otf.woff2](../assets/fusion-pixel/px10/fusion-pixel-10px-proportional-zh_hant.otf.woff2) | `f1265c85c2ade71ba932e13bcef4f45d0b4012d1dc99ce6b5a93e49e0c039ca7` |
+| [px12/fusion-pixel-12px-proportional-ja.otf.woff2](../assets/fusion-pixel/px12/fusion-pixel-12px-proportional-ja.otf.woff2) | `076655997e004dc01c66d7589340e89ddf198dc4ffa187fb2a600a8c708f2151` |
+| [px12/fusion-pixel-12px-proportional-ko.otf.woff2](../assets/fusion-pixel/px12/fusion-pixel-12px-proportional-ko.otf.woff2) | `63ffafbb012598d43133a8bdabac3c87c93c54904c2634b8084fb2916ed72428` |
+| [px12/fusion-pixel-12px-proportional-zh_hans.otf.woff2](../assets/fusion-pixel/px12/fusion-pixel-12px-proportional-zh_hans.otf.woff2) | `4f0ccc75b874c97b79d0cbfa5babcd51d1fdc7da5be4ddc7f2895ccae3bc301d` |
+| [px12/fusion-pixel-12px-proportional-zh_hant.otf.woff2](../assets/fusion-pixel/px12/fusion-pixel-12px-proportional-zh_hant.otf.woff2) | `014353cc54e403d63cb64238c5b087f1ecbe62a5ee5b2a15988ddc5ba9704e97` |
+
+- 包里的 `latin` 变体没有放：字母文字用到的字里，它和 `zh_hans` 只有 10、12 像素的 9 个标点点阵不同，这 9 个记在 [latin-punctuation.ts](../scripts/lib/pixel-font/latin-punctuation.ts)，是照抄的字体数据，同样按 OFL。
 - 许可：SIL Open Font License 1.1。全文和版权声明在 [OFL.txt](../public/licenses/fusion-pixel/OFL.txt)，它包含的上游字体的许可在同一目录下的各个子目录。
-- 本项目做的改动：只留要用的字，给字形加一圈黑描边，重新编成彩色字体。源字体和生成脚本的关系见 [build-fonts.ts](../scripts/build-fonts.ts)。
+- 发布产物里的字体是改过的版本：打包时只留要用的字，给字形加一圈黑描边，重新编成彩色字体，做法见 [generator.ts](../scripts/lib/pixel-font/generator.ts)。
 - 名字：改过的字体不叫 Fusion Pixel，字体内部的名字是 `Pixel Dungeon Pixel 8` 这样的。主 `OFL.txt` 没有声明保留名，但 [boutique-bitmap-9x9 的许可文件](../public/licenses/fusion-pixel/boutique-bitmap-9x9/OFL.txt)里写着 `Reserved Font Name 'Fusion Pixel'`，OFL 第 3 条不允许改过的版本用保留名，所以按有保留名处理。
 - OFL 的要点：可以嵌入、修改、随软件一起分发，可以进版本库；每一份都要带版权声明和许可全文；不能把字体单独拿来卖；改过的字体仍然是 OFL，不能改成 GPL。
 - 没有确认：OFL 的字体和 GPLv3 的程序一起分发，通常认为是两个独立作品放在一起；本项目的字体是单独的文件，没有编进程序。
@@ -58,7 +76,7 @@
 - 按 `--prod` 列出的有 `solid-js`、`@solidjs/web`、`@solidjs/signals`、`seroval`、`seroval-plugins`、`csstype`，都是 MIT；MIT 要求分发时带上版权声明和许可文本，打包时复制到 `licenses/npm/`。`csstype` 是 `@solidjs/web` 依赖的类型声明，编译后没有任何代码进产物，所以不带它的许可；其余几个不管打包时用到多少都带上。
 - 生成大图用的 `sharp`（Apache-2.0）带着 libvips 的预编译包（LGPL-3.0-or-later），只在开发和打包时运行，不进产物。
 - 只在开发时用：大部分是 MIT，另有 Apache-2.0（TypeScript 等）、MPL-2.0（Vite 用的 `lightningcss`）、ISC、BSD-3-Clause、0BSD。它们的代码不进产物。
-- 加了进产物的依赖，要在 [pixel-fonts.plugin.ts](../scripts/pixel-fonts.plugin.ts) 里加上它的许可文件。
+- 加了进产物的依赖，要在 [licenses.plugin.ts](../scripts/licenses.plugin.ts) 里加上它的许可文件。
 
 ## 发布网页时要一起给出什么
 

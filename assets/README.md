@@ -12,3 +12,11 @@
 - 许可：原版仓库按 GPLv3 发布，这里的文件同样按 GPLv3 分发，全文见 [LICENSE](../LICENSE)。
 - 改动：没有改动，和上游逐字节相同。
 - 没有确认：素材有没有单独的授权约定，见 [许可记录](../docs/licenses.md#原版的代码和素材)。
+
+## fusion-pixel
+
+缝合像素字体的源文件，中日韩文、带声调的字母、西里尔和希腊字母用它。打包和开发服务器按现在的词条从里面切出要用的字。
+
+- 来源：<https://github.com/TakWolf/fusion-pixel-font> 2026.11.10 版发布页的三个 `proportional-otf.woff2` 包。
+- 许可：SIL Open Font License 1.1，全文和它包含的上游字体的许可在 [public/licenses/fusion-pixel/](../public/licenses/fusion-pixel/OFL.txt)。
+- 改动：没有改动。只放了包里的一部分文件，放了哪些、每个文件的 sha256 见[许可记录](../docs/licenses.md#缝合像素字体)。

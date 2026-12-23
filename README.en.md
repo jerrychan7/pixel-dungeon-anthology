@@ -33,6 +33,7 @@ pnpm run refs     # check references in docs and source comments
 pnpm run refs -- coverage <repo>     # list the Java files in one repo not yet referenced by research docs, and the members of referenced files not yet pointed to
 pnpm run md-graph # query docs section by section (md-graph subcommands)
 pnpm run build    # type-check, then bundle into dist/
+pnpm run fonts    # report the pixel font subsets the build will cut, and any missing characters
 ```
 
 The original images and sounds are committed under `assets/original/pixel-dungeon/`; the sprite atlas and UI fonts are generated from them by the build and the dev server (see [tech-stack.md](docs/architecture/tech-stack.md#原版的图片和声音从哪里来), in Chinese), so development, tests and builds do not need `pd.ignore/`.
