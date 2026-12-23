@@ -5,6 +5,18 @@ import type { en } from './en';
 
 // 第三项是取用时去掉的后缀。own 是没照抄的原因。
 export default {
-  'Weapon.identify': ['remixed', 'Weapon_Identify'],
+  'Weapon.identify': {
+    from: ['remixed', 'Weapon_Identify'],
+    edits: [
+      [
+        "vous êtes assez familiarisé avec votre %1$s pour l'identifier. C'est %2$s",
+        "connaissez maintenant assez bien cette arme ({item}) pour l'identifier : {result}",
+      ],
+    ],
+    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+  },
   'Weapon.incompatible': ['shattered', 'items.weapon.weapon.incompatible'],
+  'Weapon.broken': {
+    own: '自译，未经母语者审校',
+  },
 } satisfies TranslationSources<typeof en>;

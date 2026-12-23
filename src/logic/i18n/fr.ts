@@ -10,10 +10,14 @@ export default {
     newSuper: 'Nouvelle super médaille : {badge}',
     new: 'Nouvelle médaille : {badge}',
   },
+  GameQueries: {
+    itemGone: "L'objet n'est plus là",
+  },
   Journal: {
     wellOfHealth: 'puits de santé',
     wellOfAwareness: 'puits de connaissance',
     wellOfTransmutation: 'Puits de transmutation',
+    sacrificialFire: 'Chambre sacrificielle',
     alchemy: "Chaudron d'alchimie",
     garden: 'jardin',
     statue: 'statue animée',
@@ -23,6 +27,8 @@ export default {
     imp: 'diablotin ambitieux',
   },
   LevelChange: {
+    welcome: "Bienvenue à l'étage {depth} de Pixel Dungeon !",
+    welcomeBack: "Bon retour à l'étage {depth} de Pixel Dungeon !",
     nightMode: 'Soyez prudent, le donjon est encore plus dangereux la nuit !',
     chasm: "L'écho de vos pas résonne à travers le donjon.",
     water: "Vous entendez de l'eau ruisseler autour de vous.",

@@ -6,8 +6,8 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   Plant: {
-    info: 'Wirf diesen Samen an den Ort, wo du dies wachsen lassen willst: {plant}.\n\n{desc}',
-    seedOf: '{plant}/n-Samen',
+    info: 'Wirf diesen Samen an den Ort, wo du diese Pflanze wachsen lassen willst: {plant}.\n\n{desc}',
+    seedOf: '{plant}-Samen',
   },
   Dreamweed: {
     name: 'Traumkraut',
@@ -30,7 +30,7 @@ export default {
   },
   Icecap: {
     name: 'Eiskappe',
-    desc: 'Nach dem Berühren einer Gletscherblume, scheidet sie Pollen aus, die alles in ihrer Nähe einfrieren.',
+    desc: 'Nach dem Berühren einer Eiskappe scheidet sie Pollen aus, die alles in ihrer Nähe einfrieren.',
   },
   Rotberry: {
     name: 'Faulbeere',

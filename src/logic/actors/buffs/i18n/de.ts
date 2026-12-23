@@ -39,6 +39,9 @@ export default {
   Fury: {
     name: 'Wütend',
   },
+  GasesImmunity: {
+    name: 'immun gegen Gase',
+  },
   Hunger: {
     hungry: 'Du hast Hunger.',
     starving: 'Du verhungerst!',
@@ -69,6 +72,9 @@ export default {
     name: 'vergiftet',
     death: 'Du bist an der Vergiftung gestorben...',
   },
+  Rage: {
+    name: 'blind vor Wut',
+  },
   Roots: {
     name: 'verwurzelt',
   },
@@ -77,6 +83,12 @@ export default {
   },
   Slow: {
     name: 'verlangsamt',
+  },
+  SnipersMark: {
+    name: 'anvisiert',
+  },
+  Terror: {
+    name: 'Terror',
   },
   Vertigo: {
     name: 'schwindelig',

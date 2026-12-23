@@ -28,10 +28,18 @@ export default {
     deathFromPoison: 'Tod durch Gift',
     deathFromGas: 'Tod durch giftige Gase',
     deathFromHunger: 'Tod durch Hunger',
+    deathFromGlyph: 'Tod durch eine Verzauberung',
     deathFromFalling: 'Tod durch Fallen',
     yasd: 'Tod durch Feuer, Gift, giftige Gase und Hunger',
+    bossSlain1: '1. Boss besiegt',
+    bossSlain2: '2. Boss besiegt',
+    bossSlain3: '3. Boss besiegt',
+    bossSlain4: '4. Boss besiegt',
+    bossSlain1AllClasses: '1. Boss mit Krieger, Magier, Schurke und Jägerin besiegt',
+    bossSlain3AllSubclasses:
+      '3. Boss mit Gladiator, Berserker, Hexenmeister, Kampfmagier, Freiläufer, Attentäter, Scharfschützin und Wächterin besiegt',
     ringOfHaggler: 'Ring des Feilschers erhalten',
-    ringOfThorns: 'Dornenring erhalten',
+    ringOfThorns: 'Ring der Dornen erhalten',
     strengthAttained1: '13 Stärkepunkte erhalten',
     strengthAttained2: '15 Stärkepunkte erhalten',
     strengthAttained3: '17 Stärkepunkte erhalten',
@@ -46,6 +54,7 @@ export default {
     itemLevel4: 'Gegenstand mit Level 12 errungen',
     rare: 'Alle seltenen Monster getötet',
     victory: 'Amulett von Yendor erhalten',
+    victoryAllClasses: 'Amulett von Yendor mit Krieger, Magier, Schurke und Jägerin erlangt',
     masteryCombo: '7-Treffer Combo',
     potionsCooked1: '3 Tränke gebraut',
     potionsCooked2: '6 Tränke gebraut',
@@ -54,6 +63,7 @@ export default {
     noMonstersSlain: 'Level abgeschlossen ohne ein Monster zu töten',
     grimWeapon: 'Monster mit einer Grausigen Waffe getötet',
     piranhas: '6 Piranhas getötet',
+    nightHunter: '15 Monster bei Nacht getötet',
     gamesPlayed1: '10 Spiele gespielt',
     gamesPlayed2: '100 Spiele gespielt',
     gamesPlayed3: '500 Spiele gespielt',
@@ -72,11 +82,12 @@ export default {
     noScrolls: 'Verbotene Runen',
   },
   ResultDescriptions: {
-    mob: 'Ist durch {mob} auf Ebene {depth} gestorben',
-    boss: 'Ist von dem {boss} auf Ebene {depth} getötet worden',
-    wand: 'Ist durch sein eigenen {wand} auf Ebene {depth} gestorben',
-    glyph: 'Ist von dem {glyph} auf Ebene {depth} getötet worden',
-    trap: 'Ist durch eine Entladung von {trap} auf Ebene {depth} gestorben',
+    mob: 'Getötet auf Ebene {depth}: {mob}',
+    boss: 'Vom Boss getötet auf Ebene {depth}: {boss}',
+    wand: 'Durch den eigenen Zauberstab gestorben auf Ebene {depth}: {wand}',
+    glyph: 'Getötet auf Ebene {depth}: {glyph}',
+    bomb: 'Auf Ebene {depth} durch eine Bombenexplosion gestorben',
+    trap: 'Durch eine Falle gestorben auf Ebene {depth}: {trap}',
     burning: 'Ist auf Ebene {depth} verbrannt',
     hunger: 'Ist auf Ebene {depth} verhungert',
     poison: 'Ist auf Ebene {depth} durch Gift gestorben',
@@ -85,11 +96,21 @@ export default {
     ooze: 'Ist auf Ebene {depth} durch Säure gestorben',
     fall: 'Ist auf Ebene {depth} in den Tod gestürzt',
     win: 'Das Amulett von Yendor erlangt',
+    viscosity: 'Verzauberung der Zähigkeit',
   },
   WndStory: {
+    sewers:
+      'Der Dungeon liegt direkt unter der Stadt, seine oberen Ebenen bilden sogar die Kanalisation der Stadt. Da sie dem Namen nach noch zur Stadt gehören, sind diese Ebenen nicht allzu gefährlich. Niemand würde sie einen sicheren Ort nennen, aber wenigstens musst du dich hier nicht mit böser Magie herumschlagen.',
     prison:
       'Vor vielen Jahren wurde hier für die gefährlichsten Verbrecher ein unterirdisches Gefängnis gebaut. Zu der Zeit schien es wie eine sehr kluge Idee, denn dieser Ort war wirklich sehr schwer zu entkommen. Doch bald fing es an, von unten her dunkles Miasma zu durchdringen, Gefangene und Wächter zu töten. Schließlich wurde das Gefängnis verlassen, obwohl einige Sträflinge hier eingesperrt waren.',
+    caves:
+      'Die Höhlen, die sich unter dem verlassenen Gefängnis erstrecken, sind dünn besiedelt. Sie liegen zu tief, um von der Stadt ausgebeutet zu werden, und sind zu arm an Mineralien, um das Interesse der Zwerge zu wecken. Früher gab es irgendwo hier einen Handelsposten auf dem Weg zwischen diesen beiden Staaten, doch er ging seit dem Niedergang der Zwergenmetropole zugrunde. Hier leben nur noch die allgegenwärtigen Gnolle und unterirdische Tiere.',
+    metropolis:
+      'Die Zwergenmetropole war einst der größte aller Stadtstaaten der Zwerge. In ihrer Blütezeit wehrte die mechanisierte Zwergenarmee erfolgreich die Invasion des alten Gottes und seiner Dämonenarmee ab. Doch man erzählt sich, dass die heimkehrenden Krieger die Saat der Verderbnis mitbrachten und dass dieser Sieg der Anfang vom Ende des unterirdischen Königreichs war.',
     halls:
       'In der Vergangenheit waren dies die Randgebiete der Metropole. Nach dem kostenspieligen Sieg in der Schlacht gegen die Alten Götter waren die Zwerge zu geschwächt, um die übrigen Dämonen zu beseitigen. Nach und nach haben die Dämonen ihren Griff um dieses Gebiet gefestigt, welches nun die Hallen der Dämonen genannt wird.\n\nNur sehr wenige Abenteurer sind jemals hier her gekommen...',
+  },
+  IntroScene: {
+    text: 'Viele Helden aller Art haben sich vor dir in den Dungeon gewagt. Manche kehrten mit Schätzen und magischen Artefakten zurück, von den meisten hat man nie wieder gehört. Doch keinem ist es gelungen, das Amulett von Yendor zu bergen, das in den Tiefen des Dungeons verborgen sein soll.\n\nDu fühlst dich der Herausforderung gewachsen, und vor allem spürst du, dass dir das Glück lacht. Es ist Zeit, dein eigenes Abenteuer zu beginnen!',
   },
 } satisfies Translation<typeof en, 'de'>;

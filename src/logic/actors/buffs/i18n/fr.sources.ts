@@ -15,17 +15,26 @@ export default {
   'Burning.name': ['shattered', 'actors.buffs.burning.name'],
   'Charm.name': ['shattered', 'actors.buffs.charm.name'],
   'Combo.hit': ['shattered', 'actors.buffs.combo.combo'],
+  'Combo.name': {
+    own: '自译，未经母语者审校',
+  },
   'Cripple.name': ['shattered', 'actors.buffs.cripple.name'],
   'Frost.name': ['shattered', 'actors.buffs.frost.name'],
   'Fury.name': {
     from: ['remixed', 'FuryBuff_Name'],
     reason: '更高次序仓库里同一个英文词是连击招式的名字，不是这个状态',
   },
+  'GasesImmunity.name': {
+    own: '自译，未经母语者审校',
+  },
   'Hunger.hungry': ['shattered', 'actors.buffs.hunger.onhungry'],
   'Hunger.starving': ['shattered', 'actors.buffs.hunger.onstarving'],
   'Hunger.death': ['shattered', 'actors.buffs.hunger.ondeath'],
   'Hunger.hungryName': ['shattered', 'actors.buffs.hunger.hungry'],
   'Hunger.starvingName': ['shattered', 'actors.buffs.hunger.starving'],
+  'Invisibility.name': {
+    own: '自译，未经母语者审校',
+  },
   'Levitation.name': ['shattered', 'actors.buffs.levitation.name'],
   'Light.name': ['shattered', 'actors.buffs.light.name'],
   'MindVision.name': ['shattered', 'actors.buffs.mindvision.name'],
@@ -34,9 +43,18 @@ export default {
   'Paralysis.name': ['shattered', 'actors.buffs.paralysis.name'],
   'Poison.name': ['shattered', 'actors.buffs.poison.name'],
   'Poison.death': ['shattered', 'actors.buffs.poison.ondeath'],
+  'Rage.name': {
+    own: '自译，未经母语者审校',
+  },
   'Roots.name': ['shattered', 'actors.buffs.roots.name'],
   'Shadows.name': ['shattered', 'actors.buffs.shadows.name'],
   'Slow.name': ['shattered', 'actors.buffs.slow.name'],
+  'SnipersMark.name': {
+    own: '自译，未经母语者审校',
+  },
+  'Terror.name': {
+    own: '自译，未经母语者审校',
+  },
   'Vertigo.name': ['shattered', 'actors.buffs.vertigo.name'],
   'Weakness.name': ['shattered', 'actors.buffs.weakness.name'],
 } satisfies TranslationSources<typeof en>;

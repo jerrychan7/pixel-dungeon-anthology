@@ -5,6 +5,10 @@ import type { en } from './en';
 import type { Translation } from '@shared/i18n';
 
 export default {
+  Plant: {
+    info: 'Lancez cette graine là où vous voulez faire pousser cette plante : {plant}.\n\n{desc}',
+    seedOf: 'Graine : {plant}',
+  },
   Dreamweed: {
     name: 'Herberêve',
     desc: "Toucher de l'herberêve lui fera sécréter un nuage de gaz scintillant et qui causera la confusion à celui qui le respirera.",
@@ -26,7 +30,7 @@ export default {
   },
   Icecap: {
     name: 'pistigel',
-    desc: 'Le champiglace va, au toucher, relâcher des spores qui vont geler tout ce qui se trouve dans les environs.',
+    desc: 'Au toucher, la pistigel relâche des spores qui gèlent tout ce qui se trouve dans les environs.',
   },
   Rotberry: {
     name: 'rancebaie',
@@ -39,12 +43,9 @@ export default {
   },
   Sungrass: {
     name: 'solherbe',
-    desc: "L'Herbesoleil est renommée pour les propriétés curatives de sa sève.",
+    desc: 'La solherbe est renommée pour les propriétés curatives de sa sève.',
   },
   SungrassHealth: {
     name: 'phytoguérison',
-  },
-  Plant: {
-    seedOf: 'Graine de {plant}',
   },
 } satisfies Translation<typeof en, 'fr'>;

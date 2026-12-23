@@ -12,6 +12,9 @@ export default {
   AntiEntropy: {
     name: '{item} der Anti-Entropie',
   },
+  AutoRepair: {
+    name: '{item} der Selbstreparatur',
+  },
   Bounce: {
     name: '{item} des Rückstoßes',
   },
@@ -36,5 +39,7 @@ export default {
   Viscosity: {
     name: '{item} der Zähigkeit',
     status: 'verzögert {damage}',
+    deferred: 'Verzögerter Schaden ({damage})',
+    killed: 'Die Verzauberung der Zähigkeit hat dich getötet...',
   },
 } satisfies Translation<typeof en, 'de'>;

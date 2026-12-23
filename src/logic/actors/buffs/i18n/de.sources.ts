@@ -19,6 +19,9 @@ export default {
   'Cripple.name': ['shattered', 'actors.buffs.cripple.name'],
   'Frost.name': ['shattered', 'actors.buffs.frost.name'],
   'Fury.name': ['shattered', 'actors.mobs.goo.enraged'],
+  'GasesImmunity.name': {
+    own: '自译，未经母语者审校',
+  },
   'Hunger.hungry': ['shattered', 'actors.buffs.hunger.onhungry'],
   'Hunger.starving': ['shattered', 'actors.buffs.hunger.onstarving'],
   'Hunger.death': ['shattered', 'actors.buffs.hunger.ondeath'],
@@ -33,9 +36,18 @@ export default {
   'Paralysis.name': ['shattered', 'actors.buffs.paralysis.name'],
   'Poison.name': ['shattered', 'actors.buffs.poison.name'],
   'Poison.death': ['shattered', 'actors.buffs.poison.ondeath'],
+  'Rage.name': {
+    own: '自译，未经母语者审校',
+  },
   'Roots.name': ['shattered', 'actors.buffs.roots.name'],
   'Shadows.name': ['shattered', 'actors.buffs.shadows.name'],
   'Slow.name': ['shattered', 'actors.buffs.slow.name'],
+  'SnipersMark.name': {
+    own: '自译，未经母语者审校',
+  },
+  'Terror.name': {
+    own: '自译，未经母语者审校',
+  },
   'Vertigo.name': ['shattered', 'actors.buffs.vertigo.name'],
   'Weakness.name': ['shattered', 'actors.buffs.weakness.name'],
 } satisfies TranslationSources<typeof en>;

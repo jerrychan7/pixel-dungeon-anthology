@@ -28,6 +28,7 @@ export default {
   },
   Combo: {
     hit: 'Combo de {count} coups !',
+    name: 'combo',
   },
   Cripple: {
     name: 'ralenti',
@@ -38,12 +39,18 @@ export default {
   Fury: {
     name: 'Furieux',
   },
+  GasesImmunity: {
+    name: 'immunisé aux gaz',
+  },
   Hunger: {
     hungry: 'Vous avez faim.',
     starving: 'Vous êtes affamé !',
     death: 'Vous êtes mort de faim...',
     hungryName: 'faim',
     starvingName: 'affamé',
+  },
+  Invisibility: {
+    name: 'invisible',
   },
   Levitation: {
     name: 'en lévitation',
@@ -65,6 +72,9 @@ export default {
     name: 'empoisonné',
     death: "Vous êtes mort d'empoisonnement...",
   },
+  Rage: {
+    name: 'aveuglé par la rage',
+  },
   Roots: {
     name: 'enraciné',
   },
@@ -73,6 +83,12 @@ export default {
   },
   Slow: {
     name: 'ralenti',
+  },
+  SnipersMark: {
+    name: 'ciblé',
+  },
+  Terror: {
+    name: 'terreur',
   },
   Vertigo: {
     name: 'vertige',

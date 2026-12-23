@@ -6,15 +6,78 @@ import type { en } from './en';
 // own 是没照抄的原因。
 export default {
   'Bee.name': ['shattered', 'actors.mobs.bee.name'],
+  'Bee.desc': {
+    from: ['remixed', 'Bee_Desc'],
+    edits: [
+      [
+        'malgré leur petite taille, les abeilles tendent à protéger leur ruche férocement. Elles ne vivent pas longtemps par contre',
+        'Malgré leur petite taille, les abeilles dorées protègent farouchement leur maître. Elles ne vivent toutefois pas longtemps',
+      ],
+    ],
+    reason: '订正原译文的错误，按术语对照表统一',
+  },
   'Blacksmith.name': ['shattered', 'actors.mobs.npcs.blacksmith.name'],
-  'Blacksmith.noPickaxe': ['shattered', 'actors.mobs.npcs.blacksmith.lost_pick'],
-  'Blacksmith.gold2': ['remixed', 'Blacksmith_Txt3'],
+  'Blacksmith.gold1': {
+    from: ['remixed', 'Blacksmith_Gold1'],
+    edits: [
+      [
+        " l'humain ! Tu veux te rendre utile, pas vrai ? Prends c'te pioche et va miner du _minerai d'or noir_, _15 morceaux_ devraient suffire. Comment ça, comment je vais payer ? Radin... Ok, ok, je n'ai pas d'argent, mais je peux forger pour toi. T'as de la chance, je suis le seul forgeron des environs",
+        ", l'humain ! Vous voulez vous rendre utile, hein ? Prenez c'te pioche et minez-moi du _minerai d'or sombre_, _15 morceaux_ devraient suffire. Comment ça, comment je vais payer ? Espèce de rapace...\nBon, bon, j'ai pas d'argent pour payer, mais je peux forger pour vous. Estimez-vous heureux, je suis le seul forgeron du coin",
+      ],
+    ],
+    reason: '订正原译文的错误，按术语对照表统一',
+  },
+  'Blacksmith.blood1': {
+    from: ['remixed', 'Blacksmith_Blood1'],
+    edits: [
+      [
+        " l'humain ! Tu veux être utile, pas vrai ? Prends c'te pioche et _tue une chauve-souris_ avec : j'ai besoin de son sang sur l'outil. Comment ça, je donne quoi en échange ? Cupide... Ok, ok, j'ai pas d'argent, mais je peux forger pour toi. T'as une sacrée veine, je suis le seul forgeron du coin !",
+        ", l'humain ! Vous voulez vous rendre utile, hein ? Prenez c'te pioche et _tuez une chauve-souris_ avec, il me faut son sang sur la tête de l'outil. Comment ça, comment je vais payer ? Espèce de rapace...\nBon, bon, j'ai pas d'argent pour payer, mais je peux forger pour vous. Estimez-vous heureux, je suis le seul forgeron du coin.",
+      ],
+    ],
+    reason: '订正原译文的错误，按术语对照表统一',
+  },
+  'Blacksmith.noPickaxe': {
+    from: ['shattered', 'actors.mobs.npcs.blacksmith.lost_pick'],
+    edits: [["Tu t'fous d'moi ? L'est où", 'Vous vous fichez de moi ? Elle est où,']],
+    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+  },
+  'Blacksmith.gold2': {
+    from: ['remixed', 'Blacksmith_Txt3'],
+    edits: [['noir', "d'or sombre"]],
+    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+  },
   'Blacksmith.blood2': ['remixed', 'Blacksmith_Txt4'],
-  'Blacksmith.completed': ['remixed', 'Blacksmith_Completed'],
-  'Blacksmith.getLost': ['shattered', 'actors.mobs.npcs.blacksmith.get_lost'],
-  'Blacksmith.looksBetter': ['remixed', 'Blacksmith_LooksBetter'],
-  'Blacksmith.differentItems': ['remixed', 'Blacksmith_Verify1'],
-  'Blacksmith.sameType': ['remixed', 'Blacksmith_Verify2'],
+  'Blacksmith.completed': {
+    from: ['remixed', 'Blacksmith_Completed'],
+    edits: [['tu es', 'vous voilà']],
+    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+  },
+  'Blacksmith.getLost': {
+    from: ['shattered', 'actors.mobs.npcs.blacksmith.get_lost'],
+    edits: [["Va-t'", 'Allez-vous-']],
+    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+  },
+  'Blacksmith.looksBetter': {
+    from: ['remixed', 'Blacksmith_LooksBetter'],
+    edits: [["votre %s a l'air mieux", '{item} a meilleure allure']],
+    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+  },
+  'Blacksmith.differentItems': {
+    from: ['remixed', 'Blacksmith_Verify1'],
+    edits: [
+      [
+        'ds 2 objets différents, pas le même deux fois',
+        'ez 2 objets différents, pas deux fois le même',
+      ],
+    ],
+    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+  },
+  'Blacksmith.sameType': {
+    from: ['remixed', 'Blacksmith_Verify2'],
+    edits: [['ds', 'ez']],
+    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+  },
   'Blacksmith.identify': ['remixed', 'Blacksmith_Verify3'],
   'Blacksmith.cursed': ['remixed', 'Blacksmith_Verify4'],
   'Blacksmith.junk': ['remixed', 'Blacksmith_Verify5'],
@@ -24,22 +87,74 @@ export default {
   'Ghost.defenseVerb': ['remixed', 'Ghost_Defense'],
   'Ghost.desc': ['shattered', 'actors.mobs.npcs.ghost.desc'],
   'Ghost.rose1': ['remixed', 'Ghost_Rose1'],
+  'Ghost.rose2': {
+    from: ['remixed', 'Ghost_Rose2'],
+    edits: [[' moi... Trouvez la rose', '-moi... _Trouvez la rose_']],
+    reason: '订正原译文的错误，按术语对照表统一',
+  },
   'Ghost.rose3': ['remixed', 'WndSadGhost_Rose'],
-  'Ghost.rat1': ['remixed', 'Ghost_Rat1'],
+  'Ghost.rat1': {
+    from: ['remixed', 'Ghost_Rat1'],
+    edits: [['u', 'n']],
+    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+  },
+  'Ghost.rat2': {
+    from: ['remixed', 'Ghost_Rat2'],
+    edits: [['Détruisez cette abomination', "_Tuez l'abomination_"]],
+    reason: '订正原译文的错误，按术语对照表统一',
+  },
   'Ghost.rat3': ['remixed', 'WndSadGhost_Rat'],
+  'Ghost.curse1': {
+    own: '自译，未经母语者审校',
+  },
+  'Ghost.curse2': {
+    own: '自译，未经母语者审校',
+  },
+  'Ghost.yes': {
+    own: '自译，未经母语者审校',
+  },
+  'Ghost.no': {
+    own: '自译，未经母语者审校',
+  },
   'Ghost.weapon': ['remixed', 'WndSadGhost_Wepon'],
   'Ghost.armor': ['remixed', 'WndSadGhost_Armor'],
   'Ghost.farewell': ['shattered', 'windows.wndsadghost.farewell'],
   'Imp.name': ['shattered', 'actors.mobs.npcs.imp.name'],
   'Imp.defenseVerb': ['remixed', 'Imp_Defense'],
   'Imp.desc': ['remixed', 'Imp_Desc'],
-  'Imp.monks1': { from: ['remixed', 'Imp_Monks1'], reason: '去掉仓库译文首尾的空格' },
+  'Imp.golems1': {
+    from: ['remixed', 'Imp_Golems1'],
+    edits: [
+      [
+        "Etes-vous un aventurier ? J'adooore les aventuriers ! On peut toujours compter sur eux quand on a besoin de tuer un truc ! Pas vrai ? Avec une prime à la clé bien sûr ;) Moi, j'aurai besoin qu'on me débarasse des _golems_. Vous voyez, j'aimerais commencer ma petite affaire par ici, mais ces golems sont très mauvais pour le business ! C'est dur de négocier avec des morceaux de granite errants, maudits soient-ils ! Alors, s'il vous plaît, tuez... disons _6_ d'entre eux",
+        "Êtes-vous un aventurier ? J'adore les aventuriers ! On peut toujours compter sur eux quand il faut tuer quelque chose. Pas vrai ? Contre une prime, bien sûr ;)\nDans mon cas, ce sont des _golems_ qu'il faut tuer. Voyez-vous, je compte lancer un petit commerce ici, mais ces stupides golems sont mauvais pour les affaires ! Il est très difficile de négocier avec des blocs de granit ambulants, maudits soient-ils ! Alors, s'il vous plaît, tuez... disons _6 d'entre eux_",
+      ],
+    ],
+    reason: '订正原译文的错误，按术语对照表统一',
+  },
+  'Imp.monks1': {
+    from: ['remixed', 'Imp_Monks1'],
+    reason: '去掉仓库译文首尾的空格',
+  },
   'Imp.golems2': ['remixed', 'Imp_Golems2'],
   'Imp.monks2': ['remixed', 'Imp_Monks2'],
   'Imp.cya': ['shattered', 'actors.mobs.npcs.imp.cya'],
   'Imp.hey': ['shattered', 'actors.mobs.npcs.imp.hey'],
-  'Imp.message': ['shattered', 'windows.wndimpold.message'],
-  'Imp.reward': ['shattered', 'windows.wndimpold.reward'],
+  'Imp.message': {
+    from: ['shattered', 'windows.wndimpold.message'],
+    edits: [
+      [
+        " Pour ce qui est de votre récompense, je n'ai pas d'argent sur moi, mais je possède quelque chose de bien mieux pour vous. Cette bague",
+        "\nPour ce qui est de votre récompense, je n'ai pas d'argent sur moi, mais je possède quelque chose de bien mieux pour vous. Cet anneau",
+      ],
+    ],
+    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+  },
+  'Imp.reward': {
+    from: ['shattered', 'windows.wndimpold.reward'],
+    edits: [['a bague', "'anneau"]],
+    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+  },
   'ImpShopkeeper.greetings': ['remixed', 'ImpShopkeeper_Greetings'],
   'ImpShopkeeper.name': ['shattered', 'actors.mobs.npcs.impshopkeeper.name'],
   'ImpShopkeeper.desc': ['remixed', 'ImpShopkeeper_Desc'],
@@ -48,15 +163,67 @@ export default {
   'RatKing.name': ['shattered', 'actors.mobs.npcs.ratking.name'],
   'RatKing.notSleeping': ['shattered', 'actors.mobs.npcs.ratking.not_sleeping'],
   'RatKing.nonsense': ['shattered', 'actors.mobs.npcs.ratking.what_is_it'],
-  'RatKing.desc': ['remixed', 'RatKing_Desc'],
+  'RatKing.desc': {
+    from: ['remixed', 'RatKing_Desc'],
+    edits: [['t ', 't marsupial ']],
+    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+  },
   'Shopkeeper.name': ['shattered', 'actors.mobs.npcs.shopkeeper.name'],
   'Shopkeeper.desc': ['shattered', 'actors.mobs.npcs.shopkeeper.desc'],
   'Wandmaker.name': ['shattered', 'actors.mobs.npcs.wandmaker.name'],
   'Wandmaker.defenseVerb': ['remixed', 'WandMaker_Defense'],
   'Wandmaker.desc': ['remixed', 'WandMaker_Desc'],
-  'Wandmaker.message': ['remixed', 'WndWandmaker_Message'],
-  'Wandmaker.battle': ['remixed', 'WndWandmaker_Battle'],
+  'Wandmaker.message': {
+    from: ['remixed', 'WndWandmaker_Message'],
+    edits: [[' de mes meilleurs sceptr', 'e de mes meilleures baguett']],
+    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+  },
+  'Wandmaker.battle': {
+    from: ['remixed', 'WndWandmaker_Battle'],
+    edits: [['Sceptre pour l', 'Baguette d']],
+    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+  },
+  'Wandmaker.nonBattle': {
+    own: '自译，未经母语者审校',
+  },
   'Wandmaker.farewell': ['shattered', 'windows.wndwandmaker.farewell'],
-  'Wandmaker.berry1': ['remixed', 'WandMaker_Berry1'],
-  'Wandmaker.dust1': ['remixed', 'WandMaker_Dust1'],
+  'Wandmaker.berry1': {
+    from: ['remixed', 'WandMaker_Berry1'],
+    edits: [
+      [
+        "rougebaie_. Etant un magicien, je peux me défendre contre les monstres d'ici, mais je me perds très facilement, c'est très embarrassant. Vous pourriez peut-être m'aider ? Je serai heureux de payer vos services avec l'un de mes meilleurs sceptr",
+        "de rancebaie_. Étant un magicien, je peux me défendre contre les monstres d'ici, mais je me perds très facilement, c'est très embarrassant. Vous pourriez peut-être m'aider ? Je serai heureux de payer vos services avec l'une de mes meilleures baguett",
+      ],
+    ],
+    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+  },
+  'Wandmaker.berry2': {
+    own: '自译，未经母语者审校',
+  },
+  'Wandmaker.dust1': {
+    from: ['remixed', 'WandMaker_Dust1'],
+    edits: [
+      [
+        "e mort_. Elle peut être récoltée sur les restes des squelettes, et il y en a beaucoup dans le coin. Etant un magicien, je peux me défendre contre les monstres d'ici, mais je me perds très facilement, c'est très embarrassant. Vous pourriez peut-être m'aider ? Je serai heureux de payer vos services avec l'un de mes meilleurs sceptr",
+        "'os_. Elle peut être récoltée sur les restes des squelettes, et il y en a beaucoup dans ce donjon. Étant un magicien, je peux me défendre contre les monstres d'ici, mais je me perds très facilement, c'est très embarrassant. Vous pourriez peut-être m'aider ? Je serai heureux de payer vos services avec l'une de mes meilleures baguett",
+      ],
+    ],
+    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+  },
+  'Wandmaker.dust2': {
+    from: ['remixed', 'WandMaker_Dust2'],
+    edits: [
+      [
+        "Vous avez la poussière des morts , %s ? Les piles d'ossements sont les endroits à vérifi",
+        "Avez-vous trouvé la _poussière d'os_, {hero} ? Les tas d'ossements sont les endroits les plus évidents où cherch",
+      ],
+    ],
+    reason: '订正原译文的错误，按术语对照表统一',
+  },
+  'Wandmaker.fish1': {
+    own: '自译，未经母语者审校',
+  },
+  'Wandmaker.fish2': {
+    own: '自译，未经母语者审校',
+  },
 } satisfies TranslationSources<typeof en>;

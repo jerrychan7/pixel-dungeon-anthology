@@ -11,9 +11,22 @@ export default {
   'Potion.no': ['shattered', 'items.potions.potion.no'],
   'Potion.sureDrink': ['shattered', 'items.potions.potion.sure_drink'],
   'Potion.sureThrow': ['shattered', 'items.potions.potion.sure_throw'],
-  'Potion.shatter': ['remixed', 'Potion_Shatter'],
+  'Potion.shatter': {
+    from: ['remixed', 'Potion_Shatter'],
+    edits: [
+      [
+        'du liquide %s éclabousse le sol, inoffensif',
+        'un liquide de couleur {color} éclabousse le sol, sans danger',
+      ],
+    ],
+    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+  },
   'Potion.unknownName': ['remixed', 'Potion_Name'],
-  'Potion.unknownInfo': ['remixed', 'Potion_Info'],
+  'Potion.unknownInfo': {
+    from: ['remixed', 'Potion_Info'],
+    edits: [['%s', 'de couleur {color}']],
+    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+  },
   'Potion.colors.turquoise': ['remixed', 'Potion_Colors_0'],
   'Potion.colors.crimson': ['remixed', 'Potion_Colors_1'],
   'Potion.colors.azure': ['remixed', 'Potion_Colors_2'],
@@ -34,6 +47,9 @@ export default {
   'PotionOfHealing.desc': ['remixed', 'PotionOfHealing_Info'],
   'PotionOfHealing.apply': ['remixed', 'PotionOfHealing_Apply'],
   'PotionOfInvisibility.name': ['shattered', 'items.potions.potionofinvisibility.name'],
+  'PotionOfInvisibility.desc': {
+    own: '自译，未经母语者审校',
+  },
   'PotionOfInvisibility.apply': ['shattered', 'items.potions.potionofinvisibility.invisible'],
   'PotionOfLevitation.name': ['shattered', 'items.potions.potionoflevitation.name'],
   'PotionOfLevitation.desc': ['remixed', 'PotionOfLevitation_Info'],
@@ -41,7 +57,13 @@ export default {
   'PotionOfLiquidFlame.name': ['shattered', 'items.potions.potionofliquidflame.name'],
   'PotionOfLiquidFlame.desc': ['shattered', 'items.potions.potionofliquidflame.desc'],
   'PotionOfMight.name': ['remixed', 'PotionOfMight_Name'],
-  'PotionOfMight.apply': ['remixed', 'PotionOfMight_Apply'],
+  'PotionOfMight.apply': {
+    from: ['remixed', 'PotionOfMight_Apply'],
+    edits: [
+      ['Votre corps acquiert une vigueur nouvelle', 'Une force nouvelle envahit votre corps'],
+    ],
+    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+  },
   'PotionOfMight.desc': ['remixed', 'PotionOfMight_Info'],
   'PotionOfMight.status': ['remixed', 'PotionOfMight_StaApply'],
   'PotionOfMindVision.name': ['shattered', 'items.potions.potionofmindvision.name'],
@@ -56,7 +78,13 @@ export default {
   'PotionOfPurity.noSmell': ['remixed', 'PotionOfPurity_NoSmell'],
   'PotionOfStrength.name': ['shattered', 'items.potions.potionofstrength.name'],
   'PotionOfStrength.desc': ['shattered', 'items.potions.potionofstrength.desc'],
-  'PotionOfStrength.apply': ['remixed', 'PotionOfMight_Apply'],
+  'PotionOfStrength.apply': {
+    from: ['remixed', 'PotionOfMight_Apply'],
+    edits: [
+      ['Votre corps acquiert une vigueur nouvelle', 'Une force nouvelle envahit votre corps'],
+    ],
+    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+  },
   'PotionOfStrength.status': ['remixed', 'PotionOfStrength_StaApply'],
   'PotionOfToxicGas.name': ['shattered', 'items.potions.potionoftoxicgas.name'],
   'PotionOfToxicGas.desc': ['shattered', 'items.potions.potionoftoxicgas.desc'],

@@ -5,11 +5,31 @@ import type { en } from './en';
 
 // 第三项是取用时去掉的后缀。own 是没照抄的原因。
 export default {
-  'GoldenKey.name': ['shattered', 'items.keys.goldenkey.name'],
+  'GoldenKey.name': {
+    from: ['shattered', 'items.keys.goldenkey.name'],
+    edits: [['ef', 'é']],
+    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+  },
   'GoldenKey.info': ['remixed', 'GoldenKey_Info'],
-  'IronKey.fromDepth': ['remixed', 'IronKey_FromDepth'],
-  'IronKey.name': ['shattered', 'items.keys.ironkey.name'],
-  'IronKey.info': ['shattered', 'items.keys.ironkey.desc'],
-  'SkeletonKey.name': ['shattered', 'items.artifacts.skeletonkey.name'],
+  'IronKey.fromDepth': {
+    from: ['remixed', 'IronKey_FromDepth'],
+    edits: [['de fer du %d', 'en fer du {depth}']],
+    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+  },
+  'IronKey.name': {
+    from: ['shattered', 'items.keys.ironkey.name'],
+    edits: [['ef', 'é']],
+    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+  },
+  'IronKey.info': {
+    from: ['shattered', 'items.keys.ironkey.desc'],
+    edits: [['ef', 'é']],
+    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+  },
+  'SkeletonKey.name': {
+    from: ['shattered', 'items.artifacts.skeletonkey.name'],
+    edits: [['ef', 'é']],
+    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+  },
   'SkeletonKey.info': ['remixed', 'SkeletonKey_Info'],
 } satisfies TranslationSources<typeof en>;

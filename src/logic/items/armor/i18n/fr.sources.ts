@@ -5,22 +5,67 @@ import type { en } from './en';
 
 // 第三项是取用时去掉的后缀。own 是没照抄的原因。
 export default {
-  'Armor.equipCursed': ['remixed', 'Armor_EquipCursed'],
-  'Armor.identify': ['remixed', 'Armor_Identify'],
+  'Armor.equipCursed': {
+    from: ['remixed', 'Armor_EquipCursed'],
+    edits: [['Votre %s', '{item}']],
+    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+  },
+  'Armor.identify': {
+    from: ['remixed', 'Armor_Identify'],
+    edits: [
+      [
+        "vous êtes assez familiarisé avec votre %1$s pour l'identifier. C'est %2$s",
+        "connaissez maintenant assez bien cette armure ({item}) pour l'identifier : {result}",
+      ],
+    ],
+    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+  },
+  'Armor.broken': {
+    own: '自译，未经母语者审校',
+  },
   'Armor.incompatible': ['shattered', 'items.armor.armor.incompatible'],
   'Armor.enchanted': ['remixed', 'MeleeWeapon_Info5'],
   'Armor.absorb': {
     from: ['remixed', 'Armor_Info1'],
     edits: [
-      ['"', ''],
-      ['"', ''],
+      [
+        'Cette %1$s procure jusqu\'à "%2$d" points d\'absorption de dégâts par attaque.',
+        "\n\nAbsorption de dégâts de {name} : jusqu'à {absorb} points par attaque. ",
+      ],
     ],
-    reason: '把 Armor_Info1 几段拼成整句',
+    reason: '把 Armor_Info1 几段拼成整句；按术语对照表、统一称呼、填入名字用原形，订正原译文',
   },
-  'Armor.encumberedWorn': { from: ['remixed', 'Armor_Info2'], reason: '只差引号和空白' },
-  'Armor.encumberedUnworn': { from: ['remixed', 'Armor_Info3'], reason: '只差引号和空白' },
-  'Armor.typical': { from: ['remixed', 'Armor_Info4'], reason: '把 Armor_Info4 几段拼成整句' },
-  'Armor.tooHeavy': { from: ['remixed', 'Armor_Info5'], reason: '把 Armor_Info5 几段拼成整句' },
+  'Armor.encumberedWorn': {
+    from: ['remixed', 'Armor_Info2'],
+    reason: '只差引号和空白',
+  },
+  'Armor.encumberedUnworn': {
+    from: ['remixed', 'Armor_Info3'],
+    reason: '只差引号和空白',
+  },
+  'Armor.typical': {
+    from: ['remixed', 'Armor_Info4'],
+    edits: [
+      [
+        "Une %1$s typique procure jusqu'à %2$d points d'absorption de dégâts par attaque et requiert %3$d points de force.",
+        "\n\nValeurs typiques ({name}) : absorbe jusqu'à {absorb} points de dégâts par attaque et requiert {str} points de force. ",
+      ],
+    ],
+    reason: '把 Armor_Info4 几段拼成整句；按术语对照表、统一称呼、填入名字用原形，订正原译文',
+  },
+  'Armor.tooHeavy': {
+    from: ['remixed', 'Armor_Info5'],
+    reason: '把 Armor_Info5 几段拼成整句',
+  },
+  'Armor.wearing': {
+    own: '自译，未经母语者审校',
+  },
+  'Armor.wearingCursed': {
+    own: '自译，未经母语者审校',
+  },
+  'Armor.lurking': {
+    own: '自译，未经母语者审校',
+  },
   'ClassArmor.lowHealth': ['remixed', 'ClassArmor_LowHealt'],
   'ClassArmor.notEquipped': ['shattered', 'items.armor.classarmor.not_equipped'],
   'ClassArmor.info': ['remixed', 'ClassArmor_Desc'],
@@ -31,9 +76,23 @@ export default {
   'HuntressArmor.name': ['remixed', 'HuntressArmor_Name'],
   'HuntressArmor.info': ['remixed', 'HuntressArmor_Desc'],
   'LeatherArmor.name': ['shattered', 'items.armor.leatherarmor.name'],
-  'LeatherArmor.info': ['shattered', 'items.armor.leatherarmor.desc'],
+  'LeatherArmor.info': {
+    from: ['shattered', 'items.armor.leatherarmor.desc'],
+    edits: [['tunique', 'armure en lin']],
+    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+  },
   'MageArmor.notMage': ['remixed', 'MageArmor_NotMage'],
   'MageArmor.name': ['remixed', 'MageArmor_Name'],
+  'MageArmor.info': {
+    from: ['remixed', 'MageArmor_Desc'],
+    edits: [
+      [
+        'En portant cette magnifique robe, un mage peut lancer un sort de lave en fusion : tous les ennemis dans le champ de vision prendront feu et seront incapables de',
+        'Vêtu de cette somptueuse robe, un mage peut lancer un sort de lave en fusion : tous les ennemis dans son champ de vision prennent feu et ne peuvent plus',
+      ],
+    ],
+    reason: '订正原译文的错误，按术语对照表统一',
+  },
   'MailArmor.name': ['shattered', 'items.armor.mailarmor.name'],
   'MailArmor.info': ['shattered', 'items.armor.mailarmor.desc'],
   'PlateArmor.name': ['shattered', 'items.armor.platearmor.name'],
@@ -48,6 +107,16 @@ export default {
     from: ['remixed', 'RogueArmor_Prompt'],
     reason: '更高次序仓库里同一句英文用在别的东西上，不套用',
   },
+  'RogueArmor.info': {
+    from: ['remixed', 'RogueArmor_Desc'],
+    edits: [
+      [
+        'En étant vêtu de ce sombre attirail, un voleur peut effectuer un mouvement appelé "La bombe de fumée" ( même si aucun explosif n\'est utilisé): il aveugle les ennemis qui peuvent le voir et saute sur l',
+        'Vêtu de ce sombre costume, un voleur peut exécuter un tour appelé « bombe de fumée » (sans véritables explosifs) : il aveugle les ennemis qui pouvaient le voir et bondit d',
+      ],
+    ],
+    reason: '订正原译文的错误，按术语对照表统一',
+  },
   'ScaleArmor.name': ['shattered', 'items.armor.scalearmor.name'],
   'ScaleArmor.info': ['shattered', 'items.armor.scalearmor.desc'],
   'WarriorArmor.notWarrior': ['remixed', 'WarriorArmor_NotWarrior'],
@@ -55,5 +124,15 @@ export default {
   'WarriorArmor.prompt': {
     from: ['remixed', 'WarriorArmor_Prompt'],
     reason: '更高次序仓库里同一句英文用在别的东西上，不套用',
+  },
+  'WarriorArmor.info': {
+    from: ['remixed', 'WarriorArmor_Desc'],
+    edits: [
+      [
+        'Même si elle semble lourde, cette armure permet à un guerrier de faire un bond héroïque vers un endroit ciblé, écrasant et sonnant tous les ennemis alentour',
+        "Bien qu'elle semble lourde, cette armure permet à un guerrier d'effectuer un bond héroïque vers un endroit visé et de s'y abattre en étourdissant tous les ennemis voisins",
+      ],
+    ],
+    reason: '订正原译文的错误，按术语对照表统一',
   },
 } satisfies TranslationSources<typeof en>;

@@ -5,17 +5,47 @@ import type { en } from './en';
 import type { Translation } from '@shared/i18n';
 
 export default {
+  Language: {
+    label: 'Langue',
+    saveFailed: "La sauvegarde a échoué, la langue n'a donc pas été changée.",
+  },
+  WndItem: {
+    durability: 'Durabilité',
+  },
+  WndHero: {
+    catalogus: 'Catalogue',
+    hero: 'Héros',
+    stats: 'État',
+    buffs: 'Améliorations',
+    journal: 'Journal',
+    strength: 'Force',
+    health: 'Santé',
+    experience: 'Expérience',
+    goldCollected: 'Or Collecté',
+    maximumDepth: 'Profondeur Max',
+  },
+  WndCatalogus: {
+    title: 'Catalogue',
+    potions: 'Potions',
+    scrolls: 'Parchemins',
+  },
   BadgesList: {
     title: 'Badges',
   },
   WndBag: {
+    bags: 'Sacs',
     backpack: 'sac à dos',
+    noWeapon: "pas d'arme",
+    noArmor: "pas d'armure",
+    noRing: "pas d'anneau",
   },
   WndBlacksmith: {
     name: 'forgeron troll',
     prompt:
       "Ok, un marché est un marché, voilà c'que je peux faire : je peux te reforger 2 objets et t'en faire un de meilleure qualité.",
     select: 'Choisissez un objet à reforger',
+    firstItem: '1er objet',
+    secondItem: '2e objet',
     reforge: 'Reforger',
   },
   WndChallenges: {
@@ -28,6 +58,7 @@ export default {
     title: 'ERREUR',
   },
   WndGame: {
+    menuLabel: 'Menu',
     settings: 'Réglages',
     challenges: 'Défis',
     start: 'Commencer une Partie',
@@ -35,16 +66,14 @@ export default {
     mainMenu: 'Menu Principal',
     return: 'Reprendre la partie',
   },
-  WndHero: {
-    stats: 'État',
-    buffs: 'Améliorations',
-    strength: 'Force',
-    health: 'Santé',
-    experience: 'Expérience',
-    goldCollected: 'Or Collecté',
-    maximumDepth: 'Profondeur Max',
+  WndJournal: {
+    title: 'Journal',
+  },
+  WndStory: {
+    label: 'Histoire',
   },
   WndRanking: {
+    label: 'Classement',
     stats: 'État',
     items: 'Objets',
     badges: 'Badges',
@@ -63,7 +92,9 @@ export default {
   },
   WndSettings: {
     label: 'Réglages',
+    zoomOut: 'Dézoomer',
     defaultZoom: 'Zoom par défaut',
+    zoomIn: 'Zoomer',
     scaleUp: "Intensifier l'UI",
     immersive: 'Mode immersif',
     brightness: 'Luminosité',

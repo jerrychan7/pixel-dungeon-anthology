@@ -5,12 +5,63 @@ import type { en } from './en';
 
 // 第三项是取用时去掉的后缀。own 是没照抄的原因。
 export default {
-  'Ring.identify': ['remixed', 'Ring_Identify'],
+  'Ring.identify': {
+    from: ['remixed', 'Ring_Identify'],
+    edits: [
+      [
+        'bist nun vertraut genug mit deinem %1$s, um ihn zu identifizieren. Es ist ein %2$s',
+        'kennst diesen Ring ({item}) nun gut genug, um ihn zu identifizieren: {result}',
+      ],
+    ],
+    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+  },
+  'Ring.unequipTitle': {
+    own: '自译，未经母语者审校',
+  },
+  'Ring.unequipMessage': {
+    own: '自译，未经母语者审校',
+  },
   'Ring.known': ['shattered', 'items.rings.ring.known'],
-  'Ring.tightens': ['remixed', 'Ring_Info2'],
+  'Ring.tightens': {
+    from: ['remixed', 'Ring_Info2'],
+    edits: [
+      [
+        'Dein %s schneidet sich schmerzhaft ins Fleisch deines Fingers',
+        '{item} schneidet dir schmerzhaft in den Finger',
+      ],
+    ],
+    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+  },
+  'Ring.broken': {
+    own: '自译，未经母语者审校',
+  },
   'Ring.unknownName': ['remixed', 'Ring_Name'],
-  'Ring.unknownInfo': ['remixed', 'Ring_Info'],
-  'Ring.lurking': ['remixed', 'Ring_Info4'],
+  'Ring.unknownInfo': {
+    from: ['remixed', 'Ring_Info'],
+    edits: [
+      [
+        '%s Juwel verziert, der im Dunkeln glitzert. Was wird passieren',
+        'Juwel ({gem}) verziert, das im Dunkeln glitzert. Was wird passieren,',
+      ],
+    ],
+    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+  },
+  'Ring.onFinger': {
+    own: '自译，未经母语者审校',
+  },
+  'Ring.onFingerCursed': {
+    own: '自译，未经母语者审校',
+  },
+  'Ring.lurking': {
+    from: ['remixed', 'Ring_Info4'],
+    edits: [
+      [
+        '%1$s Man spürt einen bösartigen Zauber, der in diesem %2$s lauert',
+        '{desc}\n\nDu spürst einen bösartigen Zauber, der in diesem Ring lauert: {name}',
+      ],
+    ],
+    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+  },
   'Ring.gems.diamond': ['remixed', 'Ring_Gems_0'],
   'Ring.gems.opal': ['remixed', 'Ring_Gems_1'],
   'Ring.gems.garnet': ['remixed', 'Ring_Gems_2'],
@@ -26,25 +77,58 @@ export default {
   'RingOfAccuracy.name': ['shattered', 'items.rings.ringofaccuracy.name'],
   'RingOfAccuracy.info': ['remixed', 'RingOfAccuracy_Info'],
   'RingOfDetection.name': ['remixed', 'RingOfDetection_Name'],
-  'RingOfDetection.info': ['remixed', 'RingOfDetection_Info'],
+  'RingOfDetection.info': {
+    from: ['remixed', 'RingOfDetection_Info'],
+    edits: [['Sie aktiv nach ihnen suchen', 'du aktiv nach ihnen suchst']],
+    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+  },
   'RingOfElements.name': ['shattered', 'items.rings.ringofelements.name'],
   'RingOfElements.info': ['remixed', 'RingOfElements_Info'],
   'RingOfEvasion.name': ['shattered', 'items.rings.ringofevasion.name'],
   'RingOfEvasion.info': ['remixed', 'RingOfEvasion_Info'],
   'RingOfHaggler.name': ['remixed', 'RingOfHaggler_Name'],
-  'RingOfHaggler.info': ['remixed', 'RingOfHaggler_Info'],
+  'RingOfHaggler.info': {
+    from: ['remixed', 'RingOfHaggler_Info'],
+    edits: [['Ladenbesitzern und Verkäufern', 'jedem Händler']],
+    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+  },
   'RingOfHaste.name': ['shattered', 'items.rings.ringofhaste.name'],
   'RingOfHaste.info': ['remixed', 'RingOfHaste_Info'],
   'RingOfHerbalism.name': ['remixed', 'RingOfHerbalism_Name'],
   'RingOfHerbalism.info': ['remixed', 'RingOfHerbalism_Info'],
   'RingOfMending.name': ['remixed', 'RingOfMending_Name'],
-  'RingOfMending.info': ['remixed', 'RingOfMending_Info'],
+  'RingOfMending.info': {
+    from: ['remixed', 'RingOfMending_Info'],
+    edits: [['n Regenerationskräfte', ' Regeneration deiner Gesundheit']],
+    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+  },
   'RingOfPower.name': ['remixed', 'RingOfPower_Name'],
-  'RingOfPower.info': ['remixed', 'RingOfPower_Info'],
+  'RingOfPower.info': {
+    from: ['remixed', 'RingOfPower_Info'],
+    edits: [
+      [
+        'erden durch das vom Ring ausgehende Energiefeld verstärkt. Verschlechterte Ringe der Kraft schwächen',
+        'ird durch das vom Ring ausgehende Energiefeld verstärkt. Ein verschlechterter Ring der Kraft schwächt',
+      ],
+    ],
+    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+  },
   'RingOfSatiety.name': ['remixed', 'RingOfSatiety_Name'],
-  'RingOfSatiety.info': ['remixed', 'RingOfSatiety_Info'],
+  'RingOfSatiety.info': {
+    from: ['remixed', 'RingOfSatiety_Info'],
+    edits: [['iesem Ri', 'em Ring der Sättigu']],
+    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+  },
   'RingOfShadows.name': ['remixed', 'RingOfShadows_Name'],
-  'RingOfShadows.info': ['remixed', 'RingOfShadows_Info'],
-  'RingOfThorns.name': ['remixed', 'RingOfThorns_Name'],
+  'RingOfShadows.info': {
+    from: ['remixed', 'RingOfShadows_Info'],
+    edits: [['iesen Ring', 'en Ring der Schatten']],
+    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+  },
+  'RingOfThorns.name': {
+    from: ['remixed', 'RingOfThorns_Name'],
+    edits: [['d', 'g']],
+    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+  },
   'RingOfThorns.info': ['remixed', 'RingOfThorns_Info'],
 } satisfies TranslationSources<typeof en>;

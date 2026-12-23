@@ -7,17 +7,23 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   Armor: {
-    equipCursed: 'Deine {item} schnürt dich schmerzhaft ein.',
-    identify:
-      'Du bist nun vertraut genug mit deiner {item} um sie zu identifizieren. Es ist eine {result}.',
+    equipCursed: '{item} schnürt dich schmerzhaft ein.',
+    identify: 'Du kennst diese Rüstung ({item}) nun gut genug, um sie zu identifizieren: {result}.',
+    broken: '{item} (kaputt) :{str}',
     incompatible:
       'Die Interaktion mit verschiedenen Arten von Magie hat die Glyphe von dieser Rüstung entfernt!',
+    enchanted: 'Sie ist verzaubert.',
+    absorb: '\n\nSchadensabsorption von {name}: bis zu {absorb} Punkte pro Angriff. ',
     encumberedWorn:
       '\n\nDeine Stärke ist zu gering. Deine Bewegungsgeschwindigkeit und deine Verteidigungsfähigkeit sind verringert, solange du diese Rüstung trägst. ',
     encumberedUnworn:
       '\n\nDa deine Stärke zu gering ist, wird das Tragen dieser Rüstung deine Bewegungsgeschwindigkeit und deine Verteidigungsfähigkeit verringern. ',
+    typical:
+      '\n\nTypisch für {name}: Schadensabsorption bis zu {absorb} Punkte pro Angriff, benötigte Stärke {str}. ',
     tooHeavy: 'Diese Rüstung ist wahrscheinlich zu schwer für dich. ',
-    lurking: '\n\nDu spürst, dass eine bösartige Magie in dieser {name} lauert.',
+    wearing: '\n\nAngelegt: {name}.',
+    wearingCursed: '\n\nAngelegt: {name}. Die Rüstung ist verflucht, du kannst sie nicht ablegen.',
+    lurking: '\n\nDu spürst einen bösartigen Zauber, der in dieser Rüstung lauert: {name}.',
   },
   ClassArmor: {
     lowHealth: 'Deine Lebensenergie ist zu niedrig.',
@@ -32,7 +38,7 @@ export default {
     noEnemies: 'Keine Gegner in Sicht.',
     notHuntress: 'Diese Rüstung kann nur von Jägerinnen benutzt werden!',
     name: 'Seidenhülle der Jägerin',
-    info: 'Eine Jägerin in solch einem Umhang kann einen Fächer aus geisterhaften Klingen erschaffen. Jede dieser Klingen wird einen einzelnen Gegner im Sichtfeld anvisieren und Schaden an ihm verursachen. Dieser Schaden hängt von ihrer momentan ausgerüsteten Nahkampfwaffe ab.',
+    info: 'Eine Jägerin in solch einem Umhang kann einen Fächer aus geisterhaften Klingen erschaffen. Jede dieser Klingen wird einen einzelnen Gegner im Sichtfeld anvisieren und Schaden an ihm verursachen. Dieser Schaden hängt von der Nahkampfwaffe ab, die sie gerade ausrüstet.',
   },
   LeatherArmor: {
     name: 'Lederharnisch',
@@ -41,6 +47,7 @@ export default {
   MageArmor: {
     notMage: 'Nur Magier können diese Rüstung nutzen.',
     name: 'Magierrobe',
+    info: 'In dieser prächtigen Robe kann ein Magier den Zauber der geschmolzenen Erde wirken: Alle Gegner in seinem Sichtfeld werden in Brand gesetzt und zugleich bewegungsunfähig.',
   },
   MailArmor: {
     name: 'Kettenhemd',
@@ -55,6 +62,7 @@ export default {
     notRogue: 'Nur Schurken können diese Rüstung nutzen!',
     name: 'Schurkentracht',
     prompt: 'Wähle den Ort, zu dem du springen willst.',
+    info: 'In dieser dunklen Tracht kann ein Schurke einen Trick namens „Rauchbombe“ vorführen (auch wenn kein echter Sprengstoff verwendet wird): Er blendet die Gegner, die ihn sehen können, und springt zur Seite.',
   },
   ScaleArmor: {
     name: 'Schuppenrüstung',
@@ -64,5 +72,6 @@ export default {
     notWarrior: 'Nur Krieger können diese Rüstung nutzen.',
     name: 'Kriegerrüstung',
     prompt: 'Wähle die Richtung für deinen Sprung.',
+    info: 'Diese Rüstung wirkt schwer, erlaubt einem Krieger aber einen Heldensprung zu einem anvisierten Ort, wobei er beim Aufschlag alle angrenzenden Gegner betäubt.',
   },
 } satisfies Translation<typeof en, 'de'>;

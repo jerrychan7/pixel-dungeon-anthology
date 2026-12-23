@@ -20,18 +20,25 @@ export default {
   },
   ScrollOfChallenge: {
     name: 'Schriftrolle der Herausforderung',
-    roar: 'Die Schriftrolle gibt einen herausfordernden Schlachtruf von sich dessen Echo die Umgebung füllt.',
+    roar: 'Die Schriftrolle gibt einen herausfordernden Schlachtruf von sich, dessen Echo den ganzen Dungeon erfüllt.',
     info: 'Wenn die Schriftrolle laut gelesen wird es einen Schlachtruf von sich geben der alle Monster in der Umgebung alarmiert und auf Deine Position aufmerksam macht.',
+  },
+  ScrollOfEnchantment: {
+    glows: '{item} leuchtet im Dunkeln',
+    name: 'Schriftrolle der Verzauberung',
+    title: 'Wähle einen verzauberbaren Gegenstand',
+    info: 'Diese Schriftrolle kann eine Waffe oder Rüstung mit einer zufälligen Verzauberung versehen und ihr so eine besondere Kraft verleihen.',
   },
   ScrollOfIdentify: {
     name: 'Schriftrolle der Identifizierung',
     title: 'Wähle einen Gegenstand zum identifizieren',
-    itIs: 'Es ist ein(e) {item}',
+    itIs: 'Identifiziert: {item}',
     info: 'Enthüllt permanent jedes Geheimnis eines einzelnen Gegenstandes.',
   },
   ScrollOfLullaby: {
     name: 'Schriftrolle des Wiegenliedes',
     melody: 'Die Schriftrolle bringt eine beruhigende Melodie hervor.',
+    one: 'Die Schriftrolle bringt eine beruhigende Melodie hervor: {name} schläft ein!',
     many: 'Die Schriftrolle bringt eine beruhigende Melodie hervor und die Monster schlafen ein!',
     info: 'Eine einschläfernde Melodie wird alle Kreaturen in deinem Sichtfeld in einen tiefen Schlaf versetzen, was dir die Chance gibt zu fliehen, oder einen Überraschungsangriff zu machen.',
   },
@@ -51,10 +58,11 @@ export default {
   ScrollOfRecharging: {
     name: 'Schriftrolle der Aufladung',
     nothing: 'Eine Welle aus Energie verläuft durch deinen Rucksack, aber nichts passiert.',
-    info: 'Die rohe Magische Energie, die in diesem Pergament gebunden ist, wird, wenn sie freigelassen wird, alle Stäbe des Leser wieder Aufladen.',
+    info: 'Die rohe magische Energie, die in diesem Pergament gebunden ist, wird, wenn sie freigelassen wird, alle Zauberstäbe des Lesers wieder aufladen.',
     charged: {
-      one: 'Eine Welle aus Energie verläuft durch deinen Rucksack und lädt deinen Stab auf.',
-      other: 'Eine Welle aus Energie verläuft durch deinen Rucksack und lädt deine Stäbe auf.',
+      one: 'Eine Welle aus Energie verläuft durch deinen Rucksack und lädt deinen Zauberstab auf.',
+      other:
+        'Eine Welle aus Energie verläuft durch deinen Rucksack und lädt deine Zauberstäbe auf.',
     },
   },
   ScrollOfRemoveCurse: {
@@ -65,24 +73,26 @@ export default {
   },
   ScrollOfTeleportation: {
     teleported: 'Du wurdest augenblicklich an einen anderen Ort auf dieser Ebene teleportiert.',
-    noTeleport: 'Die starke magische Aura dieses Ortes hindert dich daran, dich zu Teleportieren.',
+    noTeleport: 'Die starke magische Aura dieses Ortes hindert dich daran, dich zu teleportieren.',
     name: 'Schriftrolle der Teleportation',
-    info: 'Der Spruch auf diesem Pergament wird den Leser sofort an eine zufällige Position des momentanen Levels Teleportieren. Das kann genutzt werden um in einer gefährlichen Situation zu entkommen, kann aber den unglücklichen Leser an einen viel gefährlicheren Ort bringen.',
+    info: 'Der Spruch auf diesem Pergament wird den Leser sofort an eine zufällige Position der aktuellen Ebene dieses Dungeons teleportieren. Das kann genutzt werden um in einer gefährlichen Situation zu entkommen, kann aber den unglücklichen Leser an einen viel gefährlicheren Ort bringen.',
   },
   ScrollOfTerror: {
     name: 'Schriftrolle des Terrors',
-    flash: 'Die Schriftrolle strahlt einen helles, rotes Licht aus.',
-    one: 'Die Schriftrolle strahlt einen helles, rotes Licht aus und {name} flieht!',
-    many: 'Die Schriftrolle strahlt einen helles, rotes Licht aus und die Monster fliehen!',
+    flash: 'Die Schriftrolle strahlt ein helles, rotes Licht aus.',
+    one: 'Die Schriftrolle strahlt ein helles, rotes Licht aus: {name} flieht!',
+    many: 'Die Schriftrolle strahlt ein helles, rotes Licht aus und die Monster fliehen!',
     info: 'Ein roter Blitz wird alle Kreaturen in deinem Sichtfeld mit Angst überfluten und sie werden daraufhin versuchen zu Fliehen. Greifst du einen fliehenden Gegner an, wird der Effekt aufgehoben.',
   },
   ScrollOfUpgrade: {
-    looksBetter: 'Dein/e {item} sieht nun besser aus',
+    looksBetter: '{item} sieht nun besser aus',
     name: 'Schriftrolle der Verbesserung',
     title: 'Wähle einen Gegenstand zum verbessern',
-    info: 'Dieser Zettel wird einen einzelnen Gegenstand verbessern und erhöht dessen Qualität. Ein Stab wird stärker und kann öfters genutzt werden, eine Waffe wird mehr Schaden machen und trifft häufiger, eine Rüstung wird mehr Treffer abhalten oder der Effekt eines Ringes wird verstärkt werden. Waffen und Rüstungen brauchen weniger Kraft um getragen zu werden und eventuelle Flüche werden gleich mit entfernt.',
+    info: 'Diese Schriftrolle wird einen einzelnen Gegenstand verbessern und dessen Qualität erhöhen. Ein Stab wird stärker und kann öfters genutzt werden, eine Waffe wird mehr Schaden machen und trifft häufiger, eine Rüstung wird mehr Treffer abhalten oder der Effekt eines Ringes wird verstärkt werden. Waffen und Rüstungen brauchen weniger Kraft um getragen zu werden und jeder Fluch wird gleich mit entfernt.',
   },
   ScrollOfWipeOut: {
     blinded: 'Du kannst keine Schriftrolle lesen, wenn du geblendet bist.',
+    name: 'Schriftrolle der Auslöschung',
+    info: 'Lies diese Schriftrolle, um den Zorn der Geister des Dungeons zu entfesseln, der alles auf der aktuellen Ebene tötet. Nun ja, fast alles. Manche mächtigeren Wesen bleiben vielleicht verschont.',
   },
 } satisfies Translation<typeof en, 'de'>;

@@ -31,7 +31,11 @@ export default {
   'PotionOfFrost.name': ['shattered', 'items.potions.potionoffrost.name'],
   'PotionOfFrost.desc': ['remixed', 'PotionOfFrost_Info'],
   'PotionOfHealing.name': ['shattered', 'items.potions.potionofhealing.name'],
-  'PotionOfHealing.desc': ['remixed', 'PotionOfHealing_Info'],
+  'PotionOfHealing.desc': {
+    from: ['remixed', 'PotionOfHealing_Info'],
+    edits: [['ich zur Gänze hei', 'eine Gesundheit vollständig wiederherstel']],
+    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+  },
   'PotionOfHealing.apply': ['remixed', 'PotionOfHealing_Apply'],
   'PotionOfInvisibility.name': ['shattered', 'items.potions.potionofinvisibility.name'],
   'PotionOfInvisibility.desc': ['remixed', 'PotionOfInvisibility_Info'],

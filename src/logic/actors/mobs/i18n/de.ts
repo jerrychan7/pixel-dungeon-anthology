@@ -8,21 +8,23 @@ export default {
   Mob: {
     died: 'Du hörst wie etwas in der Ferne stirbt',
     description: 'Richtige Beschreibung folgt!',
+    yell: '{name}: „{line}“ ',
+    exp: '{exp} EP',
   },
   Sleeping: {
-    status: 'Dieser {name} schläft',
+    status: '{name}: schläft',
   },
   Wandering: {
-    status: 'Dieser {name} läuft herum',
+    status: '{name}: läuft herum',
   },
   Hunting: {
-    status: 'Dieser {name} jagd',
+    status: '{name}: jagt',
   },
   Fleeing: {
-    status: 'Dieser {name} flüchtet',
+    status: '{name}: flüchtet',
   },
   Passive: {
-    status: 'Dieser {name} wartet ab',
+    status: '{name}: wartet ab',
   },
   Acidic: {
     name: 'ätzender Skorpion',
@@ -41,7 +43,7 @@ export default {
   Brute: {
     name: 'Gnoll-Grobian',
     desc: 'Schläger sind die größten, stärksten und zähesten unter den Gnollen. Wenn sie ernsthaft verletzt sind, fallen sie in einen Berserkerzustand und fügen ihren Feinden sogar noch mehr Schaden zu.',
-    enraged: 'Der {name} bekommt einen Wutanfall!',
+    enraged: '{name} bekommt einen Wutanfall!',
     enragedStatus: 'rasend',
   },
   Crab: {
@@ -49,20 +51,26 @@ export default {
     defenseVerb: 'pariert',
     desc: 'Diese riesigen Krabben stehen in den Abwasserkanälen an der Spitze der Nahrungskette. Sie sind extrem schnell und ihr dicker Panzer kann selbst schwere Schläge aushalten.',
   },
+  CursePersonification: {
+    name: 'Verkörperung des Fluchs',
+    desc: 'Dieses Wesen ähnelt dem traurigen Geist, doch Dunkelheit umwirbelt es. Sein Gesicht trägt einen Ausdruck der Verzweiflung.',
+  },
   DM300: {
     name: 'DM-300',
     desc: 'Diese Maschine wurde vor vielen Jahrhunderten von den Zwergen erschaffen. Die Zwerge begannen damit, ihre Maschinen durch Golems, Elementare und sogar Dämonen zu ersetzen. Dies führte möglicherweise zum Niedergang ihrer Zivilisation. Die DM-300 und andere Maschinen wurden üblicherweise für Bau- und Minenarbeiten genutzt, manchmal auch zur Stadtverteidigung.',
+    otherName: 'DM-350',
     repairs: 'Der DM-300 repariert sich selbst!',
     missionFailed: 'Mission gescheitert. Herunterfahren eingeleitet.',
+    unauthorised: 'Unbefugtes Personal entdeckt.',
   },
   Elemental: {
     name: 'Feuerelementar',
-    desc: 'Umherziehende Feuergeister sind ein Nebenprodukt von mächtigeren Beschwörungen. Ihre chaotische Natur macht es selbst den mächtigsten Dämonologen nahezu unmöglich, sie zu kontrollieren.',
+    desc: 'Umherziehende Feuerelementare sind ein Nebenprodukt von mächtigeren Beschwörungen. Ihre chaotische Natur macht es selbst den mächtigsten Dämonologen nahezu unmöglich, sie zu kontrollieren.',
   },
   Eye: {
     name: 'Übles Auge',
     desc: 'Ein anderer Name dieses Dämons ist "Kugel des Hasses". Wenn er einen Feind erblickt, benutzt er seinen Todesblick ohne Rücksicht auf Verbündete in der Nähe und verwundet diese dabei oft.',
-    deathgaze: 'Der Todesblick des {name} hat dich getötet...',
+    deathgaze: '{name}: Der Todesblick hat dich getötet...',
   },
   FetidRat: {
     name: 'verfaulende Ratte',
@@ -71,7 +79,7 @@ export default {
   },
   Gnoll: {
     name: 'Gnoll-Späher',
-    desc: 'Gnolle sind Hyänen-ähnliche Humanoide. Sie hausen in der Kanalisation dieses Dungeons und wagen sich manchmal hinauf an die Oberfläche, um diese zu überfallen. Gnoll-Späher sind normale Mitglieder ihres Stammes,; Sie sind nicht so stark wie Rohlinge und nicht so intelligent wie Schamanen.',
+    desc: 'Gnolle sind Hyänen-ähnliche Humanoide. Sie hausen in der Kanalisation dieses Dungeons und wagen sich manchmal hinauf an die Oberfläche, um diese zu überfallen. Gnoll-Späher sind normale Mitglieder ihres Stammes, sie sind nicht so stark wie Rohlinge und nicht so intelligent wie Schamanen.',
   },
   Golem: {
     name: 'Golem',
@@ -80,15 +88,20 @@ export default {
   },
   Goo: {
     name: 'Schleim',
+    desc: 'Über den Schleim ist wenig bekannt. Gut möglich, dass er nicht einmal ein Lebewesen ist, sondern eher eine Anhäufung von Stoffen aus der Kanalisation, die Ansätze eines freien Willens entwickelt hat.',
+    spawnName: 'Schleimbrut',
     pumping: 'Der Schleim bläht sich auf!',
     glurp: 'glupp.... glupp...',
+    glurpGlurp: 'GLUCK-GLUCK!',
   },
   King: {
     name: 'Zwergenkönig',
     defenseVerb: 'pariert',
-    cannotKill: 'Ihr könnt mich nicht töten, {hero}... ich bin... unsterblich...',
+    desc: 'Der letzte König der Zwerge war für sein tiefes Verständnis der Vorgänge von Leben und Tod bekannt. Er überredete Mitglieder seines Hofes zu einem Ritual, das ihnen ewige Jugend verleihen sollte. Am Ende war er der Einzige, der sie bekam – und eine Armee von Untoten als Zugabe.',
+    otherName: 'untoter Zwergenkönig',
+    cannotKill: 'Du kannst mich nicht töten, {hero}... ich bin... unsterblich...',
     arise: 'Erhebt euch, Sklaven!',
-    howDare: 'Wie könnt Ihr es wagen!',
+    howDare: 'Wie kannst du es wagen!',
   },
   Undead: {
     name: 'Untoter Zwerg',
@@ -97,12 +110,13 @@ export default {
   },
   Mimic: {
     name: 'Mimik',
+    desc: 'Mimiks sind magische Wesen, die jede beliebige Gestalt annehmen können. In Verliesen wählen sie fast immer die Gestalt einer Schatztruhe, weil sie wissen, wie man Abenteurer anlockt.',
   },
   Monk: {
     name: 'Zwergenmönch',
     defenseVerb: 'pariert',
     desc: 'Diese Mönche sind Fanatiker, die sich dem Schutz der Geheimnisse ihrer Stadt vor allen Fremden verschrieben haben. Sie benutzen keine Rüstung oder Waffen und verlassen sich ausschließlich auf die Kunst des unbewaffneten Kampfes.',
-    disarm: 'Der {name} hat dein {weapon} aus deinen Händen geschmettert!',
+    disarm: '{name} hat dich entwaffnet. Aus deiner Hand geschlagen: {weapon}!',
   },
   Piranha: {
     name: 'Riesenpiranha',
@@ -121,8 +135,8 @@ export default {
   },
   Shaman: {
     name: 'Gnoll-Schamane',
-    desc: 'Die intelligentesten Gnolle können schamanische Magie meistern. Gnollschamanen bevorzugen Kampfzauber um ihre fehlende Stärke auszugleichen. Sie zögern nicht, sie auf jeden anzuwenden der ihre Stellung im Stamm anzweifelt.',
-    lightning: 'Der Blitzschlag des {name} hat dich getötet...',
+    desc: 'Die intelligentesten Gnolle können schamanische Magie meistern. Gnoll-Schamanen bevorzugen Kampfzauber um ihre fehlende Stärke auszugleichen. Sie zögern nicht, sie auf jeden anzuwenden der ihre Stellung im Stamm anzweifelt.',
+    lightning: '{name}: Der Blitzschlag hat dich getötet...',
   },
   Shielded: {
     name: 'Schildschläger',
@@ -131,7 +145,7 @@ export default {
   Skeleton: {
     name: 'Skelett',
     defenseVerb: 'geblockt',
-    desc: 'Skelette bestehen aus den Knochen unglücklicher Abenteurer und Bewohner des Verlieses, belebt durch Einflüsse dunkler Magie aus den tieferen Ebenen. Wenn sie stark genug geschädigt wurden, lösen sie sich in einer Knochenexplosion auf.',
+    desc: 'Skelette bestehen aus den Knochen unglücklicher Abenteurer und Bewohner des Dungeons, belebt durch Einflüsse dunkler Magie aus den tieferen Ebenen. Wenn sie genug Schaden genommen haben, lösen sie sich in einer Knochenexplosion auf.',
     explosion: 'Du wurdest durch eine Knochenexplosion getötet...',
   },
   Spinner: {
@@ -140,38 +154,43 @@ export default {
   },
   Statue: {
     name: 'belebte Statue',
-    desc: 'Während du denkst, dass es wieder nur eine hässliche Statue ist, stellst du fest, dass die Augen rot leuchten. Die Statue ist aus Stein während das _{weapon}_ echt aussieht.',
+    desc: 'Man könnte meinen, es sei nur eine weitere hässliche Statue in diesem Dungeon, doch ihre rot glühenden Augen verraten sie. Die Statue selbst ist aus Stein, aber die Waffe, die sie führt, sieht echt aus: _{weapon}_.',
   },
   Succubus: {
     name: 'Succubus',
-    desc: 'Die verführerische Dämonin (auf eine gothische Art ) benutzt ihren Zauber um den Helden zu betören. Durch diesen Zauber kann der Held nicht angreifen, bis der Zauber aufhört.',
+    desc: 'Die Succubus, eine verführerische Dämonin (auf eine gothische Art), benutzt ihren Zauber um den Helden zu betören. Durch diesen Zauber kann der Held nicht angreifen, bis der Zauber aufhört.',
   },
   Swarm: {
     name: 'Fliegenschwarm',
     defenseVerb: 'ausgewichen',
-    desc: 'Der tödliche Schwarm Fliegen summt verärgert. Jeder nicht-magischer Angriff wird ihn in zwei kleinere aber genau so gefährliche Schwärme teilen.',
+    desc: 'Der tödliche Fliegenschwarm summt verärgert. Jeder nicht-magische Angriff wird ihn in zwei kleinere aber genau so gefährliche Schwärme teilen.',
   },
   Tengu: {
     name: 'Tengu',
+    desc: 'Tengus sind Mitglieder eines alten Attentäterclans, der ebenfalls Tengu heißt. Diese Attentäter sind für den ausgiebigen Einsatz von Wurfsternen und Fallen bekannt.',
+    otherName: 'Erinnerung an Tengu',
     freeAtLast: 'Endlich frei...',
     gotcha: "Hab' ich dich, {hero}!",
   },
   Thief: {
     name: 'verrückter Dieb',
-    stole: '{name} hat {item} von dir gestohlen!',
-    carries: '\n\n{name} trägt ein _{item}_. Wahrscheinlich gestolen.',
+    desc: 'Die tieferen Ebenen des Dungeons waren schon immer ein Versteck für Verbrecher aller Art. Nicht alle konnten während ihres langen Aufenthalts fern vom Tageslicht einen klaren Verstand bewahren. Längst haben diese verrückten Diebe und Banditen vergessen, wer sie sind und warum sie stehlen.',
+    stole: '{name} hat dich bestohlen: {item}!',
+    carries: '\n\n{name} trägt etwas bei sich: _{item}_. Offensichtlich gestohlen.',
   },
   Warlock: {
     name: 'Zwergenhexer',
-    shadowBolt: "{name}'s Schattenblitz hat dich getötet...",
+    desc: 'Als sich das Interesse der Zwerge von der Technik den arkanen Künsten zuwandte, kamen in der Stadt die Hexenmeister an die Macht. Sie begannen mit Elementarmagie, gingen aber bald zu Dämonologie und Nekromantie über.',
+    shadowBolt: '{name}: Der Schattenblitz hat dich getötet...',
   },
   Wraith: {
     name: 'Spuk',
     defenseVerb: 'ausgewichen',
-    desc: 'Dies ist ein rachsüchtiges Gespenst eines Sünders, dessen Grabstätte gestört wurde. Da es ein ätherisches Wesen ist, ist es sehr schwer, es mit gewöhnlichen Waffen zu treffen.',
+    desc: 'Ein Spuk ist das rachsüchtige Gespenst eines Sünders, dessen Grabstätte gestört wurde. Da es ein ätherisches Wesen ist, ist es sehr schwer, es mit gewöhnlichen Waffen zu treffen.',
   },
   Yog: {
     name: 'Yog-Dzewa',
+    otherName: 'Echo von Yog-Dzewa',
     desc: 'Yog-Dzewa ist eine alte Gottheit, ein mächtiges Wesen aus dem Reich des Chaos. Ein Jahrhundert zuvor konnten die alten Zwerge den Krieg gegen seine Armeen von Dämonen endlich gewinnen, waren aber nicht in der Lage, die Gottheit selbst zu töten. Stattdessen haben sie ihn in den Hallen unter ihrer Stadt eingesperrt, daran glaubend, dass er zu schwach sei, sich jemals wieder zu erheben',
     hope: 'Hoffnung ist eine Illusion...',
   },

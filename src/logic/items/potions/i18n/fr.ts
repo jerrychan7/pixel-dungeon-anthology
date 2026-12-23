@@ -14,10 +14,10 @@ export default {
       'Êtes-vous sûr de vouloir la boire ? Vous devriez généralement lancer ce genre de potion sur vos ennemis.',
     sureThrow:
       'Êtes-vous sûr de vouloir la lancer ? Il est généralement plus intéressant de la boire.',
-    shatter: 'La fiole éclate et du liquide {color} éclabousse le sol, inoffensif.',
+    shatter: 'La fiole éclate et un liquide de couleur {color} éclabousse le sol, sans danger.',
     unknownName: 'potion {color}',
     unknownInfo:
-      "Cette fiole contient un liquide {color}. Qui sait ce qu'il fera quand il sera bu ou lancé ?",
+      "Cette fiole contient un liquide de couleur {color}. Qui sait ce qu'il fera quand il sera bu ou lancé ?",
     colors: {
       turquoise: 'turquoise',
       crimson: 'cramoisie',
@@ -48,6 +48,7 @@ export default {
   },
   PotionOfInvisibility: {
     name: "potion d'invisibilité",
+    desc: "Boire cette potion vous rendra temporairement invisible. Tant que vous serez invisible, les ennemis ne pourront pas vous voir. Attaquer un ennemi, ou utiliser une baguette ou un parchemin sous ses yeux, dissipera l'effet.",
     apply: 'Vous voyez vos mains devenir invisibles !',
   },
   PotionOfLevitation: {
@@ -61,7 +62,7 @@ export default {
   },
   PotionOfMight: {
     name: 'Potion de Vigueur',
-    apply: 'Votre corps acquiert une vigueur nouvelle.',
+    apply: 'Une force nouvelle envahit votre corps.',
     desc: "Ce puissant liquide parcourra vos muscles, augmentant votre force d'un point et votre santé de 5 points en permanence.",
     status: '+1 force, +5 jauge de santé',
   },
@@ -84,7 +85,7 @@ export default {
   PotionOfStrength: {
     name: 'potion de force',
     desc: "La puissance de ce breuvage pénètre jusque dans vos muscles, augmentant de façon permanente votre force d'un point.",
-    apply: 'Votre corps acquiert une vigueur nouvelle.',
+    apply: 'Une force nouvelle envahit votre corps.',
     status: '+1 force',
   },
   PotionOfToxicGas: {

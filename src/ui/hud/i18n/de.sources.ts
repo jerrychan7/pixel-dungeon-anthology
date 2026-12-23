@@ -6,14 +6,42 @@ import type { en } from './en';
 // 第三项是取用时去掉的后缀。own 是没照抄的原因。
 export default {
   'Toolbar.examinePrompt': ['remixed', 'Toolbar_Info2'],
-  'QuickSlot.selectItem': ['remixed', 'QuickSlot_SelectedItem'],
-  'Banner.gameOver': ['shattered', 'scenes.surfacescene.exit'],
-  'LootIndicator.pickUp': ['shattered', 'scenes.gamescene.pick_up'],
-  'StatusPane.health': ['shattered', 'windows.wndgameinprogress.health'],
-  'StatusPane.menu': ['shattered', 'windows.wndkeybindings.menu'],
-  'Toast.close': ['shattered', 'windows.wndsupportprompt.close'],
+  'Toolbar.label': {
+    own: '自译，未经母语者审校',
+  },
   'Toolbar.wait': ['shattered', 'windows.wndkeybindings.wait'],
   'Toolbar.search': ['shattered', 'actors.hero.hero.search'],
   'Toolbar.examine': ['shattered', 'scenes.gamescene.examine'],
   'Toolbar.inventory': ['shattered', 'windows.wndkeybindings.inventory'],
+  'QuickSlot.selectItem': {
+    from: ['remixed', 'QuickSlot_SelectedItem'],
+    edits: [[' Item', 'en Gegenstand']],
+    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+  },
+  'QuickSlot.empty': {
+    own: '自译，未经母语者审校',
+  },
+  'AttackIndicator.attack': {
+    own: '自译，未经母语者审校',
+  },
+  'Banner.gameOver': ['shattered', 'scenes.surfacescene.exit'],
+  'Banner.bossSlain': {
+    own: '自译，未经母语者审校',
+  },
+  'BusyIndicator.busy': {
+    own: '自译，未经母语者审校',
+  },
+  'DangerIndicator.visibleEnemies': {
+    own: '自译，未经母语者审校',
+  },
+  'LootIndicator.pickUp': ['shattered', 'scenes.gamescene.pick_up'],
+  'ResumeButton.resume': {
+    own: '自译，未经母语者审校',
+  },
+  'StatusPane.hero': {
+    own: '自译，未经母语者审校',
+  },
+  'StatusPane.health': ['shattered', 'windows.wndgameinprogress.health'],
+  'StatusPane.menu': ['shattered', 'windows.wndkeybindings.menu'],
+  'Toast.close': ['shattered', 'windows.wndsupportprompt.close'],
 } satisfies TranslationSources<typeof en>;

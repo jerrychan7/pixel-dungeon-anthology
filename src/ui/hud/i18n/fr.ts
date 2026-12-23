@@ -7,6 +7,7 @@ import type { Translation } from '@shared/i18n';
 export default {
   Toolbar: {
     examinePrompt: "Choisissez l'endroit à observer",
+    label: "Barre d'outils",
     wait: 'Attendre',
     search: 'fouiller',
     examine: 'Examiner',
@@ -14,15 +15,31 @@ export default {
   },
   QuickSlot: {
     selectItem: 'Choisissez un objet à mettre en raccourci',
+    empty: 'Raccourci vide',
+  },
+  AttackIndicator: {
+    attack: 'Attaquer : {name}',
   },
   Banner: {
     gameOver: 'Partie Terminée',
+    bossSlain: 'Boss vaincu',
+  },
+  BusyIndicator: {
+    busy: 'Occupé',
+  },
+  DangerIndicator: {
+    visibleEnemies: 'Ennemis visibles : {count}',
   },
   LootIndicator: {
     pickUp: 'Prendre',
   },
+  ResumeButton: {
+    resume: 'Reprendre',
+  },
   StatusPane: {
+    hero: 'Héros',
     health: 'Santé',
+    menu: 'Menu',
   },
   Toast: {
     close: 'Fermer',

@@ -8,21 +8,23 @@ export default {
   Mob: {
     died: 'Vous entendez quelque chose mourir au loin',
     description: 'La vraie description arrive bientôt !',
+    yell: '{name} : « {line} » ',
+    exp: '{exp} XP',
   },
   Sleeping: {
-    status: 'Ce {name} dort',
+    status: '{name} : en train de dormir',
   },
   Wandering: {
-    status: 'Ce {name} vagabonde',
+    status: '{name} : en train de vagabonder',
   },
   Hunting: {
-    status: 'Ce {name} chasse',
+    status: '{name} : en pleine chasse',
   },
   Fleeing: {
-    status: 'Ce {name} prend la fuite',
+    status: '{name} : en fuite',
   },
   Passive: {
-    status: 'Ce {name} est passif',
+    status: '{name} : sans réaction',
   },
   Acidic: {
     name: 'scorpion acide',
@@ -49,11 +51,17 @@ export default {
     defenseVerb: 'paré',
     desc: 'Ces énormes crabes sont au sommet de la chaîne alimentaire dans les égouts. Ils sont très rapides et leur exosquelette épais peut résister à des coups puissants.',
   },
+  CursePersonification: {
+    name: 'incarnation de la malédiction',
+    desc: "Cette créature ressemble au fantôme triste, mais des ténèbres tourbillonnent autour d'elle. Son visage exprime le désespoir.",
+  },
   DM300: {
     name: 'DM-300',
     desc: "Cette machine fut créée par les nains il y a bien des siècles. Puis les nains ont commencé à remplacer les machines par des golems, des élémentaires et même des démons. Cela a mené à la perte de leur civilisation. Le DM-300 et les autres machines étaient utilisés pour la construction, l'exploitation des mines, et dans certains cas, à la défense de la ville.",
+    otherName: 'DM-350',
     repairs: 'Le DM-300 se répare !',
     missionFailed: 'Echec de la mission. Extinction du système.',
+    unauthorised: 'Personnel non autorisé détecté.',
   },
   Elemental: {
     name: 'élémentaire de feu',
@@ -62,29 +70,36 @@ export default {
   Eye: {
     name: 'œil maléfique',
     desc: 'L\'un des autres noms de ce démon est "orbe de la haine", car lorsqu\'il aperçoit un ennemi, il utilise son regard transperçant sans retenue, ignorant ses alliés et les blessants souvent.',
-    deathgaze: "le regard perçant de l'{name} vous a tué...",
+    deathgaze: '{name} : son regard perçant vous a tué...',
   },
   FetidRat: {
     name: 'rat fétide',
     defenseVerb: 'esquivé',
-    desc: "Ce rat est plus gros que les autres. Il est entouré d'un nuage nauséabond.",
+    desc: "Ce rat marsupial est plus gros que les autres. Il est entouré d'un nuage nauséabond.",
   },
   Gnoll: {
     name: 'éclaireur gnoll',
-    desc: "Les Gnolls sont des humanoïdes à l'aspect de hyène. Ils habitent les égouts et les donjons, s'aventurant de temps en temps à la surface pour des pillages. Les éclaireurs gnolls sont les membres de base de la meute, pas aussi forts que les brutes et pas aussi intelligents que les shamans.",
+    desc: "Les Gnolls sont des humanoïdes à l'aspect de hyène. Ils habitent les égouts et les donjons, s'aventurant de temps en temps à la surface pour des pillages. L'éclaireur gnoll est un membre de base de la meute, moins fort que les brutes et moins intelligent que les chamans.",
   },
   Golem: {
+    name: 'golem',
     defenseVerb: 'bloqué',
     desc: 'Les nains ont essayé de combiner leurs connaissances en mécanique avec leur nouveaux pouvoirs engageant les pouvoirs des élémentaires. Ils utilisèrent les esprits de la terre comme "âmes" pour les corps mécaniques des golems, qu\'ils pensaient être les plus dociles de tous. Malgré cela, la plus petite erreur dans le rituel pouvait déclencher un débordement.',
   },
   Goo: {
     name: 'Goo',
+    desc: 'On sait peu de choses sur Goo. Il est bien possible que ce ne soit même pas une créature, mais un amas de substances venues des égouts qui a acquis un embryon de libre arbitre.',
+    spawnName: 'rejeton de Goo',
     pumping: 'Le Goo commence à pomper son énergie !',
+    glurp: 'glurp... glurp...',
+    glurpGlurp: 'GLOU-GLOU !',
   },
   King: {
     name: 'Roi des nains',
     defenseVerb: 'paré',
-    cannotKill: 'Tu ne peux pas me tuer, {hero}... Je suis... immortel...',
+    desc: "Le dernier roi des nains était connu pour sa profonde compréhension des processus de la vie et de la mort. Il persuada des membres de sa cour de participer à un rituel censé leur accorder la jeunesse éternelle. Au final, il fut le seul à l'obtenir, avec en prime une armée de morts-vivants.",
+    otherName: 'Roi des nains mort-vivant',
+    cannotKill: 'Vous ne pouvez pas me tuer, {hero}... Je suis... immortel...',
     arise: 'Levez-vous, esclaves !',
     howDare: 'Comment osez-vous !',
   },
@@ -95,12 +110,13 @@ export default {
   },
   Mimic: {
     name: 'mimique',
+    desc: "Les mimiques sont des créatures magiques qui peuvent prendre la forme qu'elles souhaitent. Dans les donjons, elles choisissent presque toujours celle d'un coffre au trésor, car elles savent comment attirer les aventuriers.",
   },
   Monk: {
     name: 'moine nain',
     defenseVerb: 'paré',
     desc: "Ces moines sont des fanatiques, ils se sont dévoués à protéger les secrets de leur cité des intrus. Ils n'utilisent pas d'armure ou d'armes, se reposant uniquement sur le combat à mains nues.",
-    disarm: '{name} vous a arraché le {weapon} des mains !',
+    disarm: '{name} vous désarme ! Arme arrachée de vos mains : {weapon}.',
   },
   Piranha: {
     name: 'piranha géant',
@@ -108,7 +124,7 @@ export default {
   },
   Rat: {
     name: 'rat marsupial',
-    desc: 'Les rats géants sont des habitants des égouts agressifs, mais plutôt faibles. Ils peuvent se révéler dangereux en grand nombre.',
+    desc: 'Les rats marsupiaux sont des habitants des égouts agressifs, mais plutôt faibles. Ils peuvent se révéler dangereux en grand nombre.',
   },
   Scorpio: {
     name: 'scorpion',
@@ -119,8 +135,8 @@ export default {
   },
   Shaman: {
     name: 'chaman gnoll',
-    desc: "Les gnolls les plus intelligents peuvent maîtriser de la magie shamanique. Les gnoll shamans préfèrent les sorts de combat pour compenser leur manque de force, n'hésitant pas à les utiliser sur ceux qui remettent leur statut en question dans la tribu.",
-    lightning: "L'éclair du {name} vous a tué...",
+    desc: "Les gnolls les plus intelligents peuvent maîtriser de la magie chamanique. Les chamans gnolls préfèrent les sorts de combat pour compenser leur manque de force, n'hésitant pas à les utiliser sur ceux qui remettent leur statut en question dans la tribu.",
+    lightning: '{name} : son éclair vous a tué...',
   },
   Shielded: {
     name: 'brute en armure',
@@ -129,7 +145,7 @@ export default {
   Skeleton: {
     name: 'squelette',
     defenseVerb: 'bloqué',
-    desc: 'Les squelettes sont composés des os cadavériques des aventuriers malchanceux et des résidents du donjon, animés par la magie noire venant des profondeurs. En les blessant suffisamment, ils se désintègreront dans une explosion osseuse.',
+    desc: 'Les squelettes sont composés des os cadavériques des aventuriers malchanceux et des résidents du donjon, animés par la magie noire venant des profondeurs. Quand ils subissent assez de dommages, ils se désintègreront dans une explosion osseuse.',
     explosion: "Vous avez été tué par l'explosion des os...",
   },
   Spinner: {
@@ -138,6 +154,7 @@ export default {
   },
   Statue: {
     name: 'statue animée',
+    desc: "On pourrait croire que ce n'est qu'une autre vilaine statue de ce donjon, mais ses yeux rouges et luisants la trahissent. Si la statue est faite de pierre, l'arme qu'elle tient a l'air bien réelle : _{weapon}_.",
   },
   Succubus: {
     name: 'succube',
@@ -150,24 +167,30 @@ export default {
   },
   Tengu: {
     name: 'Tengu',
+    desc: "Les Tengu sont les membres d'un ancien clan d'assassins, lui aussi appelé Tengu. Ces assassins sont réputés pour leur large usage des shurikens et des pièges.",
+    otherName: 'souvenir de Tengu',
     freeAtLast: 'Enfin libre...',
     gotcha: 'Je te tiens, {hero} !',
   },
   Thief: {
     name: 'voleur fou',
-    stole: '{name} vous a volé votre {item} !',
+    desc: "Les profondeurs du donjon ont toujours été la cachette de criminels en tout genre. Tous n'ont pas su garder l'esprit clair pendant ces longues périodes loin de la lumière du jour. Il y a longtemps que ces voleurs et bandits fous ont oublié qui ils sont et pourquoi ils volent.",
+    stole: '{name} vous a volé quelque chose : {item} !',
+    carries: '\n\n{name} transporte quelque chose : _{item}_. Volé, évidemment.',
   },
   Warlock: {
     name: 'nain sorcier',
-    shadowBolt: 'La flèche des ténèbres du {name} vous a tué...',
+    desc: 'Quand les nains délaissèrent la mécanique pour les arts occultes, les sorciers prirent le pouvoir dans la ville. Ils commencèrent par la magie élémentaire, mais passèrent vite à la démonologie et à la nécromancie.',
+    shadowBolt: '{name} : sa flèche des ténèbres vous a tué...',
   },
   Wraith: {
     name: 'spectre',
     defenseVerb: 'esquivé',
-    desc: "Un spectre est l'esprit vengeur d'un pécheur, dont le tombeau ou la tombe a été dérangé. Étant une entité éthérée, elle est très difficile à toucher avec une arme normale.",
+    desc: "Un spectre est l'esprit vengeur d'un pécheur, dont le tombeau ou la tombe a été dérangé. Étant une entité éthérée, il est très difficile à toucher avec une arme normale.",
   },
   Yog: {
     name: 'Yog-Dzewa',
+    otherName: 'écho de Yog-Dzewa',
     desc: "Yog-Dzewa est une divinité ancestrale, une puissante entité venant des méandres du chaos. Un siècle plus tôt, les nains ont gagné la guerre de justesse contre son armée de démons, mais furent incapables de tuer leur dieu. A la place, ils l'ont enfermé dans les grands halls sous leur cité, espérant qu'il soit trop faible pour revenir un jour.",
     hope: "L'espoir n'est qu'une illusion...",
   },

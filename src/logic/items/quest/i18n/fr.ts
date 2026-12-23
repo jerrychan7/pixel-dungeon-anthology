@@ -8,7 +8,7 @@ import type { Translation } from '@shared/i18n';
 export default {
   CorpseDust: {
     name: "poussière d'os",
-    info: "Ce tas de poussière cadavérique ne se démarque pas plus qu'un tas de poussière lambda. Mais bon, vous sentez qu'il vaudrait mieux vous en débarrasser au plus vite.",
+    info: "Ce tas de poussière d'os ne se démarque pas plus qu'un tas de poussière lambda. Mais bon, vous sentez qu'il vaudrait mieux vous en débarrasser au plus vite.",
   },
   DarkGold: {
     name: "minerai d'or sombre",
@@ -16,17 +16,21 @@ export default {
   },
   DriedRose: {
     name: 'rose séchée',
+    info: 'La rose a séché depuis longtemps, mais elle a gardé tous ses pétales on ne sait comment.',
   },
   DwarfToken: {
     name: 'jeton de nain',
     info: "De nombreux nains et beaucoup de leur grandes créations portent ces petites pièces de métal pour une raison inconnue. Peut-être est-ce un bijou ou une sorte de plaque d'identité. Les coutumes naines ont toujours été particulières.",
   },
   PhantomFish: {
+    name: 'poisson fantôme',
     invisible: 'Vous voyez vos mains devenir invisibles !',
+    info: "On distingue à peine ce minuscule poisson translucide à l'air libre. Dans l'eau, il devient pour ainsi dire invisible.",
   },
   Pickaxe: {
     noVein: "Il n'y a aucune veine de minerai d'or noir à proximité",
     name: 'pioche',
+    info: "Un outil grand et robuste pour casser la roche. Il pourrait sans doute servir d'arme.",
   },
   RatSkull: {
     name: 'crâne de rat géant',

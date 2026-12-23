@@ -7,22 +7,29 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   Item: {
-    packFull: 'Du hast keinen Platz mehr für {item}',
+    packFull: 'Kein Platz mehr für: {item}',
     throwPrompt: 'Wähle die Wurfrichtung',
+    broken: 'Durch häufigen Gebrauch ist ein Gegenstand kaputtgegangen: {item}.',
+    goingToBreak: 'Durch häufigen Gebrauch geht ein Gegenstand bald kaputt: {item}.',
   },
   Amulet: {
     name: 'Amulett von Yendor',
+    info: 'Das Amulett von Yendor ist das mächtigste bekannte Artefakt unbekannter Herkunft. Es heißt, das Amulett könne jeden Wunsch erfüllen, wenn die Willenskraft seines Besitzers stark genug ist, es dazu zu „überreden“.',
   },
   Ankh: {
     name: 'Anch',
+    info: 'Das uralte Symbol der Unsterblichkeit verleiht die Fähigkeit, nach dem Tod ins Leben zurückzukehren. Bei der Wiederauferstehung gehen alle nicht ausgerüsteten Gegenstände verloren.',
   },
   ArmorKit: {
     selectArmor: 'Wähle eine Rüstung zum verbessern',
-    upgraded: 'Du hast dein Rüstungsset benutzt, um deine {item} zu verbessern.',
+    upgraded: 'Rüstungsset benutzt. Verbessert: {item}.',
     name: 'Rüstungsset',
+    info: 'Mit diesem Set aus kleinen Werkzeugen und Materialien kann jeder eine beliebige Rüstung in eine „epische Rüstung“ verwandeln, die alle Eigenschaften der ursprünglichen Rüstung behält und ihrem Träger zudem eine besondere, von seiner Klasse abhängige Fähigkeit verleiht. Kenntnisse im Schneidern, in der Lederverarbeitung oder im Schmieden sind nicht nötig.',
   },
   Bomb: {
     name: 'Bombe',
+    killed: 'Du hast dich mit einer Bombe selbst getötet...',
+    info: 'Eine relativ kleine Bombe, gefüllt mit Schwarzpulver. Praktischerweise entzündet sich ihre Lunte von selbst, wenn die Bombe geworfen wird.',
   },
   DewVial: {
     autoDrink: 'Deine Tauflasche wurde benutzt, um deine Wunden zu heilen.',
@@ -37,38 +44,45 @@ export default {
     info: 'Ein kristallklarer Tautropfen.',
   },
   EquipableItem: {
-    unequipCursed: 'Du kannst die verfluchte {item} nicht entfernen!',
+    unequipCursed: 'Du kannst einen verfluchten Gegenstand nicht entfernen: {item}!',
   },
   Gold: {
     name: 'Gold',
     collect: 'Sammle Goldmünzen, um sie später bei einem Händler auszugeben.',
+    pile: 'Ein Haufen von {amount} Goldmünzen. {hint}',
+    one: 'Eine Goldmünze. {hint}',
   },
   Heap: {
-    mimic: 'Das ist ein Mimic!',
+    mimic: 'Das ist ein Mimik!',
   },
   Honeypot: {
     name: 'Honigtopf',
+    info: 'In diesem kleinen Honigtopf ist nicht mehr viel Honig, aber eine goldene Biene sitzt darin und will nicht heraus.',
   },
   KindOfWeapon: {
-    equipCursed: 'Du zuckst zusammen, als du dein {item} unfreiwillig festhälst.',
+    equipCursed: 'Du zuckst zusammen, als sich deine Hand unfreiwillig festkrallt: {item}.',
   },
   LloydsBeacon: {
     preventing:
-      'Die starke magische Aura dieses Ortes verhindert, dass du Iloyds Leuchtfeuerstab verwenden kannst!',
+      'Die starke magische Aura dieses Ortes verhindert, dass du Lloyds Leuchtfeuerstab verwenden kannst!',
     creatures:
-      'Die psychische Aura naher Kreaturen erlaubt es dir nicht, Iloyds Leuchtfeuerstab zu verwenden.',
+      'Die psychische Aura naher Kreaturen erlaubt es dir nicht, Lloyds Leuchtfeuerstab zu verwenden.',
     set: 'Lloyds Leuchtfeuerstab wurde erfolgreich auf deine momentane Position gepeilt und erlaubt dir jederzeit hierher zurückzukehren.',
-    info: 'Lloyds Leuchtfeuer ist ein kompliziertes magisches Gerät, das dir ermöglicht, zu einem Ort zurückzukehren, an dem du schon einmal warst.',
-    setAt: '\n\nDas Leuchtfeuer wurde irgendwo auf Ebene {depth} gesetzt.',
-    name: 'Iloyds Leuchtfeuerstab',
+    info: 'Lloyds Leuchtfeuerstab ist ein kompliziertes magisches Gerät, das dir ermöglicht, zu einem Ort zurückzukehren, an dem du schon einmal warst.',
+    setAt: '\n\nDas Leuchtfeuer wurde irgendwo auf Ebene {depth} des Dungeons gesetzt.',
+    name: 'Lloyds Leuchtfeuerstab',
   },
   TomeOfMastery: {
     blinded: 'Du kannst nicht lesen, während du geblendet bist',
     mastery: 'Welchen Weg schlägst du ein?',
     decideLater: 'Ich entscheide das später',
+    remastery: 'Willst du dich umschulen? Neuer Weg: {way}',
+    ok: 'Ja, ich will umschulen',
+    maybeLater: 'Vielleicht später',
+    remasteryName: 'Buch der Neuausrichtung',
     name: 'Buch der Meisterschaft',
     info: 'Dieses getragene Lederbuch ist nicht sehr dick, aber du fühlst irgendwie, das du eine Menge davon erhalten kannst. Bedenke, dass es eine Weile dauert, bis du das Buch gelesen hast.',
-    chosen: 'Du hast dich entschieden den Weg des {way} einzuschlagen!',
+    chosen: 'Du hast deinen Weg gewählt: {way}!',
   },
   Torch: {
     name: 'Fackel',
@@ -76,9 +90,9 @@ export default {
   },
   Weightstone: {
     selectWeapon: 'Wähle eine Waffe zum Ausgleichen',
-    fast: 'Die Attribute vom {item} wurden abgestimmt, es ist jetzt schneller.',
-    accurate: 'Die Attribute vom {item} wurden abgestimmt, es ist jetzt genauer.',
-    choice: 'Wie möchtest du dein {item} ausgleichen?',
+    fast: '{item}: Gewicht angepasst, die Waffe ist jetzt schneller.',
+    accurate: '{item}: Gewicht angepasst, die Waffe ist jetzt genauer.',
+    choice: '{item}: Wie möchtest du ausgleichen?',
     forSpeed: 'Für Schnelligkeit',
     forAccuracy: 'Für Genauigkeit',
     cancel: 'Vergiss es',
@@ -86,13 +100,14 @@ export default {
     info: 'Du kannst den Gewichtsstein dazu verwenden, eine deiner Waffen zu verschnellern oder dessen Genauigkeit zu erhöhen.',
   },
   Trade: {
+    sale: 'ZU VERKAUFEN: {item} - {price}g',
     buy: 'Kaufen für {price}g',
     sell: 'Verkaufen für {price}g',
     sellOne: 'Verkaufe 1 für {price}g',
     sellAll: 'Verkaufe alle für {price}g',
     cancel: 'Später entscheiden',
-    sold: 'Du hast {item} für {price}g verkauft',
-    bought: 'Du hast {item} für {price}g gekauft',
+    sold: 'Verkauft: {item} für {price}g',
+    bought: 'Gekauft: {item} für {price}g',
     selectItem: 'Wähle einen Gegenstand zum Verkaufen',
   },
 } satisfies Translation<typeof en, 'de'>;

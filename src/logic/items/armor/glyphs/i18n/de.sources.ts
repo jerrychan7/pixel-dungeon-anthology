@@ -7,6 +7,9 @@ import type { en } from './en';
 export default {
   'Affection.name': ['shattered', 'items.armor.glyphs.affection.name'],
   'AntiEntropy.name': ['shattered', 'items.armor.curses.antientropy.name'],
+  'AutoRepair.name': {
+    own: '自译，未经母语者审校',
+  },
   'Bounce.name': ['remixed', 'Bounce_Txt'],
   'Displacement.name': ['shattered', 'items.armor.curses.displacement.name'],
   'Entanglement.name': ['shattered', 'items.armor.glyphs.entanglement.name'],
@@ -16,4 +19,10 @@ export default {
   'Stench.name': ['shattered', 'items.armor.curses.stench.name'],
   'Viscosity.name': ['shattered', 'items.armor.glyphs.viscosity.name'],
   'Viscosity.status': ['shattered', 'items.armor.glyphs.viscosity.deferred'],
+  'Viscosity.deferred': {
+    own: '自译，未经母语者审校',
+  },
+  'Viscosity.killed': {
+    own: '自译，未经母语者审校',
+  },
 } satisfies TranslationSources<typeof en>;

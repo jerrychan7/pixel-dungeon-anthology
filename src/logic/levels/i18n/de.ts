@@ -26,6 +26,7 @@ export default {
     signName: 'Schild',
     wellName: 'Brunnen',
     emptyWellName: 'versiegter Brunnen',
+    statueName: 'Statue',
     toxicTrapName: 'Falle mit giftigem Gas',
     fireTrapName: 'Feuerfalle',
     paralyticTrapName: 'Falle mit lähmendem Gas',
@@ -48,6 +49,7 @@ export default {
     lockedExitDesc: 'Dicke Eisenstangen versperren den Zugang zu den weiterführenden Treppen.',
     barricadeDesc:
       'Eine Barrikade aus Holz wurde hier sorgfältig errichtet, aber das Holz scheint sehr vertrocknet zu sein. Ob man es anzünden kann?',
+    signDesc: 'Von hier aus kannst du den Text nicht lesen.',
     trapDesc: 'Wenn du auf eine verborgene Druckplatte trittst, löst dies die Falle aus.',
     inactiveTrapDesc: 'Diese Falle wurde bereits ausgelöst und kann keinen Schaden mehr anrichten.',
     statueDesc:
@@ -100,6 +102,7 @@ export default {
     entranceDesc: 'Eine Rampe führt hinauf auf eine höhere Ebene.',
     exitDesc: 'Eine Rampe führt auf die Ebene darunter.',
     decoDesc: 'Mehrere Bodenplatten fehlen hier.',
+    carpetDesc: 'Dicker Teppich bedeckt den Boden.',
     statueDesc: 'Diese Zwergenstatue posiert in einer heroischen Haltung.',
     bookshelfDesc:
       'Eine Reihe von verschiedenen Büchern mit unterschiedlichen Themen füllt dieses Bücherregal.',
@@ -110,6 +113,7 @@ export default {
     entranceDesc: 'Eine Rampe führt hinauf auf eine höhere Ebene.',
     exitDesc: 'Eine Rampe führt auf die Ebene darunter.',
     decoDesc: 'Mehrere Bodenplatten fehlen hier.',
+    carpetDesc: 'Dicker Teppich bedeckt den Boden.',
     statueDesc: 'Diese Zwergenstatue posiert in einer heroischen Haltung.',
     bookshelfDesc:
       'Eine Reihe von verschiedenen Büchern mit unterschiedlichen Themen füllt dieses Bücherregal.',

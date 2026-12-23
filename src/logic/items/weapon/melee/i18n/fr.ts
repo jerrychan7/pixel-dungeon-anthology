@@ -7,17 +7,41 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   MeleeWeapon: {
+    intro: {
+      plain: 'Arme de mêlée de rang {tier} : {name}. ',
+      upgraded: 'Arme de mêlée améliorée de rang {tier} : {name}. ',
+      degraded: 'Arme de mêlée dégradée de rang {tier} : {name}. ',
+      broken: 'Arme de mêlée cassée de rang {tier} : {name}. ',
+    },
     damage: 'Ses dommages moyens sont de {damage} points par coup. ',
     typicalDamage:
       'Ses dommages moyens sont typiquement de {damage} points par coup et elle requiert {str} points de force. ',
     tooHeavy: 'Cette arme est sûrement trop lourde pour vous. ',
+    balance: {
+      fast: 'Cette arme est plutôt rapide. ',
+      slow: 'Cette arme est plutôt lente. ',
+      accurate: 'Cette arme est plutôt précise. ',
+      inaccurate: 'Cette arme est plutôt imprécise. ',
+      fastAccurate: 'Cette arme est plutôt rapide et précise. ',
+      fastInaccurate: 'Cette arme est plutôt rapide mais imprécise. ',
+      slowAccurate: 'Cette arme est plutôt lente mais précise. ',
+      slowInaccurate: 'Cette arme est plutôt lente et imprécise. ',
+    },
     balancedSpeed: 'Elle a été équilibrée pour la rendre plus rapide. ',
     balancedAccuracy: 'Elle a été équilibrée pour la rendre plus précise. ',
     enchanted: 'Elle est enchantée.',
+    encumbered:
+      '\n\nVotre force insuffisante réduit la précision et la vitesse de vos attaques avec cette arme : {name}.',
+    strong:
+      '\n\nVotre excès de force augmente les dégâts de vos attaques avec cette arme : {name}.',
+    held: '\n\nVous tenez cette arme prête : {name}.',
+    heldCursed:
+      '\n\nVous tenez cette arme prête : {name}. Elle est maudite, vous ne pouvez pas la lâcher.',
+    lurking: '\n\nVous sentez une magie malveillante tapie dans cette arme : {name}.',
   },
   BattleAxe: {
     name: 'hache de guerre',
-    info: "Le fer énorme de cette hache de bataille porte un choc meurtrier à l'adversaire à chaque foi qu'il s'abat.",
+    info: "Le fer énorme de cette hache de guerre porte un choc meurtrier à l'adversaire à chaque fois qu'il s'abat.",
   },
   Dagger: {
     name: 'dague',
@@ -45,7 +69,7 @@ export default {
   },
   ShortSword: {
     selectWeapon: 'Choisissez une arme à améliorer',
-    reforged: 'vous reforgez votre épée courte pour améliorer votre {item}',
+    reforged: 'Vous reforgez votre épée courte pour améliorer une arme : {item}.',
     notBoomerang: 'vous ne pouvez pas améliorer votre boomerang comme ça',
     name: 'épée courte',
     info: "C'est plutôt court, en effet, quelques centimètres de plus qu'une dague.",
@@ -56,6 +80,7 @@ export default {
   },
   Sword: {
     name: 'épée',
+    info: "La lame d'acier, tranchante comme un rasoir, brille de façon rassurante.",
   },
   WarHammer: {
     name: 'marteau de guerre',

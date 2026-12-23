@@ -18,8 +18,10 @@ export default {
   FrozenCarpaccio: {
     name: 'carpaccio gelé',
     invisible: 'Vous voyez vos mains devenir invisibles !',
+    harden: 'Vous sentez votre peau se durcir !',
     refresh: 'Rafraîchissant !',
     better: 'Vous vous sentez mieux !',
+    info: "C'est un morceau de viande crue congelée. La seule façon de le manger est de le couper en fines tranches. Et de cette manière c'est étonnamment bon.",
   },
   MysteryMeat: {
     name: 'viande mystérieuse',
@@ -33,9 +35,10 @@ export default {
   OverpricedRation: {
     name: 'ration hors de prix',
     eaten: 'Cette nourriture était mangeable.',
-    info: 'Ca ressemble à une ration normale mais en plus petit.',
+    info: 'Ça ressemble à une ration de nourriture ordinaire, mais en plus petit.',
   },
   Pasty: {
     name: 'tourte',
+    info: 'Une authentique tourte des Cornouailles, avec sa garniture traditionnelle de bœuf et de pommes de terre.',
   },
 } satisfies Translation<typeof en, 'fr'>;

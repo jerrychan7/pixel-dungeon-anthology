@@ -43,7 +43,7 @@ export default {
   },
   PotionOfHealing: {
     name: 'Heiltrank',
-    desc: 'Ein Elixier das dich zur Gänze heilt und jegliche Vergiftung neutralisiert.',
+    desc: 'Ein Elixier das deine Gesundheit vollständig wiederherstellt und jegliche Vergiftung neutralisiert.',
     apply: 'Deine Wunden heilen vollständig.',
   },
   PotionOfInvisibility: {

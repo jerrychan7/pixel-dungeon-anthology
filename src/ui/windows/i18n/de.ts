@@ -5,17 +5,47 @@ import type { en } from './en';
 import type { Translation } from '@shared/i18n';
 
 export default {
+  Language: {
+    label: 'Sprache',
+    saveFailed: 'Speichern fehlgeschlagen, daher wurde die Sprache nicht geändert.',
+  },
+  WndItem: {
+    durability: 'Haltbarkeit',
+  },
+  WndHero: {
+    catalogus: 'Katalog',
+    hero: 'Held',
+    stats: 'Statistik',
+    buffs: 'Effekte',
+    journal: 'Tagebuch',
+    strength: 'Stärke',
+    health: 'Leben',
+    experience: 'Erfahrung',
+    goldCollected: 'Gold gesammelt',
+    maximumDepth: 'Tiefste Ebene',
+  },
+  WndCatalogus: {
+    title: 'Katalog',
+    potions: 'Tränke',
+    scrolls: 'Rollen',
+  },
   BadgesList: {
     title: 'Abz.',
   },
   WndBag: {
+    bags: 'Taschen',
     backpack: 'Rucksack',
+    noWeapon: 'keine Waffe',
+    noArmor: 'keine Rüstung',
+    noRing: 'kein Ring',
   },
   WndBlacksmith: {
     name: 'Trollschmied',
     prompt:
       'OK, ein Deal ist ein Deal, das kann ich für dich tun: Ich kann dir aus 2 gleichen Gegenständen einen besserer Qualität schmieden.',
     select: 'Wähle einen Gegenstand zum neu schmieden',
+    firstItem: '1. Objekt',
+    secondItem: '2. Objekt',
     reforge: 'Gegenstände erneuern',
   },
   WndChallenges: {
@@ -36,24 +66,20 @@ export default {
     mainMenu: 'Hauptmenü',
     return: 'Zurück zum Spiel',
   },
-  WndHero: {
-    stats: 'Statistik',
-    buffs: 'Effekte',
-    journal: 'Tagebuch',
-    health: 'Leben',
-    experience: 'Erfahrung',
-    goldCollected: 'Gold gesammelt',
-    maximumDepth: 'Tiefste Ebene',
-  },
   WndJournal: {
     title: 'Tagebuch',
   },
+  WndStory: {
+    label: 'Geschichte',
+  },
   WndRanking: {
+    label: 'Ranglisteneintrag',
     stats: 'Status',
     items: 'Gegenst.',
     badges: 'Abz.',
     levelTitle: 'Stufe {level} {className}',
     challenges: 'Herausforderungen',
+    strength: 'Stärke',
     health: 'Leben',
     gameDuration: 'Spieldauer',
     maximumDepth: 'Tiefste Ebene',
@@ -61,12 +87,14 @@ export default {
     goldCollected: 'Gold gesammelt',
     foodEaten: 'Nahrung gegessen',
     potionsCooked: 'Gebraute Tränke',
-    ankhsUsed: 'Verwendete Ankhs',
+    ankhsUsed: 'Verwendete Anchs',
     error: 'Es ist nicht möglich, weitere Informationen zu laden.',
   },
   WndSettings: {
     label: 'Einstellungen',
+    zoomOut: 'Verkleinern',
     defaultZoom: 'Standardzoom',
+    zoomIn: 'Vergrößern',
     scaleUp: 'Benutzeroberfläche vergrößern',
     immersive: 'Immersionsmodus',
     brightness: 'Helligkeit',

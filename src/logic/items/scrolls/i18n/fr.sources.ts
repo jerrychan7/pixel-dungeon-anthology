@@ -5,7 +5,10 @@ import type { en } from './en';
 
 // 第三项是取用时去掉的后缀。own 是没照抄的原因。
 export default {
-  'Scroll.blinded': { from: ['remixed', 'Scroll_Blinded'], reason: '只差引号和空白' },
+  'Scroll.blinded': {
+    from: ['remixed', 'Scroll_Blinded'],
+    reason: '只差引号和空白',
+  },
   'Scroll.unknownName': {
     from: ['remixed', 'Scroll_Name'],
     edits: [['\\', '"']],
@@ -23,15 +26,39 @@ export default {
     from: ['remixed', 'ScrollOfChallenge_Name'],
     reason: '更高次序仓库里同一句英文用在别的东西上，不套用',
   },
-  'ScrollOfChallenge.roar': ['remixed', 'ScrollOfChallenge_Info1'],
+  'ScrollOfChallenge.roar': {
+    from: ['remixed', 'ScrollOfChallenge_Info1'],
+    edits: [["sur tout l'étage", 'dans tout le donjon']],
+    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+  },
   'ScrollOfChallenge.info': ['remixed', 'ScrollOfChallenge_Info'],
+  'ScrollOfEnchantment.glows': {
+    own: '自译，未经母语者审校',
+  },
+  'ScrollOfEnchantment.name': {
+    own: '自译，未经母语者审校',
+  },
+  'ScrollOfEnchantment.title': {
+    own: '自译，未经母语者审校',
+  },
+  'ScrollOfEnchantment.info': {
+    own: '自译，未经母语者审校',
+  },
   'ScrollOfIdentify.name': ['shattered', 'items.scrolls.scrollofidentify.name'],
   'ScrollOfIdentify.title': ['remixed', 'ScrollOfIdentify_InvTitle'],
-  'ScrollOfIdentify.itIs': ['remixed', 'ScrollOfIdentify_Info1'],
+  'ScrollOfIdentify.itIs': {
+    from: ['remixed', 'ScrollOfIdentify_Info1'],
+    edits: [["C'est %s", 'Identification : {item}']],
+    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+  },
   'ScrollOfIdentify.info': ['remixed', 'ScrollOfIdentify_Info'],
   'ScrollOfLullaby.name': ['shattered', 'items.scrolls.scrolloflullaby.name'],
   'ScrollOfLullaby.melody': ['remixed', 'ScrollOfLullaby_Info1'],
-  'ScrollOfLullaby.one': ['remixed', 'ScrollOfLullaby_Info2'],
+  'ScrollOfLullaby.one': {
+    from: ['remixed', 'ScrollOfLullaby_Info2'],
+    edits: [['et le %s', ': {name}']],
+    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+  },
   'ScrollOfLullaby.many': ['remixed', 'ScrollOfLullaby_Info3'],
   'ScrollOfLullaby.info': ['remixed', 'ScrollOfLullaby_Info'],
   'ScrollOfMagicMapping.layout': ['shattered', 'items.scrolls.scrollofmagicmapping.layout'],
@@ -46,29 +73,81 @@ export default {
   'ScrollOfPsionicBlast.info': ['remixed', 'ScrollOfPsionicBlast_Info'],
   'ScrollOfRecharging.name': ['shattered', 'items.scrolls.scrollofrecharging.name'],
   'ScrollOfRecharging.nothing': ['remixed', 'ScrollOfRecharging_Info2'],
-  'ScrollOfRecharging.info': ['remixed', 'ScrollOfRecharging_Info'],
+  'ScrollOfRecharging.info': {
+    from: ['remixed', 'ScrollOfRecharging_Info'],
+    edits: [
+      [
+        ' , une fois relâché, recharger complètement tous les sceptr',
+        ', une fois relâché, recharger complètement toutes les baguett',
+      ],
+    ],
+    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+  },
   'ScrollOfRecharging.charged.one': {
     from: ['remixed', 'ScrollOfRecharging_Info1a'],
-    edits: [['re', 'res']],
-    reason: '原译漏了复数的 s',
+    edits: [[', rechargeant votre sceptr', 's, rechargeant votre baguett']],
+    reason: '原译漏了复数的 s；按术语对照表、统一称呼、填入名字用原形，订正原译文',
   },
-  'ScrollOfRecharging.charged.other': ['remixed', 'ScrollOfRecharging_Info1b'],
+  'ScrollOfRecharging.charged.other': {
+    from: ['remixed', 'ScrollOfRecharging_Info1b'],
+    edits: [['sceptr', 'baguett']],
+    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+  },
   'ScrollOfRemoveCurse.cleansed': ['remixed', 'ScrollOfRemoveCurse_Proced'],
   'ScrollOfRemoveCurse.notCleansed': ['remixed', 'ScrollOfRemoveCurse_NoProced'],
   'ScrollOfRemoveCurse.name': ['shattered', 'items.scrolls.scrollofremovecurse.name'],
-  'ScrollOfRemoveCurse.info': ['remixed', 'ScrollOfRemoveCurse_Info'],
+  'ScrollOfRemoveCurse.info': {
+    from: ['remixed', 'ScrollOfRemoveCurse_Info'],
+    edits: [
+      [
+        "va extirper instantanément toutes les malédictions qui pourraient empêcher le lecteur d'enlever certains objets maudits",
+        "retire instantanément de l'arme, de l'armure, des anneaux et des objets portés par le lecteur tout enchantement maléfique qui l'empêcherait de les enlever",
+      ],
+    ],
+    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+  },
   'ScrollOfTeleportation.teleported': ['shattered', 'items.scrolls.scrollofteleportation.tele'],
   'ScrollOfTeleportation.noTeleport': ['remixed', 'ScrollOfTeleportation_NoTeleport'],
   'ScrollOfTeleportation.name': ['shattered', 'items.scrolls.scrollofteleportation.name'],
-  'ScrollOfTeleportation.info': ['remixed', 'ScrollOfTeleportation_Info'],
+  'ScrollOfTeleportation.info': {
+    from: ['remixed', 'ScrollOfTeleportation_Info'],
+    edits: [['ge', 'ge du donjon']],
+    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+  },
   'ScrollOfTerror.name': ['shattered', 'items.scrolls.scrollofterror.name'],
   'ScrollOfTerror.flash': ['shattered', 'items.scrolls.scrollofterror.none'],
-  'ScrollOfTerror.one': ['shattered', 'items.scrolls.scrollofterror.one'],
+  'ScrollOfTerror.one': {
+    from: ['shattered', 'items.scrolls.scrollofterror.one'],
+    edits: [['et le/la %s fuit', ': {name} prend la fuite']],
+    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+  },
   'ScrollOfTerror.many': ['shattered', 'items.scrolls.scrollofterror.many'],
   'ScrollOfTerror.info': ['remixed', 'ScrollOfTerror_Info'],
-  'ScrollOfUpgrade.looksBetter': ['remixed', 'ScrollOfUpgrade_LooksBetter'],
+  'ScrollOfUpgrade.looksBetter': {
+    from: ['remixed', 'ScrollOfUpgrade_LooksBetter'],
+    edits: [["votre %s a l'air mieux", '{item} a meilleure allure']],
+    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+  },
   'ScrollOfUpgrade.name': ['shattered', 'items.scrolls.scrollofupgrade.name'],
   'ScrollOfUpgrade.title': ['remixed', 'ScrollOfUpgrade_InvTitle'],
-  'ScrollOfUpgrade.info': ['remixed', 'ScrollOfUpgrade_Info'],
-  'ScrollOfWipeOut.blinded': { from: ['remixed', 'Scroll_Blinded'], reason: '只差引号和空白' },
+  'ScrollOfUpgrade.info': {
+    from: ['remixed', 'ScrollOfUpgrade_Info'],
+    edits: [
+      [
+        " sceptre sera plus puissant et aura plus de charges; une arme infligera plus de dommages et atteindra plus souvent sa cible; une armure résistera à plus de coups; l'effet dune bague",
+        "e baguette sera plus puissante et aura plus de charges; une arme infligera plus de dommages et atteindra plus souvent sa cible; une armure résistera à plus de coups; l'effet d'un anneau",
+      ],
+    ],
+    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+  },
+  'ScrollOfWipeOut.blinded': {
+    from: ['remixed', 'Scroll_Blinded'],
+    reason: '只差引号和空白',
+  },
+  'ScrollOfWipeOut.name': {
+    own: '自译，未经母语者审校',
+  },
+  'ScrollOfWipeOut.info': {
+    own: '自译，未经母语者审校',
+  },
 } satisfies TranslationSources<typeof en>;

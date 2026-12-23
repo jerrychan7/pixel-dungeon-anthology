@@ -16,17 +16,21 @@ export default {
   },
   DriedRose: {
     name: 'Vertrocknete Rose',
+    info: 'Die Rose ist längst vertrocknet, hat aber irgendwie noch alle Blütenblätter.',
   },
   DwarfToken: {
     name: 'Zwergenmünze',
     info: 'Viele Zwerge und einige ihrer größten Kreationen trugen diese kleinen Metallstücke mit unbekanntem Verwendungszweck mit sich. Vielleicht ist das Schmuck, oder eine Art Ausweis? Zwerge sind und bleiben eigenartig.',
   },
   PhantomFish: {
+    name: 'Phantomfisch',
     invisible: 'Du siehst, wie deine Hände unsichtbar werden!',
+    info: 'Diesen winzigen durchscheinenden Fisch kann man an der Luft kaum sehen. Im Wasser wird er praktisch unsichtbar.',
   },
   Pickaxe: {
     noVein: 'Es gibt keine Goldader in der Nähe.',
     name: 'Spitzhacke',
+    info: 'Ein großes, stabiles Werkzeug zum Zerschlagen von Gestein. Wahrscheinlich lässt es sich auch als Waffe benutzen.',
   },
   RatSkull: {
     name: 'großer Rattenschädel',

@@ -6,8 +6,12 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   describeCell: {
+    crystalChest: 'Kristalltruhe',
+    inside:
+      'Du siehst darin: {item}. Zum Öffnen der Truhe brauchst du aber einen goldenen Schlüssel.',
     unknown: 'Du weißt nicht, was sich hier befindet.',
     nothing: 'Hier ist nichts.',
+    sale: 'ZU VERKAUFEN: {item} - {price}g',
     chest: 'Truhe',
     lockedChest: 'Verschlossene Truhe',
     tomb: 'Grabmal',
@@ -17,6 +21,11 @@ export default {
       'Dieses uralte Grabmal könnte etwas nützliches beinhalten, doch sein Besitzer hätte sicherlich etwas dagegen, wenn du sein Grab plünderst.',
     remains:
       'Das hier ist alles, was noch von deinem Vorgänger übrig ist. Vielleicht lässt sich hier etwas Wertvolles finden.',
+    needKey:
+      'Du erfährst erst, was darin ist, wenn du sie öffnest! Dafür brauchst du aber einen goldenen Schlüssel.',
+    mobStatus: '{status}.',
   },
-  heroSheet: { title: 'Stufe {level} {className}' },
+  heroSheet: {
+    title: 'Stufe {level} {className}',
+  },
 } satisfies Translation<typeof en, 'de'>;

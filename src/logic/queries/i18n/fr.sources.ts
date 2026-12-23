@@ -5,8 +5,17 @@ import type { en } from './en';
 
 // 每条取自哪个仓库的哪一条；第三项是取用时去掉的后缀。own 是没照抄的原因。
 export default {
+  'describeCell.crystalChest': {
+    own: '自译，未经母语者审校',
+  },
+  'describeCell.inside': {
+    own: '自译，未经母语者审校',
+  },
   'describeCell.unknown': ['shattered', 'scenes.gamescene.dont_know'],
   'describeCell.nothing': ['remixed', 'WndInfoCell_Nothing'],
+  'describeCell.sale': {
+    own: '自译，未经母语者审校',
+  },
   'describeCell.chest': ['shattered', 'items.heap.chest'],
   'describeCell.lockedChest': ['shattered', 'items.heap.locked_chest'],
   'describeCell.tomb': ['shattered', 'items.heap.tomb'],
@@ -14,4 +23,11 @@ export default {
   'describeCell.wontKnow': ['shattered', 'items.heap.chest_desc'],
   'describeCell.owner': ['shattered', 'items.heap.tomb_desc'],
   'describeCell.remains': ['shattered', 'items.heap.remains_desc'],
+  'describeCell.needKey': {
+    own: '自译，未经母语者审校',
+  },
+  'describeCell.mobStatus': {
+    own: '自译，未经母语者审校',
+  },
+  'heroSheet.title': ['shattered', 'windows.wndgameinprogress.title'],
 } satisfies TranslationSources<typeof en>;

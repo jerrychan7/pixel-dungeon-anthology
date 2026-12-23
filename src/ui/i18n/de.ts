@@ -30,4 +30,47 @@ export default {
     reforge: 'WIEDERVERWERTEN',
     plant: 'PFLANZEN',
   },
+  About: {
+    sourceCode: 'Quellcode dieser Version',
+    licenses: 'Lizenzen',
+  },
+  Language: {
+    loadFailed: '{name} konnte nicht geladen werden. Englisch wird angezeigt.',
+    retry: 'Erneut',
+    retrying: 'Neuer Versuch…',
+    stillFailed: '{name} konnte immer noch nicht geladen werden. Prüfe deine Verbindung.',
+    refresh: 'Das Spiel wurde aktualisiert. Bitte lade die Seite neu.',
+    close: 'Schließen',
+  },
+  App: {
+    pageTitle: 'Pixel Dungeon Anthology: Web-Edition',
+    readingSaves: 'Spielstände werden gelesen...',
+    loadingImages: 'Bilder werden geladen',
+    imageProgress: 'Ladefortschritt der Bilder',
+    retry: 'Erneut versuchen',
+    slow: 'Das dauert lange. Du kannst weiter warten oder die Seite neu laden.',
+    saveFailed:
+      'Das Spiel konnte nicht gespeichert werden. Wenn du die Seite jetzt schließt, geht Fortschritt verloren.',
+  },
+  Failure: {
+    openSavesDetail: 'Der Browser konnte die Spielstand-Datenbank nicht öffnen.',
+    saveSlowDetail: 'Das Speichern dauert zu lange.',
+    seeConsole: 'Einzelheiten stehen in der Browserkonsole.',
+    startFailed: 'Das Spiel konnte nicht starten. Bitte lade die Seite neu.',
+    unsupported: 'Dieser Browser kann das Spiel nicht ausführen.',
+    unsupportedDetail:
+      'Dem Browser fehlen Funktionen, die das Speichern braucht (navigator.locks und IndexedDB). Das passiert, wenn der Browser zu alt ist oder das Spiel über eine http-Adresse im lokalen Netz geöffnet wird: Nutze https oder localhost.',
+    readSaves: 'Spielstände konnten nicht gelesen werden.',
+    openElsewhere:
+      'Das Spiel ist schon in einem anderen Tab geöffnet. Schließe diesen und drücke „Erneut versuchen“.',
+    images: 'Die Bilder konnten nicht geladen werden.',
+    imagesDetail: 'Nicht geladene Bilder: {count} ({names}).',
+    crashed: 'Im Spiel ist etwas schiefgelaufen. Bitte lade die Seite neu.',
+    screen: 'Auf dem Bildschirm ist etwas schiefgelaufen. Bitte lade die Seite neu.',
+    screenStart: 'Der Bildschirm konnte nicht gestartet werden.',
+    webgl2:
+      'Dieser Browser kann WebGL2 nicht öffnen, daher kann der Dungeon nicht gezeichnet werden. Nutze einen neueren Browser oder aktiviere die Hardwarebeschleunigung in den Browsereinstellungen.',
+    endRun: 'Beim Beenden dieses Durchlaufs ist etwas schiefgelaufen. Bitte lade die Seite neu.',
+    listSeparator: ', ',
+  },
 } satisfies Translation<typeof en, 'de'>;

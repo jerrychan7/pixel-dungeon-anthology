@@ -7,21 +7,37 @@ import type { Translation } from '@shared/i18n';
 export default {
   Toolbar: {
     examinePrompt: 'Wähle ein Element zum Untersuchen',
+    label: 'Werkzeugleiste',
     wait: 'Warten',
     search: 'suchen',
     examine: 'Untersuchen',
     inventory: 'Inventar',
   },
   QuickSlot: {
-    selectItem: 'Wähle ein Item für den Schnellzugriff',
+    selectItem: 'Wähle einen Gegenstand für den Schnellzugriff',
+    empty: 'Leerer Schnellzugriff',
+  },
+  AttackIndicator: {
+    attack: '{name} angreifen',
   },
   Banner: {
     gameOver: 'Game Over',
+    bossSlain: 'Boss besiegt',
+  },
+  BusyIndicator: {
+    busy: 'Beschäftigt',
+  },
+  DangerIndicator: {
+    visibleEnemies: 'Sichtbare Gegner: {count}',
   },
   LootIndicator: {
     pickUp: 'Aufsammeln',
   },
+  ResumeButton: {
+    resume: 'Weiter',
+  },
   StatusPane: {
+    hero: 'Held',
     health: 'Leben',
     menu: 'Menü',
   },

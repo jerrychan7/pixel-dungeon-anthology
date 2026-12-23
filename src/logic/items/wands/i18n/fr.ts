@@ -13,7 +13,9 @@ export default {
     weapon: 'Vous pouvez utiliser cette baguette comme une arme de mêlée.',
     fizzles: 'Votre baguette pétille, elle ne doit plus avoir assez de charges',
     selfTarget: 'Vous ne pouvez pas vous cibler !',
+    identify: 'Vous êtes maintenant assez familiarisé avec cet objet : {item}.',
     prompt: 'Choisissez la direction où tirer',
+    broken: "{item} (hors d'usage)",
     unknownName: 'Baguette {wood}',
     woods: {
       holly: 'de houx',
@@ -33,9 +35,11 @@ export default {
   WandOfAmok: {
     name: "Baguette d'amok",
     nothing: "il ne s'est rien passé",
+    info: 'La lumière violette de cette baguette plonge la cible dans une folie furieuse : elle attaque au hasard les créatures proches.',
   },
   WandOfAvalanche: {
     name: "Baguette d'avalanche",
+    killed: "Vous vous êtes tué avec votre propre baguette d'avalanche...",
     info: "Quand une décharge de cette baguette atteint un mur (ou un quelconque obstacle solide) elle déclenche un éboulement, blessant et étourdissant toutes les créatures dans la zone d'effet.",
   },
   WandOfBlink: {
@@ -48,31 +52,42 @@ export default {
   },
   WandOfFirebolt: {
     name: 'Baguette de feu',
-    info: "Cette baguette magique relâche des boules de feu magiques. Elles brûleront toutes les zones inflammables, et blesseront et brûleront les créatures qu'elles touchent.",
+    killed: 'Vous vous êtes tué avec votre propre baguette de feu...',
+    info: "Cette baguette magique relâche des boules de feu magiques. Elles brûleront toutes les zones inflammables, et infligeront des dommages aux créatures qu'elles touchent, en les brûlant.",
   },
   WandOfFlock: {
     baa1: 'Bèèè !',
     baa2: 'Bèèè ?',
     baa3: 'Bèèè !',
+    baa4: 'Bèèè...',
     name: 'Baguette de troupeau',
+    info: 'Un petit coup de cette baguette invoque un troupeau de moutons magiques, créant un obstacle temporaire et infranchissable.',
     sheep: 'mouton',
+    sheepInfo:
+      "C'est un mouton magique. Qu'a-t-il de si magique ? Vous ne pouvez pas le tuer. Il restera là à ruminer, le regard vide, jusqu'à ce qu'il disparaisse par magie.",
   },
   WandOfLightning: {
     name: 'baguette de foudre',
     killed: 'Vous vous êtes tué vous-même avec votre propre baguette de foudre....',
+    info: 'Cette baguette fait jaillir des arcs électriques mortels, qui infligent des dégâts à plusieurs créatures proches les unes des autres.',
   },
   WandOfMagicMissile: {
     selectWand: 'Choisissez une baguette à améliorer',
     disenchanted:
-      'Vous avez désenchanté la baguette de missile magique et utilisé son essence magique pour améliorer votre {item}',
+      'Vous avez désenchanté la baguette de projectile magique et utilisé son essence pour améliorer un objet : {item}.',
     name: 'baguette de projectile magique',
+    killed: 'Vous vous êtes tué avec votre propre baguette de projectile magique...',
+    info: "Cette baguette lance des projectiles d'énergie magique pure, infligeant des dégâts modérés à la créature visée.",
   },
   WandOfPoison: {
     name: 'Baguette de poison',
     nothing: "il ne s'est rien passé",
+    info: "Le souffle infâme de ce bout de bois tordu inocule à sa cible un venin mortel. Une créature empoisonnée subit des dégâts périodiques jusqu'à la fin de l'effet. La durée de l'effet augmente avec le niveau de la baguette.",
   },
   WandOfReach: {
-    transported: 'Vous avez transporté magiquement {item} dans votre sac',
+    transported: 'Transporté par magie dans votre sac : {item}',
+    name: 'baguette de portée',
+    info: "Cette baguette utilitaire permet de saisir des objets à distance et d'échanger sa place avec des ennemis. Les ondes magiques qu'elle émet affectent toutes les cases sur leur passage : elles déclenchent les pièges, piétinent les hautes herbes, ouvrent les portes fermées et ferment les portes ouvertes.",
   },
   WandOfRegrowth: {
     name: 'baguette de repousse',
@@ -86,7 +101,7 @@ export default {
   },
   WandOfTeleportation: {
     name: 'Baguette de téléportation',
-    teleported: '{name} a téléporté {target} quelque part',
+    teleported: '{name} : {target} se retrouve ailleurs',
     nothing: "il ne s'est rien passé",
     info: "Le tir de cette baguette téléportera une créature contre sa volonté à un endroit aléatoire de l'étage.",
   },

@@ -5,12 +5,21 @@ import type { en } from './en';
 
 // 第三项是取用时去掉的后缀。own 是没照抄的原因。
 export default {
-  'Wand.wood': { from: ['remixed', 'Wand_Wood'], reason: '只差引号和空白' },
+  'Wand.wood': {
+    from: ['remixed', 'Wand_Wood'],
+    reason: '只差引号和空白',
+  },
   'Wand.damage': ['remixed', 'Wand_Damage'],
   'Wand.weapon': ['remixed', 'Wand_Weapon'],
   'Wand.fizzles': ['remixed', 'Wand_Fizzles'],
   'Wand.selfTarget': ['shattered', 'items.wands.wand.self_target'],
+  'Wand.identify': {
+    own: '自译，未经母语者审校',
+  },
   'Wand.prompt': ['remixed', 'Wand_Prompt'],
+  'Wand.broken': {
+    own: '自译，未经母语者审校',
+  },
   'Wand.unknownName': ['remixed', 'Wand_Name'],
   'Wand.woods.holly': ['remixed', 'Wand_Wood_Types_0'],
   'Wand.woods.yew': ['remixed', 'Wand_Wood_Types_1'],
@@ -26,27 +35,120 @@ export default {
   'Wand.woods.birch': ['remixed', 'Wand_Wood_Types_11'],
   'WandOfAmok.name': ['remixed', 'WandOfAmok_Name'],
   'WandOfAmok.nothing': ['remixed', 'WandOfAmok_Info1'],
+  'WandOfAmok.info': {
+    own: '自译，未经母语者审校',
+  },
   'WandOfAvalanche.name': ['remixed', 'WandOfAvalanche_Name'],
+  'WandOfAvalanche.killed': {
+    own: '自译，未经母语者审校',
+  },
   'WandOfAvalanche.info': ['remixed', 'WandOfAvalanche_Info'],
   'WandOfBlink.name': ['remixed', 'WandOfBlink_Name'],
   'WandOfBlink.info': ['remixed', 'WandOfBlink_Info'],
   'WandOfDisintegration.name': ['shattered', 'items.wands.wandofdisintegration.name'],
   'WandOfDisintegration.info': ['remixed', 'WandOfDisintegration_Info'],
   'WandOfFirebolt.name': ['remixed', 'WandOfFirebolt_Name'],
-  'WandOfFirebolt.info': ['remixed', 'WandOfFirebolt_Info'],
+  'WandOfFirebolt.killed': {
+    own: '自译，未经母语者审校',
+  },
+  'WandOfFirebolt.info': {
+    from: ['remixed', 'WandOfFirebolt_Info'],
+    edits: [
+      [
+        "blesseront et brûleront les créatures qu'elles touche",
+        "infligeront des dommages aux créatures qu'elles touchent, en les brûla",
+      ],
+    ],
+    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+  },
   'WandOfFlock.baa1': ['shattered', 'actors.mobs.npcs.sheep.baa!'],
   'WandOfFlock.baa2': ['shattered', 'actors.mobs.npcs.sheep.baa?'],
   'WandOfFlock.baa3': ['shattered', 'actors.mobs.npcs.sheep.baa!'],
+  'WandOfFlock.baa4': {
+    own: '自译，未经母语者审校',
+  },
   'WandOfFlock.name': ['remixed', 'WandOfFlock_Name'],
+  'WandOfFlock.info': {
+    from: ['remixed', 'WandOfFlock_Info'],
+    edits: [['ainsi un obstacle temporaire impénétr', 'un obstacle temporaire et infranchiss']],
+    reason: '订正原译文的错误，按术语对照表统一',
+  },
   'WandOfFlock.sheep': ['shattered', 'actors.mobs.npcs.sheep.name'],
+  'WandOfFlock.sheepInfo': {
+    from: ['remixed', 'Sheep_Desc'],
+    edits: [
+      [
+        'y a-t-il de si magique chez lui ? On ne peut pas le tuer. Il restera là, en mâchant du foin',
+        'a-t-il de si magique ? Vous ne pouvez pas le tuer. Il restera là à ruminer',
+      ],
+    ],
+    reason: '订正原译文的错误，按术语对照表统一',
+  },
   'WandOfLightning.name': ['shattered', 'items.wands.wandoflightning.name'],
   'WandOfLightning.killed': ['shattered', 'items.wands.wandoflightning.ondeath'],
+  'WandOfLightning.info': {
+    from: ['remixed', 'WandOfLightning_Info'],
+    edits: [
+      [
+        'invoque des arcs électriques mortels, qui infligent des dommages à plusieurs créatures qui se tiennent les unes à côté',
+        'fait jaillir des arcs électriques mortels, qui infligent des dégâts à plusieurs créatures proches les unes',
+      ],
+    ],
+    reason: '订正原译文的错误，按术语对照表统一',
+  },
   'WandOfMagicMissile.selectWand': ['remixed', 'WandOfMagicMissile_SelectWand'],
-  'WandOfMagicMissile.disenchanted': ['remixed', 'WandOfMagicMissile_Desinchanted'],
+  'WandOfMagicMissile.disenchanted': {
+    from: ['remixed', 'WandOfMagicMissile_Desinchanted'],
+    edits: [
+      [
+        'missile magique et utilisé son essence magique pour améliorer votre %s',
+        'projectile magique et utilisé son essence pour améliorer un objet : {item}.',
+      ],
+    ],
+    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+  },
   'WandOfMagicMissile.name': ['shattered', 'items.wands.wandofmagicmissile.name'],
+  'WandOfMagicMissile.killed': {
+    own: '自译，未经母语者审校',
+  },
+  'WandOfMagicMissile.info': {
+    from: ['remixed', 'WandOfMagicMissile_Info'],
+    edits: [
+      [
+        "missiles d'énergie magique pure, infligeant des dommages moyens à une créature cibl",
+        "projectiles d'énergie magique pure, infligeant des dégâts modérés à la créature vis",
+      ],
+    ],
+    reason: '订正原译文的错误，按术语对照表统一',
+  },
   'WandOfPoison.name': ['remixed', 'WandOfPoison_Name'],
   'WandOfPoison.nothing': ['remixed', 'WandOfAmok_Info1'],
-  'WandOfReach.transported': ['remixed', 'WandOfTelekinesis_YouNowHave'],
+  'WandOfPoison.info': {
+    from: ['remixed', 'WandOfPoison_Info'],
+    edits: [
+      [
+        "vil souffle de ce morceau de bois tordu imprégnera sa cible avec un venin mortel. Une créature empoisonnée souffrira de dégâts périodiques jusqu'à la fin de l'effet. La durée de l'effet augmente avec le niveau du sceptr",
+        "souffle infâme de ce bout de bois tordu inocule à sa cible un venin mortel. Une créature empoisonnée subit des dégâts périodiques jusqu'à la fin de l'effet. La durée de l'effet augmente avec le niveau de la baguett",
+      ],
+    ],
+    reason: '订正原译文的错误，按术语对照表统一',
+  },
+  'WandOfReach.transported': {
+    from: ['remixed', 'WandOfTelekinesis_YouNowHave'],
+    edits: [
+      [
+        'Vous avez transporté magiquement %s dans votre sac',
+        'Transporté par magie dans votre sac : {item}',
+      ],
+    ],
+    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+  },
+  'WandOfReach.name': {
+    own: '自译，未经母语者审校',
+  },
+  'WandOfReach.info': {
+    own: '自译，未经母语者审校',
+  },
   'WandOfRegrowth.name': ['shattered', 'items.wands.wandofregrowth.name'],
   'WandOfRegrowth.nothing': ['remixed', 'WandOfAmok_Info1'],
   'WandOfRegrowth.info': {
@@ -58,7 +160,11 @@ export default {
   'WandOfSlowness.nothing': ['remixed', 'WandOfAmok_Info1'],
   'WandOfSlowness.info': ['remixed', 'WandOfSlowness_Info'],
   'WandOfTeleportation.name': ['remixed', 'WandOfTeleportation_Name'],
-  'WandOfTeleportation.teleported': ['remixed', 'WandOfTeleportation_Info1'],
+  'WandOfTeleportation.teleported': {
+    from: ['remixed', 'WandOfTeleportation_Info1'],
+    edits: [['%1$s a téléporté %2$s quelque part', '{name} : {target} se retrouve ailleurs']],
+    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+  },
   'WandOfTeleportation.nothing': ['remixed', 'WandOfAmok_Info1'],
   'WandOfTeleportation.info': ['remixed', 'WandOfTeleportation_Info'],
 } satisfies TranslationSources<typeof en>;
