@@ -13,7 +13,8 @@
         "de": ["Attentäter"],
         "es": ["asesino"],
         "pt-BR": ["assassino"],
-        "id": ["pembunuh"]
+        "id": ["pembunuh"],
+        "ms": ["pembunuh"]
       }
     },
     {
@@ -29,7 +30,8 @@
         "fr": ["sac à dos"],
         "es": ["mochila"],
         "pt-BR": ["mochila"],
-        "id": ["ransel"]
+        "id": ["ransel"],
+        "ms": ["beg galas"]
       },
       "sentences": false
     },
@@ -46,7 +48,8 @@
         "fr": ["mage de guerre"],
         "es": ["mago de batalla"],
         "pt-BR": ["mago de batalha"],
-        "id": ["penyihir tempur"]
+        "id": ["penyihir tempur"],
+        "ms": ["ahli sihir perang"]
       }
     },
     {
@@ -62,7 +65,8 @@
         "fr": ["berserker"],
         "es": ["frenético"],
         "pt-BR": ["berserker"],
-        "id": ["pengamuk"]
+        "id": ["pengamuk"],
+        "ms": ["pengamuk"]
       },
       "from": {
         "fr": "自译"
@@ -81,7 +85,8 @@
         "fr": ["traceur"],
         "es": ["acróbata"],
         "pt-BR": ["corredor"],
-        "id": ["pelari bebas"]
+        "id": ["pelari bebas"],
+        "ms": ["pelari bebas"]
       },
       "from": {
         "ja": "自译"
@@ -100,7 +105,8 @@
         "fr": ["gladiateur"],
         "es": ["gladiador"],
         "pt-BR": ["gladiador"],
-        "id": ["gladiator"]
+        "id": ["gladiator"],
+        "ms": ["gladiator"]
       }
     },
     {
@@ -116,7 +122,8 @@
         "fr": ["chasseresse"],
         "es": ["cazadora"],
         "pt-BR": ["caçadora"],
-        "id": ["pemburu"]
+        "id": ["pemburu"],
+        "ms": ["pemburu"]
       },
       "note": "四个职业之一"
     },
@@ -132,7 +139,8 @@
         "de": ["Magier"],
         "es": ["mago"],
         "pt-BR": ["mago"],
-        "id": ["penyihir"]
+        "id": ["penyihir"],
+        "ms": ["ahli sihir"]
       },
       "note": "四个职业之一"
     },
@@ -149,7 +157,8 @@
         "fr": ["voleur"],
         "es": ["pícaro"],
         "pt-BR": ["ladino"],
-        "id": ["penjahat"]
+        "id": ["penjahat"],
+        "ms": ["penyamun"]
       },
       "note": "四个职业之一"
     },
@@ -166,7 +175,8 @@
         "fr": ["tireuse d'élite"],
         "es": ["francotiradora"],
         "pt-BR": ["atiradora"],
-        "id": ["penembak jitu"]
+        "id": ["penembak jitu"],
+        "ms": ["penembak hendap"]
       }
     },
     {
@@ -182,7 +192,8 @@
         "fr": ["gardienne"],
         "es": ["guardabosques"],
         "pt-BR": ["Guardiã"],
-        "id": ["penjaga"]
+        "id": ["penjaga"],
+        "ms": ["pelindung"]
       }
     },
     {
@@ -198,7 +209,8 @@
         "fr": ["sorcier"],
         "es": ["brujo"],
         "pt-BR": ["bruxo"],
-        "id": ["warlock"]
+        "id": ["warlock"],
+        "ms": ["dukun"]
       }
     },
     {
@@ -214,7 +226,8 @@
         "fr": ["guerrier"],
         "es": ["guerrero"],
         "pt-BR": ["guerreiro"],
-        "id": ["pejuang"]
+        "id": ["pejuang"],
+        "ms": ["satria"]
       },
       "note": "四个职业之一"
     },
@@ -233,7 +246,8 @@
         "fr": ["précision", "précis"],
         "es": ["precisión", "precis", "puntería", "certer"],
         "pt-BR": ["precisão", "precis"],
-        "id": ["akurasi", "akurat"]
+        "id": ["akurasi", "akurat"],
+        "ms": ["ketepatan", "tepat"]
       }
     },
     {
@@ -251,7 +265,8 @@
         "fr": ["armure"],
         "es": ["armadura"],
         "pt-BR": ["armadura"],
-        "id": ["zirah"]
+        "id": ["zirah"],
+        "ms": ["zirah"]
       },
       "except": [
         {
@@ -276,7 +291,8 @@
         "fr": ["badge"],
         "es": ["medalla"],
         "pt-BR": ["emblema"],
-        "id": ["lencana"]
+        "id": ["lencana"],
+        "ms": ["lencana"]
       },
       "except": [
         {
@@ -306,7 +322,8 @@
         "fr": ["boss"],
         "es": ["jefe"],
         "pt-BR": ["chefe", "boss"],
-        "id": ["bos"]
+        "id": ["bos"],
+        "ms": ["bos"]
       }
     },
     {
@@ -324,7 +341,8 @@
         "fr": ["cassé", "cass", "brisé"],
         "es": ["roto", "romp"],
         "pt-BR": ["quebrado", "quebr"],
-        "id": ["rusak", "patah"]
+        "id": ["rusak", "patah"],
+        "ms": ["rosak"]
       },
       "except": [
         {
@@ -374,7 +392,8 @@
         "fr": ["niveau"],
         "es": ["nivel"],
         "pt-BR": ["nível"],
-        "id": ["level"]
+        "id": ["level"],
+        "ms": ["tahap"]
       },
       "from": {
         "de": "自译"
@@ -395,7 +414,8 @@
         "fr": ["malédiction", "maudit"],
         "es": ["maldición", "maldi", "maldito"],
         "pt-BR": ["maldição", "amaldiço", "maldi"],
-        "id": ["kutuk"]
+        "id": ["kutuk"],
+        "ms": ["sumpah"]
       }
     },
     {
@@ -413,7 +433,8 @@
         "fr": ["dommage", "dégât"],
         "es": ["daño"],
         "pt-BR": ["dano"],
-        "id": ["kerusakan", "rusak", "melukai", "terluka"]
+        "id": ["kerusakan", "rusak", "melukai", "terluka"],
+        "ms": ["kecederaan", "cedera"]
       }
     },
     {
@@ -431,7 +452,8 @@
         "fr": ["étage", "profondeur"],
         "es": ["piso", "profundidad"],
         "pt-BR": ["andar"],
-        "id": ["lantai", "kedalaman"]
+        "id": ["lantai", "kedalaman"],
+        "ms": ["aras", "kedalaman"]
       }
     },
     {
@@ -449,7 +471,8 @@
         "fr": ["donjon"],
         "es": ["mazmorra"],
         "pt-BR": ["masmorra"],
-        "id": ["dungeon"]
+        "id": ["dungeon"],
+        "ms": ["kurungan bawah tanah"]
       },
       "except": [
         {
@@ -544,7 +567,8 @@
         "fr": ["enchantement", "enchant"],
         "es": ["encantamiento", "encant"],
         "pt-BR": ["encantamento", "encant"],
-        "id": ["enchantment", "sihir"]
+        "id": ["enchantment", "sihir"],
+        "ms": ["sihir"]
       },
       "except": [
         {
@@ -624,7 +648,8 @@
         "fr": ["équiper", "équip"],
         "es": ["equipar", "equip"],
         "pt-BR": ["equipar", "equip"],
-        "id": ["pakai", "dipakai", "memakai", "lepas"]
+        "id": ["pakai", "dipakai", "memakai", "lepas"],
+        "ms": ["pakai", "memakai", "dipakai"]
       },
       "except": [
         {
@@ -684,7 +709,8 @@
         "fr": ["esquiver", "esquiv"],
         "es": ["esquivar", "esquiv", "evad"],
         "pt-BR": ["esquivar", "esquiv", "desvi", "evit"],
-        "id": ["hindar", "elak"]
+        "id": ["hindar", "elak"],
+        "ms": ["elak"]
       }
     },
     {
@@ -702,7 +728,8 @@
         "fr": ["expérience"],
         "es": ["experiencia"],
         "pt-BR": ["experiência"],
-        "id": ["pengalaman"]
+        "id": ["pengalaman"],
+        "ms": ["pengalaman"]
       }
     },
     {
@@ -720,7 +747,8 @@
         "fr": ["glyphe"],
         "es": ["glifo"],
         "pt-BR": ["glifo"],
-        "id": ["glyph"]
+        "id": ["glyph"],
+        "ms": ["glif"]
       }
     },
     {
@@ -738,7 +766,8 @@
         "fr": ["santé", "vie", "PV"],
         "es": ["vida", "salud"],
         "pt-BR": ["vida", "saúde"],
-        "id": ["HP", "kesehatan", "penyembuhan"]
+        "id": ["HP", "kesehatan", "penyembuhan"],
+        "ms": ["hayat", "kesihatan"]
       },
       "except": [
         {
@@ -768,7 +797,8 @@
         "fr": ["faim"],
         "es": ["hambre", "hambr"],
         "pt-BR": ["fome"],
-        "id": ["lapar"]
+        "id": ["lapar"],
+        "ms": ["lapar"]
       }
     },
     {
@@ -786,7 +816,8 @@
         "fr": ["identifier", "identifi"],
         "es": ["identificar", "identific"],
         "pt-BR": ["identificar", "identific"],
-        "id": ["identifikasi", "mengenali", "dikenali"]
+        "id": ["identifikasi", "mengenali", "dikenali"],
+        "ms": ["kenal pasti", "dikenal pasti", "pengecaman", "mengenal pasti"]
       },
       "except": [
         {
@@ -816,7 +847,8 @@
         "fr": ["clé", "clef"],
         "es": ["llave"],
         "pt-BR": ["chave"],
-        "id": ["kunci"]
+        "id": ["kunci"],
+        "ms": ["kunci"]
       }
     },
     {
@@ -834,7 +866,8 @@
         "fr": ["monstre"],
         "es": ["monstruo"],
         "pt-BR": ["monstro"],
-        "id": ["monster"]
+        "id": ["monster"],
+        "ms": ["raksasa"]
       }
     },
     {
@@ -852,7 +885,8 @@
         "fr": ["potion"],
         "es": ["poción", "pocion"],
         "pt-BR": ["poção", "poçõe"],
-        "id": ["ramuan"]
+        "id": ["ramuan"],
+        "ms": ["posyen"]
       }
     },
     {
@@ -870,7 +904,8 @@
         "fr": ["anneau"],
         "es": ["anillo"],
         "pt-BR": ["anel", "anéis"],
-        "id": ["cincin"]
+        "id": ["cincin"],
+        "ms": ["cincin"]
       },
       "from": {
         "ja": "自译"
@@ -891,7 +926,8 @@
         "fr": ["parchemin"],
         "es": ["pergamino"],
         "pt-BR": ["pergaminho"],
-        "id": ["gulungan"]
+        "id": ["gulungan"],
+        "ms": ["skrol"]
       },
       "from": {
         "ja": "自译"
@@ -919,7 +955,8 @@
         "fr": ["graine"],
         "es": ["semilla"],
         "pt-BR": ["semente"],
-        "id": ["benih", "biji"]
+        "id": ["benih", "biji"],
+        "ms": ["benih"]
       },
       "except": [
         {
@@ -944,7 +981,8 @@
         "fr": ["force"],
         "es": ["fuerza"],
         "pt-BR": ["força"],
-        "id": ["kekuatan", "Kkt"]
+        "id": ["kekuatan", "Kkt"],
+        "ms": ["kekuatan", "kkt"]
       },
       "except": [
         {
@@ -974,7 +1012,8 @@
         "fr": ["piège"],
         "es": ["trampa"],
         "pt-BR": ["armadilha"],
-        "id": ["jebakan"]
+        "id": ["jebakan"],
+        "ms": ["perangkap"]
       }
     },
     {
@@ -992,7 +1031,8 @@
         "fr": ["améliorer", "amélior"],
         "es": ["mejorar", "mejor", "actualiz"],
         "pt-BR": ["aprimorar", "atualiz", "melhor", "aprimor", "atualizar"],
-        "id": ["tingkatkan", "peningkatan", "meningkatkan"]
+        "id": ["tingkatkan", "peningkatan", "meningkatkan"],
+        "ms": ["naik taraf", "dinaik taraf", "menaik taraf"]
       }
     },
     {
@@ -1010,7 +1050,8 @@
         "fr": ["baguette", "sceptre"],
         "es": ["varita"],
         "pt-BR": ["varinha"],
-        "id": ["tongkat"]
+        "id": ["tongkat"],
+        "ms": ["tongkat sakti"]
       }
     },
     {
@@ -1028,7 +1069,8 @@
         "fr": ["arme"],
         "es": ["arma"],
         "pt-BR": ["arma"],
-        "id": ["senjata"]
+        "id": ["senjata"],
+        "ms": ["senjata"]
       },
       "except": [
         {
@@ -1051,7 +1093,8 @@
         "fr": ["amulette de Yendor"],
         "es": ["amuleto de yendor"],
         "pt-BR": ["amuleto de yendor"],
-        "id": ["Jimat Yendor"]
+        "id": ["Jimat Yendor"],
+        "ms": ["Azimat Yendor"]
       },
       "replaces": {
         "zh-Hans": ["Yendor护身符"],
@@ -1071,7 +1114,8 @@
         "fr": ["ankh"],
         "es": ["ankh"],
         "pt-BR": ["ankh"],
-        "id": ["Ankh"]
+        "id": ["Ankh"],
+        "ms": ["Ankh"]
       },
       "replaces": {
         "zh-Hans": ["复活十字架", "十字架"]
@@ -1090,7 +1134,8 @@
         "fr": ["kit pour armure"],
         "es": ["Kit para armadura"],
         "pt-BR": ["kit armadura"],
-        "id": ["perangkat zirah"]
+        "id": ["perangkat zirah"],
+        "ms": ["kit zirah"]
       }
     },
     {
@@ -1106,7 +1151,8 @@
         "fr": ["hache de guerre"],
         "es": ["hacha de combate"],
         "pt-BR": ["machado de batalha"],
-        "id": ["kapak perang"]
+        "id": ["kapak perang"],
+        "ms": ["kapak perang"]
       }
     },
     {
@@ -1122,7 +1168,8 @@
         "fr": ["bombe"],
         "es": ["bomba"],
         "pt-BR": ["bomba"],
-        "id": ["bom"]
+        "id": ["bom"],
+        "ms": ["bom"]
       },
       "sentences": false
     },
@@ -1138,7 +1185,8 @@
         "de": ["Bumerang"],
         "es": ["búmeran"],
         "pt-BR": ["bumerangue"],
-        "id": ["bumerang"]
+        "id": ["bumerang"],
+        "ms": ["bumerang"]
       },
       "replaces": {
         "zh-Hans": ["回力镖"]
@@ -1157,7 +1205,8 @@
         "fr": ["viande grillée"],
         "es": ["carne a la brasa"],
         "pt-BR": ["carne grelhada"],
-        "id": ["daging panggang"]
+        "id": ["daging panggang"],
+        "ms": ["daging dibakar dengan arang"]
       }
     },
     {
@@ -1173,7 +1222,8 @@
         "fr": ["armure en lin"],
         "es": ["armadura de tela"],
         "pt-BR": ["armadura de pano"],
-        "id": ["zirah kain"]
+        "id": ["zirah kain"],
+        "ms": ["zirah kain"]
       },
       "except": [
         {
@@ -1196,7 +1246,8 @@
         "fr": ["poussière d'os"],
         "es": ["polvo cadavérico"],
         "pt-BR": ["pó de cadáver"],
-        "id": ["debu mayat"]
+        "id": ["debu mayat"],
+        "ms": ["debu mayat"]
       }
     },
     {
@@ -1212,7 +1263,8 @@
         "fr": ["fléchette paralysante"],
         "es": ["dardo paralizante"],
         "pt-BR": ["dardo envenenado"],
-        "id": ["dart curare"]
+        "id": ["dart curare"],
+        "ms": ["damak kurare"]
       }
     },
     {
@@ -1228,7 +1280,8 @@
         "fr": ["dague"],
         "es": ["daga"],
         "pt-BR": ["adaga"],
-        "id": ["belati"]
+        "id": ["belati"],
+        "ms": ["belati"]
       }
     },
     {
@@ -1244,7 +1297,8 @@
         "fr": ["minerai d'or sombre"],
         "es": ["mineral de oro oscuro"],
         "pt-BR": ["minério de ouro escuro"],
-        "id": ["bijih emas gelap"]
+        "id": ["bijih emas gelap"],
+        "ms": ["bijih emas gelap"]
       }
     },
     {
@@ -1260,7 +1314,8 @@
         "fr": ["fléchette"],
         "es": ["dardo"],
         "pt-BR": ["dardo"],
-        "id": ["dart"]
+        "id": ["dart"],
+        "ms": ["damak"]
       },
       "sentences": false
     },
@@ -1277,7 +1332,8 @@
         "fr": ["Pot à rosée"],
         "es": ["frasco de rocío"],
         "pt-BR": ["frasco de orvalho"],
-        "id": ["botol embun"]
+        "id": ["botol embun"],
+        "ms": ["bekas embun"]
       },
       "except": [
         {
@@ -1300,7 +1356,8 @@
         "fr": ["perle de rosée"],
         "es": ["gota de rocío"],
         "pt-BR": ["gota de orvalho"],
-        "id": ["tetesan embun", "setetes embun"]
+        "id": ["tetesan embun", "setetes embun"],
+        "ms": ["titisan embun"]
       }
     },
     {
@@ -1316,7 +1373,8 @@
         "fr": ["rose séchée"],
         "es": ["rosa marchita"],
         "pt-BR": ["rosa murcha"],
-        "id": ["mawar kering"]
+        "id": ["mawar kering"],
+        "ms": ["bunga mawar kering"]
       }
     },
     {
@@ -1332,7 +1390,8 @@
         "fr": ["jeton de nain"],
         "es": ["token de enano"],
         "pt-BR": ["insígnia do anão"],
-        "id": ["token kurcaci"]
+        "id": ["token kurcaci"],
+        "ms": ["token orang kerdil"]
       }
     },
     {
@@ -1348,7 +1407,8 @@
         "fr": ["carpaccio gelé"],
         "es": ["carpaccio congelado"],
         "pt-BR": ["carpaccio congelado"],
-        "id": ["carpaccio beku"]
+        "id": ["carpaccio beku"],
+        "ms": ["carpaccio beku"]
       }
     },
     {
@@ -1364,7 +1424,8 @@
         "fr": ["crâne de rat géant"],
         "es": ["cráneo de rata gigante"],
         "pt-BR": ["crânio de rato gigante"],
-        "id": ["tengkorak tikus raksasa"]
+        "id": ["tengkorak tikus raksasa"],
+        "ms": ["tengkorak tikus gergasi"]
       }
     },
     {
@@ -1380,7 +1441,8 @@
         "fr": ["pertuisane"],
         "es": ["guja"],
         "pt-BR": ["glaive"],
-        "id": ["glaive"]
+        "id": ["glaive"],
+        "ms": ["glaive"]
       }
     },
     {
@@ -1396,7 +1458,8 @@
         "fr": ["or"],
         "es": ["oro"],
         "pt-BR": ["ouro"],
-        "id": ["emas"]
+        "id": ["emas"],
+        "ms": ["emas"]
       },
       "sentences": false
     },
@@ -1413,7 +1476,8 @@
         "fr": ["clé dorée"],
         "es": ["llave dorada"],
         "pt-BR": ["chave dourada"],
-        "id": ["kunci emas"]
+        "id": ["kunci emas"],
+        "ms": ["kunci emas"]
       },
       "from": {
         "fr": "自译"
@@ -1439,7 +1503,8 @@
         "fr": ["pot de miel"],
         "es": ["tarro de miel"],
         "pt-BR": ["pote de mel"],
-        "id": ["pot madu"]
+        "id": ["pot madu"],
+        "ms": ["pot madu"]
       }
     },
     {
@@ -1455,7 +1520,8 @@
         "fr": ["cape de la chasseresse"],
         "es": ["capa de cazadora"],
         "pt-BR": ["capa de caçadora"],
-        "id": ["jubah pemburu"]
+        "id": ["jubah pemburu"],
+        "ms": ["jubah selubung pemburu"]
       },
       "from": {
         "ja": "自译"
@@ -1474,7 +1540,8 @@
         "fr": ["fléchette incendiaire"],
         "es": ["dardo incendiario"],
         "pt-BR": ["dardo incendiário"],
-        "id": ["dart api"]
+        "id": ["dart api"],
+        "ms": ["damak pembakar"]
       }
     },
     {
@@ -1490,7 +1557,8 @@
         "fr": ["clé en fer"],
         "es": ["llave de acero"],
         "pt-BR": ["chave de ferro"],
-        "id": ["kunci besi"]
+        "id": ["kunci besi"],
+        "ms": ["kunci besi"]
       },
       "from": {
         "fr": "自译"
@@ -1516,7 +1584,8 @@
         "fr": ["javelot"],
         "es": ["jabalina"],
         "pt-BR": ["azagaia"],
-        "id": ["lembing"]
+        "id": ["lembing"],
+        "ms": ["lembing"]
       }
     },
     {
@@ -1532,7 +1601,8 @@
         "fr": ["anneau de clé"],
         "es": ["Llavero"],
         "pt-BR": ["chaveiro"],
-        "id": ["gantungan kunci"]
+        "id": ["gantungan kunci"],
+        "ms": ["gelang kunci"]
       }
     },
     {
@@ -1548,7 +1618,8 @@
         "fr": ["poing américain"],
         "es": ["nudillera"],
         "pt-BR": ["Soco Inglês"],
-        "id": ["keling tinju"]
+        "id": ["keling tinju"],
+        "ms": ["buku lima besi"]
       }
     },
     {
@@ -1564,7 +1635,8 @@
         "fr": ["armure de cuir"],
         "es": ["armadura de cuero"],
         "pt-BR": ["armadura de couro"],
-        "id": ["zirah kulit"]
+        "id": ["zirah kulit"],
+        "ms": ["zirah kulit"]
       }
     },
     {
@@ -1580,7 +1652,8 @@
         "fr": ["balise de Lloyd"],
         "es": ["baliza de lloyd"],
         "pt-BR": ["Transmissor de Lloyd"],
-        "id": ["suar Lloyd"]
+        "id": ["suar Lloyd"],
+        "ms": ["suar Lloyd"]
       },
       "from": {
         "de": "自译"
@@ -1599,7 +1672,8 @@
         "fr": ["épée longue"],
         "es": ["espada larga"],
         "pt-BR": ["espada longa"],
-        "id": ["pedang panjang"]
+        "id": ["pedang panjang"],
+        "ms": ["pedang panjang"]
       }
     },
     {
@@ -1615,7 +1689,8 @@
         "fr": ["masse"],
         "es": ["maza"],
         "pt-BR": ["clava"],
-        "id": ["gada"]
+        "id": ["gada"],
+        "ms": ["gada"]
       },
       "sentences": false
     },
@@ -1632,7 +1707,8 @@
         "fr": ["robe de mage"],
         "es": ["túnica de mago"],
         "pt-BR": ["robe de mago"],
-        "id": ["jubah penyihir"]
+        "id": ["jubah penyihir"],
+        "ms": ["jubah ahli sihir"]
       }
     },
     {
@@ -1648,7 +1724,8 @@
         "fr": ["armure de mailles"],
         "es": ["armadura de malla"],
         "pt-BR": ["armadura de malha"],
-        "id": ["zirah rantai"]
+        "id": ["zirah rantai"],
+        "ms": ["zirah rantai"]
       }
     },
     {
@@ -1664,7 +1741,8 @@
         "fr": ["viande mystérieuse"],
         "es": ["carne misteriosa"],
         "pt-BR": ["carne misteriosa"],
-        "id": ["daging misterius"]
+        "id": ["daging misterius"],
+        "ms": ["daging misteri"]
       }
     },
     {
@@ -1680,7 +1758,8 @@
         "fr": ["ration hors de prix"],
         "es": ["ración de comida demasiado cara"],
         "pt-BR": ["ração acima do preço"],
-        "id": ["jatah makanan kemahalan"]
+        "id": ["jatah makanan kemahalan"],
+        "ms": ["catuan makanan terlalu mahal"]
       }
     },
     {
@@ -1696,7 +1775,8 @@
         "fr": ["tourte"],
         "es": ["empanada"],
         "pt-BR": ["salgado"],
-        "id": ["pastel"]
+        "id": ["pastel"],
+        "ms": ["pastri"]
       }
     },
     {
@@ -1712,7 +1792,8 @@
         "ja": ["幻の魚"],
         "ko": ["환영 물고기"],
         "ru": ["призрачная рыба", "призрачной рыбой"],
-        "id": ["ikan hantu"]
+        "id": ["ikan hantu"],
+        "ms": ["ikan hantu"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -1739,7 +1820,8 @@
         "fr": ["pioche"],
         "es": ["pico"],
         "pt-BR": ["picareta"],
-        "id": ["beliung"]
+        "id": ["beliung"],
+        "ms": ["beliung"]
       }
     },
     {
@@ -1755,7 +1837,8 @@
         "fr": ["armure de plates"],
         "es": ["armadura laminada"],
         "pt-BR": ["armadura de placa"],
-        "id": ["zirah pelat"]
+        "id": ["zirah pelat"],
+        "ms": ["zirah plat"]
       }
     },
     {
@@ -1771,7 +1854,8 @@
         "fr": ["potion d'expérience"],
         "es": ["Poción de experiencia"],
         "pt-BR": ["poção de experiência"],
-        "id": ["Ramuan Pengalaman"]
+        "id": ["Ramuan Pengalaman"],
+        "ms": ["Posyen Pengalaman"]
       }
     },
     {
@@ -1787,7 +1871,8 @@
         "fr": ["potion de froid"],
         "es": ["Poción de escarcha"],
         "pt-BR": ["poção gélida"],
-        "id": ["Ramuan Beku"]
+        "id": ["Ramuan Beku"],
+        "ms": ["Posyen Pembekuan"]
       }
     },
     {
@@ -1803,7 +1888,8 @@
         "fr": ["potion de soins"],
         "es": ["Poción de curación"],
         "pt-BR": ["poção da cura"],
-        "id": ["Ramuan Penyembuhan"]
+        "id": ["Ramuan Penyembuhan"],
+        "ms": ["Posyen Penyembuhan"]
       }
     },
     {
@@ -1819,7 +1905,8 @@
         "fr": ["potion d'invisibilité"],
         "es": ["Poción de invisibilidad"],
         "pt-BR": ["poção de invisibilidade"],
-        "id": ["Ramuan Tak Terlihat"]
+        "id": ["Ramuan Tak Terlihat"],
+        "ms": ["Posyen Halimunan"]
       }
     },
     {
@@ -1835,7 +1922,8 @@
         "fr": ["potion de lévitation"],
         "es": ["Poción de levitación"],
         "pt-BR": ["poção de levitação"],
-        "id": ["Ramuan Melayang"]
+        "id": ["Ramuan Melayang"],
+        "ms": ["Posyen Apungan"]
       }
     },
     {
@@ -1851,7 +1939,8 @@
         "fr": ["potion de feu liquide"],
         "es": ["Poción de llama líquida"],
         "pt-BR": ["poção da chama líquida"],
-        "id": ["Ramuan Api Cair"]
+        "id": ["Ramuan Api Cair"],
+        "ms": ["Posyen Cecair Berapi"]
       }
     },
     {
@@ -1867,7 +1956,8 @@
         "fr": ["Potion de Vigueur"],
         "es": ["Poción de Poder"],
         "pt-BR": ["Poção de Poder"],
-        "id": ["Ramuan Keperkasaan"]
+        "id": ["Ramuan Keperkasaan"],
+        "ms": ["Posyen Keperkasaan"]
       }
     },
     {
@@ -1883,7 +1973,8 @@
         "fr": ["potion de vision spirituelle"],
         "es": ["Poción de visión mental"],
         "pt-BR": ["poção de visão mental"],
-        "id": ["Ramuan Penglihatan Batin"]
+        "id": ["Ramuan Penglihatan Batin"],
+        "ms": ["Posyen Penglihatan Batin"]
       }
     },
     {
@@ -1899,7 +1990,8 @@
         "fr": ["potion de gaz paralysant"],
         "es": ["Poción de gas paralizante"],
         "pt-BR": ["poção de gás paralítico"],
-        "id": ["Ramuan Gas Pelumpuh"]
+        "id": ["Ramuan Gas Pelumpuh"],
+        "ms": ["Posyen Gas Pelumpuh"]
       }
     },
     {
@@ -1915,7 +2007,8 @@
         "fr": ["Potion de Purification"],
         "es": ["Poción de Purificación"],
         "pt-BR": ["Poção da Purificação"],
-        "id": ["Ramuan Pemurnian"]
+        "id": ["Ramuan Pemurnian"],
+        "ms": ["Posyen Pembersihan"]
       }
     },
     {
@@ -1931,7 +2024,8 @@
         "fr": ["potion de force"],
         "es": ["Poción de fuerza"],
         "pt-BR": ["poção da força"],
-        "id": ["Ramuan Kekuatan"]
+        "id": ["Ramuan Kekuatan"],
+        "ms": ["Posyen Kekuatan"]
       }
     },
     {
@@ -1947,7 +2041,8 @@
         "fr": ["potion de gaz toxique"],
         "es": ["Poción de gas tóxico"],
         "pt-BR": ["poção de gás tóxico"],
-        "id": ["Ramuan Gas Beracun"]
+        "id": ["Ramuan Gas Beracun"],
+        "ms": ["Posyen Gas Toksik"]
       }
     },
     {
@@ -1963,7 +2058,8 @@
         "fr": ["bâton"],
         "es": ["bastón"],
         "pt-BR": ["bastão"],
-        "id": ["toya"]
+        "id": ["toya"],
+        "ms": ["tongkat belantan"]
       },
       "from": {
         "es": "自译"
@@ -1982,7 +2078,8 @@
         "fr": ["ration de nourriture"],
         "es": ["ración de comida"],
         "pt-BR": ["ração"],
-        "id": ["jatah makanan"]
+        "id": ["jatah makanan"],
+        "ms": ["catuan makanan"]
       }
     },
     {
@@ -1998,7 +2095,8 @@
         "fr": ["anneau de précision"],
         "es": ["anillo de precisión"],
         "pt-BR": ["anel da precisão"],
-        "id": ["Cincin Akurasi"]
+        "id": ["Cincin Akurasi"],
+        "ms": ["Cincin Ketepatan"]
       },
       "from": {
         "fr": "自译"
@@ -2017,7 +2115,8 @@
         "fr": ["Anneau de détection"],
         "es": ["Anillo de Detección"],
         "pt-BR": ["Anel de Detecção"],
-        "id": ["Cincin Deteksi"]
+        "id": ["Cincin Deteksi"],
+        "ms": ["Cincin Pengesanan"]
       },
       "from": {
         "ja": "自译"
@@ -2046,7 +2145,8 @@
         "fr": ["anneau des éléments"],
         "es": ["anillo de los elementos"],
         "pt-BR": ["anel dos elementos"],
-        "id": ["Cincin Elemen"]
+        "id": ["Cincin Elemen"],
+        "ms": ["Cincin Unsur"]
       },
       "from": {
         "fr": "自译"
@@ -2065,7 +2165,8 @@
         "fr": ["anneau d'évasion"],
         "es": ["anillo de evasión"],
         "pt-BR": ["anel da evasão"],
-        "id": ["Cincin Penghindaran"]
+        "id": ["Cincin Penghindaran"],
+        "ms": ["Cincin Pengelakan"]
       },
       "from": {
         "fr": "自译"
@@ -2084,7 +2185,8 @@
         "fr": ["Anneau du marchandeur"],
         "es": ["Anillo del Regateador"],
         "pt-BR": ["Anel da Barganha"],
-        "id": ["Cincin Tawar-Menawar"]
+        "id": ["Cincin Tawar-Menawar"],
+        "ms": ["Cincin Tawar-Menawar"]
       },
       "from": {
         "zh-Hant": "自译",
@@ -2104,7 +2206,8 @@
         "fr": ["anneau de célérité"],
         "es": ["anillo de velocidad"],
         "pt-BR": ["anel da pressa"],
-        "id": ["Cincin Kecepatan"]
+        "id": ["Cincin Kecepatan"],
+        "ms": ["Cincin Kepantasan"]
       },
       "from": {
         "fr": "自译"
@@ -2123,7 +2226,8 @@
         "fr": ["Anneau d'herboriste"],
         "es": ["Anillo del Herbalismo"],
         "pt-BR": ["Anel das Ervas"],
-        "id": ["Cincin Herbal"]
+        "id": ["Cincin Herbal"],
+        "ms": ["Cincin Herba"]
       },
       "from": {
         "ja": "自译"
@@ -2142,7 +2246,8 @@
         "fr": ["Anneau de régénération"],
         "es": ["Anillo de Remendadura"],
         "pt-BR": ["Anel da Regeneração"],
-        "id": ["Cincin Pemulihan"]
+        "id": ["Cincin Pemulihan"],
+        "ms": ["Cincin Pemulihan"]
       },
       "from": {
         "ja": "自译"
@@ -2164,7 +2269,8 @@
         "fr": ["Anneau de pouvoir"],
         "es": ["Anillo de Poder"],
         "pt-BR": ["Anel do Poder"],
-        "id": ["Cincin Daya"]
+        "id": ["Cincin Daya"],
+        "ms": ["Cincin Kuasa"]
       },
       "from": {
         "ja": "自译"
@@ -2195,7 +2301,8 @@
         "fr": ["Anneau de satiété"],
         "es": ["Anillo de Saciedad"],
         "pt-BR": ["Anel de Saciedade"],
-        "id": ["Cincin Rasa Kenyang"]
+        "id": ["Cincin Rasa Kenyang"],
+        "ms": ["Cincin Kekenyangan"]
       },
       "from": {
         "ja": "自译"
@@ -2226,7 +2333,8 @@
         "fr": ["Anneau des ombres"],
         "es": ["Anillo de Sombras"],
         "pt-BR": ["Anel das Sombras"],
-        "id": ["Cincin Bayangan"]
+        "id": ["Cincin Bayangan"],
+        "ms": ["Cincin Bayang"]
       },
       "from": {
         "ja": "自译"
@@ -2257,7 +2365,8 @@
         "fr": ["Anneau d'épines"],
         "es": ["Anillo de Espinas"],
         "pt-BR": ["Anel de Espinhos"],
-        "id": ["Cincin Duri"]
+        "id": ["Cincin Duri"],
+        "ms": ["Cincin Berduri"]
       },
       "from": {
         "ja": "自译",
@@ -2277,7 +2386,8 @@
         "fr": ["costume de shinobi"],
         "es": ["ropa de granuja"],
         "pt-BR": ["traje de ladrão"],
-        "id": ["busana penjahat"]
+        "id": ["busana penjahat"],
+        "ms": ["pakaian penyamun"]
       },
       "from": {
         "ja": "自译"
@@ -2296,7 +2406,8 @@
         "fr": ["armure d'écailles"],
         "es": ["armadura de escamas"],
         "pt-BR": ["armadura de escamas"],
-        "id": ["zirah sisik"]
+        "id": ["zirah sisik"],
+        "ms": ["zirah sisik"]
       }
     },
     {
@@ -2312,7 +2423,8 @@
         "fr": ["étui à parchemins"],
         "es": ["contenedor de pergaminos"],
         "pt-BR": ["canudo de pergaminhos"],
-        "id": ["tabung gulungan"]
+        "id": ["tabung gulungan"],
+        "ms": ["bekas skrol"]
       }
     },
     {
@@ -2328,7 +2440,8 @@
         "fr": ["Parchemin de défi"],
         "es": ["Pergamino de Desafío"],
         "pt-BR": ["Pergaminho do Desafio"],
-        "id": ["Gulungan Tantangan"]
+        "id": ["Gulungan Tantangan"],
+        "ms": ["Skrol Cabaran"]
       },
       "from": {
         "ja": "自译"
@@ -2343,7 +2456,8 @@
         "ja": ["エンチャントの巻物"],
         "ko": ["마법 부여의 주문서"],
         "ru": ["свиток Зачарования"],
-        "id": ["Gulungan Enchantment"]
+        "id": ["Gulungan Enchantment"],
+        "ms": ["Skrol Sihir"]
       },
       "from": {
         "zh-Hant": "自译",
@@ -2365,7 +2479,8 @@
         "fr": ["parchemin d'identification"],
         "es": ["pergamino de identificación"],
         "pt-BR": ["pergaminho de identificação"],
-        "id": ["Gulungan Identifikasi"]
+        "id": ["Gulungan Identifikasi"],
+        "ms": ["Skrol Pengecaman"]
       }
     },
     {
@@ -2381,7 +2496,8 @@
         "fr": ["parchemin de berceuse"],
         "es": ["pergamino de canción de cuna"],
         "pt-BR": ["pergaminho do acalento"],
-        "id": ["Gulungan Nina Bobo"]
+        "id": ["Gulungan Nina Bobo"],
+        "ms": ["Skrol Dodoi"]
       }
     },
     {
@@ -2397,7 +2513,8 @@
         "fr": ["parchemin de cartographie magique"],
         "es": ["pergamino de mapeo mágico"],
         "pt-BR": ["pergaminho de mapeamento mágico"],
-        "id": ["Gulungan Pemetaan Sihir"]
+        "id": ["Gulungan Pemetaan Sihir"],
+        "ms": ["Skrol Pemetaan Ajaib"]
       },
       "replaces": {
         "zh-Hans": ["魔法地图卷轴"]
@@ -2416,7 +2533,8 @@
         "fr": ["parchemin d'image-miroir"],
         "es": ["pergamino de reflejo"],
         "pt-BR": ["pergaminho da imagem espelhada"],
-        "id": ["Gulungan Bayangan Cermin"]
+        "id": ["Gulungan Bayangan Cermin"],
+        "ms": ["Skrol Imej Cermin"]
       }
     },
     {
@@ -2432,7 +2550,8 @@
         "fr": ["Parchemin de rafale psionique"],
         "es": ["Pergamino de estallido Psiónico"],
         "pt-BR": ["Pergaminho de Explosão Psiônica"],
-        "id": ["Gulungan Ledakan Psionik"]
+        "id": ["Gulungan Ledakan Psionik"],
+        "ms": ["Skrol Ledakan Psionik"]
       },
       "from": {
         "ja": "自译"
@@ -2451,7 +2570,8 @@
         "fr": ["parchemin de rechargement"],
         "es": ["pergamino de recarga"],
         "pt-BR": ["pergaminho da recarga"],
-        "id": ["Gulungan Isi Ulang"]
+        "id": ["Gulungan Isi Ulang"],
+        "ms": ["Skrol Pengecasan Semula"]
       }
     },
     {
@@ -2467,7 +2587,8 @@
         "fr": ["parchemin de purification"],
         "es": ["pergamino de eliminar maldición"],
         "pt-BR": ["pergaminho de remover maldição"],
-        "id": ["Gulungan Hapus Kutukan"]
+        "id": ["Gulungan Hapus Kutukan"],
+        "ms": ["Skrol Buang Sumpahan"]
       }
     },
     {
@@ -2483,7 +2604,8 @@
         "fr": ["parchemin de téléportation"],
         "es": ["pergamino de teletransporte"],
         "pt-BR": ["pergaminho de teletransportação"],
-        "id": ["Gulungan Teleportasi"]
+        "id": ["Gulungan Teleportasi"],
+        "ms": ["Skrol Teleportasi"]
       }
     },
     {
@@ -2499,7 +2621,8 @@
         "fr": ["parchemin de terreur"],
         "es": ["pergamino de terror"],
         "pt-BR": ["pergaminho do terror"],
-        "id": ["Gulungan Teror"]
+        "id": ["Gulungan Teror"],
+        "ms": ["Skrol Ketakutan"]
       }
     },
     {
@@ -2515,7 +2638,8 @@
         "fr": ["parchemin d'amélioration"],
         "es": ["pergamino de mejora"],
         "pt-BR": ["Pergaminho do Aprimoramento"],
-        "id": ["Gulungan Peningkatan"]
+        "id": ["Gulungan Peningkatan"],
+        "ms": ["Skrol Naik Taraf"]
       }
     },
     {
@@ -2531,7 +2655,8 @@
         "ja": ["殲滅の巻物"],
         "ko": ["말살의 주문서"],
         "ru": ["свиток Уничтожения"],
-        "id": ["Gulungan Pemusnahan"]
+        "id": ["Gulungan Pemusnahan"],
+        "ms": ["Skrol Pemusnahan"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -2561,7 +2686,8 @@
         "fr": ["Poche à graines"],
         "es": ["bolsa de semillas"],
         "pt-BR": ["bolsa de sementes"],
-        "id": ["kantong benih"]
+        "id": ["kantong benih"],
+        "ms": ["uncang benih"]
       }
     },
     {
@@ -2577,7 +2703,8 @@
         "fr": ["épée courte"],
         "es": ["espada corta"],
         "pt-BR": ["Espada Curta"],
-        "id": ["pedang pendek"]
+        "id": ["pedang pendek"],
+        "ms": ["pedang pendek"]
       }
     },
     {
@@ -2590,7 +2717,8 @@
         "ko": ["수리검"],
         "ru": ["сюрикен"],
         "de": ["Wurfstern"],
-        "id": ["shuriken"]
+        "id": ["shuriken"],
+        "ms": ["shuriken"]
       }
     },
     {
@@ -2606,7 +2734,8 @@
         "fr": ["clé squelette"],
         "es": ["llave maestra"],
         "pt-BR": ["chave mestra"],
-        "id": ["kunci tengkorak"]
+        "id": ["kunci tengkorak"],
+        "ms": ["kunci rangka"]
       },
       "from": {
         "fr": "自译",
@@ -2626,7 +2755,8 @@
         "fr": ["lance"],
         "es": ["pica"],
         "pt-BR": ["lança"],
-        "id": ["tombak"]
+        "id": ["tombak"],
+        "ms": ["lembing panjang"]
       },
       "sentences": false
     },
@@ -2643,7 +2773,8 @@
         "fr": ["épée"],
         "es": ["espada"],
         "pt-BR": ["espada"],
-        "id": ["pedang"]
+        "id": ["pedang"],
+        "ms": ["pedang"]
       },
       "sentences": false
     },
@@ -2659,7 +2790,8 @@
         "de": ["Tomahawk"],
         "es": ["hacha arrojadiza"],
         "pt-BR": ["machadinha"],
-        "id": ["tomahawk"]
+        "id": ["tomahawk"],
+        "ms": ["tomahawk"]
       }
     },
     {
@@ -2675,7 +2807,8 @@
         "fr": ["Manuel de spécialisation"],
         "es": ["Tomo de Maestría"],
         "pt-BR": ["Livro Mestre"],
-        "id": ["Buku Penguasaan"]
+        "id": ["Buku Penguasaan"],
+        "ms": ["Buku Kepakaran"]
       }
     },
     {
@@ -2685,7 +2818,8 @@
         "zh-Hans": ["改修之书"],
         "ko": ["재전직의 서"],
         "ru": ["Том Переобучения"],
-        "id": ["Buku Penguasaan Ulang"]
+        "id": ["Buku Penguasaan Ulang"],
+        "ms": ["Buku Kepakaran Semula"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -2706,7 +2840,8 @@
         "fr": ["torche"],
         "es": ["antorcha"],
         "pt-BR": ["tocha"],
-        "id": ["obor"]
+        "id": ["obor"],
+        "ms": ["obor"]
       },
       "sentences": false
     },
@@ -2723,7 +2858,8 @@
         "fr": ["Hotte à baguettes"],
         "es": ["funda para varita"],
         "pt-BR": ["estojo de varinhas"],
-        "id": ["sarung tongkat"]
+        "id": ["sarung tongkat"],
+        "ms": ["sarung tongkat sakti"]
       },
       "from": {
         "fr": "自译"
@@ -2742,7 +2878,8 @@
         "fr": ["Baguette d'amok"],
         "es": ["Varita de Locura"],
         "pt-BR": ["Varinha de Fúria"],
-        "id": ["Tongkat Amuk"]
+        "id": ["Tongkat Amuk"],
+        "ms": ["Tongkat Sakti Amuk"]
       }
     },
     {
@@ -2758,7 +2895,8 @@
         "fr": ["Baguette d'avalanche"],
         "es": ["Varita de Avalancha"],
         "pt-BR": ["Varinha de Avalanche"],
-        "id": ["Tongkat Longsor"]
+        "id": ["Tongkat Longsor"],
+        "ms": ["Tongkat Sakti Runtuhan"]
       }
     },
     {
@@ -2774,7 +2912,8 @@
         "fr": ["Baguette de clignement"],
         "es": ["Varita de Destello"],
         "pt-BR": ["Varinha de Clarão"],
-        "id": ["Tongkat Kedip"]
+        "id": ["Tongkat Kedip"],
+        "ms": ["Tongkat Sakti Kerdipan"]
       }
     },
     {
@@ -2790,7 +2929,8 @@
         "fr": ["baguette de désintégration"],
         "es": ["varita de desintegración"],
         "pt-BR": ["varinha de desintegração"],
-        "id": ["Tongkat Disintegrasi"]
+        "id": ["Tongkat Disintegrasi"],
+        "ms": ["Tongkat Sakti Penguraian"]
       }
     },
     {
@@ -2806,7 +2946,8 @@
         "fr": ["Baguette de feu"],
         "es": ["Varita de Fuego"],
         "pt-BR": ["Varinha de Fogo"],
-        "id": ["Tongkat Bola Api"]
+        "id": ["Tongkat Bola Api"],
+        "ms": ["Tongkat Sakti Bebola Api"]
       }
     },
     {
@@ -2822,7 +2963,8 @@
         "fr": ["Baguette de troupeau"],
         "es": ["Varita de Rebaño"],
         "pt-BR": ["Varinha do Rebanho"],
-        "id": ["Tongkat Kawanan"]
+        "id": ["Tongkat Kawanan"],
+        "ms": ["Tongkat Sakti Kawanan"]
       }
     },
     {
@@ -2838,7 +2980,8 @@
         "fr": ["baguette de foudre"],
         "es": ["varita de relámpago"],
         "pt-BR": ["varinha do relâmpago"],
-        "id": ["Tongkat Petir"]
+        "id": ["Tongkat Petir"],
+        "ms": ["Tongkat Sakti Kilat"]
       },
       "except": [
         {
@@ -2865,7 +3008,8 @@
         "fr": ["baguette de projectile magique"],
         "es": ["varita de proyectiles mágicos"],
         "pt-BR": ["varinha de míssil mágico"],
-        "id": ["Tongkat Misil Sihir"]
+        "id": ["Tongkat Misil Sihir"],
+        "ms": ["Tongkat Sakti Misil Ajaib"]
       }
     },
     {
@@ -2881,7 +3025,8 @@
         "fr": ["Baguette de poison"],
         "es": ["Varita de Veneno"],
         "pt-BR": ["Varinha de Veneno"],
-        "id": ["Tongkat Racun"]
+        "id": ["Tongkat Racun"],
+        "ms": ["Tongkat Sakti Racun"]
       }
     },
     {
@@ -2891,7 +3036,8 @@
         "zh-Hans": ["取物法杖"],
         "ko": ["포착의 마법 막대"],
         "ru": ["палочка Досягаемости"],
-        "id": ["Tongkat Jangkau"]
+        "id": ["Tongkat Jangkau"],
+        "ms": ["Tongkat Sakti Jangkauan"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -2912,7 +3058,8 @@
         "fr": ["baguette de repousse"],
         "es": ["varita de recrecimiento"],
         "pt-BR": ["varinha da maturação"],
-        "id": ["Tongkat Pertumbuhan"]
+        "id": ["Tongkat Pertumbuhan"],
+        "ms": ["Tongkat Sakti Pertumbuhan"]
       }
     },
     {
@@ -2928,7 +3075,8 @@
         "fr": ["Baguette de lenteur"],
         "es": ["Varita de Lentitud"],
         "pt-BR": ["Varinha da Lentidão"],
-        "id": ["Tongkat Pelambat"]
+        "id": ["Tongkat Pelambat"],
+        "ms": ["Tongkat Sakti Kelambatan"]
       }
     },
     {
@@ -2944,7 +3092,8 @@
         "fr": ["Baguette de téléportation"],
         "es": ["Varita de Teletransportación"],
         "pt-BR": ["Varinha do Teleporte"],
-        "id": ["Tongkat Teleportasi"]
+        "id": ["Tongkat Teleportasi"],
+        "ms": ["Tongkat Sakti Teleportasi"]
       }
     },
     {
@@ -2960,7 +3109,8 @@
         "fr": ["marteau de guerre"],
         "es": ["martillo de guerra"],
         "pt-BR": ["martelo de guerra"],
-        "id": ["palu perang"]
+        "id": ["palu perang"],
+        "ms": ["tukul perang"]
       }
     },
     {
@@ -2976,7 +3126,8 @@
         "fr": ["armure du guerrier"],
         "es": ["armadura de guerrero"],
         "pt-BR": ["armadura do guerreiro"],
-        "id": ["setelan zirah pejuang"]
+        "id": ["setelan zirah pejuang"],
+        "ms": ["suit zirah satria"]
       },
       "from": {
         "ja": "自译"
@@ -2995,7 +3146,8 @@
         "fr": ["Pierre d'équilibre"],
         "es": ["piedra pesada"],
         "pt-BR": ["pedra de amolar"],
-        "id": ["batu pemberat"]
+        "id": ["batu pemberat"],
+        "ms": ["batu pemberat"]
       },
       "replaces": {
         "zh-Hans": ["强化石"]
@@ -3014,7 +3166,8 @@
         "fr": ["scorpion acide"],
         "es": ["escorpión ácido"],
         "pt-BR": ["escorpião ácido"],
-        "id": ["scorpio asam"]
+        "id": ["scorpio asam"],
+        "ms": ["jengking berasid"]
       }
     },
     {
@@ -3030,7 +3183,8 @@
         "fr": ["rat albinos"],
         "es": ["rata albina"],
         "pt-BR": ["rato albino"],
-        "id": ["tikus albino"]
+        "id": ["tikus albino"],
+        "ms": ["tikus balar"]
       }
     },
     {
@@ -3046,7 +3200,8 @@
         "fr": ["statue animée"],
         "es": ["estatua animada"],
         "pt-BR": ["estátua animada"],
-        "id": ["patung hidup"]
+        "id": ["patung hidup"],
+        "ms": ["patung hidup"]
       }
     },
     {
@@ -3062,7 +3217,8 @@
         "fr": ["poing enflammé"],
         "es": ["puño ardiente"],
         "pt-BR": ["punho flamejante"],
-        "id": ["tinju api"]
+        "id": ["tinju api"],
+        "ms": ["tinju api"]
       }
     },
     {
@@ -3078,7 +3234,8 @@
         "fr": ["araignée des cavernes"],
         "es": ["araña de cueva"],
         "pt-BR": ["aranha da caverna"],
-        "id": ["pemintal gua"]
+        "id": ["pemintal gua"],
+        "ms": ["pemintal gua"]
       }
     },
     {
@@ -3094,7 +3251,8 @@
         "fr": ["bandit fou"],
         "es": ["bandido loco"],
         "pt-BR": ["Bandido Louco"],
-        "id": ["bandit gila"]
+        "id": ["bandit gila"],
+        "ms": ["perompak gila"]
       }
     },
     {
@@ -3110,7 +3268,8 @@
         "fr": ["voleur fou"],
         "es": ["ladrón loco"],
         "pt-BR": ["ladrão louco"],
-        "id": ["pencuri gila"]
+        "id": ["pencuri gila"],
+        "ms": ["pencuri gila"]
       }
     },
     {
@@ -3120,7 +3279,8 @@
         "zh-Hans": ["诅咒化身"],
         "ko": ["저주의 화신"],
         "ru": ["воплощение проклятия"],
-        "id": ["perwujudan kutukan"]
+        "id": ["perwujudan kutukan"],
+        "ms": ["jelmaan sumpahan"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -3141,7 +3301,8 @@
         "fr": ["DM-300"],
         "es": ["DM-300"],
         "pt-BR": ["DM-300"],
-        "id": ["DM-300"]
+        "id": ["DM-300"],
+        "ms": ["DM-300"]
       }
     },
     {
@@ -3151,7 +3312,8 @@
         "zh-Hans": ["DM-350"],
         "ko": ["DM-350"],
         "ru": ["DM-350"],
-        "id": ["DM-350"]
+        "id": ["DM-350"],
+        "ms": ["DM-350"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -3172,7 +3334,8 @@
         "fr": ["moine nain"],
         "es": ["enano monje"],
         "pt-BR": ["monge anão"],
-        "id": ["biksu kurcaci"]
+        "id": ["biksu kurcaci"],
+        "ms": ["sami orang kerdil"]
       }
     },
     {
@@ -3188,7 +3351,8 @@
         "fr": ["nain sorcier"],
         "es": ["enano brujo"],
         "pt-BR": ["anão bruxo"],
-        "id": ["warlock kurcaci"]
+        "id": ["warlock kurcaci"],
+        "ms": ["dukun orang kerdil"]
       }
     },
     {
@@ -3198,7 +3362,8 @@
         "zh-Hans": ["Yog-Dzewa的回响"],
         "ko": ["요그-제바의 메아리"],
         "ru": ["эхо Йог-Джева"],
-        "id": ["gema Yog-Dzewa"]
+        "id": ["gema Yog-Dzewa"],
+        "ms": ["gema Yog-Dzewa"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -3219,7 +3384,8 @@
         "fr": ["œil maléfique"],
         "es": ["ojo del mal"],
         "pt-BR": ["Olho Demoníaco"],
-        "id": ["mata jahat"]
+        "id": ["mata jahat"],
+        "ms": ["mata jahat"]
       }
     },
     {
@@ -3235,7 +3401,8 @@
         "fr": ["rat fétide"],
         "es": ["rata fétida"],
         "pt-BR": ["Rato fétido"],
-        "id": ["tikus busuk"]
+        "id": ["tikus busuk"],
+        "ms": ["tikus kohong"]
       }
     },
     {
@@ -3251,7 +3418,8 @@
         "fr": ["élémentaire de feu"],
         "es": ["elemental de fuego"],
         "pt-BR": ["elemental de fogo"],
-        "id": ["elemental api"]
+        "id": ["elemental api"],
+        "ms": ["elemental api"]
       },
       "replaces": {
         "zh-Hans": ["火元素"]
@@ -3270,7 +3438,8 @@
         "fr": ["piranha géant"],
         "es": ["piraña gigante"],
         "pt-BR": ["piranha gigante"],
-        "id": ["piranha raksasa"]
+        "id": ["piranha raksasa"],
+        "ms": ["pirana gergasi"]
       }
     },
     {
@@ -3286,7 +3455,8 @@
         "fr": ["brute gnoll"],
         "es": ["gnoll fiero"],
         "pt-BR": ["Gnoll Bruto"],
-        "id": ["gnoll brutal"]
+        "id": ["gnoll brutal"],
+        "ms": ["gnoll ganas"]
       }
     },
     {
@@ -3302,7 +3472,8 @@
         "fr": ["éclaireur gnoll"],
         "es": ["gnoll explorador"],
         "pt-BR": ["Gnoll explorador"],
-        "id": ["gnoll pengintai"]
+        "id": ["gnoll pengintai"],
+        "ms": ["peninjau gnoll"]
       }
     },
     {
@@ -3318,7 +3489,8 @@
         "fr": ["chaman gnoll"],
         "es": ["gnoll chamán"],
         "pt-BR": ["gnoll xamã"],
-        "id": ["dukun gnoll"]
+        "id": ["dukun gnoll"],
+        "ms": ["pawang gnoll"]
       }
     },
     {
@@ -3334,7 +3506,8 @@
         "fr": ["larve de dieu"],
         "es": ["larva de dios"],
         "pt-BR": ["larva divina"],
-        "id": ["larva dewa"]
+        "id": ["larva dewa"],
+        "ms": ["larva dewa"]
       }
     },
     {
@@ -3349,7 +3522,8 @@
         "de": ["Golem"],
         "es": ["golem"],
         "pt-BR": ["golem"],
-        "id": ["golem"]
+        "id": ["golem"],
+        "ms": ["golem"]
       },
       "from": {
         "es": "自译",
@@ -3369,7 +3543,8 @@
         "fr": ["Goo"],
         "es": ["Gú"],
         "pt-BR": ["Goo"],
-        "id": ["Goo"]
+        "id": ["Goo"],
+        "ms": ["Goo"]
       },
       "replaces": {
         "zh-Hans": ["黏咕"]
@@ -3388,7 +3563,8 @@
         "fr": ["Roi des nains"],
         "es": ["Rey de los Enanos"],
         "pt-BR": ["Rei dos Anões"],
-        "id": ["Raja Kurcaci"]
+        "id": ["Raja Kurcaci"],
+        "ms": ["Raja Orang Kerdil"]
       },
       "except": [
         {
@@ -3416,7 +3592,8 @@
         "fr": ["rat marsupial"],
         "es": ["rata marsupial"],
         "pt-BR": ["rato marsupial"],
-        "id": ["tikus marsupial"]
+        "id": ["tikus marsupial"],
+        "ms": ["tikus marsupial"]
       },
       "from": {
         "ja": "自译"
@@ -3429,7 +3606,8 @@
         "zh-Hans": ["天狗的残影"],
         "ko": ["텐구의 잔영"],
         "ru": ["воспоминание о Тенгу"],
-        "id": ["kenangan Tengu"]
+        "id": ["kenangan Tengu"],
+        "ms": ["kenangan Tengu"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -3450,7 +3628,8 @@
         "fr": ["mimique"],
         "es": ["mímico"],
         "pt-BR": ["mímico"],
-        "id": ["mimik"]
+        "id": ["mimik"],
+        "ms": ["mimik"]
       }
     },
     {
@@ -3465,7 +3644,8 @@
         "de": ["Monster"],
         "fr": ["ennemi"],
         "es": ["enemigo"],
-        "id": ["monster"]
+        "id": ["monster"],
+        "ms": ["raksasa"]
       },
       "sentences": false
     },
@@ -3482,7 +3662,8 @@
         "fr": ["poing pourrissant"],
         "es": ["puño podrido"],
         "pt-BR": ["punho pútrido"],
-        "id": ["tinju busuk"]
+        "id": ["tinju busuk"],
+        "ms": ["tinju reput"]
       }
     },
     {
@@ -3498,7 +3679,8 @@
         "fr": ["scorpion"],
         "es": ["escorpión"],
         "pt-BR": ["escorpião"],
-        "id": ["scorpio"]
+        "id": ["scorpio"],
+        "ms": ["jengking"]
       }
     },
     {
@@ -3514,7 +3696,8 @@
         "fr": ["moine supérieur"],
         "es": ["monje mayor"],
         "pt-BR": ["monge sênior"],
-        "id": ["biksu senior"]
+        "id": ["biksu senior"],
+        "ms": ["sami kanan"]
       }
     },
     {
@@ -3530,7 +3713,8 @@
         "fr": ["crabe d'égout"],
         "es": ["cangrejo de alcantarilla"],
         "pt-BR": ["caranguejo de esgoto"],
-        "id": ["kepiting selokan"]
+        "id": ["kepiting selokan"],
+        "ms": ["ketam pembentung"]
       }
     },
     {
@@ -3546,7 +3730,8 @@
         "fr": ["brute en armure"],
         "es": ["bruto blindado"],
         "pt-BR": ["brutamonte blindado"],
-        "id": ["gnoll brutal berperisai"]
+        "id": ["gnoll brutal berperisai"],
+        "ms": ["gnoll ganas berperisai"]
       }
     },
     {
@@ -3562,7 +3747,8 @@
         "fr": ["squelette"],
         "es": ["esqueleto"],
         "pt-BR": ["esqueleto"],
-        "id": ["kerangka"]
+        "id": ["kerangka"],
+        "ms": ["rangka"]
       }
     },
     {
@@ -3572,7 +3758,8 @@
         "zh-Hans": ["粘咕的子嗣"],
         "ko": ["구의 새끼"],
         "ru": ["отродье Слизня"],
-        "id": ["anak Goo"]
+        "id": ["anak Goo"],
+        "ms": ["anak Goo"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -3593,7 +3780,8 @@
         "fr": ["succube"],
         "es": ["súcubo"],
         "pt-BR": ["súcubo"],
-        "id": ["succubus"]
+        "id": ["succubus"],
+        "ms": ["succubus"]
       }
     },
     {
@@ -3609,7 +3797,8 @@
         "fr": ["essaim de mouches"],
         "es": ["enjambre de moscas"],
         "pt-BR": ["enxame de moscas"],
-        "id": ["kawanan lalat"]
+        "id": ["kawanan lalat"],
+        "ms": ["kawanan lalat"]
       }
     },
     {
@@ -3625,7 +3814,8 @@
         "fr": ["Tengu"],
         "es": ["Tengu"],
         "pt-BR": ["Tengu"],
-        "id": ["Tengu"]
+        "id": ["Tengu"],
+        "ms": ["Tengu"]
       }
     },
     {
@@ -3641,7 +3831,8 @@
         "fr": ["mort-vivant nain"],
         "es": ["enano no-muerto"],
         "pt-BR": ["anão morto-vivo"],
-        "id": ["kurcaci mayat hidup"]
+        "id": ["kurcaci mayat hidup"],
+        "ms": ["orang kerdil mayat hidup"]
       }
     },
     {
@@ -3651,7 +3842,8 @@
         "zh-Hans": ["亡灵矮人国王"],
         "ko": ["언데드 드워프 왕"],
         "ru": ["мёртвый Царь Дворфов"],
-        "id": ["Raja Kurcaci mayat hidup"]
+        "id": ["Raja Kurcaci mayat hidup"],
+        "ms": ["Raja Orang Kerdil mayat hidup"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -3672,7 +3864,8 @@
         "fr": ["chauve-souris vampire"],
         "es": ["murciélago vampiro"],
         "pt-BR": ["Morcego Vampiro"],
-        "id": ["kelelawar vampir"]
+        "id": ["kelelawar vampir"],
+        "ms": ["kelawar pontianak"]
       }
     },
     {
@@ -3688,7 +3881,8 @@
         "fr": ["spectre"],
         "es": ["espectro"],
         "pt-BR": ["espectro"],
-        "id": ["arwah"]
+        "id": ["arwah"],
+        "ms": ["roh dendam"]
       }
     },
     {
@@ -3704,7 +3898,8 @@
         "fr": ["Yog-Dzewa"],
         "es": ["Yog-Dzewa"],
         "pt-BR": ["Yog-Dzewa"],
-        "id": ["Yog-Dzewa"]
+        "id": ["Yog-Dzewa"],
+        "ms": ["Yog-Dzewa"]
       }
     },
     {
@@ -3720,7 +3915,8 @@
         "fr": ["diablotin ambitieux"],
         "es": ["diablillo ambicioso"],
         "pt-BR": ["imp ambicioso"],
-        "id": ["imp ambisius"]
+        "id": ["imp ambisius"],
+        "ms": ["imp bercita-cita tinggi"]
       }
     },
     {
@@ -3736,7 +3932,8 @@
         "fr": ["abeille dorée"],
         "es": ["abeja dorada"],
         "pt-BR": ["Abelha Dourada"],
-        "id": ["lebah emas"]
+        "id": ["lebah emas"],
+        "ms": ["lebah emas"]
       },
       "from": {
         "zh-Hant": "自译"
@@ -3755,7 +3952,8 @@
         "fr": ["image miroir"],
         "es": ["reflejo"],
         "pt-BR": ["cópia espelhada"],
-        "id": ["bayangan cermin"]
+        "id": ["bayangan cermin"],
+        "ms": ["bayangan cermin"]
       }
     },
     {
@@ -3771,7 +3969,8 @@
         "fr": ["vieux faiseur de baguettes"],
         "es": ["viejo artesano de varitas"],
         "pt-BR": ["Velho Fabricante de Varinhas"],
-        "id": ["pembuat tongkat tua"]
+        "id": ["pembuat tongkat tua"],
+        "ms": ["pembuat tongkat sakti tua"]
       }
     },
     {
@@ -3787,7 +3986,8 @@
         "fr": ["roi des rats"],
         "es": ["rey rata"],
         "pt-BR": ["rei rato"],
-        "id": ["raja tikus"]
+        "id": ["raja tikus"],
+        "ms": ["raja tikus"]
       }
     },
     {
@@ -3803,7 +4003,8 @@
         "fr": ["fantôme triste"],
         "es": ["fantasma triste"],
         "pt-BR": ["fantasma triste"],
-        "id": ["hantu sedih"]
+        "id": ["hantu sedih"],
+        "ms": ["hantu sedih"]
       }
     },
     {
@@ -3819,7 +4020,8 @@
         "fr": ["marchand"],
         "es": ["tendero"],
         "pt-BR": ["vendedor"],
-        "id": ["penjaga toko"]
+        "id": ["penjaga toko"],
+        "ms": ["pekedai"]
       }
     },
     {
@@ -3835,7 +4037,8 @@
         "fr": ["forgeron troll"],
         "es": ["herrero troll"],
         "pt-BR": ["Troll Ferreiro"],
-        "id": ["pandai besi troll"]
+        "id": ["pandai besi troll"],
+        "ms": ["tukang besi troll"]
       }
     },
     {
@@ -3851,7 +4054,8 @@
         "fr": ["folie furieuse"],
         "es": ["locura"],
         "pt-BR": ["cólera"],
-        "id": ["amuk"]
+        "id": ["amuk"],
+        "ms": ["amuk"]
       },
       "sentences": false
     },
@@ -3868,7 +4072,8 @@
         "fr": ["peau d'écorce"],
         "es": ["piel de roble"],
         "pt-BR": ["pele arbórea"],
-        "id": ["kulit kayu"]
+        "id": ["kulit kayu"],
+        "ms": ["kulit kayu"]
       },
       "sentences": false
     },
@@ -3885,7 +4090,8 @@
         "fr": ["saignement"],
         "es": ["sangrando"],
         "pt-BR": ["sangrando"],
-        "id": ["berdarah"]
+        "id": ["berdarah"],
+        "ms": ["berdarah"]
       },
       "sentences": false
     },
@@ -3902,7 +4108,8 @@
         "fr": ["aveuglé"],
         "es": ["cegado"],
         "pt-BR": ["cego"],
-        "id": ["buta"]
+        "id": ["buta"],
+        "ms": ["buta"]
       },
       "from": {
         "pt-BR": "自译"
@@ -3916,7 +4123,8 @@
         "zh-Hans": ["狂怒致盲"],
         "ko": ["분노로 눈이 멂"],
         "ru": ["Ослеплён яростью"],
-        "id": ["buta karena amarah"]
+        "id": ["buta karena amarah"],
+        "ms": ["buta kerana berang"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -3938,7 +4146,8 @@
         "fr": ["en feu"],
         "es": ["ardiendo"],
         "pt-BR": ["queimando"],
-        "id": ["terbakar"]
+        "id": ["terbakar"],
+        "ms": ["terbakar"]
       },
       "sentences": false
     },
@@ -3955,7 +4164,8 @@
         "fr": ["vase caustique"],
         "es": ["cieno cáustico"],
         "pt-BR": ["muco cáustico"],
-        "id": ["lendir korosif"]
+        "id": ["lendir korosif"],
+        "ms": ["lendir kaustik", "lendir kakisan"]
       },
       "sentences": false
     },
@@ -3972,7 +4182,8 @@
         "fr": ["sous le charme"],
         "es": ["encantado"],
         "pt-BR": ["encantado"],
-        "id": ["terpesona"]
+        "id": ["terpesona"],
+        "ms": ["terpukau"]
       },
       "sentences": false
     },
@@ -3986,7 +4197,8 @@
         "ko": ["연속 타격"],
         "ru": ["комбо"],
         "de": ["Kombi"],
-        "id": ["kombo"]
+        "id": ["kombo"],
+        "ms": ["kombo"]
       },
       "sentences": false
     },
@@ -4003,7 +4215,8 @@
         "fr": ["estropié"],
         "es": ["lisiado"],
         "pt-BR": ["aleijado"],
-        "id": ["pincang"]
+        "id": ["pincang"],
+        "ms": ["tempang"]
       },
       "sentences": false
     },
@@ -4020,7 +4233,8 @@
         "fr": ["gelé"],
         "es": ["congelado"],
         "pt-BR": ["congelado"],
-        "id": ["membeku"]
+        "id": ["membeku"],
+        "ms": ["membeku"]
       },
       "sentences": false
     },
@@ -4037,7 +4251,8 @@
         "fr": ["Furieux"],
         "es": ["Furia"],
         "pt-BR": ["Furioso"],
-        "id": ["murka"]
+        "id": ["murka"],
+        "ms": ["berang"]
       },
       "sentences": false
     },
@@ -4054,7 +4269,8 @@
         "fr": ["faim"],
         "es": ["hambriento"],
         "pt-BR": ["faminto"],
-        "id": ["lapar"]
+        "id": ["lapar"],
+        "ms": ["lapar"]
       },
       "sentences": false
     },
@@ -4071,7 +4287,8 @@
         "fr": ["illuminé"],
         "es": ["iluminado"],
         "pt-BR": ["iluminado"],
-        "id": ["bercahaya"]
+        "id": ["bercahaya"],
+        "ms": ["bercahaya"]
       },
       "sentences": false
     },
@@ -4082,7 +4299,8 @@
         "zh-Hans": ["气体免疫"],
         "ko": ["가스 면역"],
         "ru": ["Иммунитет к газам"],
-        "id": ["kebal gas"]
+        "id": ["kebal gas"],
+        "ms": ["kebal gas"]
       },
       "from": {
         "ko": "自译",
@@ -4101,7 +4319,8 @@
         "ru": ["невидим"],
         "de": ["unsichtbar"],
         "pt-BR": ["invisível"],
-        "id": ["tak terlihat"]
+        "id": ["tak terlihat"],
+        "ms": ["halimunan"]
       },
       "sentences": false
     },
@@ -4118,7 +4337,8 @@
         "fr": ["en lévitation"],
         "es": ["levitando"],
         "pt-BR": ["levitando"],
-        "id": ["melayang"]
+        "id": ["melayang"],
+        "ms": ["terapung"]
       },
       "sentences": false
     },
@@ -4135,7 +4355,8 @@
         "fr": ["vision spirituelle"],
         "es": ["visión mental"],
         "pt-BR": ["visão mental"],
-        "id": ["penglihatan batin"]
+        "id": ["penglihatan batin"],
+        "ms": ["penglihatan batin"]
       }
     },
     {
@@ -4151,7 +4372,8 @@
         "fr": ["paralysé"],
         "es": ["paralizado"],
         "pt-BR": ["paralisado"],
-        "id": ["lumpuh"]
+        "id": ["lumpuh"],
+        "ms": ["lumpuh"]
       },
       "sentences": false
     },
@@ -4168,7 +4390,8 @@
         "fr": ["empoisonné"],
         "es": ["envenenado"],
         "pt-BR": ["envenenado"],
-        "id": ["keracunan"]
+        "id": ["keracunan"],
+        "ms": ["keracunan"]
       },
       "sentences": false
     },
@@ -4185,7 +4408,8 @@
         "fr": ["enraciné"],
         "es": ["enraizado"],
         "pt-BR": ["enraizado"],
-        "id": ["terjerat"]
+        "id": ["terjerat"],
+        "ms": ["terjerat"]
       },
       "sentences": false
     },
@@ -4202,7 +4426,8 @@
         "fr": ["camouflé dans l’ombre"],
         "es": ["fundido con las sombras"],
         "pt-BR": ["fundido às sombras"],
-        "id": ["menyatu dengan bayangan"]
+        "id": ["menyatu dengan bayangan"],
+        "ms": ["menyatu dengan bayang"]
       },
       "sentences": false
     },
@@ -4219,7 +4444,8 @@
         "fr": ["ralenti"],
         "es": ["ralentizado"],
         "pt-BR": ["lentidão"],
-        "id": ["melambat"]
+        "id": ["melambat"],
+        "ms": ["perlahan"]
       },
       "sentences": false
     },
@@ -4236,7 +4462,8 @@
         "fr": ["affamé"],
         "es": ["famélico"],
         "pt-BR": ["morrendo de fome"],
-        "id": ["kelaparan"]
+        "id": ["kelaparan"],
+        "ms": ["kebuluran"]
       },
       "sentences": false
     },
@@ -4247,7 +4474,8 @@
         "zh-Hans": ["恐惧"],
         "ko": ["공포"],
         "ru": ["ужас"],
-        "id": ["teror"]
+        "id": ["teror"],
+        "ms": ["ketakutan"]
       },
       "from": {
         "ko": "自译",
@@ -4268,7 +4496,8 @@
         "fr": ["vertige"],
         "es": ["vértigo"],
         "pt-BR": ["vertigem"],
-        "id": ["pusing"]
+        "id": ["pusing"],
+        "ms": ["pening"]
       },
       "sentences": false
     },
@@ -4285,7 +4514,8 @@
         "fr": ["affaibli"],
         "es": ["debilitado"],
         "pt-BR": ["enfraquecido"],
-        "id": ["melemah"]
+        "id": ["melemah"],
+        "ms": ["lemah"]
       },
       "sentences": false
     },
@@ -4296,7 +4526,8 @@
         "zh-Hans": ["狙击标记"],
         "ko": ["저격수의 표식"],
         "ru": ["метка снайпера"],
-        "id": ["dibidik"]
+        "id": ["dibidik"],
+        "ms": ["disasarkan"]
       },
       "from": {
         "ko": "自译",
@@ -4311,7 +4542,8 @@
         "zh-Hans": ["献祭标记"],
         "ko": ["제물 표식"],
         "ru": ["метка жертвы"],
-        "id": ["ditandai untuk dipersembahkan"]
+        "id": ["ditandai untuk dipersembahkan"],
+        "ms": ["ditanda untuk dikorbankan"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -4332,7 +4564,8 @@
         "fr": ["Piège d'alarme"],
         "es": ["Trampa de alarma"],
         "pt-BR": ["Armadilha de alarme"],
-        "id": ["jebakan alarm"]
+        "id": ["jebakan alarm"],
+        "ms": ["perangkap penggera"]
       },
       "from": {
         "ja": "自译",
@@ -4355,7 +4588,8 @@
         "fr": ["Chaudron d'alchimie"],
         "es": ["Olla de alquimia"],
         "pt-BR": ["Caldeirão de alquimia"],
-        "id": ["kuali alkimia"]
+        "id": ["kuali alkimia"],
+        "ms": ["periuk alkimia"]
       },
       "from": {
         "zh-Hant": "自译",
@@ -4376,7 +4610,8 @@
         "de": ["Barrikade"],
         "es": ["Barricada"],
         "pt-BR": ["Barricada"],
-        "id": ["barikade"]
+        "id": ["barikade"],
+        "ms": ["sekatan"]
       },
       "sentences": false
     },
@@ -4393,7 +4628,8 @@
         "fr": ["Bibliothèque"],
         "es": ["Estantería"],
         "pt-BR": ["Estante de livros"],
-        "id": ["rak buku"]
+        "id": ["rak buku"],
+        "ms": ["rak buku"]
       },
       "except": [
         {
@@ -4431,7 +4667,8 @@
         "fr": ["Gouffre"],
         "es": ["Abismo"],
         "pt-BR": ["Abismo"],
-        "id": ["jurang"]
+        "id": ["jurang"],
+        "ms": ["jurang"]
       },
       "sentences": false
     },
@@ -4448,7 +4685,8 @@
         "fr": ["Porte close"],
         "es": ["Puerta cerrada"],
         "pt-BR": ["Porta fechada"],
-        "id": ["pintu tertutup"]
+        "id": ["pintu tertutup"],
+        "ms": ["pintu tertutup"]
       }
     },
     {
@@ -4464,7 +4702,8 @@
         "fr": ["Lave froide"],
         "es": ["Lava fría"],
         "pt-BR": ["Lava fria"],
-        "id": ["lava dingin"]
+        "id": ["lava dingin"],
+        "ms": ["lahar sejuk"]
       }
     },
     {
@@ -4480,7 +4719,8 @@
         "fr": ["Entrée de l'étage"],
         "es": ["Entrada del piso"],
         "pt-BR": ["Entrada do andar"],
-        "id": ["pintu masuk lantai"]
+        "id": ["pintu masuk lantai"],
+        "ms": ["pintu masuk aras"]
       }
     },
     {
@@ -4496,7 +4736,8 @@
         "fr": ["Sortie de l'étage"],
         "es": ["Salida del piso"],
         "pt-BR": ["Saída do andar"],
-        "id": ["pintu keluar lantai"]
+        "id": ["pintu keluar lantai"],
+        "ms": ["pintu keluar aras"]
       }
     },
     {
@@ -4512,7 +4753,8 @@
         "fr": ["Braisechampignon"],
         "es": ["Hongos de ascuas"],
         "pt-BR": ["Fungo-cinza"],
-        "id": ["jamur bara"]
+        "id": ["jamur bara"],
+        "ms": ["kulat bara"]
       }
     },
     {
@@ -4528,7 +4770,8 @@
         "fr": ["Braisemousse"],
         "es": ["Musgo de ascuas"],
         "pt-BR": ["Musgo-cinza"],
-        "id": ["lumut bara"]
+        "id": ["lumut bara"],
+        "ms": ["lumut bara"]
       }
     },
     {
@@ -4544,7 +4787,8 @@
         "fr": ["Braises"],
         "es": ["Brasas"],
         "pt-BR": ["Brasas"],
-        "id": ["bara"]
+        "id": ["bara"],
+        "ms": ["bara"]
       },
       "sentences": false
     },
@@ -4561,7 +4805,8 @@
         "fr": ["Puits vide"],
         "es": ["Pozo vacío"],
         "pt-BR": ["Poço vazio"],
-        "id": ["sumur kosong"]
+        "id": ["sumur kosong"],
+        "ms": ["perigi kering"]
       }
     },
     {
@@ -4577,7 +4822,8 @@
         "fr": ["Piège de feu"],
         "es": ["Trampa de fuego"],
         "pt-BR": ["Armadilha de fogo"],
-        "id": ["jebakan api"]
+        "id": ["jebakan api"],
+        "ms": ["perangkap api"]
       }
     },
     {
@@ -4593,7 +4839,8 @@
         "fr": ["Sol"],
         "es": ["Suelo"],
         "pt-BR": ["Chão"],
-        "id": ["lantai"]
+        "id": ["lantai"],
+        "ms": ["lantai"]
       },
       "from": {
         "de": "自译"
@@ -4613,7 +4860,8 @@
         "fr": ["Mousse fluorescente"],
         "es": ["Musgo fluorescente"],
         "pt-BR": ["Musgo fluorescente"],
-        "id": ["lumut berpijar"]
+        "id": ["lumut berpijar"],
+        "ms": ["lumut berpendar"]
       }
     },
     {
@@ -4629,7 +4877,8 @@
         "fr": ["Champignons fluorescents"],
         "es": ["Hongos fluorescentes"],
         "pt-BR": ["Cogumelos fluorescentes"],
-        "id": ["jamur berpijar"]
+        "id": ["jamur berpijar"],
+        "ms": ["cendawan berpendar"]
       }
     },
     {
@@ -4645,7 +4894,8 @@
         "fr": ["Herbe"],
         "es": ["Hierba"],
         "pt-BR": ["Grama"],
-        "id": ["rumput"]
+        "id": ["rumput"],
+        "ms": ["rumput"]
       },
       "sentences": false
     },
@@ -4662,7 +4912,8 @@
         "fr": ["Piège agrippant"],
         "es": ["trampa atrapadora"],
         "pt-BR": ["armadilha agarradora"],
-        "id": ["jebakan penjepit"]
+        "id": ["jebakan penjepit"],
+        "ms": ["perangkap sepit"]
       }
     },
     {
@@ -4678,7 +4929,8 @@
         "fr": ["Grandes fleurs épanouies"],
         "es": ["Altas flores florecientes"],
         "pt-BR": ["Flores altas desabrochando"],
-        "id": ["bunga mekar yang tinggi"]
+        "id": ["bunga mekar yang tinggi"],
+        "ms": ["bunga berkembang mekar"]
       }
     },
     {
@@ -4694,7 +4946,8 @@
         "fr": ["Hautes herbes"],
         "es": ["Hierba alta"],
         "pt-BR": ["Grama alta"],
-        "id": ["rumput tinggi"]
+        "id": ["rumput tinggi"],
+        "ms": ["lalang"]
       }
     },
     {
@@ -4710,7 +4963,8 @@
         "fr": ["Piège de foudre"],
         "es": ["trampa eléctrica"],
         "pt-BR": ["Armadilha de raios"],
-        "id": ["jebakan petir"]
+        "id": ["jebakan petir"],
+        "ms": ["perangkap kilat"]
       }
     },
     {
@@ -4726,7 +4980,8 @@
         "fr": ["Sortie de l'étage verrouillée"],
         "es": ["Salida del piso bloqueada"],
         "pt-BR": ["Saída do andar trancada"],
-        "id": ["pintu keluar terkunci"]
+        "id": ["pintu keluar terkunci"],
+        "ms": ["pintu keluar aras berkunci"]
       }
     },
     {
@@ -4742,7 +4997,8 @@
         "fr": ["Porte verrouillée"],
         "es": ["Puerta cerrada con llave"],
         "pt-BR": ["Porta trancada"],
-        "id": ["pintu terkunci"]
+        "id": ["pintu terkunci"],
+        "ms": ["pintu terkunci"]
       }
     },
     {
@@ -4758,7 +5014,8 @@
         "fr": ["Eau sombre"],
         "es": ["Agua turbia"],
         "pt-BR": ["Água suja"],
-        "id": ["air kotor"]
+        "id": ["air kotor"],
+        "ms": ["air keruh"]
       }
     },
     {
@@ -4774,7 +5031,8 @@
         "fr": ["Porte ouverte"],
         "es": ["Puerta abierta"],
         "pt-BR": ["Porta aberta"],
-        "id": ["pintu terbuka"]
+        "id": ["pintu terbuka"],
+        "ms": ["pintu terbuka"]
       }
     },
     {
@@ -4790,7 +5048,8 @@
         "fr": ["Piège de gaz paralysants"],
         "es": ["Trampa de gas paralizante"],
         "pt-BR": ["Armadilha de gás paralisante"],
-        "id": ["jebakan gas pelumpuh"]
+        "id": ["jebakan gas pelumpuh"],
+        "ms": ["perangkap gas kelumpuhan"]
       }
     },
     {
@@ -4804,7 +5063,8 @@
         "ru": ["Пьедестал"],
         "de": ["Podest"],
         "fr": ["Piédestal"],
-        "id": ["alas"]
+        "id": ["alas"],
+        "ms": ["kekaki"]
       },
       "sentences": false
     },
@@ -4821,7 +5081,8 @@
         "fr": ["Pilier"],
         "es": ["Columna"],
         "pt-BR": ["Pilar"],
-        "id": ["pilar"]
+        "id": ["pilar"],
+        "ms": ["tiang"]
       },
       "sentences": false
     },
@@ -4838,7 +5099,8 @@
         "fr": ["Piège d'aiguilles empoisonnées"],
         "es": ["Trampa de dardo envenenado"],
         "pt-BR": ["Armadilha de dardo venenoso"],
-        "id": ["jebakan dart beracun"]
+        "id": ["jebakan dart beracun"],
+        "ms": ["perangkap damak beracun"]
       },
       "from": {
         "ja": "自译",
@@ -4862,7 +5124,8 @@
         "fr": ["Panneau"],
         "es": ["Señal"],
         "pt-BR": ["Placa"],
-        "id": ["papan"]
+        "id": ["papan"],
+        "ms": ["papan tanda"]
       },
       "sentences": false
     },
@@ -4877,7 +5140,8 @@
         "ru": ["Статуя"],
         "es": ["Estatua"],
         "pt-BR": ["Estátua"],
-        "id": ["patung"]
+        "id": ["patung"],
+        "ms": ["patung"]
       },
       "sentences": false
     },
@@ -4894,7 +5158,8 @@
         "fr": ["Piège d'invocation"],
         "es": ["Trampa de invocación"],
         "pt-BR": ["Armadilha de invocação"],
-        "id": ["jebakan pemanggil"]
+        "id": ["jebakan pemanggil"],
+        "ms": ["perangkap penyeruan"]
       },
       "from": {
         "ru": "自译",
@@ -4915,7 +5180,8 @@
         "fr": ["Eau de couleur douteuse"],
         "es": ["Agua de coloración sospechosa"],
         "pt-BR": ["Água de cor suspeita"],
-        "id": ["air berwarna yang mencurigakan"]
+        "id": ["air berwarna yang mencurigakan"],
+        "ms": ["air berwarna yang pelik"]
       }
     },
     {
@@ -4931,7 +5197,8 @@
         "fr": ["Piège de gaz toxiques"],
         "es": ["Trampa de gas tóxico"],
         "pt-BR": ["Armadilha de gás tóxico"],
-        "id": ["jebakan gas beracun"]
+        "id": ["jebakan gas beracun"],
+        "ms": ["perangkap gas beracun"]
       },
       "from": {
         "ru": "自译",
@@ -4954,7 +5221,8 @@
         "fr": ["Piège déclenché"],
         "es": ["Trampa desactivada"],
         "pt-BR": ["Armadilha ativada"],
-        "id": ["jebakan yang sudah terpicu"]
+        "id": ["jebakan yang sudah terpicu"],
+        "ms": ["perangkap yang sudah dicetuskan"]
       }
     },
     {
@@ -4970,7 +5238,8 @@
         "fr": ["Sortie de l'étage ouverte"],
         "es": ["Salida del piso desbloqueada"],
         "pt-BR": ["Saída do andar destrancada"],
-        "id": ["pintu keluar terbuka"]
+        "id": ["pintu keluar terbuka"],
+        "ms": ["pintu keluar aras tidak berkunci"]
       }
     },
     {
@@ -4986,7 +5255,8 @@
         "fr": ["Mur"],
         "es": ["Pared"],
         "pt-BR": ["Parede"],
-        "id": ["tembok"]
+        "id": ["tembok"],
+        "ms": ["dinding"]
       },
       "sentences": false
     },
@@ -5003,7 +5273,8 @@
         "fr": ["Eau"],
         "es": ["Agua"],
         "pt-BR": ["Água"],
-        "id": ["air"]
+        "id": ["air"],
+        "ms": ["air"]
       },
       "sentences": false
     },
@@ -5020,7 +5291,8 @@
         "fr": ["Puits"],
         "es": ["Pozo"],
         "pt-BR": ["Poço"],
-        "id": ["sumur"]
+        "id": ["sumur"],
+        "ms": ["perigi"]
       },
       "sentences": false
     },
@@ -5037,7 +5309,8 @@
         "fr": ["Herberêve"],
         "es": ["Hierbasueño"],
         "pt-BR": ["planta da confusão"],
-        "id": ["rumput mimpi"]
+        "id": ["rumput mimpi"],
+        "ms": ["Rumpai Mimpi"]
       }
     },
     {
@@ -5053,7 +5326,8 @@
         "fr": ["terracine"],
         "es": ["Raizterránea"],
         "pt-BR": ["terraíz"],
-        "id": ["akar tanah"]
+        "id": ["akar tanah"],
+        "ms": ["Akar Tanah"]
       },
       "replaces": {
         "zh-Hans": ["地缚种"]
@@ -5072,7 +5346,8 @@
         "fr": ["roséclipse"],
         "es": ["Esfumahoja"],
         "pt-BR": ["folha-fantasma"],
-        "id": ["daun pudar"]
+        "id": ["daun pudar"],
+        "ms": ["Daun Lenyap"]
       }
     },
     {
@@ -5088,7 +5363,8 @@
         "fr": ["pyroflore"],
         "es": ["Florígnea"],
         "pt-BR": ["flor-de-fogo"],
-        "id": ["bunga api"]
+        "id": ["bunga api"],
+        "ms": ["Bebunga Api"]
       }
     },
     {
@@ -5104,7 +5380,8 @@
         "fr": ["armure végétale"],
         "es": ["armadura vegetal"],
         "pt-BR": ["armadura herbácea"],
-        "id": ["zirah herbal"]
+        "id": ["zirah herbal"],
+        "ms": ["Zirah Herba"]
       }
     },
     {
@@ -5120,7 +5397,8 @@
         "fr": ["phytoguérison"],
         "es": ["curación vegetal"],
         "pt-BR": ["cura herbácea"],
-        "id": ["penyembuhan herbal"]
+        "id": ["penyembuhan herbal"],
+        "ms": ["penyembuhan herba"]
       }
     },
     {
@@ -5136,7 +5414,8 @@
         "fr": ["pistigel"],
         "es": ["Hongohielo"],
         "pt-BR": ["muda-de-gelo"],
-        "id": ["tudung es"]
+        "id": ["tudung es"],
+        "ms": ["Tudung Ais"]
       }
     },
     {
@@ -5152,7 +5431,8 @@
         "fr": ["rancebaie"],
         "es": ["Putrebaya"],
         "pt-BR": ["putrifruta"],
-        "id": ["Rotberry"]
+        "id": ["Rotberry"],
+        "ms": ["Rotberi"]
       },
       "from": {
         "zh-Hant": "自译"
@@ -5171,7 +5451,8 @@
         "fr": ["moussepeine"],
         "es": ["Musgopena"],
         "pt-BR": ["sofrimusgo"],
-        "id": ["lumut duka"]
+        "id": ["lumut duka"],
+        "ms": ["Lumut Duka"]
       }
     },
     {
@@ -5187,7 +5468,8 @@
         "fr": ["solherbe"],
         "es": ["Hierbasol"],
         "pt-BR": ["grama-solar"],
-        "id": ["rumput surya"]
+        "id": ["rumput surya"],
+        "ms": ["Rumput Suria"]
       }
     },
     {
@@ -5197,7 +5479,8 @@
         "zh-Hans": ["护符"],
         "zh-Hant": ["護符"],
         "ja": ["魔除け"],
-        "id": ["jimat"]
+        "id": ["jimat"],
+        "ms": ["azimat"]
       },
       "from": {
         "zh-Hant": "自译",
@@ -5212,7 +5495,8 @@
       "category": "其他名词",
       "tr": {
         "zh-Hans": ["英勇之跃"],
-        "id": ["lompatan heroik"]
+        "id": ["lompatan heroik"],
+        "ms": ["lompatan adiwira", "lompatan wira"]
       },
       "replaces": {
         "zh-Hans": ["英勇跳跃"]
@@ -5223,7 +5507,8 @@
       "category": "其他名词",
       "tr": {
         "zh-Hans": ["灵魂飞刃"],
-        "id": ["bilah spektral"]
+        "id": ["bilah spektral"],
+        "ms": ["bilah spektrum"]
       },
       "replaces": {
         "zh-Hans": ["幻影之刃", "幻影飞刀", "幻影飞刃"]
@@ -5234,7 +5519,8 @@
       "category": "其他名词",
       "tr": {
         "zh-Hans": ["集群智能"],
-        "id": ["kecerdasan gerombolan"]
+        "id": ["kecerdasan gerombolan"],
+        "ms": ["kepintaran kerumun"]
       }
     }
   ]
