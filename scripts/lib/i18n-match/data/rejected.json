@@ -811,18 +811,6 @@
   },
   {
     "repo": "shattered",
-    "key": "actors.hero.herosubclass.battlemage",
-    "lang": "be",
-    "reason": "«чараўнік» не адрозніваецца ад mage і wandmaker"
-  },
-  {
-    "repo": "shattered",
-    "key": "actors.mobs.npcs.shopkeeper.desc",
-    "lang": "be",
-    "reason": "«у падзямелле»"
-  },
-  {
-    "repo": "shattered",
     "key": "items.armor.leatherarmor.desc",
     "lang": "be",
     "reason": "«тканвая»; «monster hide» названа жывёлай"
@@ -865,27 +853,9 @@
   },
   {
     "repo": "shattered",
-    "key": "items.scrolls.scrollofmagicmapping.layout",
-    "lang": "be",
-    "reason": "паверх названы ўзроўнем"
-  },
-  {
-    "repo": "shattered",
-    "key": "items.weapon.enchantments.blazing.name",
-    "lang": "be",
-    "reason": "«пламяні» — русізм"
-  },
-  {
-    "repo": "shattered",
     "key": "items.weapon.missiles.darts.dart.name",
     "lang": "be",
     "reason": "«дзід» — не «dart»"
-  },
-  {
-    "repo": "shattered",
-    "key": "levels.traps.grippingtrap.name",
-    "lang": "be",
-    "reason": "«лавец герояў»"
   },
   {
     "repo": "shattered",
@@ -919,12 +889,6 @@
   },
   {
     "repo": "shattered",
-    "key": "levels.caveslevel.bookshelf_desc",
-    "lang": "be",
-    "reason": "«кніжная палка»"
-  },
-  {
-    "repo": "shattered",
     "key": "levels.citylevel.entrance_desc",
     "lang": "be",
     "reason": "«ўсходы» — не пандус"
@@ -943,21 +907,9 @@
   },
   {
     "repo": "shattered",
-    "key": "plants.fadeleaf.desc",
-    "lang": "be",
-    "reason": "паверх названы ўзроўнем"
-  },
-  {
-    "repo": "shattered",
     "key": "items.heap.locked_chest",
     "lang": "be",
-    "reason": "`describeCell.lockedChest`"
-  },
-  {
-    "repo": "shattered",
-    "key": "scenes.titlescene.play",
-    "lang": "be",
-    "reason": "«граць» — пра музыку, не пра гульню"
+    "reason": "“locked chest”（上锁的箱子）译成了“关着的箱子”"
   },
   {
     "repo": "shattered",
@@ -1009,12 +961,6 @@
   },
   {
     "repo": "shattered",
-    "key": "items.quest.darkgold.desc",
-    "lang": "cs",
-    "reason": "原译语法不通（性不一致）"
-  },
-  {
-    "repo": "shattered",
     "key": "levels.caveslevel.high_grass_desc",
     "lang": "cs",
     "reason": "英文是复数，原译作单数“一个大蘑菇”"
@@ -1048,12 +994,6 @@
     "key": "IntroScene_Txt",
     "lang": "el",
     "reason": "多出“从上面的城市”，漏了各种各样的英雄"
-  },
-  {
-    "repo": "remixed",
-    "key": "HeroSubClass_DescWarL",
-    "lang": "el",
-    "reason": "术士的名字和职业名对不上"
   },
   {
     "repo": "shattered",
@@ -1137,7 +1077,7 @@
     "repo": "shattered",
     "key": "actors.mobs.npcs.blacksmith.get_lost",
     "lang": "eo",
-    "reason": "用 h 代替带帽字母（Enpakighu、forighu），busy 译成了「在干活」"
+    "reason": "busy 译成了“在干活”"
   },
   {
     "repo": "shattered",
@@ -1308,12 +1248,6 @@
     "reason": "name 用了“放荡”这个形容词，不是怪物名"
   },
   {
-    "repo": "shattered",
-    "key": "actors.mobs.npcs.imp.name",
-    "lang": "hu",
-    "reason": "törpeördög 读作“矮人魔鬼”，和游戏里的矮人混"
-  },
-  {
     "repo": "remixed",
     "key": "Imp_Monks2",
     "lang": "hu",
@@ -1447,21 +1381,9 @@
   },
   {
     "repo": "remixed",
-    "key": "HeroClass_MagPerks_2",
-    "lang": "it",
-    "reason": "wand reso con «scettri»"
-  },
-  {
-    "repo": "remixed",
     "key": "HeroClass_RogPerks_5",
     "lang": "it",
     "reason": "原译卷轴名称错误"
-  },
-  {
-    "repo": "remixed",
-    "key": "HeroSubClass_DescSnip",
-    "lang": "it",
-    "reason": "«arma missile», frase sgrammaticata"
   },
   {
     "repo": "remixed",
@@ -1597,12 +1519,6 @@
   },
   {
     "repo": "remixed",
-    "key": "RingOfPower_Info",
-    "lang": "it",
-    "reason": "«forza di volontà», sgrammaticato"
-  },
-  {
-    "repo": "remixed",
     "key": "ScrollOfChallenge_Info",
     "lang": "it",
     "reason": "challenging reso con «impegnativo»"
@@ -1716,22 +1632,10 @@
     "reason": "原译读不懂"
   },
   {
-    "repo": "shattered",
-    "key": "actors.buffs.light.name",
-    "lang": "nl",
-    "reason": "状态名用了名词"
-  },
-  {
     "repo": "remixed",
     "key": "HeroClass_HunPerks_4",
     "lang": "nl",
     "reason": "原译造了一个不存在的词指附近的怪物"
-  },
-  {
-    "repo": "remixed",
-    "key": "Brute_Desc",
-    "lang": "nl",
-    "reason": "原译把 brutes 译成了别的词"
   },
   {
     "repo": "shattered",
@@ -1795,12 +1699,6 @@
   },
   {
     "repo": "remixed",
-    "key": "RingOfSatiety_Name",
-    "lang": "nl",
-    "reason": "原译名称和说明对不上"
-  },
-  {
-    "repo": "remixed",
     "key": "ScrollOfChallenge_Info1",
     "lang": "nl",
     "reason": "原译把 dungeon 译成了地下室"
@@ -1809,7 +1707,7 @@
     "repo": "remixed",
     "key": "WandOfAvalanche_Info",
     "lang": "nl",
-    "reason": "原译拼写错误，把击晕译成了麻痹"
+    "reason": "把击晕译成了麻痹"
   },
   {
     "repo": "remixed",
@@ -1921,12 +1819,6 @@
   },
   {
     "repo": "remixed",
-    "key": "Brute_Desc",
-    "lang": "pl",
-    "reason": "brute 译成 Okrutnicy，和名字对不上"
-  },
-  {
-    "repo": "remixed",
     "key": "Eye_Desc",
     "lang": "pl",
     "reason": "译成忽视对手（应为忽视盟友）"
@@ -2029,12 +1921,6 @@
   },
   {
     "repo": "shattered",
-    "key": "actors.mobs.goo.pumpup",
-    "lang": "sv",
-    "reason": "头目名字前后不一，原译作 Goo"
-  },
-  {
-    "repo": "shattered",
     "key": "actors.mobs.npcs.ratking.not_sleeping",
     "lang": "sv",
     "reason": "英文“我没在睡”，原译作过去时“我根本没睡过”"
@@ -2104,12 +1990,6 @@
     "key": "items.weapon.melee.quarterstaff.name",
     "lang": "sv",
     "reason": "英文是长棍，原译作“kvartssvärd”（剑）"
-  },
-  {
-    "repo": "shattered",
-    "key": "items.weapon.missiles.javelin.name",
-    "lang": "sv",
-    "reason": "标枪和长矛同名（spjut）"
   },
   {
     "repo": "shattered",
@@ -2326,12 +2206,6 @@
     "key": "HeroClass_MagPerks_0",
     "lang": "uk",
     "reason": "「分解/去魔」译成 зачарувати（附魔），意思相反"
-  },
-  {
-    "repo": "remixed",
-    "key": "HeroSubClass_DescWard",
-    "lang": "uk",
-    "reason": "warden 译成 Травниця，和名字对不上"
   },
   {
     "repo": "remixed",
