@@ -43,7 +43,13 @@ export default {
   },
   'Armor.encumberedWorn': {
     from: ['remixed', 'Armor_Info2'],
-    reason: '只差引号和空白',
+    edits: [
+      [
+        'inadéquate, vous êtes ralenti et votre défense est diminuée.',
+        'inadéquate : elle vous ralentit et diminue votre défense.',
+      ],
+    ],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
   },
   'Armor.encumberedUnworn': {
     from: ['remixed', 'Armor_Info3'],

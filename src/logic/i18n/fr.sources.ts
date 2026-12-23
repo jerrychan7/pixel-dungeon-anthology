@@ -50,8 +50,8 @@ export default {
   },
   'LevelChange.nightMode': {
     from: ['remixed', 'GameScene_NightMode'],
-    edits: [['it ', 'it ']],
-    reason: '按评审意见订正拼写、标点、语法和误译',
+    edits: [['Soyez prudent,', 'Prudence,']],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
   },
   'LevelChange.chasm': ['shattered', 'levels.level$feeling.chasm_desc'],
   'LevelChange.water': ['remixed', 'GameScene_Water'],

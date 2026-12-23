@@ -28,7 +28,7 @@ export default {
   },
   Bomb: {
     name: 'bombe',
-    killed: 'Vous vous êtes tué avec une bombe...',
+    killed: 'Vous avez péri par votre propre bombe...',
     info: "Une bombe assez petite, remplie de poudre noire. Bien pratique, sa mèche s'allume automatiquement quand on la lance.",
   },
   DewVial: {
@@ -73,7 +73,7 @@ export default {
     name: 'balise de Lloyd',
   },
   TomeOfMastery: {
-    blinded: 'Vous ne pouvez pas lire en étant aveuglé',
+    blinded: "Impossible de lire à l'aveugle",
     mastery: 'Quelle voie choisirez-vous ?',
     decideLater: 'Je déciderai plus tard',
     remastery: 'Voulez-vous changer de spécialisation pour celle-ci : {way} ?',

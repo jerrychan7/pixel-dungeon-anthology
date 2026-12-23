@@ -8,7 +8,7 @@ export default {
   Sign: {
     deadEnd: 'Que faites-vous ici ?!',
     tip1: "Ne surestimez pas votre force. N'utilisez que des armes et une armure que vous pouvez manipuler.",
-    tip2: "Toutes les portes du donjon ne sont pas visibles au premier coup d'œil. Si vous êtes coincé, cherchez les portes cachées.",
+    tip2: "Toutes les portes du donjon ne sont pas visibles au premier coup d'œil. Si vous ne trouvez plus d'issue, cherchez les portes cachées.",
     tip3: "N'oubliez pas qu'augmenter votre force n'est pas le seul moyen d'utiliser du meilleur équipement. Vous pouvez aussi faire l'inverse et réduire la force requise avec des parchemins d'amélioration.",
     tip4: 'Vous pouvez dépenser votre or dans les boutiques des étages profonds du donjon. La première se trouve au 6e étage.',
     tip5: 'Prenez garde à Goo !',
@@ -19,7 +19,7 @@ export default {
     tip10: "Ne laissez pas le Tengu s'échapper !",
     tip11: "Pour vivre longtemps, c'est chez Pixel-Market qu'il vous faut dépenser votre argent.",
     tip12:
-      'Lorsque vous êtes attaqué par beaucoup de monstres en même temps, essayez de vous replier derrière une porte.',
+      'Lorsque de nombreux monstres vous attaquent en même temps, essayez de vous replier derrière une porte.',
     tip13: "Si vous brûlez, vous ne pouvez pas éteindre le feu dans l'eau tant que vous lévitez.",
     tip14: "Il est inutile d'avoir plus d'un ankh à la fois, car vous les perdrez en ressuscitant.",
     tip15:
@@ -40,7 +40,7 @@ export default {
     yes: 'Oui, je sais ce que je fais',
     no: "Non, j'ai changé d'avis",
     jump: 'Voulez-vous vraiment plonger dans le gouffre ? Vous pourriez y passer.',
-    onDeath: 'Vous êtes mort de votre chute...',
+    onDeath: 'Votre chute vous a été fatale...',
   },
   AlchemyPot: {
     selectSeed: 'Choisissez une graine à lancer',

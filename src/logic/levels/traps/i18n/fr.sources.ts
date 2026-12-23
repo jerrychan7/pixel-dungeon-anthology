@@ -11,5 +11,5 @@ export default {
     reason: '按评审意见订正拼写、标点、语法和误译',
   },
   'LightningTrap.name': ['remixed', 'LightningTrap_Name'],
-  'LightningTrap.onDeath': ['remixed', 'LightningTrap_Desc'],
+  'LightningTrap.onDeath': { own: '原译文不能直接用；自译，未经母语者审校' },
 } satisfies TranslationSources<typeof en>;

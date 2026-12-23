@@ -17,26 +17,8 @@ export default {
     reason: '订正原译文的错误，按术语对照表统一',
   },
   'Blacksmith.name': ['shattered', 'actors.mobs.npcs.blacksmith.name'],
-  'Blacksmith.gold1': {
-    from: ['remixed', 'Blacksmith_Gold1'],
-    edits: [
-      [
-        " l'humain ! Tu veux te rendre utile, pas vrai ? Prends c'te pioche et va miner du _minerai d'or noir_, _15 morceaux_ devraient suffire. Comment ça, comment je vais payer ? Radin... Ok, ok, je n'ai pas d'argent, mais je peux forger pour toi. T'as de la chance, je suis le seul forgeron des environs",
-        ", l'humain ! Vous voulez vous rendre utile, hein ? Prenez c'te pioche et minez-moi du _minerai d'or sombre_, _15 morceaux_ devraient suffire. Comment ça, comment je vais payer ? Espèce de rapace...\nBon, bon, j'ai pas d'argent pour payer, mais je peux forger pour vous. Estimez-vous heureux, je suis le seul forgeron du coin",
-      ],
-    ],
-    reason: '订正原译文的错误，按术语对照表统一；按评审意见订正拼写、标点、语法和误译',
-  },
-  'Blacksmith.blood1': {
-    from: ['remixed', 'Blacksmith_Blood1'],
-    edits: [
-      [
-        " l'humain ! Tu veux être utile, pas vrai ? Prends c'te pioche et _tue une chauve-souris_ avec : j'ai besoin de son sang sur l'outil. Comment ça, je donne quoi en échange ? Cupide... Ok, ok, j'ai pas d'argent, mais je peux forger pour toi. T'as une sacrée veine, je suis le seul forgeron du coin !",
-        ", l'humain ! Vous voulez vous rendre utile, hein ? Prenez c'te pioche et _tuez une chauve-souris_ avec, il me faut son sang sur la tête de l'outil. Comment ça, comment je vais payer ? Espèce de rapace...\nBon, bon, j'ai pas d'argent pour payer, mais je peux forger pour vous. Estimez-vous heureux, je suis le seul forgeron du coin.",
-      ],
-    ],
-    reason: '订正原译文的错误，按术语对照表统一；按评审意见订正拼写、标点、语法和误译',
-  },
+  'Blacksmith.gold1': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'Blacksmith.blood1': { own: '原译文不能直接用；自译，未经母语者审校' },
   'Blacksmith.noPickaxe': {
     from: ['shattered', 'actors.mobs.npcs.blacksmith.lost_pick'],
     edits: [
@@ -66,8 +48,8 @@ export default {
   },
   'Blacksmith.completed': {
     from: ['remixed', 'Blacksmith_Completed'],
-    edits: [['tu es', 'vous voilà']],
-    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+    edits: [['tu es revenu...', 'vous revoilà...']],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
   },
   'Blacksmith.getLost': {
     from: ['shattered', 'actors.mobs.npcs.blacksmith.get_lost'],
@@ -135,7 +117,11 @@ export default {
   'Ghost.name': ['shattered', 'actors.mobs.npcs.ghost.name'],
   'Ghost.defenseVerb': ['remixed', 'Ghost_Defense'],
   'Ghost.desc': ['shattered', 'actors.mobs.npcs.ghost.desc'],
-  'Ghost.rose1': ['remixed', 'Ghost_Rose1'],
+  'Ghost.rose1': {
+    from: ['remixed', 'Ghost_Rose1'],
+    edits: [['Bonjour aventurier...', 'Bonjour...']],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
+  },
   'Ghost.rose2': {
     from: ['remixed', 'Ghost_Rose2'],
     edits: [[' moi... Trouvez la rose', '-moi... _Trouvez la rose_']],
@@ -148,8 +134,8 @@ export default {
   },
   'Ghost.rat1': {
     from: ['remixed', 'Ghost_Rat1'],
-    edits: [['u', 'n']],
-    reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
+    edits: [['Boujour aventurier...', 'Bonjour...']],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
   },
   'Ghost.rat2': {
     from: ['remixed', 'Ghost_Rat2'],
@@ -161,9 +147,7 @@ export default {
     edits: [[' ', ' ']],
     reason: '按评审意见订正拼写、标点、语法和误译',
   },
-  'Ghost.curse1': {
-    own: '自译，未经母语者审校',
-  },
+  'Ghost.curse1': { own: '自译，未经母语者审校' },
   'Ghost.curse2': {
     own: '自译，未经母语者审校',
   },
@@ -177,31 +161,22 @@ export default {
   'Ghost.armor': ['remixed', 'WndSadGhost_Armor'],
   'Ghost.farewell': {
     from: ['shattered', 'windows.wndsadghost.farewell'],
-    edits: [['r ', 'r ']],
-    reason: '按评审意见订正拼写、标点、语法和误译',
+    edits: [['aventurier', 'et bon voyage']],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
   },
   'Imp.name': ['shattered', 'actors.mobs.npcs.imp.name'],
   'Imp.defenseVerb': ['remixed', 'Imp_Defense'],
   'Imp.desc': ['remixed', 'Imp_Desc'],
-  'Imp.golems1': {
-    from: ['remixed', 'Imp_Golems1'],
-    edits: [
-      [
-        "Etes-vous un aventurier ? J'adooore les aventuriers ! On peut toujours compter sur eux quand on a besoin de tuer un truc ! Pas vrai ? Avec une prime à la clé bien sûr ;) Moi, j'aurai besoin qu'on me débarasse des _golems_. Vous voyez, j'aimerais commencer ma petite affaire par ici, mais ces golems sont très mauvais pour le business ! C'est dur de négocier avec des morceaux de granite errants, maudits soient-ils ! Alors, s'il vous plaît, tuez... disons _6_ d'entre eux",
-        "Êtes-vous un aventurier ? J'adore les aventuriers ! On peut toujours compter sur eux quand il faut tuer quelque chose. Pas vrai ? Contre une prime, bien sûr ;)\nDans mon cas, ce sont des _golems_ qu'il faut tuer. Voyez-vous, je compte lancer un petit commerce ici, mais ces stupides golems sont mauvais pour les affaires ! Il est très difficile de négocier avec des blocs de granit ambulants, maudits soient-ils ! Alors, s'il vous plaît, tuez... disons _6 d'entre eux_",
-      ],
-    ],
-    reason: '订正原译文的错误，按术语对照表统一；按评审意见订正拼写、标点、语法和误译',
-  },
+  'Imp.golems1': { own: '原译文不能直接用；自译，未经母语者审校' },
   'Imp.monks1': {
     from: ['remixed', 'Imp_Monks1'],
     edits: [
       [
-        "Etes vous un aventurier ? J'adooore les aventuriers ! On peut toujours compter sur eux quand on a besoin de tuer un truc ! Pas vrai ? Avec une prime à la clé bien sûr ;) Moi, j'aurai besoin qu'on me déba",
-        "Êtes-vous un aventurier ? J'adooore les aventuriers ! On peut toujours compter sur eux quand on a besoin de tuer un truc ! Pas vrai ? Avec une prime à la clé bien sûr ;)\nMoi, j'aurai besoin qu'on me débar",
+        "Etes vous un aventurier ? J'adooore les aventuriers ! On peut toujours compter sur eux quand on a besoin de tuer un truc ! Pas vrai ? Avec une prime à la clé bien sûr ;) Moi, j'aurai besoin qu'on me débarasse",
+        "Vous partez à l'aventure ? J'adooore les aventuriers ! On peut toujours compter sur eux quand on a besoin de tuer un truc ! Pas vrai ? Avec une prime à la clé bien sûr ;) Moi, j'aurai besoin qu'on me débarrasse",
       ],
     ],
-    reason: '去掉仓库译文首尾的空格；按评审意见订正拼写、标点、语法和误译',
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
   },
   'Imp.golems2': {
     from: ['remixed', 'Imp_Golems2'],
@@ -227,12 +202,11 @@ export default {
     from: ['shattered', 'windows.wndimpold.message'],
     edits: [
       [
-        " ! Vous êtes mon Héros ! Pour ce qui est de votre récompense, je n'ai pas d'argent sur moi, mais je possède quelque chose de bien mieux pour vous. Cette bague est un bijou de famille ",
-        " ! Vous êtes mon héros !\nPour ce qui est de votre récompense, je n'ai pas d'argent sur moi, mais je possède quelque chose de bien mieux pour vous. Cet anneau est un bijou de famille ",
+        "mon Héros ! Pour ce qui est de votre récompense, je n'ai pas d'argent sur moi, mais je possède quelque chose de bien mieux pour vous. Cette bague",
+        "formidable ! Pour ce qui est de votre récompense, je n'ai pas d'argent sur moi, mais je possède quelque chose de bien mieux pour vous. Cet anneau",
       ],
     ],
-    reason:
-      '按术语对照表、统一称呼、填入名字用原形，订正原译文；按评审意见订正拼写、标点、语法和误译',
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
   },
   'Imp.reward': {
     from: ['shattered', 'windows.wndimpold.reward'],
@@ -241,8 +215,8 @@ export default {
   },
   'ImpShopkeeper.greetings': {
     from: ['remixed', 'ImpShopkeeper_Greetings'],
-    edits: [['i ', 'i ']],
-    reason: '按评审意见订正拼写、标点、语法和误译',
+    edits: [["Salut, l'ami", 'Salut']],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
   },
   'ImpShopkeeper.name': ['shattered', 'actors.mobs.npcs.impshopkeeper.name'],
   'ImpShopkeeper.desc': ['remixed', 'ImpShopkeeper_Desc'],

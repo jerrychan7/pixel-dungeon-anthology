@@ -70,7 +70,7 @@ export default {
   Eye: {
     name: 'œil maléfique',
     desc: 'L\'un des autres noms de ce démon est "orbe de la haine", car lorsqu\'il aperçoit un ennemi, il utilise son regard mortel sans retenue, ignorant ses alliés et les blessant souvent.',
-    deathgaze: '{name} : son regard mortel vous a tué...',
+    deathgaze: '{name} : son regard mortel vous a ôté la vie...',
   },
   FetidRat: {
     name: 'rat fétide',
@@ -136,7 +136,7 @@ export default {
   Shaman: {
     name: 'chaman gnoll',
     desc: "Les gnolls les plus intelligents peuvent maîtriser de la magie chamanique. Les chamans gnolls préfèrent les sorts de combat pour compenser leur manque de force, n'hésitant pas à les utiliser sur ceux qui remettent leur statut en question dans la tribu.",
-    lightning: '{name} : son éclair vous a tué...',
+    lightning: '{name} : son éclair vous a ôté la vie...',
   },
   Shielded: {
     name: 'brute en armure',
@@ -146,7 +146,7 @@ export default {
     name: 'squelette',
     defenseVerb: 'bloqué',
     desc: 'Les squelettes sont composés des os cadavériques des aventuriers malchanceux et des résidents du donjon, animés par la magie noire venant des profondeurs. Quand ils subissent assez de dommages, ils se désintègrent dans une explosion osseuse.',
-    explosion: "Vous avez été tué par l'explosion des os...",
+    explosion: "L'explosion des os vous a été fatale...",
   },
   Spinner: {
     name: 'araignée des cavernes',
@@ -181,7 +181,7 @@ export default {
   Warlock: {
     name: 'nain sorcier',
     desc: 'Quand les nains délaissèrent la mécanique pour les arts occultes, les sorciers prirent le pouvoir dans la ville. Ils commencèrent par la magie élémentaire, mais passèrent vite à la démonologie et à la nécromancie.',
-    shadowBolt: '{name} : sa flèche des ténèbres vous a tué...',
+    shadowBolt: '{name} : sa flèche des ténèbres vous a ôté la vie...',
   },
   Wraith: {
     name: 'spectre',

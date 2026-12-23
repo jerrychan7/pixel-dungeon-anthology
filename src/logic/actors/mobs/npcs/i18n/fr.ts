@@ -12,13 +12,13 @@ export default {
   Blacksmith: {
     name: 'forgeron troll',
     gold1:
-      "Hé, l'humain ! Vous voulez vous rendre utile, hein ? Prenez c'te pioche et minez-moi du _minerai d'or sombre_, _15 morceaux_ devraient suffire. Comment ça, comment je vais payer ? Espèce de rapace...\nBon, bon, j'ai pas d'argent pour payer, mais je peux forger pour vous. Estimez-vous heureux, je suis le seul forgeron du coin.",
+      "Hé, l'humain ! Vous voulez vous rendre utile, hein ? Prenez c'te pioche et minez-moi du _minerai d'or sombre_, _15 morceaux_ devraient suffire. Comment ça, comment je vais payer ? Espèce de rapace...\nBon, bon, j'ai pas d'argent pour payer, mais je peux forger pour vous. Vous avez de la chance, je suis le seul forgeron du coin.",
     blood1:
-      "Hé, l'humain ! Vous voulez vous rendre utile, hein ? Prenez c'te pioche et _tuez une chauve-souris_ avec, il me faut son sang sur la tête de l'outil. Comment ça, comment je vais payer ? Espèce de rapace...\nBon, bon, j'ai pas d'argent pour payer, mais je peux forger pour vous. Estimez-vous heureux, je suis le seul forgeron du coin.",
+      "Hé, l'humain ! Vous voulez vous rendre utile, hein ? Prenez c'te pioche et _tuez une chauve-souris_ avec, il me faut son sang sur la tête de l'outil. Comment ça, comment je vais payer ? Espèce de rapace...\nBon, bon, j'ai pas d'argent pour payer, mais je peux forger pour vous. Vous avez de la chance, je suis le seul forgeron du coin.",
     noPickaxe: 'Vous vous fichez de moi ? Elle est où, ma pioche ?!',
     gold2: "Du minerai d'or sombre. 15 morceaux. Sérieusement, c'est si dur que ça ?",
     blood2: "J'ai dit que j'avais besoin de sang de chauve-souris sur la pioche. Allez allez !",
-    completed: 'Ah, vous voilà revenu... Mieux vaut tard que jamais.',
+    completed: 'Ah, vous revoilà... Mieux vaut tard que jamais.',
     getLost: 'Je suis occupé. Allez-vous-en !',
     looksBetter: '{item} a meilleure allure maintenant',
     differentItems: 'Prenez 2 objets différents, pas deux fois le même !',
@@ -34,42 +34,42 @@ export default {
     defenseVerb: 'esquivé',
     desc: 'Le fantôme est à peine visible. On distingue un point lumineux informe avec un visage plein de tristesse.',
     rose1:
-      "Bonjour aventurier... J'étais comme vous, un jour, fort et confiant... Je suis mort désormais... Mais je ne peux pas partir... Pas tant que je n'aurai pas retrouvé ma _rose séchée_... Elle est très importante à mes yeux... Un monstre l'a prise sur mon cadavre...",
+      "Bonjour... J'étais comme vous, un jour, fort et confiant... Je suis mort désormais... Mais je ne peux pas partir... Pas tant que je n'aurai pas retrouvé ma _rose séchée_... Elle est très importante à mes yeux... Un monstre l'a prise sur mon cadavre...",
     rose2: "S'il vous plaît... Aidez-moi... _Trouvez la rose_...",
     rose3:
       "Oui ! OUI !!! C'est ça ! Donnez-la-moi ! Vous pouvez prendre l'un de ces objets, ils vous seront peut-être utiles pendant votre voyage...",
-    rat1: "Bonjour aventurier... J'étais comme vous, un jour, fort et confiant... Et maintenant je suis décédé... Mais je ne peux pas quitter cet endroit... Pas tant que je n'aurai pas pris ma revanche... Tuez le _rat fétide_, celui qui a pris ma vie...",
+    rat1: "Bonjour... J'étais comme vous, un jour, fort et confiant... Et maintenant je suis décédé... Mais je ne peux pas quitter cet endroit... Pas tant que je n'aurai pas pris ma revanche... Tuez le _rat fétide_, celui qui a pris ma vie...",
     rat2: "S'il vous plaît... Aidez-moi... _Tuez l'abomination_...",
     rat3: "Oui ! Cette créature infâme est vaincue et je peux enfin reposer en paix... Je vous prie d'accepter l'un de ces objets, ils vous seront peut-être utiles pendant votre voyage...",
     curse1:
-      "Bonjour, aventurier... Autrefois, j'étais comme vous, fort et sûr de moi... Et maintenant, je suis mort... Mais je ne peux quitter cet endroit, car une horrible malédiction me retient... S'il vous plaît... Aidez-moi... _Détruisez la malédiction_...",
+      "Bonjour... Autrefois, j'étais comme vous, fort et sûr de moi... Et maintenant, je suis mort... Mais je ne peux quitter cet endroit, car une horrible malédiction me retient... S'il vous plaît... Aidez-moi... _Détruisez la malédiction_...",
     curse2:
       "Merci, {hero} ! La malédiction est brisée et je peux enfin reposer en paix... Prenez l'un de ces objets, ils vous seront peut-être utiles pendant votre voyage...",
     yes: 'Oui, je le ferai pour vous',
     no: 'Non, je ne peux pas vous aider',
     weapon: 'Arme du fantôme',
     armor: 'Armure du fantôme',
-    farewell: 'Adieu, aventurier !',
+    farewell: 'Adieu, et bon voyage !',
   },
   Imp: {
     name: 'diablotin ambitieux',
     defenseVerb: 'esquivé',
     desc: 'Les diablotins sont des démons mineurs. On ne les remarque pas pour leur force ou leur aptitude à la magie, mais plutôt pour leur intelligence et leur sociabilité. Beaucoup de diablotins préfèrent vivre parmi les non-démons.',
     golems1:
-      "Êtes-vous un aventurier ? J'adore les aventuriers ! On peut toujours compter sur eux quand il faut tuer quelque chose. Pas vrai ? Contre une prime, bien sûr ;)\nDans mon cas, ce sont des _golems_ qu'il faut tuer. Voyez-vous, je compte lancer un petit commerce ici, mais ces stupides golems sont mauvais pour les affaires ! Il est très difficile de négocier avec des blocs de granit ambulants, maudits soient-ils ! Alors, s'il vous plaît, tuez... disons _6 d'entre eux_, et la récompense est à vous.",
+      "Vous partez à l'aventure ? J'adore les aventuriers ! On peut toujours compter sur eux quand il faut tuer quelque chose. Pas vrai ? Contre une prime, bien sûr ;)\nDans mon cas, ce sont des _golems_ qu'il faut tuer. Voyez-vous, je compte lancer un petit commerce ici, mais ces stupides golems sont mauvais pour les affaires ! Il est très difficile de négocier avec des blocs de granit ambulants, maudits soient-ils ! Alors, s'il vous plaît, tuez... disons _6 d'entre eux_, et la récompense est à vous.",
     monks1:
-      "Êtes-vous un aventurier ? J'adooore les aventuriers ! On peut toujours compter sur eux quand on a besoin de tuer un truc ! Pas vrai ? Avec une prime à la clé bien sûr ;)\nMoi, j'aurai besoin qu'on me débarrasse des _moines_. Vous voyez, j'aimerais établir un petit commerce par ici, mais ces dingues n'achètent jamais rien et effrayent les autres clients... Alors, s'il vous plaît, tuez... disons _8_ d'entre eux, et la récompense est à vous.",
+      "Vous partez à l'aventure ? J'adooore les aventuriers ! On peut toujours compter sur eux quand on a besoin de tuer un truc ! Pas vrai ? Avec une prime à la clé bien sûr ;)\nMoi, j'aurai besoin qu'on me débarrasse des _moines_. Vous voyez, j'aimerais établir un petit commerce par ici, mais ces dingues n'achètent jamais rien et effrayent les autres clients... Alors, s'il vous plaît, tuez... disons _8_ d'entre eux, et la récompense est à vous.",
     golems2: 'Comment se passe votre safari avec les golems ?',
     monks2:
       "Oh, vous êtes encore en vie ! Je savais que votre kung-fu était plus fort ;) Au fait, n'oubliez pas de ramasser les jetons de ces moines.",
     cya: 'À bientôt, {hero} !',
     hey: 'Par ici, {hero} !',
     message:
-      "Oh oui ! Vous êtes mon héros !\nPour ce qui est de votre récompense, je n'ai pas d'argent sur moi, mais je possède quelque chose de bien mieux pour vous. Cet anneau est un bijou de famille : mon grand-père l'a ôté lui-même du doigt d'un paladin mort.",
+      "Oh oui ! Vous êtes formidable !\nPour ce qui est de votre récompense, je n'ai pas d'argent sur moi, mais je possède quelque chose de bien mieux pour vous. Cet anneau est un bijou de famille : mon grand-père l'a ôté lui-même du doigt d'un paladin mort.",
     reward: "Prendre l'anneau",
   },
   ImpShopkeeper: {
-    greetings: "Salut, l'ami !",
+    greetings: 'Salut !',
     name: 'diablotin ambitieux',
     desc: 'Les diablotins sont des démons mineurs. On ne les remarque pas pour leur force ou leur aptitude à la magie, mais plutôt pour leur intelligence et leur sociabilité. Beaucoup de diablotins préfèrent vivre parmi les non-démons.',
   },

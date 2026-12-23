@@ -20,7 +20,7 @@ export default {
   },
   Burning: {
     burnsUp: '{item} brûle !',
-    death: 'Vous êtes mort brûlé vif...',
+    death: 'Vous avez péri dans les flammes...',
     name: 'en feu',
   },
   Charm: {
@@ -44,8 +44,8 @@ export default {
   },
   Hunger: {
     hungry: 'Vous avez faim.',
-    starving: 'Vous êtes affamé !',
-    death: 'Vous êtes mort de faim...',
+    starving: 'Vous mourez de faim !',
+    death: 'Vous avez succombé à la faim...',
     hungryName: 'faim',
     starvingName: 'affamé',
   },
@@ -62,7 +62,7 @@ export default {
     name: 'vision spirituelle',
   },
   Ooze: {
-    killed: '{name} vous a tué...',
+    killed: '{name} vous a ôté la vie...',
     name: 'vase caustique',
   },
   Paralysis: {
@@ -70,7 +70,7 @@ export default {
   },
   Poison: {
     name: 'empoisonné',
-    death: "Vous êtes mort d'empoisonnement...",
+    death: 'Vous avez succombé au poison...',
   },
   Rage: {
     name: 'aveuglé par la rage',

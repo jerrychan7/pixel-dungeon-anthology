@@ -79,7 +79,7 @@ export default {
   },
   RingOfShadows: {
     name: 'Anneau des ombres',
-    info: 'Les ennemis auront tendance à vous remarquer moins souvent si vous portez cet anneau. Les anneaux des ombres dégradés vous feront remarquer par des ennemis qui en temps normal ne vous auraient pas vus.',
+    info: 'Les ennemis auront tendance à vous remarquer moins souvent si vous portez cet anneau. Les anneaux des ombres dégradés vous feront remarquer par des ennemis qui, en temps normal, ne vous remarqueraient pas.',
   },
   RingOfThorns: {
     name: "Anneau d'épines",

@@ -20,11 +20,11 @@ export default {
     from: ['remixed', 'AmuletScene_Txt'],
     edits: [
       [
-        's façons, votre vie sera changée à jamais et ce jeu prendra fin ici. A',
-        ' façon, votre vie sera changée à jamais et ce jeu prendra fin ici. À',
+        'toutes façons, votre vie sera changée à jamais et ce jeu prendra fin ici. A moins que vous ne préfériez rester un simple',
+        'toute façon, votre vie sera changée à jamais et ce jeu prendra fin ici. À moins que vous ne préfériez garder votre condition de',
       ],
     ],
-    reason: '按评审意见订正拼写、标点、语法和误译',
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
   },
   'AmuletScene.exit': ['shattered', 'scenes.amuletscene.exit'],
   'AmuletScene.stay': ['shattered', 'scenes.amuletscene.stay'],

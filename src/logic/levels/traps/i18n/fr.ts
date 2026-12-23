@@ -10,6 +10,6 @@ export default {
   },
   LightningTrap: {
     name: 'Piège de foudre',
-    onDeath: "Vous avez été tué par une décharge d'un piège de foudre...",
+    onDeath: 'Un piège de foudre vous a été fatal...',
   },
 } satisfies Translation<typeof en, 'fr'>;

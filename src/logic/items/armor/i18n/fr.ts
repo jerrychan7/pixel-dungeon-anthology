@@ -16,7 +16,7 @@ export default {
     enchanted: 'Elle est enchantée.',
     absorb: "\n\nAbsorption de dégâts ({name}) : jusqu'à {absorb} points par attaque. ",
     encumberedWorn:
-      '\n\nVotre force est inadéquate, vous êtes ralenti et votre défense est diminuée. ',
+      '\n\nVotre force est inadéquate : elle vous ralentit et diminue votre défense. ',
     encumberedUnworn:
       '\n\nVotre force est inadéquate, porter cette armure vous ralentira et diminuera votre défense. ',
     typical:

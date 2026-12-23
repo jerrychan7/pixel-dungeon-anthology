@@ -29,7 +29,7 @@ export default {
     hot: "Oh ! C'est chaud !",
     legs: 'Vous ne sentez plus vos jambes !',
     notWell: 'Vous ne vous sentez pas bien.',
-    stuffed: 'Vous êtes repu.',
+    stuffed: "Vous n'avez plus faim.",
     info: 'Mangez à vos risques et périls !',
   },
   OverpricedRation: {

@@ -35,13 +35,11 @@ export default {
     reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
   },
   'Badge.allBagsBought': ['remixed', 'Badges_AllBags'],
-  'Badge.deathFromFire': ['remixed', 'Badges_DeathFire'],
-  'Badge.deathFromPoison': ['remixed', 'Badges_DeathPoison'],
-  'Badge.deathFromGas': ['remixed', 'Badges_DeathGas'],
+  'Badge.deathFromFire': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'Badge.deathFromPoison': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'Badge.deathFromGas': { own: '原译文不能直接用；自译，未经母语者审校' },
   'Badge.deathFromHunger': ['remixed', 'Badges_DeathHunger'],
-  'Badge.deathFromGlyph': {
-    own: '自译，未经母语者审校',
-  },
+  'Badge.deathFromGlyph': { own: '自译，未经母语者审校' },
   'Badge.deathFromFalling': ['remixed', 'Badges_DeathFalling'],
   'Badge.yasd': ['remixed', 'Badges_Yasd'],
   'Badge.bossSlain1': {
@@ -116,50 +114,23 @@ export default {
   'Challenges.swarmIntelligence': ['shattered', 'challenges.swarm_intelligence'],
   'Challenges.darkness': ['shattered', 'challenges.darkness'],
   'Challenges.noScrolls': ['shattered', 'challenges.no_scrolls'],
-  'ResultDescriptions.mob': {
-    from: ['remixed', 'ResultDescriptions_Mob'],
-    edits: [["par %1$s à l'étage %2$d", "à l'étage {depth} : {mob}"]],
-    reason:
-      '按术语对照表、统一称呼、填入名字用原形，订正原译文；按评审意见订正拼写、标点、语法和误译',
-  },
-  'ResultDescriptions.boss': {
-    from: ['remixed', 'ResultDescriptions_Boss'],
-    edits: [["le %1$s à l'étage %2$d", "un boss à l'étage {depth} : {boss}"]],
-    reason:
-      '按术语对照表、统一称呼、填入名字用原形，订正原译文；按评审意见订正拼写、标点、语法和误译',
-  },
-  'ResultDescriptions.wand': {
-    from: ['remixed', 'ResultDescriptions_Wand'],
-    edits: [["%1$s à l'étage %2$d", "baguette à l'étage {depth} : {wand}"]],
-    reason:
-      '按术语对照表、统一称呼、填入名字用原形，订正原译文；按评审意见订正拼写、标点、语法和误译',
-  },
-  'ResultDescriptions.glyph': {
-    from: ['remixed', 'ResultDescriptions_Boss'],
-    edits: [["par le %1$s à l'étage %2$d", "à l'étage {depth} : {glyph}"]],
-    reason:
-      '按术语对照表、统一称呼、填入名字用原形，订正原译文；按评审意见订正拼写、标点、语法和误译',
-  },
-  'ResultDescriptions.bomb': {
-    own: '自译，未经母语者审校',
-  },
-  'ResultDescriptions.trap': {
-    from: ['remixed', 'ResultDescriptions_Trap'],
-    edits: [["e décharge du %1$s à l'étage %2$d", " piège à l'étage {depth} : {trap}"]],
-    reason:
-      '按术语对照表、统一称呼、填入名字用原形，订正原译文；按评审意见订正拼写、标点、语法和误译',
-  },
-  'ResultDescriptions.burning': ['remixed', 'ResultDescriptions_Burning'],
+  'ResultDescriptions.mob': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'ResultDescriptions.boss': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'ResultDescriptions.wand': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'ResultDescriptions.glyph': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'ResultDescriptions.bomb': { own: '自译，未经母语者审校' },
+  'ResultDescriptions.trap': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'ResultDescriptions.burning': { own: '原译文不能直接用；自译，未经母语者审校' },
   'ResultDescriptions.hunger': ['remixed', 'ResultDescriptions_Hunger'],
-  'ResultDescriptions.poison': ['remixed', 'ResultDescriptions_Poison'],
-  'ResultDescriptions.gas': ['remixed', 'ResultDescriptions_Gas'],
+  'ResultDescriptions.poison': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'ResultDescriptions.gas': { own: '原译文不能直接用；自译，未经母语者审校' },
   'ResultDescriptions.bleeding': {
     from: ['remixed', 'ResultDescriptions_Bleeding'],
     edits: [["anémie à l'étage %d", "hémorragie à l'étage {depth}"]],
     reason: '按评审意见订正拼写、标点、语法和误译',
   },
-  'ResultDescriptions.ooze': ['remixed', 'ResultDescriptions_Ooze'],
-  'ResultDescriptions.fall': ['remixed', 'ResultDescriptions_Fall'],
+  'ResultDescriptions.ooze': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'ResultDescriptions.fall': { own: '原译文不能直接用；自译，未经母语者审校' },
   'ResultDescriptions.win': {
     from: ['shattered', 'rankings$record.won'],
     edits: [['Obtint', 'A obtenu']],
@@ -213,14 +184,5 @@ export default {
     ],
     reason: '订正原译文的错误，按术语对照表统一',
   },
-  'IntroScene.text': {
-    from: ['remixed', 'IntroScene_Txt'],
-    edits: [
-      [
-        "les horizons se sont aventurés dans le donjon avant vous. Quelques uns en sont ressortis avec des trésors et des artefacts magiques, la plupart n'en sont jamais revenus. Mais aucun d'entre eux n'a réussi à retrouver l'amulette de Yendor, qui serait cachée dans les profondeurs du donjon. Vous vous considérez prêt à relever le défi, mais plus important encore, vous sentez que la chance vous sourit. Il est temps de commencer votre propre aventure ",
-        "horizons se sont aventurés dans le donjon avant vous. Certains en sont revenus avec des trésors et des artefacts magiques, mais de la plupart, on n'a plus jamais eu de nouvelles. Aucun n'a réussi à retrouver l'amulette de Yendor, qui serait cachée dans les profondeurs du donjon.\n\nVous vous sentez prêt à relever le défi et, surtout, vous sentez que la chance vous sourit. Il est temps de commencer votre propre aventure ",
-      ],
-    ],
-    reason: '订正原译文的错误，按术语对照表统一；按评审意见订正拼写、标点、语法和误译',
-  },
+  'IntroScene.text': { own: '原译文不能直接用；自译，未经母语者审校' },
 } satisfies TranslationSources<typeof en>;

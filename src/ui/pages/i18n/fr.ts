@@ -15,7 +15,7 @@ export default {
   },
   AmuletScene: {
     amulet: 'amulette de Yendor',
-    text: "Vous la tenez enfin dans vos mains, l'amulette de Yendor. En utilisant ses pouvoirs, vous pourriez gouverner le monde ou y apporter la paix et la prospérité. De toute façon, votre vie sera changée à jamais et ce jeu prendra fin ici. À moins que vous ne préfériez rester un simple mortel pour quelque temps encore.",
+    text: "Vous la tenez enfin dans vos mains, l'amulette de Yendor. En utilisant ses pouvoirs, vous pourriez gouverner le monde ou y apporter la paix et la prospérité. De toute façon, votre vie sera changée à jamais et ce jeu prendra fin ici. À moins que vous ne préfériez garder votre condition de mortel pour quelque temps encore.",
     exit: "On s'arrête là pour aujourd'hui",
     stay: "Je n'ai pas encore fini",
   },

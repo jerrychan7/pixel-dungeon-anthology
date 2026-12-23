@@ -29,7 +29,7 @@ export default {
   LevelChange: {
     welcome: "Bienvenue à l'étage {depth} de Pixel Dungeon !",
     welcomeBack: "Bon retour à l'étage {depth} de Pixel Dungeon !",
-    nightMode: 'Soyez prudent, le donjon est encore plus dangereux la nuit !',
+    nightMode: 'Prudence, le donjon est encore plus dangereux la nuit !',
     chasm: "L'écho de vos pas résonne à travers le donjon.",
     water: "Vous entendez de l'eau ruisseler autour de vous.",
     grass: "Vous sentez une forte odeur de végétation dans l'air.",

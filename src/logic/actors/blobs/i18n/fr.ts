@@ -29,7 +29,7 @@ export default {
   },
   ToxicGas: {
     tileDesc: 'Un nuage verdâtre empli de gaz toxique tourbillonne ici.',
-    died: 'Vous êtes mort empoisonné par un gaz toxique...',
+    died: 'Vous avez succombé à un gaz toxique...',
   },
   WaterOfAwareness: {
     procced:

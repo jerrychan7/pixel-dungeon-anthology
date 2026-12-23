@@ -15,11 +15,7 @@ export default {
     edits: [['%s brûle ', '{item} brûle ']],
     reason: '按评审意见订正拼写、标点、语法和误译',
   },
-  'Burning.death': {
-    from: ['shattered', 'actors.buffs.burning.ondeath'],
-    edits: [['mourez', 'êtes mort']],
-    reason: '按评审意见订正拼写、标点、语法和误译',
-  },
+  'Burning.death': { own: '原译文不能直接用；自译，未经母语者审校' },
   'Burning.name': ['shattered', 'actors.buffs.burning.name'],
   'Charm.name': ['shattered', 'actors.buffs.charm.name'],
   'Combo.hit': {
@@ -46,10 +42,14 @@ export default {
   'Hunger.hungry': ['shattered', 'actors.buffs.hunger.onhungry'],
   'Hunger.starving': {
     from: ['shattered', 'actors.buffs.hunger.onstarving'],
-    edits: [['é ', 'é ']],
-    reason: '按评审意见订正拼写、标点、语法和误译',
+    edits: [['êtes affamé', 'mourez de faim']],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
   },
-  'Hunger.death': ['shattered', 'actors.buffs.hunger.ondeath'],
+  'Hunger.death': {
+    from: ['shattered', 'actors.buffs.hunger.ondeath'],
+    edits: [['êtes mort de', 'avez succombé à la']],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
+  },
   'Hunger.hungryName': ['shattered', 'actors.buffs.hunger.hungry'],
   'Hunger.starvingName': ['shattered', 'actors.buffs.hunger.starving'],
   'Invisibility.name': {
@@ -58,11 +58,11 @@ export default {
   'Levitation.name': ['shattered', 'actors.buffs.levitation.name'],
   'Light.name': ['shattered', 'actors.buffs.light.name'],
   'MindVision.name': ['shattered', 'actors.buffs.mindvision.name'],
-  'Ooze.killed': ['remixed', 'Ooze_Death'],
+  'Ooze.killed': { own: '原译文不能直接用；自译，未经母语者审校' },
   'Ooze.name': ['shattered', 'actors.buffs.ooze.name'],
   'Paralysis.name': ['shattered', 'actors.buffs.paralysis.name'],
   'Poison.name': ['shattered', 'actors.buffs.poison.name'],
-  'Poison.death': ['shattered', 'actors.buffs.poison.ondeath'],
+  'Poison.death': { own: '原译文不能直接用；自译，未经母语者审校' },
   'Rage.name': {
     own: '自译，未经母语者审校',
   },

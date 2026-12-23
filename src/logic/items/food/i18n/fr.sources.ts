@@ -53,7 +53,7 @@ export default {
     reason: '按评审意见订正拼写、标点、语法和误译',
   },
   'MysteryMeat.notWell': ['shattered', 'items.food.mysterymeat.not_well'],
-  'MysteryMeat.stuffed': ['shattered', 'items.food.mysterymeat.stuffed'],
+  'MysteryMeat.stuffed': { own: '原译文不能直接用；自译，未经母语者审校' },
   'MysteryMeat.info': {
     from: ['shattered', 'items.food.mysterymeat.desc'],
     edits: [['ls ', 'ls ']],

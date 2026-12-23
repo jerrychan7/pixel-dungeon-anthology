@@ -64,9 +64,7 @@ export default {
     reason: '订正原译文的错误，按术语对照表统一；按评审意见订正拼写、标点、语法和误译',
   },
   'Bomb.name': ['shattered', 'items.bombs.bomb.name'],
-  'Bomb.killed': {
-    own: '自译，未经母语者审校',
-  },
+  'Bomb.killed': { own: '自译，未经母语者审校' },
   'Bomb.info': {
     own: '自译，未经母语者审校',
   },
@@ -161,7 +159,7 @@ export default {
     reason: '只差引号和空白；按术语对照表、统一称呼、填入名字用原形，订正原译文',
   },
   'LloydsBeacon.name': ['shattered', 'items.artifacts.lloydsbeacon.name'],
-  'TomeOfMastery.blinded': ['remixed', 'TomeOfMastery_Blinded'],
+  'TomeOfMastery.blinded': { own: '原译文不能直接用；自译，未经母语者审校' },
   'TomeOfMastery.mastery': {
     from: ['remixed', 'WndChooseWay_Message'],
     edits: [['s ', 's ']],

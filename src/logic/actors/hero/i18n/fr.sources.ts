@@ -20,50 +20,22 @@ export default {
     edits: [['u ', 'u ']],
     reason: '按评审意见订正拼写、标点、语法和误译',
   },
-  'Hero.paralysed': {
-    from: ['remixed', 'Hero_StaParalysis'],
-    edits: [['é ', 'é ']],
-    reason: '按评审意见订正拼写、标点、语法和误译',
-  },
-  'Hero.poisoned': {
-    from: ['remixed', 'Hero_StaPoison'],
-    edits: [['é ', 'é ']],
-    reason: '按评审意见订正拼写、标点、语法和误译',
-  },
+  'Hero.paralysed': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'Hero.poisoned': { own: '原译文不能直接用；自译，未经母语者审校' },
   'Hero.ooze': {
     own: '自译，未经母语者审校',
   },
-  'Hero.cantMove': {
-    from: ['shattered', 'actors.buffs.roots.heromsg'],
-    edits: [['é ', 'é ']],
-    reason: '按评审意见订正拼写、标点、语法和误译',
-  },
-  'Hero.weakened': {
-    from: ['remixed', 'Hero_StaWeakness'],
-    edits: [['i ', 'i ']],
-    reason: '按评审意见订正拼写、标点、语法和误译',
-  },
-  'Hero.blinded': {
-    from: ['remixed', 'Hero_StaBlindness'],
-    edits: [['é ', 'é ']],
-    reason: '按评审意见订正拼写、标点、语法和误译',
-  },
-  'Hero.furious': {
-    from: ['remixed', 'Hero_StaFury'],
-    edits: [['x ', 'x ']],
-    reason: '按评审意见订正拼写、标点、语法和误译',
-  },
+  'Hero.cantMove': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'Hero.weakened': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'Hero.blinded': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'Hero.furious': { own: '原译文不能直接用；自译，未经母语者审校' },
   'Hero.furiousStatus': ['remixed', 'Hero_StaFurious'],
   'Hero.charmed': {
     from: ['shattered', 'actors.buffs.charm.heromsg'],
-    edits: [['é ', 'é ']],
-    reason: '按评审意见订正拼写、标点、语法和误译',
+    edits: [['charmé', 'sous le charme']],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
   },
-  'Hero.crippled': {
-    from: ['remixed', 'Hero_StaCripple'],
-    edits: [['é ', 'é ']],
-    reason: '按评审意见订正拼写、标点、语法和误译',
-  },
+  'Hero.crippled': { own: '原译文不能直接用；自译，未经母语者审校' },
   'Hero.bleeding': {
     from: ['remixed', 'Hero_StaBleeding'],
     edits: [['z ', 'z ']],
@@ -88,22 +60,11 @@ export default {
   },
   'Hero.noticed': ['shattered', 'actors.hero.hero.noticed_smth'],
   'Hero.search': ['shattered', 'actors.hero.hero.search'],
-  'Hero.newLevel': {
-    own: '自译，未经母语者审校',
-  },
+  'Hero.newLevel': { own: '自译，未经母语者审校' },
   'Hero.youNowHave': {
     own: '自译，未经母语者审校',
   },
-  'WndResurrect.message': {
-    from: ['remixed', 'WndResurrect_Message'],
-    edits: [
-      [
-        'vous recevez une chance de plus de finir ce donjon. La prendrez vous ',
-        'on vous accorde une autre chance de vaincre ce donjon. La saisissez-vous ',
-      ],
-    ],
-    reason: '订正原译文的错误，按术语对照表统一；按评审意见订正拼写、标点、语法和误译',
-  },
+  'WndResurrect.message': { own: '原译文不能直接用；自译，未经母语者审校' },
   'WndResurrect.yes': {
     from: ['remixed', 'WndResurrect_Yes'],
     edits: [['i ', 'i ']],

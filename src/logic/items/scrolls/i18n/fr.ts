@@ -7,7 +7,7 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   Scroll: {
-    blinded: 'Vous ne pouvez pas lire un parchemin en étant aveuglé',
+    blinded: "Impossible de lire un parchemin à l'aveugle",
     unknownName: 'parchemin "{rune}"',
     unknownInfo:
       "Le parchemin est couvert d'écritures indéchiffrables, et porte le titre de rune {rune}. Qui sait ce que ça fera une fois lu à voix haute ?",
@@ -15,7 +15,7 @@ export default {
   InventoryScroll: {
     warning:
       "Voulez-vous vraiment annuler l'utilisation de ce parchemin ? Il sera consumé de toute façon.",
-    yes: 'Oui, je suis sûr',
+    yes: 'Oui, vraiment',
     no: "Non, j'ai changé d'avis",
     title: 'Choisissez un objet',
   },
@@ -73,7 +73,7 @@ export default {
     info: "L'incantation de ce parchemin retire instantanément de l'arme, de l'armure, des anneaux et des objets portés par le lecteur tout enchantement maléfique qui l'empêcherait de les enlever.",
   },
   ScrollOfTeleportation: {
-    teleported: "Vous avez été téléporté en un clin d'œil à un autre endroit de l'étage.",
+    teleported: "En un clin d'œil, vous voilà à un autre endroit de l'étage.",
     noTeleport: 'La forte aura magique de cet endroit empêche la téléportation !',
     name: 'parchemin de téléportation',
     info: "Le sort de ce parchemin téléportera instantanément le lecteur à un endroit aléatoire de l'étage du donjon. Il peut être utilisé pour s'échapper d'une situation périlleuse, mais le lecteur malchanceux pourrait se retrouver dans un endroit encore plus dangereux.",
@@ -92,7 +92,7 @@ export default {
     info: "Le parchemin améliorera un objet, augmentant sa qualité. Une baguette sera plus puissante et aura plus de charges ; une arme infligera plus de dommages et atteindra plus souvent sa cible ; une armure résistera à plus de coups ; l'effet d'un anneau s'intensifiera sur son porteur. Les armes et les armures vont requérir aussi moins de force, et les éventuelles malédictions de l'objet seront retirées.",
   },
   ScrollOfWipeOut: {
-    blinded: 'Vous ne pouvez pas lire un parchemin en étant aveuglé',
+    blinded: "Impossible de lire un parchemin à l'aveugle",
     name: "parchemin d'anéantissement",
     info: "Lisez ce parchemin pour déchaîner le courroux des esprits du donjon, qui tue tout ce qui se trouve à l'étage. Enfin, presque tout. Certaines des créatures les plus puissantes pourraient y échapper.",
   },

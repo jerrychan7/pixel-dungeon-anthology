@@ -27,9 +27,7 @@ export default {
     edits: [['r ', 'r ']],
     reason: '按评审意见订正拼写、标点、语法和误译',
   },
-  'Wand.identify': {
-    own: '自译，未经母语者审校',
-  },
+  'Wand.identify': { own: '自译，未经母语者审校' },
   'Wand.prompt': ['remixed', 'Wand_Prompt'],
   'Wand.broken': {
     own: '自译，未经母语者审校',
@@ -53,18 +51,14 @@ export default {
     own: '自译，未经母语者审校',
   },
   'WandOfAvalanche.name': ['remixed', 'WandOfAvalanche_Name'],
-  'WandOfAvalanche.killed': {
-    own: '自译，未经母语者审校',
-  },
+  'WandOfAvalanche.killed': { own: '自译，未经母语者审校' },
   'WandOfAvalanche.info': ['remixed', 'WandOfAvalanche_Info'],
   'WandOfBlink.name': ['remixed', 'WandOfBlink_Name'],
   'WandOfBlink.info': ['remixed', 'WandOfBlink_Info'],
   'WandOfDisintegration.name': ['shattered', 'items.wands.wandofdisintegration.name'],
   'WandOfDisintegration.info': ['remixed', 'WandOfDisintegration_Info'],
   'WandOfFirebolt.name': ['remixed', 'WandOfFirebolt_Name'],
-  'WandOfFirebolt.killed': {
-    own: '自译，未经母语者审校',
-  },
+  'WandOfFirebolt.killed': { own: '自译，未经母语者审校' },
   'WandOfFirebolt.info': {
     from: ['remixed', 'WandOfFirebolt_Info'],
     edits: [
@@ -111,11 +105,7 @@ export default {
     reason: '订正原译文的错误，按术语对照表统一；按评审意见订正拼写、标点、语法和误译',
   },
   'WandOfLightning.name': ['shattered', 'items.wands.wandoflightning.name'],
-  'WandOfLightning.killed': {
-    from: ['shattered', 'items.wands.wandoflightning.ondeath'],
-    edits: [['....', '...']],
-    reason: '按评审意见订正拼写、标点、语法和误译',
-  },
+  'WandOfLightning.killed': { own: '原译文不能直接用；自译，未经母语者审校' },
   'WandOfLightning.info': {
     from: ['remixed', 'WandOfLightning_Info'],
     edits: [
@@ -139,9 +129,7 @@ export default {
       '按术语对照表、统一称呼、填入名字用原形，订正原译文；按评审意见订正拼写、标点、语法和误译',
   },
   'WandOfMagicMissile.name': ['shattered', 'items.wands.wandofmagicmissile.name'],
-  'WandOfMagicMissile.killed': {
-    own: '自译，未经母语者审校',
-  },
+  'WandOfMagicMissile.killed': { own: '自译，未经母语者审校' },
   'WandOfMagicMissile.info': {
     from: ['remixed', 'WandOfMagicMissile_Info'],
     edits: [

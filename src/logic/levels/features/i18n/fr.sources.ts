@@ -13,8 +13,8 @@ export default {
   'Sign.tip1': ['remixed', 'Dungeon_Tips_0'],
   'Sign.tip2': {
     from: ['remixed', 'Dungeon_Tips_1'],
-    edits: [['oe', 'œ']],
-    reason: '按评审意见订正拼写、标点、语法和误译',
+    edits: [["d'oeil. Si vous êtes coincé,", "d'œil. Si vous ne trouvez plus d'issue,"]],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
   },
   'Sign.tip3': {
     own: '自译，未经母语者审校',
@@ -64,7 +64,11 @@ export default {
     reason: '按评审意见订正拼写、标点、语法和误译',
   },
   'Sign.tip11': ['remixed', 'Dungeon_Tips_10'],
-  'Sign.tip12': ['remixed', 'Dungeon_Tips_11'],
+  'Sign.tip12': {
+    from: ['remixed', 'Dungeon_Tips_11'],
+    edits: [['vous êtes attaqué par beaucoup de monstres', 'de nombreux monstres vous attaquent']],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
+  },
   'Sign.tip13': {
     own: '自译，未经母语者审校',
   },
@@ -117,6 +121,6 @@ export default {
     edits: [[' vous vraiment plonger dans le gouffre ', '-vous vraiment plonger dans le gouffre ']],
     reason: '按评审意见订正拼写、标点、语法和误译',
   },
-  'Chasm.onDeath': ['shattered', 'levels.features.chasm.ondeath'],
+  'Chasm.onDeath': { own: '原译文不能直接用；自译，未经母语者审校' },
   'AlchemyPot.selectSeed': ['remixed', 'AlchemyPot_SelectSeed'],
 } satisfies TranslationSources<typeof en>;

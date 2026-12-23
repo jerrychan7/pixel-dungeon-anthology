@@ -11,9 +11,8 @@ export default {
     yes: 'Oui, je sais ce que je fais',
     no: "Non, j'ai changé d'avis",
     sureDrink:
-      'Êtes-vous sûr de vouloir la boire ? Vous devriez généralement lancer ce genre de potion sur vos ennemis.',
-    sureThrow:
-      'Êtes-vous sûr de vouloir la lancer ? Il est généralement plus intéressant de la boire.',
+      'Voulez-vous vraiment la boire ? Vous devriez généralement lancer ce genre de potion sur vos ennemis.',
+    sureThrow: 'Voulez-vous vraiment la lancer ? Il est généralement plus intéressant de la boire.',
     shatter: 'La fiole éclate et un liquide de couleur {color} éclabousse le sol, sans danger.',
     unknownName: 'potion {color}',
     unknownInfo:
@@ -70,7 +69,8 @@ export default {
     name: 'potion de vision spirituelle',
     desc: "Après l'avoir bue, votre esprit deviendra en phase avec l'empreinte psychique des créatures lointaines, vous permettant de ressentir leur présence à travers les murs. Cette potion vous permet aussi de voir derrière les murs ou les portes.",
     others: 'Vous arrivez à ressentir la présence des esprits des autres créatures !',
-    alone: 'Vous semblez capable de deviner que vous êtes seul à cet étage pour le moment.',
+    alone:
+      "Vous semblez capable de deviner qu'il n'y a personne d'autre à cet étage pour le moment.",
   },
   PotionOfParalyticGas: {
     name: 'potion de gaz paralysant',

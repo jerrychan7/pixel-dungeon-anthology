@@ -13,7 +13,7 @@ export default {
     weapon: 'Vous pouvez utiliser cette baguette comme une arme de mêlée.',
     fizzles: 'Votre baguette crépite, elle ne doit plus avoir de charges',
     selfTarget: 'Vous ne pouvez pas vous cibler !',
-    identify: 'Vous êtes maintenant assez familiarisé avec cet objet : {item}.',
+    identify: 'Vous connaissez maintenant bien cet objet : {item}.',
     prompt: 'Choisissez la direction où tirer',
     broken: "{item} (hors d'usage)",
     unknownName: 'Baguette {wood}',
@@ -39,7 +39,7 @@ export default {
   },
   WandOfAvalanche: {
     name: "Baguette d'avalanche",
-    killed: "Vous vous êtes tué avec votre propre baguette d'avalanche...",
+    killed: "Vous avez péri par votre propre baguette d'avalanche...",
     info: "Quand une décharge de cette baguette atteint un mur (ou un quelconque obstacle solide) elle déclenche un éboulement, blessant et étourdissant toutes les créatures dans la zone d'effet.",
   },
   WandOfBlink: {
@@ -52,7 +52,7 @@ export default {
   },
   WandOfFirebolt: {
     name: 'Baguette de feu',
-    killed: 'Vous vous êtes tué avec votre propre baguette de feu...',
+    killed: 'Vous avez péri par votre propre baguette de feu...',
     info: "Cette baguette magique relâche des boules de feu magiques. Elles brûleront toutes les zones inflammables, et infligeront des dommages aux créatures qu'elles touchent, en les brûlant.",
   },
   WandOfFlock: {
@@ -68,7 +68,7 @@ export default {
   },
   WandOfLightning: {
     name: 'baguette de foudre',
-    killed: 'Vous vous êtes tué vous-même avec votre propre baguette de foudre...',
+    killed: 'Vous avez péri par votre propre baguette de foudre...',
     info: 'Cette baguette fait jaillir des arcs électriques mortels, qui infligent des dégâts à plusieurs créatures proches les unes des autres.',
   },
   WandOfMagicMissile: {
@@ -76,7 +76,7 @@ export default {
     disenchanted:
       'Vous avez désenchanté la baguette de projectile magique et utilisé son essence pour améliorer un objet : {item}.',
     name: 'baguette de projectile magique',
-    killed: 'Vous vous êtes tué avec votre propre baguette de projectile magique...',
+    killed: 'Vous avez péri par votre propre baguette de projectile magique...',
     info: "Cette baguette lance des projectiles d'énergie magique pure, infligeant des dégâts modérés à la créature visée.",
   },
   WandOfPoison: {

@@ -5,11 +5,7 @@ import type { en } from './en';
 
 // 第三项是取用时去掉的后缀。own 是没照抄的原因。
 export default {
-  'Scroll.blinded': {
-    from: ['remixed', 'Scroll_Blinded'],
-    edits: [['le', 'lé']],
-    reason: '只差引号和空白；按评审意见订正拼写、标点、语法和误译',
-  },
+  'Scroll.blinded': { own: '原译文不能直接用；自译，未经母语者审校' },
   'Scroll.unknownName': {
     from: ['remixed', 'Scroll_Name'],
     edits: [['\\', '"']],
@@ -35,7 +31,11 @@ export default {
     ],
     reason: '按评审意见订正拼写、标点、语法和误译',
   },
-  'InventoryScroll.yes': ['shattered', 'items.scrolls.inventoryscroll.yes'],
+  'InventoryScroll.yes': {
+    from: ['shattered', 'items.scrolls.inventoryscroll.yes'],
+    edits: [['je suis sûr', 'vraiment']],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
+  },
   'InventoryScroll.no': ['shattered', 'items.scrolls.inventoryscroll.no'],
   'InventoryScroll.title': {
     from: ['remixed', 'InventoryScroll_Title'],
@@ -153,7 +153,11 @@ export default {
     ],
     reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
   },
-  'ScrollOfTeleportation.teleported': ['shattered', 'items.scrolls.scrollofteleportation.tele'],
+  'ScrollOfTeleportation.teleported': {
+    from: ['shattered', 'items.scrolls.scrollofteleportation.tele'],
+    edits: [["Vous avez été téléporté en un clin d'œil", "En un clin d'œil, vous voilà"]],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
+  },
   'ScrollOfTeleportation.noTeleport': {
     from: ['remixed', 'ScrollOfTeleportation_NoTeleport'],
     edits: [['n ', 'n ']],
@@ -197,11 +201,7 @@ export default {
     reason:
       '按术语对照表、统一称呼、填入名字用原形，订正原译文；按评审意见订正拼写、标点、语法和误译',
   },
-  'ScrollOfWipeOut.blinded': {
-    from: ['remixed', 'Scroll_Blinded'],
-    edits: [['le', 'lé']],
-    reason: '只差引号和空白；按评审意见订正拼写、标点、语法和误译',
-  },
+  'ScrollOfWipeOut.blinded': { own: '原译文不能直接用；自译，未经母语者审校' },
   'ScrollOfWipeOut.name': {
     own: '自译，未经母语者审校',
   },

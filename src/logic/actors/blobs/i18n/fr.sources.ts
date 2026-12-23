@@ -25,9 +25,7 @@ export default {
     own: '自译，未经母语者审校',
   },
   'ToxicGas.tileDesc': ['shattered', 'actors.blobs.toxicgas.desc'],
-  'ToxicGas.died': {
-    own: '自译，未经母语者审校',
-  },
+  'ToxicGas.died': { own: '自译，未经母语者审校' },
   'WaterOfAwareness.procced': {
     from: ['remixed', 'WaterOfAwareness_Procced'],
     edits: [

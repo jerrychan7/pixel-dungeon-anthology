@@ -15,13 +15,13 @@ export default {
   'Potion.no': ['shattered', 'items.potions.potion.no'],
   'Potion.sureDrink': {
     from: ['shattered', 'items.potions.potion.sure_drink'],
-    edits: [['re ', 're ']],
-    reason: '按评审意见订正拼写、标点、语法和误译',
+    edits: [['Êtes-vous sûr de vouloir', 'Voulez-vous vraiment']],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
   },
   'Potion.sureThrow': {
     from: ['shattered', 'items.potions.potion.sure_throw'],
-    edits: [['er ', 'er ']],
-    reason: '按评审意见订正拼写、标点、语法和误译',
+    edits: [['Êtes-vous sûr de vouloir', 'Voulez-vous vraiment']],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
   },
   'Potion.shatter': {
     from: ['remixed', 'Potion_Shatter'],
@@ -113,8 +113,8 @@ export default {
   },
   'PotionOfMindVision.alone': {
     from: ['shattered', 'items.potions.potionofmindvision.see_none'],
-    edits: [['dans ce niveau', 'à cet étage']],
-    reason: '按术语对照表统一楼层的叫法，和角色、物品的等级分开',
+    edits: [['que vous êtes seul dans ce niveau', "qu'il n'y a personne d'autre à cet étage"]],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
   },
   'PotionOfParalyticGas.name': ['shattered', 'items.potions.potionofparalyticgas.name'],
   'PotionOfParalyticGas.desc': {

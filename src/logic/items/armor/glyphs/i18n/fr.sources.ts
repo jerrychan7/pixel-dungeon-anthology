@@ -22,7 +22,5 @@ export default {
   'Viscosity.deferred': {
     own: '自译，未经母语者审校',
   },
-  'Viscosity.killed': {
-    own: '自译，未经母语者审校',
-  },
+  'Viscosity.killed': { own: '自译，未经母语者审校' },
 } satisfies TranslationSources<typeof en>;

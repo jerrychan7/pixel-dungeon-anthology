@@ -30,7 +30,7 @@ export default {
     reason:
       '按术语对照表、统一称呼、填入名字用原形，订正原译文；按评审意见订正拼写、标点、语法和误译',
   },
-  'Char.kill': ['shattered', 'actors.char.kill'],
+  'Char.kill': { own: '原译文不能直接用；自译，未经母语者审校' },
   'Char.defeat': {
     from: ['remixed', 'Char_Defeat_0'],
     edits: [['%1$s avez vaincu %2$s', '{attacker} a vaincu {defender}']],

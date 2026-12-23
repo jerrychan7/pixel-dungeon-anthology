@@ -40,6 +40,6 @@ export default {
     name: '{item} de viscosité',
     status: '{damage} différé',
     deferred: 'Dégâts différés ({damage})',
-    killed: "L'enchantement de viscosité vous a tué...",
+    killed: "L'enchantement de viscosité vous a ôté la vie...",
   },
 } satisfies Translation<typeof en, 'fr'>;

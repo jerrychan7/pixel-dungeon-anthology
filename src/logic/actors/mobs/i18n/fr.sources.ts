@@ -108,12 +108,7 @@ export default {
     ],
     reason: '按评审意见订正拼写、标点、语法和误译',
   },
-  'Eye.deathgaze': {
-    from: ['remixed', 'Eye_Kill'],
-    edits: [["le regard perçant de l'%s", '{name} : son regard mortel']],
-    reason:
-      '按术语对照表、统一称呼、填入名字用原形，订正原译文；按评审意见订正拼写、标点、语法和误译',
-  },
+  'Eye.deathgaze': { own: '原译文不能直接用；自译，未经母语者审校' },
   'FetidRat.name': ['shattered', 'actors.mobs.fetidrat.name'],
   'FetidRat.defenseVerb': ['remixed', 'Bat_Defense'],
   'FetidRat.desc': {
@@ -235,12 +230,7 @@ export default {
     edits: [['shamanique. Les gnoll shaman', 'chamanique. Les chamans gnoll']],
     reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
   },
-  'Shaman.lightning': {
-    from: ['remixed', 'Shaman_Killed'],
-    edits: [["L'éclair du %s", '{name} : son éclair']],
-    reason:
-      '按术语对照表、统一称呼、填入名字用原形，订正原译文；按评审意见订正拼写、标点、语法和误译',
-  },
+  'Shaman.lightning': { own: '原译文不能直接用；自译，未经母语者审校' },
   'Shielded.name': ['remixed', 'Shielded_Name'],
   'Shielded.defenseVerb': ['remixed', 'Shielded_Defense'],
   'Skeleton.name': ['shattered', 'actors.mobs.skeleton.name'],
@@ -256,7 +246,7 @@ export default {
     reason:
       '按术语对照表、统一称呼、填入名字用原形，订正原译文；按评审意见订正拼写、标点、语法和误译',
   },
-  'Skeleton.explosion': ['shattered', 'actors.mobs.skeleton.explo_kill'],
+  'Skeleton.explosion': { own: '原译文不能直接用；自译，未经母语者审校' },
   'Spinner.name': ['shattered', 'actors.mobs.spinner.name'],
   'Spinner.desc': {
     from: ['remixed', 'Spinner_Desc'],
@@ -332,12 +322,7 @@ export default {
     ],
     reason: '订正原译文的错误，按术语对照表统一',
   },
-  'Warlock.shadowBolt': {
-    from: ['remixed', 'Warlock_Killed'],
-    edits: [['La flèche des ténèbres du %', '{name} : sa flèche des ténèbre']],
-    reason:
-      '按术语对照表、统一称呼、填入名字用原形，订正原译文；按评审意见订正拼写、标点、语法和误译',
-  },
+  'Warlock.shadowBolt': { own: '原译文不能直接用；自译，未经母语者审校' },
   'Wraith.name': ['shattered', 'actors.mobs.wraith.name'],
   'Wraith.defenseVerb': ['remixed', 'Wraith_Defense'],
   'Wraith.desc': {

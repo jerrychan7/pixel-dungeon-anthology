@@ -11,7 +11,7 @@ export default {
     smbMissed: "{enemy} a {verb} l'attaque ({attacker})",
     outOfParalysis: '{name} : la douleur dissipe la paralysie',
     hit: '{attacker} touche {defender}',
-    kill: '{name} vous a tué...',
+    kill: '{name} vous a ôté la vie...',
     defeat: '{attacker} a vaincu {defender}',
     dodged: 'esquivé',
     poisoned: 'empoisonné',

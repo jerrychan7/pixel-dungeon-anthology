@@ -185,8 +185,13 @@ export default {
   'RingOfShadows.name': ['remixed', 'RingOfShadows_Name'],
   'RingOfShadows.info': {
     from: ['remixed', 'RingOfShadows_Info'],
-    edits: [['ténè', 'om']],
-    reason: '只差引号和空白；按术语对照表、统一称呼、填入名字用原形，订正原译文',
+    edits: [
+      [
+        'ténèbres dégradés vous feront remarquer par des ennemis qui en temps normal ne vous auraient pas vus.',
+        'ombres dégradés vous feront remarquer par des ennemis qui, en temps normal, ne vous remarqueraient pas.',
+      ],
+    ],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
   },
   'RingOfThorns.name': ['remixed', 'RingOfThorns_Name'],
   'RingOfThorns.info': {
