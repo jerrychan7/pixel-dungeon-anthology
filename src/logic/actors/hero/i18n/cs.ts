@@ -41,7 +41,7 @@ export default {
     warriorPerk1: 'Válečník začíná s 11 body síly.',
     warriorPerk2:
       'Válečník začíná s jedinečným krátkým mečem. Ten lze později „překovat“ a vylepšit tak jinou zbraň na blízko.',
-    warriorPerk3: 'Válečník je méně zdatný se střelnými zbraněmi.',
+    warriorPerk3: 'Válečník je méně zdatný se vrhacími zbraněmi.',
     warriorPerk4: 'Každý kousek jídla po snědení obnoví trochu zdraví.',
     warriorPerk5: 'Lektvary síly jsou identifikovány od začátku.',
     mage: 'Mág',
@@ -62,7 +62,7 @@ export default {
     huntressPerk1: 'Lovkyně začíná s 15 body zdraví.',
     huntressPerk2: 'Lovkyně začíná s jedinečným vylepšitelným bumerangem.',
     huntressPerk3:
-      'Lovkyně je zběhlá se střelnými zbraněmi a za přebytečnou sílu s nimi dostává bonus k poškození.',
+      'Lovkyně je zběhlá se vrhacími zbraněmi a za přebytečnou sílu s nimi dostává bonus k poškození.',
     huntressPerk4: 'Lovkyně získává z kapek rosy více zdraví.',
     huntressPerk5: 'Lovkyně vycítí nepřátele poblíž, i když jsou skryti za překážkami.',
   },
@@ -86,7 +86,7 @@ export default {
       '_Běžec_ se pohybuje téměř dvakrát rychleji než většina nepřátel. Za běhu je mnohem těžší ho zasáhnout. K tomu ale nesmí být přetížený ani vyhladovělý.',
     sniper: 'Střelkyně',
     sniperDesc:
-      '_Střelkyně_ dokáže najít slabá místa v nepřátelské zbroji a při použití střelné zbraně ji tak vlastně obejde.',
+      '_Střelkyně_ dokáže najít slabá místa v nepřátelské zbroji a při použití vrhací zbraně ji tak vlastně obejde.',
     warden: 'Strážkyně',
     wardenDesc:
       'Silné pouto se silami přírody dává _Strážkyni_ schopnost sbírat z rostlin kapky rosy a semínka. Pošlapáním vysoké trávy navíc získá dočasnou ochranu.',

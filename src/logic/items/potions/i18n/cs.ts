@@ -47,7 +47,7 @@ export default {
   },
   PotionOfInvisibility: {
     name: 'Lektvar neviditelnosti',
-    desc: 'Po vypití tohoto lektvaru budeš dočasně neviditelný. Dokud to trvá, nepřátelé tě neuvidí. Útok na nepřítele, stejně jako použití hůlky nebo svitku nepříteli na očích, účinek zruší.',
+    desc: 'Tento lektvar tě po vypití dočasně zneviditelní. Dokud to trvá, nepřátelé tě neuvidí. Útok na nepřítele, stejně jako použití hůlky nebo svitku nepříteli na očích, účinek zruší.',
     apply: 'Ruce ti zmizely před očima!',
   },
   PotionOfLevitation: {
@@ -69,11 +69,11 @@ export default {
     name: 'Lektvar vidění',
     desc: 'Po vypití bude tvá mysl citlivá na psychické vnímání vzdálených tvorů, což ti umožní cítit jejich biologickou přítomnost skrze zdi. Také ti tento lektvar umožní vidět přes blízké zdi a dveře.',
     others: 'Nějak dokážeš cítit přítomnost myslí ostatních tvorů!',
-    alone: 'Dokážeš s jistotou říct, že jsi na tomto patře v tuto chvíli o samotě.',
+    alone: 'Dokážeš s jistotou říct, že jsi na tomto podlaží v tuto chvíli o samotě.',
   },
   PotionOfParalyticGas: {
     name: 'Lektvar paralyzujícího plynu',
-    desc: 'Při kontaktu se vzduchem se kapalina v této lahvičce vypaří do znecitlivujícího žlutého oparu. Každý, kdo plyn vdechne, bude okamžitě paralyzován, nebude schopen se vůbec pohybovat a to i chvíli po tom, co se plyn rozptýlí. Lektvar můžeš hodit po vzdálených nepřátelích a tím je v efektu plynu zachytit.',
+    desc: 'Při kontaktu se vzduchem se kapalina v této lahvičce vypaří do znecitlivujícího žlutého oparu. Každý, kdo plyn vdechne, bude okamžitě paralyzován, nebude schopen se vůbec pohybovat, a to i chvíli po tom, co se plyn rozptýlí. Lektvar můžeš hodit po vzdálených nepřátelích a tím je v efektu plynu zachytit.',
   },
   PotionOfPurity: {
     name: 'Lektvar očisty',
@@ -89,6 +89,6 @@ export default {
   },
   PotionOfToxicGas: {
     name: 'Lektvar toxického plynu',
-    desc: 'Odzátkování nebo roztříštění této přetlakované skleničky způsobí, že její obsah vybuchne ve smrtící oblak toxického zeleného plynu. Možná bude rozumné jej hodit po vzdálených nepřátelích, než ho otevírat v ruce.',
+    desc: 'Odzátkování nebo roztříštění této přetlakované skleničky způsobí, že její obsah vybuchne ve smrtící oblak toxického zeleného plynu. Možná bude rozumnější jej hodit po vzdálených nepřátelích, než ho otevírat v ruce.',
   },
 } satisfies Translation<typeof en, 'cs'>;

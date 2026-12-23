@@ -79,7 +79,7 @@ export default {
   },
   Gnoll: {
     name: 'Gnollí průzkumník',
-    desc: 'Gnollové jsou lidem podobné hyeny. Pobývají ve stokách a kobkách, čas od času provádějí nájezdy na povrch. Gnollí průzkumníci jsou obyčejní členové smečky. Nejsou tak silní jako gnollí zuřivci a ani tak inteligentní jako gnollí šamani.',
+    desc: 'Gnollové jsou humanoidi podobní hyenám. Pobývají ve stokách a kobkách, čas od času provádějí nájezdy na povrch. Gnollí průzkumníci jsou obyčejní členové smečky. Nejsou tak silní jako gnollí zuřivci a ani tak inteligentní jako gnollí šamani.',
   },
   Golem: {
     name: 'Golem',
@@ -99,7 +99,7 @@ export default {
     defenseVerb: 'odraženo',
     desc: 'Poslední král trpaslíků byl známý hlubokým porozuměním procesům života a smrti. Přemluvil svůj dvůr k účasti na rituálu, který jim měl dát věčné mládí. Nakonec ho získal jen on sám - a jako bonus armádu nemrtvých.',
     otherName: 'nemrtvý Král trpaslíků',
-    cannotKill: 'Mě nezabiješ, {hero}... Jsem... nesmrtelný...',
+    cannotKill: '{hero}! Mě nezabiješ... Jsem... nesmrtelný...',
     arise: 'Povstaňte, otroci!',
     howDare: 'Jak se opovažuješ!',
   },
@@ -167,10 +167,10 @@ export default {
   },
   Tengu: {
     name: 'Tengu',
-    desc: 'Tengu jsou členy starobylého klanu vrahů, který se také nazývá Tengu. Tito vrazi jsou známí hojným používáním šurikenů a pastí.',
+    desc: 'Tengu jsou členy starobylého klanu vrahů, který se také nazývá Tengu. Tito vrazi jsou známí hojným používáním shurikenů a pastí.',
     otherName: 'vzpomínka na Tengua',
     freeAtLast: 'Konečně volnost...',
-    gotcha: 'Mám tě, {hero}!',
+    gotcha: '{hero}! Mám tě!',
   },
   Thief: {
     name: 'Šílený loupežník',
@@ -186,7 +186,7 @@ export default {
   Wraith: {
     name: 'Přízrak',
     defenseVerb: 'úhyb',
-    desc: 'Přízrak je pomstychtivý duch hříšníka, jehož hrob nebo hrobka byli narušeny. Tuto přízračnou entitu je s běžnou zbraní velmi těžké zasáhnout.',
+    desc: 'Přízrak je pomstychtivý duch hříšníka, jehož hrob nebo hrobka byly narušeny. Tuto přízračnou entitu je s běžnou zbraní velmi těžké zasáhnout.',
   },
   Yog: {
     name: 'Yog-Dzewa',

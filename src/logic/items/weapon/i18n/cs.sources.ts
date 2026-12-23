@@ -5,6 +5,15 @@ import type { en } from './en';
 
 export default {
   'Weapon.identify': { own: '自译，未经母语者审校' },
-  'Weapon.incompatible': ['shattered', 'items.weapon.weapon.incompatible'],
+  'Weapon.incompatible': {
+    from: ['shattered', 'items.weapon.weapon.incompatible'],
+    edits: [
+      [
+        'Působením různých typů magie došlo ke smazání okouzlení!',
+        'Působením různých typů magie došlo ke smazání očarovení!',
+      ],
+    ],
+    reason: '订正误译、语法、主角性别指代或措辞',
+  },
   'Weapon.broken': { own: '自译，未经母语者审校' },
 } satisfies TranslationSources<typeof en>;

@@ -26,7 +26,7 @@ export default {
     info: 'Tento kus kovu je vyvážený tak, aby při letu vzduchem směřoval hrot stále dopředu.',
   },
   MissileWeapon: {
-    title: 'Střelná zbraň',
+    title: 'Vrhací zbraň',
     yes: 'Ano, vím, co dělám',
     no: 'Ne, rozmýšlím si to',
     sure: 'Opravdu si to chceš nasadit jako zbraň na blízko?',

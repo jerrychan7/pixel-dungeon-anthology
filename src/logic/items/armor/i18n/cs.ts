@@ -9,9 +9,9 @@ export default {
     equipCursed: 'tvůj předmět ({item}) se kolem tebe bolestivě svírá',
     identify:
       'svůj předmět ({item}) teď znáš dost dobře na to, aby šel identifikovat. Je to {result}.',
-    broken: 'rozbitá {item} :{str}',
+    broken: 'rozbito: {item} :{str}',
     incompatible: 'Působením různých typů magie došlo ke smazání runy!',
-    enchanted: 'Je okouzlená.',
+    enchanted: 'Je očarovená.',
     absorb: '\n\n{name}: pohltí až {absorb} bodů poškození z jednoho útoku. ',
     encumberedWorn: '\n\nProtože nemáš dost síly, máš sníženou rychlost pohybu i obranu. ',
     encumberedUnworn:
@@ -36,7 +36,7 @@ export default {
     noEnemies: 'Žádní nepřátelé na dohled',
     notHuntress: 'Tuto zbroj může použít jen lovkyně!',
     name: 'lovkynin plášť',
-    info: 'Lovkyně v takovém plášti dokáže vytvořit vějíř přízračných čepelí. Každá z nich zamíří na jednoho nepřítele v jejím zorném poli a způsobí poškození podle zbraně na blízko, kterou má právě v ruce.',
+    info: 'Lovkyně v takovém plášti dokáže vytvořit vějíř spektrálních čepelí. Každá z nich zamíří na jednoho nepřítele v jejím zorném poli a způsobí poškození podle zbraně na blízko, kterou má právě v ruce.',
   },
   LeatherArmor: {
     name: 'Kožená zbroj',

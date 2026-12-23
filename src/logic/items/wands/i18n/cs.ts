@@ -80,7 +80,7 @@ export default {
   WandOfPoison: {
     name: 'Hůlka jedu',
     nothing: 'nic se neděje',
-    info: 'Odporný zášleh z tohoto pokrouceného kousku dřeva napustí cíl smrtícím jedem. Otrávený tvor utrpí opakované poškození, dokud účinek neskončí. Doba účinku roste s úrovní hole.',
+    info: 'Odporný zášleh z tohoto pokrouceného kousku dřeva napustí cíl smrtícím jedem. Otrávený tvor utrpí opakované poškození, dokud účinek neskončí. Doba účinku roste s úrovní hůlky.',
   },
   WandOfReach: {
     transported: '{item}: magicky se přenáší do tvého batohu',

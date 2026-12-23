@@ -15,7 +15,7 @@ export default {
   'ScrollOfChallenge.roar': { own: '自译，未经母语者审校' },
   'ScrollOfChallenge.info': { own: '自译，未经母语者审校' },
   'ScrollOfEnchantment.glows': { own: '自译，未经母语者审校' },
-  'ScrollOfEnchantment.name': ['shattered', 'items.scrolls.exotic.scrollofenchantment.name'],
+  'ScrollOfEnchantment.name': { own: '自译，未经母语者审校' },
   'ScrollOfEnchantment.title': { own: '自译，未经母语者审校' },
   'ScrollOfEnchantment.info': { own: '自译，未经母语者审校' },
   'ScrollOfIdentify.name': ['shattered', 'items.scrolls.scrollofidentify.name'],

@@ -65,7 +65,7 @@ export default {
     preventing: 'Silná magická aura tohoto místa ti brání použít Lloydův přenašeč!',
     creatures: 'Psychická aura tvorů poblíž ti v tuto chvíli nedovoluje použít Lloydův přenašeč.',
     set: 'Lloydův přenašeč úspěšně uložil tvou současnou pozici. Nyní se sem můžeš kdykoliv vrátit.',
-    info: 'Lloydův přenašeč je důmyslné magické zařízení, které ti umožní vrátit se na místo, kde už jsi.',
+    info: 'Lloydův přenašeč je důmyslné magické zařízení, které ti umožní vrátit se na místo, které už znáš.',
     setAt: '\n\nLloydův přenašeč byl uložen někde na {depth}. podlaží kobky.',
     name: 'Lloydův přenašeč',
   },

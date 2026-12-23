@@ -9,7 +9,11 @@ export default {
   'Badges.new': { own: '自译，未经母语者审校' },
   'GameQueries.itemGone': { own: '自译，未经母语者审校' },
   'Journal.wellOfHealth': ['shattered', 'journal.notes$landmark.well_of_health'],
-  'Journal.wellOfAwareness': ['shattered', 'journal.notes$landmark.well_of_awareness'],
+  'Journal.wellOfAwareness': {
+    from: ['shattered', 'journal.notes$landmark.well_of_awareness'],
+    edits: [['Studna vědomí', 'Studna vědění']],
+    reason: '订正误译、语法、主角性别指代或措辞',
+  },
   'Journal.wellOfTransmutation': { own: '自译，未经母语者审校' },
   'Journal.sacrificialFire': { own: '自译，未经母语者审校' },
   'Journal.alchemy': ['shattered', 'levels.level.alchemy_name'],

@@ -14,7 +14,7 @@ export default {
     tip5: 'Pozor na Slizáka!',
     tip6: 'Pixel-Mart - vše, co potřebuješ k úspěšnému dobrodružství!',
     tip7: 'Identifikuj své lektvary a svitky co nejdříve. Neodkládej to na chvíli, kdy je budeš opravdu potřebovat.',
-    tip8: 'Být hladový nebolí, ale hladovět už ano.',
+    tip8: 'Mít hlad nebolí, ale umírat hlady už ano.',
     tip9: 'Útok ze zálohy má větší šanci na zásah. Můžeš si například na nepřítele počíhat za zavřenými dveřmi, když víš, že se blíží.',
     tip10: 'Nepouštějte Tengua ven!',
     tip11: 'Pixel-Mart. Utrácej. Žij déle.',
@@ -23,7 +23,7 @@ export default {
     tip14: 'Nemá smysl vlastnit víc Ankhů najednou, protože při vzkříšení o ně přijdeš.',
     tip15: 'NEBEZPEČÍ! Těžké stroje mohou způsobit zranění, ztrátu končetin nebo smrt!',
     tip16: 'Pixel-Mart. Bezpečnější život v kobce.',
-    tip17: 'Při vylepšení okouzlené zbraně hrozí, že se okouzlení zničí.',
+    tip17: 'Při vylepšení očarovené zbraně hrozí, že se očarovení zničí.',
     tip18:
       'Zbraně a zbroje se opotřebovávají rychleji než hůlky a prsteny, ale dají se opravit více způsoby.',
     tip19: 'Svitek vyhlazení lze získat jedině jako dar od duchů kobky.',
@@ -35,7 +35,7 @@ export default {
     title: 'Propast',
     yes: 'Ano, vím, co dělám',
     no: 'Ne, rozmýšlím si to',
-    jump: 'Opravdu chceš skočit do propasti? Nejspíš zemřeš.',
+    jump: 'Opravdu chceš skočit do propasti? Můžeš při tom zemřít.',
     onDeath: 'Zabil tě pád...',
   },
   AlchemyPot: {

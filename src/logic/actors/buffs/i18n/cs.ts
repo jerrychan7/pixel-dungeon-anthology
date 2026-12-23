@@ -13,21 +13,21 @@ export default {
   },
   Bleeding: {
     name: 'Krvácení',
-    death: 'Umíráš na vykrvácení...',
+    death: 'Zabilo tě vykrvácení...',
   },
   Blindness: {
     name: 'Oslepení',
   },
   Burning: {
-    burnsUp: 'Hoří ti: {item}!',
-    death: 'Umíráš na uhoření...',
+    burnsUp: 'Shořel ti předmět: {item}!',
+    death: 'Zabil tě oheň...',
     name: 'Hoření',
   },
   Charm: {
     name: 'Okouzlení',
   },
   Combo: {
-    hit: 'Kombo: {count} zásahů!',
+    hit: 'Kombo! Zásahů: {count}',
     name: 'Kombo',
   },
   Cripple: {
@@ -45,7 +45,7 @@ export default {
   Hunger: {
     hungry: 'Máš hlad.',
     starving: 'Umíráš hlady!',
-    death: 'Umíráš hlady...',
+    death: 'Zabil tě hlad...',
     hungryName: 'Hlad',
     starvingName: 'Hladovění',
   },
@@ -70,7 +70,7 @@ export default {
   },
   Poison: {
     name: 'Otrava',
-    death: 'Umíráš na otravu...',
+    death: 'Zabil tě jed...',
   },
   Rage: {
     name: 'Zaslepení zuřivostí',

@@ -47,7 +47,16 @@ export default {
   'FetidRat.defenseVerb': { own: '自译，未经母语者审校' },
   'FetidRat.desc': { own: '自译，未经母语者审校' },
   'Gnoll.name': ['shattered', 'actors.mobs.gnoll.name'],
-  'Gnoll.desc': ['shattered', 'actors.mobs.gnoll.desc'],
+  'Gnoll.desc': {
+    from: ['shattered', 'actors.mobs.gnoll.desc'],
+    edits: [
+      [
+        'Gnollové jsou lidem podobné hyeny. Pobývají ve stokách a kobkách, čas od času provádějí nájezdy na povrch. Gnollí průzkumníci jsou obyčejní členové smečky. Nejsou tak silní jako gnollí zuřivci a ani tak inteligentní jako gnollí šamani.',
+        'Gnollové jsou humanoidi podobní hyenám. Pobývají ve stokách a kobkách, čas od času provádějí nájezdy na povrch. Gnollí průzkumníci jsou obyčejní členové smečky. Nejsou tak silní jako gnollí zuřivci a ani tak inteligentní jako gnollí šamani.',
+      ],
+    ],
+    reason: 'hyena-like humanoids 说反了，原译作“像人的鬣狗”',
+  },
   'Golem.name': ['shattered', 'actors.mobs.golem.name'],
   'Golem.defenseVerb': ['shattered', 'actors.mobs.golem.def_verb'],
   'Golem.desc': { own: '自译，未经母语者审校' },
@@ -106,11 +115,7 @@ export default {
     edits: [['Přeci jen svobodný...', 'Konečně volnost...']],
     reason: '“终于自由了”被译成“到底还是自由的”，不通',
   },
-  'Tengu.gotcha': {
-    from: ['shattered', 'actors.mobs.tengu.notice_gotcha'],
-    edits: [['%s! Mám tě!', 'Mám tě, {hero}!']],
-    reason: '订正误译、语法、主角性别指代或措辞',
-  },
+  'Tengu.gotcha': ['shattered', 'actors.mobs.tengu.notice_gotcha'],
   'Thief.name': ['shattered', 'actors.mobs.thief.name'],
   'Thief.desc': { own: '自译，未经母语者审校' },
   'Thief.stole': { own: '自译，未经母语者审校' },
@@ -120,7 +125,16 @@ export default {
   'Warlock.shadowBolt': { own: '自译，未经母语者审校' },
   'Wraith.name': ['shattered', 'actors.mobs.wraith.name'],
   'Wraith.defenseVerb': { own: '自译，未经母语者审校' },
-  'Wraith.desc': ['shattered', 'actors.mobs.wraith.desc'],
+  'Wraith.desc': {
+    from: ['shattered', 'actors.mobs.wraith.desc'],
+    edits: [
+      [
+        'Přízrak je pomstychtivý duch hříšníka, jehož hrob nebo hrobka byli narušeny. Tuto přízračnou entitu je s běžnou zbraní velmi těžké zasáhnout.',
+        'Přízrak je pomstychtivý duch hříšníka, jehož hrob nebo hrobka byly narušeny. Tuto přízračnou entitu je s běžnou zbraní velmi těžké zasáhnout.',
+      ],
+    ],
+    reason: '订正误译、语法、主角性别指代或措辞',
+  },
   'Yog.name': ['shattered', 'actors.mobs.yogdzewa.name'],
   'Yog.otherName': { own: '自译，未经母语者审校' },
   'Yog.desc': { own: '自译，未经母语者审校' },

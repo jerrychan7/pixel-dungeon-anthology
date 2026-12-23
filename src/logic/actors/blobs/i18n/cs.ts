@@ -18,9 +18,9 @@ export default {
     tileDesc: 'Víří zde oblak paralyzujícího plynu.',
   },
   SacrificialFire: {
-    worthy: '"Tvá oběť je hodná..." ',
-    unworthy: '"Tvá oběť není hodná..." ',
-    reward: '"Tvá oběť je hodná, a tak si zasloužíš i ty!" ',
+    worthy: '„Tvá oběť je důstojná...“ ',
+    unworthy: '„Tvá oběť není důstojná...“ ',
+    reward: '„Tvá oběť je důstojná a ty rovněž!“ ',
     tileDesc:
       'Hoří zde obětní oheň. Každý tvor, kterého se tento oheň dotkne, je označen jako oběť pro duchy kobky.',
   },
@@ -29,7 +29,7 @@ export default {
   },
   ToxicGas: {
     tileDesc: 'Víří zde zelenavý oblak toxického plynu.',
-    died: 'Umíráš na toxický plyn..',
+    died: 'Zabil tě toxický plyn...',
   },
   WaterOfAwareness: {
     procced:

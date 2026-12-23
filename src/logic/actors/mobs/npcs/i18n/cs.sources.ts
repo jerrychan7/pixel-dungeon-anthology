@@ -59,7 +59,16 @@ export default {
   'RatKing.nonsense': ['shattered', 'actors.mobs.npcs.ratking.what_is_it'],
   'RatKing.desc': { own: '自译，未经母语者审校' },
   'Shopkeeper.name': ['shattered', 'actors.mobs.npcs.shopkeeper.name'],
-  'Shopkeeper.desc': ['shattered', 'actors.mobs.npcs.shopkeeper.desc'],
+  'Shopkeeper.desc': {
+    from: ['shattered', 'actors.mobs.npcs.shopkeeper.desc'],
+    edits: [
+      [
+        'Tenhle statný chlápek vypadá příhodněji pro obchodní čtvrť v nějakém velikém městě, než pro kobku. Jeho ceny ovšem vysvětlují, proč upřednostňuje podnikat raději tady.',
+        'Tenhle statný chlápek vypadá příhodněji pro obchodní čtvrť v nějakém velikém městě než pro kobku. Jeho ceny ovšem vysvětlují, proč upřednostňuje podnikat raději tady.',
+      ],
+    ],
+    reason: '订正误译、语法、主角性别指代或措辞',
+  },
   'Wandmaker.name': ['shattered', 'actors.mobs.npcs.wandmaker.name'],
   'Wandmaker.defenseVerb': { own: '自译，未经母语者审校' },
   'Wandmaker.desc': { own: '自译，未经母语者审校' },

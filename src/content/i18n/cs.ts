@@ -28,7 +28,7 @@ export default {
     deathFromPoison: 'Smrt otravou',
     deathFromGas: 'Smrt toxickým plynem',
     deathFromHunger: 'Smrt hladem',
-    deathFromGlyph: 'Smrt okouzlením',
+    deathFromGlyph: 'Smrt očarováním',
     deathFromFalling: 'Smrt pádem',
     yasd: 'Smrt ohněm, otravou, toxickým plynem a hladem',
     bossSlain1: 'Poražen 1. boss',
@@ -60,8 +60,8 @@ export default {
     potionsCooked2: 'Uvařené lektvary: 6',
     potionsCooked3: 'Uvařené lektvary: 9',
     potionsCooked4: 'Uvařené lektvary: 12',
-    noMonstersSlain: 'Úroveň dokončena bez zabití nepřátel',
-    grimWeapon: 'Nepřítel zabit zbraní Zkázy',
+    noMonstersSlain: 'Podlaží dokončeno bez zabití nepřátel',
+    grimWeapon: 'Nepřítel zabit zbraní Smrti',
     piranhas: 'Zabitých piraní: 6',
     nightHunter: 'Zabitých nepřátel v noci: 15',
     gamesPlayed1: 'Odehraných her: 10',
@@ -82,8 +82,8 @@ export default {
     noScrolls: 'Zakázané runy',
   },
   ResultDescriptions: {
-    mob: '{depth}. podlaží – smrt, na svědomí ji má: {mob}',
-    boss: '{depth}. podlaží – smrt, na svědomí ji má boss: {boss}',
+    mob: '{depth}. podlaží – smrt, viník: {mob}',
+    boss: '{depth}. podlaží – smrt, viník: boss {boss}',
     wand: '{depth}. podlaží – zabíjí tě vlastní předmět: {wand}',
     glyph: '{depth}. podlaží – smrt, příčina: {glyph}',
     bomb: '{depth}. podlaží – smrt výbuchem bomby',
@@ -96,7 +96,7 @@ export default {
     ooze: '{depth}. podlaží – smrt žíravým slizem',
     fall: '{depth}. podlaží – smrt pádem',
     win: 'Získán Amulet Yendoru',
-    viscosity: 'okouzlení viskozity',
+    viscosity: 'runa Pozdržení',
   },
   WndStory: {
     sewers:
@@ -104,7 +104,7 @@ export default {
     prison:
       'Před mnoha lety zde vybudovali podzemní věznici pro nejnebezpečnější zločince. Tehdy to vypadalo jako velmi chytrý nápad, protože uniknout odsud bylo opravdu velmi těžké. Brzy však zespodu začalo prosakovat temné miasma a dohánělo vězně i stráže k šílenství. Nakonec byla věznice opuštěna, i když někteří trestanci tu zůstali zamčení.',
     caves:
-      'Jeskyně, které se táhnou pod opuštěnou věznicí, jsou jen řídce osídlené. Leží příliš hluboko na to, aby je Město mohlo využívat, a jsou příliš chudé na nerosty, aby zajímaly trpaslíky. Kdysi tu někde na cestě mezi oběma státy stávala obchodní stanice, ale od úpadku Trpasličí metropole zanikla. Dnes tu žijí jen všudypřítomní gnollové a podzemní zvířata.',
+      'Jeskyně, které se táhnou pod opuštěnou věznicí, jsou jen řídce osídlené. Leží příliš hluboko na to, aby je Město mohlo využívat, a jsou příliš chudé na nerosty, než aby zajímaly trpaslíky. Kdysi tu někde na cestě mezi oběma státy stávala obchodní stanice, ale od úpadku Trpasličí metropole zanikla. Dnes tu žijí jen všudypřítomní gnollové a podzemní zvířata.',
     metropolis:
       'Trpasličí metropole bývala největším z trpasličích městských států. V době svého rozkvětu mechanizovaná armáda trpaslíků úspěšně odrazila vpád starého boha a jeho démonického vojska. Říká se však, že si vracející se bojovníci přinesli s sebou semena zkázy a že ono vítězství bylo počátkem konce podzemního království.',
     halls:

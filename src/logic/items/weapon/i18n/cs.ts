@@ -8,7 +8,7 @@ export default {
   Weapon: {
     identify:
       'Svůj předmět ({item}) teď znáš dost dobře na to, aby šel identifikovat. Je to {result}.',
-    incompatible: 'Působením různých typů magie došlo ke smazání okouzlení!',
-    broken: 'rozbitá {item} :{str}',
+    incompatible: 'Působením různých typů magie došlo ke smazání očarovení!',
+    broken: 'rozbito: {item} :{str}',
   },
 } satisfies Translation<typeof en, 'cs'>;

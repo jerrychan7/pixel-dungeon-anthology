@@ -55,9 +55,27 @@ export default {
   'PotionOfMindVision.name': ['shattered', 'items.potions.potionofmindvision.name'],
   'PotionOfMindVision.desc': ['shattered', 'items.potions.potionofmindvision.desc'],
   'PotionOfMindVision.others': ['shattered', 'items.potions.potionofmindvision.see_mobs'],
-  'PotionOfMindVision.alone': ['shattered', 'items.potions.potionofmindvision.see_none'],
+  'PotionOfMindVision.alone': {
+    from: ['shattered', 'items.potions.potionofmindvision.see_none'],
+    edits: [
+      [
+        'Dokážeš s jistotou říct, že jsi na tomto patře v tuto chvíli o samotě.',
+        'Dokážeš s jistotou říct, že jsi na tomto podlaží v tuto chvíli o samotě.',
+      ],
+    ],
+    reason: '订正误译、语法、主角性别指代或措辞',
+  },
   'PotionOfParalyticGas.name': ['shattered', 'items.potions.potionofparalyticgas.name'],
-  'PotionOfParalyticGas.desc': ['shattered', 'items.potions.potionofparalyticgas.desc'],
+  'PotionOfParalyticGas.desc': {
+    from: ['shattered', 'items.potions.potionofparalyticgas.desc'],
+    edits: [
+      [
+        'Při kontaktu se vzduchem se kapalina v této lahvičce vypaří do znecitlivujícího žlutého oparu. Každý, kdo plyn vdechne, bude okamžitě paralyzován, nebude schopen se vůbec pohybovat a to i chvíli po tom, co se plyn rozptýlí. Lektvar můžeš hodit po vzdálených nepřátelích a tím je v efektu plynu zachytit.',
+        'Při kontaktu se vzduchem se kapalina v této lahvičce vypaří do znecitlivujícího žlutého oparu. Každý, kdo plyn vdechne, bude okamžitě paralyzován, nebude schopen se vůbec pohybovat, a to i chvíli po tom, co se plyn rozptýlí. Lektvar můžeš hodit po vzdálených nepřátelích a tím je v efektu plynu zachytit.',
+      ],
+    ],
+    reason: '订正误译、语法、主角性别指代或措辞',
+  },
   'PotionOfPurity.name': { own: '自译，未经母语者审校' },
   'PotionOfPurity.desc': { own: '自译，未经母语者审校' },
   'PotionOfPurity.freshness': ['shattered', 'items.potions.potionofpurity.freshness'],
@@ -67,5 +85,14 @@ export default {
   'PotionOfStrength.apply': { own: '自译，未经母语者审校' },
   'PotionOfStrength.status': { own: '自译，未经母语者审校' },
   'PotionOfToxicGas.name': ['shattered', 'items.potions.potionoftoxicgas.name'],
-  'PotionOfToxicGas.desc': ['shattered', 'items.potions.potionoftoxicgas.desc'],
+  'PotionOfToxicGas.desc': {
+    from: ['shattered', 'items.potions.potionoftoxicgas.desc'],
+    edits: [
+      [
+        'Odzátkování nebo roztříštění této přetlakované skleničky způsobí, že její obsah vybuchne ve smrtící oblak toxického zeleného plynu. Možná bude rozumné jej hodit po vzdálených nepřátelích, než ho otevírat v ruce.',
+        'Odzátkování nebo roztříštění této přetlakované skleničky způsobí, že její obsah vybuchne ve smrtící oblak toxického zeleného plynu. Možná bude rozumnější jej hodit po vzdálených nepřátelích, než ho otevírat v ruce.',
+      ],
+    ],
+    reason: '订正误译、语法、主角性别指代或措辞',
+  },
 } satisfies TranslationSources<typeof en>;

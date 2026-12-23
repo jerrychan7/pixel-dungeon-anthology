@@ -7,14 +7,22 @@ export default {
   'Amok.name': ['shattered', 'actors.buffs.amok.name'],
   'Barkskin.name': ['shattered', 'actors.buffs.barkskin.name'],
   'Bleeding.name': ['shattered', 'actors.buffs.bleeding.name'],
-  'Bleeding.death': ['shattered', 'actors.buffs.bleeding.ondeath'],
+  'Bleeding.death': {
+    from: ['shattered', 'actors.buffs.bleeding.ondeath'],
+    edits: [['Umíráš na vykrvácení...', 'Zabilo tě vykrvácení...']],
+    reason: '订正误译、语法、主角性别指代或措辞',
+  },
   'Blindness.name': ['shattered', 'actors.buffs.blindness.name'],
   'Burning.burnsUp': {
     from: ['shattered', 'actors.buffs.burning.burnsup'],
-    edits: [['Hoří ti %s!', 'Hoří ti: {item}!']],
+    edits: [['Hoří ti %s!', 'Shořel ti předmět: {item}!']],
     reason: '订正误译、语法、主角性别指代或措辞',
   },
-  'Burning.death': ['shattered', 'actors.buffs.burning.ondeath'],
+  'Burning.death': {
+    from: ['shattered', 'actors.buffs.burning.ondeath'],
+    edits: [['Umíráš na uhoření...', 'Zabil tě oheň...']],
+    reason: '订正误译、语法、主角性别指代或措辞',
+  },
   'Burning.name': ['shattered', 'actors.buffs.burning.name'],
   'Charm.name': {
     from: ['shattered', 'actors.buffs.charm.name'],
@@ -23,7 +31,7 @@ export default {
   },
   'Combo.hit': {
     from: ['shattered', 'actors.buffs.combo.combo'],
-    edits: [['Kombo %d zásahů!', 'Kombo: {count} zásahů!']],
+    edits: [['Kombo %d zásahů!', 'Kombo! Zásahů: {count}']],
     reason: '订正误译、语法、主角性别指代或措辞',
   },
   'Combo.name': ['shattered', 'actors.buffs.combo.name'],
@@ -37,7 +45,11 @@ export default {
   'GasesImmunity.name': { own: '自译，未经母语者审校' },
   'Hunger.hungry': ['shattered', 'actors.buffs.hunger.onhungry'],
   'Hunger.starving': ['shattered', 'actors.buffs.hunger.onstarving'],
-  'Hunger.death': ['shattered', 'actors.buffs.hunger.ondeath'],
+  'Hunger.death': {
+    from: ['shattered', 'actors.buffs.hunger.ondeath'],
+    edits: [['Umíráš hlady...', 'Zabil tě hlad...']],
+    reason: '订正误译、语法、主角性别指代或措辞',
+  },
   'Hunger.hungryName': {
     from: ['shattered', 'actors.buffs.hunger.hungry'],
     edits: [['Hladový', 'Hlad']],
@@ -60,7 +72,11 @@ export default {
     reason: '订正误译、语法、主角性别指代或措辞',
   },
   'Poison.name': ['shattered', 'actors.buffs.poison.name'],
-  'Poison.death': ['shattered', 'actors.buffs.poison.ondeath'],
+  'Poison.death': {
+    from: ['shattered', 'actors.buffs.poison.ondeath'],
+    edits: [['Umíráš na otravu...', 'Zabil tě jed...']],
+    reason: '订正误译、语法、主角性别指代或措辞',
+  },
   'Rage.name': { own: '自译，未经母语者审校' },
   'Roots.name': ['shattered', 'actors.buffs.roots.name'],
   'Shadows.name': ['shattered', 'actors.buffs.shadows.name'],

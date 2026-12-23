@@ -8,7 +8,7 @@ export default {
   describeCell: {
     crystalChest: 'Krystalová truhla',
     inside: 'Uvnitř vidíš: {item}. K otevření truhly ale potřebuješ zlatý klíč.',
-    unknown: 'Nevíš co tam je.',
+    unknown: 'Nevíš, co tam je.',
     nothing: 'Nic tu není.',
     sale: 'NA PRODEJ: {item} - {price} zl.',
     chest: 'Truhla',
@@ -19,9 +19,9 @@ export default {
     owner:
       'Tato starobylá hrobka může obsahovat něco užitečného, ale její majitel rozhodně nebude souhlasit s prozkoumáním.',
     remains:
-      'Tohle je vše, co zbylo z jednoho z tvých předchůdců. Možná by stálo za to, podívat se tu po cennostech.',
+      'Tohle je vše, co zbylo z jednoho z tvých předchůdců. Možná by stálo za to podívat se tu po cennostech.',
     needKey:
-      'Nebudeš vědět co je uvnitř, dokud ji neotevřeš! Ale na otevření budeš potřebovat zlatý klíč.',
+      'Nebudeš vědět, co je uvnitř, dokud ji neotevřeš! Ale na otevření budeš potřebovat zlatý klíč.',
     mobStatus: '{status}.',
   },
   heroSheet: {

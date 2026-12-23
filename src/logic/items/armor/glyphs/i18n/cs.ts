@@ -38,7 +38,7 @@ export default {
   Viscosity: {
     name: '{item} Pozdržení',
     status: 'pozdrženo {damage}',
-    deferred: 'Odložené poškození ({damage})',
-    killed: 'Zabíjí tě okouzlení viskozity...',
+    deferred: 'Pozdržené poškození ({damage})',
+    killed: 'Zabíjí tě runa Pozdržení...',
   },
 } satisfies Translation<typeof en, 'cs'>;

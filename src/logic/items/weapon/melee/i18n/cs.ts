@@ -7,10 +7,10 @@ import type { Translation } from '@shared/i18n';
 export default {
   MeleeWeapon: {
     intro: {
-      plain: '{name}: zbraň na blízko úrovně {tier}. ',
-      upgraded: '{name}: vylepšená zbraň na blízko úrovně {tier}. ',
-      degraded: '{name}: poškozená zbraň na blízko úrovně {tier}. ',
-      broken: '{name}: rozbitá zbraň na blízko úrovně {tier}. ',
+      plain: '{name}: zbraň na blízko {tier}. stupně. ',
+      upgraded: '{name}: vylepšená zbraň na blízko {tier}. stupně. ',
+      degraded: '{name}: poškozená zbraň na blízko {tier}. stupně. ',
+      broken: '{name}: rozbitá zbraň na blízko {tier}. stupně. ',
     },
     damage: 'Průměrné poškození je {damage} bodů za zásah. ',
     typicalDamage:
@@ -28,7 +28,7 @@ export default {
     },
     balancedSpeed: 'Je vyvážená tak, aby byla rychlejší. ',
     balancedAccuracy: 'Je vyvážená tak, aby byla přesnější. ',
-    enchanted: 'Je okouzlená.',
+    enchanted: 'Je očarovená.',
     encumbered:
       '\n\nProtože nemáš dost síly, máš s touto zbraní ({name}) sníženou přesnost i rychlost útoku.',
     strong: '\n\nDíky přebytečné síle máš s touto zbraní ({name}) zvýšené poškození.',

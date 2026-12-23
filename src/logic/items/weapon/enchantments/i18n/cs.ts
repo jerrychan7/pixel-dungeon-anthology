@@ -36,6 +36,6 @@ export default {
     name: '{item} Ochlazení',
   },
   Tempering: {
-    name: 'kalený předmět: {item}',
+    name: '{item} Zakalení',
   },
 } satisfies Translation<typeof en, 'cs'>;

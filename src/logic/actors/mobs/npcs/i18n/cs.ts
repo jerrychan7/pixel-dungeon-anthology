@@ -12,9 +12,9 @@ export default {
   Blacksmith: {
     name: 'Trollí kovář',
     gold1:
-      'Hej, člověku! Chceš bejt k něčemu, co? Vem si tenhle krumpáč a nakopej mi _temnou zlatou rudu_, _15 kousků_ by mělo stačit. Jak to myslíš, jak zaplatím? Ty hamounskej...\nNo jo, dobře, peníze na placení nemám, ale můžu ti něco ukovat. Měj radost, jsem tu jedinej kovář široko daleko.',
+      'Hej, člověče! Chceš bejt k něčemu, co? Vem si tenhle krumpáč a nakopej mi _temnou zlatou rudu_, _15 kousků_ by mělo stačit. Jak to myslíš, jak zaplatím? Ty hamounskej...\nNo jo, dobře, peníze na placení nemám, ale můžu ti něco ukovat. Měj radost, jsem tu jedinej kovář široko daleko.',
     blood1:
-      'Hej, člověku! Chceš bejt k něčemu, co? Vem si tenhle krumpáč a _zabij s ním netopýra_, potřebuju na hrotu jeho krev. Jak to myslíš, jak zaplatím? Ty hamounskej...\nNo jo, dobře, peníze na placení nemám, ale můžu ti něco ukovat. Měj radost, jsem tu jedinej kovář široko daleko.',
+      'Hej, člověče! Chceš bejt k něčemu, co? Vem si tenhle krumpáč a _zabij s ním netopýra_, potřebuju na hrotu jeho krev. Jak to myslíš, jak zaplatím? Ty hamounskej...\nNo jo, dobře, peníze na placení nemám, ale můžu ti něco ukovat. Měj radost, jsem tu jedinej kovář široko daleko.',
     noPickaxe: 'Děláš si ze mě srandu? Kde je můj krumpáč?!',
     gold2: 'Temná zlatá ruda. 15 kousků. Vážně, je to tak těžký?',
     blood2: 'Povídám, že na krumpáči potřebuju netopýří krev. Hejbni sebou!',
@@ -44,7 +44,7 @@ export default {
     curse1:
       'Zdravím tě, dobrodruhu... Kdysi to se mnou bylo jako s tebou - samá síla a jistota... A teď je po mně... Ale nemůžu odsud odejít, poutá mě hrozná kletba... Prosím... Pomoz mi... _Znič tu kletbu_...',
     curse2:
-      'Děkuji, {hero}! Kletba je zlomena a já konečně můžu spočinout... Vezmi si prosím jeden z těchto předmětů, snad ti na cestě poslouží...',
+      '{hero}! Děkuji! Kletba je zlomena a já konečně můžu spočinout... Vezmi si prosím jeden z těchto předmětů, snad ti na cestě poslouží...',
     yes: 'Ano, udělám to pro tebe',
     no: 'Ne, nemůžu ti pomoct',
     weapon: 'Duchova zbraň',
@@ -56,9 +56,9 @@ export default {
     defenseVerb: 'úhyb',
     desc: 'Impové jsou nižší démoni. Nevynikají silou ani magickým nadáním, ale jsou docela chytří a společenští. Mnozí impové raději žijí mezi nedémony.',
     golems1:
-      'Ty dobrodružíš? Dobrodruhy miluju! Vždycky se na ně dá spolehnout, když je potřeba něco zabít. Nemám pravdu? Za odměnu, samozřejmě ;)\nV mém případě jde o _golemy_. Víš, chci tu rozjet malý obchod, ale tihle pitomí golemové mu škodí! S potulnými kusy žuly se moc těžko vyjednává, hrom do nich! Takže prosím, zabij... dejme tomu _6 z nich_ a odměna je tvoje.',
+      'Dobrodruh, co? Dobrodruhy miluju! Vždycky se na ně dá spolehnout, když je potřeba něco zabít. Nemám pravdu? Za odměnu, samozřejmě ;)\nV mém případě jde o _golemy_. Víš, chci tu rozjet malý obchod, ale tihle pitomí golemové mu škodí! S potulnými kusy žuly se moc těžko vyjednává, hrom do nich! Takže prosím, zabij... dejme tomu _6 z nich_ a odměna je tvoje.',
     monks1:
-      'Ty dobrodružíš? Dobrodruhy miluju! Vždycky se na ně dá spolehnout, když je potřeba něco zabít. Nemám pravdu? Za odměnu, samozřejmě ;)\nV mém případě jde o _mnichy_. Víš, chci tu rozjet malý obchod, ale tihle blázni sami nic nekoupí a ostatní zákazníky odeženou. Takže prosím, zabij... dejme tomu _8 z nich_ a odměna je tvoje.',
+      'Dobrodruh, co? Dobrodruhy miluju! Vždycky se na ně dá spolehnout, když je potřeba něco zabít. Nemám pravdu? Za odměnu, samozřejmě ;)\nV mém případě jde o _mnichy_. Víš, chci tu rozjet malý obchod, ale tihle blázni sami nic nekoupí a ostatní zákazníky odeženou. Takže prosím, zabij... dejme tomu _8 z nich_ a odměna je tvoje.',
     golems2: 'Jak pokračuje tvoje safari na golemy?',
     monks2:
       'Ou, ty stále žiješ! To se dalo čekat, tvoje kung-fu je silnější ;) Jen nezapomeň sebrat mnichům žetony.',
@@ -85,25 +85,25 @@ export default {
   },
   Shopkeeper: {
     name: 'Kupec',
-    desc: 'Tenhle statný chlápek vypadá příhodněji pro obchodní čtvrť v nějakém velikém městě, než pro kobku. Jeho ceny ovšem vysvětlují, proč upřednostňuje podnikat raději tady.',
+    desc: 'Tenhle statný chlápek vypadá příhodněji pro obchodní čtvrť v nějakém velikém městě než pro kobku. Jeho ceny ovšem vysvětlují, proč upřednostňuje podnikat raději tady.',
   },
   Wandmaker: {
     name: 'Starý výrobce hůlek',
     defenseVerb: 'pohlceno',
     desc: 'Tento starý, ale čilý pán se tváří trochu zmateně. Chrání ho magický štít.',
     message:
-      'Ou, vidím, že je hotovo! Doufám, že to pro tebe nebylo příliš obtížné. Jak slibuji, můžeš si vybrat jednu z mých kvalitních hůlek.',
+      'Ou, vidím, že je hotovo! Doufám, že to pro tebe nebylo příliš obtížné. Jak jsem slíbil, můžeš si vybrat jednu z mých kvalitních hůlek.',
     battle: 'Bojová hůlka',
     nonBattle: 'Nebojová hůlka',
-    farewell: 'Hodně štěstí ve tvém poslání, {hero}!',
+    farewell: '{hero}! Hodně štěstí ve tvém poslání!',
     berry1:
       'Ó, jaké milé překvapení potkat na takovém místě slušného člověka! Hledám tu vzácnou přísadu - _semínko Hnilůvky_. Jako uživatel magie se zdejším nestvůrám ubráním, ale ztrácím se tu coby dup, je to velmi trapné. Snad mi s tím pomůžeš? Rád za tvou službu zaplatím jednou ze svých nejlepších hůlek.',
-    berry2: 'Máš už _semínko Hnilůvky_, {hero}? Ne? To nevadí, nespěchám.',
+    berry2: '{hero}! Máš už _semínko Hnilůvky_? Ne? To nevadí, nespěchám.',
     dust1:
       'Ó, jaké milé překvapení potkat na takovém místě slušného člověka! Hledám tu vzácnou přísadu - _mrtvolný prach_. Dá se získat z kosterních pozůstatků a těch je v kobce dost a dost. Jako uživatel magie se zdejším nestvůrám ubráním, ale ztrácím se tu coby dup, je to velmi trapné. Snad mi s tím pomůžeš? Rád za tvou službu zaplatím jednou ze svých nejlepších hůlek.',
-    dust2: 'Máš už _mrtvolný prach_, {hero}? Nejlepší je hledat v hromadách kostí.',
+    dust2: '{hero}! Máš už _mrtvolný prach_? Nejlepší je hledat v hromadách kostí.',
     fish1:
       'Ó, jaké milé překvapení potkat na takovém místě slušného člověka! Hledám tu vzácnou přísadu: _přízračnou rybu_. Dá se chytit holýma rukama, ale ve vodě je velmi těžké si jí všimnout. Jako uživatel magie se zdejším nestvůrám ubráním, ale ztrácím se tu coby dup, je to velmi trapné. Snad mi s tím pomůžeš? Rád za tvou službu zaplatím jednou ze svých nejlepších hůlek.',
-    fish2: 'Máš už _přízračnou rybu_, {hero}? Zkus ji hledat v některé ze zdejších tůní.',
+    fish2: '{hero}! Máš už _přízračnou rybu_? Zkus ji hledat v některé ze zdejších tůní.',
   },
 } satisfies Translation<typeof en, 'cs'>;

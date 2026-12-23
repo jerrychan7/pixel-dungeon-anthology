@@ -15,7 +15,7 @@ export default {
   },
   Journal: {
     wellOfHealth: 'Studna zdraví',
-    wellOfAwareness: 'Studna vědomí',
+    wellOfAwareness: 'Studna vědění',
     wellOfTransmutation: 'Studna proměny',
     sacrificialFire: 'Obětní komnata',
     alchemy: 'Alchymický kotlík',
