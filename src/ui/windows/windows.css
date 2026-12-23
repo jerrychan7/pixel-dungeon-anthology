@@ -82,7 +82,8 @@
 }
 
 /* 藏着的时候外框也看不见，点下去落在 <dialog> 上，当作点在窗口外面。 */
-.pd-window-frame:has(.pd-story-delayed) {
+.pd-window-frame:has(.pd-story-delayed),
+.pd-window:has(.pd-story-delayed)::before {
   animation: pd-appear 0s 0.6s backwards;
 }
 

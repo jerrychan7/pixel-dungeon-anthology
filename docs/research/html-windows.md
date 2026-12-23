@@ -11,7 +11,7 @@
 ### 外框和关闭
 
 - 窗口由三层组成：盖住整个屏幕的点击区、半透明的影子、外框图。[Window.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/Window.java#Window,width,height,blocker,shadow,chrome,resize) 大小先由内容定，再套上外框的边距，整体居中。标题文字统一用黄色。[Window.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/Window.java#TITLE_COLOR)
-- 影子只在外框四周 16 个原版像素内，屏幕的其余部分不变暗。[ShadowBox.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/effects/ShadowBox.java#ShadowBox,SIZE,boxRect) 网页版给外框加 `box-shadow`，`dialog::backdrop` 保持透明，只用来挡住点击。
+- 影子只在外框四周 16 个原版像素内，屏幕的其余部分不变暗。[ShadowBox.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/effects/ShadowBox.java#ShadowBox,SIZE,boxRect) 影子铺在整个外框底下，四边各多 16，所以外框图最外圈透明的地方也是暗的。透明度横向、纵向分别变化再相乘，整体乘 0.5：从影子边往里 8 处是 0，外框边上是一半，再往里外框长度的四分之一处到最大。带标签页的窗口，影子只按外框的大小，不含标签。[WndTabbed.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndTabbed.java#resize) 网页版用 `.pd-window::before` 画这个影子，`dialog::backdrop` 保持透明，只用来挡住点击。
 - 点外框以外的地方等于按返回键。[Window.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/Window.java#L56-L66) 外框以内没有按钮的地方，点了没有反应。
 - 窗口打开时登记按键监听，关掉时取消。收到任何键都拦住下面的窗口和页面，所以几层窗口叠着时只有最上面的收到。[Window.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/Window.java#onSignal,destroy)
 - `hide` 直接关掉；返回键走 `onBackPressed`，默认就是 `hide`；菜单键默认没有作用。[Window.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/Window.java#hide,onBackPressed,onMenuPressed)

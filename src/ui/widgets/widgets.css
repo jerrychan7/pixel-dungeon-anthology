@@ -13,8 +13,9 @@
   image-rendering: pixelated;
 }
 
+/* 不能是行内块：行内块按文字基线排，下面会多出放字母下半截的空，按钮就比图标高。 */
 .pd-sprite {
-  display: inline-block;
+  display: block;
   flex: none;
   background-repeat: no-repeat;
 }
@@ -55,8 +56,25 @@
   width: min(calc(var(--px) * var(--window-width, 130)), 100vw);
   max-height: 100dvh;
   overflow: auto;
-  /* 从外框边上的半透明黑往外 16 像素淡到没有。 */
-  box-shadow: 0 0 calc(var(--px) * 16) calc(var(--px) * 8) rgb(0 0 0 / 50%);
+}
+
+/* 窗口的影子，照原版 ShadowBox：铺在整个外框底下，四边各多 16，外框图透明的地方也被压暗。
+   透明度沿横向、纵向各按一条折线变化，两者相乘，再乘 0.5：从影子边往里 8 处是 0，外框边上是
+   一半，再往里外框长度的四分之一处到最大。
+   画在 <dialog> 上而不是外框上，外框滚动时不会裁掉它；<dialog> 和外框一样大，不含挂在下面的标签。
+   点在影子上算点在 <dialog> 上，也就是点在窗口外面。 */
+.pd-window::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: calc(var(--px) * -16);
+  background: rgb(0 0 0 / 50%);
+  --fade:
+    transparent calc(var(--px) * 8), rgb(0 0 0 / 50%) calc(var(--px) * 16),
+    #000 calc(25% + var(--px) * 8), #000 calc(75% - var(--px) * 8),
+    rgb(0 0 0 / 50%) calc(100% - var(--px) * 16), transparent calc(100% - var(--px) * 8);
+  mask-image: linear-gradient(to right, var(--fade)), linear-gradient(to bottom, var(--fade));
+  mask-composite: intersect;
 }
 
 /* 带标签页时标签挂在外框下面，外框不能裁掉它们。 */
