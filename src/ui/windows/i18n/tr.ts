@@ -1,0 +1,88 @@
+// Türkçe。取用次序：shattered-pixel-dungeon（提交 0fbf411d7）、remixed-dungeon（提交 b2a2e03d4）（均为 GPLv3）。
+// 每一条取自哪里见同目录的 tr.sources.ts。2026-12-23 整理。
+
+import type { en } from './en';
+import type { Translation } from '@shared/i18n';
+
+export default {
+  Language: {
+    label: 'Dil',
+    saveFailed: 'Oyun kaydedilemediği için dil değiştirilmedi.',
+    unreviewed: 'Bir kısmını anadili konuşan biri incelemedi',
+  },
+  WndItem: { durability: 'Dayanıklılık' },
+  WndHero: {
+    catalogus: 'Katalog',
+    hero: 'Kahraman',
+    stats: 'İstatistik',
+    buffs: 'Etkiler',
+    journal: 'Günlük',
+    strength: 'Güç',
+    health: 'Can',
+    experience: 'Deneyim',
+    goldCollected: 'Toplanan Altın',
+    maximumDepth: 'Maksimum Derinlik',
+  },
+  WndCatalogus: { title: 'Katalog', potions: 'İksirler', scrolls: 'Parşömenler' },
+  BadgesList: { title: 'Rozetler' },
+  WndBag: {
+    bags: 'Çantalar',
+    backpack: 'Sırt çantası',
+    noWeapon: 'silah yok',
+    noArmor: 'zırh yok',
+    noRing: 'yüzük yok',
+  },
+  WndBlacksmith: {
+    name: 'Trol demirci',
+    prompt:
+      'Tamam, anlaşma anlaşmadır, senin için yapabileceğim şu: 2 eşyayı yeniden dövüp daha nitelikli tek bir eşyaya çevirebilirim.',
+    select: 'Yeniden dövülecek bir eşya seç',
+    firstItem: 'ilk eşya',
+    secondItem: 'ikinci eşya',
+    reforge: 'Yeniden döv',
+  },
+  WndChallenges: { title: 'Meydan Okumalar' },
+  WndClass: { mastery: 'Ustalık' },
+  WndError: { title: 'HATA' },
+  WndGame: {
+    menuLabel: 'Menü',
+    settings: 'Ayarlar',
+    challenges: 'Meydan Okumalar',
+    start: 'Yeni Oyuna Başla',
+    rankings: 'Sıralama',
+    mainMenu: 'Ana Menü',
+    return: 'Oyuna Dön',
+  },
+  WndJournal: { title: 'Günlük' },
+  WndStory: { label: 'Hikâye' },
+  WndRanking: {
+    label: 'Sıralama',
+    stats: 'İstatistik',
+    items: 'Eşyalar',
+    badges: 'Rozetler',
+    levelTitle: '{level}. seviye {className}',
+    challenges: 'Meydan Okumalar',
+    strength: 'Güç',
+    health: 'Can',
+    gameDuration: 'Oyun Süresi',
+    maximumDepth: 'Maksimum Derinlik',
+    mobsKilled: 'Öldürülen Yaratıklar',
+    goldCollected: 'Toplanan Altın',
+    foodEaten: 'Yenilen Yemek',
+    potionsCooked: 'Pişirilen İksirler',
+    ankhsUsed: 'Kullanılan Ankh',
+    error: 'Ek bilgi yüklenemiyor',
+  },
+  WndSettings: {
+    label: 'Ayarlar',
+    zoomOut: 'Uzaklaştır',
+    defaultZoom: 'Varsayılan Yakınlaştırma',
+    zoomIn: 'Yakınlaştır',
+    scaleUp: 'Arayüzü ölçeklendir',
+    immersive: 'Sürükleyici mod',
+    brightness: 'Parlaklık',
+    quickslot: 'İkinci hızlı yuva',
+    music: 'Müzik',
+    sound: 'Ses Efektleri',
+  },
+} satisfies Translation<typeof en, 'tr'>;
