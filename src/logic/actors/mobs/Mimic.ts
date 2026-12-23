@@ -1,5 +1,6 @@
 // 对应 [Mimic.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Mimic.java#Mimic,level,items,LEVEL,ITEMS,storeInBundle,restoreFromBundle,damageRoll,attackSkill,attackProc,adjustStats,die,reset,description,spawnAt,IMMUNITIES,immunities)。
 
+import { t } from '@logic/actors/mobs/i18n';
 import type { Char } from '@logic/actors/Char';
 import type { Bundle } from '@logic/Bundlable';
 import { Actor } from '@logic/actors/Actor';
@@ -21,6 +22,8 @@ const ITEMS = 'items';
 
 const IMMUNITIES = classSet(() => [ScrollOfPsionicBlast]);
 
+const NAME = () => t('Mimic.name');
+
 export class Mimic extends Mob {
   private level = 0;
 
@@ -28,7 +31,7 @@ export class Mimic extends Mob {
 
   constructor() {
     super();
-    this.name = 'mimic';
+    this.nameText = NAME;
     this.spriteId = 'MimicSprite';
   }
 
@@ -97,10 +100,7 @@ export class Mimic extends Mob {
   }
 
   override description(): string {
-    return (
-      'Mimics are magical creatures which can take any shape they wish. In dungeons they almost always ' +
-      'choose a shape of a treasure chest, because they know how to beckon an adventurer.'
-    );
+    return t('Mimic.desc');
   }
 
   // 格子上有角色、又没有地方把它推开时，返回 null。

@@ -1,5 +1,6 @@
 // 对应 [Eye.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Eye.java#Eye,TXT_DEATHGAZE_KILLED,dr,hitCell,canAttack,attackSkill,attackDelay,doAttack,attack,description,RESISTANCES,resistances,IMMUNITIES,immunities)。
 
+import { t } from '@logic/actors/mobs/i18n';
 import { Actor } from '@logic/actors/Actor';
 import { Light } from '@logic/actors/buffs/Light';
 import { Terror } from '@logic/actors/buffs/Terror';
@@ -18,17 +19,17 @@ import { notify, Random } from '@logic/outside';
 import { at } from '@shared/at';
 import { Utils } from '@shared/Utils';
 
-const TXT_DEATHGAZE_KILLED = "%s's deathgaze killed you...";
-
 const RESISTANCES = classSet(() => [WandOfDisintegration, Death, Leech]);
 const IMMUNITIES = classSet(() => [Terror]);
+
+const NAME = () => t('Eye.name');
 
 export class Eye extends Mob {
   private hitCell = 0;
 
   constructor() {
     super();
-    this.name = 'evil eye';
+    this.nameText = NAME;
     this.spriteId = 'EyeSprite';
 
     this.HP = this.HT = 100;
@@ -114,7 +115,7 @@ export class Eye extends Mob {
           Dungeon.fail(
             Utils.format(ResultDescriptions.MOB, Utils.indefinite(this.name), Dungeon.depth),
           );
-          GLog.n(TXT_DEATHGAZE_KILLED, this.name);
+          GLog.n(t('Eye.deathgaze', { name: this.name }));
         }
       } else {
         ch.sprite.showStatus('neutral', ch.defenseVerb());
@@ -125,10 +126,7 @@ export class Eye extends Mob {
   }
 
   override description(): string {
-    return (
-      'One of this demon\'s other names is "orb of hatred", because when it sees an enemy, ' +
-      'it uses its deathgaze recklessly, often ignoring its allies and wounding them.'
-    );
+    return t('Eye.desc');
   }
 
   override resistances(): ReadonlySet<unknown> {

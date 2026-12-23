@@ -1,5 +1,6 @@
 // 对应 [Spinner.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Spinner.java#Spinner,damageRoll,attackSkill,dr,act,attackProc,move,description,RESISTANCES,resistances,IMMUNITIES,immunities,Fleeing,nowhereToRun)。
 
+import { t } from '@logic/actors/mobs/i18n';
 import type { Char } from '@logic/actors/Char';
 import { Blob } from '@logic/actors/blobs/Blob';
 import { Web } from '@logic/actors/blobs/Web';
@@ -17,6 +18,8 @@ import { Random } from '@logic/outside';
 const RESISTANCES = classSet(() => [Poison]);
 const IMMUNITIES = classSet(() => [Roots]);
 
+const NAME = () => t('Spinner.name');
+
 export class SpinnerFleeing extends Fleeing {
   protected override nowhereToRun(): void {
     if (this.mob.buff(Terror) === null) {
@@ -30,7 +33,7 @@ export class SpinnerFleeing extends Fleeing {
 export class Spinner extends Mob {
   constructor() {
     super();
-    this.name = 'cave spinner';
+    this.nameText = NAME;
     this.spriteId = 'SpinnerSprite';
 
     this.HP = this.HT = 50;
@@ -89,10 +92,7 @@ export class Spinner extends Mob {
   }
 
   override description(): string {
-    return (
-      'These greenish furry cave spiders try to avoid direct combat, preferring to wait in the distance ' +
-      "while their victim, entangled in the spinner's excreted cobweb, slowly dies from their poisonous bite."
-    );
+    return t('Spinner.desc');
   }
 
   override resistances(): ReadonlySet<unknown> {

@@ -1,5 +1,6 @@
 // 对应 [Succubus.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Succubus.java#Succubus,BLINK_DELAY,delay,damageRoll,attackProc,getCloser,blink,attackSkill,dr,description,RESISTANCES,resistances,IMMUNITIES,immunities)。
 
+import { t } from '@logic/actors/mobs/i18n';
 import type { Char } from '@logic/actors/Char';
 import { Actor } from '@logic/actors/Actor';
 import { Buff } from '@logic/actors/buffs/Buff';
@@ -22,12 +23,14 @@ const BLINK_DELAY = 5;
 const RESISTANCES = classSet(() => [Leech]);
 const IMMUNITIES = classSet(() => [Sleep]);
 
+const NAME = () => t('Succubus.name');
+
 export class Succubus extends Mob {
   private delay = 0;
 
   constructor() {
     super();
-    this.name = 'succubus';
+    this.nameText = NAME;
     this.spriteId = 'SuccubusSprite';
 
     this.HP = this.HT = 80;
@@ -93,10 +96,7 @@ export class Succubus extends Mob {
   }
 
   override description(): string {
-    return (
-      'The succubi are demons that look like seductive (in a slightly gothic way) girls. Using its magic, the succubus ' +
-      'can charm a hero, who will become unable to attack anything until the charm wears off.'
-    );
+    return t('Succubus.desc');
   }
 
   override resistances(): ReadonlySet<unknown> {

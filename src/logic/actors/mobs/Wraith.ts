@@ -1,5 +1,6 @@
 // 对应 [Wraith.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Wraith.java#Wraith,SPAWN_DELAY,level,LEVEL,storeInBundle,restoreFromBundle,damageRoll,attackSkill,adjustStats,defenseVerb,reset,description,spawnAround,spawnAt,IMMUNITIES,immunities)。
 
+import { t } from '@logic/actors/mobs/i18n';
 import type { Char } from '@logic/actors/Char';
 import type { Bundle } from '@logic/Bundlable';
 import { Actor } from '@logic/actors/Actor';
@@ -19,12 +20,14 @@ const LEVEL = 'level';
 
 const IMMUNITIES = classSet(() => [Death, Terror]);
 
+const NAME = () => t('Wraith.name');
+
 export class Wraith extends Mob {
   private level = 0;
 
   constructor() {
     super();
-    this.name = 'wraith';
+    this.nameText = NAME;
     this.spriteId = 'WraithSprite';
 
     this.HP = this.HT = 1;
@@ -59,7 +62,7 @@ export class Wraith extends Mob {
   }
 
   override defenseVerb(): string {
-    return 'evaded';
+    return t('Wraith.defenseVerb');
   }
 
   override reset(): boolean {
@@ -68,10 +71,7 @@ export class Wraith extends Mob {
   }
 
   override description(): string {
-    return (
-      'A wraith is a vengeful spirit of a sinner, whose grave or tomb was disturbed. ' +
-      'Being an ethereal entity, it is very hard to hit with a regular weapon.'
-    );
+    return t('Wraith.desc');
   }
 
   static spawnAround(pos: number): void {

@@ -1,5 +1,6 @@
 // 对应 [Swarm.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Swarm.java#Swarm,SPLIT_DELAY,generation,GENERATION,storeInBundle,restoreFromBundle,damageRoll,defenseProc,attackSkill,defenseVerb,split,dropLoot,description)。
 
+import { t } from '@logic/actors/mobs/i18n';
 import type { Char } from '@logic/actors/Char';
 import type { Bundle } from '@logic/Bundlable';
 import { Actor } from '@logic/actors/Actor';
@@ -21,12 +22,14 @@ const SPLIT_DELAY = 1;
 
 const GENERATION = 'generation';
 
+const NAME = () => t('Swarm.name');
+
 export class Swarm extends Mob {
   generation = 0;
 
   constructor() {
     super();
-    this.name = 'swarm of flies';
+    this.nameText = NAME;
     this.spriteId = 'SwarmSprite';
 
     this.HP = this.HT = 80;
@@ -89,7 +92,7 @@ export class Swarm extends Mob {
   }
 
   override defenseVerb(): string {
-    return 'evaded';
+    return t('Swarm.defenseVerb');
   }
 
   private split(): Swarm {
@@ -111,9 +114,6 @@ export class Swarm extends Mob {
   }
 
   override description(): string {
-    return (
-      'The deadly swarm of flies buzzes angrily. Every non-magical attack ' +
-      'will split it into two smaller but equally dangerous swarms.'
-    );
+    return t('Swarm.desc');
   }
 }

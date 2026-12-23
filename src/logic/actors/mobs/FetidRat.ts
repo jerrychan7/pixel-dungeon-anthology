@@ -1,5 +1,6 @@
 // 对应 [FetidRat.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/FetidRat.java#FetidRat,damageRoll,attackSkill,dr,defenseVerb,defenseProc,die,description,IMMUNITIES,immunities)。
 
+import { t } from '@logic/actors/mobs/i18n';
 import type { Char } from '@logic/actors/Char';
 import { Blob } from '@logic/actors/blobs/Blob';
 import { ParalyticGas } from '@logic/actors/blobs/ParalyticGas';
@@ -13,10 +14,12 @@ import { Random } from '@logic/outside';
 
 const IMMUNITIES = classSet(() => [Paralysis]);
 
+const NAME = () => t('FetidRat.name');
+
 export class FetidRat extends Mob {
   constructor() {
     super();
-    this.name = 'fetid rat';
+    this.nameText = NAME;
     this.spriteId = 'FetidRatSprite';
 
     this.HP = this.HT = 15;
@@ -41,7 +44,7 @@ export class FetidRat extends Mob {
   }
 
   override defenseVerb(): string {
-    return 'evaded';
+    return t('FetidRat.defenseVerb');
   }
 
   override defenseProc(enemy: Char, damage: number): number {
@@ -57,7 +60,7 @@ export class FetidRat extends Mob {
   }
 
   override description(): string {
-    return 'This marsupial rat is much larger than a regular one. It is surrounded by a foul cloud.';
+    return t('FetidRat.desc');
   }
 
   override immunities(): ReadonlySet<unknown> {

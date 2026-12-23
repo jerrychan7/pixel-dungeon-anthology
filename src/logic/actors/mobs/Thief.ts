@@ -1,5 +1,6 @@
 // 对应 [Thief.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Thief.java#Thief,TXT_STOLE,TXT_CARRIES,item,ITEM,storeInBundle,restoreFromBundle,damageRoll,attackDelay,die,attackSkill,dr,attackProc,defenseProc,steal,description,Fleeing,nowhereToRun)。
 
+import { t } from '@logic/actors/mobs/i18n';
 import type { Char } from '@logic/actors/Char';
 import type { Hero } from '@logic/actors/hero/Hero';
 import type { Bundle } from '@logic/Bundlable';
@@ -14,16 +15,15 @@ import { Utils } from '@shared/Utils';
 
 const ITEM = 'item';
 
-export class Thief extends Mob {
-  protected static readonly TXT_STOLE = '%s stole %s from you!';
-  protected static readonly TXT_CARRIES = '\n\n%s is carrying a _%s_. Stolen obviously.';
+const NAME = () => t('Thief.name');
 
+export class Thief extends Mob {
   // 燃烧会读它，烧掉以后设成 null。
   item: Item | null = null;
 
   constructor() {
     super();
-    this.name = 'crazy thief';
+    this.nameText = NAME;
     this.spriteId = 'ThiefSprite';
 
     this.HP = this.HT = 20;
@@ -99,7 +99,7 @@ export class Thief extends Mob {
       return false;
     }
 
-    GLog.w(Thief.TXT_STOLE, this.name, item.name());
+    GLog.w(t('Thief.stole', { name: this.name, item: item.name() }));
 
     item.detachAll(hero.belongings.backpack);
     this.item = item;
@@ -108,13 +108,10 @@ export class Thief extends Mob {
   }
 
   override description(): string {
-    let desc =
-      'Deeper levels of the dungeon have always been a hiding place for all kinds of criminals. ' +
-      'Not all of them could keep a clear mind during their extended periods so far from daylight. Long ago, ' +
-      'these crazy thieves and bandits have forgotten who they are and why they steal.';
+    let desc = t('Thief.desc');
 
     if (this.item !== null) {
-      desc += Utils.format(Thief.TXT_CARRIES, Utils.capitalize(this.name), this.item.name());
+      desc += t('Thief.carries', { name: Utils.capitalize(this.name), item: this.item.name() });
     }
 
     return desc;

@@ -1,5 +1,6 @@
 // 对应 [Brute.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Brute.java#Brute,TXT_ENRAGED,enraged,restoreFromBundle,damageRoll,attackSkill,dr,damage,description,IMMUNITIES,immunities)。
 
+import { t } from '@logic/actors/mobs/i18n';
 import type { Char } from '@logic/actors/Char';
 import type { Bundle } from '@logic/Bundlable';
 import { Actor } from '@logic/actors/Actor';
@@ -10,16 +11,16 @@ import { GLog } from '@logic/GLog';
 import { Random } from '@logic/outside';
 import { at } from '@shared/at';
 
-const TXT_ENRAGED = '%s becomes enraged!';
-
 const IMMUNITIES = classSet(() => [classOf('Terror')]);
+
+const NAME = () => t('Brute.name');
 
 export class Brute extends Mob {
   private enraged = false;
 
   constructor() {
     super();
-    this.name = 'gnoll brute';
+    this.nameText = NAME;
     this.spriteId = 'BruteSprite';
 
     this.HP = this.HT = 40;
@@ -56,17 +57,14 @@ export class Brute extends Mob {
       this.enraged = true;
       this.spend(Actor.TICK);
       if (at(Dungeon.visible, this.pos)) {
-        GLog.w(TXT_ENRAGED, this.name);
-        this.sprite.showStatus('negative', 'enraged');
+        GLog.w(t('Brute.enraged', { name: this.name }));
+        this.sprite.showStatus('negative', t('Brute.enragedStatus'));
       }
     }
   }
 
   override description(): string {
-    return (
-      'Brutes are the largest, strongest and toughest of all gnolls. When severely wounded, ' +
-      'they go berserk, inflicting even more damage to their enemies.'
-    );
+    return t('Brute.desc');
   }
 
   override immunities(): ReadonlySet<unknown> {

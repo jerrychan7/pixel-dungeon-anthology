@@ -1,6 +1,7 @@
 // 对应 [Shaman.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Shaman.java#Shaman,TIME_TO_ZAP,TXT_LIGHTNING_KILLED,damageRoll,attackSkill,dr,canAttack,doAttack,call,description,RESISTANCES,resistances)。
 // 原版的 call 在闪电放完时执行，这里写成交给 sprite.zap 的函数。
 
+import { t } from '@logic/actors/mobs/i18n';
 import { Char } from '@logic/actors/Char';
 import { Mob } from '@logic/actors/mobs/Mob';
 import { ResultDescriptions } from '@content/ResultDescriptions';
@@ -16,14 +17,14 @@ import { Utils } from '@shared/Utils';
 
 const TIME_TO_ZAP = 2;
 
-const TXT_LIGHTNING_KILLED = "%s's lightning bolt killed you...";
-
 const RESISTANCES = classSet(() => [Electricity]);
+
+const NAME = () => t('Shaman.name');
 
 export class Shaman extends Mob {
   constructor() {
     super();
-    this.name = 'gnoll shaman';
+    this.nameText = NAME;
     this.spriteId = 'ShamanSprite';
 
     this.HP = this.HT = 18;
@@ -84,7 +85,7 @@ export class Shaman extends Mob {
           Dungeon.fail(
             Utils.format(ResultDescriptions.MOB, Utils.indefinite(this.name), Dungeon.depth),
           );
-          GLog.n(TXT_LIGHTNING_KILLED, this.name);
+          GLog.n(t('Shaman.lightning', { name: this.name }));
         }
       }
     } else {
@@ -95,11 +96,7 @@ export class Shaman extends Mob {
   }
 
   override description(): string {
-    return (
-      'The most intelligent gnolls can master shamanistic magic. Gnoll shamans prefer ' +
-      'battle spells to compensate for lack of might, not hesitating to use them ' +
-      'on those who question their status in a tribe.'
-    );
+    return t('Shaman.desc');
   }
 
   override resistances(): ReadonlySet<unknown> {

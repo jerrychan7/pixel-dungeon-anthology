@@ -1,15 +1,18 @@
 // 对应 [Gnoll.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Gnoll.java#Gnoll,damageRoll,attackSkill,dr,die,description)。
 
+import { t } from '@logic/actors/mobs/i18n';
 import type { Char } from '@logic/actors/Char';
 import { Mob } from '@logic/actors/mobs/Mob';
 import { GhostQuest } from '@logic/actors/mobs/npcs/Ghost';
 import { Gold } from '@logic/items/Gold';
 import { Random } from '@logic/outside';
 
+const NAME = () => t('Gnoll.name');
+
 export class Gnoll extends Mob {
   constructor() {
     super();
-    this.name = 'gnoll scout';
+    this.nameText = NAME;
     this.spriteId = 'GnollSprite';
 
     this.HP = this.HT = 12;
@@ -40,9 +43,6 @@ export class Gnoll extends Mob {
   }
 
   override description(): string {
-    return (
-      'Gnolls are hyena-like humanoids. They dwell in sewers and dungeons, venturing up to raid the surface from time to time. ' +
-      'Gnoll scouts are regular members of their pack, they are not as strong as brutes and not as intelligent as shamans.'
-    );
+    return t('Gnoll.desc');
   }
 }

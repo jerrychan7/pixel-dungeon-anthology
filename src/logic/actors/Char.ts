@@ -3,6 +3,7 @@
 // attack 里目标死亡、没打中的两段，和 add 里显示文字的一段，各写成一个方法。
 // 对应 [Bestiary.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Bestiary.java#isBoss)。
 
+import { t } from '@logic/actors/i18n';
 import type { CharSprite, SpriteOwner } from '@logic/actors/CharSprite';
 import type { Hero } from '@logic/actors/hero/Hero';
 import type { Mob } from '@logic/actors/mobs/Mob';
@@ -24,11 +25,6 @@ import { at, present } from '@shared/at';
 import { GameMath } from '@shared/GameMath';
 import { Utils } from '@shared/Utils';
 
-const TXT_YOU_MISSED = '%s %s your attack';
-const TXT_SMB_MISSED = "%s %s %s's attack";
-
-const TXT_OUT_OF_PARALYSIS = 'The pain snapped %s out of paralysis';
-
 const POS = 'pos';
 const TAG_HP = 'HP';
 const TAG_HT = 'HT';
@@ -36,46 +32,36 @@ const BUFFS = 'buffs';
 
 const EMPTY: ReadonlySet<unknown> = new Set();
 
-// 下面两张表用到的登记名。不写 keyof Classes，因为登记表里有的不是类。
-type TextBuff =
-  | 'Poison'
-  | 'Amok'
-  | 'Slow'
-  | 'MindVision'
-  | 'Paralysis'
-  | 'Terror'
-  | 'Roots'
-  | 'Cripple'
-  | 'Bleeding'
-  | 'Vertigo';
-type StateBuff = 'Burning' | 'Levitation' | 'Invisibility' | 'Paralysis' | 'Frost';
+const NAME = () => t('Char.name');
+
+type BuffClass = () => abstract new (...args: never[]) => Buff;
 
 // 加上状态时飘的字。先后照原版的判断；这些类互相没有继承关系，所以最多符合一个。
-const ADDED_TEXTS: readonly (readonly [TextBuff, Tone, ...string[]])[] = [
-  ['Poison', 'negative', 'poisoned'],
-  ['Amok', 'negative', 'amok'],
-  ['Slow', 'negative', 'slowed'],
-  ['MindVision', 'positive', 'mind', 'vision'],
-  ['Paralysis', 'negative', 'paralysed'],
-  ['Terror', 'negative', 'frightened'],
-  ['Roots', 'negative', 'rooted'],
-  ['Cripple', 'negative', 'crippled'],
-  ['Bleeding', 'negative', 'bleeding'],
-  ['Vertigo', 'negative', 'dizzy'],
+const ADDED_TEXTS: readonly (readonly [BuffClass, Tone, ...(() => string)[]])[] = [
+  [() => classOf('Poison'), 'negative', () => t('Char.poisoned')],
+  [() => classOf('Amok'), 'negative', () => t('Char.amok')],
+  [() => classOf('Slow'), 'negative', () => t('Char.slowed')],
+  [() => classOf('MindVision'), 'positive', () => t('Char.mind'), () => t('Char.vision')],
+  [() => classOf('Paralysis'), 'negative', () => t('Char.paralysed')],
+  [() => classOf('Terror'), 'negative', () => t('Char.frightened')],
+  [() => classOf('Roots'), 'negative', () => t('Char.rooted')],
+  [() => classOf('Cripple'), 'negative', () => t('Char.crippled')],
+  [() => classOf('Bleeding'), 'negative', () => t('Char.bleeding')],
+  [() => classOf('Vertigo'), 'negative', () => t('Char.dizzy')],
 ];
 
 // 带持续效果的状态。照明不在里面：原版只有 updateSpriteState 和英雄处理它。
-const STATES: readonly (readonly [StateBuff, CharState])[] = [
-  ['Burning', 'burning'],
-  ['Levitation', 'levitating'],
-  ['Invisibility', 'invisible'],
-  ['Paralysis', 'paralysed'],
-  ['Frost', 'frozen'],
+const STATES: readonly (readonly [BuffClass, CharState])[] = [
+  [() => classOf('Burning'), 'burning'],
+  [() => classOf('Levitation'), 'levitating'],
+  [() => classOf('Invisibility'), 'invisible'],
+  [() => classOf('Paralysis'), 'paralysed'],
+  [() => classOf('Frost'), 'frozen'],
 ];
 
 function stateOf(buff: Buff): CharState | null {
-  for (const [name, state] of STATES) {
-    if (buff instanceof classOf(name)) {
+  for (const [type, state] of STATES) {
+    if (buff instanceof type()) {
       return state;
     }
   }
@@ -83,18 +69,14 @@ function stateOf(buff: Buff): CharState | null {
 }
 
 export abstract class Char extends Actor implements SpriteOwner {
-  protected static readonly TXT_HIT = '%s hit %s';
-  protected static readonly TXT_KILL = '%s killed you...';
-  protected static readonly TXT_DEFEAT = '%s defeated %s';
-
   pos = 0;
 
   // null 表示还没有登过场。造过以后一直留着。
   spriteOrNull: CharSprite | null = null;
 
   // 迁移期间两种写法并存：子类赋给 name 的旧写法照常可用；设了 nameText 的在读的时候调用它取词。全部迁完以后删掉旧字段和写入器。
-  private nameValue = 'mob';
-  protected nameText: (() => string) | null = null;
+  private nameValue = '';
+  protected nameText: (() => string) | null = NAME;
 
   get name(): string {
     return this.nameText === null ? this.nameValue : this.nameText();
@@ -184,7 +166,7 @@ export abstract class Char extends Actor implements SpriteOwner {
     }
 
     if (visibleFight) {
-      GLog.i(Char.TXT_HIT, this.name, enemy.name);
+      GLog.i(t('Char.hit', { attacker: this.name, defender: enemy.name }));
     }
 
     const ignoresArmor =
@@ -223,14 +205,14 @@ export abstract class Char extends Actor implements SpriteOwner {
 
   private reportKill(enemy: Char): void {
     if (enemy !== Dungeon.hero) {
-      GLog.i(Char.TXT_DEFEAT, this.name, enemy.name);
+      GLog.i(t('Char.defeat', { attacker: this.name, defender: enemy.name }));
     } else if (Dungeon.hero.killerGlyph === null) {
       Dungeon.fail(
         this.isBoss()
           ? Utils.format(ResultDescriptions.BOSS, this.name, Dungeon.depth)
           : Utils.format(ResultDescriptions.MOB, Utils.indefinite(this.name), Dungeon.depth),
       );
-      GLog.n(Char.TXT_KILL, this.name);
+      GLog.n(t('Char.kill', { name: this.name }));
     }
   }
 
@@ -238,9 +220,9 @@ export abstract class Char extends Actor implements SpriteOwner {
     const defense = enemy.defenseVerb();
     enemy.sprite.showStatus('neutral', defense);
     if ((this as Char) === Dungeon.hero) {
-      GLog.i(TXT_YOU_MISSED, enemy.name, defense);
+      GLog.i(t('Char.youMissed', { enemy: enemy.name, verb: defense }));
     } else {
-      GLog.i(TXT_SMB_MISSED, enemy.name, defense, this.name);
+      GLog.i(t('Char.smbMissed', { enemy: enemy.name, verb: defense, attacker: this.name }));
     }
 
     notify({ kind: 'sound', name: Assets.SND_MISS });
@@ -261,7 +243,7 @@ export abstract class Char extends Actor implements SpriteOwner {
   }
 
   defenseVerb(): string {
-    return 'dodged';
+    return t('Char.dodged');
   }
 
   dr(): number {
@@ -303,7 +285,7 @@ export abstract class Char extends Actor implements SpriteOwner {
     if (this.buff(classOf('Paralysis')) !== null && Random.Int(taken) >= Random.Int(this.HP)) {
       Buff.detach(this, classOf('Paralysis'));
       if (at(Dungeon.visible, this.pos)) {
-        GLog.i(TXT_OUT_OF_PARALYSIS, this.name);
+        GLog.i(t('Char.outOfParalysis', { name: this.name }));
       }
     }
 
@@ -399,7 +381,7 @@ export abstract class Char extends Actor implements SpriteOwner {
     } else if (buff instanceof classOf('Sleep')) {
       sprite.idle();
     } else if (buff instanceof classOf('Invisibility') && !(buff instanceof classOf('Shadows'))) {
-      sprite.showStatus('positive', 'invisible');
+      sprite.showStatus('positive', t('Char.invisible'));
     }
 
     const state = stateOf(buff);
@@ -407,11 +389,11 @@ export abstract class Char extends Actor implements SpriteOwner {
       sprite.add(state);
     }
 
-    const row = ADDED_TEXTS.find(([name]) => buff instanceof classOf(name));
+    const row = ADDED_TEXTS.find(([type]) => buff instanceof type());
     if (row !== undefined) {
       const [, tone, ...texts] = row;
       for (const text of texts) {
-        sprite.showStatus(tone, text);
+        sprite.showStatus(tone, text());
       }
     }
   }

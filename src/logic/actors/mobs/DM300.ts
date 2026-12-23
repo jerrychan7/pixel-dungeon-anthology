@@ -1,5 +1,6 @@
 // 对应 [DM300.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/DM300.java#DM300,damageRoll,attackSkill,dr,act,move,die,notice,description,RESISTANCES,resistances,IMMUNITIES,immunities)。
 
+import { t } from '@logic/actors/mobs/i18n';
 import type { Char } from '@logic/actors/Char';
 import { Actor } from '@logic/actors/Actor';
 import { Blob } from '@logic/actors/blobs/Blob';
@@ -26,10 +27,13 @@ import { at } from '@shared/at';
 const RESISTANCES = classSet(() => [Death, ScrollOfPsionicBlast]);
 const IMMUNITIES = classSet(() => [ToxicGas]);
 
+const NAME = () => t('DM300.name');
+const OTHER_NAME = () => t('DM300.otherName');
+
 export class DM300 extends Mob {
   constructor() {
     super();
-    this.name = Dungeon.depth === Statistics.deepestFloor ? 'DM-300' : 'DM-350';
+    this.nameText = Dungeon.depth === Statistics.deepestFloor ? NAME : OTHER_NAME;
     this.spriteId = 'DM300Sprite';
 
     this.HP = this.HT = 200;
@@ -70,7 +74,7 @@ export class DM300 extends Mob {
       this.sprite.burst('elmo', 5);
 
       if (at(Dungeon.visible, step) && Dungeon.hero.isAlive()) {
-        GLog.n('DM-300 repairs itself!');
+        GLog.n(t('DM300.repairs'));
       }
     }
 
@@ -120,20 +124,16 @@ export class DM300 extends Mob {
 
     Badges.validateBossSlain();
 
-    this.yell('Mission failed. Shutting down.');
+    this.yell(t('DM300.missionFailed'));
   }
 
   override notice(): void {
     super.notice();
-    this.yell('Unauthorised personnel detected.');
+    this.yell(t('DM300.unauthorised'));
   }
 
   override description(): string {
-    return (
-      'This machine was created by the Dwarves several centuries ago. Later, Dwarves started to replace machines with ' +
-      'golems, elementals and even demons. Eventually it led their civilization to the decline. The DM-300 and similar ' +
-      'machines were typically used for construction and mining, and in some cases, for city defense.'
-    );
+    return t('DM300.desc');
   }
 
   override resistances(): ReadonlySet<unknown> {

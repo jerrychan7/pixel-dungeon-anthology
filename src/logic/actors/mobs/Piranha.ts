@@ -1,5 +1,6 @@
 // 对应 [Piranha.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Piranha.java#Piranha,act,damageRoll,attackSkill,dr,die,reset,getCloser,getFurther,description,IMMUNITIES,immunities)。
 
+import { t } from '@logic/actors/mobs/i18n';
 import type { Char } from '@logic/actors/Char';
 import { ToxicGas } from '@logic/actors/blobs/ToxicGas';
 import { Burning } from '@logic/actors/buffs/Burning';
@@ -18,10 +19,12 @@ import { at } from '@shared/at';
 
 const IMMUNITIES = classSet(() => [Burning, Paralysis, ToxicGas, Roots, Frost]);
 
+const NAME = () => t('Piranha.name');
+
 export class Piranha extends Mob {
   constructor() {
     super();
-    this.name = 'giant piranha';
+    this.nameText = NAME;
     this.spriteId = 'PiranhaSprite';
 
     this.baseSpeed = 2;
@@ -87,10 +90,7 @@ export class Piranha extends Mob {
   }
 
   override description(): string {
-    return (
-      'These carnivorous fish are not natural inhabitants of underground pools. ' +
-      'They were bred specifically to protect flooded treasure vaults.'
-    );
+    return t('Piranha.desc');
   }
 
   override immunities(): ReadonlySet<unknown> {

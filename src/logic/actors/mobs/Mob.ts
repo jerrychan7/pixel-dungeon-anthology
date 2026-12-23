@@ -1,6 +1,8 @@
 // 对应 [Mob.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Mob.java#Mob,TXT_DIED,TXT_ECHO,TXT_NOTICE1,TXT_RAGE,TXT_EXP,SLEEPEING,HUNTING,WANDERING,FLEEING,PASSIVE,state,spriteClass,target,defenseSkill,EXP,maxLvl,enemy,enemySeen,alerted,hostile,STATE,TARGET,storeInBundle,restoreFromBundle,sprite,act:131-154,chooseEnemy,moveSprite,add,remove,canAttack,getCloser,getFurther,move,attackDelay,doAttack,onAttackComplete,defenseProc,aggro,damage,destroy,exp,die,loot,lootChance,dropLoot,reset,beckon,description,notice,yell)。
 // 五个状态类在 AiState.ts。原版造图的 sprite() 改成 look()，只返回画面查图要用的数据；spriteClass 改成 spriteId。
 
+import { Utils } from '@shared/Utils';
+import { t } from '@logic/actors/mobs/i18n';
 import type { ItemCategory } from '@content/ItemCategory';
 import type { Buff } from '@logic/actors/buffs/Buff';
 import type { AiState } from '@logic/actors/mobs/AiState';
@@ -20,8 +22,6 @@ import { notify, Random } from '@logic/outside';
 import { Statistics } from '@logic/Statistics';
 import { at, present } from '@shared/at';
 
-const TXT_DIED = 'You hear something died in the distance';
-
 const STATE = 'state';
 const TARGET = 'target';
 
@@ -29,12 +29,10 @@ const TARGET = 'target';
 export type Loot = ItemCategory | (new () => Item) | Item;
 
 export abstract class Mob extends Char {
-  // 这两个原版没有代码用到。
-  protected static readonly TXT_ECHO = 'echo of ';
+  // 原版没有代码用到。
   protected static readonly TXT_NOTICE1 = '?!';
 
   static readonly TXT_RAGE = '#$%^';
-  protected static readonly TXT_EXP = '%+dEXP';
 
   // 每只怪物一套，子类可以换掉其中一个。换的正好是现在的状态时，要重新给 state 赋值。
   SLEEPEING: AiState = new Sleeping(this);
@@ -319,7 +317,8 @@ export abstract class Mob extends Char {
 
       const exp = this.exp();
       if (exp > 0) {
-        Dungeon.hero.sprite.showStatus('positive', Mob.TXT_EXP, exp);
+        const text = t('Mob.exp', { exp: Utils.format('%+d', exp) });
+        Dungeon.hero.sprite.showStatus('positive', text);
         Dungeon.hero.earnExp(exp);
       }
     }
@@ -338,7 +337,7 @@ export abstract class Mob extends Char {
     }
 
     if (Dungeon.hero.isAlive() && !at(Dungeon.visible, this.pos)) {
-      GLog.i(TXT_DIED);
+      GLog.i(t('Mob.died'));
     }
   }
 
@@ -371,7 +370,7 @@ export abstract class Mob extends Char {
   }
 
   description(): string {
-    return 'Real description is coming soon!';
+    return t('Mob.description');
   }
 
   notice(): void {
@@ -379,6 +378,6 @@ export abstract class Mob extends Char {
   }
 
   yell(str: string): void {
-    GLog.n('%s: "%s" ', this.name, str);
+    GLog.n(t('Mob.yell', { name: this.name, line: str }));
   }
 }

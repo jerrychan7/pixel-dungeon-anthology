@@ -1,6 +1,7 @@
 // 对应 [Warlock.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Warlock.java#Warlock,TIME_TO_ZAP,TXT_SHADOWBOLT_KILLED,damageRoll,attackSkill,dr,canAttack,doAttack,zap,onZapComplete,description,RESISTANCES,resistances)。
 // 原版的 call 没有代码调用，不移植。
 
+import { t } from '@logic/actors/mobs/i18n';
 import { Buff } from '@logic/actors/buffs/Buff';
 import { Weakness } from '@logic/actors/buffs/Weakness';
 import { Char } from '@logic/actors/Char';
@@ -18,14 +19,14 @@ import { Utils } from '@shared/Utils';
 
 const TIME_TO_ZAP = 1;
 
-const TXT_SHADOWBOLT_KILLED = "%s's shadow bolt killed you...";
-
 const RESISTANCES = classSet(() => [Death]);
+
+const NAME = () => t('Warlock.name');
 
 export class Warlock extends Mob {
   constructor() {
     super();
-    this.name = 'dwarf warlock';
+    this.nameText = NAME;
     this.spriteId = 'WarlockSprite';
 
     this.HP = this.HT = 70;
@@ -89,7 +90,7 @@ export class Warlock extends Mob {
         Dungeon.fail(
           Utils.format(ResultDescriptions.MOB, Utils.indefinite(this.name), Dungeon.depth),
         );
-        GLog.n(TXT_SHADOWBOLT_KILLED, this.name);
+        GLog.n(t('Warlock.shadowBolt', { name: this.name }));
       }
     } else {
       enemy.sprite.showStatus('neutral', enemy.defenseVerb());
@@ -102,11 +103,7 @@ export class Warlock extends Mob {
   }
 
   override description(): string {
-    return (
-      "When dwarves' interests have shifted from engineering to arcane arts, " +
-      'warlocks have come to power in the city. They started with elemental magic, ' +
-      'but soon switched to demonology and necromancy.'
-    );
+    return t('Warlock.desc');
   }
 
   override resistances(): ReadonlySet<unknown> {

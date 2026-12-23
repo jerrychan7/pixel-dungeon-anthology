@@ -1,12 +1,15 @@
 // 对应 [Shielded.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Shielded.java#Shielded,dr,defenseVerb,die)。
 
+import { t } from '@logic/actors/mobs/i18n';
 import { Brute } from '@logic/actors/mobs/Brute';
 import { Badges } from '@logic/Badges';
+
+const NAME = () => t('Shielded.name');
 
 export class Shielded extends Brute {
   constructor() {
     super();
-    this.name = 'shielded brute';
+    this.nameText = NAME;
     this.spriteId = 'ShieldedSprite';
 
     this.defenseSkillValue = 20;
@@ -17,7 +20,7 @@ export class Shielded extends Brute {
   }
 
   override defenseVerb(): string {
-    return 'blocked';
+    return t('Shielded.defenseVerb');
   }
 
   override die(cause: object | null): void {

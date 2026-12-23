@@ -1,5 +1,6 @@
 // 对应 [CursePersonification.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/CursePersonification.java#CursePersonification,damageRoll,attackSkill,dr,attackProc,act,die,description,IMMUNITIES,immunities)。
 
+import { t } from '@logic/actors/mobs/i18n';
 import type { Char } from '@logic/actors/Char';
 import { Actor } from '@logic/actors/Actor';
 import { Paralysis } from '@logic/actors/buffs/Paralysis';
@@ -17,10 +18,12 @@ import { at } from '@shared/at';
 
 const IMMUNITIES = classSet(() => [Death, Terror, Paralysis, Roots]);
 
+const NAME = () => t('CursePersonification.name');
+
 export class CursePersonification extends Mob {
   constructor() {
     super();
-    this.name = 'curse personification';
+    this.nameText = NAME;
     this.spriteId = 'CursePersonificationSprite';
 
     this.HP = this.HT = 10 + Dungeon.depth * 3;
@@ -86,10 +89,7 @@ export class CursePersonification extends Mob {
   }
 
   override description(): string {
-    return (
-      'This creature resembles the sad ghost, but it swirls with darkness. ' +
-      'Its face bears an expression of despair.'
-    );
+    return t('CursePersonification.desc');
   }
 
   override immunities(): ReadonlySet<unknown> {

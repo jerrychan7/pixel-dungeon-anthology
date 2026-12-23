@@ -1,5 +1,6 @@
 // 对应 [Skeleton.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Skeleton.java#Skeleton,TXT_HERO_KILLED,damageRoll,die,dropLoot,attackSkill,dr,defenseVerb,description,IMMUNITIES,immunities)。
 
+import { t } from '@logic/actors/mobs/i18n';
 import type { Item } from '@logic/items/Item';
 import { Actor } from '@logic/actors/Actor';
 import type { Char } from '@logic/actors/Char';
@@ -16,14 +17,14 @@ import { notify, Random } from '@logic/outside';
 import { at } from '@shared/at';
 import { Utils } from '@shared/Utils';
 
-const TXT_HERO_KILLED = 'You were killed by the explosion of bones...';
-
 const IMMUNITIES = classSet(() => [Death]);
+
+const NAME = () => t('Skeleton.name');
 
 export class Skeleton extends Mob {
   constructor() {
     super();
-    this.name = 'skeleton';
+    this.nameText = NAME;
     this.spriteId = 'SkeletonSprite';
 
     this.HP = this.HT = 25;
@@ -60,7 +61,7 @@ export class Skeleton extends Mob {
       Dungeon.fail(
         Utils.format(ResultDescriptions.MOB, Utils.indefinite(this.name), Dungeon.depth),
       );
-      GLog.n(TXT_HERO_KILLED);
+      GLog.n(t('Skeleton.explosion'));
     }
   }
 
@@ -86,15 +87,11 @@ export class Skeleton extends Mob {
   }
 
   override defenseVerb(): string {
-    return 'blocked';
+    return t('Skeleton.defenseVerb');
   }
 
   override description(): string {
-    return (
-      'Skeletons are composed of corpses bones from unlucky adventurers and inhabitants of the dungeon, ' +
-      'animated by emanations of evil magic from the depths below. After they have been ' +
-      'damaged enough, they disintegrate in an explosion of bones.'
-    );
+    return t('Skeleton.desc');
   }
 
   override immunities(): ReadonlySet<unknown> {

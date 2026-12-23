@@ -1,5 +1,6 @@
 // 对应 [Scorpio.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Scorpio.java#Scorpio,damageRoll,attackSkill,dr,canAttack,attackProc,getCloser,dropLoot,description,RESISTANCES,resistances)。
 
+import { t } from '@logic/actors/mobs/i18n';
 import type { Char } from '@logic/actors/Char';
 import { Buff } from '@logic/actors/buffs/Buff';
 import { Mob } from '@logic/actors/mobs/Mob';
@@ -11,10 +12,12 @@ import { Random } from '@logic/outside';
 
 const RESISTANCES = classSet(() => [classOf('LeechEnchantment'), classOf('Poison')]);
 
+const NAME = () => t('Scorpio.name');
+
 export class Scorpio extends Mob {
   constructor() {
     super();
-    this.name = 'scorpio';
+    this.nameText = NAME;
     this.spriteId = 'ScorpioSprite';
 
     this.HP = this.HT = 95;
@@ -72,10 +75,7 @@ export class Scorpio extends Mob {
   }
 
   override description(): string {
-    return (
-      'These huge arachnid-like demonic creatures avoid close combat by all means, ' +
-      'firing crippling serrated spikes from long distances.'
-    );
+    return t('Scorpio.desc');
   }
 
   override resistances(): ReadonlySet<unknown> {

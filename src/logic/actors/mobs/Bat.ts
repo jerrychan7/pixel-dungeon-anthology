@@ -1,5 +1,6 @@
 // 对应 [Bat.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Bat.java#Bat,damageRoll,attackSkill,dr,defenseVerb,attackProc,description,RESISTANCES,resistances)。
 
+import { t } from '@logic/actors/mobs/i18n';
 import type { Char } from '@logic/actors/Char';
 import { Mob } from '@logic/actors/mobs/Mob';
 import { classSet } from '@logic/classes';
@@ -9,10 +10,12 @@ import { Random } from '@logic/outside';
 
 const RESISTANCES = classSet(() => [Leech]);
 
+const NAME = () => t('Bat.name');
+
 export class Bat extends Mob {
   constructor() {
     super();
-    this.name = 'vampire bat';
+    this.nameText = NAME;
     this.spriteId = 'BatSprite';
 
     this.HP = this.HT = 30;
@@ -41,7 +44,7 @@ export class Bat extends Mob {
   }
 
   override defenseVerb(): string {
-    return 'evaded';
+    return t('Bat.defenseVerb');
   }
 
   override attackProc(_enemy: Char, damage: number): number {
@@ -56,10 +59,7 @@ export class Bat extends Mob {
   }
 
   override description(): string {
-    return (
-      'These brisk and tenacious inhabitants of cave domes may defeat much larger opponents by ' +
-      'replenishing their health with each successful attack.'
-    );
+    return t('Bat.desc');
   }
 
   override resistances(): ReadonlySet<unknown> {

@@ -1,5 +1,6 @@
 // 对应 [King.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/King.java#King,MAX_ARMY_SIZE,nextPedestal,PEDESTAL,storeInBundle,restoreFromBundle,damageRoll,attackSkill,dr,defenseVerb,getCloser,canAttack,canTryToSummon,attack,die,maxArmySize,summon,notice,description,RESISTANCES,resistances,IMMUNITIES,immunities,Undead,count,onAdd,onRemove,attackProc,damage)。
 
+import { t } from '@logic/actors/mobs/i18n';
 import type { Char } from '@logic/actors/Char';
 import type { Bundle } from '@logic/Bundlable';
 import { Actor } from '@logic/actors/Actor';
@@ -36,13 +37,15 @@ const RESISTANCES = classSet(() => [ToxicGas, Death, ScrollOfPsionicBlast, WandO
 const IMMUNITIES = classSet(() => [Paralysis, Vertigo]);
 const UNDEAD_IMMUNITIES = classSet(() => [Death, Paralysis]);
 
+const UNDEAD_NAME = () => t('Undead.name');
+
 export class Undead extends Mob {
   // 现在有几个，加入和移出回合时改，造国王时清零。
   static count = 0;
 
   constructor() {
     super();
-    this.name = 'undead dwarf';
+    this.nameText = UNDEAD_NAME;
     this.spriteId = 'UndeadSprite';
 
     this.HP = this.HT = 28;
@@ -99,14 +102,11 @@ export class Undead extends Mob {
   }
 
   override defenseVerb(): string {
-    return 'blocked';
+    return t('Undead.defenseVerb');
   }
 
   override description(): string {
-    return (
-      'These undead dwarves, risen by the will of the King of Dwarves, were members of his court. ' +
-      'They appear as skeletons with a stunning amount of facial hair.'
-    );
+    return t('Undead.desc');
   }
 
   override immunities(): ReadonlySet<unknown> {
@@ -118,14 +118,16 @@ onReset(() => {
   Undead.count = 0;
 });
 
+const NAME = () => t('King.name');
+const OTHER_NAME = () => t('King.otherName');
+
 export class King extends Mob {
   // 下一个要去的基座是不是左边那个。
   private nextPedestal = true;
 
   constructor() {
     super();
-    this.name =
-      Dungeon.depth === Statistics.deepestFloor ? 'King of Dwarves' : 'undead King of Dwarves';
+    this.nameText = Dungeon.depth === Statistics.deepestFloor ? NAME : OTHER_NAME;
     this.spriteId = 'KingSprite';
 
     this.HP = this.HT = 300;
@@ -163,7 +165,7 @@ export class King extends Mob {
   }
 
   override defenseVerb(): string {
-    return 'parried';
+    return t('King.defenseVerb');
   }
 
   override getCloser(target: number): boolean {
@@ -206,9 +208,7 @@ export class King extends Mob {
 
     Badges.validateBossSlain();
 
-    this.yell(
-      `You cannot kill me, ${HeroClass.title(Dungeon.hero.heroClass)}... I am... immortal...`,
-    );
+    this.yell(t('King.cannotKill', { hero: HeroClass.title(Dungeon.hero.heroClass) }));
   }
 
   private maxArmySize(): number {
@@ -246,7 +246,7 @@ export class King extends Mob {
       } while (dist < undeadsToSummon);
     }
 
-    this.yell('Arise, slaves!');
+    this.yell(t('King.arise'));
   }
 
   // 从 summon 里抽出来的。
@@ -261,16 +261,11 @@ export class King extends Mob {
 
   override notice(): void {
     super.notice();
-    this.yell('How dare you!');
+    this.yell(t('King.howDare'));
   }
 
   override description(): string {
-    return (
-      'The last king of dwarves was known for his deep understanding of processes of life and death. ' +
-      'He has persuaded members of his court to participate in a ritual, that should have granted them ' +
-      'eternal youthfulness. In the end he was the only one, who got it - and an army of undead ' +
-      'as a bonus.'
-    );
+    return t('King.desc');
   }
 
   override resistances(): ReadonlySet<unknown> {

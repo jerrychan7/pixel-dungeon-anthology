@@ -1,5 +1,6 @@
 // 对应 [Tengu.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Tengu.java#Tengu,JUMP_DELAY,timeToJump,damageRoll,attackSkill,dr,die,getCloser,canAttack,doAttack,jump,notice,description,RESISTANCES,resistances)。
 
+import { t } from '@logic/actors/mobs/i18n';
 import type { Char } from '@logic/actors/Char';
 import { Actor } from '@logic/actors/Actor';
 import { ToxicGas } from '@logic/actors/blobs/ToxicGas';
@@ -35,12 +36,15 @@ const MASTERY_BADGES: Readonly<Record<HeroClass, Badge>> = {
   HUNTRESS: Badge.MASTERY_HUNTRESS,
 };
 
+const NAME = () => t('Tengu.name');
+const OTHER_NAME = () => t('Tengu.otherName');
+
 export class Tengu extends Mob {
   private timeToJump = JUMP_DELAY;
 
   constructor() {
     super();
-    this.name = Dungeon.depth === Statistics.deepestFloor ? 'Tengu' : 'memory of Tengu';
+    this.nameText = Dungeon.depth === Statistics.deepestFloor ? NAME : OTHER_NAME;
     this.spriteId = 'TenguSprite';
 
     this.HP = this.HT = 120;
@@ -79,7 +83,7 @@ export class Tengu extends Mob {
 
     Badges.validateBossSlain();
 
-    this.yell('Free at last...');
+    this.yell(t('Tengu.freeAtLast'));
   }
 
   override getCloser(target: number): boolean {
@@ -149,14 +153,11 @@ export class Tengu extends Mob {
 
   override notice(): void {
     super.notice();
-    this.yell(`Gotcha, ${HeroClass.title(Dungeon.hero.heroClass)}!`);
+    this.yell(t('Tengu.gotcha', { hero: HeroClass.title(Dungeon.hero.heroClass) }));
   }
 
   override description(): string {
-    return (
-      'Tengu are members of the ancient assassins clan, which is also called Tengu. ' +
-      'These assassins are noted for extensive use of shuriken and traps.'
-    );
+    return t('Tengu.desc');
   }
 
   override resistances(): ReadonlySet<unknown> {

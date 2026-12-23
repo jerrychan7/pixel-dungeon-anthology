@@ -1,14 +1,17 @@
 // 对应 [Rat.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Rat.java#Rat,damageRoll,attackSkill,dr,die,description)。
 
+import { t } from '@logic/actors/mobs/i18n';
 import type { Char } from '@logic/actors/Char';
 import { Mob } from '@logic/actors/mobs/Mob';
 import { classOf } from '@logic/classes';
 import { Random } from '@logic/outside';
 
+const NAME = () => t('Rat.name');
+
 export class Rat extends Mob {
   constructor() {
     super();
-    this.name = 'marsupial rat';
+    this.nameText = NAME;
     this.spriteId = 'RatSprite';
 
     this.HP = this.HT = 8;
@@ -36,9 +39,6 @@ export class Rat extends Mob {
   }
 
   override description(): string {
-    return (
-      'Marsupial rats are aggressive, but rather weak denizens ' +
-      'of the sewers. They can be dangerous only in big numbers.'
-    );
+    return t('Rat.desc');
   }
 }

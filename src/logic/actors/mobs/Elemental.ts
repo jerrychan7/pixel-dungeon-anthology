@@ -1,5 +1,6 @@
 // 对应 [Elemental.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Elemental.java#Elemental,damageRoll,attackSkill,dr,attackProc,add,description,IMMUNITIES,immunities)。
 
+import { t } from '@logic/actors/mobs/i18n';
 import type { Char } from '@logic/actors/Char';
 import { Buff } from '@logic/actors/buffs/Buff';
 import { Burning } from '@logic/actors/buffs/Burning';
@@ -14,10 +15,12 @@ import { Random } from '@logic/outside';
 
 const IMMUNITIES = classSet(() => [Burning, FireEnchantment, WandOfFirebolt, ScrollOfPsionicBlast]);
 
+const NAME = () => t('Elemental.name');
+
 export class Elemental extends Mob {
   constructor() {
     super();
-    this.name = 'fire elemental';
+    this.nameText = NAME;
     this.spriteId = 'ElementalSprite';
 
     this.HP = this.HT = 65;
@@ -68,10 +71,7 @@ export class Elemental extends Mob {
   }
 
   override description(): string {
-    return (
-      'Wandering fire elementals are a byproduct of summoning greater entities. ' +
-      'They are too chaotic in their nature to be controlled by even the most powerful demonologist.'
-    );
+    return t('Elemental.desc');
   }
 
   override immunities(): ReadonlySet<unknown> {

@@ -1,5 +1,7 @@
 // 对应 [Yog.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Yog.java#Yog,TXT_DESC,fistsCount,spawnFists,damage,defenseProc,beckon,die,notice,description,IMMUNITIES,immunities,RottingFist,REGENERATION,attackSkill,damageRoll,dr,attackProc,act,RESISTANCES,resistances,BurningFist,canAttack,attack,Larva)。
 
+import { t as charText } from '@logic/actors/i18n';
+import { t } from '@logic/actors/mobs/i18n';
 import { Actor } from '@logic/actors/Actor';
 import { Blob } from '@logic/actors/blobs/Blob';
 import { Fire } from '@logic/actors/blobs/Fire';
@@ -32,11 +34,6 @@ import { Statistics } from '@logic/Statistics';
 import { at } from '@shared/at';
 import { Utils } from '@shared/Utils';
 
-const TXT_DESC =
-  'Yog-Dzewa is an Old God, a powerful entity from the realms of chaos. A century ago, the ancient dwarves ' +
-  'barely won the war against its army of demons, but were unable to kill the god itself. Instead, they then ' +
-  'imprisoned it in the halls below their city, believing it to be too weak to rise ever again.';
-
 const REGENERATION = 4;
 
 const YOG_IMMUNITIES = classSet(() => [
@@ -61,10 +58,12 @@ onReset(() => {
   fistsCount = 0;
 });
 
+const ROTTING_NAME = () => t('RottingFist.name');
+
 export class RottingFist extends Mob {
   constructor() {
     super();
-    this.name = 'rotting fist';
+    this.nameText = ROTTING_NAME;
     this.spriteId = 'RottingFistSprite';
 
     this.HP = this.HT = 300;
@@ -118,7 +117,7 @@ export class RottingFist extends Mob {
   }
 
   override description(): string {
-    return TXT_DESC;
+    return t('Yog.desc');
   }
 
   override resistances(): ReadonlySet<unknown> {
@@ -130,10 +129,12 @@ export class RottingFist extends Mob {
   }
 }
 
+const BURNING_NAME = () => t('BurningFist.name');
+
 export class BurningFist extends Mob {
   constructor() {
     super();
-    this.name = 'burning fist';
+    this.nameText = BURNING_NAME;
     this.spriteId = 'BurningFistSprite';
 
     this.HP = this.HT = 200;
@@ -188,7 +189,7 @@ export class BurningFist extends Mob {
 
       if (!enemy.isAlive() && enemy === Dungeon.hero) {
         Dungeon.fail(Utils.format(ResultDescriptions.BOSS, this.name, Dungeon.depth));
-        GLog.n(Char.TXT_KILL, this.name);
+        GLog.n(charText('Char.kill', { name: this.name }));
       }
       return true;
     }
@@ -206,7 +207,7 @@ export class BurningFist extends Mob {
   }
 
   override description(): string {
-    return TXT_DESC;
+    return t('Yog.desc');
   }
 
   override resistances(): ReadonlySet<unknown> {
@@ -218,10 +219,12 @@ export class BurningFist extends Mob {
   }
 }
 
+const LARVA_NAME = () => t('Larva.name');
+
 export class Larva extends Mob {
   constructor() {
     super();
-    this.name = "god's larva";
+    this.nameText = LARVA_NAME;
     this.spriteId = 'LarvaSprite';
 
     this.HP = this.HT = 25;
@@ -245,7 +248,7 @@ export class Larva extends Mob {
   }
 
   override description(): string {
-    return TXT_DESC;
+    return t('Yog.desc');
   }
 }
 
@@ -253,10 +256,13 @@ function isFist(mob: Mob): boolean {
   return mob instanceof BurningFist || mob instanceof RottingFist;
 }
 
+const NAME = () => t('Yog.name');
+const OTHER_NAME = () => t('Yog.otherName');
+
 export class Yog extends Mob {
   constructor() {
     super();
-    this.name = Dungeon.depth === Statistics.deepestFloor ? 'Yog-Dzewa' : 'echo of Yog-Dzewa';
+    this.nameText = Dungeon.depth === Statistics.deepestFloor ? NAME : OTHER_NAME;
     this.spriteId = 'YogSprite';
 
     this.HP = this.HT = 300;
@@ -342,11 +348,11 @@ export class Yog extends Mob {
 
   override notice(): void {
     super.notice();
-    this.yell('Hope is an illusion...');
+    this.yell(t('Yog.hope'));
   }
 
   override description(): string {
-    return TXT_DESC;
+    return t('Yog.desc');
   }
 
   override immunities(): ReadonlySet<unknown> {

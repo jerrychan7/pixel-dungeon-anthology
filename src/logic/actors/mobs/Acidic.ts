@@ -1,14 +1,17 @@
 // 对应 [Acidic.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Acidic.java#Acidic,defenseProc,die)。
 
+import { t } from '@logic/actors/mobs/i18n';
 import type { Char } from '@logic/actors/Char';
 import { Scorpio } from '@logic/actors/mobs/Scorpio';
 import { Badges } from '@logic/Badges';
 import { Random } from '@logic/outside';
 
+const NAME = () => t('Acidic.name');
+
 export class Acidic extends Scorpio {
   constructor() {
     super();
-    this.name = 'acidic scorpio';
+    this.nameText = NAME;
     this.spriteId = 'AcidicSprite';
   }
 

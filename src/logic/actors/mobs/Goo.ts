@@ -1,5 +1,6 @@
 // 对应 [Goo.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Goo.java#Goo,PUMP_UP_DELAY,pumpedUp,jumped,damageRoll,attackSkill,dr,act,canAttack,attackProc,doAttack,attack,getCloser,move,die,notice,description,RESISTANCES,resistances)。
 
+import { t } from '@logic/actors/mobs/i18n';
 import type { Char } from '@logic/actors/Char';
 import { ToxicGas } from '@logic/actors/blobs/ToxicGas';
 import { Buff } from '@logic/actors/buffs/Buff';
@@ -34,6 +35,9 @@ function sewerBossLevel(): SewerBossLevel {
   return level;
 }
 
+const NAME = () => t('Goo.name');
+const OTHER_NAME = () => t('Goo.spawnName');
+
 export class Goo extends Mob {
   private pumpedUp = false;
   // 这次蓄力攻击是不是跳过来的。
@@ -41,7 +45,7 @@ export class Goo extends Mob {
 
   constructor() {
     super();
-    this.name = Dungeon.depth === Statistics.deepestFloor ? 'Goo' : 'spawn of Goo';
+    this.nameText = Dungeon.depth === Statistics.deepestFloor ? NAME : OTHER_NAME;
 
     this.HP = this.HT = 80;
     this.EXP = 10;
@@ -120,7 +124,7 @@ export class Goo extends Mob {
 
     if (at(Dungeon.visible, this.pos)) {
       this.sprite.showStatus('negative', '!!!');
-      GLog.n('Goo is pumping itself up!');
+      GLog.n(t('Goo.pumping'));
     }
 
     return true;
@@ -171,19 +175,16 @@ export class Goo extends Mob {
 
     Badges.validateBossSlain();
 
-    this.yell('glurp... glurp...');
+    this.yell(t('Goo.glurp'));
   }
 
   override notice(): void {
     super.notice();
-    this.yell('GLURP-GLURP!');
+    this.yell(t('Goo.glurpGlurp'));
   }
 
   override description(): string {
-    return (
-      "Little known about The Goo. It's quite possible that it is not even a creature, but rather a " +
-      'conglomerate of substances from the sewers that gained rudiments of free will.'
-    );
+    return t('Goo.desc');
   }
 
   override resistances(): ReadonlySet<unknown> {

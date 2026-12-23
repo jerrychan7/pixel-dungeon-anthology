@@ -1,15 +1,18 @@
 // 对应 [Crab.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Crab.java#Crab,damageRoll,attackSkill,dr,defenseVerb,die,description)。
 
+import { t } from '@logic/actors/mobs/i18n';
 import type { Char } from '@logic/actors/Char';
 import { Mob } from '@logic/actors/mobs/Mob';
 import { GhostQuest } from '@logic/actors/mobs/npcs/Ghost';
 import { MysteryMeat } from '@logic/items/food/MysteryMeat';
 import { Random } from '@logic/outside';
 
+const NAME = () => t('Crab.name');
+
 export class Crab extends Mob {
   constructor() {
     super();
-    this.name = 'sewer crab';
+    this.nameText = NAME;
     this.spriteId = 'CrabSprite';
 
     this.HP = this.HT = 15;
@@ -36,7 +39,7 @@ export class Crab extends Mob {
   }
 
   override defenseVerb(): string {
-    return 'parried';
+    return t('Crab.defenseVerb');
   }
 
   override die(cause: object | null): void {
@@ -45,10 +48,6 @@ export class Crab extends Mob {
   }
 
   override description(): string {
-    return (
-      'These huge crabs are at the top of the food chain in the sewers. ' +
-      'They are extremely fast and their thick exoskeleton can withstand ' +
-      'heavy blows.'
-    );
+    return t('Crab.desc');
   }
 }

@@ -1,5 +1,6 @@
 // 对应 [Statue.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Statue.java#Statue,weapon,WEAPON,storeInBundle,restoreFromBundle,act,damageRoll,attackSkill,attackDelay,dr,damage,attackProc,beckon,die,destroy,reset,description,RESISTANCES,IMMUNITIES,resistances,immunities)。
 
+import { t } from '@logic/actors/mobs/i18n';
 import type { Char } from '@logic/actors/Char';
 import type { Bundle } from '@logic/Bundlable';
 import { ToxicGas } from '@logic/actors/blobs/ToxicGas';
@@ -22,13 +23,15 @@ const WEAPON = 'weapon';
 const RESISTANCES = classSet(() => [ToxicGas, Poison, Death, ScrollOfPsionicBlast]);
 const IMMUNITIES = classSet(() => [Leech]);
 
+const NAME = () => t('Statue.name');
+
 export class Statue extends Mob {
   private weapon: Weapon;
 
   // 从存档恢复时也会执行，造出来的武器随后被换掉，随机数照样用掉。
   constructor() {
     super();
-    this.name = 'animated statue';
+    this.nameText = NAME;
     this.spriteId = 'StatueSprite';
 
     this.EXP = 0;
@@ -117,10 +120,7 @@ export class Statue extends Mob {
   }
 
   override description(): string {
-    return (
-      "You would think that it's just another ugly statue of this dungeon, but its red glowing eyes give itself away. " +
-      `While the statue itself is made of stone, the _${this.weapon.name()}_, it's wielding, looks real.`
-    );
+    return t('Statue.desc', { weapon: this.weapon.name() });
   }
 
   override resistances(): ReadonlySet<unknown> {

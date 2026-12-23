@@ -1,13 +1,13 @@
 // 对应 [Mob.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Mob.java#AiState,Sleeping,Wandering,Hunting,Fleeing,Passive,nowhereToRun,act:422-422,act:430-458,act:470-495,act:507-534,act:546-566,act:581-586,status,TAG,TIME_TO_WAKE_UP)
 // 里的内部类。原版的内部类直接用外面那只怪物的成员，这里在构造时传入怪物。
 
+import { t } from '@logic/actors/mobs/i18n';
 import type { Mob } from '@logic/actors/mobs/Mob';
 import { Actor } from '@logic/actors/Actor';
 import { Dungeon } from '@logic/Dungeon';
 import { Random } from '@logic/outside';
 import { Challenges } from '@content/Challenges';
 import { present } from '@shared/at';
-import { Utils } from '@shared/Utils';
 
 // 醒来花的时间。
 const TIME_TO_WAKE_UP = 1;
@@ -60,7 +60,7 @@ export class Sleeping implements AiState {
   }
 
   status(): string {
-    return Utils.format('This %s is sleeping', this.mob.name);
+    return t('Sleeping.status', { name: this.mob.name });
   }
 }
 
@@ -102,7 +102,7 @@ export class Wandering implements AiState {
   }
 
   status(): string {
-    return Utils.format('This %s is wandering', this.mob.name);
+    return t('Wandering.status', { name: this.mob.name });
   }
 }
 
@@ -139,7 +139,7 @@ export class Hunting implements AiState {
   }
 
   status(): string {
-    return Utils.format('This %s is hunting', this.mob.name);
+    return t('Hunting.status', { name: this.mob.name });
   }
 }
 
@@ -177,7 +177,7 @@ export class Fleeing implements AiState {
   }
 
   status(): string {
-    return Utils.format('This %s is fleeing', this.mob.name);
+    return t('Fleeing.status', { name: this.mob.name });
   }
 }
 
@@ -197,6 +197,6 @@ export class Passive implements AiState {
   }
 
   status(): string {
-    return Utils.format('This %s is passive', this.mob.name);
+    return t('Passive.status', { name: this.mob.name });
   }
 }

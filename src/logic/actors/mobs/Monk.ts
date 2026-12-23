@@ -1,5 +1,6 @@
 // 对应 [Monk.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Monk.java#Monk,TXT_DISARM,damageRoll,attackSkill,attackDelay,dr,defenseVerb,die,attackProc,description,IMMUNITIES,immunities)。
 
+import { t } from '@logic/actors/mobs/i18n';
 import type { Char } from '@logic/actors/Char';
 import { Mob } from '@logic/actors/mobs/Mob';
 import { classOf, classSet } from '@logic/classes';
@@ -10,12 +11,12 @@ import { Random } from '@logic/outside';
 
 const IMMUNITIES = classSet(() => [classOf('Amok'), classOf('Terror')]);
 
-export class Monk extends Mob {
-  static readonly TXT_DISARM = '%s has knocked the %s from your hands!';
+const NAME = () => t('Monk.name');
 
+export class Monk extends Mob {
   constructor() {
     super();
-    this.name = 'dwarf monk';
+    this.nameText = NAME;
     this.spriteId = 'MonkSprite';
 
     this.HP = this.HT = 70;
@@ -45,7 +46,7 @@ export class Monk extends Mob {
   }
 
   override defenseVerb(): string {
-    return 'parried';
+    return t('Monk.defenseVerb');
   }
 
   override die(cause: object | null): void {
@@ -63,7 +64,7 @@ export class Monk extends Mob {
       if (weapon !== null && !(weapon instanceof classOf('Knuckles')) && !weapon.cursed) {
         hero.belongings.weapon = null;
         Dungeon.level.drop(weapon, hero.pos).dropped();
-        GLog.w(Monk.TXT_DISARM, this.name, weapon.name());
+        GLog.w(t('Monk.disarm', { name: this.name, weapon: weapon.name() }));
       }
     }
 
@@ -71,10 +72,7 @@ export class Monk extends Mob {
   }
 
   override description(): string {
-    return (
-      "These monks are fanatics, who devoted themselves to protecting their city's secrets from all aliens. " +
-      "They don't use any armor or weapons, relying solely on the art of hand-to-hand combat."
-    );
+    return t('Monk.desc');
   }
 
   override immunities(): ReadonlySet<unknown> {
