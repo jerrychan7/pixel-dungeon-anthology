@@ -44,7 +44,7 @@ export default {
   },
   App: {
     pageTitle: 'Pixel Dungeon Anthology: Bản web',
-    readingSaves: 'Đang đọc các màn đã lưu...',
+    readingSaves: 'Đang đọc các trò chơi đã lưu...',
     loadingImages: 'Đang tải hình ảnh',
     imageProgress: 'Tiến độ tải hình ảnh',
     retry: 'Thử lại',
@@ -60,7 +60,7 @@ export default {
     unsupportedDetail:
       'Trình duyệt thiếu những tính năng cần để lưu trò chơi (navigator.locks và IndexedDB). Điều này xảy ra khi trình duyệt quá cũ, hoặc khi mở trò chơi từ địa chỉ http trong mạng nội bộ: hãy dùng https hoặc localhost.',
     tooOldDetail: 'Trình duyệt này quá cũ. Hãy cập nhật hoặc dùng trình duyệt khác.',
-    readSaves: 'Không đọc được các màn đã lưu.',
+    readSaves: 'Không đọc được các trò chơi đã lưu.',
     openElsewhere: 'Trò chơi đang mở ở một thẻ khác. Hãy đóng thẻ đó rồi nhấn Thử lại.',
     images: 'Không tải được hình ảnh. Nếu thử lại không được, hãy tải lại trang.',
     imagesDetail: 'Hình ảnh không tải được: {count} ({names}).',

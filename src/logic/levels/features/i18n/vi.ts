@@ -19,7 +19,7 @@ export default {
     tip10: 'Đừng để Tengu thoát ra!',
     tip11: 'Pixel-Mart. Tiêu tiền. Sống lâu hơn.',
     tip12: 'Khi bạn bị nhiều quái vật tấn công cùng lúc, hãy cố rút lui sau một cánh cửa.',
-    tip13: 'Nếu đang cháy mà bạn đang lơ lửng thì không thể dập lửa dưới nước được.',
+    tip13: 'Khi đang lơ lửng, bạn không thể xuống nước để dập lửa trên người.',
     tip14: 'Giữ nhiều hơn một Ankh cùng lúc chẳng ích gì, vì khi hồi sinh bạn sẽ mất chúng.',
     tip15: 'NGUY HIỂM! Máy móc nặng có thể gây thương tích, mất chi hoặc tử vong!',
     tip16: 'Pixel-Mart. Cuộc sống an toàn hơn trong hầm ngục.',

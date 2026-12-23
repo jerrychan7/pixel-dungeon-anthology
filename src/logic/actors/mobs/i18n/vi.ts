@@ -12,19 +12,19 @@ export default {
     exp: '{exp} KN',
   },
   Sleeping: {
-    status: '{name} đang ngủ',
+    status: 'Hiện tại {name} đang ngủ',
   },
   Wandering: {
-    status: '{name} đang lang thang',
+    status: 'Hiện tại {name} đang lang thang',
   },
   Hunting: {
-    status: '{name} đang săn mồi',
+    status: 'Hiện tại {name} đang săn mồi',
   },
   Fleeing: {
-    status: '{name} đang bỏ chạy',
+    status: 'Hiện tại {name} đang bỏ chạy',
   },
   Passive: {
-    status: '{name} đang không tấn công',
+    status: 'Hiện tại {name} không tấn công',
   },
   Acidic: {
     name: 'bọ cạp có tính axit',
@@ -43,7 +43,7 @@ export default {
   Brute: {
     name: 'gnoll chiến binh',
     desc: 'Gnoll chiến binh là những kẻ to, khỏe và lì đòn nhất trong loài gnoll. Khi bị thương nặng, chúng phát cuồng và gây sát thương còn cao hơn cho kẻ địch.',
-    enraged: '{name} trở nên điên cuồng!',
+    enraged: '{name} nổi cơn thịnh nộ!',
     enragedStatus: 'nổi giận',
   },
   Crab: {
@@ -69,13 +69,13 @@ export default {
   },
   Eye: {
     name: 'mắt quỷ',
-    desc: 'Một trong những cái tên khác của quỷ này là "cầu bóng căm thù", vì khi thấy kẻ thù, nó sử dụng cái nhìn tử thần một cách liều lĩnh, thường bỏ qua đồng minh và làm bị thương họ.',
+    desc: 'Một trong những cái tên khác của quỷ này là "cầu bóng căm thù", vì khi thấy kẻ địch, nó sử dụng tia tử thần một cách liều lĩnh, thường bỏ qua đồng minh và làm bị thương họ.',
     deathgaze: 'Tia tử thần của {name} đã giết bạn...',
   },
   FetidRat: {
     name: 'chuột thối',
     defenseVerb: 'né tránh',
-    desc: 'Loài chuột túi này lớn hơn nhiều so với chuột thường. Nó bị bao quanh bởi một đám mây hôi thối.',
+    desc: 'Loài chuột có túi này lớn hơn nhiều so với chuột thường. Nó bị bao quanh bởi một đám mây hôi thối.',
   },
   Gnoll: {
     name: 'gnoll trinh sát',
@@ -84,7 +84,7 @@ export default {
   Golem: {
     name: 'golem',
     defenseVerb: 'chặn',
-    desc: 'Người lùn đã cố gắng kết hợp kiến thức cơ khí của họ với sức mạnh mới tìm thấy được của việc ràng buộc nguyên tố. Họ sử dụng linh hồn của đất làm "linh hồn" cho thân thể cơ khí của golem, được cho là dễ kiểm soát nhất trong tất cả. Mặc dù vậy, sai sót nhỏ nhất trong nghi thức cũng có thể gây ra bùng nổ.',
+    desc: 'Người lùn đã cố gắng kết hợp kiến thức cơ khí của họ với sức mạnh mới tìm thấy được của việc ràng buộc nguyên tố. Họ sử dụng linh hồn của đất làm "linh hồn" cho thân thể cơ khí của golem, được cho là dễ kiểm soát nhất trong tất cả. Mặc dù vậy, sai sót nhỏ nhất trong nghi thức cũng có thể khiến golem mất kiểm soát.',
   },
   Goo: {
     name: 'Goo',
@@ -115,7 +115,7 @@ export default {
   Monk: {
     name: 'thầy tu người lùn',
     defenseVerb: 'chặn',
-    desc: 'Những nhà sư này là những người cuồng tín, đã dấn thân bảo vệ bí mật của thành phố khỏi kẻ xâm lược. Họ không sử dụng giáp trụ hay vũ khí nào, chỉ dựa vào nghệ thuật chiến đấu tay không.',
+    desc: 'Những thầy tu này là những người cuồng tín, đã dấn thân bảo vệ bí mật của thành phố khỏi mọi người ngoài. Họ không sử dụng giáp trụ hay vũ khí nào, chỉ dựa vào nghệ thuật chiến đấu tay không.',
     disarm: '{name} đã đánh văng {weapon} khỏi tay bạn!',
   },
   Piranha: {
@@ -128,14 +128,14 @@ export default {
   },
   Scorpio: {
     name: 'bọ cạp',
-    desc: 'Những sinh vật ác quỷ khổng lồ giống nhện này né tránh chiến đấu cận chiến bằng mọi giá, bắn ra những gai răng cưa làm tê liệt từ khoảng cách xa.',
+    desc: 'Những sinh vật ác quỷ khổng lồ giống nhện này né tránh chiến đấu cận chiến bằng mọi giá, bắn ra những gai răng cưa gây què từ khoảng cách xa.',
   },
   Senior: {
     name: 'tu sĩ già',
   },
   Shaman: {
     name: 'thầy tế gnoll',
-    desc: 'Những gnoll thông minh nhất có thể làm chủ phép thuật shaman. Các shaman gnoll ưa thích các phép chiến đấu để bù đắp cho sự thiếu sức mạnh, không ngần ngại sử dụng chúng với những kẻ nghi ngờ vị trí của họ trong bộ tộc.',
+    desc: 'Những gnoll thông minh nhất có thể làm chủ phép thuật của thầy tế. Các thầy tế gnoll ưa thích các phép chiến đấu để bù đắp cho sự thiếu sức mạnh, không ngần ngại sử dụng chúng với những kẻ nghi ngờ vị trí của họ trong bộ tộc.',
     lightning: 'Tia sét của {name} đã giết bạn...',
   },
   Shielded: {
@@ -176,7 +176,7 @@ export default {
     name: 'tên trộm điên',
     desc: 'Những tầng sâu của hầm ngục luôn là chỗ ẩn náu của đủ loại tội phạm. Không phải ai cũng giữ được đầu óc tỉnh táo sau thời gian dài xa ánh sáng mặt trời như thế. Từ lâu, lũ trộm cướp điên loạn này đã quên mất mình là ai và vì sao mình đi ăn trộm.',
     stole: '{name} đã lấy trộm {item} của bạn!',
-    carries: '\n\n{name} đang mang một _{item}_. Rõ ràng là ăn cắp.',
+    carries: '\n\n{name} đang mang theo _{item}_. Rõ ràng là đồ ăn cắp.',
   },
   Warlock: {
     name: 'thầy phù thủy người lùn',

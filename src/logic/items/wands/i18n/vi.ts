@@ -50,8 +50,8 @@ export default {
     info: 'Đũa phép này phát ra một tia năng lượng hủy diệt, xuyên qua mọi sinh vật trên đường đi. Trúng càng nhiều mục tiêu, sát thương gây ra cho mỗi mục tiêu càng cao.',
   },
   WandOfFirebolt: {
-    name: 'Đũa phép Hỏa tiễn',
-    killed: 'Bạn đã tự giết mình bằng chính Đũa phép Hỏa tiễn của mình...',
+    name: 'Đũa phép Tia lửa',
+    killed: 'Bạn đã tự giết mình bằng chính Đũa phép Tia lửa của mình...',
     info: 'Cây đũa này phóng ra những đợt lửa ma thuật. Nó sẽ đốt cháy địa hình dễ cháy, và sẽ gây sát thương và đốt cháy sinh vật bị trúng.',
   },
   WandOfFlock: {
@@ -73,10 +73,10 @@ export default {
   WandOfMagicMissile: {
     selectWand: 'Chọn một cây đũa phép để nâng cấp',
     disenchanted:
-      'bạn đã giải trừ phép của Đũa phép Tên lửa Ma thuật và dùng tinh chất của nó để nâng cấp {item}',
-    name: 'Đũa phép Tên lửa Ma thuật',
-    killed: 'Bạn đã tự giết mình bằng chính Đũa phép Tên lửa Ma thuật của mình...',
-    info: 'Đũa phép này phóng ra những tên lửa năng lượng ma thuật thuần khiết, gây sát thương vừa phải cho mục tiêu.',
+      'bạn đã giải trừ phép của Đũa phép Đạn Ma thuật và dùng tinh chất của nó để nâng cấp {item}',
+    name: 'Đũa phép Đạn Ma thuật',
+    killed: 'Bạn đã tự giết mình bằng chính Đũa phép Đạn Ma thuật của mình...',
+    info: 'Đũa phép này phóng ra những viên đạn năng lượng ma thuật thuần khiết, gây sát thương vừa phải cho mục tiêu.',
   },
   WandOfPoison: {
     name: 'Đũa phép Độc',
@@ -95,7 +95,7 @@ export default {
   },
   WandOfSlowness: {
     name: 'Đũa phép Làm chậm',
-    nothing: 'Không có gì xảy ra.',
+    nothing: 'không có gì xảy ra',
     info: 'Đũa phép này khiến sinh vật di chuyển và tấn công chỉ bằng nửa tốc độ bình thường cho đến khi hiệu ứng kết thúc.',
   },
   WandOfTeleportation: {

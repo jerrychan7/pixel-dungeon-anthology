@@ -12,7 +12,7 @@ export default {
     edits: [
       [
         'Khi chạm vào Dreamweed, nó tiết ra một đám mây khí phát sáng gây nhầm lẫn.',
-        'Khi bị chạm vào, Cỏ Mơ tiết ra một đám mây khí lấp lánh gây bối rối.',
+        'Khi bị chạm vào, Cỏ Mơ tiết ra một đám mây khí lấp lánh gây choáng váng.',
       ],
     ],
     reason: '对照英文改正，未经母语者审校',
@@ -38,7 +38,16 @@ export default {
     edits: [['lá biến mất', 'Lá biến mất']],
     reason: '对照英文改正，未经母语者审校',
   },
-  'Fadeleaf.desc': ['shattered', 'plants.fadeleaf.desc'],
+  'Fadeleaf.desc': {
+    from: ['shattered', 'plants.fadeleaf.desc'],
+    edits: [
+      [
+        'Chạm vào một cây lá biến mất sẽ dịch chuyển bất kì sinh vật nào tới một nơi ngẫu nhiên trên tầng hiện tại.',
+        'Chạm vào một cây lá biến mất sẽ dịch chuyển bất kỳ sinh vật nào tới một nơi ngẫu nhiên trên tầng hiện tại.',
+      ],
+    ],
+    reason: '对照英文改正，未经母语者审校',
+  },
   'Firebloom.name': {
     from: ['shattered', 'plants.firebloom.name'],
     edits: [['hoa lửa', 'Hoa lửa']],

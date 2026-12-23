@@ -24,7 +24,7 @@ export default {
     leave: 'Đâu phải cứ muốn là rời được Pixel Dungeon.',
     somethingElse: 'Ở đây còn có thứ khác',
     lockedChest: 'Rương này bị khóa và bạn không có chìa khóa phù hợp',
-    lockedDoor: 'Bạn không có chìa khoá trùng khớp.',
+    lockedDoor: 'Bạn không có chìa khóa trùng khớp.',
     noticed: 'Bạn nhận ra có thứ gì đó.',
     search: 'tìm kiếm',
     newLevel:
@@ -42,12 +42,12 @@ export default {
     warriorPerk1: 'Chiến binh bắt đầu với 11 điểm Sức mạnh.',
     warriorPerk2:
       'Chiến binh bắt đầu với một thanh kiếm ngắn độc đáo. Thanh kiếm này sau đó có thể được "rèn lại" để nâng cấp một vũ khí cận chiến khác.',
-    warriorPerk3: 'Chiến binh kém thành thạo hơn với vũ khí tầm xa.',
+    warriorPerk3: 'Chiến binh kém thành thạo hơn với vũ khí ném.',
     warriorPerk4: 'Ăn bất kỳ món nào cũng hồi lại một ít máu.',
     warriorPerk5: 'Thuốc Sức mạnh được nhận diện ngay từ đầu.',
     mage: 'pháp sư',
     magePerk1:
-      'Pháp sư bắt đầu với một Đũa phép Tên lửa Ma thuật độc nhất. Sau này có thể "giải trừ phép" đũa này để nâng cấp một đũa phép khác.',
+      'Pháp sư bắt đầu với một Đũa phép Đạn Ma thuật độc nhất. Sau này có thể "giải trừ phép" đũa này để nâng cấp một đũa phép khác.',
     magePerk2: 'Pháp sư nạp lại đũa phép nhanh hơn.',
     magePerk3: 'Ăn bất kỳ món nào cũng hồi 1 lượt dùng cho mọi đũa phép trong túi đồ.',
     magePerk4: 'Pháp sư có thể dùng đũa phép làm vũ khí cận chiến.',

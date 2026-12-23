@@ -33,11 +33,11 @@ export default {
     resurrecting: 'Đang hồi sinh...',
     returning: 'Đang quay lại...',
     falling: 'Đang rơi...',
-    fileNotFound: 'Không tìm thấy tập tin. Với một số lý do...',
+    fileNotFound: 'Không tìm thấy tập tin. Vì lý do nào đó.',
     error: 'Đã có lỗi xảy ra...',
   },
   RankingsScene: {
-    title: 'Bảng Xếp Hạng Cao Nhất',
+    title: 'Bảng xếp hạng',
     noGames: 'Không có lần chơi nào.',
     total: 'Số lần chơi: ',
     noInfo: 'Không có thông tin thêm',
@@ -48,7 +48,7 @@ export default {
     challenges: 'Thử thách',
     unlock: 'Để mở khóa lớp nhân vật này, hãy hạ con trùm thứ 3 bằng bất kỳ lớp nào khác',
     load: 'Tải Trò Chơi',
-    newGame: 'Màn chơi mới',
+    newGame: 'Trò chơi mới',
     erase: 'Xóa trò chơi hiện tại',
     depthLevel: 'Tầng: {depth}, cấp: {level}',
     really: 'Bạn có thực sự muốn bắt đầu một trò chơi mới không?',
@@ -57,7 +57,7 @@ export default {
     no: 'Không, quay về menu chính',
     winTheGame: 'Để mở khóa "Thử thách", hãy thắng trò chơi với bất kỳ lớp nhân vật nào.',
     damagedSave:
-      'Không đọc được màn đã lưu của lớp này. Một bản sao sẽ được giữ lại khi bạn bắt đầu màn mới.',
+      'Không đọc được trò chơi đã lưu của lớp này. Một bản sao sẽ được giữ lại khi bạn bắt đầu trò chơi mới.',
   },
   SurfaceScene: {
     pet: 'Thú cưng',

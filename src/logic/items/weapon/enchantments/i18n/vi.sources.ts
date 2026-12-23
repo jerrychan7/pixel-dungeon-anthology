@@ -6,7 +6,11 @@ import type { en } from './en';
 export default {
   'Death.name': ['shattered', 'items.weapon.enchantments.grim.name'],
   'Fire.name': ['shattered', 'items.weapon.enchantments.blazing.name'],
-  'Horror.name': ['shattered', 'items.weapon.enchantments.eldritch.name'],
+  'Horror.name': {
+    from: ['shattered', 'items.weapon.enchantments.eldritch.name'],
+    edits: [['%s kì dị', '{item} kỳ dị']],
+    reason: '对照英文改正，未经母语者审校',
+  },
   'Instability.name': ['shattered', 'items.weapon.enchantments.unstable.name'],
   'Leech.name': ['shattered', 'items.weapon.enchantments.vampiric.name'],
   'Luck.name': ['shattered', 'items.weapon.enchantments.lucky.name'],

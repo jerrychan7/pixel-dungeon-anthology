@@ -19,8 +19,16 @@ export default {
   'Char.poisoned': ['shattered', 'actors.buffs.poison.name'],
   'Char.amok': ['shattered', 'actors.buffs.amok.name'],
   'Char.slowed': ['shattered', 'actors.buffs.slow.name'],
-  'Char.mind': ['remixed', 'Char_StaMind'],
-  'Char.vision': ['remixed', 'Char_StaVision'],
+  'Char.mind': {
+    from: ['remixed', 'Char_StaMind'],
+    edits: [['tâm trí', 'tâm']],
+    reason: '对照英文改正，未经母语者审校',
+  },
+  'Char.vision': {
+    from: ['remixed', 'Char_StaVision'],
+    edits: [['tầm nhìn', 'nhãn']],
+    reason: '对照英文改正，未经母语者审校',
+  },
   'Char.paralysed': ['shattered', 'actors.buffs.paralysis.name'],
   'Char.frightened': ['remixed', 'Char_StaFrightened'],
   'Char.rooted': ['shattered', 'actors.buffs.roots.name'],

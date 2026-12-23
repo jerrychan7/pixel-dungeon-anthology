@@ -35,7 +35,16 @@ export default {
     reason: '对照英文改正，未经母语者审校',
   },
   'ScrollOfChallenge.roar': ['remixed', 'ScrollOfChallenge_Info1'],
-  'ScrollOfChallenge.info': ['remixed', 'ScrollOfChallenge_Info'],
+  'ScrollOfChallenge.info': {
+    from: ['remixed', 'ScrollOfChallenge_Info'],
+    edits: [
+      [
+        'Khi đọc to, cuộn sách này sẽ giải phóng một tiếng gầm thách thức đánh thức tất cả quái vật và cảnh báo chúng về vị trí của người đọc.',
+        'Khi đọc to, cuộn giấy này sẽ giải phóng một tiếng gầm thách thức đánh thức tất cả quái vật và cảnh báo chúng về vị trí của người đọc.',
+      ],
+    ],
+    reason: '对照英文改正，未经母语者审校',
+  },
   'ScrollOfEnchantment.glows': { own: '自译，未经母语者审校' },
   'ScrollOfEnchantment.name': { own: '自译，未经母语者审校' },
   'ScrollOfEnchantment.title': { own: '自译，未经母语者审校' },
@@ -78,7 +87,16 @@ export default {
     edits: [['cuộn giấy ảo ảnh', 'cuộn giấy Ảnh phản chiếu']],
     reason: '对照英文改正，未经母语者审校',
   },
-  'ScrollOfMirrorImage.info': ['remixed', 'ScrollOfMirrorImage_Info'],
+  'ScrollOfMirrorImage.info': {
+    from: ['remixed', 'ScrollOfMirrorImage_Info'],
+    edits: [
+      [
+        'Lời chú trên cuộn này sẽ tạo ra những bản sao ảo của người đọc, chúng sẽ đuổi theo kẻ thù.',
+        'Lời chú trên cuộn này sẽ tạo ra những bản sao ảo của người đọc, chúng sẽ đuổi theo kẻ địch.',
+      ],
+    ],
+    reason: '对照英文改正，未经母语者审校',
+  },
   'ScrollOfPsionicBlast.name': { own: '自译，未经母语者审校' },
   'ScrollOfPsionicBlast.info': {
     from: ['remixed', 'ScrollOfPsionicBlast_Info'],
@@ -159,7 +177,16 @@ export default {
   'ScrollOfTerror.flash': ['shattered', 'items.scrolls.scrollofterror.none'],
   'ScrollOfTerror.one': ['shattered', 'items.scrolls.scrollofterror.one'],
   'ScrollOfTerror.many': ['shattered', 'items.scrolls.scrollofterror.many'],
-  'ScrollOfTerror.info': ['remixed', 'ScrollOfTerror_Info'],
+  'ScrollOfTerror.info': {
+    from: ['remixed', 'ScrollOfTerror_Info'],
+    edits: [
+      [
+        'Một nhát chớp ánh sáng đỏ sẽ bao phủ tất cả sinh vật trong tầm nhìn của bạn với nỗi sợ hãi, khiến chúng quay lưng chạy trốn. Tấn công một kẻ thù đang bỏ chạy sẽ xóa bỏ hiệu ứng này.',
+        'Một nhát chớp ánh sáng đỏ sẽ bao phủ tất cả sinh vật trong tầm nhìn của bạn với nỗi sợ hãi, khiến chúng quay lưng chạy trốn. Tấn công một kẻ địch đang bỏ chạy sẽ xóa bỏ hiệu ứng này.',
+      ],
+    ],
+    reason: '对照英文改正，未经母语者审校',
+  },
   'ScrollOfUpgrade.looksBetter': {
     from: ['remixed', 'Blacksmith_LooksBetter'],
     edits: [['%s của bạn trông tốt hơn bây giờ', '{item} của bạn giờ trông khá hơn hẳn']],

@@ -50,8 +50,13 @@ export default {
   'MeleeWeapon.enchanted': ['remixed', 'MeleeWeapon_Info5'],
   'MeleeWeapon.encumbered': {
     from: ['remixed', 'MissileWeapon_Info2'],
-    edits: [],
-    reason: '首尾空白照英文',
+    edits: [
+      [
+        'Vì thể lực không đủ, độ chính xác và tốc độ tấn công của bạn với %1$s này bị giảm.',
+        '\n\nVì sức mạnh không đủ, độ chính xác và tốc độ tấn công của bạn với {name} này bị giảm.',
+      ],
+    ],
+    reason: '对照英文改正，未经母语者审校',
   },
   'MeleeWeapon.strong': {
     from: ['remixed', 'MeleeWeapon_Info6b'],

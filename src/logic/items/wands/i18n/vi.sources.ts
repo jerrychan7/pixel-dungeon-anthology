@@ -118,7 +118,7 @@ export default {
   },
   'WandOfFirebolt.name': {
     from: ['remixed', 'WandOfFirebolt_Name'],
-    edits: [['Gậy Bắn Lửa', 'Đũa phép Hỏa tiễn']],
+    edits: [['Gậy Bắn Lửa', 'Đũa phép Tia lửa']],
     reason: '对照英文改正，未经母语者审校',
   },
   'WandOfFirebolt.killed': { own: '自译，未经母语者审校' },
@@ -157,14 +157,14 @@ export default {
     edits: [
       [
         'bạn đã phá vỡ phép thuật của Gậy Phép Thuật Ten Lửa và dùng bản chất của nó để nâng cấp %s của bạn',
-        'bạn đã giải trừ phép của Đũa phép Tên lửa Ma thuật và dùng tinh chất của nó để nâng cấp {item}',
+        'bạn đã giải trừ phép của Đũa phép Đạn Ma thuật và dùng tinh chất của nó để nâng cấp {item}',
       ],
     ],
     reason: '对照英文改正，未经母语者审校',
   },
   'WandOfMagicMissile.name': {
     from: ['shattered', 'items.wands.wandofmagicmissile.name'],
-    edits: [['đũa phép đạn phép thuật', 'Đũa phép Tên lửa Ma thuật']],
+    edits: [['đũa phép đạn phép thuật', 'Đũa phép Đạn Ma thuật']],
     reason: '对照英文改正，未经母语者审校',
   },
   'WandOfMagicMissile.killed': { own: '自译，未经母语者审校' },
@@ -209,7 +209,11 @@ export default {
     edits: [['Gậy Làm Chậm', 'Đũa phép Làm chậm']],
     reason: '对照英文改正，未经母语者审校',
   },
-  'WandOfSlowness.nothing': ['remixed', 'WandOfSlowness_Info1'],
+  'WandOfSlowness.nothing': {
+    from: ['remixed', 'WandOfSlowness_Info1'],
+    edits: [['Không có gì xảy ra.', 'không có gì xảy ra']],
+    reason: '对照英文改正，未经母语者审校',
+  },
   'WandOfSlowness.info': {
     from: ['remixed', 'WandOfSlowness_Info'],
     edits: [

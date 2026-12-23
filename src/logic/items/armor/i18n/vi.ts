@@ -11,13 +11,13 @@ export default {
     broken: '{item} hỏng :{str}',
     incompatible: 'Sự tương tác giữa các loại phép khác nhau đã xóa mất khắc ấn trên áo giáp này!',
     enchanted: 'Nó đã được phù phép.',
-    absorb: '\n\n{name} này hấp thụ tối đa {absorb} điểm sát thương mỗi đòn. ',
+    absorb: '\n\nBộ giáp này ({name}) hấp thụ tối đa {absorb} điểm sát thương mỗi đòn. ',
     encumberedWorn:
       '\n\nDo không đủ sức mạnh, tốc độ di chuyển và khả năng phòng thủ của bạn bị giảm. ',
     encumberedUnworn:
       '\n\nDo không đủ sức mạnh, mặc bộ giáp này sẽ làm giảm tốc độ di chuyển và khả năng phòng thủ của bạn. ',
     typical:
-      '\n\n{name} loại thường hấp thụ tối đa {absorb} điểm sát thương mỗi đòn và cần {str} điểm sức mạnh. ',
+      '\n\nThông thường, {name} hấp thụ tối đa {absorb} điểm sát thương mỗi đòn và cần {str} điểm sức mạnh. ',
     tooHeavy: 'Có lẽ bộ giáp này quá nặng đối với bạn. ',
     wearing: '\n\nBạn đang mặc {name}.',
     wearingCursed: '\n\nBạn đang mặc {name}, và vì nó bị nguyền nên bạn không thể cởi ra.',
@@ -36,16 +36,16 @@ export default {
     noEnemies: 'Không có kẻ địch trong tầm nhìn',
     notHuntress: 'Chỉ nữ thợ săn mới dùng được bộ giáp này!',
     name: 'áo choàng nữ thợ săn',
-    info: 'Mặc áo choàng này, nữ thợ săn có thể tạo ra một loạt lưỡi dao linh hồn xòe hình quạt. Mỗi lưỡi dao nhắm vào một kẻ địch trong tầm nhìn, gây sát thương tùy theo vũ khí cận chiến đang trang bị.',
+    info: 'Mặc áo choàng này, nữ thợ săn có thể tạo ra một loạt dao ma xòe hình quạt. Mỗi con dao nhắm vào một kẻ địch trong tầm nhìn, gây sát thương tùy theo vũ khí cận chiến đang trang bị.',
   },
   LeatherArmor: {
     name: 'áo giáp da',
-    info: 'Áo giáp được làm từ da quái vật phơi khô. Không nhẹ như áo giáp vải nhưng cung cấp sự bảo vệ tốt hơn.',
+    info: 'Áo giáp được làm từ da quái vật đã thuộc. Không nhẹ như áo giáp vải nhưng cung cấp sự bảo vệ tốt hơn.',
   },
   MageArmor: {
     notMage: 'Chỉ pháp sư mới dùng được bộ giáp này!',
     name: 'áo choàng pháp sư',
-    info: 'Mặc chiếc áo choàng lộng lẫy này, pháp sư có thể niệm phép đất nung chảy: mọi kẻ địch trong tầm nhìn sẽ bốc cháy và đồng thời không thể di chuyển.',
+    info: 'Mặc chiếc áo choàng lộng lẫy này, pháp sư có thể niệm phép đất nóng chảy: mọi kẻ địch trong tầm nhìn sẽ bốc cháy và đồng thời không thể di chuyển.',
   },
   MailArmor: {
     name: 'áo giáp xích',
@@ -70,6 +70,6 @@ export default {
     notWarrior: 'Chỉ chiến binh mới dùng được giáp này!',
     name: 'bộ giáp chiến binh',
     prompt: 'Chọn vị trí để nhảy đến',
-    info: 'Tuy trông nặng nề, bộ giáp này cho phép chiến binh thực hiện cú nhảy anh hùng đến vị trí đã chọn, giáng xuống làm choáng mọi kẻ địch xung quanh.',
+    info: 'Tuy trông nặng nề, bộ giáp này cho phép chiến binh thực hiện cú nhảy anh dũng đến vị trí đã chọn, giáng xuống làm choáng mọi kẻ địch xung quanh.',
   },
 } satisfies Translation<typeof en, 'vi'>;

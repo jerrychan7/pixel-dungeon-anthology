@@ -26,7 +26,11 @@ export default {
   'Hero.leave': { own: '自译，未经母语者审校' },
   'Hero.somethingElse': { own: '自译，未经母语者审校' },
   'Hero.lockedChest': { own: '自译，未经母语者审校' },
-  'Hero.lockedDoor': ['shattered', 'actors.hero.hero.locked_door'],
+  'Hero.lockedDoor': {
+    from: ['shattered', 'actors.hero.hero.locked_door'],
+    edits: [['Bạn không có chìa khoá trùng khớp.', 'Bạn không có chìa khóa trùng khớp.']],
+    reason: '对照英文改正，未经母语者审校',
+  },
   'Hero.noticed': ['shattered', 'actors.hero.hero.noticed_smth'],
   'Hero.search': ['shattered', 'actors.hero.hero.search'],
   'Hero.newLevel': ['remixed', 'Hero_NewLevel'],
@@ -37,7 +41,16 @@ export default {
   'HeroClass.warrior': ['shattered', 'actors.hero.heroclass.warrior'],
   'HeroClass.warriorPerk1': { own: '自译，未经母语者审校' },
   'HeroClass.warriorPerk2': ['remixed', 'HeroClass_WarPerks_1'],
-  'HeroClass.warriorPerk3': ['remixed', 'HeroClass_WarPerks_2'],
+  'HeroClass.warriorPerk3': {
+    from: ['remixed', 'HeroClass_WarPerks_2'],
+    edits: [
+      [
+        'Chiến binh kém thành thạo hơn với vũ khí tầm xa.',
+        'Chiến binh kém thành thạo hơn với vũ khí ném.',
+      ],
+    ],
+    reason: '对照英文改正，未经母语者审校',
+  },
   'HeroClass.warriorPerk4': { own: '自译，未经母语者审校' },
   'HeroClass.warriorPerk5': { own: '自译，未经母语者审校' },
   'HeroClass.mage': ['shattered', 'actors.hero.heroclass.mage'],
@@ -46,7 +59,7 @@ export default {
     edits: [
       [
         'Pháp sư bắt đầu với Đũa Phép Tên Lửa độc đáo. Đũa này sau đó có thể được "phân giải" để nâng cấp đũa khác.',
-        'Pháp sư bắt đầu với một Đũa phép Tên lửa Ma thuật độc nhất. Sau này có thể "giải trừ phép" đũa này để nâng cấp một đũa phép khác.',
+        'Pháp sư bắt đầu với một Đũa phép Đạn Ma thuật độc nhất. Sau này có thể "giải trừ phép" đũa này để nâng cấp một đũa phép khác.',
       ],
     ],
     reason: '对照英文改正，未经母语者审校',

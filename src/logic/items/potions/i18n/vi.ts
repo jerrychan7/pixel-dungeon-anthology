@@ -11,7 +11,7 @@ export default {
     yes: 'Có, tôi biết mình đang làm gì',
     no: 'Không, tôi đổi ý rồi',
     sureDrink:
-      'Bạn có chắc bạn muốn uống nó không? Trong đa số trường hợp bạn nên ném các lọ thuốc như thế này vào kẻ thù.',
+      'Bạn có chắc bạn muốn uống nó không? Trong đa số trường hợp bạn nên ném các lọ thuốc như thế này vào kẻ địch.',
     sureThrow: 'Bạn có chắc bạn muốn ném nó không? Trong đa số trường hợp việc uống nó là hợp lý.',
     shatter: 'Lọ vỡ tan, chất lỏng màu {color} văng ra vô hại',
     unknownName: 'thuốc màu {color}',
@@ -60,7 +60,7 @@ export default {
     desc: 'Bình này chứa một hợp chất không ổn định và sẽ bốc cháy dữ dội khi tiếp xúc với không khí bên ngoài.',
   },
   PotionOfMight: {
-    name: 'thuốc sức lực',
+    name: 'thuốc cường lực',
     apply: 'Sức mạnh mới tràn qua cơ thể bạn.',
     desc: 'Chất lỏng mạnh mẽ này chảy khắp cơ bắp, tăng vĩnh viễn sức mạnh của bạn thêm một điểm và máu thêm năm điểm.',
     status: '+1 sức mạnh, +5 máu',
@@ -74,12 +74,12 @@ export default {
   },
   PotionOfParalyticGas: {
     name: 'thuốc khí gây tê liệt',
-    desc: 'Khi tiếp xúc với không khí bên ngoài, chất lỏng trong bình này sẽ hóa thành một đám khói màu vàng gây tê. Bất cứ ai hít phải đám khí sẽ bị tê liệt ngay lập tức, không thể di chuyển trong một khoảng thời gian sau khi đám mây tan đi. Vật này có thể được ném vào kẻ thù ở xa để bắt chúng ở trong hiệu ứng của khí.',
+    desc: 'Khi tiếp xúc với không khí bên ngoài, chất lỏng trong bình này sẽ hóa thành một đám khói màu vàng gây tê. Bất cứ ai hít phải đám khí sẽ bị tê liệt ngay lập tức, không thể di chuyển trong một khoảng thời gian sau khi đám mây tan đi. Vật này có thể được ném vào kẻ địch ở xa để bắt chúng ở trong hiệu ứng của khí.',
   },
   PotionOfPurity: {
     name: 'thuốc thanh tẩy',
     desc: 'Chất này sẽ nhanh chóng trung hòa tất cả các loại khí độc hại trong khu vực ảnh hưởng. Uống nó sẽ cho bạn một sự miễn dịch tạm thời đối với các loại khí đó.',
-    freshness: 'Bạn cảm nhận được sự trong lành kì lạ trong không khí.',
+    freshness: 'Bạn cảm nhận được sự trong lành kỳ lạ trong không khí.',
     noSmell: 'Bạn đã ngừng cảm nhận được mùi hương nào cả!',
   },
   PotionOfStrength: {

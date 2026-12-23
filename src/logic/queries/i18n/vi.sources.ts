@@ -14,13 +14,26 @@ export default {
     reason: '对照英文改正，未经母语者审校',
   },
   'describeCell.chest': ['shattered', 'items.heap.chest'],
-  'describeCell.lockedChest': ['shattered', 'items.heap.locked_chest'],
+  'describeCell.lockedChest': {
+    from: ['shattered', 'items.heap.locked_chest'],
+    edits: [['Rương bị khoá', 'Rương bị khóa']],
+    reason: '对照英文改正，未经母语者审校',
+  },
   'describeCell.tomb': ['shattered', 'items.heap.tomb'],
   'describeCell.skeleton': ['shattered', 'items.heap.skeleton'],
   'describeCell.wontKnow': ['shattered', 'items.heap.chest_desc'],
   'describeCell.owner': ['shattered', 'items.heap.tomb_desc'],
   'describeCell.remains': ['shattered', 'items.heap.remains_desc'],
-  'describeCell.needKey': ['shattered', 'items.heap.locked_chest_desc'],
+  'describeCell.needKey': {
+    from: ['shattered', 'items.heap.locked_chest_desc'],
+    edits: [
+      [
+        'Bạn sẽ không biết cái gì ở trong cho đến khi bạn mở nó! Nhưng để mở nó bạn cần một chiếc chìa khoá vàng.',
+        'Bạn sẽ không biết cái gì ở trong cho đến khi bạn mở nó! Nhưng để mở nó bạn cần một chiếc chìa khóa vàng.',
+      ],
+    ],
+    reason: '对照英文改正，未经母语者审校',
+  },
   'describeCell.mobStatus': { own: '自译，未经母语者审校' },
   'heroSheet.title': ['shattered', 'windows.wndgameinprogress.title'],
 } satisfies TranslationSources<typeof en>;

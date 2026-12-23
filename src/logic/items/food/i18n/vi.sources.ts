@@ -22,7 +22,11 @@ export default {
   'MysteryMeat.notWell': ['shattered', 'items.food.mysterymeat.not_well'],
   'MysteryMeat.stuffed': ['shattered', 'items.food.mysterymeat.stuffed'],
   'MysteryMeat.info': ['shattered', 'items.food.mysterymeat.desc'],
-  'OverpricedRation.name': ['remixed', 'OverpricedRation_Name'],
+  'OverpricedRation.name': {
+    from: ['remixed', 'OverpricedRation_Name'],
+    edits: [['phần thực phẩm giá cao bất hợp lý', 'khẩu phần giá cắt cổ']],
+    reason: '对照英文改正，未经母语者审校',
+  },
   'OverpricedRation.eaten': ['shattered', 'items.food.pasty$fishleftover.eat_msg'],
   'OverpricedRation.info': ['shattered', 'items.food.smallration.desc'],
   'Pasty.name': ['shattered', 'items.food.pasty.name'],

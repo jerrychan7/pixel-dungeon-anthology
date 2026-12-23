@@ -20,7 +20,7 @@ export default {
   ScrollOfChallenge: {
     name: 'cuộn giấy Khiêu chiến',
     roar: 'Cuộn giấy phát ra tiếng gầm thách thức vang dội khắp hầm ngục!',
-    info: 'Khi đọc to, cuộn sách này sẽ giải phóng một tiếng gầm thách thức đánh thức tất cả quái vật và cảnh báo chúng về vị trí của người đọc.',
+    info: 'Khi đọc to, cuộn giấy này sẽ giải phóng một tiếng gầm thách thức đánh thức tất cả quái vật và cảnh báo chúng về vị trí của người đọc.',
   },
   ScrollOfEnchantment: {
     glows: '{item} của bạn phát sáng trong bóng tối',
@@ -48,7 +48,7 @@ export default {
   },
   ScrollOfMirrorImage: {
     name: 'cuộn giấy Ảnh phản chiếu',
-    info: 'Lời chú trên cuộn này sẽ tạo ra những bản sao ảo của người đọc, chúng sẽ đuổi theo kẻ thù.',
+    info: 'Lời chú trên cuộn này sẽ tạo ra những bản sao ảo của người đọc, chúng sẽ đuổi theo kẻ địch.',
   },
   ScrollOfPsionicBlast: {
     name: 'cuộn giấy Chấn động Tâm linh',
@@ -80,7 +80,7 @@ export default {
     flash: 'Cuộn giấy phát ra một ánh sáng đỏ chớp nhoáng rực rỡ.',
     one: 'Cuộn giấy phát ra một ánh sáng đỏ chớp nhoáng rực rỡ và {name} bỏ chạy!',
     many: 'Cuộn giấy phát ra một ánh sáng đỏ chớp nhoáng rực rỡ và những con quái vật bỏ chạy!',
-    info: 'Một nhát chớp ánh sáng đỏ sẽ bao phủ tất cả sinh vật trong tầm nhìn của bạn với nỗi sợ hãi, khiến chúng quay lưng chạy trốn. Tấn công một kẻ thù đang bỏ chạy sẽ xóa bỏ hiệu ứng này.',
+    info: 'Một nhát chớp ánh sáng đỏ sẽ bao phủ tất cả sinh vật trong tầm nhìn của bạn với nỗi sợ hãi, khiến chúng quay lưng chạy trốn. Tấn công một kẻ địch đang bỏ chạy sẽ xóa bỏ hiệu ứng này.',
   },
   ScrollOfUpgrade: {
     looksBetter: '{item} của bạn giờ trông khá hơn hẳn',

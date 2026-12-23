@@ -27,15 +27,15 @@ export default {
   },
   WndCatalogus: {
     title: 'Danh mục',
-    potions: 'thuốc',
-    scrolls: 'cuộn giấy',
+    potions: 'Thuốc',
+    scrolls: 'Cuộn giấy',
   },
   BadgesList: {
     title: 'Huy hiệu',
   },
   WndBag: {
     bags: 'Túi',
-    backpack: 'ba lô',
+    backpack: 'Ba lô',
     noWeapon: 'không có vũ khí',
     noArmor: 'không có giáp',
     noRing: 'không có nhẫn',
@@ -43,7 +43,7 @@ export default {
   WndBlacksmith: {
     name: 'Thợ rèn troll',
     prompt:
-      'Được, lời đã nói không thể lấy lại, đây là điều tôi có thể làm cho bạn: Tôi có thể luyện lại 2 vật phẩm và biến chúng thành 1 vật phẩm chất lượng tốt hơn.',
+      'Được, thỏa thuận là thỏa thuận, ta có thể làm thế này cho ngươi: ta rèn lại 2 vật phẩm thành 1 vật phẩm chất lượng tốt hơn.',
     select: 'Chọn vật phẩm để rèn lại',
     firstItem: 'vật phẩm thứ nhất',
     secondItem: 'vật phẩm thứ hai',
@@ -53,7 +53,7 @@ export default {
     title: 'Thử thách',
   },
   WndClass: {
-    mastery: 'Thành thạo',
+    mastery: 'Tinh thông',
   },
   WndError: {
     title: 'LỖI',
@@ -62,7 +62,7 @@ export default {
     menuLabel: 'Menu',
     settings: 'Cài đặt',
     challenges: 'Thử thách',
-    start: 'Bắt đầu màn chơi mới',
+    start: 'Bắt đầu trò chơi mới',
     rankings: 'Xếp hạng',
     mainMenu: 'Menu chính',
     return: 'Trở lại trò chơi',
@@ -97,7 +97,7 @@ export default {
     defaultZoom: 'Thu phóng mặc định',
     zoomIn: 'Phóng to',
     scaleUp: 'Phóng to giao diện',
-    immersive: 'Chế độ đắm chìm',
+    immersive: 'Chế độ toàn màn hình',
     brightness: 'Độ sáng',
     quickslot: 'Ô dùng nhanh thứ hai',
     music: 'Nhạc',

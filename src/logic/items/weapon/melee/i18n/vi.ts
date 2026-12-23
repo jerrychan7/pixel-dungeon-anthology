@@ -7,10 +7,10 @@ import type { Translation } from '@shared/i18n';
 export default {
   MeleeWeapon: {
     intro: {
-      plain: '{name} là vũ khí cận chiến bậc {tier}. ',
-      upgraded: '{name} là vũ khí cận chiến bậc {tier} đã nâng cấp. ',
-      degraded: '{name} là vũ khí cận chiến bậc {tier} đã xuống cấp. ',
-      broken: '{name} là vũ khí cận chiến bậc {tier} đã hỏng. ',
+      plain: 'Vũ khí này ({name}) thuộc loại cận chiến bậc {tier}. ',
+      upgraded: 'Vũ khí này ({name}) thuộc loại cận chiến bậc {tier} đã nâng cấp. ',
+      degraded: 'Vũ khí này ({name}) thuộc loại cận chiến bậc {tier} đã xuống cấp. ',
+      broken: 'Vũ khí này ({name}) thuộc loại cận chiến bậc {tier} đã hỏng. ',
     },
     damage: 'Sát thương trung bình là {damage} điểm mỗi lần đánh. ',
     typicalDamage:
@@ -30,7 +30,7 @@ export default {
     balancedAccuracy: 'Nó đã được cân chỉnh để chính xác hơn. ',
     enchanted: 'Nó đã được phù phép.',
     encumbered:
-      '\n\nVì thể lực không đủ, độ chính xác và tốc độ tấn công của bạn với {name} này bị giảm.',
+      '\n\nVì sức mạnh không đủ, độ chính xác và tốc độ tấn công của bạn với {name} này bị giảm.',
     strong: '\n\nDo sức mạnh dư thừa, sát thương tấn công của bạn với {name} này được tăng lên.',
     held: '\n\nBạn giữ {name} sẵn sàng.',
     heldCursed: '\n\nBạn cầm sẵn {name}, và vì nó bị nguyền, bạn không sao buông ra được.',

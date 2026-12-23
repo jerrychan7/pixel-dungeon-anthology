@@ -20,7 +20,16 @@ export default {
   'DriedRose.name': ['shattered', 'items.artifacts.driedrose.name'],
   'DriedRose.info': { own: '自译，未经母语者审校' },
   'DwarfToken.name': ['shattered', 'items.quest.dwarftoken.name'],
-  'DwarfToken.info': ['shattered', 'items.quest.dwarftoken.desc_old'],
+  'DwarfToken.info': {
+    from: ['shattered', 'items.quest.dwarftoken.desc_old'],
+    edits: [
+      [
+        'Nhiều người lùn và một số những tạo vật to lớn của họ mang theo những mảnh kim loại nhỏ bí ẩn này. Có lẽ chúng là đồ trang sức hoặc có lẽ là một dạng thẻ định danh. Người lùn thật là những kẻ kì lạ.',
+        'Nhiều người lùn và một số những tạo vật to lớn của họ mang theo những mảnh kim loại nhỏ bí ẩn này. Có lẽ chúng là đồ trang sức hoặc có lẽ là một dạng thẻ định danh. Người lùn thật là những kẻ kỳ lạ.',
+      ],
+    ],
+    reason: '对照英文改正，未经母语者审校',
+  },
   'PhantomFish.name': { own: '自译，未经母语者审校' },
   'PhantomFish.invisible': ['shattered', 'items.food.frozencarpaccio.invis'],
   'PhantomFish.info': { own: '自译，未经母语者审校' },

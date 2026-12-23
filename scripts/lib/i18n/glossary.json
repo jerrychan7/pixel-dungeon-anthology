@@ -848,7 +848,7 @@
         "es": ["llave"],
         "pt-BR": ["chave"],
         "hu": ["kulcs"],
-        "vi": ["chìa khóa", "chìa khoá"]
+        "vi": ["chìa khóa"]
       }
     },
     {
@@ -1477,7 +1477,7 @@
         "es": ["llave dorada"],
         "pt-BR": ["chave dourada"],
         "hu": ["aranykulcs"],
-        "vi": ["chìa khoá vàng"]
+        "vi": ["chìa khóa vàng"]
       },
       "from": {
         "fr": "自译"
@@ -1558,7 +1558,7 @@
         "es": ["llave de acero"],
         "pt-BR": ["chave de ferro"],
         "hu": ["vaskulcs"],
-        "vi": ["chìa khoá sắt"]
+        "vi": ["chìa khóa sắt"]
       },
       "from": {
         "fr": "自译"
@@ -1759,7 +1759,7 @@
         "es": ["ración de comida demasiado cara"],
         "pt-BR": ["ração acima do preço"],
         "hu": ["túlárazott ételadag"],
-        "vi": ["phần thực phẩm giá cao bất hợp lý"]
+        "vi": ["khẩu phần giá cắt cổ"]
       }
     },
     {
@@ -1957,7 +1957,7 @@
         "es": ["Poción de Poder"],
         "pt-BR": ["Poção de Poder"],
         "hu": ["hatalomital"],
-        "vi": ["thuốc sức lực"]
+        "vi": ["thuốc cường lực"]
       }
     },
     {
@@ -2735,7 +2735,7 @@
         "es": ["llave maestra"],
         "pt-BR": ["chave mestra"],
         "hu": ["csontvázkulcs"],
-        "vi": ["chìa khoá xương"]
+        "vi": ["chìa khóa xương"]
       },
       "from": {
         "fr": "自译",
@@ -2819,7 +2819,7 @@
         "ko": ["재전직의 서"],
         "ru": ["Том Переобучения"],
         "hu": ["Az átképzés kötete"],
-        "vi": ["Sách Chuyển hướng"]
+        "vi": ["Sách Tái tinh thông"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -2947,7 +2947,7 @@
         "es": ["Varita de Fuego"],
         "pt-BR": ["Varinha de Fogo"],
         "hu": ["lángcsóva pálcája"],
-        "vi": ["Đũa phép Hỏa tiễn"]
+        "vi": ["Đũa phép Tia lửa"]
       }
     },
     {
@@ -3009,7 +3009,7 @@
         "es": ["varita de proyectiles mágicos"],
         "pt-BR": ["varinha de míssil mágico"],
         "hu": ["varázslövedék pálcája"],
-        "vi": ["Đũa phép Tên lửa Ma thuật"]
+        "vi": ["Đũa phép Đạn Ma thuật"]
       }
     },
     {
@@ -4055,7 +4055,7 @@
         "es": ["locura"],
         "pt-BR": ["cólera"],
         "hu": ["ámok"],
-        "vi": ["điên cuồng"]
+        "vi": ["Điên cuồng"]
       },
       "sentences": false
     },
@@ -4073,7 +4073,7 @@
         "es": ["piel de roble"],
         "pt-BR": ["pele arbórea"],
         "hu": ["kéregbőr"],
-        "vi": ["da vỏ cây"]
+        "vi": ["Da vỏ cây"]
       },
       "sentences": false
     },
@@ -4091,7 +4091,7 @@
         "es": ["sangrando"],
         "pt-BR": ["sangrando"],
         "hu": ["vérzés"],
-        "vi": ["chảy máu"]
+        "vi": ["Chảy máu"]
       },
       "sentences": false
     },
@@ -4109,7 +4109,7 @@
         "es": ["cegado"],
         "pt-BR": ["cego"],
         "hu": ["elvakított"],
-        "vi": ["mù"]
+        "vi": ["Mù"]
       },
       "from": {
         "pt-BR": "自译"
@@ -4147,7 +4147,7 @@
         "es": ["ardiendo"],
         "pt-BR": ["queimando"],
         "hu": ["lángol"],
-        "vi": ["cháy"]
+        "vi": ["Cháy"]
       },
       "sentences": false
     },
@@ -4165,7 +4165,7 @@
         "es": ["cieno cáustico"],
         "pt-BR": ["muco cáustico"],
         "hu": ["maró váladék"],
-        "vi": ["chất nhầy ăn mòn"]
+        "vi": ["Chất nhầy ăn mòn"]
       },
       "sentences": false
     },
@@ -4183,7 +4183,7 @@
         "es": ["encantado"],
         "pt-BR": ["encantado"],
         "hu": ["elbájolt"],
-        "vi": ["mê hoặc"]
+        "vi": ["Mê hoặc"]
       },
       "sentences": false
     },
@@ -4198,7 +4198,7 @@
         "ru": ["комбо"],
         "de": ["Kombi"],
         "hu": ["kombó"],
-        "vi": ["chuỗi tấn công"]
+        "vi": ["Chuỗi tấn công"]
       },
       "sentences": false
     },
@@ -4216,7 +4216,7 @@
         "es": ["lisiado"],
         "pt-BR": ["aleijado"],
         "hu": ["lerokkant"],
-        "vi": ["què"]
+        "vi": ["Què"]
       },
       "sentences": false
     },
@@ -4234,7 +4234,7 @@
         "es": ["congelado"],
         "pt-BR": ["congelado"],
         "hu": ["megfagyva"],
-        "vi": ["đóng băng"]
+        "vi": ["Đóng băng"]
       },
       "sentences": false
     },
@@ -4252,7 +4252,7 @@
         "es": ["Furia"],
         "pt-BR": ["Furioso"],
         "hu": ["Harag"],
-        "vi": ["cuồng nộ"]
+        "vi": ["Cuồng nộ"]
       },
       "sentences": false
     },
@@ -4288,7 +4288,7 @@
         "es": ["iluminado"],
         "pt-BR": ["iluminado"],
         "hu": ["megvilágított"],
-        "vi": ["được chiếu sáng"]
+        "vi": ["Được chiếu sáng"]
       },
       "sentences": false
     },
@@ -4320,7 +4320,7 @@
         "de": ["unsichtbar"],
         "pt-BR": ["invisível"],
         "hu": ["láthatatlan"],
-        "vi": ["tàng hình"]
+        "vi": ["Tàng hình"]
       },
       "sentences": false
     },
@@ -4338,7 +4338,7 @@
         "es": ["levitando"],
         "pt-BR": ["levitando"],
         "hu": ["lebegés"],
-        "vi": ["lơ lửng"]
+        "vi": ["Lơ lửng"]
       },
       "sentences": false
     },
@@ -4356,7 +4356,7 @@
         "es": ["visión mental"],
         "pt-BR": ["visão mental"],
         "hu": ["belső látás"],
-        "vi": ["tâm nhãn"]
+        "vi": ["Tâm nhãn"]
       }
     },
     {
@@ -4373,7 +4373,7 @@
         "es": ["paralizado"],
         "pt-BR": ["paralisado"],
         "hu": ["bénult"],
-        "vi": ["tê liệt"]
+        "vi": ["Tê liệt"]
       },
       "sentences": false
     },
@@ -4391,7 +4391,7 @@
         "es": ["envenenado"],
         "pt-BR": ["envenenado"],
         "hu": ["mérgezett"],
-        "vi": ["trúng độc"]
+        "vi": ["Trúng độc"]
       },
       "sentences": false
     },
@@ -4409,7 +4409,7 @@
         "es": ["enraizado"],
         "pt-BR": ["enraizado"],
         "hu": ["meggyökerezett"],
-        "vi": ["bám rễ"]
+        "vi": ["Bám rễ"]
       },
       "sentences": false
     },
@@ -4427,7 +4427,7 @@
         "es": ["fundido con las sombras"],
         "pt-BR": ["fundido às sombras"],
         "hu": ["beárnyékolt"],
-        "vi": ["hoà vào bóng tối"]
+        "vi": ["Hòa vào bóng tối"]
       },
       "sentences": false
     },
@@ -4445,7 +4445,7 @@
         "es": ["ralentizado"],
         "pt-BR": ["lentidão"],
         "hu": ["lelassított"],
-        "vi": ["bị làm chậm"]
+        "vi": ["Bị làm chậm"]
       },
       "sentences": false
     },
@@ -4475,7 +4475,7 @@
         "ko": ["공포"],
         "ru": ["ужас"],
         "hu": ["rettegés"],
-        "vi": ["khiếp sợ"]
+        "vi": ["Khiếp sợ"]
       },
       "from": {
         "ko": "自译",
@@ -4497,7 +4497,7 @@
         "es": ["vértigo"],
         "pt-BR": ["vertigem"],
         "hu": ["szédülés"],
-        "vi": ["chóng mặt"]
+        "vi": ["Chóng mặt"]
       },
       "sentences": false
     },
@@ -4515,7 +4515,7 @@
         "es": ["debilitado"],
         "pt-BR": ["enfraquecido"],
         "hu": ["legyengítve"],
-        "vi": ["suy yếu"]
+        "vi": ["Suy yếu"]
       },
       "sentences": false
     },
@@ -4565,7 +4565,7 @@
         "es": ["Trampa de alarma"],
         "pt-BR": ["Armadilha de alarme"],
         "hu": ["riasztócsapda"],
-        "vi": ["bẫy báo động"]
+        "vi": ["Bẫy báo động"]
       },
       "from": {
         "ja": "自译",
@@ -4913,7 +4913,7 @@
         "es": ["trampa atrapadora"],
         "pt-BR": ["armadilha agarradora"],
         "hu": ["szorító csapda"],
-        "vi": ["bẫy bám"]
+        "vi": ["Bẫy bám"]
       }
     },
     {
@@ -4964,7 +4964,7 @@
         "es": ["trampa eléctrica"],
         "pt-BR": ["Armadilha de raios"],
         "hu": ["villámcsapda"],
-        "vi": ["bẫy sét"]
+        "vi": ["Bẫy sét"]
       }
     },
     {
@@ -5100,7 +5100,7 @@
         "es": ["Trampa de dardo envenenado"],
         "pt-BR": ["Armadilha de dardo venenoso"],
         "hu": ["mérgezettdárda-csapda"],
-        "vi": ["bẫy phi tiêu độc"]
+        "vi": ["Bẫy phi tiêu độc"]
       },
       "from": {
         "ja": "自译",
@@ -5159,7 +5159,7 @@
         "es": ["Trampa de invocación"],
         "pt-BR": ["Armadilha de invocação"],
         "hu": ["idézőcsapda"],
-        "vi": ["bẫy triệu hồi"]
+        "vi": ["Bẫy triệu hồi"]
       },
       "from": {
         "ru": "自译",
@@ -5198,7 +5198,7 @@
         "es": ["Trampa de gas tóxico"],
         "pt-BR": ["Armadilha de gás tóxico"],
         "hu": ["mérgezőgázcsapda"],
-        "vi": ["bẫy khí độc"]
+        "vi": ["Bẫy khí độc"]
       },
       "from": {
         "ru": "自译",

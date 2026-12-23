@@ -89,13 +89,22 @@ export default {
     edits: [
       [
         'Một thợ săn trong chiếc áo choàng này có thể tạo ra một quạt các lưỡi kiếm linh hồn. Mỗi lưỡi kiếm sẽ nhắm vào một kẻ thù duy nhất trong tầm nhìn của thợ săn, gây sát thương tùy thuộc vào vũ khí cận chiến hiện tại của cô ấy.',
-        'Mặc áo choàng này, nữ thợ săn có thể tạo ra một loạt lưỡi dao linh hồn xòe hình quạt. Mỗi lưỡi dao nhắm vào một kẻ địch trong tầm nhìn, gây sát thương tùy theo vũ khí cận chiến đang trang bị.',
+        'Mặc áo choàng này, nữ thợ săn có thể tạo ra một loạt dao ma xòe hình quạt. Mỗi con dao nhắm vào một kẻ địch trong tầm nhìn, gây sát thương tùy theo vũ khí cận chiến đang trang bị.',
       ],
     ],
     reason: '对照英文改正，未经母语者审校',
   },
   'LeatherArmor.name': ['shattered', 'items.armor.leatherarmor.name'],
-  'LeatherArmor.info': ['shattered', 'items.armor.leatherarmor.desc'],
+  'LeatherArmor.info': {
+    from: ['shattered', 'items.armor.leatherarmor.desc'],
+    edits: [
+      [
+        'Áo giáp được làm từ da quái vật phơi khô. Không nhẹ như áo giáp vải nhưng cung cấp sự bảo vệ tốt hơn.',
+        'Áo giáp được làm từ da quái vật đã thuộc. Không nhẹ như áo giáp vải nhưng cung cấp sự bảo vệ tốt hơn.',
+      ],
+    ],
+    reason: '对照英文改正，未经母语者审校',
+  },
   'MageArmor.notMage': {
     from: ['remixed', 'MageArmor_NotMage'],
     edits: [

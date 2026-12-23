@@ -6,16 +6,16 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   GoldenKey: {
-    name: 'chìa khoá vàng',
+    name: 'chìa khóa vàng',
     info: 'Những khía trên chiếc chìa khóa vàng này rất nhỏ và tinh xảo. Có lẽ nó có thể mở ổ khóa của một chiếc rương nào đó?',
   },
   IronKey: {
     fromDepth: 'chìa khóa sắt ở tầng {depth}',
-    name: 'chìa khoá sắt',
+    name: 'chìa khóa sắt',
     info: 'Các vết khía trên chiếc chìa khóa sắt cổ này đã bị mòn nhiều; dây móc da của nó đã mòn theo thời gian. Liệu nó sẽ mở cánh cửa nào?',
   },
   SkeletonKey: {
-    name: 'chìa khoá xương',
-    info: 'Cái chìa khóa này trông rất nghiêm trọng: đầu nó được đúc hình cái sọ. Có lẽ nó có thể mở được cánh cửa quan trọng nào đó.',
+    name: 'chìa khóa xương',
+    info: 'Cái chìa khóa này trông rất quan trọng: đầu nó được đúc hình cái sọ. Có lẽ nó có thể mở được cánh cửa quan trọng nào đó.',
   },
 } satisfies Translation<typeof en, 'vi'>;

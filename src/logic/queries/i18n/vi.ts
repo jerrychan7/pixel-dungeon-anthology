@@ -12,7 +12,7 @@ export default {
     nothing: 'Không có gì ở đây.',
     sale: 'BÁN: {item} - {price} vàng',
     chest: 'Rương',
-    lockedChest: 'Rương bị khoá',
+    lockedChest: 'Rương bị khóa',
     tomb: 'Mộ',
     skeleton: 'Hài cốt',
     wontKnow: 'Bạn sẽ không biết cái gì ở trong cho đến khi bạn mở nó!',
@@ -21,7 +21,7 @@ export default {
     remains:
       'Đây là tất cả những gì còn lại từ một trong những người tiền nhiệm của bạn. Có lẽ nó đáng để kiểm tra xem có bất kỳ vật có giá trị nào không.',
     needKey:
-      'Bạn sẽ không biết cái gì ở trong cho đến khi bạn mở nó! Nhưng để mở nó bạn cần một chiếc chìa khoá vàng.',
+      'Bạn sẽ không biết cái gì ở trong cho đến khi bạn mở nó! Nhưng để mở nó bạn cần một chiếc chìa khóa vàng.',
     mobStatus: '{status}.',
   },
   heroSheet: {

@@ -8,7 +8,16 @@ export default {
   'Potion.beneficialTitle': ['shattered', 'items.potions.potion.beneficial'],
   'Potion.yes': ['shattered', 'items.potions.potion.yes'],
   'Potion.no': ['shattered', 'items.potions.potion.no'],
-  'Potion.sureDrink': ['shattered', 'items.potions.potion.sure_drink'],
+  'Potion.sureDrink': {
+    from: ['shattered', 'items.potions.potion.sure_drink'],
+    edits: [
+      [
+        'Bạn có chắc bạn muốn uống nó không? Trong đa số trường hợp bạn nên ném các lọ thuốc như thế này vào kẻ thù.',
+        'Bạn có chắc bạn muốn uống nó không? Trong đa số trường hợp bạn nên ném các lọ thuốc như thế này vào kẻ địch.',
+      ],
+    ],
+    reason: '对照英文改正，未经母语者审校',
+  },
   'Potion.sureThrow': ['shattered', 'items.potions.potion.sure_throw'],
   'Potion.shatter': {
     from: ['remixed', 'Potion_Shatter'],
@@ -72,7 +81,7 @@ export default {
   'PotionOfLiquidFlame.desc': ['shattered', 'items.potions.potionofliquidflame.desc'],
   'PotionOfMight.name': {
     from: ['remixed', 'PotionOfMight_Name'],
-    edits: [['Bình Thuốc Mạnh Mẽ', 'thuốc sức lực']],
+    edits: [['Bình Thuốc Mạnh Mẽ', 'thuốc cường lực']],
     reason: '对照英文改正，未经母语者审校',
   },
   'PotionOfMight.apply': ['remixed', 'PotionOfMight_Apply'],
@@ -87,10 +96,28 @@ export default {
   'PotionOfMindVision.others': ['shattered', 'items.potions.potionofmindvision.see_mobs'],
   'PotionOfMindVision.alone': ['shattered', 'items.potions.potionofmindvision.see_none'],
   'PotionOfParalyticGas.name': ['shattered', 'items.potions.potionofparalyticgas.name'],
-  'PotionOfParalyticGas.desc': ['shattered', 'items.potions.potionofparalyticgas.desc'],
+  'PotionOfParalyticGas.desc': {
+    from: ['shattered', 'items.potions.potionofparalyticgas.desc'],
+    edits: [
+      [
+        'Khi tiếp xúc với không khí bên ngoài, chất lỏng trong bình này sẽ hóa thành một đám khói màu vàng gây tê. Bất cứ ai hít phải đám khí sẽ bị tê liệt ngay lập tức, không thể di chuyển trong một khoảng thời gian sau khi đám mây tan đi. Vật này có thể được ném vào kẻ thù ở xa để bắt chúng ở trong hiệu ứng của khí.',
+        'Khi tiếp xúc với không khí bên ngoài, chất lỏng trong bình này sẽ hóa thành một đám khói màu vàng gây tê. Bất cứ ai hít phải đám khí sẽ bị tê liệt ngay lập tức, không thể di chuyển trong một khoảng thời gian sau khi đám mây tan đi. Vật này có thể được ném vào kẻ địch ở xa để bắt chúng ở trong hiệu ứng của khí.',
+      ],
+    ],
+    reason: '对照英文改正，未经母语者审校',
+  },
   'PotionOfPurity.name': { own: '自译，未经母语者审校' },
   'PotionOfPurity.desc': ['remixed', 'PotionOfPurity_Info'],
-  'PotionOfPurity.freshness': ['shattered', 'items.potions.potionofpurity.freshness'],
+  'PotionOfPurity.freshness': {
+    from: ['shattered', 'items.potions.potionofpurity.freshness'],
+    edits: [
+      [
+        'Bạn cảm nhận được sự trong lành kì lạ trong không khí.',
+        'Bạn cảm nhận được sự trong lành kỳ lạ trong không khí.',
+      ],
+    ],
+    reason: '对照英文改正，未经母语者审校',
+  },
   'PotionOfPurity.noSmell': ['remixed', 'PotionOfPurity_NoSmell'],
   'PotionOfStrength.name': ['shattered', 'items.potions.potionofstrength.name'],
   'PotionOfStrength.desc': ['shattered', 'items.potions.potionofstrength.desc'],

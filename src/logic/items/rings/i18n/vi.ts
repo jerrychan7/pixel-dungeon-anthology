@@ -15,9 +15,8 @@ export default {
     unknownName: 'nhẫn {gem}',
     unknownInfo:
       'Chiếc vòng kim loại này gắn một viên {gem} lớn lấp lánh trong bóng tối. Ai biết đeo vào sẽ có tác dụng gì?',
-    onFinger: '{desc}\n\n{name} đang ở trên ngón tay bạn.',
-    onFingerCursed:
-      '{desc}\n\n{name} đang ở trên ngón tay bạn, và vì nó bị nguyền nên bạn không thể tháo ra.',
+    onFinger: '{desc}\n\nBạn đang đeo {name}.',
+    onFingerCursed: '{desc}\n\nBạn đang đeo {name}, và vì nó bị nguyền nên bạn không thể tháo ra.',
     lurking: '{desc}\n\nBạn có thể cảm thấy một phép thuật độc ác ẩn mình bên trong {name}.',
     gems: {
       diamond: 'kim cương',
@@ -36,7 +35,7 @@ export default {
   },
   RingOfAccuracy: {
     name: 'Nhẫn Chính xác',
-    info: 'Chiếc nhẫn này tăng khả năng trúng đòn của bạn.',
+    info: 'Chiếc nhẫn này tăng khả năng đánh trúng kẻ địch của bạn.',
   },
   RingOfDetection: {
     name: 'Nhẫn Phát hiện',
@@ -48,11 +47,11 @@ export default {
   },
   RingOfEvasion: {
     name: 'Nhẫn Né tránh',
-    info: 'Nhẫn này tăng cơ hội né tránh tấn công của kẻ thù.',
+    info: 'Nhẫn này tăng cơ hội né tránh tấn công của kẻ địch.',
   },
   RingOfHaggler: {
     name: 'Nhẫn Thương gia',
-    info: 'Thực ra chiếc nhẫn này không cung cấp bất kỳ hiệu ứng ma thuật nào, nhưng nó cho thấy người đeo là thành viên của Hội Đạo Chích. Thông thường họ sẵn sàng giảm giá để đổi lấy sự miễn trừ tạm thời. Nâng cấp nhẫn này sẽ không mang lại thêm bất kỳ lợi ích nào.',
+    info: 'Thực ra chiếc nhẫn này không cung cấp bất kỳ hiệu ứng ma thuật nào, nhưng nó cho các chủ cửa hàng và người bán thấy rằng người đeo là thành viên của Hội Đạo Chích. Thông thường họ sẵn sàng giảm giá để đổi lấy sự miễn trừ tạm thời. Nâng cấp nhẫn này sẽ không mang lại thêm bất kỳ lợi ích nào.',
   },
   RingOfHaste: {
     name: 'Nhẫn Nhanh nhẹn',
@@ -64,7 +63,7 @@ export default {
   },
   RingOfMending: {
     name: 'Nhẫn Chữa lành',
-    info: 'Nhẫn này tăng cường khả năng tái sinh của cơ thể, cho phép hồi phục sức khỏe đã mất ở tốc độ nhanh hơn. Nhẫn bị suy yếu sẽ giảm hoặc thậm chí dừng lại quá trình tái sinh tự nhiên.',
+    info: 'Nhẫn này tăng cường khả năng tái sinh của cơ thể, cho phép hồi phục sức khỏe đã mất ở tốc độ nhanh hơn. Nhẫn xuống cấp sẽ giảm hoặc thậm chí dừng lại quá trình tái sinh tự nhiên.',
   },
   RingOfPower: {
     name: 'Nhẫn Quyền năng',
@@ -76,10 +75,10 @@ export default {
   },
   RingOfShadows: {
     name: 'Nhẫn Bóng tối',
-    info: 'Kẻ thù sẽ khó nhận ra bạn hơn khi bạn đeo nhẫn này. Nhẫn Bóng Tối xuống cấp sẽ báo động cho kẻ thù mà lẽ ra chúng không hề để ý đến sự hiện diện của bạn.',
+    info: 'Kẻ địch sẽ khó nhận ra bạn hơn khi bạn đeo nhẫn này. Nhẫn Bóng tối xuống cấp sẽ báo động cho kẻ địch mà lẽ ra chúng không hề để ý đến sự hiện diện của bạn.',
   },
   RingOfThorns: {
     name: 'Nhẫn Gai',
-    info: 'Dù chiếc nhẫn này không cung cấp gai thật, kẻ thù tấn công bạn sẽ tự bị thương bởi một phần nhỏ của sát thương nó gây ra. Nâng cấp nhẫn này sẽ không mang lại thêm bất kỳ ưu đãi nào.',
+    info: 'Dù chiếc nhẫn này không cung cấp gai thật, kẻ địch tấn công bạn sẽ tự bị thương bởi một phần nhỏ của sát thương nó gây ra. Nâng cấp nhẫn này sẽ không mang lại thêm bất kỳ ưu đãi nào.',
   },
 } satisfies Translation<typeof en, 'vi'>;

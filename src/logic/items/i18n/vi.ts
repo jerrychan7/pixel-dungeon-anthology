@@ -77,7 +77,7 @@ export default {
     remastery: 'Bạn có muốn chuyển sang con đường {way} không?',
     ok: 'Có, tôi muốn chuyển',
     maybeLater: 'Để sau',
-    remasteryName: 'Sách Chuyển hướng',
+    remasteryName: 'Sách Tái tinh thông',
     name: 'Sách Tinh thông',
     info: 'Cuốn sách da cũ này không quá dày, nhưng bạn cảm thấy có thể học được rất nhiều điều từ nó. Hãy nhớ rằng việc đọc bộ sách này có thể mất một chút thời gian.',
     chosen: 'Bạn đã chọn con đường của {way}!',

@@ -53,9 +53,19 @@ export default {
     edits: [['Đang rơi!', 'Đang rơi...']],
     reason: '对照英文改正，未经母语者审校',
   },
-  'InterlevelScene.fileNotFound': ['remixed', 'InterLevelScene_FileNotFound'],
+  'InterlevelScene.fileNotFound': {
+    from: ['remixed', 'InterLevelScene_FileNotFound'],
+    edits: [
+      ['Không tìm thấy tập tin. Với một số lý do...', 'Không tìm thấy tập tin. Vì lý do nào đó.'],
+    ],
+    reason: '对照英文改正，未经母语者审校',
+  },
   'InterlevelScene.error': ['remixed', 'InterLevelScene_ErrorGeneric'],
-  'RankingsScene.title': ['remixed', 'RankingsScene_Title'],
+  'RankingsScene.title': {
+    from: ['remixed', 'RankingsScene_Title'],
+    edits: [['Bảng Xếp Hạng Cao Nhất', 'Bảng xếp hạng']],
+    reason: '对照英文改正，未经母语者审校',
+  },
   'RankingsScene.noGames': ['shattered', 'scenes.rankingsscene.no_games'],
   'RankingsScene.total': {
     from: ['shattered', 'scenes.rankingsscene.total'],
@@ -68,7 +78,11 @@ export default {
   'StartScene.challenges': ['shattered', 'scenes.heroselectscene.randomize_chals_title'],
   'StartScene.unlock': { own: '自译，未经母语者审校' },
   'StartScene.load': ['remixed', 'StartScene_Load'],
-  'StartScene.newGame': ['shattered', 'scenes.startscene.new'],
+  'StartScene.newGame': {
+    from: ['shattered', 'scenes.startscene.new'],
+    edits: [['Màn chơi mới', 'Trò chơi mới']],
+    reason: '对照英文改正，未经母语者审校',
+  },
   'StartScene.erase': ['remixed', 'StartScene_Erase'],
   'StartScene.depthLevel': { own: '自译，未经母语者审校' },
   'StartScene.really': ['remixed', 'StartScene_Really'],

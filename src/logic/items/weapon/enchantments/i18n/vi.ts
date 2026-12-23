@@ -12,7 +12,7 @@ export default {
     name: '{item} rực cháy',
   },
   Horror: {
-    name: '{item} kì dị',
+    name: '{item} kỳ dị',
   },
   Instability: {
     name: '{item} bất ổn',

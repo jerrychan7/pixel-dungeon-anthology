@@ -6,7 +6,7 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   ConfusionGas: {
-    tileDesc: 'Một làn khí gây ảo giác đang tỏa ra ở đây.',
+    tileDesc: 'Một làn khí gây choáng váng đang cuộn xoáy ở đây.',
   },
   Fire: {
     tileDesc: 'Một ngọn lửa đang bùng cháy ở đây.',
@@ -38,7 +38,8 @@ export default {
       'Sức mạnh tri thức tỏa ra từ nước giếng này. Hãy nhấp một ngụm để khám phá mọi bí mật của các vật phẩm đang trang bị.',
   },
   WaterOfHealth: {
-    procced: 'Khi bạn nhấp một ngụm, bạn cảm thấy các vết thương của mình được chữa lành.',
+    procced:
+      'Khi bạn nhấp một ngụm, bạn cảm thấy các vết thương của mình được chữa lành hoàn toàn.',
     tileDesc:
       'Sức mạnh sự sống tỏa ra từ nước giếng này. Hãy nhấp một ngụm để chữa lành vết thương và hết đói.',
   },

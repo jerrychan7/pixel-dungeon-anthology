@@ -11,7 +11,7 @@ export default {
   },
   Dreamweed: {
     name: 'Cỏ Mơ',
-    desc: 'Khi bị chạm vào, Cỏ Mơ tiết ra một đám mây khí lấp lánh gây bối rối.',
+    desc: 'Khi bị chạm vào, Cỏ Mơ tiết ra một đám mây khí lấp lánh gây choáng váng.',
   },
   Earthroot: {
     name: 'Rễ đất',
@@ -22,7 +22,7 @@ export default {
   },
   Fadeleaf: {
     name: 'Lá biến mất',
-    desc: 'Chạm vào một cây lá biến mất sẽ dịch chuyển bất kì sinh vật nào tới một nơi ngẫu nhiên trên tầng hiện tại.',
+    desc: 'Chạm vào một cây lá biến mất sẽ dịch chuyển bất kỳ sinh vật nào tới một nơi ngẫu nhiên trên tầng hiện tại.',
   },
   Firebloom: {
     name: 'Hoa lửa',

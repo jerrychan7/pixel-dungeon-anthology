@@ -7,7 +7,11 @@ export default {
   'Toolbar.examinePrompt': ['remixed', 'Toolbar_Info2'],
   'Toolbar.label': { own: '自译，未经母语者审校' },
   'Toolbar.wait': ['shattered', 'windows.wndkeybindings.wait'],
-  'Toolbar.search': ['shattered', 'actors.hero.hero.search'],
+  'Toolbar.search': {
+    from: ['shattered', 'actors.hero.hero.search'],
+    edits: [['tìm kiếm', 'Tìm kiếm']],
+    reason: '对照英文改正，未经母语者审校',
+  },
   'Toolbar.examine': ['shattered', 'scenes.gamescene.examine'],
   'Toolbar.inventory': ['shattered', 'windows.wndkeybindings.inventory'],
   'QuickSlot.selectItem': {

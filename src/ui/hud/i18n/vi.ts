@@ -9,7 +9,7 @@ export default {
     examinePrompt: 'Chọn một ô để kiểm tra',
     label: 'Thanh công cụ',
     wait: 'Chờ',
-    search: 'tìm kiếm',
+    search: 'Tìm kiếm',
     examine: 'Xem xét',
     inventory: 'Túi đồ',
   },

@@ -26,7 +26,7 @@ export default {
     identify: 'Ta phải biết mình đang làm với thứ gì, nhận diện chúng trước đã!',
     cursed: 'Ta không làm với đồ bị nguyền!',
     junk: 'Đây chỉ là đồ rác, chất lượng quá kém!',
-    cannotReforge: 'Tôi không thể rèn lại các vật phẩm này!',
+    cannotReforge: 'Ta không thể rèn lại các vật phẩm này!',
     desc: 'Thợ rèn troll này trông như mọi troll khác: cao và gầy, da giống đá cả về màu lẫn độ sần. Hắn đang hí hoáy với những dụng cụ nhỏ quá khổ so với người.',
   },
   Ghost: {
@@ -38,9 +38,9 @@ export default {
     rose2: 'Làm ơn... Giúp tôi... _Tìm đóa hồng_...',
     rose3:
       'Đúng rồi! Đúng rồi!!! Chính là nó! Xin hãy đưa nó cho tôi! Và bạn có thể lấy một trong những món đồ này, biết đâu chúng sẽ hữu ích cho bạn trên hành trình...',
-    rat1: 'Chào ngươi, người phiêu lưu... Trước đây ta giống như ngươi - mạnh mẽ và tự tin... Và bây giờ ta đã chết... Nhưng ta không thể rời khỏi nơi này... Chưa cho đến khi ta được trả thù... Hãy giết con _chuột hôi thối_, đã cướp đi cuộc đời ta...',
+    rat1: 'Chào bạn, nhà thám hiểm... Trước đây tôi cũng như bạn - mạnh mẽ và tự tin... Còn giờ tôi đã chết... Nhưng tôi không thể rời khỏi nơi này... Chừng nào chưa trả được thù... Hãy giết con _chuột thối_ đã cướp đi mạng sống của tôi...',
     rat2: 'Làm ơn... Giúp tôi... _Tiêu diệt con quái vật gớm ghiếc đó_...',
-    rat3: 'Vâng! Con quái vật xấu xí đã bị tiêu diệt và cuối cùng tôi có thể yên nghỉ... Xin hãy nhận lấy một trong những vật phẩm này, biết đâu chúng sẽ hữu ích cho bạn trên hành trình...',
+    rat3: 'Đúng rồi! Con quái vật xấu xí đã bị tiêu diệt và cuối cùng tôi có thể yên nghỉ... Xin hãy nhận lấy một trong những vật phẩm này, biết đâu chúng sẽ hữu ích cho bạn trên hành trình...',
     curse1:
       'Chào bạn, nhà thám hiểm... Trước đây tôi cũng như bạn - mạnh mẽ và tự tin... Còn giờ tôi đã chết... Nhưng tôi không thể rời khỏi nơi này, vì tôi bị một lời nguyền khủng khiếp trói buộc... Làm ơn... Giúp tôi... _Phá giải lời nguyền_...',
     curse2:
@@ -61,7 +61,7 @@ export default {
       'Bạn là nhà thám hiểm à? Tôi mê các nhà thám hiểm! Lúc nào cần giết thứ gì đó là cứ trông cậy vào họ được. Đúng không nào? Tất nhiên là có thưởng ;)\nTrường hợp của tôi thì những kẻ cần giết là _thầy tu_. Chả là tôi sắp mở một việc làm ăn nho nhỏ ở đây, nhưng lũ điên này chẳng mua gì mà còn dọa khách khác chạy mất. Vậy nên làm ơn giết... cứ cho là _8 tên_ đi, và phần thưởng sẽ là của bạn.',
     golems2: 'Chuyến săn golem của bạn thế nào rồi?',
     monks2:
-      'Ồ, bạn vẫn còn sống! Tôi biết kung-fu của bạn cao hơn mà ;) Đừng quên nhặt tín vật của mấy thầy tu đó nhé.',
+      'Ồ, bạn vẫn còn sống! Tôi biết kung-fu của bạn cao hơn mà ;) Đừng quên nhặt thẻ của mấy thầy tu đó nhé.',
     cya: 'Gặp lại sau nhé, {hero}!',
     hey: 'Suyỵt, {hero}!',
     message:
@@ -82,7 +82,7 @@ export default {
     notSleeping: 'Ta không có ngủ!',
     nonsense:
       'Có việc gì? Ta không có thời gian cho chuyện vô nghĩa này. Vương quốc của ta sẽ không tự cai trị chính nó!',
-    desc: 'Con chuột này hơi lớn hơn chuột túi thông thường và nó đang đội một chiếc vương miện nhỏ trên đầu.',
+    desc: 'Con chuột này hơi lớn hơn chuột có túi thông thường và nó đang đội một chiếc vương miện nhỏ trên đầu.',
   },
   Shopkeeper: {
     name: 'chủ cửa hàng',

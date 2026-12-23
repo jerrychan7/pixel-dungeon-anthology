@@ -19,7 +19,7 @@ export default {
   },
   DwarfToken: {
     name: 'thẻ người lùn',
-    info: 'Nhiều người lùn và một số những tạo vật to lớn của họ mang theo những mảnh kim loại nhỏ bí ẩn này. Có lẽ chúng là đồ trang sức hoặc có lẽ là một dạng thẻ định danh. Người lùn thật là những kẻ kì lạ.',
+    info: 'Nhiều người lùn và một số những tạo vật to lớn của họ mang theo những mảnh kim loại nhỏ bí ẩn này. Có lẽ chúng là đồ trang sức hoặc có lẽ là một dạng thẻ định danh. Người lùn thật là những kẻ kỳ lạ.',
   },
   PhantomFish: {
     name: 'cá ma',

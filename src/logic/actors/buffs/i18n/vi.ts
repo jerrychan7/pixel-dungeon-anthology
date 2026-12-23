@@ -6,38 +6,38 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   Amok: {
-    name: 'điên cuồng',
+    name: 'Điên cuồng',
   },
   Barkskin: {
-    name: 'da vỏ cây',
+    name: 'Da vỏ cây',
   },
   Bleeding: {
-    name: 'chảy máu',
+    name: 'Chảy máu',
     death: 'Bạn đã chảy máu đến chết...',
   },
   Blindness: {
-    name: 'mù',
+    name: 'Mù',
   },
   Burning: {
     burnsUp: '{item} đã bốc cháy!',
     death: 'Bạn đã bị cháy cho đến chết...',
-    name: 'cháy',
+    name: 'Cháy',
   },
   Charm: {
-    name: 'mê hoặc',
+    name: 'Mê hoặc',
   },
   Combo: {
     hit: 'Chuỗi {count} đòn tấn công!',
-    name: 'chuỗi tấn công',
+    name: 'Chuỗi tấn công',
   },
   Cripple: {
-    name: 'què',
+    name: 'Què',
   },
   Frost: {
-    name: 'đóng băng',
+    name: 'Đóng băng',
   },
   Fury: {
-    name: 'cuồng nộ',
+    name: 'Cuồng nộ',
   },
   GasesImmunity: {
     name: 'Miễn nhiễm khí độc',
@@ -50,50 +50,50 @@ export default {
     starvingName: 'chết đói',
   },
   Invisibility: {
-    name: 'tàng hình',
+    name: 'Tàng hình',
   },
   Levitation: {
-    name: 'lơ lửng',
+    name: 'Lơ lửng',
   },
   Light: {
-    name: 'được chiếu sáng',
+    name: 'Được chiếu sáng',
   },
   MindVision: {
-    name: 'tâm nhãn',
+    name: 'Tâm nhãn',
   },
   Ooze: {
     killed: '{name} đã giết bạn...',
-    name: 'chất nhầy ăn mòn',
+    name: 'Chất nhầy ăn mòn',
   },
   Paralysis: {
-    name: 'tê liệt',
+    name: 'Tê liệt',
   },
   Poison: {
-    name: 'trúng độc',
+    name: 'Trúng độc',
     death: 'Bạn đã chết vì bị ngộ độc...',
   },
   Rage: {
     name: 'Mù vì cuồng nộ',
   },
   Roots: {
-    name: 'bám rễ',
+    name: 'Bám rễ',
   },
   Shadows: {
-    name: 'hoà vào bóng tối',
+    name: 'Hòa vào bóng tối',
   },
   Slow: {
-    name: 'bị làm chậm',
+    name: 'Bị làm chậm',
   },
   SnipersMark: {
     name: 'Đã bị ngắm',
   },
   Terror: {
-    name: 'khiếp sợ',
+    name: 'Khiếp sợ',
   },
   Vertigo: {
-    name: 'chóng mặt',
+    name: 'Chóng mặt',
   },
   Weakness: {
-    name: 'suy yếu',
+    name: 'Suy yếu',
   },
 } satisfies Translation<typeof en, 'vi'>;

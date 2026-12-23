@@ -32,7 +32,7 @@ export default {
     info: 'Bạn tự chịu rủi ro khi ăn!',
   },
   OverpricedRation: {
-    name: 'phần thực phẩm giá cao bất hợp lý',
+    name: 'khẩu phần giá cắt cổ',
     eaten: 'Món đó ăn tạm ổn.',
     info: 'Nó trông giống hệt khẩu phần thức ăn bình thường nhưng nhỏ hơn.',
   },
