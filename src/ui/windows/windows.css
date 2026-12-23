@@ -130,11 +130,6 @@
   position: relative;
 }
 
-/* 没译的英文条目按英文排，标点才留在末尾。 */
-[dir='rtl'] .pd-perks li {
-  unicode-bidi: plaintext;
-}
-
 /* 原版每条前面画 U+007F 那个字形，字体里放在 U+E000。 */
 .pd-perks li::before {
   content: '\e000';

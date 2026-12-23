@@ -66,3 +66,13 @@ test('界面组件里 dir 只写在 bdi 上，不用 bdo', () => {
     });
   expect(wrong).toEqual([]);
 });
+
+// plaintext 按文字里第一个有方向的字母定整段的方向，而且跳过隔离符里的字：整段只有参数的句子和
+// DM-300 开头的句子会排成从左往右。整段一律跟着页面的方向，要从左往右排的那一行自己加隔离符。
+test('样式里不用 unicode-bidi: plaintext', () => {
+  const root = new URL('.', import.meta.url);
+  const using = readdirSync(root, { recursive: true, encoding: 'utf8' })
+    .filter((file) => file.endsWith('.css'))
+    .filter((file) => /unicode-bidi:\s*plaintext/.test(readFileSync(new URL(file, root), 'utf8')));
+  expect(using).toEqual([]);
+});

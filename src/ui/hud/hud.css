@@ -627,8 +627,3 @@
 [dir='rtl'] .pd-tag-resume {
   transform: scaleX(-1);
 }
-
-/* 一段里可能整句退回英文：每一段按自己第一个有方向的字母排，标点才留在句子末尾。 */
-[dir='rtl'] .pd-log p {
-  unicode-bidi: plaintext;
-}
