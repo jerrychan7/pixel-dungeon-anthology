@@ -129,6 +129,9 @@ describe('Music', () => {
     await settle();
     expect(warn).toHaveBeenCalledTimes(1);
     expect(music.isPlaying()).toBe(false);
+    music.play('a', true);
+    await settle();
+    expect(warn).toHaveBeenCalledTimes(1);
     output.failing.clear();
     music.play('a', true);
     await settle();

@@ -33,10 +33,18 @@ export class Sample<B> {
 
   /** 返回的 Promise 在这几个文件都载完或失败以后完成，不会拒绝。 */
   public async load(...names: readonly string[]): Promise<void> {
-    await Promise.all(names.map((name) => this.loadOne(name)));
+    // 一次载入里失败的合成一条警告：部署时没放声音文件的话，几十个全会失败。
+    const failed: { name: string; error: unknown }[] = [];
+    await Promise.all(names.map((name) => this.loadOne(name, failed)));
+    if (failed.length > 0) {
+      console.warn(
+        `有 ${failed.length} 个声音没有载入成功：${failed.map((f) => f.name).join('、')}。`,
+        failed[0]?.error,
+      );
+    }
   }
 
-  private async loadOne(name: string): Promise<void> {
+  private async loadOne(name: string, failed: { name: string; error: unknown }[]): Promise<void> {
     // reset 以后换了新表，旧的载入结果写进旧表，不影响新的。
     const ids = this.ids;
     if (ids.has(name)) {
@@ -49,7 +57,7 @@ export class Sample<B> {
       // 删掉，下次 load 重新取。
       ids.delete(name);
       if (!(error instanceof AudioUnsupportedError)) {
-        console.warn(`声音 ${name} 没有载入成功。`, error);
+        failed.push({ name, error });
       }
     }
   }

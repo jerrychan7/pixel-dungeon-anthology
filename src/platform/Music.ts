@@ -18,6 +18,8 @@ export class Music<B> {
   private lastPlayed: string | null = null;
   private lastLooping = false;
   private enabled = true;
+  // 警告过的曲子。换场景时会反复要同一首，没有文件时只说一次。
+  private readonly warned = new Set<string>();
 
   public constructor(output: AudioOutput<B>) {
     this.output = output;
@@ -76,7 +78,8 @@ export class Music<B> {
   }
 
   private onError(player: Player, name: string, error: unknown): void {
-    if (!(error instanceof AudioUnsupportedError)) {
+    if (!(error instanceof AudioUnsupportedError) && !this.warned.has(name)) {
+      this.warned.add(name);
       console.warn(`音乐 ${name} 没有载入成功。`, error);
     }
     if (this.player === player) {
