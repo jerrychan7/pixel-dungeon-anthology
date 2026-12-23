@@ -2,7 +2,8 @@
 
 import type { Item } from '@logic/items/Item';
 import type { ItemWorld } from '@logic/testing/item-world';
-import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, onTestFinished, test, vi } from 'vitest';
+import { setLanguage } from '@shared/i18n';
 import { Actor } from '@logic/actors/Actor';
 import { Paralysis } from '@logic/actors/buffs/Paralysis';
 import { HeroClass } from '@logic/actors/hero/HeroClass';
@@ -377,6 +378,24 @@ describe('精通之书', () => {
     read();
     answerQuestion(question().id, { option: 1 });
     expect(world.hero.buff(Fury) !== null).toBe(furious);
+  });
+
+  // 原版在英文句子里把子职业名写成大写开头；别的语言按词条里的写法填进句中。
+  test.each([
+    ['en', 'You have chosen the way of the Berserker!'],
+    ['ru', 'Теперь ты берсерк!'],
+  ] as const)('选完子职业的日志：%s', (code, line) => {
+    const say = vi.spyOn(GLog, 'w');
+    setLanguage(code, { 'logic/items': { TomeOfMastery: { chosen: 'Теперь ты {way}!' } } });
+    onTestFinished(() => {
+      setLanguage('en');
+    });
+    if (code === 'ru') {
+      vi.spyOn(HeroSubClass, 'title').mockReturnValue('берсерк');
+    }
+    world.hero.heroClass = HeroClass.WARRIOR;
+    read().choose(HeroSubClass.BERSERKER);
+    expect(say).toHaveBeenCalledWith(line);
   });
 });
 
