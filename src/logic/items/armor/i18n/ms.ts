@@ -12,7 +12,8 @@ export default {
     broken: '{item} rosak :{str}',
     incompatible: 'Interaksi pelbagai jenis sihir telah memadam glif di atas zirah ini!',
     enchanted: 'Ia telah disihir.',
-    absorb: '\n\n{name} ini menyerap kecederaan sehingga {absorb} mata bagi setiap serangan. ',
+    absorb:
+      '\n\nZirah ini, {name}, menyerap kecederaan sehingga {absorb} mata bagi setiap serangan. ',
     encumberedWorn:
       '\n\nOleh sebab Kekuatan anda tidak mencukupi, kelajuan pergerakan dan kemahiran pertahanan anda berkurangan. ',
     encumberedUnworn:
@@ -55,7 +56,7 @@ export default {
   },
   PlateArmor: {
     name: 'zirah plat',
-    info: 'Kepingan logam yang sangat besar dicantumkan menjadi sut yang memberikan perlindungan tiada tandingan kepada pengembara yang cukup kuat menanggung beratnya.',
+    info: 'Kepingan logam yang sangat besar dicantumkan menjadi sut yang memberikan perlindungan tiada tandingan kepada sesiapa sahaja yang cukup kuat menanggung beratnya.',
   },
   RogueArmor: {
     fov: 'Anda hanya boleh melompat ke lokasi kosong dalam medan pandangan anda',

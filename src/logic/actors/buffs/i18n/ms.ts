@@ -27,7 +27,7 @@ export default {
     name: 'Dipukau',
   },
   Combo: {
-    hit: 'Kombo {count}-pukulan!',
+    hit: 'Kombo {count} pukulan!',
     name: 'Kombo',
   },
   Cripple: {

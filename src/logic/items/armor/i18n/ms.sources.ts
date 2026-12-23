@@ -40,7 +40,7 @@ export default {
     edits: [
       [
         '%1$s ini menawarkan penyerapan kecederaan sehingga "%2$d" mata per',
-        '{name} ini menyerap kecederaan sehingga {absorb} mata bagi setiap',
+        'Zirah ini, {name}, menyerap kecederaan sehingga {absorb} mata bagi setiap',
       ],
     ],
     reason: '来源句子有病句、错译或漏了意思，用自己的译文',
@@ -200,7 +200,7 @@ export default {
     edits: [
       [
         'Plat logam bersaiz besar digabungkan bersama-sama menjadi satu suit perlindungan terbaik tetapi pemakainya perlu kuat dan dapat tahan',
-        'Kepingan logam yang sangat besar dicantumkan menjadi sut yang memberikan perlindungan tiada tandingan kepada pengembara yang cukup kuat menanggung',
+        'Kepingan logam yang sangat besar dicantumkan menjadi sut yang memberikan perlindungan tiada tandingan kepada sesiapa sahaja yang cukup kuat menanggung',
       ],
     ],
     reason: '来源句子有病句、错译或漏了意思，用自己的译文',

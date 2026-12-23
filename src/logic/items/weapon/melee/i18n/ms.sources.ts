@@ -216,7 +216,7 @@ export default {
     edits: [
       [
         'dapat bertahan dengan kuasa pukulan dari jisim kepala keluli ini, namun hanya pengembara yang terkuat dapat gunakannya secara efektif.',
-        'mampu menahan hentaman remuk daripada gumpalan plumbum dan keluli yang menjulang ini, tetapi hanya pengembara yang paling kuat dapat menggunakannya dengan berkesan.',
+        'mampu menahan hentaman remuk daripada gumpalan plumbum dan keluli yang menjulang ini, tetapi hanya mereka yang paling kuat dapat menggunakannya dengan berkesan.',
       ],
     ],
     reason: '来源漏了铅',

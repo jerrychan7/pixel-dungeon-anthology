@@ -13,7 +13,11 @@ export default {
   'Burning.death': ['remixed', 'Burning_Death'],
   'Burning.name': ['remixed', 'BurningBuff_Name'],
   'Charm.name': ['remixed', 'CharmBuff_Name'],
-  'Combo.hit': ['remixed', 'Combo_Combo'],
+  'Combo.hit': {
+    from: ['remixed', 'Combo_Combo'],
+    edits: [['Kombo %d-pukulan!', 'Kombo {count} pukulan!']],
+    reason: '对照英文核对后改正',
+  },
   'Combo.name': ['remixed', 'ComboBuff_Name'],
   'Cripple.name': {
     from: ['remixed', 'Char_StaCrippled'],

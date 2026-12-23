@@ -12,19 +12,19 @@ export default {
     exp: '{exp}EXP',
   },
   Sleeping: {
-    status: '{name} ini sedang tidur',
+    status: 'Sedang tidur: {name}',
   },
   Wandering: {
-    status: '{name} ini sedang merayau',
+    status: 'Sedang merayau: {name}',
   },
   Hunting: {
-    status: '{name} ini sedang memburu',
+    status: 'Sedang memburu: {name}',
   },
   Fleeing: {
-    status: '{name} ini lari ketakutan',
+    status: 'Lari ketakutan: {name}',
   },
   Passive: {
-    status: '{name} ini sedang pasif',
+    status: 'Sedang pasif: {name}',
   },
   Acidic: {
     name: 'jengking berasid',

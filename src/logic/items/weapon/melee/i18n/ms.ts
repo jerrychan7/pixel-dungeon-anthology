@@ -7,10 +7,10 @@ import type { Translation } from '@shared/i18n';
 export default {
   MeleeWeapon: {
     intro: {
-      plain: '{name} ini ialah senjata jarak dekat peringkat {tier}. ',
-      upgraded: '{name} ini ialah senjata jarak dekat peringkat {tier} yang telah dinaik taraf. ',
-      degraded: '{name} ini ialah senjata jarak dekat peringkat {tier} yang telah merosot. ',
-      broken: '{name} ini ialah senjata jarak dekat peringkat {tier} yang rosak. ',
+      plain: 'Senjata jarak dekat peringkat {tier}: {name}. ',
+      upgraded: 'Senjata jarak dekat peringkat {tier}: {name}, telah dinaik taraf. ',
+      degraded: 'Senjata jarak dekat peringkat {tier}: {name}, telah merosot. ',
+      broken: 'Senjata jarak dekat peringkat {tier}: {name}, rosak. ',
     },
     damage: 'Purata kecederaannya ialah {damage} mata bagi setiap pukulan. ',
     typicalDamage:
@@ -83,6 +83,6 @@ export default {
   },
   WarHammer: {
     name: 'tukul perang',
-    info: 'Sedikit sahaja makhluk yang mampu menahan hentaman remuk daripada gumpalan plumbum dan keluli yang menjulang ini, tetapi hanya pengembara yang paling kuat dapat menggunakannya dengan berkesan.',
+    info: 'Sedikit sahaja makhluk yang mampu menahan hentaman remuk daripada gumpalan plumbum dan keluli yang menjulang ini, tetapi hanya mereka yang paling kuat dapat menggunakannya dengan berkesan.',
   },
 } satisfies Translation<typeof en, 'ms'>;
