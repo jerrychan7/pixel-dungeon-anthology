@@ -19,7 +19,9 @@ export function WndJournal(props: { entries: readonly JournalEntry[] }) {
             {(entry) => (
               <li class={entry.current ? 'pd-current' : undefined}>
                 <span class="pd-row-text">{entry.text}</span>
-                <span class="pd-journal-depth">{entry.depth}</span>
+                <span class="pd-journal-depth" dir="ltr">
+                  {entry.depth}
+                </span>
                 <Icon rect={Icons.DEPTH} />
               </li>
             )}

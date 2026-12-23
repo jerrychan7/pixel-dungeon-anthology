@@ -54,7 +54,7 @@ export function WndHero(props: {
                   {([label, value]) => (
                     <>
                       <dt>{label}</dt>
-                      <dd>{value}</dd>
+                      <dd dir="ltr">{value}</dd>
                     </>
                   )}
                 </For>

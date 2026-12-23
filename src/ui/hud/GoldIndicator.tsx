@@ -11,7 +11,11 @@ export function GoldIndicator(props: { gold: number }) {
     <For each={[props.gold]}>
       {(gold) => {
         held ||= gold > 0;
-        return held ? <span class="pd-gold">{gold}</span> : null;
+        return held ? (
+          <span class="pd-gold" dir="ltr">
+            {gold}
+          </span>
+        ) : null;
       }}
     </For>
   );

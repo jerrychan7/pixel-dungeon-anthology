@@ -19,7 +19,9 @@ export function LootIndicator(props: { loot: LootView; disabled: boolean; onClic
     >
       <ItemIcon class="pd-tag-item" look={props.loot.look} />
       {/* 放在图后面，层数记号才不被钥匙的图盖住。 */}
-      <span class="pd-tag-count">{shownText(props.loot.topLeft)}</span>
+      <span class="pd-tag-count" dir="ltr">
+        {shownText(props.loot.topLeft)}
+      </span>
     </Tag>
   );
 }

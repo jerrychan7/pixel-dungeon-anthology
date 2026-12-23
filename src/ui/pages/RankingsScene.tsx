@@ -101,7 +101,9 @@ export function RankingsScene(props: { onBack: () => void }) {
                             record.win ? ItemSpriteSheet.AMULET : ItemSpriteSheet.TOMB,
                           )}
                         />
-                        <span class="pd-record-position">{index() + 1}</span>
+                        <span class="pd-record-position" dir="ltr">
+                          {index() + 1}
+                        </span>
                       </span>
                       <span class="pd-record-text">{record.info}</span>
                       <Icon
@@ -115,7 +117,10 @@ export function RankingsScene(props: { onBack: () => void }) {
             </ol>
             <Show when={shown().showTotal}>
               <p class="pd-total">
-                {t('RankingsScene.total').trimEnd()} <em>{shown().won}</em>/{shown().total}
+                {t('RankingsScene.total').trimEnd()}{' '}
+                <span dir="ltr">
+                  <em>{shown().won}</em>/{shown().total}
+                </span>
               </p>
             </Show>
           </Show>
