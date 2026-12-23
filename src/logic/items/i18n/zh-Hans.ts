@@ -98,7 +98,7 @@ export default {
     info: '使用磨刀石能令你的近战武器攻速更快或者更精准。',
   },
   Trade: {
-    sale: '待售：{item} - {price}金币',
+    sale: '出售：{item} - {price}金币',
     buy: '花{price}金币购买',
     sell: '卖出以获得{price}金币',
     sellOne: '卖出1个以获得{price}金币',

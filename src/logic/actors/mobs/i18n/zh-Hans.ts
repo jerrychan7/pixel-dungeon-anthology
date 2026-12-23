@@ -162,7 +162,7 @@ export default {
   },
   Swarm: {
     name: '蝇群',
-    defenseVerb: '躲避',
+    defenseVerb: '闪避',
     desc: '致命的飞蝇群愤怒地发出嗡嗡声。每次非魔法攻击都会把它分割成两群更小但同样危险的飞蝇群。',
   },
   Tengu: {
@@ -185,7 +185,7 @@ export default {
   },
   Wraith: {
     name: '怨灵',
-    defenseVerb: '躲避',
+    defenseVerb: '闪避',
     desc: '怨灵是来自于墓穴中渴望复仇的罪人之魂。作为飘渺的非实体很难被正常武器击中。',
   },
   Yog: {

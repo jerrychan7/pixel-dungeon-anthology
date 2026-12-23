@@ -98,7 +98,7 @@ export default {
     edits: [['强化', '磨刀']],
     reason: '改过字',
   },
-  'Trade.sale': { own: '自译：三家没有这句英文的现成译文' },
+  'Trade.sale': { own: '自译：和查看格子的同一句统一' },
   'Trade.buy': ['shattered', 'windows.wndtradeitem.buy'],
   'Trade.sell': ['shattered', 'windows.wndtradeitem.sell'],
   'Trade.sellOne': ['shattered', 'windows.wndtradeitem.sell_1'],

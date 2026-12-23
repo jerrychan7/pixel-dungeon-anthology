@@ -7,7 +7,7 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   Scroll: {
-    blinded: '你連卷軸的標題都看不到。',
+    blinded: '你在失明時無法閱讀卷軸。',
     unknownName: '"{rune}"卷軸',
     unknownInfo:
       '這張羊皮紙上寫滿了難以破譯的文字，並帶有{rune}的符文。高聲朗誦它時不知會有甚麼神奇的事發生呢？',
@@ -51,7 +51,7 @@ export default {
   },
   ScrollOfRecharging: {
     name: '充能卷軸',
-    nothing: '一股能量噴湧而出，但什麼也沒發生',
+    nothing: '一股能量噴湧而出，但什麼事也沒有發生',
     info: '閱讀後將你的法杖充滿能量。',
     charged: {
       one: '一股能量噴湧而出，你的法杖能量滿了',
@@ -60,7 +60,7 @@ export default {
   },
   ScrollOfRemoveCurse: {
     cleansed: '你的背包中發出潔凈的能量，而邪惡的力量消失了。',
-    notCleansed: '你的背包中發出潔凈的能量，但什麼也沒發生。',
+    notCleansed: '你的背包中發出潔凈的能量，但什麼事也沒有發生。',
     name: '祛邪卷軸',
     info: '驅除你的背包中的所有詛咒。',
   },
@@ -84,6 +84,6 @@ export default {
     info: '強化一件物品。將使法杖效果更強並增加最大充能數；武器傷害更高並提高命中；護甲會提供更高的防禦效果；戒指效果會更好。同時也會降低武器和防具的重量以及驅除物品上的詛咒。',
   },
   ScrollOfWipeOut: {
-    blinded: '你連卷軸的標題都看不到。',
+    blinded: '你在失明時無法閱讀卷軸。',
   },
 } satisfies Translation<typeof en, 'zh-Hant'>;

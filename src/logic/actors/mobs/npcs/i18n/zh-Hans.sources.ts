@@ -15,7 +15,14 @@ export default {
   'Blacksmith.blood2': ['remixed', 'Blacksmith_Txt4'],
   'Blacksmith.completed': ['espd', 'actors.mobs.npcs.blacksmith.completed'],
   'Blacksmith.getLost': ['shattered', 'actors.mobs.npcs.blacksmith.get_lost'],
-  'Blacksmith.looksBetter': ['espd', 'actors.mobs.npcs.blacksmith.better'],
+  'Blacksmith.looksBetter': {
+    from: ['espd', 'actors.mobs.npcs.blacksmith.better'],
+    edits: [
+      [' %s 现在', '{item}'],
+      ['好了。', '强大了'],
+    ],
+    reason: '通用句全项目统一说法',
+  },
   'Blacksmith.differentItems': ['espd', 'actors.mobs.npcs.blacksmith.sametwice'],
   'Blacksmith.sameType': ['remixed', 'Blacksmith_Verify2'],
   'Blacksmith.identify': ['espd', 'actors.mobs.npcs.blacksmith.identify'],
@@ -28,7 +35,11 @@ export default {
     reason: '改自 espd:actors.mobs.npcs.blacksmith.desc：troll 是巨魔',
   },
   'Ghost.name': ['shattered', 'actors.mobs.npcs.ghost.name'],
-  'Ghost.defenseVerb': ['espd', 'actors.mobs.npcs.ghost.defenseverb'],
+  'Ghost.defenseVerb': {
+    from: ['espd', 'actors.mobs.npcs.ghost.defenseverb'],
+    edits: [['躲', '闪']],
+    reason: '通用句全项目统一说法',
+  },
   'Ghost.desc': ['shattered', 'actors.mobs.npcs.ghost.desc'],
   'Ghost.rose1': ['remixed', 'Ghost_Rose1'],
   'Ghost.rose2': { own: '要人看：Remixed 的中文漏了强调记号' },

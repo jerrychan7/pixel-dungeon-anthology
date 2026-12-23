@@ -10,7 +10,7 @@ export default {
     wellOfHealth: '生命之泉',
     wellOfAwareness: '覺察之泉',
     wellOfTransmutation: '嬗化之井',
-    alchemy: '鍊金釜',
+    alchemy: '煉金釜',
     garden: '靜謐花圃',
     statue: '活化石像',
     ghost: '悲傷幽靈',

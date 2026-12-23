@@ -14,7 +14,11 @@ export default {
   'DwarfToken.name': ['shattered', 'items.quest.dwarftoken.name'],
   'DwarfToken.info': ['shattered', 'items.quest.dwarftoken.desc_old'],
   'PhantomFish.name': { own: '自译：三家没有这句英文的现成译文' },
-  'PhantomFish.invisible': ['shattered', 'items.potions.potionofinvisibility.invisible'],
+  'PhantomFish.invisible': {
+    from: ['shattered', 'items.potions.potionofinvisibility.invisible'],
+    edits: [['到你的', '到自己的']],
+    reason: '通用句全项目统一说法',
+  },
   'PhantomFish.info': { own: '自译：三家没有这句英文的现成译文' },
   'Pickaxe.noVein': ['espd', 'items.quest.pickaxe.no_vein'],
   'Pickaxe.name': ['shattered', 'items.quest.pickaxe.name'],

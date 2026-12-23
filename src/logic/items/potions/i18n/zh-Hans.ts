@@ -46,7 +46,7 @@ export default {
   PotionOfInvisibility: {
     name: '隐形药剂',
     desc: '饮用这种药剂会使你暂时隐形。隐身期间，敌人将无法看见你。攻击敌人，或在敌人面前使用法杖和卷轴，会让药剂效果立即消失。',
-    apply: '你看到你的手隐形了！',
+    apply: '你看到自己的手隐形了！',
   },
   PotionOfLevitation: {
     name: '浮空药剂',
@@ -59,7 +59,7 @@ export default {
   },
   PotionOfMight: {
     name: '根骨药剂',
-    apply: '新生的力量在你体内喷薄而出。',
+    apply: '新生的力量在你的体内喷薄而出。',
     desc: '这种强力的液体会冲刷你的根骨，永久性增加1点力量值和5点生命上限。',
     status: '+1力量，+5生命上限',
   },

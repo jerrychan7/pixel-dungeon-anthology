@@ -15,7 +15,7 @@ export default {
     blood2: '我說了我需要鎬子上沾有蝙蝠血，趕快！',
     completed: '噢，你終於回來了……總比回不來要好。',
     getLost: '我很忙。給我滾!',
-    looksBetter: '你的 {item} 看起來更強大了',
+    looksBetter: '你的{item}看起來更強大了',
     differentItems: '選擇2個不一樣的，不是2次一樣的！',
     sameType: '選擇2件相同類型的物品！',
     identify: '我要知道我在拿什麼幹活，先拿去鑒定！',

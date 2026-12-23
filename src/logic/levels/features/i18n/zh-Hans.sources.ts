@@ -57,7 +57,11 @@ export default {
   'Sign.burn': { own: '三家没有这句的译文，自译' },
   'Chasm.title': ['shattered', 'levels.features.chasm.chasm'],
   'Chasm.yes': ['shattered', 'levels.features.chasm.yes'],
-  'Chasm.no': ['shattered', 'levels.features.chasm.no'],
+  'Chasm.no': {
+    from: ['shattered', 'levels.features.chasm.no'],
+    edits: [['改主', '改变主']],
+    reason: '通用句全项目统一说法',
+  },
   'Chasm.jump': ['remixed', 'Chasm_Jump'],
   'Chasm.onDeath': ['shattered', 'levels.features.chasm.ondeath'],
   'AlchemyPot.selectSeed': ['espd', 'levels.features.alchemypot.select_seed'],

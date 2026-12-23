@@ -9,7 +9,7 @@ export default {
     harmfulTitle: '有害藥劑!',
     beneficialTitle: '有益藥劑',
     yes: '是的，我知道我在做什麼',
-    no: '不，我改變主意了',
+    no: '不，我改主意了',
     sureDrink: '你確定要飲用它嗎? 大多數情況下你該把它扔向敵人的。',
     sureThrow: '你確定要投擲它嗎? 大多數情況下把它喝下去會更有用。',
     shatter: '瓶子碎裂開來，{color}色液體無害地濺出了。',
@@ -46,7 +46,7 @@ export default {
   PotionOfInvisibility: {
     name: '隱形藥劑',
     desc: '飲用這種藥水會使你暫時隱形。隱身時，敵人將無法看見你。攻擊敵人，或在敵人面前使用法杖和卷軸，會讓隱形效果立即消失。',
-    apply: '你看到你的手隱形了!',
+    apply: '你看到自己的手隱形了!',
   },
   PotionOfLevitation: {
     name: '浮空藥劑',

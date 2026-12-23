@@ -12,7 +12,11 @@ export default {
   'Blacksmith.blood2': ['remixed', 'Blacksmith_Txt4'],
   'Blacksmith.completed': ['remixed', 'Blacksmith_Completed'],
   'Blacksmith.getLost': ['shattered', 'actors.mobs.npcs.blacksmith.get_lost'],
-  'Blacksmith.looksBetter': ['remixed', 'Blacksmith_LooksBetter'],
+  'Blacksmith.looksBetter': {
+    from: ['remixed', 'Blacksmith_LooksBetter'],
+    edits: [[' %s ', '{item}']],
+    reason: '通用句全項目統一說法',
+  },
   'Blacksmith.differentItems': ['remixed', 'Blacksmith_Verify1'],
   'Blacksmith.sameType': ['remixed', 'Blacksmith_Verify2'],
   'Blacksmith.identify': ['remixed', 'Blacksmith_Verify3'],

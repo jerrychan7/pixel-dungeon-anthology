@@ -5,7 +5,11 @@ import type { en } from './en';
 
 // 第三项是取用时去掉的后缀。own 是没照抄的原因。
 export default {
-  'Scroll.blinded': ['shattered', 'items.scrolls.scroll.blinded'],
+  'Scroll.blinded': {
+    from: ['shattered', 'items.scrolls.scroll.blinded'],
+    edits: [['連卷軸的標題都看不到', '在失明時無法閱讀卷軸']],
+    reason: '通用句全項目統一說法',
+  },
   'Scroll.unknownName': { from: ['remixed', 'Scroll_Name'], reason: '只差引号和空白' },
   'Scroll.unknownInfo': ['remixed', 'Scroll_Info'],
   'InventoryScroll.warning': ['remixed', 'InventoryScroll_Warning'],
@@ -41,7 +45,11 @@ export default {
   },
   'ScrollOfPsionicBlast.info': ['remixed', 'ScrollOfPsionicBlast_Info'],
   'ScrollOfRecharging.name': ['shattered', 'items.scrolls.scrollofrecharging.name'],
-  'ScrollOfRecharging.nothing': ['remixed', 'ScrollOfRecharging_Info2'],
+  'ScrollOfRecharging.nothing': {
+    from: ['remixed', 'ScrollOfRecharging_Info2'],
+    edits: [['也沒', '事也沒有']],
+    reason: '通用句全項目統一說法',
+  },
   'ScrollOfRecharging.info': {
     from: ['remixed', 'ScrollOfRecharging_Info'],
     reason: '只差引号和空白',
@@ -49,7 +57,11 @@ export default {
   'ScrollOfRecharging.charged.one': ['remixed', 'ScrollOfRecharging_Info1a'],
   'ScrollOfRecharging.charged.other': ['remixed', 'ScrollOfRecharging_Info1b'],
   'ScrollOfRemoveCurse.cleansed': ['remixed', 'ScrollOfRemoveCurse_Proced'],
-  'ScrollOfRemoveCurse.notCleansed': ['remixed', 'ScrollOfRemoveCurse_NoProced'],
+  'ScrollOfRemoveCurse.notCleansed': {
+    from: ['remixed', 'ScrollOfRemoveCurse_NoProced'],
+    edits: [['也沒', '事也沒有']],
+    reason: '通用句全項目統一說法',
+  },
   'ScrollOfRemoveCurse.name': ['shattered', 'items.scrolls.scrollofremovecurse.name'],
   'ScrollOfRemoveCurse.info': ['remixed', 'ScrollOfRemoveCurse_Info'],
   'ScrollOfTeleportation.teleported': ['shattered', 'items.scrolls.scrollofteleportation.tele'],
@@ -65,5 +77,9 @@ export default {
   'ScrollOfUpgrade.name': ['shattered', 'items.scrolls.scrollofupgrade.name'],
   'ScrollOfUpgrade.title': ['remixed', 'ScrollOfUpgrade_InvTitle'],
   'ScrollOfUpgrade.info': ['remixed', 'ScrollOfUpgrade_Info'],
-  'ScrollOfWipeOut.blinded': ['shattered', 'items.scrolls.scroll.blinded'],
+  'ScrollOfWipeOut.blinded': {
+    from: ['shattered', 'items.scrolls.scroll.blinded'],
+    edits: [['連卷軸的標題都看不到', '在失明時無法閱讀卷軸']],
+    reason: '通用句全項目統一說法',
+  },
 } satisfies TranslationSources<typeof en>;

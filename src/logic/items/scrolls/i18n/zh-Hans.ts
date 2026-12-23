@@ -56,7 +56,7 @@ export default {
   },
   ScrollOfRecharging: {
     name: '充能卷轴',
-    nothing: '一股能量喷涌而出，但什么也没发生',
+    nothing: '一股能量喷涌而出，但什么事也没有发生',
     info: '阅读后将你的法杖充满能量。',
     charged: {
       other: '一股能量涌入了你的背包，为你的法杖充能',
@@ -64,7 +64,7 @@ export default {
   },
   ScrollOfRemoveCurse: {
     cleansed: '你的背包闪耀着净化的光芒，一股恶毒的能量从中消散。',
-    notCleansed: '你的背包闪耀着净化的光芒，不过什么也没发生。',
+    notCleansed: '你的背包闪耀着净化的光芒，不过什么事也没有发生。',
     name: '祛邪卷轴',
     info: '卷轴上的咒语能够瞬间清除使用者所装备的武器、护甲、戒指和携带物品的诅咒。',
   },

@@ -24,7 +24,7 @@ export default {
   },
   PhantomFish: {
     name: '幻影鱼',
-    invisible: '你看到你的手隐形了！',
+    invisible: '你看到自己的手隐形了！',
     info: '你几乎看不见半空中的这条透明小鱼。到了水里，它就完全看不见了。',
   },
   Pickaxe: {
