@@ -57,7 +57,7 @@ export default {
   WndStory: { label: 'Hikâye' },
   WndRanking: {
     label: 'Sıralama',
-    stats: 'İstatistik',
+    stats: 'Durum',
     items: 'Eşyalar',
     badges: 'Rozetler',
     levelTitle: '{level}. seviye {className}',

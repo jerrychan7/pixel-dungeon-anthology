@@ -75,7 +75,7 @@ export default {
   },
   WndRanking: {
     label: 'Topplista',
-    stats: 'Statistik',
+    stats: 'Data',
     items: 'Föremål',
     badges: 'Emblem',
     levelTitle: '{className}, nivå {level}',

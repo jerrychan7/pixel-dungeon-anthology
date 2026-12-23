@@ -75,7 +75,7 @@ export default {
   },
   WndRanking: {
     label: 'Рейтинг',
-    stats: 'Характеристики',
+    stats: 'Дані',
     items: 'Предмети',
     badges: 'Відзнаки',
     levelTitle: '{className}, рівень {level}',

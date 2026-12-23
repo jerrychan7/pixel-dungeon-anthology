@@ -57,7 +57,7 @@ export default {
   WndStory: { label: 'Ιστορία' },
   WndRanking: {
     label: 'Κατάταξη',
-    stats: 'Στοιχεία',
+    stats: 'Στατ.',
     items: 'Εφόδια',
     badges: 'Παράσημα',
     levelTitle: '{className} · επίπεδο {level}',

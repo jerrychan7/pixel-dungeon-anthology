@@ -109,8 +109,12 @@ export default {
   'WndRanking.label': {
     own: '自译，未经母语者审校',
   },
-  'WndRanking.stats': ['shattered', 'windows.wndranking.stats'],
-  'WndRanking.items': ['shattered', 'windows.wndranking.items'],
+  'WndRanking.stats': {
+    own: '上游的写法在排行榜窗口的标签上放不下，换了短的说法；自译，未经母语者审校',
+  },
+  'WndRanking.items': {
+    own: '上游的写法在排行榜窗口的标签上放不下，换了短的说法；自译，未经母语者审校',
+  },
   'WndRanking.badges': ['shattered', 'windows.wndranking.badges'],
   'WndRanking.levelTitle': {
     own: '自译，未经母语者审校',

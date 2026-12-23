@@ -76,7 +76,7 @@ export default {
   WndRanking: {
     label: 'Xếp hạng',
     stats: 'Chỉ số',
-    items: 'Vật phẩm',
+    items: 'Đồ',
     badges: 'Huy hiệu',
     levelTitle: 'Cấp {level} {className}',
     challenges: 'Thử thách',

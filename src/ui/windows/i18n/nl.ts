@@ -75,8 +75,8 @@ export default {
   },
   WndRanking: {
     label: 'Rang',
-    stats: 'Statistieken',
-    items: 'Voorwerpen',
+    stats: 'Stats',
+    items: 'Spullen',
     badges: 'Insignes',
     levelTitle: 'Niveau {level} {className}',
     challenges: 'Uitdagingen',

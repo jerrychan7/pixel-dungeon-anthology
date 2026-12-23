@@ -90,7 +90,9 @@ export default {
   'SurfaceScene.gameOver': ['shattered', 'scenes.surfacescene.exit'],
   'TitleScene.name': { own: '自译，未经母语者审校' },
   'TitleScene.play': ['shattered', 'scenes.titlescene.play'],
-  'TitleScene.rankings': ['shattered', 'scenes.titlescene.rankings'],
+  'TitleScene.rankings': {
+    own: '上游的写法比标题页的图标宽，换了短的说法；自译，未经母语者审校',
+  },
   'TitleScene.badges': ['shattered', 'windows.wndjournal$badgestab.title'],
   'TitleScene.about': ['shattered', 'scenes.titlescene.about'],
   'TitleScene.settings': ['shattered', 'scenes.titlescene.settings'],

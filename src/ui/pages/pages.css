@@ -505,6 +505,8 @@
   gap: calc(var(--px) * 4);
   width: 100%;
   min-height: calc(var(--px) * 28);
+  /* 说明排到三行时按钮跟着行高长高，字形比行高高一点，上下留出余地。 */
+  padding-block: var(--px);
   text-align: start;
   color: var(--color-muted);
 }

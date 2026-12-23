@@ -71,9 +71,7 @@ export default {
   'WndStory.label': { own: '自译，未经母语者审校' },
   'WndRanking.label': { own: '自译，未经母语者审校' },
   'WndRanking.stats': {
-    from: ['shattered', 'windows.wndranking.stats'],
-    edits: [['statistik', 'Statistik']],
-    reason: '订正误译、语法、主角性别指代或措辞',
+    own: '上游的写法在排行榜窗口的标签上放不下，换了短的说法；自译，未经母语者审校',
   },
   'WndRanking.items': {
     from: ['shattered', 'windows.wndranking.items'],

@@ -66,7 +66,7 @@ export default {
   TitleScene: {
     name: 'Pixel Dungeon',
     play: 'Játék',
-    rankings: 'Eredmények',
+    rankings: 'Ranglista',
     badges: 'Medálok',
     about: 'Névjegy',
     settings: 'Beállítások',
