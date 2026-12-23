@@ -91,3 +91,15 @@ test('按语言补句末标点，已经有标点的不补', () => {
   }
   expect(sentence('\u2068علاج\u2069')).toBe('\u2068علاج\u2069.');
 });
+
+test('希伯来语直引号前面有句末标点时算收尾，别的语言不认直引号', () => {
+  useLanguage('he', {}, root);
+  const quoted = '"הקורבן שלך ראוי, וראויה גם נשמתך!"';
+  expect(sentence(quoted)).toBe(quoted);
+  expect(sentence('"טוב.\u2069"')).toBe('"טוב.\u2069"');
+  expect(sentence('קראת "שלום"')).toBe('קראת "שלום".');
+  for (const code of ['en', 'ar', 'de'] as const) {
+    useLanguage(code, {}, root);
+    expect(sentence('He said "no!"')).toBe('He said "no!".');
+  }
+});

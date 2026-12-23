@@ -19,6 +19,9 @@ export interface LogState {
 
 export const EMPTY_LOG: LogState = { entries: [], open: false };
 
+// 希伯来语用直引号。引号前面已经有句末标点才算收尾；别的语言不认直引号。
+const HEBREW_QUOTE_END = /[.?!…]\u2069*"\u2069*$/;
+
 /** 结尾不是标点或空格就补一个句点。 */
 export function sentence(text: string): string {
   // 中文、日文界面里还没迁的英文句子仍用英文句号。
@@ -28,7 +31,10 @@ export function sentence(text: string): string {
       ? '。'
       : '.';
   // ؟ ، ؛ ۔ 是阿拉伯语的问号、逗号、分号、句号。从右往左的语言里标点后面可能还有隔离符。
-  return capitalizeShown(text) + (/[.,;?! 。，！？；…”“»」』؟،؛۔]\u2069*$/.test(text) ? '' : stop);
+  const ended =
+    /[.,;?! 。，！？；…”“»」』؟،؛۔]\u2069*$/.test(text) ||
+    (language() === 'he' && HEBREW_QUOTE_END.test(text));
+  return capitalizeShown(text) + (ended ? '' : stop);
 }
 
 // ” 和 … 别的语言也用来收尾，只有跟在中文、日文的字和标点后面时才不加空格。
