@@ -425,6 +425,11 @@
   opacity: 0.6;
 }
 
+/* 原版的标签是单行的文字，挤一点时伸到边框上也不换行：换出来的第二行会掉到标签外面。 */
+.pd-tab-text {
+  white-space: nowrap;
+}
+
 /* 见 Words.tsx。 */
 .pd-word {
   display: inline-block;

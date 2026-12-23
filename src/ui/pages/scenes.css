@@ -31,6 +31,8 @@
 
 .pd-amulet-page {
   gap: calc(var(--px) * 8);
+  /* 转动的光芒比手机竖屏宽，不让页面能横向滚动。 */
+  overflow-x: hidden;
 }
 
 .pd-amulet {
@@ -114,6 +116,11 @@
   display: grid;
   width: calc(var(--px) * 72);
   height: calc(var(--px) * 20);
+}
+
+/* 原版按钮上的字只有一行。别的语言的「游戏结束」比按钮里面宽一点时伸到边框上，不换行。 */
+.pd-surface-over > .pd-button {
+  white-space: nowrap;
 }
 
 .pd-archs-reversed > div {

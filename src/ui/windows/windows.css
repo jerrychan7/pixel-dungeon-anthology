@@ -113,6 +113,13 @@
   gap: var(--px);
 }
 
+/* 挑战的每一项连外框高 18，和原版 WndChallenges 的 BTN_HEIGHT 一样。外框另算的话每项高 20，
+   手机横屏时整个窗口比屏幕高出两个像素。 */
+.pd-list > .pd-checkbox {
+  box-sizing: border-box;
+  min-height: calc(var(--px) * 18);
+}
+
 .pd-perks {
   margin: 0;
   padding-inline-start: calc(var(--px) * 8);
