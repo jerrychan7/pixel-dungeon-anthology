@@ -14,7 +14,7 @@ export default {
     wellOfHealth: '回復の泉',
     wellOfAwareness: '知覚の泉',
     wellOfTransmutation: '変異の井戸',
-    alchemy: '錬金鍋',
+    alchemy: '錬金釜',
     garden: '庭園',
     statue: '生ける彫像',
     ghost: '悲しげな幽霊',

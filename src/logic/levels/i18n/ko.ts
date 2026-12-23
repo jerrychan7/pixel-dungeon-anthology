@@ -30,7 +30,7 @@ export default {
     toxicTrapName: '독가스 함정',
     fireTrapName: '화염 함정',
     paralyticTrapName: '마비가스 함정',
-    poisonTrapName: '독 다트 함정',
+    poisonTrapName: '맹독다트 함정',
     alarmTrapName: '경보 함정',
     lightningTrapName: '번개 함정',
     grippingTrapName: '쇠덫 함정',

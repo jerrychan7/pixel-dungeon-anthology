@@ -26,7 +26,7 @@ export default {
     signName: 'Schild',
     wellName: 'Brunnen',
     emptyWellName: 'versiegter Brunnen',
-    toxicTrapName: 'Giftgas-Falle',
+    toxicTrapName: 'Falle mit giftigem Gas',
     fireTrapName: 'Feuerfalle',
     paralyticTrapName: 'Falle mit lähmendem Gas',
     poisonTrapName: 'Giftpfeil-Falle',

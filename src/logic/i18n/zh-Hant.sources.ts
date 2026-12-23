@@ -9,11 +9,7 @@ export default {
   'Journal.wellOfHealth': ['shattered', 'journal.notes$landmark.well_of_health'],
   'Journal.wellOfAwareness': ['shattered', 'journal.notes$landmark.well_of_awareness'],
   'Journal.wellOfTransmutation': ['remixed', 'Journal_WellTransmut'],
-  'Journal.alchemy': {
-    from: ['shattered', 'journal.notes$landmark.alchemy'],
-    edits: [['鍊', '煉']],
-    reason: '和地形名统一写法',
-  },
+  'Journal.alchemy': { own: '按译名表（remixed:Journal_Alchemy）' },
   'Journal.garden': ['shattered', 'journal.notes$landmark.garden'],
   'Journal.statue': ['shattered', 'actors.mobs.statue.name'],
   'Journal.ghost': ['shattered', 'actors.mobs.npcs.ghost.name'],

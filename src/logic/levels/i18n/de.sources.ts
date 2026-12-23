@@ -25,7 +25,7 @@ export default {
   'Level.signName': ['remixed', 'Level_TileSign'],
   'Level.wellName': ['shattered', 'levels.level.well_name'],
   'Level.emptyWellName': ['shattered', 'levels.level.empty_well_name'],
-  'Level.toxicTrapName': ['shattered', 'levels.traps.toxictrap.name'],
+  'Level.toxicTrapName': { own: '按译名表（remixed:Level_TileToxicTrap）' },
   'Level.fireTrapName': ['remixed', 'Level_TileFireTrap'],
   'Level.paralyticTrapName': ['remixed', 'Level_TileParalyticTrap'],
   'Level.poisonTrapName': ['remixed', 'Level_TilePoisonTrap'],

@@ -36,7 +36,7 @@ export default {
   'Level.summoningTrapName': ['remixed', 'Level_TileSummoningTrap'],
   'Level.inactiveTrapName': ['shattered', 'levels.level.inactive_trap_name'],
   'Level.bookshelfName': ['shattered', 'levels.level.bookshelf_name'],
-  'Level.alchemyName': ['shattered', 'levels.level.alchemy_name'],
+  'Level.alchemyName': { own: '按译名表（remixed:Journal_Alchemy）' },
   'Level.chasmDesc': ['shattered', 'levels.level.chasm_desc'],
   'Level.waterDesc': ['shattered', 'levels.level.water_desc'],
   'Level.entranceDesc': ['shattered', 'levels.level.entrance_desc'],

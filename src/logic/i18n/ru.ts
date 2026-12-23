@@ -14,7 +14,7 @@ export default {
     wellOfHealth: 'источник жизни',
     wellOfAwareness: 'источник мудрости',
     wellOfTransmutation: 'Источник Трансмутации',
-    alchemy: 'алхимический котел',
+    alchemy: 'Алхимический котёл',
     garden: 'тайный сад',
     statue: 'живая статуя',
     ghost: 'печальный призрак',

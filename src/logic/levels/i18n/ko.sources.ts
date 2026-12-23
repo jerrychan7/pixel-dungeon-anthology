@@ -29,7 +29,7 @@ export default {
   'Level.toxicTrapName': ['remixed', 'Level_TileToxicTrap'],
   'Level.fireTrapName': ['remixed', 'Level_TileFireTrap'],
   'Level.paralyticTrapName': ['remixed', 'Level_TileParalyticTrap'],
-  'Level.poisonTrapName': ['shattered', 'levels.traps.poisondarttrap.name'],
+  'Level.poisonTrapName': { own: '按译名表（remixed:Level_TilePoisonTrap）' },
   'Level.alarmTrapName': ['remixed', 'Level_TileAlarmTrap'],
   'Level.lightningTrapName': ['remixed', 'LightningTrap_Name'],
   'Level.grippingTrapName': ['shattered', 'levels.traps.grippingtrap.name'],

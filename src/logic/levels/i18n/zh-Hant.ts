@@ -37,7 +37,7 @@ export default {
     summoningTrapName: '召喚陷阱',
     inactiveTrapName: '已觸發的陷阱',
     bookshelfName: '書架',
-    alchemyName: '煉金釜',
+    alchemyName: '煉藥鍋',
     chasmDesc: '你看不到底。',
     waterDesc: '著火時踏進水裡即可滅火。',
     entranceDesc: '通向上一層的樓梯。',

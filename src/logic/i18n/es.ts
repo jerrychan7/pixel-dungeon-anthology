@@ -14,7 +14,7 @@ export default {
     wellOfHealth: 'pozo de vitalidad',
     wellOfAwareness: 'pozo del conocimiento',
     wellOfTransmutation: 'Pozo de la Transmutación',
-    alchemy: 'caldero de alquimia',
+    alchemy: 'Olla de alquimia',
     garden: 'jardín',
     statue: 'estatua animada',
     ghost: 'fantasma triste',
