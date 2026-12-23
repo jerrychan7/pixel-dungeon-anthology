@@ -41,5 +41,9 @@ export default {
     reason: '按术语表、上下文和原版意思改过',
   },
   'WaterOfTransmutation.tileDesc': ['remixed', 'WaterOfTransmutation_Info'],
-  'Web.tileDesc': ['remixed', 'Web_Info'],
+  'Web.tileDesc': {
+    from: ['remixed', 'Web_Info'],
+    edits: [['esta', 'está']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
 } satisfies TranslationSources<typeof en>;

@@ -27,14 +27,14 @@ export default {
     info: 'Esta arma metálica está diseñada para mantener la punta por delante mientras viaja por el aire.',
   },
   MissileWeapon: {
-    title: 'arma a distancia',
-    yes: 'Sí, se lo que estoy haciendo',
+    title: 'Arma a distancia',
+    yes: 'Sí, sé lo que estoy haciendo',
     no: 'No, he cambiado de opinión',
     sure: '¿De verdad quieres equiparla como arma cuerpo a cuerpo?',
     average: '\n\nEl daño promedio de esta arma es de {damage} puntos por golpe. ',
     encumbered: 'Te falta fuerza: atacas con menos precisión y velocidad con esta arma: {name}.',
-    strong: 'Gracias a tu gran fuerza, tu daño de ataque con {name} ha aumentado.',
-    held: '\n\nSostienes la {name} preparada.',
+    strong: 'Gracias a tu gran fuerza, tu daño de ataque aumenta con esta arma: {name}.',
+    held: '\n\nTienes preparada esta arma: {name}.',
   },
   Shuriken: {
     name: 'shuriken',

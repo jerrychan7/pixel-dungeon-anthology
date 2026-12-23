@@ -7,7 +7,7 @@ import type { Translation } from '@shared/i18n';
 export default {
   Mob: {
     died: 'Oyes algo morir a lo lejos.',
-    description: '¡Pronto tendremos una descripción más fiable!',
+    description: '¡La descripción de verdad llegará pronto!',
     yell: '{name}: "{line}" ',
     exp: '{exp}EXP',
   },
@@ -37,19 +37,19 @@ export default {
   },
   Bat: {
     name: 'murciélago vampiro',
-    defenseVerb: 'esquivado',
+    defenseVerb: 'esquivó',
     desc: 'Estos enérgicos y tenaces habitantes de los techos de las cuevas pueden derrotar a enemigos mucho mayores que ellos, ya que se curan vida con cada ataque consecutivo.',
   },
   Brute: {
     name: 'gnoll fiero',
     desc: 'Los brutos son los más grandes, fuertes y resistentes de los gnolls. Cuando están heridos de gravedad se vuelven locos, infligiendo más daño a sus enemigos.',
-    enraged: '¡ {name} está furioso!',
+    enraged: '¡{name} está furioso!',
     enragedStatus: 'enfurecido',
   },
   Crab: {
     name: 'cangrejo de alcantarilla',
-    defenseVerb: 'desviado',
-    desc: 'Estos grandes cangrejos están en lo alto de la cadena alimenticia de las alcantarillas. Son extremadamente rápidos y su duro exoesqueleto puede resistir flechas potentes.',
+    defenseVerb: 'desvió',
+    desc: 'Estos grandes cangrejos están en lo alto de la cadena alimenticia de las alcantarillas. Son extremadamente rápidos y su duro exoesqueleto puede resistir golpes potentes.',
   },
   CursePersonification: {
     name: 'encarnación de la maldición',
@@ -57,7 +57,7 @@ export default {
   },
   DM300: {
     name: 'DM-300',
-    desc: 'Estas máquinas fueron creadas por los enanos hace siglos. Más tarde, los enanos las reemplazaron por golems, elementales e incluso demonios. Finalmente esto llevo al declive de su civilización. El DM-300 y otras máquinas similares eran usadas para la construcción y minería, y en algunos casos, para defender la ciudad.',
+    desc: 'Estas máquinas fueron creadas por los enanos hace siglos. Más tarde, los enanos las reemplazaron por golems, elementales e incluso demonios. Finalmente esto llevó al declive de su civilización. El DM-300 y otras máquinas similares eran usadas para la construcción y minería, y en algunos casos, para defender la ciudad.',
     otherName: 'DM-350',
     repairs: '¡El DM-300 se repara a sí mismo!',
     missionFailed: 'Misión fallida. Apagando sistema.',
@@ -69,12 +69,12 @@ export default {
   },
   Eye: {
     name: 'ojo del mal',
-    desc: 'Otro de los nombres de estos demonios es "orbe del odio", porque al ver a un enemigo usa su mirada de la muerte de forma imprudente, a veces ignorando e hiriendo a sus aliados.',
-    deathgaze: 'La mirada mortal del {name} te ha matado...',
+    desc: 'Otro de los nombres de este demonio es "orbe del odio", porque al ver a un enemigo usa su mirada de la muerte de forma imprudente, a veces ignorando e hiriendo a sus aliados.',
+    deathgaze: '{name}: su mirada mortal te ha matado...',
   },
   FetidRat: {
     name: 'rata fétida',
-    defenseVerb: 'esquivado',
+    defenseVerb: 'esquivó',
     desc: 'Esta rata marsupial es mucho más grande que otras. Está rodeada por una nube fétida.',
   },
   Gnoll: {
@@ -83,7 +83,7 @@ export default {
   },
   Golem: {
     name: 'golem',
-    defenseVerb: 'bloqueado',
+    defenseVerb: 'bloqueó',
     desc: 'Los enanos trataron de combinar su conocimiento de la mecánica con la vinculación elemental que acababan de descubrir. Usaban los espíritus de la tierra como almas para los cuerpos mecánicos de los golems, pensando que podrían controlarlos mejor. A pesar de esto, el error más pequeño en el ritual podía echarlo todo a perder.',
   },
   Goo: {
@@ -96,7 +96,7 @@ export default {
   },
   King: {
     name: 'Rey de los Enanos',
-    defenseVerb: 'desviado',
+    defenseVerb: 'desvió',
     desc: 'El último rey de los enanos fue conocido por su profundo conocimiento de los procesos de la vida y la muerte. Persuadió a miembros de su corte para que participasen en un ritual que debía haberles concedido la juventud eterna. Al final él fue el único que la consiguió... y además un ejército de no-muertos como premio.',
     otherName: 'Rey de los Enanos no-muerto',
     cannotKill: 'No puedes matarme, {hero}... Soy... inmortal...',
@@ -105,7 +105,7 @@ export default {
   },
   Undead: {
     name: 'enano no-muerto',
-    defenseVerb: 'bloqueado',
+    defenseVerb: 'bloqueó',
     desc: 'Estos enanos no muertos, resucitados por el Rey de los Enanos, fueron miembros de su corte. Parecen esqueletos con una increíble cantidad de vello facial.',
   },
   Mimic: {
@@ -114,13 +114,13 @@ export default {
   },
   Monk: {
     name: 'enano monje',
-    defenseVerb: 'desviado',
+    defenseVerb: 'desvió',
     desc: 'Estos monjes son fanáticos, que se dedicaron a proteger los secretos de su ciudad de cualquier extranjero. No usan armadura o armas, confiando plenamente en el arte del combate mano a mano.',
     disarm: '¡{name} te ha quitado {weapon} de las manos!',
   },
   Piranha: {
     name: 'piraña gigante',
-    desc: 'Estos peces carnívoros no son naturales de las piscinas subterráneas. Fueron criadas específicamente para proteger las cámaras del tesoro sumergidas.',
+    desc: 'Estos peces carnívoros no son naturales de las piscinas subterráneas. Fueron criados específicamente para proteger las cámaras del tesoro sumergidas.',
   },
   Rat: {
     name: 'rata marsupial',
@@ -128,7 +128,7 @@ export default {
   },
   Scorpio: {
     name: 'escorpión',
-    desc: 'Estos demonios arácnidos evitan el combate cercano a toda costa, disparando proyectiles paralizantes desde lejos.',
+    desc: 'Estos demonios arácnidos evitan el combate cercano a toda costa, disparando desde lejos púas dentadas que dejan lisiado.',
   },
   Senior: {
     name: 'monje mayor',
@@ -136,15 +136,15 @@ export default {
   Shaman: {
     name: 'gnoll chamán',
     desc: 'Los gnolls más inteligentes pueden dominar la magia chamánica. El gnoll chamán prefiere luchar con hechizos para compensar su falta de fuerza, y no duda en usarlos contra quienes cuestionan su posición en la tribu.',
-    lightning: 'El rayo del {name} te ha matado...',
+    lightning: '{name}: su rayo te ha matado...',
   },
   Shielded: {
     name: 'bruto blindado',
-    defenseVerb: 'bloqueado',
+    defenseVerb: 'bloqueó',
   },
   Skeleton: {
     name: 'esqueleto',
-    defenseVerb: 'bloqueado',
+    defenseVerb: 'bloqueó',
     desc: 'Los esqueletos están compuestos de huesos de los cadáveres de desafortunados aventureros y habitantes de la mazmorra, y viven gracias a las emanaciones de magia maligna de las profundidades. Cuando reciben suficiente daño se desintegran en una explosión de huesos.',
     explosion: 'Fuiste asesinado por la explosión de huesos...',
   },
@@ -154,7 +154,7 @@ export default {
   },
   Statue: {
     name: 'estatua animada',
-    desc: 'Podrías pensar que es solo otra fea estatua de esta mazmorra, pero sus brillantes ojos rojos te harían cambiar de opinión. A pesar de que la estatua está hecha de piedra, el _{weapon}_ que tiene entre sus manos parece real.',
+    desc: 'Podrías pensar que es solo otra fea estatua de esta mazmorra, pero sus brillantes ojos rojos te harían cambiar de opinión. A pesar de que la estatua está hecha de piedra, el arma que tiene entre sus manos, _{weapon}_, parece real.',
   },
   Succubus: {
     name: 'súcubo',
@@ -162,7 +162,7 @@ export default {
   },
   Swarm: {
     name: 'enjambre de moscas',
-    defenseVerb: 'esquivado',
+    defenseVerb: 'esquivó',
     desc: 'El mortal enjambre de moscas zumba enojado. Cada ataque no mágico lo dividirá en dos más pequeños pero igualmente peligrosos.',
   },
   Tengu: {
@@ -175,8 +175,8 @@ export default {
   Thief: {
     name: 'ladrón loco',
     desc: 'Los niveles más bajos de la mazmorra siempre han sido escondite de todo tipo de criminales. No todos ellos pueden mantener la mente lúcida durante sus largos periodos sin luz solar. Hace mucho que esos bandidos y ladrones olvidaron quiénes son y por qué roban.',
-    stole: '¡ {name} te ha robado {item} !',
-    carries: '\n\n{name} lleva un _{item}_. Obviamente, robado.',
+    stole: '¡{name} te ha robado {item}!',
+    carries: '\n\n{name} lleva algo encima: _{item}_. Obviamente, robado.',
   },
   Warlock: {
     name: 'enano brujo',
@@ -185,7 +185,7 @@ export default {
   },
   Wraith: {
     name: 'espectro',
-    defenseVerb: 'esquivado',
+    defenseVerb: 'esquivó',
     desc: 'Un espectro es un vengativo espíritu de un pecador, cuya tumba fue perturbada. Siendo una entidad etérea, es muy difícil golpearle con un arma regular.',
   },
   Yog: {

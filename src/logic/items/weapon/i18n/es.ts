@@ -7,7 +7,7 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   Weapon: {
-    identify: 'Te has familiarizado con {item} y lo identificas. Es {result}.',
+    identify: 'Ya conoces bien este objeto ({item}) y lo identificas: {result}.',
     incompatible:
       '¡La interacción con diferentes tipos de magia ha anulado el encantamiento de esta arma!',
     broken: '{item} (se rompió) :{str}',

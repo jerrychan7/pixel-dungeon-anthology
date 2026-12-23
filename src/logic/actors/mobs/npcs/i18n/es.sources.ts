@@ -51,13 +51,25 @@ export default {
   'Blacksmith.looksBetter': ['remixed', 'Blacksmith_LooksBetter'],
   'Blacksmith.differentItems': ['remixed', 'Blacksmith_Verify1'],
   'Blacksmith.sameType': ['remixed', 'Blacksmith_Verify2'],
-  'Blacksmith.identify': ['remixed', 'Blacksmith_Verify3'],
+  'Blacksmith.identify': {
+    from: ['remixed', 'Blacksmith_Verify3'],
+    edits: [['¡identifícalo', '¡identifícalos']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Blacksmith.cursed': ['remixed', 'Blacksmith_Verify4'],
   'Blacksmith.junk': ['remixed', 'Blacksmith_Verify5'],
   'Blacksmith.cannotReforge': ['remixed', 'Blacksmith_Verify6'],
-  'Blacksmith.desc': ['remixed', 'Blacksmith_Desc'],
+  'Blacksmith.desc': {
+    from: ['remixed', 'Blacksmith_Desc'],
+    edits: [['musculoso', 'delgado']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Ghost.name': ['shattered', 'actors.mobs.npcs.ghost.name'],
-  'Ghost.defenseVerb': ['remixed', 'Ghost_Defense'],
+  'Ghost.defenseVerb': {
+    from: ['remixed', 'Ghost_Defense'],
+    edits: [['esquivado', 'esquivó']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Ghost.desc': ['shattered', 'actors.mobs.npcs.ghost.desc'],
   'Ghost.rose1': {
     from: ['remixed', 'Ghost_Rose1'],
@@ -72,7 +84,11 @@ export default {
   'Ghost.rose2': {
     own: '自译，未经母语者审校',
   },
-  'Ghost.rose3': ['remixed', 'WndSadGhost_Rose'],
+  'Ghost.rose3': {
+    from: ['remixed', 'WndSadGhost_Rose'],
+    edits: [['favor', 'favor,']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Ghost.rat1': {
     from: ['remixed', 'Ghost_Rat1'],
     edits: [['tu,', 'tú,']],
@@ -96,9 +112,17 @@ export default {
   },
   'Ghost.weapon': ['remixed', 'WndSadGhost_Wepon'],
   'Ghost.armor': ['remixed', 'WndSadGhost_Armor'],
-  'Ghost.farewell': ['shattered', 'windows.wndsadghost.farewell'],
+  'Ghost.farewell': {
+    from: ['shattered', 'windows.wndsadghost.farewell'],
+    edits: [['pronto', 'pronto,']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Imp.name': ['shattered', 'actors.mobs.npcs.imp.name'],
-  'Imp.defenseVerb': ['remixed', 'Imp_Defense'],
+  'Imp.defenseVerb': {
+    from: ['remixed', 'Imp_Defense'],
+    edits: [['esquivado', 'esquivó']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Imp.desc': ['remixed', 'Imp_Desc'],
   'Imp.golems1': {
     from: ['remixed', 'Imp_Golems1'],
@@ -112,7 +136,11 @@ export default {
     ],
     reason: '按术语表、上下文和原版意思改过',
   },
-  'Imp.monks1': ['remixed', 'Imp_Monks1'],
+  'Imp.monks1': {
+    from: ['remixed', 'Imp_Monks1'],
+    edits: [['a...digamos', 'a... digamos']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Imp.golems2': ['remixed', 'Imp_Golems2'],
   'Imp.monks2': {
     from: ['remixed', 'Imp_Monks2'],
@@ -125,7 +153,16 @@ export default {
   'Imp.reward': ['shattered', 'windows.wndimpold.reward'],
   'ImpShopkeeper.greetings': ['remixed', 'ImpShopkeeper_Greetings'],
   'ImpShopkeeper.name': ['shattered', 'actors.mobs.npcs.impshopkeeper.name'],
-  'ImpShopkeeper.desc': ['remixed', 'ImpShopkeeper_Desc'],
+  'ImpShopkeeper.desc': {
+    from: ['remixed', 'ImpShopkeeper_Desc'],
+    edits: [
+      [
+        'Diablillos son demonios menores. Ellos no son notables ni por su fuerza, ni por su talento mágico, pero ellos son bastante inteligentes y sociales. Muchos diablillos prefieren vivir y hacer negocios entre no-demonios.',
+        'Los diablillos son demonios menores. No destacan por su fuerza ni por su talento mágico, pero son bastante inteligentes y sociables. Muchos diablillos prefieren vivir y hacer negocios entre quienes no son demonios.',
+      ],
+    ],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'MirrorImage.name': ['shattered', 'actors.mobs.npcs.mirrorimage.name'],
   'MirrorImage.desc': {
     from: ['remixed', 'MirrorImage_Desc'],
@@ -134,7 +171,11 @@ export default {
   },
   'RatKing.name': ['shattered', 'actors.mobs.npcs.ratking.name'],
   'RatKing.notSleeping': ['shattered', 'actors.mobs.npcs.ratking.not_sleeping'],
-  'RatKing.nonsense': ['shattered', 'actors.mobs.npcs.ratking.what_is_it'],
+  'RatKing.nonsense': {
+    from: ['shattered', 'actors.mobs.npcs.ratking.what_is_it'],
+    edits: [['reinar', 'gobernar']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'RatKing.desc': {
     from: ['remixed', 'RatKing_Desc'],
     edits: [['mas grande que una rata', 'más grande que una rata marsupial']],
@@ -145,7 +186,8 @@ export default {
   'Wandmaker.name': ['shattered', 'actors.mobs.npcs.wandmaker.name'],
   'Wandmaker.defenseVerb': {
     from: ['remixed', 'WandMaker_Defense'],
-    reason: '去掉仓库译文首尾的空格',
+    edits: [['absorbido', 'absorbió']],
+    reason: '去掉仓库译文首尾的空格；按术语对照表、对照英文核对意思，改错译、错字和语法',
   },
   'Wandmaker.desc': {
     from: ['remixed', 'WandMaker_Desc'],

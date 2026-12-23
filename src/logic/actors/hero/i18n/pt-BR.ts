@@ -6,7 +6,7 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   Hero: {
-    name: 'você',
+    name: 'herói',
     levelUp: 'Subiu de nível!',
     catchFire: 'Você está pegando fogo!',
     paralysed: 'Você foi paralisado!',

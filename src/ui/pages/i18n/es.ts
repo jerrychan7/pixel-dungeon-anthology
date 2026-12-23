@@ -15,7 +15,7 @@ export default {
   },
   AmuletScene: {
     amulet: 'amuleto de yendor',
-    text: 'Finalmente tienes el Amuleto de Yendor en tus manos. Usando su poder puedes dominar el mundo, traer prosperidad y paz a le gente o lo que sea. En cualquier caso, tu vida cambiará para siempre y este juego acabará aquí. O puedes seguir siendo un simple mortal un poco más.',
+    text: 'Finalmente tienes el Amuleto de Yendor en tus manos. Usando su poder puedes dominar el mundo, traer prosperidad y paz a la gente o lo que sea. En cualquier caso, tu vida cambiará para siempre y este juego acabará aquí. O puedes seguir siendo un simple mortal un poco más.',
     exit: 'Ha sido todo por hoy',
     stay: 'No he acabado todavía',
   },
@@ -53,7 +53,7 @@ export default {
     depthLevel: 'Profundidad: {depth}, nivel: {level}',
     really: '¿De verdad quieres empezar una nueva partida?',
     warning: 'Tu progreso actual será borrado.',
-    yes: 'Si, empezar una nueva partida.',
+    yes: 'Sí, empezar una nueva partida.',
     no: 'No, volver al menú principal.',
     winTheGame: 'Para desbloquear los "Desafíos" gana una partida con cualquier personaje.',
     damagedSave:

@@ -101,19 +101,31 @@ export default {
   },
   'TomeOfMastery.name': ['remixed', 'TomeOfMastery_Name'],
   'TomeOfMastery.info': ['remixed', 'TomeOfMastery_Info'],
-  'TomeOfMastery.chosen': ['remixed', 'TomeOfMastery_Choose'],
+  'TomeOfMastery.chosen': {
+    from: ['remixed', 'TomeOfMastery_Choose'],
+    edits: [['el camino del %s!', 'este camino: {way}!']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Torch.name': ['shattered', 'items.torch.name'],
   'Torch.info': ['remixed', 'Torch_Info'],
   'Weightstone.selectWeapon': ['remixed', 'Weightstone_Select'],
   'Weightstone.fast': {
     from: ['remixed', 'Weightstone_Fast'],
-    edits: [['%s para hacerla mas', '{item} para hacerla más']],
-    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+    edits: [
+      ['%s para hacerla mas', '{item} para hacerla más'],
+      ['hacerla más rápida', 'ganar velocidad'],
+    ],
+    reason:
+      '按术语对照表、对照英文核对意思，改错译、错字和语法；按术语对照表、对照英文核对意思，改错译、错字和语法',
   },
   'Weightstone.accurate': {
     from: ['remixed', 'Weightstone_Accurate'],
-    edits: [['%s para hacerla mas', '{item} para hacerla más']],
-    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+    edits: [
+      ['%s para hacerla mas', '{item} para hacerla más'],
+      ['hacerla más certera', 'ganar puntería'],
+    ],
+    reason:
+      '按术语对照表、对照英文核对意思，改错译、错字和语法；按术语对照表、对照英文核对意思，改错译、错字和语法',
   },
   'Weightstone.choice': ['remixed', 'Weightstone_WndChoice'],
   'Weightstone.forSpeed': ['remixed', 'Weightstone_WndSpeed'],

@@ -81,7 +81,7 @@ export default {
     remasteryName: 'Tomo de Nueva Maestría',
     name: 'Tomo de Maestría',
     info: 'Este libro de cuero usado no es muy gordo, pero de alguna manera sientes que puedes conseguir mucho de él. Recuerda que leer este tomo puede llevarte algo de tiempo.',
-    chosen: '¡Has escogido el camino del {way}!',
+    chosen: '¡Has escogido este camino: {way}!',
   },
   Torch: {
     name: 'antorcha',
@@ -89,8 +89,8 @@ export default {
   },
   Weightstone: {
     selectWeapon: 'Escoge un arma para equilibrar',
-    fast: 'Equilibraste tu {item} para hacerla más rápida',
-    accurate: 'Equilibraste tu {item} para hacerla más certera',
+    fast: 'Equilibraste tu {item} para ganar velocidad',
+    accurate: 'Equilibraste tu {item} para ganar puntería',
     choice: '¿Qué te gustaría equilibrar de tu {item}?',
     forSpeed: 'Velocidad',
     forAccuracy: 'Puntería',

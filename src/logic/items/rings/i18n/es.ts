@@ -54,7 +54,7 @@ export default {
   },
   RingOfHaggler: {
     name: 'Anillo del Regateador',
-    info: 'De hecho este anillo no tiene ningún efecto mágico, pero demuestra a los tenderos y vendedores, que el dueño del anillo es miembro de El Gremio de los Ladrones. Normalmente estarán a favor de hacer un descuento a cambio de inmunidad temporal garantizada. Mejorar este anillo no dará ningún efecto adicional.',
+    info: 'De hecho este anillo no tiene ningún efecto mágico, pero demuestra a los tenderos y vendedores que el dueño del anillo es miembro del Gremio de los Ladrones. Normalmente estarán a favor de hacer un descuento a cambio de inmunidad temporal garantizada. Mejorar este anillo no dará ningún efecto adicional.',
   },
   RingOfHaste: {
     name: 'anillo de velocidad',
@@ -66,7 +66,7 @@ export default {
   },
   RingOfMending: {
     name: 'Anillo de Remendadura',
-    info: 'Este anillo incrementa las propiedades regenerativas del cuerpo, permitiéndole a uno recuperar la salud perdida a un ritmo acelerado. Los anillos degradados decrecerán o incluso detendrán la recuperación natural de salud.',
+    info: 'Este anillo incrementa las propiedades regenerativas del cuerpo, permitiéndole a uno recuperar la salud perdida a un ritmo acelerado. Los anillos degradados disminuirán o incluso detendrán la recuperación natural de salud.',
   },
   RingOfPower: {
     name: 'Anillo de Poder',

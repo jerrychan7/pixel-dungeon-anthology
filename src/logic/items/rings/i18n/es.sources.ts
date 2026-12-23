@@ -65,7 +65,16 @@ export default {
     reason: '只差引号和空白',
   },
   'RingOfHaggler.name': ['remixed', 'RingOfHaggler_Name'],
-  'RingOfHaggler.info': ['remixed', 'RingOfHaggler_Info'],
+  'RingOfHaggler.info': {
+    from: ['remixed', 'RingOfHaggler_Info'],
+    edits: [
+      [
+        'vendedores, que el dueño del anillo es miembro de El',
+        'vendedores que el dueño del anillo es miembro del',
+      ],
+    ],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'RingOfHaste.name': ['shattered', 'items.rings.ringofhaste.name'],
   'RingOfHaste.info': {
     from: ['remixed', 'RingOfHaste_Info'],
@@ -75,7 +84,11 @@ export default {
   'RingOfHerbalism.name': ['remixed', 'RingOfHerbalism_Name'],
   'RingOfHerbalism.info': ['remixed', 'RingOfHerbalism_Info'],
   'RingOfMending.name': ['remixed', 'RingOfMending_Name'],
-  'RingOfMending.info': ['remixed', 'RingOfMending_Info'],
+  'RingOfMending.info': {
+    from: ['remixed', 'RingOfMending_Info'],
+    edits: [['decrecerán', 'disminuirán']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'RingOfPower.name': ['remixed', 'RingOfPower_Name'],
   'RingOfPower.info': {
     from: ['remixed', 'RingOfPower_Info'],

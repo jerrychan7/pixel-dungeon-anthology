@@ -19,7 +19,8 @@ export default {
   },
   'MeleeWeapon.damage': {
     from: ['remixed', 'MeleeWeapon_Info2a'],
-    reason: '只差引号和空白',
+    edits: [['%d puntos por golpe', '{damage} puntos por golpe.']],
+    reason: '只差引号和空白；按术语对照表、对照英文核对意思，改错译、错字和语法',
   },
   'MeleeWeapon.typicalDamage': {
     from: ['remixed', 'MeleeWeapon_Info2b'],
@@ -27,7 +28,9 @@ export default {
   },
   'MeleeWeapon.tooHeavy': {
     from: ['remixed', 'MeleeWeapon_Info2c'],
-    reason: '把 MeleeWeapon_Info2c 几段拼成整句',
+    edits: [['este', 'esta']],
+    reason:
+      '把 MeleeWeapon_Info2c 几段拼成整句；按术语对照表、对照英文核对意思，改错译、错字和语法',
   },
   'MeleeWeapon.balance.fast': {
     own: '自译，未经母语者审校',
@@ -67,7 +70,9 @@ export default {
   },
   'MeleeWeapon.strong': {
     from: ['remixed', 'MeleeWeapon_Info6b'],
-    reason: '把 MeleeWeapon_Info6b 几段拼成整句',
+    edits: [['con %s ha aumentado.', 'aumenta con esta arma: {name}.']],
+    reason:
+      '把 MeleeWeapon_Info6b 几段拼成整句；按术语对照表、对照英文核对意思，改错译、错字和语法',
   },
   'MeleeWeapon.held': {
     own: '自译，未经母语者审校',
@@ -101,13 +106,21 @@ export default {
     reason: '只差引号和空白',
   },
   'Mace.name': ['shattered', 'items.weapon.melee.mace.name'],
-  'Mace.info': ['remixed', 'Mace_Info'],
+  'Mace.info': {
+    from: ['remixed', 'Mace_Info'],
+    edits: [['este', 'esta']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Quarterstaff.name': {
     from: ['shattered', 'items.weapon.melee.quarterstaff.name'],
     edits: [['lanza larga', 'bastón']],
     reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
   },
-  'Quarterstaff.info': ['shattered', 'items.weapon.melee.quarterstaff.desc'],
+  'Quarterstaff.info': {
+    from: ['shattered', 'items.weapon.melee.quarterstaff.desc'],
+    edits: [['reforzadas', 'reforzados']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'ShortSword.selectWeapon': ['remixed', 'ShortSword_Select'],
   'ShortSword.reforged': ['remixed', 'ShortSword_Reforged'],
   'ShortSword.notBoomerang': {

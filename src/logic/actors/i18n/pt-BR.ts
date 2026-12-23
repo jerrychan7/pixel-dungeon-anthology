@@ -9,7 +9,7 @@ export default {
     name: 'criatura',
     youMissed: '{enemy} {verb} seu ataque',
     smbMissed: '{enemy} {verb} o ataque de {attacker}',
-    outOfParalysis: 'A dor tirou {name} da paralisia',
+    outOfParalysis: '{name}: a dor rompeu a paralisia',
     hit: '{attacker} bateu em {defender}',
     kill: '{name} matou você...',
     defeat: '{attacker} derrotou {defender}',

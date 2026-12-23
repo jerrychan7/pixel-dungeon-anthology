@@ -119,14 +119,22 @@ export default {
   'ResultDescriptions.poison': ['remixed', 'ResultDescriptions_Poison'],
   'ResultDescriptions.gas': ['remixed', 'ResultDescriptions_Gas'],
   'ResultDescriptions.bleeding': ['remixed', 'ResultDescriptions_Bleeding'],
-  'ResultDescriptions.ooze': ['remixed', 'ResultDescriptions_Ooze'],
+  'ResultDescriptions.ooze': {
+    from: ['remixed', 'ResultDescriptions_Ooze'],
+    edits: [['caústico en el nivel %d', 'cáustico en el nivel {depth}']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'ResultDescriptions.fall': ['remixed', 'ResultDescriptions_Fall'],
   'ResultDescriptions.win': ['shattered', 'rankings$record.won'],
   'ResultDescriptions.viscosity': {
     own: '自译，未经母语者审校',
   },
   'WndStory.sewers': ['remixed', 'WndStory_Sewers'],
-  'WndStory.prison': ['remixed', 'WndStory_Prision'],
+  'WndStory.prison': {
+    from: ['remixed', 'WndStory_Prision'],
+    edits: [['ha', 'a']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'WndStory.caves': {
     from: ['remixed', 'WndStory_Caves'],
     edits: [

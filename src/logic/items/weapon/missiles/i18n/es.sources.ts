@@ -25,10 +25,16 @@ export default {
     edits: [['mantener su punta recta', 'mantener la punta por delante']],
     reason: '按术语表、上下文和原版意思改过',
   },
-  'MissileWeapon.title': ['remixed', 'MissileWeapon_Missiles'],
+  'MissileWeapon.title': {
+    from: ['remixed', 'MissileWeapon_Missiles'],
+    edits: [['arma', 'Arma']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'MissileWeapon.yes': {
     from: ['remixed', 'MissileWeapon_Yes'],
-    reason: '更高次序仓库里同一句英文用在别的东西上，不套用',
+    edits: [['se', 'sé']],
+    reason:
+      '更高次序仓库里同一句英文用在别的东西上，不套用；按术语对照表、对照英文核对意思，改错译、错字和语法',
   },
   'MissileWeapon.no': {
     from: ['remixed', 'MissileWeapon_No'],
@@ -43,10 +49,15 @@ export default {
   'MissileWeapon.encumbered': {
     own: '自译，未经母语者审校',
   },
-  'MissileWeapon.strong': ['remixed', 'MissileWeapon_Info3'],
+  'MissileWeapon.strong': {
+    from: ['remixed', 'MissileWeapon_Info3'],
+    edits: [['con %s ha aumentado.', 'aumenta con esta arma: {name}.']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'MissileWeapon.held': {
     from: ['remixed', 'MissileWeapon_Info4'],
-    reason: '只差引号和空白',
+    edits: [['Sostienes la %s preparada.', 'Tienes preparada esta arma: {name}.']],
+    reason: '只差引号和空白；按术语对照表、对照英文核对意思，改错译、错字和语法',
   },
   'Shuriken.name': {
     own: '自译，未经母语者审校',

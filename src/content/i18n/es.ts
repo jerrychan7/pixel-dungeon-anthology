@@ -93,7 +93,7 @@ export default {
     poison: 'Muerto por envenenamiento en el nivel {depth}',
     gas: 'Muerto por gas tóxico en el nivel {depth}',
     bleeding: 'Desangrado hasta morir en el nivel {depth}',
-    ooze: 'Asesinado por el cieno caústico en el nivel {depth}',
+    ooze: 'Asesinado por el cieno cáustico en el nivel {depth}',
     fall: 'Muerto al caer en el nivel {depth}',
     win: 'Obtenido el Amuleto de Yendor',
     viscosity: 'glifo de viscosidad',
@@ -102,7 +102,7 @@ export default {
     sewers:
       'La mazmorra descansa justo bajo la ciudad, y sus niveles superiores constituyen el alcantarillado de la misma. Al ser teóricamente parte de la ciudad, estos niveles no son muy peligrosos. Nadie diría que son un sitio seguro, pero al menos no encontrarás magia maligna por aquí.',
     prison:
-      'Hace muchos años se construyó una prisión subterránea aquí, para los criminales más peligrosos. Entonces parecía una buena idea, porque era bastante difícil escapar de ahí. Pero pronto, unos vapores oscuros empezaron ha ascender de las profundidades, enloqueciendo a guardias y prisioneros. Al final la prisión fue abandonada, pero algunos convictos quedaron atrapados aquí.',
+      'Hace muchos años se construyó una prisión subterránea aquí, para los criminales más peligrosos. Entonces parecía una buena idea, porque era bastante difícil escapar de ahí. Pero pronto, unos vapores oscuros empezaron a ascender de las profundidades, enloqueciendo a guardias y prisioneros. Al final la prisión fue abandonada, pero algunos convictos quedaron atrapados aquí.',
     caves:
       'Las cuevas que se extienden bajo la prisión abandonada están escasamente pobladas. Están demasiado profundas para ser explotadas por la ciudad, y tienen muy pocos minerales para interesar a los enanos. En el pasado había un puesto comercial en algún lugar de esta ruta entre ambos pueblos, pero ha sucumbido desde el declive de la metrópolis de los enanos. Ahora, solo los omnipresentes gnolls y animales subterráneos viven por aquí.',
     metropolis:

@@ -42,11 +42,11 @@ export default {
   WndBlacksmith: {
     name: 'herrero troll',
     prompt:
-      'De acuerdo, un trato es un trato. Esto es lo que puedo hacer por ti: puedo re-forjar 2 objetos y convertirlos en uno de mejor calidad.',
-    select: 'Selecciona un articulo para re-forjar',
+      'De acuerdo, un trato es un trato. Esto es lo que puedo hacer por ti: puedo reforjar 2 objetos y convertirlos en uno de mejor calidad.',
+    select: 'Selecciona un artículo para reforjar',
     firstItem: 'primer objeto',
     secondItem: 'segundo objeto',
-    reforge: 'Forjarlos',
+    reforge: 'Reforjarlos',
   },
   WndChallenges: {
     title: 'Desafíos',
@@ -88,7 +88,7 @@ export default {
     foodEaten: 'Comida Consumida',
     potionsCooked: 'Pociones cocinadas',
     ankhsUsed: 'Ankhs usados',
-    error: 'Incapaz de cargar información adicional',
+    error: 'No se ha podido cargar la información adicional',
   },
   WndSettings: {
     label: 'Opciones',
@@ -99,7 +99,7 @@ export default {
     immersive: 'Modo inmersivo',
     brightness: 'Brillo',
     quickslot: '2.º acceso rápido',
-    music: 'Musica',
+    music: 'Música',
     sound: 'Sonido',
   },
 } satisfies Translation<typeof en, 'es'>;

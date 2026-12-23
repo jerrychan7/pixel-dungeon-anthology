@@ -48,7 +48,7 @@ export default {
   },
   WandOfDisintegration: {
     name: 'varita de desintegración',
-    info: 'Esta varita emite un haz de energía destructiva, que atraviesa todas las criaturas en su camino. Cuantas más blancos golpee, más daño causará a cada uno de ellos.',
+    info: 'Esta varita emite un haz de energía destructiva, que atraviesa todas las criaturas en su camino. Cuantos más blancos golpee, más daño causará a cada uno de ellos.',
   },
   WandOfFirebolt: {
     name: 'Varita de Fuego',
@@ -101,7 +101,7 @@ export default {
   },
   WandOfTeleportation: {
     name: 'Varita de Teletransportación',
-    teleported: '{name} ha teletransportado {target} a algún lugar',
+    teleported: '{name} ha teletransportado a {target} a algún lugar',
     nothing: 'no ha pasado nada',
     info: 'Un disparo de esta varita teletransportará a una criatura en contra de su voluntad a un lugar al azar en el mismo nivel.',
   },

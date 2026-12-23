@@ -6,7 +6,16 @@ import type { en } from './en';
 // own 是没照抄的原因。
 export default {
   'Mob.died': ['remixed', 'Mob_Died'],
-  'Mob.description': ['remixed', 'Mob_Desc'],
+  'Mob.description': {
+    from: ['remixed', 'Mob_Desc'],
+    edits: [
+      [
+        '¡Pronto tendremos una descripción más fiable!',
+        '¡La descripción de verdad llegará pronto!',
+      ],
+    ],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Mob.yell': {
     own: '自译，未经母语者审校',
   },
@@ -22,15 +31,31 @@ export default {
   'Albino.name': ['shattered', 'actors.mobs.albino.name'],
   'Bandit.name': ['shattered', 'actors.mobs.bandit.name'],
   'Bat.name': ['shattered', 'actors.mobs.bat.name'],
-  'Bat.defenseVerb': ['remixed', 'Bat_Defense'],
+  'Bat.defenseVerb': {
+    from: ['remixed', 'Bat_Defense'],
+    edits: [['esquivado', 'esquivó']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Bat.desc': ['remixed', 'Bat_Desc'],
   'Brute.name': ['shattered', 'actors.mobs.brute.name'],
   'Brute.desc': ['remixed', 'Brute_Desc'],
-  'Brute.enraged': ['remixed', 'Brute_Enraged'],
+  'Brute.enraged': {
+    from: ['remixed', 'Brute_Enraged'],
+    edits: [['¡ %s', '¡{name}']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Brute.enragedStatus': ['shattered', 'actors.mobs.brute.enraged'],
   'Crab.name': ['shattered', 'actors.mobs.crab.name'],
-  'Crab.defenseVerb': ['shattered', 'actors.mobs.monk.parried'],
-  'Crab.desc': ['remixed', 'Crab_Desc'],
+  'Crab.defenseVerb': {
+    from: ['shattered', 'actors.mobs.monk.parried'],
+    edits: [['desviado', 'desvió']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
+  'Crab.desc': {
+    from: ['remixed', 'Crab_Desc'],
+    edits: [['flechas', 'golpes']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'CursePersonification.name': {
     own: '自译，未经母语者审校',
   },
@@ -38,7 +63,11 @@ export default {
     own: '自译，未经母语者审校',
   },
   'DM300.name': ['shattered', 'actors.mobs.dm300.name'],
-  'DM300.desc': ['remixed', 'DM300_Desc'],
+  'DM300.desc': {
+    from: ['remixed', 'DM300_Desc'],
+    edits: [['llevo', 'llevó']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'DM300.otherName': {
     own: '自译，未经母语者审校',
   },
@@ -57,10 +86,22 @@ export default {
     reason: '按术语对照表统一，顺带改错字和语法',
   },
   'Eye.name': ['shattered', 'actors.mobs.eye.name'],
-  'Eye.desc': ['remixed', 'Eye_Desc'],
-  'Eye.deathgaze': ['remixed', 'Eye_Kill'],
+  'Eye.desc': {
+    from: ['remixed', 'Eye_Desc'],
+    edits: [['estos demonios', 'este demonio']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
+  'Eye.deathgaze': {
+    from: ['remixed', 'Eye_Kill'],
+    edits: [['La mirada mortal del %s', '{name}: su mirada mortal']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'FetidRat.name': ['shattered', 'actors.mobs.fetidrat.name'],
-  'FetidRat.defenseVerb': ['remixed', 'Bat_Defense'],
+  'FetidRat.defenseVerb': {
+    from: ['remixed', 'Bat_Defense'],
+    edits: [['esquivado', 'esquivó']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'FetidRat.desc': {
     from: ['remixed', 'FetidRat_Desc'],
     edits: [['mas', 'más']],
@@ -80,7 +121,11 @@ export default {
   'Golem.name': {
     own: '自译，未经母语者审校',
   },
-  'Golem.defenseVerb': ['shattered', 'actors.mobs.golem.def_verb'],
+  'Golem.defenseVerb': {
+    from: ['shattered', 'actors.mobs.golem.def_verb'],
+    edits: [['bloqueado', 'bloqueó']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Golem.desc': ['remixed', 'Golem_Desc'],
   'Goo.name': ['shattered', 'actors.mobs.goo.name'],
   'Goo.desc': {
@@ -102,7 +147,11 @@ export default {
     own: '自译，未经母语者审校',
   },
   'King.name': ['remixed', 'King_Name'],
-  'King.defenseVerb': ['shattered', 'actors.mobs.monk.parried'],
+  'King.defenseVerb': {
+    from: ['shattered', 'actors.mobs.monk.parried'],
+    edits: [['desviado', 'desvió']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'King.desc': {
     from: ['remixed', 'King_Desc'],
     edits: [
@@ -119,7 +168,11 @@ export default {
   'King.arise': ['remixed', 'King_Info2'],
   'King.howDare': ['remixed', 'King_Info3'],
   'Undead.name': ['remixed', 'Undead_Name'],
-  'Undead.defenseVerb': ['remixed', 'Undead_Defense'],
+  'Undead.defenseVerb': {
+    from: ['remixed', 'Undead_Defense'],
+    edits: [['bloqueado', 'bloqueó']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Undead.desc': ['remixed', 'Undead_Desc'],
   'Mimic.name': ['shattered', 'actors.mobs.mimic.name'],
   'Mimic.desc': {
@@ -131,7 +184,11 @@ export default {
     reason: '按术语表、上下文和原版意思改过',
   },
   'Monk.name': ['shattered', 'actors.mobs.monk.name'],
-  'Monk.defenseVerb': ['shattered', 'actors.mobs.monk.parried'],
+  'Monk.defenseVerb': {
+    from: ['shattered', 'actors.mobs.monk.parried'],
+    edits: [['desviado', 'desvió']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Monk.desc': ['remixed', 'Monk_Desc'],
   'Monk.disarm': {
     from: ['remixed', 'Monk_Disarm'],
@@ -142,7 +199,11 @@ export default {
     reason: '改自 remixed:Monk_Disarm：补上缺的空格',
   },
   'Piranha.name': ['shattered', 'actors.mobs.piranha.name'],
-  'Piranha.desc': ['remixed', 'Piranha_Desc'],
+  'Piranha.desc': {
+    from: ['remixed', 'Piranha_Desc'],
+    edits: [['criadas', 'criados']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Rat.name': ['shattered', 'actors.mobs.rat.name'],
   'Rat.desc': {
     from: ['remixed', 'Rat_Desc'],
@@ -155,7 +216,13 @@ export default {
     reason: '按术语对照表统一，顺带改错字和语法',
   },
   'Scorpio.name': ['shattered', 'actors.mobs.scorpio.name'],
-  'Scorpio.desc': ['remixed', 'Scorpio_Desc'],
+  'Scorpio.desc': {
+    from: ['remixed', 'Scorpio_Desc'],
+    edits: [
+      ['proyectiles paralizantes desde lejos.', 'desde lejos púas dentadas que dejan lisiado.'],
+    ],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Senior.name': ['shattered', 'actors.mobs.senior.name'],
   'Shaman.name': ['shattered', 'actors.mobs.shaman.name'],
   'Shaman.desc': {
@@ -168,11 +235,23 @@ export default {
     ],
     reason: '按术语对照表统一，顺带改错字和语法',
   },
-  'Shaman.lightning': ['remixed', 'Shaman_Killed'],
+  'Shaman.lightning': {
+    from: ['remixed', 'Shaman_Killed'],
+    edits: [['El rayo del %s', '{name}: su rayo']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Shielded.name': ['remixed', 'Shielded_Name'],
-  'Shielded.defenseVerb': ['remixed', 'Shielded_Defense'],
+  'Shielded.defenseVerb': {
+    from: ['remixed', 'Shielded_Defense'],
+    edits: [['bloqueado', 'bloqueó']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Skeleton.name': ['shattered', 'actors.mobs.skeleton.name'],
-  'Skeleton.defenseVerb': ['shattered', 'actors.mobs.skeleton.def_verb'],
+  'Skeleton.defenseVerb': {
+    from: ['shattered', 'actors.mobs.skeleton.def_verb'],
+    edits: [['bloqueado', 'bloqueó']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Skeleton.desc': {
     from: ['remixed', 'Skeleton_Desc'],
     reason: '去掉仓库译文首尾的空格',
@@ -189,11 +268,19 @@ export default {
     reason: '去掉仓库译文首尾的空格；按术语对照表、对照英文核对意思，改错译、错字和语法',
   },
   'Statue.name': ['shattered', 'actors.mobs.statue.name'],
-  'Statue.desc': ['remixed', 'Statue_Desc'],
+  'Statue.desc': {
+    from: ['remixed', 'Statue_Desc'],
+    edits: [['_%s_ que tiene entre sus manos', 'arma que tiene entre sus manos, _{weapon}_,']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Succubus.name': ['shattered', 'actors.mobs.succubus.name'],
   'Succubus.desc': ['remixed', 'Succubus_Desc'],
   'Swarm.name': ['shattered', 'actors.mobs.swarm.name'],
-  'Swarm.defenseVerb': ['remixed', 'Swarm_Defense'],
+  'Swarm.defenseVerb': {
+    from: ['remixed', 'Swarm_Defense'],
+    edits: [['esquivado', 'esquivó']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Swarm.desc': {
     from: ['shattered', 'actors.mobs.swarm.desc'],
     edits: [
@@ -220,14 +307,20 @@ export default {
     ],
     reason: '按术语表、上下文和原版意思改过',
   },
-  'Thief.stole': ['remixed', 'Thief_Stole'],
+  'Thief.stole': {
+    from: ['remixed', 'Thief_Stole'],
+    edits: [['¡ %1$s te ha robado %2$s !', '¡{name} te ha robado {item}!']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Thief.carries': {
     from: ['remixed', 'Thief_Carries'],
     edits: [
       ['%1$s', '{name}'],
       ['%2$s', '{item}'],
+      ['un', 'algo encima:'],
     ],
-    reason: '更高次序仓库的这一条换行数和英文不同',
+    reason:
+      '更高次序仓库的这一条换行数和英文不同；按术语对照表、对照英文核对意思，改错译、错字和语法',
   },
   'Warlock.name': ['shattered', 'actors.mobs.warlock.name'],
   'Warlock.desc': {
@@ -237,7 +330,11 @@ export default {
   },
   'Warlock.shadowBolt': ['remixed', 'Warlock_Killed'],
   'Wraith.name': ['shattered', 'actors.mobs.wraith.name'],
-  'Wraith.defenseVerb': ['remixed', 'Wraith_Defense'],
+  'Wraith.defenseVerb': {
+    from: ['remixed', 'Wraith_Defense'],
+    edits: [['esquivado', 'esquivó']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Wraith.desc': ['shattered', 'actors.mobs.wraith.desc'],
   'Yog.name': ['remixed', 'Yog_Name'],
   'Yog.otherName': {

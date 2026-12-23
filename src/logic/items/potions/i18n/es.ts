@@ -8,7 +8,7 @@ export default {
   Potion: {
     harmfulTitle: '¡Poción perjudicial!',
     beneficialTitle: 'Poción beneficiosa',
-    yes: 'Si, sé lo que hago',
+    yes: 'Sí, sé lo que hago',
     no: 'No, he cambiado de idea',
     sureDrink:
       '¿Estás seguro de que quieres beberla? En la mayoría de los casos lanzar estas pociones a los enemigos tiene más sentido.',
@@ -35,11 +35,11 @@ export default {
   },
   PotionOfExperience: {
     name: 'Poción de experiencia',
-    desc: 'Las experiencias legendarias de multitudes de batallas reducidas a forma líquida, este brebaje aumentará instantáneamente tu nivel de experiencia.',
+    desc: 'Las legendarias experiencias de multitud de batallas reducidas a forma líquida: este brebaje aumentará instantáneamente tu nivel de experiencia.',
   },
   PotionOfFrost: {
     name: 'Poción de escarcha',
-    desc: 'Cuando se exponga al aire libre, este químico se evaporara en una nube congeladora, haciendo que cualquier criatura que entre en contacto con ella quede congelada, sin poder actuar ni moverse.',
+    desc: 'Cuando se exponga al aire libre, este químico se evaporará en una nube congeladora, haciendo que cualquier criatura que entre en contacto con ella quede congelada, sin poder actuar ni moverse.',
   },
   PotionOfHealing: {
     name: 'Poción de curación',
@@ -48,12 +48,12 @@ export default {
   },
   PotionOfInvisibility: {
     name: 'Poción de invisibilidad',
-    desc: 'Beber esta poción te hará temporalmente invisible. Mientras estés invisible los enemigos no podrán verte. Atacar un enemigo, así como usar una varita o un pergamino ante los ojos de un enemigo, disipara el efecto.',
+    desc: 'Beber esta poción te hará temporalmente invisible. Mientras estés invisible los enemigos no podrán verte. Atacar a un enemigo, así como usar una varita o un pergamino ante los ojos de un enemigo, disipará el efecto.',
     apply: '¡Ves tus manos volverse invisibles!',
   },
   PotionOfLevitation: {
     name: 'Poción de levitación',
-    desc: 'Beber este curioso liquido hará que levites en el aire, pudiendo moverte sin problemas sobre trampas. Sin embargo, no puedes atravesar gases o llamas mientras estés en el aire.',
+    desc: 'Beber este curioso líquido hará que levites en el aire, pudiendo moverte sin problemas sobre trampas. Sin embargo, no puedes atravesar gases o llamas mientras estés en el aire.',
     apply: '¡Flotas en el aire!',
   },
   PotionOfLiquidFlame: {
@@ -63,14 +63,14 @@ export default {
   PotionOfMight: {
     name: 'Poción de Poder',
     apply: 'Una fuerza recién descubierta recorre tu cuerpo.',
-    desc: 'Este potente líquido correrá por tus músculos, incrementando permanentemente tu fuerza en un punto y tu salud en 5 puntos',
+    desc: 'Este potente líquido correrá por tus músculos, incrementando permanentemente tu fuerza en un punto y tu salud en 5 puntos.',
     status: '+1 frz, +5 vida',
   },
   PotionOfMindVision: {
     name: 'Poción de visión mental',
     desc: 'Después de beber esto, tu mente estará en sintonía con el aura psíquica de las criaturas distantes, permitiéndote sentir presencias biológicas a través de las paredes. También esta poción te permitirá ver a través de las paredes y puertas cercanas.',
     others: '¡De algún modo puedes sentir la presencia de las mentes de otras criaturas!',
-    alone: 'De algún modo puedes decir que estás solo en este nivel por el momento.',
+    alone: 'De algún modo sabes que ahora mismo estás solo en este nivel.',
   },
   PotionOfParalyticGas: {
     name: 'Poción de gas paralizante',
@@ -78,9 +78,9 @@ export default {
   },
   PotionOfPurity: {
     name: 'Poción de Purificación',
-    desc: 'Este reactivo neutralizara rápidamente todos los gases dañinos en el área de efecto. Beberlo te otorgará inmunidad temporal a dichos gases.',
+    desc: 'Este reactivo neutralizará rápidamente todos los gases dañinos en el área de efecto. Beberlo te otorgará inmunidad temporal a dichos gases.',
     freshness: 'Sientes una extraña frescura en el aire.',
-    noSmell: '¡Dejaste de sentir ningún olor!',
+    noSmell: '¡Has dejado de percibir cualquier olor!',
   },
   PotionOfStrength: {
     name: 'Poción de fuerza',

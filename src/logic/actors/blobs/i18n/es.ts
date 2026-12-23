@@ -47,6 +47,6 @@ export default {
       'El poder del cambio irradia del agua de este pozo. Tira un objeto al pozo para convertirlo en otra cosa.',
   },
   Web: {
-    tileDesc: 'Todo esta cubierto con una gruesa telaraña.',
+    tileDesc: 'Todo está cubierto con una gruesa telaraña.',
   },
 } satisfies Translation<typeof en, 'es'>;

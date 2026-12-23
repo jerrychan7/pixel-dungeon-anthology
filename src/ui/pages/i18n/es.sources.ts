@@ -16,7 +16,11 @@ export default {
     own: '自译，未经母语者审校',
   },
   'AmuletScene.amulet': ['shattered', 'items.amulet.name'],
-  'AmuletScene.text': ['remixed', 'AmuletScene_Txt'],
+  'AmuletScene.text': {
+    from: ['remixed', 'AmuletScene_Txt'],
+    edits: [['a le', 'a la']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'AmuletScene.exit': ['shattered', 'scenes.amuletscene.exit'],
   'AmuletScene.stay': ['shattered', 'scenes.amuletscene.stay'],
   'BadgesScene.title': ['shattered', 'windows.wndjournal$badgestab.title_main_menu'],
@@ -54,7 +58,11 @@ export default {
   },
   'StartScene.really': ['remixed', 'StartScene_Really'],
   'StartScene.warning': ['remixed', 'StartScene_Warning'],
-  'StartScene.yes': ['remixed', 'StartScene_Yes'],
+  'StartScene.yes': {
+    from: ['remixed', 'StartScene_Yes'],
+    edits: [['Si,', 'Sí,']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'StartScene.no': ['remixed', 'StartScene_No'],
   'StartScene.winTheGame': {
     from: ['remixed', 'StartScene_WinGame'],

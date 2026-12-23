@@ -6,7 +6,7 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   Hero: {
-    name: 'tú',
+    name: 'héroe',
     levelUp: '¡Subes de nivel!',
     catchFire: '¡Te quemas!',
     paralysed: '¡Estás paralizado!',
@@ -34,7 +34,7 @@ export default {
   WndResurrect: {
     message:
       'Has muerto, pero se te ha dado otra oportunidad de vencer esta mazmorra. ¿La aprovecharás?',
-    yes: 'Si, ¡lucharé!',
+    yes: 'Sí, ¡lucharé!',
     no: 'No, me rindo',
   },
   HeroClass: {

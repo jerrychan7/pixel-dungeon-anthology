@@ -5,7 +5,11 @@ import type { en } from './en';
 
 // own 是没照抄的原因。
 export default {
-  'Hero.name': ['shattered', 'actors.hero.hero.name'],
+  'Hero.name': {
+    from: ['shattered', 'actors.hero.hero.name'],
+    edits: [['você', 'herói']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'Hero.levelUp': ['shattered', 'actors.hero.hero.level_up'],
   'Hero.catchFire': ['shattered', 'actors.buffs.burning.heromsg'],
   'Hero.paralysed': ['remixed', 'Hero_StaParalysis'],

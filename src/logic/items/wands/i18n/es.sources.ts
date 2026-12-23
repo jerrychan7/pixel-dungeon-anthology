@@ -56,7 +56,11 @@ export default {
   'WandOfBlink.name': ['remixed', 'WandOfBlink_Name'],
   'WandOfBlink.info': ['remixed', 'WandOfBlink_Info'],
   'WandOfDisintegration.name': ['shattered', 'items.wands.wandofdisintegration.name'],
-  'WandOfDisintegration.info': ['remixed', 'WandOfDisintegration_Info'],
+  'WandOfDisintegration.info': {
+    from: ['remixed', 'WandOfDisintegration_Info'],
+    edits: [['Cuantas', 'Cuantos']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'WandOfFirebolt.name': ['remixed', 'WandOfFirebolt_Name'],
   'WandOfFirebolt.killed': ['remixed', 'WandOfFirebolt_Info1'],
   'WandOfFirebolt.info': {
@@ -146,8 +150,11 @@ export default {
   'WandOfTeleportation.name': ['remixed', 'WandOfTeleportation_Name'],
   'WandOfTeleportation.teleported': {
     from: ['remixed', 'WandOfTeleportation_Info1'],
-    edits: [[' ', ' ha ']],
-    reason: '原译漏了 ha',
+    edits: [
+      [' ', ' ha '],
+      ['%1$s ha teletransportado %2$s', '{name} ha teletransportado a {target}'],
+    ],
+    reason: '原译漏了 ha；按术语对照表、对照英文核对意思，改错译、错字和语法',
   },
   'WandOfTeleportation.nothing': ['remixed', 'WandOfAmok_Info1'],
   'WandOfTeleportation.info': ['remixed', 'WandOfTeleportation_Info'],

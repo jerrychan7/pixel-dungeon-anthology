@@ -52,15 +52,27 @@ export default {
     own: '自译，未经母语者审校',
   },
   'WndBlacksmith.name': ['shattered', 'actors.mobs.npcs.blacksmith.name'],
-  'WndBlacksmith.prompt': ['remixed', 'WndBlacksmith_Prompt'],
-  'WndBlacksmith.select': ['remixed', 'WndBlacksmith_Select'],
+  'WndBlacksmith.prompt': {
+    from: ['remixed', 'WndBlacksmith_Prompt'],
+    edits: [['re-forjar', 'reforjar']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
+  'WndBlacksmith.select': {
+    from: ['remixed', 'WndBlacksmith_Select'],
+    edits: [['articulo para re-forjar', 'artículo para reforjar']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'WndBlacksmith.firstItem': {
     own: '自译，未经母语者审校',
   },
   'WndBlacksmith.secondItem': {
     own: '自译，未经母语者审校',
   },
-  'WndBlacksmith.reforge': ['shattered', 'windows.wndblacksmith$wndreforge.reforge'],
+  'WndBlacksmith.reforge': {
+    from: ['shattered', 'windows.wndblacksmith$wndreforge.reforge'],
+    edits: [['Forjarlos', 'Reforjarlos']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'WndChallenges.title': ['shattered', 'windows.wndchallenges.title'],
   'WndClass.mastery': ['shattered', 'windows.wndclass.mastery'],
   'WndError.title': {
@@ -96,7 +108,11 @@ export default {
   'WndRanking.foodEaten': ['shattered', 'windows.wndranking$statstab.food'],
   'WndRanking.potionsCooked': ['remixed', 'WndRanking_StaAlchemy'],
   'WndRanking.ankhsUsed': ['remixed', 'WndRanking_StaAnkhs'],
-  'WndRanking.error': ['shattered', 'windows.wndranking.error'],
+  'WndRanking.error': {
+    from: ['shattered', 'windows.wndranking.error'],
+    edits: [['Incapaz de cargar', 'No se ha podido cargar la']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'WndSettings.label': ['shattered', 'scenes.titlescene.settings'],
   'WndSettings.zoomOut': {
     own: '自译，未经母语者审校',
@@ -111,6 +127,10 @@ export default {
   'WndSettings.quickslot': {
     own: '自译，未经母语者审校',
   },
-  'WndSettings.music': ['remixed', 'WndSettings_Music'],
+  'WndSettings.music': {
+    from: ['remixed', 'WndSettings_Music'],
+    edits: [['Musica', 'Música']],
+    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+  },
   'WndSettings.sound': ['remixed', 'WndSettings_Sound'],
 } satisfies TranslationSources<typeof en>;
