@@ -7,7 +7,11 @@ export default {
   'ActionLabel.drink': ['shattered', 'items.potions.potion.ac_drink'],
   'ActionLabel.drop': ['shattered', 'items.item.ac_drop'],
   'ActionLabel.throw': ['shattered', 'items.item.ac_throw'],
-  'ActionLabel.endTheGame': ['shattered', 'items.amulet.ac_end'],
+  'ActionLabel.endTheGame': {
+    from: ['shattered', 'items.amulet.ac_end'],
+    edits: [['MÀN CHƠI', 'TRÒ CHƠI']],
+    reason: '对照英文核对后改正',
+  },
   'ActionLabel.apply': ['shattered', 'items.arcaneresin.ac_apply'],
   'ActionLabel.equip': ['shattered', 'items.equipableitem.ac_equip'],
   'ActionLabel.unequip': ['shattered', 'items.equipableitem.ac_unequip'],

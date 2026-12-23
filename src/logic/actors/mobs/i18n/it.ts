@@ -115,7 +115,7 @@ export default {
   Monk: {
     name: 'nano monaco',
     defenseVerb: 'parato',
-    desc: 'Questi monaci sono fanatici che si sono votati a proteggere i segreti della loro città da tutti gli stranieri.',
+    desc: "Questi monaci sono fanatici che si sono votati a proteggere i segreti della loro città da tutti gli stranieri. Non usano armature né armi e si affidano solo all'arte del combattimento corpo a corpo.",
     disarm: "{name} ti ha fatto cadere di mano l'arma: {weapon}!",
   },
   Piranha: {

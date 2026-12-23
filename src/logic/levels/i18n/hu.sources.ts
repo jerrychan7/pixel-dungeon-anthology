@@ -27,7 +27,7 @@ export default {
   'Level.statueName': ['shattered', 'levels.level.statue_name'],
   'Level.toxicTrapName': {
     from: ['shattered', 'levels.traps.toxictrap.name'],
-    edits: [['mérgezőgázcsapda', 'Mérgezőgázcsapda']],
+    edits: [['mérgezőgázcsapda', 'Mérgezőgáz-csapda']],
     reason: '对照英文改正，未经母语者审校',
   },
   'Level.fireTrapName': {

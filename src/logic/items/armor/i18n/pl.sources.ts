@@ -81,6 +81,7 @@ export default {
     edits: [
       ['zwierzęcej skóry. ', 'skóry potworów. '],
       ['kamizelka, ', 'zbroja, '],
+      ['lekki, jak', 'lekki jak'],
     ],
     reason: '对照英文复查后修改（术语、语体、人称、语法或错误）',
   },

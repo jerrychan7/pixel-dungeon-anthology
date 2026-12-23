@@ -16,7 +16,7 @@ export default {
   Journal: {
     wellOfHealth: 'Giếng sinh lực',
     wellOfAwareness: 'Giếng nhận thức',
-    wellOfTransmutation: 'Giếng Chuyển Hóa',
+    wellOfTransmutation: 'Giếng chuyển hóa',
     sacrificialFire: 'Phòng hiến tế',
     alchemy: 'Nồi giả kim',
     garden: 'Vườn',

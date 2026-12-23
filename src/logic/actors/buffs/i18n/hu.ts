@@ -40,7 +40,7 @@ export default {
     name: 'harag',
   },
   GasesImmunity: {
-    name: 'Gázokra immunis',
+    name: 'gázokra immunis',
   },
   Hunger: {
     hungry: 'Megéheztél.',
@@ -85,7 +85,7 @@ export default {
     name: 'lelassított',
   },
   SnipersMark: {
-    name: 'Célba véve',
+    name: 'célba véve',
   },
   Terror: {
     name: 'rettegés',

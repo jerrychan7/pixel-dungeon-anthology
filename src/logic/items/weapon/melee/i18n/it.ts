@@ -14,7 +14,7 @@ export default {
     },
     damage: 'Il suo danno medio è di {damage} punti per colpo. ',
     typicalDamage:
-      'Di norma il suo danno medio è di {damage} punti per colpo e richiede {str} punti di forza. ',
+      "Di norma il suo danno medio è di {damage} punti per colpo e l'arma richiede {str} punti di forza. ",
     tooHeavy: "Probabilmente quest'arma è troppo pesante per te. ",
     balance: {
       fast: "Quest'arma è piuttosto veloce. ",

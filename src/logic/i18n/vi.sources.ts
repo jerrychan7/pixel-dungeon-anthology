@@ -22,7 +22,11 @@ export default {
     edits: [['giếng nhận thức', 'Giếng nhận thức']],
     reason: '对照英文改正，未经母语者审校',
   },
-  'Journal.wellOfTransmutation': ['remixed', 'Journal_WellTransmut'],
+  'Journal.wellOfTransmutation': {
+    from: ['remixed', 'Journal_WellTransmut'],
+    edits: [['Chuyển Hóa', 'chuyển hóa']],
+    reason: '对照英文核对后改正',
+  },
   'Journal.sacrificialFire': { own: '自译，未经母语者审校' },
   'Journal.alchemy': ['shattered', 'levels.level.alchemy_name'],
   'Journal.garden': {

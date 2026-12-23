@@ -22,7 +22,11 @@ export default {
   'AmuletScene.exit': {
     own: '自译，未经母语者审校',
   },
-  'AmuletScene.stay': ['shattered', 'scenes.amuletscene.stay'],
+  'AmuletScene.stay': {
+    from: ['shattered', 'scenes.amuletscene.stay'],
+    edits: [['Я ще не завершив', 'Ще не час']],
+    reason: '对照英文核对后改正',
+  },
   'BadgesScene.title': {
     from: ['shattered', 'windows.wndjournal$badgestab.title_main_menu'],
     edits: [['Ваші ', 'Твої ']],

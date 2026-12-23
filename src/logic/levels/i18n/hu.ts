@@ -27,7 +27,7 @@ export default {
     wellName: 'Kút',
     emptyWellName: 'Üres kút',
     statueName: 'Szobor',
-    toxicTrapName: 'Mérgezőgázcsapda',
+    toxicTrapName: 'Mérgezőgáz-csapda',
     fireTrapName: 'Tűzcsapda',
     paralyticTrapName: 'Bénítógáz-csapda',
     poisonTrapName: 'Mérgezettdárda-csapda',

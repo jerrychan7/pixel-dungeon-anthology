@@ -9,7 +9,7 @@ export default {
     drink: 'UỐNG',
     drop: 'THẢ',
     throw: 'NÉM',
-    endTheGame: 'KẾT THÚC MÀN CHƠI',
+    endTheGame: 'KẾT THÚC TRÒ CHƠI',
     apply: 'DÙNG',
     equip: 'TRANG BỊ',
     unequip: 'THÁO',

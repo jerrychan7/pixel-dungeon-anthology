@@ -55,7 +55,7 @@ export default {
     rare: 'Uccisi tutti i mostri rari',
     victory: 'Amuleto di Yendor ottenuto',
     victoryAllClasses: 'Amuleto di Yendor ottenuto da Guerriero, Mago, Ladro e Cacciatrice',
-    masteryCombo: 'combo da 7 colpi',
+    masteryCombo: 'Combo da 7 colpi',
     potionsCooked1: '3 pozioni distillate',
     potionsCooked2: '6 pozioni distillate',
     potionsCooked3: '9 pozioni distillate',

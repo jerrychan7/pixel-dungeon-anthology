@@ -39,7 +39,7 @@ export default {
   },
   LeatherArmor: {
     name: 'skórzana zbroja',
-    info: 'Pancerz zrobiony z wyprawionej skóry potworów. Co prawda nie jest tak lekki, jak płócienna zbroja, ale zapewnia lepszą ochronę.',
+    info: 'Pancerz zrobiony z wyprawionej skóry potworów. Co prawda nie jest tak lekki jak płócienna zbroja, ale zapewnia lepszą ochronę.',
   },
   MageArmor: {
     notMage: 'Tylko magowie mogą używać tej zbroi!',

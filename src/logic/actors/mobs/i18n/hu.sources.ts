@@ -241,7 +241,11 @@ export default {
     reason: '对照英文改正，未经母语者审校',
   },
   'Scorpio.name': ['shattered', 'actors.mobs.scorpio.name'],
-  'Scorpio.desc': ['remixed', 'Scorpio_Desc'],
+  'Scorpio.desc': {
+    from: ['remixed', 'Scorpio_Desc'],
+    edits: [['Messziröl', 'Messziről']],
+    reason: '对照英文核对后改正',
+  },
   'Senior.name': ['shattered', 'actors.mobs.senior.name'],
   'Shaman.name': ['shattered', 'actors.mobs.shaman.name'],
   'Shaman.desc': {

@@ -128,7 +128,7 @@ export default {
   },
   Scorpio: {
     name: 'skorpió',
-    desc: 'Ezek a hatalmas pókszerű démoni teremtmények mindenképp kerülik a közelharcot. Messziröl bénító fogazott tüskéket lőnek az ellenfelük felé.',
+    desc: 'Ezek a hatalmas pókszerű démoni teremtmények mindenképp kerülik a közelharcot. Messziről bénító fogazott tüskéket lőnek az ellenfelük felé.',
   },
   Senior: {
     name: 'rangidős szerzetes',

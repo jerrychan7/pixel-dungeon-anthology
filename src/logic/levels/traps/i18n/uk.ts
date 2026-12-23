@@ -6,7 +6,7 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   AlarmTrap: {
-    trigger: 'Пастка видає пронизуючий звук, що лунає по всьому підземеллю!',
+    trigger: 'Пастка видає пронизливий звук, що лунає по всьому підземеллю!',
   },
   LightningTrap: {
     name: 'електрична пастка',
