@@ -12,19 +12,19 @@ export default {
     exp: '{exp}EXP',
   },
   Sleeping: {
-    status: '{name} ini sedang tidur',
+    status: 'Sedang tidur: {name}',
   },
   Wandering: {
-    status: '{name} ini sedang merayau',
+    status: 'Sedang merayau: {name}',
   },
   Hunting: {
-    status: '{name} ini sedang memburu',
+    status: 'Sedang memburu: {name}',
   },
   Fleeing: {
-    status: '{name} ini lari ketakutan',
+    status: 'Lari ketakutan: {name}',
   },
   Passive: {
-    status: '{name} ini sedang pasif',
+    status: 'Kelihatan lembap dan tidak bermaya: {name}',
   },
   Acidic: {
     name: 'jengking berasid',
@@ -60,7 +60,7 @@ export default {
     desc: 'Mesin ini dicipta oleh orang kerdil beberapa abad yang lalu. Kemudian, orang kerdil mula menggantikan mesin dengan golem, elemental dan juga setan. Akhirnya hal itu membawa tamadun mereka ke arah kemerosotan. DM-300 dan mesin yang serupa biasanya digunakan untuk pembinaan dan perlombongan, dan dalam sesetengah keadaan untuk pertahanan bandar.',
     otherName: 'DM-350',
     repairs: 'DM-300 membaiki dirinya sendiri!',
-    missionFailed: 'Misi gagal. Mematikan diri.',
+    missionFailed: 'Misi gagal. Mematikan diri sendiri.',
     unauthorised: 'Kakitangan tanpa kebenaran dikesan.',
   },
   Elemental: {
@@ -84,7 +84,7 @@ export default {
   Golem: {
     name: 'golem',
     defenseVerb: 'menahan',
-    desc: 'Orang kerdil cuba menggabungkan pengetahuan mekanikal mereka dengan kuasa baharu yang ditemui, iaitu pengikatan elemental. Mereka menggunakan roh tanah sebagai "roh" bagi jasad mekanikal golem, yang dipercayai paling mudah dikawal. Namun begitu, kesilapan yang paling kecil dalam upacara itu boleh menyebabkan bencana.',
+    desc: 'Orang kerdil cuba menggabungkan pengetahuan mekanikal mereka dengan kuasa baharu yang ditemui, iaitu pengikatan elemental. Mereka menggunakan roh tanah sebagai "jiwa" bagi jasad mekanikal golem, yang dipercayai paling mudah dikawal. Namun begitu, kesilapan yang paling kecil dalam upacara itu boleh menyebabkan bencana.',
   },
   Goo: {
     name: 'Goo',
@@ -100,13 +100,13 @@ export default {
     desc: 'Raja terakhir orang kerdil terkenal dengan pemahamannya yang mendalam tentang proses hidup dan mati. Dia memujuk ahli istananya menyertai satu upacara yang sepatutnya memberi mereka keremajaan abadi. Akhirnya hanya dia seorang yang memperolehnya - berserta bonus sepasukan mayat hidup.',
     otherName: 'Raja Orang Kerdil mayat hidup',
     cannotKill: 'Kamu tidak boleh membunuh aku, {hero}... Aku... abadi...',
-    arise: 'Bangkitlah, hamba-hamba!',
-    howDare: 'Berani kamu!',
+    arise: 'Bangun, hamba!',
+    howDare: 'Berani kau!',
   },
   Undead: {
-    name: 'orang kerdil mayat hidup',
+    name: 'orang kerdil hidup semula',
     defenseVerb: 'menahan',
-    desc: 'Orang kerdil mayat hidup ini, yang dibangkitkan atas kehendak Raja Orang Kerdil, dahulunya ahli istananya. Mereka kelihatan seperti rangka dengan janggut dan misai yang amat lebat.',
+    desc: 'Orang kerdil hidup semula ini, yang dibangkitkan atas kehendak Raja Orang Kerdil, dahulunya ahli istananya. Mereka kelihatan seperti rangka dengan janggut dan misai yang amat lebat.',
   },
   Mimic: {
     name: 'mimik',
@@ -170,7 +170,7 @@ export default {
     desc: 'Tengu ialah ahli puak pembunuh purba yang turut dikenali sebagai Tengu. Pembunuh ini terkenal kerana banyak menggunakan shuriken dan perangkap.',
     otherName: 'kenangan Tengu',
     freeAtLast: 'Bebas akhirnya...',
-    gotcha: 'Dapat kamu, {hero}!',
+    gotcha: 'Dah jumpa, {hero}!',
   },
   Thief: {
     name: 'pencuri gila',
@@ -184,14 +184,14 @@ export default {
     shadowBolt: 'Panahan bayang {name} telah membunuh anda...',
   },
   Wraith: {
-    name: 'roh dendam',
+    name: 'hantu',
     defenseVerb: 'mengelak',
-    desc: 'Roh dendam ialah roh pendosa yang kubur atau makamnya telah diganggu. Oleh sebab ia makhluk halus, ia sangat sukar dipukul dengan senjata biasa.',
+    desc: 'Hantu merupakan roh berdendam seseorang yang berdosa, yang mana kuburnya telah diganggu. Merupakan entiti alam ghaib, ia sangat sukar diserang dengan senjata biasa.',
   },
   Yog: {
     name: 'Yog-Dzewa',
     otherName: 'gema Yog-Dzewa',
-    desc: 'Yog-Dzewa ialah Dewa Purba, entiti berkuasa dari alam huru-hara. Seabad lalu, orang kerdil purba nyaris-nyaris sahaja memenangi peperangan menentang bala tentera setannya, tetapi mereka tidak mampu membunuh dewa itu sendiri. Sebaliknya, mereka memenjarakannya di balai di bawah bandar mereka, kerana percaya ia sudah terlalu lemah untuk bangkit lagi.',
+    desc: 'Yog-Dzewa ialah Dewa Purba, entiti berkuasa dari alam huru-hara. Seabad lalu, orang kerdil purba hanya menang tipis dalam peperangan menentang bala tentera setannya, tetapi mereka tidak mampu membunuh dewa itu sendiri. Sebaliknya, mereka memenjarakannya di balai di bawah bandar mereka, kerana percaya ia sudah terlalu lemah untuk bangkit lagi.',
     hope: 'Harapan adalah sebuah ilusi...',
   },
   RottingFist: {

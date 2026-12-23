@@ -11,7 +11,7 @@ export default {
     tip2: 'Bukan semua pintu di kurungan bawah tanah kelihatan pada pandangan pertama. Jika anda buntu, carilah pintu tersembunyi.',
     tip3: 'Ingat, menaikkan Kekuatan bukan satu-satunya cara untuk menggunakan kelengkapan yang lebih baik. Anda boleh ambil jalan lain, iaitu menurunkan keperluan kekuatannya dengan Skrol Naik Taraf.',
     tip4: 'Anda boleh membelanjakan emas di kedai pada aras kurungan bawah tanah yang lebih dalam. Kedai pertama terdapat di aras 6.',
-    tip5: 'Awas Goo!',
+    tip5: 'Hati-hati dengan Goo!',
     tip6: 'Pixel-Mart - semua yang anda perlukan untuk pengembaraan yang berjaya!',
     tip7: 'Kenal pasti posyen dan skrol anda secepat mungkin. Jangan bertangguh sehingga saat anda benar-benar memerlukannya.',
     tip8: 'Rasa lapar tidak menyakitkan, tetapi kebuluran amat menyakitkan.',
@@ -31,7 +31,7 @@ export default {
       'Senjata dan zirah lebih cepat rosak daripada tongkat sakti dan cincin, tetapi ada lebih banyak cara untuk membaikinya.',
     tip19:
       'Satu-satunya cara memperoleh Skrol Pemusnahan ialah menerimanya sebagai hadiah daripada roh kurungan bawah tanah.',
-    tip20: 'Dilarang membawa senjata di hadapan Seri Paduka!',
+    tip20: 'Senjata tidak boleh dibawa jika menghadap Tuanku!',
     tip21: 'Pixel-Mart. Harga istimewa untuk pemburu setan!',
     burn: 'Sebaik anda cuba membaca papan tanda itu, ia marak dengan api kehijauan.',
   },

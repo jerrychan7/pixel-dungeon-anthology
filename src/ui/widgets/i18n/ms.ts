@@ -12,7 +12,7 @@ export default {
     strengthTypical: 'Kekuatan {strength} (biasa)',
     tooHeavy: 'terlalu berat',
     level: 'tahap {level}',
-    equipped: 'dipakai',
+    equipped: 'Dipakai',
     cursed: 'disumpah',
     unidentified: 'belum dikenal pasti',
     durability: 'ketahanan {green} daripada {total}',

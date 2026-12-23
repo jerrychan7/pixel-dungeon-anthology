@@ -6,36 +6,36 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   Death: {
-    name: '{item} maut',
+    name: '{item} Menggerunkan',
   },
   Fire: {
-    name: '{item} berapi',
+    name: '{item} Berapi',
   },
   Horror: {
     name: '{item} ghaib dahsyat',
   },
   Instability: {
-    name: '{item} tidak stabil',
+    name: '{item} Tak Stabil',
   },
   Leech: {
-    name: '{item} penghisap darah',
+    name: '{item} Menghisap',
   },
   Luck: {
-    name: '{item} bertuah',
+    name: '{item} Tuah',
   },
   Paralysis: {
-    name: '{item} pelumpuh',
+    name: '{item} Memegun',
   },
   Poison: {
-    name: '{item} berbisa',
+    name: '{item} Berbisa',
   },
   Shock: {
     name: '{item} penyengat elektrik',
   },
   Slow: {
-    name: '{item} penyejuk',
+    name: '{item} Sejuk',
   },
   Tempering: {
-    name: '{item} terkeras',
+    name: '{item} disepuh',
   },
 } satisfies Translation<typeof en, 'ms'>;

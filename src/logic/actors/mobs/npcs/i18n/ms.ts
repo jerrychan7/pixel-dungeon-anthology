@@ -6,7 +6,7 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   Bee: {
-    name: 'lebah emas',
+    name: 'lebah',
     desc: 'Walaupun kecil, lebah emas cenderung melindungi tuannya dengan garang. Namun hayatnya tidak panjang.',
   },
   Blacksmith: {
@@ -15,15 +15,15 @@ export default {
       'Hei manusia! Nak tolong aku tak? Ambil beliung ini dan cari beberapa _bijih emas gelap_, _15 keping_ dah cukup. Apa, nak balasan? Kau tamak...\nBaiklah, baiklah, aku takde duit, tapi boleh buat kerja tempa untuk kau. Anggaplah kau bertuah, aku sorang jer tukang besi kat sini.',
     blood1:
       'Hei manusia! Nak tolong aku tak? Ambil beliung ini dan _bunuh seekor kelawar_ dengannya, nak ada darah kat beliung ni. Apa, nak balasan? Kau tamak...\nBaiklah, baiklah, aku takde duit, tapi boleh buat kerja tempa untuk kau. Anggaplah kau bertuah, aku sorang jer tukang besi kat sini.',
-    noPickaxe: 'Kamu main-mainkan aku ke? Mana beliung aku?!',
+    noPickaxe: 'Kau main-mainkan aku ke? Mana beliung aku?!',
     gold2: 'Bijih emas gelap. 15 keping. Haa, susah ke dapatkannya?',
-    blood2: 'Aku kata aku nak darah kelawar pada beliung itu. Cepat!',
+    blood2: 'Aku nak darah kelawar ada dekat beliung ini. Chop chop!',
     completed: 'Ah, kau dah balik... Biar lambat asal selamat.',
     getLost: 'Aku sibuk. Pergi berambus!',
-    looksBetter: '{item} anda memang nampak lebih elok sekarang',
+    looksBetter: '{item} kau nampaknya lebih baik berbanding dahulu',
     differentItems: 'Pilih 2 item yang berbeza, bukan item yang sama dua kali!',
     sameType: 'Pilih 2 item daripada jenis yang sama!',
-    identify: 'Aku perlu tahu apa yang aku kerjakan, kenal pasti dulu!',
+    identify: 'Aku perlu tahu benda tu dulu, pergi kenal pasti dahulu.',
     cursed: 'Aku tak buat kerja pada item yang disumpah!',
     junk: 'Ini barang buruk, mutunya terlalu teruk!',
     cannotReforge: 'Aku tak boleh tempa semula item ini!',
@@ -52,14 +52,14 @@ export default {
     farewell: 'Selamat tinggal, pengembara!',
   },
   Imp: {
-    name: 'imp bercita-cita tinggi',
+    name: 'momok bercita-cita tinggi',
     defenseVerb: 'mengelak',
-    desc: 'Imp ialah setan peringkat rendah. Ia tidak menonjol dari segi kekuatan mahupun bakat sihir, tetapi ia agak bijak dan suka bergaul. Ramai imp lebih suka hidup dalam kalangan yang bukan setan.',
+    desc: 'Momok merupakan setan peringkat rendah. Mereka tidak menonjol dari segi kekuatan atau bakat sihir. Sebaliknya mereka bijak dan suka bersosial, ramai momok suka bersama-sama dengan makhluk bukan-setan.',
     golems1:
       'Awak pengembara? Saya suka pengembara! Kalau ada yang perlu dibunuh, mereka selalu boleh diharap. Betul tak? Dengan ganjaran, tentulah ;)\nDalam kes saya, _golem_ yang perlu dibunuh. Begini, saya nak buka perniagaan kecil di sini, tetapi golem bodoh itu merosakkan perniagaan! Susah betul nak berunding dengan ketulan granit yang merayau, celaka! Jadi tolong bunuh... katakanlah _6 ekor_, dan ganjarannya milik awak.',
     monks1:
       'Awak pengembara? Saya suka pengembara! Kalau ada yang perlu dibunuh, mereka selalu boleh diharap. Betul tak? Dengan ganjaran, tentulah ;)\nDalam kes saya, _sami_ yang perlu dibunuh. Begini, saya nak buka perniagaan kecil di sini, tetapi orang gila ini tidak membeli apa-apa pun dan akan menakutkan pelanggan lain. Jadi tolong bunuh... katakanlah _8 orang_, dan ganjarannya milik awak.',
-    golems2: 'Bagaimana pemburuan golem awak?',
+    golems2: 'Bagaimana dengan pemburuan golem tu?',
     monks2:
       'Oh, awak masih hidup! Saya tahu kung-fu awak lebih hebat ;) Jangan lupa kutip token sami-sami ini.',
     cya: 'Jumpa lagi, {hero}!',
@@ -70,19 +70,19 @@ export default {
   },
   ImpShopkeeper: {
     greetings: 'Hai, sahabat!',
-    name: 'imp bercita-cita tinggi',
-    desc: 'Imp ialah setan peringkat rendah. Ia tidak menonjol dari segi kekuatan mahupun bakat sihir. Tetapi ia agak bijak dan suka bergaul, dan ramai imp lebih suka hidup dan berniaga dalam kalangan yang bukan setan.',
+    name: 'momok bercita-cita tinggi',
+    desc: 'Momok merupakan setan peringkat rendah. Mereka tidak menonjol dari segi kekuatan atau bakat sihir. Sebaliknya mereka bijak dan suka bersosial, ramai momok suka bersama-sama dan berurus niaga dengan makhluk bukan-setan.',
   },
   MirrorImage: {
-    name: 'bayangan cermin',
+    name: 'imej cermin',
     desc: 'Ilusi ini sangat mirip dengan anda, tetapi lebih pucat dan sedikit terketar-ketar.',
   },
   RatKing: {
     name: 'raja tikus',
-    notSleeping: 'Aku tak tidur pun!',
+    notSleeping: 'Saya tidak tidur!',
     nonsense:
-      'Ada apa? Aku tak ada masa untuk karut-marut ini. Kerajaan aku takkan memerintah dirinya sendiri!',
-    desc: 'Tikus ini lebih besar sedikit daripada tikus marsupial biasa dan memakai mahkota kecil di kepalanya.',
+      'Apakah ini? Saya tidak mahu terlibat dengan perkara pelik ini. Kerajaan saya tidak boleh hidup tanpa saya!',
+    desc: 'Raja tikus ini lebih besar dari tikus marsupial biasa dan ia memakai mahkota kecil di atas kepalanya.',
   },
   Shopkeeper: {
     name: 'pekedai',
@@ -101,7 +101,7 @@ export default {
       'Oh, sungguh menggembirakan dapat berjumpa orang yang baik di tempat seperti ini! Saya datang ke sini untuk mencari bahan yang jarang ditemui - _benih Rotberi_. Sebagai pengguna sihir, saya cukup mampu mempertahankan diri daripada raksasa di sini, tetapi saya cepat benar sesat, memalukan sungguh. Mungkin awak boleh tolong saya? Saya dengan senang hati akan membayar khidmat awak dengan salah satu tongkat sakti terbaik saya.',
     berry2: 'Sudah jumpa _benih Rotberi_, {hero}? Belum? Jangan risau, saya tidak tergesa-gesa.',
     dust1:
-      'Oh, sungguh menggembirakan dapat berjumpa orang yang baik di tempat seperti ini! Saya datang ke sini untuk mencari bahan yang jarang ditemui - _debu mayat_. Ia boleh dikutip daripada saki-baki rangka, dan banyak terdapat di kurungan bawah tanah ini. Sebagai pengguna sihir, saya cukup mampu mempertahankan diri daripada raksasa di sini, tetapi saya cepat benar sesat, memalukan sungguh. Mungkin awak boleh tolong saya? Saya dengan senang hati akan membayar khidmat awak dengan salah satu tongkat sakti terbaik saya.',
+      'Oh, sungguh menggembirakan dapat berjumpa orang yang baik di tempat seperti ini! Saya datang ke sini untuk mencari bahan yang jarang ditemui - _debu mayat_. Ia boleh dikutip daripada tulang manusia, dan banyak terdapat di kurungan bawah tanah ini. Sebagai pengguna sihir, saya cukup mampu mempertahankan diri daripada raksasa di sini, tetapi saya cepat benar sesat, memalukan sungguh. Mungkin awak boleh tolong saya? Saya dengan senang hati akan membayar khidmat awak dengan salah satu tongkat sakti terbaik saya.',
     dust2:
       'Sudah jumpa _debu mayat_, {hero}? Longgokan tulang ialah tempat paling jelas untuk mencarinya.',
     fish1:

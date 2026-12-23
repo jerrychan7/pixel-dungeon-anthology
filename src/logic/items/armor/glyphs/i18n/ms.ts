@@ -33,7 +33,7 @@ export default {
     name: '{item} potensi',
   },
   Stench: {
-    name: '{item} busuk',
+    name: '{item} berbau busuk',
   },
   Viscosity: {
     name: '{item} kelikatan',

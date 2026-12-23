@@ -6,15 +6,15 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   Toolbar: {
-    examinePrompt: 'Pilih petak untuk diperiksa',
+    examinePrompt: 'Pilih satu sel untuk diperiksa',
     label: 'Bar alat',
     wait: 'Tunggu',
     search: 'Cari',
     examine: 'Periksa',
-    inventory: 'Beg',
+    inventory: 'Inventori',
   },
   QuickSlot: {
-    selectItem: 'Pilih item untuk slot pantas',
+    selectItem: 'Pilih satu item untuk slot pantas',
     empty: 'Slot pantas kosong',
   },
   AttackIndicator: {

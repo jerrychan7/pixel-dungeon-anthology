@@ -13,12 +13,12 @@ export default {
         'pada kunci emas ini kecil dan rumit. Mungkin ia boleh membuka mangga sebuah peti?',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '钥匙描述改顺，补“锁”的意思',
   },
   'IronKey.fromDepth': {
     from: ['remixed', 'IronKey_FromDepth'],
     edits: [['kedalaman %d', 'aras {depth}']],
-    reason: '对照英文订正并统一术语',
+    reason: 'kedalaman 改为和界面一致的 aras',
   },
   'IronKey.name': ['remixed', 'IronKey_Name'],
   'IronKey.info': {
@@ -29,7 +29,7 @@ export default {
         'Gigi kunci besi purba ini sudah haus; tali kulitnya lusuh dimamah usia. Pintu manakah yang mungkin dibukanya?',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '钥匙描述改顺，补“锁”的意思',
   },
   'SkeletonKey.name': ['remixed', 'SkeletonKey_Name'],
   'SkeletonKey.info': {
@@ -40,6 +40,6 @@ export default {
         'nampak serius: kepalanya berbentuk tengkorak. Mungkin ia boleh membuka pintu yang serius juga.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '钥匙描述改顺，补“锁”的意思',
   },
 } satisfies TranslationSources<typeof en>;

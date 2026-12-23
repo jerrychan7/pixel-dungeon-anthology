@@ -4,20 +4,28 @@ import type { TranslationSources } from '@shared/i18n';
 import type { en } from './en';
 
 export default {
-  'Affection.name': { own: '自译，未经母语者审校' },
+  'Affection.name': {
+    from: ['remixed', 'Affection_Txt'],
+    edits: [['%s penyisihan', '{item} pesona']],
+    reason: 'penyisihan 是排除，不是迷恋',
+  },
   'AntiEntropy.name': ['remixed', 'AntiEntropy_Txt'],
   'AutoRepair.name': { own: '自译，未经母语者审校' },
   'Bounce.name': ['remixed', 'Bounce_Txt'],
   'Displacement.name': ['remixed', 'Displacement_Txt'],
-  'Entanglement.name': { own: '自译，未经母语者审校' },
+  'Entanglement.name': {
+    from: ['remixed', 'Entanglement_Txt'],
+    edits: [['%s keterlibatan', '{item} belitan']],
+    reason: 'keterlibatan 是参与，不是缠绕',
+  },
   'Metabolism.name': {
     from: ['remixed', 'Metabolism_Txt'],
     edits: [['%s metabolisma', '{item} metabolisme']],
-    reason: '对照英文订正并统一术语',
+    reason: '按 DBP 写作 metabolisme',
   },
   'Multiplicity.name': ['remixed', 'Multiplicity_Txt'],
   'Potential.name': ['remixed', 'Potential_Txt'],
-  'Stench.name': { own: '自译，未经母语者审校' },
+  'Stench.name': ['remixed', 'Stench_Txt'],
   'Viscosity.name': ['remixed', 'Viscosity_Txt'],
   'Viscosity.status': ['remixed', 'Viscosity_Status'],
   'Viscosity.deferred': { own: '自译，未经母语者审校' },

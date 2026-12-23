@@ -13,13 +13,9 @@ export default {
         'Ini gelang kunci tembaga, untuk menyimpan semua kunci anda secara berasingan daripada barang-barang',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '来源句子不通顺',
   },
-  'ScrollHolder.name': {
-    from: ['remixed', 'ScrollHolder_Name'],
-    edits: [['pemegang', 'bekas']],
-    reason: '对照英文订正并统一术语',
-  },
+  'ScrollHolder.name': ['remixed', 'ScrollHolder_Name'],
   'ScrollHolder.info': {
     from: ['remixed', 'ScrollHolder_Info'],
     edits: [
@@ -28,23 +24,10 @@ export default {
         'memuatkan sebarang bilangan skrol ke dalam bekas tiub ini. Ia menjimatkan ruang beg galas anda dan melindungi skrol daripada',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '来源句子不通顺',
   },
-  'SeedPouch.name': {
-    from: ['remixed', 'SeedPouch_Name'],
-    edits: [['kantung', 'uncang']],
-    reason: '对照英文订正并统一术语',
-  },
-  'SeedPouch.info': {
-    from: ['remixed', 'SeedPouch_Info'],
-    edits: [
-      [
-        'Kantung baldu kecil ini membolehkan anda simpan sejumlah benih di dalamnya. Sangat menyenangkan.',
-        'Uncang baldu kecil ini boleh menyimpan sebarang bilangan benih. Sangat memudahkan.',
-      ],
-    ],
-    reason: '对照英文订正并统一术语',
-  },
+  'SeedPouch.name': ['remixed', 'SeedPouch_Name'],
+  'SeedPouch.info': ['remixed', 'SeedPouch_Info'],
   'WandHolster.name': ['remixed', 'WandHolster_Name'],
   'WandHolster.info': {
     from: ['remixed', 'WandHolster_Info'],
@@ -54,6 +37,6 @@ export default {
         'nipis ini diperbuat daripada kulit sejenis haiwan eksotik. Ia boleh membawa sehingga {size} tongkat sakti dengan padat.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '来源句子漏意思，按英文补齐',
   },
 } satisfies TranslationSources<typeof en>;

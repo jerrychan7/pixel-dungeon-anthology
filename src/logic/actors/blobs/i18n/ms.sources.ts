@@ -4,21 +4,13 @@ import type { TranslationSources } from '@shared/i18n';
 import type { en } from './en';
 
 export default {
-  'ConfusionGas.tileDesc': {
-    from: ['remixed', 'ConfusionGas_Info'],
-    edits: [['berpusaran', 'berpusar']],
-    reason: '对照英文订正并统一术语',
-  },
-  'Fire.tileDesc': {
-    from: ['remixed', 'Fire_Info'],
-    edits: [['semakin', 'sedang']],
-    reason: '对照英文订正并统一术语',
-  },
+  'ConfusionGas.tileDesc': ['remixed', 'ConfusionGas_Info'],
+  'Fire.tileDesc': ['remixed', 'Fire_Info'],
   'Foliage.tileDesc': ['remixed', 'Foliage_Info'],
   'ParalyticGas.tileDesc': {
     from: ['remixed', 'ParalyticGas_Info'],
     edits: [['kelumpuhan berpusaran', 'pelumpuh berpusar']],
-    reason: '对照英文订正并统一术语',
+    reason: '麻痹气体的叫法',
   },
   'SacrificialFire.worthy': { own: '自译，未经母语者审校' },
   'SacrificialFire.unworthy': { own: '自译，未经母语者审校' },
@@ -28,12 +20,12 @@ export default {
   'ToxicGas.tileDesc': {
     from: ['remixed', 'ToxicGas_Info'],
     edits: [['toksid berpusaran', 'toksik berpusar']],
-    reason: '对照英文订正并统一术语',
+    reason: '有毒应写 toksik，toksid 指毒素',
   },
   'ToxicGas.died': {
     from: ['remixed', 'ToxicGas_Info1'],
     edits: [['kerana terhidu gas toksik.', 'akibat gas toksik..']],
-    reason: '对照英文订正并统一术语',
+    reason: '按英文保留“死于毒气”，末尾两个点照英文',
   },
   'WaterOfAwareness.procced': {
     from: ['remixed', 'WaterOfAwareness_Procced'],
@@ -43,7 +35,7 @@ export default {
         'Sebaik anda menghirupnya, anda dapat rasakan pengetahuan mengalir ke dalam fikiran anda. Kini anda tahu segala-galanya tentang item yang anda pakai. Anda juga dapat mengesan semua item di aras ini dan mengetahui',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '来源用口语 minda、Minum ia、segala-gala，改成通顺的书面句',
   },
   'WaterOfAwareness.tileDesc': {
     from: ['remixed', 'WaterOfAwareness_Info'],
@@ -53,18 +45,9 @@ export default {
         'dari air perigi ini. Hirup airnya untuk mendedahkan semua rahsia item yang anda pakai.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '来源用口语 minda、Minum ia、segala-gala，改成通顺的书面句',
   },
-  'WaterOfHealth.procced': {
-    from: ['remixed', 'WaterOfHealth_Procced'],
-    edits: [
-      [
-        'Bilamana anda menghirupnya, luka anda telah',
-        'Sebaik anda menghirupnya, anda rasa luka anda',
-      ],
-    ],
-    reason: '对照英文订正并统一术语',
-  },
+  'WaterOfHealth.procced': ['remixed', 'WaterOfHealth_Procced'],
   'WaterOfHealth.tileDesc': {
     from: ['remixed', 'WaterOfHealth_Info'],
     edits: [
@@ -73,7 +56,7 @@ export default {
         'kesihatan memancar dari air perigi ini. Hirup airnya untuk menyembuhkan luka anda dan menghilangkan rasa lapar.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '来源把健康之力写成生命之力，Minum ia 不通',
   },
   'WaterOfTransmutation.tileDesc': {
     from: ['remixed', 'WaterOfTransmutation_Info'],
@@ -83,7 +66,7 @@ export default {
         'perubahan memancar dari air perigi ini. Lempar satu item ke dalam perigi untuk menjelmakannya',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: 'Lempar atau item 应是 satu item',
   },
   'Web.tileDesc': ['remixed', 'Web_Info'],
 } satisfies TranslationSources<typeof en>;

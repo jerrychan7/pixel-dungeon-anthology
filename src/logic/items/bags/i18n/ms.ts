@@ -10,12 +10,12 @@ export default {
     info: 'Ini gelang kunci tembaga, untuk menyimpan semua kunci anda secara berasingan daripada barang-barang lain.',
   },
   ScrollHolder: {
-    name: 'bekas skrol',
+    name: 'pemegang skrol',
     info: 'Anda boleh memuatkan sebarang bilangan skrol ke dalam bekas tiub ini. Ia menjimatkan ruang beg galas anda dan melindungi skrol daripada api.',
   },
   SeedPouch: {
-    name: 'uncang benih',
-    info: 'Uncang baldu kecil ini boleh menyimpan sebarang bilangan benih. Sangat memudahkan.',
+    name: 'kantung benih',
+    info: 'Kantung baldu kecil ini membolehkan anda simpan sejumlah benih di dalamnya. Sangat menyenangkan.',
   },
   WandHolster: {
     name: 'sarung tongkat sakti',

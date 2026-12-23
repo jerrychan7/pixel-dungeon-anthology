@@ -14,16 +14,17 @@ export default {
     known: 'Ini ialah {item}',
     tightens: '{item} anda mengetat pada jari anda dengan menyakitkan',
     broken: '{item} rosak',
-    unknownName: 'Cincin {gem}',
+    unknownName: 'cincin {gem}',
     unknownInfo:
-      'Gelang logam ini dihiasi permata {gem} besar yang berkilauan dalam gelap. Siapa tahu apa kesannya apabila dipakai?',
+      'Cincin logam ini dihiasi permata {gem} besar yang berkilauan dalam gelap. Siapa tahu apa kesannya apabila dipakai?',
     onFinger: '{desc}\n\n{name} tersarung di jari anda.',
     onFingerCursed:
       '{desc}\n\n{name} tersarung di jari anda, dan kerana ia disumpah, anda tidak berupaya menanggalkannya.',
-    lurking: '{desc}\n\nAnda dapat rasakan sihir jahat bersembunyi di dalam {name}.',
+    lurking:
+      '{desc}\n\nAnda dapat rasai kuasa ajaib berunsur kejahatan berlingkar-lingkar di dalam {name}.',
     gems: {
       diamond: 'berlian',
-      opal: 'opal',
+      opal: 'baiduri',
       garnet: 'garnet',
       ruby: 'delima',
       amethyst: 'kecubung',
@@ -38,7 +39,7 @@ export default {
   },
   RingOfAccuracy: {
     name: 'Cincin Ketepatan',
-    info: 'Cincin ini meningkatkan peluang anda memukul musuh.',
+    info: 'Cincin ini dapat meningkatkan kebarangkalian pihak musuh terkena pukulan.',
   },
   RingOfDetection: {
     name: 'Cincin Pengesanan',
@@ -50,14 +51,14 @@ export default {
   },
   RingOfEvasion: {
     name: 'Cincin Pengelakan',
-    info: 'Cincin ini meningkatkan peluang anda mengelak serangan musuh.',
+    info: 'Cincin ini dapat meningkatkan peluang mengindari serangan pihak musuh.',
   },
   RingOfHaggler: {
     name: 'Cincin Tawar-Menawar',
     info: 'Sebenarnya cincin ini tidak memberikan sebarang kesan sihir, tetapi ia menunjukkan kepada pekedai dan penjaja bahawa pemiliknya ahli Persatuan Pencuri. Biasanya mereka dengan senang hati memberi diskaun sebagai balasan jaminan kekebalan sementara. Menaik taraf cincin ini tidak memberikan bonus tambahan.',
   },
   RingOfHaste: {
-    name: 'Cincin Kepantasan',
+    name: 'Cincin Pantas',
     info: 'Cincin ini mempercepatkan aliran waktu pemakai, membolehkan si pemakai membuat apa jua tindakan lebih pantas.',
   },
   RingOfHerbalism: {
@@ -65,7 +66,7 @@ export default {
     info: 'Cincin ini meningkatkan peluang anda mengumpul embun dan benih daripada rumput yang dipijak.',
   },
   RingOfMending: {
-    name: 'Cincin Pemulihan',
+    name: 'Cincin Membaiki',
     info: 'Cincin ini meningkatkan daya pemulihan badan, supaya hayat yang hilang pulih pada kadar lebih pantas. Cincin yang merosot akan mengurangkan atau malah menghentikan pemulihan semula jadi.',
   },
   RingOfPower: {

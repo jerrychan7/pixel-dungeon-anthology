@@ -29,8 +29,8 @@ export default {
     desc: 'Bila seseorang menyentuh Bebunga Api, ia akan meledak menjadi api.',
   },
   Icecap: {
-    name: 'Tudung Ais',
-    desc: 'Sebaik disentuh, Tudung Ais mengeluarkan debunga yang membekukan segala-galanya di sekitarnya.',
+    name: 'Kulat Ais',
+    desc: 'Sebaik disentuh, Kulat Ais mengeluarkan debunga yang membekukan segala-galanya di sekitarnya.',
   },
   Rotberry: {
     name: 'Rotberi',

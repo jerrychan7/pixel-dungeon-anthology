@@ -7,22 +7,22 @@ export default {
   'Potion.harmfulTitle': {
     from: ['remixed', 'Potion_Harmfull'],
     edits: [['merbahaya!', 'berbahaya!']],
-    reason: '对照英文订正并统一术语',
+    reason: 'berbahaya 拼成了 merbahaya',
   },
   'Potion.beneficialTitle': {
     from: ['remixed', 'Potion_Beneficial'],
     edits: [['bermanafaat', 'berfaedah']],
-    reason: '对照英文订正并统一术语',
+    reason: 'bermanafaat 拼错',
   },
   'Potion.yes': {
-    from: ['remixed', 'Potion_Yes'],
-    edits: [['Saya tahu apa yang perlu dibuat', 'saya tahu apa yang saya buat']],
-    reason: '对照英文订正并统一术语',
+    from: ['remixed', 'MissileWeapon_Yes'],
+    edits: [['Saya', 'saya']],
+    reason: '句中 Saya 不大写，pendirian 是立场',
   },
   'Potion.no': {
-    from: ['remixed', 'Potion_No'],
+    from: ['remixed', 'Chasm_No'],
     edits: [['Saya ubah pendirian saya', 'saya ubah fikiran']],
-    reason: '对照英文订正并统一术语',
+    reason: '句中 Saya 不大写，pendirian 是立场',
   },
   'Potion.sureDrink': {
     from: ['remixed', 'Potion_SureDrink'],
@@ -32,17 +32,30 @@ export default {
         'meminumnya? Selalunya posyen begini patut dilontarkan kepada',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '来源句子啰嗦，改顺',
   },
-  'Potion.sureThrow': { own: '自译，未经母语者审校' },
+  'Potion.sureThrow': {
+    from: ['remixed', 'Potion_SureThrow'],
+    edits: [
+      [
+        'minum posyen ini? Dalam kebanyakan situasi anda patut minum posyen.',
+        'melontarnya? Selalunya lebih wajar diminum.',
+      ],
+    ],
+    reason: '来源把“投掷”说成“喝”',
+  },
   'Potion.shatter': {
     from: ['remixed', 'Potion_Shatter'],
     edits: [
       ['%s berpercikan tetapi tiada apa-apa berlaku', '{color} terpercik tanpa memudaratkan'],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '来源句子不通顺',
   },
-  'Potion.unknownName': ['remixed', 'Potion_Name'],
+  'Potion.unknownName': {
+    from: ['remixed', 'Potion_Name'],
+    edits: [['Posyen %s', 'posyen {color}']],
+    reason: '放进句中时小写，和 skrol 一致',
+  },
   'Potion.unknownInfo': {
     from: ['remixed', 'Potion_Info'],
     edits: [
@@ -51,23 +64,19 @@ export default {
         'berisi cecair {color} yang berpusar. Siapa tahu apa jadinya jika diminum atau dilontar?',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '来源句子不通顺',
   },
   'Potion.colors.turquoise': ['remixed', 'Potion_Colors_0'],
-  'Potion.colors.crimson': {
-    from: ['remixed', 'Potion_Colors_1'],
-    edits: [['merah', 'merah tua']],
-    reason: '对照英文订正并统一术语',
-  },
-  'Potion.colors.azure': { own: '自译，未经母语者审校' },
+  'Potion.colors.crimson': ['remixed', 'Potion_Colors_1'],
+  'Potion.colors.azure': ['remixed', 'Potion_Colors_2'],
   'Potion.colors.jade': ['remixed', 'Potion_Colors_3'],
   'Potion.colors.golden': ['remixed', 'Potion_Colors_4'],
   'Potion.colors.magenta': ['remixed', 'Potion_Colors_5'],
-  'Potion.colors.charcoal': { own: '自译，未经母语者审校' },
+  'Potion.colors.charcoal': ['remixed', 'Potion_Colors_6'],
   'Potion.colors.ivory': ['remixed', 'Potion_Colors_7'],
   'Potion.colors.amber': ['remixed', 'Potion_Colors_8'],
   'Potion.colors.bistre': ['remixed', 'Potion_Colors_9'],
-  'Potion.colors.indigo': { own: '自译，未经母语者审校' },
+  'Potion.colors.indigo': ['remixed', 'Potion_Colors_10'],
   'Potion.colors.silver': ['remixed', 'Potion_Colors_11'],
   'PotionOfExperience.name': ['remixed', 'PotionOfExperience_Name'],
   'PotionOfExperience.desc': {
@@ -78,12 +87,12 @@ export default {
         'daripada banyak pertempuran disarikan dalam bentuk cecair; seteguk ini menaikkan',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: 'dioleh 拼错',
   },
   'PotionOfFrost.name': {
     from: ['remixed', 'PotionOfFrost_Name'],
     edits: [['Beribun', 'Pembekuan']],
-    reason: '对照英文订正并统一术语',
+    reason: 'Beribun 不是马来语',
   },
   'PotionOfFrost.desc': {
     from: ['remixed', 'PotionOfFrost_Info'],
@@ -93,19 +102,15 @@ export default {
         'Apabila terdedah kepada udara, bahan kimia ini akan tersejat menjadi awan beku, menyebabkan mana-mana makhluk yang menyentuhnya membeku di tempat, tidak dapat bertindak dan bergerak.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '来源句子啰嗦，改顺',
   },
   'PotionOfHealing.name': ['remixed', 'PotionOfHealing_Name'],
-  'PotionOfHealing.desc': { own: '自译，未经母语者审校' },
-  'PotionOfHealing.apply': {
-    from: ['remixed', 'PotionOfHealing_Apply'],
-    edits: [['menjadi sembuh', 'sembuh']],
-    reason: '对照英文订正并统一术语',
-  },
+  'PotionOfHealing.desc': ['remixed', 'PotionOfHealing_Info'],
+  'PotionOfHealing.apply': ['remixed', 'PotionOfHealing_Apply'],
   'PotionOfInvisibility.name': {
     from: ['remixed', 'PotionOfInvisibility_Name'],
     edits: [['Kelutsinaran', 'Halimunan']],
-    reason: '对照英文订正并统一术语',
+    reason: 'Kelutsinaran 和状态名 Halimunan 不一致',
   },
   'PotionOfInvisibility.desc': {
     from: ['remixed', 'PotionOfInvisibility_Info'],
@@ -115,12 +120,12 @@ export default {
         'Meminum posyen ini menjadikan anda halimunan buat sementara. Semasa halimunan, musuh tidak dapat melihat anda. Menyerang musuh, atau menggunakan tongkat sakti atau skrol di depan mata musuh, akan menghilangkan kesannya.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '和状态名 Halimunan 统一',
   },
   'PotionOfInvisibility.apply': {
-    from: ['remixed', 'PotionOfInvisibility_Apply'],
-    edits: [['hilang sedikit demi sedikit!', 'halimunan!']],
-    reason: '对照英文订正并统一术语',
+    from: ['remixed', 'FrozenCarpaccio_Info1'],
+    edits: [['dapati', 'melihat']],
+    reason: '和状态名 Halimunan 统一',
   },
   'PotionOfLevitation.name': ['remixed', 'PotionOfLevitation_Name'],
   'PotionOfLevitation.desc': {
@@ -131,12 +136,12 @@ export default {
         'Meminum cecair pelik ini menyebabkan anda terapung di udara, lalu mudah melayang merentasi perangkap. Namun api dan gas memenuhi udara dan tidak dapat dielakkan semasa terapung.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: 'jerangkap samar 是暗坑，不是机关',
   },
   'PotionOfLevitation.apply': {
     from: ['remixed', 'PotionOfLevitation_Apply'],
     edits: [['terapung-apung di', 'terapung ke']],
-    reason: '对照英文订正并统一术语',
+    reason: 'terapung-apung 是漂在水上',
   },
   'PotionOfLiquidFlame.name': ['remixed', 'PotionOfLiquidFlame_Name'],
   'PotionOfLiquidFlame.desc': {
@@ -147,17 +152,17 @@ export default {
         'berisi sebatian tidak stabil yang akan marak menjadi api apabila terdedah kepada',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '来源说会爆炸，英文只是燃起',
   },
   'PotionOfMight.name': {
     from: ['remixed', 'PotionOfMight_Name'],
     edits: [['Kekuatan', 'Keperkasaan']],
-    reason: '对照英文订正并统一术语',
+    reason: '和力量药水重名',
   },
   'PotionOfMight.apply': {
     from: ['remixed', 'PotionOfMight_Apply'],
     edits: [['diperoleh ini meluru masuk ke dalam jasad', 'menyelinap ke seluruh tubuh']],
-    reason: '对照英文订正并统一术语',
+    reason: 'diperoleh ini meluru 语法不通',
   },
   'PotionOfMight.desc': {
     from: ['remixed', 'PotionOfMight_Info'],
@@ -167,18 +172,14 @@ export default {
         'hebat ini mengalir ke dalam otot anda, menambah Kekuatan sebanyak satu mata dan hayat sebanyak lima mata secara kekal.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: 'urat、meluru 的写法改顺',
   },
   'PotionOfMight.status': {
     from: ['remixed', 'PotionOfMight_StaApply'],
-    edits: [['ktn, +5 th', 'kkt, +5 hayat']],
-    reason: '对照英文订正并统一术语',
+    edits: [['ktn, +5 th', 'kekuatan, +5 hayat']],
+    reason: '缩写 ktn 玩家看不懂',
   },
-  'PotionOfMindVision.name': {
-    from: ['remixed', 'PotionOfMindVision_Name'],
-    edits: [['Minda', 'Batin']],
-    reason: '对照英文订正并统一术语',
-  },
+  'PotionOfMindVision.name': ['remixed', 'PotionOfMindVision_Name'],
   'PotionOfMindVision.desc': {
     from: ['remixed', 'PotionOfMindVision_Info'],
     edits: [
@@ -187,19 +188,24 @@ export default {
         'meminumnya, fikiran anda selaras dengan isyarat batin makhluk yang jauh, membolehkan anda mengesan kehadiran hidupan di sebalik dinding. Posyen ini juga membolehkan anda melihat menembusi dinding dan pintu berhampiran.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '介词 di 应分写',
   },
   'PotionOfMindVision.others': {
     from: ['remixed', 'PotionOfMindVision_Apply1'],
     edits: [['Anda dapat merasai', 'Entah bagaimana anda dapat merasakan']],
-    reason: '对照英文订正并统一术语',
+    reason: '漏了“不知怎的”',
   },
-  'PotionOfMindVision.alone': { own: '自译，未经母语者审校' },
-  'PotionOfParalyticGas.name': {
-    from: ['remixed', 'PotionOfParalyticGas_Name'],
-    edits: [['Kelumpuhan', 'Pelumpuh']],
-    reason: '对照英文订正并统一术语',
+  'PotionOfMindVision.alone': {
+    from: ['remixed', 'PotionOfMindVision_Apply2'],
+    edits: [
+      [
+        'Anda dapat mengetahui anda tidak berseorangan di dalam aras ini!',
+        'Entah bagaimana anda tahu bahawa buat masa ini anda keseorangan di aras ini.',
+      ],
+    ],
+    reason: '意思译反：独自一人被说成并不孤单',
   },
+  'PotionOfParalyticGas.name': ['remixed', 'PotionOfParalyticGas_Name'],
   'PotionOfParalyticGas.desc': {
     from: ['remixed', 'PotionOfParalyticGas_Info'],
     edits: [
@@ -208,7 +214,7 @@ export default {
         'Apabila terdedah kepada udara, cecair dalam kelalang ini akan tersejat menjadi jerebu kuning yang mengebaskan. Sesiapa yang menghidunya akan lumpuh serta-merta dan kekal tidak dapat bergerak seketika selepas awan itu hilang. Item ini boleh dilontar ke arah musuh yang jauh supaya mereka terkena gasnya.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '来源句子啰嗦，改顺',
   },
   'PotionOfPurity.name': ['remixed', 'PotionOfPurity_Name'],
   'PotionOfPurity.desc': {
@@ -219,10 +225,14 @@ export default {
         'meneutralkan dengan cepat semua gas berbahaya dalam kawasan kesannya. Meminumnya memberi anda kekebalan sementara terhadap gas sedemikian.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: 'berbahaya 拼成了 merbahaya',
   },
   'PotionOfPurity.freshness': ['remixed', 'PotionOfPurity_Freshness'],
-  'PotionOfPurity.noSmell': { own: '自译，未经母语者审校' },
+  'PotionOfPurity.noSmell': {
+    from: ['remixed', 'PotionOfPurity_NoSmell'],
+    edits: [['telah kehilangan keupayaan mengesan apa jua', 'tidak lagi dapat menghidu sebarang']],
+    reason: 'keupayaan mengesan 改顺',
+  },
   'PotionOfStrength.name': ['remixed', 'PotionOfStrength_Name'],
   'PotionOfStrength.desc': {
     from: ['remixed', 'PotionOfStrength_Info'],
@@ -232,22 +242,31 @@ export default {
         'hebat ini mengalir ke dalam otot anda, menambah Kekuatan sebanyak satu mata secara kekal.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: 'urat、meluru 的写法改顺',
   },
   'PotionOfStrength.apply': {
-    from: ['remixed', 'PotionOfStrength_Apply'],
+    from: ['remixed', 'PotionOfMight_Apply'],
     edits: [['diperoleh ini meluru masuk ke dalam jasad', 'menyelinap ke seluruh tubuh']],
-    reason: '对照英文订正并统一术语',
+    reason: 'diperoleh ini meluru 语法不通',
   },
   'PotionOfStrength.status': {
     from: ['remixed', 'PotionOfStrength_StaApply'],
-    edits: [['ktn', 'kkt']],
-    reason: '对照英文订正并统一术语',
+    edits: [['ktn', 'kekuatan']],
+    reason: '缩写 ktn 玩家看不懂',
   },
   'PotionOfToxicGas.name': {
     from: ['remixed', 'PotionOfToxicGas_Name'],
     edits: [['Toksid', 'Toksik']],
-    reason: '对照英文订正并统一术语',
+    reason: '有毒应写 toksik，toksid 指毒素',
   },
-  'PotionOfToxicGas.desc': { own: '自译，未经母语者审校' },
+  'PotionOfToxicGas.desc': {
+    from: ['remixed', 'PotionOfToxicGas_Info'],
+    edits: [
+      [
+        'terpecah gas bertekanan tinggi ini akan menyebabkan kandungan di dalamnya meletup dan membentuk awan merbahaya daripada gas hijau bertoksid. Anda boleh lempar ke arah pihak musuh selain dari membukanya.',
+        'terpecah, kaca bertekanan tinggi ini akan menyebabkan kandungannya meletup dan membentuk awan berbahaya daripada gas hijau toksik. Anda boleh melontar posyen ini ke arah pihak musuh selain membukanya dengan tangan.',
+      ],
+    ],
+    reason: '订正拼写，pressurized glass 是玻璃不是气体，补上 posyen',
+  },
 } satisfies TranslationSources<typeof en>;

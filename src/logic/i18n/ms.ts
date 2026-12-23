@@ -24,7 +24,7 @@ export default {
     ghost: 'Hantu sedih',
     wandmaker: 'Pembuat tongkat sakti tua',
     troll: 'Tukang besi troll',
-    imp: 'Imp bercita-cita tinggi',
+    imp: 'Momok bercita-cita tinggi',
   },
   LevelChange: {
     welcome: 'Selamat datang ke aras {depth} Pixel Dungeon!',

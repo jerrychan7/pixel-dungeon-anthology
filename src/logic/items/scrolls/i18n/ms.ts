@@ -42,7 +42,7 @@ export default {
     info: 'Melodi yang menenangkan akan membuat semua makhluk dalam medan pandangan anda tidur lena, memberi anda peluang untuk lari atau menyerang hendap mereka.',
   },
   ScrollOfMagicMapping: {
-    layout: 'Anda kini tahu susun atur aras ini.',
+    layout: 'Anda kini tahu selok-belok bentangan aras ini.',
     name: 'Skrol Pemetaan Ajaib',
     info: 'Apabila skrol ini dibaca, imej sejernih kristal terpahat dalam ingatan anda, memberitahu anda susun atur aras dengan tepat dan mendedahkan semua rahsia tersembunyi. Lokasi item dan makhluk kekal tidak diketahui.',
   },
@@ -67,24 +67,24 @@ export default {
       'Beg galas anda bersinar-sinar dengan cahaya pembersihan, dan tenaga kejahatan telah menghilang.',
     notCleansed:
       'Beg galas anda bersinar-sinar dengan cahaya pembersihan, tetapi tiada apa yang berlaku.',
-    name: 'Skrol Buang Sumpahan',
+    name: 'Skrol Pembatalan Sumpahan',
     info: 'Jampi pada skrol ini serta-merta menanggalkan daripada senjata, zirah, cincin dan barang bawaan pembaca sebarang sihir jahat yang mungkin menghalang pemakainya daripada menanggalkannya.',
   },
   ScrollOfTeleportation: {
-    teleported: 'Dalam sekelip mata anda dipindahkan ke lokasi lain di aras ini.',
-    noTeleport: 'Aura sihir kuat di tempat ini menghalang anda daripada berteleport!',
+    teleported: 'Dalam sekelip mata anda beralih ke lokasi lain dalam aras ini.',
+    noTeleport: 'Aura tenaga ajaib yang kuat dalam tempat ini menghalang anda beralih lokasi!',
     name: 'Skrol Teleportasi',
     info: 'Jampi pada kertas kulit ini serta-merta memindahkan pembacanya ke lokasi rawak di aras kurungan bawah tanah ini. Ia boleh digunakan untuk lari daripada bahaya, tetapi pembaca yang malang mungkin tiba di tempat yang lebih berbahaya.',
   },
   ScrollOfTerror: {
     name: 'Skrol Ketakutan',
-    flash: 'Skrol itu memancarkan denyar cahaya merah yang terang',
-    one: 'Skrol itu memancarkan denyar cahaya merah yang terang dan {name} melarikan diri!',
-    many: 'Skrol itu memancarkan denyar cahaya merah yang terang dan raksasa-raksasa melarikan diri!',
+    flash: 'Skrol memancarkan denyar cahaya merah yang terang',
+    one: 'Skrol memancarkan denyar cahaya merah yang terang dan {name} terus melarikan diri!',
+    many: 'Skrol memancarkan denyar cahaya merah yang terang dan raksasa terus melarikan diri!',
     info: 'Denyar cahaya merah akan menguasai semua makhluk dalam medan pandangan anda dengan ketakutan, lalu mereka berpaling dan lari. Menyerang musuh yang sedang lari akan menghilangkan kesannya.',
   },
   ScrollOfUpgrade: {
-    looksBetter: '{item} anda memang nampak lebih elok sekarang',
+    looksBetter: '{item} anda nampaknya lebih baik berbanding dahulu',
     name: 'Skrol Naik Taraf',
     title: 'Pilih item untuk dinaik taraf',
     info: 'Skrol ini menaik taraf satu item dan meningkatkan mutunya. Tongkat sakti bertambah kuasa dan bilangan casnya; senjata memberikan lebih banyak kecederaan atau lebih kerap mengena sasaran; sut zirah menangkis lebih banyak pukulan; kesan cincin pada pemakainya menjadi lebih kuat. Senjata dan zirah juga memerlukan Kekuatan yang lebih sedikit, dan sebarang sumpahan pada item akan diangkat.',
@@ -92,6 +92,6 @@ export default {
   ScrollOfWipeOut: {
     blinded: 'Anda tidak boleh membaca skrol semasa buta',
     name: 'Skrol Pemusnahan',
-    info: 'Bacalah skrol ini untuk melepaskan kemurkaan roh kurungan bawah tanah yang membunuh segala-galanya di aras ini. Yah, hampir segala-galanya. Sesetengah makhluk yang lebih berkuasa mungkin tidak terjejas.',
+    info: 'Bacalah skrol ini untuk melepaskan kemurkaan roh kurungan bawah tanah yang membunuh segala-galanya di aras ini. Baiklah, hampir segala-galanya. Sesetengah makhluk yang lebih berkuasa mungkin tidak terjejas.',
   },
 } satisfies Translation<typeof en, 'ms'>;

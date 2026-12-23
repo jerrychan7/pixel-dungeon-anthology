@@ -12,7 +12,7 @@ export default {
         '{item} anda mencengkam tubuh anda dengan menyakitkan',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: 'menjerut anda dengan kesakitan 语序不通',
   },
   'Armor.identify': {
     from: ['remixed', 'Armor_Identify'],
@@ -22,28 +22,28 @@ export default {
         'cukup biasa dengan {item} anda untuk mengenal pastinya. Ternyata ia {result}.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: 'mengecam 在马来语里常指谴责，鉴定统一叫 kenal pasti',
   },
   'Armor.broken': { own: '自译，未经母语者审校' },
   'Armor.incompatible': {
     from: ['remixed', 'Armor_Incompatible'],
     edits: [['perisai', 'zirah']],
-    reason: '对照英文订正并统一术语',
+    reason: '护甲叫 zirah，perisai 是盾',
   },
   'Armor.enchanted': {
     from: ['remixed', 'MeleeWeapon_Info5'],
     edits: [['disihirkan.', 'disihir.']],
-    reason: '对照英文订正并统一术语',
+    reason: 'disihirkan 改为 disihir',
   },
   'Armor.absorb': {
     from: ['remixed', 'Armor_Info1'],
     edits: [
       [
         '%1$s ini menawarkan penyerapan kecederaan sehingga "%2$d" mata per',
-        '{name} ini menyerap kecederaan sehingga {absorb} mata bagi setiap',
+        'Zirah ini, {name}, menyerap kecederaan sehingga {absorb} mata bagi setiap',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '名字是小写开头，不放在句首',
   },
   'Armor.encumberedWorn': {
     from: ['remixed', 'Armor_Info2'],
@@ -53,7 +53,7 @@ export default {
         'sebab Kekuatan anda tidak mencukupi, kelajuan pergerakan dan kemahiran pertahanan anda',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '来源漏了大写和 mata，句式和另一条统一',
   },
   'Armor.encumberedUnworn': {
     from: ['remixed', 'Armor_Info3'],
@@ -63,17 +63,17 @@ export default {
         'sebab Kekuatan anda tidak mencukupi, memakai zirah ini akan mengurangkan kelajuan pergerakan dan kemahiran pertahanan anda.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '护甲叫 zirah，perisai 是盾',
   },
   'Armor.typical': {
     from: ['remixed', 'Armor_Info4'],
     edits: [
       [
         '%1$s biasanya menawarkan penyerapan kecederaan sehingga %2$d mata per serangan dan memerlukan %3$d mata kekuatan.',
-        '{name} biasanya menyerap kecederaan sehingga {absorb} mata bagi setiap serangan dan memerlukan {str} mata Kekuatan.',
+        'Biasanya {name} menyerap kecederaan sehingga {absorb} mata bagi setiap serangan dan memerlukan {str} mata Kekuatan.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '名字是小写开头，不放在句首',
   },
   'Armor.tooHeavy': {
     from: ['remixed', 'Armor_Info5'],
@@ -83,12 +83,12 @@ export default {
         'Zirah ini mungkin terlalu berat untuk anda.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '护甲叫 zirah，perisai 是盾',
   },
   'Armor.wearing': {
     from: ['remixed', 'Armor_Info7a'],
     edits: [['telah memakai %1$s%2$s.', 'sedang memakai {name}.']],
-    reason: '对照英文订正并统一术语',
+    reason: '来源用两段拼接的写法，本项目是整句',
   },
   'Armor.wearingCursed': {
     from: ['remixed', 'Armor_Info7b'],
@@ -98,7 +98,7 @@ export default {
         'Anda sedang memakai {name}, dan kerana ia disumpah, anda tidak berupaya menanggalkannya.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '来源用两段拼接的写法，本项目是整句',
   },
   'Armor.lurking': {
     from: ['remixed', 'Armor_Info8'],
@@ -108,54 +108,46 @@ export default {
         'rasakan sihir jahat bersembunyi di dalam {name}.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '来源的长说法改成和戒指一致的简短句',
   },
   'ClassArmor.lowHealth': ['remixed', 'ClassArmor_LowHealt'],
   'ClassArmor.notEquipped': {
     from: ['remixed', 'ClassArmor_NotEquipped'],
     edits: [['perisai', 'zirah']],
-    reason: '对照英文订正并统一术语',
+    reason: '护甲叫 zirah，perisai 是盾',
   },
-  'ClassArmor.info': {
-    from: ['remixed', 'ClassArmor_Desc'],
-    edits: [['itu', 'ini']],
-    reason: '对照英文订正并统一术语',
-  },
+  'ClassArmor.info': ['remixed', 'ClassArmor_Desc'],
   'ClothArmor.name': {
     from: ['remixed', 'ClothArmor_Name'],
     edits: [['perisai', 'zirah']],
-    reason: '对照英文订正并统一术语',
+    reason: '护甲叫 zirah，perisai 是盾',
   },
   'ClothArmor.info': {
     from: ['remixed', 'ClothArmor_Desc'],
     edits: [['Perisai', 'Zirah']],
-    reason: '对照英文订正并统一术语',
+    reason: '护甲叫 zirah，perisai 是盾',
   },
   'HuntressArmor.noEnemies': ['remixed', 'HuntressArmor_NoEnemies'],
   'HuntressArmor.notHuntress': {
     from: ['remixed', 'HuntressArmor_NotHuntress'],
     edits: [['perisai', 'zirah']],
-    reason: '对照英文订正并统一术语',
+    reason: '护甲叫 zirah，perisai 是盾',
   },
-  'HuntressArmor.name': {
-    from: ['remixed', 'HuntressArmor_Name'],
-    edits: [['selubung', 'jubah selubung']],
-    reason: '对照英文订正并统一术语',
-  },
+  'HuntressArmor.name': ['remixed', 'HuntressArmor_Name'],
   'HuntressArmor.info': {
     from: ['remixed', 'HuntressArmor_Desc'],
     edits: [
       [
         'dengan selubung tersebut dapat menghasilkan bilah spektrum. Setiap bilah ini akan mensasarkan satu musuh dalam medan pandangan pemburu, dapat mengenakan kecederaan berdasarkan senjatan tempur yang sedang digunakan.',
-        'yang memakai jubah selubung ini boleh menghasilkan kipas bilah spektrum. Setiap bilah menyasarkan seorang musuh dalam medan pandangan pemburu, dengan kecederaan bergantung pada senjata jarak dekat yang sedang digunakannya.',
+        'yang memakai selubung ini boleh menghasilkan kipas bilah spektrum. Setiap bilah menyasarkan seorang musuh dalam medan pandangan pemburu, dengan kecederaan bergantung pada senjata jarak dekat yang sedang digunakannya.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '来源句子漏意思，按英文补齐',
   },
   'LeatherArmor.name': {
     from: ['remixed', 'LeatherArmor_Name'],
     edits: [['perisai', 'zirah']],
-    reason: '对照英文订正并统一术语',
+    reason: '护甲叫 zirah，perisai 是盾',
   },
   'LeatherArmor.info': {
     from: ['remixed', 'LeatherArmor_Desc'],
@@ -165,12 +157,12 @@ export default {
         'Zirah yang diperbuat daripada kulit raksasa yang disamak. Tidaklah seringan zirah kain, tetapi memberikan',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: 'raksasa 拼成了 raksaksa；护甲叫 zirah，perisai 是盾',
   },
   'MageArmor.notMage': {
     from: ['remixed', 'MageArmor_NotMage'],
     edits: [['perisai', 'zirah']],
-    reason: '对照英文订正并统一术语',
+    reason: '护甲叫 zirah，perisai 是盾',
   },
   'MageArmor.name': ['remixed', 'MageArmor_Name'],
   'MageArmor.info': {
@@ -178,12 +170,16 @@ export default {
     edits: [
       [
         'Jika memakai jubah hebat ini, ahli sihir dapat menyihir mantera tanah lebur: semua musuh dalam pandangan si pemakai',
-        'Dengan memakai jubah hebat ini, ahli sihir boleh membaca mantera bumi lebur: semua musuh dalam medan pandangannya',
+        'Dengan memakai jubah hebat ini, ahli sihir boleh membaca mantera tanah lebur: semua musuh dalam medan pandangannya',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: 'tanah lebur 沿用来源，订正 menyihir 重复',
   },
-  'MailArmor.name': { own: '自译，未经母语者审校' },
+  'MailArmor.name': {
+    from: ['remixed', 'MailArmor_Name'],
+    edits: [['perisai zirah', 'zirah rantai']],
+    reason: '护甲叫 zirah，perisai 是盾',
+  },
   'MailArmor.info': {
     from: ['remixed', 'MailArmor_Desc'],
     edits: [
@@ -192,28 +188,28 @@ export default {
         'Gelung-gelung logam yang bersambungan menghasilkan sut zirah yang lasak tetapi lentur.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '护甲叫 zirah，perisai 是盾',
   },
   'PlateArmor.name': {
     from: ['remixed', 'PlateArmor_Name'],
     edits: [['perisai', 'zirah']],
-    reason: '对照英文订正并统一术语',
+    reason: '护甲叫 zirah，perisai 是盾',
   },
-  'PlateArmor.info': { own: '自译，未经母语者审校' },
+  'PlateArmor.info': ['remixed', 'PlateArmor_Desc'],
   'RogueArmor.fov': {
     from: ['remixed', 'RogueArmor_Fov'],
     edits: [['lompat ke lokasi kosong dalam', 'melompat ke lokasi kosong dalam medan']],
-    reason: '对照英文订正并统一术语',
+    reason: '来源句子不通顺',
   },
   'RogueArmor.notRogue': {
     from: ['remixed', 'RogueArmor_NotRogue'],
     edits: [['gasar boleh guna perisai', 'penyamun boleh guna zirah']],
-    reason: '对照英文订正并统一术语',
+    reason: '护甲叫 zirah，perisai 是盾；gasar 是“粗野”，不是盗贼，职业改称 penyamun',
   },
   'RogueArmor.name': {
     from: ['remixed', 'RogueArmor_Name'],
     edits: [['gasar', 'penyamun']],
-    reason: '对照英文订正并统一术语',
+    reason: 'gasar 是“粗野”，不是盗贼，职业改称 penyamun',
   },
   'RogueArmor.prompt': ['remixed', 'RogueArmor_Prompt'],
   'RogueArmor.info': {
@@ -224,12 +220,12 @@ export default {
         'Dengan memakai pakaian gelap ini, penyamun boleh melakukan helah yang dipanggil "bom asap" (walaupun tiada bahan letupan sebenar digunakan): dia membutakan musuh yang dapat melihatnya lalu melompat ke tepi.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: 'gasar 是“粗野”，不是盗贼，职业改称 penyamun',
   },
   'ScaleArmor.name': {
     from: ['remixed', 'ScaleArmor_Name'],
     edits: [['perisai', 'zirah']],
-    reason: '对照英文订正并统一术语',
+    reason: '护甲叫 zirah，perisai 是盾',
   },
   'ScaleArmor.info': {
     from: ['remixed', 'ScaleArmor_Desc'],
@@ -239,17 +235,17 @@ export default {
         'pada baju kulit menjadikan zirah yang lentur serta memberi perlindungan',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '护甲叫 zirah，perisai 是盾',
   },
   'WarriorArmor.notWarrior': {
     from: ['remixed', 'WarriorArmor_NotWarrior'],
     edits: [['perisai', 'zirah']],
-    reason: '对照英文订正并统一术语',
+    reason: '护甲叫 zirah，perisai 是盾',
   },
   'WarriorArmor.name': {
     from: ['remixed', 'WarriorArmor_Name'],
     edits: [['perisai', 'zirah']],
-    reason: '对照英文订正并统一术语',
+    reason: '护甲叫 zirah，perisai 是盾',
   },
   'WarriorArmor.prompt': ['remixed', 'WarriorArmor_Prompt'],
   'WarriorArmor.info': {
@@ -257,9 +253,9 @@ export default {
     edits: [
       [
         'perisai ini kelihatan berat, tetapi ia membolehkan satria melakukan lompatan adiwira ke arah lokasi sasaran yang dapat menjatuhkan pihak',
-        'zirah ini kelihatan berat, ia membolehkan satria melakukan lompatan wira ke lokasi sasaran dan menghentam tanah untuk memegunkan semua',
+        'zirah ini kelihatan berat, ia membolehkan satria melakukan lompatan adiwira ke lokasi sasaran dan menghentam tanah untuk memegunkan semua',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '来源漏了“震住”（定身）',
   },
 } satisfies TranslationSources<typeof en>;

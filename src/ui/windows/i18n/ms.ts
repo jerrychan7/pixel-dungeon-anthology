@@ -16,7 +16,7 @@ export default {
   WndHero: {
     catalogus: 'Katalog',
     hero: 'Adiwira',
-    stats: 'Statistik',
+    stats: 'Stat',
     buffs: 'Kesan',
     journal: 'Jurnal',
     strength: 'Kekuatan',
@@ -43,7 +43,7 @@ export default {
   WndBlacksmith: {
     name: 'Tukang besi troll',
     prompt:
-      'Baiklah, janji tetap janji, ini yang aku boleh buat untuk kamu: aku boleh tempa semula 2 item dan jadikannya satu item yang lebih bermutu.',
+      'Baiklah, janji tetap janji, ini yang aku boleh buat untuk kau: aku boleh tempa semula 2 item dan jadikannya satu item yang lebih bermutu.',
     select: 'Pilih satu item untuk ditempa semula',
     firstItem: 'item pertama',
     secondItem: 'item kedua',
@@ -75,10 +75,10 @@ export default {
   },
   WndRanking: {
     label: 'Kedudukan',
-    stats: 'Statistik',
+    stats: 'Stat',
     items: 'Item',
     badges: 'Lencana',
-    levelTitle: '{className} tahap {level}',
+    levelTitle: 'Tahap {level} {className}',
     challenges: 'Cabaran',
     strength: 'Kekuatan',
     health: 'Hayat',
@@ -86,7 +86,7 @@ export default {
     maximumDepth: 'Kedalaman Maksimum',
     mobsKilled: 'Raksasa Dibunuh',
     goldCollected: 'Emas Terkumpul',
-    foodEaten: 'Makanan Dimakan',
+    foodEaten: 'Santapan Dimakan',
     potionsCooked: 'Posyen Dimasak',
     ankhsUsed: 'Ankh Diguna',
     error: 'Tidak dapat memuatkan maklumat tambahan',
@@ -101,6 +101,6 @@ export default {
     brightness: 'Kecerahan',
     quickslot: 'Slot Pantas Kedua',
     music: 'Muzik',
-    sound: 'Kesan bunyi',
+    sound: 'FX Bunyi',
   },
 } satisfies Translation<typeof en, 'ms'>;

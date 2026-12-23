@@ -16,7 +16,7 @@ export default {
   AmuletScene: {
     amulet: 'Azimat Yendor',
     text: 'Akhirnya anda menggenggamnya, Azimat Yendor. Dengan kuasanya anda boleh menguasai dunia, atau membawa keamanan dan kemakmuran kepada manusia, atau apa-apa sahaja. Apa pun, hidup anda akan berubah selamanya dan permainan ini berakhir di sini. Atau anda boleh kekal sebagai manusia biasa sedikit lebih lama.',
-    exit: 'Cukuplah untuk hari ini',
+    exit: 'Mari kita tamatkan pengembaraan ini',
     stay: 'Saya belum selesai lagi',
   },
   BadgesScene: {
@@ -24,17 +24,17 @@ export default {
     locked: 'Lencana terkunci',
   },
   ExitButton: {
-    back: 'Kembali',
+    back: 'Undur',
   },
   InterlevelScene: {
-    descending: 'Menurun...',
+    descending: 'Masuk...',
     ascending: 'Menaik...',
     loading: 'Memuatkan...',
     resurrecting: 'Menghidupkan semula...',
     returning: 'Kembali...',
     falling: 'Jatuh...',
     fileNotFound: 'Fail tidak ditemui. Entah mengapa.',
-    error: 'Ada sesuatu yang tidak kena...',
+    error: 'Alamak ada masalah...',
   },
   RankingsScene: {
     title: 'Kedudukan Tertinggi',

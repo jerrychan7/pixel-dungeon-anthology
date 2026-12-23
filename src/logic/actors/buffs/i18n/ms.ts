@@ -6,7 +6,7 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   Amok: {
-    name: 'Amuk',
+    name: 'Mengamok',
   },
   Barkskin: {
     name: 'Kulit kayu',
@@ -16,7 +16,7 @@ export default {
     death: 'Anda mati kerana pendarahan...',
   },
   Blindness: {
-    name: 'Buta',
+    name: 'Menjadi Buta',
   },
   Burning: {
     burnsUp: '{item} terbakar!',
@@ -24,10 +24,10 @@ export default {
     name: 'Terbakar',
   },
   Charm: {
-    name: 'Terpukau',
+    name: 'Dipukau',
   },
   Combo: {
-    hit: 'Kombo {count} pukulan!',
+    hit: 'Kombo {count}-pukulan!',
     name: 'Kombo',
   },
   Cripple: {
@@ -37,7 +37,7 @@ export default {
     name: 'Membeku',
   },
   Fury: {
-    name: 'Berang',
+    name: 'Keberangan',
   },
   GasesImmunity: {
     name: 'Kebal gas',
@@ -69,20 +69,20 @@ export default {
     name: 'Lumpuh',
   },
   Poison: {
-    name: 'Keracunan',
+    name: 'Terkena Racun',
     death: 'Anda mati disebabkan keracunan...',
   },
   Rage: {
     name: 'Buta kerana berang',
   },
   Roots: {
-    name: 'Terjerat',
+    name: 'Diakarkan',
   },
   Shadows: {
     name: 'Menyatu dengan bayang',
   },
   Slow: {
-    name: 'Perlahan',
+    name: 'Menjadi Lembab',
   },
   SnipersMark: {
     name: 'Disasarkan',
@@ -91,7 +91,7 @@ export default {
     name: 'Ketakutan',
   },
   Vertigo: {
-    name: 'Pening',
+    name: 'Pening Gayat',
   },
   Weakness: {
     name: 'Lemah',

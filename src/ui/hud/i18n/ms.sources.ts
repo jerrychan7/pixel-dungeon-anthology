@@ -4,25 +4,21 @@ import type { TranslationSources } from '@shared/i18n';
 import type { en } from './en';
 
 export default {
-  'Toolbar.examinePrompt': {
-    from: ['remixed', 'Toolbar_Info2'],
-    edits: [['satu sel', 'petak']],
-    reason: '对照英文订正并统一术语',
-  },
+  'Toolbar.examinePrompt': ['remixed', 'Toolbar_Info2'],
   'Toolbar.label': { own: '自译，未经母语者审校' },
   'Toolbar.wait': { own: '自译，未经母语者审校' },
   'Toolbar.search': {
     from: ['remixed', 'Hero_Search'],
     edits: [['cari', 'Cari']],
-    reason: '对照英文订正并统一术语',
+    reason: '首字母大写',
   },
   'Toolbar.examine': ['remixed', 'WndHats_InfoButton'],
-  'Toolbar.inventory': { own: '自译，未经母语者审校' },
-  'QuickSlot.selectItem': {
-    from: ['remixed', 'QuickSlot_SelectedItem'],
-    edits: [['satu item', 'item']],
-    reason: '对照英文订正并统一术语',
+  'Toolbar.inventory': {
+    from: ['remixed', 'CharAction_PetInventory'],
+    edits: [['inventori', 'Inventori']],
+    reason: '首字母大写',
   },
+  'QuickSlot.selectItem': ['remixed', 'QuickSlot_SelectedItem'],
   'QuickSlot.empty': { own: '自译，未经母语者审校' },
   'AttackIndicator.attack': { own: '自译，未经母语者审校' },
   'Banner.gameOver': ['remixed', 'SurfaceScene_GameOver'],

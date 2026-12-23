@@ -19,20 +19,20 @@ export default {
   },
   DwarfToken: {
     name: 'token orang kerdil',
-    info: 'Ramai orang kerdil dan beberapa penciptaan bersaiz besar mereka tersemat kepingan kecil logam ini tetapi tidak diketahui tujuannya. Mungkin sebagai hiasan ataupun sejenis ID atau pengenalan. Orang kerdil ini memang bangsa yang pelik.',
+    info: 'Ramai orang kerdil dan beberapa ciptaan mereka yang lebih besar membawa kepingan logam kecil ini, yang tidak diketahui tujuannya. Mungkin sebagai hiasan ataupun sejenis ID atau pengenalan. Orang kerdil ini memang bangsa yang pelik.',
   },
   PhantomFish: {
     name: 'ikan hantu',
-    invisible: 'Anda melihat tangan anda menjadi halimunan!',
+    invisible: 'Anda dapati tangan anda menjadi halimunan!',
     info: 'Ikan lut sinar yang kecil ini hampir tidak kelihatan di udara. Di dalam air ia langsung tidak kelihatan.',
   },
   Pickaxe: {
-    noVein: 'Tiada telerang emas gelap berhampiran anda untuk digali',
+    noVein: 'Tiada telerang emas gelap berhampiran yang boleh digali',
     name: 'beliung',
-    info: 'Alat yang besar dan tegap untuk memecahkan batu. Mungkin ia boleh digunakan sebagai senjata.',
+    info: 'Alat bersaiz besar dan tegap ini digunakan untuk memecahkan batu. Ia juga boleh digunakan sebagai senjata.',
   },
   RatSkull: {
     name: 'tengkorak tikus gergasi',
-    info: 'Ia boleh jadi trofi pemburuan yang cantik, tetapi baunya terlalu busuk untuk digantung di dinding.',
+    info: 'Cantik kalau dijadikan hiasan dinding, tetapi baunya teramat busuk.',
   },
 } satisfies Translation<typeof en, 'ms'>;

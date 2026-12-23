@@ -6,10 +6,10 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   ConfusionGas: {
-    tileDesc: 'Awan gas kekeliruan berpusar di sini.',
+    tileDesc: 'Awan gas kekeliruan berpusaran di sini.',
   },
   Fire: {
-    tileDesc: 'Api sedang marak di sini.',
+    tileDesc: 'Api semakin marak di sini.',
   },
   Foliage: {
     tileDesc: 'Sinaran cahaya menembusi kemuraman taman bawah tanah ini.',
@@ -38,7 +38,7 @@ export default {
       'Kuasa pengetahuan memancar dari air perigi ini. Hirup airnya untuk mendedahkan semua rahsia item yang anda pakai.',
   },
   WaterOfHealth: {
-    procced: 'Sebaik anda menghirupnya, anda rasa luka anda sembuh sepenuhnya.',
+    procced: 'Bilamana anda menghirupnya, luka anda telah sembuh sepenuhnya.',
     tileDesc:
       'Kuasa kesihatan memancar dari air perigi ini. Hirup airnya untuk menyembuhkan luka anda dan menghilangkan rasa lapar.',
   },

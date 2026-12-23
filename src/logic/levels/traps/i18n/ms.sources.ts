@@ -5,16 +5,10 @@ import type { en } from './en';
 
 export default {
   'AlarmTrap.trigger': ['remixed', 'AlarmTrap_Desc'],
-  'LightningTrap.name': {
-    from: ['remixed', 'LightningTrap_Name'],
-    edits: [['panahan kilat', 'kilat']],
-    reason: '对照英文订正并统一术语',
-  },
+  'LightningTrap.name': ['remixed', 'LightningTrap_Name'],
   'LightningTrap.onDeath': {
     from: ['remixed', 'LightningTrap_Desc'],
-    edits: [
-      ['kerana ada nyahcas dari perangkap panahan kiliat...', 'oleh nyahcas perangkap kilat...'],
-    ],
-    reason: '对照英文订正并统一术语',
+    edits: [['kiliat...', 'kilat...']],
+    reason: 'kiliat 拼错',
   },
 } satisfies TranslationSources<typeof en>;

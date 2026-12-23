@@ -5,14 +5,14 @@ import type { en } from './en';
 
 export default {
   'Ring.identify': {
-    from: ['remixed', 'Ring_Identify'],
+    from: ['remixed', 'Armor_Identify'],
     edits: [
       [
         'biasa dengan %1$s anda untuk mengecamnya. Ia adalah %2$s.',
         'cukup biasa dengan {item} anda untuk mengenal pastinya. Ternyata ia {result}.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: 'mengecam 在马来语里常指谴责，鉴定统一叫 kenal pasti',
   },
   'Ring.unequipTitle': { own: '自译，未经母语者审校' },
   'Ring.unequipMessage': { own: '自译，未经母语者审校' },
@@ -25,19 +25,23 @@ export default {
         '{item} anda mengetat pada jari anda dengan menyakitkan',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: 'menjerut anda dengan kesakitan 语序不通',
   },
   'Ring.broken': { own: '自译，未经母语者审校' },
-  'Ring.unknownName': ['remixed', 'Ring_Name'],
+  'Ring.unknownName': {
+    from: ['remixed', 'Ring_Name'],
+    edits: [['Cincin %s', 'cincin {gem}']],
+    reason: '放进句中时小写，和 skrol 一致',
+  },
   'Ring.unknownInfo': {
     from: ['remixed', 'Ring_Info'],
     edits: [
       [
-        'Cincin logam ini dihiasi dengan permata %s besar yang bercahaya dalam kegelapan. Siapa tahu kesannya jika disarung ke jari?',
-        'Gelang logam ini dihiasi permata {gem} besar yang berkilauan dalam gelap. Siapa tahu apa kesannya apabila dipakai?',
+        'dengan permata %s besar yang bercahaya dalam kegelapan. Siapa tahu kesannya jika disarung ke jari?',
+        'permata {gem} besar yang berkilauan dalam gelap. Siapa tahu apa kesannya apabila dipakai?',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '来源把 gem 一句改顺，disarung 改为佩戴',
   },
   'Ring.onFinger': { own: '自译，未经母语者审校' },
   'Ring.onFingerCursed': {
@@ -48,32 +52,23 @@ export default {
         '{desc} {name} tersarung di jari anda, dan kerana ia disumpah, anda tidak berupaya menanggalkannya.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '来源用两段拼接的写法，本项目是整句',
   },
-  'Ring.lurking': { own: '自译，未经母语者审校' },
+  'Ring.lurking': ['remixed', 'Ring_Info4'],
   'Ring.gems.diamond': ['remixed', 'Ring_Gems_0'],
-  'Ring.gems.opal': { own: '自译，未经母语者审校' },
+  'Ring.gems.opal': ['remixed', 'Ring_Gems_1'],
   'Ring.gems.garnet': ['remixed', 'Ring_Gems_2'],
   'Ring.gems.ruby': ['remixed', 'Ring_Gems_3'],
   'Ring.gems.amethyst': ['remixed', 'Ring_Gems_4'],
   'Ring.gems.topaz': ['remixed', 'Ring_Gems_5'],
-  'Ring.gems.onyx': ['remixed', 'Ring_Gems_6'],
+  'Ring.gems.onyx': ['remixed', 'Potion_Colors_14'],
   'Ring.gems.tourmaline': ['remixed', 'Ring_Gems_7'],
   'Ring.gems.emerald': ['remixed', 'Ring_Gems_8'],
   'Ring.gems.sapphire': ['remixed', 'Ring_Gems_9'],
-  'Ring.gems.quartz': ['remixed', 'Ring_Gems_10'],
+  'Ring.gems.quartz': ['remixed', 'Potion_Colors_13'],
   'Ring.gems.agate': ['remixed', 'Ring_Gems_11'],
   'RingOfAccuracy.name': ['remixed', 'RingOfAccuracy_Name'],
-  'RingOfAccuracy.info': {
-    from: ['remixed', 'RingOfAccuracy_Info'],
-    edits: [
-      [
-        'dapat meningkatkan kebarangkalian pihak musuh terkena pukulan.',
-        'meningkatkan peluang anda memukul musuh.',
-      ],
-    ],
-    reason: '对照英文订正并统一术语',
-  },
+  'RingOfAccuracy.info': ['remixed', 'RingOfAccuracy_Info'],
   'RingOfDetection.name': ['remixed', 'RingOfDetection_Name'],
   'RingOfDetection.info': {
     from: ['remixed', 'RingOfDetection_Info'],
@@ -83,7 +78,7 @@ export default {
         'pemakainya dapat perasan rahsia yang tersembunyi - perangkap dan pintu rahsia - tanpa perlu meluangkan masa mencarinya. Cincin pengesanan yang merosot akan menumpulkan deria anda, menjadikan rahsia lebih sukar disedari walaupun dicari dengan sengaja.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '来源句子不通顺，lapuk 指发霉腐朽',
   },
   'RingOfElements.name': ['remixed', 'RingOfElements_Name'],
   'RingOfElements.info': {
@@ -94,19 +89,10 @@ export default {
         'terhadap pelbagai unsur, seperti api, elektrik, gas dan lain-lain. Ia juga mengurangkan',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '来源句子不通顺，lapuk 指发霉腐朽',
   },
   'RingOfEvasion.name': ['remixed', 'RingOfEvasion_Name'],
-  'RingOfEvasion.info': {
-    from: ['remixed', 'RingOfEvasion_Info'],
-    edits: [
-      [
-        'dapat meningkatkan peluang mengindari serangan pihak',
-        'meningkatkan peluang anda mengelak serangan',
-      ],
-    ],
-    reason: '对照英文订正并统一术语',
-  },
+  'RingOfEvasion.info': ['remixed', 'RingOfEvasion_Info'],
   'RingOfHaggler.name': ['remixed', 'RingOfHaggler_Name'],
   'RingOfHaggler.info': {
     from: ['remixed', 'RingOfHaggler_Info'],
@@ -116,13 +102,9 @@ export default {
         'sebarang kesan sihir, tetapi ia menunjukkan kepada pekedai dan penjaja bahawa pemiliknya ahli Persatuan Pencuri. Biasanya mereka dengan senang hati memberi diskaun sebagai balasan jaminan kekebalan sementara. Menaik taraf cincin ini tidak memberikan',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '来源句子不通顺，lapuk 指发霉腐朽',
   },
-  'RingOfHaste.name': {
-    from: ['remixed', 'RingOfHaste_Name'],
-    edits: [['Pantas', 'Kepantasan']],
-    reason: '对照英文订正并统一术语',
-  },
+  'RingOfHaste.name': ['remixed', 'RingOfHaste_Name'],
   'RingOfHaste.info': ['remixed', 'RingOfHaste_Info'],
   'RingOfHerbalism.name': ['remixed', 'RingOfHerbalism_Name'],
   'RingOfHerbalism.info': {
@@ -133,13 +115,9 @@ export default {
         'meningkatkan peluang anda mengumpul embun dan benih daripada rumput yang dipijak.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '来源句子不通顺，lapuk 指发霉腐朽',
   },
-  'RingOfMending.name': {
-    from: ['remixed', 'RingOfMending_Name'],
-    edits: [['Membaiki', 'Pemulihan']],
-    reason: '对照英文订正并统一术语',
-  },
+  'RingOfMending.name': ['remixed', 'RingOfMending_Name'],
   'RingOfMending.info': {
     from: ['remixed', 'RingOfMending_Info'],
     edits: [
@@ -148,7 +126,7 @@ export default {
         'daya pemulihan badan, supaya hayat yang hilang pulih pada kadar lebih pantas. Cincin yang merosot akan mengurangkan atau malah menghentikan pemulihan semula jadi.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '升级统一叫 naik taraf',
   },
   'RingOfPower.name': ['remixed', 'RingOfPower_Name'],
   'RingOfPower.info': {
@@ -159,7 +137,7 @@ export default {
         'terpancar daripada cincin ini. Cincin kuasa yang merosot sebaliknya',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '升级统一叫 naik taraf',
   },
   'RingOfSatiety.name': ['remixed', 'RingOfSatiety_Name'],
   'RingOfSatiety.info': {
@@ -170,7 +148,7 @@ export default {
         'Dengan memakai cincin ini anda boleh bertahan lebih lama tanpa makan. Cincin kekenyangan yang merosot memberi',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '升级统一叫 naik taraf',
   },
   'RingOfShadows.name': ['remixed', 'RingOfShadows_Name'],
   'RingOfShadows.info': {
@@ -181,7 +159,7 @@ export default {
         'Musuh kurang perasan kehadiran anda jika anda memakai cincin ini. Cincin bayang yang merosot akan menyedarkan musuh yang sebaliknya mungkin tidak perasan kehadiran',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '升级统一叫 naik taraf',
   },
   'RingOfThorns.name': ['remixed', 'RingOfThorns_Name'],
   'RingOfThorns.info': {
@@ -192,6 +170,6 @@ export default {
         'Walaupun cincin ini tidak menumbuhkan duri sebenar, musuh yang menyerang anda akan turut cedera sebanyak sebahagian daripada kecederaan yang diberikannya. Menaik taraf cincin ini tidak memberikan',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '升级统一叫 naik taraf',
   },
 } satisfies TranslationSources<typeof en>;

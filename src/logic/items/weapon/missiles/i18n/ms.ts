@@ -6,7 +6,7 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   Boomerang: {
-    name: 'bumerang',
+    name: 'boomerang',
     info: 'Apabila dilontar ke arah musuh, senjata kayu leper melengkung ini akan kembali ke tangan pelontarnya.',
   },
   CurareDart: {
@@ -35,7 +35,7 @@ export default {
       'Oleh sebab Kekuatan anda tidak mencukupi, ketepatan dan kelajuan serangan anda dengan {name} ini berkurangan.',
     strong:
       'Oleh sebab Kekuatan anda berlebihan, kecederaan serangan anda dengan {name} ini bertambah.',
-    held: '\n\nAnda menggenggam {name}, sedia digunakan.',
+    held: '\n\nAnda memegang {name} dan bersedia.',
   },
   Shuriken: {
     name: 'shuriken',
@@ -43,6 +43,6 @@ export default {
   },
   Tamahawk: {
     name: 'tomahawk',
-    info: 'Kapak lontar ini tidaklah begitu berat, tetapi masih memerlukan Kekuatan yang tinggi untuk digunakan dengan berkesan.',
+    info: 'Kapak lontar ini tidaklah begitu berat, tetapi masih memerlukan kekuatan yang mencukupi untuk berkesan.',
   },
 } satisfies Translation<typeof en, 'ms'>;

@@ -12,13 +12,14 @@ export default {
     broken: '{item} rosak :{str}',
     incompatible: 'Interaksi pelbagai jenis sihir telah memadam glif di atas zirah ini!',
     enchanted: 'Ia telah disihir.',
-    absorb: '\n\n{name} ini menyerap kecederaan sehingga {absorb} mata bagi setiap serangan. ',
+    absorb:
+      '\n\nZirah ini, {name}, menyerap kecederaan sehingga {absorb} mata bagi setiap serangan. ',
     encumberedWorn:
       '\n\nOleh sebab Kekuatan anda tidak mencukupi, kelajuan pergerakan dan kemahiran pertahanan anda berkurangan. ',
     encumberedUnworn:
       '\n\nOleh sebab Kekuatan anda tidak mencukupi, memakai zirah ini akan mengurangkan kelajuan pergerakan dan kemahiran pertahanan anda. ',
     typical:
-      '\n\n{name} biasanya menyerap kecederaan sehingga {absorb} mata bagi setiap serangan  dan memerlukan {str} mata Kekuatan. ',
+      '\n\nBiasanya {name} menyerap kecederaan sehingga {absorb} mata bagi setiap serangan  dan memerlukan {str} mata Kekuatan. ',
     tooHeavy: 'Zirah ini mungkin terlalu berat untuk anda. ',
     wearing: '\n\nAnda sedang memakai {name}.',
     wearingCursed:
@@ -28,7 +29,7 @@ export default {
   ClassArmor: {
     lowHealth: 'Tenaga hayat anda terlalu rendah!',
     notEquipped: 'Anda perlu memakai zirah ini supaya dapat guna kuasa istimewanya!',
-    info: 'Benda ini nampak hebat!',
+    info: 'Benda itu nampak hebat!',
   },
   ClothArmor: {
     name: 'zirah kain',
@@ -37,8 +38,8 @@ export default {
   HuntressArmor: {
     noEnemies: 'Tiada pihak musuh dalam jangkauan pandangan',
     notHuntress: 'Hanya pemburu boleh guna zirah ini!',
-    name: 'jubah selubung pemburu',
-    info: 'Pemburu yang memakai jubah selubung ini boleh menghasilkan kipas bilah spektrum. Setiap bilah menyasarkan seorang musuh dalam medan pandangan pemburu, dengan kecederaan bergantung pada senjata jarak dekat yang sedang digunakannya.',
+    name: 'selubung pemburu',
+    info: 'Pemburu yang memakai selubung ini boleh menghasilkan kipas bilah spektrum. Setiap bilah menyasarkan seorang musuh dalam medan pandangan pemburu, dengan kecederaan bergantung pada senjata jarak dekat yang sedang digunakannya.',
   },
   LeatherArmor: {
     name: 'zirah kulit',
@@ -47,7 +48,7 @@ export default {
   MageArmor: {
     notMage: 'Hanya ahli sihir boleh guna zirah ini!',
     name: 'jubah ahli sihir',
-    info: 'Dengan memakai jubah hebat ini, ahli sihir boleh membaca mantera bumi lebur: semua musuh dalam medan pandangannya akan terbakar dan tidak dapat bergerak pada masa yang sama.',
+    info: 'Dengan memakai jubah hebat ini, ahli sihir boleh membaca mantera tanah lebur: semua musuh dalam medan pandangannya akan terbakar dan tidak dapat bergerak pada masa yang sama.',
   },
   MailArmor: {
     name: 'zirah rantai',
@@ -55,7 +56,7 @@ export default {
   },
   PlateArmor: {
     name: 'zirah plat',
-    info: 'Kepingan logam yang sangat besar dicantumkan menjadi sut yang memberikan perlindungan tiada tandingan kepada pengembara yang cukup kuat menanggung beratnya.',
+    info: 'Plat logam bersaiz besar digabungkan bersama-sama menjadi satu suit perlindungan terbaik tetapi pemakainya perlu kuat dan dapat tahan beratnya.',
   },
   RogueArmor: {
     fov: 'Anda hanya boleh melompat ke lokasi kosong dalam medan pandangan anda',
@@ -72,6 +73,6 @@ export default {
     notWarrior: 'Hanya satria boleh guna zirah ini!',
     name: 'suit zirah satria',
     prompt: 'Pilih arah untuk melompat',
-    info: 'Walaupun zirah ini kelihatan berat, ia membolehkan satria melakukan lompatan wira ke lokasi sasaran dan menghentam tanah untuk memegunkan semua musuh berhampiran.',
+    info: 'Walaupun zirah ini kelihatan berat, ia membolehkan satria melakukan lompatan adiwira ke lokasi sasaran dan menghentam tanah untuk memegunkan semua musuh berhampiran.',
   },
 } satisfies Translation<typeof en, 'ms'>;

@@ -7,25 +7,25 @@ import type { Translation } from '@shared/i18n';
 export default {
   Hero: {
     name: 'anda',
-    levelUp: 'naik tahap!',
-    catchFire: 'Anda terbakar!',
-    paralysed: 'Anda lumpuh!',
+    levelUp: 'tahap meningkat!',
+    catchFire: 'Anda disambar api!',
+    paralysed: 'Anda menjadi kaku!',
     poisoned: 'Anda terkena racun!',
-    ooze: 'Lendir kakisan menghakis daging anda. Basuhlah!',
+    ooze: 'Lendir kaustik menghakis daging anda. Basuhlah!',
     cantMove: 'Anda tidak dapat bergerak!',
     weakened: 'Anda berasa lemah!',
     blinded: 'Mata anda menjadi buta!',
     furious: 'Anda menjadi berang!',
-    furiousStatus: 'berang',
+    furiousStatus: 'marah',
     charmed: 'Anda telah dipukau!',
     crippled: 'Anda menjadi tempang!',
     bleeding: 'Anda berdarah!',
-    spinning: 'Semuanya berpusing di sekeliling anda!',
+    spinning: 'Anda menjadi keliru dan seolah-olah sekeliling anda berpusing!',
     leave: 'Orang tidak boleh meninggalkan Pixel Dungeon begitu sahaja.',
     somethingElse: 'Ada sesuatu yang lain di sini',
     lockedChest: 'Peti ini dikunci dan anda tidak mempunyai kunci yang sesuai',
     lockedDoor: 'Anda tidak mempunyai kunci yang sesuai',
-    noticed: 'Anda perasan sesuatu',
+    noticed: 'Anda terasa ada sesuatu',
     search: 'cari',
     newLevel:
       'Selamat datang ke tahap {level}! Kini anda lebih sihat dan lebih fokus. Lebih mudah untuk anda memukul musuh dan mengelak serangan mereka.',
@@ -33,9 +33,9 @@ export default {
   },
   WndResurrect: {
     message:
-      'Anda telah mati, tetapi anda diberi satu lagi peluang untuk menakluki kurungan bawah tanah ini. Mahu mengambilnya?',
-    yes: 'Ya, saya akan berlawan!',
-    no: 'Tidak, saya mengalah',
+      'Anda telah mati, tetapi anda diberi peluang untuk kuasai kurungan bawah tanah ini. Mahu mencuba lagi?',
+    yes: 'Ya, Saya akan terus berlawan!',
+    no: 'Tidak, saya menarik diri',
   },
   HeroClass: {
     warrior: 'satria',
@@ -47,8 +47,8 @@ export default {
     warriorPerk5: 'Posyen Kekuatan sudah dikenal pasti sejak awal.',
     mage: 'ahli sihir',
     magePerk1:
-      'Ahli sihir bermula dengan Tongkat Sakti Misil Ajaib yang unik. Tongkat sakti ini kemudiannya boleh "dinyahsihir" untuk menaik taraf tongkat sakti yang lain.',
-    magePerk2: 'Ahli sihir mengecas semula tongkat sakti mereka dengan lebih pantas.',
+      'Ahli sihir bermula dengan Tongkat Sakti Misil Magik yang unik. Tongkat sakti ini kemudiannya boleh "dinyahsihir" untuk menaik taraf tongkat sakti yang lain.',
+    magePerk2: 'Ahli sihir dapat mengecas semula tongkat sakti mereka lebih pantas.',
     magePerk3:
       'Apabila dimakan, apa jua makanan memulihkan 1 cas untuk semua tongkat sakti dalam beg.',
     magePerk4: 'Ahli sihir boleh menggunakan tongkat sakti sebagai senjata jarak dekat.',
@@ -63,7 +63,7 @@ export default {
     roguePerk6: 'Skrol Pemetaan Ajaib sudah dikenal pasti sejak awal.',
     huntress: 'pemburu',
     huntressPerk1: 'Pemburu bermula dengan 15 mata Hayat.',
-    huntressPerk2: 'Pemburu bermula dengan bumerang unik yang boleh dinaik taraf.',
+    huntressPerk2: 'Pemburu bermula dengan boomerang unik yang boleh dinaik taraf.',
     huntressPerk3:
       'Pemburu mahir menggunakan senjata lontar dan mendapat bonus kecederaan daripada lebihan Kekuatan apabila menggunakannya.',
     huntressPerk4: 'Pemburu memperoleh lebih banyak hayat daripada titisan embun.',
@@ -74,9 +74,9 @@ export default {
     gladiator: 'gladiator',
     gladiatorDesc:
       'Serangan berjaya dengan senjata jarak dekat membolehkan _Gladiator_ memulakan kombo, di mana setiap pukulan berjaya yang seterusnya memberikan lebih banyak kecederaan.',
-    berserker: 'pengamuk',
+    berserker: 'berserker',
     berserkerDesc:
-      'Apabila cedera parah, _Pengamuk_ memasuki keadaan berang yang meningkatkan kecederaan serangannya dengan ketara.',
+      'Apabila cedera parah, _Berserker_ memasuki keadaan berang yang meningkatkan kecederaan serangannya dengan ketara.',
     warlock: 'dukun',
     warlockDesc:
       'Selepas membunuh musuh, _Dukun_ memakan rohnya. Ia menyembuhkan lukanya dan menghilangkan rasa laparnya.',

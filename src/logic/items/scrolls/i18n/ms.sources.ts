@@ -7,7 +7,7 @@ export default {
   'Scroll.blinded': {
     from: ['remixed', 'Scroll_Blinded'],
     edits: [['kerana tidak nampak', 'semasa buta']],
-    reason: '对照英文订正并统一术语',
+    reason: 'kerana tidak nampak 改成 semasa buta',
   },
   'Scroll.unknownName': ['remixed', 'Scroll_Name'],
   'Scroll.unknownInfo': {
@@ -18,7 +18,7 @@ export default {
         'kulit ini dipenuhi tulisan yang tidak dapat difahami, dan bertajuk rune {rune}. Siapa tahu apa jadinya jika ia',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: 'kekulit、tulis 写错',
   },
   'InventoryScroll.warning': {
     from: ['remixed', 'InventoryScroll_Warning'],
@@ -28,19 +28,19 @@ export default {
         'membatalkan penggunaan skrol ini? Ia tetap akan habis',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: 'Malangnya 多余，漏了“仍会用掉”',
   },
   'InventoryScroll.yes': {
     from: ['remixed', 'InventoryScroll_Yes'],
     edits: [['Saya', 'saya']],
-    reason: '对照英文订正并统一术语',
+    reason: '句中 Saya 不大写',
   },
   'InventoryScroll.no': {
-    from: ['remixed', 'InventoryScroll_No'],
+    from: ['remixed', 'Chasm_No'],
     edits: [['Saya ubah pendirian saya', 'saya ubah fikiran']],
-    reason: '对照英文订正并统一术语',
+    reason: '句中 Saya 不大写',
   },
-  'InventoryScroll.title': ['remixed', 'InventoryScroll_Title'],
+  'InventoryScroll.title': ['remixed', 'Carcass_SelectItem'],
   'ScrollOfChallenge.name': ['remixed', 'ScrollOfChallenge_Name'],
   'ScrollOfChallenge.roar': ['remixed', 'ScrollOfChallenge_Info1'],
   'ScrollOfChallenge.info': {
@@ -51,7 +51,7 @@ export default {
         'Apabila dibaca dengan kuat, skrol ini melepaskan tempikan cabaran yang membangunkan semua raksasa dan memberitahu',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: 'raksasa 拼成了 raksaksa',
   },
   'ScrollOfEnchantment.glows': { own: '自译，未经母语者审校' },
   'ScrollOfEnchantment.name': { own: '自译，未经母语者审校' },
@@ -63,13 +63,13 @@ export default {
   'ScrollOfIdentify.info': {
     from: ['remixed', 'ScrollOfIdentify_Info'],
     edits: [['Dedahkan', 'Mendedahkan']],
-    reason: '对照英文订正并统一术语',
+    reason: '描述句用 meN- 动词',
   },
   'ScrollOfLullaby.name': ['remixed', 'ScrollOfLullaby_Name'],
   'ScrollOfLullaby.melody': {
     from: ['remixed', 'ScrollOfLullaby_Info1'],
     edits: [['yang mendodoikan melodi', 'itu mendendangkan melodi yang']],
-    reason: '对照英文订正并统一术语',
+    reason: 'mendodoikan 作谓语不通',
   },
   'ScrollOfLullaby.one': {
     from: ['remixed', 'ScrollOfLullaby_Info2'],
@@ -79,7 +79,7 @@ export default {
         'itu mendendangkan melodi yang menenangkan dan {name} tertidur!',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: 'mendodoikan 作谓语不通',
   },
   'ScrollOfLullaby.many': {
     from: ['remixed', 'ScrollOfLullaby_Info3'],
@@ -89,7 +89,7 @@ export default {
         'itu mendendangkan melodi yang menenangkan dan raksasa-raksasa tertidur!',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: 'raksasa 拼成了 raksaksa',
   },
   'ScrollOfLullaby.info': {
     from: ['remixed', 'ScrollOfLullaby_Info'],
@@ -99,13 +99,9 @@ export default {
         'yang menenangkan akan membuat semua makhluk dalam medan pandangan anda tidur lena, memberi anda peluang untuk lari atau menyerang hendap',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: 'mendodoikan 作谓语不通',
   },
-  'ScrollOfMagicMapping.layout': {
-    from: ['remixed', 'ScrollOfMagicMapping_Layout'],
-    edits: [['selok-belok bentangan', 'susun atur']],
-    reason: '对照英文订正并统一术语',
-  },
+  'ScrollOfMagicMapping.layout': ['remixed', 'ScrollOfMagicMapping_Layout'],
   'ScrollOfMagicMapping.name': ['remixed', 'ScrollOfMagicMapping_Name'],
   'ScrollOfMagicMapping.info': {
     from: ['remixed', 'ScrollOfMagicMapping_Info'],
@@ -115,7 +111,7 @@ export default {
         'Apabila skrol ini dibaca, imej sejernih kristal terpahat dalam ingatan anda, memberitahu anda susun atur aras dengan tepat dan mendedahkan semua rahsia tersembunyi. Lokasi item dan makhluk',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '来源漏意思或译反',
   },
   'ScrollOfMirrorImage.name': ['remixed', 'ScrollOfMirrorImage_Name'],
   'ScrollOfMirrorImage.info': {
@@ -126,7 +122,7 @@ export default {
         'Jampi pada skrol ini mewujudkan kembar khayalan si pembaca, yang akan mengejar musuh-musuhnya.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '来源漏意思或译反',
   },
   'ScrollOfPsionicBlast.name': ['remixed', 'ScrollOfPsionicBlast_Name'],
   'ScrollOfPsionicBlast.info': {
@@ -137,13 +133,13 @@ export default {
         'pemusnah yang boleh disalurkan melalui batin untuk memberikan kecederaan teruk kepada semua makhluk dalam medan pandangan. Pancaran cahaya yang mengiringinya membutakan buat sementara semua yang berada dalam kawasan kesan, termasuk',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: 'psionik 改用通行说法',
   },
   'ScrollOfRecharging.name': ['remixed', 'ScrollOfRecharging_Name'],
   'ScrollOfRecharging.nothing': {
     from: ['remixed', 'ScrollOfRecharging_Info2'],
     edits: [['satu pusuan tenaga mengalir masuk ke beg', 'pusuan tenaga mengalir dalam beg galas']],
-    reason: '对照英文订正并统一术语',
+    reason: '来源语序不通',
   },
   'ScrollOfRecharging.info': {
     from: ['remixed', 'ScrollOfRecharging_Info'],
@@ -153,7 +149,7 @@ export default {
         'sihir mentah yang terikat dalam kertas kulit ini, apabila dilepaskan, akan mengecas penuh semua tongkat sakti pembaca.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '来源语序不通',
   },
   'ScrollOfRecharging.charged.other': {
     from: ['remixed', 'ScrollOfRecharging_Info1b'],
@@ -163,15 +159,11 @@ export default {
         'pusuan tenaga mengalir dalam beg galas anda, mengecas tongkat sakti anda',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '来源语序不通',
   },
   'ScrollOfRemoveCurse.cleansed': ['remixed', 'ScrollOfRemoveCurse_Proced'],
   'ScrollOfRemoveCurse.notCleansed': ['remixed', 'ScrollOfRemoveCurse_NoProced'],
-  'ScrollOfRemoveCurse.name': {
-    from: ['remixed', 'ScrollOfRemoveCurse_Name'],
-    edits: [['Pembatalan', 'Buang']],
-    reason: '对照英文订正并统一术语',
-  },
+  'ScrollOfRemoveCurse.name': ['remixed', 'ScrollOfRemoveCurse_Name'],
   'ScrollOfRemoveCurse.info': {
     from: ['remixed', 'ScrollOfRemoveCurse_Info'],
     edits: [
@@ -180,23 +172,10 @@ export default {
         'Jampi pada skrol ini serta-merta menanggalkan daripada senjata, zirah, cincin dan barang bawaan pembaca sebarang sihir jahat yang mungkin menghalang pemakainya daripada',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '护甲叫 zirah，perisai 是盾',
   },
-  'ScrollOfTeleportation.teleported': {
-    from: ['remixed', 'ScrollOfTeleportation_Teleport'],
-    edits: [['beralih ke lokasi lain dalam', 'dipindahkan ke lokasi lain di']],
-    reason: '对照英文订正并统一术语',
-  },
-  'ScrollOfTeleportation.noTeleport': {
-    from: ['remixed', 'ScrollOfTeleportation_NoTeleport'],
-    edits: [
-      [
-        'tenaga ajaib yang kuat dalam tempat ini menghalang anda beralih lokasi!',
-        'sihir kuat di tempat ini menghalang anda daripada berteleport!',
-      ],
-    ],
-    reason: '对照英文订正并统一术语',
-  },
+  'ScrollOfTeleportation.teleported': ['remixed', 'ScrollOfTeleportation_Teleport'],
+  'ScrollOfTeleportation.noTeleport': ['remixed', 'ScrollOfTeleportation_NoTeleport'],
   'ScrollOfTeleportation.name': ['remixed', 'ScrollOfTeleportation_Name'],
   'ScrollOfTeleportation.info': {
     from: ['remixed', 'ScrollOfTeleportation_Info'],
@@ -206,33 +185,15 @@ export default {
         'Jampi pada kertas kulit ini serta-merta memindahkan pembacanya ke lokasi rawak di aras kurungan bawah tanah ini. Ia boleh digunakan untuk lari daripada bahaya, tetapi pembaca yang malang mungkin tiba di tempat yang lebih berbahaya.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: 'berbahaya 拼成了 merbahaya',
   },
   'ScrollOfTerror.name': ['remixed', 'ScrollOfTerror_Name'],
-  'ScrollOfTerror.flash': {
-    from: ['remixed', 'ScrollOfTerror_Info1'],
-    edits: [['memancarkan', 'itu memancarkan']],
-    reason: '对照英文订正并统一术语',
-  },
-  'ScrollOfTerror.one': {
-    from: ['remixed', 'ScrollOfTerror_Info2'],
-    edits: [
-      [
-        'memancarkan denyar cahaya merah yang terang dan %s terus',
-        'itu memancarkan denyar cahaya merah yang terang dan {name}',
-      ],
-    ],
-    reason: '对照英文订正并统一术语',
-  },
+  'ScrollOfTerror.flash': ['remixed', 'ScrollOfTerror_Info1'],
+  'ScrollOfTerror.one': ['remixed', 'ScrollOfTerror_Info2'],
   'ScrollOfTerror.many': {
     from: ['remixed', 'ScrollOfTerror_Info3'],
-    edits: [
-      [
-        'memancarkan denyar cahaya merah yang terang dan raksaksa terus',
-        'itu memancarkan denyar cahaya merah yang terang dan raksasa-raksasa',
-      ],
-    ],
-    reason: '对照英文订正并统一术语',
+    edits: [['raksaksa', 'raksasa']],
+    reason: 'raksasa 拼成了 raksaksa',
   },
   'ScrollOfTerror.info': {
     from: ['remixed', 'ScrollOfTerror_Info'],
@@ -242,18 +203,18 @@ export default {
         'Denyar cahaya merah akan menguasai semua makhluk dalam medan pandangan anda dengan ketakutan, lalu mereka berpaling dan lari. Menyerang musuh yang sedang lari akan menghilangkan kesannya.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '来源两次重复“害怕地跑”',
   },
-  'ScrollOfUpgrade.looksBetter': { own: '自译，未经母语者审校' },
+  'ScrollOfUpgrade.looksBetter': ['remixed', 'Blacksmith_LooksBetter'],
   'ScrollOfUpgrade.name': {
     from: ['remixed', 'ScrollOfUpgrade_Name'],
     edits: [['Penataran', 'Naik Taraf']],
-    reason: '对照英文订正并统一术语',
+    reason: '升级统一叫 naik taraf',
   },
   'ScrollOfUpgrade.title': {
     from: ['remixed', 'ScrollOfUpgrade_InvTitle'],
     edits: [['satu item untuk ditatarkan', 'item untuk dinaik taraf']],
-    reason: '对照英文订正并统一术语',
+    reason: '升级统一叫 naik taraf',
   },
   'ScrollOfUpgrade.info': {
     from: ['remixed', 'ScrollOfUpgrade_Info'],
@@ -263,12 +224,12 @@ export default {
         'menaik taraf satu item dan meningkatkan mutunya. Tongkat sakti bertambah kuasa dan bilangan casnya; senjata memberikan lebih banyak kecederaan atau lebih kerap mengena sasaran; sut zirah menangkis lebih banyak pukulan; kesan cincin pada pemakainya menjadi lebih kuat. Senjata dan zirah juga memerlukan Kekuatan yang lebih sedikit, dan sebarang sumpahan pada item akan diangkat.',
       ],
     ],
-    reason: '对照英文订正并统一术语',
+    reason: '护甲叫 zirah，perisai 是盾',
   },
   'ScrollOfWipeOut.blinded': {
     from: ['remixed', 'Scroll_Blinded'],
     edits: [['kerana tidak nampak', 'semasa buta']],
-    reason: '对照英文订正并统一术语',
+    reason: 'kerana tidak nampak 改成 semasa buta',
   },
   'ScrollOfWipeOut.name': { own: '自译，未经母语者审校' },
   'ScrollOfWipeOut.info': { own: '自译，未经母语者审校' },

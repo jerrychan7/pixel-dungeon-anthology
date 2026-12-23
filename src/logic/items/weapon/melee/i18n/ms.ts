@@ -7,10 +7,10 @@ import type { Translation } from '@shared/i18n';
 export default {
   MeleeWeapon: {
     intro: {
-      plain: '{name} ini ialah senjata jarak dekat peringkat {tier}. ',
-      upgraded: '{name} ini ialah senjata jarak dekat peringkat {tier} yang telah dinaik taraf. ',
-      degraded: '{name} ini ialah senjata jarak dekat peringkat {tier} yang telah merosot. ',
-      broken: '{name} ini ialah senjata jarak dekat peringkat {tier} yang rosak. ',
+      plain: 'Senjata jarak dekat peringkat {tier}: {name}. ',
+      upgraded: 'Senjata jarak dekat peringkat {tier}: {name}, telah dinaik taraf. ',
+      degraded: 'Senjata jarak dekat peringkat {tier}: {name}, telah merosot. ',
+      broken: 'Senjata jarak dekat peringkat {tier}: {name}, rosak. ',
     },
     damage: 'Purata kecederaannya ialah {damage} mata bagi setiap pukulan. ',
     typicalDamage:
@@ -33,49 +33,49 @@ export default {
       '\n\nOleh sebab Kekuatan anda tidak mencukupi, ketepatan dan kelajuan serangan anda dengan {name} ini berkurangan.',
     strong:
       '\n\nOleh sebab Kekuatan anda berlebihan, kecederaan serangan anda dengan {name} ini bertambah.',
-    held: '\n\nAnda menggenggam {name}, sedia digunakan.',
+    held: '\n\nAnda memegang {name} dan bersedia.',
     heldCursed:
       '\n\nAnda menggenggam {name}, sedia digunakan, dan kerana ia disumpah, anda tidak berupaya melepaskannya.',
     lurking: '\n\nAnda dapat rasakan sihir jahat bersembunyi di dalam {name}.',
   },
   BattleAxe: {
     name: 'kapak perang',
-    info: 'Kepala keluli gergasi kapak perang ini memberikan bobot yang besar pada setiap hayunan.',
+    info: 'Kepala keluli gergasi kapak perang ini memberikan berat yang besar pada setiap hayunan.',
   },
   Dagger: {
-    name: 'belati',
-    info: 'Sebilah belati besi yang ringkas dengan hulu kayu yang sudah haus.',
+    name: 'pisau',
+    info: 'Sejenis pisau logam biasa dan mempunyai hulu kayu yang telah lusuh.',
   },
   Glaive: {
     name: 'glaive',
-    info: 'Senjata bergalah dengan bilah pedang di hujungnya.',
+    info: 'Galah yang di hujungnya disepadukan dengan pedang.',
   },
   Knuckles: {
     name: 'buku lima besi',
-    info: 'Sekeping besi yang dibentuk supaya muat pada buku-buku jari.',
+    info: 'Sekeping besi yang pakai erat ketika menggenggam tangan.',
   },
   Longsword: {
     name: 'pedang panjang',
-    info: 'Bilah yang menjulang ini memberikan kecederaan berat dengan menumpukan bobotnya pada setiap tetakan.',
+    info: 'Bilah yang menjulang ini memberikan kecederaan berat dengan menumpukan beratnya pada setiap tetakan.',
   },
   Mace: {
-    name: 'gada',
+    name: 'cokmar',
     info: 'Kepala besi senjata ini memberikan kecederaan yang cukup besar.',
   },
   Quarterstaff: {
-    name: 'tongkat belantan',
-    info: 'Tongkat kayu keras yang kedua-dua hujungnya disalut besi.',
+    name: 'tongkat panjang',
+    info: 'Tongkat yang diperbuat dari kayu keras, yang mana hujungnya dikemaskan dengan besi.',
   },
   ShortSword: {
     selectWeapon: 'Pilih senjata untuk dinaik taraf',
     reforged: 'anda menempa semula pedang pendek untuk menaik taraf {item} anda',
-    notBoomerang: 'anda tidak boleh menaik taraf bumerang dengan cara ini',
+    notBoomerang: 'anda tidak boleh menaik taraf boomerang dengan cara ini',
     name: 'pedang pendek',
-    info: 'Memang agak pendek, hanya beberapa inci lebih panjang daripada belati.',
+    info: 'Walaupun ia sememangnya pendek, tetapi ia beberapa inci lebih panjang berbanding pisau.',
   },
   Spear: {
     name: 'lembing panjang',
-    info: 'Sebatang kayu yang langsing berhujung besi tajam.',
+    info: 'Batang kayu panjang yang mana salah satu hujungnya dicemat dengan bilah besi tajam.',
   },
   Sword: {
     name: 'pedang',

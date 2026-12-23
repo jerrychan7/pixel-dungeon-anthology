@@ -10,11 +10,7 @@ export default {
   'ItemSlot.strengthTypical': { own: '自译，未经母语者审校' },
   'ItemSlot.tooHeavy': { own: '自译，未经母语者审校' },
   'ItemSlot.level': { own: '自译，未经母语者审校' },
-  'ItemSlot.equipped': {
-    from: ['remixed', 'WndHats_SlotTitle'],
-    edits: [['Dipakai', 'dipakai']],
-    reason: '对照英文订正并统一术语',
-  },
+  'ItemSlot.equipped': ['remixed', 'WndHats_SlotTitle'],
   'ItemSlot.cursed': { own: '自译，未经母语者审校' },
   'ItemSlot.unidentified': { own: '自译，未经母语者审校' },
   'ItemSlot.durability': { own: '自译，未经母语者审校' },

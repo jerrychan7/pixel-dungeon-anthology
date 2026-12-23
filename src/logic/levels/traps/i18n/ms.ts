@@ -9,7 +9,7 @@ export default {
     trigger: 'Perangkap ini mengeluarkan bunyi bingit yang bergema di serata kurungan bawah tanah!',
   },
   LightningTrap: {
-    name: 'perangkap kilat',
-    onDeath: 'Anda terbunuh oleh nyahcas perangkap kilat...',
+    name: 'perangkap panahan kilat',
+    onDeath: 'Anda terbunuh kerana ada nyahcas dari perangkap panahan kilat...',
   },
 } satisfies Translation<typeof en, 'ms'>;
