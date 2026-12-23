@@ -2596,5 +2596,395 @@
     "key": "BattleAxe_Info",
     "lang": "vi",
     "reason": "each stroke（每一击）译成了“每次拨弦”（cú gảy）"
+  },
+  {
+    "repo": "remixed",
+    "key": "Badges_DeathPoison",
+    "lang": "id",
+    "reason": "ramuan 是药水，poison 应为 racun"
+  },
+  {
+    "repo": "remixed",
+    "key": "Badges_Yasd",
+    "lang": "id",
+    "reason": "ramuan 是药水，poison 应为 racun"
+  },
+  {
+    "repo": "remixed",
+    "key": "Blacksmith_Desc",
+    "lang": "id",
+    "reason": "来源把高瘦译成矮瘦"
+  },
+  {
+    "repo": "remixed",
+    "key": "Imp_Desc",
+    "lang": "id",
+    "reason": "来源把“不以力量或法术见长”译成“因力量和法术出名”"
+  },
+  {
+    "repo": "remixed",
+    "key": "ImpShopkeeper_Desc",
+    "lang": "id",
+    "reason": "来源把“不以力量或法术见长”译成“因力量和法术出名”"
+  },
+  {
+    "repo": "remixed",
+    "key": "Ring_Gems_3",
+    "lang": "id",
+    "reason": "ruby 被译成泛指的“宝石”"
+  },
+  {
+    "repo": "remixed",
+    "key": "RingOfThorns_Info",
+    "lang": "id",
+    "reason": "原译漏掉“反受一部分伤害”"
+  },
+  {
+    "repo": "remixed",
+    "key": "HeroClass_MagPerks_0",
+    "lang": "id",
+    "reason": "Magic Missile Wand 的语序颠倒，成了“法杖导弹”"
+  },
+  {
+    "repo": "remixed",
+    "key": "HeroSubClass_DescSnip",
+    "lang": "id",
+    "reason": "“实际上无视护甲”译成“非常有效”"
+  },
+  {
+    "repo": "remixed",
+    "key": "Brute_Desc",
+    "lang": "id",
+    "reason": "severely wounded（重伤）译成“稍微受伤”，意思相反"
+  },
+  {
+    "repo": "remixed",
+    "key": "DM300_Desc",
+    "lang": "id",
+    "reason": "decline（衰落）译成“拒绝”"
+  },
+  {
+    "repo": "remixed",
+    "key": "Undead_Desc",
+    "lang": "id",
+    "reason": "facial hair（胡须）译成“假发”"
+  },
+  {
+    "repo": "remixed",
+    "key": "MageArmor_Desc",
+    "lang": "id",
+    "reason": "molten earth（熔岩）译成“液态世界”"
+  },
+  {
+    "repo": "shattered",
+    "key": "items.food.mysterymeat.stuffed",
+    "lang": "id",
+    "reason": "stuffed（吃撑）译成“被装满”"
+  },
+  {
+    "repo": "shattered",
+    "key": "items.artifacts.lloydsbeacon.creatures",
+    "lang": "id",
+    "reason": "neighbouring creatures（附近生物）译成“对面的敌人”"
+  },
+  {
+    "repo": "shattered",
+    "key": "items.scrolls.scrollofmagicmapping.layout",
+    "lang": "id",
+    "reason": "level layout（本层布局）译成“本层外层”"
+  },
+  {
+    "repo": "shattered",
+    "key": "items.scrolls.scrollofmagicmapping.desc",
+    "lang": "id",
+    "reason": "layout 译成“外层”"
+  },
+  {
+    "repo": "remixed",
+    "key": "ScrollOfUpgrade_Info",
+    "lang": "id",
+    "reason": "find its mark（命中目标）直译成“找到记号”"
+  },
+  {
+    "repo": "remixed",
+    "key": "WandOfMagicMissile_Info1",
+    "lang": "id",
+    "reason": "Magic Missile Wand 的语序颠倒"
+  },
+  {
+    "repo": "remixed",
+    "key": "IncendiaryDart_Info",
+    "lang": "id",
+    "reason": "spike（尖刺）译成“激增”"
+  },
+  {
+    "repo": "shattered",
+    "key": "levels.prisonlevel.water_name",
+    "lang": "id",
+    "reason": "Dark cold water 译成“冰冷的脏水”"
+  },
+  {
+    "repo": "shattered",
+    "key": "levels.citylevel.bookshelf_desc",
+    "lang": "id",
+    "reason": "多出英文没有的“有点凌乱”"
+  },
+  {
+    "repo": "shattered",
+    "key": "levels.hallslevel.statue_desc",
+    "lang": "id",
+    "reason": "humanoid skulls（类人头骨）译成“人骨”"
+  },
+  {
+    "repo": "shattered",
+    "key": "levels.hallslevel.bookshelf_desc",
+    "lang": "id",
+    "reason": "smoulder（闷燃）译成“堆积”"
+  },
+  {
+    "repo": "shattered",
+    "key": "items.heap.tomb_desc",
+    "lang": "id",
+    "reason": "“主人一定会反对你翻看”译成“主人一定会知道”"
+  },
+  {
+    "repo": "remixed",
+    "key": "MageArmor_ACSpecial",
+    "lang": "id",
+    "reason": "Molten Earth 译成“液态世界”"
+  },
+  {
+    "repo": "shattered",
+    "key": "actors.blobs.toxicgas.desc",
+    "lang": "id",
+    "reason": "丢了“气体”，“盘旋”译成“飞来飞去”"
+  },
+  {
+    "repo": "remixed",
+    "key": "BattleAxe_Info",
+    "lang": "id",
+    "reason": "head 译成“尖端”，搭配不通"
+  },
+  {
+    "repo": "remixed",
+    "key": "Imp_Desc",
+    "lang": "ms",
+    "reason": "来源把“不以力量或法术见长”译成“以弱小出名”"
+  },
+  {
+    "repo": "remixed",
+    "key": "ImpShopkeeper_Desc",
+    "lang": "ms",
+    "reason": "来源把“不以力量或法术见长”译成“以弱小出名”"
+  },
+  {
+    "repo": "remixed",
+    "key": "MirrorImage_Desc",
+    "lang": "ms",
+    "reason": "illusion bears resemblance 的 bears 被译成“熊”"
+  },
+  {
+    "repo": "remixed",
+    "key": "RingOfMending_Info",
+    "lang": "ms",
+    "reason": "Degraded 译成“降级操作”并加了减血的说法"
+  },
+  {
+    "repo": "remixed",
+    "key": "RingOfPower_Info",
+    "lang": "ms",
+    "reason": "Degraded 译成“降级操作”"
+  },
+  {
+    "repo": "remixed",
+    "key": "RingOfSatiety_Info",
+    "lang": "ms",
+    "reason": "Degraded 译成“降级操作”"
+  },
+  {
+    "repo": "remixed",
+    "key": "RingOfShadows_Info",
+    "lang": "ms",
+    "reason": "Degraded 译成“降级操作”，并漏掉“本来不会发现”"
+  },
+  {
+    "repo": "remixed",
+    "key": "ScrollOfMirrorImage_Info",
+    "lang": "ms",
+    "reason": "which will chase his enemies 译反成“被敌人追”"
+  },
+  {
+    "repo": "remixed",
+    "key": "Dungeon_Tips_0",
+    "lang": "ms",
+    "reason": "overestimate（高估）被译成“小看”，意思相反"
+  },
+  {
+    "repo": "remixed",
+    "key": "WndHero_Buffs",
+    "lang": "ms",
+    "reason": "buff（增益状态）译成“抛光”"
+  },
+  {
+    "repo": "remixed",
+    "key": "WndRanking_StaEnemies",
+    "lang": "ms",
+    "reason": "Mobs 被译成“暴乱的人群”"
+  },
+  {
+    "repo": "remixed",
+    "key": "Char_SmbMissed",
+    "lang": "ms",
+    "reason": "占位符语序错，读成“{attacker} 的攻击 {verb} {enemy}”"
+  },
+  {
+    "repo": "remixed",
+    "key": "Char_OutParalysis",
+    "lang": "ms",
+    "reason": "“疼痛让 {name} 解除麻痹”译得不通，读成疼痛从麻痹中被切断"
+  },
+  {
+    "repo": "remixed",
+    "key": "Statue_Desc",
+    "lang": "ms",
+    "reason": "后半句错译，读成雕像手里的武器看起来像雕像"
+  },
+  {
+    "repo": "remixed",
+    "key": "Yog_Desc",
+    "lang": "ms",
+    "reason": "A century ago 译成“几百年前”"
+  },
+  {
+    "repo": "remixed",
+    "key": "Ghost_Name",
+    "lang": "ms",
+    "reason": "sad ghost 译成 hantu sedu（抽噎的鬼）"
+  },
+  {
+    "repo": "remixed",
+    "key": "WandMaker_Berry1",
+    "lang": "ms",
+    "reason": "getting lost in no time（很快迷路）译成“不知道过了多久”"
+  },
+  {
+    "repo": "remixed",
+    "key": "EquipableItem_Unequip",
+    "lang": "ms",
+    "reason": "remove cursed（卸下被诅咒的装备）译成“清除诅咒”"
+  },
+  {
+    "repo": "remixed",
+    "key": "PotionOfMindVision_Apply2",
+    "lang": "ms",
+    "reason": "you are alone 译反成“你并不孤单”"
+  },
+  {
+    "repo": "remixed",
+    "key": "WandOfSlowness_Info",
+    "lang": "ms",
+    "reason": "attack at half speed（攻击速度减半）译成伤害减半"
+  },
+  {
+    "repo": "remixed",
+    "key": "Dungeon_Tips_2",
+    "lang": "ms",
+    "reason": "not the only way 译反成“是唯一办法”"
+  },
+  {
+    "repo": "remixed",
+    "key": "Prison_TileDescBookshelf",
+    "lang": "ms",
+    "reason": "Might it burn? 译成“有烧过的痕迹吗”"
+  },
+  {
+    "repo": "remixed",
+    "key": "City_TileDescExit",
+    "lang": "ms",
+    "reason": "ramp leads down（通往下层）译成通往上层"
+  },
+  {
+    "repo": "remixed",
+    "key": "WndInfoItem_Inside",
+    "lang": "ms",
+    "reason": "You can see {item} inside 译成“看到 {item} 的内容物”"
+  },
+  {
+    "repo": "remixed",
+    "key": "WndRanking_Error",
+    "lang": "ms",
+    "reason": "Unable to load additional information 译成“不能添加信息”"
+  },
+  {
+    "repo": "remixed",
+    "key": "Level_TileDescEntrance",
+    "lang": "ms",
+    "reason": "上一层说成这一层的上部"
+  },
+  {
+    "repo": "remixed",
+    "key": "Level_TileDescExit",
+    "lang": "ms",
+    "reason": "下一层说成这一层的下部"
+  },
+  {
+    "repo": "remixed",
+    "key": "Caves_TileDescEntrance",
+    "lang": "ms",
+    "reason": "上一层说成这一层的上部"
+  },
+  {
+    "repo": "remixed",
+    "key": "Caves_TileDescExit",
+    "lang": "ms",
+    "reason": "下一层说成这一层的下部"
+  },
+  {
+    "repo": "remixed",
+    "key": "City_TileDescEntrance",
+    "lang": "ms",
+    "reason": "上一层说成这一层的上部"
+  },
+  {
+    "repo": "remixed",
+    "key": "LastShopLevel_TileDescEntrance",
+    "lang": "ms",
+    "reason": "上一层说成这一层的上部"
+  },
+  {
+    "repo": "remixed",
+    "key": "Knuckles_Info",
+    "lang": "ms",
+    "reason": "病句，丢了“按指节做成”"
+  },
+  {
+    "repo": "remixed",
+    "key": "WandOfRegrowth_Name",
+    "lang": "ms",
+    "reason": "重新生长译成复活"
+  },
+  {
+    "repo": "remixed",
+    "key": "RatKing_Info2",
+    "lang": "ms",
+    "reason": "丢了“没空理会”，“王国不会自己治理自己”走样"
+  },
+  {
+    "repo": "remixed",
+    "key": "Blacksmith_Txt4",
+    "lang": "ms",
+    "reason": "丢了“我说过了”，镐在主角手里却用 ini"
+  },
+  {
+    "repo": "remixed",
+    "key": "PotionOfToxicGas_Info",
+    "lang": "ms",
+    "reason": "“代替打开”译成“除了打开”"
+  },
+  {
+    "repo": "remixed",
+    "key": "Level_TileDescChasm",
+    "lang": "ms",
+    "reason": "“看不见底”译成“在底部什么也看不见”"
   }
 ]
