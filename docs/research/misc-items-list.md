@@ -62,7 +62,7 @@
 - 外面按类判断或者造它的地方：
   - `Generator` 有金币大类，豺狼人和蛮兵掉落时按类造，走 `Generator.random(Class)`，会调用它的 `random`。[Generator.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/Generator.java#GOLD) [Gnoll.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Gnoll.java#L38) [Brute.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Brute.java#L46)
   - 关卡放物品时，几种挑战把禁止的物品换成同价的金币；价格是 0 的物品会变成 0 个金币。[Level.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/Level.java#drop:541-559)
-  - 遗骨、宝箱怪偷钱、小偷逃跑时掉钱、墓地、宝库、鼠王宝库都直接造。[Bones.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Bones.java#leave:58-64) [Mimic.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Mimic.java#attackProc:84-84) [Thief.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Thief.java#defenseProc:113-113) [StandardPainter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/StandardPainter.java#paintGraveyard:129-129) [TreasuryPainter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/TreasuryPainter.java#paint:45-45,paint:54-54) [RatKingPainter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/RatKingPainter.java#addChest:88-88)
+  - 遗骨、宝箱怪偷钱、小偷在逃跑状态下被打中时掉钱、墓地、宝库、鼠王宝库都直接造。[Bones.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Bones.java#leave:58-64) [Mimic.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Mimic.java#attackProc:84-84) [Thief.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Thief.java#defenseProc:113-113) [StandardPainter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/StandardPainter.java#paintGraveyard:129-129) [TreasuryPainter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/TreasuryPainter.java#paint:45-45,paint:54-54) [RatKingPainter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/painters/RatKingPainter.java#addChest:88-88)
   - 画面用 `instanceof` 认它，决定落地声和要不要闪光。[ItemSprite.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/sprites/ItemSprite.java#drop:124-124,update:176-176)
 
 ### LloydsBeacon：劳埃德信标
@@ -214,7 +214,7 @@
 
 铁钥匙还维护一个静态计数 `curDepthQuantity`，表示背包里有几把当前层的铁钥匙，给状态栏显示。[IronKey.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/keys/IronKey.java#curDepthQuantity) [StatusPane.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/StatusPane.java#update:229-235)
 
-- 放进背包成功、层数是当前层、英雄存在时，重新数一遍。[IronKey.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/keys/IronKey.java#collect) 从背包取出时也重新数，但没有检查英雄是不是 `null`。[IronKey.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/keys/IronKey.java#onDetach) 数的办法在 `Belongings` 里。[Belongings.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/hero/Belongings.java#countIronKeys)
+- 放进背包成功、层数是当前层、英雄存在时，重新数一遍。[IronKey.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/keys/IronKey.java#collect) 从背包取出时也重新数，但没有检查英雄是不是 `null`。[IronKey.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/keys/IronKey.java#onDetach) 数的办法在 `Belongings` 里。网页版换层和读档以后由 `src/logic/LevelChange.ts` 的 `enterLevel()` 调用 `countIronKeys`。[Belongings.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/hero/Belongings.java#countIronKeys)
 - 换层和读档以后靠状态栏创建时再数一次，这一步在界面里。[StatusPane.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/StatusPane.java#createChildren:115-115) 计数不进存档。
 - 读档恢复背包时层数是 -1，英雄是 `null`，不会数。[Dungeon.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Dungeon.java#loadGame:462-463)
 
@@ -265,7 +265,7 @@
 
 - 护甲工具包能选什么、磨刀石能选什么。[WndBag.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBag.java#item:389-390)
 - 磨刀石的选项按现在的配重筛选。磨刀石的窗口就写在 `Weightstone.java` 里，窗口归界面，筛选归规则。[Weightstone.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/Weightstone.java#WndBalance:154-154,WndBalance:168-168)
-- 换层、读档以后重新数铁钥匙。[StatusPane.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/StatusPane.java#createChildren:115-115)
+- 换层、读档以后重新数铁钥匙（网页版的 `countIronKeys` 现在在 `src/logic/LevelChange.ts` 的 `enterLevel()` 里调用）。[StatusPane.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/StatusPane.java#createChildren:115-115)
 - 护符页的「结束」：登记胜利、删存档、决定去哪一页。[AmuletScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/AmuletScene.java#create:67-74)
 - 信标通过过场页的静态字段传层数和位置。[LloydsBeacon.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/LloydsBeacon.java#execute:138-140)
 
@@ -319,6 +319,7 @@
 
 照原版移植，要改的话单独提交。
 
+- 普通层用重生十字章复活时，本意是保留全部钥匙（传给 `resurrect` 的层数是 -1），实际钥匙串不是 `unique`，连里面的钥匙一起丢光。已经捡到的钥匙对应的锁着的门和箱子再也打不开。[Belongings.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/hero/Belongings.java#resurrect) [HeroClass.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/hero/HeroClass.java#initCommon)
 - 濒死时自动喝满瓶露水，如果这一击超出的伤害比生命上限还多，喝完生命仍然不大于 0，露水用掉了，人还是死。[DewVial.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/DewVial.java#autoDrink) [Char.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/Char.java#damage:275-284) [Hero.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/hero/Hero.java#die:1145-1149)
 - 信标返回同一层时不检查记下的格子上有没有角色，可能和别的角色重叠在一格。[LloydsBeacon.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/LloydsBeacon.java#execute:132-136) 返回别的层也不检查。[InterlevelScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/InterlevelScene.java#returnTo)
 - 信标在头目层用不了，却花掉时间；被旁边的角色挡住时不花。[LloydsBeacon.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/LloydsBeacon.java#execute:103-114)

@@ -2,6 +2,7 @@
 // 画布里画什么在 [SurfacePicture.ts](/src/render/scenes/SurfacePicture.ts)。
 // 对应 [SurfaceScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/SurfaceScene.java#FRAME_WIDTH,FRAME_HEIGHT,BUTTON_HEIGHT,create,onBackPressed)。
 // 进这一页以前要先调用 GameInput.reachSurface()，走出地牢的徽章由它给。
+// 对应 [SurfaceScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/SurfaceScene.java#SurfaceScene)。
 
 import type { HeroClass } from '@logic/actors/hero/HeroClass';
 import type { ImageStore } from '@render/textures/ImageStore';

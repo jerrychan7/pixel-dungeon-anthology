@@ -1,5 +1,5 @@
 // 对应 [PixelScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/PixelScene.java#PixelScene,MIN_WIDTH_P,MIN_HEIGHT_P,MIN_WIDTH_L,MIN_HEIGHT_L,defaultZoom,minZoom,maxZoom,uiCamera,create:63-101,align:241-243,fadeIn:252-258,fadeIn:260-262)。
-// 另外包含 [PixelDungeon.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/PixelDungeon.java#landscape:218-220)，见 calculateDefaultZoom。
+// 对应 [PixelDungeon.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/PixelDungeon.java#landscape:218-220)，见 calculateDefaultZoom。
 // 这个类的其余部分在别的文件：PixelCamera.ts、Fader.ts、fonts.ts。
 // 原版的 create 还把 GameScene.scene 设成空，由画面这边的 GameScene 自己管。
 // 原版的 destroy 清掉全部触摸监听；这里谁登记的谁取消，所以不写。

@@ -1,6 +1,7 @@
 // 现在点地牢的一格算什么：逻辑在问格子、界面正在查看，还是照常走动。两种不会同时成立。
 // 对应 [GameScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/GameScene.java#selectCell,cancelCellSelector,show,ready)、
-// [Toolbar.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/Toolbar.java#informer)。
+// 对应 [Toolbar.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/Toolbar.java#informer)。
+// 对应 [CellSelector.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/CellSelector.java#listener,Listener,onSelect,prompt)。
 
 import type { QuestionId } from '@logic/GameEvent';
 import type { GameInput } from '@logic/GameInput';

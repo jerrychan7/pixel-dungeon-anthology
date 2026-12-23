@@ -1,6 +1,6 @@
 // 地牢以外页面里的判断和排版数据，都是纯函数。
 // 对应 [BadgesScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/BadgesScene.java#create,update)
-// 和 [WndRanking.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndRanking.java#StatsTab,ItemsTab)。
+// 对应 [WndRanking.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndRanking.java#StatsTab,ItemsTab)。
 
 import type { RankingView } from '@logic/GameInput';
 import type { ItemRef } from '@logic/GameEvent';

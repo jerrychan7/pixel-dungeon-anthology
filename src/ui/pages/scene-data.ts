@@ -1,6 +1,6 @@
 // 换层过场页和护身符页上的文字和判断。
 // 对应 [InterlevelScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/InterlevelScene.java#TXT_DESCENDING,TXT_ASCENDING,TXT_LOADING,TXT_RESURRECTING,TXT_RETURNING,TXT_FALLING,ERR_FILE_NOT_FOUND,ERR_GENERIC,create,update) 和
-// [AmuletScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/AmuletScene.java#TXT,TXT_EXIT,TXT_STAY,create)。
+// 对应 [AmuletScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/AmuletScene.java#TXT,TXT_EXIT,TXT_STAY,create)。
 
 export type InterlevelMode = 'descend' | 'ascend' | 'continue' | 'resurrect' | 'return' | 'fall';
 

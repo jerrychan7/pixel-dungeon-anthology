@@ -1,7 +1,7 @@
 // 界面自己打开、只显示内容的窗口：英雄、图鉴、日志簿和查看一格。开之前要做的事在 game-session.ts。
 // 对应 [WndHero.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndHero.java#StatsTab)、
-// [WndCatalogus.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndCatalogus.java#onClick:190-197)、
-// [Toolbar.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/Toolbar.java#onSelect:180-224)。
+// 对应 [WndCatalogus.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndCatalogus.java#onClick:190-197)、
+// 对应 [Toolbar.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/Toolbar.java#informer)。
 
 import type { GameQueries } from '@logic/GameQueries';
 import type { CatalogueEntry } from '@logic/queries/windows';

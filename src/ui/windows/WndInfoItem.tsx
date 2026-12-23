@@ -1,5 +1,5 @@
 // 对应 [WndInfoItem.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndInfoItem.java#WndInfoItem,fillFields)，
-// 和 [WndTradeItem.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndTradeItem.java#createDescription) 没有按钮时的样子。
+// 对应 [WndTradeItem.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndTradeItem.java#createDescription) 没有按钮时的样子。
 
 import type { ItemLook } from '@logic/GameEvent';
 import type { TitleTone } from '@logic/queries/item-view';

@@ -1,6 +1,7 @@
 // 对应 [Char.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/Char.java#Char,TXT_HIT,TXT_KILL,TXT_DEFEAT,TXT_YOU_MISSED,TXT_SMB_MISSED,TXT_OUT_OF_PARALYSIS,pos,sprite,name,HT,HP,baseSpeed,paralysed,rooted,flying,invisible,viewDistance,buffs,act,POS,TAG_HP,TAG_HT,BUFFS,storeInBundle,restoreFromBundle,attack,hit,attackSkill,defenseSkill,defenseVerb,dr,damageRoll,attackProc,defenseProc,speed,damage,destroy,die,isAlive,spend,buff,isCharmedBy,add,remove,onRemove,updateSpriteState,stealth,move,distance,onMotionComplete,onAttackComplete,onOperateComplete,EMPTY,resistances,immunities)。
 // buffs(Class) 叫 buffsOf，remove(Class) 叫 removeOf，updateSpriteState 叫 spriteStates，只返回列表。
 // attack 里目标死亡、没打中的两段，和 add 里显示文字的一段，各写成一个方法。
+// 对应 [Bestiary.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Bestiary.java#isBoss)。
 
 import type { CharSprite, SpriteOwner } from '@logic/actors/CharSprite';
 import type { Hero } from '@logic/actors/hero/Hero';

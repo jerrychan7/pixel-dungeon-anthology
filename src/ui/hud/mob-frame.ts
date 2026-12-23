@@ -1,6 +1,6 @@
 // 怪物待机动画的第一帧在图上的位置，攻击按钮和查看怪物的窗口用。
 // 对应 [AttackIndicator.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/AttackIndicator.java#updateImage)、
-// [MirrorSprite.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/sprites/MirrorSprite.java#MirrorSprite,updateArmor)。
+// 对应 [MirrorSprite.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/sprites/MirrorSprite.java#MirrorSprite,updateArmor)。
 
 import { Assets } from '@content/Assets';
 import type { HeroClass } from '@logic/actors/hero/HeroClass';

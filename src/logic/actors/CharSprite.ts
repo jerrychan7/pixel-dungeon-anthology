@@ -1,7 +1,7 @@
 // 规则代码照原版写 enemy.sprite.flash()。这个类属于逻辑，每个方法只发一条事件，不画图，也不保存坐标、动画和是否可见，
 // 见 [角色的 sprite](/docs/architecture/logic-core.md#角色的-sprite)。画图的那一半在 src/render/。
-// 方法名照 [CharSprite.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/sprites/CharSprite.java)，
-// 每个方法和原版哪几个方法有关，见 [CharSprite 的方法](/docs/research/common-logic-parts.md#charsprite-的方法)。
+// 对应 [CharSprite.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/sprites/CharSprite.java#CharSprite,place,showStatus,idle,move,interruptMotion,attack,operate,zap,turnTo,jump,die,burst,bloodBurstA,flash,add,remove,showAlert,hideAlert)。
+// 方法名照原版，每个方法和原版哪几个方法有关，见 [CharSprite 的方法](/docs/research/common-logic-parts.md#charsprite-的方法)。
 
 import type {
   Amount,

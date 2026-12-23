@@ -1,4 +1,4 @@
-// 对应 [Belongings.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/hero/Belongings.java#Belongings,BACKPACK_SIZE,owner,backpack,weapon,armor,ring1,ring2,WEAPON,ARMOR,RING1,RING2,storeInBundle,restoreFromBundle,getItem,getKey,countIronKeys,identify,observe,uncurseEquipped,randomUnequipped,resurrect,charge,discharge,iterator)。
+// 对应 [Belongings.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/hero/Belongings.java#Belongings,BACKPACK_SIZE,owner,backpack,weapon,armor,ring1,ring2,WEAPON,ARMOR,RING1,RING2,storeInBundle,restoreFromBundle,getItem,getKey,countIronKeys,identify,observe,uncurseEquipped,randomUnequipped,resurrect,charge,discharge,iterator,ItemIterator,index,backpackIterator,equipped,backpackIndex,hasNext,next)。
 // 原版的 ItemIterator 写成生成器方法；它的 remove 没有代码用到，不移植。
 
 import type { Hero } from '@logic/actors/hero/Hero';

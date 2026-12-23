@@ -1,4 +1,4 @@
-// 对应 [Pushing.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/effects/Pushing.java#Effect) 和 [Swap.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/effects/Swap.java#Effect) 里的内部类 Effect：
+// 对应 [Pushing.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/effects/Pushing.java#Effect,end,delay) 和 [Swap.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/effects/Swap.java#Effect,sprite,end,passed,update) 里的内部类 Effect：
 // 两个类做同一件事，只是时长不同，这里合成一个。规则部分在 src/logic/effects/。
 
 import { Game } from '@platform/Game';

@@ -1,5 +1,6 @@
 // 对应 [Wandmaker.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/npcs/Wandmaker.java#Wandmaker,act,defenseSkill,defenseVerb,damage,add,reset,interact,tell,description,Quest,Type,ILLEGAL,BERRY,DUST,FISH,handler,type,spawned,given,wand1,wand2,NODE,SPAWNED,TYPE,ALTERNATIVE,GIVEN,WAND1,WAND2,storeInBundle,restoreFromBundle,spawn,complete,QuestHandler,txtQuest1,txtQuest2,checkItem,placeItem,berryQuest,dustQuest,fishQuest)，和 [WndWandmaker.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndWandmaker.java#TXT_MESSAGE,TXT_BATTLE,TXT_NON_BATTLE,TXT_FARAWELL,onSelect) 里领奖的规则。
 // 原版的内部类 Quest 在这里叫 WandmakerQuest，Quest.Type 叫 WandmakerQuestType。
+// 对应 [WndWandmaker.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndWandmaker.java#wandmaker,questItem)。
 
 import type { Buff } from '@logic/actors/buffs/Buff';
 import type { Bundle } from '@logic/Bundlable';

@@ -1,6 +1,7 @@
 // 对应 [Window.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/Window.java#Window,width,height,blocker,shadow,chrome,resize)。
 // 模态 <dialog>：焦点留在窗口里、下面的内容不能点、后开的在上面，都由浏览器做。
 // Esc 不由浏览器关窗口，统一走 Keys.event 的返回键，见 window-stack.ts。
+// 对应 [Window.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/Window.java#TITLE_COLOR)。
 
 import type { JSX } from '@solidjs/web';
 import { onSettled } from 'solid-js';

@@ -1,7 +1,7 @@
 // 对应 [PathFinder.java](/pd.ignore/original/PD-classes/com/watabou/utils/PathFinder.java#PathFinder,distance,goals,queue,size,dir,setMapSize,find,getStep,getStepBack,buildDistanceMap,buildEscapeDistanceMap,Path)。
 // 原版的 buildDistanceMap 有四个重载，这里的公开方法 buildDistanceMap 对应带 limit 的那个。
-// buildDistanceMapToCell 对应 [收一个终点的重载](/pd.ignore/original/PD-classes/com/watabou/utils/PathFinder.java#buildDistanceMap:134-174)。
-// buildDistanceMapToGoals 对应 [收一组终点的重载](/pd.ignore/original/PD-classes/com/watabou/utils/PathFinder.java#buildDistanceMap:210-254)。
+// 对应 [收一个终点的重载](/pd.ignore/original/PD-classes/com/watabou/utils/PathFinder.java#buildDistanceMap:134-174)：这里的 buildDistanceMapToCell。
+// 对应 [收一组终点的重载](/pd.ignore/original/PD-classes/com/watabou/utils/PathFinder.java#buildDistanceMap:210-254)：这里的 buildDistanceMapToGoals。
 // 原版没有调用 [不带 limit 的私有重载](/pd.ignore/original/PD-classes/com/watabou/utils/PathFinder.java#buildDistanceMap:302-331)，它的结果和 limit 传 2147483647 时相同，所以并进公开方法，不单独写。
 // UNREACHABLE 就是原版直接写的 Integer.MAX_VALUE，原版没有给它起名字。
 

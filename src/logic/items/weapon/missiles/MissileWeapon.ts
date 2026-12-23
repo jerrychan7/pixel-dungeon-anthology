@@ -1,5 +1,5 @@
 // 对应 [MissileWeapon.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/weapon/missiles/MissileWeapon.java#MissileWeapon,TXT_MISSILES,TXT_YES,TXT_NO,TXT_R_U_SURE,actions,onThrow,miss,proc,doEquip,random,isUpgradable,isIdentified,info)。
-// throwDelay 对应 [Item.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/Item.java#cast:554-567) 里投掷武器的那一段。
+// 对应 [Item.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/Item.java#cast:554-567) 里投掷武器的那一段：这里的 throwDelay。
 
 import type { Char } from '@logic/actors/Char';
 import type { Hero } from '@logic/actors/hero/Hero';

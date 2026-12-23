@@ -362,13 +362,15 @@ export abstract class Char extends Actor {
 ```ts
 export class GameScene {
   static isOpen: boolean;                          // 原版的 scene != null
-  static addMob(mob: Mob, delay?: number): void;   // 放进关卡、加进行动者、占住格子，再发事件
+  static addMob(mob: Mob, delay?: number, entrance?: { fadeIn?: number; replaces?: CharRef }): void;
+                                                   // 放进关卡、加进行动者、占住格子，再发事件；entrance 是登场的样子
   static addBlob(gas: Blob): void;                 // 加进行动者，再发事件；已经在行动者里就什么也不做
   static addHeap(heap: Heap): void;
   static discardHeap(heap: Heap): void;
   static addPlant(plant: Plant): void;
   static updateMap(cell?: number): void;
   static discoverTile(cell: number, oldTile: number): void;
+  static gameOver(): void;
   static bossSlain(): void;
 }
 ```

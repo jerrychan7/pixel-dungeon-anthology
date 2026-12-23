@@ -1,5 +1,6 @@
 // 对应 [WndBag.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBag.java#NBARS) 里耐久方块个数的算法，
-// 和 [WndBag.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBag.java#EQUIPPED,Placeholder) 里底色的选法，以及新写的物品格可读名称。
+// 对应 [WndBag.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBag.java#EQUIPPED,Placeholder) 里底色的选法，以及新写的物品格可读名称。
+// 对应 [WndBag.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBag.java#isIdentified,isEquipped)。
 
 import type { ItemView } from '@logic/queries/item-view';
 

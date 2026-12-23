@@ -1,6 +1,7 @@
 // 排行榜里打开的一局：数据、物品、徽章三页。数据由打开它的地方读好交进来。打开时 frame 给 'tab-set'。
 // 原版读文件时转圈；这里读写是同步的。
 // 对应 [WndRanking.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndRanking.java#WndRanking,TXT_STATS,TXT_ITEMS,TXT_BADGES,WIDTH,HEIGHT,TAB_WIDTH,createControls,RankingTab,page,select,StatsTab,GAP,TXT_TITLE,TXT_CHALLENGES,TXT_HEALTH,TXT_STR,TXT_DURATION,TXT_DEPTH,TXT_ENEMIES,TXT_GOLD,TXT_FOOD,TXT_ALCHEMY,TXT_ANKHS,statSlot,ItemsTab,count,pos,addItem,getQuickslot,BadgesTab,ItemButton,SIZE,item,slot,bg,createChildren:340-349,layout:352-359,onClick:372-374,LabelledItemButton,name,createChildren:385-390,layout:393-410)。
+// 对应 [WndRanking.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndRanking.java#onTouchDown,onTouchUp)。
 
 import { Assets } from '@content/Assets';
 import type { RankingView } from '@logic/GameInput';

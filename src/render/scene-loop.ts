@@ -1,5 +1,5 @@
 // 对应 [Game.java](/pd.ignore/original/PD-classes/com/watabou/noosa/Game.java#scene:62-62,requestedScene,requestedReset,sceneClass,resetScene,switchScene,scene:252-254,step:256-269,update,draw,destroyGame) 里和画面有关的部分，其余在 [Game.ts](/src/platform/Game.ts)。
-// 清屏的几行 [Game.java](/pd.ignore/original/PD-classes/com/watabou/noosa/Game.java#onDrawFrame:206-209) 换成画图接口的 beginFrame。
+// 对应 [Game.java](/pd.ignore/original/PD-classes/com/watabou/noosa/Game.java#onDrawFrame:206-209)：清屏的几行换成画图接口的 beginFrame。
 // 原版的这些字段和方法有的是全局的，这里都是实例的，由界面拿着这个对象。
 
 import { Game, type FrameHandlers } from '@platform/Game';

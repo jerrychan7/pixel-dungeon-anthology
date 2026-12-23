@@ -1,4 +1,5 @@
 // 对应 [TomeOfMastery.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/TomeOfMastery.java#TomeOfMastery,TXT_BLINDED,TIME_TO_READ,AC_READ,actions,execute,doPickUp,isUpgradable,isIdentified,info,read,choose)。
+// 对应 [WndChooseWay.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndChooseWay.java#createCommonStuff)。
 
 import type { Hero } from '@logic/actors/hero/Hero';
 import { Assets } from '@content/Assets';

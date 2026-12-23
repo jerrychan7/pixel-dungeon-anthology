@@ -1,4 +1,5 @@
-// 地牢里的菜单。对应 [WndGame.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndGame.java#WndGame,TXT_SETTINGS,TXT_CHALLEGES,TXT_START,TXT_RANKINGS,TXT_MENU,TXT_RETURN,addButton)。
+// 地牢里的菜单。
+// 对应 [WndGame.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndGame.java#WndGame,TXT_SETTINGS,TXT_CHALLEGES,TXT_START,TXT_RANKINGS,TXT_MENU,TXT_RETURN,addButton)。
 // 「Settings」在菜单自己的窗口里换成设置的内容，和原版关掉菜单再开设置看起来一样。
 // 网页不能关自己的标签页，没有「Exit Game」。
 

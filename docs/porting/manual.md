@@ -21,18 +21,99 @@
   - [Scene.java](/pd.ignore/original/PD-classes/com/watabou/noosa/Scene.java#keyListener,onBackPressed,onMenuPressed)：场景收到返回键和菜单键时调用，各个场景会覆盖。网页版由界面处理这两个键，决定关窗口、换页面还是打开菜单。
   - [Keys.java](/pd.ignore/original/PD-classes/com/watabou/input/Keys.java#VOLUME_UP,VOLUME_DOWN)：`Game` 用它们放过音量键，让系统处理。浏览器不把音量键交给页面处理。
   - [Camera.java](/pd.ignore/original/PD-classes/com/watabou/noosa/Camera.java#invW2,invH2)：把屏幕像素换算成 OpenGL 的坐标，`Camera` 和 [PixelScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/PixelScene.java#updateMatrix) 的镜头都用。网页版的镜头矩阵用屏幕像素，换算由 [Renderer.ts](/src/render/Renderer.ts) 的实现做，见[引擎的场景树调研](../research/noosa-scene-graph.md)。
-  - [Matrix.java](/pd.ignore/original/PD-classes/com/watabou/glwrap/Matrix.java#skewX)：只有结局页 [SurfaceScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/SurfaceScene.java#updateMatrix) 用，这一页由界面重写。
   - [SmartTexture.java](/pd.ignore/original/PD-classes/com/watabou/gltextures/SmartTexture.java#bitmap,reload)、[TextureCache.java](/pd.ignore/original/PD-classes/com/watabou/gltextures/TextureCache.java#reload)：把图片上传到显存，和安卓重建画布以后重新上传。由 [Renderer.ts](/src/render/Renderer.ts) 的实现代替；原版从 `bitmap` 字段读像素的地方，改用 [Bitmap.ts](/src/render/textures/Bitmap.ts)。
   - [TextureCache.java](/pd.ignore/original/PD-classes/com/watabou/gltextures/TextureCache.java#context,bitmapOptions,getBitmap)：从安卓的资源里读图片并解码。图片由浏览器载入和解码，在进场景之前做完，[TextureCache.ts](/src/render/textures/TextureCache.ts) 只登记载入好的贴图。
   - [Game.java](/pd.ignore/original/PD-classes/com/watabou/noosa/Game.java#instance)：安卓的应用对象，原版靠它读写文件、取资源、换场景、退出。网页版读写文件和取资源由平台服务代替，换场景由 [scene-loop.ts](/src/render/scene-loop.ts) 代替，打开链接和退出归界面。
   - [Game.java](/pd.ignore/original/PD-classes/com/watabou/noosa/Game.java#version)：标题页显示它，存档时写进去。网页版由应用入口在启动时传入。
   - [Game.java](/pd.ignore/original/PD-classes/com/watabou/noosa/Game.java#view,onCreate,onDestroy)：安卓的画布，和启动、退出时的通知。画布、尺寸和屏幕密度由 [game-host.ts](/src/platform/game-host.ts) 代替；退出时，由它返回的函数停下每帧的循环，由 `scene-loop.ts` 的 `destroy` 销毁场景。
   - [Game.java](/pd.ignore/original/PD-classes/com/watabou/noosa/Game.java#onSurfaceCreated)：打开混合和裁剪，重新上传全部贴图。由 [Renderer.ts](/src/render/Renderer.ts) 的实现代替。
-  - [Game.java](/pd.ignore/original/PD-classes/com/watabou/noosa/Game.java#vibrate)：只有 [Button.java](/pd.ignore/original/PD-classes/com/watabou/noosa/ui/Button.java#update) 长按时用。按钮由界面重写，要不要振动由界面决定。
 - 引擎里整个文件不移植的，理由见[引擎的场景树调研](../research/noosa-scene-graph.md#不移植的类)：
-  - [NinePatch.java](/pd.ignore/original/PD-classes/com/watabou/noosa/NinePatch.java)、[BitmapTextMultiline.java](/pd.ignore/original/PD-classes/com/watabou/noosa/BitmapTextMultiline.java)、[BitmaskEmitter.java](/pd.ignore/original/PD-classes/com/watabou/noosa/particles/BitmaskEmitter.java)：只用在界面里，换成 HTML 和 CSS。
+  - [NinePatch.java](/pd.ignore/original/PD-classes/com/watabou/noosa/NinePatch.java)、[BitmapTextMultiline.java](/pd.ignore/original/PD-classes/com/watabou/noosa/BitmapTextMultiline.java)：只用在界面里，换成 HTML 和 CSS。
+  - [BitmaskEmitter.java](/pd.ignore/original/PD-classes/com/watabou/noosa/particles/BitmaskEmitter.java)：按图片里不透明的像素出粒子，只用在界面里。状态栏头像的滴血在 [status-particles.tsx](/src/ui/hud/status-particles.tsx) 用 CSS 做，起点是固定的几个点；选职业页的光点在 [StartScene.tsx](/src/ui/pages/StartScene.tsx)。
   - [CameraScrollTweener.java](/pd.ignore/original/PD-classes/com/watabou/noosa/tweeners/CameraScrollTweener.java)、[Delayer.java](/pd.ignore/original/PD-classes/com/watabou/noosa/tweeners/Delayer.java)、[BitmapFilm.java](/pd.ignore/original/PD-classes/com/watabou/utils/BitmapFilm.java)、[Atlas.java](/pd.ignore/original/PD-classes/com/watabou/gltextures/Atlas.java)：原版游戏代码没有使用处。
   - [Resizable.java](/pd.ignore/original/PD-classes/com/watabou/noosa/Resizable.java)：没有代码把它当类型用。
+- 画图的底层代码，网页版由 [Renderer.ts](/src/render/Renderer.ts) 的接口和 [webgl2/](/src/render/webgl2/) 的实现代替：
+  - [Script.java](/pd.ignore/original/PD-classes/com/watabou/glscripts/Script.java)、[Attribute.java](/pd.ignore/original/PD-classes/com/watabou/glwrap/Attribute.java)、[Framebuffer.java](/pd.ignore/original/PD-classes/com/watabou/glwrap/Framebuffer.java)、[Program.java](/pd.ignore/original/PD-classes/com/watabou/glwrap/Program.java)、[Quad.java](/pd.ignore/original/PD-classes/com/watabou/glwrap/Quad.java)、[Renderbuffer.java](/pd.ignore/original/PD-classes/com/watabou/glwrap/Renderbuffer.java)、[Shader.java](/pd.ignore/original/PD-classes/com/watabou/glwrap/Shader.java)、[Texture.java](/pd.ignore/original/PD-classes/com/watabou/glwrap/Texture.java)、[Uniform.java](/pd.ignore/original/PD-classes/com/watabou/glwrap/Uniform.java)、[NoosaScript.java](/pd.ignore/original/PD-classes/com/watabou/noosa/NoosaScript.java)。
+  - [FogOfWar.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/FogOfWar.java#reload)：显存丢失以后重新填图。
+- 界面部件和读图，网页版由 HTML、CSS 和浏览器代替：
+  - [Component.java](/pd.ignore/original/PD-classes/com/watabou/noosa/ui/Component.java)：部件的排版基类。[Button.java](/pd.ignore/original/PD-classes/com/watabou/noosa/ui/Button.java#hotArea,createChildren,layout)：点击区域和排版，由 `<button>` 元素代替。
+  - [CheckBox.java](/pd.ignore/original/PD-classes/com/watabou/noosa/ui/CheckBox.java)：没有使用处，游戏用自己的 `ui/CheckBox`。
+  - [BitmapCache.java](/pd.ignore/original/PD-classes/com/watabou/utils/BitmapCache.java)：只用来读字体图和退出时释放，由浏览器和 [ImageStore.ts](/src/render/textures/ImageStore.ts) 代替。
+  - [Highlighter.java](/pd.ignore/original/PD-classes/com/watabou/utils/Highlighter.java#mask,inverted)：按字的强调遮罩，[highlight.ts](/src/ui/widgets/highlight.ts) 只切开文字。
+  - [ShadowBox.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/effects/ShadowBox.java)：窗口四周 16 像素的影子，用外框的 `box-shadow` 代替。
+- 声音：[Sample.java](/pd.ignore/original/PD-classes/com/watabou/noosa/audio/Sample.java#pool,loadingQueue,unload,onLoadComplete)：`pool` 是安卓的 `SoundPool`，由 [audio-output.ts](/src/platform/audio-output.ts) 的实现代替；`loadingQueue` 让文件逐个载入，网页版同时载入；`unload` 没有调用处；`onLoadComplete` 是空方法。
+- 安卓的窗口、系统设置和日志：
+  - [PixelDungeon.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/PixelDungeon.java#onWindowFocusChanged,immersiveModeChanged,immerse,onSurfaceChanged,updateImmersiveMode,immersed)：沉浸模式，设置窗口里改成浏览器的全屏，不保存。
+  - [PixelDungeon.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/PixelDungeon.java#switchNoFade,landscape:211-216,donated,reportException)：依次是换场景时不淡入（网页版换页由界面做）、强制横竖屏（网页版按窗口形状排版）、没有调用处、写安卓日志。
+  - [Preferences.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Preferences.java#KEY_LANDSCAPE,KEY_IMMERSIVE,KEY_GOOGLE_PLAY,KEY_DONATED)：对应上面几项，`KEY_GOOGLE_PLAY` 没有读写处。
+- 游戏代码里没有用处、或由别处代替的几个成员：
+  - [Blob.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/blobs/Blob.java#WIDTH,HEIGHT,LENGTH)：直接用 [LevelGrid.ts](/src/logic/levels/LevelGrid.ts) 的尺寸。
+  - [Belongings.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/hero/Belongings.java#remove)、[Bag.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/bags/Bag.java#remove)：遍历器的 `remove`，没有调用处。
+  - [Hero.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/hero/Hero.java#next)：只调用父类。[Bandit.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Bandit.java#item)：没有代码读写。[Warlock.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Warlock.java#call)：没有调用处。
+  - [Generator.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/Generator.java#superClass)：由各物品自己的 `category` 方法代替。
+  - [DungeonTilemap.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/DungeonTilemap.java#instance)：网页版的 `tile` 是实例方法。
+  - [Heap.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/Heap.java#sprite)、[Plant.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/plants/Plant.java#sprite)：逻辑不持有画面对象，画面按格子记精灵。
+- 界面部分（`windows`、`scenes`、`ui` 三个包），按理由分组：
+  - 离开时保存徽章、摘掉载入回调；网页版这一页不产生新徽章，也没有载入回调：
+    - [BadgesScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/BadgesScene.java#destroy)
+    - [StartScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/StartScene.java#destroy)
+  - 换层在网页版是同步调用，没有另开线程：
+    - [InterlevelScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/InterlevelScene.java#thread)
+  - 清掉全部触摸监听；网页版谁登记谁取消：
+    - [PixelScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/PixelScene.java#destroy)
+  - 只用来造界面里的位图文字，界面换成 HTML 文字：
+    - [PixelScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/PixelScene.java#chooseFont,createText,createMultiline)
+  - 把控件坐标对齐到整数像素；界面由 CSS 排版：
+    - [PixelScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/PixelScene.java#align)
+  - 只用于排版的尺寸和变量，界面由 CSS 排版代替：
+    - [StartScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/StartScene.java#HEIGHT_P,HEIGHT_L,buttonX,buttonY)
+    - [WndBag.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBag.java#TAB_WIDTH,TITLE_HEIGHT,nRows,count,col,row,tabHeight)
+    - [WndBlacksmith.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBlacksmith.java#BTN_SIZE,GAP,WIDTH)
+    - [WndCatalogus.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndCatalogus.java#WIDTH_P,HEIGHT_P,WIDTH_L,HEIGHT_L,ITEM_HEIGHT,TAB_WIDTH)
+    - [WndChallenges.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndChallenges.java#WIDTH,TTL_HEIGHT,BTN_HEIGHT,GAP)
+    - [WndChooseWay.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndChooseWay.java#WIDTH,BTN_HEIGHT,GAP)
+    - [WndClass.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndClass.java#WIDTH,TAB_WIDTH,MARGIN,height,width)
+    - [WndHero.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndHero.java#WIDTH,TAB_WIDTH,GAP,pos,height)
+    - [WndImp.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndImp.java#WIDTH,BTN_HEIGHT,GAP)
+    - [WndInfoCell.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndInfoCell.java#GAP,WIDTH)
+    - [WndInfoItem.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndInfoItem.java#GAP,WIDTH)
+    - [WndInfoMob.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndInfoMob.java#GAP)
+    - [WndInfoPlant.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndInfoPlant.java#GAP,WIDTH)
+    - [WndJournal.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndJournal.java#WIDTH,HEIGHT_P,HEIGHT_L,ITEM_HEIGHT)
+    - [WndMessage.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndMessage.java#WIDTH_P,WIDTH_L,MARGIN)
+    - [WndOptions.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndOptions.java#WIDTH,MARGIN,BUTTON_HEIGHT)
+    - [WndQuest.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndQuest.java#WIDTH_P,WIDTH_L,BTN_HEIGHT,GAP)
+    - [WndResurrect.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndResurrect.java#WIDTH,BTN_HEIGHT,GAP)
+    - [WndSettings.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndSettings.java#WIDTH,BTN_HEIGHT,GAP)
+    - [WndStory.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndStory.java#WIDTH,MARGIN)
+    - [WndTabbed.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndTabbed.java#resize,tabHeight)：`resize` 里按两页最大的宽高定大小这一点照做了，在 [TabPages.tsx](/src/ui/widgets/TabPages.tsx)。
+    - [WndTitledMessage.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndTitledMessage.java#WIDTH_P,WIDTH_L,GAP)
+    - [WndTradeItem.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndTradeItem.java#GAP,WIDTH,BTN_HEIGHT)
+  - 天空原版自己传顶点来画；网页版用引擎的 Image 画同一张渐变：
+    - [SurfaceScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/SurfaceScene.java#verticesBuffer,draw)
+  - 原版给静态方法用的单例引用；网页版由创建出来的对象和组件参数代替：
+    - [AttackIndicator.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/AttackIndicator.java#instance)
+    - [HealthIndicator.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/HealthIndicator.java#instance)
+    - [BuffIndicator.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/BuffIndicator.java#heroInstance,destroy)
+    - [Toolbar.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/Toolbar.java#instance)
+  - 按文字算按钮大小；CSS 按内容自动定大小：
+    - [RedButton.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/RedButton.java#reqWidth,reqHeight)
+  - 拖动、滑块和区分点击由浏览器的原生滚动代替：
+    - [ScrollPane.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/ScrollPane.java#controller,minX,minY,maxX,maxY,destroy,createChildren,layout,onClick,TouchController,dragThreshold,dragging,lastPos,onDrag)
+  - 标题字号在 widgets.css 里定：
+    - [IconTitle.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/IconTitle.java#FONT_SIZE)
+  - 「Exit Game」按钮：网页不能关自己的标签页：
+    - [WndGame.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndGame.java#TXT_EXIT)
+  - 只用于排版的尺寸和变量，界面由 CSS 排版代替：
+    - [WndGame.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndGame.java#WIDTH,BTN_HEIGHT,GAP,pos,addButtons)
+  - 读存档时转的圈；网页版读写是同步的：
+    - [WndRanking.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndRanking.java#busy)
+  - 清掉静态单例；网页版没有单例，复活的问题由逻辑保留：
+    - [WndResurrect.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndResurrect.java#destroy)
+  - 横竖屏切换按钮：网页版按窗口形状自动排版：
+    - [WndSettings.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndSettings.java#TXT_SWITCH_PORT,TXT_SWITCH_LAND,orientationText)
+  - 给位图字体染色用；网页版的文字颜色写在 windows.css：
+    - [WndStory.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndStory.java#bgR,bgG,bgB)
 
 ## 数据表 diff 记录
 

@@ -1,6 +1,6 @@
 // 打开排行榜里的一局。读这一局会盖掉现在的游戏数据，排行榜页在地牢之外，没有影响。
 // 对应 [WndRanking.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndRanking.java#TXT_ERROR,thread,error,update,onClick:372-374)
-// 和 [RankingsScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/RankingsScene.java#TXT_NO_INFO,onClick)。
+// 对应 [RankingsScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/RankingsScene.java#TXT_NO_INFO,onClick)。
 
 import { GameInput } from '@logic/GameInput';
 import { GameQueries } from '@logic/GameQueries';

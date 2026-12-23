@@ -5,6 +5,8 @@
 // - 逻辑那一半是规则代码调用的，做规则、发事件，不知道画面。
 // - 这一半是精灵、特效和界面调用的，只管画。不 import 那一半，也不要两个一起 import。
 //
+// 对应 [Level.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/Level.java#addVisuals)（深坑风和落水）。
+// 对应 [GameScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/GameScene.java#GameScene,hero,plants,heaps,addHeapSprite,addPlantSprite,addBlobSprite,addMobSprite)。
 
 import { Dungeon } from '@logic/Dungeon';
 import type { Blob } from '@logic/actors/blobs/Blob';

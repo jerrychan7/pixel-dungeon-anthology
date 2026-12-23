@@ -1,4 +1,5 @@
 // 对应 [WndBag.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBag.java#COLS_P,COLS_L,placeItems,Placeholder,icon:271-283) 里格子的排法和标签的图标。
+// 对应 [WndBag.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBag.java#nCols,placeItem,BagTab,icon,bag)。
 
 import { Icons } from '@content/Icons';
 import { ItemSpriteSheet } from '@content/ItemSpriteSheet';

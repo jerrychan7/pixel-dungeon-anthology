@@ -1,5 +1,6 @@
 // 把一条事件交给画面里的对象，见 [每种事件由谁处理](/docs/research/game-scene.md#每种事件由谁处理)。
 // 原版没有事件，这些是各处规则代码直接对精灵和特效做的调用，全新编写。
+// 对应 [GameScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/GameScene.java#addDiscardedSprite)。
 
 import { Dungeon } from '@logic/Dungeon';
 import type { Amount, GameEvent, ParticleName, Place, WaitId } from '@logic/GameEvent';

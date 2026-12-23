@@ -1,5 +1,6 @@
 // 对应 [ScrollPane.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/ScrollPane.java#ScrollPane,THUMB_COLOR,content:35-35,thumb,scrollTo,content:99-101)。
 // 拖动、滑块、拖动和点击的区分都交给浏览器。tabindex 让键盘也能滚动。
+// 对应 [ScrollPane.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/ScrollPane.java#THUMB_ALPHA)。
 
 import type { JSX } from '@solidjs/web';
 

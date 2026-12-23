@@ -1,5 +1,6 @@
 // 对应 [Ghost.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/npcs/Ghost.java#Ghost,defenseSkill,defenseVerb,speed,chooseEnemy,damage,add,reset,interact,description,IMMUNITIES,immunities,replace,Quest,Type,ILLEGAL,ROSE,RAT,CURSE,handler,type,spawned,given,processed,depth,left2kill,weapon,armor,NODE,SPAWNED,TYPE,ALTERNATIVE,LEFT2KILL,GIVEN,PROCESSED,DEPTH,WEAPON,ARMOR,storeInBundle,restoreFromBundle,spawn,processSewersKill,complete,QuestHandler,relocate,roseQuest,ratQuest,curseQuest)和 [WndSadGhost.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndSadGhost.java#TXT_WEAPON,TXT_ARMOR,onSelect) 里选奖励的规则。
 // 原版的 QuestHandler 是抽象类，三个任务各是一个匿名子类；这里每个任务一个 interact 函数。提前加载声音由画面做。
+// 对应 [WndSadGhost.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndSadGhost.java#ghost,questItem)。
 
 import type { Buff } from '@logic/actors/buffs/Buff';
 import type { Char } from '@logic/actors/Char';

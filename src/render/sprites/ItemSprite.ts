@@ -1,4 +1,4 @@
-// 对应 [ItemSprite.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/sprites/ItemSprite.java#ItemSprite,SIZE,DROP_INTERVAL,film,originToCenter,link,revive,worldToCamera,place,drop,view,update,pick)。
+// 对应 [ItemSprite.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/sprites/ItemSprite.java#ItemSprite,SIZE,DROP_INTERVAL,film,originToCenter,link,revive,worldToCamera,place,drop,view,update,pick,heap,phase,glowUp,dropInterval,red,green,blue)。
 // 原版的 drop( int from ) 重载在这里叫 dropFrom。内部类 Glowing 是逻辑里的接口，红绿蓝在这里拆。
 // 原版的 pick 自己从贴图缓存取像素，这里由调用方传物品图的 Bitmap（ImageStore.bitmap）。
 

@@ -1,6 +1,7 @@
 // 换层过场。盖住整个页面的模态 <dialog>，动画期间下面的东西点不到、按不到。
 // 出错时弹错误窗口，关掉以后调用 onError。这一页自己不存档。
 // 对应 [InterlevelScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/InterlevelScene.java#TIME_TO_FADE,create,update,onBackPressed)。
+// 对应 [InterlevelScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/InterlevelScene.java#InterlevelScene,Phase,FADE_OUT,STATIC,FADE_IN,phase,timeLeft,message,error)。
 
 import type { JSX } from '@solidjs/web';
 import { onSettled } from 'solid-js';

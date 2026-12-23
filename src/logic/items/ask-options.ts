@@ -1,4 +1,5 @@
 // 原版的 [WndOptions.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndOptions.java) 是窗口，画窗口归界面。
+// 对应 [WndOptions.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndOptions.java#onSelect)。
 // 这里是规则代码那一半：给出标题、正文和几个选项，玩家选了哪一项再继续。
 
 import { ask } from '@logic/questions';

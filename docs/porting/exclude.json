@@ -60,7 +60,7 @@
   {
     "repo": "original/PD-classes",
     "file": "com/watabou/noosa/particles/BitmaskEmitter.java",
-    "reason": "只用在状态栏头像和选人页，都在界面里"
+    "reason": "按图片里不透明的像素出粒子，只用在界面里。状态栏头像的滴血在 src/ui/hud/status-particles.tsx 用 CSS 做，起点是固定的几个点；选职业页的光点在 src/ui/pages/StartScene.tsx"
   },
   {
     "repo": "original/PD-classes",
@@ -185,12 +185,6 @@
   },
   {
     "repo": "original/PD-classes",
-    "file": "com/watabou/glwrap/Matrix.java",
-    "name": "skewX",
-    "reason": "只有结局页用，结局页由界面代替"
-  },
-  {
-    "repo": "original/PD-classes",
     "file": "com/watabou/noosa/Game.java",
     "name": "instance",
     "reason": "安卓的应用对象，由平台服务、界面和 src/render/scene-loop.ts 代替"
@@ -230,12 +224,6 @@
     "file": "com/watabou/noosa/Game.java",
     "name": "onSurfaceCreated",
     "reason": "设置显卡和重新上传贴图，由 src/render/Renderer.ts 的实现代替"
-  },
-  {
-    "repo": "original/PD-classes",
-    "file": "com/watabou/noosa/Game.java",
-    "name": "vibrate",
-    "reason": "只有按钮长按时用，按钮由界面代替"
   },
   {
     "repo": "original/PD-classes",
@@ -304,5 +292,1032 @@
     "name": "Font",
     "lines": "236-263",
     "reason": "按固定宽度切字的公开构造，没有调用处"
+  },
+  {
+    "repo": "original/PD-classes",
+    "file": "com/watabou/glscripts/Script.java",
+    "reason": "画图由 src/render/Renderer.ts 的接口和 src/render/webgl2/ 的实现代替"
+  },
+  {
+    "repo": "original/PD-classes",
+    "file": "com/watabou/glwrap/Attribute.java",
+    "reason": "画图由 src/render/Renderer.ts 的接口和 src/render/webgl2/ 的实现代替"
+  },
+  {
+    "repo": "original/PD-classes",
+    "file": "com/watabou/glwrap/Framebuffer.java",
+    "reason": "画图由 src/render/Renderer.ts 的接口和 src/render/webgl2/ 的实现代替"
+  },
+  {
+    "repo": "original/PD-classes",
+    "file": "com/watabou/glwrap/Program.java",
+    "reason": "画图由 src/render/Renderer.ts 的接口和 src/render/webgl2/ 的实现代替"
+  },
+  {
+    "repo": "original/PD-classes",
+    "file": "com/watabou/glwrap/Quad.java",
+    "reason": "画图由 src/render/Renderer.ts 的接口和 src/render/webgl2/ 的实现代替"
+  },
+  {
+    "repo": "original/PD-classes",
+    "file": "com/watabou/glwrap/Renderbuffer.java",
+    "reason": "画图由 src/render/Renderer.ts 的接口和 src/render/webgl2/ 的实现代替"
+  },
+  {
+    "repo": "original/PD-classes",
+    "file": "com/watabou/glwrap/Shader.java",
+    "reason": "画图由 src/render/Renderer.ts 的接口和 src/render/webgl2/ 的实现代替"
+  },
+  {
+    "repo": "original/PD-classes",
+    "file": "com/watabou/glwrap/Texture.java",
+    "reason": "画图由 src/render/Renderer.ts 的接口和 src/render/webgl2/ 的实现代替"
+  },
+  {
+    "repo": "original/PD-classes",
+    "file": "com/watabou/glwrap/Uniform.java",
+    "reason": "画图由 src/render/Renderer.ts 的接口和 src/render/webgl2/ 的实现代替"
+  },
+  {
+    "repo": "original/PD-classes",
+    "file": "com/watabou/noosa/NoosaScript.java",
+    "reason": "画图由 src/render/Renderer.ts 的接口和 src/render/webgl2/ 的实现代替"
+  },
+  {
+    "repo": "original/PD-classes",
+    "file": "com/watabou/utils/BitmapCache.java",
+    "reason": "只用来读字体图和在退出时释放；读图由浏览器和 src/render/textures/ImageStore.ts 代替"
+  },
+  {
+    "repo": "original/PD-classes",
+    "file": "com/watabou/noosa/ui/Component.java",
+    "reason": "界面部件的排版基类，由 HTML 元素和 CSS 代替"
+  },
+  {
+    "repo": "original/PD-classes",
+    "file": "com/watabou/noosa/ui/CheckBox.java",
+    "reason": "原版游戏代码没有使用处，游戏用自己的 ui/CheckBox"
+  },
+  {
+    "repo": "original/PD-classes",
+    "file": "com/watabou/noosa/ui/Button.java",
+    "name": "hotArea",
+    "reason": "点击区域和排版由 HTML 的 button 元素代替"
+  },
+  {
+    "repo": "original/PD-classes",
+    "file": "com/watabou/noosa/ui/Button.java",
+    "name": "createChildren",
+    "reason": "点击区域和排版由 HTML 的 button 元素代替"
+  },
+  {
+    "repo": "original/PD-classes",
+    "file": "com/watabou/noosa/ui/Button.java",
+    "name": "layout",
+    "reason": "点击区域和排版由 HTML 的 button 元素代替"
+  },
+  {
+    "repo": "original/PD-classes",
+    "file": "com/watabou/utils/Highlighter.java",
+    "name": "mask",
+    "reason": "按字的强调遮罩，HTML 里只要切开文字，由 src/ui/widgets/highlight.ts 代替"
+  },
+  {
+    "repo": "original/PD-classes",
+    "file": "com/watabou/utils/Highlighter.java",
+    "name": "inverted",
+    "reason": "按字的强调遮罩，HTML 里只要切开文字，由 src/ui/widgets/highlight.ts 代替"
+  },
+  {
+    "repo": "original/PD-classes",
+    "file": "com/watabou/noosa/audio/Sample.java",
+    "name": "pool",
+    "reason": "安卓的 SoundPool，由 src/platform/audio-output.ts 的实现代替"
+  },
+  {
+    "repo": "original/PD-classes",
+    "file": "com/watabou/noosa/audio/Sample.java",
+    "name": "loadingQueue",
+    "reason": "逐个载入用的队列，网页版同时载入"
+  },
+  {
+    "repo": "original/PD-classes",
+    "file": "com/watabou/noosa/audio/Sample.java",
+    "name": "unload",
+    "reason": "没有调用处"
+  },
+  {
+    "repo": "original/PD-classes",
+    "file": "com/watabou/noosa/audio/Sample.java",
+    "name": "onLoadComplete",
+    "reason": "空方法，只为实现安卓的接口"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/DungeonTilemap.java",
+    "name": "instance",
+    "reason": "只让静态方法 tile 找到当前地砖，网页版的 tile 是实例方法"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/FogOfWar.java",
+    "name": "reload",
+    "reason": "显存丢失以后重新填图，由 src/render/Renderer.ts 的实现代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/PixelDungeon.java",
+    "name": "onWindowFocusChanged",
+    "reason": "安卓的沉浸模式；设置窗口里改成浏览器的全屏，不保存"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/PixelDungeon.java",
+    "name": "immersiveModeChanged",
+    "reason": "安卓的沉浸模式；设置窗口里改成浏览器的全屏，不保存"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/PixelDungeon.java",
+    "name": "immerse",
+    "reason": "安卓的沉浸模式；设置窗口里改成浏览器的全屏，不保存"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/PixelDungeon.java",
+    "name": "onSurfaceChanged",
+    "reason": "安卓的沉浸模式；设置窗口里改成浏览器的全屏，不保存"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/PixelDungeon.java",
+    "name": "updateImmersiveMode",
+    "reason": "安卓的沉浸模式；设置窗口里改成浏览器的全屏，不保存"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/PixelDungeon.java",
+    "name": "immersed",
+    "reason": "安卓的沉浸模式；设置窗口里改成浏览器的全屏，不保存"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/PixelDungeon.java",
+    "name": "switchNoFade",
+    "reason": "换场景时不淡入，网页版换页由界面做"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/PixelDungeon.java",
+    "name": "landscape",
+    "lines": "211-216",
+    "reason": "强制横竖屏，网页版按窗口形状排版"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/PixelDungeon.java",
+    "name": "donated",
+    "reason": "没有调用处"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/PixelDungeon.java",
+    "name": "reportException",
+    "reason": "写安卓系统日志，网页版没有"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/Preferences.java",
+    "name": "KEY_LANDSCAPE",
+    "reason": "强制横竖屏的设置，网页版按窗口形状排版"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/Preferences.java",
+    "name": "KEY_IMMERSIVE",
+    "reason": "安卓的沉浸模式；设置窗口里改成浏览器的全屏，不保存"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/Preferences.java",
+    "name": "KEY_GOOGLE_PLAY",
+    "reason": "没有读写处"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/Preferences.java",
+    "name": "KEY_DONATED",
+    "reason": "只由没有调用处的 donated 用"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/actors/blobs/Blob.java",
+    "name": "WIDTH",
+    "reason": "和 Level 的同名常量是一回事，由 src/logic/levels/LevelGrid.ts 代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/actors/blobs/Blob.java",
+    "name": "HEIGHT",
+    "reason": "和 Level 的同名常量是一回事，由 src/logic/levels/LevelGrid.ts 代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/actors/blobs/Blob.java",
+    "name": "LENGTH",
+    "reason": "和 Level 的同名常量是一回事，由 src/logic/levels/LevelGrid.ts 代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/actors/hero/Belongings.java",
+    "name": "remove",
+    "reason": "遍历器的 remove，没有调用处"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/items/bags/Bag.java",
+    "name": "remove",
+    "reason": "遍历器的 remove，没有调用处"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/actors/hero/Hero.java",
+    "name": "next",
+    "reason": "只调用父类的同名方法"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/actors/mobs/Bandit.java",
+    "name": "item",
+    "reason": "重新声明的字段，没有代码读写"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/actors/mobs/Warlock.java",
+    "name": "call",
+    "reason": "没有调用处"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/items/Generator.java",
+    "name": "superClass",
+    "reason": "用来判断物品属于哪一类，由各物品自己的 category 方法代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/items/Heap.java",
+    "name": "sprite",
+    "reason": "逻辑不持有画面对象，画面按格子记精灵"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/plants/Plant.java",
+    "name": "sprite",
+    "reason": "逻辑不持有画面对象，画面按格子记精灵"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/effects/ShadowBox.java",
+    "reason": "窗口阴影，网页版用 CSS 的 dialog::backdrop 代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/scenes/BadgesScene.java",
+    "name": "destroy",
+    "reason": "离开时保存徽章、摘掉载入回调；网页版这一页不产生新徽章，也没有载入回调"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/scenes/InterlevelScene.java",
+    "name": "thread",
+    "reason": "换层在网页版是同步调用，没有另开线程"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/scenes/PixelScene.java",
+    "name": "destroy",
+    "reason": "清掉全部触摸监听；网页版谁登记谁取消"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/scenes/PixelScene.java",
+    "name": "chooseFont",
+    "lines": "146-148",
+    "reason": "只用来造界面里的位图文字，界面换成 HTML 文字"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/scenes/PixelScene.java",
+    "name": "createText",
+    "reason": "只用来造界面里的位图文字，界面换成 HTML 文字"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/scenes/PixelScene.java",
+    "name": "createMultiline",
+    "reason": "只用来造界面里的位图文字，界面换成 HTML 文字"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/scenes/PixelScene.java",
+    "name": "align",
+    "lines": "245-249",
+    "reason": "把控件坐标对齐到整数像素；界面由 CSS 排版"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/scenes/StartScene.java",
+    "name": "HEIGHT_P",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/scenes/StartScene.java",
+    "name": "HEIGHT_L",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/scenes/StartScene.java",
+    "name": "buttonX",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/scenes/StartScene.java",
+    "name": "buttonY",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/scenes/StartScene.java",
+    "name": "destroy",
+    "reason": "离开时保存徽章、摘掉载入回调；网页版这一页不产生新徽章，也没有载入回调"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/scenes/SurfaceScene.java",
+    "name": "verticesBuffer",
+    "reason": "天空原版自己传顶点来画；网页版用引擎的 Image 画同一张渐变"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/scenes/SurfaceScene.java",
+    "name": "draw",
+    "reason": "天空原版自己传顶点来画；网页版用引擎的 Image 画同一张渐变"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/ui/AttackIndicator.java",
+    "name": "instance",
+    "reason": "原版给静态方法用的单例引用；网页版由创建出来的对象和组件参数代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/ui/HealthIndicator.java",
+    "name": "instance",
+    "reason": "原版给静态方法用的单例引用；网页版由创建出来的对象和组件参数代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/ui/BuffIndicator.java",
+    "name": "heroInstance",
+    "reason": "原版给静态方法用的单例引用；网页版由创建出来的对象和组件参数代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/ui/BuffIndicator.java",
+    "name": "destroy",
+    "reason": "原版给静态方法用的单例引用；网页版由创建出来的对象和组件参数代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/ui/RedButton.java",
+    "name": "reqWidth",
+    "reason": "按文字算按钮大小；CSS 按内容自动定大小"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/ui/RedButton.java",
+    "name": "reqHeight",
+    "reason": "按文字算按钮大小；CSS 按内容自动定大小"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/ui/ScrollPane.java",
+    "name": "controller",
+    "reason": "拖动、滑块和区分点击由浏览器的原生滚动代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/ui/ScrollPane.java",
+    "name": "minX",
+    "reason": "拖动、滑块和区分点击由浏览器的原生滚动代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/ui/ScrollPane.java",
+    "name": "minY",
+    "reason": "拖动、滑块和区分点击由浏览器的原生滚动代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/ui/ScrollPane.java",
+    "name": "maxX",
+    "reason": "拖动、滑块和区分点击由浏览器的原生滚动代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/ui/ScrollPane.java",
+    "name": "maxY",
+    "reason": "拖动、滑块和区分点击由浏览器的原生滚动代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/ui/ScrollPane.java",
+    "name": "destroy",
+    "reason": "拖动、滑块和区分点击由浏览器的原生滚动代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/ui/ScrollPane.java",
+    "name": "createChildren",
+    "reason": "拖动、滑块和区分点击由浏览器的原生滚动代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/ui/ScrollPane.java",
+    "name": "layout",
+    "reason": "拖动、滑块和区分点击由浏览器的原生滚动代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/ui/ScrollPane.java",
+    "name": "onClick",
+    "reason": "拖动、滑块和区分点击由浏览器的原生滚动代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/ui/ScrollPane.java",
+    "name": "TouchController",
+    "reason": "拖动、滑块和区分点击由浏览器的原生滚动代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/ui/ScrollPane.java",
+    "name": "dragThreshold",
+    "reason": "拖动、滑块和区分点击由浏览器的原生滚动代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/ui/ScrollPane.java",
+    "name": "dragging",
+    "reason": "拖动、滑块和区分点击由浏览器的原生滚动代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/ui/ScrollPane.java",
+    "name": "lastPos",
+    "reason": "拖动、滑块和区分点击由浏览器的原生滚动代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/ui/ScrollPane.java",
+    "name": "onDrag",
+    "reason": "拖动、滑块和区分点击由浏览器的原生滚动代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/ui/Toolbar.java",
+    "name": "instance",
+    "reason": "原版给静态方法用的单例引用；网页版由创建出来的对象和组件参数代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/IconTitle.java",
+    "name": "FONT_SIZE",
+    "reason": "标题字号在 widgets.css 里定"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndBag.java",
+    "name": "TAB_WIDTH",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndBag.java",
+    "name": "TITLE_HEIGHT",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndBag.java",
+    "name": "nRows",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndBag.java",
+    "name": "count",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndBag.java",
+    "name": "col",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndBag.java",
+    "name": "row",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndBag.java",
+    "name": "tabHeight",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndBlacksmith.java",
+    "name": "BTN_SIZE",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndBlacksmith.java",
+    "name": "GAP",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndBlacksmith.java",
+    "name": "WIDTH",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndCatalogus.java",
+    "name": "WIDTH_P",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndCatalogus.java",
+    "name": "HEIGHT_P",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndCatalogus.java",
+    "name": "WIDTH_L",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndCatalogus.java",
+    "name": "HEIGHT_L",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndCatalogus.java",
+    "name": "ITEM_HEIGHT",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndCatalogus.java",
+    "name": "TAB_WIDTH",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndChallenges.java",
+    "name": "WIDTH",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndChallenges.java",
+    "name": "TTL_HEIGHT",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndChallenges.java",
+    "name": "BTN_HEIGHT",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndChallenges.java",
+    "name": "GAP",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndChooseWay.java",
+    "name": "WIDTH",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndChooseWay.java",
+    "name": "BTN_HEIGHT",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndChooseWay.java",
+    "name": "GAP",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndClass.java",
+    "name": "WIDTH",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndClass.java",
+    "name": "TAB_WIDTH",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndClass.java",
+    "name": "MARGIN",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndClass.java",
+    "name": "height",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndClass.java",
+    "name": "width",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndGame.java",
+    "name": "TXT_EXIT",
+    "reason": "「Exit Game」按钮：网页不能关自己的标签页"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndGame.java",
+    "name": "WIDTH",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替；addButtons 用来把两个按钮排一行，其中的退出按钮网页版没有"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndGame.java",
+    "name": "BTN_HEIGHT",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替；addButtons 用来把两个按钮排一行，其中的退出按钮网页版没有"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndGame.java",
+    "name": "GAP",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替；addButtons 用来把两个按钮排一行，其中的退出按钮网页版没有"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndGame.java",
+    "name": "pos",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替；addButtons 用来把两个按钮排一行，其中的退出按钮网页版没有"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndGame.java",
+    "name": "addButtons",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替；addButtons 用来把两个按钮排一行，其中的退出按钮网页版没有"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndHero.java",
+    "name": "WIDTH",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndHero.java",
+    "name": "TAB_WIDTH",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndHero.java",
+    "name": "GAP",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndHero.java",
+    "name": "pos",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndHero.java",
+    "name": "height",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndImp.java",
+    "name": "WIDTH",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndImp.java",
+    "name": "BTN_HEIGHT",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndImp.java",
+    "name": "GAP",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndInfoCell.java",
+    "name": "GAP",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndInfoCell.java",
+    "name": "WIDTH",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndInfoItem.java",
+    "name": "GAP",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndInfoItem.java",
+    "name": "WIDTH",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndInfoMob.java",
+    "name": "GAP",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndInfoPlant.java",
+    "name": "GAP",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndInfoPlant.java",
+    "name": "WIDTH",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndJournal.java",
+    "name": "WIDTH",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndJournal.java",
+    "name": "HEIGHT_P",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndJournal.java",
+    "name": "HEIGHT_L",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndJournal.java",
+    "name": "ITEM_HEIGHT",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndMessage.java",
+    "name": "WIDTH_P",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndMessage.java",
+    "name": "WIDTH_L",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndMessage.java",
+    "name": "MARGIN",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndOptions.java",
+    "name": "WIDTH",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndOptions.java",
+    "name": "MARGIN",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndOptions.java",
+    "name": "BUTTON_HEIGHT",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndQuest.java",
+    "name": "WIDTH_P",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndQuest.java",
+    "name": "WIDTH_L",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndQuest.java",
+    "name": "BTN_HEIGHT",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndQuest.java",
+    "name": "GAP",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndRanking.java",
+    "name": "busy",
+    "reason": "读存档时转的圈；网页版读写是同步的"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndResurrect.java",
+    "name": "WIDTH",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndResurrect.java",
+    "name": "BTN_HEIGHT",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndResurrect.java",
+    "name": "GAP",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndResurrect.java",
+    "name": "destroy",
+    "reason": "清掉静态单例；网页版没有单例，复活的问题由逻辑保留"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndSettings.java",
+    "name": "TXT_SWITCH_PORT",
+    "reason": "横竖屏切换按钮：网页版按窗口形状自动排版"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndSettings.java",
+    "name": "TXT_SWITCH_LAND",
+    "reason": "横竖屏切换按钮：网页版按窗口形状自动排版"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndSettings.java",
+    "name": "orientationText",
+    "reason": "横竖屏切换按钮：网页版按窗口形状自动排版"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndSettings.java",
+    "name": "WIDTH",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndSettings.java",
+    "name": "BTN_HEIGHT",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndSettings.java",
+    "name": "GAP",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndStory.java",
+    "name": "WIDTH",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndStory.java",
+    "name": "MARGIN",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndStory.java",
+    "name": "bgR",
+    "reason": "给位图字体染色用；网页版的文字颜色写在 windows.css"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndStory.java",
+    "name": "bgG",
+    "reason": "给位图字体染色用；网页版的文字颜色写在 windows.css"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndStory.java",
+    "name": "bgB",
+    "reason": "给位图字体染色用；网页版的文字颜色写在 windows.css"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndTabbed.java",
+    "name": "resize",
+    "reason": "定外框大小和重新摆标签，由 CSS 排版代替；两页按最大的宽高定大小在 src/ui/widgets/TabPages.tsx"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndTabbed.java",
+    "name": "tabHeight",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndTitledMessage.java",
+    "name": "WIDTH_P",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndTitledMessage.java",
+    "name": "WIDTH_L",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndTitledMessage.java",
+    "name": "GAP",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndTradeItem.java",
+    "name": "GAP",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndTradeItem.java",
+    "name": "WIDTH",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替"
+  },
+  {
+    "repo": "original/pixel-dungeon",
+    "file": "src/com/watabou/pixeldungeon/windows/WndTradeItem.java",
+    "name": "BTN_HEIGHT",
+    "reason": "只用于排版的尺寸和变量，界面由 CSS 排版代替"
   }
 ]

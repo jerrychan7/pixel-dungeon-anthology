@@ -64,7 +64,7 @@
 
 `resurrect(层数)`：[Belongings.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/hero/Belongings.java#resurrect)
 
-1. 遍历背包最外层的一份副本。钥匙：层数等于参数的丢掉，别的留着。`unique` 的留着。其余没有装备着的丢掉。[Belongings.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/hero/Belongings.java#resurrect:169-179) 小包不是 `unique`，连里面的一起丢；直接看的只有最外层，所以小包里的 `unique` 物品也一起丢。
+1. 遍历背包最外层的一份副本。钥匙：层数等于参数的丢掉，别的留着。`unique` 的留着。其余没有装备着的丢掉。[Belongings.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/hero/Belongings.java#resurrect:169-179) 小包不是 `unique`，连里面的一起丢。原版的 `unique` 物品都进不了任何一种小包，所以不会有 `unique` 物品跟着小包丢掉。钥匙串也是小包，开局就发给英雄，钥匙会自动进去，所以复活时各层的钥匙全部丢掉，和层数参数无关。[HeroClass.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/hero/HeroClass.java#initCommon) [Keyring.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/bags/Keyring.java#grab)
 2. 四件装备去掉诅咒，不改「是否知道诅咒」。武器和两个戒指再激活一次。[Belongings.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/hero/Belongings.java#resurrect:181-197)
 
 调用方只有 `Hero.resurrect`，头目层传当前层数，其他层传 -1。[Hero.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/hero/Hero.java#resurrect:1398-1398) [InterlevelScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/InterlevelScene.java#resurrect) 英雄死的时候全部状态已经卸下，所以戒指的效果不会重复；手里的法杖因为 `charger` 字段没有清空，激活不起作用，见[法杖、戒指、卷轴、药水调研](wands-rings-scrolls-potions.md#原版行为有问题的地方)。
@@ -178,7 +178,7 @@
 ### 读和写
 
 - `save` 吞掉一切异常。[Rankings.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Rankings.java#save:115-120)
-- `load` 只在列表是 `null` 时读一次。[Rankings.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Rankings.java#load:125-129) 任何异常都吞掉：文件不存在时，列表是空的，其余是 0。[Rankings.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Rankings.java#load) 内容坏了时结果一样，下一次提交会把坏文件覆盖掉。
+- `load` 只在列表是 `null` 时读一次。[Rankings.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Rankings.java#load:125-129) 任何异常都吞掉：文件不存在时，列表是空的，其余是 0。[Rankings.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Rankings.java#load) 内容坏了时结果一样，下一次提交会把坏文件覆盖掉。网页版有意不同：整个文件读不出来时先另存一份，再从空的开始。
 - 局数读出来是 0 时用记录的条数代替；胜局数是 0 时数一遍列表里的胜利。[Rankings.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Rankings.java#load:141-153) 这是给没有这两个键的旧文件用的。
 - 列表里恢复失败的记录是 `null`，原样加进去，以后读它的时候才抛错。[Rankings.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Rankings.java#load:136-138)
 - 网页版有意不同：恢复失败的记录，以及不是记录的项，读的时候跳过，原版是整个榜打不开。最近一局的位置跟着前移；坏的正是它时记成 -1，不标任何一条。局数和胜局数用文件里存的，不减。跳过时先把原文件另存一份，再马上写回读出来的记录。漏登记类编号的错误照常抛出。
@@ -204,7 +204,7 @@
 
 ## Journal：本局的日志
 
-只有静态成员。`records` 是本局的记录列表，开新局时换成空列表，此前是 `null`。[Journal.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Journal.java#Journal,records,reset) [Dungeon.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Dungeon.java#init:113-113)
+只有静态成员。`records` 是本局的记录列表，开新局时换成空列表，此前是 `null`；网页版的初值就是空列表。[Journal.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Journal.java#Journal,records,reset) [Dungeon.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Dungeon.java#init:113-113)
 
 - `Feature` 是能记的十一种东西，每种带一段显示的文字。[Journal.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Journal.java#Feature,desc) [Journal.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Journal.java#WELL_OF_HEALTH,WELL_OF_AWARENESS,WELL_OF_TRANSMUTATION,SACRIFICIAL_FIRE,ALCHEMY,GARDEN,STATUE,GHOST,WANDMAKER,TROLL,IMP)
 - 每条记录是一种东西加层数。[Journal.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Journal.java#Record,feature) [Journal.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Journal.java#depth:54-54) 有一个不带参数的构造函数，给读档用。[Journal.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Journal.java#Record:56-57) 比较时层数大的在前，层数相同算相等。[Journal.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Journal.java#compareTo)
@@ -229,7 +229,7 @@
 | 铁匠 | 接任务的对话打开时 [Blacksmith.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/npcs/Blacksmith.java#interact:107-107) | 重铸完成 [Blacksmith.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/npcs/Blacksmith.java#upgrade:223-223) |
 | 小恶魔 | 第一次交谈 [Imp.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/npcs/Imp.java#interact:134-134) | 任务完成 [Imp.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/npcs/Imp.java#complete:249-249) |
 
-日志窗口打开时直接对 `records` 排序，次序会带进存档。[WndJournal.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndJournal.java#WndJournal:59-68) 除了显示的次序，没有规则依赖它。
+日志窗口打开时直接对 `records` 排序，次序会带进存档。[WndJournal.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndJournal.java#WndJournal:59-68) 除了显示的次序，没有规则依赖它。网页版让 `GameQueries.journal()` 返回排好的副本，不改原列表，见[日志簿](html-windows.md#日志簿-wndjournal)。
 
 ## 网页版要处理的地方
 
@@ -240,7 +240,7 @@
 | 类 | 文件 | 读 | 写 | 删 |
 |---|---|---|---|---|
 | `Bones` | `bones.dat` | 生成关卡途中 [Bones.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Bones.java#get:84-96) | 英雄死亡途中 [Bones.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Bones.java#leave:72-78) | 取出时 [Bones.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Bones.java#get:100-100) |
-| `Rankings` | `rankings.dat` | 第一次提交，或者打开排行榜页 [Rankings.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Rankings.java#load:131-134) | 提交时 [Rankings.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Rankings.java#save:115-120) | 从不 |
+| `Rankings` | `rankings.dat` | 第一次提交，或者打开排行榜页 [Rankings.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Rankings.java#load:131-134) | 提交时 [Rankings.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Rankings.java#save:115-120)；网页版读到坏记录时也会写回其余的 | 原版从不。网页版在整个文件坏了、或者有坏记录时先另存一份，原文件随之删掉 |
 | `Rankings` | `game_<时间>.dat` | 打开旧的一局 [WndRanking.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndRanking.java#run:73-73) | 提交时，由 `Dungeon.saveGame` 写 [Rankings.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Rankings.java#submit:62-62) | 被挤出榜时 [Rankings.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Rankings.java#submit:84-86) |
 | `GamesInProgress` | 各职业的游戏文件 | 选职业页 [GamesInProgress.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/GamesInProgress.java#check:40-42) | 从不 | 从不 |
 
@@ -263,7 +263,7 @@
 
 **一局之外也留着的静态状态**：`Bones` 的两个字段、`Rankings` 的全部、`GamesInProgress` 的表。开新局不清，刷新页面才清。测试之间要自己恢复。
 
-**写在界面里的规则**：日志窗口排序的是逻辑的数据；[WndJournal.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndJournal.java#WndJournal:59-59) 排行榜页负责第一次读文件；[RankingsScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/RankingsScene.java#create:75-75) 复活窗口的「否」负责提交排行榜。[WndResurrect.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndResurrect.java#onClick:83-83)
+**写在界面里的规则**：日志窗口排序的是逻辑的数据；[WndJournal.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndJournal.java#WndJournal:59-59) 网页版的查询 `journal()` 返回排好的副本，不改原列表。排行榜页负责第一次读文件；[RankingsScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/RankingsScene.java#create:75-75) 复活窗口的「否」负责提交排行榜。[WndResurrect.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndResurrect.java#onClick:83-83)
 
 **重名**：`Journal.Record`、`Rankings.Record` 和排行榜页自己的 `Record` 是三个不同的类。前两个都进存档，编号要分开。[Journal.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Journal.java#Record) [Rankings.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Rankings.java#Record) [RankingsScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/RankingsScene.java#Record) `Journal` 里 `storeInBundle`、`restoreFromBundle` 各有两个，一个是外层的静态方法，一个是记录的实例方法。
 
@@ -308,10 +308,11 @@
 
 照原版移植，要改的话单独提交。
 
+- 普通层用重生十字章复活时，本意是保留全部钥匙（传给 `resurrect` 的层数是 -1），实际钥匙串不是 `unique`，连里面的钥匙一起丢光。已经捡到的钥匙对应的锁着的门和箱子再也打不开。[Belongings.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/hero/Belongings.java#resurrect) [HeroClass.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/hero/HeroClass.java#initCommon)
 - 不能堆叠的遗骨如果是法杖，并且没有关过游戏，下一局捡到以后不充能，图和名字也可能是上一局的。网页版已经改掉，见[物品来自内存还是文件](#物品来自内存还是文件)。[Bones.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Bones.java#get:103-119) [Wand.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/Wand.java#charge:192-196)
 - 遗骨从文件恢复时可能占掉新英雄的快捷栏：开局先设好快捷栏，生成第一层时才读遗骨文件，读的时候就会改，不管那件物品在哪一层。法师装备着快捷栏里的法杖死去时会遇到。[Item.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/Item.java#restoreFromBundle) [QuickSlot.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/QuickSlot.java#restore:304-311) [Bones.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Bones.java#get:89-90)
 - 遗骨文件的内容坏了，或者里面的物品恢复失败，生成关卡会抛空指针。前一种每次都抛，后一种只在那一层抛一次。[Bones.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Bones.java#get:86-90,get:103-103)
-- 选择不复活、而死因还没有登记过时，排行榜记录的死因是 `null`。同一次打开游戏期间去看排行榜，原版的多行文字遇到 `null` 会抛空指针；重新打开以后变成空字符串，就正常了。[Rankings.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Rankings.java#submit:54-54) [RankingsScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/RankingsScene.java#Record:181-182) [BitmapTextMultiline.java](/pd.ignore/original/PD-classes/com/watabou/noosa/BitmapTextMultiline.java#measure) 死因为什么没有登记，见 [Dungeon 和 Badges 的问题](dungeon-and-badges.md#原版行为的问题)。
+- 选择不复活时，提交排行榜在登记这次的死因之前。`Dungeon.resultDescription` 是静态字段，开新局不清：同一次打开游戏期间登记过死因或者通关文字时（例如上一局死过或通关过），这条记录记的是以前那段文字；一次都没登记过时才是 `null`。同一次打开游戏期间去看排行榜，原版的多行文字遇到 `null` 会抛空指针；重新打开以后变成空字符串，就正常了。[Rankings.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Rankings.java#submit:54-54) [RankingsScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/RankingsScene.java#Record:181-182) [BitmapTextMultiline.java](/pd.ignore/original/PD-classes/com/watabou/noosa/BitmapTextMultiline.java#measure) 死因为什么没有登记，见 [Dungeon 和 Badges 的问题](dungeon-and-badges.md#原版行为的问题)。
 - 每次存游戏文件失败，摘要先被标成不知道，随后 `saveAll` 又写上摘要，见同一处。
 - 老魔杖匠、幽灵这类记录，任务没有完成就离开，会一直留在日志里；炼金锅和花园也不会去掉。
 - 幽灵的诅咒任务，玩家拒绝了也会记进日志。[Ghost.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/npcs/Ghost.java#interact:442-460)

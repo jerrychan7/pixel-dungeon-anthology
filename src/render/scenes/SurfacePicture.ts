@@ -1,8 +1,8 @@
 // 结局页小窗里的画：天空、星星、云、草、英雄、宠物和外框。画布是 88×125 个原版像素。
 // 对应 [SurfaceScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/SurfaceScene.java#FRAME_WIDTH,FRAME_HEIGHT,FRAME_MARGIN_TOP,FRAME_MARGIN_X,SKY_WIDTH,SKY_HEIGHT,NSTARS,NCLOUDS,viewport,create,destroy,Sky,Cloud,Avatar,Pet,GrassPatch)。
 // 页面上的按钮和点天空在 [SurfaceScene.tsx](/src/ui/pages/SurfaceScene.tsx)。
-// 另外包含 [Gradient.java](/pd.ignore/original/PD-classes/com/watabou/gltextures/Gradient.java#Gradient) 和
-// [Matrix.java](/pd.ignore/original/PD-classes/com/watabou/glwrap/Matrix.java#skewX)。
+// 对应 [Gradient.java](/pd.ignore/original/PD-classes/com/watabou/gltextures/Gradient.java#Gradient)、[Matrix.java](/pd.ignore/original/PD-classes/com/watabou/glwrap/Matrix.java#skewX)。
+// 对应 [SurfaceScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/SurfaceScene.java#day,night,texture,lastIndex,update,WIDTH,HEIGHT,idle,jump,onComplete,tx,ty,a,angle,forward,updateMatrix)。
 
 import { Assets } from '@content/Assets';
 import { HeroClass } from '@logic/actors/hero/HeroClass';

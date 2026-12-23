@@ -1,6 +1,7 @@
 // 选职业页开的窗口。
 // 对应 [StartScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/StartScene.java#updateClass,startNewGame,onClick,TXT_REALLY,TXT_WARNING,TXT_YES,TXT_NO,TXT_WIN_THE_GAME)
-// 和 [IntroScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/IntroScene.java#create)。介绍只是一个故事窗口，在这一页上开。
+// 对应 [IntroScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/IntroScene.java#create)。介绍只是一个故事窗口，在这一页上开。
+// 对应 [IntroScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/IntroScene.java#IntroScene)。
 
 import { INTRO_TEXT } from '@content/story-texts';
 import type { HeroClass } from '@logic/actors/hero/HeroClass';

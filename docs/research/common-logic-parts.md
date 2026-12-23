@@ -32,7 +32,7 @@
 
 其余静态方法不放进逻辑的 `GameScene`：水波、闪屏、捡起物品的动画，调用处直接发事件；头顶图标、特效、粒子发射器、飘字是画面自己用的；打开窗口和选格子由 `src/logic/questions.ts` 代替。[GameScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/GameScene.java#ripple,flash,pickUp,add:487-489,effect,spellSprite,emitter,status,show,selectCell,cancelCellSelector,selectItem,ready)
 
-怪物登场的样子由 `addMob` 的第三个参数写进事件：怨灵、蜜蜂、矮人王淡入，[Wraith.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Wraith.java#spawnAt:116-119) [Honeypot.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/Honeypot.java#shatter:106-110) [CityBossLevel.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/CityBossLevel.java#press:190-196) 幽灵变成怨灵时还要写明接替谁。[Ghost.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/npcs/Ghost.java#replace)
+怨灵、蜜蜂淡入，由 `addMob` 的第三个参数写进事件；[Wraith.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Wraith.java#spawnAt:116-119) [Honeypot.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/Honeypot.java#shatter:106-110) 幽灵变成怨灵时还要在这个参数里写明接替谁。[Ghost.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/npcs/Ghost.java#replace) 矮人王不走这个参数：加进去以后，看得见时另发一条带淡入秒数的 `place` 事件。[CityBossLevel.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/CityBossLevel.java#press:190-196)
 
 ## CharSprite 的方法
 
@@ -54,6 +54,10 @@
 | `showStatus` | [CharSprite.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/sprites/CharSprite.java#showStatus) | 颜色写成五种名字 [CharSprite.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/sprites/CharSprite.java#DEFAULT,POSITIVE,NEGATIVE,WARNING,NEUTRAL) |
 | `burst`、`start` | [CharSprite.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/sprites/CharSprite.java#emitter,centerEmitter) 后面接的 `burst`、`start` | 粒子用名字表示 |
 | `splash` | [CharSprite.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/sprites/CharSprite.java#burst,blood) | 改了名字，因为 `burst` 给了粒子 |
+| `rays` | [Flare.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/effects/Flare.java#Flare,color,show) | 原版各处自己造 `Flare` 挂到精灵上；事件传光线数、颜色和是否叠加发光；半径 32 和持续 2 秒各处相同，不传 |
+| `spellIcon` | [SpellSprite.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/effects/SpellSprite.java#show) | 图标写成四种名字 |
+| `enchanting` | [Enchanting.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/effects/Enchanting.java#show) | 传物品的外观 |
+| `deathRay` | [DeathRay.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/effects/DeathRay.java#DeathRay) | 只传终点格子，起点由画面取精灵的中心 |
 | `bloodBurstA` | [CharSprite.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/sprites/CharSprite.java#bloodBurstA) | 传攻击者的 sprite，不传坐标；血量上限在发出时读 |
 
 原版连接精灵和角色时，会放到角色的格子上、随机朝向、补上已有的持续效果。[CharSprite.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/sprites/CharSprite.java#link) 网页版在 `charAdded` 事件里带上格子和持续效果，朝向由画面随机。

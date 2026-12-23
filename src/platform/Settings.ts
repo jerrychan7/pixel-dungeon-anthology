@@ -1,8 +1,8 @@
 // 玩家的设置，存在浏览器里。读写出错（浏览器禁止存储、空间满了）时不让游戏停下：
 // 读不出来当作没有存过；存不进去的值留在内存里，刷新页面以前照样读得到。
-// 对应 [PixelDungeon.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/PixelDungeon.java#lastClass,challenges,intro)
-// 另有同一个文件里的 scaleUp、zoom、music、soundFx、brightness 这几对读写方法，这里只管存取，生效由改设置的界面调用。
-// 和 [Preferences.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Preferences.java#KEY_LAST_CLASS,KEY_CHALLENGES,KEY_INTRO,KEY_SCALE_UP,KEY_ZOOM,KEY_MUSIC,KEY_SOUND_FX,KEY_BRIGHTNESS,getInt,getBoolean,getString,put)。
+// 对应 [PixelDungeon.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/PixelDungeon.java#lastClass,challenges,intro,scaleUp,zoom,music,soundFx,brightness)。
+// scaleUp、zoom、music、soundFx、brightness 这几对读写方法，这里只管存取，生效由改设置的界面调用。
+// 对应 [Preferences.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Preferences.java#Preferences,prefs,get,KEY_LAST_CLASS,KEY_CHALLENGES,KEY_INTRO,KEY_SCALE_UP,KEY_ZOOM,KEY_MUSIC,KEY_SOUND_FX,KEY_BRIGHTNESS,getInt,getBoolean,getString,put)。
 // 上次的职业存职业名，不存序号。
 
 type Store = Pick<Storage, 'getItem' | 'setItem'>;

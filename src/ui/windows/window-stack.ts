@@ -1,4 +1,5 @@
-// 现在开着哪些窗口、谁在最上面。对应 [Window.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/Window.java#hide,destroy,onSignal,onBackPressed,onMenuPressed)
+// 现在开着哪些窗口、谁在最上面。
+// 对应 [Window.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/Window.java#hide,destroy,onSignal,onBackPressed,onMenuPressed)
 // 里窗口怎样关、按键归谁的部分。这里不碰页面，画出来由 WindowHost.tsx 做。
 //
 // 和逻辑的来往：收到问题调用 ask，逻辑收回时调用 withdraw。窗口回答时用 ask 给它的 resolve：

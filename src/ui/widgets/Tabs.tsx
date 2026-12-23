@@ -1,6 +1,7 @@
 // 对应 [WndTabbed.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndTabbed.java#tabs,selected:35-35,add,select:54-56,select:58-70,Tab,selected:116-116,bg,select:131-145,onClick:148-151,LabeledTab,btLabel,select:186-189)。
 // 内容在上、一排标签在下。用在 GameWindow 的 frame="tab-set" 里面。
 // 方向键、Home、End 换页，Tab 键只停在选中的那个标签上。
+// 对应 [WndBag.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBag.java#select,layout:256-269)、[WndTabbed.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndTabbed.java#WndTabbed,CUT,layout,createChildren)。
 
 import type { SheetRect } from '@content/sheets';
 import type { JSX } from '@solidjs/web';
