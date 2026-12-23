@@ -25,10 +25,10 @@ export default {
   },
   MysteryMeat: {
     name: '神秘的肉',
-    eaten: '这玩意儿吃起来很...奇怪。',
+    eaten: '这玩意儿吃起来很……奇怪。',
     hot: '嗷！好烫！',
     legs: '你的腿没有知觉了！',
-    notWell: '你感觉...不太好。',
+    notWell: '你感觉……不太好。',
     stuffed: '你吃撑了。',
     info: '想吃可以，后果自腹！',
   },

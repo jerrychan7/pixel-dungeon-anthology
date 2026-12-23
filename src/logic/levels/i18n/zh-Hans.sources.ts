@@ -53,8 +53,16 @@ export default {
     reason: '取自 espd 的 levels.level.actrap_desc，「压力计」改成「压力板」',
   },
   'Level.inactiveTrapDesc': ['shattered', 'levels.level.inactive_trap_desc'],
-  'Level.statueDesc': ['shattered', 'levels.level.statue_desc'],
-  'Level.alchemyDesc': ['espd', 'levels.level.alchemy_desc'],
+  'Level.statueDesc': {
+    from: ['shattered', 'levels.level.statue_desc'],
+    edits: [['...', '……']],
+    reason: '标点统一成中文写法',
+  },
+  'Level.alchemyDesc': {
+    from: ['espd', 'levels.level.alchemy_desc'],
+    edits: [['药水', '药剂']],
+    reason: '药水统一成物品名用的药剂',
+  },
   'Level.emptyWellDesc': ['shattered', 'levels.level.empty_well_desc'],
   'SewerLevel.waterName': ['shattered', 'levels.sewerlevel.water_name'],
   'SewerLevel.emptyDecoDesc': ['shattered', 'levels.sewerlevel.empty_deco_desc'],

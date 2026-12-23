@@ -15,7 +15,11 @@ export default {
   'SacrificialFire.tileDesc': { own: '三家仓库没有对得上的中文，自译' },
   'Marked.name': { own: '三家仓库没有对得上的中文，自译' },
   'ToxicGas.tileDesc': ['shattered', 'actors.blobs.toxicgas.desc'],
-  'ToxicGas.died': ['espd', 'actors.blobs.toxicgas.die'],
+  'ToxicGas.died': {
+    from: ['espd', 'actors.blobs.toxicgas.die'],
+    edits: [['…', '……']],
+    reason: '标点统一成中文写法',
+  },
   'WaterOfAwareness.procced': ['espd', 'actors.blobs.waterofawareness.proc'],
   'WaterOfAwareness.tileDesc': {
     from: ['espd', 'actors.blobs.waterofawareness.desc'],

@@ -38,7 +38,11 @@ export default {
   'HeroClass.warriorPerk2': ['espd', 'actors.hero.heroclass.warrior_perk2'],
   'HeroClass.warriorPerk3': ['espd', 'actors.hero.heroclass.warrior_perk3'],
   'HeroClass.warriorPerk4': ['remixed', 'HeroClass_WarPerks_3'],
-  'HeroClass.warriorPerk5': ['espd', 'actors.hero.heroclass.warrior_perk5'],
+  'HeroClass.warriorPerk5': {
+    from: ['espd', 'actors.hero.heroclass.warrior_perk5'],
+    edits: [['药水', '药剂']],
+    reason: '药水统一成物品名用的药剂',
+  },
   'HeroClass.mage': ['shattered', 'actors.hero.heroclass.mage'],
   'HeroClass.magePerk1': ['espd', 'actors.hero.heroclass.mage_perk1'],
   'HeroClass.magePerk2': {

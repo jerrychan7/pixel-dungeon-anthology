@@ -7,5 +7,9 @@ import type { en } from './en';
 export default {
   'AlarmTrap.trigger': ['shattered', 'levels.traps.alarmtrap.alarm'],
   'LightningTrap.name': ['espd', 'levels.traps.lightningtrap.name'],
-  'LightningTrap.onDeath': ['espd', 'levels.traps.lightningtrap.ondeath'],
+  'LightningTrap.onDeath': {
+    from: ['espd', 'levels.traps.lightningtrap.ondeath'],
+    edits: [['...', '……']],
+    reason: '标点统一成中文写法',
+  },
 } satisfies TranslationSources<typeof en>;

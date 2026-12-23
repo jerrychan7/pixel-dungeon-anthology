@@ -6,5 +6,5 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   AlarmTrap: { trigger: '陷阱产生的尖锐的警报声在地牢里回荡！' },
-  LightningTrap: { name: '闪电陷阱', onDeath: '你被闪电陷阱的电击杀死了...' },
+  LightningTrap: { name: '闪电陷阱', onDeath: '你被闪电陷阱的电击杀死了……' },
 } satisfies Translation<typeof en, 'zh-Hans'>;

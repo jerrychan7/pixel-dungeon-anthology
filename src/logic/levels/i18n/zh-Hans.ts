@@ -50,8 +50,8 @@ export default {
     signDesc: '从这里看不清上面的字。',
     trapDesc: '踩到隐藏的压力板会激活陷阱。',
     inactiveTrapDesc: '这个陷阱已经被触发过了，现在一点也不危险。',
-    statueDesc: '有人想装饰一下这里，很显然，它没能成功...',
-    alchemyDesc: '往这里投入一些种子来酿造药水。',
+    statueDesc: '有人想装饰一下这里，很显然，它没能成功……',
+    alchemyDesc: '往这里投入一些种子来酿造药剂。',
     emptyWellDesc: '这座井已经枯竭了。',
   },
   SewerLevel: {

@@ -90,6 +90,6 @@ export default {
   ScrollOfWipeOut: {
     blinded: '你不能在失明时阅读卷轴。',
     name: '灭绝卷轴',
-    info: '阅读这张卷轴会释放地牢幽灵的怒火，杀死当前层的一切。好吧，是几乎一切。一些较强大的生物可能不受影响。',
+    info: '阅读这张卷轴会释放地牢之灵的怒火，杀死当前层的一切。好吧，是几乎一切。一些较强大的生物可能不受影响。',
   },
 } satisfies Translation<typeof en, 'zh-Hans'>;

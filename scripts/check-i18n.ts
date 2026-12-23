@@ -20,10 +20,13 @@ import {
   i18nDirs,
   keys,
   layoutProblems,
+  leaves,
   missingForms,
   missingKeys,
+  scopeOf,
   translatedCodes,
 } from './lib/i18n/tables.ts';
+import { punctuationProblems } from './lib/i18n/punctuation.ts';
 import { LANGUAGES, type LanguageCode } from '../src/shared/languages.ts';
 
 const root = process.cwd();
@@ -128,6 +131,13 @@ for (const dir of i18nDirs(root)) {
             ...lacking.map((key) => `缺键 ${key}`),
             ...missingForms(translation, code).map((key) => `缺复数形式 ${key}`),
           ]
+        : []),
+      ...(code === 'zh-Hans'
+        ? leaves(translation).flatMap(([key, text]) =>
+            punctuationProblems(scopeOf(dir), key, text).map(
+              (mark) => `${key} 里有半角标点或单个省略号 ${mark}`,
+            ),
+          )
         : []),
     ];
     for (const problem of wrong) {

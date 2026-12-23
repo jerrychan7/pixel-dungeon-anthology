@@ -19,7 +19,11 @@ export default {
     reason: '取自 remixed 的 Dungeon_Tips_4，专名按译名表替换',
   },
   'Sign.tip6': ['remixed', 'Dungeon_Tips_5'],
-  'Sign.tip7': ['remixed', 'Dungeon_Tips_6'],
+  'Sign.tip7': {
+    from: ['remixed', 'Dungeon_Tips_6'],
+    edits: [['药水', '药剂']],
+    reason: '药水统一成物品名用的药剂',
+  },
   'Sign.tip8': {
     from: ['remixed', 'Dungeon_Tips_7'],
     edits: [
@@ -51,7 +55,7 @@ export default {
   },
   'Sign.tip17': ['remixed', 'Dungeon_Tips_16'],
   'Sign.tip18': { own: '三家没有这句的译文，自译' },
-  'Sign.tip19': { own: '三家没有这句的译文，自译' },
+  'Sign.tip19': { own: '三家没有这句的译文，自译；dungeon spirits 统一译地牢之灵' },
   'Sign.tip20': ['remixed', 'Dungeon_Tips_19'],
   'Sign.tip21': ['remixed', 'Dungeon_Tips_20'],
   'Sign.burn': { own: '三家没有这句的译文，自译' },
@@ -63,6 +67,10 @@ export default {
     reason: '通用句全项目统一说法',
   },
   'Chasm.jump': ['remixed', 'Chasm_Jump'],
-  'Chasm.onDeath': ['shattered', 'levels.features.chasm.ondeath'],
+  'Chasm.onDeath': {
+    from: ['shattered', 'levels.features.chasm.ondeath'],
+    edits: [['...', '……']],
+    reason: '标点统一成中文写法',
+  },
   'AlchemyPot.selectSeed': ['espd', 'levels.features.alchemypot.select_seed'],
 } satisfies TranslationSources<typeof en>;

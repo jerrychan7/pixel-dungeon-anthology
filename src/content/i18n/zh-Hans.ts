@@ -18,11 +18,11 @@ export default {
     levelReached2: '到达12级',
     levelReached3: '到达18级',
     levelReached4: '到达24级',
-    allPotionsIdentified: '鉴定所有药水',
+    allPotionsIdentified: '鉴定所有药剂',
     allScrollsIdentified: '大学者：鉴定所有卷轴',
     allRingsIdentified: '鉴定所有戒指',
     allWandsIdentified: '鉴定所有法杖',
-    allItemsIdentified: '无所不知：鉴定所有药水，卷轴，戒指，法杖',
+    allItemsIdentified: '无所不知：鉴定所有药剂，卷轴，戒指，法杖',
     allBagsBought: '全包裹购入',
     deathFromFire: '死于烈焰',
     deathFromPoison: '死于中毒',
@@ -56,10 +56,10 @@ export default {
     victory: '获得Yendor护符',
     victoryAllClasses: '用战士、法师、盗贼和女猎手取得Yendor护符',
     masteryCombo: '7连击',
-    potionsCooked1: '熬出3瓶药水',
-    potionsCooked2: '熬出6瓶药水',
-    potionsCooked3: '熬出9瓶药水',
-    potionsCooked4: '熬出12瓶药水',
+    potionsCooked1: '熬出3瓶药剂',
+    potionsCooked2: '熬出6瓶药剂',
+    potionsCooked3: '熬出9瓶药剂',
+    potionsCooked4: '熬出12瓶药剂',
     noMonstersSlain: '没有杀死任何怪物就通过一层',
     grimWeapon: '被冷酷武器杀死的怪物',
     piranhas: '美味的鱼肉，击杀6只食人鱼',
@@ -96,7 +96,7 @@ export default {
     ooze: '在第 {depth} 层被腐蚀淤泥杀死',
     fall: '在第 {depth} 层摔死',
     win: '获得Yendor护符',
-    viscosity: '粘稠附魔',
+    viscosity: '粘稠刻印',
   },
   WndStory: {
     sewers:
@@ -108,9 +108,9 @@ export default {
     metropolis:
       '矮人都市曾经是最宏伟的矮人城邦。在其鼎盛时期矮人的机械化部队曾成功击退过古神及其恶魔军队的入侵。但是也有传闻说，凯旋而归的战士同时带来了腐坏的种子，矮人王国的胜利正是其毁灭的开端。',
     halls:
-      '很久以前这片区域曾是矮人都市的郊区。在与古神的战争中取得惨胜的矮人已经无力掌控并清理这片地区。于是存活的恶魔逐渐巩固了对这里的控制，现在，这里被称作恶魔大厅。\n\n很少有冒险者能够深入到这种地方...',
+      '很久以前这片区域曾是矮人都市的郊区。在与古神的战争中取得惨胜的矮人已经无力掌控并清理这片地区。于是存活的恶魔逐渐巩固了对这里的控制，现在，这里被称作恶魔大厅。\n\n很少有冒险者能够深入到这种地方……',
   },
   IntroScene: {
-    text: '在你之前，已经有许多英雄向地牢进发。有些人携着财宝和魔法物品满足载而归，可是他们大部分人却杳无音讯。然而，从未有人成功取回Yendor护符——那件据说被藏在地牢深处的东西。\n\n你认为你已经准备好面对这个挑战了，更重要的是，你感觉到命运女神正向你投以一丝微笑。现在，是时候展开属于你的冒险了！',
+    text: '在你之前，已经有许多英雄向地牢进发。有些人携着财宝和魔法物品满载而归，可是他们大部分人却杳无音讯。然而，从未有人成功取回Yendor护符——那件据说被藏在地牢深处的东西。\n\n你认为你已经准备好面对这个挑战了，更重要的是，你感觉到命运女神正向你投以一丝微笑。现在，是时候展开属于你的冒险了！',
   },
 } satisfies Translation<typeof en, 'zh-Hans'>;

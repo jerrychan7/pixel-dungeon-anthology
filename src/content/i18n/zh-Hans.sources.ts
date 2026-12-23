@@ -25,11 +25,19 @@ export default {
     reason: 'remixed 的 Badges_LevelReached3 和另外两级说法不一，统一成「到达N级」',
   },
   'Badge.levelReached4': ['remixed', 'Badges_LevelReached4'],
-  'Badge.allPotionsIdentified': ['remixed', 'Badges_AllPotions'],
+  'Badge.allPotionsIdentified': {
+    from: ['remixed', 'Badges_AllPotions'],
+    edits: [['药水', '药剂']],
+    reason: '药水统一成物品名用的药剂',
+  },
   'Badge.allScrollsIdentified': ['remixed', 'Badges_AllScrolls'],
   'Badge.allRingsIdentified': ['remixed', 'Badges_AllRings'],
   'Badge.allWandsIdentified': ['remixed', 'Badges_AllWands'],
-  'Badge.allItemsIdentified': ['remixed', 'Badges_AllItems'],
+  'Badge.allItemsIdentified': {
+    from: ['remixed', 'Badges_AllItems'],
+    edits: [['药水', '药剂']],
+    reason: '药水统一成物品名用的药剂',
+  },
   'Badge.allBagsBought': ['remixed', 'Badges_AllBags'],
   'Badge.deathFromFire': ['remixed', 'Badges_DeathFire'],
   'Badge.deathFromPoison': ['remixed', 'Badges_DeathPoison'],
@@ -62,10 +70,26 @@ export default {
   'Badge.victory': ['remixed', 'Badges_Victory'],
   'Badge.victoryAllClasses': { own: '三家都没有对得上的英文，自译' },
   'Badge.masteryCombo': ['remixed', 'Badges_MasteryCombo'],
-  'Badge.potionsCooked1': ['remixed', 'Badges_PotionsCooked1'],
-  'Badge.potionsCooked2': ['remixed', 'Badges_PotionsCooked2'],
-  'Badge.potionsCooked3': ['remixed', 'Badges_PotionsCooked3'],
-  'Badge.potionsCooked4': ['remixed', 'Badges_PotionsCooked4'],
+  'Badge.potionsCooked1': {
+    from: ['remixed', 'Badges_PotionsCooked1'],
+    edits: [['药水', '药剂']],
+    reason: '药水统一成物品名用的药剂',
+  },
+  'Badge.potionsCooked2': {
+    from: ['remixed', 'Badges_PotionsCooked2'],
+    edits: [['药水', '药剂']],
+    reason: '药水统一成物品名用的药剂',
+  },
+  'Badge.potionsCooked3': {
+    from: ['remixed', 'Badges_PotionsCooked3'],
+    edits: [['药水', '药剂']],
+    reason: '药水统一成物品名用的药剂',
+  },
+  'Badge.potionsCooked4': {
+    from: ['remixed', 'Badges_PotionsCooked4'],
+    edits: [['药水', '药剂']],
+    reason: '药水统一成物品名用的药剂',
+  },
   'Badge.noMonstersSlain': { own: '逐条改：原译是升级，不是通过一层（自译）' },
   'Badge.grimWeapon': ['remixed', 'Badges_GrimWepon'],
   'Badge.piranhas': ['remixed', 'Badges_Piranhas'],
@@ -107,7 +131,7 @@ export default {
   'ResultDescriptions.fall': ['remixed', 'ResultDescriptions_Fall'],
   'ResultDescriptions.win': ['shattered', 'rankings$record.won'],
   'ResultDescriptions.viscosity': {
-    own: '三家没有这个词组的译文，自译；Viscosity 在译名表里叫粘稠',
+    own: '三家没有这个词组的译文，自译；Viscosity 在译名表里叫粘稠；护甲上的叫刻印',
   },
   'WndStory.sewers': {
     from: ['remixed', 'WndStory_Sewers'],
@@ -121,6 +145,14 @@ export default {
     reason: '逐条改：sparsely populated 是人少，不是没人（改自 espd:windows.wndstory.caves）',
   },
   'WndStory.metropolis': ['espd', 'windows.wndstory.city'],
-  'WndStory.halls': ['espd', 'windows.wndstory.halls'],
-  'IntroScene.text': ['remixed', 'IntroScene_Txt'],
+  'WndStory.halls': {
+    from: ['espd', 'windows.wndstory.halls'],
+    edits: [['...', '……']],
+    reason: '标点统一成中文写法',
+  },
+  'IntroScene.text': {
+    from: ['remixed', 'IntroScene_Txt'],
+    edits: [['满足载而归', '满载而归']],
+    reason: '改错字：满足载而归',
+  },
 } satisfies TranslationSources<typeof en>;

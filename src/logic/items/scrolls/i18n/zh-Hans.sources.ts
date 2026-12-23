@@ -85,5 +85,7 @@ export default {
   'ScrollOfUpgrade.info': ['remixed', 'ScrollOfUpgrade_Info'],
   'ScrollOfWipeOut.blinded': ['shattered', 'items.scrolls.scroll.blinded'],
   'ScrollOfWipeOut.name': { own: '自译：三家没有这句英文的现成译文' },
-  'ScrollOfWipeOut.info': { own: '自译：三家没有这句英文的现成译文' },
+  'ScrollOfWipeOut.info': {
+    own: '自译：三家没有这句英文的现成译文；dungeon spirits 统一译地牢之灵',
+  },
 } satisfies TranslationSources<typeof en>;

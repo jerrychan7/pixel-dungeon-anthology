@@ -38,8 +38,8 @@ export default {
   },
   WandOfAvalanche: {
     name: '落石法杖',
-    killed: '你用你的落石法杖自杀了...',
-    info: '当这根法杖释放的能量击中了墙壁 ( 或者其他坚固的障碍物 ) 时，它会造成岩石下塌，对那片区域的生物造成麻痹及伤害。',
+    killed: '你用你的落石法杖自杀了……',
+    info: '当这根法杖释放的能量击中了墙壁（或者其他坚固的障碍物）时，它会造成岩石下塌，对那片区域的生物造成麻痹及伤害。',
   },
   WandOfBlink: {
     name: '闪现法杖',
@@ -51,7 +51,7 @@ export default {
   },
   WandOfFirebolt: {
     name: '火球法杖',
-    killed: '你用你的火球法杖自杀了...',
+    killed: '你用你的火球法杖自杀了……',
     info: '这根法杖可以释放出爆裂性的火焰。它会使可燃的地形燃烧，对击中的生物造成伤害并点燃他们。',
   },
   WandOfFlock: {
@@ -67,14 +67,14 @@ export default {
   },
   WandOfLightning: {
     name: '雷霆法杖',
-    killed: '你用雷霆法杖害死了自己...',
+    killed: '你用雷霆法杖害死了自己……',
     info: '这根法杖可以释放出致命的电弧，会对目标及其相邻的数个生物造成伤害。',
   },
   WandOfMagicMissile: {
     selectWand: '选择一个要升级的法杖',
     disenchanted: '你分解了你的魔弹法杖来升级你的{item}。',
     name: '魔弹法杖',
-    killed: '你用你的魔弹法杖自杀了...',
+    killed: '你用你的魔弹法杖自杀了……',
     info: '这根法杖可以发射具有魔法能量的飞弹，对目标生物造成中级的伤害。',
   },
   WandOfPoison: {

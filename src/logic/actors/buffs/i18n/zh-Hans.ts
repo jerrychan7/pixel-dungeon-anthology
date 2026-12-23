@@ -13,14 +13,14 @@ export default {
   },
   Bleeding: {
     name: '流血',
-    death: '你因失血过多而死...',
+    death: '你因失血过多而死……',
   },
   Blindness: {
     name: '失明',
   },
   Burning: {
     burnsUp: '{item}被烧毁了！',
-    death: '你被燃烧至死...',
+    death: '你被燃烧至死……',
     name: '燃烧',
   },
   Charm: {
@@ -45,7 +45,7 @@ export default {
   Hunger: {
     hungry: '你有点饿了。',
     starving: '你已经饥肠辘辘！',
-    death: '你活活饿死了...',
+    death: '你活活饿死了……',
     hungryName: '饥饿',
     starvingName: '极度饥饿',
   },
@@ -70,7 +70,7 @@ export default {
   },
   Poison: {
     name: '中毒',
-    death: '你被毒死了...',
+    death: '你被毒死了……',
   },
   Rage: {
     name: '狂怒致盲',

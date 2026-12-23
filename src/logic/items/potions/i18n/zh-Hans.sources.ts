@@ -41,7 +41,11 @@ export default {
     reason: '通用句全项目统一说法',
   },
   'PotionOfLevitation.name': ['shattered', 'items.potions.potionoflevitation.name'],
-  'PotionOfLevitation.desc': ['remixed', 'PotionOfLevitation_Info'],
+  'PotionOfLevitation.desc': {
+    from: ['remixed', 'PotionOfLevitation_Info'],
+    edits: [['药水', '药剂']],
+    reason: '药水统一成物品名用的药剂',
+  },
   'PotionOfLevitation.apply': ['shattered', 'items.potions.potionoflevitation.float'],
   'PotionOfLiquidFlame.name': ['shattered', 'items.potions.potionofliquidflame.name'],
   'PotionOfLiquidFlame.desc': ['shattered', 'items.potions.potionofliquidflame.desc'],

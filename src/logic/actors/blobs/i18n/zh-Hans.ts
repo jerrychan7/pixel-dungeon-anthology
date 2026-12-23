@@ -28,7 +28,7 @@ export default {
   },
   ToxicGas: {
     tileDesc: '这里盘绕着一片发绿的毒气。',
-    died: '你被毒气毒死了…',
+    died: '你被毒气毒死了……',
   },
   WaterOfAwareness: {
     procced:
