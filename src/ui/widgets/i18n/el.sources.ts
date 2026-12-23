@@ -16,7 +16,7 @@ export default {
   'ItemSlot.level': { own: '自译，未经母语者审校' },
   'ItemSlot.equipped': {
     from: ['remixed', 'WndHats_SlotTitle'],
-    edits: [['Φορε', 'εξοπλισ']],
+    edits: [['Φορεμένο', 'σε χρήση']],
     reason: '对照英文通读后改正术语、人称、冠词和格接参数、语法；未经母语者审校',
   },
   'ItemSlot.cursed': { own: '自译，未经母语者审校' },

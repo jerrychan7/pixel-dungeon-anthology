@@ -47,7 +47,11 @@ export default {
   },
   'InterlevelScene.fileNotFound': ['remixed', 'InterLevelScene_FileNotFound'],
   'InterlevelScene.error': ['remixed', 'InterLevelScene_ErrorGeneric'],
-  'RankingsScene.title': ['remixed', 'RankingsScene_Title'],
+  'RankingsScene.title': {
+    from: ['remixed', 'RankingsScene_Title'],
+    edits: [['ατάταξη κορυφή', 'ορυφαίες επιδόσει']],
+    reason: '对照英文通读后改正术语、人称、冠词和格接参数、语法；未经母语者审校',
+  },
   'RankingsScene.noGames': ['shattered', 'scenes.rankingsscene.no_games'],
   'RankingsScene.total': {
     from: ['shattered', 'scenes.rankingsscene.total'],

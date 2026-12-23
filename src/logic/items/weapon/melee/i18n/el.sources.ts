@@ -56,8 +56,13 @@ export default {
   'MeleeWeapon.enchanted': ['remixed', 'MeleeWeapon_Info5'],
   'MeleeWeapon.encumbered': {
     from: ['remixed', 'MeleeWeapon_Info6a'],
-    edits: [],
-    reason: '首尾空白照英文',
+    edits: [
+      [
+        ' αιτίας της ανεπαρκούς σου δύναμης, η ακρίβεια και η ταχύτητα επίθεσης με αυτό το όπλο (%s',
+        'αιτίας της ανεπαρκούς σου δύναμης, η ακρίβεια και η ταχύτητα επίθεσης με αυτό το όπλο ({name}',
+      ],
+    ],
+    reason: '对照英文通读后改正术语、人称、冠词和格接参数、语法；未经母语者审校',
   },
   'MeleeWeapon.strong': {
     from: ['remixed', 'MeleeWeapon_Info6b'],
@@ -86,7 +91,11 @@ export default {
   'Quarterstaff.name': ['shattered', 'items.weapon.melee.quarterstaff.name'],
   'Quarterstaff.info': ['shattered', 'items.weapon.melee.quarterstaff.desc'],
   'ShortSword.selectWeapon': ['remixed', 'ShortSword_Select'],
-  'ShortSword.reforged': ['remixed', 'ShortSword_Reforged'],
+  'ShortSword.reforged': {
+    from: ['remixed', 'ShortSword_Reforged'],
+    edits: [['ισες το ξίφος σου και αναβάθμισες: %s', 'ησες το ξίφος σου και αναβάθμισες: {item}']],
+    reason: '对照英文通读后改正术语、人称、冠词和格接参数、语法；未经母语者审校',
+  },
   'ShortSword.notBoomerang': ['remixed', 'ShortSword_NotBoomerang'],
   'ShortSword.name': ['remixed', 'ShortSword_Name'],
   'ShortSword.info': ['remixed', 'ShortSword_Info'],

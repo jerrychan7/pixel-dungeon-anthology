@@ -18,7 +18,7 @@ export default {
   Combo: { hit: 'Διαδοχή {count} χτυπημάτων!', name: 'διαδοχή χτυπημάτων' },
   Cripple: { name: 'σακάτεμα' },
   Frost: { name: 'πάγωμα' },
-  Fury: { name: 'Οργή' },
+  Fury: { name: 'μανία' },
   GasesImmunity: { name: 'ανοσία στα αέρια' },
   Hunger: {
     hungry: 'Πεινάς.',

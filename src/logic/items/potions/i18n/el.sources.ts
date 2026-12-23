@@ -9,7 +9,11 @@ export default {
   'Potion.yes': ['shattered', 'items.potions.potion.yes'],
   'Potion.no': ['shattered', 'items.potions.potion.no'],
   'Potion.sureDrink': ['shattered', 'items.potions.potion.sure_drink'],
-  'Potion.sureThrow': ['shattered', 'items.potions.potion.sure_throw'],
+  'Potion.sureThrow': {
+    from: ['shattered', 'items.potions.potion.sure_throw'],
+    edits: [['βγάζει νόημα', 'είναι προτιμότερο']],
+    reason: '对照英文通读后改正术语、人称、冠词和格接参数、语法；未经母语者审校',
+  },
   'Potion.shatter': ['remixed', 'Potion_Shatter'],
   'Potion.unknownName': ['remixed', 'Potion_Name'],
   'Potion.unknownInfo': ['remixed', 'Potion_Info'],
@@ -69,7 +73,11 @@ export default {
   'PotionOfParalyticGas.name': ['shattered', 'items.potions.potionofparalyticgas.name'],
   'PotionOfParalyticGas.desc': ['shattered', 'items.potions.potionofparalyticgas.desc'],
   'PotionOfPurity.name': ['remixed', 'PotionOfPurity_Name'],
-  'PotionOfPurity.desc': ['remixed', 'PotionOfPurity_Info'],
+  'PotionOfPurity.desc': {
+    from: ['remixed', 'PotionOfPurity_Info'],
+    edits: [['τρω', 'νο']],
+    reason: '对照英文通读后改正术语、人称、冠词和格接参数、语法；未经母语者审校',
+  },
   'PotionOfPurity.freshness': ['shattered', 'items.potions.potionofpurity.freshness'],
   'PotionOfPurity.noSmell': {
     from: ['remixed', 'PotionOfPurity_NoSmell'],

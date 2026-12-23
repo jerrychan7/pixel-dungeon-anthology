@@ -58,7 +58,7 @@ export default {
   'ActionLabel.zap': ['shattered', 'items.artifacts.lloydsbeacon.ac_zap'],
   'ActionLabel.disenchant': {
     from: ['remixed', 'WandOfMagicMissile_ACDisenchant'],
-    edits: [['ΕΝΙΣΧΥΣΗ', 'ΟΜΑΓΕΨΕ']],
+    edits: [['Η', 'Ε']],
     reason: '对照英文通读后改正术语、人称、冠词和格接参数、语法；未经母语者审校',
   },
   'ActionLabel.reforge': ['remixed', 'ShortSword_ACReforge'],

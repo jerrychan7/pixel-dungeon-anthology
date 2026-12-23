@@ -8,10 +8,26 @@ export default {
   'Badge.monstersSlain2': ['remixed', 'Badges_MonsterSlain2'],
   'Badge.monstersSlain3': ['remixed', 'Badges_MonsterSlain3'],
   'Badge.monstersSlain4': ['remixed', 'Badges_MonsterSlain4'],
-  'Badge.goldCollected1': ['remixed', 'Badges_GoldColleted1'],
-  'Badge.goldCollected2': ['remixed', 'Badges_GoldColleted2'],
-  'Badge.goldCollected3': ['remixed', 'Badges_GoldColleted3'],
-  'Badge.goldCollected4': ['remixed', 'Badges_GoldColleted4'],
+  'Badge.goldCollected1': {
+    from: ['remixed', 'Badges_GoldColleted1'],
+    edits: [['ε 100 χρυσός', 'αν 100 χρυσά νομίσματα']],
+    reason: '对照英文通读后改正术语、人称、冠词和格接参数、语法；未经母语者审校',
+  },
+  'Badge.goldCollected2': {
+    from: ['remixed', 'Badges_GoldColleted2'],
+    edits: [['ε 500 χρυσός', 'αν 500 χρυσά νομίσματα']],
+    reason: '对照英文通读后改正术语、人称、冠词和格接参数、语法；未经母语者审校',
+  },
+  'Badge.goldCollected3': {
+    from: ['remixed', 'Badges_GoldColleted3'],
+    edits: [['ε 2500 χρυσός', 'αν 2500 χρυσά νομίσματα']],
+    reason: '对照英文通读后改正术语、人称、冠词和格接参数、语法；未经母语者审校',
+  },
+  'Badge.goldCollected4': {
+    from: ['remixed', 'Badges_GoldColleted4'],
+    edits: [['ε 7500 χρυσός', 'αν 7500 χρυσά νομίσματα']],
+    reason: '对照英文通读后改正术语、人称、冠词和格接参数、语法；未经母语者审校',
+  },
   'Badge.levelReached1': ['remixed', 'Badges_LevelReached1'],
   'Badge.levelReached2': ['remixed', 'Badges_LevelReached2'],
   'Badge.levelReached3': ['remixed', 'Badges_LevelReached3'],
@@ -21,7 +37,11 @@ export default {
   'Badge.allRingsIdentified': ['remixed', 'Badges_AllRings'],
   'Badge.allWandsIdentified': ['remixed', 'Badges_AllWands'],
   'Badge.allItemsIdentified': { own: '自译，未经母语者审校' },
-  'Badge.allBagsBought': ['remixed', 'Badges_AllBags'],
+  'Badge.allBagsBought': {
+    from: ['remixed', 'Badges_AllBags'],
+    edits: [['οι οι αποθηκευτικοί χώροι', 'ες οι θήκες']],
+    reason: '对照英文通读后改正术语、人称、冠词和格接参数、语法；未经母语者审校',
+  },
   'Badge.deathFromFire': ['remixed', 'Badges_DeathFire'],
   'Badge.deathFromPoison': ['remixed', 'Badges_DeathPoison'],
   'Badge.deathFromGas': ['remixed', 'Badges_DeathGas'],
@@ -95,12 +115,7 @@ export default {
   },
   'ResultDescriptions.wand': {
     from: ['remixed', 'ResultDescriptions_Wand'],
-    edits: [
-      [
-        'από το ίδιο σου το %1$s στο επίπεδο #%2$d',
-        'στον όροφο {depth} από δικό σου ραβδί: {wand}',
-      ],
-    ],
+    edits: [['ίδιο σου το %1$s στο επίπεδο #%2$d', 'δικό σου {wand} στον όροφο {depth}']],
     reason: '对照英文通读后改正术语、人称、冠词和格接参数、语法；未经母语者审校',
   },
   'ResultDescriptions.glyph': {
@@ -152,7 +167,11 @@ export default {
   'ResultDescriptions.win': ['shattered', 'rankings$record.won'],
   'ResultDescriptions.viscosity': { own: '自译，未经母语者审校' },
   'WndStory.sewers': { own: '自译，未经母语者审校' },
-  'WndStory.prison': ['remixed', 'WndStory_Prision'],
+  'WndStory.prison': {
+    from: ['remixed', 'WndStory_Prision'],
+    edits: [['ήταν πολύ έξυπνη ιδέα· είναι', 'φαινόταν πολύ έξυπνη ιδέα, γιατί ήταν']],
+    reason: '原译文意思错、漏译或占位接错，对照英文改正；未经母语者审校',
+  },
   'WndStory.caves': { own: '自译，未经母语者审校' },
   'WndStory.metropolis': { own: '自译，未经母语者审校' },
   'WndStory.halls': ['remixed', 'WndStory_Halls'],

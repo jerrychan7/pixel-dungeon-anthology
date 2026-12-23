@@ -66,7 +66,16 @@ export default {
   'CursePersonification.name': { own: '自译，未经母语者审校' },
   'CursePersonification.desc': { own: '自译，未经母语者审校' },
   'DM300.name': { own: '自译，未经母语者审校' },
-  'DM300.desc': ['remixed', 'DM300_Desc'],
+  'DM300.desc': {
+    from: ['remixed', 'DM300_Desc'],
+    edits: [
+      [
+        'ς, με στοιχεία, ακόμα και με δαίμονες. Αυτό οδήγησε σταδια',
+        ', με στοιχεία, ακόμα και με δαίμονες. Αυτό οδήγησε τελι',
+      ],
+    ],
+    reason: '对照英文通读后改正术语、人称、冠词和格接参数、语法；未经母语者审校',
+  },
   'DM300.otherName': { own: '自译，未经母语者审校' },
   'DM300.repairs': ['remixed', 'DM300_Info1'],
   'DM300.missionFailed': ['remixed', 'DM300_Info2'],
@@ -74,7 +83,11 @@ export default {
   'Elemental.name': ['shattered', 'actors.mobs.elemental$fireelemental.name'],
   'Elemental.desc': ['remixed', 'FireElemental_Desc'],
   'Eye.name': ['shattered', 'actors.mobs.eye.name'],
-  'Eye.desc': ['remixed', 'Eye_Desc'],
+  'Eye.desc': {
+    from: ['remixed', 'Eye_Desc'],
+    edits: [['ην ακτίνα θανάτου', 'ο θανάσιμο βλέμμα']],
+    reason: '对照英文通读后改正术语、人称、冠词和格接参数、语法；未经母语者审校',
+  },
   'Eye.deathgaze': {
     from: ['remixed', 'Eye_Kill'],
     edits: [
@@ -90,7 +103,13 @@ export default {
   },
   'FetidRat.desc': ['remixed', 'FetidRat_Desc'],
   'Gnoll.name': ['shattered', 'actors.mobs.gnoll.name'],
-  'Gnoll.desc': ['shattered', 'actors.mobs.gnoll.desc'],
+  'Gnoll.desc': {
+    from: ['shattered', 'actors.mobs.gnoll.desc'],
+    edits: [
+      ['ά όσο τα κτηνώδη γκνολ κι όχι τόσο έξυπνα', 'οί όσο τα κτηνώδη γκνολ κι όχι τόσο έξυπνοι'],
+    ],
+    reason: '对照英文通读后改正术语、人称、冠词和格接参数、语法；未经母语者审校',
+  },
   'Golem.name': ['shattered', 'actors.mobs.golem.name'],
   'Golem.defenseVerb': {
     from: ['shattered', 'actors.mobs.golem.def_verb'],
@@ -165,7 +184,11 @@ export default {
     edits: [['υφαντουργός', 'αράχνη των']],
     reason: '原译文意思错、漏译或占位接错，对照英文改正；未经母语者审校',
   },
-  'Spinner.desc': { from: ['remixed', 'Spinner_Desc'], edits: [], reason: '首尾空白照英文' },
+  'Spinner.desc': {
+    from: ['remixed', 'Spinner_Desc'],
+    edits: [['--καθηλωμένο στον ιστό τους--', '–καθηλωμένο στον ιστό τους–']],
+    reason: '对照英文通读后改正术语、人称、冠词和格接参数、语法；未经母语者审校',
+  },
   'Statue.name': ['shattered', 'actors.mobs.statue.name'],
   'Statue.desc': ['remixed', 'Statue_Desc'],
   'Succubus.name': ['shattered', 'actors.mobs.succubus.name'],

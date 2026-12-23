@@ -20,7 +20,11 @@ export default {
     reason: '对照英文通读后改正术语、人称、冠词和格接参数、语法；未经母语者审校',
   },
   'Dreamweed.name': ['remixed', 'Dreamweed_Name'],
-  'Dreamweed.desc': ['remixed', 'Dreamweed_Desc'],
+  'Dreamweed.desc': {
+    from: ['remixed', 'Dreamweed_Desc'],
+    edits: [['φωσφοριζόμενο αέριο', 'αστραφτερό νέφος αερίου']],
+    reason: '对照英文通读后改正术语、人称、冠词和格接参数、语法；未经母语者审校',
+  },
   'Earthroot.name': ['shattered', 'plants.earthroot.name'],
   'Earthroot.desc': ['remixed', 'Earthroot_Desc'],
   'EarthrootArmor.name': ['shattered', 'plants.earthroot$armor.name'],

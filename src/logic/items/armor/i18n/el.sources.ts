@@ -21,7 +21,11 @@ export default {
   },
   'Armor.broken': { own: '自译，未经母语者审校' },
   'Armor.incompatible': ['shattered', 'items.armor.armor.incompatible'],
-  'Armor.enchanted': ['remixed', 'MeleeWeapon_Info5'],
+  'Armor.enchanted': {
+    from: ['remixed', 'MeleeWeapon_Info5'],
+    edits: [['ο', 'η']],
+    reason: '对照英文通读后改正术语、人称、冠词和格接参数、语法；未经母语者审校',
+  },
   'Armor.absorb': { own: '自译，未经母语者审校' },
   'Armor.encumberedWorn': { from: ['remixed', 'Armor_Info2'], edits: [], reason: '首尾空白照英文' },
   'Armor.encumberedUnworn': {

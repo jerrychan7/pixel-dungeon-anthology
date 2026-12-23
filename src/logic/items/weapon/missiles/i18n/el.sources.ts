@@ -40,7 +40,16 @@ export default {
     edits: [],
     reason: '首尾空白照英文',
   },
-  'MissileWeapon.encumbered': ['remixed', 'MissileWeapon_Info2'],
+  'MissileWeapon.encumbered': {
+    from: ['remixed', 'MissileWeapon_Info2'],
+    edits: [
+      [
+        ' αιτίας της ανεπαρκούς σου δύναμης, η ακρίβεια και η ταχύτητα επίθεσης με αυτό το όπλο (%s',
+        'αιτίας της ανεπαρκούς σου δύναμης, η ακρίβεια και η ταχύτητα επίθεσης με αυτό το όπλο ({name}',
+      ],
+    ],
+    reason: '对照英文通读后改正术语、人称、冠词和格接参数、语法；未经母语者审校',
+  },
   'MissileWeapon.strong': ['remixed', 'MissileWeapon_Info3'],
   'MissileWeapon.held': ['remixed', 'MissileWeapon_Info4'],
   'Shuriken.name': ['shattered', 'items.weapon.missiles.shuriken.name'],

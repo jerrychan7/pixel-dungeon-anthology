@@ -11,7 +11,11 @@ export default {
   'Ring.tightens': ['remixed', 'Ring_Info2'],
   'Ring.broken': { own: '自译，未经母语者审校' },
   'Ring.unknownName': ['remixed', 'Ring_Name'],
-  'Ring.unknownInfo': ['remixed', 'Ring_Info'],
+  'Ring.unknownInfo': {
+    from: ['remixed', 'Ring_Info'],
+    edits: [['πετράδι %s που φωσφο', 'ένα μεγάλο πετράδι {gem} που λαμπυ']],
+    reason: '对照英文通读后改正术语、人称、冠词和格接参数、语法；未经母语者审校',
+  },
   'Ring.onFinger': { own: '自译，未经母语者审校' },
   'Ring.onFingerCursed': { own: '自译，未经母语者审校' },
   'Ring.lurking': ['remixed', 'Ring_Info4'],

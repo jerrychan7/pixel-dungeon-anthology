@@ -8,6 +8,6 @@ export default {
   Weapon: {
     identify: 'Έχεις εξοικειωθεί αρκετά με το όπλο σου ({item}). Είναι {result}.',
     incompatible: 'Η αλληλεπίδραση διαφόρων ειδών μαγείας εξάλειψε τη μαγική ενίσχυση του όπλου!',
-    broken: '{item} (σπασμένο) :{str}',
+    broken: '{item} (εκτός χρήσης) :{str}',
   },
 } satisfies Translation<typeof en, 'el'>;

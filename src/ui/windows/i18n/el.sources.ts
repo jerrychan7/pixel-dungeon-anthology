@@ -31,13 +31,25 @@ export default {
   },
   'BadgesList.title': ['shattered', 'windows.wndjournal$badgestab.title'],
   'WndBag.bags': { own: '自译，未经母语者审校' },
-  'WndBag.backpack': ['shattered', 'items.bags.bag.name'],
+  'WndBag.backpack': {
+    from: ['shattered', 'items.bags.bag.name'],
+    edits: [['σ', 'Σ']],
+    reason: '对照英文通读后改正术语、人称、冠词和格接参数、语法；未经母语者审校',
+  },
   'WndBag.noWeapon': { own: '自译，未经母语者审校' },
   'WndBag.noArmor': { own: '自译，未经母语者审校' },
   'WndBag.noRing': { own: '自译，未经母语者审校' },
-  'WndBlacksmith.name': ['shattered', 'actors.mobs.npcs.blacksmith.name'],
+  'WndBlacksmith.name': {
+    from: ['shattered', 'actors.mobs.npcs.blacksmith.name'],
+    edits: [['τ', 'Τ']],
+    reason: '对照英文通读后改正术语、人称、冠词和格接参数、语法；未经母语者审校',
+  },
   'WndBlacksmith.prompt': ['remixed', 'WndBlacksmith_Prompt'],
-  'WndBlacksmith.select': ['remixed', 'WndBlacksmith_Select'],
+  'WndBlacksmith.select': {
+    from: ['remixed', 'WndBlacksmith_Select'],
+    edits: [['μεταποί', 'σφυρηλάτ']],
+    reason: '对照英文通读后改正术语、人称、冠词和格接参数、语法；未经母语者审校',
+  },
   'WndBlacksmith.firstItem': { own: '自译，未经母语者审校' },
   'WndBlacksmith.secondItem': { own: '自译，未经母语者审校' },
   'WndBlacksmith.reforge': {

@@ -79,7 +79,11 @@ export default {
   'TomeOfMastery.maybeLater': { own: '自译，未经母语者审校' },
   'TomeOfMastery.remasteryName': { own: '自译，未经母语者审校' },
   'TomeOfMastery.name': ['remixed', 'TomeOfMastery_Name'],
-  'TomeOfMastery.info': ['remixed', 'TomeOfMastery_Info'],
+  'TomeOfMastery.info': {
+    from: ['remixed', 'TomeOfMastery_Info'],
+    edits: [['θα διαρκέσει αρκετά', 'ίσως χρειαστεί κάποιον χρόνο']],
+    reason: '原译文意思错、漏译或占位接错，对照英文改正；未经母语者审校',
+  },
   'TomeOfMastery.chosen': ['remixed', 'TomeOfMastery_Choose'],
   'Torch.name': ['shattered', 'items.torch.name'],
   'Torch.info': {
@@ -117,17 +121,33 @@ export default {
   'Weightstone.forAccuracy': ['remixed', 'Weightstone_WndAccuracy'],
   'Weightstone.cancel': ['shattered', 'items.stones.stoneofaugmentation$wndaugment.cancel'],
   'Weightstone.name': ['remixed', 'Weightstone_Name'],
-  'Weightstone.info': ['remixed', 'Weightstone_Info'],
+  'Weightstone.info': {
+    from: ['remixed', 'Weightstone_Info'],
+    edits: [['λο ', 'λο κοντινής ']],
+    reason: '对照英文通读后改正术语、人称、冠词和格接参数、语法；未经母语者审校',
+  },
   'Trade.sale': ['remixed', 'WndTradeItem_Sale'],
-  'Trade.buy': ['shattered', 'windows.wndtradeitem.buy'],
-  'Trade.sell': ['shattered', 'windows.wndtradeitem.sell'],
+  'Trade.buy': {
+    from: ['shattered', 'windows.wndtradeitem.buy'],
+    edits: [['%dχρ.', '{price}χρ']],
+    reason: '对照英文通读后改正术语、人称、冠词和格接参数、语法；未经母语者审校',
+  },
+  'Trade.sell': {
+    from: ['shattered', 'windows.wndtradeitem.sell'],
+    edits: [['%dχρ.', '{price}χρ']],
+    reason: '对照英文通读后改正术语、人称、冠词和格接参数、语法；未经母语者审校',
+  },
   'Trade.sellOne': {
     from: ['remixed', 'WndTradeItem_Sell1'],
     edits: [],
     reason:
       '次序更高的译文不能用：数字和英文对不上；次序更高的仓库里同一句英文用在别的东西上，不套用',
   },
-  'Trade.sellAll': ['shattered', 'windows.wndtradeitem.sell_all'],
+  'Trade.sellAll': {
+    from: ['shattered', 'windows.wndtradeitem.sell_all'],
+    edits: [['%dχρ.', '{price}χρ']],
+    reason: '对照英文通读后改正术语、人称、冠词和格接参数、语法；未经母语者审校',
+  },
   'Trade.cancel': ['shattered', 'items.stones.stoneofaugmentation$wndaugment.cancel'],
   'Trade.sold': ['remixed', 'WndTradeItem_Sold'],
   'Trade.bought': ['remixed', 'WndTradeItem_Bought'],
