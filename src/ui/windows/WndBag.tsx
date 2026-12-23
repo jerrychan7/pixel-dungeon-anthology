@@ -7,6 +7,7 @@ import type { ItemRef } from '@logic/GameEvent';
 import type { ItemView } from '@logic/queries/item-view';
 import type { BagKind, BagsView } from '@logic/queries/windows';
 import { createSignal, For, Show } from 'solid-js';
+import { Isolated } from '../widgets/Isolated';
 import { ItemSlot } from '../widgets/ItemSlot';
 import { Tabs } from '../widgets/Tabs';
 import { bagColumns, bagSlots, bagTabs, inBag, shownBag } from './bag-layout';
@@ -55,7 +56,9 @@ export function WndBag(props: WndBagProps) {
       }}
     >
       <h2 class="pd-title pd-centered">
-        {props.title === undefined || props.title === '' ? bag().title : props.title}
+        <Isolated
+          text={props.title === undefined || props.title === '' ? bag().title : props.title}
+        />
       </h2>
       <div class="pd-bag" style={{ '--columns': String(bagColumns(props.wide)) }}>
         <For each={bagSlots(props.view, kind())}>

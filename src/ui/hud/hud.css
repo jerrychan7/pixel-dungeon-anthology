@@ -7,6 +7,13 @@
   color: var(--color-text);
   font: var(--text-body);
 }
+/* 左右位移乘的数：从右往左时反过来。 */
+.pd-hud {
+  --mirror: 1;
+}
+[dir='rtl'] .pd-hud {
+  --mirror: -1;
+}
 .pd-hud button,
 .pd-toast {
   pointer-events: auto;
@@ -92,7 +99,7 @@
   /* 水平中心在 27.5 处。 */
   inset-inline-start: calc(var(--px) * 27.5);
   top: calc(var(--px) * 25);
-  translate: -50% 0;
+  translate: calc(-50% * var(--mirror)) 0;
   color: #ffeba4;
 }
 /* 头像那么大的一块，和头像叠在一起。 */
@@ -572,14 +579,14 @@
 }
 @keyframes pd-pickup {
   from {
-    translate: calc(var(--px) * -16) calc(var(--px) * -16);
+    translate: calc(var(--px) * -16 * var(--mirror)) calc(var(--px) * -16);
   }
   50% {
-    translate: calc(var(--px) * -8) calc(var(--px) * -8);
+    translate: calc(var(--px) * -8 * var(--mirror)) calc(var(--px) * -8);
     scale: 0.71;
   }
   75% {
-    translate: calc(var(--px) * -4) calc(var(--px) * -4);
+    translate: calc(var(--px) * -4 * var(--mirror)) calc(var(--px) * -4);
     scale: 0.5;
   }
   to {
@@ -607,4 +614,16 @@
     opacity: 0;
     filter: brightness(10);
   }
+}
+
+/* 血条和经验条从右往左长，图整个翻过来；继续图标是向右的三角，也翻。 */
+[dir='rtl'] .pd-hp > div,
+[dir='rtl'] .pd-exp,
+[dir='rtl'] .pd-tag-resume {
+  transform: scaleX(-1);
+}
+
+/* 一段里可能整句退回英文：每一段按自己第一个有方向的字母排，标点才留在句子末尾。 */
+[dir='rtl'] .pd-log p {
+  unicode-bidi: plaintext;
 }

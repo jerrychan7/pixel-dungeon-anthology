@@ -5,6 +5,7 @@
 import type { JSX } from '@solidjs/web';
 import { Show } from 'solid-js';
 import { Bar } from './Bar';
+import { Isolated } from './Isolated';
 
 export function IconTitle(props: {
   icon?: JSX.Element;
@@ -21,7 +22,9 @@ export function IconTitle(props: {
       {props.icon}
       <div>
         <div class="pd-title-row">
-          <h2 class={['pd-title', `pd-title-${props.tone ?? 'normal'}`]}>{props.title}</h2>
+          <h2 class={['pd-title', `pd-title-${props.tone ?? 'normal'}`]}>
+            <Isolated text={props.title} />
+          </h2>
           {props.beside}
         </div>
         <Show when={props.health !== undefined && props.health !== null}>

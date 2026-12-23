@@ -4,6 +4,7 @@
 // 对应 [WndBag.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBag.java#select,layout:256-269)、[WndTabbed.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndTabbed.java#WndTabbed,CUT,layout,createChildren)。
 
 import type { SheetRect } from '@content/sheets';
+import { textDirection } from '@shared/i18n';
 import type { JSX } from '@solidjs/web';
 import { createUniqueId, For, Show } from 'solid-js';
 import { playClick } from './click';
@@ -26,7 +27,7 @@ export function Tabs(props: {
   const id = createUniqueId();
   let list: HTMLDivElement | undefined;
   const move = (event: KeyboardEvent) => {
-    const next = nextTab(props.selected, props.tabs.length, event.key);
+    const next = nextTab(props.selected, props.tabs.length, event.key, textDirection());
     if (next === null) {
       return;
     }

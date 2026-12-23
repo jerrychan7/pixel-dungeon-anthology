@@ -16,6 +16,7 @@ import { HudSprite } from '../hud/hud-sprite';
 import { rankingItemRows, statGroups } from '../pages/page-data';
 import { Button } from '../widgets/Button';
 import { IconTitle } from '../widgets/IconTitle';
+import { Isolated } from '../widgets/Isolated';
 import { ItemSlot } from '../widgets/ItemSlot';
 import { Tabs } from '../widgets/Tabs';
 import { BadgesList } from './BadgesList';
@@ -105,7 +106,9 @@ export function WndRanking(props: {
               {(ref) => (
                 <div class="pd-ranking-item">
                   {slot(ref)}
-                  <span>{capitalizeShown(props.items.get(ref)?.item.plainName ?? '')}</span>
+                  <span>
+                    <Isolated text={capitalizeShown(props.items.get(ref)?.item.plainName ?? '')} />
+                  </span>
                 </div>
               )}
             </For>
