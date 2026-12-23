@@ -6,3 +6,6 @@ node_modules/
 dist/
 coverage/
 *.tsbuildinfo
+
+# Vitest 的 json 报告产物。
+.vitest/
