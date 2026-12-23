@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { brotliDecompressSync } from 'node:zlib';
 import { describe, expect, test } from 'vitest';
@@ -9,9 +9,7 @@ import { fontPng } from './test-png.ts';
 import { buildWoff2 } from './woff2.ts';
 
 const SHEETS = Object.values(FONT_SHEETS);
-const ASSETS = fileURLToPath(
-  new URL('../../../pd.ignore/original/pixel-dungeon/assets/', import.meta.url),
-);
+const ASSETS = fileURLToPath(new URL('../../../assets/original/pixel-dungeon/', import.meta.url));
 
 // 按测试自己的需要读 woff2：表目录、整块 Brotli，glyf 和 loca 没有做变换。
 function readFont(woff2: Buffer) {
@@ -327,7 +325,7 @@ test('图太矮时抛错', () => {
 });
 
 // 没有按 README 准备原版仓库时跳过。
-describe.skipIf(!existsSync(ASSETS))('原版的字体图', () => {
+describe('原版的字体图', () => {
   test.each(SHEETS)('$name 和原图逐像素一致', (sheet) => {
     const png = readFileSync(`${ASSETS}${sheet.name}.png`);
     check(png, sheet);

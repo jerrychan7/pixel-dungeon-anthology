@@ -10,11 +10,17 @@
 
 ## 原版的图片和声音从哪里来
 
-原版的素材不复制进版本库。开发服务器直接从 `pd.ignore/original/pixel-dungeon/assets/` 提供它们，页面按「部署的根路径 + `original-assets/` + 文件名」取，做法在 `scripts/original-assets.ts`。没有按 README「目录」一节准备原版仓库时，启动开发服务器会提示找不到目录，游戏停在载入图片那一步，并列出取不到的文件。
+源素材进版本库，产物不进：打包和开发服务器用到时由源素材生成。用户 2026-12-23 定的。
 
-`pnpm run build` 的产物里没有素材，打包时会给出警告。要打开产物，得自己在部署目录下提供 `original-assets/`；没有提供时游戏同样停在载入图片那一步。
+源素材在 `assets/original/pixel-dungeon/`，是原版仓库 `assets/` 下的 82 个 PNG 和 49 个 MP3，原样复制，出处和许可见 [assets/README.md](../../assets/README.md)。开发、测试、打包都从这里读，不需要 `pd.ignore/`。以后别的变体各放一个子目录。
 
-原因：项目里没有写过素材能不能进版本库。复制进去以后很难从历史里去掉，所以在定下来之前先不复制。定下来可以进版本库以后，改成在打包时带上素材，页面取素材的代码只有拼路径的一处。
+页面按「部署的根路径 + `original-assets/` + 文件名」取产物。
+
+### 生成和缓存
+
+每一种产物由一个生成器给出，接口是 [AssetGenerator](/scripts/lib/generated-assets/cache.ts#AssetGenerator)：归它的部署路径、决定产物的全部文件、生成函数。[generated-assets.plugin.ts](/scripts/generated-assets.plugin.ts) 把生成器接到 vite 上：开发服务器第一次收到请求时生成，打包时写进 `dist/`。新增一种产物，写一个生成器，在 `vite.config.ts` 里登记。
+
+生成结果记在 `node_modules/.cache/generated-assets/<名字>/`，键是生成器的 `salt` 和 `inputs` 里每个文件内容的 sha256。源素材和生成代码都没变时直接读缓存。`inputs` 要写全：生成代码漏写了，改代码以后拿到的还是旧产物。
 
 ## 界面文字用的字体
 
@@ -22,7 +28,7 @@
 
 - 五张图 `font1x`、`font15x`、`font2x`、`font25x`、`font3x` 各生成一个 woff2，彩色字形用 COLRv0：白色和灰色部分跟着 CSS 的 `color`，黑描边固定是黑色。生成的代码在 `scripts/lib/bitmap-font/`，只用 Node 自带的模块。
 - 字符表、切字的方法、每张图的字高、基线、字距和按字号选图的判断都在 `src/shared/bitmap-font.ts`，画布、界面和生成字体的脚本共用。
-- 开发服务器收到 `original-assets/font1x.woff2` 这样的请求时，读同名的 PNG 现场生成，留在内存里；图的内容变了会重新生成。字体的响应头是 `no-cache`，改了生成代码或字体图以后刷新页面就能看到。打包时和图片一样：产物里不带字体，只给警告。
+- 开发服务器收到 `original-assets/font1x.woff2` 这样的请求时，由版本库里同名的字体图生成；图的内容变了会重新生成。字体的响应头是 `no-cache`，改了生成代码或字体图以后刷新页面就能看到。打包时生成五个写进产物。
 - 启动时和图片一起载入五个字体，载好才进标题页：[load-fonts.ts](/src/ui/load-fonts.ts)。某一个载入失败时在控制台报告，用到它的字号退回系统字体；请求一直不返回时等 8 秒也先进页面，晚到了再换上。
 - 钥匙符号是 `\u007F`。WebKit 把它画成空白，所以字体在 `\uE000` 放了同一个字形，界面显示前要把 `\u007F` 换成 `\uE000`。
 - `src/ui/bitmap-font-css.ts` 的 `applyUiFonts` 把原版字号 6 到 9 写成 CSS 变量 `--font-6` 到 `--font-9`，另写一个 `--font-1x`，值都是 `font` 简写（字号、行高、字体名）。凡是调用 `applyUiScale` 的地方，紧接着用同样的参数调用它。窗口拖到密度不同的屏幕上时大小可能不变，[watch-density.ts](/src/ui/watch-density.ts) 监听到以后按窗口大小变了处理。
@@ -67,7 +73,7 @@
 - 字体载入失败时，`\uE000` 在系统字体里没有，钥匙和职业特点前面的记号画不出来。
 - 在 macOS 的 Chrome（屏幕密度 1）上逐页逐窗口看过；Firefox、Windows、手机和其他屏幕密度没有在本项目的这套代码上试过。
 
-许可：字形出自原版的图，生成的字体按原版素材对待，适用原版的 GPLv3，和图片一样不进版本库。生成字体的代码是本项目自己写的。
+许可：字形出自原版的图，生成的字体按原版素材对待，适用原版的 GPLv3，生成的字体文件不进版本库。生成字体的代码是本项目自己写的。
 
 ## 原版字体里没有的文字
 
