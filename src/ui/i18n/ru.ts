@@ -28,5 +28,6 @@ export default {
     zap: 'ИСПОЛЬЗОВАТЬ',
     disenchant: 'РАЗВОПЛОТИТЬ',
     reforge: 'ПЕРЕКОВАТЬ',
+    plant: 'ПОСАДИТЬ',
   },
 } satisfies Translation<typeof en, 'ru'>;

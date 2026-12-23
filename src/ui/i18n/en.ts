@@ -19,6 +19,7 @@
 // 对应 [Wand.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/Wand.java#AC_ZAP)。
 // 对应 [WandOfMagicMissile.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/WandOfMagicMissile.java#AC_DISENCHANT)。
 // 对应 [ShortSword.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/weapon/melee/ShortSword.java#AC_REFORGE)。
+// 对应 [Plant.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/plants/Plant.java#AC_PLANT)。
 // About 和 Language 下的几条是本项目自己写的。
 
 export const en = {
@@ -45,6 +46,7 @@ export const en = {
     zap: 'ZAP',
     disenchant: 'DISENCHANT',
     reforge: 'REFORGE',
+    plant: 'PLANT',
   },
   About: {
     sourceCode: 'Source code of this edition',

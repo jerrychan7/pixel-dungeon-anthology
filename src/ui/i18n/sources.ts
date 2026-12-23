@@ -26,6 +26,7 @@ export const sources = {
   'ActionLabel.zap': ['items/wands/Wand', 'AC_ZAP'],
   'ActionLabel.disenchant': ['items/wands/WandOfMagicMissile', 'AC_DISENCHANT'],
   'ActionLabel.reforge': ['items/weapon/melee/ShortSword', 'AC_REFORGE'],
+  'ActionLabel.plant': ['plants/Plant', 'AC_PLANT'],
   'About.sourceCode': { own: '原版的关于页没有本版源码和许可的链接' },
   'About.licenses': { own: '原版的关于页没有本版源码和许可的链接' },
   'Language.loadFailed': { own: '原版只有英文，没有载入语言这件事' },

@@ -28,6 +28,7 @@ export default {
     zap: '释放',
     disenchant: '分解',
     reforge: '重铸',
+    plant: '种植',
   },
   About: {
     sourceCode: '本版源代码',

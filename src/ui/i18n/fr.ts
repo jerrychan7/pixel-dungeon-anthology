@@ -28,5 +28,6 @@ export default {
     zap: 'UTILISER',
     disenchant: 'DÉSENCHANTER',
     reforge: 'REFORGER',
+    plant: 'PLANTER',
   },
 } satisfies Translation<typeof en, 'fr'>;

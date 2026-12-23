@@ -31,6 +31,7 @@ export default {
   'ActionLabel.zap': ['shattered', 'items.wands.wand.ac_zap'],
   'ActionLabel.disenchant': ['espd', 'items.wands.wandofmagicmissile.ac_dis'],
   'ActionLabel.reforge': ['espd', 'items.weapon.melee.shortsword.ac_reforge'],
+  'ActionLabel.plant': ['shattered', 'plants.plant$seed.ac_plant'],
   'About.sourceCode': { own: '本项目自写的文字' },
   'About.licenses': { own: '本项目自写的文字' },
   'Language.loadFailed': { own: '本项目自写的文字' },

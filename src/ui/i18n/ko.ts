@@ -28,5 +28,6 @@ export default {
     zap: '발사한다',
     disenchant: '마법 분해',
     reforge: '재주조',
+    plant: '심는다',
   },
 } satisfies Translation<typeof en, 'ko'>;

@@ -28,5 +28,6 @@ export default {
     zap: '放つ',
     disenchant: '魔法を解く',
     reforge: '鍛え直す',
+    plant: '植える',
   },
 } satisfies Translation<typeof en, 'ja'>;

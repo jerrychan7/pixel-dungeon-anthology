@@ -28,5 +28,6 @@ export default {
     zap: 'FEUERN',
     disenchant: 'ENTZAUBERN',
     reforge: 'WIEDERVERWERTEN',
+    plant: 'PFLANZEN',
   },
 } satisfies Translation<typeof en, 'de'>;

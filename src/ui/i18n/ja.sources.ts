@@ -34,4 +34,5 @@ export default {
   'ActionLabel.zap': ['shattered', 'items.wands.wand.ac_zap'],
   'ActionLabel.disenchant': ['remixed', 'WandOfMagicMissile_ACDisenchant'],
   'ActionLabel.reforge': ['remixed', 'ShortSword_ACReforge'],
+  'ActionLabel.plant': ['shattered', 'plants.plant$seed.ac_plant'],
 } satisfies TranslationSources<typeof en>;

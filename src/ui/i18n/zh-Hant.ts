@@ -28,5 +28,6 @@ export default {
     zap: '釋放',
     disenchant: '褪魔',
     reforge: '重鑄',
+    plant: '種植',
   },
 } satisfies Translation<typeof en, 'zh-Hant'>;

@@ -25,6 +25,7 @@ const LABELS: Readonly<Record<string, () => string>> = {
   ZAP: () => t('ActionLabel.zap'),
   DISENCHANT: () => t('ActionLabel.disenchant'),
   REFORGE: () => t('ActionLabel.reforge'),
+  PLANT: () => t('ActionLabel.plant'),
 };
 
 export function actionLabel(action: string): string {
