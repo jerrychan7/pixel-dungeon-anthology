@@ -28,6 +28,7 @@ import { ask } from '@logic/questions';
 import { QuickSlot } from '@logic/QuickSlot';
 import { onReset } from '@logic/reset';
 import { waitFor } from '@logic/waits';
+import { keepSuffixLtr } from '@shared/i18n';
 import { present } from '@shared/at';
 import { NotRegisteredError } from '@shared/NotRegisteredError';
 import { t } from '@logic/items/wands/i18n';
@@ -245,7 +246,7 @@ export abstract class Wand extends KindOfWeapon {
 
     const status = this.status();
     if (status !== null) {
-      text += ` (${status})`;
+      text = keepSuffixLtr(`${text} (${status})`, text);
     }
 
     return this.isBroken() ? t('Wand.broken', { item: text }) : text;

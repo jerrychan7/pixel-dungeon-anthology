@@ -69,9 +69,13 @@ export function keepSuffixLtr(full: string, name: string): string {
 }
 
 /** 找不到对应的英文时原样返回。 */
+// 隔离符只管显示：查英文用的键和要查的名字都去掉它们，按英文拼的整句里也不留。
+function withoutIsolates(text: string): string {
+  return text.replaceAll(/[\u2066-\u2069]/g, '');
+}
+
 function englishName(text: string): string {
-  // keepSuffixLtr 加的隔离符只管显示，按英文拼的整句里不留。
-  const shown = text.replaceAll(/\u2066([^\u2066-\u2069]*)\u2069/g, '$1');
+  const shown = withoutIsolates(text);
   const suffix = ITEM_SUFFIX.exec(shown)?.[0] ?? '';
   const name = shown.slice(0, shown.length - suffix.length);
   const exact = produced.get(name);
@@ -396,7 +400,10 @@ export function translator<const E extends object>(
         if (!LANGUAGES[current].complete && result.length <= LONGEST_NAME) {
           const original = template(lookup(en, key), 'en', params);
           if (original !== undefined) {
-            produced.set(result, fill(key, original, englishParams(params), false));
+            produced.set(
+              withoutIsolates(result),
+              fill(key, original, englishParams(params), false),
+            );
           }
         }
         return result;

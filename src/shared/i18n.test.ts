@@ -169,7 +169,7 @@ const japanese = {
 };
 
 /** 下面几条测的是没译完的语言：语言表里哪些语言没译完会变，这里临时定下来。 */
-function asIncomplete(...codes: readonly ('it' | 'nl')[]): void {
+function asIncomplete(...codes: readonly ('he' | 'it' | 'nl')[]): void {
   for (const code of codes) {
     const before = LANGUAGES[code].complete;
     Object.assign(LANGUAGES[code], { complete: false });
@@ -188,6 +188,16 @@ test('整句退回英文时，填进去的名字也用英文', () => {
   // 套了两层、后面带强化等级和数量。
   const item = `${named('Name.broken', { item: named('Name.armor') })}+1 x2 :10`;
   expect(named('Name.wearing', { item })).toBe('You are wearing the broken cloth armor+1 x2 :10.');
+});
+
+test('名字里套着带隔离符的后缀时，退回英文的句子仍换得回英文', () => {
+  asIncomplete('he');
+  setLanguage('he', { n: { Name: { armor: 'שריון', broken: '{item} שבור' } } });
+  const armor = `${named('Name.armor')}\u2066+1\u2069`;
+  const item = named('Name.broken', { item: armor });
+  expect(named('Name.wearing', { item })).toBe(
+    '\u2068You are wearing the broken cloth armor+1.\u2069',
+  );
 });
 
 test('首字母改过大写的名字也换得回来；译文相同的两个英文按最后一次取的换', () => {
