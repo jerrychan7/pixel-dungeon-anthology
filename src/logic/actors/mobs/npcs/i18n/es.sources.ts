@@ -21,16 +21,21 @@ export default {
     from: ['remixed', 'Blacksmith_Gold1'],
     edits: [
       [
-        'mi. _15 piezas_ deberían bastar. ¿Qué dices? ¿Qué como',
-        'mí. _15 piezas_ deberían bastar. ¿Qué dices? ¿Que cómo',
+        'mi. _15 piezas_ deberían bastar. ¿Qué dices? ¿Qué como voy a pagarte? Serás avaricioso... Vale, vale, no tengo dinero, pero puedo forjar algo para ti. Siéntete afortunado, ya que',
+        'mí. _15 piezas_ deberían bastar. ¿Qué dices? ¿Que cómo voy a pagarte? ¡Qué avaricia...! Vale, vale, no tengo dinero, pero puedo forjar algo para ti. Tienes suerte:',
       ],
     ],
-    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
   },
   'Blacksmith.blood1': {
     from: ['remixed', 'Blacksmith_Blood1'],
-    edits: [['¿Qué como', '¿Que cómo']],
-    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+    edits: [
+      [
+        '¿Qué como voy a pagarte? Serás avaricioso... Vale, vale, no tengo dinero, pero puedo forjar algo para ti. Siéntete afortunado, ya que',
+        '¿Que cómo voy a pagarte? ¡Qué avaricia...! Vale, vale, no tengo dinero, pero puedo forjar algo para ti. Tienes suerte:',
+      ],
+    ],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
   },
   'Blacksmith.noPickaxe': {
     from: ['shattered', 'actors.mobs.npcs.blacksmith.lost_pick'],
@@ -71,36 +76,25 @@ export default {
     reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
   },
   'Ghost.desc': ['shattered', 'actors.mobs.npcs.ghost.desc'],
-  'Ghost.rose1': {
-    from: ['remixed', 'Ghost_Rose1'],
-    edits: [
-      [
-        'Hola aventurero...Una vez fui como tu,fuerte y con confianza... Y ahora estoy muerto... Pero no puedo dejar este lugar... no hasta que tenga mi _rosa seca_ ... Es muy importante para mi... Unos monstruos la robaron',
-        'Hola, aventurero... Una vez fui como tú: fuerte y con confianza... Y ahora estoy muerto... Pero no puedo dejar este lugar... No hasta que tenga mi _rosa marchita_... Es muy importante para mí... Un monstruo la robó',
-      ],
-    ],
-    reason: '按术语对照表统一，顺带改错字和语法',
-  },
+  'Ghost.rose1': { own: '原译文不能直接用；自译，未经母语者审校' },
   'Ghost.rose2': {
     own: '自译，未经母语者审校',
   },
   'Ghost.rose3': {
     from: ['remixed', 'WndSadGhost_Rose'],
-    edits: [['favor', 'favor,']],
-    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+    edits: [['¡Por favor', '¡Es esta! ¡Por favor,']],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
   },
   'Ghost.rat1': {
     from: ['remixed', 'Ghost_Rat1'],
-    edits: [['tu,', 'tú,']],
-    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+    edits: [['Hola aventurero... Una vez fui como tu,', 'Hola... Una vez fui como tú,']],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
   },
   'Ghost.rat2': {
     own: '自译，未经母语者审校',
   },
   'Ghost.rat3': ['remixed', 'WndSadGhost_Rat'],
-  'Ghost.curse1': {
-    own: '自译，未经母语者审校',
-  },
+  'Ghost.curse1': { own: '自译，未经母语者审校' },
   'Ghost.curse2': {
     own: '自译，未经母语者审校',
   },
@@ -114,8 +108,8 @@ export default {
   'Ghost.armor': ['remixed', 'WndSadGhost_Armor'],
   'Ghost.farewell': {
     from: ['shattered', 'windows.wndsadghost.farewell'],
-    edits: [['pronto', 'pronto,']],
-    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+    edits: [['aventurero!', 'y buen viaje!']],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
   },
   'Imp.name': ['shattered', 'actors.mobs.npcs.imp.name'],
   'Imp.defenseVerb': {
@@ -124,34 +118,23 @@ export default {
     reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
   },
   'Imp.desc': ['remixed', 'Imp_Desc'],
-  'Imp.golems1': {
-    from: ['remixed', 'Imp_Golems1'],
-    edits: [
-      ['Veras', 'Verás'],
-      [
-        'En mi caso quiero acabar con estos _golems_.',
-        'En mi caso, son _golems_ lo que hay que matar.',
-      ],
-      ['mata a...digamos', 'mata a... digamos'],
-    ],
-    reason: '按术语表、上下文和原版意思改过',
-  },
-  'Imp.monks1': {
-    from: ['remixed', 'Imp_Monks1'],
-    edits: [['a...digamos', 'a... digamos']],
-    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
-  },
+  'Imp.golems1': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'Imp.monks1': { own: '原译文不能直接用；自译，未经母语者审校' },
   'Imp.golems2': ['remixed', 'Imp_Golems2'],
-  'Imp.monks2': {
-    from: ['remixed', 'Imp_Monks2'],
-    edits: [['simbolos', 'símbolos']],
-    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
-  },
+  'Imp.monks2': { own: '原译文不能直接用；自译，未经母语者审校' },
   'Imp.cya': ['shattered', 'actors.mobs.npcs.imp.cya'],
   'Imp.hey': ['shattered', 'actors.mobs.npcs.imp.hey'],
-  'Imp.message': ['shattered', 'windows.wndimpold.message'],
+  'Imp.message': {
+    from: ['shattered', 'windows.wndimpold.message'],
+    edits: [['mi héroe!', 'genial!']],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
+  },
   'Imp.reward': ['shattered', 'windows.wndimpold.reward'],
-  'ImpShopkeeper.greetings': ['remixed', 'ImpShopkeeper_Greetings'],
+  'ImpShopkeeper.greetings': {
+    from: ['remixed', 'ImpShopkeeper_Greetings'],
+    edits: [['¡Hola, amigo!', '¡Hola!']],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
+  },
   'ImpShopkeeper.name': ['shattered', 'actors.mobs.npcs.impshopkeeper.name'],
   'ImpShopkeeper.desc': {
     from: ['remixed', 'ImpShopkeeper_Desc'],

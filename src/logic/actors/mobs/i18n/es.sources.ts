@@ -42,7 +42,11 @@ export default {
     reason: '对照英文改错译、漏译',
   },
   'Brute.name': ['shattered', 'actors.mobs.brute.name'],
-  'Brute.desc': ['remixed', 'Brute_Desc'],
+  'Brute.desc': {
+    from: ['remixed', 'Brute_Desc'],
+    edits: [['brutos', 'gnolls fieros']],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
+  },
   'Brute.enraged': {
     from: ['remixed', 'Brute_Enraged'],
     edits: [['¡ %s', '¡{name}']],
@@ -244,7 +248,11 @@ export default {
     edits: [['El rayo del %s', '{name}: su rayo']],
     reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
   },
-  'Shielded.name': ['remixed', 'Shielded_Name'],
+  'Shielded.name': {
+    from: ['remixed', 'Shielded_Name'],
+    edits: [['bruto', 'gnoll fiero']],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
+  },
   'Shielded.defenseVerb': {
     from: ['remixed', 'Shielded_Defense'],
     edits: [['bloqueado', 'bloqueó']],
@@ -260,7 +268,7 @@ export default {
     from: ['remixed', 'Skeleton_Desc'],
     reason: '去掉仓库译文首尾的空格',
   },
-  'Skeleton.explosion': ['shattered', 'actors.mobs.skeleton.explo_kill'],
+  'Skeleton.explosion': { own: '原译文不能直接用；自译，未经母语者审校' },
   'Spinner.name': {
     from: ['shattered', 'actors.mobs.spinner.name'],
     edits: [['rueda cuevas', 'araña de cueva']],

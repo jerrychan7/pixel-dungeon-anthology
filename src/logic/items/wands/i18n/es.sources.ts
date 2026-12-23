@@ -22,7 +22,11 @@ export default {
     reason: '按术语对照表统一，顺带改错字和语法',
   },
   'Wand.fizzles': ['remixed', 'Wand_Fizzles'],
-  'Wand.selfTarget': ['shattered', 'items.wands.wand.self_target'],
+  'Wand.selfTarget': {
+    from: ['shattered', 'items.wands.wand.self_target'],
+    edits: [['apuntarte a ti mismo!', 'elegirte como objetivo!']],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
+  },
   'Wand.identify': {
     own: '自译，未经母语者审校',
   },

@@ -12,7 +12,7 @@ export default {
       'Cuando esta varita es utilizada como arma cuerpo a cuerpo, su promedio de daño es de {damage} puntos por golpe.',
     weapon: 'Puedes usar esta varita como arma cuerpo a cuerpo.',
     fizzles: 'tu varita chisporrotea; debe de haberse quedado sin cargas',
-    selfTarget: '¡No puedes apuntarte a ti mismo!',
+    selfTarget: '¡No puedes elegirte como objetivo!',
     identify: 'Ya conoces bien este objeto: {item}.',
     prompt: 'Escoge una dirección para disparar',
     broken: '{item} (se rompió)',

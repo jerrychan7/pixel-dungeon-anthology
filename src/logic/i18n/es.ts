@@ -27,8 +27,8 @@ export default {
     imp: 'diablillo ambicioso',
   },
   LevelChange: {
-    welcome: '¡Bienvenido al piso {depth} de Pixel Dungeon!',
-    welcomeBack: '¡Bienvenido de vuelta al piso {depth} de Pixel Dungeon!',
+    welcome: '¡Te damos la bienvenida al piso {depth} de Pixel Dungeon!',
+    welcomeBack: '¡Has vuelto al piso {depth} de Pixel Dungeon!',
     nightMode: '¡Ten cuidado, ya que la mazmorra es aún más peligrosa de noche!',
     chasm: 'Tus pasos hacen eco a través de la mazmorra.',
     water: 'Oyes el agua salpicando a tu alrededor.',

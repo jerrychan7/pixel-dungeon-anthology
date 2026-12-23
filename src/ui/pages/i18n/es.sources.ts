@@ -18,8 +18,13 @@ export default {
   'AmuletScene.amulet': ['shattered', 'items.amulet.name'],
   'AmuletScene.text': {
     from: ['remixed', 'AmuletScene_Txt'],
-    edits: [['a le', 'a la']],
-    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+    edits: [
+      [
+        'le gente o lo que sea. En cualquier caso, tu vida cambiará para siempre y este juego acabará aquí. O puedes seguir siendo un simple',
+        'la gente o lo que sea. En cualquier caso, tu vida cambiará para siempre y este juego acabará aquí. O puedes seguir con tu vida',
+      ],
+    ],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
   },
   'AmuletScene.exit': ['shattered', 'scenes.amuletscene.exit'],
   'AmuletScene.stay': ['shattered', 'scenes.amuletscene.stay'],

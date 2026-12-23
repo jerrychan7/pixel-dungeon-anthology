@@ -11,9 +11,8 @@ export default {
     yes: 'Sí, sé lo que hago',
     no: 'No, he cambiado de idea',
     sureDrink:
-      '¿Estás seguro de que quieres beberla? En la mayoría de los casos lanzar estas pociones a los enemigos tiene más sentido.',
-    sureThrow:
-      '¿Estás seguro de que quieres lanzarla? En la mayoría de los casos tiene sentido beberla.',
+      '¿De verdad quieres beberla? En la mayoría de los casos lanzar estas pociones a los enemigos tiene más sentido.',
+    sureThrow: '¿De verdad quieres lanzarla? En la mayoría de los casos tiene sentido beberla.',
     shatter: 'El frasco se rompe y el líquido {color} salpica inofensivamente.',
     unknownName: 'poción {color}',
     unknownInfo:
@@ -70,7 +69,7 @@ export default {
     name: 'Poción de visión mental',
     desc: 'Después de beber esto, tu mente estará en sintonía con el aura psíquica de las criaturas distantes, permitiéndote sentir presencias biológicas a través de las paredes. También esta poción te permitirá ver a través de las paredes y puertas cercanas.',
     others: '¡De algún modo puedes sentir la presencia de las mentes de otras criaturas!',
-    alone: 'De algún modo sabes que ahora mismo estás solo en este piso.',
+    alone: 'De algún modo sabes que ahora mismo no hay nadie más en este piso.',
   },
   PotionOfParalyticGas: {
     name: 'Poción de gas paralizante',

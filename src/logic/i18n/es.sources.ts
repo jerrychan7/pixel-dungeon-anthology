@@ -38,12 +38,8 @@ export default {
   'Journal.wandmaker': ['shattered', 'actors.mobs.npcs.wandmaker.name'],
   'Journal.troll': ['shattered', 'actors.mobs.npcs.blacksmith.name'],
   'Journal.imp': ['shattered', 'actors.mobs.npcs.imp.name'],
-  'LevelChange.welcome': {
-    own: '自译，未经母语者审校',
-  },
-  'LevelChange.welcomeBack': {
-    own: '自译，未经母语者审校',
-  },
+  'LevelChange.welcome': { own: '自译，未经母语者审校' },
+  'LevelChange.welcomeBack': { own: '自译，未经母语者审校' },
   'LevelChange.nightMode': ['remixed', 'GameScene_NightMode'],
   'LevelChange.chasm': ['shattered', 'levels.level$feeling.chasm_desc'],
   'LevelChange.water': ['remixed', 'GameScene_Water'],

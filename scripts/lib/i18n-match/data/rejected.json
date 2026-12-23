@@ -3016,5 +3016,17 @@
     "key": "Blacksmith_Verify6",
     "lang": "he",
     "reason": "reforge 译成 לשחזר（恢复原状）"
+  },
+  {
+    "repo": "remixed",
+    "key": "WndSadGhost_Rose",
+    "lang": "es",
+    "reason": "漏译了“就是它”这一句"
+  },
+  {
+    "repo": "remixed",
+    "key": "ScrollOfLullaby_Info",
+    "lang": "es",
+    "reason": "漏译了可以趁机逃跑"
   }
 ]

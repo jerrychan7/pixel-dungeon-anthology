@@ -85,7 +85,11 @@ export default {
     reason: '只差引号和空白',
   },
   'LloydsBeacon.name': ['shattered', 'items.artifacts.lloydsbeacon.name'],
-  'TomeOfMastery.blinded': ['remixed', 'TomeOfMastery_Blinded'],
+  'TomeOfMastery.blinded': {
+    from: ['remixed', 'TomeOfMastery_Blinded'],
+    edits: [['mientras estás cegado.', 'a ciegas.']],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
+  },
   'TomeOfMastery.mastery': ['remixed', 'WndChooseWay_Message'],
   'TomeOfMastery.decideLater': ['shattered', 'windows.wndchooseability.cancel'],
   'TomeOfMastery.remastery': {

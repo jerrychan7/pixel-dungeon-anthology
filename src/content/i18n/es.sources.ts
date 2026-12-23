@@ -106,75 +106,19 @@ export default {
   'Challenges.swarmIntelligence': ['shattered', 'challenges.swarm_intelligence'],
   'Challenges.darkness': ['shattered', 'challenges.darkness'],
   'Challenges.noScrolls': ['shattered', 'challenges.no_scrolls'],
-  'ResultDescriptions.mob': {
-    from: ['remixed', 'ResultDescriptions_Mob'],
-    edits: [['en el nivel', 'en el piso']],
-    reason: '按术语对照表统一楼层的叫法，和角色、物品的等级分开',
-  },
-  'ResultDescriptions.boss': {
-    from: ['remixed', 'ResultDescriptions_Boss'],
-    edits: [['en el nivel', 'en el piso']],
-    reason: '按术语对照表统一楼层的叫法，和角色、物品的等级分开',
-  },
-  'ResultDescriptions.wand': {
-    from: ['remixed', 'ResultDescriptions_Wand'],
-    edits: [
-      ['pot tu propio %1$s en el nivel %2$d', 'por tu propia {wand} en el nivel {depth}'],
-      ['en el nivel', 'en el piso'],
-    ],
-    reason: '按术语对照表统一，顺带改错字和语法',
-  },
-  'ResultDescriptions.glyph': {
-    from: ['remixed', 'ResultDescriptions_Boss'],
-    edits: [['en el nivel', 'en el piso']],
-    reason: '按术语对照表统一楼层的叫法，和角色、物品的等级分开',
-  },
-  'ResultDescriptions.bomb': {
-    own: '自译，未经母语者审校',
-  },
-  'ResultDescriptions.trap': {
-    from: ['remixed', 'ResultDescriptions_Trap'],
-    edits: [['en el nivel', 'en el piso']],
-    reason: '按术语对照表统一楼层的叫法，和角色、物品的等级分开',
-  },
-  'ResultDescriptions.burning': {
-    from: ['remixed', 'ResultDescriptions_Burning'],
-    edits: [['en el nivel', 'en el piso']],
-    reason: '按术语对照表统一楼层的叫法，和角色、物品的等级分开',
-  },
-  'ResultDescriptions.hunger': {
-    from: ['remixed', 'ResultDescriptions_Hunger'],
-    edits: [['en el nivel', 'en el piso']],
-    reason: '按术语对照表统一楼层的叫法，和角色、物品的等级分开',
-  },
-  'ResultDescriptions.poison': {
-    from: ['remixed', 'ResultDescriptions_Poison'],
-    edits: [['en el nivel', 'en el piso']],
-    reason: '按术语对照表统一楼层的叫法，和角色、物品的等级分开',
-  },
-  'ResultDescriptions.gas': {
-    from: ['remixed', 'ResultDescriptions_Gas'],
-    edits: [['en el nivel', 'en el piso']],
-    reason: '按术语对照表统一楼层的叫法，和角色、物品的等级分开',
-  },
-  'ResultDescriptions.bleeding': {
-    from: ['remixed', 'ResultDescriptions_Bleeding'],
-    edits: [['en el nivel', 'en el piso']],
-    reason: '按术语对照表统一楼层的叫法，和角色、物品的等级分开',
-  },
-  'ResultDescriptions.ooze': {
-    from: ['remixed', 'ResultDescriptions_Ooze'],
-    edits: [
-      ['caústico en el nivel %d', 'cáustico en el nivel {depth}'],
-      ['en el nivel', 'en el piso'],
-    ],
-    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
-  },
-  'ResultDescriptions.fall': {
-    from: ['remixed', 'ResultDescriptions_Fall'],
-    edits: [['en el nivel', 'en el piso']],
-    reason: '按术语对照表统一楼层的叫法，和角色、物品的等级分开',
-  },
+  'ResultDescriptions.mob': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'ResultDescriptions.boss': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'ResultDescriptions.wand': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'ResultDescriptions.glyph': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'ResultDescriptions.bomb': { own: '自译，未经母语者审校' },
+  'ResultDescriptions.trap': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'ResultDescriptions.burning': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'ResultDescriptions.hunger': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'ResultDescriptions.poison': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'ResultDescriptions.gas': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'ResultDescriptions.bleeding': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'ResultDescriptions.ooze': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'ResultDescriptions.fall': { own: '原译文不能直接用；自译，未经母语者审校' },
   'ResultDescriptions.win': ['shattered', 'rankings$record.won'],
   'ResultDescriptions.viscosity': {
     own: '自译，未经母语者审校',
@@ -219,11 +163,10 @@ export default {
     from: ['remixed', 'IntroScene_Txt'],
     edits: [
       [
-        'tu. Algunos de ellos han vuelto con tesoros y artefactos mágicos, pero de la mayoría no se ha vuelto a saber nada. Pero ninguno ha logrado recuperar el Amuleto de Yendor, él',
-        'tú. Algunos de ellos han vuelto con tesoros y artefactos mágicos, pero de la mayoría no se ha vuelto a saber nada. Pero ninguno ha logrado recuperar el Amuleto de Yendor, el',
+        'tu. Algunos de ellos han vuelto con tesoros y artefactos mágicos, pero de la mayoría no se ha vuelto a saber nada. Pero ninguno ha logrado recuperar el Amuleto de Yendor, él cual dicen que se encuentra escondido en las profundidades de la Mazmorra. Crees que estás listo para',
+        'tú. Algunos de ellos han vuelto con tesoros y artefactos mágicos, pero de la mayoría no se ha vuelto a saber nada. Pero ninguno ha logrado recuperar el Amuleto de Yendor, el cual dicen que se encuentra escondido en las profundidades de la Mazmorra. Crees que podrás con',
       ],
     ],
-    reason:
-      '取自 remixed 的 IntroScene_Txt，去掉仓库译文首尾的空格；按术语对照表、对照英文核对意思，改错译、错字和语法',
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
   },
 } satisfies TranslationSources<typeof en>;

@@ -72,7 +72,7 @@ export default {
     name: 'baliza de lloyd',
   },
   TomeOfMastery: {
-    blinded: 'No puedes leer mientras estás cegado.',
+    blinded: 'No puedes leer a ciegas.',
     mastery: '¿Qué camino seguirás?',
     decideLater: 'Lo decidiré más tarde',
     remastery: '¿Quieres cambiar tu especialización a {way}?',

@@ -10,10 +10,12 @@ export default {
   'Sign.tip2': {
     from: ['remixed', 'Dungeon_Tips_1'],
     edits: [
-      ['estas', 'estás'],
-      ['el calabozo', 'la mazmorra'],
+      [
+        'el calabozo son visibles a primera vista. Si estas atascado,',
+        'la mazmorra son visibles a primera vista. Si no puedes avanzar,',
+      ],
     ],
-    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
   },
   'Sign.tip3': ['remixed', 'Dungeon_Tips_2'],
   'Sign.tip4': {
@@ -34,7 +36,7 @@ export default {
     edits: [['los uses en el momento que en serio', 'lo dejes para cuando de verdad']],
     reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
   },
-  'Sign.tip8': ['remixed', 'Dungeon_Tips_7'],
+  'Sign.tip8': { own: '原译文不能直接用；自译，未经母语者审校' },
   'Sign.tip9': {
     from: ['remixed', 'Dungeon_Tips_8'],
     edits: [['mejor chance de acertar', 'más probabilidades de acertar']],

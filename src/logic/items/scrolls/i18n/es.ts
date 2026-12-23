@@ -7,14 +7,14 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   Scroll: {
-    blinded: 'No puedes leer un pergamino estando cegado.',
+    blinded: 'No puedes leer un pergamino a ciegas.',
     unknownName: 'pergamino "{rune}"',
     unknownInfo:
       'Este pergamino es indescifrable, y porta el título de la runa {rune}. ¿Quién sabe qué hará cuando se lea en voz alta?',
   },
   InventoryScroll: {
     warning: '¿De verdad quieres cancelar el uso de este pergamino? Se consumirá de todas formas.',
-    yes: 'Sí, estoy seguro.',
+    yes: 'Sí, sin duda',
     no: 'No, he cambiado de idea',
     title: 'Selecciona un objeto',
   },
@@ -40,7 +40,7 @@ export default {
     melody: 'El pergamino emite una melodía tranquilizadora.',
     one: '{name}: ¡la melodía tranquilizadora del pergamino le hace dormir!',
     many: '¡El pergamino emite una melodía tranquilizadora y los monstruos se duermen!',
-    info: 'Una melodía tranquilizadora sumirá en un sueño profundo a todas las criaturas en tu campo de visión, permitiéndote efectuar un ataque por sorpresa sobre ellas.',
+    info: 'Una melodía tranquilizadora sumirá en un sueño profundo a todas las criaturas en tu campo de visión, permitiéndote huir o efectuar un ataque por sorpresa sobre ellas.',
   },
   ScrollOfMagicMapping: {
     layout: 'Ahora eres consciente del mapeado de este piso.',
@@ -71,7 +71,7 @@ export default {
     info: 'El encantamiento en este pergamino eliminará instantáneamente cualquier encantamiento maligno que te impida deshacerte de tus armas, armaduras, anillos y objetos.',
   },
   ScrollOfTeleportation: {
-    teleported: 'En un abrir y cerrar de ojos, fuiste teletransportado a otra ubicación del piso.',
+    teleported: 'En un abrir y cerrar de ojos, apareces en otro lugar del piso.',
     noTeleport: '¡La fuerte aura mágica de este lugar impide que te teletransportes!',
     name: 'pergamino de teletransporte',
     info: 'El hechizo en este pergamino transporta instantáneamente al lector a un lugar al azar en el piso actual de la mazmorra. Puede ser utilizado para escapar de una situación peligrosa, pero un lector poco afortunado podría transportarse a sí mismo a un lugar aún más peligroso.',
@@ -90,7 +90,7 @@ export default {
     info: 'Este pergamino mejorará un solo objeto, aumentando su calidad. Una varita incrementará su poder y su número de cargas; un arma infligirá más daño o será más precisa; una armadura desviará golpes adicionales; el efecto de un anillo se intensificará. Además, las armas y armaduras requerirán menos fuerza para usarlas, y cualquier maldición en el objeto será eliminada.',
   },
   ScrollOfWipeOut: {
-    blinded: 'No puedes leer un pergamino estando cegado.',
+    blinded: 'No puedes leer un pergamino a ciegas.',
     name: 'pergamino de aniquilación',
     info: 'Lee este pergamino para desatar la ira de los espíritus de la mazmorra y matar todo lo que hay en el piso actual. Bueno, casi todo. Puede que algunas de las criaturas más poderosas no se vean afectadas.',
   },

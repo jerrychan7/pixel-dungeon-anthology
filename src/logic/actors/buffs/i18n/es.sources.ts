@@ -27,8 +27,8 @@ export default {
   'GasesImmunity.name': {
     own: '自译，未经母语者审校',
   },
-  'Hunger.hungry': ['shattered', 'actors.buffs.hunger.onhungry'],
-  'Hunger.starving': ['shattered', 'actors.buffs.hunger.onstarving'],
+  'Hunger.hungry': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'Hunger.starving': { own: '原译文不能直接用；自译，未经母语者审校' },
   'Hunger.death': ['shattered', 'actors.buffs.hunger.ondeath'],
   'Hunger.hungryName': ['shattered', 'actors.buffs.hunger.hungry'],
   'Hunger.starvingName': ['shattered', 'actors.buffs.hunger.starving'],

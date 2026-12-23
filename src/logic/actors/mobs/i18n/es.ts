@@ -42,7 +42,7 @@ export default {
   },
   Brute: {
     name: 'gnoll fiero',
-    desc: 'Los brutos son los más grandes, fuertes y resistentes de los gnolls. Cuando están heridos de gravedad se vuelven locos, infligiendo más daño a sus enemigos.',
+    desc: 'Los gnolls fieros son los más grandes, fuertes y resistentes de los gnolls. Cuando están heridos de gravedad se vuelven locos, infligiendo más daño a sus enemigos.',
     enraged: '¡{name} está furioso!',
     enragedStatus: 'enfurecido',
   },
@@ -139,14 +139,14 @@ export default {
     lightning: '{name}: su rayo te ha matado...',
   },
   Shielded: {
-    name: 'bruto blindado',
+    name: 'gnoll fiero blindado',
     defenseVerb: 'bloqueó',
   },
   Skeleton: {
     name: 'esqueleto',
     defenseVerb: 'bloqueó',
     desc: 'Los esqueletos están compuestos de huesos de los cadáveres de desafortunados aventureros y habitantes de la mazmorra, y viven gracias a las emanaciones de magia maligna de las profundidades. Cuando reciben suficiente daño se desintegran en una explosión de huesos.',
-    explosion: 'Fuiste asesinado por la explosión de huesos...',
+    explosion: 'La explosión de huesos te ha matado...',
   },
   Spinner: {
     name: 'araña de cueva',

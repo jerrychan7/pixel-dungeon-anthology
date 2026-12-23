@@ -12,18 +12,30 @@ export default {
   },
   'Hero.levelUp': ['shattered', 'actors.hero.hero.level_up'],
   'Hero.catchFire': ['shattered', 'actors.buffs.burning.heromsg'],
-  'Hero.paralysed': ['remixed', 'Hero_StaParalysis'],
-  'Hero.poisoned': ['remixed', 'Hero_StaPoison'],
+  'Hero.paralysed': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'Hero.poisoned': {
+    from: ['remixed', 'Hero_StaPoison'],
+    edits: [['¡Estás', '¡Te han']],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
+  },
   'Hero.ooze': {
     own: '自译，未经母语者审校',
   },
   'Hero.cantMove': ['remixed', 'Hero_StaRoots'],
-  'Hero.weakened': ['shattered', 'actors.buffs.weakness.heromsg'],
-  'Hero.blinded': ['shattered', 'actors.buffs.blindness.heromsg'],
-  'Hero.furious': ['shattered', 'actors.buffs.fury.heromsg'],
+  'Hero.weakened': { own: '按核对意见改写，和上游译法不同；自译，未经母语者审校' },
+  'Hero.blinded': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'Hero.furious': { own: '原译文不能直接用；自译，未经母语者审校' },
   'Hero.furiousStatus': ['remixed', 'Hero_StaFurious'],
-  'Hero.charmed': ['remixed', 'Hero_StaCharm'],
-  'Hero.crippled': ['shattered', 'actors.buffs.cripple.heromsg'],
+  'Hero.charmed': {
+    from: ['remixed', 'Hero_StaCharm'],
+    edits: [['¡Estás', '¡Te han']],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
+  },
+  'Hero.crippled': {
+    from: ['shattered', 'actors.buffs.cripple.heromsg'],
+    edits: [['¡Estás', '¡Te han']],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
+  },
   'Hero.bleeding': ['remixed', 'Hero_StaBleeding'],
   'Hero.spinning': ['remixed', 'Hero_StaVertigo'],
   'Hero.leave': {
@@ -34,9 +46,7 @@ export default {
   'Hero.lockedDoor': ['shattered', 'actors.hero.hero.locked_door'],
   'Hero.noticed': ['shattered', 'actors.hero.hero.noticed_smth'],
   'Hero.search': ['shattered', 'actors.hero.hero.search'],
-  'Hero.newLevel': {
-    own: '自译，未经母语者审校',
-  },
+  'Hero.newLevel': { own: '自译，未经母语者审校' },
   'Hero.youNowHave': {
     own: '自译，未经母语者审校',
   },
@@ -215,11 +225,11 @@ export default {
     from: ['remixed', 'HeroSubClass_DescWard'],
     edits: [
       [
-        'gotas de rocío y semillas a partir de plantas.',
-        'de las plantas semillas y alguna que otra gota de rocío.',
+        'los _Guardabosques_ recolectar gotas de rocío y semillas a partir de plantas.',
+        'las _Guardabosques_ recolectar de las plantas semillas y alguna que otra gota de rocío.',
       ],
     ],
-    reason: '按术语对照表统一，顺带改错字和语法',
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
   },
   'Backpack.name': ['shattered', 'items.bags.bag.name'],
 } satisfies TranslationSources<typeof en>;

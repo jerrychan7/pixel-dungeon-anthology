@@ -43,8 +43,8 @@ export default {
     name: 'Inmune a los gases',
   },
   Hunger: {
-    hungry: 'Estás hambriento.',
-    starving: '¡Estás famélico!',
+    hungry: 'Tienes hambre.',
+    starving: '¡Te mueres de hambre!',
     death: 'Moriste de hambre...',
     hungryName: 'hambriento',
     starvingName: 'famélico',

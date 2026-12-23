@@ -5,7 +5,11 @@ import type { en } from './en';
 
 // 第三项是取用时去掉的后缀。own 是没照抄的原因。
 export default {
-  'Scroll.blinded': ['shattered', 'items.scrolls.scroll.blinded'],
+  'Scroll.blinded': {
+    from: ['shattered', 'items.scrolls.scroll.blinded'],
+    edits: [['estando cegado.', 'a ciegas.']],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
+  },
   'Scroll.unknownName': {
     from: ['remixed', 'Scroll_Name'],
     reason: '只差引号和空白',
@@ -16,7 +20,7 @@ export default {
     reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
   },
   'InventoryScroll.warning': ['remixed', 'InventoryScroll_Warning'],
-  'InventoryScroll.yes': ['shattered', 'items.scrolls.inventoryscroll.yes'],
+  'InventoryScroll.yes': { own: '原译文不能直接用；自译，未经母语者审校' },
   'InventoryScroll.no': ['shattered', 'items.scrolls.inventoryscroll.no'],
   'InventoryScroll.title': {
     from: ['remixed', 'InventoryScroll_Title'],
@@ -62,7 +66,11 @@ export default {
     reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
   },
   'ScrollOfLullaby.many': ['remixed', 'ScrollOfLullaby_Info3'],
-  'ScrollOfLullaby.info': ['remixed', 'ScrollOfLullaby_Info'],
+  'ScrollOfLullaby.info': {
+    from: ['remixed', 'ScrollOfLullaby_Info'],
+    edits: [['efectuar', 'huir o efectuar']],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
+  },
   'ScrollOfMagicMapping.layout': {
     from: ['shattered', 'items.scrolls.scrollofmagicmapping.layout'],
     edits: [
@@ -110,8 +118,10 @@ export default {
   },
   'ScrollOfTeleportation.teleported': {
     from: ['shattered', 'items.scrolls.scrollofteleportation.tele'],
-    edits: [['del nivel', 'del piso']],
-    reason: '按术语对照表统一楼层的叫法，和角色、物品的等级分开',
+    edits: [
+      ['fuiste teletransportado a otra ubicación del nivel.', 'apareces en otro lugar del piso.'],
+    ],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
   },
   'ScrollOfTeleportation.noTeleport': {
     from: ['remixed', 'ScrollOfTeleportation_NoTeleport'],
@@ -154,7 +164,11 @@ export default {
     ],
     reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
   },
-  'ScrollOfWipeOut.blinded': ['shattered', 'items.scrolls.scroll.blinded'],
+  'ScrollOfWipeOut.blinded': {
+    from: ['shattered', 'items.scrolls.scroll.blinded'],
+    edits: [['estando cegado.', 'a ciegas.']],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
+  },
   'ScrollOfWipeOut.name': {
     own: '自译，未经母语者审校',
   },

@@ -25,7 +25,7 @@ export default {
   'MysteryMeat.hot': ['shattered', 'items.food.mysterymeat.hot'],
   'MysteryMeat.legs': ['shattered', 'items.food.mysterymeat.legs'],
   'MysteryMeat.notWell': ['shattered', 'items.food.mysterymeat.not_well'],
-  'MysteryMeat.stuffed': ['shattered', 'items.food.mysterymeat.stuffed'],
+  'MysteryMeat.stuffed': { own: '原译文不能直接用；自译，未经母语者审校' },
   'MysteryMeat.info': ['shattered', 'items.food.mysterymeat.desc'],
   'OverpricedRation.name': ['remixed', 'OverpricedRation_Name'],
   'OverpricedRation.eaten': ['shattered', 'items.food.pasty$fishleftover.eat_msg'],

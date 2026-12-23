@@ -13,8 +13,16 @@ export default {
     reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
   },
   'Potion.no': ['shattered', 'items.potions.potion.no'],
-  'Potion.sureDrink': ['shattered', 'items.potions.potion.sure_drink'],
-  'Potion.sureThrow': ['shattered', 'items.potions.potion.sure_throw'],
+  'Potion.sureDrink': {
+    from: ['shattered', 'items.potions.potion.sure_drink'],
+    edits: [['¿Estás seguro de que', '¿De verdad']],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
+  },
+  'Potion.sureThrow': {
+    from: ['shattered', 'items.potions.potion.sure_throw'],
+    edits: [['¿Estás seguro de que', '¿De verdad']],
+    reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',
+  },
   'Potion.shatter': ['remixed', 'Potion_Shatter'],
   'Potion.unknownName': ['remixed', 'Potion_Name'],
   'Potion.unknownInfo': ['remixed', 'Potion_Info'],
@@ -84,17 +92,7 @@ export default {
   'PotionOfMindVision.name': ['shattered', 'items.potions.potionofmindvision.name'],
   'PotionOfMindVision.desc': ['shattered', 'items.potions.potionofmindvision.desc'],
   'PotionOfMindVision.others': ['shattered', 'items.potions.potionofmindvision.see_mobs'],
-  'PotionOfMindVision.alone': {
-    from: ['shattered', 'items.potions.potionofmindvision.see_none'],
-    edits: [
-      [
-        'puedes decir que estás solo en este nivel por el momento.',
-        'sabes que ahora mismo estás solo en este nivel.',
-      ],
-      ['este nivel', 'este piso'],
-    ],
-    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
-  },
+  'PotionOfMindVision.alone': { own: '原译文不能直接用；自译，未经母语者审校' },
   'PotionOfParalyticGas.name': ['shattered', 'items.potions.potionofparalyticgas.name'],
   'PotionOfParalyticGas.desc': ['shattered', 'items.potions.potionofparalyticgas.desc'],
   'PotionOfPurity.name': ['remixed', 'PotionOfPurity_Name'],
