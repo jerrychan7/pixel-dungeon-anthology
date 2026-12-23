@@ -1,6 +1,7 @@
 // 覆盖：[Journal.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Journal.java#Journal)、[Bones.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Bones.java#Bones)、[Rankings.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Rankings.java#Rankings)、[GamesInProgress.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/GamesInProgress.java#GamesInProgress)。
 
 import type { ItemWorld } from '@logic/testing/item-world';
+import { Hero } from '@logic/actors/hero/Hero';
 import { HeroClass } from '@logic/actors/hero/HeroClass';
 import { Bones } from '@logic/Bones';
 import { Dungeon } from '@logic/Dungeon';
@@ -61,6 +62,32 @@ describe('日志', () => {
 });
 
 describe('遗骨', () => {
+  test('同一次打开页面里给出的是从文件恢复的新对象', () => {
+    const dagger = new Dagger();
+    world.hero.belongings.weapon = dagger;
+    Dungeon.depth = 4;
+    useRolls(world.view, [pick(0, 4)]);
+    Bones.leave();
+    const found = present(Bones.get(), '遗骨');
+    expect(found).toBeInstanceOf(Dagger);
+    expect(found).not.toBe(dagger);
+  });
+
+  test('读过文件但没捡到，换了英雄以后重新恢复', () => {
+    world.hero.belongings.weapon = new Dagger();
+    Dungeon.depth = 4;
+    useRolls(world.view, [pick(0, 4)]);
+    Bones.leave();
+    Dungeon.depth = 3;
+    const read = vi.spyOn(files, 'read');
+    expect(Bones.get()).toBeNull();
+    expect(Bones.get()).toBeNull();
+    expect(read).toHaveBeenCalledTimes(1);
+    Dungeon.hero = new Hero();
+    expect(Bones.get()).toBeNull();
+    expect(read).toHaveBeenCalledTimes(2);
+  });
+
   test('没有文件时得到 null', () => {
     expect(Bones.get()).toBeNull();
   });
@@ -123,6 +150,20 @@ describe('排行榜', () => {
     submit(5, true);
     expect(Rankings.records.map((r) => r.score)).toEqual([210, 200, 105]);
     expect([Rankings.lastRecord, Rankings.totalNumber, Rankings.wonNumber]).toEqual([0, 3, 1]);
+  });
+
+  test('整个文件读不出来时另存一份，再从空的开始', () => {
+    const read = files.read.bind(files);
+    vi.spyOn(files, 'read').mockImplementation((name) => {
+      if (name === Rankings.RANKINGS_FILE) {
+        throw new Error('内容坏了');
+      }
+      return read(name);
+    });
+    const setAside = vi.spyOn(files, 'setAside').mockImplementation(() => {});
+    Rankings.load();
+    expect(setAside).toHaveBeenCalledWith(Rankings.RANKINGS_FILE);
+    expect(Rankings.records).toEqual([]);
   });
 
   test('超过上限时新的一局总留下', () => {

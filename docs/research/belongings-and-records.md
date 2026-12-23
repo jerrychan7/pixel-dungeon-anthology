@@ -139,6 +139,8 @@
 - 内存里的法杖的图和木材名是上一局的，没有像戒指那样重新取。[Wand.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/Wand.java#Wand:131-137) 从文件恢复的在构造时取当时的外观；但读文件的那一局和捡到的那一局也可能不是同一局，这时同样是旧的。
 - 从文件恢复时，如果这件物品死的时候在快捷栏里，恢复的代码会把它放进现在的快捷栏。[Item.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/Item.java#restoreFromBundle) [QuickSlot.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/QuickSlot.java#restore:304-311)
 
+**网页版和原版不同**：`leave` 写完文件以后不在内存里留物品，`get` 总是从文件恢复，读进来的物品只给读它的那个英雄用，换了英雄（开新局、读档）就重新读。网页上经常不刷新页面接着开下一局，照原版做的话，上面前三种差别每次都会遇到。一个结果是上面最后一条现在不刷新页面也会遇到，而且遗骨还没被捡走时，之后每一局读文件都会遇到。
+
 ## Rankings：排行榜
 
 原版写成只有一个常量的枚举，到处通过 `Rankings.INSTANCE` 使用。[Rankings.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Rankings.java#Rankings,INSTANCE)
@@ -305,7 +307,7 @@
 
 照原版移植，要改的话单独提交。
 
-- 不能堆叠的遗骨如果是法杖，并且没有关过游戏，下一局捡到以后不充能，图和名字也可能是上一局的。[Bones.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Bones.java#get:103-119) [Wand.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/Wand.java#charge:192-196)
+- 不能堆叠的遗骨如果是法杖，并且没有关过游戏，下一局捡到以后不充能，图和名字也可能是上一局的。网页版已经改掉，见[物品来自内存还是文件](#物品来自内存还是文件)。[Bones.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Bones.java#get:103-119) [Wand.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/Wand.java#charge:192-196)
 - 遗骨从文件恢复时可能占掉新英雄的快捷栏：开局先设好快捷栏，生成第一层时才读遗骨文件，读的时候就会改，不管那件物品在哪一层。法师装备着快捷栏里的法杖死去时会遇到。[Item.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/Item.java#restoreFromBundle) [QuickSlot.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/QuickSlot.java#restore:304-311) [Bones.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Bones.java#get:89-90)
 - 遗骨文件的内容坏了，或者里面的物品恢复失败，生成关卡会抛空指针。前一种每次都抛，后一种只在那一层抛一次。[Bones.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Bones.java#get:86-90,get:103-103)
 - 选择不复活、而死因还没有登记过时，排行榜记录的死因是 `null`。同一次打开游戏期间去看排行榜，原版的多行文字遇到 `null` 会抛空指针；重新打开以后变成空字符串，就正常了。[Rankings.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Rankings.java#submit:54-54) [RankingsScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/RankingsScene.java#Record:181-182) [BitmapTextMultiline.java](/pd.ignore/original/PD-classes/com/watabou/noosa/BitmapTextMultiline.java#measure) 死因为什么没有登记，见 [Dungeon 和 Badges 的问题](dungeon-and-badges.md#原版行为的问题)。
