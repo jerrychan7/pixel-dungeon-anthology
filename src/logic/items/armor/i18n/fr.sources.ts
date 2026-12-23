@@ -35,7 +35,7 @@ export default {
     edits: [
       [
         'Cette %1$s procure jusqu\'à "%2$d" points d\'absorption de dégâts par attaque.',
-        "\n\nAbsorption de dégâts de {name} : jusqu'à {absorb} points par attaque. ",
+        "\n\nAbsorption de dégâts ({name}) : jusqu'à {absorb} points par attaque. ",
       ],
     ],
     reason:

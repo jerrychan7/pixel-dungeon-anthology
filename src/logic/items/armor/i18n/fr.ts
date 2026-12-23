@@ -14,7 +14,7 @@ export default {
     incompatible:
       "L'interaction entre différents types de magie a effacé le glyphe de cette armure !",
     enchanted: 'Elle est enchantée.',
-    absorb: "\n\nAbsorption de dégâts de {name} : jusqu'à {absorb} points par attaque. ",
+    absorb: "\n\nAbsorption de dégâts ({name}) : jusqu'à {absorb} points par attaque. ",
     encumberedWorn:
       '\n\nVotre force est inadéquate, vous êtes ralenti et votre défense est diminuée. ',
     encumberedUnworn:

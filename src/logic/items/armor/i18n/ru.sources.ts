@@ -14,7 +14,16 @@ export default {
     reason: '对照英文复查后修改（术语、语体、人称或错误）',
   },
   'Armor.enchanted': { own: '自译，未经母语者审校' },
-  'Armor.absorb': { from: ['remixed', 'Armor_Info1'], reason: '把 Armor_Info1 几段拼成整句' },
+  'Armor.absorb': {
+    from: ['remixed', 'Armor_Info1'],
+    edits: [
+      [
+        '%1$s обеспечивает поглощение урона вплоть до %2$d очков за удар.',
+        'Поглощение урона ({name}): вплоть до {absorb} очков за удар.',
+      ],
+    ],
+    reason: '原来护甲名开头是小写，改成不以名字开头',
+  },
   'Armor.encumberedWorn': ['remixed', 'Armor_Info2'],
   'Armor.encumberedUnworn': { from: ['remixed', 'Armor_Info3'], reason: '只差引号和空白' },
   'Armor.typical': { from: ['remixed', 'Armor_Info4'], reason: '把 Armor_Info4 几段拼成整句' },
