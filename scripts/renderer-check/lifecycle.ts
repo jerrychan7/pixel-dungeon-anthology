@@ -112,6 +112,30 @@ async function lostAndRestored(): Promise<void> {
   check('恢复后改回去，画面和丢失前逐字节相同', snapshot() === before && gl.getError() === 0);
 }
 
+async function lostWhileDestroyed(): Promise<void> {
+  const first = page.fresh();
+  scene(first);
+  const before = snapshot();
+  first.destroy();
+  const extension = page.present(gl.getExtension('WEBGL_lose_context'));
+  const lost = once('webglcontextlost');
+  extension.loseContext();
+  const { defaultPrevented } = await lost;
+  // 没有取消默认行为时恢复不了，下面的事件也就不会来。
+  check('销毁后丢失，仍然有人取消默认行为', defaultPrevented);
+  if (!defaultPrevented) {
+    return;
+  }
+  const restored = once('webglcontextrestored');
+  await new Promise((done) => {
+    setTimeout(done, 100);
+  });
+  extension.restoreContext();
+  await restored;
+  scene(page.fresh());
+  check('销毁后丢失再恢复，新建的实现画面正常', snapshot() === before && gl.getError() === 0);
+}
+
 function destroyAndUnsupported(): void {
   const renderer = page.fresh();
   scene(renderer);
@@ -133,5 +157,6 @@ function destroyAndUnsupported(): void {
 export async function checkLifecycle(): Promise<void> {
   expiry();
   await lostAndRestored();
+  await lostWhileDestroyed();
   destroyAndUnsupported();
 }

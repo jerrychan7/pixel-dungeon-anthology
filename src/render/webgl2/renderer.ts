@@ -47,6 +47,12 @@ interface Frame {
   blend: BlendMode;
 }
 
+// 不取消默认行为，浏览器就不会再恢复这个上下文。这个监听跟着画布走，destroy 不摘：
+// 同一块画布以后还要再建实现，没有实现的时候丢失了也要能恢复。同一个函数重复登记只算一次。
+function keepRestorable(event: Event): void {
+  event.preventDefault();
+}
+
 class WebGL2Renderer implements Renderer {
   private readonly canvas: HTMLCanvasElement | OffscreenCanvas;
   private readonly gl: WebGL2RenderingContext;
@@ -70,9 +76,7 @@ class WebGL2Renderer implements Renderer {
     aa: 0,
   };
 
-  private readonly onLost = (event: Event): void => {
-    // 不取消默认行为，浏览器就不会再恢复这个上下文。
-    event.preventDefault();
+  private readonly onLost = (): void => {
     this.gpu = null;
     this.count = 0;
     this.batchTexture = null;
@@ -360,5 +364,7 @@ export function createWebGL2Renderer(
       '这个浏览器打不开 WebGL2，画不出地牢。请换用新版的浏览器，或者在浏览器设置里打开硬件加速。',
     );
   }
-  return new WebGL2Renderer(canvas, gl, images);
+  const renderer = new WebGL2Renderer(canvas, gl, images);
+  canvas.addEventListener('webglcontextlost', keepRestorable);
+  return renderer;
 }
