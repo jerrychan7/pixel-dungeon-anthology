@@ -1,4 +1,4 @@
-import { LANGUAGE_CODES, LANGUAGES } from '@shared/languages';
+import { LANGUAGE_CODES, languageInfo } from '@shared/languages';
 import { expect, test } from 'vitest';
 import { isUnreviewed, languageLabel } from './language-label';
 
@@ -12,7 +12,7 @@ test('除英文和简体中文以外，有译文的语言都标着未经母语�
   // 名单从语言表读：新语言标了 complete 却漏写 unreviewed 时这里失败。
   const unmarked = LANGUAGE_CODES.filter(
     (code) =>
-      LANGUAGES[code].complete && code !== 'en' && code !== 'zh-Hans' && !isUnreviewed(code),
+      languageInfo(code).complete && code !== 'en' && code !== 'zh-Hans' && !isUnreviewed(code),
   );
   expect(unmarked).toEqual([]);
   expect([isUnreviewed('en'), isUnreviewed('zh-Hans')]).toEqual([false, false]);

@@ -6,14 +6,14 @@ import { basename, join } from 'node:path';
 import { createAssetCache } from '../../../scripts/lib/generated-assets/cache.ts';
 import { uiFonts } from '../../../scripts/lib/generated-assets/original.ts';
 import { pixelFontGenerators } from '../../../scripts/lib/pixel-font/generator.ts';
-import { LANGUAGES, LANGUAGE_CODES } from '../../shared/languages.ts';
+import { LANGUAGE_CODES, languageInfo } from '../../shared/languages.ts';
 import { pixelLanguage } from '../../shared/pixel-font.ts';
 import { FONT_DIRECTORY } from './font-directory.ts';
 import { woff2ToTtf } from './woff2-to-ttf.ts';
 
 export default async function setup(): Promise<void> {
   const outputs = createAssetCache(join(FONT_DIRECTORY, 'woff2'));
-  const complete = LANGUAGE_CODES.filter((c) => LANGUAGES[c].complete);
+  const complete = LANGUAGE_CODES.filter((c) => languageInfo(c).complete);
   const generators = [
     uiFonts(),
     ...complete.flatMap((code) => {

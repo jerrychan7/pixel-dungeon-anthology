@@ -36,7 +36,7 @@ import {
 import { glossaryOf } from './lib/i18n/glossary.ts';
 import { compareBaseline, readBaseline, translatedLines } from './lib/i18n/glossary-lines.ts';
 import { hantProblems, punctuationProblems } from './lib/i18n/punctuation.ts';
-import { LANGUAGES, type LanguageCode } from '../src/shared/languages.ts';
+import { type LanguageCode, languageInfo } from '../src/shared/languages.ts';
 
 const root = process.cwd();
 const all = process.argv.includes('--all');
@@ -135,7 +135,7 @@ for (const dir of i18nDirs(root)) {
     }
     const wrong = [
       ...extraKeys(en, translation).map((key) => `多出的键 ${key}`),
-      ...(LANGUAGES[code].complete
+      ...(languageInfo(code).complete
         ? [
             ...lacking.map((key) => `缺键 ${key}`),
             ...missingForms(translation, code).map((key) => `缺复数形式 ${key}`),
@@ -186,7 +186,7 @@ for (const [group, { dirs, keys: pattern }] of Object.entries(NAME_GROUPS)) {
         continue;
       }
       console.log(`${code} ${group}译名相同：${same.join('、')}`);
-      failed += LANGUAGES[code].complete ? 1 : 0;
+      failed += languageInfo(code).complete ? 1 : 0;
     }
   }
 }

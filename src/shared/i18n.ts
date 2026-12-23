@@ -2,7 +2,13 @@
 // 英文词条随代码打进主程序；别的语言在运行时整份交进来（见 setLanguage）。
 
 import { Utils } from '@shared/Utils';
-import { isPlural, LANGUAGES, type Direction, type LanguageCode } from '@shared/languages';
+import {
+  isPlural,
+  LANGUAGES,
+  type Direction,
+  type LanguageCode,
+  languageInfo,
+} from '@shared/languages';
 
 /** 'test' 是查漏用的：英文原文两边加记号，页面上没有记号的文字就是没迁的。 */
 export type Language = LanguageCode | 'test';
@@ -189,7 +195,7 @@ export function indefinite(noun: string): string {
  * 用于填进句子中间、英文里要大写而别的语言按词条写法的名字。
  */
 export function capitalizeInEnglish(text: string): string {
-  return current === 'test' || current === 'en' || !LANGUAGES[current].complete
+  return current === 'test' || current === 'en' || !languageInfo(current).complete
     ? capitalizeShown(text)
     : text;
 }
@@ -226,7 +232,8 @@ export type Shape<T, C extends LanguageCode = 'zh-Hans'> = {
       : Shape<T[K], C>;
 };
 
-type PartialShape<T> = {
+/** 没译完的语言可以缺键，不能多键。语言表里现在没有这样的语言，加新语言时会有。 */
+export type PartialShape<T> = {
   [K in keyof T]?: T[K] extends string
     ? string
     : T[K] extends PluralForms
@@ -393,7 +400,7 @@ export function translator<const E extends object>(
       const translated = template(lookup(table, key), current, params);
       if (translated !== undefined && fits(translated, params)) {
         const result = fill(key, translated, params, LANGUAGES[current].direction === 'rtl');
-        if (!LANGUAGES[current].complete && result.length <= LONGEST_NAME) {
+        if (!languageInfo(current).complete && result.length <= LONGEST_NAME) {
           const original = template(lookup(en, key), 'en', params);
           if (original !== undefined) {
             produced.set(result, fill(key, original, englishParams(params), false));

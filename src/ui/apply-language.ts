@@ -8,7 +8,7 @@ import {
   type Language,
   type Messages,
 } from '@shared/i18n';
-import { autoLanguage, LANGUAGES, matchLanguage, type LanguageCode } from '@shared/languages';
+import { autoLanguage, matchLanguage, type LanguageCode, languageInfo } from '@shared/languages';
 
 export interface LanguageSettings {
   language(): string | null;
@@ -47,7 +47,7 @@ export function chooseLanguage(
     usable(settings.language()) ??
     autoLanguage(
       preferred,
-      translated.filter((code) => LANGUAGES[code].autoSelect),
+      translated.filter((code) => languageInfo(code).autoSelect),
     );
   if (asked === null) {
     return { language, search: null };

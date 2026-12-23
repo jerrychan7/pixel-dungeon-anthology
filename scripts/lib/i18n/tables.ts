@@ -7,6 +7,7 @@ import {
   LANGUAGE_CODES,
   LANGUAGES,
   type LanguageCode,
+  languageInfo,
 } from '../../../src/shared/languages.ts';
 import { memberStrings } from './java.ts';
 
@@ -45,7 +46,7 @@ export function layoutProblems(root: string, dir: string): string[] {
   const codes = LANGUAGE_CODES.filter((code) => code !== 'en');
   const needed = [
     ...FILES,
-    ...codes.filter((code) => LANGUAGES[code].complete).map((code) => `${code}.ts`),
+    ...codes.filter((code) => languageInfo(code).complete).map((code) => `${code}.ts`),
   ];
   const allowed = new Set([
     ...FILES,

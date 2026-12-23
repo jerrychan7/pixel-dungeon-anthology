@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import type { Bundlable } from '@logic/Bundlable';
 import { Mob } from '@logic/actors/mobs/Mob';
 import { setLanguage } from '@shared/i18n';
-import { LANGUAGE_CODES, LANGUAGES } from '@shared/languages';
+import { LANGUAGE_CODES, languageInfo } from '@shared/languages';
 import { idOfClass } from '@logic/class-ids';
 import { Dungeon } from '@logic/Dungeon';
 import { Generator } from '@logic/items/Generator';
@@ -178,7 +178,7 @@ describe('中英切换', () => {
   test.each(
     // 有译文的语言从语言表读；简体中文的样子上面几条已经按原句核对过。
     LANGUAGE_CODES.filter(
-      (code) => LANGUAGES[code].complete && code !== 'en' && code !== 'zh-Hans',
+      (code) => languageInfo(code).complete && code !== 'en' && code !== 'zh-Hans',
     ),
   )('%s 缺译文时整句用英文，不夹着别的语言', (code) => {
     const reasons = [

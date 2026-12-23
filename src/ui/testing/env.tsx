@@ -9,7 +9,7 @@ import { useTestLanguage } from '@logic/testing/use-language';
 import { GameInput } from '@logic/GameInput';
 import { GameQueries } from '@logic/GameQueries';
 import { setLanguage, setTestDirection, textDirection } from '@shared/i18n';
-import { LANGUAGES, LANGUAGE_CODES, type LanguageCode } from '@shared/languages';
+import { LANGUAGE_CODES, type LanguageCode, languageInfo } from '@shared/languages';
 import { windowContent } from '../DungeonUi';
 import { setFontLanguage } from '../font-language';
 import { createSession } from '../game-session';
@@ -31,7 +31,7 @@ import { longMessages } from './rtl-text';
 import type { Viewport } from './viewports';
 
 /** 语言表里标为完整的全部语言，新加的语言不用改测试。 */
-export const COMPLETE_LANGUAGES = LANGUAGE_CODES.filter((code) => LANGUAGES[code].complete);
+export const COMPLETE_LANGUAGES = LANGUAGE_CODES.filter((code) => languageInfo(code).complete);
 
 /**
  * 扫描和界面测试能用的语言。'mirror-ltr'、'mirror-rtl' 是同一种测试语言分别从左往右、从右往左排，

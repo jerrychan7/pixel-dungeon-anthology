@@ -7,6 +7,7 @@ import {
   setLanguage,
   translator,
   type Shape,
+  type PartialShape,
   type Translation,
   type TranslationSources,
   capitalizeShown,
@@ -77,13 +78,17 @@ test('按语言取词、填参数', () => {
   expect(t('Item.prompt')).toBe('[[Choose]]');
 });
 
-export const partial = { Color: { red: '赤' } } satisfies Translation<typeof en, 'he'>;
+// 语言表里现在没有未完成的语言，这里直接用未完成的语言要满足的类型。
+export const partial = { Color: { red: '赤' } } satisfies PartialShape<typeof en>;
 export const partialExtra = {
   // @ts-expect-error 未完成的语言也不能多键
   Color: { pink: '桃' },
-} satisfies Translation<typeof en, 'he'>;
+} satisfies PartialShape<typeof en>;
+// @ts-expect-error 语言表里标了完整的语言缺键
+export const completeMissing = { Color: { red: '赤' } } satisfies Translation<typeof en, 'he'>;
 
 test('未完成的语言缺的键显示英文', () => {
+  asIncomplete('he');
   setLanguage('he', { x: partial });
   expect([t('Color.red'), t('Color.blue'), t('Item.full', { item: '剣' })]).toEqual([
     '赤',
@@ -169,7 +174,7 @@ const japanese = {
 };
 
 /** 下面几条测的是没译完的语言：语言表里哪些语言没译完会变，这里临时定下来。 */
-function asIncomplete(...codes: readonly ('it' | 'nl')[]): void {
+function asIncomplete(...codes: readonly ('he' | 'it' | 'nl')[]): void {
   for (const code of codes) {
     const before = LANGUAGES[code].complete;
     Object.assign(LANGUAGES[code], { complete: false });
