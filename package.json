@@ -21,6 +21,7 @@
     "prepare": "husky",
     "porting": "node scripts/porting.ts",
     "mutate": "node scripts/mutate.ts",
+    "untested": "node scripts/test-coverage.ts",
     "md-graph": "node scripts/md-graph.ts",
     "logic-imports": "node scripts/check-logic-imports.ts",
     "refs": "node scripts/check-refs.ts"
