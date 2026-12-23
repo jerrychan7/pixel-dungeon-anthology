@@ -7,7 +7,11 @@ export default {
   'Armor.equipCursed': { own: '自译，未经母语者审校' },
   'Armor.identify': { own: '自译，未经母语者审校' },
   'Armor.broken': { own: '自译，未经母语者审校' },
-  'Armor.incompatible': ['shattered', 'items.armor.armor.incompatible'],
+  'Armor.incompatible': {
+    from: ['shattered', 'items.armor.armor.incompatible'],
+    edits: [['даспеха', 'даспеху']],
+    reason: '对照英文核对后改词形、语法',
+  },
   'Armor.enchanted': { own: '自译，未经母语者审校' },
   'Armor.absorb': { own: '自译，未经母语者审校' },
   'Armor.encumberedWorn': { own: '自译，未经母语者审校' },

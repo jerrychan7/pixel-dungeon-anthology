@@ -11,7 +11,7 @@ export default {
       'svůj předmět ({item}) teď znáš dost dobře na to, aby šel identifikovat. Je to {result}.',
     broken: 'rozbito: {item} :{str}',
     incompatible: 'Působením různých typů magie došlo ke smazání runy!',
-    enchanted: 'Je očarovená.',
+    enchanted: 'Je očarovaná.',
     absorb: '\n\n{name}: pohltí až {absorb} bodů poškození z jednoho útoku. ',
     encumberedWorn: '\n\nProtože nemáš dost síly, máš sníženou rychlost pohybu i obranu. ',
     encumberedUnworn:

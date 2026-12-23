@@ -23,7 +23,7 @@ export default {
     tip14: 'Nemá smysl vlastnit víc Ankhů najednou, protože při vzkříšení o ně přijdeš.',
     tip15: 'NEBEZPEČÍ! Těžké stroje mohou způsobit zranění, ztrátu končetin nebo smrt!',
     tip16: 'Pixel-Mart. Bezpečnější život v kobce.',
-    tip17: 'Při vylepšení očarovené zbraně hrozí, že se očarovení zničí.',
+    tip17: 'Při vylepšení očarované zbraně hrozí, že se očarování zničí.',
     tip18:
       'Zbraně a zbroje se opotřebovávají rychleji než hůlky a prsteny, ale dají se opravit více způsoby.',
     tip19: 'Svitek vyhlazení lze získat jedině jako dar od duchů kobky.',

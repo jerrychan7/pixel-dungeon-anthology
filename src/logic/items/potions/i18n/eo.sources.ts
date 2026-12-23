@@ -63,7 +63,10 @@ export default {
   'PotionOfStrength.name': ['shattered', 'items.potions.potionofstrength.name'],
   'PotionOfStrength.desc': {
     from: ['shattered', 'items.potions.potionofstrength.desc'],
-    edits: [['daŭre', 'por ĉiam']],
+    edits: [
+      ['daŭre', 'por ĉiam'],
+      ['trafluos tra ', 'trafluos '],
+    ],
     reason: '对照英文复查后修改：daŭre 是持续不断，不是永久',
   },
   'PotionOfStrength.apply': { own: '自译，未经母语者审校' },

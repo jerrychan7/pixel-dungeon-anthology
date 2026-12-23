@@ -84,7 +84,7 @@ export default {
   },
   PotionOfStrength: {
     name: 'eliksiro de povo',
-    desc: 'Tiu ĉi potenca eliksiro trafluos tra viajn muskolojn kaj por ĉiam pliigos vian povon je unu poento.',
+    desc: 'Tiu ĉi potenca eliksiro trafluos viajn muskolojn kaj por ĉiam pliigos vian povon je unu poento.',
     apply: 'Nova povo ŝvelas tra via korpo.',
     status: '+1 povo',
   },

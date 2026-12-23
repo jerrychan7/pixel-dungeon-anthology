@@ -28,7 +28,7 @@ export default {
     },
     balancedSpeed: 'Je vyvážená tak, aby byla rychlejší. ',
     balancedAccuracy: 'Je vyvážená tak, aby byla přesnější. ',
-    enchanted: 'Je očarovená.',
+    enchanted: 'Je očarovaná.',
     encumbered:
       '\n\nProtože nemáš dost síly, máš s touto zbraní ({name}) sníženou přesnost i rychlost útoku.',
     strong: '\n\nDíky přebytečné síle máš s touto zbraní ({name}) zvýšené poškození.',

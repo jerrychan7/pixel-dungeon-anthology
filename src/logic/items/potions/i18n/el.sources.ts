@@ -75,7 +75,10 @@ export default {
   'PotionOfPurity.name': ['remixed', 'PotionOfPurity_Name'],
   'PotionOfPurity.desc': {
     from: ['remixed', 'PotionOfPurity_Info'],
-    edits: [['τρω', 'νο']],
+    edits: [
+      ['τρω', 'νο'],
+      ['ανοσία από', 'ανοσία σε'],
+    ],
     reason: '对照英文通读后改正术语、人称、冠词和格接参数、语法；未经母语者审校',
   },
   'PotionOfPurity.freshness': ['shattered', 'items.potions.potionofpurity.freshness'],

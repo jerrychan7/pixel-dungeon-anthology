@@ -24,9 +24,9 @@ export default {
   },
   ScrollOfEnchantment: {
     glows: 'tvůj předmět ({item}) září ve tmě',
-    name: 'Svitek očarovení',
-    title: 'Vyber předmět k očarovení',
-    info: 'Tento svitek dokáže zbraň nebo zbroj obdařit náhodným očarovením, které jí propůjčí zvláštní moc.',
+    name: 'Svitek očarování',
+    title: 'Vyber předmět k očarování',
+    info: 'Tento svitek dokáže zbraň nebo zbroj obdařit náhodným očarováním, které jí propůjčí zvláštní moc.',
   },
   ScrollOfIdentify: {
     name: 'Svitek identifikace',
@@ -68,7 +68,7 @@ export default {
     cleansed: 'Tvůj batoh se rozzařuje očistným světlem a zlá energie se rozplývá.',
     notCleansed: 'Tvůj batoh se rozzařuje očistným světlem, ale nic se neděje.',
     name: 'Svitek odstranění prokletí',
-    info: 'Zaklínadlo na tomto svitku okamžitě zbaví čtenářovu zbraň, zbroj, prsteny a nesené předměty všech zlých očarovení, která by bránila je sundat.',
+    info: 'Zaklínadlo na tomto svitku okamžitě zbaví čtenářovu zbraň, zbroj, prsteny a nesené předměty všech zlých očarování, která by bránila je sundat.',
   },
   ScrollOfTeleportation: {
     teleported: 'Mrknutím oka tě teleportace přenáší na jiné místo na tomto podlaží.',

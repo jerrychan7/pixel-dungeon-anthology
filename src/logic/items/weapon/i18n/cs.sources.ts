@@ -10,7 +10,7 @@ export default {
     edits: [
       [
         'Působením různých typů magie došlo ke smazání okouzlení!',
-        'Působením různých typů magie došlo ke smazání očarovení!',
+        'Působením různých typů magie došlo ke smazání očarování!',
       ],
     ],
     reason: '订正误译、语法、主角性别指代或措辞',
