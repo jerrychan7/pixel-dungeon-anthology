@@ -1,6 +1,6 @@
 import { afterEach, expect, test, vi } from 'vitest';
 import { Bundle } from './Bundle';
-import { SaveStorage, type SaveBackend } from './SaveStorage';
+import { SaveSlowError, SaveStorage, type SaveBackend } from './SaveStorage';
 
 type Changes = [string, string | null][];
 
@@ -402,7 +402,7 @@ test('写成功的通知里又写文件，flush 等它写完，不当成失败',
   expect(done).toBe(true);
 });
 
-test('很久没有写完时提示一次，不另开事务；后来写成功了再通知恢复', async () => {
+test('很久没有写完时提示，不另开事务；后来写成功了再通知恢复', async () => {
   const { backend, saves, failures } = await open();
   vi.useFakeTimers();
   saves.write('a', bundleOf(1));
@@ -410,9 +410,12 @@ test('很久没有写完时提示一次，不另开事务；后来写成功了�
   expect(failures).toEqual([]);
   await vi.advanceTimersByTimeAsync(1);
   expect(failures.map((error) => error?.message)).toEqual(['存档很久没有写完。']);
-  saves.write('b', bundleOf(2));
+  // 计时器不再发第二次；又有存档排上来时发。
   await vi.advanceTimersByTimeAsync(60_000);
   expect(failures).toHaveLength(1);
+  saves.write('b', bundleOf(2));
+  await vi.advanceTimersByTimeAsync(0);
+  expect(failures).toHaveLength(2);
   expect(backend.commits).toHaveLength(1);
 
   vi.useRealTimers();
@@ -429,4 +432,27 @@ test('按时写完以后，不再提示写得慢', async () => {
   void backend.succeed();
   await vi.advanceTimersByTimeAsync(60_000);
   expect(failures).toEqual([]);
+});
+
+test('一个事务一直没有结果时，以后每次存档都再发一次提示', async () => {
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+  const { backend, saves, failures } = await open();
+  saves.write('a', bundleOf(1));
+  await vi.advanceTimersByTimeAsync(10_000);
+  expect(failures).toHaveLength(1);
+  saves.write('a', bundleOf(2));
+  await vi.advanceTimersByTimeAsync(0);
+  expect(failures).toHaveLength(2);
+  expect(failures[1]).toBeInstanceOf(SaveSlowError);
+  expect(backend.commits).toHaveLength(1);
+  // 终于写成功以后撤掉提示，之后正常存档不再提示。
+  void backend.succeed();
+  await vi.advanceTimersByTimeAsync(0);
+  void backend.succeed();
+  await vi.advanceTimersByTimeAsync(0);
+  expect(failures.at(-1)).toBeNull();
+  const count = failures.length;
+  saves.write('a', bundleOf(3));
+  await vi.advanceTimersByTimeAsync(0);
+  expect(failures).toHaveLength(count);
 });

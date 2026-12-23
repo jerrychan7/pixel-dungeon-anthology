@@ -148,7 +148,11 @@ export class IndexedDbBackend implements SaveBackend {
     await this.inTime(reading, () => {
       late = true;
       // 只关连接的话，事务要等它自己结束；一直不结束时，后面的写事务都排在它后面。
-      current?.abort();
+      try {
+        current?.abort();
+      } catch {
+        // 事务正在提交或刚结束时 abort 会抛 InvalidStateError。后面的关连接和报错照样要做。
+      }
       this.forget(database);
       database.close();
     });

@@ -31,6 +31,7 @@ export class SaveSlowError extends Error {
 
 export class SaveStorage {
   // 写进浏览器存储失败，或者很久没有结果时发出错误，以后又写成功时发出 null。界面用它提示玩家。
+  // 很久没有结果以后，每次再写、删文件都再发一次，直到写成功或者明确失败。
   readonly failure = new Signal<Error | null>();
 
   private readonly backend: SaveBackend;
@@ -129,6 +130,11 @@ export class SaveStorage {
 
   private changed(name: string): void {
     this.unsaved.add(name);
+    // 一个事务一直没有结果时，后面的存档都排在它后面，不会再有别的通知。玩家可能已经关掉了提示，
+    // 这里再发一次。事务明确失败的情况不用管：下一次写失败时照常发。
+    if (this.lastError instanceof SaveSlowError) {
+      this.report(this.lastError);
+    }
     void this.save();
   }
 

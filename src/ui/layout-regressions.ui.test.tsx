@@ -10,6 +10,7 @@ import { GameQueries } from '@logic/GameQueries';
 import { Dungeon } from '@logic/Dungeon';
 import { WandOfMagicMissile } from '@logic/items/wands/WandOfMagicMissile';
 import type { LanguageCode } from '@shared/languages';
+import { SaveStorage } from '@platform/SaveStorage';
 import { appSettings } from './app-settings';
 import { BottomNotices } from './BottomNotices';
 import type { WindowData } from './game-session';
@@ -251,9 +252,17 @@ test('提示条和存档失败的提示不盖住按钮', async () => {
   expect(covered()).toEqual([]);
 });
 
-test('存档失败的提示能关掉，再失败一次还会出现', async () => {
+test('存档一直卡住时提示能关掉，下次存档再出现', async () => {
   setUp(PHONE, 'en');
-  const [warning, setWarning] = createSignal(true);
+  const [warning, setWarning] = createSignal(false);
+  // 这个浏览器存储的事务永远没有结果。
+  const saves = new SaveStorage({
+    loadAll: () => Promise.resolve(new Map<string, string>()),
+    commit: () => new Promise<void>(() => {}),
+  });
+  await saves.loadAll();
+  // 和 App.tsx 的接法一样。
+  saves.failure.add({ onSignal: (error) => setWarning(error !== null) });
   show(() => (
     <BottomNotices
       notice=""
@@ -266,12 +275,18 @@ test('存档失败的提示能关掉，再失败一次还会出现', async () =>
   ));
   await settle();
   const line = () => document.querySelectorAll<HTMLElement>('.save-warning')[1]!;
-  expect(line().getBoundingClientRect().height).toBeGreaterThan(0);
+  const height = () => line().getBoundingClientRect().height;
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+  saves.write('a', saves.newBundle());
+  await vi.advanceTimersByTimeAsync(10_000);
+  flush();
+  expect(height()).toBeGreaterThan(0);
   press(line().querySelector('button')!);
   flush();
-  expect(line().getBoundingClientRect().height).toBe(0);
-  // App 在每次写失败时重新设成 true。
-  setWarning(true);
+  expect(height()).toBe(0);
+  saves.write('a', saves.newBundle());
+  await vi.advanceTimersByTimeAsync(0);
+  vi.useRealTimers();
   flush();
-  expect(line().getBoundingClientRect().height).toBeGreaterThan(0);
+  expect(height()).toBeGreaterThan(0);
 });

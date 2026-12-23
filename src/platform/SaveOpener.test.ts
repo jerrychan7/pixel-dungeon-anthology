@@ -97,6 +97,9 @@ class FakeTransaction extends Events {
   }
 
   abort(): void {
+    if (this.server.abortError !== null) {
+      throw this.server.abortError;
+    }
     if (this.state === 'open') {
       this.state = 'done';
       this.aborted = true;
@@ -199,6 +202,8 @@ class FakeServer implements DatabaseFactory {
   openError: Error | null = null;
   transactionError: Error | null = null;
   commitError: Error | null = null;
+  /** 不是 null 时，作废事务抛它：浏览器在事务正在提交或刚结束时这样做 */
+  abortError: Error | null = null;
   putError: { name: string; error: Error } | null = null;
   // 打开以后马上断开，模拟一直连不上。
   closeOnOpen = false;
@@ -652,6 +657,17 @@ test('读全部文件一直没有结果时关掉连接报错，迟到的结果�
   await vi.advanceTimersByTimeAsync(100);
   expect((await second).read('a')?.getInt('value')).toBe(1);
   expect(server.rows).toEqual(new Map([['a', textOf(1)]]));
+});
+
+test('超时时作废事务抛错，仍然关掉连接并报错', async () => {
+  vi.useFakeTimers();
+  const { opener, server } = setUp({ a: textOf(1) });
+  server.readDelay = 60_000;
+  server.abortError = new DOMException('已经结束', 'InvalidStateError');
+  const first = expect(opener.open()).rejects.toBeInstanceOf(SaveOpenError);
+  await vi.advanceTimersByTimeAsync(LOAD_TIMEOUT_MS + 100);
+  await first;
+  expect(server.connections.map(({ closed }) => closed)).toEqual([true]);
 });
 
 test('读的时候连接断了，重新打开超时以后才到的连接也关掉', async () => {
