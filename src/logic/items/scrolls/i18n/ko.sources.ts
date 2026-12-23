@@ -29,7 +29,11 @@ export default {
     reason: '按术语表统一用词',
   },
   'InventoryScroll.yes': ['shattered', 'items.scrolls.inventoryscroll.yes'],
-  'InventoryScroll.no': ['shattered', 'items.scrolls.inventoryscroll.no'],
+  'InventoryScroll.no': {
+    from: ['shattered', 'items.scrolls.inventoryscroll.no'],
+    edits: [],
+    reason: '去掉原译文里多打的空格',
+  },
   'InventoryScroll.title': {
     from: ['remixed', 'InventoryScroll_Title'],
     reason: '更高次序仓库里同一句英文用在别的东西上，不套用',

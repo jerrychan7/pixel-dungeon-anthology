@@ -50,7 +50,7 @@ export default {
       'Los magos comienzan con una varita de proyectiles mágicos única. La varita puede ser "desencantada" para mejorar otra varita.',
     magePerk2: 'Los magos recargan sus varitas rápidamente.',
     magePerk3:
-      'Cuando comen cualquier cosa se restaura 1 carga de todas las varitas  del inventario.',
+      'Cuando comen cualquier cosa se restaura 1 carga de todas las varitas del inventario.',
     magePerk4: 'Los magos pueden usar las varitas como armas cuerpo a cuerpo.',
     magePerk5: 'El pergamino de identificación es reconocido desde el principio.',
     rogue: 'pícaro',

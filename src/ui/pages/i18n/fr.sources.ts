@@ -53,7 +53,10 @@ export default {
   'RankingsScene.noGames': ['shattered', 'scenes.rankingsscene.no_games'],
   'RankingsScene.total': {
     from: ['shattered', 'scenes.rankingsscene.total'],
-    edits: [['ées ', 'ées ']],
+    edits: [
+      ['ées ', 'ées '],
+      [':', ': '],
+    ],
     reason: '按评审意见订正拼写、标点、语法和误译',
   },
   'RankingsScene.noInfo': ['shattered', 'scenes.rankingsscene.no_info'],

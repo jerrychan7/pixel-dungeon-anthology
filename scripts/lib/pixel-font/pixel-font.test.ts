@@ -124,6 +124,7 @@ test('一个像素的字外面围一圈描边', () => {
 });
 
 test('要放的字：原样和大写，零宽字符不算', () => {
+  expect([...charsOf(['ΐ'])]).toEqual(['ΐ', 'Ι', 'Ϊ']);
   expect([...charsOf(['ab​', '治'])]).toEqual(['a', 'A', 'b', 'B', '治']);
   const ru = baseChars(present(pixelLanguage('ru'), 'ru'));
   expect(ru.ifPresent).toContain('Ж');

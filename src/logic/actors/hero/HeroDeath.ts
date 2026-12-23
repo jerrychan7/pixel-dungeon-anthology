@@ -18,6 +18,7 @@ import { Rankings } from '@logic/Rankings';
 import { onReset } from '@logic/reset';
 import { Statistics } from '@logic/Statistics';
 import { at, present } from '@shared/at';
+import { capitalizeShown } from '@shared/i18n';
 
 // 原版的 Hero.Doom：死因自己负责记下死亡原因的，实现这个接口。
 export interface Doom {
@@ -40,7 +41,7 @@ export function askToResurrect(ankh: Ankh, cause: object | null): void {
     {
       kind: 'dialog',
       icon: { item: { image: ankh.image(), glowing: null } },
-      title: ankh.name(),
+      title: capitalizeShown(ankh.name()),
       text: t('WndResurrect.message'),
       options: [
         { label: t('WndResurrect.yes'), enabled: true },

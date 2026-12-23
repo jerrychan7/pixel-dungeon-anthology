@@ -61,7 +61,10 @@ export function charsOf(texts: Iterable<string>): Set<string> {
   const chars = new Set<string>();
   for (const text of texts) {
     for (const char of Array.from(text)) {
-      for (const each of [char, ...Array.from(char.toUpperCase())]) {
+      // ΐ 一类没有现成大写字母的字，不分语言地转大写会拆出单独的附加符号，源字体没有；
+      // 希腊语界面转大写得到的是 Ϊ。所以拆出来的附加符号不要，另外按希腊语再转一次。
+      const upper = Array.from(char.toUpperCase()).filter((each) => !/\p{M}/u.test(each));
+      for (const each of [char, ...upper, ...Array.from(char.toLocaleUpperCase('el'))]) {
         if (!IGNORED.test(each)) chars.add(each);
       }
     }

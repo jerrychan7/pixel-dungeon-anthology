@@ -15,7 +15,7 @@ export default {
   InventoryScroll: {
     warning: '정말 이 주문서의 사용을 취소 하시겠습니까? 그래도 주문서는 소모될 것입니다.',
     yes: '네, 그렇게 하겠습니다.',
-    no: '아니오.  생각을 바꾸었습니다.',
+    no: '아니오. 생각을 바꾸었습니다.',
     title: '아이템을 선택하세요.',
   },
   ScrollOfChallenge: {

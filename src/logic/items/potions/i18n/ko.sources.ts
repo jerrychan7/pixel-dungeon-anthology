@@ -8,7 +8,11 @@ export default {
   'Potion.harmfulTitle': ['shattered', 'items.potions.potion.harmful'],
   'Potion.beneficialTitle': ['shattered', 'items.potions.potion.beneficial'],
   'Potion.yes': ['shattered', 'items.potions.potion.yes'],
-  'Potion.no': ['shattered', 'items.potions.potion.no'],
+  'Potion.no': {
+    from: ['shattered', 'items.potions.potion.no'],
+    edits: [],
+    reason: '去掉原译文里多打的空格',
+  },
   'Potion.sureDrink': ['shattered', 'items.potions.potion.sure_drink'],
   'Potion.sureThrow': ['shattered', 'items.potions.potion.sure_throw'],
   'Potion.shatter': {

@@ -1,7 +1,8 @@
 // 对应 [TomeOfMastery.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/TomeOfMastery.java#TomeOfMastery,TXT_BLINDED,TIME_TO_READ,AC_READ,actions,execute,doPickUp,isUpgradable,isIdentified,info,read,choose)。
 // 对应 [WndChooseWay.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndChooseWay.java#createCommonStuff)。
 
-import { indefinite, capitalizeShown } from '@shared/i18n';
+import { indefinite, capitalizeShown, language } from '@shared/i18n';
+import { LANGUAGES } from '@shared/languages';
 import type { Hero } from '@logic/actors/hero/Hero';
 import { Assets } from '@content/Assets';
 import { ItemSpriteSheet } from '@content/ItemSpriteSheet';
@@ -33,6 +34,11 @@ const WAYS: Readonly<Record<HeroClass, readonly [Way, Way]>> = {
 
 const NAME = () => t('TomeOfMastery.name');
 const REMASTERY_NAME = () => t('TomeOfMastery.remasteryName');
+
+function showsEnglish(): boolean {
+  const code = language();
+  return code === 'test' || code === 'en' || !LANGUAGES[code].complete;
+}
 
 export class TomeOfMastery extends Item {
   static readonly TIME_TO_READ = 10;
@@ -123,7 +129,7 @@ export class TomeOfMastery extends Item {
       {
         kind: 'dialog',
         icon: { item: { image: this.image(), glowing: null } },
-        title: this.name(),
+        title: capitalizeShown(this.name()),
         text,
         options: [...labels, cancel].map((label) => ({ label, enabled: true })),
         closable: true,
@@ -156,7 +162,13 @@ export class TomeOfMastery extends Item {
 
     hero.sprite.spellIcon('mastery');
     hero.sprite.burst('mastery', 12);
-    GLog.w(t('TomeOfMastery.chosen', { way: capitalizeShown(HeroSubClass.title(way)) }));
+    // 原版在英文句子里把子职业名写成大写开头。别的语言按词条里的写法填进句中，再给整句转首字母
+    // 大写；没译完的语言显示的是英文句子。
+    const title = HeroSubClass.title(way);
+    const chosen = t('TomeOfMastery.chosen', {
+      way: showsEnglish() ? capitalizeShown(title) : title,
+    });
+    GLog.w(capitalizeShown(chosen));
 
     if (way === HeroSubClass.BERSERKER && hero.HP <= hero.HT * Fury.LEVEL) {
       Buff.affect(hero, Fury);

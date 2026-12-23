@@ -1,0 +1,88 @@
+// 每条捷克语出自哪个仓库的哪一条，测试按它逐条核对。新写的。
+
+import type { TranslationSources } from '@shared/i18n';
+import type { en } from './en';
+
+export default {
+  'AboutScene.title': ['shattered', 'scenes.titlescene.about'],
+  'AboutScene.text': { own: '自译，未经母语者审校' },
+  'AboutScene.edition': { own: '自译，未经母语者审校' },
+  'AboutScene.translations': { own: '自译，未经母语者审校' },
+  'AmuletScene.amulet': ['shattered', 'items.amulet.name'],
+  'AmuletScene.text': { own: '自译，未经母语者审校' },
+  'AmuletScene.exit': ['shattered', 'scenes.amuletscene.exit'],
+  'AmuletScene.stay': ['shattered', 'scenes.amuletscene.stay'],
+  'BadgesScene.title': ['shattered', 'windows.wndjournal$badgestab.title_main_menu'],
+  'BadgesScene.locked': { own: '自译，未经母语者审校' },
+  'ExitButton.back': ['shattered', 'windows.wndkeybindings.back'],
+  'InterlevelScene.descending': {
+    from: ['shattered', 'scenes.interlevelscene$mode.descend'],
+    edits: [['Sestupování', 'Sestupování...']],
+    reason: '订正误译、语法、主角性别指代或措辞',
+  },
+  'InterlevelScene.ascending': {
+    from: ['shattered', 'scenes.interlevelscene$mode.ascend'],
+    edits: [['Stoupání', 'Stoupání...']],
+    reason: '订正误译、语法、主角性别指代或措辞',
+  },
+  'InterlevelScene.loading': {
+    from: ['shattered', 'scenes.interlevelscene$mode.continue'],
+    edits: [['Načítání', 'Načítání...']],
+    reason: '订正误译、语法、主角性别指代或措辞',
+  },
+  'InterlevelScene.resurrecting': {
+    from: ['shattered', 'scenes.interlevelscene$mode.resurrect'],
+    edits: [['Oživování', 'Oživování...']],
+    reason: '订正误译、语法、主角性别指代或措辞',
+  },
+  'InterlevelScene.returning': {
+    from: ['shattered', 'scenes.interlevelscene$mode.return'],
+    edits: [['Návrat', 'Návrat...']],
+    reason: '订正误译、语法、主角性别指代或措辞',
+  },
+  'InterlevelScene.falling': {
+    from: ['shattered', 'scenes.interlevelscene$mode.fall'],
+    edits: [['Pád!', 'Pád...']],
+    reason: '订正误译、语法、主角性别指代或措辞',
+  },
+  'InterlevelScene.fileNotFound': { own: '自译，未经母语者审校' },
+  'InterlevelScene.error': { own: '自译，未经母语者审校' },
+  'RankingsScene.title': { own: '自译，未经母语者审校' },
+  'RankingsScene.noGames': ['shattered', 'scenes.rankingsscene.no_games'],
+  'RankingsScene.total': {
+    from: ['shattered', 'scenes.rankingsscene.total'],
+    edits: [],
+    reason: '首尾空白照英文',
+  },
+  'RankingsScene.noInfo': {
+    from: ['shattered', 'scenes.rankingsscene.no_info'],
+    edits: [['Žádné informace', 'Žádné další informace']],
+    reason: '订正误译、语法、主角性别指代或措辞',
+  },
+  'RankingsScene.unreadable': { own: '自译，未经母语者审校' },
+  'StartScene.selectHero': { own: '自译，未经母语者审校' },
+  'StartScene.challenges': ['shattered', 'scenes.heroselectscene.randomize_chals_title'],
+  'StartScene.unlock': { own: '自译，未经母语者审校' },
+  'StartScene.load': { own: '自译，未经母语者审校' },
+  'StartScene.newGame': ['shattered', 'scenes.startscene.new'],
+  'StartScene.erase': { own: '自译，未经母语者审校' },
+  'StartScene.depthLevel': { own: '自译，未经母语者审校' },
+  'StartScene.really': { own: '自译，未经母语者审校' },
+  'StartScene.warning': { own: '自译，未经母语者审校' },
+  'StartScene.yes': { own: '自译，未经母语者审校' },
+  'StartScene.no': { own: '自译，未经母语者审校' },
+  'StartScene.winTheGame': { own: '自译，未经母语者审校' },
+  'StartScene.damagedSave': { own: '自译，未经母语者审校' },
+  'SurfaceScene.pet': { own: '自译，未经母语者审校' },
+  'SurfaceScene.gameOver': ['shattered', 'scenes.surfacescene.exit'],
+  'TitleScene.name': { own: '自译，未经母语者审校' },
+  'TitleScene.play': ['shattered', 'scenes.titlescene.play'],
+  'TitleScene.rankings': {
+    from: ['shattered', 'scenes.titlescene.rankings'],
+    edits: [['Výsledky', 'Žebříček']],
+    reason: '订正误译、语法、主角性别指代或措辞',
+  },
+  'TitleScene.badges': ['shattered', 'windows.wndjournal$badgestab.title'],
+  'TitleScene.about': ['shattered', 'scenes.titlescene.about'],
+  'TitleScene.settings': ['shattered', 'scenes.titlescene.settings'],
+} satisfies TranslationSources<typeof en>;

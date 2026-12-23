@@ -27,12 +27,16 @@ export function sentence(text: string): string {
     /\p{Script=Han}|\p{Script=Hiragana}|\p{Script=Katakana}/u.test(text)
       ? '。'
       : '.';
-  return capitalizeShown(text) + (/[.,;?! 。，！？；…”」』]$/.test(text) ? '' : stop);
+  return capitalizeShown(text) + (/[.,;?! 。，！？；…”“»」』]$/.test(text) ? '' : stop);
 }
+
+// ” 和 … 别的语言也用来收尾，只有跟在中文、日文的字和标点后面时才不加空格。
+const NO_SPACE_AFTER =
+  /(?:[。！？」』]|……|[\p{scx=Han}\p{scx=Hiragana}\p{scx=Katakana}]…|(?:[。！？…]|\p{Script=Han})”)$/u;
 
 /** 中文句子之间不加空格。 */
 function join(before: string, after: string): string {
-  return `${before}${/[。！？…”」』]$/.test(before) ? '' : ' '}${after}`.trimStart();
+  return `${before}${NO_SPACE_AFTER.test(before) ? '' : ' '}${after}`.trimStart();
 }
 
 /** linesOf 返回这段文字在现在的宽度下占几行。 */

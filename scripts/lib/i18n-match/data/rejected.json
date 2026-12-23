@@ -802,5 +802,2063 @@
     "key": "actors.buffs.cripple.name",
     "lang": "fr",
     "reason": "Crippled 和 Slowed 译成同一个词，说成了另一种状态"
+  },
+  {
+    "repo": "shattered",
+    "key": "challenges.no_scrolls",
+    "lang": "be",
+    "reason": "«Неадукаванасць» — не «Forbidden runes»"
+  },
+  {
+    "repo": "shattered",
+    "key": "items.armor.leatherarmor.desc",
+    "lang": "be",
+    "reason": "«тканвая»; «monster hide» названа жывёлай"
+  },
+  {
+    "repo": "shattered",
+    "key": "items.armor.scalearmor.name",
+    "lang": "be",
+    "reason": "scale armor названы пласціністай браней"
+  },
+  {
+    "repo": "shattered",
+    "key": "items.armor.scalearmor.desc",
+    "lang": "be",
+    "reason": "«scales» названы жалезнымі палоскамі"
+  },
+  {
+    "repo": "shattered",
+    "key": "items.food.chargrilledmeat.desc",
+    "lang": "be",
+    "reason": "«looks like» перакладзена як «пахне»"
+  },
+  {
+    "repo": "shattered",
+    "key": "items.item.prompt",
+    "lang": "be",
+    "reason": "«Выберыце месца» без дзеяння"
+  },
+  {
+    "repo": "shattered",
+    "key": "items.artifacts.lloydsbeacon.return",
+    "lang": "be",
+    "reason": "«убыў сталяваны»"
+  },
+  {
+    "repo": "shattered",
+    "key": "items.potions.potion.sure_drink",
+    "lang": "be",
+    "reason": "«у каго-небудзь іншага» замест ворагаў"
+  },
+  {
+    "repo": "shattered",
+    "key": "items.weapon.missiles.darts.dart.name",
+    "lang": "be",
+    "reason": "«дзід» — не «dart»"
+  },
+  {
+    "repo": "shattered",
+    "key": "levels.level.inactive_trap_name",
+    "lang": "be",
+    "reason": "«triggered» перакладзена як «зламаная»"
+  },
+  {
+    "repo": "shattered",
+    "key": "levels.level.exit_desc",
+    "lang": "be",
+    "reason": "сказана «вышэй» пра сходы ўніз"
+  },
+  {
+    "repo": "shattered",
+    "key": "levels.level.locked_door_desc",
+    "lang": "be",
+    "reason": "locked перакладзена як «зачынены»"
+  },
+  {
+    "repo": "shattered",
+    "key": "levels.caveslevel.entrance_desc",
+    "lang": "be",
+    "reason": "«ўсходы» — не лесвіца"
+  },
+  {
+    "repo": "shattered",
+    "key": "levels.caveslevel.exit_desc",
+    "lang": "be",
+    "reason": "«ўсходы» — не лесвіца"
+  },
+  {
+    "repo": "shattered",
+    "key": "levels.citylevel.entrance_desc",
+    "lang": "be",
+    "reason": "«ўсходы» — не пандус"
+  },
+  {
+    "repo": "shattered",
+    "key": "levels.citylevel.exit_desc",
+    "lang": "be",
+    "reason": "«ўсходы» — не пандус"
+  },
+  {
+    "repo": "shattered",
+    "key": "levels.hallslevel.bookshelf_desc",
+    "lang": "be",
+    "reason": "згублена «smoulder»"
+  },
+  {
+    "repo": "shattered",
+    "key": "items.heap.locked_chest",
+    "lang": "be",
+    "reason": "“locked chest”（上锁的箱子）译成了“关着的箱子”"
+  },
+  {
+    "repo": "shattered",
+    "key": "journal.catalog.potions.title",
+    "lang": "be",
+    "reason": "«зёлкі» — лекавыя травы"
+  },
+  {
+    "repo": "shattered",
+    "key": "challenges.swarm_intelligence",
+    "lang": "cs",
+    "reason": "和英文不是一个意思（聪明的猎人）"
+  },
+  {
+    "repo": "shattered",
+    "key": "challenges.no_scrolls",
+    "lang": "cs",
+    "reason": "英文是“禁忌的符文”，原译作“被遗忘的符文”"
+  },
+  {
+    "repo": "shattered",
+    "key": "actors.mobs.gnoll.desc",
+    "lang": "cs",
+    "reason": "hyena-like humanoids 说反了，原译作“像人的鬣狗”"
+  },
+  {
+    "repo": "shattered",
+    "key": "actors.mobs.tengu.defeated",
+    "lang": "cs",
+    "reason": "“终于自由了”被译成“到底还是自由的”，不通"
+  },
+  {
+    "repo": "shattered",
+    "key": "items.armor.leatherarmor.desc",
+    "lang": "cs",
+    "reason": "原译多加了“大概”"
+  },
+  {
+    "repo": "shattered",
+    "key": "actors.hero.abilities.warrior.heroicleap.prompt",
+    "lang": "cs",
+    "reason": "英文是“选择跳跃方向”，原译作“选择跳跃地点”"
+  },
+  {
+    "repo": "shattered",
+    "key": "items.quest.darkgold.name",
+    "lang": "cs",
+    "reason": "英文是矿石，原译作“黑金”"
+  },
+  {
+    "repo": "shattered",
+    "key": "levels.caveslevel.high_grass_desc",
+    "lang": "cs",
+    "reason": "英文是复数，原译作单数“一个大蘑菇”"
+  },
+  {
+    "repo": "shattered",
+    "key": "levels.citylevel.entrance_desc",
+    "lang": "cs",
+    "reason": "ramp（坡道）原译作“楼梯”"
+  },
+  {
+    "repo": "shattered",
+    "key": "levels.citylevel.exit_desc",
+    "lang": "cs",
+    "reason": "ramp（坡道）原译作“楼梯”"
+  },
+  {
+    "repo": "shattered",
+    "key": "windows.wndclass.mastery",
+    "lang": "cs",
+    "reason": "英文是“精通”，原译作“子职业”"
+  },
+  {
+    "repo": "remixed",
+    "key": "WndStory_Prision",
+    "lang": "el",
+    "reason": "把“当时看来是个聪明的主意”说成确实聪明"
+  },
+  {
+    "repo": "remixed",
+    "key": "IntroScene_Txt",
+    "lang": "el",
+    "reason": "多出“从上面的城市”，漏了各种各样的英雄"
+  },
+  {
+    "repo": "shattered",
+    "key": "actors.mobs.spinner.name",
+    "lang": "el",
+    "reason": "spinner 译成了纺织工人"
+  },
+  {
+    "repo": "remixed",
+    "key": "Blacksmith_Gold1",
+    "lang": "el",
+    "reason": "“贪心”译成了对犹太人的蔑称"
+  },
+  {
+    "repo": "remixed",
+    "key": "Blacksmith_Blood1",
+    "lang": "el",
+    "reason": "“贪心”译成了对犹太人的蔑称"
+  },
+  {
+    "repo": "remixed",
+    "key": "Blacksmith_Verify3",
+    "lang": "el",
+    "reason": "“先去鉴定”译成“鉴定一次”"
+  },
+  {
+    "repo": "remixed",
+    "key": "ScrollOfMirrorImage_Info",
+    "lang": "el",
+    "reason": "凭空说是两个分身"
+  },
+  {
+    "repo": "remixed",
+    "key": "ScrollOfPsionicBlast_Info",
+    "lang": "el",
+    "reason": "“对生物造成大量伤害”译成“摧毁心智”"
+  },
+  {
+    "repo": "remixed",
+    "key": "WandOfAvalanche_Info",
+    "lang": "el",
+    "reason": "stunning 说成不能移动"
+  },
+  {
+    "repo": "shattered",
+    "key": "actors.buffs.burning.burnsup",
+    "lang": "eo",
+    "reason": "只是着火，原文是烧毁"
+  },
+  {
+    "repo": "shattered",
+    "key": "actors.buffs.vertigo.name",
+    "lang": "eo",
+    "reason": "「ebria」是喝醉，不是 vertigo"
+  },
+  {
+    "repo": "shattered",
+    "key": "actors.mobs.gnoll.desc",
+    "lang": "eo",
+    "reason": "hazarde 是碰巧"
+  },
+  {
+    "repo": "shattered",
+    "key": "actors.mobs.tengu.defeated",
+    "lang": "eo",
+    "reason": "「almenaŭ」是「至少」，不是 at last"
+  },
+  {
+    "repo": "shattered",
+    "key": "actors.mobs.tengu.notice_gotcha",
+    "lang": "eo",
+    "reason": "「Kompreneble」是「当然」，不是 Gotcha"
+  },
+  {
+    "repo": "shattered",
+    "key": "actors.mobs.wraith.desc",
+    "lang": "eo",
+    "reason": "ethereal 译成了外星的"
+  },
+  {
+    "repo": "shattered",
+    "key": "actors.mobs.npcs.blacksmith.get_lost",
+    "lang": "eo",
+    "reason": "busy 译成了“在干活”"
+  },
+  {
+    "repo": "shattered",
+    "key": "badges.endorsed",
+    "lang": "eo",
+    "reason": "endorsed 是再次确认"
+  },
+  {
+    "repo": "shattered",
+    "key": "items.armor.platearmor.desc",
+    "lang": "eo",
+    "reason": "整句没有谓语"
+  },
+  {
+    "repo": "shattered",
+    "key": "items.food.mysterymeat.legs",
+    "lang": "eo",
+    "reason": "legs 译成了脚（piedoj）"
+  },
+  {
+    "repo": "shattered",
+    "key": "items.food.mysterymeat.not_well",
+    "lang": "eo",
+    "reason": "sentiĝi 是被感觉到"
+  },
+  {
+    "repo": "shattered",
+    "key": "items.food.mysterymeat.stuffed",
+    "lang": "eo",
+    "reason": "「sentiĝas pufe」不是 stuffed"
+  },
+  {
+    "repo": "shattered",
+    "key": "items.food.pasty.name",
+    "lang": "eo",
+    "reason": "pasty 译成了面团类食品（pastaĵo）"
+  },
+  {
+    "repo": "shattered",
+    "key": "items.potions.potionofparalyticgas.desc",
+    "lang": "eo",
+    "reason": "「neebliganta movi」不通，时间关系也反了"
+  },
+  {
+    "repo": "shattered",
+    "key": "items.potions.potionofstrength.desc",
+    "lang": "eo",
+    "reason": "daŭre 是持续不断，不是永久"
+  },
+  {
+    "repo": "shattered",
+    "key": "items.potions.potionoftoxicgas.desc",
+    "lang": "eo",
+    "reason": "disverŝi 是泼洒，kunprema 不是加压的"
+  },
+  {
+    "repo": "shattered",
+    "key": "items.scrolls.scrollofmagicmapping.desc",
+    "lang": "eo",
+    "reason": "clarity 译成了「解释」（klarigo）"
+  },
+  {
+    "repo": "shattered",
+    "key": "items.weapon.enchantments.chilling.name",
+    "lang": "eo",
+    "reason": "chilling 译成了「使平静」（trankviliga）"
+  },
+  {
+    "repo": "shattered",
+    "key": "levels.level.barricade_desc",
+    "lang": "eo",
+    "reason": "dried 译成了腐烂（putris）"
+  },
+  {
+    "repo": "shattered",
+    "key": "levels.caveslevel.entrance_desc",
+    "lang": "eo",
+    "reason": "「direktas la supran keletaĝon」意思是指挥上一层"
+  },
+  {
+    "repo": "shattered",
+    "key": "levels.caveslevel.exit_desc",
+    "lang": "eo",
+    "reason": "「direktas la malsupran keletaĝon」意思是指挥下一层"
+  },
+  {
+    "repo": "shattered",
+    "key": "levels.citylevel.entrance_desc",
+    "lang": "eo",
+    "reason": "ramp 译成楼梯，且不成句"
+  },
+  {
+    "repo": "shattered",
+    "key": "levels.citylevel.exit_desc",
+    "lang": "eo",
+    "reason": "ramp 译成楼梯，且不成句"
+  },
+  {
+    "repo": "shattered",
+    "key": "items.honeypot.ac_shatter",
+    "lang": "eo",
+    "reason": "shatter 译成了摇晃（agiti）"
+  },
+  {
+    "repo": "shattered",
+    "key": "actors.hero.abilities.huntress.spectralblades.name",
+    "lang": "eo",
+    "reason": "spectral blades 译成了「旋转的刃」"
+  },
+  {
+    "repo": "shattered",
+    "key": "scenes.amuletscene.exit",
+    "lang": "eo",
+    "reason": "「Esti tago!」不通"
+  },
+  {
+    "repo": "shattered",
+    "key": "items.kindofweapon.empty",
+    "lang": "eo",
+    "reason": "empty 译成了「次要」（malĉefa）"
+  },
+  {
+    "repo": "shattered",
+    "key": "windows.wndclass.mastery",
+    "lang": "eo",
+    "reason": "mastery 译成了职业（profesio）"
+  },
+  {
+    "repo": "remixed",
+    "key": "Badges_NoMonsterSlain",
+    "lang": "hu",
+    "reason": "这里的 level 是楼层，写成了 szint（等级）"
+  },
+  {
+    "repo": "remixed",
+    "key": "WndStory_Prision",
+    "lang": "hu",
+    "reason": "漏了监狱被废弃，多了原文没有的内容，并有错字"
+  },
+  {
+    "repo": "remixed",
+    "key": "Golem_Desc",
+    "lang": "hu",
+    "reason": "多处错字（ujdonsült、mehanikus），句子不通"
+  },
+  {
+    "repo": "remixed",
+    "key": "Piranha_Desc",
+    "lang": "hu",
+    "reason": "漏译了 bred（专门培育）"
+  },
+  {
+    "repo": "remixed",
+    "key": "Rat_Desc",
+    "lang": "hu",
+    "reason": "“Egyedül”读成单独一只时危险，意思矛盾"
+  },
+  {
+    "repo": "remixed",
+    "key": "Shielded_Name",
+    "lang": "hu",
+    "reason": "shielded（持盾）译成了 páncélos（穿甲）"
+  },
+  {
+    "repo": "shattered",
+    "key": "actors.mobs.succubus.name",
+    "lang": "hu",
+    "reason": "name 用了“放荡”这个形容词，不是怪物名"
+  },
+  {
+    "repo": "remixed",
+    "key": "Imp_Monks2",
+    "lang": "hu",
+    "reason": "任务物品 token 写成徽章 jelvény，和物品名对不上"
+  },
+  {
+    "repo": "remixed",
+    "key": "MeleeWeapon_Info6b",
+    "lang": "hu",
+    "reason": "意思反：增加的是伤害，译成准确度和速度"
+  },
+  {
+    "repo": "shattered",
+    "key": "items.weapon.melee.glaive.name",
+    "lang": "hu",
+    "reason": "glaive 是长柄刀，szurony 是刺刀"
+  },
+  {
+    "repo": "remixed",
+    "key": "MissileWeapon_Info3",
+    "lang": "hu",
+    "reason": "意思反：增加的是伤害，译成准确度和速度"
+  },
+  {
+    "repo": "remixed",
+    "key": "Dungeon_Tips_11",
+    "lang": "hu",
+    "reason": "退到门后（behind a door）译成退到窄处"
+  },
+  {
+    "repo": "remixed",
+    "key": "Bag_ACOpen",
+    "lang": "hu",
+    "reason": "意思错：按钮是动作 OPEN，译成了“开着”"
+  },
+  {
+    "repo": "remixed",
+    "key": "Wand_Wood_Types_0",
+    "lang": "hu",
+    "reason": "holly 是冬青木，译成了“神圣的”（Szent）"
+  },
+  {
+    "repo": "remixed",
+    "key": "MissileWeapon_Missiles",
+    "lang": "hu",
+    "reason": "Missile weapon 译成“火箭武器”"
+  },
+  {
+    "repo": "shattered",
+    "key": "items.arcaneresin.ac_apply",
+    "lang": "hu",
+    "reason": "APPLY 译成“涂覆”（BEVON）"
+  },
+  {
+    "repo": "remixed",
+    "key": "WndSettings_Immersive",
+    "lang": "hu",
+    "reason": "Immersive mode 译成“有氛围的模式”"
+  },
+  {
+    "repo": "remixed",
+    "key": "WndSettings_SecondQuickslot",
+    "lang": "hu",
+    "reason": "Second quickslot 译成“第二个快开口”"
+  },
+  {
+    "repo": "remixed",
+    "key": "Badges_AllScrolls",
+    "lang": "it",
+    "reason": "pergamene rese con «incantesimi»"
+  },
+  {
+    "repo": "remixed",
+    "key": "Badges_RingHaggler",
+    "lang": "it",
+    "reason": "原译没有翻译 Haggler"
+  },
+  {
+    "repo": "remixed",
+    "key": "Badges_RingThorns",
+    "lang": "it",
+    "reason": "原译没有翻译 Thorns"
+  },
+  {
+    "repo": "remixed",
+    "key": "Badges_ItemLvl1",
+    "lang": "it",
+    "reason": "原译没有翻译 Item"
+  },
+  {
+    "repo": "remixed",
+    "key": "Badges_ItemLvl2",
+    "lang": "it",
+    "reason": "原译没有翻译 Item"
+  },
+  {
+    "repo": "remixed",
+    "key": "Badges_ItemLvl3",
+    "lang": "it",
+    "reason": "原译没有翻译 Item"
+  },
+  {
+    "repo": "remixed",
+    "key": "Badges_ItemLvl4",
+    "lang": "it",
+    "reason": "原译没有翻译 Item"
+  },
+  {
+    "repo": "remixed",
+    "key": "Badges_GrimWepon",
+    "lang": "it",
+    "reason": "原译没有翻译 Grim"
+  },
+  {
+    "repo": "remixed",
+    "key": "ResultDescriptions_Burning",
+    "lang": "it",
+    "reason": "non dice che è morto bruciato"
+  },
+  {
+    "repo": "remixed",
+    "key": "ResultDescriptions_Fall",
+    "lang": "it",
+    "reason": "«Ucciso tagliato», senza senso"
+  },
+  {
+    "repo": "remixed",
+    "key": "HeroClass_MagPerks_0",
+    "lang": "it",
+    "reason": "原译漏了升级另一根法杖，且把独特写成只有一根"
+  },
+  {
+    "repo": "remixed",
+    "key": "HeroClass_RogPerks_5",
+    "lang": "it",
+    "reason": "原译卷轴名称错误"
+  },
+  {
+    "repo": "remixed",
+    "key": "HeroSubClass_DescWard",
+    "lang": "it",
+    "reason": "sgrammaticato, «buff» non tradotto"
+  },
+  {
+    "repo": "remixed",
+    "key": "DM300_Info2",
+    "lang": "it",
+    "reason": "«shutting down» reso con «Chiudi»"
+  },
+  {
+    "repo": "remixed",
+    "key": "Golem_Desc",
+    "lang": "it",
+    "reason": "outbreak reso con «esplosione»"
+  },
+  {
+    "repo": "remixed",
+    "key": "Rat_Desc",
+    "lang": "it",
+    "reason": "原译多出了关于白化老鼠的内容"
+  },
+  {
+    "repo": "remixed",
+    "key": "Eye_Kill",
+    "lang": "it",
+    "reason": "genitivo inglese «{name}'s»"
+  },
+  {
+    "repo": "remixed",
+    "key": "Gnoll_Desc",
+    "lang": "it",
+    "reason": "testo corrotto («GOI sciamani»)"
+  },
+  {
+    "repo": "remixed",
+    "key": "Spinner_Desc",
+    "lang": "it",
+    "reason": "furry reso con «furiosi»"
+  },
+  {
+    "repo": "remixed",
+    "key": "Thief_Carries",
+    "lang": "it",
+    "reason": "«stolen» reso come imperativo"
+  },
+  {
+    "repo": "remixed",
+    "key": "Warlock_Killed",
+    "lang": "it",
+    "reason": "genitivo inglese «{name}'s»"
+  },
+  {
+    "repo": "remixed",
+    "key": "Yog_Desc",
+    "lang": "it",
+    "reason": "原译最后一句否定关系反了"
+  },
+  {
+    "repo": "remixed",
+    "key": "Blacksmith_Gold1",
+    "lang": "it",
+    "reason": "«dark gold ore» e «15 pieces» non tradotti"
+  },
+  {
+    "repo": "remixed",
+    "key": "Blacksmith_Blood1",
+    "lang": "it",
+    "reason": "原译语法错误，下划线标记损坏"
+  },
+  {
+    "repo": "remixed",
+    "key": "WndSadGhost_Rat",
+    "lang": "it",
+    "reason": "refusi, «item» non tradotto"
+  },
+  {
+    "repo": "remixed",
+    "key": "MirrorImage_Desc",
+    "lang": "it",
+    "reason": "twitches reso con «si deforma»"
+  },
+  {
+    "repo": "remixed",
+    "key": "WandMaker_Berry1",
+    "lang": "it",
+    "reason": "«Rotberry seed» non tradotto, sgrammaticato"
+  },
+  {
+    "repo": "remixed",
+    "key": "WandMaker_Dust1",
+    "lang": "it",
+    "reason": "«corpse dust» non tradotto, sgrammaticato"
+  },
+  {
+    "repo": "shattered",
+    "key": "items.potions.potionofliquidflame.desc",
+    "lang": "it",
+    "reason": "原译把化合物译成了部件"
+  },
+  {
+    "repo": "remixed",
+    "key": "Ring_Info4",
+    "lang": "it",
+    "reason": "原译句首被截断，语法错误"
+  },
+  {
+    "repo": "remixed",
+    "key": "RingOfDetection_Info",
+    "lang": "it",
+    "reason": "原译意思完全错了"
+  },
+  {
+    "repo": "remixed",
+    "key": "RingOfHaggler_Name",
+    "lang": "it",
+    "reason": "原译没有翻译 Haggler"
+  },
+  {
+    "repo": "remixed",
+    "key": "RingOfHaggler_Info",
+    "lang": "it",
+    "reason": "原译漏了盗贼公会"
+  },
+  {
+    "repo": "remixed",
+    "key": "RingOfMending_Name",
+    "lang": "it",
+    "reason": "原译没有翻译 Mending"
+  },
+  {
+    "repo": "remixed",
+    "key": "ScrollOfChallenge_Info",
+    "lang": "it",
+    "reason": "challenging reso con «impegnativo»"
+  },
+  {
+    "repo": "remixed",
+    "key": "ScrollOfPsionicBlast_Info",
+    "lang": "it",
+    "reason": "原译语法错误，读不懂"
+  },
+  {
+    "repo": "remixed",
+    "key": "ScrollOfRecharging_Info2",
+    "lang": "it",
+    "reason": "原译读不懂"
+  },
+  {
+    "repo": "remixed",
+    "key": "WandOfAvalanche_Info",
+    "lang": "it",
+    "reason": "stunning reso con «bloccando»"
+  },
+  {
+    "repo": "remixed",
+    "key": "WandOfSlowness_Info",
+    "lang": "it",
+    "reason": "原译多出了一个否定"
+  },
+  {
+    "repo": "remixed",
+    "key": "WandOfTeleportation_Info",
+    "lang": "it",
+    "reason": "blast reso con «tuffo»"
+  },
+  {
+    "repo": "remixed",
+    "key": "BattleAxe_Info",
+    "lang": "it",
+    "reason": "head reso con «elmo», incomprensibile"
+  },
+  {
+    "repo": "remixed",
+    "key": "Dagger_Info",
+    "lang": "it",
+    "reason": "well worn reso con «ben messo»"
+  },
+  {
+    "repo": "remixed",
+    "key": "Longsword_Info",
+    "lang": "it",
+    "reason": "原译被截成一个词"
+  },
+  {
+    "repo": "remixed",
+    "key": "CurareDart_Name",
+    "lang": "it",
+    "reason": "curare reso con «curatore»"
+  },
+  {
+    "repo": "remixed",
+    "key": "MissileWeapon_Missiles",
+    "lang": "it",
+    "reason": "«arma missile»"
+  },
+  {
+    "repo": "remixed",
+    "key": "Level_HiddenPlate",
+    "lang": "it",
+    "reason": "manca «scatta»"
+  },
+  {
+    "repo": "remixed",
+    "key": "MageArmor_ACSpecial",
+    "lang": "it",
+    "reason": "molten reso con «bruciata»"
+  },
+  {
+    "repo": "remixed",
+    "key": "StartScene_WinGame",
+    "lang": "it",
+    "reason": "«qualsiasi altra classe»"
+  },
+  {
+    "repo": "remixed",
+    "key": "Badges_PotionsCooked3",
+    "lang": "nl",
+    "reason": "原译把酿造写成了炖煮"
+  },
+  {
+    "repo": "remixed",
+    "key": "Badges_GrimWepon",
+    "lang": "nl",
+    "reason": "原译没有翻译 Grim"
+  },
+  {
+    "repo": "shattered",
+    "key": "challenges.no_armor",
+    "lang": "nl",
+    "reason": "原译把 faith 译成了 hope"
+  },
+  {
+    "repo": "remixed",
+    "key": "ResultDescriptions_Bleeding",
+    "lang": "nl",
+    "reason": "原译用词不表示流血而死"
+  },
+  {
+    "repo": "remixed",
+    "key": "WndStory_Halls",
+    "lang": "nl",
+    "reason": "原译读不懂"
+  },
+  {
+    "repo": "remixed",
+    "key": "HeroClass_HunPerks_4",
+    "lang": "nl",
+    "reason": "原译造了一个不存在的词指附近的怪物"
+  },
+  {
+    "repo": "shattered",
+    "key": "actors.mobs.acidic.name",
+    "lang": "nl",
+    "reason": "原译把 acidic 译成了有毒"
+  },
+  {
+    "repo": "remixed",
+    "key": "WandMaker_Berry1",
+    "lang": "nl",
+    "reason": "原译没有翻译 Rotberry"
+  },
+  {
+    "repo": "remixed",
+    "key": "WandMaker_Dust1",
+    "lang": "nl",
+    "reason": "原译有语法错误，用了英语词"
+  },
+  {
+    "repo": "remixed",
+    "key": "HuntressArmor_Name",
+    "lang": "nl",
+    "reason": "原译是不存在的词"
+  },
+  {
+    "repo": "remixed",
+    "key": "WarriorArmor_Name",
+    "lang": "nl",
+    "reason": "原译指军装，不是战士护甲"
+  },
+  {
+    "repo": "shattered",
+    "key": "items.food.chargrilledmeat.name",
+    "lang": "nl",
+    "reason": "原译把 chargrilled 译成了火焰酒烧"
+  },
+  {
+    "repo": "shattered",
+    "key": "items.potions.potionofparalyticgas.desc",
+    "lang": "nl",
+    "reason": "原译说毒雾散去后就能动，英文是散去后仍有一阵不能动"
+  },
+  {
+    "repo": "remixed",
+    "key": "CorpseDust_Info",
+    "lang": "nl",
+    "reason": "原译读不懂"
+  },
+  {
+    "repo": "remixed",
+    "key": "RatSkull_Name",
+    "lang": "nl",
+    "reason": "原译漏了老鼠"
+  },
+  {
+    "repo": "remixed",
+    "key": "RingOfHaggler_Name",
+    "lang": "nl",
+    "reason": "原译把 haggler 译成了商人"
+  },
+  {
+    "repo": "remixed",
+    "key": "ScrollOfChallenge_Info1",
+    "lang": "nl",
+    "reason": "原译把 dungeon 译成了地下室"
+  },
+  {
+    "repo": "remixed",
+    "key": "WandOfAvalanche_Info",
+    "lang": "nl",
+    "reason": "把击晕译成了麻痹"
+  },
+  {
+    "repo": "remixed",
+    "key": "WandOfMagicMissile_Desinchanted",
+    "lang": "nl",
+    "reason": "原译把解除附魔译成了幻灭"
+  },
+  {
+    "repo": "remixed",
+    "key": "WandOfMagicMissile_Info1",
+    "lang": "nl",
+    "reason": "原译把法杖译成了别的东西"
+  },
+  {
+    "repo": "shattered",
+    "key": "items.weapon.enchantments.chilling.name",
+    "lang": "nl",
+    "reason": "原译把 chilling 译成了正在变凉"
+  },
+  {
+    "repo": "remixed",
+    "key": "BattleAxe_Info",
+    "lang": "nl",
+    "reason": "原译不成话"
+  },
+  {
+    "repo": "remixed",
+    "key": "ShortSword_Info",
+    "lang": "nl",
+    "reason": "原译把 inches 译成了厘米"
+  },
+  {
+    "repo": "remixed",
+    "key": "IncendiaryDart_Info",
+    "lang": "nl",
+    "reason": "原译拼写错误，钻写成了农民"
+  },
+  {
+    "repo": "remixed",
+    "key": "MissileWeapon_Missiles",
+    "lang": "nl",
+    "reason": "原译把 missile 译成了火箭"
+  },
+  {
+    "repo": "shattered",
+    "key": "levels.level.bookshelf_name",
+    "lang": "nl",
+    "reason": "原译把 bookshelf 译成了搁板"
+  },
+  {
+    "repo": "remixed",
+    "key": "WandOfMagicMissile_ACDisenchant",
+    "lang": "nl",
+    "reason": "原译是脱下的意思，不是解除附魔"
+  },
+  {
+    "repo": "remixed",
+    "key": "ShortSword_ACReforge",
+    "lang": "nl",
+    "reason": "原译是装回盒子的意思，不是重锻"
+  },
+  {
+    "repo": "remixed",
+    "key": "Badges_RingHaggler",
+    "lang": "pl",
+    "reason": "把 Haggler（讨价还价者）译成 Szantażu（勒索）"
+  },
+  {
+    "repo": "remixed",
+    "key": "ResultDescriptions_Wand",
+    "lang": "pl",
+    "reason": "英文是被自己的法杖杀死，译成「被你自己」且参数嵌不进句子"
+  },
+  {
+    "repo": "remixed",
+    "key": "HeroClass_MagPerks_0",
+    "lang": "pl",
+    "reason": "漏掉后半句（这根法杖可以用来升级另一根）"
+  },
+  {
+    "repo": "remixed",
+    "key": "HeroSubClass_DescGlad",
+    "lang": "pl",
+    "reason": "krótkodystansową 指短距离而不是近战"
+  },
+  {
+    "repo": "remixed",
+    "key": "HeroSubClass_DescFreR",
+    "lang": "pl",
+    "reason": "条件译反：把「不超重」译成「前面没有敌人」"
+  },
+  {
+    "repo": "remixed",
+    "key": "HeroSubClass_DescSnip",
+    "lang": "pl",
+    "reason": "漏掉对护甲的处理，译成消除对方潜力"
+  },
+  {
+    "repo": "remixed",
+    "key": "Mob_Died",
+    "lang": "pl",
+    "reason": "时态和句意不对：听到远处有东西死了，译成过去完成且漏「远处」"
+  },
+  {
+    "repo": "remixed",
+    "key": "Mob_StaPassiveStatus",
+    "lang": "pl",
+    "reason": "passive 译成友好"
+  },
+  {
+    "repo": "remixed",
+    "key": "Eye_Desc",
+    "lang": "pl",
+    "reason": "译成忽视对手（应为忽视盟友）"
+  },
+  {
+    "repo": "remixed",
+    "key": "Golem_Desc",
+    "lang": "pl",
+    "reason": "outbreak 译成「彻底的灾难」并加了原文没有的内容"
+  },
+  {
+    "repo": "remixed",
+    "key": "Yog_Info2",
+    "lang": "pl",
+    "reason": "Hope is an illusion 译成「我希望这是幻觉」，意思相反"
+  },
+  {
+    "repo": "remixed",
+    "key": "Ghost_Rose1",
+    "lang": "pl",
+    "reason": "加了原文没有的内容（爱人赠送）"
+  },
+  {
+    "repo": "remixed",
+    "key": "Ghost_Rat1",
+    "lang": "pl",
+    "reason": "加了原文没有的内容"
+  },
+  {
+    "repo": "remixed",
+    "key": "Imp_Monks1",
+    "lang": "pl",
+    "reason": "僧侣任务照抄了石像任务的句子（golemy、granit）"
+  },
+  {
+    "repo": "remixed",
+    "key": "WandMaker_Berry1",
+    "lang": "pl",
+    "reason": "意思译反：很快迷路译成没有时间"
+  },
+  {
+    "repo": "remixed",
+    "key": "WandMaker_Dust1",
+    "lang": "pl",
+    "reason": "意思译反：很快迷路译成没有时间"
+  },
+  {
+    "repo": "remixed",
+    "key": "LloidsBeacon_Info",
+    "lang": "pl",
+    "reason": "latarnia 译成 Rdzeń（核心），句中缺空格"
+  },
+  {
+    "repo": "remixed",
+    "key": "WndTradeItem_Sale",
+    "lang": "pl",
+    "reason": "FOR SALE 译成清仓大甩卖"
+  },
+  {
+    "repo": "shattered",
+    "key": "actors.mobs.acidic.name",
+    "lang": "pl",
+    "reason": "acidic scorpio 译成 toksyczny（毒性的），它的效果是酸液反伤"
+  },
+  {
+    "repo": "shattered",
+    "key": "items.armor.leatherarmor.desc",
+    "lang": "pl",
+    "reason": "monster hide 译成动物皮，cloth armor 译成布背心"
+  },
+  {
+    "repo": "remixed",
+    "key": "Badges_RareAll",
+    "lang": "pl",
+    "reason": "rare 译成“独一无二的”"
+  },
+  {
+    "repo": "shattered",
+    "key": "actors.buffs.cripple.heromsg",
+    "lang": "sv",
+    "reason": "英文“瘸了”，原译作“瘫痪”"
+  },
+  {
+    "repo": "shattered",
+    "key": "actors.buffs.cripple.name",
+    "lang": "sv",
+    "reason": "英文“瘸了”，原译作“瘫痪”"
+  },
+  {
+    "repo": "shattered",
+    "key": "actors.mobs.brute.enraged",
+    "lang": "sv",
+    "reason": "英文“暴怒”，原译作“恼火”"
+  },
+  {
+    "repo": "shattered",
+    "key": "actors.mobs.fetidrat.name",
+    "lang": "sv",
+    "reason": "英文 fetid 是“恶臭的”，原译作“油腻的”"
+  },
+  {
+    "repo": "shattered",
+    "key": "actors.mobs.npcs.ratking.not_sleeping",
+    "lang": "sv",
+    "reason": "英文“我没在睡”，原译作过去时“我根本没睡过”"
+  },
+  {
+    "repo": "shattered",
+    "key": "items.food.frozencarpaccio.refresh",
+    "lang": "sv",
+    "reason": "英文是“清爽！”，原译作“去清新一下！”"
+  },
+  {
+    "repo": "shattered",
+    "key": "items.artifacts.lloydsbeacon.preventing",
+    "lang": "sv",
+    "reason": "原译名字没翻（lloydsbeacon）"
+  },
+  {
+    "repo": "shattered",
+    "key": "items.potions.potionofliquidflame.desc",
+    "lang": "sv",
+    "reason": "burst into flame 原译作 brinna upp（烧光）"
+  },
+  {
+    "repo": "shattered",
+    "key": "items.potions.potionofmindvision.see_none",
+    "lang": "sv",
+    "reason": "英文 level 指楼层，原译作“等级”（nivå）"
+  },
+  {
+    "repo": "shattered",
+    "key": "items.potions.potionoftoxicgas.desc",
+    "lang": "sv",
+    "reason": "英文是“拔塞”，原译作“倒空”"
+  },
+  {
+    "repo": "shattered",
+    "key": "items.quest.corpsedust.name",
+    "lang": "sv",
+    "reason": "英文是尸骨灰，原译作“乌鸦尘”"
+  },
+  {
+    "repo": "shattered",
+    "key": "items.scrolls.inventoryscroll.yes",
+    "lang": "sv",
+    "reason": "英文“我确定”，原译作“我很乐观”"
+  },
+  {
+    "repo": "shattered",
+    "key": "items.scrolls.scrollofmagicmapping.layout",
+    "lang": "sv",
+    "reason": "英文 level 指楼层，原译作“等级”（nivå）"
+  },
+  {
+    "repo": "shattered",
+    "key": "items.scrolls.scrollofmagicmapping.desc",
+    "lang": "sv",
+    "reason": "alerting you to 原译作“警告你提防”，楼层写成了“等级”（nivå）"
+  },
+  {
+    "repo": "shattered",
+    "key": "items.scrolls.scrollofteleportation.tele",
+    "lang": "sv",
+    "reason": "英文 level 指楼层，原译作“等级”（nivå）"
+  },
+  {
+    "repo": "shattered",
+    "key": "items.weapon.melee.quarterstaff.name",
+    "lang": "sv",
+    "reason": "英文是长棍，原译作“kvartssvärd”（剑）"
+  },
+  {
+    "repo": "shattered",
+    "key": "levels.level.entrace_name",
+    "lang": "sv",
+    "reason": "英文是楼层入口，原译作“在深处的入口”"
+  },
+  {
+    "repo": "shattered",
+    "key": "levels.level.exit_name",
+    "lang": "sv",
+    "reason": "英文是楼层出口，原译作“深出口”"
+  },
+  {
+    "repo": "shattered",
+    "key": "levels.level.water_desc",
+    "lang": "sv",
+    "reason": "英文“身上着火时”，原译作“发生火灾时”"
+  },
+  {
+    "repo": "shattered",
+    "key": "levels.level.embers_desc",
+    "lang": "sv",
+    "reason": "没翻完（Embers）"
+  },
+  {
+    "repo": "shattered",
+    "key": "levels.hallslevel.grass_name",
+    "lang": "sv",
+    "reason": "没翻完且拼错（Embbermoss）"
+  },
+  {
+    "repo": "shattered",
+    "key": "levels.hallslevel.high_grass_name",
+    "lang": "sv",
+    "reason": "没翻完（Embersvamp）"
+  },
+  {
+    "repo": "shattered",
+    "key": "plants.fadeleaf.desc",
+    "lang": "sv",
+    "reason": "英文 level 指楼层，原译作“等级”（nivå）"
+  },
+  {
+    "repo": "shattered",
+    "key": "items.heap.tomb_desc",
+    "lang": "sv",
+    "reason": "“motsätta sig kontroll” 意思不通"
+  },
+  {
+    "repo": "shattered",
+    "key": "items.equipableitem.ac_unequip",
+    "lang": "sv",
+    "reason": "英文“卸下”，原译作“不要使用”"
+  },
+  {
+    "repo": "shattered",
+    "key": "scenes.titlescene.rankings",
+    "lang": "sv",
+    "reason": "英文是排行榜，原译作“军衔”"
+  },
+  {
+    "repo": "shattered",
+    "key": "windows.wndgame.rankings",
+    "lang": "sv",
+    "reason": "英文是排行榜，原译作“军衔”"
+  },
+  {
+    "repo": "remixed",
+    "key": "IntroScene_Txt",
+    "lang": "tr",
+    "reason": "多出“你名字都不知道的”一类原文没有的内容，漏了多数人再无音讯"
+  },
+  {
+    "repo": "remixed",
+    "key": "WaterOfTransmutation_Info",
+    "lang": "tr",
+    "reason": "漏了“改变之力”，说成运气的光芒"
+  },
+  {
+    "repo": "remixed",
+    "key": "Bat_Desc",
+    "lang": "tr",
+    "reason": "句子拼不通，意思读不出"
+  },
+  {
+    "repo": "remixed",
+    "key": "Scorpio_Desc",
+    "lang": "tr",
+    "reason": "crippling 译成麻痹，句子不通"
+  },
+  {
+    "repo": "remixed",
+    "key": "Shaman_Desc",
+    "lang": "tr",
+    "reason": "漏了偏爱战斗法术弥补力量不足"
+  },
+  {
+    "repo": "remixed",
+    "key": "Statue_Desc",
+    "lang": "tr",
+    "reason": "漏了雕像是石头而武器像真的"
+  },
+  {
+    "repo": "shattered",
+    "key": "actors.mobs.wraith.desc",
+    "lang": "tr",
+    "reason": "谁打扰了谁说反了"
+  },
+  {
+    "repo": "remixed",
+    "key": "Yog_Info2",
+    "lang": "tr",
+    "reason": "意思反了：希望这是个梦"
+  },
+  {
+    "repo": "remixed",
+    "key": "Blacksmith_Txt4",
+    "lang": "tr",
+    "reason": "“快点”译成“敲打声”"
+  },
+  {
+    "repo": "remixed",
+    "key": "Blacksmith_Verify2",
+    "lang": "tr",
+    "reason": "“同一种类的 2 件”译成“同样 2 种”"
+  },
+  {
+    "repo": "remixed",
+    "key": "Imp_Desc",
+    "lang": "tr",
+    "reason": "意思反了：说他们不愿和恶魔一起生活"
+  },
+  {
+    "repo": "remixed",
+    "key": "ImpShopkeeper_Desc",
+    "lang": "tr",
+    "reason": "意思反了：说他们不愿和恶魔一起生活"
+  },
+  {
+    "repo": "remixed",
+    "key": "WandMaker_Berry1",
+    "lang": "tr",
+    "reason": "漏掉、改写了原文内容，Rotberry 译名不通"
+  },
+  {
+    "repo": "remixed",
+    "key": "WandMaker_Dust1",
+    "lang": "tr",
+    "reason": "漏掉、改写了原文内容"
+  },
+  {
+    "repo": "shattered",
+    "key": "items.armor.curses.displacement.name",
+    "lang": "tr",
+    "reason": "displacement 译成填补空隙"
+  },
+  {
+    "repo": "shattered",
+    "key": "items.armor.glyphs.viscosity.name",
+    "lang": "tr",
+    "reason": "viscosity 译成柔软"
+  },
+  {
+    "repo": "shattered",
+    "key": "items.food.mysterymeat.stuffed",
+    "lang": "tr",
+    "reason": "stuffed 译成噎住"
+  },
+  {
+    "repo": "remixed",
+    "key": "PotionOfMight_Apply",
+    "lang": "tr",
+    "reason": "力量译成了“日子”"
+  },
+  {
+    "repo": "remixed",
+    "key": "ScrollOfRecharging_Info2",
+    "lang": "tr",
+    "reason": "背包译成了“兽群”"
+  },
+  {
+    "repo": "remixed",
+    "key": "WandOfAmok_Name",
+    "lang": "tr",
+    "reason": "amok 译成恐惧"
+  },
+  {
+    "repo": "remixed",
+    "key": "WandOfTelekinesis_YouNowHave",
+    "lang": "tr",
+    "reason": "语法破碎，读成把背包传走"
+  },
+  {
+    "repo": "remixed",
+    "key": "WndInfoItem_Inside",
+    "lang": "tr",
+    "reason": "占位符后多出句号，句子断开"
+  },
+  {
+    "repo": "remixed",
+    "key": "StartScene_WinGame",
+    "lang": "tr",
+    "reason": "Challenges 译成决斗"
+  },
+  {
+    "repo": "remixed",
+    "key": "Hero_NewLevel",
+    "lang": "uk",
+    "reason": "旧译漏掉「更专注」并把「更健康」改成力量等"
+  },
+  {
+    "repo": "remixed",
+    "key": "HeroClass_MagPerks_0",
+    "lang": "uk",
+    "reason": "「分解/去魔」译成 зачарувати（附魔），意思相反"
+  },
+  {
+    "repo": "remixed",
+    "key": "Skeleton_Desc",
+    "lang": "uk",
+    "reason": "改写了爆裂成骨片的说明，漏掉「受够伤害后」"
+  },
+  {
+    "repo": "remixed",
+    "key": "Yog_Info2",
+    "lang": "uk",
+    "reason": "Hope is an illusion 译成「希望我只是看错了」，意思相反"
+  },
+  {
+    "repo": "remixed",
+    "key": "Blacksmith_Verify3",
+    "lang": "uk",
+    "reason": "译文改成了不相干的嘲讽话"
+  },
+  {
+    "repo": "shattered",
+    "key": "items.armor.leatherarmor.desc",
+    "lang": "uk",
+    "reason": "gnoll 皮是来源自己加的，英文是怪物皮"
+  },
+  {
+    "repo": "remixed",
+    "key": "RingOfThorns_Info",
+    "lang": "uk",
+    "reason": "改成「碰到主人的人受伤」，原意是攻击你的敌人"
+  },
+  {
+    "repo": "remixed",
+    "key": "Wand_Damage",
+    "lang": "uk",
+    "reason": "漏掉 average"
+  },
+  {
+    "repo": "remixed",
+    "key": "Wand_Weapon",
+    "lang": "uk",
+    "reason": "意思相反：说不能把法杖当近战武器"
+  },
+  {
+    "repo": "shattered",
+    "key": "items.weapon.melee.longsword.name",
+    "lang": "uk",
+    "reason": "longsword 译成 Клеймор"
+  },
+  {
+    "repo": "remixed",
+    "key": "ShortSword_Info",
+    "lang": "uk",
+    "reason": "英寸改成厘米"
+  },
+  {
+    "repo": "shattered",
+    "key": "scenes.amuletscene.exit",
+    "lang": "uk",
+    "reason": "Let's call it a day 译成「接受这股力量」"
+  },
+  {
+    "repo": "shattered",
+    "key": "plants.fadeleaf.desc",
+    "lang": "uk",
+    "reason": "any creature 译成“你”"
+  },
+  {
+    "repo": "remixed",
+    "key": "Wand_Wood_Types_2",
+    "lang": "uk",
+    "reason": "ebony 译成硬橡胶"
+  },
+  {
+    "repo": "remixed",
+    "key": "Badges_NoMonsterSlain",
+    "lang": "vi",
+    "reason": "这里的 level 是楼层，译成了角色等级 cấp độ"
+  },
+  {
+    "repo": "remixed",
+    "key": "Badges_GrimWepon",
+    "lang": "vi",
+    "reason": "Grim 是附魔名，整个英文词没译"
+  },
+  {
+    "repo": "remixed",
+    "key": "ResultDescriptions_Boss",
+    "lang": "vi",
+    "reason": "把刻印说成首领（boss）"
+  },
+  {
+    "repo": "shattered",
+    "key": "actors.blobs.confusiongas.desc",
+    "lang": "vi",
+    "reason": "confusion 的效果是眩晕，译成了“幻觉”"
+  },
+  {
+    "repo": "shattered",
+    "key": "actors.blobs.waterofhealth.procced",
+    "lang": "vi",
+    "reason": "漏译了 completely"
+  },
+  {
+    "repo": "remixed",
+    "key": "HeroClass_MagPerks_3",
+    "lang": "vi",
+    "reason": "wand 译成了“法术”"
+  },
+  {
+    "repo": "remixed",
+    "key": "HeroSubClass_DescWard",
+    "lang": "vi",
+    "reason": "_Warden_ 译成了“蚁王”一类的胡话"
+  },
+  {
+    "repo": "remixed",
+    "key": "FetidRat_Desc",
+    "lang": "vi",
+    "reason": "marsupial rat 译成“chuột túi”（袋鼠）"
+  },
+  {
+    "repo": "remixed",
+    "key": "Goo_Info2",
+    "lang": "vi",
+    "reason": "拟声词写成了“塌下去”"
+  },
+  {
+    "repo": "remixed",
+    "key": "Monk_Desc",
+    "lang": "vi",
+    "reason": "aliens（外人）译成了“侵略者”"
+  },
+  {
+    "repo": "remixed",
+    "key": "Scorpio_Desc",
+    "lang": "vi",
+    "reason": "crippling 译成了麻痹（游戏里施加的是 Cripple）"
+  },
+  {
+    "repo": "remixed",
+    "key": "Yog_Desc",
+    "lang": "vi",
+    "reason": "意思反：险胜写成“差点赢”"
+  },
+  {
+    "repo": "remixed",
+    "key": "Blacksmith_Gold1",
+    "lang": "vi",
+    "reason": "“Take dis pickaxe” 译成了“Lên cái cuốc”（爬上镐子），“how am I gonna pay”语序不成话"
+  },
+  {
+    "repo": "remixed",
+    "key": "RatKing_Desc",
+    "lang": "vi",
+    "reason": "marsupial rat 译成“chuột túi”（袋鼠）"
+  },
+  {
+    "repo": "shattered",
+    "key": "items.armor.leatherarmor.desc",
+    "lang": "vi",
+    "reason": "tanned（鞣制）译成了“晒干”"
+  },
+  {
+    "repo": "shattered",
+    "key": "items.honeypot.name",
+    "lang": "vi",
+    "reason": "honeypot 是蜜罐，译成了“蜂巢”（tổ ong）"
+  },
+  {
+    "repo": "remixed",
+    "key": "SkeletonKey_Info",
+    "lang": "vi",
+    "reason": "钥匙“很像回事”译成了事态“严重”（nghiêm trọng）"
+  },
+  {
+    "repo": "remixed",
+    "key": "Potion_Colors_2",
+    "lang": "vi",
+    "reason": "azure 是天蓝色，译成了“碧玉绿”，和 jade 撞名"
+  },
+  {
+    "repo": "remixed",
+    "key": "RingOfAccuracy_Info",
+    "lang": "vi",
+    "reason": "“trúng đòn” 是挨打，意思反成更容易被打中"
+  },
+  {
+    "repo": "remixed",
+    "key": "RingOfHaggler_Info",
+    "lang": "vi",
+    "reason": "漏译了店主和商贩，后面的“họ”没有所指"
+  },
+  {
+    "repo": "remixed",
+    "key": "Wand_Wood_Types_1",
+    "lang": "vi",
+    "reason": "yew 是紫杉，译成了梣木（tần bì）"
+  },
+  {
+    "repo": "remixed",
+    "key": "Wand_Wood_Types_5",
+    "lang": "vi",
+    "reason": "rowan 是花楸，译成了“清松”"
+  },
+  {
+    "repo": "remixed",
+    "key": "WandOfAvalanche_Info",
+    "lang": "vi",
+    "reason": "avalanche of stones 是落石，译成“冰雪石崩”"
+  },
+  {
+    "repo": "remixed",
+    "key": "Dagger_Info",
+    "lang": "vi",
+    "reason": "dagger 译成了“头巾”（khăn）"
+  },
+  {
+    "repo": "remixed",
+    "key": "Glaive_Info",
+    "lang": "vi",
+    "reason": "polearm 译成了“定”（thanh định），不成话"
+  },
+  {
+    "repo": "remixed",
+    "key": "MissileWeapon_Missiles",
+    "lang": "vi",
+    "reason": "Missile weapon 译成“放射性武器”（phóng xạ）"
+  },
+  {
+    "repo": "shattered",
+    "key": "levels.citylevel.bookshelf_desc",
+    "lang": "vi",
+    "reason": "books on different disciplines 是各门学科的书，译成了“按不同顺序排列”"
+  },
+  {
+    "repo": "remixed",
+    "key": "Icecap_Desc",
+    "lang": "vi",
+    "reason": "句子里混进了捷克语植物名“Lédvik”"
+  },
+  {
+    "repo": "remixed",
+    "key": "Imp_Monks1",
+    "lang": "vi",
+    "reason": "句子里混进了外文词“mönk”"
+  },
+  {
+    "repo": "remixed",
+    "key": "WandOfBlink_Name",
+    "lang": "vi",
+    "reason": "Blink（瞬移）译成了“眨眼”（nháy mắt）"
+  },
+  {
+    "repo": "remixed",
+    "key": "WandOfTeleportation_Info",
+    "lang": "vi",
+    "reason": "句中是乱写的词“ngẫu ý”，意思不通"
+  },
+  {
+    "repo": "remixed",
+    "key": "BattleAxe_Info",
+    "lang": "vi",
+    "reason": "each stroke（每一击）译成了“每次拨弦”（cú gảy）"
+  },
+  {
+    "repo": "remixed",
+    "key": "Badges_DeathPoison",
+    "lang": "id",
+    "reason": "ramuan 是药水，poison 应为 racun"
+  },
+  {
+    "repo": "remixed",
+    "key": "Badges_Yasd",
+    "lang": "id",
+    "reason": "ramuan 是药水，poison 应为 racun"
+  },
+  {
+    "repo": "remixed",
+    "key": "Blacksmith_Desc",
+    "lang": "id",
+    "reason": "来源把高瘦译成矮瘦"
+  },
+  {
+    "repo": "remixed",
+    "key": "Imp_Desc",
+    "lang": "id",
+    "reason": "来源把“不以力量或法术见长”译成“因力量和法术出名”"
+  },
+  {
+    "repo": "remixed",
+    "key": "ImpShopkeeper_Desc",
+    "lang": "id",
+    "reason": "来源把“不以力量或法术见长”译成“因力量和法术出名”"
+  },
+  {
+    "repo": "remixed",
+    "key": "Ring_Gems_3",
+    "lang": "id",
+    "reason": "ruby 被译成泛指的“宝石”"
+  },
+  {
+    "repo": "remixed",
+    "key": "RingOfThorns_Info",
+    "lang": "id",
+    "reason": "原译漏掉“反受一部分伤害”"
+  },
+  {
+    "repo": "remixed",
+    "key": "HeroClass_MagPerks_0",
+    "lang": "id",
+    "reason": "Magic Missile Wand 的语序颠倒，成了“法杖导弹”"
+  },
+  {
+    "repo": "remixed",
+    "key": "HeroSubClass_DescSnip",
+    "lang": "id",
+    "reason": "“实际上无视护甲”译成“非常有效”"
+  },
+  {
+    "repo": "remixed",
+    "key": "Brute_Desc",
+    "lang": "id",
+    "reason": "severely wounded（重伤）译成“稍微受伤”，意思相反"
+  },
+  {
+    "repo": "remixed",
+    "key": "DM300_Desc",
+    "lang": "id",
+    "reason": "decline（衰落）译成“拒绝”"
+  },
+  {
+    "repo": "remixed",
+    "key": "Undead_Desc",
+    "lang": "id",
+    "reason": "facial hair（胡须）译成“假发”"
+  },
+  {
+    "repo": "remixed",
+    "key": "MageArmor_Desc",
+    "lang": "id",
+    "reason": "molten earth（熔岩）译成“液态世界”"
+  },
+  {
+    "repo": "shattered",
+    "key": "items.food.mysterymeat.stuffed",
+    "lang": "id",
+    "reason": "stuffed（吃撑）译成“被装满”"
+  },
+  {
+    "repo": "shattered",
+    "key": "items.artifacts.lloydsbeacon.creatures",
+    "lang": "id",
+    "reason": "neighbouring creatures（附近生物）译成“对面的敌人”"
+  },
+  {
+    "repo": "shattered",
+    "key": "items.scrolls.scrollofmagicmapping.layout",
+    "lang": "id",
+    "reason": "level layout（本层布局）译成“本层外层”"
+  },
+  {
+    "repo": "shattered",
+    "key": "items.scrolls.scrollofmagicmapping.desc",
+    "lang": "id",
+    "reason": "layout 译成“外层”"
+  },
+  {
+    "repo": "remixed",
+    "key": "ScrollOfUpgrade_Info",
+    "lang": "id",
+    "reason": "find its mark（命中目标）直译成“找到记号”"
+  },
+  {
+    "repo": "remixed",
+    "key": "WandOfMagicMissile_Info1",
+    "lang": "id",
+    "reason": "Magic Missile Wand 的语序颠倒"
+  },
+  {
+    "repo": "remixed",
+    "key": "IncendiaryDart_Info",
+    "lang": "id",
+    "reason": "spike（尖刺）译成“激增”"
+  },
+  {
+    "repo": "shattered",
+    "key": "levels.prisonlevel.water_name",
+    "lang": "id",
+    "reason": "Dark cold water 译成“冰冷的脏水”"
+  },
+  {
+    "repo": "shattered",
+    "key": "levels.citylevel.bookshelf_desc",
+    "lang": "id",
+    "reason": "多出英文没有的“有点凌乱”"
+  },
+  {
+    "repo": "shattered",
+    "key": "levels.hallslevel.statue_desc",
+    "lang": "id",
+    "reason": "humanoid skulls（类人头骨）译成“人骨”"
+  },
+  {
+    "repo": "shattered",
+    "key": "levels.hallslevel.bookshelf_desc",
+    "lang": "id",
+    "reason": "smoulder（闷燃）译成“堆积”"
+  },
+  {
+    "repo": "shattered",
+    "key": "items.heap.tomb_desc",
+    "lang": "id",
+    "reason": "“主人一定会反对你翻看”译成“主人一定会知道”"
+  },
+  {
+    "repo": "remixed",
+    "key": "MageArmor_ACSpecial",
+    "lang": "id",
+    "reason": "Molten Earth 译成“液态世界”"
+  },
+  {
+    "repo": "shattered",
+    "key": "actors.blobs.toxicgas.desc",
+    "lang": "id",
+    "reason": "丢了“气体”，“盘旋”译成“飞来飞去”"
+  },
+  {
+    "repo": "remixed",
+    "key": "BattleAxe_Info",
+    "lang": "id",
+    "reason": "head 译成“尖端”，搭配不通"
+  },
+  {
+    "repo": "remixed",
+    "key": "Imp_Desc",
+    "lang": "ms",
+    "reason": "来源把“不以力量或法术见长”译成“以弱小出名”"
+  },
+  {
+    "repo": "remixed",
+    "key": "ImpShopkeeper_Desc",
+    "lang": "ms",
+    "reason": "来源把“不以力量或法术见长”译成“以弱小出名”"
+  },
+  {
+    "repo": "remixed",
+    "key": "MirrorImage_Desc",
+    "lang": "ms",
+    "reason": "illusion bears resemblance 的 bears 被译成“熊”"
+  },
+  {
+    "repo": "remixed",
+    "key": "RingOfMending_Info",
+    "lang": "ms",
+    "reason": "Degraded 译成“降级操作”并加了减血的说法"
+  },
+  {
+    "repo": "remixed",
+    "key": "RingOfPower_Info",
+    "lang": "ms",
+    "reason": "Degraded 译成“降级操作”"
+  },
+  {
+    "repo": "remixed",
+    "key": "RingOfSatiety_Info",
+    "lang": "ms",
+    "reason": "Degraded 译成“降级操作”"
+  },
+  {
+    "repo": "remixed",
+    "key": "RingOfShadows_Info",
+    "lang": "ms",
+    "reason": "Degraded 译成“降级操作”，并漏掉“本来不会发现”"
+  },
+  {
+    "repo": "remixed",
+    "key": "ScrollOfMirrorImage_Info",
+    "lang": "ms",
+    "reason": "which will chase his enemies 译反成“被敌人追”"
+  },
+  {
+    "repo": "remixed",
+    "key": "Dungeon_Tips_0",
+    "lang": "ms",
+    "reason": "overestimate（高估）被译成“小看”，意思相反"
+  },
+  {
+    "repo": "remixed",
+    "key": "WndHero_Buffs",
+    "lang": "ms",
+    "reason": "buff（增益状态）译成“抛光”"
+  },
+  {
+    "repo": "remixed",
+    "key": "WndRanking_StaEnemies",
+    "lang": "ms",
+    "reason": "Mobs 被译成“暴乱的人群”"
+  },
+  {
+    "repo": "remixed",
+    "key": "Char_SmbMissed",
+    "lang": "ms",
+    "reason": "占位符语序错，读成“{attacker} 的攻击 {verb} {enemy}”"
+  },
+  {
+    "repo": "remixed",
+    "key": "Char_OutParalysis",
+    "lang": "ms",
+    "reason": "“疼痛让 {name} 解除麻痹”译得不通，读成疼痛从麻痹中被切断"
+  },
+  {
+    "repo": "remixed",
+    "key": "Statue_Desc",
+    "lang": "ms",
+    "reason": "后半句错译，读成雕像手里的武器看起来像雕像"
+  },
+  {
+    "repo": "remixed",
+    "key": "Yog_Desc",
+    "lang": "ms",
+    "reason": "A century ago 译成“几百年前”"
+  },
+  {
+    "repo": "remixed",
+    "key": "Ghost_Name",
+    "lang": "ms",
+    "reason": "sad ghost 译成 hantu sedu（抽噎的鬼）"
+  },
+  {
+    "repo": "remixed",
+    "key": "WandMaker_Berry1",
+    "lang": "ms",
+    "reason": "getting lost in no time（很快迷路）译成“不知道过了多久”"
+  },
+  {
+    "repo": "remixed",
+    "key": "EquipableItem_Unequip",
+    "lang": "ms",
+    "reason": "remove cursed（卸下被诅咒的装备）译成“清除诅咒”"
+  },
+  {
+    "repo": "remixed",
+    "key": "PotionOfMindVision_Apply2",
+    "lang": "ms",
+    "reason": "you are alone 译反成“你并不孤单”"
+  },
+  {
+    "repo": "remixed",
+    "key": "WandOfSlowness_Info",
+    "lang": "ms",
+    "reason": "attack at half speed（攻击速度减半）译成伤害减半"
+  },
+  {
+    "repo": "remixed",
+    "key": "Dungeon_Tips_2",
+    "lang": "ms",
+    "reason": "not the only way 译反成“是唯一办法”"
+  },
+  {
+    "repo": "remixed",
+    "key": "Prison_TileDescBookshelf",
+    "lang": "ms",
+    "reason": "Might it burn? 译成“有烧过的痕迹吗”"
+  },
+  {
+    "repo": "remixed",
+    "key": "City_TileDescExit",
+    "lang": "ms",
+    "reason": "ramp leads down（通往下层）译成通往上层"
+  },
+  {
+    "repo": "remixed",
+    "key": "WndInfoItem_Inside",
+    "lang": "ms",
+    "reason": "You can see {item} inside 译成“看到 {item} 的内容物”"
+  },
+  {
+    "repo": "remixed",
+    "key": "WndRanking_Error",
+    "lang": "ms",
+    "reason": "Unable to load additional information 译成“不能添加信息”"
+  },
+  {
+    "repo": "remixed",
+    "key": "Level_TileDescEntrance",
+    "lang": "ms",
+    "reason": "上一层说成这一层的上部"
+  },
+  {
+    "repo": "remixed",
+    "key": "Level_TileDescExit",
+    "lang": "ms",
+    "reason": "下一层说成这一层的下部"
+  },
+  {
+    "repo": "remixed",
+    "key": "Caves_TileDescEntrance",
+    "lang": "ms",
+    "reason": "上一层说成这一层的上部"
+  },
+  {
+    "repo": "remixed",
+    "key": "Caves_TileDescExit",
+    "lang": "ms",
+    "reason": "下一层说成这一层的下部"
+  },
+  {
+    "repo": "remixed",
+    "key": "City_TileDescEntrance",
+    "lang": "ms",
+    "reason": "上一层说成这一层的上部"
+  },
+  {
+    "repo": "remixed",
+    "key": "LastShopLevel_TileDescEntrance",
+    "lang": "ms",
+    "reason": "上一层说成这一层的上部"
+  },
+  {
+    "repo": "remixed",
+    "key": "Knuckles_Info",
+    "lang": "ms",
+    "reason": "病句，丢了“按指节做成”"
+  },
+  {
+    "repo": "remixed",
+    "key": "WandOfRegrowth_Name",
+    "lang": "ms",
+    "reason": "重新生长译成复活"
+  },
+  {
+    "repo": "remixed",
+    "key": "RatKing_Info2",
+    "lang": "ms",
+    "reason": "丢了“没空理会”，“王国不会自己治理自己”走样"
+  },
+  {
+    "repo": "remixed",
+    "key": "Blacksmith_Txt4",
+    "lang": "ms",
+    "reason": "丢了“我说过了”，镐在主角手里却用 ini"
+  },
+  {
+    "repo": "remixed",
+    "key": "PotionOfToxicGas_Info",
+    "lang": "ms",
+    "reason": "“代替打开”译成“除了打开”"
+  },
+  {
+    "repo": "remixed",
+    "key": "Level_TileDescChasm",
+    "lang": "ms",
+    "reason": "“看不见底”译成“在底部什么也看不见”"
   }
 ]

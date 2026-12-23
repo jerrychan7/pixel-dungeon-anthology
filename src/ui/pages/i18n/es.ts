@@ -39,7 +39,7 @@ export default {
   RankingsScene: {
     title: 'Top de puntuaciones',
     noGames: 'No se han jugado partidas todavía.',
-    total: 'Partidas Jugadas:',
+    total: 'Partidas Jugadas: ',
     noInfo: 'No hay información adicional.',
     unreadable: 'No se ha podido leer la clasificación.',
   },

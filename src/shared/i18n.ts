@@ -94,13 +94,17 @@ export function upperShown(text: string): string {
 }
 
 /**
- * 给玩家看的文字首字母大写，做法同原版的 Utils.capitalize，只多认土耳其语的 i。
+ * 给玩家看的文字首字母大写，做法同原版的 Utils.capitalize，只多认土耳其语的 i 和荷兰语开头的
+ * ij（两个字母一起大写）。
  * 不用 toLocaleUpperCase：希腊语首字母要留着重音。
  */
 export function capitalizeShown(text: string): string {
   // 没有名字可显示时原样返回；Utils.capitalize 遇空串会抛错。
   if (text === '') {
     return text;
+  }
+  if (current === 'nl' && text.startsWith('ij')) {
+    return `IJ${text.slice(2)}`;
   }
   return current === 'tr' && text.startsWith('i') ? `İ${text.slice(1)}` : Utils.capitalize(text);
 }

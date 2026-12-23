@@ -126,6 +126,34 @@ export function emptyKeys(en: unknown, translation: unknown): string[] {
   );
 }
 
+// 句子之间不用空格的语言，不比句首句末的空格。
+const NO_SPACES: readonly LanguageCode[] = ['zh-Hans', 'zh-Hant', 'ja'];
+
+/**
+ * 不用懂这门语言就能认出的错：译者写给核对人的备注留在了译文里（空格、叹号、紧跟字母）、
+ * 多打的空格、句首或句末的空格和英文不一样（这种空格用来和前后的文字隔开）。
+ */
+export function typingProblems(en: unknown, translation: unknown, code: LanguageCode): string[] {
+  const english = new Map(leaves(en));
+  return leaves(translation).flatMap(([key, text]) => {
+    const source = english.get(key) ?? english.get(key.replace(/\.\w+$/, '.other'));
+    if (source === undefined) {
+      return [];
+    }
+    const spaced = !NO_SPACES.includes(code);
+    return [
+      ...(/\s!\p{L}/u.test(text) ? [`${key} 里像是混进了译者的备注`] : []),
+      ...(text.includes('  ') ? [`${key} 里有连着的两个空格`] : []),
+      ...(spaced && text.startsWith(' ') !== source.startsWith(' ')
+        ? [`${key} 句首的空格和英文不一样`]
+        : []),
+      ...(spaced && text.endsWith(' ') !== source.endsWith(' ')
+        ? [`${key} 句末的空格和英文不一样`]
+        : []),
+    ];
+  });
+}
+
 /** 和英文一字不差的键。英文里除了占位没有两个连着的字母时不算。 */
 export function sameAsEnglish(en: unknown, translation: unknown): string[] {
   const english = new Map(leaves(en));

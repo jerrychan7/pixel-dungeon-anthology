@@ -30,6 +30,7 @@ import {
   sameAsEnglish,
   scopeOf,
   translatedCodes,
+  typingProblems,
 } from './lib/i18n/tables.ts';
 import { glossaryOf } from './lib/i18n/glossary.ts';
 import { compareBaseline, readBaseline, translatedLines } from './lib/i18n/glossary-lines.ts';
@@ -140,6 +141,7 @@ for (const dir of i18nDirs(root)) {
           ]
         : []),
       ...emptyKeys(en, translation).map((key) => `空的译文 ${key}`),
+      ...typingProblems(en, translation, code),
       ...(code === 'zh-Hans' || code === 'zh-Hant'
         ? leaves(translation).flatMap(([key, text]) =>
             punctuationProblems(scopeOf(dir), key, text).map(

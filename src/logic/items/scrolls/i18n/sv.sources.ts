@@ -1,0 +1,105 @@
+// 每条瑞典语出自哪个仓库的哪一条，测试按它逐条核对。新写的。
+
+import type { TranslationSources } from '@shared/i18n';
+import type { en } from './en';
+
+export default {
+  'Scroll.blinded': ['shattered', 'items.scrolls.scroll.blinded'],
+  'Scroll.unknownName': { own: '自译，未经母语者审校' },
+  'Scroll.unknownInfo': { own: '自译，未经母语者审校' },
+  'InventoryScroll.warning': { own: '自译，未经母语者审校' },
+  'InventoryScroll.yes': {
+    from: ['shattered', 'items.scrolls.inventoryscroll.yes'],
+    edits: [['Ja, jag är positiv', 'Ja, jag är säker']],
+    reason: '英文“我确定”，原译作“我很乐观”',
+  },
+  'InventoryScroll.no': ['shattered', 'items.scrolls.inventoryscroll.no'],
+  'InventoryScroll.title': ['shattered', 'items.quest.escapecrystal.prompt'],
+  'ScrollOfChallenge.name': ['shattered', 'items.scrolls.exotic.scrollofchallenge.name'],
+  'ScrollOfChallenge.roar': { own: '自译，未经母语者审校' },
+  'ScrollOfChallenge.info': { own: '自译，未经母语者审校' },
+  'ScrollOfEnchantment.glows': { own: '自译，未经母语者审校' },
+  'ScrollOfEnchantment.name': { own: '自译，未经母语者审校' },
+  'ScrollOfEnchantment.title': { own: '自译，未经母语者审校' },
+  'ScrollOfEnchantment.info': { own: '自译，未经母语者审校' },
+  'ScrollOfIdentify.name': ['shattered', 'items.scrolls.scrollofidentify.name'],
+  'ScrollOfIdentify.title': { own: '自译，未经母语者审校' },
+  'ScrollOfIdentify.itIs': { own: '自译，未经母语者审校' },
+  'ScrollOfIdentify.info': { own: '自译，未经母语者审校' },
+  'ScrollOfLullaby.name': ['shattered', 'items.scrolls.scrolloflullaby.name'],
+  'ScrollOfLullaby.melody': { own: '自译，未经母语者审校' },
+  'ScrollOfLullaby.one': { own: '自译，未经母语者审校' },
+  'ScrollOfLullaby.many': { own: '自译，未经母语者审校' },
+  'ScrollOfLullaby.info': { own: '自译，未经母语者审校' },
+  'ScrollOfMagicMapping.layout': {
+    from: ['shattered', 'items.scrolls.scrollofmagicmapping.layout'],
+    edits: [['Du är nu medveten om nivåns layout.', 'Du känner nu till våningens utformning.']],
+    reason: '英文 level 指楼层，原译作“等级”（nivå）',
+  },
+  'ScrollOfMagicMapping.name': {
+    from: ['shattered', 'items.scrolls.scrollofmagicmapping.name'],
+    edits: [['Skriftrulle med magisk kartläggning', 'skriftrulle med magisk kartläggning']],
+    reason: '订正误译、语法、主角性别指代或措辞',
+  },
+  'ScrollOfMagicMapping.info': {
+    from: ['shattered', 'items.scrolls.scrollofmagicmapping.desc'],
+    edits: [
+      [
+        'När denna skriftrulle läses kommer en kristallklar bild att etsas in i ditt minne, varna dig för den exakta utformningen av nivån och avslöja alla dolda hemligheter. Platserna för föremål och varelser kommer att förbli okända.',
+        'När denna skriftrulle läses kommer en kristallklar bild att etsas in i ditt minne, visa dig våningens exakta utformning och avslöja alla dolda hemligheter. Platserna för föremål och varelser kommer att förbli okända.',
+      ],
+    ],
+    reason: 'alerting you to 原译作“警告你提防”，楼层写成了“等级”（nivå）',
+  },
+  'ScrollOfMirrorImage.name': ['shattered', 'items.scrolls.scrollofmirrorimage.name'],
+  'ScrollOfMirrorImage.info': { own: '自译，未经母语者审校' },
+  'ScrollOfPsionicBlast.name': { own: '自译，未经母语者审校' },
+  'ScrollOfPsionicBlast.info': { own: '自译，未经母语者审校' },
+  'ScrollOfRecharging.name': {
+    from: ['shattered', 'items.scrolls.scrollofrecharging.name'],
+    edits: [['Skriftrulle för uppladdning', 'skriftrulle för uppladdning']],
+    reason: '订正误译、语法、主角性别指代或措辞',
+  },
+  'ScrollOfRecharging.nothing': { own: '自译，未经母语者审校' },
+  'ScrollOfRecharging.info': { own: '自译，未经母语者审校' },
+  'ScrollOfRecharging.charged.one': { own: '自译，未经母语者审校' },
+  'ScrollOfRecharging.charged.other': { own: '自译，未经母语者审校' },
+  'ScrollOfRemoveCurse.cleansed': { own: '自译，未经母语者审校' },
+  'ScrollOfRemoveCurse.notCleansed': { own: '自译，未经母语者审校' },
+  'ScrollOfRemoveCurse.name': ['shattered', 'items.scrolls.scrollofremovecurse.name'],
+  'ScrollOfRemoveCurse.info': { own: '自译，未经母语者审校' },
+  'ScrollOfTeleportation.teleported': {
+    from: ['shattered', 'items.scrolls.scrollofteleportation.tele'],
+    edits: [
+      [
+        'På ett ögonblick blev du teleporterad till en annan plats på nivån.',
+        'På ett ögonblick blev du teleporterad till en annan plats på våningen.',
+      ],
+    ],
+    reason: '英文 level 指楼层，原译作“等级”（nivå）',
+  },
+  'ScrollOfTeleportation.noTeleport': { own: '自译，未经母语者审校' },
+  'ScrollOfTeleportation.name': ['shattered', 'items.scrolls.scrollofteleportation.name'],
+  'ScrollOfTeleportation.info': { own: '自译，未经母语者审校' },
+  'ScrollOfTerror.name': ['shattered', 'items.scrolls.scrollofterror.name'],
+  'ScrollOfTerror.flash': ['shattered', 'items.scrolls.scrollofterror.none'],
+  'ScrollOfTerror.one': {
+    from: ['shattered', 'items.scrolls.scrollofterror.one'],
+    edits: [
+      [
+        'Skriftrullen avger en lysande blixt av rött ljus och %s flyr!',
+        'Skriftrullen avger en lysande blixt av rött ljus. Flyr: {name}!',
+      ],
+    ],
+    reason: '订正误译、语法、主角性别指代或措辞',
+  },
+  'ScrollOfTerror.many': ['shattered', 'items.scrolls.scrollofterror.many'],
+  'ScrollOfTerror.info': { own: '自译，未经母语者审校' },
+  'ScrollOfUpgrade.looksBetter': { own: '自译，未经母语者审校' },
+  'ScrollOfUpgrade.name': ['shattered', 'items.scrolls.scrollofupgrade.name'],
+  'ScrollOfUpgrade.title': { own: '自译，未经母语者审校' },
+  'ScrollOfUpgrade.info': { own: '自译，未经母语者审校' },
+  'ScrollOfWipeOut.blinded': ['shattered', 'items.scrolls.scroll.blinded'],
+  'ScrollOfWipeOut.name': { own: '自译，未经母语者审校' },
+  'ScrollOfWipeOut.info': { own: '自译，未经母语者审校' },
+} satisfies TranslationSources<typeof en>;

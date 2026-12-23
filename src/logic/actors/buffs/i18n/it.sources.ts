@@ -1,0 +1,48 @@
+// 每条意大利语出自哪个仓库的哪一条，测试按它逐条核对。新写的。
+
+import type { TranslationSources } from '@shared/i18n';
+import type { en } from './en';
+
+export default {
+  'Amok.name': ['shattered', 'actors.buffs.amok.name'],
+  'Barkskin.name': ['shattered', 'actors.buffs.barkskin.name'],
+  'Bleeding.name': ['shattered', 'actors.buffs.bleeding.name'],
+  'Bleeding.death': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'Blindness.name': ['shattered', 'actors.buffs.blindness.name'],
+  'Burning.burnsUp': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'Burning.death': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'Burning.name': ['shattered', 'actors.buffs.burning.name'],
+  'Charm.name': ['shattered', 'actors.buffs.charm.name'],
+  'Combo.hit': ['shattered', 'actors.buffs.combo.combo'],
+  'Combo.name': ['shattered', 'actors.buffs.combo.name'],
+  'Cripple.name': ['shattered', 'actors.buffs.cripple.name'],
+  'Frost.name': ['shattered', 'actors.buffs.frost.name'],
+  'Fury.name': ['shattered', 'actors.buffs.combo$combomove.fury.name'],
+  'GasesImmunity.name': { own: '自译，未经母语者审校' },
+  'Hunger.hungry': ['shattered', 'actors.buffs.hunger.onhungry'],
+  'Hunger.starving': ['shattered', 'actors.buffs.hunger.onstarving'],
+  'Hunger.death': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'Hunger.hungryName': ['shattered', 'actors.buffs.hunger.hungry'],
+  'Hunger.starvingName': ['shattered', 'actors.buffs.hunger.starving'],
+  'Invisibility.name': ['shattered', 'actors.buffs.invisibility.name'],
+  'Levitation.name': {
+    from: ['shattered', 'actors.buffs.levitation.name'],
+    edits: [['levitazione', 'in levitazione']],
+    reason: '按术语对照表、标点和语法，订正原译文',
+  },
+  'Light.name': ['shattered', 'actors.buffs.light.name'],
+  'MindVision.name': ['shattered', 'actors.buffs.mindvision.name'],
+  'Ooze.killed': ['shattered', 'actors.char.kill'],
+  'Ooze.name': ['shattered', 'actors.buffs.ooze.name'],
+  'Paralysis.name': ['shattered', 'actors.buffs.paralysis.name'],
+  'Poison.name': ['shattered', 'actors.buffs.poison.name'],
+  'Poison.death': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'Rage.name': { own: '自译，未经母语者审校' },
+  'Roots.name': ['shattered', 'actors.buffs.roots.name'],
+  'Shadows.name': ['shattered', 'actors.buffs.shadows.name'],
+  'Slow.name': ['shattered', 'actors.buffs.slow.name'],
+  'SnipersMark.name': { own: '自译，未经母语者审校' },
+  'Terror.name': { own: '自译，未经母语者审校' },
+  'Vertigo.name': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'Weakness.name': ['shattered', 'actors.buffs.weakness.name'],
+} satisfies TranslationSources<typeof en>;

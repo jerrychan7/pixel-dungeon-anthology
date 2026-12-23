@@ -71,7 +71,11 @@ export default {
     reason: '按术语对照表统一，顺带改错字和语法',
   },
   'HeroClass.magePerk2': ['remixed', 'HeroClass_MagPerks_1'],
-  'HeroClass.magePerk3': ['remixed', 'HeroClass_MagPerks_2'],
+  'HeroClass.magePerk3': {
+    from: ['remixed', 'HeroClass_MagPerks_2'],
+    edits: [],
+    reason: '去掉原译文里多打的空格',
+  },
   'HeroClass.magePerk4': ['remixed', 'HeroClass_MagPerks_3'],
   'HeroClass.magePerk5': {
     from: ['remixed', 'HeroClass_MagPerks_5'],

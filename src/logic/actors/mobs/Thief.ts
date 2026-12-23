@@ -111,7 +111,10 @@ export class Thief extends Mob {
     let desc = t('Thief.desc');
 
     if (this.item !== null) {
-      desc += t('Thief.carries', { name: capitalizeShown(this.name), item: this.item.name() });
+      // 原版把名字首字母大写后填在句首。有的语言把名字放在句中，这里改成给整句（开头两个换行之后）
+      // 转首字母大写，英文结果相同。
+      const carries = t('Thief.carries', { name: this.name, item: this.item.name() });
+      desc += carries.replace(/\S[\s\S]*/, (sentence) => capitalizeShown(sentence));
     }
 
     return desc;

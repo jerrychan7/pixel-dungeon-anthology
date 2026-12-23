@@ -1,0 +1,98 @@
+// 每条捷克语出自哪个仓库的哪一条，测试按它逐条核对。新写的。
+
+import type { TranslationSources } from '@shared/i18n';
+import type { en } from './en';
+
+export default {
+  'Potion.harmfulTitle': ['shattered', 'items.potions.potion.harmful'],
+  'Potion.beneficialTitle': {
+    from: ['shattered', 'items.potions.potion.beneficial'],
+    edits: [['Prospěšný lektvar!', 'Prospěšný lektvar']],
+    reason: '订正误译、语法、主角性别指代或措辞',
+  },
+  'Potion.yes': {
+    from: ['shattered', 'items.potions.potion.yes'],
+    edits: [['Ano, vím co dělám', 'Ano, vím, co dělám']],
+    reason: '订正误译、语法、主角性别指代或措辞',
+  },
+  'Potion.no': ['shattered', 'items.potions.potion.no'],
+  'Potion.sureDrink': ['shattered', 'items.potions.potion.sure_drink'],
+  'Potion.sureThrow': ['shattered', 'items.potions.potion.sure_throw'],
+  'Potion.shatter': { own: '自译，未经母语者审校' },
+  'Potion.unknownName': { own: '自译，未经母语者审校' },
+  'Potion.unknownInfo': { own: '自译，未经母语者审校' },
+  'Potion.colors.turquoise': { own: '自译，未经母语者审校' },
+  'Potion.colors.crimson': { own: '自译，未经母语者审校' },
+  'Potion.colors.azure': { own: '自译，未经母语者审校' },
+  'Potion.colors.jade': { own: '自译，未经母语者审校' },
+  'Potion.colors.golden': { own: '自译，未经母语者审校' },
+  'Potion.colors.magenta': { own: '自译，未经母语者审校' },
+  'Potion.colors.charcoal': { own: '自译，未经母语者审校' },
+  'Potion.colors.ivory': { own: '自译，未经母语者审校' },
+  'Potion.colors.amber': { own: '自译，未经母语者审校' },
+  'Potion.colors.bistre': { own: '自译，未经母语者审校' },
+  'Potion.colors.indigo': { own: '自译，未经母语者审校' },
+  'Potion.colors.silver': { own: '自译，未经母语者审校' },
+  'PotionOfExperience.name': ['shattered', 'items.potions.potionofexperience.name'],
+  'PotionOfExperience.desc': ['shattered', 'items.potions.potionofexperience.desc'],
+  'PotionOfFrost.name': ['shattered', 'items.potions.potionoffrost.name'],
+  'PotionOfFrost.desc': { own: '自译，未经母语者审校' },
+  'PotionOfHealing.name': ['shattered', 'items.potions.potionofhealing.name'],
+  'PotionOfHealing.desc': { own: '自译，未经母语者审校' },
+  'PotionOfHealing.apply': { own: '自译，未经母语者审校' },
+  'PotionOfInvisibility.name': ['shattered', 'items.potions.potionofinvisibility.name'],
+  'PotionOfInvisibility.desc': { own: '自译，未经母语者审校' },
+  'PotionOfInvisibility.apply': ['shattered', 'items.potions.potionofinvisibility.invisible'],
+  'PotionOfLevitation.name': ['shattered', 'items.potions.potionoflevitation.name'],
+  'PotionOfLevitation.desc': { own: '自译，未经母语者审校' },
+  'PotionOfLevitation.apply': ['shattered', 'items.potions.potionoflevitation.float'],
+  'PotionOfLiquidFlame.name': ['shattered', 'items.potions.potionofliquidflame.name'],
+  'PotionOfLiquidFlame.desc': ['shattered', 'items.potions.potionofliquidflame.desc'],
+  'PotionOfMight.name': { own: '自译，未经母语者审校' },
+  'PotionOfMight.apply': { own: '自译，未经母语者审校' },
+  'PotionOfMight.desc': { own: '自译，未经母语者审校' },
+  'PotionOfMight.status': { own: '自译，未经母语者审校' },
+  'PotionOfMindVision.name': ['shattered', 'items.potions.potionofmindvision.name'],
+  'PotionOfMindVision.desc': ['shattered', 'items.potions.potionofmindvision.desc'],
+  'PotionOfMindVision.others': ['shattered', 'items.potions.potionofmindvision.see_mobs'],
+  'PotionOfMindVision.alone': {
+    from: ['shattered', 'items.potions.potionofmindvision.see_none'],
+    edits: [
+      [
+        'Dokážeš s jistotou říct, že jsi na tomto patře v tuto chvíli o samotě.',
+        'Dokážeš s jistotou říct, že jsi na tomto podlaží v tuto chvíli o samotě.',
+      ],
+    ],
+    reason: '订正误译、语法、主角性别指代或措辞',
+  },
+  'PotionOfParalyticGas.name': ['shattered', 'items.potions.potionofparalyticgas.name'],
+  'PotionOfParalyticGas.desc': {
+    from: ['shattered', 'items.potions.potionofparalyticgas.desc'],
+    edits: [
+      [
+        'Při kontaktu se vzduchem se kapalina v této lahvičce vypaří do znecitlivujícího žlutého oparu. Každý, kdo plyn vdechne, bude okamžitě paralyzován, nebude schopen se vůbec pohybovat a to i chvíli po tom, co se plyn rozptýlí. Lektvar můžeš hodit po vzdálených nepřátelích a tím je v efektu plynu zachytit.',
+        'Při kontaktu se vzduchem se kapalina v této lahvičce vypaří do znecitlivujícího žlutého oparu. Každý, kdo plyn vdechne, bude okamžitě paralyzován, nebude schopen se vůbec pohybovat, a to i chvíli po tom, co se plyn rozptýlí. Lektvar můžeš hodit po vzdálených nepřátelích a tím je v efektu plynu zachytit.',
+      ],
+    ],
+    reason: '订正误译、语法、主角性别指代或措辞',
+  },
+  'PotionOfPurity.name': { own: '自译，未经母语者审校' },
+  'PotionOfPurity.desc': { own: '自译，未经母语者审校' },
+  'PotionOfPurity.freshness': ['shattered', 'items.potions.potionofpurity.freshness'],
+  'PotionOfPurity.noSmell': { own: '自译，未经母语者审校' },
+  'PotionOfStrength.name': ['shattered', 'items.potions.potionofstrength.name'],
+  'PotionOfStrength.desc': ['shattered', 'items.potions.potionofstrength.desc'],
+  'PotionOfStrength.apply': { own: '自译，未经母语者审校' },
+  'PotionOfStrength.status': { own: '自译，未经母语者审校' },
+  'PotionOfToxicGas.name': ['shattered', 'items.potions.potionoftoxicgas.name'],
+  'PotionOfToxicGas.desc': {
+    from: ['shattered', 'items.potions.potionoftoxicgas.desc'],
+    edits: [
+      [
+        'Odzátkování nebo roztříštění této přetlakované skleničky způsobí, že její obsah vybuchne ve smrtící oblak toxického zeleného plynu. Možná bude rozumné jej hodit po vzdálených nepřátelích, než ho otevírat v ruce.',
+        'Odzátkování nebo roztříštění této přetlakované skleničky způsobí, že její obsah vybuchne ve smrtící oblak toxického zeleného plynu. Možná bude rozumnější jej hodit po vzdálených nepřátelích, než ho otevírat v ruce.',
+      ],
+    ],
+    reason: '订正误译、语法、主角性别指代或措辞',
+  },
+} satisfies TranslationSources<typeof en>;

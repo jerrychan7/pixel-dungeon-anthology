@@ -39,7 +39,7 @@ export default {
   RankingsScene: {
     title: 'Meilleures parties',
     noGames: "Aucune partie n'a encore été jouée.",
-    total: 'Parties jouées :',
+    total: 'Parties jouées : ',
     noInfo: 'Aucune information supplémentaire',
     unreadable: 'Impossible de lire le classement.',
   },
