@@ -19,7 +19,9 @@ function prepare(): void {
 }
 
 function goTo(play: Play, cell: number): void {
-  for (let i = 0; i < 200 && !isLeaving() && Dungeon.hero.pos !== cell; i += 1) {
+  // 走得到的目标几次就到。睡着的怪堵住路时，英雄点一次会来回走上几十个回合也到不了，
+  // 点多了只是让这个测试变慢，所以最多点 10 次。
+  for (let i = 0; i < 10 && !isLeaving() && Dungeon.hero.pos !== cell; i += 1) {
     GameInput.tapCell(cell);
     play.settle();
   }
