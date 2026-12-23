@@ -188,6 +188,7 @@
 | 日志补句号时不认右引号，出现引号后面又一个句号 | [hud.test.ts](../../src/ui/hud/hud.test.ts) 里列了认得的引号；新语言的句末标点加进这条测试 |
 | 整句缺译文、名字有译文，拼出两种文字混在一起的句子 | [i18n.test.ts](../../src/shared/i18n.test.ts) 守住回退的做法；新的名字参数名忘了加进 `NAME_PARAMS` 时人看 |
 | 语言还没定下来就载了字体 | [app-fonts-wiring.test.ts](../../src/ui/app-fonts-wiring.test.ts) |
+| 同一类里两样东西译名相同（两种附魔、两件武器） | `pnpm run i18n` 按附魔、刻印、戒指、药水、卷轴、法杖、武器、状态查；分组在 [tables.ts](../../scripts/lib/i18n/tables.ts) 的 `NAME_GROUPS`。跨类的重名人看 |
 | 漏译（整条或一部分仍是英文） | `pnpm run i18n` 列出整条和英文相同的；只剩几个词没翻的人看 |
 | 大写没按当前语言转 | [i18n.test.ts](../../src/shared/i18n.test.ts) 守住取大写的函数；新写的显示处有没有用它人看 |
 | 译文里有字体没有的字 | `pnpm test` 和打包的缺字检查 |
