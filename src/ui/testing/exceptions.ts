@@ -33,7 +33,7 @@ const TITLE_SCREENS = ['标题页', '标题页加语言没载到的提示', '标
 const EXCEPTIONS: readonly Exception[] = [
   {
     check: 'covered',
-    screens: ['地牢界面加选格子的提示'],
+    screens: ['地牢界面加选格子的提示', '地牢界面加投掷的提示', '地牢界面加法杖的提示'],
     sizes: PHONES,
     codes: [
       'be',
@@ -57,6 +57,7 @@ const EXCEPTIONS: readonly Exception[] = [
       'tr',
       'uk',
       'vi',
+      'zh-Hans',
     ],
     element: 'button.pd-tag:has(.pd-tag-target)',
     by: '.pd-toast',

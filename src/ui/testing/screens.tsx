@@ -14,6 +14,7 @@ import { t as heroText } from '@logic/actors/hero/i18n';
 import { t as mobText } from '@logic/actors/mobs/i18n';
 import { t as npcText } from '@logic/actors/mobs/npcs/i18n';
 import { t as itemText } from '@logic/items/i18n';
+import { t as wandText } from '@logic/items/wands/i18n';
 import { t as featureText } from '@logic/levels/features/i18n';
 import { Play } from '@logic/testing/play';
 import type { LanguageCode } from '@shared/languages';
@@ -570,6 +571,8 @@ function hudScreens(): Screen[] {
   return [
     inDungeon('地牢界面', CROWDED, none, { hud: true }),
     prompt('地牢界面加选格子的提示', () => hudText('Toolbar.examinePrompt')),
+    prompt('地牢界面加投掷的提示', () => itemText('Item.throwPrompt')),
+    prompt('地牢界面加法杖的提示', () => wandText('Wand.prompt')),
     inDungeon('地牢界面，动作进行中', ['BusyIndicator'], ({ hud, frame }) => {
       const view = { ...GameQueries.hud(), ready: false };
       const real = { ...GameQueries };
