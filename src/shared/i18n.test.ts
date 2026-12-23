@@ -77,14 +77,14 @@ test('按语言取词、填参数', () => {
   expect(t('Item.prompt')).toBe('[[Choose]]');
 });
 
-export const partial = { Color: { red: '赤' } } satisfies Translation<typeof en, 'it'>;
+export const partial = { Color: { red: '赤' } } satisfies Translation<typeof en, 'he'>;
 export const partialExtra = {
   // @ts-expect-error 未完成的语言也不能多键
   Color: { pink: '桃' },
-} satisfies Translation<typeof en, 'it'>;
+} satisfies Translation<typeof en, 'he'>;
 
 test('未完成的语言缺的键显示英文', () => {
-  setLanguage('it', { x: partial });
+  setLanguage('he', { x: partial });
   expect([t('Color.red'), t('Color.blue'), t('Item.full', { item: '剣' })]).toEqual([
     '赤',
     'blue',

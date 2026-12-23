@@ -1,4 +1,4 @@
-// 每条Italiano出自哪个仓库的哪一条，测试按它逐条核对。新写的。
+// 每条意大利语出自哪个仓库的哪一条，测试按它逐条核对。新写的。
 
 import type { TranslationSources } from '@shared/i18n';
 import type { en } from './en';
