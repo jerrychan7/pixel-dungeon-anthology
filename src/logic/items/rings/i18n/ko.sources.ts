@@ -5,11 +5,28 @@ import type { en } from './en';
 
 // 第三项是取用时去掉的后缀。own 是没照抄的原因。
 export default {
-  'Ring.identify': ['remixed', 'Ring_Identify'],
+  'Ring.identify': {
+    from: ['remixed', 'Ring_Identify'],
+    edits: [
+      ['%1$s 에', '%1$s에'],
+      ['%2$s이다', '%2$s(이)다'],
+      ['정체를 알게', '정체를 감정하게'],
+    ],
+    reason: '按术语表统一用词',
+  },
+  'Ring.unequipTitle': { own: '自译，未经母语者审校' },
+  'Ring.unequipMessage': { own: '自译，未经母语者审校' },
   'Ring.known': ['shattered', 'items.rings.ring.known'],
-  'Ring.tightens': ['remixed', 'Ring_Info2'],
+  'Ring.tightens': {
+    from: ['remixed', 'Ring_Info2'],
+    edits: [['%s 이/가', '%s이(가)']],
+    reason: '统一韩语助词写法',
+  },
+  'Ring.broken': { own: '自译，未经母语者审校' },
   'Ring.unknownName': ['remixed', 'Ring_Name'],
   'Ring.unknownInfo': ['remixed', 'Ring_Info'],
+  'Ring.onFinger': { own: '自译，未经母语者审校' },
+  'Ring.onFingerCursed': { own: '自译，未经母语者审校' },
   'Ring.lurking': ['remixed', 'Ring_Info4'],
   'Ring.gems.diamond': ['remixed', 'Ring_Gems_0'],
   'Ring.gems.opal': ['remixed', 'Ring_Gems_1'],
@@ -32,7 +49,11 @@ export default {
   'RingOfEvasion.name': ['shattered', 'items.rings.ringofevasion.name'],
   'RingOfEvasion.info': ['remixed', 'RingOfEvasion_Info'],
   'RingOfHaggler.name': ['remixed', 'RingOfHaggler_Name'],
-  'RingOfHaggler.info': ['remixed', 'RingOfHaggler_Info'],
+  'RingOfHaggler.info': {
+    from: ['remixed', 'RingOfHaggler_Info'],
+    edits: [['상점주인에게', '상점 주인에게']],
+    reason: '按术语表统一用词',
+  },
   'RingOfHaste.name': ['shattered', 'items.rings.ringofhaste.name'],
   'RingOfHaste.info': ['remixed', 'RingOfHaste_Info'],
   'RingOfHerbalism.name': ['remixed', 'RingOfHerbalism_Name'],
@@ -40,7 +61,14 @@ export default {
   'RingOfMending.name': ['remixed', 'RingOfMending_Name'],
   'RingOfMending.info': ['remixed', 'RingOfMending_Info'],
   'RingOfPower.name': ['remixed', 'RingOfPower_Name'],
-  'RingOfPower.info': ['remixed', 'RingOfPower_Info'],
+  'RingOfPower.info': {
+    from: ['remixed', 'RingOfPower_Info'],
+    edits: [
+      ['마법봉이 이', '마법 막대가 이'],
+      ['마법봉의', '마법 막대의'],
+    ],
+    reason: '按术语表统一用词',
+  },
   'RingOfSatiety.name': ['remixed', 'RingOfSatiety_Name'],
   'RingOfSatiety.info': ['remixed', 'RingOfSatiety_Info'],
   'RingOfShadows.name': ['remixed', 'RingOfShadows_Name'],

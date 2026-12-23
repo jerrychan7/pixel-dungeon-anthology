@@ -39,6 +39,9 @@ export default {
   Fury: {
     name: '격노',
   },
+  GasesImmunity: {
+    name: '가스 면역',
+  },
   Hunger: {
     hungry: '당신은 배가 고프다.',
     starving: '당신은 너무 굶주렸다!',
@@ -69,6 +72,9 @@ export default {
     name: '중독',
     death: '당신은 중독사하였다...',
   },
+  Rage: {
+    name: '분노로 눈이 멂',
+  },
   Roots: {
     name: '속박',
   },
@@ -77,6 +83,12 @@ export default {
   },
   Slow: {
     name: '감속',
+  },
+  SnipersMark: {
+    name: '저격수의 표식',
+  },
+  Terror: {
+    name: '공포',
   },
   Vertigo: {
     name: '현기증',

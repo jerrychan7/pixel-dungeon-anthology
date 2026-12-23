@@ -7,20 +7,37 @@ import type { Translation } from '@shared/i18n';
 export default {
   Toolbar: {
     examinePrompt: '검사할 타일을 선택하세요.',
+    label: '도구 모음',
     wait: '대기',
     search: '탐색',
+    examine: '조사',
     inventory: '인벤토리',
   },
   QuickSlot: {
     selectItem: '퀵슬롯에 등록할 아이템을 선택하세요.',
+    empty: '빈 단축 칸',
+  },
+  AttackIndicator: {
+    attack: '{name} 공격',
   },
   Banner: {
     gameOver: '게임 오버',
+    bossSlain: '보스 처치',
+  },
+  BusyIndicator: {
+    busy: '처리 중',
+  },
+  DangerIndicator: {
+    visibleEnemies: '보이는 적: {count}',
   },
   LootIndicator: {
     pickUp: '줍기',
   },
+  ResumeButton: {
+    resume: '계속하기',
+  },
   StatusPane: {
+    hero: '영웅',
     health: '체력',
     menu: '메뉴',
   },

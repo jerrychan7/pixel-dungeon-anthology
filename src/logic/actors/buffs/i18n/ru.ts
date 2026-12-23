@@ -39,6 +39,9 @@ export default {
   Fury: {
     name: 'Ярость',
   },
+  GasesImmunity: {
+    name: 'Иммунитет к газам',
+  },
   Hunger: {
     hungry: 'Вы слегка голодны.',
     starving: 'Вы очень голодны!',
@@ -69,6 +72,9 @@ export default {
     name: 'отравлен',
     death: 'Вы умерли от отравления...',
   },
+  Rage: {
+    name: 'Ослеплен яростью',
+  },
   Roots: {
     name: 'укоренен',
   },
@@ -77,6 +83,12 @@ export default {
   },
   Slow: {
     name: 'замедлен',
+  },
+  SnipersMark: {
+    name: 'метка снайпера',
+  },
+  Terror: {
+    name: 'в ужасе',
   },
   Vertigo: {
     name: 'головокружение',

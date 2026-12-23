@@ -7,5 +7,15 @@ import type { Translation } from '@shared/i18n';
 export default {
   ItemSlot: {
     empty: 'пусто',
+    depth: 'уровень {depth}',
+    strength: 'сила {strength}',
+    strengthTypical: 'сила {strength} (обычно)',
+    tooHeavy: 'слишком тяжело',
+    level: 'уровень {level}',
+    equipped: 'надето',
+    cursed: 'проклято',
+    unidentified: 'не распознано',
+    durability: 'прочность {green} из {total}',
+    separator: ', ',
   },
 } satisfies Translation<typeof en, 'ru'>;

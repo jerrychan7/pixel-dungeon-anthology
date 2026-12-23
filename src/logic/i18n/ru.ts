@@ -10,10 +10,14 @@ export default {
     newSuper: 'Новый суперзначок: {badge}',
     new: 'Новый значок: {badge}',
   },
+  GameQueries: {
+    itemGone: 'Предмета уже нет',
+  },
   Journal: {
-    wellOfHealth: 'источник жизни',
+    wellOfHealth: 'источник здоровья',
     wellOfAwareness: 'источник мудрости',
     wellOfTransmutation: 'Источник Трансмутации',
+    sacrificialFire: 'Жертвенный зал',
     alchemy: 'Алхимический котёл',
     garden: 'тайный сад',
     statue: 'живая статуя',
@@ -23,6 +27,8 @@ export default {
     imp: 'предприимчивый бес',
   },
   LevelChange: {
+    welcome: 'Добро пожаловать на уровень {depth} Pixel Dungeon!',
+    welcomeBack: 'С возвращением на уровень {depth} Pixel Dungeon!',
     nightMode: 'Будь начеку, ведь ночью подземелье куда опаснее!',
     chasm: 'Ваши шаги эхом отдаются под сводами подземелья.',
     water: 'Ты слышишь плеск воды поблизости.',

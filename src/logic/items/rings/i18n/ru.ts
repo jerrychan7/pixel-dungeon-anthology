@@ -8,11 +8,17 @@ import type { Translation } from '@shared/i18n';
 export default {
   Ring: {
     identify: 'ты достаточно хорошо знаком с предметом {item}, чтобы его опознать. Это {result}.',
+    unequipTitle: 'Сними одно кольцо',
+    unequipMessage: 'Можно носить только два кольца одновременно. Сними одно из надетых.',
     known: 'Это {item}',
     tightens: 'Проклятое {item} не снять. Боль.',
+    broken: '{item} (сломан.)',
     unknownName: 'кольцо с {gem}',
     unknownInfo:
       'Это металлическое колечко украшено переливающимся на свету {gem}. Кто знает, какой эффект оно может оказать при надевании?',
+    onFinger: '{desc}\n\nНа твоём пальце: {name}.',
+    onFingerCursed:
+      '{desc}\n\nНа твоём пальце: {name}. Это кольцо проклято, и снять его ты не в силах.',
     lurking: '{desc}\n\nТы чувствуешь зловещую магию, затаившуюся внутри предмета {name}.',
     gems: {
       diamond: 'бриллиантом',

@@ -7,5 +7,15 @@ import type { Translation } from '@shared/i18n';
 export default {
   ItemSlot: {
     empty: '없음',
+    depth: '{depth}층',
+    strength: '힘 {strength}',
+    strengthTypical: '힘 {strength} (일반)',
+    tooHeavy: '너무 무거움',
+    level: '레벨 {level}',
+    equipped: '착용 중',
+    cursed: '저주받음',
+    unidentified: '미감정',
+    durability: '내구도 {total} 중 {green}',
+    separator: ', ',
   },
 } satisfies Translation<typeof en, 'ko'>;

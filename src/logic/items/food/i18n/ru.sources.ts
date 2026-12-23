@@ -12,8 +12,10 @@ export default {
   'Food.info': ['shattered', 'items.food.food.desc'],
   'FrozenCarpaccio.name': ['shattered', 'items.food.frozencarpaccio.name'],
   'FrozenCarpaccio.invisible': ['shattered', 'items.food.frozencarpaccio.invis'],
+  'FrozenCarpaccio.harden': ['shattered', 'items.food.frozencarpaccio.hard'],
   'FrozenCarpaccio.refresh': ['shattered', 'items.food.frozencarpaccio.refresh'],
   'FrozenCarpaccio.better': ['shattered', 'items.food.frozencarpaccio.better'],
+  'FrozenCarpaccio.info': ['shattered', 'items.food.frozencarpaccio.desc'],
   'MysteryMeat.name': ['shattered', 'items.food.mysterymeat.name'],
   'MysteryMeat.eaten': ['shattered', 'items.food.mysterymeat.eat_msg'],
   'MysteryMeat.hot': ['shattered', 'items.food.mysterymeat.hot'],
@@ -25,7 +27,9 @@ export default {
   'OverpricedRation.eaten': ['shattered', 'items.food.pasty$fishleftover.eat_msg'],
   'OverpricedRation.info': {
     from: ['remixed', 'OverpricedRation_Info'],
-    reason: '更高次序仓库里同一句英文用在别的东西上，不套用',
+    reason: '更高次序仓库里同一句英文用在别的东西上，不套用；按术语表统一用词',
+    edits: [['обычный сухпаёк', 'обычный рацион пищи']],
   },
   'Pasty.name': ['shattered', 'items.food.pasty.name'],
+  'Pasty.info': ['remixed', 'Pasty_Info'],
 } satisfies TranslationSources<typeof en>;

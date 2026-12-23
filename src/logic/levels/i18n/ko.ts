@@ -48,6 +48,7 @@ export default {
     lockedExitDesc: '아래층으로 내려가는 무거운 벽돌 계단이다.',
     barricadeDesc:
       '이 나무 장애물은 수 년에 걸쳐 굳건하게 길을 막고 있지만 그 동안 바싹 마른 것 같다. 불이 잘 붙을까?',
+    signDesc: '여기서는 글씨를 읽을 수 없다.',
     trapDesc: '숨겨진 발판을 디디면 함정이 발동한다.',
     inactiveTrapDesc: '이 함정은 이전에 작동되어서 더 이상 위험하지 않다.',
     statueDesc: '누군가가 이 장소를 꾸미려고 했지만, 확실히 실패한 것 같다.',
@@ -59,13 +60,19 @@ export default {
     emptyDecoDesc: '노란 이끼가 바닥을 뒤덮었다.',
     bookshelfDesc: '이 책장은 값싸고 쓸모없는 책들로 가득 차 있다. 불이 잘 붙을까?',
   },
-  SewerBossLevel: { waterName: '탁한 물', emptyDecoDesc: '노란 이끼가 바닥을 뒤덮었다.' },
+  SewerBossLevel: {
+    waterName: '탁한 물',
+    emptyDecoDesc: '노란 이끼가 바닥을 뒤덮었다.',
+  },
   PrisonLevel: {
     waterName: '깊고 차가운 물',
     emptyDecoDesc: '층에 오래된 피가 얼룩져있다.',
     bookshelfDesc: '감옥 도서관에서 떼 온 물건 같다. 불이 잘 붙을까?',
   },
-  PrisonBossLevel: { waterName: '깊고 차가운 물', emptyDecoDesc: '층에 오래된 피가 얼룩져있다.' },
+  PrisonBossLevel: {
+    waterName: '깊고 차가운 물',
+    emptyDecoDesc: '층에 오래된 피가 얼룩져있다.',
+  },
   CavesLevel: {
     grassName: '야광 이끼',
     highGrassName: '야광 버섯',
@@ -74,7 +81,7 @@ export default {
     exitDesc: '아랫층으로 내려가는 사다리이다.',
     highGrassDesc: '거대한 버섯이 시야를 가린다.',
     wallDecoDesc: '어떤 광물의 광맥이 이 벽에 있다. 황금일까?',
-    bookshelfDesc: '도대체 누가 동굴에서 책 선반이 필요한거지?',
+    bookshelfDesc: '도대체 누가 동굴에서 책장이 필요한거지?',
   },
   CavesBossLevel: {
     grassName: '야광 이끼',

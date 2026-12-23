@@ -36,4 +36,7 @@ export default {
   Slow: {
     name: '차가운 {item}',
   },
+  Tempering: {
+    name: '단련된 {item}',
+  },
 } satisfies Translation<typeof en, 'ko'>;

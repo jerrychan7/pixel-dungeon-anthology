@@ -34,7 +34,11 @@ export default {
   'PotionOfHealing.desc': ['remixed', 'PotionOfHealing_Info'],
   'PotionOfHealing.apply': ['remixed', 'PotionOfHealing_Apply'],
   'PotionOfInvisibility.name': ['shattered', 'items.potions.potionofinvisibility.name'],
-  'PotionOfInvisibility.desc': ['remixed', 'PotionOfInvisibility_Info'],
+  'PotionOfInvisibility.desc': {
+    from: ['remixed', 'PotionOfInvisibility_Info'],
+    edits: [['마법봉 또는 두루마리를', '마법 막대 또는 주문서를']],
+    reason: '按术语表统一用词',
+  },
   'PotionOfInvisibility.apply': ['shattered', 'items.potions.potionofinvisibility.invisible'],
   'PotionOfLevitation.name': ['shattered', 'items.potions.potionoflevitation.name'],
   'PotionOfLevitation.desc': ['remixed', 'PotionOfLevitation_Info'],
@@ -46,7 +50,11 @@ export default {
   'PotionOfMight.desc': ['remixed', 'PotionOfMight_Info'],
   'PotionOfMight.status': ['remixed', 'PotionOfMight_StaApply'],
   'PotionOfMindVision.name': ['shattered', 'items.potions.potionofmindvision.name'],
-  'PotionOfMindVision.desc': ['shattered', 'items.potions.potionofmindvision.desc'],
+  'PotionOfMindVision.desc': {
+    from: ['shattered', 'items.potions.potionofmindvision.desc'],
+    edits: [['이 용액을', '이 물약을']],
+    reason: '按术语表统一用词',
+  },
   'PotionOfMindVision.others': ['shattered', 'items.potions.potionofmindvision.see_mobs'],
   'PotionOfMindVision.alone': ['shattered', 'items.potions.potionofmindvision.see_none'],
   'PotionOfParalyticGas.name': ['shattered', 'items.potions.potionofparalyticgas.name'],
@@ -60,5 +68,9 @@ export default {
   'PotionOfStrength.apply': ['remixed', 'PotionOfMight_Apply'],
   'PotionOfStrength.status': ['remixed', 'PotionOfStrength_StaApply'],
   'PotionOfToxicGas.name': ['shattered', 'items.potions.potionoftoxicgas.name'],
-  'PotionOfToxicGas.desc': ['shattered', 'items.potions.potionoftoxicgas.desc'],
+  'PotionOfToxicGas.desc': {
+    from: ['shattered', 'items.potions.potionoftoxicgas.desc'],
+    edits: [['이 유리병을', '이 물약 병을']],
+    reason: '按术语表统一用词',
+  },
 } satisfies TranslationSources<typeof en>;

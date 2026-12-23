@@ -10,10 +10,14 @@ export default {
     newSuper: '새로운 슈퍼 뱃지 획득 : {badge}',
     new: '새로운 뱃지 획득 : {badge}',
   },
+  GameQueries: {
+    itemGone: '아이템이 이미 없어졌다',
+  },
   Journal: {
-    wellOfHealth: '회복의 우물',
+    wellOfHealth: '체력의 우물',
     wellOfAwareness: '지식의 우물',
     wellOfTransmutation: '변환의 우물',
+    sacrificialFire: '제물의 방',
     alchemy: '연금술 솥',
     garden: '정원',
     statue: '움직이는 석상',
@@ -23,6 +27,8 @@ export default {
     imp: '야심만만한 임프',
   },
   LevelChange: {
+    welcome: '픽셀 던전 {depth}층에 오신 것을 환영합니다!',
+    welcomeBack: '픽셀 던전 {depth}층에 다시 오신 것을 환영합니다!',
     nightMode: '조심하세요, 던전은 밤 중에 보다 더 위험하답니다.',
     chasm: '당신의 발걸음이 던전에 울려 퍼졌다.',
     water: '물 소리가 당신 주위에서 들려옵니다.',

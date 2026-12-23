@@ -21,15 +21,23 @@ export default {
     allPotionsIdentified: '모든 물약 감정됨',
     allScrollsIdentified: '모든 주문서 감정됨',
     allRingsIdentified: '모든 반지 감정됨',
-    allWandsIdentified: '모든 마법봉을 식별함',
-    allItemsIdentified: '모든 물약,두루마리, 반지,완드를 식별했습니다',
+    allWandsIdentified: '모든 마법 막대를 감정함',
+    allItemsIdentified: '모든 물약, 주문서, 반지, 마법 막대를 감정했습니다',
     allBagsBought: '모든 가방 구매',
     deathFromFire: '불로 인해 사망',
     deathFromPoison: '독에 중독되어 사망',
     deathFromGas: '독가스로 인해 사망',
     deathFromHunger: '굶주림으로 인해 사망',
+    deathFromGlyph: '마법 부여로 인한 사망',
     deathFromFalling: '추락 데미지로 인해 사망',
     yasd: '불, 중독, 독가스, 굶주림으로 인해 사망',
+    bossSlain1: '첫 번째 보스 처치',
+    bossSlain2: '두 번째 보스 처치',
+    bossSlain3: '세 번째 보스 처치',
+    bossSlain4: '네 번째 보스 처치',
+    bossSlain1AllClasses: '전사, 마법사, 도적, 사냥꾼으로 첫 번째 보스 처치',
+    bossSlain3AllSubclasses:
+      '검투사, 광전사, 흑마법사, 전투 마법사, 프리러너, 암살자, 저격수, 숲지기로 세 번째 보스 처치',
     ringOfHaggler: '흥정꾼의 반지 획득',
     ringOfThorns: '가시의 반지 획득',
     strengthAttained1: '힘 수치 13 달성',
@@ -45,7 +53,8 @@ export default {
     itemLevel3: '아이템 레벨 9 달성',
     itemLevel4: '아이템 레벨 12 달성',
     rare: '모든 희귀 몬스터 처치',
-    victory: '옌더의 아뮬렛 획득',
+    victory: '옌더의 부적 획득',
+    victoryAllClasses: '전사, 마법사, 도적, 사냥꾼으로 옌더의 부적 획득',
     masteryCombo: '7연타 달성',
     potionsCooked1: '물약 3개 제조',
     potionsCooked2: '물약 6개 제조',
@@ -54,6 +63,7 @@ export default {
     noMonstersSlain: '아무 몬스터도 처치하지 않고 층을 클리어',
     grimWeapon: '음침한 무기로 몬스터 처치',
     piranhas: '피라냐 6마리 처치',
+    nightHunter: '밤에 몬스터 15마리 처치',
     gamesPlayed1: '게임 10회 플레이',
     gamesPlayed2: '게임 100회 플레이',
     gamesPlayed3: '게임 500회 플레이',
@@ -73,7 +83,11 @@ export default {
   },
   ResultDescriptions: {
     mob: '{depth}층에서 {mob}에게 죽었습니다.',
+    boss: '{depth}층에서 {boss}에게 살해당함',
     wand: '{depth} 층에서 당신의 {wand}에 의해서 사망',
+    glyph: '{depth}층에서 사망 (원인: {glyph})',
+    bomb: '{depth}층에서 폭탄 폭발로 사망',
+    trap: '{depth}층에서 {trap}의 방전으로 사망',
     burning: '{depth} 층에서 불에 타죽었습니다.',
     hunger: '{depth} 층에서 굶어 죽었습니다.',
     poison: '{depth} 층에서 독에 의해 죽었습니다.',
@@ -82,12 +96,21 @@ export default {
     ooze: '{depth} 층에서 부식성 점액에 의해 죽었습니다.',
     fall: '{depth} 층에서 낙사 하였습니다.',
     win: '옌더의 부적 획득',
+    viscosity: '점성의 상형문자',
   },
   WndStory: {
+    sewers:
+      '던전은 도시 바로 아래에 있으며, 위쪽 층들은 사실상 도시의 하수도이다. 명목상 도시의 일부이기에 이곳은 그리 위험하지 않다. 아무도 안전한 곳이라 부르지는 않겠지만, 적어도 여기서는 사악한 마법을 상대할 필요가 없다.',
     prison:
       '몇 년 전 위험한 범죄자들을 가두기 위해 지하감옥이 여기에 세워졌습니다. 이곳은 매우 탈출하기 어려웠기때문에 당시에는 좋은 생각처럼 보였습니다. 그러나 곧 어두운 독기가 간수와 죄수들에게 침투해 그들이 미치기 시작했습니다. 결국 일부 죄수가 남아있었지만 지하감옥은 버려졌습니다.',
+    caves:
+      '버려진 감옥 아래로 뻗은 동굴에는 사는 이가 드물다. 도시가 이용하기에는 너무 깊고, 드워프의 관심을 끌기에는 광물이 너무 부족하다. 예전에는 두 나라를 잇는 길 어딘가에 교역소가 있었지만, 드워프 메트로폴리스가 쇠퇴한 뒤 사라졌다. 지금은 어디에나 있는 놀과 지하 동물들만이 살고 있다.',
+    metropolis:
+      '드워프 메트로폴리스는 한때 가장 위대한 드워프 도시국가였다. 전성기에는 기계화된 드워프 군대가 고대 신과 그의 악마 군대의 침공을 성공적으로 물리쳤다. 그러나 돌아온 전사들이 타락의 씨앗을 함께 가져왔고, 그 승리가 지하 왕국 몰락의 시작이었다고 전해진다.',
+    halls:
+      '과거 이 층들은 메트로폴리스의 외곽이었다. 고대 신과의 전쟁에서 값비싼 승리를 거둔 뒤, 드워프들은 너무 약해져 남은 악마들을 몰아내지 못했다. 악마들은 점차 이곳을 장악했고, 이제 이곳은 악마의 회랑이라 불린다.\n\n여기까지 내려온 모험가는 극히 드물다...',
   },
   IntroScene: {
-    text: '수많은 영웅들이 당신 이전에 던전으로 모험을 떠났습니다. 몇몇은 보물이나 마법 장비와 함께 돌아오기도 했지만, 대부분은 그 이후로 소식이 끊겼습니다. 하지만 그 누구도 던전 가장 아래에 숨겨져 있다고 하는 옌도르의 아뮬렛을 손에 넣는데 성공한 사람은 없죠.\n\n당신은 이제 도전을 받아들일 준비가 되었습니다. 무엇보다도 행운의 여신이 당신에게 미소짓고 있다고 생각하기 때문이죠. 자, 이제 당신만의 모험을 떠날 시간입니다!',
+    text: '수많은 영웅들이 당신 이전에 던전으로 모험을 떠났습니다. 몇몇은 보물이나 마법 장비와 함께 돌아오기도 했지만, 대부분은 그 이후로 소식이 끊겼습니다. 하지만 그 누구도 던전 가장 아래에 숨겨져 있다고 하는 옌더의 부적을 손에 넣는데 성공한 사람은 없죠.\n\n당신은 이제 도전을 받아들일 준비가 되었습니다. 무엇보다도 행운의 여신이 당신에게 미소짓고 있다고 생각하기 때문이죠. 자, 이제 당신만의 모험을 떠날 시간입니다!',
   },
 } satisfies Translation<typeof en, 'ko'>;

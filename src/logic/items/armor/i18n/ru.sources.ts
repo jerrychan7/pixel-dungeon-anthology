@@ -7,12 +7,16 @@ import type { en } from './en';
 export default {
   'Armor.equipCursed': ['remixed', 'Armor_EquipCursed'],
   'Armor.identify': ['remixed', 'Armor_Identify'],
+  'Armor.broken': { own: '自译，未经母语者审校' },
   'Armor.incompatible': ['shattered', 'items.armor.armor.incompatible'],
+  'Armor.enchanted': { own: '自译，未经母语者审校' },
   'Armor.absorb': { from: ['remixed', 'Armor_Info1'], reason: '把 Armor_Info1 几段拼成整句' },
   'Armor.encumberedWorn': ['remixed', 'Armor_Info2'],
   'Armor.encumberedUnworn': { from: ['remixed', 'Armor_Info3'], reason: '只差引号和空白' },
   'Armor.typical': { from: ['remixed', 'Armor_Info4'], reason: '把 Armor_Info4 几段拼成整句' },
   'Armor.tooHeavy': { from: ['remixed', 'Armor_Info5'], reason: '把 Armor_Info5 几段拼成整句' },
+  'Armor.wearing': { own: '自译，未经母语者审校' },
+  'Armor.wearingCursed': { own: '自译，未经母语者审校' },
   'Armor.lurking': ['remixed', 'Armor_Info8'],
   'ClassArmor.lowHealth': ['remixed', 'ClassArmor_LowHealt'],
   'ClassArmor.notEquipped': ['shattered', 'items.armor.classarmor.not_equipped'],
@@ -22,13 +26,34 @@ export default {
   'HuntressArmor.noEnemies': ['shattered', 'items.armor.huntressarmor.no_enemies'],
   'HuntressArmor.notHuntress': ['remixed', 'HuntressArmor_NotHuntress'],
   'HuntressArmor.name': ['remixed', 'HuntressArmor_Name'],
-  'HuntressArmor.info': ['remixed', 'HuntressArmor_Desc'],
+  'HuntressArmor.info': {
+    from: ['remixed', 'HuntressArmor_Desc'],
+    edits: [['используемого оружия', 'экипированного оружия']],
+    reason: '按术语表统一用词',
+  },
   'LeatherArmor.name': ['shattered', 'items.armor.leatherarmor.name'],
-  'LeatherArmor.info': ['shattered', 'items.armor.leatherarmor.desc'],
+  'LeatherArmor.info': {
+    from: ['shattered', 'items.armor.leatherarmor.desc'],
+    edits: [
+      ['какого-то животного', 'какого-то монстра'],
+      ['как тканевая', 'как тканая'],
+    ],
+    reason: '按术语表统一用词',
+  },
   'MageArmor.notMage': ['remixed', 'MageArmor_NotMage'],
   'MageArmor.name': ['remixed', 'MageArmor_Name'],
+  'MageArmor.info': ['remixed', 'MageArmor_Desc'],
   'MailArmor.name': ['shattered', 'items.armor.mailarmor.name'],
-  'MailArmor.info': ['shattered', 'items.armor.mailarmor.desc'],
+  'MailArmor.info': {
+    from: ['shattered', 'items.armor.mailarmor.desc'],
+    edits: [
+      [
+        'позволяют сочетать хорошую защиту с достаточной гибкостью',
+        'образуют прочную, но гибкую броню',
+      ],
+    ],
+    reason: '按术语表统一用词',
+  },
   'PlateArmor.name': ['shattered', 'items.armor.platearmor.name'],
   'PlateArmor.info': ['shattered', 'items.armor.platearmor.desc'],
   'RogueArmor.fov': {
@@ -41,6 +66,7 @@ export default {
     from: ['remixed', 'RogueArmor_Prompt'],
     reason: '更高次序仓库里同一句英文用在别的东西上，不套用',
   },
+  'RogueArmor.info': ['remixed', 'RogueArmor_Desc'],
   'ScaleArmor.name': ['shattered', 'items.armor.scalearmor.name'],
   'ScaleArmor.info': ['shattered', 'items.armor.scalearmor.desc'],
   'WarriorArmor.notWarrior': ['remixed', 'WarriorArmor_NotWarrior'],
@@ -49,4 +75,5 @@ export default {
     from: ['remixed', 'WarriorArmor_Prompt'],
     reason: '更高次序仓库里同一句英文用在别的东西上，不套用',
   },
+  'WarriorArmor.info': ['remixed', 'WarriorArmor_Desc'],
 } satisfies TranslationSources<typeof en>;

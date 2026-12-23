@@ -7,21 +7,24 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   Armor: {
-    equipCursed: '당신의 {item} 이/가 몸을 고통스럽게 조여온다',
+    equipCursed: '당신의 {item}이(가) 몸을 고통스럽게 조여온다',
     identify:
-      '당신은 이제 {item} 을 식별할 수 있을 만큼 충분히 익숙해졌습니다. 이것은 {result} 입니다.',
+      '당신은 이제 {item}을(를) 감정할 수 있을 만큼 충분히 익숙해졌습니다. 이것은 {result} 입니다.',
+    broken: '망가진 {item} :{str}',
     incompatible: '서로 다른 마법의 상호 작용으로 인해 이 갑옷에 적힌 상형문자가 사라졌다!',
-    enchanted: '인챈트 되어 있음.',
-    absorb: '\n\n이 {name} 은/는 공격 당 최대 {absorb} 데미지를 흡수할 수 있다 ',
+    enchanted: '마법이 부여되어 있음.',
+    absorb: '\n\n이 {name}은(는) 공격 당 최대 {absorb} 피해를 흡수할 수 있다 ',
     encumberedWorn: '\n\n힘이 부족하여 움직임이 느려지고 방어능력이 떨어졌습니다. ',
     encumberedUnworn:
       '\n\n이 갑옷을 입기 위한 힘이 부족하여 착용하면 움직임이 느려지고 방어 능력이 떨어질 것이다. ',
-    typical: '\n\n일반적인 {name} 은/는 최대 {absorb} 데미지를 흡수하고 힘 {str}을 필요로 한다. ',
+    typical: '\n\n일반적인 {name}은(는) 최대 {absorb} 피해를 흡수하고 힘 {str}을(를) 필요로 한다. ',
     tooHeavy: '아마 당신에게는 갑옷이 너무 무거워 보인다. ',
+    wearing: '\n\n당신은 {name}을(를) 착용하고 있다.',
+    wearingCursed: '\n\n당신은 {name}을(를) 착용하고 있으며, 저주를 받아 벗을 수 없다.',
     lurking: '\n\n{name}안에 해로운 마법이 숨어있음을 느낄 수 있다.',
   },
   ClassArmor: {
-    lowHealth: '쓰러지기 일보 직전입니다!',
+    lowHealth: '체력이 너무 낮습니다!',
     notEquipped: '이 갑옷의 능력을 발동하기 위해선 이걸 먼저 입어야만 합니다!',
     info: '굉장해 보이는군!',
   },
@@ -33,7 +36,7 @@ export default {
     noEnemies: '시야 내에 적이 없습니다.',
     notHuntress: '이 갑옷은 사냥꾼만 착용 가능하다.',
     name: '사냥꾼의 망토',
-    info: '이 망토를 착용한 사냥꾼은 귀검 부채를 만들어낼 수 있다.각 칼날 하나마다 시야에 들어온 적 하나씩을 노리고, 착용중인 근접 무기의 공격력에 따라 피해를 준다.',
+    info: '이 망토를 착용한 사냥꾼은 귀검 부채를 만들어낼 수 있다.각 칼날 하나마다 시야에 들어온 적 하나씩을 노리고, 장착 중인 근접 무기의 공격력에 따라 피해를 준다.',
   },
   LeatherArmor: {
     name: '가죽 갑옷',
@@ -42,6 +45,7 @@ export default {
   MageArmor: {
     notMage: '이 갑옷은 마법사만 착용 가능하다',
     name: '마법사의 로브',
+    info: '이 화려한 로브를 입고있는 마법사는 용암 분출 주문을 사용할 수 있다; 시야 내 모든 적에게 불을 붙이고 움직일 수 없게 한다.',
   },
   MailArmor: {
     name: '사슬 갑옷',
@@ -56,6 +60,7 @@ export default {
     notRogue: '이 갑옷은 도적만 착용 가능하다',
     name: '도적의 의복',
     prompt: '이동할 위치 선택',
+    info: '이 어둠의 의복을 입는다면, 도적은 "연막탄" 이라는 기술을 부릴 수 있게 된다 (폭발물을 사용하진 않지만): 적들의 눈을 멀게 하고 옆으로 회피한다.',
   },
   ScaleArmor: {
     name: '미늘 갑옷',
@@ -65,5 +70,6 @@ export default {
     notWarrior: '이 갑옷은 전사만 착용 가능하다.',
     name: '전사의 갑주',
     prompt: '도약할 방향을 선택하라.',
+    info: '이 갑옷이 보기엔 무거워 보일지 모르나 착용한 전사에게 영웅의 도약을 가능케 한다. 영웅의 도약으로 목표 지점을 강하게 내리치며 주변의 모든 적을 기절시킬 수 있다.',
   },
 } satisfies Translation<typeof en, 'ko'>;

@@ -8,7 +8,14 @@ export default {
   'Keyring.name': ['remixed', 'Keyring_Name'],
   'Keyring.info': ['remixed', 'Keyring_Info'],
   'ScrollHolder.name': ['shattered', 'items.bags.scrollholder.name'],
-  'ScrollHolder.info': ['remixed', 'ScrollHolder_Info'],
+  'ScrollHolder.info': {
+    from: ['remixed', 'ScrollHolder_Info'],
+    edits: [
+      ['두루마리를 보관할', '주문서를 보관할'],
+      ['두루마리를 보호', '주문서를 보호'],
+    ],
+    reason: '按术语表统一用词',
+  },
   'SeedPouch.name': ['remixed', 'SeedPouch_Name'],
   'SeedPouch.info': ['remixed', 'SeedPouch_Info'],
   'WandHolster.name': ['remixed', 'WandHolster_Name'],

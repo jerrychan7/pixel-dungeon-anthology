@@ -7,6 +7,10 @@ import type { Translation } from '@shared/i18n';
 export default {
   AboutScene: {
     title: 'Об игре',
+    text: 'Код и графика: Watabou\nМузыка: Cube_Code\n\nЭта игра вдохновлена Brogue Брайана Уокера. Попробуйте её на Windows, Mac OS или Linux - это потрясающе! ;)\n\nПодробности - на официальном сайте:',
+    edition: 'Это версия Pixel Dungeon, переписанная с нуля на TypeScript и выпущенная под GPLv3.',
+    translations:
+      'Переводы взяты из Shattered Pixel Dungeon, Easier Sprouted PD и Remixed Dungeon, с изменениями и дополнениями.',
   },
   AmuletScene: {
     amulet: 'Амулет Индора',
@@ -16,6 +20,7 @@ export default {
   },
   BadgesScene: {
     title: 'Ваши медали',
+    locked: 'Закрытый значок',
   },
   ExitButton: {
     back: 'Назад',
@@ -35,21 +40,30 @@ export default {
     noGames: 'Не было сыграно ещё ни одной игры.',
     total: 'Игр сыграно:',
     noInfo: 'Нет дополнительной информации',
+    unreadable: 'Не удалось прочитать рейтинг.',
   },
   StartScene: {
+    selectHero: 'Выберите героя',
     challenges: 'Испытания',
+    unlock: 'Чтобы открыть этот класс, победите 3-го босса любым другим классом',
     load: 'Загрузить Игру',
     newGame: 'Новая игра',
+    erase: 'Стереть текущую игру',
+    depthLevel: 'Глубина: {depth}, уровень: {level}',
     really: 'Вы точно хотите начать новую игру?',
     warning: 'Прогресс текущей игры будет потерян.',
     yes: 'Да, начать новую игру',
     no: 'Нет, вернуться в меню',
     winTheGame: 'Чтобы открыть "Испытания", пройдите игру любым персонажем.',
+    damagedSave:
+      'Сохранение этого класса не читается. При начале новой игры будет сделана его копия.',
   },
   SurfaceScene: {
+    pet: 'Питомец',
     gameOver: 'Игра окончена',
   },
   TitleScene: {
+    name: 'Pixel Dungeon',
     play: 'Играть',
     rankings: 'Рекорды',
     badges: 'Медали',

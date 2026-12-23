@@ -6,8 +6,11 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   describeCell: {
+    crystalChest: 'Хрустальный сундук',
+    inside: 'Внутри виден предмет: {item}. Но чтобы открыть сундук, нужен золотой ключ.',
     unknown: 'Вы не знаете, что там находится.',
     nothing: 'Здесь ничего нет.',
+    sale: 'ПРОДАЁТСЯ: {item} - {price} з.',
     chest: 'Сундук',
     lockedChest: 'Запертый сундук',
     tomb: 'Могила',
@@ -17,6 +20,10 @@ export default {
       'В этой древней могиле может лежать что-то полезное, но её владелец вряд ли ждёт гостей.',
     remains:
       'Это всё, что осталось от одного из твоих предшественников. Пожалуй, стоит проверить, вдруг там есть что-то ценное.',
+    needKey: 'Не открыв, не узнаешь, что внутри! Но чтобы открыть, нужен золотой ключ.',
+    mobStatus: '{status}.',
   },
-  heroSheet: { title: '{className} {level}-го уровня' },
+  heroSheet: {
+    title: '{className} {level}-го уровня',
+  },
 } satisfies Translation<typeof en, 'ru'>;

@@ -11,7 +11,9 @@ export default {
   'Instability.name': ['shattered', 'items.weapon.enchantments.unstable.name'],
   'Leech.name': ['shattered', 'items.weapon.enchantments.vampiric.name'],
   'Luck.name': ['shattered', 'items.weapon.enchantments.lucky.name'],
+  'Paralysis.name': { own: '自译，未经母语者审校' },
   'Poison.name': ['shattered', 'items.weapon.enchantments.venomous.name'],
   'Shock.name': ['shattered', 'items.weapon.enchantments.shocking.name'],
   'Slow.name': ['shattered', 'items.weapon.enchantments.chilling.name'],
+  'Tempering.name': { own: '自译，未经母语者审校' },
 } satisfies TranslationSources<typeof en>;

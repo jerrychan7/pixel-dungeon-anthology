@@ -24,6 +24,9 @@ export default {
   Luck: {
     name: '{item} удачи',
   },
+  Paralysis: {
+    name: '{item} оглушения',
+  },
   Poison: {
     name: '{item} отравы',
   },
@@ -32,5 +35,8 @@ export default {
   },
   Slow: {
     name: '{item} холода',
+  },
+  Tempering: {
+    name: '{item} закалки',
   },
 } satisfies Translation<typeof en, 'ru'>;

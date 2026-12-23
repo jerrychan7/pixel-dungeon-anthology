@@ -12,6 +12,9 @@ export default {
   AntiEntropy: {
     name: '{item} анти-энтропии',
   },
+  AutoRepair: {
+    name: '{item} самовосстановления',
+  },
   Bounce: {
     name: '{item} упругости',
   },
@@ -36,5 +39,7 @@ export default {
   Viscosity: {
     name: '{item} вязкости',
     status: 'отложено {damage}',
+    deferred: 'Отложенный урон ({damage})',
+    killed: 'Руна вязкости убила вас...',
   },
 } satisfies Translation<typeof en, 'ru'>;

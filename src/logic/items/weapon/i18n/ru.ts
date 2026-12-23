@@ -9,5 +9,6 @@ export default {
   Weapon: {
     identify: 'Ты достаточно хорошо знаком с предметом {item}, чтобы его опознать. Это {result}.',
     incompatible: 'Взаимодействие несовместимой магии развеяло зачарование на этом оружии!',
+    broken: '{item} (сломан.) :{str}',
   },
 } satisfies Translation<typeof en, 'ru'>;

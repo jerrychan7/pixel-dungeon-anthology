@@ -12,6 +12,9 @@ export default {
   AntiEntropy: {
     name: '반 엔트로피의 {item}',
   },
+  AutoRepair: {
+    name: '자동 수리의 {item}',
+  },
   Bounce: {
     name: '탄력의 {item}',
   },
@@ -36,5 +39,7 @@ export default {
   Viscosity: {
     name: '점성의 {item}',
     status: '{damage}의 피해 지연',
+    deferred: '지연된 피해 ({damage})',
+    killed: '점성의 상형문자가 당신을 죽였습니다...',
   },
 } satisfies Translation<typeof en, 'ko'>;

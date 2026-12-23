@@ -18,8 +18,10 @@ export default {
   FrozenCarpaccio: {
     name: '얼린 생고기',
     invisible: '당신은 손이 투명해지는 것을 보았다!',
+    harden: '당신은 피부가 단단해지는 것을 느꼈다!',
     refresh: '상태 회복!',
     better: '당신의 기분이 나아졌다!',
+    info: '얼린 생고기 조각입니다. 얇게 썰어서 바로 먹을 수 있고 또 맛도 의외로 좋습니다.',
   },
   MysteryMeat: {
     name: '수상한 고기',
@@ -33,9 +35,10 @@ export default {
   OverpricedRation: {
     name: '비싼 비상 식량',
     eaten: '이 음식은 괜찮은 맛이 났다.',
-    info: '일반적인 비상 식량과 똑같이 생겼지만 크기가 좀 더 작습니다.',
+    info: '일반적인 비상식량과 똑같이 생겼지만 크기가 좀 더 작습니다.',
   },
   Pasty: {
     name: '패스티',
+    info: '소고기와 감자를 넣어 전통 방법으로 요리한 영국식 패스티이다.',
   },
 } satisfies Translation<typeof en, 'ko'>;
