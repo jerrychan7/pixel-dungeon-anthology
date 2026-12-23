@@ -1,0 +1,71 @@
+// 每条Nederlands出自哪个仓库的哪一条，测试按它逐条核对。新写的。
+
+import type { TranslationSources } from '@shared/i18n';
+import type { en } from './en';
+
+export default {
+  'Armor.equipCursed': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'Armor.identify': { own: '自译，未经母语者审校' },
+  'Armor.broken': { own: '自译，未经母语者审校' },
+  'Armor.incompatible': ['shattered', 'items.armor.armor.incompatible'],
+  'Armor.enchanted': ['remixed', 'MeleeWeapon_Info5'],
+  'Armor.absorb': { own: '自译，未经母语者审校' },
+  'Armor.encumberedWorn': {
+    from: ['remixed', 'Armor_Info2'],
+    edits: [['verdedigingsvaardigheid', 'verdediging']],
+    reason: '按术语对照表、标点和语法，订正原译文',
+  },
+  'Armor.encumberedUnworn': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'Armor.typical': { own: '自译，未经母语者审校' },
+  'Armor.tooHeavy': {
+    from: ['shattered', 'items.armor.armor.probably_too_heavy'],
+    edits: [],
+    reason: '首尾空白照英文',
+  },
+  'Armor.wearing': { own: '自译，未经母语者审校' },
+  'Armor.wearingCursed': { own: '自译，未经母语者审校' },
+  'Armor.lurking': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'ClassArmor.lowHealth': ['remixed', 'ClassArmor_LowHealt'],
+  'ClassArmor.notEquipped': ['shattered', 'items.armor.classarmor.not_equipped'],
+  'ClassArmor.info': {
+    from: ['remixed', 'ClassArmor_Desc'],
+    edits: [['Het', 'Dit']],
+    reason: '按术语对照表、标点和语法，订正原译文',
+  },
+  'ClothArmor.name': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'ClothArmor.info': ['shattered', 'items.armor.clotharmor.desc'],
+  'HuntressArmor.noEnemies': ['shattered', 'items.armor.huntressarmor.no_enemies'],
+  'HuntressArmor.notHuntress': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'HuntressArmor.name': { own: '原译文不能直接用（原译是不存在的词）；自译，未经母语者审校' },
+  'HuntressArmor.info': { own: '自译，未经母语者审校' },
+  'LeatherArmor.name': ['shattered', 'items.armor.leatherarmor.name'],
+  'LeatherArmor.info': {
+    from: ['shattered', 'items.armor.leatherarmor.desc'],
+    edits: [['stoffen kleding,', 'een stoffen harnas,']],
+    reason: '按术语对照表、标点和语法，订正原译文',
+  },
+  'MageArmor.notMage': ['remixed', 'MageArmor_NotMage'],
+  'MageArmor.name': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'MageArmor.info': { own: '自译，未经母语者审校' },
+  'MailArmor.name': ['shattered', 'items.armor.mailarmor.name'],
+  'MailArmor.info': ['shattered', 'items.armor.mailarmor.desc'],
+  'PlateArmor.name': ['shattered', 'items.armor.platearmor.name'],
+  'PlateArmor.info': ['shattered', 'items.armor.platearmor.desc'],
+  'RogueArmor.fov': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'RogueArmor.notRogue': {
+    from: ['remixed', 'RogueArmor_NotRogue'],
+    edits: [['pantser', 'harnas']],
+    reason: '按术语对照表、标点和语法，订正原译文',
+  },
+  'RogueArmor.name': ['remixed', 'RogueArmor_Name'],
+  'RogueArmor.prompt': ['shattered', 'actors.hero.abilities.rogue.smokebomb.prompt'],
+  'RogueArmor.info': { own: '自译，未经母语者审校' },
+  'ScaleArmor.name': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'ScaleArmor.info': ['shattered', 'items.armor.scalearmor.desc'],
+  'WarriorArmor.notWarrior': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'WarriorArmor.name': {
+    own: '原译文不能直接用（原译指军装，不是战士护甲）；自译，未经母语者审校',
+  },
+  'WarriorArmor.prompt': { own: '按术语对照表统一用词，和上游译法不同；自译，未经母语者审校' },
+  'WarriorArmor.info': { own: '自译，未经母语者审校' },
+} satisfies TranslationSources<typeof en>;
