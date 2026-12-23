@@ -5,15 +5,19 @@ import { Dungeon } from '@logic/Dungeon';
 import { GLog } from '@logic/GLog';
 import { Actor } from '@logic/actors/Actor';
 import { Item } from '@logic/items/Item';
-import { ScrollOfTeleportation } from '@logic/items/scrolls/ScrollOfTeleportation';
 import { Wand } from '@logic/items/wands/Wand';
 import { notify } from '@logic/outside';
 import { waitFor } from '@logic/waits';
+import { t } from '@logic/items/wands/i18n';
+import { t as scrollText } from '@logic/items/scrolls/i18n';
+import { ScrollOfTeleportation } from '@logic/items/scrolls/ScrollOfTeleportation';
+
+const NAME = () => t('WandOfTeleportation.name');
 
 export class WandOfTeleportation extends Wand {
   constructor() {
     super();
-    this.nameValue = 'Wand of Teleportation';
+    this.nameText = NAME;
   }
 
   protected override onZap(cell: number): void {
@@ -33,15 +37,15 @@ export class WandOfTeleportation extends Wand {
       }
 
       if (pos === -1) {
-        GLog.w(ScrollOfTeleportation.TXT_NO_TELEPORT);
+        GLog.w(scrollText('ScrollOfTeleportation.noTeleport'));
       } else {
         // 直接写 pos，不踩格子，原来的门也不关，和原版一样。
         ch.pos = pos;
         ch.sprite.place(ch.pos);
-        GLog.i(`${hero.name} teleported ${ch.name} to somewhere`);
+        GLog.i(t('WandOfTeleportation.teleported', { name: hero.name, target: ch.name }));
       }
     } else {
-      GLog.i('nothing happened');
+      GLog.i(t('WandOfTeleportation.nothing'));
     }
   }
 
@@ -52,9 +56,6 @@ export class WandOfTeleportation extends Wand {
   }
 
   override desc(): string {
-    return (
-      'A blast from this wand will teleport a creature against ' +
-      'its will to a random place on the current level.'
-    );
+    return t('WandOfTeleportation.info');
   }
 }

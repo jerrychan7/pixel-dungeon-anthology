@@ -9,11 +9,14 @@ import { Item } from '@logic/items/Item';
 import { Wand } from '@logic/items/wands/Wand';
 import { notify } from '@logic/outside';
 import { waitFor } from '@logic/waits';
+import { t } from '@logic/items/wands/i18n';
+
+const NAME = () => t('WandOfSlowness.name');
 
 export class WandOfSlowness extends Wand {
   constructor() {
     super();
-    this.nameValue = 'Wand of Slowness';
+    this.nameText = NAME;
   }
 
   protected override onZap(cell: number): void {
@@ -22,7 +25,7 @@ export class WandOfSlowness extends Wand {
       // 小数除法，不截断。
       Buff.affect(ch, Slow, Slow.duration(ch) / 3 + this.power());
     } else {
-      GLog.i('nothing happened');
+      GLog.i(t('WandOfSlowness.nothing'));
     }
   }
 
@@ -33,9 +36,6 @@ export class WandOfSlowness extends Wand {
   }
 
   override desc(): string {
-    return (
-      'This wand will cause a creature to move and attack ' +
-      'at half its ordinary speed until the effect ends'
-    );
+    return t('WandOfSlowness.info');
   }
 }

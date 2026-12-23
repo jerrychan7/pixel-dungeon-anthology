@@ -14,13 +14,24 @@ import { notify, Random } from '@logic/outside';
 import { waitFor } from '@logic/waits';
 import { BArray } from '@shared/BArray';
 import { at, setAt } from '@shared/at';
+import { t } from '@logic/items/wands/i18n';
 
-const QUOTES = ['Baa!', 'Baa?', 'Baa.', 'Baa...'];
+const NAME = () => t('WandOfFlock.name');
+
+// 羊叫的几种，说的时候才取词。
+const QUOTES = [
+  'WandOfFlock.baa1',
+  'WandOfFlock.baa2',
+  'WandOfFlock.baa3',
+  'WandOfFlock.baa4',
+] as const;
+
+const SHEEP_NAME = () => t('WandOfFlock.sheep');
 
 export class WandOfFlock extends Wand {
   constructor() {
     super();
-    this.nameValue = 'Wand of Flock';
+    this.nameText = NAME;
   }
 
   protected override onZap(cell: number): void {
@@ -95,7 +106,7 @@ export class WandOfFlock extends Wand {
   }
 
   override desc(): string {
-    return 'A flick of this wand summons a flock of magic sheep, creating temporary impenetrable obstacle.';
+    return t('WandOfFlock.info');
   }
 }
 
@@ -107,7 +118,7 @@ export class Sheep extends NPC {
 
   constructor() {
     super();
-    this.name = 'sheep';
+    this.nameText = SHEEP_NAME;
     this.spriteId = 'SheepSprite';
   }
 
@@ -129,13 +140,10 @@ export class Sheep extends NPC {
   }
 
   override description(): string {
-    return (
-      "This is a magic sheep. What's so magical about it? You can't kill it. " +
-      'It will stand there until it magcially fades away, all the while chewing cud with a blank stare.'
-    );
+    return t('WandOfFlock.sheepInfo');
   }
 
   override interact(): void {
-    this.yell(Random.element(QUOTES));
+    this.yell(t(Random.element(QUOTES)));
   }
 }

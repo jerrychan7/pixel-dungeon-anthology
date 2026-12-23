@@ -13,11 +13,14 @@ import { Ballistica } from '@logic/mechanics/Ballistica';
 import { notify } from '@logic/outside';
 import { waitFor } from '@logic/waits';
 import { at } from '@shared/at';
+import { t } from '@logic/items/wands/i18n';
+
+const NAME = () => t('WandOfRegrowth.name');
 
 export class WandOfRegrowth extends Wand {
   constructor() {
     super();
-    this.nameValue = 'Wand of Regrowth';
+    this.nameText = NAME;
   }
 
   protected override onZap(cell: number): void {
@@ -43,7 +46,7 @@ export class WandOfRegrowth extends Wand {
     ) {
       GameScene.addBlob(Blob.seed(cell, (this.power() + 2) * 20, Regrowth));
     } else {
-      GLog.i('nothing happened');
+      GLog.i(t('WandOfRegrowth.nothing'));
     }
   }
 
@@ -54,6 +57,6 @@ export class WandOfRegrowth extends Wand {
   }
 
   override desc(): string {
-    return '"When life ceases new life always begins to grow... The eternal cycle always remains!"';
+    return t('WandOfRegrowth.info');
   }
 }

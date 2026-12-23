@@ -17,11 +17,9 @@ import { notify, Random } from '@logic/outside';
 import { ask } from '@logic/questions';
 import { Utils } from '@shared/Utils';
 import { present } from '@shared/at';
+import { t } from '@logic/items/wands/i18n';
 
-const TXT_SELECT_WAND = 'Select a wand to upgrade';
-
-const TXT_DISENCHANTED =
-  'you disenchanted the Wand of Magic Missile and used its essence to upgrade your %s';
+const NAME = () => t('WandOfMagicMissile.name');
 
 const TIME_TO_DISENCHANT = 2;
 
@@ -30,7 +28,7 @@ export class WandOfMagicMissile extends Wand {
 
   constructor() {
     super();
-    this.nameValue = 'Wand of Magic Missile';
+    this.nameText = NAME;
     this.imageValue = ItemSpriteSheet.WAND_MAGIC_MISSILE;
   }
 
@@ -52,7 +50,7 @@ export class WandOfMagicMissile extends Wand {
 
       if (ch === Item.curUser && !ch.isAlive()) {
         Dungeon.fail(Utils.format(ResultDescriptions.WAND, this.nameValue, Dungeon.depth));
-        GLog.n('You killed yourself with your own Wand of Magic Missile...');
+        GLog.n(t('WandOfMagicMissile.killed'));
       }
     }
   }
@@ -69,7 +67,7 @@ export class WandOfMagicMissile extends Wand {
       }
 
       Item.curUser = hero;
-      ask({ kind: 'item', mode: 'wand', title: TXT_SELECT_WAND }, (answer) => {
+      ask({ kind: 'item', mode: 'wand', title: t('WandOfMagicMissile.selectWand') }, (answer) => {
         if (answer === null) {
           this.putBack(equipped);
           return;
@@ -92,7 +90,7 @@ export class WandOfMagicMissile extends Wand {
     Item.evoke(hero);
 
     // 用的是升级以前的名字。
-    GLog.w(TXT_DISENCHANTED, item.name());
+    GLog.w(t('WandOfMagicMissile.disenchanted', { item: item.name() }));
 
     item.upgrade();
     hero.spendAndNext(TIME_TO_DISENCHANT);
@@ -126,6 +124,6 @@ export class WandOfMagicMissile extends Wand {
   }
 
   override desc(): string {
-    return 'This wand launches missiles of pure magical energy, dealing moderate damage to a target creature.';
+    return t('WandOfMagicMissile.info');
   }
 }

@@ -30,19 +30,17 @@ import { onReset } from '@logic/reset';
 import { waitFor } from '@logic/waits';
 import { present } from '@shared/at';
 import { NotRegisteredError } from '@shared/NotRegisteredError';
-import { Utils } from '@shared/Utils';
+import { t } from '@logic/items/wands/i18n';
+import type { en } from '@logic/items/wands/i18n/en';
+
+type WandWood = keyof typeof en.Wand.woods;
+
+// 外观标识存进存档，不能改。读档时用它核对。
+function isWandWood(label: string): label is WandWood {
+  return wandLooks.some((look) => look.label === label);
+}
 
 const USAGES_TO_KNOW = 40;
-
-const TXT_WOOD = 'This thin %s wand is warm to the touch. Who knows what it will do when used?';
-const TXT_DAMAGE =
-  'When this wand is used as a melee weapon, its average damage is %d points per hit.';
-const TXT_WEAPON = 'You can use this wand as a melee weapon.';
-
-const TXT_FIZZLES = 'your wand fizzles; it must be out of charges for now';
-const TXT_SELF_TARGET = "You can't target yourself";
-
-const TXT_IDENTIFY = 'You are now familiar enough with your %s.';
 
 const TIME_TO_ZAP = 1;
 
@@ -96,7 +94,8 @@ export abstract class Wand extends KindOfWeapon {
   protected hitChars = true;
 
   // 魔弹法杖不参加外观分配，它是 null。
-  private readonly wood: string | null = null;
+  // 不参加外观分配的魔弹法杖没有，它总是认得的。
+  private readonly wood: WandWood | null = null;
 
   override defaultAction: string | null = Wand.AC_ZAP;
 
@@ -127,7 +126,11 @@ export abstract class Wand extends KindOfWeapon {
 
     if (handler().has(this)) {
       this.imageValue = handler().image(this);
-      this.wood = handler().label(this);
+      const label = handler().label(this);
+      if (!isWandWood(label)) {
+        throw new RangeError(`Wand：没有「${label}」这种外观。`);
+      }
+      this.wood = label;
     }
   }
 
@@ -166,7 +169,7 @@ export abstract class Wand extends KindOfWeapon {
     if (action === Wand.AC_ZAP) {
       Item.curUser = hero;
       Item.curItem = this;
-      ask({ kind: 'cell', prompt: 'Choose direction to zap' }, (answer) => {
+      ask({ kind: 'cell', prompt: t('Wand.prompt') }, (answer) => {
         Wand.zapper(answer);
       });
     } else {
@@ -246,22 +249,27 @@ export abstract class Wand extends KindOfWeapon {
       text += ` (${status})`;
     }
 
-    return this.isBroken() ? `broken ${text}` : text;
+    return this.isBroken() ? t('Wand.broken', { item: text }) : text;
   }
 
   override name(): string {
-    return this.isKnown() ? this.nameValue : `${this.wood} wand`;
+    return this.isKnown() ? this.nameValue : t('Wand.unknownName', { wood: this.woodName() });
+  }
+
+  // 当前语言的木料名。
+  private woodName(): string {
+    return t(`Wand.woods.${present(this.wood, '法杖的外观')}`);
   }
 
   override info(): string {
-    let info = this.isKnown() ? this.desc() : Utils.format(TXT_WOOD, this.wood);
+    let info = this.isKnown() ? this.desc() : t('Wand.wood', { wood: this.woodName() });
     if (Dungeon.hero.heroClass === HeroClass.MAGE) {
       info += '\n\n';
       if (this.levelKnown) {
         const min = this.min();
-        info += Utils.format(TXT_DAMAGE, min + Math.trunc((this.max() - min) / 2));
+        info += t('Wand.damage', { damage: min + Math.trunc((this.max() - min) / 2) });
       } else {
-        info += TXT_WEAPON;
+        info += t('Wand.weapon');
       }
     }
     return info;
@@ -336,7 +344,7 @@ export abstract class Wand extends KindOfWeapon {
     this.curCharges -= 1;
     if (this.countUsage()) {
       this.identify();
-      GLog.w(TXT_IDENTIFY, this.name());
+      GLog.w(t('Wand.identify', { item: this.name() }));
     } else {
       this.updateQuickslot();
     }
@@ -403,7 +411,7 @@ export abstract class Wand extends KindOfWeapon {
     }
     const curUser = Item.curUser;
     if (answer.cell === curUser.pos) {
-      GLog.i(TXT_SELF_TARGET);
+      GLog.i(t('Wand.selfTarget'));
       return;
     }
 
@@ -431,7 +439,7 @@ export abstract class Wand extends KindOfWeapon {
       Invisibility.dispel();
     } else {
       curUser.spendAndNext(TIME_TO_ZAP);
-      GLog.w(TXT_FIZZLES);
+      GLog.w(t('Wand.fizzles'));
       curWand.levelKnown = true;
 
       curWand.updateQuickslot();
