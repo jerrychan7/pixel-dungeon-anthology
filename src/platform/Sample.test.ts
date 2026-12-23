@@ -85,6 +85,16 @@ describe('Sample', () => {
     expect(output.voices).toHaveLength(1);
   });
 
+  it('一次载入里失败多个只警告一次，写明哪几个', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    warn.mockClear();
+    const output = new FakeOutput();
+    output.failing.add('b').add('c');
+    await new Sample(output).load('a', 'b', 'c');
+    expect(warn).toHaveBeenCalledOnce();
+    expect(warn.mock.calls[0]?.[0]).toContain('b、c');
+  });
+
   it('reset 停掉正在放的，丢掉载过的', async () => {
     const { output, sample } = await loaded('a');
     sample.play('a');

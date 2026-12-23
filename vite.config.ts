@@ -3,21 +3,29 @@ import solid from '@solidjs/vite-plugin';
 import { defineConfig } from 'vitest/config';
 import { fullReload } from './scripts/full-reload.ts';
 import { languages } from './scripts/languages.ts';
-import { originalAssets } from './scripts/original-assets.ts';
-import { pixelFonts } from './scripts/pixel-fonts.plugin.ts';
+import { generatedAssets } from './scripts/generated-assets.plugin.ts';
+import { atlas } from './scripts/lib/generated-assets/atlas.ts';
+import { looseSounds, soundPack } from './scripts/lib/generated-assets/audio.ts';
+import { uiFonts } from './scripts/lib/generated-assets/original.ts';
+import { publishLicenses } from './scripts/licenses.plugin.ts';
+import { PIXEL_LANGUAGES, pixelFontGenerators } from './scripts/lib/pixel-font/generator.ts';
 
 export default defineConfig({
   // 界面用 Solid 2 写，代码里嵌的页面结构由这个插件在构建时转换。
-  // originalAssets 在开发服务器上提供原版的图片和声音；fullReload 让一部分改动整页刷新。
-  // languages 把每种语言的词条打成单独的 JSON；pixelFonts 核对像素字体，并提供和打包许可文本。
+  // generatedAssets 由版本库里的源素材生成产物，开发服务器和打包都用；fullReload 让一部分改动整页刷新。
+  // languages 把每种语言的词条打成单独的 JSON；publishLicenses 提供和打包许可文本。
   plugins: [
     solid(),
     languages(fileURLToPath(new URL('.', import.meta.url))),
     fullReload(),
-    pixelFonts(fileURLToPath(new URL('.', import.meta.url))),
-    originalAssets(
-      fileURLToPath(new URL('./pd.ignore/original/pixel-dungeon/assets', import.meta.url)),
-    ),
+    publishLicenses(fileURLToPath(new URL('.', import.meta.url))),
+    generatedAssets([
+      atlas(),
+      uiFonts(),
+      soundPack(),
+      looseSounds(),
+      ...PIXEL_LANGUAGES.flatMap((language) => pixelFontGenerators(language)),
+    ]),
   ],
   resolve: {
     // 六个部分的导入别名，和 tsconfig.json 的 compilerOptions.paths 保持一致。

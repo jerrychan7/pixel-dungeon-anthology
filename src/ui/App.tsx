@@ -8,7 +8,8 @@ import { FAILURE } from './failure-messages';
 import { t } from './i18n';
 import { createSignal, Errored, Match, onSettled, Show, Switch } from 'solid-js';
 import { GameInput } from '@logic/GameInput';
-import { decodeImage, readPixels } from '@platform/browser-images';
+import { AtlasImages } from '@platform/atlas-images';
+import { browserAtlas, readPixels } from '@platform/browser-images';
 import { openBrowserSaves } from '@platform/browser-saves';
 import type { SaveStorage } from '@platform/SaveStorage';
 import { ImageStore } from '@render/textures/ImageStore';
@@ -16,7 +17,7 @@ import { appSettings as settings } from './app-settings';
 import { ASSET_PATH } from './asset-path';
 import { BottomNotices } from './BottomNotices';
 import { imageNames } from './image-names';
-import { keepUrl } from './keep-url';
+import { deployUrl } from './deploy-url';
 import { createLanguageFailure } from './language-failure';
 import { languageReady, setSaveFlush } from './language-session';
 import { loadInterfaceFonts } from './load-interface-fonts';
@@ -38,26 +39,10 @@ import { createStartup, failed, type StartupState } from './startup';
 import { provideAssets } from './widgets/assets';
 import { installChrome } from './widgets/chrome';
 
-const assetUrlOf = (name: string) => `${import.meta.env.BASE_URL}${ASSET_PATH}${name}`;
-// 载入过的图片转成内存里的地址，界面画图时不再请求一次。
-const loadedUrls = new Map<string, string>();
-provideAssets((name) => loadedUrls.get(name) ?? assetUrlOf(name));
-
-function decodeAndKeep(name: string): Promise<ImageBitmap> {
-  return decodeImage(
-    assetUrlOf(name),
-    keepUrl(
-      {
-        fetch: (url) => fetch(url),
-        createImageBitmap: (blob, options) => createImageBitmap(blob, options),
-      },
-      (blob) => URL.createObjectURL(blob),
-      (url) => {
-        loadedUrls.set(name, url);
-      },
-    ),
-  );
-}
+const assetUrlOf = (name: string) => deployUrl(`${ASSET_PATH}${name}`);
+// 图片从一张大图里裁出来，界面画图用裁出的图的内存地址。
+const atlas = new AtlasImages(assetUrlOf, browserAtlas);
+provideAssets((name) => atlas.url(name));
 
 function loadFonts(): Promise<void> {
   return loadInterfaceFonts(languageReady, (code) =>
@@ -71,7 +56,7 @@ function loadFonts(): Promise<void> {
         // 字体晚到时文字重新排版，让按窗口大小调整的地方都再走一遍。
         window.dispatchEvent(new Event('resize'));
       },
-      { urlOf: (file) => `${import.meta.env.BASE_URL}${file}`, code },
+      { urlOf: deployUrl, code },
     ),
   );
 }
@@ -109,7 +94,7 @@ export default function App() {
   const languageFailure = createLanguageFailure();
 
   const images = new ImageStore<ImageBitmap>({
-    decode: decodeAndKeep,
+    decode: atlas.decode,
     readPixels,
   });
   const start = createStartup<SaveStorage>(
@@ -127,7 +112,12 @@ export default function App() {
       },
       loadImages: async (onProgress) => {
         // 语言和图片同时下载。
-        await Promise.all([images.load(imageNames(), onProgress), languageFailure.load()]);
+        await Promise.all([
+          images.load(imageNames(), onProgress).finally(() => {
+            atlas.release();
+          }),
+          languageFailure.load(),
+        ]);
         // 字体在进页面以前载好，页面第一次画出来就是它。按语言选字体要在语言定下来之后。
         await Promise.all([installChrome(document), loadFonts()]);
       },

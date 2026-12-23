@@ -18,6 +18,8 @@ The project has just started: the development toolchain is set up, but there is 
 
 The project uses TypeScript 7, Vite 8, Vitest 5, Solid 2, oxlint, oxfmt, and codegraph (which builds code indexes for the upstream Java repositories).
 
+The game images are packed with the `sharp` npm package. On platforms it has no prebuilt binary for (Termux, for example), install `cwebp` yourself (`pkg install libwebp`); the error message lists the commands for other systems.
+
 Node.js 26 or newer is required, and the `engines` field in `package.json` requires the same (`scripts/check-refs.ts` runs TypeScript directly, which Node 26 supports by default). The package manager is pnpm. With nvm, run `nvm install` in the repository root to install and switch to the version in `.nvmrc`; after that, `nvm use` switches to it.
 
 ```sh
@@ -33,7 +35,10 @@ pnpm run refs     # check references in docs and source comments
 pnpm run refs -- coverage <repo>     # list the Java files in one repo not yet referenced by research docs, and the members of referenced files not yet pointed to
 pnpm run md-graph # query docs section by section (md-graph subcommands)
 pnpm run build    # type-check, then bundle into dist/
+pnpm run fonts    # report the pixel font subsets the build will cut, and any missing characters
 ```
+
+The original images and sounds are committed under `assets/original/pixel-dungeon/`, and the source pixel fonts under `assets/fusion-pixel/`. The sprite atlas, the sound pack, the UI fonts and the pixel font subsets are generated from them by the build and the dev server and are not committed (see [tech-stack.md](docs/architecture/tech-stack.md#原版的图片和声音从哪里来), in Chinese), so development, tests and builds do not need `pd.ignore/`.
 
 Lint (oxlint, import checks for the game logic, and reference checks) and format checks run automatically before each commit. The type check and tests run before each push. The reference check needs the codegraph index; when it is missing, the check fails and prints how to build it.
 
@@ -73,6 +78,8 @@ Setup steps:
 ## License
 
 This project is released under the GNU General Public License version 3 or later (GPL-3.0-or-later). See [LICENSE](LICENSE). The 7 upstream repositories above are released under GPL version 3 as well. `pixel-dungeon-gdx` has no license file of its own; most of its source files keep the GPL header of the original game.
+
+The game graphics and sounds are from Watabou's [Pixel Dungeon](https://github.com/watabou/pixel-dungeon) and are distributed under GPLv3; the build packs the images into one and converts it to lossless WebP, and concatenates the short sounds into one file without re-encoding them. What each part is licensed under, and what has not been confirmed, is recorded in [docs/licenses.md](docs/licenses.md) (in Chinese).
 
 ## Disclaimer
 

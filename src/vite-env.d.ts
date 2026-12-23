@@ -14,3 +14,9 @@ declare module 'virtual:languages' {
   /** 运行时能重新取到的清单文件，从 BASE_URL 起的路径，内容和默认导出一样。 */
   export const manifest: string;
 }
+
+// 网址带内容哈希的产物：原来的部署路径 → 带哈希的路径。由 scripts/generated-assets.plugin.ts 生成。
+declare module 'virtual:asset-urls' {
+  const urls: Readonly<Record<string, string>>;
+  export default urls;
+}

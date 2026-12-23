@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -6,13 +7,76 @@ import { present } from '../../../src/shared/at.ts';
 import { pixelLanguage } from '../../../src/shared/pixel-font.ts';
 import { buildPixelFont } from './build.ts';
 import { baseChars, charsOf } from './charset.ts';
-import { checkPixelFonts } from './check.ts';
 import { readCmap, type SourceFont, woff2Tables } from './source.ts';
+import { PIXEL_LANGUAGES, pixelFontGenerators, plannedSubsets } from './generator.ts';
+import { buildSubset, missingProblems } from './subsets.ts';
+import { vendorFont } from './vendor.ts';
 
 const root = fileURLToPath(new URL('../../..', import.meta.url));
 
-test('提交的像素字体装得下现在的全部词条', async () => {
-  expect(await checkPixelFonts(root)).toEqual([]);
+test('源字体装得下现在的全部词条', async () => {
+  const subsets = (await Promise.all(PIXEL_LANGUAGES.map((one) => plannedSubsets(one)))).flat();
+  expect(subsets.length).toBeGreaterThan(0);
+  expect(missingProblems(subsets)).toEqual([]);
+});
+
+test('版本库里的源字体和许可记录里的校验值一致', () => {
+  const record = readFileSync(join(root, 'docs/licenses.md'), 'utf8');
+  const directory = join(root, 'assets/fusion-pixel');
+  const files = readdirSync(directory, { recursive: true, encoding: 'utf8' }).filter((file) =>
+    file.endsWith('.woff2'),
+  );
+  expect(files).toHaveLength(12);
+  for (const file of files) {
+    const hash = createHash('sha256').update(readFileSync(join(directory, file)));
+    expect(record, file).toContain(hash.digest('hex'));
+  }
+});
+
+test('latin 变体读 zh_hans 的文件，只换掉记下来的标点', () => {
+  const latin = vendorFont(root, 'latin', 10);
+  const hans = vendorFont(root, 'zh_hans', 10);
+  const code = (char: string): number => char.codePointAt(0) ?? 0;
+  expect(latin.glyph(code('A'))).toEqual(hans.glyph(code('A')));
+  expect(latin.glyph(code('’'))).toEqual({
+    advance: 5,
+    pixels: [
+      [1, 4],
+      [2, 5],
+      [2, 6],
+    ],
+  });
+  expect(hans.glyph(code('’')).advance).not.toBe(5);
+});
+
+test('每个字号一个生成器，只认自己的文件名，译文文件和要用的源字体都算进输入', () => {
+  const generators = pixelFontGenerators(present(pixelLanguage('ja'), 'ja'));
+  const names = ['fonts/ja-8.woff2', 'fonts/ja-10.woff2', 'fonts/ja-12.woff2'];
+  expect(generators.map((one) => names.filter(one.owns))).toEqual(names.map((name) => [name]));
+  expect(generators.flatMap((one) => one.hashed?.() ?? [])).toEqual(names);
+
+  const inputs = present(generators[1], '10 像素')
+    .inputs()
+    .map((file) => file.replaceAll('\\', '/'));
+  expect(inputs.filter((file) => file.endsWith('/i18n/ja.ts')).length).toBeGreaterThan(0);
+  // 10 像素缺字时借 12 像素的。
+  expect(inputs.filter((file) => file.endsWith('-ja.otf.woff2'))).toHaveLength(2);
+});
+
+test('工作线程里切出的字体和直接切的字节相同', async () => {
+  const korean = present(pixelLanguage('ko'), 'ko');
+  const [subset] = await plannedSubsets(korean);
+  const outputs = await present(pixelFontGenerators(korean)[0], '8 像素').generate();
+
+  expect(outputs.get('fonts/ko-8.woff2')).toEqual(buildSubset(root, present(subset, '子集')));
+});
+
+test('缺字时生成器抛错，报出缺哪些字', async () => {
+  const [subset] = await plannedSubsets(present(pixelLanguage('ko'), 'ko'));
+  const bad = { ...present(subset, '一个子集'), file: 'fonts/x-8.woff2', missing: ['甲'] };
+  expect(missingProblems([bad])).toEqual([
+    'fonts/x-8.woff2：源字体缺 1 个字：甲。要改译文或换字体。',
+  ]);
 });
 
 // 一个字是一个点，只有 codes 里的字有。

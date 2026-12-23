@@ -13,7 +13,7 @@
 - 文档怎么写、什么进文档什么进提交信息，见 [conventions/documentation.md](conventions/documentation.md)。
 - 批量移植一个单元一个单元地做，每个单元可以单独审；谁写、谁审见 [conventions/workflow.md](conventions/workflow.md#分工)。
 - 移植以调研文档先行——每个单元先写 `docs/research/` 的调研文档，覆盖统计（`pnpm run refs -- coverage`）是硬门槛。
-- 原版贴图、音效沿用（GPL-3.0），移植时保留原作者版权与许可证。
+- 原版贴图、音效沿用（GPL-3.0），移植时保留原作者版权与许可证。源文件进版本库，大图和字体在打包时生成，见 [原版的图片和声音从哪里来](architecture/tech-stack.md#原版的图片和声音从哪里来)。
 
 ## 步骤
 

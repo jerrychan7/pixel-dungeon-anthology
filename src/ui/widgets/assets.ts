@@ -1,4 +1,4 @@
-// 从资源文件名得到网址。图片文件不在版本库里，放在哪里由启动入口决定，用 provideAssets 交进来。
+// 从图片的文件名得到网址。图片是载入时从大图里裁出来的，网址由启动入口决定，用 provideAssets 交进来。
 
 let resolve: ((name: string) => string) | null = null;
 

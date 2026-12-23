@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { Assets } from '@content/Assets';
 import { playSound } from '@render/sound';
-import { music, playSoundEvent, sample, soundNames, startAudio } from './audio';
+import { music, playSoundEvent, sample, setSoundEffects, soundNames, startAudio } from './audio';
 
 describe('声音的接线', () => {
   it('声音清单是 Assets 里全部短声音，不含音乐', () => {
@@ -28,6 +28,33 @@ describe('声音的接线', () => {
     play.mockRestore();
   });
 
+  it('音效关着时只解码内嵌的点击声，打开时才载入清单', () => {
+    const load = vi.spyOn(sample, 'load').mockResolvedValue();
+    vi.spyOn(music, 'play').mockImplementation(() => {});
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const page = Object.assign(new EventTarget(), { visibilityState: 'visible' });
+    const target = Object.assign(new EventTarget(), {
+      requestAnimationFrame: (run: () => void) => {
+        run();
+        return 0;
+      },
+      cancelAnimationFrame: () => {},
+    });
+
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion, eslint-js/no-restricted-syntax -- Node 里没有页面，只用到监听事件的部分。
+    const stop = startAudio(target as unknown as Window, page as unknown as Document, {
+      music: () => true,
+      soundFx: () => false,
+    });
+    expect(load.mock.calls).toEqual([[Assets.SND_CLICK]]);
+    setSoundEffects(true);
+    expect(sample.isEnabled()).toBe(true);
+    expect(load).toHaveBeenLastCalledWith(...soundNames());
+
+    stop();
+    vi.restoreAllMocks();
+  });
+
   it('开始时放主题曲、接上画面的出口，画出第一帧后载入清单；停止时撤掉', () => {
     const load = vi.spyOn(sample, 'load').mockResolvedValue();
     const play = vi.spyOn(sample, 'play').mockReturnValue(true);
@@ -48,7 +75,7 @@ describe('声音的接线', () => {
       music: () => true,
       soundFx: () => true,
     });
-    expect(load).not.toHaveBeenCalled();
+    expect(load.mock.calls).toEqual([[Assets.SND_CLICK]]);
     frames.shift()?.();
     frames.shift()?.();
     expect(load).toHaveBeenCalledWith(...soundNames());

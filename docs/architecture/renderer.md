@@ -36,7 +36,7 @@ WebGL2 的实现全在 `src/render/webgl2/`。别处只能 import 它的入口�
 
 Node 里没有 WebGL。画出来对不对由 `scripts/renderer-check/` 下的页面查，它不进正式构建。改了 `webgl2/` 或约定测试以后要打开跑一遍。
 
-运行 `pnpm run dev`，浏览器打开开发服务器地址下的 `/scripts/renderer-check/index.html`。页面要读 `pd.ignore/original/` 里原版的 `items.png`。
+运行 `pnpm run dev`，浏览器打开开发服务器地址下的 `/scripts/renderer-check/index.html`。页面从版本库里的大图切出 `items.png`，不需要 `pd.ignore/`。
 
 跑完以后页面列出每一项，开头是 `ok` 或 `FAIL`，`info` 开头的是耗时和显卡名字。最后一行 `info 失败 0 项` 才算通过。页面一直停在「运行中…」也是失败，看浏览器控制台。
 

@@ -1,6 +1,9 @@
 // 图片贴图、放大和合批。约定测试测不到这些。
 
+import { AtlasImages } from '../../src/platform/atlas-images';
+import { browserAtlas } from '../../src/platform/browser-images';
 import type { Renderer } from '../../src/render/Renderer';
+import { ASSET_PATH } from '../../src/ui/asset-path';
 import * as page from './support';
 
 const { check, note, pixel, near, quad, image, solid, plain, gl } = page;
@@ -58,9 +61,12 @@ function compare(got: Uint8Array, want: Uint8ClampedArray, width: number, height
 }
 
 async function originalAsset(): Promise<void> {
-  const response = await fetch('/pd.ignore/original/pixel-dungeon/assets/items.png');
-  const blob = await response.blob();
-  const bitmap = await createImageBitmap(blob, page.decode);
+  const atlas = new AtlasImages(
+    (file) => `${import.meta.env.BASE_URL}${ASSET_PATH}${file}`,
+    browserAtlas,
+  );
+  const bitmap = await atlas.decode('items.png');
+  const blob = await (await fetch(atlas.url('items.png'))).blob();
   page.images.set('items.png', bitmap);
   const { width, height } = bitmap;
   const renderer = page.fresh();
