@@ -144,8 +144,9 @@
 }
 
 .pd-two-lines small {
-  /* 原版是单行的 BitmapText。 */
-  white-space: nowrap;
+  /* 原版是单行的 BitmapText。英文一行放得下，别的语言放不下时换行。 */
+  text-align: center;
+  line-height: 1;
   font: var(--text-caption);
   color: var(--color-pale);
 }
@@ -447,6 +448,11 @@
 }
 
 /* 关于页 */
+/* 转动的光芒比窄窗口宽，不让页面能横向滚动。 */
+.pd-about {
+  overflow-x: hidden;
+}
+
 .pd-about-logo {
   position: relative;
   line-height: 0;
@@ -470,6 +476,11 @@
   display: block;
   margin-bottom: calc(var(--px) * 8);
   color: var(--color-title);
+}
+
+/* 上面是一段文字，和别的段落一样隔开。 */
+.pd-about-text a.pd-about-source {
+  margin-top: calc(var(--px) * 8);
 }
 
 /* 排行榜页 */

@@ -28,7 +28,7 @@ export function AboutScene(props: { onBack: () => void }) {
   });
 
   return (
-    <div class="pd-page">
+    <div class="pd-page pd-about">
       <h1 class="pd-visually-hidden">{t('AboutScene.title')}</h1>
       <span class="pd-about-logo">
         <span class="pd-flare pd-flare-about" aria-hidden="true" />
@@ -40,7 +40,7 @@ export function AboutScene(props: { onBack: () => void }) {
           {LINK}
         </a>
         <p>{t('AboutScene.edition')}</p>
-        <a href={SOURCE_URL} target="_blank" rel="noopener">
+        <a class="pd-about-source" href={SOURCE_URL} target="_blank" rel="noopener">
           {uiText('About.sourceCode')}
         </a>
         <a href={`${import.meta.env.BASE_URL}${LICENSES_PATH}`} target="_blank" rel="noopener">

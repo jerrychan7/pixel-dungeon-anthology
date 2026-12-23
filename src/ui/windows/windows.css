@@ -262,4 +262,7 @@
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
+  /* 裁掉超出宽度的字时，上下留出余地，带重音符号的大写字母不被切掉。 */
+  padding-block: calc(var(--px) * 2);
+  margin-block: calc(var(--px) * -2);
 }
