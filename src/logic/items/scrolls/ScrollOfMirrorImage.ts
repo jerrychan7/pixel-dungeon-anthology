@@ -11,13 +11,16 @@ import { WandOfBlink } from '@logic/items/wands/WandOfBlink';
 import { LevelGrid } from '@logic/levels/LevelGrid';
 import { Random, notify } from '@logic/outside';
 import { at } from '@shared/at';
+import { t } from '@logic/items/scrolls/i18n';
+
+const NAME = () => t('ScrollOfMirrorImage.name');
 
 const NIMAGES = 3;
 
 export class ScrollOfMirrorImage extends Scroll {
   constructor() {
     super();
-    this.nameValue = 'Scroll of Mirror Image';
+    this.nameText = NAME;
   }
 
   protected override doRead(): void {
@@ -54,6 +57,6 @@ export class ScrollOfMirrorImage extends Scroll {
   }
 
   override desc(): string {
-    return 'The incantation on this scroll will create illusionary twins of the reader, which will chase his enemies.';
+    return t('ScrollOfMirrorImage.info');
   }
 }

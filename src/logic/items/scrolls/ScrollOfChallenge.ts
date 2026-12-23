@@ -13,11 +13,14 @@ import { Scroll } from '@logic/items/scrolls/Scroll';
 import { LevelGrid } from '@logic/levels/LevelGrid';
 import { notify } from '@logic/outside';
 import { at } from '@shared/at';
+import { t } from '@logic/items/scrolls/i18n';
+
+const NAME = () => t('ScrollOfChallenge.name');
 
 export class ScrollOfChallenge extends Scroll {
   constructor() {
     super();
-    this.nameValue = 'Scroll of Challenge';
+    this.nameText = NAME;
   }
 
   protected override doRead(): void {
@@ -41,7 +44,7 @@ export class ScrollOfChallenge extends Scroll {
       }
     }
 
-    GLog.w('The scroll emits a challenging roar that echoes throughout the dungeon!');
+    GLog.w(t('ScrollOfChallenge.roar'));
     this.setKnown();
 
     Item.curUser.sprite.start('scream', 0.3, 3, 'center');
@@ -52,9 +55,6 @@ export class ScrollOfChallenge extends Scroll {
   }
 
   override desc(): string {
-    return (
-      'When read aloud, this scroll will unleash a challenging roar ' +
-      "that will awaken all monsters and alert them to the reader's location."
-    );
+    return t('ScrollOfChallenge.info');
   }
 }

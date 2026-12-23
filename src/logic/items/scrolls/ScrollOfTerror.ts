@@ -12,11 +12,14 @@ import { Scroll } from '@logic/items/scrolls/Scroll';
 import { LevelGrid } from '@logic/levels/LevelGrid';
 import { notify } from '@logic/outside';
 import { at } from '@shared/at';
+import { t } from '@logic/items/scrolls/i18n';
+
+const NAME = () => t('ScrollOfTerror.name');
 
 export class ScrollOfTerror extends Scroll {
   constructor() {
     super();
-    this.nameValue = 'Scroll of Terror';
+    this.nameText = NAME;
   }
 
   protected override doRead(): void {
@@ -39,11 +42,11 @@ export class ScrollOfTerror extends Scroll {
     }
 
     if (affected === null) {
-      GLog.i('The scroll emits a brilliant flash of red light');
+      GLog.i(t('ScrollOfTerror.flash'));
     } else if (count === 1) {
-      GLog.i(`The scroll emits a brilliant flash of red light and the ${affected.name} flees!`);
+      GLog.i(t('ScrollOfTerror.one', { name: affected.name }));
     } else {
-      GLog.i('The scroll emits a brilliant flash of red light and the monsters flee!');
+      GLog.i(t('ScrollOfTerror.many'));
     }
     this.setKnown();
 
@@ -51,10 +54,7 @@ export class ScrollOfTerror extends Scroll {
   }
 
   override desc(): string {
-    return (
-      'A flash of red light will overwhelm all creatures in your field of view with terror, ' +
-      'and they will turn and flee. Attacking a fleeing enemy will dispel the effect.'
-    );
+    return t('ScrollOfTerror.info');
   }
 
   override price(): number {

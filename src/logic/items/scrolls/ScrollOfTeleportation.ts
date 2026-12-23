@@ -9,17 +9,14 @@ import { Item } from '@logic/items/Item';
 import { Scroll } from '@logic/items/scrolls/Scroll';
 import { WandOfBlink } from '@logic/items/wands/WandOfBlink';
 import { notify } from '@logic/outside';
+import { t } from '@logic/items/scrolls/i18n';
+
+const NAME = () => t('ScrollOfTeleportation.name');
 
 export class ScrollOfTeleportation extends Scroll {
-  static readonly TXT_TELEPORTED =
-    'In a blink of an eye you were teleported to another location of the level.';
-
-  static readonly TXT_NO_TELEPORT =
-    'Strong magic aura of this place prevents you from teleporting!';
-
   constructor() {
     super();
-    this.nameValue = 'Scroll of Teleportation';
+    this.nameText = NAME;
   }
 
   protected override doRead(): void {
@@ -42,24 +39,19 @@ export class ScrollOfTeleportation extends Scroll {
     }
 
     if (pos === -1) {
-      GLog.w(ScrollOfTeleportation.TXT_NO_TELEPORT);
+      GLog.w(t('ScrollOfTeleportation.noTeleport'));
     } else {
       WandOfBlink.appear(hero, pos);
       // appear 里英雄的 move 已经踩过一次，原版在这里又踩一次。
       Dungeon.level.press(pos, hero);
       Dungeon.observe();
 
-      GLog.i(ScrollOfTeleportation.TXT_TELEPORTED);
+      GLog.i(t('ScrollOfTeleportation.teleported'));
     }
   }
 
   override desc(): string {
-    return (
-      'The spell on this parchment instantly transports the reader ' +
-      'to a random location on the dungeon level. It can be used ' +
-      'to escape a dangerous situation, but the unlucky reader might ' +
-      'find himself in an even more dangerous place.'
-    );
+    return t('ScrollOfTeleportation.info');
   }
 
   override price(): number {

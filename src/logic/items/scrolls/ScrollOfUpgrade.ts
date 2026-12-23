@@ -7,14 +7,16 @@ import { GLog } from '@logic/GLog';
 import { Item } from '@logic/items/Item';
 import { InventoryScroll } from '@logic/items/scrolls/InventoryScroll';
 import { ScrollOfRemoveCurse } from '@logic/items/scrolls/ScrollOfRemoveCurse';
+import { t } from '@logic/items/scrolls/i18n';
 
-const TXT_LOOKS_BETTER = 'your %s certainly looks better now';
+const NAME = () => t('ScrollOfUpgrade.name');
+const TITLE = () => t('ScrollOfUpgrade.title');
 
 export class ScrollOfUpgrade extends InventoryScroll {
   constructor() {
     super();
-    this.nameValue = 'Scroll of Upgrade';
-    this.inventoryTitle = 'Select an item to upgrade';
+    this.nameText = NAME;
+    this.inventoryTitle = TITLE;
     this.mode = 'upgradeable';
   }
 
@@ -27,7 +29,7 @@ export class ScrollOfUpgrade extends InventoryScroll {
     }
 
     ScrollOfUpgrade.upgrade(Item.curUser);
-    GLog.p(TXT_LOOKS_BETTER, item.name());
+    GLog.p(t('ScrollOfUpgrade.looksBetter', { item: item.name() }));
 
     Badges.validateItemLevelAquired(item);
   }
@@ -38,12 +40,6 @@ export class ScrollOfUpgrade extends InventoryScroll {
   }
 
   override desc(): string {
-    return (
-      'This scroll will upgrade a single item, improving its quality. A wand will ' +
-      'increase in power and in number of charges; a weapon will inflict more damage ' +
-      'or find its mark more frequently; a suit of armor will deflect additional blows; ' +
-      'the effect of a ring on its wearer will intensify. Weapons and armor will also ' +
-      'require less strength to use, and any curses on the item will be lifted.'
-    );
+    return t('ScrollOfUpgrade.info');
   }
 }

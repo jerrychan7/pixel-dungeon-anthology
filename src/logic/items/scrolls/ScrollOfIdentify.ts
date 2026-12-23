@@ -5,12 +5,16 @@ import { GLog } from '@logic/GLog';
 import { Item } from '@logic/items/Item';
 import { InventoryScroll } from '@logic/items/scrolls/InventoryScroll';
 import { notify } from '@logic/outside';
+import { t } from '@logic/items/scrolls/i18n';
+
+const NAME = () => t('ScrollOfIdentify.name');
+const TITLE = () => t('ScrollOfIdentify.title');
 
 export class ScrollOfIdentify extends InventoryScroll {
   constructor() {
     super();
-    this.nameValue = 'Scroll of Identify';
-    this.inventoryTitle = 'Select an item to identify';
+    this.nameText = NAME;
+    this.inventoryTitle = TITLE;
     this.mode = 'unidentified';
   }
 
@@ -18,13 +22,13 @@ export class ScrollOfIdentify extends InventoryScroll {
     notify({ kind: 'identified', at: { char: Item.curUser.sprite.ref, part: 'above' } });
 
     item.identify();
-    GLog.i(`It is ${item.toString()}`);
+    GLog.i(t('ScrollOfIdentify.itIs', { item: item.toString() }));
 
     Badges.validateItemLevelAquired(item);
   }
 
   override desc(): string {
-    return 'Permanently reveals all of the secrets of a single item.';
+    return t('ScrollOfIdentify.info');
   }
 
   override price(): number {

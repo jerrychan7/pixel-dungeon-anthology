@@ -11,13 +11,14 @@ import { LevelGrid } from '@logic/levels/LevelGrid';
 import { Terrain } from '@logic/levels/Terrain';
 import { notify } from '@logic/outside';
 import { at } from '@shared/at';
+import { t } from '@logic/items/scrolls/i18n';
 
-const TXT_LAYOUT = 'You are now aware of the level layout.';
+const NAME = () => t('ScrollOfMagicMapping.name');
 
 export class ScrollOfMagicMapping extends Scroll {
   constructor() {
     super();
-    this.nameValue = 'Scroll of Magic Mapping';
+    this.nameText = NAME;
   }
 
   protected override doRead(): void {
@@ -45,7 +46,7 @@ export class ScrollOfMagicMapping extends Scroll {
     }
     Dungeon.observe();
 
-    GLog.i(TXT_LAYOUT);
+    GLog.i(t('ScrollOfMagicMapping.layout'));
     if (noticed) {
       notify({ kind: 'sound', name: Assets.SND_SECRET });
     }
@@ -71,11 +72,7 @@ export class ScrollOfMagicMapping extends Scroll {
   }
 
   override desc(): string {
-    return (
-      'When this scroll is read, an image of crystal clarity will be etched into your memory, ' +
-      'alerting you to the precise layout of the level and revealing all hidden secrets. ' +
-      'The locations of items and creatures will remain unknown.'
-    );
+    return t('ScrollOfMagicMapping.info');
   }
 
   override price(): number {

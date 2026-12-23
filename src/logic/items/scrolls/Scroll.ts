@@ -13,8 +13,7 @@ import { ItemStatusHandler } from '@logic/items/ItemStatusHandler';
 import { onReset } from '@logic/reset';
 import { present } from '@shared/at';
 import { NotRegisteredError } from '@shared/NotRegisteredError';
-
-const TXT_BLINDED = "You can't read a scroll while blinded";
+import { t } from '@logic/items/scrolls/i18n';
 
 type ScrollClass = new () => Scroll;
 
@@ -99,7 +98,7 @@ export abstract class Scroll extends Item {
         Item.curItem = present(this.detach(hero.belongings.backpack), '要读的卷轴');
         this.doRead();
       } else {
-        GLog.w(TXT_BLINDED);
+        GLog.w(t('Scroll.blinded'));
       }
     } else {
       super.execute(hero, action);
@@ -133,14 +132,11 @@ export abstract class Scroll extends Item {
   }
 
   override name(): string {
-    return this.isKnown() ? this.nameValue : `scroll "${this.rune}"`;
+    return this.isKnown() ? this.nameValue : t('Scroll.unknownName', { rune: this.rune });
   }
 
   override info(): string {
-    return this.isKnown()
-      ? this.desc()
-      : 'This parchment is covered with indecipherable writing, and bears a title ' +
-          `of rune ${this.rune}. Who knows what it will do when read aloud?`;
+    return this.isKnown() ? this.desc() : t('Scroll.unknownInfo', { rune: this.rune });
   }
 
   override isUpgradable(): boolean {
