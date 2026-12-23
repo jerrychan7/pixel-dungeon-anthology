@@ -21,18 +21,19 @@ import { onReset } from '@logic/reset';
 import { present } from '@shared/at';
 import { NotRegisteredError } from '@shared/NotRegisteredError';
 import { Utils } from '@shared/Utils';
+import { t } from '@logic/items/rings/i18n';
+import type { en } from '@logic/items/rings/i18n/en';
+
+type RingGem = keyof typeof en.Ring.gems;
+
+// 外观标识存进存档，不能改。读档时用它核对。
+function isRingGem(label: string): label is RingGem {
+  return ringLooks.some((look) => look.label === label);
+}
 
 const TICKS_TO_KNOW = 200;
 
 const TIME_TO_EQUIP = 1;
-
-const TXT_IDENTIFY = 'you are now familiar enough with your %s to identify it. It is %s.';
-
-const TXT_UNEQUIP_TITLE = 'Unequip one ring';
-const TXT_UNEQUIP_MESSAGE =
-  'You can only wear two rings at a time. Unequip one of your equipped rings.';
-
-const TXT_KNOWN = 'This is a %s';
 
 const UNFAMILIRIARITY = 'unfamiliarity';
 
@@ -70,7 +71,7 @@ export abstract class Ring extends EquipableItem {
   // 原版的字段 buff：现在挂着的效果。
   protected buffValue: RingBuff | null = null;
 
-  private gem = '';
+  private gem: RingGem = 'diamond';
 
   // 原版是私有的，RingBuff 要用。
   ticksToKnow = TICKS_TO_KNOW;
@@ -105,7 +106,11 @@ export abstract class Ring extends EquipableItem {
   // 重新查一次外观。
   syncGem(): void {
     this.imageValue = handler().image(this);
-    this.gem = handler().label(this);
+    const label = handler().label(this);
+    if (!isRingGem(label)) {
+      throw new RangeError(`Ring：没有「${label}」这种外观。`);
+    }
+    this.gem = label;
   }
 
   override category(): ItemCategory {
@@ -143,7 +148,7 @@ export abstract class Ring extends EquipableItem {
     this.cursedKnown = true;
     if (this.cursed) {
       EquipableItem.equipCursed(hero);
-      GLog.n(`your ${this.toString()} tightens around your finger painfully`);
+      GLog.n(t('Ring.tightens', { item: this.toString() }));
     }
 
     hero.spendAndNext(TIME_TO_EQUIP);
@@ -153,8 +158,8 @@ export abstract class Ring extends EquipableItem {
   private askWhichToUnequip(hero: Hero, r1: Ring, r2: Ring): void {
     askOptions(
       {
-        title: TXT_UNEQUIP_TITLE,
-        text: TXT_UNEQUIP_MESSAGE,
+        title: t('Ring.unequipTitle'),
+        text: t('Ring.unequipMessage'),
         options: [Utils.capitalize(r1.toString()), Utils.capitalize(r2.toString())],
       },
       (index) => {
@@ -245,29 +250,31 @@ export abstract class Ring extends EquipableItem {
   }
 
   override toString(): string {
-    return this.levelKnown && this.isBroken() ? `broken ${super.toString()}` : super.toString();
+    return this.levelKnown && this.isBroken()
+      ? t('Ring.broken', { item: super.toString() })
+      : super.toString();
   }
 
   override name(): string {
-    return this.isKnown() ? this.nameValue : `${this.gem} ring`;
+    return this.isKnown() ? this.nameValue : t('Ring.unknownName', { gem: this.gemName() });
   }
 
   override desc(): string {
-    return (
-      `This metal band is adorned with a large ${this.gem} gem ` +
-      'that glitters in the darkness. Who knows what effect it has when worn?'
-    );
+    return t('Ring.unknownInfo', { gem: this.gemName() });
+  }
+
+  // 当前语言的宝石名。
+  private gemName(): string {
+    return t(`Ring.gems.${this.gem}`);
   }
 
   override info(): string {
     if (this.isEquipped(Dungeon.hero)) {
-      return (
-        `${this.desc()}\n\nThe ${this.name()} is on your finger` +
-        (this.cursed ? ', and because it is cursed, you are powerless to remove it.' : '.')
-      );
+      const words = { desc: this.desc(), name: this.name() };
+      return this.cursed ? t('Ring.onFingerCursed', words) : t('Ring.onFinger', words);
     }
     if (this.cursed && this.cursedKnown) {
-      return `${this.desc()}\n\nYou can feel a malevolent magic lurking within the ${this.name()}.`;
+      return t('Ring.lurking', { desc: this.desc(), name: this.name() });
     }
     return this.desc();
   }
@@ -336,7 +343,7 @@ export abstract class RingBuff extends Buff {
   override attachTo(target: Char): boolean {
     if (target.isHero() && target.heroClass === HeroClass.ROGUE && !this.ring.isKnown()) {
       this.ring.setKnown();
-      GLog.i(TXT_KNOWN, this.ring.name());
+      GLog.i(t('Ring.known', { item: this.ring.name() }));
       Badges.validateItemLevelAquired(this.ring);
     }
 
@@ -347,7 +354,7 @@ export abstract class RingBuff extends Buff {
     if (this.countTick()) {
       const gemName = this.ring.name();
       this.ring.identify();
-      GLog.w(TXT_IDENTIFY, gemName, this.ring.toString());
+      GLog.w(t('Ring.identify', { item: gemName, result: this.ring.toString() }));
       Badges.validateItemLevelAquired(this.ring);
     }
 

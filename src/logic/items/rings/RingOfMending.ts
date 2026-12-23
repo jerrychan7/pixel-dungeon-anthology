@@ -1,11 +1,14 @@
 // 对应 [RingOfMending.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/rings/RingOfMending.java#RingOfMending,buff,desc,Rejuvenation)。
 
 import { Ring, RingBuff } from '@logic/items/rings/Ring';
+import { t } from '@logic/items/rings/i18n';
+
+const NAME = () => t('RingOfMending.name');
 
 export class RingOfMending extends Ring {
   constructor() {
     super();
-    this.nameValue = 'Ring of Mending';
+    this.nameText = NAME;
   }
 
   protected override buff(): RingBuff {
@@ -13,11 +16,7 @@ export class RingOfMending extends Ring {
   }
 
   override desc(): string {
-    return this.isKnown()
-      ? "This ring increases the body's regenerative properties, allowing " +
-          'one to recover lost health at an accelerated rate. Degraded rings will ' +
-          "decrease or even halt one's natural regeneration."
-      : super.desc();
+    return this.isKnown() ? t('RingOfMending.info') : super.desc();
   }
 }
 

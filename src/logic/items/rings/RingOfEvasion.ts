@@ -1,11 +1,14 @@
 // 对应 [RingOfEvasion.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/rings/RingOfEvasion.java#RingOfEvasion,buff,desc,Evasion)。
 
 import { Ring, RingBuff } from '@logic/items/rings/Ring';
+import { t } from '@logic/items/rings/i18n';
+
+const NAME = () => t('RingOfEvasion.name');
 
 export class RingOfEvasion extends Ring {
   constructor() {
     super();
-    this.nameValue = 'Ring of Evasion';
+    this.nameText = NAME;
   }
 
   protected override buff(): RingBuff {
@@ -13,7 +16,7 @@ export class RingOfEvasion extends Ring {
   }
 
   override desc(): string {
-    return this.isKnown() ? 'This ring increases your chance to dodge enemy attack.' : super.desc();
+    return this.isKnown() ? t('RingOfEvasion.info') : super.desc();
   }
 }
 

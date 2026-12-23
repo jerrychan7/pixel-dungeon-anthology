@@ -3,11 +3,14 @@
 import type { Hero } from '@logic/actors/hero/Hero';
 import { Badges } from '@logic/Badges';
 import { Ring, RingBuff } from '@logic/items/rings/Ring';
+import { t } from '@logic/items/rings/i18n';
+
+const NAME = () => t('RingOfThorns.name');
 
 export class RingOfThorns extends Ring {
   constructor() {
     super();
-    this.nameValue = 'Ring of Thorns';
+    this.nameText = NAME;
   }
 
   protected override buff(): RingBuff {
@@ -36,11 +39,7 @@ export class RingOfThorns extends Ring {
   }
 
   override desc(): string {
-    return this.isKnown()
-      ? "Though this ring doesn't provide real thorns, an enemy that attacks you " +
-          'will itself be wounded by a fraction of the damage that it inflicts. ' +
-          "Upgrading this ring won't give any additional bonuses."
-      : super.desc();
+    return this.isKnown() ? t('RingOfThorns.info') : super.desc();
   }
 }
 

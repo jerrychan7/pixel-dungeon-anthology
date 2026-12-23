@@ -3,11 +3,14 @@
 import type { Hero } from '@logic/actors/hero/Hero';
 import { Badges } from '@logic/Badges';
 import { Ring, RingBuff } from '@logic/items/rings/Ring';
+import { t } from '@logic/items/rings/i18n';
+
+const NAME = () => t('RingOfHaggler.name');
 
 export class RingOfHaggler extends Ring {
   constructor() {
     super();
-    this.nameValue = 'Ring of Haggler';
+    this.nameText = NAME;
   }
 
   protected override buff(): RingBuff {
@@ -36,13 +39,7 @@ export class RingOfHaggler extends Ring {
   }
 
   override desc(): string {
-    return this.isKnown()
-      ? "In fact this ring doesn't provide any magic effect, but it demonstrates " +
-          'to shopkeepers and vendors, that the owner of the ring is a member of ' +
-          "The Thieves' Guild. Usually they are glad to give a discount in exchange " +
-          "for temporary immunity guarantee. Upgrading this ring won't give any additional " +
-          'bonuses.'
-      : super.desc();
+    return this.isKnown() ? t('RingOfHaggler.info') : super.desc();
   }
 }
 
