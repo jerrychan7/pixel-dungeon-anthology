@@ -334,9 +334,16 @@ const MOVES = [
   /\{\w+\}[+-](?![\p{L}{])/u,
   /\{\w+\}%|%\{\w+\}/u,
   /\{\w+\}\/|\/\{\w+\}/u,
-  /:\{\w+\}/u,
-  /\{\w+\}-\{\w+\}/u,
+  /(?<![\p{L}\p{M}]):\{\w+\}/u,
+  /\{\w+\}[-–]\{\w+\}/u,
+  /\{\w+\} \/ \{\w+\}/u,
+  /(?<![\p{L}\p{M}])[x×]\{\w+\}/u,
+  // 写死在词条里的 +1、-2。
+  /(?<![\p{L}\p{M}\d])[+-]\d/u,
 ];
+
+// 阿拉伯字母后面的数字按阿拉伯数字排，百分号不再跟着它。
+const MOVES_IN_ARABIC = [/\d%/u];
 
 /**
  * 从右往左的语言里，紧挨参数的 + - : / % 会错位的键。整段写在 LRI（U+2066）和 PDI（U+2069）
@@ -346,10 +353,11 @@ export function mirroredSymbols(translation: unknown, code: LanguageCode): strin
   if (LANGUAGES[code].direction !== 'rtl') {
     return [];
   }
+  const moves = code === 'ar' ? [...MOVES, ...MOVES_IN_ARABIC] : MOVES;
   return leaves(translation)
     .filter(([, text]) => {
       const loose = text.replaceAll(/\u2066[^\u2069]*\u2069/g, ' ');
-      return MOVES.some((pattern) => pattern.test(loose));
+      return moves.some((pattern) => pattern.test(loose));
     })
     .map(([key]) => key);
 }

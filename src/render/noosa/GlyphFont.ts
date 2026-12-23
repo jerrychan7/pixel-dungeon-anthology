@@ -79,7 +79,8 @@ export class GlyphFont extends Font {
 
   private draw(char: string): RectF {
     const raster = this.rasterize(char, this.cellHeight, this.baseLine);
-    // 比贴图还宽的整段文字裁掉右边。
+    // 比贴图还宽的整段文字裁掉右边：从右往左的文字裁掉的是开头。画布上只画飘字这类短文字，
+    // 碰不到这个宽度。
     const width = Math.min(raster.width, ATLAS_SIZE);
     if (this.nextX + width > ATLAS_SIZE) {
       this.nextX = 0;

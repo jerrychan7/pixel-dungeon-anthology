@@ -5,10 +5,15 @@ import { LANGUAGES, type LanguageCode, type LanguageInfo } from '@shared/languag
 export function languageLabel(
   code: LanguageCode,
   percent: number,
-  info: Pick<LanguageInfo, 'name' | 'complete'> = LANGUAGES[code],
+  info: Pick<LanguageInfo, 'name' | 'complete' | 'direction'> = LANGUAGES[code],
 ): string {
-  const { name, complete } = info;
-  return complete ? name : `${name} (${percent}%)`;
+  const { name, complete, direction } = info;
+  if (complete) {
+    return name;
+  }
+  // 阿拉伯字母后面的百分号会换到数字另一边。
+  const share = direction === 'rtl' ? `\u2066${percent}%\u2069` : `${percent}%`;
+  return `${name} (${share})`;
 }
 
 /** 这种语言的译文有没有经过母语者审校。 */
