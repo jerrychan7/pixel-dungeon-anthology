@@ -11,11 +11,13 @@ const CLOSE =
 // 中文里也有人用半角标点：紧挨着汉字时一样处理。
 const OPEN_BEFORE = `(?:${OPEN}|[(\\[](?=${CHARS}))`;
 const CLOSE_AFTER = `(?:${CLOSE}|[),.!?:;\\]%])`;
+// 不断行空格（法语标点前用）和窄的不断行空格不算断开的地方。
+const NBSP = '\\u00a0\\u202f';
 // 别的文字只按空格断开，引号和撇号（l’épée、„Wort“）不切开它；只在紧挨着汉字的地方停。
-const WORD = `(?:(?!${CHARS}|[（「『《〈【〔［｛〖〘]|[(\\[“‘](?=${CHARS}))\\S)+`;
+const WORD = `(?:(?!${CHARS}|[（「『《〈【〔［｛〖〘]|[(\\[“‘](?=${CHARS}))(?:\\S|[${NBSP}]))+`;
 
 const TOKEN = new RegExp(
-  `\\s+|${OPEN_BEFORE}*${CHARS}${CLOSE_AFTER}*|${OPEN_BEFORE}*(?:${WORD})?${CLOSE}*`,
+  `[^\\S${NBSP}]+|${OPEN_BEFORE}*${CHARS}${CLOSE_AFTER}*|${OPEN_BEFORE}*(?:${WORD})?${CLOSE}*`,
   'gu',
 );
 
