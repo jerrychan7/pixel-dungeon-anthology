@@ -24,7 +24,7 @@ export interface TermEntry {
   readonly sentences?: false;
   /** 语言 → [定下的译法, 同一译法的其他词形或词干...]。 */
   readonly tr: Readonly<Record<string, readonly string[]>>;
-  /** 语言 → 定下的译法出自哪里：`仓库:键`、`仓库:键（改过）` 或 `自译`。 */
+  /** 语言 → `自译`：定下的译法是本项目自己起的。照上游取的不记。 */
   readonly from?: Readonly<Record<string, string>>;
   /** 语言 → 来源里见过、本项目不用的译法，配译文时换成定下的那个。 */
   readonly replaces?: Readonly<Record<string, readonly string[]>>;
@@ -116,7 +116,18 @@ export function uses(lang: string, text: string, forms: readonly string[]): bool
   const inflected = INFLECTED.test(lang);
   return forms.some((form) => {
     const wanted = form.toLocaleLowerCase();
-    return lower.includes(wanted) || (inflected && lower.includes(stem(wanted)));
+    // 词组里每个词都可能变格、变数，逐词按词干加任意词尾找。
+    return (
+      lower.includes(wanted) ||
+      (inflected &&
+        new RegExp(
+          stem(wanted)
+            .split(' ')
+            .map((word) => `${word.replaceAll(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`)}\\p{L}*`)
+            .join(String.raw`\s+`),
+          'u',
+        ).test(lower))
+    );
   });
 }
 

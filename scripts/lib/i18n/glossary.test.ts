@@ -45,6 +45,7 @@ test('有词形变化的语言按词干找', () => {
   expect(uses('ru', 'зелье силы', ['сила'])).toBe(false);
   expect(uses('ru', 'свитки улучшения', ['улучшение'])).toBe(true);
   expect(uses('zh-Hans', '卷', ['卷轴'])).toBe(false);
+  expect(uses('fr', 'des perles de rosée', ['perle de rosée'])).toBe(true);
 });
 
 test('变体表按语言盖住基础表，新词追加', () => {

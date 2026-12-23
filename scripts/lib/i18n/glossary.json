@@ -1,5 +1,5 @@
 {
-  "_source": "译法取自 shattered-pixel-dungeon、espd、remixed-dungeon 的译文和本项目自译；三个仓库都是 GPLv3，见 docs/licenses.md。每条的 from 写出处。",
+  "_source": "译法取自 shattered-pixel-dungeon、espd、remixed-dungeon 的译文和本项目自译；三个仓库都是 GPLv3，见 docs/licenses.md。from 只记自译的。",
   "terms": [
     {
       "en": "assassin",
@@ -13,16 +13,6 @@
         "de": ["Attentäter"],
         "es": ["asesino"],
         "pt-BR": ["assassino"]
-      },
-      "from": {
-        "zh-Hans": "shattered:actors.hero.herosubclass.assassin",
-        "zh-Hant": "shattered:actors.hero.herosubclass.assassin",
-        "ja": "shattered:actors.hero.herosubclass.assassin",
-        "ko": "shattered:actors.hero.herosubclass.assassin",
-        "ru": "shattered:actors.hero.herosubclass.assassin",
-        "de": "shattered:actors.hero.herosubclass.assassin",
-        "es": "shattered:actors.hero.herosubclass.assassin",
-        "pt-BR": "shattered:actors.hero.herosubclass.assassin"
       }
     },
     {
@@ -39,17 +29,6 @@
         "es": ["mochila"],
         "pt-BR": ["mochila"]
       },
-      "from": {
-        "zh-Hans": "shattered:items.bags.bag.name",
-        "zh-Hant": "shattered:items.bags.bag.name",
-        "ja": "shattered:items.bags.bag.name",
-        "ko": "shattered:items.bags.bag.name",
-        "ru": "shattered:items.bags.bag.name",
-        "de": "shattered:items.bags.bag.name",
-        "fr": "shattered:items.bags.bag.name",
-        "es": "shattered:items.bags.bag.name",
-        "pt-BR": "shattered:items.bags.bag.name"
-      },
       "sentences": false
     },
     {
@@ -65,17 +44,6 @@
         "fr": ["mage de guerre"],
         "es": ["mago de batalla"],
         "pt-BR": ["mago de batalha"]
-      },
-      "from": {
-        "zh-Hans": "shattered:actors.hero.herosubclass.battlemage",
-        "zh-Hant": "shattered:actors.hero.herosubclass.battlemage",
-        "ja": "shattered:actors.hero.herosubclass.battlemage",
-        "ko": "shattered:actors.hero.herosubclass.battlemage",
-        "ru": "shattered:actors.hero.herosubclass.battlemage",
-        "de": "shattered:actors.hero.herosubclass.battlemage",
-        "fr": "shattered:actors.hero.herosubclass.battlemage",
-        "es": "shattered:actors.hero.herosubclass.battlemage",
-        "pt-BR": "shattered:actors.hero.herosubclass.battlemage"
       }
     },
     {
@@ -93,15 +61,7 @@
         "pt-BR": ["berserker"]
       },
       "from": {
-        "zh-Hans": "shattered:actors.hero.herosubclass.berserker",
-        "zh-Hant": "shattered:actors.hero.herosubclass.berserker",
-        "ja": "shattered:actors.hero.herosubclass.berserker",
-        "ko": "shattered:actors.hero.herosubclass.berserker",
-        "ru": "shattered:actors.hero.herosubclass.berserker",
-        "de": "shattered:actors.hero.herosubclass.berserker",
-        "fr": "自译",
-        "es": "shattered:actors.hero.herosubclass.berserker",
-        "pt-BR": "shattered:actors.hero.herosubclass.berserker"
+        "fr": "自译"
       }
     },
     {
@@ -119,15 +79,7 @@
         "pt-BR": ["corredor"]
       },
       "from": {
-        "zh-Hans": "shattered:actors.hero.herosubclass.freerunner",
-        "zh-Hant": "shattered:actors.hero.herosubclass.freerunner",
-        "ja": "自译",
-        "ko": "shattered:actors.hero.herosubclass.freerunner",
-        "ru": "shattered:actors.hero.herosubclass.freerunner",
-        "de": "shattered:actors.hero.herosubclass.freerunner",
-        "fr": "shattered:actors.hero.herosubclass.freerunner",
-        "es": "shattered:actors.hero.herosubclass.freerunner",
-        "pt-BR": "shattered:actors.hero.herosubclass.freerunner"
+        "ja": "自译"
       }
     },
     {
@@ -143,17 +95,6 @@
         "fr": ["gladiateur"],
         "es": ["gladiador"],
         "pt-BR": ["gladiador"]
-      },
-      "from": {
-        "zh-Hans": "shattered:actors.hero.herosubclass.gladiator",
-        "zh-Hant": "shattered:actors.hero.herosubclass.gladiator",
-        "ja": "shattered:actors.hero.herosubclass.gladiator",
-        "ko": "shattered:actors.hero.herosubclass.gladiator",
-        "ru": "shattered:actors.hero.herosubclass.gladiator",
-        "de": "shattered:actors.hero.herosubclass.gladiator",
-        "fr": "shattered:actors.hero.herosubclass.gladiator",
-        "es": "shattered:actors.hero.herosubclass.gladiator",
-        "pt-BR": "shattered:actors.hero.herosubclass.gladiator"
       }
     },
     {
@@ -170,17 +111,6 @@
         "es": ["cazadora"],
         "pt-BR": ["caçadora"]
       },
-      "from": {
-        "zh-Hans": "shattered:actors.hero.heroclass.huntress",
-        "zh-Hant": "shattered:actors.hero.heroclass.huntress",
-        "ja": "shattered:actors.hero.heroclass.huntress",
-        "ko": "shattered:actors.hero.heroclass.huntress",
-        "ru": "shattered:actors.hero.heroclass.huntress",
-        "de": "shattered:actors.hero.heroclass.huntress",
-        "fr": "shattered:actors.hero.heroclass.huntress",
-        "es": "shattered:actors.hero.heroclass.huntress",
-        "pt-BR": "shattered:actors.hero.heroclass.huntress"
-      },
       "note": "四个职业之一"
     },
     {
@@ -195,16 +125,6 @@
         "de": ["Magier"],
         "es": ["mago"],
         "pt-BR": ["mago"]
-      },
-      "from": {
-        "zh-Hans": "shattered:actors.hero.heroclass.mage",
-        "zh-Hant": "shattered:actors.hero.heroclass.mage",
-        "ja": "shattered:actors.hero.heroclass.mage",
-        "ko": "shattered:actors.hero.heroclass.mage",
-        "ru": "shattered:actors.hero.heroclass.mage",
-        "de": "shattered:actors.hero.heroclass.mage",
-        "es": "shattered:actors.hero.heroclass.mage",
-        "pt-BR": "shattered:actors.hero.heroclass.mage"
       },
       "note": "四个职业之一"
     },
@@ -222,17 +142,6 @@
         "es": ["pícaro"],
         "pt-BR": ["ladino"]
       },
-      "from": {
-        "zh-Hans": "shattered:actors.hero.heroclass.rogue",
-        "zh-Hant": "shattered:actors.hero.heroclass.rogue",
-        "ja": "shattered:actors.hero.heroclass.rogue",
-        "ko": "shattered:actors.hero.heroclass.rogue",
-        "ru": "shattered:actors.hero.heroclass.rogue",
-        "de": "shattered:actors.hero.heroclass.rogue",
-        "fr": "shattered:actors.hero.heroclass.rogue",
-        "es": "shattered:actors.hero.heroclass.rogue",
-        "pt-BR": "shattered:actors.hero.heroclass.rogue"
-      },
       "note": "四个职业之一"
     },
     {
@@ -248,17 +157,6 @@
         "fr": ["tireuse d'élite"],
         "es": ["francotiradora"],
         "pt-BR": ["atiradora"]
-      },
-      "from": {
-        "zh-Hans": "shattered:actors.hero.herosubclass.sniper",
-        "zh-Hant": "shattered:actors.hero.herosubclass.sniper",
-        "ja": "shattered:actors.hero.herosubclass.sniper",
-        "ko": "shattered:actors.hero.herosubclass.sniper",
-        "ru": "shattered:actors.hero.herosubclass.sniper",
-        "de": "shattered:actors.hero.herosubclass.sniper",
-        "fr": "shattered:actors.hero.herosubclass.sniper",
-        "es": "shattered:actors.hero.herosubclass.sniper",
-        "pt-BR": "shattered:actors.hero.herosubclass.sniper"
       }
     },
     {
@@ -274,17 +172,6 @@
         "fr": ["gardienne"],
         "es": ["guardabosques"],
         "pt-BR": ["Guardiã"]
-      },
-      "from": {
-        "zh-Hans": "shattered:actors.hero.herosubclass.warden",
-        "zh-Hant": "shattered:actors.hero.herosubclass.warden",
-        "ja": "shattered:actors.hero.herosubclass.warden",
-        "ko": "shattered:actors.hero.herosubclass.warden",
-        "ru": "shattered:actors.hero.herosubclass.warden",
-        "de": "shattered:actors.hero.herosubclass.warden",
-        "fr": "shattered:actors.hero.herosubclass.warden",
-        "es": "shattered:actors.hero.herosubclass.warden",
-        "pt-BR": "shattered:actors.hero.herosubclass.warden"
       }
     },
     {
@@ -300,17 +187,6 @@
         "fr": ["sorcier"],
         "es": ["brujo"],
         "pt-BR": ["bruxo"]
-      },
-      "from": {
-        "zh-Hans": "shattered:actors.hero.herosubclass.warlock",
-        "zh-Hant": "shattered:actors.hero.herosubclass.warlock",
-        "ja": "shattered:actors.hero.herosubclass.warlock",
-        "ko": "shattered:actors.hero.herosubclass.warlock",
-        "ru": "shattered:actors.hero.herosubclass.warlock",
-        "de": "shattered:actors.hero.herosubclass.warlock",
-        "fr": "shattered:actors.hero.herosubclass.warlock",
-        "es": "shattered:actors.hero.herosubclass.warlock",
-        "pt-BR": "shattered:actors.hero.herosubclass.warlock"
       }
     },
     {
@@ -326,17 +202,6 @@
         "fr": ["guerrier"],
         "es": ["guerrero"],
         "pt-BR": ["guerreiro"]
-      },
-      "from": {
-        "zh-Hans": "shattered:actors.hero.heroclass.warrior",
-        "zh-Hant": "shattered:actors.hero.heroclass.warrior",
-        "ja": "shattered:actors.hero.heroclass.warrior",
-        "ko": "shattered:actors.hero.heroclass.warrior",
-        "ru": "shattered:actors.hero.heroclass.warrior",
-        "de": "shattered:actors.hero.heroclass.warrior",
-        "fr": "shattered:actors.hero.heroclass.warrior",
-        "es": "shattered:actors.hero.heroclass.warrior",
-        "pt-BR": "shattered:actors.hero.heroclass.warrior"
       },
       "note": "四个职业之一"
     },
@@ -355,17 +220,6 @@
         "fr": ["précision", "précis"],
         "es": ["precisión", "precis", "puntería", "certer"],
         "pt-BR": ["precisão", "precis"]
-      },
-      "from": {
-        "zh-Hans": "现有译文通行",
-        "zh-Hant": "现有译文通行",
-        "ja": "现有译文通行",
-        "ko": "现有译文通行",
-        "ru": "现有译文通行",
-        "de": "现有译文通行",
-        "fr": "现有译文通行",
-        "es": "现有译文通行",
-        "pt-BR": "现有译文通行"
       }
     },
     {
@@ -383,17 +237,6 @@
         "fr": ["armure"],
         "es": ["armadura"],
         "pt-BR": ["armadura"]
-      },
-      "from": {
-        "zh-Hans": "现有译文通行",
-        "zh-Hant": "现有译文通行",
-        "ja": "现有译文通行",
-        "ko": "现有译文通行",
-        "ru": "现有译文通行",
-        "de": "现有译文通行",
-        "fr": "现有译文通行",
-        "es": "现有译文通行",
-        "pt-BR": "现有译文通行"
       },
       "except": [
         {
@@ -418,17 +261,6 @@
         "fr": ["boss"],
         "es": ["jefe"],
         "pt-BR": ["chefe", "boss"]
-      },
-      "from": {
-        "zh-Hans": "现有译文通行",
-        "zh-Hant": "现有译文通行",
-        "ja": "现有译文通行",
-        "ko": "现有译文通行",
-        "ru": "现有译文通行",
-        "de": "现有译文通行",
-        "fr": "现有译文通行",
-        "es": "现有译文通行",
-        "pt-BR": "现有译文通行"
       }
     },
     {
@@ -446,17 +278,6 @@
         "fr": ["cassé", "cass", "brisé"],
         "es": ["roto", "romp"],
         "pt-BR": ["quebrado", "quebr"]
-      },
-      "from": {
-        "zh-Hans": "现有译文通行",
-        "zh-Hant": "现有译文通行",
-        "ja": "现有译文通行",
-        "ko": "现有译文通行",
-        "ru": "现有译文通行",
-        "de": "现有译文通行",
-        "fr": "现有译文通行",
-        "es": "现有译文通行",
-        "pt-BR": "现有译文通行"
       },
       "except": [
         {
@@ -508,15 +329,7 @@
         "pt-BR": ["nível"]
       },
       "from": {
-        "zh-Hans": "现有译文通行",
-        "zh-Hant": "现有译文通行",
-        "ja": "现有译文通行",
-        "ko": "现有译文通行",
-        "ru": "现有译文通行",
-        "de": "自译",
-        "fr": "现有译文通行",
-        "es": "现有译文通行",
-        "pt-BR": "现有译文通行"
+        "de": "自译"
       }
     },
     {
@@ -534,17 +347,6 @@
         "fr": ["malédiction", "maudit"],
         "es": ["maldición", "maldi", "maldito"],
         "pt-BR": ["maldição", "amaldiço", "maldi"]
-      },
-      "from": {
-        "zh-Hans": "现有译文通行",
-        "zh-Hant": "现有译文通行",
-        "ja": "现有译文通行",
-        "ko": "现有译文通行",
-        "ru": "现有译文通行",
-        "de": "现有译文通行",
-        "fr": "现有译文通行",
-        "es": "现有译文通行",
-        "pt-BR": "现有译文通行"
       }
     },
     {
@@ -562,17 +364,6 @@
         "fr": ["dommage", "dégât"],
         "es": ["daño"],
         "pt-BR": ["dano"]
-      },
-      "from": {
-        "zh-Hans": "现有译文通行",
-        "zh-Hant": "现有译文通行",
-        "ja": "现有译文通行",
-        "ko": "现有译文通行",
-        "ru": "现有译文通行",
-        "de": "现有译文通行",
-        "fr": "现有译文通行",
-        "es": "现有译文通行",
-        "pt-BR": "现有译文通行"
       }
     },
     {
@@ -590,17 +381,6 @@
         "fr": ["étage", "profondeur"],
         "es": ["nivel", "piso", "profundidad"],
         "pt-BR": ["nível", "andar", "profundidade"]
-      },
-      "from": {
-        "zh-Hans": "现有译文通行",
-        "zh-Hant": "现有译文通行",
-        "ja": "现有译文通行",
-        "ko": "现有译文通行",
-        "ru": "现有译文通行",
-        "de": "现有译文通行",
-        "fr": "现有译文通行",
-        "es": "现有译文通行",
-        "pt-BR": "现有译文通行"
       }
     },
     {
@@ -618,17 +398,6 @@
         "fr": ["donjon"],
         "es": ["mazmorra", "calabozo"],
         "pt-BR": ["masmorra", "calabouço"]
-      },
-      "from": {
-        "zh-Hans": "现有译文通行",
-        "zh-Hant": "现有译文通行",
-        "ja": "现有译文通行",
-        "ko": "现有译文通行",
-        "ru": "现有译文通行",
-        "de": "现有译文通行",
-        "fr": "现有译文通行",
-        "es": "现有译文通行",
-        "pt-BR": "现有译文通行"
       },
       "except": [
         {
@@ -724,17 +493,6 @@
         "es": ["encantamiento", "encant"],
         "pt-BR": ["encantamento", "encant"]
       },
-      "from": {
-        "zh-Hans": "现有译文通行",
-        "zh-Hant": "现有译文通行",
-        "ja": "现有译文通行",
-        "ko": "现有译文通行",
-        "ru": "现有译文通行",
-        "de": "现有译文通行",
-        "fr": "现有译文通行",
-        "es": "现有译文通行",
-        "pt-BR": "现有译文通行"
-      },
       "except": [
         {
           "lang": "de",
@@ -814,17 +572,6 @@
         "es": ["equipar", "equip"],
         "pt-BR": ["equipar", "equip"]
       },
-      "from": {
-        "zh-Hans": "现有译文通行",
-        "zh-Hant": "现有译文通行",
-        "ja": "现有译文通行",
-        "ko": "现有译文通行",
-        "ru": "现有译文通行",
-        "de": "现有译文通行",
-        "fr": "现有译文通行",
-        "es": "现有译文通行",
-        "pt-BR": "现有译文通行"
-      },
       "except": [
         {
           "lang": "de",
@@ -883,17 +630,6 @@
         "fr": ["esquiver", "esquiv"],
         "es": ["esquivar", "esquiv", "evad"],
         "pt-BR": ["esquivar", "esquiv", "desvi", "evit"]
-      },
-      "from": {
-        "zh-Hans": "现有译文通行",
-        "zh-Hant": "现有译文通行",
-        "ja": "现有译文通行",
-        "ko": "现有译文通行",
-        "ru": "现有译文通行",
-        "de": "现有译文通行",
-        "fr": "现有译文通行",
-        "es": "现有译文通行",
-        "pt-BR": "现有译文通行"
       }
     },
     {
@@ -911,17 +647,6 @@
         "fr": ["expérience"],
         "es": ["experiencia"],
         "pt-BR": ["experiência"]
-      },
-      "from": {
-        "zh-Hans": "现有译文通行",
-        "zh-Hant": "现有译文通行",
-        "ja": "现有译文通行",
-        "ko": "现有译文通行",
-        "ru": "现有译文通行",
-        "de": "现有译文通行",
-        "fr": "现有译文通行",
-        "es": "现有译文通行",
-        "pt-BR": "现有译文通行"
       }
     },
     {
@@ -939,17 +664,6 @@
         "fr": ["glyphe"],
         "es": ["glifo"],
         "pt-BR": ["glifo"]
-      },
-      "from": {
-        "zh-Hans": "现有译文通行",
-        "zh-Hant": "现有译文通行",
-        "ja": "现有译文通行",
-        "ko": "现有译文通行",
-        "ru": "现有译文通行",
-        "de": "现有译文通行",
-        "fr": "现有译文通行",
-        "es": "现有译文通行",
-        "pt-BR": "现有译文通行"
       }
     },
     {
@@ -967,17 +681,6 @@
         "fr": ["santé", "vie", "PV"],
         "es": ["vida", "salud"],
         "pt-BR": ["vida", "saúde"]
-      },
-      "from": {
-        "zh-Hans": "现有译文通行",
-        "zh-Hant": "现有译文通行",
-        "ja": "现有译文通行",
-        "ko": "现有译文通行",
-        "ru": "现有译文通行",
-        "de": "现有译文通行",
-        "fr": "现有译文通行",
-        "es": "现有译文通行",
-        "pt-BR": "现有译文通行"
       },
       "except": [
         {
@@ -1007,17 +710,6 @@
         "fr": ["faim"],
         "es": ["hambre", "hambr"],
         "pt-BR": ["fome"]
-      },
-      "from": {
-        "zh-Hans": "现有译文通行",
-        "zh-Hant": "现有译文通行（改过）",
-        "ja": "现有译文通行",
-        "ko": "现有译文通行",
-        "ru": "现有译文通行",
-        "de": "现有译文通行",
-        "fr": "现有译文通行",
-        "es": "现有译文通行",
-        "pt-BR": "现有译文通行"
       }
     },
     {
@@ -1035,17 +727,6 @@
         "fr": ["identifier", "identifi"],
         "es": ["identificar", "identific"],
         "pt-BR": ["identificar", "identific"]
-      },
-      "from": {
-        "zh-Hans": "现有译文通行",
-        "zh-Hant": "现有译文通行（改过）",
-        "ja": "现有译文通行",
-        "ko": "现有译文通行",
-        "ru": "现有译文通行",
-        "de": "现有译文通行",
-        "fr": "现有译文通行",
-        "es": "现有译文通行",
-        "pt-BR": "现有译文通行"
       },
       "except": [
         {
@@ -1075,17 +756,6 @@
         "fr": ["clé", "clef"],
         "es": ["llave"],
         "pt-BR": ["chave"]
-      },
-      "from": {
-        "zh-Hans": "现有译文通行",
-        "zh-Hant": "现有译文通行",
-        "ja": "现有译文通行",
-        "ko": "现有译文通行",
-        "ru": "现有译文通行",
-        "de": "现有译文通行",
-        "fr": "现有译文通行",
-        "es": "现有译文通行",
-        "pt-BR": "现有译文通行"
       }
     },
     {
@@ -1103,17 +773,6 @@
         "fr": ["monstre"],
         "es": ["monstruo"],
         "pt-BR": ["monstro"]
-      },
-      "from": {
-        "zh-Hans": "现有译文通行",
-        "zh-Hant": "现有译文通行",
-        "ja": "现有译文通行",
-        "ko": "现有译文通行",
-        "ru": "现有译文通行",
-        "de": "现有译文通行",
-        "fr": "现有译文通行",
-        "es": "现有译文通行",
-        "pt-BR": "现有译文通行"
       }
     },
     {
@@ -1131,17 +790,6 @@
         "fr": ["potion"],
         "es": ["poción", "pocion"],
         "pt-BR": ["poção", "poçõe"]
-      },
-      "from": {
-        "zh-Hans": "现有译文通行",
-        "zh-Hant": "现有译文通行（改过）",
-        "ja": "现有译文通行",
-        "ko": "现有译文通行",
-        "ru": "现有译文通行",
-        "de": "现有译文通行",
-        "fr": "现有译文通行",
-        "es": "现有译文通行",
-        "pt-BR": "现有译文通行"
       }
     },
     {
@@ -1161,15 +809,7 @@
         "pt-BR": ["anel", "anéis"]
       },
       "from": {
-        "zh-Hans": "现有译文通行",
-        "zh-Hant": "现有译文通行",
-        "ja": "自译",
-        "ko": "现有译文通行",
-        "ru": "现有译文通行",
-        "de": "现有译文通行",
-        "fr": "现有译文通行",
-        "es": "现有译文通行",
-        "pt-BR": "现有译文通行"
+        "ja": "自译"
       }
     },
     {
@@ -1189,15 +829,7 @@
         "pt-BR": ["pergaminho"]
       },
       "from": {
-        "zh-Hans": "现有译文通行",
-        "zh-Hant": "现有译文通行",
-        "ja": "自译",
-        "ko": "现有译文通行",
-        "ru": "现有译文通行",
-        "de": "现有译文通行",
-        "fr": "现有译文通行",
-        "es": "现有译文通行",
-        "pt-BR": "现有译文通行"
+        "ja": "自译"
       },
       "except": [
         {
@@ -1223,17 +855,6 @@
         "es": ["semilla"],
         "pt-BR": ["semente"]
       },
-      "from": {
-        "zh-Hans": "现有译文通行",
-        "zh-Hant": "现有译文通行",
-        "ja": "现有译文通行",
-        "ko": "现有译文通行",
-        "ru": "现有译文通行",
-        "de": "现有译文通行",
-        "fr": "现有译文通行",
-        "es": "现有译文通行",
-        "pt-BR": "现有译文通行"
-      },
       "except": [
         {
           "lang": "de",
@@ -1257,17 +878,6 @@
         "fr": ["force"],
         "es": ["fuerza"],
         "pt-BR": ["força"]
-      },
-      "from": {
-        "zh-Hans": "现有译文通行",
-        "zh-Hant": "现有译文通行",
-        "ja": "现有译文通行",
-        "ko": "现有译文通行",
-        "ru": "现有译文通行",
-        "de": "现有译文通行",
-        "fr": "现有译文通行",
-        "es": "现有译文通行",
-        "pt-BR": "现有译文通行"
       },
       "except": [
         {
@@ -1297,17 +907,6 @@
         "fr": ["piège"],
         "es": ["trampa"],
         "pt-BR": ["armadilha"]
-      },
-      "from": {
-        "zh-Hans": "现有译文通行",
-        "zh-Hant": "现有译文通行",
-        "ja": "现有译文通行",
-        "ko": "现有译文通行",
-        "ru": "现有译文通行",
-        "de": "现有译文通行",
-        "fr": "现有译文通行",
-        "es": "现有译文通行",
-        "pt-BR": "现有译文通行"
       }
     },
     {
@@ -1325,17 +924,6 @@
         "fr": ["améliorer", "amélior"],
         "es": ["mejorar", "mejor", "actualiz"],
         "pt-BR": ["aprimorar", "atualiz", "melhor", "aprimor", "atualizar"]
-      },
-      "from": {
-        "zh-Hans": "现有译文通行",
-        "zh-Hant": "现有译文通行",
-        "ja": "现有译文通行",
-        "ko": "现有译文通行",
-        "ru": "现有译文通行",
-        "de": "现有译文通行",
-        "fr": "现有译文通行",
-        "es": "现有译文通行",
-        "pt-BR": "现有译文通行"
       }
     },
     {
@@ -1353,17 +941,6 @@
         "fr": ["baguette", "sceptre"],
         "es": ["varita"],
         "pt-BR": ["varinha"]
-      },
-      "from": {
-        "zh-Hans": "现有译文通行",
-        "zh-Hant": "现有译文通行",
-        "ja": "现有译文通行",
-        "ko": "现有译文通行",
-        "ru": "现有译文通行",
-        "de": "现有译文通行",
-        "fr": "现有译文通行",
-        "es": "现有译文通行",
-        "pt-BR": "现有译文通行"
       }
     },
     {
@@ -1381,17 +958,6 @@
         "fr": ["arme"],
         "es": ["arma"],
         "pt-BR": ["arma"]
-      },
-      "from": {
-        "zh-Hans": "现有译文通行",
-        "zh-Hant": "现有译文通行",
-        "ja": "现有译文通行",
-        "ko": "现有译文通行",
-        "ru": "现有译文通行",
-        "de": "现有译文通行",
-        "fr": "现有译文通行",
-        "es": "现有译文通行",
-        "pt-BR": "现有译文通行"
       },
       "except": [
         {
@@ -1415,17 +981,6 @@
         "es": ["amuleto de yendor"],
         "pt-BR": ["amuleto de yendor"]
       },
-      "from": {
-        "zh-Hans": "shattered:items.amulet.name",
-        "zh-Hant": "shattered:items.amulet.name",
-        "ja": "shattered:items.amulet.name",
-        "ko": "shattered:items.amulet.name",
-        "ru": "shattered:items.amulet.name",
-        "de": "shattered:items.amulet.name",
-        "fr": "shattered:items.amulet.name",
-        "es": "shattered:items.amulet.name",
-        "pt-BR": "shattered:items.amulet.name"
-      },
       "replaces": {
         "zh-Hans": ["Yendor护身符"],
         "zh-Hant": ["Yendor護身符"]
@@ -1445,17 +1000,6 @@
         "es": ["ankh"],
         "pt-BR": ["ankh"]
       },
-      "from": {
-        "zh-Hans": "shattered:items.ankh.name",
-        "zh-Hant": "shattered:items.ankh.name",
-        "ja": "shattered:items.ankh.name",
-        "ko": "shattered:items.ankh.name",
-        "ru": "shattered:items.ankh.name",
-        "de": "shattered:items.ankh.name",
-        "fr": "shattered:items.ankh.name",
-        "es": "shattered:items.ankh.name",
-        "pt-BR": "shattered:items.ankh.name"
-      },
       "replaces": {
         "zh-Hans": ["复活十字架", "十字架"]
       }
@@ -1473,17 +1017,6 @@
         "fr": ["kit pour armure"],
         "es": ["Kit para armadura"],
         "pt-BR": ["kit armadura"]
-      },
-      "from": {
-        "zh-Hans": "espd:items.consumables.armorkit.name",
-        "zh-Hant": "remixed:ArmorKit_Name",
-        "ja": "remixed:ArmorKit_Name",
-        "ko": "remixed:ArmorKit_Name",
-        "ru": "remixed:ArmorKit_Name",
-        "de": "remixed:ArmorKit_Name",
-        "fr": "remixed:ArmorKit_Name",
-        "es": "remixed:ArmorKit_Name",
-        "pt-BR": "remixed:ArmorKit_Name"
       }
     },
     {
@@ -1499,17 +1032,6 @@
         "fr": ["hache de guerre"],
         "es": ["hacha de combate"],
         "pt-BR": ["machado de batalha"]
-      },
-      "from": {
-        "zh-Hans": "shattered:items.weapon.melee.battleaxe.name",
-        "zh-Hant": "shattered:items.weapon.melee.battleaxe.name",
-        "ja": "shattered:items.weapon.melee.battleaxe.name",
-        "ko": "shattered:items.weapon.melee.battleaxe.name",
-        "ru": "shattered:items.weapon.melee.battleaxe.name",
-        "de": "shattered:items.weapon.melee.battleaxe.name",
-        "fr": "shattered:items.weapon.melee.battleaxe.name",
-        "es": "shattered:items.weapon.melee.battleaxe.name",
-        "pt-BR": "shattered:items.weapon.melee.battleaxe.name"
       }
     },
     {
@@ -1526,17 +1048,6 @@
         "es": ["bomba"],
         "pt-BR": ["bomba"]
       },
-      "from": {
-        "zh-Hans": "shattered:items.bombs.bomb.name",
-        "zh-Hant": "shattered:items.bombs.bomb.name",
-        "ja": "shattered:items.bombs.bomb.name",
-        "ko": "shattered:items.bombs.bomb.name",
-        "ru": "shattered:items.bombs.bomb.name",
-        "de": "shattered:items.bombs.bomb.name",
-        "fr": "shattered:items.bombs.bomb.name",
-        "es": "shattered:items.bombs.bomb.name",
-        "pt-BR": "shattered:items.bombs.bomb.name"
-      },
       "sentences": false
     },
     {
@@ -1551,16 +1062,6 @@
         "de": ["Bumerang"],
         "es": ["búmeran"],
         "pt-BR": ["bumerangue"]
-      },
-      "from": {
-        "zh-Hans": "shattered:items.weapon.missiles.boomerang.name",
-        "zh-Hant": "shattered:items.weapon.missiles.boomerang.name",
-        "ja": "shattered:items.weapon.missiles.boomerang.name",
-        "ko": "shattered:items.weapon.missiles.boomerang.name",
-        "ru": "shattered:items.weapon.missiles.boomerang.name",
-        "de": "shattered:items.weapon.missiles.boomerang.name",
-        "es": "shattered:items.weapon.missiles.boomerang.name",
-        "pt-BR": "shattered:items.weapon.missiles.boomerang.name"
       },
       "replaces": {
         "zh-Hans": ["回力镖"]
@@ -1579,17 +1080,6 @@
         "fr": ["viande grillée"],
         "es": ["carne a la brasa"],
         "pt-BR": ["carne grelhada"]
-      },
-      "from": {
-        "zh-Hans": "shattered:items.food.chargrilledmeat.name",
-        "zh-Hant": "shattered:items.food.chargrilledmeat.name",
-        "ja": "shattered:items.food.chargrilledmeat.name",
-        "ko": "shattered:items.food.chargrilledmeat.name",
-        "ru": "shattered:items.food.chargrilledmeat.name",
-        "de": "shattered:items.food.chargrilledmeat.name",
-        "fr": "shattered:items.food.chargrilledmeat.name",
-        "es": "remixed:ChargrilledMeat_Name",
-        "pt-BR": "shattered:items.food.chargrilledmeat.name"
       }
     },
     {
@@ -1605,17 +1095,6 @@
         "fr": ["armure en lin"],
         "es": ["armadura de tela"],
         "pt-BR": ["armadura de pano"]
-      },
-      "from": {
-        "zh-Hans": "shattered:items.armor.clotharmor.name",
-        "zh-Hant": "shattered:items.armor.clotharmor.name",
-        "ja": "shattered:items.armor.clotharmor.name",
-        "ko": "shattered:items.armor.clotharmor.name",
-        "ru": "shattered:items.armor.clotharmor.name",
-        "de": "shattered:items.armor.clotharmor.name",
-        "fr": "shattered:items.armor.clotharmor.name",
-        "es": "shattered:items.armor.clotharmor.name",
-        "pt-BR": "shattered:items.armor.clotharmor.name"
       },
       "except": [
         {
@@ -1638,17 +1117,6 @@
         "fr": ["poussière d'os"],
         "es": ["polvo cadavérico"],
         "pt-BR": ["pó de cadáver"]
-      },
-      "from": {
-        "zh-Hans": "shattered:items.quest.corpsedust.name",
-        "zh-Hant": "shattered:items.quest.corpsedust.name",
-        "ja": "shattered:items.quest.corpsedust.name",
-        "ko": "shattered:items.quest.corpsedust.name",
-        "ru": "shattered:items.quest.corpsedust.name",
-        "de": "shattered:items.quest.corpsedust.name",
-        "fr": "shattered:items.quest.corpsedust.name",
-        "es": "shattered:items.quest.corpsedust.name",
-        "pt-BR": "shattered:items.quest.corpsedust.name"
       }
     },
     {
@@ -1664,17 +1132,6 @@
         "fr": ["fléchette paralysante"],
         "es": ["dardo paralizante"],
         "pt-BR": ["dardo envenenado"]
-      },
-      "from": {
-        "zh-Hans": "espd:items.weapon.missiles.curaredart.name",
-        "zh-Hant": "remixed:CurareDart_Name（改过）",
-        "ja": "remixed:CurareDart_Name",
-        "ko": "remixed:CurareDart_Name",
-        "ru": "remixed:CurareDart_Name",
-        "de": "remixed:CurareDart_Name",
-        "fr": "remixed:CurareDart_Name",
-        "es": "remixed:CurareDart_Name",
-        "pt-BR": "remixed:CurareDart_Name"
       }
     },
     {
@@ -1690,17 +1147,6 @@
         "fr": ["dague"],
         "es": ["daga"],
         "pt-BR": ["adaga"]
-      },
-      "from": {
-        "zh-Hans": "shattered:items.weapon.melee.dagger.name",
-        "zh-Hant": "shattered:items.weapon.melee.dagger.name",
-        "ja": "shattered:items.weapon.melee.dagger.name",
-        "ko": "shattered:items.weapon.melee.dagger.name",
-        "ru": "shattered:items.weapon.melee.dagger.name",
-        "de": "shattered:items.weapon.melee.dagger.name",
-        "fr": "shattered:items.weapon.melee.dagger.name",
-        "es": "shattered:items.weapon.melee.dagger.name",
-        "pt-BR": "shattered:items.weapon.melee.dagger.name"
       }
     },
     {
@@ -1716,17 +1162,6 @@
         "fr": ["minerai d'or sombre"],
         "es": ["mineral de oro oscuro"],
         "pt-BR": ["minério de ouro escuro"]
-      },
-      "from": {
-        "zh-Hans": "shattered:items.quest.darkgold.name",
-        "zh-Hant": "shattered:items.quest.darkgold.name",
-        "ja": "shattered:items.quest.darkgold.name",
-        "ko": "shattered:items.quest.darkgold.name",
-        "ru": "shattered:items.quest.darkgold.name",
-        "de": "shattered:items.quest.darkgold.name",
-        "fr": "shattered:items.quest.darkgold.name",
-        "es": "shattered:items.quest.darkgold.name",
-        "pt-BR": "shattered:items.quest.darkgold.name"
       }
     },
     {
@@ -1743,17 +1178,6 @@
         "es": ["dardo"],
         "pt-BR": ["dardo"]
       },
-      "from": {
-        "zh-Hans": "shattered:items.weapon.missiles.darts.dart.name",
-        "zh-Hant": "shattered:items.weapon.missiles.darts.dart.name",
-        "ja": "shattered:items.weapon.missiles.darts.dart.name",
-        "ko": "shattered:items.weapon.missiles.darts.dart.name",
-        "ru": "shattered:items.weapon.missiles.darts.dart.name",
-        "de": "shattered:items.weapon.missiles.darts.dart.name",
-        "fr": "shattered:items.weapon.missiles.darts.dart.name",
-        "es": "shattered:items.weapon.missiles.darts.dart.name",
-        "pt-BR": "shattered:items.weapon.missiles.darts.dart.name"
-      },
       "sentences": false
     },
     {
@@ -1769,17 +1193,6 @@
         "fr": ["Pot à rosée"],
         "es": ["frasco de rocío"],
         "pt-BR": ["frasco de orvalho"]
-      },
-      "from": {
-        "zh-Hans": "espd:items.dewvial.name",
-        "zh-Hant": "remixed:DewVial_Name",
-        "ja": "remixed:DewVial_Name",
-        "ko": "remixed:DewVial_Name",
-        "ru": "remixed:DewVial_Name",
-        "de": "remixed:DewVial_Name",
-        "fr": "remixed:DewVial_Name",
-        "es": "remixed:DewVial_Name",
-        "pt-BR": "remixed:DewVial_Name"
       },
       "except": [
         {
@@ -1802,17 +1215,6 @@
         "fr": ["perle de rosée"],
         "es": ["gota de rocío"],
         "pt-BR": ["gota de orvalho"]
-      },
-      "from": {
-        "zh-Hans": "shattered:items.dewdrop.name",
-        "zh-Hant": "shattered:items.dewdrop.name",
-        "ja": "shattered:items.dewdrop.name",
-        "ko": "shattered:items.dewdrop.name",
-        "ru": "shattered:items.dewdrop.name",
-        "de": "shattered:items.dewdrop.name",
-        "fr": "shattered:items.dewdrop.name",
-        "es": "shattered:items.dewdrop.name",
-        "pt-BR": "shattered:items.dewdrop.name"
       }
     },
     {
@@ -1828,17 +1230,6 @@
         "fr": ["rose séchée"],
         "es": ["rosa marchita"],
         "pt-BR": ["rosa murcha"]
-      },
-      "from": {
-        "zh-Hans": "shattered:items.artifacts.driedrose.name",
-        "zh-Hant": "shattered:items.artifacts.driedrose.name",
-        "ja": "shattered:items.artifacts.driedrose.name",
-        "ko": "shattered:items.artifacts.driedrose.name",
-        "ru": "shattered:items.artifacts.driedrose.name",
-        "de": "shattered:items.artifacts.driedrose.name",
-        "fr": "shattered:items.artifacts.driedrose.name",
-        "es": "shattered:items.artifacts.driedrose.name",
-        "pt-BR": "shattered:items.artifacts.driedrose.name"
       }
     },
     {
@@ -1854,17 +1245,6 @@
         "fr": ["jeton de nain"],
         "es": ["token de enano"],
         "pt-BR": ["insígnia do anão"]
-      },
-      "from": {
-        "zh-Hans": "shattered:items.quest.dwarftoken.name",
-        "zh-Hant": "shattered:items.quest.dwarftoken.name",
-        "ja": "shattered:items.quest.dwarftoken.name",
-        "ko": "shattered:items.quest.dwarftoken.name",
-        "ru": "shattered:items.quest.dwarftoken.name",
-        "de": "shattered:items.quest.dwarftoken.name",
-        "fr": "shattered:items.quest.dwarftoken.name",
-        "es": "shattered:items.quest.dwarftoken.name",
-        "pt-BR": "shattered:items.quest.dwarftoken.name"
       }
     },
     {
@@ -1880,17 +1260,6 @@
         "fr": ["carpaccio gelé"],
         "es": ["carpaccio congelado"],
         "pt-BR": ["carpaccio congelado"]
-      },
-      "from": {
-        "zh-Hans": "shattered:items.food.frozencarpaccio.name",
-        "zh-Hant": "shattered:items.food.frozencarpaccio.name",
-        "ja": "shattered:items.food.frozencarpaccio.name",
-        "ko": "shattered:items.food.frozencarpaccio.name",
-        "ru": "shattered:items.food.frozencarpaccio.name",
-        "de": "shattered:items.food.frozencarpaccio.name",
-        "fr": "shattered:items.food.frozencarpaccio.name",
-        "es": "shattered:items.food.frozencarpaccio.name",
-        "pt-BR": "shattered:items.food.frozencarpaccio.name"
       }
     },
     {
@@ -1906,17 +1275,6 @@
         "fr": ["crâne de rat géant"],
         "es": ["cráneo de rata gigante"],
         "pt-BR": ["crânio de rato gigante"]
-      },
-      "from": {
-        "zh-Hans": "remixed:RatSkull_Name",
-        "zh-Hant": "remixed:RatSkull_Name",
-        "ja": "remixed:RatSkull_Name",
-        "ko": "remixed:RatSkull_Name",
-        "ru": "remixed:RatSkull_Name",
-        "de": "remixed:RatSkull_Name",
-        "fr": "remixed:RatSkull_Name",
-        "es": "remixed:RatSkull_Name",
-        "pt-BR": "remixed:RatSkull_Name"
       }
     },
     {
@@ -1932,17 +1290,6 @@
         "fr": ["pertuisane"],
         "es": ["guja"],
         "pt-BR": ["glaive"]
-      },
-      "from": {
-        "zh-Hans": "shattered:items.weapon.melee.glaive.name",
-        "zh-Hant": "shattered:items.weapon.melee.glaive.name",
-        "ja": "shattered:items.weapon.melee.glaive.name",
-        "ko": "shattered:items.weapon.melee.glaive.name",
-        "ru": "shattered:items.weapon.melee.glaive.name",
-        "de": "shattered:items.weapon.melee.glaive.name",
-        "fr": "remixed:Glaive_Name（改过）",
-        "es": "shattered:items.weapon.melee.glaive.name",
-        "pt-BR": "remixed:Glaive_Name（改过）"
       }
     },
     {
@@ -1958,17 +1305,6 @@
         "fr": ["or"],
         "es": ["oro"],
         "pt-BR": ["ouro"]
-      },
-      "from": {
-        "zh-Hans": "shattered:items.gold.name",
-        "zh-Hant": "shattered:items.gold.name",
-        "ja": "shattered:items.gold.name",
-        "ko": "shattered:items.gold.name",
-        "ru": "shattered:items.gold.name",
-        "de": "shattered:items.gold.name",
-        "fr": "shattered:items.gold.name",
-        "es": "shattered:items.gold.name",
-        "pt-BR": "shattered:items.gold.name"
       },
       "sentences": false
     },
@@ -1987,15 +1323,7 @@
         "pt-BR": ["chave dourada"]
       },
       "from": {
-        "zh-Hans": "shattered:items.keys.goldenkey.name",
-        "zh-Hant": "shattered:items.keys.goldenkey.name",
-        "ja": "shattered:items.keys.goldenkey.name",
-        "ko": "shattered:items.keys.goldenkey.name",
-        "ru": "shattered:items.keys.goldenkey.name",
-        "de": "shattered:items.keys.goldenkey.name",
-        "fr": "自译",
-        "es": "shattered:items.keys.goldenkey.name",
-        "pt-BR": "shattered:items.keys.goldenkey.name"
+        "fr": "自译"
       },
       "except": [
         {
@@ -2018,17 +1346,6 @@
         "fr": ["pot de miel"],
         "es": ["tarro de miel"],
         "pt-BR": ["pote de mel"]
-      },
-      "from": {
-        "zh-Hans": "shattered:items.honeypot.name",
-        "zh-Hant": "shattered:items.honeypot.name",
-        "ja": "shattered:items.honeypot.name",
-        "ko": "shattered:items.honeypot.name",
-        "ru": "shattered:items.honeypot.name",
-        "de": "shattered:items.honeypot.name",
-        "fr": "shattered:items.honeypot.name",
-        "es": "shattered:items.honeypot.name",
-        "pt-BR": "shattered:items.honeypot.name"
       }
     },
     {
@@ -2046,15 +1363,7 @@
         "pt-BR": ["capa de caçadora"]
       },
       "from": {
-        "zh-Hans": "espd:items.armor.huntressarmor.name",
-        "zh-Hant": "remixed:HuntressArmor_Name",
-        "ja": "自译",
-        "ko": "remixed:HuntressArmor_Name",
-        "ru": "remixed:HuntressArmor_Name",
-        "de": "remixed:HuntressArmor_Name",
-        "fr": "remixed:HuntressArmor_Name",
-        "es": "remixed:HuntressArmor_Name",
-        "pt-BR": "remixed:HuntressArmor_Name"
+        "ja": "自译"
       }
     },
     {
@@ -2070,17 +1379,6 @@
         "fr": ["fléchette incendiaire"],
         "es": ["dardo incendiario"],
         "pt-BR": ["dardo incendiário"]
-      },
-      "from": {
-        "zh-Hans": "shattered:items.weapon.missiles.darts.incendiarydart.name",
-        "zh-Hant": "shattered:items.weapon.missiles.darts.incendiarydart.name",
-        "ja": "shattered:items.weapon.missiles.darts.incendiarydart.name",
-        "ko": "shattered:items.weapon.missiles.darts.incendiarydart.name",
-        "ru": "shattered:items.weapon.missiles.darts.incendiarydart.name",
-        "de": "shattered:items.weapon.missiles.darts.incendiarydart.name",
-        "fr": "shattered:items.weapon.missiles.darts.incendiarydart.name",
-        "es": "shattered:items.weapon.missiles.darts.incendiarydart.name",
-        "pt-BR": "shattered:items.weapon.missiles.darts.incendiarydart.name"
       }
     },
     {
@@ -2098,15 +1396,7 @@
         "pt-BR": ["chave de ferro"]
       },
       "from": {
-        "zh-Hans": "shattered:items.keys.ironkey.name",
-        "zh-Hant": "shattered:items.keys.ironkey.name",
-        "ja": "shattered:items.keys.ironkey.name",
-        "ko": "shattered:items.keys.ironkey.name",
-        "ru": "shattered:items.keys.ironkey.name",
-        "de": "shattered:items.keys.ironkey.name",
-        "fr": "自译",
-        "es": "shattered:items.keys.ironkey.name",
-        "pt-BR": "shattered:items.keys.ironkey.name"
+        "fr": "自译"
       },
       "except": [
         {
@@ -2129,17 +1419,6 @@
         "fr": ["javelot"],
         "es": ["jabalina"],
         "pt-BR": ["lança"]
-      },
-      "from": {
-        "zh-Hans": "shattered:items.weapon.missiles.javelin.name",
-        "zh-Hant": "shattered:items.weapon.missiles.javelin.name",
-        "ja": "shattered:items.weapon.missiles.javelin.name",
-        "ko": "shattered:items.weapon.missiles.javelin.name",
-        "ru": "shattered:items.weapon.missiles.javelin.name",
-        "de": "shattered:items.weapon.missiles.javelin.name",
-        "fr": "shattered:items.weapon.missiles.javelin.name",
-        "es": "shattered:items.weapon.missiles.javelin.name",
-        "pt-BR": "remixed:Javelin_Name（改过）"
       }
     },
     {
@@ -2155,17 +1434,6 @@
         "fr": ["anneau de clé"],
         "es": ["Llavero"],
         "pt-BR": ["chaveiro"]
-      },
-      "from": {
-        "zh-Hans": "espd:items.bags.keyring.name",
-        "zh-Hant": "remixed:Keyring_Name",
-        "ja": "remixed:Keyring_Name",
-        "ko": "remixed:Keyring_Name",
-        "ru": "remixed:Keyring_Name",
-        "de": "remixed:Keyring_Name",
-        "fr": "remixed:Keyring_Name",
-        "es": "remixed:Keyring_Name",
-        "pt-BR": "remixed:Keyring_Name"
       }
     },
     {
@@ -2181,17 +1449,6 @@
         "fr": ["poing américain"],
         "es": ["nudillera"],
         "pt-BR": ["Soco Inglês"]
-      },
-      "from": {
-        "zh-Hans": "espd:items.weapon.melee.knuckles.name",
-        "zh-Hant": "remixed:Knuckles_Name",
-        "ja": "remixed:Knuckles_Name",
-        "ko": "remixed:Knuckles_Name",
-        "ru": "remixed:Knuckles_Name",
-        "de": "remixed:Knuckles_Name",
-        "fr": "remixed:Knuckles_Name",
-        "es": "remixed:Knuckles_Name",
-        "pt-BR": "remixed:Knuckles_Name"
       }
     },
     {
@@ -2207,17 +1464,6 @@
         "fr": ["armure de cuir"],
         "es": ["armadura de cuero"],
         "pt-BR": ["armadura de couro"]
-      },
-      "from": {
-        "zh-Hans": "shattered:items.armor.leatherarmor.name",
-        "zh-Hant": "shattered:items.armor.leatherarmor.name",
-        "ja": "shattered:items.armor.leatherarmor.name",
-        "ko": "shattered:items.armor.leatherarmor.name",
-        "ru": "shattered:items.armor.leatherarmor.name",
-        "de": "shattered:items.armor.leatherarmor.name",
-        "fr": "shattered:items.armor.leatherarmor.name",
-        "es": "shattered:items.armor.leatherarmor.name",
-        "pt-BR": "shattered:items.armor.leatherarmor.name"
       }
     },
     {
@@ -2235,15 +1481,7 @@
         "pt-BR": ["Transmissor de Lloyd"]
       },
       "from": {
-        "zh-Hans": "shattered:items.artifacts.lloydsbeacon.name",
-        "zh-Hant": "shattered:items.artifacts.lloydsbeacon.name",
-        "ja": "shattered:items.artifacts.lloydsbeacon.name",
-        "ko": "shattered:items.artifacts.lloydsbeacon.name",
-        "ru": "shattered:items.artifacts.lloydsbeacon.name",
-        "de": "自译",
-        "fr": "shattered:items.artifacts.lloydsbeacon.name",
-        "es": "shattered:items.artifacts.lloydsbeacon.name",
-        "pt-BR": "shattered:items.artifacts.lloydsbeacon.name"
+        "de": "自译"
       }
     },
     {
@@ -2259,17 +1497,6 @@
         "fr": ["épée longue"],
         "es": ["espada larga"],
         "pt-BR": ["espada longa"]
-      },
-      "from": {
-        "zh-Hans": "shattered:items.weapon.melee.longsword.name",
-        "zh-Hant": "shattered:items.weapon.melee.longsword.name",
-        "ja": "shattered:items.weapon.melee.longsword.name",
-        "ko": "shattered:items.weapon.melee.longsword.name",
-        "ru": "shattered:items.weapon.melee.longsword.name",
-        "de": "shattered:items.weapon.melee.longsword.name",
-        "fr": "shattered:items.weapon.melee.longsword.name",
-        "es": "shattered:items.weapon.melee.longsword.name",
-        "pt-BR": "shattered:items.weapon.melee.longsword.name"
       }
     },
     {
@@ -2286,17 +1513,6 @@
         "es": ["maza"],
         "pt-BR": ["clava"]
       },
-      "from": {
-        "zh-Hans": "shattered:items.weapon.melee.mace.name",
-        "zh-Hant": "shattered:items.weapon.melee.mace.name",
-        "ja": "shattered:items.weapon.melee.mace.name",
-        "ko": "shattered:items.weapon.melee.mace.name",
-        "ru": "shattered:items.weapon.melee.mace.name",
-        "de": "shattered:items.weapon.melee.mace.name",
-        "fr": "shattered:items.weapon.melee.mace.name",
-        "es": "shattered:items.weapon.melee.mace.name",
-        "pt-BR": "shattered:items.weapon.melee.mace.name"
-      },
       "sentences": false
     },
     {
@@ -2312,17 +1528,6 @@
         "fr": ["robe de mage"],
         "es": ["túnica de mago"],
         "pt-BR": ["robe de mago"]
-      },
-      "from": {
-        "zh-Hans": "espd:items.armor.magearmor.name",
-        "zh-Hant": "remixed:MageArmor_Name",
-        "ja": "remixed:MageArmor_Name",
-        "ko": "remixed:MageArmor_Name",
-        "ru": "remixed:MageArmor_Name",
-        "de": "remixed:MageArmor_Name",
-        "fr": "remixed:MageArmor_Name",
-        "es": "remixed:MageArmor_Name",
-        "pt-BR": "remixed:MageArmor_Name"
       }
     },
     {
@@ -2338,17 +1543,6 @@
         "fr": ["armure de mailles"],
         "es": ["armadura de malla"],
         "pt-BR": ["armadura de malha"]
-      },
-      "from": {
-        "zh-Hans": "shattered:items.armor.mailarmor.name",
-        "zh-Hant": "shattered:items.armor.mailarmor.name",
-        "ja": "shattered:items.armor.mailarmor.name",
-        "ko": "shattered:items.armor.mailarmor.name",
-        "ru": "shattered:items.armor.mailarmor.name",
-        "de": "shattered:items.armor.mailarmor.name",
-        "fr": "shattered:items.armor.mailarmor.name",
-        "es": "shattered:items.armor.mailarmor.name",
-        "pt-BR": "shattered:items.armor.mailarmor.name"
       }
     },
     {
@@ -2364,17 +1558,6 @@
         "fr": ["viande mystérieuse"],
         "es": ["carne misteriosa"],
         "pt-BR": ["carne misteriosa"]
-      },
-      "from": {
-        "zh-Hans": "shattered:items.food.mysterymeat.name",
-        "zh-Hant": "shattered:items.food.mysterymeat.name",
-        "ja": "shattered:items.food.mysterymeat.name",
-        "ko": "shattered:items.food.mysterymeat.name",
-        "ru": "shattered:items.food.mysterymeat.name",
-        "de": "shattered:items.food.mysterymeat.name",
-        "fr": "shattered:items.food.mysterymeat.name",
-        "es": "shattered:items.food.mysterymeat.name",
-        "pt-BR": "shattered:items.food.mysterymeat.name"
       }
     },
     {
@@ -2390,17 +1573,6 @@
         "fr": ["ration hors de prix"],
         "es": ["ración de comida demasiado cara"],
         "pt-BR": ["ração acima do preço"]
-      },
-      "from": {
-        "zh-Hans": "espd:items.food.overpricedration.name",
-        "zh-Hant": "remixed:OverpricedRation_Name",
-        "ja": "remixed:OverpricedRation_Name",
-        "ko": "remixed:OverpricedRation_Name",
-        "ru": "remixed:OverpricedRation_Name",
-        "de": "remixed:OverpricedRation_Name",
-        "fr": "remixed:OverpricedRation_Name",
-        "es": "remixed:OverpricedRation_Name",
-        "pt-BR": "remixed:OverpricedRation_Name"
       }
     },
     {
@@ -2416,17 +1588,6 @@
         "fr": ["tourte"],
         "es": ["empanada"],
         "pt-BR": ["salgado"]
-      },
-      "from": {
-        "zh-Hans": "shattered:items.food.pasty.name",
-        "zh-Hant": "shattered:items.food.pasty.name",
-        "ja": "shattered:items.food.pasty.name",
-        "ko": "shattered:items.food.pasty.name",
-        "ru": "shattered:items.food.pasty.name",
-        "de": "shattered:items.food.pasty.name",
-        "fr": "shattered:items.food.pasty.name",
-        "es": "shattered:items.food.pasty.name",
-        "pt-BR": "shattered:items.food.pasty.name"
       }
     },
     {
@@ -2468,17 +1629,6 @@
         "fr": ["pioche"],
         "es": ["pico"],
         "pt-BR": ["picareta"]
-      },
-      "from": {
-        "zh-Hans": "shattered:items.quest.pickaxe.name",
-        "zh-Hant": "shattered:items.quest.pickaxe.name",
-        "ja": "shattered:items.quest.pickaxe.name",
-        "ko": "shattered:items.quest.pickaxe.name",
-        "ru": "shattered:items.quest.pickaxe.name",
-        "de": "shattered:items.quest.pickaxe.name",
-        "fr": "shattered:items.quest.pickaxe.name",
-        "es": "shattered:items.quest.pickaxe.name",
-        "pt-BR": "shattered:items.quest.pickaxe.name"
       }
     },
     {
@@ -2494,17 +1644,6 @@
         "fr": ["armure de plates"],
         "es": ["armadura laminada"],
         "pt-BR": ["armadura de placa"]
-      },
-      "from": {
-        "zh-Hans": "shattered:items.armor.platearmor.name",
-        "zh-Hant": "shattered:items.armor.platearmor.name",
-        "ja": "shattered:items.armor.platearmor.name",
-        "ko": "shattered:items.armor.platearmor.name",
-        "ru": "shattered:items.armor.platearmor.name",
-        "de": "shattered:items.armor.platearmor.name",
-        "fr": "shattered:items.armor.platearmor.name",
-        "es": "shattered:items.armor.platearmor.name",
-        "pt-BR": "shattered:items.armor.platearmor.name"
       }
     },
     {
@@ -2520,17 +1659,6 @@
         "fr": ["potion d'expérience"],
         "es": ["Poción de experiencia"],
         "pt-BR": ["poção de experiência"]
-      },
-      "from": {
-        "zh-Hans": "shattered:items.potions.potionofexperience.name",
-        "zh-Hant": "shattered:items.potions.potionofexperience.name",
-        "ja": "shattered:items.potions.potionofexperience.name",
-        "ko": "shattered:items.potions.potionofexperience.name",
-        "ru": "shattered:items.potions.potionofexperience.name",
-        "de": "shattered:items.potions.potionofexperience.name",
-        "fr": "shattered:items.potions.potionofexperience.name",
-        "es": "shattered:items.potions.potionofexperience.name",
-        "pt-BR": "shattered:items.potions.potionofexperience.name"
       }
     },
     {
@@ -2546,17 +1674,6 @@
         "fr": ["potion de froid"],
         "es": ["Poción de escarcha"],
         "pt-BR": ["poção gélida"]
-      },
-      "from": {
-        "zh-Hans": "shattered:items.potions.potionoffrost.name",
-        "zh-Hant": "shattered:items.potions.potionoffrost.name",
-        "ja": "shattered:items.potions.potionoffrost.name",
-        "ko": "shattered:items.potions.potionoffrost.name",
-        "ru": "shattered:items.potions.potionoffrost.name",
-        "de": "shattered:items.potions.potionoffrost.name",
-        "fr": "shattered:items.potions.potionoffrost.name",
-        "es": "shattered:items.potions.potionoffrost.name",
-        "pt-BR": "shattered:items.potions.potionoffrost.name"
       }
     },
     {
@@ -2572,17 +1689,6 @@
         "fr": ["potion de soins"],
         "es": ["Poción de curación"],
         "pt-BR": ["poção da cura"]
-      },
-      "from": {
-        "zh-Hans": "shattered:items.potions.potionofhealing.name",
-        "zh-Hant": "shattered:items.potions.potionofhealing.name",
-        "ja": "shattered:items.potions.potionofhealing.name",
-        "ko": "shattered:items.potions.potionofhealing.name",
-        "ru": "shattered:items.potions.potionofhealing.name",
-        "de": "shattered:items.potions.potionofhealing.name",
-        "fr": "shattered:items.potions.potionofhealing.name",
-        "es": "shattered:items.potions.potionofhealing.name",
-        "pt-BR": "shattered:items.potions.potionofhealing.name"
       }
     },
     {
@@ -2598,17 +1704,6 @@
         "fr": ["potion d'invisibilité"],
         "es": ["Poción de invisibilidad"],
         "pt-BR": ["poção de invisibilidade"]
-      },
-      "from": {
-        "zh-Hans": "shattered:items.potions.potionofinvisibility.name",
-        "zh-Hant": "shattered:items.potions.potionofinvisibility.name",
-        "ja": "shattered:items.potions.potionofinvisibility.name",
-        "ko": "shattered:items.potions.potionofinvisibility.name",
-        "ru": "shattered:items.potions.potionofinvisibility.name",
-        "de": "shattered:items.potions.potionofinvisibility.name",
-        "fr": "shattered:items.potions.potionofinvisibility.name",
-        "es": "shattered:items.potions.potionofinvisibility.name",
-        "pt-BR": "shattered:items.potions.potionofinvisibility.name"
       }
     },
     {
@@ -2624,17 +1719,6 @@
         "fr": ["potion de lévitation"],
         "es": ["Poción de levitación"],
         "pt-BR": ["poção de levitação"]
-      },
-      "from": {
-        "zh-Hans": "shattered:items.potions.potionoflevitation.name",
-        "zh-Hant": "shattered:items.potions.potionoflevitation.name",
-        "ja": "shattered:items.potions.potionoflevitation.name",
-        "ko": "shattered:items.potions.potionoflevitation.name",
-        "ru": "shattered:items.potions.potionoflevitation.name",
-        "de": "shattered:items.potions.potionoflevitation.name",
-        "fr": "shattered:items.potions.potionoflevitation.name",
-        "es": "shattered:items.potions.potionoflevitation.name",
-        "pt-BR": "shattered:items.potions.potionoflevitation.name"
       }
     },
     {
@@ -2650,17 +1734,6 @@
         "fr": ["potion de feu liquide"],
         "es": ["Poción de llama líquida"],
         "pt-BR": ["poção da chama líquida"]
-      },
-      "from": {
-        "zh-Hans": "shattered:items.potions.potionofliquidflame.name",
-        "zh-Hant": "shattered:items.potions.potionofliquidflame.name",
-        "ja": "shattered:items.potions.potionofliquidflame.name",
-        "ko": "shattered:items.potions.potionofliquidflame.name",
-        "ru": "shattered:items.potions.potionofliquidflame.name",
-        "de": "shattered:items.potions.potionofliquidflame.name",
-        "fr": "shattered:items.potions.potionofliquidflame.name",
-        "es": "shattered:items.potions.potionofliquidflame.name",
-        "pt-BR": "shattered:items.potions.potionofliquidflame.name"
       }
     },
     {
@@ -2676,17 +1749,6 @@
         "fr": ["Potion de Vigueur"],
         "es": ["Poción de Poder"],
         "pt-BR": ["Poção de Poder"]
-      },
-      "from": {
-        "zh-Hans": "espd:items.potions.potionofmight.name",
-        "zh-Hant": "remixed:PotionOfMight_Name（改过）",
-        "ja": "remixed:PotionOfMight_Name",
-        "ko": "remixed:PotionOfMight_Name",
-        "ru": "remixed:PotionOfMight_Name",
-        "de": "remixed:PotionOfMight_Name",
-        "fr": "remixed:PotionOfMight_Name",
-        "es": "remixed:PotionOfMight_Name",
-        "pt-BR": "remixed:PotionOfMight_Name"
       }
     },
     {
@@ -2702,17 +1764,6 @@
         "fr": ["potion de vision spirituelle"],
         "es": ["Poción de visión mental"],
         "pt-BR": ["poção de visão mental"]
-      },
-      "from": {
-        "zh-Hans": "shattered:items.potions.potionofmindvision.name",
-        "zh-Hant": "shattered:items.potions.potionofmindvision.name",
-        "ja": "shattered:items.potions.potionofmindvision.name",
-        "ko": "shattered:items.potions.potionofmindvision.name",
-        "ru": "shattered:items.potions.potionofmindvision.name",
-        "de": "shattered:items.potions.potionofmindvision.name",
-        "fr": "shattered:items.potions.potionofmindvision.name",
-        "es": "shattered:items.potions.potionofmindvision.name",
-        "pt-BR": "shattered:items.potions.potionofmindvision.name"
       }
     },
     {
@@ -2728,17 +1779,6 @@
         "fr": ["potion de gaz paralysant"],
         "es": ["Poción de gas paralizante"],
         "pt-BR": ["poção de gás paralítico"]
-      },
-      "from": {
-        "zh-Hans": "shattered:items.potions.potionofparalyticgas.name",
-        "zh-Hant": "shattered:items.potions.potionofparalyticgas.name（改过）",
-        "ja": "shattered:items.potions.potionofparalyticgas.name",
-        "ko": "shattered:items.potions.potionofparalyticgas.name",
-        "ru": "shattered:items.potions.potionofparalyticgas.name",
-        "de": "shattered:items.potions.potionofparalyticgas.name",
-        "fr": "shattered:items.potions.potionofparalyticgas.name",
-        "es": "shattered:items.potions.potionofparalyticgas.name",
-        "pt-BR": "shattered:items.potions.potionofparalyticgas.name"
       }
     },
     {
@@ -2754,17 +1794,6 @@
         "fr": ["Potion de Purification"],
         "es": ["Poción de Purificación"],
         "pt-BR": ["Poção da Purificação"]
-      },
-      "from": {
-        "zh-Hans": "espd:items.potions.potionofpurity.name",
-        "zh-Hant": "remixed:PotionOfPurity_Name（改过）",
-        "ja": "remixed:PotionOfPurity_Name",
-        "ko": "remixed:PotionOfPurity_Name",
-        "ru": "remixed:PotionOfPurity_Name",
-        "de": "remixed:PotionOfPurity_Name",
-        "fr": "remixed:PotionOfPurity_Name",
-        "es": "remixed:PotionOfPurity_Name",
-        "pt-BR": "remixed:PotionOfPurity_Name"
       }
     },
     {
@@ -2780,17 +1809,6 @@
         "fr": ["potion de force"],
         "es": ["Poción de fuerza"],
         "pt-BR": ["poção da força"]
-      },
-      "from": {
-        "zh-Hans": "shattered:items.potions.potionofstrength.name",
-        "zh-Hant": "shattered:items.potions.potionofstrength.name",
-        "ja": "shattered:items.potions.potionofstrength.name",
-        "ko": "shattered:items.potions.potionofstrength.name",
-        "ru": "shattered:items.potions.potionofstrength.name",
-        "de": "shattered:items.potions.potionofstrength.name",
-        "fr": "shattered:items.potions.potionofstrength.name",
-        "es": "shattered:items.potions.potionofstrength.name",
-        "pt-BR": "shattered:items.potions.potionofstrength.name"
       }
     },
     {
@@ -2806,17 +1824,6 @@
         "fr": ["potion de gaz toxique"],
         "es": ["Poción de gas tóxico"],
         "pt-BR": ["poção de gás tóxico"]
-      },
-      "from": {
-        "zh-Hans": "shattered:items.potions.potionoftoxicgas.name",
-        "zh-Hant": "shattered:items.potions.potionoftoxicgas.name",
-        "ja": "shattered:items.potions.potionoftoxicgas.name",
-        "ko": "shattered:items.potions.potionoftoxicgas.name",
-        "ru": "shattered:items.potions.potionoftoxicgas.name",
-        "de": "shattered:items.potions.potionoftoxicgas.name",
-        "fr": "shattered:items.potions.potionoftoxicgas.name",
-        "es": "shattered:items.potions.potionoftoxicgas.name",
-        "pt-BR": "shattered:items.potions.potionoftoxicgas.name"
       }
     },
     {
@@ -2834,15 +1841,7 @@
         "pt-BR": ["bastão"]
       },
       "from": {
-        "zh-Hans": "shattered:items.weapon.melee.quarterstaff.name",
-        "zh-Hant": "shattered:items.weapon.melee.quarterstaff.name",
-        "ja": "shattered:items.weapon.melee.quarterstaff.name",
-        "ko": "shattered:items.weapon.melee.quarterstaff.name",
-        "ru": "shattered:items.weapon.melee.quarterstaff.name",
-        "de": "shattered:items.weapon.melee.quarterstaff.name",
-        "fr": "shattered:items.weapon.melee.quarterstaff.name",
-        "es": "自译",
-        "pt-BR": "shattered:items.weapon.melee.quarterstaff.name"
+        "es": "自译"
       }
     },
     {
@@ -2858,17 +1857,6 @@
         "fr": ["ration de nourriture"],
         "es": ["ración de comida"],
         "pt-BR": ["ração"]
-      },
-      "from": {
-        "zh-Hans": "shattered:items.food.food.name",
-        "zh-Hant": "shattered:items.food.food.name",
-        "ja": "shattered:items.food.food.name",
-        "ko": "shattered:items.food.food.name",
-        "ru": "shattered:items.food.food.name",
-        "de": "shattered:items.food.food.name",
-        "fr": "shattered:items.food.food.name",
-        "es": "shattered:items.food.food.name",
-        "pt-BR": "shattered:items.food.food.name"
       }
     },
     {
@@ -2886,15 +1874,7 @@
         "pt-BR": ["anel da precisão"]
       },
       "from": {
-        "zh-Hans": "shattered:items.rings.ringofaccuracy.name",
-        "zh-Hant": "shattered:items.rings.ringofaccuracy.name",
-        "ja": "shattered:items.rings.ringofaccuracy.name",
-        "ko": "shattered:items.rings.ringofaccuracy.name",
-        "ru": "shattered:items.rings.ringofaccuracy.name",
-        "de": "shattered:items.rings.ringofaccuracy.name",
-        "fr": "自译",
-        "es": "shattered:items.rings.ringofaccuracy.name",
-        "pt-BR": "shattered:items.rings.ringofaccuracy.name"
+        "fr": "自译"
       }
     },
     {
@@ -2912,15 +1892,7 @@
         "pt-BR": ["Anel de Detecção"]
       },
       "from": {
-        "zh-Hans": "remixed:RingOfDetection_Name",
-        "zh-Hant": "remixed:RingOfDetection_Name",
-        "ja": "自译",
-        "ko": "remixed:RingOfDetection_Name",
-        "ru": "remixed:RingOfDetection_Name",
-        "de": "remixed:RingOfDetection_Name",
-        "fr": "remixed:RingOfDetection_Name",
-        "es": "remixed:RingOfDetection_Name",
-        "pt-BR": "remixed:RingOfDetection_Name"
+        "ja": "自译"
       },
       "replaces": {
         "zh-Hans": ["探查戒指", "探查指环"]
@@ -2948,15 +1920,7 @@
         "pt-BR": ["anel dos elementos"]
       },
       "from": {
-        "zh-Hans": "shattered:items.rings.ringofelements.name",
-        "zh-Hant": "shattered:items.rings.ringofelements.name",
-        "ja": "shattered:items.rings.ringofelements.name",
-        "ko": "shattered:items.rings.ringofelements.name",
-        "ru": "shattered:items.rings.ringofelements.name",
-        "de": "shattered:items.rings.ringofelements.name",
-        "fr": "自译",
-        "es": "shattered:items.rings.ringofelements.name",
-        "pt-BR": "shattered:items.rings.ringofelements.name"
+        "fr": "自译"
       }
     },
     {
@@ -2974,15 +1938,7 @@
         "pt-BR": ["anel da evasão"]
       },
       "from": {
-        "zh-Hans": "shattered:items.rings.ringofevasion.name",
-        "zh-Hant": "shattered:items.rings.ringofevasion.name",
-        "ja": "shattered:items.rings.ringofevasion.name",
-        "ko": "shattered:items.rings.ringofevasion.name",
-        "ru": "shattered:items.rings.ringofevasion.name",
-        "de": "shattered:items.rings.ringofevasion.name",
-        "fr": "自译",
-        "es": "shattered:items.rings.ringofevasion.name",
-        "pt-BR": "shattered:items.rings.ringofevasion.name"
+        "fr": "自译"
       }
     },
     {
@@ -3000,15 +1956,8 @@
         "pt-BR": ["Anel da Barganha"]
       },
       "from": {
-        "zh-Hans": "remixed:RingOfHaggler_Name",
         "zh-Hant": "自译",
-        "ja": "自译",
-        "ko": "remixed:RingOfHaggler_Name",
-        "ru": "remixed:RingOfHaggler_Name",
-        "de": "remixed:RingOfHaggler_Name",
-        "fr": "remixed:RingOfHaggler_Name",
-        "es": "remixed:RingOfHaggler_Name",
-        "pt-BR": "remixed:RingOfHaggler_Name"
+        "ja": "自译"
       }
     },
     {
@@ -3026,15 +1975,7 @@
         "pt-BR": ["anel da pressa"]
       },
       "from": {
-        "zh-Hans": "shattered:items.rings.ringofhaste.name",
-        "zh-Hant": "shattered:items.rings.ringofhaste.name",
-        "ja": "shattered:items.rings.ringofhaste.name",
-        "ko": "shattered:items.rings.ringofhaste.name",
-        "ru": "shattered:items.rings.ringofhaste.name",
-        "de": "shattered:items.rings.ringofhaste.name",
-        "fr": "自译",
-        "es": "shattered:items.rings.ringofhaste.name",
-        "pt-BR": "shattered:items.rings.ringofhaste.name"
+        "fr": "自译"
       }
     },
     {
@@ -3052,15 +1993,7 @@
         "pt-BR": ["Anel das Ervas"]
       },
       "from": {
-        "zh-Hans": "remixed:RingOfHerbalism_Name",
-        "zh-Hant": "remixed:RingOfHerbalism_Name",
-        "ja": "自译",
-        "ko": "remixed:RingOfHerbalism_Name",
-        "ru": "remixed:RingOfHerbalism_Name",
-        "de": "remixed:RingOfHerbalism_Name",
-        "fr": "remixed:RingOfHerbalism_Name",
-        "es": "remixed:RingOfHerbalism_Name",
-        "pt-BR": "remixed:RingOfHerbalism_Name"
+        "ja": "自译"
       }
     },
     {
@@ -3078,15 +2011,7 @@
         "pt-BR": ["Anel da Regeneração"]
       },
       "from": {
-        "zh-Hans": "remixed:RingOfMending_Name",
-        "zh-Hant": "remixed:RingOfMending_Name（改过）",
-        "ja": "自译",
-        "ko": "remixed:RingOfMending_Name",
-        "ru": "remixed:RingOfMending_Name",
-        "de": "remixed:RingOfMending_Name",
-        "fr": "remixed:RingOfMending_Name",
-        "es": "remixed:RingOfMending_Name",
-        "pt-BR": "remixed:RingOfMending_Name"
+        "ja": "自译"
       },
       "replaces": {
         "zh-Hans": ["愈合之戒", "愈合戒指"]
@@ -3107,15 +2032,7 @@
         "pt-BR": ["Anel do Poder"]
       },
       "from": {
-        "zh-Hans": "remixed:RingOfPower_Name",
-        "zh-Hant": "remixed:RingOfPower_Name",
-        "ja": "自译",
-        "ko": "remixed:RingOfPower_Name",
-        "ru": "remixed:RingOfPower_Name",
-        "de": "remixed:RingOfPower_Name",
-        "fr": "remixed:RingOfPower_Name",
-        "es": "remixed:RingOfPower_Name",
-        "pt-BR": "remixed:RingOfPower_Name"
+        "ja": "自译"
       },
       "except": [
         {
@@ -3145,15 +2062,7 @@
         "pt-BR": ["Anel de Saciedade"]
       },
       "from": {
-        "zh-Hans": "remixed:RingOfSatiety_Name",
-        "zh-Hant": "remixed:RingOfSatiety_Name",
-        "ja": "自译",
-        "ko": "remixed:RingOfSatiety_Name",
-        "ru": "remixed:RingOfSatiety_Name",
-        "de": "remixed:RingOfSatiety_Name",
-        "fr": "remixed:RingOfSatiety_Name",
-        "es": "remixed:RingOfSatiety_Name",
-        "pt-BR": "remixed:RingOfSatiety_Name"
+        "ja": "自译"
       },
       "except": [
         {
@@ -3183,15 +2092,7 @@
         "pt-BR": ["Anel das Sombras"]
       },
       "from": {
-        "zh-Hans": "remixed:RingOfShadows_Name",
-        "zh-Hant": "remixed:RingOfShadows_Name",
-        "ja": "自译",
-        "ko": "remixed:RingOfShadows_Name",
-        "ru": "remixed:RingOfShadows_Name",
-        "de": "remixed:RingOfShadows_Name",
-        "fr": "remixed:RingOfShadows_Name",
-        "es": "remixed:RingOfShadows_Name",
-        "pt-BR": "remixed:RingOfShadows_Name"
+        "ja": "自译"
       },
       "except": [
         {
@@ -3221,15 +2122,8 @@
         "pt-BR": ["Anel de Espinhos"]
       },
       "from": {
-        "zh-Hans": "remixed:RingOfThorns_Name",
-        "zh-Hant": "remixed:RingOfThorns_Name",
         "ja": "自译",
-        "ko": "remixed:RingOfThorns_Name",
-        "ru": "remixed:RingOfThorns_Name",
-        "de": "自译",
-        "fr": "remixed:RingOfThorns_Name",
-        "es": "remixed:RingOfThorns_Name",
-        "pt-BR": "remixed:RingOfThorns_Name"
+        "de": "自译"
       }
     },
     {
@@ -3247,15 +2141,7 @@
         "pt-BR": ["traje de ladrão"]
       },
       "from": {
-        "zh-Hans": "espd:items.armor.roguearmor.name",
-        "zh-Hant": "remixed:RogueArmor_Name",
-        "ja": "自译",
-        "ko": "remixed:RogueArmor_Name",
-        "ru": "remixed:RogueArmor_Name",
-        "de": "remixed:RogueArmor_Name",
-        "fr": "remixed:RogueArmor_Name",
-        "es": "remixed:RogueArmor_Name",
-        "pt-BR": "remixed:RogueArmor_Name"
+        "ja": "自译"
       }
     },
     {
@@ -3271,17 +2157,6 @@
         "fr": ["armure d'écailles"],
         "es": ["armadura de escamas"],
         "pt-BR": ["armadura de escamas"]
-      },
-      "from": {
-        "zh-Hans": "shattered:items.armor.scalearmor.name",
-        "zh-Hant": "shattered:items.armor.scalearmor.name",
-        "ja": "shattered:items.armor.scalearmor.name",
-        "ko": "shattered:items.armor.scalearmor.name",
-        "ru": "shattered:items.armor.scalearmor.name",
-        "de": "shattered:items.armor.scalearmor.name",
-        "fr": "shattered:items.armor.scalearmor.name",
-        "es": "shattered:items.armor.scalearmor.name",
-        "pt-BR": "shattered:items.armor.scalearmor.name"
       }
     },
     {
@@ -3297,17 +2172,6 @@
         "fr": ["étui à parchemins"],
         "es": ["contenedor de pergaminos"],
         "pt-BR": ["canudo de pergaminhos"]
-      },
-      "from": {
-        "zh-Hans": "shattered:items.bags.scrollholder.name",
-        "zh-Hant": "shattered:items.bags.scrollholder.name",
-        "ja": "shattered:items.bags.scrollholder.name",
-        "ko": "shattered:items.bags.scrollholder.name",
-        "ru": "shattered:items.bags.scrollholder.name",
-        "de": "shattered:items.bags.scrollholder.name",
-        "fr": "shattered:items.bags.scrollholder.name",
-        "es": "shattered:items.bags.scrollholder.name",
-        "pt-BR": "shattered:items.bags.scrollholder.name"
       }
     },
     {
@@ -3325,15 +2189,7 @@
         "pt-BR": ["Pergaminho do Desafio"]
       },
       "from": {
-        "zh-Hans": "remixed:ScrollOfChallenge_Name（改过）",
-        "zh-Hant": "remixed:ScrollOfChallenge_Name（改过）",
-        "ja": "自译",
-        "ko": "remixed:ScrollOfChallenge_Name（改过）",
-        "ru": "remixed:ScrollOfChallenge_Name（改过）",
-        "de": "remixed:ScrollOfChallenge_Name",
-        "fr": "remixed:ScrollOfChallenge_Name（改过）",
-        "es": "remixed:ScrollOfChallenge_Name（改过）",
-        "pt-BR": "remixed:ScrollOfChallenge_Name（改过）"
+        "ja": "自译"
       }
     },
     {
@@ -3347,7 +2203,6 @@
         "ru": ["свиток Зачарования"]
       },
       "from": {
-        "zh-Hans": "shattered:items.scrolls.exotic.scrollofenchantment.name（改过）",
         "zh-Hant": "自译",
         "ja": "自译",
         "ko": "自译",
@@ -3367,17 +2222,6 @@
         "fr": ["parchemin d'identification"],
         "es": ["pergamino de identificación"],
         "pt-BR": ["pergaminho de identificação"]
-      },
-      "from": {
-        "zh-Hans": "shattered:items.scrolls.scrollofidentify.name",
-        "zh-Hant": "shattered:items.scrolls.scrollofidentify.name",
-        "ja": "shattered:items.scrolls.scrollofidentify.name",
-        "ko": "shattered:items.scrolls.scrollofidentify.name",
-        "ru": "shattered:items.scrolls.scrollofidentify.name",
-        "de": "shattered:items.scrolls.scrollofidentify.name",
-        "fr": "shattered:items.scrolls.scrollofidentify.name",
-        "es": "shattered:items.scrolls.scrollofidentify.name",
-        "pt-BR": "shattered:items.scrolls.scrollofidentify.name"
       }
     },
     {
@@ -3393,17 +2237,6 @@
         "fr": ["parchemin de berceuse"],
         "es": ["pergamino de canción de cuna"],
         "pt-BR": ["pergaminho do acalento"]
-      },
-      "from": {
-        "zh-Hans": "shattered:items.scrolls.scrolloflullaby.name",
-        "zh-Hant": "shattered:items.scrolls.scrolloflullaby.name",
-        "ja": "shattered:items.scrolls.scrolloflullaby.name",
-        "ko": "shattered:items.scrolls.scrolloflullaby.name",
-        "ru": "shattered:items.scrolls.scrolloflullaby.name",
-        "de": "shattered:items.scrolls.scrolloflullaby.name",
-        "fr": "shattered:items.scrolls.scrolloflullaby.name",
-        "es": "shattered:items.scrolls.scrolloflullaby.name",
-        "pt-BR": "shattered:items.scrolls.scrolloflullaby.name"
       }
     },
     {
@@ -3419,17 +2252,6 @@
         "fr": ["parchemin de cartographie magique"],
         "es": ["pergamino de mapeo mágico"],
         "pt-BR": ["pergaminho de mapeamento mágico"]
-      },
-      "from": {
-        "zh-Hans": "shattered:items.scrolls.scrollofmagicmapping.name",
-        "zh-Hant": "shattered:items.scrolls.scrollofmagicmapping.name",
-        "ja": "shattered:items.scrolls.scrollofmagicmapping.name",
-        "ko": "shattered:items.scrolls.scrollofmagicmapping.name",
-        "ru": "shattered:items.scrolls.scrollofmagicmapping.name",
-        "de": "shattered:items.scrolls.scrollofmagicmapping.name",
-        "fr": "shattered:items.scrolls.scrollofmagicmapping.name",
-        "es": "shattered:items.scrolls.scrollofmagicmapping.name",
-        "pt-BR": "shattered:items.scrolls.scrollofmagicmapping.name"
       },
       "replaces": {
         "zh-Hans": ["魔法地图卷轴"]
@@ -3448,17 +2270,6 @@
         "fr": ["parchemin d'image-miroir"],
         "es": ["pergamino de reflejo"],
         "pt-BR": ["pergaminho da imagem espelhada"]
-      },
-      "from": {
-        "zh-Hans": "shattered:items.scrolls.scrollofmirrorimage.name",
-        "zh-Hant": "shattered:items.scrolls.scrollofmirrorimage.name",
-        "ja": "shattered:items.scrolls.scrollofmirrorimage.name",
-        "ko": "shattered:items.scrolls.scrollofmirrorimage.name",
-        "ru": "shattered:items.scrolls.scrollofmirrorimage.name",
-        "de": "shattered:items.scrolls.scrollofmirrorimage.name",
-        "fr": "shattered:items.scrolls.scrollofmirrorimage.name",
-        "es": "shattered:items.scrolls.scrollofmirrorimage.name",
-        "pt-BR": "shattered:items.scrolls.scrollofmirrorimage.name"
       }
     },
     {
@@ -3476,15 +2287,7 @@
         "pt-BR": ["Pergaminho de Explosão Psiônica"]
       },
       "from": {
-        "zh-Hans": "espd:items.scrolls.scrollofpsionicblast.name（改过）",
-        "zh-Hant": "remixed:ScrollOfPsionicBlast_Name（改过）",
-        "ja": "自译",
-        "ko": "remixed:ScrollOfPsionicBlast_Name（改过）",
-        "ru": "remixed:ScrollOfPsionicBlast_Name（改过）",
-        "de": "remixed:ScrollOfPsionicBlast_Name（改过）",
-        "fr": "remixed:ScrollOfPsionicBlast_Name（改过）",
-        "es": "remixed:ScrollOfPsionicBlast_Name（改过）",
-        "pt-BR": "remixed:ScrollOfPsionicBlast_Name（改过）"
+        "ja": "自译"
       }
     },
     {
@@ -3500,17 +2303,6 @@
         "fr": ["parchemin de rechargement"],
         "es": ["pergamino de recarga"],
         "pt-BR": ["pergaminho da recarga"]
-      },
-      "from": {
-        "zh-Hans": "shattered:items.scrolls.scrollofrecharging.name",
-        "zh-Hant": "shattered:items.scrolls.scrollofrecharging.name",
-        "ja": "shattered:items.scrolls.scrollofrecharging.name",
-        "ko": "shattered:items.scrolls.scrollofrecharging.name",
-        "ru": "shattered:items.scrolls.scrollofrecharging.name",
-        "de": "shattered:items.scrolls.scrollofrecharging.name",
-        "fr": "shattered:items.scrolls.scrollofrecharging.name",
-        "es": "shattered:items.scrolls.scrollofrecharging.name",
-        "pt-BR": "shattered:items.scrolls.scrollofrecharging.name"
       }
     },
     {
@@ -3526,17 +2318,6 @@
         "fr": ["parchemin de purification"],
         "es": ["pergamino de eliminar maldición"],
         "pt-BR": ["pergaminho de remover maldição"]
-      },
-      "from": {
-        "zh-Hans": "shattered:items.scrolls.scrollofremovecurse.name",
-        "zh-Hant": "shattered:items.scrolls.scrollofremovecurse.name",
-        "ja": "shattered:items.scrolls.scrollofremovecurse.name",
-        "ko": "shattered:items.scrolls.scrollofremovecurse.name",
-        "ru": "shattered:items.scrolls.scrollofremovecurse.name",
-        "de": "shattered:items.scrolls.scrollofremovecurse.name",
-        "fr": "shattered:items.scrolls.scrollofremovecurse.name",
-        "es": "shattered:items.scrolls.scrollofremovecurse.name",
-        "pt-BR": "shattered:items.scrolls.scrollofremovecurse.name"
       }
     },
     {
@@ -3552,17 +2333,6 @@
         "fr": ["parchemin de téléportation"],
         "es": ["pergamino de teletransporte"],
         "pt-BR": ["pergaminho de teletransportação"]
-      },
-      "from": {
-        "zh-Hans": "shattered:items.scrolls.scrollofteleportation.name",
-        "zh-Hant": "shattered:items.scrolls.scrollofteleportation.name",
-        "ja": "shattered:items.scrolls.scrollofteleportation.name",
-        "ko": "shattered:items.scrolls.scrollofteleportation.name",
-        "ru": "shattered:items.scrolls.scrollofteleportation.name",
-        "de": "shattered:items.scrolls.scrollofteleportation.name",
-        "fr": "shattered:items.scrolls.scrollofteleportation.name",
-        "es": "shattered:items.scrolls.scrollofteleportation.name",
-        "pt-BR": "shattered:items.scrolls.scrollofteleportation.name"
       }
     },
     {
@@ -3578,17 +2348,6 @@
         "fr": ["parchemin de terreur"],
         "es": ["pergamino de terror"],
         "pt-BR": ["pergaminho do terror"]
-      },
-      "from": {
-        "zh-Hans": "shattered:items.scrolls.scrollofterror.name",
-        "zh-Hant": "shattered:items.scrolls.scrollofterror.name",
-        "ja": "shattered:items.scrolls.scrollofterror.name",
-        "ko": "shattered:items.scrolls.scrollofterror.name",
-        "ru": "shattered:items.scrolls.scrollofterror.name",
-        "de": "shattered:items.scrolls.scrollofterror.name",
-        "fr": "shattered:items.scrolls.scrollofterror.name",
-        "es": "shattered:items.scrolls.scrollofterror.name",
-        "pt-BR": "shattered:items.scrolls.scrollofterror.name"
       }
     },
     {
@@ -3604,17 +2363,6 @@
         "fr": ["parchemin d'amélioration"],
         "es": ["pergamino de mejora"],
         "pt-BR": ["Pergaminho do Aprimoramento"]
-      },
-      "from": {
-        "zh-Hans": "shattered:items.scrolls.scrollofupgrade.name",
-        "zh-Hant": "shattered:items.scrolls.scrollofupgrade.name",
-        "ja": "shattered:items.scrolls.scrollofupgrade.name",
-        "ko": "shattered:items.scrolls.scrollofupgrade.name",
-        "ru": "shattered:items.scrolls.scrollofupgrade.name",
-        "de": "shattered:items.scrolls.scrollofupgrade.name",
-        "fr": "shattered:items.scrolls.scrollofupgrade.name",
-        "es": "shattered:items.scrolls.scrollofupgrade.name",
-        "pt-BR": "shattered:items.scrolls.scrollofupgrade.name"
       }
     },
     {
@@ -3659,17 +2407,6 @@
         "fr": ["Poche à graines"],
         "es": ["bolsa de semillas"],
         "pt-BR": ["bolsa de sementes"]
-      },
-      "from": {
-        "zh-Hans": "espd:items.bags.seedpouch.name",
-        "zh-Hant": "remixed:SeedPouch_Name",
-        "ja": "remixed:SeedPouch_Name",
-        "ko": "remixed:SeedPouch_Name",
-        "ru": "remixed:SeedPouch_Name",
-        "de": "remixed:SeedPouch_Name",
-        "fr": "remixed:SeedPouch_Name",
-        "es": "remixed:SeedPouch_Name",
-        "pt-BR": "remixed:SeedPouch_Name"
       }
     },
     {
@@ -3685,17 +2422,6 @@
         "fr": ["épée courte"],
         "es": ["espada corta"],
         "pt-BR": ["Espada Curta"]
-      },
-      "from": {
-        "zh-Hans": "espd:items.weapon.melee.shortsword.name",
-        "zh-Hant": "remixed:ShortSword_Name",
-        "ja": "remixed:ShortSword_Name",
-        "ko": "remixed:ShortSword_Name",
-        "ru": "remixed:ShortSword_Name",
-        "de": "remixed:ShortSword_Name",
-        "fr": "remixed:ShortSword_Name",
-        "es": "remixed:ShortSword_Name",
-        "pt-BR": "remixed:ShortSword_Name"
       }
     },
     {
@@ -3708,14 +2434,6 @@
         "ko": ["수리검"],
         "ru": ["сюрикен"],
         "de": ["Wurfstern"]
-      },
-      "from": {
-        "zh-Hans": "shattered:items.weapon.missiles.shuriken.name",
-        "zh-Hant": "shattered:items.weapon.missiles.shuriken.name（改过）",
-        "ja": "shattered:items.weapon.missiles.shuriken.name",
-        "ko": "shattered:items.weapon.missiles.shuriken.name",
-        "ru": "shattered:items.weapon.missiles.shuriken.name",
-        "de": "shattered:items.weapon.missiles.shuriken.name"
       }
     },
     {
@@ -3733,14 +2451,7 @@
         "pt-BR": ["chave mestra"]
       },
       "from": {
-        "zh-Hans": "shattered:items.artifacts.skeletonkey.name",
-        "zh-Hant": "shattered:items.artifacts.skeletonkey.name",
-        "ja": "shattered:items.artifacts.skeletonkey.name",
-        "ko": "shattered:items.artifacts.skeletonkey.name",
-        "ru": "shattered:items.artifacts.skeletonkey.name",
-        "de": "shattered:items.artifacts.skeletonkey.name",
         "fr": "自译",
-        "es": "shattered:items.artifacts.skeletonkey.name",
         "pt-BR": "自译"
       }
     },
@@ -3758,17 +2469,6 @@
         "es": ["pica"],
         "pt-BR": ["lança"]
       },
-      "from": {
-        "zh-Hans": "shattered:items.weapon.melee.spear.name",
-        "zh-Hant": "shattered:items.weapon.melee.spear.name",
-        "ja": "shattered:items.weapon.melee.spear.name",
-        "ko": "shattered:items.weapon.melee.spear.name",
-        "ru": "shattered:items.weapon.melee.spear.name",
-        "de": "shattered:items.weapon.melee.spear.name",
-        "fr": "shattered:items.weapon.melee.spear.name",
-        "es": "shattered:items.weapon.melee.spear.name",
-        "pt-BR": "shattered:items.weapon.melee.spear.name"
-      },
       "sentences": false
     },
     {
@@ -3785,17 +2485,6 @@
         "es": ["espada"],
         "pt-BR": ["espada"]
       },
-      "from": {
-        "zh-Hans": "shattered:items.weapon.melee.sword.name",
-        "zh-Hant": "shattered:items.weapon.melee.sword.name",
-        "ja": "shattered:items.weapon.melee.sword.name",
-        "ko": "shattered:items.weapon.melee.sword.name",
-        "ru": "shattered:items.weapon.melee.sword.name",
-        "de": "shattered:items.weapon.melee.sword.name",
-        "fr": "shattered:items.weapon.melee.sword.name",
-        "es": "shattered:items.weapon.melee.sword.name",
-        "pt-BR": "shattered:items.weapon.melee.sword.name"
-      },
       "sentences": false
     },
     {
@@ -3810,16 +2499,6 @@
         "de": ["Tomahawk"],
         "es": ["hacha arrojadiza"],
         "pt-BR": ["machadinha"]
-      },
-      "from": {
-        "zh-Hans": "espd:items.weapon.missiles.tamahawk.name",
-        "zh-Hant": "remixed:Tamahawk_Name（改过）",
-        "ja": "remixed:Tamahawk_Name",
-        "ko": "remixed:Tamahawk_Name（改过）",
-        "ru": "remixed:Tamahawk_Name",
-        "de": "remixed:Tamahawk_Name",
-        "es": "remixed:Tamahawk_Name（改过）",
-        "pt-BR": "remixed:Tamahawk_Name（改过）"
       }
     },
     {
@@ -3835,17 +2514,6 @@
         "fr": ["Manuel de spécialisation"],
         "es": ["Tomo de Maestría"],
         "pt-BR": ["Livro Mestre"]
-      },
-      "from": {
-        "zh-Hans": "espd:items.consumables.tomeofmastery.name",
-        "zh-Hant": "remixed:TomeOfMastery_Name",
-        "ja": "remixed:TomeOfMastery_Name",
-        "ko": "remixed:TomeOfMastery_Name",
-        "ru": "remixed:TomeOfMastery_Name",
-        "de": "remixed:TomeOfMastery_Name",
-        "fr": "remixed:TomeOfMastery_Name",
-        "es": "remixed:TomeOfMastery_Name",
-        "pt-BR": "remixed:TomeOfMastery_Name"
       }
     },
     {
@@ -3876,17 +2544,6 @@
         "es": ["antorcha"],
         "pt-BR": ["tocha"]
       },
-      "from": {
-        "zh-Hans": "shattered:items.torch.name",
-        "zh-Hant": "shattered:items.torch.name",
-        "ja": "shattered:items.torch.name",
-        "ko": "shattered:items.torch.name",
-        "ru": "shattered:items.torch.name",
-        "de": "shattered:items.torch.name",
-        "fr": "shattered:items.torch.name",
-        "es": "shattered:items.torch.name",
-        "pt-BR": "shattered:items.torch.name"
-      },
       "sentences": false
     },
     {
@@ -3904,15 +2561,7 @@
         "pt-BR": ["estojo de varinhas"]
       },
       "from": {
-        "zh-Hans": "espd:items.bags.wandholster.name",
-        "zh-Hant": "remixed:WandHolster_Name",
-        "ja": "remixed:WandHolster_Name",
-        "ko": "remixed:WandHolster_Name",
-        "ru": "remixed:WandHolster_Name",
-        "de": "remixed:WandHolster_Name",
-        "fr": "自译",
-        "es": "remixed:WandHolster_Name",
-        "pt-BR": "remixed:WandHolster_Name"
+        "fr": "自译"
       }
     },
     {
@@ -3928,17 +2577,6 @@
         "fr": ["Baguette d'amok"],
         "es": ["Varita de Locura"],
         "pt-BR": ["Varinha de Fúria"]
-      },
-      "from": {
-        "zh-Hans": "espd:items.wands.wandofamok.name",
-        "zh-Hant": "remixed:WandOfAmok_Name",
-        "ja": "remixed:WandOfAmok_Name",
-        "ko": "remixed:WandOfAmok_Name",
-        "ru": "remixed:WandOfAmok_Name",
-        "de": "remixed:WandOfAmok_Name",
-        "fr": "remixed:WandOfAmok_Name",
-        "es": "remixed:WandOfAmok_Name",
-        "pt-BR": "remixed:WandOfAmok_Name"
       }
     },
     {
@@ -3954,17 +2592,6 @@
         "fr": ["Baguette d'avalanche"],
         "es": ["Varita de Avalancha"],
         "pt-BR": ["Varinha de Avalanche"]
-      },
-      "from": {
-        "zh-Hans": "espd:items.wands.wandofavalanche.name",
-        "zh-Hant": "remixed:WandOfAvalanche_Name",
-        "ja": "remixed:WandOfAvalanche_Name",
-        "ko": "remixed:WandOfAvalanche_Name",
-        "ru": "remixed:WandOfAvalanche_Name",
-        "de": "remixed:WandOfAvalanche_Name",
-        "fr": "remixed:WandOfAvalanche_Name",
-        "es": "remixed:WandOfAvalanche_Name",
-        "pt-BR": "remixed:WandOfAvalanche_Name"
       }
     },
     {
@@ -3980,17 +2607,6 @@
         "fr": ["Baguette de clignement"],
         "es": ["Varita de Destello"],
         "pt-BR": ["Varinha de Clarão"]
-      },
-      "from": {
-        "zh-Hans": "espd:items.wands.wandofblink.name",
-        "zh-Hant": "remixed:WandOfBlink_Name",
-        "ja": "remixed:WandOfBlink_Name",
-        "ko": "remixed:WandOfBlink_Name",
-        "ru": "remixed:WandOfBlink_Name",
-        "de": "remixed:WandOfBlink_Name",
-        "fr": "remixed:WandOfBlink_Name",
-        "es": "remixed:WandOfBlink_Name",
-        "pt-BR": "remixed:WandOfBlink_Name"
       }
     },
     {
@@ -4006,17 +2622,6 @@
         "fr": ["baguette de désintégration"],
         "es": ["varita de desintegración"],
         "pt-BR": ["varinha de desintegração"]
-      },
-      "from": {
-        "zh-Hans": "shattered:items.wands.wandofdisintegration.name",
-        "zh-Hant": "shattered:items.wands.wandofdisintegration.name",
-        "ja": "shattered:items.wands.wandofdisintegration.name",
-        "ko": "shattered:items.wands.wandofdisintegration.name",
-        "ru": "shattered:items.wands.wandofdisintegration.name",
-        "de": "shattered:items.wands.wandofdisintegration.name",
-        "fr": "shattered:items.wands.wandofdisintegration.name",
-        "es": "shattered:items.wands.wandofdisintegration.name",
-        "pt-BR": "shattered:items.wands.wandofdisintegration.name"
       }
     },
     {
@@ -4032,17 +2637,6 @@
         "fr": ["Baguette de feu"],
         "es": ["Varita de Fuego"],
         "pt-BR": ["Varinha de Fogo"]
-      },
-      "from": {
-        "zh-Hans": "espd:items.wands.wandoffirebolt.name",
-        "zh-Hant": "remixed:WandOfFirebolt_Name",
-        "ja": "remixed:WandOfFirebolt_Name",
-        "ko": "remixed:WandOfFirebolt_Name",
-        "ru": "remixed:WandOfFirebolt_Name",
-        "de": "remixed:WandOfFirebolt_Name",
-        "fr": "remixed:WandOfFirebolt_Name",
-        "es": "remixed:WandOfFirebolt_Name",
-        "pt-BR": "remixed:WandOfFirebolt_Name"
       }
     },
     {
@@ -4058,17 +2652,6 @@
         "fr": ["Baguette de troupeau"],
         "es": ["Varita de Rebaño"],
         "pt-BR": ["Varinha do Rebanho"]
-      },
-      "from": {
-        "zh-Hans": "espd:items.wands.wandofflock.name",
-        "zh-Hant": "remixed:WandOfFlock_Name",
-        "ja": "remixed:WandOfFlock_Name",
-        "ko": "remixed:WandOfFlock_Name",
-        "ru": "remixed:WandOfFlock_Name",
-        "de": "remixed:WandOfFlock_Name",
-        "fr": "remixed:WandOfFlock_Name",
-        "es": "remixed:WandOfFlock_Name",
-        "pt-BR": "remixed:WandOfFlock_Name"
       }
     },
     {
@@ -4084,17 +2667,6 @@
         "fr": ["baguette de foudre"],
         "es": ["varita de relámpago"],
         "pt-BR": ["varinha do relâmpago"]
-      },
-      "from": {
-        "zh-Hans": "shattered:items.wands.wandoflightning.name",
-        "zh-Hant": "shattered:items.wands.wandoflightning.name",
-        "ja": "shattered:items.wands.wandoflightning.name",
-        "ko": "shattered:items.wands.wandoflightning.name",
-        "ru": "shattered:items.wands.wandoflightning.name",
-        "de": "shattered:items.wands.wandoflightning.name",
-        "fr": "shattered:items.wands.wandoflightning.name",
-        "es": "shattered:items.wands.wandoflightning.name",
-        "pt-BR": "shattered:items.wands.wandoflightning.name"
       },
       "except": [
         {
@@ -4121,17 +2693,6 @@
         "fr": ["baguette de projectile magique"],
         "es": ["varita de proyectiles mágicos"],
         "pt-BR": ["varinha de míssil mágico"]
-      },
-      "from": {
-        "zh-Hans": "shattered:items.wands.wandofmagicmissile.name",
-        "zh-Hant": "shattered:items.wands.wandofmagicmissile.name",
-        "ja": "shattered:items.wands.wandofmagicmissile.name",
-        "ko": "shattered:items.wands.wandofmagicmissile.name",
-        "ru": "shattered:items.wands.wandofmagicmissile.name",
-        "de": "shattered:items.wands.wandofmagicmissile.name",
-        "fr": "shattered:items.wands.wandofmagicmissile.name",
-        "es": "shattered:items.wands.wandofmagicmissile.name",
-        "pt-BR": "shattered:items.wands.wandofmagicmissile.name"
       }
     },
     {
@@ -4147,17 +2708,6 @@
         "fr": ["Baguette de poison"],
         "es": ["Varita de Veneno"],
         "pt-BR": ["Varinha de Veneno"]
-      },
-      "from": {
-        "zh-Hans": "espd:items.wands.wandofpoison.name",
-        "zh-Hant": "remixed:WandOfPoison_Name",
-        "ja": "remixed:WandOfPoison_Name",
-        "ko": "remixed:WandOfPoison_Name",
-        "ru": "remixed:WandOfPoison_Name",
-        "de": "remixed:WandOfPoison_Name",
-        "fr": "remixed:WandOfPoison_Name",
-        "es": "remixed:WandOfPoison_Name",
-        "pt-BR": "remixed:WandOfPoison_Name"
       }
     },
     {
@@ -4187,17 +2737,6 @@
         "fr": ["baguette de repousse"],
         "es": ["varita de recrecimiento"],
         "pt-BR": ["varinha da maturação"]
-      },
-      "from": {
-        "zh-Hans": "shattered:items.wands.wandofregrowth.name",
-        "zh-Hant": "shattered:items.wands.wandofregrowth.name",
-        "ja": "shattered:items.wands.wandofregrowth.name",
-        "ko": "shattered:items.wands.wandofregrowth.name",
-        "ru": "shattered:items.wands.wandofregrowth.name",
-        "de": "shattered:items.wands.wandofregrowth.name",
-        "fr": "shattered:items.wands.wandofregrowth.name",
-        "es": "shattered:items.wands.wandofregrowth.name",
-        "pt-BR": "shattered:items.wands.wandofregrowth.name"
       }
     },
     {
@@ -4213,17 +2752,6 @@
         "fr": ["Baguette de lenteur"],
         "es": ["Varita de Lentitud"],
         "pt-BR": ["Varinha da Lentidão"]
-      },
-      "from": {
-        "zh-Hans": "espd:items.wands.wandofslowness.name",
-        "zh-Hant": "remixed:WandOfSlowness_Name",
-        "ja": "remixed:WandOfSlowness_Name",
-        "ko": "remixed:WandOfSlowness_Name",
-        "ru": "remixed:WandOfSlowness_Name",
-        "de": "remixed:WandOfSlowness_Name",
-        "fr": "remixed:WandOfSlowness_Name",
-        "es": "remixed:WandOfSlowness_Name",
-        "pt-BR": "remixed:WandOfSlowness_Name"
       }
     },
     {
@@ -4239,17 +2767,6 @@
         "fr": ["Baguette de téléportation"],
         "es": ["Varita de Teletransportación"],
         "pt-BR": ["Varinha do Teleporte"]
-      },
-      "from": {
-        "zh-Hans": "espd:items.wands.wandofteleportation.name",
-        "zh-Hant": "remixed:WandOfTeleportation_Name",
-        "ja": "remixed:WandOfTeleportation_Name",
-        "ko": "remixed:WandOfTeleportation_Name",
-        "ru": "remixed:WandOfTeleportation_Name",
-        "de": "remixed:WandOfTeleportation_Name",
-        "fr": "remixed:WandOfTeleportation_Name",
-        "es": "remixed:WandOfTeleportation_Name",
-        "pt-BR": "remixed:WandOfTeleportation_Name"
       }
     },
     {
@@ -4265,17 +2782,6 @@
         "fr": ["marteau de guerre"],
         "es": ["martillo de guerra"],
         "pt-BR": ["martelo de guerra"]
-      },
-      "from": {
-        "zh-Hans": "shattered:items.weapon.melee.warhammer.name",
-        "zh-Hant": "shattered:items.weapon.melee.warhammer.name",
-        "ja": "shattered:items.weapon.melee.warhammer.name",
-        "ko": "shattered:items.weapon.melee.warhammer.name",
-        "ru": "shattered:items.weapon.melee.warhammer.name",
-        "de": "shattered:items.weapon.melee.warhammer.name",
-        "fr": "shattered:items.weapon.melee.warhammer.name",
-        "es": "shattered:items.weapon.melee.warhammer.name",
-        "pt-BR": "shattered:items.weapon.melee.warhammer.name"
       }
     },
     {
@@ -4293,15 +2799,7 @@
         "pt-BR": ["armadura do guerreiro"]
       },
       "from": {
-        "zh-Hans": "espd:items.armor.warriorarmor.name",
-        "zh-Hant": "remixed:WarriorArmor_Name",
-        "ja": "自译",
-        "ko": "remixed:WarriorArmor_Name",
-        "ru": "remixed:WarriorArmor_Name",
-        "de": "remixed:WarriorArmor_Name",
-        "fr": "remixed:WarriorArmor_Name",
-        "es": "remixed:WarriorArmor_Name",
-        "pt-BR": "remixed:WarriorArmor_Name"
+        "ja": "自译"
       }
     },
     {
@@ -4317,17 +2815,6 @@
         "fr": ["Pierre d'équilibre"],
         "es": ["piedra pesada"],
         "pt-BR": ["pedra de amolar"]
-      },
-      "from": {
-        "zh-Hans": "espd:items.consumables.weightstone.name",
-        "zh-Hant": "remixed:Weightstone_Name",
-        "ja": "remixed:Weightstone_Name",
-        "ko": "remixed:Weightstone_Name",
-        "ru": "remixed:Weightstone_Name",
-        "de": "remixed:Weightstone_Name",
-        "fr": "remixed:Weightstone_Name",
-        "es": "remixed:Weightstone_Name",
-        "pt-BR": "remixed:Weightstone_Name"
       },
       "replaces": {
         "zh-Hans": ["强化石"]
@@ -4346,17 +2833,6 @@
         "fr": ["scorpion acide"],
         "es": ["escorpión ácido"],
         "pt-BR": ["escorpião ácido"]
-      },
-      "from": {
-        "zh-Hans": "shattered:actors.mobs.acidic.name",
-        "zh-Hant": "shattered:actors.mobs.acidic.name",
-        "ja": "shattered:actors.mobs.acidic.name",
-        "ko": "shattered:actors.mobs.acidic.name",
-        "ru": "shattered:actors.mobs.acidic.name",
-        "de": "shattered:actors.mobs.acidic.name",
-        "fr": "shattered:actors.mobs.acidic.name",
-        "es": "shattered:actors.mobs.acidic.name",
-        "pt-BR": "shattered:actors.mobs.acidic.name"
       }
     },
     {
@@ -4372,17 +2848,6 @@
         "fr": ["rat albinos"],
         "es": ["rata albina"],
         "pt-BR": ["rato albino"]
-      },
-      "from": {
-        "zh-Hans": "shattered:actors.mobs.albino.name",
-        "zh-Hant": "shattered:actors.mobs.albino.name",
-        "ja": "shattered:actors.mobs.albino.name",
-        "ko": "shattered:actors.mobs.albino.name",
-        "ru": "shattered:actors.mobs.albino.name",
-        "de": "shattered:actors.mobs.albino.name",
-        "fr": "shattered:actors.mobs.albino.name",
-        "es": "shattered:actors.mobs.albino.name",
-        "pt-BR": "shattered:actors.mobs.albino.name"
       }
     },
     {
@@ -4398,17 +2863,6 @@
         "fr": ["statue animée"],
         "es": ["estatua animada"],
         "pt-BR": ["estátua animada"]
-      },
-      "from": {
-        "zh-Hans": "shattered:actors.mobs.statue.name",
-        "zh-Hant": "shattered:actors.mobs.statue.name",
-        "ja": "shattered:actors.mobs.statue.name",
-        "ko": "shattered:actors.mobs.statue.name",
-        "ru": "shattered:actors.mobs.statue.name",
-        "de": "shattered:actors.mobs.statue.name",
-        "fr": "shattered:actors.mobs.statue.name",
-        "es": "shattered:actors.mobs.statue.name",
-        "pt-BR": "shattered:actors.mobs.statue.name"
       }
     },
     {
@@ -4424,17 +2878,6 @@
         "fr": ["poing enflammé"],
         "es": ["puño ardiente"],
         "pt-BR": ["punho flamejante"]
-      },
-      "from": {
-        "zh-Hans": "shattered:actors.mobs.yogfist$burningfist.name",
-        "zh-Hant": "shattered:actors.mobs.yogfist$burningfist.name",
-        "ja": "shattered:actors.mobs.yogfist$burningfist.name",
-        "ko": "shattered:actors.mobs.yogfist$burningfist.name",
-        "ru": "shattered:actors.mobs.yogfist$burningfist.name",
-        "de": "shattered:actors.mobs.yogfist$burningfist.name",
-        "fr": "shattered:actors.mobs.yogfist$burningfist.name",
-        "es": "shattered:actors.mobs.yogfist$burningfist.name",
-        "pt-BR": "shattered:actors.mobs.yogfist$burningfist.name"
       }
     },
     {
@@ -4450,17 +2893,6 @@
         "fr": ["araignée des cavernes"],
         "es": ["araña de cueva"],
         "pt-BR": ["aranha da caverna"]
-      },
-      "from": {
-        "zh-Hans": "shattered:actors.mobs.spinner.name",
-        "zh-Hant": "shattered:actors.mobs.spinner.name",
-        "ja": "shattered:actors.mobs.spinner.name",
-        "ko": "shattered:actors.mobs.spinner.name",
-        "ru": "shattered:actors.mobs.spinner.name",
-        "de": "shattered:actors.mobs.spinner.name",
-        "fr": "shattered:actors.mobs.spinner.name",
-        "es": "remixed:Spinner_Name",
-        "pt-BR": "shattered:actors.mobs.spinner.name"
       }
     },
     {
@@ -4476,17 +2908,6 @@
         "fr": ["bandit fou"],
         "es": ["bandido loco"],
         "pt-BR": ["Bandido Louco"]
-      },
-      "from": {
-        "zh-Hans": "shattered:actors.mobs.bandit.name",
-        "zh-Hant": "shattered:actors.mobs.bandit.name",
-        "ja": "shattered:actors.mobs.bandit.name",
-        "ko": "shattered:actors.mobs.bandit.name",
-        "ru": "shattered:actors.mobs.bandit.name",
-        "de": "shattered:actors.mobs.bandit.name",
-        "fr": "shattered:actors.mobs.bandit.name",
-        "es": "shattered:actors.mobs.bandit.name",
-        "pt-BR": "shattered:actors.mobs.bandit.name"
       }
     },
     {
@@ -4502,17 +2923,6 @@
         "fr": ["voleur fou"],
         "es": ["ladrón loco"],
         "pt-BR": ["ladrão louco"]
-      },
-      "from": {
-        "zh-Hans": "shattered:actors.mobs.thief.name",
-        "zh-Hant": "shattered:actors.mobs.thief.name",
-        "ja": "shattered:actors.mobs.thief.name",
-        "ko": "shattered:actors.mobs.thief.name",
-        "ru": "shattered:actors.mobs.thief.name",
-        "de": "shattered:actors.mobs.thief.name",
-        "fr": "shattered:actors.mobs.thief.name",
-        "es": "shattered:actors.mobs.thief.name",
-        "pt-BR": "shattered:actors.mobs.thief.name"
       }
     },
     {
@@ -4542,17 +2952,6 @@
         "fr": ["DM-300"],
         "es": ["DM-300"],
         "pt-BR": ["DM-300"]
-      },
-      "from": {
-        "zh-Hans": "shattered:actors.mobs.dm300.name",
-        "zh-Hant": "shattered:actors.mobs.dm300.name",
-        "ja": "shattered:actors.mobs.dm300.name",
-        "ko": "shattered:actors.mobs.dm300.name",
-        "ru": "shattered:actors.mobs.dm300.name",
-        "de": "shattered:actors.mobs.dm300.name",
-        "fr": "shattered:actors.mobs.dm300.name",
-        "es": "shattered:actors.mobs.dm300.name",
-        "pt-BR": "shattered:actors.mobs.dm300.name"
       }
     },
     {
@@ -4582,17 +2981,6 @@
         "fr": ["moine nain"],
         "es": ["enano monje"],
         "pt-BR": ["monge anão"]
-      },
-      "from": {
-        "zh-Hans": "shattered:actors.mobs.monk.name",
-        "zh-Hant": "shattered:actors.mobs.monk.name",
-        "ja": "shattered:actors.mobs.monk.name",
-        "ko": "shattered:actors.mobs.monk.name",
-        "ru": "shattered:actors.mobs.monk.name",
-        "de": "shattered:actors.mobs.monk.name",
-        "fr": "shattered:actors.mobs.monk.name",
-        "es": "shattered:actors.mobs.monk.name",
-        "pt-BR": "shattered:actors.mobs.monk.name"
       }
     },
     {
@@ -4608,17 +2996,6 @@
         "fr": ["nain sorcier"],
         "es": ["enano brujo"],
         "pt-BR": ["anão bruxo"]
-      },
-      "from": {
-        "zh-Hans": "shattered:actors.mobs.warlock.name",
-        "zh-Hant": "shattered:actors.mobs.warlock.name",
-        "ja": "shattered:actors.mobs.warlock.name",
-        "ko": "shattered:actors.mobs.warlock.name",
-        "ru": "shattered:actors.mobs.warlock.name",
-        "de": "shattered:actors.mobs.warlock.name",
-        "fr": "shattered:actors.mobs.warlock.name",
-        "es": "shattered:actors.mobs.warlock.name",
-        "pt-BR": "shattered:actors.mobs.warlock.name"
       }
     },
     {
@@ -4648,17 +3025,6 @@
         "fr": ["œil maléfique"],
         "es": ["ojo del mal"],
         "pt-BR": ["Olho Demoníaco"]
-      },
-      "from": {
-        "zh-Hans": "shattered:actors.mobs.eye.name",
-        "zh-Hant": "shattered:actors.mobs.eye.name",
-        "ja": "shattered:actors.mobs.eye.name",
-        "ko": "shattered:actors.mobs.eye.name",
-        "ru": "shattered:actors.mobs.eye.name",
-        "de": "shattered:actors.mobs.eye.name",
-        "fr": "shattered:actors.mobs.eye.name",
-        "es": "shattered:actors.mobs.eye.name",
-        "pt-BR": "shattered:actors.mobs.eye.name"
       }
     },
     {
@@ -4674,17 +3040,6 @@
         "fr": ["rat fétide"],
         "es": ["rata fétida"],
         "pt-BR": ["Rato fétido"]
-      },
-      "from": {
-        "zh-Hans": "shattered:actors.mobs.fetidrat.name",
-        "zh-Hant": "shattered:actors.mobs.fetidrat.name",
-        "ja": "shattered:actors.mobs.fetidrat.name",
-        "ko": "shattered:actors.mobs.fetidrat.name",
-        "ru": "shattered:actors.mobs.fetidrat.name",
-        "de": "shattered:actors.mobs.fetidrat.name",
-        "fr": "shattered:actors.mobs.fetidrat.name",
-        "es": "shattered:actors.mobs.fetidrat.name",
-        "pt-BR": "shattered:actors.mobs.fetidrat.name"
       }
     },
     {
@@ -4700,17 +3055,6 @@
         "fr": ["élémentaire de feu"],
         "es": ["elemental de fuego"],
         "pt-BR": ["elemental de fogo"]
-      },
-      "from": {
-        "zh-Hans": "shattered:actors.mobs.elemental$fireelemental.name",
-        "zh-Hant": "shattered:actors.mobs.elemental$fireelemental.name",
-        "ja": "shattered:actors.mobs.elemental$fireelemental.name",
-        "ko": "shattered:actors.mobs.elemental$fireelemental.name",
-        "ru": "shattered:actors.mobs.elemental$fireelemental.name",
-        "de": "shattered:actors.mobs.elemental$fireelemental.name",
-        "fr": "shattered:actors.mobs.elemental$fireelemental.name",
-        "es": "shattered:actors.mobs.elemental$fireelemental.name",
-        "pt-BR": "shattered:actors.mobs.elemental$fireelemental.name"
       },
       "replaces": {
         "zh-Hans": ["火元素"]
@@ -4729,17 +3073,6 @@
         "fr": ["piranha géant"],
         "es": ["piraña gigante"],
         "pt-BR": ["piranha gigante"]
-      },
-      "from": {
-        "zh-Hans": "shattered:actors.mobs.piranha.name",
-        "zh-Hant": "shattered:actors.mobs.piranha.name",
-        "ja": "shattered:actors.mobs.piranha.name",
-        "ko": "shattered:actors.mobs.piranha.name",
-        "ru": "shattered:actors.mobs.piranha.name",
-        "de": "shattered:actors.mobs.piranha.name",
-        "fr": "shattered:actors.mobs.piranha.name",
-        "es": "shattered:actors.mobs.piranha.name",
-        "pt-BR": "shattered:actors.mobs.piranha.name"
       }
     },
     {
@@ -4755,17 +3088,6 @@
         "fr": ["brute gnoll"],
         "es": ["gnoll fiero"],
         "pt-BR": ["Gnoll Bruto"]
-      },
-      "from": {
-        "zh-Hans": "shattered:actors.mobs.brute.name",
-        "zh-Hant": "shattered:actors.mobs.brute.name",
-        "ja": "shattered:actors.mobs.brute.name",
-        "ko": "shattered:actors.mobs.brute.name",
-        "ru": "shattered:actors.mobs.brute.name",
-        "de": "shattered:actors.mobs.brute.name",
-        "fr": "shattered:actors.mobs.brute.name",
-        "es": "shattered:actors.mobs.brute.name",
-        "pt-BR": "shattered:actors.mobs.brute.name"
       }
     },
     {
@@ -4781,17 +3103,6 @@
         "fr": ["éclaireur gnoll"],
         "es": ["gnoll explorador"],
         "pt-BR": ["Gnoll explorador"]
-      },
-      "from": {
-        "zh-Hans": "shattered:actors.mobs.gnoll.name",
-        "zh-Hant": "shattered:actors.mobs.gnoll.name",
-        "ja": "shattered:actors.mobs.gnoll.name",
-        "ko": "shattered:actors.mobs.gnoll.name",
-        "ru": "shattered:actors.mobs.gnoll.name",
-        "de": "shattered:actors.mobs.gnoll.name",
-        "fr": "shattered:actors.mobs.gnoll.name",
-        "es": "shattered:actors.mobs.gnoll.name",
-        "pt-BR": "shattered:actors.mobs.gnoll.name"
       }
     },
     {
@@ -4807,17 +3118,6 @@
         "fr": ["chaman gnoll"],
         "es": ["gnoll chamán"],
         "pt-BR": ["gnoll xamã"]
-      },
-      "from": {
-        "zh-Hans": "shattered:actors.mobs.shaman.name",
-        "zh-Hant": "shattered:actors.mobs.shaman.name",
-        "ja": "shattered:actors.mobs.shaman.name",
-        "ko": "shattered:actors.mobs.shaman.name",
-        "ru": "shattered:actors.mobs.shaman.name",
-        "de": "shattered:actors.mobs.shaman.name",
-        "fr": "shattered:actors.mobs.shaman.name",
-        "es": "shattered:actors.mobs.shaman.name",
-        "pt-BR": "shattered:actors.mobs.shaman.name"
       }
     },
     {
@@ -4833,17 +3133,6 @@
         "fr": ["larve de dieu"],
         "es": ["larva de dios"],
         "pt-BR": ["larva divina"]
-      },
-      "from": {
-        "zh-Hans": "shattered:actors.mobs.yogdzewa$larva.name",
-        "zh-Hant": "shattered:actors.mobs.yogdzewa$larva.name",
-        "ja": "shattered:actors.mobs.yogdzewa$larva.name",
-        "ko": "shattered:actors.mobs.yogdzewa$larva.name",
-        "ru": "shattered:actors.mobs.yogdzewa$larva.name",
-        "de": "shattered:actors.mobs.yogdzewa$larva.name",
-        "fr": "shattered:actors.mobs.yogdzewa$larva.name",
-        "es": "shattered:actors.mobs.yogdzewa$larva.name",
-        "pt-BR": "shattered:actors.mobs.yogdzewa$larva.name"
       }
     },
     {
@@ -4860,12 +3149,6 @@
         "pt-BR": ["golem"]
       },
       "from": {
-        "zh-Hans": "shattered:actors.mobs.golem.name",
-        "zh-Hant": "shattered:actors.mobs.golem.name",
-        "ja": "shattered:actors.mobs.golem.name",
-        "ko": "shattered:actors.mobs.golem.name",
-        "ru": "shattered:actors.mobs.golem.name",
-        "de": "shattered:actors.mobs.golem.name",
         "es": "自译",
         "pt-BR": "自译"
       }
@@ -4884,17 +3167,6 @@
         "es": ["Gú"],
         "pt-BR": ["Goo"]
       },
-      "from": {
-        "zh-Hans": "shattered:actors.mobs.goo.name",
-        "zh-Hant": "shattered:actors.mobs.goo.name",
-        "ja": "shattered:actors.mobs.goo.name",
-        "ko": "shattered:actors.mobs.goo.name",
-        "ru": "shattered:actors.mobs.goo.name",
-        "de": "shattered:actors.mobs.goo.name",
-        "fr": "shattered:actors.mobs.goo.name",
-        "es": "shattered:actors.mobs.goo.name",
-        "pt-BR": "shattered:actors.mobs.goo.name"
-      },
       "replaces": {
         "zh-Hans": ["黏咕"]
       }
@@ -4912,17 +3184,6 @@
         "fr": ["Roi des nains"],
         "es": ["Rey de los Enanos"],
         "pt-BR": ["Rei dos Anões"]
-      },
-      "from": {
-        "zh-Hans": "espd:actors.mobs.king.name",
-        "zh-Hant": "remixed:King_Name",
-        "ja": "remixed:King_Name",
-        "ko": "remixed:King_Name（改过）",
-        "ru": "remixed:King_Name（改过）",
-        "de": "remixed:King_Name（改过）",
-        "fr": "remixed:King_Name（改过）",
-        "es": "remixed:King_Name",
-        "pt-BR": "remixed:King_Name"
       },
       "except": [
         {
@@ -4952,15 +3213,7 @@
         "pt-BR": ["rato marsupial"]
       },
       "from": {
-        "zh-Hans": "shattered:actors.mobs.rat.name",
-        "zh-Hant": "shattered:actors.mobs.rat.name",
-        "ja": "自译",
-        "ko": "shattered:actors.mobs.rat.name",
-        "ru": "shattered:actors.mobs.rat.name",
-        "de": "shattered:actors.mobs.rat.name",
-        "fr": "shattered:actors.mobs.rat.name",
-        "es": "shattered:actors.mobs.rat.name",
-        "pt-BR": "shattered:actors.mobs.rat.name"
+        "ja": "自译"
       }
     },
     {
@@ -4990,17 +3243,6 @@
         "fr": ["mimique"],
         "es": ["mímico"],
         "pt-BR": ["mímico"]
-      },
-      "from": {
-        "zh-Hans": "shattered:actors.mobs.mimic.name",
-        "zh-Hant": "shattered:actors.mobs.mimic.name",
-        "ja": "shattered:actors.mobs.mimic.name",
-        "ko": "shattered:actors.mobs.mimic.name",
-        "ru": "shattered:actors.mobs.mimic.name",
-        "de": "shattered:actors.mobs.mimic.name",
-        "fr": "shattered:actors.mobs.mimic.name",
-        "es": "shattered:actors.mobs.mimic.name",
-        "pt-BR": "shattered:actors.mobs.mimic.name"
       }
     },
     {
@@ -5015,16 +3257,6 @@
         "de": ["Monster"],
         "fr": ["ennemi"],
         "es": ["enemigo"]
-      },
-      "from": {
-        "zh-Hans": "remixed:Char_Name",
-        "zh-Hant": "remixed:Char_Name",
-        "ja": "remixed:Char_Name",
-        "ko": "remixed:Char_Name",
-        "ru": "remixed:Char_Name",
-        "de": "remixed:Char_Name",
-        "fr": "remixed:Char_Name",
-        "es": "remixed:Char_Name"
       },
       "sentences": false
     },
@@ -5041,17 +3273,6 @@
         "fr": ["poing pourrissant"],
         "es": ["puño podrido"],
         "pt-BR": ["punho pútrido"]
-      },
-      "from": {
-        "zh-Hans": "shattered:actors.mobs.yogfist$rottingfist.name",
-        "zh-Hant": "shattered:actors.mobs.yogfist$rottingfist.name",
-        "ja": "shattered:actors.mobs.yogfist$rottingfist.name",
-        "ko": "shattered:actors.mobs.yogfist$rottingfist.name",
-        "ru": "shattered:actors.mobs.yogfist$rottingfist.name",
-        "de": "shattered:actors.mobs.yogfist$rottingfist.name",
-        "fr": "shattered:actors.mobs.yogfist$rottingfist.name",
-        "es": "shattered:actors.mobs.yogfist$rottingfist.name",
-        "pt-BR": "shattered:actors.mobs.yogfist$rottingfist.name"
       }
     },
     {
@@ -5067,17 +3288,6 @@
         "fr": ["scorpion"],
         "es": ["escorpión"],
         "pt-BR": ["escorpião"]
-      },
-      "from": {
-        "zh-Hans": "shattered:actors.mobs.scorpio.name",
-        "zh-Hant": "shattered:actors.mobs.scorpio.name",
-        "ja": "shattered:actors.mobs.scorpio.name",
-        "ko": "shattered:actors.mobs.scorpio.name",
-        "ru": "shattered:actors.mobs.scorpio.name",
-        "de": "shattered:actors.mobs.scorpio.name",
-        "fr": "shattered:actors.mobs.scorpio.name",
-        "es": "shattered:actors.mobs.scorpio.name",
-        "pt-BR": "shattered:actors.mobs.scorpio.name"
       }
     },
     {
@@ -5093,17 +3303,6 @@
         "fr": ["moine supérieur"],
         "es": ["monje mayor"],
         "pt-BR": ["monge sênior"]
-      },
-      "from": {
-        "zh-Hans": "shattered:actors.mobs.senior.name",
-        "zh-Hant": "shattered:actors.mobs.senior.name",
-        "ja": "shattered:actors.mobs.senior.name",
-        "ko": "shattered:actors.mobs.senior.name",
-        "ru": "shattered:actors.mobs.senior.name",
-        "de": "shattered:actors.mobs.senior.name",
-        "fr": "shattered:actors.mobs.senior.name",
-        "es": "shattered:actors.mobs.senior.name",
-        "pt-BR": "shattered:actors.mobs.senior.name"
       }
     },
     {
@@ -5119,17 +3318,6 @@
         "fr": ["crabe d'égout"],
         "es": ["cangrejo de alcantarilla"],
         "pt-BR": ["caranguejo de esgoto"]
-      },
-      "from": {
-        "zh-Hans": "shattered:actors.mobs.crab.name",
-        "zh-Hant": "shattered:actors.mobs.crab.name",
-        "ja": "shattered:actors.mobs.crab.name",
-        "ko": "shattered:actors.mobs.crab.name",
-        "ru": "shattered:actors.mobs.crab.name",
-        "de": "shattered:actors.mobs.crab.name",
-        "fr": "shattered:actors.mobs.crab.name",
-        "es": "shattered:actors.mobs.crab.name",
-        "pt-BR": "shattered:actors.mobs.crab.name"
       }
     },
     {
@@ -5145,17 +3333,6 @@
         "fr": ["brute en armure"],
         "es": ["bruto blindado"],
         "pt-BR": ["brutamonte blindado"]
-      },
-      "from": {
-        "zh-Hans": "espd:actors.mobs.shielded.name",
-        "zh-Hant": "remixed:Shielded_Name",
-        "ja": "remixed:Shielded_Name",
-        "ko": "remixed:Shielded_Name",
-        "ru": "remixed:Shielded_Name",
-        "de": "remixed:Shielded_Name",
-        "fr": "remixed:Shielded_Name",
-        "es": "remixed:Shielded_Name",
-        "pt-BR": "remixed:Shielded_Name"
       }
     },
     {
@@ -5171,17 +3348,6 @@
         "fr": ["squelette"],
         "es": ["esqueleto"],
         "pt-BR": ["esqueleto"]
-      },
-      "from": {
-        "zh-Hans": "shattered:actors.mobs.skeleton.name",
-        "zh-Hant": "shattered:actors.mobs.skeleton.name",
-        "ja": "shattered:actors.mobs.skeleton.name",
-        "ko": "shattered:actors.mobs.skeleton.name",
-        "ru": "shattered:actors.mobs.skeleton.name",
-        "de": "shattered:actors.mobs.skeleton.name",
-        "fr": "shattered:actors.mobs.skeleton.name",
-        "es": "shattered:actors.mobs.skeleton.name",
-        "pt-BR": "shattered:actors.mobs.skeleton.name"
       }
     },
     {
@@ -5211,17 +3377,6 @@
         "fr": ["succube"],
         "es": ["súcubo"],
         "pt-BR": ["súcubo"]
-      },
-      "from": {
-        "zh-Hans": "shattered:actors.mobs.succubus.name",
-        "zh-Hant": "shattered:actors.mobs.succubus.name",
-        "ja": "shattered:actors.mobs.succubus.name",
-        "ko": "shattered:actors.mobs.succubus.name",
-        "ru": "shattered:actors.mobs.succubus.name",
-        "de": "shattered:actors.mobs.succubus.name",
-        "fr": "shattered:actors.mobs.succubus.name",
-        "es": "shattered:actors.mobs.succubus.name",
-        "pt-BR": "shattered:actors.mobs.succubus.name"
       }
     },
     {
@@ -5237,17 +3392,6 @@
         "fr": ["essaim de mouches"],
         "es": ["enjambre de moscas"],
         "pt-BR": ["enxame de moscas"]
-      },
-      "from": {
-        "zh-Hans": "shattered:actors.mobs.swarm.name",
-        "zh-Hant": "shattered:actors.mobs.swarm.name",
-        "ja": "shattered:actors.mobs.swarm.name",
-        "ko": "shattered:actors.mobs.swarm.name",
-        "ru": "shattered:actors.mobs.swarm.name",
-        "de": "shattered:actors.mobs.swarm.name",
-        "fr": "shattered:actors.mobs.swarm.name",
-        "es": "shattered:actors.mobs.swarm.name",
-        "pt-BR": "shattered:actors.mobs.swarm.name"
       }
     },
     {
@@ -5263,17 +3407,6 @@
         "fr": ["Tengu"],
         "es": ["Tengu"],
         "pt-BR": ["Tengu"]
-      },
-      "from": {
-        "zh-Hans": "shattered:actors.mobs.tengu.name",
-        "zh-Hant": "shattered:actors.mobs.tengu.name",
-        "ja": "shattered:actors.mobs.tengu.name",
-        "ko": "shattered:actors.mobs.tengu.name",
-        "ru": "shattered:actors.mobs.tengu.name",
-        "de": "shattered:actors.mobs.tengu.name",
-        "fr": "shattered:actors.mobs.tengu.name",
-        "es": "shattered:actors.mobs.tengu.name",
-        "pt-BR": "shattered:actors.mobs.tengu.name"
       }
     },
     {
@@ -5289,17 +3422,6 @@
         "fr": ["mort-vivant nain"],
         "es": ["enano no-muerto"],
         "pt-BR": ["anão morto-vivo"]
-      },
-      "from": {
-        "zh-Hans": "remixed:Undead_Name",
-        "zh-Hant": "remixed:Undead_Name",
-        "ja": "remixed:Undead_Name",
-        "ko": "remixed:Undead_Name",
-        "ru": "remixed:Undead_Name",
-        "de": "remixed:Undead_Name",
-        "fr": "remixed:Undead_Name",
-        "es": "remixed:Undead_Name",
-        "pt-BR": "remixed:Undead_Name"
       }
     },
     {
@@ -5329,17 +3451,6 @@
         "fr": ["chauve-souris vampire"],
         "es": ["murciélago vampiro"],
         "pt-BR": ["Morcego Vampiro"]
-      },
-      "from": {
-        "zh-Hans": "shattered:actors.mobs.bat.name",
-        "zh-Hant": "shattered:actors.mobs.bat.name",
-        "ja": "shattered:actors.mobs.bat.name",
-        "ko": "shattered:actors.mobs.bat.name",
-        "ru": "shattered:actors.mobs.bat.name",
-        "de": "shattered:actors.mobs.bat.name",
-        "fr": "shattered:actors.mobs.bat.name",
-        "es": "shattered:actors.mobs.bat.name",
-        "pt-BR": "shattered:actors.mobs.bat.name"
       }
     },
     {
@@ -5355,17 +3466,6 @@
         "fr": ["spectre"],
         "es": ["espectro"],
         "pt-BR": ["espectro"]
-      },
-      "from": {
-        "zh-Hans": "shattered:actors.mobs.wraith.name",
-        "zh-Hant": "shattered:actors.mobs.wraith.name",
-        "ja": "shattered:actors.mobs.wraith.name",
-        "ko": "shattered:actors.mobs.wraith.name",
-        "ru": "shattered:actors.mobs.wraith.name",
-        "de": "shattered:actors.mobs.wraith.name",
-        "fr": "shattered:actors.mobs.wraith.name",
-        "es": "shattered:actors.mobs.wraith.name",
-        "pt-BR": "shattered:actors.mobs.wraith.name"
       }
     },
     {
@@ -5381,17 +3481,6 @@
         "fr": ["Yog-Dzewa"],
         "es": ["Yog-Dzewa"],
         "pt-BR": ["Yog-Dzewa"]
-      },
-      "from": {
-        "zh-Hans": "espd:actors.mobs.yog.name",
-        "zh-Hant": "remixed:Yog_Name（改过）",
-        "ja": "remixed:Yog_Name",
-        "ko": "remixed:Yog_Name（改过）",
-        "ru": "remixed:Yog_Name",
-        "de": "remixed:Yog_Name",
-        "fr": "remixed:Yog_Name",
-        "es": "remixed:Yog_Name",
-        "pt-BR": "remixed:Yog_Name"
       }
     },
     {
@@ -5407,17 +3496,6 @@
         "fr": ["diablotin ambitieux"],
         "es": ["diablillo ambicioso"],
         "pt-BR": ["imp ambicioso"]
-      },
-      "from": {
-        "zh-Hans": "shattered:actors.mobs.npcs.imp.name",
-        "zh-Hant": "shattered:actors.mobs.npcs.imp.name",
-        "ja": "shattered:actors.mobs.npcs.imp.name",
-        "ko": "shattered:actors.mobs.npcs.imp.name",
-        "ru": "shattered:actors.mobs.npcs.imp.name",
-        "de": "shattered:actors.mobs.npcs.imp.name",
-        "fr": "shattered:actors.mobs.npcs.imp.name",
-        "es": "shattered:actors.mobs.npcs.imp.name",
-        "pt-BR": "shattered:actors.mobs.npcs.imp.name"
       }
     },
     {
@@ -5435,15 +3513,7 @@
         "pt-BR": ["Abelha Dourada"]
       },
       "from": {
-        "zh-Hans": "shattered:actors.mobs.bee.name",
-        "zh-Hant": "自译",
-        "ja": "shattered:actors.mobs.bee.name",
-        "ko": "shattered:actors.mobs.bee.name",
-        "ru": "shattered:actors.mobs.bee.name",
-        "de": "shattered:actors.mobs.bee.name",
-        "fr": "shattered:actors.mobs.bee.name",
-        "es": "shattered:actors.mobs.bee.name",
-        "pt-BR": "shattered:actors.mobs.bee.name"
+        "zh-Hant": "自译"
       }
     },
     {
@@ -5459,17 +3529,6 @@
         "fr": ["image miroir"],
         "es": ["reflejo"],
         "pt-BR": ["cópia espelhada"]
-      },
-      "from": {
-        "zh-Hans": "shattered:actors.mobs.npcs.mirrorimage.name",
-        "zh-Hant": "shattered:actors.mobs.npcs.mirrorimage.name",
-        "ja": "shattered:actors.mobs.npcs.mirrorimage.name",
-        "ko": "shattered:actors.mobs.npcs.mirrorimage.name",
-        "ru": "shattered:actors.mobs.npcs.mirrorimage.name",
-        "de": "shattered:actors.mobs.npcs.mirrorimage.name",
-        "fr": "shattered:actors.mobs.npcs.mirrorimage.name",
-        "es": "shattered:actors.mobs.npcs.mirrorimage.name",
-        "pt-BR": "shattered:actors.mobs.npcs.mirrorimage.name"
       }
     },
     {
@@ -5485,17 +3544,6 @@
         "fr": ["vieux faiseur de baguettes"],
         "es": ["viejo artesano de varitas"],
         "pt-BR": ["Velho Fabricante de Varinhas"]
-      },
-      "from": {
-        "zh-Hans": "shattered:actors.mobs.npcs.wandmaker.name",
-        "zh-Hant": "shattered:actors.mobs.npcs.wandmaker.name",
-        "ja": "shattered:actors.mobs.npcs.wandmaker.name",
-        "ko": "shattered:actors.mobs.npcs.wandmaker.name",
-        "ru": "shattered:actors.mobs.npcs.wandmaker.name",
-        "de": "shattered:actors.mobs.npcs.wandmaker.name",
-        "fr": "shattered:actors.mobs.npcs.wandmaker.name",
-        "es": "shattered:actors.mobs.npcs.wandmaker.name",
-        "pt-BR": "shattered:actors.mobs.npcs.wandmaker.name"
       }
     },
     {
@@ -5511,17 +3559,6 @@
         "fr": ["roi des rats"],
         "es": ["rey rata"],
         "pt-BR": ["rei rato"]
-      },
-      "from": {
-        "zh-Hans": "shattered:actors.mobs.npcs.ratking.name",
-        "zh-Hant": "shattered:actors.mobs.npcs.ratking.name",
-        "ja": "shattered:actors.mobs.npcs.ratking.name",
-        "ko": "shattered:actors.mobs.npcs.ratking.name",
-        "ru": "shattered:actors.mobs.npcs.ratking.name",
-        "de": "shattered:actors.mobs.npcs.ratking.name",
-        "fr": "shattered:actors.mobs.npcs.ratking.name",
-        "es": "shattered:actors.mobs.npcs.ratking.name",
-        "pt-BR": "shattered:actors.mobs.npcs.ratking.name"
       }
     },
     {
@@ -5537,17 +3574,6 @@
         "fr": ["fantôme triste"],
         "es": ["fantasma triste"],
         "pt-BR": ["fantasma triste"]
-      },
-      "from": {
-        "zh-Hans": "shattered:actors.mobs.npcs.ghost.name",
-        "zh-Hant": "shattered:actors.mobs.npcs.ghost.name",
-        "ja": "shattered:actors.mobs.npcs.ghost.name",
-        "ko": "shattered:actors.mobs.npcs.ghost.name",
-        "ru": "shattered:actors.mobs.npcs.ghost.name",
-        "de": "shattered:actors.mobs.npcs.ghost.name",
-        "fr": "shattered:actors.mobs.npcs.ghost.name",
-        "es": "shattered:actors.mobs.npcs.ghost.name",
-        "pt-BR": "shattered:actors.mobs.npcs.ghost.name"
       }
     },
     {
@@ -5563,17 +3589,6 @@
         "fr": ["marchand"],
         "es": ["tendero"],
         "pt-BR": ["vendedor"]
-      },
-      "from": {
-        "zh-Hans": "shattered:actors.mobs.npcs.shopkeeper.name",
-        "zh-Hant": "shattered:actors.mobs.npcs.shopkeeper.name",
-        "ja": "shattered:actors.mobs.npcs.shopkeeper.name",
-        "ko": "shattered:actors.mobs.npcs.shopkeeper.name",
-        "ru": "shattered:actors.mobs.npcs.shopkeeper.name",
-        "de": "shattered:actors.mobs.npcs.shopkeeper.name",
-        "fr": "shattered:actors.mobs.npcs.shopkeeper.name",
-        "es": "shattered:actors.mobs.npcs.shopkeeper.name",
-        "pt-BR": "shattered:actors.mobs.npcs.shopkeeper.name"
       }
     },
     {
@@ -5589,17 +3604,6 @@
         "fr": ["forgeron troll"],
         "es": ["herrero troll"],
         "pt-BR": ["Troll Ferreiro"]
-      },
-      "from": {
-        "zh-Hans": "shattered:actors.mobs.npcs.blacksmith.name",
-        "zh-Hant": "shattered:actors.mobs.npcs.blacksmith.name",
-        "ja": "shattered:actors.mobs.npcs.blacksmith.name",
-        "ko": "shattered:actors.mobs.npcs.blacksmith.name",
-        "ru": "shattered:actors.mobs.npcs.blacksmith.name",
-        "de": "shattered:actors.mobs.npcs.blacksmith.name",
-        "fr": "shattered:actors.mobs.npcs.blacksmith.name",
-        "es": "shattered:actors.mobs.npcs.blacksmith.name",
-        "pt-BR": "shattered:actors.mobs.npcs.blacksmith.name"
       }
     },
     {
@@ -5615,17 +3619,6 @@
         "fr": ["folie furieuse"],
         "es": ["locura"],
         "pt-BR": ["cólera"]
-      },
-      "from": {
-        "zh-Hans": "shattered:actors.buffs.amok.name",
-        "zh-Hant": "shattered:actors.buffs.amok.name",
-        "ja": "shattered:actors.buffs.amok.name",
-        "ko": "shattered:actors.buffs.amok.name",
-        "ru": "shattered:actors.buffs.amok.name",
-        "de": "shattered:actors.buffs.amok.name",
-        "fr": "shattered:actors.buffs.amok.name",
-        "es": "shattered:actors.buffs.amok.name",
-        "pt-BR": "shattered:actors.buffs.amok.name"
       },
       "sentences": false
     },
@@ -5643,17 +3636,6 @@
         "es": ["piel de roble"],
         "pt-BR": ["pele arbórea"]
       },
-      "from": {
-        "zh-Hans": "shattered:actors.buffs.barkskin.name",
-        "zh-Hant": "shattered:actors.buffs.barkskin.name",
-        "ja": "shattered:actors.buffs.barkskin.name",
-        "ko": "shattered:actors.buffs.barkskin.name",
-        "ru": "shattered:actors.buffs.barkskin.name",
-        "de": "shattered:actors.buffs.barkskin.name",
-        "fr": "shattered:actors.buffs.barkskin.name",
-        "es": "shattered:actors.buffs.barkskin.name",
-        "pt-BR": "shattered:actors.buffs.barkskin.name"
-      },
       "sentences": false
     },
     {
@@ -5669,17 +3651,6 @@
         "fr": ["saignement"],
         "es": ["sangrando"],
         "pt-BR": ["sangrando"]
-      },
-      "from": {
-        "zh-Hans": "shattered:actors.buffs.bleeding.name",
-        "zh-Hant": "shattered:actors.buffs.bleeding.name",
-        "ja": "shattered:actors.buffs.bleeding.name",
-        "ko": "shattered:actors.buffs.bleeding.name",
-        "ru": "shattered:actors.buffs.bleeding.name",
-        "de": "shattered:actors.buffs.bleeding.name",
-        "fr": "shattered:actors.buffs.bleeding.name",
-        "es": "shattered:actors.buffs.bleeding.name",
-        "pt-BR": "shattered:actors.buffs.bleeding.name"
       },
       "sentences": false
     },
@@ -5698,14 +3669,6 @@
         "pt-BR": ["cego"]
       },
       "from": {
-        "zh-Hans": "shattered:actors.buffs.blindness.name",
-        "zh-Hant": "shattered:actors.buffs.blindness.name",
-        "ja": "shattered:actors.buffs.blindness.name",
-        "ko": "shattered:actors.buffs.blindness.name",
-        "ru": "shattered:actors.buffs.blindness.name",
-        "de": "shattered:actors.buffs.blindness.name",
-        "fr": "shattered:actors.buffs.blindness.name",
-        "es": "shattered:actors.buffs.blindness.name",
         "pt-BR": "自译"
       },
       "sentences": false
@@ -5739,17 +3702,6 @@
         "es": ["ardiendo"],
         "pt-BR": ["queimando"]
       },
-      "from": {
-        "zh-Hans": "shattered:actors.buffs.burning.name",
-        "zh-Hant": "shattered:actors.buffs.burning.name",
-        "ja": "shattered:actors.buffs.burning.name",
-        "ko": "shattered:actors.buffs.burning.name",
-        "ru": "shattered:actors.buffs.burning.name",
-        "de": "shattered:actors.buffs.burning.name",
-        "fr": "shattered:actors.buffs.burning.name",
-        "es": "shattered:actors.buffs.burning.name",
-        "pt-BR": "shattered:actors.buffs.burning.name"
-      },
       "sentences": false
     },
     {
@@ -5765,17 +3717,6 @@
         "fr": ["vase caustique"],
         "es": ["cieno cáustico"],
         "pt-BR": ["muco cáustico"]
-      },
-      "from": {
-        "zh-Hans": "shattered:actors.buffs.ooze.name",
-        "zh-Hant": "shattered:actors.buffs.ooze.name",
-        "ja": "shattered:actors.buffs.ooze.name",
-        "ko": "shattered:actors.buffs.ooze.name",
-        "ru": "shattered:actors.buffs.ooze.name",
-        "de": "shattered:actors.buffs.ooze.name",
-        "fr": "shattered:actors.buffs.ooze.name",
-        "es": "shattered:actors.buffs.ooze.name",
-        "pt-BR": "shattered:actors.buffs.ooze.name"
       },
       "sentences": false
     },
@@ -5793,17 +3734,6 @@
         "es": ["encantado"],
         "pt-BR": ["encantado"]
       },
-      "from": {
-        "zh-Hans": "shattered:actors.buffs.charm.name",
-        "zh-Hant": "shattered:actors.buffs.charm.name",
-        "ja": "shattered:actors.buffs.charm.name",
-        "ko": "shattered:actors.buffs.charm.name",
-        "ru": "shattered:actors.buffs.charm.name",
-        "de": "shattered:actors.buffs.charm.name",
-        "fr": "shattered:actors.buffs.charm.name",
-        "es": "shattered:actors.buffs.charm.name",
-        "pt-BR": "shattered:actors.buffs.charm.name"
-      },
       "sentences": false
     },
     {
@@ -5816,14 +3746,6 @@
         "ko": ["연속 타격"],
         "ru": ["комбо"],
         "de": ["Kombi"]
-      },
-      "from": {
-        "zh-Hans": "shattered:actors.buffs.combo.name",
-        "zh-Hant": "shattered:actors.buffs.combo.name",
-        "ja": "shattered:actors.buffs.combo.name",
-        "ko": "shattered:actors.buffs.combo.name",
-        "ru": "shattered:actors.buffs.combo.name",
-        "de": "shattered:actors.buffs.combo.name"
       },
       "sentences": false
     },
@@ -5841,17 +3763,6 @@
         "es": ["lisiado"],
         "pt-BR": ["aleijado"]
       },
-      "from": {
-        "zh-Hans": "shattered:actors.buffs.cripple.name",
-        "zh-Hant": "shattered:actors.buffs.cripple.name",
-        "ja": "shattered:actors.buffs.cripple.name",
-        "ko": "shattered:actors.buffs.cripple.name",
-        "ru": "shattered:actors.buffs.cripple.name",
-        "de": "shattered:actors.buffs.cripple.name",
-        "fr": "shattered:actors.buffs.cripple.name",
-        "es": "shattered:actors.buffs.cripple.name",
-        "pt-BR": "shattered:actors.buffs.cripple.name"
-      },
       "sentences": false
     },
     {
@@ -5867,17 +3778,6 @@
         "fr": ["gelé"],
         "es": ["congelado"],
         "pt-BR": ["congelado"]
-      },
-      "from": {
-        "zh-Hans": "shattered:actors.buffs.frost.name",
-        "zh-Hant": "shattered:actors.buffs.frost.name",
-        "ja": "shattered:actors.buffs.frost.name",
-        "ko": "shattered:actors.buffs.frost.name",
-        "ru": "shattered:actors.buffs.frost.name",
-        "de": "shattered:actors.buffs.frost.name",
-        "fr": "shattered:actors.buffs.frost.name",
-        "es": "shattered:actors.buffs.frost.name",
-        "pt-BR": "shattered:actors.buffs.frost.name"
       },
       "sentences": false
     },
@@ -5895,17 +3795,6 @@
         "es": ["Furia"],
         "pt-BR": ["Furioso"]
       },
-      "from": {
-        "zh-Hans": "espd:actors.buffs.fury.name（改过）",
-        "zh-Hant": "remixed:FuryBuff_Name（改过）",
-        "ja": "shattered:actors.buffs.fury.name",
-        "ko": "shattered:actors.buffs.fury.name",
-        "ru": "remixed:FuryBuff_Name（改过）",
-        "de": "shattered:actors.mobs.goo.enraged",
-        "fr": "remixed:FuryBuff_Name（改过）",
-        "es": "remixed:FuryBuff_Name（改过）",
-        "pt-BR": "remixed:FuryBuff_Name（改过）"
-      },
       "sentences": false
     },
     {
@@ -5921,17 +3810,6 @@
         "fr": ["faim"],
         "es": ["hambriento"],
         "pt-BR": ["faminto"]
-      },
-      "from": {
-        "zh-Hans": "shattered:actors.buffs.hunger.hungry",
-        "zh-Hant": "shattered:actors.buffs.hunger.hungry",
-        "ja": "shattered:actors.buffs.hunger.hungry",
-        "ko": "shattered:actors.buffs.hunger.hungry",
-        "ru": "shattered:actors.buffs.hunger.hungry",
-        "de": "shattered:actors.buffs.hunger.hungry",
-        "fr": "shattered:actors.buffs.hunger.hungry",
-        "es": "shattered:actors.buffs.hunger.hungry",
-        "pt-BR": "shattered:actors.buffs.hunger.hungry"
       },
       "sentences": false
     },
@@ -5949,17 +3827,6 @@
         "es": ["iluminado"],
         "pt-BR": ["iluminado"]
       },
-      "from": {
-        "zh-Hans": "shattered:actors.buffs.light.name",
-        "zh-Hant": "shattered:actors.buffs.light.name",
-        "ja": "shattered:actors.buffs.light.name",
-        "ko": "shattered:actors.buffs.light.name",
-        "ru": "shattered:actors.buffs.light.name",
-        "de": "shattered:actors.buffs.light.name",
-        "fr": "shattered:actors.buffs.light.name",
-        "es": "shattered:actors.buffs.light.name",
-        "pt-BR": "shattered:actors.buffs.light.name"
-      },
       "sentences": false
     },
     {
@@ -5971,7 +3838,6 @@
         "ru": ["Иммунитет к газам"]
       },
       "from": {
-        "zh-Hans": "espd:actors.buffs.gasesimmunity.name",
         "ko": "自译",
         "ru": "自译"
       },
@@ -5989,15 +3855,6 @@
         "de": ["unsichtbar"],
         "pt-BR": ["invisível"]
       },
-      "from": {
-        "zh-Hans": "shattered:actors.buffs.invisibility.name",
-        "zh-Hant": "shattered:actors.buffs.invisibility.name",
-        "ja": "shattered:actors.buffs.invisibility.name",
-        "ko": "shattered:actors.buffs.invisibility.name",
-        "ru": "shattered:actors.buffs.invisibility.name",
-        "de": "shattered:actors.buffs.invisibility.name",
-        "pt-BR": "shattered:actors.buffs.invisibility.name"
-      },
       "sentences": false
     },
     {
@@ -6014,17 +3871,6 @@
         "es": ["levitando"],
         "pt-BR": ["levitando"]
       },
-      "from": {
-        "zh-Hans": "shattered:actors.buffs.levitation.name",
-        "zh-Hant": "shattered:actors.buffs.levitation.name",
-        "ja": "shattered:actors.buffs.levitation.name",
-        "ko": "shattered:actors.buffs.levitation.name",
-        "ru": "shattered:actors.buffs.levitation.name",
-        "de": "shattered:actors.buffs.levitation.name",
-        "fr": "shattered:actors.buffs.levitation.name",
-        "es": "shattered:actors.buffs.levitation.name",
-        "pt-BR": "shattered:actors.buffs.levitation.name"
-      },
       "sentences": false
     },
     {
@@ -6040,17 +3886,6 @@
         "fr": ["vision spirituelle"],
         "es": ["visión mental"],
         "pt-BR": ["visão mental"]
-      },
-      "from": {
-        "zh-Hans": "shattered:actors.buffs.mindvision.name",
-        "zh-Hant": "shattered:actors.buffs.mindvision.name",
-        "ja": "shattered:actors.buffs.mindvision.name",
-        "ko": "shattered:actors.buffs.mindvision.name",
-        "ru": "shattered:actors.buffs.mindvision.name",
-        "de": "shattered:actors.buffs.mindvision.name",
-        "fr": "shattered:actors.buffs.mindvision.name",
-        "es": "shattered:actors.buffs.mindvision.name",
-        "pt-BR": "shattered:actors.buffs.mindvision.name"
       }
     },
     {
@@ -6066,17 +3901,6 @@
         "fr": ["paralysé"],
         "es": ["paralizado"],
         "pt-BR": ["paralisado"]
-      },
-      "from": {
-        "zh-Hans": "shattered:actors.buffs.paralysis.name",
-        "zh-Hant": "shattered:actors.buffs.paralysis.name（改过）",
-        "ja": "shattered:actors.buffs.paralysis.name",
-        "ko": "shattered:actors.buffs.paralysis.name",
-        "ru": "shattered:actors.buffs.paralysis.name",
-        "de": "shattered:actors.buffs.paralysis.name",
-        "fr": "shattered:actors.buffs.paralysis.name",
-        "es": "shattered:actors.buffs.paralysis.name",
-        "pt-BR": "shattered:actors.buffs.paralysis.name"
       },
       "sentences": false
     },
@@ -6094,17 +3918,6 @@
         "es": ["envenenado"],
         "pt-BR": ["envenenado"]
       },
-      "from": {
-        "zh-Hans": "shattered:actors.buffs.poison.name",
-        "zh-Hant": "shattered:actors.buffs.poison.name",
-        "ja": "shattered:actors.buffs.poison.name",
-        "ko": "shattered:actors.buffs.poison.name",
-        "ru": "shattered:actors.buffs.poison.name",
-        "de": "shattered:actors.buffs.poison.name",
-        "fr": "shattered:actors.buffs.poison.name",
-        "es": "shattered:actors.buffs.poison.name",
-        "pt-BR": "shattered:actors.buffs.poison.name"
-      },
       "sentences": false
     },
     {
@@ -6120,17 +3933,6 @@
         "fr": ["enraciné"],
         "es": ["enraizado"],
         "pt-BR": ["enraizado"]
-      },
-      "from": {
-        "zh-Hans": "shattered:actors.buffs.roots.name",
-        "zh-Hant": "shattered:actors.buffs.roots.name",
-        "ja": "shattered:actors.buffs.roots.name",
-        "ko": "shattered:actors.buffs.roots.name",
-        "ru": "shattered:actors.buffs.roots.name",
-        "de": "shattered:actors.buffs.roots.name",
-        "fr": "shattered:actors.buffs.roots.name",
-        "es": "shattered:actors.buffs.roots.name",
-        "pt-BR": "shattered:actors.buffs.roots.name"
       },
       "sentences": false
     },
@@ -6148,17 +3950,6 @@
         "es": ["fundido con las sombras"],
         "pt-BR": ["fundido às sombras"]
       },
-      "from": {
-        "zh-Hans": "shattered:actors.buffs.shadows.name",
-        "zh-Hant": "shattered:actors.buffs.shadows.name",
-        "ja": "shattered:actors.buffs.shadows.name",
-        "ko": "shattered:actors.buffs.shadows.name",
-        "ru": "shattered:actors.buffs.shadows.name",
-        "de": "shattered:actors.buffs.shadows.name",
-        "fr": "shattered:actors.buffs.shadows.name",
-        "es": "shattered:actors.buffs.shadows.name",
-        "pt-BR": "shattered:actors.buffs.shadows.name"
-      },
       "sentences": false
     },
     {
@@ -6174,17 +3965,6 @@
         "fr": ["ralenti"],
         "es": ["ralentizado"],
         "pt-BR": ["lentidão"]
-      },
-      "from": {
-        "zh-Hans": "shattered:actors.buffs.slow.name",
-        "zh-Hant": "shattered:actors.buffs.slow.name",
-        "ja": "shattered:actors.buffs.slow.name",
-        "ko": "shattered:actors.buffs.slow.name",
-        "ru": "shattered:actors.buffs.slow.name",
-        "de": "shattered:actors.buffs.slow.name",
-        "fr": "shattered:actors.buffs.slow.name",
-        "es": "shattered:actors.buffs.slow.name",
-        "pt-BR": "shattered:actors.buffs.slow.name"
       },
       "sentences": false
     },
@@ -6202,17 +3982,6 @@
         "es": ["famélico"],
         "pt-BR": ["morrendo de fome"]
       },
-      "from": {
-        "zh-Hans": "shattered:actors.buffs.hunger.starving",
-        "zh-Hant": "shattered:actors.buffs.hunger.starving",
-        "ja": "shattered:actors.buffs.hunger.starving",
-        "ko": "shattered:actors.buffs.hunger.starving",
-        "ru": "shattered:actors.buffs.hunger.starving",
-        "de": "shattered:actors.buffs.hunger.starving",
-        "fr": "shattered:actors.buffs.hunger.starving",
-        "es": "shattered:actors.buffs.hunger.starving",
-        "pt-BR": "shattered:actors.buffs.hunger.starving"
-      },
       "sentences": false
     },
     {
@@ -6224,7 +3993,6 @@
         "ru": ["ужас"]
       },
       "from": {
-        "zh-Hans": "shattered:actors.buffs.terror.name",
         "ko": "自译",
         "ru": "自译"
       },
@@ -6244,17 +4012,6 @@
         "es": ["vértigo"],
         "pt-BR": ["vertigem"]
       },
-      "from": {
-        "zh-Hans": "shattered:actors.buffs.vertigo.name",
-        "zh-Hant": "shattered:actors.buffs.vertigo.name",
-        "ja": "shattered:actors.buffs.vertigo.name",
-        "ko": "shattered:actors.buffs.vertigo.name",
-        "ru": "shattered:actors.buffs.vertigo.name",
-        "de": "shattered:actors.buffs.vertigo.name",
-        "fr": "shattered:actors.buffs.vertigo.name",
-        "es": "shattered:actors.buffs.vertigo.name",
-        "pt-BR": "shattered:actors.buffs.vertigo.name"
-      },
       "sentences": false
     },
     {
@@ -6271,17 +4028,6 @@
         "es": ["debilitado"],
         "pt-BR": ["enfraquecido"]
       },
-      "from": {
-        "zh-Hans": "shattered:actors.buffs.weakness.name",
-        "zh-Hant": "shattered:actors.buffs.weakness.name",
-        "ja": "shattered:actors.buffs.weakness.name",
-        "ko": "shattered:actors.buffs.weakness.name",
-        "ru": "shattered:actors.buffs.weakness.name",
-        "de": "shattered:actors.buffs.weakness.name",
-        "fr": "shattered:actors.buffs.weakness.name",
-        "es": "shattered:actors.buffs.weakness.name",
-        "pt-BR": "shattered:actors.buffs.weakness.name"
-      },
       "sentences": false
     },
     {
@@ -6293,7 +4039,6 @@
         "ru": ["метка снайпера"]
       },
       "from": {
-        "zh-Hans": "shattered:actors.buffs.snipersmark.name",
         "ko": "自译",
         "ru": "自译"
       },
@@ -6328,12 +4073,8 @@
         "pt-BR": ["Armadilha de alarme"]
       },
       "from": {
-        "zh-Hans": "remixed:Level_TileAlarmTrap",
-        "zh-Hant": "remixed:Level_TileAlarmTrap",
         "ja": "自译",
-        "ko": "remixed:Level_TileAlarmTrap",
         "ru": "自译",
-        "de": "remixed:Level_TileAlarmTrap",
         "fr": "自译",
         "es": "自译",
         "pt-BR": "自译"
@@ -6354,15 +4095,10 @@
         "pt-BR": ["Caldeirão de alquimia"]
       },
       "from": {
-        "zh-Hans": "shattered:levels.level.alchemy_name",
         "zh-Hant": "自译",
         "ja": "自译",
-        "ko": "shattered:levels.level.alchemy_name",
         "ru": "自译",
-        "de": "shattered:levels.level.alchemy_name",
-        "fr": "shattered:levels.level.alchemy_name",
-        "es": "自译",
-        "pt-BR": "shattered:levels.level.alchemy_name"
+        "es": "自译"
       }
     },
     {
@@ -6377,16 +4113,6 @@
         "de": ["Barrikade"],
         "es": ["Barricada"],
         "pt-BR": ["Barricada"]
-      },
-      "from": {
-        "zh-Hans": "shattered:levels.level.barricade_name",
-        "zh-Hant": "shattered:levels.level.barricade_name",
-        "ja": "shattered:levels.level.barricade_name",
-        "ko": "shattered:levels.level.barricade_name",
-        "ru": "shattered:levels.level.barricade_name",
-        "de": "shattered:levels.level.barricade_name",
-        "es": "shattered:levels.level.barricade_name",
-        "pt-BR": "shattered:levels.level.barricade_name"
       },
       "sentences": false
     },
@@ -6403,17 +4129,6 @@
         "fr": ["Bibliothèque"],
         "es": ["Estantería"],
         "pt-BR": ["Estante de livros"]
-      },
-      "from": {
-        "zh-Hans": "shattered:levels.level.bookshelf_name",
-        "zh-Hant": "shattered:levels.level.bookshelf_name",
-        "ja": "shattered:levels.level.bookshelf_name",
-        "ko": "shattered:levels.level.bookshelf_name",
-        "ru": "shattered:levels.level.bookshelf_name",
-        "de": "shattered:levels.level.bookshelf_name",
-        "fr": "shattered:levels.level.bookshelf_name",
-        "es": "shattered:levels.level.bookshelf_name",
-        "pt-BR": "shattered:levels.level.bookshelf_name"
       },
       "except": [
         {
@@ -6452,17 +4167,6 @@
         "es": ["Abismo"],
         "pt-BR": ["Abismo"]
       },
-      "from": {
-        "zh-Hans": "shattered:levels.level.chasm_name",
-        "zh-Hant": "shattered:levels.level.chasm_name",
-        "ja": "shattered:levels.level.chasm_name",
-        "ko": "shattered:levels.level.chasm_name",
-        "ru": "shattered:levels.level.chasm_name",
-        "de": "shattered:levels.level.chasm_name",
-        "fr": "shattered:levels.level.chasm_name",
-        "es": "shattered:levels.level.chasm_name",
-        "pt-BR": "shattered:levels.level.chasm_name"
-      },
       "sentences": false
     },
     {
@@ -6478,17 +4182,6 @@
         "fr": ["Porte close"],
         "es": ["Puerta cerrada"],
         "pt-BR": ["Porta fechada"]
-      },
-      "from": {
-        "zh-Hans": "shattered:levels.level.closed_door_name",
-        "zh-Hant": "shattered:levels.level.closed_door_name",
-        "ja": "shattered:levels.level.closed_door_name",
-        "ko": "shattered:levels.level.closed_door_name",
-        "ru": "shattered:levels.level.closed_door_name",
-        "de": "shattered:levels.level.closed_door_name",
-        "fr": "shattered:levels.level.closed_door_name",
-        "es": "shattered:levels.level.closed_door_name",
-        "pt-BR": "shattered:levels.level.closed_door_name"
       }
     },
     {
@@ -6504,17 +4197,6 @@
         "fr": ["Lave froide"],
         "es": ["Lava fría"],
         "pt-BR": ["Lava fria"]
-      },
-      "from": {
-        "zh-Hans": "shattered:levels.hallslevel.water_name",
-        "zh-Hant": "shattered:levels.hallslevel.water_name",
-        "ja": "shattered:levels.hallslevel.water_name",
-        "ko": "shattered:levels.hallslevel.water_name",
-        "ru": "shattered:levels.hallslevel.water_name",
-        "de": "shattered:levels.hallslevel.water_name",
-        "fr": "shattered:levels.hallslevel.water_name",
-        "es": "shattered:levels.hallslevel.water_name",
-        "pt-BR": "shattered:levels.hallslevel.water_name"
       }
     },
     {
@@ -6530,17 +4212,6 @@
         "fr": ["Entrée du niveau"],
         "es": ["Entrada del nivel"],
         "pt-BR": ["Entrada do andar"]
-      },
-      "from": {
-        "zh-Hans": "shattered:levels.level.entrace_name",
-        "zh-Hant": "shattered:levels.level.entrace_name",
-        "ja": "shattered:levels.level.entrace_name",
-        "ko": "shattered:levels.level.entrace_name",
-        "ru": "shattered:levels.level.entrace_name",
-        "de": "shattered:levels.level.entrace_name",
-        "fr": "shattered:levels.level.entrace_name",
-        "es": "shattered:levels.level.entrace_name",
-        "pt-BR": "shattered:levels.level.entrace_name"
       }
     },
     {
@@ -6556,17 +4227,6 @@
         "fr": ["Sortie du niveau"],
         "es": ["Salida del nivel"],
         "pt-BR": ["Saída do andar"]
-      },
-      "from": {
-        "zh-Hans": "shattered:levels.level.exit_name",
-        "zh-Hant": "shattered:levels.level.exit_name",
-        "ja": "shattered:levels.level.exit_name",
-        "ko": "shattered:levels.level.exit_name",
-        "ru": "shattered:levels.level.exit_name",
-        "de": "shattered:levels.level.exit_name",
-        "fr": "shattered:levels.level.exit_name",
-        "es": "shattered:levels.level.exit_name",
-        "pt-BR": "shattered:levels.level.exit_name"
       }
     },
     {
@@ -6582,17 +4242,6 @@
         "fr": ["Braisechampignon"],
         "es": ["Hongos de ascuas"],
         "pt-BR": ["Fungo-cinza"]
-      },
-      "from": {
-        "zh-Hans": "shattered:levels.hallslevel.high_grass_name",
-        "zh-Hant": "shattered:levels.hallslevel.high_grass_name",
-        "ja": "shattered:levels.hallslevel.high_grass_name",
-        "ko": "shattered:levels.hallslevel.high_grass_name",
-        "ru": "shattered:levels.hallslevel.high_grass_name",
-        "de": "shattered:levels.hallslevel.high_grass_name",
-        "fr": "shattered:levels.hallslevel.high_grass_name",
-        "es": "shattered:levels.hallslevel.high_grass_name",
-        "pt-BR": "shattered:levels.hallslevel.high_grass_name"
       }
     },
     {
@@ -6608,17 +4257,6 @@
         "fr": ["Braisemousse"],
         "es": ["Musgo de ascuas"],
         "pt-BR": ["Musgo-cinza"]
-      },
-      "from": {
-        "zh-Hans": "shattered:levels.hallslevel.grass_name",
-        "zh-Hant": "shattered:levels.hallslevel.grass_name",
-        "ja": "shattered:levels.hallslevel.grass_name",
-        "ko": "shattered:levels.hallslevel.grass_name",
-        "ru": "shattered:levels.hallslevel.grass_name",
-        "de": "shattered:levels.hallslevel.grass_name",
-        "fr": "shattered:levels.hallslevel.grass_name",
-        "es": "shattered:levels.hallslevel.grass_name",
-        "pt-BR": "shattered:levels.hallslevel.grass_name"
       }
     },
     {
@@ -6635,17 +4273,6 @@
         "es": ["Brasas"],
         "pt-BR": ["Brasas"]
       },
-      "from": {
-        "zh-Hans": "shattered:levels.level.embers_name",
-        "zh-Hant": "shattered:levels.level.embers_name",
-        "ja": "shattered:levels.level.embers_name",
-        "ko": "shattered:levels.level.embers_name",
-        "ru": "shattered:levels.level.embers_name",
-        "de": "shattered:levels.level.embers_name",
-        "fr": "shattered:levels.level.embers_name",
-        "es": "shattered:levels.level.embers_name",
-        "pt-BR": "shattered:levels.level.embers_name"
-      },
       "sentences": false
     },
     {
@@ -6661,17 +4288,6 @@
         "fr": ["Puits vide"],
         "es": ["Pozo vacío"],
         "pt-BR": ["Poço vazio"]
-      },
-      "from": {
-        "zh-Hans": "shattered:levels.level.empty_well_name",
-        "zh-Hant": "shattered:levels.level.empty_well_name",
-        "ja": "shattered:levels.level.empty_well_name",
-        "ko": "shattered:levels.level.empty_well_name",
-        "ru": "shattered:levels.level.empty_well_name",
-        "de": "shattered:levels.level.empty_well_name",
-        "fr": "shattered:levels.level.empty_well_name",
-        "es": "shattered:levels.level.empty_well_name",
-        "pt-BR": "shattered:levels.level.empty_well_name"
       }
     },
     {
@@ -6687,17 +4303,6 @@
         "fr": ["Piège de feu"],
         "es": ["Trampa de fuego"],
         "pt-BR": ["Armadilha de fogo"]
-      },
-      "from": {
-        "zh-Hans": "espd:levels.traps.firetrap.name",
-        "zh-Hant": "remixed:Level_TileFireTrap",
-        "ja": "remixed:Level_TileFireTrap",
-        "ko": "remixed:Level_TileFireTrap",
-        "ru": "remixed:Level_TileFireTrap",
-        "de": "remixed:Level_TileFireTrap",
-        "fr": "remixed:Level_TileFireTrap",
-        "es": "remixed:Level_TileFireTrap",
-        "pt-BR": "remixed:Level_TileFireTrap"
       }
     },
     {
@@ -6715,15 +4320,7 @@
         "pt-BR": ["Chão"]
       },
       "from": {
-        "zh-Hans": "shattered:levels.level.floor_name",
-        "zh-Hant": "shattered:levels.level.floor_name",
-        "ja": "shattered:levels.level.floor_name",
-        "ko": "shattered:levels.level.floor_name",
-        "ru": "shattered:levels.level.floor_name",
-        "de": "自译",
-        "fr": "shattered:levels.level.floor_name",
-        "es": "shattered:levels.level.floor_name",
-        "pt-BR": "shattered:levels.level.floor_name"
+        "de": "自译"
       },
       "sentences": false
     },
@@ -6740,17 +4337,6 @@
         "fr": ["Mousse fluorescente"],
         "es": ["Musgo fluorescente"],
         "pt-BR": ["Musgo fluorescente"]
-      },
-      "from": {
-        "zh-Hans": "shattered:levels.caveslevel.grass_name",
-        "zh-Hant": "shattered:levels.caveslevel.grass_name",
-        "ja": "shattered:levels.caveslevel.grass_name",
-        "ko": "shattered:levels.caveslevel.grass_name",
-        "ru": "shattered:levels.caveslevel.grass_name",
-        "de": "shattered:levels.caveslevel.grass_name",
-        "fr": "shattered:levels.caveslevel.grass_name",
-        "es": "shattered:levels.caveslevel.grass_name",
-        "pt-BR": "shattered:levels.caveslevel.grass_name"
       }
     },
     {
@@ -6766,17 +4352,6 @@
         "fr": ["Champignons fluorescents"],
         "es": ["Hongos fluorescentes"],
         "pt-BR": ["Cogumelos fluorescentes"]
-      },
-      "from": {
-        "zh-Hans": "shattered:levels.caveslevel.high_grass_name",
-        "zh-Hant": "shattered:levels.caveslevel.high_grass_name",
-        "ja": "shattered:levels.caveslevel.high_grass_name",
-        "ko": "shattered:levels.caveslevel.high_grass_name",
-        "ru": "shattered:levels.caveslevel.high_grass_name",
-        "de": "shattered:levels.caveslevel.high_grass_name",
-        "fr": "shattered:levels.caveslevel.high_grass_name",
-        "es": "shattered:levels.caveslevel.high_grass_name",
-        "pt-BR": "shattered:levels.caveslevel.high_grass_name"
       }
     },
     {
@@ -6793,17 +4368,6 @@
         "es": ["Hierba"],
         "pt-BR": ["Grama"]
       },
-      "from": {
-        "zh-Hans": "shattered:levels.level.grass_name",
-        "zh-Hant": "shattered:levels.level.grass_name",
-        "ja": "shattered:levels.level.grass_name",
-        "ko": "shattered:levels.level.grass_name",
-        "ru": "shattered:levels.level.grass_name",
-        "de": "shattered:levels.level.grass_name",
-        "fr": "shattered:levels.level.grass_name",
-        "es": "shattered:levels.level.grass_name",
-        "pt-BR": "shattered:levels.level.grass_name"
-      },
       "sentences": false
     },
     {
@@ -6819,17 +4383,6 @@
         "fr": ["Piège agrippant"],
         "es": ["trampa atrapadora"],
         "pt-BR": ["armadilha agarradora"]
-      },
-      "from": {
-        "zh-Hans": "shattered:levels.traps.grippingtrap.name",
-        "zh-Hant": "remixed:Level_TileGrippingTrap",
-        "ja": "shattered:levels.traps.grippingtrap.name",
-        "ko": "shattered:levels.traps.grippingtrap.name",
-        "ru": "shattered:levels.traps.grippingtrap.name",
-        "de": "shattered:levels.traps.grippingtrap.name",
-        "fr": "remixed:Level_TileGrippingTrap（改过）",
-        "es": "shattered:levels.traps.grippingtrap.name",
-        "pt-BR": "shattered:levels.traps.grippingtrap.name"
       }
     },
     {
@@ -6845,17 +4398,6 @@
         "fr": ["Grandes fleurs épanouies"],
         "es": ["Altas flores florecientes"],
         "pt-BR": ["Flores altas desabrochando"]
-      },
-      "from": {
-        "zh-Hans": "shattered:levels.citylevel.high_grass_name",
-        "zh-Hant": "shattered:levels.citylevel.high_grass_name",
-        "ja": "shattered:levels.citylevel.high_grass_name",
-        "ko": "shattered:levels.citylevel.high_grass_name",
-        "ru": "shattered:levels.citylevel.high_grass_name",
-        "de": "shattered:levels.citylevel.high_grass_name",
-        "fr": "shattered:levels.citylevel.high_grass_name",
-        "es": "shattered:levels.citylevel.high_grass_name",
-        "pt-BR": "shattered:levels.citylevel.high_grass_name"
       }
     },
     {
@@ -6871,17 +4413,6 @@
         "fr": ["Hautes herbes"],
         "es": ["Hierba alta"],
         "pt-BR": ["Grama alta"]
-      },
-      "from": {
-        "zh-Hans": "shattered:levels.level.high_grass_name",
-        "zh-Hant": "shattered:levels.level.high_grass_name",
-        "ja": "shattered:levels.level.high_grass_name",
-        "ko": "shattered:levels.level.high_grass_name",
-        "ru": "shattered:levels.level.high_grass_name",
-        "de": "shattered:levels.level.high_grass_name",
-        "fr": "shattered:levels.level.high_grass_name",
-        "es": "shattered:levels.level.high_grass_name",
-        "pt-BR": "shattered:levels.level.high_grass_name"
       }
     },
     {
@@ -6897,17 +4428,6 @@
         "fr": ["Piège de foudre"],
         "es": ["trampa eléctrica"],
         "pt-BR": ["Armadilha de raios"]
-      },
-      "from": {
-        "zh-Hans": "espd:levels.traps.lightningtrap.name",
-        "zh-Hant": "remixed:LightningTrap_Name",
-        "ja": "remixed:LightningTrap_Name",
-        "ko": "remixed:LightningTrap_Name",
-        "ru": "remixed:LightningTrap_Name",
-        "de": "remixed:LightningTrap_Name",
-        "fr": "remixed:LightningTrap_Name",
-        "es": "remixed:LightningTrap_Name",
-        "pt-BR": "remixed:LightningTrap_Name"
       }
     },
     {
@@ -6923,17 +4443,6 @@
         "fr": ["Sortie du niveau verrouillée"],
         "es": ["Salida del nivel bloqueada"],
         "pt-BR": ["Saída do andar trancada"]
-      },
-      "from": {
-        "zh-Hans": "shattered:levels.level.locked_exit_name",
-        "zh-Hant": "shattered:levels.level.locked_exit_name",
-        "ja": "shattered:levels.level.locked_exit_name",
-        "ko": "shattered:levels.level.locked_exit_name",
-        "ru": "shattered:levels.level.locked_exit_name",
-        "de": "shattered:levels.level.locked_exit_name",
-        "fr": "shattered:levels.level.locked_exit_name",
-        "es": "shattered:levels.level.locked_exit_name",
-        "pt-BR": "shattered:levels.level.locked_exit_name"
       }
     },
     {
@@ -6949,17 +4458,6 @@
         "fr": ["Porte verrouillée"],
         "es": ["Puerta cerrada con llave"],
         "pt-BR": ["Porta trancada"]
-      },
-      "from": {
-        "zh-Hans": "shattered:levels.level.locked_door_name",
-        "zh-Hant": "shattered:levels.level.locked_door_name",
-        "ja": "shattered:levels.level.locked_door_name",
-        "ko": "shattered:levels.level.locked_door_name",
-        "ru": "shattered:levels.level.locked_door_name",
-        "de": "shattered:levels.level.locked_door_name",
-        "fr": "shattered:levels.level.locked_door_name",
-        "es": "shattered:levels.level.locked_door_name",
-        "pt-BR": "shattered:levels.level.locked_door_name"
       }
     },
     {
@@ -6975,17 +4473,6 @@
         "fr": ["Eau sombre"],
         "es": ["Agua turbia"],
         "pt-BR": ["Água suja"]
-      },
-      "from": {
-        "zh-Hans": "shattered:levels.sewerlevel.water_name",
-        "zh-Hant": "shattered:levels.sewerlevel.water_name",
-        "ja": "shattered:levels.sewerlevel.water_name",
-        "ko": "shattered:levels.sewerlevel.water_name",
-        "ru": "shattered:levels.sewerlevel.water_name",
-        "de": "shattered:levels.sewerlevel.water_name",
-        "fr": "shattered:levels.sewerlevel.water_name",
-        "es": "shattered:levels.sewerlevel.water_name",
-        "pt-BR": "shattered:levels.sewerlevel.water_name"
       }
     },
     {
@@ -7001,17 +4488,6 @@
         "fr": ["Porte ouverte"],
         "es": ["Puerta abierta"],
         "pt-BR": ["Porta aberta"]
-      },
-      "from": {
-        "zh-Hans": "shattered:levels.level.open_door_name",
-        "zh-Hant": "shattered:levels.level.open_door_name",
-        "ja": "shattered:levels.level.open_door_name",
-        "ko": "shattered:levels.level.open_door_name",
-        "ru": "shattered:levels.level.open_door_name",
-        "de": "shattered:levels.level.open_door_name",
-        "fr": "shattered:levels.level.open_door_name",
-        "es": "shattered:levels.level.open_door_name",
-        "pt-BR": "shattered:levels.level.open_door_name"
       }
     },
     {
@@ -7027,17 +4503,6 @@
         "fr": ["Piège de gaz paralysants"],
         "es": ["Trampa de gas paralizante"],
         "pt-BR": ["Armadilha de gás paralisante"]
-      },
-      "from": {
-        "zh-Hans": "espd:levels.traps.paralytictrap.name",
-        "zh-Hant": "remixed:Level_TileParalyticTrap（改过）",
-        "ja": "remixed:Level_TileParalyticTrap",
-        "ko": "remixed:Level_TileParalyticTrap",
-        "ru": "remixed:Level_TileParalyticTrap",
-        "de": "remixed:Level_TileParalyticTrap",
-        "fr": "remixed:Level_TileParalyticTrap",
-        "es": "remixed:Level_TileParalyticTrap",
-        "pt-BR": "remixed:Level_TileParalyticTrap"
       }
     },
     {
@@ -7051,15 +4516,6 @@
         "ru": ["Пьедестал"],
         "de": ["Podest"],
         "fr": ["Piédestal"]
-      },
-      "from": {
-        "zh-Hans": "shattered:levels.level.pedestal_name",
-        "zh-Hant": "shattered:levels.level.pedestal_name",
-        "ja": "shattered:levels.level.pedestal_name",
-        "ko": "shattered:levels.level.pedestal_name",
-        "ru": "shattered:levels.level.pedestal_name",
-        "de": "shattered:levels.level.pedestal_name",
-        "fr": "shattered:levels.level.pedestal_name"
       },
       "sentences": false
     },
@@ -7076,17 +4532,6 @@
         "fr": ["Pilier"],
         "es": ["Columna"],
         "pt-BR": ["Pilar"]
-      },
-      "from": {
-        "zh-Hans": "shattered:levels.hallslevel.statue_name",
-        "zh-Hant": "shattered:levels.hallslevel.statue_name",
-        "ja": "shattered:levels.hallslevel.statue_name",
-        "ko": "shattered:levels.hallslevel.statue_name",
-        "ru": "shattered:levels.hallslevel.statue_name",
-        "de": "shattered:levels.hallslevel.statue_name",
-        "fr": "shattered:levels.hallslevel.statue_name",
-        "es": "shattered:levels.hallslevel.statue_name",
-        "pt-BR": "shattered:levels.hallslevel.statue_name"
       },
       "sentences": false
     },
@@ -7105,12 +4550,9 @@
         "pt-BR": ["Armadilha de dardo venenoso"]
       },
       "from": {
-        "zh-Hans": "remixed:Level_TilePoisonTrap",
-        "zh-Hant": "remixed:Level_TilePoisonTrap",
         "ja": "自译",
         "ko": "自译",
         "ru": "自译",
-        "de": "remixed:Level_TilePoisonTrap",
         "fr": "自译",
         "es": "自译",
         "pt-BR": "自译"
@@ -7130,17 +4572,6 @@
         "es": ["Señal"],
         "pt-BR": ["Placa"]
       },
-      "from": {
-        "zh-Hans": "remixed:Level_TileSign",
-        "zh-Hant": "remixed:Level_TileSign",
-        "ja": "remixed:Level_TileSign",
-        "ko": "remixed:Level_TileSign",
-        "ru": "remixed:Level_TileSign",
-        "de": "remixed:Level_TileSign",
-        "fr": "remixed:Level_TileSign",
-        "es": "remixed:Level_TileSign",
-        "pt-BR": "remixed:Level_TileSign"
-      },
       "sentences": false
     },
     {
@@ -7154,15 +4585,6 @@
         "ru": ["Статуя"],
         "es": ["Estatua"],
         "pt-BR": ["Estátua"]
-      },
-      "from": {
-        "zh-Hans": "shattered:levels.level.statue_name",
-        "zh-Hant": "shattered:levels.level.statue_name",
-        "ja": "shattered:levels.level.statue_name",
-        "ko": "shattered:levels.level.statue_name",
-        "ru": "shattered:levels.level.statue_name",
-        "es": "shattered:levels.level.statue_name",
-        "pt-BR": "shattered:levels.level.statue_name"
       },
       "sentences": false
     },
@@ -7181,13 +4603,7 @@
         "pt-BR": ["Armadilha de invocação"]
       },
       "from": {
-        "zh-Hans": "remixed:Level_TileSummoningTrap",
-        "zh-Hant": "remixed:Level_TileSummoningTrap",
-        "ja": "remixed:Level_TileSummoningTrap",
-        "ko": "remixed:Level_TileSummoningTrap",
         "ru": "自译",
-        "de": "remixed:Level_TileSummoningTrap",
-        "fr": "remixed:Level_TileSummoningTrap",
         "es": "自译",
         "pt-BR": "自译"
       }
@@ -7205,17 +4621,6 @@
         "fr": ["Eau de couleur douteuse"],
         "es": ["Agua de coloración sospechosa"],
         "pt-BR": ["Água de cor suspeita"]
-      },
-      "from": {
-        "zh-Hans": "shattered:levels.citylevel.water_name",
-        "zh-Hant": "shattered:levels.citylevel.water_name",
-        "ja": "shattered:levels.citylevel.water_name",
-        "ko": "shattered:levels.citylevel.water_name",
-        "ru": "shattered:levels.citylevel.water_name",
-        "de": "shattered:levels.citylevel.water_name",
-        "fr": "shattered:levels.citylevel.water_name",
-        "es": "shattered:levels.citylevel.water_name",
-        "pt-BR": "shattered:levels.citylevel.water_name"
       }
     },
     {
@@ -7233,10 +4638,6 @@
         "pt-BR": ["Armadilha de gás tóxico"]
       },
       "from": {
-        "zh-Hans": "remixed:Level_TileToxicTrap",
-        "zh-Hant": "remixed:Level_TileToxicTrap",
-        "ja": "remixed:Level_TileToxicTrap",
-        "ko": "remixed:Level_TileToxicTrap",
         "ru": "自译",
         "de": "自译",
         "fr": "自译",
@@ -7257,17 +4658,6 @@
         "fr": ["Piège déclenché"],
         "es": ["Trampa desactivada"],
         "pt-BR": ["Armadilha ativada"]
-      },
-      "from": {
-        "zh-Hans": "shattered:levels.level.inactive_trap_name",
-        "zh-Hant": "shattered:levels.level.inactive_trap_name",
-        "ja": "shattered:levels.level.inactive_trap_name",
-        "ko": "shattered:levels.level.inactive_trap_name",
-        "ru": "shattered:levels.level.inactive_trap_name",
-        "de": "shattered:levels.level.inactive_trap_name",
-        "fr": "shattered:levels.level.inactive_trap_name",
-        "es": "shattered:levels.level.inactive_trap_name",
-        "pt-BR": "shattered:levels.level.inactive_trap_name"
       }
     },
     {
@@ -7283,17 +4673,6 @@
         "fr": ["Sortie du niveau ouverte"],
         "es": ["Salida del nivel desbloqueada"],
         "pt-BR": ["Saída do andar destrancada"]
-      },
-      "from": {
-        "zh-Hans": "shattered:levels.level.unlocked_exit_name",
-        "zh-Hant": "shattered:levels.level.unlocked_exit_name",
-        "ja": "shattered:levels.level.unlocked_exit_name",
-        "ko": "shattered:levels.level.unlocked_exit_name",
-        "ru": "shattered:levels.level.unlocked_exit_name",
-        "de": "shattered:levels.level.unlocked_exit_name",
-        "fr": "shattered:levels.level.unlocked_exit_name",
-        "es": "shattered:levels.level.unlocked_exit_name",
-        "pt-BR": "shattered:levels.level.unlocked_exit_name"
       }
     },
     {
@@ -7309,17 +4688,6 @@
         "fr": ["Mur"],
         "es": ["Pared"],
         "pt-BR": ["Parede"]
-      },
-      "from": {
-        "zh-Hans": "shattered:levels.level.wall_name",
-        "zh-Hant": "shattered:levels.level.wall_name",
-        "ja": "shattered:levels.level.wall_name",
-        "ko": "shattered:levels.level.wall_name",
-        "ru": "shattered:levels.level.wall_name",
-        "de": "shattered:levels.level.wall_name",
-        "fr": "shattered:levels.level.wall_name",
-        "es": "shattered:levels.level.wall_name",
-        "pt-BR": "shattered:levels.level.wall_name"
       },
       "sentences": false
     },
@@ -7337,17 +4705,6 @@
         "es": ["Agua"],
         "pt-BR": ["Água"]
       },
-      "from": {
-        "zh-Hans": "shattered:levels.level.water_name",
-        "zh-Hant": "shattered:levels.level.water_name",
-        "ja": "shattered:levels.level.water_name",
-        "ko": "shattered:levels.level.water_name",
-        "ru": "shattered:levels.level.water_name",
-        "de": "shattered:levels.level.water_name",
-        "fr": "shattered:levels.level.water_name",
-        "es": "shattered:levels.level.water_name",
-        "pt-BR": "shattered:levels.level.water_name"
-      },
       "sentences": false
     },
     {
@@ -7364,17 +4721,6 @@
         "es": ["Pozo"],
         "pt-BR": ["Poço"]
       },
-      "from": {
-        "zh-Hans": "shattered:levels.level.well_name",
-        "zh-Hant": "shattered:levels.level.well_name",
-        "ja": "shattered:levels.level.well_name",
-        "ko": "shattered:levels.level.well_name",
-        "ru": "shattered:levels.level.well_name",
-        "de": "shattered:levels.level.well_name",
-        "fr": "shattered:levels.level.well_name",
-        "es": "shattered:levels.level.well_name",
-        "pt-BR": "shattered:levels.level.well_name"
-      },
       "sentences": false
     },
     {
@@ -7390,17 +4736,6 @@
         "fr": ["Herberêve"],
         "es": ["Hierbasueño"],
         "pt-BR": ["planta da confusão"]
-      },
-      "from": {
-        "zh-Hans": "remixed:Dreamweed_Name",
-        "zh-Hant": "remixed:Dreamweed_Name",
-        "ja": "remixed:Dreamweed_Name",
-        "ko": "remixed:Dreamweed_Name",
-        "ru": "remixed:Dreamweed_Name",
-        "de": "remixed:Dreamweed_Name",
-        "fr": "remixed:Dreamweed_Name",
-        "es": "remixed:Dreamweed_Name",
-        "pt-BR": "remixed:Dreamweed_Name"
       }
     },
     {
@@ -7416,17 +4751,6 @@
         "fr": ["terracine"],
         "es": ["Raizterránea"],
         "pt-BR": ["terraíz"]
-      },
-      "from": {
-        "zh-Hans": "shattered:plants.earthroot.name",
-        "zh-Hant": "shattered:plants.earthroot.name",
-        "ja": "shattered:plants.earthroot.name",
-        "ko": "shattered:plants.earthroot.name",
-        "ru": "shattered:plants.earthroot.name",
-        "de": "shattered:plants.earthroot.name",
-        "fr": "shattered:plants.earthroot.name",
-        "es": "shattered:plants.earthroot.name",
-        "pt-BR": "shattered:plants.earthroot.name"
       },
       "replaces": {
         "zh-Hans": ["地缚种"]
@@ -7445,17 +4769,6 @@
         "fr": ["roséclipse"],
         "es": ["Esfumahoja"],
         "pt-BR": ["folha-fantasma"]
-      },
-      "from": {
-        "zh-Hans": "shattered:plants.fadeleaf.name",
-        "zh-Hant": "shattered:plants.fadeleaf.name",
-        "ja": "shattered:plants.fadeleaf.name",
-        "ko": "shattered:plants.fadeleaf.name",
-        "ru": "shattered:plants.fadeleaf.name",
-        "de": "shattered:plants.fadeleaf.name",
-        "fr": "shattered:plants.fadeleaf.name",
-        "es": "shattered:plants.fadeleaf.name",
-        "pt-BR": "shattered:plants.fadeleaf.name"
       }
     },
     {
@@ -7471,17 +4784,6 @@
         "fr": ["pyroflore"],
         "es": ["Florígnea"],
         "pt-BR": ["flor-de-fogo"]
-      },
-      "from": {
-        "zh-Hans": "shattered:plants.firebloom.name",
-        "zh-Hant": "shattered:plants.firebloom.name",
-        "ja": "shattered:plants.firebloom.name",
-        "ko": "shattered:plants.firebloom.name",
-        "ru": "shattered:plants.firebloom.name",
-        "de": "shattered:plants.firebloom.name",
-        "fr": "shattered:plants.firebloom.name",
-        "es": "shattered:plants.firebloom.name",
-        "pt-BR": "shattered:plants.firebloom.name"
       }
     },
     {
@@ -7497,17 +4799,6 @@
         "fr": ["armure végétale"],
         "es": ["armadura vegetal"],
         "pt-BR": ["armadura herbácea"]
-      },
-      "from": {
-        "zh-Hans": "shattered:plants.earthroot$armor.name",
-        "zh-Hant": "shattered:plants.earthroot$armor.name",
-        "ja": "shattered:plants.earthroot$armor.name",
-        "ko": "shattered:plants.earthroot$armor.name",
-        "ru": "shattered:plants.earthroot$armor.name",
-        "de": "shattered:plants.earthroot$armor.name",
-        "fr": "shattered:plants.earthroot$armor.name",
-        "es": "shattered:plants.earthroot$armor.name",
-        "pt-BR": "shattered:plants.earthroot$armor.name"
       }
     },
     {
@@ -7523,17 +4814,6 @@
         "fr": ["phytoguérison"],
         "es": ["curación vegetal"],
         "pt-BR": ["cura herbácea"]
-      },
-      "from": {
-        "zh-Hans": "shattered:plants.sungrass$health.name",
-        "zh-Hant": "shattered:plants.sungrass$health.name",
-        "ja": "shattered:plants.sungrass$health.name",
-        "ko": "shattered:plants.sungrass$health.name",
-        "ru": "shattered:plants.sungrass$health.name",
-        "de": "shattered:plants.sungrass$health.name",
-        "fr": "shattered:plants.sungrass$health.name",
-        "es": "shattered:plants.sungrass$health.name",
-        "pt-BR": "shattered:plants.sungrass$health.name"
       }
     },
     {
@@ -7549,17 +4829,6 @@
         "fr": ["pistigel"],
         "es": ["Hongohielo"],
         "pt-BR": ["muda-de-gelo"]
-      },
-      "from": {
-        "zh-Hans": "shattered:plants.icecap.name",
-        "zh-Hant": "shattered:plants.icecap.name",
-        "ja": "shattered:plants.icecap.name",
-        "ko": "shattered:plants.icecap.name",
-        "ru": "shattered:plants.icecap.name",
-        "de": "shattered:plants.icecap.name",
-        "fr": "shattered:plants.icecap.name",
-        "es": "shattered:plants.icecap.name",
-        "pt-BR": "shattered:plants.icecap.name"
       }
     },
     {
@@ -7577,15 +4846,7 @@
         "pt-BR": ["putrifruta"]
       },
       "from": {
-        "zh-Hans": "shattered:plants.rotberry.name",
-        "zh-Hant": "自译",
-        "ja": "shattered:plants.rotberry.name",
-        "ko": "shattered:plants.rotberry.name",
-        "ru": "shattered:plants.rotberry.name",
-        "de": "shattered:plants.rotberry.name",
-        "fr": "shattered:plants.rotberry.name",
-        "es": "shattered:plants.rotberry.name",
-        "pt-BR": "shattered:plants.rotberry.name"
+        "zh-Hant": "自译"
       }
     },
     {
@@ -7601,17 +4862,6 @@
         "fr": ["moussepeine"],
         "es": ["Musgopena"],
         "pt-BR": ["sofrimusgo"]
-      },
-      "from": {
-        "zh-Hans": "shattered:plants.sorrowmoss.name",
-        "zh-Hant": "shattered:plants.sorrowmoss.name",
-        "ja": "shattered:plants.sorrowmoss.name",
-        "ko": "shattered:plants.sorrowmoss.name",
-        "ru": "shattered:plants.sorrowmoss.name",
-        "de": "shattered:plants.sorrowmoss.name",
-        "fr": "shattered:plants.sorrowmoss.name",
-        "es": "shattered:plants.sorrowmoss.name",
-        "pt-BR": "shattered:plants.sorrowmoss.name"
       }
     },
     {
@@ -7627,17 +4877,6 @@
         "fr": ["solherbe"],
         "es": ["Hierbasol"],
         "pt-BR": ["grama-solar"]
-      },
-      "from": {
-        "zh-Hans": "shattered:plants.sungrass.name",
-        "zh-Hant": "shattered:plants.sungrass.name",
-        "ja": "shattered:plants.sungrass.name",
-        "ko": "shattered:plants.sungrass.name",
-        "ru": "shattered:plants.sungrass.name",
-        "de": "shattered:plants.sungrass.name",
-        "fr": "shattered:plants.sungrass.name",
-        "es": "shattered:plants.sungrass.name",
-        "pt-BR": "shattered:plants.sungrass.name"
       }
     },
     {
@@ -7662,7 +4901,6 @@
       "tr": {
         "zh-Hans": ["英勇之跃"]
       },
-      "from": {},
       "replaces": {
         "zh-Hans": ["英勇跳跃"]
       }
@@ -7673,7 +4911,6 @@
       "tr": {
         "zh-Hans": ["灵魂飞刃"]
       },
-      "from": {},
       "replaces": {
         "zh-Hans": ["幻影之刃", "幻影飞刀", "幻影飞刃"]
       }
@@ -7683,8 +4920,7 @@
       "category": "其他名词",
       "tr": {
         "zh-Hans": ["集群智能"]
-      },
-      "from": {}
+      }
     }
   ]
 }
