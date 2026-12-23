@@ -3,13 +3,12 @@
 // 三个角的文字和颜色由查询算好，这里只显示。空格子和占位格不造假物品：item 是 null，可以给一张占位图。
 // 对应 [WndBag.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBag.java#ItemButton,createChildren,layout:338-351,onTouchDown,onTouchUp)。
 
-import { Icons } from '@content/Icons';
 import type { ItemView } from '@logic/queries/item-view';
 import { Repeat, Show, untrack } from 'solid-js';
 import { Icon } from './Icon';
 import { ItemIcon, itemRect } from './ItemIcon';
 import { type Click, playClick } from './click';
-import { DURABILITY_BARS, greenBars, slotClasses, slotLabel, splitDepthMark } from './item-slot';
+import { DURABILITY_BARS, greenBars, shownText, slotClasses, slotLabel } from './item-slot';
 import { pressHandlers } from './press-handlers';
 
 export interface ItemSlotProps {
@@ -29,18 +28,15 @@ export interface ItemSlotProps {
   readonly click?: Click | undefined;
   readonly onClick: () => void;
   readonly onLongClick?: (() => boolean) | undefined;
+  /** 按下时返回假的整次不算，见 LongPressOptions.enabled */
+  readonly enabled?: () => boolean;
 }
 
 function Contents(props: { item: ItemView; hideParams: boolean; plain: boolean }) {
   return (
     <>
       <ItemIcon class="pd-slot-icon" look={props.item.look} />
-      <span class="pd-slot-top-left">
-        {splitDepthMark(props.item.topLeft).text}
-        <Show when={splitDepthMark(props.item.topLeft).depth}>
-          <Icon rect={Icons.DEPTH} />
-        </Show>
-      </span>
+      <span class="pd-slot-top-left">{shownText(props.item.topLeft)}</span>
       <Show when={!props.hideParams}>
         <span class={['pd-slot-top-right', `pd-tone-${props.item.strength?.tone ?? 'normal'}`]}>
           {props.item.strength?.text}
@@ -69,6 +65,7 @@ export function ItemSlot(props: ItemSlotProps) {
       ? undefined
       : () => props.onLongClick?.() ?? false,
     () => (props.disabled !== true && props.click !== undefined ? playClick(props.click) : true),
+    () => props.enabled?.() !== false,
   );
   return (
     <button

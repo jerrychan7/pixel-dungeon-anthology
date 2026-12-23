@@ -86,6 +86,7 @@ export class Weightstone extends Item {
         icon: { item: weapon.look() },
         title: Utils.capitalize(weapon.toString()),
         text: Utils.format(TXT_CHOICE, weapon.name()),
+        largeText: true,
         options: choices.map(({ label }) => ({ label, enabled: true })),
         closable: true,
       },

@@ -7,12 +7,19 @@ import { render } from '@solidjs/web';
 import App from './App';
 import { appSettings } from './app-settings';
 import { startAudio } from './audio';
+import { keepTextSharp } from './snap-text';
 import './styles.css';
+import { watchDensity } from './watch-density';
 
 const root = document.querySelector('#app');
 if (!root) throw new Error('页面里找不到 #app 容器');
 
 // 声音整个页面只接一次。要先读设置，再决定放不放。
 startAudio(window, document, appSettings);
+keepTextSharp();
+// 屏幕密度变了按窗口大小变了处理：界面倍数、字体和文字对齐都监听 resize。
+watchDensity(window, () => {
+  window.dispatchEvent(new Event('resize'));
+});
 
 render(() => <App />, root);

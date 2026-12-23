@@ -49,7 +49,13 @@
   flex-direction: column;
 }
 
+.pd-badge .pd-text,
+.pd-text-large {
+  font: var(--text-paragraph);
+}
+
 .pd-badges > .pd-button {
+  font: var(--text-caption);
   justify-content: flex-start;
   text-align: start;
 }
@@ -59,13 +65,20 @@
 }
 
 .pd-story {
-  padding: 0;
+  /* 原版的 WndStory.MARGIN。 */
+  padding: 0 calc(var(--px) * 6);
   border: 0;
   background: none;
-  font: inherit;
-  color: #2a2418;
+  font: var(--text-story);
+  /* 原版把字染成黑色，描边染成羊皮纸的颜色（WndStory 的 bgR、bgG、bgB）。 */
+  color: #000;
+  font-palette: --pd-parchment;
   text-align: start;
   cursor: pointer;
+}
+
+.pd-story em {
+  color: inherit;
 }
 
 /* 藏着的时候外框也看不见，点下去落在 <dialog> 上，当作点在窗口外面。 */
@@ -92,6 +105,18 @@
 .pd-perks {
   margin: 0;
   padding-inline-start: calc(var(--px) * 8);
+  list-style: none;
+}
+
+.pd-perks li {
+  position: relative;
+}
+
+/* 原版每条前面画 U+007F 那个字形，字体里放在 U+E000。 */
+.pd-perks li::before {
+  content: '\e000';
+  position: absolute;
+  right: calc(100% + var(--px) * 2);
 }
 
 .pd-perks li + li {
@@ -118,6 +143,16 @@
   margin: 0;
   padding: 0;
   list-style: none;
+  font: var(--text-list-medium);
+}
+
+/* 日志簿的文字是 9，层数直接用 font1x。 */
+.pd-journal li {
+  font: var(--text-list-large);
+}
+
+.pd-journal-depth {
+  font: var(--text-number);
 }
 
 .pd-rows li,
@@ -145,12 +180,12 @@
 }
 
 .pd-plain-row:focus-visible {
-  outline: var(--px) solid var(--title-color);
+  outline: var(--px) solid var(--color-title);
   outline-offset: calc(var(--px) * -1);
 }
 
 .pd-unknown {
-  color: #ccc;
+  color: var(--color-muted);
 }
 
 .pd-row-text {
@@ -158,11 +193,12 @@
 }
 
 .pd-current {
-  color: var(--title-color);
+  color: var(--color-title);
 }
 
 /* 英雄窗口 */
 .pd-hero-stats {
+  font: var(--text-list-medium);
   display: grid;
   grid-template-columns: 65% 1fr;
   gap: calc(var(--px) * 2) 0;
@@ -191,6 +227,7 @@
 }
 
 .pd-ranking-stats {
+  font: var(--text-ranking-detail);
   display: grid;
   grid-template-columns: 65% 35%;
   margin: 0;
@@ -208,6 +245,7 @@
 }
 
 .pd-ranking-item > span {
+  font: var(--text-ranking-detail);
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;

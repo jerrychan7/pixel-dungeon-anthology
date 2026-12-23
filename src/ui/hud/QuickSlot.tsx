@@ -37,6 +37,8 @@ export function QuickSlot(props: {
         // 原版的 ItemSlot 没有底色和耐久方块，那些只在 WndBag 的 ItemButton 里。
         plain
         dimmed={!props.view.usable}
+        // 原版工具栏不能点时格子收不到按下。用完的格子不算在内，仍然能点。
+        enabled={() => !props.disabled}
         onClick={() => {
           if (props.disabled) {
             return;

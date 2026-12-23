@@ -3,17 +3,39 @@
 
 import type { JSX } from '@solidjs/web';
 import { For } from 'solid-js';
+import { pressHandlers } from '../widgets/press-handlers';
 import './hud.css';
 
-export function Tag(props: {
-  color: string;
-  label: string;
-  flashKey: string | number;
-  height?: number;
-  disabled?: boolean;
-  onClick: () => void;
-  children?: JSX.Element;
-}) {
+export interface TagPress {
+  readonly disabled?: boolean;
+  /** 按下时返回假的整次不算。不给时只看松手那一刻的 disabled。 */
+  readonly enabled?: () => boolean;
+  readonly onClick: () => void;
+}
+
+export function tagHandlers(props: TagPress) {
+  return pressHandlers(
+    () => {
+      if (props.disabled !== true) {
+        props.onClick();
+      }
+    },
+    undefined,
+    undefined,
+    () => props.enabled?.() !== false,
+  );
+}
+
+export function Tag(
+  props: TagPress & {
+    color: string;
+    label: string;
+    flashKey: string | number;
+    height?: number;
+    children?: JSX.Element;
+  },
+) {
+  const handlers = tagHandlers(props);
   return (
     <button
       type="button"
@@ -22,11 +44,7 @@ export function Tag(props: {
       aria-label={props.label}
       // 不用 disabled：按钮变得不能点时，键盘焦点要留在上面。
       aria-disabled={props.disabled === true ? 'true' : undefined}
-      onClick={() => {
-        if (props.disabled !== true) {
-          props.onClick();
-        }
-      }}
+      {...handlers}
     >
       <For each={[props.flashKey]}>{() => <span class="pd-tag-flash" aria-hidden="true" />}</For>
       {props.children}

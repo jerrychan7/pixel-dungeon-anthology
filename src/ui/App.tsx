@@ -14,6 +14,7 @@ import { appSettings as settings } from './app-settings';
 import { ASSET_PATH } from './asset-path';
 import { imageNames } from './image-names';
 import { keepUrl } from './keep-url';
+import { loadUiFonts } from './load-fonts';
 import { stopOnCrash } from './leave-dungeon';
 import { AboutScene } from './pages/AboutScene';
 import { Archs } from './pages/Archs';
@@ -74,7 +75,14 @@ export default function App() {
       },
       loadImages: async (onProgress) => {
         await images.load(imageNames(), onProgress);
-        await installChrome(document);
+        // 字体在进页面以前载好，页面第一次画出来就是它。
+        await Promise.all([
+          installChrome(document),
+          loadUiFonts(document.fonts, assetUrlOf, FontFace, () => {
+            // 字体晚到时文字重新排版，让按窗口大小调整的地方都再走一遍。
+            window.dispatchEvent(new Event('resize'));
+          }),
+        ]);
       },
     },
     setState,

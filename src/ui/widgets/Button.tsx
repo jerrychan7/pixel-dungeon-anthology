@@ -43,7 +43,7 @@ export function Button(props: ButtonProps) {
       {...handlers}
     >
       <Show when={props.icon}>{(icon) => <Icon rect={icon()} />}</Show>
-      {props.children}
+      <span class="pd-button-text">{props.children}</span>
     </button>
   );
 }

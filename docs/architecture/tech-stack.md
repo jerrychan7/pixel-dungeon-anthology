@@ -18,15 +18,25 @@
 
 ## 界面文字用的字体
 
-界面文字要换成由原版位图字体图生成的网页字体。现在已经能生成和提供字体，样式还没有换，页面上仍是系统字体。
+界面文字用由原版位图字体图生成的网页字体。
 
 - 五张图 `font1x`、`font15x`、`font2x`、`font25x`、`font3x` 各生成一个 woff2，彩色字形用 COLRv0：白色和灰色部分跟着 CSS 的 `color`，黑描边固定是黑色。生成的代码在 `scripts/lib/bitmap-font/`，只用 Node 自带的模块。
 - 字符表、切字的方法、每张图的字高、基线、字距和按字号选图的判断都在 `src/shared/bitmap-font.ts`，画布、界面和生成字体的脚本共用。
 - 开发服务器收到 `original-assets/font1x.woff2` 这样的请求时，读同名的 PNG 现场生成，留在内存里；图的内容变了会重新生成。字体的响应头是 `no-cache`，改了生成代码或字体图以后刷新页面就能看到。打包时和图片一样：产物里不带字体，只给警告。
+- 启动时和图片一起载入五个字体，载好才进标题页：[load-fonts.ts](/src/ui/load-fonts.ts)。某一个载入失败时在控制台报告，用到它的字号退回系统字体；请求一直不返回时等 8 秒也先进页面，晚到了再换上。
 - 钥匙符号是 `\u007F`。WebKit 把它画成空白，所以字体在 `\uE000` 放了同一个字形，界面显示前要把 `\u007F` 换成 `\uE000`。
-- `src/ui/bitmap-font-css.ts` 的 `applyUiFonts` 把原版字号 6 到 9 写成 CSS 变量 `--font-6` 到 `--font-9`，另写一个 `--font-1x`，值都是 `font` 简写（字号、行高、字体名）。页面要用 `new FontFace` 按部署的根路径载入字体，字体名用 `bitmapFontFamily` 给出的。
+- `src/ui/bitmap-font-css.ts` 的 `applyUiFonts` 把原版字号 6 到 9 写成 CSS 变量 `--font-6` 到 `--font-9`，另写一个 `--font-1x`，值都是 `font` 简写（字号、行高、字体名）。凡是调用 `applyUiScale` 的地方，紧接着用同样的参数调用它。窗口拖到密度不同的屏幕上时大小可能不变，[watch-density.ts](/src/ui/watch-density.ts) 监听到以后按窗口大小变了处理。
 
-原版 `createText`、`createMultiline` 用到的字号只有 6 到 9，按字号和界面倍数选图。下面这些地方不经过 `chooseFont`，直接用 `font1x`，图上一个像素放大界面倍数个屏幕像素，换样式时用 `--font-1x`：
+### 改字体、改某类文字的字号
+
+字体和常用的文字颜色都在 [text.css](/src/ui/text.css) 里定，别的样式只写 `font: var(--text-…)` 或 `font: inherit`，不写 `font-family`、`font-size`，也不直接用 `--font-…`。[text-style.test.ts](/src/ui/text-style.test.ts) 检查这一条。
+
+- 改某一类文字的字号（例如所有按钮）：改 `text.css` 里那个 `--text-…` 引用的 `--font-…`。
+- 改一类文字的颜色：改 `text.css` 里的 `--color-…`。
+- 换字体：名字和五张图的尺寸在 [bitmap-font.ts](/src/shared/bitmap-font.ts)，写进 CSS 变量的值在 [bitmap-font-css.ts](/src/ui/bitmap-font-css.ts) 的 `shorthand`；`text.css` 里另有启动页用的系统字体，和故事窗口换描边颜色用的字体名。
+- 某一处要换成另一类文字：改那一处样式引用的变量。
+
+原版 `createText`、`createMultiline` 用到的字号只有 6 到 9，按字号和界面倍数选图。下面这些地方不经过 `chooseFont`，直接用 `font1x`，图上一个像素放大界面倍数个屏幕像素，样式里用 `--text-number`：
 
 - 物品格的左上角、右上角、右下角：[ItemSlot.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/ItemSlot.java#topLeft,topRight,bottomRight)
 - 金币数：[GoldIndicator.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/GoldIndicator.java#tf)
@@ -36,17 +46,25 @@
 - 标题页的版本号：[TitleScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/TitleScene.java#create)
 - 排行榜的名次：[RankingsScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/RankingsScene.java#position)
 
-只有在字号等于「`base` × 整数倍 ÷ 屏幕密度」、并且文字起点落在整数个屏幕像素上时才锐利，`applyUiFonts` 给出的字号满足前一条。
+只有在字号等于「`base` × 整数倍 ÷ 屏幕密度」、并且文字起点落在整数个屏幕像素上时才锐利。`applyUiFonts` 给出的字号满足前一条。居中和百分比宽度会让起点落在半个像素上，WebKit 会发虚，CSS 又算不出「居中以后再取整」，所以 [snap-text.ts](/src/ui/snap-text.ts) 在页面内容、窗口大小或界面倍数变了以后量一遍，用 `transform` 把偏了的文字挪回整数个屏幕像素。居中的多行文字要逐行挪，这样的文字用 [Words.tsx](/src/ui/widgets/Words.tsx) 把每个词单独成一个元素。
 
-换样式时要处理：
+字体里每个字的步进都含负的字距，一段文字最后那一个字因此伸出排版宽度之外 1 个图上像素（`font3x` 是 2 个）；原版量宽度时把它加回来：[BitmapText.java](/pd.ignore/original/PD-classes/com/watabou/noosa/BitmapText.java#measure)。`snap-text.ts` 按每个元素实际用的字体给它右边加上这么宽的内边距，靠右的文字才不超出边缘，居中的文字才不偏右。样式里不用管。
+
+和原版排版不同的地方：
 
 - 换行的文字每行第一个词之后的部分，比原版靠左一个字距（图上 1 像素，`font3x` 是 2 像素）。原版换行时只有每行第一个空格少算一次字距，从第二个空格起和字体一致，所以差距不随词数累加：[BitmapTextMultiline.java](/pd.ignore/original/PD-classes/com/watabou/noosa/BitmapTextMultiline.java#addSymbol,addSpace)。这个差距可以接受，不补；不要给所有空格加 `word-spacing`。
-- 写 `font-synthesis: none`，避免浏览器给标题人工加粗、给 `<em>` 人工变斜；去掉现有的 `text-shadow`，字形自带描边。
-- 居中和百分比宽度可能让文字起点落在半个像素上，WebKit 会发虚。
+- 原版按基线在按钮里竖直居中，网页按整行的高度居中，文字高出原版一两个原版像素。
+
+颜色和字形：
+
+- 原版用 `hardlight` 把白色字形染色、黑描边不变，对应 CSS 的 `color`。原版用透明度让字变淡的地方（不能点的按钮、没选中的标签）用 `opacity`，描边跟着变淡。
+- 故事窗口的字是黑色、描边是羊皮纸的颜色：`text.css` 里用 `@font-palette-values` 换掉调色板第 0 个颜色。
+- 字形自带描边，样式里不加 `text-shadow`；`html` 上写了 `font-synthesis: none`，浏览器不给标题人工加粗、给强调文字人工变斜。强调文字只换颜色。
 
 限制：
 
-- 图里只有 96 个 ASCII 字符（空格到 `~`，加 `\u007F`），没有中文。界面自己加的 `★`（`StatusPane.tsx`，升级的星）和载入提示里的中文与 `…`（`App.tsx`）图里没有，会退回系统字体。
-- 只在 macOS 的 Chrome 和 WebKit（屏幕密度 1）上看过；Firefox、Windows、手机和其他屏幕密度没有在本项目的这套代码上试过。
+- 图里只有 96 个 ASCII 字符（空格到 `~`，加 `\u007F`），没有中文。载入提示和存档提示里的中文与 `…` 图里没有，会退回系统字体。
+- 字体载入失败时，`\uE000` 在系统字体里没有，钥匙和职业特点前面的记号画不出来。
+- 在 macOS 的 Chrome（屏幕密度 1）上逐页逐窗口看过；Firefox、Windows、手机和其他屏幕密度没有在本项目的这套代码上试过。
 
 许可：字形出自原版的图，生成的字体按原版素材对待，适用原版的 GPLv3，和图片一样不进版本库。生成字体的代码是本项目自己写的。

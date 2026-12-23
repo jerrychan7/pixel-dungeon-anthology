@@ -11,7 +11,7 @@ import { clickOnPress, pressSound } from './click';
 import { pressHandlers } from './press-handlers';
 import { splitHighlighted } from './highlight';
 import { keyAction } from './key-action';
-import { greenBars, slotClasses, slotLabel, splitDepthMark } from './item-slot';
+import { greenBars, shownText, slotClasses, slotLabel } from './item-slot';
 import { createLongPress, LONG_PRESS_MS } from './long-press';
 import { applyUiScale, uiPixel } from './scale';
 import { spriteStyle } from './sprite-style';
@@ -237,10 +237,49 @@ test('长按处理后没有收到点击，下一次键盘点击照常', () => {
   expect(clicks).toBe(1);
 });
 
-test('钥匙左上角的层数记号从文字里拿掉', () => {
-  expect(splitDepthMark('7\u007F')).toEqual({ text: '7', depth: true });
-  expect(splitDepthMark('2/3')).toEqual({ text: '2/3', depth: false });
-  expect(splitDepthMark(null)).toEqual({ text: null, depth: false });
+test('钥匙左上角的层数记号换成字体里另放的那个字符', () => {
+  expect(shownText('7\u007F')).toBe('7\uE000');
+  expect(shownText('2/3')).toBe('2/3');
+  expect(shownText(null)).toBeNull();
+});
+
+test('按下时不能点的，松手时能点了也不算；键盘点击和下一次按下照常', () => {
+  let usable = false;
+  let clicks = 0;
+  let longs = 0;
+  const timers: (() => void)[] = [];
+  const press = createLongPress({
+    onClick: () => {
+      clicks += 1;
+    },
+    onLongPress: () => {
+      longs += 1;
+      return true;
+    },
+    enabled: () => usable,
+    schedule: (run) => {
+      timers.push(run);
+      return () => {};
+    },
+  });
+  press.press();
+  usable = true;
+  expect(timers).toHaveLength(0);
+  press.release();
+  press.click();
+  expect([clicks, longs]).toEqual([0, 0]);
+
+  usable = false;
+  press.press();
+  usable = true;
+  press.release();
+  press.click(true);
+  expect(clicks).toBe(1);
+
+  press.press();
+  press.release();
+  press.click();
+  expect(clicks).toBe(2);
 });
 
 test('占位格用穿着的底色，plain 的格子不要底色和偏色', () => {

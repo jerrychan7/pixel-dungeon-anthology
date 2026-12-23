@@ -11,21 +11,20 @@ export function greenBars(durability: number): number {
   return Math.min(DURABILITY_BARS, Math.max(0, Math.round(DURABILITY_BARS * durability)));
 }
 
-// 钥匙左上角的文字末尾带 U+007F，原版的位图字体把它画成表示层数的小图。系统字体画不出来，
-// 这里拿掉它，由格子改画 Icons.DEPTH。
+// 钥匙左上角的文字末尾带 U+007F，原版的位图字体把它画成表示层数的小图。WebKit 把这个字符画成空白，
+// 所以网页字体在 U+E000 放了同一个字形，画出来以前换过去。
 const DEPTH_MARK = '\u007F';
 
-export function splitDepthMark(text: string | null): { text: string | null; depth: boolean } {
-  const depth = text?.includes(DEPTH_MARK) === true;
-  return { text: depth ? text.replace(DEPTH_MARK, '') : text, depth };
+export function shownText(text: string | null): string | null {
+  return text?.replace(DEPTH_MARK, '\uE000') ?? null;
 }
 
 /** 读屏软件读出的名称：格子里画出来的信息都写成字。 */
 export function slotLabel(item: ItemView): string {
   const parts = [item.name];
   if (item.topLeft !== null && item.topLeft !== '') {
-    const { text, depth } = splitDepthMark(item.topLeft);
-    parts.push(depth ? `depth ${text}` : (text ?? ''));
+    const { topLeft } = item;
+    parts.push(topLeft.includes(DEPTH_MARK) ? `depth ${topLeft.replace(DEPTH_MARK, '')}` : topLeft);
   }
   if (item.strength !== null) {
     const strength = item.strength.text.replace(/[:?]/g, '');

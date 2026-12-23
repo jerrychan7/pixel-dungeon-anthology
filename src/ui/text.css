@@ -1,0 +1,76 @@
+/*
+ * 界面文字的字体和常用颜色都在这个文件里定。别的样式只用下面按用途命名的变量，
+ * 写成 font: var(--text-…)，要跟着外层走的写 font: inherit。text-style.test.ts 检查这一条。
+ *
+ * --font-6 到 --font-9 和 --font-1x 由 bitmap-font-css.ts 按界面倍数写在根元素上，
+ * 数字是原版传给 createText、createMultiline 的字号，--font-1x 是原版直接用 font1x 的地方。
+ */
+
+html {
+  /* 位图字体写上去以前（启动中的几页）用系统自带的字体。 */
+  font-family: system-ui, sans-serif;
+  /* 界面的位图字体只有一种粗细和字形，不让浏览器人工加粗、变斜。 */
+  font-synthesis: none;
+}
+
+:root {
+  /* 窗口里的正文、日志 */
+  --text-body: var(--font-6);
+  /* 按钮下面的第二行小字、徽章列表的每一行 */
+  --text-caption: var(--font-6);
+  /* 羊皮纸上的故事 */
+  --text-story: var(--font-7);
+  /* 从排行榜点开的那一局窗口里的数据和物品名 */
+  --text-ranking-detail: var(--font-7);
+  /* 整段的说明：关于页、护身符页、徽章说明、选项窗口的正文、提示条、排行榜的局数 */
+  --text-paragraph: var(--font-8);
+  /* 列表里的一行，原版字号 8：图鉴、英雄窗口的数值和状态 */
+  --text-list-medium: var(--font-8);
+  /* 窗口和页面的标题 */
+  --text-title: var(--font-9);
+  /* 按钮、勾选框、标签页、标题页的四个入口、职业名 */
+  --text-button: var(--font-9);
+  /* 列表里的一行，原版字号 9：排行榜页、日志簿 */
+  --text-list-large: var(--font-9);
+  /* 单独占一处的一句话：过场、女猎手的解锁条件 */
+  --text-message: var(--font-9);
+  /* 角上的数字：物品格、状态栏、标签、金币、版本号、名次、层数 */
+  --text-number: var(--font-1x);
+
+  --color-text: #fff;
+  /* 标题、强调的字、焦点框 */
+  --color-title: #ffff44;
+  --color-highlight: #ff0;
+  --color-bright: #ffff88;
+  --color-pale: #cacfc2;
+  --color-muted: #ccc;
+  --color-degraded: #ff4444;
+  --color-upgraded: #44ff44;
+  --color-warning: #ff8800;
+}
+
+/* 故事窗口的字：调色板第 0 个颜色是字形的黑描边，换成羊皮纸的颜色。每种字体各写一条。 */
+@font-palette-values --pd-parchment {
+  font-family: pd-font1x;
+  override-colors: 0 rgb(196 186 158);
+}
+
+@font-palette-values --pd-parchment {
+  font-family: pd-font15x;
+  override-colors: 0 rgb(196 186 158);
+}
+
+@font-palette-values --pd-parchment {
+  font-family: pd-font2x;
+  override-colors: 0 rgb(196 186 158);
+}
+
+@font-palette-values --pd-parchment {
+  font-family: pd-font25x;
+  override-colors: 0 rgb(196 186 158);
+}
+
+@font-palette-values --pd-parchment {
+  font-family: pd-font3x;
+  override-colors: 0 rgb(196 186 158);
+}

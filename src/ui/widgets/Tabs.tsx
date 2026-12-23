@@ -75,7 +75,7 @@ export function Tabs(props: {
                 }
               }}
             >
-              <Show when={tab.icon} fallback={tab.label}>
+              <Show when={tab.icon} fallback={<span class="pd-tab-text">{tab.label}</span>}>
                 {(icon) => <Icon rect={icon()} />}
               </Show>
             </button>

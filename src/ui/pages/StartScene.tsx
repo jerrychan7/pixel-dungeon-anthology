@@ -31,6 +31,7 @@ import {
   openIntro,
   openLockedChallenges,
 } from './start-windows';
+import { Words } from '../widgets/Words';
 import '../widgets/widgets.css';
 import './pages.css';
 import './scenes.css';
@@ -219,7 +220,7 @@ export function StartScene(props: {
           when={buttons().kind !== 'locked'}
           fallback={
             <p class="pd-unlock">
-              To unlock this character class, slay the 3rd boss with any other class
+              <Words text="To unlock this character class, slay the 3rd boss with any other class" />
             </p>
           }
         >

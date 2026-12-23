@@ -4,6 +4,7 @@ import { Assets } from '@content/Assets';
 import { gridRect } from '@content/sheets';
 import { BadgeStar } from '../widgets/BadgeStar';
 import { Icon } from '../widgets/Icon';
+import { Words } from '../widgets/Words';
 import './windows.css';
 
 export const badgeRect = (image: number) => gridRect(Assets.BADGES, 16, image);
@@ -15,7 +16,9 @@ export function WndBadge(props: { image: number; description: string }) {
         <Icon rect={badgeRect(props.image)} class="pd-badge-large" />
         <BadgeStar image={props.image} scale={2} />
       </span>
-      <p class="pd-text">{props.description}</p>
+      <p class="pd-text">
+        <Words text={props.description} />
+      </p>
     </div>
   );
 }

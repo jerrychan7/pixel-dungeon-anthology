@@ -1,10 +1,10 @@
 /*
- * 全站共用的基础样式。现在只有一张占位页面，所以只定字体、行高和页面边距。
+ * 全站共用的基础样式。字体和文字颜色在 text.css。
  */
 
+@import './text.css';
+
 html {
-  /* 用系统自带的字体，中西文都能直接显示，不用另外下载字体文件。 */
-  font-family: system-ui, sans-serif;
   line-height: 1.6;
 }
 

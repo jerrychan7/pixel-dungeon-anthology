@@ -4,6 +4,8 @@
   inset: 0;
   pointer-events: none;
   overflow: hidden;
+  color: var(--color-text);
+  font: var(--text-body);
 }
 .pd-hud button,
 .pd-toast {
@@ -14,7 +16,7 @@
   position: absolute;
   inset: 0 0 auto;
   height: calc(var(--px) * 32);
-  font-size: calc(var(--px) * 6);
+  font: var(--text-number);
 }
 .pd-status-frame {
   position: absolute;
@@ -34,6 +36,7 @@
   border: 0;
   background: none;
   color: inherit;
+  font: inherit;
 }
 .pd-avatar {
   left: 0;
@@ -86,8 +89,10 @@
   image-rendering: pixelated;
 }
 .pd-level {
-  left: calc(var(--px) * 24);
-  top: calc(var(--px) * 22);
+  /* 水平中心在 27.5 处。 */
+  left: calc(var(--px) * 27.5);
+  top: calc(var(--px) * 25);
+  translate: -50% 0;
   color: #ffeba4;
 }
 /* 头像那么大的一块，和头像叠在一起。 */
@@ -131,8 +136,8 @@
 .pd-depth,
 .pd-keys {
   right: calc(var(--px) * 42);
-  top: calc(var(--px) * 5);
-  color: #cacfc2;
+  top: calc(var(--px) * 6);
+  color: var(--color-pale);
 }
 .pd-keys {
   right: calc(var(--px) * 26);
@@ -188,8 +193,8 @@
   justify-content: center;
   gap: var(--px);
   padding: 0;
-  color: #fff;
-  font-size: calc(var(--px) * 6);
+  color: var(--color-text);
+  font: var(--text-number);
 }
 .pd-tag > :not(.pd-tag-flash) {
   position: relative;
@@ -245,9 +250,6 @@
   min-width: 0;
   position: relative;
   padding-left: var(--px);
-  font-size: calc(var(--px) * 6);
-  line-height: 1.2;
-  text-shadow: 0 var(--px) 0 #000;
 }
 .pd-log p {
   margin: 0;
@@ -260,7 +262,7 @@
   visibility: hidden;
 }
 .pd-log-info {
-  color: #fff;
+  color: var(--color-text);
 }
 .pd-log-positive {
   color: #0f0;
@@ -269,10 +271,10 @@
   color: #f00;
 }
 .pd-log-warning {
-  color: #f80;
+  color: var(--color-warning);
 }
 .pd-log-highlight {
-  color: #ff0;
+  color: var(--color-highlight);
 }
 .pd-toast {
   /* 原版的提示条最后加进场景，盖在日志、攻击按钮和工具栏上面。 */
@@ -287,7 +289,7 @@
   display: flex;
   align-items: center;
   gap: calc(var(--px) * 2);
-  font-size: calc(var(--px) * 8);
+  font: var(--text-paragraph);
 }
 .pd-toast button {
   padding: 0;
@@ -366,9 +368,8 @@
   position: absolute;
   inset: auto 0 0;
   text-align: center;
-  line-height: 1;
-  color: #ff0;
-  font-size: calc(var(--px) * 6);
+  color: var(--color-highlight);
+  font: var(--text-number);
   pointer-events: none;
   animation: pd-gold 2s forwards;
 }

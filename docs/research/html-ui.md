@@ -127,7 +127,7 @@
 
 [QuickSlot.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/QuickSlot.java#QuickSlot,TXT_SELECT_ITEM,primary:39-39,secondary:40-40,itemInSlot,slot,crossB,createChildren,layout) 外面的工具按钮只提供底图和位置。[Toolbar.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/Toolbar.java#QuickslotTool,slot,createChildren:302-307,layout:310-313,enable:316-319)
 
-- 钥匙的 `status()` 末尾是字符 `\u007F`，原版的位图字体把它画成一个图形，系统字体里没有，界面现在换成别的符号。系统字体将替换为[由原版字体图生成的字体](../architecture/tech-stack.md#界面文字用的字体)，替换以后改用这个字体里的 `\uE000`。
+- 钥匙的 `status()` 末尾是字符 `\u007F`，原版的位图字体把它画成一个图形。界面显示前换成[由原版字体图生成的字体](../architecture/tech-stack.md#界面文字用的字体)里的 `\uE000`。
 - 里面是一个物品格。物品能用（有数量，并且在身上）时，点它调用 `tapQuickslot`；空的、用完的、不在身上的，点了打开选物品的窗口，范围是 `quickslot`，选好以后调用 `setQuickslot`。长按总是打开选物品的窗口。[QuickSlot.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/QuickSlot.java#onClick:125-127,onLongClick:130-133,onSelect,L81-L103) 用完的格子变淡，但点击会落到外面那层按钮上，所以仍然有反应。
 - 按下能用的格子时只把物品图标提白（`lightness(0.7)`），三个角的文字不变。[QuickSlot.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/QuickSlot.java#createChildren)
 - 能不能用除了在 `quickslotChanged` 时更新，英雄每次从没准备好变成准备好时也要重读：原版这时给每个工具按钮调用 `enable`，快捷栏跟着重算。只靠事件的话，事件发出时装备可能还没放到位。[Toolbar.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/Toolbar.java#update,enable:316-319)
@@ -149,7 +149,7 @@
 - 英雄准备好、没有麻痹的每一帧都断开，所以每个回合的消息另起一段。[GameLog.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/GameLog.java#newLine) [GameScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/GameScene.java#update) 网页版在每帧 `hud()` 以后做。
 - 监听者只在地牢界面存在时登记，要在 `enterLevel()` 之前登记好，进层的几条消息在那里面发出。
 - 段落跨楼层保留，开新局和读档时清空。[GameLog.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/GameLog.java#Entry,text,color,wipe)
-- 行数取决于宽度和字体。HTML 里要量：渲染以后用元素高度除以行高。现在用的是系统字体，将替换为[由原版字体图生成的字体](../architecture/tech-stack.md#界面文字用的字体)，替换以后每行的字数会变。
+- 行数取决于宽度和字体。HTML 里要量：渲染以后用元素高度除以行高。字体是[由原版字体图生成的字体](../architecture/tech-stack.md#界面文字用的字体)，一般在启动时载好，量到的就是实际的行数。字体超时以后才载到时，已经在屏幕上的段落按系统字体数的行数不会马上重算，可能超过三行，到下一条消息进来时按新字体重新数。
 
 ## 选格子的提示
 
@@ -165,7 +165,7 @@
 - 首领被击败、游戏结束的横幅：从一种颜色淡入，停一段时间，再淡出。游戏结束的横幅不淡出。[Banner.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/Banner.java#Banner,State,FADE_IN,STATIC,FADE_OUT,state,time,color,fadeTime,showTime,show:47-56,show:58-60,update) 由 `bossSlain`、`gameOver` 触发，声音一起放。[GameScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/GameScene.java#showBanner,gameOver,bossSlain) 横幅不挡点击。
 - 横幅的图从一张图里切，标题页和选职业页的标题也在里面。[BannerSprites.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/effects/BannerSprites.java#BannerSprites,Type,PIXEL_DUNGEON,BOSS_SLAIN,GAME_OVER,SELECT_YOUR_HERO,PIXEL_DUNGEON_SIGNS,get)
 - 得到徽章：图标从很大缩小并淡入，停一秒，淡出，有声音，停住时闪一下星光。后一个顶掉前一个。[BadgeBanner.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/effects/BadgeBanner.java#BadgeBanner,State,FADE_IN,STATIC,FADE_OUT,state,DEFAULT_SCALE,FADE_IN_TIME,STATIC_TIME,FADE_OUT_TIME,index,time,atlas,current,update,kill,show,image) 由 `badge` 事件触发，在地牢和结局页都可能出现，所以放在页面的外层，不属于某一页。[PixelScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/PixelScene.java#showBadge)
-- 窗口用 `showModal()`，进浏览器的顶层，普通元素不管 `z-index` 多大都会被它盖住，原版的横幅和徽章却显示在窗口上面。两种横幅的外层用 `popover="manual"`：显示时调用 `showPopover()`；横幅还没消失时又打开了窗口，要在窗口显示之后 `hidePopover()` 再 `showPopover()`，把它重新排到最上面。
+- 窗口用 `showModal()`，进浏览器的顶层，普通元素不管 `z-index` 多大都会被它盖住，原版的横幅和徽章却显示在已经开着的窗口上面。所以每个横幅出现时各放进一个新的 `popover="manual"` 外层并调用 `showPopover()`；之后打开的窗口盖住它，和原版后加进场景的画在上面一样。
 - 星光在图标的哪一点上，按图标编号查表。[BadgeBanner.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/effects/BadgeBanner.java#highlight) 徽章页和徽章窗口也用这张表。它是内容数据。
 
 ## 按键

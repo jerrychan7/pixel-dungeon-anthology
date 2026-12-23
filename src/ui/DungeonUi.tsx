@@ -84,6 +84,7 @@ function dialog(data: DataOf<'dialog'>): JSX.Element {
       title={question.title}
       titleTone={question.titleTone}
       text={question.text}
+      largeText={question.largeText}
       options={question.options}
       onOption={data.onOption}
     />
@@ -232,7 +233,6 @@ export function DungeonHud(props: {
   return (
     <Hud
       hud={props.hud}
-      windows={props.session.stack}
       prompt={prompt()}
       onPromptClose={() => {
         props.session.closePrompt();

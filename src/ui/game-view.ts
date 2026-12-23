@@ -37,6 +37,7 @@ import { createSession, type Session } from './game-session';
 import { setSettingsGame } from './windows/settings-game';
 import { createHud, type HudState } from './hud/hud-state';
 import { listenToLog, wipeLog } from './hud/log-store';
+import { applyUiFonts } from './bitmap-font-css';
 import { applyUiScale } from './widgets/scale';
 
 /** 画面跑起来以后交给页面的界面部分。 */
@@ -186,6 +187,7 @@ function startDungeon({ images, launch, switchScene, exit, onError, ui }: Dungeo
       ui.onEnter(queries.currentGame().heroClass);
       // 界面的像素和画面默认倍数下的一样大。
       applyUiScale(document.documentElement, this.defaultZoom, window.devicePixelRatio);
+      applyUiFonts(document.documentElement, this.defaultZoom, window.devicePixelRatio);
       ui.onHud(hud);
     }
 

@@ -11,6 +11,8 @@ export interface LongPressOptions {
   readonly onClick: () => void;
   /** 返回有没有处理 */
   readonly onLongPress?: (() => boolean) | undefined;
+  /** 按下时能不能点。返回假时这一次按下整个不算，松手时就算能点了也不算。 */
+  readonly enabled?: (() => boolean) | undefined;
   /** 定时器，测试时换掉。返回取消它的函数。 */
   readonly schedule?: (run: () => void, ms: number) => () => void;
 }
@@ -38,6 +40,7 @@ export function createLongPress(options: LongPressOptions): LongPress {
   let cancel: (() => void) | null = null;
   let pressing = false;
   let handled = false;
+  let ignored = false;
 
   const release = (): void => {
     pressing = false;
@@ -49,8 +52,9 @@ export function createLongPress(options: LongPressOptions): LongPress {
     press() {
       release();
       handled = false;
+      ignored = options.enabled?.() === false;
       pressing = true;
-      if (options.onLongPress !== undefined) {
+      if (!ignored && options.onLongPress !== undefined) {
         cancel = schedule(() => {
           cancel = null;
           handled = options.onLongPress?.() ?? false;
@@ -64,8 +68,9 @@ export function createLongPress(options: LongPressOptions): LongPress {
     click(byKeyboard = false) {
       // 浏览器在抬起以后才发 click。长按处理后移出按钮再松开不会有 click，
       // handled 留到了下一次，键盘的点击不能看它。
-      const skip = handled && !byKeyboard;
+      const skip = (handled || ignored) && !byKeyboard;
       handled = false;
+      ignored = false;
       if (!skip) {
         options.onClick();
       }

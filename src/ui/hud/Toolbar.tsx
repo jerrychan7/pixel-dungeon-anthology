@@ -26,6 +26,9 @@ function Tool(props: {
     props.onLongPress === undefined
       ? undefined
       : () => longPressUnlessDisabled(props.disabled, () => props.onLongPress?.()),
+    undefined,
+    // 原版不能点的按钮收不到按下，中途变得能点了，这一次也不算。
+    () => !props.disabled,
   );
   return (
     <button

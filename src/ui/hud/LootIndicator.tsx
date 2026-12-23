@@ -1,11 +1,8 @@
 // 对应 [LootIndicator.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/LootIndicator.java#LootIndicator,slot,lastItem,lastQuantity,createChildren,layout,update)。
 
-import { Icons } from '@content/Icons';
 import type { LootView } from '@logic/queries/hud';
-import { Show } from 'solid-js';
-import { Icon } from '../widgets/Icon';
 import { ItemIcon } from '../widgets/ItemIcon';
-import { splitDepthMark } from '../widgets/item-slot';
+import { shownText } from '../widgets/item-slot';
 import { Tag } from './Tag';
 
 export function LootIndicator(props: { loot: LootView; disabled: boolean; onClick: () => void }) {
@@ -15,15 +12,13 @@ export function LootIndicator(props: { loot: LootView; disabled: boolean; onClic
       label="Pick up"
       flashKey={`${props.loot.key} ${props.loot.topLeft ?? ''}`}
       disabled={props.disabled}
+      // 原版的物品格不能点时收不到按下，中途变得能点了，这一次也不算。另外两个标签只看松手时。
+      enabled={() => !props.disabled}
       onClick={props.onClick}
     >
-      <span class="pd-tag-count">
-        {splitDepthMark(props.loot.topLeft).text}
-        <Show when={splitDepthMark(props.loot.topLeft).depth}>
-          <Icon rect={Icons.DEPTH} />
-        </Show>
-      </span>
       <ItemIcon look={props.loot.look} />
+      {/* 放在图后面，层数记号才不被钥匙的图盖住。 */}
+      <span class="pd-tag-count">{shownText(props.loot.topLeft)}</span>
     </Tag>
   );
 }

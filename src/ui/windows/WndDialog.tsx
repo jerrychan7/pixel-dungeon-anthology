@@ -22,8 +22,19 @@ export interface WndDialogProps {
   readonly title: string;
   readonly titleTone?: 'degraded' | 'upgraded' | 'broken' | undefined;
   readonly text: string;
+  /** 配重石的问题有图标，正文也用大字 */
+  readonly largeText?: boolean | undefined;
   readonly options?: readonly { readonly label: string; readonly enabled: boolean }[];
   readonly onOption?: (index: number) => void;
+}
+
+/** 原版这个问题的正文是不是字号 8：没有图标、有标题的是 WndOptions；配重石的另外标明。 */
+export function largeText(props: {
+  readonly title: string;
+  readonly icon?: unknown;
+  readonly largeText?: boolean | undefined;
+}): boolean {
+  return props.largeText === true || (props.title !== '' && props.icon === undefined);
 }
 
 export function WndDialog(props: WndDialogProps) {
@@ -33,7 +44,8 @@ export function WndDialog(props: WndDialogProps) {
         <IconTitle icon={props.icon} title={props.title} tone={props.titleTone} />
       </Show>
       <Show when={props.text !== ''}>
-        <HighlightedText text={props.text} />
+        {/* 没有图标、有标题的是原版的 WndOptions，它的正文大两号。 */}
+        <HighlightedText text={props.text} large={largeText(props)} />
       </Show>
       <For each={props.options ?? []}>
         {(option, index) => (

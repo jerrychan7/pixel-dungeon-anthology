@@ -13,9 +13,11 @@ export function pressHandlers(
   onClick: () => void,
   onLongPress?: () => boolean,
   onPress?: () => boolean | void,
+  /** 见 LongPressOptions.enabled */
+  enabled?: () => boolean,
 ) {
   const sound = pressSound(() => onPress?.());
-  const press = createLongPress({ onClick, onLongPress });
+  const press = createLongPress({ onClick, onLongPress, enabled });
   // 按钮在长按中途被拿掉时收不到抬起事件，定时器要在这里取消。
   if (getOwner() !== null) {
     onCleanup(() => {

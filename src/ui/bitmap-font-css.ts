@@ -1,6 +1,6 @@
 // 界面里怎样用原版的字体：按界面倍数给每个原版字号选一种字体，写成 CSS 变量。新写的。
 // 字体文件按「部署的根路径 + ASSET_PATH + bitmapFontFile(名字)」取，做法见
-// docs/architecture/tech-stack.md 的「界面文字用的字体」一节。现在样式和页面都还没有用到这里。
+// docs/architecture/tech-stack.md 的「界面文字用的字体」一节。字体在 load-fonts.ts 里载入。
 
 import { chooseFontSheet, FONT_SHEETS, type FontSheet } from '@shared/bitmap-font';
 

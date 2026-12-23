@@ -13,12 +13,12 @@ export function WndJournal(props: { entries: readonly JournalEntry[] }) {
     <>
       <h2 class="pd-title pd-centered">Journal</h2>
       <ScrollList label="Journal">
-        <ul class="pd-rows">
+        <ul class="pd-rows pd-journal">
           <For each={props.entries}>
             {(entry) => (
               <li class={entry.current ? 'pd-current' : undefined}>
                 <span class="pd-row-text">{entry.text}</span>
-                {entry.depth}
+                <span class="pd-journal-depth">{entry.depth}</span>
                 <Icon rect={Icons.DEPTH} />
               </li>
             )}

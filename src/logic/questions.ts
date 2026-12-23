@@ -37,6 +37,8 @@ export type Question =
       /** 不写是普通标题；交易窗口按物品的等级和损坏情况变色 */
       readonly titleTone?: 'degraded' | 'upgraded' | 'broken';
       readonly text: string;
+      /** 正文用大两号的字（原版字号 8 而不是 6）。没有图标、有标题的问题不用写，界面本来就用大字 */
+      readonly largeText?: boolean;
       readonly options: readonly { readonly label: string; readonly enabled: boolean }[];
       /** 能不能不选就关掉 */
       readonly closable: boolean;

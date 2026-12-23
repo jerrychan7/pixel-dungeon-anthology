@@ -1,0 +1,113 @@
+// 界面上文字的两处修正，排版完量一遍再改元素的样式，全站只在这一处做。新写的。
+// 一、起点挪到整数个屏幕像素上。居中和百分比宽度会让起点落在半个像素上，位图字体这时发虚，
+// 而 CSS 算不出「居中以后再取整」。
+// 二、补上最后一个字的字距。字体里每个字的步进都含负的字距，一段文字最后那一个字因此伸出
+// 排版宽度之外；原版量宽度时把它加回来。
+// 对应 [BitmapText.java](/pd.ignore/original/PD-classes/com/watabou/noosa/BitmapText.java#measure)。
+
+import { FONT_SHEETS } from '@shared/bitmap-font';
+import { bitmapFontFamily } from './bitmap-font-css';
+
+/** 从 position 挪到最近的整数个屏幕像素要加多少。单位是 CSS 像素。 */
+export function snapOffset(position: number, density: number): number {
+  return Math.round(position * density) / density - position;
+}
+
+/** 文字伸出排版宽度多少 CSS 像素。参数是计算样式里的 font-family 和以像素计的 font-size。 */
+export function overhang(fontFamily: string, fontSize: number): number {
+  const first = fontFamily.split(',')[0]?.replaceAll('"', '').trim();
+  const sheet = Object.values(FONT_SHEETS).find(({ name }) => bitmapFontFamily(name) === first);
+  return sheet === undefined ? 0 : (-sheet.tracking * fontSize) / sheet.base;
+}
+
+/** 直接带着文字、能用 transform 挪动的元素，按文档里的先后。 */
+function textElements(root: Element): HTMLElement[] {
+  const found = new Set<HTMLElement>();
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  for (let node = walker.nextNode(); node !== null; node = walker.nextNode()) {
+    if (node.textContent?.trim() === '') {
+      continue;
+    }
+    let element = node.parentElement;
+    // transform 对行内元素不起作用，挪它外面那一层。
+    while (element !== null && getComputedStyle(element).display === 'inline') {
+      element = element.parentElement;
+    }
+    if (element !== null) {
+      found.add(element);
+    }
+  }
+  return [...found];
+}
+
+function firstTextRect(element: Element): DOMRect | undefined {
+  const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+  for (let node = walker.nextNode(); node !== null; node = walker.nextNode()) {
+    if (node.textContent?.trim() !== '') {
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      return range.getClientRects()[0];
+    }
+  }
+  return undefined;
+}
+
+function snap(root: Element): void {
+  const elements = textElements(root);
+  // 先全部放回原处，量到的才是排版给的位置。
+  for (const element of elements) {
+    element.style.transform = '';
+    element.style.paddingRight = '';
+  }
+  const measured = elements.map((element) => {
+    const style = getComputedStyle(element);
+    return {
+      element,
+      // .pd-word 是居中的多行文字里的一个词：整行的宽度在外层，这里只能把每个词左移一半。
+      word: element.classList.contains('pd-word'),
+      extra: overhang(style.fontFamily, Number.parseFloat(style.fontSize)),
+      padding: Number.parseFloat(style.paddingRight),
+    };
+  });
+  for (const { element, word, extra, padding } of measured) {
+    if (!word && extra > 0) {
+      // 右边多留出伸出去的那一截：靠右的文字不再超出，居中的左移一半。
+      element.style.paddingRight = `${padding + extra}px`;
+    }
+  }
+  const density = window.devicePixelRatio;
+  // 按先外后里的次序：外层挪过以后，里层量到的位置已经带上了它。
+  for (const { element, word, extra } of measured) {
+    const rect = firstTextRect(element);
+    if (rect === undefined) {
+      continue;
+    }
+    const shift = word ? -extra / 2 : 0;
+    const x = shift + snapOffset(rect.x + shift, density);
+    const y = snapOffset(rect.y, density);
+    if (Math.abs(x) > 0.01 || Math.abs(y) > 0.01) {
+      element.style.transform = `translate(${x}px, ${y}px)`;
+    }
+  }
+}
+
+/** 整个页面只接一次。 */
+export function keepTextSharp(): void {
+  const run = (): void => {
+    snap(document.body);
+  };
+  // MutationObserver 的回调在改动页面的那段代码跑完以后、浏览器画出来以前执行，
+  // 所以帧循环里改的文字当帧就对齐。这里自己只改 style，下面不监听它，不会循环。
+  const observer = new MutationObserver(run);
+  observer.observe(document.body, {
+    subtree: true,
+    childList: true,
+    characterData: true,
+    attributeFilter: ['class', 'open', 'hidden'],
+  });
+  // 界面倍数写在根元素的 style 上。
+  observer.observe(document.documentElement, { attributeFilter: ['style'] });
+  window.addEventListener('resize', run);
+  document.fonts.addEventListener('loadingdone', run);
+  run();
+}

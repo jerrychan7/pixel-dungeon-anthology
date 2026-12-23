@@ -6,7 +6,6 @@ import type { JSX } from '@solidjs/web';
 import type { CharLook } from '@logic/GameEvent';
 import { Show } from 'solid-js';
 import { clickOnPress } from '../widgets/click';
-import { TopLayer } from '../widgets/TopLayer';
 import { AttackIndicator } from './AttackIndicator';
 import { BadgeBanner } from './BadgeBanner';
 import { Banner } from './Banner';
@@ -30,8 +29,6 @@ import './hud.css';
 
 export interface HudProps {
   readonly hud: HudState;
-  /** 窗口栈，横幅要盖在窗口上面 */
-  readonly windows: { subscribe(listener: () => void): () => void };
   /** 选格子的提示；null 时不显示 */
   readonly prompt: string | null;
   readonly onPromptClose: () => void;
@@ -133,10 +130,8 @@ export function Hud(props: HudProps) {
           }
         />
       </div>
-      <TopLayer windows={props.windows}>
-        <Banner banner={props.hud.banner()} />
-        <BadgeBanner badge={props.hud.badge()} />
-      </TopLayer>
+      <Banner banner={props.hud.banner()} />
+      <BadgeBanner badge={props.hud.badge()} />
       {/* 原版只能从菜单开新局；这里死了以后在横幅下面另放一个同样的按钮。 */}
       <Show when={props.hud.banner()?.kind === 'gameOver'}>
         <button
