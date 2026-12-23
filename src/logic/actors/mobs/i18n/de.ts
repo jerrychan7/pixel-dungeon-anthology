@@ -57,7 +57,7 @@ export default {
   },
   DM300: {
     name: 'DM-300',
-    desc: 'Diese Maschine wurde vor vielen Jahrhunderten von den Zwergen erschaffen. Die Zwerge begannen damit, ihre Maschinen durch Golems, Elementare und sogar Dämonen zu ersetzen. Dies führte möglicherweise zum Niedergang ihrer Zivilisation. Der DM-300 und ähnliche Maschinen wurden üblicherweise für Bau- und Minenarbeiten genutzt, manchmal auch zur Stadtverteidigung.',
+    desc: 'Diese Maschine wurde vor vielen Jahrhunderten von den Zwergen erschaffen. Die Zwerge begannen damit, ihre Maschinen durch Golems, Elementare und sogar Dämonen zu ersetzen. Dies führte schließlich zum Niedergang ihrer Zivilisation. Der DM-300 und ähnliche Maschinen wurden üblicherweise für Bau- und Minenarbeiten genutzt, manchmal auch zur Stadtverteidigung.',
     otherName: 'DM-350',
     repairs: 'Der DM-300 repariert sich selbst!',
     missionFailed: 'Mission gescheitert. Herunterfahren eingeleitet.',
@@ -110,7 +110,7 @@ export default {
   },
   Mimic: {
     name: 'Mimik',
-    desc: 'Mimiks sind magische Wesen, die jede beliebige Gestalt annehmen können. In Verliesen wählen sie fast immer die Gestalt einer Schatztruhe, weil sie wissen, wie man Abenteurer anlockt.',
+    desc: 'Mimiks sind magische Wesen, die jede beliebige Gestalt annehmen können. In Dungeons wählen sie fast immer die Gestalt einer Schatztruhe, weil sie wissen, wie man Abenteurer anlockt.',
   },
   Monk: {
     name: 'Zwergenmönch',

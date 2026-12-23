@@ -8,9 +8,9 @@ export default {
   Sign: {
     deadEnd: '¡¿Qué haces aquí?!',
     tip1: 'No sobreestimes tu fuerza, usa armas y armaduras que puedas manejar.',
-    tip2: 'No todas las puertas en el calabozo son visibles a primera vista. Si estás atascado, busca puertas escondidas.',
+    tip2: 'No todas las puertas en la mazmorra son visibles a primera vista. Si estás atascado, busca puertas escondidas.',
     tip3: 'Recuerda que aumentar tu fuerza no es la única manera de acceder a mejor equipamiento, puedes ir por el otro lado bajando su requisito de fuerza con Pergaminos de Mejora.',
-    tip4: 'Puedes gastar tu oro en las tiendas de los niveles más profundos de la mazmorra. La primera está en el nivel 6.',
+    tip4: 'Puedes gastar tu oro en las tiendas de los pisos más profundos de la mazmorra. La primera está en el piso 6.',
     tip5: '¡Cuidado con Gú!',
     tip6: 'Pixel-Mart - ¡todo lo que necesitas para una aventura exitosa!',
     tip7: 'Identifica tus pociones y pergaminos tan pronto como puedas. No lo dejes para cuando de verdad los necesites.',
@@ -25,7 +25,7 @@ export default {
       'No tiene sentido poseer más de un Ankh al mismo tiempo, porque los perderás al resucitar.',
     tip15:
       '¡PELIGRO! ¡La maquinaria pesada puede causar lesiones, pérdida de extremidades o la muerte!',
-    tip16: 'Pixel-Mart. Una vida más segura en el calabozo.',
+    tip16: 'Pixel-Mart. Una vida más segura en la mazmorra.',
     tip17: 'Cuando mejoras un arma encantada, existe la posibilidad de destruir ese encantamiento.',
     tip18:
       'Las armas y las armaduras se deterioran más rápido que las varitas y los anillos, pero hay más maneras de arreglarlas.',

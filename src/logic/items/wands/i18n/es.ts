@@ -16,7 +16,7 @@ export default {
     identify: 'Ya conoces bien este objeto: {item}.',
     prompt: 'Escoge una dirección para disparar',
     broken: '{item} (se rompió)',
-    unknownName: 'varita {wood}',
+    unknownName: 'varita de {wood}',
     woods: {
       holly: 'acebo',
       yew: 'tejo',
@@ -103,6 +103,6 @@ export default {
     name: 'Varita de Teletransportación',
     teleported: '{name} ha teletransportado a {target} a algún lugar',
     nothing: 'no ha pasado nada',
-    info: 'Un disparo de esta varita teletransportará a una criatura en contra de su voluntad a un lugar al azar en el mismo nivel.',
+    info: 'Un disparo de esta varita teletransportará a una criatura en contra de su voluntad a un lugar al azar en el mismo piso.',
   },
 } satisfies Translation<typeof en, 'es'>;

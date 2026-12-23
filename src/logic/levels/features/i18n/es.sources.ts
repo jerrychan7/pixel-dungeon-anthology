@@ -9,7 +9,10 @@ export default {
   'Sign.tip1': ['remixed', 'Dungeon_Tips_0'],
   'Sign.tip2': {
     from: ['remixed', 'Dungeon_Tips_1'],
-    edits: [['estas', 'estás']],
+    edits: [
+      ['estas', 'estás'],
+      ['el calabozo', 'la mazmorra'],
+    ],
     reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
   },
   'Sign.tip3': ['remixed', 'Dungeon_Tips_2'],
@@ -59,7 +62,11 @@ export default {
     reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
   },
   'Sign.tip15': ['remixed', 'Dungeon_Tips_14'],
-  'Sign.tip16': ['remixed', 'Dungeon_Tips_15'],
+  'Sign.tip16': {
+    from: ['remixed', 'Dungeon_Tips_15'],
+    edits: [['el calabozo', 'la mazmorra']],
+    reason: '按术语对照表统一叫法',
+  },
   'Sign.tip17': {
     from: ['remixed', 'Dungeon_Tips_16'],
     edits: [['actualizas', 'mejoras']],

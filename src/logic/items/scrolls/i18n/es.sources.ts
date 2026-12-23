@@ -63,9 +63,17 @@ export default {
   },
   'ScrollOfLullaby.many': ['remixed', 'ScrollOfLullaby_Info3'],
   'ScrollOfLullaby.info': ['remixed', 'ScrollOfLullaby_Info'],
-  'ScrollOfMagicMapping.layout': ['shattered', 'items.scrolls.scrollofmagicmapping.layout'],
+  'ScrollOfMagicMapping.layout': {
+    from: ['shattered', 'items.scrolls.scrollofmagicmapping.layout'],
+    edits: [['del nivel', 'del piso']],
+    reason: '按术语对照表统一楼层的叫法，和角色、物品的等级分开',
+  },
   'ScrollOfMagicMapping.name': ['shattered', 'items.scrolls.scrollofmagicmapping.name'],
-  'ScrollOfMagicMapping.info': ['shattered', 'items.scrolls.scrollofmagicmapping.desc'],
+  'ScrollOfMagicMapping.info': {
+    from: ['shattered', 'items.scrolls.scrollofmagicmapping.desc'],
+    edits: [['del nivel', 'del piso']],
+    reason: '按术语对照表统一楼层的叫法，和角色、物品的等级分开',
+  },
   'ScrollOfMirrorImage.name': ['shattered', 'items.scrolls.scrollofmirrorimage.name'],
   'ScrollOfMirrorImage.info': ['remixed', 'ScrollOfMirrorImage_Info'],
   'ScrollOfPsionicBlast.name': {
@@ -94,7 +102,11 @@ export default {
     edits: [['eliminara', 'eliminará']],
     reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
   },
-  'ScrollOfTeleportation.teleported': ['shattered', 'items.scrolls.scrollofteleportation.tele'],
+  'ScrollOfTeleportation.teleported': {
+    from: ['shattered', 'items.scrolls.scrollofteleportation.tele'],
+    edits: [['del nivel', 'del piso']],
+    reason: '按术语对照表统一楼层的叫法，和角色、物品的等级分开',
+  },
   'ScrollOfTeleportation.noTeleport': {
     from: ['remixed', 'ScrollOfTeleportation_NoTeleport'],
     edits: [['¡El', '¡La']],
@@ -103,7 +115,10 @@ export default {
   'ScrollOfTeleportation.name': ['shattered', 'items.scrolls.scrollofteleportation.name'],
   'ScrollOfTeleportation.info': {
     from: ['remixed', 'ScrollOfTeleportation_Info'],
-    edits: [['mas', 'más']],
+    edits: [
+      ['mas', 'más'],
+      ['en el nivel actual', 'en el piso actual'],
+    ],
     reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
   },
   'ScrollOfTerror.name': ['shattered', 'items.scrolls.scrollofterror.name'],

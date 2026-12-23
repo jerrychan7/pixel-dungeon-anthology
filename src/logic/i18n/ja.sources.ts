@@ -11,7 +11,7 @@ export default {
   'Journal.wellOfHealth': ['shattered', 'journal.notes$landmark.well_of_health'],
   'Journal.wellOfAwareness': ['shattered', 'journal.notes$landmark.well_of_awareness'],
   'Journal.wellOfTransmutation': ['remixed', 'Journal_WellTransmut'],
-  'Journal.alchemy': { own: '按译名表（remixed:Journal_Alchemy）' },
+  'Journal.alchemy': { own: '按译名表（remixed:Journal_Alchemy），未经母语者审校' },
   'Journal.garden': ['shattered', 'journal.notes$landmark.garden'],
   'Journal.statue': ['shattered', 'actors.mobs.statue.name'],
   'Journal.ghost': ['shattered', 'actors.mobs.npcs.ghost.name'],

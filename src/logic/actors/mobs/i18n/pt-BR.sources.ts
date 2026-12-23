@@ -57,7 +57,10 @@ export default {
   'DM300.name': ['shattered', 'actors.mobs.dm300.name'],
   'DM300.desc': {
     from: ['remixed', 'DM300_Desc'],
-    edits: [['foram', 'eram']],
+    edits: [
+      ['foram', 'eram'],
+      ['Eventualmente', 'Com o tempo'],
+    ],
     reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
   },
   'DM300.otherName': {
@@ -255,6 +258,7 @@ export default {
         'apenas uma outra estátua feia deste calabouço, mas os seus olhos vermelhos podem ser vistos à distância. Enquanto a estátua em si é feita de pedra, o _%s_ que está empunhando parece bem',
         'só mais uma estátua feia deste calabouço, mas seus olhos vermelhos brilhantes a denunciam. Embora a estátua em si seja de pedra, a arma que ela empunha, _{weapon}_, parece',
       ],
+      ['deste calabouço', 'desta masmorra'],
     ],
     reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
   },
@@ -293,6 +297,7 @@ export default {
         'de luz do dia. Há muito tempo, esses ladrões loucos e bandidos se esqueceram',
         'da luz do dia. Há muito tempo, esses ladrões loucos e bandidos se esqueceram de',
       ],
+      ['Níveis mais profundos', 'Andares mais profundos'],
     ],
     reason: '按术语表、上下文和原版意思改过；按术语对照表、对照英文核对意思，改错译、错字和语法',
   },

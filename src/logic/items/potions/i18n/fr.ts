@@ -68,9 +68,9 @@ export default {
   },
   PotionOfMindVision: {
     name: 'potion de vision spirituelle',
-    desc: "Après l'avoir bue, votre esprit deviendra en phase avec l'empreinte psychique des autres créatures, vous permettant de ressentir leur présence à travers les murs. Cette potion vous permet aussi de voir derrière les murs ou les portes.",
+    desc: "Après l'avoir bue, votre esprit deviendra en phase avec l'empreinte psychique des créatures lointaines, vous permettant de ressentir leur présence à travers les murs. Cette potion vous permet aussi de voir derrière les murs ou les portes.",
     others: 'Vous arrivez à ressentir la présence des esprits des autres créatures !',
-    alone: 'Vous semblez capable de deviner que vous êtes seul dans ce niveau pour le moment.',
+    alone: 'Vous semblez capable de deviner que vous êtes seul à cet étage pour le moment.',
   },
   PotionOfParalyticGas: {
     name: 'potion de gaz paralysant',

@@ -129,7 +129,11 @@ export default {
     reason: '对着英文复读后改正，统一用字、标点和术语',
   },
   'WandOfTeleportation.nothing': ['remixed', 'WandOfAmok_Info1'],
-  'WandOfTeleportation.info': ['remixed', 'WandOfTeleportation_Info'],
+  'WandOfTeleportation.info': {
+    from: ['remixed', 'WandOfTeleportation_Info'],
+    edits: [['現在の階層', '現在の階']],
+    reason: '按术语对照表统一楼层的叫法，和角色、物品的等级分开',
+  },
   'Wand.identify': { own: '自译，未经母语者审校' },
   'Wand.broken': { own: '自译，未经母语者审校' },
   'WandOfAmok.info': ['remixed', 'WandOfAmok_Info'],

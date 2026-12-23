@@ -69,9 +69,17 @@ export default {
     reason: '按术语表统一称呼和写法',
   },
   'ScrollOfLullaby.info': ['remixed', 'ScrollOfLullaby_Info'],
-  'ScrollOfMagicMapping.layout': ['shattered', 'items.scrolls.scrollofmagicmapping.layout'],
+  'ScrollOfMagicMapping.layout': {
+    from: ['shattered', 'items.scrolls.scrollofmagicmapping.layout'],
+    edits: [['階層', '階']],
+    reason: '按术语对照表统一楼层的叫法，和角色、物品的等级分开',
+  },
   'ScrollOfMagicMapping.name': ['shattered', 'items.scrolls.scrollofmagicmapping.name'],
-  'ScrollOfMagicMapping.info': ['shattered', 'items.scrolls.scrollofmagicmapping.desc'],
+  'ScrollOfMagicMapping.info': {
+    from: ['shattered', 'items.scrolls.scrollofmagicmapping.desc'],
+    edits: [['階層', '階']],
+    reason: '按术语对照表统一楼层的叫法，和角色、物品的等级分开',
+  },
   'ScrollOfMirrorImage.name': ['shattered', 'items.scrolls.scrollofmirrorimage.name'],
   'ScrollOfMirrorImage.info': {
     from: ['remixed', 'ScrollOfMirrorImage_Info'],
@@ -129,12 +137,19 @@ export default {
     ],
     reason: '按术语表统一称呼和写法；对着英文复读后改正，统一用字、标点和术语',
   },
-  'ScrollOfTeleportation.teleported': ['shattered', 'items.scrolls.scrollofteleportation.tele'],
+  'ScrollOfTeleportation.teleported': {
+    from: ['shattered', 'items.scrolls.scrollofteleportation.tele'],
+    edits: [['階層の別の場所', '同じ階の別の場所']],
+    reason: '按术语对照表统一楼层的叫法，和角色、物品的等级分开',
+  },
   'ScrollOfTeleportation.noTeleport': ['remixed', 'ScrollOfTeleportation_NoTeleport'],
   'ScrollOfTeleportation.name': ['shattered', 'items.scrolls.scrollofteleportation.name'],
   'ScrollOfTeleportation.info': {
     from: ['remixed', 'ScrollOfTeleportation_Info'],
-    edits: [['階層内', 'ダンジョンの階層内']],
+    edits: [
+      ['階層内', 'ダンジョンの階層内'],
+      ['ダンジョンの階層内の', 'ダンジョンの同じ階の'],
+    ],
     reason: '按术语表统一称呼和写法',
   },
   'ScrollOfTerror.name': ['shattered', 'items.scrolls.scrollofterror.name'],

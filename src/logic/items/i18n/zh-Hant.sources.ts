@@ -27,7 +27,7 @@ export default {
   },
   'ArmorKit.name': ['remixed', 'ArmorKit_Name'],
   'Bomb.name': ['shattered', 'items.bombs.bomb.name'],
-  'DewVial.autoDrink': { own: '逐条改：原译意思反了（自译）' },
+  'DewVial.autoDrink': { own: '逐条改：原译意思反了（自译），未经母语者审校' },
   'DewVial.collected': {
     from: ['remixed', 'DewVial_Collected'],
     edits: [['您將露水收集到了露水瓶裏。', '你將一滴露珠收進了露珠瓶。']],

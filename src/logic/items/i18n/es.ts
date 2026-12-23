@@ -68,7 +68,7 @@ export default {
       'El aura psíquica de las criaturas cercanas no te permite usar la baliza de lloyd en este momento.',
     set: 'La baliza de lloyd está correctamente fijada en tu ubicación actual, ahora puedes regresar aquí en cualquier momento.',
     info: 'La baliza de Lloyd es un complicado aparato mágico, que te permite regresar a un lugar en el que ya habías estado.',
-    setAt: '\n\nEsta baliza fue fijada en alguna parte del nivel {depth} de la mazmorra.',
+    setAt: '\n\nEsta baliza fue fijada en alguna parte del piso {depth} de la mazmorra.',
     name: 'baliza de lloyd',
   },
   TomeOfMastery: {

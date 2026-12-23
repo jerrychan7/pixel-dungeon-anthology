@@ -35,7 +35,7 @@ export default {
   'Level.emptyWellName': ['shattered', 'levels.level.empty_well_name'],
   'Level.statueName': ['shattered', 'levels.level.statue_name'],
   'Level.toxicTrapName': {
-    own: '按译名表（remixed:Level_TileToxicTrap）',
+    own: '按译名表（remixed:Level_TileToxicTrap），未经母语者审校',
   },
   'Level.fireTrapName': ['remixed', 'Level_TileFireTrap'],
   'Level.paralyticTrapName': ['remixed', 'Level_TileParalyticTrap'],

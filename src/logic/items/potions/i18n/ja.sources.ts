@@ -60,7 +60,11 @@ export default {
   'PotionOfMindVision.name': ['shattered', 'items.potions.potionofmindvision.name'],
   'PotionOfMindVision.desc': ['shattered', 'items.potions.potionofmindvision.desc'],
   'PotionOfMindVision.others': ['shattered', 'items.potions.potionofmindvision.see_mobs'],
-  'PotionOfMindVision.alone': ['shattered', 'items.potions.potionofmindvision.see_none'],
+  'PotionOfMindVision.alone': {
+    from: ['shattered', 'items.potions.potionofmindvision.see_none'],
+    edits: [['階層', '階']],
+    reason: '按术语对照表统一楼层的叫法，和角色、物品的等级分开',
+  },
   'PotionOfParalyticGas.name': ['shattered', 'items.potions.potionofparalyticgas.name'],
   'PotionOfParalyticGas.desc': ['shattered', 'items.potions.potionofparalyticgas.desc'],
   'PotionOfPurity.name': ['remixed', 'PotionOfPurity_Name'],

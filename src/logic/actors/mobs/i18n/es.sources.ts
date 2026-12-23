@@ -36,7 +36,11 @@ export default {
     edits: [['esquivado', 'esquivó']],
     reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
   },
-  'Bat.desc': ['remixed', 'Bat_Desc'],
+  'Bat.desc': {
+    from: ['remixed', 'Bat_Desc'],
+    edits: [['ataque consecutivo', 'ataque que acierta']],
+    reason: '对照英文改错译、漏译',
+  },
   'Brute.name': ['shattered', 'actors.mobs.brute.name'],
   'Brute.desc': ['remixed', 'Brute_Desc'],
   'Brute.enraged': {
@@ -304,6 +308,7 @@ export default {
     edits: [
       ['siempre tienen un sitio oculto para', 'siempre han sido escondite de'],
       ['quienes son', 'quiénes son'],
+      ['Los niveles más bajos', 'Los pisos más bajos'],
     ],
     reason: '按术语表、上下文和原版意思改过',
   },

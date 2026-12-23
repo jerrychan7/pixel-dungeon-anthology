@@ -135,7 +135,10 @@ export default {
   },
   'WndStory.sewers': {
     from: ['remixed', 'WndStory_Sewers'],
-    edits: [['太多', '']],
+    edits: [
+      ['太多', ''],
+      ['这些地层', '这些楼层'],
+    ],
     reason: '取自 remixed 的 WndStory_Sewers，删去「太多」：原版这句没有 much',
   },
   'WndStory.prison': ['remixed', 'WndStory_Prision'],

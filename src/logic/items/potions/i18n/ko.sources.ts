@@ -80,7 +80,10 @@ export default {
   'PotionOfMindVision.name': ['shattered', 'items.potions.potionofmindvision.name'],
   'PotionOfMindVision.desc': {
     from: ['shattered', 'items.potions.potionofmindvision.desc'],
-    edits: [['이 용액을', '이 물약을']],
+    edits: [
+      ['이 용액을', '이 물약을'],
+      ['근처의 생물체', '멀리 있는 생물체'],
+    ],
     reason: '按术语表统一用词',
   },
   'PotionOfMindVision.others': {

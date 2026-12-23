@@ -7,7 +7,7 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   Wand: {
-    wood: '이 가는 {wood} 마법 막대는 오래된 것 같습니다. 사용했을 때 어떤 일이 일어날까요?',
+    wood: '이 가는 {wood} 마법 막대는 만지면 따뜻합니다. 사용했을 때 어떤 일이 일어날까요?',
     damage: '이 마법 막대를 근접무기로 사용할때 평균 피해는 타격당 {damage} 입니다.',
     weapon: '당신은 이 마법 막대를 근접 무기로 사용할 수 있습니다.',
     fizzles: '당신의 마법 막대가 지글거리는 것을 보아 충전량이 바닥난 것 같습니다.',

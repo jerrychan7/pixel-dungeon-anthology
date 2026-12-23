@@ -73,7 +73,7 @@ export default {
     reason: '对着英文复读后改正，统一用字、标点和术语',
   },
   'WndSettings.scaleUp': {
-    own: '本项目自写的文字：remixed 的「平滑界面」和这个开关的效果（把界面放大）不符',
+    own: '本项目自写的文字：remixed 的「平滑界面」和这个开关的效果（把界面放大）不符，未经母语者审校',
   },
   'WndSettings.immersive': {
     from: ['remixed', 'WndSettings_Immersive'],

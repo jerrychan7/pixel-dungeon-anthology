@@ -43,9 +43,9 @@ export default {
     info: 'Una melodía tranquilizadora sumirá en un sueño profundo a todas las criaturas en tu campo de visión, permitiéndote efectuar un ataque por sorpresa sobre ellas.',
   },
   ScrollOfMagicMapping: {
-    layout: 'Ahora eres consciente del mapeado del nivel.',
+    layout: 'Ahora eres consciente del mapeado del piso.',
     name: 'pergamino de mapeo mágico',
-    info: 'Cuando se lea este pergamino, se grabará en tu memoria una imagen de claridad cristalina, alertándote sobre el mapeado del nivel y revelando todos los secretos ocultos. Las ubicaciones de los ítems y criaturas seguirán siendo desconocidas.',
+    info: 'Cuando se lea este pergamino, se grabará en tu memoria una imagen de claridad cristalina, alertándote sobre el mapeado del piso y revelando todos los secretos ocultos. Las ubicaciones de los ítems y criaturas seguirán siendo desconocidas.',
   },
   ScrollOfMirrorImage: {
     name: 'pergamino de reflejo',
@@ -71,10 +71,10 @@ export default {
     info: 'El encantamiento en este pergamino eliminará instantáneamente cualquier encantamiento maligno que te impida deshacerte de tus armas, armaduras, anillos y objetos.',
   },
   ScrollOfTeleportation: {
-    teleported: 'En un abrir y cerrar de ojos, fuiste teletransportado a otra ubicación del nivel.',
+    teleported: 'En un abrir y cerrar de ojos, fuiste teletransportado a otra ubicación del piso.',
     noTeleport: '¡La fuerte aura mágica de este lugar impide que te teletransportes!',
     name: 'pergamino de teletransporte',
-    info: 'El hechizo en este pergamino transporta instantáneamente al lector a un lugar al azar en el nivel actual de la mazmorra. Puede ser utilizado para escapar de una situación peligrosa, pero un lector poco afortunado podría transportarse a sí mismo a un lugar aún más peligroso.',
+    info: 'El hechizo en este pergamino transporta instantáneamente al lector a un lugar al azar en el piso actual de la mazmorra. Puede ser utilizado para escapar de una situación peligrosa, pero un lector poco afortunado podría transportarse a sí mismo a un lugar aún más peligroso.',
   },
   ScrollOfTerror: {
     name: 'pergamino de terror',
@@ -92,6 +92,6 @@ export default {
   ScrollOfWipeOut: {
     blinded: 'No puedes leer un pergamino estando cegado.',
     name: 'pergamino de aniquilación',
-    info: 'Lee este pergamino para desatar la ira de los espíritus de la mazmorra y matar todo lo que hay en el nivel actual. Bueno, casi todo. Puede que algunas de las criaturas más poderosas no se vean afectadas.',
+    info: 'Lee este pergamino para desatar la ira de los espíritus de la mazmorra y matar todo lo que hay en el piso actual. Bueno, casi todo. Puede que algunas de las criaturas más poderosas no se vean afectadas.',
   },
 } satisfies Translation<typeof en, 'es'>;

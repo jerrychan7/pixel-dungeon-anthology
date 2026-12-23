@@ -81,6 +81,7 @@ export default {
   'LloydsBeacon.info': ['remixed', 'LloidsBeacon_Info'],
   'LloydsBeacon.setAt': {
     from: ['shattered', 'items.artifacts.lloydsbeacon.desc_set'],
+    edits: [['del nivel', 'del piso']],
     reason: '只差引号和空白',
   },
   'LloydsBeacon.name': ['shattered', 'items.artifacts.lloydsbeacon.name'],

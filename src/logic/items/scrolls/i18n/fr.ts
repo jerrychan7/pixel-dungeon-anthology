@@ -44,9 +44,9 @@ export default {
     info: "Une mélodie apaisante endormira toutes les créatures de votre champ de vision, vous donnant l'opportunité de fuir ou de faire une attaque surprise.",
   },
   ScrollOfMagicMapping: {
-    layout: 'Vous connaissez maintenant la disposition du niveau.',
+    layout: "Vous connaissez maintenant la disposition de l'étage.",
     name: 'parchemin de cartographie magique',
-    info: "Une fois lu, ce parchemin imprimera dans votre mémoire une image d'une clarté limpide révélant le plan du niveau ainsi que ses plus sombres secrets. L'emplacement des objets et des créatures demeurera inconnu.",
+    info: "Une fois lu, ce parchemin imprimera dans votre mémoire une image d'une clarté limpide révélant le plan de l'étage ainsi que ses plus sombres secrets. L'emplacement des objets et des créatures demeurera inconnu.",
   },
   ScrollOfMirrorImage: {
     name: "parchemin d'image-miroir",

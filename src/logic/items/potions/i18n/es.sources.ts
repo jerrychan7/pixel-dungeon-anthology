@@ -91,6 +91,7 @@ export default {
         'puedes decir que estás solo en este nivel por el momento.',
         'sabes que ahora mismo estás solo en este nivel.',
       ],
+      ['este nivel', 'este piso'],
     ],
     reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
   },

@@ -36,7 +36,11 @@ export default {
   'Ring.broken': {
     own: '自译，未经母语者审校',
   },
-  'Ring.unknownName': ['remixed', 'Ring_Name'],
+  'Ring.unknownName': {
+    from: ['remixed', 'Ring_Name'],
+    edits: [['anneau de %s', 'anneau %s']],
+    reason: '对照英文改语法：填进去的词要接得通',
+  },
   'Ring.unknownInfo': {
     from: ['remixed', 'Ring_Info'],
     edits: [
@@ -64,18 +68,66 @@ export default {
     reason:
       '按术语对照表、统一称呼、填入名字用原形，订正原译文；按评审意见订正拼写、标点、语法和误译',
   },
-  'Ring.gems.diamond': ['remixed', 'Ring_Gems_0'],
-  'Ring.gems.opal': ['remixed', 'Ring_Gems_1'],
-  'Ring.gems.garnet': ['remixed', 'Ring_Gems_2'],
-  'Ring.gems.ruby': ['remixed', 'Ring_Gems_3'],
-  'Ring.gems.amethyst': ['remixed', 'Ring_Gems_4'],
-  'Ring.gems.topaz': ['remixed', 'Ring_Gems_5'],
-  'Ring.gems.onyx': ['remixed', 'Ring_Gems_6'],
-  'Ring.gems.tourmaline': ['remixed', 'Ring_Gems_7'],
-  'Ring.gems.emerald': ['remixed', 'Ring_Gems_8'],
-  'Ring.gems.sapphire': ['remixed', 'Ring_Gems_9'],
-  'Ring.gems.quartz': ['remixed', 'Ring_Gems_10'],
-  'Ring.gems.agate': ['remixed', 'Ring_Gems_11'],
+  'Ring.gems.diamond': {
+    from: ['remixed', 'Ring_Gems_0'],
+    edits: [['diamant', 'de diamant']],
+    reason: '对照英文改语法：填进去的词要接得通',
+  },
+  'Ring.gems.opal': {
+    from: ['remixed', 'Ring_Gems_1'],
+    edits: [['opale', "d'opale"]],
+    reason: '对照英文改语法：填进去的词要接得通',
+  },
+  'Ring.gems.garnet': {
+    from: ['remixed', 'Ring_Gems_2'],
+    edits: [['grenat', 'de grenat']],
+    reason: '对照英文改语法：填进去的词要接得通',
+  },
+  'Ring.gems.ruby': {
+    from: ['remixed', 'Ring_Gems_3'],
+    edits: [['rubis', 'de rubis']],
+    reason: '对照英文改语法：填进去的词要接得通',
+  },
+  'Ring.gems.amethyst': {
+    from: ['remixed', 'Ring_Gems_4'],
+    edits: [['améthyste', "d'améthyste"]],
+    reason: '对照英文改语法：填进去的词要接得通',
+  },
+  'Ring.gems.topaz': {
+    from: ['remixed', 'Ring_Gems_5'],
+    edits: [['topaze', 'de topaze']],
+    reason: '对照英文改语法：填进去的词要接得通',
+  },
+  'Ring.gems.onyx': {
+    from: ['remixed', 'Ring_Gems_6'],
+    edits: [['onyx', "d'onyx"]],
+    reason: '对照英文改语法：填进去的词要接得通',
+  },
+  'Ring.gems.tourmaline': {
+    from: ['remixed', 'Ring_Gems_7'],
+    edits: [['tourmaline', 'de tourmaline']],
+    reason: '对照英文改语法：填进去的词要接得通',
+  },
+  'Ring.gems.emerald': {
+    from: ['remixed', 'Ring_Gems_8'],
+    edits: [['émeraude', "d'émeraude"]],
+    reason: '对照英文改语法：填进去的词要接得通',
+  },
+  'Ring.gems.sapphire': {
+    from: ['remixed', 'Ring_Gems_9'],
+    edits: [['saphir', 'de saphir']],
+    reason: '对照英文改语法：填进去的词要接得通',
+  },
+  'Ring.gems.quartz': {
+    from: ['remixed', 'Ring_Gems_10'],
+    edits: [['quartz', 'de quartz']],
+    reason: '对照英文改语法：填进去的词要接得通',
+  },
+  'Ring.gems.agate': {
+    from: ['remixed', 'Ring_Gems_11'],
+    edits: [['agate', "d'agate"]],
+    reason: '对照英文改语法：填进去的词要接得通',
+  },
   'RingOfAccuracy.name': {
     from: ['shattered', 'items.rings.ringofaccuracy.name'],
     edits: [['bague', 'anneau']],

@@ -7,8 +7,8 @@ import type { Translation } from '@shared/i18n';
 export default {
   Badges: {
     endorsed: 'Medalla obtenida: {badge}.',
-    newSuper: 'Nuevo super logro: {badge}',
-    new: 'Nuevo logro: {badge}',
+    newSuper: 'Nueva supermedalla: {badge}',
+    new: 'Nueva medalla: {badge}',
   },
   GameQueries: {
     itemGone: 'El objeto ya no está',
@@ -27,8 +27,8 @@ export default {
     imp: 'diablillo ambicioso',
   },
   LevelChange: {
-    welcome: '¡Bienvenido al nivel {depth} de Pixel Dungeon!',
-    welcomeBack: '¡Bienvenido de vuelta al nivel {depth} de Pixel Dungeon!',
+    welcome: '¡Bienvenido al piso {depth} de Pixel Dungeon!',
+    welcomeBack: '¡Bienvenido de vuelta al piso {depth} de Pixel Dungeon!',
     nightMode: '¡Ten cuidado, ya que la mazmorra es aún más peligrosa de noche!',
     chasm: 'Tus pasos hacen eco a través de la mazmorra.',
     water: 'Oyes el agua salpicando a tu alrededor.',

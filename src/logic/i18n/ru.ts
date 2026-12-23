@@ -27,12 +27,12 @@ export default {
     imp: 'предприимчивый бес',
   },
   LevelChange: {
-    welcome: 'Добро пожаловать на уровень {depth} Pixel Dungeon!',
-    welcomeBack: 'С возвращением на уровень {depth} Pixel Dungeon!',
+    welcome: 'Добро пожаловать на этаж {depth} Pixel Dungeon!',
+    welcomeBack: 'С возвращением на этаж {depth} Pixel Dungeon!',
     nightMode: 'Будь начеку, ведь ночью подземелье куда опаснее!',
     chasm: 'Твои шаги эхом отдаются под сводами подземелья.',
     water: 'Ты слышишь плеск воды поблизости.',
     grass: 'Запах растительности заполняет воздух.',
-    secrets: 'Что-то подсказывает тебе, что на этом уровне немало тайников.',
+    secrets: 'Что-то подсказывает тебе, что на этом этаже немало тайников.',
   },
 } satisfies Translation<typeof en, 'ru'>;

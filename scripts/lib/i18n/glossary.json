@@ -247,6 +247,35 @@
       ]
     },
     {
+      "en": "badge",
+      "category": "机制用词",
+      "note": "徽章；德语侧栏放不下时缩写成 Abz.",
+      "pattern": "\\bbadges?\\b",
+      "tr": {
+        "zh-Hans": ["徽章"],
+        "zh-Hant": ["徽章"],
+        "ja": ["バッジ"],
+        "ko": ["배지"],
+        "ru": ["медаль", "медал"],
+        "de": ["Abzeichen"],
+        "fr": ["badge"],
+        "es": ["medalla"],
+        "pt-BR": ["emblema"]
+      },
+      "except": [
+        {
+          "lang": "de",
+          "where": "ui/windows:BadgesList.title",
+          "reason": "标签页放不下，缩写成 Abz."
+        },
+        {
+          "lang": "de",
+          "where": "ui/windows:WndRanking.badges",
+          "reason": "标签页放不下，缩写成 Abz."
+        }
+      ]
+    },
+    {
       "en": "boss",
       "category": "机制用词",
       "note": "首领",
@@ -376,11 +405,11 @@
         "zh-Hant": ["層"],
         "ja": ["階"],
         "ko": ["층"],
-        "ru": ["уровень", "уров", "этаж", "глубин"],
+        "ru": ["этаж", "глубин"],
         "de": ["Ebene", "Tiefe"],
         "fr": ["étage", "profondeur"],
-        "es": ["nivel", "piso", "profundidad"],
-        "pt-BR": ["nível", "andar", "profundidade"]
+        "es": ["piso", "profundidad"],
+        "pt-BR": ["andar"]
       }
     },
     {
@@ -391,13 +420,13 @@
       "tr": {
         "zh-Hans": ["地牢"],
         "zh-Hant": ["地牢"],
-        "ja": ["ダンジョン", "地下牢"],
+        "ja": ["ダンジョン"],
         "ko": ["던전"],
-        "ru": ["подземелье", "подземель", "темниц"],
-        "de": ["Dungeon", "Verlies"],
+        "ru": ["подземелье", "подземель"],
+        "de": ["Dungeon"],
         "fr": ["donjon"],
-        "es": ["mazmorra", "calabozo"],
-        "pt-BR": ["masmorra", "calabouço"]
+        "es": ["mazmorra"],
+        "pt-BR": ["masmorra"]
       },
       "except": [
         {
@@ -4209,8 +4238,8 @@
         "ko": ["층 입구"],
         "ru": ["Вход на этаж"],
         "de": ["Ebeneneingang"],
-        "fr": ["Entrée du niveau"],
-        "es": ["Entrada del nivel"],
+        "fr": ["Entrée de l'étage"],
+        "es": ["Entrada del piso"],
         "pt-BR": ["Entrada do andar"]
       }
     },
@@ -4224,8 +4253,8 @@
         "ko": ["층 출구"],
         "ru": ["Выход с этажа"],
         "de": ["Ebenenausgang"],
-        "fr": ["Sortie du niveau"],
-        "es": ["Salida del nivel"],
+        "fr": ["Sortie de l'étage"],
+        "es": ["Salida del piso"],
         "pt-BR": ["Saída do andar"]
       }
     },
@@ -4438,10 +4467,10 @@
         "zh-Hant": ["鎖著的樓層出口"],
         "ja": ["施錠された階の出口"],
         "ko": ["잠긴 층 출구"],
-        "ru": ["Запертый выход с уровня"],
+        "ru": ["Запертый выход с этажа"],
         "de": ["Verschlossener Ebenenausgang"],
-        "fr": ["Sortie du niveau verrouillée"],
-        "es": ["Salida del nivel bloqueada"],
+        "fr": ["Sortie de l'étage verrouillée"],
+        "es": ["Salida del piso bloqueada"],
         "pt-BR": ["Saída do andar trancada"]
       }
     },
@@ -4668,10 +4697,10 @@
         "zh-Hant": ["開放的樓層出口"],
         "ja": ["解錠された階の出口"],
         "ko": ["열린 층 출구"],
-        "ru": ["Открытый выход с уровня"],
+        "ru": ["Открытый выход с этажа"],
         "de": ["Entriegelter Ebenenausgang"],
-        "fr": ["Sortie du niveau ouverte"],
-        "es": ["Salida del nivel desbloqueada"],
+        "fr": ["Sortie de l'étage ouverte"],
+        "es": ["Salida del piso desbloqueada"],
         "pt-BR": ["Saída do andar destrancada"]
       }
     },

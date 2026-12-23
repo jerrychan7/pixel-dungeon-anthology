@@ -57,7 +57,7 @@ export default {
   },
   DM300: {
     name: 'DM-300',
-    desc: 'Esta máquina foi criada pelos anões há vários séculos. Mais tarde, os anões começaram a substituir as máquinas por golems, elementais e até mesmo demônios. Eventualmente, isso levou sua civilização ao declínio. O DM-300 e máquinas semelhantes eram normalmente utilizados para a construção e mineração e, em alguns casos, para a defesa da cidade.',
+    desc: 'Esta máquina foi criada pelos anões há vários séculos. Mais tarde, os anões começaram a substituir as máquinas por golems, elementais e até mesmo demônios. Com o tempo, isso levou sua civilização ao declínio. O DM-300 e máquinas semelhantes eram normalmente utilizados para a construção e mineração e, em alguns casos, para a defesa da cidade.',
     otherName: 'DM-350',
     repairs: 'DM-300 está se consertando!',
     missionFailed: 'Missão falhou. Desligando.',
@@ -154,7 +154,7 @@ export default {
   },
   Statue: {
     name: 'estátua animada',
-    desc: 'Você poderia pensar que é só mais uma estátua feia deste calabouço, mas seus olhos vermelhos brilhantes a denunciam. Embora a estátua em si seja de pedra, a arma que ela empunha, _{weapon}_, parece real.',
+    desc: 'Você poderia pensar que é só mais uma estátua feia desta masmorra, mas seus olhos vermelhos brilhantes a denunciam. Embora a estátua em si seja de pedra, a arma que ela empunha, _{weapon}_, parece real.',
   },
   Succubus: {
     name: 'súcubo',
@@ -174,7 +174,7 @@ export default {
   },
   Thief: {
     name: 'ladrão louco',
-    desc: 'Níveis mais profundos da masmorra sempre foram um esconderijo para todos os tipos de criminosos. Nem todos eles conseguiram manter uma mente clara durante os longos períodos longe da luz do dia. Há muito tempo, esses ladrões loucos e bandidos se esqueceram de quem são e por que eles roubam.',
+    desc: 'Andares mais profundos da masmorra sempre foram um esconderijo para todos os tipos de criminosos. Nem todos eles conseguiram manter uma mente clara durante os longos períodos longe da luz do dia. Há muito tempo, esses ladrões loucos e bandidos se esqueceram de quem são e por que eles roubam.',
     stole: '{name} roubou {item} de você!',
     carries: '\n\n{name} está carregando _{item}_. Roubado, obviamente.',
   },

@@ -7,7 +7,7 @@ import type { Translation } from '@shared/i18n';
 export default {
   Badges: {
     endorsed: '取得徽章：{badge}',
-    newSuper: '新的超级勋章：{badge}',
+    newSuper: '新的超级徽章：{badge}',
     new: '新的徽章：{badge}',
   },
   GameQueries: { itemGone: '物品已经不在了' },

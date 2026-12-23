@@ -30,7 +30,10 @@ export default {
   },
   'WaterOfAwareness.procced': {
     from: ['remixed', 'WaterOfAwareness_Procced'],
-    edits: [['de este nivel y conoces sus secretos', 'del nivel y conoces todos sus secretos']],
+    edits: [
+      ['de este nivel y conoces sus secretos', 'del nivel y conoces todos sus secretos'],
+      ['objetos del nivel', 'objetos del piso'],
+    ],
     reason: '按术语表、上下文和原版意思改过',
   },
   'WaterOfAwareness.tileDesc': ['remixed', 'WaterOfAwareness_Info'],

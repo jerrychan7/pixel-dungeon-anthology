@@ -18,7 +18,10 @@ export default {
   },
   'IronKey.fromDepth': {
     from: ['remixed', 'IronKey_FromDepth'],
-    edits: [['do nível %d', 'de ferro do nível {depth}']],
+    edits: [
+      ['do nível %d', 'de ferro do nível {depth}'],
+      ['do nível', 'do andar'],
+    ],
     reason: '按术语对照表统一，顺带改错字和语法',
   },
   'IronKey.name': ['shattered', 'items.keys.ironkey.name'],

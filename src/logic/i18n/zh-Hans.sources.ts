@@ -6,7 +6,11 @@ import type { en } from './en';
 // 每条取自哪个仓库的哪一条；第三项是取用时去掉的后缀。own 是没照抄的原因。
 export default {
   'Badges.endorsed': ['remixed', 'Badges_Info1'],
-  'Badges.newSuper': ['remixed', 'Badges_Info2'],
+  'Badges.newSuper': {
+    from: ['remixed', 'Badges_Info2'],
+    edits: [['超级勋章', '超级徽章']],
+    reason: '按术语对照表统一叫法',
+  },
   'Badges.new': ['remixed', 'Badges_Info3'],
   'GameQueries.itemGone': { own: '本项目自己写的文字，自译' },
   'Journal.wellOfHealth': ['shattered', 'journal.notes$landmark.well_of_health'],

@@ -86,7 +86,10 @@ export default {
   'DM300.name': ['shattered', 'actors.mobs.dm300.name'],
   'DM300.desc': {
     from: ['remixed', 'DM300_Desc'],
-    edits: [['ie DM-300 und ander', 'er DM-300 und ähnlich']],
+    edits: [
+      ['ie DM-300 und ander', 'er DM-300 und ähnlich'],
+      ['möglicherweise', 'schließlich'],
+    ],
     reason: '按评审意见订正拼写、标点、语法和误译',
   },
   'DM300.otherName': {
@@ -187,6 +190,7 @@ export default {
         'cs sind magische Kreaturen, die jede beliebige Form annehmen können. In Verließen wählen sie fast immer die Form einer Schatztruhe, weil sie wissen das man damit Abenteurer zu sich locken kann',
         'ks sind magische Wesen, die jede beliebige Gestalt annehmen können. In Verliesen wählen sie fast immer die Gestalt einer Schatztruhe, weil sie wissen, wie man Abenteurer anlockt',
       ],
+      ['In Verliesen', 'In Dungeons'],
     ],
     reason: '订正原译文的错误，按术语对照表统一',
   },

@@ -82,7 +82,7 @@ export default {
       'Tras matar a un enemigo, el _Brujo_ consume su alma. Esto cura sus heridas y sacia su hambre.',
     battlemage: 'mago de batalla',
     battlemageDesc:
-      'Cuando lucha con una varita, el _Mago de Batalla_ inflige daño adicional dependiendo del número de cargas actual. Cada golpe consecutivo restaura 1 carga de su varita.',
+      'Cuando lucha con una varita, el _Mago de Batalla_ inflige daño adicional dependiendo del número de cargas actual. Cada golpe que acierta restaura 1 carga de su varita.',
     assassin: 'asesino',
     assassinDesc: 'Cuando ataca por sorpresa, el _Asesino_ inflige daño adicional a su objetivo.',
     freerunner: 'acróbata',

@@ -82,25 +82,25 @@ export default {
     noScrolls: 'Runas prohibidas',
   },
   ResultDescriptions: {
-    mob: 'Asesinado por {mob} en el nivel {depth}',
-    boss: 'Asesinado por el {boss} en el nivel {depth}',
-    wand: 'Asesinado por tu propia {wand} en el nivel {depth}',
-    glyph: 'Asesinado por el {glyph} en el nivel {depth}',
-    bomb: 'Muerto por la explosión de una bomba en el nivel {depth}',
-    trap: 'Asesinado por una descarga de {trap} en el nivel {depth}',
-    burning: 'Quemado hasta la muerte en el nivel {depth}',
-    hunger: 'Muerto de hambre en el nivel {depth}',
-    poison: 'Muerto por envenenamiento en el nivel {depth}',
-    gas: 'Muerto por gas tóxico en el nivel {depth}',
-    bleeding: 'Desangrado hasta morir en el nivel {depth}',
-    ooze: 'Asesinado por el cieno cáustico en el nivel {depth}',
-    fall: 'Muerto al caer en el nivel {depth}',
+    mob: 'Asesinado por {mob} en el piso {depth}',
+    boss: 'Asesinado por el {boss} en el piso {depth}',
+    wand: 'Asesinado por tu propia {wand} en el piso {depth}',
+    glyph: 'Asesinado por el {glyph} en el piso {depth}',
+    bomb: 'Muerto por la explosión de una bomba en el piso {depth}',
+    trap: 'Asesinado por una descarga de {trap} en el piso {depth}',
+    burning: 'Quemado hasta la muerte en el piso {depth}',
+    hunger: 'Muerto de hambre en el piso {depth}',
+    poison: 'Muerto por envenenamiento en el piso {depth}',
+    gas: 'Muerto por gas tóxico en el piso {depth}',
+    bleeding: 'Desangrado hasta morir en el piso {depth}',
+    ooze: 'Asesinado por el cieno cáustico en el piso {depth}',
+    fall: 'Muerto al caer en el piso {depth}',
     win: 'Obtenido el Amuleto de Yendor',
     viscosity: 'glifo de viscosidad',
   },
   WndStory: {
     sewers:
-      'La mazmorra descansa justo bajo la ciudad, y sus niveles superiores constituyen el alcantarillado de la misma. Al ser teóricamente parte de la ciudad, estos niveles no son muy peligrosos. Nadie diría que son un sitio seguro, pero al menos no encontrarás magia maligna por aquí.',
+      'La mazmorra descansa justo bajo la ciudad, y sus pisos superiores constituyen el alcantarillado de la misma. Al ser teóricamente parte de la ciudad, estos pisos no son muy peligrosos. Nadie diría que son un sitio seguro, pero al menos no encontrarás magia maligna por aquí.',
     prison:
       'Hace muchos años se construyó una prisión subterránea aquí, para los criminales más peligrosos. Entonces parecía una buena idea, porque era bastante difícil escapar de ahí. Pero pronto, unos vapores oscuros empezaron a ascender de las profundidades, enloqueciendo a guardias y prisioneros. Al final la prisión fue abandonada, pero algunos convictos quedaron atrapados aquí.',
     caves:
@@ -108,7 +108,7 @@ export default {
     metropolis:
       'La metrópolis de los enanos fue en otro tiempo la mayor de las ciudades-estado enanas. En su apogeo, el ejército mecanizado de los enanos logró repeler la invasión del viejo dios y su ejército demoníaco. Pero se dice que los guerreros que han regresado han traído consigo semillas de corrupción, y que esa victoria fue el inicio del fin para este reino subterráneo.',
     halls:
-      'En el pasado estos niveles fueron la periferia de la Metrópolis. Después de la victoria en la guerra contra el viejo dios, los enanos estaban demasiado debilitados para librarse de los demonios que quedaron. Poco a poco los demonios han ganado presencia en este lugar, y ahora se le conoce como Pasillos Demoníacos.\n\nMuy pocos aventureros han descendido tan lejos...',
+      'En el pasado estos pisos fueron la periferia de la Metrópolis. Después de la victoria en la guerra contra el viejo dios, los enanos estaban demasiado debilitados para librarse de los demonios que quedaron. Poco a poco los demonios han ganado presencia en este lugar, y ahora se le conoce como Pasillos Demoníacos.\n\nMuy pocos aventureros han descendido tan lejos...',
   },
   IntroScene: {
     text: 'Muchos héroes de todo tipo se han aventurado en la mazmorra antes que tú. Algunos de ellos han vuelto con tesoros y artefactos mágicos, pero de la mayoría no se ha vuelto a saber nada. Pero ninguno ha logrado recuperar el Amuleto de Yendor, el cual dicen que se encuentra escondido en las profundidades de la Mazmorra.\n\nCrees que estás listo para este desafío, pero aún más importante, sientes que la fortuna te sonríe. ¡Hora de empezar tu aventura!',

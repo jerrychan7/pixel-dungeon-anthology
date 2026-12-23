@@ -33,7 +33,7 @@ export default {
   'Level.emptyWellName': ['shattered', 'levels.level.empty_well_name'],
   'Level.statueName': ['shattered', 'levels.level.statue_name'],
   'Level.toxicTrapName': {
-    own: '按译名表（remixed:Level_TileToxicTrap）',
+    own: '按译名表（remixed:Level_TileToxicTrap），未经母语者审校',
   },
   'Level.fireTrapName': ['remixed', 'Level_TileFireTrap'],
   'Level.paralyticTrapName': {
@@ -42,10 +42,10 @@ export default {
     reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
   },
   'Level.poisonTrapName': {
-    own: '按译名表（remixed:Level_TilePoisonTrap）',
+    own: '按译名表（remixed:Level_TilePoisonTrap），未经母语者审校',
   },
   'Level.alarmTrapName': {
-    own: '按译名表（remixed:Level_TileAlarmTrap）',
+    own: '按译名表（remixed:Level_TileAlarmTrap），未经母语者审校',
   },
   'Level.lightningTrapName': ['remixed', 'LightningTrap_Name'],
   'Level.grippingTrapName': {
@@ -54,7 +54,7 @@ export default {
     reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
   },
   'Level.summoningTrapName': {
-    own: '按译名表（remixed:Level_TileSummoningTrap）',
+    own: '按译名表（remixed:Level_TileSummoningTrap），未经母语者审校',
   },
   'Level.inactiveTrapName': ['shattered', 'levels.level.inactive_trap_name'],
   'Level.bookshelfName': ['shattered', 'levels.level.bookshelf_name'],
@@ -66,7 +66,11 @@ export default {
   'Level.embersDesc': ['shattered', 'levels.level.embers_desc'],
   'Level.highGrassDesc': ['shattered', 'levels.level.high_grass_desc'],
   'Level.lockedDoorDesc': ['shattered', 'levels.level.locked_door_desc'],
-  'Level.lockedExitDesc': ['shattered', 'levels.level.locked_exit_desc'],
+  'Level.lockedExitDesc': {
+    from: ['shattered', 'levels.level.locked_exit_desc'],
+    edits: [['ao nível inferior', 'ao andar inferior']],
+    reason: '按术语对照表统一楼层的叫法，和角色、物品的等级分开',
+  },
   'Level.barricadeDesc': ['shattered', 'levels.level.barricade_desc'],
   'Level.signDesc': {
     own: '自译，未经母语者审校',
@@ -140,7 +144,11 @@ export default {
   'CityLevel.waterName': ['shattered', 'levels.citylevel.water_name'],
   'CityLevel.highGrassName': ['shattered', 'levels.citylevel.high_grass_name'],
   'CityLevel.entranceDesc': ['shattered', 'levels.citylevel.entrance_desc'],
-  'CityLevel.exitDesc': ['shattered', 'levels.citylevel.exit_desc'],
+  'CityLevel.exitDesc': {
+    from: ['shattered', 'levels.citylevel.exit_desc'],
+    edits: [['ao nível inferior', 'ao andar inferior']],
+    reason: '按术语对照表统一楼层的叫法，和角色、物品的等级分开',
+  },
   'CityLevel.decoDesc': ['shattered', 'levels.citylevel.deco_desc'],
   'CityLevel.carpetDesc': ['remixed', 'City_TileDescEmptySP'],
   'CityLevel.statueDesc': ['shattered', 'levels.citylevel.statue_desc'],
@@ -156,7 +164,11 @@ export default {
   'CityBossLevel.waterName': ['shattered', 'levels.citylevel.water_name'],
   'CityBossLevel.highGrassName': ['shattered', 'levels.citylevel.high_grass_name'],
   'CityBossLevel.entranceDesc': ['shattered', 'levels.citylevel.entrance_desc'],
-  'CityBossLevel.exitDesc': ['shattered', 'levels.citylevel.exit_desc'],
+  'CityBossLevel.exitDesc': {
+    from: ['shattered', 'levels.citylevel.exit_desc'],
+    edits: [['ao nível inferior', 'ao andar inferior']],
+    reason: '按术语对照表统一楼层的叫法，和角色、物品的等级分开',
+  },
   'CityBossLevel.decoDesc': ['shattered', 'levels.citylevel.deco_desc'],
   'CityBossLevel.carpetDesc': ['remixed', 'City_TileDescEmptySP'],
   'CityBossLevel.statueDesc': ['shattered', 'levels.citylevel.statue_desc'],
@@ -178,10 +190,10 @@ export default {
     own: '自译，未经母语者审校',
   },
   'LastShopLevel.decoDesc': {
-    own: '取自 remixed 的 LastShopLevel_TileDescDeco，去掉仓库译文首尾的空格',
+    own: '取自 remixed 的 LastShopLevel_TileDescDeco，去掉仓库译文首尾的空格，未经母语者审校',
   },
   'LastShopLevel.carpetDesc': {
-    own: '取自 remixed 的 LastShopLevel_TileDescEmptySP，去掉仓库译文首尾的空格',
+    own: '取自 remixed 的 LastShopLevel_TileDescEmptySP，去掉仓库译文首尾的空格，未经母语者审校',
   },
   'HallsLevel.waterName': ['shattered', 'levels.hallslevel.water_name'],
   'HallsLevel.grassName': ['shattered', 'levels.hallslevel.grass_name'],
@@ -231,7 +243,7 @@ export default {
     reason: '取自 remixed 的 LastLevel_TileStatue，去掉仓库译文首尾的空格',
   },
   'LastLevel.waterDesc': {
-    own: '取自 remixed 的 LastLevel_TileDescWater，去掉仓库译文首尾的空格',
+    own: '取自 remixed 的 LastLevel_TileDescWater，去掉仓库译文首尾的空格，未经母语者审校',
   },
   'LastLevel.statueDesc': {
     own: '自译，未经母语者审校',

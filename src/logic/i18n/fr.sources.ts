@@ -12,12 +12,18 @@ export default {
   },
   'Badges.newSuper': {
     from: ['remixed', 'Badges_Info2'],
-    edits: [[' : %s', ' : {badge}']],
+    edits: [
+      [' : %s', ' : {badge}'],
+      ['Nouvelle super médaille', 'Nouveau super badge'],
+    ],
     reason: '按评审意见订正拼写、标点、语法和误译',
   },
   'Badges.new': {
     from: ['remixed', 'Badges_Info3'],
-    edits: [[' : %s', ' : {badge}']],
+    edits: [
+      [' : %s', ' : {badge}'],
+      ['Nouvelle médaille', 'Nouveau badge'],
+    ],
     reason: '按评审意见订正拼写、标点、语法和误译',
   },
   'GameQueries.itemGone': {
@@ -50,5 +56,9 @@ export default {
   'LevelChange.chasm': ['shattered', 'levels.level$feeling.chasm_desc'],
   'LevelChange.water': ['remixed', 'GameScene_Water'],
   'LevelChange.grass': ['shattered', 'levels.level$feeling.grass_desc'],
-  'LevelChange.secrets': ['shattered', 'levels.level$feeling.secrets_desc'],
+  'LevelChange.secrets': {
+    from: ['shattered', 'levels.level$feeling.secrets_desc'],
+    edits: [['ce niveau', 'cet étage']],
+    reason: '按术语对照表统一楼层的叫法，和角色、物品的等级分开',
+  },
 } satisfies TranslationSources<typeof en>;

@@ -33,7 +33,7 @@ export default {
   },
   WaterOfAwareness: {
     procced:
-      'Al beber un trago sientes que el conocimiento fluye en tu mente. Ahora lo sabes todo sobre los objetos que tienes equipados. También sientes todos los objetos del nivel y conoces todos sus secretos.',
+      'Al beber un trago sientes que el conocimiento fluye en tu mente. Ahora lo sabes todo sobre los objetos que tienes equipados. También sientes todos los objetos del piso y conoces todos sus secretos.',
     tileDesc:
       'El poder del conocimiento irradia de este pozo. Toma un trago para revelar todos los secretos de los objetos que lleves equipados.',
   },

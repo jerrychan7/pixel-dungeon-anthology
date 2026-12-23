@@ -16,7 +16,10 @@ export default {
   'Blindness.name': ['shattered', 'actors.buffs.blindness.name'],
   'Burning.burnsUp': {
     from: ['shattered', 'actors.buffs.burning.burnsup'],
-    edits: [['붙었다!', '붙었습니다!']],
+    edits: [
+      ['붙었다!', '붙었습니다!'],
+      ['에 불이 붙었습니다', '이(가) 불타 없어졌습니다'],
+    ],
     reason: '对照英文复查后修改（术语、语体、人称或错误）',
   },
   'Burning.death': {

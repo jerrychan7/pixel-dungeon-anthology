@@ -198,33 +198,78 @@ export default {
   'Challenges.swarmIntelligence': ['shattered', 'challenges.swarm_intelligence'],
   'Challenges.darkness': ['shattered', 'challenges.darkness'],
   'Challenges.noScrolls': ['shattered', 'challenges.no_scrolls'],
-  'ResultDescriptions.mob': ['remixed', 'ResultDescriptions_Mob'],
-  'ResultDescriptions.boss': ['remixed', 'ResultDescriptions_Boss'],
+  'ResultDescriptions.mob': {
+    from: ['remixed', 'ResultDescriptions_Mob'],
+    edits: [['no nível', 'no andar']],
+    reason: '按术语对照表统一楼层的叫法，和角色、物品的等级分开',
+  },
+  'ResultDescriptions.boss': {
+    from: ['remixed', 'ResultDescriptions_Boss'],
+    edits: [['no nível', 'no andar']],
+    reason: '按术语对照表统一楼层的叫法，和角色、物品的等级分开',
+  },
   'ResultDescriptions.wand': {
     from: ['remixed', 'ResultDescriptions_Wand'],
-    edits: [['por você mesmo %1$s no nível %2$d', 'pela sua própria {wand} no nível {depth}']],
+    edits: [
+      ['por você mesmo %1$s no nível %2$d', 'pela sua própria {wand} no nível {depth}'],
+      ['no nível', 'no andar'],
+    ],
     reason: '按术语对照表统一，顺带改错字和语法',
   },
-  'ResultDescriptions.glyph': ['remixed', 'ResultDescriptions_Boss'],
+  'ResultDescriptions.glyph': {
+    from: ['remixed', 'ResultDescriptions_Boss'],
+    edits: [['no nível', 'no andar']],
+    reason: '按术语对照表统一楼层的叫法，和角色、物品的等级分开',
+  },
   'ResultDescriptions.bomb': {
     own: '自译，未经母语者审校',
   },
   'ResultDescriptions.trap': {
     from: ['remixed', 'ResultDescriptions_Trap'],
-    edits: [['descarga de %1$s no nível %2$d', 'uma descarga de {trap} no nível {depth}']],
+    edits: [
+      ['descarga de %1$s no nível %2$d', 'uma descarga de {trap} no nível {depth}'],
+      ['no nível', 'no andar'],
+    ],
     reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
   },
-  'ResultDescriptions.burning': ['remixed', 'ResultDescriptions_Burning'],
-  'ResultDescriptions.hunger': ['remixed', 'ResultDescriptions_Hunger'],
-  'ResultDescriptions.poison': ['remixed', 'ResultDescriptions_Poison'],
-  'ResultDescriptions.gas': ['remixed', 'ResultDescriptions_Gas'],
-  'ResultDescriptions.bleeding': ['remixed', 'ResultDescriptions_Bleeding'],
+  'ResultDescriptions.burning': {
+    from: ['remixed', 'ResultDescriptions_Burning'],
+    edits: [['no nível', 'no andar']],
+    reason: '按术语对照表统一楼层的叫法，和角色、物品的等级分开',
+  },
+  'ResultDescriptions.hunger': {
+    from: ['remixed', 'ResultDescriptions_Hunger'],
+    edits: [['no nível', 'no andar']],
+    reason: '按术语对照表统一楼层的叫法，和角色、物品的等级分开',
+  },
+  'ResultDescriptions.poison': {
+    from: ['remixed', 'ResultDescriptions_Poison'],
+    edits: [['no nível', 'no andar']],
+    reason: '按术语对照表统一楼层的叫法，和角色、物品的等级分开',
+  },
+  'ResultDescriptions.gas': {
+    from: ['remixed', 'ResultDescriptions_Gas'],
+    edits: [['no nível', 'no andar']],
+    reason: '按术语对照表统一楼层的叫法，和角色、物品的等级分开',
+  },
+  'ResultDescriptions.bleeding': {
+    from: ['remixed', 'ResultDescriptions_Bleeding'],
+    edits: [['no nível', 'no andar']],
+    reason: '按术语对照表统一楼层的叫法，和角色、物品的等级分开',
+  },
   'ResultDescriptions.ooze': {
     from: ['remixed', 'ResultDescriptions_Ooze'],
-    edits: [['Morreu com lodo tóxico no nível %d', 'Morto por muco cáustico no nível {depth}']],
+    edits: [
+      ['Morreu com lodo tóxico no nível %d', 'Morto por muco cáustico no nível {depth}'],
+      ['no nível', 'no andar'],
+    ],
     reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
   },
-  'ResultDescriptions.fall': ['remixed', 'ResultDescriptions_Fall'],
+  'ResultDescriptions.fall': {
+    from: ['remixed', 'ResultDescriptions_Fall'],
+    edits: [['no nível', 'no andar']],
+    reason: '按术语对照表统一楼层的叫法，和角色、物品的等级分开',
+  },
   'ResultDescriptions.win': ['shattered', 'rankings$record.won'],
   'ResultDescriptions.viscosity': {
     own: '自译，未经母语者审校',
@@ -234,6 +279,9 @@ export default {
     edits: [
       ['magia negra', 'magia maligna'],
       ['perigosos.', 'tão perigosos.'],
+      ['níveis superiores', 'andares superiores'],
+      ['estes níveis', 'estes andares'],
+      ['O Calabouço', 'A Masmorra'],
     ],
     reason: '按术语表、上下文和原版意思改过；按术语对照表、对照英文核对意思，改错译、错字和语法',
   },
@@ -260,8 +308,16 @@ export default {
         'de Metropolis. Após a vitória cara da guerra com os antigos deuses, os anões estavam muito fracos para eliminá-los dos demônios restantes. Aos poucos, os demônios aumentaram seu controle sobre esse lugar e agora é chamado Demon Halls. Muitos poucos aventureiros já desceram até aqui...',
         'da Metrópole. Depois da custosa vitória na guerra contra o antigo deus, os anões estavam enfraquecidos demais para expulsar os demônios restantes. Aos poucos, os demônios apertaram seu domínio sobre este lugar, que agora é chamado de Salões Demoníacos. Pouquíssimos aventureiros já desceram tão fundo...',
       ],
+      ['estes níveis', 'estes andares'],
     ],
     reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
   },
-  'IntroScene.text': ['remixed', 'IntroScene_Txt'],
+  'IntroScene.text': {
+    from: ['remixed', 'IntroScene_Txt'],
+    edits: [
+      ['no calabouço', 'na masmorra'],
+      ['do calabouço', 'da masmorra'],
+    ],
+    reason: '按术语对照表统一叫法',
+  },
 } satisfies TranslationSources<typeof en>;

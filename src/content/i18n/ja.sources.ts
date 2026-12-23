@@ -186,7 +186,11 @@ export default {
   'Badge.happyEnd': { own: '自译，未经母语者审校' },
   'ResultDescriptions.bomb': { own: '自译，未经母语者审校' },
   'ResultDescriptions.viscosity': { own: '自译，未经母语者审校' },
-  'WndStory.sewers': ['remixed', 'WndStory_Sewers'],
+  'WndStory.sewers': {
+    from: ['remixed', 'WndStory_Sewers'],
+    edits: [['階層', '階']],
+    reason: '按术语对照表统一楼层的叫法，和角色、物品的等级分开',
+  },
   'WndStory.caves': {
     from: ['remixed', 'WndStory_Caves'],
     edits: [
