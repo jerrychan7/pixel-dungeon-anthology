@@ -141,9 +141,10 @@ function visiblePart(element: Element): DOMRect | null {
   let { left, top, right, bottom } = element.getBoundingClientRect();
   for (let at = element.parentElement; at !== null; at = at.parentElement) {
     if (/auto|scroll/.test(getComputedStyle(at).overflowY) && at.scrollHeight > at.clientHeight) {
-      const clip = at.getBoundingClientRect();
-      top = Math.max(top, clip.top);
-      bottom = Math.min(bottom, clip.bottom);
+      // 滚动的内容画在边框里面，量边框以内的部分。
+      const inside = at.getBoundingClientRect().top + at.clientTop;
+      top = Math.max(top, inside);
+      bottom = Math.min(bottom, inside + at.clientHeight);
     }
   }
   return bottom - top > 0.5 ? new DOMRect(left, top, right - left, bottom - top) : null;

@@ -50,3 +50,11 @@ test('能滚动的区域里，看得到的按钮照样查超出屏幕和被盖�
   expect(outside().map((p) => p.target.textContent)).toEqual(['out']);
   expect(covered().map((p) => p.target.textContent)).toContain('under');
 });
+
+test('滚到滚动区域边框底下的部分不算看得到', () => {
+  page(
+    '<div style="position:absolute;left:0;top:0;width:100px;height:60px;overflow:auto;border:10px solid red">' +
+      '<button style="display:block;width:60px;height:60px;margin-top:20px">half</button></div>',
+  );
+  expect(covered()).toEqual([]);
+});
