@@ -1,5 +1,6 @@
 // 对应 [Slow.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/buffs/Slow.java#Slow,DURATION,icon,toString,duration)。
 
+import { t } from '@logic/actors/buffs/i18n';
 import type { Char } from '@logic/actors/Char';
 import { FlavourBuff } from '@logic/actors/buffs/FlavourBuff';
 import { Resistance } from '@logic/items/rings/RingOfElements';
@@ -13,7 +14,7 @@ export class Slow extends FlavourBuff {
   }
 
   override toString(): string {
-    return 'Slowed';
+    return t('Slow.name');
   }
 
   static duration(ch: Char): number {

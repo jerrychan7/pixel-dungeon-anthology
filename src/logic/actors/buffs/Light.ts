@@ -1,5 +1,6 @@
 // 对应 [Light.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/buffs/Light.java#Light,DURATION,DISTANCE,attachTo,detach,icon,toString)。
 
+import { t } from '@logic/actors/buffs/i18n';
 import type { Char } from '@logic/actors/Char';
 import { FlavourBuff } from '@logic/actors/buffs/FlavourBuff';
 import { Dungeon } from '@logic/Dungeon';
@@ -33,6 +34,6 @@ export class Light extends FlavourBuff {
   }
 
   override toString(): string {
-    return 'Illuminated';
+    return t('Light.name');
   }
 }

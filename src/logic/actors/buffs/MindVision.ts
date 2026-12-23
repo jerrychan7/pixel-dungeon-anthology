@@ -1,5 +1,6 @@
 // 对应 [MindVision.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/buffs/MindVision.java#MindVision,DURATION,distance,detach,icon,toString)。
 
+import { t } from '@logic/actors/buffs/i18n';
 import { FlavourBuff } from '@logic/actors/buffs/FlavourBuff';
 import { Dungeon } from '@logic/Dungeon';
 import { BuffIcon } from '@content/BuffIcon';
@@ -15,7 +16,7 @@ export class MindVision extends FlavourBuff {
   }
 
   override toString(): string {
-    return 'Mind vision';
+    return t('MindVision.name');
   }
 
   override detach(): void {

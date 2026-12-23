@@ -1,5 +1,6 @@
 // 对应 [Invisibility.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/buffs/Invisibility.java#Invisibility,DURATION,attachTo,detach,icon,toString,dispel)。
 
+import { t } from '@logic/actors/buffs/i18n';
 import type { Char } from '@logic/actors/Char';
 import { FlavourBuff } from '@logic/actors/buffs/FlavourBuff';
 import { Dungeon } from '@logic/Dungeon';
@@ -27,7 +28,7 @@ export class Invisibility extends FlavourBuff {
   }
 
   override toString(): string {
-    return 'Invisible';
+    return t('Invisibility.name');
   }
 
   // 附近有敌人时去掉英雄的一个隐身。阴影是子类，也会被查到。

@@ -1,5 +1,6 @@
 // 对应 [Paralysis.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/buffs/Paralysis.java#Paralysis,DURATION,attachTo,detach,icon,toString,duration,unfreeze)。
 
+import { t } from '@logic/actors/buffs/i18n';
 import type { Char } from '@logic/actors/Char';
 import { FlavourBuff } from '@logic/actors/buffs/FlavourBuff';
 import { Frost } from '@logic/actors/buffs/Frost';
@@ -28,7 +29,7 @@ export class Paralysis extends FlavourBuff {
   }
 
   override toString(): string {
-    return 'Paralysed';
+    return t('Paralysis.name');
   }
 
   static duration(ch: Char): number {

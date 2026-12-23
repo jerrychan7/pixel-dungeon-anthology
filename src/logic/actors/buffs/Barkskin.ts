@@ -1,5 +1,6 @@
 // 对应 [Barkskin.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/buffs/Barkskin.java#Barkskin,level:24-24,act,level:44-46,level:48-52,icon,toString)。
 
+import { t } from '@logic/actors/buffs/i18n';
 import { Actor } from '@logic/actors/Actor';
 import { Buff } from '@logic/actors/buffs/Buff';
 import { BuffIcon } from '@content/BuffIcon';
@@ -38,6 +39,6 @@ export class Barkskin extends Buff {
   }
 
   override toString(): string {
-    return 'Barkskin';
+    return t('Barkskin.name');
   }
 }

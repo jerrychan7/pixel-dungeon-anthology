@@ -1,5 +1,6 @@
 // 对应 [Charm.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/buffs/Charm.java#Charm,object,OBJECT,storeInBundle,restoreFromBundle,icon,toString,durationFactor)。
 
+import { t } from '@logic/actors/buffs/i18n';
 import type { Char } from '@logic/actors/Char';
 import type { Bundle } from '@logic/Bundlable';
 import { FlavourBuff } from '@logic/actors/buffs/FlavourBuff';
@@ -27,7 +28,7 @@ export class Charm extends FlavourBuff {
   }
 
   override toString(): string {
-    return 'Charmed';
+    return t('Charm.name');
   }
 
   static durationFactor(ch: Char): number {

@@ -1,5 +1,6 @@
 // 对应 [Fury.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/buffs/Fury.java#Fury,LEVEL,act,icon,toString)。
 
+import { t } from '@logic/actors/buffs/i18n';
 import { Actor } from '@logic/actors/Actor';
 import { Buff } from '@logic/actors/buffs/Buff';
 import { BuffIcon } from '@content/BuffIcon';
@@ -23,6 +24,6 @@ export class Fury extends Buff {
   }
 
   override toString(): string {
-    return 'Fury';
+    return t('Fury.name');
   }
 }

@@ -1,5 +1,6 @@
 // 对应 [Blindness.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/buffs/Blindness.java#Blindness,detach,icon,toString)。
 
+import { t } from '@logic/actors/buffs/i18n';
 import { FlavourBuff } from '@logic/actors/buffs/FlavourBuff';
 import { Dungeon } from '@logic/Dungeon';
 import { BuffIcon } from '@content/BuffIcon';
@@ -16,6 +17,6 @@ export class Blindness extends FlavourBuff {
   }
 
   override toString(): string {
-    return 'Blinded';
+    return t('Blindness.name');
   }
 }

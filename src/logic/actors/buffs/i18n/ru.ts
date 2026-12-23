@@ -1,0 +1,87 @@
+// ru 的译文。取自 pd.ignore 下几个仓库（均为 GPLv3），取用次序：shattered-pixel-dungeon（提交 0fbf411d7）、
+// espd（提交 a370e2d7，只有简体中文）、remixed-dungeon（提交 b2a2e03d4）。每一条取自哪里见同目录的 ru.sources.ts。2026-12-23 整理。
+
+import type { en } from './en';
+import type { Translation } from '@shared/i18n';
+
+export default {
+  Amok: {
+    name: 'буйство',
+  },
+  Barkskin: {
+    name: 'дубовая кожа',
+  },
+  Bleeding: {
+    name: 'кровотечение',
+    death: 'Вы умерли от потери крови...',
+  },
+  Blindness: {
+    name: 'ослеплен',
+  },
+  Burning: {
+    burnsUp: '{item} сгорает!',
+    death: 'Вы сгорели заживо...',
+    name: 'горит',
+  },
+  Charm: {
+    name: 'зачарован',
+  },
+  Combo: {
+    hit: 'Комбо из {count} ударов!',
+    name: 'комбо',
+  },
+  Cripple: {
+    name: 'покалечен',
+  },
+  Frost: {
+    name: 'заморожен',
+  },
+  Fury: {
+    name: 'Ярость',
+  },
+  Hunger: {
+    hungry: 'Вы слегка голодны.',
+    starving: 'Вы очень голодны!',
+    death: 'Вы умерли от голода...',
+    hungryName: 'голоден',
+    starvingName: 'истощен',
+  },
+  Invisibility: {
+    name: 'невидим',
+  },
+  Levitation: {
+    name: 'парит',
+  },
+  Light: {
+    name: 'освещен',
+  },
+  MindVision: {
+    name: 'ментальное зрение',
+  },
+  Ooze: {
+    killed: '{name} убивает вас...',
+    name: 'едкая слизь',
+  },
+  Paralysis: {
+    name: 'парализован',
+  },
+  Poison: {
+    name: 'отравлен',
+    death: 'Вы умерли от отравления...',
+  },
+  Roots: {
+    name: 'укоренен',
+  },
+  Shadows: {
+    name: 'в тени',
+  },
+  Slow: {
+    name: 'замедлен',
+  },
+  Vertigo: {
+    name: 'головокружение',
+  },
+  Weakness: {
+    name: 'ослабление',
+  },
+} satisfies Translation<typeof en, 'ru'>;

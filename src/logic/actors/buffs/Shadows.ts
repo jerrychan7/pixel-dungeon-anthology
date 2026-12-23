@@ -1,5 +1,6 @@
 // 对应 [Shadows.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/buffs/Shadows.java#Shadows,left,LEFT,storeInBundle,restoreFromBundle,attachTo,detach,act,prolong,icon,toString)。
 
+import { t } from '@logic/actors/buffs/i18n';
 import type { Char } from '@logic/actors/Char';
 import type { Bundle } from '@logic/Bundlable';
 import { Actor } from '@logic/actors/Actor';
@@ -64,6 +65,6 @@ export class Shadows extends Invisibility {
   }
 
   override toString(): string {
-    return 'Shadowmelded';
+    return t('Shadows.name');
   }
 }

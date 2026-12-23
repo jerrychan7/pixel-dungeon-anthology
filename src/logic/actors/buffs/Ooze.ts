@@ -1,5 +1,6 @@
 // 对应 [Ooze.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/buffs/Ooze.java#Ooze,TXT_HERO_KILLED,damage,icon,toString,act)。
 
+import { t } from '@logic/actors/buffs/i18n';
 import { Actor } from '@logic/actors/Actor';
 import { Buff } from '@logic/actors/buffs/Buff';
 import { Dungeon } from '@logic/Dungeon';
@@ -10,8 +11,6 @@ import { ResultDescriptions } from '@content/ResultDescriptions';
 import { at } from '@shared/at';
 import { Utils } from '@shared/Utils';
 
-const TXT_HERO_KILLED = '%s killed you...';
-
 export class Ooze extends Buff {
   damage = 1;
 
@@ -20,7 +19,7 @@ export class Ooze extends Buff {
   }
 
   override toString(): string {
-    return 'Caustic ooze';
+    return t('Ooze.name');
   }
 
   override act(): boolean {
@@ -29,7 +28,7 @@ export class Ooze extends Buff {
       target.damage(this.damage, this);
       if (!target.isAlive() && target === Dungeon.hero) {
         Dungeon.fail(Utils.format(ResultDescriptions.OOZE, Dungeon.depth));
-        GLog.n(TXT_HERO_KILLED, this.toString());
+        GLog.n(t('Ooze.killed', { name: this.toString() }));
       }
       this.spend(Actor.TICK);
     }

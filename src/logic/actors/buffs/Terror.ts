@@ -1,5 +1,6 @@
 // 对应 [Terror.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/buffs/Terror.java#Terror,DURATION,object,OBJECT,storeInBundle,restoreFromBundle,icon,toString,recover)。
 
+import { t } from '@logic/actors/buffs/i18n';
 import type { Char } from '@logic/actors/Char';
 import type { Bundle } from '@logic/Bundlable';
 import { FlavourBuff } from '@logic/actors/buffs/FlavourBuff';
@@ -28,7 +29,7 @@ export class Terror extends FlavourBuff {
   }
 
   override toString(): string {
-    return 'Terror';
+    return t('Terror.name');
   }
 
   // 怪物受伤时调用。这一击刚挂上的，剩余时间正好是 DURATION，不会被去掉。

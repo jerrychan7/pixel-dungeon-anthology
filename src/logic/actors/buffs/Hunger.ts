@@ -1,5 +1,6 @@
 // 对应 [Hunger.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/buffs/Hunger.java#Hunger,STEP,HUNGRY,STARVING,TXT_HUNGRY,TXT_STARVING,TXT_DEATH,level,LEVEL,storeInBundle,restoreFromBundle,act,satisfy,isStarving,icon,toString,onDeath)。
 
+import { t } from '@logic/actors/buffs/i18n';
 import type { Doom } from '@logic/actors/hero/HeroDeath';
 import type { Bundle } from '@logic/Bundlable';
 import { Buff } from '@logic/actors/buffs/Buff';
@@ -15,10 +16,6 @@ import { ResultDescriptions } from '@content/ResultDescriptions';
 import { Utils } from '@shared/Utils';
 
 const STEP = 10;
-
-const TXT_HUNGRY = 'You are hungry.';
-const TXT_STARVING = 'You are starving!';
-const TXT_DEATH = 'You starved to death...';
 
 const LEVEL = 'level';
 
@@ -48,7 +45,7 @@ export class Hunger extends Buff implements Doom {
 
       if (this.isStarving()) {
         if (Random.Float() < 0.3 && (hero.HP > 1 || !hero.paralysed)) {
-          GLog.n(TXT_STARVING);
+          GLog.n(t('Hunger.starving'));
           hero.damage(1, this);
 
           hero.interrupt();
@@ -62,12 +59,12 @@ export class Hunger extends Buff implements Doom {
         const newLevel = this.level + STEP - bonus;
         let statusUpdated = false;
         if (newLevel >= Hunger.STARVING) {
-          GLog.n(TXT_STARVING);
+          GLog.n(t('Hunger.starving'));
           statusUpdated = true;
 
           hero.interrupt();
         } else if (newLevel >= Hunger.HUNGRY && this.level < Hunger.HUNGRY) {
-          GLog.w(TXT_HUNGRY);
+          GLog.w(t('Hunger.hungry'));
           statusUpdated = true;
         }
         this.level = newLevel;
@@ -113,13 +110,13 @@ export class Hunger extends Buff implements Doom {
   }
 
   override toString(): string {
-    return this.level < Hunger.STARVING ? 'Hungry' : 'Starving';
+    return this.level < Hunger.STARVING ? t('Hunger.hungryName') : t('Hunger.starvingName');
   }
 
   onDeath(): void {
     Badges.validateDeathFromHunger();
 
     Dungeon.fail(Utils.format(ResultDescriptions.HUNGER, Dungeon.depth));
-    GLog.n(TXT_DEATH);
+    GLog.n(t('Hunger.death'));
   }
 }

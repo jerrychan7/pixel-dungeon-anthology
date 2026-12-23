@@ -1,5 +1,6 @@
 // 对应 [Levitation.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/buffs/Levitation.java#Levitation,DURATION,attachTo,detach,icon,toString)。
 
+import { t } from '@logic/actors/buffs/i18n';
 import type { Char } from '@logic/actors/Char';
 import { Buff } from '@logic/actors/buffs/Buff';
 import { FlavourBuff } from '@logic/actors/buffs/FlavourBuff';
@@ -32,6 +33,6 @@ export class Levitation extends FlavourBuff {
   }
 
   override toString(): string {
-    return 'Levitating';
+    return t('Levitation.name');
   }
 }

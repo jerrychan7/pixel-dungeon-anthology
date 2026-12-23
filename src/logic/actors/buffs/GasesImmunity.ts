@@ -1,5 +1,6 @@
 // 对应 [GasesImmunity.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/buffs/GasesImmunity.java#GasesImmunity,DURATION,icon,toString,IMMUNITIES)。
 
+import { t } from '@logic/actors/buffs/i18n';
 import { ToxicGas } from '@logic/actors/blobs/ToxicGas';
 import { FlavourBuff } from '@logic/actors/buffs/FlavourBuff';
 import { Paralysis } from '@logic/actors/buffs/Paralysis';
@@ -17,7 +18,7 @@ export class GasesImmunity extends FlavourBuff {
   }
 
   override toString(): string {
-    return 'Immune to gases';
+    return t('GasesImmunity.name');
   }
 
   // 有这个状态时，英雄的 immunities() 返回它。

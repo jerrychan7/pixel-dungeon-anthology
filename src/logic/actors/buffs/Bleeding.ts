@@ -1,5 +1,6 @@
 // 对应 [Bleeding.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/buffs/Bleeding.java#Bleeding,level,LEVEL,storeInBundle,restoreFromBundle,set,icon,toString,act)。
 
+import { t } from '@logic/actors/buffs/i18n';
 import type { Bundle } from '@logic/Bundlable';
 import { Actor } from '@logic/actors/Actor';
 import { Buff } from '@logic/actors/buffs/Buff';
@@ -35,7 +36,7 @@ export class Bleeding extends Buff {
   }
 
   override toString(): string {
-    return 'Bleeding';
+    return t('Bleeding.name');
   }
 
   override act(): boolean {
@@ -53,7 +54,7 @@ export class Bleeding extends Buff {
 
         if (target === Dungeon.hero && !target.isAlive()) {
           Dungeon.fail(Utils.format(ResultDescriptions.BLEEDING, Dungeon.depth));
-          GLog.n('You bled to death...');
+          GLog.n(t('Bleeding.death'));
         }
 
         this.spend(Actor.TICK);

@@ -1,5 +1,6 @@
 // 对应 [Weakness.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/buffs/Weakness.java#Weakness,DURATION,icon,toString,attachTo,detach,duration)。
 
+import { t } from '@logic/actors/buffs/i18n';
 import type { Char } from '@logic/actors/Char';
 import { FlavourBuff } from '@logic/actors/buffs/FlavourBuff';
 import { Resistance } from '@logic/items/rings/RingOfElements';
@@ -13,7 +14,7 @@ export class Weakness extends FlavourBuff {
   }
 
   override toString(): string {
-    return 'Weakened';
+    return t('Weakness.name');
   }
 
   override attachTo(target: Char): boolean {

@@ -1,5 +1,6 @@
 // 对应 [Poison.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/buffs/Poison.java#Poison,left,LEFT,storeInBundle,restoreFromBundle,set,icon,toString,act,durationFactor,onDeath)。
 
+import { t } from '@logic/actors/buffs/i18n';
 import type { Char } from '@logic/actors/Char';
 import type { Doom } from '@logic/actors/hero/HeroDeath';
 import type { Bundle } from '@logic/Bundlable';
@@ -38,7 +39,7 @@ export class Poison extends Buff implements Doom {
   }
 
   override toString(): string {
-    return 'Poisoned';
+    return t('Poison.name');
   }
 
   override act(): boolean {
@@ -66,6 +67,6 @@ export class Poison extends Buff implements Doom {
     Badges.validateDeathFromPoison();
 
     Dungeon.fail(Utils.format(ResultDescriptions.POISON, Dungeon.depth));
-    GLog.n('You died from poison...');
+    GLog.n(t('Poison.death'));
   }
 }

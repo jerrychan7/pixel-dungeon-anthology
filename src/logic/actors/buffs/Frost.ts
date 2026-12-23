@@ -1,5 +1,6 @@
 // 对应 [Frost.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/buffs/Frost.java#Frost,DURATION,attachTo,detach,icon,toString,duration)。
 
+import { t } from '@logic/actors/buffs/i18n';
 import type { Char } from '@logic/actors/Char';
 import { BuffIcon } from '@content/BuffIcon';
 import { Buff } from '@logic/actors/buffs/Buff';
@@ -48,7 +49,7 @@ export class Frost extends FlavourBuff {
   }
 
   override toString(): string {
-    return 'Frozen';
+    return t('Frost.name');
   }
 
   static duration(ch: Char): number {

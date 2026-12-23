@@ -1,6 +1,7 @@
 // 对应 [Burning.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/buffs/Burning.java#Burning,TXT_BURNS_UP,TXT_BURNED_TO_DEATH,DURATION,left,LEFT,storeInBundle,restoreFromBundle,act,reignite,icon,toString,duration,onDeath)。
 // act 里烧掉背包物品的部分单独写成 burnItem。
 
+import { t } from '@logic/actors/buffs/i18n';
 import type { Char } from '@logic/actors/Char';
 import type { Hero } from '@logic/actors/hero/Hero';
 import type { Doom } from '@logic/actors/hero/HeroDeath';
@@ -25,9 +26,6 @@ import { LevelGrid } from '@logic/levels/LevelGrid';
 import { Random } from '@logic/outside';
 import { at, present } from '@shared/at';
 import { Utils } from '@shared/Utils';
-
-const TXT_BURNS_UP = '%s burns up!';
-const TXT_BURNED_TO_DEATH = 'You burned to death...';
 
 const DURATION = 8;
 
@@ -91,7 +89,7 @@ export class Burning extends Buff implements Doom {
     const item = hero.belongings.randomUnequipped();
     if (item instanceof Scroll) {
       const burnt = present(item.detach(backpack), '烧掉的卷轴');
-      GLog.w(TXT_BURNS_UP, burnt.toString());
+      GLog.w(t('Burning.burnsUp', { item: burnt.toString() }));
 
       Heap.burnFX(hero.pos);
     } else if (item instanceof MysteryMeat) {
@@ -100,7 +98,7 @@ export class Burning extends Buff implements Doom {
       if (!steak.collect(backpack)) {
         Dungeon.level.drop(steak, hero.pos).dropped();
       }
-      GLog.w(TXT_BURNS_UP, burnt.toString());
+      GLog.w(t('Burning.burnsUp', { item: burnt.toString() }));
 
       Heap.burnFX(hero.pos);
     }
@@ -116,7 +114,7 @@ export class Burning extends Buff implements Doom {
   }
 
   override toString(): string {
-    return 'Burning';
+    return t('Burning.name');
   }
 
   static duration(ch: Char): number {
@@ -128,6 +126,6 @@ export class Burning extends Buff implements Doom {
     Badges.validateDeathFromFire();
 
     Dungeon.fail(Utils.format(ResultDescriptions.BURNING, Dungeon.depth));
-    GLog.n(TXT_BURNED_TO_DEATH);
+    GLog.n(t('Burning.death'));
   }
 }
