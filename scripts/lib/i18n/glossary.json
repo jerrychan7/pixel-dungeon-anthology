@@ -27,7 +27,8 @@
         "nl": ["sluipmoordenaar"],
         "id": ["pembunuh"],
         "ms": ["pembunuh"],
-        "ar": ["مغتال"]
+        "ar": ["مغتال"],
+        "he": ["מתנקש"]
       }
     },
     {
@@ -57,7 +58,8 @@
         "nl": ["rugzak"],
         "id": ["tas punggung"],
         "ms": ["beg galas"],
-        "ar": ["حقيبة الظهر", "حقيبة ظهر"]
+        "ar": ["حقيبة الظهر", "حقيبة ظهر"],
+        "he": ["תרמיל", "תיק"]
       },
       "sentences": false
     },
@@ -88,7 +90,8 @@
         "nl": ["strijdmagiër"],
         "id": ["penyihir tarung"],
         "ms": ["ahli sihir perang"],
-        "ar": ["ساحر الحرب"]
+        "ar": ["ساحر الحرب"],
+        "he": ["קוסם קרב", "קוסם הקרב"]
       },
       "from": {
         "be": "自译",
@@ -122,7 +125,8 @@
         "nl": ["berserker"],
         "id": ["berserker"],
         "ms": ["berserker"],
-        "ar": ["بربري"]
+        "ar": ["بربري"],
+        "he": ["ברזרקר"]
       },
       "from": {
         "fr": "自译"
@@ -155,7 +159,8 @@
         "nl": ["freerunner"],
         "id": ["pelari bebas"],
         "ms": ["pelari bebas"],
-        "ar": ["العدّاء الحر", "عدّاء"]
+        "ar": ["العدّاء الحر", "عدّاء"],
+        "he": ["רץ חופשי", "רץ החופשי"]
       },
       "from": {
         "ja": "自译"
@@ -188,7 +193,8 @@
         "nl": ["gladiator"],
         "id": ["gladiator"],
         "ms": ["gladiator"],
-        "ar": ["مصارع"]
+        "ar": ["مصارع"],
+        "he": ["גלדיאטור"]
       }
     },
     {
@@ -218,7 +224,8 @@
         "nl": ["jageres", "jageressen"],
         "id": ["pemburu"],
         "ms": ["pemburu"],
-        "ar": ["صيادة", "صياد"]
+        "ar": ["صيادة", "صياد"],
+        "he": ["ציידת", "ציידות"]
       },
       "note": "四个职业之一",
       "from": {
@@ -251,7 +258,8 @@
         "nl": ["magiër", "magiërs"],
         "id": ["penyihir"],
         "ms": ["ahli sihir"],
-        "ar": ["ساحر", "سحرة"]
+        "ar": ["ساحر", "سحرة"],
+        "he": ["קוסם", "קוסמים"]
       },
       "note": "四个职业之一"
     },
@@ -282,7 +290,8 @@
         "nl": ["schurk", "schurken"],
         "id": ["pengembara"],
         "ms": ["pengembara"],
-        "ar": ["لص", "لصوص"]
+        "ar": ["لص", "لصوص"],
+        "he": ["נוכל", "נוכלים"]
       },
       "note": "四个职业之一"
     },
@@ -313,7 +322,8 @@
         "nl": ["sluipschutter", "sluipschutters"],
         "id": ["penembak jitu"],
         "ms": ["penembak hendap"],
-        "ar": ["قناص"]
+        "ar": ["قناص"],
+        "he": ["צלף", "צלפים"]
       },
       "from": {
         "be": "自译"
@@ -346,7 +356,8 @@
         "nl": ["wachter", "wachters"],
         "id": ["penjaga"],
         "ms": ["pelindung"],
-        "ar": ["حارس"]
+        "ar": ["حارس"],
+        "he": ["שומרת"]
       },
       "from": {
         "nl": "自译"
@@ -379,7 +390,8 @@
         "nl": ["heksenmeester", "heksenmeesters"],
         "id": ["dukun"],
         "ms": ["dukun"],
-        "ar": ["مشعوذ"]
+        "ar": ["مشعوذ"],
+        "he": ["וורלוק"]
       },
       "from": {
         "nl": "自译"
@@ -412,7 +424,8 @@
         "nl": ["krijger", "krijgers"],
         "id": ["pejuang"],
         "ms": ["satria"],
-        "ar": ["محارب"]
+        "ar": ["محارب"],
+        "he": ["לוחם", "לוחמים"]
       },
       "note": "四个职业之一"
     },
@@ -445,7 +458,8 @@
         "ms": ["ketepatan", "tepat"],
         "tr": ["isabet"],
         "el": ["ακρίβεια", "ακριβ"],
-        "ar": ["دقة", "أدق"]
+        "ar": ["دقة", "أدق"],
+        "he": ["דיוק"]
       }
     },
     {
@@ -477,7 +491,8 @@
         "nl": ["harnas", "harnassen"],
         "id": ["zirah"],
         "ms": ["zirah"],
-        "ar": ["درع", "دروع"]
+        "ar": ["درع", "دروع"],
+        "he": ["שריון"]
       },
       "except": [
         {
@@ -516,7 +531,8 @@
         "nl": ["insigne", "insignes"],
         "id": ["lencana"],
         "ms": ["lencana"],
-        "ar": ["شارة", "شارات"]
+        "ar": ["شارة", "شارات"],
+        "he": ["עיטור"]
       },
       "except": [
         {
@@ -560,7 +576,8 @@
         "nl": ["eindbaas"],
         "id": ["bos"],
         "ms": ["bos"],
-        "ar": ["زعيم"]
+        "ar": ["زعيم"],
+        "he": ["בוס"]
       }
     },
     {
@@ -592,7 +609,8 @@
         "ms": ["rosak"],
         "tr": ["kırık"],
         "el": ["σπασμένο", "σπασμέν", "εκτός χρήσης"],
-        "ar": ["تالف", "مكسور", "انكسر"]
+        "ar": ["تالف", "مكسور", "انكسر"],
+        "he": ["שבור"]
       },
       "except": [
         {
@@ -656,7 +674,8 @@
         "nl": ["niveau", "ervaringsniveau"],
         "id": ["level"],
         "ms": ["tahap"],
-        "ar": ["مستوى", "مستويات"]
+        "ar": ["مستوى", "مستويات"],
+        "he": ["רמה"]
       },
       "from": {
         "de": "自译"
@@ -691,7 +710,8 @@
         "nl": ["vloek", "vervloekt"],
         "id": ["kutuk"],
         "ms": ["sumpah"],
-        "ar": ["لعنة", "ملعون"]
+        "ar": ["لعنة", "ملعون"],
+        "he": ["קללה", "מקולל"]
       }
     },
     {
@@ -723,7 +743,8 @@
         "nl": ["schade"],
         "id": ["kerusakan", "rusak", "melukai", "terluka"],
         "ms": ["kecederaan", "cedera"],
-        "ar": ["ضرر", "أضرار"]
+        "ar": ["ضرر", "أضرار"],
+        "he": ["נזק"]
       }
     },
     {
@@ -755,7 +776,8 @@
         "nl": ["verdieping", "verdiepingen"],
         "id": ["lantai", "kedalaman"],
         "ms": ["aras", "kedalaman"],
-        "ar": ["طابق", "طوابق"]
+        "ar": ["طابق", "طوابق"],
+        "he": ["קומה", "עומק"]
       }
     },
     {
@@ -787,7 +809,8 @@
         "nl": ["kerker", "kerkers"],
         "id": ["dungeon"],
         "ms": ["kurungan bawah tanah"],
-        "ar": ["زنزانة", "زنازين"]
+        "ar": ["زنزانة", "زنازين"],
+        "he": ["מבוך"]
       },
       "except": [
         {
@@ -896,7 +919,8 @@
         "nl": ["betoveren", "betovering", "betoverd"],
         "id": ["enchantment", "sihir"],
         "ms": ["sihir"],
-        "ar": ["تعويذة", "سحر", "مسحور"]
+        "ar": ["تعويذة", "سحر", "مسحور"],
+        "he": ["כישוף", "מכושף"]
       },
       "except": [
         {
@@ -990,7 +1014,8 @@
         "nl": ["draag", "uitrusten", "gedragen"],
         "id": ["pakai", "dipakai", "memakai", "lepas"],
         "ms": ["pakai", "memakai", "dipakai"],
-        "ar": ["تجهيز", "مجهّز", "جهّز"]
+        "ar": ["تجهيز", "مجهّز", "جهّز"],
+        "he": ["הצטי", "ציוד", "מצויד"]
       },
       "except": [
         {
@@ -1067,7 +1092,8 @@
         "ms": ["elak"],
         "tr": ["sıyrılma", "kaçınma"],
         "el": ["αποφυγή"],
-        "ar": ["تفادي", "يتفادى"]
+        "ar": ["تفادي", "يتفادى"],
+        "he": ["התחמק", "חמיק"]
       }
     },
     {
@@ -1099,7 +1125,8 @@
         "nl": ["ervaring"],
         "id": ["pengalaman"],
         "ms": ["pengalaman"],
-        "ar": ["خبرة"]
+        "ar": ["خبرة"],
+        "he": ["ניסיון"]
       }
     },
     {
@@ -1131,7 +1158,8 @@
         "nl": ["symbool", "betovering"],
         "id": ["glyph"],
         "ms": ["glif"],
-        "ar": ["نقش"]
+        "ar": ["نقش"],
+        "he": ["חריטה"]
       }
     },
     {
@@ -1163,7 +1191,8 @@
         "nl": ["gezondheid"],
         "id": ["HP", "kesehatan", "penyembuhan"],
         "ms": ["hayat", "kesihatan"],
-        "ar": ["صحة"]
+        "ar": ["صحة"],
+        "he": ["בריאות"]
       },
       "except": [
         {
@@ -1211,7 +1240,8 @@
         "nl": ["honger"],
         "id": ["lapar"],
         "ms": ["lapar"],
-        "ar": ["جوع", "جائع"]
+        "ar": ["جوع", "جائع"],
+        "he": ["רעב", "רעבון"]
       }
     },
     {
@@ -1243,7 +1273,8 @@
         "nl": ["identificeren", "identificeer", "geïdentificeerd", "identificatie"],
         "id": ["identifikasi", "mengenali", "dikenali"],
         "ms": ["kenal pasti", "dikenal pasti", "pengecaman", "mengenal pasti"],
-        "ar": ["التعرف", "تعرّف", "معروفة"]
+        "ar": ["التعرف", "تعرّف", "معروفة"],
+        "he": ["זיהוי", "מזוה", "לזה", "זוהו"]
       },
       "except": [
         {
@@ -1287,7 +1318,8 @@
         "nl": ["sleutel", "sleutels"],
         "id": ["kunci"],
         "ms": ["kunci"],
-        "ar": ["مفتاح", "مفاتيح"]
+        "ar": ["مفتاح", "مفاتيح"],
+        "he": ["מפתח"]
       }
     },
     {
@@ -1319,7 +1351,8 @@
         "nl": ["monster", "monsters"],
         "id": ["monster"],
         "ms": ["raksasa"],
-        "ar": ["وحش", "وحوش"]
+        "ar": ["وحش", "وحوش"],
+        "he": ["מפלצ"]
       }
     },
     {
@@ -1351,7 +1384,8 @@
         "nl": ["toverdrank", "toverdranken", "drank", "drankje"],
         "id": ["ramuan"],
         "ms": ["posyen"],
-        "ar": ["جرعة", "جرعات"]
+        "ar": ["جرعة", "جرعات"],
+        "he": ["שיקוי"]
       }
     },
     {
@@ -1383,7 +1417,8 @@
         "nl": ["ring", "ringen"],
         "id": ["cincin"],
         "ms": ["cincin"],
-        "ar": ["خاتم", "خواتم"]
+        "ar": ["خاتم", "خواتم"],
+        "he": ["טבעת", "טבעות"]
       },
       "from": {
         "ja": "自译"
@@ -1418,7 +1453,8 @@
         "nl": ["rol", "rollen"],
         "id": ["gulungan"],
         "ms": ["skrol"],
-        "ar": ["لفافة", "لفائف"]
+        "ar": ["لفافة", "لفائف"],
+        "he": ["מגיל"]
       },
       "from": {
         "ja": "自译"
@@ -1460,7 +1496,8 @@
         "nl": ["zaad", "zaadje", "zaden"],
         "id": ["benih", "biji"],
         "ms": ["benih"],
-        "ar": ["بذرة", "بذور"]
+        "ar": ["بذرة", "بذور"],
+        "he": ["זרע", "זרעים"]
       },
       "except": [
         {
@@ -1499,7 +1536,8 @@
         "nl": ["kracht"],
         "id": ["kekuatan"],
         "ms": ["kekuatan", "kkt"],
-        "ar": ["قوة"]
+        "ar": ["قوة"],
+        "he": ["כוח", "כוחך"]
       },
       "except": [
         {
@@ -1543,7 +1581,8 @@
         "nl": ["val", "vallen"],
         "id": ["jebakan"],
         "ms": ["perangkap"],
-        "ar": ["فخ", "فخاخ"]
+        "ar": ["فخ", "فخاخ"],
+        "he": ["מלכוד"]
       }
     },
     {
@@ -1575,7 +1614,8 @@
         "nl": ["verbeteren", "verbeterd", "verbetering"],
         "id": ["tingkatkan", "peningkatan", "meningkatkan"],
         "ms": ["naik taraf", "dinaik taraf", "menaik taraf"],
-        "ar": ["ترقية", "مرقّى", "رقّى"]
+        "ar": ["ترقية", "مرقّى", "رقّى"],
+        "he": ["שדרוג", "שדרג", "משודרג"]
       }
     },
     {
@@ -1607,7 +1647,8 @@
         "nl": ["toverstaf", "toverstaven"],
         "id": ["tongkat"],
         "ms": ["tongkat sakti"],
-        "ar": ["عصا", "عصي", "عصيّ"]
+        "ar": ["عصا", "عصي", "عصيّ"],
+        "he": ["שרביט"]
       }
     },
     {
@@ -1639,7 +1680,8 @@
         "nl": ["wapen", "wapens"],
         "id": ["senjata"],
         "ms": ["senjata"],
-        "ar": ["سلاح", "أسلحة"]
+        "ar": ["سلاح", "أسلحة"],
+        "he": ["נשק"]
       },
       "except": [
         {
@@ -1676,7 +1718,8 @@
         "nl": ["Amulet van Yendor"],
         "id": ["Jimat Yendor"],
         "ms": ["Azimat Yendor"],
-        "ar": ["تميمة يندور"]
+        "ar": ["تميمة يندور"],
+        "he": ["קמע ינדור"]
       },
       "replaces": {
         "zh-Hans": ["Yendor护身符"],
@@ -1715,7 +1758,8 @@
         "nl": ["Ankh"],
         "id": ["Ankh"],
         "ms": ["Ankh"],
-        "ar": ["مفتاح الحياة", "مفاتيح الحياة"]
+        "ar": ["مفتاح الحياة", "مفاتيح الحياة"],
+        "he": ["אנקה"]
       },
       "replaces": {
         "zh-Hans": ["复活十字架", "十字架"]
@@ -1753,7 +1797,8 @@
         "nl": ["harnasset"],
         "id": ["perangkat zirah"],
         "ms": ["kit zirah"],
-        "ar": ["مجموعة دروع", "مجموعة الدروع"]
+        "ar": ["مجموعة دروع", "مجموعة الدروع"],
+        "he": ["ערכת שריון", "ערכת השריון"]
       },
       "from": {
         "cs": "自译",
@@ -1791,7 +1836,8 @@
         "nl": ["strijdbijl"],
         "id": ["kapak perang"],
         "ms": ["kapak perang"],
-        "ar": ["فأس المعركة", "فأس"]
+        "ar": ["فأس المعركة", "فأس"],
+        "he": ["גרזן קרב", "גרזן הקרב"]
       },
       "from": {
         "uk": "自译",
@@ -1825,7 +1871,8 @@
         "nl": ["bom"],
         "id": ["bom"],
         "ms": ["bom"],
-        "ar": ["قنبلة"]
+        "ar": ["قنبلة"],
+        "he": ["פצצה"]
       },
       "sentences": false,
       "from": {
@@ -1859,7 +1906,8 @@
         "nl": ["boemerang"],
         "id": ["bumerang"],
         "ms": ["boomerang"],
-        "ar": ["بوميرانج"]
+        "ar": ["بوميرانج"],
+        "he": ["בומרנג"]
       },
       "replaces": {
         "zh-Hans": ["回力镖"]
@@ -1897,7 +1945,8 @@
         "nl": ["gegrild vlees"],
         "id": ["daging panggang"],
         "ms": ["daging dibakar dengan arang"],
-        "ar": ["لحم مشوي على الفحم"]
+        "ar": ["لحم مشوي على الفحم"],
+        "he": ["בשר צלוי"]
       },
       "from": {
         "nl": "自译"
@@ -1930,7 +1979,8 @@
         "nl": ["stoffen harnas"],
         "id": ["zirah kain"],
         "ms": ["zirah kain"],
-        "ar": ["درع قماشي"]
+        "ar": ["درع قماشي"],
+        "he": ["שריון בד"]
       },
       "except": [
         {
@@ -1971,7 +2021,8 @@
         "nl": ["lijkenstof"],
         "id": ["debu mayat"],
         "ms": ["debu mayat"],
-        "ar": ["غبار الجثث"]
+        "ar": ["غبار الجثث"],
+        "he": ["אבק גופות", "אבק הגופות"]
       },
       "from": {
         "pl": "自译",
@@ -2005,7 +2056,8 @@
         "nl": ["curarepijltje"],
         "id": ["anak panah curare"],
         "ms": ["damak kurare"],
-        "ar": ["سهم الكورار"]
+        "ar": ["سهم الكورار"],
+        "he": ["חץ קוררה"]
       },
       "from": {
         "cs": "自译",
@@ -2044,7 +2096,8 @@
         "nl": ["dolk"],
         "id": ["belati"],
         "ms": ["pisau"],
-        "ar": ["خنجر"]
+        "ar": ["خنجر"],
+        "he": ["פגיון"]
       },
       "from": {
         "sv": "自译"
@@ -2077,7 +2130,8 @@
         "nl": ["donker gouderts"],
         "id": ["bijih emas gelap"],
         "ms": ["bijih emas gelap"],
-        "ar": ["خام الذهب الداكن"]
+        "ar": ["خام الذهب الداكن"],
+        "he": ["עפרת זהב אפלה"]
       }
     },
     {
@@ -2107,7 +2161,8 @@
         "nl": ["pijltje"],
         "id": ["anak panah"],
         "ms": ["damak"],
-        "ar": ["سهم"]
+        "ar": ["سهم"],
+        "he": ["חץ קטן"]
       },
       "sentences": false,
       "from": {
@@ -2144,7 +2199,8 @@
         "nl": ["dauwflesje"],
         "id": ["botol embun"],
         "ms": ["bebuli embun"],
-        "ar": ["قارورة الندى", "قارورة ندى"]
+        "ar": ["قارورة الندى", "قارورة ندى"],
+        "he": ["בקבוקון טל", "בקבוקון הטל"]
       },
       "except": [
         {
@@ -2188,7 +2244,8 @@
         "nl": ["dauwdruppel"],
         "id": ["tetesan embun", "setetes embun"],
         "ms": ["titisan embun"],
-        "ar": ["قطرة ندى", "قطرات الندى"]
+        "ar": ["قطرة ندى", "قطرات الندى"],
+        "he": ["טיפת טל"]
       },
       "from": {
         "uk": "自译"
@@ -2221,7 +2278,8 @@
         "nl": ["gedroogde roos"],
         "id": ["mawar kering"],
         "ms": ["bunga mawar kering"],
-        "ar": ["وردة مجففة", "وردتي المجففة"]
+        "ar": ["وردة مجففة", "وردتي المجففة"],
+        "he": ["ורד יבש", "הוורד היבש"]
       }
     },
     {
@@ -2251,7 +2309,8 @@
         "nl": ["dwergfiche"],
         "id": ["token kurcaci"],
         "ms": ["token orang kerdil"],
-        "ar": ["رمز القزم", "رموز"]
+        "ar": ["رمز القزم", "رموز"],
+        "he": ["אסימון גמדים"]
       },
       "from": {
         "sv": "自译"
@@ -2284,7 +2343,8 @@
         "nl": ["bevroren carpaccio"],
         "id": ["carpaccio beku"],
         "ms": ["carpaccio beku"],
-        "ar": ["كارباتشيو مجمد"]
+        "ar": ["كارباتشيو مجمد"],
+        "he": ["קרפצ'יו קפוא"]
       }
     },
     {
@@ -2314,7 +2374,8 @@
         "nl": ["schedel van een reuzenrat"],
         "id": ["tengkorak tikus raksasa"],
         "ms": ["tengkorak tikus gergasi"],
-        "ar": ["جمجمة فأر عملاق"]
+        "ar": ["جمجمة فأر عملاق"],
+        "he": ["גולגולת של חולדה ענקית"]
       },
       "from": {
         "cs": "自译",
@@ -2352,7 +2413,8 @@
         "nl": ["glaive"],
         "id": ["glaive"],
         "ms": ["glaive"],
-        "ar": ["جليف"]
+        "ar": ["جليف"],
+        "he": ["גלייב"]
       },
       "from": {
         "sv": "自译",
@@ -2387,7 +2449,8 @@
         "nl": ["goud"],
         "id": ["emas"],
         "ms": ["emas"],
-        "ar": ["ذهب"]
+        "ar": ["ذهب"],
+        "he": ["זהב"]
       },
       "sentences": false
     },
@@ -2418,7 +2481,8 @@
         "nl": ["gouden sleutel"],
         "id": ["kunci emas"],
         "ms": ["kunci emas"],
-        "ar": ["مفتاح ذهبي", "المفتاح الذهبي"]
+        "ar": ["مفتاح ذهبي", "المفتاح الذهبي"],
+        "he": ["מפתח זהב"]
       },
       "from": {
         "fr": "自译"
@@ -2458,7 +2522,8 @@
         "nl": ["honingpot"],
         "id": ["pot madu"],
         "ms": ["pot madu"],
-        "ar": ["وعاء العسل"]
+        "ar": ["وعاء العسل"],
+        "he": ["צנצנת דבש"]
       },
       "from": {
         "sv": "自译",
@@ -2492,7 +2557,8 @@
         "nl": ["mantel van de jageres"],
         "id": ["jubah pemburu"],
         "ms": ["selubung pemburu"],
-        "ar": ["عباءة الصيادة"]
+        "ar": ["عباءة الصيادة"],
+        "he": ["גלימת הציידת"]
       },
       "from": {
         "ja": "自译",
@@ -2530,7 +2596,8 @@
         "nl": ["brandend pijltje"],
         "id": ["anak panah pembakar"],
         "ms": ["damak pembakar"],
-        "ar": ["سهم حارق"]
+        "ar": ["سهم حارق"],
+        "he": ["חץ מבעיר"]
       },
       "from": {
         "pl": "自译",
@@ -2564,7 +2631,8 @@
         "nl": ["ijzeren sleutel"],
         "id": ["kunci besi"],
         "ms": ["kunci besi"],
-        "ar": ["مفتاح حديدي", "المفتاح الحديدي"]
+        "ar": ["مفتاح حديدي", "المفتاح الحديدي"],
+        "he": ["מפתח ברזל"]
       },
       "from": {
         "fr": "自译",
@@ -2605,7 +2673,8 @@
         "nl": ["werpspies"],
         "id": ["lembing"],
         "ms": ["lembing"],
-        "ar": ["حربة"]
+        "ar": ["حربة"],
+        "he": ["כידון"]
       },
       "from": {
         "uk": "自译"
@@ -2638,7 +2707,8 @@
         "nl": ["sleutelring"],
         "id": ["gantungan kunci"],
         "ms": ["gelang kunci"],
-        "ar": ["حلقة المفاتيح", "حلقة مفاتيح"]
+        "ar": ["حلقة المفاتيح", "حلقة مفاتيح"],
+        "he": ["טבעת מפתחות"]
       },
       "from": {
         "cs": "自译",
@@ -2676,7 +2746,8 @@
         "nl": ["boksbeugel"],
         "id": ["buku jari besi"],
         "ms": ["buku lima besi"],
-        "ar": ["قبضة حديدية"]
+        "ar": ["قبضة حديدية"],
+        "he": ["אגרופן"]
       },
       "from": {
         "cs": "自译",
@@ -2712,7 +2783,8 @@
         "nl": ["leren harnas"],
         "id": ["zirah kulit"],
         "ms": ["zirah kulit"],
-        "ar": ["درع جلدي"]
+        "ar": ["درع جلدي"],
+        "he": ["שריון עור"]
       }
     },
     {
@@ -2742,7 +2814,8 @@
         "nl": ["baken van Lloyd"],
         "id": ["suar Lloyd"],
         "ms": ["suar Lloyd"],
-        "ar": ["منارة لويد"]
+        "ar": ["منارة لويد"],
+        "he": ["המגדלור של לויד", "מגדלור של לויד"]
       },
       "from": {
         "de": "自译",
@@ -2778,7 +2851,8 @@
         "nl": ["langzwaard"],
         "id": ["pedang panjang"],
         "ms": ["pedang panjang"],
-        "ar": ["سيف طويل"]
+        "ar": ["سيف طويل"],
+        "he": ["חרב ארוכה"]
       }
     },
     {
@@ -2808,7 +2882,8 @@
         "nl": ["strijdknots"],
         "id": ["gada"],
         "ms": ["cokmar"],
-        "ar": ["صولجان قتالي"]
+        "ar": ["صولجان قتالي"],
+        "he": ["אלה"]
       },
       "sentences": false
     },
@@ -2839,7 +2914,8 @@
         "nl": ["magiërsgewaad"],
         "id": ["jubah penyihir"],
         "ms": ["jubah ahli sihir"],
-        "ar": ["رداء الساحر"]
+        "ar": ["رداء الساحر"],
+        "he": ["גלימת קוסם"]
       },
       "from": {
         "cs": "自译",
@@ -2878,7 +2954,8 @@
         "nl": ["maliënkolder"],
         "id": ["zirah rantai"],
         "ms": ["zirah rantai"],
-        "ar": ["درع زردي"]
+        "ar": ["درع زردي"],
+        "he": ["שריון טבעות"]
       }
     },
     {
@@ -2908,7 +2985,8 @@
         "nl": ["mysterieus vlees"],
         "id": ["daging misterius"],
         "ms": ["daging misteri"],
-        "ar": ["لحم غامض"]
+        "ar": ["لحم غامض"],
+        "he": ["בשר מסתורי"]
       }
     },
     {
@@ -2938,7 +3016,8 @@
         "nl": ["te duur voedselrantsoen"],
         "id": ["jatah makanan kemahalan"],
         "ms": ["bekalan makanan terlalu mahal"],
-        "ar": ["حصة غذائية باهظة الثمن"]
+        "ar": ["حصة غذائية باهظة الثمن"],
+        "he": ["מנת מזון במחיר מופקע"]
       },
       "from": {
         "cs": "自译",
@@ -2978,7 +3057,8 @@
         "nl": ["pastei"],
         "id": ["pastel"],
         "ms": ["pai"],
-        "ar": ["فطيرة محشوة", "فطيرة"]
+        "ar": ["فطيرة محشوة", "فطيرة"],
+        "he": ["מאפה בשר"]
       },
       "from": {
         "sv": "自译",
@@ -3013,7 +3093,8 @@
         "nl": ["spookvis"],
         "id": ["ikan hantu"],
         "ms": ["ikan hantu"],
-        "ar": ["سمكة شبحية", "السمكة الشبحية"]
+        "ar": ["سمكة شبحية", "السمكة الشبحية"],
+        "he": ["דג רפאים"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -3068,7 +3149,8 @@
         "nl": ["houweel"],
         "id": ["beliung"],
         "ms": ["beliung"],
-        "ar": ["معول"]
+        "ar": ["معول"],
+        "he": ["מעדר"]
       },
       "from": {
         "sv": "自译",
@@ -3103,7 +3185,8 @@
         "nl": ["plaatharnas"],
         "id": ["zirah pelat"],
         "ms": ["zirah plat"],
-        "ar": ["درع صفائحي"]
+        "ar": ["درع صفائحي"],
+        "he": ["שריון לוחות"]
       },
       "from": {
         "be": "自译",
@@ -3137,7 +3220,8 @@
         "nl": ["Toverdrank van ervaring"],
         "id": ["Ramuan Pengalaman"],
         "ms": ["Posyen Pengalaman"],
-        "ar": ["جرعة الخبرة"]
+        "ar": ["جرعة الخبرة"],
+        "he": ["שיקוי ניסיון"]
       },
       "from": {
         "uk": "自译"
@@ -3170,7 +3254,8 @@
         "nl": ["Toverdrank van vorst"],
         "id": ["Ramuan Pembekuan"],
         "ms": ["Posyen Pembekuan"],
-        "ar": ["جرعة الصقيع"]
+        "ar": ["جرعة الصقيع"],
+        "he": ["שיקוי קור"]
       }
     },
     {
@@ -3200,7 +3285,8 @@
         "nl": ["Toverdrank van genezing"],
         "id": ["Ramuan Penyembuhan"],
         "ms": ["Posyen Penyembuhan"],
-        "ar": ["جرعة الشفاء"]
+        "ar": ["جرعة الشفاء"],
+        "he": ["שיקוי ריפוי"]
       }
     },
     {
@@ -3230,7 +3316,8 @@
         "nl": ["Toverdrank van onzichtbaarheid"],
         "id": ["Ramuan Tak Terlihat"],
         "ms": ["Posyen Halimunan"],
-        "ar": ["جرعة الاختفاء"]
+        "ar": ["جرعة الاختفاء"],
+        "he": ["שיקוי היעלמות"]
       }
     },
     {
@@ -3260,7 +3347,8 @@
         "nl": ["Toverdrank van levitatie"],
         "id": ["Ramuan Melayang"],
         "ms": ["Posyen Apungan"],
-        "ar": ["جرعة الطفو"]
+        "ar": ["جرعة الطفو"],
+        "he": ["שיקוי ריחוף"]
       }
     },
     {
@@ -3290,7 +3378,8 @@
         "nl": ["Toverdrank van vloeibare vlam"],
         "id": ["Ramuan Api Cair"],
         "ms": ["Posyen Cecair Berapi"],
-        "ar": ["جرعة اللهب السائل"]
+        "ar": ["جرعة اللهب السائل"],
+        "he": ["שיקוי להבה נוזלית"]
       },
       "from": {
         "it": "自译"
@@ -3323,7 +3412,8 @@
         "nl": ["Toverdrank van macht"],
         "id": ["Ramuan Kehebatan"],
         "ms": ["Posyen Keperkasaan"],
-        "ar": ["جرعة الجبروت"]
+        "ar": ["جرعة الجبروت"],
+        "he": ["שיקוי עוצמה"]
       },
       "from": {
         "cs": "自译",
@@ -3362,7 +3452,8 @@
         "nl": ["Toverdrank van geestzicht"],
         "id": ["Ramuan Penglihatan Pikiran"],
         "ms": ["Posyen Penglihatan Minda"],
-        "ar": ["جرعة الرؤية الذهنية"]
+        "ar": ["جرعة الرؤية الذهنية"],
+        "he": ["שיקוי ראיית תודעה"]
       },
       "from": {
         "it": "自译",
@@ -3396,7 +3487,8 @@
         "nl": ["Toverdrank van verlammend gas"],
         "id": ["Ramuan Gas Pelumpuh"],
         "ms": ["Posyen Gas Kelumpuhan"],
-        "ar": ["جرعة الغاز المشل"]
+        "ar": ["جرعة الغاز المشل"],
+        "he": ["שיקוי גז משתק"]
       }
     },
     {
@@ -3426,7 +3518,8 @@
         "nl": ["Toverdrank van zuivering"],
         "id": ["Ramuan Pemurnian"],
         "ms": ["Posyen Pembersihan"],
-        "ar": ["جرعة النقاء"]
+        "ar": ["جرعة النقاء"],
+        "he": ["שיקוי טיהור"]
       },
       "from": {
         "cs": "自译",
@@ -3464,7 +3557,8 @@
         "nl": ["Toverdrank van kracht"],
         "id": ["Ramuan Kekuatan"],
         "ms": ["Posyen Kekuatan"],
-        "ar": ["جرعة القوة"]
+        "ar": ["جرعة القوة"],
+        "he": ["שיקוי כוח"]
       },
       "from": {
         "it": "自译"
@@ -3497,7 +3591,8 @@
         "nl": ["Toverdrank van giftig gas"],
         "id": ["Ramuan Gas Beracun"],
         "ms": ["Posyen Gas Toksik"],
-        "ar": ["جرعة الغاز السام"]
+        "ar": ["جرعة الغاز السام"],
+        "he": ["שיקוי גז רעיל"]
       },
       "from": {
         "it": "自译"
@@ -3530,7 +3625,8 @@
         "nl": ["vechtstok"],
         "id": ["toya"],
         "ms": ["tongkat panjang"],
-        "ar": ["عصا قتالية"]
+        "ar": ["عصا قتالية"],
+        "he": ["מוט לחימה"]
       },
       "from": {
         "es": "自译",
@@ -3565,7 +3661,8 @@
         "nl": ["voedselrantsoen"],
         "id": ["jatah makanan"],
         "ms": ["bekalan makanan"],
-        "ar": ["حصة غذائية"]
+        "ar": ["حصة غذائية"],
+        "he": ["מנת מזון"]
       }
     },
     {
@@ -3595,7 +3692,8 @@
         "nl": ["Ring van nauwkeurigheid"],
         "id": ["Cincin Akurasi"],
         "ms": ["Cincin Ketepatan"],
-        "ar": ["خاتم الدقة"]
+        "ar": ["خاتم الدقة"],
+        "he": ["טבעת דיוק"]
       },
       "from": {
         "fr": "自译",
@@ -3629,7 +3727,8 @@
         "nl": ["Ring van detectie"],
         "id": ["Cincin Deteksi"],
         "ms": ["Cincin Pengesanan"],
-        "ar": ["خاتم الاكتشاف", "خواتم الاكتشاف"]
+        "ar": ["خاتم الاكتشاف", "خواتم الاكتشاف"],
+        "he": ["טבעת גילוי"]
       },
       "from": {
         "ja": "自译",
@@ -3677,7 +3776,8 @@
         "nl": ["Ring van de elementen"],
         "id": ["Cincin Elemen"],
         "ms": ["Cincin Unsur"],
-        "ar": ["خاتم العناصر"]
+        "ar": ["خاتم العناصر"],
+        "he": ["טבעת היסודות"]
       },
       "from": {
         "fr": "自译",
@@ -3712,7 +3812,8 @@
         "nl": ["Ring van ontwijking"],
         "id": ["Cincin Penghindaran"],
         "ms": ["Cincin Pengelakan"],
-        "ar": ["خاتم التفادي"]
+        "ar": ["خاتم التفادي"],
+        "he": ["טבעת התחמקות"]
       },
       "from": {
         "fr": "自译",
@@ -3747,7 +3848,8 @@
         "nl": ["Ring van de afdinger"],
         "id": ["Cincin Tawar-Menawar"],
         "ms": ["Cincin Tawar-Menawar"],
-        "ar": ["خاتم المساومة"]
+        "ar": ["خاتم المساومة"],
+        "he": ["טבעת המיקוח"]
       },
       "from": {
         "zh-Hant": "自译",
@@ -3789,7 +3891,8 @@
         "nl": ["Ring van haast"],
         "id": ["Cincin Kecepatan"],
         "ms": ["Cincin Pantas"],
-        "ar": ["خاتم السرعة"]
+        "ar": ["خاتم السرعة"],
+        "he": ["טבעת מהירות"]
       },
       "from": {
         "fr": "自译"
@@ -3822,7 +3925,8 @@
         "nl": ["Ring van kruidkunde"],
         "id": ["Cincin Herbal"],
         "ms": ["Cincin Herba"],
-        "ar": ["خاتم الأعشاب"]
+        "ar": ["خاتم الأعشاب"],
+        "he": ["טבעת הצמחים"]
       },
       "from": {
         "ja": "自译",
@@ -3862,7 +3966,8 @@
         "nl": ["Ring van herstel"],
         "id": ["Cincin Pemulihan"],
         "ms": ["Cincin Membaiki"],
-        "ar": ["خاتم الإبلال"]
+        "ar": ["خاتم الإبلال"],
+        "he": ["טבעת ריפוי"]
       },
       "from": {
         "ja": "自译",
@@ -3905,7 +4010,8 @@
         "nl": ["Ring van macht"],
         "id": ["Cincin Daya"],
         "ms": ["Cincin Kuasa"],
-        "ar": ["خاتم القوة", "خواتم القوة"]
+        "ar": ["خاتم القوة", "خواتم القوة"],
+        "he": ["טבעת עוצמה"]
       },
       "from": {
         "ja": "自译",
@@ -3956,7 +4062,8 @@
         "nl": ["Ring van verzadiging"],
         "id": ["Cincin Rasa Kenyang"],
         "ms": ["Cincin Kekenyangan"],
-        "ar": ["خاتم الشبع", "خواتم الشبع"]
+        "ar": ["خاتم الشبع", "خواتم الشبع"],
+        "he": ["טבעת שובע"]
       },
       "from": {
         "ja": "自译",
@@ -4008,7 +4115,8 @@
         "nl": ["Ring van schaduwen"],
         "id": ["Cincin Bayangan"],
         "ms": ["Cincin Bayang"],
-        "ar": ["خاتم الظلال", "خواتم الظلال"]
+        "ar": ["خاتم الظلال", "خواتم الظلال"],
+        "he": ["טבעת צללים"]
       },
       "from": {
         "ja": "自译",
@@ -4059,7 +4167,8 @@
         "nl": ["Ring van doornen"],
         "id": ["Cincin Duri"],
         "ms": ["Cincin Berduri"],
-        "ar": ["خاتم الأشواك"]
+        "ar": ["خاتم الأشواك"],
+        "he": ["טבעת קוצים"]
       },
       "from": {
         "ja": "自译",
@@ -4102,7 +4211,8 @@
         "nl": ["schurkenkleding"],
         "id": ["busana pengembara"],
         "ms": ["pakaian pengembara"],
-        "ar": ["زي اللص"]
+        "ar": ["زي اللص"],
+        "he": ["חליפת נוכל"]
       },
       "from": {
         "ja": "自译",
@@ -4142,7 +4252,8 @@
         "nl": ["schubbenharnas"],
         "id": ["zirah sisik"],
         "ms": ["zirah sisik"],
-        "ar": ["درع حرشفي"]
+        "ar": ["درع حرشفي"],
+        "he": ["שריון קשקשים"]
       },
       "from": {
         "be": "自译",
@@ -4177,7 +4288,8 @@
         "nl": ["rollenkoker"],
         "id": ["tabung gulungan"],
         "ms": ["pemegang skrol"],
-        "ar": ["حامل اللفائف"]
+        "ar": ["حامل اللفائف"],
+        "he": ["נרתיק מגילות"]
       },
       "from": {
         "nl": "自译"
@@ -4210,7 +4322,8 @@
         "nl": ["Rol van uitdaging"],
         "id": ["Gulungan Tantangan"],
         "ms": ["Skrol Cabaran"],
-        "ar": ["لفافة التحدي"]
+        "ar": ["لفافة التحدي"],
+        "he": ["מגילת אתגר"]
       },
       "from": {
         "ja": "自译",
@@ -4243,7 +4356,8 @@
         "nl": ["Rol van betovering"],
         "id": ["Gulungan Enchantment"],
         "ms": ["Skrol Sihir"],
-        "ar": ["لفافة التعويذ"]
+        "ar": ["لفافة التعويذ"],
+        "he": ["מגילת כישוף"]
       },
       "from": {
         "zh-Hant": "自译",
@@ -4292,7 +4406,8 @@
         "nl": ["Rol van identificatie"],
         "id": ["Gulungan Identifikasi"],
         "ms": ["Skrol Pengecaman"],
-        "ar": ["لفافة التعريف"]
+        "ar": ["لفافة التعريف"],
+        "he": ["מגילת זיהוי"]
       }
     },
     {
@@ -4322,7 +4437,8 @@
         "nl": ["Rol van het slaaplied"],
         "id": ["Gulungan Nina Bobo"],
         "ms": ["Skrol Dodoi"],
-        "ar": ["لفافة التهويدة"]
+        "ar": ["لفافة التهويدة"],
+        "he": ["מגילת שיר ערש"]
       },
       "from": {
         "nl": "自译"
@@ -4355,7 +4471,8 @@
         "nl": ["Rol van magische kaartkennis"],
         "id": ["Gulungan Pemetaan Sihir"],
         "ms": ["Skrol Pemetaan Ajaib"],
-        "ar": ["لفافة رسم الخرائط السحرية"]
+        "ar": ["لفافة رسم الخرائط السحرية"],
+        "he": ["מגילת מיפוי הקסם", "מגילות מיפוי הקסם"]
       },
       "replaces": {
         "zh-Hans": ["魔法地图卷轴"]
@@ -4391,7 +4508,8 @@
         "nl": ["Rol van het spiegelbeeld"],
         "id": ["Gulungan Bayangan Cermin"],
         "ms": ["Skrol Imej Cermin"],
-        "ar": ["لفافة الصورة المعكوسة"]
+        "ar": ["لفافة الصورة المعكوسة"],
+        "he": ["מגילת בבואה"]
       },
       "from": {
         "nl": "自译"
@@ -4424,7 +4542,8 @@
         "nl": ["Rol van de psionische schok"],
         "id": ["Gulungan Ledakan Psionik"],
         "ms": ["Skrol Ledakan Psionik"],
-        "ar": ["لفافة العصف الذهني"]
+        "ar": ["لفافة العصف الذهني"],
+        "he": ["מגילת פיצוץ פסיוני"]
       },
       "from": {
         "ja": "自译",
@@ -4464,7 +4583,8 @@
         "nl": ["Rol van opladen"],
         "id": ["Gulungan Isi Ulang"],
         "ms": ["Skrol Pengecasan Semula"],
-        "ar": ["لفافة إعادة الشحن"]
+        "ar": ["لفافة إعادة الشحن"],
+        "he": ["מגילת טעינה"]
       },
       "from": {
         "pl": "自译"
@@ -4497,7 +4617,8 @@
         "nl": ["Rol van vloekverwijdering"],
         "id": ["Gulungan Penghapus Kutukan"],
         "ms": ["Skrol Pembatalan Sumpahan"],
-        "ar": ["لفافة إزالة اللعنة"]
+        "ar": ["لفافة إزالة اللعنة"],
+        "he": ["מגילת הסרת קללה"]
       },
       "from": {
         "it": "自译"
@@ -4530,7 +4651,8 @@
         "nl": ["Rol van teleportatie"],
         "id": ["Gulungan Teleportasi"],
         "ms": ["Skrol Teleportasi"],
-        "ar": ["لفافة الانتقال الآني"]
+        "ar": ["لفافة الانتقال الآني"],
+        "he": ["מגילת טלפורט"]
       }
     },
     {
@@ -4560,7 +4682,8 @@
         "nl": ["Rol van terreur"],
         "id": ["Gulungan Teror"],
         "ms": ["Skrol Ketakutan"],
-        "ar": ["لفافة الرعب"]
+        "ar": ["لفافة الرعب"],
+        "he": ["מגילת אימה"]
       },
       "from": {
         "pl": "自译"
@@ -4593,7 +4716,8 @@
         "nl": ["Rol van verbetering"],
         "id": ["Gulungan Peningkatan"],
         "ms": ["Skrol Naik Taraf"],
-        "ar": ["لفافة الترقية", "لفائف الترقية"]
+        "ar": ["لفافة الترقية", "لفائف الترقية"],
+        "he": ["מגילת שדרוג", "מגילות שדרוג"]
       },
       "from": {
         "nl": "自译"
@@ -4626,7 +4750,8 @@
         "nl": ["Rol van uitroeiing"],
         "id": ["Gulungan Pemusnahan"],
         "ms": ["Skrol Pemusnahan"],
-        "ar": ["لفافة الإبادة"]
+        "ar": ["لفافة الإبادة"],
+        "he": ["מגילת חיסול"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -4684,7 +4809,8 @@
         "nl": ["zadenbuidel"],
         "id": ["kantong benih"],
         "ms": ["kantung benih"],
-        "ar": ["كيس البذور"]
+        "ar": ["كيس البذور"],
+        "he": ["כיס זרעים"]
       },
       "from": {
         "cs": "自译",
@@ -4721,7 +4847,8 @@
         "nl": ["kort zwaard", "korte zwaard"],
         "id": ["pedang pendek"],
         "ms": ["pedang pendek"],
-        "ar": ["سيف قصير", "السيف القصير"]
+        "ar": ["سيف قصير", "السيف القصير"],
+        "he": ["חרב קצרה", "החרב הקצרה"]
       },
       "from": {
         "cs": "自译",
@@ -4752,7 +4879,8 @@
         "nl": ["werpster"],
         "id": ["shuriken"],
         "ms": ["shuriken"],
-        "ar": ["شوريكين"]
+        "ar": ["شوريكين"],
+        "he": ["שוריקן"]
       },
       "from": {
         "vi": "自译"
@@ -4785,7 +4913,8 @@
         "nl": ["schedelsleutel"],
         "id": ["kunci tengkorak"],
         "ms": ["kunci rangka"],
-        "ar": ["مفتاح الهيكل العظمي"]
+        "ar": ["مفتاح الهيكل العظمي"],
+        "he": ["מפתח שלד"]
       },
       "from": {
         "fr": "自译",
@@ -4821,7 +4950,8 @@
         "nl": ["speer"],
         "id": ["tombak"],
         "ms": ["lembing panjang"],
-        "ar": ["رمح"]
+        "ar": ["رمح"],
+        "he": ["חנית"]
       },
       "sentences": false
     },
@@ -4852,7 +4982,8 @@
         "nl": ["zwaard"],
         "id": ["pedang"],
         "ms": ["pedang"],
-        "ar": ["سيف"]
+        "ar": ["سيف"],
+        "he": ["חרב"]
       },
       "sentences": false,
       "from": {
@@ -4885,7 +5016,8 @@
         "nl": ["tomahawk"],
         "id": ["tomahawk"],
         "ms": ["tomahawk"],
-        "ar": ["فأس توماهوك"]
+        "ar": ["فأس توماهوك"],
+        "he": ["טומהוק"]
       }
     },
     {
@@ -4915,7 +5047,8 @@
         "nl": ["Boek van Meesterschap"],
         "id": ["Buku Penguasaan", "Buku tentang Penguasaan"],
         "ms": ["Buku Besar Kepakaran"],
-        "ar": ["كتاب الإتقان"]
+        "ar": ["كتاب الإتقان"],
+        "he": ["ספר המומחיות"]
       },
       "from": {
         "cs": "自译",
@@ -4945,7 +5078,8 @@
         "nl": ["Boek van Hernieuwd Meesterschap"],
         "id": ["Buku Penguasaan Ulang"],
         "ms": ["Buku Kepakaran Semula"],
-        "ar": ["كتاب إعادة الإتقان"]
+        "ar": ["كتاب إعادة الإتقان"],
+        "he": ["ספר ההסבה"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -4994,7 +5128,8 @@
         "nl": ["fakkel"],
         "id": ["obor"],
         "ms": ["obor"],
-        "ar": ["شعلة"]
+        "ar": ["شعلة"],
+        "he": ["לפיד"]
       },
       "sentences": false,
       "from": {
@@ -5028,7 +5163,8 @@
         "nl": ["toverstafhouder"],
         "id": ["sarung tongkat"],
         "ms": ["sarung tongkat sakti"],
-        "ar": ["حافظة العصي"]
+        "ar": ["حافظة العصي"],
+        "he": ["נרתיק שרביטים"]
       },
       "from": {
         "fr": "自译",
@@ -5068,7 +5204,8 @@
         "nl": ["Toverstaf van razernij"],
         "id": ["Tongkat Amuk"],
         "ms": ["Tongkat Sakti Amuk"],
-        "ar": ["عصا الهياج"]
+        "ar": ["عصا الهياج"],
+        "he": ["שרביט טירוף"]
       },
       "from": {
         "cs": "自译",
@@ -5107,7 +5244,8 @@
         "nl": ["Toverstaf van de lawine"],
         "id": ["Tongkat Longsor"],
         "ms": ["Tongkat Sakti Runtuhan"],
-        "ar": ["عصا الانهيار"]
+        "ar": ["عصا الانهيار"],
+        "he": ["שרביט מפולת", "שרביט המפולת"]
       },
       "from": {
         "cs": "自译",
@@ -5145,7 +5283,8 @@
         "nl": ["Toverstaf van de flitssprong"],
         "id": ["Tongkat Kedip"],
         "ms": ["Tongkat Sakti Kerdipan"],
-        "ar": ["عصا الومض"]
+        "ar": ["عصا الومض"],
+        "he": ["שרביט קפיצה"]
       },
       "from": {
         "cs": "自译",
@@ -5185,7 +5324,8 @@
         "nl": ["Toverstaf van desintegratie"],
         "id": ["Tongkat Penghancur"],
         "ms": ["Tongkat Sakti Penguraian"],
-        "ar": ["عصا التفتيت"]
+        "ar": ["عصا التفتيت"],
+        "he": ["שרביט התפוררות"]
       },
       "from": {
         "nl": "自译"
@@ -5218,7 +5358,8 @@
         "nl": ["Toverstaf van de vuurschicht"],
         "id": ["Tongkat Api"],
         "ms": ["Tongkat Sakti Bebola Api"],
-        "ar": ["عصا سهم النار"]
+        "ar": ["عصا سهم النار"],
+        "he": ["שרביט אש", "שרביט האש"]
       },
       "from": {
         "sv": "自译",
@@ -5257,7 +5398,8 @@
         "nl": ["Toverstaf van de kudde"],
         "id": ["Tongkat Kawanan"],
         "ms": ["Tongkat Sakti Kawanan"],
-        "ar": ["عصا القطيع"]
+        "ar": ["عصا القطيع"],
+        "he": ["שרביט העדר"]
       },
       "from": {
         "cs": "自译",
@@ -5295,7 +5437,8 @@
         "nl": ["Toverstaf van de bliksem"],
         "id": ["Tongkat Petir"],
         "ms": ["Tongkat Sakti Kilat"],
-        "ar": ["عصا البرق"]
+        "ar": ["عصا البرق"],
+        "he": ["שרביט ברק", "שרביט הברק"]
       },
       "except": [
         {
@@ -5339,7 +5482,8 @@
         "nl": ["Toverstaf van het magische projectiel"],
         "id": ["Tongkat Misil Sihir"],
         "ms": ["Tongkat Sakti Misil Magik"],
-        "ar": ["عصا القذيفة السحرية"]
+        "ar": ["عصا القذيفة السحرية"],
+        "he": ["שרביט קליעי קסם", "שרביט קליעי הקסם"]
       },
       "from": {
         "nl": "自译"
@@ -5372,7 +5516,8 @@
         "nl": ["Toverstaf van gif"],
         "id": ["Tongkat Racun"],
         "ms": ["Tongkat Sakti Beracun"],
-        "ar": ["عصا السم"]
+        "ar": ["عصا السم"],
+        "he": ["שרביט רעל"]
       },
       "from": {
         "cs": "自译",
@@ -5405,7 +5550,8 @@
         "nl": ["Toverstaf van het bereik"],
         "id": ["Tongkat Jangkau"],
         "ms": ["Tongkat Sakti Jangkauan"],
-        "ar": ["عصا المدى"]
+        "ar": ["عصا المدى"],
+        "he": ["שרביט השגה"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -5454,7 +5600,8 @@
         "nl": ["Toverstaf van hergroei"],
         "id": ["Tongkat Pertumbuhan"],
         "ms": ["Tongkat Sakti Pertumbuhan Semula"],
-        "ar": ["عصا إعادة النمو"]
+        "ar": ["عصا إعادة النمو"],
+        "he": ["שרביט הצמיחה"]
       },
       "from": {
         "nl": "自译"
@@ -5487,7 +5634,8 @@
         "nl": ["Toverstaf van vertraging"],
         "id": ["Tongkat Pelambat"],
         "ms": ["Tongkat Sakti Kelembapan"],
-        "ar": ["عصا الإبطاء"]
+        "ar": ["عصا الإبطاء"],
+        "he": ["שרביט האטה"]
       },
       "from": {
         "cs": "自译",
@@ -5524,7 +5672,8 @@
         "nl": ["Toverstaf van teleportatie"],
         "id": ["Tongkat Teleportasi"],
         "ms": ["Tongkat Sakti Teleportasi"],
-        "ar": ["عصا الانتقال الآني"]
+        "ar": ["عصا الانتقال الآني"],
+        "he": ["שרביט טלפורט"]
       },
       "from": {
         "cs": "自译",
@@ -5562,7 +5711,8 @@
         "nl": ["oorlogshamer"],
         "id": ["palu perang"],
         "ms": ["tukul perang"],
-        "ar": ["مطرقة حرب"]
+        "ar": ["مطرقة حرب"],
+        "he": ["פטיש מלחמה"]
       }
     },
     {
@@ -5592,7 +5742,8 @@
         "ms": ["suit zirah satria"],
         "tr": ["savaşçı zırhı"],
         "el": ["πανοπλία πολεμιστών"],
-        "ar": ["درع المحارب الكامل"]
+        "ar": ["درع المحارب الكامل"],
+        "he": ["שריון לוחם"]
       },
       "from": {
         "ja": "自译",
@@ -5631,7 +5782,8 @@
         "nl": ["gewichtssteen"],
         "id": ["pemberat"],
         "ms": ["batu timbang"],
-        "ar": ["حجر الموازنة"]
+        "ar": ["حجر الموازنة"],
+        "he": ["אבן משקל"]
       },
       "replaces": {
         "zh-Hans": ["强化石"]
@@ -5673,7 +5825,8 @@
         "nl": ["zure schorpioen"],
         "id": ["kalajengking asam"],
         "ms": ["jengking berasid"],
-        "ar": ["عقرب حامض"]
+        "ar": ["عقرب حامض"],
+        "he": ["עקרב חומצי"]
       },
       "from": {
         "pl": "自译",
@@ -5708,7 +5861,8 @@
         "nl": ["albinorat"],
         "id": ["tikus albino"],
         "ms": ["tikus balar"],
-        "ar": ["جرذ أبيض"]
+        "ar": ["جرذ أبيض"],
+        "he": ["חולדה לבקנית"]
       },
       "from": {
         "uk": "自译"
@@ -5741,7 +5895,8 @@
         "nl": ["levend standbeeld"],
         "id": ["patung tersihir"],
         "ms": ["patung hidup"],
-        "ar": ["تمثال متحرك"]
+        "ar": ["تمثال متحرك"],
+        "he": ["פסל מונפש"]
       }
     },
     {
@@ -5771,7 +5926,8 @@
         "nl": ["brandende vuist"],
         "id": ["tinju api"],
         "ms": ["tinju api"],
-        "ar": ["قبضة ملتهبة"]
+        "ar": ["قبضة ملتهبة"],
+        "he": ["אגרוף בוער"]
       },
       "from": {
         "uk": "自译"
@@ -5804,7 +5960,8 @@
         "nl": ["grotspinner"],
         "id": ["laba-laba gua"],
         "ms": ["pemintal gua"],
-        "ar": ["نسّاج الكهف"]
+        "ar": ["نسّاج الكهف"],
+        "he": ["עכביש מערות"]
       },
       "from": {
         "uk": "自译",
@@ -5838,7 +5995,8 @@
         "nl": ["krankzinnige bandiet"],
         "id": ["bandit gila"],
         "ms": ["perompak gila"],
-        "ar": ["قاطع طريق مجنون"]
+        "ar": ["قاطع طريق مجنون"],
+        "he": ["שודד מטורף"]
       },
       "from": {
         "uk": "自译"
@@ -5871,7 +6029,8 @@
         "nl": ["krankzinnige dief"],
         "id": ["pencuri gila"],
         "ms": ["pencuri gila"],
-        "ar": ["لص مجنون"]
+        "ar": ["لص مجنون"],
+        "he": ["גנב מטורף"]
       },
       "from": {
         "uk": "自译"
@@ -5898,7 +6057,8 @@
         "nl": ["belichaming van de vloek"],
         "id": ["perwujudan kutukan"],
         "ms": ["jelmaan sumpahan"],
-        "ar": ["تجسّد اللعنة"]
+        "ar": ["تجسّد اللعنة"],
+        "he": ["התגלמות הקללה"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -5947,7 +6107,8 @@
         "ms": ["DM-300"],
         "tr": ["DM-300"],
         "el": ["DM-300"],
-        "ar": ["DM-300"]
+        "ar": ["DM-300"],
+        "he": ["DM-300"]
       },
       "from": {
         "tr": "自译",
@@ -5978,7 +6139,8 @@
         "ms": ["DM-350"],
         "tr": ["DM-350"],
         "el": ["DM-350"],
-        "ar": ["DM-350"]
+        "ar": ["DM-350"],
+        "he": ["DM-350"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -6027,7 +6189,8 @@
         "nl": ["dwergenmonnik"],
         "id": ["biksu kurcaci"],
         "ms": ["sami orang kerdil"],
-        "ar": ["راهب قزم"]
+        "ar": ["راهب قزم"],
+        "he": ["נזיר גמד"]
       },
       "from": {
         "uk": "自译"
@@ -6060,7 +6223,8 @@
         "nl": ["dwergheksenmeester"],
         "id": ["penyihir kurcaci"],
         "ms": ["dukun orang kerdil"],
-        "ar": ["ساحر قزم", "مشعوذ"]
+        "ar": ["ساحر قزم", "مشعوذ"],
+        "he": ["וורלוק גמד"]
       },
       "from": {
         "uk": "自译",
@@ -6088,7 +6252,8 @@
         "nl": ["echo van Yog-Dzewa"],
         "id": ["gema Yog-Dzewa"],
         "ms": ["gema Yog-Dzewa"],
-        "ar": ["صدى يوج-دزيفا"]
+        "ar": ["صدى يوج-دزيفا"],
+        "he": ["הד של יוג־דזווה"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -6137,7 +6302,8 @@
         "nl": ["kwaadaardig oog"],
         "id": ["mata jahat"],
         "ms": ["mata jahat"],
-        "ar": ["العين الشريرة", "عين شريرة"]
+        "ar": ["العين الشريرة", "عين شريرة"],
+        "he": ["עין הרוע"]
       },
       "from": {
         "sv": "自译",
@@ -6171,7 +6337,8 @@
         "nl": ["stinkende rat"],
         "id": ["tikus busuk"],
         "ms": ["tikus kohong"],
-        "ar": ["جرذ نتن"]
+        "ar": ["جرذ نتن"],
+        "he": ["חולדה מצחינה"]
       },
       "from": {
         "uk": "自译"
@@ -6204,7 +6371,8 @@
         "nl": ["vuurelementaal"],
         "id": ["elemental api"],
         "ms": ["elemental api"],
-        "ar": ["عنصر النار"]
+        "ar": ["عنصر النار"],
+        "he": ["יסוד האש", "יסודות אש"]
       },
       "replaces": {
         "zh-Hans": ["火元素"]
@@ -6237,7 +6405,8 @@
         "nl": ["gigantische piranha"],
         "id": ["piranha raksasa"],
         "ms": ["pirana gergasi"],
-        "ar": ["بايرانا عملاقة"]
+        "ar": ["بايرانا عملاقة"],
+        "he": ["פיראנה ענקית", "פיראנה"]
       }
     },
     {
@@ -6267,7 +6436,8 @@
         "nl": ["gnollbruut"],
         "id": ["gnoll brutal"],
         "ms": ["gnoll ganas"],
-        "ar": ["غنول ضخم", "الغنول الضخام"]
+        "ar": ["غنول ضخم", "الغنول الضخام"],
+        "he": ["בריון גנול"]
       },
       "from": {
         "it": "自译"
@@ -6300,7 +6470,8 @@
         "nl": ["gnollverkenner"],
         "id": ["gnoll pengintai"],
         "ms": ["peninjau gnoll"],
-        "ar": ["كشاف غنول", "كشافة الغنول"]
+        "ar": ["كشاف غنول", "كشافة الغنول"],
+        "he": ["סייר גנול"]
       },
       "from": {
         "uk": "自译",
@@ -6334,7 +6505,8 @@
         "nl": ["gnollsjamaan"],
         "id": ["dukun gnoll"],
         "ms": ["pawang gnoll"],
-        "ar": ["شامان الغنول", "الشامان"]
+        "ar": ["شامان الغنول", "الشامان"],
+        "he": ["שמאן גנול"]
       },
       "from": {
         "sv": "自译",
@@ -6369,7 +6541,8 @@
         "nl": ["larve van de god"],
         "id": ["larva dewa"],
         "ms": ["larva dewa"],
-        "ar": ["يرقة الإله"]
+        "ar": ["يرقة الإله"],
+        "he": ["רימת האל"]
       },
       "from": {
         "pl": "自译",
@@ -6403,7 +6576,8 @@
         "nl": ["golem"],
         "id": ["golem"],
         "ms": ["golem"],
-        "ar": ["غولم"]
+        "ar": ["غولم"],
+        "he": ["גולם", "גולמים"]
       },
       "from": {
         "es": "自译",
@@ -6439,7 +6613,8 @@
         "ms": ["Goo"],
         "tr": ["Goo"],
         "el": ["Γκου"],
-        "ar": ["غوو"]
+        "ar": ["غوو"],
+        "he": ["גוגו"]
       },
       "replaces": {
         "zh-Hans": ["黏咕"]
@@ -6472,7 +6647,8 @@
         "nl": ["Koning der Dwergen"],
         "id": ["Raja Kurcaci"],
         "ms": ["Raja Orang Kerdil"],
-        "ar": ["ملك الأقزام"]
+        "ar": ["ملك الأقزام"],
+        "he": ["מלך הגמדים"]
       },
       "except": [
         {
@@ -6514,7 +6690,8 @@
         "nl": ["buidelrat"],
         "id": ["tikus marsupial"],
         "ms": ["tikus marsupial"],
-        "ar": ["جرذ كيسي", "الجرذان الكيسية"]
+        "ar": ["جرذ كيسي", "الجرذان الكيسية"],
+        "he": ["חולדת כיס", "חולדות כיס"]
       },
       "from": {
         "ja": "自译",
@@ -6543,7 +6720,8 @@
         "nl": ["herinnering aan Tengu"],
         "id": ["kenangan Tengu"],
         "ms": ["kenangan Tengu"],
-        "ar": ["ذكرى تينغو"]
+        "ar": ["ذكرى تينغو"],
+        "he": ["זכר טנגו"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -6592,7 +6770,8 @@
         "nl": ["mimic"],
         "id": ["mimik"],
         "ms": ["mimik"],
-        "ar": ["مقلِّد", "مقلد"]
+        "ar": ["مقلِّد", "مقلد"],
+        "he": ["מימיק"]
       },
       "from": {
         "it": "自译",
@@ -6625,7 +6804,8 @@
         "nl": ["monster"],
         "id": ["monster"],
         "ms": ["raksasa"],
-        "ar": ["وحش"]
+        "ar": ["وحش"],
+        "he": ["מפלצת"]
       },
       "sentences": false,
       "from": {
@@ -6664,7 +6844,8 @@
         "nl": ["rottende vuist"],
         "id": ["tinju busuk"],
         "ms": ["tinju reput"],
-        "ar": ["قبضة متعفنة"]
+        "ar": ["قبضة متعفنة"],
+        "he": ["אגרוף מרקיב"]
       },
       "from": {
         "be": "自译",
@@ -6699,7 +6880,8 @@
         "nl": ["schorpioen"],
         "id": ["kalajengking"],
         "ms": ["jengking"],
-        "ar": ["عقرب عملاق"]
+        "ar": ["عقرب عملاق"],
+        "he": ["עקרב"]
       },
       "from": {
         "uk": "自译"
@@ -6732,7 +6914,8 @@
         "nl": ["seniormonnik"],
         "id": ["biksu senior"],
         "ms": ["sami kanan"],
-        "ar": ["الراهب الأكبر"]
+        "ar": ["الراهب الأكبر"],
+        "he": ["נזיר בכיר"]
       },
       "from": {
         "pl": "自译",
@@ -6767,7 +6950,8 @@
         "nl": ["rioolkrab"],
         "id": ["kepiting selokan"],
         "ms": ["ketam pembentung"],
-        "ar": ["سلطعون الصرف"]
+        "ar": ["سلطعون الصرف"],
+        "he": ["סרטן ביוב"]
       },
       "from": {
         "uk": "自译"
@@ -6800,7 +6984,8 @@
         "nl": ["bruut met schild"],
         "id": ["gnoll brutal berperisai"],
         "ms": ["gnoll ganas berperisai"],
-        "ar": ["غنول بدرع ثقيلة"]
+        "ar": ["غنول بدرع ثقيلة"],
+        "he": ["בריון עם מגן"]
       },
       "from": {
         "cs": "自译",
@@ -6840,7 +7025,8 @@
         "nl": ["skelet"],
         "id": ["kerangka"],
         "ms": ["rangka"],
-        "ar": ["هيكل عظمي", "الهياكل العظمية"]
+        "ar": ["هيكل عظمي", "الهياكل العظمية"],
+        "he": ["שלד"]
       },
       "from": {
         "uk": "自译"
@@ -6867,7 +7053,8 @@
         "nl": ["kroost van Smurrie"],
         "id": ["anak Goo"],
         "ms": ["anak Goo"],
-        "ar": ["ذرية غوو"]
+        "ar": ["ذرية غوو"],
+        "he": ["צאצא גוגו"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -6916,7 +7103,8 @@
         "nl": ["succubus"],
         "id": ["succubus"],
         "ms": ["succubus"],
-        "ar": ["شيطان الإغواء", "شياطين الإغواء"]
+        "ar": ["شيطان الإغواء", "شياطين الإغواء"],
+        "he": ["סוקובוס"]
       },
       "from": {
         "uk": "自译",
@@ -6950,7 +7138,8 @@
         "nl": ["zwerm vliegen"],
         "id": ["gerombolan lalat"],
         "ms": ["kawanan lalat"],
-        "ar": ["سرب الذباب"]
+        "ar": ["سرب الذباب"],
+        "he": ["נחיל זבובים", "נחיל הזבובים"]
       },
       "from": {
         "uk": "自译"
@@ -6983,7 +7172,8 @@
         "ms": ["Tengu"],
         "tr": ["Tengu"],
         "el": ["Τένγκου"],
-        "ar": ["تينغو"]
+        "ar": ["تينغو"],
+        "he": ["טנגו"]
       }
     },
     {
@@ -7013,7 +7203,8 @@
         "nl": ["ondode dwerg"],
         "id": ["kurcaci mayat hidup"],
         "ms": ["orang kerdil hidup semula"],
-        "ar": ["قزم من الأحياء الأموات", "الأقزام الأحياء الأموات"]
+        "ar": ["قزم من الأحياء الأموات", "الأقزام الأحياء الأموات"],
+        "he": ["גמד מת־חי"]
       },
       "from": {
         "cs": "自译",
@@ -7045,7 +7236,8 @@
         "nl": ["ondode Koning der Dwergen"],
         "id": ["Raja Kurcaci mayat hidup"],
         "ms": ["Raja Orang Kerdil mayat hidup"],
-        "ar": ["ملك الأقزام الأحياء الأموات"]
+        "ar": ["ملك الأقزام الأحياء الأموات"],
+        "he": ["מלך הגמדים המת־חי"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -7091,7 +7283,8 @@
         "nl": ["vampiervleermuis"],
         "id": ["kelelawar vampir"],
         "ms": ["kelawar pontianak"],
-        "ar": ["خفاش مصاص الدماء"]
+        "ar": ["خفاش مصاص الدماء"],
+        "he": ["עטלף ערפד"]
       },
       "from": {
         "be": "自译",
@@ -7125,7 +7318,8 @@
         "nl": ["schim"],
         "id": ["hantu"],
         "ms": ["hantu"],
-        "ar": ["شبح"]
+        "ar": ["شبح"],
+        "he": ["רוח נקם"]
       },
       "from": {
         "be": "自译"
@@ -7158,7 +7352,8 @@
         "ms": ["Yog-Dzewa"],
         "tr": ["Yog-Dzewa"],
         "el": ["Yog-Dzewa"],
-        "ar": ["يوج-دزيفا"]
+        "ar": ["يوج-دزيفا"],
+        "he": ["יוג־דזווה"]
       },
       "from": {
         "tr": "自译",
@@ -7195,7 +7390,8 @@
         "nl": ["ambitieuze imp"],
         "id": ["imp ambisius"],
         "ms": ["momok bercita-cita tinggi"],
-        "ar": ["عفريت طموح"]
+        "ar": ["عفريت طموح"],
+        "he": ["אימפ שאפתן"]
       },
       "from": {
         "uk": "自译",
@@ -7230,7 +7426,8 @@
         "nl": ["gouden bij"],
         "id": ["lebah emas"],
         "ms": ["lebah"],
-        "ar": ["نحلة ذهبية", "النحلات الذهبية"]
+        "ar": ["نحلة ذهبية", "النحلات الذهبية"],
+        "he": ["דבורה זהובה"]
       },
       "from": {
         "zh-Hant": "自译",
@@ -7264,7 +7461,8 @@
         "nl": ["spiegelbeeld"],
         "id": ["bayangan cermin"],
         "ms": ["imej cermin"],
-        "ar": ["صورة مرآتية"]
+        "ar": ["صورة مرآتية"],
+        "he": ["תמונת ראי"]
       },
       "from": {
         "uk": "自译"
@@ -7297,7 +7495,8 @@
         "nl": ["oude toverstafmaker"],
         "id": ["pembuat tongkat tua"],
         "ms": ["pembuat tongkat sakti tua"],
-        "ar": ["صانع عصي عجوز"]
+        "ar": ["صانع عصي عجوز"],
+        "he": ["יצרן שרביטים זקן"]
       },
       "from": {
         "nl": "自译"
@@ -7330,7 +7529,8 @@
         "nl": ["rattenkoning"],
         "id": ["raja tikus"],
         "ms": ["raja tikus"],
-        "ar": ["ملك الفئران"]
+        "ar": ["ملك الفئران"],
+        "he": ["מלך החולדות"]
       },
       "from": {
         "uk": "自译"
@@ -7363,7 +7563,8 @@
         "nl": ["droevige geest"],
         "id": ["hantu sedih"],
         "ms": ["hantu sedih"],
-        "ar": ["الشبح الحزين"]
+        "ar": ["الشبح الحزين"],
+        "he": ["רוח הרפאים העצובה", "רוח העצובה"]
       }
     },
     {
@@ -7393,7 +7594,8 @@
         "nl": ["winkelier"],
         "id": ["penjaga toko"],
         "ms": ["pekedai"],
-        "ar": ["التاجر"]
+        "ar": ["التاجر"],
+        "he": ["סוחר"]
       }
     },
     {
@@ -7423,7 +7625,8 @@
         "nl": ["trollensmid"],
         "id": ["pandai besi troll"],
         "ms": ["tukang besi troll"],
-        "ar": ["حدّاد الترول", "الحداد"]
+        "ar": ["حدّاد الترول", "الحداد"],
+        "he": ["נפח טרול"]
       }
     },
     {
@@ -7453,7 +7656,8 @@
         "ms": ["mengamok", "amuk"],
         "tr": ["cinnet"],
         "el": ["αμόκ"],
-        "ar": ["هياج"]
+        "ar": ["هياج"],
+        "he": ["טירוף"]
       },
       "sentences": false,
       "from": {
@@ -7487,7 +7691,8 @@
         "ms": ["kulit kayu"],
         "tr": ["kabuk derili"],
         "el": ["φλοιώδες δέρμα"],
-        "ar": ["جلد اللحاء"]
+        "ar": ["جلد اللحاء"],
+        "he": ["עור קליפה"]
       },
       "sentences": false
     },
@@ -7518,7 +7723,8 @@
         "ms": ["berdarah"],
         "tr": ["kanama"],
         "el": ["αιμορραγία"],
-        "ar": ["نزيف"]
+        "ar": ["نزيف"],
+        "he": ["מדמם"]
       },
       "sentences": false,
       "from": {
@@ -7552,7 +7758,8 @@
         "ms": ["buta"],
         "tr": ["kör"],
         "el": ["τύφλωση"],
-        "ar": ["عمى"]
+        "ar": ["عمى"],
+        "he": ["עיוור"]
       },
       "from": {
         "pt-BR": "自译",
@@ -7581,7 +7788,8 @@
         "ms": ["buta kerana berang"],
         "tr": ["öfkeden kör"],
         "el": ["τυφλή οργή"],
-        "ar": ["عمى الغضب"]
+        "ar": ["عمى الغضب"],
+        "he": ["עיוור מזעם"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -7631,7 +7839,8 @@
         "ms": ["terbakar"],
         "tr": ["yanıyor"],
         "el": ["κάψιμο"],
-        "ar": ["احتراق"]
+        "ar": ["احتراق"],
+        "he": ["בוער"]
       },
       "sentences": false,
       "from": {
@@ -7665,7 +7874,8 @@
         "ms": ["lendir kaustik", "lendir kakisan"],
         "tr": ["aşındırıcı sıvı"],
         "el": ["καυστική γλίτσα"],
-        "ar": ["حمأة كاوية", "الحمأة الكاوية"]
+        "ar": ["حمأة كاوية", "الحمأة الكاوية"],
+        "he": ["ריר צורב"]
       },
       "sentences": false,
       "from": {
@@ -7699,7 +7909,8 @@
         "ms": ["terpukau", "dipukau"],
         "tr": ["büyülenmiş"],
         "el": ["γοητεία"],
-        "ar": ["افتتان"]
+        "ar": ["افتتان"],
+        "he": ["מוקסם"]
       },
       "sentences": false,
       "from": {
@@ -7730,7 +7941,8 @@
         "ms": ["kombo"],
         "tr": ["kombo"],
         "el": ["διαδοχή χτυπημάτων"],
-        "ar": ["سلسلة ضربات", "سلسلة من"]
+        "ar": ["سلسلة ضربات", "سلسلة من"],
+        "he": ["קומבו"]
       },
       "sentences": false
     },
@@ -7761,7 +7973,8 @@
         "ms": ["tempang"],
         "tr": ["sakatlanmış"],
         "el": ["σακάτεμα"],
-        "ar": ["إعاقة"]
+        "ar": ["إعاقة"],
+        "he": ["נכה"]
       },
       "sentences": false,
       "from": {
@@ -7795,7 +8008,8 @@
         "ms": ["membeku"],
         "tr": ["donmuş"],
         "el": ["πάγωμα"],
-        "ar": ["تجمد"]
+        "ar": ["تجمد"],
+        "he": ["קפוא"]
       },
       "sentences": false,
       "from": {
@@ -7830,7 +8044,8 @@
         "ms": ["berang"],
         "tr": ["öfkeli"],
         "el": ["μανία"],
-        "ar": ["غضب"]
+        "ar": ["غضب"],
+        "he": ["זעם"]
       },
       "sentences": false,
       "from": {
@@ -7865,7 +8080,8 @@
         "ms": ["lapar"],
         "tr": ["aç"],
         "el": ["πείνα"],
-        "ar": ["جوع", "الجوع"]
+        "ar": ["جوع", "الجوع"],
+        "he": ["רעב"]
       },
       "sentences": false,
       "from": {
@@ -7899,7 +8115,8 @@
         "ms": ["bercahaya"],
         "tr": ["aydınlanmış"],
         "el": ["φωτισμός"],
-        "ar": ["إنارة"]
+        "ar": ["إنارة"],
+        "he": ["מואר"]
       },
       "sentences": false,
       "from": {
@@ -7928,7 +8145,8 @@
         "ms": ["kebal gas"],
         "tr": ["gazlara bağışık"],
         "el": ["ανοσία στα αέρια"],
-        "ar": ["مناعة من الغازات"]
+        "ar": ["مناعة من الغازات"],
+        "he": ["חסינות לגזים"]
       },
       "from": {
         "ko": "自译",
@@ -7975,7 +8193,8 @@
         "ms": ["halimunan"],
         "tr": ["görünmez"],
         "el": ["αορατότητα"],
-        "ar": ["اختفاء"]
+        "ar": ["اختفاء"],
+        "he": ["בלתי נראה"]
       },
       "sentences": false,
       "from": {
@@ -8009,7 +8228,8 @@
         "ms": ["terapung"],
         "tr": ["havada"],
         "el": ["αιώρηση"],
-        "ar": ["طفو"]
+        "ar": ["طفو"],
+        "he": ["מרחף"]
       },
       "sentences": false,
       "from": {
@@ -8043,7 +8263,8 @@
         "ms": ["penglihatan batin"],
         "tr": ["zihin görüşü"],
         "el": ["ενόραση"],
-        "ar": ["رؤية ذهنية"]
+        "ar": ["رؤية ذهنية"],
+        "he": ["ראיית תודעה"]
       },
       "from": {
         "nl": "自译"
@@ -8076,7 +8297,8 @@
         "ms": ["lumpuh"],
         "tr": ["felç olmuş"],
         "el": ["παράλυση"],
-        "ar": ["شلل"]
+        "ar": ["شلل"],
+        "he": ["משותק"]
       },
       "sentences": false,
       "from": {
@@ -8110,7 +8332,8 @@
         "ms": ["keracunan", "Terkena Racun", "diracun"],
         "tr": ["zehirlenmiş"],
         "el": ["δηλητηρίαση"],
-        "ar": ["تسمم"]
+        "ar": ["تسمم"],
+        "he": ["מורעל"]
       },
       "sentences": false,
       "from": {
@@ -8144,7 +8367,8 @@
         "ms": ["diakarkan"],
         "tr": ["köklenmiş"],
         "el": ["ρίζωμα"],
-        "ar": ["تقيّد بالجذور"]
+        "ar": ["تقيّد بالجذور"],
+        "he": ["מושרש"]
       },
       "sentences": false,
       "from": {
@@ -8178,7 +8402,8 @@
         "ms": ["menyatu dengan bayang"],
         "tr": ["gölgeye karışmış"],
         "el": ["ένα με τις σκιές"],
-        "ar": ["اندماج في الظل"]
+        "ar": ["اندماج في الظل"],
+        "he": ["התמזגות עם הצללים"]
       },
       "sentences": false,
       "from": {
@@ -8212,7 +8437,8 @@
         "ms": ["lembab", "lembap"],
         "tr": ["yavaşlamış"],
         "el": ["επιβράδυνση"],
-        "ar": ["تباطؤ"]
+        "ar": ["تباطؤ"],
+        "he": ["מואט"]
       },
       "sentences": false,
       "from": {
@@ -8246,7 +8472,8 @@
         "ms": ["kebuluran"],
         "tr": ["çok aç"],
         "el": ["λιμοκτονία"],
-        "ar": ["تضور جوعًا", "تتضور جوعًا", "يتضور جوعًا"]
+        "ar": ["تضور جوعًا", "تتضور جوعًا", "يتضور جوعًا"],
+        "he": ["מורעב"]
       },
       "sentences": false,
       "from": {
@@ -8275,7 +8502,8 @@
         "ms": ["ketakutan"],
         "tr": ["dehşet"],
         "el": ["τρόμος"],
-        "ar": ["رعب"]
+        "ar": ["رعب"],
+        "he": ["אימה"]
       },
       "from": {
         "ko": "自译",
@@ -8323,7 +8551,8 @@
         "ms": ["pening"],
         "tr": ["baş dönmesi"],
         "el": ["ζαλάδα"],
-        "ar": ["دوار"]
+        "ar": ["دوار"],
+        "he": ["סחרחורת"]
       },
       "sentences": false,
       "from": {
@@ -8358,7 +8587,8 @@
         "ms": ["lemah"],
         "tr": ["güçsüzleşmiş"],
         "el": ["αποδυνάμωση"],
-        "ar": ["وهن"]
+        "ar": ["وهن"],
+        "he": ["נחלש"]
       },
       "sentences": false,
       "from": {
@@ -8386,7 +8616,8 @@
         "ms": ["disasarkan"],
         "tr": ["hedef alınmış"],
         "el": ["στο στόχαστρο"],
-        "ar": ["تحت مرمى القناص"]
+        "ar": ["تحت مرمى القناص"],
+        "he": ["על הכוונת"]
       },
       "from": {
         "ko": "自译",
@@ -8429,7 +8660,8 @@
         "ms": ["ditanda untuk dikorbankan"],
         "tr": ["kurban olarak işaretli"],
         "el": ["σημάδι θυσίας"],
-        "ar": ["موسوم قربانًا", "يوسم قربانًا"]
+        "ar": ["موسوم قربانًا", "يوسم قربانًا"],
+        "he": ["סימון לקורבן"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -8478,7 +8710,8 @@
         "ms": ["perangkap penggera"],
         "tr": ["Alarm tuzağı"],
         "el": ["Παγίδα συναγερμού"],
-        "ar": ["فخ الإنذار"]
+        "ar": ["فخ الإنذار"],
+        "he": ["מלכודת אזעקה"]
       },
       "from": {
         "ja": "自译",
@@ -8517,7 +8750,8 @@
         "ms": ["periuk alkimia"],
         "tr": ["Simya kazanı"],
         "el": ["Αλχημικό τσουκάλι"],
-        "ar": ["مرجل الخيمياء"]
+        "ar": ["مرجل الخيمياء"],
+        "he": ["קדרת אלכימיה"]
       },
       "from": {
         "zh-Hant": "自译",
@@ -8554,7 +8788,8 @@
         "ms": ["sekatan"],
         "tr": ["Barikat"],
         "el": ["Οχύρωμα"],
-        "ar": ["متاريس", "متراس"]
+        "ar": ["متاريس", "متراس"],
+        "he": ["מתרס"]
       },
       "sentences": false
     },
@@ -8585,7 +8820,8 @@
         "ms": ["rak buku"],
         "tr": ["Kitaplık"],
         "el": ["Βιβλιοθήκη"],
-        "ar": ["رف كتب", "رف الكتب"]
+        "ar": ["رف كتب", "رف الكتب"],
+        "he": ["כוננית ספרים"]
       },
       "except": [
         {
@@ -8640,7 +8876,8 @@
         "ms": ["jurang"],
         "tr": ["Uçurum"],
         "el": ["Χάσμα"],
-        "ar": ["هاوية"]
+        "ar": ["هاوية"],
+        "he": ["תהום"]
       },
       "sentences": false,
       "from": {
@@ -8674,7 +8911,8 @@
         "ms": ["pintu tertutup"],
         "tr": ["Kapalı kapı"],
         "el": ["Κλειστή πόρτα"],
-        "ar": ["باب مغلق"]
+        "ar": ["باب مغلق"],
+        "he": ["דלת סגורה"]
       }
     },
     {
@@ -8704,7 +8942,8 @@
         "ms": ["lahar sejuk"],
         "tr": ["Soğuk lav"],
         "el": ["Ψυχρή λάβα"],
-        "ar": ["حمم باردة"]
+        "ar": ["حمم باردة"],
+        "he": ["לבה קרה"]
       }
     },
     {
@@ -8734,7 +8973,8 @@
         "ms": ["pintu masuk aras"],
         "tr": ["Kat girişi"],
         "el": ["Είσοδος ορόφου"],
-        "ar": ["مدخل الطابق"]
+        "ar": ["مدخل الطابق"],
+        "he": ["כניסה לקומה"]
       },
       "from": {
         "pl": "自译",
@@ -8769,7 +9009,8 @@
         "ms": ["pintu keluar aras"],
         "tr": ["Kat çıkışı"],
         "el": ["Έξοδος ορόφου"],
-        "ar": ["مخرج الطابق"]
+        "ar": ["مخرج الطابق"],
+        "he": ["יציאה מהקומה"]
       },
       "from": {
         "pl": "自译",
@@ -8804,7 +9045,8 @@
         "ms": ["kulat bara"],
         "tr": ["Ateşmantarı"],
         "el": ["Καρβουνομύκητες"],
-        "ar": ["فطر جمر"]
+        "ar": ["فطر جمر"],
+        "he": ["פטריות גחלת"]
       }
     },
     {
@@ -8834,7 +9076,8 @@
         "ms": ["lumut bara"],
         "tr": ["Ateşyosunu"],
         "el": ["Καρβουνόβρυα"],
-        "ar": ["طحلب جمر"]
+        "ar": ["طحلب جمر"],
+        "he": ["טחב גחלים"]
       }
     },
     {
@@ -8864,7 +9107,8 @@
         "ms": ["bara"],
         "tr": ["Közler"],
         "el": ["Κάρβουνα"],
-        "ar": ["جمر"]
+        "ar": ["جمر"],
+        "he": ["גחלים"]
       },
       "sentences": false,
       "from": {
@@ -8898,7 +9142,8 @@
         "ms": ["perigi kering"],
         "tr": ["Boş kuyu"],
         "el": ["Άδειο πηγάδι"],
-        "ar": ["بئر فارغة"]
+        "ar": ["بئر فارغة"],
+        "he": ["באר ריקה"]
       }
     },
     {
@@ -8928,7 +9173,8 @@
         "ms": ["perangkap api"],
         "tr": ["Ateş tuzağı"],
         "el": ["Παγίδα φωτιάς"],
-        "ar": ["فخ النار"]
+        "ar": ["فخ النار"],
+        "he": ["מלכודת אש"]
       },
       "from": {
         "cs": "自译",
@@ -8964,7 +9210,8 @@
         "ms": ["lantai"],
         "tr": ["Zemin"],
         "el": ["Πάτωμα"],
-        "ar": ["أرضية"]
+        "ar": ["أرضية"],
+        "he": ["רצפה"]
       },
       "from": {
         "de": "自译"
@@ -8998,7 +9245,8 @@
         "ms": ["lumut berpendar"],
         "tr": ["Floresan yosun"],
         "el": ["Φωσφορίζοντα βρύα"],
-        "ar": ["طحلب متوهج"]
+        "ar": ["طحلب متوهج"],
+        "he": ["אזוב זוהר"]
       }
     },
     {
@@ -9028,7 +9276,8 @@
         "ms": ["cendawan berpendar"],
         "tr": ["Floresan mantarlar"],
         "el": ["Φωσφορίζοντα μανιτάρια"],
-        "ar": ["فطر متوهج"]
+        "ar": ["فطر متوهج"],
+        "he": ["פטריות זוהרות"]
       },
       "from": {
         "nl": "自译"
@@ -9061,7 +9310,8 @@
         "ms": ["rumput"],
         "tr": ["Çimen"],
         "el": ["Γρασίδι"],
-        "ar": ["عشب"]
+        "ar": ["عشب"],
+        "he": ["עשב"]
       },
       "sentences": false
     },
@@ -9092,7 +9342,8 @@
         "ms": ["perangkap sepit"],
         "tr": ["Yakalayıcı tuzak"],
         "el": ["Παγίδα ακινητοποίησης"],
-        "ar": ["فخ الإمساك"]
+        "ar": ["فخ الإمساك"],
+        "he": ["מלכודת לפיתה"]
       },
       "from": {
         "be": "自译",
@@ -9129,7 +9380,8 @@
         "ms": ["bunga berkembang mekar"],
         "tr": ["Uzun boylu çiçekler"],
         "el": ["Ψηλά ανθισμένα λουλούδια"],
-        "ar": ["أزهار متفتحة طويلة"]
+        "ar": ["أزهار متفتحة طويلة"],
+        "he": ["פרחים גבוהים בפריחה"]
       },
       "from": {
         "nl": "自译"
@@ -9162,7 +9414,8 @@
         "ms": ["lalang"],
         "tr": ["Uzun çimen"],
         "el": ["Ψηλό γρασίδι"],
-        "ar": ["عشب طويل"]
+        "ar": ["عشب طويل"],
+        "he": ["עשב גבוה"]
       }
     },
     {
@@ -9192,7 +9445,8 @@
         "ms": ["perangkap panahan kilat"],
         "tr": ["Yıldırım tuzağı"],
         "el": ["Παγίδα αστραπής"],
-        "ar": ["فخ البرق"]
+        "ar": ["فخ البرق"],
+        "he": ["מלכודת ברק"]
       },
       "from": {
         "cs": "自译",
@@ -9229,7 +9483,8 @@
         "ms": ["pintu keluar aras berkunci"],
         "tr": ["Kilitli kat çıkışı"],
         "el": ["Κλειδωμένη έξοδος ορόφου"],
-        "ar": ["مخرج طابق مقفل"]
+        "ar": ["مخرج طابق مقفل"],
+        "he": ["יציאה נעולה מהקומה"]
       },
       "from": {
         "pl": "自译",
@@ -9264,7 +9519,8 @@
         "ms": ["pintu terkunci"],
         "tr": ["Kilitli kapı"],
         "el": ["Κλειδωμένη πόρτα"],
-        "ar": ["باب مقفل"]
+        "ar": ["باب مقفل"],
+        "he": ["דלת נעולה"]
       }
     },
     {
@@ -9294,7 +9550,8 @@
         "ms": ["air keruh"],
         "tr": ["Bulanık su"],
         "el": ["Θολό νερό"],
-        "ar": ["ماء عكر"]
+        "ar": ["ماء عكر"],
+        "he": ["מים עכורים"]
       }
     },
     {
@@ -9324,7 +9581,8 @@
         "ms": ["pintu terbuka"],
         "tr": ["Açık kapı"],
         "el": ["Ανοιχτή πόρτα"],
-        "ar": ["باب مفتوح"]
+        "ar": ["باب مفتوح"],
+        "he": ["דלת פתוחה"]
       }
     },
     {
@@ -9354,7 +9612,8 @@
         "ms": ["perangkap gas kelumpuhan"],
         "tr": ["Felç gazı tuzağı"],
         "el": ["Παγίδα παραλυτικού αερίου"],
-        "ar": ["فخ الغاز المشل"]
+        "ar": ["فخ الغاز المشل"],
+        "he": ["מלכודת גז משתק"]
       },
       "from": {
         "cs": "自译",
@@ -9390,7 +9649,8 @@
         "ms": ["kekaki"],
         "tr": ["Kaide"],
         "el": ["Βάθρο"],
-        "ar": ["قاعدة"]
+        "ar": ["قاعدة"],
+        "he": ["כן"]
       },
       "sentences": false,
       "from": {
@@ -9424,7 +9684,8 @@
         "ms": ["tiang"],
         "tr": ["Sütun"],
         "el": ["Στύλος"],
-        "ar": ["عمود"]
+        "ar": ["عمود"],
+        "he": ["עמוד"]
       },
       "sentences": false
     },
@@ -9455,7 +9716,8 @@
         "ms": ["perangkap damak beracun"],
         "tr": ["Zehirli dart tuzağı"],
         "el": ["Παγίδα βελών δηλητηρίου"],
-        "ar": ["فخ السهم المسموم"]
+        "ar": ["فخ السهم المسموم"],
+        "he": ["מלכודת חץ מורעל"]
       },
       "from": {
         "ja": "自译",
@@ -9495,7 +9757,8 @@
         "ms": ["papan tanda"],
         "tr": ["Tabela"],
         "el": ["Επιγραφή"],
-        "ar": ["لافتة"]
+        "ar": ["لافتة"],
+        "he": ["שלט"]
       },
       "sentences": false,
       "from": {
@@ -9532,7 +9795,8 @@
         "ms": ["patung"],
         "tr": ["Heykel"],
         "el": ["Άγαλμα"],
-        "ar": ["تمثال"]
+        "ar": ["تمثال"],
+        "he": ["פסל"]
       },
       "sentences": false
     },
@@ -9563,7 +9827,8 @@
         "ms": ["perangkap penyeruan"],
         "tr": ["Yaratık çağırma tuzağı"],
         "el": ["Παγίδα επίκλησης"],
-        "ar": ["فخ الاستدعاء"]
+        "ar": ["فخ الاستدعاء"],
+        "he": ["מלכודת זימון"]
       },
       "from": {
         "ru": "自译",
@@ -9599,7 +9864,8 @@
         "ms": ["air berwarna yang pelik"],
         "tr": ["Şüpheli renkli su"],
         "el": ["Νερό με ύποπτο χρώμα"],
-        "ar": ["ماء مشبوه اللون"]
+        "ar": ["ماء مشبوه اللون"],
+        "he": ["מים בצבע חשוד"]
       }
     },
     {
@@ -9629,7 +9895,8 @@
         "ms": ["perangkap gas toksik"],
         "tr": ["Zehirli gaz tuzağı"],
         "el": ["Παγίδα τοξικού αερίου"],
-        "ar": ["فخ الغاز السام"]
+        "ar": ["فخ الغاز السام"],
+        "he": ["מלכודת גז רעיל"]
       },
       "from": {
         "ru": "自译",
@@ -9668,7 +9935,8 @@
         "ms": ["perangkap yang sudah dicetuskan"],
         "tr": ["Tetiklenmiş tuzak"],
         "el": ["Πυροδοτημένη παγίδα"],
-        "ar": ["فخ مفعّل"]
+        "ar": ["فخ مفعّل"],
+        "he": ["מלכודת שהופעלה"]
       },
       "from": {
         "uk": "自译"
@@ -9701,7 +9969,8 @@
         "ms": ["pintu keluar aras tidak berkunci"],
         "tr": ["Açık kat çıkışı"],
         "el": ["Ξεκλείδωτη έξοδος ορόφου"],
-        "ar": ["مخرج طابق مفتوح"]
+        "ar": ["مخرج طابق مفتوح"],
+        "he": ["יציאה פתוחה מהקומה"]
       },
       "from": {
         "pl": "自译",
@@ -9736,7 +10005,8 @@
         "ms": ["dinding"],
         "tr": ["Duvar"],
         "el": ["Τοίχος"],
-        "ar": ["حائط"]
+        "ar": ["حائط"],
+        "he": ["קיר"]
       },
       "sentences": false
     },
@@ -9767,7 +10037,8 @@
         "ms": ["air"],
         "tr": ["Su"],
         "el": ["Νερό"],
-        "ar": ["ماء"]
+        "ar": ["ماء"],
+        "he": ["מים"]
       },
       "sentences": false
     },
@@ -9798,7 +10069,8 @@
         "ms": ["perigi"],
         "tr": ["Kuyu"],
         "el": ["Πηγάδι"],
-        "ar": ["بئر"]
+        "ar": ["بئر"],
+        "he": ["באר"]
       },
       "sentences": false
     },
@@ -9829,7 +10101,8 @@
         "ms": ["Rumpai Mimpi"],
         "tr": ["rüya otu"],
         "el": ["ονειρόχορτο"],
-        "ar": ["عشبة الدوار"]
+        "ar": ["عشبة الدوار"],
+        "he": ["עשב חלומות"]
       },
       "from": {
         "cs": "自译",
@@ -9867,7 +10140,8 @@
         "ms": ["Akar Tanah"],
         "tr": ["doğakökü"],
         "el": ["γαιόριζα"],
-        "ar": ["جذر الأرض"]
+        "ar": ["جذر الأرض"],
+        "he": ["שורש אדמה"]
       },
       "replaces": {
         "zh-Hans": ["地缚种"]
@@ -9903,7 +10177,8 @@
         "ms": ["Daun Lenyap"],
         "tr": ["solukyaprak"],
         "el": ["αχνόφυλλο"],
-        "ar": ["ورقة التلاشي"]
+        "ar": ["ورقة التلاشي"],
+        "he": ["עלה נודד"]
       }
     },
     {
@@ -9933,7 +10208,8 @@
         "ms": ["Bebunga Api"],
         "tr": ["ateşçiçeği"],
         "el": ["φλογανθός"],
-        "ar": ["زهرة النار"]
+        "ar": ["زهرة النار"],
+        "he": ["פרח אש"]
       },
       "from": {
         "it": "自译",
@@ -9967,7 +10243,8 @@
         "ms": ["Zirah Herba"],
         "tr": ["bitkisel zırh"],
         "el": ["φυτική πανοπλία"],
-        "ar": ["درع عشبي"]
+        "ar": ["درع عشبي"],
+        "he": ["שריון צמחים"]
       },
       "from": {
         "be": "自译",
@@ -10001,7 +10278,8 @@
         "ms": ["penyembuhan herba"],
         "tr": ["bitkisel şifa"],
         "el": ["φυτική ίαση"],
-        "ar": ["شفاء عشبي"]
+        "ar": ["شفاء عشبي"],
+        "he": ["ריפוי צמחים"]
       },
       "from": {
         "uk": "自译"
@@ -10034,7 +10312,8 @@
         "ms": ["Kulat Ais"],
         "tr": ["buzbaşı"],
         "el": ["παγολούλουδο"],
-        "ar": ["قلنسوة الجليد"]
+        "ar": ["قلنسوة الجليد"],
+        "he": ["כיפת קרח"]
       }
     },
     {
@@ -10064,7 +10343,8 @@
         "ms": ["Rotberi"],
         "tr": ["çürükdut"],
         "el": ["σαπιόμουρο"],
-        "ar": ["توت العفن"]
+        "ar": ["توت العفن"],
+        "he": ["ענב ריקבון"]
       },
       "from": {
         "zh-Hant": "自译",
@@ -10099,7 +10379,8 @@
         "ms": ["Lumut Duka"],
         "tr": ["üzüntüyosunu"],
         "el": ["οδυνόβρυο"],
-        "ar": ["طحلب الحزن"]
+        "ar": ["طحلب الحزن"],
+        "he": ["אזוב צער"]
       },
       "from": {
         "nl": "自译"
@@ -10132,7 +10413,8 @@
         "ms": ["Rumput Suria"],
         "tr": ["güneşçimi"],
         "el": ["ηλιόχορτο"],
-        "ar": ["عشب الشمس"]
+        "ar": ["عشب الشمس"],
+        "he": ["עשב שמש", "עשב השמש"]
       },
       "from": {
         "pl": "自译"
@@ -10157,7 +10439,8 @@
         "ms": ["azimat"],
         "tr": ["muska"],
         "el": ["φυλακτό"],
-        "ar": ["تميمة"]
+        "ar": ["تميمة"],
+        "he": ["קמע"]
       },
       "from": {
         "zh-Hant": "自译",
@@ -10184,7 +10467,8 @@
         "ms": ["lompatan adiwira", "lompatan wira"],
         "tr": ["kahramanca atılma"],
         "el": ["ηρωικό άλμα"],
-        "ar": ["القفزة البطولية"]
+        "ar": ["القفزة البطولية"],
+        "he": ["זינוק הרואי"]
       },
       "replaces": {
         "zh-Hans": ["英勇跳跃"]
@@ -10213,7 +10497,8 @@
         "ms": ["bilah spektrum"],
         "tr": ["hayalet bıçaklar"],
         "el": ["φασματικές λεπίδες"],
-        "ar": ["النصال الشبحية", "الشفرات الطيفية"]
+        "ar": ["النصال الشبحية", "الشفرات الطيفية"],
+        "he": ["להבים ערטילאיים"]
       },
       "replaces": {
         "zh-Hans": ["幻影之刃", "幻影飞刀", "幻影飞刃"]
@@ -10242,7 +10527,8 @@
         "ms": ["kepintaran kerumun"],
         "tr": ["Sürü aklı"],
         "el": ["Ευφυΐα σμήνους"],
-        "ar": ["ذكاء السرب"]
+        "ar": ["ذكاء السرب"],
+        "he": ["אינטליגנציית להקה"]
       }
     }
   ]

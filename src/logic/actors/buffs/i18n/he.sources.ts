@@ -1,0 +1,52 @@
+// 每条עברית出自哪个仓库的哪一条，测试按它逐条核对。新写的。
+
+import type { TranslationSources } from '@shared/i18n';
+import type { en } from './en';
+
+export default {
+  'Amok.name': ['remixed', 'AmokBuff_Name'],
+  'Barkskin.name': { own: '自译，未经母语者审校' },
+  'Bleeding.name': ['remixed', 'BleedingBuff_Name'],
+  'Bleeding.death': { own: '自译，未经母语者审校' },
+  'Blindness.name': { own: '自译，未经母语者审校' },
+  'Burning.burnsUp': { own: '自译，未经母语者审校' },
+  'Burning.death': ['remixed', 'Burning_Death'],
+  'Burning.name': ['remixed', 'BurningBuff_Name'],
+  'Charm.name': { own: '自译，未经母语者审校' },
+  'Combo.hit': {
+    from: ['remixed', 'Combo_Combo'],
+    edits: [['%d מכות קומבו!', 'קומבו של {count} מכות!']],
+    reason: '对照英文通读后改正语法和用词',
+  },
+  'Combo.name': ['remixed', 'ComboBuff_Name'],
+  'Cripple.name': ['remixed', 'CrippleBuff_Name'],
+  'Frost.name': ['remixed', 'FrostBuff_Name'],
+  'Fury.name': ['remixed', 'FuryBuff_Name'],
+  'GasesImmunity.name': { own: '自译，未经母语者审校' },
+  'Hunger.hungry': { own: '自译，未经母语者审校' },
+  'Hunger.starving': { own: '自译，未经母语者审校' },
+  'Hunger.death': { own: '自译，未经母语者审校' },
+  'Hunger.hungryName': { own: '自译，未经母语者审校' },
+  'Hunger.starvingName': ['remixed', 'HungerBuff_Name2'],
+  'Invisibility.name': { own: '自译，未经母语者审校' },
+  'Levitation.name': { own: '自译，未经母语者审校' },
+  'Light.name': { own: '自译，未经母语者审校' },
+  'MindVision.name': { own: '自译，未经母语者审校' },
+  'Ooze.killed': { own: '自译，未经母语者审校' },
+  'Ooze.name': { own: '自译，未经母语者审校' },
+  'Paralysis.name': { own: '自译，未经母语者审校' },
+  'Poison.name': { own: '自译，未经母语者审校' },
+  'Poison.death': { own: '自译，未经母语者审校' },
+  'Rage.name': { own: '自译，未经母语者审校' },
+  'Roots.name': {
+    from: ['remixed', 'RootsBuff_Name'],
+    edits: [['שורש', 'מושרש']],
+    reason: '对照英文通读后改正语法和用词',
+  },
+  'Shadows.name': ['remixed', 'ShadowsBuff_Name'],
+  'Slow.name': ['remixed', 'SlowBuff_Name'],
+  'SnipersMark.name': { own: '自译，未经母语者审校' },
+  'Terror.name': { own: '自译，未经母语者审校' },
+  'Vertigo.name': { own: '自译，未经母语者审校' },
+  'Weakness.name': ['remixed', 'WeaknessBuff_Name'],
+} satisfies TranslationSources<typeof en>;
