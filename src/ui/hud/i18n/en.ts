@@ -16,7 +16,7 @@ export const en = {
     empty: 'Empty quickslot',
   },
   AttackIndicator: {
-    attack: 'Attack {kind}',
+    attack: 'Attack {name}',
   },
   Banner: {
     gameOver: 'Game over',

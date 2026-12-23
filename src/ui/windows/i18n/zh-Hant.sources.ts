@@ -43,7 +43,9 @@ export default {
   'WndRanking.error': ['shattered', 'windows.wndranking.error'],
   'WndSettings.label': ['shattered', 'scenes.titlescene.settings'],
   'WndSettings.defaultZoom': ['remixed', 'WndSettings_ZoomDef'],
-  'WndSettings.scaleUp': ['remixed', 'WndSettings_ScaleUp'],
+  'WndSettings.scaleUp': {
+    own: '本项目自写的文字：remixed 的「平滑界面」和这个开关的效果（把界面放大）不符',
+  },
   'WndSettings.immersive': ['remixed', 'WndSettings_Immersive'],
   'WndSettings.brightness': ['shattered', 'windows.wndsettings$displaytab.brightness'],
   'WndSettings.quickslot': ['remixed', 'WndSettings_SecondQuickslot'],

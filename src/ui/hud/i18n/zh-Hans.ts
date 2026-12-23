@@ -18,7 +18,7 @@ export default {
     empty: '空快捷栏',
   },
   AttackIndicator: {
-    attack: '攻击 {kind}',
+    attack: '攻击 {name}',
   },
   Banner: {
     gameOver: '游戏结束',

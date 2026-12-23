@@ -85,7 +85,7 @@ export default {
     mobsKilled: '怪物击杀数',
     goldCollected: '金币收集数',
     foodEaten: '食物消耗量',
-    potionsCooked: '药水酿造数',
+    potionsCooked: '药剂酿造数',
     ankhsUsed: '重生十字架使用量',
     error: '无法载入更多信息。',
   },

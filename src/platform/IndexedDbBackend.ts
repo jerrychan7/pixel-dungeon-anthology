@@ -1,6 +1,6 @@
 // 用 IndexedDB 存取存档文件。数据库由构造时传入，测试时换成内存里的假实现。
 
-import type { SaveBackend } from './SaveStorage';
+import { SaveOpenError, type SaveBackend } from './SaveStorage';
 
 const STORE = 'files';
 
@@ -196,7 +196,11 @@ export class IndexedDbBackend implements SaveBackend {
         resolve(request.result);
       });
       request.addEventListener('error', () => {
-        reject(toError(request.error, '打不开存档的数据库'));
+        reject(
+          new SaveOpenError(toError(request.error, '打不开存档的数据库').message, {
+            cause: request.error,
+          }),
+        );
       });
     });
   }

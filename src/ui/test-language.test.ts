@@ -31,7 +31,7 @@ test('启动失败页和地牢里的提示', () => {
   }
   for (const error of [new UnsupportedBrowserError('x'), new RendererUnavailableError('x')]) {
     const detail = errorDetail(error);
-    expect(typeof detail === 'function' ? detail() : detail).toMatch(MARKED);
+    expect(detail?.()).toMatch(MARKED);
   }
   let prompt: string | null = null;
   const selection = createCellSelection({ answer: () => {}, cancel: () => false }, () => true);

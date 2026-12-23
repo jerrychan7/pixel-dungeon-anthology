@@ -61,9 +61,9 @@ test.each([
   const state = last();
   const detail = state?.phase === 'failed' ? state.detail : null;
   // 浏览器缺接口时说明换成当前语言的话，别的错误照原样显示。
-  const shown = typeof detail === 'function' ? detail() : detail;
-  const wanted = error instanceof UnsupportedBrowserError ? 'navigator.locks' : error.message;
-  expect(shown).toContain(wanted);
+  // 认得出的错误各说各的，别的只说去控制台看，原样消息不上界面。
+  const wanted = error instanceof UnsupportedBrowserError ? 'navigator.locks' : 'browser console';
+  expect(detail?.()).toContain(wanted);
 });
 
 test('准备失败时不能重试', async () => {
@@ -82,7 +82,7 @@ test('图片失败后重试，不重复准备', async () => {
   const run = start();
 
   await run();
-  expect(last()).toMatchObject({ phase: 'failed', retry: true, detail: '404' });
+  expect(last()).toMatchObject({ phase: 'failed', retry: true });
 
   await run();
   expect(last()).toEqual({ phase: 'ready' });

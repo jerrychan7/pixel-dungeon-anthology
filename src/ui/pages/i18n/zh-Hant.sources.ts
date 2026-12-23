@@ -8,7 +8,7 @@ export default {
   'AboutScene.title': ['shattered', 'scenes.titlescene.about'],
   'AmuletScene.amulet': ['shattered', 'items.amulet.name'],
   'AmuletScene.text': {
-    own: '改自 remixed:AmuletScene_Txt：按译名表把「尼德羅護符」换成「Yendor護符」',
+    own: '改自 remixed:AmuletScene_Txt：按译名表换护符名，删掉原版英文里没有的一句',
   },
   'AmuletScene.exit': ['shattered', 'scenes.amuletscene.exit'],
   'AmuletScene.stay': ['shattered', 'scenes.amuletscene.stay'],

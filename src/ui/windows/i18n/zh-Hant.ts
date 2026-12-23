@@ -64,7 +64,7 @@ export default {
   WndSettings: {
     label: '設定',
     defaultZoom: '默認縮放級別',
-    scaleUp: '平滑界面',
+    scaleUp: '放大介面',
     immersive: '沈浸模式',
     brightness: '亮度',
     quickslot: '第二快捷欄',

@@ -7,7 +7,9 @@ import type { en } from './en';
 export default {
   'AboutScene.title': ['shattered', 'scenes.titlescene.about'],
   'AmuletScene.amulet': ['shattered', 'items.amulet.name'],
-  'AmuletScene.text': ['remixed', 'AmuletScene_Txt'],
+  'AmuletScene.text': {
+    own: '改自 remixed:AmuletScene_Txt：护符名按译名表写成和名字一致的「Амулет Индора」',
+  },
   'AmuletScene.exit': ['shattered', 'scenes.amuletscene.exit'],
   'AmuletScene.stay': ['shattered', 'scenes.amuletscene.stay'],
   'BadgesScene.title': ['shattered', 'windows.wndjournal$badgestab.title_main_menu'],

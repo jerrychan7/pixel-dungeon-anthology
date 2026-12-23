@@ -58,7 +58,9 @@ export default {
   'WndRanking.mobsKilled': ['shattered', 'windows.wndranking$statstab.enemies'],
   'WndRanking.goldCollected': ['shattered', 'windows.wndgameinprogress.gold'],
   'WndRanking.foodEaten': ['shattered', 'windows.wndranking$statstab.food'],
-  'WndRanking.potionsCooked': ['espd', 'windows.wndranking.alchemy'],
+  'WndRanking.potionsCooked': {
+    own: '改自 espd:windows.wndranking.alchemy：按译名把「药水」换成「药剂」',
+  },
   'WndRanking.ankhsUsed': {
     own: '改自 espd:windows.wndranking.ankhs：按译名表把「十字架」换成「重生十字架」',
   },

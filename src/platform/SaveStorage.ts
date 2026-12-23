@@ -19,6 +19,16 @@ export interface SaveBackend {
 // 一个事务过了这么久还没有结果，就提示玩家。
 const SLOW_MS = 10_000;
 
+/** 存档的数据库打不开。界面按类认出它，换成玩家的语言。 */
+export class SaveOpenError extends Error {
+  override readonly name = 'SaveOpenError';
+}
+
+/** 存档很久没有写完。 */
+export class SaveSlowError extends Error {
+  override readonly name = 'SaveSlowError';
+}
+
 export class SaveStorage {
   // 写进浏览器存储失败，或者很久没有结果时发出错误，以后又写成功时发出 null。界面用它提示玩家。
   readonly failure = new Signal<Error | null>();
@@ -138,7 +148,7 @@ export class SaveStorage {
       this.unsaved.clear();
       // 只提示，不另开事务：这一个以后仍然可能写成功，两个事务同时写，先后就乱了。
       const slow = setTimeout(() => {
-        this.report(new Error('存档很久没有写完。'));
+        this.report(new SaveSlowError('存档很久没有写完。'));
       }, SLOW_MS);
       try {
         // 必须一个事务写完再开始下一个。

@@ -23,7 +23,7 @@ export type StartupState =
       /** 显示时调用，取当前语言的话。 */
       readonly message: Text;
       /** 错误说明，见 errorDetail。 */
-      readonly detail: Text | string | null;
+      readonly detail: Text | null;
       /** 能不能点「重试」。 */
       readonly retry: boolean;
     };

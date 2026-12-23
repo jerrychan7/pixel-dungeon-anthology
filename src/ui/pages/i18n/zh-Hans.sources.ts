@@ -9,7 +9,7 @@ export default {
   'AboutScene.text': { own: '本项目自写的文字' },
   'AboutScene.edition': { own: '本项目自写的文字' },
   'AmuletScene.amulet': ['shattered', 'items.amulet.name'],
-  'AmuletScene.text': ['remixed', 'AmuletScene_Txt'],
+  'AmuletScene.text': { own: '改自 espd:scenes.amuletscene.text：补上原文里的「或」' },
   'AmuletScene.exit': ['shattered', 'scenes.amuletscene.exit'],
   'AmuletScene.stay': ['shattered', 'scenes.amuletscene.stay'],
   'BadgesScene.title': ['remixed', 'BadgesScene_Title'],

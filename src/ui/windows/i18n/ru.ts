@@ -67,7 +67,7 @@ export default {
   WndSettings: {
     label: 'Настройки',
     defaultZoom: 'Обычный Масштаб',
-    scaleUp: 'Маcштабировать ГУИ',
+    scaleUp: 'Масштабировать ГУИ',
     immersive: 'Режим "погружение"',
     brightness: 'Яркость',
     quickslot: 'Второй слот',

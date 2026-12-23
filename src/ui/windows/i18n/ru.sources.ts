@@ -46,7 +46,7 @@ export default {
   'WndRanking.error': ['shattered', 'windows.wndranking.error'],
   'WndSettings.label': ['shattered', 'scenes.titlescene.settings'],
   'WndSettings.defaultZoom': ['remixed', 'WndSettings_ZoomDef'],
-  'WndSettings.scaleUp': ['remixed', 'WndSettings_ScaleUp'],
+  'WndSettings.scaleUp': { own: '改自 remixed:WndSettings_ScaleUp：把混入的拉丁字母换成俄文字母' },
   'WndSettings.immersive': {
     own: '改自 remixed:WndSettings_Immersive：只整理了文件里转义的引号或多余的空格',
   },

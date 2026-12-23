@@ -4,6 +4,9 @@ import type { JavaSources } from '@shared/i18n';
 import type { en } from './en';
 
 export const sources = {
+  'Failure.openSavesDetail': { own: '原版没有这句话；英文是这次自译的' },
+  'Failure.saveSlowDetail': { own: '原版没有这句话；英文是这次自译的' },
+  'Failure.seeConsole': { own: '原版没有这句话；英文是这次自译的' },
   'ActionLabel.drink': ['items/potions/Potion', 'AC_DRINK'],
   'ActionLabel.drop': ['items/Item', 'AC_DROP'],
   'ActionLabel.throw': ['items/Item', 'AC_THROW'],

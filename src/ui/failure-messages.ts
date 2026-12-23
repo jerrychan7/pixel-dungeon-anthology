@@ -1,6 +1,7 @@
 // 启动失败页上的话。状态里存的是函数，显示时才取词：失败可能发生在语言文件载到以前。新写的。
 
 import { UnsupportedBrowserError } from '@platform/SaveOpener';
+import { SaveOpenError, SaveSlowError } from '@platform/SaveStorage';
 import { RendererUnavailableError } from '@render/Renderer';
 import { ImageLoadError } from '@render/textures/ImageStore';
 import { t } from './i18n';
@@ -19,8 +20,14 @@ export const FAILURE = {
   endRun: () => t('Failure.endRun'),
 } as const satisfies Record<string, Text>;
 
-/** 错误说明。玩家能照着做点什么的几种换成当前语言，其余是开发时看的原样消息。 */
-export function errorDetail(error: unknown): Text | string | null {
+// 写成一个函数常量：两次失败状态要能比出相等。
+const seeConsole = () => t('Failure.seeConsole');
+
+/**
+ * 错误说明，用当前语言。认得出的几种各说各的；其余的原样消息是开发时看的，只写进控制台，
+ * 界面上是通用的一句。
+ */
+export function errorDetail(error: unknown): Text | null {
   if (error instanceof UnsupportedBrowserError) {
     return () => t('Failure.unsupportedDetail');
   }
@@ -35,5 +42,15 @@ export function errorDetail(error: unknown): Text | string | null {
         names: failed.join(t('Failure.listSeparator')),
       });
   }
-  return error instanceof Error ? error.message : null;
+  if (error instanceof SaveOpenError) {
+    return () => t('Failure.openSavesDetail');
+  }
+  if (error instanceof SaveSlowError) {
+    return () => t('Failure.saveSlowDetail');
+  }
+  if (error === null || error === undefined) {
+    return null;
+  }
+  console.error(error);
+  return seeConsole;
 }

@@ -45,7 +45,7 @@ export default {
     warning: 'O seu progresso no jogo atual será apagado.',
     yes: 'Sim, iniciar novo jogo',
     no: 'Não, voltar ao menu principal',
-    winTheGame: 'Para desbloquear "Desafios", ganhe o jogo com pelo menus uma classe de jogador.',
+    winTheGame: 'Para desbloquear "Desafios", ganhe o jogo com pelo menos uma classe de jogador.',
   },
   SurfaceScene: {
     gameOver: 'Game Over',

@@ -4,7 +4,7 @@
  *
  * 现在是哪一页记在 page 里，打开网页先到标题页。拱门背景放在这一层，菜单类的页面之间换页时不重建。
  */
-import { FAILURE, type Text } from './failure-messages';
+import { FAILURE } from './failure-messages';
 import { t } from './i18n';
 import { createSignal, Errored, Match, onSettled, Show, Switch } from 'solid-js';
 import { GameInput } from '@logic/GameInput';
@@ -76,9 +76,6 @@ function loadFonts(): Promise<void> {
   );
 }
 
-const detailText = (detail: Text | string | null) =>
-  typeof detail === 'function' ? detail() : detail;
-
 // 语言定下来没有。定下来以前页面上不写字：读存档时语言文件可能还没下载完，先写英文再换掉不好看。
 // 页面标题也在这时换成当前语言的。
 function useSpoken(): () => boolean {
@@ -95,6 +92,14 @@ function useSpoken(): () => boolean {
       });
   });
   return spoken;
+}
+
+function Waiting() {
+  return (
+    <main>
+      <progress aria-hidden="true" />
+    </main>
+  );
 }
 
 export default function App() {
@@ -195,8 +200,9 @@ export default function App() {
     return current.phase === 'loading' ? current : null;
   };
 
+  // 语言文件最长要等 8 秒，这期间放一个不带字的进度条。已经失败了就不等语言，先用英文。
   return (
-    <Show when={spoken()}>
+    <Show when={spoken() || failure() !== null} fallback={<Waiting />}>
       <Switch>
         <Match when={state().phase === 'ready'}>
           <Errored
@@ -283,7 +289,7 @@ export default function App() {
           {(current) => (
             <main>
               <p role="alert">{current().message()}</p>
-              <p>{detailText(current().detail)}</p>
+              <p>{current().detail?.()}</p>
               <button type="button" hidden={!current().retry} onClick={begin}>
                 {t('App.retry')}
               </button>

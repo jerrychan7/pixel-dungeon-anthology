@@ -124,6 +124,12 @@
   height: calc(var(--px) * 24);
 }
 
+/* 有的语言按钮上的字要折成几行，放不下时按钮长高。解锁说明仍在固定高度里上下伸出。 */
+.pd-start-actions:has(> .pd-button) {
+  height: auto;
+  min-height: calc(var(--px) * 24);
+}
+
 /* 两个按钮一样宽。不清掉最小宽度和内边距的话，第二行字长的那个会更宽。 */
 .pd-start-actions > .pd-button {
   flex: 1;
@@ -144,9 +150,11 @@
 }
 
 .pd-two-lines small {
-  /* 原版是单行的 BitmapText。英文一行放得下，别的语言放不下时换行。 */
+  /* 原版是单行的 BitmapText，可以画到按钮的边框上。用上左右边框的宽度，英文一行放得下，
+     别的语言放不下时换行。 */
+  align-self: stretch;
+  margin-inline: calc(var(--px) * -2);
   text-align: center;
-  line-height: 1;
   font: var(--text-caption);
   color: var(--color-pale);
 }

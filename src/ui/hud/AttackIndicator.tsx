@@ -4,6 +4,7 @@
 import { t } from '@ui/hud/i18n';
 import type { JSX } from '@solidjs/web';
 import type { CharLook } from '@logic/GameEvent';
+import { lookName } from './look-name';
 import { Tag } from './Tag';
 
 export function AttackIndicator(props: {
@@ -16,7 +17,7 @@ export function AttackIndicator(props: {
   return (
     <Tag
       color="#ff4c4c"
-      label={t('AttackIndicator.attack', { kind: props.look.kind })}
+      label={t('AttackIndicator.attack', { name: lookName(props.look) })}
       flashKey={props.flashKey}
       height={24}
       disabled={props.disabled}

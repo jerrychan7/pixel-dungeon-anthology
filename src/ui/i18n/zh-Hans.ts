@@ -32,6 +32,9 @@ export default {
     saveFailed: '存档没有写成功，现在关掉页面会丢进度。',
   },
   Failure: {
+    openSavesDetail: '打不开存档的数据库。',
+    saveSlowDetail: '存档很久没有写完。',
+    seeConsole: '详细原因写在浏览器控制台里。',
     startFailed: '游戏启动失败，请刷新页面。',
     unsupported: '这个浏览器玩不了。',
     unsupportedDetail:

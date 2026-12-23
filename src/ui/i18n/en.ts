@@ -30,6 +30,9 @@ export const en = {
     saveFailed: "The game couldn't be saved. If you close the page now, you will lose progress.",
   },
   Failure: {
+    openSavesDetail: "The browser couldn't open the saved-game database.",
+    saveSlowDetail: 'Saving the game is taking too long.',
+    seeConsole: 'The details are in the browser console.',
     startFailed: 'The game failed to start. Please refresh the page.',
     unsupported: "This browser can't run the game.",
     unsupportedDetail:
