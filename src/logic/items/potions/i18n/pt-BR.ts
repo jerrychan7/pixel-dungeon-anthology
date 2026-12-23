@@ -48,7 +48,7 @@ export default {
   },
   PotionOfInvisibility: {
     name: 'poção de invisibilidade',
-    desc: 'Beber esta poção vai deixar você temporariamente invisível. Enquanto isso, os inimigos não poderão ver você. Atacar um inimigo, bem como a utilização de uma varinha ou um pergaminho diante dos olhos do inimigo, irá dissipar o efeito.',
+    desc: 'Beber esta poção vai deixar você temporariamente invisível. Enquanto você estiver invisível, os inimigos não poderão ver você. Atacar um inimigo, bem como a utilização de uma varinha ou um pergaminho diante dos olhos do inimigo, irá dissipar o efeito.',
     apply: 'Você vê as suas mãos ficarem invisíveis!',
   },
   PotionOfLevitation: {

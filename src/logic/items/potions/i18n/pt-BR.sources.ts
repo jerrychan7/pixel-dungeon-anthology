@@ -78,7 +78,7 @@ export default {
     edits: [
       [
         'irá torná-lo temporariamente invisível. Enquanto invisível, os inimigos não serão capazes de vê-lo.',
-        'vai deixar você temporariamente invisível. Enquanto isso, os inimigos não poderão ver você.',
+        'vai deixar você temporariamente invisível. Enquanto você estiver invisível, os inimigos não poderão ver você.',
       ],
     ],
     reason: '按核对意见订正：不写死主角性别，订正误译、漏句和用词',

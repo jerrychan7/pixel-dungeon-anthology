@@ -12,7 +12,7 @@ export default {
   },
   DarkGold: {
     name: 'Dunkelgold-Erz',
-    info: 'Dieses Metall heißt nicht wegen seiner Farbe dunkel (die unterscheidet sich nicht von normalem Gold), sondern weil es im Tageslicht schmilzt, was es an der Oberfläche nutzlos macht.',
+    info: 'Dieses Metall heißt nicht wegen seiner Farbe dunkel (sie ist dieselbe wie bei normalem Gold), sondern weil es im Tageslicht schmilzt, was es an der Oberfläche nutzlos macht.',
   },
   DriedRose: {
     name: 'Vertrocknete Rose',

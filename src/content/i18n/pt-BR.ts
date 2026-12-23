@@ -83,7 +83,7 @@ export default {
   },
   ResultDescriptions: {
     mob: 'Morte por {mob} no andar {depth}',
-    boss: 'Morte pelas mãos de {boss} no andar {depth}',
+    boss: 'Morte pelas mãos do chefe {boss} no andar {depth}',
     wand: 'Morte pela sua própria {wand} no andar {depth}',
     glyph: 'Morte pelo {glyph} no andar {depth}',
     bomb: 'Morte pela explosão de uma bomba no andar {depth}',

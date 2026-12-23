@@ -12,7 +12,7 @@ export default {
   Blacksmith: {
     name: 'herrero troll',
     gold1:
-      '¡Eh, humano! ¿Quieres ser útil? Coge este pico y extrae algo de _mineral de oro oscuro_ para mí. _15 piezas_ deberían bastar. ¿Qué dices? ¿Que cómo voy a pagarte? ¡Qué avaricia...! \n Vale, vale, no tengo dinero, pero puedo forjar algo para ti. Tienes suerte: soy el único herrero de por aquí.',
+      '¡Eh, humano! ¿Quieres ser útil? Coge este pico y extrae algo de _mineral de oro oscuro_ para mí. _15 piezas_ deberían bastar. ¿Qué dices? ¿Que cómo voy a pagarte? ¡Qué avaricia...! \nVale, vale, no tengo dinero, pero puedo forjar algo para ti. Tienes suerte: soy el único herrero de por aquí.',
     blood1:
       '¡Eh, humano! ¿Quieres ser útil? Coge este pico y _mata a un murciélago_ con él. Necesito su sangre en la punta del pico. ¿Qué dices? ¿Que cómo voy a pagarte? ¡Qué avaricia...! \nVale, vale, no tengo dinero, pero puedo forjar algo para ti. Tienes suerte: soy el único herrero de por aquí.',
     noPickaxe: '¡Dime que es una broma! ¡¿Dónde está mi pico?!',
