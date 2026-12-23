@@ -1,0 +1,316 @@
+// 每条العربية出自哪个仓库的哪一条，测试按它逐条核对。新写的。
+
+import type { TranslationSources } from '@shared/i18n';
+import type { en } from './en';
+
+export default {
+  'Level.hiddenPlate': { own: '自译，未经母语者审校' },
+  'Level.chasmName': ['shattered', 'levels.level.chasm_name'],
+  'Level.floorName': {
+    from: ['shattered', 'levels.level.floor_name'],
+    edits: [['طابق', 'أرضية']],
+    reason: '对照英文通读后改正语法和用词',
+  },
+  'Level.grassName': ['shattered', 'levels.level.grass_name'],
+  'Level.waterName': ['shattered', 'levels.level.water_name'],
+  'Level.wallName': ['shattered', 'levels.level.wall_name'],
+  'Level.closedDoorName': ['shattered', 'levels.level.closed_door_name'],
+  'Level.openDoorName': ['shattered', 'levels.level.open_door_name'],
+  'Level.entranceName': {
+    from: ['shattered', 'levels.level.entrace_name'],
+    edits: [['مدخل العمق', 'مدخل الطابق']],
+    reason: '术语统一',
+  },
+  'Level.exitName': {
+    from: ['shattered', 'levels.level.exit_name'],
+    edits: [['مخرج العمق', 'مخرج الطابق']],
+    reason: '术语统一',
+  },
+  'Level.embersName': ['shattered', 'levels.level.embers_name'],
+  'Level.lockedDoorName': ['shattered', 'levels.level.locked_door_name'],
+  'Level.pedestalName': ['shattered', 'levels.level.pedestal_name'],
+  'Level.barricadeName': {
+    from: ['shattered', 'levels.level.barricade_name'],
+    edits: [['متاريس', 'متراس']],
+    reason: '对照英文通读后改正语法和用词',
+  },
+  'Level.highGrassName': ['shattered', 'levels.level.high_grass_name'],
+  'Level.lockedExitName': {
+    from: ['shattered', 'levels.level.locked_exit_name'],
+    edits: [['مخرج عمق مغلق', 'مخرج طابق مقفل']],
+    reason: '术语统一',
+  },
+  'Level.unlockedExitName': {
+    from: ['shattered', 'levels.level.unlocked_exit_name'],
+    edits: [['مخرج عمق مفتوح', 'مخرج طابق مفتوح']],
+    reason: '术语统一',
+  },
+  'Level.signName': ['remixed', 'Level_TileSign'],
+  'Level.wellName': {
+    from: ['shattered', 'levels.level.well_name'],
+    edits: [['حسنا', 'بئر']],
+    reason: 'Well（水井）被译成“حسنا”（好的）',
+  },
+  'Level.emptyWellName': {
+    from: ['shattered', 'levels.level.empty_well_name'],
+    edits: [['بئر فارغ', 'بئر فارغة']],
+    reason: '对照英文通读后改正语法和用词',
+  },
+  'Level.statueName': ['shattered', 'levels.level.statue_name'],
+  'Level.toxicTrapName': ['shattered', 'levels.traps.toxictrap.name'],
+  'Level.fireTrapName': {
+    from: ['remixed', 'Level_TileFireTrap'],
+    edits: [['فخ حريق', 'فخ النار']],
+    reason: '术语统一',
+  },
+  'Level.paralyticTrapName': {
+    from: ['remixed', 'Level_TileParalyticTrap'],
+    edits: [['فخ غاز مشل', 'فخ الغاز المشل']],
+    reason: '对照英文通读后改正语法和用词',
+  },
+  'Level.poisonTrapName': ['shattered', 'levels.traps.poisondarttrap.name'],
+  'Level.alarmTrapName': ['shattered', 'levels.traps.alarmtrap.name'],
+  'Level.lightningTrapName': ['remixed', 'LightningTrap_Name'],
+  'Level.grippingTrapName': ['shattered', 'levels.traps.grippingtrap.name'],
+  'Level.summoningTrapName': ['shattered', 'levels.traps.summoningtrap.name'],
+  'Level.inactiveTrapName': {
+    from: ['shattered', 'levels.level.inactive_trap_name'],
+    edits: [['باب مفعل', 'فخ مفعّل']],
+    reason: '“Triggered trap”译成“باب مفعل”（门）',
+  },
+  'Level.bookshelfName': ['shattered', 'levels.level.bookshelf_name'],
+  'Level.alchemyName': {
+    from: ['shattered', 'levels.level.alchemy_name'],
+    edits: [['قدر الخمياء', 'مرجل الخيمياء']],
+    reason: '术语统一',
+  },
+  'Level.chasmDesc': ['shattered', 'levels.level.chasm_desc'],
+  'Level.waterDesc': {
+    from: ['shattered', 'levels.level.water_desc'],
+    edits: [['إذا احترقت, ادخل الماء لإخماد النار.', 'إذا احترقت فادخل الماء لإخماد النار.']],
+    reason: '对照英文改正拼写、标点和写法',
+  },
+  'Level.entranceDesc': {
+    from: ['shattered', 'levels.level.entrance_desc'],
+    edits: [['الدرجات تؤدي إلى العمق الأعلى.', 'درجات تصعد إلى الطابق الأعلى.']],
+    reason: '术语统一',
+  },
+  'Level.exitDesc': {
+    from: ['shattered', 'levels.level.exit_desc'],
+    edits: [['الدرجات تؤدي إلى العمق الأدنى.', 'درجات تنزل إلى الطابق الأدنى.']],
+    reason: '术语统一',
+  },
+  'Level.embersDesc': ['shattered', 'levels.level.embers_desc'],
+  'Level.highGrassDesc': ['shattered', 'levels.level.high_grass_desc'],
+  'Level.lockedDoorDesc': {
+    from: ['shattered', 'levels.level.locked_door_desc'],
+    edits: [
+      [
+        'هذا الباب مغلق, تحتاج إلى مفتاح مطابق لفتحه.',
+        'هذا الباب مقفل، تحتاج إلى مفتاح مطابق لفتحه.',
+      ],
+    ],
+    reason: '对照英文改正拼写、标点和写法',
+  },
+  'Level.lockedExitDesc': ['shattered', 'levels.level.locked_exit_desc'],
+  'Level.barricadeDesc': {
+    from: ['shattered', 'levels.level.barricade_desc'],
+    edits: [
+      [
+        'المتاريس الخشبية مثبتة بإحكام لكنها جفت عبر السنين. هل يمكن أن تحترق?',
+        'المتراس الخشبي مثبت بإحكام لكنه جف عبر السنين. تراه يحترق؟',
+      ],
+    ],
+    reason: '对照英文改正拼写、标点和写法',
+  },
+  'Level.signDesc': { own: '自译，未经母语者审校' },
+  'Level.trapDesc': { own: '自译，未经母语者审校' },
+  'Level.inactiveTrapDesc': ['shattered', 'levels.level.inactive_trap_desc'],
+  'Level.statueDesc': {
+    from: ['shattered', 'levels.level.statue_desc'],
+    edits: [
+      [
+        'أراد أحدهم تزيين هذا المكان, لكنه فشل, بشكل واضح.',
+        'أراد أحدهم تزيين هذا المكان، لكنه فشل كما هو واضح.',
+      ],
+    ],
+    reason: '对照英文改正拼写、标点和写法',
+  },
+  'Level.alchemyDesc': { own: '自译，未经母语者审校' },
+  'Level.emptyWellDesc': {
+    from: ['shattered', 'levels.level.empty_well_desc'],
+    edits: [['جفّ البئر.', 'جفّت البئر.']],
+    reason: 'بئر 是阴性，动词用了阳性',
+  },
+  'SewerLevel.waterName': ['shattered', 'levels.sewerlevel.water_name'],
+  'SewerLevel.emptyDecoDesc': ['shattered', 'levels.sewerlevel.empty_deco_desc'],
+  'SewerLevel.bookshelfDesc': {
+    from: ['shattered', 'levels.sewerlevel.bookshelf_desc'],
+    edits: [
+      [
+        'رف الكتب ممتلئ بكتب رخيصة لا فائدة منها. هل يمكن أن يحترق?',
+        'رف الكتب محشو بكتب رخيصة لا نفع فيها. تراه يحترق؟',
+      ],
+    ],
+    reason: '对照英文改正拼写、标点和写法',
+  },
+  'SewerBossLevel.waterName': ['shattered', 'levels.sewerlevel.water_name'],
+  'SewerBossLevel.emptyDecoDesc': ['shattered', 'levels.sewerlevel.empty_deco_desc'],
+  'PrisonLevel.waterName': ['shattered', 'levels.prisonlevel.water_name'],
+  'PrisonLevel.emptyDecoDesc': ['shattered', 'levels.prisonlevel.empty_deco_desc'],
+  'PrisonLevel.bookshelfDesc': {
+    from: ['shattered', 'levels.prisonlevel.bookshelf_desc'],
+    edits: [
+      [
+        'هذا على الأرجح بقايا مكتبة السجن. هل يمكن أن تحترق?',
+        'لعل هذا من بقايا مكتبة السجن. تراه يحترق؟',
+      ],
+    ],
+    reason: '对照英文改正拼写、标点和写法',
+  },
+  'PrisonBossLevel.waterName': ['shattered', 'levels.prisonlevel.water_name'],
+  'PrisonBossLevel.emptyDecoDesc': ['shattered', 'levels.prisonlevel.empty_deco_desc'],
+  'CavesLevel.grassName': ['shattered', 'levels.caveslevel.grass_name'],
+  'CavesLevel.highGrassName': ['shattered', 'levels.caveslevel.high_grass_name'],
+  'CavesLevel.waterName': {
+    from: ['shattered', 'levels.caveslevel.water_name'],
+    edits: [['ماء مثلج بارد', 'ماء شديد البرودة']],
+    reason: '对照英文通读后改正语法和用词',
+  },
+  'CavesLevel.entranceDesc': {
+    from: ['shattered', 'levels.caveslevel.entrance_desc'],
+    edits: [['السلم يؤدي إلى العمق الأعلى.', 'السلم يصعد إلى الطابق الأعلى.']],
+    reason: '术语统一',
+  },
+  'CavesLevel.exitDesc': {
+    from: ['shattered', 'levels.caveslevel.exit_desc'],
+    edits: [['السلم يؤدي إلى العمق الأدنى.', 'السلم ينزل إلى الطابق الأدنى.']],
+    reason: '术语统一',
+  },
+  'CavesLevel.highGrassDesc': ['shattered', 'levels.caveslevel.high_grass_desc'],
+  'CavesLevel.wallDecoDesc': {
+    from: ['shattered', 'levels.caveslevel.wall_deco_desc'],
+    edits: [['عرق من معدن ما يظهر على الجدار. ذهب?', 'يظهر على الجدار عرق من خام ما. ذهب؟']],
+    reason: '对照英文改正拼写、标点和写法',
+  },
+  'CavesLevel.bookshelfDesc': {
+    from: ['shattered', 'levels.caveslevel.bookshelf_desc'],
+    edits: [['من يحتاج إلى رف كتب في كهف?', 'من قد يحتاج إلى رف كتب في كهف؟']],
+    reason: '对照英文改正拼写、标点和写法',
+  },
+  'CavesBossLevel.grassName': ['shattered', 'levels.caveslevel.grass_name'],
+  'CavesBossLevel.highGrassName': ['shattered', 'levels.caveslevel.high_grass_name'],
+  'CavesBossLevel.waterName': {
+    from: ['shattered', 'levels.caveslevel.water_name'],
+    edits: [['ماء مثلج بارد', 'ماء شديد البرودة']],
+    reason: '对照英文通读后改正语法和用词',
+  },
+  'CavesBossLevel.entranceDesc': {
+    from: ['shattered', 'levels.caveslevel.entrance_desc'],
+    edits: [['السلم يؤدي إلى العمق الأعلى.', 'السلم يصعد إلى الطابق الأعلى.']],
+    reason: '术语统一',
+  },
+  'CavesBossLevel.exitDesc': {
+    from: ['shattered', 'levels.caveslevel.exit_desc'],
+    edits: [['السلم يؤدي إلى العمق الأدنى.', 'السلم ينزل إلى الطابق الأدنى.']],
+    reason: '术语统一',
+  },
+  'CavesBossLevel.highGrassDesc': ['shattered', 'levels.caveslevel.high_grass_desc'],
+  'CavesBossLevel.wallDecoDesc': {
+    from: ['shattered', 'levels.caveslevel.wall_deco_desc'],
+    edits: [['عرق من معدن ما يظهر على الجدار. ذهب?', 'يظهر على الجدار عرق من خام ما. ذهب؟']],
+    reason: '对照英文改正拼写、标点和写法',
+  },
+  'CityLevel.waterName': ['shattered', 'levels.citylevel.water_name'],
+  'CityLevel.highGrassName': ['shattered', 'levels.citylevel.high_grass_name'],
+  'CityLevel.entranceDesc': {
+    from: ['shattered', 'levels.citylevel.entrance_desc'],
+    edits: [['منحدر يؤدي إلى العمق الأعلى.', 'منحدر يصعد إلى الطابق الأعلى.']],
+    reason: '术语统一',
+  },
+  'CityLevel.exitDesc': {
+    from: ['shattered', 'levels.citylevel.exit_desc'],
+    edits: [['منحدر يؤدي إلى العمق الأدنى.', 'منحدر ينزل إلى الطابق الأدنى.']],
+    reason: '术语统一',
+  },
+  'CityLevel.decoDesc': ['shattered', 'levels.citylevel.deco_desc'],
+  'CityLevel.carpetDesc': { own: '自译，未经母语者审校' },
+  'CityLevel.statueDesc': ['shattered', 'levels.citylevel.statue_desc'],
+  'CityLevel.bookshelfDesc': ['shattered', 'levels.citylevel.bookshelf_desc'],
+  'CityBossLevel.waterName': ['shattered', 'levels.citylevel.water_name'],
+  'CityBossLevel.highGrassName': ['shattered', 'levels.citylevel.high_grass_name'],
+  'CityBossLevel.entranceDesc': {
+    from: ['shattered', 'levels.citylevel.entrance_desc'],
+    edits: [['منحدر يؤدي إلى العمق الأعلى.', 'منحدر يصعد إلى الطابق الأعلى.']],
+    reason: '术语统一',
+  },
+  'CityBossLevel.exitDesc': {
+    from: ['shattered', 'levels.citylevel.exit_desc'],
+    edits: [['منحدر يؤدي إلى العمق الأدنى.', 'منحدر ينزل إلى الطابق الأدنى.']],
+    reason: '术语统一',
+  },
+  'CityBossLevel.decoDesc': ['shattered', 'levels.citylevel.deco_desc'],
+  'CityBossLevel.carpetDesc': { own: '自译，未经母语者审校' },
+  'CityBossLevel.statueDesc': ['shattered', 'levels.citylevel.statue_desc'],
+  'CityBossLevel.bookshelfDesc': ['shattered', 'levels.citylevel.bookshelf_desc'],
+  'LastShopLevel.waterName': ['shattered', 'levels.citylevel.water_name'],
+  'LastShopLevel.highGrassName': ['shattered', 'levels.citylevel.high_grass_name'],
+  'LastShopLevel.entranceDesc': {
+    from: ['shattered', 'levels.citylevel.entrance_desc'],
+    edits: [['منحدر يؤدي إلى العمق الأعلى.', 'منحدر يصعد إلى الطابق الأعلى.']],
+    reason: '术语统一',
+  },
+  'LastShopLevel.exitDesc': {
+    from: ['remixed', 'LastShopLevel_TileDescExit'],
+    edits: [['ممر يؤدي إلى الجحيم.', 'منحدر ينزل إلى الجحيم.']],
+    reason: '术语统一',
+  },
+  'LastShopLevel.decoDesc': ['shattered', 'levels.citylevel.deco_desc'],
+  'LastShopLevel.carpetDesc': { own: '自译，未经母语者审校' },
+  'HallsLevel.waterName': ['shattered', 'levels.hallslevel.water_name'],
+  'HallsLevel.grassName': ['shattered', 'levels.hallslevel.grass_name'],
+  'HallsLevel.highGrassName': ['shattered', 'levels.hallslevel.high_grass_name'],
+  'HallsLevel.statueName': ['shattered', 'levels.hallslevel.statue_name'],
+  'HallsLevel.waterDesc': {
+    from: ['shattered', 'levels.hallslevel.water_desc'],
+    edits: [
+      [
+        'يبدو كالحمم, لكنه بارد ومن المحتمل أن لمسه آمن.',
+        'يبدو كالحمم، لكنه بارد ومن المحتمل أن لمسه آمن.',
+      ],
+    ],
+    reason: '标点用阿拉伯语的写法',
+  },
+  'HallsLevel.statueDesc': ['shattered', 'levels.hallslevel.statue_desc'],
+  'HallsLevel.bookshelfDesc': ['shattered', 'levels.hallslevel.bookshelf_desc'],
+  'HallsBossLevel.waterName': ['shattered', 'levels.hallslevel.water_name'],
+  'HallsBossLevel.grassName': ['shattered', 'levels.hallslevel.grass_name'],
+  'HallsBossLevel.highGrassName': ['shattered', 'levels.hallslevel.high_grass_name'],
+  'HallsBossLevel.statueName': ['shattered', 'levels.hallslevel.statue_name'],
+  'HallsBossLevel.waterDesc': {
+    from: ['shattered', 'levels.hallslevel.water_desc'],
+    edits: [
+      [
+        'يبدو كالحمم, لكنه بارد ومن المحتمل أن لمسه آمن.',
+        'يبدو كالحمم، لكنه بارد ومن المحتمل أن لمسه آمن.',
+      ],
+    ],
+    reason: '标点用阿拉伯语的写法',
+  },
+  'HallsBossLevel.statueDesc': ['shattered', 'levels.hallslevel.statue_desc'],
+  'LastLevel.waterName': ['shattered', 'levels.hallslevel.water_name'],
+  'LastLevel.grassName': ['shattered', 'levels.hallslevel.grass_name'],
+  'LastLevel.highGrassName': ['shattered', 'levels.hallslevel.high_grass_name'],
+  'LastLevel.statueName': ['shattered', 'levels.hallslevel.statue_name'],
+  'LastLevel.waterDesc': {
+    from: ['shattered', 'levels.hallslevel.water_desc'],
+    edits: [
+      [
+        'يبدو كالحمم, لكنه بارد ومن المحتمل أن لمسه آمن.',
+        'يبدو كالحمم، لكنه بارد ومن المحتمل أن لمسه آمن.',
+      ],
+    ],
+    reason: '标点用阿拉伯语的写法',
+  },
+  'LastLevel.statueDesc': ['shattered', 'levels.hallslevel.statue_desc'],
+} satisfies TranslationSources<typeof en>;
