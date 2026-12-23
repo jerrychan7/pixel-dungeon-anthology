@@ -8,6 +8,7 @@ import { Play } from '@logic/testing/play';
 import { useTestLanguage } from '@logic/testing/use-language';
 import { GameInput } from '@logic/GameInput';
 import { GameQueries } from '@logic/GameQueries';
+import { textDirection } from '@shared/i18n';
 import { LANGUAGES, LANGUAGE_CODES, type LanguageCode } from '@shared/languages';
 import { windowContent } from '../DungeonUi';
 import { setFontLanguage } from '../font-language';
@@ -94,6 +95,7 @@ export function setUp(viewport: Viewport, code: LanguageCode): void {
   useTestLanguage(code);
   setFontLanguage(code);
   document.documentElement.lang = code;
+  document.documentElement.dir = textDirection();
   fitPageScale(false);
 }
 

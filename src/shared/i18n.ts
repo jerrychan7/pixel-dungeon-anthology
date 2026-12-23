@@ -109,12 +109,16 @@ export function capitalizeShown(text: string): string {
   return current === 'tr' && text.startsWith('i') ? `İ${text.slice(1)}` : Utils.capitalize(text);
 }
 
-/**
- * 当前语言的书写方向。页面根元素一直是 ltr；显示文字的容器（窗口、页面、日志、提示条）
- * 要跟随语言时，自己把 dir 设成它。
- */
+// 查漏用的 test 语言按哪个方向排版。地址里写 ?lang=test&dir=rtl 时是 rtl，只用来看版面。
+let testDirection: Direction = 'ltr';
+
+export function setTestDirection(direction: Direction): void {
+  testDirection = direction;
+}
+
+/** 当前语言的书写方向。页面根元素的 dir 跟着它，见 apply-language.ts。 */
 export function textDirection(): Direction {
-  return current === 'test' ? 'ltr' : LANGUAGES[current].direction;
+  return current === 'test' ? testDirection : LANGUAGES[current].direction;
 }
 
 /**

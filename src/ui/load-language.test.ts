@@ -3,7 +3,7 @@ import { language, setLanguage } from '@shared/i18n';
 import { t } from '@ui/i18n';
 import { loadLanguage, probeLanguage, type Fetch } from './load-language';
 
-const root = { lang: '' };
+const root = { lang: '', dir: '' };
 const answer =
   (data: unknown, ok = true): Fetch =>
   () =>
