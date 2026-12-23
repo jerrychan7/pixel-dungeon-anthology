@@ -163,6 +163,16 @@ export function indefinite(noun: string): string {
   return current === 'en' ? Utils.indefinite(noun) : noun;
 }
 
+/**
+ * 只有显示英文句子时才把首字母大写：当前语言是英文、查漏用的 test，或还没译完的语言。
+ * 用于填进句子中间、英文里要大写而别的语言按词条写法的名字。
+ */
+export function capitalizeInEnglish(text: string): string {
+  return current === 'test' || current === 'en' || !LANGUAGES[current].complete
+    ? capitalizeShown(text)
+    : text;
+}
+
 function isObject(value: unknown): value is Readonly<Record<string, unknown>> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }

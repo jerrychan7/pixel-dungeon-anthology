@@ -1,8 +1,7 @@
 // 对应 [TomeOfMastery.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/TomeOfMastery.java#TomeOfMastery,TXT_BLINDED,TIME_TO_READ,AC_READ,actions,execute,doPickUp,isUpgradable,isIdentified,info,read,choose)。
 // 对应 [WndChooseWay.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndChooseWay.java#createCommonStuff)。
 
-import { indefinite, capitalizeShown, language } from '@shared/i18n';
-import { LANGUAGES } from '@shared/languages';
+import { indefinite, capitalizeShown, capitalizeInEnglish } from '@shared/i18n';
 import type { Hero } from '@logic/actors/hero/Hero';
 import { Assets } from '@content/Assets';
 import { ItemSpriteSheet } from '@content/ItemSpriteSheet';
@@ -34,11 +33,6 @@ const WAYS: Readonly<Record<HeroClass, readonly [Way, Way]>> = {
 
 const NAME = () => t('TomeOfMastery.name');
 const REMASTERY_NAME = () => t('TomeOfMastery.remasteryName');
-
-function showsEnglish(): boolean {
-  const code = language();
-  return code === 'test' || code === 'en' || !LANGUAGES[code].complete;
-}
 
 export class TomeOfMastery extends Item {
   static readonly TIME_TO_READ = 10;
@@ -166,7 +160,7 @@ export class TomeOfMastery extends Item {
     // 大写；没译完的语言显示的是英文句子。
     const title = HeroSubClass.title(way);
     const chosen = t('TomeOfMastery.chosen', {
-      way: showsEnglish() ? capitalizeShown(title) : title,
+      way: capitalizeInEnglish(title),
     });
     GLog.w(capitalizeShown(chosen));
 
