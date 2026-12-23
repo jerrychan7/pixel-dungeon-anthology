@@ -1,7 +1,13 @@
 // 找出 src/ 下全部 i18n/ 目录，读它们的词条，做跨目录的核对。新加的目录不用登记。新写的。
 
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import {
+  isPlural,
+  LANGUAGE_CODES,
+  LANGUAGES,
+  type LanguageCode,
+} from '../../../src/shared/languages.ts';
 import { memberStrings } from './java.ts';
 
 export type JavaSource =
@@ -16,30 +22,58 @@ export function i18nDirs(root: string): string[] {
     .toSorted((a, b) => a.localeCompare(b));
 }
 
-const FILES = ['en.ts', 'index.ts', 'zh.ts'];
-const OPTIONAL = new Set(['sources.ts']);
+const FILES = ['en.ts', 'index.ts'];
 
-/** 目录里少文件、多出别的文件、index.ts 没接上中英两份，各报一条。 */
+/** 词条目录从 src/ 起、不带 /i18n 的路径。译文按它查。 */
+export function scopeOf(dir: string): string {
+  return dir.slice('src/'.length, -'/i18n'.length);
+}
+
+/** 这个目录里有词条文件的语言（不算英文）。 */
+export function translatedCodes(root: string, dir: string): LanguageCode[] {
+  return LANGUAGE_CODES.filter(
+    (code) => code !== 'en' && existsSync(join(root, dir, `${code}.ts`)),
+  );
+}
+
+/**
+ * 目录里少文件、多出别的文件、index.ts 写得不对、译文文件没按自己的语言检查类型，各报一条。
+ * 标为完整的语言每个目录都要有文件：整个文件没有时类型检查发现不了。
+ */
 export function layoutProblems(root: string, dir: string): string[] {
   const present = readdirSync(join(root, dir));
+  const codes = LANGUAGE_CODES.filter((code) => code !== 'en');
+  const needed = [
+    ...FILES,
+    ...codes.filter((code) => LANGUAGES[code].complete).map((code) => `${code}.ts`),
+  ];
+  const allowed = new Set([
+    ...FILES,
+    'sources.ts',
+    ...codes.flatMap((code) => [`${code}.ts`, `${code}.sources.ts`]),
+  ]);
   const problems = [
-    ...FILES.filter((file) => !present.includes(file)).map((file) => `${dir}：缺 ${file}`),
+    ...needed.filter((file) => !present.includes(file)).map((file) => `${dir}：缺 ${file}`),
     ...present
-      .filter((file) => !FILES.includes(file) && !OPTIONAL.has(file))
+      .filter((file) => !allowed.has(file))
       .map((file) => `${dir}/${file}：没有用到的词条文件`),
   ];
   if (present.includes('index.ts')) {
     const index = readFileSync(join(root, dir, 'index.ts'), 'utf8');
-    if (!index.includes("from './en'") || !index.includes("from './zh'")) {
-      problems.push(`${dir}/index.ts：没有接上 en 和 zh`);
+    if (!index.includes(`translator('${scopeOf(dir)}', en)`) || !index.includes("from './en'")) {
+      problems.push(`${dir}/index.ts：要用 translator('${scopeOf(dir)}', en) 造 t`);
     }
-    if (!/translator\(\{\s*en,\s*zh\s*\}\)/.test(index)) {
-      problems.push(`${dir}/index.ts：没有用 translator({ en, zh }) 造 t`);
+  }
+  for (const code of translatedCodes(root, dir)) {
+    const text = readFileSync(join(root, dir, `${code}.ts`), 'utf8');
+    if (!text.includes(`satisfies Translation<typeof en, '${code}'>`)) {
+      problems.push(`${dir}/${code}.ts：要写 satisfies Translation<typeof en, '${code}'>`);
     }
   }
   return problems;
 }
 
+/** 每个字符串和它的键。复数词条的每种形式各是一条。 */
 export function leaves(node: unknown, prefix = ''): [string, string][] {
   if (typeof node === 'string') {
     return [[prefix, node]];
@@ -52,17 +86,84 @@ export function leaves(node: unknown, prefix = ''): [string, string][] {
   );
 }
 
-function names(text: string): string {
-  const found = [...text.matchAll(/\{(\w*)\}/g)].map((match) => match[1] ?? '');
-  return [...new Set(found)].toSorted((a, b) => a.localeCompare(b)).join(',');
+/** 全部键。复数词条算一个键。 */
+export function keys(node: unknown, prefix = ''): string[] {
+  if (typeof node === 'string' || isPlural(node)) {
+    return [prefix];
+  }
+  if (typeof node !== 'object' || node === null) {
+    return [];
+  }
+  return Object.entries(node).flatMap(([key, value]: [string, unknown]) =>
+    keys(value, prefix === '' ? key : `${prefix}.${key}`),
+  );
 }
 
-/** 中英文同一个键的参数名不一样的那些键。 */
-export function paramMismatches(en: unknown, zh: unknown): string[] {
-  const chinese = new Map(leaves(zh));
-  return leaves(en)
-    .filter(([key, value]) => names(value) !== names(chinese.get(key) ?? ''))
-    .map(([key]) => key);
+function at(node: unknown, key: string): unknown {
+  let found = node;
+  for (const part of key.split('.')) {
+    found = typeof found === 'object' && found !== null ? Reflect.get(found, part) : undefined;
+  }
+  return found;
+}
+
+/** 英文有而译文没有的键。 */
+export function missingKeys(en: unknown, translation: unknown): string[] {
+  const translated = new Set(keys(translation));
+  return keys(en).filter((key) => !translated.has(key));
+}
+
+/** 译文有而英文没有的键。 */
+export function extraKeys(en: unknown, translation: unknown): string[] {
+  return missingKeys(translation, en);
+}
+
+function names(text: string): Set<string> {
+  return new Set([...text.matchAll(/\{(\w*)\}/g)].map((match) => match[1] ?? ''));
+}
+
+function sameNames(found: Set<string>, wanted: Set<string>): boolean {
+  return found.size === wanted.size && [...found].every((name) => wanted.has(name));
+}
+
+/**
+ * 两边都有的键里，参数名和英文不一样的那些。复数词条的每种形式可以不写 count（例如「一回合」），
+ * 别的参数要写全。一边是复数词条、另一边不是的也算。
+ */
+export function paramMismatches(en: unknown, translation: unknown): string[] {
+  return keys(en).filter((key) => {
+    const english = at(en, key);
+    const other = at(translation, key);
+    if (other === undefined) {
+      return false;
+    }
+    if (typeof english === 'string') {
+      return typeof other !== 'string' || !sameNames(names(other), names(english));
+    }
+    if (!isPlural(english) || !isPlural(other)) {
+      return true;
+    }
+    const wanted = names(Object.values(english).join());
+    return Object.values(other).some((form) => {
+      const found = names(form);
+      if (wanted.has('count')) {
+        found.add('count');
+      }
+      return !sameNames(found, wanted);
+    });
+  });
+}
+
+/** 复数词条里语言表要求写而没写的形式。 */
+export function missingForms(translation: unknown, code: LanguageCode): string[] {
+  return keys(translation).flatMap((key) => {
+    const node = at(translation, key);
+    return isPlural(node)
+      ? LANGUAGES[code].plurals
+          .filter((form) => !Object.hasOwn(node, form))
+          .map((form) => `${key}.${form}`)
+      : [];
+  });
 }
 
 type Listed = Exclude<JavaSource, { readonly own: string }>;

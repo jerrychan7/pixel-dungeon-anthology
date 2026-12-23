@@ -88,6 +88,11 @@
       "rules": { "unicorn/filename-case": "off" }
     },
     {
+      // 译文文件按语言的标准代码起名（zh-Hans.ts、pt-BR.ts）。
+      "files": ["src/**/i18n/*.ts"],
+      "rules": { "unicorn/filename-case": "off" }
+    },
+    {
       "files": ["**/*.test.ts", "**/*.test.tsx"],
       "rules": {
         "max-lines": ["error", { "max": 1200, "skipBlankLines": true, "skipComments": true }],

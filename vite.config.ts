@@ -2,13 +2,16 @@ import { fileURLToPath } from 'node:url';
 import solid from '@solidjs/vite-plugin';
 import { defineConfig } from 'vitest/config';
 import { fullReload } from './scripts/full-reload.ts';
+import { languages } from './scripts/languages.ts';
 import { originalAssets } from './scripts/original-assets.ts';
 
 export default defineConfig({
   // 界面用 Solid 2 写，代码里嵌的页面结构由这个插件在构建时转换。
   // originalAssets 在开发服务器上提供原版的图片和声音；fullReload 让一部分改动整页刷新。
+  // languages 把每种语言的词条打成单独的 JSON。
   plugins: [
     solid(),
+    languages(fileURLToPath(new URL('.', import.meta.url))),
     fullReload(),
     originalAssets(
       fileURLToPath(new URL('./pd.ignore/original/pixel-dungeon/assets', import.meta.url)),

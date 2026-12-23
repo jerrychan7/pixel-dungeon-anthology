@@ -1,7 +1,8 @@
-// 读几个上游仓库的简体中文，核对中文词条和登记的出处一致。新写的。
+// 读几个上游仓库的译文，核对各语言的词条和登记的出处一致。哪个仓库里叫什么见语言表。新写的。
 
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { LANGUAGES, type LanguageCode, type LanguageInfo } from '../../../src/shared/languages.ts';
 
 /** 优先级从高到低。 */
 export const REPOS = ['shattered', 'espd', 'remixed'] as const;
@@ -9,7 +10,7 @@ export type Repo = (typeof REPOS)[number];
 
 export interface Entry {
   readonly en: string;
-  readonly zh: string;
+  readonly text: string;
 }
 
 export type Upstream = Readonly<Record<Repo, ReadonlyMap<string, Entry>>>;
@@ -34,15 +35,15 @@ function properties(file: string): Map<string, string> {
   return found;
 }
 
-function bundles(messages: string): Map<string, Entry> {
+function bundles(messages: string, suffix: string): Map<string, Entry> {
   const found = new Map<string, Entry>();
   for (const name of readdirSync(messages)) {
     const english = properties(join(messages, name, `${name}.properties`));
-    const chinese = properties(join(messages, name, `${name}_zh.properties`));
+    const translated = properties(join(messages, name, `${name}_${suffix}.properties`));
     for (const [key, en] of english) {
-      const zh = chinese.get(key);
-      if (zh !== undefined) {
-        found.set(key, { en, zh });
+      const text = translated.get(key);
+      if (text !== undefined) {
+        found.set(key, { en, text });
       }
     }
   }
@@ -60,13 +61,13 @@ function xml(file: string): Map<string, string> {
   return found;
 }
 
-function android(res: string): Map<string, Entry> {
+function android(res: string, suffix: string): Map<string, Entry> {
   const english = xml(join(res, 'values/strings_all.xml'));
-  const chinese = xml(join(res, 'values-zh-rCN/strings_all.xml'));
+  const translated = xml(join(res, `values-${suffix}/strings_all.xml`));
   return new Map(
     [...english].flatMap(([key, en]) => {
-      const zh = chinese.get(key);
-      return zh === undefined ? [] : [[key, { en, zh }] satisfies [string, Entry]];
+      const text = translated.get(key);
+      return text === undefined ? [] : [[key, { en, text }] satisfies [string, Entry]];
     }),
   );
 }
@@ -81,12 +82,14 @@ export function hasTranslations(root: string): boolean {
   return REPOS.every((repo) => existsSync(join(root, 'pd.ignore', PLACES[repo])));
 }
 
-export function readUpstream(root: string): Upstream {
+/** 仓库里没有这种语言时是空的。 */
+export function readUpstream(root: string, code: LanguageCode): Upstream {
   const place = (repo: Repo): string => join(root, 'pd.ignore', PLACES[repo]);
+  const { shattered, espd, remixed }: LanguageInfo['upstream'] = LANGUAGES[code].upstream;
   return {
-    shattered: bundles(place('shattered')),
-    espd: bundles(place('espd')),
-    remixed: android(place('remixed')),
+    shattered: shattered === undefined ? new Map() : bundles(place('shattered'), shattered),
+    espd: espd === undefined ? new Map() : bundles(place('espd'), espd),
+    remixed: remixed === undefined ? new Map() : android(place('remixed'), remixed),
   };
 }
 
@@ -114,8 +117,8 @@ function reasonOf(source: unknown): string | null {
   return typeof own === 'string' && own.trim() !== '' ? own : null;
 }
 
-/** 一条中文和登记的出处有什么问题；没有问题返回 null。 */
-function problem(en: string, zh: string, source: unknown, upstream: Upstream): string | null {
+/** 一条译文和登记的出处有什么问题；没有问题返回 null。 */
+function problem(en: string, text: string, source: unknown, upstream: Upstream): string | null {
   if (reasonOf(source) !== null) {
     return null;
   }
@@ -131,30 +134,32 @@ function problem(en: string, zh: string, source: unknown, upstream: Upstream): s
   if (entry === undefined) {
     return `${found} 里没有 ${key}`;
   }
-  const original = drop === '' ? entry.zh : entry.zh.replace(new RegExp(`${drop}$`), '');
-  if (shape(original) !== shape(zh)) {
+  const original = drop === '' ? entry.text : entry.text.replace(new RegExp(`${drop}$`), '');
+  if (shape(original) !== shape(text)) {
     return `和 ${found} 的 ${key} 不一致：${original}`;
   }
   // 优先级更高的仓库里有同一句英文（不论它的键叫什么），译法里又没有现在这一种时，应当用它的。
   for (const higher of REPOS.slice(0, REPOS.indexOf(found))) {
     const others = [...upstream[higher].values()].filter((other) => sameEnglish(other.en, en));
-    if (others.length > 0 && others.every((other) => shape(other.zh) !== shape(zh))) {
-      return `${higher} 有同一句英文而且译法不同：${others[0]?.zh ?? ''}`;
+    if (others.length > 0 && others.every((other) => shape(other.text) !== shape(text))) {
+      return `${higher} 有同一句英文而且译法不同：${others[0]?.text ?? ''}`;
     }
   }
   return null;
 }
 
+/** 只核对译了的条目；缺哪些键另外核对。复数的某种形式英文里没有时，和英文的 other 比。 */
 export function translationProblems(
   english: ReadonlyMap<string, string>,
-  chinese: ReadonlyMap<string, string>,
+  translated: ReadonlyMap<string, string>,
   sources: unknown,
   upstream: Upstream,
 ): string[] {
-  return [...english].flatMap(([key, en]) => {
+  return [...translated].flatMap(([key, text]) => {
+    const en = english.get(key) ?? english.get(key.replace(/[^.]*$/, 'other')) ?? '';
     const source: unknown =
       typeof sources === 'object' && sources !== null ? Reflect.get(sources, key) : undefined;
-    const found = problem(en, chinese.get(key) ?? '', source, upstream);
+    const found = problem(en, text, source, upstream);
     return found === null ? [] : [`${key}：${found}`];
   });
 }

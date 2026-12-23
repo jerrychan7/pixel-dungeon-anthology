@@ -1,7 +1,14 @@
 // 键和参数的类型检查。下面标了 @ts-expect-error 的每一行都必须编译报错，由 pnpm run typecheck 核对。
 
 import { afterEach, expect, test } from 'vitest';
-import { indefinite, setLanguage, translator, type Shape } from './i18n';
+import {
+  indefinite,
+  setLanguage,
+  translator,
+  type Shape,
+  type Translation,
+  type TranslationSources,
+} from './i18n';
 
 const en = {
   Item: { full: 'No room for the {item}', prompt: 'Choose', give: 'Give {count} {item}' },
@@ -11,7 +18,10 @@ const zh = {
   Item: { full: '装不下{item}', prompt: '请选择', give: '给{count}个{item}' },
   Color: { red: '红', blue: '蓝' },
 } satisfies Shape<typeof en>;
-const t = translator({ en, zh });
+const t = translator('x', en);
+const useChinese = (): void => {
+  setLanguage('zh-Hans', { x: zh });
+};
 
 afterEach(() => {
   setLanguage('en');
@@ -43,18 +53,18 @@ export function rejected(flag: boolean, dynamic: string, color: 'red' | 'blue' |
 
 export const narrowed = (color: 'red' | 'blue'): string => t(`Color.${color}`);
 
-// @ts-expect-error 中文缺键
+// @ts-expect-error 完整的语言缺键
 export const missing = { Item: en.Item, Color: { red: '红' } } satisfies Shape<typeof en>;
-// @ts-expect-error 中文多键
+// @ts-expect-error 完整的语言多键
 export const extra = { ...zh, Color: { red: '红', blue: '蓝', pink: '粉' } } satisfies Shape<
   typeof en
 >;
 // @ts-expect-error 英文用 + 拼出来的不是字面量
-export const joined = (): unknown => translator({ en: { a: 'x' + 'y' }, zh: { a: '' } });
+export const joined = (): unknown => translator('x', { a: 'x' + 'y' });
 
 test('按语言取词、填参数', () => {
   expect(t('Item.give', { item: 'gold', count: 2 })).toBe('Give 2 gold');
-  setLanguage('zh');
+  useChinese();
   expect([t('Item.full', { item: '金币' }), narrowed('red'), indefinite('金币')]).toEqual([
     '装不下金币',
     '红',
@@ -62,6 +72,77 @@ test('按语言取词、填参数', () => {
   ]);
   setLanguage('test');
   expect(t('Item.prompt')).toBe('[[Choose]]');
+});
+
+export const partial = { Color: { red: '赤' } } satisfies Translation<typeof en, 'ja'>;
+export const partialExtra = {
+  // @ts-expect-error 未完成的语言也不能多键
+  Color: { pink: '桃' },
+} satisfies Translation<typeof en, 'ja'>;
+
+test('未完成的语言缺的键显示英文', () => {
+  setLanguage('ja', { x: partial });
+  expect([t('Color.red'), t('Color.blue'), t('Item.full', { item: '剣' })]).toEqual([
+    '赤',
+    'blue',
+    'No room for the 剣',
+  ]);
+});
+
+const turns = {
+  Turns: {
+    left: { one: '{count} turn left, {name}', other: '{count} turns left, {name}' },
+  },
+} as const;
+const russian = {
+  Turns: {
+    left: {
+      one: '{count} ход, {name}',
+      few: '{count} хода, {name}',
+      many: '{count} ходов, {name}',
+      other: '{count} хода, {name}',
+    },
+  },
+} satisfies Shape<typeof turns, 'ru'>;
+export const missingForm = {
+  // @ts-expect-error 完整的语言要写齐自己的复数形式
+  Turns: { left: { one: '', other: '' } },
+} satisfies Shape<typeof turns, 'ru'>;
+export const pluralSources = {
+  'Turns.left.few': { own: '英文没有这种形式' },
+} satisfies TranslationSources<typeof turns>;
+const plural = translator('p', turns);
+
+export function rejectedPlural(): void {
+  // @ts-expect-error 复数词条要数字的 count
+  plural('Turns.left', { count: '2', name: 'a' });
+  // @ts-expect-error 漏 count
+  plural('Turns.left', { name: 'a' });
+}
+
+test('按数量选复数形式', () => {
+  const left = (count: number): string => plural('Turns.left', { count, name: 'A' });
+  expect([left(0), left(1), left(2)]).toEqual([
+    '0 turns left, A',
+    '1 turn left, A',
+    '2 turns left, A',
+  ]);
+  setLanguage('ru', { p: russian });
+  expect([left(1), left(2), left(5), left(21)]).toEqual([
+    '1 ход, A',
+    '2 хода, A',
+    '5 ходов, A',
+    '21 ход, A',
+  ]);
+  // 译文里没有这个词条时按英文的规则选：俄语的 21 是 one，英文不是。
+  setLanguage('ru');
+  expect(left(21)).toBe('21 turns left, A');
+});
+
+test('从右往左的语言给填进去的文字加隔离符，回退到英文时不加', () => {
+  setLanguage('he', { x: { Item: { full: 'אין {item}' } } });
+  expect(t('Item.full', { item: 'x' })).toBe('אין \u2068x\u2069');
+  expect(t('Item.give', { item: 'x', count: 1 })).toBe('Give 1 x');
 });
 
 test('缺参数时运行也抛错', () => {

@@ -248,3 +248,13 @@ test('destroy 清空文字、字体和父节点，之后再画抛错', () => {
   }).toThrow('字体');
   expect(() => text.baseLine()).toThrow('字体');
 });
+
+test('隔离符不画也不占宽度，不因为字体里没有它而抛错', () => {
+  const font = makeFont();
+  const plain = new BitmapText('ab', font);
+  const isolated = new BitmapText('\u2068a\u2069b', font);
+  plain.measure();
+  isolated.measure();
+  expect([isolated.width, isolated.height]).toEqual([plain.width, plain.height]);
+  expect(plain.width).toBeGreaterThan(0);
+});

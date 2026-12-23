@@ -1,18 +1,39 @@
 // 当前语言、词条的类型和造取词函数的办法。词条放在使用它的目录旁的 i18n/ 里。新写的。
+// 英文词条随代码打进主程序；别的语言在运行时整份交进来（见 setLanguage）。
 
 import { Utils } from '@shared/Utils';
+import { isPlural, LANGUAGES, type Direction, type LanguageCode } from '@shared/languages';
 
 /** 'test' 是查漏用的：英文原文两边加记号，页面上没有记号的文字就是没迁的。 */
-export type Language = 'en' | 'zh' | 'test';
+export type Language = LanguageCode | 'test';
+
+/** 一种语言的全部译文：词条目录（例如 'logic/items/potions'）→ 和那个目录的 en.ts 同形状的词条。 */
+export type Messages = Readonly<Record<string, unknown>>;
 
 let current: Language = 'en';
+let messages: Messages = {};
 
-export function setLanguage(language: Language): void {
+/** 不给 table 时没有任何译文，显示英文。 */
+export function setLanguage(language: Language, table: Messages = {}): void {
   current = language;
+  messages = table;
 }
 
 export function language(): Language {
   return current;
+}
+
+/**
+ * 当前语言的书写方向。页面根元素一直是 ltr；显示文字的容器（窗口、页面、日志、提示条）
+ * 要跟随语言时，自己把 dir 设成它。
+ */
+export function textDirection(): Direction {
+  return current === 'test' ? 'ltr' : LANGUAGES[current].direction;
+}
+
+/** 去掉隔离符。画布按位图字体一个字一个字地画，字体里没有它们。 */
+export function stripIsolates(text: string): string {
+  return text.replaceAll(/[\u2066-\u2069]/g, '');
 }
 
 /** 给名词加冠词。只有英文要加。 */
@@ -20,17 +41,66 @@ export function indefinite(noun: string): string {
   return current === 'en' ? Utils.indefinite(noun) : noun;
 }
 
-/** 中文词条要和英文同样的形状：缺键、多键都编译报错。 */
-export type Shape<T> = { [K in keyof T]: T[K] extends string ? string : Shape<T[K]> };
+function isObject(value: unknown): value is Readonly<Record<string, unknown>> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function isTree(value: unknown): boolean {
+  return typeof value === 'string' || (isObject(value) && Object.values(value).every(isTree));
+}
+
+/** 核对读到的 JSON：是一层层对象，最里面全是字符串。不是时返回 null。多键、缺键不在这里管。 */
+export function parseMessages(data: unknown): Messages | null {
+  return isObject(data) && isTree(data) ? data : null;
+}
+
+type Category = 'zero' | 'one' | 'two' | 'few' | 'many' | 'other';
+
+/** 英文的复数词条。 */
+export interface PluralForms {
+  readonly one: string;
+  readonly other: string;
+}
+
+type Required<C extends LanguageCode> = (typeof LANGUAGES)[C]['plurals'][number];
+
+/** 完整语言的词条要和英文同样的形状：缺键、多键都编译报错。复数词条按这种语言的形式写齐。 */
+export type Shape<T, C extends LanguageCode = 'zh-Hans'> = {
+  [K in keyof T]: T[K] extends string
+    ? string
+    : T[K] extends PluralForms
+      ? Record<Required<C>, string> & Partial<Record<Category, string>>
+      : Shape<T[K], C>;
+};
+
+type PartialShape<T> = {
+  [K in keyof T]?: T[K] extends string
+    ? string
+    : T[K] extends PluralForms
+      ? Partial<Record<Category, string>> & { readonly other: string }
+      : PartialShape<T[K]>;
+};
+
+/** 一种语言的词条文件要满足的类型：语言表里标了完整的缺键报错，未完成的只有多键报错。 */
+export type Translation<T, C extends LanguageCode> = (typeof LANGUAGES)[C]['complete'] extends true
+  ? Shape<T, C>
+  : PartialShape<T>;
 
 /** 英文的值必须是字面量类型。用 + 拼出来的是 string，参数名会丢。 */
 export type AllLiteral<T> = {
   [K in keyof T]: T[K] extends string ? (string extends T[K] ? never : T[K]) : AllLiteral<T[K]>;
 };
 
-/** 形如 'PotionOfHealing.apply' 的全部键。 */
+/** 形如 'PotionOfHealing.apply' 的全部键。复数词条算一个键。 */
 export type Leaves<T, P extends string = ''> = {
-  [K in keyof T & string]: T[K] extends string ? `${P}${K}` : Leaves<T[K], `${P}${K}.`>;
+  [K in keyof T & string]: T[K] extends string | PluralForms
+    ? `${P}${K}`
+    : Leaves<T[K], `${P}${K}.`>;
+}[keyof T & string];
+
+/** 出处按每个字符串写，所以复数词条分成 .one 和 .other 两条。 */
+export type StringKeys<T, P extends string = ''> = {
+  [K in keyof T & string]: T[K] extends string ? `${P}${K}` : StringKeys<T[K], `${P}${K}.`>;
 }[keyof T & string];
 
 type At<T, K> = K extends `${infer H}.${infer R}`
@@ -44,16 +114,24 @@ type At<T, K> = K extends `${infer H}.${infer R}`
 /** 模板里 {名字} 的名字。 */
 type Names<S> = S extends `${string}{${infer N}}${infer R}` ? N | Names<R> : never;
 
+type EntryNames<S> = S extends PluralForms
+  ? Names<S['one']> | Names<S['other']> | 'count'
+  : Names<S>;
+
 type PlainKey<E> = {
-  [K in Leaves<E>]: [Names<At<E, K>>] extends [never] ? K : never;
+  [K in Leaves<E>]: [EntryNames<At<E, K>>] extends [never] ? K : never;
 }[Leaves<E>];
 
 type ParamKey<E> = Exclude<Leaves<E>, PlainKey<E>>;
 
+/** 复数词条靠 count 选形式，它必须是数字。 */
+type Params<S> = Record<EntryNames<S>, string | number> &
+  (S extends PluralForms ? { count: number } : unknown);
+
 /** 分成两个重载：键写错时，报错指向键本身，而不是说少传了参数。 */
 export interface Translator<E> {
   (key: PlainKey<E>): string;
-  <K extends ParamKey<E>>(key: K, params: Record<Names<At<E, K>>, string | number>): string;
+  <K extends ParamKey<E>>(key: K, params: Params<At<E, K>>): string;
 }
 
 /**
@@ -61,42 +139,78 @@ export interface Translator<E> {
  * 一句里有两个以上参数时还要按原版的次序写出参数名，两个参数写反了才能发现。
  */
 export type JavaSources<E> = Record<
-  Leaves<E>,
+  StringKeys<E>,
   | readonly [file: string, member: string, index?: number, params?: readonly string[]]
   | { readonly own: string }
 >;
 
-/** 词条的键 → 中文取自哪个仓库的哪一条，第三项是去掉的后缀；没有照抄时写 own 和原因。 */
-export type TranslationSources<E> = Record<
-  Leaves<E>,
-  | readonly [repo: 'shattered' | 'espd' | 'remixed', key: string, drop?: string]
-  | { readonly own: string }
+/** 词条的键 → 译文取自哪个仓库的哪一条，第三项是去掉的后缀；没有照抄时写 own 和原因。 */
+export type TranslationSources<E> = Partial<
+  Record<
+    StringKeys<E> | `${Leaves<E>}.${Category}`,
+    | readonly [repo: 'shattered' | 'espd' | 'remixed', key: string, drop?: string]
+    | { readonly own: string }
+  >
 >;
 
-function lookup(table: unknown, key: string): string {
+function lookup(table: unknown, key: string): unknown {
   let node = table;
   for (const part of key.split('.')) {
-    node = typeof node === 'object' && node !== null ? Reflect.get(node, part) : undefined;
-  }
-  if (typeof node !== 'string') {
-    throw new RangeError(`t：没有「${key}」这条文字。`);
+    node = isObject(node) && Object.hasOwn(node, part) ? node[part] : undefined;
   }
   return node;
 }
 
-export function translator<const E extends object>(tables: {
-  readonly en: E & AllLiteral<E>;
-  readonly zh: Shape<E>;
-}): Translator<E> {
-  return (key: string, params: Readonly<Record<string, string | number>> = {}): string => {
-    const table: unknown = current === 'zh' ? tables.zh : tables.en;
-    const filled = lookup(table, key).replaceAll(/\{(\w+)\}/g, (_match, name: string) => {
-      const value = params[name];
-      if (value === undefined) {
-        throw new RangeError(`t：「${key}」缺参数 ${name}。`);
+type Values = Readonly<Record<string, string | number>>;
+
+/** 按数量从一个词条里取模板。取不到返回 undefined。 */
+function template(node: unknown, rules: LanguageCode, params: Values): string | undefined {
+  if (typeof node === 'string') {
+    return node;
+  }
+  const count = params['count'];
+  if (!isPlural(node) || typeof count !== 'number') {
+    return undefined;
+  }
+  return node[new Intl.PluralRules(rules).select(count)] ?? node['other'];
+}
+
+const PLACEHOLDER = /\{(\w+)\}/g;
+
+/** 译文里要的参数调用处都给了。没给全说明译文和程序版本不一致。 */
+function fits(text: string, params: Values): boolean {
+  return [...text.matchAll(PLACEHOLDER)].every(([, name = '']) => Object.hasOwn(params, name));
+}
+
+/** 从右往左的语言里，填进去的文字两边加隔离符（FSI、PDI），它自己的方向不影响整句的次序。 */
+function fill(key: string, text: string, params: Values, isolate: boolean): string {
+  return text.replaceAll(PLACEHOLDER, (_match, name: string) => {
+    const value = params[name];
+    if (value === undefined) {
+      throw new RangeError(`t：「${key}」缺参数 ${name}。`);
+    }
+    return isolate ? `\u2068${value}\u2069` : String(value);
+  });
+}
+
+/** scope 是这个词条目录从 src/ 起、不带 /i18n 的路径，译文按它查。 */
+export function translator<const E extends object>(
+  scope: string,
+  en: E & AllLiteral<E>,
+): Translator<E> {
+  return (key: string, params: Values = {}): string => {
+    if (current !== 'en' && current !== 'test') {
+      const table = Object.hasOwn(messages, scope) ? messages[scope] : undefined;
+      const translated = template(lookup(table, key), current, params);
+      if (translated !== undefined && fits(translated, params)) {
+        return fill(key, translated, params, LANGUAGES[current].direction === 'rtl');
       }
-      return String(value);
-    });
+    }
+    const english = template(lookup(en, key), 'en', params);
+    if (english === undefined) {
+      throw new RangeError(`t：没有「${key}」这条文字。`);
+    }
+    const filled = fill(key, english, params, false);
     // 记号用方括号：画布的位图字体里有它，飘字不会抛错。
     return current === 'test' ? `[[${filled}]]` : filled;
   };

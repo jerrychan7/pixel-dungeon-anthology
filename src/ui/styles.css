@@ -29,10 +29,13 @@ body {
   background: #000;
 }
 
-.save-warning {
+.bottom-notices {
   position: fixed;
   inset-inline: 0;
   bottom: 0;
+}
+
+.save-warning {
   margin: 0;
   padding: 0.5rem 1rem;
   background: Canvas;

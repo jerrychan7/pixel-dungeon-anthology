@@ -1,6 +1,6 @@
-// 每个英文词条出自原版哪里、每条中文出自哪个仓库的哪里，测试按它逐条核对。新写的。
+// 每个英文词条出自原版哪里，测试按它逐条核对。新写的。
 
-import type { JavaSources, TranslationSources } from '@shared/i18n';
+import type { JavaSources } from '@shared/i18n';
 import type { en } from './en';
 
 export const sources = {
@@ -61,65 +61,3 @@ export const sources = {
   'PotionOfToxicGas.name': ['items/potions/PotionOfToxicGas', 'name'],
   'PotionOfToxicGas.desc': ['items/potions/PotionOfToxicGas', 'desc()'],
 } satisfies JavaSources<typeof en>;
-
-// 每条中文取自哪个仓库的哪一条；第三项是取用时去掉的后缀。own 是没照抄的原因。
-export const zhSources = {
-  'Potion.harmfulTitle': ['shattered', 'items.potions.potion.harmful'],
-  'Potion.beneficialTitle': ['shattered', 'items.potions.potion.beneficial'],
-  'Potion.yes': ['shattered', 'items.potions.potion.yes'],
-  'Potion.no': ['shattered', 'items.potions.potion.no'],
-  'Potion.sureDrink': ['shattered', 'items.potions.potion.sure_drink'],
-  'Potion.sureThrow': ['shattered', 'items.potions.potion.sure_throw'],
-  'Potion.shatter': ['espd', 'items.potions.potion.shatter'],
-  'Potion.unknownName': ['espd', 'items.potions.potion.unknown_name'],
-  'Potion.unknownInfo': ['espd', 'items.potions.potion.unknown_desc'],
-  'Potion.colors.turquoise': ['shattered', 'items.potions.potion.turquoise', '药剂'],
-  'Potion.colors.crimson': ['shattered', 'items.potions.potion.crimson', '药剂'],
-  'Potion.colors.azure': ['shattered', 'items.potions.potion.azure', '药剂'],
-  'Potion.colors.jade': ['shattered', 'items.potions.potion.jade', '药剂'],
-  'Potion.colors.golden': ['shattered', 'items.potions.potion.golden', '药剂'],
-  'Potion.colors.magenta': ['shattered', 'items.potions.potion.magenta', '药剂'],
-  'Potion.colors.charcoal': ['shattered', 'items.potions.potion.charcoal', '药剂'],
-  'Potion.colors.ivory': ['shattered', 'items.potions.potion.ivory', '药剂'],
-  'Potion.colors.amber': ['shattered', 'items.potions.potion.amber', '药剂'],
-  'Potion.colors.bistre': ['shattered', 'items.potions.potion.bistre', '药剂'],
-  'Potion.colors.indigo': ['shattered', 'items.potions.potion.indigo', '药剂'],
-  'Potion.colors.silver': ['shattered', 'items.potions.potion.silver', '药剂'],
-  'PotionOfExperience.name': ['shattered', 'items.potions.potionofexperience.name'],
-  'PotionOfExperience.desc': ['shattered', 'items.potions.potionofexperience.desc'],
-  'PotionOfHealing.name': ['shattered', 'items.potions.potionofhealing.name'],
-  'PotionOfHealing.desc': ['espd', 'items.potions.potionofhealing.desc'],
-  'PotionOfInvisibility.name': ['shattered', 'items.potions.potionofinvisibility.name'],
-  'PotionOfInvisibility.desc': ['espd', 'items.potions.potionofinvisibility.desc'],
-  'PotionOfLiquidFlame.name': ['shattered', 'items.potions.potionofliquidflame.name'],
-  'PotionOfLiquidFlame.desc': ['shattered', 'items.potions.potionofliquidflame.desc'],
-  'PotionOfMindVision.name': ['shattered', 'items.potions.potionofmindvision.name'],
-  'PotionOfMindVision.desc': ['shattered', 'items.potions.potionofmindvision.desc'],
-  'PotionOfParalyticGas.name': ['shattered', 'items.potions.potionofparalyticgas.name'],
-  'PotionOfParalyticGas.desc': {
-    own: '取自 shattered 的 items.potions.potionofparalyticgas.desc，把「都可能立即麻痹」改成「都会立即麻痹」：原文是一定麻痹',
-  },
-  'PotionOfStrength.name': ['shattered', 'items.potions.potionofstrength.name'],
-  'PotionOfStrength.desc': ['shattered', 'items.potions.potionofstrength.desc'],
-  'PotionOfToxicGas.name': ['shattered', 'items.potions.potionoftoxicgas.name'],
-  'PotionOfToxicGas.desc': ['shattered', 'items.potions.potionoftoxicgas.desc'],
-  'PotionOfPurity.name': ['espd', 'items.potions.potionofpurity.name'],
-  'PotionOfPurity.desc': ['espd', 'items.potions.potionofpurity.desc'],
-  'PotionOfFrost.name': ['shattered', 'items.potions.potionoffrost.name'],
-  'PotionOfFrost.desc': ['remixed', 'PotionOfFrost_Info'],
-  'PotionOfLevitation.name': ['shattered', 'items.potions.potionoflevitation.name'],
-  'PotionOfLevitation.desc': ['remixed', 'PotionOfLevitation_Info'],
-  'PotionOfLevitation.apply': ['shattered', 'items.potions.potionoflevitation.float'],
-  'PotionOfMight.name': ['espd', 'items.potions.potionofmight.name'],
-  'PotionOfMight.desc': ['espd', 'items.potions.potionofmight.desc'],
-  'PotionOfMight.apply': ['espd', 'items.potions.potionofmight.msg_2'],
-  'PotionOfMight.status': { own: '飘字画在画布上，位图字体没有汉字，保留英文' },
-  'PotionOfHealing.apply': ['espd', 'items.potions.potionofhealing.heal'],
-  'PotionOfInvisibility.apply': ['shattered', 'items.potions.potionofinvisibility.invisible'],
-  'PotionOfMindVision.others': ['shattered', 'items.potions.potionofmindvision.see_mobs'],
-  'PotionOfMindVision.alone': ['shattered', 'items.potions.potionofmindvision.see_none'],
-  'PotionOfPurity.freshness': ['shattered', 'items.potions.potionofpurity.freshness'],
-  'PotionOfPurity.noSmell': ['espd', 'items.potions.potionofpurity.no_smell'],
-  'PotionOfStrength.apply': ['espd', 'items.potions.potionofstrength.msg_2'],
-  'PotionOfStrength.status': { own: '飘字画在画布上，位图字体没有汉字，保留英文' },
-} satisfies TranslationSources<typeof en>;

@@ -22,8 +22,12 @@ export const EMPTY_LOG: LogState = { entries: [], open: false };
 
 /** 结尾不是标点或空格就补一个句点。 */
 export function sentence(text: string): string {
-  // 中文界面里还没迁的英文句子仍用英文句号。
-  const stop = language() === 'zh' && /\p{Script=Han}/u.test(text) ? '。' : '.';
+  // 中文、日文界面里还没迁的英文句子仍用英文句号。
+  const stop =
+    /^(zh|ja)/.test(language()) &&
+    /\p{Script=Han}|\p{Script=Hiragana}|\p{Script=Katakana}/u.test(text)
+      ? '。'
+      : '.';
   return Utils.capitalize(text) + (/[.,;?! 。，！？；…]$/.test(text) ? '' : stop);
 }
 

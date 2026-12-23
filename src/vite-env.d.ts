@@ -1,2 +1,16 @@
 // 让类型检查认识 vite 能处理、但 tsc 自己不认识的文件，例如样式表、图片、字体。
 /// <reference types="vite/client" />
+
+// 有译文的语言清单，由 scripts/languages.ts 生成。
+declare module 'virtual:languages' {
+  const list: readonly {
+    readonly code: import('@shared/languages').LanguageCode;
+    /** 从 BASE_URL 起的文件路径。 */
+    readonly file: string;
+    readonly translated: number;
+    readonly total: number;
+  }[];
+  export default list;
+  /** 运行时能重新取到的清单文件，从 BASE_URL 起的路径，内容和默认导出一样。 */
+  export const manifest: string;
+}

@@ -4,7 +4,6 @@
 
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { runnerImport } from 'vite';
 import {
   actionNames,
   compareRemaining,
@@ -15,7 +14,17 @@ import {
   unusedKeys,
   type Remaining,
 } from './lib/i18n/check.ts';
-import { i18nDirs, layoutProblems, leaves } from './lib/i18n/tables.ts';
+import { defaultExport, english } from './lib/i18n/bundle.ts';
+import {
+  extraKeys,
+  i18nDirs,
+  keys,
+  layoutProblems,
+  missingForms,
+  missingKeys,
+  translatedCodes,
+} from './lib/i18n/tables.ts';
+import { LANGUAGES, type LanguageCode } from '../src/shared/languages.ts';
 
 const root = process.cwd();
 const all = process.argv.includes('--all');
@@ -92,23 +101,56 @@ for (const dir of i18nDirs(root)) {
       ? [sources[index] ?? '']
       : [],
   );
-  const { module } = await runnerImport<{ en: unknown }>(join(root, dir, 'en.ts'));
-  const keys = leaves(module.en).map(([key]) => key);
-  for (const key of unusedKeys(keys, users)) {
+  for (const key of unusedKeys(keys(await english(root, dir)), users)) {
     console.log(`${dir} 里没人用的键：${key}`);
     failed += 1;
   }
 }
 
-// 没有照抄来源的中文逐条列出来，让看的人知道哪些是本项目改过或自己写的。
+// 各语言还差多少：按语言、按目录。标为完整的语言缺了算问题，多出来的键都算问题。
+const missing = new Map<LanguageCode, string[]>();
+const totals = new Map<LanguageCode, number>();
+const started = new Set(i18nDirs(root).flatMap((dir) => translatedCodes(root, dir)));
 for (const dir of i18nDirs(root)) {
-  const { module } = await runnerImport<{ zhSources?: unknown }>(join(root, dir, 'sources.ts'));
-  const sourcesOfDir = module.zhSources;
-  for (const [key, source] of Object.entries(
-    typeof sourcesOfDir === 'object' && sourcesOfDir !== null ? sourcesOfDir : {},
-  )) {
-    if (typeof source === 'object' && source !== null && 'own' in source) {
-      console.log(`没照抄：${dir} ${key}：${String(Reflect.get(source, 'own'))}`);
+  const en = await english(root, dir);
+  for (const code of started) {
+    const file = join(root, dir, `${code}.ts`);
+    const translation = existsSync(file) ? await defaultExport(file) : {};
+    const lacking = missingKeys(en, translation);
+    if (lacking.length > 0) {
+      missing.set(code, [...(missing.get(code) ?? []), `${dir} ${lacking.length}`]);
+      totals.set(code, (totals.get(code) ?? 0) + lacking.length);
+    }
+    const wrong = [
+      ...extraKeys(en, translation).map((key) => `多出的键 ${key}`),
+      ...(LANGUAGES[code].complete
+        ? [
+            ...lacking.map((key) => `缺键 ${key}`),
+            ...missingForms(translation, code).map((key) => `缺复数形式 ${key}`),
+          ]
+        : []),
+    ];
+    for (const problem of wrong) {
+      console.log(`${dir}/${code}.ts：${problem}`);
+      failed += 1;
+    }
+  }
+}
+for (const [code, dirs] of missing) {
+  console.log(`${code} 还差 ${totals.get(code)} 条：${dirs.join('，')}`);
+}
+
+// 没有照抄来源的译文逐条列出来，让看的人知道哪些是本项目改过或自己写的。
+for (const dir of i18nDirs(root)) {
+  for (const code of translatedCodes(root, dir)) {
+    const file = join(root, dir, `${code}.sources.ts`);
+    const sources = existsSync(file) ? await defaultExport(file) : {};
+    for (const [key, source] of Object.entries(
+      typeof sources === 'object' && sources !== null ? sources : {},
+    )) {
+      if (typeof source === 'object' && source !== null && 'own' in source) {
+        console.log(`没照抄：${dir} ${code} ${key}：${String(Reflect.get(source, 'own'))}`);
+      }
     }
   }
 }

@@ -4,6 +4,7 @@
 // 原版的 vertices 和 quads 存每个字的顶点，这里换成 glyphs，画的时候每个字调用一次 drawQuad。
 
 import { at, present } from '@shared/at';
+import { stripIsolates } from '@shared/i18n';
 import { RectF } from '@shared/RectF';
 import type { QuadDraw, Renderer } from '../Renderer';
 import { Camera } from './Camera';
@@ -133,7 +134,8 @@ export class BitmapText extends Visual {
     this.height = 0;
 
     this.currentText ??= '';
-    const text = this.currentText;
+    // 从右往左的语言给参数加的隔离符不画。
+    const text = stripIsolates(this.currentText);
 
     for (let i = 0; i < text.length; i += 1) {
       const font = this.fontOrThrow();

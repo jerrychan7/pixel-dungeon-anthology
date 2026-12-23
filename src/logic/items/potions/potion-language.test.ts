@@ -8,6 +8,7 @@ import { Potion } from '@logic/items/potions/Potion';
 import { PotionOfHealing } from '@logic/items/potions/PotionOfHealing';
 import { PotionOfStrength } from '@logic/items/potions/PotionOfStrength';
 import { openItemScene, use } from '@logic/testing/item-scene';
+import { useTestLanguage } from '@logic/testing/use-language';
 import { Bundle } from '@platform/Bundle';
 import { present } from '@shared/at';
 
@@ -44,7 +45,7 @@ test('英文存档换成中文读回来，认出状态和外观不变，换回�
   const saved = new Bundle();
   Potion.save(saved);
 
-  setLanguage('zh');
+  useTestLanguage('zh-Hans');
   Potion.restore(saved);
   const chinese = snapshot();
   expect(chinese.map(({ known, image }) => [known, image])).toEqual(
@@ -66,7 +67,7 @@ test('英文存档换成中文读回来，认出状态和外观不变，换回�
 });
 
 test('没认出的药水按外观取中文名和中文说明', () => {
-  setLanguage('zh');
+  useTestLanguage('zh-Hans');
   const potion = new PotionOfStrength();
   const look = potionLooks.find(({ image }) => image === potion.image())?.label;
   expect(look).toBeDefined();
@@ -76,7 +77,7 @@ test('没认出的药水按外观取中文名和中文说明', () => {
 });
 
 test('喝下去的日志和扔出去前的确认是中文', () => {
-  setLanguage('zh');
+  useTestLanguage('zh-Hans');
   use(scene.hero, new PotionOfHealing(), 'DRINK');
   expect(scene.logs.map((log) => log.text)).toContain('你的伤口完全愈合了。');
 
