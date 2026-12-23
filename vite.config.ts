@@ -11,6 +11,7 @@ import { uiFonts } from './scripts/lib/generated-assets/original.ts';
 import { publishLicenses } from './scripts/licenses.plugin.ts';
 import { PIXEL_LANGUAGES, pixelFontGenerators } from './scripts/lib/pixel-font/generator.ts';
 import { testProjects } from './scripts/lib/test-projects.ts';
+import { unwatchedPaths } from './scripts/unwatched-paths.ts';
 
 const projects = await testProjects();
 
@@ -47,8 +48,8 @@ export default defineConfig({
   server: {
     host: '127.0.0.1',
     port: 5173,
-    // 覆盖率报告是 pnpm run coverage 生成的网页，重新生成时不该让开发中的页面跟着刷新。
-    watch: { ignored: ['**/coverage/**'] },
+    // 别的检出、上游源码和覆盖率报告改了，不该让开发中的页面跟着刷新。
+    watch: { ignored: unwatchedPaths(fileURLToPath(new URL('.', import.meta.url))) },
     // 局域网里的设备也能打开开发服务器，不进版本库的文件不给它读。
     fs: { deny: deniedPaths(fileURLToPath(new URL('.', import.meta.url))) },
   },
