@@ -47,7 +47,7 @@ export const LANGUAGES = {
   'zh-Hans': {
     name: '简体中文',
     complete: true,
-    autoSelect: false,
+    autoSelect: true,
     direction: 'ltr',
     plurals: OTHER,
     upstream: { shattered: 'zh', espd: 'zh', remixed: 'zh-rCN' },

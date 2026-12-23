@@ -26,10 +26,18 @@ test('地址里的参数记进设置，下次不带参数也生效；原来的 z
   expect(choose('', settings).language).toBe('zh-Hans');
 });
 
-test('没选过时按浏览器语言挑；文字还没迁完，现在简体也不自动选', () => {
-  const auto = (...preferred: string[]) => choose('', createSettings(null), preferred).language;
-  expect(auto('zh-CN')).toBe('en');
-  expect(auto('ja-JP', 'zh')).toBe('en');
+test('没选过时按浏览器语言挑：中文浏览器默认简体，还没译全的语言不自动选', () => {
+  const settings = createSettings(null);
+  const auto = (...preferred: string[]) => choose('', settings, preferred).language;
+  expect(auto('zh-CN')).toBe('zh-Hans');
+  expect(auto('zh')).toBe('zh-Hans');
+  expect(auto('ja-JP', 'zh')).toBe('zh-Hans');
+  expect(auto('ja-JP')).toBe('en');
+  expect(auto('en-US', 'zh-CN')).toBe('en');
+  // 列的是繁体时，后面只写 zh 的那一项不算简体。
+  expect(auto('zh-TW', 'zh', 'en')).toBe('en');
+  // 自动选的结果不记进设置。
+  expect(settings.language()).toBeNull();
   expect(choose('?lang=zh_CN').language).toBe('zh-Hans');
 });
 
