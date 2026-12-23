@@ -60,6 +60,13 @@
   overflow: hidden auto;
 }
 
+/* 竖直方向：文字对齐把最后一行往下挪最多半个像素，内容不长的窗口会因此多出 1 像素的滚动条。
+   留 1 像素余地，再用外边距抵掉。带标签页的外框不滚动，不用。下面的 .pd-scroll 同样。 */
+.pd-window-frame:not(.frame--tab-set) {
+  padding-bottom: 1px;
+  margin-bottom: -1px;
+}
+
 /* 窗口的影子，照原版 ShadowBox：铺在整个外框底下，四边各多 16，外框图透明的地方也被压暗。
    透明度沿横向、纵向各按一条折线变化，两者相乘，再乘 0.5：从影子边往里 8 处是 0，外框边上是
    一半，再往里外框长度的四分之一处到最大。
@@ -353,6 +360,9 @@
   overflow: hidden auto;
   overscroll-behavior: contain;
   max-height: calc(var(--px) * 100);
+  /* 见 .pd-window-frame 那条余地。 */
+  padding-bottom: 1px;
+  margin-bottom: -1px;
 }
 
 .pd-tab-panel {
