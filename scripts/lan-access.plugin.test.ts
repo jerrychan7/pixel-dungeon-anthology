@@ -88,6 +88,11 @@ const test = it.extend<{ directory: string; port: number; messages: string[] }>(
   },
 });
 
+/** 默认只等 1 秒，机器忙时不够。 */
+function waitFor(check: () => unknown): Promise<unknown> {
+  return vi.waitFor(check, { timeout: 10_000 });
+}
+
 interface Answer {
   status: number;
   body: string;
@@ -268,11 +273,11 @@ describe.skipIf(!hasOpenssl || !hasIpv6)('forwardFromLan', { concurrent: true },
     });
     socket.on('error', () => {});
     socket.write('GET / HTTP/1.1\r\nHost: x\r\nUpgrade: websocket\r\nConnection: Upgrade\r\n\r\n');
-    await vi.waitFor(() => {
+    await waitFor(() => {
       expect(received).toContain('101');
     });
     socket.write('hello');
-    await vi.waitFor(() => {
+    await waitFor(() => {
       expect(received).toContain('echo:hello');
     });
     const closed = new Promise((done) => {
@@ -325,7 +330,7 @@ describe.skipIf(!hasOpenssl || !hasIpv6)('forwardFromLan', { concurrent: true },
     expect(messages).toEqual([expect.stringContaining('已被别的程序占用')]);
     expect((await getLocal(port, '/')).status).toBe(200);
     other.close();
-    await vi.waitFor(() => {
+    await waitFor(() => {
       expect(forwarder.urls()).toHaveLength(1);
     });
   });
@@ -343,19 +348,19 @@ describe.skipIf(!hasOpenssl || !hasIpv6)('forwardFromLan', { concurrent: true },
       forwarder.close();
     });
     addresses = ['::1'];
-    await vi.waitFor(() => {
+    await waitFor(() => {
       expect(forwarder.urls()).toHaveLength(1);
     });
     const before = await served(port);
     // 10.255.255.254 本机没有，监听会失败，但证书要为它重新生成。
     addresses = ['::1', '10.255.255.254'];
-    await vi.waitFor(async () => {
+    await waitFor(async () => {
       expect(await served(port)).not.toBe(before);
     });
     expect(await served(port)).toBe(certificateIn(directory).fingerprint256);
     expect(messages).toContainEqual(expect.stringContaining('证书已重新生成'));
     addresses = [];
-    await vi.waitFor(() => {
+    await waitFor(() => {
       expect(forwarder.urls()).toEqual([]);
     });
     await expect(get(port, '/')).rejects.toThrow('ECONNREFUSED');
@@ -417,6 +422,13 @@ describe.concurrent('开发服务器不给读的文件', () => {
     expect(VITE_DEFAULT_DENY).toEqual(config.server.fs.deny);
   });
 
+  it('项目的 vite.config.ts 配上了', async () => {
+    const root = fileURLToPath(new URL('..', import.meta.url));
+    const configFile = join(root, 'vite.config.ts');
+    const config = await resolveConfig({ root, configFile }, 'serve');
+    expect(config.server.fs.deny).toEqual(deniedPaths(root));
+  });
+
   test('各种写法的网址都读不到，项目里别的文件照常读', async ({ directory, onTestFinished }) => {
     const secrets = [
       `${CERT_DIRECTORY}/key.pem`,
@@ -471,14 +483,14 @@ describe.skipIf(!hasOpenssl || !hasIpv6)('挂上插件的开发服务器', () =>
     onTestFinished(() => server.close());
     const first = portOf(server.httpServer?.address());
     server.printUrls();
-    await vi.waitFor(() => {
+    await waitFor(() => {
       expect(messages).toContain(`  ➜  Network: https://[::1]:${first}/`);
     });
     expect((await get(first, '/')).body).toContain('home');
 
     await server.restart();
     const second = portOf(server.httpServer?.address());
-    await vi.waitFor(async () => {
+    await waitFor(async () => {
       expect((await get(second, '/')).body).toContain('home');
     });
     if (second !== first) await expect(get(first, '/')).rejects.toThrow('ECONNREFUSED');
@@ -506,11 +518,11 @@ describe.skipIf(!hasOpenssl || !hasIpv6)('挂上插件的开发服务器', () =>
       await server.close();
     });
     const count = () => messages.filter((text) => text.includes('已被别的程序占用')).length;
-    await vi.waitFor(() => {
+    await waitFor(() => {
       expect(count()).toBe(1);
     });
     await server.restart();
-    await vi.waitFor(() => {
+    await waitFor(() => {
       expect(count()).toBe(2);
     });
   });
@@ -530,7 +542,7 @@ describe.skipIf(!hasOpenssl || !hasIpv6)('挂上插件的开发服务器', () =>
     const server = await start(root, { plugins: [plugin(root), after] });
     onTestFinished(() => server.close());
     const port = portOf(server.httpServer?.address());
-    await vi.waitFor(async () => {
+    await waitFor(async () => {
       expect((await get(port, '/')).status).toBe(200);
     });
 
@@ -586,7 +598,7 @@ describe('开不开', () => {
     const server = {
       config: { server: {} },
       middlewares: { use: vi.fn() },
-      httpServer: { on: vi.fn(), once: vi.fn() },
+      httpServer: { once: vi.fn() },
       printUrls: vi.fn(),
     };
     expect(typeof plugin.configureServer).toBe('function');

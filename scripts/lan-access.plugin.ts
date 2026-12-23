@@ -230,8 +230,8 @@ export interface LanEvents {
   report(message: string): void;
   /** 地址后来变化、多出新网址时调用。 */
   announce?(url: string): void;
-  /** 为局域网来的连接向本机服务开了一条连接，localPort 是这条连接在本机这一头的端口。 */
-  connected?(localPort: number): void;
+  /** 为局域网来的连接向本机服务开了一条连接时调用，这时 upstream.localPort 已经有值。 */
+  connected?(upstream: Socket): void;
 }
 
 /**
@@ -271,7 +271,7 @@ export function forwardFromLan(
     const server = createServer({ key, cert }, (client) => {
       const upstream = connect(target.port, target.host);
       // 这个回调比下面 pipe 写入的数据先处理，本机服务读到请求时端口已经记下。
-      upstream.once('connect', () => events.connected?.(upstream.localPort ?? 0));
+      upstream.once('connect', () => events.connected?.(upstream));
       client.on('error', () => upstream.destroy());
       upstream.on('error', () => client.destroy());
       client.on('close', () => upstream.destroy());
@@ -361,18 +361,20 @@ export function forwardFromLan(
 interface ViteServer {
   readonly httpServer: {
     address(): AddressInfo | string | null;
-    on(event: 'connection', listener: (socket: Socket) => void): unknown;
     once(event: 'listening' | 'close', listener: () => void): unknown;
   } | null;
   printUrls(): void;
 }
 
-/** fromLan 里放局域网转来的连接在本机这一头的端口。 */
+/** 端口连接关掉以后记录再留这么久：局域网那一头可能发完请求立刻断开，本机服务稍后才处理到。 */
+const FORGET_AFTER = 5000;
+
+/** fromLan 按本机这一头的端口记着局域网转来的连接。 */
 function attach(
   server: ViteServer,
   logger: Logger,
   options: LanOptions,
-  fromLan: Set<number>,
+  fromLan: Map<number, Socket>,
 ): void {
   const { httpServer } = server;
   if (httpServer === null) return;
@@ -389,11 +391,6 @@ function attach(
     for (const message of pending.splice(0)) report(message);
   };
   let forwarder: LanForwarder | null = null;
-  // 端口要等本机服务这一头的连接关掉才删：局域网那一头可能发完请求立刻断开。
-  httpServer.on('connection', (socket) => {
-    const { remotePort } = socket;
-    socket.once('close', () => fromLan.delete(remotePort ?? 0));
-  });
   httpServer.once('listening', () => {
     const address = httpServer.address();
     // 只在 Vite 监听本机回环地址时开。用了 --host 时 Vite 自己已经对外了。
@@ -404,7 +401,16 @@ function attach(
       announce: (url) => {
         logger.info(line(url));
       },
-      connected: (port) => fromLan.add(port),
+      connected: (upstream) => {
+        const port = upstream.localPort ?? 0;
+        fromLan.set(port, upstream);
+        upstream.once('close', () => {
+          setTimeout(() => {
+            // 端口可能已经被新的连接用上，记录换成了它，这时不能删。
+            if (fromLan.get(port) === upstream) fromLan.delete(port);
+          }, FORGET_AFTER).unref();
+        });
+      },
     });
     // 改配置或按 r 重启后网址没变时，Vite 不再打印地址列表，存着的话过一会自己说出来。
     void forwarder.ready.then(() => setTimeout(flush, 100));
@@ -437,7 +443,7 @@ export function lanAccess(root: string, overrides: Partial<LanOptions> = {}): Pl
     configureServer(server) {
       // Vite 配了 https 时，转过去的明文它不认。
       if (!enabled() || server.config.server.https !== undefined) return;
-      const fromLan = new Set<number>();
+      const fromLan = new Map<number, Socket>();
       // /__open-in-editor 能让这台电脑的编辑器打开任意文件，局域网来的请求一律不给。
       // 按连接的端口认，不按 Host 请求头认（可以伪造）。这里挂的中间件排在 Vite 自带的那个前面。
       server.middlewares.use((request, response, next) => {
@@ -454,7 +460,7 @@ export function lanAccess(root: string, overrides: Partial<LanOptions> = {}): Pl
     },
     configurePreviewServer(server) {
       if (enabled() && server.config.preview.https === undefined) {
-        attach(server, server.config.logger, options, new Set());
+        attach(server, server.config.logger, options, new Map());
       }
     },
   };
