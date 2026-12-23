@@ -1,4 +1,4 @@
-// 关于页。署名照原版，另加一段说明本项目是重写，和本版源码、开源许可两个链接。
+// 关于页。署名照原版，另加说明本项目是重写、译文取自哪里的两段，和本版源码、开源许可两个链接。
 // 对应 [AboutScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/AboutScene.java#AboutScene,TXT,LNK,create,onBackPressed)。
 
 import { t } from '@ui/pages/i18n';
@@ -40,6 +40,7 @@ export function AboutScene(props: { onBack: () => void }) {
           {LINK}
         </a>
         <p>{t('AboutScene.edition')}</p>
+        <p>{t('AboutScene.translations')}</p>
         <a class="pd-about-source" href={SOURCE_URL} target="_blank" rel="noopener">
           {uiText('About.sourceCode')}
         </a>

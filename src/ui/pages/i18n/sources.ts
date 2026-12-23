@@ -7,6 +7,7 @@ export const sources = {
   'AboutScene.title': { own: '原版没有这句话：本项目加的无障碍名称' },
   'AboutScene.text': ['scenes/AboutScene', 'TXT'],
   'AboutScene.edition': { own: '本项目自己写的文字' },
+  'AboutScene.translations': { own: '本项目自己写的文字' },
   'AmuletScene.amulet': { own: '原版没有这句话：本项目加的无障碍名称' },
   'AmuletScene.text': ['scenes/AmuletScene', 'TXT'],
   'AmuletScene.exit': ['scenes/AmuletScene', 'TXT_EXIT'],

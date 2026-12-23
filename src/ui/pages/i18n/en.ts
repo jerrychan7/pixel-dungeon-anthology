@@ -14,6 +14,8 @@ export const en = {
     text: "Code & graphics: Watabou\nMusic: Cube_Code\n\nThis game is inspired by Brian Walker's Brogue. Try it on Windows, Mac OS or Linux - it's awesome! ;)\n\nPlease visit official website for additional info:",
     edition:
       'This edition is a from-scratch TypeScript rewrite of Pixel Dungeon, released under GPLv3.',
+    translations:
+      'Translations are taken from Shattered Pixel Dungeon, Easier Sprouted PD and Remixed Dungeon, with changes and additions.',
   },
   AmuletScene: {
     amulet: 'Amulet of Yendor',
