@@ -3,7 +3,9 @@
 // 所以启动时用小画布把每一种单独切出来，存进 CSS 变量 --chrome-<名字>。
 
 import { Assets } from '@content/Assets';
+import { textDirection } from '@shared/i18n';
 import { assetUrl } from './assets';
+import { installMirroredStatus } from './status-rtl';
 
 export interface NinePatch {
   readonly x: number;
@@ -58,7 +60,7 @@ export function chromeCss(): string {
     .join('\n');
 }
 
-/** 切图并装上样式，启动时调用一次。图片读不出来时拒绝。 */
+/** 切图并装上样式，启动时定下语言以后调用一次。图片读不出来时拒绝。 */
 export async function installChrome(document: Document): Promise<void> {
   const image = new Image();
   image.src = assetUrl(Assets.CHROME);
@@ -79,4 +81,9 @@ export async function installChrome(document: Document): Promise<void> {
   const style = document.createElement('style');
   style.textContent = chromeCss();
   document.head.append(style);
+
+  // 从右往左时状态栏另用一张翻过的底图。
+  if (textDirection() === 'rtl') {
+    await installMirroredStatus(document);
+  }
 }

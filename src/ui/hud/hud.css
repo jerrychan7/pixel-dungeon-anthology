@@ -34,6 +34,11 @@
   border-image: var(--status-sheet) 0 48 0 80 fill / 1 stretch;
   image-rendering: pixelated;
 }
+/* 从右往左时用 widgets/status-rtl.ts 生成的底图，左右两个切分宽度对调。 */
+[dir='rtl'] .pd-status-frame {
+  border-width: 0 calc(var(--px) * 80) 0 calc(var(--px) * 48);
+  border-image: var(--status-sheet-rtl) 0 80 0 48 fill / 1 stretch;
+}
 .pd-status > *:not(.pd-status-frame) {
   position: absolute;
 }
