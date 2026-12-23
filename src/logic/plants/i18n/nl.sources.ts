@@ -4,7 +4,7 @@ import type { TranslationSources } from '@shared/i18n';
 import type { en } from './en';
 
 export default {
-  'Plant.info': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'Plant.info': { own: '原译文不能直接用（原译祈使句写错）；自译，未经母语者审校' },
   'Plant.seedOf': ['shattered', 'plants.plant$seed.seed_of'],
   'Dreamweed.name': ['remixed', 'Dreamweed_Name'],
   'Dreamweed.desc': { own: '原译文不能直接用；自译，未经母语者审校' },

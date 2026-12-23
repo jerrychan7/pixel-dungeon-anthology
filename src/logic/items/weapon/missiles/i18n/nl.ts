@@ -10,12 +10,12 @@ export default {
     info: 'Dit platte gebogen houten projectiel keert terug naar de handen van zijn werper nadat het naar de vijand is gegooid.',
   },
   CurareDart: {
-    name: 'curarepijl',
+    name: 'curarepijltje',
     info: 'Deze gemene pijltjes doen weinig schade, maar ze kunnen het doelwit verlammen, zodat het een tijdje hulpeloos en roerloos is.',
   },
   Dart: {
     name: 'pijltje',
-    info: 'Deze eenvoudige metalen punten zijn zo gewogen dat ze recht vliegen en met een polsbeweging hun prooi prikken.',
+    info: 'Deze eenvoudige metalen punten zijn zo uitgebalanceerd dat ze recht vliegen en met een polsbeweging hun prooi prikken.',
   },
   IncendiaryDart: {
     name: 'brandend pijltje',
@@ -23,10 +23,10 @@ export default {
   },
   Javelin: {
     name: 'werpspies',
-    info: 'Deze metalen staaf is zo gewogen dat de punt vooraan blijft terwijl ze door de lucht zeilt.',
+    info: 'Deze metalen staaf is zo uitgebalanceerd dat de punt vooraan blijft terwijl ze door de lucht zeilt.',
   },
   MissileWeapon: {
-    title: 'Werpwapen !missile vertaald als raket',
+    title: 'Werpwapen',
     yes: 'Ja, ik weet wat ik doe',
     no: 'Nee, ik heb me bedacht',
     sure: 'Wil je dit echt als slagwapen uitrusten?',

@@ -89,9 +89,15 @@ export default {
     edits: [['toverdrank', 'Toverdrank']],
     reason: '按术语对照表、标点和语法，订正原译文',
   },
-  'PotionOfParalyticGas.desc': ['shattered', 'items.potions.potionofparalyticgas.desc'],
+  'PotionOfParalyticGas.desc': {
+    own: '原译文不能直接用（原译说毒雾散去后就能动，英文是散去后仍有一阵不能动）；自译，未经母语者审校',
+  },
   'PotionOfPurity.name': { own: '原译文不能直接用；自译，未经母语者审校' },
-  'PotionOfPurity.desc': ['remixed', 'PotionOfPurity_Info'],
+  'PotionOfPurity.desc': {
+    from: ['remixed', 'PotionOfPurity_Info'],
+    edits: [['reagent', 'reagens']],
+    reason: '按术语对照表、标点和语法，订正原译文',
+  },
   'PotionOfPurity.freshness': ['shattered', 'items.potions.potionofpurity.freshness'],
   'PotionOfPurity.noSmell': ['remixed', 'PotionOfPurity_NoSmell'],
   'PotionOfStrength.name': {

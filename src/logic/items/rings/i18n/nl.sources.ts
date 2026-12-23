@@ -47,7 +47,9 @@ export default {
     reason: '按术语对照表、标点和语法，订正原译文',
   },
   'RingOfEvasion.info': ['remixed', 'RingOfEvasion_Info'],
-  'RingOfHaggler.name': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'RingOfHaggler.name': {
+    own: '原译文不能直接用（原译把 haggler 译成了商人）；自译，未经母语者审校',
+  },
   'RingOfHaggler.info': { own: '原译文不能直接用；自译，未经母语者审校' },
   'RingOfHaste.name': {
     from: ['shattered', 'items.rings.ringofhaste.name'],
@@ -69,7 +71,7 @@ export default {
     reason: '按术语对照表、标点和语法，订正原译文',
   },
   'RingOfPower.info': { own: '原译文不能直接用；自译，未经母语者审校' },
-  'RingOfSatiety.name': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'RingOfSatiety.name': { own: '原译文不能直接用（原译名称和说明对不上）；自译，未经母语者审校' },
   'RingOfSatiety.info': { own: '原译文不能直接用；自译，未经母语者审校' },
   'RingOfShadows.name': {
     from: ['remixed', 'RingOfShadows_Name'],

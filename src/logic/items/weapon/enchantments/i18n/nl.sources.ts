@@ -11,8 +11,8 @@ export default {
   'Leech.name': { own: '原译文不能直接用；自译，未经母语者审校' },
   'Luck.name': { own: '原译文不能直接用；自译，未经母语者审校' },
   'Paralysis.name': { own: '自译，未经母语者审校' },
-  'Poison.name': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'Poison.name': { own: '原译文不能直接用（原译少了空格）；自译，未经母语者审校' },
   'Shock.name': { own: '原译文不能直接用；自译，未经母语者审校' },
-  'Slow.name': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'Slow.name': { own: '原译文不能直接用（原译把 chilling 译成了正在变凉）；自译，未经母语者审校' },
   'Tempering.name': { own: '自译，未经母语者审校' },
 } satisfies TranslationSources<typeof en>;

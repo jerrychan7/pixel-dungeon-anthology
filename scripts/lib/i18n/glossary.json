@@ -86,7 +86,7 @@
         "es": ["acróbata"],
         "pt-BR": ["corredor"],
         "it": ["corridore"],
-        "nl": ["vrijsprinter"]
+        "nl": ["freerunner"]
       },
       "from": {
         "ja": "自译"
@@ -1264,7 +1264,7 @@
         "es": ["dardo paralizante"],
         "pt-BR": ["dardo envenenado"],
         "it": ["dardo al curaro"],
-        "nl": ["curarepijl"]
+        "nl": ["curarepijltje"]
       }
     },
     {
@@ -2186,7 +2186,7 @@
         "es": ["Anillo del Regateador"],
         "pt-BR": ["Anel da Barganha"],
         "it": ["anello del mercanteggio"],
-        "nl": ["Ring van de Afdinger"]
+        "nl": ["Ring van de afdinger"]
       },
       "from": {
         "zh-Hant": "自译",
@@ -2687,7 +2687,7 @@
         "es": ["bolsa de semillas"],
         "pt-BR": ["bolsa de sementes"],
         "it": ["sacchetto dei semi"],
-        "nl": ["zaadzakje"]
+        "nl": ["zadenbuidel"]
       }
     },
     {
@@ -2819,7 +2819,7 @@
         "ko": ["재전직의 서"],
         "ru": ["Том Переобучения"],
         "it": ["tomo della rimaestria"],
-        "nl": ["Boek van Hermeestering"]
+        "nl": ["Boek van Hernieuwd Meesterschap"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -3009,7 +3009,7 @@
         "es": ["varita de proyectiles mágicos"],
         "pt-BR": ["varinha de míssil mágico"],
         "it": ["bacchetta del missile magico"],
-        "nl": ["Toverstaf van het magisch projectiel"]
+        "nl": ["Toverstaf van het magische projectiel"]
       }
     },
     {
@@ -4198,7 +4198,7 @@
         "ru": ["комбо"],
         "de": ["Kombi"],
         "it": ["combo"],
-        "nl": ["Combo"]
+        "nl": ["combo"]
       },
       "sentences": false
     },
@@ -4252,7 +4252,7 @@
         "es": ["Furia"],
         "pt-BR": ["Furioso"],
         "it": ["furia"],
-        "nl": ["Woede"]
+        "nl": ["woede"]
       },
       "sentences": false
     },
@@ -4356,7 +4356,7 @@
         "es": ["visión mental"],
         "pt-BR": ["visão mental"],
         "it": ["visione mentale"],
-        "nl": ["geestvisie"]
+        "nl": ["geestzicht"]
       }
     },
     {
@@ -4930,7 +4930,7 @@
         "es": ["Altas flores florecientes"],
         "pt-BR": ["Flores altas desabrochando"],
         "it": ["alti fiori sbocciati"],
-        "nl": ["Hoogbloeiende bloemen"]
+        "nl": ["Hoge bloeiende bloemen"]
       }
     },
     {

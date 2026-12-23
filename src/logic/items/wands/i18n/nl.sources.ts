@@ -42,7 +42,9 @@ export default {
     reason: '按术语对照表、标点和语法，订正原译文',
   },
   'WandOfAvalanche.killed': { own: '自译，未经母语者审校' },
-  'WandOfAvalanche.info': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'WandOfAvalanche.info': {
+    own: '原译文不能直接用（原译拼写错误，把击晕译成了麻痹）；自译，未经母语者审校',
+  },
   'WandOfBlink.name': { own: '原译文不能直接用；自译，未经母语者审校' },
   'WandOfBlink.info': ['remixed', 'WandOfBlink_Info'],
   'WandOfDisintegration.name': { own: '原译文不能直接用；自译，未经母语者审校' },
@@ -66,9 +68,13 @@ export default {
   'WandOfLightning.killed': { own: '原译文不能直接用；自译，未经母语者审校' },
   'WandOfLightning.info': { own: '自译，未经母语者审校' },
   'WandOfMagicMissile.selectWand': { own: '原译文不能直接用；自译，未经母语者审校' },
-  'WandOfMagicMissile.disenchanted': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'WandOfMagicMissile.disenchanted': {
+    own: '原译文不能直接用（原译把解除附魔译成了幻灭）；自译，未经母语者审校',
+  },
   'WandOfMagicMissile.name': { own: '原译文不能直接用；自译，未经母语者审校' },
-  'WandOfMagicMissile.killed': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'WandOfMagicMissile.killed': {
+    own: '原译文不能直接用（原译把法杖译成了别的东西）；自译，未经母语者审校',
+  },
   'WandOfMagicMissile.info': { own: '自译，未经母语者审校' },
   'WandOfPoison.name': { own: '原译文不能直接用；自译，未经母语者审校' },
   'WandOfPoison.nothing': ['remixed', 'WandOfPoison_Info1'],

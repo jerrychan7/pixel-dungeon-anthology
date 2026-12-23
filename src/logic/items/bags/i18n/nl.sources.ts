@@ -8,7 +8,7 @@ export default {
   'Keyring.info': ['remixed', 'Keyring_Info'],
   'ScrollHolder.name': { own: '原译文不能直接用；自译，未经母语者审校' },
   'ScrollHolder.info': { own: '原译文不能直接用；自译，未经母语者审校' },
-  'SeedPouch.name': ['remixed', 'SeedPouch_Name'],
+  'SeedPouch.name': { own: '原译文不能直接用；自译，未经母语者审校' },
   'SeedPouch.info': { own: '原译文不能直接用；自译，未经母语者审校' },
   'WandHolster.name': { own: '原译文不能直接用；自译，未经母语者审校' },
   'WandHolster.info': ['remixed', 'WandHolster_Info'],

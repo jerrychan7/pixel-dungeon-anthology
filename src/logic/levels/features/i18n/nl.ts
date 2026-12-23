@@ -38,7 +38,7 @@ export default {
     title: 'Afgrond',
     yes: 'Ja, ik weet wat ik doe',
     no: 'Nee, ik heb me bedacht',
-    jump: 'Wil je echt in de afgrond springen? Je kunt het niet overleven.',
+    jump: 'Wil je echt in de afgrond springen? Je overleeft het misschien niet.',
     onDeath: 'Je viel dood...',
   },
   AlchemyPot: {

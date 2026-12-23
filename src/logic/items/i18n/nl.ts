@@ -36,7 +36,7 @@ export default {
     full: 'Je dauwflesje is vol!',
     empty: 'Je dauwflesje is leeg!',
     name: 'dauwflesje',
-    info: 'Je kunt overtollige dauw in dit kleine vat bewaren om het later te drinken. Als het flesje vol is, wordt de dauw op een moment van dodelijk gevaar automatisch verbruikt.',
+    info: 'Je kunt overtollige dauw in dit kleine vat bewaren om die later te drinken. Als het flesje vol is, wordt de dauw op een moment van dodelijk gevaar automatisch verbruikt.',
   },
   Dewdrop: {
     name: 'dauwdruppel',
@@ -78,7 +78,7 @@ export default {
     remastery: 'Wil je overstappen op een ander pad: {way}?',
     ok: 'Ja, ik wil overstappen',
     maybeLater: 'Misschien later',
-    remasteryName: 'Boek van Hermeestering',
+    remasteryName: 'Boek van Hernieuwd Meesterschap',
     name: 'Boek van Meesterschap',
     info: 'Dit versleten leren boek is niet zo dik, maar op een of andere manier voel je dat je er veel uit kunt halen. Bedenk wel dat het lezen van dit boek enige tijd kan kosten.',
     chosen: 'Je hebt dit pad gekozen: {way}!',

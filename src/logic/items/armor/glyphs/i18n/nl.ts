@@ -30,7 +30,7 @@ export default {
     name: '{item} van vermenigvuldiging',
   },
   Potential: {
-    name: '{item} van potentie',
+    name: '{item} van potentieel',
   },
   Stench: {
     name: '{item} van stank',

@@ -16,13 +16,13 @@ export default {
     lockedChest: 'Afgesloten kist',
     tomb: 'Graftombe',
     skeleton: 'Skeletresten',
-    wontKnow: 'Je weet pas wat erin zit als je het opent!',
+    wontKnow: 'Je weet pas wat erin zit als je hem opent!',
     owner:
       'Deze oude graftombe kan iets nuttigs bevatten, maar de eigenaar heeft zeker bezwaar tegen het controleren.',
     remains:
       'Dit is alles wat er over is van een van je voorgangers. Misschien is het de moeite waard om te controleren op waardevolle spullen.',
     needKey:
-      'Je weet pas wat erin zit als je het opent! Maar om hem te openen heb je een gouden sleutel nodig.',
+      'Je weet pas wat erin zit als je hem opent! Maar om hem te openen heb je een gouden sleutel nodig.',
     mobStatus: '{status}.',
   },
   heroSheet: {

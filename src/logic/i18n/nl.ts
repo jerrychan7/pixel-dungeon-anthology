@@ -6,7 +6,7 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   Badges: {
-    endorsed: 'Insigne verworven: {badge}.',
+    endorsed: 'Insigne bevestigd: {badge}.',
     newSuper: 'Nieuw superinsigne: {badge}',
     new: 'Nieuw insigne: {badge}',
   },

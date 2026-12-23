@@ -73,9 +73,9 @@ export default {
   WandOfMagicMissile: {
     selectWand: 'Kies een toverstaf om te verbeteren',
     disenchanted:
-      'je hebt de Toverstaf van het magisch projectiel onttoverd en met zijn essentie verbeterd: {item}',
-    name: 'Toverstaf van het magisch projectiel',
-    killed: 'Je hebt jezelf gedood met je eigen Toverstaf van het magisch projectiel...',
+      'je hebt de Toverstaf van het magische projectiel onttoverd en met zijn essentie verbeterd: {item}',
+    name: 'Toverstaf van het magische projectiel',
+    killed: 'Je hebt jezelf gedood met je eigen Toverstaf van het magische projectiel...',
     info: 'Deze toverstaf vuurt projectielen van pure magische energie af, die matige schade doen aan het doelwit.',
   },
   WandOfPoison: {

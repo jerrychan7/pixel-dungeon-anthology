@@ -47,14 +47,14 @@ export default {
     warriorPerk5: 'Toverdranken van kracht zijn vanaf het begin geïdentificeerd.',
     mage: 'magiër',
     magePerk1:
-      'Magiërs beginnen met een unieke Toverstaf van het magisch projectiel. Deze staf kan later worden "onttoverd" om een andere toverstaf te verbeteren.',
+      'Magiërs beginnen met een unieke Toverstaf van het magische projectiel. Deze staf kan later worden "onttoverd" om een andere toverstaf te verbeteren.',
     magePerk2: 'Magiërs laden hun toverstaven sneller op.',
     magePerk3:
       'Elk stuk voedsel herstelt, wanneer je het eet, 1 lading van alle toverstaven in de inventaris.',
     magePerk4: 'Magiërs kunnen toverstaven als slagwapen gebruiken.',
     magePerk5: 'Rollen van identificatie zijn vanaf het begin geïdentificeerd.',
     rogue: 'schurk',
-    roguePerk1: 'Schurken beginnen met een Ring van Schaduwen+1.',
+    roguePerk1: 'Schurken beginnen met een Ring van schaduwen+1.',
     roguePerk2: 'Schurken herkennen het type van een ring zodra ze die omdoen.',
     roguePerk3:
       'Schurken zijn bedreven met lichte harnassen en ontwijken beter als ze er een dragen.',
@@ -86,9 +86,9 @@ export default {
     assassin: 'sluipmoordenaar',
     assassinDesc:
       'Bij een verrassingsaanval richt de _Sluipmoordenaar_ extra schade aan bij zijn doelwit.',
-    freerunner: 'vrijsprinter',
+    freerunner: 'freerunner',
     freerunnerDesc:
-      'De _Vrijsprinter_ beweegt bijna twee keer zo snel als de meeste monsters. Als hij rent, is de Vrijsprinter veel moeilijker te raken. Daarvoor mag hij niet overbeladen of uitgehongerd zijn.',
+      'De _Freerunner_ beweegt bijna twee keer zo snel als de meeste monsters. Als hij rent, is de Freerunner veel moeilijker te raken. Daarvoor mag hij niet overbeladen of uitgehongerd zijn.',
     sniper: 'sluipschutter',
     sniperDesc:
       '_Sluipschutters_ kunnen zwakke punten in het pantser van een vijand vinden en negeren het zo wanneer ze een werpwapen gebruiken.',

@@ -12,7 +12,9 @@ export default {
   'InventoryScroll.no': ['shattered', 'items.scrolls.inventoryscroll.no'],
   'InventoryScroll.title': ['shattered', 'items.quest.escapecrystal.prompt'],
   'ScrollOfChallenge.name': { own: '原译文不能直接用；自译，未经母语者审校' },
-  'ScrollOfChallenge.roar': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'ScrollOfChallenge.roar': {
+    own: '原译文不能直接用（原译把 dungeon 译成了地下室）；自译，未经母语者审校',
+  },
   'ScrollOfChallenge.info': { own: '原译文不能直接用；自译，未经母语者审校' },
   'ScrollOfEnchantment.glows': { own: '自译，未经母语者审校' },
   'ScrollOfEnchantment.name': { own: '自译，未经母语者审校' },

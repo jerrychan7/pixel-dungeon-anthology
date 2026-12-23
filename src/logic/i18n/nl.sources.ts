@@ -4,7 +4,7 @@ import type { TranslationSources } from '@shared/i18n';
 import type { en } from './en';
 
 export default {
-  'Badges.endorsed': ['shattered', 'badges.endorsed'],
+  'Badges.endorsed': { own: '原译文不能直接用；自译，未经母语者审校' },
   'Badges.newSuper': { own: '原译文不能直接用；自译，未经母语者审校' },
   'Badges.new': ['remixed', 'Badges_Info3'],
   'GameQueries.itemGone': { own: '自译，未经母语者审校' },

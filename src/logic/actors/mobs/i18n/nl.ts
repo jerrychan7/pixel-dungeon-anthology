@@ -27,7 +27,7 @@ export default {
     status: '{name}: is passief',
   },
   Acidic: {
-    name: 'zure schorpioen !acidic vertaald als giftig',
+    name: 'zure schorpioen',
   },
   Albino: {
     name: 'albinorat',
@@ -167,7 +167,7 @@ export default {
   },
   Tengu: {
     name: 'Tengu',
-    desc: 'Tengu zijn leden van een oude clan van sluipmoordenaars, die ook Tengu heet. Deze sluipmoordenaars staan bekend om hun veelvuldig gebruik van shurikens en vallen.',
+    desc: 'Tengu zijn leden van een oude clan van sluipmoordenaars, die ook Tengu heet. Deze sluipmoordenaars staan bekend om hun veelvuldig gebruik van werpsterren en vallen.',
     otherName: 'herinnering aan Tengu',
     freeAtLast: 'Eindelijk vrij...',
     gotcha: 'Ik heb je, {hero}!',

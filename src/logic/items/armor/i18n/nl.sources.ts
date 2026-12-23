@@ -36,10 +36,14 @@ export default {
   'ClothArmor.info': ['shattered', 'items.armor.clotharmor.desc'],
   'HuntressArmor.noEnemies': ['shattered', 'items.armor.huntressarmor.no_enemies'],
   'HuntressArmor.notHuntress': { own: '原译文不能直接用；自译，未经母语者审校' },
-  'HuntressArmor.name': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'HuntressArmor.name': { own: '原译文不能直接用（原译是不存在的词）；自译，未经母语者审校' },
   'HuntressArmor.info': { own: '自译，未经母语者审校' },
   'LeatherArmor.name': ['shattered', 'items.armor.leatherarmor.name'],
-  'LeatherArmor.info': ['shattered', 'items.armor.leatherarmor.desc'],
+  'LeatherArmor.info': {
+    from: ['shattered', 'items.armor.leatherarmor.desc'],
+    edits: [['stoffen kleding,', 'een stoffen harnas,']],
+    reason: '按术语对照表、标点和语法，订正原译文',
+  },
   'MageArmor.notMage': ['remixed', 'MageArmor_NotMage'],
   'MageArmor.name': { own: '原译文不能直接用；自译，未经母语者审校' },
   'MageArmor.info': { own: '自译，未经母语者审校' },
@@ -59,7 +63,9 @@ export default {
   'ScaleArmor.name': { own: '原译文不能直接用；自译，未经母语者审校' },
   'ScaleArmor.info': ['shattered', 'items.armor.scalearmor.desc'],
   'WarriorArmor.notWarrior': { own: '原译文不能直接用；自译，未经母语者审校' },
-  'WarriorArmor.name': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'WarriorArmor.name': {
+    own: '原译文不能直接用（原译指军装，不是战士护甲）；自译，未经母语者审校',
+  },
   'WarriorArmor.prompt': { own: '按术语对照表统一用词，和上游译法不同；自译，未经母语者审校' },
   'WarriorArmor.info': { own: '自译，未经母语者审校' },
 } satisfies TranslationSources<typeof en>;

@@ -14,8 +14,8 @@ export default {
     info: 'In deze buisvormige koker kun je zoveel rollen stoppen als je wilt. Het scheelt ruimte in je rugzak en beschermt rollen tegen vuur.',
   },
   SeedPouch: {
-    name: 'zaadzakje',
-    info: 'Dit kleine fluwelen zakje kan elk aantal zaden bewaren. Erg handig.',
+    name: 'zadenbuidel',
+    info: 'Deze kleine fluwelen buidel kan elk aantal zaden bewaren. Erg handig.',
   },
   WandHolster: {
     name: 'toverstafhouder',

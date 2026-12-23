@@ -19,7 +19,7 @@ export default {
     gold2: 'Donker gouderts. 15 stukken. Echt nu, is dat zo moeilijk?',
     blood2: 'Ik zei dat ik vleermuisbloed op het houweel nodig heb. Hup, hup!',
     completed: 'Oh, je bent terug... Beter laat dan nooit.',
-    getLost: 'Ik ben druk. Verdwijn!',
+    getLost: 'Ik heb het druk. Verdwijn!',
     looksBetter: 'dat ziet er nu zeker beter uit: {item}',
     differentItems: 'Kies 2 verschillende voorwerpen, niet twee keer hetzelfde!',
     sameType: 'Kies 2 voorwerpen van hetzelfde type!',
@@ -32,7 +32,7 @@ export default {
   Ghost: {
     name: 'droevige geest',
     defenseVerb: 'ontweken',
-    desc: 'De geest is nauwelijks zichtbaar. Het lijkt op een vormloze vlek van zwak licht met een jammerlijk gezicht.',
+    desc: 'De geest is nauwelijks zichtbaar. Hij lijkt op een vormloze vlek van zwak licht met een jammerlijk gezicht.',
     rose1:
       'Hallo, avonturier... Ooit was ik zoals jij: sterk en zelfverzekerd... En nu ben ik dood... Maar ik kan deze plek niet verlaten... Niet voordat ik mijn _gedroogde roos_ terugheb... Ze is heel belangrijk voor me... Een of ander monster heeft haar van mijn lichaam gestolen...',
     rose2: 'Alsjeblieft... Help me... _Vind de roos_...',
@@ -61,7 +61,7 @@ export default {
       'Ben je een avonturier? Ik ben dol op avonturiers! Je kunt altijd op ze rekenen als er iets gedood moet worden. Heb ik gelijk? Tegen een beloning, natuurlijk ;)\nIn mijn geval moeten er _monniken_ gedood worden. Kijk, ik ga hier een zaakje beginnen, maar die gekken kopen zelf niets en jagen andere klanten weg. Dus dood er alsjeblieft... laten we zeggen _8_, en de beloning is voor jou.',
     golems2: 'Hoe gaat het met je golem-safari?',
     monks2:
-      'O, je leeft nog! Ik wist wel dat jouw kung-fu sterker is ;) Vergeet alleen de penningen van die monniken niet.',
+      'O, je leeft nog! Ik wist wel dat jouw kung-fu sterker is ;) Vergeet alleen de fiches van die monniken niet.',
     cya: 'Tot ziens, {hero}!',
     hey: 'Psst, {hero}!',
     message:
@@ -81,7 +81,7 @@ export default {
     name: 'rattenkoning',
     notSleeping: 'Ik ben niet aan het slapen!',
     nonsense:
-      'Wat is dit? Ik heb geen tijd voor deze onzin. Mijn koninkrijk regeert zich niet vanzelf!!',
+      'Wat is dit? Ik heb geen tijd voor deze onzin. Mijn koninkrijk regeert zich niet vanzelf!',
     desc: 'Deze rat is een beetje groter dan een gewone buidelrat en draagt een klein kroontje op zijn hoofd.',
   },
   Shopkeeper: {
@@ -99,7 +99,7 @@ export default {
     farewell: 'Succes met je zoektocht, {hero}!',
     berry1:
       "O, wat een aangename verrassing om op zo'n plek een fatsoenlijk mens te ontmoeten! Ik ben hier voor een zeldzaam ingrediënt: een _rotbeszaad_. Als magiër kan ik me prima verdedigen tegen de monsters hier, maar ik verdwaal in een mum van tijd, heel gênant. Zou je me misschien kunnen helpen? Ik beloon je dienst graag met een van mijn beste toverstaven.",
-    berry2: 'Al iets gevonden van een _rotbeszaad_, {hero}? Nee? Geen zorgen, ik heb geen haast.',
+    berry2: 'Heb je al een _rotbeszaad_ gevonden, {hero}? Nee? Geen zorgen, ik heb geen haast.',
     dust1:
       "O, wat een aangename verrassing om op zo'n plek een fatsoenlijk mens te ontmoeten! Ik ben hier voor een zeldzaam ingrediënt: _lijkenstof_. Dat kun je verzamelen uit skeletresten, en daar zijn er genoeg van in de kerker. Als magiër kan ik me prima verdedigen tegen de monsters hier, maar ik verdwaal in een mum van tijd, heel gênant. Zou je me misschien kunnen helpen? Ik beloon je dienst graag met een van mijn beste toverstaven.",
     dust2:
@@ -107,6 +107,6 @@ export default {
     fish1:
       "O, wat een aangename verrassing om op zo'n plek een fatsoenlijk mens te ontmoeten! Ik ben hier voor een zeldzaam ingrediënt: een _spookvis_. Je kunt hem met blote handen vangen, maar in het water is hij erg moeilijk te zien. Als magiër kan ik me prima verdedigen tegen de monsters hier, maar ik verdwaal in een mum van tijd, heel gênant. Zou je me misschien kunnen helpen? Ik beloon je dienst graag met een van mijn beste toverstaven.",
     fish2:
-      'Al iets gevonden van een _spookvis_, {hero}? Probeer eens in een van de poelen hier te zoeken.',
+      'Heb je al een _spookvis_ gevonden, {hero}? Probeer eens in een van de poelen hier te zoeken.',
   },
 } satisfies Translation<typeof en, 'nl'>;

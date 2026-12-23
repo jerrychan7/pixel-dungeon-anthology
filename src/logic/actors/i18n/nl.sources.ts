@@ -6,7 +6,7 @@ import type { en } from './en';
 export default {
   'Char.name': { own: '原译文不能直接用；自译，未经母语者审校' },
   'Char.youMissed': { own: '自译，未经母语者审校' },
-  'Char.smbMissed': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'Char.smbMissed': { own: '原译文不能直接用（原译词形放不进英文的语序）；自译，未经母语者审校' },
   'Char.outOfParalysis': { own: '自译，未经母语者审校' },
   'Char.hit': ['remixed', 'Char_Hit_0'],
   'Char.kill': { own: '按术语对照表统一用词，和上游译法不同；自译，未经母语者审校' },
@@ -20,7 +20,7 @@ export default {
   },
   'Char.slowed': ['shattered', 'actors.buffs.slow.name'],
   'Char.mind': ['remixed', 'Char_StaMind'],
-  'Char.vision': ['remixed', 'Char_StaVision'],
+  'Char.vision': { own: '原译文不能直接用；自译，未经母语者审校' },
   'Char.paralysed': ['shattered', 'actors.buffs.paralysis.name'],
   'Char.frightened': ['remixed', 'Char_StaFrightened'],
   'Char.rooted': ['shattered', 'actors.buffs.roots.name'],

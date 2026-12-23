@@ -8,8 +8,7 @@ export default {
   Char: {
     name: 'monster',
     youMissed: '{enemy}: je aanval is {verb}',
-    smbMissed:
-      '{enemy}: aanval van {attacker} {verb} !werkwoordsvorm past niet in de Engelse zinsvolgorde',
+    smbMissed: '{enemy}: aanval van {attacker} {verb}',
     outOfParalysis: '{name}: de pijn verbreekt de verlamming',
     hit: '{attacker} raakte {defender}',
     kill: '{name} heeft je gedood...',
@@ -19,7 +18,7 @@ export default {
     amok: 'razend',
     slowed: 'vertraagd',
     mind: 'geest',
-    vision: 'visie',
+    vision: 'zicht',
     paralysed: 'verlamd',
     frightened: 'verschrikt',
     rooted: 'geworteld',

@@ -4,7 +4,11 @@ import type { TranslationSources } from '@shared/i18n';
 import type { en } from './en';
 
 export default {
-  'Toolbar.examinePrompt': ['remixed', 'Toolbar_Info2'],
+  'Toolbar.examinePrompt': {
+    from: ['remixed', 'Toolbar_Info2'],
+    edits: [['cel', 'vakje']],
+    reason: '按术语对照表、标点和语法，订正原译文',
+  },
   'Toolbar.label': { own: '自译，未经母语者审校' },
   'Toolbar.wait': ['shattered', 'windows.wndkeybindings.wait'],
   'Toolbar.search': { own: '原译文不能直接用；自译，未经母语者审校' },

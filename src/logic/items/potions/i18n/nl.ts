@@ -75,11 +75,11 @@ export default {
   },
   PotionOfParalyticGas: {
     name: 'Toverdrank van verlammend gas',
-    desc: 'Bij blootstelling aan open lucht verdampt de vloeistof in deze fles tot een verdovende gele waas. Iedereen die de wolk inademt, is onmiddellijk verlamd en kan enige tijd niet bewegen totdat de wolk is verdwenen. Dit voorwerp kan naar verre vijanden worden gegooid om ze in het gas te vangen.',
+    desc: 'Bij blootstelling aan open lucht verdampt de vloeistof in deze fles tot een verdovende gele waas. Iedereen die de wolk inademt, is onmiddellijk verlamd en kan ook nadat de wolk is verdwenen nog enige tijd niet bewegen. Dit voorwerp kan naar verre vijanden worden gegooid om ze in het gas te vangen.',
   },
   PotionOfPurity: {
     name: 'Toverdrank van zuivering',
-    desc: 'Dit reagent neutraliseert snel alle schadelijke gassen in het effectgebied. Het drinken ervan geeft je een tijdelijke immuniteit tegen dergelijke gassen.',
+    desc: 'Dit reagens neutraliseert snel alle schadelijke gassen in het effectgebied. Het drinken ervan geeft je een tijdelijke immuniteit tegen dergelijke gassen.',
     freshness: 'Je voelt een ongewone frisheid in de lucht.',
     noSmell: 'Je ruikt niets meer!',
   },

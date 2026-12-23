@@ -28,7 +28,7 @@ export default {
   },
   Combo: {
     hit: 'Combo van {count} treffers!',
-    name: 'Combo',
+    name: 'combo',
   },
   Cripple: {
     name: 'kreupel',
@@ -37,7 +37,7 @@ export default {
     name: 'bevroren',
   },
   Fury: {
-    name: 'Woede',
+    name: 'woede',
   },
   GasesImmunity: {
     name: 'immuun voor gas',
@@ -59,7 +59,7 @@ export default {
     name: 'verlicht',
   },
   MindVision: {
-    name: 'geestvisie',
+    name: 'geestzicht',
   },
   Ooze: {
     killed: '{name} heeft je gedood...',

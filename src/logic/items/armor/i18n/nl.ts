@@ -42,7 +42,7 @@ export default {
   },
   LeatherArmor: {
     name: 'leren harnas',
-    info: 'Harnas gemaakt van gelooide monsterhuid. Het is niet zo licht als stoffen kleding, maar het geeft meer bescherming.',
+    info: 'Harnas gemaakt van gelooide monsterhuid. Het is niet zo licht als een stoffen harnas, maar het geeft meer bescherming.',
   },
   MageArmor: {
     notMage: 'Alleen magiërs kunnen dit harnas gebruiken!',

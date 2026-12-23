@@ -6,7 +6,7 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   Toolbar: {
-    examinePrompt: 'Selecteer een cel om te onderzoeken',
+    examinePrompt: 'Selecteer een vakje om te onderzoeken',
     label: 'Werkbalk',
     wait: 'Wacht',
     search: 'Zoek',

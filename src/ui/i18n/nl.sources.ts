@@ -24,8 +24,12 @@ export default {
   'ActionLabel.eat': ['shattered', 'items.artifacts.hornofplenty.ac_eat'],
   'ActionLabel.mine': { own: '原译文不能直接用；自译，未经母语者审校' },
   'ActionLabel.zap': ['shattered', 'items.artifacts.lloydsbeacon.ac_zap'],
-  'ActionLabel.disenchant': { own: '原译文不能直接用；自译，未经母语者审校' },
-  'ActionLabel.reforge': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'ActionLabel.disenchant': {
+    own: '原译文不能直接用（原译是脱下的意思，不是解除附魔）；自译，未经母语者审校',
+  },
+  'ActionLabel.reforge': {
+    own: '原译文不能直接用（原译是装回盒子的意思，不是重锻）；自译，未经母语者审校',
+  },
   'ActionLabel.plant': ['shattered', 'plants.plant$seed.ac_plant'],
   'About.sourceCode': { own: '自译，未经母语者审校' },
   'About.licenses': { own: '自译，未经母语者审校' },

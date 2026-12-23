@@ -36,7 +36,7 @@ export default {
     grippingTrapName: 'Klemval',
     summoningTrapName: 'Oproepval',
     inactiveTrapName: 'Geactiveerde val',
-    bookshelfName: 'Boekenkast !bookshelf vertaald als boekenplank',
+    bookshelfName: 'Boekenkast',
     alchemyName: 'Alchemieketel',
     chasmDesc: 'Je kunt de bodem niet zien.',
     waterDesc: 'Als je in brand staat, stap dan in het water om het vuur te doven.',
@@ -48,7 +48,7 @@ export default {
       'Deze deur zit op slot, je hebt een bijpassende sleutel nodig om hem te ontgrendelen.',
     lockedExitDesc: 'Zware tralies blokkeren de trap naar beneden.',
     barricadeDesc:
-      'Een houten barricade is stevig gebouwd maar is door de jaren heen gedroogd. Zou het kunnen branden?',
+      'De houten barricade zit stevig vast, maar is in de loop der jaren uitgedroogd. Zou die kunnen branden?',
     signDesc: 'Van hier kun je de tekst niet lezen.',
     trapDesc: 'Als je op een verborgen drukplaat stapt, activeer je de val.',
     inactiveTrapDesc: 'De val is al eerder geactiveerd en is niet meer gevaarlijk.',
@@ -59,7 +59,7 @@ export default {
   SewerLevel: {
     waterName: 'Troebel water',
     emptyDecoDesc: 'Nat geelachtig mos bedekt de vloer.',
-    bookshelfDesc: 'De boekenkast is gevuld met goedkope nutteloze boeken. Zou het kunnen branden?',
+    bookshelfDesc: 'De boekenkast is gevuld met goedkope nutteloze boeken. Zou die kunnen branden?',
   },
   SewerBossLevel: {
     waterName: 'Troebel water',
@@ -96,7 +96,7 @@ export default {
   },
   CityLevel: {
     waterName: 'Verdacht gekleurd water',
-    highGrassName: 'Hoogbloeiende bloemen',
+    highGrassName: 'Hoge bloeiende bloemen',
     entranceDesc: 'Een helling leidt omhoog naar de vorige verdieping.',
     exitDesc: 'Een helling leidt omlaag naar de volgende verdieping.',
     decoDesc: 'Hier ontbreken een aantal tegels.',
@@ -106,7 +106,7 @@ export default {
   },
   CityBossLevel: {
     waterName: 'Verdacht gekleurd water',
-    highGrassName: 'Hoogbloeiende bloemen',
+    highGrassName: 'Hoge bloeiende bloemen',
     entranceDesc: 'Een helling leidt omhoog naar de vorige verdieping.',
     exitDesc: 'Een helling leidt omlaag naar de volgende verdieping.',
     decoDesc: 'Hier ontbreken een aantal tegels.',
@@ -116,7 +116,7 @@ export default {
   },
   LastShopLevel: {
     waterName: 'Verdacht gekleurd water',
-    highGrassName: 'Hoogbloeiende bloemen',
+    highGrassName: 'Hoge bloeiende bloemen',
     entranceDesc: 'Een helling leidt omhoog naar de vorige verdieping.',
     exitDesc: 'Een helling leidt omlaag naar het Inferno.',
     decoDesc: 'Hier ontbreken een aantal tegels.',
@@ -128,7 +128,7 @@ export default {
     highGrassName: 'Sintelfungi',
     statueName: 'Pilaar',
     waterDesc: 'Het lijkt op lava, maar het is koud en waarschijnlijk veilig om aan te raken.',
-    statueDesc: 'De pilaar is gemaakt van echte menselijke schedels. Geweldig.',
+    statueDesc: 'De pilaar is gemaakt van echte mensachtige schedels. Geweldig.',
     bookshelfDesc: 'In de boekenkast smeulen boeken in oeroude talen.',
   },
   HallsBossLevel: {
@@ -137,7 +137,7 @@ export default {
     highGrassName: 'Sintelfungi',
     statueName: 'Pilaar',
     waterDesc: 'Het lijkt op lava, maar het is koud en waarschijnlijk veilig om aan te raken.',
-    statueDesc: 'De pilaar is gemaakt van echte menselijke schedels. Geweldig.',
+    statueDesc: 'De pilaar is gemaakt van echte mensachtige schedels. Geweldig.',
   },
   LastLevel: {
     waterName: 'Koude lava',
@@ -145,6 +145,6 @@ export default {
     highGrassName: 'Sintelfungi',
     statueName: 'Pilaar',
     waterDesc: 'Het lijkt op lava, maar het is koud en waarschijnlijk veilig om aan te raken.',
-    statueDesc: 'De pilaar is gemaakt van echte menselijke schedels. Geweldig.',
+    statueDesc: 'De pilaar is gemaakt van echte mensachtige schedels. Geweldig.',
   },
 } satisfies Translation<typeof en, 'nl'>;

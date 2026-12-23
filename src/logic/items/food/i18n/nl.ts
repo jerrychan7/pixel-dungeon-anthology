@@ -6,8 +6,8 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   ChargrilledMeat: {
-    name: 'gegrild vlees !chargrilled vertaald als geflambeerd',
-    info: 'Het ziet er uit als een fatsoenlijke steak.',
+    name: 'gegrild vlees',
+    info: 'Het ziet eruit als een fatsoenlijke steak.',
   },
   Food: {
     eaten: 'Dat voedsel smaakte heerlijk!',
@@ -25,7 +25,7 @@ export default {
   MysteryMeat: {
     name: 'mysterieus vlees',
     eaten: 'Dat eten smaakte... vreemd.',
-    hot: 'Ah, het is heet!!',
+    hot: 'Ah, het is heet!',
     legs: 'Je kunt je benen niet meer voelen!',
     notWell: 'Je voelt je niet zo goed.',
     stuffed: 'Je zit vol.',

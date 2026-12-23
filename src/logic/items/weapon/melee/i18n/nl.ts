@@ -14,7 +14,7 @@ export default {
     },
     damage: 'De gemiddelde schade is {damage} punten per slag. ',
     typicalDamage:
-      'De typische gemiddelde schade is {damage} punten per slag en vereist meestal {str} punten kracht. ',
+      'De typische gemiddelde schade is {damage} punten per slag; het vereist meestal {str} punten kracht. ',
     tooHeavy: 'Waarschijnlijk is dit wapen te zwaar voor je. ',
     balance: {
       fast: 'Dit is een vrij snel wapen. ',
@@ -44,7 +44,7 @@ export default {
   },
   Dagger: {
     name: 'dolk',
-    info: 'Een eenvoudige ijzeren dolk met een goed versleten houten handvat.',
+    info: 'Een eenvoudige ijzeren dolk met een flink versleten houten handvat.',
   },
   Glaive: {
     name: 'glaive',
@@ -71,7 +71,7 @@ export default {
     reforged: 'je hebt het korte zwaard hersmeed om te verbeteren: {item}',
     notBoomerang: 'zo kun je een boemerang niet verbeteren',
     name: 'kort zwaard',
-    info: 'Het is inderdaad vrij kort, maar een paar duim langer dan een dolk. !inches vertaald als centimeters',
+    info: 'Het is inderdaad vrij kort, maar een paar duim langer dan een dolk.',
   },
   Spear: {
     name: 'speer',
@@ -83,6 +83,6 @@ export default {
   },
   WarHammer: {
     name: 'oorlogshamer',
-    info: 'Weinig wezens kunnen de verpletterende klap van deze torenhoge massa lood en staal weerstaan, maar alleen de sterkste avonturiers kunnen het effectief gebruiken.',
+    info: 'Weinig wezens kunnen de verpletterende klap van deze torenhoge massa lood en staal weerstaan, maar alleen de sterkste avonturiers kunnen hem effectief gebruiken.',
   },
 } satisfies Translation<typeof en, 'nl'>;

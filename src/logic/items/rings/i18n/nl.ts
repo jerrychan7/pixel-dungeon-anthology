@@ -41,7 +41,7 @@ export default {
   },
   RingOfDetection: {
     name: 'Ring van detectie',
-    info: 'Wie deze ring draagt, merkt verborgen geheimen, zoals vallen en geheime deuren, op zonder te hoeven zoeken. Beschadigde ringen van detectie verdoven je zintuigen, zodat geheimen moeilijker op te merken zijn, zelfs als je ernaar zoekt.',
+    info: 'Wie deze ring draagt, merkt verborgen geheimen, zoals vallen en geheime deuren, op zonder te hoeven zoeken. Aangetaste ringen van detectie verdoven je zintuigen, zodat geheimen moeilijker op te merken zijn, zelfs als je ernaar zoekt.',
   },
   RingOfElements: {
     name: 'Ring van de elementen',
@@ -52,7 +52,7 @@ export default {
     info: 'Deze ring vergroot je kans om een aanval van een vijand te ontwijken.',
   },
   RingOfHaggler: {
-    name: 'Ring van de Afdinger !haggler vertaald als handelaar',
+    name: 'Ring van de afdinger',
     info: 'Eigenlijk heeft deze ring geen enkel magisch effect, maar hij laat winkeliers en handelaren zien dat de eigenaar lid is van het Dievengilde. Meestal geven ze graag korting in ruil voor een tijdelijke garantie van onschendbaarheid. Deze ring verbeteren levert geen extra bonus op.',
   },
   RingOfHaste: {
@@ -65,19 +65,19 @@ export default {
   },
   RingOfMending: {
     name: 'Ring van herstel',
-    info: 'Deze ring versterkt het herstellend vermogen van het lichaam, waardoor verloren gezondheid sneller terugkomt. Beschadigde ringen verminderen de natuurlijke genezing of leggen die zelfs stil.',
+    info: 'Deze ring versterkt het herstellend vermogen van het lichaam, waardoor verloren gezondheid sneller terugkomt. Aangetaste ringen verminderen de natuurlijke genezing of leggen die zelfs stil.',
   },
   RingOfPower: {
     name: 'Ring van macht',
-    info: 'Je toverstaven worden krachtiger in het energieveld dat van deze ring uitgaat. Beschadigde ringen van macht verzwakken je toverstaven juist.',
+    info: 'Je toverstaven worden krachtiger in het energieveld dat van deze ring uitgaat. Aangetaste ringen van macht verzwakken je toverstaven juist.',
   },
   RingOfSatiety: {
     name: 'Ring van verzadiging',
-    info: 'Met deze ring kun je langer zonder voedsel. Beschadigde ringen van verzadiging hebben het tegenovergestelde effect.',
+    info: 'Met deze ring kun je langer zonder voedsel. Aangetaste ringen van verzadiging hebben het tegenovergestelde effect.',
   },
   RingOfShadows: {
     name: 'Ring van schaduwen',
-    info: 'Vijanden merken je minder snel op als je deze ring draagt. Beschadigde ringen van schaduwen waarschuwen vijanden die je anders misschien niet hadden opgemerkt.',
+    info: 'Vijanden merken je minder snel op als je deze ring draagt. Aangetaste ringen van schaduwen waarschuwen vijanden die je anders misschien niet hadden opgemerkt.',
   },
   RingOfThorns: {
     name: 'Ring van doornen',
