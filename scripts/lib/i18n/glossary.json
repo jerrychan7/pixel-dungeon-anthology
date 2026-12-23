@@ -13,7 +13,8 @@
         "de": ["Attentäter"],
         "es": ["asesino"],
         "pt-BR": ["assassino"],
-        "it": ["assassino"]
+        "it": ["assassino"],
+        "nl": ["sluipmoordenaar"]
       }
     },
     {
@@ -29,7 +30,8 @@
         "fr": ["sac à dos"],
         "es": ["mochila"],
         "pt-BR": ["mochila"],
-        "it": ["zaino"]
+        "it": ["zaino"],
+        "nl": ["rugzak"]
       },
       "sentences": false
     },
@@ -46,7 +48,8 @@
         "fr": ["mage de guerre"],
         "es": ["mago de batalla"],
         "pt-BR": ["mago de batalha"],
-        "it": ["mago da battaglia"]
+        "it": ["mago da battaglia"],
+        "nl": ["strijdmagiër"]
       }
     },
     {
@@ -62,7 +65,8 @@
         "fr": ["berserker"],
         "es": ["frenético"],
         "pt-BR": ["berserker"],
-        "it": ["berserker"]
+        "it": ["berserker"],
+        "nl": ["berserker"]
       },
       "from": {
         "fr": "自译"
@@ -81,7 +85,8 @@
         "fr": ["traceur"],
         "es": ["acróbata"],
         "pt-BR": ["corredor"],
-        "it": ["corridore"]
+        "it": ["corridore"],
+        "nl": ["vrijsprinter"]
       },
       "from": {
         "ja": "自译"
@@ -100,7 +105,8 @@
         "fr": ["gladiateur"],
         "es": ["gladiador"],
         "pt-BR": ["gladiador"],
-        "it": ["gladiatore"]
+        "it": ["gladiatore"],
+        "nl": ["gladiator"]
       }
     },
     {
@@ -116,7 +122,8 @@
         "fr": ["chasseresse"],
         "es": ["cazadora"],
         "pt-BR": ["caçadora"],
-        "it": ["cacciatrice", "cacciatrici"]
+        "it": ["cacciatrice", "cacciatrici"],
+        "nl": ["jageres", "jageressen"]
       },
       "note": "四个职业之一"
     },
@@ -132,7 +139,8 @@
         "de": ["Magier"],
         "es": ["mago"],
         "pt-BR": ["mago"],
-        "it": ["mago", "maghi"]
+        "it": ["mago", "maghi"],
+        "nl": ["magiër", "magiërs"]
       },
       "note": "四个职业之一"
     },
@@ -149,7 +157,8 @@
         "fr": ["voleur"],
         "es": ["pícaro"],
         "pt-BR": ["ladino"],
-        "it": ["ladro", "ladri"]
+        "it": ["ladro", "ladri"],
+        "nl": ["schurk", "schurken"]
       },
       "note": "四个职业之一"
     },
@@ -166,7 +175,8 @@
         "fr": ["tireuse d'élite"],
         "es": ["francotiradora"],
         "pt-BR": ["atiradora"],
-        "it": ["cecchino", "cecchini"]
+        "it": ["cecchino", "cecchini"],
+        "nl": ["sluipschutter", "sluipschutters"]
       }
     },
     {
@@ -182,7 +192,8 @@
         "fr": ["gardienne"],
         "es": ["guardabosques"],
         "pt-BR": ["Guardiã"],
-        "it": ["guardiano", "guardiani"]
+        "it": ["guardiano", "guardiani"],
+        "nl": ["wachter", "wachters"]
       }
     },
     {
@@ -198,7 +209,8 @@
         "fr": ["sorcier"],
         "es": ["brujo"],
         "pt-BR": ["bruxo"],
-        "it": ["stregone"]
+        "it": ["stregone"],
+        "nl": ["heksenmeester", "heksenmeesters"]
       }
     },
     {
@@ -214,7 +226,8 @@
         "fr": ["guerrier"],
         "es": ["guerrero"],
         "pt-BR": ["guerreiro"],
-        "it": ["guerriero", "guerrieri"]
+        "it": ["guerriero", "guerrieri"],
+        "nl": ["krijger", "krijgers"]
       },
       "note": "四个职业之一"
     },
@@ -233,7 +246,8 @@
         "fr": ["précision", "précis"],
         "es": ["precisión", "precis", "puntería", "certer"],
         "pt-BR": ["precisão", "precis"],
-        "it": ["precisione"]
+        "it": ["precisione"],
+        "nl": ["nauwkeurigheid"]
       }
     },
     {
@@ -251,7 +265,8 @@
         "fr": ["armure"],
         "es": ["armadura"],
         "pt-BR": ["armadura"],
-        "it": ["armatura", "armature"]
+        "it": ["armatura", "armature"],
+        "nl": ["harnas", "harnassen"]
       },
       "except": [
         {
@@ -276,7 +291,8 @@
         "fr": ["badge"],
         "es": ["medalla"],
         "pt-BR": ["emblema"],
-        "it": ["medaglia", "medaglie"]
+        "it": ["medaglia", "medaglie"],
+        "nl": ["insigne", "insignes"]
       },
       "except": [
         {
@@ -306,7 +322,8 @@
         "fr": ["boss"],
         "es": ["jefe"],
         "pt-BR": ["chefe", "boss"],
-        "it": ["boss"]
+        "it": ["boss"],
+        "nl": ["eindbaas"]
       }
     },
     {
@@ -324,7 +341,8 @@
         "fr": ["cassé", "cass", "brisé"],
         "es": ["roto", "romp"],
         "pt-BR": ["quebrado", "quebr"],
-        "it": ["rotto", "fuori uso", "rotta"]
+        "it": ["rotto", "fuori uso", "rotta"],
+        "nl": ["kapot"]
       },
       "except": [
         {
@@ -374,7 +392,8 @@
         "fr": ["niveau"],
         "es": ["nivel"],
         "pt-BR": ["nível"],
-        "it": ["livello"]
+        "it": ["livello"],
+        "nl": ["niveau", "ervaringsniveau"]
       },
       "from": {
         "de": "自译"
@@ -395,7 +414,8 @@
         "fr": ["malédiction", "maudit"],
         "es": ["maldición", "maldi", "maldito"],
         "pt-BR": ["maldição", "amaldiço", "maldi"],
-        "it": ["maledizione", "maledett"]
+        "it": ["maledizione", "maledett"],
+        "nl": ["vloek", "vervloekt"]
       }
     },
     {
@@ -413,7 +433,8 @@
         "fr": ["dommage", "dégât"],
         "es": ["daño"],
         "pt-BR": ["dano"],
-        "it": ["danno", "danni"]
+        "it": ["danno", "danni"],
+        "nl": ["schade"]
       }
     },
     {
@@ -431,7 +452,8 @@
         "fr": ["étage", "profondeur"],
         "es": ["piso", "profundidad"],
         "pt-BR": ["andar"],
-        "it": ["piano", "piani"]
+        "it": ["piano", "piani"],
+        "nl": ["verdieping", "verdiepingen"]
       }
     },
     {
@@ -449,7 +471,8 @@
         "fr": ["donjon"],
         "es": ["mazmorra"],
         "pt-BR": ["masmorra"],
-        "it": ["dungeon"]
+        "it": ["dungeon"],
+        "nl": ["kerker", "kerkers"]
       },
       "except": [
         {
@@ -544,7 +567,8 @@
         "fr": ["enchantement", "enchant"],
         "es": ["encantamiento", "encant"],
         "pt-BR": ["encantamento", "encant"],
-        "it": ["incantamento", "incantat", "incantar"]
+        "it": ["incantamento", "incantat", "incantar"],
+        "nl": ["betoveren", "betovering", "betoverd"]
       },
       "except": [
         {
@@ -624,7 +648,8 @@
         "fr": ["équiper", "équip"],
         "es": ["equipar", "equip"],
         "pt-BR": ["equipar", "equip"],
-        "it": ["equipaggiare", "equipaggiat", "indoss"]
+        "it": ["equipaggiare", "equipaggiat", "indoss"],
+        "nl": ["draag", "uitrusten", "gedragen"]
       },
       "except": [
         {
@@ -684,7 +709,8 @@
         "fr": ["esquiver", "esquiv"],
         "es": ["esquivar", "esquiv", "evad"],
         "pt-BR": ["esquivar", "esquiv", "desvi", "evit"],
-        "it": ["evasione", "schivat", "schivar"]
+        "it": ["evasione", "schivat", "schivar"],
+        "nl": ["ontwijking", "ontwijken"]
       }
     },
     {
@@ -702,7 +728,8 @@
         "fr": ["expérience"],
         "es": ["experiencia"],
         "pt-BR": ["experiência"],
-        "it": ["esperienza"]
+        "it": ["esperienza"],
+        "nl": ["ervaring"]
       }
     },
     {
@@ -720,7 +747,8 @@
         "fr": ["glyphe"],
         "es": ["glifo"],
         "pt-BR": ["glifo"],
-        "it": ["glifo"]
+        "it": ["glifo"],
+        "nl": ["symbool", "betovering"]
       }
     },
     {
@@ -738,7 +766,8 @@
         "fr": ["santé", "vie", "PV"],
         "es": ["vida", "salud"],
         "pt-BR": ["vida", "saúde"],
-        "it": ["salute"]
+        "it": ["salute"],
+        "nl": ["gezondheid"]
       },
       "except": [
         {
@@ -768,7 +797,8 @@
         "fr": ["faim"],
         "es": ["hambre", "hambr"],
         "pt-BR": ["fome"],
-        "it": ["fame"]
+        "it": ["fame"],
+        "nl": ["honger"]
       }
     },
     {
@@ -786,7 +816,8 @@
         "fr": ["identifier", "identifi"],
         "es": ["identificar", "identific"],
         "pt-BR": ["identificar", "identific"],
-        "it": ["identificare", "identific"]
+        "it": ["identificare", "identific"],
+        "nl": ["identificeren", "identificeer", "geïdentificeerd", "identificatie"]
       },
       "except": [
         {
@@ -816,7 +847,8 @@
         "fr": ["clé", "clef"],
         "es": ["llave"],
         "pt-BR": ["chave"],
-        "it": ["chiave", "chiavi"]
+        "it": ["chiave", "chiavi"],
+        "nl": ["sleutel", "sleutels"]
       }
     },
     {
@@ -834,7 +866,8 @@
         "fr": ["monstre"],
         "es": ["monstruo"],
         "pt-BR": ["monstro"],
-        "it": ["mostro", "mostri"]
+        "it": ["mostro", "mostri"],
+        "nl": ["monster", "monsters"]
       }
     },
     {
@@ -852,7 +885,8 @@
         "fr": ["potion"],
         "es": ["poción", "pocion"],
         "pt-BR": ["poção", "poçõe"],
-        "it": ["pozione", "pozioni"]
+        "it": ["pozione", "pozioni"],
+        "nl": ["toverdrank", "toverdranken", "drank", "drankje"]
       }
     },
     {
@@ -870,7 +904,8 @@
         "fr": ["anneau"],
         "es": ["anillo"],
         "pt-BR": ["anel", "anéis"],
-        "it": ["anello", "anelli"]
+        "it": ["anello", "anelli"],
+        "nl": ["ring", "ringen"]
       },
       "from": {
         "ja": "自译"
@@ -891,7 +926,8 @@
         "fr": ["parchemin"],
         "es": ["pergamino"],
         "pt-BR": ["pergaminho"],
-        "it": ["pergamena", "pergamene"]
+        "it": ["pergamena", "pergamene"],
+        "nl": ["rol", "rollen"]
       },
       "from": {
         "ja": "自译"
@@ -919,7 +955,8 @@
         "fr": ["graine"],
         "es": ["semilla"],
         "pt-BR": ["semente"],
-        "it": ["seme", "semi"]
+        "it": ["seme", "semi"],
+        "nl": ["zaad", "zaadje", "zaden"]
       },
       "except": [
         {
@@ -944,7 +981,8 @@
         "fr": ["force"],
         "es": ["fuerza"],
         "pt-BR": ["força"],
-        "it": ["forza"]
+        "it": ["forza"],
+        "nl": ["kracht"]
       },
       "except": [
         {
@@ -974,7 +1012,8 @@
         "fr": ["piège"],
         "es": ["trampa"],
         "pt-BR": ["armadilha"],
-        "it": ["trappola", "trappole"]
+        "it": ["trappola", "trappole"],
+        "nl": ["val", "vallen"]
       }
     },
     {
@@ -992,7 +1031,8 @@
         "fr": ["améliorer", "amélior"],
         "es": ["mejorar", "mejor", "actualiz"],
         "pt-BR": ["aprimorar", "atualiz", "melhor", "aprimor", "atualizar"],
-        "it": ["migliorare", "miglior"]
+        "it": ["migliorare", "miglior"],
+        "nl": ["verbeteren", "verbeterd", "verbetering"]
       }
     },
     {
@@ -1010,7 +1050,8 @@
         "fr": ["baguette", "sceptre"],
         "es": ["varita"],
         "pt-BR": ["varinha"],
-        "it": ["bacchetta", "bacchette"]
+        "it": ["bacchetta", "bacchette"],
+        "nl": ["toverstaf", "toverstaven"]
       }
     },
     {
@@ -1028,7 +1069,8 @@
         "fr": ["arme"],
         "es": ["arma"],
         "pt-BR": ["arma"],
-        "it": ["arma", "armi"]
+        "it": ["arma", "armi"],
+        "nl": ["wapen", "wapens"]
       },
       "except": [
         {
@@ -1051,7 +1093,8 @@
         "fr": ["amulette de Yendor"],
         "es": ["amuleto de yendor"],
         "pt-BR": ["amuleto de yendor"],
-        "it": ["amuleto di Yendor"]
+        "it": ["amuleto di Yendor"],
+        "nl": ["Amulet van Yendor"]
       },
       "replaces": {
         "zh-Hans": ["Yendor护身符"],
@@ -1071,7 +1114,8 @@
         "fr": ["ankh"],
         "es": ["ankh"],
         "pt-BR": ["ankh"],
-        "it": ["ankh"]
+        "it": ["ankh"],
+        "nl": ["Ankh"]
       },
       "replaces": {
         "zh-Hans": ["复活十字架", "十字架"]
@@ -1090,7 +1134,8 @@
         "fr": ["kit pour armure"],
         "es": ["Kit para armadura"],
         "pt-BR": ["kit armadura"],
-        "it": ["kit per armature"]
+        "it": ["kit per armature"],
+        "nl": ["harnasset"]
       }
     },
     {
@@ -1106,7 +1151,8 @@
         "fr": ["hache de guerre"],
         "es": ["hacha de combate"],
         "pt-BR": ["machado de batalha"],
-        "it": ["ascia da battaglia"]
+        "it": ["ascia da battaglia"],
+        "nl": ["strijdbijl"]
       }
     },
     {
@@ -1122,7 +1168,8 @@
         "fr": ["bombe"],
         "es": ["bomba"],
         "pt-BR": ["bomba"],
-        "it": ["bomba"]
+        "it": ["bomba"],
+        "nl": ["bom"]
       },
       "sentences": false
     },
@@ -1138,7 +1185,8 @@
         "de": ["Bumerang"],
         "es": ["búmeran"],
         "pt-BR": ["bumerangue"],
-        "it": ["boomerang"]
+        "it": ["boomerang"],
+        "nl": ["boemerang"]
       },
       "replaces": {
         "zh-Hans": ["回力镖"]
@@ -1157,7 +1205,8 @@
         "fr": ["viande grillée"],
         "es": ["carne a la brasa"],
         "pt-BR": ["carne grelhada"],
-        "it": ["carne alla griglia"]
+        "it": ["carne alla griglia"],
+        "nl": ["gegrild vlees"]
       }
     },
     {
@@ -1173,7 +1222,8 @@
         "fr": ["armure en lin"],
         "es": ["armadura de tela"],
         "pt-BR": ["armadura de pano"],
-        "it": ["armatura di stoffa"]
+        "it": ["armatura di stoffa"],
+        "nl": ["stoffen harnas"]
       },
       "except": [
         {
@@ -1196,7 +1246,8 @@
         "fr": ["poussière d'os"],
         "es": ["polvo cadavérico"],
         "pt-BR": ["pó de cadáver"],
-        "it": ["polvere di cadavere"]
+        "it": ["polvere di cadavere"],
+        "nl": ["lijkenstof"]
       }
     },
     {
@@ -1212,7 +1263,8 @@
         "fr": ["fléchette paralysante"],
         "es": ["dardo paralizante"],
         "pt-BR": ["dardo envenenado"],
-        "it": ["dardo al curaro"]
+        "it": ["dardo al curaro"],
+        "nl": ["curarepijl"]
       }
     },
     {
@@ -1228,7 +1280,8 @@
         "fr": ["dague"],
         "es": ["daga"],
         "pt-BR": ["adaga"],
-        "it": ["pugnale"]
+        "it": ["pugnale"],
+        "nl": ["dolk"]
       }
     },
     {
@@ -1244,7 +1297,8 @@
         "fr": ["minerai d'or sombre"],
         "es": ["mineral de oro oscuro"],
         "pt-BR": ["minério de ouro escuro"],
-        "it": ["minerale d'oro oscuro"]
+        "it": ["minerale d'oro oscuro"],
+        "nl": ["donker gouderts"]
       }
     },
     {
@@ -1260,7 +1314,8 @@
         "fr": ["fléchette"],
         "es": ["dardo"],
         "pt-BR": ["dardo"],
-        "it": ["dardo", "dardi"]
+        "it": ["dardo", "dardi"],
+        "nl": ["pijltje"]
       },
       "sentences": false
     },
@@ -1277,7 +1332,8 @@
         "fr": ["Pot à rosée"],
         "es": ["frasco de rocío"],
         "pt-BR": ["frasco de orvalho"],
-        "it": ["fiala di rugiada"]
+        "it": ["fiala di rugiada"],
+        "nl": ["dauwflesje"]
       },
       "except": [
         {
@@ -1300,7 +1356,8 @@
         "fr": ["perle de rosée"],
         "es": ["gota de rocío"],
         "pt-BR": ["gota de orvalho"],
-        "it": ["goccia di rugiada", "gocce di rugiada"]
+        "it": ["goccia di rugiada", "gocce di rugiada"],
+        "nl": ["dauwdruppel"]
       }
     },
     {
@@ -1316,7 +1373,8 @@
         "fr": ["rose séchée"],
         "es": ["rosa marchita"],
         "pt-BR": ["rosa murcha"],
-        "it": ["rosa essiccata"]
+        "it": ["rosa essiccata"],
+        "nl": ["gedroogde roos"]
       }
     },
     {
@@ -1332,7 +1390,8 @@
         "fr": ["jeton de nain"],
         "es": ["token de enano"],
         "pt-BR": ["insígnia do anão"],
-        "it": ["gettone nanico"]
+        "it": ["gettone nanico"],
+        "nl": ["dwergfiche"]
       }
     },
     {
@@ -1348,7 +1407,8 @@
         "fr": ["carpaccio gelé"],
         "es": ["carpaccio congelado"],
         "pt-BR": ["carpaccio congelado"],
-        "it": ["carpaccio congelato"]
+        "it": ["carpaccio congelato"],
+        "nl": ["bevroren carpaccio"]
       }
     },
     {
@@ -1364,7 +1424,8 @@
         "fr": ["crâne de rat géant"],
         "es": ["cráneo de rata gigante"],
         "pt-BR": ["crânio de rato gigante"],
-        "it": ["teschio di ratto gigante"]
+        "it": ["teschio di ratto gigante"],
+        "nl": ["schedel van een reuzenrat"]
       }
     },
     {
@@ -1380,7 +1441,8 @@
         "fr": ["pertuisane"],
         "es": ["guja"],
         "pt-BR": ["glaive"],
-        "it": ["falcione"]
+        "it": ["falcione"],
+        "nl": ["glaive"]
       }
     },
     {
@@ -1396,7 +1458,8 @@
         "fr": ["or"],
         "es": ["oro"],
         "pt-BR": ["ouro"],
-        "it": ["oro"]
+        "it": ["oro"],
+        "nl": ["goud"]
       },
       "sentences": false
     },
@@ -1413,7 +1476,8 @@
         "fr": ["clé dorée"],
         "es": ["llave dorada"],
         "pt-BR": ["chave dourada"],
-        "it": ["chiave d'oro"]
+        "it": ["chiave d'oro"],
+        "nl": ["gouden sleutel"]
       },
       "from": {
         "fr": "自译"
@@ -1439,7 +1503,8 @@
         "fr": ["pot de miel"],
         "es": ["tarro de miel"],
         "pt-BR": ["pote de mel"],
-        "it": ["vaso di miele"]
+        "it": ["vaso di miele"],
+        "nl": ["honingpot"]
       }
     },
     {
@@ -1455,7 +1520,8 @@
         "fr": ["cape de la chasseresse"],
         "es": ["capa de cazadora"],
         "pt-BR": ["capa de caçadora"],
-        "it": ["mantello della cacciatrice"]
+        "it": ["mantello della cacciatrice"],
+        "nl": ["mantel van de jageres"]
       },
       "from": {
         "ja": "自译"
@@ -1474,7 +1540,8 @@
         "fr": ["fléchette incendiaire"],
         "es": ["dardo incendiario"],
         "pt-BR": ["dardo incendiário"],
-        "it": ["dardo incendiario", "dardi incendiari"]
+        "it": ["dardo incendiario", "dardi incendiari"],
+        "nl": ["brandend pijltje"]
       }
     },
     {
@@ -1490,7 +1557,8 @@
         "fr": ["clé en fer"],
         "es": ["llave de acero"],
         "pt-BR": ["chave de ferro"],
-        "it": ["chiave di ferro"]
+        "it": ["chiave di ferro"],
+        "nl": ["ijzeren sleutel"]
       },
       "from": {
         "fr": "自译"
@@ -1516,7 +1584,8 @@
         "fr": ["javelot"],
         "es": ["jabalina"],
         "pt-BR": ["azagaia"],
-        "it": ["giavellotto"]
+        "it": ["giavellotto"],
+        "nl": ["werpspies"]
       }
     },
     {
@@ -1532,7 +1601,8 @@
         "fr": ["anneau de clé"],
         "es": ["Llavero"],
         "pt-BR": ["chaveiro"],
-        "it": ["portachiavi"]
+        "it": ["portachiavi"],
+        "nl": ["sleutelring"]
       }
     },
     {
@@ -1548,7 +1618,8 @@
         "fr": ["poing américain"],
         "es": ["nudillera"],
         "pt-BR": ["Soco Inglês"],
-        "it": ["tirapugni"]
+        "it": ["tirapugni"],
+        "nl": ["boksbeugel"]
       }
     },
     {
@@ -1564,7 +1635,8 @@
         "fr": ["armure de cuir"],
         "es": ["armadura de cuero"],
         "pt-BR": ["armadura de couro"],
-        "it": ["armatura di cuoio"]
+        "it": ["armatura di cuoio"],
+        "nl": ["leren harnas"]
       }
     },
     {
@@ -1580,7 +1652,8 @@
         "fr": ["balise de Lloyd"],
         "es": ["baliza de lloyd"],
         "pt-BR": ["Transmissor de Lloyd"],
-        "it": ["faro di Lloyd"]
+        "it": ["faro di Lloyd"],
+        "nl": ["baken van Lloyd"]
       },
       "from": {
         "de": "自译"
@@ -1599,7 +1672,8 @@
         "fr": ["épée longue"],
         "es": ["espada larga"],
         "pt-BR": ["espada longa"],
-        "it": ["spadone"]
+        "it": ["spadone"],
+        "nl": ["langzwaard"]
       }
     },
     {
@@ -1615,7 +1689,8 @@
         "fr": ["masse"],
         "es": ["maza"],
         "pt-BR": ["clava"],
-        "it": ["mazza"]
+        "it": ["mazza"],
+        "nl": ["strijdknots"]
       },
       "sentences": false
     },
@@ -1632,7 +1707,8 @@
         "fr": ["robe de mage"],
         "es": ["túnica de mago"],
         "pt-BR": ["robe de mago"],
-        "it": ["tunica del mago"]
+        "it": ["tunica del mago"],
+        "nl": ["magiërsgewaad"]
       }
     },
     {
@@ -1648,7 +1724,8 @@
         "fr": ["armure de mailles"],
         "es": ["armadura de malla"],
         "pt-BR": ["armadura de malha"],
-        "it": ["armatura a maglie"]
+        "it": ["armatura a maglie"],
+        "nl": ["maliënkolder"]
       }
     },
     {
@@ -1664,7 +1741,8 @@
         "fr": ["viande mystérieuse"],
         "es": ["carne misteriosa"],
         "pt-BR": ["carne misteriosa"],
-        "it": ["carne misteriosa"]
+        "it": ["carne misteriosa"],
+        "nl": ["mysterieus vlees"]
       }
     },
     {
@@ -1680,7 +1758,8 @@
         "fr": ["ration hors de prix"],
         "es": ["ración de comida demasiado cara"],
         "pt-BR": ["ração acima do preço"],
-        "it": ["razione di cibo troppo cara"]
+        "it": ["razione di cibo troppo cara"],
+        "nl": ["te duur voedselrantsoen"]
       }
     },
     {
@@ -1696,7 +1775,8 @@
         "fr": ["tourte"],
         "es": ["empanada"],
         "pt-BR": ["salgado"],
-        "it": ["pasty"]
+        "it": ["pasty"],
+        "nl": ["pastei"]
       }
     },
     {
@@ -1712,7 +1792,8 @@
         "ja": ["幻の魚"],
         "ko": ["환영 물고기"],
         "ru": ["призрачная рыба", "призрачной рыбой"],
-        "it": ["pesce fantasma"]
+        "it": ["pesce fantasma"],
+        "nl": ["spookvis"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -1739,7 +1820,8 @@
         "fr": ["pioche"],
         "es": ["pico"],
         "pt-BR": ["picareta"],
-        "it": ["piccone"]
+        "it": ["piccone"],
+        "nl": ["houweel"]
       }
     },
     {
@@ -1755,7 +1837,8 @@
         "fr": ["armure de plates"],
         "es": ["armadura laminada"],
         "pt-BR": ["armadura de placa"],
-        "it": ["armatura a piastre"]
+        "it": ["armatura a piastre"],
+        "nl": ["plaatharnas"]
       }
     },
     {
@@ -1771,7 +1854,8 @@
         "fr": ["potion d'expérience"],
         "es": ["Poción de experiencia"],
         "pt-BR": ["poção de experiência"],
-        "it": ["pozione dell'esperienza"]
+        "it": ["pozione dell'esperienza"],
+        "nl": ["Toverdrank van ervaring"]
       }
     },
     {
@@ -1787,7 +1871,8 @@
         "fr": ["potion de froid"],
         "es": ["Poción de escarcha"],
         "pt-BR": ["poção gélida"],
-        "it": ["pozione del congelamento"]
+        "it": ["pozione del congelamento"],
+        "nl": ["Toverdrank van vorst"]
       }
     },
     {
@@ -1803,7 +1888,8 @@
         "fr": ["potion de soins"],
         "es": ["Poción de curación"],
         "pt-BR": ["poção da cura"],
-        "it": ["pozione della guarigione"]
+        "it": ["pozione della guarigione"],
+        "nl": ["Toverdrank van genezing"]
       }
     },
     {
@@ -1819,7 +1905,8 @@
         "fr": ["potion d'invisibilité"],
         "es": ["Poción de invisibilidad"],
         "pt-BR": ["poção de invisibilidade"],
-        "it": ["pozione dell'invisibilità"]
+        "it": ["pozione dell'invisibilità"],
+        "nl": ["Toverdrank van onzichtbaarheid"]
       }
     },
     {
@@ -1835,7 +1922,8 @@
         "fr": ["potion de lévitation"],
         "es": ["Poción de levitación"],
         "pt-BR": ["poção de levitação"],
-        "it": ["pozione della levitazione"]
+        "it": ["pozione della levitazione"],
+        "nl": ["Toverdrank van levitatie"]
       }
     },
     {
@@ -1851,7 +1939,8 @@
         "fr": ["potion de feu liquide"],
         "es": ["Poción de llama líquida"],
         "pt-BR": ["poção da chama líquida"],
-        "it": ["pozione della fiamma liquida"]
+        "it": ["pozione della fiamma liquida"],
+        "nl": ["Toverdrank van vloeibare vlam"]
       }
     },
     {
@@ -1867,7 +1956,8 @@
         "fr": ["Potion de Vigueur"],
         "es": ["Poción de Poder"],
         "pt-BR": ["Poção de Poder"],
-        "it": ["pozione del vigore"]
+        "it": ["pozione del vigore"],
+        "nl": ["Toverdrank van macht"]
       }
     },
     {
@@ -1883,7 +1973,8 @@
         "fr": ["potion de vision spirituelle"],
         "es": ["Poción de visión mental"],
         "pt-BR": ["poção de visão mental"],
-        "it": ["pozione della visione mentale"]
+        "it": ["pozione della visione mentale"],
+        "nl": ["Toverdrank van geestzicht"]
       }
     },
     {
@@ -1899,7 +1990,8 @@
         "fr": ["potion de gaz paralysant"],
         "es": ["Poción de gas paralizante"],
         "pt-BR": ["poção de gás paralítico"],
-        "it": ["pozione del gas paralizzante"]
+        "it": ["pozione del gas paralizzante"],
+        "nl": ["Toverdrank van verlammend gas"]
       }
     },
     {
@@ -1915,7 +2007,8 @@
         "fr": ["Potion de Purification"],
         "es": ["Poción de Purificación"],
         "pt-BR": ["Poção da Purificação"],
-        "it": ["pozione della purificazione"]
+        "it": ["pozione della purificazione"],
+        "nl": ["Toverdrank van zuivering"]
       }
     },
     {
@@ -1931,7 +2024,8 @@
         "fr": ["potion de force"],
         "es": ["Poción de fuerza"],
         "pt-BR": ["poção da força"],
-        "it": ["pozione della forza", "pozioni della forza"]
+        "it": ["pozione della forza", "pozioni della forza"],
+        "nl": ["Toverdrank van kracht"]
       }
     },
     {
@@ -1947,7 +2041,8 @@
         "fr": ["potion de gaz toxique"],
         "es": ["Poción de gas tóxico"],
         "pt-BR": ["poção de gás tóxico"],
-        "it": ["pozione del gas tossico"]
+        "it": ["pozione del gas tossico"],
+        "nl": ["Toverdrank van giftig gas"]
       }
     },
     {
@@ -1963,7 +2058,8 @@
         "fr": ["bâton"],
         "es": ["bastón"],
         "pt-BR": ["bastão"],
-        "it": ["bastone ferrato"]
+        "it": ["bastone ferrato"],
+        "nl": ["vechtstok"]
       },
       "from": {
         "es": "自译"
@@ -1982,7 +2078,8 @@
         "fr": ["ration de nourriture"],
         "es": ["ración de comida"],
         "pt-BR": ["ração"],
-        "it": ["razione di cibo"]
+        "it": ["razione di cibo"],
+        "nl": ["voedselrantsoen"]
       }
     },
     {
@@ -1998,7 +2095,8 @@
         "fr": ["anneau de précision"],
         "es": ["anillo de precisión"],
         "pt-BR": ["anel da precisão"],
-        "it": ["anello della precisione"]
+        "it": ["anello della precisione"],
+        "nl": ["Ring van nauwkeurigheid"]
       },
       "from": {
         "fr": "自译"
@@ -2017,7 +2115,8 @@
         "fr": ["Anneau de détection"],
         "es": ["Anillo de Detección"],
         "pt-BR": ["Anel de Detecção"],
-        "it": ["anello del rilevamento"]
+        "it": ["anello del rilevamento"],
+        "nl": ["Ring van detectie"]
       },
       "from": {
         "ja": "自译"
@@ -2046,7 +2145,8 @@
         "fr": ["anneau des éléments"],
         "es": ["anillo de los elementos"],
         "pt-BR": ["anel dos elementos"],
-        "it": ["anello degli elementi"]
+        "it": ["anello degli elementi"],
+        "nl": ["Ring van de elementen"]
       },
       "from": {
         "fr": "自译"
@@ -2065,7 +2165,8 @@
         "fr": ["anneau d'évasion"],
         "es": ["anillo de evasión"],
         "pt-BR": ["anel da evasão"],
-        "it": ["anello dell'evasione"]
+        "it": ["anello dell'evasione"],
+        "nl": ["Ring van ontwijking"]
       },
       "from": {
         "fr": "自译"
@@ -2084,7 +2185,8 @@
         "fr": ["Anneau du marchandeur"],
         "es": ["Anillo del Regateador"],
         "pt-BR": ["Anel da Barganha"],
-        "it": ["anello del mercanteggio"]
+        "it": ["anello del mercanteggio"],
+        "nl": ["Ring van de Afdinger"]
       },
       "from": {
         "zh-Hant": "自译",
@@ -2104,7 +2206,8 @@
         "fr": ["anneau de célérité"],
         "es": ["anillo de velocidad"],
         "pt-BR": ["anel da pressa"],
-        "it": ["anello della fretta"]
+        "it": ["anello della fretta"],
+        "nl": ["Ring van haast"]
       },
       "from": {
         "fr": "自译"
@@ -2123,7 +2226,8 @@
         "fr": ["Anneau d'herboriste"],
         "es": ["Anillo del Herbalismo"],
         "pt-BR": ["Anel das Ervas"],
-        "it": ["anello dell'erboristeria"]
+        "it": ["anello dell'erboristeria"],
+        "nl": ["Ring van kruidkunde"]
       },
       "from": {
         "ja": "自译"
@@ -2142,7 +2246,8 @@
         "fr": ["Anneau de régénération"],
         "es": ["Anillo de Remendadura"],
         "pt-BR": ["Anel da Regeneração"],
-        "it": ["anello della rigenerazione"]
+        "it": ["anello della rigenerazione"],
+        "nl": ["Ring van herstel"]
       },
       "from": {
         "ja": "自译"
@@ -2164,7 +2269,8 @@
         "fr": ["Anneau de pouvoir"],
         "es": ["Anillo de Poder"],
         "pt-BR": ["Anel do Poder"],
-        "it": ["anello del potere"]
+        "it": ["anello del potere"],
+        "nl": ["Ring van macht"]
       },
       "from": {
         "ja": "自译"
@@ -2195,7 +2301,8 @@
         "fr": ["Anneau de satiété"],
         "es": ["Anillo de Saciedad"],
         "pt-BR": ["Anel de Saciedade"],
-        "it": ["anello della sazietà"]
+        "it": ["anello della sazietà"],
+        "nl": ["Ring van verzadiging"]
       },
       "from": {
         "ja": "自译"
@@ -2226,7 +2333,8 @@
         "fr": ["Anneau des ombres"],
         "es": ["Anillo de Sombras"],
         "pt-BR": ["Anel das Sombras"],
-        "it": ["anello dell'ombra"]
+        "it": ["anello dell'ombra"],
+        "nl": ["Ring van schaduwen"]
       },
       "from": {
         "ja": "自译"
@@ -2257,7 +2365,8 @@
         "fr": ["Anneau d'épines"],
         "es": ["Anillo de Espinas"],
         "pt-BR": ["Anel de Espinhos"],
-        "it": ["anello delle spine"]
+        "it": ["anello delle spine"],
+        "nl": ["Ring van doornen"]
       },
       "from": {
         "ja": "自译",
@@ -2277,7 +2386,8 @@
         "fr": ["costume de shinobi"],
         "es": ["ropa de granuja"],
         "pt-BR": ["traje de ladrão"],
-        "it": ["veste da ladro"]
+        "it": ["veste da ladro"],
+        "nl": ["schurkenkleding"]
       },
       "from": {
         "ja": "自译"
@@ -2296,7 +2406,8 @@
         "fr": ["armure d'écailles"],
         "es": ["armadura de escamas"],
         "pt-BR": ["armadura de escamas"],
-        "it": ["armatura a scaglie"]
+        "it": ["armatura a scaglie"],
+        "nl": ["schubbenharnas"]
       }
     },
     {
@@ -2312,7 +2423,8 @@
         "fr": ["étui à parchemins"],
         "es": ["contenedor de pergaminos"],
         "pt-BR": ["canudo de pergaminhos"],
-        "it": ["tubo portapergamene"]
+        "it": ["tubo portapergamene"],
+        "nl": ["rollenkoker"]
       }
     },
     {
@@ -2328,7 +2440,8 @@
         "fr": ["Parchemin de défi"],
         "es": ["Pergamino de Desafío"],
         "pt-BR": ["Pergaminho do Desafio"],
-        "it": ["pergamena della sfida"]
+        "it": ["pergamena della sfida"],
+        "nl": ["Rol van uitdaging"]
       },
       "from": {
         "ja": "自译"
@@ -2343,7 +2456,8 @@
         "ja": ["エンチャントの巻物"],
         "ko": ["마법 부여의 주문서"],
         "ru": ["свиток Зачарования"],
-        "it": ["pergamena dell'incantamento"]
+        "it": ["pergamena dell'incantamento"],
+        "nl": ["Rol van betovering"]
       },
       "from": {
         "zh-Hant": "自译",
@@ -2365,7 +2479,8 @@
         "fr": ["parchemin d'identification"],
         "es": ["pergamino de identificación"],
         "pt-BR": ["pergaminho de identificação"],
-        "it": ["pergamena dell'identificazione", "pergamene dell'identificazione"]
+        "it": ["pergamena dell'identificazione", "pergamene dell'identificazione"],
+        "nl": ["Rol van identificatie"]
       }
     },
     {
@@ -2381,7 +2496,8 @@
         "fr": ["parchemin de berceuse"],
         "es": ["pergamino de canción de cuna"],
         "pt-BR": ["pergaminho do acalento"],
-        "it": ["pergamena della ninna nanna"]
+        "it": ["pergamena della ninna nanna"],
+        "nl": ["Rol van het slaaplied"]
       }
     },
     {
@@ -2397,7 +2513,8 @@
         "fr": ["parchemin de cartographie magique"],
         "es": ["pergamino de mapeo mágico"],
         "pt-BR": ["pergaminho de mapeamento mágico"],
-        "it": ["pergamena della mappatura magica", "pergamene della mappatura magica"]
+        "it": ["pergamena della mappatura magica", "pergamene della mappatura magica"],
+        "nl": ["Rol van magische kaartkennis"]
       },
       "replaces": {
         "zh-Hans": ["魔法地图卷轴"]
@@ -2416,7 +2533,8 @@
         "fr": ["parchemin d'image-miroir"],
         "es": ["pergamino de reflejo"],
         "pt-BR": ["pergaminho da imagem espelhada"],
-        "it": ["pergamena dell'immagine speculare"]
+        "it": ["pergamena dell'immagine speculare"],
+        "nl": ["Rol van het spiegelbeeld"]
       }
     },
     {
@@ -2432,7 +2550,8 @@
         "fr": ["Parchemin de rafale psionique"],
         "es": ["Pergamino de estallido Psiónico"],
         "pt-BR": ["Pergaminho de Explosão Psiônica"],
-        "it": ["pergamena dell'esplosione psionica"]
+        "it": ["pergamena dell'esplosione psionica"],
+        "nl": ["Rol van de psionische schok"]
       },
       "from": {
         "ja": "自译"
@@ -2451,7 +2570,8 @@
         "fr": ["parchemin de rechargement"],
         "es": ["pergamino de recarga"],
         "pt-BR": ["pergaminho da recarga"],
-        "it": ["pergamena della ricarica"]
+        "it": ["pergamena della ricarica"],
+        "nl": ["Rol van opladen"]
       }
     },
     {
@@ -2467,7 +2587,8 @@
         "fr": ["parchemin de purification"],
         "es": ["pergamino de eliminar maldición"],
         "pt-BR": ["pergaminho de remover maldição"],
-        "it": ["pergamena della rimozione delle maledizioni"]
+        "it": ["pergamena della rimozione delle maledizioni"],
+        "nl": ["Rol van vloekverwijdering"]
       }
     },
     {
@@ -2483,7 +2604,8 @@
         "fr": ["parchemin de téléportation"],
         "es": ["pergamino de teletransporte"],
         "pt-BR": ["pergaminho de teletransportação"],
-        "it": ["pergamena del teletrasporto"]
+        "it": ["pergamena del teletrasporto"],
+        "nl": ["Rol van teleportatie"]
       }
     },
     {
@@ -2499,7 +2621,8 @@
         "fr": ["parchemin de terreur"],
         "es": ["pergamino de terror"],
         "pt-BR": ["pergaminho do terror"],
-        "it": ["pergamena del terrore"]
+        "it": ["pergamena del terrore"],
+        "nl": ["Rol van terreur"]
       }
     },
     {
@@ -2515,7 +2638,8 @@
         "fr": ["parchemin d'amélioration"],
         "es": ["pergamino de mejora"],
         "pt-BR": ["Pergaminho do Aprimoramento"],
-        "it": ["pergamena del miglioramento", "pergamene del miglioramento"]
+        "it": ["pergamena del miglioramento", "pergamene del miglioramento"],
+        "nl": ["Rol van verbetering"]
       }
     },
     {
@@ -2531,7 +2655,8 @@
         "ja": ["殲滅の巻物"],
         "ko": ["말살의 주문서"],
         "ru": ["свиток Уничтожения"],
-        "it": ["pergamena dello sterminio"]
+        "it": ["pergamena dello sterminio"],
+        "nl": ["Rol van uitroeiing"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -2561,7 +2686,8 @@
         "fr": ["Poche à graines"],
         "es": ["bolsa de semillas"],
         "pt-BR": ["bolsa de sementes"],
-        "it": ["sacchetto dei semi"]
+        "it": ["sacchetto dei semi"],
+        "nl": ["zaadzakje"]
       }
     },
     {
@@ -2577,7 +2703,8 @@
         "fr": ["épée courte"],
         "es": ["espada corta"],
         "pt-BR": ["Espada Curta"],
-        "it": ["spada corta"]
+        "it": ["spada corta"],
+        "nl": ["kort zwaard", "korte zwaard"]
       }
     },
     {
@@ -2590,7 +2717,8 @@
         "ko": ["수리검"],
         "ru": ["сюрикен"],
         "de": ["Wurfstern"],
-        "it": ["shuriken"]
+        "it": ["shuriken"],
+        "nl": ["werpster"]
       }
     },
     {
@@ -2606,7 +2734,8 @@
         "fr": ["clé squelette"],
         "es": ["llave maestra"],
         "pt-BR": ["chave mestra"],
-        "it": ["chiave a teschio"]
+        "it": ["chiave a teschio"],
+        "nl": ["schedelsleutel"]
       },
       "from": {
         "fr": "自译",
@@ -2626,7 +2755,8 @@
         "fr": ["lance"],
         "es": ["pica"],
         "pt-BR": ["lança"],
-        "it": ["lancia"]
+        "it": ["lancia"],
+        "nl": ["speer"]
       },
       "sentences": false
     },
@@ -2643,7 +2773,8 @@
         "fr": ["épée"],
         "es": ["espada"],
         "pt-BR": ["espada"],
-        "it": ["spada"]
+        "it": ["spada"],
+        "nl": ["zwaard"]
       },
       "sentences": false
     },
@@ -2659,7 +2790,8 @@
         "de": ["Tomahawk"],
         "es": ["hacha arrojadiza"],
         "pt-BR": ["machadinha"],
-        "it": ["tomahawk"]
+        "it": ["tomahawk"],
+        "nl": ["tomahawk"]
       }
     },
     {
@@ -2675,7 +2807,8 @@
         "fr": ["Manuel de spécialisation"],
         "es": ["Tomo de Maestría"],
         "pt-BR": ["Livro Mestre"],
-        "it": ["tomo della maestria"]
+        "it": ["tomo della maestria"],
+        "nl": ["Boek van Meesterschap"]
       }
     },
     {
@@ -2685,7 +2818,8 @@
         "zh-Hans": ["改修之书"],
         "ko": ["재전직의 서"],
         "ru": ["Том Переобучения"],
-        "it": ["tomo della rimaestria"]
+        "it": ["tomo della rimaestria"],
+        "nl": ["Boek van Hermeestering"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -2706,7 +2840,8 @@
         "fr": ["torche"],
         "es": ["antorcha"],
         "pt-BR": ["tocha"],
-        "it": ["torcia"]
+        "it": ["torcia"],
+        "nl": ["fakkel"]
       },
       "sentences": false
     },
@@ -2723,7 +2858,8 @@
         "fr": ["Hotte à baguettes"],
         "es": ["funda para varita"],
         "pt-BR": ["estojo de varinhas"],
-        "it": ["custodia per bacchette"]
+        "it": ["custodia per bacchette"],
+        "nl": ["toverstafhouder"]
       },
       "from": {
         "fr": "自译"
@@ -2742,7 +2878,8 @@
         "fr": ["Baguette d'amok"],
         "es": ["Varita de Locura"],
         "pt-BR": ["Varinha de Fúria"],
-        "it": ["bacchetta della follia"]
+        "it": ["bacchetta della follia"],
+        "nl": ["Toverstaf van razernij"]
       }
     },
     {
@@ -2758,7 +2895,8 @@
         "fr": ["Baguette d'avalanche"],
         "es": ["Varita de Avalancha"],
         "pt-BR": ["Varinha de Avalanche"],
-        "it": ["bacchetta della valanga"]
+        "it": ["bacchetta della valanga"],
+        "nl": ["Toverstaf van de lawine"]
       }
     },
     {
@@ -2774,7 +2912,8 @@
         "fr": ["Baguette de clignement"],
         "es": ["Varita de Destello"],
         "pt-BR": ["Varinha de Clarão"],
-        "it": ["bacchetta del balzo"]
+        "it": ["bacchetta del balzo"],
+        "nl": ["Toverstaf van de flitssprong"]
       }
     },
     {
@@ -2790,7 +2929,8 @@
         "fr": ["baguette de désintégration"],
         "es": ["varita de desintegración"],
         "pt-BR": ["varinha de desintegração"],
-        "it": ["bacchetta della disintegrazione"]
+        "it": ["bacchetta della disintegrazione"],
+        "nl": ["Toverstaf van desintegratie"]
       }
     },
     {
@@ -2806,7 +2946,8 @@
         "fr": ["Baguette de feu"],
         "es": ["Varita de Fuego"],
         "pt-BR": ["Varinha de Fogo"],
-        "it": ["bacchetta del dardo di fuoco"]
+        "it": ["bacchetta del dardo di fuoco"],
+        "nl": ["Toverstaf van de vuurschicht"]
       }
     },
     {
@@ -2822,7 +2963,8 @@
         "fr": ["Baguette de troupeau"],
         "es": ["Varita de Rebaño"],
         "pt-BR": ["Varinha do Rebanho"],
-        "it": ["bacchetta del gregge"]
+        "it": ["bacchetta del gregge"],
+        "nl": ["Toverstaf van de kudde"]
       }
     },
     {
@@ -2838,7 +2980,8 @@
         "fr": ["baguette de foudre"],
         "es": ["varita de relámpago"],
         "pt-BR": ["varinha do relâmpago"],
-        "it": ["bacchetta del fulmine"]
+        "it": ["bacchetta del fulmine"],
+        "nl": ["Toverstaf van de bliksem"]
       },
       "except": [
         {
@@ -2865,7 +3008,8 @@
         "fr": ["baguette de projectile magique"],
         "es": ["varita de proyectiles mágicos"],
         "pt-BR": ["varinha de míssil mágico"],
-        "it": ["bacchetta del missile magico"]
+        "it": ["bacchetta del missile magico"],
+        "nl": ["Toverstaf van het magisch projectiel"]
       }
     },
     {
@@ -2881,7 +3025,8 @@
         "fr": ["Baguette de poison"],
         "es": ["Varita de Veneno"],
         "pt-BR": ["Varinha de Veneno"],
-        "it": ["bacchetta del veleno"]
+        "it": ["bacchetta del veleno"],
+        "nl": ["Toverstaf van gif"]
       }
     },
     {
@@ -2891,7 +3036,8 @@
         "zh-Hans": ["取物法杖"],
         "ko": ["포착의 마법 막대"],
         "ru": ["палочка Досягаемости"],
-        "it": ["bacchetta della presa"]
+        "it": ["bacchetta della presa"],
+        "nl": ["Toverstaf van het bereik"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -2912,7 +3058,8 @@
         "fr": ["baguette de repousse"],
         "es": ["varita de recrecimiento"],
         "pt-BR": ["varinha da maturação"],
-        "it": ["bacchetta della ricrescita"]
+        "it": ["bacchetta della ricrescita"],
+        "nl": ["Toverstaf van hergroei"]
       }
     },
     {
@@ -2928,7 +3075,8 @@
         "fr": ["Baguette de lenteur"],
         "es": ["Varita de Lentitud"],
         "pt-BR": ["Varinha da Lentidão"],
-        "it": ["bacchetta della lentezza"]
+        "it": ["bacchetta della lentezza"],
+        "nl": ["Toverstaf van vertraging"]
       }
     },
     {
@@ -2944,7 +3092,8 @@
         "fr": ["Baguette de téléportation"],
         "es": ["Varita de Teletransportación"],
         "pt-BR": ["Varinha do Teleporte"],
-        "it": ["bacchetta del teletrasporto"]
+        "it": ["bacchetta del teletrasporto"],
+        "nl": ["Toverstaf van teleportatie"]
       }
     },
     {
@@ -2960,7 +3109,8 @@
         "fr": ["marteau de guerre"],
         "es": ["martillo de guerra"],
         "pt-BR": ["martelo de guerra"],
-        "it": ["martello da guerra"]
+        "it": ["martello da guerra"],
+        "nl": ["oorlogshamer"]
       }
     },
     {
@@ -2976,7 +3126,8 @@
         "fr": ["armure du guerrier"],
         "es": ["armadura de guerrero"],
         "pt-BR": ["armadura do guerreiro"],
-        "it": ["armatura del guerriero"]
+        "it": ["armatura del guerriero"],
+        "nl": ["krijgersharnas"]
       },
       "from": {
         "ja": "自译"
@@ -2995,7 +3146,8 @@
         "fr": ["Pierre d'équilibre"],
         "es": ["piedra pesada"],
         "pt-BR": ["pedra de amolar"],
-        "it": ["pietra bilanciante"]
+        "it": ["pietra bilanciante"],
+        "nl": ["gewichtssteen"]
       },
       "replaces": {
         "zh-Hans": ["强化石"]
@@ -3014,7 +3166,8 @@
         "fr": ["scorpion acide"],
         "es": ["escorpión ácido"],
         "pt-BR": ["escorpião ácido"],
-        "it": ["scorpione acido"]
+        "it": ["scorpione acido"],
+        "nl": ["zure schorpioen"]
       }
     },
     {
@@ -3030,7 +3183,8 @@
         "fr": ["rat albinos"],
         "es": ["rata albina"],
         "pt-BR": ["rato albino"],
-        "it": ["ratto albino"]
+        "it": ["ratto albino"],
+        "nl": ["albinorat"]
       }
     },
     {
@@ -3046,7 +3200,8 @@
         "fr": ["statue animée"],
         "es": ["estatua animada"],
         "pt-BR": ["estátua animada"],
-        "it": ["statua animata"]
+        "it": ["statua animata"],
+        "nl": ["levend standbeeld"]
       }
     },
     {
@@ -3062,7 +3217,8 @@
         "fr": ["poing enflammé"],
         "es": ["puño ardiente"],
         "pt-BR": ["punho flamejante"],
-        "it": ["pugno ardente"]
+        "it": ["pugno ardente"],
+        "nl": ["brandende vuist"]
       }
     },
     {
@@ -3078,7 +3234,8 @@
         "fr": ["araignée des cavernes"],
         "es": ["araña de cueva"],
         "pt-BR": ["aranha da caverna"],
-        "it": ["ragno delle caverne"]
+        "it": ["ragno delle caverne"],
+        "nl": ["grotspinner"]
       }
     },
     {
@@ -3094,7 +3251,8 @@
         "fr": ["bandit fou"],
         "es": ["bandido loco"],
         "pt-BR": ["Bandido Louco"],
-        "it": ["bandito pazzo"]
+        "it": ["bandito pazzo"],
+        "nl": ["krankzinnige bandiet"]
       }
     },
     {
@@ -3110,7 +3268,8 @@
         "fr": ["voleur fou"],
         "es": ["ladrón loco"],
         "pt-BR": ["ladrão louco"],
-        "it": ["ladro pazzo"]
+        "it": ["ladro pazzo"],
+        "nl": ["krankzinnige dief"]
       }
     },
     {
@@ -3120,7 +3279,8 @@
         "zh-Hans": ["诅咒化身"],
         "ko": ["저주의 화신"],
         "ru": ["воплощение проклятия"],
-        "it": ["personificazione della maledizione"]
+        "it": ["personificazione della maledizione"],
+        "nl": ["belichaming van de vloek"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -3141,7 +3301,8 @@
         "fr": ["DM-300"],
         "es": ["DM-300"],
         "pt-BR": ["DM-300"],
-        "it": ["DM-300"]
+        "it": ["DM-300"],
+        "nl": ["DM-300"]
       }
     },
     {
@@ -3151,7 +3312,8 @@
         "zh-Hans": ["DM-350"],
         "ko": ["DM-350"],
         "ru": ["DM-350"],
-        "it": ["DM-350"]
+        "it": ["DM-350"],
+        "nl": ["DM-350"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -3172,7 +3334,8 @@
         "fr": ["moine nain"],
         "es": ["enano monje"],
         "pt-BR": ["monge anão"],
-        "it": ["nano monaco"]
+        "it": ["nano monaco"],
+        "nl": ["dwergenmonnik"]
       }
     },
     {
@@ -3188,7 +3351,8 @@
         "fr": ["nain sorcier"],
         "es": ["enano brujo"],
         "pt-BR": ["anão bruxo"],
-        "it": ["nano stregone"]
+        "it": ["nano stregone"],
+        "nl": ["dwergheksenmeester"]
       }
     },
     {
@@ -3198,7 +3362,8 @@
         "zh-Hans": ["Yog-Dzewa的回响"],
         "ko": ["요그-제바의 메아리"],
         "ru": ["эхо Йог-Джева"],
-        "it": ["eco di Yog-Dzewa"]
+        "it": ["eco di Yog-Dzewa"],
+        "nl": ["echo van Yog-Dzewa"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -3219,7 +3384,8 @@
         "fr": ["œil maléfique"],
         "es": ["ojo del mal"],
         "pt-BR": ["Olho Demoníaco"],
-        "it": ["occhio maligno"]
+        "it": ["occhio maligno"],
+        "nl": ["kwaadaardig oog"]
       }
     },
     {
@@ -3235,7 +3401,8 @@
         "fr": ["rat fétide"],
         "es": ["rata fétida"],
         "pt-BR": ["Rato fétido"],
-        "it": ["ratto fetido"]
+        "it": ["ratto fetido"],
+        "nl": ["stinkende rat"]
       }
     },
     {
@@ -3251,7 +3418,8 @@
         "fr": ["élémentaire de feu"],
         "es": ["elemental de fuego"],
         "pt-BR": ["elemental de fogo"],
-        "it": ["elementale del fuoco"]
+        "it": ["elementale del fuoco"],
+        "nl": ["vuurelementaal"]
       },
       "replaces": {
         "zh-Hans": ["火元素"]
@@ -3270,7 +3438,8 @@
         "fr": ["piranha géant"],
         "es": ["piraña gigante"],
         "pt-BR": ["piranha gigante"],
-        "it": ["piranha gigante"]
+        "it": ["piranha gigante"],
+        "nl": ["gigantische piranha"]
       }
     },
     {
@@ -3286,7 +3455,8 @@
         "fr": ["brute gnoll"],
         "es": ["gnoll fiero"],
         "pt-BR": ["Gnoll Bruto"],
-        "it": ["gnoll bruto"]
+        "it": ["gnoll bruto"],
+        "nl": ["gnollbruut"]
       }
     },
     {
@@ -3302,7 +3472,8 @@
         "fr": ["éclaireur gnoll"],
         "es": ["gnoll explorador"],
         "pt-BR": ["Gnoll explorador"],
-        "it": ["gnoll esploratore"]
+        "it": ["gnoll esploratore"],
+        "nl": ["gnollverkenner"]
       }
     },
     {
@@ -3318,7 +3489,8 @@
         "fr": ["chaman gnoll"],
         "es": ["gnoll chamán"],
         "pt-BR": ["gnoll xamã"],
-        "it": ["gnoll sciamano"]
+        "it": ["gnoll sciamano"],
+        "nl": ["gnollsjamaan"]
       }
     },
     {
@@ -3334,7 +3506,8 @@
         "fr": ["larve de dieu"],
         "es": ["larva de dios"],
         "pt-BR": ["larva divina"],
-        "it": ["larva del dio"]
+        "it": ["larva del dio"],
+        "nl": ["larve van de god"]
       }
     },
     {
@@ -3349,7 +3522,8 @@
         "de": ["Golem"],
         "es": ["golem"],
         "pt-BR": ["golem"],
-        "it": ["golem"]
+        "it": ["golem"],
+        "nl": ["golem"]
       },
       "from": {
         "es": "自译",
@@ -3369,7 +3543,8 @@
         "fr": ["Goo"],
         "es": ["Gú"],
         "pt-BR": ["Goo"],
-        "it": ["Goo"]
+        "it": ["Goo"],
+        "nl": ["Smurrie"]
       },
       "replaces": {
         "zh-Hans": ["黏咕"]
@@ -3388,7 +3563,8 @@
         "fr": ["Roi des nains"],
         "es": ["Rey de los Enanos"],
         "pt-BR": ["Rei dos Anões"],
-        "it": ["Re dei Nani"]
+        "it": ["Re dei Nani"],
+        "nl": ["Koning der Dwergen"]
       },
       "except": [
         {
@@ -3416,7 +3592,8 @@
         "fr": ["rat marsupial"],
         "es": ["rata marsupial"],
         "pt-BR": ["rato marsupial"],
-        "it": ["ratto marsupiale"]
+        "it": ["ratto marsupiale"],
+        "nl": ["buidelrat"]
       },
       "from": {
         "ja": "自译"
@@ -3429,7 +3606,8 @@
         "zh-Hans": ["天狗的残影"],
         "ko": ["텐구의 잔영"],
         "ru": ["воспоминание о Тенгу"],
-        "it": ["ricordo di Tengu"]
+        "it": ["ricordo di Tengu"],
+        "nl": ["herinnering aan Tengu"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -3450,7 +3628,8 @@
         "fr": ["mimique"],
         "es": ["mímico"],
         "pt-BR": ["mímico"],
-        "it": ["mimic"]
+        "it": ["mimic"],
+        "nl": ["mimic"]
       }
     },
     {
@@ -3465,7 +3644,8 @@
         "de": ["Monster"],
         "fr": ["ennemi"],
         "es": ["enemigo"],
-        "it": ["mostro", "mostri", "nemic"]
+        "it": ["mostro", "mostri", "nemic"],
+        "nl": ["monster"]
       },
       "sentences": false
     },
@@ -3482,7 +3662,8 @@
         "fr": ["poing pourrissant"],
         "es": ["puño podrido"],
         "pt-BR": ["punho pútrido"],
-        "it": ["pugno putrefatto"]
+        "it": ["pugno putrefatto"],
+        "nl": ["rottende vuist"]
       }
     },
     {
@@ -3498,7 +3679,8 @@
         "fr": ["scorpion"],
         "es": ["escorpión"],
         "pt-BR": ["escorpião"],
-        "it": ["scorpione"]
+        "it": ["scorpione"],
+        "nl": ["schorpioen"]
       }
     },
     {
@@ -3514,7 +3696,8 @@
         "fr": ["moine supérieur"],
         "es": ["monje mayor"],
         "pt-BR": ["monge sênior"],
-        "it": ["monaco anziano"]
+        "it": ["monaco anziano"],
+        "nl": ["seniormonnik"]
       }
     },
     {
@@ -3530,7 +3713,8 @@
         "fr": ["crabe d'égout"],
         "es": ["cangrejo de alcantarilla"],
         "pt-BR": ["caranguejo de esgoto"],
-        "it": ["granchio delle fogne"]
+        "it": ["granchio delle fogne"],
+        "nl": ["rioolkrab"]
       }
     },
     {
@@ -3546,7 +3730,8 @@
         "fr": ["brute en armure"],
         "es": ["bruto blindado"],
         "pt-BR": ["brutamonte blindado"],
-        "it": ["bruto corazzato"]
+        "it": ["bruto corazzato"],
+        "nl": ["bruut met schild"]
       }
     },
     {
@@ -3562,7 +3747,8 @@
         "fr": ["squelette"],
         "es": ["esqueleto"],
         "pt-BR": ["esqueleto"],
-        "it": ["scheletro", "scheletri", "scheletric"]
+        "it": ["scheletro", "scheletri", "scheletric"],
+        "nl": ["skelet"]
       }
     },
     {
@@ -3572,7 +3758,8 @@
         "zh-Hans": ["粘咕的子嗣"],
         "ko": ["구의 새끼"],
         "ru": ["отродье Слизня"],
-        "it": ["progenie di Goo"]
+        "it": ["progenie di Goo"],
+        "nl": ["kroost van Smurrie"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -3593,7 +3780,8 @@
         "fr": ["succube"],
         "es": ["súcubo"],
         "pt-BR": ["súcubo"],
-        "it": ["succuba", "succubi"]
+        "it": ["succuba", "succubi"],
+        "nl": ["succubus"]
       }
     },
     {
@@ -3609,7 +3797,8 @@
         "fr": ["essaim de mouches"],
         "es": ["enjambre de moscas"],
         "pt-BR": ["enxame de moscas"],
-        "it": ["sciame di mosche"]
+        "it": ["sciame di mosche"],
+        "nl": ["zwerm vliegen"]
       }
     },
     {
@@ -3625,7 +3814,8 @@
         "fr": ["Tengu"],
         "es": ["Tengu"],
         "pt-BR": ["Tengu"],
-        "it": ["Tengu"]
+        "it": ["Tengu"],
+        "nl": ["Tengu"]
       }
     },
     {
@@ -3641,7 +3831,8 @@
         "fr": ["mort-vivant nain"],
         "es": ["enano no-muerto"],
         "pt-BR": ["anão morto-vivo"],
-        "it": ["nano non-morto", "nani non-morti"]
+        "it": ["nano non-morto", "nani non-morti"],
+        "nl": ["ondode dwerg"]
       }
     },
     {
@@ -3651,7 +3842,8 @@
         "zh-Hans": ["亡灵矮人国王"],
         "ko": ["언데드 드워프 왕"],
         "ru": ["мёртвый Царь Дворфов"],
-        "it": ["Re dei Nani non-morto"]
+        "it": ["Re dei Nani non-morto"],
+        "nl": ["ondode Koning der Dwergen"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -3672,7 +3864,8 @@
         "fr": ["chauve-souris vampire"],
         "es": ["murciélago vampiro"],
         "pt-BR": ["Morcego Vampiro"],
-        "it": ["pipistrello vampiro"]
+        "it": ["pipistrello vampiro"],
+        "nl": ["vampiervleermuis"]
       }
     },
     {
@@ -3688,7 +3881,8 @@
         "fr": ["spectre"],
         "es": ["espectro"],
         "pt-BR": ["espectro"],
-        "it": ["spettro"]
+        "it": ["spettro"],
+        "nl": ["schim"]
       }
     },
     {
@@ -3704,7 +3898,8 @@
         "fr": ["Yog-Dzewa"],
         "es": ["Yog-Dzewa"],
         "pt-BR": ["Yog-Dzewa"],
-        "it": ["Yog-Dzewa"]
+        "it": ["Yog-Dzewa"],
+        "nl": ["Yog-Dzewa"]
       }
     },
     {
@@ -3720,7 +3915,8 @@
         "fr": ["diablotin ambitieux"],
         "es": ["diablillo ambicioso"],
         "pt-BR": ["imp ambicioso"],
-        "it": ["diavoletto ambizioso"]
+        "it": ["diavoletto ambizioso"],
+        "nl": ["ambitieuze imp"]
       }
     },
     {
@@ -3736,7 +3932,8 @@
         "fr": ["abeille dorée"],
         "es": ["abeja dorada"],
         "pt-BR": ["Abelha Dourada"],
-        "it": ["ape dorata", "api dorate"]
+        "it": ["ape dorata", "api dorate"],
+        "nl": ["gouden bij"]
       },
       "from": {
         "zh-Hant": "自译"
@@ -3755,7 +3952,8 @@
         "fr": ["image miroir"],
         "es": ["reflejo"],
         "pt-BR": ["cópia espelhada"],
-        "it": ["immagine speculare"]
+        "it": ["immagine speculare"],
+        "nl": ["spiegelbeeld"]
       }
     },
     {
@@ -3771,7 +3969,8 @@
         "fr": ["vieux faiseur de baguettes"],
         "es": ["viejo artesano de varitas"],
         "pt-BR": ["Velho Fabricante de Varinhas"],
-        "it": ["vecchio fabbricante di bacchette"]
+        "it": ["vecchio fabbricante di bacchette"],
+        "nl": ["oude toverstafmaker"]
       }
     },
     {
@@ -3787,7 +3986,8 @@
         "fr": ["roi des rats"],
         "es": ["rey rata"],
         "pt-BR": ["rei rato"],
-        "it": ["re dei topi"]
+        "it": ["re dei topi"],
+        "nl": ["rattenkoning"]
       }
     },
     {
@@ -3803,7 +4003,8 @@
         "fr": ["fantôme triste"],
         "es": ["fantasma triste"],
         "pt-BR": ["fantasma triste"],
-        "it": ["fantasma triste"]
+        "it": ["fantasma triste"],
+        "nl": ["droevige geest"]
       }
     },
     {
@@ -3819,7 +4020,8 @@
         "fr": ["marchand"],
         "es": ["tendero"],
         "pt-BR": ["vendedor"],
-        "it": ["negoziante"]
+        "it": ["negoziante"],
+        "nl": ["winkelier"]
       }
     },
     {
@@ -3835,7 +4037,8 @@
         "fr": ["forgeron troll"],
         "es": ["herrero troll"],
         "pt-BR": ["Troll Ferreiro"],
-        "it": ["fabbro troll"]
+        "it": ["fabbro troll"],
+        "nl": ["trollensmid"]
       }
     },
     {
@@ -3851,7 +4054,8 @@
         "fr": ["folie furieuse"],
         "es": ["locura"],
         "pt-BR": ["cólera"],
-        "it": ["frenesia"]
+        "it": ["frenesia"],
+        "nl": ["razend"]
       },
       "sentences": false
     },
@@ -3868,7 +4072,8 @@
         "fr": ["peau d'écorce"],
         "es": ["piel de roble"],
         "pt-BR": ["pele arbórea"],
-        "it": ["pelle coriacea"]
+        "it": ["pelle coriacea"],
+        "nl": ["schorshuid"]
       },
       "sentences": false
     },
@@ -3885,7 +4090,8 @@
         "fr": ["saignement"],
         "es": ["sangrando"],
         "pt-BR": ["sangrando"],
-        "it": ["sanguinante"]
+        "it": ["sanguinante"],
+        "nl": ["bloedend"]
       },
       "sentences": false
     },
@@ -3902,7 +4108,8 @@
         "fr": ["aveuglé"],
         "es": ["cegado"],
         "pt-BR": ["cego"],
-        "it": ["accecato"]
+        "it": ["accecato"],
+        "nl": ["verblind"]
       },
       "from": {
         "pt-BR": "自译"
@@ -3916,7 +4123,8 @@
         "zh-Hans": ["狂怒致盲"],
         "ko": ["분노로 눈이 멂"],
         "ru": ["Ослеплён яростью"],
-        "it": ["accecato dall'ira"]
+        "it": ["accecato dall'ira"],
+        "nl": ["verblind van woede"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -3938,7 +4146,8 @@
         "fr": ["en feu"],
         "es": ["ardiendo"],
         "pt-BR": ["queimando"],
-        "it": ["in fiamme"]
+        "it": ["in fiamme"],
+        "nl": ["brandend"]
       },
       "sentences": false
     },
@@ -3955,7 +4164,8 @@
         "fr": ["vase caustique"],
         "es": ["cieno cáustico"],
         "pt-BR": ["muco cáustico"],
-        "it": ["melma caustica"]
+        "it": ["melma caustica"],
+        "nl": ["bijtend slijm"]
       },
       "sentences": false
     },
@@ -3972,7 +4182,8 @@
         "fr": ["sous le charme"],
         "es": ["encantado"],
         "pt-BR": ["encantado"],
-        "it": ["ammaliato"]
+        "it": ["ammaliato"],
+        "nl": ["bekoord"]
       },
       "sentences": false
     },
@@ -3986,7 +4197,8 @@
         "ko": ["연속 타격"],
         "ru": ["комбо"],
         "de": ["Kombi"],
-        "it": ["combo"]
+        "it": ["combo"],
+        "nl": ["Combo"]
       },
       "sentences": false
     },
@@ -4003,7 +4215,8 @@
         "fr": ["estropié"],
         "es": ["lisiado"],
         "pt-BR": ["aleijado"],
-        "it": ["azzoppato"]
+        "it": ["azzoppato"],
+        "nl": ["kreupel"]
       },
       "sentences": false
     },
@@ -4020,7 +4233,8 @@
         "fr": ["gelé"],
         "es": ["congelado"],
         "pt-BR": ["congelado"],
-        "it": ["congelato"]
+        "it": ["congelato"],
+        "nl": ["bevroren"]
       },
       "sentences": false
     },
@@ -4037,7 +4251,8 @@
         "fr": ["Furieux"],
         "es": ["Furia"],
         "pt-BR": ["Furioso"],
-        "it": ["furia"]
+        "it": ["furia"],
+        "nl": ["Woede"]
       },
       "sentences": false
     },
@@ -4054,7 +4269,8 @@
         "fr": ["faim"],
         "es": ["hambriento"],
         "pt-BR": ["faminto"],
-        "it": ["affamato"]
+        "it": ["affamato"],
+        "nl": ["hongerig"]
       },
       "sentences": false
     },
@@ -4071,7 +4287,8 @@
         "fr": ["illuminé"],
         "es": ["iluminado"],
         "pt-BR": ["iluminado"],
-        "it": ["illuminato"]
+        "it": ["illuminato"],
+        "nl": ["verlicht"]
       },
       "sentences": false
     },
@@ -4082,7 +4299,8 @@
         "zh-Hans": ["气体免疫"],
         "ko": ["가스 면역"],
         "ru": ["Иммунитет к газам"],
-        "it": ["immune ai gas"]
+        "it": ["immune ai gas"],
+        "nl": ["immuun voor gas"]
       },
       "from": {
         "ko": "自译",
@@ -4101,7 +4319,8 @@
         "ru": ["невидим"],
         "de": ["unsichtbar"],
         "pt-BR": ["invisível"],
-        "it": ["invisibile"]
+        "it": ["invisibile"],
+        "nl": ["onzichtbaar"]
       },
       "sentences": false
     },
@@ -4118,7 +4337,8 @@
         "fr": ["en lévitation"],
         "es": ["levitando"],
         "pt-BR": ["levitando"],
-        "it": ["in levitazione"]
+        "it": ["in levitazione"],
+        "nl": ["zwevend"]
       },
       "sentences": false
     },
@@ -4135,7 +4355,8 @@
         "fr": ["vision spirituelle"],
         "es": ["visión mental"],
         "pt-BR": ["visão mental"],
-        "it": ["visione mentale"]
+        "it": ["visione mentale"],
+        "nl": ["geestvisie"]
       }
     },
     {
@@ -4151,7 +4372,8 @@
         "fr": ["paralysé"],
         "es": ["paralizado"],
         "pt-BR": ["paralisado"],
-        "it": ["paralizzato"]
+        "it": ["paralizzato"],
+        "nl": ["verlamd"]
       },
       "sentences": false
     },
@@ -4168,7 +4390,8 @@
         "fr": ["empoisonné"],
         "es": ["envenenado"],
         "pt-BR": ["envenenado"],
-        "it": ["avvelenato"]
+        "it": ["avvelenato"],
+        "nl": ["vergiftigd"]
       },
       "sentences": false
     },
@@ -4185,7 +4408,8 @@
         "fr": ["enraciné"],
         "es": ["enraizado"],
         "pt-BR": ["enraizado"],
-        "it": ["radicato"]
+        "it": ["radicato"],
+        "nl": ["geworteld"]
       },
       "sentences": false
     },
@@ -4202,7 +4426,8 @@
         "fr": ["camouflé dans l’ombre"],
         "es": ["fundido con las sombras"],
         "pt-BR": ["fundido às sombras"],
-        "it": ["fuso con le ombre"]
+        "it": ["fuso con le ombre"],
+        "nl": ["versmolten met schaduw"]
       },
       "sentences": false
     },
@@ -4219,7 +4444,8 @@
         "fr": ["ralenti"],
         "es": ["ralentizado"],
         "pt-BR": ["lentidão"],
-        "it": ["rallentato"]
+        "it": ["rallentato"],
+        "nl": ["vertraagd"]
       },
       "sentences": false
     },
@@ -4236,7 +4462,8 @@
         "fr": ["affamé"],
         "es": ["famélico"],
         "pt-BR": ["morrendo de fome"],
-        "it": ["morendo di fame"]
+        "it": ["morendo di fame"],
+        "nl": ["uitgehongerd"]
       },
       "sentences": false
     },
@@ -4247,7 +4474,8 @@
         "zh-Hans": ["恐惧"],
         "ko": ["공포"],
         "ru": ["ужас"],
-        "it": ["terrore"]
+        "it": ["terrore"],
+        "nl": ["doodsangst"]
       },
       "from": {
         "ko": "自译",
@@ -4268,7 +4496,8 @@
         "fr": ["vertige"],
         "es": ["vértigo"],
         "pt-BR": ["vertigem"],
-        "it": ["vertigini"]
+        "it": ["vertigini"],
+        "nl": ["duizelig"]
       },
       "sentences": false
     },
@@ -4285,7 +4514,8 @@
         "fr": ["affaibli"],
         "es": ["debilitado"],
         "pt-BR": ["enfraquecido"],
-        "it": ["indebolito"]
+        "it": ["indebolito"],
+        "nl": ["verzwakt"]
       },
       "sentences": false
     },
@@ -4296,7 +4526,8 @@
         "zh-Hans": ["狙击标记"],
         "ko": ["저격수의 표식"],
         "ru": ["метка снайпера"],
-        "it": ["nel mirino"]
+        "it": ["nel mirino"],
+        "nl": ["in het vizier"]
       },
       "from": {
         "ko": "自译",
@@ -4311,7 +4542,8 @@
         "zh-Hans": ["献祭标记"],
         "ko": ["제물 표식"],
         "ru": ["метка жертвы"],
-        "it": ["destinato al sacrificio"]
+        "it": ["destinato al sacrificio"],
+        "nl": ["gemerkt"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -4332,7 +4564,8 @@
         "fr": ["Piège d'alarme"],
         "es": ["Trampa de alarma"],
         "pt-BR": ["Armadilha de alarme"],
-        "it": ["trappola d'allarme"]
+        "it": ["trappola d'allarme"],
+        "nl": ["Alarmval"]
       },
       "from": {
         "ja": "自译",
@@ -4355,7 +4588,8 @@
         "fr": ["Chaudron d'alchimie"],
         "es": ["Olla de alquimia"],
         "pt-BR": ["Caldeirão de alquimia"],
-        "it": ["calderone alchemico"]
+        "it": ["calderone alchemico"],
+        "nl": ["Alchemieketel"]
       },
       "from": {
         "zh-Hant": "自译",
@@ -4376,7 +4610,8 @@
         "de": ["Barrikade"],
         "es": ["Barricada"],
         "pt-BR": ["Barricada"],
-        "it": ["barricata"]
+        "it": ["barricata"],
+        "nl": ["Barricade"]
       },
       "sentences": false
     },
@@ -4393,7 +4628,8 @@
         "fr": ["Bibliothèque"],
         "es": ["Estantería"],
         "pt-BR": ["Estante de livros"],
-        "it": ["libreria"]
+        "it": ["libreria"],
+        "nl": ["Boekenkast"]
       },
       "except": [
         {
@@ -4431,7 +4667,8 @@
         "fr": ["Gouffre"],
         "es": ["Abismo"],
         "pt-BR": ["Abismo"],
-        "it": ["baratro"]
+        "it": ["baratro"],
+        "nl": ["Afgrond"]
       },
       "sentences": false
     },
@@ -4448,7 +4685,8 @@
         "fr": ["Porte close"],
         "es": ["Puerta cerrada"],
         "pt-BR": ["Porta fechada"],
-        "it": ["porta chiusa"]
+        "it": ["porta chiusa"],
+        "nl": ["Gesloten deur"]
       }
     },
     {
@@ -4464,7 +4702,8 @@
         "fr": ["Lave froide"],
         "es": ["Lava fría"],
         "pt-BR": ["Lava fria"],
-        "it": ["lava fredda"]
+        "it": ["lava fredda"],
+        "nl": ["Koude lava"]
       }
     },
     {
@@ -4480,7 +4719,8 @@
         "fr": ["Entrée de l'étage"],
         "es": ["Entrada del piso"],
         "pt-BR": ["Entrada do andar"],
-        "it": ["ingresso del piano"]
+        "it": ["ingresso del piano"],
+        "nl": ["Ingang van de verdieping"]
       }
     },
     {
@@ -4496,7 +4736,8 @@
         "fr": ["Sortie de l'étage"],
         "es": ["Salida del piso"],
         "pt-BR": ["Saída do andar"],
-        "it": ["uscita del piano"]
+        "it": ["uscita del piano"],
+        "nl": ["Uitgang van de verdieping"]
       }
     },
     {
@@ -4512,7 +4753,8 @@
         "fr": ["Braisechampignon"],
         "es": ["Hongos de ascuas"],
         "pt-BR": ["Fungo-cinza"],
-        "it": ["fungobrace"]
+        "it": ["fungobrace"],
+        "nl": ["Sintelfungi"]
       }
     },
     {
@@ -4528,7 +4770,8 @@
         "fr": ["Braisemousse"],
         "es": ["Musgo de ascuas"],
         "pt-BR": ["Musgo-cinza"],
-        "it": ["muschiobrace"]
+        "it": ["muschiobrace"],
+        "nl": ["Sintelmos"]
       }
     },
     {
@@ -4544,7 +4787,8 @@
         "fr": ["Braises"],
         "es": ["Brasas"],
         "pt-BR": ["Brasas"],
-        "it": ["braci"]
+        "it": ["braci"],
+        "nl": ["Sintels"]
       },
       "sentences": false
     },
@@ -4561,7 +4805,8 @@
         "fr": ["Puits vide"],
         "es": ["Pozo vacío"],
         "pt-BR": ["Poço vazio"],
-        "it": ["pozzo vuoto"]
+        "it": ["pozzo vuoto"],
+        "nl": ["Lege put"]
       }
     },
     {
@@ -4577,7 +4822,8 @@
         "fr": ["Piège de feu"],
         "es": ["Trampa de fuego"],
         "pt-BR": ["Armadilha de fogo"],
-        "it": ["trappola di fuoco"]
+        "it": ["trappola di fuoco"],
+        "nl": ["Vuurval"]
       }
     },
     {
@@ -4593,7 +4839,8 @@
         "fr": ["Sol"],
         "es": ["Suelo"],
         "pt-BR": ["Chão"],
-        "it": ["pavimento"]
+        "it": ["pavimento"],
+        "nl": ["Vloer"]
       },
       "from": {
         "de": "自译"
@@ -4613,7 +4860,8 @@
         "fr": ["Mousse fluorescente"],
         "es": ["Musgo fluorescente"],
         "pt-BR": ["Musgo fluorescente"],
-        "it": ["muschio fluorescente"]
+        "it": ["muschio fluorescente"],
+        "nl": ["Fluorescerend mos"]
       }
     },
     {
@@ -4629,7 +4877,8 @@
         "fr": ["Champignons fluorescents"],
         "es": ["Hongos fluorescentes"],
         "pt-BR": ["Cogumelos fluorescentes"],
-        "it": ["funghi fluorescenti"]
+        "it": ["funghi fluorescenti"],
+        "nl": ["Fluorescerende paddenstoelen"]
       }
     },
     {
@@ -4645,7 +4894,8 @@
         "fr": ["Herbe"],
         "es": ["Hierba"],
         "pt-BR": ["Grama"],
-        "it": ["erba"]
+        "it": ["erba"],
+        "nl": ["Gras"]
       },
       "sentences": false
     },
@@ -4662,7 +4912,8 @@
         "fr": ["Piège agrippant"],
         "es": ["trampa atrapadora"],
         "pt-BR": ["armadilha agarradora"],
-        "it": ["trappola a tagliola"]
+        "it": ["trappola a tagliola"],
+        "nl": ["Klemval"]
       }
     },
     {
@@ -4678,7 +4929,8 @@
         "fr": ["Grandes fleurs épanouies"],
         "es": ["Altas flores florecientes"],
         "pt-BR": ["Flores altas desabrochando"],
-        "it": ["alti fiori sbocciati"]
+        "it": ["alti fiori sbocciati"],
+        "nl": ["Hoogbloeiende bloemen"]
       }
     },
     {
@@ -4694,7 +4946,8 @@
         "fr": ["Hautes herbes"],
         "es": ["Hierba alta"],
         "pt-BR": ["Grama alta"],
-        "it": ["erba alta"]
+        "it": ["erba alta"],
+        "nl": ["Hoog gras"]
       }
     },
     {
@@ -4710,7 +4963,8 @@
         "fr": ["Piège de foudre"],
         "es": ["trampa eléctrica"],
         "pt-BR": ["Armadilha de raios"],
-        "it": ["trappola fulminante"]
+        "it": ["trappola fulminante"],
+        "nl": ["Bliksemval"]
       }
     },
     {
@@ -4726,7 +4980,8 @@
         "fr": ["Sortie de l'étage verrouillée"],
         "es": ["Salida del piso bloqueada"],
         "pt-BR": ["Saída do andar trancada"],
-        "it": ["uscita del piano bloccata"]
+        "it": ["uscita del piano bloccata"],
+        "nl": ["Afgesloten uitgang van de verdieping"]
       }
     },
     {
@@ -4742,7 +4997,8 @@
         "fr": ["Porte verrouillée"],
         "es": ["Puerta cerrada con llave"],
         "pt-BR": ["Porta trancada"],
-        "it": ["porta chiusa a chiave"]
+        "it": ["porta chiusa a chiave"],
+        "nl": ["Afgesloten deur"]
       }
     },
     {
@@ -4758,7 +5014,8 @@
         "fr": ["Eau sombre"],
         "es": ["Agua turbia"],
         "pt-BR": ["Água suja"],
-        "it": ["acqua torbida"]
+        "it": ["acqua torbida"],
+        "nl": ["Troebel water"]
       }
     },
     {
@@ -4774,7 +5031,8 @@
         "fr": ["Porte ouverte"],
         "es": ["Puerta abierta"],
         "pt-BR": ["Porta aberta"],
-        "it": ["porta aperta"]
+        "it": ["porta aperta"],
+        "nl": ["Open deur"]
       }
     },
     {
@@ -4790,7 +5048,8 @@
         "fr": ["Piège de gaz paralysants"],
         "es": ["Trampa de gas paralizante"],
         "pt-BR": ["Armadilha de gás paralisante"],
-        "it": ["trappola a gas paralizzante"]
+        "it": ["trappola a gas paralizzante"],
+        "nl": ["Val met verlammend gas"]
       }
     },
     {
@@ -4804,7 +5063,8 @@
         "ru": ["Пьедестал"],
         "de": ["Podest"],
         "fr": ["Piédestal"],
-        "it": ["piedistallo"]
+        "it": ["piedistallo"],
+        "nl": ["Voetstuk"]
       },
       "sentences": false
     },
@@ -4821,7 +5081,8 @@
         "fr": ["Pilier"],
         "es": ["Columna"],
         "pt-BR": ["Pilar"],
-        "it": ["pilastro"]
+        "it": ["pilastro"],
+        "nl": ["Pilaar"]
       },
       "sentences": false
     },
@@ -4838,7 +5099,8 @@
         "fr": ["Piège d'aiguilles empoisonnées"],
         "es": ["Trampa de dardo envenenado"],
         "pt-BR": ["Armadilha de dardo venenoso"],
-        "it": ["trappola a dardi avvelenati"]
+        "it": ["trappola a dardi avvelenati"],
+        "nl": ["Val met gifpijlen"]
       },
       "from": {
         "ja": "自译",
@@ -4862,7 +5124,8 @@
         "fr": ["Panneau"],
         "es": ["Señal"],
         "pt-BR": ["Placa"],
-        "it": ["cartello"]
+        "it": ["cartello"],
+        "nl": ["Bord"]
       },
       "sentences": false
     },
@@ -4877,7 +5140,8 @@
         "ru": ["Статуя"],
         "es": ["Estatua"],
         "pt-BR": ["Estátua"],
-        "it": ["statua"]
+        "it": ["statua"],
+        "nl": ["Standbeeld"]
       },
       "sentences": false
     },
@@ -4894,7 +5158,8 @@
         "fr": ["Piège d'invocation"],
         "es": ["Trampa de invocación"],
         "pt-BR": ["Armadilha de invocação"],
-        "it": ["trappola evocatrice"]
+        "it": ["trappola evocatrice"],
+        "nl": ["Oproepval"]
       },
       "from": {
         "ru": "自译",
@@ -4915,7 +5180,8 @@
         "fr": ["Eau de couleur douteuse"],
         "es": ["Agua de coloración sospechosa"],
         "pt-BR": ["Água de cor suspeita"],
-        "it": ["acqua colorata sospetta"]
+        "it": ["acqua colorata sospetta"],
+        "nl": ["Verdacht gekleurd water"]
       }
     },
     {
@@ -4931,7 +5197,8 @@
         "fr": ["Piège de gaz toxiques"],
         "es": ["Trampa de gas tóxico"],
         "pt-BR": ["Armadilha de gás tóxico"],
-        "it": ["trappola a gas tossico"]
+        "it": ["trappola a gas tossico"],
+        "nl": ["Val met giftig gas"]
       },
       "from": {
         "ru": "自译",
@@ -4954,7 +5221,8 @@
         "fr": ["Piège déclenché"],
         "es": ["Trampa desactivada"],
         "pt-BR": ["Armadilha ativada"],
-        "it": ["trappola scattata"]
+        "it": ["trappola scattata"],
+        "nl": ["Geactiveerde val"]
       }
     },
     {
@@ -4970,7 +5238,8 @@
         "fr": ["Sortie de l'étage ouverte"],
         "es": ["Salida del piso desbloqueada"],
         "pt-BR": ["Saída do andar destrancada"],
-        "it": ["uscita del piano sbloccata"]
+        "it": ["uscita del piano sbloccata"],
+        "nl": ["Geopende uitgang van de verdieping"]
       }
     },
     {
@@ -4986,7 +5255,8 @@
         "fr": ["Mur"],
         "es": ["Pared"],
         "pt-BR": ["Parede"],
-        "it": ["muro"]
+        "it": ["muro"],
+        "nl": ["Muur"]
       },
       "sentences": false
     },
@@ -5003,7 +5273,8 @@
         "fr": ["Eau"],
         "es": ["Agua"],
         "pt-BR": ["Água"],
-        "it": ["acqua"]
+        "it": ["acqua"],
+        "nl": ["Water"]
       },
       "sentences": false
     },
@@ -5020,7 +5291,8 @@
         "fr": ["Puits"],
         "es": ["Pozo"],
         "pt-BR": ["Poço"],
-        "it": ["pozzo"]
+        "it": ["pozzo"],
+        "nl": ["Put"]
       },
       "sentences": false
     },
@@ -5037,7 +5309,8 @@
         "fr": ["Herberêve"],
         "es": ["Hierbasueño"],
         "pt-BR": ["planta da confusão"],
-        "it": ["erbasogno"]
+        "it": ["erbasogno"],
+        "nl": ["Droomkruid"]
       }
     },
     {
@@ -5053,7 +5326,8 @@
         "fr": ["terracine"],
         "es": ["Raizterránea"],
         "pt-BR": ["terraíz"],
-        "it": ["radicaterra"]
+        "it": ["radicaterra"],
+        "nl": ["Aardwortel"]
       },
       "replaces": {
         "zh-Hans": ["地缚种"]
@@ -5072,7 +5346,8 @@
         "fr": ["roséclipse"],
         "es": ["Esfumahoja"],
         "pt-BR": ["folha-fantasma"],
-        "it": ["fiocafoglia"]
+        "it": ["fiocafoglia"],
+        "nl": ["Vaagblad"]
       }
     },
     {
@@ -5088,7 +5363,8 @@
         "fr": ["pyroflore"],
         "es": ["Florígnea"],
         "pt-BR": ["flor-de-fogo"],
-        "it": ["fuocofiore"]
+        "it": ["fuocofiore"],
+        "nl": ["Vuurbloem"]
       }
     },
     {
@@ -5104,7 +5380,8 @@
         "fr": ["armure végétale"],
         "es": ["armadura vegetal"],
         "pt-BR": ["armadura herbácea"],
-        "it": ["armatura vegetale"]
+        "it": ["armatura vegetale"],
+        "nl": ["plantenharnas"]
       }
     },
     {
@@ -5120,7 +5397,8 @@
         "fr": ["phytoguérison"],
         "es": ["curación vegetal"],
         "pt-BR": ["cura herbácea"],
-        "it": ["guarigione erboristica"]
+        "it": ["guarigione erboristica"],
+        "nl": ["kruidengenezing"]
       }
     },
     {
@@ -5136,7 +5414,8 @@
         "fr": ["pistigel"],
         "es": ["Hongohielo"],
         "pt-BR": ["muda-de-gelo"],
-        "it": ["calotta glaciale"]
+        "it": ["calotta glaciale"],
+        "nl": ["IJsklokje"]
       }
     },
     {
@@ -5152,7 +5431,8 @@
         "fr": ["rancebaie"],
         "es": ["Putrebaya"],
         "pt-BR": ["putrifruta"],
-        "it": ["baccamarcia"]
+        "it": ["baccamarcia"],
+        "nl": ["Rotbes"]
       },
       "from": {
         "zh-Hant": "自译"
@@ -5171,7 +5451,8 @@
         "fr": ["moussepeine"],
         "es": ["Musgopena"],
         "pt-BR": ["sofrimusgo"],
-        "it": ["tristemuschio"]
+        "it": ["tristemuschio"],
+        "nl": ["Treurmos"]
       }
     },
     {
@@ -5187,7 +5468,8 @@
         "fr": ["solherbe"],
         "es": ["Hierbasol"],
         "pt-BR": ["grama-solar"],
-        "it": ["erbasole"]
+        "it": ["erbasole"],
+        "nl": ["Zonnegras"]
       }
     },
     {
@@ -5197,7 +5479,8 @@
         "zh-Hans": ["护符"],
         "zh-Hant": ["護符"],
         "ja": ["魔除け"],
-        "it": ["amuleto"]
+        "it": ["amuleto"],
+        "nl": ["amulet"]
       },
       "from": {
         "zh-Hant": "自译",
@@ -5212,7 +5495,8 @@
       "category": "其他名词",
       "tr": {
         "zh-Hans": ["英勇之跃"],
-        "it": ["balzo eroico"]
+        "it": ["balzo eroico"],
+        "nl": ["heldensprong"]
       },
       "replaces": {
         "zh-Hans": ["英勇跳跃"]
@@ -5223,7 +5507,8 @@
       "category": "其他名词",
       "tr": {
         "zh-Hans": ["灵魂飞刃"],
-        "it": ["lame spettrali"]
+        "it": ["lame spettrali"],
+        "nl": ["spookklingen"]
       },
       "replaces": {
         "zh-Hans": ["幻影之刃", "幻影飞刀", "幻影飞刃"]
@@ -5234,7 +5519,8 @@
       "category": "其他名词",
       "tr": {
         "zh-Hans": ["集群智能"],
-        "it": ["sciame intelligente"]
+        "it": ["sciame intelligente"],
+        "nl": ["Zwermintelligentie"]
       }
     }
   ]
