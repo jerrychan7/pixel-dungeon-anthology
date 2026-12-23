@@ -15,7 +15,7 @@ export class NoCompressionError extends Error {
   override readonly name = 'NoCompressionError';
 }
 
-/** 启动时调用，缺了就不往下载图片。 */
+/** 启动时调用，缺了就抛错，不再下载图片。 */
 export function requireCompression(): void {
   if (typeof CompressionStream === 'undefined') {
     throw new NoCompressionError('浏览器不支持 CompressionStream，图片切不出来。');

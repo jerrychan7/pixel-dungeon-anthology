@@ -1,4 +1,4 @@
-import { expect, test, vi } from 'vitest';
+import { afterEach, expect, test, vi } from 'vitest';
 import { decodePng } from '../../scripts/lib/bitmap-font/png';
 import { type AtlasEnvironment, AtlasImages } from './atlas-images';
 
@@ -50,6 +50,10 @@ function setup(respond = served) {
   const load = (names: readonly string[]) => Promise.all(names.map(atlas.decode));
   return { atlas, load, environment, repair };
 }
+
+afterEach(() => {
+  vi.useRealTimers();
+});
 
 const NAMES = ['a.png', 'b.png'];
 const EXACT = { premultiplyAlpha: 'none', colorSpaceConversion: 'none' };
@@ -178,5 +182,4 @@ test.each([
   await vi.advanceTimersByTimeAsync(1000);
   expect(signals[1]?.aborted).toBe(true);
   await expect(result).resolves.toContain('/base/atlas.json — Error: no data for 1 s');
-  vi.useRealTimers();
 });
