@@ -34,7 +34,8 @@
 
 - [Pixel Dungeon](https://github.com/watabou/pixel-dungeon) 和它的游戏库 [PD-classes](https://github.com/watabou/PD-classes)，作者 Watabou，GPLv3。本项目的代码是用 TypeScript 按它们重写的，按 GPLv3 的衍生作品对待。钉住的提交见 [upstream.lock.json](../upstream.lock.json)。
 - 图片和声音在原版仓库的 `assets/` 里，仓库整体是 GPLv3。界面字体是由原版的字体图生成的，同样对待。
-- 素材不在版本库里，打包产物里也没有，见[原版的图片和声音从哪里来](architecture/tech-stack.md#原版的图片和声音从哪里来)。
+- **源文件在版本库里**（2026-12-23 起）：82 个 PNG 和 49 个 MP3 原样放在 [assets/original/pixel-dungeon/](../assets/README.md)，没有改动。
+- **打包产物里有**：图片拼成的大图和坐标表、由字体图生成的界面字体、声音。图片和声音出自 Watabou 的 Pixel Dungeon，按 GPLv3 分发。本项目的改动：82 张 PNG 拼成一张并转成无损 WebP，每张图的像素没有改，PNG 里附带的色彩信息块没有保留（页面载入时再按坐标切回各张）；字体图加黑描边、改成彩色字体；声音没有改。见[原版的图片和声音从哪里来](architecture/tech-stack.md#原版的图片和声音从哪里来)。
 - 没有确认：素材有没有单独的授权约定。原版的关于页单独写了音乐作者 Cube_Code；仓库里没有找到只针对音乐的许可说明。
 
 ## 别的版本的译文
@@ -55,6 +56,7 @@
 列出方法：`pnpm licenses list --prod` 是进产物的，`pnpm licenses list --dev` 是只在开发时用的。
 
 - 按 `--prod` 列出的有 `solid-js`、`@solidjs/web`、`@solidjs/signals`、`seroval`、`seroval-plugins`、`csstype`，都是 MIT；MIT 要求分发时带上版权声明和许可文本，打包时复制到 `licenses/npm/`。`csstype` 是 `@solidjs/web` 依赖的类型声明，编译后没有任何代码进产物，所以不带它的许可；其余几个不管打包时用到多少都带上。
+- 生成大图用的 `sharp`（Apache-2.0）带着 libvips 的预编译包（LGPL-3.0-or-later），只在开发和打包时运行，不进产物。
 - 只在开发时用：大部分是 MIT，另有 Apache-2.0（TypeScript 等）、MPL-2.0（Vite 用的 `lightningcss`）、ISC、BSD-3-Clause、0BSD。它们的代码不进产物。
 - 加了进产物的依赖，要在 [pixel-fonts.plugin.ts](../scripts/pixel-fonts.plugin.ts) 里加上它的许可文件。
 
@@ -67,5 +69,5 @@
 - 页面上让玩家找得到源码和许可：关于页给出仓库地址和这份记录的链接。仓库要是公开的。
 - 源码要和发布的版本对得上：给出构建这一版用的提交或标签，并保持可以免费取得。GPLv3 第 6 条 d 项说的是从网络提供目标代码时，以同样方便的方式提供对应源码；网页游戏的代码发到了玩家的浏览器里，按分发对待。
 - 对应源码包括构建脚本和 `package.json`、锁文件。
-- 素材随产物一起发布时，一并注明原版作者和许可。
+- 产物里带着原版的图片、声音和由原版字体图生成的字体，这份记录（注明原版作者、许可和改动）要跟着发布。
 - 不暗示是原版或各变体作者的官方作品。

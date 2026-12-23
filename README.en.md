@@ -35,6 +35,8 @@ pnpm run md-graph # query docs section by section (md-graph subcommands)
 pnpm run build    # type-check, then bundle into dist/
 ```
 
+The original images and sounds are committed under `assets/original/pixel-dungeon/`; the sprite atlas and UI fonts are generated from them by the build and the dev server (see [tech-stack.md](docs/architecture/tech-stack.md#原版的图片和声音从哪里来), in Chinese), so development, tests and builds do not need `pd.ignore/`.
+
 Lint (oxlint, import checks for the game logic, and reference checks) and format checks run automatically before each commit. The type check and tests run before each push. The reference check needs the codegraph index; when it is missing, the check fails and prints how to build it.
 
 To query the docs, use `pnpm run refs -- find <path>`, `pnpm run refs -- explore <keyword>`, `pnpm run refs -- unused`, or `pnpm run refs -- coverage <repo>`. See [references.md](docs/conventions/references.md) for details.
@@ -73,6 +75,8 @@ Setup steps:
 ## License
 
 This project is released under the GNU General Public License version 3 or later (GPL-3.0-or-later). See [LICENSE](LICENSE). The 7 upstream repositories above are released under GPL version 3 as well. `pixel-dungeon-gdx` has no license file of its own; most of its source files keep the GPL header of the original game.
+
+The game graphics and sounds are from Watabou's [Pixel Dungeon](https://github.com/watabou/pixel-dungeon) and are distributed under GPLv3; the build packs the images into one and converts it to lossless WebP. What each part is licensed under, and what has not been confirmed, is recorded in [docs/licenses.md](docs/licenses.md) (in Chinese).
 
 ## Disclaimer
 

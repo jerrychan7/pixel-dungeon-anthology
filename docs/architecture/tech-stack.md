@@ -22,6 +22,24 @@
 
 生成结果记在 `node_modules/.cache/generated-assets/<名字>/`，键是生成器的 `salt` 和 `inputs` 里每个文件内容的 sha256。源素材和生成代码都没变时直接读缓存。`inputs` 要写全：生成代码漏写了，改代码以后拿到的还是旧产物。
 
+### 图片拼成的大图
+
+[atlas.ts](/scripts/lib/generated-assets/atlas.ts) 把 82 张 PNG 拼成一张无损 WebP（`atlas-<内容哈希>.webp`，2048×512，133390 字节），另出一份坐标表 `atlas.json`，页面只下载这两个。
+
+编码用开发依赖 `sharp`：它带预编译的 libvips 和 libwebp，机器上不用装 `cwebp`，也没有安装脚本。`lossless`、`exact`（保留透明像素的颜色）、`effort: 4`、`quality: 100`，编出的文件和 `cwebp -z 9` 逐字节相同，编完解回来逐像素核对。另一个看过的选择是纯 WASM 的 `@jsquash/webp`（Apache-2.0，解包约 0.9 MB，2025-08 之后没有发布）：它要另外下载，在 Node 里要自己载入 wasm，没有实际试。
+
+打包比原来多花的时间（Apple M2）：大图第一次约 3 秒，五个界面字体约 1 秒；缓存还在时两者都只要读文件。
+
+### 页面怎样从大图切图
+
+[atlas-images.ts](/src/platform/atlas-images.ts)：取坐标表和大图，大图用 WebGL2 读回全部原值，按坐标表切出每张小图，写成 PNG（[encode-png.ts](/src/shared/encode-png.ts)），再像单独的图片文件一样用 `createImageBitmap` 解码（带 `premultiplyAlpha: 'none'` 和 `colorSpaceConversion: 'none'`），CSS 用同一个 PNG 的内存地址。整张大图的像素在图片都载入后丢掉；切出的小图一直留着，显卡上下文丢失后重新上传用的是它们。坐标表或大图取不到时，失败页写网址和状态。
+
+读回的像素用坐标表里的 `pixels`（sha256）核对。浏览器的防指纹设置会改读回的值，不符时控制台警告一次，并下载脚本解码器 [webp.ts](/src/shared/webp.ts)（压缩后约 2.7 KB）直接从文件解，不经过任何画布。`crypto.subtle` 只在 https 和本机地址上有，用局域网 IP 的 http 访问时不核对。另外两种后备办法没有用：`createImageBitmap(大图, x, y, 宽, 高)` 在 Firefox 159 上裁出来的像素是错的；二维画布读回来同样受防指纹影响。
+
+没有用按矩形裁和二维画布导出作主要办法还有一个原因：WebKit 27.2 从画布导出的半透明像素和原来的不一样。
+
+改了切图的代码要跑核对页：`pnpm run dev`，浏览器打开开发服务器地址下的 `/scripts/atlas-check/index.html`，最后一行是「失败 0 项」才算通过。
+
 ## 界面文字用的字体
 
 界面文字用由原版位图字体图生成的网页字体。
