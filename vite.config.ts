@@ -4,6 +4,7 @@ import { defineConfig } from 'vitest/config';
 import { fullReload } from './scripts/full-reload.ts';
 import { languages } from './scripts/languages.ts';
 import { generatedAssets } from './scripts/generated-assets.plugin.ts';
+import { atlas } from './scripts/lib/generated-assets/atlas.ts';
 import { copiedFiles, uiFonts } from './scripts/lib/generated-assets/original.ts';
 import { pixelFonts } from './scripts/pixel-fonts.plugin.ts';
 
@@ -16,7 +17,7 @@ export default defineConfig({
     languages(fileURLToPath(new URL('.', import.meta.url))),
     fullReload(),
     pixelFonts(fileURLToPath(new URL('.', import.meta.url))),
-    generatedAssets([uiFonts(), copiedFiles('images', '.png'), copiedFiles('sounds', '.mp3')]),
+    generatedAssets([atlas(), uiFonts(), copiedFiles('sounds', '.mp3')]),
   ],
   resolve: {
     // 六个部分的导入别名，和 tsconfig.json 的 compilerOptions.paths 保持一致。
