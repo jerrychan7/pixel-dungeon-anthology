@@ -23,7 +23,9 @@ export default {
   'ScrollOfChallenge.info': ['remixed', 'ScrollOfChallenge_Info'],
   'ScrollOfEnchantment.glows': { own: '自译：三家没有这句英文的现成译文' },
   'ScrollOfEnchantment.name': {
-    own: '逐条改：只有破碎版的秘卷版本，是另一样东西（自译，待用户确认）',
+    from: ['shattered', 'items.scrolls.exotic.scrollofenchantment.name'],
+    edits: [['秘卷', '卷轴']],
+    reason: '逐条改：只有破碎版的秘卷版本，是另一样东西（自译，待用户确认）',
   },
   'ScrollOfEnchantment.title': { own: '自译：三家没有这句英文的现成译文' },
   'ScrollOfEnchantment.info': { own: '自译：三家没有这句英文的现成译文' },

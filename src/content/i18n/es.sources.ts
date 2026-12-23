@@ -28,7 +28,11 @@ export default {
   'Badge.deathFromGas': ['remixed', 'Badges_DeathGas'],
   'Badge.deathFromHunger': ['remixed', 'Badges_DeathHunger'],
   'Badge.deathFromFalling': ['remixed', 'Badges_DeathFalling'],
-  'Badge.yasd': { own: '取自 remixed 的 Badges_Yasd，仓库里的 & 写成实体，这里还原' },
+  'Badge.yasd': {
+    from: ['remixed', 'Badges_Yasd'],
+    edits: [['amp;', '']],
+    reason: '取自 remixed 的 Badges_Yasd，仓库里的 & 写成实体，这里还原',
+  },
   'Badge.ringOfHaggler': ['remixed', 'Badges_RingHaggler'],
   'Badge.ringOfThorns': ['remixed', 'Badges_RingThorns'],
   'Badge.strengthAttained1': ['remixed', 'Badges_StrengthAttained1'],
@@ -82,5 +86,8 @@ export default {
   'ResultDescriptions.win': ['shattered', 'rankings$record.won'],
   'WndStory.prison': ['remixed', 'WndStory_Prision'],
   'WndStory.halls': ['remixed', 'WndStory_Halls'],
-  'IntroScene.text': { own: '取自 remixed 的 IntroScene_Txt，去掉仓库译文首尾的空格' },
+  'IntroScene.text': {
+    from: ['remixed', 'IntroScene_Txt'],
+    reason: '取自 remixed 的 IntroScene_Txt，去掉仓库译文首尾的空格',
+  },
 } satisfies TranslationSources<typeof en>;

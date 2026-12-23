@@ -9,7 +9,23 @@ export default {
   'AboutScene.text': { own: '本项目自写的文字' },
   'AboutScene.edition': { own: '本项目自写的文字' },
   'AmuletScene.amulet': ['shattered', 'items.amulet.name'],
-  'AmuletScene.text': { own: '改自 espd:scenes.amuletscene.text：补上原文里的「或」' },
+  'AmuletScene.text': {
+    from: ['espd', 'scenes.amuletscene.text'],
+    edits: [
+      ['握住了它——传说中的', '拿到了'],
+      ['通过', '借助'],
+      [
+        '能够征服世界或者为人民带来繁荣幸福或者任何你能想到',
+        '可以统治这个世界，或给他人带来和平与繁荣或是其他',
+      ],
+      ['被永远改变了', '已经被永久改变'],
+      [
+        '即将在这里结束。或者你也可以继续以一个凡人的姿态再在这里',
+        '会在此处终结。当然你可以作为一名普通人在这里多',
+      ],
+    ],
+    reason: '改自 espd:scenes.amuletscene.text：补上原文里的「或」',
+  },
   'AmuletScene.exit': ['shattered', 'scenes.amuletscene.exit'],
   'AmuletScene.stay': ['shattered', 'scenes.amuletscene.stay'],
   'BadgesScene.title': ['remixed', 'BadgesScene_Title'],
@@ -28,7 +44,10 @@ export default {
   'RankingsScene.total': ['shattered', 'scenes.rankingsscene.total'],
   'RankingsScene.noInfo': ['shattered', 'scenes.rankingsscene.no_info'],
   'StartScene.selectHero': { own: '本项目自写的文字' },
-  'StartScene.challenges': { own: '破碎版同一句英文的另一种译法是设置项的计数' },
+  'StartScene.challenges': {
+    from: ['shattered', 'windows.wndchallenges.title'],
+    reason: '破碎版同一句英文的另一种译法是设置项的计数',
+  },
   'StartScene.unlock': { own: '本项目自写的文字' },
   'StartScene.load': ['espd', 'scenes.startscene.load'],
   'StartScene.newGame': ['shattered', 'scenes.startscene.new'],

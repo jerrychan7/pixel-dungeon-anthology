@@ -31,7 +31,8 @@ export default {
   'Level.alarmTrapName': ['shattered', 'levels.traps.alarmtrap.name'],
   'Level.lightningTrapName': ['remixed', 'LightningTrap_Name'],
   'Level.grippingTrapName': {
-    own: '取自 remixed 的 Level_TileGrippingTrap，去掉仓库译文首尾的空格',
+    from: ['remixed', 'Level_TileGrippingTrap'],
+    reason: '取自 remixed 的 Level_TileGrippingTrap，去掉仓库译文首尾的空格',
   },
   'Level.summoningTrapName': ['remixed', 'Level_TileSummoningTrap'],
   'Level.inactiveTrapName': ['shattered', 'levels.level.inactive_trap_name'],

@@ -30,7 +30,10 @@ export default {
   'HeroClass.warriorPerk2': ['remixed', 'HeroClass_WarPerks_1'],
   'HeroClass.warriorPerk3': ['remixed', 'HeroClass_WarPerks_2'],
   'HeroClass.warriorPerk4': ['remixed', 'HeroClass_WarPerks_3'],
-  'HeroClass.warriorPerk5': { own: '去掉仓库译文首尾的空格' },
+  'HeroClass.warriorPerk5': {
+    from: ['remixed', 'HeroClass_WarPerks_4'],
+    reason: '去掉仓库译文首尾的空格',
+  },
   'HeroClass.mage': ['shattered', 'actors.hero.heroclass.mage'],
   'HeroClass.magePerk1': ['remixed', 'HeroClass_MagPerks_0'],
   'HeroClass.magePerk2': ['remixed', 'HeroClass_MagPerks_1'],
@@ -55,7 +58,10 @@ export default {
   'HeroSubClass.warlock': ['shattered', 'actors.hero.herosubclass.warlock'],
   'HeroSubClass.warlockDesc': ['remixed', 'HeroSubClass_DescWarL'],
   'HeroSubClass.battlemage': ['shattered', 'actors.hero.herosubclass.battlemage'],
-  'HeroSubClass.battlemageDesc': { own: '去掉仓库译文首尾的空格' },
+  'HeroSubClass.battlemageDesc': {
+    from: ['remixed', 'HeroSubClass_DescBatM'],
+    reason: '去掉仓库译文首尾的空格',
+  },
   'HeroSubClass.assassin': ['shattered', 'actors.hero.herosubclass.assassin'],
   'HeroSubClass.assassinDesc': ['remixed', 'HeroSubClass_DescAssa'],
   'HeroSubClass.freerunner': ['shattered', 'actors.hero.herosubclass.freerunner'],

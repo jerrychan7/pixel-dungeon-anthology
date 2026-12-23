@@ -33,7 +33,8 @@ export default {
   'StartScene.yes': ['remixed', 'StartScene_Yes'],
   'StartScene.no': ['remixed', 'StartScene_No'],
   'StartScene.winTheGame': {
-    own: '改自 remixed:StartScene_WinGame：只整理了文件里转义的引号或多余的空格',
+    from: ['remixed', 'StartScene_WinGame'],
+    reason: '改自 remixed:StartScene_WinGame：只整理了文件里转义的引号或多余的空格',
   },
   'SurfaceScene.gameOver': ['shattered', 'scenes.surfacescene.exit'],
   'TitleScene.play': ['shattered', 'scenes.titlescene.play'],

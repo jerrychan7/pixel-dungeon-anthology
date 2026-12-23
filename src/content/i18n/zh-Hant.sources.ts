@@ -13,5 +13,9 @@ export default {
   'Challenges.darkness': ['shattered', 'challenges.darkness'],
   'Challenges.noScrolls': ['shattered', 'challenges.no_scrolls'],
   'WndStory.prison': ['remixed', 'WndStory_Prision'],
-  'IntroScene.text': { own: '取自 remixed 的 IntroScene_Txt，专名按译名表替换' },
+  'IntroScene.text': {
+    from: ['remixed', 'IntroScene_Txt'],
+    edits: [['尼德羅', 'Yendor']],
+    reason: '取自 remixed 的 IntroScene_Txt，专名按译名表替换',
+  },
 } satisfies TranslationSources<typeof en>;

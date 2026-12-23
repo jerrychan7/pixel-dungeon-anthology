@@ -115,7 +115,8 @@ export default {
   'LastLevel.statueName': ['remixed', 'LastLevel_TileStatue'],
   'LastLevel.waterDesc': ['shattered', 'levels.hallslevel.water_desc'],
   'LastLevel.statueDesc': {
-    own: '取自 remixed 的 LastLevel_TileDescStatue，去掉仓库译文首尾的空格',
+    from: ['remixed', 'LastLevel_TileDescStatue'],
+    reason: '取自 remixed 的 LastLevel_TileDescStatue，去掉仓库译文首尾的空格',
   },
   'HallsLevel.bookshelfDesc': ['shattered', 'levels.hallslevel.bookshelf_desc'],
 } satisfies TranslationSources<typeof en>;

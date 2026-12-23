@@ -37,7 +37,8 @@ export default {
   'TitleScene.play': ['shattered', 'scenes.titlescene.play'],
   'TitleScene.rankings': ['shattered', 'scenes.rankingsscene.title'],
   'TitleScene.badges': {
-    own: '改取 remixed:TitleScene_Badges：shattered 的「Abz.」是排行榜标签页的缩写',
+    from: ['remixed', 'TitleScene_Badges'],
+    reason: '改取 remixed:TitleScene_Badges：shattered 的「Abz.」是排行榜标签页的缩写',
   },
   'TitleScene.about': ['shattered', 'scenes.titlescene.about'],
   'TitleScene.settings': ['shattered', 'scenes.titlescene.settings'],

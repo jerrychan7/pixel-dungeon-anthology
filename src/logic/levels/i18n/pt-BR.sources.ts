@@ -121,12 +121,18 @@ export default {
   'HallsBossLevel.statueName': ['shattered', 'levels.hallslevel.statue_name'],
   'HallsBossLevel.waterDesc': ['shattered', 'levels.hallslevel.water_desc'],
   'HallsBossLevel.statueDesc': ['shattered', 'levels.hallslevel.statue_desc'],
-  'LastLevel.waterName': { own: '取自 remixed 的 LastLevel_TileWater，去掉仓库译文首尾的空格' },
+  'LastLevel.waterName': {
+    from: ['shattered', 'levels.hallslevel.water_name'],
+    reason: '取自 remixed 的 LastLevel_TileWater，去掉仓库译文首尾的空格',
+  },
   'LastLevel.grassName': { own: '取自 remixed 的 LastLevel_TileGrass，去掉仓库译文首尾的空格' },
   'LastLevel.highGrassName': {
     own: '取自 remixed 的 LastLevel_TileHighGrass，去掉仓库译文首尾的空格',
   },
-  'LastLevel.statueName': { own: '取自 remixed 的 LastLevel_TileStatue，去掉仓库译文首尾的空格' },
+  'LastLevel.statueName': {
+    from: ['shattered', 'levels.hallslevel.statue_name'],
+    reason: '取自 remixed 的 LastLevel_TileStatue，去掉仓库译文首尾的空格',
+  },
   'LastLevel.waterDesc': { own: '取自 remixed 的 LastLevel_TileDescWater，去掉仓库译文首尾的空格' },
   'LastLevel.statueDesc': {
     own: '取自 remixed 的 LastLevel_TileDescStatue，去掉仓库译文首尾的空格',

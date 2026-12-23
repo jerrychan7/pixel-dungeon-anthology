@@ -17,9 +17,20 @@ export default {
   'ToxicGas.tileDesc': ['shattered', 'actors.blobs.toxicgas.desc'],
   'ToxicGas.died': ['espd', 'actors.blobs.toxicgas.die'],
   'WaterOfAwareness.procced': ['espd', 'actors.blobs.waterofawareness.proc'],
-  'WaterOfAwareness.tileDesc': { own: '要人看：espd 多了换行；这一条意思相符' },
+  'WaterOfAwareness.tileDesc': {
+    from: ['espd', 'actors.blobs.waterofawareness.desc'],
+    edits: [
+      ['知识', '智慧'],
+      ['在', ''],
+      [' 饮下井中的水以', '喝下井水能'],
+    ],
+    reason: '要人看：espd 多了换行；这一条意思相符',
+  },
   'WaterOfHealth.procced': ['shattered', 'actors.blobs.waterofhealth.procced'],
   'WaterOfHealth.tileDesc': { own: '要人看：espd 多了换行；这一条意思相符' },
-  'WaterOfTransmutation.tileDesc': { own: 'espd 多了换行' },
+  'WaterOfTransmutation.tileDesc': {
+    from: ['remixed', 'WaterOfTransmutation_Info'],
+    reason: 'espd 多了换行',
+  },
   'Web.tileDesc': ['espd', 'actors.blobs.web.desc'],
 } satisfies TranslationSources<typeof en>;

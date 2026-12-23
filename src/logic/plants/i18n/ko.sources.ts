@@ -5,7 +5,14 @@ import type { en } from './en';
 
 // own 是没照抄的原因。
 export default {
-  'Plant.info': { own: '去掉仓库译文首尾的空格' },
+  'Plant.info': {
+    from: ['remixed', 'Plant_Info'],
+    edits: [
+      ['%1$s', '{plant}'],
+      ['%2$s', '{desc}'],
+    ],
+    reason: '去掉仓库译文首尾的空格',
+  },
   'Dreamweed.name': ['remixed', 'Dreamweed_Name'],
   'Dreamweed.desc': ['remixed', 'Dreamweed_Desc'],
   'Earthroot.name': ['shattered', 'plants.earthroot.name'],

@@ -12,7 +12,16 @@ export default {
   'Armor.absorb': { own: '照简体对应句写：来源由几段拼成的句子不通顺，或意思和原版不符' },
   'Armor.encumberedWorn': { from: ['remixed', 'Armor_Info2'], reason: '只差引号和空白' },
   'Armor.encumberedUnworn': { from: ['remixed', 'Armor_Info3'], reason: '只差引号和空白' },
-  'Armor.typical': { own: '照简体对应句写：来源由几段拼成的句子不通顺，或意思和原版不符' },
+  'Armor.typical': {
+    from: ['remixed', 'Armor_Info4'],
+    edits: [
+      [
+        ' %1$s 對於受到的物理攻擊提供平均 %2$d 點的減傷，並需要 %3$d 點力量才能正常使用',
+        '，{name}對受到的每次攻擊最多抵擋{absorb}點傷害，需要{str}點力量',
+      ],
+    ],
+    reason: '照简体对应句写：来源由几段拼成的句子不通顺，或意思和原版不符',
+  },
   'Armor.tooHeavy': { from: ['remixed', 'Armor_Info5'], reason: '把 Armor_Info5 几段拼成整句' },
   'Armor.wearing': { own: '照简体对应句写：来源由几段拼成的句子不通顺，或意思和原版不符' },
   'Armor.wearingCursed': { own: '照简体对应句写：来源由几段拼成的句子不通顺，或意思和原版不符' },

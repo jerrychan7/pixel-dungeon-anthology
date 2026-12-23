@@ -18,7 +18,10 @@ export default {
   'Combo.name': ['shattered', 'actors.buffs.combo.name'],
   'Cripple.name': ['shattered', 'actors.buffs.cripple.name'],
   'Frost.name': ['shattered', 'actors.buffs.frost.name'],
-  'Fury.name': { own: '更高次序仓库里同一个英文词是连击招式的名字，不是这个状态' },
+  'Fury.name': {
+    from: ['remixed', 'FuryBuff_Name'],
+    reason: '更高次序仓库里同一个英文词是连击招式的名字，不是这个状态',
+  },
   'Hunger.hungry': ['shattered', 'actors.buffs.hunger.onhungry'],
   'Hunger.starving': ['shattered', 'actors.buffs.hunger.onstarving'],
   'Hunger.death': ['shattered', 'actors.buffs.hunger.ondeath'],

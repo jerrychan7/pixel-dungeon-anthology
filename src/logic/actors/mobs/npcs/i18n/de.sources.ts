@@ -58,6 +58,6 @@ export default {
   'Wandmaker.message': ['remixed', 'WndWandmaker_Message'],
   'Wandmaker.battle': ['remixed', 'WndWandmaker_Battle'],
   'Wandmaker.farewell': ['shattered', 'windows.wndwandmaker.farewell'],
-  'Wandmaker.berry1': { own: '去掉仓库译文多出的换行' },
-  'Wandmaker.dust1': { own: '去掉仓库译文多出的换行' },
+  'Wandmaker.berry1': { from: ['remixed', 'WandMaker_Berry1'], reason: '去掉仓库译文多出的换行' },
+  'Wandmaker.dust1': { from: ['remixed', 'WandMaker_Dust1'], reason: '去掉仓库译文多出的换行' },
 } satisfies TranslationSources<typeof en>;

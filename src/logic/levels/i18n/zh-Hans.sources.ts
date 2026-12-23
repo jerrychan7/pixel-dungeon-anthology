@@ -47,7 +47,11 @@ export default {
   'Level.lockedExitDesc': ['shattered', 'levels.level.locked_exit_desc'],
   'Level.barricadeDesc': ['shattered', 'levels.level.barricade_desc'],
   'Level.signDesc': { own: '三家没有这句的译文，自译' },
-  'Level.trapDesc': { own: '取自 espd 的 levels.level.actrap_desc，「压力计」改成「压力板」' },
+  'Level.trapDesc': {
+    from: ['espd', 'levels.level.actrap_desc'],
+    edits: [['计', '板']],
+    reason: '取自 espd 的 levels.level.actrap_desc，「压力计」改成「压力板」',
+  },
   'Level.inactiveTrapDesc': ['shattered', 'levels.level.inactive_trap_desc'],
   'Level.statueDesc': ['shattered', 'levels.level.statue_desc'],
   'Level.alchemyDesc': ['espd', 'levels.level.alchemy_desc'],
@@ -118,6 +122,11 @@ export default {
   'LastLevel.waterDesc': ['shattered', 'levels.hallslevel.water_desc'],
   'LastLevel.statueDesc': ['shattered', 'levels.hallslevel.statue_desc'],
   'HallsLevel.bookshelfDesc': {
-    own: 'shattered 的 levels.hallslevel.bookshelf_desc 漏了 smoulder（闷烧），补上',
+    from: ['shattered', 'levels.hallslevel.bookshelf_desc'],
+    edits: [
+      ['堆积', ''],
+      ['里。', '里闷烧。'],
+    ],
+    reason: 'shattered 的 levels.hallslevel.bookshelf_desc 漏了 smoulder（闷烧），补上',
   },
 } satisfies TranslationSources<typeof en>;

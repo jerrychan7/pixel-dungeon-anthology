@@ -24,16 +24,20 @@ export default {
     reason: '把 MeleeWeapon_Info2c 几段拼成整句',
   },
   'MeleeWeapon.balance.fast': {
-    own: '照简体对应句写：来源由几段拼成的句子不通顺，或意思和原版不符',
+    from: ['shattered', 'items.weapon.melee.scimitar.stats_desc'],
+    edits: [['快的', '快速的']],
+    reason: '照简体对应句写：来源由几段拼成的句子不通顺，或意思和原版不符',
   },
   'MeleeWeapon.balance.slow': {
     own: '照简体对应句写：来源由几段拼成的句子不通顺，或意思和原版不符',
   },
   'MeleeWeapon.balance.accurate': {
-    own: '照简体对应句写：来源由几段拼成的句子不通顺，或意思和原版不符',
+    from: ['shattered', 'items.weapon.melee.battleaxe.stats_desc'],
+    reason: '照简体对应句写：来源由几段拼成的句子不通顺，或意思和原版不符',
   },
   'MeleeWeapon.balance.inaccurate': {
-    own: '照简体对应句写：来源由几段拼成的句子不通顺，或意思和原版不符',
+    from: ['shattered', 'items.weapon.melee.sickle.stats_desc'],
+    reason: '照简体对应句写：来源由几段拼成的句子不通顺，或意思和原版不符',
   },
   'MeleeWeapon.balance.fastAccurate': {
     own: '照简体对应句写：来源由几段拼成的句子不通顺，或意思和原版不符',
@@ -58,7 +62,11 @@ export default {
     from: ['remixed', 'MeleeWeapon_Info6b'],
     reason: '把 MeleeWeapon_Info6b 几段拼成整句',
   },
-  'MeleeWeapon.held': { own: '照简体对应句写：来源由几段拼成的句子不通顺，或意思和原版不符' },
+  'MeleeWeapon.held': {
+    from: ['remixed', 'MissileWeapon_Info4'],
+    edits: [['您已經握著這件%s', '你正握著這把{name}']],
+    reason: '照简体对应句写：来源由几段拼成的句子不通顺，或意思和原版不符',
+  },
   'MeleeWeapon.heldCursed': { own: '照简体对应句写：来源由几段拼成的句子不通顺，或意思和原版不符' },
   'MeleeWeapon.lurking': {
     from: ['remixed', 'MeleeWeapon_Info7c'],

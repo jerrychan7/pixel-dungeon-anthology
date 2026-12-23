@@ -33,7 +33,9 @@ export default {
   'StartScene.yes': ['remixed', 'StartScene_Yes'],
   'StartScene.no': ['remixed', 'StartScene_No'],
   'StartScene.winTheGame': {
-    own: '改自 remixed:StartScene_WinGame：整理转义的引号，错字 menus 改成 menos',
+    from: ['remixed', 'StartScene_WinGame'],
+    edits: [['nus', 'nos']],
+    reason: '改自 remixed:StartScene_WinGame：整理转义的引号，错字 menus 改成 menos',
   },
   'SurfaceScene.gameOver': ['shattered', 'scenes.surfacescene.exit'],
   'TitleScene.play': ['shattered', 'scenes.titlescene.play'],

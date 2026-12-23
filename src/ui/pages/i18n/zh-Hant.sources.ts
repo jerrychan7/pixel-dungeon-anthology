@@ -8,7 +8,12 @@ export default {
   'AboutScene.title': ['shattered', 'scenes.titlescene.about'],
   'AmuletScene.amulet': ['shattered', 'items.amulet.name'],
   'AmuletScene.text': {
-    own: '改自 remixed:AmuletScene_Txt：按译名表换护符名，删掉原版英文里没有的一句',
+    from: ['remixed', 'AmuletScene_Txt'],
+    edits: [
+      ['尼德羅', 'Yendor'],
+      ['，揭開真正的陰謀', ''],
+    ],
+    reason: '改自 remixed:AmuletScene_Txt：按译名表换护符名，删掉原版英文里没有的一句',
   },
   'AmuletScene.exit': ['shattered', 'scenes.amuletscene.exit'],
   'AmuletScene.stay': ['shattered', 'scenes.amuletscene.stay'],
@@ -20,7 +25,9 @@ export default {
   'InterlevelScene.resurrecting': ['shattered', 'scenes.interlevelscene$mode.resurrect'],
   'InterlevelScene.returning': ['shattered', 'scenes.interlevelscene$mode.return'],
   'InterlevelScene.falling': {
-    own: '改自 shattered:scenes.interlevelscene$mode.fall：像素字体里没有「墬」，换成「墜」',
+    from: ['shattered', 'scenes.interlevelscene$mode.fall'],
+    edits: [['墬', '墜']],
+    reason: '改自 shattered:scenes.interlevelscene$mode.fall：像素字体里没有「墬」，换成「墜」',
   },
   'InterlevelScene.fileNotFound': ['remixed', 'InterLevelScene_FileNotFound'],
   'InterlevelScene.error': ['remixed', 'InterLevelScene_ErrorGeneric'],

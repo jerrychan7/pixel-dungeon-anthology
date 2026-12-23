@@ -5,7 +5,11 @@ import type { en } from './en';
 
 // 每条取自哪个仓库的哪一条；第三项是取用时去掉的后缀。own 是没照抄的原因。
 export default {
-  'Badges.endorsed': { own: '取自 remixed 的 Badges_Info1，去掉仓库译文首尾的空格' },
+  'Badges.endorsed': {
+    from: ['remixed', 'Badges_Info1'],
+    edits: [['%s', '{badge}']],
+    reason: '取自 remixed 的 Badges_Info1，去掉仓库译文首尾的空格',
+  },
   'Badges.newSuper': ['remixed', 'Badges_Info2'],
   'Badges.new': ['remixed', 'Badges_Info3'],
   'Journal.wellOfHealth': ['shattered', 'journal.notes$landmark.well_of_health'],

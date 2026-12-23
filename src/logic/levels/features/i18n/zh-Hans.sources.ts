@@ -8,19 +8,36 @@ export default {
   'Sign.deadEnd': ['remixed', 'Dungeon_DeadEnd'],
   'Sign.tip1': ['remixed', 'Dungeon_Tips_0'],
   'Sign.tip2': ['remixed', 'Dungeon_Tips_1'],
-  'Sign.tip3': { own: '取自 remixed 的 Dungeon_Tips_2，去掉仓库译文首尾的空格' },
+  'Sign.tip3': {
+    from: ['remixed', 'Dungeon_Tips_2'],
+    reason: '取自 remixed 的 Dungeon_Tips_2，去掉仓库译文首尾的空格',
+  },
   'Sign.tip4': { own: '三家没有这句的译文，自译' },
-  'Sign.tip5': { own: '取自 remixed 的 Dungeon_Tips_4，专名按译名表替换' },
+  'Sign.tip5': {
+    from: ['remixed', 'Dungeon_Tips_4'],
+    edits: [['黏', '粘']],
+    reason: '取自 remixed 的 Dungeon_Tips_4，专名按译名表替换',
+  },
   'Sign.tip6': ['remixed', 'Dungeon_Tips_5'],
   'Sign.tip7': ['remixed', 'Dungeon_Tips_6'],
   'Sign.tip8': {
-    own: 'remixed 的 Dungeon_Tips_7「饥肠辘辘时会」没有译出 starving 和 hungry 的区别',
+    from: ['remixed', 'Dungeon_Tips_7'],
+    edits: [
+      ['饥饿的时候', '肚子饿'],
+      ['饥肠辘辘', '快饿死'],
+    ],
+    reason: 'remixed 的 Dungeon_Tips_7「饥肠辘辘时会」没有译出 starving 和 hungry 的区别',
   },
   'Sign.tip9': { own: 'remixed 的英文不同，译成了「突袭必中」，原版是更容易命中；自译' },
   'Sign.tip10': ['remixed', 'Dungeon_Tips_9'],
   'Sign.tip11': ['remixed', 'Dungeon_Tips_10'],
   'Sign.tip12': {
-    own: 'remixed 的 Dungeon_Tips_11 漏译「同时被几只怪物攻击」，「躲到门后」改成「退到门后」',
+    from: ['remixed', 'Dungeon_Tips_11'],
+    edits: [
+      ['被', '同时被几只'],
+      ['躲', '退'],
+    ],
+    reason: 'remixed 的 Dungeon_Tips_11 漏译「同时被几只怪物攻击」，「躲到门后」改成「退到门后」',
   },
   'Sign.tip13': { own: 'remixed 的英文不同，自译' },
   'Sign.tip14': {
@@ -28,7 +45,9 @@ export default {
   },
   'Sign.tip15': ['remixed', 'Dungeon_Tips_14'],
   'Sign.tip16': {
-    own: 'remixed 的 Dungeon_Tips_15「地牢里的安全房」意思不对，原版是让地牢生活更安全',
+    from: ['remixed', 'Dungeon_Tips_15'],
+    edits: [[' 地牢里的安全房', '让地牢生活更安全']],
+    reason: 'remixed 的 Dungeon_Tips_15「地牢里的安全房」意思不对，原版是让地牢生活更安全',
   },
   'Sign.tip17': ['remixed', 'Dungeon_Tips_16'],
   'Sign.tip18': { own: '三家没有这句的译文，自译' },

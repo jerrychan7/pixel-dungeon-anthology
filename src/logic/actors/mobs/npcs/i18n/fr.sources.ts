@@ -33,7 +33,7 @@ export default {
   'Imp.name': ['shattered', 'actors.mobs.npcs.imp.name'],
   'Imp.defenseVerb': ['remixed', 'Imp_Defense'],
   'Imp.desc': ['remixed', 'Imp_Desc'],
-  'Imp.monks1': { own: '去掉仓库译文首尾的空格' },
+  'Imp.monks1': { from: ['remixed', 'Imp_Monks1'], reason: '去掉仓库译文首尾的空格' },
   'Imp.golems2': ['remixed', 'Imp_Golems2'],
   'Imp.monks2': ['remixed', 'Imp_Monks2'],
   'Imp.cya': ['shattered', 'actors.mobs.npcs.imp.cya'],

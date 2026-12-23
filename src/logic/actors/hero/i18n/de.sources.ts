@@ -39,8 +39,14 @@ export default {
   'HeroClass.rogue': ['shattered', 'actors.hero.heroclass.rogue'],
   'HeroClass.roguePerk1': ['remixed', 'HeroClass_RogPerks_0'],
   'HeroClass.roguePerk4': ['remixed', 'HeroClass_RogPerks_3'],
-  'HeroClass.roguePerk5': { own: '去掉仓库译文首尾的空格' },
-  'HeroClass.roguePerk6': { own: '去掉仓库译文首尾的空格' },
+  'HeroClass.roguePerk5': {
+    from: ['remixed', 'HeroClass_RogPerks_4'],
+    reason: '去掉仓库译文首尾的空格',
+  },
+  'HeroClass.roguePerk6': {
+    from: ['remixed', 'HeroClass_RogPerks_5'],
+    reason: '去掉仓库译文首尾的空格',
+  },
   'HeroClass.huntress': ['shattered', 'actors.hero.heroclass.huntress'],
   'HeroClass.huntressPerk1': ['remixed', 'HeroClass_HunPerks_0'],
   'HeroClass.huntressPerk2': ['remixed', 'HeroClass_HunPerks_1'],

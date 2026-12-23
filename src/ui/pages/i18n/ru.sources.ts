@@ -8,7 +8,9 @@ export default {
   'AboutScene.title': ['shattered', 'scenes.titlescene.about'],
   'AmuletScene.amulet': ['shattered', 'items.amulet.name'],
   'AmuletScene.text': {
-    own: '改自 remixed:AmuletScene_Txt：护符名按译名表写成和名字一致的「Амулет Индора」',
+    from: ['remixed', 'AmuletScene_Txt'],
+    edits: [['Э', 'И']],
+    reason: '改自 remixed:AmuletScene_Txt：护符名按译名表写成和名字一致的「Амулет Индора」',
   },
   'AmuletScene.exit': ['shattered', 'scenes.amuletscene.exit'],
   'AmuletScene.stay': ['shattered', 'scenes.amuletscene.stay'],
@@ -34,7 +36,8 @@ export default {
   'StartScene.yes': ['remixed', 'StartScene_Yes'],
   'StartScene.no': ['remixed', 'StartScene_No'],
   'StartScene.winTheGame': {
-    own: '改自 remixed:StartScene_WinGame：只整理了文件里转义的引号或多余的空格',
+    from: ['remixed', 'StartScene_WinGame'],
+    reason: '改自 remixed:StartScene_WinGame：只整理了文件里转义的引号或多余的空格',
   },
   'SurfaceScene.gameOver': ['shattered', 'scenes.surfacescene.exit'],
   'TitleScene.play': ['shattered', 'scenes.titlescene.play'],

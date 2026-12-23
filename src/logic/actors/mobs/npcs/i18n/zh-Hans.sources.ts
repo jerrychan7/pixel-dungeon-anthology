@@ -22,7 +22,11 @@ export default {
   'Blacksmith.cursed': ['espd', 'actors.mobs.npcs.blacksmith.cursed'],
   'Blacksmith.junk': ['espd', 'actors.mobs.npcs.blacksmith.junk'],
   'Blacksmith.cannotReforge': ['espd', 'actors.mobs.npcs.blacksmith.cant'],
-  'Blacksmith.desc': { own: '改自 espd:actors.mobs.npcs.blacksmith.desc：troll 是巨魔' },
+  'Blacksmith.desc': {
+    from: ['espd', 'actors.mobs.npcs.blacksmith.desc'],
+    edits: [['人', '魔']],
+    reason: '改自 espd:actors.mobs.npcs.blacksmith.desc：troll 是巨魔',
+  },
   'Ghost.name': ['shattered', 'actors.mobs.npcs.ghost.name'],
   'Ghost.defenseVerb': ['espd', 'actors.mobs.npcs.ghost.defenseverb'],
   'Ghost.desc': ['shattered', 'actors.mobs.npcs.ghost.desc'],
@@ -68,10 +72,26 @@ export default {
   'Wandmaker.battle': ['remixed', 'WndWandmaker_Battle'],
   'Wandmaker.nonBattle': { own: '要人看：Remixed 的条目是另一个按钮' },
   'Wandmaker.farewell': ['shattered', 'windows.wndwandmaker.farewell'],
-  'Wandmaker.berry1': { own: 'remixed 的这一条漏了强调记号，还多了时间不多的意思' },
+  'Wandmaker.berry1': {
+    from: ['remixed', 'WandMaker_Berry1'],
+    edits: [
+      ['枚腐', '枚_腐'],
+      ['子。', '子_。'],
+      ['所剩的时间不多了，这就很尴尬了啊', '很快就会迷路，这可真难为情'],
+    ],
+    reason: 'remixed 的这一条漏了强调记号，还多了时间不多的意思',
+  },
   'Wandmaker.berry2': { own: '要人看：来源的中文漏了强调记号' },
   'Wandmaker.dust1': {
-    own: '改自 remixed:WandMaker_Dust1：原译漏了很快迷路、丢了强调，遗骸那句意思不对',
+    from: ['remixed', 'WandMaker_Dust1'],
+    edits: [
+      [
+        '尸尘。它可能在遗骸下面但是这里有太多遗骸了',
+        '_尸尘_。它可以从遗骸中收集到，地牢里的遗骸很多',
+      ],
+      ['所剩的时间不多了，这就很尴尬了啊', '很快就会迷路，这可真难为情'],
+    ],
+    reason: '改自 remixed:WandMaker_Dust1：原译漏了很快迷路、丢了强调，遗骸那句意思不对',
   },
   'Wandmaker.dust2': { own: '要人看：来源的中文漏了强调记号' },
   'Wandmaker.fish1': { own: '要人看：来源把幻影鱼译成了腐莓种子' },

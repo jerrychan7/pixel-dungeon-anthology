@@ -22,7 +22,9 @@ export default {
   'Badge.allRingsIdentified': ['remixed', 'Badges_AllRings'],
   'Badge.allWandsIdentified': ['remixed', 'Badges_AllWands'],
   'Badge.allItemsIdentified': {
-    own: '取自 remixed 的 Badges_AllItems，仓库里的 & 写成实体，这里还原',
+    from: ['remixed', 'Badges_AllItems'],
+    edits: [['amp;', '']],
+    reason: '取自 remixed 的 Badges_AllItems，仓库里的 & 写成实体，这里还原',
   },
   'Badge.allBagsBought': ['remixed', 'Badges_AllBags'],
   'Badge.deathFromFire': ['remixed', 'Badges_DeathFire'],
@@ -30,7 +32,11 @@ export default {
   'Badge.deathFromGas': ['remixed', 'Badges_DeathGas'],
   'Badge.deathFromHunger': ['remixed', 'Badges_DeathHunger'],
   'Badge.deathFromFalling': ['remixed', 'Badges_DeathFalling'],
-  'Badge.yasd': { own: '取自 remixed 的 Badges_Yasd，仓库里的 & 写成实体，这里还原' },
+  'Badge.yasd': {
+    from: ['remixed', 'Badges_Yasd'],
+    edits: [['amp;', '']],
+    reason: '取自 remixed 的 Badges_Yasd，仓库里的 & 写成实体，这里还原',
+  },
   'Badge.ringOfHaggler': ['remixed', 'Badges_RingHaggler'],
   'Badge.ringOfThorns': ['remixed', 'Badges_RingThorns'],
   'Badge.strengthAttained1': ['remixed', 'Badges_StrengthAttained1'],

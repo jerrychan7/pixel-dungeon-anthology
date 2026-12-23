@@ -9,7 +9,8 @@ export default {
   'WndBag.backpack': ['shattered', 'items.bags.bag.name'],
   'WndBlacksmith.name': ['remixed', 'Journal_Troll'],
   'WndBlacksmith.prompt': {
-    own: '改自 remixed:WndBlacksmith_Prompt：只整理了文件里转义的引号或多余的空格',
+    from: ['remixed', 'WndBlacksmith_Prompt'],
+    reason: '改自 remixed:WndBlacksmith_Prompt：只整理了文件里转义的引号或多余的空格',
   },
   'WndBlacksmith.select': ['remixed', 'WndBlacksmith_Select'],
   'WndBlacksmith.reforge': ['shattered', 'windows.wndblacksmith$wndreforge.reforge'],

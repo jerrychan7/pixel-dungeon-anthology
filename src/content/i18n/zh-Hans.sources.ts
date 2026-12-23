@@ -15,10 +15,14 @@ export default {
   'Badge.goldCollected4': ['remixed', 'Badges_GoldColleted4'],
   'Badge.levelReached1': ['remixed', 'Badges_LevelReached1'],
   'Badge.levelReached2': {
-    own: 'remixed 的 Badges_LevelReached2 和另外两级说法不一，统一成「到达N级」',
+    from: ['remixed', 'Badges_LevelReached2'],
+    edits: [['已升级到第', '到达']],
+    reason: 'remixed 的 Badges_LevelReached2 和另外两级说法不一，统一成「到达N级」',
   },
   'Badge.levelReached3': {
-    own: 'remixed 的 Badges_LevelReached3 和另外两级说法不一，统一成「到达N级」',
+    from: ['remixed', 'Badges_LevelReached3'],
+    edits: [['已升级到第', '到达']],
+    reason: 'remixed 的 Badges_LevelReached3 和另外两级说法不一，统一成「到达N级」',
   },
   'Badge.levelReached4': ['remixed', 'Badges_LevelReached4'],
   'Badge.allPotionsIdentified': ['remixed', 'Badges_AllPotions'],
@@ -66,7 +70,9 @@ export default {
   'Badge.grimWeapon': ['remixed', 'Badges_GrimWepon'],
   'Badge.piranhas': ['remixed', 'Badges_Piranhas'],
   'Badge.nightHunter': {
-    own: 'remixed 的 Badges_NightHunter 按它自己的英文写的是 5 个，改成原版的 15 个',
+    from: ['remixed', 'Badges_NightHunter'],
+    edits: [['死5', '死15']],
+    reason: 'remixed 的 Badges_NightHunter 按它自己的英文写的是 5 个，改成原版的 15 个',
   },
   'Badge.gamesPlayed1': ['remixed', 'Badges_GamesPlayed1'],
   'Badge.gamesPlayed2': ['remixed', 'Badges_GamesPlayed2'],
@@ -91,7 +97,9 @@ export default {
   'ResultDescriptions.burning': ['remixed', 'ResultDescriptions_Burning'],
   'ResultDescriptions.hunger': ['remixed', 'ResultDescriptions_Hunger'],
   'ResultDescriptions.poison': {
-    own: '逐条改：原译是被毒气杀死，和毒气死因混了（改自 remixed:ResultDescriptions_Poison）',
+    from: ['remixed', 'ResultDescriptions_Poison'],
+    edits: [['%d 层被毒气杀死', '{depth} 层死于中毒']],
+    reason: '逐条改：原译是被毒气杀死，和毒气死因混了（改自 remixed:ResultDescriptions_Poison）',
   },
   'ResultDescriptions.gas': ['remixed', 'ResultDescriptions_Gas'],
   'ResultDescriptions.bleeding': ['remixed', 'ResultDescriptions_Bleeding'],
@@ -101,10 +109,16 @@ export default {
   'ResultDescriptions.viscosity': {
     own: '三家没有这个词组的译文，自译；Viscosity 在译名表里叫粘稠',
   },
-  'WndStory.sewers': { own: '取自 remixed 的 WndStory_Sewers，删去「太多」：原版这句没有 much' },
+  'WndStory.sewers': {
+    from: ['remixed', 'WndStory_Sewers'],
+    edits: [['太多', '']],
+    reason: '取自 remixed 的 WndStory_Sewers，删去「太多」：原版这句没有 much',
+  },
   'WndStory.prison': ['remixed', 'WndStory_Prision'],
   'WndStory.caves': {
-    own: '逐条改：sparsely populated 是人少，不是没人（改自 espd:windows.wndstory.caves）',
+    from: ['espd', 'windows.wndstory.caves'],
+    edits: [['早已空无一人', '人烟稀少']],
+    reason: '逐条改：sparsely populated 是人少，不是没人（改自 espd:windows.wndstory.caves）',
   },
   'WndStory.metropolis': ['espd', 'windows.wndstory.city'],
   'WndStory.halls': ['espd', 'windows.wndstory.halls'],
