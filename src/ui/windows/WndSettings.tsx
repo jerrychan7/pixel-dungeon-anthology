@@ -6,7 +6,7 @@
 
 import { createSignal, onSettled, Show } from 'solid-js';
 import { appSettings } from '../app-settings';
-import { music, sample } from '../audio';
+import { music, setSoundEffects } from '../audio';
 import { fitPageScale } from '../page-scale';
 import { choices, wantedLanguage } from '../language-session';
 import { Button } from '../widgets/Button';
@@ -161,7 +161,7 @@ export function WndSettings(props: { game?: SettingsGame | undefined }) {
         onChange={(on) => {
           setSoundOn(on);
           appSettings.setSoundFx(on);
-          sample.enable(on);
+          setSoundEffects(on);
           // 原版改完以后再放一次：打开时听到这一次，关掉时只听到按下那一次。
           playClick();
         }}

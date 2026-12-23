@@ -5,7 +5,8 @@ import { fullReload } from './scripts/full-reload.ts';
 import { languages } from './scripts/languages.ts';
 import { generatedAssets } from './scripts/generated-assets.plugin.ts';
 import { atlas } from './scripts/lib/generated-assets/atlas.ts';
-import { copiedFiles, uiFonts } from './scripts/lib/generated-assets/original.ts';
+import { looseSounds, soundPack } from './scripts/lib/generated-assets/audio.ts';
+import { uiFonts } from './scripts/lib/generated-assets/original.ts';
 import { publishLicenses } from './scripts/licenses.plugin.ts';
 import { PIXEL_LANGUAGES, pixelFontGenerators } from './scripts/lib/pixel-font/generator.ts';
 
@@ -21,7 +22,8 @@ export default defineConfig({
     generatedAssets([
       atlas(),
       uiFonts(),
-      copiedFiles('sounds', '.mp3'),
+      soundPack(),
+      looseSounds(),
       ...PIXEL_LANGUAGES.flatMap((language) => pixelFontGenerators(language)),
     ]),
   ],

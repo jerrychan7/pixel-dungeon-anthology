@@ -21,23 +21,6 @@ export function sourceFiles(directory: string, extension: string): string[] {
     .toSorted();
 }
 
-/** 把源素材原样放到 original-assets/ 下。 */
-export function copiedFiles(
-  name: string,
-  extension: string,
-  directory = ORIGINAL_ASSETS,
-): AssetGenerator {
-  const files = (): string[] => sourceFiles(directory, extension);
-  return {
-    name,
-    owns: (path) => path.startsWith(ASSET_PATH) && path.endsWith(extension),
-    inputs: () => files().map((file) => join(directory, file)),
-    cache: false,
-    generate: async () =>
-      new Map(files().map((file) => [`${ASSET_PATH}${file}`, readFileSync(join(directory, file))])),
-  };
-}
-
 // 改了这个文件或它引用的任何文件，字体都要重新生成。
 const FONT_CODE = codeFiles(fileURLToPath(new URL('./original.ts', import.meta.url)));
 

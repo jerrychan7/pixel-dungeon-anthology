@@ -36,7 +36,7 @@ pnpm run build    # 类型检查加打包，产物在 dist/
 pnpm run fonts    # 报告打包时会切出哪些像素字体、有没有缺字
 ```
 
-原版的图片和声音源文件在 `assets/original/pixel-dungeon/`，大图和界面字体在打包和开发时由它们生成（见 [tech-stack.md](docs/architecture/tech-stack.md#原版的图片和声音从哪里来)），开发、测试、打包都不需要 `pd.ignore/`。
+原版的图片和声音源文件在 `assets/original/pixel-dungeon/`，像素字体的源文件在 `assets/fusion-pixel/`。大图、声音包、界面字体和像素字体子集在打包和开发时由它们生成，不提交（见 [tech-stack.md](docs/architecture/tech-stack.md#原版的图片和声音从哪里来)）；开发、测试、打包都不需要 `pd.ignore/`。
 
 提交时会自动跑 lint（oxlint、规则代码的 import 检查与引用核对）和格式检查，推送前会自动跑类型检查和测试。引用核对要用到 codegraph 的索引，没建索引时会报错并提示建法。
 
@@ -77,7 +77,7 @@ pnpm run fonts    # 报告打包时会切出哪些像素字体、有没有缺字
 
 本项目以 GNU General Public License version 3 or later（GPL-3.0-or-later，GNU 通用公共许可证第 3 版或更新版本）发布，全文见 [LICENSE](LICENSE)。上面 7 个上游仓库也都以 GPL 第 3 版发布。`pixel-dungeon-gdx` 没有单独的许可证文件，它的源码大多保留原版的 GPL 头。
 
-游戏的图片和声音出自 Watabou 的 [Pixel Dungeon](https://github.com/watabou/pixel-dungeon)，按 GPLv3 分发；打包时本项目把图片拼成一张并转成无损 WebP。各部分的许可和还没有确认的地方见 [docs/licenses.md](docs/licenses.md)。
+游戏的图片和声音出自 Watabou 的 [Pixel Dungeon](https://github.com/watabou/pixel-dungeon)，按 GPLv3 分发；打包时本项目把图片拼成一张并转成无损 WebP，把短声音原样接成一个文件。各部分的许可和还没有确认的地方见 [docs/licenses.md](docs/licenses.md)。
 
 ## 声明
 

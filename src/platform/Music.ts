@@ -1,6 +1,6 @@
 // 对应 [Music.java](/pd.ignore/original/PD-classes/com/watabou/noosa/audio/Music.java#Music,INSTANCE,player,lastPlayed,lastLooping,enabled,play,mute,onPrepared,onError,stop,volume,isPlaying,enable,isEnabled)。
 // 有两处有意和原版不同，都在曲子还在载入时，因为网页版要先下载，等得久：关掉音乐后载完不再放；
-// 再要放同一首时不重新载入。
+// 再要放同一首时不重新载入。网页版另外可以让曲子晚一点开始下载（构造时给的 hold）。
 // 暂停和继续在 [web-audio.ts](/src/platform/web-audio.ts)。原版的单例由创建它的一方持有。
 
 import { AudioUnsupportedError } from './audio-output';
@@ -14,6 +14,8 @@ interface Player {
 
 export class Music<B> {
   private readonly output: AudioOutput<B>;
+  // 现在要先等什么才能开始载入曲子；null 是不用等。
+  private readonly hold: () => Promise<unknown> | null;
   private player: Player | null = null;
   private lastPlayed: string | null = null;
   private lastLooping = false;
@@ -21,8 +23,9 @@ export class Music<B> {
   // 警告过的曲子。换场景时会反复要同一首，没有文件时只说一次。
   private readonly warned = new Set<string>();
 
-  public constructor(output: AudioOutput<B>) {
+  public constructor(output: AudioOutput<B>, hold: () => Promise<unknown> | null = () => null) {
     this.output = output;
+    this.hold = hold;
   }
 
   public play(name: string | null, looping: boolean): void {
@@ -44,6 +47,20 @@ export class Music<B> {
     }
     const player: Player = { voice: null, volume: 1 };
     this.player = player;
+    const wait = this.hold();
+    if (wait === null) {
+      this.load(player, name, looping);
+      return;
+    }
+    void wait.then(() => {
+      // 等的时候换了曲子或停了：这一首不下载。
+      if (this.player === player) {
+        this.load(player, name, looping);
+      }
+    });
+  }
+
+  private load(player: Player, name: string, looping: boolean): void {
     this.output.load(name).then(
       (data) => {
         this.onPrepared(player, data, looping);
