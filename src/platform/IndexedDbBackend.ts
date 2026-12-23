@@ -105,7 +105,7 @@ export class IndexedDbBackend implements SaveBackend {
     const files = new Map<string, string>();
     // 浏览器可能一直不回事件，例如别处要删这个数据库、还没删完。
     const connecting = this.connect();
-    await this.inTime(connecting, () => {
+    const database = await this.inTime(connecting, () => {
       // 打开的请求不能取消，迟到的连接没有人用，关掉。
       void connecting.then(
         (late) => {
@@ -115,7 +115,7 @@ export class IndexedDbBackend implements SaveBackend {
         () => {},
       );
     });
-    await this.transaction('readonly', async (transaction) => {
+    const reading = this.transaction('readonly', async (transaction) => {
       const invalid: unknown[] = [];
       await finish(transaction, (store) => {
         const request = store.openCursor();
@@ -136,6 +136,11 @@ export class IndexedDbBackend implements SaveBackend {
       if (invalid.length > 0) {
         throw new TypeError('存档的数据库里有不是文本的内容。');
       }
+    });
+    // 读全部文件也可能一直没有结果。超时以后读到的内容丢掉，不能当成没有存档。
+    await this.inTime(reading, () => {
+      this.forget(database);
+      database.close();
     });
     this.empty = false;
     this.limit = LOAD_TIMEOUT_MS;
