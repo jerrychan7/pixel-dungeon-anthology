@@ -2,13 +2,16 @@
 
 import { ItemSpriteSheet } from '@content/ItemSpriteSheet';
 import { Item } from '@logic/items/Item';
+import { t } from '@logic/items/i18n';
+
+const NAME = () => t('Ankh.name');
 
 // 自己没有效果，效果在英雄死亡的流程里按类查找。
 export class Ankh extends Item {
   constructor() {
     super();
     this.stackable = true;
-    this.nameValue = 'Ankh';
+    this.nameText = NAME;
     this.imageValue = ItemSpriteSheet.ANKH;
   }
 
@@ -21,10 +24,7 @@ export class Ankh extends Item {
   }
 
   override info(): string {
-    return (
-      'The ancient symbol of immortality grants an ability to return to life after death. ' +
-      'Upon resurrection all non-equipped items are lost.'
-    );
+    return t('Ankh.info');
   }
 
   override price(): number {

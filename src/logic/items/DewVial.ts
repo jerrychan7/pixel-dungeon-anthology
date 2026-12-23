@@ -10,6 +10,9 @@ import { GLog } from '@logic/GLog';
 import { Item } from '@logic/items/Item';
 import { notify } from '@logic/outside';
 import { Utils } from '@shared/Utils';
+import { t } from '@logic/items/i18n';
+
+const NAME = () => t('DewVial.name');
 
 const MAX_VOLUME = 10;
 
@@ -19,11 +22,6 @@ const TIME_TO_DRINK = 1;
 
 const TXT_VALUE = '%+dHP';
 const TXT_STATUS = '%d/%d';
-
-const TXT_AUTO_DRINK = 'The dew vial was emptied to heal your wounds.';
-const TXT_COLLECTED = 'You collected a dewdrop into your dew vial.';
-const TXT_FULL = 'Your dew vial is full!';
-const TXT_EMPTY = 'Your dew vial is empty!';
 
 const VOLUME = 'volume';
 
@@ -38,7 +36,7 @@ export class DewVial extends Item {
 
   constructor() {
     super();
-    this.nameValue = 'dew vial';
+    this.nameText = NAME;
     this.imageValue = ItemSpriteSheet.VIAL;
     this.defaultAction = AC_DRINK;
     this.unique = true;
@@ -70,7 +68,7 @@ export class DewVial extends Item {
     }
 
     if (this.volume <= 0) {
-      GLog.w(TXT_EMPTY);
+      GLog.w(t('DewVial.empty'));
       return;
     }
 
@@ -106,11 +104,11 @@ export class DewVial extends Item {
   }
 
   collectDew(dew: Dewdrop): void {
-    GLog.i(TXT_COLLECTED);
+    GLog.i(t('DewVial.collected'));
     this.volume += dew.quantity();
     if (this.volume >= MAX_VOLUME) {
       this.volume = MAX_VOLUME;
-      GLog.p(TXT_FULL);
+      GLog.p(t('DewVial.full'));
     }
 
     this.updateQuickslot();
@@ -128,7 +126,7 @@ export class DewVial extends Item {
       vial.executeDefault(hero);
       hero.sprite.start('shaft', 0.2, 3);
 
-      GLog.w(TXT_AUTO_DRINK);
+      GLog.w(t('DewVial.autoDrink'));
     }
   }
 
@@ -141,11 +139,7 @@ export class DewVial extends Item {
   }
 
   override info(): string {
-    return (
-      'You can store excess dew in this tiny vessel for drinking it later. ' +
-      'If the vial is full, in a moment of deadly peril the dew will be ' +
-      'consumed automatically.'
-    );
+    return t('DewVial.info');
   }
 
   override toString(): string {

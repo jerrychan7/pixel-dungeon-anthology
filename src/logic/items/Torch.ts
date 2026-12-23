@@ -5,6 +5,9 @@ import { ItemSpriteSheet } from '@content/ItemSpriteSheet';
 import { Buff } from '@logic/actors/buffs/Buff';
 import { Light } from '@logic/actors/buffs/Light';
 import { Item } from '@logic/items/Item';
+import { t } from '@logic/items/i18n';
+
+const NAME = () => t('Torch.name');
 
 const TIME_TO_LIGHT = 1;
 
@@ -13,7 +16,7 @@ export class Torch extends Item {
 
   constructor() {
     super();
-    this.nameValue = 'torch';
+    this.nameText = NAME;
     this.imageValue = ItemSpriteSheet.TORCH;
     this.stackable = true;
     this.defaultAction = Torch.AC_LIGHT;
@@ -55,6 +58,6 @@ export class Torch extends Item {
   }
 
   override info(): string {
-    return "It's an indispensable item in The Demon Halls, which are notorious for their poor ambient lighting.";
+    return t('Torch.info');
   }
 }

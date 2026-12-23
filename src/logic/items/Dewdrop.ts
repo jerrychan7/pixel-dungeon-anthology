@@ -8,13 +8,16 @@ import { Dungeon } from '@logic/Dungeon';
 import { DewVial } from '@logic/items/DewVial';
 import { Item } from '@logic/items/Item';
 import { notify } from '@logic/outside';
+import { t } from '@logic/items/i18n';
+
+const NAME = () => t('Dewdrop.name');
 
 const TXT_VALUE = '%+dHP';
 
 export class Dewdrop extends Item {
   constructor() {
     super();
-    this.nameValue = 'dewdrop';
+    this.nameText = NAME;
     this.imageValue = ItemSpriteSheet.DEWDROP;
 
     this.stackable = true;
@@ -47,6 +50,6 @@ export class Dewdrop extends Item {
   }
 
   override info(): string {
-    return 'A crystal clear dewdrop.';
+    return t('Dewdrop.info');
   }
 }

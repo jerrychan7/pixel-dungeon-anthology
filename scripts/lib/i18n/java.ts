@@ -20,7 +20,12 @@ function strings(tokens: readonly string[]): string[] {
       found.push(
         terms
           .map((term) =>
-            term.startsWith('"') ? term.slice(1, -1).replaceAll(/\\(["'])/g, '$1') : '%s',
+            term.startsWith('"')
+              ? term
+                  .slice(1, -1)
+                  .replaceAll(String.raw`\n`, '\n')
+                  .replaceAll(/\\(["'])/g, '$1')
+              : '%s',
           )
           .join(''),
       );

@@ -10,11 +10,10 @@ import { Dungeon } from '@logic/Dungeon';
 import { Item } from '@logic/items/Item';
 import { notify, Random } from '@logic/outside';
 import { Statistics } from '@logic/Statistics';
-import { Utils } from '@shared/Utils';
+import { t } from '@logic/items/i18n';
 
-const TXT_COLLECT = 'Collect gold coins to spend them later in a shop.';
-const TXT_INFO = `A pile of %d gold coins. ${TXT_COLLECT}`;
-const TXT_INFO_1 = `One gold coin. ${TXT_COLLECT}`;
+const NAME = () => t('Gold.name');
+
 const TXT_VALUE = '%+d';
 
 const VALUE = 'value';
@@ -23,7 +22,7 @@ export class Gold extends Item {
   // 数量就是金额，可以是 0。
   constructor(value = 1) {
     super();
-    this.nameValue = 'gold';
+    this.nameText = NAME;
     this.imageValue = ItemSpriteSheet.GOLD;
     this.stackable = true;
     this.quantityValue = value;
@@ -64,11 +63,11 @@ export class Gold extends Item {
   override info(): string {
     switch (this.quantityValue) {
       case 0:
-        return TXT_COLLECT;
+        return t('Gold.collect');
       case 1:
-        return TXT_INFO_1;
+        return t('Gold.one', { hint: t('Gold.collect') });
       default:
-        return Utils.format(TXT_INFO, this.quantityValue);
+        return t('Gold.pile', { amount: this.quantityValue, hint: t('Gold.collect') });
     }
   }
 

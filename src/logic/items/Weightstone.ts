@@ -11,24 +11,18 @@ import { notify } from '@logic/outside';
 import { ask } from '@logic/questions';
 import { at } from '@shared/at';
 import { Utils } from '@shared/Utils';
+import { t } from '@logic/items/i18n';
 
-const TXT_SELECT_WEAPON = 'Select a weapon to balance';
-const TXT_FAST = 'you balanced your %s to make it faster';
-const TXT_ACCURATE = 'you balanced your %s to make it more accurate';
+const NAME = () => t('Weightstone.name');
 
 const TIME_TO_APPLY = 2;
 
 const AC_APPLY = 'APPLY';
 
-const TXT_CHOICE = 'How would you like to balance your %s?';
-const TXT_SPEED = 'For speed';
-const TXT_ACCURACY = 'For accuracy';
-const TXT_CANCEL = 'Never mind';
-
 export class Weightstone extends Item {
   constructor() {
     super();
-    this.nameValue = 'weightstone';
+    this.nameText = NAME;
     this.imageValue = ItemSpriteSheet.WEIGHT;
     this.stackable = true;
   }
@@ -46,7 +40,7 @@ export class Weightstone extends Item {
     }
 
     Item.curUser = hero;
-    ask({ kind: 'item', mode: 'weapon', title: TXT_SELECT_WEAPON }, (answer) => {
+    ask({ kind: 'item', mode: 'weapon', title: t('Weightstone.selectWeapon') }, (answer) => {
       if (answer === null) {
         return;
       }
@@ -73,19 +67,19 @@ export class Weightstone extends Item {
   private askBalance(weapon: Weapon): void {
     const choices: { readonly label: string; readonly imbue: WeaponImbue | null }[] = [];
     if (weapon.imbue !== WeaponImbue.SPEED) {
-      choices.push({ label: TXT_SPEED, imbue: WeaponImbue.SPEED });
+      choices.push({ label: t('Weightstone.forSpeed'), imbue: WeaponImbue.SPEED });
     }
     if (weapon.imbue !== WeaponImbue.ACCURACY) {
-      choices.push({ label: TXT_ACCURACY, imbue: WeaponImbue.ACCURACY });
+      choices.push({ label: t('Weightstone.forAccuracy'), imbue: WeaponImbue.ACCURACY });
     }
-    choices.push({ label: TXT_CANCEL, imbue: null });
+    choices.push({ label: t('Weightstone.cancel'), imbue: null });
 
     ask(
       {
         kind: 'dialog',
         icon: { item: weapon.look() },
         title: Utils.capitalize(weapon.toString()),
-        text: Utils.format(TXT_CHOICE, weapon.name()),
+        text: t('Weightstone.choice', { item: weapon.name() }),
         largeText: true,
         options: choices.map(({ label }) => ({ label, enabled: true })),
         closable: true,
@@ -111,7 +105,11 @@ export class Weightstone extends Item {
 
     weapon.fix();
     weapon.imbue = imbue;
-    GLog.p(imbue === WeaponImbue.SPEED ? TXT_FAST : TXT_ACCURATE, weapon.name());
+    GLog.p(
+      t(imbue === WeaponImbue.SPEED ? 'Weightstone.fast' : 'Weightstone.accurate', {
+        item: weapon.name(),
+      }),
+    );
 
     hero.sprite.operate(hero.pos);
     notify({ kind: 'sound', name: Assets.SND_MISS });
@@ -125,6 +123,6 @@ export class Weightstone extends Item {
   }
 
   override info(): string {
-    return 'Using a weightstone, you can balance your melee weapon to increase its speed or accuracy.';
+    return t('Weightstone.info');
   }
 }

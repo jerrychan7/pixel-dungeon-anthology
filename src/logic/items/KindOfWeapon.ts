@@ -6,8 +6,7 @@ import { GLog } from '@logic/GLog';
 import { EquipableItem } from '@logic/items/EquipableItem';
 import { Random } from '@logic/outside';
 import { QuickSlot } from '@logic/QuickSlot';
-
-const TXT_EQUIP_CURSED = 'you wince as your grip involuntarily tightens around your %s';
+import { t } from '@logic/items/i18n';
 
 export abstract class KindOfWeapon extends EquipableItem {
   protected static readonly TIME_TO_EQUIP = 1;
@@ -34,7 +33,7 @@ export abstract class KindOfWeapon extends EquipableItem {
       this.cursedKnown = true;
       if (this.cursed) {
         EquipableItem.equipCursed(hero);
-        GLog.n(TXT_EQUIP_CURSED, this.name());
+        GLog.n(t('KindOfWeapon.equipCursed', { item: this.name() }));
       }
 
       hero.spendAndNext(KindOfWeapon.TIME_TO_EQUIP);

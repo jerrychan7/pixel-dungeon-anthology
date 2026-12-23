@@ -12,13 +12,16 @@ import { Item } from '@logic/items/Item';
 import { LevelGrid } from '@logic/levels/LevelGrid';
 import { notify, Random } from '@logic/outside';
 import { at } from '@shared/at';
+import { t } from '@logic/items/i18n';
+
+const NAME = () => t('Honeypot.name');
 
 export class Honeypot extends Item {
   static readonly AC_SHATTER: string = 'SHATTER';
 
   constructor() {
     super();
-    this.nameValue = 'honeypot';
+    this.nameText = NAME;
     this.imageValue = ItemSpriteSheet.HONEYPOT;
     this.defaultAction = Item.AC_THROW;
     this.stackable = true;
@@ -95,6 +98,6 @@ export class Honeypot extends Item {
   }
 
   override info(): string {
-    return "There is not much honey in this small honeypot, but there is a golden bee there and it doesn't want to leave it.";
+    return t('Honeypot.info');
   }
 }
