@@ -215,4 +215,5 @@ test('给玩家看的大写按当前语言转，英文和首字母带重音的�
   expect([upperShown('μάγος'), capitalizeShown('άγριος')]).toEqual(['ΜΑΓΟΣ', 'Άγριος']);
   setLanguage('en');
   expect(both()).toEqual(['IKSIR', 'Iksir']);
+  expect(capitalizeShown('')).toBe('');
 });

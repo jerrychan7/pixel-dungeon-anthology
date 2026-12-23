@@ -134,28 +134,69 @@ export function sameAsEnglish(en: unknown, translation: unknown): string[] {
   );
 }
 
-/** 同一类东西的名字放在哪些词条目录里；同一类里两样东西的名字不该译成一样的。 */
-export const NAME_GROUPS: Readonly<Record<string, readonly string[]>> = {
-  附魔: ['src/logic/items/weapon/enchantments/i18n'],
-  刻印: ['src/logic/items/armor/glyphs/i18n'],
-  戒指: ['src/logic/items/rings/i18n'],
-  药水: ['src/logic/items/potions/i18n'],
-  卷轴: ['src/logic/items/scrolls/i18n'],
-  法杖: ['src/logic/items/wands/i18n'],
-  武器: ['src/logic/items/weapon/melee/i18n', 'src/logic/items/weapon/missiles/i18n'],
-  状态: ['src/logic/actors/buffs/i18n'],
+export interface NameGroup {
+  readonly dirs: readonly string[];
+  /** 这一类看哪些键；不写时是 `类名.name`。 */
+  readonly keys?: RegExp;
+}
+
+const dir = (path: string): string => `src/logic/${path}/i18n`;
+
+/** 同一类的东西放在哪些词条目录里；同一类里两样东西的名字不该译成一样的。 */
+export const NAME_GROUPS: Readonly<Record<string, NameGroup>> = {
+  附魔: { dirs: [dir('items/weapon/enchantments')] },
+  刻印: { dirs: [dir('items/armor/glyphs')] },
+  护甲: { dirs: [dir('items/armor')] },
+  戒指: { dirs: [dir('items/rings')] },
+  药水: { dirs: [dir('items/potions')] },
+  卷轴: { dirs: [dir('items/scrolls')] },
+  法杖: { dirs: [dir('items/wands')] },
+  武器: { dirs: [dir('items/weapon/melee'), dir('items/weapon/missiles')] },
+  食物: { dirs: [dir('items/food')] },
+  状态: { dirs: [dir('actors/buffs')] },
+  怪物: { dirs: [dir('actors/mobs'), dir('actors/mobs/npcs')] },
+  植物: { dirs: [dir('plants')] },
+  // 没鉴定时的外观：两种药水颜色、戒指宝石、法杖木料译成一样的，玩家就分不出两件东西。
+  药水颜色: { dirs: [dir('items/potions')], keys: /^Potion\.colors\.\w+$/ },
+  戒指宝石: { dirs: [dir('items/rings')], keys: /^Ring\.gems\.\w+$/ },
+  法杖木料: { dirs: [dir('items/wands')], keys: /^Wand\.woods\.\w+$/ },
 };
 
+export interface NameExcept {
+  /** 语言代码，`*` 是全部语言。 */
+  readonly lang: string;
+  /** 允许同名的几个键。 */
+  readonly keys: readonly string[];
+  readonly reason: string;
+}
+
+/** 故意译成一样的名字。 */
+export const NAME_EXCEPTS: readonly NameExcept[] = [];
+
+/** 这几个同名的键是不是都在同一条例外里。 */
+export function exceptedName(
+  lang: string,
+  same: readonly string[],
+  excepts: readonly NameExcept[] = NAME_EXCEPTS,
+): boolean {
+  return excepts.some(
+    (one) => (one.lang === '*' || one.lang === lang) && same.every((key) => one.keys.includes(key)),
+  );
+}
+
 /**
- * 一类里译名相同、英文名不同的几个键（不分大小写）。只看 `类名.name`；原文本来就同名的不算。
+ * 一类里译名相同、英文名不同的几个键（不分大小写）。原文本来就同名的不算。
  * 每一对 [英文词条, 译文词条] 是一个目录的。
  */
-export function duplicateNames(tables: readonly (readonly [unknown, unknown])[]): string[][] {
+export function duplicateNames(
+  tables: readonly (readonly [unknown, unknown])[],
+  pattern = /^\w+\.name$/,
+): string[][] {
   const found = new Map<string, { key: string; english: string }[]>();
   for (const [en, translation] of tables) {
     const english = new Map(leaves(en));
     for (const [key, text] of leaves(translation)) {
-      if (/^\w+\.name$/.test(key)) {
+      if (pattern.test(key)) {
         const same = found.get(text.toLowerCase()) ?? [];
         same.push({ key, english: (english.get(key) ?? '').toLowerCase() });
         found.set(text.toLowerCase(), same);

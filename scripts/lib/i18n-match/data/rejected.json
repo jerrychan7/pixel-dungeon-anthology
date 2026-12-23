@@ -415,12 +415,6 @@
   },
   {
     "repo": "remixed",
-    "key": "Bee_Desc",
-    "lang": "fr",
-    "reason": "英文是金蜂保护主人，译成保护蜂巢（ruche）"
-  },
-  {
-    "repo": "remixed",
     "key": "Blacksmith_Txt3",
     "lang": "fr",
     "reason": "暗金矿石（dark gold ore）译成“黑矿石”（minerai noir），漏掉了金"
@@ -448,12 +442,6 @@
     "key": "Dungeon_Tips_15",
     "lang": "fr",
     "reason": "漏掉“在地牢里更安全”，译成“生活所需应有尽有”（De tout pour la vie）"
-  },
-  {
-    "repo": "remixed",
-    "key": "StartScene_UnlockElf",
-    "lang": "fr",
-    "reason": "英文是击败第 3 个首领，译成击败国王（le Roi），解锁条件说的是另一个首领"
   },
   {
     "repo": "remixed",
@@ -583,12 +571,6 @@
   },
   {
     "repo": "remixed",
-    "key": "Goo_Desc",
-    "lang": "pt-BR",
-    "reason": "多出英文没有的一句“显然有黑魔法在这里起作用”"
-  },
-  {
-    "repo": "remixed",
     "key": "Undead_Desc",
     "lang": "pt-BR",
     "reason": "把被国王意志唤起（risen）译成被增大（aumentados）"
@@ -622,12 +604,6 @@
     "key": "Yog_Desc",
     "lang": "pt-BR",
     "reason": "英文是勉强打赢了战争，译成差一点打赢（quase venceram），说反"
-  },
-  {
-    "repo": "remixed",
-    "key": "Bee_Desc",
-    "lang": "pt-BR",
-    "reason": "英文是金蜂保护主人，译成保护蜂巢（colmeia）"
   },
   {
     "repo": "remixed",

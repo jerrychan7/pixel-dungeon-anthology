@@ -18,6 +18,7 @@ import {
   emptyKeys,
   sameAsEnglish,
   duplicateNames,
+  exceptedName,
 } from './tables.ts';
 import { hasTranslations, readUpstream, translationProblems } from './translations.ts';
 
@@ -220,4 +221,18 @@ test('同一类里译名撞在一起的找得出来，跨目录也算，英文�
       [missiles, { Javelin: { name: 'Lança' }, Blade: { name: 'espada' } }],
     ]),
   ).toEqual([['Spear.name', 'Javelin.name']]);
+});
+
+test('外观名按给的键查；记了例外的同名只放过那种语言的那几个键', () => {
+  const en = { Potion: { colors: { jade: 'jade', azure: 'azure' }, name: 'potion' } };
+  const de = { Potion: { colors: { jade: 'Blau', azure: 'blau' }, name: 'Blau' } };
+  const found = duplicateNames([[en, de]], /^Potion\.colors\.\w+$/);
+  expect(found).toEqual([['Potion.colors.jade', 'Potion.colors.azure']]);
+  const excepts = [{ lang: 'de', keys: found[0] ?? [], reason: '德语不分这两种蓝' }];
+  const same = found[0] ?? [];
+  expect([
+    exceptedName('de', same, excepts),
+    exceptedName('fr', same, excepts),
+    exceptedName('de', [...same, 'Potion.colors.gold'], excepts),
+  ]).toEqual([true, false, false]);
 });

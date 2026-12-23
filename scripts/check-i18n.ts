@@ -18,6 +18,7 @@ import { defaultExport, english } from './lib/i18n/bundle.ts';
 import {
   duplicateNames,
   emptyKeys,
+  exceptedName,
   NAME_GROUPS,
   extraKeys,
   i18nDirs,
@@ -167,14 +168,17 @@ for (const [code, dirs] of missing) {
 }
 
 // 同一类里两样东西的名字不能译成一样的。没译完的语言只列出来。
-for (const [group, dirs] of Object.entries(NAME_GROUPS)) {
+for (const [group, { dirs, keys: pattern }] of Object.entries(NAME_GROUPS)) {
   for (const code of started) {
     const tables: [unknown, unknown][] = [];
     for (const dir of dirs) {
       const file = join(root, dir, `${code}.ts`);
       tables.push([await english(root, dir), existsSync(file) ? await defaultExport(file) : {}]);
     }
-    for (const same of duplicateNames(tables)) {
+    for (const same of duplicateNames(tables, pattern)) {
+      if (exceptedName(code, same)) {
+        continue;
+      }
       console.log(`${code} ${group}译名相同：${same.join('、')}`);
       failed += LANGUAGES[code].complete ? 1 : 0;
     }

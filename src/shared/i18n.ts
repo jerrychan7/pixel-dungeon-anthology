@@ -98,6 +98,10 @@ export function upperShown(text: string): string {
  * 不用 toLocaleUpperCase：希腊语首字母要留着重音。
  */
 export function capitalizeShown(text: string): string {
+  // 没有名字可显示时原样返回；Utils.capitalize 遇空串会抛错。
+  if (text === '') {
+    return text;
+  }
   return current === 'tr' && text.startsWith('i') ? `İ${text.slice(1)}` : Utils.capitalize(text);
 }
 
