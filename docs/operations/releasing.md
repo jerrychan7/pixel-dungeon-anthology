@@ -102,7 +102,7 @@
 
 打包产物里的路径都是相对的，放在任何目录下都能用。网站根是合集首页，原版游戏在它下面的 `original/`，见[页面和部署根](../architecture/tech-stack.md#页面和部署根)。`pnpm run build` 以后运行 `pnpm run check:subpath`，它把 `dist/` 放在 `/pixel-dungeon-anthology/` 下用无头 Chrome 打开，查首页不下载游戏、不带斜杠的地址、游戏的标题页、图标和 manifest、许可文件、各语言文件、换语言、进地牢和声音请求，以及拿到旧游戏页时的处理，见 [check-subpath.ts](../../scripts/check-subpath.ts)。同一条命令接着查 service worker：打开过一次游戏后断网首页和游戏能不能开、发布新版本以后开着的页面和下次打开各是哪一版、撤掉以后是不是清理干净，见 [check-offline.ts](../../scripts/check-offline.ts)。部署上去的就是通过了这项检查的那一份产物。
 
-wiki 的页面是打包时生成的，死链接、缺的页内锚点和标题字体里缺的字让打包失败。打包产物里的 wiki 另有 [built.ts](../../scripts/wiki/built.ts) 查页面齐不齐、链接、地址、大小和离线清单，浏览器里的行为由 [subpath.ts](../../scripts/wiki/subpath.ts) 查；这两项还没有接进 `check:subpath`。
+wiki 的页面是打包时生成的，死链接、缺的页内锚点和标题字体里缺的字让打包失败。`check:subpath` 另用 [built.ts](../../scripts/wiki/built.ts) 查打包产物里的 wiki：页面齐不齐、链接、地址、大小和离线清单；用 [subpath.ts](../../scripts/wiki/subpath.ts) 在浏览器里直接打开一页、搜索、换语言、回首页；首页的 wiki 按钮和玩过游戏以后缓存里没有 wiki 的文件也在里面。
 
 GitHub Pages 不能自定义响应头，页面不能依赖自定义的响应头。
 

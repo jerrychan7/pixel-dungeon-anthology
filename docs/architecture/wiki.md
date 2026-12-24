@@ -1,6 +1,6 @@
 # 内置 wiki 怎么做
 
-状态：分类页面、版面和接入打包已经实现，首页到 wiki 的链接和发布前的子目录检查还没有接上。第一次公开发布时一起发布。
+状态：分类页面、版面、接入打包、首页到 wiki 的链接和发布前的检查已经实现。第一次公开发布时一起发布。
 
 ## 范围和已定的事
 
@@ -242,8 +242,9 @@
 | 试调用读错了东西 | 用固定种子真的调用很多次，伤害都落在取到的范围内且两端都出现过，掉落频率和取到的概率相近 | `src/wiki/` |
 | 漏译文 | `check-i18n`；另对每个条目在每种语言下取一次名字和说明，不许抛错、不许为空 | `scripts/` |
 | 死链接、缺字 | 扫描生成出的全部 HTML 的链接、锚点和图片地址；查标题缺字 | 打包 |
-| 产物里的地址和文件 | 每种语言的每一页都在；改成带哈希的名字以后链接、样式表和搜索数据里的地址仍指得到；页面不取 wiki 以外的文件；`canonical`、`hreflang`、回首页的链接；大小不超过 [built.ts](../../scripts/wiki/built.ts) 里的上限 | `scripts/wiki/built.ts`（还没有接进 `check:subpath`） |
-| 在子目录下打开 | 直接打开一页、搜索、换语言、回首页、不带斜杠的地址、不注册 service worker、玩过游戏以后缓存里没有 wiki 的文件 | `scripts/wiki/subpath.ts`（还没有接进 `check:subpath`） |
+| 产物里的地址和文件 | 每种语言的每一页都在；改成带哈希的名字以后链接、样式表和搜索数据里的地址仍指得到；页面不取 wiki 以外的文件；`canonical`、`hreflang`、回首页的链接；大小不超过 [built.ts](../../scripts/wiki/built.ts) 里的上限 | `scripts/wiki/built.ts`，由 `check:subpath` 调用 |
+| 在子目录下打开 | 直接打开一页、搜索、换语言、回首页、不带斜杠的地址、不注册 service worker、首页的 wiki 按钮；玩过游戏以后缓存里没有 wiki 的文件 | `scripts/wiki/subpath.ts`、`check-subpath.ts`、`check-offline.ts` |
+| 语言打包和游戏字体 | `src/wiki/` 在单独打包的目录清单里 | [separate-dirs.ts](../../scripts/lib/i18n/separate-dirs.ts) |
 | 版面 | 照[界面测试办法](../conventions/ui-testing.md)查 320 像素宽和从右往左时不横向溢出 | `scripts/` |
 | 子路径和离线 | [check-subpath.ts](../../scripts/check-subpath.ts) 加上 wiki 的页面；[check-offline.ts](../../scripts/check-offline.ts) 查 `sw.js` 的清单里没有任何 wiki 文件 | `scripts/` |
 | 回首页 | 生成出的每个 wiki 页面都有回网站首页的链接 | 打包 |
