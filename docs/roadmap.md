@@ -46,5 +46,5 @@
 
 ## 还没定
 
-- 变体之间怎样共用代码；插件和内置 wiki 的具体形式。等游戏本体做完再定。
+- 变体之间怎样共用代码；插件和内置 wiki 的具体形式（插件已定的部分和建议见 [architecture/plugins.md](architecture/plugins.md)）。等游戏本体做完再定。
 - 多语言（做法见 [architecture/i18n.md](architecture/i18n.md)）：四块英文横幅图片是否保留。

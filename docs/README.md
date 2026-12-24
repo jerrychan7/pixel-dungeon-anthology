@@ -28,6 +28,8 @@
 | [research/path-finding.md](research/path-finding.md) | 寻路：算步数、选下一步、逃跑，`PathFinder` 谁在用、怎么用 |
 | [research/terrain-statistics-subclass.md](research/terrain-statistics-subclass.md) | 地形编号和标志位、本局统计、子职业：`Terrain`、`Statistics`、`HeroSubClass`，以及 Java 枚举在 TypeScript 里怎么写 |
 | [architecture/logic-core.md](architecture/logic-core.md) | 规则代码的共同写法：导入的先后、通知画面、全局状态、命名、编号 |
+| [research/remixed-plugins.md](research/remixed-plugins.md) | Remixed 的插件系统：覆盖规则、脚本在哪些时机被调用、能访问什么、安全限制、接口稳不稳定 |
+| [architecture/plugins.md](architecture/plugins.md) | 插件系统：已定的方向、现有代码哪里合适哪里冲突、建议的结构和次序、还没定的事 |
 | [research/actors-and-buffs.md](research/actors-and-buffs.md) | 回合调度、角色和状态：`Actor`、`Char`、`Buff`、`FlavourBuff`、`Burning`、`Frost` |
 | [research/levels-and-rooms.md](research/levels-and-rooms.md) | 关卡、房间与画房间的工具：`Level`、`RegularLevel`、`PrisonLevel`、`Room`、`Painter`，生成次序、标志数组、视野、存档 |
 | [research/items-base.md](research/items-base.md) | 物品基类、背包、地上的物品堆、按概率造物品：`Item`、`EquipableItem`、`Heap`、`Dewdrop`、`Generator`、`Bag`、`Key`、`Food` |
