@@ -1,0 +1,19 @@
+# 推送 main 和 PR 时跑完整检查，不上线。其他分支的推送不触发。说明见 docs/operations/releasing.md。
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# 同一分支连续推送时只留最新的一次。
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    uses: ./.github/workflows/checks.yml

@@ -11,6 +11,7 @@
     "check:subpath": "node scripts/test-lock.ts -- node scripts/check-subpath.ts",
     "typecheck": "tsc -p tsconfig.json",
     "test": "node scripts/test-lock.ts -- vitest run",
+    "test:node": "node scripts/test-lock.ts -- vitest run --project node",
     "test:src": "node scripts/test-lock.ts -- vitest run src",
     "test:scripts": "node scripts/test-lock.ts -- vitest run scripts",
     "test:ui": "node scripts/test-lock.ts -- vitest run --project ui --project app",
@@ -60,5 +61,6 @@
   },
   "engines": {
     "node": ">=26"
-  }
+  },
+  "packageManager": "pnpm@12.11.2"
 }

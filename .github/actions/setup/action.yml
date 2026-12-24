@@ -1,0 +1,36 @@
+# 检出以后每个任务都要做的准备：装 pnpm、Node 和依赖，需要时取回上游源码。
+# pnpm 的版本从 package.json 的 packageManager 取，Node 的版本从 .node-version 取。
+name: 准备环境
+description: 装 pnpm、Node 和依赖，需要时取回上游源码并建索引
+
+inputs:
+  upstream:
+    description: 写成 true 时按 upstream.lock.json 取回上游源码到 pd.ignore/ 并建 codegraph 索引
+    default: 'false'
+
+runs:
+  using: composite
+  steps:
+    - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version-file: .node-version
+        cache: pnpm
+    - run: pnpm install --frozen-lockfile
+      shell: bash
+    # sharp 是可选依赖，装不上时用到它的测试会跳过。CI 上直接报错。
+    - run: node -e "require('sharp')"
+      shell: bash
+
+    # 键里有锁定的提交、取源码的脚本和依赖版本（索引的格式随 codegraph 的版本变），任何一样变了都整个重取。
+    - if: inputs.upstream == 'true'
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: pd.ignore
+        key: upstream-${{ runner.os }}-${{ hashFiles('upstream.lock.json', 'scripts/fetch-upstream.ts', 'pnpm-lock.yaml') }}
+    # 缓存里已经有的仓库不再下载。任何一步失败任务就失败，不会在缺源码的情况下接着跑。
+    - if: inputs.upstream == 'true'
+      run: node scripts/fetch-upstream.ts
+      shell: bash
+      env:
+        DO_NOT_TRACK: '1'
