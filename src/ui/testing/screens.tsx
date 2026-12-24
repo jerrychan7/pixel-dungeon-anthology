@@ -248,15 +248,19 @@ function otherPages(): Screen[] {
   };
   return [
     page('标题页', ['TitleScene', 'LanguageButton'], title),
-    page('语言按钮打开的语言列表', 'LanguageList', title, { after: () => click('.pd-lang') }),
-    page('标题页的设置', 'WndSettings', title, { after: () => click('.pd-prefs') }),
-    page('语言列表', 'LanguageList', title, {
+    page('语言按钮打开的语言列表', ['LanguageList', 'LanguageName'], title, {
+      after: () => click('.pd-lang'),
+    }),
+    page('标题页的设置', ['WndSettings', 'LanguageName'], title, {
+      after: () => click('.pd-prefs'),
+    }),
+    page('语言列表', ['LanguageList', 'LanguageName'], title, {
       after: async () => {
         await click('.pd-prefs');
         await click('.pd-settings button', -1);
       },
     }),
-    page('正在换语言的语言列表', 'LanguageList', title, {
+    page('正在换语言的语言列表', ['LanguageList', 'LanguageName'], title, {
       after: async () => {
         // 下载一直没有结果，停在换到一半的样子。收掉页面时下载中止。
         answerFetch(() => new Promise<Response>(() => {}));
@@ -589,8 +593,8 @@ function menuScreens(): Screen[] {
       Dungeon.hero.HP = 0;
       session.openMenu();
     }),
-    menu('游戏里的设置', ['WndSettings'], () => click('dialog button')),
-    menu('游戏里的语言列表', ['LanguageList'], async () => {
+    menu('游戏里的设置', ['WndSettings', 'LanguageName'], () => click('dialog button')),
+    menu('游戏里的语言列表', ['LanguageList', 'LanguageName'], async () => {
       await click('dialog button');
       await click('.pd-settings button', -1);
     }),
