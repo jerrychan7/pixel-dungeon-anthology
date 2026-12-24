@@ -63,7 +63,7 @@ Remixed 把插件叫做 mod，本文写「插件」。下文的「脚本」指�
 | 直接操作精灵、特效、声音 | 25% |
 | 直接使用窗口或别的 Java 类 | 8% |
 
-也就是说，自带内容里大约一半只靠一套小接口就能运行，另一半需要能访问游戏内部。第三方插件的比例没有统计。
+也就是说，自带内容里大约一半只靠一套小接口就能运行，另一半需要能访问游戏内部。第三方插件的粗分见[用到的接口](#用到的接口)。
 
 ## 安全限制
 
@@ -92,8 +92,46 @@ Remixed 把插件叫做 mod，本文写「插件」。下文的「脚本」指�
 - wiki 的 [Lua 脚本页](https://wiki.nyrds.net/doku.php?id=en:rpd:lua_scripts)没有列出脚本能实现哪些函数。
 - wiki 的[插件能做什么](https://wiki.nyrds.net/doku.php?id=en:rpd:mods_possibilities)把复杂的新界面列在需要改 Java 的一类里，现在脚本就能描述窗口。
 
+## 第三方插件的情况
+
+本节是 2026-12-24 查询的结果。来源是[官方清单](https://nyrds.net/rpd/mods2.json)（游戏里读的就是它和[俄罗斯镜像](https://ru.nyrds.net/rpd/mods2.json)）、[2019 年的旧清单](https://github.com/NYRDS/pixel-dungeon-remix-mods)和 GitHub 仓库搜索。仓库里的 `tools/mods/mods2.json` 是空的，不能当清单用。
+
+看不到的地方：VK、Reddit、Discord 的内容没有读到；4PDA 和中文社群只用搜索引擎查过，没有结果；GitHub 不登录不能搜代码；插件的发布包没有下载。所以下面的数量是下限。下载量和玩家数没有公开数字。
+
+### 数量和活跃程度
+
+插件很少。官方清单有 8 项，其中 HiFi DLC 是音乐包。去掉它，再加上清单外找到的、有实际内容又不是换皮或变体的几个，大约 10 个。
+
+清单里的内容插件是 [The epic dungeon](https://github.com/NYRDS/The-epic-dungeon)、[Remixed RPG](https://github.com/NYRDS/RemixedRPG)、[Remixed Additions](https://github.com/NYRDS/Remixed-Additions)、[Maze](https://github.com/NYRDS/Maze-RPD-MOD)、[Conundrum](https://github.com/NYRDS/Conundrum)、[D.U.N.G.E.O.N](https://github.com/NYRDS/D.U.N.G.E.O.N-RPD-Mod) 和 [Faith](https://github.com/NYRDS/RPD-Faith-Mod)。清单外的有 [The Dungeon of Heroes](https://github.com/NYRDS/The-dungeon-of-heroes-RPD-MOD)、[The Fallen](https://github.com/NYRDS/The-Fallen-RPD-MOD) 和没做完的 [Dungeon Brawl](https://github.com/Hyasabaru/RPD-Dungeon-Brawl)。
+
+原作者大多不再提交，改兼容的是 Remixed 官方：
+
+- 上面这些插件里，查询日前 12 个月内原作者提交过的只查到 Remixed RPG 一个，前 3 个月内一个也没有。
+- 清单里的 7 个内容插件，官方维护的仓库在前 3 个月内都有提交，多是修兼容、整理格式和写说明。
+- 官方的[迁移记录](https://github.com/NYRDS/remixed-dungeon/blob/00243500d01fb8dad47c2e9b0e9f7e9f9e3a682f/docs/entity_lua_migration.md#L616)写着对插件的检查 7 项全过。检查脚本不在仓库里，查了什么看不到。
+- 官方定下的规矩是：引擎删掉 Java 类弄坏插件时，改插件，不改回引擎（[gameplay_design_decisions.md](https://github.com/NYRDS/remixed-dungeon/blob/00243500d01fb8dad47c2e9b0e9f7e9f9e3a682f/docs/gameplay_design_decisions.md#L68)）。
+
+### 授权
+
+读过文件列表的 11 个插件（清单里的 7 个内容插件，清单外的 The Dungeon of Heroes、The Fallen、Dungeon Brawl 和换图插件 PD Mini）都没有许可证文件，清单里 7 个的 README 也没提许可。发布包里有没有声明不清楚。所以没有一个插件能确认可以由本项目分发。Remixed 本体是 GPL-3.0，不能据此认定插件也是。要用的话，让玩家自己导入；要内置就逐个问作者。
+
+### 用到的接口
+
+下面是对上述 11 个插件公开源码用正则表达式做的粗分，没有逐个人工复核。
+
+| 脚本依赖的程度 | 插件 |
+|---|---|
+| 没有 Lua，只有数据和图片 | PD Mini、The Fallen |
+| 只有几个脚本，不直接绑定 Java 类 | Maze、Conundrum、Faith、The Dungeon of Heroes、Dungeon Brawl |
+| 脚本直接用 `luajava` | The epic dungeon、Remixed RPG、Remixed Additions、D.U.N.G.E.O.N |
+
+- The epic dungeon 的脚本远多于其他插件，约一半直接用 `luajava`，绝大多数是为了同一个类 `Treasury`。它还有脚本用 `io.open` 读写文件。
+- Remixed Additions 把直接绑定集中在一个公用文件里；Remixed RPG 和 D.U.N.G.E.O.N 直接绑定的文件很少。
+- 直接绑定少不等于依赖浅：多数脚本经 `RPD` 使用 `Dungeon`、`Actor`、`GameScene`、`Ballistica` 这些游戏内部对象。
+- 没有发现插件自己描述窗口布局。几个大插件会弹游戏现成的窗口，Remixed RPG 还直接构造带图的窗口，并接管背包选择的回调。
+
 ## 还不知道的事
 
-- 第三方插件有多少、还有多少在更新、各自用什么许可。
-- 第三方插件对游戏内部的依赖有多深。
+- 官方清单和 GitHub 以外还有没有插件，发布包里有没有许可声明。
+- 现有插件在 Remixed 新版本上能不能正常运行。本项目没有运行过任何一个。
 - 安卓版和桌面版的 luaj 对类的成员有没有任何过滤。
