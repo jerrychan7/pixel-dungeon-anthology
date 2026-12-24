@@ -1,5 +1,6 @@
 // 现在是哪一页，和离开地牢以后去哪一页。新写的。
-// 浏览器的后退键第一版不接：页面切换不写进浏览器的历史，按后退键会离开本站。
+// 浏览器的后退按钮第一版不接：页面切换不写进浏览器的历史，按后退按钮会离开本站。
+// 安卓的返回手势是另一回事，见 back-gesture.ts。
 // 对应 [InterlevelScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/InterlevelScene.java#noStory)。
 // 对应 [PixelScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/PixelScene.java#noFade)。
 

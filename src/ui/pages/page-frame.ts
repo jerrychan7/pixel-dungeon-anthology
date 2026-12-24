@@ -1,5 +1,6 @@
 // 地牢以外各页共用的三件事：界面像素的大小、返回键和进页面时的焦点。新写的。
-// 返回只接 Esc 和页面上的返回按钮；浏览器的后退键第一版不接。
+// 返回只接 Esc 和页面上的返回按钮；安卓的返回手势由 back-gesture.ts 换成 Esc。
+// 浏览历史里的后退第一版不接。
 // 对应 [ExitButton.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/ExitButton.java#onClick) 里返回键回标题页的部分。
 
 import { appSettings } from '../app-settings';

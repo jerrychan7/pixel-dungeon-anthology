@@ -7,6 +7,7 @@ import { render } from '@solidjs/web';
 import App from './App';
 import { appSettings } from './app-settings';
 import { startAudio } from './audio';
+import { listenToBackGesture } from './back-gesture';
 import { keepTextSharp } from './snap-text';
 import { startLanguage } from './language-session';
 import './styles.css';
@@ -24,6 +25,7 @@ if (search !== null) {
 // 声音整个页面只接一次。要先读设置，再决定放不放。
 startAudio(window, document, appSettings);
 keepTextSharp();
+listenToBackGesture(window);
 // 屏幕密度变了按窗口大小变了处理：界面倍数、字体和文字对齐都监听 resize。
 watchDensity(window, () => {
   window.dispatchEvent(new Event('resize'));

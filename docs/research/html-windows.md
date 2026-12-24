@@ -256,7 +256,7 @@
 | `src/ui/windows/` | 各个窗口。`dialog` 合用一个 `WndDialog.tsx`，文件头写明对应哪几个 Java 文件 |
 | `src/ui/windows/window-stack.ts` | 现在开着哪些窗口、谁在最上面；接收 `ask` 和 `withdraw`；按键只交给最上面的 |
 
-- 外框用 HTML 的 `<dialog>` 和 `showModal()`：焦点留在窗口里、下面的内容不能点、后开的在上面，都由浏览器做。浏览器自己按 `Esc` 关窗口的行为要拦掉：处理 `cancel` 事件时调用 `preventDefault()`，关窗口统一由 `Keys.event` 的返回键触发，见[按键](input.md#按键)。
+- 外框用 HTML 的 `<dialog>` 和 `showModal()`：焦点留在窗口里、下面的内容不能点、后开的在上面，都由浏览器做。浏览器自己按 `Esc` 关窗口的行为要拦掉：处理 `cancel` 事件时调用 `preventDefault()`，关窗口统一由 `Keys.event` 的返回键触发，见[按键](input.md#按键)。安卓的返回手势先换成 `Esc`，见[安卓的返回手势和返回键](input.md#安卓的返回手势和返回键)。
 - 点外框外面：点击落在 `<dialog>` 自己身上、而不是里面的内容上，就当成返回键。
 - 窗口组件只收普通数据和回调，不 import `@logic` 里带状态的类。向逻辑取数据只在 `window-stack.ts` 和打开窗口的地方做，这样组件可以单独测试。
 

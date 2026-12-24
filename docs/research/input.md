@@ -50,7 +50,29 @@
 - `Esc` 当返回键，键盘上的菜单键（`ContextMenu`）当菜单键，这两个键不再交给浏览器。其他键不处理，留给浏览器，音量键也在其中，所以不需要 `VOLUME_UP`、`VOLUME_DOWN`。
 - 一直按着时浏览器反复发出按下，只取第一次，否则会连着关掉几层窗口。
 - 输入法正在用的按键、焦点在输入框里时的按键、页面上别的代码已经处理过（`defaultPrevented`）的按键，都不处理。
-- 窗口用 HTML 做。用浏览器自带的对话框时，浏览器自己也会用 `Esc` 关窗口，由写界面的单元决定用哪一种，不能两边都关。
+- 窗口用浏览器自带的 `<dialog>`，写 `closedby="none"` 并取消 `cancel` 事件，浏览器不自己关它：有的窗口不许关，有的关掉后要接着处理，只能由窗口栈来关。
+
+### 安卓的返回手势和返回键
+
+安卓上按返回不发按键事件。[back-gesture.ts](/src/ui/back-gesture.ts) 用浏览器的 `CloseWatcher` 接收，收到以后在 `window` 上发出 `Esc` 的按下和松开，之后和键盘的 `Esc` 是同一段代码。页面上没有开着的对话框、不在标题页以外的页面、也没有地牢画布时不建 `CloseWatcher`，返回照常离开网页。所以没开窗口的标题页按返回会离开；地牢里不会离开，返回只在打开和关掉菜单，和原版一样。结局页、换层过场和不许关的窗口按返回什么也不发生。
+
+没有用浏览器的历史记录（`pushState` 加 `popstate`），原因：
+
+- 加进历史的记录会同时改变电脑上的后退按钮和 iPhone 的滑动返回；刷新以后记录还留着，离开网页要多按几次；地址里的 `lang`、`dir` 参数要跟着维护；回到标题页时还要自己调用 `history.back()` 把记录去掉。
+- Chrome 的后退按钮会跳过用户没操作过页面时加的记录。[Chromium 的说明](https://chromium.googlesource.com/chromium/src/+/main/docs/history_manipulation_intervention.md) 按一次返回以后不碰屏幕接着按第二次，补加的那一条会被跳过，直接离开网页。
+
+用 `CloseWatcher` 时要注意的事（规则见 [HTML 规范](https://html.spec.whatwg.org/multipage/interaction.html#close-requests-and-close-watchers)）：
+
+- 它收到一次返回就失效，要重新建。用户没操作过页面时也能重新建，所以连续按返回每一次都接得到。
+- 浏览器给每个打开的 `<dialog>` 也建一个，`closedby="none"` 的那个什么也不做。返回只交给最后一组，用户操作过页面以后新建的会另起一组。所以开着的对话框变了就要重建网页自己的这个。不重建的话，打开窗口以后按返回什么也不发生（在桌面 Chrome 159 上核对过）。`popover="manual"` 的元素不参与。
+- 电脑上按 `Esc` 也会触发它，但网页取消了 `keydown` 就不会。页面接 `Esc` 的地方都调用 `preventDefault()`，所以按一次只处理一次。新加接 `Esc` 的地方也要这样做。
+- 全屏时返回先退出全屏，网页收不到。
+
+只有浏览器同时支持 `CloseWatcher` 和 `<dialog>` 的 `closedby` 时才接返回（看 `HTMLDialogElement.prototype` 上有没有 `closedBy`）。Chrome 和 Edge 126 到 133 有前者没有后者：对话框自己的 `CloseWatcher` 在那里不会停用，网页新建的可能和它分在一组，一次返回两个一起触发。按规范推断，这会让浏览器关掉不许关的窗口，窗口栈却以为它还开着；没有在这些版本上试过。
+
+支持情况（MDN 的兼容性数据：[CloseWatcher](https://developer.mozilla.org/en-US/docs/Web/API/CloseWatcher#browser_compatibility)、[closedBy](https://developer.mozilla.org/en-US/docs/Web/API/HTMLDialogElement/closedBy#browser_compatibility)）：两者都支持的是 Chrome 和 Edge 134 起、Firefox 149 起、Safari 27.3 起。iPhone 的滑动返回是浏览历史里的后退，不经过 `CloseWatcher`。别的浏览器上网页不接返回，和以前一样。
+
+没有在安卓设备或模拟器上核对过。核对过的是桌面 Chrome 159 设成安卓的屏幕和用户代理：用真实的 `Esc` 按键（先挡掉网页对它的处理）和 `requestClose()` 触发 `CloseWatcher`。
 
 ## 容易写错的地方
 
