@@ -74,7 +74,7 @@ test('精灵已经从层里拿掉时，直接移走自己，不滑动', () => {
   expect(view.events).toEqual([]);
 });
 
-test('放死亡动画时精灵还在层里，照样滑动', () => {
+test('die 以后逻辑层仍然发 slide（画面层会忽略已移除角色的滑动）', () => {
   ch.spriteOrNull = new CharSprite(ch);
   const pushing = new Pushing(ch, 7, 9);
   ch.sprite.die();

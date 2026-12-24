@@ -14,6 +14,11 @@ import { Freezing } from '@logic/actors/blobs/Freezing';
 import { ParalyticGas } from '@logic/actors/blobs/ParalyticGas';
 import { Regrowth } from '@logic/actors/blobs/Regrowth';
 import { Marked, SacrificialFire } from '@logic/actors/blobs/SacrificialFire';
+import { Goo } from '@logic/actors/mobs/Goo';
+import { Shopkeeper } from '@logic/actors/mobs/npcs/Shopkeeper';
+import { Rat } from '@logic/actors/mobs/Rat';
+import { Statue } from '@logic/actors/mobs/Statue';
+import { Yog } from '@logic/actors/mobs/Yog';
 import { ToxicGas } from '@logic/actors/blobs/ToxicGas';
 import { Web } from '@logic/actors/blobs/Web';
 import { Buff } from '@logic/actors/buffs/Buff';
@@ -26,9 +31,11 @@ import { Badges } from '@logic/Badges';
 import { Dungeon } from '@logic/Dungeon';
 import { GameScene } from '@logic/GameScene';
 import { Dewdrop } from '@logic/items/Dewdrop';
+import { Generator } from '@logic/items/Generator';
 import { ScrollOfWipeOut } from '@logic/items/scrolls/ScrollOfWipeOut';
 import { Journal } from '@logic/Journal';
 import { LevelGrid } from '@logic/levels/LevelGrid';
+import { registerAll } from '@logic/register-all';
 import { Terrain } from '@logic/levels/Terrain';
 import { files } from '@logic/outside';
 import { pick, useRolls } from '@logic/testing/rolls';
@@ -368,6 +375,30 @@ describe('祭坛的火', () => {
     const spy = vi.spyOn(mob, 'beckon');
     put(SacrificialFire, 20).act();
     expect(spy.mock.calls).toEqual([[CELL]]);
+  });
+
+  test('睡着的怪和首领被引醒走过来，NPC、雕像和 Yog 不理会', () => {
+    registerAll();
+    // 雕像造出来时要抽一把武器。
+    Generator.reset();
+    place(new Dweller(), CELL);
+    const rat = place(new Rat(), CELL + 5);
+    const goo = place(new Goo(), CELL + 9);
+    const shopkeeper = place(new Shopkeeper(), CELL + 100);
+    const statue = place(new Statue(), CELL + 105);
+    const yog = place(new Yog(), CELL + 110);
+    const ignoring = [shopkeeper, statue, yog];
+    const before = ignoring.map((mob) => [mob.state, mob.target]);
+    expect(rat.state).toBe(rat.SLEEPEING);
+    expect(goo.state).toBe(goo.SLEEPEING);
+
+    put(SacrificialFire, 20).act();
+
+    for (const mob of [rat, goo]) {
+      expect(mob.state).toBe(mob.WANDERING);
+      expect(mob.target).toBe(CELL);
+    }
+    expect(ignoring.map((mob) => [mob.state, mob.target])).toEqual(before);
   });
 
   test('火上没有角色时不召怪', () => {

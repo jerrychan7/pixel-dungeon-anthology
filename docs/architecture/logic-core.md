@@ -242,19 +242,21 @@ protected override fx(cell: number, callback: () => void): void {
 
 ### 角色的 sprite
 
-规则代码照原版写 `enemy.sprite.flash()`。`sprite` 的类型是 `src/logic/actors/CharSprite.ts` 里的类，它属于逻辑，每个方法只做一件事：发一条事件。它不保存坐标、动画和是否可见，也没有读这些的方法。
+规则代码照原版写 `enemy.sprite.flash()`。`sprite` 的类型是 `src/logic/actors/CharSprite.ts` 里的类，它属于逻辑，每个方法只做一件事：发一条事件。它不保存坐标、动画和是否可见，也没有读这些的方法。只有一个例外：`vanish()` 会记下精灵已经从层里拿掉（字段 `erased`），`hasParent` 读它，`Pushing` 要按它决定放不放动画。
 
 ```ts
 // 每行后面是对应的原版写法 → 发出的事件。写着「等」的带等待编号。
 export class CharSprite {
   readonly ref: CharRef;     // 画面用的角色编号
   get isMoving(): boolean;   // sprite.isMoving；查等待表，角色身上不记
+  get hasParent(): boolean;  // sprite.parent != null；只在 vanish() 以后是假，die、fall 以后仍是真
 
   // 动作
   move(from: number, to: number): void;       // 只由 Char.startMove 调用 → move，等
   interruptMotion(): void;                    // sprite.interruptMotion()；不发事件，isMoving 变成假
   jump(from: number, to: number, then: () => void): void;   // sprite.jump(from, to, callback) → jump，等
-  slide(from: number, to: number, seconds: number, then: () => void): void;   // Pushing、Swap → slide，等
+  // Pushing、Swap → slide，等；fadesIn 是真时滑动的同时渐显（镜像卷轴）
+  slide(from: number, to: number, seconds: number, then: () => void, fadesIn?: boolean): void;
   // sprite.attack(cell) → act attack，等，放完调用 ch.onAttackComplete()；写了 then 时只执行 then，只有镐子用
   attack(cell: number, then?: () => void): void;
   operate(cell: number): void;                // sprite.operate(cell) → act operate，等，放完调用 ch.onOperateComplete()
@@ -265,6 +267,7 @@ export class CharSprite {
   pumpUp(): void;                             // ((GooSprite)sprite).pumpUp() → act pumpUp
   idle(): void;                               // sprite.idle() → idle
   turnTo(from: number, to: number): void;     // sprite.turnTo(from, to) → turn
+  mirror(other: CharSprite): void;            // sprite.am = 0 和照抄 other 的 flipHorizontal → mirror
   place(cell: number, fadeIn?: number): void; // sprite.place(cell)，后面的 alpha(0) 加淡入写成秒数 → place
 
   // 消失
@@ -395,7 +398,8 @@ changed(): void;                          // 原版的 heap.sprite.link() 和 vi
 放在 `src/logic/effects/`。它们是行动者，用负的延迟排到最前面，让世界停住；改位置、踩格子、更新视野都写在这里，画面只收到 `slide` 事件。
 
 - `Swap` 在构造函数里就发出两条 `slide`，两个编号都交还以后才移走自己、调用 `next()`、交换位置、踩格子。`act()` 只返回 `false`。
-- `Pushing` 在第一次 `act()` 时发 `slide`，交还以后移走自己并调用 `next()`。角色没有登过场时，直接移走自己并返回 `true`。
+- `Pushing` 在第一次 `act()` 时发 `slide`，交还以后移走自己并调用 `next()`。角色没有登过场时，或者精灵已经从层里拿掉（`hasParent` 是假）时，直接移走自己并返回 `true`。
+- 画面层忽略已经移除的角色的 `slide` 和 `mirror`。所以镜像卷轴的镜像落在陷阱上当场死掉、或者掉进深坑时，画面和官方略有不同：官方的精灵这时还在层里，仍然从英雄的格子滑过来并渐显；这里直接在目标格上放死亡或坠落的动画。规则结果相同。
 
 ### 玩家的操作从哪里进来
 

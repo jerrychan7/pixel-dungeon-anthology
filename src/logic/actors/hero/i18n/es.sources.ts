@@ -176,7 +176,7 @@ export default {
         '_Berserker_ entra en un estado de furia salvaje que aumente el daño causado.',
         '_Frenético_ entra en un estado de furia salvaje que aumenta mucho el daño que causa.',
       ],
-      ['Cuando e', 'Cuantos más enemigos rodeen al _Frenético_, más rápido ataca. Cuando e'],
+      ['Cuando e', 'Cuantos más enemigos rodean al _Frenético_, más rápido ataca. Cuando e'],
     ],
     reason: '按术语对照表统一，顺带改错字和语法；1.9.2a 在前面加了一句，这一句自译，未经母语者审校',
   },
