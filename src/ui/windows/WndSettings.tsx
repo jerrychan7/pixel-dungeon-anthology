@@ -8,14 +8,15 @@ import { createSignal, onSettled, Show, flush } from 'solid-js';
 import { appSettings } from '../app-settings';
 import { music, setSoundEffects } from '../audio';
 import { fitPageScale } from '../page-scale';
-import { choices, wantedLanguage } from '../language-session';
+import { language } from '@shared/i18n';
+import { choices } from '../language-session';
 import { Button } from '../widgets/Button';
 import { Checkbox } from '../widgets/Checkbox';
 import { playClick } from '../widgets/click';
 import { LanguageList } from './LanguageList';
 import { t as pageText } from '../pages/i18n';
-import { LanguageName, spokenName } from './LanguageName';
 import { t } from './i18n';
+import { languageLabel } from './language-label';
 import type { SettingsGame } from './settings-game';
 import { steppedZoom, zoomButtons, zoomOffset } from './settings-state';
 import './windows.css';
@@ -130,28 +131,21 @@ function GameOptions(props: { game: SettingsGame }) {
   );
 }
 
-// 「语言：日本語 (42%)」。启动时没载到语言文件时，这里写的仍是玩家选的那种。
+// 「语言：日本語 (42%)」，写界面现在显示的语言：按钮用界面字体，名字里的字一定都有。启动时没载到语言
+// 文件时界面是英文，这里写英文。?lang=test 不在 choices 里，只写「语言」。
 function currentLanguage() {
-  return choices.find(({ code }) => code === wantedLanguage());
+  return choices.find(({ code }) => code === language());
 }
 
 function LanguageChoice(props: { onClick: () => void }) {
-  const spoken = () => {
+  const shown = () => {
     const found = currentLanguage();
-    const name = found === undefined ? undefined : spokenName(found.code, found.percent);
-    return name === undefined ? undefined : `${t('Language.label')}: ${name}`;
+    return found === undefined ? '' : `: ${languageLabel(found.code, found.percent)}`;
   };
   return (
-    <Button onClick={props.onClick} label={spoken()}>
+    <Button onClick={props.onClick}>
       {t('Language.label')}
-      <Show when={currentLanguage()}>
-        {(found) => (
-          <>
-            {': '}
-            <LanguageName code={found().code} percent={found().percent} />
-          </>
-        )}
-      </Show>
+      {shown()}
     </Button>
   );
 }

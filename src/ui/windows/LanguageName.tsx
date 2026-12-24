@@ -1,4 +1,4 @@
-// 一种语言的名字，用语言名字自己的小字体画。语言列表和设置里的语言按钮用。新写的。
+// 一种语言的名字，用语言名字自己的小字体画。语言列表用。新写的。
 
 import { LANGUAGES, type LanguageCode, shownName } from '@shared/languages';
 import { languageLabel } from './language-label';

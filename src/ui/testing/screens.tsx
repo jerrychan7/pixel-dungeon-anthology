@@ -251,7 +251,7 @@ function otherPages(): Screen[] {
     page('语言按钮打开的语言列表', ['LanguageList', 'LanguageName'], title, {
       after: () => click('.pd-lang'),
     }),
-    page('标题页的设置', ['WndSettings', 'LanguageName'], title, {
+    page('标题页的设置', ['WndSettings'], title, {
       after: () => click('.pd-prefs'),
     }),
     page('语言列表', ['LanguageList', 'LanguageName'], title, {
@@ -593,7 +593,7 @@ function menuScreens(): Screen[] {
       Dungeon.hero.HP = 0;
       session.openMenu();
     }),
-    menu('游戏里的设置', ['WndSettings', 'LanguageName'], () => click('dialog button')),
+    menu('游戏里的设置', ['WndSettings'], () => click('dialog button')),
     menu('游戏里的语言列表', ['LanguageList', 'LanguageName'], async () => {
       await click('dialog button');
       await click('.pd-settings button', -1);

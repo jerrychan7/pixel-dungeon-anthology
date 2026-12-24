@@ -166,7 +166,7 @@
 
 ## 原版字体里没有的文字
 
-中文、日文、韩文、带声调的字母、西里尔和希腊字母用[缝合像素字体](https://github.com/TakWolf/fusion-pixel-font)，许可见[许可记录](../licenses.md#缝合像素字体)。希伯来语的希伯来字母用 [Pixelated Elegance](https://ggbot.itch.io/pixelated-elegance-font)（9 像素一种字号），许可见[许可记录](../licenses.md#pixelated-elegance)；它的数字、符号和拉丁字母也用缝合像素字体 10 像素的，和希伯来字母放在同一个字体文件里，基线对齐。阿拉伯语这两套字体都没有字母，退回系统字体。语言列表和设置里的语言按钮上，各语言的名字另用一个只含名字用字的小字体，哪种界面语言下都一样，其中阿拉伯语的名字取自 [Arabixel Adventure](../licenses.md#arabixel-adventure)，做法见 [names.ts](/scripts/lib/pixel-font/names.ts)。
+中文、日文、韩文、带声调的字母、西里尔和希腊字母用[缝合像素字体](https://github.com/TakWolf/fusion-pixel-font)，许可见[许可记录](../licenses.md#缝合像素字体)。希伯来语的希伯来字母用 [Pixelated Elegance](https://ggbot.itch.io/pixelated-elegance-font)（9 像素一种字号），许可见[许可记录](../licenses.md#pixelated-elegance)；它的数字、符号和拉丁字母也用缝合像素字体 10 像素的，和希伯来字母放在同一个字体文件里，基线对齐。阿拉伯语这两套字体都没有字母，退回系统字体。语言列表里各语言的名字另用一个只含名字用字的小字体，哪种界面语言下都一样（设置里的语言按钮只写界面现在这种语言的名字，用按钮自己的字体），其中阿拉伯语的名字取自 [Arabixel Adventure](../licenses.md#arabixel-adventure)，做法见 [names.ts](/scripts/lib/pixel-font/names.ts)。
 
 - 哪种语言用哪一套字形、有哪几个像素字号、原版的每种字号换成什么，都在 [pixel-font.ts](/src/shared/pixel-font.ts)，界面、画布和生成脚本共用。
 - 选字体、载字体的函数从参数接收语言代码，不读全局语言。进页面以前等语言定下来，记到 [font-language.ts](/src/ui/font-language.ts)，再下载字体，次序在 [load-interface-fonts.ts](/src/ui/load-interface-fonts.ts)。
