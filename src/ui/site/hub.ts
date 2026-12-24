@@ -130,7 +130,7 @@ export function startHub(): () => void {
         element.textContent = text();
       }
     }
-    document.title = t('Hub.title');
+    document.title = t('Hub.pageTitle');
     description.content = t('Hub.description');
     // 看不懂当前语言的玩家也要认得出语言按钮，所以名称里带上英文。
     const word = t('Hub.language');

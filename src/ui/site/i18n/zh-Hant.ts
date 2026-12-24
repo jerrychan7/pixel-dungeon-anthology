@@ -3,7 +3,8 @@ import type { en } from './en';
 
 export default {
   Hub: {
-    title: 'Pixel Dungeon Anthology: Web Edition（像素地牢合輯·網頁版）',
+    title: '像素地牢合輯·網頁版',
+    pageTitle: 'Pixel Dungeon Anthology: Web Edition（像素地牢合輯·網頁版）',
     description: '像素地牢及其變體的非官方網頁合集。',
     language: '語言',
     unreviewed: '部分譯文未經母語者審校',

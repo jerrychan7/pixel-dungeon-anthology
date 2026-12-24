@@ -43,6 +43,7 @@ export async function checkHubShown(page: Page, language: keyof typeof TEXTS): P
     const faces = [...document.fonts];
     return {
       title: document.title,
+      heading: document.querySelector('h1')?.textContent,
       play: play.textContent,
       button: document.querySelector('.hub-lang:not([hidden])')?.textContent.trim() ?? null,
       chrome: getComputedStyle(play).borderImageSource,
@@ -51,7 +52,8 @@ export async function checkHubShown(page: Page, language: keyof typeof TEXTS): P
     };
   });
   check(shown !== null, '首页没有开始游戏的链接。');
-  check(shown.title === texts.Hub.title, `首页的标题是 ${shown.title}`);
+  check(shown.title === texts.Hub.pageTitle, `首页的标题是 ${shown.title}`);
+  check(shown.heading === texts.Hub.title, `首页的大标题是 ${shown.heading}`);
   check(shown.play === texts.PixelDungeon.play, `首页的开始按钮是 ${shown.play}`);
   check(shown.button === texts.Hub.language, `首页的语言按钮是 ${shown.button}`);
   check(shown.chrome.startsWith('url('), '首页没有装上原版的按钮外框。');

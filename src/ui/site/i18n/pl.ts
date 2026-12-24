@@ -4,6 +4,7 @@ import type { en } from './en';
 export default {
   Hub: {
     title: 'Pixel Dungeon Anthology: wersja webowa',
+    pageTitle: 'Pixel Dungeon Anthology: wersja webowa',
     description: 'Nieoficjalny przeglądarkowy zbiór Pixel Dungeon i jego wariantów.',
     language: 'Język',
     unreviewed: 'Częściowo niesprawdzone przez rodzimego użytkownika',

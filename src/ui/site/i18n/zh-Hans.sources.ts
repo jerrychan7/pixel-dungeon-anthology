@@ -3,6 +3,7 @@ import type { en } from './en';
 
 export default {
   'Hub.title': { own: '本项目自写的文字' },
+  'Hub.pageTitle': { own: '本项目自写的文字' },
   'Hub.description': { own: '本项目自写的文字' },
   'Hub.language': { own: '本项目自写的文字' },
   'Hub.unreviewed': { own: '本项目自写的文字' },

@@ -5,6 +5,7 @@ import type { en } from './en';
 
 export const sources = {
   'Hub.title': { own: '本项目自己写的文字' },
+  'Hub.pageTitle': { own: '本项目自己写的文字' },
   'Hub.description': { own: '本项目自己写的文字' },
   'Hub.language': { own: '原版没有选语言这一项' },
   'Hub.unreviewed': { own: '原版没有选语言这一项' },

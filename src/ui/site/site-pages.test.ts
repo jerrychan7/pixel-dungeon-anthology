@@ -35,7 +35,7 @@ test.each([
 });
 
 test('首页的标题、描述和源码链接', () => {
-  expect(index).toContain(`<title>${en.Hub.title}</title>`);
+  expect(index).toContain(`<title>${en.Hub.pageTitle}</title>`);
   expect(index).toContain(`content="${en.Hub.description}"`);
   expect(index).toContain(`href="${SOURCE_URL}"`);
 });
@@ -57,7 +57,7 @@ describe('404.html', () => {
 });
 
 test.each([
-  ['Hub.title', 'ui', 'App.pageTitle'],
+  ['Hub.pageTitle', 'ui', 'App.pageTitle'],
   ['Hub.language', 'ui/windows', 'Language.label'],
   ['Hub.unreviewed', 'ui/windows', 'Language.unreviewed'],
   ['Hub.close', 'ui', 'App.close'],
@@ -80,6 +80,18 @@ test.each([
     expect(typeof game).toBe('string');
     expect([code, await lookup(`ui/site/i18n/${code}.ts`, mine)]).toEqual([code, game]);
   }
+});
+
+// 游戏页标题里有的语言中英两份连写，当前语言的名字在全角括号里；别的语言整串就是名字。
+test.each(LANGUAGE_CODES)('%s 的首页大标题和游戏页标题里这种语言的名字一样', async (code) => {
+  const load = async (file: string): Promise<unknown> => {
+    const module: unknown = await import(/* @vite-ignore */ join(root, 'src', file));
+    return Reflect.get(Object(module), code === 'en' ? 'en' : 'default');
+  };
+  const game: unknown = Reflect.get(Object(await load(`ui/i18n/${code}.ts`)), 'App');
+  const site: unknown = Reflect.get(Object(await load(`ui/site/i18n/${code}.ts`)), 'Hub');
+  const full = String(Reflect.get(Object(game), 'pageTitle'));
+  expect(Reflect.get(Object(site), 'title')).toBe(/（(.+)）$/.exec(full)?.[1] ?? full);
 });
 
 // 一个模块运行时引入的本项目模块。只引类型的 import 打包时去掉，不算。

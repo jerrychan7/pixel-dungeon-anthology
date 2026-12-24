@@ -4,6 +4,7 @@
 export const en = {
   Hub: {
     title: 'Pixel Dungeon Anthology: Web Edition',
+    pageTitle: 'Pixel Dungeon Anthology: Web Edition',
     description: 'An unofficial web collection of Pixel Dungeon and its variants.',
     language: 'Language',
     unreviewed: 'Partly not reviewed by a native speaker',

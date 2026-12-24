@@ -3,6 +3,7 @@ import type { en } from './en';
 
 export default {
   'Hub.title': { own: '自译，未经母语者审校' },
+  'Hub.pageTitle': { own: '自译，未经母语者审校' },
   'Hub.description': { own: '自译，未经母语者审校' },
   'Hub.language': { own: '自译，未经母语者审校' },
   'Hub.unreviewed': { own: '自译，未经母语者审校' },

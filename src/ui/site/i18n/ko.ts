@@ -4,6 +4,7 @@ import type { en } from './en';
 export default {
   Hub: {
     title: 'Pixel Dungeon Anthology: 웹 에디션',
+    pageTitle: 'Pixel Dungeon Anthology: 웹 에디션',
     description: '픽셀 던전과 그 변형 게임을 모은 비공식 웹 모음집입니다.',
     language: '언어',
     unreviewed: '일부 번역 원어민 미검수',
