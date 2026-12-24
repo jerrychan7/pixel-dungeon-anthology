@@ -169,6 +169,7 @@ scripts/apk/print-method.sh pixeldungeon.actors.Char spend
 
 - 1.9.1：认识的种类点开只看说明。
 - 1.9.2a：认识、而且身上有这种物品时，图标左上角写第一叠的数量；点开的是这件物品的物品窗口（带动作按钮，执行动作后图鉴也关掉）。身上没有时和以前一样。
+- 网页版和官方不同的一处：英雄没准备好时（走远路、长时间休息），从图鉴打开的物品窗口点动作按钮不起作用，两个窗口都留着；官方会直接执行。原因是网页版的玩家操作在英雄没准备好时不做事，见 [GameInput](/docs/research/logic-to-view-calls.md#两边各实现什么)。
 - Java：1.9.1 的 [WndCatalogus.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndCatalogus.java#ListItem,createChildren,layout,onClick)、[WndItem.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndItem.java#WndItem)；1.9.2a 的 [WndCatalogus.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/windows/WndCatalogus.java#ListItem,topLeft,createChildren,layout,onClick)、[WndItem.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/windows/WndItem.java#WndItem)（参数类型从 `WndBag` 放宽到 `Window`）。
 - TypeScript：[windows.ts](/src/logic/queries/windows.ts#catalogue)、[WndCatalogus.tsx](/src/ui/windows/WndCatalogus.tsx)、[info-windows.ts](/src/ui/info-windows.ts)、[WndItem.tsx](/src/ui/windows/WndItem.tsx)、[game-session.ts](/src/ui/game-session.ts)。
 - 存档：不变。

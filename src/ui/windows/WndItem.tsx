@@ -14,7 +14,7 @@ import './windows.css';
 
 export function WndItem(props: {
   details: ItemDetails;
-  /** 只在从背包打开时给；排行榜里打开的只能看 */
+  /** 只在从背包和图鉴打开时给；排行榜里打开的只能看 */
   onAction?: (action: string) => void;
 }) {
   return (

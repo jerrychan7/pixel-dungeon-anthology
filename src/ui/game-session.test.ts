@@ -3,6 +3,7 @@ import { Dungeon } from '@logic/Dungeon';
 import { GameInput } from '@logic/GameInput';
 import { GameQueries } from '@logic/GameQueries';
 import { PotionOfHealing } from '@logic/items/potions/PotionOfHealing';
+import { ScrollOfIdentify } from '@logic/items/scrolls/ScrollOfIdentify';
 import type { ItemView } from '@logic/queries/item-view';
 import { QuickSlot } from '@logic/QuickSlot';
 import { Play } from '@logic/testing/play';
@@ -508,6 +509,67 @@ test('图鉴里点身上有的种类开物品窗口，点动作收起物品窗�
   });
   top('item').onAction?.('DRINK');
   expect(input.useItem).toHaveBeenCalledWith(7, 'DRINK');
+});
+
+test('英雄没准备好时，从图鉴打开的物品窗口点动作什么也不做，两个窗口都留着', () => {
+  const input = make();
+  session.openCatalogue();
+  top('catalogue').onSelect({
+    known: true,
+    image: 0,
+    name: 'potion',
+    details: { title: 'Potion', info: 'info' },
+    held: { ref: 7, quantity: 2 },
+  });
+  ready = false;
+  top('item').onAction?.('DRINK');
+  expect(input.useItem).not.toHaveBeenCalled();
+  expect(count()).toBe(2);
+  ready = true;
+  top('item').onAction?.('DRINK');
+  expect(input.useItem).toHaveBeenCalledWith(7, 'DRINK');
+  expect(count()).toBe(0);
+});
+
+test('用真的游戏：从图鉴读鉴定卷轴，选物品的窗口弹出来并一直开着', () => {
+  const play = new Play();
+  play.start();
+  const scroll = new ScrollOfIdentify();
+  scroll.setKnown();
+  scroll.collect(Dungeon.hero.belongings.backpack);
+  const real = createSession<WindowData>({
+    queries: GameQueries,
+    exit,
+    input: GameInput,
+    content: (data) => data,
+    wide: () => false,
+  });
+  // 和应用里一样，问题在 useItem 途中就交给会话。
+  const record = play.view.ask.bind(play.view);
+  play.view.ask = (question) => {
+    record(question);
+    real.ask(question);
+  };
+  const shown = <K extends WindowData['kind']>(kind: K) => {
+    const data = real.stack.top?.content;
+    if (data?.kind !== kind) {
+      throw new Error(`最上面不是 ${kind}`);
+    }
+    return data as Extract<WindowData, { kind: K }>;
+  };
+
+  real.openCatalogue();
+  const catalogue = shown('catalogue');
+  const entry = catalogue.scrolls.find((one) => one.held !== null);
+  if (entry === undefined) {
+    throw new Error('图鉴里没有身上的卷轴');
+  }
+  catalogue.onSelect(entry);
+  shown('item').onAction?.('READ');
+  play.settle();
+
+  expect(real.stack.entries).toHaveLength(1);
+  expect(shown('bag').title).toBe('Select an item to identify');
 });
 
 test('菜单里点排行榜：收起菜单，离开地牢', () => {

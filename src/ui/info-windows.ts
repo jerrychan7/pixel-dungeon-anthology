@@ -16,7 +16,7 @@ import type { WindowSpec, WindowStack } from './windows/window-stack';
 export interface InfoDeps<C> {
   readonly queries: Pick<
     typeof GameQueries,
-    'describeCell' | 'heroSheet' | 'heroBuffs' | 'catalogue' | 'journal' | 'itemDetails'
+    'describeCell' | 'heroSheet' | 'heroBuffs' | 'catalogue' | 'journal' | 'itemDetails' | 'hud'
   >;
   readonly input: Pick<GameInput, 'useItem'>;
   readonly content: (data: WindowData) => C;
@@ -41,7 +41,8 @@ export function createInfoWindows<C>(stack: WindowStack<C>, deps: InfoDeps<C>) {
       kind: 'item',
       details,
       onAction: (action) => {
-        if (stack.close(itemKey) && stack.close(catalogueKey)) {
+        // 走远路、长时间休息时英雄没准备好，useItem 什么也不做。这时两个窗口都留着，不让点击没了下文。
+        if (queries.hud().ready && stack.close(itemKey) && stack.close(catalogueKey)) {
           deps.input.useItem(ref, action);
         }
       },

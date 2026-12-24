@@ -1,5 +1,5 @@
 // 对应 [WndCatalogus.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndCatalogus.java#WndCatalogus,TXT_POTIONS,TXT_SCROLLS,TXT_TITLE,showPotions,updateList,ListItem,onClick:190-197)。
-// 打开时 frame 给 'tab-set'。认识的点开说明，不认识的点了没有反应。
+// 打开时 frame 给 'tab-set'。认识的点开说明，身上有的开物品窗口，不认识的点了没有反应。
 // 1.9.2a 的改动见 [WndCatalogus.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/windows/WndCatalogus.java#topLeft,createChildren,layout)：身上有的种类在图标左上角写数量。
 // 对应 [WndCatalogus.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndCatalogus.java#txtTitle,list,items,item,identified,sprite,label,createChildren,layout)。
 
