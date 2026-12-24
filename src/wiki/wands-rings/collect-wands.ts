@@ -7,6 +7,8 @@ import { Regrowth } from '@logic/actors/blobs/Regrowth';
 import { HeroClass } from '@logic/actors/hero/HeroClass';
 import { HeroSubClass } from '@logic/actors/hero/HeroSubClass';
 import { Dungeon } from '@logic/Dungeon';
+import { DungeonSetup } from '@logic/DungeonSetup';
+import { GameScene } from '@logic/GameScene';
 import { itemRef } from '@logic/item-refs';
 import { Gold } from '@logic/items/Gold';
 import { Charger, type Wand } from '@logic/items/wands/Wand';
@@ -36,7 +38,7 @@ import {
   UPGRADE_LEVELS,
   upgradeTo,
 } from '../core/measure';
-import { ChoiceRandom, withRandom } from '../core/random';
+import { ChoiceRandom, seededRandom, withRandom } from '../core/random';
 import { openScene, place, type Scene, settle } from '../core/scene';
 import type { Range } from '../core/types';
 import { bounds, observe, walk } from '../core/walk';
@@ -433,6 +435,7 @@ export function collectWands() {
         generated,
         levels: take(),
         ...(id === 'items.wands.WandOfAmok' ? { selfTurns: selfVertigo() } : {}),
+        ...(id === 'items.wands.WandOfTeleportation' ? { noTeleport: noTeleport() } : {}),
       },
     ]),
   );
@@ -468,4 +471,25 @@ function selfVertigo(): number {
     buffsOn(scene.hero).find(({ id }) => id === 'actors.buffs.Vertigo')?.turns,
     '眩晕的时长',
   );
+}
+
+/** 传送法杖取落脚点的次数，原版 onZap 和 teleportHero 最多都取这么多次。 */
+const TELEPORT_TRIES = 11;
+const LAST_DEPTH = 26;
+
+// 把每一层生成一遍，记下一个落脚点也取不到的层。
+function noTeleport(): number[] {
+  openScene();
+  return withRandom(seededRandom(1), () => {
+    DungeonSetup.init(HeroClass.WARRIOR, 0);
+    // 生成时不通知画面：这时还没有当前关卡。
+    GameScene.isOpen = false;
+    return Array.from({ length: LAST_DEPTH }, (_, i) => i + 1).filter((depth) => {
+      Dungeon.depth = depth - 1;
+      const level = DungeonSetup.newLevel();
+      DungeonSetup.switchLevel(level, level.entrance);
+      const cells = Array.from({ length: TELEPORT_TRIES }, () => level.randomRespawnCell());
+      return cells.every((cell) => cell === -1);
+    });
+  });
 }

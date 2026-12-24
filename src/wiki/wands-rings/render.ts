@@ -1,6 +1,7 @@
 // 法杖页和戒指页。名字和说明向游戏对象取，数都来自取数结果。
 
 import { itemChances } from '@content/item-chances';
+import { HeroClass } from '@logic/actors/hero/HeroClass';
 import { HeroSubClass } from '@logic/actors/hero/HeroSubClass';
 import { ringLooks, wandLooks } from '@content/item-looks';
 import { t as ringText } from '@logic/items/rings/i18n';
@@ -9,6 +10,7 @@ import type { RenderContext } from '../core/category';
 import { itemOf } from '../core/game';
 import { html, type Html, type HtmlValue, ltr, percent, range, table } from '../core/html';
 import { itemSprite } from '../core/png';
+import { pickupChance } from '../core/found';
 import { capitalizeShown } from '@shared/i18n';
 import type { PageId } from '../core/pages';
 import type { collectRings } from './collect-rings';
@@ -62,6 +64,7 @@ type Column = readonly [HtmlValue, (row: Row) => HtmlValue];
 
 // 表里列到的最高等级，再高的用一行说明。
 const SHOWN = 5;
+const LAST_DEPTH = 26;
 
 function levelTable(ctx: RenderContext, rows: readonly Row[], columns: readonly Column[]): Html {
   const top = rows.at(-1);
@@ -81,10 +84,36 @@ function levelTable(ctx: RenderContext, rows: readonly Row[], columns: readonly 
   }`;
 }
 
+// 每层能捡到的概率都差不多，写成一句范围，加上其中有多少来自珍品室。
+function foundSentence(ctx: RenderContext, id: string): Html | false {
+  const rows = ctx.shared.found.filter((row) => row.item === id);
+  const chances = rows.map((row) => Math.round(pickupChance(row) * 100)).filter((n) => n > 0);
+  if (chances.length === 0) {
+    return false;
+  }
+  const total = rows.reduce((sum, row) => sum + row.chance - row.shopChance, 0);
+  const vault = rows
+    .flatMap((row) => row.rooms)
+    .filter((one) => one.room === 'VAULT')
+    .reduce((sum, one) => sum + one.chance, 0);
+  const min = Math.min(...chances);
+  const max = Math.max(...chances);
+  return html`<p>
+    ${ctx.common('pickupTitle')}${colon(ctx)}
+    ${ctx.text(min === max ? 'foundSame' : 'foundRange', {
+      min,
+      max,
+      vault: Math.round((vault / total) * 10) * 10,
+      room: ctx.common('room.VAULT'),
+    })}
+  </p>`;
+}
+
+const colon = (ctx: RenderContext): string => (ctx.language === 'zh-Hans' ? '：' : ': ');
+
 // 这件物品从哪里来：掉落和关卡统计，别的分类给出。
 function sources(ctx: RenderContext, id: string): Html {
   const drops = ctx.shared.drops.filter((drop) => drop.item === id);
-  const found = ctx.shared.found.filter((row) => row.item === id);
   return html`${
     drops.length > 0 &&
     html`<p>${ctx.common('droppedBy')}</p>
@@ -98,16 +127,7 @@ function sources(ctx: RenderContext, id: string): Html {
         )}
       </ul>`
   }
-  ${
-    found.length > 0 &&
-    html`<details>
-      <summary>${ctx.text('foundChance')}</summary>
-      ${table(
-        [ctx.common('depth'), ctx.common('chance')],
-        found.map((row) => [ctx.link(`floors.${row.depth}`, row.depth), percent(row.chance)]),
-      )}
-    </details>`
-  }`;
+  ${foundSentence(ctx, id)}`;
 }
 
 function looks(ctx: RenderContext, names: readonly string[], images: readonly number[]): Html {
@@ -141,6 +161,7 @@ export const SHORTENED = [
   'actors.buffs.Vertigo',
   'actors.buffs.Weakness',
   'actors.buffs.Charm',
+  'actors.buffs.Roots',
 ];
 
 // 元素戒指能抵抗的来源里有条目的那些。毒气和闪电陷阱没有条目，写在一句话里。
@@ -199,7 +220,7 @@ function wandCommon(data: Data, ctx: RenderContext): Html {
     percent(num(generated.find((row) => num(row, 'level') === level) ?? {}, 'chance'));
   const [, example] = common.merge;
   const rows: readonly Row[] = common.levels;
-  return html`${ctx.heading(ctx.text('allWands'))}
+  const body = html`<p>${ctx.text('tableTop', { shown: SHOWN })}</p>
     <p>
       ${ctx.text('zapTime', {
         turns: turnsText(ctx, common.zapTime),
@@ -267,6 +288,7 @@ function wandCommon(data: Data, ctx: RenderContext): Html {
     </p>
     <p>${ctx.text('wandmakerWand', { wandmaker: ctx.link('actors.mobs.npcs.Wandmaker') })}</p>
     <p>${ctx.text('effectNote', { ring: ctx.link('items.rings.RingOfPower') })}</p>`;
+  return ctx.rules(ctx.text('allWands'), body);
 }
 
 // 每种法杖在说明下面的内容。
@@ -316,7 +338,7 @@ const WAND_EFFECTS: Record<WandId, (of: Effect) => Html> = {
       ])}`;
   },
   'items.wands.WandOfPoison': ({ ctx, columns }) =>
-    html`<p>${ctx.text('poison')}</p>
+    html`<p>${ctx.text('poison')} ${ctx.common('timerRestarts')}</p>
       ${columns([
         [ctx.link('actors.buffs.Poison', ctx.text('effectTurns')), (row) => num(row, 'turns')],
         [ctx.text('poisonTotal'), (row) => num(row, 'total')],
@@ -350,7 +372,16 @@ const WAND_EFFECTS: Record<WandId, (of: Effect) => Html> = {
   'items.wands.WandOfReach': ({ ctx, columns }) =>
     html`<p>${ctx.text('reach')}</p>
       ${columns([[ctx.text('reachDistance'), (row) => num(row, 'distance')]])}`,
-  'items.wands.WandOfTeleportation': ({ ctx }) => html`<p>${ctx.text('teleport')}</p>`,
+  'items.wands.WandOfTeleportation': ({ ctx, data }) => {
+    const entry = data.wands.entries['items.wands.WandOfTeleportation'] ?? {};
+    const depths: unknown = Reflect.get(entry, 'noTeleport');
+    // 最后一层没有层数可写，单独在句子里说。
+    const floors = (Array.isArray(depths) ? depths.map(Number) : [])
+      .filter((depth) => depth < LAST_DEPTH)
+      .map((depth) => ctx.link(`floors.${depth}`, ctx.common('floor', { depth })));
+    return html`<p>${ctx.text('teleport')}</p>
+      <p>${ctx.text('teleportFails', { floors: list(ctx, floors) })}</p>`;
+  },
 };
 
 function wandEffect(id: WandId, data: Data, ctx: RenderContext): Html {
@@ -367,27 +398,32 @@ function wandPage(data: Data, ctx: RenderContext): Html {
   );
   // oxlint-disable-next-line typescript/no-unsafe-type-assertion
   const ids = Object.keys(WANDS) as WandId[];
-  return html`${ids.map((id) => {
-    const wand = itemOf(id);
-    const share = num(data.wands.entries[id] ?? {}, 'share');
-    return ctx.entry(
-      id,
-      html`${
-          id === 'items.wands.WandOfMagicMissile' &&
-          ctx.sprite(itemSprite(wand.image()), wand.name())
-        }
-        <p>${wand.desc()}</p>
-        ${wandEffect(id, data, ctx)}
-        <p>${selfText(id, data, ctx)}</p>
-        ${share > 0 && html`<p>${ctx.text('share')} ${percent(share)}</p>`} ${sources(ctx, id)}`,
-    );
-  })}
-  ${wandCommon(data, ctx)}
-  ${looks(
-    ctx,
-    names,
-    wandLooks.map(({ image }) => image),
-  )}`;
+  return html`<p>${ctx.common('pickupNote')}</p>
+    ${wandCommon(data, ctx)}
+    ${ids.map((id) => {
+      const wand = itemOf(id);
+      const share = num(data.wands.entries[id] ?? {}, 'share');
+      return ctx.entry(
+        id,
+        html`${
+            id === 'items.wands.WandOfMagicMissile' &&
+            ctx.sprite(itemSprite(wand.image()), wand.name())
+          }
+          <p>${wand.desc()}</p>
+          ${
+            id === 'items.wands.WandOfMagicMissile' &&
+            html`<p>${ctx.text('startsOnly', { hero: HeroClass.title(HeroClass.MAGE) })}</p>`
+          }
+          ${wandEffect(id, data, ctx)}
+          <p>${selfText(id, data, ctx)}</p>
+          ${share > 0 && html`<p>${ctx.text('share')} ${percent(share)}</p>`} ${sources(ctx, id)}`,
+      );
+    })}
+    ${looks(
+      ctx,
+      names,
+      wandLooks.map(({ image }) => image),
+    )}`;
 }
 
 // ---- 戒指 ----
@@ -419,7 +455,15 @@ function ringCommon(data: Data, ctx: RenderContext): Html {
         .join(' / '),
     );
   const worn = data.rings.common.levels.find((row) => row.wornTurns !== null);
-  return html`${ctx.heading(ctx.text('allRings'))}
+  const named = (id: string): Html => ctx.link(id);
+  const body = html`<p>${ctx.text('tableTop', { shown: SHOWN })}</p>
+    <p>
+      ${ctx.text('onlyFirst', {
+        power: named('items.rings.RingOfPower'),
+        elements: named('items.rings.RingOfElements'),
+        herbalism: named('items.rings.RingOfHerbalism'),
+      })}
+    </p>
     <p>
       ${ctx.text('ringLevels', {
         haggler: ctx.link('items.rings.RingOfHaggler'),
@@ -465,6 +509,7 @@ function ringCommon(data: Data, ctx: RenderContext): Html {
         ),
       })}
     </p>`;
+  return ctx.rules(ctx.text('allRings'), body);
 }
 
 // 精准和闪避：一列倍率，加上戴两枚的例子。
@@ -521,8 +566,7 @@ const RING_EFFECTS: Readonly<Record<string, (of: RingEffect) => Html>> = {
           (row) => span(row, 'missile'),
         ],
       ])}
-      <p>${ctx.text('noRing', { value: span(entry, 'base') })}</p>
-      <p>${ctx.text('onlyFirst')}</p>`,
+      <p>${ctx.text('noRing', { value: span(entry, 'base') })}</p>`,
   'items.rings.RingOfElements': ({ ctx, entry, columns, value }) =>
     html`${columns([
         [ctx.text('resist'), (row) => percent(num(row, 'resist'))],
@@ -540,12 +584,19 @@ const RING_EFFECTS: Readonly<Record<string, (of: RingEffect) => Html>> = {
           damage: span(entry, 'resisted'),
           list: list(
             ctx,
-            SHORTENED.map((id) => ctx.link(id)),
+            SHORTENED.map((id) => {
+              // 缠绕只有神秘的肉借麻痹的时长算，别的缠绕不缩短。
+              const note = ctx.text('meatOnly', { meat: ctx.link('items.food.MysteryMeat') });
+              const open = ctx.language === 'zh-Hans' ? '（' : ' (';
+              const close = ctx.language === 'zh-Hans' ? '）' : ')';
+              return id === 'actors.buffs.Roots'
+                ? html`${ctx.link(id)}${open}${note}${close}`
+                : ctx.link(id);
+            }),
           ),
           avalanche: ctx.link('items.wands.WandOfAvalanche'),
         })}
-      </p>
-      <p>${ctx.text('onlyFirst')}</p>`,
+      </p>`,
   'items.rings.RingOfHerbalism': ({ ctx, entry, columns }) => {
     const base = obj(entry, 'base');
     return html`<p>${ctx.text('herbalism')}</p>
@@ -554,8 +605,7 @@ const RING_EFFECTS: Readonly<Record<string, (of: RingEffect) => Html>> = {
         [ctx.text('dew'), (row) => percent(num(row, 'dew'))],
       ])}
       <p>${ctx.text('noRingOf', { label: ctx.text('seed'), value: percent(num(base, 'seed')) })}</p>
-      <p>${ctx.text('noRingOf', { label: ctx.text('dew'), value: percent(num(base, 'dew')) })}</p>
-      <p>${ctx.text('onlyFirst')}</p>`;
+      <p>${ctx.text('noRingOf', { label: ctx.text('dew'), value: percent(num(base, 'dew')) })}</p>`;
   },
   'items.rings.RingOfHaggler': ({ ctx, value }) =>
     html`<p>${ctx.text('haggler', { factor: percent(value('factor')) })}</p>`,
@@ -590,19 +640,24 @@ function ringPage(data: Data, ctx: RenderContext): Html {
     // oxlint-disable-next-line typescript/no-unsafe-type-assertion
     ringText('Ring.unknownName', { gem: ringText(`Ring.gems.${label as 'opal'}`) }),
   );
-  return html`${itemChances.RING.map(({ id }) => {
-    return ctx.entry(
-      id,
-      html`<p>${itemOf(id).desc()}</p>
-        ${ringEffect(id, data, ctx)} ${sources(ctx, id)}`,
-    );
-  })}
-  ${ringCommon(data, ctx)}
-  ${looks(
-    ctx,
-    names,
-    ringLooks.map(({ image }) => image),
-  )}`;
+  return html`<p>${ctx.common('pickupNote')}</p>
+    ${ringCommon(data, ctx)}
+    ${itemChances.RING.map(({ id }) => {
+      return ctx.entry(
+        id,
+        html`<p>${itemOf(id).desc()}</p>
+          ${
+            id === 'items.rings.RingOfShadows' &&
+            html`<p>${ctx.text('startsWith', { hero: HeroClass.title(HeroClass.ROGUE) })}</p>`
+          }
+          ${ringEffect(id, data, ctx)} ${sources(ctx, id)}`,
+      );
+    })}
+    ${looks(
+      ctx,
+      names,
+      ringLooks.map(({ image }) => image),
+    )}`;
 }
 
 export function render(page: PageId, data: Data, ctx: RenderContext): Html {

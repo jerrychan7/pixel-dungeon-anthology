@@ -47,10 +47,6 @@ export const draft = {
     en: 'Share of random wands',
     'zh-Hans': '在随机生成的法杖里占',
   },
-  foundChance: {
-    en: 'Found on floors',
-    'zh-Hans': '各层能捡到的概率',
-  },
   onTarget: {
     en: 'Damage',
     'zh-Hans': '对目标伤害',
@@ -206,14 +202,6 @@ export const draft = {
     'zh-Hans': '例如 +{a} 和 +{b} 合成 +{result}。',
     rules: { files: ['logic/items/wands/Wand.ts'], digest: '06cdc92ef12a' },
   },
-  poison: {
-    en: 'Poison hurts every turn, less and less as it runs out. Zapping again restarts it rather than adding to it.',
-    'zh-Hans': '中毒每回合掉血，越接近结束掉得越少。再次施放是重新计时，不叠加。',
-    rules: {
-      files: ['logic/actors/buffs/Poison.ts', 'logic/items/wands/WandOfPoison.ts'],
-      digest: '1cf780076a37',
-    },
-  },
   slowness: {
     en: 'The more turns are left, the slower the target is. It speeds up again as the effect wears off, so the “half speed” in the game’s description is not accurate. Zapping again adds to the time left.',
     'zh-Hans':
@@ -343,10 +331,6 @@ export const draft = {
       digest: '90606428d544',
     },
   },
-  higher: {
-    en: 'Higher levels keep following the same rule. At +{level}: ',
-    'zh-Hans': '更高等级照同样的规则变化。+{level} 时：',
-  },
   allWands: {
     en: 'All wands',
     'zh-Hans': '法杖通用',
@@ -387,8 +371,8 @@ export const draft = {
     },
   },
   selfHit: {
-    en: 'Used on yourself this way: it hits you.',
-    'zh-Hans': '这样对自己施放：打中自己。',
+    en: 'Aiming at an adjacent wall: it hits you.',
+    'zh-Hans': '瞄准紧挨着的墙时：打中自己。',
     rules: {
       files: [
         'logic/mechanics/Ballistica.ts',
@@ -401,24 +385,24 @@ export const draft = {
     },
   },
   selfLightning: {
-    en: 'Used on yourself this way: the lightning hits you and can jump on from you.',
-    'zh-Hans': '这样对自己施放：闪电打中自己，并可能从你身上跳到别人。',
+    en: 'Aiming at an adjacent wall: the lightning hits you and can jump on from you.',
+    'zh-Hans': '瞄准紧挨着的墙时：闪电打中自己，并可能从你身上跳到别人。',
     rules: {
       files: ['logic/mechanics/Ballistica.ts', 'logic/items/wands/WandOfLightning.ts'],
       digest: 'baf429bee18e',
     },
   },
   selfAvalanche: {
-    en: 'Used on yourself this way: the rocks fall around you and hit you.',
-    'zh-Hans': '这样对自己施放：岩石落在你身边，你也会被砸中。',
+    en: 'Aiming at an adjacent wall: the rocks fall around you and hit you.',
+    'zh-Hans': '瞄准紧挨着的墙时：岩石落在你身边，你也会被砸中。',
     rules: {
       files: ['logic/mechanics/Ballistica.ts', 'logic/items/wands/WandOfAvalanche.ts'],
       digest: '5120beb26524',
     },
   },
   selfRegrowth: {
-    en: 'Used on yourself this way: if you stand on floor or grass, tall grass grows under you and roots you.',
-    'zh-Hans': '这样对自己施放：脚下是空地或草地时，从脚下长出高草并缠住你。',
+    en: 'Aiming at an adjacent wall: if you stand on floor or grass, tall grass grows under you and roots you.',
+    'zh-Hans': '瞄准紧挨着的墙时：脚下是空地或草地时，从脚下长出高草并缠住你。',
     rules: {
       files: [
         'logic/mechanics/Ballistica.ts',
@@ -429,16 +413,16 @@ export const draft = {
     },
   },
   selfTeleport: {
-    en: 'Used on yourself this way: you are teleported to a random place.',
-    'zh-Hans': '这样对自己施放：把自己传送到随机位置。',
+    en: 'Aiming at an adjacent wall: you are teleported to a random place.',
+    'zh-Hans': '瞄准紧挨着的墙时：把自己传送到随机位置。',
     rules: {
       files: ['logic/mechanics/Ballistica.ts', 'logic/items/wands/WandOfTeleportation.ts'],
       digest: '4541cc2accbb',
     },
   },
   selfAmok: {
-    en: 'Used on yourself this way: you get {vertigo} (not Amok) for {turns}.',
-    'zh-Hans': '这样对自己施放：你得到{vertigo}（不是狂乱），持续 {turns}。',
+    en: 'Aiming at an adjacent wall: you get {vertigo} (not Amok) for {turns}.',
+    'zh-Hans': '瞄准紧挨着的墙时：你得到{vertigo}（不是狂乱），持续 {turns}。',
     rules: {
       files: [
         'logic/mechanics/Ballistica.ts',
@@ -449,24 +433,24 @@ export const draft = {
     },
   },
   selfFlock: {
-    en: 'Used on yourself this way: the sheep appear around you.',
-    'zh-Hans': '这样对自己施放：羊出现在你周围。',
+    en: 'Aiming at an adjacent wall: the sheep appear around you.',
+    'zh-Hans': '瞄准紧挨着的墙时：羊出现在你周围。',
     rules: {
       files: ['logic/mechanics/Ballistica.ts', 'logic/items/wands/WandOfFlock.ts'],
       digest: '10b96ccb93cc',
     },
   },
   selfBlink: {
-    en: 'Used on yourself this way: you stay where you are.',
-    'zh-Hans': '这样对自己施放：你留在原地。',
+    en: 'Aiming at an adjacent wall: you stay where you are.',
+    'zh-Hans': '瞄准紧挨着的墙时：你留在原地。',
     rules: {
       files: ['logic/mechanics/Ballistica.ts', 'logic/items/wands/WandOfBlink.ts'],
       digest: '313734d9295a',
     },
   },
   selfNothing: {
-    en: 'Used on yourself this way: nothing happens, but a charge is spent.',
-    'zh-Hans': '这样对自己施放：没有任何效果，充能照样消耗。',
+    en: 'Aiming at an adjacent wall: nothing happens, but a charge is spent.',
+    'zh-Hans': '瞄准紧挨着的墙时：没有任何效果，充能照样消耗。',
     rules: {
       files: [
         'logic/mechanics/Ballistica.ts',
@@ -481,11 +465,6 @@ export const draft = {
     en: 'Upgrades do not change what the teleport does.',
     'zh-Hans': '强化不影响传送的效果。',
     rules: { files: ['logic/items/wands/WandOfTeleportation.ts'], digest: '522ae24a818a' },
-  },
-  effectNote: {
-    en: 'A {ring} changes the strength of the wand effects above, except teleportation.',
-    'zh-Hans': '{ring}会让上面各法杖的效果变强或变弱，传送除外。',
-    rules: { files: ['logic/items/wands/Wand.ts'], digest: '06cdc92ef12a' },
   },
   wandBreak: {
     en: 'Only upgraded wands wear out. A broken wand keeps its charge limit, but its effects, melee damage and mage recharge speed fall back to +{base}; the range of {wand} stays.',
@@ -551,7 +530,7 @@ export const draft = {
   reach: {
     en: 'Tiles on the way have their traps set off and tall grass trampled, and open doors close. The first character met swaps places with you. The first pile of items stops it: loose items come to you; chests, tombs and remains are opened from afar; goods for sale, locked chests and crystal chests are left alone.',
     'zh-Hans':
-      '沿途的格子会触发陷阱、踏平高草，开着的门会关上。遇到第一个角色就和它交换位置。遇到第一堆东西就停下：散放的物品会拿到手，宝箱、坟墓和骸骨被隔空打开，商品、上锁的箱子和水晶箱没有反应。',
+      '沿途的格子会触发陷阱、踏平高草，开着的门会关上。遇到第一个角色就和它交换位置。遇到第一堆东西就停下：散放的物品会拿到手，宝箱、坟墓和遗骸被隔空打开，商品、上锁的箱子和水晶箱没有反应。',
     rules: { files: ['logic/items/wands/WandOfReach.ts'], digest: '4e87d1cc8d1e' },
   },
   satiety: {
@@ -559,21 +538,6 @@ export const draft = {
     'zh-Hans':
       '合计到 +{stop} 时不再变饿；两枚合计超过它时饥饿会倒退。已经饿到极点时戒指不起作用。',
     rules: { files: ['logic/actors/buffs/Hunger.ts'], digest: '14137d7507d1' },
-  },
-  onlyFirst: {
-    en: 'Wearing two does not add up: only one works, normally the one put on first. If that one is upgraded or breaks, the other takes over.',
-    'zh-Hans':
-      '戴两枚不叠加，只有一枚起作用，通常是先戴上的那枚；起作用的那枚被强化或用坏以后，换成另一枚。',
-    rules: {
-      files: [
-        'logic/actors/Char.ts',
-        'logic/items/rings/Ring.ts',
-        'logic/items/rings/RingOfPower.ts',
-        'logic/items/rings/RingOfElements.ts',
-        'logic/items/rings/RingOfHerbalism.ts',
-      ],
-      digest: 'b3d3dced151a',
-    },
   },
   gasElectric: {
     en: 'toxic gas, lightning traps',
@@ -639,5 +603,87 @@ export const draft = {
   oneTurn: {
     en: '{n} turn',
     'zh-Hans': '{n} 回合',
+  },
+  effectNote: {
+    en: 'A {ring} changes the strength of the wand effects, except teleportation.',
+    'zh-Hans': '{ring}会让各法杖的效果变强或变弱，传送除外。',
+    rules: { files: ['logic/items/wands/Wand.ts'], digest: '06cdc92ef12a' },
+  },
+  poison: {
+    en: 'Poison deals damage every turn, less as it nears its end.',
+    'zh-Hans': '中毒每回合掉血，越接近结束掉得越少。',
+    rules: {
+      files: ['logic/actors/buffs/Poison.ts', 'logic/items/wands/WandOfPoison.ts'],
+      digest: '1cf780076a37',
+    },
+  },
+  higher: {
+    en: 'At +{level}:',
+    'zh-Hans': '+{level} 时：',
+  },
+  tableTop: {
+    en: 'Tables list up to +{shown}; higher levels keep following the same rule.',
+    'zh-Hans': '表里只列到 +{shown}，更高等级照同样的规则变化。',
+  },
+  onlyFirst: {
+    en: 'Two rings of {power}, {elements} or {herbalism} do not add up: only one works, normally the one put on first. If that one is upgraded or breaks, the other takes over.',
+    'zh-Hans':
+      '{power}、{elements}和{herbalism}戴两枚不叠加，只有一枚起作用，通常是先戴上的那枚；起作用的那枚被强化或用坏以后，换成另一枚。',
+    rules: {
+      files: [
+        'logic/actors/Char.ts',
+        'logic/items/rings/Ring.ts',
+        'logic/items/rings/RingOfPower.ts',
+        'logic/items/rings/RingOfElements.ts',
+        'logic/items/rings/RingOfHerbalism.ts',
+      ],
+      digest: 'b3d3dced151a',
+    },
+  },
+  teleportFails: {
+    en: 'Nothing is teleported on {floors} or the last floor.',
+    'zh-Hans': '在{floors}和最后一层传送不了。',
+    rules: {
+      files: [
+        'logic/items/wands/WandOfTeleportation.ts',
+        'logic/items/scrolls/ScrollOfTeleportation.ts',
+        'logic/levels/Level.ts',
+        'logic/levels/RegularLevel.ts',
+        'logic/levels/SewerBossLevel.ts',
+        'logic/levels/PrisonBossLevel.ts',
+        'logic/levels/CavesBossLevel.ts',
+        'logic/levels/CityBossLevel.ts',
+        'logic/levels/HallsBossLevel.ts',
+        'logic/levels/LastShopLevel.ts',
+        'logic/levels/LastLevel.ts',
+      ],
+      digest: '42a9ac84b159',
+    },
+  },
+  startsWith: {
+    en: 'The {hero} starts with one.',
+    'zh-Hans': '{hero}开局自带。',
+    rules: { files: ['logic/actors/hero/init-hero.ts'], digest: '60337f7d7109' },
+  },
+  startsOnly: {
+    en: 'The {hero} starts with one; it never appears at random.',
+    'zh-Hans': '{hero}开局自带，不会随机出现。',
+    rules: {
+      files: ['logic/actors/hero/init-hero.ts', 'content/item-chances.ts'],
+      digest: '1cec9d8ea0dc',
+    },
+  },
+  foundRange: {
+    en: 'about {min}–{max}%, about {vault}% of them in a {room}',
+    'zh-Hans': '约 {min}–{max}%，其中约 {vault}% 在{room}',
+  },
+  foundSame: {
+    en: 'about {max}%, about {vault}% of them in a {room}',
+    'zh-Hans': '约 {max}%，其中约 {vault}% 在{room}',
+  },
+  meatOnly: {
+    en: 'only from {meat}',
+    'zh-Hans': '只限{meat}',
+    rules: { files: ['logic/items/food/MysteryMeat.ts'], digest: '2f0fb1d45c31' },
   },
 } satisfies Draft;

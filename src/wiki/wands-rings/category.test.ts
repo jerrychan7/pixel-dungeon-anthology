@@ -190,6 +190,13 @@ describe('手写的名单没有漏', () => {
     const found = filesWith(/static (override )?duration(Factor)?\(/).filter(
       (id) => id.startsWith('actors.buffs.') && !/\.(Buff|FlavourBuff)$/.test(id),
     );
+    // 借另一个状态的时长算自己的，也跟着缩短。
+    const borrowed = ruleFiles().flatMap((file) =>
+      [...read(file).matchAll(/(?:prolong|affect)\(\w+, (\w+), (\w+)\.duration/g)]
+        .filter(([, buff, source]) => buff !== source)
+        .map(([, buff]) => `actors.buffs.${buff}`),
+    );
+    found.push(...new Set(borrowed));
     expect(found.toSorted((a, b) => a.localeCompare(b))).toEqual(
       SHORTENED.toSorted((a, b) => a.localeCompare(b)),
     );
@@ -210,6 +217,14 @@ describe('手写的名单没有漏', () => {
       (id) => !id.startsWith('levels.'),
     );
     expect(RESISTED).toEqual(expect.arrayContaining(electric));
+  });
+});
+
+describe('传送法杖', () => {
+  it('取不到落脚点的层', () => {
+    expect(wands['items.wands.WandOfTeleportation']).toMatchObject({
+      noTeleport: [5, 10, 15, 20, 21, 25, 26],
+    });
   });
 });
 
