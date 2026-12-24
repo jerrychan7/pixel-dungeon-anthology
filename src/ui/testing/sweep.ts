@@ -6,7 +6,7 @@ import type { Problem } from './checks';
 import { cleanUp, COMPLETE_LANGUAGES, RTL_LANGUAGES, type TestedLanguage } from './env';
 import { exceptionsFor } from './exceptions';
 import { COMPONENTS } from './components';
-import { boxes, unmirrored } from './mirror';
+import { boxes, UNWRAPPED_NOTICES, unmirrored } from './mirror';
 import { SCREENS } from './screens';
 import { sizeName, type Viewport } from './viewports';
 
@@ -82,9 +82,12 @@ async function showMirrored(viewport: Viewport, signal: AbortSignal): Promise<st
   // 写成函数调用：直接读 signal.aborted 会被当成进了循环以后一直不变。
   const aborted = (): boolean => signal.aborted;
   const found: string[] = [];
+  const unwrapped = document.createElement('style');
+  unwrapped.textContent = UNWRAPPED_NOTICES;
+  document.head.append(unwrapped);
   for (const screen of SCREENS) {
     if (aborted()) {
-      return found;
+      break;
     }
     try {
       const measured = [];
@@ -106,6 +109,7 @@ async function showMirrored(viewport: Viewport, signal: AbortSignal): Promise<st
       cleanUp();
     }
   }
+  unwrapped.remove();
   return found;
 }
 
