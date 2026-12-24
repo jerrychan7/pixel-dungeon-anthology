@@ -107,15 +107,16 @@ export function nameShorthand(zoom: number, density: number, line: number): stri
 /**
  * 写 `--font-6` 到 `--font-9` 和 `--font-1x`，样式里用 `font: var(--font-6)`。
  * `--font-1x` 给原版直接用 font1x 的那些地方，只写数字和版本号，所有语言都用原版字体。
- * code 是界面语言；要用像素字体的语言，--font-6 到 --font-9 整个换成像素字体。
+ * code 是界面语言；要用像素字体的语言，--font-6 到 --font-9 整个换成像素字体。pixel 是换成哪套，
+ * 首页的像素字体字号少，另给一份。
  */
 export function applyUiFonts(
   root: { readonly style: { setProperty(name: string, value: string): void } },
   zoom: number,
   density: number,
   code: string,
+  pixel: PixelLanguage | null = pixelLanguage(code),
 ): void {
-  const pixel = pixelLanguage(code);
   const text = (size: number): string =>
     pixel === null
       ? shorthand(uiFont(size, zoom, density))
