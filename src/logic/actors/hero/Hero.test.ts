@@ -1,9 +1,10 @@
 // 覆盖：[Hero.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/hero/Hero.java#act,handle,actMove,actInteract,actBuy,actCook,actPickUp,actOpenChest,actUnlock,actDescend,actAscend,actAttack,rest,search,interrupt,resume,damage,defenseSkill,attackSkill,dr,damageRoll,speed,attackProc,add,earnExp,die,reallyDie,resurrect,checkVisibleMobs,getCloser,onOperateComplete,onAttackComplete,storeInBundle,restoreFromBundle)和 [HeroClass.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/hero/HeroClass.java#initHero)。
-// 1.9.2a 的改动见 [Hero.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/actors/hero/Hero.java#attackDelay)。期望值按官方安装包。
+// 1.9.2a 的改动见 [Hero.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/actors/hero/Hero.java#attackDelay,attackProc)。期望值按官方安装包。
 
 import type { GameEvent } from '@logic/GameEvent';
 import type { SmallScene } from '@logic/testing/small-level';
 import { beforeEach, describe, expect, test, vi } from 'vitest';
+import { Marked } from '@logic/actors/blobs/SacrificialFire';
 import { Buff } from '@logic/actors/buffs/Buff';
 import { Burning } from '@logic/actors/buffs/Burning';
 import { Fury } from '@logic/actors/buffs/Fury';
@@ -451,6 +452,15 @@ describe('战斗数值和受伤', () => {
     expect(hero.attackDelay()).toBe(3);
     hero.subClass = HeroSubClass.BERSERKER;
     expect(hero.attackDelay()).toBe((3 * 13) / 16);
+  });
+
+  test('带着献祭标记时，空手攻击也把目标标记 5 回合', () => {
+    const plain = place(new Dweller(), HERO_POS + 1);
+    hero.attackProc(plain, 1);
+    expect(plain.buff(Marked)).toBeNull();
+    Buff.prolong(hero, Marked, 2);
+    hero.attackProc(plain, 1);
+    expect(plain.buff(Marked)?.cooldown()).toBe(5);
   });
 
   test('加上状态时报告，燃烧还打断动作', () => {

@@ -1,7 +1,9 @@
 // 对应 [SacrificialParticle.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/effects/particles/SacrificialParticle.java)。
+// 1.9.2a 的改动见 [SacrificialParticle.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/effects/particles/SacrificialParticle.java#reset)。
 
 import { particleFactory } from '../particle-factory';
 import { ShrinkingParticle } from '@render/noosa/particles/PixelParticle';
+import { renderRandom } from '@render/render-random';
 
 export class SacrificialParticle extends ShrinkingParticle {
   static readonly FACTORY = particleFactory(
@@ -29,7 +31,7 @@ export class SacrificialParticle extends ShrinkingParticle {
     this.left = this.lifespan;
 
     this.initialSize = 4;
-    this.speed.set(0);
+    this.speed.set(renderRandom.Float(-8, 8), 0);
   }
 
   override update(): void {

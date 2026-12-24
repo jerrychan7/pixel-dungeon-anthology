@@ -1,7 +1,7 @@
 // 对应 [Hero.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/hero/Hero.java#Hero,TXT_LEVEL_UP,TXT_NEW_LEVEL,TXT_YOU_NOW_HAVE,TXT_WAIT,STARTING_STR,TIME_TO_REST,heroClass,subClass,attackSkill,defenseSkill,ready,curAction,lastAction,enemy,killerGlyph,theKey,restoreHealth,rangedWeapon,belongings,STR,weakened,awareness,lvl,exp,visibleEnemies,ATTACK,DEFENSE,STRENGTH,LEVEL,EXPERIENCE,storeInBundle,restoreFromBundle,preview,className,live,tier,shoot,dr,damageRoll,speed,attackDelay,spend,spendAndNext,act,busy,interrupt,resume,rest,attackProc,defenseProc,damage,checkVisibleMobs,visibleEnemy,getCloser,earnExp,maxExp,updateAwareness,isStarving,add,remove,stealth,die,move,onMotionComplete,onAttackComplete,onOperateComplete,resurrect,resistances,immunities)。
 // 拆出去的部分：玩家的操作和各种动作在 HeroActions.ts，搜索在 HeroSearch.ts，死亡和复活在 HeroDeath.ts。
 // 字段和方法同名的，字段加 Value；ready 反过来，字段保留原名，方法叫 becomeReady。原版的 next 只是调用父类的，不用再写。
-// 1.9.2a 的改动见 [Hero.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/actors/hero/Hero.java#attackDelay)。
+// 1.9.2a 的改动见 [Hero.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/actors/hero/Hero.java#attackDelay,attackProc)。
 
 import { t } from '@logic/actors/hero/i18n';
 import type { HeroAction } from '@logic/actors/hero/HeroAction';
@@ -13,6 +13,7 @@ import type { Item } from '@logic/items/Item';
 import type { KindOfWeapon } from '@logic/items/KindOfWeapon';
 import type { MissileWeapon } from '@logic/items/weapon/missiles/MissileWeapon';
 import { Actor } from '@logic/actors/Actor';
+import { Marked } from '@logic/actors/blobs/SacrificialFire';
 import { Barkskin } from '@logic/actors/buffs/Barkskin';
 import { Bleeding } from '@logic/actors/buffs/Bleeding';
 import { Blindness } from '@logic/actors/buffs/Blindness';
@@ -447,6 +448,11 @@ export class Hero extends Char {
   }
 
   override attackProc(enemy: Char, damage: number): number {
+    // 带着献祭标记时把目标也标记上，空手也算。
+    if (this.buff(Marked) !== null) {
+      Buff.prolong(enemy, Marked, Marked.DURATION);
+    }
+
     const wep = this.activeWeapon();
     if (wep === null) {
       return damage;

@@ -1,5 +1,6 @@
 // 对应 [SacrificialFire.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/blobs/SacrificialFire.java#SacrificialFire,TXT_WORTHY,TXT_UNWORTHY,TXT_REWARD,pos,restoreFromBundle,evolve,seed,sacrifice,tileDesc,Marked,DURATION,icon,toString,detach)。
 // 原版的 use 只设定粒子，归画面，不在这里。
+// 1.9.2a 的改动见 [SacrificialFire.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/actors/blobs/SacrificialFire.java#evolve)。召怪的循环位置与官方安装包不一致，以官方为准。
 
 import { t } from '@logic/actors/blobs/i18n';
 import type { Char } from '@logic/actors/Char';
@@ -52,6 +53,12 @@ export class SacrificialFire extends Blob {
         notify({ kind: 'sound', name: Assets.SND_BURNING });
       }
       Buff.prolong(ch, Marked, Marked.DURATION);
+      // 只有火上有角色时才把别的怪引过来。第三方代码把这个循环写在判断外面，以官方为准。
+      for (const mob of Dungeon.level.mobs) {
+        if (mob !== ch) {
+          mob.beckon(this.pos);
+        }
+      }
     }
     if (visible) {
       Journal.add('SACRIFICIAL_FIRE');

@@ -1,5 +1,6 @@
 // 覆盖：[ParalyticGas.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/blobs/ParalyticGas.java#evolve,tileDesc)、[ConfusionGas.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/blobs/ConfusionGas.java#evolve,tileDesc)、[ToxicGas.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/blobs/ToxicGas.java#evolve,tileDesc,onDeath)、[Regrowth.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/blobs/Regrowth.java#evolve)、[Web.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/blobs/Web.java#evolve,seed,tileDesc)、[Foliage.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/blobs/Foliage.java#evolve,tileDesc)、[Alchemy.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/blobs/Alchemy.java#pos,restoreFromBundle,evolve,seed,transmute)、[SacrificialFire.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/blobs/SacrificialFire.java#TXT_WORTHY,TXT_UNWORTHY,TXT_REWARD,pos,restoreFromBundle,evolve,seed,sacrifice,tileDesc,DURATION,icon,toString,detach)、[Freezing.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/blobs/Freezing.java#affect)。
 // 具体的气体放在一个文件里测，因为准备工作相同。预期值从 Java 推出来，不取实现里的常量。
+// 1.9.2a 的改动见 [SacrificialFire.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/actors/blobs/SacrificialFire.java#evolve)。期望值按官方安装包。
 
 import type { SmallScene } from '@logic/testing/small-level';
 import { Assets } from '@content/Assets';
@@ -347,6 +348,33 @@ describe('祭坛的火', () => {
     expect(vi.spyOn(Journal, 'add')).toHaveBeenCalledExactlyOnceWith('SACRIFICIAL_FIRE');
 
     expect(eventsOf(scene.view, () => fire.act())).toEqual([]);
+  });
+
+  test.each([true, false])('火上有角色时，别的怪都朝火走来（看得见=%s）', (visible) => {
+    Dungeon.visible.fill(visible);
+    const onFire = place(new Dweller(), CELL);
+    const others = [place(new Dweller(), CELL + 5), place(new Dweller(), CELL + 9)];
+    const own = vi.spyOn(onFire, 'beckon');
+    const spies = others.map((mob) => vi.spyOn(mob, 'beckon'));
+    put(SacrificialFire, 20).act();
+    expect(own).not.toHaveBeenCalled();
+    expect(spies.map((spy) => spy.mock.calls)).toEqual([[[CELL]], [[CELL]]]);
+  });
+
+  test('站在火上的是英雄时，全部怪都朝火走来', () => {
+    Dungeon.hero.pos = CELL;
+    Actor.occupyCell(Dungeon.hero);
+    const mob = place(new Dweller(), CELL + 5);
+    const spy = vi.spyOn(mob, 'beckon');
+    put(SacrificialFire, 20).act();
+    expect(spy.mock.calls).toEqual([[CELL]]);
+  });
+
+  test('火上没有角色时不召怪', () => {
+    const mob = place(new Dweller(), CELL + 5);
+    const spy = vi.spyOn(mob, 'beckon');
+    put(SacrificialFire, 20).act();
+    expect(spy).not.toHaveBeenCalled();
   });
 
   test('看不见时照样标记，没有别的', () => {
