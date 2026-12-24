@@ -65,6 +65,17 @@ export interface RegionTotal {
   readonly average: number;
 }
 
+/** 任务角色那里一局定下的东西。chance 是整局数里的比例。 */
+export interface QuestStatistics {
+  /**
+   * ghostWeapon、ghostArmor 是幽灵准备的奖励，带 Level 的是它的强化等级，带 Enchanted、Inscribed
+   * 的是有没有附魔、刻印；wandmakerType 是老杖匠要的东西。
+   */
+  readonly quest: string;
+  readonly value: string;
+  readonly chance: number;
+}
+
 export interface Statistics {
   readonly runs: number;
   readonly floors: readonly FoundOnFloor[];
@@ -76,6 +87,7 @@ export interface Statistics {
   readonly feelings: readonly (OnFloor & { readonly feeling: string })[];
   /** 生成时放下的角色。 */
   readonly npcs: readonly (OnFloor & { readonly mob: EntryId })[];
+  readonly quests: readonly QuestStatistics[];
 }
 
 export const NO_STATISTICS: Statistics = {
@@ -87,6 +99,7 @@ export const NO_STATISTICS: Statistics = {
   totals: [],
   feelings: [],
   npcs: [],
+  quests: [],
 };
 
 function isStatistics(value: unknown): value is Statistics {

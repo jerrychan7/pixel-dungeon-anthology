@@ -35,16 +35,16 @@ export const sites: SiteTable = {
   },
   'actors/mobs/npcs/Blacksmith.ts': {
     'BlacksmithQuest.spawn: Random.Int(15 - Dungeon.depth)': { read: 'floors' },
-    'BlacksmithQuest.spawn: Random.Int(2)': { read: 'gold' },
+    'BlacksmithQuest.spawn: Random.Int(2)': { read: 'questChance' },
   },
   'actors/mobs/npcs/Ghost.ts': {
     'GhostQuest.spawn: Random.Int(5 - Dungeon.depth)': { read: 'floors' },
-    'GhostQuest.spawn: Random.Int(3)': { read: 'quests' },
+    'GhostQuest.spawn: Random.Int(3)': { read: 'questChance' },
     'GhostQuest.processSewersKill: Random.Int(GhostQuest.left2kill)': { read: 'roseFirstChance' },
   },
   'actors/mobs/npcs/Imp.ts': {
     'ImpQuest.spawn: Random.Int(20 - Dungeon.depth)': { read: 'floors' },
-    'ImpQuest.spawn: Random.Int(2)': { read: 'golemTokens' },
+    'ImpQuest.spawn: Random.Int(2)': { read: 'questChance' },
   },
   'actors/mobs/npcs/MirrorImage.ts': {
     'MirrorImage.chooseEnemy: Random.elementOfCollection(enemies)': {
@@ -56,8 +56,8 @@ export const sites: SiteTable = {
   },
   'actors/mobs/npcs/Wandmaker.ts': {
     'WandmakerQuest.spawn: Random.Int(10 - Dungeon.depth)': { read: 'floors' },
-    'randomType: Random.Int(3)': { skip: '任务种类的概率随本层水面多少变，页面用文字说明' },
-    'randomType: Random.Int(2)': { skip: '同上' },
+    'randomType: Random.Int(3)': { read: 'questChance' },
+    'randomType: Random.Int(2)': { read: 'types' },
     'randomWand: Random.Int(kinds.length)': { read: 'battle' },
     'dustQuest: QuestHandler: Random.element(candidates)': { skip: '任务物品放在哪一堆遗骸' },
     'fishQuest: QuestHandler: Random.Int(LevelGrid.LENGTH)': { skip: '任务物品放在哪一格水里' },

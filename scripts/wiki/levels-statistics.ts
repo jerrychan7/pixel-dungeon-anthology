@@ -2,7 +2,9 @@
 // 力量药水、升级卷轴、任务角色等按整局已经出过几个来决定，所以不能单独生成某一层。
 
 import { HeroClass } from '@logic/actors/hero/HeroClass';
+import { GhostQuest } from '@logic/actors/mobs/npcs/Ghost';
 import { ImpQuest } from '@logic/actors/mobs/npcs/Imp';
+import { WandmakerQuest } from '@logic/actors/mobs/npcs/Wandmaker';
 import { idOfClass } from '@logic/class-ids';
 import { Dungeon } from '@logic/Dungeon';
 import { DungeonSetup } from '@logic/DungeonSetup';
@@ -127,6 +129,8 @@ interface Counts {
   readonly feelings: Counter<string>;
   readonly npcs: Counter<string>;
   readonly totals: Map<string, number[]>;
+  /** 键是「哪一项 结果」。 */
+  readonly quests: Counter<string>;
 }
 
 /** 条目的编号；没有条目的东西是 null。 */
@@ -354,6 +358,26 @@ function countFloor(level: Level, depth: number, counts: Counts, seen: Set<RoomT
   }
 }
 
+// 幽灵和老杖匠的任务在整局生成完以后还没交，出现时定下的东西都在。这里只读，不取随机数。
+function countQuests(counts: Counts): void {
+  const { weapon, armor } = GhostQuest;
+  const { type } = WandmakerQuest;
+  if (weapon === null || armor === null || type === null) {
+    throw new Error('生成到最后一层时幽灵或老杖匠还没有出现。');
+  }
+  for (const [quest, value] of [
+    ['ghostWeapon', idOfClass(weapon.constructor)],
+    ['ghostWeaponLevel', weapon.level()],
+    ['ghostWeaponEnchanted', weapon.glowing() !== null],
+    ['ghostArmor', idOfClass(armor.constructor)],
+    ['ghostArmorLevel', armor.level()],
+    ['ghostArmorInscribed', armor.glyph !== null],
+    ['wandmakerType', type],
+  ] as const) {
+    counts.quests.add(`${quest} ${String(value)}`);
+  }
+}
+
 function generate(seed: number, counts: Counts): void {
   const scene = openScene({ seed });
   DungeonSetup.init(HeroClass.WARRIOR, 0);
@@ -372,6 +396,7 @@ function generate(seed: number, counts: Counts): void {
     countFloor(level, depth, counts, seen);
     scene.events.length = 0;
   }
+  countQuests(counts);
 }
 
 function split(key: string): [number, string] {
@@ -455,6 +480,10 @@ function result(runs: number, counts: Counts): Statistics {
       const [depth, mob] = split(key);
       return { depth, mob, chance: ratio(n) };
     }),
+    quests: counts.quests.entries().map(([key, n]) => {
+      const [quest = '', value = ''] = key.split(' ');
+      return { quest, value, chance: ratio(n) };
+    }),
   };
 }
 
@@ -474,6 +503,7 @@ export function collectStatistics(runs = RUNS): Statistics {
         COUNTED.map((id): [string, number[]] => [`${region} ${id}`, []]),
       ),
     ),
+    quests: new Counter(),
   };
   // 画师半路抛错（原版也会，例如花园里两株植物抽到同一格）时规则代码只写到控制台，这里不让它刷屏。
   const report = console.error;

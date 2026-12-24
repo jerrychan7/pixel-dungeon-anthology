@@ -4,6 +4,13 @@ import { GhostQuest } from '@logic/actors/mobs/npcs/Ghost';
 import { Blacksmith, BlacksmithQuest } from '@logic/actors/mobs/npcs/Blacksmith';
 import { Imp, ImpQuest } from '@logic/actors/mobs/npcs/Imp';
 import { WandmakerQuest } from '@logic/actors/mobs/npcs/Wandmaker';
+import { Buff } from '@logic/actors/buffs/Buff';
+import { Hunger } from '@logic/actors/buffs/Hunger';
+import { RingOfAccuracy } from '@logic/items/rings/RingOfAccuracy';
+import { WandOfBlink } from '@logic/items/wands/WandOfBlink';
+import { LevelGrid, writableGrid } from '@logic/levels/LevelGrid';
+import { RoomType } from '@logic/levels/RoomType';
+import { Terrain } from '@logic/levels/Terrain';
 import { Actor } from '@logic/actors/Actor';
 import { Dungeon } from '@logic/Dungeon';
 import { Generator } from '@logic/items/Generator';
@@ -20,10 +27,11 @@ import { SewerLevel } from '@logic/levels/SewerLevel';
 import { answerQuestion } from '@logic/questions';
 import { objectOf } from '../core/game';
 import { cellAt } from '../core/measure';
-import { openScene, place, type Scene } from '../core/scene';
-import { sample, walk } from '../core/walk';
+import { openScene, place, type Scene, settle } from '../core/scene';
+import { chanceThat, observe, sample, walk } from '../core/walk';
+import { storedStatistics } from '../levels/statistics';
 import { categoryShares } from './drops';
-import { field, floorChances, itemId, round } from './tools';
+import { field, floorChances, itemId, numberField, round } from './tools';
 
 // 空地上换一种关卡，任务角色的 spawn 只认自己那一区的关卡类。
 function useLevel<T extends SewerLevel | PrisonLevel | CityLevel>(scene: Scene, level: T): T {
@@ -45,6 +53,37 @@ function smallRoom(scene: Scene): Room {
   return room;
 }
 
+/** 执行一次，看第二次取随机数是几选一。任务角色的 spawn 先按层数掷一次，再掷种类。 */
+function kindChance<S>(prepare: () => S, run: (scene: S) => void): number {
+  const [, draw] = observe(prepare, run).calls;
+  const n = draw?.method === 'Int' && draw.args.length === 1 ? draw.args[0] : undefined;
+  if (n === undefined) {
+    throw new Error('spawn 第二次取随机数不是在选种类。');
+  }
+  return round(1 / n);
+}
+
+// 整局统计里某一项的各种结果。
+function inRuns(quest: string): { key: string; chance: number }[] {
+  const found = storedStatistics()
+    .quests.filter((one) => one.quest === quest)
+    .map(({ value, chance }) => ({ key: value, chance }));
+  if (found.length === 0) {
+    throw new Error(`statistics.txt 里没有 ${quest}。`);
+  }
+  return found;
+}
+
+const levelRows = (quest: string) =>
+  inRuns(quest)
+    .map(({ key, chance }) => ({ key: Number(key), chance }))
+    .toSorted((a, b) => a.key - b.key);
+
+const typeRows = (quest: string) => inRuns(quest).toSorted((a, b) => b.chance - a.chance);
+
+const trueChance = (quest: string): number =>
+  inRuns(quest).find(({ key }) => key === 'true')?.chance ?? 0;
+
 function ghost() {
   const floors = floorChances([2, 3, 4], (depth) => {
     const scene = openScene({ depth });
@@ -53,46 +92,16 @@ function ghost() {
       GhostQuest.spawn(level);
     };
   });
-  // 奖励在出现时就定好了。抽样看它是什么。
-  // 抽样的几千次共用一个场面，每次只把任务和物品权重清回初始状态。
-  const sewer = openScene({ depth: 4 });
-  const sewerLevel = useLevel(sewer, new SewerLevel());
-  const rewards = sample(
-    () => {
-      GhostQuest.reset();
-      Generator.reset();
-      sewerLevel.mobs.clear();
-      Actor.clear();
-      return sewerLevel;
-    },
-    (level) => {
-      GhostQuest.spawn(level);
-      const { weapon, armor } = GhostQuest;
-      if (weapon === null || armor === null) {
-        throw new Error('幽灵没有准备奖励。');
-      }
-      const type = String(field(GhostQuest, 'type'));
-      return {
-        type,
-        kills: type === 'ROSE' ? Number(field(GhostQuest, 'left2kill')) : 0,
-        weapon: itemId(weapon),
-        weaponLevel: weapon.level(),
-        enchanted: weapon.glowing() !== null,
-        armor: itemId(armor),
-        armorLevel: armor.level(),
-        inscribed: armor.glyph !== null,
-      };
-    },
-    { runs: 2000 },
-  );
-  type Reward = (typeof rewards.outcomes)[number]['value'];
-  const shares = <K>(of: (reward: Reward) => K): { key: K; chance: number }[] => {
-    const found = new Map<K, number>();
-    for (const { value, p } of rewards.outcomes) {
-      found.set(of(value), (found.get(of(value)) ?? 0) + p);
-    }
-    return [...found].map(([key, chance]) => ({ key, chance: round(chance) }));
+  const prepare = () => useLevel(openScene({ depth: 4 }), new SewerLevel());
+  const spawn = (level: SewerLevel): void => {
+    GhostQuest.spawn(level);
   };
+  const questChance = kindChance(prepare, spawn);
+  // 每次取最小结果时是玫瑰任务。
+  const { value: roseKillsMax } = observe(prepare, (level) => {
+    spawn(level);
+    return Number(field(GhostQuest, 'left2kill'));
+  });
   // 第一次打中要找玫瑰时，任务怪物掉玫瑰的概率。
   const firstRose = walk(
     () => {
@@ -102,7 +111,7 @@ function ghost() {
         given: true,
         processed: false,
         type: 'ROSE',
-        left2kill: Math.max(...rewards.outcomes.map(({ value }) => value.kills)),
+        left2kill: roseKillsMax,
         depth: 2,
       });
       return scene;
@@ -114,18 +123,69 @@ function ghost() {
   );
   return {
     floors,
-    quests: shares((r) => r.type),
-    roseKillsMax: Math.max(...rewards.outcomes.map(({ value }) => value.kills)),
-    roseFirstChance: round(
-      firstRose.outcomes.reduce((sum, { value, p }) => (value ? sum + p : sum), 0),
-    ),
-    weaponLevels: shares((r) => r.weaponLevel).toSorted((a, b) => a.key - b.key),
-    armorLevels: shares((r) => r.armorLevel).toSorted((a, b) => a.key - b.key),
-    weaponTypes: shares((r) => r.weapon).toSorted((a, b) => b.chance - a.chance),
-    armorTypes: shares((r) => r.armor).toSorted((a, b) => b.chance - a.chance),
-    enchantedChance: round(shares((r) => r.enchanted).find((s) => s.key)?.chance ?? 0),
-    inscribedChance: round(shares((r) => r.inscribed).find((s) => s.key)?.chance ?? 0),
+    questChance,
+    roseKillsMax,
+    roseFirstChance: round(chanceThat(firstRose, (dropped) => dropped)),
+    // 奖励挑选看这一局到那时出过几瓶力量药剂，单独造场面会偏，用整局统计。
+    runs: storedStatistics().runs,
+    weaponLevels: levelRows('ghostWeaponLevel'),
+    armorLevels: levelRows('ghostArmorLevel'),
+    weaponTypes: typeRows('ghostWeapon'),
+    armorTypes: typeRows('ghostArmor'),
+    enchantedChance: trueChance('ghostWeaponEnchanted'),
+    inscribedChance: trueChance('ghostArmorInscribed'),
   };
+}
+
+// 把前 count 格设成水，看老杖匠还会不会要鱼。
+function fishAllowed(count: number): boolean {
+  const { value } = observe(
+    () => {
+      const scene = openScene({ depth: 9 });
+      const level = useLevel(scene, new PrisonLevel());
+      writableGrid.water.fill(false);
+      writableGrid.water.fill(true, 0, count);
+      return { level, room: smallRoom(scene) };
+    },
+    ({ level, room }) => {
+      WandmakerQuest.spawn(level, room);
+      return WandmakerQuest.type;
+    },
+    // 最后一种是鱼。
+    'max',
+  );
+  return value === 'FISH';
+}
+
+/** 水超过几格就不会要鱼。 */
+function fishWaterLimit(): number {
+  let count = 0;
+  while (fishAllowed(count + 1)) {
+    count += 1;
+    if (count >= LevelGrid.LENGTH) {
+      throw new Error('老杖匠在任何水量下都会要鱼。');
+    }
+  }
+  return count;
+}
+
+// 新造一根法杖，交给奖励那段代码同样的两步：random 再升一级。
+function wandLevels(): { level: number; chance: number }[] {
+  const found = walk(
+    () => {
+      openScene({ depth: 9 });
+      return new WandOfBlink();
+    },
+    (wand) => {
+      wand.random();
+      wand.upgrade();
+      return wand.level();
+    },
+    { floatCuts: [0.5, 0.15] },
+  );
+  return found.outcomes
+    .map(({ value, p }) => ({ level: value, chance: round(p) }))
+    .toSorted((a, b) => a.level - b.level);
 }
 
 function wandmaker() {
@@ -136,6 +196,15 @@ function wandmaker() {
       WandmakerQuest.spawn(level, smallRoom(scene));
     };
   });
+  const questChance = kindChance(
+    () => {
+      const scene = openScene({ depth: 9 });
+      return { level: useLevel(scene, new PrisonLevel()), room: smallRoom(scene) };
+    },
+    ({ level, room }) => {
+      WandmakerQuest.spawn(level, room);
+    },
+  );
   const prison = openScene({ depth: 9 });
   const prisonLevel = useLevel(prison, new PrisonLevel());
   const wands = sample(
@@ -162,13 +231,34 @@ function wandmaker() {
     [...new Set(wands.outcomes.map(({ value }) => value[slot]?.id ?? ''))].toSorted((a, b) =>
       a.localeCompare(b, 'en'),
     );
-  const levels = wands.outcomes.flatMap(({ value }) => value.map(({ level }) => level));
   return {
     floors,
+    questChance,
+    fishWaterLimit: fishWaterLimit(),
+    types: typeRows('wandmakerType'),
     battle: kinds(0),
     other: kinds(1),
-    level: { min: Math.min(...levels), max: Math.max(...levels) },
+    levels: wandLevels(),
   };
+}
+
+// 在矿脉边上挖一次：花几回合，饱食度少多少。黑金收进背包也花时间。
+function mine() {
+  const scene = openScene({ depth: 12 });
+  const { hero, level } = scene;
+  level.set(cellAt(scene, 1), Terrain.WALL_DECO);
+  const pickaxe = new Pickaxe();
+  pickaxe.collect(hero.belongings.backpack);
+  Buff.affect(hero, Hunger);
+  const hunger = hero.buff(Hunger);
+  if (hunger === null) {
+    throw new Error('英雄没有饥饿状态。');
+  }
+  const time = hero.cooldown();
+  const before = numberField(hunger, 'level');
+  pickaxe.execute(hero, Pickaxe.AC_MINE);
+  settle(scene);
+  return { turns: hero.cooldown() - time, hunger: numberField(hunger, 'level') - before };
 }
 
 // 把一件任务物品放进背包 count 个，再和角色说话。
@@ -227,7 +317,44 @@ function blacksmith() {
       BlacksmithQuest.spawn([]);
     };
   });
-  return { floors, gold: goldNeeded(), reforgeTurns: reforgeTurns() };
+  const questChance = kindChance(
+    () => {
+      openScene({ depth: 14 });
+      Dungeon.level = Object.assign(new CavesLevel(), { map: Dungeon.level.map });
+      return Object.assign(new Room(), { right: 10, bottom: 10, type: RoomType.STANDARD });
+    },
+    (room) => {
+      BlacksmithQuest.spawn([room]);
+    },
+  );
+  return {
+    floors,
+    questChance,
+    gold: goldNeeded(),
+    mining: mine(),
+    reforgeTurns: reforgeTurns(),
+  };
+}
+
+// 奖励戒指的等级（随机生成不出的两种戒指另有规则，这里拿精准之戒试）：random 掷出没被诅咒的那些，再由小恶魔统一加几级。lowest 是加完以后最低的一级。
+function ringLevels(lowest: number): { level: number; chance: number }[] {
+  const found = walk(
+    () => {
+      openScene({ depth: 19 });
+      return new RingOfAccuracy();
+    },
+    (ring) => {
+      ring.random();
+      return { level: ring.level(), cursed: ring.cursed };
+    },
+    { floatCuts: [0.3] },
+  );
+  const kept = found.outcomes.filter(({ value }) => !value.cursed);
+  const total = kept.reduce((sum, { p }) => sum + p, 0);
+  const least = Math.min(...kept.map(({ value }) => value.level));
+  return kept
+    .map(({ value, p }) => ({ level: value.level - least + lowest, chance: round(p / total) }))
+    .toSorted((a, b) => a.level - b.level);
 }
 
 function impScene(alternative: boolean) {
@@ -277,6 +404,12 @@ function imp() {
       ImpQuest.spawn(level);
     };
   });
+  const questChance = kindChance(
+    () => useLevel(openScene({ depth: 19 }), new CityLevel()),
+    (level) => {
+      ImpQuest.spawn(level);
+    },
+  );
   const city = openScene({ depth: 19 });
   const cityLevel = useLevel(city, new CityLevel());
   const rewards = sample(
@@ -300,11 +433,12 @@ function imp() {
   openScene({ depth: 18 });
   return {
     floors,
+    questChance,
     golemTokens: tokensNeeded(false),
     monkTokens: tokensNeeded(true),
     tokensTaken: tokensTaken(),
     tokenPrice: new DwarfToken().price(),
-    ringLevel: { min: Math.min(...levels), max: Math.max(...levels) },
+    ringLevels: ringLevels(Math.min(...levels)),
     cursed: rewards.outcomes.every(({ value }) => value.cursed),
   };
 }

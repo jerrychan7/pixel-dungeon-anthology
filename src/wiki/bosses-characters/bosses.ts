@@ -252,11 +252,12 @@ function undead() {
 function yogShare(fists: number): number {
   const scene = openScene({ depth: 25 });
   const yog = place(new Yog(), cellAt(scene, 3));
-  if (fists > 0) {
-    new RottingFist();
-  }
-  if (fists > 1) {
-    new BurningFist();
+  for (let i = 0; i < fists; i += 1) {
+    if (i % 2 === 0) {
+      new RottingFist();
+    } else {
+      new BurningFist();
+    }
   }
   const dealt = 100;
   yog.damage(dealt, {});
@@ -273,6 +274,8 @@ function yog() {
   );
   return {
     damageShare: [2, 1, 0].map((fists) => ({ fists, share: yogShare(fists) })),
+    // 战斗中途读档，拳头数目没有清零，两只会记成四只。
+    reloadedShare: yogShare(4),
     larvaChance: round(chanceThat(spawn, (spawned) => spawned)),
   };
 }

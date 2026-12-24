@@ -10,9 +10,14 @@ import { MirrorImage } from '@logic/actors/mobs/npcs/MirrorImage';
 import { RatKing } from '@logic/actors/mobs/npcs/RatKing';
 import { Shopkeeper } from '@logic/actors/mobs/npcs/Shopkeeper';
 import { Wandmaker } from '@logic/actors/mobs/npcs/Wandmaker';
+import { GhostQuest } from '@logic/actors/mobs/npcs/Ghost';
+import { Dungeon } from '@logic/Dungeon';
+import { ClothArmor } from '@logic/items/armor/ClothArmor';
+import { SewerLevel } from '@logic/levels/SewerLevel';
 import { ScrollOfWipeOut } from '@logic/items/scrolls/ScrollOfWipeOut';
 import { openScene, place, settle } from '../core/scene';
 import { testCategory } from '../core/testing';
+import { chanceThat, sample } from '../core/walk';
 import { collect } from './collect';
 import { bossesCharacters } from '.';
 
@@ -66,6 +71,78 @@ describe('角色', () => {
       max: 500,
     });
     expect(first?.potions.count).toBe(3);
+  });
+});
+
+// 原版 Generator 按 STARTING_STR + Dungeon.potionOfStrength 给武器和护甲加权，所以幽灵的奖励
+// 要用整局统计，单独造的场面里力量药剂数是 0。
+describe('幽灵的奖励和力量药剂数', () => {
+  // 原版 Ghost.Quest.spawn 之后读准备好的护甲，同一批种子只换力量药剂数。
+  const clothShare = (potions: number): number => {
+    const found = sample(
+      () => {
+        openScene({ depth: 4 });
+        Dungeon.potionOfStrength = potions;
+        const level = Object.assign(new SewerLevel(), { map: Dungeon.level.map });
+        level.mobs.clear();
+        level.randomRespawnCell = () => 50;
+        Dungeon.level = level;
+        return level;
+      },
+      (level) => {
+        GhostQuest.spawn(level);
+        return GhostQuest.armor instanceof ClothArmor;
+      },
+      { runs: 300 },
+    );
+    return chanceThat(found, (cloth) => cloth);
+  };
+
+  it('出过力量药剂以后布甲更少', () => {
+    expect(clothShare(2)).toBeLessThan(clothShare(0));
+  });
+});
+
+describe('任务种类和几样固定的数', () => {
+  const { characters } = data;
+
+  // 原版各处 Random.Int(3)、Int(2)；Wandmaker 的水超过 LENGTH / 16 = 64 格时不要鱼。
+  it('种类的概率', () => {
+    expect(characters['actors.mobs.npcs.Ghost'].questChance).toBeCloseTo(1 / 3, 3);
+    expect(characters['actors.mobs.npcs.Wandmaker'].questChance).toBeCloseTo(1 / 3, 3);
+    expect(characters['actors.mobs.npcs.Wandmaker'].fishWaterLimit).toBe(64);
+    expect(characters['actors.mobs.npcs.Blacksmith'].questChance).toBe(0.5);
+    expect(characters['actors.mobs.npcs.Imp'].questChance).toBe(0.5);
+  });
+
+  // 原版 Wand.random：一半概率加一级，再有 15% 加一级，奖励再升一级。
+  it('奖励的强化等级', () => {
+    expect(characters['actors.mobs.npcs.Wandmaker'].levels).toEqual([
+      { level: 1, chance: 0.5 },
+      { level: 2, chance: 0.425 },
+      { level: 3, chance: 0.075 },
+    ]);
+    expect(characters['actors.mobs.npcs.Imp'].ringLevels).toEqual([
+      { level: 3, chance: 0.5 },
+      { level: 4, chance: 0.5 },
+    ]);
+  });
+
+  // 原版 Pickaxe：挖花 2 回合，黑金收进背包再花 1 回合；饥饿值加 STARVING / 10。
+  it('挖矿', () => {
+    expect(characters['actors.mobs.npcs.Blacksmith'].mining).toEqual({ turns: 3, hunger: 36 });
+  });
+
+  // 原版 RatKingPainter.addChest：Int(10) 里 0 是武器，1 是护甲，其余是 1 到 5 金币。
+  it('鼠王的箱子', () => {
+    const rat = characters['actors.mobs.npcs.RatKing'];
+    expect([rat.weapon, rat.armor, rat.gold]).toEqual([0.1, 0.1, 0.8]);
+    expect(rat.goldRange).toEqual({ min: 1, max: 5 });
+  });
+
+  // 原版 Yog.damage：dmg >>= 4。
+  it('读档后拳头记成四只', () => {
+    expect(special['actors.mobs.Yog'].reloadedShare).toBe(0.06);
   });
 });
 

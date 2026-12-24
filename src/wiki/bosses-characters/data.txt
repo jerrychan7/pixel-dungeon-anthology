@@ -274,6 +274,7 @@
             "share": 1
           }
         ],
+        "reloadedShare": 0.06,
         "larvaChance": 1
       },
       "actors.mobs.Yog.RottingFist": {
@@ -306,132 +307,116 @@
           "chance": 0.3333
         }
       ],
-      "quests": [
-        {
-          "key": "CURSE",
-          "chance": 0.3335
-        },
-        {
-          "key": "RAT",
-          "chance": 0.3295
-        },
-        {
-          "key": "ROSE",
-          "chance": 0.337
-        }
-      ],
+      "questChance": 0.3333,
       "roseKillsMax": 8,
       "roseFirstChance": 0.125,
+      "runs": 1000,
       "weaponLevels": [
         {
-          "key": -1,
-          "chance": 0.0005
-        },
-        {
           "key": 0,
-          "chance": 0.326
+          "chance": 0.39
         },
         {
           "key": 1,
-          "chance": 0.3635
+          "chance": 0.34
         },
         {
           "key": 2,
-          "chance": 0.198
+          "chance": 0.196
         },
         {
           "key": 3,
-          "chance": 0.112
+          "chance": 0.074
         }
       ],
       "armorLevels": [
         {
           "key": -1,
-          "chance": 0.002
+          "chance": 0.001
         },
         {
           "key": 0,
-          "chance": 0.3635
+          "chance": 0.384
         },
         {
           "key": 1,
-          "chance": 0.3465
+          "chance": 0.369
         },
         {
           "key": 2,
-          "chance": 0.177
+          "chance": 0.181
         },
         {
           "key": 3,
-          "chance": 0.111
+          "chance": 0.065
         }
       ],
       "weaponTypes": [
         {
-          "key": "items.weapon.melee.Knuckles",
-          "chance": 0.1605
-        },
-        {
           "key": "items.weapon.melee.Quarterstaff",
-          "chance": 0.1535
-        },
-        {
-          "key": "items.weapon.melee.Dagger",
-          "chance": 0.1465
+          "chance": 0.177
         },
         {
           "key": "items.weapon.melee.Spear",
-          "chance": 0.14
+          "chance": 0.148
         },
         {
           "key": "items.weapon.melee.Sword",
-          "chance": 0.1115
+          "chance": 0.131
         },
         {
           "key": "items.weapon.melee.Mace",
-          "chance": 0.106
+          "chance": 0.127
         },
         {
-          "key": "items.weapon.melee.Longsword",
-          "chance": 0.0645
+          "key": "items.weapon.melee.Dagger",
+          "chance": 0.098
+        },
+        {
+          "key": "items.weapon.melee.Knuckles",
+          "chance": 0.097
         },
         {
           "key": "items.weapon.melee.BattleAxe",
-          "chance": 0.062
+          "chance": 0.082
+        },
+        {
+          "key": "items.weapon.melee.Longsword",
+          "chance": 0.071
         },
         {
           "key": "items.weapon.melee.WarHammer",
-          "chance": 0.028
+          "chance": 0.036
         },
         {
           "key": "items.weapon.melee.Glaive",
-          "chance": 0.0275
+          "chance": 0.033
         }
       ],
       "armorTypes": [
         {
-          "key": "items.armor.LeatherArmor",
-          "chance": 0.28
-        },
-        {
-          "key": "items.armor.ClothArmor",
-          "chance": 0.25
-        },
-        {
           "key": "items.armor.MailArmor",
-          "chance": 0.234
+          "chance": 0.314
+        },
+        {
+          "key": "items.armor.LeatherArmor",
+          "chance": 0.271
         },
         {
           "key": "items.armor.ScaleArmor",
-          "chance": 0.157
+          "chance": 0.19
+        },
+        {
+          "key": "items.armor.ClothArmor",
+          "chance": 0.137
         },
         {
           "key": "items.armor.PlateArmor",
-          "chance": 0.079
+          "chance": 0.088
         }
       ],
-      "enchantedChance": 0.096,
-      "inscribedChance": 0.093
+      "enchantedChance": 0.078,
+      "inscribedChance": 0.097
     },
     "actors.mobs.npcs.Wandmaker": {
       "floors": [
@@ -448,6 +433,22 @@
           "chance": 0.3333
         }
       ],
+      "questChance": 0.3333,
+      "fishWaterLimit": 64,
+      "types": [
+        {
+          "key": "DUST",
+          "chance": 0.447
+        },
+        {
+          "key": "BERRY",
+          "chance": 0.432
+        },
+        {
+          "key": "FISH",
+          "chance": 0.121
+        }
+      ],
       "battle": [
         "items.wands.WandOfAvalanche",
         "items.wands.WandOfDisintegration",
@@ -462,10 +463,20 @@
         "items.wands.WandOfRegrowth",
         "items.wands.WandOfSlowness"
       ],
-      "level": {
-        "min": 1,
-        "max": 3
-      }
+      "levels": [
+        {
+          "level": 1,
+          "chance": 0.5
+        },
+        {
+          "level": 2,
+          "chance": 0.425
+        },
+        {
+          "level": 3,
+          "chance": 0.075
+        }
+      ]
     },
     "actors.mobs.npcs.Blacksmith": {
       "floors": [
@@ -482,7 +493,12 @@
           "chance": 0.3333
         }
       ],
+      "questChance": 0.5,
       "gold": 15,
+      "mining": {
+        "turns": 3,
+        "hunger": 36
+      },
       "reforgeTurns": 2
     },
     "actors.mobs.npcs.Imp": {
@@ -500,14 +516,21 @@
           "chance": 0.3333
         }
       ],
+      "questChance": 0.5,
       "golemTokens": 6,
       "monkTokens": 8,
       "tokensTaken": 1,
       "tokenPrice": 100,
-      "ringLevel": {
-        "min": 3,
-        "max": 4
-      },
+      "ringLevels": [
+        {
+          "level": 3,
+          "chance": 0.5
+        },
+        {
+          "level": 4,
+          "chance": 0.5
+        }
+      ],
       "cursed": true
     },
     "actors.mobs.npcs.Shopkeeper": {
@@ -983,7 +1006,65 @@
             }
           }
         }
-      ]
+      ],
+      "challenges": [
+        {
+          "mask": 1,
+          "items": [
+            "items.food.OverpricedRation"
+          ]
+        },
+        {
+          "mask": 2,
+          "items": [
+            "items.armor.LeatherArmor",
+            "items.armor.MailArmor",
+            "items.armor.PlateArmor",
+            "items.armor.ScaleArmor"
+          ]
+        },
+        {
+          "mask": 4,
+          "items": [
+            "items.potions.PotionOfHealing"
+          ]
+        },
+        {
+          "mask": 8,
+          "items": [
+            "items.bags.SeedPouch"
+          ]
+        },
+        {
+          "mask": 64,
+          "items": [
+            "items.bags.ScrollHolder",
+            "items.scrolls.ScrollOfChallenge",
+            "items.scrolls.ScrollOfIdentify",
+            "items.scrolls.ScrollOfLullaby",
+            "items.scrolls.ScrollOfMagicMapping",
+            "items.scrolls.ScrollOfMirrorImage",
+            "items.scrolls.ScrollOfPsionicBlast",
+            "items.scrolls.ScrollOfRecharging",
+            "items.scrolls.ScrollOfRemoveCurse",
+            "items.scrolls.ScrollOfTeleportation",
+            "items.scrolls.ScrollOfTerror"
+          ]
+        }
+      ],
+      "replacedPrice": 0
+    },
+    "actors.mobs.npcs.RatKing": {
+      "depth": 5,
+      "chance": 0.882,
+      "runs": 1000,
+      "weapon": 0.1,
+      "armor": 0.1,
+      "gold": 0.8,
+      "goldRange": {
+        "min": 1,
+        "max": 5
+      }
     },
     "actors.mobs.npcs.Bee": {
       "depths": [
@@ -1196,7 +1277,8 @@
           }
         }
       ],
-      "drain": 1
+      "drain": 1,
+      "view": 4
     },
     "actors.mobs.npcs.MirrorImage": {
       "count": 3,
@@ -1307,35 +1389,9 @@
     },
     {
       "source": "actors.mobs.npcs.Ghost",
-      "item": "items.weapon.melee.Knuckles",
-      "how": "reward",
-      "chance": 0.1605,
-      "sampled": true,
-      "viaCategory": null,
-      "quantity": null,
-      "condition": {
-        "draft": "bosses-characters",
-        "key": "ghostWeaponCondition"
-      }
-    },
-    {
-      "source": "actors.mobs.npcs.Ghost",
       "item": "items.weapon.melee.Quarterstaff",
       "how": "reward",
-      "chance": 0.1535,
-      "sampled": true,
-      "viaCategory": null,
-      "quantity": null,
-      "condition": {
-        "draft": "bosses-characters",
-        "key": "ghostWeaponCondition"
-      }
-    },
-    {
-      "source": "actors.mobs.npcs.Ghost",
-      "item": "items.weapon.melee.Dagger",
-      "how": "reward",
-      "chance": 0.1465,
+      "chance": 0.177,
       "sampled": true,
       "viaCategory": null,
       "quantity": null,
@@ -1348,7 +1404,7 @@
       "source": "actors.mobs.npcs.Ghost",
       "item": "items.weapon.melee.Spear",
       "how": "reward",
-      "chance": 0.14,
+      "chance": 0.148,
       "sampled": true,
       "viaCategory": null,
       "quantity": null,
@@ -1361,7 +1417,7 @@
       "source": "actors.mobs.npcs.Ghost",
       "item": "items.weapon.melee.Sword",
       "how": "reward",
-      "chance": 0.1115,
+      "chance": 0.131,
       "sampled": true,
       "viaCategory": null,
       "quantity": null,
@@ -1374,7 +1430,7 @@
       "source": "actors.mobs.npcs.Ghost",
       "item": "items.weapon.melee.Mace",
       "how": "reward",
-      "chance": 0.106,
+      "chance": 0.127,
       "sampled": true,
       "viaCategory": null,
       "quantity": null,
@@ -1385,9 +1441,22 @@
     },
     {
       "source": "actors.mobs.npcs.Ghost",
-      "item": "items.weapon.melee.Longsword",
+      "item": "items.weapon.melee.Dagger",
       "how": "reward",
-      "chance": 0.0645,
+      "chance": 0.098,
+      "sampled": true,
+      "viaCategory": null,
+      "quantity": null,
+      "condition": {
+        "draft": "bosses-characters",
+        "key": "ghostWeaponCondition"
+      }
+    },
+    {
+      "source": "actors.mobs.npcs.Ghost",
+      "item": "items.weapon.melee.Knuckles",
+      "how": "reward",
+      "chance": 0.097,
       "sampled": true,
       "viaCategory": null,
       "quantity": null,
@@ -1400,7 +1469,20 @@
       "source": "actors.mobs.npcs.Ghost",
       "item": "items.weapon.melee.BattleAxe",
       "how": "reward",
-      "chance": 0.062,
+      "chance": 0.082,
+      "sampled": true,
+      "viaCategory": null,
+      "quantity": null,
+      "condition": {
+        "draft": "bosses-characters",
+        "key": "ghostWeaponCondition"
+      }
+    },
+    {
+      "source": "actors.mobs.npcs.Ghost",
+      "item": "items.weapon.melee.Longsword",
+      "how": "reward",
+      "chance": 0.071,
       "sampled": true,
       "viaCategory": null,
       "quantity": null,
@@ -1413,7 +1495,7 @@
       "source": "actors.mobs.npcs.Ghost",
       "item": "items.weapon.melee.WarHammer",
       "how": "reward",
-      "chance": 0.028,
+      "chance": 0.036,
       "sampled": true,
       "viaCategory": null,
       "quantity": null,
@@ -1426,7 +1508,7 @@
       "source": "actors.mobs.npcs.Ghost",
       "item": "items.weapon.melee.Glaive",
       "how": "reward",
-      "chance": 0.0275,
+      "chance": 0.033,
       "sampled": true,
       "viaCategory": null,
       "quantity": null,
@@ -1437,35 +1519,22 @@
     },
     {
       "source": "actors.mobs.npcs.Ghost",
-      "item": "items.armor.LeatherArmor",
-      "how": "reward",
-      "chance": 0.28,
-      "sampled": true,
-      "viaCategory": null,
-      "quantity": null,
-      "condition": {
-        "draft": "bosses-characters",
-        "key": "ghostArmorCondition"
-      }
-    },
-    {
-      "source": "actors.mobs.npcs.Ghost",
-      "item": "items.armor.ClothArmor",
-      "how": "reward",
-      "chance": 0.25,
-      "sampled": true,
-      "viaCategory": null,
-      "quantity": null,
-      "condition": {
-        "draft": "bosses-characters",
-        "key": "ghostArmorCondition"
-      }
-    },
-    {
-      "source": "actors.mobs.npcs.Ghost",
       "item": "items.armor.MailArmor",
       "how": "reward",
-      "chance": 0.234,
+      "chance": 0.314,
+      "sampled": true,
+      "viaCategory": null,
+      "quantity": null,
+      "condition": {
+        "draft": "bosses-characters",
+        "key": "ghostArmorCondition"
+      }
+    },
+    {
+      "source": "actors.mobs.npcs.Ghost",
+      "item": "items.armor.LeatherArmor",
+      "how": "reward",
+      "chance": 0.271,
       "sampled": true,
       "viaCategory": null,
       "quantity": null,
@@ -1478,7 +1547,20 @@
       "source": "actors.mobs.npcs.Ghost",
       "item": "items.armor.ScaleArmor",
       "how": "reward",
-      "chance": 0.157,
+      "chance": 0.19,
+      "sampled": true,
+      "viaCategory": null,
+      "quantity": null,
+      "condition": {
+        "draft": "bosses-characters",
+        "key": "ghostArmorCondition"
+      }
+    },
+    {
+      "source": "actors.mobs.npcs.Ghost",
+      "item": "items.armor.ClothArmor",
+      "how": "reward",
+      "chance": 0.137,
       "sampled": true,
       "viaCategory": null,
       "quantity": null,
@@ -1491,7 +1573,7 @@
       "source": "actors.mobs.npcs.Ghost",
       "item": "items.armor.PlateArmor",
       "how": "reward",
-      "chance": 0.079,
+      "chance": 0.088,
       "sampled": true,
       "viaCategory": null,
       "quantity": null,

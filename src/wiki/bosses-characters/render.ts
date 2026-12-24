@@ -1,6 +1,9 @@
 // 首领页和角色页。名字和说明向游戏对象取，数值来自取数结果。
 
+import { Challenges } from '@content/Challenges';
+import { HeroSubClass } from '@logic/actors/hero/HeroSubClass';
 import { Mob } from '@logic/actors/mobs/Mob';
+import { at } from '@shared/at';
 import { ANCHORS } from '../core/anchors';
 import type { RenderContext } from '../core/category';
 import { objectOf } from '../core/game';
@@ -22,7 +25,7 @@ const list = (items: readonly HtmlValue[]): Html =>
   </ul>`;
 
 // 图和游戏里的说明。
-function intro(id: EntryId, ctx: RenderContext): Html {
+function intro(id: EntryId, ctx: RenderContext, described = true): Html {
   const mob = objectOf(id);
   if (!(mob instanceof Mob) || mob.spriteId === null) {
     throw new TypeError(`${id} 没有图。`);
@@ -30,8 +33,7 @@ function intro(id: EntryId, ctx: RenderContext): Html {
   // 镜像用英雄的图，不在怪物的图里。
   const picture =
     mob.spriteId !== 'MirrorSprite' && ctx.sprite(mobSprite(mob.spriteId), ctx.title(id));
-  return html`${picture}
-    <p>${mob.description()}</p>`;
+  return html`${picture} ${described && html`<p>${mob.description()}</p>`}`;
 }
 
 function dropList(source: EntryId, ctx: RenderContext): Html | false {
@@ -150,7 +152,6 @@ function bossNotes(id: BossId, data: Data, ctx: RenderContext): HtmlValue {
           chance: percent(paralysis.chance),
           turns: paralysis.turns ?? 0,
         }),
-        ctx.text('undeadGas'),
       ]);
     }
     case 'actors.mobs.Yog':
@@ -163,7 +164,17 @@ function bossNotes(id: BossId, data: Data, ctx: RenderContext): HtmlValue {
       ${table(
         [ctx.text('fistsAlive'), ctx.text('damageTaken')],
         special[id].damageShare.map((row) => [row.fists, percent(row.share)]),
-      )}`;
+      )}
+      ${list([
+        ctx.text('yogReload', {
+          reloaded: percent(special[id].reloadedShare),
+          after: percent(special[id].damageShare[0]?.share ?? 0),
+        }),
+        ctx.text('yogAssassin', {
+          assassin: HeroSubClass.title(HeroSubClass.ASSASSIN),
+          page: ctx.pageLink('mechanics/combat'),
+        }),
+      ])}`;
     case 'actors.mobs.Yog.RottingFist': {
       const fist = special[id];
       return list([
@@ -189,10 +200,12 @@ function bossPage(data: Data, ctx: RenderContext): Html {
   return html`${BOSS_IDS.map((id) =>
       ctx.entry(
         id,
-        html`${intro(id, ctx)} ${statTable(id, data, ctx)} ${ctx.heading(ctx.text('special'))}
-        ${bossNotes(id, data, ctx)} ${dropList(id, ctx)}`,
+        // 两只拳头和幼虫的说明和尤格的是同一段。
+        html`${intro(id, ctx, !id.startsWith('actors.mobs.Yog.'))} ${statTable(id, data, ctx)}
+        ${ctx.heading(ctx.text('special'))} ${bossNotes(id, data, ctx)} ${dropList(id, ctx)}`,
       ),
     )}
+    <p>${ctx.text('bossHitNote')}</p>
     <p>${ctx.text('resistNote')}</p>
     <p>${ctx.text('wipeNote')}</p>`;
 }
@@ -220,7 +233,7 @@ function ghost(data: Characters['actors.mobs.npcs.Ghost'], ctx: RenderContext): 
   const types = (rows: readonly { key: string; chance: number }[]): Html =>
     list(rows.map((row) => html`${ctx.link(row.key)} ${percent(row.chance)}`));
   return html`${floorTable(data.floors, ctx)} ${ctx.heading(ctx.text('quest'))}
-    <p>${ctx.text('ghostKinds')}</p>
+    <p>${ctx.text('ghostKinds', { chance: percent(data.questChance) })}</p>
     ${list([
       ctx.text('ghostRose', {
         item: ctx.link('items.quest.DriedRose'),
@@ -236,6 +249,12 @@ function ghost(data: Characters['actors.mobs.npcs.Ghost'], ctx: RenderContext): 
     ${ctx.heading(ctx.text('reward'))}
     <p>${ctx.text('ghostReward')}</p>
     <p>
+      ${ctx.text('ghostOdds', {
+        potion: ctx.link('items.potions.PotionOfStrength'),
+        runs: data.runs,
+      })}
+    </p>
+    <p>
       ${ctx.text('ghostEnchant', {
         weapon: percent(data.enchantedChance),
         armor: percent(data.inscribedChance),
@@ -249,20 +268,41 @@ function ghost(data: Characters['actors.mobs.npcs.Ghost'], ctx: RenderContext): 
         [ctx.common('armorWord'), levels(data.armorLevels)],
       ],
     )}
-    ${types(data.weaponTypes)} ${types(data.armorTypes)}
-    <p><small>${ctx.common('sampled')}</small></p>`;
+    ${types(data.weaponTypes)} ${types(data.armorTypes)}`;
+}
+
+const levelChances = (rows: readonly { level: number; chance: number }[]): HtmlValue =>
+  rows.map((row, i) => html`${i > 0 && ' · '}${ltr(`+${row.level}`)} ${percent(row.chance)}`);
+
+function wmItem(type: string, ctx: RenderContext): Html {
+  switch (type) {
+    case 'BERRY':
+      return ctx.link('plants.Rotberry.Seed');
+    case 'DUST':
+      return ctx.link('items.quest.CorpseDust');
+    case 'FISH':
+      return ctx.link('items.quest.PhantomFish');
+    default:
+      throw new Error(`老杖匠没有 ${type} 这种任务。`);
+  }
 }
 
 function wandmaker(data: Characters['actors.mobs.npcs.Wandmaker'], ctx: RenderContext): Html {
   return html`${floorTable(data.floors, ctx)} ${ctx.heading(ctx.text('quest'))}
-    <p>${ctx.text('wmKinds')}</p>
+    <p>${ctx.text('wmKinds', { chance: percent(data.questChance) })}</p>
     ${list([
       ctx.text('wmBerry', { item: ctx.link('plants.Rotberry.Seed') }),
       ctx.text('wmDust', { item: ctx.link('items.quest.CorpseDust') }),
-      ctx.text('wmFish', { item: ctx.link('items.quest.PhantomFish') }),
+      ctx.text('wmFish', {
+        item: ctx.link('items.quest.PhantomFish'),
+        limit: data.fishWaterLimit,
+      }),
     ])}
+    <p>${ctx.text('wmShares')}</p>
+    ${list(data.types.map((row) => html`${wmItem(row.key, ctx)} ${percent(row.chance)}`))}
     ${ctx.heading(ctx.text('reward'))}
-    <p>${ctx.text('wmReward', { min: data.level.min, max: data.level.max })}</p>
+    <p>${ctx.text('wmReward')}</p>
+    <p>${ctx.text('wandLevels')} ${levelChances(data.levels)}</p>
     <p>${ctx.text('wmBattle')}</p>
     ${links(data.battle, ctx)}
     <p>${ctx.text('wmOther')}</p>
@@ -273,9 +313,19 @@ function blacksmith(data: Characters['actors.mobs.npcs.Blacksmith'], ctx: Render
   return html`${floorTable(data.floors, ctx)}
     <p>${ctx.text('bsRoom')}</p>
     ${ctx.heading(ctx.text('quest'))}
-    <p>${ctx.text('bsKinds', { pickaxe: ctx.link('items.quest.Pickaxe') })}</p>
+    <p>
+      ${ctx.text('bsKinds', {
+        chance: percent(data.questChance),
+        pickaxe: ctx.link('items.quest.Pickaxe'),
+      })}
+    </p>
     ${list([
       ctx.text('bsGold', { n: data.gold, item: ctx.link('items.quest.DarkGold') }),
+      ctx.text('bsMine', {
+        turns: data.mining.turns,
+        hunger: data.mining.hunger,
+        page: ctx.pageLink('mechanics/hunger'),
+      }),
       ctx.text('bsBlood', { bat: ctx.link('actors.mobs.Bat') }),
     ])}
     ${ctx.heading(ctx.text('reward'))}
@@ -290,14 +340,15 @@ function imp(
   const token = ctx.link('items.quest.DwarfToken');
   const rings = ctx.shared.drops.filter((drop) => drop.source === 'actors.mobs.npcs.Imp');
   return html`${floorTable(data.floors, ctx)} ${ctx.heading(ctx.text('quest'))}
-    <p>${ctx.text('impKinds')}</p>
+    <p>${ctx.text('impKinds', { chance: percent(data.questChance) })}</p>
     ${list([
       ctx.text('impGolems', { n: data.golemTokens, item: token }),
       ctx.text('impMonks', { n: data.monkTokens, item: token }),
       ctx.text('impTake', { n: data.tokensTaken, price: data.tokenPrice }),
     ])}
     ${ctx.heading(ctx.text('reward'))}
-    <p>${ctx.text('impReward', { min: data.ringLevel.min, max: data.ringLevel.max })}</p>
+    <p>${ctx.text('impReward')}</p>
+    <p>${ctx.text('ringLevels')} ${levelChances(data.ringLevels)}</p>
     ${list(rings.map((drop) => html`${ctx.link(drop.item)} ${percent(drop.chance)}`))}
     <p>
       ${ctx.text('impShop', {
@@ -331,28 +382,68 @@ function shopkeeper(data: Characters['actors.mobs.npcs.Shopkeeper'], ctx: Render
       ctx.text('shopFlee'),
       ctx.text('shopWipe', { scroll: ctx.link('items.scrolls.ScrollOfWipeOut') }),
     ])}
+    ${
+      data.challenges.length > 0 &&
+      html`<p>${ctx.text('shopChallenge', { price: data.replacedPrice })}</p>
+        ${list(
+          data.challenges.map(
+            (one) =>
+              html`${at(Challenges.NAMES, Challenges.MASKS.indexOf(one.mask))}${
+                ctx.language === 'zh-Hans' ? '：' : ': '
+              }${one.items.map((id, i) => html`${i > 0 && ' · '}${ctx.link(id)}`)}`,
+          ),
+        )}`
+    }
+    <p>${ctx.text('shopColumns')}</p>
     ${data.shops.map(stock)}`;
 }
 
-function ratKing(floor: number, ctx: RenderContext): Html {
+function ratKing(data: Characters['actors.mobs.npcs.RatKing'], ctx: RenderContext): Html {
   return list([
-    ctx.text('ratWhere', { floor: ctx.link(`floors.${floor}`, floor) }),
+    ctx.text('ratWhere', {
+      floor: ctx.link(`floors.${data.depth}`, data.depth),
+      chance: percent(data.chance),
+      runs: data.runs,
+    }),
     ctx.text('ratTalk'),
-    ctx.text('ratChests', { mimic: ctx.link('actors.mobs.Mimic') }),
+    ctx.text('ratChests', {
+      gold: percent(data.gold),
+      min: data.goldRange.min,
+      max: data.goldRange.max,
+      weapon: percent(data.weapon),
+      armor: percent(data.armor),
+      mimic: ctx.link('actors.mobs.Mimic'),
+    }),
   ]);
+}
+
+// 每深一层生命多多少。各层的差不一样时抛错，页面上的那句话就不成立了。
+function beeStep(rows: Characters['actors.mobs.npcs.Bee']['depths']): number {
+  const steps = new Set(
+    rows
+      .slice(1)
+      .map((row, i) => (row.health - (rows[i]?.health ?? 0)) / (row.depth - (rows[i]?.depth ?? 0))),
+  );
+  const [step] = steps;
+  if (steps.size !== 1 || step === undefined) {
+    throw new Error('蜜蜂的生命不是按层数等量增加。');
+  }
+  return step;
 }
 
 function bee(data: Characters['actors.mobs.npcs.Bee'], ctx: RenderContext): Html {
   return html`${list([
     ctx.text('beeFrom', { pot: ctx.link('items.Honeypot') }),
-    ctx.text('beeAct', { n: data.drain }),
+    ctx.text('beeAct', { n: data.drain, view: data.view }),
     ctx.text('swap'),
     ctx.text('beeImmune', { poison: ctx.link('actors.buffs.Poison') }),
-    ctx.text('beeStats'),
+    ctx.text('beeStats', { step: beeStep(data.depths) }),
   ])}
   ${table(
     [ctx.text('lifeDamage'), ctx.common('health'), ctx.common('damage')],
-    data.depths.map((row) => [row.depth, row.health, span(row.damage)]),
+    data.depths
+      .filter((row) => row.depth === 1 || row.depth % 5 === 0)
+      .map((row) => [row.depth, row.health, span(row.damage)]),
   )}`;
 }
 
@@ -370,9 +461,8 @@ function mirrorImage(data: Characters['actors.mobs.npcs.MirrorImage'], ctx: Rend
   ]);
 }
 
-function characterPage({ characters, bosses }: Data, ctx: RenderContext): Html {
-  // 鼠王房在软泥怪那一层；小恶魔的店是最后一家。
-  const ratFloor = bosses.stats['actors.mobs.Goo'].depth;
+function characterPage({ characters }: Data, ctx: RenderContext): Html {
+  // 小恶魔的店是最后一家。
   const impFloor = characters['actors.mobs.npcs.Shopkeeper'].shops.at(-1)?.depth ?? 0;
   const section = (id: keyof Characters | 'actors.mobs.npcs.RatKing', body: Html): Html =>
     ctx.entry(id, html`${intro(id, ctx)} ${body}`);
@@ -387,7 +477,7 @@ function characterPage({ characters, bosses }: Data, ctx: RenderContext): Html {
       'actors.mobs.npcs.Shopkeeper',
       shopkeeper(characters['actors.mobs.npcs.Shopkeeper'], ctx),
     )}
-    ${section('actors.mobs.npcs.RatKing', ratKing(ratFloor, ctx))}
+    ${section('actors.mobs.npcs.RatKing', ratKing(characters['actors.mobs.npcs.RatKing'], ctx))}
     ${section('actors.mobs.npcs.Bee', bee(characters['actors.mobs.npcs.Bee'], ctx))}
     ${section(
       'actors.mobs.npcs.MirrorImage',
