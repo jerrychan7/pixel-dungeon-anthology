@@ -12,7 +12,7 @@ import { Terrain } from '@logic/levels/Terrain';
 import { capitalizeShown } from '@shared/i18n';
 import { ANCHORS } from '../core/anchors';
 import type { RenderContext } from '../core/category';
-import { html, type Html, type HtmlValue, percent, range, table } from '../core/html';
+import { html, type Html, type HtmlValue, ltr, percent, range, table } from '../core/html';
 import type { EntryId, FoundOnFloor } from '../core/types';
 import { DEPTH_LIST, type LevelsData } from './collect';
 import { type RoomStatistics, type Statistics, storedStatistics } from './statistics';
@@ -41,16 +41,19 @@ const TRAPS = [
   ['SummoningTrap', Terrain.SUMMONING_TRAP],
 ] as const;
 
-// 一层「可能有」里列的物品。
-const WORTH_NOTING: readonly EntryId[] = [
-  'items.potions.PotionOfStrength',
-  'items.scrolls.ScrollOfUpgrade',
-  'items.scrolls.ScrollOfEnchantment',
-  'items.DewVial',
-];
-
 function join(parts: readonly HtmlValue[], separator: string): HtmlValue {
   return parts.flatMap((part, i) => (i === 0 ? [part] : [separator, part]));
+}
+
+/** 统计抽样得到的概率只写整数，误差有几个百分点。 */
+function about(p: number): Html {
+  if (p > 0 && p < 0.005) {
+    return ltr('<1%');
+  }
+  if (p < 1 && p >= 0.995) {
+    return ltr('>99%');
+  }
+  return ltr(`${Math.round(p * 100)}%`);
 }
 
 function listSeparator(ctx: RenderContext): string {
@@ -81,7 +84,39 @@ function questShop(ctx: RenderContext): Html {
   </p>`;
 }
 
-function shopTable(statistics: Statistics, ctx: RenderContext, depth: number): HtmlValue {
+// 药剂和卷轴认出前后价钱不同。
+function priceCell(data: Data, depth: number, id: EntryId): Html | undefined {
+  const price = data.shopPrices[`floors.${depth}`]?.[id];
+  if (price === undefined) {
+    return undefined;
+  }
+  return price.unknown === price.known
+    ? range(price.known, price.known)
+    : ltr(`${price.unknown} / ${price.known}`);
+}
+
+// 随机那几件的价钱：没认出时一个价，认出后按种类。
+function randomPrices(
+  data: Data,
+  depth: number,
+  goods: Statistics['shops'],
+  page: (id: EntryId) => string,
+): Record<string, Html> {
+  const of = (kind: string): [Html, Html] => {
+    const prices = goods
+      // 固定出售的几种也可能在随机那几件里再出现，所以一起算。
+      .filter((one) => page(one.item) === kind)
+      .flatMap((one) => data.shopPrices[`floors.${depth}`]?.[one.item] ?? []);
+    const span = (list: number[]): Html => range(Math.min(...list), Math.max(...list));
+    return [span(prices.map((one) => one.unknown)), span(prices.map((one) => one.known))];
+  };
+  const [potion, potionKnown] = of('potions');
+  const [scroll, scrollKnown] = of('scrolls');
+  return { potion, potionKnown, scroll, scrollKnown };
+}
+
+function shopTable(data: Data, ctx: RenderContext, depth: number): HtmlValue {
+  const statistics = storedStatistics();
   const goods = statistics.shops.filter((one) => one.depth === depth);
   if (goods.length === 0) {
     return false;
@@ -91,24 +126,20 @@ function shopTable(statistics: Statistics, ctx: RenderContext, depth: number): H
   const listed = goods.filter(
     (one) => one.chance === 1 || !['potions', 'scrolls'].includes(page(one.item)),
   );
-  const priceOf = (kind: string): HtmlValue => {
-    const found = goods.find((one) => one.chance < 1 && page(one.item) === kind);
-    return found === undefined ? '' : range(found.price.min, found.price.max);
-  };
   // 几选一的装备，规则里每个备选的机会相同，所以按备选个数算，不用统计出来的比例。
   const choices = listed.filter((one) => one.chance < 1).length;
   return html`${ctx.heading(ctx.text('sale'))}
     ${table(
-      [ctx.text('item'), ctx.common('shopPrice'), ctx.common('chance')],
+      [ctx.text('item'), ctx.text('priceHead'), ctx.common('chance')],
       listed
         .toSorted((a, b) => b.chance - a.chance)
         .map((one) => [
           ctx.link(one.item),
-          range(one.price.min, one.price.max),
+          priceCell(data, depth, one.item) ?? range(one.price.min, one.price.max),
           percent(one.chance < 1 ? 1 / choices : 1),
         ]),
     )}
-    <p>${ctx.text('saleRandom', { potion: priceOf('potions'), scroll: priceOf('scrolls') })}</p>`;
+    <p>${ctx.text('saleRandom', randomPrices(data, depth, goods, page))}</p>`;
 }
 
 function guaranteed(ctx: RenderContext, depth: number, found: readonly FoundOnFloor[]): HtmlValue {
@@ -132,7 +163,8 @@ function guaranteed(ctx: RenderContext, depth: number, found: readonly FoundOnFl
 function ratKing(ctx: RenderContext): HtmlValue {
   const found = storedStatistics().npcs.find((one) => one.mob === 'actors.mobs.npcs.RatKing');
   return (
-    found !== undefined && chances(ctx, ctx.text('people'), [{ id: found.mob, p: found.chance }])
+    found !== undefined &&
+    html`<p>${ctx.text('people')} ${ctx.link(found.mob)} ${about(found.chance)}</p>`
   );
 }
 
@@ -162,7 +194,7 @@ function questPeople(ctx: RenderContext, depth: number): HtmlValue {
     };
     return chance > 0.999
       ? html`<p>${ctx.text('questSure', params)}</p>`
-      : html`<p>${ctx.text('questMostly', { ...params, chance: percent(chance) })}</p>`;
+      : html`<p>${ctx.text('questMostly', { ...params, chance: about(chance) })}</p>`;
   });
 }
 
@@ -179,6 +211,60 @@ function variants(data: Data, ctx: RenderContext, list: readonly EntryId[]): Htm
   </p>`;
 }
 
+// 按规则分配给这一层的物品。露珠瓶一局必有一个，另写一句。
+function assignedLines(data: Data, ctx: RenderContext, depth: number): HtmlValue {
+  const found = data.assigned[`floors.${depth}`];
+  if (found === undefined) {
+    return false;
+  }
+  const list = Object.entries(found)
+    .filter(([id, p]) => id !== 'items.DewVial' && p !== undefined && p > 0)
+    .map(([id, p]) => ({ id, p: p ?? 0 }));
+  return html`${chances(ctx, ctx.text('maybe'), list)}
+  ${
+    found['items.DewVial'] !== undefined &&
+    html`<p>${ctx.text('dewVial', { item: ctx.link('items.DewVial'), floors: ltr('1–3') })}</p>`
+  }`;
+}
+
+// 散落的隐藏陷阱和房间里画出来的都算。
+function trapLine(ctx: RenderContext, depth: number): HtmlValue {
+  const level = new SewerLevel();
+  const list = storedStatistics().traps.filter((one) => one.depth === depth);
+  return (
+    list.length > 0 &&
+    html`<p>
+      <a href="#traps">${ctx.text('trapsHere')}</a>
+      ${join(
+        list.flatMap((one) => {
+          const trap = TRAPS.find(([name]) => name === one.trap);
+          return trap === undefined ? [] : [html`${level.tileName(trap[1])} ${about(one.chance)}`];
+        }),
+        listSeparator(ctx),
+      )}
+    </p>`
+  );
+}
+
+// 第 21 层的积水和草地是写死的，不看这一层的特点，只有深渊层起作用。
+function feelingLine(
+  ctx: RenderContext,
+  all: readonly { readonly feeling: string; readonly chance: number }[],
+  depth: number,
+): HtmlValue {
+  const list = all.filter((one) => depth !== 21 || one.feeling === 'CHASM');
+  return (
+    list.length > 0 &&
+    html`<p>
+      ${ctx.text('feelings')}
+      ${join(
+        list.map((one) => html`${ctx.text(`feeling.${one.feeling}`)} ${percent(one.chance)}`),
+        listSeparator(ctx),
+      )}
+    </p>`
+  );
+}
+
 function floorBody(data: Data, ctx: RenderContext, depth: number): Html {
   const floor = data.floors[`floors.${depth}`];
   if (floor === undefined) {
@@ -187,10 +273,11 @@ function floorBody(data: Data, ctx: RenderContext, depth: number): Html {
   const statistics = storedStatistics();
   const found = ctx.shared.found.filter((one) => one.depth === depth);
   const own = statistics.floors.filter((one) => one.depth === depth);
-  const traps = statistics.traps
-    .filter((one) => one.depth === depth)
-    .reduce((sum, one) => sum + one.average, 0);
-  return html`${floor.boss !== null && html`<p>${ctx.text('bossFloor')} ${ctx.link(floor.boss)}</p>`}
+  return html`${
+    floor.boss !== null &&
+    html`<p>${ctx.text('bossFloor')} ${ctx.link(floor.boss)}</p>
+      <p>${ctx.text('bossExit', { key: ctx.link('items.keys.SkeletonKey') })}</p>`
+  }
   ${[6, 11, 16].includes(depth) && html`<p>${ctx.link('rooms.SHOP', ctx.text('shopFloor'))}</p>`}
   ${depth === 21 && questShop(ctx)} ${depth === 26 && html`<p>${ctx.text('lastFloor')}</p>`}
   ${chances(
@@ -203,31 +290,9 @@ function floorBody(data: Data, ctx: RenderContext, depth: number): Html {
     floor.mobCount !== null &&
     html`<p>${ctx.text('startCount', { count: range(floor.mobCount.min, floor.mobCount.max) })}</p>`
   }
-  ${guaranteed(ctx, depth, own.length > 0 ? own : found)}
-  ${chances(
-    ctx,
-    ctx.text('maybe'),
-    own
-      .filter(
-        // 只在货物里出现的，货物表已经写了。
-        (one) => WORTH_NOTING.includes(one.item) && one.chance < 1 && one.chance > one.shopChance,
-      )
-      .map((one) => ({ id: one.item, p: one.chance })),
-  )}
+  ${guaranteed(ctx, depth, own.length > 0 ? own : found)} ${assignedLines(data, ctx, depth)}
   ${depth === 5 && ratKing(ctx)} ${questPeople(ctx, depth)}
-  ${depth === 21 && html`<p>${ctx.text('noSpawn')}</p>`}
-  ${
-    floor.feelings.length > 0 &&
-    html`<p>
-      ${ctx.text('feelings')}
-      ${join(
-        floor.feelings.map(
-          (one) => html`${ctx.text(`feeling.${one.feeling}`)} ${percent(one.chance)}`,
-        ),
-        listSeparator(ctx),
-      )}
-    </p>`
-  }
+  ${depth === 21 && html`<p>${ctx.text('noSpawn')}</p>`} ${feelingLine(ctx, floor.feelings, depth)}
   ${
     floor.viewDistance < 8 &&
     html`<p>
@@ -235,29 +300,25 @@ function floorBody(data: Data, ctx: RenderContext, depth: number): Html {
       ${floor.viewDistance < data.torchView && ctx.text('torch', { cells: data.torchView })}
     </p>`
   }
-  ${
-    traps > 0 &&
-    html`<p>
-      <a href="#traps">${ctx.text('trapCount', { count: Math.round(traps * 10) / 10 })}</a>
-    </p>`
-  }
-  ${shopTable(statistics, ctx, depth)}`;
+  ${trapLine(ctx, depth)} ${shopTable(data, ctx, depth)}`;
 }
 
 function regionIntro(ctx: RenderContext, region: (typeof REGIONS)[number]): Html {
   const totals = storedStatistics().totals.filter((one) => one.region === totalRegion(region.end));
   return html`${ctx.heading(ctx.text(`region.${region.end}`))}
     <p>${chapterText(region.chapter)}</p>
-    ${totals.map(
-      (one) =>
-        html`<p>
-          ${ctx.text('regionTotal', {
-            item: ctx.link(one.item),
-            count: range(one.min, one.max),
-            average: one.average,
-          })}
-        </p>`,
-    )}`;
+    ${totals.map((one) => {
+      // 注魔卷轴没有固定的上下限，只写平均数。
+      const key =
+        one.item === 'items.scrolls.ScrollOfEnchantment' ? 'regionAverage' : 'regionTotal';
+      return html`<p>
+        ${ctx.text(key, {
+          item: ctx.link(one.item),
+          count: range(one.min, one.max),
+          average: Math.round(one.average * 10) / 10,
+        })}
+      </p>`;
+    })}`;
 }
 
 function trapDetails(data: Data, ctx: RenderContext, name: (typeof TRAPS)[number][0]): HtmlValue {
@@ -377,8 +438,23 @@ const LEVEL_PAGES = ['weapons', 'armor', 'potions', 'scrolls', 'wands', 'rings',
 
 function doorLine(data: Data, ctx: RenderContext, room: RoomStatistics): HtmlValue {
   const door = (name: string): number => shareOf(room.doors, (one) => one.door === name);
+  const { early, last, later } = data.secretDoor;
   if (room.room === 'ALTAR') {
-    return html`<p>${ctx.text('door.NONE')}</p>`;
+    return html`<p>
+      ${ctx.text('door.ALTAR', { chance: about(door('DOOR') + door('SECRET_DOOR')) })}
+    </p>`;
+  }
+  if (room.room === 'PIT') {
+    return html`<p>${ctx.text('door.PIT', { key: ctx.link('items.keys.IronKey') })}</p>`;
+  }
+  if (room.room === 'SHOP') {
+    return html`<p>
+      ${ctx.text('door.SHOP', {
+        chance: percent(later),
+        floors: spans([6, 11, 16], listSeparator(ctx)),
+        depth: 21,
+      })}
+    </p>`;
   }
   if (door('LOCKED_DOOR') > 0.9) {
     return html`<p>${ctx.text('door.LOCKED', { key: ctx.link('items.keys.IronKey') })}</p>`;
@@ -394,8 +470,16 @@ function doorLine(data: Data, ctx: RenderContext, room: RoomStatistics): HtmlVal
   if (door('SECRET_DOOR') === 0) {
     return html`<p>${ctx.text('door.OPEN')}</p>`;
   }
-  const { min, max } = data.secretDoor;
-  return html`<p>${ctx.text('door.PLAIN', { chance: html`${percent(min)}–${percent(max)}` })}</p>`;
+  return html`<p>
+    ${ctx.text('door.PLAIN', {
+      first: 1,
+      rising: ltr('2–5'),
+      fixed: 6,
+      early: percent(early),
+      last: percent(last),
+      later: percent(later),
+    })}
+  </p>`;
 }
 
 // 陷阱房和水池房：同一层一定另外放着过去要用的药水。
@@ -409,35 +493,66 @@ function providedLine(ctx: RenderContext, room: RoomStatistics): HtmlValue {
   return potion !== undefined && html`<p>${ctx.text('provided', { item: ctx.link(potion) })}</p>`;
 }
 
-function contents(ctx: RenderContext, room: RoomStatistics): HtmlValue {
+// 一定要放的物品里也可能抽到这几种房间。图书馆只留卷轴，实验室只留药剂。
+const PRIZE_ROOMS: Readonly<Partial<Record<string, string>>> = {
+  STORAGE: 'mustHave',
+  PIT: 'mustHave',
+  TRAPS: 'mustHave',
+  POOL: 'mustHave',
+  LIBRARY: 'mustHaveScroll',
+  LABORATORY: 'mustHavePotion',
+};
+
+// 容器和藏品按规则另写成句子的房间。
+const RULE_CONTAINERS = ['TREASURY', 'VAULT', 'POOL', 'TRAPS'];
+
+// 除按种类列的以外，单列的物品。钥匙和火把由上面那句话说明，坑底房的铁钥匙除外。
+function listedItem(room: RoomStatistics, id: EntryId): boolean {
+  if (id === 'items.scrolls.ScrollOfUpgrade' || id === 'items.potions.PotionOfStrength') {
+    return true;
+  }
+  if (ANCHORS[id]?.[0] !== 'other-items') {
+    return false;
+  }
+  return (
+    !(id.startsWith('items.keys.') || id === 'items.Torch') ||
+    (room.room === 'PIT' && id === 'items.keys.IronKey')
+  );
+}
+
+function contentTable(ctx: RenderContext, room: RoomStatistics): HtmlValue {
+  // 商店的货物在楼层页，花圃的东西写在说明里。
+  if (room.room === 'SHOP' || room.room === 'GARDEN') {
+    return false;
+  }
   const rows = LEVEL_PAGES.flatMap((page) => {
     const kind = room.kinds.find((one) => one.kind === page);
     return kind === undefined
       ? []
-      : [[ctx.pageLink(page, ctx.text(`kind.${page}`)), percent(kind.share)]];
+      : [[ctx.pageLink(page, ctx.text(`kind.${page}`)), about(kind.share)]];
   });
-  const others = room.items
-    .filter((one) => ANCHORS[one.item]?.[0] === 'other-items')
-    .map((one) => [ctx.link(one.item), percent(one.share)]);
-  const containers = room.heaps.filter((one) => one.heap !== 'HEAP' && one.heap !== 'FOR_SALE');
-  return html`${
-    rows.length + others.length > 0 &&
-    room.room !== 'SHOP' &&
+  const items = room.items
+    .filter((one) => listedItem(room, one.item))
+    .map((one) => [ctx.link(one.item), about(one.share)]);
+  return (
+    rows.length + items.length > 0 &&
     html`${ctx.heading(ctx.text('contents'))}
-      ${table([ctx.text('kindColumn'), ctx.text('inRoom')], [...rows, ...others])}
+      ${table([ctx.text('kindColumn'), ctx.text('inRoom')], [...rows, ...items])}
       <p>${ctx.text('piles', { count: range(room.piles.min, room.piles.max) })}</p>`
+  );
+}
+
+function inside(ctx: RenderContext, room: RoomStatistics): HtmlValue {
+  if (room.room === 'SHOP') {
+    return html`<p>
+      ${ctx.text('shopPeople', {
+        keeper: ctx.link('actors.mobs.npcs.Shopkeeper'),
+        imp: ctx.link('actors.mobs.npcs.Imp'),
+        depth: 21,
+      })}
+    </p>`;
   }
-  ${
-    containers.length > 0 &&
-    html`<p>
-      ${ctx.text('containers')}
-      ${join(
-        containers.map((one) => html`${ctx.text(`heap.${one.heap}`)} ${percent(one.share)}`),
-        listSeparator(ctx),
-      )}
-    </p>`
-  }
-  ${
+  return (
     room.mobs.length > 0 &&
     html`<p>
       ${ctx.text('creatures')}
@@ -450,7 +565,26 @@ function contents(ctx: RenderContext, room: RoomStatistics): HtmlValue {
         ctx.text('count', { count: range(room.creatures.min, room.creatures.max) })
       }
     </p>`
-  }`;
+  );
+}
+
+function contents(ctx: RenderContext, room: RoomStatistics): HtmlValue {
+  const must = PRIZE_ROOMS[room.room];
+  const containers = RULE_CONTAINERS.includes(room.room)
+    ? []
+    : room.heaps.filter((one) => one.heap !== 'HEAP' && one.heap !== 'FOR_SALE');
+  return html`${contentTable(ctx, room)} ${must !== undefined && html`<p>${ctx.text(must)}</p>`}
+  ${
+    containers.length > 0 &&
+    html`<p>
+      ${ctx.text('containers')}
+      ${join(
+        containers.map((one) => html`${ctx.text(`heap.${one.heap}`)} ${about(one.share)}`),
+        listSeparator(ctx),
+      )}
+    </p>`
+  }
+  ${inside(ctx, room)}`;
 }
 
 function wellExtra(data: Data, ctx: RenderContext): Html {
@@ -517,7 +651,8 @@ function extra(data: Data, ctx: RenderContext, room: string): HtmlValue {
     case 'ALTAR':
       return altarExtra(data, ctx);
     case 'GARDEN':
-      return html`<p>${new Foliage().tileDesc()}</p>`;
+      return html`<p>${new Foliage().tileDesc()}</p>
+        <p>${ctx.text('gardenShadows', { shadows: ctx.link('actors.buffs.Shadows') })}</p>`;
     case 'LABORATORY':
       return html`<p>${new SewerLevel().tileDesc(Terrain.ALCHEMY)}</p>`;
     case 'VAULT':
@@ -535,7 +670,15 @@ function shopPointer(ctx: RenderContext): Html {
 function roomBody(data: Data, ctx: RenderContext, id: EntryId): Html {
   const name = id.slice('rooms.'.length);
   const room = storedStatistics().rooms.find((one) => one.room === name);
+  const odds = data.roomOdds;
   const params = {
+    chest: percent(name === 'TREASURY' ? odds.treasuryChest : odds.prizeChest),
+    each: percent(odds.vaultEach),
+    jar: percent(odds.honeypot),
+    toxic: percent(odds.toxicRoom),
+    paralytic: percent(odds.paralyticRoom),
+    chasm: percent(odds.chasmRoom),
+    key: ctx.link('items.keys.IronKey'),
     depth: 21,
     honeypot: ctx.link('items.Honeypot'),
     sungrass: ctx.link('plants.Sungrass.Seed'),
@@ -547,13 +690,13 @@ function roomBody(data: Data, ctx: RenderContext, id: EntryId): Html {
     return html`${text}${extra(data, ctx, name)}`;
   }
   return html`${text} ${doorLine(data, ctx, room)} ${providedLine(ctx, room)}
-    <p>${ctx.text('perRun', { chance: percent(room.perRun) })}</p>
+    <p>${ctx.text('perRun', { chance: about(room.perRun) })}</p>
     ${floorLines(ctx, room)} ${contents(ctx, room)} ${extra(data, ctx, name)}`;
 }
 
 function chanceRange(chances: readonly number[]): Html {
-  const low = percent(Math.min(...chances));
-  const high = percent(Math.max(...chances));
+  const low = about(Math.min(...chances));
+  const high = about(Math.max(...chances));
   return String(low) === String(high) ? low : html`${low}–${high}`;
 }
 

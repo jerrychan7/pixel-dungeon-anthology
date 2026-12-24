@@ -867,8 +867,480 @@
   },
   "variantChance": 0.03333333333333333,
   "secretDoor": {
-    "min": 0.1,
-    "max": 0.16666666666666666
+    "early": 0.1,
+    "last": 0.14285714285714285,
+    "later": 0.16666666666666666
+  },
+  "assigned": {
+    "floors.1": {
+      "items.potions.PotionOfStrength": 0.5,
+      "items.scrolls.ScrollOfUpgrade": 0.6,
+      "items.scrolls.ScrollOfEnchantment": 0.08333333333333333,
+      "items.DewVial": 0.3333333333333333
+    },
+    "floors.2": {
+      "items.potions.PotionOfStrength": 0.5,
+      "items.scrolls.ScrollOfUpgrade": 0.6000000000000001,
+      "items.scrolls.ScrollOfEnchantment": 0.1597222222222222,
+      "items.DewVial": 0.3333333333333333
+    },
+    "floors.3": {
+      "items.potions.PotionOfStrength": 0.5,
+      "items.scrolls.ScrollOfUpgrade": 0.6,
+      "items.scrolls.ScrollOfEnchantment": 0.22019675925925924,
+      "items.DewVial": 0.3333333333333333
+    },
+    "floors.4": {
+      "items.potions.PotionOfStrength": 0.5,
+      "items.scrolls.ScrollOfUpgrade": 0.6000000000000001,
+      "items.scrolls.ScrollOfEnchantment": 0.26015946502057613
+    },
+    "floors.6": {
+      "items.potions.PotionOfStrength": 0.5,
+      "items.scrolls.ScrollOfUpgrade": 0.7200000000000001,
+      "items.scrolls.ScrollOfEnchantment": 0.3368954421724965
+    },
+    "floors.7": {
+      "items.potions.PotionOfStrength": 0.5,
+      "items.scrolls.ScrollOfUpgrade": 0.7200000000000001,
+      "items.scrolls.ScrollOfEnchantment": 0.32397623009515264
+    },
+    "floors.8": {
+      "items.potions.PotionOfStrength": 0.5,
+      "items.scrolls.ScrollOfUpgrade": 0.72,
+      "items.scrolls.ScrollOfEnchantment": 0.3120021460489745
+    },
+    "floors.9": {
+      "items.potions.PotionOfStrength": 0.5,
+      "items.scrolls.ScrollOfUpgrade": 0.7200000000000001,
+      "items.scrolls.ScrollOfEnchantment": 0.3043197090050712
+    },
+    "floors.11": {
+      "items.potions.PotionOfStrength": 0.5,
+      "items.scrolls.ScrollOfUpgrade": 0.7440000000000001,
+      "items.scrolls.ScrollOfEnchantment": 0.3304200337154085
+    },
+    "floors.12": {
+      "items.potions.PotionOfStrength": 0.5,
+      "items.scrolls.ScrollOfUpgrade": 0.744,
+      "items.scrolls.ScrollOfEnchantment": 0.32199608148436576
+    },
+    "floors.13": {
+      "items.potions.PotionOfStrength": 0.5,
+      "items.scrolls.ScrollOfUpgrade": 0.744,
+      "items.scrolls.ScrollOfEnchantment": 0.3163112078974032
+    },
+    "floors.14": {
+      "items.potions.PotionOfStrength": 0.5,
+      "items.scrolls.ScrollOfUpgrade": 0.744,
+      "items.scrolls.ScrollOfEnchantment": 0.31190277229677443
+    },
+    "floors.16": {
+      "items.potions.PotionOfStrength": 0.5,
+      "items.scrolls.ScrollOfUpgrade": 0.7488,
+      "items.scrolls.ScrollOfEnchantment": 0.3290172099184508
+    },
+    "floors.17": {
+      "items.potions.PotionOfStrength": 0.5,
+      "items.scrolls.ScrollOfUpgrade": 0.7488,
+      "items.scrolls.ScrollOfEnchantment": 0.3232169596796567
+    },
+    "floors.18": {
+      "items.potions.PotionOfStrength": 0.5,
+      "items.scrolls.ScrollOfUpgrade": 0.7488,
+      "items.scrolls.ScrollOfEnchantment": 0.3186990353199525
+    },
+    "floors.19": {
+      "items.potions.PotionOfStrength": 0.5,
+      "items.scrolls.ScrollOfUpgrade": 0.7488,
+      "items.scrolls.ScrollOfEnchantment": 0.3150780684892973
+    },
+    "floors.22": {
+      "items.potions.PotionOfStrength": 0.25,
+      "items.scrolls.ScrollOfUpgrade": 0.34976,
+      "items.scrolls.ScrollOfEnchantment": 0.323438443828307
+    },
+    "floors.23": {
+      "items.potions.PotionOfStrength": 0.25,
+      "items.scrolls.ScrollOfUpgrade": 0.34976,
+      "items.scrolls.ScrollOfEnchantment": 0.3198767090403077
+    },
+    "floors.24": {
+      "items.potions.PotionOfStrength": 0.25,
+      "items.scrolls.ScrollOfUpgrade": 0.34976,
+      "items.scrolls.ScrollOfEnchantment": 0.31687035774324496
+    }
+  },
+  "roomOdds": {
+    "treasuryChest": 0.5,
+    "prizeChest": 0.3333333333333333,
+    "vaultEach": 0.3333333333333333,
+    "honeypot": 0.5,
+    "toxicRoom": 0.5,
+    "paralyticRoom": 0.3333333333333333,
+    "chasmRoom": 0.16666666666666666
+  },
+  "shopPrices": {
+    "floors.6": {
+      "items.potions.PotionOfHealing": {
+        "unknown": 200,
+        "known": 300
+      },
+      "items.potions.PotionOfExperience": {
+        "unknown": 200,
+        "known": 800
+      },
+      "items.potions.PotionOfToxicGas": {
+        "unknown": 200,
+        "known": 400
+      },
+      "items.potions.PotionOfLiquidFlame": {
+        "unknown": 200,
+        "known": 400
+      },
+      "items.potions.PotionOfParalyticGas": {
+        "unknown": 200,
+        "known": 400
+      },
+      "items.potions.PotionOfLevitation": {
+        "unknown": 200,
+        "known": 350
+      },
+      "items.potions.PotionOfMindVision": {
+        "unknown": 200,
+        "known": 350
+      },
+      "items.potions.PotionOfPurity": {
+        "unknown": 200,
+        "known": 500
+      },
+      "items.potions.PotionOfInvisibility": {
+        "unknown": 200,
+        "known": 400
+      },
+      "items.potions.PotionOfFrost": {
+        "unknown": 200,
+        "known": 500
+      },
+      "items.scrolls.ScrollOfIdentify": {
+        "unknown": 150,
+        "known": 300
+      },
+      "items.scrolls.ScrollOfMagicMapping": {
+        "unknown": 150,
+        "known": 250
+      },
+      "items.scrolls.ScrollOfRecharging": {
+        "unknown": 150,
+        "known": 400
+      },
+      "items.scrolls.ScrollOfRemoveCurse": {
+        "unknown": 150,
+        "known": 300
+      },
+      "items.scrolls.ScrollOfTeleportation": {
+        "unknown": 150,
+        "known": 400
+      },
+      "items.scrolls.ScrollOfChallenge": {
+        "unknown": 150,
+        "known": 150
+      },
+      "items.scrolls.ScrollOfTerror": {
+        "unknown": 150,
+        "known": 500
+      },
+      "items.scrolls.ScrollOfLullaby": {
+        "unknown": 150,
+        "known": 500
+      },
+      "items.scrolls.ScrollOfPsionicBlast": {
+        "unknown": 150,
+        "known": 800
+      },
+      "items.scrolls.ScrollOfMirrorImage": {
+        "unknown": 150,
+        "known": 150
+      },
+      "items.scrolls.ScrollOfUpgrade": {
+        "unknown": 150,
+        "known": 150
+      },
+      "items.scrolls.ScrollOfEnchantment": {
+        "unknown": 150,
+        "known": 150
+      }
+    },
+    "floors.11": {
+      "items.potions.PotionOfHealing": {
+        "unknown": 300,
+        "known": 450
+      },
+      "items.potions.PotionOfExperience": {
+        "unknown": 300,
+        "known": 1200
+      },
+      "items.potions.PotionOfToxicGas": {
+        "unknown": 300,
+        "known": 600
+      },
+      "items.potions.PotionOfLiquidFlame": {
+        "unknown": 300,
+        "known": 600
+      },
+      "items.potions.PotionOfParalyticGas": {
+        "unknown": 300,
+        "known": 600
+      },
+      "items.potions.PotionOfLevitation": {
+        "unknown": 300,
+        "known": 525
+      },
+      "items.potions.PotionOfMindVision": {
+        "unknown": 300,
+        "known": 525
+      },
+      "items.potions.PotionOfPurity": {
+        "unknown": 300,
+        "known": 750
+      },
+      "items.potions.PotionOfInvisibility": {
+        "unknown": 300,
+        "known": 600
+      },
+      "items.potions.PotionOfFrost": {
+        "unknown": 300,
+        "known": 750
+      },
+      "items.scrolls.ScrollOfIdentify": {
+        "unknown": 225,
+        "known": 450
+      },
+      "items.scrolls.ScrollOfMagicMapping": {
+        "unknown": 225,
+        "known": 375
+      },
+      "items.scrolls.ScrollOfRecharging": {
+        "unknown": 225,
+        "known": 600
+      },
+      "items.scrolls.ScrollOfRemoveCurse": {
+        "unknown": 225,
+        "known": 450
+      },
+      "items.scrolls.ScrollOfTeleportation": {
+        "unknown": 225,
+        "known": 600
+      },
+      "items.scrolls.ScrollOfChallenge": {
+        "unknown": 225,
+        "known": 225
+      },
+      "items.scrolls.ScrollOfTerror": {
+        "unknown": 225,
+        "known": 750
+      },
+      "items.scrolls.ScrollOfLullaby": {
+        "unknown": 225,
+        "known": 750
+      },
+      "items.scrolls.ScrollOfPsionicBlast": {
+        "unknown": 225,
+        "known": 1200
+      },
+      "items.scrolls.ScrollOfMirrorImage": {
+        "unknown": 225,
+        "known": 225
+      },
+      "items.scrolls.ScrollOfUpgrade": {
+        "unknown": 225,
+        "known": 225
+      },
+      "items.scrolls.ScrollOfEnchantment": {
+        "unknown": 225,
+        "known": 225
+      }
+    },
+    "floors.16": {
+      "items.potions.PotionOfHealing": {
+        "unknown": 400,
+        "known": 600
+      },
+      "items.potions.PotionOfExperience": {
+        "unknown": 400,
+        "known": 1600
+      },
+      "items.potions.PotionOfToxicGas": {
+        "unknown": 400,
+        "known": 800
+      },
+      "items.potions.PotionOfLiquidFlame": {
+        "unknown": 400,
+        "known": 800
+      },
+      "items.potions.PotionOfParalyticGas": {
+        "unknown": 400,
+        "known": 800
+      },
+      "items.potions.PotionOfLevitation": {
+        "unknown": 400,
+        "known": 700
+      },
+      "items.potions.PotionOfMindVision": {
+        "unknown": 400,
+        "known": 700
+      },
+      "items.potions.PotionOfPurity": {
+        "unknown": 400,
+        "known": 1000
+      },
+      "items.potions.PotionOfInvisibility": {
+        "unknown": 400,
+        "known": 800
+      },
+      "items.potions.PotionOfFrost": {
+        "unknown": 400,
+        "known": 1000
+      },
+      "items.scrolls.ScrollOfIdentify": {
+        "unknown": 300,
+        "known": 600
+      },
+      "items.scrolls.ScrollOfMagicMapping": {
+        "unknown": 300,
+        "known": 500
+      },
+      "items.scrolls.ScrollOfRecharging": {
+        "unknown": 300,
+        "known": 800
+      },
+      "items.scrolls.ScrollOfRemoveCurse": {
+        "unknown": 300,
+        "known": 600
+      },
+      "items.scrolls.ScrollOfTeleportation": {
+        "unknown": 300,
+        "known": 800
+      },
+      "items.scrolls.ScrollOfChallenge": {
+        "unknown": 300,
+        "known": 300
+      },
+      "items.scrolls.ScrollOfTerror": {
+        "unknown": 300,
+        "known": 1000
+      },
+      "items.scrolls.ScrollOfLullaby": {
+        "unknown": 300,
+        "known": 1000
+      },
+      "items.scrolls.ScrollOfPsionicBlast": {
+        "unknown": 300,
+        "known": 1600
+      },
+      "items.scrolls.ScrollOfMirrorImage": {
+        "unknown": 300,
+        "known": 300
+      },
+      "items.scrolls.ScrollOfUpgrade": {
+        "unknown": 300,
+        "known": 300
+      },
+      "items.scrolls.ScrollOfEnchantment": {
+        "unknown": 300,
+        "known": 300
+      }
+    },
+    "floors.21": {
+      "items.potions.PotionOfHealing": {
+        "unknown": 500,
+        "known": 750
+      },
+      "items.potions.PotionOfExperience": {
+        "unknown": 500,
+        "known": 2000
+      },
+      "items.potions.PotionOfToxicGas": {
+        "unknown": 500,
+        "known": 1000
+      },
+      "items.potions.PotionOfLiquidFlame": {
+        "unknown": 500,
+        "known": 1000
+      },
+      "items.potions.PotionOfParalyticGas": {
+        "unknown": 500,
+        "known": 1000
+      },
+      "items.potions.PotionOfLevitation": {
+        "unknown": 500,
+        "known": 875
+      },
+      "items.potions.PotionOfMindVision": {
+        "unknown": 500,
+        "known": 875
+      },
+      "items.potions.PotionOfPurity": {
+        "unknown": 500,
+        "known": 1250
+      },
+      "items.potions.PotionOfInvisibility": {
+        "unknown": 500,
+        "known": 1000
+      },
+      "items.potions.PotionOfFrost": {
+        "unknown": 500,
+        "known": 1250
+      },
+      "items.scrolls.ScrollOfIdentify": {
+        "unknown": 375,
+        "known": 750
+      },
+      "items.scrolls.ScrollOfMagicMapping": {
+        "unknown": 375,
+        "known": 625
+      },
+      "items.scrolls.ScrollOfRecharging": {
+        "unknown": 375,
+        "known": 1000
+      },
+      "items.scrolls.ScrollOfRemoveCurse": {
+        "unknown": 375,
+        "known": 750
+      },
+      "items.scrolls.ScrollOfTeleportation": {
+        "unknown": 375,
+        "known": 1000
+      },
+      "items.scrolls.ScrollOfChallenge": {
+        "unknown": 375,
+        "known": 375
+      },
+      "items.scrolls.ScrollOfTerror": {
+        "unknown": 375,
+        "known": 1250
+      },
+      "items.scrolls.ScrollOfLullaby": {
+        "unknown": 375,
+        "known": 1250
+      },
+      "items.scrolls.ScrollOfPsionicBlast": {
+        "unknown": 375,
+        "known": 2000
+      },
+      "items.scrolls.ScrollOfMirrorImage": {
+        "unknown": 375,
+        "known": 375
+      },
+      "items.scrolls.ScrollOfUpgrade": {
+        "unknown": 375,
+        "known": 375
+      },
+      "items.scrolls.ScrollOfEnchantment": {
+        "unknown": 375,
+        "known": 375
+      }
+    }
   },
   "torchView": 4,
   "traps": {

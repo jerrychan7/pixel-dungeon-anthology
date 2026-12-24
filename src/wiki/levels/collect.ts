@@ -21,6 +21,9 @@ import { Rat } from '@logic/actors/mobs/Rat';
 import { classOfId, idOfClass } from '@logic/class-ids';
 import { Dungeon } from '@logic/Dungeon';
 import { DungeonSetup } from '@logic/DungeonSetup';
+import { buyPrice } from '@logic/items/trade';
+import { Potion } from '@logic/items/potions/Potion';
+import { Scroll } from '@logic/items/scrolls/Scroll';
 import { GameScene } from '@logic/GameScene';
 import { Generator } from '@logic/items/Generator';
 import { Item } from '@logic/items/Item';
@@ -392,6 +395,143 @@ function span(values: readonly Range[]): Range {
   };
 }
 
+// 生成普通层时分配固定物品的三条规则，一层层往下算：count 是此前已经安排了几个。
+function quotaChances(
+  need: () => boolean,
+  setCount: (count: number) => void,
+): ReadonlyMap<number, number> {
+  let states = new Map([[0, 1]]);
+  const found = new Map<number, number>();
+  // 只开一次场景：规则只读层数和已经安排的个数，每个分支改这两项就够了。
+  openScene();
+  // 配额规则把一个随机小数和「还差几个 / 本区域还剩几层」比较，分母不超过 5。
+  const cuts = [
+    ...new Set([2, 3, 4, 5].flatMap((d) => Array.from({ length: d - 1 }, (_, i) => (i + 1) / d))),
+  ];
+  for (const depth of DEPTH_LIST) {
+    if (depth % 5 === 0 || depth > 24) {
+      continue;
+    }
+    const next = new Map<number, number>();
+    const add = (count: number, p: number): void => {
+      next.set(count, (next.get(count) ?? 0) + p);
+    };
+    let total = 0;
+    for (const [count, p] of states) {
+      const yes = chanceThat(
+        walk(
+          () => {
+            Dungeon.depth = depth;
+            setCount(count);
+          },
+          need,
+          { floatCuts: cuts },
+        ),
+        (value) => value,
+      );
+      total += p * yes;
+      if (yes > 0) {
+        add(count + 1, p * yes);
+      }
+      if (yes < 1) {
+        add(count, p * (1 - yes));
+      }
+    }
+    states = next;
+    found.set(depth, total);
+  }
+  return found;
+}
+
+// 第 21 层照样分配，但那一层不把分到的物品放出来，所以不给。
+function assigned(): Record<string, Partial<Record<EntryId, number>>> {
+  const rules: readonly (readonly [EntryId, ReadonlyMap<number, number>])[] = [
+    [
+      'items.potions.PotionOfStrength',
+      quotaChances(
+        () => Dungeon.posNeeded(),
+        (n) => {
+          Dungeon.potionOfStrength = n;
+        },
+      ),
+    ],
+    [
+      'items.scrolls.ScrollOfUpgrade',
+      quotaChances(
+        () => Dungeon.souNeeded(),
+        (n) => {
+          Dungeon.scrollsOfUpgrade = n;
+        },
+      ),
+    ],
+    [
+      'items.scrolls.ScrollOfEnchantment',
+      quotaChances(
+        () => Dungeon.soeNeeded(),
+        (n) => {
+          Dungeon.scrollsOfEnchantment = n;
+        },
+      ),
+    ],
+  ];
+  return Object.fromEntries(
+    DEPTH_LIST.filter((depth) => depth % 5 !== 0 && depth < 25 && depth !== 21).map((depth) => {
+      const found: Partial<Record<EntryId, number>> = {};
+      for (const [id, chances] of rules) {
+        found[id] = chances.get(depth) ?? 0;
+      }
+      // SewerLevel.createItems：第 d 层放露珠瓶的机会是 1 / (4 - d)，放过就不再放，
+      // 所以第 1 到 3 层各占三分之一。
+      if (depth < 4) {
+        found['items.DewVial'] = 1 / 3;
+      }
+      return [`floors.${depth}`, found];
+    }),
+  );
+}
+
+// 画师里写定的几个比例。走一遍画师的分支数太多，所以照抄，对应的规则文件记在用到它的句子上。
+const ROOM_ODDS = {
+  // TreasuryPainter：金币装不装箱。
+  treasuryChest: 1 / 2,
+  // PoolPainter 和 TrapsPainter：奖品装不装箱。
+  prizeChest: 1 / 3,
+  // VaultPainter：台座、上锁的箱子、两个水晶箱。
+  vaultEach: 1 / 3,
+  // GardenPainter：蜂蜜罐还是植物。
+  honeypot: 1 / 2,
+  // TrapsPainter：六份里毒气三份、麻痹两份、深渊（或召唤）一份。
+  toxicRoom: 1 / 2,
+  paralyticRoom: 1 / 3,
+  chasmRoom: 1 / 6,
+};
+
+/** 商店里药剂和卷轴每个层段的买价：没认出时和认出后。 */
+function shopPrices() {
+  return Object.fromEntries(
+    [6, 11, 16, 21].map((depth) => [
+      `floors.${depth}`,
+      Object.fromEntries(
+        Object.keys(ANCHORS)
+          .filter((id) => id.startsWith('items.potions.') || id.startsWith('items.scrolls.'))
+          // 力量药剂和根骨药剂不在商店的随机货物里，战士又开局就认识力量药剂，算出来没有意义。
+          .filter((id) => !/PotionOf(?:Strength|Might)$/u.test(id))
+          .flatMap((id) => {
+            openScene({ depth });
+            const cl = classOfId(id);
+            const made: unknown = cl === null ? null : Reflect.construct(cl, []);
+            if (!(made instanceof Potion) && !(made instanceof Scroll)) {
+              return [];
+            }
+            const unknown = buyPrice(made);
+            made.setKnown();
+            return [[id, { unknown, known: buyPrice(made) }] as const];
+          }),
+      ),
+    ]),
+  );
+}
+
 export function collectLevels() {
   const turns = statusTurns();
   const floors = Object.fromEntries(DEPTH_LIST.map((depth) => [`floors.${depth}`, floor(depth)]));
@@ -434,9 +574,14 @@ export function collectLevels() {
   return {
     floors,
     variantChance: variantChance(),
-    secretDoor: span(
-      DEPTH_LIST.filter((depth) => depth > 1).map((depth) => single(secretDoorChance(depth))),
-    ),
+    secretDoor: {
+      early: secretDoorChance(2),
+      last: secretDoorChance(5),
+      later: secretDoorChance(6),
+    },
+    assigned: assigned(),
+    roomOdds: ROOM_ODDS,
+    shopPrices: shopPrices(),
     torchView: Light.DISTANCE,
     traps,
     turns,

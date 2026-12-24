@@ -4,8 +4,9 @@ import type { Draft } from '../core/draft-format';
 
 export const draft = {
   statsNote: {
-    en: 'Percentages over a whole game come from {runs} generated games. A chance on a floor means at least one is there.',
-    'zh-Hans': '带百分号的整局数据由生成 {runs} 局统计得到。某层的概率指这一层至少有一个。',
+    en: 'Room and whole-game figures come from {runs} generated games; a chance on a floor means at least one. They count items in rooms, on the ground and in shops, not monster drops, finds in tall grass or the weapon an animated statue holds.',
+    'zh-Hans':
+      '房间和整局的数据由生成 {runs} 局统计得到，某层的概率指这一层至少有一个。统计包含房间里、地上和商店里的物品，不含怪物掉落、踩高草所得和活化石像手里的武器。',
   },
   'region.5': {
     en: 'Sewers',
@@ -28,8 +29,8 @@ export const draft = {
     'zh-Hans': '恶魔大厅',
   },
   regionTotal: {
-    en: '{item} generated here in one game: {count} (average {average}).',
-    'zh-Hans': '本区域一局生成的{item}：{count} 个（平均 {average}）。',
+    en: '{item} generated in this region in one game: {count} in the sampled games (average {average}).',
+    'zh-Hans': '本区域一局生成的{item}：统计里是 {count} 个（平均 {average}）。',
   },
   bossFloor: {
     en: 'Boss floor:',
@@ -74,8 +75,9 @@ export const draft = {
     'zh-Hans': '本层一定有：',
   },
   maybe: {
-    en: 'May be on this floor (at least one):',
-    'zh-Hans': '本层可能有（至少一个）：',
+    en: 'Allotted to this floor by the generation rules (random drops and shops not counted):',
+    'zh-Hans': '按生成规则分配到本层（不算随机掉落和商店）：',
+    rules: { files: ['logic/levels/Level.ts', 'logic/Dungeon.ts'], digest: 'cd45cf462d23' },
   },
   food: {
     en: 'A ration or a pasty is generated here (gold instead in the no-food challenge).',
@@ -117,10 +119,6 @@ export const draft = {
       digest: 'e5bb1eaf0953',
     },
   },
-  trapCount: {
-    en: 'Traps on this floor, on average: {count}.',
-    'zh-Hans': '本层陷阱平均 {count} 个。',
-  },
   sale: {
     en: 'On sale',
     'zh-Hans': '出售的货物',
@@ -130,8 +128,9 @@ export const draft = {
     'zh-Hans': '物品',
   },
   saleRandom: {
-    en: 'Also a few random potions ({potion} gold each) and a random scroll ({scroll} gold).',
-    'zh-Hans': '另有几瓶随机药水（每瓶 {potion} 金币）和随机卷轴（{scroll} 金币）。',
+    en: 'Also a few random potions and a random scroll. Unidentified: potion {potion}, scroll {scroll}. Once identified the price depends on the kind: potions {potionKnown}, scrolls {scrollKnown}.',
+    'zh-Hans':
+      '另有几瓶随机药剂和一张随机卷轴。没认出时药剂 {potion}、卷轴 {scroll} 金币；认出后按种类定价：药剂 {potionKnown}，卷轴 {scrollKnown}。',
     rules: {
       files: ['logic/levels/painters/ShopPainter.ts', 'logic/items/trade.ts'],
       digest: '667c7f350050',
@@ -268,8 +267,8 @@ export const draft = {
     rules: { files: ['logic/levels/painters/BlacksmithPainter.ts'], digest: '8187b7f80bf6' },
   },
   'room.TREASURY': {
-    en: 'Gold around a statue, loose or in chests. One of the chests can be a mimic.',
-    'zh-Hans': '雕像周围堆着金币，散放或装在箱子里。装箱时其中一个是宝箱怪。',
+    en: 'Gold around a statue. In {chest} of treasuries it is in chests, and then one of them is always a mimic.',
+    'zh-Hans': '雕像周围堆着金币。{chest} 的宝库把金币装在箱子里，这时其中一个一定是宝箱怪。',
     rules: { files: ['logic/levels/painters/TreasuryPainter.ts'], digest: 'fc52e88855d8' },
   },
   'room.ARMORY': {
@@ -284,20 +283,21 @@ export const draft = {
   },
   'room.LABORATORY': {
     en: 'An alchemy pot and potions.',
-    'zh-Hans': '一口炼金锅和几瓶药水。',
+    'zh-Hans': '一口炼金锅和几瓶药剂。',
     rules: { files: ['logic/levels/painters/LaboratoryPainter.ts'], digest: '5ba472a9658c' },
   },
   'room.VAULT': {
-    en: 'A wand or a ring: on a pedestal, in a locked chest, or a choice of one of two crystal chests.',
-    'zh-Hans': '一根法杖或一枚戒指：放在台座上、锁在箱子里，或者两个水晶箱二选一。',
+    en: 'A wand or a ring. On a pedestal, in a locked chest, or a choice of one of two crystal chests: {each} each.',
+    'zh-Hans': '一根法杖或一枚戒指。放在台座上、锁在箱子里、两个水晶箱二选一，概率各 {each}。',
     rules: {
       files: ['logic/levels/painters/VaultPainter.ts', 'logic/items/Heap.ts'],
       digest: 'd012fcd1ac99',
     },
   },
   'room.TRAPS': {
-    en: 'A floor of traps or a chasm between you and the prize.',
-    'zh-Hans': '门和奖品之间是一片陷阱或深渊。',
+    en: 'Between you and the prize: toxic gas traps ({toxic}), paralytic gas traps ({paralytic}) or a chasm ({chasm}); on the floor before a boss the chasm is replaced by summoning traps. The prize is in a chest with chance {chest}.',
+    'zh-Hans':
+      '门和奖品之间是毒气陷阱（{toxic}）、麻痹陷阱（{paralytic}）或深渊（{chasm}）；首领层的前一层，深渊换成召唤陷阱。奖品有 {chest} 装在箱子里。',
     rules: { files: ['logic/levels/painters/TrapsPainter.ts'], digest: '6654e45e736e' },
   },
   'room.STORAGE': {
@@ -314,8 +314,8 @@ export const draft = {
     },
   },
   'room.GARDEN': {
-    en: 'Tall grass with {honeypot} or plants of {sungrass}.',
-    'zh-Hans': '长满高草，里面有{honeypot}或者{sungrass}长成的植物。',
+    en: 'Tall grass. {jar} of gardens hold {honeypot}, the rest have plants of {sungrass}.',
+    'zh-Hans': '长满高草。{jar} 的花圃里有{honeypot}，其余种有{sungrass}。',
     rules: { files: ['logic/levels/painters/GardenPainter.ts'], digest: '534635905fce' },
   },
   'room.CRYPT': {
@@ -339,8 +339,8 @@ export const draft = {
     },
   },
   'room.POOL': {
-    en: 'A flooded room with piranhas and a prize on a pedestal at the far side.',
-    'zh-Hans': '灌满水的房间，水里有食人鱼，远端台座上有奖品。',
+    en: 'A flooded room with piranhas and a prize on a pedestal at the far side, in a chest with chance {chest}.',
+    'zh-Hans': '灌满水的房间，水里有食人鱼，远端台座上有奖品，有 {chest} 装在箱子里。',
     rules: { files: ['logic/levels/painters/PoolPainter.ts'], digest: '4f88f7e5993e' },
   },
   'room.RAT_KING': {
@@ -352,8 +352,8 @@ export const draft = {
     },
   },
   'room.WEAK_FLOOR': {
-    en: 'Mostly chasm. Jumping or falling here usually drops you into a pit room on the next floor.',
-    'zh-Hans': '大部分是深渊。从这里掉下去，通常会落进下一层的坑底房。',
+    en: 'About half chasm. Jumping or falling here usually drops you into a pit room on the next floor.',
+    'zh-Hans': '大约一半是深渊。从这里掉下去，通常会落进下一层的坑底房。',
     rules: {
       files: [
         'logic/levels/painters/WeakFloorPainter.ts',
@@ -364,13 +364,17 @@ export const draft = {
     },
   },
   'room.PIT': {
-    en: 'Where you land after falling through a weak floor. The remains here hold the key out and some loot.',
-    'zh-Hans': '从脆弱地板掉下来的落点。这里的遗骸里有出去的钥匙和一些物品。',
-    rules: { files: ['logic/levels/painters/PitPainter.ts'], digest: 'fb2e3cc7eae2' },
+    en: 'Where you land after falling through a weak floor. The remains hold the key and some loot; if anything among it is cursed, a wraith comes out.',
+    'zh-Hans': '从脆弱地板掉下来的落点。遗骸里有钥匙和一些物品；里面有诅咒物品时会冒出怨灵。',
+    rules: {
+      files: ['logic/levels/painters/PitPainter.ts', 'logic/items/Heap.ts'],
+      digest: 'e9b4366d013e',
+    },
   },
   'room.ALTAR': {
-    en: 'A sacrificial fire. Feed it with kills made on or next to it until it gives its reward.',
-    'zh-Hans': '一团献祭之火。让带着标记的角色死掉就算献祭，献够了给出奖励。',
+    en: 'A sacrificial fire on a platform surrounded by chasm (tall grass on the floor before a boss). A creature that steps into the fire is marked; dying while marked is a sacrifice. Enough of them earn a reward.',
+    'zh-Hans':
+      '献祭之火在一座平台上，四周是深渊（首领层的前一层是高草）。踩进火里的角色带上标记，带着标记死掉就算献祭，献够了给出奖励。',
     rules: {
       files: ['logic/levels/painters/AltarPainter.ts', 'logic/actors/blobs/SacrificialFire.ts'],
       digest: '5097b650f2bb',
@@ -395,9 +399,17 @@ export const draft = {
     rules: { files: ['logic/levels/painters/RatKingPainter.ts'], digest: '8612bc8af054' },
   },
   'door.PLAIN': {
-    en: 'An ordinary door, sometimes hidden: {chance} depending on depth.',
-    'zh-Hans': '普通的门，有时是暗门：概率 {chance}，越深越高。',
-    rules: { files: ['logic/levels/RegularLevel.ts'], digest: '30ab0457bc80' },
+    en: 'An ordinary door that may be hidden: never on floor {first}, {early} rising to {last} on floors {rising}, {later} from floor {fixed} on.',
+    'zh-Hans':
+      '普通的门，可能是暗门：第 {first} 层不会，第 {rising} 层从 {early} 升到 {last}，第 {fixed} 层起 {later}。',
+    rules: {
+      files: [
+        'logic/levels/RegularLevel.ts',
+        'logic/levels/Room.ts',
+        'logic/levels/LastShopLevel.ts',
+      ],
+      digest: '47b06a9d8abe',
+    },
   },
   provided: {
     en: 'This floor also has a {item}.',
@@ -442,7 +454,7 @@ export const draft = {
   },
   'kind.potions': {
     en: 'Potions',
-    'zh-Hans': '药水',
+    'zh-Hans': '药剂',
   },
   'kind.scrolls': {
     en: 'Scrolls',
@@ -457,8 +469,8 @@ export const draft = {
     'zh-Hans': '戒指',
   },
   'kind.food': {
-    en: 'Food and seeds',
-    'zh-Hans': '食物和种子',
+    en: 'Food',
+    'zh-Hans': '食物',
   },
   piles: {
     en: 'Piles of items: {count}.',
@@ -510,15 +522,18 @@ export const draft = {
     },
   },
   'water.awareness': {
-    en: 'Drinking: your items are identified, secrets on the floor are revealed and you sense items for {turns} turns. An item dropped in is identified.',
+    en: 'Drinking: the weapon, armor and rings you wear are identified, you learn which carried items are cursed, secrets on the floor are revealed and you sense items for {turns} turns. An item dropped in is identified.',
     'zh-Hans':
-      '喝下：鉴定身上的物品，揭开本层的暗门和陷阱，并在 {turns} 回合内感知物品。扔进一件物品会把它鉴定。',
-    rules: { files: ['logic/actors/blobs/WaterOfAwareness.ts'], digest: 'c4e58c60d35b' },
+      '喝下：鉴定身上穿戴的武器、护甲和戒指，看出背包里的东西有没有诅咒，揭开本层的暗门和陷阱，并在 {turns} 回合内感知物品。扔进一件物品会把它鉴定。',
+    rules: {
+      files: ['logic/actors/blobs/WaterOfAwareness.ts', 'logic/actors/hero/Belongings.ts'],
+      digest: 'bca9baf9f7aa',
+    },
   },
   'water.transmutation': {
     en: 'Drinking: your hero is disguised for {turns} turns. An item dropped in changes into another of its kind: weapon, scroll, potion, ring, wand or seed. Upgrades are kept (a wand keeps no penalty).',
     'zh-Hans':
-      '喝下：英雄换一身装扮，持续 {turns} 回合。扔进一件物品会换成同类的另一件：武器、卷轴、药水、戒指、法杖或种子。强化等级保留（法杖的负等级归零）。',
+      '喝下：英雄换一身装扮，持续 {turns} 回合。扔进一件物品会换成同类的另一件：武器、卷轴、药剂、戒指、法杖或种子。强化等级保留（法杖的负等级归零）。',
     rules: { files: ['logic/actors/blobs/WaterOfTransmutation.ts'], digest: 'ddf957a131c2' },
   },
   swapColumn: {
@@ -539,10 +554,13 @@ export const draft = {
     'zh-Hans': '需要献上的经验',
   },
   altarWorth: {
-    en: 'Each monster sacrificed counts as {times} times its experience. Anything that steps into the fire is marked for {turns} turns, and while something stands in it the other monsters come over. Dying while marked counts, the hero too.',
+    en: 'Each monster sacrificed counts as {times} times its experience. Once your level is too high for it to give you experience, it counts nothing. The mark lasts {turns} turns, and while something stands in the fire the other monsters come over. The hero counts too.',
     'zh-Hans':
-      '每献上一只怪物，按它经验值的 {times} 倍计入。踩进火里的角色被标记 {turns} 回合；火里有角色时，别的怪物会赶过来。带着标记死掉就算献祭，英雄自己也算。',
-    rules: { files: ['logic/actors/blobs/SacrificialFire.ts'], digest: 'e37c99392aae' },
+      '每献上一只怪物，按它经验值的 {times} 倍计入；你的等级高到它不再给经验时，献上也不计。标记持续 {turns} 回合；火里有角色时，别的怪物会赶过来。英雄自己死在标记里也算。',
+    rules: {
+      files: ['logic/actors/blobs/SacrificialFire.ts', 'logic/actors/mobs/Mob.ts'],
+      digest: 'e89abc634535',
+    },
   },
   altarReward: {
     en: 'Reward: {item}.',
@@ -558,11 +576,6 @@ export const draft = {
     en: 'An ordinary door, never hidden.',
     'zh-Hans': '普通的门，不会是暗门。',
     rules: { files: ['logic/levels/RegularLevel.ts'], digest: '30ab0457bc80' },
-  },
-  'door.NONE': {
-    en: 'No door.',
-    'zh-Hans': '没有门。',
-    rules: { files: ['logic/levels/painters/AltarPainter.ts'], digest: '132a3d9745d1' },
   },
   questSure: {
     en: '{npc} appears on one of floors {floors}, once in a game.',
@@ -580,14 +593,119 @@ export const draft = {
     rules: { files: ['logic/levels/LastShopLevel.ts'], digest: '2bdd5b0189a9' },
   },
   floorsMostly: {
-    en: 'Much more often on floors {floors}: {chance}.',
-    'zh-Hans': '第 {floors} 层出现得多得多：{chance}。',
+    en: 'Far more common on floors {floors}: {chance}.',
+    'zh-Hans': '第 {floors} 层常见得多：{chance}。',
     rules: { files: ['logic/levels/RegularLevel.ts'], digest: '30ab0457bc80' },
   },
   goods: {
     en: 'Goods and prices are listed under each shop floor: {floors}.',
     'zh-Hans': '货物和价格见各商店层：{floors}。',
     rules: { files: ['logic/levels/painters/ShopPainter.ts'], digest: '0546eb970612' },
+  },
+  regionAverage: {
+    en: '{item} generated in this region in one game: about {average} on average.',
+    'zh-Hans': '本区域一局生成的{item}：平均约 {average} 个。',
+  },
+  dewVial: {
+    en: '{item}: exactly one per game, on one of floors {floors}.',
+    'zh-Hans': '{item}：一局必有一个，在第 {floors} 层中的某一层。',
+    rules: { files: ['logic/levels/SewerLevel.ts'], digest: '095058452f23' },
+  },
+  bossExit: {
+    en: 'The exit is locked; the boss drops the {key} that opens it.',
+    'zh-Hans': '出口锁着，首领掉落的{key}能打开它。',
+    rules: {
+      files: [
+        'logic/actors/mobs/Goo.ts',
+        'logic/actors/mobs/Tengu.ts',
+        'logic/actors/mobs/DM300.ts',
+        'logic/actors/mobs/King.ts',
+        'logic/actors/mobs/Yog.ts',
+      ],
+      digest: '0de9f4d283ab',
+    },
+  },
+  trapsHere: {
+    en: 'Traps (chance of at least one):',
+    'zh-Hans': '本层陷阱（至少有一个的概率）：',
+  },
+  priceHead: {
+    en: 'Price (unidentified / identified)',
+    'zh-Hans': '商店价（没认出 / 认出后）',
+    rules: { files: ['logic/items/trade.ts'], digest: '6adb75c3d0f2' },
+  },
+  'door.SHOP': {
+    en: 'An ordinary door. Hidden with chance {chance} on floors {floors}, never on floor {depth}.',
+    'zh-Hans': '普通的门。第 {floors} 层有 {chance} 是暗门，第 {depth} 层不会。',
+    rules: {
+      files: [
+        'logic/levels/RegularLevel.ts',
+        'logic/levels/Room.ts',
+        'logic/levels/LastShopLevel.ts',
+        'logic/levels/painters/ShopPainter.ts',
+      ],
+      digest: 'bd5fd8d0bc45',
+    },
+  },
+  'door.ALTAR': {
+    en: 'There is a door, sometimes hidden, when an ordinary room is next to it ({chance} of altars); otherwise the way is open.',
+    'zh-Hans': '隔壁是普通房间时有一扇门，可能是暗门（{chance} 的献祭室有门）；否则直接敞开。',
+    rules: {
+      files: [
+        'logic/levels/painters/AltarPainter.ts',
+        'logic/levels/Room.ts',
+        'logic/levels/RegularLevel.ts',
+      ],
+      digest: 'eb0d7f001bf7',
+    },
+  },
+  'door.PIT': {
+    en: 'Locked from outside. The {key} is in the remains inside, for whoever fell in to get out.',
+    'zh-Hans': '门从外面锁着。{key}在里面的遗骸里，是给掉下来的人出去用的。',
+    rules: { files: ['logic/levels/painters/PitPainter.ts'], digest: 'fb2e3cc7eae2' },
+  },
+  mustHave: {
+    en: 'Things this floor has to place (keys, food, potions of strength, scrolls of upgrade and so on) may be here.',
+    'zh-Hans': '本层必放的东西（钥匙、食物、力量药剂、升级卷轴等）可能就在这里。',
+    rules: {
+      files: [
+        'logic/levels/Level.ts',
+        'logic/levels/painters/StoragePainter.ts',
+        'logic/levels/painters/PitPainter.ts',
+        'logic/levels/painters/TrapsPainter.ts',
+        'logic/levels/painters/PoolPainter.ts',
+      ],
+      digest: '0ad68d1a0758',
+    },
+  },
+  mustHaveScroll: {
+    en: 'A scroll this floor has to place may be here.',
+    'zh-Hans': '本层必放的卷轴可能就在这里。',
+    rules: {
+      files: ['logic/levels/painters/LibraryPainter.ts', 'logic/levels/Level.ts'],
+      digest: '8004d4204fc2',
+    },
+  },
+  mustHavePotion: {
+    en: 'A potion this floor has to place may be here.',
+    'zh-Hans': '本层必放的药剂可能就在这里。',
+    rules: {
+      files: ['logic/levels/painters/LaboratoryPainter.ts', 'logic/levels/Level.ts'],
+      digest: 'd5c797215936',
+    },
+  },
+  shopPeople: {
+    en: 'Inside: {keeper}; on floor {depth}, {imp}.',
+    'zh-Hans': '房间里的角色：{keeper}；第 {depth} 层是{imp}。',
+    rules: { files: ['logic/levels/painters/ShopPainter.ts'], digest: '0546eb970612' },
+  },
+  gardenShadows: {
+    en: 'While no enemy is in sight, standing in the light gives {shadows}.',
+    'zh-Hans': '看不见敌人时，站在光里会进入{shadows}状态。',
+    rules: {
+      files: ['logic/actors/blobs/Foliage.ts', 'logic/actors/buffs/Shadows.ts'],
+      digest: '3a919d9ebb0e',
+    },
   },
   'from.fire': {
     en: 'Fire',

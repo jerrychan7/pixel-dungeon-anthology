@@ -12,9 +12,14 @@ export const levels = defineCategory({
   draft,
   sites,
   collect: collectLevels,
-  shared: ({ buffSources }) => {
+  shared: ({ buffSources, assigned }) => {
     const { floors, runs } = storedStatistics();
-    return { found: floors, foundRuns: runs, buffSources };
+    // rule 是按规则算出的、这一层分配到它的概率，没有确定规则的不给。
+    const found = floors.map((one) => {
+      const rule = assigned[`floors.${one.depth}`]?.[one.item];
+      return rule === undefined || rule === 0 ? one : { ...one, rule };
+    });
+    return { found, foundRuns: runs, buffSources };
   },
   render: (page, data, ctx) => renderLevels(page, data, ctx),
 });
