@@ -6,7 +6,6 @@
 import { render } from '@solidjs/web';
 import { flush } from 'solid-js';
 import { expect, test, vi } from 'vitest';
-import { messagesOf } from '@logic/testing/use-language';
 import { GameQueries } from '@logic/GameQueries';
 import { GameInput } from '@logic/GameInput';
 import { files } from '@logic/outside';
@@ -30,7 +29,9 @@ import App from './App';
 import { appSettings } from './app-settings';
 import { listenToBackGesture } from './back-gesture';
 import { startLanguage } from './language-session';
-import { press, resize, settle } from './testing/env';
+import { press, settle } from './testing/env';
+import { setViewport } from './testing/set-viewport';
+import { testMessages } from './testing/messages';
 import '@logic/reset';
 import './styles.css';
 import './widgets/widgets.css';
@@ -91,7 +92,7 @@ vi.mock('@render/webgl2', async () => {
   };
 });
 
-// 这个环境不通知画布的大小，自己按固定的大小推帧。
+// 不接真的画布，自己按固定的大小推帧，测试才能停住和放开主循环。
 vi.mock('@platform/game-host', async () => {
   const { Game } = await import('@platform/Game');
   return {
@@ -145,14 +146,14 @@ function serve(url: string, init?: { signal?: AbortSignal | null }): Promise<Res
       });
     });
   }
-  return Promise.resolve(answer(url));
+  return answer(url);
 }
 
-function answer(url: string): Response {
+async function answer(url: string): Promise<Response> {
   const code = /lang\/(.+)\.json$/.exec(url)?.[1];
   return code === undefined
     ? new Response(new ArrayBuffer(8))
-    : Response.json(messagesOf(isLanguageCode(code) ? code : 'en'));
+    : Response.json(await testMessages(isLanguageCode(code) ? code : 'en'));
 }
 
 const find = (selector: string) => document.querySelector<HTMLElement>(selector);
@@ -559,7 +560,7 @@ test('换语言不刷新页面，图片和画图的东西只做一次', async ()
     configurable: true,
     value: Object.assign(new Set(), { addEventListener: () => {} }),
   });
-  resize({ width: 360, height: 640, density: 2 });
+  await setViewport({ width: 360, height: 640, density: 2 });
   appSettings.setLanguage('en');
   appSettings.setIntro(false);
   startLanguage('', []);

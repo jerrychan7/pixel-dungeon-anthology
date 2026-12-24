@@ -57,10 +57,10 @@ export interface Screen {
   readonly show: (viewport: Viewport, code: TestedLanguage) => Promise<void> | void;
 }
 
-// 画布上画什么这里查不了，没有 WebGL 时组件只会往控制台报错，换成什么也不画。
+// 画布上画什么这里不查，每一屏都画的话扫描会慢很多，换成什么也不画。
 vi.mock('../pages/torch-canvas', () => ({ startTorches: () => () => {} }));
 vi.mock('../pages/surface-canvas', () => ({ startSurface: () => ({ stop() {} }) }));
-// 这套环境里没有产物可取。原文用一段有长行和长网址的文字代替，名字带 seroval 的那份取不到。
+// 许可原文用一段固定的、有长行和长网址的文字代替，名字带 seroval 的那份取不到。
 vi.mock('../windows/license-text', () => ({
   licenseUrl: (file: string) => `/${file}`,
   loadLicenseText: async (file: string) => {
@@ -128,7 +128,7 @@ function page(
     covers: [covers].flat(),
     async show(viewport, code) {
       (options.prepare ?? outsideDungeon)();
-      setUp(viewport, code);
+      await setUp(viewport, code);
       show(ui);
       await settle();
       await options.after?.();
@@ -201,7 +201,7 @@ function startScreens(): Screen[] {
         outsideDungeon(() => {
           Badges.validateVictory();
         });
-        setUp(viewport, code);
+        await setUp(viewport, code);
         show(startPage);
         await settle();
         await click('.pd-challenge');
@@ -375,7 +375,7 @@ function inDungeon(
     covers,
     async show(viewport, code) {
       const game = startGame();
-      setUp(viewport, code);
+      await setUp(viewport, code);
       showHud(hud ? crowdedHud(game) : game.hud, { windows: game.session.stack });
       await open(game, game.session);
       await settle();
@@ -634,7 +634,7 @@ function hudScreens(): Screen[] {
     covers: ['Hud', 'Toast'],
     async show(viewport, code) {
       const game = startGame();
-      setUp(viewport, code);
+      await setUp(viewport, code);
       showHud(crowdedHud(game), { prompt: text() });
       await settle();
     },
@@ -679,7 +679,7 @@ function notices(name: string, shown: Parameters<typeof showNotices>[0]): Screen
       shown.languageFailed === undefined ? ['BottomNotices'] : ['BottomNotices', 'LanguageNotice'],
     async show(viewport, code) {
       const game = startGame();
-      setUp(viewport, code);
+      await setUp(viewport, code);
       showHud(crowdedHud(game));
       showNotices(shown);
       await settle();

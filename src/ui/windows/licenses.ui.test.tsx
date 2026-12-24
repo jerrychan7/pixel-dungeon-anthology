@@ -2,7 +2,7 @@
 
 import { afterEach, expect, test, vi } from 'vitest';
 import { AboutScene } from '../pages/AboutScene';
-import { press, setUp, settle, show } from '../testing/env';
+import { press, setUp, settle, show, type TestedLanguage } from '../testing/env';
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -39,15 +39,20 @@ async function open(selector: string, index = 0): Promise<void> {
   await settle();
 }
 
-async function about(onBack: () => void = () => {}): Promise<void> {
-  setUp({ width: 320, height: 568, density: 2 }, 'en');
+async function about(
+  onBack: () => void = () => {},
+  code: TestedLanguage = 'en',
+): Promise<((text: string) => void)[]> {
+  await setUp({ width: 320, height: 568, density: 2 }, code);
+  // setUp 要下载真的图片，之后才能换掉 fetch。
+  const answers = holdFetch();
   show(() => <AboutScene onBack={onBack} />);
   await settle();
   await open('.pd-about-licenses');
+  return answers;
 }
 
 test('Esc 一次关一层，窗口关完以后才离开关于页', async () => {
-  holdFetch();
   const onBack = vi.fn<() => void>();
   await about(onBack);
   await open('.pd-licenses .pd-button');
@@ -63,11 +68,7 @@ test('Esc 一次关一层，窗口关完以后才离开关于页', async () => {
 });
 
 test('从右往左的界面里，许可原文从左往右排', async () => {
-  const answers = holdFetch();
-  setUp({ width: 320, height: 568, density: 2 }, 'mirror-rtl');
-  show(() => <AboutScene onBack={() => {}} />);
-  await settle();
-  await open('.pd-about-licenses');
+  const answers = await about(() => {}, 'mirror-rtl');
   await open('.pd-licenses .pd-button');
   answers[0]?.('Permission is hereby granted.');
   await vi.waitFor(() => {
@@ -76,8 +77,7 @@ test('从右往左的界面里，许可原文从左往右排', async () => {
 });
 
 test('关掉窗口以后才到的原文，不会显示在后开的窗口里', async () => {
-  const answers = holdFetch();
-  await about();
+  const answers = await about();
   await open('.pd-licenses .pd-button');
   await escape();
   await open('.pd-licenses .pd-button', 1);

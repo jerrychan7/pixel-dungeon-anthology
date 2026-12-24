@@ -13,6 +13,10 @@ export interface Problem {
   readonly by?: Element;
   /** 横向放不下时，伸出去的是什么 */
   readonly sticking?: string;
+  /** 文字伸出按钮时，从哪几边伸出去，按左、右、上、下的次序用空格分开 */
+  readonly sides?: string;
+  /** 文字伸出按钮时，伸得最远的那一边伸出多少，按原版的像素算 */
+  readonly beyond?: number;
 }
 
 const shown = (element: Element): boolean => {
@@ -33,7 +37,7 @@ const problem = (
   check: CheckName,
   target: Element,
   detail: string,
-  more: Pick<Problem, 'by' | 'sticking'> = {},
+  more: Pick<Problem, 'by' | 'sticking' | 'sides' | 'beyond'> = {},
 ): Problem => ({ check, element: describeElement(target), detail, target, ...more });
 
 function textNodes(element: Element): Text[] {
@@ -47,8 +51,11 @@ function textNodes(element: Element): Text[] {
   return found;
 }
 
+// 量字共用一个 Range。每个还没回收的 Range 在页面改动时都要跟着更新，量一次新建一个会越跑越慢。
+let shared: Range | undefined;
+
 function rectsOf(node: Text, start = 0, end = node.length): DOMRect[] {
-  const range = document.createRange();
+  const range = (shared ??= document.createRange());
   range.setStart(node, start);
   range.setEnd(node, end);
   return [...range.getClientRects()];
@@ -80,8 +87,7 @@ const plainName = (element: Element): string => describeElement(element).replace
 
 // 左右伸到区域外面的最外层的画得出东西的元素，写成 父元素>它自己（各是 标签.类名）；没有时返回空字符串。按画出来的位置算，
 // 里面另有一层裁掉或滚动的，归那一层管。
-// 不能只比 scrollWidth 和 clientWidth：这个引擎算 scrollWidth 时不计 translate，居中用
-// translate: -50% 的元素会被当成伸出去半个。
+// 只比 scrollWidth 和 clientWidth 说不出是谁伸出去的，例外名单要按伸出的元素写。
 function sticking(area: Element): string {
   // 内容区从左边框里面算起。
   const left = area.getBoundingClientRect().left + area.clientLeft;
@@ -147,8 +153,7 @@ function visiblePart(element: Element): DOMRect | null {
       bottom = Math.min(bottom, inside + at.clientHeight);
     }
   }
-  // clientHeight 是取整过的数，刚好滚出去的元素会算出不到 1 个像素的一条，实际看不见也点不到。
-  return bottom - top > 1 ? new DOMRect(left, top, right - left, bottom - top) : null;
+  return bottom - top > 0.5 ? new DOMRect(left, top, right - left, bottom - top) : null;
 }
 
 // 可点的东西：按钮、链接和整行可点的勾选框。
@@ -271,6 +276,38 @@ export function clippedText(root: Element = document.body, slack = 1): Problem[]
   });
 }
 
+// 浏览器把字体的上下高度各取整到整数个像素，量到的文字框会比画出来的字高一点，竖向多容许这么多。
+const ROUNDING = 0.5;
+
+const SIDES = ['left', 'right', 'top', 'bottom'];
+
+function sidesOut(text: DOMRect, rect: DOMRect, slack: number): string {
+  const over = {
+    left: text.left < rect.left - slack,
+    right: text.right > rect.right + slack,
+    top: text.top < rect.top - slack - ROUNDING,
+    bottom: text.bottom > rect.bottom + slack + ROUNDING,
+  };
+  return Object.entries(over)
+    .flatMap(([side, out]) => (out ? [side] : []))
+    .join(' ');
+}
+
+// 界面倍数：原版的一个像素在页面上有多宽。
+const pixel = (): number =>
+  parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--px')) || 1;
+
+/** 几段文字里伸出 rect 最远的有多远，按原版的像素算。 */
+const farthest = (texts: readonly DOMRect[], rect: DOMRect): number =>
+  Math.max(
+    ...texts.flatMap((t) => [
+      rect.left - t.left,
+      t.right - rect.right,
+      rect.top - t.top,
+      t.bottom - rect.bottom,
+    ]),
+  ) / pixel();
+
 /** 按钮里的文字不伸到按钮外面，两个按钮的文字不叠在一起。slack 是容许的像素数。 */
 export function buttonText(root: Element = document.body, slack = 1): Problem[] {
   const buttons = [...reachable(root).querySelectorAll('button, .pd-checkbox')]
@@ -282,15 +319,13 @@ export function buttonText(root: Element = document.body, slack = 1): Problem[] 
     }));
   const found: Problem[] = [];
   for (const { element, rect, text } of buttons) {
-    const out = text.find(
-      (t) =>
-        t.left < rect.left - slack ||
-        t.right > rect.right + slack ||
-        t.top < rect.top - slack ||
-        t.bottom > rect.bottom + slack,
-    );
-    if (out !== undefined) {
-      found.push(problem('text', element, `文字 ${box(out)} 超出按钮 ${box(rect)}`));
+    const out = text.filter((t) => sidesOut(t, rect, slack) !== '');
+    const [first] = out;
+    if (first !== undefined) {
+      const over = new Set(out.flatMap((t) => sidesOut(t, rect, slack).split(' ')));
+      const sides = SIDES.filter((side) => over.has(side)).join(' ');
+      const detail = `文字 ${box(first)} 超出按钮 ${box(rect)}`;
+      found.push(problem('text', element, detail, { sides, beyond: farthest(text, rect) }));
     }
   }
   // 滚出滚动区域的字看不见，不会和区域外面的按钮叠在一起：只比看得到的部分。
@@ -321,10 +356,16 @@ export function buttonText(root: Element = document.body, slack = 1): Problem[] 
 const WORD =
   /(?:(?![\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ー々])[\p{L}\p{M}\p{N}'’])+/gu;
 
+// 网址常常比一行还长，只能从中间断开，里面的词不查。
+const ADDRESS = /https?:\/\/\S+/gu;
+
 /** 词不从中间断成两行，标题和正文也一样。 */
 export function brokenWords(root: Element = document.body): Problem[] {
   return visibleText(root).flatMap((node) =>
-    [...node.data.matchAll(WORD)].flatMap((match) => {
+    // 网址换成同样长的空格，后面的词位置不变。
+    [
+      ...node.data.replaceAll(ADDRESS, (address) => ' '.repeat(address.length)).matchAll(WORD),
+    ].flatMap((match) => {
       const rects = rectsOf(node, match.index, match.index + match[0].length).filter(
         (r) => r.width > 0,
       );

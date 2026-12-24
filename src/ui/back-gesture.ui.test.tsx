@@ -1,6 +1,6 @@
 // 安卓的返回手势等同于 Esc。新写的。
 //
-// 这套环境没有 CloseWatcher，这里换成一个照 Chrome 做法写的：每个打开的对话框也占一个，浏览器认
+// 测试里发不出安卓的返回手势，触发不了浏览器自己的 CloseWatcher，这里换成一个照 Chrome 做法写的：每个打开的对话框也占一个，浏览器认
 // closedby="none" 时它什么都不做，不认时它会关掉对话框。返回只交给最后一组，组里从新到旧每个都触发。
 // 分组默认按每个另起一组，grouped 为真时全部并进一组。
 
@@ -100,7 +100,7 @@ function listen(): void {
   onCleanUp(listenToBackGesture(window));
 }
 
-beforeEach(() => {
+beforeEach(async () => {
   watchers = [];
   grouped = false;
   supportClosedBy(true);
@@ -112,7 +112,7 @@ beforeEach(() => {
     watchers.push(this);
     showModal.call(this);
   });
-  setUp({ width: 320, height: 568, density: 2 }, 'en');
+  await setUp({ width: 320, height: 568, density: 2 }, 'en');
 });
 
 afterEach(() => {
@@ -175,7 +175,7 @@ test.each([
   ['护身符页', (onStay: () => void) => <AmuletScene noText onExit={none} onStay={onStay} />],
 ])('%s：返回做的事和按 Esc 一样', async (_name, page) => {
   startGame();
-  setUp({ width: 320, height: 568, density: 2 }, 'en');
+  await setUp({ width: 320, height: 568, density: 2 }, 'en');
   listen();
   const act = vi.fn<() => void>();
   show(() => page(act));
@@ -247,7 +247,7 @@ test('地牢页接返回', async () => {
 
 async function dungeon() {
   const game = startGame();
-  setUp({ width: 320, height: 568, density: 2 }, 'en');
+  await setUp({ width: 320, height: 568, density: 2 }, 'en');
   // 和地牢页一样：画布、键盘和没有窗口时的按键。
   const canvas = document.createElement('canvas');
   canvas.className = 'game-canvas';

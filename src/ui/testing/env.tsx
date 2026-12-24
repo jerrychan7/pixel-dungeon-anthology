@@ -5,7 +5,6 @@ import { render, type JSX } from '@solidjs/web';
 import { flush } from 'solid-js';
 import { afterEach } from 'vitest';
 import { Play } from '@logic/testing/play';
-import { useTestLanguage } from '@logic/testing/use-language';
 import { GameInput } from '@logic/GameInput';
 import { GameQueries } from '@logic/GameQueries';
 import { setLanguage, setTestDirection, textDirection } from '@shared/i18n';
@@ -18,8 +17,6 @@ import { listenToLog, wipeLog } from '../hud/log-store';
 import { Hud } from '../hud/Hud';
 import { fitPageScale } from '../page-scale';
 import { keepTextSharp } from '../snap-text';
-import { provideAssets } from '../widgets/assets';
-import { Chrome, chromeCss } from '../widgets/chrome';
 import { WindowHost } from '../windows/WindowHost';
 import '../styles.css';
 import '../widgets/widgets.css';
@@ -27,7 +24,10 @@ import '../pages/pages.css';
 import '../pages/scenes.css';
 import '../windows/windows.css';
 import '../hud/hud.css';
+import { loadFonts, loadImages } from './browser';
+import { loadTestLanguage } from './messages';
 import { longMessages } from './rtl-text';
+import { setViewport } from './set-viewport';
 import type { Viewport } from './viewports';
 
 /** 语言表里标为完整的全部语言，新加的语言不用改测试。 */
@@ -52,7 +52,7 @@ export function rootLanguage(code: TestedLanguage): LanguageCode {
   return code === 'he-long' ? 'he' : code;
 }
 
-function useTested(code: TestedLanguage): void {
+async function useTested(code: TestedLanguage): Promise<void> {
   setTestDirection(code === 'mirror-rtl' ? 'rtl' : 'ltr');
   if (code === 'mirror-ltr' || code === 'mirror-rtl') {
     setLanguage('test');
@@ -60,7 +60,7 @@ function useTested(code: TestedLanguage): void {
     const real = code === 'ar-long' ? 'ar' : 'he';
     setLanguage(real, longMessages(real));
   } else {
-    useTestLanguage(code);
+    await loadTestLanguage(code);
   }
 }
 
@@ -79,57 +79,31 @@ export const onCleanUp = (dispose: () => void): void => {
   disposers.push(dispose);
 };
 
-export function resize({ width, height, density }: Viewport): void {
-  Object.defineProperty(window, 'devicePixelRatio', { value: density, configurable: true });
-  if (window.innerWidth !== width || window.innerHeight !== height) {
-    window.resizeTo(width, height);
-  }
-  // 查文字用的引擎改不了窗口大小，大小由 vite.config.ts 里的测试项目定。
-  if (window.innerWidth !== width || window.innerHeight !== height) {
-    throw new Error(
-      `窗口是 ${window.innerWidth}×${window.innerHeight}，改不成 ${width}×${height}。` +
-        '这个引擎的窗口大小写在 vite.config.ts 的测试项目里，见 docs/conventions/ui-testing.md。',
-    );
-  }
-}
-
 // 页面整个只做一次：图片网址、外框样式和文字对齐。
 let prepared = false;
-function prepare(): void {
+async function prepare(): Promise<void> {
   if (prepared) {
     return;
   }
+  await loadImages();
   prepared = true;
-  provideAssets((name) => `/original-assets/${name}`);
-  // 外框的图换成一张空图：这里不画画面，只要边框的宽度对。
-  for (const name of Object.keys(Chrome)) {
-    document.documentElement.style.setProperty(
-      `--chrome-${name}`,
-      'url("data:image/png;base64,iVBORw0KGgo=")',
-    );
-  }
-  const style = document.createElement('style');
-  style.textContent = chromeCss();
-  document.head.append(style);
-  document.documentElement.style.setProperty(
-    '--status-sheet-rtl',
-    'url("data:image/png;base64,iVBORw0KGgo=")',
-  );
   keepTextSharp();
   // 转动和淡入淡出停在起点：查的时候转到哪个角度不固定，结果会时好时坏。
   const still = document.createElement('style');
-  still.textContent = '*, *::before, *::after { animation: none !important; }';
+  still.textContent =
+    '*, *::before, *::after { animation: none !important; transition: none !important; }';
   document.head.append(still);
 }
 
 /**
  * 换语言和界面倍数。倍数用游戏自己的默认倍数。开局会把语言改回英文，所以要在 startGame 之后调用。
  */
-export function setUp(viewport: Viewport, code: TestedLanguage): void {
-  resize(viewport);
-  prepare();
-  useTested(code);
+export async function setUp(viewport: Viewport, code: TestedLanguage): Promise<void> {
   const shown = rootLanguage(code);
+  await setViewport(viewport);
+  await loadFonts(shown);
+  await prepare();
+  await useTested(code);
   setFontLanguage(shown);
   document.documentElement.lang = shown;
   document.documentElement.dir = textDirection();
