@@ -1,4 +1,4 @@
-// index.html 里入口脚本取不到时显示的话：真的执行那一段脚本，页面上的东西用记录改动的假对象。
+// 游戏页里入口脚本取不到时显示的话：真的执行那一段脚本，页面上的东西用记录改动的假对象。
 
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -9,7 +9,7 @@ import { type EntryFailureTexts, entryFailureTexts, insertTexts } from './entry-
 import { english } from './lib/i18n/bundle.ts';
 
 const root = resolve(import.meta.dirname, '..');
-const template = readFileSync(resolve(root, 'index.html'), 'utf8');
+const template = readFileSync(resolve(root, 'original/index.html'), 'utf8');
 
 let texts: EntryFailureTexts;
 let script: string;
@@ -53,6 +53,7 @@ function fail(languages: string[]): FakeElement {
     Intl,
     HTMLScriptElement,
     navigator: { languages },
+    location: { pathname: '/original/' },
     sessionStorage: { getItem: () => '2', setItem() {}, removeItem() {} },
     document: {
       readyState: 'complete',

@@ -64,7 +64,7 @@ test('可裁成圆形的那份，宝箱整个在直径为边长 80% 的圆里', 
   expect(farthest).toBeLessThanOrEqual(512 * 0.4);
 });
 
-test('manifest 和 index.html 引用的图标都能生成，颜色和不透明图标的底色一致', () => {
+test('manifest 和各页面引用的图标都能生成，颜色和不透明图标的底色一致', () => {
   const manifest: unknown = JSON.parse(read('public/manifest.webmanifest'));
   expect(manifest).toMatchObject({
     theme_color: ICON_BACKGROUND,
@@ -74,8 +74,13 @@ test('manifest 和 index.html 引用的图标都能生成，颜色和不透明�
       sizes: `${size}x${size}`,
     })),
   });
-  const html = read('index.html');
-  const linked = [...html.matchAll(/href="(icons\/[^"]+)"/g)].map(([, path]) => path);
-  expect(linked).toEqual(['icons/favicon-32.png', 'icons/apple-touch-180.png']);
-  expect(html).toContain(`<meta name="theme-color" content="${ICON_BACKGROUND}" />`);
+  for (const [file, up] of [
+    ['index.html', ''],
+    ['original/index.html', '../'],
+  ] as const) {
+    const html = read(file);
+    const linked = [...html.matchAll(/href="((?:\.\.\/)*icons\/[^"]+)"/g)].map(([, path]) => path);
+    expect(linked).toEqual([`${up}icons/favicon-32.png`, `${up}icons/apple-touch-180.png`]);
+    expect(html).toContain(`<meta name="theme-color" content="${ICON_BACKGROUND}" />`);
+  }
 });

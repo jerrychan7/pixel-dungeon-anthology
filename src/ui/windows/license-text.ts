@@ -1,8 +1,10 @@
 // 取产物里的一份许可原文。新写的。单独一个文件，界面测试里换掉它。
 
+import { SITE_ROOT } from '../site-root';
+
 /** file 是相对部署根路径的文件名。 */
 export function licenseUrl(file: string): string {
-  return `${import.meta.env.BASE_URL}${file}`;
+  return `${SITE_ROOT}${file}`;
 }
 
 export async function loadLicenseText(file: string): Promise<string> {

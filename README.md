@@ -10,6 +10,8 @@
 - 游戏规则用 TypeScript 从零重写，不依赖原来的 Java 代码。
 - 希望支持插件和内置 wiki。
 
+网页的根网址是合集首页，原版游戏在它下面的 `original/`。
+
 第一款移植的是原版 Pixel Dungeon 1.9.2a。官方没有公开 1.9.2a 的源码：1.9.2a 相对 1.9.1 的改动取自版本库 `upstream/` 里官方安装包的字节码，第三方的 pixel-dungeon-gdx 只作参考。
 
 ## 状态
@@ -26,7 +28,7 @@
 
 ```sh
 pnpm install      # 安装依赖
-pnpm dev          # 启动开发服务器，地址是 http://127.0.0.1:5173（局域网里另有 https 地址，见下）
+pnpm dev          # 启动开发服务器：http://127.0.0.1:5173 是首页，/original/ 是游戏（局域网里另有 https 地址，见下）
 pnpm test         # 跑全部测试；界面测试要用本机装好的 Chrome，没装时跳过它们并说明原因
 pnpm run test:src # 只跑 src/ 的测试；test:scripts 只跑 scripts/ 的
 pnpm run test:quick # 只跑 src/ 下在 Node 里跑的测试，不含界面测试

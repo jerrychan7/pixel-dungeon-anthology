@@ -60,4 +60,4 @@
 - Safari、Firefox 和手机浏览器自己的差别。
 - `:hover`、`:active` 时的样子。
 - 动画：检查时所有 CSS 动画都停掉了，转到某个角度才伸出屏幕之类的问题查不到。
-- `index.html` 里入口脚本取不到时的页面不在扫描清单里，由 `scripts/entry-failure.plugin.test.ts` 用假的页面对象查文字和内联样式，样子要用眼睛看。
+- 游戏页里入口脚本取不到时的页面不在扫描清单里，由 `scripts/entry-failure.plugin.test.ts` 用假的页面对象查文字和内联样式，样子要用眼睛看。

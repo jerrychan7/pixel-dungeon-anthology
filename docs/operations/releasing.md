@@ -77,7 +77,7 @@
 
 装了 service worker 的玩家有旧文件的缓存，怎样换到新版见[断网也能玩](../architecture/tech-stack.md#断网也能玩)。下面说的是没有缓存的情况。
 
-重新部署以后，带哈希的旧文件不在了，浏览器缓存里的旧 `index.html` 还指着它们。入口脚本取不到时页面自动重新载入一次；还是取不到、又没有缓存可用时显示提示和重试按钮（点了重试，上面几步从头走一遍），网址上的参数不变。做法在 [index.html](../../index.html) 里。
+重新部署以后，带哈希的旧文件不在了，浏览器缓存里的旧游戏页还指着它们。入口脚本取不到时页面自动重新载入一次；还是取不到、又没有缓存可用时显示提示和重试按钮（点了重试，上面几步从头走一遍），网址上的参数不变。做法在 [original/index.html](../../original/index.html) 里。
 
 ## 撤掉 service worker
 
@@ -100,7 +100,7 @@
 
 ## 子目录
 
-打包产物里的路径都是相对的，放在任何目录下都能用。`pnpm run build` 以后运行 `pnpm run check:subpath`，它把 `dist/` 放在 `/pixel-dungeon-anthology/` 下用无头 Chrome 打开，查标题页、图标和 manifest、许可文件、各语言文件、换语言、进地牢和声音请求，以及拿到旧 `index.html` 时的处理，见 [check-subpath.ts](../../scripts/check-subpath.ts)。同一条命令接着查 service worker：打开过一次后断网能不能玩、发布新版本以后开着的页面和下次打开各是哪一版、撤掉以后是不是清理干净，见 [check-offline.ts](../../scripts/check-offline.ts)。部署上去的就是通过了这项检查的那一份产物。
+打包产物里的路径都是相对的，放在任何目录下都能用。网站根是合集首页，原版游戏在它下面的 `original/`，见[页面和部署根](../architecture/tech-stack.md#页面和部署根)。`pnpm run build` 以后运行 `pnpm run check:subpath`，它把 `dist/` 放在 `/pixel-dungeon-anthology/` 下用无头 Chrome 打开，查首页不下载游戏、不带斜杠的地址、游戏的标题页、图标和 manifest、许可文件、各语言文件、换语言、进地牢和声音请求，以及拿到旧游戏页时的处理，见 [check-subpath.ts](../../scripts/check-subpath.ts)。同一条命令接着查 service worker：打开过一次游戏后断网首页和游戏能不能开、发布新版本以后开着的页面和下次打开各是哪一版、撤掉以后是不是清理干净，见 [check-offline.ts](../../scripts/check-offline.ts)。部署上去的就是通过了这项检查的那一份产物。
 
 GitHub Pages 不能自定义响应头，页面不能依赖自定义的响应头。
 

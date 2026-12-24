@@ -40,6 +40,7 @@ function setup(known: string, served: string, disabled = false) {
       deleted.push(name);
     },
   });
+  const fetched: string[] = [];
   const onUpdate = vi.fn<() => void>();
   const shown: (() => void)[] = [];
   const options: OfflineOptions = {
@@ -48,6 +49,7 @@ function setup(known: string, served: string, disabled = false) {
     container: container as unknown as ServiceWorkerContainer,
     disabled,
     root: ROOT,
+    page: `${ROOT}original/index.html`,
     entry: 'assets/index-old.js',
     watchRequests: (listener) => {
       listener([`${ROOT}a`]);
@@ -61,7 +63,10 @@ function setup(known: string, served: string, disabled = false) {
         shown.push(listener);
       },
     },
-    fetch: async () => new Response(served),
+    fetch: async (url) => {
+      fetched.push(url);
+      return new Response(served);
+    },
     onUpdate,
   };
   const show = () => {
@@ -69,7 +74,7 @@ function setup(known: string, served: string, disabled = false) {
       listener();
     }
   };
-  return { options, container, posted, unregistered, deleted, onUpdate, show };
+  return { options, container, fetched, posted, unregistered, deleted, onUpdate, show };
 }
 
 test('注册、报上用过的文件和语言', async () => {
@@ -86,6 +91,7 @@ test('启用着的版本和服务器都不用这个页面的脚本时说有新�
   await startOffline(s.options);
   await vi.waitFor(() => {
     expect(s.onUpdate).toHaveBeenCalledOnce();
+    expect(s.fetched).toContain(`${ROOT}original/index.html`);
   });
 });
 

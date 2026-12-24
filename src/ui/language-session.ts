@@ -8,6 +8,7 @@ import type { LanguageCode } from '@shared/languages';
 import { appSettings } from './app-settings';
 import { chooseLanguage, useLanguage } from './apply-language';
 import { deployUrl } from './deploy-url';
+import { SITE_ROOT } from './site-root';
 import { setFontLanguage } from './font-language';
 import { preparePixelFonts } from './load-fonts';
 import {
@@ -69,7 +70,7 @@ export function onLanguageSwitched(listener: () => void): () => void {
 
 function urlOf(language: Language): string | null {
   const found = list.find(({ code }) => code === language);
-  return found === undefined ? null : `${import.meta.env.BASE_URL}${found.file}`;
+  return found === undefined ? null : `${SITE_ROOT}${found.file}`;
 }
 
 /** 载入选定的语言，只做一次。返回 false 表示没载到，现在显示英文。 */
@@ -253,7 +254,7 @@ export async function retryLanguage(): Promise<Retried> {
   const code = wanted;
   // 先重新取清单：部署了新版本时文件名会变，这时只能刷新页面。
   const built = list.find((one) => one.code === code)?.file;
-  const messages = await probeLanguage(code, import.meta.env.BASE_URL, manifest, built, request);
+  const messages = await probeLanguage(code, SITE_ROOT, manifest, built, request);
   if (messages === 'stale' || messages === 'failed') {
     return messages;
   }

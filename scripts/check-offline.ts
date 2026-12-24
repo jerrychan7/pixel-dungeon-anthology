@@ -21,12 +21,12 @@ import { OFFLINE_ENABLED } from '../src/shared/offline.ts';
 import { check, type Deployment, TIMEOUT } from './lib/subpath-server.ts';
 import { writeWorker } from './offline.plugin.ts';
 
-/** 打包产物里唯一的入口脚本。 */
+/** 打包产物里游戏页的入口脚本。 */
 function entryOf(directory: string): string {
-  const found = /assets\/index-[\w-]+\.js/.exec(
-    readFileSync(join(directory, 'index.html'), 'utf8'),
+  const found = /assets\/original-[\w-]+\.js/.exec(
+    readFileSync(join(directory, 'original/index.html'), 'utf8'),
   );
-  check(found !== null, 'index.html 里找不到入口脚本。');
+  check(found !== null, 'original/index.html 里找不到入口脚本。');
   return found[0];
 }
 
@@ -44,15 +44,18 @@ async function nextVersion(from: string, to: string): Promise<void> {
 
   const entry = entryOf(to);
   const code = `${readFileSync(join(to, entry), 'utf8').replaceAll(chinese, renamed)}\n`;
-  const next = `assets/index-${createHash('sha256').update(code).digest('hex').slice(0, 8)}.js`;
+  const next = `assets/original-${createHash('sha256').update(code).digest('hex').slice(0, 8)}.js`;
   writeFileSync(join(to, entry), code);
   renameSync(join(to, entry), join(to, next));
-  for (const file of ['index.html', 'languages.json']) {
+  for (const file of ['original/index.html', 'languages.json']) {
     const text = readFileSync(join(to, file), 'utf8');
     writeFileSync(join(to, file), text.replaceAll(entry, next).replaceAll(chinese, renamed));
   }
   await writeWorker(to);
 }
+
+/** 游戏页的网址。 */
+const gameOf = (base: string): string => `${base}original/`;
 
 async function open(context: BrowserContext, url: string): Promise<Page> {
   const page = await context.newPage();
@@ -95,8 +98,9 @@ async function waitCached(page: Page, parts: readonly string[]): Promise<void> {
 }
 
 const FIRST_VISIT = [
-  'index.html',
-  'assets/index-',
+  '/index.html',
+  'original/index.html',
+  'assets/original-',
   'assets/lang-zh-Hans-',
   'fonts/zh-Hans-10.',
   'original-assets/sounds.',
@@ -113,21 +117,31 @@ async function startGame(page: Page): Promise<void> {
   await page.locator('.pd-interlevel').waitFor({ state: 'detached' });
 }
 
-/** 打开过一次以后断网：标题页、新游戏、读档、当前语言、没取过的语言。 */
+/** 打开过一次游戏以后断网：首页、标题页、新游戏、读档、当前语言、没取过的语言。 */
 async function offlinePlay(browser: Browser, base: string, deployment: Deployment): Promise<void> {
   const context = await browser.newContext({ locale: 'zh-CN' });
-  const first = await open(context, base);
+  const first = await open(context, gameOf(base));
   await waitCached(first, FIRST_VISIT);
   await first.close();
   deployment.down = true;
 
+  // 只打开过游戏页，断网时首页也打得开，从首页点得进游戏。
+  const hub = await context.newPage();
+  hub.setDefaultTimeout(TIMEOUT);
+  await hub.goto(base);
+  await hub.locator('a[href="original/"]').click();
+  await hub.locator('.pd-title-page').waitFor();
+  await hub.close();
+
   const errors: string[] = [];
-  const page = await open(context, base);
+  const page = await open(context, gameOf(base));
   page.on('pageerror', (error) => errors.push(error.message));
   // 装成应用要用的 manifest 和图标也存下了。
   const kept = await page.evaluate(async () =>
     Promise.all(
-      ['manifest.webmanifest', 'icons/favicon-32.png'].map(async (file) => (await fetch(file)).ok),
+      ['../manifest.webmanifest', '../icons/favicon-32.png'].map(
+        async (file) => (await fetch(file)).ok,
+      ),
     ),
   );
   check(kept.every(Boolean), '断网时取不到 manifest 或图标。');
@@ -187,7 +201,7 @@ async function twoTabs(
 ): Promise<void> {
   deployment.directory = first;
   const context = await browser.newContext({ locale: 'zh-CN' });
-  const playing = await open(context, base);
+  const playing = await open(context, gameOf(base));
   await waitCached(playing, FIRST_VISIT);
   await startGame(playing);
   await mark(playing);
@@ -195,7 +209,7 @@ async function twoTabs(
   deployment.directory = second;
   const other = await context.newPage();
   other.setDefaultTimeout(TIMEOUT);
-  await other.goto(base);
+  await other.goto(gameOf(base));
   await other.getByRole('button', { name: '重试' }).waitFor();
   check((await running(other)) === entryOf(second), '新开的标签页不是新版。');
   await waitCacheCount(other, 2);
@@ -205,7 +219,10 @@ async function twoTabs(
   check((await running(playing)) === entryOf(first), '玩着的标签页应当还是旧版。');
   check((await playing.locator(NOTICE).count()) === 0, '地牢里出现了新版本提示。');
   // 服务器上已经没有旧的入口脚本，缓存里还有。
-  const old = await playing.evaluate(async (path) => (await fetch(path)).status, entryOf(first));
+  const old = await playing.evaluate(
+    async (path) => (await fetch(`../${path}`)).status,
+    entryOf(first),
+  );
   check(old === 200, `旧页面取旧文件得到 ${old}。`);
   await context.close();
 }
@@ -219,7 +236,7 @@ async function clickUpdate(
 ): Promise<void> {
   deployment.directory = first;
   const context = await browser.newContext({ locale: 'zh-CN' });
-  const page = await open(context, base);
+  const page = await open(context, gameOf(base));
   await waitCached(page, FIRST_VISIT);
   await mark(page);
 
@@ -248,7 +265,7 @@ async function clickUpdate(
   await context.close();
 }
 
-/** 不点提示，下次打开是新版；控制着页面时拿到旧的 index.html 不会一直重载；撤掉以后清理干净。 */
+/** 不点提示，下次打开是新版；控制着页面时拿到旧的游戏页不会一直重载；撤掉以后清理干净。 */
 async function laterAndRemoval(
   browser: Browser,
   base: string,
@@ -258,13 +275,13 @@ async function laterAndRemoval(
 ): Promise<void> {
   deployment.directory = first;
   const context = await browser.newContext({ locale: 'zh-CN' });
-  const before = await open(context, base);
+  const before = await open(context, gameOf(base));
   await waitCached(before, FIRST_VISIT);
   deployment.directory = second;
   await update(before);
   await before.locator(NOTICE).waitFor();
   await before.close();
-  const after = await open(context, base);
+  const after = await open(context, gameOf(base));
   check((await running(after)) === entryOf(second), '下次打开时不是新版。');
 
   let loads = 0;
@@ -274,9 +291,9 @@ async function laterAndRemoval(
   deployment.stale = 1;
   await after.reload({ waitUntil: 'commit' });
   await after.locator('.pd-title-page').waitFor();
-  check(loads === 2, `拿到一次旧 index.html 时页面载入了 ${loads} 次，应当是 2 次`);
+  check(loads === 2, `拿到一次旧游戏页时页面载入了 ${loads} 次，应当是 2 次`);
 
-  // 服务器上的 index.html 一直指着取不到的脚本：第三次用缓存里完整的那一版进去。
+  // 服务器上的游戏页一直指着取不到的脚本：第三次用缓存里完整的那一版进去。
   loads = 0;
   deployment.stale = Number.POSITIVE_INFINITY;
   await after.reload({ waitUntil: 'commit' });
@@ -312,7 +329,7 @@ async function checkRemoved(
   await writeWorker(before, true);
 
   const context = await browser.newContext({ locale: 'en-US' });
-  const page = await open(context, base);
+  const page = await open(context, gameOf(base));
   // 页面过一小会儿才处理 service worker。
   await page.waitForTimeout(2000);
   check(

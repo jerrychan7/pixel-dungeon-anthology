@@ -8,8 +8,10 @@ export interface OfflineOptions {
   readonly container: ServiceWorkerContainer | undefined;
   /** 开发服务器，或者 service worker 已经撤掉：不注册，并注销以前注册的。 */
   readonly disabled: boolean;
-  /** 页面所在目录的网址，以 / 结尾。 */
+  /** 部署根的网址，以 / 结尾。 */
   readonly root: string;
+  /** 这个页面自己的 HTML 文件的网址，查新版本时取它。 */
+  readonly page: string;
   /** 这个页面的入口脚本相对 root 的路径。 */
   readonly entry: string;
   /** 页面取过和以后取的每个网址都报给 listener。 */
@@ -81,14 +83,14 @@ export async function startOffline(options: OfflineOptions): Promise<void> {
         onUpdate();
       }
     };
-    // 启用着的版本里没有这个页面的入口脚本，服务器上的 index.html 也不再用它：页面是旧的。
+    // 启用着的版本里没有这个页面的入口脚本，服务器上这个页面的 HTML 也不再用它：页面是旧的。
     // 只看前一条不够：刚部署时页面已经是新的，启用着的还是旧的。
     const check = async (): Promise<void> => {
       const worker = registration.active;
       if (told || worker === null || (await contains(worker, entry))) {
         return;
       }
-      const page = await options.fetch(`${root}index.html`, { cache: 'no-cache' });
+      const page = await options.fetch(options.page, { cache: 'no-cache' });
       if (page.ok && !(await page.text()).includes(entry)) {
         tell();
       }
@@ -107,7 +109,7 @@ export async function startOffline(options: OfflineOptions): Promise<void> {
       if (document.visibilityState !== 'visible') {
         return;
       }
-      // 别的标签页可能已经关了，旧缓存这时能删。上一次查新版本时没取到 index.html 的话这时补查。
+      // 别的标签页可能已经关了，旧缓存这时能删。上一次查新版本时没取到页面的 HTML 的话这时补查。
       clean();
       checkQuietly();
       if (Date.now() - checked >= CHECK_INTERVAL_MS) {

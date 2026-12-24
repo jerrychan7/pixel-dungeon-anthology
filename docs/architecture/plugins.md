@@ -70,7 +70,7 @@
 
 ### 页面没有内容安全策略
 
-[index.html](../../index.html) 没有声明 Content Security Policy。直接在页面里运行别人的 JavaScript，它能读写这个网站的全部数据，包括存档。
+游戏页 [original/index.html](../../original/index.html) 没有声明 Content Security Policy。直接在页面里运行别人的 JavaScript，它能读写这个网站的全部数据，包括存档。
 
 ## 建议的结构
 
