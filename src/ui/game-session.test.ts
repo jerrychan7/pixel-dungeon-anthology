@@ -28,7 +28,11 @@ const exit = vi.fn();
 let ready = true;
 let game = { heroClass: 'MAGE' as const, challenges: 0, alive: true };
 
-function make(kinds: readonly BagKind[] = ['backpack'], defaultAction: string | null = 'EAT') {
+function make(
+  kinds: readonly BagKind[] = ['backpack'],
+  defaultAction: string | null = 'EAT',
+  isSelectable: () => boolean = () => true,
+) {
   const input = {
     answer: vi.fn(),
     cancel: vi.fn(() => false),
@@ -43,7 +47,7 @@ function make(kinds: readonly BagKind[] = ['backpack'], defaultAction: string | 
         ({ title: 'Ration', defaultAction }) as ReturnType<
           Parameters<typeof createSession>[0]['queries']['itemDetails']
         >,
-      isSelectable: () => true,
+      isSelectable,
       verifyReforge: () => 'no',
       hud: () => ({ ready }) as never,
       currentGame: () => ({ ...game, nightMode: false }),
@@ -156,6 +160,25 @@ test('用真的游戏：长按药水，药水不减少，快捷栏变成它，�
   expect(Dungeon.hero.belongings.backpack.contains(potion)).toBe(true);
   expect(QuickSlot.primaryValue).toBe(PotionOfHealing);
   expect(real.stack.entries).toHaveLength(0);
+});
+
+test('选法杖时先看法杖套，不接着看上次的包；没有法杖套时看背包', () => {
+  const isSelectable = vi.fn(() => true);
+  const open = (kinds: readonly BagKind[]) => {
+    make(kinds, 'ZAP', isSelectable);
+    session.ask({ kind: 'item', id: 1, mode: 'wand', wandClass: 'wand-id', title: 't' });
+    return top('bag');
+  };
+  const first = open(['backpack', 'wandHolster']);
+  expect(first.initialBag).toBe('wandHolster');
+  first.isSelectable(3);
+  expect(isSelectable).toHaveBeenLastCalledWith(3, 'wand', 'wand-id');
+  first.onBagChange('backpack');
+  session.stack.clear();
+  session.ask({ kind: 'item', id: 2, mode: 'wand', title: 't' });
+  expect(top('bag').initialBag).toBe('wandHolster');
+  session.stack.clear();
+  expect(open(['backpack']).initialBag).toBe('backpack');
 });
 
 test('背包按钮固定打开主背包，菜单键打开上次看的包', () => {

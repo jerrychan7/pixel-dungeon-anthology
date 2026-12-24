@@ -6,6 +6,7 @@
 // 对应 [WndGame.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndGame.java#WndGame)。
 // 点格子算什么在 cell-selection.ts，英雄、图鉴、日志簿、查看的窗口在 info-windows.ts。
 // 对应 [QuickSlot.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/QuickSlot.java#TXT_SELECT_ITEM)、[WndBag.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBag.java#onMenuPressed,onBackPressed)、[WndBlacksmith.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBlacksmith.java#TXT_SELECT)。
+// 1.9.2a 的改动见 [GameScene.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/scenes/GameScene.java#selectItem)、[WndBag.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/windows/WndBag.java#wandHolster)：选法杖时先看法杖套。
 
 import { chapterText } from '@content/story-texts';
 import type { HeroClass } from '@logic/actors/hero/HeroClass';
@@ -127,6 +128,7 @@ export interface SessionDeps<C> {
 
 interface BagOptions {
   readonly mode: BagMode;
+  readonly wandClass?: string | undefined;
   readonly title?: string;
   readonly bag?: BagKind;
   readonly onItem: (item: ItemView) => void;
@@ -139,11 +141,14 @@ function createBagSpec<C>(deps: SessionDeps<C>): (options: BagOptions) => Window
   const { queries } = deps;
   let lastBag: { readonly kind: BagKind; readonly mode: BagMode } | null = null;
 
-  // 选种子时先看种子袋；别的时候，范围和上次一样就接着看上次的包。
+  // 选种子时先看种子袋，选法杖时先看法杖套；别的时候，范围和上次一样就接着看上次的包。
   const chooseBag = (view: BagsView, mode: BagMode): BagKind => {
     const has = (kind: BagKind) => view.bags.some((bag) => bag.kind === kind);
     if (mode === 'seed') {
       return has('seedPouch') ? 'seedPouch' : 'backpack';
+    }
+    if (mode === 'wand') {
+      return has('wandHolster') ? 'wandHolster' : 'backpack';
     }
     return lastBag !== null && lastBag.mode === mode && has(lastBag.kind)
       ? lastBag.kind
@@ -169,7 +174,7 @@ function createBagSpec<C>(deps: SessionDeps<C>): (options: BagOptions) => Window
         title: options.title ?? '',
         initialBag,
         wide,
-        isSelectable: (ref) => queries.isSelectable(ref, mode),
+        isSelectable: (ref) => queries.isSelectable(ref, mode, options.wandClass),
         goldSelectable: mode === 'all' && options.onGold !== undefined,
         onItem: options.onItem,
         onGold: options.onGold ?? (() => {}),
@@ -383,6 +388,7 @@ export function createSession<C>(deps: SessionDeps<C>) {
       stack.ask(question, (resolve) =>
         bagSpec({
           mode: question.mode,
+          wandClass: question.wandClass,
           title: question.title,
           onItem: (item) => {
             resolve({ item: item.ref });

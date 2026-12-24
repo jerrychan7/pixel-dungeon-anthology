@@ -1,12 +1,15 @@
 // 覆盖：[WndBag.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBag.java#ALL,UNIDENTIFED,UPGRADEABLE,QUICKSLOT,FOR_SALE,WEAPON,ARMOR,ENCHANTABLE,WAND,SEED,item)。
 
 import type { BagMode } from '@logic/questions';
+import { fillClassIds, idOfClass } from '@logic/class-ids';
 import { ClothArmor } from '@logic/items/armor/ClothArmor';
 import { isSelectable } from '@logic/items/bag-mode';
 import { Item } from '@logic/items/Item';
 import { Dagger } from '@logic/items/weapon/melee/Dagger';
 import { Boomerang } from '@logic/items/weapon/missiles/Boomerang';
 import { Dart } from '@logic/items/weapon/missiles/Dart';
+import { WandOfFirebolt } from '@logic/items/wands/WandOfFirebolt';
+import { WandOfMagicMissile } from '@logic/items/wands/WandOfMagicMissile';
 import { newItemWorld } from '@logic/testing/item-world';
 import { beforeEach, expect, test, vi } from 'vitest';
 
@@ -58,4 +61,24 @@ test('能卖：要有价格；穿着的并且被诅咒的不行', () => {
       stuck: make(1, true, true),
     }),
   ).toEqual(['plain', 'cursed', 'worn']);
+});
+
+test('选法杖时可以只许选一种', () => {
+  const items = {
+    missile: new WandOfMagicMissile(),
+    another: new WandOfMagicMissile(),
+    firebolt: new WandOfFirebolt(),
+    item: new Item(),
+  };
+  fillClassIds([
+    { id: 'items.wands.WandOfMagicMissile', restorable: true, cl: WandOfMagicMissile },
+  ]);
+  expect(accepted('wand', items)).toEqual(['missile', 'another', 'firebolt']);
+  const only = idOfClass(WandOfMagicMissile);
+  expect(Object.values(items).map((one) => isSelectable(one, 'wand', only))).toEqual([
+    true,
+    true,
+    false,
+    false,
+  ]);
 });

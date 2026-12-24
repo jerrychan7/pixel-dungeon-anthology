@@ -1,6 +1,7 @@
 // 向玩家提的问题，规则见 [向玩家提问](/docs/architecture/logic-core.md#向玩家提问) 和
 // [请玩家选的问题和回答](/docs/research/logic-to-view-calls.md#请玩家选的问题和回答)。
 // 对应 [WndBag.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBag.java#Mode)。
+// 1.9.2a 的改动见 [WndBag.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/windows/WndBag.java#wandClass)：选法杖时可以只许选一种。
 
 import type { CharLook, ItemLook, ItemRef, QuestionId } from '@logic/GameEvent';
 import { cellQuestionReplaced } from '@logic/cell-question-replaced';
@@ -28,6 +29,8 @@ export type Question =
       readonly id: QuestionId;
       readonly mode: BagMode;
       readonly title: string;
+      /** 只在 mode 是 'wand' 时用：只许选这一种法杖和它的子类，值是类的编号（idOfClass）；不写时什么法杖都能选 */
+      readonly wandClass?: string;
     }
   | {
       readonly kind: 'dialog';

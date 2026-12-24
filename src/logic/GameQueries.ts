@@ -79,9 +79,9 @@ export const GameQueries = {
   },
 
   // 这件物品在选物品的窗口里能不能选；编号已经失效时返回 false。
-  isSelectable(ref: ItemRef, mode: BagMode): boolean {
+  isSelectable(ref: ItemRef, mode: BagMode, wandClass?: string): boolean {
     const item = itemOf(ref);
-    return item !== null && isSelectable(item, mode);
+    return item !== null && isSelectable(item, mode, wandClass);
   },
 
   // 两件物品能不能重铸：不能时返回原因，能时返回 null。
