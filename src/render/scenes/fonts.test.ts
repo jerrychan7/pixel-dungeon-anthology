@@ -112,22 +112,33 @@ test('最小一档至少放大一倍', () => {
 
 const blank: RasterizerOf = () => () => ({ width: 1, data: new Uint8ClampedArray(100) });
 
-test('希伯来语整段画像素字体，描边在字体里；阿拉伯语整段画系统字体，自己描边', () => {
-  const asked: [number, boolean][] = [];
-  const record: RasterizerOf = (size, outline) => {
-    asked.push([size, outline]);
-    return blank(size, outline);
+test('希伯来语、阿拉伯语整段画像素字体，阿拉伯语上下左右多留几行几列', () => {
+  const asked: [number, number][] = [];
+  const cells: [number, number][] = [];
+  const record: RasterizerOf = (size, side) => {
+    asked.push([size, side]);
+    return (text, height, baseLine) => {
+      cells.push([height, baseLine]);
+      return blank(size, side)(text, height, baseLine);
+    };
   };
   useCanvasFonts('he', record);
   // 一行 22 像素：9 像素字放两倍。
   const hebrew = chooseFont(9, 3);
   expect(hebrew.scale).toBe(2 / 3);
   expect(hebrew.font.pieces('שלום 5')).toEqual(['שלום 5']);
+  hebrew.font.get('שלום');
   useCanvasFonts('ar', record);
-  chooseFont(9, 3);
+  const arabic = chooseFont(9, 3);
+  expect(arabic.font.pieces('علاج 5')).toEqual(['علاج 5']);
+  arabic.font.get('علاج');
   expect(asked).toEqual([
-    [9, false],
-    [10, true],
+    [9, 0],
+    [10, 3],
+  ]);
+  expect(cells).toEqual([
+    [16, 12],
+    [31, 19],
   ]);
   useCanvasFonts('en', blank);
 });

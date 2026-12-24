@@ -427,6 +427,11 @@
   .pd-dashboard {
     grid-template-columns: repeat(4, calc(var(--px) * 48));
   }
+
+  /* 阿拉伯语相邻两个入口的名字比入口宽，按原版的间隔会叠在一起。 */
+  :root:lang(ar) .pd-dashboard {
+    column-gap: calc(var(--px) * 2);
+  }
 }
 
 /* 旋转的光芒。--rays 是一半的角度。 */
@@ -676,11 +681,4 @@
 /* 门和向右的箭头，从右往左时翻过来。 */
 [dir='rtl'] .pd-exit > .pd-sprite {
   transform: scaleX(-1);
-}
-
-/* 阿拉伯语的行高大一些，最小的手机竖屏上选职业页会多出一两像素的滚动条，间距收小一点。 */
-@media (orientation: portrait) {
-  :root:lang(ar) .pd-start {
-    gap: calc(var(--px) * 5);
-  }
 }

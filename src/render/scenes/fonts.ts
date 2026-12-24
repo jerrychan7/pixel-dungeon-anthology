@@ -6,7 +6,13 @@
 
 import { Assets } from '@content/Assets';
 import { chooseFontSheet, FONT_SHEETS, type FontSheet } from '@shared/bitmap-font';
-import { choosePixelFont, drawsWholeLine, pixelLanguage, type PixelSize } from '@shared/pixel-font';
+import {
+  ARABIC_ROWS,
+  choosePixelFont,
+  drawsWholeLine,
+  pixelLanguage,
+  type PixelSize,
+} from '@shared/pixel-font';
 import { Font } from '../noosa/Font';
 import { GlyphFont, type Rasterize } from '../noosa/GlyphFont';
 import type { Bitmap } from '../textures/Bitmap';
@@ -47,14 +53,14 @@ export function createFonts(bitmapOf: (name: string) => Bitmap): void {
   };
 }
 
-/** 按像素字号画字的办法。outline 是真时自己描黑边：像素字体的描边在字体里，系统字体没有。 */
-export type RasterizerOf = (size: PixelSize, outline: boolean) => Rasterize;
+/** 按像素字号画字的办法。side 是左右两边多留几列。 */
+export type RasterizerOf = (size: PixelSize, side: number) => Rasterize;
 
 interface GlyphFonts {
   readonly sizes: readonly PixelSize[];
   readonly wholeLine: boolean;
-  /** 画字时要不要自己描黑边。 */
-  readonly outline: boolean;
+  /** 阿拉伯语的字伸出步进和文字框多，一段文字上下左右多留一些。别的语言按字号留。 */
+  readonly room: typeof ARABIC_ROWS | undefined;
   readonly rasterizerOf: RasterizerOf;
   readonly made: Map<PixelSize, GlyphFont>;
 }
@@ -63,17 +69,17 @@ let glyphs: GlyphFonts | null = null;
 
 /**
  * 按界面语言定画布上用哪种字体，一种语言的全部文字用同一种。英文和查漏用的 test 用原版位图字体；
- * 有像素字体的语言用像素字体，其中希伯来语整段画；别的语言（阿拉伯语）整段用系统字体画，不清晰。
+ * 别的语言用像素字体，其中希伯来语、阿拉伯语整段画。
  */
 export function useCanvasFonts(code: string, rasterizerOf: RasterizerOf): void {
   const pixel = pixelLanguage(code);
   glyphs =
-    code === 'en' || code === 'test'
+    pixel === null
       ? null
       : {
-          sizes: pixel?.sizes ?? [10, 12],
-          wholeLine: pixel === null || drawsWholeLine(pixel),
-          outline: pixel === null,
+          sizes: pixel.sizes,
+          wholeLine: drawsWholeLine(pixel),
+          room: pixel.variant === 'arabic' ? ARABIC_ROWS : undefined,
           rasterizerOf,
           made: new Map(),
         };
@@ -102,8 +108,9 @@ export function chooseFont(size: number, zoom: number): ChosenFont {
   const chosen = choosePixelFont(choice, glyphs.sizes);
   let font = glyphs.made.get(chosen.size);
   if (font === undefined || font.nearlyFull) {
-    const { rasterizerOf, wholeLine, outline } = glyphs;
-    font = new GlyphFont(chosen.size, rasterizerOf(chosen.size, outline), wholeLine);
+    const { rasterizerOf, wholeLine, room } = glyphs;
+    const rasterize = rasterizerOf(chosen.size, room?.side ?? 0);
+    font = new GlyphFont(chosen.size, rasterize, wholeLine, room);
     glyphs.made.set(chosen.size, font);
   }
   return { font, scale: chosen.times / zoom };

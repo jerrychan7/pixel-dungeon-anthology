@@ -105,9 +105,7 @@ function finishAnimations(): void {
 
 // 画布上用哪种字体按界面语言定。启动画面时和换语言时各调用一次。
 function useFontsForLanguage(): void {
-  useCanvasFonts(fontLanguage(), (size, outline) =>
-    rasterizer(pixelFontFamily(size), size, outline),
-  );
+  useCanvasFonts(fontLanguage(), (size, side) => rasterizer(pixelFontFamily(size), size, side));
 }
 
 interface DungeonOptions {

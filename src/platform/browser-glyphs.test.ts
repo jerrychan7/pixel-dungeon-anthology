@@ -25,7 +25,7 @@ test('画布按内容设书写方向，起点固定在左边', () => {
     }
   }
   vi.stubGlobal('OffscreenCanvas', Canvas);
-  const draw = rasterizer('x', 8, false);
+  const draw = rasterizer('x', 8);
   for (const text of ['+15', '\u2068+15\u2069', 'שלום +1', 'علاج']) {
     draw(text, 15, 11);
   }
@@ -35,4 +35,24 @@ test('画布按内容设书写方向，起点固定在左边', () => {
     ['שלום +1', 'rtl', 'left'],
     ['علاج', 'rtl', 'left'],
   ]);
+});
+
+test('左右两边多留的列加在宽度里，文字从左边那几列之后画起', () => {
+  const at: number[] = [];
+  class Canvas {
+    width: number;
+    constructor(width: number) {
+      this.width = width;
+    }
+    getContext() {
+      return {
+        measureText: () => ({ width: 4 }),
+        fillText: (_: string, x: number) => at.push(x),
+        getImageData: () => ({ data: new Uint8ClampedArray() }),
+      };
+    }
+  }
+  vi.stubGlobal('OffscreenCanvas', Canvas);
+  expect(rasterizer('x', 10, 3)('ا', 27, 15).width).toBe(11);
+  expect(at).toEqual([3]);
 });

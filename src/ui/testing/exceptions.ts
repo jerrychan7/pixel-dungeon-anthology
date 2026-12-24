@@ -55,10 +55,13 @@ const COVERED_ON_PHONES: readonly TestedLanguage[] = [
   'tr',
   'uk',
   'vi',
+  'ar',
   // 从右往左时两者一起换到左边。
   ...RTL_LANGUAGES,
 ];
 const START_SCREENS = ['选职业页，没有存档', '选职业页，有存档', '选职业页，职业没解锁'];
+// 阿拉伯语一行 16 个字体像素，比别的语言高，职业名伸出去的更多。
+const TALL_LINES: readonly TestedLanguage[] = ['ar', 'ar-long'];
 
 const EXCEPTIONS: readonly Exception[] = [
   {
@@ -101,13 +104,72 @@ const EXCEPTIONS: readonly Exception[] = [
     check: 'text',
     screens: START_SCREENS,
     sizes: ['844×390@3', '1280×720@1'],
-    codes: [...COMPLETE_LANGUAGES, ...RTL_LANGUAGES],
+    codes: [...COMPLETE_LANGUAGES, ...RTL_LANGUAGES].filter((code) => !TALL_LINES.includes(code)),
     element: 'button.pd-shield',
     sides: 'bottom',
     within: 8,
     reason:
       '原版 ClassShield.layout 横屏时头像和按钮一样高（都是 56），头像和名字合在一起上下居中，' +
       '名字在头像底下 2，下沿伸出按钮 2 加名字高度的一半，约 7。',
+  },
+  {
+    check: 'text',
+    screens: START_SCREENS,
+    sizes: ['844×390@3'],
+    codes: TALL_LINES,
+    element: 'button.pd-shield',
+    sides: 'bottom',
+    within: 10.5,
+    reason: '原因同上一条。阿拉伯语名字这一行高 14 左右，伸出约 10。',
+  },
+  {
+    check: 'text',
+    screens: START_SCREENS,
+    sizes: ['1280×720@1'],
+    codes: TALL_LINES,
+    element: 'button.pd-shield',
+    sides: 'bottom',
+    within: 10.5,
+    reason: '原因同上一条。',
+  },
+  {
+    check: 'text',
+    screens: TITLE_SCREENS,
+    sizes: ['320×568@2', '390×844@3', '844×390@3', '1280×720@1'],
+    codes: ['ar'],
+    element: 'button.pd-dashboard-item',
+    text: /^(التصنيفات|حول اللعبة)$/,
+    reason: '原版 DashboardItem 的名字居中在图下面，没有外框，比图宽的名字伸到两边。',
+  },
+  {
+    check: 'covered',
+    screens: PROMPT_SCREENS,
+    sizes: ['320×568@2'],
+    codes: ['ar-long'],
+    element: 'button.pd-tool, button.pd-slot',
+    by: '.pd-toast',
+    reason:
+      '原版 GameScene.prompt 的提示条顶边固定，字多时换行向下长，最后加进场景，盖在工具栏上面。' +
+      '只有逐词换成的长句子在最小的屏幕上换行。',
+  },
+  {
+    check: 'covered',
+    screens: ['选职业页，职业没解锁'],
+    sizes: ['844×390@3'],
+    codes: ['ar-long'],
+    element: 'button.pd-challenge',
+    by: 'p.pd-unlock',
+    reason:
+      '原版 StartScene 先加挑战按钮、后加解锁说明，说明的字多时盖在按钮上。只有逐词换成的长句子有这么长。',
+  },
+  {
+    check: 'covered',
+    screens: ['选职业页，职业没解锁'],
+    sizes: ['390×844@3'],
+    codes: ['ar-long'],
+    element: 'button.pd-shield',
+    by: 'p.pd-unlock',
+    reason: '原因同上一条：竖屏上盖到的是下面一排职业。',
   },
   {
     check: 'scroll',

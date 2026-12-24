@@ -11,6 +11,11 @@
   grid-column-start: 1;
 }
 
+/* 阿拉伯语的标题一行 16 个原版像素，在最小的屏幕上折成两行，窗口差 1 放不下。 */
+:root:lang(ar) .pd-title:has(+ .pd-bag) {
+  margin-block-end: calc(var(--px) * -1);
+}
+
 /* 金币固定在最后一列。 */
 .pd-bag-gold {
   grid-column-end: -1;
@@ -156,8 +161,6 @@
 
 .pd-language-name {
   font: var(--text-language-name);
-  /* 描边在字体里，阿拉伯语界面给系统字体补的那一圈这里不要。 */
-  -webkit-text-stroke: 0;
 }
 
 /* 有名字放不下时两列按名字的宽度分，窗口跟着加宽；屏幕那么宽还放不下就排成一列。见 fit-content.ts。 */
@@ -388,9 +391,4 @@
 .pd-license-text > bdi {
   display: block;
   text-align: start;
-}
-
-/* 故事是黑字写在羊皮纸上，系统字体补的描边换成纸的颜色。 */
-[dir='rtl'] .pd-story {
-  -webkit-text-stroke-color: rgb(196 186 158);
 }

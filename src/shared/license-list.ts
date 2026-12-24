@@ -112,7 +112,7 @@ export const LICENSE_GROUPS: readonly LicenseGroup[] = [
         license: 'CC0 1.0',
         file: 'licenses/pixelated-elegance/License.txt',
       },
-      // 只取了语言列表里阿拉伯语名字用的几个字形，改动写在它的许可文件里。
+      // 只取了阿拉伯文的字形，改动写在它的许可文件里。
       {
         name: 'Arabixel Adventure',
         authors: 'ArabianDev',

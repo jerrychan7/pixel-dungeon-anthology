@@ -5,8 +5,9 @@
 // 一个源像素正好是整数个屏幕像素。和原版字体图一样：描边占字形四周一圈（含斜角），字形在落笔处右移
 // 一个像素，相邻两个字的描边叠在一起。
 //
-// 字母连写的单词例外：相邻两个字母的笔画紧挨着，后画的字形的描边会盖掉先画的字形接笔处的那一列。
-// buildPixelFont 的 word 参数指出这样的单词，里面每个字形的描边让开别的字母的笔画。
+// 字母连写的文字例外：相邻两个字母的笔画紧挨着，后画的字形的描边会盖掉先画的字形接笔处的那一列。
+// buildPixelFont 的 word 参数指出这样的一个单词，里面每个字形的描边让开别的字母的笔画；arabic 参数给
+// 阿拉伯语的全部词条，见 arabic-shape.ts。
 
 import { present } from '../../../src/shared/at.ts';
 import type { PixelSize } from '../../../src/shared/pixel-font.ts';
@@ -17,9 +18,11 @@ import {
   trace,
   UNIT,
 } from '../bitmap-font/woff2.ts';
+import { arabicRuns, takenByNeighbours } from './arabic-shape.ts';
+import { arabicTables, LETTERS, markShape, type Placement, placeMarks } from './arabic.ts';
 import type { Bitmap, SourceFont } from './source.ts';
 
-/** clear 是别的字母的笔画占着、描边要让开的像素，坐标和点阵的一样。 */
+/** clear 是别的字形的笔画占着、描边要让开的像素，坐标和点阵的一样。 */
 function glyphsOf(
   { advance, pixels }: Bitmap,
   clear: ReadonlySet<string> | undefined,
@@ -73,6 +76,31 @@ function bitmapOf(sources: readonly SourceFont[], code: number): Bitmap | null {
   return sources.find((source) => source.has(code))?.glyph(code) ?? null;
 }
 
+/** 每个字的描边让开哪些像素、用哪个字形编号；阿拉伯语另有变音符号的位置。 */
+function arrange(
+  found: readonly (readonly [number, Bitmap])[],
+  word: string,
+  arabic: readonly string[] | undefined,
+): { clear: Map<number, Set<string>>; placement?: Placement; ids: Map<number, number> } {
+  const bitmaps = new Map(found);
+  const ids = new Map(found.map(([code], i) => [code, i + 1]));
+  if (arabic === undefined) {
+    const letters = Array.from(word, (char): [number, Bitmap] => {
+      const code = present(char.codePointAt(0), '字符编码');
+      return [code, present(bitmaps.get(code), `单词里的 ${char}`)];
+    });
+    return { clear: takenByOthers(letters), ids };
+  }
+  // 一个字母单独出现时和它的独立字形是同一个字形，连写规则从这个字形换起。
+  for (const [letter, { isol }] of LETTERS) {
+    const id = ids.get(isol);
+    if (id !== undefined && ids.has(letter)) ids.set(letter, id);
+  }
+  const placement = placeMarks(bitmaps);
+  const clear = takenByNeighbours(bitmaps, placement, arabicRuns(arabic));
+  return { clear, placement, ids };
+}
+
 export interface PixelFontResult {
   readonly woff2: Buffer;
   /** 这个字号没有、借了后面源字体的字。 */
@@ -81,17 +109,27 @@ export interface PixelFontResult {
   readonly missing: string[];
 }
 
+export interface BuildOptions {
+  /** 字体声明的基线以上、以下各几个像素，浏览器按它们定文字框的高。 */
+  readonly ascent?: number;
+  readonly descent?: number;
+  /** 一个字母连写的单词，按屏幕上从左到右的顺序给出它的字，每个字只出现一次，而且都在 chars 里。 */
+  readonly word?: string;
+  /**
+   * 阿拉伯语的全部词条。给了时 chars 里的展示形式是各位置的字形，字体带连写规则和变音符号的位置，
+   * 描边让开这些词条里挨着排的字形的笔画，见 arabic.ts 和 arabic-shape.ts。
+   */
+  readonly arabic?: readonly string[];
+}
+
 /**
  * chars 里的每个字进字体。sources 第一个是这个字号的源字体，后面的是它缺字时依次借用的。
- * ascent 是字体声明的基线以上有几个像素，浏览器按它和下面固定的 2 个像素定文字框的高。
- * word 是一个字母连写的单词，按屏幕上从左到右的顺序给出它的字，每个字只出现一次，而且都在 chars 里。
  */
 export function buildPixelFont(
   chars: Iterable<string>,
   sources: readonly SourceFont[],
   size: PixelSize,
-  ascent: number = size,
-  word = '',
+  { ascent = size, descent = 2, word = '', arabic }: BuildOptions = {},
 ): PixelFontResult {
   const main = present(sources[0], '源字体');
   const codes = [...new Set([...chars].map((c) => present(c.codePointAt(0), '字符编码')))].toSorted(
@@ -111,14 +149,15 @@ export function buildPixelFont(
   }
 
   // 第 0 个是缺字时用的空字形，接着一个字一个，分层用的剪影排在最后。
-  const bitmaps = new Map(found);
-  const clear = takenByOthers(
-    Array.from(word, (char): [number, Bitmap] => {
-      const code = present(char.codePointAt(0), '字符编码');
-      return [code, present(bitmaps.get(code), `单词里的 ${char}`)];
-    }),
+  const { clear, placement, ids } = arrange(found, word, arabic);
+  // 变音符号不占步进，点阵挪到左下角在落笔处，放到哪里由 GPOS 定。
+  const marks = new Set(placement?.marks);
+  const parts = found.map(([code, bitmap]) =>
+    glyphsOf(
+      marks.has(code) ? { advance: 0, pixels: markShape(bitmap).pixels } : bitmap,
+      clear.get(code),
+    ),
   );
-  const parts = found.map(([code, bitmap]) => glyphsOf(bitmap, clear.get(code)));
   const glyphs: Glyph[] = [{ contours: [], advance: size * UNIT }, ...parts.map((p) => p.text)];
   const layered: ColorGlyphs['layered'] = [];
   parts.forEach(({ text, silhouette }, i) => {
@@ -141,8 +180,11 @@ export function buildPixelFont(
       em: size * UNIT,
       // 汉字占基线上 size − 2 行和基线下 1 行，加上描边以后内容区高 size + 2 个像素。
       ascent: ascent * UNIT,
-      descent: 2 * UNIT,
-      codes: found.map(([code], i) => [code, i + 1]),
+      descent: descent * UNIT,
+      codes: found.map(([code]) => [code, present(ids.get(code), '字形编号')]),
+      ...(placement === undefined
+        ? {}
+        : { tables: arabicTables(glyphs.length, (code) => ids.get(code), placement) }),
     },
   );
   return { woff2, borrowed, missing };

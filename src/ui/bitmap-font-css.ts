@@ -12,7 +12,6 @@ import {
   pixelFontFamily,
   pixelLanguage,
 } from '@shared/pixel-font';
-import { LANGUAGES } from '@shared/languages';
 
 /** 原版传给 createText、createMultiline 的字号。 */
 export const UI_FONT_SIZES = [6, 7, 8, 9] as const;
@@ -105,20 +104,6 @@ export function nameShorthand(zoom: number, density: number, line: number): stri
   );
 }
 
-// 阿拉伯字母上下伸得比拉丁字母多，行高至少是字号的这么多倍。
-const RTL_LINE = 1.5;
-
-/** 阿拉伯语的字是系统字体画的，原版各档的行高放不下。行高取整数个屏幕像素。 */
-function rtlShorthand(size: number, zoom: number, density: number): string {
-  const font = uiFont(size, zoom, density);
-  const line = Math.max(font.lineHeight, Math.ceil(font.fontSize * RTL_LINE * density) / density);
-  return shorthand({ ...font, lineHeight: line });
-}
-
-function isRtl(code: string): boolean {
-  return Object.entries(LANGUAGES).some(([known, l]) => known === code && l.direction === 'rtl');
-}
-
 /**
  * 写 `--font-6` 到 `--font-9` 和 `--font-1x`，样式里用 `font: var(--font-6)`。
  * `--font-1x` 给原版直接用 font1x 的那些地方，只写数字和版本号，所有语言都用原版字体。
@@ -131,10 +116,10 @@ export function applyUiFonts(
   code: string,
 ): void {
   const pixel = pixelLanguage(code);
-  const text = (size: number): string => {
-    if (pixel !== null) return pixelShorthand(size, zoom, density, pixel);
-    return isRtl(code) ? rtlShorthand(size, zoom, density) : shorthand(uiFont(size, zoom, density));
-  };
+  const text = (size: number): string =>
+    pixel === null
+      ? shorthand(uiFont(size, zoom, density))
+      : pixelShorthand(size, zoom, density, pixel);
   for (const size of UI_FONT_SIZES) {
     root.style.setProperty(`--font-${size}`, text(size));
   }

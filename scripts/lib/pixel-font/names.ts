@@ -13,22 +13,19 @@ import type { AssetGenerator } from '../generated-assets/cache.ts';
 import { snapshotCode } from '../generated-assets/code-files.ts';
 import { buildPixelFont } from './build.ts';
 import { openSourceFont, type SourceFont } from './source.ts';
-import { sourceFile, vendorFont } from './vendor.ts';
+import { ARABIC_SOURCE, sourceFile, vendorFont } from './vendor.ts';
 
 type NameFontSize = (typeof NAME_FONT_SIZES)[number];
 
 const ROOT = fileURLToPath(new URL('../../..', import.meta.url)).replace(/[/\\]$/, '');
 const CODE = snapshotCode(join(ROOT, 'scripts/lib/pixel-font/names.ts'));
 
-/** Arabixel Adventure 的像素字号只有 13 一种。 */
-const ARABIC = { file: 'assets/arabixel/Arabixel Adventure.ttf', size: 13 };
-
 /** 语言列表里名字以外的字：译了百分之几的数字和括号、没有审校的星号。 */
 const AROUND = ' ()%*0123456789';
 
 function fontOf(root: string, code: LanguageCode, size: NameFontSize): SourceFont {
   if (code === 'ar') {
-    return openSourceFont(readFileSync(join(root, ARABIC.file)), ARABIC.size);
+    return openSourceFont(readFileSync(join(root, ARABIC_SOURCE.file)), ARABIC_SOURCE.size);
   }
   const variant = pixelLanguage(code)?.variant ?? 'latin';
   return vendorFont(root, variant, variant === 'hebrew' ? 9 : size);
@@ -59,7 +56,7 @@ export function buildNameFont(root: string, size: NameFontSize): Buffer {
   };
   // 阿拉伯语的名字从右向左排，颠倒过来才是屏幕上从左到右的顺序。
   const arabic = Array.from(shownName('ar')).toReversed().join('');
-  const { woff2, missing } = buildPixelFont(chars.keys(), [combined], size, size, arabic);
+  const { woff2, missing } = buildPixelFont(chars.keys(), [combined], size, { word: arabic });
   if (missing.length > 0) {
     throw new Error(`语言名字的字体缺这些字：${missing.join('')}`);
   }
@@ -70,7 +67,7 @@ export function nameFontGenerators(root = ROOT): AssetGenerator[] {
   return NAME_FONT_SIZES.map((size) => {
     const file = nameFontFile(size);
     const sources = [
-      ARABIC.file,
+      ARABIC_SOURCE.file,
       sourceFile('hebrew', 9),
       ...(['latin', 'zh_hant', 'ja', 'ko'] as const).map((variant) => sourceFile(variant, size)),
     ];

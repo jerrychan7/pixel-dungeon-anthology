@@ -357,7 +357,11 @@ async function titlePage(english: ReturnType<typeof shown>, decoded: number): Pr
     ).toBe(code === 'he');
     if (code === 'ar') {
       expect([document.documentElement.dir, shown().text === english.text]).toEqual(['rtl', false]);
-      expect(shown().fonts.slice(0, 4).join()).not.toContain('pd-pixel');
+      expect(
+        shown()
+          .fonts.slice(0, 4)
+          .every((font) => font.includes('pd-pixel-10')),
+      ).toBe(true);
       expect(shown().fonts.slice(0, 4)).not.toEqual(english.fonts.slice(0, 4));
     }
   }

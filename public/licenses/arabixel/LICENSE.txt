@@ -2,8 +2,8 @@ Arabixel Adventure
 作者 / Author: ArabianDev
 来源 / Source: https://arabiandev.itch.io/arabixel-adventure-font
 许可 / License: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
-改动：只取了语言列表里阿拉伯语名字用到的几个字形，转成 WOFF2，给字形加了黑描边。
-Changes: only the few glyphs used by the Arabic language name are included, converted to WOFF2, with a black outline added.
+改动：只取了游戏里用到的阿拉伯文字形，转成 WOFF2，给字形加了黑描边；另外加了连写规则和变音符号的位置，把变音符号挪到离字母近的地方，给词尾的 seen、sheen、sad、dad 各补了一个像素。
+Changes: only the Arabic glyphs the game needs are included, converted to WOFF2, with a black outline added. Joining rules (GSUB) and mark positioning (GPOS) were added, the harakat were moved closer to their letters, and one pixel was added to each of the final forms of seen, sheen, sad and dad.
 
 以下是发布包里的 LICENSE.txt 原文 / LICENSE.txt from the release package:
 

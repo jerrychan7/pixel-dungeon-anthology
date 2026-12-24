@@ -1,4 +1,4 @@
-// 读版本库里的像素字体源文件（assets/fusion-pixel/ 和 assets/pixelated-elegance/，发布包里的原样文件）。新写的。
+// 读版本库里的像素字体源文件（assets/fusion-pixel/、assets/pixelated-elegance/ 和 assets/arabixel/，发布包里的原样文件）。新写的。
 
 import { readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
@@ -8,6 +8,9 @@ import { type Bitmap, openSourceFont, type SourceFont } from './source.ts';
 
 type Variant = PixelLanguage['variant'];
 
+/** Arabixel Adventure 自己的像素字号只有 13 一种。 */
+export const ARABIC_SOURCE = { file: 'assets/arabixel/Arabixel Adventure.ttf', size: 13 };
+
 /** 某个字形变体某个字号从哪个文件读。latin 没有放进版本库，读 zh_hans 再换掉几个标点。 */
 export function sourceFile(variant: Variant, size: PixelSize): string {
   if (variant === 'hebrew') {
@@ -15,6 +18,8 @@ export function sourceFile(variant: Variant, size: PixelSize): string {
       throw new Error(`Pixelated Elegance 只有 9 像素一种字号，没有 ${size} 像素的。`);
     return 'assets/pixelated-elegance/Pixelated Elegance.ttf';
   }
+  // 切阿拉伯语字体时字号只定缝合像素字体取哪一套，Arabixel 的一个像素对那一套的一个像素。
+  if (variant === 'arabic') return ARABIC_SOURCE.file;
   const stored = variant === 'latin' ? 'zh_hans' : variant;
   return `assets/fusion-pixel/px${size}/fusion-pixel-${size}px-proportional-${stored}.otf.woff2`;
 }
@@ -63,6 +68,31 @@ function hebrewOnly(font: SourceFont): SourceFont {
   return { ...font, has: (code) => isHebrew(code) && font.has(code) };
 }
 
+// Arabixel 画的词尾 seen、sheen、sad、dad 右边够不到连笔的那两行，和前一个字母只在斜角上碰着，
+// 描边以后看着是断的。各补一个像素。
+const ARABIC_JOINS: readonly number[] = [0xfeb2, 0xfeb6, 0xfeba, 0xfebe];
+
+function joined(font: SourceFont): SourceFont {
+  return {
+    ...font,
+    glyph(code) {
+      const bitmap = font.glyph(code);
+      return ARABIC_JOINS.includes(code)
+        ? { ...bitmap, pixels: [...bitmap.pixels, [bitmap.advance - 1, 1]] }
+        : bitmap;
+    },
+  };
+}
+
+/** 阿拉伯文的区段和它的展示形式区段。 */
+const isArabic = (code: number): boolean =>
+  (code >= 0x600 && code <= 0x6ff) || (code >= 0xfb50 && code <= 0xfefc);
+
+/** 只认阿拉伯文的字。Arabixel 的数字画的是阿拉伯文里的数字写法，数字和别的符号取缝合像素字体的。 */
+function arabicOnly(font: SourceFont): SourceFont {
+  return { ...font, has: (code) => isArabic(code) && font.has(code) };
+}
+
 /** root 是项目根目录。同一个文件只解一次；开发中换了源字体会重新读。 */
 export function vendorFont(root: string, variant: Variant, size: PixelSize): SourceFont {
   const file = join(root, sourceFile(variant, size));
@@ -70,9 +100,10 @@ export function vendorFont(root: string, variant: Variant, size: PixelSize): Sou
   const key = `${file}\0${length}\0${mtimeMs}`;
   let font = opened.get(key);
   if (font === undefined) {
-    font = openSourceFont(readFileSync(file), size);
+    font = openSourceFont(readFileSync(file), variant === 'arabic' ? ARABIC_SOURCE.size : size);
     opened.set(key, font);
   }
+  if (variant === 'arabic') return arabicOnly(joined(font));
   if (variant === 'latin') return patched(font, LATIN_PUNCTUATION[size] ?? {});
   return variant === 'hebrew' ? hebrewOnly(patched(font, HEBREW_PATCHES)) : font;
 }

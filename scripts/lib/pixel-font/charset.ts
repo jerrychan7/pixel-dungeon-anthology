@@ -38,6 +38,15 @@ const EXTRA: Readonly<Record<string, Range[]>> = {
     [0x5f3, 0x5f4],
   ],
   ja: [[0x3041, 0x30ff]],
+  // 阿拉伯语的标点、字母、变音符号，和各位置的字形（展示形式）。
+  ar: [
+    [0x60c, 0x60c],
+    [0x61b, 0x61b],
+    [0x61f, 0x61f],
+    [0x621, 0x63a],
+    [0x641, 0x652],
+    [0xfe80, 0xfefc],
+  ],
 };
 
 /** 零宽字符不用画。 */
@@ -61,7 +70,7 @@ export function baseChars(language: PixelLanguage): {
     ...(isCjk(language) ? FULL_WIDTH : LATIN),
     ...(EXTRA[language.id] ?? []),
   ];
-  // 设置窗口的语言列表里写各种语言自己的名字。源字体没有的（例如阿拉伯字母）退回系统字体。
+  // 设置窗口的语言列表里写各种语言自己的名字。这套源字体没有的（例如别的语言界面里的阿拉伯字母）不放进去。
   const names = charsOf(Object.values(LANGUAGES).map(({ name }) => name));
   return { always: expand([ASCII]), ifPresent: expand(ranges), names: [...names] };
 }

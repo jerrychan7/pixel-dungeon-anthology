@@ -36,5 +36,5 @@ test('语言代码对到字体', () => {
   expect(pixelLanguage('zh-Hant')?.variant).toBe('zh_hant');
   expect(pixelLanguage('de')?.variant).toBe('latin');
   expect(pixelLanguage('he')).toEqual({ id: 'he', variant: 'hebrew', sizes: [9] });
-  expect(['en', 'test', 'ar', 'xx'].map(pixelLanguage)).toEqual(Array(4).fill(null));
+  expect(['en', 'test', 'xx'].map(pixelLanguage)).toEqual(Array(3).fill(null));
 });

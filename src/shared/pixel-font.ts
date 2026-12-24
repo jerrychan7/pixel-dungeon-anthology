@@ -1,4 +1,4 @@
-// 原版字体图里没有的文字用别的像素字体，希伯来语的希伯来字母用 Pixelated Elegance，别的字用缝合像素字体：哪种语言用哪一套字形，原版的每种字号换成几像素的字、放大几倍。新写的。
+// 原版字体图里没有的文字用别的像素字体，希伯来字母用 Pixelated Elegance，阿拉伯字母用 Arabixel Adventure，别的字用缝合像素字体：哪种语言用哪一套字形，原版的每种字号换成几像素的字、放大几倍。新写的。
 // 界面（src/ui）、画布（src/render）和生成字体的脚本共用。导入带 .ts 扩展名的相对路径，脚本才能用 node 直接读它。
 
 import { at } from './at.ts';
@@ -11,8 +11,11 @@ export type PixelSize = (typeof PIXEL_SIZES)[number];
 export interface PixelLanguage {
   /** 语言代码，也是字体文件名的开头。 */
   readonly id: string;
-  /** 用哪套源字体：'hebrew' 的希伯来文是 Pixelated Elegance、别的字是缝合像素字体，别的是缝合像素字体按地区分的字形。 */
-  readonly variant: 'zh_hans' | 'zh_hant' | 'ja' | 'ko' | 'latin' | 'hebrew';
+  /**
+   * 用哪套源字体：'hebrew' 的希伯来文是 Pixelated Elegance，'arabic' 的阿拉伯文是 Arabixel Adventure，
+   * 这两种的别的字是缝合像素字体；其余是缝合像素字体按地区分的字形。
+   */
+  readonly variant: 'zh_hans' | 'zh_hant' | 'ja' | 'ko' | 'latin' | 'hebrew' | 'arabic';
   /** 源字体里能用的像素字号。缺这种文字大部分字母的字号不列。 */
   readonly sizes: readonly PixelSize[];
 }
@@ -33,7 +36,6 @@ const latin = (id: string, sizes = ALL): [string, PixelLanguage] => [
   { id, variant: 'latin', sizes },
 ];
 
-// 阿拉伯语不在里面：这两套源字体都没有阿拉伯字母。
 const OTHERS: Readonly<Record<string, PixelLanguage>> = Object.fromEntries([
   ...['de', 'fr', 'es', 'pt-BR', 'it', 'nl', 'pl', 'hu', 'cs', 'tr', 'sv', 'id', 'ms', 'eo'].map(
     (id) => latin(id),
@@ -41,6 +43,8 @@ const OTHERS: Readonly<Record<string, PixelLanguage>> = Object.fromEntries([
   ...['ru', 'uk', 'be', 'el', 'vi'].map((id) => latin(id, NO_8)),
   // Pixelated Elegance 只有 9 像素一种字号。
   ['he', { id: 'he', variant: 'hebrew', sizes: [9] }],
+  // Arabixel Adventure 只有一套点阵，和缝合像素字体 10 像素的放在同一个像素格子里。
+  ['ar', { id: 'ar', variant: 'arabic', sizes: [10] }],
 ]);
 
 /**
@@ -53,24 +57,39 @@ export function pixelLanguage(code: string): PixelLanguage | null {
 }
 
 export function isCjk({ variant }: PixelLanguage): boolean {
-  return variant !== 'latin' && variant !== 'hebrew';
+  return variant !== 'latin' && !isRtlVariant(variant);
+}
+
+function isRtlVariant(variant: PixelLanguage['variant']): boolean {
+  return variant === 'hebrew' || variant === 'arabic';
 }
 
 /**
- * 画布上一段文字要不要整个画。希伯来语从右往左写，还会夹着数字和英文，逐字从左往右贴图字序会反；
- * 整个画时次序由浏览器按 Unicode 双向规则排。
+ * 画布上一段文字要不要整个画。希伯来语、阿拉伯语从右往左写，还会夹着数字和英文，逐字从左往右贴图字序会反；
+ * 阿拉伯字母还要连写。整个画时字形和次序都由浏览器按字体和 Unicode 的规则排。
  */
 export function drawsWholeLine({ variant }: PixelLanguage): boolean {
-  return variant === 'hebrew';
+  return isRtlVariant(variant);
 }
+
+/**
+ * 阿拉伯语的字体在基线上下各占几个像素。
+ * ascent、descent 是字体声明给浏览器的文字框，合起来等于界面里一行的高。
+ * 笔画有伸到框外的：above、below、side 是画布上现画时基线上、基线下、左右两边要留的行列数，含描边。
+ */
+export const ARABIC_ROWS = { ascent: 11, descent: 5, above: 19, below: 12, side: 3 } as const;
 
 /**
  * 界面里一行至少比像素字号多几个像素。汉字、假名、谚文占满整个字格，多 2 个像素上下两圈描边才不叠。
  * 字母文字多数字母矮，多 1 个，行高和原版一样或很接近；只有带声调的大写字母正好在下伸字母下面时，
- * 墨迹叠一个像素。越南语声调叠两层，多 4 个。
+ * 墨迹叠一个像素。越南语声调叠两层，多 4 个。阿拉伯字母带点的下伸部分和带 hamza 的 alef 加起来高
+ * 得多，一行取它的字体声明的高。
  */
 export function lineExtra(language: PixelLanguage): number {
   if (isCjk(language)) return 2;
+  if (language.variant === 'arabic') {
+    return ARABIC_ROWS.ascent + ARABIC_ROWS.descent - at(language.sizes, 0);
+  }
   return language.id === 'vi' ? 4 : 1;
 }
 

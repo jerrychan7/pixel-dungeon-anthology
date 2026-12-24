@@ -69,23 +69,15 @@ test('要用像素字体的语言换掉正文字号，角上的数字照旧用�
   expect(written(1, 1, 'zh').get('--font-6')).toBe('8px/10px pd-pixel-8, system-ui, sans-serif');
 });
 
-test.each(['en', 'test', 'ar'])('%s 只用原版字体', (code) => {
+test.each(['en', 'test'])('%s 只用原版字体', (code) => {
   expect(written(3, 2, code).get('--font-9')).toMatch(/pd-font/);
 });
 
-test('阿拉伯语行高加到字号的 1.5 倍，角上的数字不变', () => {
-  const [en, ar] = ['en', 'ar'].map((code) => written(3, 2, code));
-  const sizes = (font: string | undefined) =>
-    /^([\d.]+)px\/([\d.]+)px/
-      .exec(font ?? '')
-      ?.slice(1)
-      .map(Number) ?? [];
-  for (const name of ['--font-6', '--font-7', '--font-8', '--font-9']) {
-    const [size = 0, line = 0] = sizes(ar?.get(name));
-    expect(size).toBe(sizes(en?.get(name))[0]);
-    expect(line).toBeGreaterThanOrEqual(size * 1.5);
-  }
-  expect(ar?.get('--font-1x')).toBe(en?.get('--font-1x'));
+test('阿拉伯语用 10 像素一种字号，一行至少 16 个字体像素', () => {
+  expect(written(1, 1, 'ar').get('--font-6')).toBe('10px/16px pd-pixel-10, system-ui, sans-serif');
+  // 倍数 4：原版一行 22 像素，放两倍。
+  expect(written(4, 1, 'ar').get('--font-6')).toBe('20px/32px pd-pixel-10, system-ui, sans-serif');
+  expect(written(4, 1, 'ar').get('--font-1x')).toBe(written(4, 1, 'en').get('--font-1x'));
 });
 
 test('希伯来语只有 9 像素的字，按原版那张图一行的高度放整数倍，角上的数字不变', () => {

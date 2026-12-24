@@ -43,10 +43,16 @@ export class GlyphFont extends Font {
   private readonly wholeLine: boolean;
 
   /**
-   * size 是字体的像素字号。wholeLine 是真时一段文字整个画，连写字母和书写方向交给浏览器排：
+   * size 是字体的像素字号。rows 是基线上面、下面各留几行，不给时按字号留。wholeLine 是真时一段文字整个画，连写字母和书写方向交给浏览器排：
    * 给从右往左的语言用。
    */
-  constructor(size: number, rasterize: Rasterize, wholeLine = false) {
+  constructor(
+    size: number,
+    rasterize: Rasterize,
+    wholeLine = false,
+    // 基线上面 size + 3 行放得下带两层声调的大写字母和描边，下面 4 行放得下字母伸出的部分和描边。
+    rows: { readonly above: number; readonly below: number } = { above: size + 3, below: 4 },
+  ) {
     const pixels = {
       kind: 'pixels' as const,
       data: new Uint8ClampedArray(ATLAS_SIZE * ATLAS_SIZE * 4),
@@ -56,9 +62,8 @@ export class GlyphFont extends Font {
     this.pixels = pixels;
     this.rasterize = rasterize;
     this.wholeLine = wholeLine;
-    // 基线上面 size + 3 行放得下带两层声调的大写字母和描边，下面 4 行放得下字母伸出的部分和描边。
-    this.baseLine = size + 3;
-    this.cellHeight = size + 7;
+    this.baseLine = rows.above;
+    this.cellHeight = rows.above + rows.below;
     this.lineHeight = this.cellHeight;
     // 步进之外那一列描边和下一个字的叠在一起，和原版字体一样。
     this.tracking = wholeLine ? 0 : -1;
