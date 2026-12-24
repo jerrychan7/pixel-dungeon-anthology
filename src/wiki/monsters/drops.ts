@@ -1,11 +1,16 @@
-// 怪物死的时候掉什么。一般的怪试调用 die，走完随机数的每种结果；掉随机武器的两种分支太多，抽样。
+// 怪物死的时候掉什么。走完随机数的每种结果。掉随机武器的两种怪分支太多，
+// 先算一件武器的每种结果，再按挑选的规则合起来。
 
+import { itemChances } from '@content/item-chances';
 import type { Mob } from '@logic/actors/mobs/Mob';
 import { GhostQuest } from '@logic/actors/mobs/npcs/Ghost';
 import { ImpQuest } from '@logic/actors/mobs/npcs/Imp';
-import { Statue } from '@logic/actors/mobs/Statue';
-import { idOfClass } from '@logic/class-ids';
+import { classOfId, idOfClass } from '@logic/class-ids';
+import { classOf } from '@logic/classes';
 import { Dungeon } from '@logic/Dungeon';
+import { Generator } from '@logic/items/Generator';
+import { MeleeWeapon } from '@logic/items/weapon/melee/MeleeWeapon';
+import { Weapon } from '@logic/items/weapon/Weapon';
 import { seededRandom, withRandom } from '../core/random';
 import { openScene } from '../core/scene';
 import type { Range } from '../core/types';
@@ -129,53 +134,129 @@ export function lootByGeneration(id: string, depth: number) {
   });
 }
 
-const SAMPLES = 20_000;
-
-/** 骷髅和雕像掉的武器按生成过几瓶力量药水挑，这里假定的瓶数。 */
+/** 骷髅和雕像掉的武器按生成过几瓶力量药剂挑，这里假定的瓶数。 */
 export const ASSUMED_STRENGTH_POTIONS = { skeleton: 3, statue: 4 };
 
-function shares(found: ReadonlyMap<string, number>, runs: number): Loot[] {
-  return [...found]
-    .map(([item, count]) => ({ item, chance: round(count / runs), sampled: true, quantity: null }))
+/** 随机生成一件武器的一种结果。 */
+interface Rolled {
+  readonly item: string;
+  readonly level: number;
+  readonly str: number;
+  readonly count: Range;
+  readonly p: number;
+}
+
+// 每一类武器造出来、随机强化以后有哪几种结果。附魔不改强化等级和力量需求，这里不走它的分支。
+function singleRolls(): Rolled[] {
+  openScene({ depth: 11 });
+  const listed = itemChances.WEAPON.filter(({ chance }) => chance > 0);
+  const total = listed.reduce((sum, { chance }) => sum + chance, 0);
+  return listed.flatMap(({ id, chance }) => {
+    const result = walk(
+      () => {
+        const weapon = newWeapon(id);
+        Reflect.set(weapon, 'enchant', () => weapon);
+        return weapon;
+      },
+      (weapon) => {
+        weapon.random();
+        return { level: weapon.level(), str: weapon.STR, count: weapon.quantity() };
+      },
+      { floatCuts: [0.4] },
+    );
+    const merged = new Map<string, Rolled>();
+    for (const { value, p } of result.outcomes) {
+      const key = `${value.level} ${value.str}`;
+      const known = merged.get(key);
+      merged.set(key, {
+        item: id,
+        level: value.level,
+        str: value.str,
+        count: {
+          min: Math.min(value.count, known?.count.min ?? value.count),
+          max: Math.max(value.count, known?.count.max ?? value.count),
+        },
+        p: (known?.p ?? 0) + (p * chance) / total,
+      });
+    }
+    return [...merged.values()];
+  });
+}
+
+export function newWeapon(id: string): Weapon {
+  const cl = classOfId(id);
+  const made: unknown = cl === null ? null : Reflect.construct(cl, []);
+  if (!(made instanceof Weapon)) {
+    throw new TypeError(`${id} 不是武器。`);
+  }
+  return made;
+}
+
+// Generator.randomWeapon：生成两件，留下力量需求更接近的那件，一样近时要第二件。
+function generated(potions: number): Rolled[] {
+  openScene();
+  const strength = classOf('Hero').STARTING_STR + potions;
+  const single = singleRolls();
+  const kept = single.map(() => 0);
+  for (const [i, first] of single.entries()) {
+    for (const [j, second] of single.entries()) {
+      const winner = Math.abs(strength - first.str) < Math.abs(strength - second.str) ? i : j;
+      kept[winner] = (kept[winner] ?? 0) + first.p * second.p;
+    }
+  }
+  return single.map((one, i) => ({ ...one, p: kept[i] ?? 0 }));
+}
+
+function byItem(rolls: readonly Rolled[], times: number): Loot[] {
+  return [...new Set(rolls.map(({ item }) => item))]
+    .map((item) => {
+      const own = rolls.filter((one) => one.item === item);
+      const min = Math.min(...own.map(({ count }) => count.min));
+      const max = Math.max(...own.map(({ count }) => count.max));
+      return {
+        item,
+        chance: round(own.reduce((sum, one) => sum + one.p, 0) * times),
+        sampled: false,
+        quantity: max === 1 ? null : { min, max },
+      };
+    })
     .toSorted((a, b) => b.chance - a.chance || a.item.localeCompare(b.item, 'en'));
 }
 
-/** 掉随机武器：同一个场面里一次次让它掉，记出现的比例。 */
-export function weaponLoot(id: string, depth: number): Loot[] {
-  const { mob } = placed(id, { depth }, 3);
-  Dungeon.potionOfStrength = ASSUMED_STRENGTH_POTIONS.skeleton;
-  const drop: unknown = Reflect.get(mob, 'dropLoot');
-  if (typeof drop !== 'function') {
-    throw new TypeError(`${id} 没有 dropLoot。`);
+// 骷髅掉不掉武器：把造武器换成固定的一件，走完 dropLoot 的随机数。
+function dropsAnything(id: string, depth: number): number {
+  const real: unknown = Reflect.get(Generator, 'randomOf');
+  Reflect.set(Generator, 'randomOf', () => newWeapon('items.weapon.melee.Dagger'));
+  try {
+    return dying(id, depth).reduce((sum, { chance }) => sum + chance, 0);
+  } finally {
+    Reflect.set(Generator, 'randomOf', real);
   }
-  const found = new Map<string, number>();
-  withRandom(seededRandom(7), () => {
-    for (let i = 0; i < SAMPLES; i += 1) {
-      Reflect.apply(drop, mob, []);
-      for (const { id: item } of takeDrops()) {
-        found.set(item, (found.get(item) ?? 0) + 1);
-      }
-    }
-  });
-  return shares(found, SAMPLES);
 }
 
-/** 雕像拿什么武器：一次次造雕像。它死时掉的就是这件。 */
-export function statueWeapons(): Loot[] {
-  openScene({ depth: 11 });
-  Dungeon.potionOfStrength = ASSUMED_STRENGTH_POTIONS.statue;
-  const found = new Map<string, number>();
-  withRandom(seededRandom(7), () => {
-    for (let i = 0; i < SAMPLES / 4; i += 1) {
-      const weapon: unknown = Reflect.get(new Statue(), 'weapon');
-      if (typeof weapon !== 'object' || weapon === null) {
-        throw new TypeError('雕像没有武器。');
-      }
-      const item = idOfClass(weapon.constructor);
-      found.set(item, (found.get(item) ?? 0) + 1);
-    }
+/** 骷髅：掉的话抽三件，留下强化等级最低的，一样低时留先抽到的。 */
+export function skeletonLoot(id: string, depth: number): Loot[] {
+  const times = dropsAnything(id, depth);
+  const rolls = generated(ASSUMED_STRENGTH_POTIONS.skeleton);
+  const share = (keep: (level: number) => boolean): number =>
+    rolls.filter((one) => keep(one.level)).reduce((sum, one) => sum + one.p, 0);
+  const kept = rolls.map((one) => {
+    const atLeast = share((level) => level >= one.level);
+    const above = share((level) => level > one.level);
+    // 第一、二、三次抽到它并被留下的概率相加。
+    return { ...one, p: one.p * (atLeast ** 2 + above * atLeast + above ** 2) };
   });
-  return shares(found, SAMPLES / 4);
+  return byItem(kept, times);
+}
+
+/** 雕像拿什么武器：一直重抽到强化不为负的近战武器。它死时掉的就是这件。 */
+export function statueWeapons(): { loot: Loot[]; upgraded: number } {
+  const rolls = generated(ASSUMED_STRENGTH_POTIONS.statue).filter(
+    (one) => one.level >= 0 && newWeapon(one.item) instanceof MeleeWeapon,
+  );
+  const total = rolls.reduce((sum, one) => sum + one.p, 0);
+  const upgraded = rolls.filter((one) => one.level > 0).reduce((sum, one) => sum + one.p, 0);
+  return { loot: byItem(rolls, 1 / total), upgraded: round(upgraded / total) };
 }
 
 // 任务进行中时多掉的东西。怪物的 die 调用任务的这两个函数，这里直接调用它们。

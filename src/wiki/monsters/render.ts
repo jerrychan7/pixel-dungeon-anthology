@@ -1,6 +1,7 @@
 // 普通怪物页。每种怪一节：图、游戏里的说明、招式、数值、出现层数、掉落。
 
 import { t } from '@logic/actors/mobs/i18n';
+import { t as levelText } from '@logic/levels/i18n';
 import { Mob } from '@logic/actors/mobs/Mob';
 import type { RenderContext } from '../core/category';
 import { objectOf } from '../core/game';
@@ -8,6 +9,7 @@ import { html, type Html, type HtmlValue, ltr, percent, range, table } from '../
 import { mobSprite } from '../core/png';
 import type { Drop, Range } from '../core/types';
 import type { Data, MonsterRow } from './collect';
+import { ASSUMED_STRENGTH_POTIONS } from './drops';
 
 const span = ({ min, max }: Range): Html => range(min, max);
 const chances = ({ min, max }: Range): Html =>
@@ -43,7 +45,6 @@ const PLAIN: Readonly<Record<string, readonly string[]>> = {
   Thief: ['steal'],
   Bandit: ['steal'],
   Bat: ['batHeal'],
-  Succubus: ['blink'],
   Scorpio: ['keepAway'],
   Acidic: ['keepAway', 'splash'],
   FetidRat: ['gas'],
@@ -70,8 +71,12 @@ function attackMoves(monster: MonsterRow, ctx: RenderContext, say: Say): void {
         chance: percent(one.chance),
         turns: one.turns !== null && span(one.turns),
         effect: ctx.link(one.buff),
+        burn: ltr(monster.burnTurns ?? 0),
       });
     }
+  }
+  if (monster.blink !== undefined) {
+    say('blink', { n: ltr(monster.blink.over), steps: ltr(monster.blink.steps) });
   }
   if (monster.gold !== undefined) {
     say('fleeGold', { n: ltr(monster.gold) });
@@ -94,7 +99,12 @@ function otherMoves(monster: MonsterRow, ctx: RenderContext, say: Say): void {
     say('explosion', { damage: span(monster.explosion) });
   }
   if (monster.regeneration !== undefined) {
-    say('curse', { n: ltr(monster.regeneration), ghost: ctx.link('actors.mobs.npcs.Ghost') });
+    say('curse', {
+      n: ltr(monster.regeneration),
+      // 走一步花的回合数是速度的倒数。
+      turns: ltr(1 / monster.speed),
+      ghost: ctx.link('actors.mobs.npcs.Ghost'),
+    });
   }
 }
 
@@ -111,6 +121,7 @@ function moves(monster: MonsterRow, ctx: RenderContext): HtmlValue[] {
     say('statueHit', {
       terror: ctx.link('actors.buffs.Terror'),
       amok: ctx.link('actors.buffs.Amok'),
+      lullaby: ctx.link('items.scrolls.ScrollOfLullaby'),
     });
   }
   if (monster.disarm !== undefined) {
@@ -140,8 +151,15 @@ const WHERE: Readonly<Record<string, string>> = {
 };
 
 // 出现位置那句话里要填的名字和层数。
-function whereParams(monster: MonsterRow, ctx: RenderContext): Readonly<Record<string, HtmlValue>> {
+function whereParams(
+  monster: MonsterRow,
+  data: Data,
+  ctx: RenderContext,
+): Readonly<Record<string, HtmlValue>> {
   return {
+    from: ltr(data.mimicFloors.chests),
+    first: ltr(1),
+    king: ltr(data.mimicFloors.king),
     ghost: ctx.link('actors.mobs.npcs.Ghost'),
     skull: ctx.link('items.quest.RatSkull'),
     rat: ctx.link('actors.mobs.Rat'),
@@ -150,16 +168,32 @@ function whereParams(monster: MonsterRow, ctx: RenderContext): Readonly<Record<s
     treasury: ctx.link('rooms.TREASURY'),
     ratKing: ctx.link('rooms.RAT_KING'),
     room: ctx.link(monster.id === 'actors.mobs.Piranha' ? 'rooms.POOL' : 'rooms.STATUE'),
-    depth: ltr(monster.byDepth?.[0]?.depth ?? 0),
   };
+}
+
+// 电击不只来自一处，逐个列出，读者从别的页能对上。
+function electricity(ctx: RenderContext): Html {
+  return ctx.text('source.Electricity', {
+    wand: ctx.link('items.wands.WandOfLightning'),
+    shock: ctx.link('items.weapon.enchantments.Shock'),
+    potential: ctx.link('items.armor.glyphs.Potential'),
+    trap: levelText('Level.lightningTrapName'),
+  });
 }
 
 function names(sources: readonly string[], ctx: RenderContext): HtmlValue {
   const separator = ctx.language === 'zh-Hans' ? '、' : ', ';
-  return sources.map((source, i) => [
-    i > 0 && separator,
-    source.includes('.') ? ctx.link(source) : ctx.text(`source.${source}`),
-  ]);
+  const one = (source: string): HtmlValue => {
+    // 写成「某附魔的效果」，免得读成整把武器不起作用。
+    if (source.startsWith('items.weapon.enchantments.')) {
+      return ctx.text('enchantEffect', { name: ctx.link(source) });
+    }
+    if (source === 'Electricity') {
+      return electricity(ctx);
+    }
+    return source.includes('.') ? ctx.link(source) : ctx.text(`source.${source}`);
+  };
+  return sources.map((source, i) => [i > 0 && separator, one(source)]);
 }
 
 type Add = (label: HtmlValue, value: HtmlValue) => void;
@@ -209,9 +243,18 @@ function statTable(monster: MonsterRow, ctx: RenderContext): Html {
     rows.push([label, value]);
   };
   combatRows(monster, ctx, add);
-  // 经验随层数变的（宝箱怪）写在按层的表里。
-  if (monster.id !== 'actors.mobs.Mimic') {
+  const [first] = monster.byDepth ?? [];
+  if (first === undefined) {
     add(ctx.common('experience'), experienceValue(monster, ctx));
+  } else {
+    for (const { label, cell } of depthColumns(monster, ctx).fixed) {
+      // 经验每层一样时照样带上英雄等级的上限；护甲是 0 时不写。
+      if (label.toString() === ctx.common('experience').toString()) {
+        add(label, experienceValue(monster, ctx));
+      } else if (label.toString() !== ctx.common('armor').toString() || first.armor > 0) {
+        add(label, cell(first));
+      }
+    }
   }
   if (monster.resistances.length > 0) {
     add(ctx.text('resists'), names(monster.resistances, ctx));
@@ -222,38 +265,72 @@ function statTable(monster: MonsterRow, ctx: RenderContext): Html {
   return table([], rows);
 }
 
-// 去掉这种怪没有的那几列。
-const shown = (cells: readonly HtmlValue[]): HtmlValue[] => cells.filter((cell) => cell !== false);
+// 层数多的怪每几层列一行，免得手机上太长。
+const EVERY = 5;
 
-function depthTables(monster: MonsterRow, ctx: RenderContext): HtmlValue {
+type DepthRow = NonNullable<MonsterRow['byDepth']>[number];
+
+// 表里每一列。整列一样的不进表，写在上面的数值里。
+function depthColumns(monster: MonsterRow, ctx: RenderContext) {
+  const statue = monster.id === 'actors.mobs.Statue';
+  const columns: { label: Html; cell: (row: DepthRow) => Html }[] = [
+    { label: ctx.common('health'), cell: (row) => ltr(row.health) },
+    ...(statue
+      ? []
+      : [
+          {
+            label: ctx.text('meleeDamage'),
+            cell: (row: DepthRow) => (row.damage === null ? ltr('') : span(row.damage)),
+          },
+        ]),
+    { label: ctx.common('armor'), cell: (row) => range(0, row.armor) },
+    { label: ctx.common('experience'), cell: (row) => ltr(row.experience) },
+    { label: ctx.common('hitsYou'), cell: (row) => chances(row.hitsYou) },
+    { label: ctx.common('youHit'), cell: (row) => percent(row.youHit) },
+  ];
+  const rows = monster.byDepth ?? [];
+  const same = (cell: (row: DepthRow) => Html): boolean =>
+    new Set(rows.map((row) => cell(row).toString())).size === 1;
+  return {
+    fixed: columns.filter(({ cell }) => same(cell)),
+    moving: columns.filter(({ cell }) => !same(cell)),
+  };
+}
+
+// 每深一层生命多多少；不是均匀地变时返回 null。
+function healthStep(rows: readonly DepthRow[]): number | null {
+  const steps = new Set(
+    rows.slice(1).map((row, i) => {
+      const before = rows[i] ?? row;
+      return (row.health - before.health) / (row.depth - before.depth);
+    }),
+  );
+  const [step] = steps;
+  return steps.size === 1 && step !== undefined && step > 0 ? step : null;
+}
+
+function depthTables(monster: MonsterRow, data: Data, ctx: RenderContext): HtmlValue {
   if (monster.byDepth === undefined) {
     return null;
   }
-  const rows = monster.byDepth;
-  const mimic = monster.id === 'actors.mobs.Mimic';
-  const statue = monster.id === 'actors.mobs.Statue';
+  const all = monster.byDepth;
+  const long = all.length > EVERY;
+  const last = all.at(-1)?.depth;
+  const rows = long
+    ? all.filter(
+        ({ depth }) =>
+          depth % EVERY === 1 ||
+          depth === last ||
+          (monster.id === 'actors.mobs.Mimic' && depth === data.mimicFloors.king),
+      )
+    : all;
+  const { moving } = depthColumns(monster, ctx);
+  const step = healthStep(all);
   return html`${ctx.heading(ctx.text('byDepth'))}
+  ${long && html`<p>${ctx.text('betweenRows')}${step !== null && ctx.text('healthStep', { n: ltr(step) })}</p>`}
   ${table(
-    shown([
-      ctx.common('depth'),
-      ctx.common('health'),
-      !statue && ctx.text('meleeDamage'),
-      ctx.common('armor'),
-      mimic && ctx.common('experience'),
-    ]),
-    rows.map((row) =>
-      shown([
-        ltr(row.depth),
-        ltr(row.health),
-        row.damage !== null && span(row.damage),
-        range(0, row.armor),
-        mimic && ltr(row.experience),
-      ]),
-    ),
-  )}
-  ${table(
-    [ctx.common('depth'), ctx.common('hitsYou'), ctx.common('youHit')],
-    rows.map((row) => [ltr(row.depth), chances(row.hitsYou), percent(row.youHit)]),
+    [ctx.common('depth'), ...moving.map(({ label }) => label)],
+    rows.map((row) => [ltr(row.depth), ...moving.map(({ cell }) => cell(row))]),
   )}`;
 }
 
@@ -301,11 +378,17 @@ function floorTable(monster: MonsterRow, ctx: RenderContext): HtmlValue {
   );
 }
 
-function weaponTable(monster: MonsterRow, ctx: RenderContext): HtmlValue {
+function weaponTable(monster: MonsterRow, data: Data, ctx: RenderContext): HtmlValue {
   if (monster.weapons === undefined) {
     return null;
   }
-  return html`<p>${ctx.common('sampled')}</p>
+  return html`<p>
+      ${ctx.text('statueTable', {
+        chance: percent(data.statueUpgraded),
+        count: ltr(ASSUMED_STRENGTH_POTIONS.statue),
+        potion: ctx.link('items.potions.PotionOfStrength'),
+      })}
+    </p>
     ${table(
       [
         ctx.text('weapon'),
@@ -348,7 +431,10 @@ function dropSection(monster: MonsterRow, drops: readonly Drop[], ctx: RenderCon
     html`<li>
       ${ctx.link(drop.item)}
       ${percent(drop.chance)}${
-        drop.quantity !== null && [' · ', ctx.text('gold', { n: span(drop.quantity) })]
+        drop.quantity !== null && [
+          ' · ',
+          ctx.text(drop.item === 'items.Gold' ? 'gold' : 'pieces', { n: span(drop.quantity) }),
+        ]
       }${note && condition(drop)}
     </li>`;
   const category = own.filter((drop) => drop.viaCategory !== null);
@@ -361,7 +447,6 @@ function dropSection(monster: MonsterRow, drops: readonly Drop[], ctx: RenderCon
   const categoryKey = CATEGORY_KEYS[category[0]?.viaCategory ?? ''];
   const total = category.reduce((sum, drop) => sum + drop.chance, 0);
   return html`${ctx.heading(ctx.common('drops'))}
-  ${own.some((drop) => drop.sampled) && html`<p>${ctx.common('sampled')}</p>`}
   ${
     categoryKey !== undefined &&
     html`<p>${ctx.text(categoryKey)} ${percent(total)}${condition(category[0])}</p>
@@ -405,7 +490,7 @@ function section(monster: MonsterRow, data: Data, ctx: RenderContext): Html {
         </p>`
       }
       ${variant !== undefined && html`<p>${ctx.text('hasVariant', { variant: ctx.link(variant.id) })}</p>`}
-      ${where !== undefined && html`<p>${ctx.text(where, whereParams(monster, ctx))}</p>`}
+      ${where !== undefined && html`<p>${ctx.text(where, whereParams(monster, data, ctx))}</p>`}
       ${statTable(monster, ctx)}
       ${
         lines.length > 0 &&
@@ -413,15 +498,16 @@ function section(monster: MonsterRow, data: Data, ctx: RenderContext): Html {
           ${lines.map((line) => html`<li>${line}</li>`)}
         </ul>`
       }
-      ${rangedSection(monster, ctx)} ${weaponTable(monster, ctx)} ${depthTables(monster, ctx)}
-      ${floorTable(monster, ctx)} ${dropSection(monster, data.drops, ctx)}`,
+      ${rangedSection(monster, ctx)} ${weaponTable(monster, data, ctx)}
+      ${depthTables(monster, data, ctx)} ${floorTable(monster, ctx)}
+      ${dropSection(monster, data.drops, ctx)}`,
   );
 }
 
 export function render(data: Data, ctx: RenderContext): Html {
-  return html`${data.monsters.map((monster) => section(monster, data, ctx))}
+  return html`<p>${ctx.text('introHit')}</p>
+    ${data.monsters.map((monster) => section(monster, data, ctx))}
     ${ctx.heading(ctx.text('aboutFigures'))}
-    <p>${ctx.text('introHit')}</p>
     <p>${ctx.text('introResist')}</p>
     <p>${ctx.text('introLevel')}</p>
     <p>${ctx.text('introDuration', { ring: ctx.link('items.rings.RingOfElements') })}</p>`;

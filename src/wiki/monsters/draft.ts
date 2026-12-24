@@ -2,8 +2,9 @@ import type { Draft } from '../core/draft-format';
 
 export const draft = {
   introHit: {
-    en: 'Hit chances are against a warrior with no equipment whose level matches the floor shown. A monster that has not noticed you cannot dodge.',
-    'zh-Hans': '命中率对照的是不带任何装备、等级等于所写层数的战士。还没发现你的怪物不会闪避。',
+    en: 'Hit chances are against a warrior with no equipment whose level equals the floor named in each entry. A monster that has not noticed you cannot dodge.',
+    'zh-Hans':
+      '命中率对照的是不带任何装备、等级等于各条目所写层数的战士。还没发现你的怪物不会闪避。',
     rules: { files: ['logic/actors/Char.ts', 'logic/actors/mobs/Mob.ts'], digest: '73b63446c121' },
   },
   introResist: {
@@ -57,8 +58,8 @@ export const draft = {
     'zh-Hans': '命中率对照',
   },
   warrior: {
-    en: 'a level {level} warrior',
-    'zh-Hans': '{level} 级战士',
+    en: 'a level {level} warrior on floor {level}',
+    'zh-Hans': '第 {level} 层的 {level} 级战士',
   },
   experienceValue: {
     en: '{n}, up to hero level {level}',
@@ -148,9 +149,13 @@ export const draft = {
     rules: { files: ['logic/actors/mobs/Albino.ts'], digest: '611048efd8da' },
   },
   steal: {
-    en: 'While it carries nothing, a hit steals one of the items you are not wearing and it runs away. It drops the item when killed.',
-    'zh-Hans': '它手里没东西时，打中会偷走你一件没装备的物品并逃跑。杀死它会掉出来。',
-    rules: { files: ['logic/actors/mobs/Thief.ts'], digest: 'c273d1a51b1d' },
+    en: 'While it carries nothing, a hit steals something you are not wearing and it runs away. It takes the whole stack, or a whole bag with everything in it. It drops the loot when killed.',
+    'zh-Hans':
+      '它手里没东西时，打中会偷走你一样没装备的东西并逃跑：整叠一起拿走，也可能是整个小包连同里面的东西。杀死它会掉出来。',
+    rules: {
+      files: ['logic/actors/mobs/Thief.ts', 'logic/actors/hero/Belongings.ts'],
+      digest: '5687650dbd09',
+    },
   },
   fleeGold: {
     en: 'While running away it drops {n} gold on every weapon hit it takes.',
@@ -179,9 +184,13 @@ export const draft = {
     rules: { files: ['logic/actors/mobs/Spinner.ts'], digest: '1515fd626f2c' },
   },
   burn: {
-    en: 'Each hit has a {chance} chance to inflict {effect}.',
-    'zh-Hans': '每次打中有 {chance} 的概率附加{effect}状态。',
-    rules: { files: ['logic/actors/mobs/Elemental.ts'], digest: '58dce37357e6' },
+    en: 'Each hit has a {chance} chance to inflict {effect} for up to {burn} turns. It may go out sooner, more likely the less health you have, and water puts it out.',
+    'zh-Hans':
+      '每次打中有 {chance} 的概率附加{effect}状态，最多 {burn} 回合。可能提前熄灭，生命越少越容易熄；站进水里会熄灭。',
+    rules: {
+      files: ['logic/actors/mobs/Elemental.ts', 'logic/actors/buffs/Burning.ts'],
+      digest: 'c781f3d2d711',
+    },
   },
   frost: {
     en: 'Freezing it does {damage} damage.',
@@ -210,8 +219,9 @@ export const draft = {
     },
   },
   blink: {
-    en: 'From a few tiles away it can teleport to you, then has to wait before doing so again.',
-    'zh-Hans': '离你几格时能瞬移到你身边，之后要过一阵才能再用。',
+    en: 'While it can see where it is heading and that is more than {n} tiles away, it teleports there instead of walking. This takes no time, so it can attack at once. It must then walk {steps} steps before teleporting again.',
+    'zh-Hans':
+      '看得见要去的地方、距离又超过 {n} 格时，它直接瞬移过去。瞬移不花时间，落到你身边能马上出手。之后要走 {steps} 步才能再次瞬移。',
     rules: { files: ['logic/actors/mobs/Succubus.ts'], digest: '078dace1d740' },
   },
   keepAway: {
@@ -273,9 +283,9 @@ export const draft = {
     rules: { files: ['logic/actors/mobs/Eye.ts'], digest: '8be17cdc8dd0' },
   },
   curse: {
-    en: 'It recovers {n} health each turn, and its hits push you back a tile if that tile is free. When it dies the {ghost} returns in its place.',
+    en: 'It recovers {n} health each time it acts: every turn while attacking or standing still, but only every {turns} turns while walking. Its hits push you back a tile if that tile is free. When it dies the {ghost} returns in its place.',
     'zh-Hans':
-      '每回合回复 {n} 生命；打中时如果你身后的格子空着，会把你推过去。它死后原地变回{ghost}。',
+      '它每行动一次回复 {n} 生命：攻击或站着时每回合一次，移动时每 {turns} 回合一次。打中时如果你身后的格子空着，会把你推过去。它死后原地变回{ghost}。',
     rules: { files: ['logic/actors/mobs/CursePersonification.ts'], digest: '9293a8937ad6' },
   },
   mimicGold: {
@@ -284,12 +294,16 @@ export const draft = {
     rules: { files: ['logic/actors/mobs/Mimic.ts'], digest: '6dd45c1f38c4' },
   },
   statueHit: {
-    en: 'It stays still until it takes damage or is affected by {terror} or {amok}. Its damage, speed and accuracy come from the weapon it holds, which is enchanted. The weapon table is for weapons without upgrades.',
+    en: 'It stays still until it takes damage, is affected by {terror} or {amok}, or is put to sleep by the {lullaby}. Its damage, speed and accuracy come from the weapon it holds, which is enchanted.',
     'zh-Hans':
-      '受到伤害或被施加{terror}、{amok}状态以前它一动不动。伤害、攻击速度和精准取决于手里那件带附魔的武器。武器表按没强化过的算。',
+      '受到伤害、被施加{terror}或{amok}状态、或者被{lullaby}催眠以前，它一动不动。伤害、攻击速度和精准取决于手里那件带附魔的武器。',
     rules: {
-      files: ['logic/actors/mobs/Statue.ts', 'logic/actors/mobs/Mob.ts'],
-      digest: 'ff5322d09aa1',
+      files: [
+        'logic/actors/mobs/Statue.ts',
+        'logic/actors/mobs/Mob.ts',
+        'logic/items/scrolls/ScrollOfLullaby.ts',
+      ],
+      digest: '5b0835fafcf8',
     },
   },
   whereStatue: {
@@ -306,14 +320,17 @@ export const draft = {
     },
   },
   whereWraith: {
-    en: 'Rises around a tombstone when it is opened, or out of remains that hold a cursed item.',
-    'zh-Hans': '打开墓碑时在周围出现；翻到带诅咒物品的遗骨时也会出现。',
-    rules: { files: ['logic/items/Heap.ts'], digest: '70845c6e347b' },
+    en: 'When you open a tombstone, one rises on each free tile above, below and beside you. Remains holding a cursed item release one where they lie.',
+    'zh-Hans': '打开墓碑时，你上下左右的空格各出现一只；翻到带诅咒物品的遗骨时，在遗骨处出现一只。',
+    rules: {
+      files: ['logic/items/Heap.ts', 'logic/actors/mobs/Wraith.ts'],
+      digest: '2b976e356e32',
+    },
   },
   whereMimic: {
-    en: 'Poses as a chest from floor {depth} down, including some in the {treasury} and one in the {ratKing}. It drops what the chest held.',
+    en: 'Some chests are mimics: ordinary chests from floor {from} down, some in the {treasury} (even on floor {first}), and one in the {ratKing} on floor {king}. It drops what the chest held.',
     'zh-Hans':
-      '从第 {depth} 层起伪装成箱子，{treasury}里有时有，{ratKing}里有一个。死后掉出箱子里原有的东西。',
+      '有些箱子其实是它：第 {from} 层起的普通箱子；{treasury}里的箱子有时也是（第 {first} 层也可能）；第 {king} 层的{ratKing}里有一个。死后掉出箱子里原有的东西。',
     rules: {
       files: [
         'logic/levels/RegularLevel.ts',
@@ -373,8 +390,17 @@ export const draft = {
     rules: { files: ['logic/actors/mobs/Mob.ts'], digest: 'f55532e0aeee' },
   },
   'source.Electricity': {
-    en: 'lightning',
-    'zh-Hans': '电击',
+    en: 'lightning (from the {wand}, the {shock} weapon, the {potential} armor and the {trap})',
+    'zh-Hans': '电击（{wand}、{shock}、{potential}和{trap}）',
+    rules: {
+      files: [
+        'logic/levels/traps/LightningTrap.ts',
+        'logic/items/wands/WandOfLightning.ts',
+        'logic/items/weapon/enchantments/Shock.ts',
+        'logic/items/armor/glyphs/Potential.ts',
+      ],
+      digest: 'b6f6baa30ed2',
+    },
   },
   'source.ToxicGas': {
     en: 'toxic gas',
@@ -408,5 +434,38 @@ export const draft = {
       files: ['logic/actors/mobs/npcs/Ghost.ts', 'logic/actors/mobs/FetidRat.ts'],
       digest: '845f46863d86',
     },
+  },
+  statueTable: {
+    en: 'The table shows weapons without upgrades; a statue holds an upgraded one {chance} of the time and then does more damage. Figures assume {count} of {potion} have appeared so far.',
+    'zh-Hans':
+      '表里是没强化过的数值；雕像有 {chance} 的概率拿着强化过的武器，伤害更高。按本局已出现过 {count} 瓶{potion}算。',
+    rules: {
+      files: ['logic/actors/mobs/Statue.ts', 'logic/items/Generator.ts'],
+      digest: '09b32a987593',
+    },
+  },
+  betweenRows: {
+    en: 'The table lists only some floors; the others are close to the neighbouring rows. ',
+    'zh-Hans': '表里只列一部分层数，其余各层的数值和相邻的行相近。',
+  },
+  healthStep: {
+    en: 'Health rises by {n} each floor.',
+    'zh-Hans': '每深一层生命多 {n}。',
+    rules: {
+      files: [
+        'logic/actors/mobs/Mimic.ts',
+        'logic/actors/mobs/Statue.ts',
+        'logic/actors/mobs/Piranha.ts',
+      ],
+      digest: '9d9b777ad1c5',
+    },
+  },
+  pieces: {
+    en: '{n} of them',
+    'zh-Hans': '{n} 个',
+  },
+  enchantEffect: {
+    en: 'the {name} enchantment',
+    'zh-Hans': '{name}附魔的效果',
   },
 } satisfies Draft;

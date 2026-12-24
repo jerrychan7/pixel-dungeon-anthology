@@ -2,15 +2,18 @@
 
 import { Frost } from '@logic/actors/buffs/Frost';
 import { Buff } from '@logic/actors/buffs/Buff';
+import { Burning } from '@logic/actors/buffs/Burning';
+import { HeapType } from '@logic/items/HeapType';
+import { RegularLevel } from '@logic/levels/RegularLevel';
 import { Dungeon } from '@logic/Dungeon';
 import { Food } from '@logic/items/food/Food';
 import { ShortSword } from '@logic/items/weapon/melee/ShortSword';
 import { Terrain } from '@logic/levels/Terrain';
 import { buffsOn, putTarget, type Target } from '../core/measure';
-import { settle } from '../core/scene';
+import { openScene, settle } from '../core/scene';
 import type { Range } from '../core/types';
 import { bounds, chanceThat, observe, rangeOf, walk } from '../core/walk';
-import { placed, type Placed, round } from './probe';
+import { numberOf, placed, type Placed, round } from './probe';
 import { attackTime, hitRates } from './stats';
 
 /** 攻击打中时挂给英雄的状态。 */
@@ -281,4 +284,41 @@ export function shadowBoltWeakness(depth: number): Inflicted {
     turns: seen(found.map((one) => one.turns)),
     asStrongAsHit: false,
   };
+}
+
+/** 火焰烧几回合（没戴元素戒指时）。 */
+export function burnTurns(): number {
+  return Burning.duration(openScene().hero);
+}
+
+/** 魅魔瞬移：距离超过几格才瞬移，之后要正常走几步才能再瞬移。 */
+export function blink(id: string, depth: number): { over: number; steps: number } {
+  for (let distance = 2; distance < 10; distance += 1) {
+    const { scene, mob } = placed(id, { depth }, distance);
+    mob.getCloser(scene.hero.pos);
+    // 瞬移后记下还要走几步；普通的一步只会让它减小。
+    const steps = numberOf(mob, 'delay');
+    if (steps > 0) {
+      return { over: distance - 1, steps };
+    }
+  }
+  throw new Error('没有试出瞬移。');
+}
+
+/** 普通箱子从第几层起可能是宝箱怪。 */
+export function mimicChestDepth(): number {
+  const roll: unknown = Reflect.get(RegularLevel, 'randomHeapType');
+  if (typeof roll !== 'function') {
+    throw new TypeError('RegularLevel 没有 randomHeapType。');
+  }
+  for (let depth = 1; depth < 26; depth += 1) {
+    const result = walk(
+      () => openScene({ depth }),
+      () => String(Reflect.apply(roll, RegularLevel, [])),
+    );
+    if (result.outcomes.some(({ value }) => value === HeapType.MIMIC)) {
+      return depth;
+    }
+  }
+  throw new Error('没有哪一层的箱子会是宝箱怪。');
 }

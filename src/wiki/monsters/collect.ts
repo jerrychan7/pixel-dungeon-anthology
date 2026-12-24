@@ -1,8 +1,6 @@
 // 普通怪物的取数。一种怪一行；数值随层数变的另外按层列出。
 
-import { mobVariants } from '@content/Bestiary';
-import { classOfId } from '@logic/class-ids';
-import { Weapon } from '@logic/items/weapon/Weapon';
+import { mobChances, mobVariants } from '@content/Bestiary';
 import { ANCHORS } from '../core/anchors';
 import { firstDepth, hitChance, referenceScene } from '../core/hit-chance';
 import { cellAt } from '../core/measure';
@@ -15,12 +13,13 @@ import {
   type Loot,
   lootByGeneration,
   lootOf,
+  newWeapon,
   roseLoot,
   statueWeapons,
   tokenLoot,
-  weaponLoot,
+  skeletonLoot,
 } from './drops';
-import { floorsOf, REGULAR_DEPTHS, variantChance } from './floors';
+import { type Floor, floorsOf, REGULAR_DEPTHS, variantChance } from './floors';
 import { newMob, placed, round, setUp } from './probe';
 import {
   disarm,
@@ -30,6 +29,9 @@ import {
   goldStolen,
   goldWhenHit,
   inflicted,
+  mimicChestDepth,
+  blink,
+  burnTurns,
   ranged,
   type Inflicted,
   type Ranged,
@@ -45,11 +47,22 @@ export const MONSTERS: readonly string[] = Object.entries(ANCHORS)
   .filter(([, [page]]) => page === 'monsters')
   .map(([id]) => id);
 
+// 鼠王房在第一个首领那一层。
+const KING_DEPTH = Number(
+  Object.entries(mobChances).find(([, list]) =>
+    list.some(({ id }) => id === 'actors.mobs.Goo'),
+  )?.[0],
+);
+
+// 占比不到这个数的层不拿来当对照。
+const COMMON_SHARE = 0.05;
+
 // 数值随层数变的怪物，和它们会出现的层。
 const BY_DEPTH: Readonly<Record<string, readonly number[]>> = {
   // 幽灵的任务只在第 2 到 4 层出现（Ghost.spawn），化身和任务同层。
   'actors.mobs.CursePersonification': [2, 3, 4],
-  'actors.mobs.Mimic': REGULAR_DEPTHS.filter((depth) => depth > 1),
+  // 宝库里的那只在第 1 层也有；首领层里只有鼠王房那一层有。
+  'actors.mobs.Mimic': [...REGULAR_DEPTHS, KING_DEPTH].toSorted((a, b) => a - b),
   'actors.mobs.Statue': REGULAR_DEPTHS,
   'actors.mobs.Piranha': REGULAR_DEPTHS,
   'actors.mobs.Wraith': REGULAR_DEPTHS,
@@ -72,15 +85,6 @@ function statueRow(depth: number, weapons: readonly Loot[]) {
     return round(hitChance(mob.attackSkill(scene.hero), scene.hero.defenseSkill(mob)));
   });
   return { min: Math.min(...rates), max: Math.max(...rates) };
-}
-
-function newWeapon(id: string): Weapon {
-  const cl = classOfId(id);
-  const made: unknown = cl === null ? null : Reflect.construct(cl, []);
-  if (!(made instanceof Weapon)) {
-    throw new TypeError(`${id} 不是武器。`);
-  }
-  return made;
 }
 
 /** 雕像拿着每种没强化过的武器时的数值。 */
@@ -133,11 +137,15 @@ const brutes: Extra = (id, depth) => ({ enraged: enraged(id, depth) });
 const EXTRAS: Readonly<Record<string, Extra>> = {
   Albino: attacks,
   Spinner: attacks,
-  Succubus: attacks,
+  Succubus: (id, depth) => ({ ...attacks(id, depth), blink: blink(id, depth) }),
   Scorpio: attacks,
   Thief: thief,
   Bandit: thief,
-  Elemental: (id, depth) => ({ ...attacks(id, depth), frostDamage: frostDamage(id, depth) }),
+  Elemental: (id, depth) => ({
+    ...attacks(id, depth),
+    frostDamage: frostDamage(id, depth),
+    burnTurns: burnTurns(),
+  }),
   Acidic: (id, depth) => ({ ...attacks(id, depth), splash: splash(id, depth) }),
   Senior: (id, depth) => ({ ...attacks(id, depth), disarm: disarm(id, depth) }),
   Monk: (id, depth) => ({ disarm: disarm(id, depth) }),
@@ -158,6 +166,8 @@ const EXTRAS: Readonly<Record<string, Extra>> = {
 interface Extras {
   readonly inflicts?: readonly Inflicted[];
   readonly gold?: number;
+  readonly blink?: ReturnType<typeof blink>;
+  readonly burnTurns?: number;
   readonly zap?: Ranged;
   readonly enraged?: ReturnType<typeof enraged>;
   readonly frostDamage?: Range;
@@ -177,7 +187,7 @@ function extras(id: string, depth: number): Extras {
 function lootFor(id: string, depths: readonly number[], weapons: readonly Loot[]): Loot[] {
   switch (id) {
     case 'actors.mobs.Skeleton':
-      return weaponLoot(id, Math.min(...depths));
+      return skeletonLoot(id, Math.min(...depths));
     case 'actors.mobs.Statue':
       return [...weapons];
     // 掉的是身上原有的东西，和种类无关。
@@ -196,14 +206,22 @@ interface Optional extends Extras {
   readonly youHit?: number;
 }
 
+// 命中率对照第一个常见的层；稀有变种跟它的常见种。没有固定层数的怪物 firstDepth 返回 null。
+function comparedDepth(
+  floors: readonly Floor[] | undefined,
+  id: string,
+  depths: readonly number[],
+): number {
+  const usual = floors?.find(({ chance }) => chance >= COMMON_SHARE);
+  return usual?.depth ?? firstDepth(id) ?? Math.min(...depths);
+}
+
 function row(id: string, floors: ReturnType<typeof floorsOf>, weapons: readonly Loot[]) {
   const common = variantOf(id);
   const own = floors.get(id) ?? [];
   const table = BY_DEPTH[id];
-  // 没有固定出现层数的怪物返回 null。
-  const first = firstDepth(id);
   const depths = table ?? (own.length > 0 ? own.map(({ depth }) => depth) : QUEST_DEPTHS);
-  const depth = first ?? Math.min(...depths);
+  const depth = comparedDepth(floors.get(common ?? id), id, depths);
   const stats = basics(id, depth);
   const [firstFloor] = own;
   const optional: Optional = {
@@ -336,9 +354,11 @@ function buffSources(monsters: readonly MonsterRow[]): BuffSource[] {
 
 export function collect() {
   const floors = floorsOf();
-  const weapons = statueWeapons();
-  const monsters = MONSTERS.map((id) => row(id, floors, weapons));
+  const statue = statueWeapons();
+  const monsters = MONSTERS.map((id) => row(id, floors, statue.loot));
   return {
+    statueUpgraded: statue.upgraded,
+    mimicFloors: { chests: mimicChestDepth(), king: KING_DEPTH },
     monsters,
     drops: [...monsters.flatMap(dropsOf), ...questDrops()],
     buffSources: buffSources(monsters),

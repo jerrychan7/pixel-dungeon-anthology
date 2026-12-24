@@ -1,4 +1,9 @@
 {
+  "statueUpgraded": 0.23787,
+  "mimicFloors": {
+    "chests": 2,
+    "king": 5
+  },
   "monsters": [
     {
       "hitsYou": 0.6875,
@@ -178,8 +183,8 @@
       ]
     },
     {
-      "hitsYou": 0.70833,
-      "youHit": 0.79167,
+      "hitsYou": 0.58333,
+      "youHit": 0.83333,
       "splits": 2,
       "byGeneration": [
         {
@@ -217,7 +222,7 @@
       },
       "attackTime": 1,
       "maxLevel": 10,
-      "reference": 3,
+      "reference": 6,
       "floors": [
         {
           "depth": 3,
@@ -256,8 +261,8 @@
       ]
     },
     {
-      "hitsYou": 0.66667,
-      "youHit": 0.65385,
+      "hitsYou": 0.58333,
+      "youHit": 0.7,
       "explosion": {
         "min": 3,
         "max": 8
@@ -278,7 +283,7 @@
       },
       "attackTime": 1,
       "maxLevel": 10,
-      "reference": 4,
+      "reference": 6,
       "floors": [
         {
           "depth": 4,
@@ -305,100 +310,115 @@
       "variantChance": null,
       "loot": [
         {
-          "item": "items.weapon.melee.Quarterstaff",
-          "chance": 0.0249,
-          "sampled": true,
-          "quantity": null
+          "item": "items.weapon.missiles.Shuriken",
+          "chance": 0.02314,
+          "sampled": false,
+          "quantity": {
+            "min": 5,
+            "max": 14
+          }
         },
         {
-          "item": "items.weapon.missiles.Shuriken",
-          "chance": 0.0247,
-          "sampled": true,
+          "item": "items.weapon.melee.Quarterstaff",
+          "chance": 0.0229,
+          "sampled": false,
           "quantity": null
         },
         {
           "item": "items.weapon.melee.Spear",
-          "chance": 0.0233,
-          "sampled": true,
+          "chance": 0.0229,
+          "sampled": false,
           "quantity": null
         },
         {
           "item": "items.weapon.missiles.CurareDart",
-          "chance": 0.01745,
-          "sampled": true,
+          "chance": 0.01794,
+          "sampled": false,
+          "quantity": {
+            "min": 2,
+            "max": 4
+          }
+        },
+        {
+          "item": "items.weapon.missiles.IncendiaryDart",
+          "chance": 0.01794,
+          "sampled": false,
+          "quantity": {
+            "min": 3,
+            "max": 5
+          }
+        },
+        {
+          "item": "items.weapon.melee.Mace",
+          "chance": 0.01695,
+          "sampled": false,
           "quantity": null
         },
         {
           "item": "items.weapon.melee.Sword",
-          "chance": 0.0173,
-          "sampled": true,
-          "quantity": null
-        },
-        {
-          "item": "items.weapon.melee.Mace",
-          "chance": 0.01635,
-          "sampled": true,
-          "quantity": null
-        },
-        {
-          "item": "items.weapon.missiles.IncendiaryDart",
-          "chance": 0.0159,
-          "sampled": true,
-          "quantity": null
-        },
-        {
-          "item": "items.weapon.melee.Knuckles",
-          "chance": 0.0152,
-          "sampled": true,
+          "chance": 0.01695,
+          "sampled": false,
           "quantity": null
         },
         {
           "item": "items.weapon.melee.Dagger",
-          "chance": 0.01385,
-          "sampled": true,
+          "chance": 0.01378,
+          "sampled": false,
+          "quantity": null
+        },
+        {
+          "item": "items.weapon.melee.Knuckles",
+          "chance": 0.01378,
+          "sampled": false,
           "quantity": null
         },
         {
           "item": "items.weapon.missiles.Javelin",
-          "chance": 0.01235,
-          "sampled": true,
+          "chance": 0.01227,
+          "sampled": false,
+          "quantity": {
+            "min": 5,
+            "max": 14
+          }
+        },
+        {
+          "item": "items.weapon.melee.BattleAxe",
+          "chance": 0.00705,
+          "sampled": false,
           "quantity": null
         },
         {
           "item": "items.weapon.melee.Longsword",
-          "chance": 0.0084,
-          "sampled": true,
-          "quantity": null
-        },
-        {
-          "item": "items.weapon.melee.BattleAxe",
-          "chance": 0.0068,
-          "sampled": true,
+          "chance": 0.00705,
+          "sampled": false,
           "quantity": null
         },
         {
           "item": "items.weapon.missiles.Tamahawk",
-          "chance": 0.00465,
-          "sampled": true,
-          "quantity": null
+          "chance": 0.00458,
+          "sampled": false,
+          "quantity": {
+            "min": 5,
+            "max": 11
+          }
         },
         {
           "item": "items.weapon.melee.Glaive",
-          "chance": 0.00175,
-          "sampled": true,
+          "chance": 0.00138,
+          "sampled": false,
           "quantity": null
         },
         {
           "item": "items.weapon.melee.WarHammer",
-          "chance": 0.0013,
-          "sampled": true,
+          "chance": 0.00138,
+          "sampled": false,
           "quantity": null
         }
       ]
     },
     {
-      "hitsYou": 0.66667,
-      "youHit": 0.53846,
+      "hitsYou": 0.58333,
+      "youHit": 0.6,
       "inflicts": [],
       "gold": 1,
       "id": "actors.mobs.Thief",
@@ -415,7 +435,7 @@
       },
       "attackTime": 0.5,
       "maxLevel": 10,
-      "reference": 4,
+      "reference": 6,
       "floors": [
         {
           "depth": 4,
@@ -450,8 +470,8 @@
       ]
     },
     {
-      "hitsYou": 0.66667,
-      "youHit": 0.53846,
+      "hitsYou": 0.58333,
+      "youHit": 0.6,
       "inflicts": [
         {
           "buff": "actors.buffs.Blindness",
@@ -478,7 +498,7 @@
       },
       "attackTime": 0.5,
       "maxLevel": 10,
-      "reference": 4,
+      "reference": 6,
       "floors": [
         {
           "depth": 4,
@@ -513,8 +533,8 @@
       ]
     },
     {
-      "hitsYou": 0.54545,
-      "youHit": 0.73333,
+      "hitsYou": 0.5,
+      "youHit": 0.75,
       "zap": {
         "damage": {
           "min": 2,
@@ -525,7 +545,7 @@
           "max": 16
         },
         "attackTime": 2,
-        "hitsYou": 0.77273
+        "hitsYou": 0.75
       },
       "id": "actors.mobs.Shaman",
       "health": 18,
@@ -543,7 +563,7 @@
       },
       "attackTime": 1,
       "maxLevel": 14,
-      "reference": 6,
+      "reference": 7,
       "floors": [
         {
           "depth": 6,
@@ -642,17 +662,15 @@
       ]
     },
     {
-      "hitsYou": 0.625,
-      "youHit": 0.55882,
+      "hitsYou": 0.53125,
+      "youHit": 0.625,
       "id": "actors.mobs.Bat",
       "health": 30,
       "armor": 4,
       "experience": 7,
       "speed": 2,
       "flying": true,
-      "resistances": [
-        "items.weapon.enchantments.Leech"
-      ],
+      "resistances": [],
       "immunities": [],
       "damage": {
         "min": 6,
@@ -660,7 +678,7 @@
       },
       "attackTime": 1,
       "maxLevel": 15,
-      "reference": 8,
+      "reference": 11,
       "floors": [
         {
           "depth": 8,
@@ -699,8 +717,8 @@
       ]
     },
     {
-      "hitsYou": 0.675,
-      "youHit": 0.58333,
+      "hitsYou": 0.625,
+      "youHit": 0.625,
       "enraged": {
         "below": 10,
         "damage": {
@@ -724,7 +742,7 @@
       },
       "attackTime": 1,
       "maxLevel": 15,
-      "reference": 9,
+      "reference": 11,
       "floors": [
         {
           "depth": 9,
@@ -762,8 +780,8 @@
       ]
     },
     {
-      "hitsYou": 0.675,
-      "youHit": 0.45,
+      "hitsYou": 0.625,
+      "youHit": 0.5,
       "enraged": {
         "below": 10,
         "damage": {
@@ -787,7 +805,7 @@
       },
       "attackTime": 1,
       "maxLevel": 15,
-      "reference": 9,
+      "reference": 11,
       "floors": [
         {
           "depth": 9,
@@ -883,8 +901,8 @@
       ]
     },
     {
-      "hitsYou": 0.66,
-      "youHit": 0.54545,
+      "hitsYou": 0.6,
+      "youHit": 0.6,
       "inflicts": [
         {
           "buff": "actors.buffs.Burning",
@@ -900,6 +918,7 @@
         "min": 1,
         "max": 43
       },
+      "burnTurns": 8,
       "id": "actors.mobs.Elemental",
       "health": 65,
       "armor": 5,
@@ -919,7 +938,7 @@
       },
       "attackTime": 1,
       "maxLevel": 20,
-      "reference": 13,
+      "reference": 16,
       "floors": [
         {
           "depth": 13,
@@ -958,8 +977,8 @@
       ]
     },
     {
-      "hitsYou": 0.7,
-      "youHit": 0.38333,
+      "hitsYou": 0.66667,
+      "youHit": 0.41667,
       "disarm": 0.16667,
       "id": "actors.mobs.Monk",
       "health": 70,
@@ -978,7 +997,7 @@
       },
       "attackTime": 0.5,
       "maxLevel": 21,
-      "reference": 14,
+      "reference": 16,
       "floors": [
         {
           "depth": 14,
@@ -1013,8 +1032,8 @@
       ]
     },
     {
-      "hitsYou": 0.7,
-      "youHit": 0.38333,
+      "hitsYou": 0.66667,
+      "youHit": 0.41667,
       "inflicts": [
         {
           "buff": "actors.buffs.Paralysis",
@@ -1044,7 +1063,7 @@
       },
       "attackTime": 0.5,
       "maxLevel": 21,
-      "reference": 14,
+      "reference": 16,
       "floors": [
         {
           "depth": 14,
@@ -1240,8 +1259,8 @@
       "loot": []
     },
     {
-      "hitsYou": 0.7125,
-      "youHit": 0.55357,
+      "hitsYou": 0.675,
+      "youHit": 0.59677,
       "inflicts": [
         {
           "buff": "actors.buffs.Charm",
@@ -1253,15 +1272,17 @@
           "asStrongAsHit": false
         }
       ],
+      "blink": {
+        "over": 2,
+        "steps": 5
+      },
       "id": "actors.mobs.Succubus",
       "health": 80,
       "armor": 10,
       "experience": 12,
       "speed": 1,
       "flying": false,
-      "resistances": [
-        "items.weapon.enchantments.Leech"
-      ],
+      "resistances": [],
       "immunities": [
         "Sleep"
       ],
@@ -1271,7 +1292,7 @@
       },
       "attackTime": 1,
       "maxLevel": 25,
-      "reference": 19,
+      "reference": 22,
       "floors": [
         {
           "depth": 19,
@@ -1321,8 +1342,7 @@
       "flying": true,
       "resistances": [
         "items.wands.WandOfDisintegration",
-        "items.weapon.enchantments.Death",
-        "items.weapon.enchantments.Leech"
+        "items.weapon.enchantments.Death"
       ],
       "immunities": [
         "actors.buffs.Terror"
@@ -1377,7 +1397,6 @@
       "speed": 1,
       "flying": false,
       "resistances": [
-        "items.weapon.enchantments.Leech",
         "actors.buffs.Poison"
       ],
       "immunities": [],
@@ -1440,7 +1459,6 @@
       "speed": 1,
       "flying": false,
       "resistances": [
-        "items.weapon.enchantments.Leech",
         "actors.buffs.Poison"
       ],
       "immunities": [],
@@ -1587,6 +1605,21 @@
     {
       "byDepth": [
         {
+          "depth": 1,
+          "health": 16,
+          "armor": 0,
+          "experience": 2,
+          "damage": {
+            "min": 1,
+            "max": 4
+          },
+          "hitsYou": {
+            "min": 0.75,
+            "max": 0.75
+          },
+          "youHit": 0.75
+        },
+        {
           "depth": 2,
           "health": 20,
           "armor": 0,
@@ -1630,6 +1663,21 @@
             "max": 0.69231
           },
           "youHit": 0.76923
+        },
+        {
+          "depth": 5,
+          "health": 32,
+          "armor": 0,
+          "experience": 3,
+          "damage": {
+            "min": 3,
+            "max": 8
+          },
+          "hitsYou": {
+            "min": 0.67857,
+            "max": 0.67857
+          },
+          "youHit": 0.75
         },
         {
           "depth": 6,
@@ -1865,7 +1913,7 @@
         }
       },
       "id": "actors.mobs.Mimic",
-      "health": 20,
+      "health": 16,
       "armor": 0,
       "experience": 2,
       "speed": 1,
@@ -1875,8 +1923,8 @@
         "items.scrolls.ScrollOfPsionicBlast"
       ],
       "damage": {
-        "min": 2,
-        "max": 5
+        "min": 1,
+        "max": 4
       },
       "attackTime": 1,
       "maxLevel": 30,
@@ -2120,7 +2168,7 @@
       "weapons": [
         {
           "weapon": "items.weapon.melee.Mace",
-          "chance": 0.2032,
+          "chance": 0.19508,
           "damage": {
             "min": 3,
             "max": 12
@@ -2130,7 +2178,7 @@
         },
         {
           "weapon": "items.weapon.melee.Sword",
-          "chance": 0.1868,
+          "chance": 0.19508,
           "damage": {
             "min": 3,
             "max": 16
@@ -2139,18 +2187,8 @@
           "accuracy": 1
         },
         {
-          "weapon": "items.weapon.melee.Longsword",
-          "chance": 0.1356,
-          "damage": {
-            "min": 4,
-            "max": 22
-          },
-          "attackTime": 1,
-          "accuracy": 1
-        },
-        {
           "weapon": "items.weapon.melee.BattleAxe",
-          "chance": 0.1258,
+          "chance": 0.13069,
           "damage": {
             "min": 4,
             "max": 18
@@ -2159,8 +2197,18 @@
           "accuracy": 1.2
         },
         {
+          "weapon": "items.weapon.melee.Longsword",
+          "chance": 0.13069,
+          "damage": {
+            "min": 4,
+            "max": 22
+          },
+          "attackTime": 1,
+          "accuracy": 1
+        },
+        {
           "weapon": "items.weapon.melee.Quarterstaff",
-          "chance": 0.101,
+          "chance": 0.09987,
           "damage": {
             "min": 2,
             "max": 12
@@ -2170,7 +2218,7 @@
         },
         {
           "weapon": "items.weapon.melee.Spear",
-          "chance": 0.097,
+          "chance": 0.09987,
           "damage": {
             "min": 2,
             "max": 18
@@ -2180,7 +2228,7 @@
         },
         {
           "weapon": "items.weapon.melee.Glaive",
-          "chance": 0.051,
+          "chance": 0.04769,
           "damage": {
             "min": 5,
             "max": 30
@@ -2190,7 +2238,7 @@
         },
         {
           "weapon": "items.weapon.melee.WarHammer",
-          "chance": 0.0442,
+          "chance": 0.04769,
           "damage": {
             "min": 5,
             "max": 24
@@ -2200,7 +2248,7 @@
         },
         {
           "weapon": "items.weapon.melee.Dagger",
-          "chance": 0.0278,
+          "chance": 0.02667,
           "damage": {
             "min": 1,
             "max": 8
@@ -2210,7 +2258,7 @@
         },
         {
           "weapon": "items.weapon.melee.Knuckles",
-          "chance": 0.0276,
+          "chance": 0.02667,
           "damage": {
             "min": 1,
             "max": 5
@@ -2231,9 +2279,7 @@
         "items.weapon.enchantments.Death",
         "items.scrolls.ScrollOfPsionicBlast"
       ],
-      "immunities": [
-        "items.weapon.enchantments.Leech"
-      ],
+      "immunities": [],
       "damage": {
         "min": 1,
         "max": 5
@@ -2247,62 +2293,62 @@
       "loot": [
         {
           "item": "items.weapon.melee.Mace",
-          "chance": 0.2032,
-          "sampled": true,
+          "chance": 0.19508,
+          "sampled": false,
           "quantity": null
         },
         {
           "item": "items.weapon.melee.Sword",
-          "chance": 0.1868,
-          "sampled": true,
-          "quantity": null
-        },
-        {
-          "item": "items.weapon.melee.Longsword",
-          "chance": 0.1356,
-          "sampled": true,
+          "chance": 0.19508,
+          "sampled": false,
           "quantity": null
         },
         {
           "item": "items.weapon.melee.BattleAxe",
-          "chance": 0.1258,
-          "sampled": true,
+          "chance": 0.13069,
+          "sampled": false,
+          "quantity": null
+        },
+        {
+          "item": "items.weapon.melee.Longsword",
+          "chance": 0.13069,
+          "sampled": false,
           "quantity": null
         },
         {
           "item": "items.weapon.melee.Quarterstaff",
-          "chance": 0.101,
-          "sampled": true,
+          "chance": 0.09987,
+          "sampled": false,
           "quantity": null
         },
         {
           "item": "items.weapon.melee.Spear",
-          "chance": 0.097,
-          "sampled": true,
+          "chance": 0.09987,
+          "sampled": false,
           "quantity": null
         },
         {
           "item": "items.weapon.melee.Glaive",
-          "chance": 0.051,
-          "sampled": true,
+          "chance": 0.04769,
+          "sampled": false,
           "quantity": null
         },
         {
           "item": "items.weapon.melee.WarHammer",
-          "chance": 0.0442,
-          "sampled": true,
+          "chance": 0.04769,
+          "sampled": false,
           "quantity": null
         },
         {
           "item": "items.weapon.melee.Dagger",
-          "chance": 0.0278,
-          "sampled": true,
+          "chance": 0.02667,
+          "sampled": false,
           "quantity": null
         },
         {
           "item": "items.weapon.melee.Knuckles",
-          "chance": 0.0276,
-          "sampled": true,
+          "chance": 0.02667,
+          "sampled": false,
           "quantity": null
         }
       ]
@@ -2994,12 +3040,15 @@
     },
     {
       "source": "actors.mobs.Skeleton",
-      "item": "items.weapon.melee.Quarterstaff",
+      "item": "items.weapon.missiles.Shuriken",
       "how": "kill",
-      "chance": 0.0249,
-      "sampled": true,
+      "chance": 0.02314,
+      "sampled": false,
       "viaCategory": "WEAPON",
-      "quantity": null,
+      "quantity": {
+        "min": 5,
+        "max": 14
+      },
       "condition": {
         "draft": "monsters",
         "key": "ifSkeletonWeapon",
@@ -3014,10 +3063,10 @@
     },
     {
       "source": "actors.mobs.Skeleton",
-      "item": "items.weapon.missiles.Shuriken",
+      "item": "items.weapon.melee.Quarterstaff",
       "how": "kill",
-      "chance": 0.0247,
-      "sampled": true,
+      "chance": 0.0229,
+      "sampled": false,
       "viaCategory": "WEAPON",
       "quantity": null,
       "condition": {
@@ -3036,8 +3085,8 @@
       "source": "actors.mobs.Skeleton",
       "item": "items.weapon.melee.Spear",
       "how": "kill",
-      "chance": 0.0233,
-      "sampled": true,
+      "chance": 0.0229,
+      "sampled": false,
       "viaCategory": "WEAPON",
       "quantity": null,
       "condition": {
@@ -3056,8 +3105,54 @@
       "source": "actors.mobs.Skeleton",
       "item": "items.weapon.missiles.CurareDart",
       "how": "kill",
-      "chance": 0.01745,
-      "sampled": true,
+      "chance": 0.01794,
+      "sampled": false,
+      "viaCategory": "WEAPON",
+      "quantity": {
+        "min": 2,
+        "max": 4
+      },
+      "condition": {
+        "draft": "monsters",
+        "key": "ifSkeletonWeapon",
+        "params": {
+          "count": 3,
+          "potion": {
+            "entry": "items.potions.PotionOfStrength"
+          },
+          "level": 12
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.Skeleton",
+      "item": "items.weapon.missiles.IncendiaryDart",
+      "how": "kill",
+      "chance": 0.01794,
+      "sampled": false,
+      "viaCategory": "WEAPON",
+      "quantity": {
+        "min": 3,
+        "max": 5
+      },
+      "condition": {
+        "draft": "monsters",
+        "key": "ifSkeletonWeapon",
+        "params": {
+          "count": 3,
+          "potion": {
+            "entry": "items.potions.PotionOfStrength"
+          },
+          "level": 12
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.Skeleton",
+      "item": "items.weapon.melee.Mace",
+      "how": "kill",
+      "chance": 0.01695,
+      "sampled": false,
       "viaCategory": "WEAPON",
       "quantity": null,
       "condition": {
@@ -3076,68 +3171,8 @@
       "source": "actors.mobs.Skeleton",
       "item": "items.weapon.melee.Sword",
       "how": "kill",
-      "chance": 0.0173,
-      "sampled": true,
-      "viaCategory": "WEAPON",
-      "quantity": null,
-      "condition": {
-        "draft": "monsters",
-        "key": "ifSkeletonWeapon",
-        "params": {
-          "count": 3,
-          "potion": {
-            "entry": "items.potions.PotionOfStrength"
-          },
-          "level": 12
-        }
-      }
-    },
-    {
-      "source": "actors.mobs.Skeleton",
-      "item": "items.weapon.melee.Mace",
-      "how": "kill",
-      "chance": 0.01635,
-      "sampled": true,
-      "viaCategory": "WEAPON",
-      "quantity": null,
-      "condition": {
-        "draft": "monsters",
-        "key": "ifSkeletonWeapon",
-        "params": {
-          "count": 3,
-          "potion": {
-            "entry": "items.potions.PotionOfStrength"
-          },
-          "level": 12
-        }
-      }
-    },
-    {
-      "source": "actors.mobs.Skeleton",
-      "item": "items.weapon.missiles.IncendiaryDart",
-      "how": "kill",
-      "chance": 0.0159,
-      "sampled": true,
-      "viaCategory": "WEAPON",
-      "quantity": null,
-      "condition": {
-        "draft": "monsters",
-        "key": "ifSkeletonWeapon",
-        "params": {
-          "count": 3,
-          "potion": {
-            "entry": "items.potions.PotionOfStrength"
-          },
-          "level": 12
-        }
-      }
-    },
-    {
-      "source": "actors.mobs.Skeleton",
-      "item": "items.weapon.melee.Knuckles",
-      "how": "kill",
-      "chance": 0.0152,
-      "sampled": true,
+      "chance": 0.01695,
+      "sampled": false,
       "viaCategory": "WEAPON",
       "quantity": null,
       "condition": {
@@ -3156,8 +3191,28 @@
       "source": "actors.mobs.Skeleton",
       "item": "items.weapon.melee.Dagger",
       "how": "kill",
-      "chance": 0.01385,
-      "sampled": true,
+      "chance": 0.01378,
+      "sampled": false,
+      "viaCategory": "WEAPON",
+      "quantity": null,
+      "condition": {
+        "draft": "monsters",
+        "key": "ifSkeletonWeapon",
+        "params": {
+          "count": 3,
+          "potion": {
+            "entry": "items.potions.PotionOfStrength"
+          },
+          "level": 12
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.Skeleton",
+      "item": "items.weapon.melee.Knuckles",
+      "how": "kill",
+      "chance": 0.01378,
+      "sampled": false,
       "viaCategory": "WEAPON",
       "quantity": null,
       "condition": {
@@ -3176,8 +3231,31 @@
       "source": "actors.mobs.Skeleton",
       "item": "items.weapon.missiles.Javelin",
       "how": "kill",
-      "chance": 0.01235,
-      "sampled": true,
+      "chance": 0.01227,
+      "sampled": false,
+      "viaCategory": "WEAPON",
+      "quantity": {
+        "min": 5,
+        "max": 14
+      },
+      "condition": {
+        "draft": "monsters",
+        "key": "ifSkeletonWeapon",
+        "params": {
+          "count": 3,
+          "potion": {
+            "entry": "items.potions.PotionOfStrength"
+          },
+          "level": 12
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.Skeleton",
+      "item": "items.weapon.melee.BattleAxe",
+      "how": "kill",
+      "chance": 0.00705,
+      "sampled": false,
       "viaCategory": "WEAPON",
       "quantity": null,
       "condition": {
@@ -3196,28 +3274,8 @@
       "source": "actors.mobs.Skeleton",
       "item": "items.weapon.melee.Longsword",
       "how": "kill",
-      "chance": 0.0084,
-      "sampled": true,
-      "viaCategory": "WEAPON",
-      "quantity": null,
-      "condition": {
-        "draft": "monsters",
-        "key": "ifSkeletonWeapon",
-        "params": {
-          "count": 3,
-          "potion": {
-            "entry": "items.potions.PotionOfStrength"
-          },
-          "level": 12
-        }
-      }
-    },
-    {
-      "source": "actors.mobs.Skeleton",
-      "item": "items.weapon.melee.BattleAxe",
-      "how": "kill",
-      "chance": 0.0068,
-      "sampled": true,
+      "chance": 0.00705,
+      "sampled": false,
       "viaCategory": "WEAPON",
       "quantity": null,
       "condition": {
@@ -3236,10 +3294,13 @@
       "source": "actors.mobs.Skeleton",
       "item": "items.weapon.missiles.Tamahawk",
       "how": "kill",
-      "chance": 0.00465,
-      "sampled": true,
+      "chance": 0.00458,
+      "sampled": false,
       "viaCategory": "WEAPON",
-      "quantity": null,
+      "quantity": {
+        "min": 5,
+        "max": 11
+      },
       "condition": {
         "draft": "monsters",
         "key": "ifSkeletonWeapon",
@@ -3256,8 +3317,8 @@
       "source": "actors.mobs.Skeleton",
       "item": "items.weapon.melee.Glaive",
       "how": "kill",
-      "chance": 0.00175,
-      "sampled": true,
+      "chance": 0.00138,
+      "sampled": false,
       "viaCategory": "WEAPON",
       "quantity": null,
       "condition": {
@@ -3276,8 +3337,8 @@
       "source": "actors.mobs.Skeleton",
       "item": "items.weapon.melee.WarHammer",
       "how": "kill",
-      "chance": 0.0013,
-      "sampled": true,
+      "chance": 0.00138,
+      "sampled": false,
       "viaCategory": "WEAPON",
       "quantity": null,
       "condition": {
@@ -3899,8 +3960,8 @@
       "source": "actors.mobs.Statue",
       "item": "items.weapon.melee.Mace",
       "how": "kill",
-      "chance": 0.2032,
-      "sampled": true,
+      "chance": 0.19508,
+      "sampled": false,
       "viaCategory": "WEAPON",
       "quantity": null,
       "condition": {
@@ -3918,27 +3979,8 @@
       "source": "actors.mobs.Statue",
       "item": "items.weapon.melee.Sword",
       "how": "kill",
-      "chance": 0.1868,
-      "sampled": true,
-      "viaCategory": "WEAPON",
-      "quantity": null,
-      "condition": {
-        "draft": "monsters",
-        "key": "ifStatueWeapon",
-        "params": {
-          "count": 4,
-          "potion": {
-            "entry": "items.potions.PotionOfStrength"
-          }
-        }
-      }
-    },
-    {
-      "source": "actors.mobs.Statue",
-      "item": "items.weapon.melee.Longsword",
-      "how": "kill",
-      "chance": 0.1356,
-      "sampled": true,
+      "chance": 0.19508,
+      "sampled": false,
       "viaCategory": "WEAPON",
       "quantity": null,
       "condition": {
@@ -3956,8 +3998,27 @@
       "source": "actors.mobs.Statue",
       "item": "items.weapon.melee.BattleAxe",
       "how": "kill",
-      "chance": 0.1258,
-      "sampled": true,
+      "chance": 0.13069,
+      "sampled": false,
+      "viaCategory": "WEAPON",
+      "quantity": null,
+      "condition": {
+        "draft": "monsters",
+        "key": "ifStatueWeapon",
+        "params": {
+          "count": 4,
+          "potion": {
+            "entry": "items.potions.PotionOfStrength"
+          }
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.Statue",
+      "item": "items.weapon.melee.Longsword",
+      "how": "kill",
+      "chance": 0.13069,
+      "sampled": false,
       "viaCategory": "WEAPON",
       "quantity": null,
       "condition": {
@@ -3975,8 +4036,8 @@
       "source": "actors.mobs.Statue",
       "item": "items.weapon.melee.Quarterstaff",
       "how": "kill",
-      "chance": 0.101,
-      "sampled": true,
+      "chance": 0.09987,
+      "sampled": false,
       "viaCategory": "WEAPON",
       "quantity": null,
       "condition": {
@@ -3994,8 +4055,8 @@
       "source": "actors.mobs.Statue",
       "item": "items.weapon.melee.Spear",
       "how": "kill",
-      "chance": 0.097,
-      "sampled": true,
+      "chance": 0.09987,
+      "sampled": false,
       "viaCategory": "WEAPON",
       "quantity": null,
       "condition": {
@@ -4013,8 +4074,8 @@
       "source": "actors.mobs.Statue",
       "item": "items.weapon.melee.Glaive",
       "how": "kill",
-      "chance": 0.051,
-      "sampled": true,
+      "chance": 0.04769,
+      "sampled": false,
       "viaCategory": "WEAPON",
       "quantity": null,
       "condition": {
@@ -4032,8 +4093,8 @@
       "source": "actors.mobs.Statue",
       "item": "items.weapon.melee.WarHammer",
       "how": "kill",
-      "chance": 0.0442,
-      "sampled": true,
+      "chance": 0.04769,
+      "sampled": false,
       "viaCategory": "WEAPON",
       "quantity": null,
       "condition": {
@@ -4051,8 +4112,8 @@
       "source": "actors.mobs.Statue",
       "item": "items.weapon.melee.Dagger",
       "how": "kill",
-      "chance": 0.0278,
-      "sampled": true,
+      "chance": 0.02667,
+      "sampled": false,
       "viaCategory": "WEAPON",
       "quantity": null,
       "condition": {
@@ -4070,8 +4131,8 @@
       "source": "actors.mobs.Statue",
       "item": "items.weapon.melee.Knuckles",
       "how": "kill",
-      "chance": 0.0276,
-      "sampled": true,
+      "chance": 0.02667,
+      "sampled": false,
       "viaCategory": "WEAPON",
       "quantity": null,
       "condition": {

@@ -2,11 +2,15 @@
 
 import { describe, expect, it } from 'vitest';
 import { Char } from '@logic/actors/Char';
+import { idOfClass } from '@logic/class-ids';
+import { Dungeon } from '@logic/Dungeon';
+import { Generator } from '@logic/items/Generator';
 import { seededRandom, withRandom } from '../core/random';
 import { testCategory } from '../core/testing';
 import { putTarget } from '../core/measure';
 import { openScene, place, settle } from '../core/scene';
 import { collect, type MonsterRow } from './collect';
+import { ASSUMED_STRENGTH_POTIONS } from './drops';
 import { newMob, placed } from './probe';
 import { monsters } from '.';
 
@@ -26,7 +30,7 @@ const drop = (source: string, item: string) =>
   data.drops.find((one) => one.source === `actors.mobs.${source}` && one.item === item)?.chance;
 
 describe('照规则代码手算的数', () => {
-  it('蝇群每分裂一代，掉治疗药水的分母加五', () => {
+  it('蝇群每分裂一代，掉治疗药剂的分母加五', () => {
     expect(row('Swarm')).toMatchObject({
       byGeneration: [
         { generation: 0, chance: 0.2 },
@@ -42,7 +46,7 @@ describe('照规则代码手算的数', () => {
     expect(row('Brute')).toMatchObject({ enraged: { below: 10, damage: { min: 10, max: 40 } } });
   });
 
-  it('巨蝎先掷八分之一的药水，没掷中再掷六分之一的肉', () => {
+  it('巨蝎先掷八分之一的药剂，没掷中再掷六分之一的肉', () => {
     expect(drop('Scorpio', 'items.potions.PotionOfHealing')).toBe(0.125);
     expect(drop('Scorpio', 'items.food.MysteryMeat')).toBeCloseTo((7 / 8) * (1 / 6), 4);
   });
@@ -57,6 +61,23 @@ describe('照规则代码手算的数', () => {
     });
   });
 
+  it('骷髅五分之一掉一件武器，投掷武器是一叠', () => {
+    const own = data.drops.filter(({ source }) => source === 'actors.mobs.Skeleton');
+    expect(own.reduce((sum, one) => sum + one.chance, 0)).toBeCloseTo(0.2, 4);
+    expect(drop('Skeleton', 'items.weapon.melee.Quarterstaff')).toBe(
+      drop('Skeleton', 'items.weapon.melee.Spear'),
+    );
+    expect(own.find(({ item }) => item === 'items.weapon.missiles.Shuriken')?.quantity).toEqual({
+      min: 5,
+      max: 14,
+    });
+  });
+
+  it('血饮附魔不算抗性和免疫', () => {
+    const listed = data.monsters.flatMap((one) => [...one.resistances, ...one.immunities]);
+    expect(listed).not.toContain('items.weapon.enchantments.Leech');
+  });
+
   it('任务中才有的掉落', () => {
     expect(drop('Rat', 'items.quest.DriedRose')).toBe(0.125);
     expect(drop('Golem', 'items.quest.DwarfToken')).toBe(1);
@@ -64,6 +85,26 @@ describe('照规则代码手算的数', () => {
 });
 
 describe('用固定种子核对试调用', () => {
+  it('合出来的武器概率和照规则代码造很多次的比例相近', () => {
+    openScene({ depth: 11 });
+    Dungeon.potionOfStrength = ASSUMED_STRENGTH_POTIONS.skeleton;
+    const runs = 20_000;
+    let spears = 0;
+    withRandom(seededRandom(7), () => {
+      for (let i = 0; i < runs; i += 1) {
+        let kept = Generator.randomWeapon();
+        for (let j = 0; j < 2; j += 1) {
+          const next = Generator.randomWeapon();
+          if (next.level() < kept.level()) {
+            kept = next;
+          }
+        }
+        spears += idOfClass(kept.constructor) === 'items.weapon.melee.Spear' ? 1 : 0;
+      }
+    });
+    expect((spears / runs) * 0.2).toBeCloseTo(drop('Skeleton', 'items.weapon.melee.Spear') ?? 0, 2);
+  });
+
   it('术士暗影弹打中参照英雄的比例和页面上的相近', () => {
     const scene = openScene({ depth: 16, heroLevel: 16 });
     const mob = place(newMob('actors.mobs.Warlock'), scene.center + 4);
