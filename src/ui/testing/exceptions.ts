@@ -110,15 +110,6 @@ const EXCEPTIONS: readonly Exception[] = [
       '名字在头像底下 2，下沿伸出按钮 2 加名字高度的一半，约 7。',
   },
   {
-    check: 'covered',
-    screens: ['标题页加离开地牢带回的话'],
-    sizes: ['320×568@2'],
-    codes: ['de', 'fr'],
-    element: 'button.pd-dashboard-item',
-    by: 'p.save-warning',
-    reason: '最小的屏幕上这句话很高，盖住下面一排图标的上沿。它只在存档失败后出现，可以关掉。',
-  },
-  {
     check: 'scroll',
     screens: [
       ...TITLE_SCREENS,

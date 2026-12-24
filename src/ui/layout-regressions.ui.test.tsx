@@ -296,6 +296,44 @@ test('存档一直卡住时提示能关掉，下次存档再出现', async () =>
   expect(height()).toBeGreaterThan(0);
 });
 
+test('标题页底部的提示不盖住下排的图标，放不下时滚到底能看全', async () => {
+  await setUp({ width: 320, height: 568, density: 2 }, 'en');
+  // 页面只把图片交给画布，这里不画画面。
+  // oxlint-disable-next-line typescript/consistent-type-assertions, typescript/no-unsafe-type-assertion
+  const images = {} as Parameters<typeof TitleScene>[0]['images'];
+  show(() => <TitleScene images={images} onOpen={none} />);
+  const [notice, setNotice] = createSignal('');
+  show(() => (
+    <BottomNotices
+      notice={notice()}
+      saveWarning={false}
+      languageFailed={null}
+      onCloseNotice={none}
+      onCloseSaveWarning={none}
+      onCloseLanguage={none}
+    />
+  ));
+  await settle();
+  const page = document.querySelector<HTMLElement>('.pd-title-page')!;
+  const full = page.clientHeight;
+  // 提示用系统字体，一句话折几行随操作系统变。用长到一定放不下的字，结果就和字体无关。
+  setNotice('The game could not be saved. '.repeat(8));
+  const line = document.querySelector<HTMLElement>('.save-warning')!;
+  await vi.waitFor(() => {
+    expect(page.getBoundingClientRect().bottom).toBeCloseTo(line.getBoundingClientRect().top, 0);
+  });
+  page.scrollTop = page.scrollHeight;
+  expect(page.scrollTop, '前提：放不下').toBeGreaterThan(0);
+  const last = [...document.querySelectorAll('.pd-dashboard-item')].at(-1)!;
+  expect(last.getBoundingClientRect().bottom).toBeLessThanOrEqual(line.getBoundingClientRect().top);
+  expect(covered()).toEqual([]);
+  // 提示收掉以后页面恢复整屏。
+  setNotice('');
+  await vi.waitFor(() => {
+    expect(page.clientHeight).toBe(full);
+  });
+});
+
 test('语言列表里「未经母语者审校」只在最后写一次，名字后面只放星号', async () => {
   await setUp(PHONE, 'zh-Hans');
   show(() => <LanguageList inGame={false} backText="Close" onBack={none} />);

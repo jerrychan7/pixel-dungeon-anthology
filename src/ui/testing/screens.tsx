@@ -289,14 +289,12 @@ function otherPages(): Screen[] {
     // 离开地牢带回的话只在地牢以外出现。
     page('标题页加语言没载到的提示', 'BottomNotices', title, {
       after: async () => {
-        showNotices({ languageFailed: 'Deutsch' });
-        await settle();
+        await showTitleNotices({ languageFailed: 'Deutsch' });
       },
     }),
     page('标题页加离开地牢带回的话', 'BottomNotices', title, {
       after: async () => {
-        showNotices({ notice: uiText('App.saveFailed') });
-        await settle();
+        await showTitleNotices({ notice: uiText('App.saveFailed') });
       },
     }),
     page('关于页', 'AboutScene', about),
@@ -698,6 +696,13 @@ function showNotices(shown: { notice?: string; saveWarning?: boolean; languageFa
       onCloseLanguage={none}
     />
   ));
+}
+
+/** 标题页上出提示，并等它的高度量好：ResizeObserver 的回调要到浏览器画下一帧时才跑。 */
+async function showTitleNotices(shown: Parameters<typeof showNotices>[0]) {
+  showNotices(shown);
+  await new Promise(requestAnimationFrame);
+  await settle();
 }
 
 export const SCREENS: readonly Screen[] = [

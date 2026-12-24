@@ -321,6 +321,8 @@
 
 /* 标题页 */
 .pd-title-page {
+  /* 页面底部有提示时到提示的上沿为止，放不下就滚动。没有提示时是 0，见 BottomNotices.tsx。 */
+  bottom: var(--notices-height, 0);
   gap: 0;
   overflow-x: hidden;
 }
