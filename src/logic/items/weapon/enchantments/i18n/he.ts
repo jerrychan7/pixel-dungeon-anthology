@@ -32,7 +32,7 @@ export default {
   Shock: {
     name: '{item} של חשמל',
   },
-  Slow: {
+  Slowness: {
     name: '{item} של צינה',
   },
   Tempering: {

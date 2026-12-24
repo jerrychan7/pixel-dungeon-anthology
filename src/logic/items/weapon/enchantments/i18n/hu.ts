@@ -32,7 +32,7 @@ export default {
   Shock: {
     name: 'sokkoló {item}',
   },
-  Slow: {
+  Slowness: {
     name: 'dermesztő {item}',
   },
   Tempering: {

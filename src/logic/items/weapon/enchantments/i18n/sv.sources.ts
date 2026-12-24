@@ -25,6 +25,6 @@ export default {
     reason: '订正误译、语法、主角性别指代或措辞',
   },
   'Shock.name': ['shattered', 'items.weapon.enchantments.shocking.name'],
-  'Slow.name': ['shattered', 'items.weapon.enchantments.chilling.name'],
+  'Slowness.name': ['shattered', 'items.weapon.enchantments.chilling.name'],
   'Tempering.name': { own: '自译，未经母语者审校' },
 } satisfies TranslationSources<typeof en>;

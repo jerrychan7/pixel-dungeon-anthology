@@ -32,7 +32,7 @@ export default {
   Shock: {
     name: '{item} بتعويذة الصعق',
   },
-  Slow: {
+  Slowness: {
     name: '{item} بتعويذة التبريد',
   },
   Tempering: {

@@ -14,6 +14,6 @@ export default {
   'Paralysis.name': ['espd', 'items.weapon.enchantments.paralysis.name'],
   'Poison.name': ['shattered', 'items.weapon.enchantments.venomous.name'],
   'Shock.name': ['shattered', 'items.weapon.enchantments.shocking.name'],
-  'Slow.name': ['shattered', 'items.weapon.enchantments.chilling.name'],
+  'Slowness.name': ['shattered', 'items.weapon.enchantments.chilling.name'],
   'Tempering.name': { own: '自译：三家没有这句英文的现成译文' },
 } satisfies TranslationSources<typeof en>;

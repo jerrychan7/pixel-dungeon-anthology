@@ -14,6 +14,9 @@ export function registerStored(entries: readonly StoredClass[]): void {
     }
     if (entry.restorable) {
       Bundle.addClass(entry.cl, entry.id);
+      for (const alias of entry.aliases ?? []) {
+        Bundle.addAlias(entry.cl, alias);
+      }
     } else {
       Bundle.addClassWithoutRestore(entry.cl, entry.id);
     }

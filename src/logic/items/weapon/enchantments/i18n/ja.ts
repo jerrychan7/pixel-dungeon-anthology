@@ -33,7 +33,7 @@ export default {
   Shock: {
     name: '電撃の{item}',
   },
-  Slow: {
+  Slowness: {
     name: '冷却の{item}',
   },
   Tempering: {

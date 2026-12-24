@@ -8,7 +8,13 @@ import { NotRegisteredError } from '@shared/NotRegisteredError';
 // 会存进存档的一个类。编号是原版的类名加上它在 com.watabou.pixeldungeon 下面的包名，定下以后不改。
 // restorable 是假的类只写进存档、不恢复，构造函数可以要参数。
 export type StoredClass =
-  | { readonly id: string; readonly restorable: true; readonly cl: new () => Bundlable }
+  | {
+      readonly id: string;
+      readonly restorable: true;
+      readonly cl: new () => Bundlable;
+      // 改过名的类以前用的编号，旧存档靠它读回来。
+      readonly aliases?: readonly string[];
+    }
   | {
       readonly id: string;
       readonly restorable: false;

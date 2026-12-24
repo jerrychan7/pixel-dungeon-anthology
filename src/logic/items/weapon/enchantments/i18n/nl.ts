@@ -32,7 +32,7 @@ export default {
   Shock: {
     name: '{item} van schokken',
   },
-  Slow: {
+  Slowness: {
     name: '{item} van kilte',
   },
   Tempering: {

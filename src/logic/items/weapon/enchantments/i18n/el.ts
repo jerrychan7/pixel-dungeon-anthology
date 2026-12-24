@@ -14,6 +14,6 @@ export default {
   Paralysis: { name: '{item} παράλυσης' },
   Poison: { name: '{item} δηλητηρίου' },
   Shock: { name: '{item} ηλεκτροπληξίας' },
-  Slow: { name: '{item} ψύχους' },
+  Slowness: { name: '{item} ψύχους' },
   Tempering: { name: '{item} σκλήρυνσης' },
 } satisfies Translation<typeof en, 'el'>;

@@ -32,7 +32,7 @@ export default {
   Shock: {
     name: '{item} penyengat elektrik',
   },
-  Slow: {
+  Slowness: {
     name: '{item} Sejuk',
   },
   Tempering: {

@@ -14,6 +14,6 @@ export default {
   Paralysis: { name: 'felç eden {item}' },
   Poison: { name: 'zehirli {item}' },
   Shock: { name: 'şok edici {item}' },
-  Slow: { name: 'buz gibi {item}' },
+  Slowness: { name: 'buz gibi {item}' },
   Tempering: { name: 'tavlanmış {item}' },
 } satisfies Translation<typeof en, 'tr'>;

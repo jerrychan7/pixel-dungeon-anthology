@@ -30,7 +30,7 @@ export default {
     edits: [['%s foudroyant(e)', '{item} de foudre']],
     reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',
   },
-  'Slow.name': {
+  'Slowness.name': {
     from: ['shattered', 'items.weapon.enchantments.chilling.name'],
     edits: [['%s glaçant(e)', '{item} de givre']],
     reason: '按术语对照表、统一称呼、填入名字用原形，订正原译文',

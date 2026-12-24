@@ -11,7 +11,7 @@ import { Luck } from '@logic/items/weapon/enchantments/Luck';
 import { Paralysis } from '@logic/items/weapon/enchantments/Paralysis';
 import { Poison } from '@logic/items/weapon/enchantments/Poison';
 import { Shock } from '@logic/items/weapon/enchantments/Shock';
-import { Slow } from '@logic/items/weapon/enchantments/Slow';
+import { Slowness } from '@logic/items/weapon/enchantments/Slowness';
 import { Tempering } from '@logic/items/weapon/enchantments/Tempering';
 
 export const itemsWeaponEnchantments = {
@@ -26,7 +26,13 @@ export const itemsWeaponEnchantments = {
     { id: 'items.weapon.enchantments.Paralysis', restorable: true, cl: Paralysis },
     { id: 'items.weapon.enchantments.Poison', restorable: true, cl: Poison },
     { id: 'items.weapon.enchantments.Shock', restorable: true, cl: Shock },
-    { id: 'items.weapon.enchantments.Slow', restorable: true, cl: Slow },
+    {
+      id: 'items.weapon.enchantments.Slowness',
+      restorable: true,
+      cl: Slowness,
+      // 1.9.1 的存档里是旧类名。
+      aliases: ['items.weapon.enchantments.Slow'],
+    },
     { id: 'items.weapon.enchantments.Tempering', restorable: true, cl: Tempering },
   ],
   register: () => {
@@ -40,7 +46,7 @@ export const itemsWeaponEnchantments = {
       'items.weapon.enchantments.Paralysis': Paralysis,
       'items.weapon.enchantments.Poison': Poison,
       'items.weapon.enchantments.Shock': Shock,
-      'items.weapon.enchantments.Slow': Slow,
+      'items.weapon.enchantments.Slowness': Slowness,
       'items.weapon.enchantments.Tempering': Tempering,
     });
   },

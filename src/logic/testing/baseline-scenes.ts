@@ -75,7 +75,7 @@ import { Luck } from '@logic/items/weapon/enchantments/Luck';
 import { Paralysis } from '@logic/items/weapon/enchantments/Paralysis';
 import { Poison } from '@logic/items/weapon/enchantments/Poison';
 import { Shock } from '@logic/items/weapon/enchantments/Shock';
-import { Slow } from '@logic/items/weapon/enchantments/Slow';
+import { Slowness } from '@logic/items/weapon/enchantments/Slowness';
 import { Tempering } from '@logic/items/weapon/enchantments/Tempering';
 import { BattleAxe } from '@logic/items/weapon/melee/BattleAxe';
 import { Dagger } from '@logic/items/weapon/melee/Dagger';
@@ -251,7 +251,19 @@ export function wands(): string[] {
 
 // 写成函数：加载文件时就读这些类会违反 logic-imports 的检查。
 function enchantmentClasses(): readonly (new () => Enchantment)[] {
-  return [Death, Fire, Horror, Instability, Leech, Luck, Paralysis, Poison, Shock, Slow, Tempering];
+  return [
+    Death,
+    Fire,
+    Horror,
+    Instability,
+    Leech,
+    Luck,
+    Paralysis,
+    Poison,
+    Shock,
+    Slowness,
+    Tempering,
+  ];
 }
 
 // 每种附魔用升三级的剑打同一只怪。

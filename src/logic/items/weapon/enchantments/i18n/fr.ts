@@ -33,7 +33,7 @@ export default {
   Shock: {
     name: '{item} de foudre',
   },
-  Slow: {
+  Slowness: {
     name: '{item} de givre',
   },
   Tempering: {

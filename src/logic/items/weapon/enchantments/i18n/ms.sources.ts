@@ -17,6 +17,6 @@ export default {
   'Paralysis.name': ['remixed', 'Paralysis_Name_0'],
   'Poison.name': ['remixed', 'Poison_Name_0'],
   'Shock.name': { own: '自译，未经母语者审校' },
-  'Slow.name': ['remixed', 'Slow_Name_0'],
+  'Slowness.name': ['remixed', 'Slow_Name_0'],
   'Tempering.name': { own: '自译，未经母语者审校' },
 } satisfies TranslationSources<typeof en>;

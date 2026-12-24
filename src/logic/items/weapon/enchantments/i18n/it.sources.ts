@@ -13,6 +13,6 @@ export default {
   'Paralysis.name': { own: '自译，未经母语者审校' },
   'Poison.name': { own: '原译文不能直接用；自译，未经母语者审校' },
   'Shock.name': { own: '原译文不能直接用；自译，未经母语者审校' },
-  'Slow.name': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'Slowness.name': { own: '原译文不能直接用；自译，未经母语者审校' },
   'Tempering.name': { own: '自译，未经母语者审校' },
 } satisfies TranslationSources<typeof en>;

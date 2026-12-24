@@ -32,7 +32,7 @@ export default {
   Shock: {
     name: '{item} folgorante',
   },
-  Slow: {
+  Slowness: {
     name: '{item} del gelo',
   },
   Tempering: {

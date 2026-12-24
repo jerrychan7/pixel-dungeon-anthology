@@ -21,7 +21,7 @@ export default {
   'Paralysis.name': { own: '自译，未经母语者审校' },
   'Poison.name': ['shattered', 'items.weapon.enchantments.venomous.name'],
   'Shock.name': ['shattered', 'items.weapon.enchantments.shocking.name'],
-  'Slow.name': {
+  'Slowness.name': {
     from: ['shattered', 'items.weapon.enchantments.chilling.name'],
     edits: [['üşütücü %s', 'buz gibi {item}']],
     reason: '对照英文通读后改正术语、后缀接参数、人称和语法；未经母语者审校',

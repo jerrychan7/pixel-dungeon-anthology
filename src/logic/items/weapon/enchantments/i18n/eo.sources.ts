@@ -13,7 +13,7 @@ export default {
   'Paralysis.name': { own: '自译，未经母语者审校' },
   'Poison.name': ['shattered', 'items.weapon.enchantments.venomous.name'],
   'Shock.name': ['shattered', 'items.weapon.enchantments.shocking.name'],
-  'Slow.name': {
+  'Slowness.name': {
     own: '自译，未经母语者审校；旧译文不用：chilling 译成了「使平静」（trankviliga）',
   },
   'Tempering.name': { own: '自译，未经母语者审校' },

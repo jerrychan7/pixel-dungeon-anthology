@@ -45,7 +45,7 @@ export default {
     edits: [['%s صاعق', '{item} بتعويذة الصعق']],
     reason: '对照英文通读后改正语法和用词',
   },
-  'Slow.name': {
+  'Slowness.name': {
     from: ['shattered', 'items.weapon.enchantments.chilling.name'],
     edits: [['%s مبرّد', '{item} بتعويذة التبريد']],
     reason: '对照英文通读后改正语法和用词',

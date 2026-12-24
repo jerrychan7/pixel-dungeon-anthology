@@ -32,7 +32,7 @@ export default {
   Shock: {
     name: '{item} Probíjení',
   },
-  Slow: {
+  Slowness: {
     name: '{item} Ochlazení',
   },
   Tempering: {

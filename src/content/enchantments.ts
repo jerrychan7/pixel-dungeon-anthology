@@ -7,7 +7,7 @@ export const enchantmentChances = [
   { id: 'items.weapon.enchantments.Death', chance: 1 },
   { id: 'items.weapon.enchantments.Paralysis', chance: 2 },
   { id: 'items.weapon.enchantments.Leech', chance: 1 },
-  { id: 'items.weapon.enchantments.Slow', chance: 2 },
+  { id: 'items.weapon.enchantments.Slowness', chance: 2 },
   { id: 'items.weapon.enchantments.Shock', chance: 6 },
   { id: 'items.weapon.enchantments.Instability', chance: 3 },
   { id: 'items.weapon.enchantments.Horror', chance: 2 },

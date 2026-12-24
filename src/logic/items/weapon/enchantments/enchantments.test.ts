@@ -1,7 +1,8 @@
 // 覆盖：[Fire.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/weapon/enchantments/Fire.java#Fire,TXT_BLAZING,ORANGE,proc,glowing,name)、[Poison.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/weapon/enchantments/Poison.java#Poison,TXT_VENOMOUS,PURPLE,proc,glowing,name)、[Death.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/weapon/enchantments/Death.java#Death,TXT_GRIM,BLACK,proc,glowing,name)、[Paralysis.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/weapon/enchantments/Paralysis.java#Paralysis,TXT_STUNNING,YELLOW,proc,glowing,name)、[Slow.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/weapon/enchantments/Slow.java#Slow,TXT_CHILLING,BLUE,proc,glowing,name)、[Leech.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/weapon/enchantments/Leech.java#Leech,TXT_VAMPIRIC,RED,proc,glowing,name)、[Shock.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/weapon/enchantments/Shock.java#Shock,TXT_SHOCKING,proc,name,affected,points,nPoints,hit)、[Instability.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/weapon/enchantments/Instability.java#Instability,TXT_UNSTABLE,proc,name)、[Horror.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/weapon/enchantments/Horror.java#Horror,TXT_ELDRITCH,GREY,proc,glowing,name)、[Luck.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/weapon/enchantments/Luck.java#Luck,TXT_LUCKY,GREEN,proc,glowing,name)、[Tempering.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/weapon/enchantments/Tempering.java#Tempering,TXT_TEMPERED,GRAY,proc,glowing,name)。
+// 1.9.2a 的部分对照 [Slowness.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/items/weapon/enchantments/Slowness.java#proc)。
 
 import type { Enchantment } from '@logic/items/weapon/Weapon';
-import { afterEach, beforeEach, describe, expect, test } from 'vitest';
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { enchantmentChances } from '@content/enchantments';
 import { Actor } from '@logic/actors/Actor';
 import { Burning } from '@logic/actors/buffs/Burning';
@@ -20,6 +21,7 @@ import { Dungeon } from '@logic/Dungeon';
 import { Dagger } from '@logic/items/weapon/melee/Dagger';
 import { LevelGrid, writableGrid } from '@logic/levels/LevelGrid';
 import { LightningTrap } from '@logic/levels/traps/LightningTrap';
+import { itemsRings } from '@logic/register/items-rings';
 import { actorsBuffs } from '@logic/register/actors-buffs';
 import { itemsWeaponEnchantments } from '@logic/register/items-weapon-enchantments';
 import { FakeView } from '@logic/testing/FakeView';
@@ -34,7 +36,11 @@ import { Luck } from './Luck';
 import { Paralysis } from './Paralysis';
 import { Poison } from './Poison';
 import { Shock } from './Shock';
-import { Slow } from './Slow';
+import { Bundle } from '@platform/Bundle';
+import { registerStored } from '@logic/testing/register-stored';
+import { storedClasses } from '@logic/register-all';
+import { Buff } from '@logic/actors/buffs/Buff';
+import { Slowness } from './Slowness';
 import { Tempering } from './Tempering';
 
 class Dummy extends Mob {
@@ -91,7 +97,8 @@ let rolls: Rolls;
 beforeEach(() => {
   view = new FakeView();
   resetLogic({ seed: 1, output: view });
-  fillClasses(actorsBuffs.classes());
+  // 减速附魔的时长要查元素戒指的效果。
+  fillClasses({ ...actorsBuffs.classes(), ...itemsRings.classes() });
   // 打死怪物时要从这一层里删掉它。
   Dungeon.level = new OpenLevel();
   Badges.loadGlobal();
@@ -124,7 +131,7 @@ const looks: [string, new () => Enchantment, string, number, number][] = [
   ['Death', Death, 'grim dagger', 0x000000, 1],
   ['Paralysis', Paralysis, 'stunning dagger', 0xccaa44, 1],
   ['Leech', Leech, 'vampiric dagger', 0x660022, 1],
-  ['Slow', Slow, 'chilling dagger', 0x0044ff, 1],
+  ['Slowness', Slowness, 'chilling dagger', 0x0044ff, 1],
   ['Shock', Shock, 'shocking dagger', 0xffffff, 0.6],
   ['Instability', Instability, 'unstable dagger', 0xffffff, 0.6],
   ['Horror', Horror, 'eldritch dagger', 0x222222, 1],
@@ -145,7 +152,7 @@ describe('触发的边界', () => {
     ['Poison', Poison, 3, 2, []],
     ['Death', Death, 100, 92, []],
     ['Paralysis', Paralysis, 8, 7, [0]],
-    ['Slow', Slow, 4, 3, [0]],
+    ['Slowness', Slowness, 4, 3, [0]],
     ['Shock', Shock, 4, 3, [0]],
     ['Horror', Horror, 5, 4, []],
   ];
@@ -249,16 +256,35 @@ describe('Death', () => {
 });
 
 test.each([
-  ['Paralysis', Paralysis, ParalysisBuff, 8],
-  ['Slow', Slow, SlowBuff, 4],
-] as const)('%s：时长是 1 到 1.5 加等级，取较大值', (_, Kind, Effect, n) => {
+  ['Paralysis', Paralysis, ParalysisBuff, 8, 2.25],
+  ['Slowness', Slowness, SlowBuff, 4, 2.5],
+] as const)('%s：时长随等级变长，取较大值', (_, Kind, Effect, n, turns) => {
   const defender = new Dummy(B);
   roll(pick(n + 1, n + 2), 0.5, pick(n - 1, n), 0);
   new Kind().proc(weaponOf(2), new Dummy(A), defender, 1);
-  expect(defender.buff(Effect)?.cooldown()).toBeCloseTo(2.25);
+  expect(defender.buff(Effect)?.cooldown()).toBeCloseTo(turns);
   // 新的时长更短，不变。
   new Kind().proc(weaponOf(0), new Dummy(A), defender, 1);
-  expect(defender.buff(Effect)?.cooldown()).toBeCloseTo(2.25);
+  expect(defender.buff(Effect)?.cooldown()).toBeCloseTo(turns);
+});
+
+test('Slowness：时长还要乘元素戒指的折扣', () => {
+  vi.spyOn(Buff, 'durationFactor').mockReturnValue(0.5);
+  const defender = new Dummy(B);
+  // 等级 2：Random.Float(1, 4) 掷到一半是 2.5。
+  roll(pick(5, 6), 0.5);
+  new Slowness().proc(weaponOf(2), new Dummy(A), defender, 1);
+  expect(defender.buff(SlowBuff)?.cooldown()).toBeCloseTo(1.25);
+});
+
+test('1.9.1 存档里类名是 Slow 的附魔读回来是 Slowness', () => {
+  registerStored(storedClasses());
+  const saved = new Bundle();
+  saved.put('enchantment', new Slowness());
+  const text = Bundle.write(saved);
+  expect(text).toContain('items.weapon.enchantments.Slowness');
+  const old = text.replace('enchantments.Slowness', 'enchantments.Slow');
+  expect(Bundle.read(old)?.get('enchantment')).toBeInstanceOf(Slowness);
 });
 
 describe('Leech', () => {

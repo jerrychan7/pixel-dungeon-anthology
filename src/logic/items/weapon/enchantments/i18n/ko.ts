@@ -33,7 +33,7 @@ export default {
   Shock: {
     name: '짜릿한 {item}',
   },
-  Slow: {
+  Slowness: {
     name: '차가운 {item}',
   },
   Tempering: {

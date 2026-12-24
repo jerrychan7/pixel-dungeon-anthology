@@ -30,7 +30,7 @@ import { Luck } from '@logic/items/weapon/enchantments/Luck';
 import { Paralysis } from '@logic/items/weapon/enchantments/Paralysis';
 import { Poison } from '@logic/items/weapon/enchantments/Poison';
 import { Shock } from '@logic/items/weapon/enchantments/Shock';
-import { Slow } from '@logic/items/weapon/enchantments/Slow';
+import { Slowness } from '@logic/items/weapon/enchantments/Slowness';
 import { Tempering } from '@logic/items/weapon/enchantments/Tempering';
 import { Sword } from '@logic/items/weapon/melee/Sword';
 import { Dart } from '@logic/items/weapon/missiles/Dart';
@@ -146,7 +146,7 @@ test('附魔和刻印给名字加的字', () => {
     Paralysis,
     Poison,
     Shock,
-    Slow,
+    Slowness,
     Tempering,
   ]) {
     const sword = new Sword();

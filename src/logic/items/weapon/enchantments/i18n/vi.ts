@@ -32,7 +32,7 @@ export default {
   Shock: {
     name: '{item} gây sốc',
   },
-  Slow: {
+  Slowness: {
     name: '{item} buốt giá',
   },
   Tempering: {

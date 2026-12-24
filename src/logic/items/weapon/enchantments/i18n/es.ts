@@ -33,7 +33,7 @@ export default {
   Shock: {
     name: '{item} electrizante',
   },
-  Slow: {
+  Slowness: {
     name: '{item} enfriante',
   },
   Tempering: {

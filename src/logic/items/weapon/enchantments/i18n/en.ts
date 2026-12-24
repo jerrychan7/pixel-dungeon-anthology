@@ -38,7 +38,7 @@ export const en = {
   Shock: {
     name: 'shocking {item}',
   },
-  Slow: {
+  Slowness: {
     name: 'chilling {item}',
   },
   Tempering: {

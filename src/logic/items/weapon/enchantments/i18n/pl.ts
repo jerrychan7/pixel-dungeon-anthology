@@ -33,7 +33,7 @@ export default {
   Shock: {
     name: '{item} piorunów',
   },
-  Slow: {
+  Slowness: {
     name: '{item} mrozu',
   },
   Tempering: {

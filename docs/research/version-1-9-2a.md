@@ -41,7 +41,7 @@ scripts/apk/print-method.sh pixeldungeon.actors.Char spend
 - 1.9.1：类名 `Slow`。触发后减速 `Random.Float(1, 1.5 + 等级)` 回合，不受元素戒指影响。
 - 1.9.2a：类名改为 `Slowness`。触发概率不变（`Random.Int(等级 + 4) >= 3`），时长改为 `Random.Float(1, 等级 + 2) * Slow.durationFactor(目标)`。名字和发光不变。旧存档里的旧类名用别名读成新类。附魔抽取表里它仍在原来的位置。
 - Java：1.9.1 的 [Slow.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/weapon/enchantments/Slow.java#proc)；1.9.2a 的 [Slowness.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/items/weapon/enchantments/Slowness.java#Slowness,BLUE,TXT_CHILLING,proc,glowing,name)、[Weapon.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/items/weapon/Weapon.java#enchants)、[PixelDungeon.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/PixelDungeon.java#PixelDungeon:123-126)。
-- TypeScript：[Slow.ts](/src/logic/items/weapon/enchantments/Slow.ts)（改名为 `Slowness.ts`）、[items-weapon-enchantments.ts](/src/logic/register/items-weapon-enchantments.ts)、[enchantments.ts](/src/content/enchantments.ts)、[en.ts](/src/logic/items/weapon/enchantments/i18n/en.ts) 和同目录各语言；别名用 [Bundle.ts](/src/platform/Bundle.ts#addAlias)。
+- TypeScript：[Slowness.ts](/src/logic/items/weapon/enchantments/Slowness.ts)（原来的 `Slow.ts`）、[items-weapon-enchantments.ts](/src/logic/register/items-weapon-enchantments.ts)、[enchantments.ts](/src/content/enchantments.ts)、[en.ts](/src/logic/items/weapon/enchantments/i18n/en.ts) 和同目录各语言；别名用 [Bundle.ts](/src/platform/Bundle.ts#addAlias)。
 - 存档：受影响。新编号 `items.weapon.enchantments.Slowness`，旧编号 `items.weapon.enchantments.Slow` 要登记成别名。
 - 固定种子结果：`enchantments`（段落标题里的类名和时长都变）。生成出来带这个附魔的武器在记录里类名变化。取随机数的次数不变。
 

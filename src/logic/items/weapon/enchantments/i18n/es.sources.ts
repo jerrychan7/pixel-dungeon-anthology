@@ -14,7 +14,7 @@ export default {
   'Paralysis.name': ['remixed', 'Paralysis_Name_0'],
   'Poison.name': ['shattered', 'items.weapon.enchantments.venomous.name'],
   'Shock.name': ['shattered', 'items.weapon.enchantments.shocking.name'],
-  'Slow.name': ['shattered', 'items.weapon.enchantments.chilling.name'],
+  'Slowness.name': ['shattered', 'items.weapon.enchantments.chilling.name'],
   'Tempering.name': {
     own: '自译，未经母语者审校',
   },

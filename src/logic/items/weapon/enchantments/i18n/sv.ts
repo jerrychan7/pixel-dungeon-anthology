@@ -32,7 +32,7 @@ export default {
   Shock: {
     name: 'chockerande {item}',
   },
-  Slow: {
+  Slowness: {
     name: 'kylande {item}',
   },
   Tempering: {
