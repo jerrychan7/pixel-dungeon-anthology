@@ -323,9 +323,12 @@
 
 /* 标题页 */
 .pd-title-page {
-  /* 页面底部有提示时到提示的上沿为止，放不下就滚动。没有提示时是 0，见 BottomNotices.tsx。 */
-  bottom: var(--notices-height, 0);
+  /* 页面底部有提示时到提示的上沿为止，放不下就滚动。没有提示时是 0，见 BottomNotices.tsx。
+     多让出的 2 像素在提示上面的空白里：内容只比剩下的高度多一两个像素时不出滚动条。
+     上下不留内边距也是为此，内容居中，内边距只在放不下时起作用。 */
+  bottom: max(0px, var(--notices-height, 0px) - 2px);
   gap: 0;
+  padding-block: 0;
   overflow-x: hidden;
 }
 
@@ -417,7 +420,8 @@
 .pd-version {
   position: fixed;
   inset-inline-end: 0;
-  bottom: 0;
+  /* 和标题页一样，让到页面底部的提示上面。 */
+  bottom: var(--notices-height, 0);
   margin: 0;
   font: var(--text-number);
   color: #888888;

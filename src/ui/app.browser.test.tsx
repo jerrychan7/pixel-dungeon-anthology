@@ -76,7 +76,9 @@ function colors(canvas: HTMLCanvasElement): Promise<number> {
 
 test('标题页能打开，图片和字体都载好，火把在画', async () => {
   await vi.waitFor(() => get('.pd-title-page'), WAIT);
-  expect(document.querySelector('[role="alert"]:not([hidden])')).toBeNull();
+  expect(
+    [...document.querySelectorAll('[role="alert"]')].filter((e) => e.textContent !== ''),
+  ).toEqual([]);
   const { bitmapFontFamily } = await import('./bitmap-font-css');
   await vi.waitFor(() => {
     const loaded = [...document.fonts]

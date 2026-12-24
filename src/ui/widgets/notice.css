@@ -1,0 +1,50 @@
+/*
+ * 页面上的提示。外框和按钮是游戏的切图，切图在启动时才装上（见 chrome.ts），文字的字体在算出界面
+ * 倍数以后才写上。提示正是在出问题时出现的：没有切图时用这里的深色底和边框，没有界面字体时
+ * font 这一条不生效，沿用页面的系统字体。
+ * 选择器写在 :where 里，优先级是 0，切图装上以后 .frame--… 的边框盖过这里的。
+ */
+
+:where(.pd-notice) {
+  border: 2px solid #888888;
+  background: #1c1c1c padding-box;
+}
+
+:where(.pd-notice .pd-button) {
+  border: 1px solid #cccccc;
+}
+
+.pd-notice {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--px) calc(var(--px) * 3);
+  width: fit-content;
+  max-width: min(40rem, 100% - var(--px) * 2);
+  margin: var(--px) auto;
+  padding: 0 var(--px);
+  color: var(--color-text);
+  font: var(--text-body);
+  text-align: center;
+  /* 容器不挡点击，见 styles.css。 */
+  pointer-events: auto;
+}
+
+.pd-notice-text {
+  margin: 0;
+}
+
+.pd-notice-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: calc(var(--px) * 2);
+}
+
+/* 按钮上的字不折行。没有界面字体时按钮也保持够按的高度。 */
+.pd-notice .pd-button {
+  min-height: max(32px, var(--px) * 15);
+  white-space: nowrap;
+}

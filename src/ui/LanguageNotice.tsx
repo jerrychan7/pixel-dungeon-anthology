@@ -3,6 +3,8 @@
 import { createSignal, Show } from 'solid-js';
 import { t } from './i18n';
 import { retryLanguage } from './language-session';
+import { Button } from './widgets/Button';
+import { Notice } from './widgets/Notice';
 
 type Status = 'failed' | 'retrying' | 'stillFailed' | 'stale';
 
@@ -40,20 +42,18 @@ export function LanguageNotice(props: { name: string | null; onClose: () => void
     );
   };
   return (
-    <Show when={props.name}>
-      {(name) => (
-        <p class="save-warning" role="alert">
-          {message(status(), name())}{' '}
-          <Show when={status() !== 'stale'}>
-            <button type="button" disabled={status() === 'retrying'} onClick={retry}>
-              {t('Language.retry')}
-            </button>
-          </Show>{' '}
-          <button type="button" onClick={props.onClose}>
-            {t('Language.close')}
-          </button>
-        </p>
-      )}
-    </Show>
+    // 名字是 null 时整条不在页面上，下一次出现时从头开始。
+    <Notice
+      role="alert"
+      shown={props.name !== null}
+      text={props.name === null ? '' : message(status(), props.name)}
+    >
+      <Show when={status() !== 'stale'}>
+        <Button disabled={status() === 'retrying'} onClick={retry}>
+          {t('Language.retry')}
+        </Button>
+      </Show>
+      <Button onClick={props.onClose}>{t('Language.close')}</Button>
+    </Notice>
   );
 }

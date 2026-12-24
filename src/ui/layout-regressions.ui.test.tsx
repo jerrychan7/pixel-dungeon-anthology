@@ -279,7 +279,7 @@ test('存档一直卡住时提示能关掉，下次存档再出现', async () =>
     />
   ));
   await settle();
-  const line = () => document.querySelectorAll<HTMLElement>('.save-warning')[1]!;
+  const line = () => document.querySelectorAll<HTMLElement>('.bottom-notices > [role]')[2]!;
   const height = () => line().getBoundingClientRect().height;
   vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
   saves.write('a', saves.newBundle());
@@ -316,16 +316,22 @@ test('标题页底部的提示不盖住下排的图标，放不下时滚到底�
   await settle();
   const page = document.querySelector<HTMLElement>('.pd-title-page')!;
   const full = page.clientHeight;
-  // 提示用系统字体，一句话折几行随操作系统变。用长到一定放不下的字，结果就和字体无关。
-  setNotice('The game could not be saved. '.repeat(8));
-  const line = document.querySelector<HTMLElement>('.save-warning')!;
+  // 用长到一定放不下的字。
+  setNotice('The game could not be saved. '.repeat(16));
+  const line = document.querySelector<HTMLElement>('.bottom-notices')!;
   await vi.waitFor(() => {
-    expect(page.getBoundingClientRect().bottom).toBeCloseTo(line.getBoundingClientRect().top, 0);
+    expect(line.getBoundingClientRect().height).toBeGreaterThan(0);
+    // 页面比提示容器的上沿多伸 2 像素，在提示上面的空白里，见 pages.css。
+    expect(page.getBoundingClientRect().bottom - 2).toBeCloseTo(
+      line.getBoundingClientRect().top,
+      0,
+    );
   });
   page.scrollTop = page.scrollHeight;
   expect(page.scrollTop, '前提：放不下').toBeGreaterThan(0);
   const last = [...document.querySelectorAll('.pd-dashboard-item')].at(-1)!;
-  expect(last.getBoundingClientRect().bottom).toBeLessThanOrEqual(line.getBoundingClientRect().top);
+  const shown = document.querySelector('.pd-notice')!.getBoundingClientRect();
+  expect(last.getBoundingClientRect().bottom).toBeLessThanOrEqual(shown.top);
   expect(covered()).toEqual([]);
   // 提示收掉以后页面恢复整屏。
   setNotice('');

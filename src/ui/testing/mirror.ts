@@ -20,12 +20,6 @@ const KEPT = [
 // 看不见的，和只在某一个方向才有的元素（隔离名字的 bdi、居中文字拆出的词）。
 const SKIPPED = [...KEPT, '.pd-visually-hidden', '.pd-log-probe', 'bdi', '.pd-word', 'svg'];
 
-// 这条样式在对称检查时加到页面上，让页面底部的提示不折行。提示用系统字体。测试语言两个方向的
-// 字符相同，但有些系统字体下从右往左排出来比从左往右宽 1 个多像素（首尾的标点和字母分开排），
-// 提示的宽度刚好卡在一行边上时只有一边折成两行，标题页让出的高度随之差一行。别的界面文字用游戏
-// 自带的字体，不随操作系统变。
-export const UNWRAPPED_NOTICES = '.save-warning { white-space: nowrap; }';
-
 export interface Box {
   readonly name: string;
   readonly x: number;

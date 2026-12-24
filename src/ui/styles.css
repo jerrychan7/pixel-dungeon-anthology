@@ -29,10 +29,14 @@ body {
   background: #000;
 }
 
+/* 提示叠在页面上：容器本身不挡点击，只有提示挡。几条加起来比屏幕高时在这里滚动。 */
 .bottom-notices {
   position: fixed;
   inset-inline: 0;
   bottom: 0;
+  max-height: 100dvh;
+  overflow-y: auto;
+  pointer-events: none;
 }
 
 /* 地牢里底部是工具栏和攻击按钮，提示改放在状态栏（高 32 个原版像素）下面，让开右边的一列标签（宽 24）。 */
@@ -40,18 +44,6 @@ body:has(.pd-hud) .bottom-notices {
   inset-inline: 0 calc(var(--px) * 24);
   top: calc(var(--px) * 32);
   bottom: auto;
-}
-
-/* 按钮上的字不折行。 */
-.save-warning button {
-  white-space: nowrap;
-}
-
-.save-warning {
-  margin: 0;
-  padding: 0.5rem 1rem;
-  background: Canvas;
-  color: CanvasText;
 }
 
 /* 启动页的提示，和上面的文字对齐。 */
