@@ -1,4 +1,7 @@
-// 本项目公开的源码仓库。关于页和产物里的许可记录用它。新写的。
+// 本项目发布的网址和公开的源码仓库。首页、关于页和产物里的许可记录用它。新写的。
+
+/** 网站发布后的完整网址，以 / 结尾。只用在必须写完整网址的地方：canonical、404.html。取文件不用它。 */
+export const SITE_URL = 'https://jerrychan7.github.io/pixel-dungeon-anthology/';
 
 export const SOURCE_URL = 'https://github.com/jerrychan7/pixel-dungeon-anthology';
 
