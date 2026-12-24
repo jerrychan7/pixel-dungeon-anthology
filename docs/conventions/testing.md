@@ -102,9 +102,15 @@ UPDATE_BASELINE=1 pnpm exec vitest run src/logic/original-baseline.test.ts
 
 提交以前要看过差异，确认变了的每一类行都能用这次改动解释，和改动放在同一个提交里，并在提交信息里写明哪些文件变了、为什么变。只为了让测试通过而重新生成是不允许的；重构这类本来不该改变结果的改动让比对失败，说明改动有错。
 
+## 离开页面时的存档
+
+先 `pnpm run build`，再 `pnpm run check:leave`。[check-page-leave.ts](../../scripts/check-page-leave.ts) 用打包产物在真的 Chrome 和 WebKit 里查两件事：进地牢过几回合后按后退，进度还在；离开时有没写成的内容、别的标签页后来存过档，回到原来的页面不会盖掉它。做法和原因见[离开和回到页面](../research/dungeon-and-badges.md#离开和回到页面)。第二件事只有 Chrome 查得到：Playwright 控制的 WebKit 不从内存里恢复页面，脚本对它报「没有测到」。要对照别的版本时，把它打包出来的目录作为参数传给脚本。改了存档、锁或页面离开时的代码要跑一次。
+
+它不在 CI 和 `pnpm test` 里：CI 只装了 Chromium。WebKit 用本机 `pnpm exec playwright install webkit` 装过的那一份，版本和锁文件里的 Playwright 不一致时用环境变量 `PD_WEBKIT` 指向它目录里的 `pw_run.sh`；都没有时只查 Chrome。Playwright 的 WebKit 不是 Safari 本身，真的 Safari 和 iOS 没有查过。
+
 ## 几个检出同时跑测试时排队
 
-几个检出同时跑完整测试时，处理器和内存不够，会互相拖慢、让用例超时。下面这些命令经过 `scripts/test-lock.ts`，整台机器上默认同时只运行一个，其余按先后顺序排队：`pnpm test`、`test:src`、`test:node`、`test:scripts`、`test:ui`、`test:sweep`、`coverage`、`untested`、`check:subpath`，以及 `build` 里打包的那一步。照常敲这些命令就行。
+几个检出同时跑完整测试时，处理器和内存不够，会互相拖慢、让用例超时。下面这些命令经过 `scripts/test-lock.ts`，整台机器上默认同时只运行一个，其余按先后顺序排队：`pnpm test`、`test:src`、`test:node`、`test:scripts`、`test:ui`、`test:sweep`、`coverage`、`untested`、`check:subpath`、`check:leave`，以及 `build` 里打包的那一步。照常敲这些命令就行。
 
 不排队的：`pnpm run typecheck`、`lint`、`fmt`、`test:quick`（推送钩子跑它，推送不该被长测试挡住）、`test:watch`，以及直接运行的 `pnpm exec vitest run <测试文件>`。跑单个测试文件用最后这种。直接用 `pnpm exec vitest` 跑整套或界面扫描会绕过排队，不要这样做；别的耗资源命令要排队时写成 `node scripts/test-lock.ts -- <命令>`。
 

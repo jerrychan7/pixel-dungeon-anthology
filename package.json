@@ -9,6 +9,7 @@
     "build": "pnpm run typecheck && node scripts/test-lock.ts -- vite build",
     "preview": "vite preview",
     "check:subpath": "node scripts/test-lock.ts -- node scripts/check-subpath.ts",
+    "check:leave": "node scripts/test-lock.ts -- node scripts/check-page-leave.ts",
     "typecheck": "tsc -p tsconfig.json",
     "test": "node scripts/test-lock.ts -- vitest run",
     "test:node": "node scripts/test-lock.ts -- vitest run --project node",
