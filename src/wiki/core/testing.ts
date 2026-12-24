@@ -1,6 +1,6 @@
 // 每个分类的 category.test.ts 调用它。只给测试用。分类的 implemented 是 false 时只查草稿。
 
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { setLanguage } from '@shared/i18n';
@@ -8,6 +8,7 @@ import { ANCHORS } from './anchors';
 import { CATEGORIES } from './categories';
 import type { Category, Collected } from './category';
 import { toHtml } from './html';
+import { rulesProblems } from './markdown';
 import { anchorOf, createContext } from './context';
 import { draftProblems } from './draft-format';
 import { pageLanguage } from './pages';
@@ -34,6 +35,16 @@ export function storedCollect(category: Category): Collected {
   return category.restore(JSON.parse(readFileSync(dataFile(category), 'utf8')));
 }
 
+// 分类目录里的机制说明，文件名 → 内容。
+function markdownOf(category: Category): Record<string, string> {
+  const dir = fileURLToPath(new URL(`../${category.name}/`, import.meta.url));
+  return Object.fromEntries(
+    readdirSync(dir)
+      .filter((file) => file.endsWith('.md'))
+      .map((file) => [file, readFileSync(dir + file, 'utf8')]),
+  );
+}
+
 export function testCategory(category: Category): void {
   describe(category.name, () => {
     // 取数可能慢，几个检查共用一次的结果。
@@ -42,6 +53,10 @@ export function testCategory(category: Category): void {
 
     it('草稿的两种语言对得上，依据的规则文件没有改过', () => {
       expect(draftProblems(category.draft)).toEqual([]);
+    });
+
+    it.runIf(category.implemented)('机制说明写了依据的规则文件，这些文件没有改过', () => {
+      expect(rulesProblems(markdownOf(category))).toEqual([]);
     });
 
     it.runIf(category.implemented)('负责的规则文件里每处随机数、伤害和状态都说明过', () => {

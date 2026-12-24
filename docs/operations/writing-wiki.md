@@ -9,7 +9,7 @@
 | 任务 | 目录 |
 |---|---|
 | A 武器和护甲 | `src/wiki/equipment/` |
-| B 药水和卷轴 | `src/wiki/potions-scrolls/` |
+| B 药剂和卷轴 | `src/wiki/potions-scrolls/` |
 | C 法杖和戒指 | `src/wiki/wands-rings/` |
 | D 食物、种子、其他物品 | `src/wiki/misc-items/` |
 | E 普通怪物 | `src/wiki/monsters/` |
@@ -65,14 +65,14 @@
 
 ## 页面和文字
 
-`render(page, data, ctx)` 返回 `Html`。用 `html` 模板拼，填进去的字符串自动转义；数值用 `range`、`percent`、`ltr`，表格用 `table`。每个条目一节用 `ctx.entry(id, body)`，链接用 `ctx.link(id)`（编号不在 `anchors.ts` 里会抛错），页内小标题只经 `ctx.heading`，可以直接传 `ctx.common`、`ctx.text` 的结果。条目正文为空时抛错。
+`render(page, data, ctx)` 返回 `Html`。用 `html` 模板拼，填进去的字符串自动转义；数值用 `range`、`percent`、`ltr`，表格用 `table`。每个条目一节用 `ctx.entry(id, body)`，链接用 `ctx.link(id)`（编号不在 `anchors.ts` 里会抛错），页内小标题只经 `ctx.heading`，可以直接传 `ctx.common`、`ctx.text` 的结果；级别跟着位置（条目里 h3，条目外 h2），第二个参数给锚点的进页首目录。游戏说明里的 `_强调_` 在生成页面时统一换成强调，分类不用处理。条目正文为空时抛错。
 
-版面（J）：网站首页的地址是 `siteHomeUrl`，浏览器脚本写在 `layout/client.ts`（打成 `assets/wiki-client.js`），样式表用到的原版图片列在 `layout/shell.ts` 的 `STYLE_IMAGES`，样式表里写 `url(wiki-文件名)`。标题字体写 `url(../fonts/wiki-title-编号.woff2)`，编号是 `src/shared/pixel-font.ts` 的语言编号和英文的 `en`。
+版面（J）：页首目录是外壳收到的 `contents`，每项 `{ anchor, title, level }`，按页面次序；`title` 是纯文字，`level` 2 是顶层，3 是条目里或下一级的小标题。网站首页的地址是 `siteHomeUrl`，浏览器脚本写在 `layout/client.ts`（打成 `assets/wiki-client.js`），样式表用到的原版图片列在 `layout/shell.ts` 的 `STYLE_IMAGES`，样式表里写 `url(wiki-文件名)`。标题字体写 `url(../fonts/wiki-title-编号.woff2)`，编号是 `src/shared/pixel-font.ts` 的语言编号和英文的 `en`。
 
 草稿每条写中文和英文。随数量变的写法写成 `{ one, other }`，按占位符 `{n}` 或 `{count}` 的数选。给别的分类显示的句子用 `TextRef`，占位符的值写在它的 `params` 里（数、范围，或 `{ entry: 编号 }`）。
 讲规则的句子带 `rules: { files, digest }`，`files` 从 `src/` 起，摘要用 `pnpm run wiki digest <文件…>` 算。句子里不写数字，数字用 `{名字}` 占位，从取数结果填。多个分类都要的标签在 `core/draft.ts`，用 `ctx.common(键)`。
 
-机制说明（K、L）的正文是目录里的 `en.md` 和 `zh-Hans.md`，用 `readFileSync(new URL('./en.md', import.meta.url), 'utf8')` 读进来交给 `markdown.ts` 的 `renderMarkdown(source, values, ctx)`，支持的写法见该文件开头；用 `markdownProblems` 查占位符和直接写的数字。每条公式配一个测试，和规则代码用固定种子跑很多次的结果比。
+机制说明（K、L）的正文是目录里的 `en.md` 和 `zh-Hans.md`，用 `readFileSync(new URL('./en.md', import.meta.url), 'utf8')` 读进来交给 `markdown.ts` 的 `renderMarkdown(source, values, ctx)`，支持的写法见该文件开头。每个标题末尾写 `{#锚点}`，两种语言相同。有文字的每一节，在标题下面（或者上一级标题下面、文件开头）写一行 `<!-- rules: logic/a.ts logic/b.ts | digest: 摘要 -->`；用 `markdownProblems` 查占位符和直接写的数字。每条公式配一个测试，和规则代码用固定种子跑很多次的结果比。
 
 ## 扫描说明
 

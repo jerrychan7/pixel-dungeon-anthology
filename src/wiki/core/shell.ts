@@ -1,6 +1,7 @@
 // 页面外壳收到的数据。外壳本身在 src/wiki/layout/，这里只定它的输入，改版面不用改公共部分。
 
 import type { LanguageCode } from '@shared/languages';
+import type { ContentsItem } from './context';
 import type { Html } from './html';
 import type { PageId } from './pages';
 
@@ -35,7 +36,10 @@ export interface ShellInput {
     readonly url: string;
     readonly current: boolean;
   }[];
-  /** 本页条目的目录。 */
-  readonly contents: readonly { readonly anchor: string; readonly title: string }[];
+  /**
+   * 本页的目录，按页面上出现的次序：条目和带锚点的小标题。title 是纯文字；level 是标题级别
+   * （2 是顶层，更大的缩进在它前面那一项下面）。
+   */
+  readonly contents: readonly ContentsItem[];
   readonly body: Html;
 }

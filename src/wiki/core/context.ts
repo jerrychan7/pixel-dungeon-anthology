@@ -6,7 +6,17 @@ import type { RenderContext } from './category';
 import { common } from './draft';
 import { type Draft, draftText } from './draft-format';
 import { titleOf } from './game';
-import { fill, html, type Html, type HtmlValue, ltr, plainText, range, toHtml } from './html';
+import {
+  fill,
+  html,
+  type Html,
+  type HtmlValue,
+  ltr,
+  plainText,
+  range,
+  toHtml,
+  trustedHtml,
+} from './html';
 import { type PageId, pageLanguage, pagePath, relativeUrl } from './pages';
 import { sheetSize } from './png';
 import type { CategoryName, EntryId, SharedData, SpriteRef, TextParam } from './types';
@@ -28,8 +38,6 @@ export function anchorOf(id: EntryId): { page: PageId; anchor: string } {
 export interface PageContext extends RenderContext {
   /** 这一页用标题字体显示的文字，按出现次序。 */
   readonly headings: readonly string[];
-  /** 这一页里的条目，做页首目录用。 */
-  readonly entries: readonly { readonly anchor: string; readonly title: string }[];
   /** 用到的图片。 */
   readonly sheets: ReadonlySet<string>;
 }
@@ -57,10 +65,49 @@ function countOf(params: Readonly<Record<string, unknown>>): number | undefined 
   return same && typeof value.min === 'number' ? value.min : undefined;
 }
 
+/** 页首目录的一项。level 是标题级别：条目和条目外的小标题是 2，条目里的小标题是 3。 */
+export interface ContentsItem {
+  readonly anchor: string;
+  readonly title: string;
+  readonly level: number;
+}
+
+const CONTENTS =
+  /<section id="([^"]+)">\s*<h2>([\s\S]*?)<\/h2>|<h([2-6]) id="([^"]+)"[^>]*>([\s\S]*?)<\/h\3>/g;
+
+/** 从页面正文里按出现次序取目录：每个条目，和带锚点的小标题。 */
+export function contentsOf(body: Html): ContentsItem[] {
+  return [...String(body).matchAll(CONTENTS)].map((match) => {
+    const [, entry, name, level = '2', anchor = '', title = ''] = match;
+    return {
+      anchor: entry ?? anchor,
+      title: plainText(trustedHtml(name ?? title)),
+      level: Number(level),
+    };
+  });
+}
+
+// 小标题先按在条目外的级别写，放进条目时降一级。
+function demoted(body: Html): Html {
+  return trustedHtml(
+    String(body).replaceAll(
+      /<h([2-5])([^>]*) data-sub>([\s\S]*?)<\/h\1>/g,
+      (_all, level: string, attributes: string, text: string) =>
+        `<h${Number(level) + 1}${attributes} data-sub>${text}</h${Number(level) + 1}>`,
+    ),
+  );
+}
+
 export function createContext(options: ContextOptions): PageContext {
   const { language, page, shared, category, drafts } = options;
   const headings: string[] = [];
-  const entries: { anchor: string; title: string }[] = [];
+  const anchors = new Set<string>();
+  const claim = (anchor: string): void => {
+    if (anchors.has(anchor)) {
+      throw new Error(`${page} 页里锚点 ${anchor} 用了两次。`);
+    }
+    anchors.add(anchor);
+  };
   const sheets = new Set<string>();
   const titles = new Map<EntryId, string>();
   const from = pagePath(page, language);
@@ -107,7 +154,6 @@ export function createContext(options: ContextOptions): PageContext {
     page,
     shared,
     headings,
-    entries,
     sheets,
     title,
     textFrom,
@@ -124,16 +170,24 @@ export function createContext(options: ContextOptions): PageContext {
       if (toHtml(body).source.trim() === '') {
         throw new Error(`${id} 的正文是空的。`);
       }
+      claim(anchor);
       headings.push(name);
-      entries.push({ anchor, title: name });
       return html`<section id="${anchor}">
         <h2>${name}</h2>
-        ${body}
+        ${demoted(toHtml(body))}
       </section>`;
     },
-    heading(text) {
+    heading(text, anchor, depth = 0) {
+      if (anchor !== undefined) {
+        if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(anchor)) {
+          throw new Error(`锚点 ${anchor} 要写成小写字母、数字和连字符。`);
+        }
+        claim(anchor);
+      }
       headings.push(plainText(text));
-      return html`<h3>${text}</h3>`;
+      const tag = `h${Math.min(2 + depth, 5)}`;
+      const id = anchor !== undefined && html` id="${anchor}"`;
+      return html`${trustedHtml(`<${tag}`)}${id} data-sub>${text}${trustedHtml(`</${tag}>`)}`;
     },
     sprite(ref: SpriteRef, alt = '', scale = 2) {
       sheets.add(ref.sheet);

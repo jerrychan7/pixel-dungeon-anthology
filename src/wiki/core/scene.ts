@@ -136,7 +136,7 @@ export function openScene(options: SceneOptions = {}): Scene {
   switchRandom.source = seededRandom(seed);
   connectOutside(events, questions);
   registerAll();
-  // 开一局：分配药水颜色这类外观、重置任务和统计，造一个带开局装备的英雄。
+  // 开一局：分配药剂颜色这类外观、重置任务和统计，造一个带开局装备的英雄。
   DungeonSetup.init(heroClass, 0);
   Generator.reset();
   Badges.loadGlobal();

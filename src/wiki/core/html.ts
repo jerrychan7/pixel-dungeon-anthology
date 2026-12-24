@@ -138,3 +138,16 @@ export function plainText(value: HtmlValue): string {
     .replaceAll('&amp;', '&')
     .trim();
 }
+
+/**
+ * 游戏的说明原文用一对下划线括起要强调的部分（画面上的做法见 ui/widgets/highlight.ts）。
+ * 把正文里标记以外的这种写法换成 strong；页面生成时对整页正文做一次，分类不用自己处理。
+ */
+export function emphasize(body: Html): Html {
+  const parts = String(body).split(/(<[^>]*>)/);
+  return trustedHtml(
+    parts
+      .map((part, i) => (i % 2 === 1 ? part : part.replaceAll(/_([^_]+)_/g, '<strong>$1</strong>')))
+      .join(''),
+  );
+}

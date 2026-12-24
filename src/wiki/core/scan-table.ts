@@ -24,7 +24,7 @@ export const SCAN_TABLE: readonly (readonly [string, CategoryName, readonly Scan
   ['items/armor/glyphs/', 'enchantments', ALL],
   ['items/armor/', 'equipment', ALL],
   ['items/KindOfWeapon.ts', 'equipment', ALL],
-  // B 药水和卷轴。
+  // B 药剂和卷轴。
   ['items/potions/', 'potions-scrolls', ALL],
   ['items/scrolls/', 'potions-scrolls', ALL],
   // C 法杖和戒指。

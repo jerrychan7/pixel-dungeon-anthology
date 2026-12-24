@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { createContext } from './context';
-import { draftProblems } from './draft-format';
+import { contentsOf, createContext } from './context';
+import { digestOf, draftProblems } from './draft-format';
 import { common } from './draft';
-import { fill, html, percent, range, table } from './html';
+import { emphasize, fill, html, percent, range, table } from './html';
 import { checkLinks } from './links';
-import { markdownProblems, renderMarkdown } from './markdown';
+import { markdownProblems, renderMarkdown, rulesProblems } from './markdown';
 import { pageLanguage, pagePath, relativeUrl } from './pages';
 import { sharedProblems } from './shared-check';
 import { openScene } from './scene';
@@ -78,9 +78,51 @@ describe('地址', () => {
 describe('小标题和草稿占位符', () => {
   it('小标题可以传渲染好的文字，只转义一次，字体用的文字不带标记', () => {
     const ctx = context('en');
-    expect(String(ctx.heading(html`<i>${'a & b'}</i>`))).toBe('<h3><i>a &amp; b</i></h3>');
+    expect(String(ctx.heading(html`<i>${'a & b'}</i>`))).toBe('<h2 data-sub><i>a &amp; b</i></h2>');
     expect(ctx.headings).toEqual(['a & b']);
     expect(() => ctx.entry('items.potions.PotionOfMight', '')).toThrow('空');
+  });
+});
+
+describe('小标题的级别和目录', () => {
+  it('条目外是 h2，条目里是 h3，带锚点的进目录', () => {
+    const ctx = context('en');
+    const outside = ctx.heading('Rules', 'rules');
+    const inside = ctx.entry(
+      'items.potions.PotionOfMight',
+      html`${ctx.heading('a & b', 'might-rules')}${ctx.heading('plain')}`,
+    );
+    expect(String(outside)).toBe('<h2 id="rules" data-sub>Rules</h2>');
+    expect(String(inside)).toContain('<h3 id="might-rules" data-sub>a &amp; b</h3><h3 data-sub>');
+    expect(contentsOf(html`${outside}${inside}`)).toEqual([
+      { anchor: 'rules', title: 'Rules', level: 2 },
+      { anchor: 'potion-of-might', title: 'Potion of Might', level: 2 },
+      { anchor: 'might-rules', title: 'a & b', level: 3 },
+    ]);
+    expect(() => ctx.heading('again', 'rules')).toThrow('两次');
+    expect(() => ctx.heading('x', 'Bad Anchor')).toThrow('小写');
+  });
+
+  it('机制说明的标题没写锚点、重复、两种语言不同时报', () => {
+    expect(() => renderMarkdown('## 标题', {}, context('en'))).toThrow('锚点');
+    const out = String(renderMarkdown('## A {#a}\n\n### B {#b}', {}, context('en')));
+    expect(out).toBe('<h2 id="a" data-sub>A</h2><h3 id="b" data-sub>B</h3>');
+    expect(
+      markdownProblems({ en: '## A {#a-2}\n## B', 'zh-Hans': '## 甲 {#x}\n## 乙 {#x}' }),
+    ).toEqual([
+      'en 的标题「B」没有写 {#锚点}',
+      'zh-Hans 里锚点 x 写了两次',
+      'zh-Hans 的标题锚点和 en 不一样',
+    ]);
+  });
+});
+
+describe('游戏说明里的强调', () => {
+  it('一对下划线换成 strong，标记里的下划线不动', () => {
+    const body = html`<p title="${'a_b_c'}">${'deals _damage_ to a_b'}</p>`;
+    expect(String(emphasize(body))).toBe(
+      '<p title="a_b_c">deals <strong>damage</strong> to a_b</p>',
+    );
   });
 });
 
@@ -112,8 +154,25 @@ describe('共用数据的检查', () => {
 });
 
 describe('机制说明', () => {
+  const file = 'logic/items/wands/WandOfLightning.ts';
+
+  it('有文字的每一节要写依据的规则文件，摘要对不上时报', () => {
+    const good = `<!-- rules: ${file} | digest: ${digestOf([file])} -->`;
+    const stale = `<!-- rules: ${file} | digest: 000000000000 -->`;
+    expect(rulesProblems({ en: `## A {#a}\n${good}\ntext\n### B {#b}\nmore` })).toEqual([]);
+    expect(rulesProblems({ en: '## A {#a}\ntext' })).toHaveLength(1);
+    expect(rulesProblems({ en: `## A {#a}\n${good}\nx\n## B {#b}\ny` })).toHaveLength(1);
+    expect(rulesProblems({ en: `${stale}\n## A {#a}\ny` })).toEqual([
+      expect.stringContaining(digestOf([file])),
+    ]);
+    expect(rulesProblems({ en: '<!-- rules: logic/none.ts | digest: ab -->\ny' })).toEqual([
+      expect.stringContaining('读不到'),
+    ]);
+    expect(String(renderMarkdown(`${good}\ny`, {}, context('en')))).toBe('<p>y</p>');
+  });
+
   const source =
-    '# 标题\n第一行\n第二行 {a.b} **粗**\n\n- [法杖](page:wands)\n\n|x|y|\n|-|-|\n|1|2|';
+    '## 标题 {#first-part}\n第一行\n第二行 {a.b} **粗**\n\n- [法杖](page:wands)\n\n|x|y|\n|-|-|\n|1|2|';
 
   it('渲染标题、段落、列表、表格，占位符填上，标题记下来', () => {
     const ctx = context('en');
@@ -126,11 +185,12 @@ describe('机制说明', () => {
   });
 
   it('两种语言的占位符不同、正文直接写数字时报', () => {
-    expect(markdownProblems({ en: '{a} and 3', 'zh-Hans': '{b}' })).toEqual([
+    const rules = `<!-- rules: ${file} | digest: ${digestOf([file])} -->\n`;
+    expect(markdownProblems({ en: `${rules}{a} and 3`, 'zh-Hans': `${rules}{b}` })).toEqual([
       'zh-Hans 用的占位符和 en 不一样',
       'en 正文里直接写了数字 3',
     ]);
-    expect(markdownProblems({ en: 'x 3' }, ['3'])).toEqual([]);
+    expect(markdownProblems({ en: `${rules}x 3` }, ['3'])).toEqual([]);
   });
 });
 

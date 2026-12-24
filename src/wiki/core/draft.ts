@@ -46,7 +46,7 @@ export const common = {
   'page.home': { en: 'Pixel Dungeon Wiki', 'zh-Hans': '像素地牢资料站' },
   'page.weapons': { en: 'Weapons', 'zh-Hans': '武器' },
   'page.armor': { en: 'Armor', 'zh-Hans': '护甲' },
-  'page.potions': { en: 'Potions', 'zh-Hans': '药水' },
+  'page.potions': { en: 'Potions', 'zh-Hans': '药剂' },
   'page.scrolls': { en: 'Scrolls', 'zh-Hans': '卷轴' },
   'page.wands': { en: 'Wands', 'zh-Hans': '法杖' },
   'page.rings': { en: 'Rings', 'zh-Hans': '戒指' },

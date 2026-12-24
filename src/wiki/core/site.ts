@@ -8,7 +8,8 @@ import { renderDirectory, renderPage, STYLE_IMAGES, stylesheet } from '../layout
 import { ANCHORS } from './anchors';
 import { CATEGORIES } from './categories';
 import type { Category, Collected } from './category';
-import { anchorOf, createContext, sheetPath } from './context';
+import { anchorOf, contentsOf, createContext, sheetPath } from './context';
+import { emphasize } from './html';
 import { common } from './draft';
 import { type Draft, draftText } from './draft-format';
 import { titleOf } from './game';
@@ -131,8 +132,8 @@ function buildPage(build: Build, category: Category, page: PageId, language: Lan
       url: relativeUrl(path, pagePath(page, code)),
       current: code === language,
     })),
-    contents: ctx.entries,
-    body,
+    contents: contentsOf(body),
+    body: emphasize(body),
   });
   return { path: `${path}index.html`, language, html, headings: [title, ...ctx.headings] };
 }
