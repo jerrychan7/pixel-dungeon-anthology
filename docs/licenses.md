@@ -56,6 +56,14 @@
 - **打包产物里有**：图片拼成的大图和坐标表、由字体图生成的界面字体、声音。图片和声音出自 Watabou 的 Pixel Dungeon，按 GPLv3 分发。本项目的改动：82 张 PNG 拼成一张并转成无损 WebP，每张图的像素没有改，PNG 里附带的色彩信息块和 Photoshop、ImageReady 写的说明信息没有保留（页面载入时再按坐标切回各张）；字体图加黑描边、改成彩色字体；短声音在产物里拼成一个文件，点击声另外内嵌在主程序脚本里，声音数据都没有改，也没有重新编码。见[原版的图片和声音从哪里来](architecture/tech-stack.md#原版的图片和声音从哪里来)。
 - 没有确认：素材有没有单独的授权约定。原版的关于页单独写了音乐作者 Cube_Code；仓库里没有找到只针对音乐的许可说明。
 
+## 语言按钮的图标
+
+- 来源：[Easier Sprouted PD](https://gitlab.com/K.W.W.T/espd) 的 `app/src/main/assets/icons.png`，提交 `a370e2d785e630e8eeab4d96a7c5199d70431b6b`，GPLv3。
+- 版本库里放的是整张原样文件 [assets/espd/icons.png](../assets/README.md#espd)，sha256 是 `6b273778a29c584c8ffede05864a799db42f6d1a2676dc445f34fc998222bb10`。
+- 打包产物里只有其中一块 16×16 的图标（espd 的 `Icons.LANGS`，左上角在横 78、纵 16），像素没有改，做成 `data:` 网址编在主程序脚本里，见 [language-icon.plugin.ts](../scripts/language-icon.plugin.ts)。
+- 这个图标很可能改自 [Shattered Pixel Dungeon](https://github.com/00-Evan/shattered-pixel-dungeon)（GPLv3）：它的提交 `e27c0fba113de04bb49751c04095168d43fe013d`（Evan Debenham，2016-01-28）的 `assets/icons.png` 在横 95、纵 42 处有几乎相同的图标，84 个不透明像素有 71 个颜色相同。espd 到 2017-03-08 的提交 `78c182d4` 才加入这个图标，当时放在同一个位置，`Icons.LANGS` 用的坐标也和 Shattered Pixel Dungeon 的相同；2017-09-20 的提交 `e0b9f971` 把它挪到现在的位置。
+- 没有确认：图标最初是谁画的；上面写的是提交记录里的作者。
+
 ## 别的版本的译文
 
 简体中文、繁体中文、日语、韩语、俄语、德语、法语、西班牙语、巴西葡萄牙语、意大利语、荷兰语、波兰语、乌克兰语、土耳其语、希腊语、匈牙利语、印尼语、马来语、越南语、捷克语、瑞典语、白俄语、世界语、阿拉伯语、希伯来语的译文取自下面三个仓库：简体中文三个都用；捷克语、瑞典语、白俄语、世界语只有 Shattered Pixel Dungeon 有，马来语、希伯来语只有 Remixed Dungeon 有，其余语言用这两个。取来的译文有改动，没有可用来源的由本项目自译；除简体中文外，这些改动和自译没有经过母语者审校。提交见 [upstream.lock.json](../upstream.lock.json)；每个译文文件开头写来源和整理日期，同目录的 `<代码>.sources.ts` 写每一条取自哪里、哪些是改过或自己写的。

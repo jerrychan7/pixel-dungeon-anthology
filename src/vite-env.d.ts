@@ -15,6 +15,12 @@ declare module 'virtual:languages' {
   export const manifest: string;
 }
 
+// 语言按钮图标的 data: 网址，由 scripts/language-icon.plugin.ts 生成。
+declare module 'virtual:language-icon' {
+  const url: string;
+  export default url;
+}
+
 // 网址带内容哈希的产物：原来的部署路径 → 带哈希的路径。由 scripts/generated-assets.plugin.ts 生成。
 declare module 'virtual:asset-urls' {
   const urls: Readonly<Record<string, string>>;

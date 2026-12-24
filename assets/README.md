@@ -13,6 +13,15 @@
 - 改动：没有改动，和上游逐字节相同。每个文件的 sha256 见[许可记录](../docs/licenses.md#原版素材的校验值)。
 - 没有确认：素材有没有单独的授权约定，见 [许可记录](../docs/licenses.md#原版的代码和素材)。
 
+## espd
+
+Easier Sprouted PD 的图标图，标题页语言按钮的图标从里面切。
+
+- 来源：<https://gitlab.com/K.W.W.T/espd> 的 `app/src/main/assets/icons.png`，提交 `a370e2d785e630e8eeab4d96a7c5199d70431b6b`。
+- 作者：Easier Sprouted PD 的维护者（提交记录里署名 K W）。语言按钮的那个图标很可能改自 Shattered Pixel Dungeon（Evan Debenham，同为 GPLv3），依据见[许可记录](../docs/licenses.md#语言按钮的图标)。别的图标各是谁画的没有查。
+- 许可：仓库按 GPLv3 发布，这个文件同样按 GPLv3 分发，全文见 [LICENSE](../LICENSE)。
+- 改动：没有改动，和上游逐字节相同。sha256 见[许可记录](../docs/licenses.md#语言按钮的图标)。进产物的只有语言按钮那一块，见[许可记录](../docs/licenses.md#语言按钮的图标)。
+
 ## fusion-pixel
 
 缝合像素字体的源文件，中日韩文、带声调的字母、西里尔和希腊字母用它。打包和开发服务器按现在的词条从里面切出要用的字。

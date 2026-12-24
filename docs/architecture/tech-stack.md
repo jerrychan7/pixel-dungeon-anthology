@@ -16,6 +16,8 @@
 
 页面按「部署的根路径 + `original-assets/` + 文件名」取产物。
 
+标题页语言按钮的图标来自 Easier Sprouted PD，源文件是 `assets/espd/icons.png`，不进大图，也不走下面的生成器：[language-icon.plugin.ts](/scripts/language-icon.plugin.ts) 切出那一块 16×16，做成 `data:` 网址编进主程序脚本，页面从 `virtual:language-icon` 拿到。
+
 ### 生成和缓存
 
 每一种产物由一个生成器给出，接口是 [AssetGenerator](/scripts/lib/generated-assets/cache.ts#AssetGenerator)：归它的部署路径、决定产物的全部文件、生成函数。[generated-assets.plugin.ts](/scripts/generated-assets.plugin.ts) 把生成器接到 vite 上：开发服务器第一次收到请求时生成，打包时写进 `dist/`。新增一种产物，写一个生成器，在 `vite.config.ts` 里登记。
