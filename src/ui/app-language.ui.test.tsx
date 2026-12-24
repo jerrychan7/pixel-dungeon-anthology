@@ -16,6 +16,7 @@ import { Undead } from '@logic/actors/mobs/King';
 import { Yog } from '@logic/actors/mobs/Yog';
 import { IronKey } from '@logic/items/keys/IronKey';
 import { LevelGrid } from '@logic/levels/LevelGrid';
+import { Terrain } from '@logic/levels/Terrain';
 import { Statistics } from '@logic/Statistics';
 import type { Game } from '@platform/Game';
 import { Bundle } from '@platform/Bundle';
@@ -232,13 +233,24 @@ const logLines = () =>
     (line) => `${line.lang} ${line.querySelector('bdi')!.dir} ${line.textContent}`,
   );
 
+// 旁边能走过去、走到了不会弹出窗口的一格。地图是随机的：告示牌就在开局的房间里，走上去会弹出提示；
+// 第一层点入口的楼梯是上楼，也弹窗口；点有物品的格子是捡或开。
+function plainNeighbour(): number {
+  const { hero, level } = Dungeon;
+  return LevelGrid.NEIGHBOURS4.map((offset) => hero.pos + offset).find(
+    (cell) =>
+      LevelGrid.passable[cell] === true &&
+      Actor.findChar(cell) === null &&
+      level.map[cell] !== Terrain.SIGN &&
+      cell !== level.entrance &&
+      level.heaps.get(cell) === null,
+  )!;
+}
+
 /** 走到旁边一格。 */
 async function step(): Promise<void> {
   await ready();
-  const from = Dungeon.hero.pos;
-  const to = LevelGrid.NEIGHBOURS4.map((offset) => from + offset).find(
-    (cell) => LevelGrid.passable[cell] === true && Actor.findChar(cell) === null,
-  )!;
+  const to = plainNeighbour();
   GameInput.tapCell(to);
   await until(() => {
     expect([Dungeon.hero.pos, GameQueries.hud().ready]).toEqual([to, true]);
@@ -436,10 +448,7 @@ async function switchTwice(yog: Yog, decoded: number, renderers: number): Promis
 
 // 走到一半（动画没放完）时换语言，加载中切到后台、按返回。
 async function switchMidStep(): Promise<void> {
-  const here = Dungeon.hero.pos;
-  const next = LevelGrid.NEIGHBOURS4.map((offset) => here + offset).find(
-    (cell) => LevelGrid.passable[cell] === true && Actor.findChar(cell) === null,
-  )!;
+  const next = plainNeighbour();
   GameInput.tapCell(next);
   host.paused = true;
   expect(GameQueries.hud().ready).toBe(false);
