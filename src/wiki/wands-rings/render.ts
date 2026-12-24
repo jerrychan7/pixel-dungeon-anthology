@@ -9,6 +9,7 @@ import type { RenderContext } from '../core/category';
 import { itemOf } from '../core/game';
 import { html, type Html, type HtmlValue, ltr, percent, range, table } from '../core/html';
 import { itemSprite } from '../core/png';
+import { capitalizeShown } from '@shared/i18n';
 import type { PageId } from '../core/pages';
 import type { collectRings } from './collect-rings';
 import { type collectWands, WANDS, type WandId } from './collect-wands';
@@ -54,7 +55,8 @@ function rowsOf(entry: object, key = 'levels'): Row[] {
 
 const signed = (level: number): Html => ltr(level > 0 ? `+${level}` : String(level));
 const times = (factor: number): Html => ltr(`×${Number(factor.toFixed(2))}`);
-const turnsText = (ctx: RenderContext, n: number | Html): Html => ctx.common('turns', { n });
+const turnsText = (ctx: RenderContext, n: number | Html): Html =>
+  n === 1 ? ctx.text('oneTurn', { n }) : ctx.common('turns', { n });
 
 type Column = readonly [HtmlValue, (row: Row) => HtmlValue];
 
@@ -121,15 +123,16 @@ function list(ctx: RenderContext, items: readonly Html[]): Html {
   return html`${items.map((item, i) => html`${i > 0 ? comma : ''}${item}`)}`;
 }
 
+// 手写的三份名单由 category.test.ts 对照规则代码查漏。
 // 飞弹穿过角色的法杖（原版把 hitChars 设成假的那几种）。
-const THROUGH = [
+export const THROUGH = [
   'items.wands.WandOfDisintegration',
   'items.wands.WandOfAvalanche',
   'items.wands.WandOfReach',
 ];
 
 // 时长按元素戒指打折的状态。
-const SHORTENED = [
+export const SHORTENED = [
   'actors.buffs.Poison',
   'actors.buffs.Burning',
   'actors.buffs.Slow',
@@ -139,6 +142,46 @@ const SHORTENED = [
   'actors.buffs.Weakness',
   'actors.buffs.Charm',
 ];
+
+// 元素戒指能抵抗的来源里有条目的那些。毒气和闪电陷阱没有条目，写在一句话里。
+export const RESISTED = [
+  'actors.buffs.Burning',
+  'actors.buffs.Poison',
+  'actors.mobs.Warlock',
+  'actors.mobs.Eye',
+  'actors.mobs.Yog.BurningFist',
+  'actors.mobs.Shaman',
+  'items.wands.WandOfLightning',
+  'items.weapon.enchantments.Shock',
+  'items.armor.glyphs.Potential',
+];
+
+// 朝紧挨着自己的墙施放的结果。
+const SELF: Record<WandId, string> = {
+  'items.wands.WandOfMagicMissile': 'selfHit',
+  'items.wands.WandOfLightning': 'selfLightning',
+  'items.wands.WandOfDisintegration': 'selfNothing',
+  'items.wands.WandOfFirebolt': 'selfHit',
+  'items.wands.WandOfAvalanche': 'selfAvalanche',
+  'items.wands.WandOfPoison': 'selfHit',
+  'items.wands.WandOfSlowness': 'selfHit',
+  'items.wands.WandOfAmok': 'selfAmok',
+  'items.wands.WandOfRegrowth': 'selfRegrowth',
+  'items.wands.WandOfFlock': 'selfFlock',
+  'items.wands.WandOfBlink': 'selfBlink',
+  'items.wands.WandOfReach': 'selfNothing',
+  'items.wands.WandOfTeleportation': 'selfTeleport',
+};
+
+function selfText(id: WandId, data: Data, ctx: RenderContext): Html {
+  const turns: unknown = Reflect.get(data.wands.entries[id] ?? {}, 'selfTurns');
+  return ctx.text(
+    SELF[id],
+    typeof turns === 'number'
+      ? { vertigo: ctx.link('actors.buffs.Vertigo'), turns: turnsText(ctx, turns) }
+      : {},
+  );
+}
 
 // ---- 法杖 ----
 
@@ -178,14 +221,29 @@ function wandCommon(data: Data, ctx: RenderContext): Html {
       [ctx.text('mageRecharge'), (row) => num(row, 'mageRecharge')],
     ])}
     <p>${ctx.text('recharging')}</p>
-    <p>${ctx.text('meleeRule')} ${ctx.text('battlemageRule', { name: battlemage() })}</p>
+    <p>
+      ${ctx.text('meleeRule')}
+      ${ctx.text('battlemageRule', {
+        name: battlemage(),
+        wand: ctx.link('items.wands.WandOfMagicMissile'),
+      })}
+    </p>
     ${levelTable(ctx, rows, [
       [ctx.text('melee'), (row) => span(row, 'melee')],
-      [ctx.text('battlemage', { name: battlemage() }), (row) => span(row, 'battlemage')],
+      [
+        ctx.text('battlemage', { name: capitalizeShown(battlemage()) }),
+        (row) => span(row, 'battlemage'),
+      ],
       [ctx.text('uses'), (row) => (row['uses'] === null ? ctx.text('never') : num(row, 'uses'))],
       [ctx.common('price'), (row) => num(row, 'price')],
     ])}
-    <p>${ctx.text('wandBreak', { base: common.brokenLevel })} ${ctx.text('notSold')}</p>
+    <p>
+      ${ctx.text('wandBreak', {
+        base: common.brokenLevel,
+        wand: ctx.link('items.wands.WandOfDisintegration'),
+      })}
+      ${ctx.text('notSold')}
+    </p>
     ${
       example !== undefined &&
       html`<p>
@@ -207,6 +265,7 @@ function wandCommon(data: Data, ctx: RenderContext): Html {
         two: chanceOf(2),
       })}
     </p>
+    <p>${ctx.text('wandmakerWand', { wandmaker: ctx.link('actors.mobs.npcs.Wandmaker') })}</p>
     <p>${ctx.text('effectNote', { ring: ctx.link('items.rings.RingOfPower') })}</p>`;
 }
 
@@ -275,7 +334,10 @@ const WAND_EFFECTS: Record<WandId, (of: Effect) => Html> = {
       ])}`,
   'items.wands.WandOfRegrowth': ({ ctx, columns }) =>
     html`<p>${ctx.text('regrowth', { roots: ctx.link('actors.buffs.Roots') })}</p>
-      ${columns([[ctx.text('grass'), (row) => num(row, 'grass')]])}`,
+      ${columns([
+        [ctx.text('grassWall'), (row) => num(row, 'wall')],
+        [ctx.text('grassTarget'), (row) => num(row, 'target')],
+      ])}`,
   'items.wands.WandOfFlock': ({ ctx, columns }) =>
     html`<p>${ctx.text('flock')}</p>
       ${columns([
@@ -288,7 +350,7 @@ const WAND_EFFECTS: Record<WandId, (of: Effect) => Html> = {
   'items.wands.WandOfReach': ({ ctx, columns }) =>
     html`<p>${ctx.text('reach')}</p>
       ${columns([[ctx.text('reachDistance'), (row) => num(row, 'distance')]])}`,
-  'items.wands.WandOfTeleportation': () => html``,
+  'items.wands.WandOfTeleportation': ({ ctx }) => html`<p>${ctx.text('teleport')}</p>`,
 };
 
 function wandEffect(id: WandId, data: Data, ctx: RenderContext): Html {
@@ -316,6 +378,7 @@ function wandPage(data: Data, ctx: RenderContext): Html {
         }
         <p>${wand.desc()}</p>
         ${wandEffect(id, data, ctx)}
+        <p>${selfText(id, data, ctx)}</p>
         ${share > 0 && html`<p>${ctx.text('share')} ${percent(share)}</p>`} ${sources(ctx, id)}`,
     );
   })}
@@ -375,8 +438,12 @@ function ringCommon(data: Data, ctx: RenderContext): Html {
       })}
     </p>
     <p>
-      ${ctx.text('ringShare')}
-      ${percent(num(data.rings.entries['items.rings.RingOfAccuracy'] ?? {}, 'share'))}
+      ${ctx.text('ringShare', {
+        haggler: ctx.link('items.rings.RingOfHaggler'),
+        thorns: ctx.link('items.rings.RingOfThorns'),
+        count: itemChances.RING.filter((row) => row.chance > 0).length,
+        share: percent(num(data.rings.entries['items.rings.RingOfAccuracy'] ?? {}, 'share')),
+      })}
     </p>
     <p>
       ${ctx.text('ringBreak', { from: worn?.level ?? 0, broken: data.rings.common.brokenLevel })}
@@ -388,13 +455,23 @@ function ringCommon(data: Data, ctx: RenderContext): Html {
         (row) => (row['wornTurns'] === null ? ctx.text('never') : num(row, 'wornTurns')),
       ],
       [ctx.common('price'), (row) => num(row, 'price')],
-    ])}`;
+    ])}
+    <p>
+      ${ctx.text('cursedPrice', {
+        list: ltr(
+          data.rings.common.levels
+            .flatMap((row) => (row.liftedPrice === null ? [] : [row.liftedPrice]))
+            .join(' / '),
+        ),
+      })}
+    </p>`;
 }
 
 // 精准和闪避：一列倍率，加上戴两枚的例子。
 function skillEffect({ ctx, columns, value, stack }: RingEffect, head: string): Html {
   return html`${columns([[ctx.text(head), (row) => times(num(row, 'factor'))]])}
-  ${stack('stackAdd', times(value('pair')))}`;
+    ${stack('stackAdd', times(value('pair')))}
+    <p>${ctx.text(`${head}Note`, { page: ctx.pageLink('mechanics/combat') })}</p>`;
 }
 
 // 每种戒指在说明下面的内容。
@@ -453,14 +530,9 @@ const RING_EFFECTS: Readonly<Record<string, (of: RingEffect) => Html>> = {
       ])}
       <p>${ctx.text('elementsSources')}</p>
       <ul>
-        ${[
-          ctx.link('actors.buffs.Burning'),
-          ctx.link('actors.buffs.Poison'),
-          ctx.link('actors.mobs.Warlock'),
-          ctx.link('actors.mobs.Eye'),
-          ctx.link('actors.mobs.Yog.BurningFist'),
-          ctx.text('gasElectric', { wand: ctx.link('items.wands.WandOfLightning') }),
-        ].map((item) => html`<li>${item}</li>`)}
+        ${[...RESISTED.map((id) => ctx.link(id)), ctx.text('gasElectric')].map(
+          (item) => html`<li>${item}</li>`,
+        )}
       </ul>
       <p>
         ${ctx.text('elements', {
@@ -489,7 +561,14 @@ const RING_EFFECTS: Readonly<Record<string, (of: RingEffect) => Html>> = {
     html`<p>${ctx.text('haggler', { factor: percent(value('factor')) })}</p>`,
   'items.rings.RingOfThorns': ({ ctx, entry, value }) =>
     html`<p>
-      ${ctx.text('thorns', { amount: value('example'), damage: span(entry, 'reflected') })}
+      ${ctx.text('thorns', {
+        amount: value('example'),
+        damage: span(entry, 'reflected'),
+        shaman: ctx.link('actors.mobs.Shaman'),
+        warlock: ctx.link('actors.mobs.Warlock'),
+        eye: ctx.link('actors.mobs.Eye'),
+        fist: ctx.link('actors.mobs.Yog.BurningFist'),
+      })}
     </p>`,
 };
 

@@ -1,8 +1,18 @@
 // 期望值照原版 1.9.2a 的算法写，不从取数结果推。随机的部分用固定种子真的做很多次来核对。
 
 import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { Dungeon } from '@logic/Dungeon';
 import { Burning } from '@logic/actors/buffs/Burning';
 import { Dewdrop } from '@logic/items/Dewdrop';
+import { type Wand } from '@logic/items/wands/Wand';
+import { WandOfBlink } from '@logic/items/wands/WandOfBlink';
+import { WandOfFirebolt } from '@logic/items/wands/WandOfFirebolt';
+import { WandOfMagicMissile } from '@logic/items/wands/WandOfMagicMissile';
+import { WandOfReach } from '@logic/items/wands/WandOfReach';
+import { WandOfTeleportation } from '@logic/items/wands/WandOfTeleportation';
+import { RingOfDetection } from '@logic/items/rings/RingOfDetection';
+import { RingOfPower } from '@logic/items/rings/RingOfPower';
 import { WandOfAvalanche } from '@logic/items/wands/WandOfAvalanche';
 import { WandOfDisintegration } from '@logic/items/wands/WandOfDisintegration';
 import { WandOfLightning } from '@logic/items/wands/WandOfLightning';
@@ -13,11 +23,13 @@ import { Terrain } from '@logic/levels/Terrain';
 import { PlantSeed } from '@logic/plants/Plant';
 import { present } from '@shared/at';
 import { castWand, cellAt, putTarget, Target, upgradeTo } from '../core/measure';
-import { seededRandom, withRandom } from '../core/random';
+import { ChoiceRandom, seededRandom, withRandom } from '../core/random';
 import { openScene, place } from '../core/scene';
+import { ruleFiles } from '../core/scan';
 import { testCategory } from '../core/testing';
 import { collectRings, wearing } from './collect-rings';
 import { collectWands } from './collect-wands';
+import { RESISTED, SHORTENED, THROUGH } from './render';
 import { wandsRings } from '.';
 
 testCategory(wandsRings);
@@ -33,6 +45,38 @@ const seen = (values: Iterable<number>): [number, number] => {
   const all = [...values];
   return [Math.min(...all), Math.max(...all)];
 };
+
+describe('朝紧挨着自己的墙施放', () => {
+  const zapWall = (wand: Wand) => {
+    const scene = openScene();
+    scene.hero.HP = scene.hero.HT = 1000;
+    scene.level.set(cellAt(scene, 1), Terrain.WALL);
+    // 传送只挑看不见的格子；这个场地整个看得见时它会一直找不到。
+    Dungeon.visible.fill(false);
+    castWand(scene, wand, cellAt(scene, 1));
+    return scene;
+  };
+
+  it('打中自己的几种', () => {
+    for (const wand of [new WandOfMagicMissile(), new WandOfLightning(), new WandOfFirebolt()]) {
+      expect(zapWall(wand).hero.HP).toBeLessThan(1000);
+    }
+  });
+
+  it('解离和取物没有效果', () => {
+    for (const wand of [new WandOfDisintegration(), new WandOfReach()]) {
+      const scene = zapWall(wand);
+      expect([scene.hero.HP, scene.hero.pos]).toEqual([1000, scene.center]);
+    }
+  });
+
+  it('闪现留在原地，传送把自己送走', () => {
+    const blink = zapWall(new WandOfBlink());
+    expect(blink.hero.pos).toBe(blink.center);
+    const teleport = zapWall(new WandOfTeleportation());
+    expect(teleport.hero.pos).not.toBe(teleport.center);
+  });
+});
 
 describe('法杖的数和真的施放很多次相符', () => {
   it('闪电：直接打中和跳到旁边', () => {
@@ -110,7 +154,86 @@ describe('法杖的数和真的施放很多次相符', () => {
   });
 });
 
+describe('再生长出的高草', () => {
+  // 期望值是按原版 Blob.average 和 Regrowth.evolve 另外算的。
+  it('打在整面墙前和打中空旷处的角色', () => {
+    const rows = [0, 1, 2, 3, 4, 5, 10].map((level) => rowAt('items.wands.WandOfRegrowth', level));
+    expect(rows).toMatchObject(
+      [
+        [7, 8],
+        [8, 12],
+        [8, 12],
+        [10, 12],
+        [12, 20],
+        [12, 20],
+        [14, 20],
+      ].map(([wall, target]) => ({ wall, target })),
+    );
+  });
+});
+
+describe('手写的名单没有漏', () => {
+  const read = (file: string): string =>
+    readFileSync(new URL(`../../logic/${file}`, import.meta.url), 'utf8');
+  const filesWith = (pattern: RegExp): string[] =>
+    ruleFiles()
+      .filter((file) => pattern.test(read(file)))
+      .map((file) => file.replace(/\.ts$/, '').replaceAll('/', '.'));
+
+  it('飞弹穿过角色的法杖', () => {
+    expect(filesWith(/this\.hitChars = false/).toSorted((a, b) => a.localeCompare(b))).toEqual(
+      THROUGH.toSorted((a, b) => a.localeCompare(b)),
+    );
+  });
+
+  it('时长按元素戒指打折的状态', () => {
+    const found = filesWith(/static (override )?duration(Factor)?\(/).filter(
+      (id) => id.startsWith('actors.buffs.') && !/\.(Buff|FlavourBuff)$/.test(id),
+    );
+    expect(found.toSorted((a, b) => a.localeCompare(b))).toEqual(
+      SHORTENED.toSorted((a, b) => a.localeCompare(b)),
+    );
+  });
+
+  it('元素戒指抵抗的来源', () => {
+    const full = /const FULL = classSet\(\(\) => \[([^\]]+)\]/.exec(
+      read('items/rings/RingOfElements.ts'),
+    )?.[1];
+    for (const name of present(full, '抵抗名单').split(',')) {
+      const id = name.trim();
+      // 毒气和闪电类伤害的来源没有条目，闪电类的逐个文件查。
+      if (id !== 'ToxicGas' && id !== 'Electricity') {
+        expect(RESISTED.some((entry) => entry.endsWith(`.${id}`))).toBe(true);
+      }
+    }
+    const electric = filesWith(/LightningTrap\.LIGHTNING/).filter(
+      (id) => !id.startsWith('levels.'),
+    );
+    expect(RESISTED).toEqual(expect.arrayContaining(electric));
+  });
+});
+
 describe('戒指的数', () => {
+  it('侦测戒指：走动时的范围和主动搜索一样大', () => {
+    const found = (distance: number): boolean => {
+      const scene = wearing(RingOfDetection, [3]);
+      const cell = cellAt(scene, distance);
+      scene.level.set(cell, Terrain.SECRET_DOOR);
+      withRandom(new ChoiceRandom(() => 0, [0.5], 'low'), () => scene.hero.search(false));
+      return scene.level.map[cell] !== Terrain.SECRET_DOOR;
+    };
+    expect([found(4), found(5)]).toEqual([true, false]);
+  });
+
+  it('两枚力量戒指：起作用的那枚强化以后换成另一枚', () => {
+    const scene = wearing(RingOfPower, [1, 3]);
+    const wand = upgradeTo(new WandOfMagicMissile(), 0);
+    wand.collect(scene.hero.belongings.backpack);
+    expect(wand.power()).toBe(1);
+    scene.hero.belongings.ring1?.upgrade();
+    expect(wand.power()).toBe(3);
+  });
+
   it('倍率照原版的乘方', () => {
     expect(rings.entries['items.rings.RingOfAccuracy']).toMatchObject({ pair: 1.96 });
     const levels: unknown = Reflect.get(

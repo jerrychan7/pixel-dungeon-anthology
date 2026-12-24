@@ -23,6 +23,7 @@ import { WandOfReach } from '@logic/items/wands/WandOfReach';
 import { WandOfRegrowth } from '@logic/items/wands/WandOfRegrowth';
 import { WandOfSlowness } from '@logic/items/wands/WandOfSlowness';
 import { WandOfTeleportation } from '@logic/items/wands/WandOfTeleportation';
+import { LevelGrid } from '@logic/levels/LevelGrid';
 import { Terrain } from '@logic/levels/Terrain';
 import { answerQuestion } from '@logic/questions';
 import { present } from '@shared/at';
@@ -224,10 +225,11 @@ function slowness(level: number) {
   return { level, turns, actionTime: Math.round(target.cooldown() * 100) / 100 };
 }
 
-function regrowth(level: number) {
-  const scene = walledScene();
-  const wand = upgradeTo(new WandOfRegrowth(), level);
-  castWand(scene, wand, cellAt(scene, IMPACT));
+// 再生气体散完以后的高草格数。prepare 摆好落点，返回施放时瞄准的格子。
+function grownGrass(level: number, prepare: (scene: Scene) => number): number {
+  const scene = openScene();
+  const cell = prepare(scene);
+  castWand(scene, upgradeTo(new WandOfRegrowth(), level), cell);
   const blob = present(
     [...Actor.all()].find((actor) => actor instanceof Regrowth),
     '再生气体',
@@ -235,8 +237,22 @@ function regrowth(level: number) {
   for (let i = 0; i < 500 && blob.volume > 0; i += 1) {
     blob.act();
   }
-  const grass = scene.level.map.filter((tile) => tile === Terrain.HIGH_GRASS).length;
-  return { level, grass };
+  return scene.level.map.filter((tile) => tile === Terrain.HIGH_GRASS).length;
+}
+
+function regrowth(level: number) {
+  return {
+    level,
+    // 一整面竖着的墙，飞弹停在它前面。
+    wall: grownGrass(level, (scene) => {
+      for (let dy = 1 - LevelGrid.HEIGHT / 2; dy < LevelGrid.HEIGHT / 2 - 1; dy += 1) {
+        scene.level.set(cellAt(scene, IMPACT + 1, dy), Terrain.WALL);
+      }
+      return cellAt(scene, IMPACT);
+    }),
+    // 四周没有墙，飞弹停在角色身上。
+    target: grownGrass(level, (scene) => putTarget(scene, IMPACT).pos),
+  };
 }
 
 function sheepOf(level: number) {

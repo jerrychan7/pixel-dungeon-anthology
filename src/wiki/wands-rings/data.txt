@@ -1075,47 +1075,58 @@
         "levels": [
           {
             "level": 0,
-            "grass": 5
+            "wall": 7,
+            "target": 8
           },
           {
             "level": 1,
-            "grass": 10
+            "wall": 8,
+            "target": 12
           },
           {
             "level": 2,
-            "grass": 10
+            "wall": 8,
+            "target": 12
           },
           {
             "level": 3,
-            "grass": 10
+            "wall": 10,
+            "target": 12
           },
           {
             "level": 4,
-            "grass": 14
+            "wall": 12,
+            "target": 20
           },
           {
             "level": 5,
-            "grass": 14
+            "wall": 12,
+            "target": 20
           },
           {
             "level": 6,
-            "grass": 16
+            "wall": 14,
+            "target": 20
           },
           {
             "level": 7,
-            "grass": 16
+            "wall": 14,
+            "target": 20
           },
           {
             "level": 8,
-            "grass": 16
+            "wall": 14,
+            "target": 20
           },
           {
             "level": 9,
-            "grass": 16
+            "wall": 14,
+            "target": 20
           },
           {
             "level": 10,
-            "grass": 18
+            "wall": 14,
+            "target": 20
           }
         ]
       },
@@ -2474,61 +2485,73 @@
         {
           "level": -2,
           "price": 13,
+          "liftedPrice": 26,
           "wornTurns": null
         },
         {
           "level": -1,
           "price": 20,
+          "liftedPrice": 40,
           "wornTurns": null
         },
         {
           "level": 1,
           "price": 160,
+          "liftedPrice": null,
           "wornTurns": null
         },
         {
           "level": 2,
           "price": 240,
+          "liftedPrice": null,
           "wornTurns": 1400
         },
         {
           "level": 3,
           "price": 320,
+          "liftedPrice": null,
           "wornTurns": 1300
         },
         {
           "level": 4,
           "price": 400,
+          "liftedPrice": null,
           "wornTurns": 1200
         },
         {
           "level": 5,
           "price": 480,
+          "liftedPrice": null,
           "wornTurns": 1100
         },
         {
           "level": 6,
           "price": 560,
+          "liftedPrice": null,
           "wornTurns": 1000
         },
         {
           "level": 7,
           "price": 640,
+          "liftedPrice": null,
           "wornTurns": 900
         },
         {
           "level": 8,
           "price": 720,
+          "liftedPrice": null,
           "wornTurns": 800
         },
         {
           "level": 9,
           "price": 800,
+          "liftedPrice": null,
           "wornTurns": 700
         },
         {
           "level": 10,
           "price": 880,
+          "liftedPrice": null,
           "wornTurns": 600
         }
       ],

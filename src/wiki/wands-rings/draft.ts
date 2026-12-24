@@ -47,10 +47,6 @@ export const draft = {
     en: 'Share of random wands',
     'zh-Hans': '在随机生成的法杖里占',
   },
-  ringShare: {
-    en: 'Share of random rings',
-    'zh-Hans': '在随机生成的戒指里占',
-  },
   foundChance: {
     en: 'Found on floors',
     'zh-Hans': '各层能捡到的概率',
@@ -115,10 +111,6 @@ export const draft = {
     en: 'Turns per one-turn action at first',
     'zh-Hans': '刚中时一回合的动作要花',
   },
-  grass: {
-    en: 'Tiles of tall grass (open floor)',
-    'zh-Hans': '长出的高草格数（空地）',
-  },
   sheep: {
     en: 'Sheep',
     'zh-Hans': '羊的只数',
@@ -171,14 +163,6 @@ export const draft = {
     en: 'Without the ring: {value}',
     'zh-Hans': '不戴时：{value}',
   },
-  searchRadius: {
-    en: 'Search radius (tiles)',
-    'zh-Hans': '主动搜索范围（格）',
-  },
-  noticeChance: {
-    en: 'Chance to notice while walking, compared with no ring',
-    'zh-Hans': '走动时发现暗门、陷阱的概率（相对不戴）',
-  },
   powerBonus: {
     en: 'Wand level change',
     'zh-Hans': '法杖强度变化',
@@ -209,11 +193,6 @@ export const draft = {
     'zh-Hans': '随机生成的法杖是 +{a}（{zero}）、+{b}（{one}）或 +{c}（{two}）。',
     rules: { files: ['logic/items/wands/Wand.ts'], digest: '06cdc92ef12a' },
   },
-  wandBreak: {
-    en: 'Only upgraded wands wear out. A broken wand works as if it were +{base} but keeps its charge limit.',
-    'zh-Hans': '只有强化过的法杖会磨损。损坏的法杖效果按 +{base} 算，充能上限不变。',
-    rules: { files: ['logic/items/wands/Wand.ts', 'logic/items/Item.ts'], digest: '894903fd4883' },
-  },
   meleeRule: {
     en: 'Only the mage can equip a wand as a melee weapon.',
     'zh-Hans': '只有法师能把法杖当近战武器装备。',
@@ -222,20 +201,9 @@ export const draft = {
       digest: '627fee09b7ea',
     },
   },
-  merge: {
-    en: 'Merge: with two wands of the same kind, the one you merge is used up and the one you pick gets the higher of the two levels plus one. It takes {turns}.',
-    'zh-Hans':
-      '合并：有两根同种法杖时可以合并，点合并的那根被消耗，选中的那根变成两者中较高的等级再加一级。花 {turns}。',
-    rules: { files: ['logic/items/wands/Wand.ts'], digest: '06cdc92ef12a' },
-  },
   mergeExample: {
     en: 'For example +{a} and +{b} make +{result}.',
     'zh-Hans': '例如 +{a} 和 +{b} 合成 +{result}。',
-    rules: { files: ['logic/items/wands/Wand.ts'], digest: '06cdc92ef12a' },
-  },
-  effectNote: {
-    en: 'A {ring} changes the strength of the effects below.',
-    'zh-Hans': '下面的效果会随{ring}变强或变弱。',
     rules: { files: ['logic/items/wands/Wand.ts'], digest: '06cdc92ef12a' },
   },
   poison: {
@@ -269,16 +237,6 @@ export const draft = {
     'zh-Hans': '羊打不死，会挡住视线，放下时会踩响脚下的陷阱。地方窄时放出的羊会少一些。',
     rules: { files: ['logic/items/wands/WandOfFlock.ts'], digest: '5a7bc043d4e1' },
   },
-  blink: {
-    en: 'You go as far as the bolt does, up to the distance below. If a character is in the way you stop next to it.',
-    'zh-Hans': '你会沿飞弹方向移动到它停下的地方，最远如下表。被角色挡住时停在它跟前。',
-    rules: { files: ['logic/items/wands/WandOfBlink.ts'], digest: '55cccfacd70d' },
-  },
-  reach: {
-    en: 'It only acts on the first character or pile of items it meets within reach.',
-    'zh-Hans': '只对射程内遇到的第一个角色或第一堆物品起作用。',
-    rules: { files: ['logic/items/wands/WandOfReach.ts'], digest: '4e87d1cc8d1e' },
-  },
   ringBreak: {
     en: 'Rings of +{from} or higher wear out while worn. A broken ring works as +{broken}.',
     'zh-Hans': '+{from} 及以上的戒指戴着时会磨损。损坏的戒指按 +{broken} 起作用。',
@@ -299,28 +257,10 @@ export const draft = {
     'zh-Hans': '戴两枚时等级相加。两枚 +{one} 合起来是 {value}。',
     rules: { files: ['logic/actors/buffs/Regeneration.ts'], digest: '5014b54d044d' },
   },
-  onlyFirst: {
-    en: 'Wearing two does not add up: only the one put on first counts.',
-    'zh-Hans': '戴两枚不叠加，只按先戴上的那枚算。',
-    rules: {
-      files: [
-        'logic/actors/Char.ts',
-        'logic/items/rings/RingOfPower.ts',
-        'logic/items/rings/RingOfElements.ts',
-        'logic/items/rings/RingOfHerbalism.ts',
-      ],
-      digest: '508ac61224f6',
-    },
-  },
   haste: {
     en: 'It does not make wands recharge or hunger grow any faster per turn.',
     'zh-Hans': '它不会让法杖按回合充能变快，也不会让每回合的饥饿变快。',
     rules: { files: ['logic/actors/hero/Hero.ts'], digest: '22e1aace6396' },
-  },
-  satiety: {
-    en: 'At +{stop} hunger stops growing; with levels adding up beyond that, it goes back down.',
-    'zh-Hans': '合计到 +{stop} 时不再变饿；两枚合计超过它时饥饿会倒退。',
-    rules: { files: ['logic/actors/buffs/Hunger.ts'], digest: '14137d7507d1' },
   },
   shadows: {
     en: 'The table is for an enemy {distance} tiles away that can see you and does not fly. Closer enemies notice more easily.',
@@ -337,25 +277,6 @@ export const draft = {
     'zh-Hans': '落点中心；离中心越远概率越低',
     rules: { files: ['logic/items/wands/WandOfAvalanche.ts'], digest: 'd234758b451b' },
   },
-  zapTime: {
-    en: 'Zapping takes {turns}. A bolt flies on past an empty tile until it hits a wall or something that blocks sight, such as a closed door or tall grass. Characters in the way stop it, except for {through}.',
-    'zh-Hans':
-      '施放花 {turns}。瞄准空地时飞弹不会停下，会一直飞到撞上墙，或者碰到关着的门、高草这类挡视线的东西。路上的角色会把它挡下，{through}除外。',
-    rules: { files: ['logic/items/wands/Wand.ts'], digest: '06cdc92ef12a' },
-  },
-  selfZap: {
-    en: 'Aiming into a wall right next to you makes the effect land on yourself.',
-    'zh-Hans': '朝紧挨着自己的墙施放，效果会落在自己身上。',
-    rules: {
-      files: ['logic/items/wands/Wand.ts', 'logic/mechanics/Ballistica.ts'],
-      digest: 'ef7588f4575d',
-    },
-  },
-  shopkeeper: {
-    en: '{shopkeeper} leaves as soon as damage or a status reaches them, so watch out for wands that hit several characters.',
-    'zh-Hans': '{shopkeeper}挨到伤害或被挂上状态就会离开，能打到多个角色的法杖容易误伤。',
-    rules: { files: ['logic/actors/mobs/npcs/Shopkeeper.ts'], digest: 'b61e96b4d44a' },
-  },
   missileCharges: {
     en: 'Charges ({wand})',
     'zh-Hans': '充能上限（{wand}）',
@@ -367,12 +288,6 @@ export const draft = {
   battlemage: {
     en: '{name} bonus',
     'zh-Hans': '{name}额外伤害',
-  },
-  battlemageRule: {
-    en: 'A {name} hitting with a wand first gains a charge (if the hit does damage and the wand is not full), then adds damage equal to the current charges. Hitting with a full wand wears it instead.',
-    'zh-Hans':
-      '{name}用法杖打中敌人时，如果这一下有伤害且充能没满，先回复一点充能，再按当前充能数增加伤害。充能已满时改为消耗法杖耐久。',
-    rules: { files: ['logic/actors/hero/Hero.ts'], digest: '22e1aace6396' },
   },
   disenchant: {
     en: 'Disenchant (only when upgraded): the {wand} is destroyed and another wand gains one level. It takes {turns}.',
@@ -400,27 +315,6 @@ export const draft = {
       digest: 'd2f2976a451f',
     },
   },
-  avalanche: {
-    en: 'The rocks fall where the bolt ends and hurt characters in the area, you included. Those who survive may be paralysed for {turns}; further damage can break it early. Damage and paralysis chance drop with distance from the centre.',
-    'zh-Hans':
-      '岩石落在飞弹停下的地方，范围里的角色都会受伤，包括你自己。活下来的可能麻痹 {turns}，再受伤时可能提前解除。离中心越远，伤害和麻痹概率越低。',
-    rules: { files: ['logic/items/wands/WandOfAvalanche.ts'], digest: 'd234758b451b' },
-  },
-  regrowth: {
-    en: 'Plain floor along the way turns to grass. Tall grass spreads from where the bolt ends if that tile is floor or grass, and gives whoever stands in it {roots}.',
-    'zh-Hans':
-      '沿途的空地长出草。如果落点是空地或草地，会从那里向外长出高草，站在里面的角色会被{roots}。',
-    rules: {
-      files: ['logic/items/wands/WandOfRegrowth.ts', 'logic/actors/blobs/Regrowth.ts'],
-      digest: '803065cc880f',
-    },
-  },
-  ringLevels: {
-    en: 'A randomly found ring is {goodLevels} ({good}), or cursed at {badLevels} ({bad}). {haggler} and {thorns} are always +{fixed}, and the reward from {imp} is higher but cursed. A cursed ring cannot be taken off until the curse is lifted, for example with {scroll}. Putting a ring on takes {turns}.',
-    'zh-Hans':
-      '随机找到的戒指是 {goodLevels}（{good}），或者是受诅咒的 {badLevels}（{bad}）。{haggler}和{thorns}固定是 +{fixed}，{imp}给的任务奖励等级更高但受诅咒。受诅咒的戒指要先解除诅咒才能摘下，例如用{scroll}。戴上戒指花 {turns}。',
-    rules: { files: ['logic/items/rings/Ring.ts'], digest: '7425ab4078b5' },
-  },
   power: {
     en: 'It changes damage, duration and range of wands (not charges or recharge, not melee damage, and not the range of {wand}). A wand’s effect never drops below +{base}.',
     'zh-Hans':
@@ -432,34 +326,12 @@ export const draft = {
     'zh-Hans': '戴上时会顺便搜索一次。两枚正等级只取较高的一枚，负等级相加。',
     rules: { files: ['logic/actors/hero/HeroSearch.ts'], digest: '1c3a2469df42' },
   },
-  herbalism: {
-    en: 'Chances each time tall grass is trampled. A cursed ring stops both drops. Some challenges stop them altogether.',
-    'zh-Hans': '每踩倒一格高草时的概率。受诅咒的戒指让两样都不再掉落。有的挑战下本来就不掉。',
-    rules: { files: ['logic/levels/features/HighGrass.ts'], digest: '7cdf0a9c7534' },
-  },
   haggler: {
     en: 'Shop prices are multiplied by {factor}; what you get for selling is unchanged. It cannot be upgraded and never breaks.',
     'zh-Hans': '商店的买价变成原来的 {factor}，卖价不变。不能强化，也不会损坏。',
     rules: {
       files: ['logic/items/trade.ts', 'logic/items/rings/RingOfHaggler.ts'],
       digest: 'fd61db2325a9',
-    },
-  },
-  thorns: {
-    en: 'When an enemy hits you, it takes back a random part of the damage left after your armor: {amount} damage returns {damage}. It cannot be upgraded and never breaks.',
-    'zh-Hans':
-      '敌人打中你时，会受到扣掉护甲减伤后的伤害中随机的一部分：{amount} 点反弹 {damage}。不能强化，也不会损坏。',
-    rules: {
-      files: ['logic/items/rings/RingOfThorns.ts', 'logic/actors/hero/Hero.ts'],
-      digest: 'd58456079d52',
-    },
-  },
-  gasElectric: {
-    en: 'toxic gas and lightning traps, {wand}',
-    'zh-Hans': '毒气、闪电陷阱、{wand}',
-    rules: {
-      files: ['logic/items/rings/RingOfElements.ts', 'logic/levels/traps/LightningTrap.ts'],
-      digest: '19e785232550',
     },
   },
   elements: {
@@ -482,5 +354,290 @@ export const draft = {
   selfCondition: {
     en: 'when the effect lands on yourself',
     'zh-Hans': '打中自己时',
+  },
+  searchRadius: {
+    en: 'Search radius in tiles (searching and walking)',
+    'zh-Hans': '搜索范围（格，主动搜索和走动时都是）',
+  },
+  noticeChance: {
+    en: 'Chance per hidden tile while walking, compared with no ring',
+    'zh-Hans': '走动时每个暗门、陷阱格被发现的概率（相对不戴）',
+  },
+  herbalism: {
+    en: 'Chances each time tall grass is trampled. A ring with a negative level stops both drops, cursed or not; a cursed ring with a positive level still raises them. Some challenges stop the drops altogether.',
+    'zh-Hans':
+      '每踩倒一格高草时的概率。负等级的戒指让两样都不再掉落，和是否受诅咒无关；受诅咒但等级为正的戒指照样提高概率。有的挑战下本来就不掉。',
+    rules: { files: ['logic/levels/features/HighGrass.ts'], digest: '7cdf0a9c7534' },
+  },
+  grassWall: {
+    en: 'Tall grass tiles: hitting a long wall',
+    'zh-Hans': '高草格数：打在一整面墙前',
+  },
+  grassTarget: {
+    en: 'Tall grass tiles: hitting a character in the open',
+    'zh-Hans': '高草格数：打中空旷处的角色',
+  },
+  selfZap: {
+    en: 'Aiming at a wall or anything else you cannot walk into right next to you (not a closed door) makes the bolt stop on yourself. Each wand says what that does.',
+    'zh-Hans':
+      '瞄准紧挨着自己的墙或其他走不进去的东西（关着的门不算），弹道会停在自己身上。各法杖的结果见各条。',
+    rules: {
+      files: ['logic/items/wands/Wand.ts', 'logic/mechanics/Ballistica.ts'],
+      digest: 'ef7588f4575d',
+    },
+  },
+  selfHit: {
+    en: 'Used on yourself this way: it hits you.',
+    'zh-Hans': '这样对自己施放：打中自己。',
+    rules: {
+      files: [
+        'logic/mechanics/Ballistica.ts',
+        'logic/items/wands/WandOfMagicMissile.ts',
+        'logic/items/wands/WandOfFirebolt.ts',
+        'logic/items/wands/WandOfPoison.ts',
+        'logic/items/wands/WandOfSlowness.ts',
+      ],
+      digest: 'b5a46b070d4a',
+    },
+  },
+  selfLightning: {
+    en: 'Used on yourself this way: the lightning hits you and can jump on from you.',
+    'zh-Hans': '这样对自己施放：闪电打中自己，并可能从你身上跳到别人。',
+    rules: {
+      files: ['logic/mechanics/Ballistica.ts', 'logic/items/wands/WandOfLightning.ts'],
+      digest: 'baf429bee18e',
+    },
+  },
+  selfAvalanche: {
+    en: 'Used on yourself this way: the rocks fall around you and hit you.',
+    'zh-Hans': '这样对自己施放：岩石落在你身边，你也会被砸中。',
+    rules: {
+      files: ['logic/mechanics/Ballistica.ts', 'logic/items/wands/WandOfAvalanche.ts'],
+      digest: '5120beb26524',
+    },
+  },
+  selfRegrowth: {
+    en: 'Used on yourself this way: if you stand on floor or grass, tall grass grows under you and roots you.',
+    'zh-Hans': '这样对自己施放：脚下是空地或草地时，从脚下长出高草并缠住你。',
+    rules: {
+      files: [
+        'logic/mechanics/Ballistica.ts',
+        'logic/items/wands/WandOfRegrowth.ts',
+        'logic/actors/blobs/Regrowth.ts',
+      ],
+      digest: '4fe0c8e5dbf5',
+    },
+  },
+  selfTeleport: {
+    en: 'Used on yourself this way: you are teleported to a random place.',
+    'zh-Hans': '这样对自己施放：把自己传送到随机位置。',
+    rules: {
+      files: ['logic/mechanics/Ballistica.ts', 'logic/items/wands/WandOfTeleportation.ts'],
+      digest: '4541cc2accbb',
+    },
+  },
+  selfAmok: {
+    en: 'Used on yourself this way: you get {vertigo} (not Amok) for {turns}.',
+    'zh-Hans': '这样对自己施放：你得到{vertigo}（不是狂乱），持续 {turns}。',
+    rules: {
+      files: [
+        'logic/mechanics/Ballistica.ts',
+        'logic/items/wands/WandOfAmok.ts',
+        'logic/actors/buffs/Vertigo.ts',
+      ],
+      digest: 'c5644c815906',
+    },
+  },
+  selfFlock: {
+    en: 'Used on yourself this way: the sheep appear around you.',
+    'zh-Hans': '这样对自己施放：羊出现在你周围。',
+    rules: {
+      files: ['logic/mechanics/Ballistica.ts', 'logic/items/wands/WandOfFlock.ts'],
+      digest: '10b96ccb93cc',
+    },
+  },
+  selfBlink: {
+    en: 'Used on yourself this way: you stay where you are.',
+    'zh-Hans': '这样对自己施放：你留在原地。',
+    rules: {
+      files: ['logic/mechanics/Ballistica.ts', 'logic/items/wands/WandOfBlink.ts'],
+      digest: '313734d9295a',
+    },
+  },
+  selfNothing: {
+    en: 'Used on yourself this way: nothing happens, but a charge is spent.',
+    'zh-Hans': '这样对自己施放：没有任何效果，充能照样消耗。',
+    rules: {
+      files: [
+        'logic/mechanics/Ballistica.ts',
+        'logic/items/wands/Wand.ts',
+        'logic/items/wands/WandOfDisintegration.ts',
+        'logic/items/wands/WandOfReach.ts',
+      ],
+      digest: '592b82520c80',
+    },
+  },
+  teleport: {
+    en: 'Upgrades do not change what the teleport does.',
+    'zh-Hans': '强化不影响传送的效果。',
+    rules: { files: ['logic/items/wands/WandOfTeleportation.ts'], digest: '522ae24a818a' },
+  },
+  effectNote: {
+    en: 'A {ring} changes the strength of the wand effects above, except teleportation.',
+    'zh-Hans': '{ring}会让上面各法杖的效果变强或变弱，传送除外。',
+    rules: { files: ['logic/items/wands/Wand.ts'], digest: '06cdc92ef12a' },
+  },
+  wandBreak: {
+    en: 'Only upgraded wands wear out. A broken wand keeps its charge limit, but its effects, melee damage and mage recharge speed fall back to +{base}; the range of {wand} stays.',
+    'zh-Hans':
+      '只有强化过的法杖会磨损。损坏的法杖充能上限不变，但效果、近战伤害和法师的充能速度退回 +{base}；{wand}的射程不变。',
+    rules: {
+      files: [
+        'logic/items/wands/Wand.ts',
+        'logic/items/Item.ts',
+        'logic/items/wands/WandOfDisintegration.ts',
+      ],
+      digest: '2df152789050',
+    },
+  },
+  zapTime: {
+    en: 'Zapping takes {turns}, also when there is no charge left (nothing happens then). A bolt flies on past an empty tile until it hits a wall or something that blocks sight, such as a closed door or tall grass. Characters in the way stop it, except for {through}.',
+    'zh-Hans':
+      '施放花 {turns}，没有充能时施放也一样（没有效果）。瞄准空地时飞弹不会停下，会一直飞到撞上墙，或者碰到关着的门、高草这类挡视线的东西。路上的角色会把它挡下，{through}除外。',
+    rules: {
+      files: [
+        'logic/items/wands/Wand.ts',
+        'logic/mechanics/Ballistica.ts',
+        'logic/items/wands/WandOfDisintegration.ts',
+        'logic/items/wands/WandOfAvalanche.ts',
+        'logic/items/wands/WandOfReach.ts',
+      ],
+      digest: 'c3a69fc650c6',
+    },
+  },
+  merge: {
+    en: 'Merge: with two wands of the same kind, the one you merge is used up and the one you pick gets the higher of the two levels plus one. Charges left in the used-up wand are lost. It takes {turns}.',
+    'zh-Hans':
+      '合并：有两根同种法杖时可以合并，点合并的那根被消耗，选中的那根变成两者中较高的等级再加一级。被消耗那根剩下的充能不会转过去。花 {turns}。',
+    rules: { files: ['logic/items/wands/Wand.ts'], digest: '06cdc92ef12a' },
+  },
+  battlemageRule: {
+    en: 'A {name} hitting with a wand first gains a charge (if the hit does damage and the wand is not full), then adds damage equal to the current charges, so nothing is added if the armor blocks the hit and there are no charges. With a full wand the extra damage still applies and the wand wears a little. The most extra damage equals the charge limit, so it is higher for {wand}.',
+    'zh-Hans':
+      '{name}用法杖打中敌人时，如果这一下有伤害且充能没满，先回复一点充能，再按当前充能数增加伤害；伤害被护甲挡到零且没有充能时就不增加。充能已满时照样增加伤害，同时消耗一点耐久。额外伤害最多等于充能上限，所以{wand}的上限更高。',
+    rules: { files: ['logic/actors/hero/Hero.ts'], digest: '22e1aace6396' },
+  },
+  regrowth: {
+    en: 'Plain floor along the way turns to grass. Tall grass spreads from where the bolt ends if that tile is floor or grass, and whoever stands in it gets the {roots} effect. How much grows depends on the walls around.',
+    'zh-Hans':
+      '沿途的空地长出草。如果落点是空地或草地，会从那里向外长出高草，站在里面的角色会被{roots}。长多少和周围的墙有关。',
+    rules: {
+      files: ['logic/items/wands/WandOfRegrowth.ts', 'logic/actors/blobs/Regrowth.ts'],
+      digest: '803065cc880f',
+    },
+  },
+  avalanche: {
+    en: 'The rocks fall where the bolt ends and hurt characters in the area, you included. Those who survive may be paralysed for {turns}; further damage can break it early. Damage and paralysis chance drop with distance from the centre. Every trap in the area is set off and tall grass is trampled.',
+    'zh-Hans':
+      '岩石落在飞弹停下的地方，范围里的角色都会受伤，包括你自己。活下来的可能麻痹 {turns}，再受伤时可能提前解除。离中心越远，伤害和麻痹概率越低。范围里的陷阱全部触发，高草被踏平。',
+    rules: { files: ['logic/items/wands/WandOfAvalanche.ts'], digest: 'd234758b451b' },
+  },
+  blink: {
+    en: 'You go as far as the bolt does, up to the distance below. If a character is in the way you stop next to it. Landing can set off a trap or drop you into a chasm.',
+    'zh-Hans':
+      '你会沿飞弹方向移动到它停下的地方，最远如下表。被角色挡住时停在它跟前。落地会触发陷阱，也可能掉进深坑。',
+    rules: { files: ['logic/items/wands/WandOfBlink.ts'], digest: '55cccfacd70d' },
+  },
+  reach: {
+    en: 'Tiles on the way have their traps set off and tall grass trampled, and open doors close. The first character met swaps places with you. The first pile of items stops it: loose items come to you; chests, tombs and remains are opened from afar; goods for sale, locked chests and crystal chests are left alone.',
+    'zh-Hans':
+      '沿途的格子会触发陷阱、踏平高草，开着的门会关上。遇到第一个角色就和它交换位置。遇到第一堆东西就停下：散放的物品会拿到手，宝箱、坟墓和骸骨被隔空打开，商品、上锁的箱子和水晶箱没有反应。',
+    rules: { files: ['logic/items/wands/WandOfReach.ts'], digest: '4e87d1cc8d1e' },
+  },
+  satiety: {
+    en: 'At +{stop} hunger stops growing; with levels adding up beyond that, it goes back down. Once you are starving the ring does nothing.',
+    'zh-Hans':
+      '合计到 +{stop} 时不再变饿；两枚合计超过它时饥饿会倒退。已经饿到极点时戒指不起作用。',
+    rules: { files: ['logic/actors/buffs/Hunger.ts'], digest: '14137d7507d1' },
+  },
+  onlyFirst: {
+    en: 'Wearing two does not add up: only one works, normally the one put on first. If that one is upgraded or breaks, the other takes over.',
+    'zh-Hans':
+      '戴两枚不叠加，只有一枚起作用，通常是先戴上的那枚；起作用的那枚被强化或用坏以后，换成另一枚。',
+    rules: {
+      files: [
+        'logic/actors/Char.ts',
+        'logic/items/rings/Ring.ts',
+        'logic/items/rings/RingOfPower.ts',
+        'logic/items/rings/RingOfElements.ts',
+        'logic/items/rings/RingOfHerbalism.ts',
+      ],
+      digest: 'b3d3dced151a',
+    },
+  },
+  gasElectric: {
+    en: 'toxic gas, lightning traps',
+    'zh-Hans': '毒气、闪电陷阱',
+    rules: {
+      files: ['logic/items/rings/RingOfElements.ts', 'logic/levels/traps/LightningTrap.ts'],
+      digest: '19e785232550',
+    },
+  },
+  ringShare: {
+    en: '{haggler} and {thorns} never appear at random. Each of the other {count} rings makes up {share} of random rings.',
+    'zh-Hans': '{haggler}和{thorns}不会随机出现，另外 {count} 种在随机生成的戒指里各占 {share}。',
+    rules: { files: ['content/item-chances.ts'], digest: 'c2b8cb371bc4' },
+  },
+  ringLevels: {
+    en: 'A randomly found ring is {goodLevels} ({good}), or cursed at {badLevels} ({bad}). {haggler} and {thorns} are always +{fixed}. The quest reward from {imp} is higher but cursed. A cursed ring cannot be taken off until the curse is lifted, for example with {scroll}. Putting a ring on takes {turns}.',
+    'zh-Hans':
+      '随机找到的戒指是 {goodLevels}（{good}），或者是受诅咒的 {badLevels}（{bad}）。{haggler}和{thorns}固定是 +{fixed}。{imp}给的任务奖励等级更高但受诅咒。受诅咒的戒指要先解除诅咒才能摘下，例如用{scroll}。戴上戒指花 {turns}。',
+    rules: { files: ['logic/items/rings/Ring.ts'], digest: '7425ab4078b5' },
+  },
+  wandmakerWand: {
+    en: 'Wands given by {wandmaker} are one level higher than random ones.',
+    'zh-Hans': '{wandmaker}给的法杖比随机的多一级。',
+    rules: { files: ['logic/actors/mobs/npcs/Wandmaker.ts'], digest: '3ad13178369a' },
+  },
+  cursedPrice: {
+    en: 'Prices for negative levels are for a cursed ring; with the curse lifted they sell for {list}.',
+    'zh-Hans': '负等级的卖价按受诅咒算；解除诅咒后依次卖 {list}。',
+    rules: { files: ['logic/items/Item.ts', 'logic/items/rings/Ring.ts'], digest: '600d5b8b9357' },
+  },
+  accuracyNote: {
+    en: 'The figure multiplies your accuracy value, not the chance to hit: see {page}.',
+    'zh-Hans': '这个倍率乘在精准值上，不是命中率，见{page}。',
+    rules: { files: ['logic/actors/hero/Hero.ts', 'logic/actors/Char.ts'], digest: '1794e02fb039' },
+  },
+  evasionNote: {
+    en: 'The figure multiplies your evasion value, not the chance to dodge: see {page}.',
+    'zh-Hans': '这个倍率乘在闪避值上，不是闪避概率，见{page}。',
+    rules: { files: ['logic/actors/hero/Hero.ts', 'logic/actors/Char.ts'], digest: '1794e02fb039' },
+  },
+  thorns: {
+    en: 'Only ordinary attacks are reflected: a random part of the damage left after your armor, {damage} for a hit of {amount}. The ranged lightning of a {shaman}, the bolt of a {warlock}, the gaze of an {eye} and the ranged attack of {fist} are not. It cannot be upgraded and never breaks.',
+    'zh-Hans':
+      '只有普通攻击会被反弹：反弹扣掉护甲减伤后的伤害中随机的一部分，{amount} 点反弹 {damage}。{shaman}的远程闪电、{warlock}的暗影弹、{eye}的光束和{fist}的远程攻击不反弹。不能强化，也不会损坏。',
+    rules: {
+      files: [
+        'logic/items/rings/RingOfThorns.ts',
+        'logic/actors/hero/Hero.ts',
+        'logic/actors/Char.ts',
+        'logic/actors/mobs/Shaman.ts',
+        'logic/actors/mobs/Warlock.ts',
+        'logic/actors/mobs/Eye.ts',
+        'logic/actors/mobs/Yog.ts',
+      ],
+      digest: 'fc9f0de87533',
+    },
+  },
+  shopkeeper: {
+    en: 'The {shopkeeper} leaves as soon as damage or a status reaches them, so watch out for wands that hit several characters.',
+    'zh-Hans': '{shopkeeper}挨到伤害或被挂上状态就会离开，能打到多个角色的法杖容易误伤。',
+    rules: { files: ['logic/actors/mobs/npcs/Shopkeeper.ts'], digest: 'b61e96b4d44a' },
+  },
+  oneTurn: {
+    en: '{n} turn',
+    'zh-Hans': '{n} 回合',
   },
 } satisfies Draft;

@@ -279,6 +279,12 @@ function shopFactor(): number {
   return price([1]) / price([]);
 }
 
+function liftedPrice(level: number): number {
+  const ring = ringAt(RingOfAccuracy, level).identify();
+  ring.cursed = false;
+  return ring.price();
+}
+
 // 戒指都一样的数。
 function common(level: number) {
   openScene();
@@ -286,6 +292,8 @@ function common(level: number) {
   return {
     level,
     price: ring.price(),
+    // 负等级的戒指解除诅咒以后的卖价。
+    liftedPrice: level < 0 ? liftedPrice(level) : null,
     // 1 级以下不磨损。
     wornTurns: level > 1 ? ring.maxDurability() : null,
   };
