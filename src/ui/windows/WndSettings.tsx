@@ -4,7 +4,7 @@
 // 浏览器只在玩家操作时让页面进全屏。第二格快捷栏归逻辑，不进设置。
 // 选语言的一项是本项目加的。
 
-import { createSignal, onSettled, Show } from 'solid-js';
+import { createSignal, onSettled, Show, flush } from 'solid-js';
 import { appSettings } from '../app-settings';
 import { music, setSoundEffects } from '../audio';
 import { fitPageScale } from '../page-scale';
@@ -13,6 +13,7 @@ import { Button } from '../widgets/Button';
 import { Checkbox } from '../widgets/Checkbox';
 import { playClick } from '../widgets/click';
 import { LanguageList } from './LanguageList';
+import { t as pageText } from '../pages/i18n';
 import { languageLabel } from './language-label';
 import { t } from './i18n';
 import type { SettingsGame } from './settings-game';
@@ -141,8 +142,14 @@ export function WndSettings(props: { game?: SettingsGame | undefined }) {
   const [choosing, setChoosing] = createSignal(false);
   const [musicOn, setMusicOn] = createSignal(appSettings.music());
   const [soundOn, setSoundOn] = createSignal(appSettings.soundFx());
+  let list: HTMLDivElement | undefined;
   const options = () => (
-    <div class="pd-settings">
+    <div
+      class="pd-settings"
+      ref={(element) => {
+        list = element;
+      }}
+    >
       <Show when={props.game} fallback={<TitleOptions />}>
         {(game) => <Zoom game={game()} />}
       </Show>
@@ -180,8 +187,13 @@ export function WndSettings(props: { game?: SettingsGame | undefined }) {
     <Show when={choosing()} fallback={options()}>
       <LanguageList
         inGame={props.game !== undefined}
+        backText={pageText('ExitButton.back')}
+        groupLabel={t('Language.label')}
         onBack={() => {
           setChoosing(false);
+          // 设置项重新建出来以后，焦点放回最后那个语言按钮。
+          flush();
+          [...(list?.querySelectorAll('button') ?? [])].at(-1)?.focus();
         }}
       />
     </Show>

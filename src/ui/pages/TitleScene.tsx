@@ -19,6 +19,7 @@ import { clickOnPress } from '../widgets/click';
 import { Icon } from '../widgets/Icon';
 import { WindowStack } from '../windows/window-stack';
 import { LanguageList } from '../windows/LanguageList';
+import { t as uiText } from '../i18n';
 import { WindowHost } from '../windows/WindowHost';
 import { WndSettings } from '../windows/WndSettings';
 import { LanguageButton } from './LanguageButton';
@@ -100,6 +101,7 @@ export function TitleScene(props: {
             content: () => (
               <LanguageList
                 inGame={false}
+                backText={uiText('App.close')}
                 onBack={() => {
                   stack.back();
                 }}

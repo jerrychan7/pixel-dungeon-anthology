@@ -4,7 +4,8 @@
 
 import type { JSX } from '@solidjs/web';
 
-export function ScrollList(props: { label: string; children: JSX.Element }) {
+/** label 在它和所在窗口同名时不给，读屏软件才不会念两遍。 */
+export function ScrollList(props: { label?: string | undefined; children: JSX.Element }) {
   return (
     <div class="pd-scroll" role="group" aria-label={props.label} tabindex="0">
       {props.children}

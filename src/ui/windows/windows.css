@@ -298,8 +298,9 @@
   margin-block: calc(var(--px) * -2);
 }
 
-/* 开源许可的两个窗口：标题和关闭按钮不动，中间这一块滚动，窗口放不下时由它缩短。 */
-.pd-window-frame:has(> .pd-scroll > :is(.pd-licenses, .pd-license-text)) > .pd-scroll {
+/* 开源许可的两个窗口和语言列表：按钮和标题不动，中间这一块滚动，窗口放不下时由它缩短。 */
+.pd-window-frame:has(> .pd-scroll > :is(.pd-licenses, .pd-license-text, .pd-languages))
+  > .pd-scroll {
   min-height: 0;
   max-height: none;
 }

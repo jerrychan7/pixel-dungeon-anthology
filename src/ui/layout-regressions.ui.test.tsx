@@ -295,7 +295,7 @@ test('存档一直卡住时提示能关掉，下次存档再出现', async () =>
 
 test('语言列表里「未经母语者审校」只在最后写一次，名字后面只放星号', async () => {
   setUp(PHONE, 'zh-Hans');
-  show(() => <LanguageList inGame={false} onBack={none} />);
+  show(() => <LanguageList inGame={false} backText="Close" onBack={none} />);
   await settle();
   const note = document.querySelector('.pd-languages-note')!;
   expect(note.textContent).toBe('* 部分译文未经母语者审校');
