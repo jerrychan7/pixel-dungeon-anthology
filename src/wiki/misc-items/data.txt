@@ -61,7 +61,7 @@
           "kind": "buff",
           "buff": "actors.buffs.Burning",
           "turns": 8,
-          "strength": null,
+          "strength": 8,
           "heal": null,
           "cured": [],
           "chance": 0.2
@@ -79,7 +79,7 @@
           "kind": "buff",
           "buff": "actors.buffs.Poison",
           "turns": 20,
-          "strength": null,
+          "strength": 20,
           "heal": null,
           "cured": [],
           "chance": 0.2
@@ -164,7 +164,7 @@
         {
           "kind": "buff",
           "buff": "actors.buffs.Barkskin",
-          "turns": 25,
+          "turns": 24,
           "strength": 25,
           "heal": null,
           "cured": [],
