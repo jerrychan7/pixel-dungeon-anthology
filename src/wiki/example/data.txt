@@ -1,0 +1,370 @@
+{
+  "wand": [
+    {
+      "level": 0,
+      "damage": {
+        "min": 5,
+        "max": 9
+      }
+    },
+    {
+      "level": 1,
+      "damage": {
+        "min": 5,
+        "max": 10
+      }
+    },
+    {
+      "level": 2,
+      "damage": {
+        "min": 6,
+        "max": 11
+      }
+    },
+    {
+      "level": 3,
+      "damage": {
+        "min": 6,
+        "max": 12
+      }
+    },
+    {
+      "level": 4,
+      "damage": {
+        "min": 7,
+        "max": 13
+      }
+    },
+    {
+      "level": 5,
+      "damage": {
+        "min": 7,
+        "max": 14
+      }
+    },
+    {
+      "level": 6,
+      "damage": {
+        "min": 8,
+        "max": 15
+      }
+    },
+    {
+      "level": 7,
+      "damage": {
+        "min": 8,
+        "max": 16
+      }
+    },
+    {
+      "level": 8,
+      "damage": {
+        "min": 9,
+        "max": 17
+      }
+    },
+    {
+      "level": 9,
+      "damage": {
+        "min": 9,
+        "max": 18
+      }
+    },
+    {
+      "level": 10,
+      "damage": {
+        "min": 10,
+        "max": 19
+      }
+    }
+  ],
+  "statue": [
+    {
+      "depth": 1,
+      "health": 20,
+      "defense": 5,
+      "armorMax": 1
+    },
+    {
+      "depth": 2,
+      "health": 25,
+      "defense": 6,
+      "armorMax": 2
+    },
+    {
+      "depth": 3,
+      "health": 30,
+      "defense": 7,
+      "armorMax": 3
+    },
+    {
+      "depth": 4,
+      "health": 35,
+      "defense": 8,
+      "armorMax": 4
+    },
+    {
+      "depth": 5,
+      "health": 40,
+      "defense": 9,
+      "armorMax": 5
+    },
+    {
+      "depth": 6,
+      "health": 45,
+      "defense": 10,
+      "armorMax": 6
+    },
+    {
+      "depth": 7,
+      "health": 50,
+      "defense": 11,
+      "armorMax": 7
+    },
+    {
+      "depth": 8,
+      "health": 55,
+      "defense": 12,
+      "armorMax": 8
+    },
+    {
+      "depth": 9,
+      "health": 60,
+      "defense": 13,
+      "armorMax": 9
+    },
+    {
+      "depth": 10,
+      "health": 65,
+      "defense": 14,
+      "armorMax": 10
+    },
+    {
+      "depth": 11,
+      "health": 70,
+      "defense": 15,
+      "armorMax": 11
+    },
+    {
+      "depth": 12,
+      "health": 75,
+      "defense": 16,
+      "armorMax": 12
+    },
+    {
+      "depth": 13,
+      "health": 80,
+      "defense": 17,
+      "armorMax": 13
+    },
+    {
+      "depth": 14,
+      "health": 85,
+      "defense": 18,
+      "armorMax": 14
+    },
+    {
+      "depth": 15,
+      "health": 90,
+      "defense": 19,
+      "armorMax": 15
+    },
+    {
+      "depth": 16,
+      "health": 95,
+      "defense": 20,
+      "armorMax": 16
+    },
+    {
+      "depth": 17,
+      "health": 100,
+      "defense": 21,
+      "armorMax": 17
+    },
+    {
+      "depth": 18,
+      "health": 105,
+      "defense": 22,
+      "armorMax": 18
+    },
+    {
+      "depth": 19,
+      "health": 110,
+      "defense": 23,
+      "armorMax": 19
+    },
+    {
+      "depth": 20,
+      "health": 115,
+      "defense": 24,
+      "armorMax": 20
+    },
+    {
+      "depth": 21,
+      "health": 120,
+      "defense": 25,
+      "armorMax": 21
+    },
+    {
+      "depth": 22,
+      "health": 125,
+      "defense": 26,
+      "armorMax": 22
+    },
+    {
+      "depth": 23,
+      "health": 130,
+      "defense": 27,
+      "armorMax": 23
+    },
+    {
+      "depth": 24,
+      "health": 135,
+      "defense": 28,
+      "armorMax": 24
+    },
+    {
+      "depth": 25,
+      "health": 140,
+      "defense": 29,
+      "armorMax": 25
+    },
+    {
+      "depth": 26,
+      "health": 145,
+      "defense": 30,
+      "armorMax": 26
+    }
+  ],
+  "luck": [
+    {
+      "level": 0,
+      "chance": 0.33854166666666663,
+      "extra": {
+        "min": 0,
+        "max": 10
+      },
+      "sampled": false
+    },
+    {
+      "level": 1,
+      "chance": 0.44700000000000034,
+      "extra": {
+        "min": 0,
+        "max": 9
+      },
+      "sampled": true
+    },
+    {
+      "level": 10,
+      "chance": 0.6260000000000004,
+      "extra": {
+        "min": 0,
+        "max": 15
+      },
+      "sampled": true
+    }
+  ],
+  "drops": [
+    {
+      "source": "actors.mobs.Statue",
+      "item": "items.weapon.melee.Dagger",
+      "how": "kill",
+      "chance": 0.1,
+      "sampled": false,
+      "viaCategory": "WEAPON",
+      "quantity": null,
+      "condition": null
+    },
+    {
+      "source": "actors.mobs.Statue",
+      "item": "items.weapon.melee.Knuckles",
+      "how": "kill",
+      "chance": 0.1,
+      "sampled": false,
+      "viaCategory": "WEAPON",
+      "quantity": null,
+      "condition": null
+    },
+    {
+      "source": "actors.mobs.Statue",
+      "item": "items.weapon.melee.Quarterstaff",
+      "how": "kill",
+      "chance": 0.1,
+      "sampled": false,
+      "viaCategory": "WEAPON",
+      "quantity": null,
+      "condition": null
+    },
+    {
+      "source": "actors.mobs.Statue",
+      "item": "items.weapon.melee.Spear",
+      "how": "kill",
+      "chance": 0.1,
+      "sampled": false,
+      "viaCategory": "WEAPON",
+      "quantity": null,
+      "condition": null
+    },
+    {
+      "source": "actors.mobs.Statue",
+      "item": "items.weapon.melee.Mace",
+      "how": "kill",
+      "chance": 0.1,
+      "sampled": false,
+      "viaCategory": "WEAPON",
+      "quantity": null,
+      "condition": null
+    },
+    {
+      "source": "actors.mobs.Statue",
+      "item": "items.weapon.melee.Sword",
+      "how": "kill",
+      "chance": 0.1,
+      "sampled": false,
+      "viaCategory": "WEAPON",
+      "quantity": null,
+      "condition": null
+    },
+    {
+      "source": "actors.mobs.Statue",
+      "item": "items.weapon.melee.Longsword",
+      "how": "kill",
+      "chance": 0.1,
+      "sampled": false,
+      "viaCategory": "WEAPON",
+      "quantity": null,
+      "condition": null
+    },
+    {
+      "source": "actors.mobs.Statue",
+      "item": "items.weapon.melee.BattleAxe",
+      "how": "kill",
+      "chance": 0.1,
+      "sampled": false,
+      "viaCategory": "WEAPON",
+      "quantity": null,
+      "condition": null
+    },
+    {
+      "source": "actors.mobs.Statue",
+      "item": "items.weapon.melee.WarHammer",
+      "how": "kill",
+      "chance": 0.1,
+      "sampled": false,
+      "viaCategory": "WEAPON",
+      "quantity": null,
+      "condition": null
+    },
+    {
+      "source": "actors.mobs.Statue",
+      "item": "items.weapon.melee.Glaive",
+      "how": "kill",
+      "chance": 0.1,
+      "sampled": false,
+      "viaCategory": "WEAPON",
+      "quantity": null,
+      "condition": null
+    }
+  ]
+}

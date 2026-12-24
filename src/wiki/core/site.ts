@@ -1,0 +1,229 @@
+// 从取数到 HTML。命令行（cli.ts）和打包插件调用它。这里不写文件。
+
+import { LANGUAGE_CODES, type LanguageCode } from '@shared/languages';
+import { type Messages, setLanguage } from '@shared/i18n';
+import { SOURCE_URL } from '@shared/project-url';
+import { renderDirectory, renderPage, stylesheet } from '../layout/shell';
+import { ANCHORS } from './anchors';
+import { CATEGORIES } from './categories';
+import type { Category, Collected } from './category';
+import { anchorOf, createContext, sheetPath } from './context';
+import { common } from './draft';
+import { type Draft, draftText } from './draft-format';
+import { titleOf } from './game';
+import { checkLinks } from './links';
+import { GAME, type PageId, isPage, PAGES, pageLanguage, pagePath, relativeUrl } from './pages';
+import { openScene } from './scene';
+import type { CategoryName, SharedData } from './types';
+
+export { digestOf } from './draft-format';
+export { sheetPath } from './context';
+
+export const STYLESHEET = 'assets/wiki-style.css';
+const LICENCES = 'licenses/README.txt';
+
+export interface SiteOptions {
+  readonly languages: readonly { readonly code: LanguageCode; readonly messages?: Messages }[];
+  /** 只生成这些分类的页面；不给时生成全部，只在本地预览的分类除外。 */
+  readonly categories?: readonly string[];
+  /** 站点的正式网址，以 / 结尾。hreflang 和 canonical 要写完整地址。 */
+  readonly siteUrl: string;
+}
+
+export interface PageOutput {
+  /** 从站点根算的文件路径。 */
+  readonly path: string;
+  readonly language: LanguageCode;
+  readonly html: string;
+  /** 本页用标题字体显示的文字，用来切字体子集和查缺字。 */
+  readonly headings: readonly string[];
+}
+
+export interface Site {
+  readonly pages: readonly PageOutput[];
+  /** 页面以外要写的文本文件：样式表和各语言的搜索数据。 */
+  readonly files: ReadonlyMap<string, string>;
+  /** 页面用到的图片。源文件在 assets/original/pixel-dungeon/，要放到 sheetPath(名字)。 */
+  readonly sheets: ReadonlySet<string>;
+  /** 死链接等问题，空数组表示没有。 */
+  readonly problems: readonly string[];
+}
+
+export function searchPath(language: LanguageCode): string {
+  return `assets/wiki-search-${language}.json`;
+}
+
+function mergeShared(all: readonly Partial<SharedData>[]): SharedData {
+  return {
+    drops: all.flatMap((part) => part.drops ?? []),
+    found: all.flatMap((part) => part.found ?? []),
+    foundRuns: Math.max(0, ...all.map((part) => part.foundRuns ?? 0)),
+    buffSources: all.flatMap((part) => part.buffSources ?? []),
+  };
+}
+
+interface Build {
+  readonly options: SiteOptions;
+  readonly selected: readonly Category[];
+  readonly collected: ReadonlyMap<CategoryName, Collected>;
+  readonly shared: SharedData;
+  readonly drafts: ReadonlyMap<CategoryName, Draft>;
+  readonly sheets: Set<string>;
+}
+
+function pageTitle(page: PageId, language: LanguageCode): string {
+  return draftText(common[`page.${page === '' ? 'home' : page}`], language);
+}
+
+function buildPage(build: Build, category: Category, page: PageId, language: LanguageCode) {
+  const { options, selected, shared, drafts } = build;
+  openScene();
+  const messages = options.languages.find((one) => one.code === language)?.messages;
+  setLanguage(language, messages);
+  const ctx = createContext({ language, page, shared, category: category.name, drafts });
+  const body = build.collected.get(category.name)?.render(page, ctx);
+  if (body === undefined) {
+    throw new Error(`${category.name} 没有取数。`);
+  }
+  for (const sheet of ctx.sheets) {
+    build.sheets.add(sheet);
+  }
+  const path = pagePath(page, language);
+  const own = options.languages
+    .map(({ code }) => code)
+    .filter((code) => pageLanguage(page, code) === code);
+  const title = pageTitle(page, language);
+  const pages = selected
+    .flatMap((one) => one.pages)
+    .filter((one) => one !== '')
+    .map((one) => ({
+      page: one,
+      title: pageTitle(one, pageLanguage(one, language)),
+      url: relativeUrl(path, pagePath(one, pageLanguage(one, language))),
+      current: one === page,
+    }));
+  const html = renderPage({
+    language,
+    title,
+    canonical: options.siteUrl + path,
+    alternates: own.map((code) => ({
+      language: code,
+      url: options.siteUrl + pagePath(page, code),
+    })),
+    stylesheet: relativeUrl(path, STYLESHEET),
+    homeUrl: relativeUrl(path, pagePath('', language)),
+    licencesUrl: relativeUrl(path, LICENCES),
+    searchUrl: relativeUrl(path, searchPath(language)),
+    pages,
+    languages: own.map((code) => ({
+      language: code,
+      url: relativeUrl(path, pagePath(page, code)),
+      current: code === language,
+    })),
+    contents: ctx.entries,
+    body,
+  });
+  return { path: `${path}index.html`, language, html, headings: [title, ...ctx.headings] };
+}
+
+// 按名字找用的数据：名字、英文名、相对于该语言首页的地址。
+function searchData(build: Build, language: LanguageCode): string {
+  const pages = new Set(
+    build.selected.filter((one) => one.implemented).flatMap((one) => one.pages),
+  );
+  const ids = Object.entries(ANCHORS).filter(([, [page]]) => pages.has(page));
+  openScene();
+  setLanguage('en');
+  const english = ids.map(([id]) => titleOf(id, 'en'));
+  openScene();
+  setLanguage(language, build.options.languages.find((one) => one.code === language)?.messages);
+  const home = pagePath('', language);
+  return JSON.stringify(
+    ids.map(([id], i) => {
+      const { page, anchor } = anchorOf(id);
+      const url = `${relativeUrl(home, pagePath(page, pageLanguage(page, language)))}#${anchor}`;
+      return [titleOf(id, language), english[i], url];
+    }),
+  );
+}
+
+export function generateSite(options: SiteOptions): Site {
+  const { categories } = options;
+  const unknown = categories?.filter((name) => !CATEGORIES.some((one) => one.name === name));
+  if (unknown !== undefined && unknown.length > 0) {
+    throw new Error(`没有这些分类：${unknown.join('、')}`);
+  }
+  const selected = CATEGORIES.filter((one) =>
+    categories === undefined ? !one.previewOnly : categories.includes(one.name),
+  );
+  // 反查数据要全部分类的，所以只生成一个分类时别的分类也取数。
+  setLanguage('en');
+  const collected = new Map(
+    CATEGORIES.filter((one) => !one.previewOnly || selected.includes(one)).map((one) => [
+      one.name,
+      one.collect(),
+    ]),
+  );
+  const build: Build = {
+    options,
+    selected,
+    collected,
+    shared: mergeShared([...collected.values()].map(({ shared }) => shared)),
+    drafts: new Map(CATEGORIES.map((one) => [one.name, one.draft])),
+    sheets: new Set(),
+  };
+
+  const pages: PageOutput[] = [];
+  const files = new Map<string, string>([[STYLESHEET, stylesheet()]]);
+  for (const { code } of options.languages) {
+    for (const category of selected) {
+      for (const page of category.pages) {
+        if (pageLanguage(page, code) === code) {
+          pages.push(buildPage(build, category, page, code));
+        }
+      }
+    }
+    files.set(searchPath(code), searchData(build, code));
+  }
+  for (const { code } of options.languages) {
+    const path = code === 'en' ? 'wiki/' : `wiki/${code}/`;
+    const title = draftText(common.wiki, code);
+    const html = renderDirectory({
+      language: code,
+      title,
+      canonical: options.siteUrl + path,
+      stylesheet: relativeUrl(path, STYLESHEET),
+      wikis: [
+        {
+          url: relativeUrl(path, pagePath('', code)),
+          title: draftText(common['page.home'], code),
+        },
+      ],
+      languages: options.languages.map((one) => ({
+        language: one.code,
+        url: relativeUrl(path, one.code === 'en' ? 'wiki/' : `wiki/${one.code}/`),
+        current: one.code === code,
+      })),
+    });
+    pages.push({ path: `${path}index.html`, language: code, html, headings: [title] });
+  }
+
+  // 还没做完的分类和没有选中的分类，页面上没有条目，指到它们的锚点不查。
+  const all = Object.keys(PAGES).filter(isPage);
+  const unfinished = all.filter(
+    (page) => !selected.some((one) => one.implemented && one.pages.includes(page)),
+  );
+  const skip = new Set(
+    options.languages.flatMap(({ code }) => unfinished.map((page) => pagePath(page, code))),
+  );
+  const generated = new Set(selected.flatMap((one) => one.pages));
+  const absent = all.filter((page) => !generated.has(page));
+  const problems = checkLinks(pages, {
+    game: `wiki/${GAME}/`,
+    unfinished: skip,
+    absent: new Set(LANGUAGE_CODES.flatMap((code) => absent.map((page) => pagePath(page, code)))),
+    files: new Set([...files.keys(), ...[...build.sheets].map(sheetPath), LICENCES]),
+    source: SOURCE_URL,
+  });
+  return { pages, files, sheets: build.sheets, problems };
+}

@@ -1,0 +1,61 @@
+// 每个分类的 category.test.ts 调用它。只给测试用。分类的 implemented 是 false 时只查草稿。
+
+import { describe, expect, it } from 'vitest';
+import { setLanguage } from '@shared/i18n';
+import { ANCHORS } from './anchors';
+import type { Category, Collected } from './category';
+import { anchorOf, createContext } from './context';
+import { draftProblems } from './draft-format';
+import { pageLanguage } from './pages';
+import { fieldsOf, siteProblems, sitesFor } from './scan';
+import { openScene } from './scene';
+import { stableText } from './stable';
+import type { SharedData } from './types';
+
+const NO_SHARED: SharedData = { drops: [], found: [], foundRuns: 0, buffSources: [] };
+
+export function testCategory(category: Category): void {
+  describe(category.name, () => {
+    // 取数可能慢，几个检查共用一次的结果。
+    let cached: Collected | null = null;
+    const once = (): Collected => (cached ??= category.collect());
+
+    it('草稿的两种语言对得上，依据的规则文件没有改过', () => {
+      expect(draftProblems(category.draft)).toEqual([]);
+    });
+
+    it.runIf(category.implemented)('负责的规则文件里每处随机数、伤害和状态都说明过', () => {
+      const fields = fieldsOf(once().data);
+      expect(siteProblems(sitesFor(category.name), category.sites, fields)).toEqual([]);
+    });
+
+    it.runIf(category.implemented)('负责的条目都有自己的一节', () => {
+      const collected = once();
+      const missing = category.pages.flatMap((page) => {
+        openScene();
+        setLanguage('en');
+        const language = pageLanguage(page, 'en');
+        const drafts = new Map([[category.name, category.draft]]);
+        const ctx = createContext({
+          language,
+          page,
+          shared: { ...NO_SHARED, ...collected.shared },
+          category: category.name,
+          drafts,
+        });
+        const html = String(collected.render(page, ctx));
+        return Object.keys(ANCHORS)
+          .filter((id) => anchorOf(id).page === page)
+          .filter((id) => !html.includes(`id="${anchorOf(id).anchor}"`));
+      });
+      expect(missing).toEqual([]);
+    });
+
+    it.runIf(category.implemented)('取数结果和存下的相同', async () => {
+      const first = stableText(once().data);
+      expect(stableText(category.collect().data)).toBe(first);
+      // 规则改了而结果变了时，看过差异再用 pnpm exec vitest run <这个目录> -u 更新。
+      await expect(`${first}\n`).toMatchFileSnapshot('./data.txt');
+    });
+  });
+}

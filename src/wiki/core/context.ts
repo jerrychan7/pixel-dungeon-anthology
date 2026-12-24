@@ -1,0 +1,122 @@
+// 渲染一页时用的东西：链接、名字、草稿、图。
+
+import { LANGUAGES, type LanguageCode } from '@shared/languages';
+import { ANCHORS, SAME_AS } from './anchors';
+import type { RenderContext } from './category';
+import { common } from './draft';
+import { type Draft, draftText } from './draft-format';
+import { titleOf } from './game';
+import { fill, html, type Html, type HtmlValue } from './html';
+import { type PageId, pageLanguage, pagePath, relativeUrl } from './pages';
+import { sheetSize } from './png';
+import type { CategoryName, EntryId, SharedData, SpriteRef } from './types';
+
+/** 产物里图片的路径，从站点根算。名字以 wiki- 开头，不会被当成装游戏时要下载的文件。 */
+export function sheetPath(sheet: string): string {
+  return `assets/wiki-${sheet}`;
+}
+
+/** 条目在哪一页、锚点是什么。指到没有条目的编号时抛错。 */
+export function anchorOf(id: EntryId): { page: PageId; anchor: string } {
+  const found = ANCHORS[SAME_AS[id] ?? id];
+  if (found === undefined) {
+    throw new Error(`链接指向没有条目的编号 ${id}。`);
+  }
+  return { page: found[0], anchor: found[1] };
+}
+
+export interface PageContext extends RenderContext {
+  /** 这一页用标题字体显示的文字，按出现次序。 */
+  readonly headings: readonly string[];
+  /** 这一页里的条目，做页首目录用。 */
+  readonly entries: readonly { readonly anchor: string; readonly title: string }[];
+  /** 用到的图片。 */
+  readonly sheets: ReadonlySet<string>;
+}
+
+export interface ContextOptions {
+  readonly language: LanguageCode;
+  readonly page: PageId;
+  readonly shared: SharedData;
+  readonly category: CategoryName;
+  readonly drafts: ReadonlyMap<CategoryName, Draft>;
+}
+
+export function createContext(options: ContextOptions): PageContext {
+  const { language, page, shared, category, drafts } = options;
+  const headings: string[] = [];
+  const entries: { anchor: string; title: string }[] = [];
+  const sheets = new Set<string>();
+  const titles = new Map<EntryId, string>();
+  const from = pagePath(page, language);
+
+  const textFrom: RenderContext['textFrom'] = ({ draft, key }, params = {}) => {
+    const entry = drafts.get(draft)?.[key];
+    if (entry === undefined) {
+      throw new Error(`${draft} 的草稿里没有 ${key}。`);
+    }
+    return fill(draftText(entry, language), params);
+  };
+  const title = (id: EntryId): string => {
+    const known = titles.get(id) ?? titleOf(id, language);
+    titles.set(id, known);
+    return known;
+  };
+  const pageUrl = (target: PageId): string =>
+    relativeUrl(from, pagePath(target, pageLanguage(target, language)));
+  // 链到别的语言的页面时注明是哪种语言。
+  const note = (target: PageId): HtmlValue => {
+    const other = pageLanguage(target, language);
+    return other !== language && html` (<span lang="${other}">${LANGUAGES[other].name}</span>)`;
+  };
+
+  return {
+    language,
+    page,
+    shared,
+    headings,
+    entries,
+    sheets,
+    title,
+    textFrom,
+    text: (key, params) => textFrom({ draft: category, key }, params),
+    common: (key, params = {}) => fill(draftText(common[key], language), params),
+    link(id, label) {
+      const target = anchorOf(id);
+      const same = target.page === page;
+      const url = same ? `#${target.anchor}` : `${pageUrl(target.page)}#${target.anchor}`;
+      return html`<a href="${url}">${label ?? title(id)}</a>${note(target.page)}`;
+    },
+    pageLink(target, label) {
+      const name = label ?? draftText(common[`page.${target === '' ? 'home' : target}`], language);
+      return html`<a href="${pageUrl(target)}">${name}</a>${note(target)}`;
+    },
+    entry(id, body): Html {
+      const { anchor } = anchorOf(id);
+      const name = title(id);
+      headings.push(name);
+      entries.push({ anchor, title: name });
+      return html`<section id="${anchor}">
+        <h2>${name}</h2>
+        ${body}
+      </section>`;
+    },
+    heading(text) {
+      headings.push(text);
+      return html`<h3>${text}</h3>`;
+    },
+    sprite(ref: SpriteRef, alt = '', scale = 2) {
+      sheets.add(ref.sheet);
+      const size = sheetSize(ref.sheet);
+      const url = relativeUrl(from, sheetPath(ref.sheet));
+      const style = [
+        `width:${ref.width * scale}px`,
+        `height:${ref.height * scale}px`,
+        `background-image:url(${url})`,
+        `background-position:-${ref.x * scale}px -${ref.y * scale}px`,
+        `background-size:${size.width * scale}px ${size.height * scale}px`,
+      ].join(';');
+      return html`<span class="sprite" role="img" aria-label="${alt}" style="${style}"></span>`;
+    },
+  };
+}
