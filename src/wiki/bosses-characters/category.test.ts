@@ -61,17 +61,6 @@ describe('角色', () => {
     const imp = data.characters['actors.mobs.npcs.Imp'];
     expect([imp.golemTokens, imp.monkTokens, imp.tokensTaken]).toEqual([6, 8, 1]);
   });
-
-  // 原版 ShopPainter 和 WndTradeItem.price：price * 5 * (depth / 5 + 1)。
-  it('商店价按层数涨', () => {
-    const [first] = data.characters['actors.mobs.npcs.Shopkeeper'].shops;
-    expect(first?.depth).toBe(6);
-    expect(first?.fixed.find((row) => row.item === 'items.Ankh')?.buy).toEqual({
-      min: 500,
-      max: 500,
-    });
-    expect(first?.potions.count).toBe(3);
-  });
 });
 
 // 原版 Generator 按 STARTING_STR + Dungeon.potionOfStrength 给武器和护甲加权，所以幽灵的奖励
@@ -138,6 +127,33 @@ describe('任务种类和几样固定的数', () => {
     const rat = characters['actors.mobs.npcs.RatKing'];
     expect([rat.weapon, rat.armor, rat.gold]).toEqual([0.1, 0.1, 0.8]);
     expect(rat.goldRange).toEqual({ min: 1, max: 5 });
+  });
+
+  // 原版 Weapon.random、MeleeWeapon.random、Armor.random，四件里取等级最高的。和照规则真的
+  // 抽很多次对照。
+  it('幽灵奖励带附魔和刻印的概率', () => {
+    const ghost = characters['actors.mobs.npcs.Ghost'];
+    const found = sample(
+      () => {
+        openScene({ depth: 4 });
+        const level = Object.assign(new SewerLevel(), { map: Dungeon.level.map });
+        level.mobs.clear();
+        level.randomRespawnCell = () => 50;
+        Dungeon.level = level;
+        return level;
+      },
+      (level) => {
+        GhostQuest.spawn(level);
+        return {
+          weapon: GhostQuest.weapon?.glowing() !== null,
+          armor: GhostQuest.armor !== null && GhostQuest.armor.glyph !== null,
+        };
+      },
+      { runs: 4000 },
+    );
+    expect(chanceThat(found, (one) => one.weapon)).toBeCloseTo(ghost.enchantedChance, 2);
+    expect(chanceThat(found, (one) => one.armor)).toBeCloseTo(ghost.inscribedChance, 2);
+    expect(ghost.inscribedChance).toBe(0.1);
   });
 
   // 原版 Yog.damage：dmg >>= 4。

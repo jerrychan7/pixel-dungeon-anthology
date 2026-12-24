@@ -313,42 +313,46 @@
       "runs": 1000,
       "weaponLevels": [
         {
+          "key": -1,
+          "chance": 0.0016
+        },
+        {
           "key": 0,
-          "chance": 0.39
+          "chance": 0.408
         },
         {
           "key": 1,
-          "chance": 0.34
+          "chance": 0.3492
         },
         {
           "key": 2,
-          "chance": 0.196
+          "chance": 0.1552
         },
         {
           "key": 3,
-          "chance": 0.074
+          "chance": 0.086
         }
       ],
       "armorLevels": [
         {
           "key": -1,
-          "chance": 0.001
+          "chance": 0.0016
         },
         {
           "key": 0,
-          "chance": 0.384
+          "chance": 0.408
         },
         {
           "key": 1,
-          "chance": 0.369
+          "chance": 0.3492
         },
         {
           "key": 2,
-          "chance": 0.181
+          "chance": 0.1552
         },
         {
           "key": 3,
-          "chance": 0.065
+          "chance": 0.086
         }
       ],
       "weaponTypes": [
@@ -415,8 +419,8 @@
           "chance": 0.088
         }
       ],
-      "enchantedChance": 0.078,
-      "inscribedChance": 0.097
+      "enchantedChance": 0.0923,
+      "inscribedChance": 0.1
     },
     "actors.mobs.npcs.Wandmaker": {
       "floors": [
@@ -534,478 +538,11 @@
       "cursed": true
     },
     "actors.mobs.npcs.Shopkeeper": {
-      "shops": [
-        {
-          "depth": 6,
-          "fixed": [
-            {
-              "item": "items.Ankh",
-              "count": 1,
-              "buy": {
-                "min": 500,
-                "max": 500
-              },
-              "sell": 50
-            },
-            {
-              "item": "items.armor.LeatherArmor",
-              "count": 1,
-              "buy": {
-                "min": 200,
-                "max": 200
-              },
-              "sell": 20
-            },
-            {
-              "item": "items.bags.SeedPouch",
-              "count": 1,
-              "buy": {
-                "min": 500,
-                "max": 500
-              },
-              "sell": 50
-            },
-            {
-              "item": "items.food.OverpricedRation",
-              "count": 2,
-              "buy": {
-                "min": 200,
-                "max": 200
-              },
-              "sell": 20
-            },
-            {
-              "item": "items.potions.PotionOfHealing",
-              "count": 1,
-              "buy": {
-                "min": 200,
-                "max": 300
-              },
-              "sell": 30
-            },
-            {
-              "item": "items.scrolls.ScrollOfIdentify",
-              "count": 1,
-              "buy": {
-                "min": 150,
-                "max": 300
-              },
-              "sell": 30
-            },
-            {
-              "item": "items.scrolls.ScrollOfMagicMapping",
-              "count": 1,
-              "buy": {
-                "min": 150,
-                "max": 250
-              },
-              "sell": 25
-            },
-            {
-              "item": "items.scrolls.ScrollOfRemoveCurse",
-              "count": 1,
-              "buy": {
-                "min": 150,
-                "max": 300
-              },
-              "sell": 30
-            },
-            {
-              "item": "items.Weightstone",
-              "count": 1,
-              "buy": {
-                "min": 400,
-                "max": 400
-              },
-              "sell": 40
-            }
-          ],
-          "oneOf": [
-            {
-              "item": "items.weapon.melee.Quarterstaff",
-              "count": 1,
-              "buy": {
-                "min": 400,
-                "max": 400
-              },
-              "sell": 40
-            },
-            {
-              "item": "items.weapon.melee.Spear",
-              "count": 1,
-              "buy": {
-                "min": 400,
-                "max": 400
-              },
-              "sell": 40
-            }
-          ],
-          "potions": {
-            "count": 3,
-            "buy": {
-              "min": 200,
-              "max": 800
-            }
-          },
-          "scrolls": {
-            "count": 1,
-            "buy": {
-              "min": 150,
-              "max": 800
-            }
-          }
-        },
-        {
-          "depth": 11,
-          "fixed": [
-            {
-              "item": "items.Ankh",
-              "count": 1,
-              "buy": {
-                "min": 750,
-                "max": 750
-              },
-              "sell": 50
-            },
-            {
-              "item": "items.armor.MailArmor",
-              "count": 1,
-              "buy": {
-                "min": 600,
-                "max": 600
-              },
-              "sell": 40
-            },
-            {
-              "item": "items.bags.ScrollHolder",
-              "count": 1,
-              "buy": {
-                "min": 750,
-                "max": 750
-              },
-              "sell": 50
-            },
-            {
-              "item": "items.food.OverpricedRation",
-              "count": 2,
-              "buy": {
-                "min": 300,
-                "max": 300
-              },
-              "sell": 20
-            },
-            {
-              "item": "items.potions.PotionOfHealing",
-              "count": 1,
-              "buy": {
-                "min": 300,
-                "max": 450
-              },
-              "sell": 30
-            },
-            {
-              "item": "items.scrolls.ScrollOfIdentify",
-              "count": 1,
-              "buy": {
-                "min": 225,
-                "max": 450
-              },
-              "sell": 30
-            },
-            {
-              "item": "items.scrolls.ScrollOfMagicMapping",
-              "count": 1,
-              "buy": {
-                "min": 225,
-                "max": 375
-              },
-              "sell": 25
-            },
-            {
-              "item": "items.scrolls.ScrollOfRemoveCurse",
-              "count": 1,
-              "buy": {
-                "min": 225,
-                "max": 450
-              },
-              "sell": 30
-            },
-            {
-              "item": "items.Weightstone",
-              "count": 1,
-              "buy": {
-                "min": 600,
-                "max": 600
-              },
-              "sell": 40
-            }
-          ],
-          "oneOf": [
-            {
-              "item": "items.weapon.melee.Mace",
-              "count": 1,
-              "buy": {
-                "min": 1200,
-                "max": 1200
-              },
-              "sell": 80
-            },
-            {
-              "item": "items.weapon.melee.Sword",
-              "count": 1,
-              "buy": {
-                "min": 1200,
-                "max": 1200
-              },
-              "sell": 80
-            }
-          ],
-          "potions": {
-            "count": 3,
-            "buy": {
-              "min": 300,
-              "max": 1200
-            }
-          },
-          "scrolls": {
-            "count": 1,
-            "buy": {
-              "min": 225,
-              "max": 1200
-            }
-          }
-        },
-        {
-          "depth": 16,
-          "fixed": [
-            {
-              "item": "items.Ankh",
-              "count": 1,
-              "buy": {
-                "min": 1000,
-                "max": 1000
-              },
-              "sell": 50
-            },
-            {
-              "item": "items.armor.ScaleArmor",
-              "count": 1,
-              "buy": {
-                "min": 1600,
-                "max": 1600
-              },
-              "sell": 80
-            },
-            {
-              "item": "items.bags.WandHolster",
-              "count": 1,
-              "buy": {
-                "min": 1000,
-                "max": 1000
-              },
-              "sell": 50
-            },
-            {
-              "item": "items.food.OverpricedRation",
-              "count": 2,
-              "buy": {
-                "min": 400,
-                "max": 400
-              },
-              "sell": 20
-            },
-            {
-              "item": "items.potions.PotionOfHealing",
-              "count": 1,
-              "buy": {
-                "min": 400,
-                "max": 600
-              },
-              "sell": 30
-            },
-            {
-              "item": "items.scrolls.ScrollOfIdentify",
-              "count": 1,
-              "buy": {
-                "min": 300,
-                "max": 600
-              },
-              "sell": 30
-            },
-            {
-              "item": "items.scrolls.ScrollOfMagicMapping",
-              "count": 1,
-              "buy": {
-                "min": 300,
-                "max": 500
-              },
-              "sell": 25
-            },
-            {
-              "item": "items.scrolls.ScrollOfRemoveCurse",
-              "count": 1,
-              "buy": {
-                "min": 300,
-                "max": 600
-              },
-              "sell": 30
-            },
-            {
-              "item": "items.Weightstone",
-              "count": 1,
-              "buy": {
-                "min": 800,
-                "max": 800
-              },
-              "sell": 40
-            }
-          ],
-          "oneOf": [
-            {
-              "item": "items.weapon.melee.BattleAxe",
-              "count": 1,
-              "buy": {
-                "min": 3200,
-                "max": 3200
-              },
-              "sell": 160
-            },
-            {
-              "item": "items.weapon.melee.Longsword",
-              "count": 1,
-              "buy": {
-                "min": 3200,
-                "max": 3200
-              },
-              "sell": 160
-            }
-          ],
-          "potions": {
-            "count": 3,
-            "buy": {
-              "min": 400,
-              "max": 1600
-            }
-          },
-          "scrolls": {
-            "count": 1,
-            "buy": {
-              "min": 300,
-              "max": 1600
-            }
-          }
-        },
-        {
-          "depth": 21,
-          "fixed": [
-            {
-              "item": "items.Ankh",
-              "count": 1,
-              "buy": {
-                "min": 1250,
-                "max": 1250
-              },
-              "sell": 50
-            },
-            {
-              "item": "items.food.OverpricedRation",
-              "count": 2,
-              "buy": {
-                "min": 500,
-                "max": 500
-              },
-              "sell": 20
-            },
-            {
-              "item": "items.potions.PotionOfHealing",
-              "count": 1,
-              "buy": {
-                "min": 500,
-                "max": 750
-              },
-              "sell": 30
-            },
-            {
-              "item": "items.scrolls.ScrollOfIdentify",
-              "count": 1,
-              "buy": {
-                "min": 375,
-                "max": 750
-              },
-              "sell": 30
-            },
-            {
-              "item": "items.scrolls.ScrollOfMagicMapping",
-              "count": 1,
-              "buy": {
-                "min": 375,
-                "max": 625
-              },
-              "sell": 25
-            },
-            {
-              "item": "items.scrolls.ScrollOfRemoveCurse",
-              "count": 1,
-              "buy": {
-                "min": 375,
-                "max": 750
-              },
-              "sell": 30
-            },
-            {
-              "item": "items.Torch",
-              "count": 2,
-              "buy": {
-                "min": 250,
-                "max": 250
-              },
-              "sell": 10
-            }
-          ],
-          "oneOf": [
-            {
-              "item": "items.armor.PlateArmor",
-              "count": 1,
-              "buy": {
-                "min": 4000,
-                "max": 4000
-              },
-              "sell": 160
-            },
-            {
-              "item": "items.weapon.melee.Glaive",
-              "count": 1,
-              "buy": {
-                "min": 8000,
-                "max": 8000
-              },
-              "sell": 320
-            },
-            {
-              "item": "items.weapon.melee.WarHammer",
-              "count": 1,
-              "buy": {
-                "min": 8000,
-                "max": 8000
-              },
-              "sell": 320
-            }
-          ],
-          "potions": {
-            "count": 3,
-            "buy": {
-              "min": 500,
-              "max": 2000
-            }
-          },
-          "scrolls": {
-            "count": 1,
-            "buy": {
-              "min": 375,
-              "max": 2000
-            }
-          }
-        }
+      "floors": [
+        6,
+        11,
+        16,
+        21
       ],
       "challenges": [
         {

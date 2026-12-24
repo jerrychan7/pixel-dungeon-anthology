@@ -5,21 +5,18 @@ import { MirrorImage } from '@logic/actors/mobs/npcs/MirrorImage';
 import { idOfClass } from '@logic/class-ids';
 import { Dungeon } from '@logic/Dungeon';
 import { Challenges } from '@content/Challenges';
-import { itemChances } from '@content/item-chances';
+import type { Item } from '@logic/items/Item';
 import { Gold } from '@logic/items/Gold';
 import { buyPrice } from '@logic/items/trade';
-import { Item } from '@logic/items/Item';
 import { ScrollOfMirrorImage } from '@logic/items/scrolls/ScrollOfMirrorImage';
 import { Armor } from '@logic/items/armor/Armor';
 import { Weapon } from '@logic/items/weapon/Weapon';
 import { Room, RoomDoor } from '@logic/levels/Room';
 import { paint as paintRatKing } from '@logic/levels/painters/RatKingPainter';
 import { paint } from '@logic/levels/painters/ShopPainter';
-import { itemOf, objectOf } from '../core/game';
 import { seededRandom, withRandom } from '../core/random';
 import { openScene, place, settle } from '../core/scene';
 import { storedStatistics } from '../levels/statistics';
-import type { Range } from '../core/types';
 import { bounds, sample } from '../core/walk';
 import { DEPTHS } from '../core/measure';
 import { numberField, round } from './tools';
@@ -44,40 +41,6 @@ function stockOnce(depth: number, seed: number, challenges = 0): Record<string, 
     }
   }
   return counts;
-}
-
-const listed = (id: string): 'POTION' | 'SCROLL' | null =>
-  itemChances.POTION.some((one) => one.id === id)
-    ? 'POTION'
-    : itemChances.SCROLL.some((one) => one.id === id)
-      ? 'SCROLL'
-      : null;
-
-// 买价：不认得这种药水或卷轴时和认得以后可能不同。
-function priceOf(id: string): Range {
-  const item = objectOf(id);
-  if (!(item instanceof Item)) {
-    throw new TypeError(`${id} 不是物品。`);
-  }
-  const before = buyPrice(item);
-  const after = buyPrice(itemOf(id));
-  return { min: Math.min(before, after), max: Math.max(before, after) };
-}
-
-function randomPrice(category: 'POTION' | 'SCROLL', depth: number): Range {
-  openScene({ depth });
-  Dungeon.depth = depth;
-  const prices = itemChances[category]
-    .filter(({ chance }) => chance > 0)
-    .map(({ id }) => priceOf(id));
-  return {
-    min: Math.min(...prices.map(({ min }) => min)),
-    max: Math.max(...prices.map(({ max }) => max)),
-  };
-}
-
-function sellPrice(id: string): number {
-  return itemOf(id).price();
 }
 
 const SEEDS = Array.from({ length: 40 }, (_, i) => i + 1);
@@ -111,34 +74,6 @@ function replacedPrice(challenge: number, depth: number): number {
   return Math.max(...prices);
 }
 
-function shopOn(depth: number) {
-  // paint 里的随机数取自场面的种子，换种子才会换货。
-  const stocks = SEEDS.map((seed) => stockOnce(depth, seed));
-  const ids = [...new Set(stocks.flatMap((stock) => Object.keys(stock)))].toSorted((a, b) =>
-    a.localeCompare(b, 'en'),
-  );
-  const least = (id: string): number => Math.min(...stocks.map((stock) => stock[id] ?? 0));
-  const fixed = ids.filter((id) => least(id) > 0);
-  const oneOf = ids.filter((id) => least(id) === 0 && listed(id) === null);
-  const first = stocks[0] ?? {};
-  const randomCount = (category: 'POTION' | 'SCROLL'): number =>
-    Object.entries(first)
-      .filter(([id]) => listed(id) === category)
-      .reduce((sum, [id, count]) => sum + count - least(id), 0);
-  const row = (id: string, count: number) => {
-    openScene({ depth });
-    Dungeon.depth = depth;
-    return { item: id, count, buy: priceOf(id), sell: sellPrice(id) };
-  };
-  return {
-    depth,
-    fixed: fixed.map((id) => row(id, least(id))),
-    oneOf: oneOf.map((id) => row(id, 1)),
-    potions: { count: randomCount('POTION'), buy: randomPrice('POTION', depth) },
-    scrolls: { count: randomCount('SCROLL'), buy: randomPrice('SCROLL', depth) },
-  };
-}
-
 function shopkeeper() {
   const depths = DEPTHS.filter((depth) => {
     openScene({ depth });
@@ -152,7 +87,7 @@ function shopkeeper() {
     items: replacedBy(mask, all),
   })).filter(({ items }) => items.length > 0);
   return {
-    shops: all.map(shopOn),
+    floors: all,
     challenges,
     replacedPrice: Math.max(...challenges.map(({ mask }) => replacedPrice(mask, depths[0] ?? 0))),
   };

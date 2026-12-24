@@ -6,6 +6,7 @@ import { Imp, ImpQuest } from '@logic/actors/mobs/npcs/Imp';
 import { WandmakerQuest } from '@logic/actors/mobs/npcs/Wandmaker';
 import { Buff } from '@logic/actors/buffs/Buff';
 import { Hunger } from '@logic/actors/buffs/Hunger';
+import { ClothArmor } from '@logic/items/armor/ClothArmor';
 import { RingOfAccuracy } from '@logic/items/rings/RingOfAccuracy';
 import { WandOfBlink } from '@logic/items/wands/WandOfBlink';
 import { LevelGrid, writableGrid } from '@logic/levels/LevelGrid';
@@ -74,15 +75,46 @@ function inRuns(quest: string): { key: string; chance: number }[] {
   return found;
 }
 
-const levelRows = (quest: string) =>
-  inRuns(quest)
-    .map(({ key, chance }) => ({ key: Number(key), chance }))
-    .toSorted((a, b) => a.key - b.key);
-
 const typeRows = (quest: string) => inRuns(quest).toSorted((a, b) => b.chance - a.chance);
 
-const trueChance = (quest: string): number =>
-  inRuns(quest).find(({ key }) => key === 'true')?.chance ?? 0;
+// 原版 bestWeapon、bestArmor 抽几件，取强化等级最高的。
+const CANDIDATES = 4;
+
+/**
+ * 几件里取强化等级最高的那件（相同时是先抽到的），它的等级和有没有附魔的概率。各件独立，
+ * 所以最高等级是 L 的概率是 F(L)^n - F(L-1)^n，附魔的比例和单件等级为 L 时一样。哪一种装备
+ * 和强化等级无关，这里拿一种来试。
+ */
+function bestOf<T extends { random(): unknown; level(): number }>(
+  make: () => T,
+  special: (item: T) => boolean,
+) {
+  const one = walk(
+    () => {
+      openScene({ depth: 4 });
+      return make();
+    },
+    (item) => {
+      item.random();
+      return { level: item.level(), special: special(item) };
+    },
+    { floatCuts: [0.4], maxBranches: 5000 },
+  );
+  const levels = [...new Set(one.outcomes.map(({ value }) => value.level))].toSorted(
+    (a, b) => a - b,
+  );
+  let below = 0;
+  let specialChance = 0;
+  const rows = levels.map((level) => {
+    const here = chanceThat(one, (value) => value.level === level);
+    const chance = (below + here) ** CANDIDATES - below ** CANDIDATES;
+    below += here;
+    specialChance +=
+      (chance / here) * chanceThat(one, (value) => value.level === level && value.special);
+    return { key: level, chance: round(chance) };
+  });
+  return { levels: rows.filter((row) => row.chance > 0), special: round(specialChance) };
+}
 
 function ghost() {
   const floors = floorChances([2, 3, 4], (depth) => {
@@ -121,6 +153,14 @@ function ghost() {
       return scene.level.heaps.get(cellAt(scene, 1)) !== null;
     },
   );
+  const weapon = bestOf(
+    () => new ShortSword(),
+    (item) => item.glowing() !== null,
+  );
+  const armor = bestOf(
+    () => new ClothArmor(),
+    (item) => item.glyph !== null,
+  );
   return {
     floors,
     questChance,
@@ -128,12 +168,12 @@ function ghost() {
     roseFirstChance: round(chanceThat(firstRose, (dropped) => dropped)),
     // 奖励挑选看这一局到那时出过几瓶力量药剂，单独造场面会偏，用整局统计。
     runs: storedStatistics().runs,
-    weaponLevels: levelRows('ghostWeaponLevel'),
-    armorLevels: levelRows('ghostArmorLevel'),
+    weaponLevels: weapon.levels,
+    armorLevels: armor.levels,
     weaponTypes: typeRows('ghostWeapon'),
     armorTypes: typeRows('ghostArmor'),
-    enchantedChance: trueChance('ghostWeaponEnchanted'),
-    inscribedChance: trueChance('ghostArmorInscribed'),
+    enchantedChance: weapon.special,
+    inscribedChance: armor.special,
   };
 }
 

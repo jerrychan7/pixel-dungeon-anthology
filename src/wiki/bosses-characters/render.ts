@@ -197,32 +197,53 @@ function bossNotes(id: BossId, data: Data, ctx: RenderContext): HtmlValue {
 }
 
 function bossPage(data: Data, ctx: RenderContext): Html {
-  return html`${BOSS_IDS.map((id) =>
-      ctx.entry(
-        id,
-        // 两只拳头和幼虫的说明和尤格的是同一段。
-        html`${intro(id, ctx, !id.startsWith('actors.mobs.Yog.'))} ${statTable(id, data, ctx)}
-        ${ctx.heading(ctx.text('special'))} ${bossNotes(id, data, ctx)} ${dropList(id, ctx)}`,
-      ),
-    )}
-    <p>${ctx.text('bossHitNote')}</p>
-    <p>${ctx.text('resistNote')}</p>
-    <p>${ctx.text('wipeNote')}</p>`;
+  return html`${ctx.rules(
+    ctx.text('generalRules'),
+    html`<p>${ctx.text('bossHitNote')}</p>
+      <p>${ctx.text('resistNote')}</p>
+      <p>${ctx.text('wipeNote')}</p>`,
+  )}
+  ${BOSS_IDS.map((id) =>
+    ctx.entry(
+      id,
+      // 两只拳头和幼虫的说明和尤格的是同一段。
+      html`${intro(id, ctx, !id.startsWith('actors.mobs.Yog.'))} ${statTable(id, data, ctx)}
+      ${ctx.heading(ctx.text('special'))} ${bossNotes(id, data, ctx)} ${dropList(id, ctx)}`,
+    ),
+  )}`;
 }
 
-function floorTable(
+// 任务角色在哪几层出现：各层概率相同，一句话说完。
+function floorLine(
   floors: readonly { readonly depth: number; readonly chance: number }[],
   ctx: RenderContext,
 ): Html {
-  return html`<p>${ctx.text('floorsOnce')}</p>
-    ${table(
-      [ctx.common('depth'), ctx.common('chance')],
-      floors.map((row) => [ctx.link(`floors.${row.depth}`, row.depth), percent(row.chance)]),
-    )}`;
+  const chances = new Set(floors.map((row) => row.chance));
+  const [chance] = chances;
+  if (chances.size !== 1 || chance === undefined) {
+    throw new Error('各层出现的概率不一样了，这句话要改。');
+  }
+  const comma = ctx.language === 'zh-Hans' ? '、' : ', ';
+  return html`<p>
+    ${ctx.text('floorsOnce', { chance: percent(chance) })}${floors.map(
+      (row, i) => html`${i > 0 && comma}${ctx.link(`floors.${row.depth}`, row.depth)}`,
+    )}
+  </p>`;
 }
+
+// 整局统计出来的比例只写整数百分比。
+const rough = (p: number): Html => percent(Math.round(p * 100) / 100);
 
 const links = (ids: readonly string[], ctx: RenderContext): Html =>
   list(ids.map((id) => ctx.link(id)));
+
+// 武器和护甲的强化等级按同一条规则掷，两者不一样时下面那句话就不成立了。
+function sameLevels(data: Characters['actors.mobs.npcs.Ghost']) {
+  if (JSON.stringify(data.weaponLevels) !== JSON.stringify(data.armorLevels)) {
+    throw new Error('幽灵的武器和护甲等级概率不一样了。');
+  }
+  return data.weaponLevels;
+}
 
 function ghost(data: Characters['actors.mobs.npcs.Ghost'], ctx: RenderContext): Html {
   const levels = (rows: readonly { key: number; chance: number }[]): HtmlValue =>
@@ -231,8 +252,8 @@ function ghost(data: Characters['actors.mobs.npcs.Ghost'], ctx: RenderContext): 
         html`${i > 0 && ' · '}${ltr(row.key > 0 ? `+${row.key}` : row.key)} ${percent(row.chance)}`,
     );
   const types = (rows: readonly { key: string; chance: number }[]): Html =>
-    list(rows.map((row) => html`${ctx.link(row.key)} ${percent(row.chance)}`));
-  return html`${floorTable(data.floors, ctx)} ${ctx.heading(ctx.text('quest'))}
+    list(rows.map((row) => html`${ctx.link(row.key)} ${rough(row.chance)}`));
+  return html`${floorLine(data.floors, ctx)} ${ctx.heading(ctx.text('quest'))}
     <p>${ctx.text('ghostKinds', { chance: percent(data.questChance) })}</p>
     ${list([
       ctx.text('ghostRose', {
@@ -249,25 +270,23 @@ function ghost(data: Characters['actors.mobs.npcs.Ghost'], ctx: RenderContext): 
     ${ctx.heading(ctx.text('reward'))}
     <p>${ctx.text('ghostReward')}</p>
     <p>
+      ${ctx.text('ghostEnchant', {
+        weapon: rough(data.enchantedChance),
+        armor: rough(data.inscribedChance),
+      })}
+    </p>
+    <p>
+      ${ctx.text('ghostNoArmor', {
+        challenge: at(Challenges.NAMES, Challenges.MASKS.indexOf(Challenges.NO_ARMOR)),
+      })}
+    </p>
+    <p>${ctx.text('ghostLevels')} ${levels(sameLevels(data))}</p>
+    <p>
       ${ctx.text('ghostOdds', {
         potion: ctx.link('items.potions.PotionOfStrength'),
         runs: data.runs,
       })}
     </p>
-    <p>
-      ${ctx.text('ghostEnchant', {
-        weapon: percent(data.enchantedChance),
-        armor: percent(data.inscribedChance),
-      })}
-    </p>
-    <p>${ctx.text('ghostNoArmor')}</p>
-    ${table(
-      [ctx.text('reward'), ctx.common('level')],
-      [
-        [ctx.common('weapon'), levels(data.weaponLevels)],
-        [ctx.common('armorWord'), levels(data.armorLevels)],
-      ],
-    )}
     ${types(data.weaponTypes)} ${types(data.armorTypes)}`;
 }
 
@@ -288,7 +307,7 @@ function wmItem(type: string, ctx: RenderContext): Html {
 }
 
 function wandmaker(data: Characters['actors.mobs.npcs.Wandmaker'], ctx: RenderContext): Html {
-  return html`${floorTable(data.floors, ctx)} ${ctx.heading(ctx.text('quest'))}
+  return html`${floorLine(data.floors, ctx)} ${ctx.heading(ctx.text('quest'))}
     <p>${ctx.text('wmKinds', { chance: percent(data.questChance) })}</p>
     ${list([
       ctx.text('wmBerry', { item: ctx.link('plants.Rotberry.Seed') }),
@@ -299,7 +318,7 @@ function wandmaker(data: Characters['actors.mobs.npcs.Wandmaker'], ctx: RenderCo
       }),
     ])}
     <p>${ctx.text('wmShares')}</p>
-    ${list(data.types.map((row) => html`${wmItem(row.key, ctx)} ${percent(row.chance)}`))}
+    ${list(data.types.map((row) => html`${wmItem(row.key, ctx)} ${rough(row.chance)}`))}
     ${ctx.heading(ctx.text('reward'))}
     <p>${ctx.text('wmReward')}</p>
     <p>${ctx.text('wandLevels')} ${levelChances(data.levels)}</p>
@@ -310,7 +329,7 @@ function wandmaker(data: Characters['actors.mobs.npcs.Wandmaker'], ctx: RenderCo
 }
 
 function blacksmith(data: Characters['actors.mobs.npcs.Blacksmith'], ctx: RenderContext): Html {
-  return html`${floorTable(data.floors, ctx)}
+  return html`${floorLine(data.floors, ctx)}
     <p>${ctx.text('bsRoom')}</p>
     ${ctx.heading(ctx.text('quest'))}
     <p>
@@ -339,7 +358,7 @@ function imp(
 ): Html {
   const token = ctx.link('items.quest.DwarfToken');
   const rings = ctx.shared.drops.filter((drop) => drop.source === 'actors.mobs.npcs.Imp');
-  return html`${floorTable(data.floors, ctx)} ${ctx.heading(ctx.text('quest'))}
+  return html`${floorLine(data.floors, ctx)} ${ctx.heading(ctx.text('quest'))}
     <p>${ctx.text('impKinds', { chance: percent(data.questChance) })}</p>
     ${list([
       ctx.text('impGolems', { n: data.golemTokens, item: token }),
@@ -347,35 +366,30 @@ function imp(
       ctx.text('impTake', { n: data.tokensTaken, price: data.tokenPrice }),
     ])}
     ${ctx.heading(ctx.text('reward'))}
-    <p>${ctx.text('impReward')}</p>
+    <p>${ctx.text('impReward', { chance: percent(ringChance(rings)) })}</p>
+    <p>${rings.map((drop, i) => html`${i > 0 && ' · '}${ctx.link(drop.item)}`)}</p>
     <p>${ctx.text('ringLevels')} ${levelChances(data.ringLevels)}</p>
-    ${list(rings.map((drop) => html`${ctx.link(drop.item)} ${percent(drop.chance)}`))}
-    <p>
-      ${ctx.text('impShop', {
-        floor: shopFloor,
-        shop: ctx.link('actors.mobs.npcs.Shopkeeper', ctx.text('shopLink')),
-      })}
-    </p>`;
+    <p>${ctx.common('shopFloor21')}</p>
+    <p>${ctx.text('impShop', { shop: ctx.link(`floors.${shopFloor}`, ctx.text('shopLink')) })}</p>`;
+}
+
+function ringChance(rings: readonly { readonly chance: number }[]): number {
+  const chances = new Set(rings.map((drop) => drop.chance));
+  const [chance] = chances;
+  if (chances.size !== 1 || chance === undefined) {
+    throw new Error('各种戒指的概率不一样了，这句话要改。');
+  }
+  return chance;
 }
 
 function shopkeeper(data: Characters['actors.mobs.npcs.Shopkeeper'], ctx: RenderContext): Html {
-  type Row = (typeof data.shops)[number]['fixed'][number];
-  const name = (row: Row): Html =>
-    html`${ctx.link(row.item)}${row.count > 1 && html` ×${row.count}`}`;
-  const stock = (shop: (typeof data.shops)[number]): Html => {
-    const rows: HtmlValue[][] = shop.fixed.map((row) => [name(row), span(row.buy), row.sell]);
-    // 每次只卖其中一件的几种，合在表后面标出。
-    for (const row of shop.oneOf) {
-      rows.push([ctx.text('oneOfGroup', { items: name(row) }), span(row.buy), row.sell]);
-    }
-    rows.push(
-      [ctx.text('randomPotions', { n: shop.potions.count }), span(shop.potions.buy), ''],
-      [ctx.text('randomScrolls', { n: shop.scrolls.count }), span(shop.scrolls.buy), ''],
-    );
-    return html`${ctx.heading(ctx.common('floor', { depth: shop.depth }))}
-    ${table([ctx.text('item'), ctx.common('shopPrice'), ctx.common('price')], rows)}`;
-  };
-  return html`<p>${ctx.text('shopFloors', { imp: ctx.link('actors.mobs.npcs.Imp') })}</p>
+  const comma = ctx.language === 'zh-Hans' ? '、' : ', ';
+  return html`<p>
+      ${ctx.text('shopFloors')}${data.floors.map(
+        (depth, i) => html`${i > 0 && comma}${ctx.link(`floors.${depth}`, depth)}`,
+      )}
+    </p>
+    <p>${ctx.common('shopFloor21')}</p>
     ${list([
       ctx.text('shopBuy', { ring: ctx.link('items.rings.RingOfHaggler') }),
       ctx.text('shopSell'),
@@ -393,16 +407,14 @@ function shopkeeper(data: Characters['actors.mobs.npcs.Shopkeeper'], ctx: Render
               }${one.items.map((id, i) => html`${i > 0 && ' · '}${ctx.link(id)}`)}`,
           ),
         )}`
-    }
-    <p>${ctx.text('shopColumns')}</p>
-    ${data.shops.map(stock)}`;
+    }`;
 }
 
 function ratKing(data: Characters['actors.mobs.npcs.RatKing'], ctx: RenderContext): Html {
   return list([
     ctx.text('ratWhere', {
       floor: ctx.link(`floors.${data.depth}`, data.depth),
-      chance: percent(data.chance),
+      chance: rough(data.chance),
       runs: data.runs,
     }),
     ctx.text('ratTalk'),
@@ -463,27 +475,32 @@ function mirrorImage(data: Characters['actors.mobs.npcs.MirrorImage'], ctx: Rend
 
 function characterPage({ characters }: Data, ctx: RenderContext): Html {
   // 小恶魔的店是最后一家。
-  const impFloor = characters['actors.mobs.npcs.Shopkeeper'].shops.at(-1)?.depth ?? 0;
+  const impFloor = characters['actors.mobs.npcs.Shopkeeper'].floors.at(-1) ?? 0;
   const section = (id: keyof Characters | 'actors.mobs.npcs.RatKing', body: Html): Html =>
     ctx.entry(id, html`${intro(id, ctx)} ${body}`);
-  return html`${section('actors.mobs.npcs.Ghost', ghost(characters['actors.mobs.npcs.Ghost'], ctx))}
-    ${section('actors.mobs.npcs.Wandmaker', wandmaker(characters['actors.mobs.npcs.Wandmaker'], ctx))}
-    ${section(
-      'actors.mobs.npcs.Blacksmith',
-      blacksmith(characters['actors.mobs.npcs.Blacksmith'], ctx),
-    )}
-    ${section('actors.mobs.npcs.Imp', imp(characters['actors.mobs.npcs.Imp'], impFloor, ctx))}
-    ${section(
-      'actors.mobs.npcs.Shopkeeper',
-      shopkeeper(characters['actors.mobs.npcs.Shopkeeper'], ctx),
-    )}
-    ${section('actors.mobs.npcs.RatKing', ratKing(characters['actors.mobs.npcs.RatKing'], ctx))}
-    ${section('actors.mobs.npcs.Bee', bee(characters['actors.mobs.npcs.Bee'], ctx))}
-    ${section(
-      'actors.mobs.npcs.MirrorImage',
-      mirrorImage(characters['actors.mobs.npcs.MirrorImage'], ctx),
-    )}
-    <p>${ctx.text('charactersWipe', { scroll: ctx.link('items.scrolls.ScrollOfWipeOut') })}</p>`;
+  return html`${ctx.rules(
+    ctx.text('generalRules'),
+    html`<p>
+      ${ctx.text('charactersWipe', { scroll: ctx.link('items.scrolls.ScrollOfWipeOut') })}
+    </p>`,
+  )}
+  ${section('actors.mobs.npcs.Ghost', ghost(characters['actors.mobs.npcs.Ghost'], ctx))}
+  ${section('actors.mobs.npcs.Wandmaker', wandmaker(characters['actors.mobs.npcs.Wandmaker'], ctx))}
+  ${section(
+    'actors.mobs.npcs.Blacksmith',
+    blacksmith(characters['actors.mobs.npcs.Blacksmith'], ctx),
+  )}
+  ${section('actors.mobs.npcs.Imp', imp(characters['actors.mobs.npcs.Imp'], impFloor, ctx))}
+  ${section(
+    'actors.mobs.npcs.Shopkeeper',
+    shopkeeper(characters['actors.mobs.npcs.Shopkeeper'], ctx),
+  )}
+  ${section('actors.mobs.npcs.RatKing', ratKing(characters['actors.mobs.npcs.RatKing'], ctx))}
+  ${section('actors.mobs.npcs.Bee', bee(characters['actors.mobs.npcs.Bee'], ctx))}
+  ${section(
+    'actors.mobs.npcs.MirrorImage',
+    mirrorImage(characters['actors.mobs.npcs.MirrorImage'], ctx),
+  )}`;
 }
 
 export function render(page: PageId, data: Data, ctx: RenderContext): Html {
