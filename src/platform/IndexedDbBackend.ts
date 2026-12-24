@@ -1,7 +1,7 @@
 // 用 IndexedDB 存取存档文件。数据库由构造时传入，测试时换成内存里的假实现。
 
-import { isNewer, isStamp, type Leftovers, type Stamp } from './leftovers';
-import { SaveOpenError, type SaveBackend } from './SaveStorage';
+import { isStamp, type Leftovers, type Stamp, verdict } from './leftovers';
+import { SaveOpenError, type SaveBackend, type Unmerged } from './SaveStorage';
 
 const STORE = 'files';
 // 另一张表只记一项：最后一次写事务的编号，见 leftovers.ts。
@@ -120,6 +120,11 @@ export class IndexedDbBackend implements SaveBackend {
   private base: Stamp | null = null;
   // 页面离开过。以后只读不写。
   private sealed = false;
+  // 浏览器断开了连接，或者别处要删数据库，之后还没有写成功过。库可能已经不在了。
+  private disconnected = false;
+  // 没能并进数据库、只并进了内存的备份。
+  private absorbed: string[] = [];
+  private pending: Unmerged | null = null;
 
   // session 每次页面运行都不同。
   constructor(factory: DatabaseFactory, name: string, leftovers: Leftovers, session: string) {
@@ -130,20 +135,17 @@ export class IndexedDbBackend implements SaveBackend {
   }
 
   async loadAll(): Promise<ReadonlyMap<string, string>> {
-    // 浏览器可能一直不回事件，例如别处要删这个数据库、还没删完。
-    const connecting = this.connect();
-    const database = await this.inTime(connecting, () => {
-      // 打开的请求不能取消，迟到的连接没有人用，关掉。
-      void connecting.then(
-        (late) => {
-          this.forget(late);
-          late.close();
-        },
-        () => {},
-      );
-    });
+    let database = await this.connectInTime();
     // 先把离开页面时留的备份并进去，再读。
-    await this.merge(database);
+    let failure: Error | null = null;
+    try {
+      await this.merge(database);
+    } catch (error) {
+      // 例如空间不够。不能因此进不了游戏：下面照常读，备份并进内存。
+      console.error('存档的备份没能并进数据库', error);
+      failure = error instanceof Error ? error : new Error(String(error));
+      database = await this.connectInTime();
+    }
     const files = new Map<string, string>();
     let writer: unknown;
     await this.bounded(database, 'readonly', async (transaction) => {
@@ -173,9 +175,56 @@ export class IndexedDbBackend implements SaveBackend {
       }
     });
     this.base = isStamp(writer) ? writer : null;
+    this.absorbed = [];
+    this.pending = failure === null ? null : this.absorb(files, failure);
+    this.disconnected = false;
     this.empty = false;
     this.limit = LOAD_TIMEOUT_MS;
     return files;
+  }
+
+  /** 读入时只并进了内存、还要写进数据库的文件名，和当时没写进去的原因。只返回一次。 */
+  unmerged(): Unmerged | null {
+    const { pending } = this;
+    this.pending = null;
+    return pending;
+  }
+
+  private absorb(files: Map<string, string>, error: Error): Unmerged | null {
+    const empty = files.size === 0;
+    let current = this.base;
+    const names = new Set<string>();
+    for (const { key, leftover } of this.leftovers.read()) {
+      if (verdict(leftover, current, empty) !== 'apply') {
+        continue;
+      }
+      for (const [name, text] of leftover.files) {
+        names.add(name);
+        if (text === null) {
+          files.delete(name);
+        } else {
+          files.set(name, text);
+        }
+      }
+      current = leftover.stamp;
+      this.absorbed.push(key);
+    }
+    return names.size === 0 ? null : { names: [...names], error };
+  }
+
+  private connectInTime(): Promise<Database> {
+    // 浏览器可能一直不回事件，例如别处要删这个数据库、还没删完。
+    const connecting = this.connect();
+    return this.inTime(connecting, () => {
+      // 打开的请求不能取消，迟到的连接没有人用，关掉。
+      void connecting.then(
+        (late) => {
+          this.forget(late);
+          late.close();
+        },
+        () => {},
+      );
+    });
   }
 
   // 并进数据库的事务成功以后才删备份。中间页面没了的话，下次再读到它，编号已经记过，只删不并。
@@ -184,23 +233,33 @@ export class IndexedDbBackend implements SaveBackend {
     if (found.length === 0) {
       return;
     }
+    const done: string[] = [];
     await this.bounded(database, 'readwrite', (transaction) =>
       finish(transaction, (store, meta) => {
-        const request = meta.get(WRITER);
-        request.addEventListener('success', () => {
-          let current = isStamp(request.result) ? request.result : null;
-          for (const { leftover } of found) {
-            if (isNewer(leftover, current)) {
-              apply(store, leftover.files);
-              current = leftover.stamp;
-              meta.put(current, WRITER);
+        const writer = meta.get(WRITER);
+        writer.addEventListener('success', () => {
+          // 只看有没有第一项，知道库里有没有文件。
+          const first = store.openCursor();
+          first.addEventListener('success', () => {
+            const empty = first.result === null;
+            let current = isStamp(writer.result) ? writer.result : null;
+            for (const { key, leftover } of found) {
+              const decision = verdict(leftover, current, empty);
+              if (decision === 'apply') {
+                apply(store, leftover.files);
+                current = leftover.stamp;
+                meta.put(current, WRITER);
+              }
+              if (decision !== 'keep') {
+                done.push(key);
+              }
             }
-          }
-          transaction.commit();
+            transaction.commit();
+          });
         });
       }),
     );
-    for (const { key } of found) {
+    for (const key of done) {
       this.leftovers.remove(key);
     }
   }
@@ -259,6 +318,7 @@ export class IndexedDbBackend implements SaveBackend {
     });
     // 事务没有成功时不能改，下一次还要写全部文件。
     this.empty = false;
+    this.disconnected = false;
   }
 
   // 整个过程不能等待：这是在 pagehide 里调用的，返回以后页面可能不再执行。
@@ -270,26 +330,46 @@ export class IndexedDbBackend implements SaveBackend {
       return;
     }
     this.sealed = true;
-    if (changes.size === 0) {
+    if (changes.size === 0 && !this.disconnected && !this.empty) {
+      return;
+    }
+    // 连接没开着时开不出事务，只能靠备份：打开数据库要等。
+    let transaction: Transaction | null = null;
+    try {
+      transaction = this.database === null ? null : begin(this.database, 'readwrite');
+    } catch (error) {
+      console.error(error);
+    }
+    // 库可能是空的、或者连不上时写全部文件。changes 里的 null 是还没写成的删除，要带上。
+    const all = everything();
+    const whole = this.empty || this.disconnected || transaction === null;
+    const files = whole ? new Map<string, string | null>([...all, ...changes]) : changes;
+    if (files.size === 0) {
       return;
     }
     const stamp = this.nextStamp();
-    const files = this.empty ? everything() : changes;
     // 先留备份：下面的事务在 WebKit 里会丢。
-    this.leftovers.save({ stamp, base: this.base, files });
-    // 连接没开着时只能靠备份：打开数据库要等。
-    if (this.database === null) {
-      return;
+    this.keep(stamp, all, files, changes);
+    if (transaction !== null) {
+      this.write(transaction, stamp, files).catch((error: unknown) => {
+        console.error(error);
+      });
     }
-    try {
-      const transaction = begin(this.database, 'readwrite');
-      if (transaction !== null) {
-        this.write(transaction, stamp, files).catch((error: unknown) => {
-          console.error(error);
-        });
-      }
-    } catch (error) {
-      console.error(error);
+  }
+
+  // 全部文件放不进 localStorage 时，退回只留改过的。
+  private keep(
+    stamp: Stamp,
+    all: ReadonlyMap<string, string>,
+    files: ReadonlyMap<string, string | null>,
+    changes: ReadonlyMap<string, string | null>,
+  ): void {
+    const save = (kept: ReadonlyMap<string, string | null>): boolean => {
+      const full = [...all.keys()].every((name) => kept.has(name));
+      return this.leftovers.save({ stamp, base: this.base, full, files: kept }, this.absorbed);
+    };
+    if (!save(files) && files.size > changes.size && changes.size > 0) {
+      save(changes);
     }
   }
 
@@ -351,16 +431,24 @@ export class IndexedDbBackend implements SaveBackend {
       this.database = database;
       // 浏览器自己断开连接时才有这个事件，例如用户清掉了网站数据。
       database.addEventListener('close', () => {
-        this.forget(database);
+        this.lose(database);
       });
       // 别的页面或脚本要删掉这个数据库时发这个事件。这个连接不关，删除就一直等着，之后的打开
       // 也排在它后面。关掉以后，下一次写和 close 事件之后一样：重新打开，库是新建的就写回全部文件。
       database.addEventListener('versionchange', () => {
-        this.forget(database);
+        this.lose(database);
         database.close();
       });
     }
     return this.database;
+  }
+
+  // 不是自己关的连接断了。
+  private lose(database: Database): void {
+    if (this.database === database) {
+      this.disconnected = true;
+    }
+    this.forget(database);
   }
 
   private forget(database: Database): void {

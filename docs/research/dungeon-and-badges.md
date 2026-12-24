@@ -540,14 +540,20 @@ export interface SaveStorage extends SaveFiles {
 3. 在开写事务的那一层禁止以后再写。排着队的、正在重新打开数据库的写入也在这里拦下。
 4. 放掉独占锁。
 
-回到离开过的页面时整页刷新，重新拿锁、重新读存档：`pageshow` 的 `persisted` 为真，或者离开过以后又收到 `pageshow`、又变成可见（页面其实没有离开）。刷新以前发生的事只改内存，写不进任何地方。
+回到离开过的页面时整页刷新，重新拿锁、重新读存档：`pageshow` 的 `persisted` 为真，或者离开过以后又收到 `pageshow`、又变成可见（页面其实没有离开）。刷新以前发生的事只改内存，写不进任何地方。离开过以后这两个事件都没来、页面却还看得见时，下一帧或玩家的第一次点击、按键发现这一点，也刷新；刷新本身发出的 `pagehide` 之后不再做这项检查，不会反复刷新。
 
-**备份。** 键是 `pixel-dungeon-anthology:<游戏编号>:backup:<这次页面运行的编号>`，内容有文件、这次写入的编号（哪一次页面运行的第几次写入）和这个页面读入时数据库里记着的编号。每个写事务都把自己的编号和内容一起记进数据库。下次拿到锁以后、读存档以前，只在下面两种情况下把备份并进数据库（见 [leftovers.ts](/src/platform/leftovers.ts) 的 `isNewer`），并完或判断不用并以后删掉：
+**备份。** 键是 `pixel-dungeon-anthology:<游戏编号>:backup:<这次页面运行的编号>`，内容有文件、这次写入的编号（哪一次页面运行的第几次写入）和这个页面读入时数据库里记着的编号。每个写事务都把自己的编号和内容一起记进数据库。备份里还记着它是不是离开时内存里的全部文件。连接被浏览器断开、别处要删数据库、数据库是新建的，或者开不出事务时，备份里放全部文件（连同还没写成的删除）；放不下时退回只放改过的。
+
+下次拿到锁以后、读存档以前并备份（见 [leftovers.ts](/src/platform/leftovers.ts) 的 `verdict`）。数据库没有编号、一个文件也没有时（第一次玩，或者库单独被删过），全部文件的备份并进去；只有一部分的不并也不删，并进去会是残缺的一局。其余情况只在下面两种里并进数据库，并完或判断不用并以后删掉：
 
 - 数据库里记着的编号还是那个页面读入时的。
 - 记着的是那个页面自己更早的一次写入。
 
-其他情况是离开时的写入已经成功、这份备份已经并过只是没删掉，或者别的页面后来写过。这时只删不并，不然旧内容会盖掉新存档，删掉的存档和已经结束的一局会回来。并进数据库的事务失败时不进游戏、备份留着，和读入失败一样处理。内容不全的备份直接删掉。
+其他情况是离开时的写入已经成功、这份备份已经并过只是没删掉，或者别的页面后来写过。这时只删不并，不然旧内容会盖掉新存档，删掉的存档和已经结束的一局会回来。内容不全的备份直接删掉。
+
+并进数据库的事务失败时（例如空间不够）照常进游戏：按同样的规则把备份并进内存，这些文件记成没写成功，马上写一次，写不进就显示写入失败的提示。备份留着。这个页面离开时还没写进去的话，新的备份写在旧备份的键上，内容包含旧的。
+
+写入失败是因为空间不够时，提示里说明原因，并提醒玩家不要清除本网站的数据：存档和备份都在里面。
 
 `localStorage` 满了或者被浏览器禁止时留不下备份，只剩离开时的那个事务，WebKit 里这时仍会丢进度。
 
@@ -644,6 +650,7 @@ export interface SaveStorage extends SaveFiles {
 - `Statistics.completedWithNoKilling` 开新局时不清零。[Statistics.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Statistics.java#reset) 到新的一层时会重新赋值，所以平时看不出来。[Dungeon.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Dungeon.java#newLevel:155-163)
 - 胜利徽章不进 `local`，查看排行榜里胜利的那一局时，徽章页里没有它。[Badges.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Badges.java#validateVictory:764-765)
 - 存游戏文件失败时，`saveAll` 随后又把摘要写上，选职业页会以为存好了。[Dungeon.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Dungeon.java#saveAll:435-438)
+- 网页版里，正在问要不要用十字章复活时离开页面（后退、刷新、关标签页），这一局没了，也不进排行榜：死的时候游戏文件已经删掉，离开时的存档见英雄死了就不写，回来是整页刷新，窗口不会再出现。原版这时存档会当作放弃复活、记进排行榜，[Dungeon.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Dungeon.java#saveAll:440-445) 网页版只在从菜单退出时这样做。
 
 ## 有意和原版不同的地方
 

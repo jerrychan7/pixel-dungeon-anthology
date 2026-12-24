@@ -54,6 +54,8 @@ export default {
     slow: 'Das dauert lange. Du kannst weiter warten oder die Seite neu laden.',
     saveFailed:
       'Das Spiel konnte nicht gespeichert werden. Wenn du die Seite jetzt schließt, geht Fortschritt verloren.',
+    saveFull:
+      'Speichern fehlgeschlagen: Der Browserspeicher ist voll. Schaffe etwas Platz. Lösche nicht die Daten dieser Website, sonst gehen deine Spielstände verloren.',
     close: 'Schließen',
     pageFailed:
       'Die Seite konnte nicht geladen werden. Prüfe deine Verbindung und versuche es erneut.',

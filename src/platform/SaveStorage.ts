@@ -5,7 +5,16 @@
 import { Signal } from '@shared/Signal';
 import { Bundle } from './Bundle';
 
+/** 读入时已经算在内容里、但还没写进浏览器存储的文件。 */
+export interface Unmerged {
+  readonly names: readonly string[];
+  /** 当时没写进去的原因。 */
+  readonly error: Error;
+}
+
 export interface SaveBackend {
+  // loadAll 以后调用一次。
+  unmerged?(): Unmerged | null;
   // 读出全部文件：文件名和内容。
   loadAll(): Promise<ReadonlyMap<string, string>>;
   // 在一个事务里写进这些文件，值是 null 的删掉。要么全部成功，要么一个都没改并且抛错。
@@ -32,6 +41,18 @@ export class SaveOpenError extends Error {
 /** 存档很久没有写完。 */
 export class SaveSlowError extends Error {
   override readonly name = 'SaveSlowError';
+}
+
+/** 错误的原因链上有没有「浏览器存储空间不够」。 */
+export function isOutOfSpace(error: unknown): boolean {
+  let current = error;
+  while (current instanceof Error) {
+    if (current.name === 'QuotaExceededError') {
+      return true;
+    }
+    current = current.cause;
+  }
+  return false;
 }
 
 export class SaveStorage {
@@ -69,6 +90,10 @@ export class SaveStorage {
       throw new Error('SaveStorage.loadAll：已经读过了。');
     }
     this.files = new Map(loaded);
+    // 记成没写成功。由打开存档的一方调用 flush 去写，写不进时照常发出 failure。
+    for (const name of this.backend.unmerged?.()?.names ?? []) {
+      this.unsaved.add(name);
+    }
   }
 
   newBundle(): Bundle {
@@ -131,7 +156,7 @@ export class SaveStorage {
     this.left = true;
     const names = [...new Set([...this.writing, ...this.unsaved])];
     const changes = this.files === null ? new Map<string, null>() : this.latest(names);
-    this.backend.leave(changes, () => this.loadedFiles());
+    this.backend.leave(changes, () => this.files ?? new Map<string, string>());
     this.track();
   }
 

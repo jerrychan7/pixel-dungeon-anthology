@@ -54,6 +54,8 @@ export default {
     slow: 'Está tardando mucho. Puedes seguir esperando o recargar la página.',
     saveFailed:
       'No se ha podido guardar la partida. Si cierras la página ahora, perderás el progreso.',
+    saveFull:
+      'No se pudo guardar: el almacenamiento del navegador está lleno. Libera espacio. No borres los datos de este sitio o perderás tus partidas guardadas.',
     close: 'Cerrar',
     pageFailed: 'No se ha podido cargar la página. Comprueba tu conexión e inténtalo de nuevo.',
   },

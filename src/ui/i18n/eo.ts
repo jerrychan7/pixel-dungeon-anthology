@@ -54,6 +54,8 @@ export default {
     retry: 'Reprovi',
     slow: 'Tio daŭras longe. Vi povas plu atendi aŭ reŝargi la paĝon.',
     saveFailed: 'Ne eblis konservi la ludon. Se vi nun fermos la paĝon, vi perdos la progreson.',
+    saveFull:
+      'Ne eblis konservi: la memoro de la retumilo estas plena. Liberigu iom da spaco. Ne forviŝu la datumojn de ĉi tiu retejo, alie viaj konservitaj ludoj perdiĝos.',
     close: 'Fermi',
     pageFailed: 'La paĝo ne ŝargiĝis. Kontrolu vian konekton kaj reprovu.',
   },

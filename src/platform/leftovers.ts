@@ -15,6 +15,8 @@ export interface Leftover {
   readonly stamp: Stamp;
   /** 这个页面读入存档时，数据库里记着的编号。从没写过时是 null。 */
   readonly base: Stamp | null;
+  /** files 里是不是有离开时内存里的全部文件。空数据库只能并这样的备份。 */
+  readonly full: boolean;
   /** 文件名和内容，null 表示删掉。 */
   readonly files: ReadonlyMap<string, string | null>;
 }
@@ -46,6 +48,23 @@ export function isNewer({ stamp, base }: Leftover, current: Stamp | null): boole
   return current?.session === base?.session && current?.seq === base?.seq;
 }
 
+/**
+ * 一份备份怎么处理：apply 并进去，drop 不并、删掉，keep 不并也不删。empty 是数据库里一个文件也没有。
+ *
+ * 没有编号、一个文件也没有的数据库是新建的：第一次玩，或者库单独被删过。全部文件的备份可以并进去；
+ * 只有一部分的并进去会是残缺的一局，但它可能是仅剩的内容，所以留着。
+ */
+export function verdict(
+  leftover: Leftover,
+  current: Stamp | null,
+  empty: boolean,
+): 'apply' | 'drop' | 'keep' {
+  if (current === null && empty) {
+    return leftover.full ? 'apply' : 'keep';
+  }
+  return isNewer(leftover, current) ? 'apply' : 'drop';
+}
+
 // 内容不全（例如写到一半被截断）或者不对时返回 null。
 function parse(text: string): Leftover | null {
   let data: unknown;
@@ -57,16 +76,19 @@ function parse(text: string): Leftover | null {
   if (
     typeof data !== 'object' ||
     data === null ||
-    !('stamp' in data && 'base' in data && 'files' in data)
+    !('stamp' in data && 'base' in data && 'full' in data && 'files' in data)
   ) {
     return null;
   }
-  const { stamp, base, files } = data;
-  if (!isStamp(stamp) || !(base === null || isStamp(base)) || !Array.isArray(files)) {
+  const { stamp, base, full, files } = data;
+  if (!isStamp(stamp) || !(base === null || isStamp(base))) {
+    return null;
+  }
+  if (typeof full !== 'boolean' || !Array.isArray(files)) {
     return null;
   }
   const entries = parseFiles(files);
-  return entries === null ? null : { stamp, base, files: entries };
+  return entries === null ? null : { stamp, base, full, files: entries };
 }
 
 function parseFiles(files: unknown[]): Map<string, string | null> | null {
@@ -94,15 +116,25 @@ export class Leftovers {
     this.prefix = prefix;
   }
 
-  save({ stamp, base, files }: Leftover): void {
+  /**
+   * 返回写成没有。给了 replaced（已经并进内存、这一份包含了它们内容的旧备份）时写在其中第一个键上：
+   * setItem 要么换成新的要么保持旧的，空间也只按两者的差计算。写成以后删掉其余的。
+   */
+  save({ stamp, base, full, files }: Leftover, replaced: readonly string[] = []): boolean {
+    const [key = `${this.prefix}${stamp.session}`, ...rest] = replaced;
     try {
-      this.store?.setItem(
-        `${this.prefix}${stamp.session}`,
-        JSON.stringify({ stamp, base, files: [...files] }),
-      );
+      if (this.store === null) {
+        return false;
+      }
+      this.store.setItem(key, JSON.stringify({ stamp, base, full, files: [...files] }));
     } catch (error) {
       console.error('离开页面时没能在 localStorage 里留存档的备份', error);
+      return false;
     }
+    for (const old of rest) {
+      this.remove(old);
+    }
+    return true;
   }
 
   /** 全部备份。读不出来的直接删掉。 */

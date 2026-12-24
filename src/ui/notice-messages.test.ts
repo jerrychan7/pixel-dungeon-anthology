@@ -8,6 +8,7 @@ const KEYS = [
   'App.newVersion',
   'App.update',
   'App.saveFailed',
+  'App.saveFull',
   'App.close',
   'App.retry',
   'App.pageFailed',

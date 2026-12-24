@@ -56,6 +56,7 @@ export default {
   'App.retry': { own: '沿用本项目原有的中文' },
   'App.slow': { own: '沿用本项目原有的中文' },
   'App.saveFailed': { own: '沿用本项目原有的中文' },
+  'App.saveFull': { own: '自译，未经母语者审校' },
   'App.close': { own: '自译，未经母语者审校' },
   'App.pageFailed': { own: '沿用本项目原有的中文' },
   'Failure.startFailed': { own: '沿用本项目原有的中文' },

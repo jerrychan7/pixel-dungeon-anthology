@@ -54,6 +54,8 @@ export default {
     slow: 'Isso está demorando muito. Você pode continuar esperando ou recarregar a página.',
     saveFailed:
       'Não foi possível salvar o jogo. Se fechar a página agora, você perderá o progresso.',
+    saveFull:
+      'Não foi possível salvar: o armazenamento do navegador está cheio. Libere espaço. Não limpe os dados deste site, ou seus jogos salvos serão perdidos.',
     close: 'Fechar',
     pageFailed: 'Não foi possível carregar a página. Verifique sua conexão e tente de novo.',
   },

@@ -53,6 +53,8 @@ export default {
     retry: 'Försök igen',
     slow: 'Det här tar lång tid. Du kan vänta eller ladda om sidan.',
     saveFailed: 'Spelet kunde inte sparas. Om du stänger sidan nu förlorar du dina framsteg.',
+    saveFull:
+      'Kunde inte spara: webbläsarens lagring är full. Frigör lite utrymme. Rensa inte den här webbplatsens data, då förlorar du dina sparade spel.',
     close: 'Stäng',
     pageFailed: 'Sidan kunde inte laddas. Kontrollera anslutningen och försök igen.',
   },

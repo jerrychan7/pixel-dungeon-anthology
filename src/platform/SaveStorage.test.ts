@@ -1,6 +1,6 @@
 import { afterEach, expect, test, vi } from 'vitest';
 import { Bundle } from './Bundle';
-import { SaveSlowError, SaveStorage, type SaveBackend } from './SaveStorage';
+import { isOutOfSpace, SaveSlowError, SaveStorage, type SaveBackend } from './SaveStorage';
 
 type Changes = [string, string | null][];
 
@@ -512,4 +512,33 @@ test('有没写成的内容时发出真，写成了或者离开了发出假', as
   saves.leave();
   saves.write('a', bundleOf(4));
   expect(seen).toEqual([true, false, true, false]);
+});
+
+test('读入时只并进了内存的文件记成没写成功，flush 写进去，删掉的写成删除', async () => {
+  const backend = new FakeBackend();
+  backend.stored = new Map([['a', textOf(1)]]);
+  const saves = new SaveStorage(
+    Object.assign(backend, {
+      unmerged: () => ({ names: ['a', 'gone'], error: new Error('满了') }),
+    }),
+  );
+  await saves.loadAll();
+  const done = saves.flush();
+  await settle();
+  await backend.succeed();
+  await done;
+  expect(backend.commits).toEqual([
+    [
+      ['a', textOf(1)],
+      ['gone', null],
+    ],
+  ]);
+});
+
+test('空间不够从错误的原因链上认出来', () => {
+  const quota = new DOMException('满了', 'QuotaExceededError');
+  expect(isOutOfSpace(quota)).toBe(true);
+  expect(isOutOfSpace(new Error('存档的事务失败', { cause: quota }))).toBe(true);
+  expect(isOutOfSpace(new Error('别的'))).toBe(false);
+  expect(isOutOfSpace(null)).toBe(false);
 });

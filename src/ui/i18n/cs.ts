@@ -53,6 +53,8 @@ export default {
     retry: 'Zkusit znovu',
     slow: 'Trvá to dlouho. Můžeš dál čekat, nebo obnovit stránku.',
     saveFailed: 'Hru se nepodařilo uložit. Pokud teď stránku zavřeš, přijdeš o postup.',
+    saveFull:
+      'Uložení se nezdařilo: úložiště prohlížeče je plné. Uvolněte místo. Nemažte data tohoto webu, jinak o uložené hry přijdete.',
     close: 'Zavřít',
     pageFailed: 'Stránku se nepodařilo načíst. Zkontroluj připojení a zkus to znovu.',
   },

@@ -19,7 +19,7 @@ import { requireCompression } from '@shared/encode-png';
 import { AtlasImages } from '@platform/atlas-images';
 import { browserAtlas, readPixels } from '@platform/browser-images';
 import { openBrowserSaves } from '@platform/browser-saves';
-import type { SaveStorage } from '@platform/SaveStorage';
+import { isOutOfSpace, type SaveStorage } from '@platform/SaveStorage';
 import { ImageStore } from '@render/textures/ImageStore';
 import { appSettings as settings } from './app-settings';
 import { ASSET_PATH } from './asset-path';
@@ -133,7 +133,8 @@ function useSwitches(switched: () => void): () => number {
 
 export default function App() {
   const [state, setState] = createSignal<StartupState>({ phase: 'opening' });
-  const [saveWarning, setSaveWarning] = createSignal(false);
+  // 要提示的写存档错误，null 表示不用提示。
+  const [saveError, setSaveError] = createSignal<Error | null>(null);
   const [notice, setNotice] = createSignal('');
   const languageFailure = createLanguageFailure();
 
@@ -148,7 +149,7 @@ export default function App() {
         // 参数是 null 表示以前没写成功的内容已经写进去了。
         saves.failure.add({
           onSignal: (error) => {
-            setSaveWarning(error !== null);
+            setSaveError(error);
           },
         });
         prepareLogic(saves);
@@ -337,11 +338,12 @@ export default function App() {
             </p>
             <BottomNotices
               notice={notice()}
-              saveWarning={saveWarning()}
+              saveWarning={saveError() !== null}
+              saveFull={isOutOfSpace(saveError())}
               languageFailed={languageFailure.name()}
               updateReady={updateReady() && state().phase === 'ready' && page().kind === 'title'}
               onCloseNotice={() => setNotice('')}
-              onCloseSaveWarning={() => setSaveWarning(false)}
+              onCloseSaveWarning={() => setSaveError(null)}
               onCloseLanguage={languageFailure.dismiss}
             />
           </>

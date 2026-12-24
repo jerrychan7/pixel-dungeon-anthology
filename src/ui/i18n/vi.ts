@@ -53,6 +53,8 @@ export default {
     retry: 'Thử lại',
     slow: 'Việc này đang mất nhiều thời gian. Bạn có thể đợi tiếp hoặc tải lại trang.',
     saveFailed: 'Không lưu được trò chơi. Nếu đóng trang bây giờ, bạn sẽ mất tiến trình.',
+    saveFull:
+      'Không lưu được: bộ nhớ của trình duyệt đã đầy. Hãy giải phóng bớt dung lượng. Đừng xóa dữ liệu của trang này, nếu không bạn sẽ mất bản lưu.',
     close: 'Đóng',
     pageFailed: 'Không tải được trang. Hãy kiểm tra kết nối rồi thử lại.',
   },

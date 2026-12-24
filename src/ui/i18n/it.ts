@@ -53,6 +53,8 @@ export default {
     retry: 'Riprova',
     slow: 'Ci sta mettendo molto. Puoi continuare ad aspettare o ricaricare la pagina.',
     saveFailed: 'Impossibile salvare la partita. Se chiudi la pagina ora, perderai i progressi.',
+    saveFull:
+      'Salvataggio non riuscito: lo spazio del browser è pieno. Libera un po’ di spazio. Non cancellare i dati di questo sito o perderai i salvataggi.',
     close: 'Chiudi',
     pageFailed: 'Impossibile caricare la pagina. Controlla la connessione e riprova.',
   },

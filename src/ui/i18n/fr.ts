@@ -54,6 +54,8 @@ export default {
     slow: "C'est long. Vous pouvez continuer d'attendre ou actualiser la page.",
     saveFailed:
       "La partie n'a pas pu être sauvegardée. Si vous fermez la page maintenant, vous perdrez votre progression.",
+    saveFull:
+      'Échec de la sauvegarde : le stockage du navigateur est plein. Libérez de l’espace. N’effacez pas les données de ce site, sinon vos sauvegardes seront perdues.',
     close: 'Fermer',
     pageFailed: "La page n'a pas pu être chargée. Vérifiez votre connexion et réessayez.",
   },

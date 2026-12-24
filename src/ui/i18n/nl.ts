@@ -54,6 +54,8 @@ export default {
     slow: 'Dit duurt lang. Je kunt blijven wachten of de pagina vernieuwen.',
     saveFailed:
       'Het spel kon niet worden opgeslagen. Als je de pagina nu sluit, verlies je je voortgang.',
+    saveFull:
+      'Opslaan mislukt: de browseropslag is vol. Maak ruimte vrij. Wis de gegevens van deze site niet, anders gaan je opgeslagen spellen verloren.',
     close: 'Sluiten',
     pageFailed:
       'De pagina kon niet worden geladen. Controleer je verbinding en probeer het opnieuw.',

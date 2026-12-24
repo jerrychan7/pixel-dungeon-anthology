@@ -54,6 +54,8 @@ export default {
     slow: 'Ini mengambil masa yang lama. Anda boleh terus menunggu, atau muat semula halaman.',
     saveFailed:
       'Permainan tidak dapat disimpan. Jika anda menutup halaman sekarang, kemajuan anda akan hilang.',
+    saveFull:
+      'Gagal menyimpan: storan pelayar penuh. Kosongkan sedikit ruang. Jangan padam data laman ini, nanti simpanan permainan anda hilang.',
     close: 'Tutup',
     pageFailed: 'Halaman gagal dimuatkan. Semak sambungan anda dan cuba lagi.',
   },

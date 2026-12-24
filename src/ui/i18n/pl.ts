@@ -53,6 +53,8 @@ export default {
     retry: 'Ponów',
     slow: 'To trwa długo. Możesz poczekać lub odświeżyć stronę.',
     saveFailed: 'Nie udało się zapisać gry. Jeśli teraz zamkniesz stronę, stracisz postępy.',
+    saveFull:
+      'Nie udało się zapisać: pamięć przeglądarki jest pełna. Zwolnij trochę miejsca. Nie czyść danych tej strony, bo stracisz zapisane gry.',
     close: 'Zamknij',
     pageFailed: 'Nie udało się wczytać strony. Sprawdź połączenie i spróbuj ponownie.',
   },

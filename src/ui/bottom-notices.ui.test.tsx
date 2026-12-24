@@ -20,6 +20,7 @@ type Shown = Partial<Parameters<typeof BottomNotices>[0]>;
 const KINDS: readonly (readonly [string, Shown, () => string[]])[] = [
   ['有新版本', { updateReady: true }, () => [t('App.newVersion'), t('App.update')]],
   ['存档失败', { saveWarning: true }, () => [t('App.saveFailed'), t('App.close')]],
+  ['空间不够', { saveWarning: true, saveFull: true }, () => [t('App.saveFull'), t('App.close')]],
   ['离开地牢带回的话', { notice: 'xx yy' }, () => ['xx yy', t('App.close')]],
   [
     '语言没载到',

@@ -54,6 +54,8 @@ export default {
     slow: 'Ez sokáig tart. Várhatsz még, vagy újratöltheted az oldalt.',
     saveFailed:
       'A játékot nem sikerült elmenteni. Ha most bezárod az oldalt, elveszik az előrehaladásod.',
+    saveFull:
+      'A mentés nem sikerült: megtelt a böngésző tárhelye. Szabadíts fel helyet. Ne töröld a webhely adatait, mert elvesznek a mentéseid.',
     close: 'Bezárás',
     pageFailed: 'Az oldalt nem sikerült betölteni. Ellenőrizd a kapcsolatot, és próbáld újra.',
   },

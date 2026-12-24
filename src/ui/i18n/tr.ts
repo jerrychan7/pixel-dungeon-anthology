@@ -50,6 +50,8 @@ export default {
     retry: 'Tekrar dene',
     slow: 'Bu uzun sürüyor. Beklemeye devam edebilir veya sayfayı yenileyebilirsin.',
     saveFailed: 'Oyun kaydedilemedi. Sayfayı şimdi kapatırsan ilerlemeni kaybedersin.',
+    saveFull:
+      'Kaydedilemedi: tarayıcı depolama alanı dolu. Biraz yer açın. Bu sitenin verilerini silmeyin, yoksa kayıtlarınız kaybolur.',
     close: 'Kapat',
     pageFailed: 'Sayfa yüklenemedi. Bağlantını kontrol edip tekrar dene.',
   },

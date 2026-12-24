@@ -1,8 +1,23 @@
 import { expect, test, vi } from 'vitest';
-import { isNewer, Leftovers, type Leftover } from './leftovers';
+import { isNewer, Leftovers, type Leftover, verdict } from './leftovers';
 
 const at = (session: string, seq: number) => ({ session, seq });
-const leftover: Leftover = { stamp: at('a', 5), base: at('b', 2), files: new Map([['f', null]]) };
+const leftover: Leftover = {
+  stamp: at('a', 5),
+  base: at('b', 2),
+  full: false,
+  files: new Map([['f', null]]),
+};
+
+test.each([
+  ['全部文件，空库', true, null, true, 'apply'],
+  ['部分文件，空库', false, null, true, 'keep'],
+  ['数据库还是读入时的样子', false, at('b', 2), false, 'apply'],
+  ['别的页面写过', true, at('c', 1), false, 'drop'],
+  ['写过以后文件都删光了', true, at('c', 1), true, 'drop'],
+] as const)('怎么处理：%s', (_title, full, current, empty, expected) => {
+  expect(verdict({ ...leftover, full }, current, empty)).toBe(expected);
+});
 
 test.each([
   ['数据库还是读入时的样子', at('b', 2), true],

@@ -48,6 +48,9 @@ export function openBrowserSaves(game: string): Promise<SaveStorage | null> {
         window.location.reload();
       },
       visible: () => document.visibilityState === 'visible',
+      nextFrame: (callback) => {
+        window.requestAnimationFrame(callback);
+      },
     });
   }
   return opener.open();

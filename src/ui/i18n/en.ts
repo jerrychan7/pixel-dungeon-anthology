@@ -72,6 +72,8 @@ export const en = {
     retry: 'Retry',
     slow: 'This is taking a long time. You can keep waiting, or refresh the page.',
     saveFailed: "The game couldn't be saved. If you close the page now, you will lose progress.",
+    saveFull:
+      "Couldn't save: browser storage is full. Free up some space. Do not clear this site's data, or your saves will be lost.",
     close: 'Close',
     pageFailed: 'The page failed to load. Check your connection and try again.',
   },

@@ -53,6 +53,8 @@ export default {
     retry: 'Coba lagi',
     slow: 'Ini memakan waktu lama. Kamu bisa terus menunggu, atau muat ulang halaman.',
     saveFailed: 'Game tidak bisa disimpan. Jika halaman ditutup sekarang, kemajuanmu akan hilang.',
+    saveFull:
+      'Gagal menyimpan: penyimpanan browser penuh. Kosongkan sebagian ruang. Jangan hapus data situs ini, nanti simpanan permainan Anda hilang.',
     close: 'Tutup',
     pageFailed: 'Halaman gagal dimuat. Periksa koneksimu lalu coba lagi.',
   },

@@ -102,6 +102,9 @@ export class SaveOpener {
     }
     this.saves = saves;
     this.environment.onOpened(saves);
+    // 读入时可能有只并进了内存的内容，这时写一次；没有就什么也不做。放在 onOpened 以后，
+    // 那里接上的监听者才收得到。
+    saves.flush().catch(() => {});
     return saves;
   }
 

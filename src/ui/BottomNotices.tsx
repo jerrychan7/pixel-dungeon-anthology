@@ -16,6 +16,8 @@ export function BottomNotices(props: {
   /** 离开地牢带回来的一句话，空字符串表示没有。 */
   notice: string;
   saveWarning: boolean;
+  /** 写失败是因为浏览器存储空间不够。 */
+  saveFull?: boolean;
   /** 没载到的语言自己的名字；null 表示不用提示。 */
   languageFailed: string | null;
   onCloseLanguage: () => void;
@@ -62,7 +64,11 @@ export function BottomNotices(props: {
       <Notice role="alert" shown={noticeShown()} text={props.notice}>
         <Button onClick={props.onCloseNotice}>{t('App.close')}</Button>
       </Notice>
-      <Notice role="alert" shown={props.saveWarning} text={t('App.saveFailed')}>
+      <Notice
+        role="alert"
+        shown={props.saveWarning}
+        text={props.saveFull === true ? t('App.saveFull') : t('App.saveFailed')}
+      >
         <Button onClick={props.onCloseSaveWarning}>{t('App.close')}</Button>
       </Notice>
       <LanguageNotice

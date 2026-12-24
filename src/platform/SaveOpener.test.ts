@@ -9,7 +9,7 @@ import {
 import { Leftovers, type LeftoverStore } from './leftovers';
 import { SaveOpener, UnsupportedBrowserError } from './SaveOpener';
 import type { LockRequester } from './save-lock';
-import { SaveOpenError, type SaveStorage } from './SaveStorage';
+import { isOutOfSpace, SaveOpenError, type SaveStorage } from './SaveStorage';
 
 // 内存里的假数据库，只照 IndexedDB 的规则做用得到的部分：
 // 事件都在以后才发出；事务里的改动先记着，完成时才一起生效，作废时全部丢掉。
@@ -47,6 +47,8 @@ class FakeTransaction extends Events {
   committed = false;
   aborted = false;
   private state: 'open' | 'done' = 'open';
+  // 发出过读请求。这样的事务在请求有结果以前不会自己完成。
+  private reading = false;
   private readonly server: FakeServer;
   private readonly mode: string;
   private readonly draft: Map<unknown, unknown>;
@@ -68,7 +70,7 @@ class FakeTransaction extends Events {
     // 没有主动提交的写事务，发现没有后续请求以后自己完成，比主动提交晚一些。
     if (this.mode === 'readwrite') {
       setTimeout(() => {
-        if (!this.committed) {
+        if (!this.committed && !this.reading) {
           this.complete();
         }
       }, 5);
@@ -76,6 +78,7 @@ class FakeTransaction extends Events {
     return {
       openCursor: () => this.openCursor(),
       get: (key) => {
+        this.reading = true;
         const request = new FakeRequest<unknown>(this.server.meta.get(key));
         setTimeout(() => {
           request.emit('success');
@@ -144,6 +147,7 @@ class FakeTransaction extends Events {
     value: unknown;
     continue: () => void;
   } | null> {
+    this.reading = true;
     const rows: Row[] = [...this.draft];
     let index = 0;
     // 回调里有没有要求读下一项。没有要求时，事务自己完成。
@@ -176,7 +180,8 @@ class FakeTransaction extends Events {
         this.abort();
         return;
       }
-      if (continues === before) {
+      // 已经主动提交的，等提交的结果。
+      if (continues === before && !this.committed) {
         this.complete();
       }
     };
@@ -718,6 +723,8 @@ test('读的时候连接断了，重新打开超时以后才到的连接也关�
 class FakeStorage implements LeftoverStore {
   readonly items = new Map<string, string>();
   full = false;
+  // 单个值最长多少。
+  limit = Number.POSITIVE_INFINITY;
   stuck = false;
 
   get length(): number {
@@ -733,7 +740,7 @@ class FakeStorage implements LeftoverStore {
   }
 
   setItem(key: string, value: string): void {
-    if (this.full) {
+    if (this.full || value.length > this.limit) {
       throw new DOMException('满了', 'QuotaExceededError');
     }
     this.items.set(key, value);
@@ -771,10 +778,14 @@ class Site {
   }
 }
 
-function settle(): Promise<void> {
-  return new Promise((resolve) => {
-    setTimeout(resolve, 10);
-  });
+// 假数据库的每一步是一个 setTimeout(0)。同样时长的定时器按登记的先后触发，所以按轮数等，
+// 不按毫秒等：机器忙时事件循环卡住，固定等几毫秒会比前面登记的步骤先到。
+async function settle(): Promise<void> {
+  for (let round = 0; round < 30; round += 1) {
+    await new Promise((resolve) => {
+      setTimeout(resolve, 0);
+    });
+  }
 }
 
 // 进了一层已经存好，又走了几步，离开时发起的写入丢了（WebKit）。
@@ -881,15 +892,166 @@ test('备份比数据库里的旧（别的标签页后来存过）：删掉，�
   expect(site.storage.length).toBe(0);
 });
 
-test('并进数据库的事务失败：不读存档，备份留着，重试成功', async () => {
+const quota = () => new DOMException('满了', 'QuotaExceededError');
+
+test('空间不够、备份并不进数据库：照常进游戏，读到备份里的内容，提示写失败；有空间以后写进去', async () => {
   const site = new Site();
   await lost(site);
-  site.server.commitError = new Error('空间不够');
-  await expect(site.page()).rejects.toThrow('空间不够');
-  expect([site.stored('game'), site.storage.length]).toEqual([1, 1]);
-  site.server.commitError = null;
+  site.server.commitError = quota();
   const { saves } = await site.page();
+  const failures: (Error | null)[] = [];
+  saves.failure.add({ onSignal: (error) => failures.push(error) });
   expect(saves.read('game')?.getInt('value')).toBe(2);
+  await settle();
+  expect(failures.map((error) => isOutOfSpace(error))).toEqual([true]);
+  expect([site.stored('game'), site.storage.length]).toEqual([1, 1]);
+
+  site.server.commitError = null;
+  await saves.flush();
+  expect([site.stored('game'), site.stored('depth1')]).toEqual([2, 2]);
+  const next = await site.page();
+  expect([next.saves.read('game')?.getInt('value'), site.storage.length]).toEqual([2, 0]);
+});
+
+test('一直写不进时接着玩再离开：新备份换掉旧备份，内容包含旧的', async () => {
+  const site = new Site();
+  await lost(site);
+  const oldKey = site.storage.key(0);
+  site.server.commitError = quota();
+  const second = await site.page();
+  await settle();
+  second.saves.write('game', bundleOf(3));
+  await settle();
+  second.opener.leave();
+  await settle();
+  expect([site.storage.length, site.storage.key(0)]).toEqual([1, oldKey]);
+  site.server.commitError = null;
+  const last = await site.page();
+  expect([site.stored('game'), site.stored('depth1')]).toEqual([3, 2]);
+  expect(last.saves.read('depth1')?.getInt('value')).toBe(2);
+});
+
+test('写不进时新备份放不进 localStorage：旧备份原样留着', async () => {
+  const site = new Site();
+  await lost(site);
+  const kept = [...site.storage.items];
+  site.server.commitError = quota();
+  const second = await site.page();
+  await settle();
+  second.saves.write('game', bundleOf(3));
+  await settle();
+  site.storage.full = true;
+  second.opener.leave();
+  expect([...site.storage.items]).toEqual(kept);
+});
+
+// 玩过以后存着游戏、两层关卡和排行榜，再开一个页面，它的 base 不是 null。
+async function played(site: Site) {
+  const first = await site.page();
+  for (const name of ['game', 'depth1', 'depth2', 'rankings']) {
+    first.saves.write(name, bundleOf(1));
+  }
+  await first.saves.flush();
+  return site.page();
+}
+
+async function reopened(site: Site): Promise<(number | undefined)[]> {
+  const { saves } = await site.page();
+  return ['game', 'depth1', 'depth2', 'rankings'].map((name) => saves.read(name)?.getInt('value'));
+}
+
+test('数据库被删，重建后第一次写失败就离开：备份里的全部文件并进空库', async () => {
+  const site = new Site();
+  const { saves, opener } = await played(site);
+  await site.server.deleteDatabase();
+  site.server.commitError = quota();
+  saves.write('game', bundleOf(2));
+  await expect(saves.flush()).rejects.toThrow('满了');
+  site.server.commitError = null;
+  opener.leave();
+  expect(await reopened(site)).toEqual([2, 1, 1, 1]);
+});
+
+test.each([true, false])(
+  '数据库被删、还没重新打开就离开（有没有事件：%s）：备份是全部文件',
+  async (notify) => {
+    const site = new Site();
+    const { saves, opener } = await played(site);
+    if (notify) {
+      await site.server.deleteDatabase();
+    } else {
+      site.server.disconnect(false);
+      site.server.exists = false;
+      site.server.rows = new Map();
+      site.server.meta = new Map();
+    }
+    saves.write('game', bundleOf(2));
+    opener.leave();
+    await settle();
+    expect(await reopened(site)).toEqual([2, 1, 1, 1]);
+  },
+);
+
+test('别处删了数据库，没有没写成的内容时离开：也留全部文件的备份', async () => {
+  const site = new Site();
+  const { opener } = await played(site);
+  await site.server.deleteDatabase();
+  opener.leave();
+  expect(await reopened(site)).toEqual([1, 1, 1, 1]);
+});
+
+test('连接断过、以后又写成功了：离开时只留改过的', async () => {
+  const site = new Site();
+  const { saves, opener } = await played(site);
+  site.server.disconnect(true);
+  saves.write('game', bundleOf(2));
+  await saves.flush();
+  opener.leave();
+  expect(site.storage.length).toBe(0);
+});
+
+test('全部文件放不进 localStorage：退回只留改过的', async () => {
+  const site = new Site();
+  const { saves, opener } = await played(site);
+  site.server.disconnect(true);
+  saves.write('game', bundleOf(2));
+  site.storage.limit = 250;
+  opener.leave();
+  const [value] = [...site.storage.items.values()];
+  expect(value).toContain('"full":false');
+  expect(value).not.toContain('rankings');
+  expect(value).toContain('game');
+});
+
+test('只有改过的文件的备份遇到空库：不并，也不删', async () => {
+  const site = new Site();
+  // 第一次玩：读入时数据库从没写过；depth1 写成功了，离开时写 game 的事务丢了。
+  const { saves, opener } = await site.page();
+  saves.write('depth1', bundleOf(1));
+  await saves.flush();
+  site.server.loseWrites = true;
+  saves.write('game', bundleOf(2));
+  opener.leave();
+  await settle();
+  site.server.loseWrites = false;
+  site.server.rows = new Map();
+  site.server.meta = new Map();
+
+  const next = await site.page();
+  expect(next.saves.read('game')).toBeNull();
+  expect([site.server.rows.size, site.storage.length]).toEqual([0, 1]);
+});
+
+test('第一次玩、一次都没写成就离开：备份是全部文件，并进空库', async () => {
+  const site = new Site();
+  const { saves, opener } = await site.page();
+  site.server.loseWrites = true;
+  saves.write('game', bundleOf(2));
+  opener.leave();
+  await settle();
+  site.server.loseWrites = false;
+  const next = await site.page();
+  expect(next.saves.read('game')?.getInt('value')).toBe(2);
 });
 
 test.each([
