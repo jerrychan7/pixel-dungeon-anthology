@@ -20,6 +20,7 @@ export interface LicenseGroup {
 const GPL_FILE = 'licenses/GPL-3.0.txt';
 const FONTS = 'licenses/fusion-pixel';
 const CEN = 'Cen-cyun, Liu. Luke Liu.';
+// 字体的 authors 是它的许可文件里版权行上的全部名字，包括它用到的别的字体的。
 
 export const LICENSE_GROUPS: readonly LicenseGroup[] = [
   {
@@ -29,9 +30,15 @@ export const LICENSE_GROUPS: readonly LicenseGroup[] = [
   {
     id: 'translations',
     entries: [
-      { name: 'Shattered Pixel Dungeon', license: 'GPLv3', file: GPL_FILE },
+      // 作者的依据见 docs/licenses.md 的「别的版本的译文」。
+      {
+        name: 'Shattered Pixel Dungeon',
+        authors: 'Evan Debenham',
+        license: 'GPLv3',
+        file: GPL_FILE,
+      },
       { name: 'Easier Sprouted PD', license: 'GPLv3', file: GPL_FILE },
-      { name: 'Remixed Dungeon', license: 'GPLv3', file: GPL_FILE },
+      { name: 'Remixed Dungeon', authors: 'NYRDS', license: 'GPLv3', file: GPL_FILE },
     ],
   },
   {
@@ -55,16 +62,21 @@ export const LICENSE_GROUPS: readonly LicenseGroup[] = [
         license: 'OFL 1.1',
         file: `${FONTS}/galmuri/LICENSE.txt`,
       },
-      { name: 'Cubic 11', license: 'OFL 1.1', file: `${FONTS}/cubic-11/OFL.txt` },
+      {
+        name: 'Cubic 11',
+        authors: 'M+ FONTS PROJECT; COZ',
+        license: 'OFL 1.1',
+        file: `${FONTS}/cubic-11/OFL.txt`,
+      },
       {
         name: 'BoutiqueBitmap7x7',
-        authors: CEN,
+        authors: `${CEN}; Num Kadoma`,
         license: 'OFL 1.1',
         file: `${FONTS}/boutique-bitmap-7x7/OFL.txt`,
       },
       {
         name: 'BoutiqueBitmap9x9',
-        authors: CEN,
+        authors: `字言字型 (fancy type foundry); ${CEN}; COZ; TakWolf`,
         license: 'OFL 1.1',
         file: `${FONTS}/boutique-bitmap-9x9/OFL.txt`,
       },

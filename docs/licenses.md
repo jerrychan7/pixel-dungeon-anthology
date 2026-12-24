@@ -68,14 +68,16 @@
 
 简体中文、繁体中文、日语、韩语、俄语、德语、法语、西班牙语、巴西葡萄牙语、意大利语、荷兰语、波兰语、乌克兰语、土耳其语、希腊语、匈牙利语、印尼语、马来语、越南语、捷克语、瑞典语、白俄语、世界语、阿拉伯语、希伯来语的译文取自下面三个仓库：简体中文三个都用；捷克语、瑞典语、白俄语、世界语只有 Shattered Pixel Dungeon 有，马来语、希伯来语只有 Remixed Dungeon 有，其余语言用这两个。取来的译文有改动，没有可用来源的由本项目自译；除简体中文外，这些改动和自译没有经过母语者审校。提交见 [upstream.lock.json](../upstream.lock.json)；每个译文文件开头写来源和整理日期，同目录的 `<代码>.sources.ts` 写每一条取自哪里、哪些是改过或自己写的。
 
-| 仓库 | 许可 |
-|---|---|
-| [Shattered Pixel Dungeon](https://github.com/00-Evan/shattered-pixel-dungeon) | GPLv3 |
-| [Easier Sprouted PD](https://gitlab.com/K.W.W.T/espd) | GPLv3 |
-| [Remixed Dungeon](https://github.com/nyrds/remixed-dungeon) | GPLv3 |
+| 仓库 | 许可 | 作者 | 作者写在哪 |
+|---|---|---|---|
+| [Shattered Pixel Dungeon](https://github.com/00-Evan/shattered-pixel-dungeon) | GPLv3 | Evan Debenham | Java 源码文件头 `Copyright (C) 2014-2026 Evan Debenham` |
+| [Easier Sprouted PD](https://gitlab.com/K.W.W.T/espd) | GPLv3 | 没有查到 | 源码文件头和 README 没有；关于页的中文版只给了制作者的 QQ 号 |
+| [Remixed Dungeon](https://github.com/nyrds/remixed-dungeon) | GPLv3 | NYRDS | 关于页的 `AboutScene_Txt_Intro`：`Remixed Dungeon by NYRDS based on Pixel Dungeon Source by Watabou.` |
+
+Remixed Dungeon 的关于页另按语言列了译者（`AboutScene_Translation_Names`），游戏里的许可清单没有照抄这些名单。
 
 - GPLv3 第 5 条要求改过的文件写明改了、什么时候改的，词条文件开头的说明就是为这个。
-- 没有确认：这些仓库里由社区翻译者贡献的译文是否都按仓库的许可提交；没有查到译者名单。关于页致谢这三个项目。
+- 没有确认：这些仓库里由社区翻译者贡献的译文是否都按仓库的许可提交；除上面 Remixed Dungeon 关于页的名单外没有查到译者名单。关于页致谢这三个项目。
 
 ## npm 依赖
 

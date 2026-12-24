@@ -154,7 +154,7 @@
 
 ## 8 合并上线
 
-- 做什么：更新[许可记录](../licenses.md)的译文和字体两节、关于页的致谢。如果有语言在这一步新译全了，在语言表里把 `complete` 改成 `true`，测试会要求同时改 `autoSelect`，没经母语者审校的要写 `unreviewed`。加一种语言要改的地方全列在[加一种语言](../architecture/i18n.md#加一种语言)。
+- 做什么：更新[许可记录](../licenses.md)的译文和字体两节、关于页的致谢。新增了译文来源时，把它加进游戏里的许可清单 [license-list.ts](../../src/shared/license-list.ts)：GPLv3 的来源共用 `GPL-3.0.txt`，漏加时没有测试会发现。如果有语言在这一步新译全了，在语言表里把 `complete` 改成 `true`，测试会要求同时改 `autoSelect`，没经母语者审校的要写 `unreviewed`。加一种语言要改的地方全列在[加一种语言](../architecture/i18n.md#加一种语言)。
 - 命令：`pnpm run lint`、`pnpm run fmt:check`、`pnpm run typecheck`、`pnpm test`、`pnpm run build`。
 - 验收：全部通过。
 - 谁审：按[提交与推送](../conventions/workflow.md#提交与推送)，用户同意后合并。
