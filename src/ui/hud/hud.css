@@ -34,10 +34,28 @@
   border-image: var(--status-sheet) 0 48 0 80 fill / 1 stretch;
   image-rendering: pixelated;
 }
+/*
+ * 原版是 NinePatch(Assets.STATUS, 80, 0, 48, 0)：底图宽 128，左右两块加起来正好 128，中间那一块宽 0，
+ * OpenGL 把第 80 列的颜色拉伸到整个中间，顶上的灰边横贯屏幕。CSS 的 border-image 在左右切分之和
+ * 等于图宽时不画中间，所以另用一个盖住中间的伪元素画第 80 列：它的切分留下第 80 列当中间（右边记 47），
+ * 左右边宽是 0，只有中间那一列被画出来。不要改上面那条 border-image 的切分：像素倍数不是整数时，
+ * 右边的图标会错开一两个屏幕像素。
+ */
+.pd-status-frame::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 0 solid;
+  border-image: var(--status-sheet) 0 47 0 80 fill / 1 stretch;
+}
 /* 从右往左时用 widgets/status-rtl.ts 生成的底图，左右两个切分宽度对调。 */
 [dir='rtl'] .pd-status-frame {
   border-width: 0 calc(var(--px) * 80) 0 calc(var(--px) * 48);
   border-image: var(--status-sheet-rtl) 0 80 0 48 fill / 1 stretch;
+}
+/* 原来的第 80 列翻到第 47 列。 */
+[dir='rtl'] .pd-status-frame::before {
+  border-image: var(--status-sheet-rtl) 0 80 0 47 fill / 1 stretch;
 }
 .pd-status > *:not(.pd-status-frame) {
   position: absolute;
