@@ -42,6 +42,8 @@
 ## 质量门
 
 - 提交前：钩子跑 `pnpm run lint`（oxlint、规则代码的 import 检查、引用核对）与 `pnpm run fmt:check`，任一不过就拦下。
-- 推送前：钩子跑 `pnpm run typecheck` 与 `pnpm test`。
-- 平时改 `src/` 跑 `pnpm run test:src`，改 `scripts/` 跑 `pnpm run test:scripts`。`scripts/` 的测试要起很多子进程，改 `src/` 时不用每次都跑；全部测试由推送前的钩子跑。
+- 推送前：钩子跑 `pnpm run typecheck` 与 `pnpm run test:quick`。`test:quick` 只跑 `src/` 下在 Node 里跑的测试，不跑界面测试和 `scripts/` 的测试。
+- 合入 `main` 前：改动的人自己跑一次完整测试 `pnpm test`。钩子不跑完整测试；以后交给 CI，见 [roadmap.md](../roadmap.md#还没做的工程事项)。
+- 改了界面，可以用 `pnpm run test:sweep` 单独跑界面扫描。
+- 平时改 `src/` 跑 `pnpm run test:src`，改 `scripts/` 跑 `pnpm run test:scripts`。`scripts/` 的测试要起很多子进程，改 `src/` 时不用每次都跑。
 - 命令表见仓库根的 [README.md](../../README.md)。

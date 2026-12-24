@@ -12,6 +12,8 @@
     "test": "vitest run",
     "test:src": "vitest run src",
     "test:scripts": "vitest run scripts",
+    "test:quick": "vitest run --project node src/",
+    "test:sweep": "vitest run --project \"layout*\" --project \"text*\"",
     "test:watch": "vitest",
     "coverage": "vitest run src --coverage",
     "lint": "pnpm run lint:code && pnpm run logic-imports && pnpm run refs && pnpm run i18n",

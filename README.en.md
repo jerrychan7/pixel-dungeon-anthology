@@ -27,6 +27,8 @@ pnpm install      # install dependencies
 pnpm dev          # start the dev server at http://127.0.0.1:5173 (plus https addresses on the LAN, see below)
 pnpm test         # run all tests
 pnpm run test:src # run only the tests under src/; test:scripts runs only those under scripts/
+pnpm run test:quick # run only the tests under src/ that run in Node, without the UI tests
+pnpm run test:sweep # run only the UI sweeps over all screens
 pnpm run mutate <source file> <mutations file>  # break the implementation one edit at a time and see whether the tests fail
 pnpm run lint     # lint (oxlint, import checks for the game logic, and reference checks)
 pnpm run fmt      # reformat files to the project's style
@@ -54,7 +56,7 @@ After `pnpm dev` or `pnpm preview` starts, every LAN IPv4 address of this machin
 
 The original images and sounds are committed under `assets/original/pixel-dungeon/`, and the source pixel fonts under `assets/fusion-pixel/`. The sprite atlas, the sound pack, the UI fonts and the pixel font subsets are generated from them by the build and the dev server and are not committed (see [tech-stack.md](docs/architecture/tech-stack.md#原版的图片和声音从哪里来), in Chinese), so development, tests and builds do not need `pd.ignore/`.
 
-Lint (oxlint, import checks for the game logic, and reference checks) and format checks run automatically before each commit. The type check and tests run before each push. The reference check needs the codegraph index; when it is missing, the check fails and prints how to build it.
+Lint (oxlint, import checks for the game logic, and reference checks) and format checks run automatically before each commit. The type check and the tests under `src/` that run in Node (`pnpm run test:quick`) run before each push. The hook does not run the UI tests or the tests under `scripts/`: run `pnpm test` yourself before merging into `main`; CI will take this over later. The reference check needs the codegraph index; when it is missing, the check fails and prints how to build it.
 
 To query the docs, use `pnpm run refs -- find <path>`, `pnpm run refs -- explore <keyword>`, `pnpm run refs -- unused`, or `pnpm run refs -- coverage <repo>`. See [references.md](docs/conventions/references.md) for details.
 

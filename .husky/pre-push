@@ -1,6 +1,7 @@
-# 推送前跑一遍类型检查和测试。提交时只做快检（静态检查 + 格式），耗时的检查放在这里。
+# 推送前跑类型检查和 src/ 下在 Node 里跑的测试。提交时只跑静态检查和格式检查。
+# 完整测试（界面测试和 scripts/ 的测试）耗时长，不在钩子里，改动的人在合入 main 前自己跑一次 pnpm test。
 
-# git 执行钩子时会设好 GIT_DIR 等变量。测试会建临时仓库，带着这些变量就会改到真仓库，所以先清掉。
+# git 执行钩子时会设好 GIT_DIR 等变量。测试里如果建临时仓库，带着这些变量就会改到真仓库，所以先清掉。
 unset $(git rev-parse --local-env-vars)
 
 fail() {
@@ -14,9 +15,10 @@ if ! pnpm run typecheck; then
   只想复跑类型检查：pnpm run typecheck"
 fi
 
-if ! pnpm test; then
+if ! pnpm run test:quick; then
   fail "测试没通过" "下一步：
   按上面失败用例的 文件:行号 排查，改完重新 git commit
   只想复跑一个文件：pnpm exec vitest run <测试文件路径>
+  这里只跑了 src/ 下在 Node 里跑的测试；完整测试要自己跑：pnpm test
   确定要跳过：git push --no-verify（只在清楚后果时用）"
 fi

@@ -37,7 +37,9 @@
 
 已有的例子在 `src/ui/layout-regressions.ui.test.tsx`。写完把要防的改动撤掉跑一次，确认测试会失败。
 
-只跑界面测试：`pnpm exec vitest run --project ui --project font`；扫描是 `pnpm exec vitest run --project 'layout*' --project 'text*'`。
+只跑界面测试：`pnpm exec vitest run --project ui --project font`；扫描是 `pnpm run test:sweep`。
+
+推送前的钩子不跑界面测试。改了界面，在合入 `main` 前跑一次完整测试 `pnpm test`。
 
 ## 这套环境查不了什么
 
