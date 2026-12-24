@@ -3,8 +3,8 @@
 // 页面里凡是要按部署根取文件的地方都用 SITE_ROOT，不用 import.meta.env.BASE_URL：
 // 打包后它是字符串 ./，拼出的地址按当前页面解析，在 original/ 下会指错地方。
 
-// 先赋给变量再用：直接写 new URL('../', import.meta.url) 会被 Vite 当成引用素材文件去处理。
-const own: string = import.meta.url;
-
 /** 以 / 结尾。打包后的脚本都在部署根的 assets/ 下；开发服务器上部署根是 /。 */
-export const SITE_ROOT: string = import.meta.env.DEV ? '/' : new URL('../', own).href;
+export const SITE_ROOT: string = import.meta.env.DEV
+  ? '/'
+  : // 这里要的是一个目录的网址，不是引用素材文件，让 Vite 不处理。
+    new URL('../', /* @vite-ignore */ import.meta.url).href;

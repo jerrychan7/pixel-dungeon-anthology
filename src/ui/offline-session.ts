@@ -21,6 +21,10 @@ export function screenShown(): void {
   shown();
 }
 
+function entryScript(): string {
+  return document.querySelector<HTMLScriptElement>('script[type="module"][src]')?.src ?? '';
+}
+
 /** 页面启动时调用一次。 */
 export function keepForOffline(): void {
   void screen.then(() => {
@@ -32,8 +36,8 @@ export function keepForOffline(): void {
         disabled: import.meta.env.DEV || !OFFLINE_ENABLED,
         root,
         page: new URL('index.html', window.location.href).href,
-        // 打包以后入口脚本就是这段代码所在的文件。
-        entry: import.meta.url.slice(root.length),
+        // 页面上的入口脚本。这段代码不一定打在那个文件里：几个页面共用的代码会分出去。
+        entry: entryScript().slice(root.length),
         watchRequests: watchResources,
         watchLanguage: (tell) => {
           tell(wantedLanguage());

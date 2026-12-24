@@ -10,13 +10,16 @@ import { CACHE_PREFIX, OFFLINE_ENABLED, WORKER_FILE } from '../src/shared/offlin
 
 const SOURCE = join(import.meta.dirname, '../src/platform/service-worker.ts');
 
+/** 不进清单的文件：wiki 的页面、脚本、样式和字体。wiki 断网时不能看，改 wiki 也不让浏览器装新版本。 */
+const UNLISTED: readonly RegExp[] = [/^wiki\//, /^(assets|fonts)\/wiki-/];
+
 /**
  * 装 service worker 时就存的文件。不在其中的用到才存：
  * 各语言的译文和像素字体（26 种语言合起来将近 4 MB，一个玩家只用一两种），曲子（约 1.8 MB，没有它也能玩）。
- * 语言名字的两个小字体（fonts/names-*）哪种界面语言都要。
+ * 语言名字的两个小字体（fonts/names-*）哪种界面语言都要，首页的小字体（fonts/hub-*）让首页断网时也打得开。
  */
 export function storedNow(path: string): boolean {
-  return !/^assets\/lang-|^fonts\/(?!names-)|\.mp3$/.test(path);
+  return !/^assets\/lang-|^fonts\/(?!names-|hub-)|\.mp3$/.test(path);
 }
 
 /** dist/ 里要进清单的文件。 */
@@ -25,6 +28,7 @@ export function listFiles(directory: string): WorkerFile[] {
     .filter((entry) => entry.isFile())
     .map((entry) => relative(directory, join(entry.parentPath, entry.name)).split(sep).join('/'))
     .filter((path) => path !== WORKER_FILE && !path.split('/').some((part) => part.startsWith('.')))
+    .filter((path) => !UNLISTED.some((pattern) => pattern.test(path)))
     .toSorted()
     .map((path) => ({
       path,

@@ -2,7 +2,7 @@
 // check-subpath.ts 和 check-offline.ts 用。新写的。
 
 import { existsSync, readFileSync, statSync } from 'node:fs';
-import { createServer, type Server } from 'node:http';
+import { createServer, type Server, type ServerResponse } from 'node:http';
 import { extname, join, normalize, sep } from 'node:path';
 
 export const PREFIX = '/pixel-dungeon-anthology/';
@@ -24,15 +24,42 @@ const TYPES: Readonly<Record<string, string>> = {
 export interface Deployment {
   /** 现在部署着的目录。换一个目录就是发布了另一版。 */
   directory: string;
-  /** 接下来还要把几次 index.html 的请求回成旧版的。 */
+  /** 接下来还要把几次游戏页 HTML 的请求回成旧版的。 */
   stale: number;
   /** 为 true 时收到请求就断开，当作断网。 */
   down: boolean;
 }
 
-/** 旧版的 index.html：指向的脚本和样式表在服务器上已经没有了。 */
+/** 游戏页的 HTML，相对部署根。 */
+const GAME_HTML = join('original', 'index.html');
+
+/** 旧版的游戏页：指向的脚本和样式表在服务器上已经没有了。 */
 function outdated(html: string): string {
-  return html.replaceAll(/(\.\/assets\/[^"]+)\.(js|css)"/g, '$1-old.$2"');
+  return html.replaceAll(/(\/assets\/[^"]+)\.(js|css)"/g, '$1-old.$2"');
+}
+
+/** 和 GitHub Pages 一样：目录的地址不带结尾斜杠时转到带斜杠的，保留查询串。 */
+function addSlash(url: string, response: ServerResponse): void {
+  const [path = ''] = url.split('?');
+  const last = path.slice(path.lastIndexOf('/') + 1);
+  const Location = `${last}/${url.slice(path.length)}`;
+  response.writeHead(301, { Location, 'Cache-Control': 'max-age=600' }).end();
+}
+
+/** 网址路径对应的文件。null：没有；'slash'：是目录但地址不带结尾斜杠。 */
+function fileAt(directory: string, path: string): string | null {
+  const inside = path.startsWith(PREFIX) ? normalize(path.slice(PREFIX.length) || '.') : '..';
+  if (inside.split(sep)[0] === '..') {
+    return null;
+  }
+  let file = join(directory, inside);
+  if (existsSync(file) && statSync(file).isDirectory()) {
+    if (!path.endsWith('/')) {
+      return 'slash';
+    }
+    file = join(file, 'index.html');
+  }
+  return existsSync(file) ? file : null;
 }
 
 export function serve(deployment: Deployment): Server {
@@ -43,20 +70,20 @@ export function serve(deployment: Deployment): Server {
       return;
     }
     const path = decodeURIComponent((request.url ?? '').split('?')[0] ?? '');
-    const inside = path.startsWith(PREFIX) ? normalize(path.slice(PREFIX.length) || '.') : '..';
-    let file = join(directory, inside);
-    if (inside.split(sep)[0] !== '..' && existsSync(file) && statSync(file).isDirectory()) {
-      file = join(file, 'index.html');
-    }
-    if (inside.split(sep)[0] === '..' || !existsSync(file)) {
+    const file = fileAt(directory, path);
+    if (file === null) {
       response.writeHead(404).end();
+      return;
+    }
+    if (file === 'slash') {
+      addSlash(request.url ?? '', response);
       return;
     }
     response.writeHead(200, {
       'Content-Type': TYPES[extname(file)] ?? 'application/octet-stream',
       'Cache-Control': 'max-age=600',
     });
-    if (file === join(directory, 'index.html') && deployment.stale > 0) {
+    if (file === join(directory, GAME_HTML) && deployment.stale > 0) {
       deployment.stale -= 1;
       response.end(outdated(readFileSync(file, 'utf8')));
       return;

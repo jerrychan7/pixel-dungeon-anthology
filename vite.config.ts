@@ -7,6 +7,7 @@ import { deniedPaths, lanAccess } from './scripts/lan-access.plugin.ts';
 import { languageIcon } from './scripts/language-icon.plugin.ts';
 import { languages } from './scripts/languages.ts';
 import { offline } from './scripts/offline.plugin.ts';
+import { PAGES, pages } from './scripts/pages.plugin.ts';
 import { generatedAssets } from './scripts/generated-assets.plugin.ts';
 import { atlas } from './scripts/lib/generated-assets/atlas.ts';
 import { looseSounds, soundPack } from './scripts/lib/generated-assets/audio.ts';
@@ -23,15 +24,20 @@ const projects = await testProjects();
 
 export default defineConfig({
   // 打包产物里的路径都写成相对的，放在哪个目录下都能用：GitHub Pages 在 /pixel-dungeon-anthology/ 下。
-  // 开发服务器和本地预览仍在根路径。页面只有 index.html 一个，没有会改变所在目录的地址。
+  // 开发服务器和本地预览仍在根路径。页面有几个，列在 scripts/pages.plugin.ts 里：首页在根目录，游戏在 original/。
+  // base 为 './' 时，子目录页面里由 Vite 处理的地址按深度改成 ../。代码里要按部署根取文件时用 src/ui/site-root.ts。
   base: './',
+  // 多页面：不存在的路径返回 404。默认值会对它返回首页，缺页面时看不出来。
+  appType: 'mpa',
   // 界面用 Solid 2 写，代码里嵌的页面结构由这个插件在构建时转换。
   // generatedAssets 由版本库里的源素材生成产物，开发服务器和打包都用；fullReload 让一部分改动整页刷新。
-  // languageIcon 从 espd 的图标图里切出语言按钮的图标；languages 把每种语言的词条打成单独的 JSON；entryFailure 把入口脚本取不到时的话按语言写进 index.html；publishLicenses 提供和打包许可文本。
+  // languageIcon 从 espd 的图标图里切出语言按钮的图标；languages 把每种语言的词条打成单独的 JSON；entryFailure 把入口脚本取不到时的话按语言写进游戏页；publishLicenses 提供和打包许可文本。
   // offline 在打包最后生成 service worker（sw.js），断网也能玩靠它。
+  // pages 把不带斜杠的页面目录转到带斜杠的地址。
   // lanAccess 让局域网里的设备能用 https 打开开发服务器和预览服务器。
   plugins: [
     solid(),
+    pages(),
     languages(fileURLToPath(new URL('.', import.meta.url))),
     fullReload(),
     entryFailure(fileURLToPath(new URL('.', import.meta.url))),
@@ -71,6 +77,7 @@ export default defineConfig({
   build: {
     // 产物只保留 ES2024 及以后的语法，更老的语法不再转译。
     target: 'es2024',
+    rolldownOptions: { input: PAGES },
   },
   test: {
     projects,

@@ -10,6 +10,7 @@
  */
 import { FAILURE } from './failure-messages';
 import { t } from './i18n';
+import { t as pageText } from './pages/i18n';
 import type { JSX } from '@solidjs/web';
 import { createSignal, Errored, onSettled, Show } from 'solid-js';
 import { GameInput } from '@logic/GameInput';
@@ -83,6 +84,11 @@ function startFonts(): ReturnType<typeof loadFonts> {
   return fonts;
 }
 
+/** 游戏页的标题带上游戏的名字，和首页分得清。 */
+function setTitle(): void {
+  document.title = `${pageText('TitleScene.name')} - ${t('App.pageTitle')}`;
+}
+
 // 语言定下来没有。定下来以前页面上不写字：读存档时语言文件可能还没下载完，先写英文再换掉不好看。
 // 页面标题也在这时换成当前语言的。
 function useSpoken(): () => boolean {
@@ -90,7 +96,7 @@ function useSpoken(): () => boolean {
   onSettled(() => {
     languageReady()
       .then(() => {
-        document.title = t('App.pageTitle');
+        setTitle();
         setSpoken(true);
       })
       .catch((error: unknown) => {
@@ -115,7 +121,7 @@ function useSwitches(switched: () => void): () => number {
   const [switches, setSwitches] = createSignal(1);
   onSettled(() =>
     onLanguageSwitched(() => {
-      document.title = t('App.pageTitle');
+      setTitle();
       switched();
       setSwitches((count) => count + 1);
     }),

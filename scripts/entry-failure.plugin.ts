@@ -1,12 +1,16 @@
-// vite 插件：index.html 里「入口脚本取不到」那段脚本要在任何文件载入之前就能显示各语言的话，
-// 打包和开发服务器处理 index.html 时从 src/ui/i18n 的词条取出来写进去。新写的。
+// vite 插件：游戏页 original/index.html 里「入口脚本取不到」那段脚本要在任何文件载入之前就能显示各语言的话，
+// 打包和开发服务器处理这个页面时从 src/ui/i18n 的词条取出来写进去。新写的。
 
 import { join, resolve } from 'node:path';
 import type { Plugin } from 'vite';
 import { LANGUAGE_CODES, languageInfo } from '../src/shared/languages.ts';
 import { defaultExport, english } from './lib/i18n/bundle.ts';
+import { PAGES } from './pages.plugin.ts';
 
-/** index.html 里要换掉的那一处。 */
+/** 带这段脚本的页面，从仓库根起。首页没有入口脚本，不带它。 */
+const PAGE = PAGES.original;
+
+/** 页面里要换掉的那一处。 */
 export const PLACEHOLDER = '__ENTRY_FAILURE_TEXT__';
 
 const DIR = 'src/ui/i18n';
@@ -52,7 +56,7 @@ export async function entryFailureTexts(root: string): Promise<EntryFailureTexts
 
 export function insertTexts(html: string, texts: EntryFailureTexts): string {
   if (!html.includes(PLACEHOLDER)) {
-    throw new Error(`index.html 里找不到 ${PLACEHOLDER}。`);
+    throw new Error(`${PAGE} 里找不到 ${PLACEHOLDER}。`);
   }
   // 写在 <script> 里面，内容里的 < 不能原样出现。
   const json = JSON.stringify(texts).replaceAll('<', '\\u003c');
@@ -67,7 +71,7 @@ export function entryFailure(directory: string): Plugin {
       order: 'pre',
       handler: async (html, context) =>
         // 只处理应用的页面，scripts/ 下的检查页面没有这一段。
-        context.filename === join(root, 'index.html')
+        context.filename === join(root, PAGE)
           ? insertTexts(html, await entryFailureTexts(root))
           : html,
     },

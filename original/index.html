@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- 让浏览器自带的滚动条、表单控件跟随系统的浅色或深色配色。 -->
+    <meta name="color-scheme" content="light dark" />
+    <!-- 语言载入以后 src/ui/App.tsx 换成当前语言的，组成一样。 -->
+    <title>Pixel Dungeon - Pixel Dungeon Anthology: Web Edition</title>
+    <meta
+      name="description"
+      content="Play Pixel Dungeon in the browser. Part of Pixel Dungeon Anthology, an unofficial web collection."
+    />
+    <link rel="canonical" href="https://jerrychan7.github.io/pixel-dungeon-anthology/original/" />
+    <!--
+      图标由打包和开发服务器从原版素材生成，见 scripts/lib/generated-assets/icons.ts。
+      图标的网址写成相对本页面的：打包时不会改写它们，部署根在上一级目录。
+      manifest 在 public/ 下，写成 / 开头，打包时由 vite 改成相对的。
+    -->
+    <link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png" />
+    <link rel="apple-touch-icon" href="../icons/apple-touch-180.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#000000" />
+    <!-- 添加到苹果主屏时默认填的名字。 -->
+    <meta name="apple-mobile-web-app-title" content="PD Anthology" />
+    <!--
+      入口脚本取不到时的处理。重新部署以后带哈希的旧脚本被删掉，浏览器缓存里的旧 index.html 还指着它。
+      第一次自动重新载入页面。还是取不到、而且 service worker 缓存着完整的一版时，让它这一次给缓存里的
+      再载入一次（可能是旧版，下一次打开照常先取服务器上的）。再不行就显示提示和重试按钮。网址不改。
+      打包时插入的脚本标签排在这一段后面，所以它们的 error 事件这里收得到。
+    -->
+    <script>
+      {
+        // 按页面路径分开记：同一个标签页里各页面的次数互不影响。
+        const KEY = `pd-entry-reloaded:${location.pathname}`;
+        let failed = false;
+        // 先让浏览器不经缓存取一次本页的 HTML，再重新载入。服务器连上了却不应答时最多等 4 秒，免得一直空白。
+        const reload = () => {
+          fetch(location.href, { cache: 'reload', signal: AbortSignal.timeout(4000) })
+            .catch(() => {})
+            .then(() => location.reload());
+        };
+        // 语言代码 → [提示, 重试按钮, 从右往左时是 1]。打包时从词条写进来，见 scripts/entry-failure.plugin.ts。
+        const TEXTS = __ENTRY_FAILURE_TEXT__;
+        // 按浏览器的语言次序取第一个有词条的，归并规则和 src/shared/languages.ts 的 matchLanguage 相同。
+        const pick = () => {
+          for (const tag of navigator.languages) {
+            try {
+              const { language, script } = new Intl.Locale(tag.replaceAll('_', '-')).maximize();
+              let code = language;
+              if (language === 'zh') code = script === 'Hant' ? 'zh-Hant' : 'zh-Hans';
+              if (language === 'pt') code = 'pt-BR';
+              if (Object.hasOwn(TEXTS, code)) return code;
+            } catch {
+              // 认不出的标记跳过。
+            }
+          }
+          return 'en';
+        };
+        // 这时别的文件可能一个也取不到，样子全部写成内联的。
+        const show = () => {
+          const code = pick();
+          const [message, retry, rtl] = TEXTS[code];
+          const text = document.createElement('p');
+          text.setAttribute('role', 'alert');
+          text.textContent = message;
+          text.style.cssText = 'margin:0 0 20px';
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.textContent = retry;
+          button.style.cssText =
+            'min-height:48px;min-width:144px;padding:8px 24px;font:inherit;color:#fff;background:#8c2f2a;' +
+            'border:3px solid #000;border-radius:0;cursor:pointer;' +
+            'box-shadow:inset 3px 3px 0 #c8584a,inset -3px -3px 0 #4a1512';
+          // 点重试从头走一遍上面的几步。由点击触发，不会自己循环。
+          button.addEventListener('click', () => {
+            try {
+              sessionStorage.removeItem(KEY);
+            } catch {
+              // 读写不了时本来也没记下。
+            }
+            reload();
+          });
+          document.documentElement.style.background = '#000';
+          const app = document.querySelector('#app');
+          app.lang = code;
+          app.dir = rtl ? 'rtl' : 'ltr';
+          app.style.cssText =
+            'box-sizing:border-box;max-width:32em;margin:0 auto;padding:32px 16px;text-align:center;' +
+            'color:#fff;font:16px/1.6 system-ui,sans-serif;overflow-wrap:break-word';
+          app.replaceChildren(text, button);
+        };
+        const showWhenParsed = () => {
+          if (document.readyState === 'loading') addEventListener('DOMContentLoaded', show);
+          else show();
+        };
+        // 让 service worker 下一次打开页面时给缓存里的。没有 service worker 或它没有缓存时是 false。
+        const askStored = () =>
+          new Promise((resolve) => {
+            const worker = navigator.serviceWorker?.controller;
+            if (!worker) {
+              resolve(false);
+              return;
+            }
+            const { port1, port2 } = new MessageChannel();
+            port1.onmessage = (event) => resolve(event.data === true);
+            setTimeout(() => resolve(false), 2000);
+            worker.postMessage({ type: 'use-stored', url: location.href }, [port2]);
+          });
+        addEventListener(
+          'error',
+          (event) => {
+            if (failed || !(event.target instanceof HTMLScriptElement)) return;
+            failed = true;
+            // 之前自动载入过几次。记不下时不自动载入，否则可能一直循环。
+            let tried = 2;
+            try {
+              const before = Number(sessionStorage.getItem(KEY) ?? 0);
+              sessionStorage.setItem(KEY, String(before + 1));
+              tried = before;
+            } catch {
+              // 保持 2。
+            }
+            if (tried === 0) reload();
+            else if (tried === 1) {
+              askStored().then((stored) => (stored ? location.reload() : showWhenParsed()));
+            } else showWhenParsed();
+          },
+          true,
+        );
+        addEventListener('load', () => {
+          if (failed) return;
+          try {
+            sessionStorage.removeItem(KEY);
+          } catch {
+            // 读写不了时本来也没记下。
+          }
+        });
+      }
+    </script>
+  </head>
+  <body>
+    <!-- 界面全部由 src/ui/main.tsx 生成并挂到 #app 上，这里只留一个空容器。 -->
+    <div id="app"></div>
+    <noscript>
+      This page needs JavaScript. <span lang="zh-CN">这个页面需要启用 JavaScript 才能显示。</span>
+    </noscript>
+    <script type="module" src="/src/ui/main.tsx"></script>
+  </body>
+</html>

@@ -1,8 +1,9 @@
 // 把打包产物放在一个子目录下，用无头 Chrome 打开走一遍，查有没有取不到的文件。部署前必须过。新写的。
 // 用法：先 pnpm run build，再 pnpm run check:subpath。浏览器的选法和界面测试一样，见 docs/conventions/ui-testing.md。
 // VITE_SOURCE_REF 要和打包时设的一样。
+// 首页另查：打开它不下载游戏。
 // 服务器见 lib/subpath-server.ts。断网能不能玩、发布新版本以后怎样换，见 check-offline.ts。
-// 另查浏览器缓存着旧 index.html、它指的脚本已经被删掉时页面怎么办，见 index.html 里的处理。
+// 另查浏览器缓存着旧版游戏页、它指的脚本已经被删掉时页面怎么办，见 original/index.html 里的处理。
 
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -92,7 +93,8 @@ async function walk(page: Page, base: string, requested: readonly string[]): Pro
   const version = `v ${String(manifest.version)} (`;
   const ported = ` ${String(original['ported'])})`;
 
-  await page.goto(base);
+  const game = `${base}original/`;
+  await page.goto(game);
   const title = page.locator('.pd-title-page');
   await title.waitFor();
   const shown = (await page.locator('.pd-version').textContent()) ?? '';
@@ -101,6 +103,8 @@ async function walk(page: Page, base: string, requested: readonly string[]): Pro
     `标题页应当显示 ${version}…${ported}，实际是 ${shown}`,
   );
   await icons(page, base);
+  const name = await page.title();
+  check(name.startsWith('Pixel Dungeon - '), `游戏页的标题是 ${name}`);
 
   // 关于页：源码链接和许可窗口。
   await page.locator('.pd-dashboard-item').nth(3).click();
@@ -128,7 +132,7 @@ async function walk(page: Page, base: string, requested: readonly string[]): Pro
   }
 
   // 换语言：中文要载入打包时生成的像素字体。
-  await page.goto(base);
+  await page.goto(game);
   await title.waitFor();
   const first = page.locator('.pd-dashboard-item').first();
   const english = await first.textContent();
@@ -157,9 +161,44 @@ async function walk(page: Page, base: string, requested: readonly string[]): Pro
   );
 }
 
-/** 页面先拿到旧版的 index.html：能自己换到新版；一直拿到旧版时停下来提示，点重试能进去。 */
+/**
+ * 打开首页：不下载游戏的脚本、大图、声音和词条，不注册 service worker，链接能进游戏。
+ * 不带结尾斜杠的地址要转到带斜杠的。
+ */
+async function hub(browser: Browser, base: string): Promise<void> {
+  const context = await browser.newContext({ locale: 'en-US' });
+  const page = await context.newPage();
+  page.setDefaultTimeout(TIMEOUT);
+  const requested: string[] = [];
+  page.on('request', (request) => requested.push(new URL(request.url()).pathname));
+  await page.goto(base);
+  await icons(page, base);
+  const name = await page.title();
+  check(name === 'Pixel Dungeon Anthology: Web Edition', `首页的标题是 ${name}`);
+  // 页面脚本要取文件、注册 service worker 的话，这段时间里会发出来。
+  await page.waitForLoadState('networkidle');
+  await page.waitForTimeout(1000);
+  const game =
+    /\/(original-assets\/|assets\/(original|lang)-|languages\.json$|sw\.js$)|\.(mp3|pack)$/;
+  const loaded = requested.filter((path) => game.test(path));
+  check(loaded.length === 0, `首页请求了游戏的文件：${loaded.join('、')}`);
+  const registered = await page.evaluate(
+    async () => (await navigator.serviceWorker.getRegistrations()).length,
+  );
+  check(registered === 0, '首页注册了 service worker。');
+
+  await page.locator('a[href="original/"]').click();
+  await page.locator('.pd-title-page').waitFor();
+  check(page.url() === `${base}original/`, `首页的链接打开了 ${page.url()}`);
+  await page.goto(`${base}original?keep=1`);
+  await page.locator('.pd-title-page').waitFor();
+  check(page.url() === `${base}original/?keep=1`, `不带斜杠的地址打开后是 ${page.url()}`);
+  await context.close();
+}
+
+/** 页面先拿到旧版的游戏页：能自己换到新版；一直拿到旧版时停下来提示，点重试能进去。 */
 async function staleEntry(browser: Browser, base: string, deployment: Deployment): Promise<void> {
-  const url = `${base}?keep=1`;
+  const url = `${base}original/?keep=1`;
   const open = async (stale: number): Promise<{ page: Page; loads: () => number }> => {
     deployment.stale = stale;
     const context = await browser.newContext({ locale: 'en-US' });
@@ -195,7 +234,10 @@ async function staleEntry(browser: Browser, base: string, deployment: Deployment
 }
 
 async function main(): Promise<void> {
-  check(existsSync(join(dist, 'index.html')), '没有 dist/index.html，先运行 pnpm run build。');
+  check(
+    existsSync(join(dist, 'original/index.html')),
+    '没有 dist/original/index.html，先运行 pnpm run build。',
+  );
   const deployment: Deployment = { directory: dist, stale: 0, down: false };
   const server = await listen(deployment);
   const { base } = server;
@@ -222,6 +264,7 @@ async function main(): Promise<void> {
       if (message.type() === 'error') problems.push(`控制台报错：${message.text()}`);
     });
     try {
+      await hub(browser, base);
       await walk(page, base, requested);
       await staleEntry(browser, base, deployment);
       await checkOffline(browser, base, deployment);
