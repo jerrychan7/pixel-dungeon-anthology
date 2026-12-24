@@ -1,0 +1,148 @@
+{
+  "hungry": 260,
+  "starving": 360,
+  "normal": {
+    "interval": 10,
+    "gain": 10,
+    "hungryAfter": 260,
+    "starvingAfter": 360
+  },
+  "rogue": {
+    "interval": 12,
+    "gain": 10,
+    "hungryAfter": 312,
+    "starvingAfter": 432
+  },
+  "shadows": {
+    "interval": 15,
+    "gain": 10,
+    "hungryAfter": 390,
+    "starvingAfter": 540
+  },
+  "satiety": [
+    {
+      "level": -1,
+      "interval": 10,
+      "gain": 11,
+      "hungryAfter": 240,
+      "starvingAfter": 330
+    },
+    {
+      "level": 1,
+      "interval": 10,
+      "gain": 9,
+      "hungryAfter": 290,
+      "starvingAfter": 400
+    },
+    {
+      "level": 2,
+      "interval": 10,
+      "gain": 8,
+      "hungryAfter": 330,
+      "starvingAfter": 450
+    },
+    {
+      "level": 3,
+      "interval": 10,
+      "gain": 7,
+      "hungryAfter": 380,
+      "starvingAfter": 520
+    }
+  ],
+  "starve": {
+    "chance": 0.3,
+    "damage": 1
+  },
+  "regeneration": {
+    "interval": 10,
+    "mending": [
+      {
+        "level": 1,
+        "interval": 8.3333
+      },
+      {
+        "level": 2,
+        "interval": 6.9444
+      },
+      {
+        "level": 3,
+        "interval": 5.787
+      }
+    ]
+  },
+  "food": [
+    {
+      "key": "ration",
+      "id": "items.food.Food",
+      "energy": 260,
+      "turns": 3,
+      "heal": 0,
+      "warriorHeal": 5
+    },
+    {
+      "key": "pasty",
+      "id": "items.food.Pasty",
+      "energy": 360,
+      "turns": 3,
+      "heal": 0,
+      "warriorHeal": 5
+    },
+    {
+      "key": "overpriced",
+      "id": "items.food.OverpricedRation",
+      "energy": 100,
+      "turns": 3,
+      "heal": 0,
+      "warriorHeal": 5
+    },
+    {
+      "key": "mystery",
+      "id": "items.food.MysteryMeat",
+      "energy": 100,
+      "turns": 3,
+      "heal": 0,
+      "warriorHeal": 5
+    },
+    {
+      "key": "chargrilled",
+      "id": "items.food.ChargrilledMeat",
+      "energy": 100,
+      "turns": 3,
+      "heal": 0,
+      "warriorHeal": 5
+    },
+    {
+      "key": "carpaccio",
+      "id": "items.food.FrozenCarpaccio",
+      "energy": 100,
+      "turns": 3,
+      "heal": 0,
+      "warriorHeal": 5
+    }
+  ],
+  "sides": {
+    "mystery": 0.8,
+    "carpaccio": 0.8
+  },
+  "floorFood": [
+    {
+      "item": "items.food.Food",
+      "chance": 0.8
+    },
+    {
+      "item": "items.food.Pasty",
+      "chance": 0.2
+    }
+  ],
+  "costs": {
+    "stairs": 36,
+    "pickaxe": 36,
+    "metabolism": 36
+  },
+  "warlock": {
+    "energy": 10,
+    "depth": 11,
+    "heal": 3
+  },
+  "well": 360
+}

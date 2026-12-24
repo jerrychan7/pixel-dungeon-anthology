@@ -1,14 +1,15 @@
 import { defineCategory } from '../../core/category';
-import { toHtml } from '../../core/html';
+import { collect } from './collect';
 import { draft } from './draft';
+import { render } from './render';
 import { sites } from './sites';
 
 export const hunger = defineCategory({
   name: 'mechanics/hunger',
   pages: ['mechanics/hunger'],
-  implemented: false,
+  implemented: true,
   draft,
   sites,
-  collect: () => null,
-  render: () => toHtml(''),
+  collect,
+  render: (_page, data, ctx) => render(data, ctx),
 });

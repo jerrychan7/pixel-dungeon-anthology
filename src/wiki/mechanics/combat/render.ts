@@ -1,0 +1,116 @@
+// 把取数结果填进两份 .md 的占位符。
+
+import { readFileSync } from 'node:fs';
+import { HeroClass } from '@logic/actors/hero/HeroClass';
+import { HeroSubClass } from '@logic/actors/hero/HeroSubClass';
+import type { RenderContext } from '../../core/category';
+import { type Html, type HtmlValue, ltr, percent, range } from '../../core/html';
+import { renderMarkdown, type Values } from '../../core/markdown';
+import type { collect } from './collect';
+
+type Data = ReturnType<typeof collect>;
+
+/** 这一页的 Markdown 源文件。 */
+export function source(language: string): string {
+  const file = language === 'zh-Hans' ? './zh-Hans.md' : './en.md';
+  return readFileSync(new URL(file, import.meta.url), 'utf8');
+}
+
+const times = (value: number): Html => ltr(`×${Number(value.toFixed(2))}`);
+
+function tableValues(data: Data): Values {
+  const hit = data.hit.flatMap((row, i): [string, HtmlValue][] => [
+    [`hit.${i}.ratio`, times(row.ratio)],
+    [`hit.${i}.normal`, percent(row.normal)],
+    [`hit.${i}.magic`, percent(row.magic)],
+  ]);
+  const short = data.shortfalls.flatMap((row, i): [string, HtmlValue][] => [
+    [`short.${i}.points`, row.points],
+    [`short.${i}.accuracy`, times(row.accuracy)],
+    [`short.${i}.delay`, times(row.delay)],
+    [`short.${i}.evasion`, times(row.evasion)],
+    [`short.${i}.step`, times(row.step)],
+  ]);
+  const all: [string, HtmlValue][] = [...hit, ...short];
+  return Object.fromEntries(all);
+}
+
+export function values(data: Data, ctx: RenderContext): Values {
+  const link = (id: string): Html => ctx.link(id);
+  return {
+    ...tableValues(data),
+    'hero.accuracy': data.base.accuracy,
+    'hero.evasion': data.base.evasion,
+    'level.accuracy': data.perLevel.accuracy,
+    'level.evasion': data.perLevel.evasion,
+    magicFactor: times(data.magicFactor),
+    'ring.accuracy': times(data.rings.accuracy),
+    'ring.evasion': times(data.rings.evasion),
+    'ring.haste': times(data.rings.haste),
+    paralysed: times(data.rings.paralysedEvasion),
+    adjacentThrow: times(data.adjacentThrow),
+    'warrior.throw': data.throwing.warriorAccuracy,
+    'huntress.throw': data.throwing.huntressAccuracy,
+    'imbue.accuracy': times(data.accurate.accuracy),
+    'imbue.speed': times(data.speedy.delay),
+    'unarmed.threshold': data.unarmed.threshold,
+    'unarmed.weak': data.unarmed.weak.max,
+    'unarmed.strength': data.unarmed.strong.strength,
+    'unarmed.strong': range(data.unarmed.strong.min, data.unarmed.strong.max),
+    'fury.factor': times(data.fury.factor),
+    'fury.health': percent(data.fury.health),
+    'armor.tier': data.armor.perTier,
+    'armor.level': data.armor.perLevel,
+    'armor.glyph': data.armor.glyph,
+    'assassin.damage': data.assassin.damage,
+    'assassin.extra': range(data.assassin.min, data.assassin.max),
+    'assassin.small': data.assassin.small,
+    'berserker.from': data.berserker.from,
+    'berserker.per': percent(data.berserker.perNeighbour),
+    sniperMark: times(data.sniperMark),
+    'combo.from': data.combo.from,
+    'combo.first': percent(data.combo.first),
+    'combo.step': percent(data.combo.step),
+    'freerunner.evasion': times(data.freerunner.evasion),
+    'freerunner.speed': times(data.freerunner.speed),
+    rogueEvasion: data.roguePerPoint,
+    cripple: times(data.cripple),
+    'slow.turns': data.slow.turns,
+    'slow.factor': times(data.slow.factor),
+    warrior: HeroClass.title(HeroClass.WARRIOR),
+    rogue: HeroClass.title(HeroClass.ROGUE),
+    huntress: HeroClass.title(HeroClass.HUNTRESS),
+    gladiator: HeroSubClass.title(HeroSubClass.GLADIATOR),
+    berserkerName: HeroSubClass.title(HeroSubClass.BERSERKER),
+    assassinName: HeroSubClass.title(HeroSubClass.ASSASSIN),
+    freerunnerName: HeroSubClass.title(HeroSubClass.FREERUNNER),
+    sniper: HeroSubClass.title(HeroSubClass.SNIPER),
+    ringAccuracy: link('items.rings.RingOfAccuracy'),
+    ringEvasion: link('items.rings.RingOfEvasion'),
+    ringHaste: link('items.rings.RingOfHaste'),
+    ringThorns: link('items.rings.RingOfThorns'),
+    weightstone: link('items.Weightstone'),
+    fury: link('actors.buffs.Fury'),
+    barkskin: link('actors.buffs.Barkskin'),
+    paralysis: link('actors.buffs.Paralysis'),
+    frost: link('actors.buffs.Frost'),
+    invisibility: link('actors.buffs.Invisibility'),
+    crippleName: link('actors.buffs.Cripple'),
+    slowName: link('actors.buffs.Slow'),
+    earthroot: link('plants.Earthroot.Armor'),
+    swarm: link('actors.mobs.Swarm'),
+    thief: link('actors.mobs.Thief'),
+    bandit: link('actors.mobs.Bandit'),
+    yog: link('actors.mobs.Yog'),
+    shaman: link('actors.mobs.Shaman'),
+    warlock: link('actors.mobs.Warlock'),
+    eye: link('actors.mobs.Eye'),
+    burningFist: link('actors.mobs.Yog.BurningFist'),
+    mimic: link('actors.mobs.Mimic'),
+    wraith: link('actors.mobs.Wraith'),
+  };
+}
+
+export function render(data: Data, ctx: RenderContext): Html {
+  return renderMarkdown(source(ctx.language), values(data, ctx), ctx);
+}
