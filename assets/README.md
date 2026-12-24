@@ -40,8 +40,8 @@ Easier Sprouted PD 的图标图，标题页语言按钮的图标从里面切。
 
 ## arabixel
 
-语言列表里阿拉伯语名字用的像素字体 Arabixel Adventure。打包和开发服务器只切出那个名字用到的几个字形。
+阿拉伯语的界面和画布、语言列表里阿拉伯语名字用的像素字体 Arabixel Adventure。打包和开发服务器按阿拉伯语的词条切出要用的字形。
 
 - 来源：<https://arabiandev.itch.io/arabixel-adventure-font>。作者 ArabianDev。
 - 许可：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，要署名并说明改动。发布包里的说明是同目录的 `LICENSE.txt`。
-- 改动：版本库里的文件没有改动；产物里只有部分字形，转成 WOFF2、加了黑描边。sha256 见[许可记录](../docs/licenses.md#arabixel-adventure)。
+- 改动：版本库里的文件没有改动；产物里只有部分字形，转成 WOFF2、加了黑描边、连写规则和变音符号的位置，挪低了变音符号，给四个词尾字形各补了一个像素。sha256 见[许可记录](../docs/licenses.md#arabixel-adventure)。

@@ -170,7 +170,7 @@
 
 ## 原版字体里没有的文字
 
-中文、日文、韩文、带声调的字母、西里尔和希腊字母用[缝合像素字体](https://github.com/TakWolf/fusion-pixel-font)，许可见[许可记录](../licenses.md#缝合像素字体)。希伯来语的希伯来字母用 [Pixelated Elegance](https://ggbot.itch.io/pixelated-elegance-font)（9 像素一种字号），许可见[许可记录](../licenses.md#pixelated-elegance)；它的数字、符号和拉丁字母也用缝合像素字体 10 像素的，和希伯来字母放在同一个字体文件里，基线对齐。阿拉伯语这两套字体都没有字母，退回系统字体。语言列表里各语言的名字另用一个只含名字用字的小字体，哪种界面语言下都一样（设置里的语言按钮只写界面现在这种语言的名字，用按钮自己的字体），其中阿拉伯语的名字取自 [Arabixel Adventure](../licenses.md#arabixel-adventure)，做法见 [names.ts](/scripts/lib/pixel-font/names.ts)。
+中文、日文、韩文、带声调的字母、西里尔和希腊字母用[缝合像素字体](https://github.com/TakWolf/fusion-pixel-font)，许可见[许可记录](../licenses.md#缝合像素字体)。希伯来语的希伯来字母用 [Pixelated Elegance](https://ggbot.itch.io/pixelated-elegance-font)（9 像素一种字号），许可见[许可记录](../licenses.md#pixelated-elegance)；它的数字、符号和拉丁字母也用缝合像素字体 10 像素的，和希伯来字母放在同一个字体文件里，基线对齐。阿拉伯语的阿拉伯字母、变音符号和阿拉伯标点用 [Arabixel Adventure](../licenses.md#arabixel-adventure)，数字、其他符号和拉丁字母同样取缝合像素字体 10 像素的，做法见[阿拉伯语的字体](#阿拉伯语的字体)。语言列表里各语言的名字另用一个只含名字用字的小字体，哪种界面语言下都一样（设置里的语言按钮只写界面现在这种语言的名字，用按钮自己的字体），其中阿拉伯语的名字取自 Arabixel Adventure，做法见 [names.ts](/scripts/lib/pixel-font/names.ts)。
 
 - 哪种语言用哪一套字形、有哪几个像素字号、原版的每种字号换成什么，都在 [pixel-font.ts](/src/shared/pixel-font.ts)，界面、画布和生成脚本共用。
 - 选字体、载字体的函数从参数接收语言代码，不读全局语言。进页面以前等语言定下来，记到 [font-language.ts](/src/ui/font-language.ts)，再下载字体，次序在 [load-interface-fonts.ts](/src/ui/load-interface-fonts.ts)。
@@ -181,6 +181,17 @@
 - 描边：字形四周一圈黑色（含斜角），宽一个字体像素，做法和原版字体图生成的字体一样（COLRv0）。原版大号字的笔画是两个像素、描边一个像素；像素字体放大两倍时描边也是两倍。
 - 字距：步进照源字体，描边多出的一列和下一个字叠在一起，和原版一样。`snap-text.ts` 给最后一个字补一个像素。
 - 换行：浏览器自己处理整段文字。[split-words.ts](/src/ui/widgets/split-words.ts) 给居中的多行文字切段，汉字和假名逐字切，行首行末不能放的标点跟着相邻的字。
+
+### 阿拉伯语的字体
+
+Arabixel Adventure 在展示形式区段里画好了每个字母各位置的字形，没有连写规则。切字体时按那个区段写出规则（[arabic.ts](/scripts/lib/pixel-font/arabic.ts)、[layout-tables.ts](/scripts/lib/bitmap-font/layout-tables.ts)），连写由浏览器按字体里的表排：
+
+- GSUB：`init`、`medi`、`fina` 按位置换字形，`rlig` 把 lam 和后面的 alef 并成一个字形，中间隔着的变音符号跳过。
+- GPOS：`mark` 把变音符号放到字母上下，`mkmk` 把第二个变音符号叠在 shadda 上。源字体把上面的变音符号画在固定的很高的位置，这里改成和字母的笔画空一行；放在正上方会超过基线上 14 行时挪到旁边笔画矮的地方。带 fathatan 的 lam、qaf、kaf 仍然会高出文字框 6 行以内。
+- 词尾的 seen、sheen、sad、dad 在源字体里和前一个字母只在斜角上碰着，各补一个像素（[vendor.ts](/scripts/lib/pixel-font/vendor.ts)）。
+- 描边：浏览器一个字形一个字形地画，后画的字形的描边会盖掉先画的字形。每个字形的描边让开两类像素（[arabic-shape.ts](/scripts/lib/pixel-font/arabic-shape.ts)）：连着相邻字母的那一边，紧挨步进范围外面的连笔两行；全部词条里实际挨着排的字形的笔画。让开以后描边有少量缺口，不到应涂黑边像素的千分之五。不在词条里的相邻组合，接笔处不会断，别处的笔画可能被描边盖掉一两个像素。
+- 源字体里的数字画的是阿拉伯文的写法，不用它们；数字显示成 0–9。源字体没有 U+0640（拉长符），现在的词条没有用到，译文里出现时缺字检查会失败。
+- 只有 10 像素一种字号（这里的字号指和它放在一起的缝合像素字体），按原版那张图一行的高度放整数倍。一行至少 16 个字体像素；字体声明基线以上 11 行、以下 5 行。
 
 ### 字体文件
 
@@ -193,7 +204,7 @@
 放进字体的字：
 
 - 词条里用到的字和它们的大写。词条是 `src/` 下各个 `i18n/语言代码.ts` 里的全部字符串。
-- ASCII、常用标点、各种语言自己的名字。希伯来语的字体里只有希伯来文取自 Pixelated Elegance，别的字都取缝合像素字体 10 像素的。
+- ASCII、常用标点、各种语言自己的名字。希伯来语的字体里只有希伯来文取自 Pixelated Elegance，阿拉伯语的字体里只有阿拉伯文取自 Arabixel Adventure，别的字都取缝合像素字体 10 像素的。
 - 字母文字再加整段字母表；汉字和谚文只放用到的。
 
 `pnpm run fonts` 只报告会生成哪些字体、多大、有没有缺字，打包前不用先跑它。
@@ -209,8 +220,7 @@ Pixelated Elegance 没有希伯来语的连接号 `־`、缩写号 `׳` 和 `״`
 | 界面语言 | 画布上的字体 |
 |---|---|
 | 英文、查漏用的 test | 原版位图字体 |
-| 希伯来语 | 像素字体，一段文字整个画，从右往左的次序和里面夹着的数字、英文由浏览器按 Unicode 双向规则排 |
+| 希伯来语、阿拉伯语 | 像素字体，一段文字整个画，连写、从右往左的次序和里面夹着的数字、英文由浏览器按字体和 Unicode 的规则排。阿拉伯语的字伸出步进和文字框多，四周多留几行几列 |
 | 别的有像素字体的语言 | 像素字体，数字和英文也是 |
-| 其他（阿拉伯语） | 系统字体，一段文字整个画，连写和书写方向交给浏览器，自己描黑边；不清晰 |
 
 [GlyphFont.ts](/src/render/noosa/GlyphFont.ts) 在第一次用到某个字时，让浏览器按像素字号把它画到一块离屏画布上（[browser-glyphs.ts](/src/platform/browser-glyphs.ts)），颜色归到白、黑、透明三种以后放进一张贴图，之后直接用。每个字号一张 512×512 的贴图，快放满时换一张新的；界面字体晚到时全部丢掉重画。放大和原版位图字体一样由镜头完成，取最近的像素。画图接口没有改。

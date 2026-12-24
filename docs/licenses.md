@@ -268,12 +268,12 @@ Remixed Dungeon 的关于页另按语言列了译者（`AboutScene_Translation_N
 
 ## Arabixel Adventure
 
-语言列表里阿拉伯语名字 العربية 用的像素字体。
+阿拉伯语的界面和画布、语言列表里阿拉伯语名字 العربية 用的像素字体。
 
 - 来源：<https://arabiandev.itch.io/arabixel-adventure-font>，2026-12-24 下载。换版本时这里的校验值一起改。
 - 作者：ArabianDev。
 - 许可：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。要署名、给出许可链接、说明做过改动，这三样写在 [public/licenses/arabixel/LICENSE.txt](../public/licenses/arabixel/LICENSE.txt)，游戏的「开源许可」窗口里能打开。
-- 改动：只取了语言名字用到的几个展示形式字形，转成 WOFF2，给字形加了黑描边。
+- 改动：只取了阿拉伯文的字形，转成 WOFF2，给字形加了黑描边；另外写了连写规则和变音符号的位置，挪低了变音符号，给词尾的 seen、sheen、sad、dad 各补了一个像素。版本库里的文件没有改动。
 
 | 文件 | sha256 |
 |---|---|

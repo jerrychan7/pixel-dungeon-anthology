@@ -13,7 +13,7 @@
 | `*.browser.test.tsx` | `app` | 从入口 `main.tsx` 打开整个应用：启动、进地牢、键盘和焦点 |
 
 - 屏幕大小和密度在测试里改（`src/ui/testing/set-viewport.ts` 的 `setViewport`），不重新打开页面。
-- 字体、图片都是真的。`setUp` 换语言时载入那种语言的字体，等 `document.fonts` 里每一个都载好才往下走；载不好就报错，不用系统字体量。阿拉伯语没有像素字体，它的字母本来就用系统字体画，宽度随操作系统变，换到别的系统上跑时例外可能对不上。
+- 字体、图片都是真的。`setUp` 换语言时载入那种语言的字体，等 `document.fonts` 里每一个都载好才往下走；载不好就报错，不用系统字体量。
 - CSS 动画和过渡都停在起点。等界面更新用 `settle()` 或 `vi.waitFor`，不写固定的等待时间。
 - 浏览器语言固定是 `en-US`。
 - 只跑一两种：`pnpm exec vitest run --project "screens 320*" -t " (de|ar)$"`。
