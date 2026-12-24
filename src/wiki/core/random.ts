@@ -22,6 +22,33 @@ export interface RandomCall {
   readonly args: readonly number[];
 }
 
+/** Float 分段以后取段里的哪个位置：中点、靠下端、靠上端，或者逐次交替。 */
+export type Probe = 'mid' | 'low' | 'high' | 'low-high' | 'high-low';
+
+function position(probe: Probe, call: number): number {
+  const edge = 1e-9;
+  const even = call % 2 === 0;
+  switch (probe) {
+    case 'mid':
+      return 0.5;
+    case 'low':
+      return edge;
+    case 'high':
+      return 1 - edge;
+    case 'low-high':
+      return even ? edge : 1 - edge;
+    case 'high-low':
+      return even ? 1 - edge : edge;
+  }
+}
+
+// 真的 Random 不接受小数参数，这里照样拒绝。
+function integers(method: string, ...values: number[]): void {
+  if (values.some((value) => !Number.isInteger(value))) {
+    throw new TypeError(`Random.${method}：参数要是整数，收到的是 ${values.join(', ')}。`);
+  }
+}
+
 /** 从几种结果里选一种。weights 是各结果的概率，和为 1；返回下标。 */
 export type Choose = (weights: readonly number[]) => number;
 
@@ -48,7 +75,8 @@ function sumBelow(s: number): number {
  * 包括上限小于下限时的结果。结果按取值从小到大排（Int 上限小于下限时相反）。
  *
  * Float 的取值是连续的，列不完：给了 cuts 时把范围按这些分界点（0 到 1 之间，相对范围的位置）
- * 切开，每段取中点；没给时取整个范围的中点，并记在 floats 里，这时结果不是精确的。
+ * 切开，每段取一个代表值；没给时取整个范围的中点，并记在 floats 里，这时结果不是精确的。
+ * probe 决定代表值取在段的哪里，walk 换着取几次，结果不同说明分界点不对。
  */
 export class ChoiceRandom implements RandomSource {
   readonly calls: RandomCall[] = [];
@@ -56,9 +84,12 @@ export class ChoiceRandom implements RandomSource {
   readonly floats: Range[] = [];
   private readonly choose: Choose;
   private readonly cuts: readonly number[];
+  private readonly probe: Probe;
+  private floatCalls = 0;
 
-  constructor(choose: Choose, cuts: readonly number[] = []) {
+  constructor(choose: Choose, cuts: readonly number[] = [], probe: Probe = 'mid') {
     this.choose = choose;
+    this.probe = probe;
     this.cuts = [...new Set(cuts)].filter((c) => c > 0 && c < 1).toSorted((a, b) => a - b);
   }
 
@@ -84,7 +115,9 @@ export class ChoiceRandom implements RandomSource {
     const edges = [0, ...this.cuts, 1];
     const widths = edges.slice(1).map((edge, i) => edge - (edges[i] ?? 0));
     const i = this.choose(widths);
-    return min + (max - min) * (((edges[i] ?? 0) + (edges[i + 1] ?? 1)) / 2);
+    const at = position(this.probe, this.floatCalls);
+    this.floatCalls += 1;
+    return min + (max - min) * ((edges[i] ?? 0) + (widths[i] ?? 0) * at);
   }
 
   // 原版的 a + (int)(u * n)，n 可以是零或负数。
@@ -96,6 +129,7 @@ export class ChoiceRandom implements RandomSource {
   Int(max: number): number;
   Int(min: number, max: number): number;
   Int(a: number, b?: number): number {
+    integers('Int', a, b ?? 0);
     if (b === undefined) {
       this.log('Int', a);
       return a > 0 ? this.pick(a) : 0;
@@ -105,11 +139,13 @@ export class ChoiceRandom implements RandomSource {
   }
 
   IntRange(min: number, max: number): number {
+    integers('IntRange', min, max);
     this.log('IntRange', min, max);
     return this.span(min, max - min + 1);
   }
 
   NormalIntRange(min: number, max: number): number {
+    integers('NormalIntRange', min, max);
     this.log('NormalIntRange', min, max);
     const n = max - min + 1;
     const size = Math.abs(n);
@@ -240,13 +276,22 @@ class SwitchRandom implements RandomSource {
 
 export const switchRandom = new SwitchRandom();
 
+let acting = 0;
+
+/** 现在是不是在 withRandom 里面。这时不能换场面，openScene 会抛错。 */
+export function isActing(): boolean {
+  return acting > 0;
+}
+
 /** run 执行期间规则代码从 source 取随机数。 */
 export function withRandom<T>(source: RandomSource, run: () => T): T {
   const previous = switchRandom.source;
   switchRandom.source = source;
+  acting += 1;
   try {
     return run();
   } finally {
+    acting -= 1;
     switchRandom.source = previous;
   }
 }

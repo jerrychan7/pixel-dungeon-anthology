@@ -4,10 +4,13 @@
 // act 的返回值要能写成 JSON，相同的结果合并。
 
 import type { Distribution, Outcome, Range } from './types';
-import { ChoiceRandom, type RandomCall, seededRandom, withRandom } from './random';
+import { ChoiceRandom, type Probe, type RandomCall, seededRandom, withRandom } from './random';
 import { stableText } from './stable';
 
 export class TooManyBranches extends Error {}
+
+/** 走分支算不出精确概率：取了没给分界点的 Float，或者给的分界点不对。 */
+export class Inexact extends Error {}
 
 export interface WalkOptions {
   readonly maxBranches?: number;
@@ -19,8 +22,6 @@ export interface WalkOptions {
 
 export interface Walk<T> extends Distribution<T> {
   readonly sampled: false;
-  /** 没给分界点的 Float 调用的范围。非空时概率不是精确的。 */
-  readonly floats: readonly Range[];
 }
 
 function merge<T>(found: readonly Outcome<T>[]): Outcome<T>[] {
@@ -37,52 +38,113 @@ function merge<T>(found: readonly Outcome<T>[]): Outcome<T>[] {
   return [...byText.values()];
 }
 
-/** 走完 act 里随机数的每种结果，得到各结果的精确概率。走不完时抛 TooManyBranches。 */
-export function walk<S, T>(
+// 走到同一个位置时，可选的结果和上一次不同，说明分支之间有状态没复原。
+const SAME = '分支之间场面不一致：prepare 要把 act 会改的状态全部重新摆好。';
+
+interface Node {
+  index: number;
+  readonly weights: readonly number[];
+}
+
+function sameWeights(a: readonly number[], b: readonly number[]): boolean {
+  return a.length === b.length && a.every((w, i) => Math.abs(w - (b[i] ?? 0)) < 1e-12);
+}
+
+// 把最后一个没选完的往后挪一个；都选完了返回 false。
+function advance(path: Node[]): boolean {
+  let last = path.at(-1);
+  while (last !== undefined && last.index === last.weights.length - 1) {
+    path.pop();
+    last = path.at(-1);
+  }
+  if (last === undefined) {
+    return false;
+  }
+  last.index += 1;
+  return true;
+}
+
+interface Pass<T> {
+  readonly outcomes: Outcome<T>[];
+  readonly floated: boolean;
+}
+
+function walkOnce<S, T>(
   prepare: () => S,
   act: (scene: S) => T,
-  options: WalkOptions = {},
-): Walk<T> {
-  const { maxBranches = 5000, maxChoices = 200, floatCuts } = options;
-  // 每一次选择记下「选了第几个、一共几个」。下一个分支把最后一个没选完的往后挪。
-  const path: { index: number; count: number }[] = [];
+  options: WalkOptions,
+  probe: Probe,
+): Pass<T> {
+  const { maxBranches = 500, maxChoices = 200, floatCuts } = options;
+  const path: Node[] = [];
   const found: Outcome<T>[] = [];
-  const floats: Range[] = [];
-  let more = true;
-  while (more) {
+  let floated = false;
+  do {
     if (found.length >= maxBranches) {
       throw new TooManyBranches(`分支超过 ${maxBranches} 个。`);
     }
     let step = 0;
     let p = 1;
-    const random = new ChoiceRandom((weights) => {
+    const choose = (weights: readonly number[]): number => {
       if (step >= maxChoices) {
         throw new TooManyBranches(`一个分支里的选择超过 ${maxChoices} 次。`);
       }
-      const node = path[step] ?? { index: 0, count: weights.length };
+      const node = path[step] ?? { index: 0, weights };
+      if (!sameWeights(node.weights, weights)) {
+        throw new Error(SAME);
+      }
       path[step] = node;
       step += 1;
       p *= weights[node.index] ?? 0;
       return node.index;
-    }, floatCuts);
+    };
+    const random = new ChoiceRandom(choose, floatCuts, probe);
     const scene = prepare();
     const value = withRandom(random, () => act(scene));
-    found.push({ value, p });
-    floats.push(...random.floats);
-
-    path.length = step;
-    let last = path.at(-1);
-    while (last !== undefined && last.index === last.count - 1) {
-      path.pop();
-      last = path.at(-1);
+    if (random.floats.length > 0) {
+      throw new Inexact('取了没给分界点的 Float，概率算不准。用 floatCuts 或者抽样。');
     }
-    if (last === undefined) {
-      more = false;
-    } else {
-      last.index += 1;
+    if (step < path.length) {
+      throw new Error(SAME);
+    }
+    floated ||= random.calls.some(({ method }) => method === 'Float');
+    found.push({ value, p });
+  } while (advance(path));
+  const total = found.reduce((sum, { p }) => sum + p, 0);
+  if (Math.abs(total - 1) > 1e-9) {
+    throw new Error(`${SAME}（各分支的概率之和是 ${total}）`);
+  }
+  return { outcomes: merge(found), floated };
+}
+
+const textOf = <T>(outcomes: readonly Outcome<T>[]): string =>
+  outcomes
+    .map(({ value, p }) => `${value === undefined ? '' : stableText(value)}=${p.toFixed(9)}`)
+    .toSorted((a, b) => a.localeCompare(b, 'en'))
+    .join(';');
+
+const PROBES: readonly Probe[] = ['low', 'high', 'low-high', 'high-low'];
+
+/**
+ * 走完 act 里随机数的每种结果，得到各结果的精确概率。走不完时抛 TooManyBranches，
+ * 算不准时抛 Inexact。
+ */
+export function walk<S, T>(
+  prepare: () => S,
+  act: (scene: S) => T,
+  options: WalkOptions = {},
+): Walk<T> {
+  const { outcomes, floated } = walkOnce(prepare, act, options, 'mid');
+  // 代码里有分界点以外的比较时，Float 在段里取不同的位置会得到不同的结果。
+  if (floated) {
+    const expected = textOf(outcomes);
+    for (const probe of PROBES) {
+      if (textOf(walkOnce(prepare, act, options, probe).outcomes) !== expected) {
+        throw new Inexact('floatCuts 和代码里实际比较的数对不上。');
+      }
     }
   }
-  return { outcomes: merge(found), sampled: false, floats };
+  return { outcomes, sampled: false };
 }
 
 export interface SampleOptions {
@@ -96,7 +158,7 @@ export function sample<S, T>(
   act: (scene: S) => T,
   options: SampleOptions = {},
 ): Distribution<T> {
-  const { runs = 2000, seed = 1 } = options;
+  const { runs = 500, seed = 1 } = options;
   const found: Outcome<T>[] = [];
   for (let i = 0; i < runs; i += 1) {
     const scene = prepare();
@@ -106,19 +168,16 @@ export function sample<S, T>(
   return { outcomes: merge(found), sampled: true };
 }
 
-/** 能走完就给精确概率；分支太多、或者取了没给分界点的 Float 时改为抽样。 */
+/** 能走完就给精确概率；分支太多或者算不准时改为抽样。 */
 export function walkOrSample<S, T>(
   prepare: () => S,
   act: (scene: S) => T,
   options: WalkOptions & SampleOptions = {},
 ): Distribution<T> {
   try {
-    const walked = walk(prepare, act, options);
-    if (walked.floats.length === 0) {
-      return { outcomes: walked.outcomes, sampled: false };
-    }
+    return walk(prepare, act, options);
   } catch (error) {
-    if (!(error instanceof TooManyBranches)) {
+    if (!(error instanceof TooManyBranches || error instanceof Inexact)) {
       throw error;
     }
   }
@@ -148,8 +207,16 @@ export function observe<S, T>(
  * 不能确定时用 walk。
  */
 export function bounds<S>(prepare: () => S, act: (scene: S) => number): Range {
-  const a = observe(prepare, act, 'min').value;
-  const b = observe(prepare, act, 'max').value;
+  const [a, b] = (['min', 'max'] as const).map((edge) => {
+    const { value, calls } = observe(prepare, act, edge);
+    if (calls.some(({ method }) => method === 'Float')) {
+      throw new Inexact('bounds：结果用了 Float，两次执行取不到两端。用 walk 或 sample。');
+    }
+    return value;
+  });
+  if (a === undefined || b === undefined) {
+    throw new Error('bounds：没有结果。');
+  }
   return { min: Math.min(a, b), max: Math.max(a, b) };
 }
 

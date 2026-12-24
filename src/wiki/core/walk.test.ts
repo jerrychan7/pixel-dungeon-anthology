@@ -3,7 +3,7 @@ import { Random as GameRandom } from '@platform/Random';
 import { type RandomSource, Random } from '@logic/outside';
 import { openScene } from './scene';
 import { seededRandom, switchRandom } from './random';
-import { bounds, observe, sample, TooManyBranches, walk, walkOrSample } from './walk';
+import { bounds, Inexact, observe, sample, TooManyBranches, walk, walkOrSample } from './walk';
 
 // act 里取的随机数走分支，prepare 不需要场面时给空函数。
 const none = (): null => null;
@@ -64,19 +64,50 @@ describe('walk', () => {
 
   it('按分界点切开 Float 时概率等于各段的宽度', () => {
     const walked = walk(none, () => (Random.Float() < 0.15 ? 1 : 0), { floatCuts: [0.15] });
-    expect(walked.floats).toEqual([]);
     expect(walked.outcomes).toEqual([
       { value: 1, p: 0.15 },
       { value: 0, p: 0.85 },
     ]);
   });
 
-  it('Float 没给分界点时记下范围，walkOrSample 改为抽样', () => {
+  it('Float 没给分界点时 walk 抛错，walkOrSample 改为抽样', () => {
     const act = (): number => (Random.Float(2) < 0.5 ? 1 : 0);
-    expect(walk(none, act).floats).toEqual([{ min: 0, max: 2 }]);
+    expect(() => walk(none, act)).toThrow(Inexact);
     const found = walkOrSample(none, act);
     expect(found.sampled).toBe(true);
     expect(found.outcomes.find(({ value }) => value === 1)?.p).toBeCloseTo(0.25, 1);
+  });
+
+  it.each([
+    ['分界点给错', (): number => (Random.Float() < 0.15 ? 1 : 0), [0.5]],
+    ['两个 Float 相比', (): number => (Random.Float() < Random.Float() ? 1 : 0), [0.5]],
+  ])('%s时抛错', (_name, act, floatCuts) => {
+    expect(() => walk(none, act, { floatCuts })).toThrow(Inexact);
+    expect(walkOrSample(none, act, { floatCuts }).sampled).toBe(true);
+  });
+
+  it('分支之间漏了状态时抛错', () => {
+    let calls = 0;
+    expect(() =>
+      walk(none, () => {
+        calls += 1;
+        return Random.Int(calls + 1) + Random.Int(2);
+      }),
+    ).toThrow('场面不一致');
+  });
+
+  it('act 里换场面时抛错', () => {
+    expect(() => walk(none, () => openScene().center)).toThrow('openScene');
+    expect(() => walk(none, () => Random.Int(2))).not.toThrow();
+  });
+
+  it('和 Random 一样不接受小数参数', () => {
+    expect(() => walk(none, () => Random.Int(1.5))).toThrow(TypeError);
+    expect(() => walk(none, () => Random.NormalIntRange(1, 2.5))).toThrow(TypeError);
+  });
+
+  it('bounds 遇到 Float 时抛错', () => {
+    expect(() => bounds(none, () => Random.Float(10))).toThrow(Inexact);
   });
 
   it('分支太多、或者重抽的循环停不下来时抛错', () => {

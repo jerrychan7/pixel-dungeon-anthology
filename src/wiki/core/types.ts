@@ -55,10 +55,15 @@ export interface SpriteRef {
   readonly height: number;
 }
 
+/** 占位符的值：一个数、一个范围，或者一个条目（显示成链接）。 */
+export type TextParam = number | Range | { readonly entry: EntryId };
+
 /** 某个分类草稿里的一句话。别的分类渲染时用 ctx.textFrom 取。 */
 export interface TextRef {
   readonly draft: CategoryName;
   readonly key: string;
+  /** 句子里占位符的值。 */
+  readonly params?: Readonly<Record<string, TextParam>>;
 }
 
 /**
@@ -108,6 +113,19 @@ export interface BuffSource {
   readonly chance: number;
   readonly sampled: boolean;
   readonly condition: TextRef | null;
+  /** 状态自己记的强度（例如流血的级别），见 measure.ts 的 BuffOn；没有时是 null。 */
+  readonly strength: Range | null;
+  /**
+   * 时长、强度或概率随来源的强化等级变时，按等级列出；这时上面三项写 0 级的值。不变时是 null。
+   */
+  readonly byLevel: readonly BuffAtLevel[] | null;
+}
+
+export interface BuffAtLevel {
+  readonly level: number;
+  readonly turns: Range | null;
+  readonly strength: Range | null;
+  readonly chance: number;
 }
 
 /** 各分类交给别的分类反查的数据。 */

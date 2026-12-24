@@ -25,7 +25,7 @@ import { resetAll } from '@logic/reset';
 import { Statistics } from '@logic/Statistics';
 import { finishWait } from '@logic/waits';
 import { Bundle } from '@platform/Bundle';
-import { seededRandom, switchRandom } from './random';
+import { isActing, seededRandom, switchRandom } from './random';
 
 export class WikiLevel extends Level {
   protected build(): boolean {
@@ -86,14 +86,8 @@ export interface Scene {
   readonly questions: Question[];
 }
 
-export function openScene(options: SceneOptions = {}): Scene {
-  const { seed = 1, depth = 1, heroClass = HeroClass.WARRIOR, heroLevel = 1 } = options;
-  const { visible = true, equipped = false } = options;
-  const events: GameEvent[] = [];
-  const questions: Question[] = [];
-
-  resetAll();
-  switchRandom.source = seededRandom(seed);
+// 规则代码对外的接口接上假的实现，只记下事件和提问。
+function connectOutside(events: GameEvent[], questions: Question[]): void {
   connect({
     random: switchRandom,
     clock: { now: () => 0, hour: () => 12 },
@@ -108,18 +102,10 @@ export function openScene(options: SceneOptions = {}): Scene {
       withdraw: (_question: QuestionId) => {},
     },
   });
-  registerAll();
-  // 开一局：分配药水颜色这类外观、重置任务和统计，造一个带开局装备的英雄。
-  DungeonSetup.init(heroClass, 0);
-  Generator.reset();
-  Badges.loadGlobal();
-  // 那个英雄带的状态已经在参加回合的列表里，清掉再放回来。
-  Actor.clear();
+}
 
-  Dungeon.depth = depth;
-  // 有些名字按「当前层是不是到过的最深层」分两种，取第一次遇到时的那个。
-  Statistics.deepestFloor = depth;
-
+// 一层四周是墙的空地，整层在视野里。设成当前层。
+function emptyLevel(): WikiLevel {
   const { WIDTH, HEIGHT, LENGTH } = LevelGrid;
   const level = new WikiLevel();
   level.map = Array.from({ length: LENGTH }, () => Terrain.EMPTY);
@@ -134,6 +120,35 @@ export function openScene(options: SceneOptions = {}): Scene {
   }
   writableGrid.fieldOfView.fill(true);
   writableGrid.discoverable.fill(true);
+  return level;
+}
+
+export function openScene(options: SceneOptions = {}): Scene {
+  const { seed = 1, depth = 1, heroClass = HeroClass.WARRIOR, heroLevel = 1 } = options;
+  const { visible = true, equipped = false } = options;
+  const events: GameEvent[] = [];
+  const questions: Question[] = [];
+
+  if (isActing()) {
+    throw new Error('openScene 不能在 act 里调用：它换掉随机数来源和全部状态。放到 prepare 里。');
+  }
+  resetAll();
+  switchRandom.source = seededRandom(seed);
+  connectOutside(events, questions);
+  registerAll();
+  // 开一局：分配药水颜色这类外观、重置任务和统计，造一个带开局装备的英雄。
+  DungeonSetup.init(heroClass, 0);
+  Generator.reset();
+  Badges.loadGlobal();
+  // 那个英雄带的状态已经在参加回合的列表里，清掉再放回来。
+  Actor.clear();
+
+  Dungeon.depth = depth;
+  // 有些名字按「当前层是不是到过的最深层」分两种，取第一次遇到时的那个。
+  Statistics.deepestFloor = depth;
+
+  const { WIDTH, HEIGHT } = LevelGrid;
+  const level = emptyLevel();
   Dungeon.visible.fill(visible);
   GameScene.isOpen = true;
 

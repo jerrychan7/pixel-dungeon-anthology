@@ -3,6 +3,9 @@
 import type { Char } from '@logic/actors/Char';
 import type { Item } from '@logic/items/Item';
 import type { Wand } from '@logic/items/wands/Wand';
+import type { Buff } from '@logic/actors/buffs/Buff';
+import { FlavourBuff } from '@logic/actors/buffs/FlavourBuff';
+import { RingBuff } from '@logic/items/rings/Ring';
 import { Mob } from '@logic/actors/mobs/Mob';
 import { idOfClass } from '@logic/class-ids';
 import { LevelGrid } from '@logic/levels/LevelGrid';
@@ -43,15 +46,91 @@ export function putTarget(scene: Scene, distance = 2): Target {
   return place(new Target(), cellAt(scene, distance));
 }
 
-/** 角色身上现在的状态：类编号和还剩几回合。停用的状态（剩余时间没有意义）回合数是 null。 */
-export function buffsOn(ch: Char): { readonly id: string; readonly turns: number | null }[] {
-  return [...ch.buffs()].map((buff) => {
-    const turns = buff.cooldown();
-    return {
-      id: idOfClass(buff.constructor),
-      turns: turns > 1e9 ? null : Math.round(turns * 1000) / 1000,
-    };
-  });
+/** 角色身上的一个状态。 */
+export interface BuffOn {
+  readonly id: string;
+  /**
+   * 还剩几回合。由状态自己决定何时结束（饥饿、狂怒、淤泥、地根护甲、阳光草治疗）时是 null；
+   * 燃烧可能提前熄灭，这里是最长能烧多久。
+   */
+  readonly turns: number | null;
+  /** 状态自己记着的强度：流血和护甲树皮的级别、淤泥每回合的伤害、还能挡多少伤害等。没有时是 null。 */
+  readonly strength: number | null;
+}
+
+interface BuffFields {
+  /** 剩余回合数记在哪个字段里，scale 是字段的一个单位等于几回合。 */
+  readonly turns?: { readonly field: string; readonly scale?: number };
+  readonly strength?: string;
+  /** turns 按调度时间取（和 FlavourBuff 一样）。 */
+  readonly timed?: boolean;
+}
+
+/** 不是 FlavourBuff 的状态把时长和强度记在哪里。新增的状态不在这里时测试失败。 */
+export const BUFF_FIELDS: Readonly<Record<string, BuffFields>> = {
+  'actors.buffs.Barkskin': { turns: { field: 'levelValue' }, strength: 'levelValue' },
+  'actors.buffs.Bleeding': { strength: 'level' },
+  'actors.buffs.Burning': { turns: { field: 'left' } },
+  'actors.buffs.Combo': { timed: true, strength: 'count' },
+  'actors.buffs.Fury': {},
+  'actors.buffs.Hunger': { strength: 'level' },
+  'actors.buffs.Ooze': { strength: 'damage' },
+  'actors.buffs.Poison': { turns: { field: 'left' } },
+  'actors.buffs.Regeneration': {},
+  // 每次行动花两回合。
+  'actors.buffs.Shadows': { turns: { field: 'left', scale: 2 } },
+  'items.armor.glyphs.Viscosity.DeferedDamage': {
+    turns: { field: 'damage' },
+    strength: 'damage',
+  },
+  'plants.Earthroot.Armor': { strength: 'levelValue' },
+  'plants.Sungrass.Health': {},
+};
+
+const round = (value: number): number => Math.round(value * 1000) / 1000;
+
+function numberIn(buff: Buff, field: string): number {
+  const value: unknown = Reflect.get(buff, field);
+  if (typeof value !== 'number') {
+    throw new TypeError(`${idOfClass(buff.constructor)} 没有数值字段 ${field}。`);
+  }
+  return round(value);
+}
+
+// 戒指和法杖内部的状态没有时长。
+function fieldsFor(buff: Buff): BuffFields {
+  const id = idOfClass(buff.constructor);
+  const listed = BUFF_FIELDS[id];
+  if (listed !== undefined) {
+    return listed;
+  }
+  if (buff instanceof FlavourBuff) {
+    return { timed: true };
+  }
+  if (buff instanceof RingBuff || id === 'items.wands.Wand.Charger') {
+    return {};
+  }
+  throw new Error(`buffsOn：不知道 ${id} 的时长记在哪里，报给改 src/wiki/core/ 的代理。`);
+}
+
+export function buffState(buff: Buff): BuffOn {
+  const { turns, strength, timed } = fieldsFor(buff);
+  const cooldown = buff.cooldown();
+  let left: number | null = null;
+  if (turns !== undefined) {
+    left = round(numberIn(buff, turns.field) * (turns.scale ?? 1));
+  } else if (timed === true && cooldown < 1e9) {
+    left = round(cooldown);
+  }
+  return {
+    id: idOfClass(buff.constructor),
+    turns: left,
+    strength: strength === undefined ? null : numberIn(buff, strength),
+  };
+}
+
+export function buffsOn(ch: Char): BuffOn[] {
+  return [...ch.buffs()].map(buffState);
 }
 
 /** 强化到 level 级：对同一个对象反复 upgrade()。 */
