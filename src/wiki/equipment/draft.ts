@@ -41,8 +41,6 @@ export const draft = {
   spare: { en: 'Spare strength', 'zh-Hans': '多出的力量' },
   extraDamage: { en: 'Extra damage per hit', 'zh-Hans': '每击额外伤害' },
   upTo: { en: 'up to {n}', 'zh-Hans': '最多 {n}' },
-  fromLevel: { en: 'Level before upgrading', 'zh-Hans': '升级前的等级' },
-  loseChance: { en: 'Chance to lose it', 'zh-Hans': '丢掉的概率' },
   strengthNeed: { en: 'Strength need', 'zh-Hans': '力量要求' },
   hits: { en: 'Hits before breaking', 'zh-Hans': '几次后损坏' },
   blocks: { en: 'Damage blocked per hit', 'zh-Hans': '每次减伤' },
@@ -52,7 +50,6 @@ export const draft = {
   throwTime: { en: 'Turns per throw', 'zh-Hans': '每次投掷回合数' },
   onHit: { en: 'On a hit', 'zh-Hans': '命中时' },
   getTitle: { en: 'Where to get it', 'zh-Hans': '获得方式' },
-  starts: { en: 'Starting item of', 'zh-Hans': '开局自带' },
   sold: { en: 'Floor {depth} shop: {price} gold', 'zh-Hans': '第 {depth} 层商店：{price} 金币' },
   randomFind: {
     en: 'Can turn up as a random weapon in the dungeon.',
@@ -65,7 +62,6 @@ export const draft = {
     rules: { files: ['content/item-chances.ts'], digest: 'c2b8cb371bc4' },
   },
   rooms: { en: 'Rooms', 'zh-Hans': '所在房间' },
-  floors: { en: 'floors {list}', 'zh-Hans': '{list} 层' },
   source: { en: 'Made from', 'zh-Hans': '原护甲' },
   madeCell: { en: 'need {str}, blocks {blocks}', 'zh-Hans': '力量 {str}，减伤 {blocks}' },
 
@@ -110,16 +106,6 @@ export const draft = {
   upgradeArmorText: {
     en: 'Each upgrade of armor lowers its strength need by one and lets it block more.',
     'zh-Hans': '护甲每强化一级，力量要求减一，能挡的伤害更多。',
-    rules: ARMOR,
-  },
-  losesEnchantment: {
-    en: 'Upgrading an enchanted weapon can remove the enchantment. The higher the level, the more likely.',
-    'zh-Hans': '给带附魔的武器升级可能让附魔消失，原来的等级越高越容易。',
-    rules: WEAPON,
-  },
-  losesGlyph: {
-    en: 'Upgrading inscribed armor can remove the glyph. The higher the level, the more likely.',
-    'zh-Hans': '给带刻印的护甲升级可能让刻印消失，原来的等级越高越容易。',
     rules: ARMOR,
   },
   wear: {
@@ -204,19 +190,6 @@ export const draft = {
     'zh-Hans': '强度等于这一击造成的伤害。',
     rules: { files: ['logic/items/weapon/missiles/Tamahawk.ts'], digest: '8bcdb23440a1' },
   },
-  soldSometimes: {
-    en: 'Floor {depth} shop: {price} gold, stocked with a {chance} chance',
-    'zh-Hans': '第 {depth} 层商店：{price} 金币，有 {chance} 的机会出售',
-    rules: { files: ['logic/levels/painters/ShopPainter.ts'], digest: '0546eb970612' },
-  },
-  needsImp: {
-    en: 'That shop exists only if you finished the quest of {imp} before first reaching the floor.',
-    'zh-Hans': '要在第一次走到这一层以前完成{imp}的任务，这一层才有商店。',
-    rules: {
-      files: ['logic/levels/LastShopLevel.ts', 'logic/actors/mobs/npcs/Imp.ts'],
-      digest: '72c347a38b20',
-    },
-  },
   thrownHeld: {
     en: 'Only the huntress and the rogue can wield thrown weapons. Used in melee, each hit uses one up, except for the boomerang.',
     'zh-Hans':
@@ -271,7 +244,7 @@ export const draft = {
     },
   },
   equipTime: {
-    en: 'Putting one on takes {one} turns; swapping it for the one in use takes {swap}.',
+    en: 'Turns needed to put one on: {one}. To swap it for the one in use: {swap}.',
     'zh-Hans': '装备一件花 {one} 回合，把身上的换成另一件花 {swap} 回合。',
     rules: {
       files: [
@@ -337,27 +310,6 @@ export const draft = {
       files: ['logic/items/weapon/Weapon.ts', 'logic/items/armor/Armor.ts'],
       digest: '6c53d538a322',
     },
-  },
-  beyondWeapon: {
-    en: 'Each level above {top}: strength need one lower, lowest damage up {min}, highest up {max}.',
-    'zh-Hans': '{top} 以上每升一级：力量要求减一，伤害下限加 {min}，上限加 {max}。',
-    rules: {
-      files: [
-        'logic/items/weapon/melee/MeleeWeapon.ts',
-        'logic/items/weapon/missiles/Boomerang.ts',
-      ],
-      digest: 'e1d74ba52410',
-    },
-  },
-  beyondArmor: {
-    en: 'Each level above {top}: strength need one lower, {blocks} more damage blocked at most.',
-    'zh-Hans': '{top} 以上每升一级：力量要求减一，减伤上限加 {blocks}。',
-    rules: { files: ['logic/items/armor/Armor.ts'], digest: 'fcc87fb8f0b9' },
-  },
-  beyondPrice: {
-    en: 'Sale price rises by {price} gold per level.',
-    'zh-Hans': '卖价每级加 {price} 金币。',
-    rules: { files: ['logic/items/Item.ts'], digest: '37d1e226207a' },
   },
   reforge: {
     en: '{sword} of level one or higher can be reforged: it is used up and another melee weapon gains a level, keeping its enchantment.',
@@ -441,5 +393,37 @@ export const draft = {
       files: ['logic/items/armor/WarriorArmor.ts', 'logic/actors/buffs/Fury.ts'],
       digest: 'dfca9cc8040e',
     },
+  },
+  starts: { en: 'Starting item of', 'zh-Hans': '开局自带' },
+  labelled: { en: '{label}: {value}', 'zh-Hans': '{label}：{value}' },
+  rulesTitle: { en: 'General rules', 'zh-Hans': '通用规则' },
+  seeNotes: { en: '{line} (see General rules)', 'zh-Hans': '{line}（条件见页首）' },
+  soldSometimes: {
+    en: 'Floor {depth} shop: {price} gold, stocked with a {chance} chance',
+    'zh-Hans': '第 {depth} 层商店：{price} 金币，有 {chance} 的机会出售',
+    rules: { files: ['logic/levels/painters/ShopPainter.ts'], digest: '0546eb970612' },
+  },
+  beyondTable: {
+    en: 'Tables stop at {top}. Each level above changes by the same amounts as the last two rows.',
+    'zh-Hans': '表只列到 {top}。再往上每升一级，变化量和表中最后两行之间一样。',
+    rules: {
+      files: [
+        'logic/items/weapon/melee/MeleeWeapon.ts',
+        'logic/items/weapon/missiles/Boomerang.ts',
+        'logic/items/armor/Armor.ts',
+        'logic/items/Item.ts',
+      ],
+      digest: 'd352565b2845',
+    },
+  },
+  losesEnchantment: {
+    en: 'Upgrading an enchanted weapon can remove the enchantment; the higher the level, the more likely. Odds: {page}.',
+    'zh-Hans': '给带附魔的武器升级可能让附魔消失，原来的等级越高越容易。各级概率见{page}。',
+    rules: { files: ['logic/items/weapon/Weapon.ts'], digest: 'e2d9038c065d' },
+  },
+  losesGlyph: {
+    en: 'Upgrading inscribed armor can remove the glyph; the higher the level, the more likely. Odds: {page}.',
+    'zh-Hans': '给带刻印的护甲升级可能让刻印消失，原来的等级越高越容易。各级概率见{page}。',
+    rules: { files: ['logic/items/armor/Armor.ts'], digest: 'fcc87fb8f0b9' },
   },
 } satisfies Draft;

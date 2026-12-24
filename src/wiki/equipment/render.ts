@@ -6,17 +6,19 @@ import { HeroSubClass } from '@logic/actors/hero/HeroSubClass';
 import { capitalizeShown } from '@shared/i18n';
 import { ANCHORS } from '../core/anchors';
 import type { RenderContext } from '../core/category';
+import { COMMON_NUMBERS } from '../core/draft';
 import { itemOf } from '../core/game';
 import { html, type Html, type HtmlValue, ltr, percent, range, table } from '../core/html';
 import type { PageId } from '../core/pages';
 import { itemSprite } from '../core/png';
-import type { EntryId, Range } from '../core/types';
+import { pickupChance } from '../core/found';
+import type { Drop, EntryId, Range } from '../core/types';
 import { ARMOR_IDS, CLASS_ARMORS, type collect, MELEE_IDS, MISSILE_IDS } from './collect';
 
 type Data = ReturnType<typeof collect>;
 
 /** 要先完成小恶魔任务才有商店的层。 */
-const LAST_SHOP = 21;
+const LAST_SHOP: number = COMMON_NUMBERS.impShopDepth;
 
 /** 表里列到的最高等级，再往上用一行写每级的变化。 */
 const TOP_LEVEL = 5;
@@ -38,18 +40,50 @@ const list = (values: readonly HtmlValue[]): Html =>
 const facts = (rows: readonly (readonly [HtmlValue, HtmlValue])[]): Html => table([], rows);
 const paragraph = (text: HtmlValue): Html => html`<p>${text}</p>`;
 
-// 连续的层数合成一段。
-function floorRanges(depths: readonly number[]): Html[] {
-  const groups: { from: number; to: number }[] = [];
-  for (const depth of depths.toSorted((a, b) => a - b)) {
-    const last = groups.at(-1);
-    if (last !== undefined && depth <= last.to + 1) {
-      last.to = depth;
-    } else {
-      groups.push({ from: depth, to: depth });
+// 名称和内容之间的冒号随语言不同。
+function labelled(ctx: RenderContext, label: HtmlValue, value: HtmlValue): Html {
+  return ctx.text('labelled', { label, value });
+}
+
+const joined = (values: readonly HtmlValue[]): HtmlValue[] =>
+  values.map((value, i) => html`${i > 0 && ' · '}${value}`);
+
+// 区域和里面会随机放东西的层。首领层和第 21 层不放。区域的名字在楼层分类的草稿里。
+const REGIONS = [
+  { key: 'region.5', floors: [1, 2, 3, 4] },
+  { key: 'region.10', floors: [6, 7, 8, 9] },
+  { key: 'region.15', floors: [11, 12, 13, 14] },
+  { key: 'region.20', floors: [16, 17, 18, 19] },
+  { key: 'region.26', floors: [22, 23, 24] },
+] as const;
+
+// 一个区域里平均每层捡到它的概率。结果是 0 的区域不列。
+function byRegion(ctx: RenderContext, id: EntryId): HtmlValue[] {
+  return REGIONS.flatMap(({ key, floors }) => {
+    const found = ctx.shared.found.filter(
+      ({ item, depth }) => item === id && (floors as readonly number[]).includes(depth),
+    );
+    const sum = found.reduce(
+      (total, floor) => total + (floor.rule ?? Math.max(0, floor.chance - floor.shopChance)),
+      0,
+    );
+    const [first] = found;
+    if (first === undefined) {
+      return [];
     }
-  }
-  return groups.map(({ from, to }, i) => html`${i > 0 && ', '}${range(from, to)}`);
+    const chance = pickupChance({
+      ...first,
+      chance: sum / floors.length,
+      shopChance: 0,
+      rule: undefined,
+    });
+    return chance > 0 ? [html`${ctx.textFrom({ draft: 'levels', key })} ${percent(chance)}`] : [];
+  });
+}
+
+// 抽样得到的概率只写整数百分比。
+function dropChance({ chance, sampled }: Drop): Html {
+  return percent(sampled ? Math.max(1, Math.round(chance * 100)) / 100 : chance);
 }
 
 function sources(data: Data, ctx: RenderContext, id: EntryId): Html {
@@ -58,15 +92,13 @@ function sources(data: Data, ctx: RenderContext, id: EntryId): Html {
     items.filter(({ item }) => item === id).map(({ quantity }) => ({ heroClass, quantity })),
   );
   if (starts.length > 0) {
-    lines.push(
-      html`${ctx.text('starts')}:
-      ${starts.map(
-        ({ heroClass, quantity }, i) =>
-          html`${i > 0 && ' · '}${capitalizeShown(HeroClass.title(heroClass))}${
-            quantity > 1 && html` ${ltr(`×${quantity}`)}`
-          }`,
-      )}`,
+    const classes = starts.map(
+      ({ heroClass, quantity }) =>
+        html`${capitalizeShown(HeroClass.title(heroClass))}${
+          quantity > 1 && html` ${ltr(`×${quantity}`)}`
+        }`,
     );
+    lines.push(labelled(ctx, ctx.text('starts'), joined(classes)));
   }
   for (const shop of data.shops.filter(({ item }) => item === id)) {
     const words = { depth: shop.depth, price: shop.price };
@@ -74,43 +106,63 @@ function sources(data: Data, ctx: RenderContext, id: EntryId): Html {
       shop.outOf === 1
         ? ctx.text('sold', words)
         : ctx.text('soldSometimes', { ...words, chance: percent(1 / shop.outOf) });
-    lines.push(
-      shop.depth === LAST_SHOP
-        ? html`${sold} ${ctx.text('needsImp', { imp: ctx.link('actors.mobs.npcs.Imp') })}`
-        : sold,
-    );
+    lines.push(shop.depth === LAST_SHOP ? ctx.text('seeNotes', { line: sold }) : sold);
   }
-  for (const [pool, key] of [
-    [itemChances.WEAPON, 'randomFind'],
-    [itemChances.ARMOR, 'randomArmor'],
-  ] as const) {
-    if (pool.some((entry) => entry.id === id && entry.chance > 0)) {
-      lines.push(ctx.text(key));
-    }
+  const drops = ctx.shared.drops.filter(({ item }) => item === id);
+  if (drops.length > 0) {
+    const from = drops.map((drop) => html`${ctx.link(drop.source)} ${dropChance(drop)}`);
+    lines.push(labelled(ctx, ctx.common('droppedBy'), joined(from)));
   }
-  for (const drop of ctx.shared.drops.filter(({ item }) => item === id)) {
-    lines.push(
-      html`${ctx.common('droppedBy')}: ${ctx.link(drop.source)}
-      ${percent(drop.chance)}${drop.condition !== null && html` (${ctx.textFrom(drop.condition)})`}`,
-    );
+  const chances = byRegion(ctx, id);
+  if (chances.length > 0) {
+    lines.push(labelled(ctx, ctx.common('pickupTitle'), joined(chances)));
   }
-  const found = ctx.shared.found.filter(({ item, chance }) => item === id && chance > 0);
-  if (found.length > 0) {
-    const rooms = [...new Set(found.flatMap((floor) => floor.rooms.map(({ room }) => room)))]
-      .map((room) => `rooms.${room}`)
-      .filter((room) => ANCHORS[room] !== undefined);
-    lines.push(
-      html`${ctx.common('foundOn')}:
-      ${ctx.text('floors', { list: floorRanges(found.map(({ depth }) => depth)) })}`,
-    );
-    if (rooms.length > 0) {
-      lines.push(
-        html`${ctx.text('rooms')}:
-        ${rooms.map((room, i) => html`${i > 0 && ' · '}${ctx.link(room)}`)}`,
-      );
+  // 没有关卡统计时只说它会随机出现。
+  if (ctx.shared.found.length === 0) {
+    for (const [pool, key] of [
+      [itemChances.WEAPON, 'randomFind'],
+      [itemChances.ARMOR, 'randomArmor'],
+    ] as const) {
+      if (pool.some((entry) => entry.id === id && entry.chance > 0)) {
+        lines.push(ctx.text(key));
+      }
     }
   }
   return lines.length === 0 ? html`` : html`${ctx.heading(ctx.text('getTitle'))} ${list(lines)}`;
+}
+
+// 这一页的东西共有的话只在页首说一次：掉落的条件、随机装备出现在哪些房间、商店的条件。
+function sourceNotes(data: Data, ctx: RenderContext, ids: readonly EntryId[]): Html {
+  const conditions = new Map<string, Html>();
+  for (const drop of ctx.shared.drops) {
+    if (ids.includes(drop.item) && drop.condition !== null) {
+      const line = labelled(ctx, ctx.link(drop.source), ctx.textFrom(drop.condition));
+      conditions.set(String(line), line);
+    }
+  }
+  const rooms = [
+    ...new Set(
+      ctx.shared.found
+        .filter((floor) => ids.includes(floor.item) && pickupChance(floor) > 0)
+        .flatMap((floor) => floor.rooms.map(({ room }) => `rooms.${room}`)),
+    ),
+  ].filter((room) => ANCHORS[room] !== undefined);
+  const lines: HtmlValue[] = [];
+  if (data.shops.some((shop) => shop.depth === LAST_SHOP && ids.includes(shop.item))) {
+    lines.push(ctx.common('shopFloor21', COMMON_NUMBERS));
+  }
+  if (rooms.length > 0) {
+    lines.push(labelled(ctx, ctx.text('rooms'), joined(rooms.map((room) => ctx.link(room)))));
+  }
+  lines.push(...conditions.values());
+  return list(lines);
+}
+
+// 页首：几句读表要知道的话直接显示，其余通用规则收起。
+function pageTop(ctx: RenderContext, rules: Html): Html {
+  return html`${paragraph(ctx.text('beyondTable', { top: signed(TOP_LEVEL) }))}
+  ${ctx.shared.found.length > 0 && paragraph(ctx.common('pickupNote', COMMON_NUMBERS))}
+  ${ctx.rules(ctx.text('rulesTitle'), rules)}`;
 }
 
 function header(ctx: RenderContext, id: EntryId): Html {
@@ -125,23 +177,9 @@ function upToTop<T extends { readonly level: number }>(rows: readonly T[]): read
   return rows.filter(({ level }) => level <= TOP_LEVEL);
 }
 
-// 最高两行，用来算每级的变化。
-function step<T extends { readonly level: number }>(rows: readonly T[]): readonly [T, T] {
-  return [
-    must(rows.find(({ level }) => level === TOP_LEVEL - 1)),
-    must(rows.find(({ level }) => level === TOP_LEVEL)),
-  ];
-}
-
 function weaponTable(ctx: RenderContext, rows: readonly WeaponRow[], wears: boolean): Html {
   const priced = rows.some(({ price }) => price > 0);
-  const [before, top] = step(rows);
-  const words = {
-    top: signed(TOP_LEVEL),
-    min: top.damage.min - before.damage.min,
-    max: top.damage.max - before.damage.max,
-  };
-  return html`${table(
+  return table(
     [
       ctx.common('level'),
       ctx.text('strengthNeed'),
@@ -158,9 +196,7 @@ function weaponTable(ctx: RenderContext, rows: readonly WeaponRow[], wears: bool
         priced && row.price,
       ].filter((cell) => cell !== false),
     ),
-  )}
-  ${paragraph(ctx.text('beyondWeapon', words))}
-  ${priced && paragraph(ctx.text('beyondPrice', { price: top.price - before.price }))}`;
+  );
 }
 
 function meleeEntry(data: Data, ctx: RenderContext, id: EntryId): Html {
@@ -227,7 +263,8 @@ function statusLink(ctx: RenderContext, name: string): Html {
 function durabilityRules(ctx: RenderContext, rows: Data['rules']['weapon']['durability']): Html {
   const last = must(rows.at(-1));
   const floor = must(rows.find(({ hits }) => hits === last.hits));
-  const [before, top] = step(rows);
+  const before = must(rows.find(({ level }) => level === TOP_LEVEL - 1));
+  const top = must(rows.find(({ level }) => level === TOP_LEVEL));
   return html`${table(
     [ctx.common('level'), ctx.text('hits')],
     upToTop(rows).map((row) => [signed(row.level), row.hits]),
@@ -268,13 +305,6 @@ function foundNotes(
   ];
 }
 
-function loseTable(ctx: RenderContext, loses: Data['rules']['weapon']['loses']): Html {
-  return table(
-    [ctx.text('fromLevel'), ctx.text('loseChance')],
-    loses.map((row) => [signed(row.level), percent(row.chance)]),
-  );
-}
-
 function weaponRules(data: Data, ctx: RenderContext): Html {
   const rule = data.rules.weapon;
   const scroll = {
@@ -309,7 +339,7 @@ function weaponRules(data: Data, ctx: RenderContext): Html {
     ctx.text('thrownHeld'),
   ])}
   ${ctx.heading(ctx.text('upgradeTitle'))} ${paragraph(ctx.text('upgradeWeapon'))}
-  ${paragraph(ctx.text('losesEnchantment'))} ${loseTable(ctx, rule.loses)}
+  ${paragraph(ctx.text('losesEnchantment', { page: ctx.pageLink('mechanics/levelling') }))}
   ${ctx.heading(ctx.text('wearTitle'))}
   ${list([
     ctx.text('wear'),
@@ -353,7 +383,7 @@ function armorRules(data: Data, ctx: RenderContext): Html {
   )}
   ${paragraph(ctx.text('rogueSpare', { levels: rule.roguePerPoint }))}
   ${ctx.heading(ctx.text('upgradeTitle'))} ${paragraph(ctx.text('upgradeArmorText'))}
-  ${paragraph(ctx.text('losesGlyph'))} ${loseTable(ctx, rule.loses)}
+  ${paragraph(ctx.text('losesGlyph', { page: ctx.pageLink('mechanics/levelling') }))}
   ${ctx.heading(ctx.text('wearTitle'))}
   ${list([
     ctx.text('wear'),
@@ -381,7 +411,6 @@ function armorRules(data: Data, ctx: RenderContext): Html {
 function armorEntry(data: Data, ctx: RenderContext, id: EntryId): Html {
   const armor = must(data.armors[id]);
   const blocks = (max: number): Html => range(0, max);
-  const [before, top] = step(armor.levels);
   return ctx.entry(
     id,
     html`${header(ctx, id)} ${facts([[ctx.text('strengthNeed'), armor.strength]])}
@@ -401,10 +430,6 @@ function armorEntry(data: Data, ctx: RenderContext, id: EntryId): Html {
         row.price,
       ]),
     )}
-    ${paragraph(
-      ctx.text('beyondArmor', { top: signed(TOP_LEVEL), blocks: top.blocks - before.blocks }),
-    )}
-    ${paragraph(ctx.text('beyondPrice', { price: top.price - before.price }))}
     ${sources(data, ctx, id)}`,
   );
 }
@@ -458,9 +483,13 @@ function classEntry(data: Data, ctx: RenderContext, id: EntryId): Html {
 
 export function render(page: PageId, data: Data, ctx: RenderContext): Html {
   if (page === 'weapons') {
-    return html`${MELEE_IDS.map((id) => meleeEntry(data, ctx, id))}
-    ${MISSILE_IDS.map((id) => missileEntry(data, ctx, id))} ${weaponRules(data, ctx)}`;
+    const ids = [...MELEE_IDS, ...MISSILE_IDS];
+    return html`${pageTop(ctx, html`${sourceNotes(data, ctx, ids)} ${weaponRules(data, ctx)}`)}
+    ${MELEE_IDS.map((id) => meleeEntry(data, ctx, id))}
+    ${MISSILE_IDS.map((id) => missileEntry(data, ctx, id))}`;
   }
-  return html`${ARMOR_IDS.map((id) => armorEntry(data, ctx, id))} ${classRules(data, ctx)}
-  ${CLASS_ARMORS.map(({ id }) => classEntry(data, ctx, id))} ${armorRules(data, ctx)}`;
+  const notes = sourceNotes(data, ctx, ARMOR_IDS);
+  return html`${pageTop(ctx, html`${notes} ${armorRules(data, ctx)}`)}
+  ${ARMOR_IDS.map((id) => armorEntry(data, ctx, id))} ${classRules(data, ctx)}
+  ${CLASS_ARMORS.map(({ id }) => classEntry(data, ctx, id))}`;
 }
