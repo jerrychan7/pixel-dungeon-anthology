@@ -10,6 +10,8 @@ Pixel Dungeon Anthology: Web Edition brings Pixel Dungeon and its variants to th
 - The game rules are being rewritten from scratch in TypeScript, without relying on the original Java code.
 - We would like to add plugin support and a built-in wiki.
 
+The site root is the collection's home page; the original game is at `original/` under it.
+
 The first game being ported is the original Pixel Dungeon 1.9.2a. No source code was ever published for 1.9.2a: what it changed relative to 1.9.1 was taken from the bytecode of the official APK in `upstream/`, with the third-party pixel-dungeon-gdx used only as a reference.
 
 ## Status
@@ -26,7 +28,7 @@ Node.js 26 or newer is required, and the `engines` field in `package.json` requi
 
 ```sh
 pnpm install      # install dependencies
-pnpm dev          # start the dev server at http://127.0.0.1:5173 (plus https addresses on the LAN, see below)
+pnpm dev          # start the dev server: http://127.0.0.1:5173 is the home page, /original/ the game (plus https addresses on the LAN, see below)
 pnpm test         # run all tests
 pnpm run test:src # run only the tests under src/; test:scripts runs only those under scripts/
 pnpm run test:quick # run only the tests under src/ that run in Node, without the UI tests
