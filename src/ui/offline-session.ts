@@ -4,6 +4,7 @@ import { startOffline, watchResources } from '@platform/offline';
 import { OFFLINE_ENABLED } from '@shared/offline';
 import { createSignal } from 'solid-js';
 import { onLanguageSwitched, wantedLanguage } from './language-session';
+import { SITE_ROOT } from './site-root';
 
 const [updateReady, setUpdateReady] = createSignal(false);
 
@@ -25,7 +26,7 @@ export function keepForOffline(): void {
   void screen.then(() => {
     // 再让出两帧和一小段时间，先把页面画出来。
     setTimeout(() => {
-      const root = new URL('./', window.location.href).href;
+      const root = new URL(SITE_ROOT, window.location.href).href;
       void startOffline({
         container: navigator.serviceWorker,
         disabled: import.meta.env.DEV || !OFFLINE_ENABLED,
