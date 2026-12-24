@@ -31,6 +31,7 @@ export function keepForOffline(): void {
         container: navigator.serviceWorker,
         disabled: import.meta.env.DEV || !OFFLINE_ENABLED,
         root,
+        page: new URL('index.html', window.location.href).href,
         // 打包以后入口脚本就是这段代码所在的文件。
         entry: import.meta.url.slice(root.length),
         watchRequests: watchResources,

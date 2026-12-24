@@ -78,7 +78,7 @@ function world() {
       asked.push(url);
       if (state.offline) throw new TypeError('offline');
       const path = url.slice(ROOT.length).replace(/\?.*$/, '');
-      const body = server.get(path === '' ? 'index.html' : path);
+      const body = server.get(path === '' || path.endsWith('/') ? `${path}index.html` : path);
       return new Response(body ?? 'not found', { status: body === undefined ? 404 : 200 });
     },
     skipWaiting: async () => {
@@ -222,6 +222,37 @@ describe('装上和取文件', () => {
     expect(await one.get(DE)).toBe('de1');
   });
 
+  test('目录的网址给它下面的 index.html，子目录页面断网时也打得开', async () => {
+    const w = world();
+    const files = { ...FIRST, 'original/index.html': '<game v1>' };
+    const one = w.run(w.publish(files, LATER));
+    await one.install();
+    w.server.set('original/index.html', '<game newer>');
+    expect(await one.get('original/', 'navigate')).toBe('<game newer>');
+    w.state.offline = true;
+    expect(await one.get('original/', 'navigate')).toBe('<game v1>');
+    expect(await one.get('original/?keep=1', 'navigate')).toBe('<game v1>');
+    expect(await one.get('', 'navigate')).toBe('<v1>');
+  });
+
+  test('缓存里的一版只给要过它的那个页面', async () => {
+    const w = world();
+    const files = { ...FIRST, 'original/index.html': '<game v1>' };
+    const one = w.run(w.publish(files, LATER));
+    await one.install();
+    w.server.set('index.html', '<hub newer>');
+    w.server.set('original/index.html', '<broken>');
+    const answers: unknown[] = [];
+    const port = { postMessage: (message: unknown) => answers.push(message) };
+    await one.message({ type: 'use-stored', url: `${ROOT}original/?keep=1` }, [port]);
+    expect(answers).toEqual([true]);
+    expect(await one.get('', 'navigate')).toBe('<hub newer>');
+    expect(await one.get('original/', 'navigate')).toBe('<game v1>');
+    expect(await one.get('original/', 'navigate')).toBe('<broken>');
+    await one.message({ type: 'use-stored', url: `${ROOT}nothing/` }, [port]);
+    expect(answers).toEqual([true, false]);
+  });
+
   test('页面要过以后，下一次打开给缓存里的一版，再下一次照常取服务器上的', async () => {
     const w = world();
     const one = w.run(w.publish(FIRST, LATER));
@@ -229,7 +260,7 @@ describe('装上和取文件', () => {
     w.server.set('index.html', '<broken>');
     const answers: unknown[] = [];
     const port = { postMessage: (message: unknown) => answers.push(message) };
-    await one.message({ type: 'use-stored' }, [port]);
+    await one.message({ type: 'use-stored', url: ROOT }, [port]);
     expect(answers).toEqual([true]);
     expect(await one.get('index.html')).toBe('<broken>');
     expect(await one.get('', 'navigate')).toBe('<v1>');

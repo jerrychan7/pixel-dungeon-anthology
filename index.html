@@ -25,9 +25,10 @@
     -->
     <script>
       {
-        const KEY = 'pd-entry-reloaded';
+        // 按页面路径分开记：同一个标签页里各页面的次数互不影响。
+        const KEY = `pd-entry-reloaded:${location.pathname}`;
         let failed = false;
-        // 先让浏览器不经缓存取一次 index.html，再重新载入。服务器连上了却不应答时最多等 4 秒，免得一直空白。
+        // 先让浏览器不经缓存取一次本页的 HTML，再重新载入。服务器连上了却不应答时最多等 4 秒，免得一直空白。
         const reload = () => {
           fetch(location.href, { cache: 'reload', signal: AbortSignal.timeout(4000) })
             .catch(() => {})
@@ -98,7 +99,7 @@
             const { port1, port2 } = new MessageChannel();
             port1.onmessage = (event) => resolve(event.data === true);
             setTimeout(() => resolve(false), 2000);
-            worker.postMessage({ type: 'use-stored' }, [port2]);
+            worker.postMessage({ type: 'use-stored', url: location.href }, [port2]);
           });
         addEventListener(
           'error',

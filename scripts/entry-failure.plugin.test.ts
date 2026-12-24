@@ -53,6 +53,7 @@ function fail(languages: string[]): FakeElement {
     Intl,
     HTMLScriptElement,
     navigator: { languages },
+    location: { pathname: '/original/' },
     sessionStorage: { getItem: () => '2', setItem() {}, removeItem() {} },
     document: {
       readyState: 'complete',

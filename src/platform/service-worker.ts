@@ -129,6 +129,23 @@ async function matches(scope: WorkerScope, response: Response, file: WorkerFile)
   return Array.from(digest, (byte) => byte.toString(16).padStart(2, '0')).join('') === file.digest;
 }
 
+/** 目录里当作页面的文件名。 */
+const INDEX = 'index.html';
+
+// 网址在清单里对应的路径：去掉查询串和部署根，目录的网址指它下面的 index.html。部署根外面的是 null。
+function pathOf(root: string, url: string): string | null {
+  const [address = ''] = url.split(/[?#]/);
+  if (!address.startsWith(root)) {
+    return null;
+  }
+  const path = address.slice(root.length);
+  return path === '' || path.endsWith('/') ? `${path}${INDEX}` : path;
+}
+
+function isPage(path: string): boolean {
+  return path === INDEX || path.endsWith(`/${INDEX}`);
+}
+
 export function serviceWorker(scope: WorkerScope, settings: WorkerSettings): void {
   const { prefix, version, files } = settings;
   const root = scope.registration.scope;
@@ -136,7 +153,6 @@ export function serviceWorker(scope: WorkerScope, settings: WorkerSettings): voi
   const own = `${prefix}${new URL(root).pathname}|`;
   const current = `${own}${version}`;
   const known = new Map(files.map((file) => [file.path, file]));
-  const INDEX = 'index.html';
   const hashed = (path: string): boolean => /^(assets|fonts|original-assets)\//.test(path);
   // 去掉文件名里的内容哈希。新旧两版里得到同一个结果的是同一个文件。
   const logical = (path: string): string => path.replace(/[.-][0-9a-f]{10}(?=\.\w+$)/, '');
@@ -258,13 +274,15 @@ export function serviceWorker(scope: WorkerScope, settings: WorkerSettings): voi
     return response;
   }
 
-  // 页面两次都取不到入口脚本时要过：下一次打开给缓存里完整的那一版。只管一次。
-  let storedPageUntil = 0;
+  // 页面两次都取不到入口脚本时要过：这个页面下一次打开给缓存里完整的那一版。只管一次。
+  let storedPage = { path: '', until: 0 };
 
-  async function openStored(event: MessageLike): Promise<void> {
-    const found = (await lookup(current, `${root}${INDEX}`)) !== undefined;
+  async function openStored(event: MessageLike, url: unknown): Promise<void> {
+    const path = typeof url === 'string' ? pathOf(root, url) : null;
+    const found =
+      path !== null && isPage(path) && (await lookup(current, `${root}${path}`)) !== undefined;
     if (found) {
-      storedPageUntil = Date.now() + STORED_PAGE_MS;
+      storedPage = { path, until: Date.now() + STORED_PAGE_MS };
     }
     event.ports[0]?.postMessage(found);
   }
@@ -279,19 +297,18 @@ export function serviceWorker(scope: WorkerScope, settings: WorkerSettings): voi
 
   function onFetch(event: FetchLike): void {
     const { request } = event;
-    const [address = ''] = request.url.split(/[?#]/);
-    if (request.method !== 'GET' || !address.startsWith(root)) {
+    const path = pathOf(root, request.url);
+    if (request.method !== 'GET' || path === null) {
       return;
     }
-    const path = address.slice(root.length) || INDEX;
     if (hashed(path)) {
       event.respondWith(stored(event, path));
     } else if (known.has(path)) {
       const url = `${root}${path}`;
-      const page = path === INDEX && request.mode === 'navigate';
+      const page = isPage(path) && request.mode === 'navigate';
       const network = () => fresh(request.url, url, page ? PAGE_TIMEOUT_MS : undefined);
-      if (page && Date.now() < storedPageUntil) {
-        storedPageUntil = 0;
+      if (page && path === storedPage.path && Date.now() < storedPage.until) {
+        storedPage = { path: '', until: 0 };
         event.respondWith(lookup(current, url).then((found) => found ?? network()));
       } else {
         event.respondWith(network());
@@ -354,7 +371,7 @@ export function serviceWorker(scope: WorkerScope, settings: WorkerSettings): voi
     } else if (type === 'language' && typeof code === 'string') {
       event.waitUntil(remember(code).catch(() => {}));
     } else if (type === 'use-stored') {
-      event.waitUntil(openStored(event));
+      event.waitUntil(openStored(event, Reflect.get(data, 'url')));
     }
   });
 }
