@@ -1,7 +1,6 @@
 // 这个页面用哪种语言：启动时选定，进游戏前载入。换语言不刷新页面：存档写完、新语言的译文和字体都下载到手
 // 以后一次换过去，再告诉登记过的代码按新语言重建。图片、声音、画布和设置都不重新载入。新写的。
 
-import { SaveSlowError } from '@platform/SaveStorage';
 import list, { manifest } from 'virtual:languages';
 import { language as shownLanguage, type Language, type Messages } from '@shared/i18n';
 import type { LanguageCode } from '@shared/languages';
@@ -18,6 +17,7 @@ import {
   probeLanguage,
   type Fetch,
 } from './load-language';
+import { waitForSaves } from './save-wait';
 
 const request: Fetch = (url, init) => fetch(url, init);
 
@@ -31,7 +31,6 @@ export const choices: readonly { readonly code: LanguageCode; readonly percent: 
 ];
 
 let wanted: Language = 'en';
-let flush: () => Promise<void> = () => Promise.resolve();
 let loading: Promise<boolean> | null = null;
 // 正在换语言：从点了一种语言到换过去、取消或者失败。
 let switching = false;
@@ -88,31 +87,17 @@ export async function languageReady(): Promise<Language> {
   return shownLanguage();
 }
 
-/** 存档打开以后登记怎样等它写完。 */
-export function setSaveFlush(wait: () => Promise<void>): void {
-  flush = wait;
-}
-
-/** 存档和下载各自最多等这么久。 */
+/** 下载最多等这么久。 */
 export const SWITCH_TIMEOUT_MS = 10_000;
 
 /** 存档没写成（写不进去，或者太久没写完）。原因在 cause 里。 */
 export class SwitchSaveError extends Error {}
 
-// 等存档写完；过了 SWITCH_TIMEOUT_MS 还没写完就抛错。写的那一步照常继续，只是不再等它。
-async function flushInTime(): Promise<void> {
-  let timer: ReturnType<typeof setTimeout> | undefined;
-  const late = new Promise<never>((_resolve, reject) => {
-    timer = setTimeout(() => {
-      reject(new SaveSlowError('存档很久没有写完。'));
-    }, SWITCH_TIMEOUT_MS);
-  });
+async function flushForSwitch(): Promise<void> {
   try {
-    await Promise.race([flush(), late]);
+    await waitForSaves();
   } catch (error) {
     throw new SwitchSaveError('存档没有写成。', { cause: error });
-  } finally {
-    clearTimeout(timer);
   }
 }
 
@@ -205,7 +190,7 @@ export async function switchLanguage(
   try {
     release = hold();
     const [, ready] = await Promise.all([
-      flushInTime(),
+      flushForSwitch(),
       download(code, null, stop).then((result) => {
         progress.downloaded = true;
         downloaded();
@@ -233,7 +218,7 @@ export async function switchLanguage(
 
 /** 页面是旧版本的，只能刷新。刷新以前等存档写完，写不成也照样刷新。 */
 export async function reloadPage(): Promise<void> {
-  await flushInTime().catch((error: unknown) => {
+  await waitForSaves().catch((error: unknown) => {
     console.error(error);
   });
   window.location.reload();

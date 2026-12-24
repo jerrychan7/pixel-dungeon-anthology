@@ -7,7 +7,6 @@ import {
   cancelRetry,
   onLanguageSwitched,
   retryLanguage,
-  setSaveFlush,
   startLanguage,
   SWITCH_TIMEOUT_MS,
   switchLanguage,
@@ -15,6 +14,7 @@ import {
   wantedLanguage,
 } from './language-session';
 import { LanguageStaleError } from './load-language';
+import { setSaveFlush } from './save-wait';
 
 // 页面上的东西只用到这几样。
 const faces = new Set<unknown>();
