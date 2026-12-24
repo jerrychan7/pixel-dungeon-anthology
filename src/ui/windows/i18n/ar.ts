@@ -9,6 +9,9 @@ export default {
     label: 'اللغة',
     saveFailed: 'تعذر حفظ اللعبة، لذلك لم تتغير اللغة.',
     unreviewed: 'لم يراجع بعضها متحدث أصلي',
+    cancel: 'إلغاء',
+    keep: 'عدم تغيير اللغة',
+    reload: 'تحديث الصفحة',
   },
   WndItem: {
     durability: 'المتانة',

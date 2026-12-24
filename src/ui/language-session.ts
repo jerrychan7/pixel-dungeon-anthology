@@ -1,12 +1,22 @@
-// 这个页面用哪种语言：启动时选定，进游戏前载入，换语言时先存档再刷新页面。新写的。
+// 这个页面用哪种语言：启动时选定，进游戏前载入。换语言不刷新页面：存档写完、新语言的译文和字体都下载到手
+// 以后一次换过去，再告诉登记过的代码按新语言重建。图片、声音、画布和设置都不重新载入。新写的。
 
 import { SaveSlowError } from '@platform/SaveStorage';
 import list, { manifest } from 'virtual:languages';
-import { language as shownLanguage, type Language } from '@shared/i18n';
+import { language as shownLanguage, type Language, type Messages } from '@shared/i18n';
 import type { LanguageCode } from '@shared/languages';
 import { appSettings } from './app-settings';
-import { chooseLanguage } from './apply-language';
-import { loadLanguage, probeLanguage, type Fetch, type Probe } from './load-language';
+import { chooseLanguage, useLanguage } from './apply-language';
+import { deployUrl } from './deploy-url';
+import { setFontLanguage } from './font-language';
+import { preparePixelFonts } from './load-fonts';
+import {
+  fetchMessages,
+  LanguageStaleError,
+  loadLanguage,
+  probeLanguage,
+  type Fetch,
+} from './load-language';
 
 const request: Fetch = (url, init) => fetch(url, init);
 
@@ -22,10 +32,13 @@ export const choices: readonly { readonly code: LanguageCode; readonly percent: 
 let wanted: Language = 'en';
 let flush: () => Promise<void> = () => Promise.resolve();
 let loading: Promise<boolean> | null = null;
-// 正在换语言：等存档写完到页面刷新之间。
+// 正在换语言：从点了一种语言到换过去、取消或者失败。
 let switching = false;
-// 提示被收起的次数。重试的结果回来时次数变了，就不再刷新页面。
+// 提示被收起的次数。重试的结果回来时次数变了，就不再换。
 let dismissals = 0;
+// 换过去的次数。重试的结果回来时次数变了，说明玩家另外选过了。
+let changes = 0;
+const listeners = new Set<() => void>();
 
 /** 玩家选的（或按浏览器挑的）语言。载入失败时界面是英文，这里仍是它。 */
 export function wantedLanguage(): Language {
@@ -44,6 +57,14 @@ export function startLanguage(search: string, preferred: readonly string[]): str
   loading = null;
   switching = false;
   return choice.search;
+}
+
+/** 换过语言以后调用 listener，这时取词、书写方向和字体已经是新语言的。返回撤销的办法。 */
+export function onLanguageSwitched(listener: () => void): () => void {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
 }
 
 function urlOf(language: Language): string | null {
@@ -71,8 +92,11 @@ export function setSaveFlush(wait: () => Promise<void>): void {
   flush = wait;
 }
 
-/** 换语言时最多按住页面这么久。 */
+/** 存档和下载各自最多等这么久。 */
 export const SWITCH_TIMEOUT_MS = 10_000;
+
+/** 存档没写成（写不进去，或者太久没写完）。原因在 cause 里。 */
+export class SwitchSaveError extends Error {}
 
 // 等存档写完；过了 SWITCH_TIMEOUT_MS 还没写完就抛错。写的那一步照常继续，只是不再等它。
 async function flushInTime(): Promise<void> {
@@ -84,54 +108,166 @@ async function flushInTime(): Promise<void> {
   });
   try {
     await Promise.race([flush(), late]);
+  } catch (error) {
+    throw new SwitchSaveError('存档没有写成。', { cause: error });
   } finally {
     clearTimeout(timer);
   }
 }
 
-/**
- * 存档写完才记下选择并刷新页面。hold 让玩家从现在起什么也动不了（在地牢里时还要先存档），
- * 返回放开的办法。刷新以前不放开；写不进去、或过了 SWITCH_TIMEOUT_MS 还没写完时放开并抛错，
- * 设置和页面都不动，以后写完了也不再换。
- * 已经在换时返回 false，什么也不做。
- */
-export async function switchLanguage(code: Language, hold: () => () => void): Promise<boolean> {
-  if (switching) {
-    return false;
-  }
-  switching = true;
-  let release: (() => void) | null = null;
+/** 中止 stop 时、或者过了 SWITCH_TIMEOUT_MS，下载中止，返回的 Promise 拒绝。 */
+async function download(
+  code: Language,
+  messages: Messages | null,
+  stop: AbortController,
+): Promise<{ messages: Messages; useFonts: () => void }> {
+  const timer = setTimeout(() => {
+    stop.abort(new Error('下载语言太久没有结果。'));
+  }, SWITCH_TIMEOUT_MS);
+  // 不认 signal 的那一步也不再等。
+  const stopped = new Promise<never>((_resolve, reject) => {
+    stop.signal.addEventListener('abort', () => {
+      const reason: unknown = stop.signal.reason;
+      reject(reason instanceof Error ? reason : new Error('下载中止了。', { cause: reason }));
+    });
+  });
+  const url = urlOf(code);
   try {
-    release = hold();
-    await flushInTime();
-    appSettings.setLanguage(code);
-    window.location.reload();
-    return true;
-  } catch (error) {
-    switching = false;
-    release?.();
-    throw error;
+    const [table, useFonts] = await Promise.race([
+      Promise.all([
+        messages ?? (url === null ? {} : fetchMessages(url, request, stop.signal)),
+        preparePixelFonts({
+          fonts: document.fonts,
+          urlOf: deployUrl,
+          Face: FontFace,
+          code,
+          request: (path, init) => fetch(path, init),
+          signal: stop.signal,
+        }),
+      ]),
+      stopped,
+    ]);
+    return { messages: table, useFonts };
+  } finally {
+    clearTimeout(timer);
   }
 }
 
-/** 语言的提示收起了（玩家关掉，或进了地牢）：还没回来的重试不要再刷新页面。 */
+// 一次换过去。中间没有等待，页面画不出换到一半的样子。
+function apply(code: Language, messages: Messages, useFonts: () => void): void {
+  useFonts();
+  setFontLanguage(code);
+  useLanguage(code, messages, document.documentElement);
+  wanted = code;
+  loading = Promise.resolve(true);
+  changes += 1;
+  for (const listener of listeners) {
+    listener();
+  }
+}
+
+export interface SwitchSteps {
+  /** 让玩家从现在起动不了地牢（在地牢里时还要先存档），返回放开的办法。 */
+  readonly hold: () => () => void;
+  /** 玩家点取消时中止。下载完以后中止不起作用。 */
+  readonly signal: AbortSignal;
+  /** 下载完了，从这里起取消不了。 */
+  readonly downloaded: () => void;
+}
+
+/**
+ * 存档写完、译文和字体都下载到手以后记下选择并换过去。换过去以前调用放开的办法。
+ * 换过去了返回 true。已经在换、或者取消了返回 false，语言和设置都不动。
+ * 存档没写成时抛 SwitchSaveError，下载的文件不在了抛 LanguageStaleError，别的下载失败抛别的错。
+ */
+export async function switchLanguage(
+  code: Language,
+  { hold, signal, downloaded }: SwitchSteps,
+): Promise<boolean> {
+  if (switching || signal.aborted) {
+    return false;
+  }
+  switching = true;
+  const stop = new AbortController();
+  const progress: { downloaded: boolean; cancelled: boolean } = {
+    downloaded: false,
+    cancelled: false,
+  };
+  const cancel = () => {
+    if (!progress.downloaded) {
+      progress.cancelled = true;
+      stop.abort(signal.reason);
+    }
+  };
+  signal.addEventListener('abort', cancel);
+  let release: (() => void) | null = null;
+  try {
+    release = hold();
+    const [, ready] = await Promise.all([
+      flushInTime(),
+      download(code, null, stop).then((result) => {
+        progress.downloaded = true;
+        downloaded();
+        return result;
+      }),
+    ]);
+    appSettings.setLanguage(code);
+    release();
+    release = null;
+    apply(code, ready.messages, ready.useFonts);
+    return true;
+  } catch (error) {
+    // 有一样失败了，另一样还在下载的话不用下了。
+    stop.abort(error);
+    if (progress.cancelled) {
+      return false;
+    }
+    throw error;
+  } finally {
+    signal.removeEventListener('abort', cancel);
+    release?.();
+    switching = false;
+  }
+}
+
+/** 页面是旧版本的，只能刷新。刷新以前等存档写完，写不成也照样刷新。 */
+export async function reloadPage(): Promise<void> {
+  await flushInTime().catch((error: unknown) => {
+    console.error(error);
+  });
+  window.location.reload();
+}
+
+/** 语言的提示收起了（玩家关掉、进了地牢，或者换了语言）：还没回来的重试不要再换。 */
 export function cancelRetry(): void {
   dismissals += 1;
 }
 
-/**
- * 启动时没载到语言文件，再试一次。下载得到、提示又没有收起过，才存档、等写完、刷新页面；不改设置。
- */
-export async function retryLanguage(save: () => void): Promise<Probe> {
-  const before = dismissals;
-  const result = await probeLanguage(wanted, import.meta.env.BASE_URL, manifest, request);
-  if (result === 'loaded' && dismissals === before) {
-    save();
-    await flush();
-    // 等写完的时候也可能收起了。
-    if (dismissals === before) {
-      window.location.reload();
-    }
+/** switched：换过去了；superseded：结果回来以前提示收起了，或者玩家另外选过语言。 */
+export type Retried = 'switched' | 'superseded' | 'stale' | 'failed';
+
+/** 启动时没载到语言文件，再试一次。下载得到就换过去，不改设置。 */
+export async function retryLanguage(): Promise<Retried> {
+  const before = [dismissals, changes];
+  const outdated = () => switching || before[0] !== dismissals || before[1] !== changes;
+  const code = wanted;
+  // 先重新取清单：部署了新版本时文件名会变。
+  const messages = await probeLanguage(code, import.meta.env.BASE_URL, manifest, request);
+  if (messages === 'stale' || messages === 'failed') {
+    return messages;
   }
-  return result;
+  if (outdated()) {
+    return 'superseded';
+  }
+  try {
+    const ready = await download(code, messages, new AbortController());
+    if (outdated()) {
+      return 'superseded';
+    }
+    apply(code, ready.messages, ready.useFonts);
+    return 'switched';
+  } catch (error) {
+    console.error(error);
+    return error instanceof LanguageStaleError ? 'stale' : 'failed';
+  }
 }

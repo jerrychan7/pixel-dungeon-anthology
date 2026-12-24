@@ -38,7 +38,7 @@ export default {
     loadFailed: 'Nie udało się wczytać: {name}. Wyświetlany jest angielski.',
     retry: 'Ponów',
     retrying: 'Ponawianie…',
-    stillFailed: 'Nadal nie udało się wczytać: {name}. Sprawdź połączenie.',
+    connectionFailed: 'Nie udało się wczytać: {name}. Sprawdź połączenie.',
     refresh: 'Gra została zaktualizowana. Odśwież stronę.',
     close: 'Zamknij',
   },

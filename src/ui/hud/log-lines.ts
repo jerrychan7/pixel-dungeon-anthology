@@ -9,6 +9,9 @@ export const MAX_LINES = 3;
 export interface LogEntry {
   readonly kind: LogKind;
   readonly text: string;
+  /** 写下这段时的语言和书写方向。换了语言以后这段还是原来的字，照原来的方向显示。 */
+  readonly lang: string;
+  readonly dir: 'ltr' | 'rtl';
 }
 
 export interface LogState {
@@ -61,10 +64,16 @@ export function appendMessage(
 ): LogState {
   const text = sentence(message.text);
   const last = state.entries.at(-1);
+  const lang = language();
+  // 换语言前后的句子不接在一段里。
   const entries =
-    state.open && last !== undefined && last.kind === message.kind && linesOf(last.text) < MAX_LINES
-      ? [...state.entries.slice(0, -1), { kind: last.kind, text: join(last.text, text) }]
-      : [...state.entries, { kind: message.kind, text }];
+    state.open &&
+    last !== undefined &&
+    last.kind === message.kind &&
+    last.lang === lang &&
+    linesOf(last.text) < MAX_LINES
+      ? [...state.entries.slice(0, -1), { ...last, text: join(last.text, text) }]
+      : [...state.entries, { kind: message.kind, text, lang, dir: textDirection() }];
   let total = entries.reduce((sum, entry) => sum + linesOf(entry.text), 0);
   while (total > MAX_LINES) {
     total -= linesOf(entries.shift()?.text ?? '');

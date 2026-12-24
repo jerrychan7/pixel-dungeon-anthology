@@ -9,6 +9,9 @@ export default {
     label: '语言',
     saveFailed: '存档没有写成功，语言没有换。',
     unreviewed: '部分译文未经母语者审校',
+    cancel: '取消',
+    keep: '不换语言',
+    reload: '刷新页面',
   },
   WndItem: {
     durability: '耐久度',

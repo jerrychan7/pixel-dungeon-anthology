@@ -55,7 +55,7 @@ export default {
   'Language.retrying': {
     own: '自译，未经母语者审校',
   },
-  'Language.stillFailed': {
+  'Language.connectionFailed': {
     own: '自译，未经母语者审校',
   },
   'Language.refresh': {

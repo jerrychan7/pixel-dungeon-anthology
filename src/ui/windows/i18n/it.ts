@@ -9,6 +9,9 @@ export default {
     label: 'Lingua',
     saveFailed: 'Impossibile salvare la partita, quindi la lingua non è stata cambiata.',
     unreviewed: 'In parte non rivisto da madrelingua',
+    cancel: 'Annulla',
+    keep: 'Non cambiare lingua',
+    reload: 'Ricarica la pagina',
   },
   WndItem: {
     durability: 'Durabilità',

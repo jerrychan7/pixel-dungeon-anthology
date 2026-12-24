@@ -110,6 +110,13 @@ function unlockBadges(): void {
   Badges.validateDeathFromHunger();
 }
 
+function answerFetch(respond: () => Promise<Response>): void {
+  vi.stubGlobal('fetch', respond);
+  onCleanUp(() => {
+    vi.unstubAllGlobals();
+  });
+}
+
 function page(
   name: string,
   covers: Component | readonly Component[],
@@ -247,6 +254,27 @@ function otherPages(): Screen[] {
       after: async () => {
         await click('.pd-prefs');
         await click('.pd-settings button', -1);
+      },
+    }),
+    page('正在换语言的语言列表', 'LanguageList', title, {
+      after: async () => {
+        // 下载一直没有结果，停在换到一半的样子。收掉页面时下载中止。
+        answerFetch(() => new Promise<Response>(() => {}));
+        await click('.pd-lang');
+        await click('.pd-languages button', 1);
+      },
+    }),
+    page('换语言失败的窗口', 'WndDialog', title, {
+      after: async () => {
+        answerFetch(() => Promise.resolve(new Response('', { status: 500 })));
+        await click('.pd-lang');
+        await click('.pd-languages button', 1);
+        await vi.waitFor(() => {
+          if (document.querySelectorAll('dialog').length < 2) {
+            throw new Error('还没有失败');
+          }
+        });
+        await settle();
       },
     }),
     page('徽章页', ['BadgesScene', 'ExitButton'], badges, { prepare: earned }),

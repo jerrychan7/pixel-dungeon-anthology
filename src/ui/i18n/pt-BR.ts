@@ -38,7 +38,7 @@ export default {
     loadFailed: 'Não foi possível carregar {name}. Exibindo em inglês.',
     retry: 'Tentar de novo',
     retrying: 'Tentando de novo…',
-    stillFailed: 'Ainda não foi possível carregar {name}. Verifique sua conexão.',
+    connectionFailed: 'Não foi possível carregar {name}. Verifique sua conexão.',
     refresh: 'O jogo foi atualizado. Recarregue a página.',
     close: 'Fechar',
   },

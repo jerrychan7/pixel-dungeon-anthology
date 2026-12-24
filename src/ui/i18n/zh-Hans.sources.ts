@@ -43,7 +43,7 @@ export default {
   'Language.loadFailed': { own: '本项目自写的文字' },
   'Language.retry': { own: '本项目自写的文字' },
   'Language.retrying': { own: '本项目自写的文字' },
-  'Language.stillFailed': { own: '本项目自写的文字' },
+  'Language.connectionFailed': { own: '本项目自写的文字' },
   'Language.refresh': { own: '本项目自写的文字' },
   'Language.close': { own: '本项目自写的文字' },
   'App.pageTitle': { own: '沿用本项目原有的中文' },

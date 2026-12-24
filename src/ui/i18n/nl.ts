@@ -38,7 +38,7 @@ export default {
     loadFailed: 'Kan {name} niet laden. Engels wordt getoond.',
     retry: 'Opnieuw',
     retrying: 'Opnieuw proberen…',
-    stillFailed: 'Kan {name} nog steeds niet laden. Controleer je verbinding.',
+    connectionFailed: 'Kan {name} niet laden. Controleer je verbinding.',
     refresh: 'Het spel is bijgewerkt. Vernieuw de pagina.',
     close: 'Sluiten',
   },

@@ -9,6 +9,9 @@ export default {
     label: 'Dil',
     saveFailed: 'Oyun kaydedilemediği için dil değiştirilmedi.',
     unreviewed: 'Bir kısmını anadili konuşan biri incelemedi',
+    cancel: 'İptal',
+    keep: 'Dili değiştirme',
+    reload: 'Sayfayı yenile',
   },
   WndItem: { durability: 'Dayanıklılık' },
   WndHero: {

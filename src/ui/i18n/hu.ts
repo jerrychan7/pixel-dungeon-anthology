@@ -38,7 +38,7 @@ export default {
     loadFailed: 'Nem sikerült betölteni: {name}. Angolul jelenik meg.',
     retry: 'Újra',
     retrying: 'Újrapróbálás…',
-    stillFailed: 'Továbbra sem sikerült betölteni: {name}. Ellenőrizd a kapcsolatot.',
+    connectionFailed: 'Nem sikerült betölteni: {name}. Ellenőrizd a kapcsolatot.',
     refresh: 'A játék frissült. Kérlek, töltsd újra az oldalt.',
     close: 'Bezárás',
   },

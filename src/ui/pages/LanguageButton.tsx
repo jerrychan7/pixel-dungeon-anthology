@@ -5,6 +5,7 @@
 import { ENGLISH_LANGUAGE_WORD } from '@shared/languages';
 import { t } from '@ui/windows/i18n';
 import icon from 'virtual:language-icon';
+import { useSaid } from '../language-said';
 import { clickOnPress } from '../widgets/click';
 
 // 看不懂当前语言的玩家也要认得出这个按钮，所以名称里带上英文。
@@ -14,11 +15,12 @@ function accessibleName(): string {
 }
 
 export function LanguageButton(props: { onClick: () => void }) {
+  const said = useSaid();
   return (
     <button
       type="button"
       class="pd-lang"
-      aria-label={accessibleName()}
+      aria-label={said(accessibleName)}
       {...clickOnPress(() => {
         props.onClick();
       })}

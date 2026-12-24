@@ -29,11 +29,6 @@ body {
   background: #000;
 }
 
-/* 换语言等存档写完时盖住整个页面的空对话框，只为让下面的东西点不到。 */
-.switching-block {
-  opacity: 0;
-}
-
 .bottom-notices {
   position: fixed;
   inset-inline: 0;

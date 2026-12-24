@@ -9,6 +9,9 @@ export default {
     label: 'Sprache',
     saveFailed: 'Speichern fehlgeschlagen, daher wurde die Sprache nicht geändert.',
     unreviewed: 'Teils nicht von Muttersprachlern geprüft',
+    cancel: 'Abbrechen',
+    keep: 'Sprache nicht ändern',
+    reload: 'Seite neu laden',
   },
   WndItem: {
     durability: 'Haltbarkeit',

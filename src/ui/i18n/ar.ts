@@ -38,7 +38,7 @@ export default {
     loadFailed: 'تعذر تحميل {name}. تُعرض الإنجليزية.',
     retry: 'إعادة المحاولة',
     retrying: 'جارٍ إعادة المحاولة…',
-    stillFailed: 'ما زال تحميل {name} متعذرًا. تحقق من اتصالك.',
+    connectionFailed: 'تعذّر تحميل {name}. تحقق من اتصالك.',
     refresh: 'حُدّثت اللعبة. يرجى تحديث الصفحة.',
     close: 'إغلاق',
   },

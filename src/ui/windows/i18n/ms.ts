@@ -9,6 +9,9 @@ export default {
     label: 'Bahasa',
     saveFailed: 'Permainan tidak dapat disimpan, jadi bahasa tidak ditukar.',
     unreviewed: 'Sebahagian belum disemak penutur asli',
+    cancel: 'Batal',
+    keep: 'Jangan tukar bahasa',
+    reload: 'Muat semula halaman',
   },
   WndItem: {
     durability: 'Ketahanan',

@@ -166,3 +166,28 @@ describe('快捷栏能不能用在英雄重新准备好时重读', () => {
     expect(hud.quickslots().first.usable).toBe(false);
   });
 });
+
+describe('换语言', () => {
+  it('首领横幅不再放，游戏结束的横幅留着', () => {
+    const hud = createHud({
+      queries: {
+        hud: () => ({ exit: { known: false, cell: 0 } }) as HudView,
+        heroBuffs: () => [],
+        quickslots: () => ({}) as ReturnType<HudDeps['queries']['quickslots']>,
+        adjacentEnemies: () => [],
+        visibleEnemy: () => null,
+      },
+      input: {} as HudDeps['input'],
+      scene: {} as HudDeps['scene'],
+      random: () => 0,
+    });
+    const after = (kind: 'bossSlain' | 'gameOver') => {
+      hud.handle({ kind });
+      hud.retranslate();
+      flush();
+      return hud.banner()?.kind;
+    };
+    expect(after('bossSlain')).toBeUndefined();
+    expect(after('gameOver')).toBe('gameOver');
+  });
+});

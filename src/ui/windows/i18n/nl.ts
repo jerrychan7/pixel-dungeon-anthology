@@ -9,6 +9,9 @@ export default {
     label: 'Taal',
     saveFailed: 'Het spel kon niet worden opgeslagen, dus de taal is niet gewijzigd.',
     unreviewed: 'Deels niet nagekeken door een moedertaalspreker',
+    cancel: 'Annuleren',
+    keep: 'Taal niet wijzigen',
+    reload: 'Pagina vernieuwen',
   },
   WndItem: {
     durability: 'Duurzaamheid',

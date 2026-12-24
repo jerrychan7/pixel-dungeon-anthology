@@ -38,7 +38,7 @@ export default {
     loadFailed: 'Không tải được {name}. Đang hiển thị tiếng Anh.',
     retry: 'Thử lại',
     retrying: 'Đang thử lại…',
-    stillFailed: 'Vẫn không tải được {name}. Hãy kiểm tra kết nối.',
+    connectionFailed: 'Không tải được {name}. Hãy kiểm tra kết nối.',
     refresh: 'Trò chơi đã được cập nhật. Hãy tải lại trang.',
     close: 'Đóng',
   },

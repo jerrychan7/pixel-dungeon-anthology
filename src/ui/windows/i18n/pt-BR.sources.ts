@@ -12,6 +12,15 @@ export default {
   'Language.saveFailed': {
     own: '自译，未经母语者审校',
   },
+  'Language.cancel': {
+    own: '自译，未经母语者审校',
+  },
+  'Language.keep': {
+    own: '自译，未经母语者审校',
+  },
+  'Language.reload': {
+    own: '自译，未经母语者审校',
+  },
   'WndItem.durability': {
     own: '自译，未经母语者审校',
   },

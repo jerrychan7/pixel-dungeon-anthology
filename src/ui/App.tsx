@@ -3,9 +3,14 @@
  * 应用的最外层：启动过程中显示进度和失败原因，启动完成后放上画布。
  *
  * 现在是哪一页记在 page 里，打开网页先到标题页。拱门背景放在这一层，菜单类的页面之间换页时不重建。
+ *
+ * 换语言时页面不刷新：写着字的部分包在 Relabel 里，按新语言重建，页面还是原来那一页，开着的窗口收起。
+ * 标题页和地牢画面不重建，只换上面的字。
+ * 地牢页不重建，它的画面自己按新语言重建这一局，见 [game-view.ts](/src/ui/game-view.ts)。图片和画布留着。
  */
 import { FAILURE } from './failure-messages';
 import { t } from './i18n';
+import type { JSX } from '@solidjs/web';
 import { createSignal, Errored, Match, onSettled, Show, Switch } from 'solid-js';
 import { GameInput } from '@logic/GameInput';
 import { requireCompression } from '@shared/encode-png';
@@ -20,7 +25,7 @@ import { BottomNotices } from './BottomNotices';
 import { imageNames } from './image-names';
 import { deployUrl } from './deploy-url';
 import { createLanguageFailure } from './language-failure';
-import { languageReady, setSaveFlush } from './language-session';
+import { languageReady, onLanguageSwitched, setSaveFlush } from './language-session';
 import { loadInterfaceFonts } from './load-interface-fonts';
 import { loadUiFonts } from './load-fonts';
 import { resetGlyphFonts } from '@render/scenes/fonts';
@@ -36,6 +41,7 @@ import { StartScene } from './pages/StartScene';
 import { StoryPages } from './pages/StoryPages';
 import { TitleScene, type TitleTarget } from './pages/TitleScene';
 import { prepareLogic } from './prepare-logic';
+import { fitPageScale } from './page-scale';
 import { createStartup, failed, type StartupState } from './startup';
 import { provideAssets } from './widgets/assets';
 import { installChrome } from './widgets/chrome';
@@ -93,11 +99,71 @@ function useSpoken(): () => boolean {
   return spoken;
 }
 
+// at 变了就把里面的内容拆掉重建，里面取的话才是新语言的。
+function Relabel(props: { at: number; children: () => JSX.Element }) {
+  return (
+    <Show when={props.at} keyed>
+      {(_at) => props.children()}
+    </Show>
+  );
+}
+
+// 换过几次语言，从 1 数起。换了以后改页面标题，再调用 switched。
+function useSwitches(switched: () => void): () => number {
+  const [switches, setSwitches] = createSignal(1);
+  onSettled(() =>
+    onLanguageSwitched(() => {
+      document.title = t('App.pageTitle');
+      switched();
+      setSwitches((count) => count + 1);
+    }),
+  );
+  return switches;
+}
+
 function Waiting() {
   return (
     <main>
       <progress aria-hidden="true" />
     </main>
+  );
+}
+
+// 还没进游戏的几个阶段。
+function StartupPhase(props: { state: StartupState; onRetry: () => void }) {
+  const failure = () => (props.state.phase === 'failed' ? props.state : null);
+  const progress = () => (props.state.phase === 'loading' ? props.state : null);
+  return (
+    <Switch>
+      <Match when={props.state.phase === 'opening'}>
+        <main>
+          <p role="status">{t('App.readingSaves')}</p>
+        </main>
+      </Match>
+      <Match when={progress()}>
+        {(current) => (
+          <main>
+            <p role="status">{t('App.loadingImages')}</p>
+            <progress
+              value={current().done}
+              max={current().total}
+              aria-label={t('App.imageProgress')}
+            />
+          </main>
+        )}
+      </Match>
+      <Match when={failure()}>
+        {(current) => (
+          <main>
+            <p role="alert">{current().message()}</p>
+            <p>{current().detail?.()}</p>
+            <button type="button" hidden={!current().retry} onClick={props.onRetry}>
+              {t('App.retry')}
+            </button>
+          </main>
+        )}
+      </Match>
+    </Switch>
   );
 }
 
@@ -125,16 +191,19 @@ export default function App() {
         setSaveFlush(() => saves.flush());
       },
       loadImages: async (onProgress) => {
-        // 语言、字体和图片同时下载；字体等语言定下来就开始。
+        // 语言、字体和图片同时下载；字体等语言定下来就开始。外框的切图和语言无关，图片到了就做。
         const [, , waitFonts] = await Promise.all([
-          images.load(imageNames(), onProgress).finally(() => {
-            atlas.release();
-          }),
+          images
+            .load(imageNames(), onProgress)
+            .finally(() => {
+              atlas.release();
+            })
+            .then(() => installChrome(document)),
           languageFailure.load(),
           startFonts(),
         ]);
         // 字体在进页面以前载好，页面第一次画出来就是它。
-        await Promise.all([installChrome(document), waitFonts()]);
+        await waitFonts();
       },
     },
     setState,
@@ -192,127 +261,123 @@ export default function App() {
     go(target === 'start' ? { kind: target, error: null } : { kind: target });
   };
 
+  // 按旧语言拼好存下来的话清掉。
+  const switches = useSwitches(() => {
+    // 字号跟着语言。地牢里按画面的倍数另算，见 game-view.ts。
+    if (page().kind !== 'dungeon') {
+      fitPageScale(settings.scaleUp());
+    }
+    // 重建出来的页面不再从黑色淡入一次。
+    setFading(false);
+    setNotice('');
+    setPage((current) =>
+      current.kind === 'start' && current.error !== null ? { ...current, error: null } : current,
+    );
+    languageFailure.dismiss();
+  });
+
   const slow = () => {
     const current = state();
     return (current.phase === 'opening' || current.phase === 'loading') && current.slow === true;
   };
-  const failure = () => {
-    const current = state();
-    return current.phase === 'failed' ? current : null;
-  };
-  const progress = () => {
-    const current = state();
-    return current.phase === 'loading' ? current : null;
-  };
-
   // 语言文件最长要等 8 秒，这期间放一个不带字的进度条。已经失败了就不等语言，先用英文。
   return (
-    <Show when={spoken() || failure() !== null} fallback={<Waiting />}>
-      <Switch>
-        <Match when={state().phase === 'ready'}>
-          <Errored
-            fallback={(error) => {
-              stopOnCrash(
-                error(),
-                () => {
-                  GameInput.save();
-                },
-                setState,
-              );
-              return null;
-            }}
-          >
-            <Archs
-              hidden={page().kind === 'dungeon' || page().kind === 'amulet'}
-              reversed={page().kind === 'surface'}
-            />
-            <div class={{ 'pd-fading': fading() }}>
-              <Show when={page().kind === 'title'}>
-                <TitleScene images={images} onOpen={open} />
-              </Show>
-              <Show when={startPage()} keyed>
-                {(current) => (
-                  <StartScene
-                    settings={settings}
-                    error={current.error}
-                    onLaunch={launch}
-                    onBack={toTitle}
+    <Show when={spoken() || state().phase === 'failed'} fallback={<Waiting />}>
+      <Show
+        when={state().phase === 'ready'}
+        fallback={
+          <Relabel at={switches()}>
+            {() => <StartupPhase state={state()} onRetry={begin} />}
+          </Relabel>
+        }
+      >
+        <Errored
+          fallback={(error) => {
+            stopOnCrash(
+              error(),
+              () => {
+                GameInput.save();
+              },
+              setState,
+            );
+            return null;
+          }}
+        >
+          <Archs
+            hidden={page().kind === 'dungeon' || page().kind === 'amulet'}
+            reversed={page().kind === 'surface'}
+          />
+          <div class={{ 'pd-fading': fading() }}>
+            {/* 标题页自己换字，不在 Relabel 里。 */}
+            <Show when={page().kind === 'title'}>
+              <TitleScene images={images} onOpen={open} />
+            </Show>
+            <Relabel at={switches()}>
+              {() => (
+                <>
+                  <Show when={startPage()} keyed>
+                    {(current) => (
+                      <StartScene
+                        settings={settings}
+                        error={current.error}
+                        onLaunch={launch}
+                        onBack={toTitle}
+                      />
+                    )}
+                  </Show>
+                  <Show when={page().kind === 'rankings'}>
+                    <RankingsScene onBack={toTitle} />
+                  </Show>
+                  <Show when={page().kind === 'badges'}>
+                    <BadgesScene onBack={toTitle} />
+                  </Show>
+                  <Show when={page().kind === 'about'}>
+                    <AboutScene onBack={toTitle} />
+                  </Show>
+                  <StoryPages
+                    page={page()}
+                    images={images}
+                    go={go}
+                    onError={(message, error) => {
+                      setState(failed(message, error, false));
+                    }}
                   />
-                )}
-              </Show>
-              <Show when={page().kind === 'rankings'}>
-                <RankingsScene onBack={toTitle} />
-              </Show>
-              <Show when={page().kind === 'badges'}>
-                <BadgesScene onBack={toTitle} />
-              </Show>
-              <Show when={page().kind === 'about'}>
-                <AboutScene onBack={toTitle} />
-              </Show>
-              <StoryPages
-                page={page()}
+                </>
+              )}
+            </Relabel>
+          </div>
+          <Show when={dungeonLaunch()} keyed>
+            {(current) => (
+              <DungeonPage
+                launch={current}
                 images={images}
-                go={go}
+                settings={settings}
+                onExit={exit}
                 onError={(message, error) => {
                   setState(failed(message, error, false));
                 }}
               />
-            </div>
-            <Show when={dungeonLaunch()} keyed>
-              {(current) => (
-                <DungeonPage
-                  launch={current}
-                  images={images}
-                  settings={settings}
-                  onExit={exit}
-                  onError={(message, error) => {
-                    setState(failed(message, error, false));
-                  }}
-                />
-              )}
-            </Show>
-          </Errored>
-        </Match>
-        <Match when={state().phase === 'opening'}>
-          <main>
-            <p role="status">{t('App.readingSaves')}</p>
-          </main>
-        </Match>
-        <Match when={progress()}>
-          {(current) => (
-            <main>
-              <p role="status">{t('App.loadingImages')}</p>
-              <progress
-                value={current().done}
-                max={current().total}
-                aria-label={t('App.imageProgress')}
-              />
-            </main>
-          )}
-        </Match>
-        <Match when={failure()}>
-          {(current) => (
-            <main>
-              <p role="alert">{current().message()}</p>
-              <p>{current().detail?.()}</p>
-              <button type="button" hidden={!current().retry} onClick={begin}>
-                {t('App.retry')}
-              </button>
-            </main>
-          )}
-        </Match>
-      </Switch>
-      <p class="slow-hint" role="status" hidden={!slow()}>
-        {t('App.slow')}
-      </p>
-      <BottomNotices
-        notice={notice()}
-        saveWarning={saveWarning()}
-        languageFailed={languageFailure.name()}
-        onCloseNotice={() => setNotice('')}
-        onCloseSaveWarning={() => setSaveWarning(false)}
-        onCloseLanguage={languageFailure.dismiss}
-      />
+            )}
+          </Show>
+        </Errored>
+      </Show>
+      <Relabel at={switches()}>
+        {() => (
+          <>
+            <p class="slow-hint" role="status" hidden={!slow()}>
+              {t('App.slow')}
+            </p>
+            <BottomNotices
+              notice={notice()}
+              saveWarning={saveWarning()}
+              languageFailed={languageFailure.name()}
+              onCloseNotice={() => setNotice('')}
+              onCloseSaveWarning={() => setSaveWarning(false)}
+              onCloseLanguage={languageFailure.dismiss}
+            />
+          </>
+        )}
+      </Relabel>
     </Show>
   );
 }

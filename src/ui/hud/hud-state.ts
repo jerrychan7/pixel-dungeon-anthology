@@ -158,6 +158,23 @@ export function createHud(deps: HudDeps) {
       }
     },
 
+    /**
+     * 换了语言：重新读查询给的文字。拾取、徽章、升级和首领横幅清掉，界面件重建时不再放一遍。
+     * 游戏结束的横幅留着，重新开局的按钮跟着它。
+     */
+    retranslate(): void {
+      current = queries.hud();
+      buffList = queries.heroBuffs();
+      setView(() => current);
+      setBuffs(() => buffList);
+      setFaded(() => []);
+      setQuickslots(() => queries.quickslots());
+      setPickup(null);
+      setBadge(null);
+      setLevelUps(0);
+      setBanner((shown) => (shown?.kind === 'gameOver' ? shown : null));
+    },
+
     /** notify 里调用。这里只读查询，不调用 GameInput。 */
     handle(event: GameEvent): void {
       if (event.kind === 'heroTurn') {

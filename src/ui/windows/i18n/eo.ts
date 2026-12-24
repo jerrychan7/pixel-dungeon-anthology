@@ -10,6 +10,9 @@ export default {
     label: 'Lingvo',
     saveFailed: 'Ne eblis konservi la ludon, do la lingvo ne estis ŝanĝita.',
     unreviewed: 'Parte ne kontrolita de denaska parolanto',
+    cancel: 'Nuligi',
+    keep: 'Ne ŝanĝi la lingvon',
+    reload: 'Reŝargi la paĝon',
   },
   WndItem: {
     durability: 'Fortikeco',

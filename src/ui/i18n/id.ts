@@ -38,7 +38,7 @@ export default {
     loadFailed: 'Tidak bisa memuat {name}. Menampilkan bahasa Inggris.',
     retry: 'Coba lagi',
     retrying: 'Mencoba lagi…',
-    stillFailed: 'Masih tidak bisa memuat {name}. Periksa koneksimu.',
+    connectionFailed: 'Tidak bisa memuat {name}. Periksa koneksimu.',
     refresh: 'Game sudah diperbarui. Muat ulang halaman.',
     close: 'Tutup',
   },

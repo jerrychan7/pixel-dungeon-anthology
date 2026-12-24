@@ -9,6 +9,9 @@ export default {
     label: 'Jazyk',
     saveFailed: 'Hru se nepodařilo uložit, takže se jazyk nezměnil.',
     unreviewed: 'Zčásti nezkontrolováno rodilým mluvčím',
+    cancel: 'Zrušit',
+    keep: 'Neměnit jazyk',
+    reload: 'Obnovit stránku',
   },
   WndItem: {
     durability: 'Výdrž',

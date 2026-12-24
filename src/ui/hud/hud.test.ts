@@ -122,3 +122,15 @@ it('不能点的工具按钮和快捷栏格子，长按不做事也不算处理�
   expect(longPressUnlessDisabled(false, run)).toBe(true);
   expect(run).toHaveBeenCalledTimes(1);
 });
+
+it('换语言以后的句子另起一段，原来那段不动', () => {
+  const one = () => 1;
+  const english = appendMessage(EMPTY_LOG, { kind: 'info', text: 'first' }, one);
+  setLanguage('ar');
+  const both = appendMessage(english, { kind: 'info', text: 'ثانيا' }, one);
+  setLanguage('en');
+  expect(both.entries.map(({ lang, dir, text }) => [lang, dir, text])).toEqual([
+    ['en', 'ltr', 'First.'],
+    ['ar', 'rtl', 'ثانيا.'],
+  ]);
+});

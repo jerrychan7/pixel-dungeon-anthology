@@ -38,7 +38,7 @@ export default {
     loadFailed: '{name}: nepodařilo se načíst. Zobrazuje se angličtina.',
     retry: 'Zkusit znovu',
     retrying: 'Zkouší se znovu…',
-    stillFailed: '{name}: stále se nedaří načíst. Zkontroluj připojení.',
+    connectionFailed: '{name}: nepodařilo se načíst. Zkontroluj připojení.',
     refresh: 'Hra byla aktualizována. Obnov prosím stránku.',
     close: 'Zavřít',
   },

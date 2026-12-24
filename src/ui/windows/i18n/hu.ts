@@ -9,6 +9,9 @@ export default {
     label: 'Nyelv',
     saveFailed: 'A játékot nem sikerült elmenteni, ezért a nyelv nem változott.',
     unreviewed: 'Részben anyanyelvi lektorálás nélkül',
+    cancel: 'Mégse',
+    keep: 'Ne változzon a nyelv',
+    reload: 'Oldal frissítése',
   },
   WndItem: {
     durability: 'Tartósság',

@@ -15,7 +15,7 @@ export function createLanguageFailure() {
       const wanted = wantedLanguage();
       setName(loaded || wanted === 'test' ? null : LANGUAGES[wanted].name);
     },
-    /** 收起提示，还没回来的重试也不再刷新页面。 */
+    /** 收起提示，还没回来的重试也不再换语言。 */
     dismiss(this: void): void {
       cancelRetry();
       setName(null);

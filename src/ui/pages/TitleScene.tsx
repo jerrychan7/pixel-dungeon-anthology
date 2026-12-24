@@ -1,4 +1,5 @@
 // 标题页。打开网页先到这里。
+// 换语言时这一页不拆掉重建，只把字换掉，淡入不重放，火把接着烧。
 // 原版的退出按钮网页版不放；左上角的两个按钮打开设置和语言列表。两个火把画在一块小画布上，见 Torches.tsx。
 // 对应 [TitleScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/TitleScene.java#TitleScene,TXT_PLAY,TXT_HIGHSCORES,TXT_BADGES,TXT_ABOUT,create,placeTorch,DashboardItem,SIZE,IMAGE_SIZE,image,label,createChildren,layout,onTouchDown,onTouchUp)。
 // 对应 [PrefsButton.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/PrefsButton.java#PrefsButton,image,createChildren,layout,onTouchDown,onTouchUp,onClick)。
@@ -15,6 +16,7 @@ import type { JSX } from '@solidjs/web';
 import { For, onSettled } from 'solid-js';
 import { version } from '../../../package.json';
 import { playSceneMusic } from '../audio';
+import { useSaid } from '../language-said';
 import { clickOnPress } from '../widgets/click';
 import { Icon } from '../widgets/Icon';
 import { WindowStack } from '../windows/window-stack';
@@ -45,6 +47,10 @@ export function TitleScene(props: {
   onOpen: (target: TitleTarget) => void;
 }) {
   const stack = new WindowStack<() => JSX.Element>(() => {});
+  // 打开着的窗口里是旧语言的字，换语言时收掉。
+  const said = useSaid(() => {
+    stack.clear();
+  });
 
   onSettled(() => {
     focusPage();
@@ -64,7 +70,7 @@ export function TitleScene(props: {
   return (
     <div class="pd-page pd-title-page">
       <h1 class="pd-logo">
-        <Icon rect={BannerSprites.PIXEL_DUNGEON} label={t('TitleScene.name')} />
+        <Icon rect={BannerSprites.PIXEL_DUNGEON} label={said(() => t('TitleScene.name'))} />
         <Icon rect={BannerSprites.PIXEL_DUNGEON_SIGNS} class="pd-signs" />
         <Torches images={props.images} />
       </h1>
@@ -79,7 +85,7 @@ export function TitleScene(props: {
               }, 'title')}
             >
               <Icon rect={gridRect(Assets.DASHBOARD, 32, item.image)} />
-              <span>{item.label()}</span>
+              <span>{said(item.label)}</span>
             </button>
           )}
         </For>
@@ -87,7 +93,7 @@ export function TitleScene(props: {
       <button
         type="button"
         class="pd-prefs"
-        aria-label={t('TitleScene.settings')}
+        aria-label={said(() => t('TitleScene.settings'))}
         {...clickOnPress(() => {
           stack.open({ label: windowText('WndSettings.label'), content: () => <WndSettings /> });
         })}

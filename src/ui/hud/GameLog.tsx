@@ -22,7 +22,13 @@ export function GameLog() {
   });
   return (
     <div class="pd-log" role="log">
-      <For each={logEntries()}>{(entry) => <p class={`pd-log-${entry.kind}`}>{entry.text}</p>}</For>
+      <For each={logEntries()}>
+        {(entry) => (
+          <p class={`pd-log-${entry.kind}`} lang={entry.lang}>
+            <bdi dir={entry.dir}>{entry.text}</bdi>
+          </p>
+        )}
+      </For>
       <p
         class="pd-log-probe"
         aria-hidden="true"

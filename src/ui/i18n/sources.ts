@@ -35,7 +35,7 @@ export const sources = {
   'Language.loadFailed': { own: '原版只有英文，没有载入语言这件事' },
   'Language.retry': { own: '原版只有英文，没有载入语言这件事' },
   'Language.retrying': { own: '原版只有英文，没有载入语言这件事' },
-  'Language.stillFailed': { own: '原版只有英文，没有载入语言这件事' },
+  'Language.connectionFailed': { own: '原版只有英文，没有载入语言这件事' },
   'Language.refresh': { own: '原版只有英文，没有载入语言这件事' },
   'Language.close': { own: '原版只有英文，没有载入语言这件事' },
   'App.pageTitle': { own: '原版没有这句话；本项目原来只写了中文，英文是这次自译的' },

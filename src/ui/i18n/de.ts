@@ -38,7 +38,7 @@ export default {
     loadFailed: '{name} konnte nicht geladen werden. Englisch wird angezeigt.',
     retry: 'Erneut',
     retrying: 'Neuer Versuch…',
-    stillFailed: '{name} konnte immer noch nicht geladen werden. Prüfe deine Verbindung.',
+    connectionFailed: '{name} konnte nicht geladen werden. Prüfe deine Verbindung.',
     refresh: 'Das Spiel wurde aktualisiert. Bitte lade die Seite neu.',
     close: 'Schließen',
   },

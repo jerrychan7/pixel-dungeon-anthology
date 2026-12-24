@@ -6,6 +6,9 @@ import type { en } from './en';
 export default {
   'Language.label': { own: '自译，未经母语者审校' },
   'Language.saveFailed': { own: '自译，未经母语者审校' },
+  'Language.cancel': { own: '自译，未经母语者审校' },
+  'Language.keep': { own: '自译，未经母语者审校' },
+  'Language.reload': { own: '自译，未经母语者审校' },
   'Language.unreviewed': { own: '自译，未经母语者审校' },
   'WndItem.durability': {
     from: ['shattered', 'windows.wndupgrade.durability'],

@@ -38,7 +38,7 @@ export default {
     loadFailed: '{name}載入失敗，先顯示英文。',
     retry: '重試',
     retrying: '正在重試……',
-    stillFailed: '{name}仍然載入失敗，請檢查網路連線。',
+    connectionFailed: '{name}載入失敗，請檢查網路連線。',
     refresh: '遊戲已更新，請重新整理頁面。',
     close: '關閉',
   },

@@ -35,7 +35,7 @@ export default {
     loadFailed: '{name} yüklenemedi. İngilizce gösteriliyor.',
     retry: 'Tekrar dene',
     retrying: 'Tekrar deneniyor…',
-    stillFailed: '{name} hâlâ yüklenemedi. Bağlantını kontrol et.',
+    connectionFailed: '{name} yüklenemedi. Bağlantını kontrol et.',
     refresh: 'Oyun güncellendi. Lütfen sayfayı yenile.',
     close: 'Kapat',
   },

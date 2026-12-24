@@ -163,7 +163,28 @@
   grid-template-columns: minmax(0, 1fr);
 }
 
-/* 解释星号的小字和「没有换成」那一句都占满一行。 */
+.pd-languages > .pd-button[aria-busy='true'] {
+  position: relative;
+}
+
+/* 原版地牢里表示忙的图标和转法。压在按钮末端的边框上，不占位置，按钮和字在它出现时都不动；
+   从右往左时在左端。 */
+.pd-languages-busy {
+  position: absolute;
+  inset-inline-end: calc(var(--px) * -1);
+  top: 50%;
+  display: flex;
+  translate: 0 -50%;
+  animation: pd-spin 0.5s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pd-languages-busy {
+    animation: none;
+  }
+}
+
+/* 解释星号的小字占满一行。 */
 .pd-languages p {
   grid-column: 1 / -1;
   margin: 0;

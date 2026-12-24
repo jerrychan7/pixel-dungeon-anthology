@@ -39,7 +39,7 @@ export default {
     loadFailed: 'Ne eblis ŝargi la lingvon {name}. Montriĝas la angla.',
     retry: 'Reprovi',
     retrying: 'Reprovado…',
-    stillFailed: 'Ankoraŭ ne eblis ŝargi la lingvon {name}. Kontrolu vian konekton.',
+    connectionFailed: 'Ne eblis ŝargi la lingvon {name}. Kontrolu vian konekton.',
     refresh: 'La ludo estis ĝisdatigita. Bonvolu reŝargi la paĝon.',
     close: 'Fermi',
   },

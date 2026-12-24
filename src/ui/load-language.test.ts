@@ -66,7 +66,7 @@ test('重试先重新取清单，再按清单里的文件名下载', async () =>
   const probe = (files: Readonly<Record<string, unknown>>) =>
     probeLanguage('zh-Hans', '/sub/', 'languages.json', serve(files));
   const manifest = { '/sub/languages.json': list };
-  expect(await probe({ ...manifest, '/sub/assets/new.json': {} })).toBe('loaded');
+  expect(await probe({ ...manifest, '/sub/assets/new.json': {} })).toEqual({});
   // 清单里的文件不在、清单里没有这种语言、清单不在：页面是旧版本的。
   expect(await probe(manifest)).toBe('stale');
   expect(await probe({ '/sub/languages.json': [] })).toBe('stale');

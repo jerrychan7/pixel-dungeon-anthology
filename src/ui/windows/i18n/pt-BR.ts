@@ -9,6 +9,9 @@ export default {
     label: 'Idioma',
     saveFailed: 'Não foi possível salvar o jogo, então o idioma não foi alterado.',
     unreviewed: 'Parte não revisada por um falante nativo',
+    cancel: 'Cancelar',
+    keep: 'Não mudar o idioma',
+    reload: 'Recarregar a página',
   },
   WndItem: {
     durability: 'Durabilidade',

@@ -19,7 +19,7 @@ test('载入五个字体，一个失败时报告、等的时候再下一次，�
     }
   }
   const wait = loadUiFonts(
-    { add: (face) => added.push(face) },
+    { add: (face) => added.push(face), delete: () => true },
     (file) => `/assets/${file}`,
     Face,
     () => {},
@@ -53,7 +53,7 @@ test('时限从开始等的时候算；一直不返回就放行，晚到了再�
   let lateCalls = 0;
   let done = false;
   const wait = loadUiFonts(
-    { add: (face: string) => added.push(face) },
+    { add: (face: string) => added.push(face), delete: () => true },
     (file) => file,
     Face,
     () => {
@@ -97,7 +97,7 @@ test.each([
     }
   }
   const wait = loadUiFonts(
-    { add: () => {} },
+    { add: () => {}, delete: () => {} },
     (file) => file,
     Face,
     () => {},

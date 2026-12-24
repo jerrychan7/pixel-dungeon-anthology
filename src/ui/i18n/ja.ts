@@ -38,7 +38,7 @@ export default {
     loadFailed: '{name}を読み込めませんでした。英語で表示します。',
     retry: '再試行',
     retrying: '再試行中…',
-    stillFailed: '{name}をまだ読み込めません。接続を確認してください。',
+    connectionFailed: '{name}を読み込めませんでした。接続を確認してください。',
     refresh: 'ゲームが更新されました。ページを再読み込みしてください。',
     close: '閉じる',
   },

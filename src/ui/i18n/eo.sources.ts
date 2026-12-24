@@ -34,7 +34,7 @@ export default {
   'Language.loadFailed': { own: '自译，未经母语者审校' },
   'Language.retry': { own: '自译，未经母语者审校' },
   'Language.retrying': { own: '自译，未经母语者审校' },
-  'Language.stillFailed': { own: '自译，未经母语者审校' },
+  'Language.connectionFailed': { own: '自译，未经母语者审校' },
   'Language.refresh': { own: '自译，未经母语者审校' },
   'Language.close': ['shattered', 'windows.wndsupportprompt.close'],
   'App.pageTitle': { own: '自译，未经母语者审校' },

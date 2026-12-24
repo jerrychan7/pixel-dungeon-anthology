@@ -38,7 +38,7 @@ export default {
     loadFailed: 'Kunde inte läsa in {name}. Visar engelska.',
     retry: 'Försök igen',
     retrying: 'Försöker igen…',
-    stillFailed: 'Kunde fortfarande inte läsa in {name}. Kontrollera anslutningen.',
+    connectionFailed: 'Kunde inte läsa in {name}. Kontrollera anslutningen.',
     refresh: 'Spelet har uppdaterats. Ladda om sidan.',
     close: 'Stäng',
   },

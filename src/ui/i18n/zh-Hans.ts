@@ -38,7 +38,7 @@ export default {
     loadFailed: '{name}没有载入成功，先显示英文。',
     retry: '重试',
     retrying: '正在重试……',
-    stillFailed: '{name}还是没有载入成功，请检查网络。',
+    connectionFailed: '{name}没有载入成功，请检查网络。',
     refresh: '游戏更新过了，请刷新页面。',
     close: '关闭',
   },

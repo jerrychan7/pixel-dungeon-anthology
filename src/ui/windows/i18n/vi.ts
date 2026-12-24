@@ -9,6 +9,9 @@ export default {
     label: 'Ngôn ngữ',
     saveFailed: 'Không lưu được trò chơi nên chưa đổi ngôn ngữ.',
     unreviewed: 'Một phần chưa được người bản ngữ rà soát',
+    cancel: 'Hủy',
+    keep: 'Không đổi ngôn ngữ',
+    reload: 'Tải lại trang',
   },
   WndItem: {
     durability: 'Độ bền',

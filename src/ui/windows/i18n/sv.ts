@@ -9,6 +9,9 @@ export default {
     label: 'Språk',
     saveFailed: 'Kunde inte spara spelet, så språket ändrades inte.',
     unreviewed: 'Delvis inte granskad av någon med språket som modersmål',
+    cancel: 'Avbryt',
+    keep: 'Byt inte språk',
+    reload: 'Ladda om sidan',
   },
   WndItem: {
     durability: 'Hållbarhet',

@@ -10,8 +10,22 @@ export type Fetch = (
   init: { signal: AbortSignal; cache?: 'no-cache' },
 ) => Promise<{ readonly ok: boolean; readonly status: number; json(): Promise<unknown> }>;
 
-export async function fetchMessages(url: string, request: Fetch): Promise<Messages> {
-  const response = await request(url, { signal: AbortSignal.timeout(LANGUAGE_TIMEOUT_MS) });
+/** 文件不在了（404）：页面是旧版本的，再下载也没用。 */
+export class LanguageStaleError extends Error {}
+
+/** signal 中止时下载一起中止。 */
+export async function fetchMessages(
+  url: string,
+  request: Fetch,
+  signal?: AbortSignal,
+): Promise<Messages> {
+  const timeout = AbortSignal.timeout(LANGUAGE_TIMEOUT_MS);
+  const response = await request(url, {
+    signal: signal === undefined ? timeout : AbortSignal.any([signal, timeout]),
+  });
+  if (response.status === 404) {
+    throw new LanguageStaleError(`语言文件 ${url} 不在了。`);
+  }
   if (!response.ok) {
     throw new Error(`语言文件 ${url} 返回 ${response.status}。`);
   }
@@ -46,8 +60,8 @@ export async function loadLanguage(
   }
 }
 
-/** loaded：现在下载得到；stale：文件不在了，页面是旧版本的；failed：连不上或内容不对。 */
-export type Probe = 'loaded' | 'stale' | 'failed';
+/** 下载到的译文；stale：文件不在了，页面是旧版本的；failed：连不上或内容不对。 */
+export type Probe = Messages | 'stale' | 'failed';
 
 /** 清单里这种语言的文件路径；清单里没有时是 null。 */
 function fileIn(list: unknown, language: Language): string | null {
@@ -89,7 +103,7 @@ export async function probeLanguage(
     if (!response.ok) {
       return response.status === 404 ? 'stale' : 'failed';
     }
-    return parseMessages(await response.json()) === null ? 'failed' : 'loaded';
+    return parseMessages(await response.json()) ?? 'failed';
   } catch (error) {
     console.error(error);
     return 'failed';

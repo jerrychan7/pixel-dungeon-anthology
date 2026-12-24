@@ -1,17 +1,8 @@
 // 启动时语言文件没载到的提示：可以重试，可以关掉。新写的。
 
 import { createSignal, Show } from 'solid-js';
-import { GameInput } from '@logic/GameInput';
 import { t } from './i18n';
 import { retryLanguage } from './language-session';
-import { settingsGame } from './windows/settings-game';
-
-// 刷新页面以前，在地牢里时先存档。
-function saveGame(): void {
-  if (settingsGame() !== null) {
-    GameInput.save();
-  }
-}
 
 type Status = 'failed' | 'retrying' | 'stillFailed' | 'stale';
 
@@ -20,7 +11,7 @@ function message(status: Status, name: string): string {
     case 'retrying':
       return t('Language.retrying');
     case 'stillFailed':
-      return t('Language.stillFailed', { name });
+      return t('Language.connectionFailed', { name });
     case 'stale':
       return t('Language.refresh');
     case 'failed':
@@ -33,11 +24,13 @@ export function LanguageNotice(props: { name: string | null; onClose: () => void
   const [status, setStatus] = createSignal<Status>('failed');
   const retry = () => {
     setStatus('retrying');
-    retryLanguage(saveGame).then(
+    retryLanguage().then(
       (result) => {
-        // 载到了的话页面正在刷新。
-        if (result !== 'loaded') {
+        // 换过去了的话这一条会跟着重建。
+        if (result === 'stale' || result === 'failed') {
           setStatus(result === 'stale' ? 'stale' : 'stillFailed');
+        } else if (result === 'superseded') {
+          setStatus('failed');
         }
       },
       (error: unknown) => {

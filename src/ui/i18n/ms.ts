@@ -38,7 +38,7 @@ export default {
     loadFailed: 'Tidak dapat memuatkan {name}. Memaparkan bahasa Inggeris.',
     retry: 'Cuba lagi',
     retrying: 'Mencuba lagi…',
-    stillFailed: 'Masih tidak dapat memuatkan {name}. Semak sambungan anda.',
+    connectionFailed: 'Tidak dapat memuatkan {name}. Semak sambungan anda.',
     refresh: 'Permainan telah dikemas kini. Sila muat semula halaman.',
     close: 'Tutup',
   },

@@ -54,7 +54,7 @@ export function createSettings(store: Store | null) {
     return Number.isInteger(value) ? value : 0;
   };
   return {
-    /** 界面语言，没存过时是 null。改了以后刷新页面生效。 */
+    /** 界面语言，没存过时是 null。换语言时由 language-session.ts 写。 */
     language: (): string | null => get(LANGUAGE),
     setLanguage: (value: string): void => {
       put(LANGUAGE, value);

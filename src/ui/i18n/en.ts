@@ -56,7 +56,7 @@ export const en = {
     loadFailed: "Couldn't load {name}. Showing English.",
     retry: 'Retry',
     retrying: 'Retrying…',
-    stillFailed: "Still couldn't load {name}. Check your connection.",
+    connectionFailed: "Couldn't load {name}. Check your connection.",
     refresh: 'The game has been updated. Please refresh the page.',
     close: 'Close',
   },

@@ -38,7 +38,7 @@ export default {
     loadFailed: 'לא ניתן לטעון את {name}. מוצגת אנגלית.',
     retry: 'ניסיון נוסף',
     retrying: 'מתבצע ניסיון נוסף…',
-    stillFailed: 'עדיין לא ניתן לטעון את {name}. יש לבדוק את החיבור.',
+    connectionFailed: 'לא ניתן לטעון את {name}. יש לבדוק את החיבור.',
     refresh: 'המשחק עודכן. יש לרענן את הדף.',
     close: 'סגירה',
   },

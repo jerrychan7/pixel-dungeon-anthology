@@ -38,7 +38,7 @@ export default {
     loadFailed: '{name}을(를) 불러오지 못했습니다. 영어로 표시합니다.',
     retry: '다시 시도',
     retrying: '다시 시도 중…',
-    stillFailed: '{name}을(를) 아직도 불러오지 못했습니다. 네트워크 연결을 확인하세요.',
+    connectionFailed: '{name}을(를) 불러오지 못했습니다. 네트워크 연결을 확인하세요.',
     refresh: '게임이 업데이트되었습니다. 페이지를 새로고침하세요.',
     close: '닫기',
   },

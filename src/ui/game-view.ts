@@ -3,6 +3,7 @@
 //
 // 进来按 Launch 开新局或读档。
 
+import { flush } from 'solid-js';
 import type { HeroClass } from '@logic/actors/hero/HeroClass';
 import { DungeonSaves } from '@logic/DungeonSaves';
 import { GameInput } from '@logic/GameInput';
@@ -41,6 +42,7 @@ import { setSettingsGame } from './windows/settings-game';
 import { createHud, type HudState } from './hud/hud-state';
 import { listenToLog, wipeLog } from './hud/log-store';
 import { applyUiFonts } from './bitmap-font-css';
+import { onLanguageSwitched } from './language-session';
 import { fontLanguage } from './font-language';
 import { applyUiScale } from './widgets/scale';
 
@@ -87,6 +89,27 @@ function launchGame(launch: Launch): void {
   }
 }
 
+// 界面件的字号跟着地牢画面的默认倍数和界面语言。
+function applyDungeonFonts(zoom: number): void {
+  applyUiFonts(document.documentElement, zoom, window.devicePixelRatio, fontLanguage());
+}
+
+// 只放一次的动画直接到结束的样子。界面件拆掉重建以后，淡入、闪白这些不该再放一遍。
+function finishAnimations(): void {
+  for (const animation of document.getAnimations()) {
+    if (animation.effect?.getComputedTiming().iterations !== Infinity) {
+      animation.finish();
+    }
+  }
+}
+
+// 画布上用哪种字体按界面语言定。启动画面时和换语言时各调用一次。
+function useFontsForLanguage(): void {
+  useCanvasFonts(fontLanguage(), (size, outline) =>
+    rasterizer(pixelFontFamily(size), size, outline),
+  );
+}
+
 interface DungeonOptions {
   readonly images: ImageStore<ImageBitmap>;
   readonly launch: Launch;
@@ -97,11 +120,14 @@ interface DungeonOptions {
   readonly ui: UiSink;
 }
 
-/** 接上逻辑的事件和提问，开一局新的，返回地牢场景的类和撤销的办法。 */
-function startDungeon({ images, launch, switchScene, exit, onError, ui }: DungeonOptions) {
-  let hud: HudState | null = null;
-  let stopLog = () => {};
-  const diagnostics = createDiagnostics(launch.kind, () => ({ halted, leaving }));
+// 过场页盖着的时候用的空场景。
+class BlankScene extends Scene {}
+
+// 界面里点按钮调用规则代码抛错时：记下现场，停掉游戏。
+function guardedLogic(
+  diagnostics: ReturnType<typeof createDiagnostics>,
+  onError: (error: unknown) => void,
+) {
   // 报告推迟一步：停游戏要等点击里的代码走完。
   const report = (error: unknown): void => {
     diagnostics.report('界面调用', error);
@@ -111,6 +137,15 @@ function startDungeon({ images, launch, switchScene, exit, onError, ui }: Dungeo
   };
   const queries = reportThrows(GameQueries, report);
   const input = reportThrows(GameInput, report);
+  return { queries, input };
+}
+
+/** 接上逻辑的事件和提问，开一局新的，返回地牢场景的类和撤销的办法。 */
+function startDungeon({ images, launch, switchScene, exit, onError, ui }: DungeonOptions) {
+  let hud: HudState | null = null;
+  let stopLog = () => {};
+  const diagnostics = createDiagnostics(launch.kind, () => ({ halted, leaving }));
+  const { queries, input } = guardedLogic(diagnostics, onError);
   // 离开前这一层要先关掉，关掉以后不再存档，所以存档在前面。
   const leaveDungeon = (to: DungeonExit): void => {
     if (to.kind === 'menu') {
@@ -202,12 +237,7 @@ function startDungeon({ images, launch, switchScene, exit, onError, ui }: Dungeo
       ui.onEnter(queries.currentGame().heroClass);
       // 界面的像素和画面默认倍数下的一样大。
       applyUiScale(document.documentElement, this.defaultZoom, window.devicePixelRatio);
-      applyUiFonts(
-        document.documentElement,
-        this.defaultZoom,
-        window.devicePixelRatio,
-        fontLanguage(),
-      );
+      applyDungeonFonts(this.defaultZoom);
       ui.onHud(hud);
     }
 
@@ -220,9 +250,6 @@ function startDungeon({ images, launch, switchScene, exit, onError, ui }: Dungeo
       }
     }
   }
-
-  // 过场页盖着的时候用的空场景。
-  class BlankScene extends Scene {}
 
   const travel = (mode: InterlevelMode, run: () => void): void => {
     diagnostics.scene = 'travel';
@@ -294,7 +321,25 @@ function startDungeon({ images, launch, switchScene, exit, onError, ui }: Dungeo
     },
   });
 
+  // 换了语言只把界面上的字换掉。这一层、行动者和画面都不动：规则代码里的名字是用到时才按当前语言取的。
+  const stopLanguage = onLanguageSwitched(() => {
+    useFontsForLanguage();
+    // 打开着的窗口里是旧语言拼好的字，收掉；规则代码正等着回答的窗口留着。日志里已经写下的句子保留原样。
+    session.stack.closeAnswerless();
+    // 过场页盖着时不用管，新一层建好时界面件会重新做。
+    if (scene !== null && hud !== null && !halted) {
+      applyDungeonFonts(scene.defaultZoom);
+      hud.retranslate();
+      // 交一个新对象，界面件拆掉重建，里面固定的文字才会重新取。
+      ui.onHud({ ...hud });
+      // 先让界面件建出来，它们的动画才找得到。
+      flush();
+      finishAnimations();
+    }
+  });
+
   const stopUi = (): void => {
+    stopLanguage();
     setGameOutput();
     setSettingsGame(null);
     stopLog();
@@ -356,9 +401,7 @@ export function startGame({ canvas, images, launch, onError, ui }: GameOptions):
 
   try {
     createFonts(images.bitmap);
-    useCanvasFonts(fontLanguage(), (size, outline) =>
-      rasterizer(pixelFontFamily(size), size, outline),
-    );
+    useFontsForLanguage();
     let loop: SceneLoop | null = null;
     const dungeon = startDungeon({
       images,
