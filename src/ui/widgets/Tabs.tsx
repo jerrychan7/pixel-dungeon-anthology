@@ -21,6 +21,8 @@ export interface TabItem {
 export function Tabs(props: {
   label: string;
   tabs: readonly TabItem[];
+  /** 一个标签的宽，单位是原版像素，原版各窗口的 TAB_WIDTH；译文放不下时加宽 */
+  tabWidth: number;
   selected: number;
   onSelect: (index: number) => void;
   children: JSX.Element;
@@ -49,7 +51,8 @@ export function Tabs(props: {
         {props.children}
       </div>
       <div
-        class="pd-tabs"
+        class={['pd-tabs', { 'pd-tabs-icons': props.tabs.some((tab) => tab.icon !== undefined) }]}
+        style={{ '--tab-width': String(props.tabWidth) }}
         role="tablist"
         aria-label={props.label}
         ref={(element) => {

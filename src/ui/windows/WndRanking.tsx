@@ -54,7 +54,13 @@ export function WndRanking(props: {
     </Show>
   );
   return (
-    <Tabs label={t('WndRanking.label')} tabs={tabs()} selected={selected()} onSelect={setSelected}>
+    <Tabs
+      label={t('WndRanking.label')}
+      tabs={tabs()}
+      tabWidth={40}
+      selected={selected()}
+      onSelect={setSelected}
+    >
       <div class="pd-ranking">
         <Switch>
           <Match when={selected() === 0}>

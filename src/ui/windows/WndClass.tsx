@@ -23,6 +23,7 @@ export function WndClass(props: {
         { label: props.title },
         ...(props.mastery === null ? [] : [{ label: t('WndClass.mastery') }]),
       ]}
+      tabWidth={50}
       selected={selected()}
       onSelect={setSelected}
     >

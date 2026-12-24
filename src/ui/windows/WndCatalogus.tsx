@@ -68,6 +68,7 @@ export function WndCatalogus(props: {
         { label: capitalizeShown(t('WndCatalogus.potions')) },
         { label: capitalizeShown(t('WndCatalogus.scrolls')) },
       ]}
+      tabWidth={50}
       selected={tab()}
       onSelect={(index) => {
         lastShown = index;

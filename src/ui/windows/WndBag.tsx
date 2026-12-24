@@ -46,6 +46,7 @@ export function WndBag(props: WndBagProps) {
     <Tabs
       label={t('WndBag.bags')}
       tabs={bagTabs(props.view)}
+      tabWidth={25}
       selected={props.view.bags.indexOf(bag())}
       onSelect={(index) => {
         const next = props.view.bags[index];

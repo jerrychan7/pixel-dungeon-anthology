@@ -103,6 +103,10 @@ test('标签换行时外框停在屏幕宽，第一行挂在原处，后面的�
   const tops = all('.pd-tab').map((tab) => box(tab).top);
   expect(new Set(tops.map(Math.round)).size).toBe(2);
   expect(Math.min(...tops)).toBeCloseTo(box(tabs).top, 0);
+  // 后面一行往上叠 5 个原版像素，和上一行之间不空出一条。
+  const px = Number.parseFloat(document.documentElement.style.getPropertyValue('--px'));
+  const first = box(get('.pd-tab'));
+  expect(Math.max(...tops)).toBeCloseTo(first.bottom - 5 * px, 0);
   for (const tab of all('.pd-tab')) {
     expect(box(tab).bottom).toBeLessThanOrEqual(DESKTOP.height);
   }

@@ -25,6 +25,7 @@ export function WndHero(props: {
     <Tabs
       label={t('WndHero.hero')}
       tabs={[{ label: t('WndHero.stats') }, { label: t('WndHero.buffs') }]}
+      tabWidth={40}
       selected={tab()}
       onSelect={setTab}
     >

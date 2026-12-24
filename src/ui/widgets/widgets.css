@@ -121,10 +121,23 @@
   mask-composite: intersect;
 }
 
-/* 带标签页时标签挂在外框下面，外框不能裁掉它们。 */
+/* 带标签页时标签挂在外框下面，外框不能裁掉它们。标签的顶边在内容区底边，文字标签高 25、背包的
+   图标标签高 20，外框下边宽 7，所以伸到外框下面的是标签高减 7；一行放不下换了行时再加上后面几行的
+   高度 --fit-below。原版把这部分算进窗口的高度再居中，这里让 <dialog> 的底边抬高这么多。抬高用
+   定位、不用外边距：<dialog> 和上面的影子仍然只有外框那么大。 */
+.pd-window:has(.pd-tabs) {
+  --tab-height: 25;
+  --tab-below: calc(var(--px) * (var(--tab-height) - 7) + var(--fit-below, 0px));
+  inset-block-end: var(--tab-below);
+}
+
+.pd-window:has(.pd-tabs-icons) {
+  --tab-height: 20;
+}
+
 .pd-window-frame.frame--tab-set {
   overflow: visible;
-  max-height: calc(100dvh - var(--px) * 28);
+  max-height: calc(100dvh - var(--tab-below));
 }
 
 /* 横幅一类盖在窗口上面的层：铺满屏幕，不挡点击。 */
@@ -426,35 +439,36 @@
   visibility: hidden;
 }
 
+/* 原版第一个标签的左边离外框左边 1，一个挨一个往右排。外框左右边宽 7，所以两边各伸出去 6。
+   从右往左时从右边排起。顶边在内容区底边：上面的 margin-top 抵掉外框的 gap，下面的 margin-bottom
+   让这一条不占外框的高度。 */
 .pd-tabs {
   display: flex;
-  height: calc(var(--px) * 18);
-  margin-bottom: calc(var(--px) * -21);
-  margin-top: calc(var(--px) * 3);
+  height: calc(var(--px) * var(--tab-height));
+  margin: calc(var(--px) * -3) calc(var(--px) * -6) calc(var(--px) * var(--tab-height) * -1);
 }
 
+/* 宽是各窗口的 TAB_WIDTH，选中和没选中一样高。没选中的底图最上面 5 行是透明的，露出后面的外框
+   下边。文字的中线照原版 LabeledTab.layout：选中的在标签顶下 11.5 处，没选中的再高 2。外框上边
+   宽 7、下边宽 6，用下内边距把中线挪到这两处。 */
 .pd-tab {
   position: relative;
-  display: grid;
-  place-items: center;
-  min-width: calc(var(--px) * 24);
-  padding: 0 var(--px);
+  display: flex;
+  flex: none;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+  width: calc(var(--px) * var(--tab-width));
+  height: calc(var(--px) * var(--tab-height));
+  padding: 0 var(--px) calc(var(--px) * 3);
   background: none;
 }
 
 .pd-tab.frame--tab-unselected {
-  height: calc(var(--px) * 16);
-}
-
-/* 原版的标签高 25，文字顶边在窗口外框底边下 1 处，没选中的再高 2。这里标签的顶边在外框底边
-   上 4 处，上边框宽 7，所以文字从内容区往上提。 */
-.pd-tab-text {
-  align-self: start;
-  margin-top: calc(var(--px) * -2);
+  padding-bottom: calc(var(--px) * 7);
 }
 
 .pd-tab.frame--tab-unselected > .pd-tab-text {
-  margin-top: calc(var(--px) * -4);
   opacity: 0.6;
 }
 
@@ -468,7 +482,8 @@
   display: inline-block;
 }
 
-/* 图标按原版位置放：选中的顶边在标签里的 3 处，没选中的顶上裁掉 3。外框上边宽 7。 */
+/* 图标按原版 BagTab.layout 放：选中的顶边在标签顶下 3 处；没选中的在 2 处，原版再裁掉高过 5 的部分，
+   即顶上 3 行。top 从外框上边（宽 7）的下沿算起。 */
 .pd-tab .pd-sprite {
   position: absolute;
   left: 50%;
@@ -477,7 +492,7 @@
 }
 
 .pd-tab.frame--tab-unselected .pd-sprite {
-  top: calc(var(--px) * -7);
+  top: calc(var(--px) * -5);
   clip-path: inset(calc(var(--px) * 3) 0 0);
   opacity: 0.6;
 }
@@ -503,19 +518,13 @@
   min-width: max-content;
 }
 
-/* 屏幕那么宽还放不下时标签换行。这一条的高和下面的边距不变，第一行照旧挂在外框的下沿，
-   后面的行接在下面。 */
+/* 屏幕那么宽还放不下时标签换行。这一条的高和边距不变，第一行照旧在原处，后面的行接在下面。没选中
+   的底图最上面 5 行是透明的，后面的行往上叠这么多，和上一行之间才不空出一条。 */
 .pd-tabs[data-fit='narrow'] {
   flex-wrap: wrap;
   align-content: flex-start;
 }
 
-.pd-tabs[data-fit='narrow'] > .frame--tab-selected {
-  min-height: calc(var(--px) * 18);
-}
-
-/* 给后面几行标签留出地方，窗口连它们一起居中，不伸出屏幕。 */
-.pd-window-frame.frame--tab-set:has(.pd-tabs[data-fit='narrow']) {
-  margin-bottom: var(--fit-below, 0);
-  max-height: calc(100dvh - var(--px) * 28 - var(--fit-below, 0px));
+.pd-tabs[data-fit='narrow'] > .pd-tab {
+  margin-bottom: calc(var(--px) * -5);
 }

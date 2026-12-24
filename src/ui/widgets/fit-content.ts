@@ -29,17 +29,17 @@ function fits(root: HTMLElement): boolean {
   });
 }
 
-/** 换行以后伸到元素下面的高度记在窗口外框上，外框在下面留出这么多，见 widgets.css。 */
+/** 换行以后伸到元素下面的高度记在窗口上，窗口在下面多留出这么多，见 widgets.css。 */
 function reserve(root: HTMLElement): void {
-  const frame = root.closest<HTMLElement>('.pd-window-frame');
-  if (frame === null) return;
+  const dialog = root.closest<HTMLElement>('.pd-window');
+  if (dialog === null) return;
   const { bottom } = root.getBoundingClientRect();
   const below = Math.max(
     0,
     ...[...root.children].map((child) => child.getBoundingClientRect().bottom - bottom),
   );
-  if (below > 0) frame.style.setProperty('--fit-below', `${below}px`);
-  else frame.style.removeProperty('--fit-below');
+  if (below > 0) dialog.style.setProperty('--fit-below', `${below}px`);
+  else dialog.style.removeProperty('--fit-below');
 }
 
 /** 返回撤掉监听的办法。 */
