@@ -3,6 +3,7 @@
 
 import { expect, test, vi } from 'vitest';
 import { NoCompressionError } from '@shared/encode-png';
+import { Signal } from '@shared/Signal';
 import type { StartupSteps } from './startup';
 
 const mocks = vi.hoisted(() => {
@@ -21,6 +22,7 @@ const mocks = vi.hoisted(() => {
     steps,
     openBrowserSaves: vi.fn(() => Promise.resolve(null)),
     loadUiFonts: vi.fn(() => () => Promise.resolve()),
+    setSaveFlush: vi.fn(),
   };
 });
 
@@ -40,6 +42,8 @@ vi.mock('./language-session', () => ({
 vi.mock('./language-failure', () => ({
   createLanguageFailure: () => ({ load: () => Promise.resolve() }),
 }));
+vi.mock('./save-wait', () => ({ setSaveFlush: mocks.setSaveFlush }));
+vi.mock('./prepare-logic', () => ({ prepareLogic: () => {} }));
 vi.mock('./load-fonts', () => ({ loadUiFonts: mocks.loadUiFonts }));
 vi.mock('./widgets/chrome', () => ({ installChrome: () => Promise.resolve() }));
 vi.mock('./pages/DungeonPage', () => ({ DungeonPage: () => null }));
@@ -76,6 +80,15 @@ test('语言定下来就载字体，按定下来的语言载，不等图片', { 
   await mocks.steps[0]?.loadImages(() => {});
   expect(mocks.loadUiFonts).toHaveBeenCalledOnce();
   vi.unstubAllGlobals();
+});
+
+test('打开存档以后登记怎样等它写完、从哪里得知写完了', () => {
+  const unwritten = new Signal<boolean>();
+  const flush = vi.fn(() => Promise.resolve());
+  const saves = { failure: new Signal<Error | null>(), unwritten, flush };
+  mocks.steps[0]?.prepare(saves);
+
+  expect(mocks.setSaveFlush).toHaveBeenCalledExactlyOnceWith(expect.any(Function), unwritten);
 });
 
 test('没有 CompressionStream 时打开存档这一步就抛错，不碰存档', async () => {

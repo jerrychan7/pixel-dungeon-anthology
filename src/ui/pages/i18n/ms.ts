@@ -73,6 +73,6 @@ export default {
     settings: 'Tetapan',
     exit: 'Keluar Permainan',
     stay: 'Kekal di sini',
-    leaveAnyway: 'Keluar juga',
+    leaveAnyway: 'Tetap keluar',
   },
 } satisfies Translation<typeof en, 'ms'>;

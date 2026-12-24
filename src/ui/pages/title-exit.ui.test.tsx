@@ -1,14 +1,18 @@
-// 标题页的退出按钮：存档写完、没写成、很久没写完，连按两次，窄屏和从右往左时的位置。新写的。
+// 标题页的退出按钮：存档写完、没写成、很久没写完、后来又写成，连按两次，跳转被打断，底部提示，
+// 窄屏和从右往左时的位置。新写的。
 
 import { present } from '@shared/at';
+import { Signal } from '@shared/Signal';
 import { t } from '@ui/pages/i18n';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
+import { userEvent } from 'vitest/browser';
+import { BottomNotices } from '../BottomNotices';
 import { goToHub } from '../leave-site';
 import { SAVE_TIMEOUT_MS, setSaveFlush } from '../save-wait';
 import { cleanUp, press, settle, setUp, show } from '../testing/env';
 import { loadImages } from '../testing/browser';
 import { VIEWPORTS } from '../testing/viewports';
-import { BUSY_DELAY_MS } from './TitleExit';
+import { BUSY_DELAY_MS, LEAVE_STUCK_MS } from './TitleExit';
 import { TitleScene } from './TitleScene';
 
 vi.mock('./Torches', () => ({ Torches: () => null }));
@@ -23,8 +27,8 @@ const exit = () => present(document.querySelector<HTMLButtonElement>('.pd-exit')
 const unsaved = () => document.querySelector('.pd-window');
 const buttons = () => [...document.querySelectorAll<HTMLButtonElement>('.pd-window button')];
 
-async function title(flush: () => Promise<void>): Promise<void> {
-  setSaveFlush(flush);
+async function title(flush: () => Promise<void>, unwritten?: Signal<boolean>): Promise<void> {
+  setSaveFlush(flush, unwritten);
   await setUp(SMALL, 'en');
   await loadImages();
   show(() => <TitleScene images={images} onOpen={() => {}} />);
@@ -38,6 +42,91 @@ afterEach(() => {
   vi.useRealTimers();
   cleanUp();
   setSaveFlush(() => Promise.resolve());
+});
+
+const cover = () => document.querySelector<HTMLDialogElement>('dialog.pd-leaving');
+
+// 换页以后页面还在：时限以前一直盖着，到了时限放开，可以再按。
+async function expectReleased(anyway: boolean): Promise<void> {
+  await vi.advanceTimersByTimeAsync(LEAVE_STUCK_MS - 1);
+  expect(cover()?.matches(':modal')).toBe(true);
+  await vi.advanceTimersByTimeAsync(1);
+  await settle0();
+  expect(cover()).toBeNull();
+  expect(goToHub).toHaveBeenCalledExactlyOnceWith(anyway);
+}
+
+test('跳转被打断时过一阵放开按钮', async () => {
+  await title(() => Promise.resolve());
+  vi.useFakeTimers();
+  press(exit());
+  await settle0();
+  await expectReleased(false);
+  press(exit());
+  await settle0();
+  expect(goToHub).toHaveBeenCalledTimes(2);
+});
+
+test('等着的时候按 Esc 什么也不发生', async () => {
+  await title(() => new Promise<void>(() => {}));
+  press(exit());
+  await settle();
+  await userEvent.keyboard('{Escape}{Escape}{Escape}');
+  await settle();
+  expect(cover()?.matches(':modal')).toBe(true);
+  expect(unsaved()).toBeNull();
+  expect(goToHub).not.toHaveBeenCalled();
+});
+
+test('开着窗口时底部提示不显示，选留下以后再显示', async () => {
+  vi.spyOn(console, 'error').mockImplementation(() => {});
+  await title(() => Promise.reject(new Error('满了')));
+  show(() => (
+    <BottomNotices
+      notice=""
+      saveWarning={true}
+      languageFailed={null}
+      onCloseLanguage={() => {}}
+      onCloseNotice={() => {}}
+      onCloseSaveWarning={() => {}}
+    />
+  ));
+  await settle();
+  const notice = () =>
+    getComputedStyle(present(document.querySelector('.bottom-notices'), '底部提示')).visibility;
+  expect(notice()).toBe('visible');
+  press(exit());
+  await vi.waitFor(() => {
+    expect(buttons()).toHaveLength(2);
+  });
+  expect(notice()).toBe('hidden');
+  press(present(buttons()[0], '留下'));
+  await settle();
+  expect(notice()).toBe('visible');
+});
+
+test.each([
+  ['开着窗口时', false],
+  ['选了留下以后', true],
+])('%s存档又写成了', async (_name, stayed) => {
+  vi.spyOn(console, 'error').mockImplementation(() => {});
+  const unwritten = new Signal<boolean>();
+  await title(() => Promise.reject(new Error('满了')), unwritten);
+  press(exit());
+  await vi.waitFor(() => {
+    expect(buttons()).toHaveLength(2);
+  });
+  if (stayed) {
+    press(present(buttons()[0], '留下'));
+    await settle();
+  }
+  expect(unwritten.numListeners()).toBe(stayed ? 0 : 1);
+  unwritten.dispatch(false);
+  await settle();
+  expect(unsaved()).toBeNull();
+  expect(vi.mocked(goToHub).mock.calls).toEqual(stayed ? [] : [[false]]);
+  expect(cover() === null).toBe(stayed);
+  expect(unwritten.numListeners()).toBe(0);
 });
 
 test('存档写完就去首页', async () => {
@@ -87,6 +176,7 @@ test.each([
     t('TitleScene.leaveAnyway'),
   ]);
 
+  expect(document.activeElement).toBe(buttons()[0]);
   press(present(buttons()[0], '留下'));
   await settle0();
   expect(unsaved()).toBeNull();
@@ -99,13 +189,18 @@ test.each([
   window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
   window.dispatchEvent(new KeyboardEvent('keyup', { key: 'Escape' }));
   await settle0();
+  expect(unsaved()).toBeNull();
   expect(goToHub).not.toHaveBeenCalled();
 
   press(exit());
   await vi.advanceTimersByTimeAsync(wait);
   await settle0();
   press(present(buttons()[1], '仍然离开'));
-  expect(goToHub).toHaveBeenCalledExactlyOnceWith(true);
+  await settle0();
+  expect(unsaved()).toBeNull();
+  // 首页还没回来时和写完的那条路一样盖着。
+  press(exit());
+  await expectReleased(true);
 });
 
 // 假时钟下 settle 里的 setTimeout 不会自己走。

@@ -59,6 +59,12 @@ body:has(.pd-title-page) .bottom-notices {
   }
 }
 
+/* 退出时「存档没写成」的窗口开着时提示不显示：窗口里已经有同样的话，模态对话框下面的关闭按钮也点不了。
+   只藏不撤，页面的布局不动。见 pages/TitleExit.tsx。 */
+body:has(#pd-unsaved-text) .bottom-notices {
+  visibility: hidden;
+}
+
 /* 地牢里底部是工具栏和攻击按钮，提示改放在状态栏（高 32 个原版像素）下面，让开右边的一列标签（宽 24）。 */
 body:has(.pd-hud) .bottom-notices {
   inset-inline: 0 calc(var(--px) * 24);

@@ -153,7 +153,7 @@ export default function App() {
           },
         });
         prepareLogic(saves);
-        setSaveFlush(() => saves.flush());
+        setSaveFlush(() => saves.flush(), saves.unwritten);
       },
       loadImages: async (onProgress) => {
         // 语言、字体和图片同时下载；字体等语言定下来就开始。外框的切图和语言无关，图片到了就做。

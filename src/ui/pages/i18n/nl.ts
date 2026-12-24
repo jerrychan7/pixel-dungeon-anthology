@@ -73,6 +73,6 @@ export default {
     settings: 'Instellingen',
     exit: 'Spel Afsluiten',
     stay: 'Blijven',
-    leaveAnyway: 'Toch verlaten',
+    leaveAnyway: 'Toch afsluiten',
   },
 } satisfies Translation<typeof en, 'nl'>;
