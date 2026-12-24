@@ -23,9 +23,9 @@ function room(left: number, top: number, right: number, bottom: number): Room {
 const cell = (x: number, y: number): number => x + y * LevelGrid.WIDTH;
 
 const SPECIALS = [
+  'MAGIC_WELL',
   'ARMORY',
   'WEAK_FLOOR',
-  'MAGIC_WELL',
   'CRYPT',
   'POOL',
   'GARDEN',

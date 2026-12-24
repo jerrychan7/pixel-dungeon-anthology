@@ -3,6 +3,7 @@
 // 原版的 Door 和它的 Type 是嵌套的类，这里单独导出。
 // 改名的：Door.set 叫 raiseType，inside(int) 叫 containsCell，它们和父类的同名方法参数不同。
 // distance、price 只留读写方法，因为 TypeScript 的字段和方法不能同名。
+// 1.9.2a 的改动（SPECIALS 开头三项的次序）见 [Room.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/levels/Room.java#SPECIALS)。第三方代码这里的次序是错的，以官方安装包为准。
 
 import type { Bundlable, Bundle } from '@logic/Bundlable';
 import type { Node } from '@shared/Graph';
@@ -55,9 +56,9 @@ export class RoomDoor extends Point {
 const ROOMS = 'rooms';
 
 const INITIAL_SPECIALS: readonly RoomType[] = [
+  RoomType.MAGIC_WELL,
   RoomType.ARMORY,
   RoomType.WEAK_FLOOR,
-  RoomType.MAGIC_WELL,
   RoomType.CRYPT,
   RoomType.POOL,
   RoomType.GARDEN,
