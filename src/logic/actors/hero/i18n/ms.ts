@@ -76,7 +76,7 @@ export default {
       'Serangan berjaya dengan senjata jarak dekat membolehkan _Gladiator_ memulakan kombo, di mana setiap pukulan berjaya yang seterusnya memberikan lebih banyak kecederaan.',
     berserker: 'berserker',
     berserkerDesc:
-      'Apabila cedera parah, _Berserker_ memasuki keadaan berang yang meningkatkan kecederaan serangannya dengan ketara.',
+      'Semakin ramai musuh yang mengepung _Berserker_, semakin pantas dia menyerang. Apabila cedera parah, _Berserker_ memasuki keadaan berang yang meningkatkan kecederaan serangannya dengan ketara.',
     warlock: 'dukun',
     warlockDesc:
       'Selepas membunuh musuh, _Dukun_ memakan rohnya. Ia menyembuhkan lukanya dan menghilangkan rasa laparnya.',

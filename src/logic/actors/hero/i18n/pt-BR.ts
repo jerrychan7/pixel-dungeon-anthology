@@ -74,7 +74,7 @@ export default {
       'Um ataque bem-sucedido com arma corpo a corpo permite que o _Gladiador_ inicie um combo, em que cada golpe seguinte bem-sucedido causa mais dano.',
     berserker: 'berserker',
     berserkerDesc:
-      'Quando gravemente ferido, o _Berserker_ entra em um estado de fúria selvagem aumentando significativamente seu potencial de dano.',
+      'Quanto mais inimigos cercam o _Berserker_, mais rápido ele ataca. Quando gravemente ferido, o _Berserker_ entra em um estado de fúria selvagem aumentando significativamente seu potencial de dano.',
     warlock: 'bruxo',
     warlockDesc:
       'Depois de matar um inimigo, o _Bruxo_ consome a alma dele. Isso cura suas feridas e sacia sua fome.',

@@ -1,6 +1,7 @@
 // 对应 [Hero.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/hero/Hero.java#Hero,TXT_LEVEL_UP,TXT_NEW_LEVEL,TXT_YOU_NOW_HAVE,TXT_WAIT,STARTING_STR,TIME_TO_REST,heroClass,subClass,attackSkill,defenseSkill,ready,curAction,lastAction,enemy,killerGlyph,theKey,restoreHealth,rangedWeapon,belongings,STR,weakened,awareness,lvl,exp,visibleEnemies,ATTACK,DEFENSE,STRENGTH,LEVEL,EXPERIENCE,storeInBundle,restoreFromBundle,preview,className,live,tier,shoot,dr,damageRoll,speed,attackDelay,spend,spendAndNext,act,busy,interrupt,resume,rest,attackProc,defenseProc,damage,checkVisibleMobs,visibleEnemy,getCloser,earnExp,maxExp,updateAwareness,isStarving,add,remove,stealth,die,move,onMotionComplete,onAttackComplete,onOperateComplete,resurrect,resistances,immunities)。
 // 拆出去的部分：玩家的操作和各种动作在 HeroActions.ts，搜索在 HeroSearch.ts，死亡和复活在 HeroDeath.ts。
 // 字段和方法同名的，字段加 Value；ready 反过来，字段保留原名，方法叫 becomeReady。原版的 next 只是调用父类的，不用再写。
+// 1.9.2a 的改动见 [Hero.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/actors/hero/Hero.java#attackDelay)。
 
 import { t } from '@logic/actors/hero/i18n';
 import type { HeroAction } from '@logic/actors/hero/HeroAction';
@@ -346,7 +347,20 @@ export class Hero extends Char {
 
   attackDelay(): number {
     const wep = this.activeWeapon();
-    return wep === null ? 1 : wep.speedFactor(this);
+    let delay = wep === null ? 1 : wep.speedFactor(this);
+    // 八格里的角色都算，不分敌友，两个起才减。官方如此，和说明文字里的 enemies 不完全相符。
+    if (this.subClass === HeroSubClass.BERSERKER) {
+      let count = 0;
+      for (const offset of LevelGrid.NEIGHBOURS8) {
+        if (Actor.findChar(this.pos + offset) !== null) {
+          count += 1;
+        }
+      }
+      if (count > 1) {
+        delay *= 1 - count / 16;
+      }
+    }
+    return delay;
   }
 
   override spend(time: number): void {

@@ -74,7 +74,7 @@ export default {
       'Sukcesa atako per proksimbatala armilo permesas al la _gladiatoro_ komenci fraparon, en kiu ĉiu sekva sukcesa bato kaŭzas pli da damaĝo.',
     berserker: 'berserko',
     berserkerDesc:
-      'Grave vundita, la _berserko_ eniras staton de sovaĝa furiozo, kio konsiderinde pliigas la damaĝon, kiun li kaŭzas.',
+      'Ju pli da malamikoj ĉirkaŭas la _berserkon_, des pli rapide li atakas. Grave vundita, la _berserko_ eniras staton de sovaĝa furiozo, kio konsiderinde pliigas la damaĝon, kiun li kaŭzas.',
     warlock: 'sorĉisto',
     warlockDesc:
       'Mortiginte malamikon, la _sorĉisto_ konsumas ĝian animon. Tio sanigas liajn vundojn kaj satigas lin.',

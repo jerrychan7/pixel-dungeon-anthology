@@ -192,8 +192,12 @@ export default {
         'Ha súlyosan megsebesül a _Dühödt Harcos_ belép a vad őrület állapotába amitől jelentősen megnövekszik a sebzése.',
         'Súlyosan megsebesülve a _Vérengző_ vad őrjöngésbe esik, ami jelentősen megnöveli a sebzését.',
       ],
+      [
+        'Súlyosan',
+        'Minél több ellenség veszi körül a _Vérengzőt_, annál gyorsabban támad. Súlyosan',
+      ],
     ],
-    reason: '对照英文改正，未经母语者审校',
+    reason: '对照英文改正，未经母语者审校；1.9.2a 在前面加了一句，这一句自译，未经母语者审校',
   },
   'HeroSubClass.warlock': ['shattered', 'actors.hero.herosubclass.warlock'],
   'HeroSubClass.warlockDesc': {

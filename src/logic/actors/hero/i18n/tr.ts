@@ -72,7 +72,7 @@ export default {
       "Yakın dövüş silahıyla yapılan başarılı bir saldırı, _Gladyatör'ün_ kombo başlatmasını sağlar; ardından gelen her başarılı vuruş daha çok hasar verir.",
     berserker: 'çılgın savaşçı',
     berserkerDesc:
-      '_Çılgın Savaşçı_ ağır yaralandığında vahşi bir öfkeye kapılır ve verdiği hasar büyük ölçüde artar.',
+      '_Çılgın Savaşçı_ ne kadar çok düşmanla çevriliyse o kadar hızlı saldırır. _Çılgın Savaşçı_ ağır yaralandığında vahşi bir öfkeye kapılır ve verdiği hasar büyük ölçüde artar.',
     warlock: 'sihirbaz',
     warlockDesc:
       '_Sihirbaz_ bir düşmanı öldürdükten sonra ruhunu tüketir. Bu, yaralarını iyileştirir ve açlığını giderir.',

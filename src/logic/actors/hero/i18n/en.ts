@@ -3,6 +3,7 @@
 // 对应 [HeroClass.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/hero/HeroClass.java#WARRIOR,WAR_PERKS,MAGE,MAG_PERKS,ROGUE,ROG_PERKS,HUNTRESS,HUN_PERKS)。
 // 对应 [HeroSubClass.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/hero/HeroSubClass.java#GLADIATOR,BERSERKER,WARLOCK,BATTLEMAGE,ASSASSIN,FREERUNNER,SNIPER,WARDEN)。
 // 对应 [WndResurrect.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndResurrect.java#TXT_MESSAGE,TXT_YES,TXT_NO)。
+// 1.9.2a 的改动见 [HeroSubClass.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/actors/hero/HeroSubClass.java#BERSERKER)。
 
 export const en = {
   Hero: {
@@ -73,7 +74,7 @@ export const en = {
       'A successful attack with a melee weapon allows the _Gladiator_ to start a combo, in which every next successful hit inflicts more damage.',
     berserker: 'berserker',
     berserkerDesc:
-      'When severely wounded, the _Berserker_ enters a state of wild fury significantly increasing his damage output.',
+      'The more enemies surround the _Berserker_, the faster he performs his attacks. When severely wounded, the _Berserker_ enters a state of wild fury significantly increasing his damage output.',
     warlock: 'warlock',
     warlockDesc:
       'After killing an enemy the _Warlock_ consumes its soul. It heals his wounds and satisfies his hunger.',

@@ -67,7 +67,8 @@ export default {
     gladiator: '角斗士',
     gladiatorDesc: '成功的近战攻击可以令_角斗士_开始连击，连击次数越多造成的伤害越高。',
     berserker: '狂战士',
-    berserkerDesc: '当严重受伤时，_狂战士_会进入狂暴的状态，显著增加伤害输出。',
+    berserkerDesc:
+      '包围_狂战士_的敌人越多，他的攻击速度就越快。当严重受伤时，_狂战士_会进入狂暴的状态，显著增加伤害输出。',
     warlock: '术士',
     warlockDesc: '_术士_在杀死敌人后会吸取敌人的灵魂，回复血量和饥饿值。',
     battlemage: '战斗法师',

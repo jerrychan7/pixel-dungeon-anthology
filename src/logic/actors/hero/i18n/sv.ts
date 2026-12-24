@@ -72,7 +72,7 @@ export default {
       'En lyckad attack med ett närstridsvapen låter _gladiatorn_ inleda en kombination, där varje följande träff gör mer skada.',
     berserker: 'bärsärk',
     berserkerDesc:
-      'När _bärsärken_ är svårt sårad hamnar han i ett tillstånd av vilt raseri som ökar hans skada avsevärt.',
+      'Ju fler fiender som omringar _bärsärken_, desto snabbare anfaller han. När _bärsärken_ är svårt sårad hamnar han i ett tillstånd av vilt raseri som ökar hans skada avsevärt.',
     warlock: 'häxmästare',
     warlockDesc:
       'Efter att ha dödat en fiende förtär _häxmästaren_ dess själ. Det läker hans sår och stillar hans hunger.',

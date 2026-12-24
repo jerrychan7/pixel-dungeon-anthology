@@ -73,7 +73,11 @@ export default {
   'HeroSubClass.gladiator': ['shattered', 'actors.hero.herosubclass.gladiator'],
   'HeroSubClass.gladiatorDesc': ['espd', 'actors.hero.herosubclass.gladiator_desc'],
   'HeroSubClass.berserker': ['shattered', 'actors.hero.herosubclass.berserker'],
-  'HeroSubClass.berserkerDesc': ['espd', 'actors.hero.herosubclass.berserker_desc'],
+  'HeroSubClass.berserkerDesc': {
+    from: ['espd', 'actors.hero.herosubclass.berserker_desc'],
+    edits: [['当严重受伤时，_', '包围_狂战士_的敌人越多，他的攻击速度就越快。当严重受伤时，_']],
+    reason: '1.9.2a 在前面加了一句，这一句自译，未经母语者审校',
+  },
   'HeroSubClass.warlock': ['shattered', 'actors.hero.herosubclass.warlock'],
   'HeroSubClass.warlockDesc': ['espd', 'actors.hero.herosubclass.warlock_desc'],
   'HeroSubClass.battlemage': ['shattered', 'actors.hero.herosubclass.battlemage'],

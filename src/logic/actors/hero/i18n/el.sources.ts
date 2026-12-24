@@ -75,7 +75,16 @@ export default {
   'HeroSubClass.gladiator': ['shattered', 'actors.hero.herosubclass.gladiator'],
   'HeroSubClass.gladiatorDesc': ['remixed', 'HeroSubClass_DescGlad'],
   'HeroSubClass.berserker': ['shattered', 'actors.hero.herosubclass.berserker'],
-  'HeroSubClass.berserkerDesc': ['remixed', 'HeroSubClass_DescBers'],
+  'HeroSubClass.berserkerDesc': {
+    from: ['remixed', 'HeroSubClass_DescBers'],
+    edits: [
+      [
+        'Όταν τρα',
+        'Όσο περισσότεροι εχθροί περικυκλώνουν τον _Βάρβαρο_, τόσο πιο γρήγορα επιτίθεται. Όταν τρα',
+      ],
+    ],
+    reason: '1.9.2a 在前面加了一句，这一句自译，未经母语者审校',
+  },
   'HeroSubClass.warlock': ['shattered', 'actors.hero.herosubclass.warlock'],
   'HeroSubClass.warlockDesc': {
     from: ['remixed', 'HeroSubClass_DescWarL'],

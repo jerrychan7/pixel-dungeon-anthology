@@ -251,8 +251,13 @@ export default {
         'Jika mendapat cedera parah, _Berserker_ menjadi marah gila yang dapat meningkatkan output kecederaan yang dikenakan kepada pihak musuh.',
         'Apabila cedera parah, _Berserker_ memasuki keadaan berang yang meningkatkan kecederaan serangannya dengan ketara.',
       ],
+      [
+        'Apabila ',
+        'Semakin ramai musuh yang mengepung _Berserker_, semakin pantas dia menyerang. Apabila ',
+      ],
     ],
-    reason: '来源的 output kecederaan 是生造说法',
+    reason:
+      '来源的 output kecederaan 是生造说法；1.9.2a 在前面加了一句，这一句自译，未经母语者审校',
   },
   'HeroSubClass.warlock': ['remixed', 'HeroSubClass_NameWarL'],
   'HeroSubClass.warlockDesc': {

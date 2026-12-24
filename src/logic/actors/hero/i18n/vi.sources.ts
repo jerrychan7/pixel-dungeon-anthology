@@ -177,8 +177,9 @@ export default {
         'Khi bị thương nặng, _Berzerker_ rơi vào trạng thái cuồng nộ dữ dội, tăng đáng kể lượng sát thương gây ra.',
         'Khi bị thương nặng, _Kẻ điên cuồng_ rơi vào trạng thái cuồng nộ, tăng đáng kể sát thương gây ra.',
       ],
+      ['Khi bị t', 'Càng nhiều kẻ địch vây quanh _Kẻ điên cuồng_, hắn ra đòn càng nhanh. Khi bị t'],
     ],
-    reason: '对照英文改正，未经母语者审校',
+    reason: '对照英文改正，未经母语者审校；1.9.2a 在前面加了一句，这一句自译，未经母语者审校',
   },
   'HeroSubClass.warlock': ['shattered', 'actors.hero.herosubclass.warlock'],
   'HeroSubClass.warlockDesc': {

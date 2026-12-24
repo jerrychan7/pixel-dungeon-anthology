@@ -268,8 +268,12 @@ export default {
         '_Pengamuk_ akan masuk ke status sangat marah yang akan meningkatkan',
         '_Berserker_ memasuki keadaan murka liar yang sangat menaikkan kerusakan',
       ],
+      [
+        'Saat ter',
+        'Semakin banyak musuh yang mengepung _Berserker_, semakin cepat ia menyerang. Saat ter',
+      ],
     ],
-    reason: '天赋说明机器直译不通，按英文改写',
+    reason: '天赋说明机器直译不通，按英文改写；1.9.2a 在前面加了一句，这一句自译，未经母语者审校',
   },
   'HeroSubClass.warlock': ['shattered', 'actors.hero.herosubclass.warlock'],
   'HeroSubClass.warlockDesc': {

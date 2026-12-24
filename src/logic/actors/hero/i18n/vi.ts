@@ -73,7 +73,7 @@ export default {
       'Đánh trúng bằng vũ khí cận chiến cho phép _Đấu sĩ_ bắt đầu một chuỗi đòn, trong đó mỗi cú đánh trúng tiếp theo gây sát thương cao hơn.',
     berserker: 'kẻ điên cuồng',
     berserkerDesc:
-      'Khi bị thương nặng, _Kẻ điên cuồng_ rơi vào trạng thái cuồng nộ, tăng đáng kể sát thương gây ra.',
+      'Càng nhiều kẻ địch vây quanh _Kẻ điên cuồng_, hắn ra đòn càng nhanh. Khi bị thương nặng, _Kẻ điên cuồng_ rơi vào trạng thái cuồng nộ, tăng đáng kể sát thương gây ra.',
     warlock: 'hắc pháp sư',
     warlockDesc:
       'Sau khi giết một kẻ địch, _Hắc pháp sư_ hấp thụ linh hồn của nó. Việc này chữa lành vết thương và làm hắn hết đói.',

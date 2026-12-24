@@ -76,7 +76,7 @@ export default {
       'Ein erfolgreicher Angriff mit einer Nahkampfwaffe erlaubt es dem _Gladiator_, einen Komboangriff einzusetzen, in dem jeder erfolgreiche Treffer mehr Schaden verursacht.',
     berserker: 'Berserker',
     berserkerDesc:
-      'Wenn ein _Berserker_ schwer verletzt ist, erreicht er einen Zustand wilder Wut, in dem sein Schaden deutlich erhöht ist.',
+      'Je mehr Gegner den _Berserker_ umzingeln, desto schneller greift er an. Wenn ein _Berserker_ schwer verletzt ist, erreicht er einen Zustand wilder Wut, in dem sein Schaden deutlich erhöht ist.',
     warlock: 'Hexenmeister',
     warlockDesc:
       'Wenn ein _Hexenmeister_ einen Gegner tötet, nimmt er dessen Seele in sich auf. Sie heilt seine Wunden und stillt seinen Hunger.',

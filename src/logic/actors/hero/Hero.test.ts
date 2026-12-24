@@ -1,8 +1,9 @@
 // 覆盖：[Hero.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/hero/Hero.java#act,handle,actMove,actInteract,actBuy,actCook,actPickUp,actOpenChest,actUnlock,actDescend,actAscend,actAttack,rest,search,interrupt,resume,damage,defenseSkill,attackSkill,dr,damageRoll,speed,attackProc,add,earnExp,die,reallyDie,resurrect,checkVisibleMobs,getCloser,onOperateComplete,onAttackComplete,storeInBundle,restoreFromBundle)和 [HeroClass.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/hero/HeroClass.java#initHero)。
+// 1.9.2a 的改动见 [Hero.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/actors/hero/Hero.java#attackDelay)。期望值按官方安装包。
 
 import type { GameEvent } from '@logic/GameEvent';
 import type { SmallScene } from '@logic/testing/small-level';
-import { beforeEach, describe, expect, test } from 'vitest';
+import { beforeEach, describe, expect, test, vi } from 'vitest';
 import { Buff } from '@logic/actors/buffs/Buff';
 import { Burning } from '@logic/actors/buffs/Burning';
 import { Fury } from '@logic/actors/buffs/Fury';
@@ -42,7 +43,7 @@ import { Wand } from '@logic/items/wands/Wand';
 import { Boomerang } from '@logic/items/weapon/missiles/Boomerang';
 import { Dart } from '@logic/items/weapon/missiles/Dart';
 import { takeChange } from '@logic/leaving';
-import { writableGrid } from '@logic/levels/LevelGrid';
+import { LevelGrid, writableGrid } from '@logic/levels/LevelGrid';
 import { Terrain } from '@logic/levels/Terrain';
 import { answerQuestion } from '@logic/questions';
 import { QuickSlot } from '@logic/QuickSlot';
@@ -419,6 +420,37 @@ describe('战斗数值和受伤', () => {
     hero.damage(20, {});
     expect(hero.buff(Fury)).not.toBeNull();
     expect(logs()).toContain('You become furious!');
+  });
+
+  test.each([
+    [0, 1],
+    [1, 1],
+    [2, 14 / 16],
+    [3, 13 / 16],
+    [8, 8 / 16],
+  ])('狂战士身边八格有 %i 个角色时，攻击耗时乘 %f', (count, factor) => {
+    hero.subClass = HeroSubClass.BERSERKER;
+    // 不分敌友：单数放怪，双数放不打人的 NPC。斜角也算。
+    LevelGrid.NEIGHBOURS8.slice(0, count).forEach((offset, i) => {
+      place(i % 2 === 0 ? new Dweller() : new Friend(), HERO_POS + offset);
+    });
+    // 两格以外的不算。
+    place(new Dweller(), HERO_POS + 2);
+    expect(hero.attackDelay()).toBe(factor);
+  });
+
+  test('减耗时乘在武器的耗时上，远程武器也算；不是狂战士时不减', () => {
+    for (const offset of LevelGrid.NEIGHBOURS8.slice(0, 3)) {
+      place(new Dweller(), HERO_POS + offset);
+    }
+    const dart = new Dart();
+    vi.spyOn(dart, 'speedFactor').mockReturnValue(3);
+    hero.rangedWeapon = dart;
+    expect(hero.attackDelay()).toBe(3);
+    hero.subClass = HeroSubClass.GLADIATOR;
+    expect(hero.attackDelay()).toBe(3);
+    hero.subClass = HeroSubClass.BERSERKER;
+    expect(hero.attackDelay()).toBe((3 * 13) / 16);
   });
 
   test('加上状态时报告，燃烧还打断动作', () => {

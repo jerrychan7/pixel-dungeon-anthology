@@ -230,8 +230,10 @@ export default {
     edits: [
       ['공격력이 ', '주는 피해가 '],
       ['상승한다.', '상승합니다.'],
+      ['부상이 심하면,', '_광전사_를 둘러싼 적이 많을수록 공격 속도가 빨라집니다. 부상이 심하면,'],
     ],
-    reason: '按术语表统一用词；对照英文复查后修改（术语、语体、人称或错误）',
+    reason:
+      '按术语表统一用词；对照英文复查后修改（术语、语体、人称或错误）；1.9.2a 在前面加了一句，这一句自译，未经母语者审校',
   },
   'HeroSubClass.warlock': ['shattered', 'actors.hero.herosubclass.warlock'],
   'HeroSubClass.warlockDesc': {

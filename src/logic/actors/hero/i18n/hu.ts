@@ -75,7 +75,7 @@ export default {
       'Minden sikeres találat egy közelharci fegyverrel lehetővé teszi a _Gladiátornak_, hogy sorozatos kombót kezdjen, amelyben minden egymást követő ütés nagyobbat sebez az előzőnél.',
     berserker: 'vérengző',
     berserkerDesc:
-      'Súlyosan megsebesülve a _Vérengző_ vad őrjöngésbe esik, ami jelentősen megnöveli a sebzését.',
+      'Minél több ellenség veszi körül a _Vérengzőt_, annál gyorsabban támad. Súlyosan megsebesülve a _Vérengző_ vad őrjöngésbe esik, ami jelentősen megnöveli a sebzését.',
     warlock: 'boszorkánymester',
     warlockDesc:
       'Ha a _Boszorkánymester_ megöl egy ellenséget, elnyeli a lelkét. Ez begyógyítja a sebeit és csillapítja az éhségét.',

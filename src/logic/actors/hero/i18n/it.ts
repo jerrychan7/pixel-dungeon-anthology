@@ -75,7 +75,7 @@ export default {
       "Un attacco riuscito con un'arma da mischia permette al _Gladiatore_ di iniziare una combo, in cui ogni successivo colpo a segno infligge più danni.",
     berserker: 'berserker',
     berserkerDesc:
-      'Quando è gravemente ferito, il _Berserker_ entra in uno stato di furia selvaggia che aumenta notevolmente i danni che infligge.',
+      'Più nemici circondano il _Berserker_, più rapidamente attacca. Quando è gravemente ferito, il _Berserker_ entra in uno stato di furia selvaggia che aumenta notevolmente i danni che infligge.',
     warlock: 'stregone',
     warlockDesc:
       "Dopo aver ucciso un nemico, lo _Stregone_ ne consuma l'anima. Questo gli guarisce le ferite e gli sazia la fame.",

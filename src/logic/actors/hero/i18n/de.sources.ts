@@ -173,7 +173,16 @@ export default {
     reason: '按评审意见订正拼写、标点、语法和误译',
   },
   'HeroSubClass.berserker': ['shattered', 'actors.hero.herosubclass.berserker'],
-  'HeroSubClass.berserkerDesc': ['remixed', 'HeroSubClass_DescBers'],
+  'HeroSubClass.berserkerDesc': {
+    from: ['remixed', 'HeroSubClass_DescBers'],
+    edits: [
+      [
+        'Wenn ein',
+        'Je mehr Gegner den _Berserker_ umzingeln, desto schneller greift er an. Wenn ein',
+      ],
+    ],
+    reason: '1.9.2a 在前面加了一句，这一句自译，未经母语者审校',
+  },
   'HeroSubClass.warlock': ['shattered', 'actors.hero.herosubclass.warlock'],
   'HeroSubClass.warlockDesc': {
     from: ['remixed', 'HeroSubClass_DescWarL'],

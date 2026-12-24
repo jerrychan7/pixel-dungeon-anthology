@@ -1,5 +1,6 @@
 // 覆盖：[HeroSubClass.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/hero/HeroSubClass.java#NONE,GLADIATOR,BERSERKER,WARLOCK,BATTLEMAGE,ASSASSIN,FREERUNNER,SNIPER,WARDEN,title,desc)。
 // 存取的测试在 src/ui/statistics-subclass-bundle.test.ts，要用到平台服务的存档容器。
+// 1.9.2a 的改动见 [HeroSubClass.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/actors/hero/HeroSubClass.java#BERSERKER)。
 
 import { expect, test } from 'vitest';
 import { HeroSubClass } from '@logic/actors/hero/HeroSubClass';
@@ -15,7 +16,7 @@ const SUB_CLASSES = [
   [
     'BERSERKER',
     'berserker',
-    'When severely wounded, the _Berserker_ enters a state of wild fury significantly increasing his damage output.',
+    'The more enemies surround the _Berserker_, the faster he performs his attacks. When severely wounded, the _Berserker_ enters a state of wild fury significantly increasing his damage output.',
   ],
   [
     'WARLOCK',

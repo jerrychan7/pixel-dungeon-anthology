@@ -72,7 +72,7 @@ export default {
       'Úspěšný útok zbraní na blízko umožní specializaci _Gladiátor_ zahájit kombo, při němž každý další úspěšný zásah působí větší poškození.',
     berserker: 'Berserkr',
     berserkerDesc:
-      'Při vážném zranění upadá _Berserkr_ do stavu divoké zuřivosti, která výrazně zvyšuje jeho poškození.',
+      'Čím více nepřátel _Berserkra_ obklopuje, tím rychleji útočí. Při vážném zranění upadá _Berserkr_ do stavu divoké zuřivosti, která výrazně zvyšuje jeho poškození.',
     warlock: 'Černokněžník',
     warlockDesc:
       'Po zabití nepřítele pohltí _Černokněžník_ jeho duši. Ta mu zahojí rány a utiší hlad.',

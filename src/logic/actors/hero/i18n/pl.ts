@@ -73,7 +73,7 @@ export default {
       'Udany atak bronią białą pozwala postaci _Gladiator_ rozpocząć serię, w której każdy kolejny udany cios zadaje więcej obrażeń.',
     berserker: 'berserk',
     berserkerDesc:
-      'Po odniesieniu ciężkich ran _Berserk_ wpada w dziką furię, która znacznie zwiększa zadawane obrażenia.',
+      'Im więcej wrogów otacza _Berserka_, tym szybciej atakuje. Po odniesieniu ciężkich ran _Berserk_ wpada w dziką furię, która znacznie zwiększa zadawane obrażenia.',
     warlock: 'czarnoksiężnik',
     warlockDesc:
       'Po zabiciu wroga _Czarnoksiężnik_ pochłania jego duszę. To leczy rany i zaspokaja głód.',

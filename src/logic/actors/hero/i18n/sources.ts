@@ -56,7 +56,7 @@ export const sources = {
   'HeroSubClass.gladiator': ['actors/hero/HeroSubClass', 'GLADIATOR'],
   'HeroSubClass.gladiatorDesc': ['actors/hero/HeroSubClass', 'GLADIATOR', 1],
   'HeroSubClass.berserker': ['actors/hero/HeroSubClass', 'BERSERKER'],
-  'HeroSubClass.berserkerDesc': ['actors/hero/HeroSubClass', 'BERSERKER', 1],
+  'HeroSubClass.berserkerDesc': ['gdx:actors/hero/HeroSubClass', 'BERSERKER', 1],
   'HeroSubClass.warlock': ['actors/hero/HeroSubClass', 'WARLOCK'],
   'HeroSubClass.warlockDesc': ['actors/hero/HeroSubClass', 'WARLOCK', 1],
   'HeroSubClass.battlemage': ['actors/hero/HeroSubClass', 'BATTLEMAGE'],

@@ -213,8 +213,12 @@ export default {
   'HeroSubClass.berserker': ['shattered', 'actors.hero.herosubclass.berserker'],
   'HeroSubClass.berserkerDesc': {
     from: ['remixed', 'HeroSubClass_DescBers'],
-    edits: [['提高', '提高。']],
-    reason: '对着英文复读后改正，统一用字、标点和术语',
+    edits: [
+      ['提高', '提高。'],
+      ['當_狂戰士_嚴重', '包圍_狂戰士_的敵人越多，他的攻擊速度就越快。當_狂戰士_嚴重'],
+    ],
+    reason:
+      '对着英文复读后改正，统一用字、标点和术语；1.9.2a 在前面加了一句，这一句自译，未经母语者审校',
   },
   'HeroSubClass.warlock': ['shattered', 'actors.hero.herosubclass.warlock'],
   'HeroSubClass.warlockDesc': {

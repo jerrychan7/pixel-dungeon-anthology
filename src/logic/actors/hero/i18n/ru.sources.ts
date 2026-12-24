@@ -191,7 +191,13 @@ export default {
     reason: '对照英文复查后修改（术语、语体、人称或错误）',
   },
   'HeroSubClass.berserker': ['shattered', 'actors.hero.herosubclass.berserker'],
-  'HeroSubClass.berserkerDesc': ['remixed', 'HeroSubClass_DescBers'],
+  'HeroSubClass.berserkerDesc': {
+    from: ['remixed', 'HeroSubClass_DescBers'],
+    edits: [
+      ['Будучи с', 'Чем больше врагов окружает _Берсерка_, тем быстрее он атакует. Будучи с'],
+    ],
+    reason: '1.9.2a 在前面加了一句，这一句自译，未经母语者审校',
+  },
   'HeroSubClass.warlock': ['shattered', 'actors.hero.herosubclass.warlock'],
   'HeroSubClass.warlockDesc': ['remixed', 'HeroSubClass_DescWarL'],
   'HeroSubClass.battlemage': ['shattered', 'actors.hero.herosubclass.battlemage'],

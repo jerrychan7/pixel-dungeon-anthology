@@ -76,7 +76,7 @@ export default {
       'Un ataque con éxito con un arma cuerpo a cuerpo permite al _Gladiador_ empezar un combo, con lo que cada golpe consecutivo causa más daño.',
     berserker: 'frenético',
     berserkerDesc:
-      'Cuando está seriamente herido, el _Frenético_ entra en un estado de furia salvaje que aumenta mucho el daño que causa.',
+      'Cuantos más enemigos rodeen al _Frenético_, más rápido ataca. Cuando está seriamente herido, el _Frenético_ entra en un estado de furia salvaje que aumenta mucho el daño que causa.',
     warlock: 'brujo',
     warlockDesc:
       'Tras matar a un enemigo, el _Brujo_ consume su alma. Esto cura sus heridas y sacia su hambre.',

@@ -183,8 +183,12 @@ export default {
   },
   'HeroSubClass.berserkerDesc': {
     from: ['remixed', 'HeroSubClass_DescBers'],
-    edits: [['z', 's']],
-    reason: '按评审意见订正拼写、标点、语法和误译',
+    edits: [
+      ['z', 's'],
+      ['Quand il', "Plus le _Berserker_ est entouré d'ennemis, plus il attaque vite. Quand il"],
+    ],
+    reason:
+      '按评审意见订正拼写、标点、语法和误译；1.9.2a 在前面加了一句，这一句自译，未经母语者审校',
   },
   'HeroSubClass.warlock': ['shattered', 'actors.hero.herosubclass.warlock'],
   'HeroSubClass.warlockDesc': ['remixed', 'HeroSubClass_DescWarL'],

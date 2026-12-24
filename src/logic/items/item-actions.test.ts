@@ -1,4 +1,5 @@
 // 覆盖：[Bomb.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/Bomb.java#onThrow,isUpgradable,isIdentified)、[Pickaxe.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/quest/Pickaxe.java#min,max,actions,execute,isUpgradable,isIdentified,storeInBundle,restoreFromBundle,glowing)、[Potion.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/potions/Potion.java#shatter,splash)、[Wand.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/Wand.java#info,TXT_WOOD,TXT_DAMAGE,TXT_WEAPON,min,max,price,toString)、[Scroll.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/scrolls/Scroll.java#actions,info)、[KindOfWeapon.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/KindOfWeapon.java#acuracyFactor,speedFactor)、[MissileWeapon.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/weapon/missiles/MissileWeapon.java#random)、[Amulet.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/Amulet.java#actions)、[ArmorKit.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/ArmorKit.java#actions)、[Honeypot.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/Honeypot.java#actions,onThrow)、[TomeOfMastery.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/TomeOfMastery.java#actions,doPickUp)、[Torch.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/Torch.java#actions)、[Weightstone.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/Weightstone.java#actions)、[Armor.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/armor/Armor.java#checkOwner)、[HeroClass.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/hero/HeroClass.java#restoreInBundle)、[WandOfFlock.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/WandOfFlock.java#interact,QUOTES)。
+// 1.9.2a 的改动见 [HeroSubClass.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/actors/hero/HeroSubClass.java#BERSERKER)。
 
 import type { Item } from '@logic/items/Item';
 import type { ItemWorld } from '@logic/testing/item-world';
@@ -347,7 +348,8 @@ describe('精通之书', () => {
     [
       HeroSubClass.GLADIATOR,
       HeroSubClass.BERSERKER,
-      'When severely wounded, the _Berserker_ enters a state of wild fury ' +
+      'The more enemies surround the _Berserker_, the faster he performs his attacks. ' +
+        'When severely wounded, the _Berserker_ enters a state of wild fury ' +
         'significantly increasing his damage output.\n\nDo you want to respec into a berserker?',
     ],
     [

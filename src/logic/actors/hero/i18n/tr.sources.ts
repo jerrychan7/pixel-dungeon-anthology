@@ -218,8 +218,13 @@ export default {
         'Ciddi şekilde yaralandığında, _Vahşi Savaşçı_ vahşi bir öfke durumuna girerek verdiği hasarı önemli ölçüde artırı',
         '_Çılgın Savaşçı_ ağır yaralandığında vahşi bir öfkeye kapılır ve verdiği hasar büyük ölçüde arta',
       ],
+      [
+        '_Çılgın ',
+        '_Çılgın Savaşçı_ ne kadar çok düşmanla çevriliyse o kadar hızlı saldırır. _Çılgın ',
+      ],
     ],
-    reason: '对照英文通读后改正术语、后缀接参数、人称和语法；未经母语者审校',
+    reason:
+      '对照英文通读后改正术语、后缀接参数、人称和语法；未经母语者审校；1.9.2a 在前面加了一句，这一句自译，未经母语者审校',
   },
   'HeroSubClass.warlock': ['shattered', 'actors.hero.herosubclass.warlock'],
   'HeroSubClass.warlockDesc': {

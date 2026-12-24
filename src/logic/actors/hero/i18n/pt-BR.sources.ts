@@ -166,8 +166,12 @@ export default {
   },
   'HeroSubClass.berserkerDesc': {
     from: ['remixed', 'HeroSubClass_DescBers'],
-    edits: [['_Furia_', '_Berserker_']],
-    reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
+    edits: [
+      ['_Furia_', '_Berserker_'],
+      ['Quando g', 'Quanto mais inimigos cercam o _Berserker_, mais rápido ele ataca. Quando g'],
+    ],
+    reason:
+      '按术语对照表、对照英文核对意思，改错译、错字和语法；1.9.2a 在前面加了一句，这一句自译，未经母语者审校',
   },
   'HeroSubClass.warlock': ['shattered', 'actors.hero.herosubclass.warlock'],
   'HeroSubClass.warlockDesc': {

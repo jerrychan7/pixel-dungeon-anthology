@@ -76,7 +76,7 @@ export default {
       'Een geslaagde aanval met een slagwapen laat de _Gladiator_ een combo beginnen, waarin elke volgende treffer meer schade aanricht.',
     berserker: 'berserker',
     berserkerDesc:
-      'Wanneer hij zwaargewond is, raakt de _Berserker_ in een wilde woede die zijn schade sterk verhoogt.',
+      'Hoe meer vijanden de _Berserker_ omringen, hoe sneller hij aanvalt. Wanneer hij zwaargewond is, raakt de _Berserker_ in een wilde woede die zijn schade sterk verhoogt.',
     warlock: 'heksenmeester',
     warlockDesc:
       'Na het doden van een vijand verslindt de _Heksenmeester_ diens ziel. Dat geneest zijn wonden en stilt zijn honger.',

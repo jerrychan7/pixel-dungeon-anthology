@@ -75,7 +75,7 @@ export default {
       'Serangan yang berhasil dengan senjata jarak dekat membuat _Gladiator_ bisa memulai kombo; setiap pukulan berikutnya yang kena menimbulkan kerusakan lebih besar.',
     berserker: 'berserker',
     berserkerDesc:
-      'Saat terluka parah, _Berserker_ memasuki keadaan murka liar yang sangat menaikkan kerusakan serangannya.',
+      'Semakin banyak musuh yang mengepung _Berserker_, semakin cepat ia menyerang. Saat terluka parah, _Berserker_ memasuki keadaan murka liar yang sangat menaikkan kerusakan serangannya.',
     warlock: 'dukun',
     warlockDesc:
       'Setelah membunuh musuh, _Dukun_ menyerap jiwanya. Jiwa itu menyembuhkan lukanya dan menghilangkan rasa laparnya.',

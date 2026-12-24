@@ -75,7 +75,7 @@ export default {
       'Une attaque réussie avec une arme de mêlée permet au _Gladiateur_ de commencer un combo, durant lequel chaque nouvelle attaque réussie inflige plus de dégâts.',
     berserker: 'berserker',
     berserkerDesc:
-      "Quand il est sévèrement blessé, le _Berserker_ entre dans un état de furie sauvage et augmente significativement les dégâts qu'il inflige.",
+      "Plus le _Berserker_ est entouré d'ennemis, plus il attaque vite. Quand il est sévèrement blessé, le _Berserker_ entre dans un état de furie sauvage et augmente significativement les dégâts qu'il inflige.",
     warlock: 'sorcier',
     warlockDesc:
       'Après avoir tué un ennemi, le _Sorcier_ consomme son âme. Cela soigne ses blessures et apaise sa faim.',
