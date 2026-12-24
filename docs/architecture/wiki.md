@@ -18,7 +18,7 @@
 
 **一类内容在一种语言里是一页，条目是页内的锚点**，例如 `wiki/original/zh-Hans/potions/#potion-of-healing`。手机上少点一层，同类能直接比较，浏览器的页内查找不靠脚本也能用。代价是单个条目在搜索引擎里没有自己的标题。
 
-另一种做法是一个条目一页：有七千个左右的文件，每页大部分内容是指向各语言版本的链接，离线清单也要跟着大几十倍。发布以后从锚点加出单页容易，把单页收回来会断链接。
+另一种做法是一个条目一页：有七千个左右的文件，每页大部分内容是指向各语言版本的链接。发布以后从锚点加出单页容易，把单页收回来会断链接。
 
 地址是 `wiki/original/[语言/]页面/`，每个地址是一个目录里的 `index.html`。英文不带语言一段，别的语言用[语言表](i18n.md#语言表)里的代码。游戏的编号（`original`、`espd`）不能和语言代码相同。
 
@@ -169,17 +169,23 @@
 1. 取数：造对象、读表、试调用、统计，得到一份和语言无关的数据（编号、数值、图的位置、条目之间的引用）。随机数用固定种子，同一份代码两次生成结果相同。
 2. 取词：每种语言调用一次 `setLanguage`，取名字和说明。
 3. 渲染：普通的 TypeScript 函数拼字符串，用默认转义的模板标签。不用 Solid，页面里不带框架。
-4. 一个 Vite 插件把 HTML、`search.json` 作为打包产物写出（`emitFile`），保证它们在 `sw.js` 生成之前就在。wiki 的脚本和样式是一个打包入口，脚本、样式、`search.json`、图片放在 `assets/` 下，文件名以 `wiki-` 开头并带内容哈希；字体放在 `fonts/wiki-…`。开发服务器用同样的地址按请求现场生成。
+4. 一个 Vite 插件把 HTML、`search.json` 作为打包产物写出（`emitFile`）。wiki 的脚本和样式是一个打包入口，脚本、样式、`search.json`、图片放在 `assets/` 下，文件名以 `wiki-` 开头并带内容哈希；字体放在 `fonts/wiki-…`。开发服务器用同样的地址按请求现场生成。
 
 代码放在新目录 `src/wiki/`。它可以 import `logic`、`content`、`shared`、`platform`，以及 `render` 里只含数据的 `mob-specs.ts`；别的部分不 import 它。浏览器里运行的那部分脚本只做搜索，不引入 `src/logic/`、`src/render/`。实现时把这几条补进[架构骨架](boundaries.md#哪部分可以-import-哪部分)。
 
 ### 离线
 
-wiki 的页面和数据列进 `sw.js` 的清单，但装的时候不下载，浏览过才存。
+**第一版的 wiki 不能离线看。** wiki 的文件一个也不列进 `sw.js` 的清单，wiki 页面也不注册 service worker；只有游戏页面注册它。原因：
+
+- 试过列进清单、浏览过才存：第一次直接打开的 wiki 页面，断网以后仍然打不开；发新版以后，存下的页面又没有了。
+- 不列进清单，改 wiki 就不会让玩家的浏览器重新装一次缓存。
+
+生成清单时按路径排除：`wiki/` 目录下的全部文件、`assets/wiki-…`、`fonts/wiki-…`。wiki 另外引用的游戏图片是游戏的文件，照游戏的规则缓存。
 
 ## 页面
 
-- 版面：手机上单列，顶部是返回首页、搜索、语言三项，页首有本页条目的目录。宽屏在左侧放分类列表，正文限宽。按强化等级的宽表横向滚动。
+- 版面：手机上单列，顶部是回网站首页、搜索、语言三项，页首有本页条目的目录。宽屏在左侧放分类列表，正文限宽。按强化等级的宽表横向滚动。
+- 回首页：**每个 wiki 页面（包括 `/wiki/` 和各语言的版本）都有回网站首页的链接。** 网站装成应用以后，iOS 上没有后退按钮。
 - 样子：深色底，游戏的边框图 `chrome.png` 做框。
 - 字体：**正文用系统字体，只有标题用游戏的像素字体。** 像素字体在各语言里只有一种到三种字号（英文没有像素字体文件，希伯来语只有 9 像素，阿拉伯语只有 10 像素），长段文字做不到各种屏幕上都清晰。标题的字体子集由 wiki 从自己的标题文字切出来，用现有的[切子集代码](tech-stack.md#字体文件)，文件放在 wiki 自己名下；游戏的字体子集里不加 wiki 的字。标题字号写死：12 像素，希伯来语 9，阿拉伯语 10；英文标题用原版位图字体生成的字体。渲染时把标题用到的文字单独列出来，用来切子集和查缺字。
 - 窄屏：宽 320 像素时不出现横向滚动条，正文容器写 `overflow-wrap: anywhere`。
@@ -233,19 +239,20 @@ wiki 的页面和数据列进 `sw.js` 的清单，但装的时候不下载，浏
 | 漏译文 | `check-i18n`；另对每个条目在每种语言下取一次名字和说明，不许抛错、不许为空 | `scripts/` |
 | 死链接、缺字 | 扫描生成出的全部 HTML 的链接、锚点和图片地址；查标题缺字 | 打包 |
 | 版面 | 照[界面测试办法](../conventions/ui-testing.md)查 320 像素宽和从右往左时不横向溢出 | `scripts/` |
-| 子路径和离线 | [check-subpath.ts](../../scripts/check-subpath.ts)、[check-offline.ts](../../scripts/check-offline.ts) 加上 wiki 的页面 | `scripts/` |
+| 子路径和离线 | [check-subpath.ts](../../scripts/check-subpath.ts) 加上 wiki 的页面；[check-offline.ts](../../scripts/check-offline.ts) 查 `sw.js` 的清单里没有任何 wiki 文件 | `scripts/` |
+| 回首页 | 生成出的每个 wiki 页面都有回网站首页的链接 | 打包 |
 | 没影响游戏 | 游戏的语言 JSON 和字体子集里没有 wiki 的词条 | `scripts/` |
 
 ## 需要站点给出的东西
 
-打包入口、网址、语言设置、离线缓存和 manifest 由站点结构设计决定（`docs/architecture/site.md`，在分支 `site-plan` 上）。wiki 要它做到下面几条：
+打包入口、网址、语言设置、离线缓存和 manifest 由站点结构设计决定（`docs/architecture/site.md`，在分支 `site-plan` 上）。脚本从 `import.meta.url` 得出部署根，不用页面里的 `meta` 标签；wiki 生成的页面里链接一律用相对地址。wiki 要它做到下面几条：
 
 1. **正式网址常量**，和部署根分开放。`hreflang` 和 `canonical` 要写完整地址，渲染代码把它当参数收。
 2. **根目录的 `404.html`**。它会在任意深度显示，里面不能用相对地址。
-3. 不建 `wiki/original/index.html` 占位页，不把它当手写的打包入口：wiki 的 HTML 全由 wiki 插件在 `sw.js` 生成之前写出，脚本和样式是一个打包入口。
+3. 不建 `wiki/original/index.html` 占位页，不把它当手写的打包入口：wiki 的 HTML 全由 wiki 插件写出，脚本和样式是一个打包入口。
 4. 网址里有语言子目录 `wiki/<语言>/` 和 `wiki/original/<语言>/`；游戏编号不能和语言代码相同。
 5. 语言由地址决定：不自动跳转，打开 wiki 页面不写全站设置，wiki 页面不理会 `?lang=`。首页和游戏按当前语言拼出到 wiki 的链接。
-6. wiki 的页面、图片、`search.json`、字体全部归「浏览过才存」，不能因为入口依赖被算进装的时候就下载的那一类；离线检查要查没看过的页面没有被缓存。
+6. `sw.js` 的清单里没有任何 wiki 文件，按上面[离线](#离线)一节的路径排除，不能因为入口依赖又被算进去。wiki 页面不注册 service worker。
 7. 游戏语言 JSON 和游戏字体子集跳过哪些目录，写成可以往里添的清单。
 8. 首页到 wiki 的链接写明由谁加。本文安排在第 3 批。
 
@@ -316,7 +323,7 @@ wiki 的页面和数据列进 `sw.js` 的清单，但装的时候不下载，浏
 | 2 | J 版面、样式、wiki 首页、`/wiki/` 目录页、搜索、语言切换 | `src/wiki/layout/` | 1 |
 | 2 | K 命中与伤害、饥饿 | `src/wiki/mechanics/combat/`、`hunger/` | 1 |
 | 2 | L 升级、鉴定 | `src/wiki/mechanics/levelling/`、`identification/` | 1 |
-| 3 | 接入打包，一个代理：插件、打包入口、离线清单、语言打包和游戏字体跳过 `src/wiki/`、标题字体子集、首页的 wiki 链接、子路径和离线检查、架构文档 | `vite.config.ts`、`scripts/wiki.plugin.ts`、`scripts/offline.plugin.ts`、`scripts/languages.ts`、`scripts/lib/i18n/bundle.ts`、`scripts/lib/pixel-font/generator.ts`、`scripts/check-subpath.ts`、`check-offline.ts`、`src/ui/site/`、`wiki/` 下的页面入口 | 2；站点的甲、丙、丁、己 |
+| 3 | 接入打包，一个代理：插件、打包入口、离线清单排除 wiki、语言打包和游戏字体跳过 `src/wiki/`、标题字体子集、首页的 wiki 链接、子路径和离线检查、架构文档 | `vite.config.ts`、`scripts/wiki.plugin.ts`、`scripts/offline.plugin.ts`、`scripts/languages.ts`、`scripts/lib/i18n/bundle.ts`、`scripts/lib/pixel-font/generator.ts`、`scripts/check-subpath.ts`、`check-offline.ts`、`src/ui/site/`、`wiki/` 下的页面入口 | 2；站点的甲、丙、丁、己 |
 | 3 | M 对照规则代码核对房间等说明的草稿 | 只改各 `draft.ts`，和接入打包不重叠 | 2（I 做完） |
 | 4 | 草稿迁进 `i18n/`，一个代理；再按语言分给多个代理翻译，合成一次提交 | `src/wiki/core/` 和各分类的 `i18n/`，翻译代理各改自己那种语言的文件 | 3（两项都完成，页面定稿） |
 | 5 | 跨分类的检查、发布地址清单 | `scripts/wiki/` | 4 |
