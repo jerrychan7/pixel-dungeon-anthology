@@ -489,6 +489,27 @@ describe('查看和界面自己的窗口', () => {
   });
 });
 
+test('图鉴里点身上有的种类开物品窗口，点动作收起物品窗口和图鉴再用；没有的开说明', () => {
+  const input = make();
+  const entry = {
+    known: true,
+    image: 0,
+    name: 'potion',
+    details: { title: 'Potion', info: 'info' },
+  };
+  session.openCatalogue();
+  top('catalogue').onSelect({ ...entry, held: null });
+  expect(top('itemInfo').title).toBe('Potion');
+  session.stack.clear();
+  session.openCatalogue();
+  top('catalogue').onSelect({ ...entry, held: { ref: 7, quantity: 2 } });
+  input.useItem.mockImplementation(() => {
+    expect(count()).toBe(0);
+  });
+  top('item').onAction?.('DRINK');
+  expect(input.useItem).toHaveBeenCalledWith(7, 'DRINK');
+});
+
 test('菜单里点排行榜：收起菜单，离开地牢', () => {
   make();
   session.openMenu();

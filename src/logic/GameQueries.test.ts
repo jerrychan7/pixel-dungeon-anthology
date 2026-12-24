@@ -254,6 +254,19 @@ describe('窗口和页面', () => {
     expect(GameQueries.catalogue('scrolls')).toHaveLength(12);
   });
 
+  test('图鉴：认识而且身上有的带第一叠的数量，不认识的不带', () => {
+    const { backpack } = Dungeon.hero.belongings;
+    const potion = new PotionOfHealing();
+    potion.setQuantity(3);
+    potion.collect(backpack);
+    const held = () =>
+      GameQueries.catalogue('potions').find((one) => one.name === potion.trueName());
+    expect(held()?.held).toBeNull();
+    potion.setKnown();
+    expect(held()?.held).toEqual({ ref: GameQueries.bags().bags[0]?.items[0]?.ref, quantity: 3 });
+    expect(GameQueries.catalogue('potions').filter((one) => one.held !== null)).toHaveLength(1);
+  });
+
   test('图鉴里认识的排到前面，即使登记的次序靠后', () => {
     const last = Potion.allClasses().at(-1);
     const potion = new (present(last, '药水的类'))();

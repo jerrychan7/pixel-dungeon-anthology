@@ -104,7 +104,13 @@ describe.each([...VIEWPORTS, SMALL_LANDSCAPE])('$width×$height', (viewport) => 
 
   // WndCatalogus 的 WIDTH_P、HEIGHT_P、WIDTH_L、HEIGHT_L、ITEM_HEIGHT。
   test('图鉴两页的内容区都是原版的大小', async () => {
-    const entry = (name: string, i: number) => ({ image: i, name, known: false, details: null });
+    const entry = (name: string, i: number) => ({
+      image: i,
+      name,
+      known: false,
+      details: null,
+      held: null,
+    });
     await open({
       kind: 'catalogue',
       potions: Array.from({ length: 12 }, (_, i) => entry('potion', i)),

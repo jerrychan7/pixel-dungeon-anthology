@@ -1,5 +1,6 @@
 // 背包、英雄、图鉴、日志簿窗口要的数据。
 // 对应 [WndBag.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBag.java#WndBag,placeItems)、[WndHero.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndHero.java#StatsTab,TXT_TITLE)、[WndCatalogus.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndCatalogus.java#updateList,ListItem)、[WndJournal.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndJournal.java#WndJournal)。
+// 1.9.2a 的改动见 [WndCatalogus.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/windows/WndCatalogus.java#ListItem,onClick)：身上有的种类带数量，点开的是那件物品。
 
 import { capitalizeShown, upperShown } from '@shared/i18n';
 import { t } from '@logic/queries/i18n';
@@ -66,6 +67,8 @@ export interface CatalogueEntry {
   readonly name: string;
   /** 点开以后的标题和说明，不认识的点不开 */
   readonly details: { readonly title: string; readonly info: string } | null;
+  /** 认识而且身上有这一种时，身上的第一叠；数量不把几叠加起来 */
+  readonly held: { readonly ref: ItemRef; readonly quantity: number } | null;
 }
 
 export interface JournalEntry {
@@ -121,9 +124,12 @@ export function heroSheet(): HeroSheetView {
   };
 }
 
-function entry(item: Item): CatalogueEntry {
+function entry(cl: new () => Item): CatalogueEntry {
+  const item = new cl();
   if (item.isIdentified()) {
+    const held = Dungeon.hero.belongings.getItem(cl);
     return {
+      held: held === null ? null : { ref: itemRef(held), quantity: held.quantity() },
       known: true,
       image: item.image(),
       name: capitalizeShown(item.name()),
@@ -131,6 +137,7 @@ function entry(item: Item): CatalogueEntry {
     };
   }
   return {
+    held: null,
     known: false,
     image: UNKNOWN_IMAGE,
     name: capitalizeShown(item.trueName()),
@@ -142,7 +149,7 @@ function entry(item: Item): CatalogueEntry {
 export function catalogue(kind: 'potions' | 'scrolls'): CatalogueEntry[] {
   const classes: readonly (new () => Item)[] =
     kind === 'potions' ? Potion.allClasses() : Scroll.allClasses();
-  const entries = classes.map((cl) => entry(new cl()));
+  const entries = classes.map(entry);
   return [...entries.filter((one) => one.known), ...entries.filter((one) => !one.known)];
 }
 

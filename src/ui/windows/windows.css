@@ -377,6 +377,21 @@
   color: var(--color-muted);
 }
 
+/* 图鉴里身上有的种类：数量盖在图标的左上角（从右往左的语言是右上角），和物品格一样。 */
+.pd-catalogue-icon {
+  position: relative;
+  display: grid;
+  flex: none;
+}
+
+.pd-catalogue-count {
+  position: absolute;
+  top: 0;
+  inset-inline-start: 0;
+  color: var(--color-title);
+  font: var(--text-number);
+}
+
 .pd-row-text {
   flex: 1;
 }

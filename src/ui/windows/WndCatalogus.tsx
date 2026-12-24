@@ -1,5 +1,6 @@
 // 对应 [WndCatalogus.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndCatalogus.java#WndCatalogus,TXT_POTIONS,TXT_SCROLLS,TXT_TITLE,showPotions,updateList,ListItem,onClick:190-197)。
 // 打开时 frame 给 'tab-set'。认识的点开说明，不认识的点了没有反应。
+// 1.9.2a 的改动见 [WndCatalogus.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/windows/WndCatalogus.java#topLeft,createChildren,layout)：身上有的种类在图标左上角写数量。
 // 对应 [WndCatalogus.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndCatalogus.java#txtTitle,list,items,item,identified,sprite,label,createChildren,layout)。
 
 import { capitalizeShown } from '@shared/i18n';
@@ -8,6 +9,7 @@ import type { CatalogueEntry } from '@logic/queries/windows';
 import { createSignal, For, Show } from 'solid-js';
 import { Isolated } from '../widgets/Isolated';
 import { ItemIcon } from '../widgets/ItemIcon';
+import { shownText } from '../widgets/item-slot';
 import { ScrollList } from '../widgets/ScrollList';
 import { Tabs } from '../widgets/Tabs';
 import { WindowSize } from './WindowSize';
@@ -17,7 +19,18 @@ import './windows.css';
 let lastShown = 0;
 
 function Entry(props: { entry: CatalogueEntry; onSelect: (entry: CatalogueEntry) => void }) {
-  const icon = () => <ItemIcon look={{ image: props.entry.image, glowing: null }} />;
+  const icon = () => (
+    <span class="pd-catalogue-icon">
+      <ItemIcon look={{ image: props.entry.image, glowing: null }} />
+      <Show when={props.entry.held}>
+        {(held) => (
+          <span class="pd-catalogue-count">
+            <bdi dir="ltr">{shownText(String(held().quantity))}</bdi>
+          </span>
+        )}
+      </Show>
+    </span>
+  );
   return (
     <Show
       when={props.entry.known}
