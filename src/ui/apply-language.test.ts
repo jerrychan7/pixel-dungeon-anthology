@@ -43,6 +43,19 @@ test('没选过时按浏览器语言挑：中文浏览器默认简体，译全�
   expect(choose('?lang=zh_CN').language).toBe('zh-Hans');
 });
 
+test('选过以后记住选择，浏览器语言换了也不跟着换', () => {
+  const stored = new Map<string, string>();
+  const storage = {
+    getItem: (key: string) => stored.get(key) ?? null,
+    setItem: (key: string, value: string) => void stored.set(key, value),
+  };
+  // 语言列表里选中时只做这一步。
+  createSettings(storage).setLanguage('ja');
+  expect(choose('', createSettings(storage), ['zh-CN']).language).toBe('ja');
+  createSettings(storage).setLanguage('en');
+  expect(choose('', createSettings(storage), ['zh-CN']).language).toBe('en');
+});
+
 test('手动可以选未完成的语言；没有译文的语言不认、不记', () => {
   const settings = createSettings(null);
   expect(choose('?lang=ja', settings).language).toBe('ja');
