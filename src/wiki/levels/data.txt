@@ -1,0 +1,1466 @@
+{
+  "floors": {
+    "floors.1": {
+      "depth": 1,
+      "viewDistance": 8,
+      "boss": null,
+      "mobs": [
+        {
+          "id": "actors.mobs.Rat",
+          "share": 1
+        }
+      ],
+      "variants": [
+        "actors.mobs.Albino"
+      ],
+      "feelings": [],
+      "mobCount": {
+        "min": 3,
+        "max": 5
+      }
+    },
+    "floors.2": {
+      "depth": 2,
+      "viewDistance": 8,
+      "boss": null,
+      "mobs": [
+        {
+          "id": "actors.mobs.Rat",
+          "share": 0.5
+        },
+        {
+          "id": "actors.mobs.Gnoll",
+          "share": 0.5
+        }
+      ],
+      "variants": [
+        "actors.mobs.Albino"
+      ],
+      "feelings": [
+        {
+          "feeling": "CHASM",
+          "chance": 0.1
+        },
+        {
+          "feeling": "WATER",
+          "chance": 0.1
+        },
+        {
+          "feeling": "GRASS",
+          "chance": 0.1
+        }
+      ],
+      "mobCount": {
+        "min": 4,
+        "max": 6
+      }
+    },
+    "floors.3": {
+      "depth": 3,
+      "viewDistance": 8,
+      "boss": null,
+      "mobs": [
+        {
+          "id": "actors.mobs.Rat",
+          "share": 0.24875621890547267
+        },
+        {
+          "id": "actors.mobs.Gnoll",
+          "share": 0.49751243781094534
+        },
+        {
+          "id": "actors.mobs.Crab",
+          "share": 0.24875621890547267
+        },
+        {
+          "id": "actors.mobs.Swarm",
+          "share": 0.0049751243781094535
+        }
+      ],
+      "variants": [
+        "actors.mobs.Albino"
+      ],
+      "feelings": [
+        {
+          "feeling": "CHASM",
+          "chance": 0.1
+        },
+        {
+          "feeling": "WATER",
+          "chance": 0.1
+        },
+        {
+          "feeling": "GRASS",
+          "chance": 0.1
+        }
+      ],
+      "mobCount": {
+        "min": 5,
+        "max": 7
+      }
+    },
+    "floors.4": {
+      "depth": 4,
+      "viewDistance": 8,
+      "boss": null,
+      "mobs": [
+        {
+          "id": "actors.mobs.Rat",
+          "share": 0.16556291390728478
+        },
+        {
+          "id": "actors.mobs.Gnoll",
+          "share": 0.33112582781456956
+        },
+        {
+          "id": "actors.mobs.Crab",
+          "share": 0.4966887417218544
+        },
+        {
+          "id": "actors.mobs.Swarm",
+          "share": 0.003311258278145696
+        },
+        {
+          "id": "actors.mobs.Skeleton",
+          "share": 0.001655629139072848
+        },
+        {
+          "id": "actors.mobs.Thief",
+          "share": 0.001655629139072848
+        }
+      ],
+      "variants": [
+        "actors.mobs.Albino",
+        "actors.mobs.Bandit"
+      ],
+      "feelings": [
+        {
+          "feeling": "WATER",
+          "chance": 0.1
+        },
+        {
+          "feeling": "GRASS",
+          "chance": 0.1
+        }
+      ],
+      "mobCount": {
+        "min": 6,
+        "max": 8
+      }
+    },
+    "floors.5": {
+      "depth": 5,
+      "viewDistance": 8,
+      "boss": "actors.mobs.Goo",
+      "mobs": [],
+      "variants": [],
+      "feelings": [],
+      "mobCount": null
+    },
+    "floors.6": {
+      "depth": 6,
+      "viewDistance": 8,
+      "boss": null,
+      "mobs": [
+        {
+          "id": "actors.mobs.Skeleton",
+          "share": 0.5555555555555556
+        },
+        {
+          "id": "actors.mobs.Thief",
+          "share": 0.2777777777777778
+        },
+        {
+          "id": "actors.mobs.Swarm",
+          "share": 0.1388888888888889
+        },
+        {
+          "id": "actors.mobs.Shaman",
+          "share": 0.02777777777777778
+        }
+      ],
+      "variants": [
+        "actors.mobs.Bandit"
+      ],
+      "feelings": [
+        {
+          "feeling": "CHASM",
+          "chance": 0.1
+        },
+        {
+          "feeling": "WATER",
+          "chance": 0.1
+        },
+        {
+          "feeling": "GRASS",
+          "chance": 0.1
+        }
+      ],
+      "mobCount": {
+        "min": 3,
+        "max": 5
+      }
+    },
+    "floors.7": {
+      "depth": 7,
+      "viewDistance": 8,
+      "boss": null,
+      "mobs": [
+        {
+          "id": "actors.mobs.Skeleton",
+          "share": 0.5
+        },
+        {
+          "id": "actors.mobs.Shaman",
+          "share": 0.16666666666666666
+        },
+        {
+          "id": "actors.mobs.Thief",
+          "share": 0.16666666666666666
+        },
+        {
+          "id": "actors.mobs.Swarm",
+          "share": 0.16666666666666666
+        }
+      ],
+      "variants": [
+        "actors.mobs.Bandit"
+      ],
+      "feelings": [
+        {
+          "feeling": "CHASM",
+          "chance": 0.1
+        },
+        {
+          "feeling": "WATER",
+          "chance": 0.1
+        },
+        {
+          "feeling": "GRASS",
+          "chance": 0.1
+        }
+      ],
+      "mobCount": {
+        "min": 4,
+        "max": 6
+      }
+    },
+    "floors.8": {
+      "depth": 8,
+      "viewDistance": 8,
+      "boss": null,
+      "mobs": [
+        {
+          "id": "actors.mobs.Skeleton",
+          "share": 0.3740648379052369
+        },
+        {
+          "id": "actors.mobs.Shaman",
+          "share": 0.24937655860349128
+        },
+        {
+          "id": "actors.mobs.Gnoll",
+          "share": 0.12468827930174564
+        },
+        {
+          "id": "actors.mobs.Thief",
+          "share": 0.12468827930174564
+        },
+        {
+          "id": "actors.mobs.Swarm",
+          "share": 0.12468827930174564
+        },
+        {
+          "id": "actors.mobs.Bat",
+          "share": 0.002493765586034913
+        }
+      ],
+      "variants": [
+        "actors.mobs.Bandit"
+      ],
+      "feelings": [
+        {
+          "feeling": "CHASM",
+          "chance": 0.1
+        },
+        {
+          "feeling": "WATER",
+          "chance": 0.1
+        },
+        {
+          "feeling": "GRASS",
+          "chance": 0.1
+        }
+      ],
+      "mobCount": {
+        "min": 5,
+        "max": 7
+      }
+    },
+    "floors.9": {
+      "depth": 9,
+      "viewDistance": 8,
+      "boss": null,
+      "mobs": [
+        {
+          "id": "actors.mobs.Skeleton",
+          "share": 0.3735990037359901
+        },
+        {
+          "id": "actors.mobs.Shaman",
+          "share": 0.3735990037359901
+        },
+        {
+          "id": "actors.mobs.Thief",
+          "share": 0.12453300124533002
+        },
+        {
+          "id": "actors.mobs.Swarm",
+          "share": 0.12453300124533002
+        },
+        {
+          "id": "actors.mobs.Bat",
+          "share": 0.0024906600249066007
+        },
+        {
+          "id": "actors.mobs.Brute",
+          "share": 0.0012453300124533003
+        }
+      ],
+      "variants": [
+        "actors.mobs.Bandit",
+        "actors.mobs.Shielded"
+      ],
+      "feelings": [
+        {
+          "feeling": "WATER",
+          "chance": 0.1
+        },
+        {
+          "feeling": "GRASS",
+          "chance": 0.1
+        }
+      ],
+      "mobCount": {
+        "min": 6,
+        "max": 8
+      }
+    },
+    "floors.10": {
+      "depth": 10,
+      "viewDistance": 8,
+      "boss": "actors.mobs.Tengu",
+      "mobs": [],
+      "variants": [],
+      "feelings": [],
+      "mobCount": null
+    },
+    "floors.11": {
+      "depth": 11,
+      "viewDistance": 6,
+      "boss": null,
+      "mobs": [
+        {
+          "id": "actors.mobs.Bat",
+          "share": 0.8333333333333334
+        },
+        {
+          "id": "actors.mobs.Brute",
+          "share": 0.16666666666666669
+        }
+      ],
+      "variants": [
+        "actors.mobs.Shielded"
+      ],
+      "feelings": [
+        {
+          "feeling": "CHASM",
+          "chance": 0.1
+        },
+        {
+          "feeling": "WATER",
+          "chance": 0.1
+        },
+        {
+          "feeling": "GRASS",
+          "chance": 0.1
+        }
+      ],
+      "mobCount": {
+        "min": 3,
+        "max": 5
+      }
+    },
+    "floors.12": {
+      "depth": 12,
+      "viewDistance": 6,
+      "boss": null,
+      "mobs": [
+        {
+          "id": "actors.mobs.Bat",
+          "share": 0.45454545454545453
+        },
+        {
+          "id": "actors.mobs.Brute",
+          "share": 0.45454545454545453
+        },
+        {
+          "id": "actors.mobs.Spinner",
+          "share": 0.09090909090909091
+        }
+      ],
+      "variants": [
+        "actors.mobs.Shielded"
+      ],
+      "feelings": [
+        {
+          "feeling": "CHASM",
+          "chance": 0.1
+        },
+        {
+          "feeling": "WATER",
+          "chance": 0.1
+        },
+        {
+          "feeling": "GRASS",
+          "chance": 0.1
+        }
+      ],
+      "mobCount": {
+        "min": 4,
+        "max": 6
+      }
+    },
+    "floors.13": {
+      "depth": 13,
+      "viewDistance": 6,
+      "boss": null,
+      "mobs": [
+        {
+          "id": "actors.mobs.Bat",
+          "share": 0.16611295681063123
+        },
+        {
+          "id": "actors.mobs.Brute",
+          "share": 0.49833887043189373
+        },
+        {
+          "id": "actors.mobs.Shaman",
+          "share": 0.16611295681063123
+        },
+        {
+          "id": "actors.mobs.Spinner",
+          "share": 0.16611295681063123
+        },
+        {
+          "id": "actors.mobs.Elemental",
+          "share": 0.003322259136212625
+        }
+      ],
+      "variants": [
+        "actors.mobs.Shielded"
+      ],
+      "feelings": [
+        {
+          "feeling": "CHASM",
+          "chance": 0.1
+        },
+        {
+          "feeling": "WATER",
+          "chance": 0.1
+        },
+        {
+          "feeling": "GRASS",
+          "chance": 0.1
+        }
+      ],
+      "mobCount": {
+        "min": 5,
+        "max": 7
+      }
+    },
+    "floors.14": {
+      "depth": 14,
+      "viewDistance": 6,
+      "boss": null,
+      "mobs": [
+        {
+          "id": "actors.mobs.Bat",
+          "share": 0.1107419712070875
+        },
+        {
+          "id": "actors.mobs.Brute",
+          "share": 0.33222591362126247
+        },
+        {
+          "id": "actors.mobs.Shaman",
+          "share": 0.1107419712070875
+        },
+        {
+          "id": "actors.mobs.Spinner",
+          "share": 0.44296788482835
+        },
+        {
+          "id": "actors.mobs.Elemental",
+          "share": 0.00221483942414175
+        },
+        {
+          "id": "actors.mobs.Monk",
+          "share": 0.001107419712070875
+        }
+      ],
+      "variants": [
+        "actors.mobs.Shielded",
+        "actors.mobs.Senior"
+      ],
+      "feelings": [
+        {
+          "feeling": "WATER",
+          "chance": 0.1
+        },
+        {
+          "feeling": "GRASS",
+          "chance": 0.1
+        }
+      ],
+      "mobCount": {
+        "min": 6,
+        "max": 8
+      }
+    },
+    "floors.15": {
+      "depth": 15,
+      "viewDistance": 6,
+      "boss": "actors.mobs.DM300",
+      "mobs": [],
+      "variants": [],
+      "feelings": [],
+      "mobCount": null
+    },
+    "floors.16": {
+      "depth": 16,
+      "viewDistance": 8,
+      "boss": null,
+      "mobs": [
+        {
+          "id": "actors.mobs.Elemental",
+          "share": 0.45454545454545453
+        },
+        {
+          "id": "actors.mobs.Warlock",
+          "share": 0.45454545454545453
+        },
+        {
+          "id": "actors.mobs.Monk",
+          "share": 0.09090909090909091
+        }
+      ],
+      "variants": [
+        "actors.mobs.Senior"
+      ],
+      "feelings": [
+        {
+          "feeling": "CHASM",
+          "chance": 0.1
+        },
+        {
+          "feeling": "WATER",
+          "chance": 0.1
+        },
+        {
+          "feeling": "GRASS",
+          "chance": 0.1
+        }
+      ],
+      "mobCount": {
+        "min": 3,
+        "max": 5
+      }
+    },
+    "floors.17": {
+      "depth": 17,
+      "viewDistance": 8,
+      "boss": null,
+      "mobs": [
+        {
+          "id": "actors.mobs.Elemental",
+          "share": 0.3333333333333333
+        },
+        {
+          "id": "actors.mobs.Monk",
+          "share": 0.3333333333333333
+        },
+        {
+          "id": "actors.mobs.Warlock",
+          "share": 0.3333333333333333
+        }
+      ],
+      "variants": [
+        "actors.mobs.Senior"
+      ],
+      "feelings": [
+        {
+          "feeling": "CHASM",
+          "chance": 0.1
+        },
+        {
+          "feeling": "WATER",
+          "chance": 0.1
+        },
+        {
+          "feeling": "GRASS",
+          "chance": 0.1
+        }
+      ],
+      "mobCount": {
+        "min": 4,
+        "max": 6
+      }
+    },
+    "floors.18": {
+      "depth": 18,
+      "viewDistance": 8,
+      "boss": null,
+      "mobs": [
+        {
+          "id": "actors.mobs.Elemental",
+          "share": 0.2
+        },
+        {
+          "id": "actors.mobs.Monk",
+          "share": 0.4
+        },
+        {
+          "id": "actors.mobs.Golem",
+          "share": 0.2
+        },
+        {
+          "id": "actors.mobs.Warlock",
+          "share": 0.2
+        }
+      ],
+      "variants": [
+        "actors.mobs.Senior"
+      ],
+      "feelings": [
+        {
+          "feeling": "CHASM",
+          "chance": 0.1
+        },
+        {
+          "feeling": "WATER",
+          "chance": 0.1
+        },
+        {
+          "feeling": "GRASS",
+          "chance": 0.1
+        }
+      ],
+      "mobCount": {
+        "min": 5,
+        "max": 7
+      }
+    },
+    "floors.19": {
+      "depth": 19,
+      "viewDistance": 8,
+      "boss": null,
+      "mobs": [
+        {
+          "id": "actors.mobs.Elemental",
+          "share": 0.14245014245014245
+        },
+        {
+          "id": "actors.mobs.Monk",
+          "share": 0.2849002849002849
+        },
+        {
+          "id": "actors.mobs.Golem",
+          "share": 0.4273504273504274
+        },
+        {
+          "id": "actors.mobs.Warlock",
+          "share": 0.14245014245014245
+        },
+        {
+          "id": "actors.mobs.Succubus",
+          "share": 0.002849002849002849
+        }
+      ],
+      "variants": [
+        "actors.mobs.Senior"
+      ],
+      "feelings": [
+        {
+          "feeling": "WATER",
+          "chance": 0.1
+        },
+        {
+          "feeling": "GRASS",
+          "chance": 0.1
+        }
+      ],
+      "mobCount": {
+        "min": 6,
+        "max": 8
+      }
+    },
+    "floors.20": {
+      "depth": 20,
+      "viewDistance": 8,
+      "boss": "actors.mobs.King",
+      "mobs": [],
+      "variants": [],
+      "feelings": [],
+      "mobCount": null
+    },
+    "floors.21": {
+      "depth": 21,
+      "viewDistance": 8,
+      "boss": null,
+      "mobs": [],
+      "variants": [],
+      "feelings": [
+        {
+          "feeling": "CHASM",
+          "chance": 0.1
+        },
+        {
+          "feeling": "WATER",
+          "chance": 0.1
+        },
+        {
+          "feeling": "GRASS",
+          "chance": 0.1
+        }
+      ],
+      "mobCount": null
+    },
+    "floors.22": {
+      "depth": 22,
+      "viewDistance": 3,
+      "boss": null,
+      "mobs": [
+        {
+          "id": "actors.mobs.Succubus",
+          "share": 0.5
+        },
+        {
+          "id": "actors.mobs.Eye",
+          "share": 0.5
+        }
+      ],
+      "variants": [],
+      "feelings": [
+        {
+          "feeling": "CHASM",
+          "chance": 0.1
+        },
+        {
+          "feeling": "WATER",
+          "chance": 0.1
+        },
+        {
+          "feeling": "GRASS",
+          "chance": 0.1
+        }
+      ],
+      "mobCount": {
+        "min": 4,
+        "max": 6
+      }
+    },
+    "floors.23": {
+      "depth": 23,
+      "viewDistance": 2,
+      "boss": null,
+      "mobs": [
+        {
+          "id": "actors.mobs.Succubus",
+          "share": 0.25
+        },
+        {
+          "id": "actors.mobs.Eye",
+          "share": 0.5
+        },
+        {
+          "id": "actors.mobs.Scorpio",
+          "share": 0.25
+        }
+      ],
+      "variants": [
+        "actors.mobs.Acidic"
+      ],
+      "feelings": [
+        {
+          "feeling": "CHASM",
+          "chance": 0.1
+        },
+        {
+          "feeling": "WATER",
+          "chance": 0.1
+        },
+        {
+          "feeling": "GRASS",
+          "chance": 0.1
+        }
+      ],
+      "mobCount": {
+        "min": 5,
+        "max": 7
+      }
+    },
+    "floors.24": {
+      "depth": 24,
+      "viewDistance": 1,
+      "boss": null,
+      "mobs": [
+        {
+          "id": "actors.mobs.Succubus",
+          "share": 0.16666666666666666
+        },
+        {
+          "id": "actors.mobs.Eye",
+          "share": 0.3333333333333333
+        },
+        {
+          "id": "actors.mobs.Scorpio",
+          "share": 0.5
+        }
+      ],
+      "variants": [
+        "actors.mobs.Acidic"
+      ],
+      "feelings": [
+        {
+          "feeling": "WATER",
+          "chance": 0.1
+        },
+        {
+          "feeling": "GRASS",
+          "chance": 0.1
+        }
+      ],
+      "mobCount": {
+        "min": 6,
+        "max": 8
+      }
+    },
+    "floors.25": {
+      "depth": 25,
+      "viewDistance": 3,
+      "boss": "actors.mobs.Yog",
+      "mobs": [],
+      "variants": [],
+      "feelings": [],
+      "mobCount": null
+    },
+    "floors.26": {
+      "depth": 26,
+      "viewDistance": 8,
+      "boss": null,
+      "mobs": [],
+      "variants": [],
+      "feelings": [],
+      "mobCount": null
+    }
+  },
+  "variantChance": 0.03333333333333333,
+  "secretDoor": {
+    "min": 0.1,
+    "max": 0.16666666666666666
+  },
+  "torchView": 4,
+  "traps": {
+    "traps.ToxicTrap": {
+      "id": "traps.ToxicTrap",
+      "byDepth": [
+        {
+          "depth": 2,
+          "health": 25,
+          "damage": {
+            "min": 1,
+            "max": 1
+          }
+        },
+        {
+          "depth": 6,
+          "health": 45,
+          "damage": {
+            "min": 2,
+            "max": 2
+          }
+        },
+        {
+          "depth": 11,
+          "health": 70,
+          "damage": {
+            "min": 3,
+            "max": 4
+          }
+        },
+        {
+          "depth": 16,
+          "health": 95,
+          "damage": {
+            "min": 4,
+            "max": 5
+          }
+        },
+        {
+          "depth": 22,
+          "health": 125,
+          "damage": {
+            "min": 6,
+            "max": 6
+          }
+        },
+        {
+          "depth": 24,
+          "health": 135,
+          "damage": {
+            "min": 6,
+            "max": 7
+          }
+        }
+      ],
+      "gas": true
+    },
+    "traps.FireTrap": {
+      "id": "traps.FireTrap",
+      "turns": 8
+    },
+    "traps.ParalyticTrap": {
+      "id": "traps.ParalyticTrap",
+      "turns": 10
+    },
+    "traps.PoisonTrap": {
+      "id": "traps.PoisonTrap",
+      "byDepth": [
+        {
+          "depth": 2,
+          "turns": {
+            "min": 5,
+            "max": 5
+          }
+        },
+        {
+          "depth": 6,
+          "turns": {
+            "min": 7,
+            "max": 7
+          }
+        },
+        {
+          "depth": 11,
+          "turns": {
+            "min": 9,
+            "max": 9
+          }
+        },
+        {
+          "depth": 16,
+          "turns": {
+            "min": 12,
+            "max": 12
+          }
+        },
+        {
+          "depth": 22,
+          "turns": {
+            "min": 15,
+            "max": 15
+          }
+        },
+        {
+          "depth": 24,
+          "turns": {
+            "min": 16,
+            "max": 16
+          }
+        }
+      ]
+    },
+    "traps.AlarmTrap": {
+      "id": "traps.AlarmTrap"
+    },
+    "traps.LightningTrap": {
+      "id": "traps.LightningTrap",
+      "share": {
+        "min": 0.3333333333333333,
+        "max": 0.6633333333333333
+      }
+    },
+    "traps.GrippingTrap": {
+      "id": "traps.GrippingTrap",
+      "byDepth": [
+        {
+          "depth": 2,
+          "bleeding": {
+            "min": 5,
+            "max": 5
+          }
+        },
+        {
+          "depth": 6,
+          "bleeding": {
+            "min": 9,
+            "max": 9
+          }
+        },
+        {
+          "depth": 11,
+          "bleeding": {
+            "min": 14,
+            "max": 14
+          }
+        },
+        {
+          "depth": 16,
+          "bleeding": {
+            "min": 19,
+            "max": 19
+          }
+        },
+        {
+          "depth": 22,
+          "bleeding": {
+            "min": 25,
+            "max": 25
+          }
+        },
+        {
+          "depth": 24,
+          "bleeding": {
+            "min": 27,
+            "max": 27
+          }
+        }
+      ],
+      "cripple": 10
+    },
+    "traps.SummoningTrap": {
+      "id": "traps.SummoningTrap",
+      "counts": [
+        {
+          "count": 3,
+          "chance": 0.2499999999999994
+        },
+        {
+          "count": 2,
+          "chance": 0.25000000000000017
+        },
+        {
+          "count": 1,
+          "chance": 0.4999999999999999
+        }
+      ]
+    }
+  },
+  "turns": {
+    "burning": 8,
+    "cripple": 10,
+    "marked": 5,
+    "awareness": 2,
+    "disguise": 100,
+    "paralysis": 10,
+    "vertigo": 10,
+    "roots": 1,
+    "rootsRegrowth": 1,
+    "frost": {
+      "min": 5,
+      "max": 7.5
+    }
+  },
+  "rooms": {
+    "rooms.ALTAR": {
+      "experience": [
+        {
+          "depth": 1,
+          "experience": 10
+        },
+        {
+          "depth": 2,
+          "experience": 15
+        },
+        {
+          "depth": 3,
+          "experience": 20
+        },
+        {
+          "depth": 4,
+          "experience": 25
+        },
+        {
+          "depth": 6,
+          "experience": 35
+        },
+        {
+          "depth": 7,
+          "experience": 40
+        },
+        {
+          "depth": 8,
+          "experience": 45
+        },
+        {
+          "depth": 9,
+          "experience": 50
+        },
+        {
+          "depth": 11,
+          "experience": 60
+        },
+        {
+          "depth": 12,
+          "experience": 65
+        },
+        {
+          "depth": 13,
+          "experience": 70
+        },
+        {
+          "depth": 14,
+          "experience": 75
+        },
+        {
+          "depth": 16,
+          "experience": 85
+        },
+        {
+          "depth": 17,
+          "experience": 90
+        },
+        {
+          "depth": 18,
+          "experience": 95
+        },
+        {
+          "depth": 19,
+          "experience": 100
+        },
+        {
+          "depth": 22,
+          "experience": 115
+        },
+        {
+          "depth": 23,
+          "experience": 120
+        },
+        {
+          "depth": 24,
+          "experience": 125
+        }
+      ],
+      "worth": {
+        "min": 1,
+        "max": 3
+      },
+      "marked": 5
+    },
+    "rooms.MAGIC_WELL": {
+      "weaponPairs": [
+        {
+          "from": "items.weapon.melee.BattleAxe",
+          "to": "items.weapon.melee.Longsword"
+        },
+        {
+          "from": "items.weapon.melee.Dagger",
+          "to": "items.weapon.melee.Knuckles"
+        },
+        {
+          "from": "items.weapon.melee.Glaive",
+          "to": "items.weapon.melee.WarHammer"
+        },
+        {
+          "from": "items.weapon.melee.Knuckles",
+          "to": "items.weapon.melee.Dagger"
+        },
+        {
+          "from": "items.weapon.melee.Longsword",
+          "to": "items.weapon.melee.BattleAxe"
+        },
+        {
+          "from": "items.weapon.melee.Mace",
+          "to": "items.weapon.melee.Sword"
+        },
+        {
+          "from": "items.weapon.melee.Quarterstaff",
+          "to": "items.weapon.melee.Spear"
+        },
+        {
+          "from": "items.weapon.melee.Spear",
+          "to": "items.weapon.melee.Quarterstaff"
+        },
+        {
+          "from": "items.weapon.melee.Sword",
+          "to": "items.weapon.melee.Mace"
+        },
+        {
+          "from": "items.weapon.melee.WarHammer",
+          "to": "items.weapon.melee.Glaive"
+        }
+      ],
+      "disguise": 100
+    }
+  },
+  "features": {
+    "features.chasm": {
+      "share": {
+        "min": 0.3333333333333333,
+        "max": 0.5
+      },
+      "cripple": 10
+    },
+    "features.highGrass": {
+      "seed": 0.05555555555555555,
+      "dew": 0.16666666666666663
+    }
+  },
+  "blobs": {
+    "blobs.ConfusionGas": {
+      "turns": 10
+    },
+    "blobs.Fire": {
+      "turns": 8
+    },
+    "blobs.Foliage": {
+      "turns": null
+    },
+    "blobs.Freezing": {
+      "turns": {
+        "min": 5,
+        "max": 7.5
+      }
+    },
+    "blobs.Regrowth": {
+      "turns": 1
+    },
+    "blobs.Web": {
+      "turns": 1
+    }
+  },
+  "buffSources": [
+    {
+      "buff": "actors.buffs.Burning",
+      "from": {
+        "draft": "levels",
+        "key": "from.fire"
+      },
+      "turns": {
+        "min": 8,
+        "max": 8
+      },
+      "chance": 1,
+      "sampled": false,
+      "condition": null,
+      "strength": null,
+      "byLevel": null
+    },
+    {
+      "buff": "actors.buffs.Paralysis",
+      "from": {
+        "draft": "levels",
+        "key": "from.paralyticGas"
+      },
+      "turns": {
+        "min": 10,
+        "max": 10
+      },
+      "chance": 1,
+      "sampled": false,
+      "condition": null,
+      "strength": null,
+      "byLevel": null
+    },
+    {
+      "buff": "actors.buffs.Vertigo",
+      "from": {
+        "draft": "levels",
+        "key": "from.confusionGas"
+      },
+      "turns": {
+        "min": 10,
+        "max": 10
+      },
+      "chance": 1,
+      "sampled": false,
+      "condition": null,
+      "strength": null,
+      "byLevel": null
+    },
+    {
+      "buff": "actors.buffs.Frost",
+      "from": {
+        "draft": "levels",
+        "key": "from.freezing"
+      },
+      "turns": {
+        "min": 5,
+        "max": 7.5
+      },
+      "chance": 1,
+      "sampled": false,
+      "condition": null,
+      "strength": null,
+      "byLevel": null
+    },
+    {
+      "buff": "actors.buffs.Roots",
+      "from": {
+        "draft": "levels",
+        "key": "from.web"
+      },
+      "turns": {
+        "min": 1,
+        "max": 1
+      },
+      "chance": 1,
+      "sampled": false,
+      "condition": null,
+      "strength": null,
+      "byLevel": null
+    },
+    {
+      "buff": "actors.buffs.Roots",
+      "from": {
+        "draft": "levels",
+        "key": "from.regrowth"
+      },
+      "turns": {
+        "min": 1,
+        "max": 1
+      },
+      "chance": 1,
+      "sampled": false,
+      "condition": null,
+      "strength": null,
+      "byLevel": null
+    },
+    {
+      "buff": "actors.buffs.Shadows",
+      "from": {
+        "draft": "levels",
+        "key": "from.foliage"
+      },
+      "turns": null,
+      "chance": 1,
+      "sampled": false,
+      "condition": null,
+      "strength": null,
+      "byLevel": null
+    },
+    {
+      "buff": "actors.blobs.SacrificialFire.Marked",
+      "from": {
+        "draft": "levels",
+        "key": "from.sacrificialFire"
+      },
+      "turns": {
+        "min": 5,
+        "max": 5
+      },
+      "chance": 1,
+      "sampled": false,
+      "condition": null,
+      "strength": null,
+      "byLevel": null
+    },
+    {
+      "buff": "actors.buffs.Poison",
+      "from": {
+        "draft": "levels",
+        "key": "from.poisonTrap"
+      },
+      "turns": {
+        "min": 5,
+        "max": 16
+      },
+      "chance": 1,
+      "sampled": false,
+      "condition": null,
+      "strength": null,
+      "byLevel": null
+    },
+    {
+      "buff": "actors.buffs.Bleeding",
+      "from": {
+        "draft": "levels",
+        "key": "from.grippingTrap"
+      },
+      "turns": null,
+      "chance": 1,
+      "sampled": false,
+      "condition": null,
+      "strength": {
+        "min": 5,
+        "max": 27
+      },
+      "byLevel": null
+    },
+    {
+      "buff": "actors.buffs.Cripple",
+      "from": {
+        "draft": "levels",
+        "key": "from.grippingTrap"
+      },
+      "turns": {
+        "min": 10,
+        "max": 10
+      },
+      "chance": 1,
+      "sampled": false,
+      "condition": null,
+      "strength": null,
+      "byLevel": null
+    },
+    {
+      "buff": "actors.buffs.Cripple",
+      "from": {
+        "draft": "levels",
+        "key": "from.chasm"
+      },
+      "turns": {
+        "min": 10,
+        "max": 10
+      },
+      "chance": 1,
+      "sampled": false,
+      "condition": null,
+      "strength": null,
+      "byLevel": null
+    },
+    {
+      "buff": "actors.buffs.Barkskin",
+      "from": {
+        "draft": "levels",
+        "key": "from.highGrass"
+      },
+      "turns": null,
+      "chance": 1,
+      "sampled": false,
+      "condition": {
+        "draft": "levels",
+        "key": "from.wardenOnly"
+      },
+      "strength": null,
+      "byLevel": null
+    },
+    {
+      "buff": "actors.buffs.Disguise",
+      "from": {
+        "draft": "levels",
+        "key": "from.transmutationWell"
+      },
+      "turns": {
+        "min": 100,
+        "max": 100
+      },
+      "chance": 1,
+      "sampled": false,
+      "condition": null,
+      "strength": null,
+      "byLevel": null
+    }
+  ]
+}

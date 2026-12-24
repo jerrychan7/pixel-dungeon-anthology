@@ -1,16 +1,20 @@
 import { defineCategory } from '../core/category';
-import { toHtml } from '../core/html';
+import { collectLevels } from './collect';
 import { draft } from './draft';
+import { renderLevels } from './render';
 import { sites } from './sites';
 import { storedStatistics } from './statistics';
 
 export const levels = defineCategory({
   name: 'levels',
   pages: ['floors', 'rooms'],
-  implemented: false,
+  implemented: true,
   draft,
   sites,
-  collect: () => ({ statistics: storedStatistics() }),
-  shared: ({ statistics }) => ({ found: statistics.floors, foundRuns: statistics.runs }),
-  render: () => toHtml(''),
+  collect: collectLevels,
+  shared: ({ buffSources }) => {
+    const { floors, runs } = storedStatistics();
+    return { found: floors, foundRuns: runs, buffSources };
+  },
+  render: (page, data, ctx) => renderLevels(page, data, ctx),
 });
