@@ -298,7 +298,7 @@ scripts/apk/print-method.sh pixeldungeon.actors.Char spend
 - 1.9.1：普通墙有二十分之一的机会变成装饰墙。
 - 1.9.2a：改为四分之一。条件里「左边和上边不是装饰墙」短路在前，装饰墙变多以后取随机数的次数会减少。
 - Java：1.9.1 的 [HallsLevel.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/HallsLevel.java#decorate)；1.9.2a 的 [HallsLevel.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/levels/HallsLevel.java#decorate)。
-- TypeScript：[HallsLevel.ts](/src/logic/levels/HallsLevel.ts#decorate)。装饰墙的火焰 [level-decorations.ts](/src/render/effects/level-decorations.ts) 数量随之变多，要看一下帧率。
+- TypeScript：[HallsLevel.ts](/src/logic/levels/HallsLevel.ts#decorate)。装饰墙只是静态图块，变多不增加粒子：火星只加在水（冷熔岩）上，见 [level-decorations.ts](/src/render/effects/level-decorations.ts)。
 - 存档：已经生成的层不变。
 - 固定种子结果：`levels` 和 `halls-floors` 从第 22 层起。
 
