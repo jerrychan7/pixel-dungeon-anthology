@@ -1,6 +1,13 @@
 import { afterEach, expect, test, vi } from 'vitest';
 import { Bundle } from './Bundle';
-import { isOutOfSpace, SaveSlowError, SaveStorage, type SaveBackend } from './SaveStorage';
+import {
+  isOutOfSpace,
+  SAVE_FORMAT_KEY,
+  SAVE_FORMAT_VERSION,
+  SaveSlowError,
+  SaveStorage,
+  type SaveBackend,
+} from './SaveStorage';
 
 type Changes = [string, string | null][];
 
@@ -64,8 +71,11 @@ function bundleOf(value: number): Bundle {
   return bundle;
 }
 
+// bundleOf(value) 经 SaveStorage.write 写出的文本。
 function textOf(value: number): string {
-  return Bundle.write(bundleOf(value));
+  const bundle = bundleOf(value);
+  bundle.put(SAVE_FORMAT_KEY, SAVE_FORMAT_VERSION);
+  return Bundle.write(bundle);
 }
 
 async function open(
@@ -551,4 +561,26 @@ test('空间不够从错误的原因链上认出来', () => {
   expect(isOutOfSpace(new Error('存档的事务失败', { cause: quota }))).toBe(true);
   expect(isOutOfSpace(new Error('别的'))).toBe(false);
   expect(isOutOfSpace(null)).toBe(false);
+});
+
+test('写进的文件带格式版本号，调用方的容器不变', async () => {
+  const { saves } = await open();
+  const bundle = bundleOf(7);
+  saves.write('game.dat', bundle);
+  expect(bundle.fields()).toEqual(['value']);
+  const read = saves.read('game.dat');
+  expect([read?.getInt('value'), read?.getInt(SAVE_FORMAT_KEY)]).toEqual([7, SAVE_FORMAT_VERSION]);
+});
+
+test('读旧文件和另存坏文件时内容原样，不补版本号', async () => {
+  const { backend, saves } = await open({ 'game.dat': '{"value":7}' });
+  expect(saves.read('game.dat')?.fields()).toEqual(['value']);
+  saves.setAside('game.dat');
+  await settle();
+  expect(backend.commits).toEqual([
+    [
+      ['game.dat.damaged-1', '{"value":7}'],
+      ['game.dat', null],
+    ],
+  ]);
 });

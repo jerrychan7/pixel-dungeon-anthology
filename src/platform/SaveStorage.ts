@@ -30,6 +30,12 @@ export interface SaveBackend {
   ): void;
 }
 
+// 存档格式的版本号，整数。write 把它写进每个存档文件的最外层，见
+// [格式版本号](/docs/research/dungeon-and-badges.md#格式版本号)。
+// 新代码不能再正确读出旧文件时加一。把旧内容改成新格式的步骤写在读文件的地方，也就是 SaveStorage.read。
+export const SAVE_FORMAT_VERSION = 1;
+export const SAVE_FORMAT_KEY = 'saveFormat';
+
 // 一个事务过了这么久还没有结果，就提示玩家。
 const SLOW_MS = 10_000;
 
@@ -116,7 +122,10 @@ export class SaveStorage {
   // 返回只表示内存里已经更新，不表示已经写进浏览器存储。
   write(name: string, bundle: Bundle): void {
     const files = this.loadedFiles();
-    files.set(name, Bundle.write(bundle));
+    // 在副本上加版本号，调用方的容器不变。
+    const stamped = bundle.shallowCopy();
+    stamped.put(SAVE_FORMAT_KEY, SAVE_FORMAT_VERSION);
+    files.set(name, Bundle.write(stamped));
     this.changed(name);
   }
 

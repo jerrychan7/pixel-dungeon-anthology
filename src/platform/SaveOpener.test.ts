@@ -3,7 +3,13 @@ import { Bundle } from './Bundle';
 import { IndexedDbBackend, LOAD_TIMEOUT_MS, MAX_LOAD_TIMEOUT_MS } from './IndexedDbBackend';
 import { Leftovers, type LeftoverStore } from './leftovers';
 import { SaveOpener, UnsupportedBrowserError } from './SaveOpener';
-import { isOutOfSpace, SaveOpenError, type SaveStorage } from './SaveStorage';
+import {
+  isOutOfSpace,
+  SaveOpenError,
+  type SaveStorage,
+  SAVE_FORMAT_KEY,
+  SAVE_FORMAT_VERSION,
+} from './SaveStorage';
 import { FakeLocks, FakeServer } from './testing/saves';
 
 interface Setup {
@@ -45,8 +51,11 @@ function bundleOf(value: number): Bundle {
   return bundle;
 }
 
+// bundleOf(value) 经 SaveStorage.write 写出的文本。
 function textOf(value: number): string {
-  return Bundle.write(bundleOf(value));
+  const bundle = bundleOf(value);
+  bundle.put(SAVE_FORMAT_KEY, SAVE_FORMAT_VERSION);
+  return Bundle.write(bundle);
 }
 
 test('读入已有的文件', async () => {

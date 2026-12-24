@@ -106,6 +106,11 @@ export class Bundle {
     return this.data;
   }
 
+  // 原版没有。复制最外层，里层的值和原来是同一份：往返回的容器里加键，不影响原来的容器。
+  shallowCopy(): Bundle {
+    return Bundle.wrap(new Map(this.content()));
+  }
+
   toString(): string {
     return toJson(this.content());
   }
