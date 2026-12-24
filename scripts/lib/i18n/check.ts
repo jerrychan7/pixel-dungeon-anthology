@@ -70,6 +70,8 @@ const IDENTIFIER_FILES: ReadonlySet<string> = new Set([
   'src/logic/items/ItemStatusHandler.ts',
   // 语言表：各语言自己的名字就该照原样显示，别的是语言代码里的部分。
   'src/shared/languages.ts',
+  // 开源许可清单：名称、作者名、许可名按要求不翻译，原样显示。
+  'src/shared/license-list.ts',
   // 这两个文件里只有拿来认系统的浏览器标识和出错信息里的方法名。
   'src/platform/browser-input.ts',
   'src/platform/Random.ts',
