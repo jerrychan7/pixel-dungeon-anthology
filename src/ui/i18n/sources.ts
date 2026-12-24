@@ -38,6 +38,8 @@ export const sources = {
   'Language.connectionFailed': { own: '原版只有英文，没有载入语言这件事' },
   'Language.refresh': { own: '原版只有英文，没有载入语言这件事' },
   'Language.close': { own: '原版只有英文，没有载入语言这件事' },
+  'App.newVersion': { own: '原版没有这句话：网页版发布新版本后的提示' },
+  'App.update': { own: '原版没有这句话：提示上换到新版本的按钮' },
   'App.pageTitle': { own: '原版没有这句话；本项目原来只写了中文，英文是这次自译的' },
   'App.readingSaves': { own: '原版没有这句话；本项目原来只写了中文，英文是这次自译的' },
   'App.loadingImages': { own: '原版没有这句话；本项目原来只写了中文，英文是这次自译的' },

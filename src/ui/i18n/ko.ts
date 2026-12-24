@@ -43,6 +43,8 @@ export default {
     close: '닫기',
   },
   App: {
+    newVersion: '새 버전이 준비되었습니다.',
+    update: '업데이트',
     pageTitle: 'Pixel Dungeon Anthology: 웹 에디션',
     readingSaves: '저장된 게임을 읽는 중...',
     loadingImages: '이미지 불러오는 중',

@@ -40,6 +40,8 @@ export default {
     close: 'Kapat',
   },
   App: {
+    newVersion: 'Yeni sürüm hazır.',
+    update: 'Güncelle',
     pageTitle: 'Pixel Dungeon Anthology: Web Sürümü',
     readingSaves: 'Kayıtlı oyunlar okunuyor...',
     loadingImages: 'Görseller yükleniyor',

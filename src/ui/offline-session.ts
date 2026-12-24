@@ -1,0 +1,50 @@
+// 断网也能玩这件事在界面上接的地方：等画面出来以后注册 service worker，记着有没有新版本。新写的。
+
+import { startOffline, watchResources } from '@platform/offline';
+import { OFFLINE_ENABLED } from '@shared/offline';
+import { createSignal } from 'solid-js';
+import { onLanguageSwitched, wantedLanguage } from './language-session';
+
+const [updateReady, setUpdateReady] = createSignal(false);
+
+/** 新版本已经存好，刷新页面就换过去。 */
+export { updateReady };
+
+let shown: () => void = () => {};
+const screen = new Promise<void>((resolve) => {
+  shown = resolve;
+});
+
+/** 图片和字体都载完、要画出页面时调用。 */
+export function screenShown(): void {
+  shown();
+}
+
+/** 页面启动时调用一次。 */
+export function keepForOffline(): void {
+  void screen.then(() => {
+    // 再让出两帧和一小段时间，先把页面画出来。
+    setTimeout(() => {
+      const root = new URL('./', window.location.href).href;
+      void startOffline({
+        container: navigator.serviceWorker,
+        disabled: import.meta.env.DEV || !OFFLINE_ENABLED,
+        root,
+        // 打包以后入口脚本就是这段代码所在的文件。
+        entry: import.meta.url.slice(root.length),
+        watchRequests: watchResources,
+        watchLanguage: (tell) => {
+          tell(wantedLanguage());
+          onLanguageSwitched(() => {
+            tell(wantedLanguage());
+          });
+        },
+        document,
+        fetch: (url, init) => fetch(url, init),
+        onUpdate: () => {
+          setUpdateReady(true);
+        },
+      });
+    }, 200);
+  });
+}

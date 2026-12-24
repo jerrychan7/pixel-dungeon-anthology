@@ -43,6 +43,8 @@ export default {
     close: '關閉',
   },
   App: {
+    newVersion: '新版本已經準備好了。',
+    update: '更新',
     pageTitle: 'Pixel Dungeon Anthology: Web Edition（像素地牢合輯·網頁版）',
     readingSaves: '正在讀取存檔……',
     loadingImages: '正在載入圖片',

@@ -43,6 +43,8 @@ export default {
     close: 'Schließen',
   },
   App: {
+    newVersion: 'Eine neue Version ist bereit.',
+    update: 'Aktualisieren',
     pageTitle: 'Pixel Dungeon Anthology: Web-Edition',
     readingSaves: 'Spielstände werden gelesen...',
     loadingImages: 'Bilder werden geladen',

@@ -20,7 +20,7 @@
 // 对应 [WandOfMagicMissile.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/WandOfMagicMissile.java#AC_DISENCHANT)。
 // 对应 [ShortSword.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/weapon/melee/ShortSword.java#AC_REFORGE)。
 // 对应 [Plant.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/plants/Plant.java#AC_PLANT)。
-// About 和 Language 下的几条是本项目自己写的。
+// About、Language 和 App 下的几条是本项目自己写的。
 
 export const en = {
   ActionLabel: {
@@ -61,6 +61,8 @@ export const en = {
     close: 'Close',
   },
   App: {
+    newVersion: 'A new version is ready.',
+    update: 'Update',
     pageTitle: 'Pixel Dungeon Anthology: Web Edition',
     readingSaves: 'Reading saved games...',
     loadingImages: 'Loading images',

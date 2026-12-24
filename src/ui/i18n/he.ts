@@ -43,6 +43,8 @@ export default {
     close: 'סגירה',
   },
   App: {
+    newVersion: 'גרסה חדשה מוכנה.',
+    update: 'עדכון',
     pageTitle: 'Pixel Dungeon Anthology: מהדורת רשת',
     readingSaves: 'קריאת המשחקים השמורים...',
     loadingImages: 'טעינת תמונות',

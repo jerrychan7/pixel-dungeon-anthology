@@ -46,6 +46,8 @@ export default {
   'Language.connectionFailed': { own: '本项目自写的文字' },
   'Language.refresh': { own: '本项目自写的文字' },
   'Language.close': { own: '本项目自写的文字' },
+  'App.newVersion': { own: '本项目自写的文字' },
+  'App.update': ['shattered', 'scenes.titlescene.update'],
   'App.pageTitle': { own: '沿用本项目原有的中文' },
   'App.readingSaves': { own: '沿用本项目原有的中文' },
   'App.loadingImages': { own: '沿用本项目原有的中文' },

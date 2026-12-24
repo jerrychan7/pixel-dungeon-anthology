@@ -26,7 +26,12 @@ interface Exception {
 }
 
 const PHONES = ['320×568@2', '390×844@3'];
-const TITLE_SCREENS = ['标题页', '标题页加语言没载到的提示', '标题页加离开地牢带回的话'];
+const TITLE_SCREENS = [
+  '标题页',
+  '标题页加语言没载到的提示',
+  '标题页加离开地牢带回的话',
+  '标题页加有新版本的提示',
+];
 const PROMPT_SCREENS = ['地牢界面加选格子的提示', '地牢界面加投掷的提示', '地牢界面加法杖的提示'];
 const PROMPT_REASON =
   '原版 GameScene.prompt 把提示条放在离屏幕底 60 处，最后加进场景，本来就盖在 AttackIndicator 上面。' +

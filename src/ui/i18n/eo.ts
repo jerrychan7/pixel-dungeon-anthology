@@ -44,6 +44,8 @@ export default {
     close: 'Fermi',
   },
   App: {
+    newVersion: 'Nova versio estas preta.',
+    update: 'Ĝisdatigi',
     pageTitle: 'Antologio de Pixel Dungeon: TTT-eldono',
     readingSaves: 'Legado de konservitaj ludoj…',
     loadingImages: 'Ŝargado de bildoj',

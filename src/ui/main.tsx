@@ -8,6 +8,7 @@ import App from './App';
 import { appSettings } from './app-settings';
 import { startAudio } from './audio';
 import { listenToBackGesture } from './back-gesture';
+import { keepForOffline } from './offline-session';
 import { keepTextSharp } from './snap-text';
 import { startLanguage } from './language-session';
 import './styles.css';
@@ -32,3 +33,5 @@ watchDensity(window, () => {
 });
 
 render(() => <App />, root);
+// 画面出来以后再注册 service worker，它要存的文件不和首次载入抢带宽。
+keepForOffline();

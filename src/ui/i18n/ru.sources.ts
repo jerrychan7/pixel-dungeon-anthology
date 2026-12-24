@@ -47,6 +47,8 @@ export default {
   'Language.connectionFailed': { own: '自译，未经母语者审校' },
   'Language.refresh': { own: '自译，未经母语者审校' },
   'Language.close': ['shattered', 'windows.wndsupportprompt.close'],
+  'App.newVersion': { own: '本项目自写的文字' },
+  'App.update': { own: '按钮上要用动词，或这种语言在破碎版里没有这一条、用的是英文' },
   'App.pageTitle': { own: '自译，未经母语者审校' },
   'App.readingSaves': { own: '自译，未经母语者审校' },
   'App.loadingImages': { own: '自译，未经母语者审校' },

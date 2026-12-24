@@ -10,6 +10,7 @@ vi.mock('@solidjs/web', async (original) => ({ ...(await original()), render: ()
 vi.mock('./App', () => ({ default: () => null }));
 vi.mock('./app-settings', () => ({ appSettings: {} }));
 vi.mock('./audio', () => ({ startAudio: () => {} }));
+vi.mock('./offline-session', () => ({ keepForOffline: () => {} }));
 vi.mock('./language-session', () => ({ startLanguage: () => null }));
 vi.mock('./snap-text', () => ({ keepTextSharp: () => {} }));
 vi.mock('./watch-density', () => ({ watchDensity: () => {} }));

@@ -77,12 +77,14 @@ function fileIn(list: unknown, language: Language): string | null {
 
 /**
  * 重试时用：先重新取清单（部署了新版本时文件名会变），再下载清单里这种语言的文件。
- * base 是清单和文件路径前面的部分，manifest 是清单的路径。
+ * base 是清单和文件路径前面的部分，manifest 是清单的路径。built 是打包这个页面时记下的文件路径，
+ * 清单里换了名字说明部署了新版本：新译文不一定配得上这个页面的代码，按页面是旧版本处理。
  */
 export async function probeLanguage(
   language: Language,
   base: string,
   manifest: string,
+  built: string | undefined,
   request: Fetch,
 ): Promise<Probe> {
   const get = (path: string): ReturnType<Fetch> =>
@@ -96,7 +98,7 @@ export async function probeLanguage(
       return listed.status === 404 ? 'stale' : 'failed';
     }
     const file = fileIn(await listed.json(), language);
-    if (file === null) {
+    if (file === null || file !== built) {
       return 'stale';
     }
     const response = await get(file);

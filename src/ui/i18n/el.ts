@@ -40,6 +40,8 @@ export default {
     close: 'Κλείσιμο',
   },
   App: {
+    newVersion: 'Μια νέα έκδοση είναι έτοιμη.',
+    update: 'Ενημέρωση',
     pageTitle: 'Pixel Dungeon Anthology: έκδοση ιστού',
     readingSaves: 'Ανάγνωση αποθηκευμένων παιχνιδιών...',
     loadingImages: 'Φόρτωση εικόνων',

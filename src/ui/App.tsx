@@ -25,6 +25,7 @@ import { BottomNotices } from './BottomNotices';
 import { imageNames } from './image-names';
 import { deployUrl } from './deploy-url';
 import { createLanguageFailure } from './language-failure';
+import { screenShown, updateReady } from './offline-session';
 import { languageReady, onLanguageSwitched, setSaveFlush } from './language-session';
 import { loadInterfaceFonts } from './load-interface-fonts';
 import { loadUiFonts } from './load-fonts';
@@ -204,6 +205,7 @@ export default function App() {
         ]);
         // 字体在进页面以前载好，页面第一次画出来就是它。
         await waitFonts();
+        screenShown();
       },
     },
     setState,
@@ -371,6 +373,7 @@ export default function App() {
               notice={notice()}
               saveWarning={saveWarning()}
               languageFailed={languageFailure.name()}
+              updateReady={updateReady() && state().phase === 'ready' && page().kind === 'title'}
               onCloseNotice={() => setNotice('')}
               onCloseSaveWarning={() => setSaveWarning(false)}
               onCloseLanguage={languageFailure.dismiss}

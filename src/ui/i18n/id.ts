@@ -43,6 +43,8 @@ export default {
     close: 'Tutup',
   },
   App: {
+    newVersion: 'Versi baru sudah siap.',
+    update: 'Perbarui',
     pageTitle: 'Pixel Dungeon Anthology: Edisi Web',
     readingSaves: 'Membaca game tersimpan...',
     loadingImages: 'Memuat gambar',

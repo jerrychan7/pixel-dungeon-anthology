@@ -43,6 +43,8 @@ export default {
     close: 'Закрыть',
   },
   App: {
+    newVersion: 'Новая версия готова.',
+    update: 'Обновить',
     pageTitle: 'Pixel Dungeon Anthology: веб-издание',
     readingSaves: 'Чтение сохранений...',
     loadingImages: 'Загрузка изображений',

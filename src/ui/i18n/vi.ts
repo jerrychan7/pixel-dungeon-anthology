@@ -43,6 +43,8 @@ export default {
     close: 'Đóng',
   },
   App: {
+    newVersion: 'Phiên bản mới đã sẵn sàng.',
+    update: 'Cập nhật',
     pageTitle: 'Pixel Dungeon Anthology: Bản web',
     readingSaves: 'Đang đọc các trò chơi đã lưu...',
     loadingImages: 'Đang tải hình ảnh',

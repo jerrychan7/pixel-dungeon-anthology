@@ -39,6 +39,8 @@ export default {
     edits: [['i', 'і']],
     reason: '对照英文复查后修改：词里混进了拉丁字母 i',
   },
+  'App.newVersion': { own: '本项目自写的文字' },
+  'App.update': { own: '按钮上要用动词，或这种语言在破碎版里没有这一条、用的是英文' },
   'App.pageTitle': { own: '自译，未经母语者审校' },
   'App.readingSaves': { own: '自译，未经母语者审校' },
   'App.loadingImages': { own: '自译，未经母语者审校' },

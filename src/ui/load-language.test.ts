@@ -64,7 +64,7 @@ test('重试先重新取清单，再按清单里的文件名下载', async () =>
         json: () => Promise.resolve(files[url]),
       });
   const probe = (files: Readonly<Record<string, unknown>>) =>
-    probeLanguage('zh-Hans', '/sub/', 'languages.json', serve(files));
+    probeLanguage('zh-Hans', '/sub/', 'languages.json', 'assets/new.json', serve(files));
   const manifest = { '/sub/languages.json': list };
   expect(await probe({ ...manifest, '/sub/assets/new.json': {} })).toEqual({});
   // 清单里的文件不在、清单里没有这种语言、清单不在：页面是旧版本的。
@@ -72,6 +72,13 @@ test('重试先重新取清单，再按清单里的文件名下载', async () =>
   expect(await probe({ '/sub/languages.json': [] })).toBe('stale');
   expect(await probe({})).toBe('stale');
   expect(await probe({ ...manifest, '/sub/assets/new.json': [1] })).toBe('failed');
+  // 清单里的文件换了名字：部署了新版本，新译文不配给这个页面。
+  const renamed = [{ code: 'zh-Hans', file: 'assets/newer.json' }];
+  expect(await probe({ '/sub/languages.json': renamed, '/sub/assets/newer.json': {} })).toBe(
+    'stale',
+  );
   const offline: Fetch = () => Promise.reject(new TypeError('offline'));
-  expect(await probeLanguage('zh-Hans', '/', 'languages.json', offline)).toBe('failed');
+  expect(await probeLanguage('zh-Hans', '/', 'languages.json', 'assets/new.json', offline)).toBe(
+    'failed',
+  );
 });

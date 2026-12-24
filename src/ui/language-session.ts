@@ -251,8 +251,9 @@ export async function retryLanguage(): Promise<Retried> {
   const before = [dismissals, changes];
   const outdated = () => switching || before[0] !== dismissals || before[1] !== changes;
   const code = wanted;
-  // 先重新取清单：部署了新版本时文件名会变。
-  const messages = await probeLanguage(code, import.meta.env.BASE_URL, manifest, request);
+  // 先重新取清单：部署了新版本时文件名会变，这时只能刷新页面。
+  const built = list.find((one) => one.code === code)?.file;
+  const messages = await probeLanguage(code, import.meta.env.BASE_URL, manifest, built, request);
   if (messages === 'stale' || messages === 'failed') {
     return messages;
   }

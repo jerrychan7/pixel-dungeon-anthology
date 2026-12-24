@@ -297,6 +297,11 @@ function otherPages(): Screen[] {
         await showTitleNotices({ notice: uiText('App.saveFailed') });
       },
     }),
+    page('标题页加有新版本的提示', 'BottomNotices', title, {
+      after: async () => {
+        await showTitleNotices({ updateReady: true });
+      },
+    }),
     page('关于页', 'AboutScene', about),
     page('开源许可', ['WndLicenses', 'WindowHost', 'GameWindow'], about, {
       after: () => click('.pd-about-licenses'),
@@ -685,12 +690,18 @@ function notices(name: string, shown: Parameters<typeof showNotices>[0]): Screen
   };
 }
 
-function showNotices(shown: { notice?: string; saveWarning?: boolean; languageFailed?: string }) {
+function showNotices(shown: {
+  notice?: string;
+  saveWarning?: boolean;
+  languageFailed?: string;
+  updateReady?: boolean;
+}) {
   show(() => (
     <BottomNotices
       notice={shown.notice ?? ''}
       saveWarning={shown.saveWarning ?? false}
       languageFailed={shown.languageFailed ?? null}
+      updateReady={shown.updateReady ?? false}
       onCloseNotice={none}
       onCloseSaveWarning={none}
       onCloseLanguage={none}

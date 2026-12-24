@@ -37,8 +37,8 @@ let stop: () => void = () => {};
 let asked: { url: string; signal: AbortSignal | undefined }[];
 
 const LIST = [
-  { code: 'zh-Hans', file: 'zh.json' },
-  { code: 'ja', file: 'ja.json' },
+  { code: 'zh-Hans', file: 'lang/zh-Hans.json' },
+  { code: 'ja', file: 'lang/ja.json' },
 ];
 
 function answer(url: string): Response {

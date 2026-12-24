@@ -19,16 +19,17 @@
     <meta name="apple-mobile-web-app-title" content="PD Anthology" />
     <!--
       入口脚本取不到时的处理。重新部署以后带哈希的旧脚本被删掉，浏览器缓存里的旧 index.html 还指着它。
-      第一次自动重新载入页面，还是取不到就显示提示和重试按钮。网址不改。
+      第一次自动重新载入页面。还是取不到、而且 service worker 缓存着完整的一版时，让它这一次给缓存里的
+      再载入一次（可能是旧版，下一次打开照常先取服务器上的）。再不行就显示提示和重试按钮。网址不改。
       打包时插入的脚本标签排在这一段后面，所以它们的 error 事件这里收得到。
     -->
     <script>
       {
         const KEY = 'pd-entry-reloaded';
         let failed = false;
-        // 先让浏览器不经缓存取一次 index.html，再重新载入。
+        // 先让浏览器不经缓存取一次 index.html，再重新载入。服务器连上了却不应答时最多等 4 秒，免得一直空白。
         const reload = () => {
-          fetch(location.href, { cache: 'reload' })
+          fetch(location.href, { cache: 'reload', signal: AbortSignal.timeout(4000) })
             .catch(() => {})
             .then(() => location.reload());
         };
@@ -42,27 +43,54 @@
           const button = document.createElement('button');
           button.type = 'button';
           button.textContent = chinese ? '重试' : 'Retry';
-          button.addEventListener('click', reload);
+          // 点重试从头走一遍上面的几步。由点击触发，不会自己循环。
+          button.addEventListener('click', () => {
+            try {
+              sessionStorage.removeItem(KEY);
+            } catch {
+              // 读写不了时本来也没记下。
+            }
+            reload();
+          });
           const app = document.querySelector('#app');
           app.style.textAlign = 'center';
           app.replaceChildren(text, button);
         };
+        const showWhenParsed = () => {
+          if (document.readyState === 'loading') addEventListener('DOMContentLoaded', show);
+          else show();
+        };
+        // 让 service worker 下一次打开页面时给缓存里的。没有 service worker 或它没有缓存时是 false。
+        const askStored = () =>
+          new Promise((resolve) => {
+            const worker = navigator.serviceWorker?.controller;
+            if (!worker) {
+              resolve(false);
+              return;
+            }
+            const { port1, port2 } = new MessageChannel();
+            port1.onmessage = (event) => resolve(event.data === true);
+            setTimeout(() => resolve(false), 2000);
+            worker.postMessage({ type: 'use-stored' }, [port2]);
+          });
         addEventListener(
           'error',
           (event) => {
             if (failed || !(event.target instanceof HTMLScriptElement)) return;
             failed = true;
-            // 记不下「已经自动载入过」时不自动载入，否则可能一直循环。
-            let first = false;
+            // 之前自动载入过几次。记不下时不自动载入，否则可能一直循环。
+            let tried = 2;
             try {
-              first = sessionStorage.getItem(KEY) === null;
-              sessionStorage.setItem(KEY, '1');
+              const before = Number(sessionStorage.getItem(KEY) ?? 0);
+              sessionStorage.setItem(KEY, String(before + 1));
+              tried = before;
             } catch {
-              first = false;
+              // 保持 2。
             }
-            if (first) reload();
-            else if (document.readyState === 'loading') addEventListener('DOMContentLoaded', show);
-            else show();
+            if (tried === 0) reload();
+            else if (tried === 1) {
+              askStored().then((stored) => (stored ? location.reload() : showWhenParsed()));
+            } else showWhenParsed();
           },
           true,
         );

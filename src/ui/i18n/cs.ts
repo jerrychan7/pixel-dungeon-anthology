@@ -43,6 +43,8 @@ export default {
     close: 'Zavřít',
   },
   App: {
+    newVersion: 'Nová verze je připravena.',
+    update: 'Aktualizovat',
     pageTitle: 'Pixel Dungeon Anthology: webové vydání',
     readingSaves: 'Načítání uložených her...',
     loadingImages: 'Načítání obrázků',

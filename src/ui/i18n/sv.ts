@@ -43,6 +43,8 @@ export default {
     close: 'Stäng',
   },
   App: {
+    newVersion: 'En ny version är klar.',
+    update: 'Uppdatera',
     pageTitle: 'Pixel Dungeon Anthology: webbutgåvan',
     readingSaves: 'Läser in sparade spel...',
     loadingImages: 'Läser in bilder',

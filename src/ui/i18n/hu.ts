@@ -43,6 +43,8 @@ export default {
     close: 'Bezárás',
   },
   App: {
+    newVersion: 'Elkészült az új verzió.',
+    update: 'Frissítés',
     pageTitle: 'Pixel Dungeon Anthology: Web Edition',
     readingSaves: 'Mentett játékok olvasása...',
     loadingImages: 'Képek betöltése',

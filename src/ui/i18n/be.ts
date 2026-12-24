@@ -44,6 +44,8 @@ export default {
     close: 'Зачыніць',
   },
   App: {
+    newVersion: 'Новая версія гатова.',
+    update: 'Абнавіць',
     pageTitle: 'Анталогія Pixel Dungeon: вэб-выданне',
     readingSaves: 'Чытанне захаваных гульняў...',
     loadingImages: 'Загрузка выяў',

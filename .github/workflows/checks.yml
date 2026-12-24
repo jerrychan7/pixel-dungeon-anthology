@@ -106,6 +106,24 @@ jobs:
       - uses: ./.github/actions/setup
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm run build
+      # 回退到还没有 service worker 的标签时，产物里没有 sw.js，玩家那里装过的会一直留着。
+      # 补一份只删缓存、注销自己的，见 docs/operations/releasing.md 的「回退」。
+      - name: 产物没有 sw.js 时补一份撤掉版
+        run: |
+          test -f dist/sw.js || cat > dist/sw.js <<'EOF'
+          self.addEventListener('install', (event) => event.waitUntil(self.skipWaiting()));
+          self.addEventListener('activate', (event) => {
+            event.waitUntil(
+              (async () => {
+                const own = `pixel-dungeon-anthology|${new URL(self.registration.scope).pathname}|`;
+                for (const name of await caches.keys()) {
+                  if (name.startsWith(own)) await caches.delete(name);
+                }
+                await self.registration.unregister();
+              })(),
+            );
+          });
+          EOF
       - run: pnpm run check:subpath
       # 部署的就是上一步查过的这一份。
       - if: inputs.pages

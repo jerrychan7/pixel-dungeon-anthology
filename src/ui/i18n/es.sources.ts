@@ -62,6 +62,8 @@ export default {
     own: '自译，未经母语者审校',
   },
   'Language.close': ['shattered', 'windows.wndsupportprompt.close'],
+  'App.newVersion': { own: '本项目自写的文字' },
+  'App.update': ['shattered', 'scenes.titlescene.update'],
   'App.pageTitle': {
     own: '自译，未经母语者审校',
   },

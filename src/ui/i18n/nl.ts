@@ -43,6 +43,8 @@ export default {
     close: 'Sluiten',
   },
   App: {
+    newVersion: 'Er staat een nieuwe versie klaar.',
+    update: 'Bijwerken',
     pageTitle: 'Pixel Dungeon Anthology: webeditie',
     readingSaves: 'Opgeslagen spellen lezen...',
     loadingImages: 'Afbeeldingen laden',
