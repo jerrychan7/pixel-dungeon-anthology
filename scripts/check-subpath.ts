@@ -25,6 +25,7 @@ const TYPES: Readonly<Record<string, string>> = {
   '.mp3': 'audio/mpeg',
   '.png': 'image/png',
   '.txt': 'text/plain; charset=utf-8',
+  '.webmanifest': 'application/manifest+json',
   '.webp': 'image/webp',
   '.woff2': 'font/woff2',
 };
@@ -77,6 +78,62 @@ async function get(page: Page, base: string, file: string): Promise<string> {
   return response.text();
 }
 
+/** 取一张 PNG，读出它写在文件头里的宽和高，和要求的边长比。url 是完整网址。 */
+async function checkIcon(page: Page, url: string, sizes: string | null): Promise<void> {
+  const response = await page.request.get(url);
+  check(response.ok(), `图标 ${url} 取不到：${response.status()}`);
+  const file = await response.body();
+  check(file.toString('latin1', 1, 4) === 'PNG', `图标 ${url} 不是 PNG`);
+  const actual = `${file.readUInt32BE(16)}x${file.readUInt32BE(20)}`;
+  check(sizes === null || actual === sizes, `图标 ${url} 是 ${actual}，应当是 ${sizes}`);
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null;
+}
+
+/** 页面引用的图标和 manifest 取得到，manifest 浏览器读得懂，图标的尺寸和写的一致。 */
+async function icons(page: Page, base: string): Promise<void> {
+  const links = await page.$$eval('link[rel="icon"], link[rel="apple-touch-icon"]', (all) =>
+    all.map((link) => ({
+      url: link instanceof HTMLLinkElement ? link.href : '',
+      sizes: link.getAttribute('sizes'),
+    })),
+  );
+  check(links.length === 2, `页面引用了 ${links.length} 个图标，应当是 2 个`);
+  for (const { url, sizes } of links) {
+    await checkIcon(page, url, sizes);
+  }
+
+  const session = await page.context().newCDPSession(page);
+  const { url, errors, data } = await session.send('Page.getAppManifest');
+  await session.detach();
+  check(url === `${base}manifest.webmanifest`, `manifest 的网址是 ${url}`);
+  check(errors.length === 0, `manifest 有错误：${errors.map((one) => one.message).join('；')}`);
+  const manifest: unknown = JSON.parse(data ?? 'null');
+  check(isRecord(manifest), 'manifest 是空的');
+  for (const key of ['id', 'name', 'short_name', 'display', 'theme_color', 'background_color']) {
+    check(typeof manifest[key] === 'string' && manifest[key] !== '', `manifest 里没有 ${key}`);
+  }
+  for (const key of ['start_url', 'scope']) {
+    const target = new URL(String(manifest[key]), url).href;
+    check(target === base, `manifest 的 ${key} 指到了 ${target}`);
+  }
+  const list = manifest['icons'];
+  check(Array.isArray(list), 'manifest 里没有图标');
+  const declared: string[] = [];
+  for (const icon of list as unknown[]) {
+    check(isRecord(icon), 'manifest 的图标格式不对');
+    const sizes = String(icon['sizes']);
+    const purpose = typeof icon['purpose'] === 'string' ? icon['purpose'] : 'any';
+    declared.push(`${sizes} ${purpose}`);
+    await checkIcon(page, new URL(String(icon['src']), url).href, sizes);
+  }
+  for (const wanted of ['192x192 any', '512x512 any', '512x512 maskable']) {
+    check(declared.includes(wanted), `manifest 里缺 ${wanted} 的图标`);
+  }
+}
+
 async function walk(page: Page, base: string, requested: readonly string[]): Promise<void> {
   const manifest: unknown = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
   check(
@@ -89,6 +146,7 @@ async function walk(page: Page, base: string, requested: readonly string[]): Pro
   const title = page.locator('.pd-title-page');
   await title.waitFor();
   check((await page.locator('.pd-version').textContent()) === version, `标题页没有显示 ${version}`);
+  await icons(page, base);
 
   // 关于页：源码链接和许可窗口。
   await page.locator('.pd-dashboard-item').nth(3).click();

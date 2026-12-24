@@ -8,6 +8,7 @@ import { languages } from './scripts/languages.ts';
 import { generatedAssets } from './scripts/generated-assets.plugin.ts';
 import { atlas } from './scripts/lib/generated-assets/atlas.ts';
 import { looseSounds, soundPack } from './scripts/lib/generated-assets/audio.ts';
+import { siteIcons } from './scripts/lib/generated-assets/icons.ts';
 import { uiFonts } from './scripts/lib/generated-assets/original.ts';
 import { publishLicenses } from './scripts/licenses.plugin.ts';
 import { PIXEL_LANGUAGES, pixelFontGenerators } from './scripts/lib/pixel-font/generator.ts';
@@ -38,6 +39,7 @@ export default defineConfig({
       uiFonts(),
       soundPack(),
       looseSounds(),
+      siteIcons(),
       ...PIXEL_LANGUAGES.flatMap((language) => pixelFontGenerators(language)),
       ...nameFontGenerators(),
     ]),

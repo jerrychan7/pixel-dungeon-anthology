@@ -30,6 +30,10 @@
 
 部署新版本时，旧版本带哈希的文件保留一段时间，不要马上删掉。页面不支持离线，开着旧页面的玩家仍然按旧网址请求图片、声音和语言文件；旧文件删了，图片失败页点重试一直失败（页面上写着请刷新页面），之后才下载的曲子没有声音。`index.html` 和 `languages.json` 不要长期缓存，刷新页面才能拿到新网址。
 
+### 网站图标
+
+[icons.ts](/scripts/lib/generated-assets/icons.ts) 从原版的 `dashboard.png` 切出宝箱，按整数倍放大成 `icons/` 下的几张 PNG。`index.html` 和 [manifest](/public/manifest.webmanifest) 按固定的文件名引用，网址不带内容哈希。已经安装的网页应用不一定会重新取同名的图标，以后改图案时要换文件名。
+
 ### 图片拼成的大图
 
 [atlas.ts](/scripts/lib/generated-assets/atlas.ts) 把 82 张 PNG 拼成一张无损 WebP（`atlas-<内容哈希>.webp`，2560×832，132240 字节），另出一份坐标表 `atlas.json`，页面只下载这两个。

@@ -5,9 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <!-- 让浏览器自带的滚动条、表单控件跟随系统的浅色或深色配色。 -->
     <meta name="color-scheme" content="light dark" />
-    <!-- 还没有网站图标。写一个空的，浏览器就不会去请求 /favicon.ico 然后在控制台报 404。 -->
-    <link rel="icon" href="data:," />
     <title>Pixel Dungeon Anthology: Web Edition</title>
+    <!--
+      图标由打包和开发服务器从原版素材生成，见 scripts/lib/generated-assets/icons.ts。
+      图标的网址写成相对的：打包时不会改写它们，放在子目录下也要能取到。
+      manifest 在 public/ 下，写成 / 开头，打包时由 vite 改成相对的。
+    -->
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-180.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#000000" />
+    <!-- 添加到苹果主屏时默认填的名字。 -->
+    <meta name="apple-mobile-web-app-title" content="PD Anthology" />
     <!--
       入口脚本取不到时的处理。重新部署以后带哈希的旧脚本被删掉，浏览器缓存里的旧 index.html 还指着它。
       第一次自动重新载入页面，还是取不到就显示提示和重试按钮。网址不改。

@@ -64,7 +64,7 @@
 
 ## 子目录
 
-打包产物里的路径都是相对的，放在任何目录下都能用。`pnpm run build` 以后运行 `pnpm run check:subpath`，它把 `dist/` 放在 `/pixel-dungeon-anthology/` 下用无头 Chrome 打开，查标题页、许可文件、各语言文件、换语言、进地牢和声音请求，以及拿到旧 `index.html` 时的处理，见 [check-subpath.ts](../../scripts/check-subpath.ts)。部署上去的就是通过了这项检查的那一份产物。
+打包产物里的路径都是相对的，放在任何目录下都能用。`pnpm run build` 以后运行 `pnpm run check:subpath`，它把 `dist/` 放在 `/pixel-dungeon-anthology/` 下用无头 Chrome 打开，查标题页、图标和 manifest、许可文件、各语言文件、换语言、进地牢和声音请求，以及拿到旧 `index.html` 时的处理，见 [check-subpath.ts](../../scripts/check-subpath.ts)。部署上去的就是通过了这项检查的那一份产物。
 
 GitHub Pages 不能自定义响应头，页面不能依赖自定义的响应头。
 

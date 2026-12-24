@@ -1,0 +1,22 @@
+{
+  "id": "/pixel-dungeon-anthology/",
+  "name": "Pixel Dungeon Anthology: Web Edition",
+  "short_name": "PD Anthology",
+  "description": "An unofficial web collection of Pixel Dungeon and its variants.",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#000000",
+  "background_color": "#000000",
+  "icons": [
+    { "src": "icons/app-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/app-512.png", "sizes": "512x512", "type": "image/png" },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

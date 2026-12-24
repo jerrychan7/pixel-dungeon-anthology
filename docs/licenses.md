@@ -73,6 +73,11 @@
 - **打包产物里有**：图片拼成的大图和坐标表、由字体图生成的界面字体、声音。图片和声音出自 Watabou 的 Pixel Dungeon，按 GPLv3 分发。本项目的改动：82 张 PNG 拼成一张并转成无损 WebP，每张图的像素没有改，PNG 里附带的色彩信息块和 Photoshop、ImageReady 写的说明信息没有保留（页面载入时再按坐标切回各张）；字体图加黑描边、改成彩色字体；短声音在产物里拼成一个文件，点击声另外内嵌在主程序脚本里，声音数据都没有改，也没有重新编码。见[原版的图片和声音从哪里来](architecture/tech-stack.md#原版的图片和声音从哪里来)。
 - 没有确认：素材有没有单独的授权约定。原版的关于页单独写了音乐作者 Cube_Code；仓库里没有找到只针对音乐的许可说明。
 
+## 网站图标
+
+- 浏览器标签页、主屏幕和安装用的图标取自原版素材：`assets/dashboard.png` 里标题页「关于」按钮的宝箱（第二个 32×32 的格子）。和上面的图片一样，作者 Watabou，GPLv3。
+- 改动：按整数倍放大，不插值；苹果主屏和可裁成圆形的两份加了黑色底色。打包时由 [icons.ts](../scripts/lib/generated-assets/icons.ts) 生成，版本库里不另存图片。
+
 ## 语言按钮的图标
 
 - 来源：[Easier Sprouted PD](https://gitlab.com/K.W.W.T/espd) 的 `app/src/main/assets/icons.png`，提交 `a370e2d785e630e8eeab4d96a7c5199d70431b6b`，GPLv3。
