@@ -1,5 +1,6 @@
 // 覆盖：[Icons.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/Icons.java#Icons,get:59-148,get:150-163)、[BannerSprites.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/effects/BannerSprites.java#get)、[BadgeBanner.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/effects/BadgeBanner.java#highlight)。
 
+import { readFileSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
 import { badgeHighlight } from './badge-highlight';
 import { BannerSprites } from './BannerSprites';
@@ -29,6 +30,18 @@ test('每块小图都落在它那张图里面', () => {
     expect(rect.height).toBeGreaterThan(0);
     expect(rect.x + rect.width).toBeLessThanOrEqual(width);
     expect(rect.y + rect.height).toBeLessThanOrEqual(height);
+  }
+});
+
+// PNG 文件头里第 16 字节起是宽和高。
+test('地砖图登记的尺寸和图片文件一致', () => {
+  const tiles = [0, 1, 2, 3, 4].map((i) => `tiles${i}.png`);
+  for (const name of tiles) {
+    const png = readFileSync(
+      new URL(`../../assets/original/pixel-dungeon/${name}`, import.meta.url),
+    );
+    expect(SHEET_SIZES[name], name).toEqual([png.readUInt32BE(16), png.readUInt32BE(20)]);
+    expect(SHEET_SIZES[name], name).toEqual([256, 128]);
   }
 });
 
