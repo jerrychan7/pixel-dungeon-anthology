@@ -1,6 +1,7 @@
 // 标题页的退出按钮：存档写完、没写成、很久没写完、后来又写成，连按两次，跳转被打断，底部提示，
 // 窄屏和从右往左时的位置。新写的。
 
+import { SaveStorage } from '@platform/SaveStorage';
 import { present } from '@shared/at';
 import { Signal } from '@shared/Signal';
 import { t } from '@ui/pages/i18n';
@@ -111,7 +112,8 @@ test.each([
 ])('%s存档又写成了', async (_name, stayed) => {
   vi.spyOn(console, 'error').mockImplementation(() => {});
   const unwritten = new Signal<boolean>();
-  await title(() => Promise.reject(new Error('满了')), unwritten);
+  let full = true;
+  await title(() => (full ? Promise.reject(new Error('满了')) : Promise.resolve()), unwritten);
   press(exit());
   await vi.waitFor(() => {
     expect(buttons()).toHaveLength(2);
@@ -121,12 +123,34 @@ test.each([
     await settle();
   }
   expect(unwritten.numListeners()).toBe(stayed ? 0 : 1);
+  full = false;
   unwritten.dispatch(false);
   await settle();
   expect(unsaved()).toBeNull();
   expect(vi.mocked(goToHub).mock.calls).toEqual(stayed ? [] : [[false]]);
   expect(cover() === null).toBe(stayed);
   expect(unwritten.numListeners()).toBe(0);
+});
+
+// 页面离开时 SaveStorage 同样发出「没有要写的了」，内容其实没写成。
+test('开着窗口时页面离开了：不换页', async () => {
+  vi.spyOn(console, 'error').mockImplementation(() => {});
+  const saves = new SaveStorage({
+    loadAll: () => Promise.resolve(new Map<string, string>()),
+    commit: () => Promise.reject(new Error('满了')),
+    leave: () => {},
+  });
+  await saves.loadAll();
+  saves.write('game', saves.newBundle());
+  await title(() => saves.flush(), saves.unwritten);
+  press(exit());
+  await vi.waitFor(() => {
+    expect(buttons()).toHaveLength(2);
+  });
+  saves.leave();
+  await settle();
+  expect(goToHub).not.toHaveBeenCalled();
+  expect(unsaved()).not.toBeNull();
 });
 
 test('存档写完就去首页', async () => {

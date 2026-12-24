@@ -495,6 +495,16 @@ test('leave 以后不再提交，flush 抛错，之后的失败不提示', async
   expect(failures).toEqual([]);
 });
 
+test('flush 等着的途中离开了页面：那次写成了也抛错', async () => {
+  const { backend, saves } = await open();
+  saves.write('a', bundleOf(1));
+  const flushed = expect(saves.flush()).rejects.toThrow('离开过');
+  await settle();
+  saves.leave();
+  await backend.succeed();
+  await flushed;
+});
+
 test('有没写成的内容时发出真，写成了或者离开了发出假', async () => {
   const { backend, saves } = await open();
   const seen: boolean[] = [];

@@ -13,7 +13,10 @@ export interface Stamp {
 export interface Leftover {
   /** 页面离开时发起的那次写入。 */
   readonly stamp: Stamp;
-  /** 这个页面读入存档时，数据库里记着的编号。从没写过时是 null。 */
+  /**
+   * full 为真时是这个页面读入存档时数据库里记着的编号；否则是离开以前最后一次确认写成的编号
+   * （还没写成过时就是读入时的），files 里只有在那以后改过的内容。数据库从没写过时是 null。
+   */
   readonly base: Stamp | null;
   /** files 里是不是有离开时内存里的全部文件。空数据库只能并这样的备份。 */
   readonly full: boolean;
@@ -166,12 +169,15 @@ export class Leftovers {
     return found;
   }
 
-  remove(key: string): void {
+  /** 返回删掉没有。 */
+  remove(key: string): boolean {
     try {
       this.store?.removeItem(key);
+      return true;
     } catch (error) {
       // 留着的话，下次它的编号已经记过，不会再写进去。
       console.error(error);
+      return false;
     }
   }
 }

@@ -161,16 +161,22 @@ export class SaveStorage {
   }
 
   // 等所有还没写成功的文件写完，包括以前失败的。仍然写不进去时抛错。
+  // 页面离开过时也抛错，包括等的途中离开的：调用它的一方不能再接着换页。
   async flush(): Promise<void> {
     // 写成功的通知里可能又写了文件，那不是失败，接着等。
     do {
-      if (this.left) {
-        throw new Error('页面已经离开过，不再写存档。');
-      }
+      this.refuseAfterLeave();
       await this.save();
+      this.refuseAfterLeave();
     } while (this.lastError === null && this.unsaved.size > 0);
     if (this.lastError !== null) {
       throw this.lastError;
+    }
+  }
+
+  private refuseAfterLeave(): void {
+    if (this.left) {
+      throw new Error('页面已经离开过，不再写存档。');
     }
   }
 

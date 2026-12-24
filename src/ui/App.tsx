@@ -131,6 +131,10 @@ function useSwitches(switched: () => void): () => number {
   return switches;
 }
 
+function isSlow(state: StartupState): boolean {
+  return (state.phase === 'opening' || state.phase === 'loading') && state.slow === true;
+}
+
 export default function App() {
   const [state, setState] = createSignal<StartupState>({ phase: 'opening' });
   // 要提示的写存档错误，null 表示不用提示。
@@ -242,10 +246,6 @@ export default function App() {
     languageFailure.dismiss();
   });
 
-  const slow = () => {
-    const current = state();
-    return (current.phase === 'opening' || current.phase === 'loading') && current.slow === true;
-  };
   // 语言文件最长要等 8 秒，这期间放一个不带字的进度条。已经失败了就不等语言，先用英文。
   return (
     <Show when={spoken() || state().phase === 'failed'} fallback={<Waiting />}>
@@ -333,7 +333,7 @@ export default function App() {
       <Relabel at={switches()}>
         {() => (
           <>
-            <p class="slow-hint" role="status" hidden={!slow()}>
+            <p class="slow-hint" role="status" hidden={!isSlow(state())}>
               {t('App.slow')}
             </p>
             <BottomNotices

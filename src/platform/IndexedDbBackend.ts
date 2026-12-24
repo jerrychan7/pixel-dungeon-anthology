@@ -118,10 +118,14 @@ export class IndexedDbBackend implements SaveBackend {
   private writes = 0;
   // 读入时数据库里记着的编号。
   private base: Stamp | null = null;
+  // 最后一次确认写成的事务记下的编号，还没写成过时和 base 相同。
+  private written: Stamp | null = null;
   // 页面离开过。以后只读不写。
   private sealed = false;
   // 浏览器断开了连接，或者别处要删数据库，之后还没有写成功过。库可能已经不在了。
   private disconnected = false;
+  // 连接这样断过几次。
+  private losses = 0;
   // 没能并进数据库、只并进了内存的备份。
   private absorbed: string[] = [];
   private pending: Unmerged | null = null;
@@ -175,6 +179,7 @@ export class IndexedDbBackend implements SaveBackend {
       }
     });
     this.base = isStamp(writer) ? writer : null;
+    this.written = this.base;
     this.absorbed = [];
     this.pending = failure === null ? null : this.absorb(files, failure);
     this.disconnected = false;
@@ -196,6 +201,11 @@ export class IndexedDbBackend implements SaveBackend {
     const names = new Set<string>();
     for (const { key, leftover } of this.leftovers.read()) {
       if (verdict(leftover, current, empty) !== 'apply') {
+        // 对照数据库本身也用不上的当场删掉，不然库单独丢失以后会并进这份旧内容。
+        // 只是因为前面并了另一份才用不上的留着：那一份还没写进数据库。
+        if (verdict(leftover, this.base, empty) === 'drop') {
+          this.leftovers.remove(key);
+        }
         continue;
       }
       for (const [name, text] of leftover.files) {
@@ -313,12 +323,23 @@ export class IndexedDbBackend implements SaveBackend {
     everything: () => ReadonlyMap<string, string>,
   ): Promise<void> {
     const stamp = this.nextStamp();
+    const { losses } = this;
     await this.transaction('readwrite', (transaction) => {
       return this.write(transaction, stamp, this.empty ? everything() : changes);
     });
     // 事务没有成功时不能改，下一次还要写全部文件。
     this.empty = false;
-    this.disconnected = false;
+    // 写到一半别处要删数据库时，这次仍然写成，写完库就删掉了，不能算连上了。
+    if (this.losses === losses) {
+      this.disconnected = false;
+    }
+    this.written = stamp;
+    // 每次写都带上全部没写成的文件，所以并进内存的旧备份这时已经在数据库里了。
+    // 离开以后不能删：这些键上是离开时写的新备份。
+    if (!this.sealed) {
+      // 删不掉的接着记着，离开时新备份写在它的键上，不会并存两份全部文件的备份。
+      this.absorbed = this.absorbed.filter((key) => !this.leftovers.remove(key));
+    }
   }
 
   // 整个过程不能等待：这是在 pagehide 里调用的，返回以后页面可能不再执行。
@@ -366,7 +387,9 @@ export class IndexedDbBackend implements SaveBackend {
   ): void {
     const save = (kept: ReadonlyMap<string, string | null>): boolean => {
       const full = [...all.keys()].every((name) => kept.has(name));
-      return this.leftovers.save({ stamp, base: this.base, full, files: kept }, this.absorbed);
+      // 只有一部分文件的备份，只能叠在它改动以前的那个内容上，所以记最后写成的编号。
+      const base = full ? this.base : this.written;
+      return this.leftovers.save({ stamp, base, full, files: kept }, this.absorbed);
     };
     if (!save(files) && files.size > changes.size && changes.size > 0) {
       save(changes);
@@ -447,6 +470,7 @@ export class IndexedDbBackend implements SaveBackend {
   private lose(database: Database): void {
     if (this.database === database) {
       this.disconnected = true;
+      this.losses += 1;
     }
     this.forget(database);
   }

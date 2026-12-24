@@ -86,6 +86,14 @@ export function TitleExit(props: { stack: WindowStack<() => JSX.Element> }) {
     }, LEAVE_STUCK_MS);
   };
 
+  // 页面离开时也会收到「没有要写的了」，那时内容不一定写成了，所以再问一次。
+  const leaveIfWritten = async (key: number): Promise<void> => {
+    // 窗口已经不在时什么也不做。
+    if ((await savesWritten()) && !gone && props.stack.close(key)) {
+      go(false);
+    }
+  };
+
   const leave = async (): Promise<void> => {
     const written = await savesWritten();
     if (gone) {
@@ -128,10 +136,7 @@ export function TitleExit(props: { stack: WindowStack<() => JSX.Element> }) {
     });
     unwatch();
     unwatch = onSavesWritten(() => {
-      // 窗口已经不在时什么也不做。
-      if (!gone && props.stack.close(key)) {
-        go(false);
-      }
+      void leaveIfWritten(key);
     });
   };
 
