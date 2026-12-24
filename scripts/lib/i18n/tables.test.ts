@@ -27,9 +27,13 @@ import { hasTranslations, readUpstream, translationProblems } from './translatio
 const root = join(import.meta.dirname, '../../..');
 const dirs = i18nDirs(root);
 const hasUpstream = existsSync(join(root, 'pd.ignore/original/pixel-dungeon'));
+const hasGdx = existsSync(join(root, 'pd.ignore/pixel-dungeon-gdx'));
 const hasRepos = hasTranslations(root);
 if (!hasUpstream) {
   console.warn('跳过：没有 pd.ignore/original/pixel-dungeon，英文词条没有和原版核对。');
+}
+if (!hasGdx) {
+  console.warn('跳过：没有 pd.ignore/pixel-dungeon-gdx，出处带 gdx: 的英文词条没有核对。');
 }
 if (!hasRepos) {
   console.warn('跳过：没有上游仓库的译文，译文没有和出处核对。');
@@ -171,6 +175,23 @@ describe('核对本身能发现错误', () => {
     expect(check('{defender} hit {attacker}')).toBe(1);
     expect(check('{attacker} hit {defender}', ['actors/Char', 'TXT_HIT'])).toBe(1);
     expect(check('Anything', { own: '' })).toBe(1);
+  });
+
+  test('gdx: 出处读第三方仓库的同名类，仓库没取回时不比字句', () => {
+    const write = (tree: string, text: string): void => {
+      const folder = join(temp, 'pd.ignore', tree, 'com/watabou/pixeldungeon/actors');
+      mkdirSync(folder, { recursive: true });
+      writeFileSync(join(folder, 'Char.java'), `class Char { String TXT = "${text}"; }`);
+    };
+    const check = (en: string, file: string): string[] =>
+      javaMismatches(temp, { a: en }, { a: [file, 'TXT'] });
+    write('original/pixel-dungeon/src', 'old %s');
+    expect(check('new {n}', 'gdx:actors/Char')).toEqual([]);
+    write('pixel-dungeon-gdx/core/src', 'new %d');
+    expect(check('new {n}', 'gdx:actors/Char')).toEqual([]);
+    expect(check('old {n}', 'gdx:actors/Char')).toEqual(['a：和原版不一致：new %d']);
+    expect(check('old {n}', 'actors/Char')).toEqual([]);
+    expect(check('new {n}', 'actors/Char')).toEqual(['a：和原版不一致：old %s']);
   });
 
   test('译文和出处不一致、没写出处都能发现', () => {

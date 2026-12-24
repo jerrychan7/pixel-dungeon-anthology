@@ -295,8 +295,24 @@ function order(text: string): string[] {
   return [...text.matchAll(/\{(\w+)\}/g)].map((match) => match[1] ?? '');
 }
 
-/** 一条英文有什么问题；没有问题返回 null。 */
-function javaProblem(upstream: string, value: string, source: unknown): string | null {
+// 出处的文件名前面写它，指到第三方仓库 pixel-dungeon-gdx 的同名类。只用于 1.9.2a 改过或新增的句子：
+// 官方没有公开 1.9.2a 的源码。
+const GDX = 'gdx:';
+const ORIGINAL_JAVA = 'pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon';
+const GDX_JAVA = 'pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon';
+
+/** 出处指到的 Java 文件的内容；带 gdx: 而第三方仓库没取回时返回 null。 */
+function javaText(root: string, file: string): string | null {
+  const gdx = file.startsWith(GDX);
+  const upstream = join(root, gdx ? GDX_JAVA : ORIGINAL_JAVA);
+  if (gdx && !existsSync(upstream)) {
+    return null;
+  }
+  return readFileSync(join(upstream, `${gdx ? file.slice(GDX.length) : file}.java`), 'utf8');
+}
+
+/** 一条英文有什么问题；没有问题返回 null。出处指到的仓库没取回时不比字句和参数次序。 */
+function javaProblem(root: string, value: string, source: unknown): string | null {
   if (typeof source === 'object' && source !== null && 'own' in source) {
     return typeof source.own === 'string' && source.own !== '' ? null : '本项目自写的文字要写原因';
   }
@@ -304,8 +320,11 @@ function javaProblem(upstream: string, value: string, source: unknown): string |
     return '没有写出处';
   }
   const [file, member, index = 0, params] = source;
+  const java = javaText(root, file);
+  if (java === null) {
+    return null;
+  }
   const format = (text: string): string => text.replaceAll(/%d|\{\w+\}/g, '%s');
-  const java = readFileSync(join(upstream, `${file}.java`), 'utf8');
   const original = memberStrings(java, member)[index];
   if (original === undefined || format(original) !== format(value)) {
     return `和原版不一致：${original ?? '（找不到这个字符串）'}`;
@@ -319,11 +338,10 @@ function javaProblem(upstream: string, value: string, source: unknown): string |
 
 /** 返回和原版对不上、或者没写出处的键和原因。 */
 export function javaMismatches(root: string, en: unknown, sources: unknown): string[] {
-  const upstream = join(root, 'pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon');
   return leaves(en).flatMap(([key, value]) => {
     const source: unknown =
       typeof sources === 'object' && sources !== null ? Reflect.get(sources, key) : undefined;
-    const found = javaProblem(upstream, value, source);
+    const found = javaProblem(root, value, source);
     return found === null ? [] : [`${key}：${found}`];
   });
 }
