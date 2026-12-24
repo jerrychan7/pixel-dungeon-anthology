@@ -64,7 +64,7 @@ describe('羊群', () => {
     expect(flock().map((sheep) => sheep.pos)).toEqual([at(2)]);
   });
 
-  test.each([0, 2])('%i 级的羊先停留等级加 3 回合外加掷出的时间，再行动时死掉', (level) => {
+  test.each([0, 2])('%i 级的羊先停留等级加 4 回合外加掷出的时间，再行动时死掉', (level) => {
     const wand = new WandOfFlock();
     wand.setLevel(level);
     zap(scene, wand, at(5));
@@ -72,7 +72,7 @@ describe('羊群', () => {
     vi.spyOn(Random, 'Float').mockReturnValue(1.5);
     const before = sheep.cooldown();
     expect(sheep.act()).toBe(true);
-    expect(sheep.cooldown() - before).toBe(level + 4.5);
+    expect(sheep.cooldown() - before).toBe(level + 5.5);
     expect(sheep.act()).toBe(true);
     expect(sheep.isAlive()).toBe(false);
     expect(flock()).not.toContain(sheep);

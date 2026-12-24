@@ -33,7 +33,7 @@ export const sources = {
   'WandOfFlock.name': ['items/wands/WandOfFlock', 'name'],
   'WandOfFlock.info': ['items/wands/WandOfFlock', 'desc()'],
   'WandOfFlock.sheep': ['items/wands/WandOfFlock', 'name', 1],
-  'WandOfFlock.sheepInfo': ['items/wands/WandOfFlock', 'description()'],
+  'WandOfFlock.sheepInfo': ['gdx:items/wands/WandOfFlock', 'description()'],
   'WandOfLightning.name': ['items/wands/WandOfLightning', 'name'],
   'WandOfLightning.killed': ['items/wands/WandOfLightning', 'onZap()'],
   'WandOfLightning.info': ['items/wands/WandOfLightning', 'desc()'],

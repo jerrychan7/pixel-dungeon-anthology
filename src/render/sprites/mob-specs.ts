@@ -276,7 +276,7 @@ export const SPRITE_SPECS = {
     idle: [8, true, '0*12 1 2 3 0'],
     run: 'idle',
     attack: 'idle',
-    die: [20, false, '0'],
+    die: [20, false, '4'],
   }),
   ShieldedSprite: spec(Assets.BRUTE, 12, 16, {
     idle: [2, true, '21*3 22 21*2 22*2'],

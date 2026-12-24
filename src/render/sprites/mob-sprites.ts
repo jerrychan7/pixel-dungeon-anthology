@@ -21,6 +21,7 @@
 // 对应 [UndeadSprite.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/sprites/UndeadSprite.java)。
 // 对应 [WarlockSprite.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/sprites/WarlockSprite.java)。
 // 对应 [YogSprite.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/sprites/YogSprite.java)。
+// 1.9.2a 的改动见 [SheepSprite.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/sprites/SheepSprite.java#SheepSprite,die,update)。
 
 import { Assets } from '@content/Assets';
 import { ItemSpriteSheet } from '@content/ItemSpriteSheet';
@@ -28,6 +29,7 @@ import { Dungeon } from '@logic/Dungeon';
 import type { CharState, WaitId } from '@logic/GameEvent';
 import { LevelGrid } from '@logic/levels/LevelGrid';
 import { DungeonTilemap } from '@render/DungeonTilemap';
+import { CellEmitter } from '@render/effects/CellEmitter';
 import { DeathRay } from '@render/effects/DeathRay';
 import { Lightning } from '@render/effects/Lightning';
 import { MagicMissile } from '@render/effects/MagicMissile';
@@ -628,5 +630,23 @@ export class SheepSprite extends TableSprite {
   constructor() {
     super('SheepSprite');
     this.curFrame = renderRandom.Int(present(this.curAnim, '待机动画').frames.length);
+  }
+
+  override die(): void {
+    if (this.visible) {
+      CellEmitter.get(present(this.ch, '精灵还没有连到角色').pos).burst(
+        Speck.factory(Speck.WOOL),
+        4,
+      );
+    }
+    super.die();
+  }
+
+  // 总是面朝英雄。
+  override update(): void {
+    if (this.ch !== null) {
+      this.turnTo(this.ch.pos, present(Dungeon.hero, '英雄').pos);
+    }
+    super.update();
   }
 }

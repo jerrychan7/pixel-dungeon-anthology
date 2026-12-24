@@ -1,4 +1,5 @@
 // 对应 [WandOfFirebolt.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/WandOfFirebolt.java#WandOfFirebolt,onZap,fx,desc)。
+// 1.9.2a 的改动见 [WandOfFirebolt.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/items/wands/WandOfFirebolt.java#onZap)。
 
 import { killedByWand } from '@logic/result-cause';
 import { Assets } from '@content/Assets';
@@ -41,7 +42,9 @@ export class WandOfFirebolt extends Wand {
 
     const ch = Actor.findChar(cell);
     if (ch !== null) {
-      ch.damage(Random.Int(1, 8 + level * level), this);
+      // 降级过的法杖威力是负数，乘方得 NaN；Java 把 NaN 取整得 0。
+      const bonus = Math.trunc(2 * Math.pow(level, 1.5)) || 0;
+      ch.damage(Random.Int(1, 6 + bonus), this);
       Buff.affect(ch, Burning).reignite(ch);
 
       ch.sprite.burst('flame', 5);

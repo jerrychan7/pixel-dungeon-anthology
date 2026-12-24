@@ -482,7 +482,7 @@ test.each<[string, () => string, string]>([
 
 test('羊的说明', () => {
   expect(new Sheep().description()).toBe(
-    "This is a magic sheep. What's so magical about it? You can't kill it. It will stand there until it magcially fades away, all the while chewing cud with a blank stare.",
+    "This is a magic sheep. What's so magical about it? You can't kill it. It will stand there until it magically fades away, all the while chewing cud with a blank stare.",
   );
 });
 

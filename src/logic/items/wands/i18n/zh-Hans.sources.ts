@@ -68,7 +68,7 @@ export default {
   'WandOfFlock.name': ['espd', 'items.wands.wandofflock.name'],
   'WandOfFlock.info': ['espd', 'items.wands.wandofflock.desc'],
   'WandOfFlock.sheep': ['shattered', 'actors.mobs.npcs.sheep.name'],
-  'WandOfFlock.sheepInfo': ['espd', 'items.wands.wandofflock.sdesc'],
+  'WandOfFlock.sheepInfo': ['shattered', 'actors.mobs.npcs.sheep.desc'],
   'WandOfLightning.name': ['shattered', 'items.wands.wandoflightning.name'],
   'WandOfLightning.killed': {
     from: ['shattered', 'items.wands.wandoflightning.ondeath'],

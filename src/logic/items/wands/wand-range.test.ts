@@ -1,5 +1,6 @@
 // 覆盖：[WandOfBlink.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/WandOfBlink.java#onZap)、[WandOfFirebolt.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/WandOfFirebolt.java#onZap)、[WandOfFlock.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/WandOfFlock.java#onZap,act)、[WandOfMagicMissile.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/WandOfMagicMissile.java#onZap)、[WandOfPoison.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/WandOfPoison.java#onZap)、[WandOfReach.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/WandOfReach.java#onZap,transport)、[WandOfRegrowth.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/WandOfRegrowth.java#onZap)。
 // 法杖够到多远、伤害和时长随等级怎么变。
+// 1.9.2a 的部分对照 [WandOfFirebolt.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/items/wands/WandOfFirebolt.java#onZap)、[WandOfFlock.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/items/wands/WandOfFlock.java#onZap)。
 
 import type { ItemScene } from '@logic/testing/item-scene';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
@@ -70,8 +71,9 @@ describe('闪现', () => {
 describe('按等级变化的伤害', () => {
   // 掷到的范围：下限固定是 1，上限不含。
   test.each([
-    [WandOfFirebolt, 0, 7],
-    [WandOfFirebolt, 3, 16],
+    [WandOfFirebolt, -1, 5],
+    [WandOfFirebolt, 0, 5],
+    [WandOfFirebolt, 3, 15],
     [WandOfMagicMissile, 0, 5],
     [WandOfMagicMissile, 3, 11],
   ])('%o %i 级：1 到 %i', (Kind, level, most) => {
@@ -98,9 +100,14 @@ test('火焰点着路上倒数第二格的可燃物', () => {
 });
 
 describe('羊群', () => {
-  test.each([0, 2])('%i 级放出等级加 2 只羊', (level) => {
+  test.each([
+    [0, 2],
+    [2, 3],
+    [5, 5],
+  ])('%i 级放出 %i 只羊，存在时间是等级加 4', (level, count) => {
     zap(scene, leveled(new WandOfFlock(), level), at(5));
-    expect([...scene.level.mobs].filter((m) => m instanceof Sheep)).toHaveLength(level + 2);
+    const flock = [...scene.level.mobs].filter((m) => m instanceof Sheep);
+    expect(flock.map((s) => s.lifespan)).toEqual(Array.from({ length: count }, () => level + 4));
   });
 });
 

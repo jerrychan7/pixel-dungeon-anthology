@@ -1,6 +1,7 @@
 // 覆盖：[WandOfAmok.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/WandOfAmok.java#onZap)、[WandOfAvalanche.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/WandOfAvalanche.java#onZap)、[WandOfBlink.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/WandOfBlink.java#onZap,appear)、[WandOfDisintegration.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/WandOfDisintegration.java#onZap,distance,fx)、[WandOfFirebolt.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/WandOfFirebolt.java#onZap)、[WandOfFlock.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/WandOfFlock.java#onZap,act,damage)、[WandOfLightning.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/WandOfLightning.java#onZap,hit,fx)、[WandOfMagicMissile.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/WandOfMagicMissile.java#onZap)、[WandOfPoison.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/WandOfPoison.java#onZap)、[WandOfReach.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/WandOfReach.java#onZap,transport)、[WandOfRegrowth.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/WandOfRegrowth.java#onZap)、[WandOfSlowness.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/WandOfSlowness.java#onZap)、[WandOfTeleportation.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/WandOfTeleportation.java#onZap)。
+// 1.9.2a 的部分对照 [WandOfSlowness.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/items/wands/WandOfSlowness.java#onZap)、[WandOfFlock.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/items/wands/WandOfFlock.java#onZap,destroy)。
 
-import { beforeEach, describe, expect, test } from 'vitest';
+import { beforeEach, describe, expect, test, vi } from 'vitest';
 import type { ItemScene } from '@logic/testing/item-scene';
 import { Actor } from '@logic/actors/Actor';
 import { Fire } from '@logic/actors/blobs/Fire';
@@ -8,6 +9,8 @@ import { Regrowth } from '@logic/actors/blobs/Regrowth';
 import { Amok } from '@logic/actors/buffs/Amok';
 import { Burning } from '@logic/actors/buffs/Burning';
 import { Poison } from '@logic/actors/buffs/Poison';
+import { Buff } from '@logic/actors/buffs/Buff';
+import { Dungeon } from '@logic/Dungeon';
 import { Slow } from '@logic/actors/buffs/Slow';
 import { WandOfAmok } from '@logic/items/wands/WandOfAmok';
 import { WandOfAvalanche } from '@logic/items/wands/WandOfAvalanche';
@@ -78,12 +81,16 @@ describe('打到角色的法杖', () => {
     expect(target.buff(Poison)).not.toBeNull();
   });
 
-  test('减速：原时长的三分之一加强度', () => {
+  test.each([
+    [1, 5],
+    [0.5, 2.5],
+  ])('减速：时长是（强度 + 4）乘元素戒指的折扣 %s', (factor, turns) => {
+    vi.spyOn(Buff, 'durationFactor').mockReturnValue(factor);
     const target = mob(3);
     const wand = new WandOfSlowness();
     wand.upgrade();
     zap(scene, wand, target.pos);
-    expect(target.buff(Slow)?.cooldown()).toBeCloseTo(Slow.duration(target) / 3 + 1);
+    expect(target.buff(Slow)?.cooldown()).toBeCloseTo(turns);
   });
 
   test('狂乱：3 加强度', () => {
@@ -203,7 +210,7 @@ describe('雪崩', () => {
 });
 
 describe('羊群', () => {
-  test('放出强度加 2 只羊；羊打不死，第二次行动时消失', () => {
+  test('放出（强度 + 5）除以 2 只羊；羊打不死，第二次行动时消失', () => {
     scene.level.set(scene.center + 5, Terrain.WALL);
     zap(scene, new WandOfFlock(), scene.center + 4);
     expect(sheep().map((s) => s.pos)).toEqual([scene.center + 4, scene.center + 3 - W]);
@@ -211,13 +218,22 @@ describe('羊群', () => {
     if (one === undefined) {
       throw new Error('没有羊。');
     }
-    expect(one.lifespan).toBe(3);
+    expect(one.lifespan).toBe(4);
+    expect(one.losBlocking).toBe(true);
     one.damage(100, scene.hero);
     expect(one.isAlive()).toBe(true);
     one.act();
     expect(Actor.findChar(one.pos)).toBe(one);
+    const observe = vi.spyOn(Dungeon, 'observe');
     one.act();
     expect(sheep()).toHaveLength(1);
+    expect(observe).toHaveBeenCalledTimes(1);
+  });
+
+  test('羊放完以后重新看一遍', () => {
+    const observe = vi.spyOn(Dungeon, 'observe');
+    zap(scene, new WandOfFlock(), scene.center + 4);
+    expect(observe).toHaveBeenCalled();
   });
 
   test('目标处有角色时，羊围在它前面一格的周围', () => {

@@ -202,7 +202,7 @@ Remixed Dungeon 的关于页另按语言列了译者（`AboutScene_Translation_N
 | scorpio.png | `1b2666797c06687719f2ee27ddfb4f119b3b76bad0fa3ad2d84297bab956e169` |
 | shadow.png | `412113dbf479b39d17bf5d7bbc8960ccbc8538dd3328742a101629cfad5e8297` |
 | shaman.png | `2e2f2b8a9fdefdf7b7841ffb607dbc3bb0267a6b98bc8bb71b3c23ebbe78da5f` |
-| sheep.png | `deea98c18f89d8d2d67b4dac4adfa8ba65dcefe9b6c65795ae5a2aad9e6776ab` |
+| sheep.png | `e057f196ac57331e176c6359582d308a3f100a36e0ce8f6b9e03785b0b208d5c` |
 | shopkeeper.png | `ee5fe4ae1cebc52c60dd547f9621cfa156e6a651fcf6853d4c0fbac341461183` |
 | skeleton.png | `aa2cdc2a5d79ef2a40847d5c716716aa25130bd0ec6d0c9835709b66401100da` |
 | specks.png | `cc9deeea761d59cbe9616a1b7061a2017eb19b22dc9f0dcf175206e9b05f7c50` |

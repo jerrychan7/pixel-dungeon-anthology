@@ -1,12 +1,18 @@
+// 1.9.2a 的部分对照 [ShadowCaster.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/mechanics/ShadowCaster.java#castShadow,losBlocking)。
 // 覆盖：[ShadowCaster.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/mechanics/ShadowCaster.java#MAX_DISTANCE,WIDTH,HEIGHT,distance,limits,losBlocking,fieldOfView,rounding,obs,castShadow,scanSector,SIZE,a1,a2,length,limit,reset,add,isBlocked,nextRow)。
 
 import { beforeEach, describe, expect, test } from 'vitest';
+import { Actor } from '@logic/actors/Actor';
+import { Char } from '@logic/actors/Char';
 import { LevelGrid, writableGrid } from '@logic/levels/LevelGrid';
 import { ShadowCaster } from './ShadowCaster';
 
 const { WIDTH, HEIGHT, LENGTH } = LevelGrid;
 
+class Standing extends Char {}
+
 beforeEach(() => {
+  Actor.clear();
   writableGrid.losBlocking.fill(false);
 });
 
@@ -236,5 +242,33 @@ describe('传进来的数组和参数', () => {
 
   test('中心不在地图里时抛错', () => {
     expect(() => cast(0, HEIGHT, 8)).toThrow(RangeError);
+  });
+});
+
+// 站在某一格上的角色，只用到位置和挡不挡视线。
+function stand(x: number, y: number, losBlocking: boolean): void {
+  const actor = new Standing();
+  actor.pos = y * WIDTH + x;
+  actor.losBlocking = losBlocking;
+  Actor.add(actor);
+}
+
+describe('挡视线的角色', () => {
+  const view = (): string[] => look(['.....', '.....', '@....', '.....', '.....'], 4, 5, 5);
+
+  test('后面的格子看不见，关卡的表不变；走开以后又看得见', () => {
+    const before = view();
+    stand(6, 7, true);
+    const behind = view();
+    expect(behind[2]).toBe('@.   ');
+    expect(LevelGrid.losBlocking.some(Boolean)).toBe(false);
+    Actor.clear();
+    expect(view()).toEqual(before);
+  });
+
+  test('别的角色不挡', () => {
+    const before = view();
+    stand(6, 7, false);
+    expect(view()).toEqual(before);
   });
 });

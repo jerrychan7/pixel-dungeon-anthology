@@ -1,4 +1,5 @@
 // 对应 [WandOfFlock.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/WandOfFlock.java#WandOfFlock,onZap,fx,Sheep,QUOTES,L111-L114,lifespan,initialized,act,damage,description,interact,desc)。
+// 1.9.2a 的改动见 [WandOfFlock.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/items/wands/WandOfFlock.java#onZap,destroy,description)。
 
 import { Assets } from '@content/Assets';
 import { Dungeon } from '@logic/Dungeon';
@@ -37,7 +38,7 @@ export class WandOfFlock extends Wand {
   protected override onZap(cell: number): void {
     const level = this.power();
 
-    const n = level + 2;
+    const n = Math.trunc((level + 5) / 2);
 
     let center = cell;
     if (Actor.findChar(cell) !== null && Ballistica.distance > 2) {
@@ -59,7 +60,7 @@ export class WandOfFlock extends Wand {
       dist = 1;
     }
 
-    const lifespan = level + 3;
+    const lifespan = level + 4;
 
     for (let i = 0; i < n; i++) {
       // 先找、后判断，而且 dist 在各只羊之间共用：加到 n 时这一只不放，下一只仍会先找一遍步数是 n 的格子。
@@ -70,6 +71,9 @@ export class WandOfFlock extends Wand {
         dist++;
       } while (dist < n);
     }
+
+    // 羊挡视线，放完以后重新观察。
+    Dungeon.observe();
   }
 
   // 原版写在 onZap 的循环里：在编号最小的、步数等于 dist 的格子上放一只羊。没有这样的格子时返回假。
@@ -111,6 +115,8 @@ export class WandOfFlock extends Wand {
 }
 
 export class Sheep extends NPC {
+  override losBlocking = true;
+
   // 这两个字段都不写进存档，和原版一样：读档以后再过一小会儿羊就消失。
   lifespan = 0;
 
@@ -137,6 +143,11 @@ export class Sheep extends NPC {
 
   override damage(_dmg: number, _src: object): void {
     // 打不死。
+  }
+
+  override destroy(): void {
+    super.destroy();
+    Dungeon.observe();
   }
 
   override description(): string {

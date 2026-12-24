@@ -1,7 +1,9 @@
 // 对应 [ShadowCaster.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/mechanics/ShadowCaster.java#ShadowCaster,MAX_DISTANCE,WIDTH,HEIGHT,distance,limits,losBlocking,fieldOfView,rounding,obs,castShadow,scanSector,Obstacles,SIZE,a1,a2,length,limit,reset,add,isBlocked,nextRow)。
 // 原版把 distance、limits、losBlocking、fieldOfView、obs 放在静态字段里，只在一次计算里共用；这里改成参数和局部变量。
 // 斜率用 Math.fround 保持单精度：改用双精度时，有的地形下看得见的格子会和原版不同。
+// 1.9.2a 的改动见 [ShadowCaster.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/mechanics/ShadowCaster.java#castShadow,losBlocking)。
 
+import { Actor } from '@logic/actors/Actor';
 import { LevelGrid } from '@logic/levels/LevelGrid';
 import { at, setAt } from '@shared/at';
 
@@ -62,7 +64,7 @@ class Obstacles {
 
 export class ShadowCaster {
   // 算出站在第 x 列、第 y 行，距离 distance 以内看得见哪些格子，写进 fieldOfView，原来的内容全部清掉。
-  // 哪些格子挡视线，读 LevelGrid.losBlocking。
+  // 哪些格子挡视线：LevelGrid.losBlocking 里的，加上 losBlocking 为真的角色站着的。关卡的表不改。
   static castShadow(x: number, y: number, fieldOfView: boolean[], distance: number): void {
     const limits = ROUNDING[distance];
     // 原版的表只到 MAX_DISTANCE，超出时读越界抛异常。
@@ -75,6 +77,13 @@ export class ShadowCaster {
 
     fieldOfView.fill(false);
     setAt(fieldOfView, center, true);
+
+    const losBlocking = LevelGrid.losBlocking.slice();
+    for (const actor of Actor.all()) {
+      if (actor.isChar() && actor.losBlocking) {
+        setAt(losBlocking, actor.pos, true);
+      }
+    }
 
     const obs = new Obstacles();
     const scanSector = (m1: number, m2: number, m3: number, m4: number): void => {
@@ -100,7 +109,7 @@ export class ShadowCaster {
             }
 
             // 不管这一格看不看得见，只要挡视线就算障碍。
-            if (at(LevelGrid.losBlocking, pos)) {
+            if (at(losBlocking, pos)) {
               obs.add(a1, a2);
             }
           }

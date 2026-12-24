@@ -72,7 +72,7 @@ export const en = {
     info: 'A flick of this wand summons a flock of magic sheep, creating temporary impenetrable obstacle.',
     sheep: 'sheep',
     sheepInfo:
-      "This is a magic sheep. What's so magical about it? You can't kill it. It will stand there until it magcially fades away, all the while chewing cud with a blank stare.",
+      "This is a magic sheep. What's so magical about it? You can't kill it. It will stand there until it magically fades away, all the while chewing cud with a blank stare.",
   },
   WandOfLightning: {
     name: 'Wand of Lightning',

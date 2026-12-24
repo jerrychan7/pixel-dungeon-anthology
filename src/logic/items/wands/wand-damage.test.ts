@@ -1,5 +1,6 @@
 // 覆盖：[WandOfAmok.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/WandOfAmok.java#onZap)、[WandOfAvalanche.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/WandOfAvalanche.java#onZap)、[WandOfDisintegration.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/WandOfDisintegration.java#onZap)、[WandOfLightning.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/WandOfLightning.java#onZap,hit,fx)。
 // 法杖的伤害和时长随等级怎么变，打到自己时的结算。
+// 1.9.2a 的部分对照 [WandOfAvalanche.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/items/wands/WandOfAvalanche.java#onZap)，麻痹时间以官方安装包的 3 到 5 为准。
 
 import type { ItemScene } from '@logic/testing/item-scene';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
@@ -111,13 +112,13 @@ describe('雪崩', () => {
     return scene.center + offset;
   }
 
-  // 范围是 1 + 等级除以 3 步，掷伤害的上限是 6 + (范围 − 步数) × 2，不含。
+  // 范围是 1 + 等级除以 3 步，掷伤害的上限是（范围 + 4 − 步数）×（等级 + 1），不含。
   test.each([
-    [0, 0, 7],
-    [0, 1, 5],
-    [3, 0, 9],
-    [3, 2, 5],
-    [6, 3, 5],
+    [0, 0, 4],
+    [0, 1, 3],
+    [3, 0, 23],
+    [3, 2, 15],
+    [6, 3, 27],
   ])('%i 级，离落点 %i 步的角色最多受 %i 点', (level, distance, most) => {
     const cell = landing(6);
     const target = mob(6 - distance);
@@ -134,9 +135,25 @@ describe('雪崩', () => {
     expect(damages(target)).toEqual([]);
   });
 
+  // 掷 Random.Int(等级 + 2 + 步数)，小于等级 + 1 时瘫痪。
   test.each([
-    ['min', 2],
-    ['max', 6],
+    [0, 0, true],
+    [0, 1, false],
+    [3, 3, true],
+    [3, 4, false],
+  ])('%i 级，掷到 %i 时瘫痪是 %s', (level, drawn, paralysed) => {
+    const cell = landing(3);
+    const target = mob(3);
+    vi.spyOn(Random, 'Int').mockImplementation((a: number, b?: number) =>
+      b === undefined ? drawn : a,
+    );
+    zap(scene, leveled(new WandOfAvalanche(), level), cell);
+    expect(target.buff(Paralysis) !== null).toBe(paralysed);
+  });
+
+  test.each([
+    ['min', 3],
+    ['max', 5],
   ] as const)('掷中时瘫痪，时长掷到 %s 是 %i 回合', (end, turns) => {
     const cell = landing(3);
     const target = mob(3);

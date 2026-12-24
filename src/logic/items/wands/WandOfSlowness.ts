@@ -1,4 +1,5 @@
 // 对应 [WandOfSlowness.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/WandOfSlowness.java#WandOfSlowness,onZap,fx,desc)。
+// 1.9.2a 的改动见 [WandOfSlowness.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/items/wands/WandOfSlowness.java#onZap)。
 
 import { Assets } from '@content/Assets';
 import { GLog } from '@logic/GLog';
@@ -22,8 +23,7 @@ export class WandOfSlowness extends Wand {
   protected override onZap(cell: number): void {
     const ch = Actor.findChar(cell);
     if (ch !== null) {
-      // 小数除法，不截断。
-      Buff.affect(ch, Slow, Slow.duration(ch) / 3 + this.power());
+      Buff.affect(ch, Slow, (this.power() + 4) * Slow.durationFactor(ch));
     } else {
       GLog.i(() => t('WandOfSlowness.nothing'));
     }

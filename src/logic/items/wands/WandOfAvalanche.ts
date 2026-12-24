@@ -1,4 +1,5 @@
 // 对应 [WandOfAvalanche.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/WandOfAvalanche.java#WandOfAvalanche,onZap,fx,desc)。
+// 1.9.2a 的改动见 [WandOfAvalanche.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/items/wands/WandOfAvalanche.java#onZap)。麻痹时间第三方代码漏改了，以官方安装包的 3 到 5 为准。
 
 import { killedByWand } from '@logic/result-cause';
 import { Assets } from '@content/Assets';
@@ -44,7 +45,7 @@ export class WandOfAvalanche extends Wand {
       const d = at(PathFinder.distance, i);
 
       if (d < PathFinder.UNREACHABLE) {
-        this.hitCell(i, d, size);
+        this.hitCell(i, d, size, level);
 
         if (at(Dungeon.visible, i)) {
           notify({
@@ -73,15 +74,15 @@ export class WandOfAvalanche extends Wand {
     }
   }
 
-  // 原版写在 onZap 的循环里：砸中第 i 格。d 是它到中心的步数，size 是范围。
-  private hitCell(i: number, d: number, size: number): void {
+  // 原版写在 onZap 的循环里：砸中第 i 格。d 是它到中心的步数，size 是范围，level 是威力。
+  private hitCell(i: number, d: number, size: number, level: number): void {
     const ch = Actor.findChar(i);
     if (ch !== null) {
       ch.sprite.flash();
-      ch.damage(Random.Int(2, 6 + (size - d) * 2), this);
+      ch.damage(Random.Int(2, (size + 4 - d) * (level + 1)), this);
 
-      if (ch.isAlive() && Random.Int(2 + d) === 0) {
-        Buff.prolong(ch, Paralysis, Random.IntRange(2, 6));
+      if (ch.isAlive() && Random.Int(level + 2 + d) < level + 1) {
+        Buff.prolong(ch, Paralysis, Random.IntRange(3, 5));
       }
     }
 
