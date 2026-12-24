@@ -56,7 +56,7 @@ const DESIGN_WIDTH = 150;
 const LARGEST_PIXEL = 3;
 
 /** 打开首页时最多为像素字体等这么久（毫秒），到时间先用后备字体显示译文。 */
-const FONT_WAIT = 2000;
+export const FONT_WAIT = 2000;
 
 /** 字体载完、载入失败或者等够时间后返回。 */
 function settled(faces: readonly FontFace[]): Promise<unknown> {

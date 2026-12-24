@@ -7,7 +7,7 @@ import index from '../../../index.html?raw';
 import { appSettings } from '../app-settings';
 import { setViewport } from '../testing/set-viewport';
 import { VIEWPORTS } from '../testing/viewports';
-import { startHub } from './hub';
+import { FONT_WAIT, startHub } from './hub';
 import './hub.css';
 
 const html = index
@@ -28,10 +28,15 @@ async function open(code?: LanguageCode): Promise<void> {
     appSettings.setLanguage(code);
   }
   stop = startHub();
-  await vi.waitFor(() => {
-    expect(document.documentElement.lang).toBe(code ?? 'en');
-    expect(document.documentElement.style.getPropertyValue('--chrome-button')).not.toBe('');
-  });
+  // 首页最多为像素字体等 FONT_WAIT 毫秒才换成译文，比 waitFor 默认的 1 秒长。开发服务器第一次用到一种
+  // 语言的字体时现切，CI 上会超过 1 秒。
+  await vi.waitFor(
+    () => {
+      expect(document.documentElement.lang).toBe(code ?? 'en');
+      expect(document.documentElement.style.getPropertyValue('--chrome-button')).not.toBe('');
+    },
+    { timeout: FONT_WAIT + 3000 },
+  );
   await document.fonts.ready;
 }
 
