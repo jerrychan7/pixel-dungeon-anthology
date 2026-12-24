@@ -112,6 +112,7 @@ export const en = {
   WndLicenses: {
     originalGame: 'Original game',
     translations: 'Translations',
+    languageIcon: 'Language button icon',
     fonts: 'Fonts',
     libraries: 'Libraries',
     fullRecord: 'Full license record',

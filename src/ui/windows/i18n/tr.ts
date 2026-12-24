@@ -88,6 +88,7 @@ export default {
   WndLicenses: {
     originalGame: 'Orijinal oyun',
     translations: 'Çeviriler',
+    languageIcon: 'Dil düğmesi simgesi',
     fonts: 'Yazı tipleri',
     libraries: 'Kütüphaneler',
     fullRecord: 'Tam lisans kaydı',

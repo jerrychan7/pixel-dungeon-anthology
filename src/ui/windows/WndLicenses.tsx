@@ -22,6 +22,7 @@ import type { WindowStack } from './window-stack';
 const GROUP_TITLES: Readonly<Record<LicenseGroup['id'], () => string>> = {
   original: () => t('WndLicenses.originalGame'),
   translations: () => t('WndLicenses.translations'),
+  languageIcon: () => t('WndLicenses.languageIcon'),
   fonts: () => t('WndLicenses.fonts'),
   libraries: () => t('WndLicenses.libraries'),
 };

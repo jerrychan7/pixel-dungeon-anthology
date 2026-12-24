@@ -109,6 +109,7 @@ export default {
   'WndSettings.zoomIn': { own: '自译，未经母语者审校' },
   'WndLicenses.originalGame': { own: '自译，未经母语者审校' },
   'WndLicenses.translations': { own: '自译，未经母语者审校' },
+  'WndLicenses.languageIcon': { own: '自译，未经母语者审校' },
   'WndLicenses.fonts': { own: '自译，未经母语者审校' },
   'WndLicenses.libraries': { own: '自译，未经母语者审校' },
   'WndLicenses.fullRecord': { own: '自译，未经母语者审校' },

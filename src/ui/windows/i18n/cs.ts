@@ -106,6 +106,7 @@ export default {
   WndLicenses: {
     originalGame: 'Původní hra',
     translations: 'Překlady',
+    languageIcon: 'Ikona tlačítka jazyka',
     fonts: 'Písma',
     libraries: 'Knihovny',
     fullRecord: 'Úplný přehled licencí',

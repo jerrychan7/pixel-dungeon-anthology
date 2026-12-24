@@ -106,6 +106,7 @@ export default {
   WndLicenses: {
     originalGame: '원작 게임',
     translations: '번역',
+    languageIcon: '언어 버튼 아이콘',
     fonts: '글꼴',
     libraries: '라이브러리',
     fullRecord: '전체 라이선스 기록',

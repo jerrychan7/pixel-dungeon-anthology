@@ -106,6 +106,7 @@ export default {
   WndLicenses: {
     originalGame: 'המשחק המקורי',
     translations: 'תרגומים',
+    languageIcon: 'סמל כפתור השפה',
     fonts: 'גופנים',
     libraries: 'ספריות תוכנה',
     fullRecord: 'רשומת הרישיונות המלאה',

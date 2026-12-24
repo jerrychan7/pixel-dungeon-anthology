@@ -13,7 +13,7 @@ export interface LicenseEntry {
 }
 
 export interface LicenseGroup {
-  readonly id: 'original' | 'translations' | 'fonts' | 'libraries';
+  readonly id: 'original' | 'translations' | 'languageIcon' | 'fonts' | 'libraries';
   readonly entries: readonly LicenseEntry[];
 }
 
@@ -39,6 +39,19 @@ export const LICENSE_GROUPS: readonly LicenseGroup[] = [
       },
       { name: 'Easier Sprouted PD', license: 'GPLv3', file: GPL_FILE },
       { name: 'Remixed Dungeon', authors: 'NYRDS', license: 'GPLv3', file: GPL_FILE },
+    ],
+  },
+  {
+    // 图标取自 Easier Sprouted PD，很可能改自 Shattered Pixel Dungeon，见 docs/licenses.md 的「语言按钮的图标」。
+    id: 'languageIcon',
+    entries: [
+      { name: 'Easier Sprouted PD', license: 'GPLv3', file: GPL_FILE },
+      {
+        name: 'Shattered Pixel Dungeon',
+        authors: 'Evan Debenham',
+        license: 'GPLv3',
+        file: GPL_FILE,
+      },
     ],
   },
   {

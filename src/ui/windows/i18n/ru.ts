@@ -106,6 +106,7 @@ export default {
   WndLicenses: {
     originalGame: 'Оригинальная игра',
     translations: 'Переводы',
+    languageIcon: 'Значок кнопки языка',
     fonts: 'Шрифты',
     libraries: 'Библиотеки',
     fullRecord: 'Полный список лицензий',

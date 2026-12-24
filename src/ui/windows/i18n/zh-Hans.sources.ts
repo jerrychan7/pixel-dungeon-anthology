@@ -88,6 +88,7 @@ export default {
   'WndSettings.sound': ['remixed', 'WndSettings_Sound'],
   'WndLicenses.originalGame': { own: '本项目自写的文字' },
   'WndLicenses.translations': { own: '本项目自写的文字' },
+  'WndLicenses.languageIcon': { own: '本项目自写的文字' },
   'WndLicenses.fonts': { own: '本项目自写的文字' },
   'WndLicenses.libraries': { own: '本项目自写的文字' },
   'WndLicenses.fullRecord': { own: '本项目自写的文字' },

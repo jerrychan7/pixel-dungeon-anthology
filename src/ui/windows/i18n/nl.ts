@@ -106,6 +106,7 @@ export default {
   WndLicenses: {
     originalGame: 'Origineel spel',
     translations: 'Vertalingen',
+    languageIcon: 'Pictogram van de taalknop',
     fonts: 'Lettertypen',
     libraries: 'Bibliotheken',
     fullRecord: 'Volledig licentieoverzicht',

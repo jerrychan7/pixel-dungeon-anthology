@@ -73,6 +73,7 @@ export const sources = {
   'WndSettings.sound': ['windows/WndSettings', 'TXT_SOUND'],
   'WndLicenses.originalGame': { own: '原版没有开源许可窗口' },
   'WndLicenses.translations': { own: '原版没有开源许可窗口' },
+  'WndLicenses.languageIcon': { own: '原版没有开源许可窗口' },
   'WndLicenses.fonts': { own: '原版没有开源许可窗口' },
   'WndLicenses.libraries': { own: '原版没有开源许可窗口' },
   'WndLicenses.fullRecord': { own: '原版没有开源许可窗口' },

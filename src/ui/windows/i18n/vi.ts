@@ -106,6 +106,7 @@ export default {
   WndLicenses: {
     originalGame: 'Trò chơi gốc',
     translations: 'Bản dịch',
+    languageIcon: 'Biểu tượng nút ngôn ngữ',
     fonts: 'Phông chữ',
     libraries: 'Thư viện',
     fullRecord: 'Bản ghi giấy phép đầy đủ',

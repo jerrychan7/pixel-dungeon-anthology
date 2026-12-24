@@ -106,6 +106,7 @@ export default {
   WndLicenses: {
     originalGame: 'Eredeti játék',
     translations: 'Fordítások',
+    languageIcon: 'A nyelvválasztó gomb ikonja',
     fonts: 'Betűtípusok',
     libraries: 'Programkönyvtárak',
     fullRecord: 'Teljes licencnyilvántartás',

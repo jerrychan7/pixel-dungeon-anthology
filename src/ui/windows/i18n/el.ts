@@ -88,6 +88,7 @@ export default {
   WndLicenses: {
     originalGame: 'Αρχικό παιχνίδι',
     translations: 'Μεταφράσεις',
+    languageIcon: 'Εικονίδιο του κουμπιού γλώσσας',
     fonts: 'Γραμματοσειρές',
     libraries: 'Βιβλιοθήκες',
     fullRecord: 'Πλήρες αρχείο αδειών',

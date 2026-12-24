@@ -106,6 +106,7 @@ export default {
   WndLicenses: {
     originalGame: 'Game asli',
     translations: 'Terjemahan',
+    languageIcon: 'Ikon tombol bahasa',
     fonts: 'Fon',
     libraries: 'Pustaka',
     fullRecord: 'Catatan lisensi lengkap',

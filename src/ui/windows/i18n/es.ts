@@ -106,6 +106,7 @@ export default {
   WndLicenses: {
     originalGame: 'Juego original',
     translations: 'Traducciones',
+    languageIcon: 'Icono del botón de idioma',
     fonts: 'Fuentes',
     libraries: 'Bibliotecas',
     fullRecord: 'Registro completo de licencias',

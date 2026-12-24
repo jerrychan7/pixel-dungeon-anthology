@@ -105,6 +105,7 @@ export default {
   WndLicenses: {
     originalGame: '原版游戏',
     translations: '译文',
+    languageIcon: '语言按钮的图标',
     fonts: '字体',
     libraries: '程序库',
     fullRecord: '完整的许可记录',

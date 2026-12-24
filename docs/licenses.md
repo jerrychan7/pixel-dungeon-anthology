@@ -90,7 +90,7 @@ Remixed Dungeon 的关于页另按语言列了译者（`AboutScene_Translation_N
 
 ## 游戏里的许可清单
 
-关于页的「开源许可」打开游戏里的窗口，按原版、译文、字体、程序库分组列出名称、作者和许可名，点一项显示产物里那份许可原文。列什么只写在 [license-list.ts](../src/shared/license-list.ts)。名称、作者、许可名照许可文件和本文，查不到的不写。
+关于页的「开源许可」打开游戏里的窗口，按原版、译文、语言按钮的图标、字体、程序库分组列出名称、作者和许可名，点一项显示产物里那份许可原文。列什么只写在 [license-list.ts](../src/shared/license-list.ts)。名称、作者、许可名照许可文件和本文，查不到的不写。
 
 往产物里加一份许可文件（放进 `public/licenses/`，或者写进打包插件）时，在清单里加一项；漏了的话 [licenses.plugin.test.ts](../scripts/licenses.plugin.test.ts) 失败。
 

@@ -106,6 +106,7 @@ export default {
   WndLicenses: {
     originalGame: 'Originalspelet',
     translations: 'Översättningar',
+    languageIcon: 'Språkknappens ikon',
     fonts: 'Typsnitt',
     libraries: 'Bibliotek',
     fullRecord: 'Fullständig licensförteckning',

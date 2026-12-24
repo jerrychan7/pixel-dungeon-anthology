@@ -107,6 +107,7 @@ export default {
   WndLicenses: {
     originalGame: 'Originala ludo',
     translations: 'Tradukoj',
+    languageIcon: 'Piktogramo de la lingva butono',
     fonts: 'Tiparoj',
     libraries: 'Bibliotekoj',
     fullRecord: 'Plena registro de permesiloj',
