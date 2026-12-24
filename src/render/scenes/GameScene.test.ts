@@ -504,7 +504,7 @@ test('每帧：移动水面，推进回合', () => {
   const process = vi.spyOn(GameInput, 'process').mockImplementation(() => {});
   Game.elapsed = 0.5;
   s.update();
-  expect(water(s).offsetY).toBe(-2.5);
+  expect(water(s).offsetY).toBe(-2);
   expect(process).toHaveBeenCalledOnce();
 });
 

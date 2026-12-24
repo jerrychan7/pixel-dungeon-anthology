@@ -1,4 +1,5 @@
 // 对应 [GameScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/GameScene.java#terrain,water,ripples,tiles,fog,emitters,effects,gases,mobs,spells,statuses,emoicons,cellSelector,scene,create:119-206,destroy,pause,update,brightness,add:487-489,effect,ripple,spellSprite,emitter,status,updateMap:523-527,updateMap:529-533,discoverTile,afterObserve,flash) 里和画面有关的部分。
+// 1.9.2a 的改动（水面滚动速度）见 [GameScene.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/scenes/GameScene.java#update)。
 // 画布里的地牢：图层、按现状建一层、每一帧做什么、把事件转给各个精灵和特效。
 //
 // [src/logic/GameScene.ts](/src/logic/GameScene.ts) 是另一个类，和这里同名：原版的一个 GameScene 分成了两半。
@@ -367,7 +368,7 @@ export class GameScene extends PixelScene implements DungeonView {
     }
     this.waits.flush();
     super.update();
-    this.built.water.offset(0, -5 * Game.elapsed);
+    this.built.water.offset(0, -4 * Game.elapsed);
     GameInput.process();
     this.waits.afterProcess();
     // 怪物走动没有事件告诉画面，process 和这一帧交还编号的回调都可能改了位置。
