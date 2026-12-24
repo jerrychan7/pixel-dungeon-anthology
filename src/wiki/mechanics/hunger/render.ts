@@ -24,9 +24,6 @@ const turns = (value: number): Html => ltr(Number(value.toFixed(1)));
 const depths = (list: readonly number[], ctx: RenderContext): Html =>
   ltr(list.join(ctx.language === 'zh-Hans' ? '、' : ', '));
 
-const shopDepths = (data: Data, needsQuest: boolean): number[] =>
-  data.floors.shops.filter((shop) => shop.needsQuest === needsQuest).map((shop) => shop.depth);
-
 function rows(data: Data, ctx: RenderContext): Values {
   const satiety = data.satiety.flatMap((row, i): [string, HtmlValue][] => [
     [`satiety.${i}.level`, signed(row.level)],
@@ -67,10 +64,12 @@ export function values(data: Data, ctx: RenderContext): Values {
     'satiety.example': at(data.satiety, 4).level,
     'satiety.exampleGain': at(data.satiety, 4).gain,
     'floors.none': depths(data.floors.none, ctx),
-    'shops.free': depths(shopDepths(data, false), ctx),
-    'shops.quest': depths(shopDepths(data, true), ctx),
+    'shops.all': depths(
+      data.floors.shops.map((shop) => shop.depth),
+      ctx,
+    ),
     'shops.rations': at(data.floors.shops, 0).rations,
-    imp: ctx.link('actors.mobs.npcs.Imp'),
+    shopFloor21: ctx.common('shopFloor21'),
     'starve.chance': percent(data.starve.chance),
     'starve.damage': data.starve.damage,
     'regen.interval': data.regeneration.interval,
@@ -97,6 +96,12 @@ export function values(data: Data, ctx: RenderContext): Values {
     shadows: ctx.link('actors.buffs.Shadows'),
     garden: ctx.link('rooms.GARDEN'),
     paralysis: ctx.link('actors.buffs.Paralysis'),
+    burning: ctx.link('actors.buffs.Burning'),
+    roots: ctx.link('actors.buffs.Roots'),
+    poison: ctx.link('actors.buffs.Poison'),
+    slowName: ctx.link('actors.buffs.Slow'),
+    invisibility: ctx.link('actors.buffs.Invisibility'),
+    barkskin: ctx.link('actors.buffs.Barkskin'),
     pickaxe: ctx.link('items.quest.Pickaxe'),
     metabolism: ctx.link('items.armor.glyphs.Metabolism'),
   };

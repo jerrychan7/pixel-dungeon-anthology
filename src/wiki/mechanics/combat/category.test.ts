@@ -382,6 +382,20 @@ describe('角斗士和战斗法师', () => {
     expect(data.combo.windows).toEqual([1.1, 1.1, 1.11, 1.01, 0.91, 0.81]);
   });
 
+  it('连击表的每一行和表后面的递推，都和规则算出来的一样', () => {
+    const { from, first, step, windows } = data.combo;
+    const shrink = (windows[4] ?? 0) - (windows[5] ?? 0);
+    for (let hit = 1; hit <= 9; hit += 1) {
+      const scene = openScene();
+      const buff = Buff.affect(scene.hero, Combo);
+      buff.count = hit - 1;
+      const extra = buff.hit(putTarget(scene, 1), 100);
+      expect(extra).toBe(hit < from ? 0 : Math.round(100 * (first + step * (hit - from))));
+      const window = windows[hit - 1] ?? (windows[5] ?? 0) - shrink * (hit - 6);
+      expect(buff.cooldown()).toBeCloseTo(window, 2);
+    }
+  });
+
   it('一回合一下最多到第五下，超过间隔就重数', () => {
     for (const delay of [1, 1.2]) {
       const scene = openScene();

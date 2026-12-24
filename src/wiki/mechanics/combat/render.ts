@@ -37,6 +37,17 @@ function tableValues(data: Data): Values {
   return Object.fromEntries(all);
 }
 
+// 连击表里单独成行的那几下的追加比例和间隔。
+function comboRows(data: Data): Values {
+  const { from, first, step, windows } = data.combo;
+  const rows = windows.slice(from - 1).flatMap((window, i): [string, HtmlValue][] => [
+    [`combo.hit.${i + 2}`, from + i],
+    [`combo.bonus.${i + 2}`, percent(first + step * i)],
+    [`combo.window.${i + 2}`, window],
+  ]);
+  return Object.fromEntries(rows);
+}
+
 // 一回合一下时连击最多到第几下：第一个接不上下一下的。
 function lastHit(data: Data): number {
   return data.combo.windows.findIndex((window) => window < 1) + 1;
@@ -115,12 +126,11 @@ export function values(data: Data, ctx: RenderContext): Values {
     'mage.charges': data.battlemage.charges,
     'mage.extra': data.battlemage.extra,
     'combo.window1': at(data.combo.windows, 0),
-    'combo.window3': at(data.combo.windows, 2),
-    'combo.window4': at(data.combo.windows, 3),
-    'combo.window5': at(data.combo.windows, 4),
-    'combo.window6': at(data.combo.windows, 5),
+    ...comboRows(data),
+    'combo.early': range(1, data.combo.from - 1),
+    'combo.none': '—',
+    'combo.shrink': Number((at(data.combo.windows, 4) - at(data.combo.windows, 5)).toFixed(2)),
     'combo.last': lastHit(data),
-    'combo.most': percent(data.combo.first + data.combo.step * (lastHit(data) - data.combo.from)),
     exempt: data.assassinExempt.flatMap((id, i) => [
       i > 0 ? (ctx.language === 'zh-Hans' ? '、' : ', ') : '',
       link(id),

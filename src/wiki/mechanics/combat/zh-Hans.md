@@ -30,7 +30,7 @@
 - A 不小于 D 时，打中的概率是 1 − D ÷（2 × A）。例如命中 {ex.hit.attack} 对闪避 {ex.hit.defense}，打中的概率是 {ex.hit.chance}。
 - A 小于 D 时，打中的概率是 A ÷（2 × D）。例如命中 {ex.hit.attack} 对闪避 {ex.miss.defense}，是 {ex.miss.chance}；换成魔法攻击是 {ex.miss.magic}。
 
-怪物的魔法攻击把攻击方取到的数{magicFactor}：{eye}的凝视（贴身时也是），以及{shaman}的闪电、{warlock}的暗影弹、{burningFist}隔着距离的攻击（这三种贴身时改用普通攻击）。魔法攻击不被护甲减伤，{ringThorns}、{earthroot}和护甲刻印也不起作用。
+怪物的魔法攻击把攻击方取到的数{magicFactor}：{eye}的凝视（贴身时也是），以及{shaman}的闪电、{warlock}的暗影箭、{burningFist}隔着距离的攻击（这三种贴身时改用普通攻击）。魔法攻击不被护甲减伤，{ringThorns}、{earthroot}和护甲刻印也不起作用。
 
 各种怪物打中你和被你打中的概率写在[怪物页](page:monsters)。
 
@@ -71,7 +71,7 @@
 
 气体、燃烧、中毒、饥饿这类不是「打中」的伤害，护甲不挡。三种例外也算护甲值：
 
-- 夹人的陷阱：流血的强度减去零到护甲值一半之间的一个数。
+- 捕猎陷阱：流血的强度减去零到护甲值一半之间的一个数。
 - {bomb}爆炸：伤害减去零到护甲值之间、但不到护甲值的一个数。
 - {skeleton}死时的爆炸：伤害减去零到护甲值一半之间的一个数。
 
@@ -83,7 +83,21 @@
 - 力量超过武器要求时，再加零到多出点数之间的一个数。{huntress}只有投掷时有这份加成，其他职业只有近战时有。
 - {fury}时掷出的伤害{fury.factor}（向下取整），然后才减护甲。例如掷出 {ex.rolled}、护甲挡下 {ex.blocked}：平时造成 {ex.plain}，狂暴时造成 {ex.furious}。{berserkerName}不论因为什么掉血，剩下的生命不超过上限的 {fury.health} 就进入这个状态；生命回到这条线以上时状态消失。
 - {battlemageName}拿法杖打中时，再加上法杖当前的充能数。打出伤害而充能没满时，先回复一点再计算；已经充满时改为多消耗一点耐久。例如充能 {mage.charges} 点的{missileWand}追加 {mage.extra}。
-- {gladiator}用近战武器连续打中，从第 {combo.from} 下起按本次伤害追加：第一次追加 {combo.first}，往后每下多 {combo.step}。例如第 {combo.last} 下打出 {ex.combo.damage} 点时追加 {ex.combo.extra}。两下之间的间隔超过下面的回合数就重新数起：前两下之后是 {combo.window1}，第三下之后 {combo.window3}，第四下 {combo.window4}，第五下 {combo.window5}，第六下 {combo.window6}，越来越短。所以一回合打一下最多连到第 {combo.last} 下（追加 {combo.most}）；一下超过 {combo.window1} 回合的武器连不起来。
+- {gladiator}用近战武器连续打中时追加伤害，见下面的连击表。
+
+### 连击表 {#combo}
+
+{gladiator}用近战武器连续打中时，从第 {combo.from} 下起按本次伤害追加。两下之间的间隔超过表里的回合数，就从第一下重新数起。
+
+| 第几下 | 追加伤害 | 最多隔几回合 |
+|---|---|---|
+| {combo.early} | {combo.none} | {combo.window1} |
+| {combo.hit.2} | {combo.bonus.2} | {combo.window.2} |
+| {combo.hit.3} | {combo.bonus.3} | {combo.window.3} |
+| {combo.hit.4} | {combo.bonus.4} | {combo.window.4} |
+| {combo.hit.5} | {combo.bonus.5} | {combo.window.5} |
+
+再往后每多打中一下，追加多 {combo.step}，间隔少 {combo.shrink} 回合。例如第 {combo.last} 下打出 {ex.combo.damage} 点时追加 {ex.combo.extra}。一回合打一下最多连到第 {combo.last} 下；一下超过 {combo.window1} 回合的武器连不起来。
 
 ## 力量不够 {#low-strength}
 <!-- rules: logic/actors/hero/Hero.ts logic/items/weapon/Weapon.ts | digest: 5508dea06ecd -->

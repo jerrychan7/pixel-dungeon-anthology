@@ -83,7 +83,21 @@ Armor does not block damage that is not a hit: gases, burning, poison, hunger an
 - With more strength than the weapon needs, add a number from zero to the spare points. The {huntress} gets this only when throwing, other classes only in melee.
 - Under {fury}, the rolled damage is {fury.factor} (rounded down), and armor is subtracted afterwards. For example, rolling {ex.rolled} against {ex.blocked} blocked deals {ex.plain} normally and {ex.furious} under fury. A {berserkerName} enters it after losing health for any reason and being left with {fury.health} of maximum health or less; it ends when health is above that again.
 - A {battlemageName} hitting with a wand adds the wand's current charges. When the hit deals damage and the wand is not full, one charge is restored first; a full wand loses extra durability instead. For example a {missileWand} with {mage.charges} charges adds {mage.extra}.
-- A {gladiator} hitting repeatedly with a melee weapon gets extra damage from hit {combo.from} on: first {combo.first} of that hit's damage, then {combo.step} more with each hit. For example {ex.combo.damage} damage on hit {combo.last} adds {ex.combo.extra}. The count starts over when the time to the next hit exceeds this many turns: {combo.window1} after each of the first two hits, {combo.window3} after the third, {combo.window4} after the fourth, {combo.window5} after the fifth, {combo.window6} after the sixth. So with one hit per turn the chain ends at hit {combo.last} ({combo.most} extra); weapons taking more than {combo.window1} turns per hit cannot chain.
+- A {gladiator} hitting repeatedly with a melee weapon deals extra damage: see the combo table below.
+
+### Combo table {#combo}
+
+A {gladiator} hitting repeatedly with a melee weapon gets extra damage from hit {combo.from} on. If the time to the next hit exceeds the turns in the table, the count starts over.
+
+| Hit | Extra | Max turns to next |
+|---|---|---|
+| {combo.early} | {combo.none} | {combo.window1} |
+| {combo.hit.2} | {combo.bonus.2} | {combo.window.2} |
+| {combo.hit.3} | {combo.bonus.3} | {combo.window.3} |
+| {combo.hit.4} | {combo.bonus.4} | {combo.window.4} |
+| {combo.hit.5} | {combo.bonus.5} | {combo.window.5} |
+
+Every hit after that adds {combo.step} more and allows {combo.shrink} turns less. For example {ex.combo.damage} damage on hit {combo.last} adds {ex.combo.extra}. With one hit per turn the chain ends at hit {combo.last}; weapons taking more than {combo.window1} turns per hit cannot chain.
 
 ## Too little strength {#low-strength}
 <!-- rules: logic/actors/hero/Hero.ts logic/items/weapon/Weapon.ts | digest: 5508dea06ecd -->

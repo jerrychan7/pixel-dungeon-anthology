@@ -8,7 +8,7 @@ Every hero has a hunger value. It starts at zero, rises by {gain} every {interva
 | Hungry | {hungry} | {hungryAfter} | {rogue.hungry} |
 | Starving | {starving} | {starvingAfter} | {rogue.starving} |
 
-For the {rogue} it rises only every {rogue.interval} turns. The table shows the turn on which a new hero reaches each stage. The first rise is on turn zero; counting again after eating down to zero takes at most one interval longer. Under {shadows} (standing in the foliage of the {garden} with no enemy in sight) the interval is {shadows.interval} turns instead of {interval} ({rogue}: {shadows.rogue}).
+For the {rogue} it rises only every {rogue.interval} turns. The table shows the turn on which a new hero reaches each stage. The first rise is on turn zero; counting again after eating down to zero takes at most one interval longer. Under {shadows} (standing in the light of the {garden} with no enemy in sight) the interval is {shadows.interval} turns instead of {interval} ({rogue}: {shadows.rogue}).
 
 ## What each stage does {#stages}
 <!-- rules: logic/actors/buffs/Hunger.ts logic/actors/buffs/Regeneration.ts logic/actors/hero/Hero.ts | digest: 7bb1728ccb21 -->
@@ -51,8 +51,8 @@ Eating takes {eat.turns} turns. The table shows how much the hunger value drops.
 | {chargrilled.name} | {chargrilled.energy} |
 | {carpaccio.name} | {carpaccio.energy} |
 
-- {mystery.name}: {mystery.side} chance of something bad (burning, rooted, poisoned or slowed). Cooking or freezing it removes that.
-- {carpaccio.name}: {carpaccio.side} chance of something good (invisibility, bark skin, cure or healing).
+- {mystery.name}: {mystery.side} chance of something bad ({burning}, {roots}, {poison} or {slowName}). Cooking or freezing it removes that.
+- {carpaccio.name}: {carpaccio.side} chance of something good ({invisibility}, {barkskin}, a cure or healing).
 - The {warrior} regains up to {warrior.heal} health with each meal. The {mage} recharges wands by eating.
 
 ## Other things that change hunger {#other-changes}
@@ -88,6 +88,6 @@ Each rise is {gain} minus the ring level, and two rings add up. For example a +{
 - Every hero starts with one {ration.name}.
 - Each floor gets one piece of food when it is generated ({floor.ration} {ration.name}, {floor.pasty} {pasty.name}), except these floors: {floors.none}.
 - Storage rooms and pit rooms may hold more food.
-- The shops on floors {shops.free} sell the {overpriced.name}, {shops.rations} each; the shop on floor {shops.quest} appears only after the {imp}'s quest is done.
+- The shops on floors {shops.all} sell the {overpriced.name}, {shops.rations} each; all their goods are on the [floor page](page:floors). {shopFloor21}
 - Some monsters drop food: see the [monster page](page:monsters).
 - With the "{noFood}" challenge, food that would appear on the floor turns into gold.

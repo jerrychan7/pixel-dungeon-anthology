@@ -8,7 +8,7 @@
 | 饥饿 | {hungry} | {hungryAfter} | {rogue.hungry} |
 | 饿坏 | {starving} | {starvingAfter} | {rogue.starving} |
 
-{rogue}每 {rogue.interval} 回合才涨一次。表里是新开局的英雄进入各阶段的回合。第一次增长在第零回合，吃到饥饿值为零以后重新计算时，最多再晚一个间隔。处在{shadows}状态时（没看到敌人、站在{garden}的叶丛里），间隔从 {interval} 回合变成 {shadows.interval} 回合（{rogue}是 {shadows.rogue} 回合）。
+{rogue}每 {rogue.interval} 回合才涨一次。表里是新开局的英雄进入各阶段的回合。第一次增长在第零回合，吃到饥饿值为零以后重新计算时，最多再晚一个间隔。处在{shadows}状态时（站在{garden}的光里，并且没看到敌人），间隔从 {interval} 回合变成 {shadows.interval} 回合（{rogue}是 {shadows.rogue} 回合）。
 
 ## 各阶段有什么影响 {#stages}
 <!-- rules: logic/actors/buffs/Hunger.ts logic/actors/buffs/Regeneration.ts logic/actors/hero/Hero.ts | digest: 7bb1728ccb21 -->
@@ -51,15 +51,15 @@
 | {chargrilled.name} | {chargrilled.energy} |
 | {carpaccio.name} | {carpaccio.energy} |
 
-- {mystery.name}有 {mystery.side} 的概率带来坏结果（着火、定身、中毒或减速）。烤熟或冻住以后就没有了。
-- {carpaccio.name}有 {carpaccio.side} 的概率带来好结果（隐身、树皮护甲、解除异常或回血）。
+- {mystery.name}有 {mystery.side} 的概率带来坏结果（{burning}、{roots}、{poison}或{slowName}）。烤熟或冻住以后就没有了。
+- {carpaccio.name}有 {carpaccio.side} 的概率带来好结果（{invisibility}、{barkskin}、解除异常状态或回血）。
 - {warrior}每吃一份食物回复最多 {warrior.heal} 点生命；{mage}吃东西给法杖充能。
 
 ## 别的影响饥饿值的事 {#other-changes}
 <!-- rules: logic/actors/blobs/WaterOfHealth.ts logic/actors/hero/Hero.ts logic/actors/hero/HeroActions.ts logic/items/quest/Pickaxe.ts logic/items/armor/glyphs/Metabolism.ts | digest: fd8f90053735 -->
 
 - 喝生命之泉：饥饿值清零。
-- {warlock}得到经验时（击杀或喝经验药水）：饥饿值降 {warlock.energy}，并回复生命（第 {warlock.depth} 层最多 {warlock.heal} 点，层数越深越多）。
+- {warlock}得到经验时（击杀或喝经验药剂）：饥饿值降 {warlock.energy}，并回复生命（第 {warlock.depth} 层最多 {warlock.heal} 点，层数越深越多）。
 - 上下楼梯：饥饿值涨 {stairs}。
 - 用{pickaxe}挖暗金矿：涨 {pickaxeCost}。
 - 护甲的{metabolism}刻印触发回血时：涨 {metabolismCost}。
@@ -88,6 +88,6 @@
 - 每个英雄开局带一份{ration.name}。
 - 每一层生成时放一份食物（{floor.ration} 是{ration.name}，{floor.pasty} 是{pasty.name}），但这些层没有：{floors.none}。
 - 储藏室和坑底房间里可能另有食物。
-- 第 {shops.free} 层的商店各卖 {shops.rations} 份{overpriced.name}；第 {shops.quest} 层的商店要先完成{imp}的任务才有。
+- 第 {shops.all} 层的商店各卖 {shops.rations} 份{overpriced.name}，全部货物见[楼层页](page:floors)。{shopFloor21}
 - 有些怪物会掉食物，见[怪物页](page:monsters)。
 - 开了「{noFood}」挑战时，地上本来会出现的食物换成金币。
