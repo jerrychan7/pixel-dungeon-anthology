@@ -13,14 +13,25 @@ import { emphasize } from './html';
 import { common } from './draft';
 import { type Draft, draftText } from './draft-format';
 import { checkLinks } from './links';
+import { headingFont } from '../layout/fonts';
 import { sharedProblems } from './shared-check';
 import { searchData } from './search-data';
-import { GAME, type PageId, isPage, PAGES, pageLanguage, pagePath, relativeUrl } from './pages';
+import {
+  directoryPath,
+  GAME,
+  type PageId,
+  isPage,
+  PAGES,
+  pageLanguage,
+  pagePath,
+  relativeUrl,
+} from './pages';
 import { openScene } from './scene';
 import type { CategoryName, SharedData } from './types';
 
 export { digestOf } from './draft-format';
 export { sheetPath } from './context';
+export { headingFont, stylesheet };
 
 export const STYLESHEET = 'assets/wiki-style.css';
 /** 浏览器脚本：源文件和产物路径。打包由调用方做。 */
@@ -34,8 +45,6 @@ export interface SiteOptions {
   readonly categories?: readonly string[];
   /** 站点的正式网址，以 / 结尾。hreflang 和 canonical 要写完整地址。 */
   readonly siteUrl: string;
-  /** 样式表和脚本最后的文件路径（打包加了内容摘要时给），从站点根算。 */
-  readonly assets?: { readonly stylesheet?: string; readonly script?: string };
   /** 怎样得到一个分类的取数结果；不给时现取。测试用存下的结果。 */
   readonly collect?: (category: Category) => Collected;
 }
@@ -113,6 +122,15 @@ function contentsFor(build: Build, category: Category, page: PageId, language: L
   );
 }
 
+function searchOf(build: Build, code: LanguageCode): string {
+  return searchData({
+    language: code,
+    messages: build.options.languages.find((one) => one.code === code)?.messages,
+    selected: build.selected,
+    contentsOf: (category, page, language) => contentsFor(build, category, page, language),
+  });
+}
+
 function buildPage(build: Build, category: Category, page: PageId, language: LanguageCode) {
   const { options, selected } = build;
   const { body, contents, headings } = renderBody(build, category, page, language);
@@ -138,8 +156,8 @@ function buildPage(build: Build, category: Category, page: PageId, language: Lan
       language: code,
       url: options.siteUrl + pagePath(page, code),
     })),
-    stylesheet: relativeUrl(path, options.assets?.stylesheet ?? STYLESHEET),
-    script: relativeUrl(path, options.assets?.script ?? CLIENT_SCRIPT),
+    stylesheet: relativeUrl(path, STYLESHEET),
+    script: relativeUrl(path, CLIENT_SCRIPT),
     siteHomeUrl: relativeUrl(path, ''),
     homeUrl: relativeUrl(path, pagePath('', language)),
     licencesUrl: relativeUrl(path, LICENCES),
@@ -157,32 +175,28 @@ function buildPage(build: Build, category: Category, page: PageId, language: Lan
 }
 
 // wiki/ 和 wiki/<语言>/ 下列出各个游戏的 wiki 的小页面。
-function directoryPages(options: SiteOptions): PageOutput[] {
-  const pages: PageOutput[] = [];
-  for (const { code } of options.languages) {
-    const path = code === 'en' ? 'wiki/' : `wiki/${code}/`;
-    const title = draftText(common.wiki, code);
-    const html = renderDirectory({
-      language: code,
-      title,
-      canonical: options.siteUrl + path,
-      stylesheet: relativeUrl(path, options.assets?.stylesheet ?? STYLESHEET),
-      siteHomeUrl: relativeUrl(path, ''),
-      wikis: [
-        {
-          url: relativeUrl(path, pagePath('', code)),
-          title: draftText(common['page.home'], code),
-        },
-      ],
-      languages: options.languages.map((one) => ({
-        language: one.code,
-        url: relativeUrl(path, one.code === 'en' ? 'wiki/' : `wiki/${one.code}/`),
-        current: one.code === code,
-      })),
-    });
-    pages.push({ path: `${path}index.html`, language: code, html, headings: [title] });
-  }
-  return pages;
+function directoryPage(options: SiteOptions, code: LanguageCode): PageOutput {
+  const path = directoryPath(code);
+  const title = draftText(common.wiki, code);
+  const html = renderDirectory({
+    language: code,
+    title,
+    canonical: options.siteUrl + path,
+    stylesheet: relativeUrl(path, STYLESHEET),
+    siteHomeUrl: relativeUrl(path, ''),
+    wikis: [
+      {
+        url: relativeUrl(path, pagePath('', code)),
+        title: draftText(common['page.home'], code),
+      },
+    ],
+    languages: options.languages.map((one) => ({
+      language: one.code,
+      url: relativeUrl(path, directoryPath(one.code)),
+      current: one.code === code,
+    })),
+  });
+  return { path: `${path}index.html`, language: code, html, headings: [title] };
 }
 
 function linkProblems(
@@ -209,7 +223,7 @@ function linkProblems(
       ...files.keys(),
       ...[...build.sheets].map(sheetPath),
       LICENCES,
-      options.assets?.script ?? CLIENT_SCRIPT,
+      CLIENT_SCRIPT,
       // 网站首页不归 wiki 生成。
       '',
     ]),
@@ -234,7 +248,18 @@ export function styleProblems(css: string): string[] {
     .map((url) => `样式表里的 ${url} 既没有列在 STYLE_IMAGES，也不是标题字体`);
 }
 
-export function generateSite(options: SiteOptions): Site {
+/** 取一次数以后，页面可以一页一页地生成。开发服务器按请求调用，打包和命令行用 generate。 */
+export interface SiteBuilder {
+  /** 这种语言里没有这一页（机制说明）或没有选中它时返回 null。 */
+  page(page: PageId, language: LanguageCode): PageOutput | null;
+  directory(language: LanguageCode): PageOutput;
+  search(language: LanguageCode): string;
+  /** 目前生成过的页面用到的图片。 */
+  readonly sheets: ReadonlySet<string>;
+  generate(): Site;
+}
+
+export function createSite(options: SiteOptions): SiteBuilder {
   const { categories } = options;
   const unknown = categories?.filter((name) => !CATEGORIES.some((one) => one.name === name));
   if (unknown !== undefined && unknown.length > 0) {
@@ -257,15 +282,32 @@ export function generateSite(options: SiteOptions): Site {
     collected,
     shared: mergeShared([...collected.values()].map(({ shared }) => shared)),
     drafts: new Map(CATEGORIES.map((one) => [one.name, one.draft])),
-    sheets: new Set(),
+    sheets: new Set(STYLE_IMAGES),
     contents: new Map(),
   };
 
+  return {
+    page(page, language) {
+      const category = selected.find((one) => one.pages.includes(page));
+      return category === undefined || pageLanguage(page, language) !== language
+        ? null
+        : buildPage(build, category, page, language);
+    },
+    directory: (language) => directoryPage(options, language),
+    search: (language) => searchOf(build, language),
+    sheets: build.sheets,
+    generate: () => generateAll(build),
+  };
+}
+
+export function generateSite(options: SiteOptions): Site {
+  return createSite(options).generate();
+}
+
+function generateAll(build: Build): Site {
+  const { options, selected } = build;
   const pages: PageOutput[] = [];
-  const files = new Map<string, string>([[options.assets?.stylesheet ?? STYLESHEET, stylesheet()]]);
-  for (const image of STYLE_IMAGES) {
-    build.sheets.add(image);
-  }
+  const files = new Map<string, string>([[STYLESHEET, stylesheet()]]);
   for (const { code } of options.languages) {
     for (const category of selected) {
       for (const page of category.pages) {
@@ -274,17 +316,9 @@ export function generateSite(options: SiteOptions): Site {
         }
       }
     }
-    files.set(
-      searchPath(code),
-      searchData({
-        language: code,
-        messages: options.languages.find((one) => one.code === code)?.messages,
-        selected,
-        contentsOf: (category, page, language) => contentsFor(build, category, page, language),
-      }),
-    );
+    files.set(searchPath(code), searchOf(build, code));
   }
-  pages.push(...directoryPages(options));
+  pages.push(...options.languages.map(({ code }) => directoryPage(options, code)));
 
   const problems = linkProblems(build, pages, files);
   return {

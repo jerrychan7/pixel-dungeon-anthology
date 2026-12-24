@@ -103,7 +103,7 @@ export const common = {
   'room.CRYPT': { en: 'Crypt', 'zh-Hans': '墓室' },
   'room.STATUE': { en: 'Statue room', 'zh-Hans': '雕像房' },
   'room.POOL': { en: 'Pool', 'zh-Hans': '水池房' },
-  'room.RAT_KING': { en: 'Rat King’s room', 'zh-Hans': '鼠王房' },
+  'room.RAT_KING': { en: "Rat King's room", 'zh-Hans': '鼠王房' },
   'room.WEAK_FLOOR': { en: 'Weak floor', 'zh-Hans': '脆弱地板' },
   'room.PIT': { en: 'Pit', 'zh-Hans': '坑底房' },
   'room.ALTAR': { en: 'Altar', 'zh-Hans': '献祭室' },

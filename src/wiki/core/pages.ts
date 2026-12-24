@@ -51,6 +51,32 @@ export function pagePath(page: PageId, language: LanguageCode): string {
   return `wiki/${GAME}/${prefix}${page === '' ? '' : `${page}/`}`;
 }
 
+/** wiki/ 下列出各个游戏的 wiki 的小页面所在的目录。 */
+export function directoryPath(language: LanguageCode): string {
+  return language === 'en' ? 'wiki/' : `wiki/${language}/`;
+}
+
+export interface Route {
+  /** 页面所在的目录，从站点根算，以 / 结尾。 */
+  readonly path: string;
+  readonly language: LanguageCode;
+  /** null 是 wiki/ 下的目录页。 */
+  readonly page: PageId | null;
+}
+
+/** 这些语言一共有哪些页面，不含只在本地预览里生成的示例页。 */
+export function routes(languages: readonly LanguageCode[]): Route[] {
+  const pages = Object.keys(PAGES)
+    .filter(isPage)
+    .filter((page) => page !== 'example');
+  return languages.flatMap((language) => [
+    { path: directoryPath(language), language, page: null },
+    ...pages
+      .filter((page) => pageLanguage(page, language) === language)
+      .map((page) => ({ path: pagePath(page, language), language, page })),
+  ]);
+}
+
 /** 从目录 from 到目录或文件 to 的相对地址。两个都从站点根算，目录以 / 结尾。 */
 export function relativeUrl(from: string, to: string): string {
   const a = from.split('/').slice(0, -1);
