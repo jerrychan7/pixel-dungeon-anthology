@@ -13,6 +13,7 @@ import { Poison } from '@logic/actors/buffs/Poison';
 import { Weakness } from '@logic/actors/buffs/Weakness';
 import { HeroClass } from '@logic/actors/hero/HeroClass';
 import { classOfId, idOfClass } from '@logic/class-ids';
+import { Elemental } from '@logic/actors/mobs/Elemental';
 import { Shopkeeper } from '@logic/actors/mobs/npcs/Shopkeeper';
 import { Dungeon } from '@logic/Dungeon';
 import { Potion } from '@logic/items/potions/Potion';
@@ -25,6 +26,7 @@ import { openScene, place, settle, type Scene } from '../core/scene';
 import type { Range } from '../core/types';
 import { bounds, observe } from '../core/walk';
 import { Random } from '@platform/Random';
+import { immune, resisting } from './scrolls';
 
 export const SHOP_DEPTHS: readonly number[] = [6, 11, 16, 21];
 
@@ -239,6 +241,17 @@ function freezing() {
   return { reach, tiles: cells.length, turns };
 }
 
+/** 被冻住时先挨打的火焰元素挨多少。 */
+function frozenElemental(): Range {
+  return extremes(
+    () => place(new Elemental(), openScene().center + 6),
+    (target) => {
+      potion('items.potions.PotionOfFrost').onThrow(target.pos);
+      return target.HT - target.HP;
+    },
+  );
+}
+
 /** 净化摔碎后清掉毒气的范围。 */
 function purifying() {
   const scene = openScene();
@@ -303,10 +316,28 @@ export function collectPotions() {
 
 export function collectEffects() {
   return {
-    toxic: { ...spread('items.potions.PotionOfToxicGas'), damage: toxicDamage() },
-    paralytic: { ...spread('items.potions.PotionOfParalyticGas'), paralysis: paralysisTurns() },
-    flame: { ...spread('items.potions.PotionOfLiquidFlame'), burning: burning() },
-    frost: freezing(),
+    toxic: {
+      ...spread('items.potions.PotionOfToxicGas'),
+      damage: toxicDamage(),
+      immune: immune('actors.blobs.ToxicGas'),
+      resists: resisting('actors.blobs.ToxicGas'),
+    },
+    paralytic: {
+      ...spread('items.potions.PotionOfParalyticGas'),
+      paralysis: paralysisTurns(),
+      immune: immune('actors.buffs.Paralysis'),
+    },
+    flame: {
+      ...spread('items.potions.PotionOfLiquidFlame'),
+      burning: burning(),
+      immune: immune('actors.buffs.Burning'),
+      resists: resisting('actors.buffs.Burning'),
+    },
+    frost: {
+      ...freezing(),
+      immune: immune('actors.buffs.Frost'),
+      elemental: frozenElemental(),
+    },
     purity: purifying(),
   };
 }

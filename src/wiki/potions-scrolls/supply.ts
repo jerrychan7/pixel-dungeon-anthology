@@ -4,6 +4,12 @@ import { itemChances } from '@content/item-chances';
 import { Heap } from '@logic/items/Heap';
 import { HeapType } from '@logic/items/HeapType';
 import { Dungeon } from '@logic/Dungeon';
+import { DungeonSetup } from '@logic/DungeonSetup';
+import { GameScene } from '@logic/GameScene';
+import { HeroClass } from '@logic/actors/hero/HeroClass';
+import { Potion } from '@logic/items/potions/Potion';
+import { PotionOfStrength } from '@logic/items/potions/PotionOfStrength';
+import { Scroll } from '@logic/items/scrolls/Scroll';
 import { classOfId, idOfClass } from '@logic/class-ids';
 import { PlantSeed } from '@logic/plants/Plant';
 import { Room, RoomDoor } from '@logic/levels/Room';
@@ -13,6 +19,7 @@ import { Random } from '@platform/Random';
 import { ANCHORS } from '../core/anchors';
 import { seededRandom, withRandom } from '../core/random';
 import { openScene } from '../core/scene';
+import type { Range } from '../core/types';
 import { chanceThat, walk } from '../core/walk';
 
 export const REGIONS: readonly (readonly [from: number, to: number])[] = [
@@ -23,8 +30,44 @@ export const REGIONS: readonly (readonly [from: number, to: number])[] = [
   [21, 24],
 ];
 
-/** 这一层的商店房间占掉了整层：为它准备的必出物品不会放到地上。原版 LastShopLevel。 */
-const DISCARDING_DEPTH = 21;
+const LAST_DEPTH = 26;
+
+/** 传送卷轴取落脚点的次数，原版 teleportHero 最多取这么多次。 */
+const TELEPORT_TRIES = 11;
+
+/**
+ * 把每一层都生成一遍，看两件事：哪些层安排了力量药剂却没有放到地上（discarding），
+ * 哪些层取不到传送的落脚点（noTeleport）。
+ */
+export function floorFacts() {
+  openScene();
+  const discarding: number[] = [];
+  const noTeleport: number[] = [];
+  withRandom(seededRandom(1), () => {
+    DungeonSetup.init(HeroClass.WARRIOR, 0);
+    // 生成时不通知画面：这时还没有当前关卡。
+    GameScene.isOpen = false;
+    for (let depth = 1; depth <= LAST_DEPTH; depth += 1) {
+      Dungeon.depth = depth - 1;
+      // 计数器压到很低，有必出物品的层一定会安排一瓶力量药剂。
+      const counted = -100;
+      Dungeon.potionOfStrength = counted;
+      const level = DungeonSetup.newLevel();
+      DungeonSetup.switchLevel(level, level.entrance);
+      const placed = [...level.heaps.values()].some((heap) =>
+        heap.items.some((item) => item instanceof PotionOfStrength),
+      );
+      if (Dungeon.potionOfStrength > counted && !placed) {
+        discarding.push(depth);
+      }
+      const cells = Array.from({ length: TELEPORT_TRIES }, () => level.randomRespawnCell());
+      if (cells.every((cell) => cell === -1)) {
+        noTeleport.push(depth);
+      }
+    }
+  });
+  return { discarding, noTeleport };
+}
 
 // 规则代码只用 Float 或 Int 和一个数比大小，所以二分出分界的位置就是概率。
 function threshold(test: () => boolean): number {
@@ -71,29 +114,37 @@ function add(into: Map<string, State>, counted: number, here: number, p: number)
 }
 
 /** 从第 1 层连着往下走，各区域放到地上的个数的分布。首领层不准备必出物品。 */
-export function quota(kind: Quota) {
+export function quota(kind: Quota, discarding: readonly number[]) {
   openScene();
   let states: State[] = [{ counted: 0, here: 0, p: 1 }];
   return REGIONS.map(([from, to]) => {
     states = states.map((state) => ({ ...state, here: 0 }));
+    // 每一层放到地上一份的概率。
+    const floors: number[] = [];
     for (let depth = from; depth <= to; depth += 1) {
       const next = new Map<string, State>();
+      let onFloor = 0;
       for (const { counted, here, p } of states) {
         const chance = chanceAt(kind, depth, counted);
         if (chance > 0) {
-          const placed = depth === DISCARDING_DEPTH ? here : here + 1;
+          const placed = discarding.includes(depth) ? here : here + 1;
           add(next, counted + 1, placed, p * chance);
+          onFloor += p * chance;
         }
         if (chance < 1) {
           add(next, counted, here, p * (1 - chance));
         }
       }
       states = [...next.values()];
+      if (!discarding.includes(depth)) {
+        floors.push(Math.round(onFloor * 1e4) / 1e4);
+      }
     }
     const counts = states.filter(({ p }) => p > 1e-9).map(({ here }) => here);
     return {
       from,
       to,
+      floorChance: { min: Math.min(...floors), max: Math.max(...floors) },
       min: Math.min(...counts),
       max: Math.max(...counts),
       mean: Math.round(states.reduce((sum, { here, p }) => sum + here * p, 0) * 100) / 100,
@@ -146,6 +197,22 @@ function seed(id: string): PlantSeed {
     throw new TypeError(`${id} 不是种子。`);
   }
   return made;
+}
+
+/** 这种房间里会放几瓶药剂或几张卷轴：画很多次房间，数物品堆。 */
+export function roomPrizes(type: RoomType, kind: typeof Potion | typeof Scroll): Range {
+  const counts = Array.from({ length: 40 }, (_, seed) => {
+    const scene = openScene({ depth: 7 });
+    const room = new Room();
+    room.set(2, 2, 10, 10);
+    room.type = type;
+    room.connected.set(new Room(), new RoomDoor(2, 5));
+    withRandom(seededRandom(seed), () => {
+      paintRoom(scene.level, room);
+    });
+    return [...scene.level.heaps.values()].filter((heap) => heap.peek() instanceof kind).length;
+  });
+  return { min: Math.min(...counts), max: Math.max(...counts) };
 }
 
 /** 炼金釜：同一种种子投满时，炼出它对应那种药水的概率。 */

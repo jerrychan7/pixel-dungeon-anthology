@@ -16,12 +16,10 @@ import { Dungeon } from '@logic/Dungeon';
 import type { Heap } from '@logic/items/Heap';
 import { HeapType } from '@logic/items/HeapType';
 import { Item } from '@logic/items/Item';
-import { CavesBossLevel } from '@logic/levels/CavesBossLevel';
-import { CityBossLevel } from '@logic/levels/CityBossLevel';
-import { HallsBossLevel } from '@logic/levels/HallsBossLevel';
-import { LastLevel } from '@logic/levels/LastLevel';
-import { LastShopLevel } from '@logic/levels/LastShopLevel';
-import { PrisonBossLevel } from '@logic/levels/PrisonBossLevel';
+import { Armor } from '@logic/items/armor/Armor';
+import { ClothArmor } from '@logic/items/armor/ClothArmor';
+import { InventoryScroll } from '@logic/items/scrolls/InventoryScroll';
+import { Weapon } from '@logic/items/weapon/Weapon';
 import { Food } from '@logic/items/food/Food';
 import { Scroll } from '@logic/items/scrolls/Scroll';
 import { ScrollOfWipeOut } from '@logic/items/scrolls/ScrollOfWipeOut';
@@ -32,7 +30,7 @@ import { buffsOn, putTarget } from '../core/measure';
 import { seededRandom, withRandom } from '../core/random';
 import { openScene, place, settle, type Scene } from '../core/scene';
 import type { EntryId, Range } from '../core/types';
-import { bounds, walk } from '../core/walk';
+import { bounds, chanceThat, walk } from '../core/walk';
 import { extremes, prices } from './potions';
 
 /** 不同卷轴多出来的字段。没有这种效果的卷轴没有对应的字段。 */
@@ -44,7 +42,12 @@ export interface ScrollData {
   readonly immune?: readonly EntryId[];
   readonly resists?: readonly EntryId[];
   readonly turns?: number | null;
-  readonly failsOn?: readonly number[];
+  readonly erases?: readonly {
+    readonly level: number;
+    readonly weapon: number;
+    readonly armor: number;
+  }[];
+  readonly picksItem: boolean;
   readonly damage?: readonly { readonly health: number; readonly damage: Range }[];
   readonly blindHero?: Range;
   readonly blindTarget?: Range;
@@ -117,30 +120,20 @@ function onTarget(id: string, distance: number) {
 const turnsOf = (list: readonly { id: string; turns: number | null }[], buff: string) =>
   list.find(({ id }) => id === `actors.buffs.${buff}`)?.turns ?? null;
 
-/** 哪些普通怪物和首领不受某种东西影响。 */
-export function immune(source: string): EntryId[] {
+/** 怪物、首领和角色里，名单里写着某种东西的那些。 */
+function listing(source: string, list: 'immunities' | 'resistances'): EntryId[] {
   openScene();
   const cl = classOfId(source);
-  return Object.entries(ANCHORS)
-    .filter(([, [page]]) => page === 'monsters' || page === 'bosses')
-    .map(([id]) => id)
+  return Object.keys(ANCHORS)
+    .filter((id) => id.startsWith('actors.mobs.'))
     .filter((id) => {
       const mob = objectOf(id);
-      return mob instanceof Mob && cl !== null && mob.immunities().has(cl);
+      return mob instanceof Mob && cl !== null && mob[list]().has(cl);
     });
 }
 
-function resisting(source: string): EntryId[] {
-  openScene();
-  const cl = classOfId(source);
-  return Object.entries(ANCHORS)
-    .filter(([, [page]]) => page === 'monsters' || page === 'bosses')
-    .map(([id]) => id)
-    .filter((id) => {
-      const mob = objectOf(id);
-      return mob instanceof Mob && cl !== null && mob.resistances().has(cl);
-    });
-}
+export const immune = (source: string): EntryId[] => listing(source, 'immunities');
+export const resisting = (source: string): EntryId[] => listing(source, 'resistances');
 
 function lullaby() {
   const { target } = onTarget('items.scrolls.ScrollOfLullaby', 2);
@@ -299,35 +292,67 @@ function wipeOutBurns(): number {
   return result.outcomes.filter(({ value }) => value).reduce((sum, { p }) => sum + p, 0);
 }
 
-function upgrade() {
-  const scene = openScene();
-  const sword = new ShortSword();
-  sword.collect(scene.hero.belongings.backpack);
-  const item = scroll('items.scrolls.ScrollOfUpgrade');
-  const before = sword.level();
+/** 把 item 强化一次（走升级卷轴自己的代码），返回用掉卷轴以后的同一件物品。 */
+function upgradeOnce(scene: Scene, item: Item): void {
+  item.collect(scene.hero.belongings.backpack);
+  const source = scroll('items.scrolls.ScrollOfUpgrade');
   Reflect.set(Item, 'curUser', scene.hero);
-  const select: unknown = Reflect.get(item, 'onItemSelected');
+  const select: unknown = Reflect.get(source, 'onItemSelected');
   if (typeof select !== 'function') {
     throw new TypeError('升级卷轴没有 onItemSelected。');
   }
-  Reflect.apply(select, item, [sword]);
+  Reflect.apply(select, source, [item]);
+}
+
+function upgrade() {
+  const sword = new ShortSword();
+  const before = sword.level();
+  upgradeOnce(openScene(), sword);
   return sword.level() - before;
 }
 
-// 这些楼层没有随机落脚点，传送卷轴读了不会移动。
-function teleportFails(): number[] {
+function toLevel(item: Item, level: number): void {
+  while (item.level() < level) {
+    item.upgrade();
+  }
+  while (item.level() > level) {
+    item.degrade();
+  }
+}
+
+/** 强化前是某一级的带附魔武器、带刻印护甲，强化一次后丢掉它的概率。 */
+function erases() {
+  const lost = (level: number, make: () => Weapon | Armor): number => {
+    const made = walk(
+      () => {
+        const scene = openScene();
+        const item = make();
+        toLevel(item, level);
+        if (item instanceof Weapon) {
+          item.enchant();
+        } else {
+          item.inscribe();
+        }
+        return { scene, item };
+      },
+      ({ scene, item }) => {
+        upgradeOnce(scene, item);
+        return item instanceof Weapon ? !item.isEnchanted() : item.glyph === null;
+      },
+    );
+    return Math.round(chanceThat(made, (hit) => hit) * 1e4) / 1e4;
+  };
+  return [-3, -2, -1, 0, 1, 2, 3, 4, 5].map((level) => ({
+    level,
+    weapon: lost(level, () => new ShortSword()),
+    armor: lost(level, () => new ClothArmor()),
+  }));
+}
+
+/** 读了要先选一件物品的卷轴。 */
+function picksItem(id: string): boolean {
   openScene();
-  const levels = [
-    [10, PrisonBossLevel],
-    [15, CavesBossLevel],
-    [20, CityBossLevel],
-    [21, LastShopLevel],
-    [25, HallsBossLevel],
-    [26, LastLevel],
-  ] as const;
-  return levels.flatMap(([depth, Level]) =>
-    new Level().randomRespawnCell() === -1 ? [depth] : [],
-  );
+  return scroll(id) instanceof InventoryScroll;
 }
 
 export function collectScrolls(): Record<string, ScrollData> {
@@ -346,8 +371,7 @@ export function collectScrolls(): Record<string, ScrollData> {
     'items.scrolls.ScrollOfLullaby': lullaby(),
     'items.scrolls.ScrollOfPsionicBlast': psionic(),
     'items.scrolls.ScrollOfMirrorImage': mirror(),
-    'items.scrolls.ScrollOfUpgrade': { levels: upgrade() },
-    'items.scrolls.ScrollOfTeleportation': { failsOn: teleportFails() },
+    'items.scrolls.ScrollOfUpgrade': { levels: upgrade(), erases: erases() },
     [WIPE_OUT]: { ...wipeOut(), burnChance: wipeOutBurns(), skeletonBlast: skeletonBlast() },
   };
   return Object.fromEntries(
@@ -359,6 +383,7 @@ export function collectScrolls(): Record<string, ScrollData> {
           chance: chance / weights,
           ...prices(() => scroll(id), true),
           shopkeeperLeaves: ACTS_ON_CREATURES.includes(id) && drivesShopkeeperOff(id),
+          picksItem: picksItem(id),
           hitsImages: ACTS_ON_CREATURES.includes(id) && id !== CHALLENGE && reachesImages(id),
           ...extra[id],
         },

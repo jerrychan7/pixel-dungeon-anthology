@@ -1,7 +1,17 @@
 // 期望值照原版算，写明出处。
 
 import { describe, expect, it } from 'vitest';
+import { Buff } from '@logic/actors/buffs/Buff';
+import { MindVision } from '@logic/actors/buffs/MindVision';
+import { Terror } from '@logic/actors/buffs/Terror';
+import { Rat } from '@logic/actors/mobs/Rat';
+import { PotionOfHealing } from '@logic/items/potions/PotionOfHealing';
+import { ScrollOfTerror } from '@logic/items/scrolls/ScrollOfTerror';
+import { LevelGrid } from '@logic/levels/LevelGrid';
+import { SungrassSeed } from '@logic/plants/Sungrass';
+import { openScene, place } from '../core/scene';
 import { testCategory } from '../core/testing';
+import { chanceThat, walk } from '../core/walk';
 import { collect } from './collect';
 import { potionsScrolls } from '.';
 
@@ -12,7 +22,7 @@ const data = collect();
 describe('各区域一定出现的数量', () => {
   // 原版 Dungeon.posNeeded：到第 4、9、14、19、24 层累计 2、4、6、8、9 瓶。
   // 第 21 层是 LastShopLevel，createItems 不放 itemsToSpawn。
-  it('力量药水前四个区域各两瓶，最后一个区域最多一瓶', () => {
+  it('力量药剂前四个区域各两瓶，最后一个区域最多一瓶', () => {
     expect(data.quotas.strength.map(({ min, max }) => [min, max])).toEqual([
       [2, 2],
       [2, 2],
@@ -22,6 +32,16 @@ describe('各区域一定出现的数量', () => {
     ]);
     // 第 21 层抽中的机会是 1/4，抽中就丢掉。
     expect(data.quotas.strength[4]?.none).toBe(0.25);
+  });
+
+  // 原版 posNeeded 在每个区域里把剩下的份数平均分到剩下的层上。
+  it('专门安排的力量药剂和升级卷轴放在某一层的概率', () => {
+    expect(data.quotas.strength.map(({ floorChance }) => floorChance)).toEqual(
+      [0.5, 0.5, 0.5, 0.5, 0.25].map((p) => ({ min: p, max: p })),
+    );
+    expect(data.quotas.upgrade.map(({ floorChance }) => floorChance.max)).toEqual([
+      0.6, 0.72, 0.744, 0.7488, 0.3498,
+    ]);
   });
 
   // 原版 Dungeon.soeNeeded：Random.Int(12 * (1 + 已有个数)) < 层数。
@@ -44,7 +64,16 @@ describe('喝和扔', () => {
 
   // 原版 Frost.duration 乘 Random.Float(1, 1.5)，范围是距离 2。
   it('冰冻的范围和时长', () => {
-    expect(data.effects.frost).toEqual({ reach: 2, tiles: 25, turns: { min: 5, max: 7.5 } });
+    expect(data.effects.frost).toMatchObject({
+      reach: 2,
+      tiles: 25,
+      turns: { min: 5, max: 7.5 },
+    });
+  });
+
+  // 原版 Elemental.add：挂上 Frost 时先受 1 到生命上限 2/3 的伤害，火焰元素的生命上限是 65。
+  it('火焰元素被冻住时先挨打', () => {
+    expect(data.effects.frost.elemental).toEqual({ min: 1, max: 43 });
   });
 
   // 原版各药水的 shatter 只有五种覆盖。
@@ -95,5 +124,42 @@ describe('镜像和灭绝', () => {
     });
     // 1.9.2a：着火时挑中它有一半机会烧掉。
     expect(wipe?.burnChance).toBe(0.5);
+  });
+});
+
+describe('楼层规则', () => {
+  // 这两张名单由生成每一层得出。楼层规则变了，这里会失败。
+  it('丢掉必出物品的层和传送不动的层', () => {
+    expect(data.floors).toEqual({ discarding: [21], noTeleport: [5, 10, 15, 20, 21, 25, 26] });
+  });
+
+  // 原版 Heap.transmute：Random.Int(颗数) == 0 时给随机药剂。
+  it('整叠超过三颗种子时，出随机药剂的机会按颗数变小', () => {
+    const made = walk(
+      () => {
+        const scene = openScene();
+        const seed = new SungrassSeed();
+        seed.setQuantity(6);
+        return scene.level.drop(seed, scene.center + 2);
+      },
+      (heap) => heap.transmute()?.constructor === PotionOfHealing,
+    );
+    expect(chanceThat(made, (hit) => hit)).toBeGreaterThanOrEqual(5 / 6);
+  });
+
+  // 原版 Level.updateFieldOfView：有灵视时每个怪物的格子都算看得见。
+  it('灵视期间，恐惧卷轴作用到视野外的怪物', () => {
+    const afraid = (mindVision: boolean): boolean => {
+      const scene = openScene();
+      const far = place(new Rat(), LevelGrid.WIDTH + 1);
+      if (mindVision) {
+        Buff.affect(scene.hero, MindVision, 20);
+      }
+      scene.level.updateFieldOfView(scene.hero);
+      new ScrollOfTerror().collect(scene.hero.belongings.backpack);
+      scene.hero.belongings.backpack.items[0]?.execute(scene.hero, 'READ');
+      return far.buff(Terror) !== null;
+    };
+    expect([afraid(false), afraid(true)]).toEqual([false, true]);
   });
 });

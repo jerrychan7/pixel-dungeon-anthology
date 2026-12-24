@@ -2,6 +2,7 @@
 
 import { potionLooks, scrollLooks } from '@content/item-looks';
 import { t as contentText } from '@content/i18n';
+import { t as gameText } from '@logic/i18n';
 import { HeroClass } from '@logic/actors/hero/HeroClass';
 import { t as potionText } from '@logic/items/potions/i18n';
 import { t as scrollText } from '@logic/items/scrolls/i18n';
@@ -12,7 +13,7 @@ import type { PageId } from '../core/pages';
 import { itemSprite } from '../core/png';
 import type { EntryId } from '../core/types';
 import type { collect } from './collect';
-import { POTION_IDS } from './potions';
+import { POTION_IDS, SHOP_DEPTHS } from './potions';
 import { type ScrollData, SCROLL_IDS, WIPE_OUT } from './scrolls';
 import { type Quota, REGIONS } from './supply';
 
@@ -32,6 +33,13 @@ const buff = (ctx: RenderContext, name: string) => ctx.link(`actors.buffs.${name
 const paragraph = (value: HtmlValue) => html`<p>${value}</p>`;
 const WIPE = 'items.scrolls.ScrollOfWipeOut';
 const HOLDER = 'items.bags.ScrollHolder';
+const SHOPKEEPER = 'actors.mobs.npcs.Shopkeeper';
+const IMAGE = 'actors.mobs.npcs.MirrorImage';
+const MIMIC = 'actors.mobs.Mimic';
+
+// 井和炼金釜没有条目，名字取冒险笔记里的词条。
+const transmutationWell = () => gameText('Journal.wellOfTransmutation');
+const alchemyPot = () => gameText('Journal.alchemy');
 
 function looks(ctx: RenderContext, page: 'potions' | 'scrolls'): Html {
   const entries =
@@ -66,28 +74,53 @@ function priceLine(
 }
 
 function quotaBlock(data: Data, ctx: RenderContext, kind: Quota): Html {
-  const rows = data.quotas[kind];
   return html`<p>${ctx.text('quota')}</p>
     ${table(
-      [ctx.text('region'), ctx.text('count'), ctx.text('average')],
-      rows.map((row) => [range(row.from, row.to), range(row.min, row.max), row.mean]),
+      [ctx.text('region'), ctx.text('count'), ctx.text('average'), ctx.text('noneChance')],
+      data.quotas[kind].map((row) => [
+        range(row.from, row.to),
+        range(row.min, row.max),
+        row.mean,
+        percent(row.none),
+      ]),
     )}
-    <p>${ctx.text('lost', { depth: (REGIONS.at(-1) ?? [0])[0] })}</p>`;
+    ${data.floors.discarding.map((depth) => paragraph(ctx.text('lost', { depth })))}`;
 }
 
-/** 关卡统计：每个区域里各层比例的最低和最高。 */
-function foundBlock(ctx: RenderContext, id: EntryId): HtmlValue {
-  const found = ctx.shared.found.filter((one) => one.item === id);
+/** 专门安排的东西放在某一层的概率，按规则算，不用抽样的关卡统计。 */
+function quotaFloors(data: Data, ctx: RenderContext, id: EntryId, kind: Quota): Html {
+  // 不随机生成的东西，丢掉那一份的层上一个也没有。
+  const never = (data.potions[id] ?? data.scrolls[id])?.chance === 0 ? data.floors.discarding : [];
+  return html`<p>${ctx.text('quotaFloorNote')}</p>
+    ${table(
+      [ctx.text('region'), ctx.common('chance')],
+      data.quotas[kind].map(({ from, to, floorChance: { min, max } }) => [
+        range(from, to),
+        min === max ? percent(min) : html`${percent(min)}–${percent(max)}`,
+      ]),
+    )}
+    ${never.map((depth) => paragraph(ctx.text('foundNone', { depth })))}`;
+}
+
+/** 关卡统计：每个区域里各层比例的最低和最高。有商店的层不算，商店货另外写。 */
+function foundBlock(data: Data, ctx: RenderContext, id: EntryId): HtmlValue {
+  const kind = QUOTAS[id];
+  if (kind !== undefined) {
+    return quotaFloors(data, ctx, id, kind);
+  }
+  const found = ctx.shared.found.filter(
+    (one) => one.item === id && !SHOP_DEPTHS.includes(one.depth),
+  );
   if (found.length === 0) {
     return false;
   }
-  const rows = REGIONS.flatMap(([from]) => {
-    const to = from + 4;
-    const here = found.filter((one) => one.depth >= from && one.depth <= to);
-    if (here.length === 0) {
+  const rows = REGIONS.flatMap(([from, to]) => {
+    const chances = found
+      .filter((one) => one.depth >= from && one.depth <= to)
+      .map((one) => one.chance);
+    if (chances.length === 0) {
       return [];
     }
-    const chances = here.map((one) => one.chance);
     return [
       [range(from, to), html`${percent(Math.min(...chances))}–${percent(Math.max(...chances))}`],
     ];
@@ -148,23 +181,14 @@ function sources(data: Data, ctx: RenderContext, id: EntryId): Html {
       }
     </p>
     ${quota !== undefined && quotaBlock(data, ctx, quota)}
-    ${
-      shop !== undefined &&
-      shop.count > 0 &&
-      paragraph(
-        ctx.text('inShop', {
-          n: shop.count,
-          depth: (REGIONS.at(-1) ?? [0])[0],
-          imp: ctx.link('actors.mobs.npcs.Imp'),
-        }),
-      )
-    }
+    ${shop !== undefined && shop.count > 0 && paragraph(ctx.text('inShop', { n: shop.count }))}
     ${room !== undefined && paragraph(ctx.text('inRoom', { room: ctx.link(room) }))}
     ${data.alchemy.bySeed
       .filter((one) => one.potion === id && one.seed !== data.alchemy.single.seed)
       .map((one) =>
         paragraph(
           ctx.text('brew', {
+            pot: alchemyPot(),
             n: data.alchemy.seeds,
             chance: percent(one.chance),
             seed: ctx.link(one.seed),
@@ -175,15 +199,25 @@ function sources(data: Data, ctx: RenderContext, id: EntryId): Html {
       id === `${P}Strength` &&
       paragraph(
         ctx.text('brewOne', {
+          pot: alchemyPot(),
           others: data.alchemy.seeds - 1,
           chance: percent(data.alchemy.single.chance),
           seed: ctx.link(data.alchemy.single.seed),
         }),
       )
     }
-    ${from !== undefined && paragraph(ctx.text('fromWell', { from: ctx.link(from) }))}
+    ${
+      id === `${P}Strength` &&
+      paragraph(
+        ctx.text('brewQuest', {
+          seed: ctx.link(data.alchemy.single.seed),
+          wandmaker: ctx.link('actors.mobs.npcs.Wandmaker'),
+        }),
+      )
+    }
+    ${from !== undefined && paragraph(ctx.text('fromWell', { well: transmutationWell(), from: ctx.link(from) }))}
     ${id === WIPE_OUT && paragraph(ctx.text('fromAltar', { room: ctx.link('rooms.ALTAR') }))}
-    ${drops(ctx, id)} ${foundBlock(ctx, id)}
+    ${drops(ctx, id)} ${foundBlock(data, ctx, id)}
     ${
       known !== undefined &&
       paragraph(
@@ -227,10 +261,33 @@ const broken = ({ ctx, potion }: PotionWriter, body: HtmlValue): Effects => ({
   drink: paragraph(ctx.text('asDrunk')),
   thrown: [
     body,
-    potion.shopkeeperLeaves && paragraph(ctx.text('shopkeeper')),
+    potion.shopkeeperLeaves && shopkeeperLine(ctx),
     paragraph(ctx.text('breaksInSight')),
   ],
 });
+
+const shopkeeperLine = (ctx: RenderContext) =>
+  paragraph(ctx.text('shopkeeper', { shopkeeper: ctx.link(SHOPKEEPER) }));
+
+/** 免疫和伤害打折的名单，空的不写。 */
+function protectedLines(
+  ctx: RenderContext,
+  cloud: { readonly immune?: readonly EntryId[]; readonly resists?: readonly EntryId[] },
+): HtmlValue {
+  const { immune = [], resists = [] } = cloud;
+  return [
+    immune.length > 0 && paragraph(ctx.text('unaffected', { list: links(ctx, immune) })),
+    resists.length > 0 && paragraph(ctx.text('resisted', { list: links(ctx, resists) })),
+  ];
+}
+
+const gasesCancel = (ctx: RenderContext) =>
+  paragraph(
+    ctx.text('gasesCancel', {
+      toxic: ctx.link(`${P}ToxicGas`),
+      paralytic: ctx.link(`${P}ParalyticGas`),
+    }),
+  );
 
 function toxic(writer: PotionWriter): Effects {
   const { data, ctx } = writer;
@@ -246,7 +303,8 @@ function toxic(writer: PotionWriter): Effects {
         ...rows.map((row) => range(row.damage.min, row.damage.max)),
       ]),
     ),
-    paragraph(ctx.text('gasesCancel')),
+    protectedLines(ctx, cloud),
+    gasesCancel(ctx),
   ]);
 }
 
@@ -256,7 +314,8 @@ function paralytic(writer: PotionWriter): Effects {
   return broken(writer, [
     gas(ctx, cloud),
     paragraph(ctx.text('paralyses', { effect: buff(ctx, 'Paralysis'), turns: cloud.paralysis })),
-    paragraph(ctx.text('gasesCancel')),
+    protectedLines(ctx, cloud),
+    gasesCancel(ctx),
   ]);
 }
 
@@ -272,6 +331,7 @@ function flame(writer: PotionWriter): Effects {
         turns: turns ?? 0,
       }),
     ),
+    protectedLines(ctx, data.effects.flame),
   ]);
 }
 
@@ -284,6 +344,13 @@ function frost(writer: PotionWriter): Effects {
       ctx.text('frozenDoes', {
         effect: buff(ctx, 'Frost'),
         turns: range(turns.min, turns.max),
+      }),
+    ),
+    protectedLines(ctx, data.effects.frost),
+    paragraph(
+      ctx.text('frozenElemental', {
+        elemental: ctx.link('actors.mobs.Elemental'),
+        damage: range(data.effects.frost.elemental.min, data.effects.frost.elemental.max),
       }),
     ),
   ]);
@@ -335,7 +402,13 @@ const POTIONS: Readonly<Record<string, (writer: PotionWriter) => Effects>> = {
         }),
       ),
     ],
-    thrown: paragraph(writer.ctx.text('purityClears', { reach: writer.data.effects.purity.reach })),
+    thrown: paragraph(
+      writer.ctx.text('purityClears', {
+        reach: writer.data.effects.purity.reach,
+        toxic: writer.ctx.link(`${P}ToxicGas`),
+        paralytic: writer.ctx.link(`${P}ParalyticGas`),
+      }),
+    ),
   }),
 };
 
@@ -381,24 +454,27 @@ function psionic(ctx: RenderContext, scroll: ScrollData): HtmlValue {
 }
 
 /** 读了发生什么，按类名里 ScrollOf 后面的部分找。 */
-const SCROLLS: Readonly<Record<string, (ctx: RenderContext, scroll: ScrollData) => HtmlValue>> = {
+type ScrollWriter = (ctx: RenderContext, scroll: ScrollData, data: Data) => HtmlValue;
+
+const SCROLLS: Readonly<Record<string, ScrollWriter>> = {
   Identify: (ctx) => paragraph(ctx.text('identifyRead')),
   MagicMapping: (ctx) => paragraph(ctx.text('mappingRead')),
   Recharging: (ctx) => paragraph(ctx.text('rechargeRead')),
   RemoveCurse: (ctx) => paragraph(ctx.text('uncurseRead', { effect: buff(ctx, 'Weakness') })),
-  Teleportation: (ctx, { failsOn = [] }) => [
+  Teleportation: (ctx, _scroll, data) => [
     paragraph(ctx.text('teleportRead')),
     paragraph(
       ctx.text('teleportFails', {
         floors: links(
           ctx,
-          failsOn.map((depth) => `floors.${depth}`),
+          data.floors.noTeleport.map((depth) => `floors.${depth}`),
         ),
       }),
     ),
   ],
   Challenge: (ctx, { deaf = [] }) => [
-    paragraph(ctx.text('challengeRead', { effect: buff(ctx, 'Rage') })),
+    paragraph(ctx.text('challengeRead', { effect: buff(ctx, 'Rage'), mimic: ctx.link(MIMIC) })),
+    paragraph(ctx.text('rageMeans', { effect: buff(ctx, 'Rage') })),
     paragraph(ctx.text('deaf', { list: links(ctx, deaf) })),
   ],
   Terror: (ctx, { turns }) =>
@@ -406,17 +482,32 @@ const SCROLLS: Readonly<Record<string, (ctx: RenderContext, scroll: ScrollData) 
   Lullaby: (ctx) => paragraph(ctx.text('lullabyRead')),
   PsionicBlast: psionic,
   MirrorImage: (ctx, { images = 0, health = 0 }) => [
-    paragraph(ctx.text('mirrorRead', { images })),
-    paragraph(ctx.text('mirrorImage', { health })),
-    paragraph(ctx.link('actors.mobs.npcs.MirrorImage')),
+    paragraph(ctx.text('mirrorRead', { images, image: ctx.link(IMAGE) })),
+    paragraph(
+      ctx.text('mirrorImage', {
+        health,
+        toxic: ctx.link(`${P}ToxicGas`),
+        burning: buff(ctx, 'Burning'),
+      }),
+    ),
   ],
-  Upgrade: (ctx, { levels = 0 }) => paragraph(ctx.text('upgradeRead', { n: levels })),
+  Upgrade: (ctx, { levels = 0, erases = [] }) => {
+    const risky = erases.filter((row) => row.weapon > 0);
+    return [
+      paragraph(ctx.text('upgradeRead', { n: levels })),
+      paragraph(ctx.text('upgradeErases', { level: (risky[0]?.level ?? 1) - 1 })),
+      table(
+        [ctx.text('levelBefore'), ctx.text('eraseChance')],
+        risky.map((row) => [row.level, percent(row.weapon)]),
+      ),
+    ];
+  },
   Enchantment: (ctx) => paragraph(ctx.text('enchantRead')),
   WipeOut: (ctx, { burnChance = 0, skeletonBlast = false }) => [
     paragraph(ctx.text('wipeRead')),
     skeletonBlast &&
       paragraph(ctx.text('wipeSkeleton', { skeleton: ctx.link('actors.mobs.Skeleton') })),
-    paragraph(ctx.text('wipeShop')),
+    paragraph(ctx.text('wipeShop', { mimic: ctx.link(MIMIC) })),
     paragraph(ctx.text('wipeBag', { holder: ctx.link(HOLDER) })),
     paragraph(ctx.text('wipeBurns', { chance: percent(burnChance) })),
   ],
@@ -436,9 +527,9 @@ function scrollEntry(data: Data, ctx: RenderContext, id: EntryId): Html {
     id,
     html`${id === WIPE_OUT && ctx.sprite(itemSprite(item.image()), item.name())}
       <p>${item.desc()}</p>
-      ${ctx.heading(ctx.text('reading'))} ${write(ctx, scroll)}
-      ${scroll.shopkeeperLeaves && paragraph(ctx.text('shopkeeper'))}
-      ${scroll.hitsImages && paragraph(ctx.text('images'))}
+      ${ctx.heading(ctx.text('reading'))} ${write(ctx, scroll, data)}
+      ${scroll.shopkeeperLeaves && shopkeeperLine(ctx)}
+      ${scroll.hitsImages && paragraph(ctx.text('images', { image: ctx.link(IMAGE) }))}
       ${
         (scroll.immune ?? []).length > 0 &&
         paragraph(ctx.text('unaffected', { list: links(ctx, scroll.immune ?? []) }))
@@ -450,6 +541,14 @@ function scrollEntry(data: Data, ctx: RenderContext, id: EntryId): Html {
       ${sources(data, ctx, id)} ${priceLine(ctx, scroll)}`,
   );
 }
+
+const shopOpens = (ctx: RenderContext) =>
+  paragraph(
+    ctx.text('shopOpens', {
+      depth: SHOP_DEPTHS.at(-1) ?? 0,
+      imp: ctx.link('actors.mobs.npcs.Imp'),
+    }),
+  );
 
 function potionRules(data: Data, ctx: RenderContext): Html {
   const names = (pick: (one: PotionData) => boolean) =>
@@ -470,8 +569,17 @@ function potionRules(data: Data, ctx: RenderContext): Html {
   )}
   ${paragraph(
     ctx.text('potionWell', {
+      well: transmutationWell(),
       strength: ctx.link(`${P}Strength`),
       might: ctx.link(`${P}Might`),
+    }),
+  )}
+  ${paragraph(ctx.text('brewMore', { n: data.alchemy.seeds, pot: alchemyPot() }))}
+  ${paragraph(ctx.text('shopRandomPotions', { n: data.shop.potions.random }))} ${shopOpens(ctx)}
+  ${paragraph(
+    ctx.text('laboratory', {
+      room: ctx.link('rooms.LABORATORY'),
+      n: range(data.rooms.laboratory.min, data.rooms.laboratory.max),
     }),
   )}
   ${paragraph(ctx.text('potionUnknownPrice'))} ${priceLine(ctx, data.unknown.potion)}`;
@@ -479,14 +587,39 @@ function potionRules(data: Data, ctx: RenderContext): Html {
 
 function scrollRules(data: Data, ctx: RenderContext): Html {
   const wipe = ctx.link(WIPE);
+  const scrollsThat = (pick: (one: ScrollData) => boolean) =>
+    links(
+      ctx,
+      SCROLL_IDS.filter((id) => {
+        const scroll: ScrollData | undefined = data.scrolls[id];
+        return scroll !== undefined && pick(scroll);
+      }),
+    );
   return html`${paragraph(ctx.text('scrollRandom', { wipe }))} ${looks(ctx, 'scrolls')}
-  ${paragraph(ctx.text('scrollRule', { mirror: ctx.link(`${S}MirrorImage`) }))}
+  ${paragraph(
+    ctx.text('scrollRule', { mirror: ctx.link(`${S}MirrorImage`), image: ctx.link(IMAGE) }),
+  )}
+  ${paragraph(ctx.text('pickRule', { list: scrollsThat((one) => one.picksItem) }))}
+  ${paragraph(
+    ctx.text('mindVisionRule', {
+      effect: buff(ctx, 'MindVision'),
+      shopkeeper: ctx.link(SHOPKEEPER),
+      list: scrollsThat((one) => one.shopkeeperLeaves),
+    }),
+  )}
   ${paragraph(ctx.text('scrollBurns', { wipe, holder: ctx.link(HOLDER) }))}
   ${paragraph(
     ctx.text('scrollChallenge', {
       challenge: contentText('Challenges.noScrolls'),
       upgrade: ctx.link(`${S}Upgrade`),
       wipe,
+    }),
+  )}
+  ${paragraph(ctx.text('shopRandomScrolls', { n: data.shop.scrolls.random }))} ${shopOpens(ctx)}
+  ${paragraph(
+    ctx.text('library', {
+      room: ctx.link('rooms.LIBRARY'),
+      n: range(data.rooms.library.min, data.rooms.library.max),
     }),
   )}
   ${paragraph(ctx.text('scrollUnknownPrice'))} ${priceLine(ctx, data.unknown.scroll)}`;

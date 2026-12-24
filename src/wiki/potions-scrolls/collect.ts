@@ -7,10 +7,11 @@ import { Potion } from '@logic/items/potions/Potion';
 import { PotionOfHealing } from '@logic/items/potions/PotionOfHealing';
 import { Scroll } from '@logic/items/scrolls/Scroll';
 import { ScrollOfIdentify } from '@logic/items/scrolls/ScrollOfIdentify';
+import { RoomType } from '@logic/levels/RoomType';
 import { openScene } from '../core/scene';
 import type { BuffSource, Range, TextRef } from '../core/types';
 import { collectEffects, collectPotions, prices } from './potions';
-import { alchemy, quota, shopStock } from './supply';
+import { alchemy, floorFacts, quota, roomPrizes, shopStock } from './supply';
 import { collectScrolls } from './scrolls';
 
 const WARRIOR = HeroClass.WARRIOR;
@@ -62,10 +63,11 @@ export function collect() {
     potion: prices(() => new PotionOfHealing(), false),
     scroll: prices(() => new ScrollOfIdentify(), false),
   };
+  const floors = floorFacts();
   const quotas = {
-    strength: quota('strength'),
-    upgrade: quota('upgrade'),
-    enchantment: quota('enchantment'),
+    strength: quota('strength', floors.discarding),
+    upgrade: quota('upgrade', floors.discarding),
+    enchantment: quota('enchantment', floors.discarding),
   };
 
   const buffTurns = (id: string, buff: string): Range => {
@@ -106,6 +108,11 @@ export function collect() {
     unknown,
     startKnown: startKnown(),
     quotas,
+    floors,
+    rooms: {
+      laboratory: roomPrizes(RoomType.LABORATORY, Potion),
+      library: roomPrizes(RoomType.LIBRARY, Scroll),
+    },
     shop: shopStock(),
     alchemy: alchemy(),
     buffSources,
