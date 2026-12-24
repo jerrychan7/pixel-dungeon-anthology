@@ -21,6 +21,7 @@
 | [architecture/boundaries.md](architecture/boundaries.md) | 架构骨架：分哪几部分、哪部分可以 import 哪部分、目录怎么分（只定到包） |
 | [architecture/i18n.md](architecture/i18n.md) | 多语言怎么做：译文放在哪、键、参数、取词时机、存档、检查、译名、迁一个目录的步骤 |
 | [architecture/renderer.md](architecture/renderer.md) | 画图接口和它的实现：接口的约定、模块边界、换一种画法要做什么、WebGL2 怎样实现每种画面效果 |
+| [architecture/wiki.md](architecture/wiki.md) | 内置 wiki 的设计：页面清单、数值从代码里怎样取、怎样生成、测试、分工 |
 | [research/shared-tools.md](research/shared-tools.md) | 共享小工具的原版行为：`Point`、`PointF`、`Rect`、`Graph`、`Signal`、`Callback`、`BArray` 各成员做什么、容易写错的地方 |
 | [research/random-and-math.md](research/random-and-math.md) | 随机数、颜色与数学运算、稀疏数组、时钟的原版行为：`Random`、`ColorMath`、`GameMath`、`SparseArray`、`SystemTime`，以及网页版怎么放、怎么拆 |
 | [research/bundle.md](research/bundle.md) | 存档容器的原版行为：`Bundle`、`Bundlable` 怎么读写各种数据、怎么恢复对象、出错时返回什么，以及网页版怎么放、怎么拆 |
