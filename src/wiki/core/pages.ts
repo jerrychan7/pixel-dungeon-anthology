@@ -1,0 +1,68 @@
+// 页面和地址。页面名发布以后不改。
+
+import type { LanguageCode } from '@shared/languages';
+import type { CategoryName } from './types';
+
+/** 游戏在地址里的编号。 */
+export const GAME = 'original';
+
+/** 页面名，也是地址里 wiki/original/[语言/] 后面的部分；首页是空串。 */
+export const PAGES = {
+  '': 'layout',
+  weapons: 'equipment',
+  armor: 'equipment',
+  potions: 'potions-scrolls',
+  scrolls: 'potions-scrolls',
+  wands: 'wands-rings',
+  rings: 'wands-rings',
+  food: 'misc-items',
+  'other-items': 'misc-items',
+  monsters: 'monsters',
+  bosses: 'bosses-characters',
+  characters: 'bosses-characters',
+  effects: 'effects',
+  enchantments: 'enchantments',
+  floors: 'levels',
+  rooms: 'levels',
+  'mechanics/combat': 'mechanics/combat',
+  'mechanics/hunger': 'mechanics/hunger',
+  'mechanics/levelling': 'mechanics/levelling',
+  'mechanics/identification': 'mechanics/identification',
+  // 只在本地预览里生成，见 src/wiki/example/。
+  example: 'example',
+} as const satisfies Readonly<Record<string, CategoryName>>;
+
+export type PageId = keyof typeof PAGES;
+
+/** 只有部分语言有的页面：机制说明。没有的语言链到 fallback 指的那一种。 */
+export const MECHANICS_LANGUAGES: readonly LanguageCode[] = ['en', 'zh-Hans'];
+
+/** 这一页在这种语言里实际用哪种语言的版本。 */
+export function pageLanguage(page: PageId, language: LanguageCode): LanguageCode {
+  if (!page.startsWith('mechanics/') || MECHANICS_LANGUAGES.includes(language)) {
+    return language;
+  }
+  return language === 'zh-Hant' ? 'zh-Hans' : 'en';
+}
+
+/** 页面所在的目录，从站点根算，以 / 结尾。 */
+export function pagePath(page: PageId, language: LanguageCode): string {
+  const prefix = language === 'en' ? '' : `${language}/`;
+  return `wiki/${GAME}/${prefix}${page === '' ? '' : `${page}/`}`;
+}
+
+/** 从目录 from 到目录或文件 to 的相对地址。两个都从站点根算，目录以 / 结尾。 */
+export function relativeUrl(from: string, to: string): string {
+  const a = from.split('/').slice(0, -1);
+  const b = to.split('/');
+  let same = 0;
+  while (same < a.length && same < b.length - 1 && a[same] === b[same]) {
+    same += 1;
+  }
+  const url = '../'.repeat(a.length - same) + b.slice(same).join('/');
+  return url === '' ? './' : url;
+}
+
+export function isPage(name: string): name is PageId {
+  return Object.hasOwn(PAGES, name);
+}
