@@ -100,7 +100,7 @@ beforeEach(() => {
   vi.restoreAllMocks();
   view = new FakeView();
   resetLogic({ seed: 1, output: view });
-  fillClasses(actorsBuffs.classes());
+  fillClasses({ ...actorsBuffs.classes(), ...itemsRings.classes() });
   itemsRings.register();
   Ring.initGems();
 

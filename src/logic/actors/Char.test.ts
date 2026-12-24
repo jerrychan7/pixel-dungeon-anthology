@@ -1,4 +1,5 @@
 // 覆盖：[Char.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/Char.java#TXT_HIT,TXT_KILL,TXT_DEFEAT,TXT_YOU_MISSED,TXT_SMB_MISSED,TXT_OUT_OF_PARALYSIS,pos,sprite,name,HT,HP,baseSpeed,invisible,buffs,act,POS,TAG_HP,TAG_HT,BUFFS,storeInBundle,restoreFromBundle,attack,hit,attackSkill,defenseSkill,defenseVerb,dr,damageRoll,attackProc,defenseProc,speed,damage,destroy,die,isAlive,spend,buff,isCharmedBy,add,remove,onRemove,updateSpriteState,stealth,move,distance,onMotionComplete,onAttackComplete,onOperateComplete,resistances,immunities)。
+// 1.9.2a 的部分对照 [Char.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/actors/Char.java#spend)。
 
 import type { GameEvent } from '@logic/GameEvent';
 import { beforeEach, describe, expect, test, vi } from 'vitest';
@@ -420,18 +421,30 @@ describe('受伤', () => {
 });
 
 describe('时间和速度', () => {
-  test('减速花两倍时间，加速花一半，同时有就抵消', () => {
+  test('减速剩得越多花的时间越长，加速花一半', () => {
     const ch = new Fighter();
     Actor.add(ch);
-    const slow = Buff.affect(ch, Slow, 9);
+    // 剩 10 回合花 3 倍，剩 5 回合花 2 倍。
+    const slow = Buff.affect(ch, Slow, 10);
     ch.spend(3);
-    expect(ch.cooldown()).toBe(6);
+    expect(ch.cooldown()).toBeCloseTo(9);
+    slow.spend(-5);
+    ch.spend(3);
+    expect(ch.cooldown()).toBeCloseTo(15);
     Buff.affect(ch, Speed, 9);
     ch.spend(3);
-    expect(ch.cooldown()).toBe(9);
+    expect(ch.cooldown()).toBeCloseTo(18);
     slow.detach();
     ch.spend(3);
-    expect(ch.cooldown()).toBe(10.5);
+    expect(ch.cooldown()).toBeCloseTo(19.5);
+  });
+
+  test('减速快结束时几乎正常', () => {
+    const ch = new Fighter();
+    Actor.add(ch);
+    Buff.affect(ch, Slow, 0);
+    ch.spend(3);
+    expect(ch.cooldown()).toBeCloseTo(3);
   });
 
   test('残废时速度减半', () => {

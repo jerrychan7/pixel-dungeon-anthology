@@ -1,10 +1,12 @@
 // 对应 [Buff.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/buffs/Buff.java#Buff,target,attachTo,detach,act,icon,append,affect,prolong)。
 // 原版的 append 出任何异常都返回 null，这里不捕获：没有无参构造的类由参数类型挡住，别的错误照常抛出。
+// 1.9.2a 的改动见 [Buff.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/actors/buffs/Buff.java#durationFactor)。
 
 import type { FlavourBuff } from '@logic/actors/buffs/FlavourBuff';
 import type { Char } from '@logic/actors/Char';
 import { BuffIcon } from '@content/BuffIcon';
 import { Actor } from '@logic/actors/Actor';
+import { classOf } from '@logic/classes';
 import { present } from '@shared/at';
 
 export class Buff extends Actor {
@@ -38,6 +40,12 @@ export class Buff extends Actor {
 
   icon(): number {
     return BuffIcon.NONE;
+  }
+
+  // 元素戒指让减速的时长打的折扣，没有戴时是 1。戒指的类从登记表取，直接 import 会循环。
+  static durationFactor(ch: Char): number {
+    const r = ch.buff(classOf('Resistance'));
+    return r !== null ? r.durationFactor() : 1;
   }
 
   // 目标免疫时，返回的是没有挂上的状态，不是 null。

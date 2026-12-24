@@ -58,7 +58,7 @@ export class Poison extends Buff implements Doom {
     return true;
   }
 
-  static durationFactor(ch: Char): number {
+  static override durationFactor(ch: Char): number {
     const r = ch.buff(Resistance);
     return r !== null ? r.durationFactor() : 1;
   }

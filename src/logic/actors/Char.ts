@@ -2,6 +2,7 @@
 // buffs(Class) 叫 buffsOf，remove(Class) 叫 removeOf，updateSpriteState 叫 spriteStates，只返回列表。
 // attack 里目标死亡、没打中的两段，和 add 里显示文字的一段，各写成一个方法。
 // 对应 [Bestiary.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Bestiary.java#isBoss)。
+// 1.9.2a 的改动见 [Char.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/actors/Char.java#spend,blocking)。挡视线的字段按官方安装包叫 losBlocking。
 
 import { t } from '@logic/actors/i18n';
 import { killedByBoss, killedByMob } from '@logic/result-cause';
@@ -90,6 +91,9 @@ export abstract class Char extends Actor implements SpriteOwner {
   HP = 0;
 
   protected baseSpeed = 1;
+
+  // 站着的这一格挡不挡视线，只有羊是真。由类决定，不写进存档。
+  losBlocking = false;
 
   paralysed = false;
   rooted = false;
@@ -318,8 +322,9 @@ export abstract class Char extends Actor implements SpriteOwner {
 
   override spend(time: number): void {
     let timeScale = 1;
-    if (this.buff(classOf('Slow')) !== null) {
-      timeScale *= 0.5;
+    const slow = this.buff(classOf('Slow'));
+    if (slow !== null) {
+      timeScale *= slow.timeScale();
     }
     if (this.buff(classOf('Speed')) !== null) {
       timeScale *= 2;
