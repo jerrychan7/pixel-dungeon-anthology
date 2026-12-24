@@ -40,7 +40,7 @@
 
 {table.gladiatorText}
 
-只有近战武器的命中算数。下一下来得太晚，连击就断了。额外伤害和两下之间的时限见[命中与伤害](page:mechanics/combat)。
+只有近战武器的命中算数。下一下来得太晚，连击就断了。额外伤害和两下之间的时限见[命中与伤害](page:mechanics/combat#damage)。
 
 {table.berserkerText}
 

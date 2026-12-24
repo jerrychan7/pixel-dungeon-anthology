@@ -399,7 +399,9 @@ function rules(ctx: RenderContext, data: Data): Html {
       </p>
       <p>${ctx.text('transmutation', { sword: ctx.link('items.weapon.melee.ShortSword') })}</p>
       <p>${ctx.text('price', { percent: percent(data.priceFactor - 1) })}</p>
-      <p>${ctx.text('loss', { page: ctx.pageLink('mechanics/levelling') })}</p>
+      <p>
+        ${ctx.text('loss', { page: ctx.pageLink('mechanics/levelling', undefined, 'enchantment-loss') })}
+      </p>
       ${ctx.heading(ctx.text('blockTitle'))}
       <p>${ctx.text('block')}</p>
       ${table(

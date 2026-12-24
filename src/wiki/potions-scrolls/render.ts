@@ -504,7 +504,11 @@ const SCROLLS: Readonly<Record<string, ScrollWriter>> = {
   ],
   Upgrade: (ctx, { levels = 0 }) => [
     paragraph(ctx.text('upgradeRead', { n: levels })),
-    paragraph(ctx.text('upgradeMayStrip', { page: ctx.pageLink('mechanics/levelling') })),
+    paragraph(
+      ctx.text('upgradeMayStrip', {
+        page: ctx.pageLink('mechanics/levelling', undefined, 'enchantment-loss'),
+      }),
+    ),
   ],
   Enchantment: (ctx) => paragraph(ctx.text('enchantRead')),
   WipeOut: (ctx, { burnChance = 0, skeletonBlast = false }) => [

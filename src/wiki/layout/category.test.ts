@@ -1,6 +1,9 @@
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
+import { buildLanguages } from '../../../scripts/lib/i18n/bundle';
+import type { Messages } from '@shared/i18n';
 import { LANGUAGE_CODES } from '@shared/languages';
 import { trustedHtml } from '../core/html';
+import { TOPIC_WORDS } from '../core/aliases';
 import { generateSite, type Site } from '../core/site';
 import { storedCollect, testCategory } from '../core/testing';
 import { layout } from '.';
@@ -64,71 +67,132 @@ describe('按名字搜索', () => {
   });
 });
 
-describe('页面外壳', () => {
-  // 第一个用到的检查才生成：这个分类的 data.txt 要等上面的快照检查第一次写出来。
-  let cached: Site | null = null;
-  const site = (): Site =>
-    (cached ??= generateSite({
-      languages: LANGUAGE_CODES.map((code) => ({ code })),
+// 生成整站慢，下面几组检查共用一次。只生成要看的几种语言。
+describe('生成出的整站', () => {
+  let built: Site | null = null;
+  const site = (): Site => {
+    if (built === null) {
+      throw new Error('整站还没生成。');
+    }
+    return built;
+  };
+
+  // 放在这一组里：layout 的 data.txt 要等上面的快照检查第一次写出来。中文的名字要有打包出的词条
+  // 才是中文。
+  beforeAll(async () => {
+    const languages = await buildLanguages(process.cwd());
+    const json = languages.find(({ code }) => code === 'zh-Hans')?.json ?? '{}';
+    // 打包出的词条就是 Messages 写成的 JSON。
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+    const messages = JSON.parse(json) as Messages;
+    built = generateSite({
+      languages: [{ code: 'en' }, { code: 'zh-Hans', messages }, { code: 'he' }, { code: 'ar' }],
       siteUrl: 'https://example.test/sub/',
       collect: storedCollect,
-    }));
-  const page = (path: string): string => site().pages.find((one) => one.path === path)?.html ?? '';
-
-  it('每一页都有回网站首页的链接，搜索框没有脚本时不显示', () => {
-    for (const { path, html } of site().pages) {
-      const root = '../'.repeat(path.split('/').length - 1);
-      expect(html).toContain(`href="${root}"`);
-    }
-    expect(page('wiki/original/potions/index.html')).toMatch(/<search\s+hidden/);
-  });
-
-  it('从右往左的语言在根元素上写方向，目录页列出各语言版本', () => {
-    expect(page('wiki/original/he/potions/index.html')).toContain('<html lang="he" dir="rtl">');
-    expect(page('wiki/ar/index.html')).toContain(
-      'hreflang="x-default" href="https://example.test/sub/wiki/"',
-    );
-  });
-
-  it('数和后面的单位之间不换行', () => {
-    const { pages } = generateSite({
-      languages: [{ code: 'en' }],
-      siteUrl: 'https://example.test/',
-      categories: ['example'],
-      collect: storedCollect,
     });
-    const example = pages.find((one) => one.path.includes('/example/'))?.html ?? '';
-    // 示例页有一句「Blocks 0 to 1 damage per hit」，两个数后面各跟一个词。
-    expect(example).toContain('Blocks 0&nbsp;to 1&nbsp;damage');
+  }, 300_000);
+
+  describe('页面外壳', () => {
+    const page = (path: string): string =>
+      site().pages.find((one) => one.path === path)?.html ?? '';
+
+    it('每一页都有回网站首页的链接，搜索框没有脚本时不显示', () => {
+      for (const { path, html } of site().pages) {
+        const root = '../'.repeat(path.split('/').length - 1);
+        expect(html).toContain(`href="${root}"`);
+      }
+      expect(page('wiki/original/potions/index.html')).toMatch(/<search\s+hidden/);
+    });
+
+    it('从右往左的语言在根元素上写方向，目录页列出各语言版本', () => {
+      expect(page('wiki/original/he/potions/index.html')).toContain('<html lang="he" dir="rtl">');
+      expect(page('wiki/ar/index.html')).toContain(
+        'hreflang="x-default" href="https://example.test/sub/wiki/"',
+      );
+    });
+
+    it('数和后面的单位之间不换行', () => {
+      const { pages } = generateSite({
+        languages: [{ code: 'en' }],
+        siteUrl: 'https://example.test/',
+        categories: ['example'],
+        collect: storedCollect,
+      });
+      const example = pages.find((one) => one.path.includes('/example/'))?.html ?? '';
+      // 示例页有一句「Blocks 0 to 1 damage per hit」，两个数后面各跟一个词。
+      expect(example).toContain('Blocks 0&nbsp;to 1&nbsp;damage');
+    });
+
+    it('标签名以数字结尾时，标签里的空格不动', () => {
+      const body = '<h2 id="a" data-sub>1 turn</h2>';
+      expect(String(keepUnits(trustedHtml(body)))).toBe('<h2 id="a" data-sub>1&nbsp;turn</h2>');
+    });
+
+    it('页首目录列出条目和小标题，超过 12 项时先收起来', () => {
+      const combat = page('wiki/original/mechanics/combat/index.html');
+      expect(combat).toContain('<li data-level="2"><a href="#attack-order">');
+      expect(combat).toContain('<details open>');
+      const weapons = page('wiki/original/weapons/index.html');
+      expect(weapons).not.toContain('<details open>');
+    });
+
+    it('条目之外的内容各自加框，条目本身和没有条目的页面不动', () => {
+      const section = '<section id="a"><section></section></section>';
+      expect(frameLooseText(`<p>x</p>${section} <table></table>`)).toBe(
+        `<div class="frame"><p>x</p></div>${section}<div class="frame"> <table></table></div>`,
+      );
+      expect(frameLooseText('<p>x</p>')).toBe('<p>x</p>');
+    });
+
+    it('标题字体每种语言一个，希伯来语 9 像素，阿拉伯语 10 像素', () => {
+      expect([headingFont('en').size, headingFont('ja').size]).toEqual([12, 12]);
+      expect([headingFont('he').size, headingFont('ar').size]).toEqual([9, 10]);
+      const css = site().files.get('assets/wiki-style.css') ?? '';
+      for (const code of LANGUAGE_CODES) {
+        expect(css).toContain(`url(../fonts/${headingFont(code).name}.woff2)`);
+      }
+    });
   });
 
-  it('标签名以数字结尾时，标签里的空格不动', () => {
-    const body = '<h2 id="a" data-sub>1 turn</h2>';
-    expect(String(keepUnits(trustedHtml(body)))).toBe('<h2 id="a" data-sub>1&nbsp;turn</h2>');
-  });
+  describe('整站搜索', () => {
+    const entries = (language: 'en' | 'zh-Hans'): SearchEntry[] => {
+      const text = site().files.get(`assets/wiki-search-${language}.json`) ?? '[]';
+      // 这个文件是 searchData 按 SearchEntry[] 写出的。
+      // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+      return JSON.parse(text) as SearchEntry[];
+    };
 
-  it('页首目录列出条目和小标题，超过 12 项时先收起来', () => {
-    const combat = page('wiki/original/mechanics/combat/index.html');
-    expect(combat).toContain('<li data-level="2"><a href="#attack-order">');
-    expect(combat).toContain('<details open>');
-    const weapons = page('wiki/original/weapons/index.html');
-    expect(weapons).not.toContain('<details open>');
-  });
+    it('登记了词的小节都在页面上', () => {
+      const urls = new Set(entries('zh-Hans').map((entry) => entry[2].replace(/^zh-Hans\//, '')));
+      const missing = Object.keys(TOPIC_WORDS).filter((target) => {
+        const [page = '', anchor = ''] = target.split('#');
+        return !urls.has(`${page}/#${anchor}`);
+      });
+      expect(missing).toEqual([]);
+    });
 
-  it('条目之外的内容各自加框，条目本身和没有条目的页面不动', () => {
-    const section = '<section id="a"><section></section></section>';
-    expect(frameLooseText(`<p>x</p>${section} <table></table>`)).toBe(
-      `<div class="frame"><p>x</p></div>${section}<div class="frame"> <table></table></div>`,
-    );
-    expect(frameLooseText('<p>x</p>')).toBe('<p>x</p>');
-  });
-
-  it('标题字体每种语言一个，希伯来语 9 像素，阿拉伯语 10 像素', () => {
-    expect([headingFont('en').size, headingFont('ja').size]).toEqual([12, 12]);
-    expect([headingFont('he').size, headingFont('ar').size]).toEqual([9, 10]);
-    const css = site().files.get('assets/wiki-style.css') ?? '';
-    for (const code of LANGUAGE_CODES) {
-      expect(css).toContain(`url(../fonts/${headingFont(code).name}.woff2)`);
-    }
+    // 审核时提的十个问题，各用读者会打的词找，前几条里要有讲它的地方。
+    it.each([
+      ['萨满', 'monsters/#shaman'],
+      ['没认出的卷轴', 'mechanics/identification/#scrolls'],
+      ['商店', 'rooms/#shop'],
+      ['附魔', 'mechanics/levelling/#enchantment-loss'],
+      ['解毒', 'effects/#poison'],
+      ['淤泥', 'effects/#ooze'],
+      ['饿', 'mechanics/hunger/#food'],
+      ['诅咒', 'mechanics/levelling/#curses'],
+      ['泉', 'rooms/#well-health'],
+      ['隐身', 'effects/#invisibility'],
+      ['火焰陷阱', 'floors/#trap-fire'],
+      ['陷阱', 'floors/#trap-toxic'],
+      ['治疗药水', 'potions/#potion-of-healing'],
+      ['隐身药水', 'potions/#potion-of-invisibility'],
+      ['尤格', 'bosses/#yog'],
+    ])('搜“%s”', (query, target) => {
+      const found = searcher(entries('zh-Hans'))(query)
+        .slice(0, 3)
+        .map((entry) => entry[2]);
+      expect(found.some((url) => url.endsWith(target))).toBe(true);
+    });
   });
 });

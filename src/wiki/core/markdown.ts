@@ -1,6 +1,7 @@
 // 机制说明用的 Markdown。只认这几种写法：# 到 #### 的标题（末尾必须写 {#锚点}，同一页不重复，
 // 中英文相同）、写依据文件的注释行（见 rulesProblems）、段落、- 开头的列表、| 分隔的表格、
-// **粗体**、`代码`、链接。链接的地址写 entry:条目编号 或 page:页面名。文字里的 {名字} 是占位符，
+// **粗体**、`代码`、链接。链接的地址写 entry:条目编号、page:页面名
+// 或 page:页面名#锚点。文字里的 {名字} 是占位符，
 // 由取数结果填；正文里的数字只能来自占位符。
 
 import type { RenderContext } from './category';
@@ -113,11 +114,11 @@ function link(label: Html, target: string, ctx: RenderContext): Html {
   if (target.startsWith('entry:')) {
     return ctx.link(target.slice('entry:'.length), label);
   }
-  const page = target.slice('page:'.length);
+  const [page = '', anchor] = target.slice('page:'.length).split('#');
   if (!target.startsWith('page:') || !isPage(page)) {
     throw new Error(`机制说明的链接只能写 entry: 或 page:，收到 ${target}。`);
   }
-  return ctx.pageLink(page, label);
+  return ctx.pageLink(page, label, anchor);
 }
 
 function inline(text: string, values: Values, ctx: RenderContext): Html {

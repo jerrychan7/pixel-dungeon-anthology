@@ -339,7 +339,7 @@ function weaponRules(data: Data, ctx: RenderContext): Html {
     ctx.text('thrownHeld'),
   ])}
   ${ctx.heading(ctx.text('upgradeTitle'))} ${paragraph(ctx.text('upgradeWeapon'))}
-  ${paragraph(ctx.text('losesEnchantment', { page: ctx.pageLink('mechanics/levelling') }))}
+  ${paragraph(ctx.text('losesEnchantment', { page: ctx.pageLink('mechanics/levelling', undefined, 'enchantment-loss') }))}
   ${ctx.heading(ctx.text('wearTitle'))}
   ${list([
     ctx.text('wear'),
@@ -383,7 +383,7 @@ function armorRules(data: Data, ctx: RenderContext): Html {
   )}
   ${paragraph(ctx.text('rogueSpare', { levels: rule.roguePerPoint }))}
   ${ctx.heading(ctx.text('upgradeTitle'))} ${paragraph(ctx.text('upgradeArmorText'))}
-  ${paragraph(ctx.text('losesGlyph', { page: ctx.pageLink('mechanics/levelling') }))}
+  ${paragraph(ctx.text('losesGlyph', { page: ctx.pageLink('mechanics/levelling', undefined, 'enchantment-loss') }))}
   ${ctx.heading(ctx.text('wearTitle'))}
   ${list([
     ctx.text('wear'),

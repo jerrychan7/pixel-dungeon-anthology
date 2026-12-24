@@ -1,7 +1,12 @@
 // 按名字找条目时怎样比较。浏览器脚本和测试用；不引用任何别的文件。
 
-/** 搜索数据的一项：名字、英文名、相对于该语言首页的地址。 */
-export type SearchEntry = readonly [name: string, english: string, url: string];
+/** 搜索数据的一项：名字、英文名、相对于该语言首页的地址，还能按哪些别的叫法找到。 */
+export type SearchEntry = readonly [
+  name: string,
+  english: string,
+  url: string,
+  aliases?: readonly string[],
+];
 
 // 去掉变音符号处理不掉、读者多半打不出来或者会换着打的字母。
 const LETTERS: Readonly<Record<string, string>> = {
@@ -78,6 +83,7 @@ export function searcher(entries: readonly SearchEntry[]): (query: string) => Se
     entry,
     names: spellings(entry[0]),
     english: fold(entry[1]),
+    aliases: (entry[3] ?? []).flatMap(spellings),
   }));
   return (query) => {
     const wanted = fold(query);
@@ -85,8 +91,11 @@ export function searcher(entries: readonly SearchEntry[]): (query: string) => Se
       return [];
     }
     return index
-      .flatMap(({ entry, names, english }) => {
+      .flatMap(({ entry, names, english, aliases }) => {
         const own = names.map((name) => rank(name, wanted) ?? Infinity);
+        // 别的叫法和要找的字完全相同时排在最前：讲一类事情的那一节就靠它排到同名条目前面。
+        const alias = aliases.map((name) => rank(name, wanted) ?? Infinity);
+        own.push(...alias.map((one) => (one === 0 ? -1 : one)));
         // 只有英文名对上的排在名字对上的后面。
         const other = rank(english, wanted);
         const best = Math.min(...own, other === null ? Infinity : other + 4);

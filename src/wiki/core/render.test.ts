@@ -255,3 +255,30 @@ describe('页首收起的通用规则', () => {
     expect(() => ctx.rules('x', '')).toThrow('通用规则');
   });
 });
+
+describe('链到别的页的某一节', () => {
+  it('地址带锚点，同一页只写锚点', () => {
+    const ctx = context('en');
+    expect(String(ctx.pageLink('mechanics/levelling', 'x', 'enchantment-loss'))).toContain(
+      'href="../mechanics/levelling/#enchantment-loss"',
+    );
+    expect(String(ctx.pageLink('potions', 'x', 'top'))).toContain('href="#top"');
+  });
+
+  it('那一页没有这个锚点时整站生成报问题', () => {
+    const problems = checkLinks(
+      [
+        { path: 'wiki/original/a/index.html', html: '<a href="../b/#nothing">x</a>' },
+        { path: 'wiki/original/b/index.html', html: '<h2 id="other">y</h2>' },
+      ],
+      {
+        game: 'wiki/original/',
+        unfinished: new Set(),
+        absent: new Set(),
+        files: new Set(),
+        source: 'https://example.test/',
+      },
+    );
+    expect(problems).toEqual(['wiki/original/a/index.html：链接 ../b/#nothing 指到的锚点不存在']);
+  });
+});

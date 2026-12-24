@@ -86,17 +86,18 @@ function isMessages(value: unknown): value is Messages {
 
 describe('名字', () => {
   let chinese: Messages = {};
+  let built: Awaited<ReturnType<typeof buildLanguages>> = [];
+  // 打包全部词条在机器忙时要半分钟以上，只打一次。
   beforeAll(async () => {
-    const built = await buildLanguages(process.cwd());
+    built = await buildLanguages(process.cwd());
     const value: unknown = JSON.parse(built.find(({ code }) => code === 'zh-Hans')?.json ?? '{}');
     if (!isMessages(value)) {
       throw new TypeError('词条不是对象。');
     }
     chinese = value;
-  });
+  }, 300_000);
 
-  it('26 种语言的延迟伤害标题都不带括号', async () => {
-    const built = await buildLanguages(process.cwd());
+  it('26 种语言的延迟伤害标题都不带括号', () => {
     const titles = LANGUAGE_CODES.map((code) => {
       const value: unknown = JSON.parse(built.find((one) => one.code === code)?.json ?? '{}');
       openScene();

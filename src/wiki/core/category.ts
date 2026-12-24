@@ -24,8 +24,11 @@ export interface RenderContext {
   title(id: EntryId): string;
   /** 指到一个条目的链接，不写 label 时用它的名字。编号不在锚点表里时抛错。 */
   link(id: EntryId, label?: HtmlValue): Html;
-  /** 指到一页的链接。那一页没有当前语言时指到退回的语言并注明。 */
-  pageLink(page: PageId, label?: HtmlValue): Html;
+  /**
+   * 指到一页的链接。那一页没有当前语言时指到退回的语言并注明。给了 anchor 时指到那一页的那一节
+   * （条目或带锚点的小标题）；那一页没有这个锚点时生成整站失败。
+   */
+  pageLink(page: PageId, label?: HtmlValue, anchor?: string): Html;
   /** 一个条目的一节：带锚点和标题。正文为空时抛错。 */
   entry(id: EntryId, body: HtmlValue): Html;
   /**

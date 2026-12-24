@@ -6,6 +6,7 @@ import type { RenderContext } from './category';
 import { COMMON_NUMBERS, common } from './draft';
 import { type Draft, draftText } from './draft-format';
 import { titleOf } from './game';
+import { type Maker, MAKERS } from './makers';
 import {
   fill,
   html,
@@ -52,7 +53,13 @@ export interface ContextOptions {
 
 // 选单复数用的数量：占位符 n 或 count 给的是一个数（或两端相同的范围）时用它。
 function countOf(params: Readonly<Record<string, unknown>>): number | undefined {
-  const value = params['count'] ?? params['n'];
+  const given = params['count'] ?? params['n'];
+  // ltr、range 做成的片段里只有一个数时，按那个数算。
+  const text =
+    typeof given === 'object' && given !== null && 'source' in given
+      ? plainText(trustedHtml(String(given.source)))
+      : '';
+  const value = /^\d+(\.\d+)?$/.test(text) ? Number(text) : given;
   if (typeof value === 'number') {
     return value;
   }
@@ -134,6 +141,19 @@ export function createContext(options: ContextOptions): PageContext {
     const url = same ? `#${target.anchor}` : `${pageUrl(target.page)}#${target.anchor}`;
     return html`<a href="${url}">${label ?? title(id)}</a>${note(target.page)}`;
   };
+  // 气体和火的名字后面列出造成它的东西。
+  const madeBy = (makers: readonly Maker[]): Html => {
+    const chinese = language === 'zh-Hans';
+    const links = makers.map((maker) => {
+      if (typeof maker === 'string') {
+        return link(maker);
+      }
+      const url = page === 'floors' ? '' : pageUrl('floors');
+      return html`<a href="${url}#${maker.anchor}">${maker.name()}</a>`;
+    });
+    const list = links.map((one, i) => [i > 0 && (chinese ? '、' : ', '), one]);
+    return chinese ? html`（${list}）` : html` (${list})`;
+  };
   const param = (value: TextParam): HtmlValue => {
     if (typeof value === 'number') {
       return ltr(value);
@@ -149,7 +169,9 @@ export function createContext(options: ContextOptions): PageContext {
       Object.entries(params).map(([name, value]) => [name, param(value)]),
     );
     const count = countOf({ ...params, ...extra });
-    return fill(draftText(entry, language, count), { ...own, ...extra });
+    const filled = fill(draftText(entry, language, count), { ...own, ...extra });
+    const makers = MAKERS[`${draft}:${key}`];
+    return makers === undefined ? filled : html`${filled}${madeBy(makers)}`;
   };
 
   return {
@@ -164,9 +186,11 @@ export function createContext(options: ContextOptions): PageContext {
     common: (key, params = {}) =>
       fill(draftText(common[key], language, countOf(params)), { ...fixed, ...params }),
     link,
-    pageLink(target, label) {
+    pageLink(target, label, anchor) {
       const name = label ?? draftText(common[`page.${target === '' ? 'home' : target}`], language);
-      return html`<a href="${pageUrl(target)}">${name}</a>${note(target)}`;
+      const hash = anchor === undefined ? '' : `#${anchor}`;
+      const url = anchor !== undefined && target === page ? hash : `${pageUrl(target)}${hash}`;
+      return html`<a href="${url}">${name}</a>${note(target)}`;
     },
     entry(id, body): Html {
       const { anchor } = anchorOf(id);

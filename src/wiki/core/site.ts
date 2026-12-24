@@ -5,16 +5,16 @@ import { type Messages, setLanguage } from '@shared/i18n';
 import { pixelLanguage } from '@shared/pixel-font';
 import { SOURCE_URL } from '@shared/project-url';
 import { renderDirectory, renderPage, STYLE_IMAGES, stylesheet } from '../layout/shell';
-import { ANCHORS } from './anchors';
 import { CATEGORIES } from './categories';
 import type { Category, Collected } from './category';
-import { anchorOf, contentsOf, createContext, sheetPath } from './context';
+import { type ContentsItem, contentsOf, createContext, sheetPath } from './context';
+import { englishGrammar } from './english';
 import { emphasize } from './html';
 import { common } from './draft';
 import { type Draft, draftText } from './draft-format';
-import { titleOf } from './game';
 import { checkLinks } from './links';
 import { sharedProblems } from './shared-check';
+import { searchData } from './search-data';
 import { GAME, type PageId, isPage, PAGES, pageLanguage, pagePath, relativeUrl } from './pages';
 import { openScene } from './scene';
 import type { CategoryName, SharedData } from './types';
@@ -79,14 +79,16 @@ interface Build {
   readonly shared: SharedData;
   readonly drafts: ReadonlyMap<CategoryName, Draft>;
   readonly sheets: Set<string>;
+  /** 各页各语言的目录，键是“语言 页面”。 */
+  readonly contents: Map<string, readonly ContentsItem[]>;
 }
 
 function pageTitle(page: PageId, language: LanguageCode): string {
   return draftText(common[`page.${page === '' ? 'home' : page}`], language);
 }
 
-function buildPage(build: Build, category: Category, page: PageId, language: LanguageCode) {
-  const { options, selected, shared, drafts } = build;
+function renderBody(build: Build, category: Category, page: PageId, language: LanguageCode) {
+  const { options, shared, drafts } = build;
   openScene();
   const messages = options.languages.find((one) => one.code === language)?.messages;
   setLanguage(language, messages);
@@ -98,6 +100,22 @@ function buildPage(build: Build, category: Category, page: PageId, language: Lan
   for (const sheet of ctx.sheets) {
     build.sheets.add(sheet);
   }
+  const contents = contentsOf(body);
+  build.contents.set(`${language} ${page}`, contents);
+  return { body, contents, headings: ctx.headings };
+}
+
+// 搜索数据要的目录：这一页这种语言已经渲染过就用存下的。
+function contentsFor(build: Build, category: Category, page: PageId, language: LanguageCode) {
+  return (
+    build.contents.get(`${language} ${page}`) ??
+    renderBody(build, category, page, language).contents
+  );
+}
+
+function buildPage(build: Build, category: Category, page: PageId, language: LanguageCode) {
+  const { options, selected } = build;
+  const { body, contents, headings } = renderBody(build, category, page, language);
   const path = pagePath(page, language);
   const own = options.languages
     .map(({ code }) => code)
@@ -132,31 +150,10 @@ function buildPage(build: Build, category: Category, page: PageId, language: Lan
       url: relativeUrl(path, pagePath(page, code)),
       current: code === language,
     })),
-    contents: contentsOf(body),
-    body: emphasize(body),
+    contents,
+    body: language === 'en' ? englishGrammar(emphasize(body)) : emphasize(body),
   });
-  return { path: `${path}index.html`, language, html, headings: [title, ...ctx.headings] };
-}
-
-// 按名字找用的数据：名字、英文名、相对于该语言首页的地址。
-function searchData(build: Build, language: LanguageCode): string {
-  const pages = new Set(
-    build.selected.filter((one) => one.implemented).flatMap((one) => one.pages),
-  );
-  const ids = Object.entries(ANCHORS).filter(([, [page]]) => pages.has(page));
-  openScene();
-  setLanguage('en');
-  const english = ids.map(([id]) => titleOf(id, 'en'));
-  openScene();
-  setLanguage(language, build.options.languages.find((one) => one.code === language)?.messages);
-  const home = pagePath('', language);
-  return JSON.stringify(
-    ids.map(([id], i) => {
-      const { page, anchor } = anchorOf(id);
-      const url = `${relativeUrl(home, pagePath(page, pageLanguage(page, language)))}#${anchor}`;
-      return [titleOf(id, language), english[i], url];
-    }),
-  );
+  return { path: `${path}index.html`, language, html, headings: [title, ...headings] };
 }
 
 // wiki/ 和 wiki/<语言>/ 下列出各个游戏的 wiki 的小页面。
@@ -261,6 +258,7 @@ export function generateSite(options: SiteOptions): Site {
     shared: mergeShared([...collected.values()].map(({ shared }) => shared)),
     drafts: new Map(CATEGORIES.map((one) => [one.name, one.draft])),
     sheets: new Set(),
+    contents: new Map(),
   };
 
   const pages: PageOutput[] = [];
@@ -276,7 +274,15 @@ export function generateSite(options: SiteOptions): Site {
         }
       }
     }
-    files.set(searchPath(code), searchData(build, code));
+    files.set(
+      searchPath(code),
+      searchData({
+        language: code,
+        messages: options.languages.find((one) => one.code === code)?.messages,
+        selected,
+        contentsOf: (category, page, language) => contentsFor(build, category, page, language),
+      }),
+    );
   }
   pages.push(...directoryPages(options));
 
