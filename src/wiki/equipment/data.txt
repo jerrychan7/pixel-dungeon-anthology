@@ -1,0 +1,3234 @@
+{
+  "rules": {
+    "weapon": {
+      "id": "items.weapon.melee.ShortSword",
+      "shortOfStrength": [
+        {
+          "missing": 1,
+          "accuracy": 0.6666666666666666,
+          "attackTime": 1.2
+        },
+        {
+          "missing": 2,
+          "accuracy": 0.4444444444444444,
+          "attackTime": 1.44
+        },
+        {
+          "missing": 3,
+          "accuracy": 0.2962962962962963,
+          "attackTime": 1.7279999999999998
+        },
+        {
+          "missing": 4,
+          "accuracy": 0.19753086419753085,
+          "attackTime": 2.0736
+        }
+      ],
+      "excessDamage": [
+        {
+          "spare": 1,
+          "melee": {
+            "min": 0,
+            "max": 1
+          },
+          "warriorThrown": {
+            "min": 0,
+            "max": 0
+          },
+          "huntressThrown": {
+            "min": 0,
+            "max": 1
+          },
+          "huntressMelee": {
+            "min": 0,
+            "max": 0
+          }
+        },
+        {
+          "spare": 2,
+          "melee": {
+            "min": 0,
+            "max": 2
+          },
+          "warriorThrown": {
+            "min": 0,
+            "max": 0
+          },
+          "huntressThrown": {
+            "min": 0,
+            "max": 2
+          },
+          "huntressMelee": {
+            "min": 0,
+            "max": 0
+          }
+        },
+        {
+          "spare": 3,
+          "melee": {
+            "min": 0,
+            "max": 3
+          },
+          "warriorThrown": {
+            "min": 0,
+            "max": 0
+          },
+          "huntressThrown": {
+            "min": 0,
+            "max": 3
+          },
+          "huntressMelee": {
+            "min": 0,
+            "max": 0
+          }
+        },
+        {
+          "spare": 4,
+          "melee": {
+            "min": 0,
+            "max": 4
+          },
+          "warriorThrown": {
+            "min": 0,
+            "max": 0
+          },
+          "huntressThrown": {
+            "min": 0,
+            "max": 4
+          },
+          "huntressMelee": {
+            "min": 0,
+            "max": 0
+          }
+        }
+      ],
+      "warriorThrownNeed": 3,
+      "huntressThrownNeed": -2,
+      "huntressThrownSpeedNeed": -2,
+      "adjacentAccuracy": 0.5,
+      "loses": [
+        {
+          "level": 0,
+          "chance": 0
+        },
+        {
+          "level": 1,
+          "chance": 0
+        },
+        {
+          "level": 2,
+          "chance": 0.5
+        },
+        {
+          "level": 3,
+          "chance": 0.6666666666666666
+        },
+        {
+          "level": 4,
+          "chance": 0.75
+        },
+        {
+          "level": 5,
+          "chance": 0.8
+        }
+      ],
+      "found": {
+        "level": {
+          "min": -3,
+          "max": 3
+        },
+        "cursedIffDegraded": true,
+        "special": 0.10107929107929106
+      },
+      "hitsToIdentify": 20,
+      "enchantedPrice": 1.5,
+      "speedImbue": {
+        "accuracy": 1,
+        "attackTime": 0.6
+      },
+      "accuracyImbue": {
+        "accuracy": 1.5,
+        "attackTime": 1
+      },
+      "randomPool": [
+        "items.weapon.melee.Dagger",
+        "items.weapon.melee.Knuckles",
+        "items.weapon.melee.Quarterstaff",
+        "items.weapon.melee.Spear",
+        "items.weapon.melee.Mace",
+        "items.weapon.melee.Sword",
+        "items.weapon.melee.Longsword",
+        "items.weapon.melee.BattleAxe",
+        "items.weapon.melee.WarHammer",
+        "items.weapon.melee.Glaive",
+        "items.weapon.missiles.Javelin",
+        "items.weapon.missiles.IncendiaryDart",
+        "items.weapon.missiles.CurareDart",
+        "items.weapon.missiles.Shuriken",
+        "items.weapon.missiles.Tamahawk"
+      ]
+    },
+    "armor": {
+      "id": "items.armor.ClothArmor",
+      "shortOfStrength": [
+        {
+          "missing": 1,
+          "dodge": 0.666666,
+          "moveSpeed": 0.7692307692307692
+        },
+        {
+          "missing": 2,
+          "dodge": 0.444444,
+          "moveSpeed": 0.5917159763313609
+        },
+        {
+          "missing": 3,
+          "dodge": 0.296296,
+          "moveSpeed": 0.45516613563950836
+        },
+        {
+          "missing": 4,
+          "dodge": 0.19753,
+          "moveSpeed": 0.35012779664577565
+        }
+      ],
+      "roguePerPoint": 1,
+      "loses": [
+        {
+          "level": 0,
+          "chance": 0
+        },
+        {
+          "level": 1,
+          "chance": 0
+        },
+        {
+          "level": 2,
+          "chance": 0.5
+        },
+        {
+          "level": 3,
+          "chance": 0.6666666666666666
+        },
+        {
+          "level": 4,
+          "chance": 0.75
+        },
+        {
+          "level": 5,
+          "chance": 0.8
+        }
+      ],
+      "found": {
+        "level": {
+          "min": -3,
+          "max": 3
+        },
+        "cursedIffDegraded": true,
+        "special": 0.1
+      },
+      "hitsToIdentify": 10,
+      "glyphCount": 11
+    }
+  },
+  "melee": {
+    "items.weapon.melee.Dagger": {
+      "strength": 10,
+      "accuracy": 1.2,
+      "attackTime": 1,
+      "broken": {
+        "damage": {
+          "min": 1,
+          "max": 8
+        }
+      },
+      "levels": [
+        {
+          "level": -3,
+          "strength": 13,
+          "damage": {
+            "min": 0,
+            "max": 5
+          },
+          "durability": null,
+          "price": 5
+        },
+        {
+          "level": -2,
+          "strength": 12,
+          "damage": {
+            "min": 0,
+            "max": 6
+          },
+          "durability": null,
+          "price": 6
+        },
+        {
+          "level": -1,
+          "strength": 11,
+          "damage": {
+            "min": 0,
+            "max": 7
+          },
+          "durability": null,
+          "price": 10
+        },
+        {
+          "level": 0,
+          "strength": 10,
+          "damage": {
+            "min": 1,
+            "max": 8
+          },
+          "durability": null,
+          "price": 20
+        },
+        {
+          "level": 1,
+          "strength": 9,
+          "damage": {
+            "min": 2,
+            "max": 9
+          },
+          "durability": 75,
+          "price": 40
+        },
+        {
+          "level": 2,
+          "strength": 8,
+          "damage": {
+            "min": 3,
+            "max": 10
+          },
+          "durability": 70,
+          "price": 60
+        },
+        {
+          "level": 3,
+          "strength": 7,
+          "damage": {
+            "min": 4,
+            "max": 11
+          },
+          "durability": 65,
+          "price": 80
+        },
+        {
+          "level": 4,
+          "strength": 6,
+          "damage": {
+            "min": 5,
+            "max": 12
+          },
+          "durability": 60,
+          "price": 100
+        },
+        {
+          "level": 5,
+          "strength": 5,
+          "damage": {
+            "min": 6,
+            "max": 13
+          },
+          "durability": 55,
+          "price": 120
+        },
+        {
+          "level": 6,
+          "strength": 4,
+          "damage": {
+            "min": 7,
+            "max": 14
+          },
+          "durability": 50,
+          "price": 140
+        },
+        {
+          "level": 7,
+          "strength": 3,
+          "damage": {
+            "min": 8,
+            "max": 15
+          },
+          "durability": 45,
+          "price": 160
+        },
+        {
+          "level": 8,
+          "strength": 2,
+          "damage": {
+            "min": 9,
+            "max": 16
+          },
+          "durability": 40,
+          "price": 180
+        },
+        {
+          "level": 9,
+          "strength": 1,
+          "damage": {
+            "min": 10,
+            "max": 17
+          },
+          "durability": 35,
+          "price": 200
+        },
+        {
+          "level": 10,
+          "strength": 0,
+          "damage": {
+            "min": 11,
+            "max": 18
+          },
+          "durability": 30,
+          "price": 220
+        }
+      ]
+    },
+    "items.weapon.melee.Knuckles": {
+      "strength": 10,
+      "accuracy": 1,
+      "attackTime": 0.5,
+      "broken": {
+        "damage": {
+          "min": 1,
+          "max": 5
+        }
+      },
+      "levels": [
+        {
+          "level": -3,
+          "strength": 13,
+          "damage": {
+            "min": 0,
+            "max": 2
+          },
+          "durability": null,
+          "price": 5
+        },
+        {
+          "level": -2,
+          "strength": 12,
+          "damage": {
+            "min": 0,
+            "max": 3
+          },
+          "durability": null,
+          "price": 6
+        },
+        {
+          "level": -1,
+          "strength": 11,
+          "damage": {
+            "min": 0,
+            "max": 4
+          },
+          "durability": null,
+          "price": 10
+        },
+        {
+          "level": 0,
+          "strength": 10,
+          "damage": {
+            "min": 1,
+            "max": 5
+          },
+          "durability": null,
+          "price": 20
+        },
+        {
+          "level": 1,
+          "strength": 9,
+          "damage": {
+            "min": 2,
+            "max": 6
+          },
+          "durability": 75,
+          "price": 40
+        },
+        {
+          "level": 2,
+          "strength": 8,
+          "damage": {
+            "min": 3,
+            "max": 7
+          },
+          "durability": 70,
+          "price": 60
+        },
+        {
+          "level": 3,
+          "strength": 7,
+          "damage": {
+            "min": 4,
+            "max": 8
+          },
+          "durability": 65,
+          "price": 80
+        },
+        {
+          "level": 4,
+          "strength": 6,
+          "damage": {
+            "min": 5,
+            "max": 9
+          },
+          "durability": 60,
+          "price": 100
+        },
+        {
+          "level": 5,
+          "strength": 5,
+          "damage": {
+            "min": 6,
+            "max": 10
+          },
+          "durability": 55,
+          "price": 120
+        },
+        {
+          "level": 6,
+          "strength": 4,
+          "damage": {
+            "min": 7,
+            "max": 11
+          },
+          "durability": 50,
+          "price": 140
+        },
+        {
+          "level": 7,
+          "strength": 3,
+          "damage": {
+            "min": 8,
+            "max": 12
+          },
+          "durability": 45,
+          "price": 160
+        },
+        {
+          "level": 8,
+          "strength": 2,
+          "damage": {
+            "min": 9,
+            "max": 13
+          },
+          "durability": 40,
+          "price": 180
+        },
+        {
+          "level": 9,
+          "strength": 1,
+          "damage": {
+            "min": 10,
+            "max": 14
+          },
+          "durability": 35,
+          "price": 200
+        },
+        {
+          "level": 10,
+          "strength": 0,
+          "damage": {
+            "min": 11,
+            "max": 15
+          },
+          "durability": 30,
+          "price": 220
+        }
+      ]
+    },
+    "items.weapon.melee.ShortSword": {
+      "strength": 11,
+      "accuracy": 1,
+      "attackTime": 1,
+      "broken": {
+        "damage": {
+          "min": 1,
+          "max": 12
+        }
+      },
+      "levels": [
+        {
+          "level": -3,
+          "strength": 14,
+          "damage": {
+            "min": 0,
+            "max": 9
+          },
+          "durability": null,
+          "price": 5
+        },
+        {
+          "level": -2,
+          "strength": 13,
+          "damage": {
+            "min": 0,
+            "max": 10
+          },
+          "durability": null,
+          "price": 6
+        },
+        {
+          "level": -1,
+          "strength": 12,
+          "damage": {
+            "min": 0,
+            "max": 11
+          },
+          "durability": null,
+          "price": 10
+        },
+        {
+          "level": 0,
+          "strength": 11,
+          "damage": {
+            "min": 1,
+            "max": 12
+          },
+          "durability": null,
+          "price": 20
+        },
+        {
+          "level": 1,
+          "strength": 10,
+          "damage": {
+            "min": 2,
+            "max": 13
+          },
+          "durability": 75,
+          "price": 40
+        },
+        {
+          "level": 2,
+          "strength": 9,
+          "damage": {
+            "min": 3,
+            "max": 14
+          },
+          "durability": 70,
+          "price": 60
+        },
+        {
+          "level": 3,
+          "strength": 8,
+          "damage": {
+            "min": 4,
+            "max": 15
+          },
+          "durability": 65,
+          "price": 80
+        },
+        {
+          "level": 4,
+          "strength": 7,
+          "damage": {
+            "min": 5,
+            "max": 16
+          },
+          "durability": 60,
+          "price": 100
+        },
+        {
+          "level": 5,
+          "strength": 6,
+          "damage": {
+            "min": 6,
+            "max": 17
+          },
+          "durability": 55,
+          "price": 120
+        },
+        {
+          "level": 6,
+          "strength": 5,
+          "damage": {
+            "min": 7,
+            "max": 18
+          },
+          "durability": 50,
+          "price": 140
+        },
+        {
+          "level": 7,
+          "strength": 4,
+          "damage": {
+            "min": 8,
+            "max": 19
+          },
+          "durability": 45,
+          "price": 160
+        },
+        {
+          "level": 8,
+          "strength": 3,
+          "damage": {
+            "min": 9,
+            "max": 20
+          },
+          "durability": 40,
+          "price": 180
+        },
+        {
+          "level": 9,
+          "strength": 2,
+          "damage": {
+            "min": 10,
+            "max": 21
+          },
+          "durability": 35,
+          "price": 200
+        },
+        {
+          "level": 10,
+          "strength": 1,
+          "damage": {
+            "min": 11,
+            "max": 22
+          },
+          "durability": 30,
+          "price": 220
+        }
+      ]
+    },
+    "items.weapon.melee.Quarterstaff": {
+      "strength": 12,
+      "accuracy": 1,
+      "attackTime": 1,
+      "broken": {
+        "damage": {
+          "min": 2,
+          "max": 12
+        }
+      },
+      "levels": [
+        {
+          "level": -3,
+          "strength": 15,
+          "damage": {
+            "min": 0,
+            "max": 6
+          },
+          "durability": null,
+          "price": 10
+        },
+        {
+          "level": -2,
+          "strength": 14,
+          "damage": {
+            "min": 0,
+            "max": 8
+          },
+          "durability": null,
+          "price": 13
+        },
+        {
+          "level": -1,
+          "strength": 13,
+          "damage": {
+            "min": 1,
+            "max": 10
+          },
+          "durability": null,
+          "price": 20
+        },
+        {
+          "level": 0,
+          "strength": 12,
+          "damage": {
+            "min": 2,
+            "max": 12
+          },
+          "durability": null,
+          "price": 40
+        },
+        {
+          "level": 1,
+          "strength": 11,
+          "damage": {
+            "min": 3,
+            "max": 14
+          },
+          "durability": 75,
+          "price": 80
+        },
+        {
+          "level": 2,
+          "strength": 10,
+          "damage": {
+            "min": 4,
+            "max": 16
+          },
+          "durability": 70,
+          "price": 120
+        },
+        {
+          "level": 3,
+          "strength": 9,
+          "damage": {
+            "min": 5,
+            "max": 18
+          },
+          "durability": 65,
+          "price": 160
+        },
+        {
+          "level": 4,
+          "strength": 8,
+          "damage": {
+            "min": 6,
+            "max": 20
+          },
+          "durability": 60,
+          "price": 200
+        },
+        {
+          "level": 5,
+          "strength": 7,
+          "damage": {
+            "min": 7,
+            "max": 22
+          },
+          "durability": 55,
+          "price": 240
+        },
+        {
+          "level": 6,
+          "strength": 6,
+          "damage": {
+            "min": 8,
+            "max": 24
+          },
+          "durability": 50,
+          "price": 280
+        },
+        {
+          "level": 7,
+          "strength": 5,
+          "damage": {
+            "min": 9,
+            "max": 26
+          },
+          "durability": 45,
+          "price": 320
+        },
+        {
+          "level": 8,
+          "strength": 4,
+          "damage": {
+            "min": 10,
+            "max": 28
+          },
+          "durability": 40,
+          "price": 360
+        },
+        {
+          "level": 9,
+          "strength": 3,
+          "damage": {
+            "min": 11,
+            "max": 30
+          },
+          "durability": 35,
+          "price": 400
+        },
+        {
+          "level": 10,
+          "strength": 2,
+          "damage": {
+            "min": 12,
+            "max": 32
+          },
+          "durability": 30,
+          "price": 440
+        }
+      ]
+    },
+    "items.weapon.melee.Spear": {
+      "strength": 12,
+      "accuracy": 1,
+      "attackTime": 1.5,
+      "broken": {
+        "damage": {
+          "min": 2,
+          "max": 18
+        }
+      },
+      "levels": [
+        {
+          "level": -3,
+          "strength": 15,
+          "damage": {
+            "min": 0,
+            "max": 12
+          },
+          "durability": null,
+          "price": 10
+        },
+        {
+          "level": -2,
+          "strength": 14,
+          "damage": {
+            "min": 0,
+            "max": 14
+          },
+          "durability": null,
+          "price": 13
+        },
+        {
+          "level": -1,
+          "strength": 13,
+          "damage": {
+            "min": 1,
+            "max": 16
+          },
+          "durability": null,
+          "price": 20
+        },
+        {
+          "level": 0,
+          "strength": 12,
+          "damage": {
+            "min": 2,
+            "max": 18
+          },
+          "durability": null,
+          "price": 40
+        },
+        {
+          "level": 1,
+          "strength": 11,
+          "damage": {
+            "min": 3,
+            "max": 20
+          },
+          "durability": 75,
+          "price": 80
+        },
+        {
+          "level": 2,
+          "strength": 10,
+          "damage": {
+            "min": 4,
+            "max": 22
+          },
+          "durability": 70,
+          "price": 120
+        },
+        {
+          "level": 3,
+          "strength": 9,
+          "damage": {
+            "min": 5,
+            "max": 24
+          },
+          "durability": 65,
+          "price": 160
+        },
+        {
+          "level": 4,
+          "strength": 8,
+          "damage": {
+            "min": 6,
+            "max": 26
+          },
+          "durability": 60,
+          "price": 200
+        },
+        {
+          "level": 5,
+          "strength": 7,
+          "damage": {
+            "min": 7,
+            "max": 28
+          },
+          "durability": 55,
+          "price": 240
+        },
+        {
+          "level": 6,
+          "strength": 6,
+          "damage": {
+            "min": 8,
+            "max": 30
+          },
+          "durability": 50,
+          "price": 280
+        },
+        {
+          "level": 7,
+          "strength": 5,
+          "damage": {
+            "min": 9,
+            "max": 32
+          },
+          "durability": 45,
+          "price": 320
+        },
+        {
+          "level": 8,
+          "strength": 4,
+          "damage": {
+            "min": 10,
+            "max": 34
+          },
+          "durability": 40,
+          "price": 360
+        },
+        {
+          "level": 9,
+          "strength": 3,
+          "damage": {
+            "min": 11,
+            "max": 36
+          },
+          "durability": 35,
+          "price": 400
+        },
+        {
+          "level": 10,
+          "strength": 2,
+          "damage": {
+            "min": 12,
+            "max": 38
+          },
+          "durability": 30,
+          "price": 440
+        }
+      ]
+    },
+    "items.weapon.melee.Mace": {
+      "strength": 14,
+      "accuracy": 1,
+      "attackTime": 0.8,
+      "broken": {
+        "damage": {
+          "min": 3,
+          "max": 12
+        }
+      },
+      "levels": [
+        {
+          "level": -3,
+          "strength": 17,
+          "damage": {
+            "min": 0,
+            "max": 3
+          },
+          "durability": null,
+          "price": 20
+        },
+        {
+          "level": -2,
+          "strength": 16,
+          "damage": {
+            "min": 1,
+            "max": 6
+          },
+          "durability": null,
+          "price": 26
+        },
+        {
+          "level": -1,
+          "strength": 15,
+          "damage": {
+            "min": 2,
+            "max": 9
+          },
+          "durability": null,
+          "price": 40
+        },
+        {
+          "level": 0,
+          "strength": 14,
+          "damage": {
+            "min": 3,
+            "max": 12
+          },
+          "durability": null,
+          "price": 80
+        },
+        {
+          "level": 1,
+          "strength": 13,
+          "damage": {
+            "min": 4,
+            "max": 15
+          },
+          "durability": 75,
+          "price": 160
+        },
+        {
+          "level": 2,
+          "strength": 12,
+          "damage": {
+            "min": 5,
+            "max": 18
+          },
+          "durability": 70,
+          "price": 240
+        },
+        {
+          "level": 3,
+          "strength": 11,
+          "damage": {
+            "min": 6,
+            "max": 21
+          },
+          "durability": 65,
+          "price": 320
+        },
+        {
+          "level": 4,
+          "strength": 10,
+          "damage": {
+            "min": 7,
+            "max": 24
+          },
+          "durability": 60,
+          "price": 400
+        },
+        {
+          "level": 5,
+          "strength": 9,
+          "damage": {
+            "min": 8,
+            "max": 27
+          },
+          "durability": 55,
+          "price": 480
+        },
+        {
+          "level": 6,
+          "strength": 8,
+          "damage": {
+            "min": 9,
+            "max": 30
+          },
+          "durability": 50,
+          "price": 560
+        },
+        {
+          "level": 7,
+          "strength": 7,
+          "damage": {
+            "min": 10,
+            "max": 33
+          },
+          "durability": 45,
+          "price": 640
+        },
+        {
+          "level": 8,
+          "strength": 6,
+          "damage": {
+            "min": 11,
+            "max": 36
+          },
+          "durability": 40,
+          "price": 720
+        },
+        {
+          "level": 9,
+          "strength": 5,
+          "damage": {
+            "min": 12,
+            "max": 39
+          },
+          "durability": 35,
+          "price": 800
+        },
+        {
+          "level": 10,
+          "strength": 4,
+          "damage": {
+            "min": 13,
+            "max": 42
+          },
+          "durability": 30,
+          "price": 880
+        }
+      ]
+    },
+    "items.weapon.melee.Sword": {
+      "strength": 14,
+      "accuracy": 1,
+      "attackTime": 1,
+      "broken": {
+        "damage": {
+          "min": 3,
+          "max": 16
+        }
+      },
+      "levels": [
+        {
+          "level": -3,
+          "strength": 17,
+          "damage": {
+            "min": 0,
+            "max": 7
+          },
+          "durability": null,
+          "price": 20
+        },
+        {
+          "level": -2,
+          "strength": 16,
+          "damage": {
+            "min": 1,
+            "max": 10
+          },
+          "durability": null,
+          "price": 26
+        },
+        {
+          "level": -1,
+          "strength": 15,
+          "damage": {
+            "min": 2,
+            "max": 13
+          },
+          "durability": null,
+          "price": 40
+        },
+        {
+          "level": 0,
+          "strength": 14,
+          "damage": {
+            "min": 3,
+            "max": 16
+          },
+          "durability": null,
+          "price": 80
+        },
+        {
+          "level": 1,
+          "strength": 13,
+          "damage": {
+            "min": 4,
+            "max": 19
+          },
+          "durability": 75,
+          "price": 160
+        },
+        {
+          "level": 2,
+          "strength": 12,
+          "damage": {
+            "min": 5,
+            "max": 22
+          },
+          "durability": 70,
+          "price": 240
+        },
+        {
+          "level": 3,
+          "strength": 11,
+          "damage": {
+            "min": 6,
+            "max": 25
+          },
+          "durability": 65,
+          "price": 320
+        },
+        {
+          "level": 4,
+          "strength": 10,
+          "damage": {
+            "min": 7,
+            "max": 28
+          },
+          "durability": 60,
+          "price": 400
+        },
+        {
+          "level": 5,
+          "strength": 9,
+          "damage": {
+            "min": 8,
+            "max": 31
+          },
+          "durability": 55,
+          "price": 480
+        },
+        {
+          "level": 6,
+          "strength": 8,
+          "damage": {
+            "min": 9,
+            "max": 34
+          },
+          "durability": 50,
+          "price": 560
+        },
+        {
+          "level": 7,
+          "strength": 7,
+          "damage": {
+            "min": 10,
+            "max": 37
+          },
+          "durability": 45,
+          "price": 640
+        },
+        {
+          "level": 8,
+          "strength": 6,
+          "damage": {
+            "min": 11,
+            "max": 40
+          },
+          "durability": 40,
+          "price": 720
+        },
+        {
+          "level": 9,
+          "strength": 5,
+          "damage": {
+            "min": 12,
+            "max": 43
+          },
+          "durability": 35,
+          "price": 800
+        },
+        {
+          "level": 10,
+          "strength": 4,
+          "damage": {
+            "min": 13,
+            "max": 46
+          },
+          "durability": 30,
+          "price": 880
+        }
+      ]
+    },
+    "items.weapon.melee.Longsword": {
+      "strength": 16,
+      "accuracy": 1,
+      "attackTime": 1,
+      "broken": {
+        "damage": {
+          "min": 4,
+          "max": 22
+        }
+      },
+      "levels": [
+        {
+          "level": -3,
+          "strength": 19,
+          "damage": {
+            "min": 1,
+            "max": 10
+          },
+          "durability": null,
+          "price": 40
+        },
+        {
+          "level": -2,
+          "strength": 18,
+          "damage": {
+            "min": 2,
+            "max": 14
+          },
+          "durability": null,
+          "price": 53
+        },
+        {
+          "level": -1,
+          "strength": 17,
+          "damage": {
+            "min": 3,
+            "max": 18
+          },
+          "durability": null,
+          "price": 80
+        },
+        {
+          "level": 0,
+          "strength": 16,
+          "damage": {
+            "min": 4,
+            "max": 22
+          },
+          "durability": null,
+          "price": 160
+        },
+        {
+          "level": 1,
+          "strength": 15,
+          "damage": {
+            "min": 5,
+            "max": 26
+          },
+          "durability": 75,
+          "price": 320
+        },
+        {
+          "level": 2,
+          "strength": 14,
+          "damage": {
+            "min": 6,
+            "max": 30
+          },
+          "durability": 70,
+          "price": 480
+        },
+        {
+          "level": 3,
+          "strength": 13,
+          "damage": {
+            "min": 7,
+            "max": 34
+          },
+          "durability": 65,
+          "price": 640
+        },
+        {
+          "level": 4,
+          "strength": 12,
+          "damage": {
+            "min": 8,
+            "max": 38
+          },
+          "durability": 60,
+          "price": 800
+        },
+        {
+          "level": 5,
+          "strength": 11,
+          "damage": {
+            "min": 9,
+            "max": 42
+          },
+          "durability": 55,
+          "price": 960
+        },
+        {
+          "level": 6,
+          "strength": 10,
+          "damage": {
+            "min": 10,
+            "max": 46
+          },
+          "durability": 50,
+          "price": 1120
+        },
+        {
+          "level": 7,
+          "strength": 9,
+          "damage": {
+            "min": 11,
+            "max": 50
+          },
+          "durability": 45,
+          "price": 1280
+        },
+        {
+          "level": 8,
+          "strength": 8,
+          "damage": {
+            "min": 12,
+            "max": 54
+          },
+          "durability": 40,
+          "price": 1440
+        },
+        {
+          "level": 9,
+          "strength": 7,
+          "damage": {
+            "min": 13,
+            "max": 58
+          },
+          "durability": 35,
+          "price": 1600
+        },
+        {
+          "level": 10,
+          "strength": 6,
+          "damage": {
+            "min": 14,
+            "max": 62
+          },
+          "durability": 30,
+          "price": 1760
+        }
+      ]
+    },
+    "items.weapon.melee.BattleAxe": {
+      "strength": 16,
+      "accuracy": 1.2,
+      "attackTime": 1,
+      "broken": {
+        "damage": {
+          "min": 4,
+          "max": 18
+        }
+      },
+      "levels": [
+        {
+          "level": -3,
+          "strength": 19,
+          "damage": {
+            "min": 1,
+            "max": 6
+          },
+          "durability": null,
+          "price": 40
+        },
+        {
+          "level": -2,
+          "strength": 18,
+          "damage": {
+            "min": 2,
+            "max": 10
+          },
+          "durability": null,
+          "price": 53
+        },
+        {
+          "level": -1,
+          "strength": 17,
+          "damage": {
+            "min": 3,
+            "max": 14
+          },
+          "durability": null,
+          "price": 80
+        },
+        {
+          "level": 0,
+          "strength": 16,
+          "damage": {
+            "min": 4,
+            "max": 18
+          },
+          "durability": null,
+          "price": 160
+        },
+        {
+          "level": 1,
+          "strength": 15,
+          "damage": {
+            "min": 5,
+            "max": 22
+          },
+          "durability": 75,
+          "price": 320
+        },
+        {
+          "level": 2,
+          "strength": 14,
+          "damage": {
+            "min": 6,
+            "max": 26
+          },
+          "durability": 70,
+          "price": 480
+        },
+        {
+          "level": 3,
+          "strength": 13,
+          "damage": {
+            "min": 7,
+            "max": 30
+          },
+          "durability": 65,
+          "price": 640
+        },
+        {
+          "level": 4,
+          "strength": 12,
+          "damage": {
+            "min": 8,
+            "max": 34
+          },
+          "durability": 60,
+          "price": 800
+        },
+        {
+          "level": 5,
+          "strength": 11,
+          "damage": {
+            "min": 9,
+            "max": 38
+          },
+          "durability": 55,
+          "price": 960
+        },
+        {
+          "level": 6,
+          "strength": 10,
+          "damage": {
+            "min": 10,
+            "max": 42
+          },
+          "durability": 50,
+          "price": 1120
+        },
+        {
+          "level": 7,
+          "strength": 9,
+          "damage": {
+            "min": 11,
+            "max": 46
+          },
+          "durability": 45,
+          "price": 1280
+        },
+        {
+          "level": 8,
+          "strength": 8,
+          "damage": {
+            "min": 12,
+            "max": 50
+          },
+          "durability": 40,
+          "price": 1440
+        },
+        {
+          "level": 9,
+          "strength": 7,
+          "damage": {
+            "min": 13,
+            "max": 54
+          },
+          "durability": 35,
+          "price": 1600
+        },
+        {
+          "level": 10,
+          "strength": 6,
+          "damage": {
+            "min": 14,
+            "max": 58
+          },
+          "durability": 30,
+          "price": 1760
+        }
+      ]
+    },
+    "items.weapon.melee.WarHammer": {
+      "strength": 18,
+      "accuracy": 1.2,
+      "attackTime": 1,
+      "broken": {
+        "damage": {
+          "min": 5,
+          "max": 24
+        }
+      },
+      "levels": [
+        {
+          "level": -3,
+          "strength": 21,
+          "damage": {
+            "min": 2,
+            "max": 9
+          },
+          "durability": null,
+          "price": 80
+        },
+        {
+          "level": -2,
+          "strength": 20,
+          "damage": {
+            "min": 3,
+            "max": 14
+          },
+          "durability": null,
+          "price": 106
+        },
+        {
+          "level": -1,
+          "strength": 19,
+          "damage": {
+            "min": 4,
+            "max": 19
+          },
+          "durability": null,
+          "price": 160
+        },
+        {
+          "level": 0,
+          "strength": 18,
+          "damage": {
+            "min": 5,
+            "max": 24
+          },
+          "durability": null,
+          "price": 320
+        },
+        {
+          "level": 1,
+          "strength": 17,
+          "damage": {
+            "min": 6,
+            "max": 29
+          },
+          "durability": 75,
+          "price": 640
+        },
+        {
+          "level": 2,
+          "strength": 16,
+          "damage": {
+            "min": 7,
+            "max": 34
+          },
+          "durability": 70,
+          "price": 960
+        },
+        {
+          "level": 3,
+          "strength": 15,
+          "damage": {
+            "min": 8,
+            "max": 39
+          },
+          "durability": 65,
+          "price": 1280
+        },
+        {
+          "level": 4,
+          "strength": 14,
+          "damage": {
+            "min": 9,
+            "max": 44
+          },
+          "durability": 60,
+          "price": 1600
+        },
+        {
+          "level": 5,
+          "strength": 13,
+          "damage": {
+            "min": 10,
+            "max": 49
+          },
+          "durability": 55,
+          "price": 1920
+        },
+        {
+          "level": 6,
+          "strength": 12,
+          "damage": {
+            "min": 11,
+            "max": 54
+          },
+          "durability": 50,
+          "price": 2240
+        },
+        {
+          "level": 7,
+          "strength": 11,
+          "damage": {
+            "min": 12,
+            "max": 59
+          },
+          "durability": 45,
+          "price": 2560
+        },
+        {
+          "level": 8,
+          "strength": 10,
+          "damage": {
+            "min": 13,
+            "max": 64
+          },
+          "durability": 40,
+          "price": 2880
+        },
+        {
+          "level": 9,
+          "strength": 9,
+          "damage": {
+            "min": 14,
+            "max": 69
+          },
+          "durability": 35,
+          "price": 3200
+        },
+        {
+          "level": 10,
+          "strength": 8,
+          "damage": {
+            "min": 15,
+            "max": 74
+          },
+          "durability": 30,
+          "price": 3520
+        }
+      ]
+    },
+    "items.weapon.melee.Glaive": {
+      "strength": 18,
+      "accuracy": 1,
+      "attackTime": 1,
+      "broken": {
+        "damage": {
+          "min": 5,
+          "max": 30
+        }
+      },
+      "levels": [
+        {
+          "level": -3,
+          "strength": 21,
+          "damage": {
+            "min": 2,
+            "max": 15
+          },
+          "durability": null,
+          "price": 80
+        },
+        {
+          "level": -2,
+          "strength": 20,
+          "damage": {
+            "min": 3,
+            "max": 20
+          },
+          "durability": null,
+          "price": 106
+        },
+        {
+          "level": -1,
+          "strength": 19,
+          "damage": {
+            "min": 4,
+            "max": 25
+          },
+          "durability": null,
+          "price": 160
+        },
+        {
+          "level": 0,
+          "strength": 18,
+          "damage": {
+            "min": 5,
+            "max": 30
+          },
+          "durability": null,
+          "price": 320
+        },
+        {
+          "level": 1,
+          "strength": 17,
+          "damage": {
+            "min": 6,
+            "max": 35
+          },
+          "durability": 75,
+          "price": 640
+        },
+        {
+          "level": 2,
+          "strength": 16,
+          "damage": {
+            "min": 7,
+            "max": 40
+          },
+          "durability": 70,
+          "price": 960
+        },
+        {
+          "level": 3,
+          "strength": 15,
+          "damage": {
+            "min": 8,
+            "max": 45
+          },
+          "durability": 65,
+          "price": 1280
+        },
+        {
+          "level": 4,
+          "strength": 14,
+          "damage": {
+            "min": 9,
+            "max": 50
+          },
+          "durability": 60,
+          "price": 1600
+        },
+        {
+          "level": 5,
+          "strength": 13,
+          "damage": {
+            "min": 10,
+            "max": 55
+          },
+          "durability": 55,
+          "price": 1920
+        },
+        {
+          "level": 6,
+          "strength": 12,
+          "damage": {
+            "min": 11,
+            "max": 60
+          },
+          "durability": 50,
+          "price": 2240
+        },
+        {
+          "level": 7,
+          "strength": 11,
+          "damage": {
+            "min": 12,
+            "max": 65
+          },
+          "durability": 45,
+          "price": 2560
+        },
+        {
+          "level": 8,
+          "strength": 10,
+          "damage": {
+            "min": 13,
+            "max": 70
+          },
+          "durability": 40,
+          "price": 2880
+        },
+        {
+          "level": 9,
+          "strength": 9,
+          "damage": {
+            "min": 14,
+            "max": 75
+          },
+          "durability": 35,
+          "price": 3200
+        },
+        {
+          "level": 10,
+          "strength": 8,
+          "damage": {
+            "min": 15,
+            "max": 80
+          },
+          "durability": 30,
+          "price": 3520
+        }
+      ]
+    }
+  },
+  "missiles": {
+    "items.weapon.missiles.Dart": {
+      "strength": 10,
+      "accuracy": 1,
+      "attackTime": 1,
+      "damage": {
+        "min": 1,
+        "max": 4
+      },
+      "price": 2,
+      "quantity": {
+        "min": 5,
+        "max": 14
+      },
+      "paralysis": null,
+      "cripple": null,
+      "burning": null,
+      "bleedingEqualsDamage": null,
+      "levels": null,
+      "broken": null
+    },
+    "items.weapon.missiles.Boomerang": {
+      "strength": 10,
+      "accuracy": 1,
+      "attackTime": 1,
+      "damage": {
+        "min": 1,
+        "max": 4
+      },
+      "price": 0,
+      "quantity": null,
+      "paralysis": null,
+      "cripple": null,
+      "burning": null,
+      "bleedingEqualsDamage": null,
+      "levels": [
+        {
+          "level": -3,
+          "strength": 10,
+          "damage": {
+            "min": 0,
+            "max": 0
+          },
+          "durability": null,
+          "price": 0
+        },
+        {
+          "level": -2,
+          "strength": 10,
+          "damage": {
+            "min": 0,
+            "max": 0
+          },
+          "durability": null,
+          "price": 0
+        },
+        {
+          "level": -1,
+          "strength": 10,
+          "damage": {
+            "min": 0,
+            "max": 2
+          },
+          "durability": null,
+          "price": 0
+        },
+        {
+          "level": 0,
+          "strength": 10,
+          "damage": {
+            "min": 1,
+            "max": 4
+          },
+          "durability": null,
+          "price": 0
+        },
+        {
+          "level": 1,
+          "strength": 10,
+          "damage": {
+            "min": 2,
+            "max": 6
+          },
+          "durability": 120,
+          "price": 0
+        },
+        {
+          "level": 2,
+          "strength": 10,
+          "damage": {
+            "min": 3,
+            "max": 8
+          },
+          "durability": 112,
+          "price": 0
+        },
+        {
+          "level": 3,
+          "strength": 10,
+          "damage": {
+            "min": 4,
+            "max": 10
+          },
+          "durability": 104,
+          "price": 0
+        },
+        {
+          "level": 4,
+          "strength": 10,
+          "damage": {
+            "min": 5,
+            "max": 12
+          },
+          "durability": 96,
+          "price": 0
+        },
+        {
+          "level": 5,
+          "strength": 10,
+          "damage": {
+            "min": 6,
+            "max": 14
+          },
+          "durability": 88,
+          "price": 0
+        },
+        {
+          "level": 6,
+          "strength": 10,
+          "damage": {
+            "min": 7,
+            "max": 16
+          },
+          "durability": 80,
+          "price": 0
+        },
+        {
+          "level": 7,
+          "strength": 10,
+          "damage": {
+            "min": 8,
+            "max": 18
+          },
+          "durability": 72,
+          "price": 0
+        },
+        {
+          "level": 8,
+          "strength": 10,
+          "damage": {
+            "min": 9,
+            "max": 20
+          },
+          "durability": 64,
+          "price": 0
+        },
+        {
+          "level": 9,
+          "strength": 10,
+          "damage": {
+            "min": 10,
+            "max": 22
+          },
+          "durability": 56,
+          "price": 0
+        },
+        {
+          "level": 10,
+          "strength": 10,
+          "damage": {
+            "min": 11,
+            "max": 24
+          },
+          "durability": 48,
+          "price": 0
+        }
+      ],
+      "broken": {
+        "damage": {
+          "min": 1,
+          "max": 4
+        }
+      }
+    },
+    "items.weapon.missiles.Shuriken": {
+      "strength": 13,
+      "accuracy": 1,
+      "attackTime": 0.5,
+      "damage": {
+        "min": 2,
+        "max": 6
+      },
+      "price": 15,
+      "quantity": {
+        "min": 5,
+        "max": 14
+      },
+      "paralysis": null,
+      "cripple": null,
+      "burning": null,
+      "bleedingEqualsDamage": null,
+      "levels": null,
+      "broken": null
+    },
+    "items.weapon.missiles.IncendiaryDart": {
+      "strength": 12,
+      "accuracy": 1,
+      "attackTime": 1,
+      "damage": {
+        "min": 1,
+        "max": 2
+      },
+      "price": 10,
+      "quantity": {
+        "min": 3,
+        "max": 5
+      },
+      "paralysis": null,
+      "cripple": null,
+      "burning": 8,
+      "bleedingEqualsDamage": null,
+      "levels": null,
+      "broken": null
+    },
+    "items.weapon.missiles.CurareDart": {
+      "strength": 14,
+      "accuracy": 1,
+      "attackTime": 1,
+      "damage": {
+        "min": 1,
+        "max": 3
+      },
+      "price": 12,
+      "quantity": {
+        "min": 2,
+        "max": 4
+      },
+      "paralysis": 3,
+      "cripple": null,
+      "burning": null,
+      "bleedingEqualsDamage": null,
+      "levels": null,
+      "broken": null
+    },
+    "items.weapon.missiles.Javelin": {
+      "strength": 15,
+      "accuracy": 1,
+      "attackTime": 1,
+      "damage": {
+        "min": 2,
+        "max": 15
+      },
+      "price": 15,
+      "quantity": {
+        "min": 5,
+        "max": 14
+      },
+      "paralysis": null,
+      "cripple": 10,
+      "burning": null,
+      "bleedingEqualsDamage": null,
+      "levels": null,
+      "broken": null
+    },
+    "items.weapon.missiles.Tamahawk": {
+      "strength": 17,
+      "accuracy": 1,
+      "attackTime": 1,
+      "damage": {
+        "min": 4,
+        "max": 20
+      },
+      "price": 20,
+      "quantity": {
+        "min": 5,
+        "max": 11
+      },
+      "paralysis": null,
+      "cripple": null,
+      "burning": null,
+      "bleedingEqualsDamage": true,
+      "levels": null,
+      "broken": null
+    }
+  },
+  "armors": {
+    "items.armor.ClothArmor": {
+      "strength": 9,
+      "broken": {
+        "blocks": 2
+      },
+      "levels": [
+        {
+          "level": -3,
+          "strength": 12,
+          "blocks": 0,
+          "blocksWithGlyph": 0,
+          "durability": null,
+          "price": 2
+        },
+        {
+          "level": -2,
+          "strength": 11,
+          "blocks": 0,
+          "blocksWithGlyph": 1,
+          "durability": null,
+          "price": 3
+        },
+        {
+          "level": -1,
+          "strength": 10,
+          "blocks": 1,
+          "blocksWithGlyph": 2,
+          "durability": null,
+          "price": 5
+        },
+        {
+          "level": 0,
+          "strength": 9,
+          "blocks": 2,
+          "blocksWithGlyph": 3,
+          "durability": null,
+          "price": 10
+        },
+        {
+          "level": 1,
+          "strength": 8,
+          "blocks": 3,
+          "blocksWithGlyph": 4,
+          "durability": 90,
+          "price": 20
+        },
+        {
+          "level": 2,
+          "strength": 7,
+          "blocks": 4,
+          "blocksWithGlyph": 5,
+          "durability": 84,
+          "price": 30
+        },
+        {
+          "level": 3,
+          "strength": 6,
+          "blocks": 5,
+          "blocksWithGlyph": 6,
+          "durability": 78,
+          "price": 40
+        },
+        {
+          "level": 4,
+          "strength": 5,
+          "blocks": 6,
+          "blocksWithGlyph": 7,
+          "durability": 72,
+          "price": 50
+        },
+        {
+          "level": 5,
+          "strength": 4,
+          "blocks": 7,
+          "blocksWithGlyph": 8,
+          "durability": 66,
+          "price": 60
+        },
+        {
+          "level": 6,
+          "strength": 3,
+          "blocks": 8,
+          "blocksWithGlyph": 9,
+          "durability": 60,
+          "price": 70
+        },
+        {
+          "level": 7,
+          "strength": 2,
+          "blocks": 9,
+          "blocksWithGlyph": 10,
+          "durability": 54,
+          "price": 80
+        },
+        {
+          "level": 8,
+          "strength": 1,
+          "blocks": 10,
+          "blocksWithGlyph": 11,
+          "durability": 48,
+          "price": 90
+        },
+        {
+          "level": 9,
+          "strength": 0,
+          "blocks": 11,
+          "blocksWithGlyph": 12,
+          "durability": 42,
+          "price": 100
+        },
+        {
+          "level": 10,
+          "strength": -1,
+          "blocks": 12,
+          "blocksWithGlyph": 13,
+          "durability": 36,
+          "price": 110
+        }
+      ]
+    },
+    "items.armor.LeatherArmor": {
+      "strength": 11,
+      "broken": {
+        "blocks": 4
+      },
+      "levels": [
+        {
+          "level": -3,
+          "strength": 14,
+          "blocks": 0,
+          "blocksWithGlyph": 0,
+          "durability": null,
+          "price": 5
+        },
+        {
+          "level": -2,
+          "strength": 13,
+          "blocks": 0,
+          "blocksWithGlyph": 2,
+          "durability": null,
+          "price": 6
+        },
+        {
+          "level": -1,
+          "strength": 12,
+          "blocks": 2,
+          "blocksWithGlyph": 4,
+          "durability": null,
+          "price": 10
+        },
+        {
+          "level": 0,
+          "strength": 11,
+          "blocks": 4,
+          "blocksWithGlyph": 6,
+          "durability": null,
+          "price": 20
+        },
+        {
+          "level": 1,
+          "strength": 10,
+          "blocks": 6,
+          "blocksWithGlyph": 8,
+          "durability": 90,
+          "price": 40
+        },
+        {
+          "level": 2,
+          "strength": 9,
+          "blocks": 8,
+          "blocksWithGlyph": 10,
+          "durability": 84,
+          "price": 60
+        },
+        {
+          "level": 3,
+          "strength": 8,
+          "blocks": 10,
+          "blocksWithGlyph": 12,
+          "durability": 78,
+          "price": 80
+        },
+        {
+          "level": 4,
+          "strength": 7,
+          "blocks": 12,
+          "blocksWithGlyph": 14,
+          "durability": 72,
+          "price": 100
+        },
+        {
+          "level": 5,
+          "strength": 6,
+          "blocks": 14,
+          "blocksWithGlyph": 16,
+          "durability": 66,
+          "price": 120
+        },
+        {
+          "level": 6,
+          "strength": 5,
+          "blocks": 16,
+          "blocksWithGlyph": 18,
+          "durability": 60,
+          "price": 140
+        },
+        {
+          "level": 7,
+          "strength": 4,
+          "blocks": 18,
+          "blocksWithGlyph": 20,
+          "durability": 54,
+          "price": 160
+        },
+        {
+          "level": 8,
+          "strength": 3,
+          "blocks": 20,
+          "blocksWithGlyph": 22,
+          "durability": 48,
+          "price": 180
+        },
+        {
+          "level": 9,
+          "strength": 2,
+          "blocks": 22,
+          "blocksWithGlyph": 24,
+          "durability": 42,
+          "price": 200
+        },
+        {
+          "level": 10,
+          "strength": 1,
+          "blocks": 24,
+          "blocksWithGlyph": 26,
+          "durability": 36,
+          "price": 220
+        }
+      ]
+    },
+    "items.armor.MailArmor": {
+      "strength": 13,
+      "broken": {
+        "blocks": 6
+      },
+      "levels": [
+        {
+          "level": -3,
+          "strength": 16,
+          "blocks": 0,
+          "blocksWithGlyph": 0,
+          "durability": null,
+          "price": 10
+        },
+        {
+          "level": -2,
+          "strength": 15,
+          "blocks": 0,
+          "blocksWithGlyph": 3,
+          "durability": null,
+          "price": 13
+        },
+        {
+          "level": -1,
+          "strength": 14,
+          "blocks": 3,
+          "blocksWithGlyph": 6,
+          "durability": null,
+          "price": 20
+        },
+        {
+          "level": 0,
+          "strength": 13,
+          "blocks": 6,
+          "blocksWithGlyph": 9,
+          "durability": null,
+          "price": 40
+        },
+        {
+          "level": 1,
+          "strength": 12,
+          "blocks": 9,
+          "blocksWithGlyph": 12,
+          "durability": 90,
+          "price": 80
+        },
+        {
+          "level": 2,
+          "strength": 11,
+          "blocks": 12,
+          "blocksWithGlyph": 15,
+          "durability": 84,
+          "price": 120
+        },
+        {
+          "level": 3,
+          "strength": 10,
+          "blocks": 15,
+          "blocksWithGlyph": 18,
+          "durability": 78,
+          "price": 160
+        },
+        {
+          "level": 4,
+          "strength": 9,
+          "blocks": 18,
+          "blocksWithGlyph": 21,
+          "durability": 72,
+          "price": 200
+        },
+        {
+          "level": 5,
+          "strength": 8,
+          "blocks": 21,
+          "blocksWithGlyph": 24,
+          "durability": 66,
+          "price": 240
+        },
+        {
+          "level": 6,
+          "strength": 7,
+          "blocks": 24,
+          "blocksWithGlyph": 27,
+          "durability": 60,
+          "price": 280
+        },
+        {
+          "level": 7,
+          "strength": 6,
+          "blocks": 27,
+          "blocksWithGlyph": 30,
+          "durability": 54,
+          "price": 320
+        },
+        {
+          "level": 8,
+          "strength": 5,
+          "blocks": 30,
+          "blocksWithGlyph": 33,
+          "durability": 48,
+          "price": 360
+        },
+        {
+          "level": 9,
+          "strength": 4,
+          "blocks": 33,
+          "blocksWithGlyph": 36,
+          "durability": 42,
+          "price": 400
+        },
+        {
+          "level": 10,
+          "strength": 3,
+          "blocks": 36,
+          "blocksWithGlyph": 39,
+          "durability": 36,
+          "price": 440
+        }
+      ]
+    },
+    "items.armor.ScaleArmor": {
+      "strength": 15,
+      "broken": {
+        "blocks": 8
+      },
+      "levels": [
+        {
+          "level": -3,
+          "strength": 18,
+          "blocks": 0,
+          "blocksWithGlyph": 0,
+          "durability": null,
+          "price": 20
+        },
+        {
+          "level": -2,
+          "strength": 17,
+          "blocks": 0,
+          "blocksWithGlyph": 4,
+          "durability": null,
+          "price": 26
+        },
+        {
+          "level": -1,
+          "strength": 16,
+          "blocks": 4,
+          "blocksWithGlyph": 8,
+          "durability": null,
+          "price": 40
+        },
+        {
+          "level": 0,
+          "strength": 15,
+          "blocks": 8,
+          "blocksWithGlyph": 12,
+          "durability": null,
+          "price": 80
+        },
+        {
+          "level": 1,
+          "strength": 14,
+          "blocks": 12,
+          "blocksWithGlyph": 16,
+          "durability": 90,
+          "price": 160
+        },
+        {
+          "level": 2,
+          "strength": 13,
+          "blocks": 16,
+          "blocksWithGlyph": 20,
+          "durability": 84,
+          "price": 240
+        },
+        {
+          "level": 3,
+          "strength": 12,
+          "blocks": 20,
+          "blocksWithGlyph": 24,
+          "durability": 78,
+          "price": 320
+        },
+        {
+          "level": 4,
+          "strength": 11,
+          "blocks": 24,
+          "blocksWithGlyph": 28,
+          "durability": 72,
+          "price": 400
+        },
+        {
+          "level": 5,
+          "strength": 10,
+          "blocks": 28,
+          "blocksWithGlyph": 32,
+          "durability": 66,
+          "price": 480
+        },
+        {
+          "level": 6,
+          "strength": 9,
+          "blocks": 32,
+          "blocksWithGlyph": 36,
+          "durability": 60,
+          "price": 560
+        },
+        {
+          "level": 7,
+          "strength": 8,
+          "blocks": 36,
+          "blocksWithGlyph": 40,
+          "durability": 54,
+          "price": 640
+        },
+        {
+          "level": 8,
+          "strength": 7,
+          "blocks": 40,
+          "blocksWithGlyph": 44,
+          "durability": 48,
+          "price": 720
+        },
+        {
+          "level": 9,
+          "strength": 6,
+          "blocks": 44,
+          "blocksWithGlyph": 48,
+          "durability": 42,
+          "price": 800
+        },
+        {
+          "level": 10,
+          "strength": 5,
+          "blocks": 48,
+          "blocksWithGlyph": 52,
+          "durability": 36,
+          "price": 880
+        }
+      ]
+    },
+    "items.armor.PlateArmor": {
+      "strength": 17,
+      "broken": {
+        "blocks": 10
+      },
+      "levels": [
+        {
+          "level": -3,
+          "strength": 20,
+          "blocks": 0,
+          "blocksWithGlyph": 0,
+          "durability": null,
+          "price": 40
+        },
+        {
+          "level": -2,
+          "strength": 19,
+          "blocks": 0,
+          "blocksWithGlyph": 5,
+          "durability": null,
+          "price": 53
+        },
+        {
+          "level": -1,
+          "strength": 18,
+          "blocks": 5,
+          "blocksWithGlyph": 10,
+          "durability": null,
+          "price": 80
+        },
+        {
+          "level": 0,
+          "strength": 17,
+          "blocks": 10,
+          "blocksWithGlyph": 15,
+          "durability": null,
+          "price": 160
+        },
+        {
+          "level": 1,
+          "strength": 16,
+          "blocks": 15,
+          "blocksWithGlyph": 20,
+          "durability": 90,
+          "price": 320
+        },
+        {
+          "level": 2,
+          "strength": 15,
+          "blocks": 20,
+          "blocksWithGlyph": 25,
+          "durability": 84,
+          "price": 480
+        },
+        {
+          "level": 3,
+          "strength": 14,
+          "blocks": 25,
+          "blocksWithGlyph": 30,
+          "durability": 78,
+          "price": 640
+        },
+        {
+          "level": 4,
+          "strength": 13,
+          "blocks": 30,
+          "blocksWithGlyph": 35,
+          "durability": 72,
+          "price": 800
+        },
+        {
+          "level": 5,
+          "strength": 12,
+          "blocks": 35,
+          "blocksWithGlyph": 40,
+          "durability": 66,
+          "price": 960
+        },
+        {
+          "level": 6,
+          "strength": 11,
+          "blocks": 40,
+          "blocksWithGlyph": 45,
+          "durability": 60,
+          "price": 1120
+        },
+        {
+          "level": 7,
+          "strength": 10,
+          "blocks": 45,
+          "blocksWithGlyph": 50,
+          "durability": 54,
+          "price": 1280
+        },
+        {
+          "level": 8,
+          "strength": 9,
+          "blocks": 50,
+          "blocksWithGlyph": 55,
+          "durability": 48,
+          "price": 1440
+        },
+        {
+          "level": 9,
+          "strength": 8,
+          "blocks": 55,
+          "blocksWithGlyph": 60,
+          "durability": 42,
+          "price": 1600
+        },
+        {
+          "level": 10,
+          "strength": 7,
+          "blocks": 60,
+          "blocksWithGlyph": 65,
+          "durability": 36,
+          "price": 1760
+        }
+      ]
+    }
+  },
+  "classArmors": {
+    "items.armor.WarriorArmor": {
+      "healthCost": 0.3333333333333333,
+      "minimumHealth": 3,
+      "paralysis": 3,
+      "burning": null,
+      "roots": null,
+      "blindness": null,
+      "fury": true,
+      "hitsEveryEnemy": null
+    },
+    "items.armor.MageArmor": {
+      "healthCost": 0.3333333333333333,
+      "minimumHealth": 3,
+      "paralysis": null,
+      "burning": 8,
+      "roots": 3,
+      "blindness": null,
+      "fury": null,
+      "hitsEveryEnemy": null
+    },
+    "items.armor.RogueArmor": {
+      "healthCost": 0.3333333333333333,
+      "minimumHealth": 3,
+      "paralysis": null,
+      "burning": null,
+      "roots": null,
+      "blindness": 2,
+      "fury": null,
+      "hitsEveryEnemy": null
+    },
+    "items.armor.HuntressArmor": {
+      "healthCost": 0.3333333333333333,
+      "minimumHealth": 3,
+      "paralysis": null,
+      "burning": null,
+      "roots": null,
+      "blindness": null,
+      "fury": null,
+      "hitsEveryEnemy": true
+    }
+  },
+  "madeFrom": [
+    {
+      "source": "items.armor.ClothArmor",
+      "levels": [
+        {
+          "level": 0,
+          "strength": 9,
+          "blocks": 2
+        },
+        {
+          "level": 1,
+          "strength": 8,
+          "blocks": 3
+        },
+        {
+          "level": 2,
+          "strength": 7,
+          "blocks": 4
+        },
+        {
+          "level": 3,
+          "strength": 6,
+          "blocks": 5
+        }
+      ]
+    },
+    {
+      "source": "items.armor.LeatherArmor",
+      "levels": [
+        {
+          "level": 0,
+          "strength": 11,
+          "blocks": 4
+        },
+        {
+          "level": 1,
+          "strength": 10,
+          "blocks": 6
+        },
+        {
+          "level": 2,
+          "strength": 9,
+          "blocks": 8
+        },
+        {
+          "level": 3,
+          "strength": 8,
+          "blocks": 10
+        }
+      ]
+    },
+    {
+      "source": "items.armor.MailArmor",
+      "levels": [
+        {
+          "level": 0,
+          "strength": 13,
+          "blocks": 6
+        },
+        {
+          "level": 1,
+          "strength": 12,
+          "blocks": 9
+        },
+        {
+          "level": 2,
+          "strength": 11,
+          "blocks": 12
+        },
+        {
+          "level": 3,
+          "strength": 10,
+          "blocks": 15
+        }
+      ]
+    },
+    {
+      "source": "items.armor.ScaleArmor",
+      "levels": [
+        {
+          "level": 0,
+          "strength": 15,
+          "blocks": 8
+        },
+        {
+          "level": 1,
+          "strength": 14,
+          "blocks": 12
+        },
+        {
+          "level": 2,
+          "strength": 13,
+          "blocks": 16
+        },
+        {
+          "level": 3,
+          "strength": 12,
+          "blocks": 20
+        }
+      ]
+    },
+    {
+      "source": "items.armor.PlateArmor",
+      "levels": [
+        {
+          "level": 0,
+          "strength": 17,
+          "blocks": 10
+        },
+        {
+          "level": 1,
+          "strength": 16,
+          "blocks": 15
+        },
+        {
+          "level": 2,
+          "strength": 15,
+          "blocks": 20
+        },
+        {
+          "level": 3,
+          "strength": 14,
+          "blocks": 25
+        }
+      ]
+    }
+  ],
+  "starting": [
+    {
+      "heroClass": "WARRIOR",
+      "items": [
+        {
+          "item": "items.weapon.melee.ShortSword",
+          "quantity": 1
+        },
+        {
+          "item": "items.armor.ClothArmor",
+          "quantity": 1
+        },
+        {
+          "item": "items.weapon.missiles.Dart",
+          "quantity": 8
+        }
+      ]
+    },
+    {
+      "heroClass": "MAGE",
+      "items": [
+        {
+          "item": "items.weapon.melee.Knuckles",
+          "quantity": 1
+        },
+        {
+          "item": "items.armor.ClothArmor",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "heroClass": "ROGUE",
+      "items": [
+        {
+          "item": "items.weapon.melee.Dagger",
+          "quantity": 1
+        },
+        {
+          "item": "items.armor.ClothArmor",
+          "quantity": 1
+        },
+        {
+          "item": "items.weapon.missiles.Dart",
+          "quantity": 8
+        }
+      ]
+    },
+    {
+      "heroClass": "HUNTRESS",
+      "items": [
+        {
+          "item": "items.weapon.melee.Dagger",
+          "quantity": 1
+        },
+        {
+          "item": "items.armor.ClothArmor",
+          "quantity": 1
+        },
+        {
+          "item": "items.weapon.missiles.Boomerang",
+          "quantity": 1
+        }
+      ]
+    }
+  ],
+  "shops": [
+    {
+      "item": "items.armor.LeatherArmor",
+      "depth": 6,
+      "price": 200,
+      "always": true
+    },
+    {
+      "item": "items.weapon.melee.Quarterstaff",
+      "depth": 6,
+      "price": 400,
+      "always": false
+    },
+    {
+      "item": "items.weapon.melee.Spear",
+      "depth": 6,
+      "price": 400,
+      "always": false
+    },
+    {
+      "item": "items.armor.MailArmor",
+      "depth": 11,
+      "price": 600,
+      "always": true
+    },
+    {
+      "item": "items.weapon.melee.Mace",
+      "depth": 11,
+      "price": 1200,
+      "always": false
+    },
+    {
+      "item": "items.weapon.melee.Sword",
+      "depth": 11,
+      "price": 1200,
+      "always": false
+    },
+    {
+      "item": "items.armor.ScaleArmor",
+      "depth": 16,
+      "price": 1600,
+      "always": true
+    },
+    {
+      "item": "items.weapon.melee.BattleAxe",
+      "depth": 16,
+      "price": 3200,
+      "always": false
+    },
+    {
+      "item": "items.weapon.melee.Longsword",
+      "depth": 16,
+      "price": 3200,
+      "always": false
+    },
+    {
+      "item": "items.armor.PlateArmor",
+      "depth": 21,
+      "price": 4000,
+      "always": false
+    },
+    {
+      "item": "items.weapon.melee.Glaive",
+      "depth": 21,
+      "price": 8000,
+      "always": false
+    },
+    {
+      "item": "items.weapon.melee.WarHammer",
+      "depth": 21,
+      "price": 8000,
+      "always": false
+    }
+  ],
+  "buffSources": [
+    {
+      "buff": "actors.buffs.Burning",
+      "from": "items.weapon.missiles.IncendiaryDart",
+      "turns": {
+        "min": 8,
+        "max": 8
+      },
+      "chance": 1,
+      "sampled": false,
+      "condition": null,
+      "strength": null,
+      "byLevel": null
+    },
+    {
+      "buff": "actors.buffs.Paralysis",
+      "from": "items.weapon.missiles.CurareDart",
+      "turns": {
+        "min": 3,
+        "max": 3
+      },
+      "chance": 1,
+      "sampled": false,
+      "condition": null,
+      "strength": null,
+      "byLevel": null
+    },
+    {
+      "buff": "actors.buffs.Cripple",
+      "from": "items.weapon.missiles.Javelin",
+      "turns": {
+        "min": 10,
+        "max": 10
+      },
+      "chance": 1,
+      "sampled": false,
+      "condition": null,
+      "strength": null,
+      "byLevel": null
+    },
+    {
+      "buff": "actors.buffs.Bleeding",
+      "from": "items.weapon.missiles.Tamahawk",
+      "turns": null,
+      "chance": 1,
+      "sampled": false,
+      "condition": {
+        "draft": "equipment",
+        "key": "bleedingFromDamage"
+      },
+      "strength": null,
+      "byLevel": null
+    },
+    {
+      "buff": "actors.buffs.Paralysis",
+      "from": "items.armor.WarriorArmor",
+      "turns": {
+        "min": 3,
+        "max": 3
+      },
+      "chance": 1,
+      "sampled": false,
+      "condition": null,
+      "strength": null,
+      "byLevel": null
+    },
+    {
+      "buff": "actors.buffs.Fury",
+      "from": "items.armor.WarriorArmor",
+      "turns": null,
+      "chance": 1,
+      "sampled": false,
+      "condition": {
+        "draft": "equipment",
+        "key": "furyCondition"
+      },
+      "strength": null,
+      "byLevel": null
+    },
+    {
+      "buff": "actors.buffs.Burning",
+      "from": "items.armor.MageArmor",
+      "turns": {
+        "min": 8,
+        "max": 8
+      },
+      "chance": 1,
+      "sampled": false,
+      "condition": null,
+      "strength": null,
+      "byLevel": null
+    },
+    {
+      "buff": "actors.buffs.Roots",
+      "from": "items.armor.MageArmor",
+      "turns": {
+        "min": 3,
+        "max": 3
+      },
+      "chance": 1,
+      "sampled": false,
+      "condition": null,
+      "strength": null,
+      "byLevel": null
+    },
+    {
+      "buff": "actors.buffs.Blindness",
+      "from": "items.armor.RogueArmor",
+      "turns": {
+        "min": 2,
+        "max": 2
+      },
+      "chance": 1,
+      "sampled": false,
+      "condition": null,
+      "strength": null,
+      "byLevel": null
+    }
+  ]
+}
