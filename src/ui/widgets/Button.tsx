@@ -16,6 +16,8 @@ export interface ButtonProps {
   readonly icon?: SheetRect;
   /** 按钮里没有文字时必须给 */
   readonly label?: string;
+  /** 补充说明这个按钮的元素的 id */
+  readonly describedBy?: string | undefined;
   readonly tone?: 'highlighted' | undefined;
   readonly autofocus?: boolean;
   /** 不放默认的点击声，原版不是 RedButton 的部件用 */
@@ -39,6 +41,7 @@ export function Button(props: ButtonProps) {
       disabled={props.disabled}
       autofocus={props.autofocus}
       aria-label={props.label}
+      aria-describedby={props.describedBy}
       aria-keyshortcuts={props.onLongPress === undefined ? undefined : 'Shift+Enter'}
       {...handlers}
     >

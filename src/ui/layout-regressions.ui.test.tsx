@@ -18,6 +18,7 @@ import { windowContent } from './DungeonUi';
 import { t as hudText } from './hud/i18n';
 import { LootIndicator } from './hud/LootIndicator';
 import { StartScene } from './pages/StartScene';
+import { LanguageList } from './windows/LanguageList';
 import { covered, scrollbars } from './testing/checks';
 import { onCleanUp, press, setUp, settle, show, showHud, startGame } from './testing/env';
 import type { Viewport } from './testing/viewports';
@@ -289,4 +290,21 @@ test('存档一直卡住时提示能关掉，下次存档再出现', async () =>
   vi.useRealTimers();
   flush();
   expect(height()).toBeGreaterThan(0);
+});
+
+test('语言列表里「未经母语者审校」只在最后写一次，名字后面只放星号', async () => {
+  setUp(PHONE, 'zh-Hans');
+  show(() => <LanguageList inGame={false} onBack={none} />);
+  await settle();
+  const note = document.querySelector('.pd-languages-note')!;
+  expect(note.textContent).toBe('* 部分译文未经母语者审校');
+  expect(note.previousElementSibling?.tagName).toBe('BUTTON');
+  const marked = [...document.querySelectorAll('.pd-languages button[aria-describedby]')];
+  expect(marked.length, '前提').toBeGreaterThan(0);
+  for (const button of marked) {
+    expect(button.getAttribute('aria-describedby')).toBe(note.id);
+    expect(button.querySelector('[aria-hidden="true"]')?.textContent).toBe('\u2060*');
+    expect(button.querySelector('bdi')?.textContent).not.toContain('*');
+    expect(button.textContent).not.toContain('审校');
+  }
 });

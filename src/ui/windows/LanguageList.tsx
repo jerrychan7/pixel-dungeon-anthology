@@ -1,6 +1,6 @@
 // 设置窗口里选语言的列表，只列英文和有译文的语言。原版没有这一项。新写的。
 
-import { createSignal, For, Show } from 'solid-js';
+import { createSignal, createUniqueId, For, Show } from 'solid-js';
 import { GameInput } from '@logic/GameInput';
 import type { LanguageCode } from '@shared/languages';
 import { blockPage } from '../block-page';
@@ -31,6 +31,7 @@ export function LanguageList(props: {
 }) {
   const [busy, setBusy] = createSignal(false);
   const [failed, setFailed] = createSignal(false);
+  const noteId = createUniqueId();
   const choose = (code: LanguageCode) => {
     if (code === wantedLanguage()) {
       props.onBack();
@@ -54,18 +55,27 @@ export function LanguageList(props: {
             <Button
               tone={code === wantedLanguage() ? 'highlighted' : undefined}
               disabled={busy()}
+              describedBy={isUnreviewed(code) ? noteId : undefined}
               onClick={() => {
                 choose(code);
               }}
             >
               <bdi lang={code}>{languageLabel(code, percent)}</bdi>
               <Show when={isUnreviewed(code)}>
-                <small>{t('Language.unreviewed')}</small>
+                {/* 星号放在 <bdi> 外面，跟着界面的方向排在名字后面。U+2060 让它不单独换到下一行。
+                    读屏软件不念星号，念按钮的说明，也就是列表最后那一句。 */}
+                <span aria-hidden="true">{'\u2060*'}</span>
               </Show>
             </Button>
           );
         }}
       </For>
+      <Show when={choices.some((choice) => isUnreviewed(choice.code))}>
+        <p class="pd-languages-note" id={noteId}>
+          <span aria-hidden="true">* </span>
+          {t('Language.unreviewed')}
+        </p>
+      </Show>
       <Show when={failed()}>
         <p role="alert">{t('Language.saveFailed')}</p>
       </Show>

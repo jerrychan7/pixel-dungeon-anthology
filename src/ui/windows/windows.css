@@ -154,17 +154,15 @@
   gap: calc(var(--px) * 2);
 }
 
-/* 语言名字下面的小字另起一行，放不下时换行。 */
-.pd-languages small {
-  display: block;
-  font: var(--text-caption);
-  white-space: normal;
-}
-
-/* 「没有换成」那一句占满一行。 */
+/* 解释星号的小字和「没有换成」那一句都占满一行。 */
 .pd-languages p {
   grid-column: 1 / -1;
   margin: 0;
+}
+
+.pd-languages .pd-languages-note {
+  font: var(--text-caption);
+  text-align: center;
 }
 
 .pd-zoom {
