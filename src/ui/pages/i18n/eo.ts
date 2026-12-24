@@ -72,5 +72,8 @@ export default {
     badges: 'Ordenoj',
     about: 'Pri',
     settings: 'Agordoj',
+    exit: 'Eliri el la ludo',
+    stay: 'Resti',
+    leaveAnyway: 'Tamen foriri',
   },
 } satisfies Translation<typeof en, 'eo'>;

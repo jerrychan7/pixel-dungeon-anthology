@@ -70,5 +70,8 @@ export default {
     badges: 'الشارات',
     about: 'حول اللعبة',
     settings: 'إعدادات',
+    exit: 'مغادرة اللعبة',
+    stay: 'البقاء',
+    leaveAnyway: 'المغادرة على أي حال',
   },
 } satisfies Translation<typeof en, 'ar'>;

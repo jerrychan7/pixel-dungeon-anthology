@@ -71,5 +71,8 @@ export default {
     badges: 'Lencana',
     about: 'Tentang',
     settings: 'Pengaturan',
+    exit: 'Keluar Game',
+    stay: 'Tetap di sini',
+    leaveAnyway: 'Tetap keluar',
   },
 } satisfies Translation<typeof en, 'id'>;

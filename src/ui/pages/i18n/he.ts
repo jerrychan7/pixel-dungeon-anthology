@@ -70,5 +70,8 @@ export default {
     badges: 'עיטורים',
     about: 'אודות',
     settings: 'הגדרות',
+    exit: 'יציאה מהמשחק',
+    stay: 'להישאר',
+    leaveAnyway: 'לצאת בכל זאת',
   },
 } satisfies Translation<typeof en, 'he'>;

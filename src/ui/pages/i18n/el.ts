@@ -64,5 +64,8 @@ export default {
     badges: 'Παράσημα',
     about: 'Σχετικά',
     settings: 'Ρυθμίσεις',
+    exit: 'Έξοδος',
+    stay: 'Μείνε',
+    leaveAnyway: 'Έξοδος ούτως ή άλλως',
   },
 } satisfies Translation<typeof en, 'el'>;

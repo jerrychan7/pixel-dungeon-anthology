@@ -1,6 +1,6 @@
 // 标题页。打开网页先到这里。
 // 换语言时这一页不拆掉重建，只把字换掉，淡入不重放，火把接着烧。
-// 原版的退出按钮网页版不放；左上角的两个按钮打开设置和语言列表。两个火把画在一块小画布上，见 Torches.tsx。
+// 右上角的退出按钮回网站首页，见 TitleExit.tsx；左上角的两个按钮打开设置和语言列表。两个火把画在一块小画布上，见 Torches.tsx。
 // 对应 [TitleScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/TitleScene.java#TitleScene,TXT_PLAY,TXT_HIGHSCORES,TXT_BADGES,TXT_ABOUT,create,placeTorch,DashboardItem,SIZE,IMAGE_SIZE,image,label,createChildren,layout,onTouchDown,onTouchUp)。
 // 对应 [PrefsButton.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/PrefsButton.java#PrefsButton,image,createChildren,layout,onTouchDown,onTouchUp,onClick)。
 // 语言按钮原版没有，加在设置按钮旁边，位置照 Easier Sprouted PD 的 [TitleScene.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java#create)。
@@ -26,6 +26,7 @@ import { t as uiText } from '../i18n';
 import { WindowHost } from '../windows/WindowHost';
 import { WndSettings } from '../windows/WndSettings';
 import { LanguageButton } from './LanguageButton';
+import { TitleExit } from './TitleExit';
 import { fitScale, focusPage, listenEscape } from './page-frame';
 import { Torches } from './Torches';
 import '../widgets/widgets.css';
@@ -118,6 +119,7 @@ export function TitleScene(props: {
           });
         }}
       />
+      <TitleExit stack={stack} />
       <p class="pd-version">
         <bdi dir="ltr">{VERSION}</bdi>
       </p>

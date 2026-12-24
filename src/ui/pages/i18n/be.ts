@@ -72,5 +72,8 @@ export default {
     badges: 'Медалі',
     about: 'Аб гульні',
     settings: 'Налады',
+    exit: 'Выйсці',
+    stay: 'Застацца',
+    leaveAnyway: 'Усё адно выйсці',
   },
 } satisfies Translation<typeof en, 'be'>;

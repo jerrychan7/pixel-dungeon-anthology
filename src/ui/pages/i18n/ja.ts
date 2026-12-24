@@ -71,5 +71,8 @@ export default {
     badges: 'バッジ',
     about: '情報',
     settings: '設定',
+    exit: 'ゲーム終了',
+    stay: 'とどまる',
+    leaveAnyway: 'それでも離れる',
   },
 } satisfies Translation<typeof en, 'ja'>;

@@ -71,5 +71,8 @@ export default {
     badges: 'Emblem',
     about: 'Om',
     settings: 'Inställningar',
+    exit: 'Avsluta spelet',
+    stay: 'Stanna',
+    leaveAnyway: 'Lämna ändå',
   },
 } satisfies Translation<typeof en, 'sv'>;

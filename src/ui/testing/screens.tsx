@@ -26,6 +26,7 @@ import { vi } from 'vitest';
 import { appSettings } from '../app-settings';
 import { BottomNotices } from '../BottomNotices';
 import { FAILURE } from '../failure-messages';
+import { setSaveFlush } from '../save-wait';
 import { failed, type StartupState } from '../startup';
 import { StartupPhase } from '../StartupPhase';
 import type { Session, WindowData } from '../game-session';
@@ -252,7 +253,22 @@ function otherPages(): Screen[] {
     outsideDungeon(unlockBadges);
   };
   return [
-    page('标题页', ['TitleScene', 'LanguageButton'], title),
+    page('标题页', ['TitleScene', 'LanguageButton', 'ExitButton', 'TitleExit'], title),
+    page('退出时存档没写成', 'WndDialog', title, {
+      after: async () => {
+        setSaveFlush(() => Promise.reject(new Error('满了')));
+        onCleanUp(() => {
+          setSaveFlush(() => Promise.resolve());
+        });
+        await click('.pd-exit');
+        await vi.waitFor(() => {
+          if (document.querySelector('.pd-window') === null) {
+            throw new Error('窗口还没开');
+          }
+        });
+        await settle();
+      },
+    }),
     page('语言按钮打开的语言列表', ['LanguageList', 'LanguageName'], title, {
       after: () => click('.pd-lang'),
     }),

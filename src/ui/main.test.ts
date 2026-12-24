@@ -12,6 +12,7 @@ vi.mock('./app-settings', () => ({ appSettings: {} }));
 vi.mock('./audio', () => ({ startAudio: () => {} }));
 vi.mock('./offline-session', () => ({ keepForOffline: () => {} }));
 vi.mock('./language-session', () => ({ startLanguage: () => null }));
+vi.mock('./leave-site', () => ({ holdLeaveQuestion: () => {} }));
 vi.mock('./snap-text', () => ({ keepTextSharp: () => {} }));
 vi.mock('./watch-density', () => ({ watchDensity: () => {} }));
 

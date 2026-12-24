@@ -11,6 +11,7 @@ import { listenToBackGesture } from './back-gesture';
 import { keepForOffline } from './offline-session';
 import { keepTextSharp } from './snap-text';
 import { startLanguage } from './language-session';
+import { holdLeaveQuestion } from './leave-site';
 import './styles.css';
 import { watchDensity } from './watch-density';
 
@@ -27,6 +28,8 @@ if (search !== null) {
 startAudio(window, document, appSettings);
 keepTextSharp();
 listenToBackGesture(window);
+// 要赶在打开存档以前。
+holdLeaveQuestion(window);
 // 屏幕密度变了按窗口大小变了处理：界面倍数、字体和文字对齐都监听 resize。
 watchDensity(window, () => {
   window.dispatchEvent(new Event('resize'));

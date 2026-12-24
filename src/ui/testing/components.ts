@@ -38,6 +38,7 @@ export const COMPONENTS = {
   SurfaceScene: '.pd-surface-page',
   Tag: '.pd-tag',
   TitleScene: '.pd-title-page',
+  TitleExit: '.pd-title-page .pd-exit',
   Toast: '.pd-toast',
   Toolbar: '.pd-toolbar',
   WindowHost: '.pd-window',

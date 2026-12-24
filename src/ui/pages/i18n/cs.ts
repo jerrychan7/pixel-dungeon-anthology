@@ -71,5 +71,8 @@ export default {
     badges: 'Odznaky',
     about: 'O aplikaci',
     settings: 'Nastavení',
+    exit: 'Ukončit hru',
+    stay: 'Zůstat',
+    leaveAnyway: 'Přesto odejít',
   },
 } satisfies Translation<typeof en, 'cs'>;

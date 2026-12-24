@@ -70,5 +70,8 @@ export default {
     badges: '徽章',
     about: '資訊',
     settings: '設定',
+    exit: '離開遊戲',
+    stay: '留下',
+    leaveAnyway: '仍要離開',
   },
 } satisfies Translation<typeof en, 'zh-Hant'>;

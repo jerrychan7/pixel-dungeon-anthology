@@ -70,5 +70,8 @@ export default {
     badges: '배지',
     about: '소개',
     settings: '설정',
+    exit: '게임 나가기',
+    stay: '머무르기',
+    leaveAnyway: '그래도 나가기',
   },
 } satisfies Translation<typeof en, 'ko'>;

@@ -136,4 +136,11 @@ export default {
     reason: '对照英文通读后改正语法和用词',
   },
   'TitleScene.settings': ['shattered', 'scenes.titlescene.settings'],
+  'TitleScene.exit': {
+    from: ['shattered', 'windows.wndgame.exit'],
+    edits: [['مغادره اللعبه', 'مغادرة اللعبة']],
+    reason: '对照英文改正拼写、标点和写法',
+  },
+  'TitleScene.stay': { own: '自译，未经母语者审校' },
+  'TitleScene.leaveAnyway': { own: '自译，未经母语者审校' },
 } satisfies TranslationSources<typeof en>;

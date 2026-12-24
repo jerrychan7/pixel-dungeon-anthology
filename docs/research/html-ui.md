@@ -186,7 +186,7 @@
 共用的装饰：
 
 - 背景是两层拱门图案，慢慢往上滚，前面一层快一倍，位置跨页面保留；结局页往反方向滚。[Archs.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/Archs.java#Archs,SCROLL_SPEED,arcsBg,arcsFg,offsB,offsF,reversed,createChildren,layout,update) 用平铺的背景图加 CSS 动画，放在页面外层，换页时不重建，位置自然接得上。
-- 右上角的退出按钮：在标题页退出程序，在别的页回标题页。[ExitButton.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/ExitButton.java#ExitButton,image,createChildren,layout,onTouchDown,onTouchUp,onClick) 网页版标题页不放这个按钮。
+- 右上角的退出按钮：在标题页退出程序，在别的页回标题页。[ExitButton.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/ExitButton.java#ExitButton,image,createChildren,layout,onTouchDown,onTouchUp,onClick) 网页版里它在标题页回网站首页：先等存档写完（见 [TitleExit.tsx](/src/ui/pages/TitleExit.tsx)），写不成时问玩家留下还是仍然离开。
 - 光芒（关于页、护身符页、排行榜最近一局）用 CSS 画的旋转图案代替，形状近似就行。
 
 | 页面 | 音乐 | 返回键 |

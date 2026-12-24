@@ -99,4 +99,7 @@ export default {
   },
   'TitleScene.about': { own: '自译，未经母语者审校' },
   'TitleScene.settings': { own: '自译，未经母语者审校' },
+  'TitleScene.exit': { own: '自译，未经母语者审校' },
+  'TitleScene.stay': { own: '自译，未经母语者审校' },
+  'TitleScene.leaveAnyway': { own: '自译，未经母语者审校' },
 } satisfies TranslationSources<typeof en>;

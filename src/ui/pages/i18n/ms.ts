@@ -71,5 +71,8 @@ export default {
     badges: 'Lencana',
     about: 'Perihal',
     settings: 'Tetapan',
+    exit: 'Keluar Permainan',
+    stay: 'Kekal di sini',
+    leaveAnyway: 'Keluar juga',
   },
 } satisfies Translation<typeof en, 'ms'>;

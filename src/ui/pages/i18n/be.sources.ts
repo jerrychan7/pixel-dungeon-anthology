@@ -80,4 +80,11 @@ export default {
     reason: '对照英文复查后修改：«Аб гульне» — памылковы склон',
   },
   'TitleScene.settings': ['shattered', 'scenes.titlescene.settings'],
+  'TitleScene.exit': {
+    from: ['shattered', 'windows.wndgame.exit'],
+    edits: [['Выйсцi', 'Выйсці']],
+    reason: '把混进来的拉丁字母 i 改成白俄罗斯字母 і',
+  },
+  'TitleScene.stay': { own: '自译，未经母语者审校' },
+  'TitleScene.leaveAnyway': { own: '自译，未经母语者审校' },
 } satisfies TranslationSources<typeof en>;

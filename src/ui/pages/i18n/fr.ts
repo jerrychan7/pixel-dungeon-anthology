@@ -71,5 +71,8 @@ export default {
     badges: 'Badges',
     about: 'À propos',
     settings: 'Réglages',
+    exit: 'Quitter le jeu',
+    stay: 'Rester',
+    leaveAnyway: 'Quitter quand même',
   },
 } satisfies Translation<typeof en, 'fr'>;

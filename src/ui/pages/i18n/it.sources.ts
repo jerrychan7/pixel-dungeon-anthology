@@ -70,4 +70,7 @@ export default {
   'TitleScene.badges': { own: '按术语对照表统一用词，和上游译法不同；自译，未经母语者审校' },
   'TitleScene.about': ['shattered', 'scenes.titlescene.about'],
   'TitleScene.settings': ['shattered', 'windows.wndgame.settings'],
+  'TitleScene.exit': ['shattered', 'windows.wndgame.exit'],
+  'TitleScene.stay': { own: '自译，未经母语者审校' },
+  'TitleScene.leaveAnyway': { own: '自译，未经母语者审校' },
 } satisfies TranslationSources<typeof en>;

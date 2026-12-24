@@ -66,4 +66,7 @@ export default {
   'TitleScene.badges': ['remixed', 'TitleScene_Badges'],
   'TitleScene.about': ['shattered', 'scenes.titlescene.about'],
   'TitleScene.settings': ['shattered', 'scenes.titlescene.settings'],
+  'TitleScene.exit': ['shattered', 'windows.wndgame.exit'],
+  'TitleScene.stay': { own: '自译，未经母语者审校' },
+  'TitleScene.leaveAnyway': { own: '自译，未经母语者审校' },
 } satisfies TranslationSources<typeof en>;

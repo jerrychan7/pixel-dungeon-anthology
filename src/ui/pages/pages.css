@@ -689,6 +689,36 @@
   }
 }
 
+/* 退出时等存档：盖住整页的对话框，一开始是透明的，见 TitleExit.tsx。 */
+.pd-leaving {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  outline: none;
+}
+
+.pd-leaving::backdrop {
+  background: transparent;
+}
+
+.pd-leaving-shown {
+  background: rgb(0 0 0 / 60%);
+}
+
+.pd-leaving-busy {
+  scale: 2;
+  animation: pd-spin 0.5s linear infinite;
+}
+
 /* 门和向右的箭头，从右往左时翻过来。 */
 [dir='rtl'] .pd-exit > .pd-sprite {
   transform: scaleX(-1);

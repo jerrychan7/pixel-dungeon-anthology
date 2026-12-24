@@ -71,5 +71,8 @@ export default {
     badges: 'Huy hiệu',
     about: 'Thông tin',
     settings: 'Cài đặt',
+    exit: 'Thoát trò chơi',
+    stay: 'Ở lại',
+    leaveAnyway: 'Vẫn rời đi',
   },
 } satisfies Translation<typeof en, 'vi'>;

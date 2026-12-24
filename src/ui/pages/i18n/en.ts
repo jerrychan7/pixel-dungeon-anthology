@@ -75,5 +75,8 @@ export const en = {
     badges: 'Badges',
     about: 'About',
     settings: 'Settings',
+    exit: 'Exit Game',
+    stay: 'Stay',
+    leaveAnyway: 'Leave anyway',
   },
 } as const;

@@ -63,5 +63,8 @@ export default {
     badges: 'Rozetler',
     about: 'Hakkında',
     settings: 'Ayarlar',
+    exit: 'Oyundan Çık',
+    stay: 'Kal',
+    leaveAnyway: 'Yine de çık',
   },
 } satisfies Translation<typeof en, 'tr'>;

@@ -70,4 +70,7 @@ export default {
   'TitleScene.settings': ['shattered', 'scenes.titlescene.settings'],
   'StartScene.damagedSave': { own: '沿用本项目原有的中文' },
   'RankingsScene.unreadable': { own: '沿用本项目原有的中文' },
+  'TitleScene.exit': ['shattered', 'windows.wndgame.exit'],
+  'TitleScene.stay': { own: '自译，未经母语者审校' },
+  'TitleScene.leaveAnyway': { own: '自译，未经母语者审校' },
 } satisfies TranslationSources<typeof en>;

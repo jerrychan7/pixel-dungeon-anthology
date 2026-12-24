@@ -71,5 +71,8 @@ export default {
     badges: 'Medallas',
     about: 'Acerca de',
     settings: 'Opciones',
+    exit: 'Salir del Juego',
+    stay: 'Quedarse',
+    leaveAnyway: 'Salir de todos modos',
   },
 } satisfies Translation<typeof en, 'es'>;

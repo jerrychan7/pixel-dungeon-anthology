@@ -71,5 +71,8 @@ export default {
     badges: 'Medálok',
     about: 'Névjegy',
     settings: 'Beállítások',
+    exit: 'Kilépés',
+    stay: 'Maradok',
+    leaveAnyway: 'Kilépés mindenképp',
   },
 } satisfies Translation<typeof en, 'hu'>;

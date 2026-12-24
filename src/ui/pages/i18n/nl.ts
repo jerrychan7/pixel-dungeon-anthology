@@ -71,5 +71,8 @@ export default {
     badges: 'Insignes',
     about: 'Over',
     settings: 'Instellingen',
+    exit: 'Spel Afsluiten',
+    stay: 'Blijven',
+    leaveAnyway: 'Toch verlaten',
   },
 } satisfies Translation<typeof en, 'nl'>;

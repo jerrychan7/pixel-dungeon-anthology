@@ -59,4 +59,7 @@ export default {
   'SurfaceScene.pet': { own: '自译，未经母语者审校' },
   'TitleScene.name': { own: '自译，未经母语者审校' },
   'StartScene.load': { own: '自译，未经母语者审校' },
+  'TitleScene.exit': ['shattered', 'windows.wndgame.exit'],
+  'TitleScene.stay': { own: '自译，未经母语者审校' },
+  'TitleScene.leaveAnyway': { own: '自译，未经母语者审校' },
 } satisfies TranslationSources<typeof en>;

@@ -186,6 +186,7 @@ const EXCEPTIONS: readonly Exception[] = [
       '语言按钮打开的语言列表',
       '正在换语言的语言列表',
       '换语言失败的窗口',
+      '退出时存档没写成',
     ],
     sizes: PHONES,
     codes: 'any',

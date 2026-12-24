@@ -71,5 +71,8 @@ export default {
     badges: 'Emblemas',
     about: 'Sobre',
     settings: 'Ajustes',
+    exit: 'Sair do Jogo',
+    stay: 'Ficar',
+    leaveAnyway: 'Sair mesmo assim',
   },
 } satisfies Translation<typeof en, 'pt-BR'>;
