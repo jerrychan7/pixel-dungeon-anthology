@@ -9,7 +9,6 @@ import type { BuffSource, Drop, Range, TextRef } from '../core/types';
 import { bounds } from '../core/walk';
 import {
   arm,
-  ASSUMED_STRENGTH_POTIONS,
   type Loot,
   lootByGeneration,
   lootOf,
@@ -250,14 +249,15 @@ function row(id: string, floors: ReturnType<typeof floorsOf>, weapons: readonly 
 
 export type MonsterRow = ReturnType<typeof row>;
 
+// 英雄等级超过经验上限这么多级以后不再掉东西（Mob.die）。
+const LOOT_MARGIN = 2;
+
 // 掉落受英雄等级限制的怪。雕像、食人鱼、腐臭老鼠的掉落写在 die 里，不受限制。
 const UNLIMITED: ReadonlySet<string> = new Set([
   'actors.mobs.Statue',
   'actors.mobs.Piranha',
   'actors.mobs.FetidRat',
 ]);
-
-const STRENGTH = { entry: 'items.potions.PotionOfStrength' };
 
 const say = (key: string, params?: TextRef['params']): TextRef => ({
   draft: 'monsters',
@@ -268,17 +268,10 @@ const say = (key: string, params?: TextRef['params']): TextRef => ({
 function dropsOf(monster: MonsterRow): Drop[] {
   const condition = (): TextRef | null => {
     if (monster.id === 'actors.mobs.Skeleton') {
-      return say('ifSkeletonWeapon', {
-        count: ASSUMED_STRENGTH_POTIONS.skeleton,
-        potion: STRENGTH,
-        level: monster.maxLevel + 2,
-      });
+      return say('ifSkeletonWeapon', { level: monster.maxLevel + LOOT_MARGIN });
     }
     if (monster.id === 'actors.mobs.Statue') {
-      return say('ifStatueWeapon', {
-        count: ASSUMED_STRENGTH_POTIONS.statue,
-        potion: STRENGTH,
-      });
+      return say('ifStatueWeapon');
     }
     if (monster.id === 'actors.mobs.FetidRat') {
       return say('ifSkull', {
@@ -286,7 +279,9 @@ function dropsOf(monster: MonsterRow): Drop[] {
         skull: { entry: 'items.quest.RatSkull' },
       });
     }
-    return UNLIMITED.has(monster.id) ? null : say('ifLevel', { level: monster.maxLevel + 2 });
+    return UNLIMITED.has(monster.id)
+      ? null
+      : say('ifLevel', { level: monster.maxLevel + LOOT_MARGIN });
   };
   const make = (loot: Loot, when: TextRef | null): Drop => ({
     source: monster.id,
@@ -358,6 +353,8 @@ export function collect() {
   const monsters = MONSTERS.map((id) => row(id, floors, statue.loot));
   return {
     statueUpgraded: statue.upgraded,
+    // 平常的掉落到英雄比怪的经验上限高几级为止。
+    lootMargin: LOOT_MARGIN,
     mimicFloors: { chests: mimicChestDepth(), king: KING_DEPTH },
     monsters,
     drops: [...monsters.flatMap(dropsOf), ...questDrops()],

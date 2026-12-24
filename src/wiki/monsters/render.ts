@@ -221,9 +221,14 @@ function combatRows(monster: MonsterRow, ctx: RenderContext, add: Add): void {
     add(ctx.text('flying'), ctx.text('yes'));
   }
   if (monster.reference !== null) {
-    add(ctx.common('hitsYou'), percent(monster.hitsYou ?? 0));
-    add(ctx.common('youHit'), percent(monster.youHit ?? 0));
-    add(ctx.text('compared'), ctx.text('warrior', { level: ltr(monster.reference) }));
+    add(
+      ctx.text('hitRow'),
+      ctx.text('hitValue', {
+        depth: ltr(monster.reference),
+        hitsYou: percent(monster.hitsYou ?? 0),
+        youHit: percent(monster.youHit ?? 0),
+      }),
+    );
   }
 }
 
@@ -237,7 +242,7 @@ function experienceValue(monster: MonsterRow, ctx: RenderContext): HtmlValue {
     : ltr(monster.experience);
 }
 
-function statTable(monster: MonsterRow, ctx: RenderContext): Html {
+function statRows(monster: MonsterRow, ctx: RenderContext): HtmlValue[][] {
   const rows: HtmlValue[][] = [];
   const add: Add = (label, value) => {
     rows.push([label, value]);
@@ -262,11 +267,35 @@ function statTable(monster: MonsterRow, ctx: RenderContext): Html {
   if (monster.immunities.length > 0) {
     add(ctx.text('immune'), names(monster.immunities, ctx));
   }
-  return table([], rows);
+  return rows;
+}
+
+// 出现层数写成一行。稀有变种替换的概率已经在上面说过，只列层数。
+function floorRow(monster: MonsterRow, ctx: RenderContext): HtmlValue[][] {
+  if (monster.floors.length === 0) {
+    return [];
+  }
+  const zh = ctx.language === 'zh-Hans';
+  const value = monster.floors.map(({ depth, chance }, i) => [
+    i > 0 && (zh ? '、' : ', '),
+    ltr(depth),
+    monster.variantOf === null && [zh ? '（' : ' (', percent(chance), zh ? '）' : ')'],
+  ]);
+  return [[ctx.text('floors'), value]];
+}
+
+function statTable(monster: MonsterRow, data: Data, ctx: RenderContext): Html {
+  const base = data.monsters.find((other) => other.id === monster.variantOf);
+  let rows = statRows(monster, ctx);
+  if (base !== undefined) {
+    const shared = new Set(statRows(base, ctx).map((row) => String(html`${row}`)));
+    rows = rows.filter((row) => !shared.has(String(html`${row}`)));
+  }
+  return table([], [...rows, ...floorRow(monster, ctx)]);
 }
 
 // 层数多的怪每几层列一行，免得手机上太长。
-const EVERY = 5;
+const EVERY = 10;
 
 type DepthRow = NonNullable<MonsterRow['byDepth']>[number];
 
@@ -334,48 +363,33 @@ function depthTables(monster: MonsterRow, data: Data, ctx: RenderContext): HtmlV
   )}`;
 }
 
-function rangedSection(monster: MonsterRow, ctx: RenderContext): HtmlValue {
+// 远程攻击。
+function rangedLines(monster: MonsterRow, ctx: RenderContext): HtmlValue[] {
   if (monster.zap === undefined) {
-    return null;
+    return [];
   }
   const { zap } = monster;
-  const key = {
-    'actors.mobs.Shaman': 'shamanZap',
-    'actors.mobs.Warlock': 'warlockZap',
-    'actors.mobs.Eye': 'gaze',
-  }[monster.id];
-  const weaken = monster.inflicts ?? [];
-  return html`${ctx.heading(ctx.text('ranged'))}
-    <p>${ctx.text(key ?? 'gaze')}</p>
-    ${table(
-      [],
-      [
-        [ctx.text('rangedDamage'), span(zap.damage)],
-        ...(zap.wetDamage === null ? [] : [[ctx.text('rangedWet'), span(zap.wetDamage)]]),
-        [ctx.text('attackTime'), ltr(zap.attackTime)],
-        [ctx.common('hitsYou'), percent(zap.hitsYou)],
-      ],
-    )}
-    ${weaken.map(
-      (one) =>
-        html`<p>
-          ${ctx.text('weaken', {
-            effect: ctx.link(one.buff),
-            chance: percent(one.chance),
-            turns: one.turns === null ? '' : span(one.turns),
-          })}
-        </p>`,
-    )}`;
-}
-
-function floorTable(monster: MonsterRow, ctx: RenderContext): HtmlValue {
-  if (monster.floors.length === 0) {
-    return null;
-  }
-  return table(
-    [ctx.common('depth'), ctx.text(monster.variantOf === null ? 'floorShare' : 'lateShare')],
-    monster.floors.map(({ depth, chance }) => [ltr(depth), percent(chance)]),
-  );
+  const key =
+    {
+      'actors.mobs.Shaman': 'shamanZap',
+      'actors.mobs.Warlock': 'warlockZap',
+      'actors.mobs.Eye': 'gaze',
+    }[monster.id] ?? 'gaze';
+  return [
+    ctx.text(key, {
+      damage: span(zap.damage),
+      wet: zap.wetDamage !== null && span(zap.wetDamage),
+      time: ltr(zap.attackTime),
+      hit: percent(zap.hitsYou),
+    }),
+    ...(monster.inflicts ?? []).map((one) =>
+      ctx.text('weaken', {
+        effect: ctx.link(one.buff),
+        chance: percent(one.chance),
+        turns: one.turns === null ? '' : span(one.turns),
+      }),
+    ),
+  ];
 }
 
 function weaponTable(monster: MonsterRow, data: Data, ctx: RenderContext): HtmlValue {
@@ -413,102 +427,143 @@ const CATEGORY_KEYS: Readonly<Record<string, string>> = {
   WEAPON: 'anyWeapon',
 };
 
-function dropSection(monster: MonsterRow, drops: readonly Drop[], ctx: RenderContext): HtmlValue {
-  const own = drops.filter((drop) => drop.source === monster.id);
+// 几项掉落连成一段，省得每项占一行。
+function dropList(drops: readonly Drop[], note: (drop: Drop) => HtmlValue, ctx: RenderContext) {
+  const separator = ctx.language === 'zh-Hans' ? '、' : ', ';
+  return drops.map((drop, i) => [
+    i > 0 && separator,
+    ctx.link(drop.item),
+    ' ',
+    percent(drop.chance),
+    drop.quantity !== null && [
+      ' · ',
+      ctx.text(drop.item === 'items.Gold' ? 'gold' : 'pieces', { n: span(drop.quantity) }),
+    ],
+    note(drop),
+  ]);
+}
+
+function dropNote(monster: MonsterRow, drop: Drop, ctx: RenderContext): HtmlValue {
+  const ref = drop.condition;
+  // 平常掉落的等级上限在页首说过一次。
+  if (ref === null || (typeof ref === 'object' && 'key' in ref && ref.key === 'ifLevel')) {
+    return null;
+  }
+  const open = ctx.language === 'zh-Hans' ? '（' : ' (';
+  const close = ctx.language === 'zh-Hans' ? '）' : ')';
+  return [open, ctx.textFrom(ref), close];
+}
+
+// 稀有变种掉的和常见种一样时不重复列。
+function sameDrops(monster: MonsterRow, data: Data): boolean {
+  const list = (id: string): string =>
+    JSON.stringify(
+      data.drops.filter((drop) => drop.source === id).map((drop) => ({ ...drop, source: '' })),
+    );
+  return monster.variantOf !== null && list(monster.id) === list(monster.variantOf);
+}
+
+function swarmChances(monster: MonsterRow, ctx: RenderContext): HtmlValue {
+  if (monster.byGeneration === undefined) {
+    return null;
+  }
+  const separator = ctx.language === 'zh-Hans' ? '、' : ', ';
+  return html`<p>
+    ${ctx.text('splitChance', {
+      potion: ctx.link('items.potions.PotionOfHealing'),
+      times: monster.byGeneration.map((row, i) => [i > 0 && separator, ltr(row.generation)]),
+      list: monster.byGeneration.map((row, i) => [i > 0 && separator, percent(row.chance)]),
+    })}
+  </p>`;
+}
+
+function dropSection(monster: MonsterRow, data: Data, ctx: RenderContext): HtmlValue {
+  const own = data.drops.filter((drop) => drop.source === monster.id);
   if (own.length === 0) {
     return null;
   }
-  const condition = (drop: Drop | undefined): HtmlValue => {
-    const ref = drop?.condition ?? null;
-    if (ref === null) {
-      return null;
-    }
-    const open = ctx.language === 'zh-Hans' ? '（' : ' (';
-    const close = ctx.language === 'zh-Hans' ? '）' : ')';
-    return [open, ctx.textFrom(ref), close];
-  };
-  const one = (drop: Drop, note: boolean): Html =>
-    html`<li>
-      ${ctx.link(drop.item)}
-      ${percent(drop.chance)}${
-        drop.quantity !== null && [
-          ' · ',
-          ctx.text(drop.item === 'items.Gold' ? 'gold' : 'pieces', { n: span(drop.quantity) }),
-        ]
-      }${note && condition(drop)}
-    </li>`;
-  const category = own.filter((drop) => drop.viaCategory !== null);
-  const single = own.filter((drop) => drop.viaCategory === null);
+  if (monster.variantOf !== null && sameDrops(monster, data)) {
+    return html`<p>${ctx.text('sameDrops', { base: ctx.link(monster.variantOf) })}</p>`;
+  }
+  const heading = ctx.heading(ctx.common('drops'));
   // 雕像掉的是手里那件，各种武器的概率在上面的表里。
   if (monster.id === 'actors.mobs.Statue') {
-    return html`${ctx.heading(ctx.common('drops'))}
+    return html`${heading}
       <p>${ctx.text('statueDrop')}</p>`;
   }
+  const category = own.filter((drop) => drop.viaCategory !== null);
+  const single = own.filter((drop) => drop.viaCategory === null);
   const categoryKey = CATEGORY_KEYS[category[0]?.viaCategory ?? ''];
   const total = category.reduce((sum, drop) => sum + drop.chance, 0);
-  return html`${ctx.heading(ctx.common('drops'))}
+  const [head] = category;
+  const colon = ctx.language === 'zh-Hans' ? '：' : ': ';
+  return html`${heading}
   ${
     categoryKey !== undefined &&
-    html`<p>${ctx.text(categoryKey)} ${percent(total)}${condition(category[0])}</p>
-      <ul>
-        ${category.map((drop) => one(drop, false))}
-      </ul>`
+    head !== undefined &&
+    html`<p>
+      ${ctx.text(categoryKey)}
+      ${percent(total)}${dropNote(monster, head, ctx)}${colon}${dropList(category, () => null, ctx)}
+    </p>`
+  }
+  ${
+    monster.id === 'actors.mobs.Skeleton' &&
+    html`<p>
+      ${ctx.text('skeletonWeapon', {
+        count: ltr(ASSUMED_STRENGTH_POTIONS.skeleton),
+        potion: ctx.link('items.potions.PotionOfStrength'),
+      })}
+    </p>`
   }
   ${
     single.length > 0 &&
-    html`<ul>
-      ${single.map((drop) => one(drop, true))}
-    </ul>`
+    html`<p>${dropList(single, (drop) => dropNote(monster, drop, ctx), ctx)}</p>`
   }
-  ${
-    monster.byGeneration !== undefined &&
-    table(
-      [
-        ctx.text('timesSplit'),
-        ctx.text('potionChance', { potion: ctx.link('items.potions.PotionOfHealing') }),
-      ],
-      monster.byGeneration.map((row) => [ltr(row.generation), percent(row.chance)]),
-    )
-  }`;
+  ${swarmChances(monster, ctx)}`;
 }
 
 function section(monster: MonsterRow, data: Data, ctx: RenderContext): Html {
   const variant = data.monsters.find((other) => other.variantOf === monster.id);
-  const lines = moves(monster, ctx);
+  const lines = [...moves(monster, ctx), ...rangedLines(monster, ctx)];
   const where = WHERE[monster.id];
   return ctx.entry(
     monster.id,
     html`${sprite(monster.id, ctx)}
-      <p>${description(monster.id, ctx)}</p>
-      ${
-        monster.variantOf !== null &&
-        html`<p>
-          ${ctx.text('variant', {
-            base: ctx.link(monster.variantOf),
-            chance: percent(monster.variantChance ?? 0),
-          })}
-        </p>`
-      }
-      ${variant !== undefined && html`<p>${ctx.text('hasVariant', { variant: ctx.link(variant.id) })}</p>`}
-      ${where !== undefined && html`<p>${ctx.text(where, whereParams(monster, data, ctx))}</p>`}
-      ${statTable(monster, ctx)}
-      ${
-        lines.length > 0 &&
-        html`<ul>
-          ${lines.map((line) => html`<li>${line}</li>`)}
-        </ul>`
-      }
-      ${rangedSection(monster, ctx)} ${weaponTable(monster, data, ctx)}
-      ${depthTables(monster, data, ctx)} ${floorTable(monster, ctx)}
-      ${dropSection(monster, data.drops, ctx)}`,
+    ${
+      // 变种的游戏内说明和常见种一字不差时不重复。
+      (monster.variantOf === null ||
+        description(monster.id, ctx) !== description(monster.variantOf, ctx)) &&
+      html`<p>${description(monster.id, ctx)}</p>`
+    }
+    ${
+      monster.variantOf !== null &&
+      html`<p>
+        ${ctx.text('variant', {
+          base: ctx.link(monster.variantOf),
+          chance: percent(monster.variantChance ?? 0),
+        })}
+        ${ctx.text('sameAsBase', { base: ctx.link(monster.variantOf) })}
+      </p>`
+    }
+    ${variant !== undefined && html`<p>${ctx.text('hasVariant', { variant: ctx.link(variant.id) })}</p>`}
+    ${where !== undefined && html`<p>${ctx.text(where, whereParams(monster, data, ctx))}</p>`}
+    ${statTable(monster, data, ctx)}
+    ${
+      lines.length > 0 &&
+      html`<ul>
+        ${lines.map((line) => html`<li>${line}</li>`)}
+      </ul>`
+    }
+    ${weaponTable(monster, data, ctx)} ${depthTables(monster, data, ctx)}
+    ${dropSection(monster, data, ctx)}`,
   );
 }
 
 export function render(data: Data, ctx: RenderContext): Html {
-  return html`<p>${ctx.text('introHit')}</p>
-    ${data.monsters.map((monster) => section(monster, data, ctx))}
-    ${ctx.heading(ctx.text('aboutFigures'))}
+  const rules = html`<p>${ctx.text('introHit')}</p>
     <p>${ctx.text('introResist')}</p>
-    <p>${ctx.text('introLevel')}</p>
+    <p>${ctx.text('introLevel', { n: ltr(data.lootMargin) })}</p>
     <p>${ctx.text('introDuration', { ring: ctx.link('items.rings.RingOfElements') })}</p>`;
+  return html`${ctx.rules(ctx.text('aboutFigures'), rules)}
+  ${data.monsters.map((monster) => section(monster, data, ctx))}`;
 }

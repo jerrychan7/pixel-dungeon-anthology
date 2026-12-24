@@ -2,23 +2,23 @@ import type { Draft } from '../core/draft-format';
 
 export const draft = {
   introHit: {
-    en: 'Hit chances are against a warrior with no equipment whose level equals the floor named in each entry. A monster that has not noticed you cannot dodge.',
-    'zh-Hans':
-      '命中率对照的是不带任何装备、等级等于各条目所写层数的战士。还没发现你的怪物不会闪避。',
+    en: 'Hit chances are against a warrior with no equipment whose level equals the floor named. A monster that has not noticed you cannot dodge.',
+    'zh-Hans': '命中率对照不带任何装备、等级等于所写层数的战士。还没发现你的怪物不会闪避。',
     rules: { files: ['logic/actors/Char.ts', 'logic/actors/mobs/Mob.ts'], digest: '73b63446c121' },
   },
   introResist: {
-    en: 'A resisted source does a random amount, from nothing up to its full damage. An immune monster takes no damage from that source and cannot be given that status.',
+    en: 'A resisted source does a random amount, from nothing up to its full damage. An immune monster takes no damage from that source and does not fall into its status either.',
     'zh-Hans':
-      '受到抗性来源的伤害时，只受到从零到全额之间的随机值。免疫的来源对它不造成伤害，对应的状态也挂不上。',
+      '受到抗性来源的伤害时，只受到从零到全额之间的随机值。免疫的来源对它不造成伤害，也不会陷入对应的状态。',
     rules: {
       files: ['logic/actors/Char.ts', 'logic/actors/buffs/Buff.ts'],
       digest: 'f70eeae51f95',
     },
   },
   introLevel: {
-    en: 'Above a certain hero level a monster gives no experience, and a few levels further its usual loot stops dropping too.',
-    'zh-Hans': '英雄超过一定等级后，杀怪不再得经验；再高几级，它平常的掉落也不再出现。',
+    en: 'The level after experience is the highest hero level that still gets it. Once the hero is more than {n} levels above that, the usual loot stops dropping too.',
+    'zh-Hans':
+      '经验后面写的是还能拿到经验的最高英雄等级。英雄比它高出超过 {n} 级后，平常的掉落也不再出现。',
     rules: { files: ['logic/actors/mobs/Mob.ts'], digest: 'f55532e0aeee' },
   },
   meleeDamage: {
@@ -53,49 +53,17 @@ export const draft = {
     en: 'Immune to',
     'zh-Hans': '免疫',
   },
-  compared: {
-    en: 'Hit chances against',
-    'zh-Hans': '命中率对照',
-  },
-  warrior: {
-    en: 'a level {level} warrior on floor {level}',
-    'zh-Hans': '第 {level} 层的 {level} 级战士',
-  },
   experienceValue: {
-    en: '{n}, up to hero level {level}',
-    'zh-Hans': '{n}（英雄不超过 {level} 级时）',
+    en: '{n}, to hero level {level}',
+    'zh-Hans': '{n}（到 {level} 级）',
   },
   none: {
     en: 'None',
     'zh-Hans': '无',
   },
-  floorShare: {
-    en: 'Share of the floor’s monsters',
-    'zh-Hans': '占该层怪物',
-  },
-  lateShare: {
-    en: 'Share of later arrivals',
-    'zh-Hans': '占后来出现的怪物',
-  },
-  where: {
-    en: 'Where it appears',
-    'zh-Hans': '出现位置',
-  },
   byDepth: {
     en: 'By floor',
     'zh-Hans': '各层数值',
-  },
-  ranged: {
-    en: 'Ranged attack',
-    'zh-Hans': '远程攻击',
-  },
-  rangedDamage: {
-    en: 'Damage',
-    'zh-Hans': '伤害',
-  },
-  rangedWet: {
-    en: 'Damage if you stand in water',
-    'zh-Hans': '你站在水里时的伤害',
   },
   weapon: {
     en: 'Weapon',
@@ -104,14 +72,6 @@ export const draft = {
   accuracy: {
     en: 'Accuracy',
     'zh-Hans': '精准',
-  },
-  timesSplit: {
-    en: 'Times split',
-    'zh-Hans': '分裂过几次',
-  },
-  potionChance: {
-    en: 'Chance of {potion}',
-    'zh-Hans': '掉{potion}的概率',
   },
   anyScroll: {
     en: 'A random scroll',
@@ -211,11 +171,12 @@ export const draft = {
     rules: { files: ['logic/actors/mobs/Senior.ts'], digest: 'c8bd75e3daaa' },
   },
   charm: {
-    en: 'Each hit has a {chance} chance to inflict {effect} for {turns} turns. While it lasts you cannot attack this monster.',
-    'zh-Hans': '每次打中有 {chance} 的概率附加{effect}状态 {turns} 回合。期间你无法攻击它。',
+    en: 'Each hit has a {chance} chance to inflict {effect} for {turns} turns. Until it ends you cannot strike this monster in melee; thrown weapons and wands work as usual.',
+    'zh-Hans':
+      '每次打中有 {chance} 的概率附加{effect}状态 {turns} 回合。期间不能近战打它，投掷和法杖照常。',
     rules: {
-      files: ['logic/actors/mobs/Succubus.ts', 'logic/actors/buffs/Charm.ts'],
-      digest: '2f6bc47db904',
+      files: ['logic/actors/mobs/Succubus.ts', 'logic/actors/hero/HeroActions.ts'],
+      digest: '2c10436faa5c',
     },
   },
   blink: {
@@ -259,13 +220,15 @@ export const draft = {
     rules: { files: ['logic/actors/mobs/Swarm.ts'], digest: 'd5d4e5486d09' },
   },
   shamanZap: {
-    en: 'From a distance it throws lightning, which ignores your armor.',
-    'zh-Hans': '隔着距离时放闪电，护甲挡不住。',
+    en: 'From a distance it casts lightning for {damage} ({wet} if you stand in water), ignoring armor, {time} turns per cast, hitting {hit} of the time. Next to you it casts none and only strikes in melee.',
+    'zh-Hans':
+      '隔开距离时放闪电：伤害 {damage}（你站在水里时 {wet}），护甲挡不住，每次 {time} 回合，打中你的概率 {hit}。紧挨着时不放闪电，只用近战。',
     rules: { files: ['logic/actors/mobs/Shaman.ts'], digest: '04b61239bcc8' },
   },
   warlockZap: {
-    en: 'From a distance it fires a shadow bolt, which ignores your armor.',
-    'zh-Hans': '隔着距离时发射暗影箭，护甲挡不住。',
+    en: 'From a distance it fires a shadow bolt for {damage}, ignoring armor, {time} turn per cast, hitting {hit} of the time. Next to you it only strikes in melee.',
+    'zh-Hans':
+      '隔开距离时发射暗影箭：伤害 {damage}，护甲挡不住，每次 {time} 回合，打中你的概率 {hit}。紧挨着时只用近战。',
     rules: { files: ['logic/actors/mobs/Warlock.ts'], digest: '7d5f3768244b' },
   },
   weaken: {
@@ -277,9 +240,9 @@ export const draft = {
     },
   },
   gaze: {
-    en: 'Its deathgaze is its only attack: a beam that can hit everyone along the line, other monsters and characters too, and ignores your armor.',
+    en: 'Its deathgaze is its only attack: {damage} damage, ignoring armor, {time} turns per use, hitting {hit} of the time. The beam can hit everyone along the line, other monsters and characters too.',
     'zh-Hans':
-      '它只会用死亡凝视攻击：一道光束可能打中沿线所有角色，包括别的怪物和角色，护甲挡不住。',
+      '它只会用死亡凝视攻击：伤害 {damage}，护甲挡不住，每次 {time} 回合，打中你的概率 {hit}。光束可能打中沿线所有角色，包括别的怪物和角色。',
     rules: { files: ['logic/actors/mobs/Eye.ts'], digest: '8be17cdc8dd0' },
   },
   curse: {
@@ -321,7 +284,7 @@ export const draft = {
   },
   whereWraith: {
     en: 'When you open a tombstone, one rises on each free tile above, below and beside you. Remains holding a cursed item release one where they lie.',
-    'zh-Hans': '打开墓碑时，你上下左右的空格各出现一只；翻到带诅咒物品的遗骨时，在遗骨处出现一只。',
+    'zh-Hans': '打开墓碑时，你上下左右的空格各出现一只；翻到带诅咒物品的遗骸时，在遗骸处出现一只。',
     rules: {
       files: ['logic/items/Heap.ts', 'logic/actors/mobs/Wraith.ts'],
       digest: '2b976e356e32',
@@ -357,26 +320,18 @@ export const draft = {
     rules: { files: ['logic/actors/mobs/Mob.ts'], digest: 'f55532e0aeee' },
   },
   ifSkeletonWeapon: {
-    en: 'the least upgraded of several rolls, more often near your strength; figures assume {count} of {potion} have appeared so far; up to hero level {level}',
-    'zh-Hans':
-      '从几次抽取里取强化最低的一件，力量需求接近你的更常见；按本局已出现过 {count} 瓶{potion}算；英雄不超过 {level} 级时',
-    rules: {
-      files: ['logic/actors/mobs/Skeleton.ts', 'logic/items/Generator.ts'],
-      digest: 'd0fbbd9cb4a6',
-    },
+    en: 'up to hero level {level}',
+    'zh-Hans': '英雄不超过 {level} 级时',
+    rules: { files: ['logic/actors/mobs/Skeleton.ts'], digest: '18f914149b15' },
   },
   ifStatueWeapon: {
-    en: 'the weapon it was holding; figures assume {count} of {potion} have appeared so far',
-    'zh-Hans': '就是它手里那件；按本局已出现过 {count} 瓶{potion}算',
-    rules: {
-      files: ['logic/actors/mobs/Statue.ts', 'logic/items/Generator.ts'],
-      digest: '09b32a987593',
-    },
+    en: 'the weapon it was holding',
+    'zh-Hans': '就是它手里那件',
+    rules: { files: ['logic/actors/mobs/Statue.ts'], digest: 'f483d688f1ba' },
   },
   ifRose: {
-    en: 'only after accepting the task of the {ghost} to fetch the {rose}, on that floor; this is the chance on the first kill, and it rises with every kill until certain',
-    'zh-Hans':
-      '只在接下{ghost}要{rose}的任务后、在那一层时；这是第一次击杀的概率，之后每杀一只都会升高，直到必掉',
+    en: 'only during the task of the {ghost} to fetch the {rose}; the chance on the first kill, rising until certain',
+    'zh-Hans': '只在{ghost}要{rose}的任务中；这是首杀的概率，之后递增到必掉',
     rules: { files: ['logic/actors/mobs/npcs/Ghost.ts'], digest: '43b0eabd9192' },
   },
   ifImp: {
@@ -408,7 +363,7 @@ export const draft = {
   },
   'source.Sleep': {
     en: 'magical sleep',
-    'zh-Hans': '魔法催眠',
+    'zh-Hans': '催眠',
   },
   aboutFigures: {
     en: 'About these figures',
@@ -423,8 +378,8 @@ export const draft = {
     },
   },
   statueDrop: {
-    en: 'It drops the weapon it was holding; the chance of each kind is in the table above.',
-    'zh-Hans': '掉落它手里那件武器，各种武器的概率见上面的表。',
+    en: 'It drops the weapon it was holding (chances in the table above).',
+    'zh-Hans': '掉落它手里那件武器（概率见上表）。',
     rules: { files: ['logic/actors/mobs/Statue.ts'], digest: 'f483d688f1ba' },
   },
   ifSkull: {
@@ -445,8 +400,8 @@ export const draft = {
     },
   },
   betweenRows: {
-    en: 'The table lists only some floors; the others are close to the neighbouring rows. ',
-    'zh-Hans': '表里只列一部分层数，其余各层的数值和相邻的行相近。',
+    en: 'Only some floors are listed; the others are close to the neighbouring rows. ',
+    'zh-Hans': '只列一部分层数，其余和相邻的行相近。',
   },
   healthStep: {
     en: 'Health rises by {n} each floor.',
@@ -467,5 +422,39 @@ export const draft = {
   enchantEffect: {
     en: 'the {name} enchantment',
     'zh-Hans': '{name}附魔的效果',
+  },
+  hitRow: {
+    en: 'Hit chances',
+    'zh-Hans': '命中率',
+  },
+  hitValue: {
+    en: 'floor {depth}: it hits you {hitsYou}; you hit it {youHit}',
+    'zh-Hans': '第 {depth} 层：它打中你 {hitsYou}，你打中它 {youHit}',
+  },
+  floors: {
+    en: 'Floors',
+    'zh-Hans': '出现层数',
+  },
+  sameAsBase: {
+    en: 'Anything not listed here is the same as for the {base}.',
+    'zh-Hans': '这里没列出的数值和{base}相同。',
+  },
+  sameDrops: {
+    en: 'Drops the same as the {base}.',
+    'zh-Hans': '掉落和{base}相同。',
+  },
+  skeletonWeapon: {
+    en: 'It keeps the least upgraded of several rolls, more often near your strength. Figures assume {count} of {potion} have appeared so far.',
+    'zh-Hans':
+      '从几次抽取里取强化最低的一件，力量需求接近你的更常见。按本局已出现过 {count} 瓶{potion}算。',
+    rules: {
+      files: ['logic/actors/mobs/Skeleton.ts', 'logic/items/Generator.ts'],
+      digest: 'd0fbbd9cb4a6',
+    },
+  },
+  splitChance: {
+    en: 'Chance of {potion} from a swarm split {times} times: {list}.',
+    'zh-Hans': '分裂过 {times} 次的蝇群掉{potion}的概率依次是 {list}。',
+    rules: { files: ['logic/actors/mobs/Swarm.ts'], digest: 'd5d4e5486d09' },
   },
 } satisfies Draft;

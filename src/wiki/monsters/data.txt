@@ -1,5 +1,6 @@
 {
   "statueUpgraded": 0.23787,
+  "lootMargin": 2,
   "mimicFloors": {
     "chests": 2,
     "king": 5
@@ -3053,10 +3054,6 @@
         "draft": "monsters",
         "key": "ifSkeletonWeapon",
         "params": {
-          "count": 3,
-          "potion": {
-            "entry": "items.potions.PotionOfStrength"
-          },
           "level": 12
         }
       }
@@ -3073,10 +3070,6 @@
         "draft": "monsters",
         "key": "ifSkeletonWeapon",
         "params": {
-          "count": 3,
-          "potion": {
-            "entry": "items.potions.PotionOfStrength"
-          },
           "level": 12
         }
       }
@@ -3093,10 +3086,6 @@
         "draft": "monsters",
         "key": "ifSkeletonWeapon",
         "params": {
-          "count": 3,
-          "potion": {
-            "entry": "items.potions.PotionOfStrength"
-          },
           "level": 12
         }
       }
@@ -3116,10 +3105,6 @@
         "draft": "monsters",
         "key": "ifSkeletonWeapon",
         "params": {
-          "count": 3,
-          "potion": {
-            "entry": "items.potions.PotionOfStrength"
-          },
           "level": 12
         }
       }
@@ -3139,10 +3124,6 @@
         "draft": "monsters",
         "key": "ifSkeletonWeapon",
         "params": {
-          "count": 3,
-          "potion": {
-            "entry": "items.potions.PotionOfStrength"
-          },
           "level": 12
         }
       }
@@ -3159,10 +3140,6 @@
         "draft": "monsters",
         "key": "ifSkeletonWeapon",
         "params": {
-          "count": 3,
-          "potion": {
-            "entry": "items.potions.PotionOfStrength"
-          },
           "level": 12
         }
       }
@@ -3179,10 +3156,6 @@
         "draft": "monsters",
         "key": "ifSkeletonWeapon",
         "params": {
-          "count": 3,
-          "potion": {
-            "entry": "items.potions.PotionOfStrength"
-          },
           "level": 12
         }
       }
@@ -3199,10 +3172,6 @@
         "draft": "monsters",
         "key": "ifSkeletonWeapon",
         "params": {
-          "count": 3,
-          "potion": {
-            "entry": "items.potions.PotionOfStrength"
-          },
           "level": 12
         }
       }
@@ -3219,10 +3188,6 @@
         "draft": "monsters",
         "key": "ifSkeletonWeapon",
         "params": {
-          "count": 3,
-          "potion": {
-            "entry": "items.potions.PotionOfStrength"
-          },
           "level": 12
         }
       }
@@ -3242,10 +3207,6 @@
         "draft": "monsters",
         "key": "ifSkeletonWeapon",
         "params": {
-          "count": 3,
-          "potion": {
-            "entry": "items.potions.PotionOfStrength"
-          },
           "level": 12
         }
       }
@@ -3262,10 +3223,6 @@
         "draft": "monsters",
         "key": "ifSkeletonWeapon",
         "params": {
-          "count": 3,
-          "potion": {
-            "entry": "items.potions.PotionOfStrength"
-          },
           "level": 12
         }
       }
@@ -3282,10 +3239,6 @@
         "draft": "monsters",
         "key": "ifSkeletonWeapon",
         "params": {
-          "count": 3,
-          "potion": {
-            "entry": "items.potions.PotionOfStrength"
-          },
           "level": 12
         }
       }
@@ -3305,10 +3258,6 @@
         "draft": "monsters",
         "key": "ifSkeletonWeapon",
         "params": {
-          "count": 3,
-          "potion": {
-            "entry": "items.potions.PotionOfStrength"
-          },
           "level": 12
         }
       }
@@ -3325,10 +3274,6 @@
         "draft": "monsters",
         "key": "ifSkeletonWeapon",
         "params": {
-          "count": 3,
-          "potion": {
-            "entry": "items.potions.PotionOfStrength"
-          },
           "level": 12
         }
       }
@@ -3345,10 +3290,6 @@
         "draft": "monsters",
         "key": "ifSkeletonWeapon",
         "params": {
-          "count": 3,
-          "potion": {
-            "entry": "items.potions.PotionOfStrength"
-          },
           "level": 12
         }
       }
@@ -3966,13 +3907,7 @@
       "quantity": null,
       "condition": {
         "draft": "monsters",
-        "key": "ifStatueWeapon",
-        "params": {
-          "count": 4,
-          "potion": {
-            "entry": "items.potions.PotionOfStrength"
-          }
-        }
+        "key": "ifStatueWeapon"
       }
     },
     {
@@ -3985,13 +3920,7 @@
       "quantity": null,
       "condition": {
         "draft": "monsters",
-        "key": "ifStatueWeapon",
-        "params": {
-          "count": 4,
-          "potion": {
-            "entry": "items.potions.PotionOfStrength"
-          }
-        }
+        "key": "ifStatueWeapon"
       }
     },
     {
@@ -4004,13 +3933,7 @@
       "quantity": null,
       "condition": {
         "draft": "monsters",
-        "key": "ifStatueWeapon",
-        "params": {
-          "count": 4,
-          "potion": {
-            "entry": "items.potions.PotionOfStrength"
-          }
-        }
+        "key": "ifStatueWeapon"
       }
     },
     {
@@ -4023,13 +3946,7 @@
       "quantity": null,
       "condition": {
         "draft": "monsters",
-        "key": "ifStatueWeapon",
-        "params": {
-          "count": 4,
-          "potion": {
-            "entry": "items.potions.PotionOfStrength"
-          }
-        }
+        "key": "ifStatueWeapon"
       }
     },
     {
@@ -4042,13 +3959,7 @@
       "quantity": null,
       "condition": {
         "draft": "monsters",
-        "key": "ifStatueWeapon",
-        "params": {
-          "count": 4,
-          "potion": {
-            "entry": "items.potions.PotionOfStrength"
-          }
-        }
+        "key": "ifStatueWeapon"
       }
     },
     {
@@ -4061,13 +3972,7 @@
       "quantity": null,
       "condition": {
         "draft": "monsters",
-        "key": "ifStatueWeapon",
-        "params": {
-          "count": 4,
-          "potion": {
-            "entry": "items.potions.PotionOfStrength"
-          }
-        }
+        "key": "ifStatueWeapon"
       }
     },
     {
@@ -4080,13 +3985,7 @@
       "quantity": null,
       "condition": {
         "draft": "monsters",
-        "key": "ifStatueWeapon",
-        "params": {
-          "count": 4,
-          "potion": {
-            "entry": "items.potions.PotionOfStrength"
-          }
-        }
+        "key": "ifStatueWeapon"
       }
     },
     {
@@ -4099,13 +3998,7 @@
       "quantity": null,
       "condition": {
         "draft": "monsters",
-        "key": "ifStatueWeapon",
-        "params": {
-          "count": 4,
-          "potion": {
-            "entry": "items.potions.PotionOfStrength"
-          }
-        }
+        "key": "ifStatueWeapon"
       }
     },
     {
@@ -4118,13 +4011,7 @@
       "quantity": null,
       "condition": {
         "draft": "monsters",
-        "key": "ifStatueWeapon",
-        "params": {
-          "count": 4,
-          "potion": {
-            "entry": "items.potions.PotionOfStrength"
-          }
-        }
+        "key": "ifStatueWeapon"
       }
     },
     {
@@ -4137,13 +4024,7 @@
       "quantity": null,
       "condition": {
         "draft": "monsters",
-        "key": "ifStatueWeapon",
-        "params": {
-          "count": 4,
-          "potion": {
-            "entry": "items.potions.PotionOfStrength"
-          }
-        }
+        "key": "ifStatueWeapon"
       }
     },
     {
