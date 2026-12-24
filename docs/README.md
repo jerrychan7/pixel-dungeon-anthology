@@ -15,6 +15,7 @@
 | [porting/README.md](porting/README.md) | 移植清单与覆盖率：生成、状态与查询命令，清单里有什么，声明怎么写，`status` 怎样核对已移植、已验证的条目有没有被调研文档指到 |
 | [porting/manual.md](porting/manual.md) | 移植的手工补充：排除理由、数据表 diff 记录、交互与流程核对、行为验证说明 |
 | [operations/porting-a-unit.md](operations/porting-a-unit.md) | 移植一个单元的步骤：选单元、写并审调研文档、移植、写测试、对抗审核、汇报与提交 |
+| [operations/writing-wiki.md](operations/writing-wiki.md) | 写 wiki 的一个分类：改哪些文件、数怎样取、草稿怎样写、怎样运行和检查 |
 | [operations/releasing.md](operations/releasing.md) | 检查、发布和回退：分支规则，什么事件触发检查和部署，怎样打版本标签，GitHub 上要设置什么 |
 | [operations/translating.md](operations/translating.md) | 给一个游戏做多语言的步骤：盘点文字、术语表、移植时写词条、配译文、整合、字体、走查，和每一步容易错的地方 |
 | [architecture/tech-stack.md](architecture/tech-stack.md) | 用什么写，界面怎么分 |

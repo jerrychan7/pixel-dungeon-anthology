@@ -1,0 +1,82 @@
+# 写 wiki 的一个分类
+
+设计见 [wiki.md](../architecture/wiki.md)。这里写第 2 批的代理改哪些文件、数怎样取、草稿怎样写、怎样运行和检查。
+
+## 改哪些文件
+
+只改自己分类的目录。`src/wiki/core/` 只读；缺什么向派任务的代理提出。
+
+| 任务 | 目录 |
+|---|---|
+| A 武器和护甲 | `src/wiki/equipment/` |
+| B 药水和卷轴 | `src/wiki/potions-scrolls/` |
+| C 法杖和戒指 | `src/wiki/wands-rings/` |
+| D 食物、种子、其他物品 | `src/wiki/misc-items/` |
+| E 普通怪物 | `src/wiki/monsters/` |
+| F 首领和角色 | `src/wiki/bosses-characters/` |
+| G 状态 | `src/wiki/effects/` |
+| H 附魔和刻印 | `src/wiki/enchantments/` |
+| I 楼层和房间、关卡统计 | `src/wiki/levels/`、`scripts/wiki/levels*` |
+| J 版面、样式、首页、目录页、搜索、语言切换 | `src/wiki/layout/` |
+| K 命中与伤害、饥饿 | `src/wiki/mechanics/combat/`、`src/wiki/mechanics/hunger/` |
+| L 升级、鉴定 | `src/wiki/mechanics/levelling/`、`src/wiki/mechanics/identification/` |
+
+每个目录里：`index.ts` 用 `defineCategory` 交出分类，`draft.ts` 是新写的文字，`sites.ts` 是扫描说明，`category.test.ts` 是测试，取数和渲染另开文件。照着 `src/wiki/example/` 写。做完把 `index.ts` 里的 `implemented` 改成 `true`，这时扫描、条目齐不齐、存下的取数结果三项检查开始生效。
+
+## 数怎样取
+
+`collect()` 返回能写成 JSON 的结果，和语言无关，同一份代码两次结果相同。工具在 `src/wiki/core/`。
+
+| 要什么 | 用什么 |
+|---|---|
+| 一个场面（地图、英雄） | `scene.ts` 的 `openScene({ depth, heroClass, heroLevel, equipped })`；每次都是从头来的全局状态 |
+| 只记下受到什么的靶子 | `measure.ts` 的 `putTarget`、`Target.taken()`、`buffsOn` |
+| 强化几级以后的物品 | `upgradeTo(item, level)`、`UPGRADE_LEVELS` |
+| 法杖的效果 | `castWand(scene, wand, cell)`，走完整的施放流程 |
+| 每种结果和精确概率 | `walk.ts` 的 `walk(prepare, act)`；`prepare` 每条分支重新摆场面，`act` 返回一个能写成 JSON 的值 |
+| 分支太多时 | `walkOrSample`：走不完就用固定种子抽样，结果的 `sampled` 是 `true`，页面上注明 |
+| 只要最小和最大 | `bounds(prepare, act)`，`rangeOf(distribution)` |
+| 某件事的概率 | `chanceThat(distribution, test)` |
+| 随层数变的值 | `over(DEPTHS, take)`，`varies(series)` |
+| 命中率 | `hit-chance.ts` 的 `hitChance`、`referenceScene(depth)`（没有装备和戒指的战士，等级等于层数）、`firstDepth(id)`（没有固定层数的返回 `null`，用页面那一行写的层数） |
+| 名字、说明、图 | 渲染时向对象取：`game.ts` 的 `itemOf`、`objectOf`，`png.ts` 的 `itemSprite`、`mobSprite` |
+
+注意：
+
+- `Random.Int(a, b)` 不含 b，`IntRange` 两端都含，`NormalIntRange` 不均匀。`walk` 照这些算概率。
+- `Random.Float` 默认只记下范围，不分支；代码拿它和常数比较时，用 `floatCuts` 给出分界点才能得到精确概率。
+- 只量目标受到什么。法杖的伤害不在 `onZap` 里的也有，所以走 `castWand`。
+- 读不到、只能从代码里看出来的规则写进草稿，见[取数带不出、要写进草稿的规则](../architecture/wiki.md#取数带不出要写进草稿的规则)。
+
+## 几个分类共用的数据
+
+类型在 `types.ts` 的 `SharedData`。分类用 `defineCategory` 的 `shared(data)` 交出自己那部分，渲染时从 `ctx.shared` 读全部分类的。
+
+- 掉落 `drops`：E、F 产出。
+- 关卡统计 `found`、`foundRuns`：I 的脚本写 `src/wiki/levels/statistics.txt`（JSON，`{ "runs": 次数, "floors": [...] }`）。没有这个文件时页面照样生成。脚本从第 1 层起连续生成，跑 1000 局，不放进推送钩子跑的测试。
+- 状态来源 `buffSources`：每个分类交出自己负责的规则文件里造成的状态，G 补其余的并查有没有漏。
+
+## 页面和文字
+
+`render(page, data, ctx)` 返回 `Html`。用 `html` 模板拼，填进去的字符串自动转义；数值用 `range`、`percent`、`ltr`，表格用 `table`。每个条目一节用 `ctx.entry(id, body)`，链接用 `ctx.link(id)`（编号不在 `anchors.ts` 里会抛错），页内小标题只经 `ctx.heading`。
+
+草稿每条写中文和英文。讲规则的句子带 `rules: { files, digest }`，`files` 从 `src/` 起，摘要用 `pnpm run wiki digest <文件…>` 算。句子里不写数字，数字用 `{名字}` 占位，从取数结果填。多个分类都要的标签在 `core/draft.ts`，用 `ctx.common(键)`。
+
+机制说明（K、L）的正文是目录里的 `en.md` 和 `zh-Hans.md`，用 `readFileSync(new URL('./en.md', import.meta.url), 'utf8')` 读进来交给 `markdown.ts` 的 `renderMarkdown(source, values, ctx)`，支持的写法见该文件开头；用 `markdownProblems` 查占位符和直接写的数字。每条公式配一个测试，和规则代码用固定种子跑很多次的结果比。
+
+## 扫描说明
+
+扫描检查按 `scan-table.ts` 找出你负责的规则文件，其中每一处取随机数、造成伤害、挂状态（怪物还有造出来以后改 `HT`、`defenseSkillValue`）都要在 `sites.ts` 里写一条：`{ read: '取数结果里的字段名' }` 或 `{ skip: '为什么不取' }`。测试失败时列出缺的条目，可以直接粘进去。
+
+## 运行和检查
+
+```bash
+source ~/.nvm/nvm.sh && nvm use 26
+pnpm run wiki                          # 全部页面（英文、简体中文）写到 wiki.ignore/
+pnpm run wiki monsters --lang zh-Hans  # 只生成一个分类
+pnpm run wiki example                  # 看示例
+pnpm exec vitest run --project node src/wiki/monsters
+pnpm run typecheck && pnpm run lint && pnpm run fmt:check
+```
+
+规则改了、取数结果跟着变时，看过差异再加 `-u` 更新分类目录里的 `data.txt`。
