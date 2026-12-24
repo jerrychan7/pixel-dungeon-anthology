@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { capitalizeShown } from '@shared/i18n';
 import { HeroClass } from '@logic/actors/hero/HeroClass';
 import { HeroSubClass } from '@logic/actors/hero/HeroSubClass';
+import { JournalFeature } from '@logic/Journal';
 import type { RenderContext } from '../../core/category';
 import {
   type Html,
@@ -71,10 +72,6 @@ function tables(data: Levelling, ctx: RenderContext): Readonly<Record<string, Ht
       ]),
     ),
     gladiatorText: subclass('GLADIATOR'),
-    combo: table(
-      [t('comboHit'), t('comboBonus'), t('comboWindow')],
-      subclasses.gladiator.map(({ hit, bonus, window }) => [ltr(hit), percent(bonus), ltr(window)]),
-    ),
     berserkerText: subclass('BERSERKER'),
     berserker: table(
       [t('neighbours'), t('attackTime')],
@@ -160,16 +157,13 @@ function values(data: Levelling, ctx: RenderContext): Values {
     'start.defense': hero.start.defense,
     'awareness.first': hero.awareness[0]?.level ?? 0,
     'awareness.last': hero.awareness.at(-1)?.level ?? 0,
-    'combo.turn': 1,
-    'combo.last': subclasses.gladiator.find(({ window }) => window < 1)?.hit ?? 0,
-    'combo.window': subclasses.gladiator.find(({ window }) => window < 1)?.window ?? 0,
-    'combo.rows': subclasses.gladiator.length,
     'battlemage.empty': subclasses.battlemage.empty.extra,
     'durability.floor': data.durabilityFloor,
     'reforge.turns': data.turns.reforge,
     'merge.turns': data.turns.merge,
     'disenchant.turns': data.turns.disenchant,
     ankh: ctx.link('items.Ankh'),
+    wellOfHealth: JournalFeature.desc('WELL_OF_HEALTH'),
     shortSword: ctx.link('items.weapon.melee.ShortSword'),
     boomerang: ctx.link('items.weapon.missiles.Boomerang'),
     magicMissile: ctx.link('items.wands.WandOfMagicMissile'),

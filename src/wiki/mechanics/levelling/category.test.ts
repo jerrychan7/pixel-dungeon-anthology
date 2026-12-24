@@ -185,7 +185,7 @@ describe('角斗士', () => {
   });
 });
 
-describe('其余子职业', () => {
+describe('其余专精', () => {
   it('术士的回复量是 1 + (层数 − 1) / 5 取整', () => {
     for (let run = 0; run < 100; run += 1) {
       const depth = random.IntRange(1, 26);
@@ -212,7 +212,7 @@ describe('其余子职业', () => {
     expect(data.subclasses.assassin.extra).toEqual({ min: 1, max: 9 });
   });
 
-  it('看护者的树皮护甲是生命上限的三分之一，枯萎掉种子和露珠', () => {
+  it('看护者的树肤是生命上限的三分之一，枯萎掉种子和露珠', () => {
     expect(data.subclasses.warden.bark).toBeCloseTo(1 / 3, 3);
     expect(data.subclasses.warden.seed).toBeCloseTo(0.2);
     expect(data.subclasses.warden.dew).toBeCloseTo(0.2);
@@ -286,7 +286,7 @@ describe('经验清零', () => {
 });
 
 describe('天狗掉书', () => {
-  it('没有精通徽章，或者已经有子职业时掉', () => {
+  it('没有精通徽章，或者已经有专精时掉', () => {
     const drops = (unlocked: boolean, subClass: 'NONE' | 'SNIPER'): boolean => {
       const scene = openScene({ depth: 10, visible: false });
       const { hero, level } = scene;

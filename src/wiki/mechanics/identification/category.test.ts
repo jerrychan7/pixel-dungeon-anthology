@@ -19,6 +19,12 @@ import { registerStored } from '@logic/testing/register-stored';
 import { Item } from '@logic/items/Item';
 import { Dart } from '@logic/items/weapon/missiles/Dart';
 import { GhostQuest } from '@logic/actors/mobs/npcs/Ghost';
+import { itemChances } from '@content/item-chances';
+import { Bandit } from '@logic/actors/mobs/Bandit';
+import { DM300 } from '@logic/actors/mobs/DM300';
+import { Thief } from '@logic/actors/mobs/Thief';
+import { RingOfHaggler } from '@logic/items/rings/RingOfHaggler';
+import { RingOfThorns } from '@logic/items/rings/RingOfThorns';
 import { cellAt } from '../../core/measure';
 import { markdownProblems } from '../../core/markdown';
 import { seededRandom, withRandom } from '../../core/random';
@@ -130,8 +136,8 @@ describe('任务奖励已鉴定', () => {
   });
 });
 
-describe('遗骨', () => {
-  // 遗骨写进文件，要先登记类的编号。
+describe('遗骸', () => {
+  // 遗骸写进文件，要先登记类的编号。
   beforeAll(() => {
     registerAll();
     registerStored(storedClasses());
@@ -170,5 +176,23 @@ describe('遗骨', () => {
       }
     }
     expect(checked).toBeGreaterThan(0);
+  });
+});
+
+describe('还价戒指和荆棘戒指', () => {
+  it('随机生成不会出现，由小偷、强盗和 DM-300 掉落，固定加一', () => {
+    registerAll();
+    openScene();
+    const special = [RingOfHaggler, RingOfThorns];
+    for (const { id, chance } of itemChances.RING) {
+      expect(chance === 0).toBe(special.some((cl) => id === `items.rings.${cl.name}`));
+    }
+    expect([new Thief(), new Bandit()].map((mob): unknown => Reflect.get(mob, 'loot'))).toEqual([
+      RingOfHaggler,
+      RingOfHaggler,
+    ]);
+    const dropped: unknown = Reflect.get(new DM300(), 'loot');
+    expect(dropped instanceof RingOfThorns && dropped.level()).toBe(data.fixedRing);
+    expect(new RingOfHaggler().random().level()).toBe(data.fixedRing);
   });
 });

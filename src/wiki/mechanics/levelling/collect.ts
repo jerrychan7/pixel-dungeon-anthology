@@ -2,7 +2,6 @@
 
 import { Buff } from '@logic/actors/buffs/Buff';
 import { Barkskin } from '@logic/actors/buffs/Barkskin';
-import { Combo } from '@logic/actors/buffs/Combo';
 import { Fury } from '@logic/actors/buffs/Fury';
 import { Hunger } from '@logic/actors/buffs/Hunger';
 import { SnipersMark } from '@logic/actors/buffs/SnipersMark';
@@ -205,18 +204,6 @@ function hungerLevel(hunger: Hunger): number {
   return Number(Reflect.get(hunger, 'level'));
 }
 
-// 每一下各开一个场面：两下之间要过时间，接着打同一个状态量不出后面几下的时限。
-function gladiator() {
-  const base = 100;
-  return Array.from({ length: 8 }, (_, i) => {
-    const scene = openScene();
-    const combo = Buff.affect(scene.hero, Combo);
-    combo.count = i;
-    const bonus = combo.hit(putTarget(scene), base);
-    return { hit: i + 1, bonus: bonus / base, window: round(combo.cooldown()) };
-  });
-}
-
 function neighbours(count: number): number {
   const scene = openScene({ equipped: true });
   scene.hero.subClass = 'BERSERKER';
@@ -372,7 +359,6 @@ function warden() {
 
 function subclasses() {
   return {
-    gladiator: gladiator(),
     berserker: {
       fury: Fury.LEVEL,
       bonus: furyBonus(),

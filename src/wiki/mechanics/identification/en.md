@@ -56,18 +56,26 @@ The count belongs to the item and is kept when you take it off.
 - Already identified: weapons and armor sold in shops, the quest rewards of the {ghost}, the {wandmaker} and the {imp}, and the weapon a {statue} drops.
 
 ## Levels of found items {#found-levels}
-<!-- rules: logic/items/Item.ts logic/items/weapon/Weapon.ts logic/items/armor/Armor.ts logic/items/rings/Ring.ts logic/items/wands/Wand.ts logic/items/Generator.ts logic/levels/painters/RatKingPainter.ts logic/items/rings/RingOfHaggler.ts logic/items/rings/RingOfThorns.ts logic/actors/mobs/npcs/Imp.ts | digest: d615e6f04c7d -->
+<!-- rules: logic/items/Item.ts logic/items/weapon/Weapon.ts logic/items/armor/Armor.ts logic/items/rings/Ring.ts logic/items/wands/Wand.ts logic/items/Generator.ts logic/levels/painters/RatKingPainter.ts logic/items/rings/RingOfHaggler.ts logic/items/rings/RingOfThorns.ts logic/actors/mobs/npcs/Imp.ts logic/actors/mobs/Thief.ts logic/actors/mobs/Bandit.ts logic/actors/mobs/DM300.ts content/item-chances.ts | digest: 873765b0a35d -->
 
-An item generated at random can be above or below the normal level. For weapons, armor and rings, a level below zero from this roll comes with a curse. Wands are never below zero. The {ratKing} keeps weapons and armor that can be below zero without a curse. Randomly dropped weapons and armor are made in pairs and the one whose strength requirement fits better is kept; the table gives the chances for a single item. The {haggler} and the {thorns} are fully identified when picked up; found ones are always +{ring.fixed} (the one from the {imp} is higher).
+An item generated at random can be above or below the normal level. For weapons, armor and rings, a level below zero from this roll comes with a curse. Wands are never below zero. The {ratKing} keeps weapons and armor that can be below zero without a curse. Randomly dropped weapons and armor are made in pairs and the one whose strength requirement fits better is kept; the table gives the chances for a single item. The {haggler} and the {thorns} are never generated at random: only the {thief}, the {bandit} and {dm300} drop them, always +{ring.fixed}, and they are fully identified when picked up.
 
 {table.found}
 
-## Cursed items {#cursed}
+## Cursed items: how to take them off {#cursed}
 <!-- rules: logic/items/Item.ts logic/items/rings/Ring.ts logic/items/scrolls/ScrollOfRemoveCurse.ts logic/items/scrolls/ScrollOfEnchantment.ts logic/items/scrolls/ScrollOfUpgrade.ts logic/items/weapon/melee/ShortSword.ts logic/items/wands/Wand.ts logic/items/wands/WandOfMagicMissile.ts logic/items/bag-mode.ts logic/actors/mobs/npcs/Blacksmith.ts logic/actors/mobs/npcs/Imp.ts logic/actors/blobs/WaterOfHealth.ts logic/actors/hero/Belongings.ts logic/Bones.ts logic/items/Heap.ts logic/actors/mobs/Wraith.ts logic/actors/mobs/npcs/Shopkeeper.ts | digest: 31de8125e175 -->
 
-- A cursed weapon, armor or ring cannot be taken off. You find out when you put it on, or earlier through identification.
+A cursed weapon, armor or ring cannot be taken off. To get free of it:
+
+- Read a {removeCurse}. It works on everything you wear and on the items in your backpack, but not on items inside other bags.
+- Upgrade the item: {upgradeScroll}, the weapon chosen in a {shortSword} reforge, the wand left after a merge, or the wand chosen when disenchanting a {magicMissile}.
+- Use an {enchantScroll} on a melee weapon, the {boomerang} or armor.
+- Drink from the {wellOfHealth}, or be revived by an {ankh}: both free what you wear.
+
+About cursed items:
+
+- You find out about a curse when you put the item on, or earlier through identification.
 - Once you know it is cursed, it sells for half. It cannot be sold while equipped. The {blacksmith} refuses it.
-- {removeCurse} lifts the curse from everything you wear and from the items in your backpack, but not from items inside other bags. Any upgrade lifts it from the item upgraded: {upgradeScroll}, the weapon chosen in a {shortSword} reforge, the wand left after a merge, or the wand chosen when disenchanting a {magicMissile}. {enchantScroll} lifts it from a melee weapon, the {boomerang} or armor. Drinking from the {wellOfHealth} or being revived by an {ankh} lifts it from what you wear.
 - A piece of equipment left in the remains of a previous hero is cursed, except thrown weapons held in the hand. Its level is unknown and at most (depth − {bones.plus}) × {bones.times} ÷ {bones.per}, rounded down, plus {bones.plus}. Opening remains that hold a cursed item calls a {wraith} on that square; if the square is taken (for example you stand on it), you lose half your current health, rounded down, instead.
 - The {imp} gives a ring that is upgraded and cursed at the same time.
 

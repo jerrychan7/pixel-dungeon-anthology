@@ -56,19 +56,27 @@
 - 本来就鉴定好的：商店卖的武器和护甲，{ghost}、{wandmaker}、{imp}的任务奖励，{statue}掉的武器。
 
 ## 找到的物品是几级 {#found-levels}
-<!-- rules: logic/items/Item.ts logic/items/weapon/Weapon.ts logic/items/armor/Armor.ts logic/items/rings/Ring.ts logic/items/wands/Wand.ts logic/items/Generator.ts logic/levels/painters/RatKingPainter.ts logic/items/rings/RingOfHaggler.ts logic/items/rings/RingOfThorns.ts logic/actors/mobs/npcs/Imp.ts | digest: d615e6f04c7d -->
+<!-- rules: logic/items/Item.ts logic/items/weapon/Weapon.ts logic/items/armor/Armor.ts logic/items/rings/Ring.ts logic/items/wands/Wand.ts logic/items/Generator.ts logic/levels/painters/RatKingPainter.ts logic/items/rings/RingOfHaggler.ts logic/items/rings/RingOfThorns.ts logic/actors/mobs/npcs/Imp.ts logic/actors/mobs/Thief.ts logic/actors/mobs/Bandit.ts logic/actors/mobs/DM300.ts content/item-chances.ts | digest: 873765b0a35d -->
 
-随机生成的物品可能高于或低于普通等级。武器、护甲和戒指这样抽到负等级时带诅咒。法杖不会是负等级。{ratKing}房间里的武器和护甲可能是负等级但没有诅咒。随机掉落的武器和护甲是造两件、留下力量要求更接近的那件；表里是单件的概率。{haggler}和{thorns}捡起时就完全鉴定；地上找到的固定是 +{ring.fixed}（{imp}给的等级更高）。
+随机生成的物品可能高于或低于普通等级。武器、护甲和戒指这样抽到负等级时带诅咒。法杖不会是负等级。{ratKing}房间里的武器和护甲可能是负等级但没有诅咒。随机掉落的武器和护甲是造两件、留下力量要求更接近的那件；表里是单件的概率。{haggler}和{thorns}不会随机生成，只由{thief}、{bandit}和{dm300}掉落，固定 +{ring.fixed}，捡起时就完全鉴定。
 
 {table.found}
 
-## 诅咒物品 {#cursed}
+## 诅咒物品：受诅咒的装备怎样脱下 {#cursed}
 <!-- rules: logic/items/Item.ts logic/items/rings/Ring.ts logic/items/scrolls/ScrollOfRemoveCurse.ts logic/items/scrolls/ScrollOfEnchantment.ts logic/items/scrolls/ScrollOfUpgrade.ts logic/items/weapon/melee/ShortSword.ts logic/items/wands/Wand.ts logic/items/wands/WandOfMagicMissile.ts logic/items/bag-mode.ts logic/actors/mobs/npcs/Blacksmith.ts logic/actors/mobs/npcs/Imp.ts logic/actors/blobs/WaterOfHealth.ts logic/actors/hero/Belongings.ts logic/Bones.ts logic/items/Heap.ts logic/actors/mobs/Wraith.ts logic/actors/mobs/npcs/Shopkeeper.ts | digest: 31de8125e175 -->
 
-- 受诅咒的武器、护甲和戒指脱不下来。装备上时就会知道，也可能通过鉴定提前知道。
+受诅咒的武器、护甲和戒指脱不下来。解除诅咒以后就能脱下，办法有：
+
+- 阅读{removeCurse}。身上穿戴的和背包里的物品都解除，装在别的小包里的不算。
+- 强化它：{upgradeScroll}、{shortSword}重铸选中的武器、合并后留下的法杖、分解{magicMissile}时选中的法杖。
+- 对近战武器、{boomerang}或护甲使用{enchantScroll}。
+- 喝{wellOfHealth}的水，或者用{ankh}复活：身上穿戴的全部解除。
+
+关于诅咒物品：
+
+- 装备上时就会知道有诅咒，也可能通过鉴定提前知道。
 - 知道有诅咒以后卖价减半。装备着时卖不掉。{blacksmith}不收。
-- {removeCurse}解除身上穿戴的和背包里物品的诅咒，装在别的小包里的不算。任何强化都解除被强化那一件的：{upgradeScroll}、{shortSword}重铸选中的武器、合并后留下的法杖、分解{magicMissile}时选中的法杖。{enchantScroll}能解除近战武器、{boomerang}或护甲的。喝{wellOfHealth}的水，或用{ankh}复活，解除身上穿戴的。
-- 之前英雄遗骨里的装备带诅咒（拿在手上的投掷武器除外），等级未知，上限是 (层数 − {bones.plus}) × {bones.times} ÷ {bones.per} 向下取整再加 {bones.plus}。打开装着诅咒物品的遗骨会在那一格招来一个{wraith}；那一格被占着（例如你站在上面）时，改为扣掉当前生命的一半（向下取整）。
+- 之前英雄遗骸里的装备带诅咒（拿在手上的投掷武器除外），等级未知，上限是（层数 − {bones.plus}）× {bones.times} ÷ {bones.per} 向下取整再加 {bones.plus}。打开装着诅咒物品的遗骸会在那一格招来一个{wraith}；那一格被占着（例如你站在上面）时，改为扣掉当前生命的一半（向下取整）。
 - {imp}给的戒指既强化过又带诅咒。
 
 ## 负等级 {#negative-level}

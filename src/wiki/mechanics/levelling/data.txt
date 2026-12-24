@@ -449,48 +449,6 @@
   },
   "lootMargin": 2,
   "subclasses": {
-    "gladiator": [
-      {
-        "hit": 1,
-        "bonus": 0,
-        "window": 1.1
-      },
-      {
-        "hit": 2,
-        "bonus": 0,
-        "window": 1.1
-      },
-      {
-        "hit": 3,
-        "bonus": 0.2,
-        "window": 1.11
-      },
-      {
-        "hit": 4,
-        "bonus": 0.4,
-        "window": 1.01
-      },
-      {
-        "hit": 5,
-        "bonus": 0.6,
-        "window": 0.91
-      },
-      {
-        "hit": 6,
-        "bonus": 0.8,
-        "window": 0.81
-      },
-      {
-        "hit": 7,
-        "bonus": 1,
-        "window": 0.71
-      },
-      {
-        "hit": 8,
-        "bonus": 1.2,
-        "window": 0.61
-      }
-    ],
     "berserker": {
       "fury": 0.4,
       "bonus": 0.5,

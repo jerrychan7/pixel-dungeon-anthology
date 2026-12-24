@@ -40,9 +40,7 @@ No experience: {none}.
 
 {table.gladiatorText}
 
-Only melee weapon hits count. The chain ends if the next hit comes too late. With a weapon that takes {combo.turn} turn per attack, the chain cannot go past hit {combo.last}: the time left is then {combo.window} turns. Only faster attacks get further. The table stops at hit {combo.rows}; later hits follow the same pattern.
-
-{table.combo}
+Only melee weapon hits count. The chain ends if the next hit comes too late. The extra damage and the time allowed between hits are on [hitting and damage](page:mechanics/combat).
 
 {table.berserkerText}
 
@@ -106,7 +104,12 @@ Only upgraded items wear out. A weapon loses a use per hit, armor per hit taken,
 
 {table.durability}
 
-## Curses {#curses}
-<!-- rules: logic/items/Item.ts logic/items/scrolls/ScrollOfRemoveCurse.ts logic/items/scrolls/ScrollOfEnchantment.ts logic/items/scrolls/ScrollOfUpgrade.ts logic/items/weapon/melee/ShortSword.ts logic/items/wands/Wand.ts logic/items/wands/WandOfMagicMissile.ts logic/items/bag-mode.ts | digest: 354a89a3ee55 -->
+## Curses: how to take off cursed equipment {#curses}
+<!-- rules: logic/items/Item.ts logic/items/scrolls/ScrollOfRemoveCurse.ts logic/items/scrolls/ScrollOfEnchantment.ts logic/items/scrolls/ScrollOfUpgrade.ts logic/items/weapon/melee/ShortSword.ts logic/items/wands/Wand.ts logic/items/wands/WandOfMagicMissile.ts logic/items/bag-mode.ts logic/actors/blobs/WaterOfHealth.ts logic/actors/hero/Belongings.ts | digest: 0aa5f57053cc -->
 
-A cursed weapon, armor or ring cannot be taken off once equipped. {removeCurse} removes the curse from everything you wear and from the items in your backpack, but not from items inside other bags. Every upgrade removes the curse from the item upgraded: by {upgradeScroll}, a {shortSword} reforge, a merge, or disenchanting a {magicMissile}. {enchantScroll} removes it too, from a melee weapon, the {boomerang} or armor.
+A cursed weapon, armor or ring cannot be taken off once equipped. Ways to lift the curse:
+
+- Read a {removeCurse}. It works on everything you wear and on the items in your backpack, but not on items inside other bags.
+- Upgrade the item. Every upgrade removes its curse: {upgradeScroll}, a {shortSword} reforge, a merge, or disenchanting a {magicMissile}.
+- Use an {enchantScroll} on a melee weapon, the {boomerang} or armor.
+- Drink from the {wellOfHealth}, or be revived by an {ankh}: both free everything you wear.

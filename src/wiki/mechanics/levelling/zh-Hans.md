@@ -33,20 +33,18 @@
 
 不给经验的：{none}。
 
-## 子职业 {#subclasses}
+## 专精 {#subclasses}
 <!-- rules: logic/actors/hero/Hero.ts logic/actors/hero/HeroSubClass.ts logic/actors/mobs/Tengu.ts logic/items/TomeOfMastery.ts logic/actors/buffs/Combo.ts logic/actors/buffs/Fury.ts logic/actors/buffs/SnipersMark.ts logic/actors/buffs/Barkskin.ts logic/levels/features/HighGrass.ts logic/plants/Plant.ts logic/items/weapon/missiles/MissileWeapon.ts logic/items/wands/Wand.ts | digest: 0dab61bfa4d1 -->
 
-{tengu}在第 {tome.depth} 层掉落{tomeItem}。某个职业捡起过一次以后，这个职业的新游戏开局就带着它；这时只有你已经读掉了自己那本，{tengu}才会再掉一本。阅读需要 {tome.turns} 回合，失明时读不了。以后再读一本，可以换成本职业的另一个子职业。
+{tengu}在第 {tome.depth} 层掉落{tomeItem}。某个职业捡起过一次以后，这个职业的新游戏开局就带着它；这时只有你已经读掉了自己那本，{tengu}才会再掉一本。阅读需要 {tome.turns} 回合，失明时读不了。以后再读一本，可以换成本职业的另一种专精。
 
 {table.gladiatorText}
 
-只有近战武器的命中算数。下一下来得太晚，连击就断了。每次攻击花 {combo.turn} 回合的武器，第 {combo.last} 下之后就接不上了（时限只剩 {combo.window} 回合），攻击更快才能继续。表只列到第 {combo.rows} 下，之后照同样的规律。
-
-{table.combo}
+只有近战武器的命中算数。下一下来得太晚，连击就断了。额外伤害和两下之间的时限见[命中与伤害](page:mechanics/combat)。
 
 {table.berserkerText}
 
-受伤后生命不超过上限的 {fury.health} 时进入狂怒，伤害增加 {fury.bonus}，生命回到这条线以上时结束。
+受伤后生命不超过上限的 {fury.health} 时进入狂暴，伤害增加 {fury.bonus}，生命回到这条线以上时结束。
 
 身边站着至少两个角色（敌我都算）时攻击更快：
 
@@ -76,7 +74,7 @@
 
 {table.wardenText}
 
-踩上高草或植物得到树皮护甲，数值是生命上限的 {warden.bark}，每回合减一点。植物枯萎时可能留下种子（{warden.seed}）或露珠（{warden.dew}）。
+踩上高草或植物得到树肤，数值是生命上限的 {warden.bark}，每回合减一点。植物枯萎时可能留下种子（{warden.seed}）或露珠（{warden.dew}）。
 
 ## 强化物品 {#upgrading}
 <!-- rules: logic/items/Item.ts logic/items/scrolls/ScrollOfUpgrade.ts logic/items/weapon/Weapon.ts logic/items/weapon/melee/MeleeWeapon.ts logic/items/armor/Armor.ts logic/items/wands/Wand.ts logic/items/rings/Ring.ts logic/items/weapon/missiles/Boomerang.ts logic/items/weapon/melee/ShortSword.ts logic/items/wands/WandOfMagicMissile.ts logic/actors/mobs/npcs/Blacksmith.ts logic/items/rings/RingOfHaggler.ts logic/items/rings/RingOfThorns.ts | digest: 3f28d1779bb9 -->
@@ -95,7 +93,7 @@
 ## 丢失附魔 {#enchantment-loss}
 <!-- rules: logic/items/weapon/Weapon.ts logic/items/weapon/melee/MeleeWeapon.ts logic/items/armor/Armor.ts logic/items/weapon/melee/ShortSword.ts logic/actors/mobs/npcs/Blacksmith.ts logic/items/scrolls/ScrollOfEnchantment.ts logic/items/bag-mode.ts | digest: 6f5a24e844f5 -->
 
-强化带附魔的武器或带刻印的护甲，可能把附魔或刻印弄丢。强化前是 L 级时，概率是 (L − {loss.one}) / L；{loss.one} 级和以下不会丢。表里没列的更高等级照同样的算法。用{shortSword}重铸一定保留附魔；{blacksmith}重铸和普通强化一样可能丢。{enchantScroll}只能用在近战武器、{boomerang}和护甲上：给一个新的附魔或刻印，不改变等级。
+强化带附魔的武器或带刻印的护甲，可能把附魔或刻印弄丢。强化前是 L 级时，概率是 （L − {loss.one}）/ L；{loss.one} 级和以下不会丢。表里没列的更高等级照同样的算法。用{shortSword}重铸一定保留附魔；{blacksmith}重铸和普通强化一样可能丢。{enchantScroll}只能用在近战武器、{boomerang}和护甲上：给一个新的附魔或刻印，不改变等级。
 
 {table.loss}
 
@@ -106,7 +104,12 @@
 
 {table.durability}
 
-## 诅咒 {#curses}
-<!-- rules: logic/items/Item.ts logic/items/scrolls/ScrollOfRemoveCurse.ts logic/items/scrolls/ScrollOfEnchantment.ts logic/items/scrolls/ScrollOfUpgrade.ts logic/items/weapon/melee/ShortSword.ts logic/items/wands/Wand.ts logic/items/wands/WandOfMagicMissile.ts logic/items/bag-mode.ts | digest: 354a89a3ee55 -->
+## 诅咒：受诅咒的装备怎样脱下 {#curses}
+<!-- rules: logic/items/Item.ts logic/items/scrolls/ScrollOfRemoveCurse.ts logic/items/scrolls/ScrollOfEnchantment.ts logic/items/scrolls/ScrollOfUpgrade.ts logic/items/weapon/melee/ShortSword.ts logic/items/wands/Wand.ts logic/items/wands/WandOfMagicMissile.ts logic/items/bag-mode.ts logic/actors/blobs/WaterOfHealth.ts logic/actors/hero/Belongings.ts | digest: 0aa5f57053cc -->
 
-受诅咒的武器、护甲和戒指装备以后脱不下来。{removeCurse}解除身上穿戴的和背包里物品的诅咒，装在别的小包里的不算。任何强化都会解除被强化那一件的诅咒：{upgradeScroll}、{shortSword}重铸、合并法杖、分解{magicMissile}。{enchantScroll}也能解除，但只限近战武器、{boomerang}和护甲。
+受诅咒的武器、护甲和戒指装备以后脱不下来。解除诅咒以后就能脱下，办法有：
+
+- 阅读{removeCurse}。身上穿戴的和背包里的物品都解除，装在别的小包里的不算。
+- 强化它。任何强化都会解除被强化那一件的诅咒：{upgradeScroll}、{shortSword}重铸、合并法杖、分解{magicMissile}。
+- 对近战武器、{boomerang}或护甲使用{enchantScroll}。
+- 喝{wellOfHealth}的水，或者用{ankh}复活：身上穿戴的全部解除。

@@ -337,7 +337,7 @@ function degraded() {
   };
 }
 
-// 遗骨里的装备等级上限是 (层数 − plus) × times ÷ per 向下取整再加 plus。公式写在 Bones 里，
+// 遗骸里的装备等级上限是 (层数 − plus) × times ÷ per 向下取整再加 plus。公式写在 Bones 里，
 // 测试逐层和它比。
 const BONES_LIMIT = { times: 3, per: 5, plus: 1 } as const;
 
