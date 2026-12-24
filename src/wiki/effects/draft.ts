@@ -27,8 +27,8 @@ export const draft = {
     },
   },
   'about.Burning': {
-    en: 'You take fire damage, and things around or on you can burn.',
-    'zh-Hans': '持续受到火焰伤害，身边和身上的东西会烧起来。',
+    en: 'You take fire damage.',
+    'zh-Hans': '持续受到火焰伤害。',
     rules: { files: ['logic/actors/buffs/Burning.ts'], digest: '16a48a47b4f8' },
   },
   'about.Charm': {
@@ -58,19 +58,6 @@ export const draft = {
     en: 'Frozen solid: you cannot act.',
     'zh-Hans': '冻住了，不能行动。',
     rules: { files: ['logic/actors/buffs/Frost.ts'], digest: 'fa39cca3bde2' },
-  },
-  'about.Fury': {
-    en: 'A badly hurt fighter hits harder.',
-    'zh-Hans': '受重伤时打得更狠。',
-    rules: {
-      files: ['logic/actors/buffs/Fury.ts', 'logic/actors/hero/Hero.ts'],
-      digest: '3f8d945ae068',
-    },
-  },
-  'about.GasesImmunity': {
-    en: 'Gases cannot affect you.',
-    'zh-Hans': '气体对你不起作用。',
-    rules: { files: ['logic/actors/buffs/GasesImmunity.ts'], digest: '466b94ae905c' },
   },
   'about.Hunger': {
     en: 'You need to eat.',
@@ -132,17 +119,12 @@ export const draft = {
     },
   },
   'about.Shadows': {
-    en: 'Hidden in the light of the {garden}: monsters cannot see you, and you barely see them.',
-    'zh-Hans': '藏在{garden}的光里：怪物看不见你，你也只看得见身边。',
+    en: 'Monsters cannot see you, and you barely see them.',
+    'zh-Hans': '怪物看不见你，你也只看得见身边。',
     rules: {
       files: ['logic/actors/buffs/Shadows.ts', 'logic/levels/Level.ts'],
       digest: '1d6c68f3bc86',
     },
-  },
-  'about.SnipersMark': {
-    en: 'A marked enemy can be shot again faster.',
-    'zh-Hans': '被标记的敌人可以更快地再射一次。',
-    rules: { files: ['logic/items/weapon/missiles/MissileWeapon.ts'], digest: '1fec71b06e22' },
   },
   'about.Terror': {
     en: 'A monster flees from whoever frightened it.',
@@ -153,11 +135,6 @@ export const draft = {
     en: 'Each step goes in a random direction; if that way is blocked you stay put.',
     'zh-Hans': '走出的每一步方向随机，那边走不通就原地不动。',
     rules: { files: ['logic/actors/Char.ts'], digest: '168acf9659e9' },
-  },
-  'about.Weakness': {
-    en: 'Strength is reduced and wands lose their charges.',
-    'zh-Hans': '力量降低，法杖的充能被清空。',
-    rules: { files: ['logic/actors/buffs/Weakness.ts'], digest: '7bb7ee2c1505' },
   },
   'about.Slow': {
     en: 'Everything you do takes longer.',
@@ -218,8 +195,8 @@ export const draft = {
     },
   },
   'does.combo': {
-    en: 'Each melee hit in a row adds damage; the chain ends if the next hit comes too late. The table is on this page: {page}',
-    'zh-Hans': '近战连续命中时伤害越来越高，下一击来得太晚连击就断了。数值见{page}。',
+    en: 'The chain ends if the next hit comes too late. The table is on this page: {page}',
+    'zh-Hans': '下一击来得太晚连击就断了。数值见{page}。',
     rules: {
       files: [
         'logic/actors/buffs/Combo.ts',
@@ -274,8 +251,8 @@ export const draft = {
     rules: { files: ['logic/actors/buffs/Light.ts'], digest: '0f5fa02ff9f7' },
   },
   'does.ooze': {
-    en: '{damage} damage per turn. It never wears off by itself.',
-    'zh-Hans': '每回合 {damage} 点伤害，不会自己消失。',
+    en: '{damage} damage per turn.',
+    'zh-Hans': '每回合 {damage} 点伤害。',
     rules: { files: ['logic/actors/buffs/Ooze.ts'], digest: 'ca192a955152' },
   },
   'does.paralysis': {
@@ -291,11 +268,6 @@ export const draft = {
       ],
       digest: 'a9ebf196bea3',
     },
-  },
-  'does.poison': {
-    en: 'Damage each turn depends on the turns left.',
-    'zh-Hans': '每回合的伤害由剩余回合数决定。',
-    rules: { files: ['logic/actors/buffs/Poison.ts'], digest: '97690b69a046' },
   },
   'does.shadows': {
     en: 'Comes from standing in the light of the {garden} with no enemy in sight, and fades {turns} turns after you leave. Hunger advances {slower} times as slowly while hidden.',
@@ -443,9 +415,9 @@ export const draft = {
     rules: { files: ['logic/plants/Earthroot.ts'], digest: '5b943a4fa7ca' },
   },
   ring: {
-    en: 'It shortens some negative effects (marked at each source) and may reduce the damage of fire, poison, toxic gas, lightning and some monsters’ magic to a random lower amount.',
+    en: 'It shortens some negative effects (sources marked ◆) and may reduce the damage of fire, poison, toxic gas, lightning and some monsters’ magic to a random lower amount.',
     'zh-Hans':
-      '它缩短一部分负面状态的时间（在各来源处注明），并有概率把火焰、中毒、毒气、闪电和几种怪物法术的伤害减成更低的随机值。',
+      '它缩短一部分负面状态的时间（来源后面标 ◆ 的），并有概率把火焰、中毒、毒气、闪电和几种怪物法术的伤害减成更低的随机值。',
     rules: {
       files: [
         'logic/items/rings/RingOfElements.ts',
@@ -515,11 +487,6 @@ export const draft = {
     en: 'hero only',
     'zh-Hans': '只有英雄',
     rules: { files: ['logic/actors/buffs/Burning.ts'], digest: '16a48a47b4f8' },
-  },
-  'cure.well': {
-    en: 'the {well} does the same',
-    'zh-Hans': '{well}效果相同',
-    rules: { files: ['logic/actors/blobs/WaterOfHealth.ts'], digest: '17af6628c93a' },
   },
   strength: { en: 'intensity', 'zh-Hans': '强度' },
   damageOf: {
@@ -596,7 +563,7 @@ export const draft = {
     rules: { files: ['logic/actors/hero/Hero.ts'], digest: '22e1aace6396' },
   },
   'food.all': { en: 'all of it', 'zh-Hans': '全部' },
+  'hunger.more': { en: 'More on this page: {page}', 'zh-Hans': '详见{page}。' },
   'head.food': { en: 'Food', 'zh-Hans': '吃什么' },
   'head.restores': { en: 'Hunger put off by', 'zh-Hans': '饥饿推迟' },
-  'list.from': { en: '{what}: {list}', 'zh-Hans': '{what}：{list}' },
 } satisfies Draft;

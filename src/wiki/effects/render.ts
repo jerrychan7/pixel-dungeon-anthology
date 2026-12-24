@@ -6,7 +6,7 @@ import type { RenderContext } from '../core/category';
 import { html, type Html, type HtmlValue, ltr, percent, range, table } from '../core/html';
 import type { BuffSource, EntryId, Range } from '../core/types';
 import type { BUFF_IDS, collect } from './collect';
-import { type AttachSite, attachSites, BLOB_CAUSES, hiddenRow, howFor } from './sources';
+import { type AttachSite, attachSites, howFor, type Row, rowsOf } from './sources';
 
 type Data = ReturnType<typeof collect>;
 
@@ -148,7 +148,7 @@ const DETAILS: Readonly<Record<string, Detail>> = {
         row.turns === null ? ctx.text('food.all') : turns(ctx, row.turns),
       ]),
     ),
-    p(ctx.pageLink('mechanics/hunger')),
+    p(ctx.text('hunger.more', { page: ctx.pageLink('mechanics/hunger') })),
   ],
   'actors.buffs.Light': (data, ctx) => t(ctx, 'does.light', { distance: ltr(data.light) }),
   'actors.buffs.Ooze': (data, ctx) => t(ctx, 'does.ooze', { damage: ltr(data.ooze.damage) }),
@@ -162,13 +162,11 @@ const DETAILS: Readonly<Record<string, Detail>> = {
       ]),
     ),
   ],
-  'actors.buffs.Poison': (data, ctx) => [
-    t(ctx, 'does.poison'),
+  'actors.buffs.Poison': (data, ctx) =>
     table(
       [ctx.text('head.left'), ctx.text('head.now'), ctx.text('head.total')],
       data.poison.byLeft.map((row) => [row.left, row.first, row.total]),
     ),
-  ],
   'actors.buffs.Shadows': (data, ctx) =>
     t(ctx, 'does.shadows', {
       turns: range(data.shadows.left.min, data.shadows.left.max),
@@ -219,14 +217,12 @@ function endsEarly(id: string, data: Data, ctx: RenderContext): HtmlValue {
     if (entry === undefined) {
       throw new Error(`没有 ${how} 对应的条目。`);
     }
-    return [
-      ctx.link(entry),
-      chance < 1 && [' · ', ctx.common('chance'), ' ', percent(chance)],
-      how === 'healing' && [
-        ' · ',
-        ctx.text('cure.well', { well: JournalFeature.desc(JournalFeature.WELL_OF_HEALTH) }),
-      ],
-    ];
+    // 生命之泉做的就是治疗药剂做的事，写在同一行。
+    const ways =
+      how === 'healing'
+        ? [ctx.link(entry), JournalFeature.desc(JournalFeature.WELL_OF_HEALTH)]
+        : [ctx.link(entry)];
+    return [list(ctx, ways), chance < 1 && [' · ', ctx.common('chance'), ' ', percent(chance)]];
   });
   const all = [...(ENDS[id] ?? []).map((key) => ctx.text(key)), ...cures];
   return all.length > 0 && [ctx.heading(ctx.text('head.ends')), lines(all)];
@@ -260,49 +256,49 @@ function atLevels(ctx: RenderContext, source: BuffSource): HtmlValue {
 // 时长固定的状态，换成新值和重新计时是一回事。
 const RESTARTS: ReadonlySet<string> = new Set(['actors.buffs.Burning', 'actors.buffs.Shadows']);
 
-function saysShorter(ctx: RenderContext, source: BuffSource): boolean {
-  const ring = ctx.title('items.rings.RingOfElements').toLowerCase();
-  return (
-    source.condition !== null && String(ctx.textFrom(source.condition)).toLowerCase().includes(ring)
-  );
-}
-
-/**
- * 和页首通用规则不一样的地方：累加、换成新值、取较大值，以及元素之戒能不能缩短。
- */
-function notesOf(ctx: RenderContext, sites: readonly AttachSite[], source: BuffSource): Html[] {
-  const how = howFor(sites, source, ctx.shared.buffSources);
-  const stacking = how?.stacking ?? 'none';
+/** 和页首通用规则不一样的地方：累加、换成新值、取较大值。 */
+function notesOf(ctx: RenderContext, sites: readonly AttachSite[], row: Row): Html[] {
+  const stacking = howFor(sites, row.basis, ctx.shared.buffSources)?.stacking ?? 'none';
   const usual =
     stacking === 'none' ||
     stacking === 'atLeast' ||
-    (stacking === 'replaces' && RESTARTS.has(source.buff));
-  return [
-    ...(usual ? [] : [ctx.text(`stack.${stacking}`)]),
-    // 有的分类在条件里已经写了戒指，不再写第二遍。
-    ...(how?.ring === true && !saysShorter(ctx, source) ? [ctx.common('elementsShorten')] : []),
-  ];
+    (stacking === 'replaces' && RESTARTS.has(row.basis.buff));
+  return usual ? [] : [ctx.text(`stack.${stacking}`)];
 }
+
+// 元素之戒能缩短的来源后面放记号；看得见的是菱形，读屏读出的是整句。
+const SHAPE = html`<span aria-hidden="true">◆</span>`;
+
+const mark = (ctx: RenderContext): Html =>
+  html` ${SHAPE}<span class="hidden-text">${ctx.common('elementsShorten')}</span>`;
 
 const joined = (parts: readonly HtmlValue[]): HtmlValue =>
   parts.map((part, i) => [i > 0 && ' · ', part]);
 
-// 气体和火本身不是玩家认得的东西，后面接着列出放出它的药剂、陷阱和怪物。
+// 陷阱没有自己的条目，链到楼层页讲它的那一节。
+const TRAP_ANCHORS: Readonly<Record<string, string>> = {
+  'from.fireTrap': 'trap-fire',
+  'from.paralyticTrap': 'trap-paralytic',
+  'from.poisonTrap': 'trap-poison',
+  'from.grippingTrap': 'trap-gripping',
+};
+
 function fromOf(ctx: RenderContext, from: BuffSource['from']): HtmlValue {
   if (typeof from === 'string') {
     return ctx.link(from);
   }
-  const causes = BLOB_CAUSES[from.key];
-  if (causes === undefined) {
-    return ctx.textFrom(from);
-  }
-  return ctx.text('list.from', {
-    what: ctx.textFrom(from),
-    list: links(ctx, causes),
-  });
+  const anchor = TRAP_ANCHORS[from.key];
+  return anchor === undefined
+    ? ctx.textFrom(from)
+    : ctx.pageLink('floors', ctx.textFrom(from), anchor);
 }
 
-function sourceLine(ctx: RenderContext, source: BuffSource, notes: readonly Html[]): Html {
+function sourceLine(
+  ctx: RenderContext,
+  source: BuffSource,
+  notes: readonly Html[],
+  shorter: boolean,
+): Html {
   const parts: HtmlValue[] = [fromOf(ctx, source.from)];
   if (source.byLevel === null) {
     if (source.turns !== null) {
@@ -322,22 +318,33 @@ function sourceLine(ctx: RenderContext, source: BuffSource, notes: readonly Html
   if (source.sampled) {
     parts.push(ctx.common('sampled'));
   }
-  return html`${joined(parts)}${atLevels(ctx, source)}`;
+  return html`${joined(parts)}${shorter && mark(ctx)}${atLevels(ctx, source)}`;
 }
 
 function sources(id: EntryId, ctx: RenderContext, sites: readonly AttachSite[]): HtmlValue {
-  const all = ctx.shared.buffSources;
-  const own = all.filter((source) => source.buff === id && !hiddenRow(source, all));
-  const notes = own.map((source) => notesOf(ctx, sites, source));
+  const rows = rowsOf(id, ctx.shared.buffSources);
+  const notes = rows.map((row) => notesOf(ctx, sites, row));
+  const shorter = rows.map(
+    (row) => howFor(sites, row.basis, ctx.shared.buffSources)?.ring === true,
+  );
   // 各来源的说明都一样时只写一次。
   const [first = []] = notes;
-  const common = own.length > 1 && notes.every((one) => String(one) === String(first)) ? first : [];
+  const common =
+    rows.length > 1 && notes.every((one) => String(one) === String(first)) ? first : [];
   return (
-    own.length > 0 && [
+    rows.length > 0 && [
       ctx.heading(ctx.common('causedBy')),
+      shorter.includes(true) && p([SHAPE, ' ', ctx.common('elementsShorten')]),
       common.length > 0 && p(joined(common)),
       lines(
-        own.map((source, i) => sourceLine(ctx, source, common.length > 0 ? [] : (notes[i] ?? []))),
+        rows.map((row, i) =>
+          sourceLine(
+            ctx,
+            row.shown,
+            common.length > 0 ? [] : (notes[i] ?? []),
+            shorter[i] ?? false,
+          ),
+        ),
       ),
     ]
   );
@@ -362,6 +369,14 @@ function rules(data: Data, ctx: RenderContext): HtmlValue {
   );
 }
 
+// 这几个状态的数值句子已经把它是什么说全了，不再另写一句。
+const DETAILS_SAY_IT: ReadonlySet<string> = new Set([
+  'actors.buffs.Fury',
+  'actors.buffs.GasesImmunity',
+  'actors.buffs.SnipersMark',
+  'actors.buffs.Weakness',
+]);
+
 /** 条目编号到草稿里说明句子的键。 */
 export function aboutKey(id: (typeof BUFF_IDS)[number]): string {
   return `about.${id.split('.').at(-1) === 'Armor' ? 'HerbalArmor' : (id.split('.').at(-1) ?? id)}`;
@@ -374,8 +389,8 @@ export function render(data: Data, ctx: RenderContext): Html {
     return ctx.entry(
       id,
       html`${iconOf(ctx, data.iconOf[id] ?? 0, ctx.title(id))}
-      ${p(ctx.text(aboutKey(id), { garden: JournalFeature.desc(JournalFeature.GARDEN) }))}
-      ${DETAILS[id]?.(data, ctx)} ${endsEarly(id, data, ctx)}
+      ${!DETAILS_SAY_IT.has(id) && p(ctx.text(aboutKey(id)))} ${DETAILS[id]?.(data, ctx)}
+      ${endsEarly(id, data, ctx)}
       ${immune.length > 0 && [ctx.heading(ctx.text('head.immune')), p(links(ctx, immune))]}
       ${sources(id, ctx, sites)}`,
     );

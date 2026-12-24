@@ -387,8 +387,8 @@ export const draft = {
   // 状态来源的条件。
   whenDrunk: { en: 'when drunk', 'zh-Hans': '喝下时' },
   inFrost: {
-    en: 'within the freezing area; shorter with a ring of elements',
-    'zh-Hans': '在冻结范围里；戴元素之戒时缩短',
+    en: 'within the freezing area',
+    'zh-Hans': '在冻结范围里',
   },
   rageCondition: {
     en: 'monsters in view; turns equal the distance in steps',

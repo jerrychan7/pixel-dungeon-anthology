@@ -221,12 +221,6 @@ export function howOf(
   };
 }
 
-/** 气体和火的来源行后面接着列出放出它的怪物；药剂和陷阱各自有一行。 */
-export const BLOB_CAUSES: Readonly<Record<string, readonly string[]>> = {
-  'from.paralyticGas': ['actors.mobs.FetidRat'],
-  'from.fire': ['actors.mobs.Yog.BurningFist'],
-};
-
 /** 这些来源不直接挂状态，而是放出气体、火或寒气；重复挂上和元素之戒按后者算。 */
 export const THROUGH_BLOB: Readonly<Record<string, string>> = {
   'items.potions.PotionOfFrost': 'from.freezing',
@@ -254,18 +248,33 @@ export function howFor(
   return howOf(sites, blob ?? source);
 }
 
-// 这些气体和寒气放出它的东西在页面上各有一行，气体那一行不再重复列。
-const SHOWN_THROUGH: Readonly<Record<string, string>> = {
-  'from.freezing': 'items.potions.PotionOfFrost',
-  'from.confusionGas': 'plants.Dreamweed.Seed',
+// 气体、火和寒气不单独成行，页面上列的是放出它们的东西。药剂、种子、法杖和陷阱由各分类交出
+// 自己的一行；怪物放的没有别的分类交，借气体那一行的时长，换成怪物的名字。
+const BLOB_MOBS: Readonly<Record<string, readonly EntryId[]>> = {
+  'from.fire': ['actors.mobs.Yog.BurningFist'],
+  'from.paralyticGas': ['actors.mobs.FetidRat'],
+  'from.confusionGas': [],
+  'from.freezing': [],
 };
 
-export function hiddenRow(source: BuffSource, all: readonly BuffSource[]): boolean {
-  const through = SHOWN_THROUGH[keyOf(source.from)];
-  return (
-    through !== undefined &&
-    all.some((one) => one.buff === source.buff && keyOf(one.from) === through)
-  );
+export interface Row {
+  /** 页面上列出的来源。 */
+  readonly shown: BuffSource;
+  /** 重复挂上和元素之戒按它查。 */
+  readonly basis: BuffSource;
+}
+
+export function rowsOf(buff: EntryId, all: readonly BuffSource[]): Row[] {
+  const own = all.filter((one) => one.buff === buff);
+  return own.flatMap((basis) => {
+    const mobs = BLOB_MOBS[keyOf(basis.from)];
+    if (mobs === undefined) {
+      return [{ shown: basis, basis }];
+    }
+    return mobs
+      .filter((mob) => !own.some((one) => keyOf(one.from) === mob))
+      .map((mob) => ({ shown: { ...basis, from: mob }, basis }));
+  });
 }
 
 const text = (key: string, params?: TextRef['params']): TextRef => ({

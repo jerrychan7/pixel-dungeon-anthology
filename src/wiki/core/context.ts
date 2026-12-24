@@ -6,7 +6,6 @@ import type { RenderContext } from './category';
 import { COMMON_NUMBERS, common } from './draft';
 import { type Draft, draftText } from './draft-format';
 import { titleOf } from './game';
-import { type Maker, MAKERS } from './makers';
 import {
   fill,
   html,
@@ -141,19 +140,6 @@ export function createContext(options: ContextOptions): PageContext {
     const url = same ? `#${target.anchor}` : `${pageUrl(target.page)}#${target.anchor}`;
     return html`<a href="${url}">${label ?? title(id)}</a>${note(target.page)}`;
   };
-  // 气体和火的名字后面列出造成它的东西。
-  const madeBy = (makers: readonly Maker[]): Html => {
-    const chinese = language === 'zh-Hans';
-    const links = makers.map((maker) => {
-      if (typeof maker === 'string') {
-        return link(maker);
-      }
-      const url = page === 'floors' ? '' : pageUrl('floors');
-      return html`<a href="${url}#${maker.anchor}">${maker.name()}</a>`;
-    });
-    const list = links.map((one, i) => [i > 0 && (chinese ? '、' : ', '), one]);
-    return chinese ? html`（${list}）` : html` (${list})`;
-  };
   const param = (value: TextParam): HtmlValue => {
     if (typeof value === 'number') {
       return ltr(value);
@@ -169,9 +155,7 @@ export function createContext(options: ContextOptions): PageContext {
       Object.entries(params).map(([name, value]) => [name, param(value)]),
     );
     const count = countOf({ ...params, ...extra });
-    const filled = fill(draftText(entry, language, count), { ...own, ...extra });
-    const makers = MAKERS[`${draft}:${key}`];
-    return makers === undefined ? filled : html`${filled}${madeBy(makers)}`;
+    return fill(draftText(entry, language, count), { ...own, ...extra });
   };
 
   return {

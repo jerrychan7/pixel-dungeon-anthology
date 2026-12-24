@@ -25,7 +25,7 @@ import { createContext } from '../core/context';
 import { toHtml } from '../core/html';
 import { storedCollect, testCategory } from '../core/testing';
 import { collect } from './collect';
-import { attachSites, howOf, missingSources, ownSources, BLOB_CAUSES } from './sources';
+import { attachSites, howOf, missingSources, ownSources, rowsOf } from './sources';
 import { effects } from '.';
 
 testCategory(effects);
@@ -302,37 +302,41 @@ describe('重复挂上时怎样算', () => {
 describe('气体和火的来源', () => {
   const LOGIC = new URL('../../logic/', import.meta.url);
 
-  // 放出火或麻痹气体的文件里，这几个不在气体和火那一行后面列出：它们自己有一行，或者是火的蔓延。
-  const OWN_ROW = [
-    'actors/buffs/Burning.ts',
-    'items/potions/PotionOfLiquidFlame.ts',
-    'items/potions/PotionOfParalyticGas.ts',
-    'levels/traps/FireTrap.ts',
-    'levels/traps/ParalyticTrap.ts',
-    'items/wands/WandOfFirebolt.ts',
-    'items/weapon/missiles/IncendiaryDart.ts',
-    'plants/Firebloom.ts',
-  ];
+  // 放出火和气体的规则文件，对应页面上哪一个来源。
+  const ROW_OF: Readonly<Record<string, string>> = {
+    'actors/mobs/FetidRat.ts': 'actors.mobs.FetidRat',
+    'actors/mobs/Yog.ts': 'actors.mobs.Yog.BurningFist',
+    'items/potions/PotionOfLiquidFlame.ts': 'items.potions.PotionOfLiquidFlame',
+    'items/potions/PotionOfParalyticGas.ts': 'items.potions.PotionOfParalyticGas',
+    'items/wands/WandOfFirebolt.ts': 'items.wands.WandOfFirebolt',
+    'items/weapon/missiles/IncendiaryDart.ts': 'items.weapon.missiles.IncendiaryDart',
+    'levels/traps/FireTrap.ts': 'from.fireTrap',
+    'levels/traps/ParalyticTrap.ts': 'from.paralyticTrap',
+    'plants/Dreamweed.ts': 'plants.Dreamweed.Seed',
+    'plants/Firebloom.ts': 'plants.Firebloom.Seed',
+  };
+
+  // 烧着的角色把脚下引燃，是火的蔓延，不算一种来源。
+  const NOT_LISTED = new Set(['actors/buffs/Burning.ts']);
+
+  // 各分类存下的取数结果里交出的来源。
+  const stored = CATEGORIES.flatMap((category) => storedCollect(category).shared.buffSources ?? []);
 
   it.each([
-    ['Fire', 'from.fire'],
-    ['ParalyticGas', 'from.paralyticGas'],
-  ])('放出 %s 的地方都列了', (blob, key) => {
+    ['Fire', 'actors.buffs.Burning'],
+    ['ParalyticGas', 'actors.buffs.Paralysis'],
+    ['ConfusionGas', 'actors.buffs.Vertigo'],
+  ])('放出 %s 的每一处都有一行', (blob, buff) => {
+    const call = new RegExp(`Blob\\.seed\\([^;]*\\b${blob}\\)`);
     const files = readdirSync(LOGIC, { recursive: true, encoding: 'utf8' })
       .filter((file) => file.endsWith('.ts') && !file.endsWith('.test.ts'))
-      .filter((file) =>
-        new RegExp(`Blob\\.seed\\([^;]*\\b${blob}\\)`).test(
-          readFileSync(new URL(file, LOGIC), 'utf8'),
-        ),
-      )
-      .filter((file) => !OWN_ROW.includes(file));
-    const listed = (BLOB_CAUSES[key] ?? []).map((id) => {
-      const name = id.split('.').at(-1) ?? id;
-      // 燃烧之拳写在 Yog 的文件里。
-      return name === 'BurningFist' ? 'Yog' : name;
-    });
-    const byName = (names: readonly string[]) => names.toSorted((a, b) => a.localeCompare(b));
-    const found = files.map((file) => file.split('/').at(-1)?.replace('.ts', '') ?? '');
-    expect(byName(found)).toEqual(byName(listed));
+      .filter((file) => call.test(readFileSync(new URL(file, LOGIC), 'utf8')))
+      .filter((file) => !NOT_LISTED.has(file));
+    const listed = rowsOf(buff, stored).map(({ shown }) =>
+      typeof shown.from === 'string' ? shown.from : shown.from.key,
+    );
+    for (const file of files) {
+      expect(listed, file).toContain(ROW_OF[file]);
+    }
   });
 });
