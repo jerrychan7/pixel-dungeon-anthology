@@ -249,9 +249,12 @@ export default function App() {
       <Show
         when={state().phase === 'ready'}
         fallback={
-          <Relabel at={switches()}>
-            {() => <StartupPhase state={state()} onRetry={begin} />}
-          </Relabel>
+          // 语言定下来以前只有失败页会走到这里，先写的是英文；定下来以后重建一次，换成选定的语言。
+          <Show when={spoken()} fallback={<StartupPhase state={state()} onRetry={begin} />}>
+            <Relabel at={switches()}>
+              {() => <StartupPhase state={state()} onRetry={begin} />}
+            </Relabel>
+          </Show>
         }
       >
         <Errored
