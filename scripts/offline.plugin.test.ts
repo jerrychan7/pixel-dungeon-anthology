@@ -4,9 +4,10 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { runInNewContext } from 'node:vm';
+import { build } from 'vite';
 import { afterAll, expect, test } from 'vitest';
 import { CACHE_PREFIX } from '../src/shared/offline.ts';
-import { listFiles, storedNow, workerScript } from './offline.plugin.ts';
+import { listFiles, offline, storedNow, workerScript } from './offline.plugin.ts';
 
 const directory = mkdtempSync(join(tmpdir(), 'pd-offline-'));
 mkdirSync(join(directory, 'assets'));
@@ -111,4 +112,23 @@ test('部署流程补的撤掉版删掉本项目在这个目录下的缓存，�
   runInNewContext(script, { self, caches, URL });
   await Promise.all(works);
   expect(done).toEqual([...names.slice(0, 2), 'unregister']);
+});
+
+test('outDir 给绝对路径时 sw.js 写在那个目录里', async () => {
+  const root = mkdtempSync(join(tmpdir(), 'pd-offline-root-'));
+  const out = mkdtempSync(join(tmpdir(), 'pd-offline-out-'));
+  try {
+    writeFileSync(join(root, 'index.html'), '<p>page</p>');
+    await build({
+      root,
+      configFile: false,
+      logLevel: 'silent',
+      plugins: [offline()],
+      build: { outDir: out, emptyOutDir: true },
+    });
+    expect(readFileSync(join(out, 'sw.js'), 'utf8')).toContain('index.html');
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+    rmSync(out, { recursive: true, force: true });
+  }
 });

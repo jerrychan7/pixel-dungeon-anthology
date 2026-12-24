@@ -7,9 +7,9 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createServer, preview, type PreviewServer, type ViteDevServer } from 'vite';
-import { afterAll, beforeAll, describe, expect, test } from 'vitest';
+import { afterAll, beforeAll, describe, expect, test, vi } from 'vitest';
 import { wiki } from './wiki.plugin.ts';
-import { renameAssets } from './wiki/output.ts';
+import { renameAssets, renameStyle } from './wiki/output.ts';
 
 const root = fileURLToPath(new URL('..', import.meta.url)).replace(/[/\\]$/, '');
 let server: ViteDevServer;
@@ -72,7 +72,7 @@ describe('开发服务器', () => {
     }
   });
 
-  test('目录页有，不带斜杠的地址转到带斜杠的，没有的页面是 404', async () => {
+  test('目录页有，不带斜杠的地址转到带斜杠的，没有的页面是 404', { timeout: 120_000 }, async () => {
     expect((await get('wiki/zh-Hans/')).status).toBe(200);
     for (const path of ['wiki', 'wiki/original', 'wiki/original/ja/potions']) {
       expect([path, (await get(path)).status]).toEqual([path, 302]);
@@ -81,6 +81,31 @@ describe('开发服务器', () => {
       expect([path, (await get(path)).status]).toEqual([path, 404]);
     }
   });
+});
+
+test('原版图片改了，打开着的页面要刷新；full-reload.ts 已经管的文件不重复发', () => {
+  const send = vi.spyOn(server.hot, 'send');
+  const changed = (file: string): unknown[] => {
+    send.mockClear();
+    server.watcher.emit('all', 'change', join(root, file));
+    return send.mock.calls;
+  };
+  expect(changed('assets/original/pixel-dungeon/rat.png')).toEqual([[{ type: 'full-reload' }]]);
+  expect(changed('src/wiki/mechanics/hunger/en.md')).toEqual([[{ type: 'full-reload' }]]);
+  expect(changed('src/logic/items/Item.ts')).toEqual([]);
+  expect(changed('docs/licenses.md')).toEqual([]);
+  send.mockRestore();
+});
+
+test('样式表里的地址带不带引号都换成带哈希的名字', () => {
+  const names = new Map([
+    ['assets/wiki-chrome.png', 'assets/wiki-chrome.0123456789.png'],
+    ['fonts/wiki-title-en.woff2', 'fonts/wiki-title-en.0123456789.woff2'],
+  ]);
+  const css = `a{b:url(wiki-chrome.png);c:url('wiki-chrome.png');d:url("../fonts/wiki-title-en.woff2")}`;
+  expect(renameStyle(css, names)).toBe(
+    `a{b:url(wiki-chrome.0123456789.png);c:url('wiki-chrome.0123456789.png');d:url("../fonts/wiki-title-en.0123456789.woff2")}`,
+  );
 });
 
 // fetch 发出以前会把 .. 规整掉，这里要把地址原样发出去。

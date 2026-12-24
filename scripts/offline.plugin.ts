@@ -3,7 +3,7 @@
 
 import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { join, relative, sep } from 'node:path';
+import { join, relative, resolve, sep } from 'node:path';
 import { type Plugin, transformWithOxc } from 'vite';
 import type { WorkerFile, WorkerSettings } from '../src/platform/service-worker.ts';
 import { CACHE_PREFIX, OFFLINE_ENABLED, WORKER_FILE } from '../src/shared/offline.ts';
@@ -64,7 +64,8 @@ export function offline(): Plugin {
     name: 'offline',
     apply: 'build',
     configResolved(config) {
-      out = join(config.root, config.build.outDir);
+      // outDir 可以是绝对路径。
+      out = resolve(config.root, config.build.outDir);
     },
     // 排在别的插件写完以后：清单要包括它们生成的全部文件。
     writeBundle: {

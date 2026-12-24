@@ -10,6 +10,7 @@ import { LANGUAGE_CODES } from '../src/shared/languages.ts';
 import { SITE_URL } from '../src/shared/project-url.ts';
 import { routes } from '../src/wiki/core/pages.ts';
 import type { SiteBuilder } from '../src/wiki/core/site.ts';
+import { needsFullReload } from './full-reload.ts';
 import { slashRedirect } from './pages.plugin.ts';
 import { buildHeadingFont } from './wiki/fonts.ts';
 import { loadSite, type SiteModule, wikiLanguages } from './wiki/load.ts';
@@ -107,6 +108,13 @@ async function respond(
   return font === null ? null : { type: 'font/woff2', body: font };
 }
 
+function send(response: ServerResponse, status: number, type: string, body: Body): void {
+  response.statusCode = status;
+  response.setHeader('Content-Type', type);
+  response.setHeader('Cache-Control', 'no-cache');
+  response.end(body);
+}
+
 async function serve(
   server: ViteDevServer,
   loaded: Promise<Loaded>,
@@ -114,24 +122,45 @@ async function serve(
   response: ServerResponse,
 ): Promise<void> {
   const found = await respond(server, await loaded, path);
-  response.statusCode = found === null ? 404 : 200;
-  response.setHeader('Content-Type', found?.type ?? 'text/plain; charset=utf-8');
-  response.setHeader('Cache-Control', 'no-cache');
-  response.end(found?.body ?? '没有这个 wiki 文件。');
+  if (found === null) {
+    send(response, 404, 'text/plain; charset=utf-8', '没有这个 wiki 文件。');
+  } else {
+    send(response, 200, found.type, found.body);
+  }
+}
+
+// 页面出错时回的也是页面，带 Vite 的客户端：改好源文件以后能自己刷新。
+function fail(server: ViteDevServer, path: string, response: ServerResponse, error: unknown): void {
+  const { base, logger } = server.config;
+  const message = error instanceof Error ? (error.stack ?? error.message) : String(error);
+  logger.error(`生成 ${path} 失败：\n${message}`);
+  if (!ROUTES.has(path.replace(/index\.html$/, ''))) {
+    send(response, 500, 'text/plain; charset=utf-8', message);
+    return;
+  }
+  const escaped = message.replaceAll('&', '&amp;').replaceAll('<', '&lt;');
+  const page = `<!doctype html><meta charset="utf-8"><head></head><pre>${escaped}</pre>`;
+  send(response, 500, 'text/html; charset=utf-8', withClient(page, base));
 }
 
 function devServer(server: ViteDevServer): void {
-  const { root, base, logger } = server.config;
+  const { root, base } = server.config;
   // 第一次请求 wiki 时才取数；源文件改了就扔掉，下一次请求重新来。
   let loaded: Promise<Loaded> | null = null;
+  // 只有取数本身失败时扔掉取到的东西。某一页生成失败时别的页面照常用。
+  const obtain = (): Promise<Loaded> =>
+    (loaded ??= load(root).catch((error: unknown) => {
+      loaded = null;
+      throw error;
+    }));
   server.watcher.on('all', (_event, file) => {
     const path = relative(root, file).replaceAll('\\', '/');
     if (!SOURCES.test(path) || /\.test\.tsx?$/.test(path)) {
       return;
     }
     loaded = null;
-    // src/ 下的 .ts 已经由 full-reload.ts 刷新页面。
-    if (path.startsWith('src/wiki/') && !path.endsWith('.ts')) {
+    // full-reload.ts 管的那些文件它已经刷新页面。
+    if (!needsFullReload(file)) {
       server.hot.send({ type: 'full-reload' });
     }
   });
@@ -143,14 +172,8 @@ function devServer(server: ViteDevServer): void {
       next();
       return;
     }
-    loaded ??= load(root);
-    serve(server, loaded, path, response).catch((error: unknown) => {
-      loaded = null;
-      const message = error instanceof Error ? (error.stack ?? error.message) : String(error);
-      logger.error(`生成 ${path} 失败：\n${message}`);
-      response.statusCode = 500;
-      response.setHeader('Content-Type', 'text/plain; charset=utf-8');
-      response.end(message);
+    serve(server, obtain(), path, response).catch((error: unknown) => {
+      fail(server, path, response, error);
     });
   });
 }

@@ -22,6 +22,19 @@ function hashed(path: string, content: string | Buffer): string {
   return path.replace(/(?=\.[a-z0-9]+$)/, `.${hash}`);
 }
 
+/** 样式表在 assets/ 下，url() 里写的是相对它的地址，引号有没有都换。 */
+export function renameStyle(css: string, names: ReadonlyMap<string, string>): string {
+  return css.replaceAll(/url\((['"]?)([^'")]+)\1\)/g, (written, quote: string, url: string) => {
+    const path = url.startsWith('../') ? url.slice(3) : `assets/${url}`;
+    const name = names.get(path);
+    if (name === undefined) {
+      return written;
+    }
+    const relative = name.startsWith('assets/') ? name.slice('assets/'.length) : `../${name}`;
+    return `url(${quote}${relative}${quote})`;
+  });
+}
+
 /** 把页面里指到 assets/wiki-… 的地址换成带哈希的。没有对应文件时抛错。 */
 export function renameAssets(html: string, names: ReadonlyMap<string, string>): string {
   return html.replaceAll(/assets\/wiki-[\w.-]+/g, (path) => {
@@ -61,20 +74,10 @@ export async function wikiOutput(options: OutputOptions): Promise<WikiOutput> {
   for (const sheet of site.sheets) {
     put(module.sheetPath(sheet), readFileSync(join(root, 'assets/original/pixel-dungeon', sheet)));
   }
-  let css = site.files.get(module.STYLESHEET) ?? '';
   for (const [path, text] of site.files) {
     if (path !== module.STYLESHEET) {
       put(path, text);
     }
-  }
-  for (const sheet of site.sheets) {
-    // 样式表也在 assets/ 下，写的是相对它的文件名。
-    const from = module.sheetPath(sheet);
-    const to = names.get(from) ?? from;
-    css = css.replaceAll(
-      `url(${from.slice('assets/'.length)})`,
-      `url(${to.slice('assets/'.length)})`,
-    );
   }
   const fonts = await Promise.all(
     languages.map(async ({ code }) => {
@@ -89,10 +92,10 @@ export async function wikiOutput(options: OutputOptions): Promise<WikiOutput> {
     }),
   );
   for (const { path, content } of fonts) {
-    const name = put(path, content);
-    css = css.replaceAll(`url(../${path})`, `url(../${name})`);
+    put(path, content);
   }
-  put(module.STYLESHEET, css);
+  // 样式表里指到的文件都有了最后的名字，才能改它、算它的哈希。
+  put(module.STYLESHEET, renameStyle(site.files.get(module.STYLESHEET) ?? '', names));
   for (const { path, html } of site.pages) {
     files.set(path, renameAssets(html, names));
   }
