@@ -8,7 +8,7 @@ import { SITE_URL } from '../../src/shared/project-url.ts';
 import { routes } from '../../src/wiki/core/pages.ts';
 
 /**
- * 字节数上限。现在 wiki 一共约 27 MB，最大的一页约 110 KB，最大的字体约 35 KB。超出时先看是什么变大了，
+ * 字节数上限。现在 wiki 一共约 22 MB，最大的一页约 90 KB，最大的字体约 35 KB。超出时先看是什么变大了，
  * 有理由再改这里。
  */
 export const LIMITS = {
@@ -146,10 +146,10 @@ function pageProblems(site: Site): string[] {
   return problems;
 }
 
-// 搜索数据的每一项是 [名字, 英文名, 地址]，见 src/wiki/core/site.ts 的 searchData。
+// 搜索数据的每一项是 [名字, 英文名, 地址]，有别的叫法时后面再有一个数组，见 src/wiki/core/search-data.ts。
 function searchAddresses(data: unknown): string[] {
   const entries: unknown[] = Array.isArray(data) ? data : [];
-  return entries.map((entry) => (Array.isArray(entry) ? String(entry.at(-1)) : ''));
+  return entries.map((entry) => (Array.isArray(entry) ? String(entry[2]) : ''));
 }
 
 // 样式表里指到的字体和图片，和各语言搜索数据里的地址。
