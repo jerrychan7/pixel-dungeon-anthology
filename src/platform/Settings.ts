@@ -5,6 +5,8 @@
 // 对应 [Preferences.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Preferences.java#Preferences,prefs,get,KEY_LAST_CLASS,KEY_CHALLENGES,KEY_INTRO,KEY_SCALE_UP,KEY_ZOOM,KEY_MUSIC,KEY_SOUND_FX,KEY_BRIGHTNESS,getInt,getBoolean,getString,put)。
 // 上次的职业存职业名，不存序号。
 
+import { gameKey, siteKey } from '@shared/storage-names';
+
 type Store = Pick<Storage, 'getItem' | 'setItem'>;
 
 const LAST_CLASS = 'last_class';
@@ -17,8 +19,9 @@ const SOUND_FX = 'soundfx';
 const BRIGHTNESS = 'brightness';
 const LANGUAGE = 'language';
 
-/** store 是 null 时只存在内存里。 */
-export function createSettings(store: Store | null) {
+/** store 是 null 时只存在内存里。game 是游戏的编号：语言全站共用，其余每款游戏各存各的。 */
+export function createSettings(store: Store | null, game: string) {
+  const fullKey = (key: string): string => (key === LANGUAGE ? siteKey(key) : gameKey(game, key));
   // 没能写进 store 的值。
   const unsaved = new Map<string, string>();
   const get = (key: string): string | null => {
@@ -27,7 +30,7 @@ export function createSettings(store: Store | null) {
       return kept;
     }
     try {
-      return store?.getItem(key) ?? null;
+      return store?.getItem(fullKey(key)) ?? null;
     } catch {
       return null;
     }
@@ -35,7 +38,7 @@ export function createSettings(store: Store | null) {
   const put = (key: string, value: string): void => {
     try {
       if (store !== null) {
-        store.setItem(key, value);
+        store.setItem(fullKey(key), value);
         unsaved.delete(key);
         return;
       }

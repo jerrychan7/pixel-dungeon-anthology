@@ -6,6 +6,8 @@
 import lock from '../../upstream.lock.json';
 
 export const GAME_INFO = {
+  /** 这款游戏的编号：浏览器里存东西的名字带着它。定下以后不改，改了读不到以前的存档。 */
+  id: 'original',
   name: 'Pixel Dungeon',
   /** 标题页角上版本号旁边写的简称。 */
   shortName: 'PD',

@@ -12,11 +12,14 @@ afterEach(() => {
   useLanguage('en', {}, root);
 });
 
-const choose = (search: string, settings = createSettings(null), preferred = ['en-US']) =>
-  chooseLanguage(search, settings, preferred, ['zh-Hans', 'ja']);
+const choose = (
+  search: string,
+  settings = createSettings(null, 'original'),
+  preferred = ['en-US'],
+) => chooseLanguage(search, settings, preferred, ['zh-Hans', 'ja']);
 
 test('地址里的参数记进设置，下次不带参数也生效；原来的 zh 认成 zh-Hans', () => {
-  const settings = createSettings(null);
+  const settings = createSettings(null, 'original');
   expect(choose('', settings)).toEqual({ language: 'en', search: null });
   expect(choose('?lang=zh&x=1', settings)).toEqual({ language: 'zh-Hans', search: '?x=1' });
   expect(settings.language()).toBe('zh-Hans');
@@ -27,7 +30,7 @@ test('地址里的参数记进设置，下次不带参数也生效；原来的 z
 });
 
 test('没选过时按浏览器语言挑：中文浏览器默认简体，译全的语言才自动选', () => {
-  const settings = createSettings(null);
+  const settings = createSettings(null, 'original');
   const auto = (...preferred: string[]) => choose('', settings, preferred).language;
   expect(auto('zh-CN')).toBe('zh-Hans');
   expect(auto('zh')).toBe('zh-Hans');
@@ -50,14 +53,14 @@ test('选过以后记住选择，浏览器语言换了也不跟着换', () => {
     setItem: (key: string, value: string) => void stored.set(key, value),
   };
   // 语言列表里选中时只做这一步。
-  createSettings(storage).setLanguage('ja');
-  expect(choose('', createSettings(storage), ['zh-CN']).language).toBe('ja');
-  createSettings(storage).setLanguage('en');
-  expect(choose('', createSettings(storage), ['zh-CN']).language).toBe('en');
+  createSettings(storage, 'original').setLanguage('ja');
+  expect(choose('', createSettings(storage, 'original'), ['zh-CN']).language).toBe('ja');
+  createSettings(storage, 'original').setLanguage('en');
+  expect(choose('', createSettings(storage, 'original'), ['zh-CN']).language).toBe('en');
 });
 
 test('手动可以选未完成的语言；没有译文的语言不认、不记', () => {
-  const settings = createSettings(null);
+  const settings = createSettings(null, 'original');
   expect(choose('?lang=ja', settings).language).toBe('ja');
   expect(choose('?lang=fr', settings).language).toBe('ja');
   expect(settings.language()).toBe('ja');
