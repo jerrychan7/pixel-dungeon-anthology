@@ -23,7 +23,7 @@
 ## 多语言
 
 - 26 种语言（含英文）不缺键。浏览器语言是其中之一时默认显示。除英文和简体中文外，语言列表里这些语言的名字后面有星号，列表最后说明部分译文未经母语者审校。
-- 阿拉伯语、希伯来语的界面整个左右翻过来，地牢画布不翻；做法见 `docs/architecture/i18n.md`「从右往左」。这两种语言的字母用系统字体。
+- 阿拉伯语、希伯来语的界面整个左右翻过来，地牢画布不翻；做法见 `docs/architecture/i18n.md`「从右往左」。希伯来语用像素字体 Pixelated Elegance，阿拉伯语的字母用系统字体。
 - 做法在 `docs/architecture/i18n.md` 和 `docs/operations/translating.md`，剩下的事在 `docs/roadmap.md`「多语言的实现次序」。
 - 术语表在 `scripts/lib/i18n/glossary.json`，`pnpm run glossary` 列出不符合的地方。有词形变化的语言按词干找，报出来的不一定是错。
 - 后加的 16 种语言还没有在浏览器里逐个看版面和换行。版面用界面扫描查，见 `docs/conventions/ui-testing.md`。

@@ -68,12 +68,12 @@ test('要用像素字体的语言换掉正文字号，角上的数字照旧用�
   expect(written(1, 1, 'zh').get('--font-6')).toBe('8px/10px pd-pixel-8, system-ui, sans-serif');
 });
 
-test.each(['en', 'test', 'ar', 'he'])('%s 只用原版字体', (code) => {
+test.each(['en', 'test', 'ar'])('%s 只用原版字体', (code) => {
   expect(written(3, 2, code).get('--font-9')).toMatch(/pd-font/);
 });
 
-test('阿拉伯语、希伯来语行高加到字号的 1.5 倍，角上的数字不变', () => {
-  const [en, ar, he] = ['en', 'ar', 'he'].map((code) => written(3, 2, code));
+test('阿拉伯语行高加到字号的 1.5 倍，角上的数字不变', () => {
+  const [en, ar] = ['en', 'ar'].map((code) => written(3, 2, code));
   const sizes = (font: string | undefined) =>
     /^([\d.]+)px\/([\d.]+)px/
       .exec(font ?? '')
@@ -83,7 +83,16 @@ test('阿拉伯语、希伯来语行高加到字号的 1.5 倍，角上的数字
     const [size = 0, line = 0] = sizes(ar?.get(name));
     expect(size).toBe(sizes(en?.get(name))[0]);
     expect(line).toBeGreaterThanOrEqual(size * 1.5);
-    expect(he?.get(name)).toBe(ar?.get(name));
   }
   expect(ar?.get('--font-1x')).toBe(en?.get('--font-1x'));
+});
+
+test('希伯来语只有 9 像素的字，按原版那张图一行的高度放整数倍，角上的数字不变', () => {
+  // 倍数 1 时原版一行 8 像素，9 像素的字放一倍，行高按字号加 1。
+  expect(written(1, 1, 'he').get('--font-6')).toBe('9px/10px pd-pixel-9, system-ui, sans-serif');
+  // 倍数 3、字号 6：原版一行 17 像素，9 像素放两倍是 18，放不下，用一倍，行高照原版。
+  expect(written(3, 1, 'he').get('--font-6')).toBe('9px/17px pd-pixel-9, system-ui, sans-serif');
+  // 倍数 3、字号 9：一行 22 像素，放两倍。
+  expect(written(3, 1, 'he').get('--font-9')).toBe('18px/22px pd-pixel-9, system-ui, sans-serif');
+  expect(written(3, 1, 'he').get('--font-1x')).toBe(written(3, 1, 'en').get('--font-1x'));
 });

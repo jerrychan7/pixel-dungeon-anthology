@@ -31,17 +31,27 @@ const EXTRA: Readonly<Record<string, Range[]>> = {
     [0x1ea0, 0x1ef9],
   ],
   eo: [[0x20b7, 0x20b7]],
+  // 希伯来字母和三个标点（־ ׳ ״）。
+  he: [
+    [0x5be, 0x5be],
+    [0x5d0, 0x5ea],
+    [0x5f3, 0x5f4],
+  ],
   ja: [[0x3041, 0x30ff]],
 };
 
 /** 零宽字符不用画。 */
-const IGNORED = /[\p{Cc}\u200B-\u200F\uFEFF]/u;
+const IGNORED = /[\p{Cc}\u200B-\u200F\u2066-\u2069\uFEFF]/u;
 
 /**
  * 不管词条里有没有都放进去的字。字母文字整段放，译文改了也不会缺字；
  * 汉字和谚文太多，只放词条里用到的。
  */
-export function baseChars(language: PixelLanguage): { always: string[]; ifPresent: string[] } {
+export function baseChars(language: PixelLanguage): {
+  always: string[];
+  ifPresent: string[];
+  names: string[];
+} {
   const expand = (ranges: readonly Range[]): string[] =>
     ranges.flatMap(([from, to]) =>
       Array.from({ length: to - from + 1 }, (_, i) => String.fromCodePoint(from + i)),
@@ -51,9 +61,9 @@ export function baseChars(language: PixelLanguage): { always: string[]; ifPresen
     ...(isCjk(language) ? FULL_WIDTH : LATIN),
     ...(EXTRA[language.id] ?? []),
   ];
-  // 设置窗口的语言列表里写各种语言自己的名字。源字体没有的（阿拉伯、希伯来字母）退回系统字体。
+  // 设置窗口的语言列表里写各种语言自己的名字。源字体没有的（例如阿拉伯字母）退回系统字体。
   const names = charsOf(Object.values(LANGUAGES).map(({ name }) => name));
-  return { always: expand([ASCII]), ifPresent: [...expand(ranges), ...names] };
+  return { always: expand([ASCII]), ifPresent: expand(ranges), names: [...names] };
 }
 
 /** 词条里要能画出来的字：原样和大写（名字开头会被改成大写）。 */

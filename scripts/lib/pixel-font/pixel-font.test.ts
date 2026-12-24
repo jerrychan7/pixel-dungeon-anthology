@@ -58,6 +58,58 @@ test('TTF 的字形读成点阵：一个像素不是整数个字体单位时步�
   expect(font.glyph(0x20).pixels).toEqual([]);
 });
 
+test('希伯来语：27 个字母都有，连接号是补的，隔离符不算缺字', async () => {
+  const [subset] = await plannedSubsets(present(pixelLanguage('he'), 'he'));
+  const { file, chars, borrowed, missing } = present(subset, '9 像素');
+  expect(file).toBe('fonts/he-9.woff2');
+  expect(missing).toEqual([]);
+  const letters = Array.from({ length: 27 }, (_, i) => String.fromCodePoint(0x5d0 + i));
+  expect(letters.filter((c) => !chars.has(c))).toEqual([]);
+  expect(Array.from('\u05be中A0…é').filter((c) => !chars.has(c))).toEqual([]);
+  expect(borrowed).toEqual([]);
+  expect([...charsOf(['\u2066a\u2069'])]).toEqual(['a', 'A']);
+  expect(vendorFont(root, 'hebrew', 9).glyph(0x5be)).toEqual({
+    advance: 4,
+    pixels: [
+      [0, 5],
+      [1, 5],
+      [2, 5],
+    ],
+  });
+});
+
+test('希伯来语字体里希伯来文取 Pixelated Elegance，数字、符号和拉丁字母取缝合像素字体', async () => {
+  const [subset] = await plannedSubsets(present(pixelLanguage('he'), 'he'));
+  const built = openSourceFont(buildSubset(root, present(subset, '9 像素')), 9);
+  const hebrew = vendorFont(root, 'hebrew', 9);
+  const latin = vendorFont(root, 'latin', 10);
+  // 生成的字体给描边让出一个像素，字形整个右移一列。
+  const drawn = (font: SourceFont, char: string) => {
+    const { advance, pixels } = font.glyph(char.codePointAt(0) ?? 0);
+    return { advance, pixels: pixels.map(([x, y]) => `${x},${y}`).toSorted() };
+  };
+  const expected = (font: SourceFont, char: string) => {
+    const { advance, pixels } = font.glyph(char.codePointAt(0) ?? 0);
+    return { advance, pixels: pixels.map(([x, y]) => `${x + 1},${y}`).toSorted() };
+  };
+  for (const char of 'אלם\u05be') expect(drawn(built, char), char).toEqual(expected(hebrew, char));
+  for (const char of '0159AHgx.,:;()"\'-+%/!?') {
+    expect(drawn(built, char), char).toEqual(expected(latin, char));
+  }
+  // 两套字的基线对齐：希伯来字母和数字、大写字母的下沿都在基线上第一行。
+  const bottoms = Array.from('אם0159AH', (char) =>
+    Math.min(...built.glyph(char.codePointAt(0) ?? 0).pixels.map(([, y]) => y)),
+  );
+  expect(bottoms).toEqual(bottoms.map(() => 0));
+});
+
+test('希伯来语字体声明基线上 8 个、基线下 2 个像素，和一行的高一样', async () => {
+  const [subset] = await plannedSubsets(present(pixelLanguage('he'), 'he'));
+  const tables = woff2Tables(buildSubset(root, present(subset, '9 像素')));
+  const hhea = present(tables.get('hhea'), 'hhea');
+  expect([hhea.readInt16BE(4), hhea.readInt16BE(6)]).toEqual([800, -200]);
+});
+
 test('latin 变体读 zh_hans 的文件，只换掉记下来的标点', () => {
   const latin = vendorFont(root, 'latin', 10);
   const hans = vendorFont(root, 'zh_hans', 10);
@@ -153,10 +205,10 @@ test('要放的字：原样和大写，零宽字符不算', () => {
   expect([...charsOf(['ab​', '治'])]).toEqual(['a', 'A', 'b', 'B', '治']);
   const ru = baseChars(present(pixelLanguage('ru'), 'ru'));
   expect(ru.ifPresent).toContain('Ж');
-  const zh = baseChars(present(pixelLanguage('zh'), 'zh')).ifPresent;
-  expect(zh).not.toContain('Ж');
+  const zh = baseChars(present(pixelLanguage('zh'), 'zh'));
+  expect(zh.ifPresent).not.toContain('Ж');
   // 语言列表里别的语言的名字。
-  expect(zh).toContain('한');
+  expect(zh.names).toContain('한');
 });
 
 // 三个字号的发布包里带的全部许可文件，和每个文件里一定有的一句。

@@ -6,7 +6,7 @@
 
 import { Assets } from '@content/Assets';
 import { chooseFontSheet, FONT_SHEETS, type FontSheet } from '@shared/bitmap-font';
-import { choosePixelFont, pixelLanguage, type PixelSize } from '@shared/pixel-font';
+import { choosePixelFont, drawsWholeLine, pixelLanguage, type PixelSize } from '@shared/pixel-font';
 import { Font } from '../noosa/Font';
 import { GlyphFont, type Rasterize } from '../noosa/GlyphFont';
 import type { Bitmap } from '../textures/Bitmap';
@@ -53,6 +53,8 @@ export type RasterizerOf = (size: PixelSize, outline: boolean) => Rasterize;
 interface GlyphFonts {
   readonly sizes: readonly PixelSize[];
   readonly wholeLine: boolean;
+  /** 画字时要不要自己描黑边。 */
+  readonly outline: boolean;
   readonly rasterizerOf: RasterizerOf;
   readonly made: Map<PixelSize, GlyphFont>;
 }
@@ -61,7 +63,7 @@ let glyphs: GlyphFonts | null = null;
 
 /**
  * 按界面语言定画布上用哪种字体，一种语言的全部文字用同一种。英文和查漏用的 test 用原版位图字体；
- * 有像素字体的语言用像素字体；别的语言（阿拉伯语、希伯来语）整段用系统字体画，不清晰。
+ * 有像素字体的语言用像素字体，其中希伯来语整段画；别的语言（阿拉伯语）整段用系统字体画，不清晰。
  */
 export function useCanvasFonts(code: string, rasterizerOf: RasterizerOf): void {
   const pixel = pixelLanguage(code);
@@ -70,7 +72,8 @@ export function useCanvasFonts(code: string, rasterizerOf: RasterizerOf): void {
       ? null
       : {
           sizes: pixel?.sizes ?? [10, 12],
-          wholeLine: pixel === null,
+          wholeLine: pixel === null || drawsWholeLine(pixel),
+          outline: pixel === null,
           rasterizerOf,
           made: new Map(),
         };
@@ -99,8 +102,8 @@ export function chooseFont(size: number, zoom: number): ChosenFont {
   const chosen = choosePixelFont(choice, glyphs.sizes);
   let font = glyphs.made.get(chosen.size);
   if (font === undefined || font.nearlyFull) {
-    const { rasterizerOf, wholeLine } = glyphs;
-    font = new GlyphFont(chosen.size, rasterizerOf(chosen.size, wholeLine), wholeLine);
+    const { rasterizerOf, wholeLine, outline } = glyphs;
+    font = new GlyphFont(chosen.size, rasterizerOf(chosen.size, outline), wholeLine);
     glyphs.made.set(chosen.size, font);
   }
   return { font, scale: chosen.times / zoom };

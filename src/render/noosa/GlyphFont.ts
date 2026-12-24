@@ -44,7 +44,7 @@ export class GlyphFont extends Font {
 
   /**
    * size 是字体的像素字号。wholeLine 是真时一段文字整个画，连写字母和书写方向交给浏览器排：
-   * 给像素字体没有字母的语言用。
+   * 给从右往左的语言用。
    */
   constructor(size: number, rasterize: Rasterize, wholeLine = false) {
     const pixels = {

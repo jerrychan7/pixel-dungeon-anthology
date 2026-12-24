@@ -111,6 +111,26 @@ test('最小一档至少放大一倍', () => {
 
 const blank: RasterizerOf = () => () => ({ width: 1, data: new Uint8ClampedArray(100) });
 
+test('希伯来语整段画像素字体，描边在字体里；阿拉伯语整段画系统字体，自己描边', () => {
+  const asked: [number, boolean][] = [];
+  const record: RasterizerOf = (size, outline) => {
+    asked.push([size, outline]);
+    return blank(size, outline);
+  };
+  useCanvasFonts('he', record);
+  // 一行 22 像素：9 像素字放两倍。
+  const hebrew = chooseFont(9, 3);
+  expect(hebrew.scale).toBe(2 / 3);
+  expect(hebrew.font.pieces('שלום 5')).toEqual(['שלום 5']);
+  useCanvasFonts('ar', record);
+  chooseFont(9, 3);
+  expect(asked).toEqual([
+    [9, false],
+    [10, true],
+  ]);
+  useCanvasFonts('en', blank);
+});
+
 test('一种语言在画布上只用一种字体，英文用原版', () => {
   const original = chooseFont(9, 3).font;
   useCanvasFonts('zh-Hans', blank);
@@ -122,7 +142,7 @@ test('一种语言在画布上只用一种字体，英文用原版', () => {
   expect(chooseFont(9, 3).font).toBe(chosen.font);
   resetGlyphFonts();
   expect(chooseFont(9, 3).font).not.toBe(chosen.font);
-  useCanvasFonts('he', blank);
+  useCanvasFonts('ar', blank);
   expect(chooseFont(9, 3).font.pieces('-5')).toEqual(['-5']);
   useCanvasFonts('en', blank);
   expect(chooseFont(9, 3).font).toBe(original);

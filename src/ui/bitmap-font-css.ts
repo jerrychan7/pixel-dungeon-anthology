@@ -89,7 +89,7 @@ export function pixelShorthand(
 // 阿拉伯字母上下伸得比拉丁字母多，行高至少是字号的这么多倍。
 const RTL_LINE = 1.5;
 
-/** 阿拉伯语、希伯来语的字是系统字体画的，原版各档的行高放不下。行高取整数个屏幕像素。 */
+/** 阿拉伯语的字是系统字体画的，原版各档的行高放不下。行高取整数个屏幕像素。 */
 function rtlShorthand(size: number, zoom: number, density: number): string {
   const font = uiFont(size, zoom, density);
   const line = Math.max(font.lineHeight, Math.ceil(font.fontSize * RTL_LINE * density) / density);

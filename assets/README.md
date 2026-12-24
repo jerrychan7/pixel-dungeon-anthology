@@ -32,7 +32,7 @@ Easier Sprouted PD 的图标图，标题页语言按钮的图标从里面切。
 
 ## pixelated-elegance
 
-希伯来语的像素字体 Pixelated Elegance 0.4。打包和开发服务器按现在的词条从里面切出要用的字。
+希伯来语的像素字体 Pixelated Elegance 0.4。打包和开发服务器按现在的词条从里面切出要用的希伯来字母；希伯来语的数字、符号和拉丁字母取缝合像素字体。
 
 - 来源：<https://ggbot.itch.io/pixelated-elegance-font>。作者 GGBotNet，希伯来字母是 Niv Baehr 画的。
 - 许可：CC0 1.0，全文是同目录的 `License.txt`。

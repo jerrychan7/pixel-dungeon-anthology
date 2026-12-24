@@ -30,8 +30,20 @@ export function sizesFor({ sizes }: PixelLanguage, size: PixelSize): PixelSize[]
   return sizes.filter((s) => s >= size);
 }
 
+/**
+ * 切一个字号时依次找字的源字体。希伯来语的两套各管一部分字：希伯来文取 Pixelated Elegance，数字、
+ * 符号、拉丁字母和别的语言的名字取缝合像素字体 10 像素的。
+ */
+export function sourcesFor(
+  language: PixelLanguage,
+  size: PixelSize,
+): { variant: PixelLanguage['variant']; size: PixelSize }[] {
+  const own = sizesFor(language, size).map((s) => ({ variant: language.variant, size: s }));
+  return language.variant === 'hebrew' ? [...own, { variant: 'latin', size: 10 }] : own;
+}
+
 const sourcesOf = (root: string, language: PixelLanguage, size: PixelSize) =>
-  sizesFor(language, size).map((s) => vendorFont(root, language.variant, s));
+  sourcesFor(language, size).map((source) => vendorFont(root, source.variant, source.size));
 
 /** root 是项目根目录；texts 是这种语言的全部词条。 */
 export function planSubset(
@@ -41,11 +53,19 @@ export function planSubset(
   texts: readonly string[],
 ): Subset {
   const used = charsOf(texts);
-  const { always, ifPresent } = baseChars(language);
+  const { always, ifPresent, names } = baseChars(language);
   const sources = sourcesOf(root, language, size);
   const main = present(sources[0], '源字体');
   const has = (font: typeof main, char: string): boolean => font.has(char.codePointAt(0) ?? 0);
-  const chars = new Set([...always, ...ifPresent.filter((c) => has(main, c)), ...used]);
+  // 希伯来语的字分在两套源字体里，任何一套有就放进去，取自哪套也不算借用。
+  const split = language.variant === 'hebrew';
+  const wanted = split ? sources : [main];
+  const chars = new Set([
+    ...always,
+    ...ifPresent.filter((c) => wanted.some((font) => has(font, c))),
+    ...names.filter((c) => wanted.some((font) => has(font, c))),
+    ...used,
+  ]);
   const absent = [...chars].filter((c) => !has(main, c));
   const missing = absent.filter((c) => !sources.some((font) => has(font, c)));
   return {
@@ -54,7 +74,7 @@ export function planSubset(
     file: pixelFontFile(language, size),
     chars,
     used: used.size,
-    borrowed: absent.filter((c) => !missing.includes(c)),
+    borrowed: split ? [] : absent.filter((c) => !missing.includes(c)),
     missing,
   };
 }
@@ -69,7 +89,10 @@ export function planSubsets(
 }
 
 export function buildSubset(root: string, { language, size, chars }: Subset): Buffer {
-  return buildPixelFont(chars, sourcesOf(root, language, size), size).woff2;
+  // 希伯来字母、数字和大写字母最高在基线上 7 个像素，描边再加 1 个。按字号声明 9 个的话文字框高 11 个
+  // 像素，比一行的 10 个高，第一行的框会高出按钮。括号和斜杠再高 1 个像素，描边画到框外，不裁掉。
+  const ascent = language.variant === 'hebrew' ? 8 : size;
+  return buildPixelFont(chars, sourcesOf(root, language, size), size, ascent).woff2;
 }
 
 /** 缺字的每个字体一行。 */

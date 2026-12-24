@@ -18,7 +18,7 @@ import type { AssetGenerator } from '../generated-assets/cache.ts';
 import { snapshotCode } from '../generated-assets/code-files.ts';
 import { defaultExport } from '../i18n/bundle.ts';
 import { i18nDirs } from '../i18n/tables.ts';
-import { missingProblems, planSubset, planSubsets, sizesFor, type Subset } from './subsets.ts';
+import { missingProblems, planSubset, planSubsets, sourcesFor, type Subset } from './subsets.ts';
 import { sourceFile } from './vendor.ts';
 
 const ROOT = fileURLToPath(new URL('../../..', import.meta.url)).replace(/[/\\]$/, '');
@@ -92,7 +92,7 @@ async function inWorker(root: string, subset: Subset): Promise<Buffer> {
 
 function sizeGenerator(language: PixelLanguage, size: PixelSize, root: string): AssetGenerator {
   const file = pixelFontFile(language, size);
-  const sources = sizesFor(language, size).map((s) => sourceFile(language.variant, s));
+  const sources = sourcesFor(language, size).map((one) => sourceFile(one.variant, one.size));
   return {
     name: `pixel-font-${language.id}-${size}`,
     owns: (path) => path === file,

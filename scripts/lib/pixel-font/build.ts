@@ -52,11 +52,13 @@ export interface PixelFontResult {
 
 /**
  * chars 里的每个字进字体。sources 第一个是这个字号的源字体，后面的是它缺字时依次借用的。
+ * ascent 是字体声明的基线以上有几个像素，浏览器按它和下面固定的 2 个像素定文字框的高。
  */
 export function buildPixelFont(
   chars: Iterable<string>,
   sources: readonly SourceFont[],
   size: PixelSize,
+  ascent: number = size,
 ): PixelFontResult {
   const main = present(sources[0], '源字体');
   const codes = [...new Set([...chars].map((c) => present(c.codePointAt(0), '字符编码')))].toSorted(
@@ -98,7 +100,7 @@ export function buildPixelFont(
       name: `Pixel Dungeon Pixel ${size}`,
       em: size * UNIT,
       // 汉字占基线上 size − 2 行和基线下 1 行，加上描边以后内容区高 size + 2 个像素。
-      ascent: size * UNIT,
+      ascent: ascent * UNIT,
       descent: 2 * UNIT,
       codes: found.map(([code], i) => [code, i + 1]),
     },

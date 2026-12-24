@@ -1,16 +1,18 @@
-// 原版字体图里没有的文字用缝合像素字体：哪种语言用哪一套字形，原版的每种字号换成几像素的字、放大几倍。新写的。
+// 原版字体图里没有的文字用别的像素字体，希伯来语的希伯来字母用 Pixelated Elegance，别的字用缝合像素字体：哪种语言用哪一套字形，原版的每种字号换成几像素的字、放大几倍。新写的。
 // 界面（src/ui）、画布（src/render）和生成字体的脚本共用。导入带 .ts 扩展名的相对路径，脚本才能用 node 直接读它。
 
 import { at } from './at.ts';
 import type { FontChoice } from './bitmap-font.ts';
 
-export type PixelSize = 8 | 10 | 12;
+export const PIXEL_SIZES = [8, 9, 10, 12] as const;
+
+export type PixelSize = (typeof PIXEL_SIZES)[number];
 
 export interface PixelLanguage {
   /** 语言代码，也是字体文件名的开头。 */
   readonly id: string;
-  /** 缝合像素字体按地区分的字形。 */
-  readonly variant: 'zh_hans' | 'zh_hant' | 'ja' | 'ko' | 'latin';
+  /** 用哪套源字体：'hebrew' 的希伯来文是 Pixelated Elegance、别的字是缝合像素字体，别的是缝合像素字体按地区分的字形。 */
+  readonly variant: 'zh_hans' | 'zh_hant' | 'ja' | 'ko' | 'latin' | 'hebrew';
   /** 源字体里能用的像素字号。缺这种文字大部分字母的字号不列。 */
   readonly sizes: readonly PixelSize[];
 }
@@ -31,12 +33,14 @@ const latin = (id: string, sizes = ALL): [string, PixelLanguage] => [
   { id, variant: 'latin', sizes },
 ];
 
-// 阿拉伯语和希伯来语不在里面：缝合像素字体没有它们的字母。
+// 阿拉伯语不在里面：这两套源字体都没有阿拉伯字母。
 const OTHERS: Readonly<Record<string, PixelLanguage>> = Object.fromEntries([
   ...['de', 'fr', 'es', 'pt-BR', 'it', 'nl', 'pl', 'hu', 'cs', 'tr', 'sv', 'id', 'ms', 'eo'].map(
     (id) => latin(id),
   ),
   ...['ru', 'uk', 'be', 'el', 'vi'].map((id) => latin(id, NO_8)),
+  // Pixelated Elegance 只有 9 像素一种字号。
+  ['he', { id: 'he', variant: 'hebrew', sizes: [9] }],
 ]);
 
 /**
@@ -49,7 +53,15 @@ export function pixelLanguage(code: string): PixelLanguage | null {
 }
 
 export function isCjk({ variant }: PixelLanguage): boolean {
-  return variant !== 'latin';
+  return variant !== 'latin' && variant !== 'hebrew';
+}
+
+/**
+ * 画布上一段文字要不要整个画。希伯来语从右往左写，还会夹着数字和英文，逐字从左往右贴图字序会反；
+ * 整个画时次序由浏览器按 Unicode 双向规则排。
+ */
+export function drawsWholeLine({ variant }: PixelLanguage): boolean {
+  return variant === 'hebrew';
 }
 
 /**

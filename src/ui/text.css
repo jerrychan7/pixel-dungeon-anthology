@@ -81,6 +81,11 @@ html {
 }
 
 @font-palette-values --pd-parchment {
+  font-family: pd-pixel-9;
+  override-colors: 0 rgb(196 186 158);
+}
+
+@font-palette-values --pd-parchment {
   font-family: pd-pixel-10;
   override-colors: 0 rgb(196 186 158);
 }
@@ -91,11 +96,10 @@ html {
 }
 
 /*
- * 阿拉伯语、希伯来语的字是系统字体画的，没有原版字体自带的黑描边，这里补一圈。先画描边再画字，
- * 盖住伸进字里的一半和连写处的内部轮廓。不对这两种语言用 letter-spacing，连写会断开。
+ * 阿拉伯语的字是系统字体画的，没有原版字体自带的黑描边，这里补一圈。先画描边再画字，
+ * 盖住伸进字里的一半和连写处的内部轮廓。不对阿拉伯语用 letter-spacing，连写会断开。
  */
-:root:lang(ar),
-:root:lang(he) {
+:root:lang(ar) {
   -webkit-text-stroke: var(--px) #000;
   paint-order: stroke fill;
 }
