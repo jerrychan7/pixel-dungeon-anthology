@@ -9,6 +9,7 @@ import {
   pixelFontGenerators,
   plannedSubsets,
 } from './lib/pixel-font/generator.ts';
+import { nameFontGenerators } from './lib/pixel-font/names.ts';
 
 const outputs = createAssetCache(join(process.cwd(), 'node_modules/.cache/generated-assets'));
 let total = 0;
@@ -31,6 +32,12 @@ for (const language of PIXEL_LANGUAGES) {
     if (missing.length > 0) {
       console.error(`  哪个字号都没有，要改译文或换字体：${missing.join('')}`);
     }
+  }
+}
+for (const built of await Promise.all(nameFontGenerators().map(outputs))) {
+  for (const [file, font] of built) {
+    total += font.length;
+    console.log(`${file}  ${font.length} 字节，语言名字用`);
   }
 }
 console.log(`共 ${total} 字节`);

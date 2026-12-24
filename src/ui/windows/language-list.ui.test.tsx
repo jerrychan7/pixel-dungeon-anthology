@@ -68,6 +68,16 @@ test('单独一个窗口时滚动区域不再起一遍窗口的名字，设置�
   cleanUp();
 });
 
+test('名字都用语言名字的小字体画', async () => {
+  await open('语言按钮打开的语言列表');
+  const names = [...document.querySelectorAll('.pd-languages bdi')];
+  expect(names.length).toBeGreaterThan(20);
+  for (const name of names) {
+    expect(getComputedStyle(name).fontFamily).toMatch(/^pd-names-/);
+  }
+  cleanUp();
+});
+
 test('手机横屏时列表能滚，滚到底按钮仍在屏幕里', async () => {
   await open('语言按钮打开的语言列表');
   const scroll = get('dialog .pd-scroll');

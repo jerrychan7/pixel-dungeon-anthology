@@ -113,3 +113,15 @@ export function choosePixelFont(
     .toSorted((a, b) => b.size - a.size);
   return best[0] ?? { size: at(sizes, 0), times: 1 };
 }
+
+// 语言名字自己的小字体：语言列表在哪种界面语言下都用它，见 scripts/lib/pixel-font/names.ts。
+export const NAME_FONT_SIZES = [10, 12] as const satisfies readonly PixelSize[];
+
+export function nameFontFamily(size: PixelSize): string {
+  return `pd-names-${size}`;
+}
+
+/** 相对部署的根路径。 */
+export function nameFontFile(size: PixelSize): string {
+  return `fonts/names-${size}.woff2`;
+}

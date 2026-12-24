@@ -6,7 +6,7 @@
 // 对应 [BitmapText.java](/pd.ignore/original/PD-classes/com/watabou/noosa/BitmapText.java#measure)。
 
 import { FONT_SHEETS } from '@shared/bitmap-font';
-import { PIXEL_SIZES, pixelFontFamily } from '@shared/pixel-font';
+import { nameFontFamily, PIXEL_SIZES, pixelFontFamily } from '@shared/pixel-font';
 import { bitmapFontFamily } from './bitmap-font-css';
 
 /** 从 position 挪到最近的整数个屏幕像素要加多少。单位是 CSS 像素。 */
@@ -22,7 +22,9 @@ export function overhang(fontFamily: string, fontSize: number): number {
     return (-sheet.tracking * fontSize) / sheet.base;
   }
   // 像素字体的字距是 0，但描边让每个字比步进宽 1 个像素。
-  const size = PIXEL_SIZES.find((s) => pixelFontFamily(s) === first);
+  const size = PIXEL_SIZES.find((s) =>
+    [pixelFontFamily(s), nameFontFamily(s)].includes(first ?? ''),
+  );
   return size === undefined ? 0 : fontSize / size;
 }
 

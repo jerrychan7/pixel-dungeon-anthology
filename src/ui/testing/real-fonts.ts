@@ -4,7 +4,12 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { FONT_SHEETS } from '@shared/bitmap-font';
 import type { LanguageCode } from '@shared/languages';
-import { pixelFontFamily, pixelLanguage } from '@shared/pixel-font';
+import {
+  NAME_FONT_SIZES,
+  nameFontFamily,
+  pixelFontFamily,
+  pixelLanguage,
+} from '@shared/pixel-font';
 import { bitmapFontFamily } from '../bitmap-font-css';
 import { FONT_DIRECTORY } from './font-directory';
 
@@ -15,6 +20,7 @@ export async function loadRealFonts(code: LanguageCode): Promise<void> {
   const language = pixelLanguage(code);
   const faces = [
     ...Object.values(FONT_SHEETS).map(({ name }) => [bitmapFontFamily(name), name] as const),
+    ...NAME_FONT_SIZES.map((size) => [nameFontFamily(size), `names-${size}`] as const),
     ...(language?.sizes ?? []).map(
       (size) => [pixelFontFamily(size), `${language?.id}-${size}`] as const,
     ),

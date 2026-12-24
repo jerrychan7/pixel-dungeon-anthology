@@ -147,7 +147,8 @@ function visiblePart(element: Element): DOMRect | null {
       bottom = Math.min(bottom, inside + at.clientHeight);
     }
   }
-  return bottom - top > 0.5 ? new DOMRect(left, top, right - left, bottom - top) : null;
+  // clientHeight 是取整过的数，刚好滚出去的元素会算出不到 1 个像素的一条，实际看不见也点不到。
+  return bottom - top > 1 ? new DOMRect(left, top, right - left, bottom - top) : null;
 }
 
 // 可点的东西：按钮、链接和整行可点的勾选框。

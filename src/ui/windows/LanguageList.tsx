@@ -29,7 +29,8 @@ import { fitContent } from '../widgets/fit-content';
 import { Icon } from '../widgets/Icon';
 import { ScrollList } from '../widgets/ScrollList';
 import { t } from './i18n';
-import { isUnreviewed, languageLabel } from './language-label';
+import { isUnreviewed } from './language-label';
+import { LanguageName, spokenName } from './LanguageName';
 import { settingsGame } from './settings-game';
 import { WndDialog } from './WndDialog';
 import { HostStack } from './WindowHost';
@@ -177,6 +178,7 @@ export function LanguageList(props: {
                   tone={code === wantedLanguage() ? 'highlighted' : undefined}
                   disabled={loading() !== null && loading()?.code !== code}
                   busy={loading()?.code === code}
+                  label={spokenName(code, percent)}
                   describedBy={isUnreviewed(code) ? noteId : undefined}
                   onClick={() => {
                     choose(code);
@@ -189,11 +191,13 @@ export function LanguageList(props: {
                     </Show>
                   }
                 >
-                  <bdi lang={code}>{languageLabel(code, percent)}</bdi>
+                  <LanguageName code={code} percent={percent} />
                   <Show when={isUnreviewed(code)}>
                     {/* 星号放在 <bdi> 外面，跟着界面的方向排在名字后面。U+2060 让它不单独换到下一行。
                         读屏软件不念星号，念按钮的说明，也就是列表最后那一句。 */}
-                    <span aria-hidden="true">{'\u2060*'}</span>
+                    <span class="pd-language-name" aria-hidden="true">
+                      {'\u2060*'}
+                    </span>
                   </Show>
                 </Button>
               );

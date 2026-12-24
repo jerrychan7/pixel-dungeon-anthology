@@ -45,6 +45,17 @@ test('Pixelated Elegance 的文件和许可记录里的校验值一致，发布�
   );
 });
 
+test('Arabixel Adventure 的文件和许可记录里的校验值一致，发布的许可写着作者和改动', () => {
+  const record = readFileSync(join(root, 'docs/licenses.md'), 'utf8');
+  for (const file of ['Arabixel Adventure.ttf', 'LICENSE.txt']) {
+    const hash = createHash('sha256').update(readFileSync(join(root, 'assets/arabixel', file)));
+    expect(record, file).toContain(hash.digest('hex'));
+  }
+  const published = readFileSync(join(root, 'public/licenses/arabixel/LICENSE.txt'), 'utf8');
+  expect(published).toContain('ArabianDev');
+  expect(published).toContain('CC BY 4.0');
+});
+
 test('TTF 的字形读成点阵：一个像素不是整数个字体单位时步进和高度取整', () => {
   const file = readFileSync(join(root, 'assets/pixelated-elegance/Pixelated Elegance.ttf'));
   const font = openSourceFont(file, 9);

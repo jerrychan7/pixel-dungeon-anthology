@@ -4,6 +4,9 @@
 // 一个源像素是 100 个字体单位，em 是像素字号个像素，所以 CSS 字号写成「像素字号 × 整数倍 ÷ 屏幕密度」时
 // 一个源像素正好是整数个屏幕像素。和原版字体图一样：描边占字形四周一圈（含斜角），字形在落笔处右移
 // 一个像素，相邻两个字的描边叠在一起。
+//
+// 字母连写的单词例外：相邻两个字母的笔画紧挨着，后画的字形的描边会盖掉先画的字形接笔处的那一列。
+// buildPixelFont 的 word 参数指出这样的单词，里面每个字形的描边让开别的字母的笔画。
 
 import { present } from '../../../src/shared/at.ts';
 import type { PixelSize } from '../../../src/shared/pixel-font.ts';
@@ -16,7 +19,11 @@ import {
 } from '../bitmap-font/woff2.ts';
 import type { Bitmap, SourceFont } from './source.ts';
 
-function glyphsOf({ advance, pixels }: Bitmap): { text: Glyph; silhouette: Glyph } {
+/** clear 是别的字母的笔画占着、描边要让开的像素，坐标和点阵的一样。 */
+function glyphsOf(
+  { advance, pixels }: Bitmap,
+  clear: ReadonlySet<string> | undefined,
+): { text: Glyph; silhouette: Glyph } {
   const empty = { contours: [], advance: advance * UNIT };
   if (pixels.length === 0) return { text: empty, silhouette: empty };
   const xs = pixels.map(([x]) => x);
@@ -34,7 +41,31 @@ function glyphsOf({ advance, pixels }: Bitmap): { text: Glyph; silhouette: Glyph
       contour.map(([x, y]) => [x + left * UNIT, y]),
     ),
   });
-  return { text: shape((x, y) => on.has(`${x},${y}`)), silhouette: shape(near) };
+  const outlined = (x: number, y: number): boolean =>
+    near(x, y) && (on.has(`${x},${y}`) || clear?.has(`${x + left - 1},${top + 1 - y}`) !== true);
+  return { text: shape((x, y) => on.has(`${x},${y}`)), silhouette: shape(outlined) };
+}
+
+/**
+ * 把一个单词的字母按步进排开，返回每个字母被别的字母占着的像素（从它自己的落笔处算）。word 按屏幕上
+ * 从左到右的顺序排列。
+ */
+function takenByOthers(word: Iterable<[number, Bitmap]>): Map<number, Set<string>> {
+  let pen = 0;
+  const placed = Array.from(word, ([code, { advance, pixels }]) => {
+    const at = pen;
+    pen += advance;
+    return { code, at, pixels };
+  });
+  return new Map(
+    placed.map((self) => {
+      const others = placed.filter((other) => other !== self);
+      const taken = others.flatMap(({ at, pixels }) =>
+        pixels.map(([x, y]) => `${x + at - self.at},${y}`),
+      );
+      return [self.code, new Set(taken)];
+    }),
+  );
 }
 
 /** 找这个字的点阵：第一个有它的源字体。都没有时返回 null。 */
@@ -53,12 +84,14 @@ export interface PixelFontResult {
 /**
  * chars 里的每个字进字体。sources 第一个是这个字号的源字体，后面的是它缺字时依次借用的。
  * ascent 是字体声明的基线以上有几个像素，浏览器按它和下面固定的 2 个像素定文字框的高。
+ * word 是一个字母连写的单词，按屏幕上从左到右的顺序给出它的字，每个字只出现一次，而且都在 chars 里。
  */
 export function buildPixelFont(
   chars: Iterable<string>,
   sources: readonly SourceFont[],
   size: PixelSize,
   ascent: number = size,
+  word = '',
 ): PixelFontResult {
   const main = present(sources[0], '源字体');
   const codes = [...new Set([...chars].map((c) => present(c.codePointAt(0), '字符编码')))].toSorted(
@@ -78,7 +111,14 @@ export function buildPixelFont(
   }
 
   // 第 0 个是缺字时用的空字形，接着一个字一个，分层用的剪影排在最后。
-  const parts = found.map(([, bitmap]) => glyphsOf(bitmap));
+  const bitmaps = new Map(found);
+  const clear = takenByOthers(
+    Array.from(word, (char): [number, Bitmap] => {
+      const code = present(char.codePointAt(0), '字符编码');
+      return [code, present(bitmaps.get(code), `单词里的 ${char}`)];
+    }),
+  );
+  const parts = found.map(([code, bitmap]) => glyphsOf(bitmap, clear.get(code)));
   const glyphs: Glyph[] = [{ contours: [], advance: size * UNIT }, ...parts.map((p) => p.text)];
   const layered: ColorGlyphs['layered'] = [];
   parts.forEach(({ text, silhouette }, i) => {

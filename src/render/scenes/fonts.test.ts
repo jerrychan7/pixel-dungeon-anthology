@@ -3,6 +3,7 @@
 import { Assets } from '@content/Assets';
 import { beforeAll, expect, test } from 'vitest';
 import { Font } from '../noosa/Font';
+import { GlyphFont } from '../noosa/GlyphFont';
 import { Bitmap } from '../textures/Bitmap';
 import { SmartTexture } from '../textures/SmartTexture';
 import { TextureCache } from '../textures/TextureCache';
@@ -146,4 +147,20 @@ test('一种语言在画布上只用一种字体，英文用原版', () => {
   expect(chooseFont(9, 3).font.pieces('-5')).toEqual(['-5']);
   useCanvasFonts('en', blank);
   expect(chooseFont(9, 3).font).toBe(original);
+});
+
+test('换到希伯来语再换走，画布上换回那种语言自己的字体', () => {
+  useCanvasFonts('zh-Hans', blank);
+  const chinese = chooseFont(9, 2).font;
+  useCanvasFonts('he', blank);
+  const hebrew = chooseFont(9, 2).font;
+  expect(hebrew).toBeInstanceOf(GlyphFont);
+  expect(hebrew.pieces('אב 12')).toEqual(['אב 12']);
+  useCanvasFonts('zh-Hans', blank);
+  const again = chooseFont(9, 2).font;
+  expect(again).not.toBe(hebrew);
+  expect(again).not.toBe(chinese);
+  expect(again.pieces('中文')).toEqual(['中', '文']);
+  useCanvasFonts('en', blank);
+  expect(chooseFont(9, 2).font).not.toBeInstanceOf(GlyphFont);
 });

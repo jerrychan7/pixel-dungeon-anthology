@@ -1,0 +1,16 @@
+Arabixel Adventure
+作者 / Author: ArabianDev
+来源 / Source: https://arabiandev.itch.io/arabixel-adventure-font
+许可 / License: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+改动：只取了语言列表里阿拉伯语名字用到的几个字形，转成 WOFF2，给字形加了黑描边。
+Changes: only the few glyphs used by the Arabic language name are included, converted to WOFF2, with a black outline added.
+
+以下是发布包里的 LICENSE.txt 原文 / LICENSE.txt from the release package:
+
+LICENSE for font:
+
+Arabixel Adventure (https://arabiandev.itch.io/arabixel-adventure-font) © 2024 is licensed under CC BY 4.0 
+
+CREDITS:
+
+ArabianDev (https://arabiandev.itch.io/)

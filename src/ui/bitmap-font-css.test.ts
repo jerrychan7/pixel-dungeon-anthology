@@ -49,6 +49,7 @@ test('写成 font 简写的 CSS 变量', () => {
     '--font-7',
     '--font-8',
     '--font-9',
+    '--font-names',
     '--font-1x',
   ]);
   expect(set.at(-1)).toEqual(['--font-1x', '14px/16px pd-font1x, system-ui, sans-serif']);
@@ -95,4 +96,13 @@ test('希伯来语只有 9 像素的字，按原版那张图一行的高度放�
   // 倍数 3、字号 9：一行 22 像素，放两倍。
   expect(written(3, 1, 'he').get('--font-9')).toBe('18px/22px pd-pixel-9, system-ui, sans-serif');
   expect(written(3, 1, 'he').get('--font-1x')).toBe(written(3, 1, 'en').get('--font-1x'));
+});
+
+test('语言名字的字号只看界面倍数，行高照按钮文字的', () => {
+  const size = (code: string) => written(2, 1, code).get('--font-names')?.split('/')[0];
+  expect(size('en')).toBe(size('ar'));
+  expect(size('en')).toBe(size('he'));
+  expect(written(4, 1, 'en').get('--font-names')).toBe(
+    '30px/36px pd-names-10, system-ui, sans-serif',
+  );
 });

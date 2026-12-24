@@ -6,6 +6,8 @@ import { chooseFontSheet, FONT_SHEETS, type FontSheet } from '@shared/bitmap-fon
 import {
   choosePixelFont,
   lineExtra,
+  NAME_FONT_SIZES,
+  nameFontFamily,
   type PixelLanguage,
   pixelFontFamily,
   pixelLanguage,
@@ -86,6 +88,23 @@ export function pixelShorthand(
   return css((choice.size * choice.times) / density, line / density, pixelFontFamily(choice.size));
 }
 
+/**
+ * 语言名字的字号只按界面倍数挑，不按界面语言，名字在哪种语言下都一样大。line 是按钮文字现在的行高
+ * （CSS 像素），照旧用它；比名字的字号加上下描边还矮时加高。
+ */
+export function nameShorthand(zoom: number, density: number, line: number): string {
+  const choice = choosePixelFont(
+    chooseFontSheet(9 * Math.max(1, Math.round(zoom))),
+    NAME_FONT_SIZES,
+  );
+  const least = ((choice.size + 2) * choice.times) / density;
+  return css(
+    (choice.size * choice.times) / density,
+    Math.max(line, least),
+    nameFontFamily(choice.size),
+  );
+}
+
 // 阿拉伯字母上下伸得比拉丁字母多，行高至少是字号的这么多倍。
 const RTL_LINE = 1.5;
 
@@ -112,15 +131,15 @@ export function applyUiFonts(
   code: string,
 ): void {
   const pixel = pixelLanguage(code);
+  const text = (size: number): string => {
+    if (pixel !== null) return pixelShorthand(size, zoom, density, pixel);
+    return isRtl(code) ? rtlShorthand(size, zoom, density) : shorthand(uiFont(size, zoom, density));
+  };
   for (const size of UI_FONT_SIZES) {
-    root.style.setProperty(
-      `--font-${size}`,
-      pixel !== null
-        ? pixelShorthand(size, zoom, density, pixel)
-        : isRtl(code)
-          ? rtlShorthand(size, zoom, density)
-          : shorthand(uiFont(size, zoom, density)),
-    );
+    root.style.setProperty(`--font-${size}`, text(size));
   }
+  // 按钮文字的行高，写在字号后面的斜线后。
+  const line = Number.parseFloat(text(9).split('/')[1] ?? '');
+  root.style.setProperty('--font-names', nameShorthand(zoom, density, line));
   root.style.setProperty('--font-1x', shorthand(uiFont1x(zoom, density)));
 }

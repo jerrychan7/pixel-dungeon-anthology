@@ -1,7 +1,7 @@
 import { expect, test, vi } from 'vitest';
-import { FONT_TIMEOUT_MS, loadUiFonts } from './load-fonts';
+import { FONT_TIMEOUT_MS, loadUiFonts, preparePixelFonts } from './load-fonts';
 
-test('载入五个字体，一个失败时报告、等的时候再下一次，照常完成', async () => {
+test('载入五个原版字体和两个语言名字的字体，一个失败时报告、等的时候再下一次，照常完成', async () => {
   const report = vi.spyOn(console, 'error').mockImplementation(() => {});
   const made: { family: string; source: string }[] = [];
   const added: string[] = [];
@@ -25,12 +25,12 @@ test('载入五个字体，一个失败时报告、等的时候再下一次，�
     () => {},
     { urlOf: (file) => file, code: 'en' },
   );
-  expect(made).toHaveLength(5);
+  expect(made).toHaveLength(7);
   await new Promise((resolve) => setTimeout(resolve, 0));
   await wait();
-  expect(made).toHaveLength(6);
+  expect(made).toHaveLength(8);
   expect(made[0]).toEqual({ family: 'pd-font1x', source: 'url("/assets/font1x.woff2")' });
-  expect(added).toHaveLength(4);
+  expect(added).toHaveLength(6);
   expect(report).toHaveBeenCalledTimes(2);
   report.mockRestore();
 });
@@ -107,5 +107,55 @@ test.each([
     },
   );
   await wait();
-  expect(sources.slice(5)).toEqual(files.map((file) => `url("${file}")`));
+  expect(sources.slice(5)).toEqual(
+    [...files, '/r/fonts/names-10.woff2', '/r/fonts/names-12.woff2'].map(
+      (file) => `url("${file}")`,
+    ),
+  );
+});
+
+test('换语言时语言名字的字体留着，像素字体换成新语言的那一份', async () => {
+  class Face {
+    constructor(readonly family: string) {}
+    load(): Promise<Face> {
+      return Promise.resolve(this);
+    }
+  }
+  const faces = new Set<Face>();
+  const fonts = {
+    add: (face: Face) => faces.add(face),
+    delete: (face: Face) => faces.delete(face),
+  };
+  await loadUiFonts(
+    fonts,
+    (file) => file,
+    Face,
+    () => {},
+    { urlOf: (file) => file, code: 'en' },
+  )();
+  const change = async (code: string) => {
+    const use = await preparePixelFonts({
+      fonts,
+      urlOf: (file) => file,
+      Face,
+      code,
+      request: () =>
+        Promise.resolve({
+          ok: true,
+          status: 200,
+          arrayBuffer: () => Promise.resolve(new ArrayBuffer(8)),
+        }),
+      signal: new AbortController().signal,
+    });
+    use();
+    return Array.from(faces, (face) => face.family)
+      .filter((family) => !family.startsWith('pd-font'))
+      .toSorted((a, b) => a.localeCompare(b));
+  };
+  const names = ['pd-names-10', 'pd-names-12'];
+  expect(await change('he')).toEqual([...names, 'pd-pixel-9']);
+  expect(await change('zh-Hans')).toEqual(
+    [...names, 'pd-pixel-8', 'pd-pixel-10', 'pd-pixel-12'].toSorted((a, b) => a.localeCompare(b)),
+  );
+  expect(await change('en')).toEqual(names);
 });

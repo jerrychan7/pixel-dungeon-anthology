@@ -113,7 +113,7 @@ Remixed Dungeon 的关于页另按语言列了译者（`AboutScene_Translation_N
 
 ## 发布网页时要一起给出什么
 
-打包产物的 `licenses/` 里有：本项目的 GPL 全文、这份记录（`README.txt`，相对链接改指产物里的文件或仓库网址）、npm 依赖的许可；字体的 OFL 和上游字体许可在 `licenses/fusion-pixel/`，Pixelated Elegance 的 CC0 全文在 `licenses/pixelated-elegance/`。
+打包产物的 `licenses/` 里有：本项目的 GPL 全文、这份记录（`README.txt`，相对链接改指产物里的文件或仓库网址）、npm 依赖的许可；字体的 OFL 和上游字体许可在 `licenses/fusion-pixel/`，Pixelated Elegance 的 CC0 全文在 `licenses/pixelated-elegance/`，Arabixel Adventure 的署名和许可在 `licenses/arabixel/`。
 
 还要做、打包脚本做不了的：
 
@@ -260,3 +260,18 @@ Remixed Dungeon 的关于页另按语言列了译者（`AboutScene_Translation_N
 | snd_zap.mp3 | `47572211930c3aad6f4c8e7cb563f8a579a66e638e031b79620f16983c7a4158` |
 | surface.mp3 | `1691e1f41175e09b4028aa7e89f5f6efca7e08d0f1fd427cb3dec3f591ef0d68` |
 | theme.mp3 | `70085bdc937d6f916a9be4cecb98d287bf58d0ad5268a914749720649cf9ce20` |
+
+## Arabixel Adventure
+
+语言列表里阿拉伯语名字 العربية 用的像素字体。
+
+- 来源：<https://arabiandev.itch.io/arabixel-adventure-font>，2026-12-24 下载。换版本时这里的校验值一起改。
+- 作者：ArabianDev。
+- 许可：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。要署名、给出许可链接、说明做过改动，这三样写在 [public/licenses/arabixel/LICENSE.txt](../public/licenses/arabixel/LICENSE.txt)，游戏的「开源许可」窗口里能打开。
+- 改动：只取了语言名字用到的几个展示形式字形，转成 WOFF2，给字形加了黑描边。
+
+| 文件 | sha256 |
+|---|---|
+| `Arabixel Adventure.zip`（下载的包，不进版本库） | `852d22dbbc88f3f919f7b74750cd91c5e21a17597426e4a5aeb7dcd3f61cc529` |
+| [Arabixel Adventure.ttf](../assets/arabixel/Arabixel%20Adventure.ttf) | `60a0293bdcee7f6deb1f1e5e1eea9f1763c034d23fc5c98b94a25c2048fd1d99` |
+| [LICENSE.txt](../assets/arabixel/LICENSE.txt) | `16a1f3578ac2099b33fdfc24b07e9fcb76d33efd8eb267a77d8baf37fe42d805` |

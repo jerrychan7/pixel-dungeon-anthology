@@ -14,7 +14,7 @@ import { Checkbox } from '../widgets/Checkbox';
 import { playClick } from '../widgets/click';
 import { LanguageList } from './LanguageList';
 import { t as pageText } from '../pages/i18n';
-import { languageLabel } from './language-label';
+import { LanguageName, spokenName } from './LanguageName';
 import { t } from './i18n';
 import type { SettingsGame } from './settings-game';
 import { steppedZoom, zoomButtons, zoomOffset } from './settings-state';
@@ -131,11 +131,29 @@ function GameOptions(props: { game: SettingsGame }) {
 }
 
 // 「语言：日本語 (42%)」。启动时没载到语言文件时，这里写的仍是玩家选的那种。
-function currentLanguage(): string {
-  const found = choices.find(({ code }) => code === wantedLanguage());
-  return found === undefined
-    ? t('Language.label')
-    : `${t('Language.label')}: ${languageLabel(found.code, found.percent)}`;
+function currentLanguage() {
+  return choices.find(({ code }) => code === wantedLanguage());
+}
+
+function LanguageChoice(props: { onClick: () => void }) {
+  const spoken = () => {
+    const found = currentLanguage();
+    const name = found === undefined ? undefined : spokenName(found.code, found.percent);
+    return name === undefined ? undefined : `${t('Language.label')}: ${name}`;
+  };
+  return (
+    <Button onClick={props.onClick} label={spoken()}>
+      {t('Language.label')}
+      <Show when={currentLanguage()}>
+        {(found) => (
+          <>
+            {': '}
+            <LanguageName code={found().code} percent={found().percent} />
+          </>
+        )}
+      </Show>
+    </Button>
+  );
 }
 
 export function WndSettings(props: { game?: SettingsGame | undefined }) {
@@ -174,13 +192,11 @@ export function WndSettings(props: { game?: SettingsGame | undefined }) {
         }}
       />
       <Show when={props.game}>{(game) => <GameOptions game={game()} />}</Show>
-      <Button
+      <LanguageChoice
         onClick={() => {
           setChoosing(true);
         }}
-      >
-        {currentLanguage()}
-      </Button>
+      />
     </div>
   );
   return (

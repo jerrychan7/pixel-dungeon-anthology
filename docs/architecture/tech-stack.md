@@ -118,7 +118,7 @@
 - 五张图 `font1x`、`font15x`、`font2x`、`font25x`、`font3x` 各生成一个 woff2，彩色字形用 COLRv0：白色和灰色部分跟着 CSS 的 `color`，黑描边固定是黑色。生成的代码在 `scripts/lib/bitmap-font/`，只用 Node 自带的模块。
 - 字符表、切字的方法、每张图的字高、基线、字距和按字号选图的判断都在 `src/shared/bitmap-font.ts`，画布、界面和生成字体的脚本共用。
 - 开发服务器收到 `original-assets/font1x.woff2` 这样的请求时，由版本库里同名的字体图生成；图的内容变了会重新生成。字体的响应头是 `no-cache`，改了生成代码或字体图以后刷新页面就能看到。打包时生成五个写进产物。
-- 语言定下来就开始载五个字体和当前语言的像素字体，和图片同时下载，整个页面只下一次，载好才进标题页：[load-fonts.ts](/src/ui/load-fonts.ts)。某一个载入失败时在控制台报告，用到它的字号退回系统字体；图片载完以后请求还不返回时，再等 8 秒也先进页面，晚到了再换上。
+- 语言定下来就开始载五个字体、当前语言的像素字体和两个语言名字用的小字体（`fonts/names-10.woff2`、`fonts/names-12.woff2`），和图片同时下载，整个页面只下一次，载好才进标题页：[load-fonts.ts](/src/ui/load-fonts.ts)。某一个载入失败时在控制台报告，用到它的字号退回系统字体；图片载完以后请求还不返回时，再等 8 秒也先进页面，晚到了再换上。
 - 钥匙符号是 `\u007F`。WebKit 把它画成空白，所以字体在 `\uE000` 放了同一个字形，界面显示前要把 `\u007F` 换成 `\uE000`。
 - `src/ui/bitmap-font-css.ts` 的 `applyUiFonts` 把原版字号 6 到 9 写成 CSS 变量 `--font-6` 到 `--font-9`，另写一个 `--font-1x`，值都是 `font` 简写（字号、行高、字体名）。凡是调用 `applyUiScale` 的地方，紧接着用同样的参数调用它。窗口拖到密度不同的屏幕上时大小可能不变，[watch-density.ts](/src/ui/watch-density.ts) 监听到以后按窗口大小变了处理。
 
@@ -166,7 +166,7 @@
 
 ## 原版字体里没有的文字
 
-中文、日文、韩文、带声调的字母、西里尔和希腊字母用[缝合像素字体](https://github.com/TakWolf/fusion-pixel-font)，许可见[许可记录](../licenses.md#缝合像素字体)。希伯来语的希伯来字母用 [Pixelated Elegance](https://ggbot.itch.io/pixelated-elegance-font)（9 像素一种字号），许可见[许可记录](../licenses.md#pixelated-elegance)；它的数字、符号和拉丁字母也用缝合像素字体 10 像素的，和希伯来字母放在同一个字体文件里，基线对齐。阿拉伯语这两套字体都没有字母，退回系统字体。
+中文、日文、韩文、带声调的字母、西里尔和希腊字母用[缝合像素字体](https://github.com/TakWolf/fusion-pixel-font)，许可见[许可记录](../licenses.md#缝合像素字体)。希伯来语的希伯来字母用 [Pixelated Elegance](https://ggbot.itch.io/pixelated-elegance-font)（9 像素一种字号），许可见[许可记录](../licenses.md#pixelated-elegance)；它的数字、符号和拉丁字母也用缝合像素字体 10 像素的，和希伯来字母放在同一个字体文件里，基线对齐。阿拉伯语这两套字体都没有字母，退回系统字体。语言列表和设置里的语言按钮上，各语言的名字另用一个只含名字用字的小字体，哪种界面语言下都一样，其中阿拉伯语的名字取自 [Arabixel Adventure](../licenses.md#arabixel-adventure)，做法见 [names.ts](/scripts/lib/pixel-font/names.ts)。
 
 - 哪种语言用哪一套字形、有哪几个像素字号、原版的每种字号换成什么，都在 [pixel-font.ts](/src/shared/pixel-font.ts)，界面、画布和生成脚本共用。
 - 选字体、载字体的函数从参数接收语言代码，不读全局语言。进页面以前等语言定下来，记到 [font-language.ts](/src/ui/font-language.ts)，再下载字体，次序在 [load-interface-fonts.ts](/src/ui/load-interface-fonts.ts)。
@@ -180,7 +180,9 @@
 
 ### 字体文件
 
-版本库里放的是源文件的原样拷贝：缝合像素字体在 `assets/fusion-pixel/`，Pixelated Elegance 在 `assets/pixelated-elegance/`，版本和校验值见[许可记录](../licenses.md)。页面取的 `fonts/语言-字号.woff2` 不进版本库，按现在的词条从源文件切出来，走和别的生成产物同一套接口和缓存：打包时写进产物，开发服务器收到请求时生成。每种语言的每个字号一个生成器（[generator.ts](/scripts/lib/pixel-font/generator.ts)），改了哪种语言的译文只重新生成哪种；一个字体要算一秒多，在工作线程里切，开发服务器这期间照常响应。启动时页面只取当前语言的那几个。
+版本库里放的是源文件的原样拷贝：缝合像素字体在 `assets/fusion-pixel/`，Pixelated Elegance 在 `assets/pixelated-elegance/`，Arabixel Adventure 在 `assets/arabixel/`，版本和校验值见[许可记录](../licenses.md)。页面取的 `fonts/语言-字号.woff2` 不进版本库，按现在的词条从源文件切出来，走和别的生成产物同一套接口和缓存：打包时写进产物，开发服务器收到请求时生成。每种语言的每个字号一个生成器（[generator.ts](/scripts/lib/pixel-font/generator.ts)），改了哪种语言的译文只重新生成哪种；一个字体要算一秒多，在工作线程里切，开发服务器这期间照常响应。启动时页面只取当前语言的那几个。
+
+语言名字用的小字体 `fonts/names-10.woff2` 和 `fonts/names-12.woff2` 只含各语言名字里的字、百分比数字、括号和星号，和上面的字体走同一套接口和缓存，生成器在 [names.ts](/scripts/lib/pixel-font/names.ts)。阿拉伯语名字的字母是连着写的，这个字体里每个字母的描边让开相邻字母的笔画，接笔处才不会被描边盖断。
 
 源文件只放 `zh_hans`、`zh_hant`、`ja`、`ko` 四种变体：字母文字用的 `latin` 变体只有几个标点和 `zh_hans` 不一样，[vendor.ts](/scripts/lib/pixel-font/vendor.ts) 读 `zh_hans` 再换掉它们。
 

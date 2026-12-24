@@ -17,7 +17,7 @@ export interface ButtonProps {
   readonly busy?: boolean;
   readonly icon?: SheetRect;
   /** 按钮里没有文字时必须给 */
-  readonly label?: string;
+  readonly label?: string | undefined;
   /** 补充说明这个按钮的元素的 id */
   readonly describedBy?: string | undefined;
   readonly tone?: 'highlighted' | undefined;

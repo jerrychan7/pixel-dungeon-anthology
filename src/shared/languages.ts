@@ -354,3 +354,12 @@ export function isPlural(node: unknown): node is Readonly<Record<string, string>
     Object.entries(node).every(([key, value]) => CATEGORIES.has(key) && typeof value === 'string')
   );
 }
+
+// العربية 的展示形式（U+FE70 起的那一区）：每个字母连写时的样子是单独一个字符。语言列表用的小字体
+// 没有自动连写的规则，写展示形式就不靠浏览器挑字形。读屏软件仍念正常字符的名字。
+const ARABIC_NAME_SHAPED = '\uFE8D\uFEDF\uFECC\uFEAE\uFE91\uFEF4\uFE94';
+
+/** 语言列表里画出来的名字。 */
+export function shownName(code: LanguageCode): string {
+  return code === 'ar' ? ARABIC_NAME_SHAPED : LANGUAGES[code].name;
+}

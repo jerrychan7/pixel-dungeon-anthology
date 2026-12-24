@@ -154,6 +154,12 @@
   gap: calc(var(--px) * 2);
 }
 
+.pd-language-name {
+  font: var(--text-language-name);
+  /* 描边在字体里，阿拉伯语界面给系统字体补的那一圈这里不要。 */
+  -webkit-text-stroke: 0;
+}
+
 /* 有名字放不下时两列按名字的宽度分，窗口跟着加宽；屏幕那么宽还放不下就排成一列。见 fit-content.ts。 */
 .pd-languages[data-fit='wide'] {
   grid-template-columns: repeat(2, minmax(min-content, 1fr));

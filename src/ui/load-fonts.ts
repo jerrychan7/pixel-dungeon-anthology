@@ -1,8 +1,15 @@
-// 把界面字体载进页面：启动时载原版的五个和当前语言的像素字体，换语言时换像素字体。别的语言的字体不下载。
+// 把界面字体载进页面：启动时载原版的五个、当前语言的像素字体和语言名字的两个小字体，换语言时只换像素字体。别的语言的字体不下载。
 // 新写的。
 
 import { FONT_SHEETS } from '@shared/bitmap-font';
-import { pixelFontFamily, pixelFontFile, pixelLanguage } from '@shared/pixel-font';
+import {
+  NAME_FONT_SIZES,
+  nameFontFamily,
+  nameFontFile,
+  pixelFontFamily,
+  pixelFontFile,
+  pixelLanguage,
+} from '@shared/pixel-font';
 import { bitmapFontFamily, bitmapFontFile } from './bitmap-font-css';
 import { LanguageStaleError } from './load-language';
 
@@ -108,6 +115,12 @@ export function loadUiFonts<F>(
       family,
       url: pixel.urlOf(file),
       isPixel: true,
+    })),
+    // 语言名字的小字体，哪种界面语言都要；换语言时不拿掉，所以不算像素字体。
+    ...NAME_FONT_SIZES.map((size) => ({
+      family: nameFontFamily(size),
+      url: pixel.urlOf(nameFontFile(size)),
+      isPixel: false,
     })),
   ];
   const waits = faces.map(({ family, url, isPixel }) => {

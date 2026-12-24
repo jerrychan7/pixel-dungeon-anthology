@@ -24,6 +24,8 @@ import { language } from '@shared/i18n';
 import { Actor } from '@logic/actors/Actor';
 import { processInput } from '@platform/input-queue';
 import { isLanguageCode, type LanguageCode } from '@shared/languages';
+import { GlyphFont } from '@render/noosa/GlyphFont';
+import { chooseFont } from '@render/scenes/fonts';
 import App from './App';
 import { appSettings } from './app-settings';
 import { listenToBackGesture } from './back-gesture';
@@ -326,12 +328,12 @@ function shown() {
   };
 }
 
-// 英文 → 简中 → 阿拉伯语 → 英文，再在加载中按返回。
+// 英文 → 简中 → 希伯来语 → 阿拉伯语 → 英文，再在加载中按返回。
 async function titlePage(english: ReturnType<typeof shown>, decoded: number): Promise<void> {
   // 页面和火把不重建，淡入不重放。
   const titlePage = get('.pd-title-page');
   const torches = get('.pd-logo').lastElementChild;
-  for (const code of ['zh-Hans', 'ar', 'en'] as const) {
+  for (const code of ['zh-Hans', 'he', 'ar', 'en'] as const) {
     await click('.pd-lang');
     requests.length = 0;
     await choose(code);
@@ -346,6 +348,12 @@ async function titlePage(english: ReturnType<typeof shown>, decoded: number): Pr
           .every((font) => font.includes('pd-pixel')),
       ).toBe(true);
     }
+    // 希伯来语只有 9 像素一种字号，换走以后不再用它。
+    expect(
+      shown()
+        .fonts.slice(0, 4)
+        .some((font) => font.includes('pd-pixel-9')),
+    ).toBe(code === 'he');
     if (code === 'ar') {
       expect([document.documentElement.dir, shown().text === english.text]).toEqual(['rtl', false]);
       expect(shown().fonts.slice(0, 4).join()).not.toContain('pd-pixel');
@@ -391,7 +399,9 @@ async function enterDungeon(): Promise<Yog> {
   return yog;
 }
 
-// 走过一步以后换两次语言，前后这一局一样。
+const SCRIPTS = { 'zh-Hans': /[一-鿿]/, he: /[\u0590-\u05FF]/, ar: /[\u0600-\u06FF]/ };
+
+// 走过一步以后换三次语言，前后这一局一样。
 async function switchTwice(yog: Yog, decoded: number, renderers: number): Promise<void> {
   const canvas = get('canvas.game-canvas');
   const { hero, level } = Dungeon;
@@ -401,7 +411,7 @@ async function switchTwice(yog: Yog, decoded: number, renderers: number): Promis
     vi.spyOn(GameInput, 'closeLevel'),
     vi.spyOn(GameInput, 'enterLevel'),
   ];
-  for (const code of ['zh-Hans', 'ar'] as const) {
+  for (const code of ['zh-Hans', 'he', 'ar'] as const) {
     await openDungeonList();
     const before = state();
     requests.length = 0;
@@ -412,11 +422,9 @@ async function switchTwice(yog: Yog, decoded: number, renderers: number): Promis
     // 日志里已经写下的句子换成新语言，语言和方向跟着换。
     const retold = logLines();
     expect(retold).not.toEqual(lines);
-    const marks = code === 'ar' ? 'ar rtl ' : 'zh-Hans ltr ';
+    const marks = code === 'zh-Hans' ? 'zh-Hans ltr ' : `${code} rtl `;
     expect(retold.filter((line) => !line.startsWith(marks))).toEqual([]);
-    expect(retold.map((line) => line.slice(marks.length)).join()).toMatch(
-      code === 'ar' ? /[\u0600-\u06FF]/ : /[一-鿿]/,
-    );
+    expect(retold.map((line) => line.slice(marks.length)).join()).toMatch(SCRIPTS[code]);
     expectOnlyClockMoved(before, state());
     expect(find('dialog')).toBeNull();
     expect(requests.every((url) => /lang\/|fonts\//.test(url))).toBe(true);
@@ -432,10 +440,14 @@ async function switchTwice(yog: Yog, decoded: number, renderers: number): Promis
     const labels = shown().labels.join();
     // 建出来以后不再变的那些也换了。
     expect(labels).not.toMatch(/Menu|Toolbar/);
-    expect(labels).toMatch(code === 'ar' ? /[\u0600-\u06FF]/ : /[一-鿿]/);
-    if (code === 'ar') {
-      expect(labels).not.toMatch(/[一-鿿]/);
+    expect(labels).toMatch(SCRIPTS[code]);
+    if (code !== 'zh-Hans') {
+      expect(labels).not.toMatch(SCRIPTS['zh-Hans']);
     }
+    // 画布上的字也换了：三种语言都现画，只有中文逐字画。
+    const drawn = chooseFont(9, 2).font;
+    expect(drawn).toBeInstanceOf(GlyphFont);
+    expect(drawn.pieces('12')).toEqual(code === 'zh-Hans' ? ['1', '2'] : ['12']);
   }
   expect([Dungeon.hero === hero, Dungeon.level === level]).toEqual([true, true]);
   expect([...level.mobs].every((mob, index) => mob === mobs[index])).toBe(true);

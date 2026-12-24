@@ -11,6 +11,7 @@ import { looseSounds, soundPack } from './scripts/lib/generated-assets/audio.ts'
 import { uiFonts } from './scripts/lib/generated-assets/original.ts';
 import { publishLicenses } from './scripts/licenses.plugin.ts';
 import { PIXEL_LANGUAGES, pixelFontGenerators } from './scripts/lib/pixel-font/generator.ts';
+import { nameFontGenerators } from './scripts/lib/pixel-font/names.ts';
 import { testProjects } from './scripts/lib/test-projects.ts';
 import { testMaxWorkers } from './scripts/lib/test-workers.ts';
 import { unwatchedPaths } from './scripts/unwatched-paths.ts';
@@ -35,6 +36,7 @@ export default defineConfig({
       soundPack(),
       looseSounds(),
       ...PIXEL_LANGUAGES.flatMap((language) => pixelFontGenerators(language)),
+      ...nameFontGenerators(),
     ]),
   ],
   resolve: {

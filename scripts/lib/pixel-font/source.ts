@@ -437,33 +437,43 @@ function glyfOutlines(glyf: Buffer, loca: Buffer, longOffsets: boolean): Outline
   };
 }
 
-/** size 是字体的像素字号（8、9、10、12）。 */
-export function openSourceFont(file: Buffer, size: number): SourceFont {
-  const tables = file.toString('latin1', 0, 4) === 'wOF2' ? woff2Tables(file) : sfntTables(file);
+/** 按字形编号取点阵。没有字符对应的字形（分层用的那些）只能这样取。 */
+export function openGlyphs(file: Buffer, size: number): (id: number) => Bitmap {
+  const tables = tablesOf(file);
   const table = (tag: string): Buffer => present(tables.get(tag), `字体的 ${tag} 表`);
   const head = table('head');
   // Pixelated Elegance 的 em 是 2048 单位、9 个像素，一个像素不是整数个单位，坐标取了整，
   // 所以步进和高度要四舍五入。
   const unit = head.readUInt16BE(18) / size;
-  const hhea = table('hhea');
   const hmtx = table('hmtx');
-  const metrics = hhea.readUInt16BE(34);
-  const cmap = readCmap(table('cmap'));
+  const metrics = table('hhea').readUInt16BE(34);
   const outlines = tables.has('CFF ')
     ? cffOutlines(table('CFF '))
     : glyfOutlines(table('glyf'), table('loca'), head.readInt16BE(50) !== 0);
+  return (id) => ({
+    advance: Math.round(hmtx.readUInt16BE(Math.min(id, metrics - 1) * 4) / unit),
+    pixels: fill(outlines(id), unit),
+  });
+}
+
+/** size 是字体的像素字号（8、9、10、12）。 */
+export function openSourceFont(file: Buffer, size: number): SourceFont {
+  const tables = tablesOf(file);
+  const table = (tag: string): Buffer => present(tables.get(tag), `字体的 ${tag} 表`);
+  const unit = table('head').readUInt16BE(18) / size;
+  const hhea = table('hhea');
+  const cmap = readCmap(table('cmap'));
+  const glyph = openGlyphs(file, size);
 
   return {
     unit,
     ascent: Math.round(hhea.readInt16BE(4) / unit),
     descent: Math.round(-hhea.readInt16BE(6) / unit),
     has: (code) => cmap.has(code),
-    glyph(code) {
-      const id = present(cmap.get(code), `字体里的 U+${code.toString(16)}`);
-      return {
-        advance: Math.round(hmtx.readUInt16BE(Math.min(id, metrics - 1) * 4) / unit),
-        pixels: fill(outlines(id), unit),
-      };
-    },
+    glyph: (code) => glyph(present(cmap.get(code), `字体里的 U+${code.toString(16)}`)),
   };
+}
+
+function tablesOf(file: Buffer): Map<string, Buffer> {
+  return file.toString('latin1', 0, 4) === 'wOF2' ? woff2Tables(file) : sfntTables(file);
 }

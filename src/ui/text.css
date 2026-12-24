@@ -34,6 +34,8 @@ html {
   --text-list-large: var(--font-9);
   /* 单独占一处的一句话：过场、女猎手的解锁条件 */
   --text-message: var(--font-9);
+  /* 语言列表和设置里语言按钮上的语言名字，用只含名字用字的小字体 */
+  --text-language-name: var(--font-names);
   /* 角上的数字：物品格、状态栏、标签、金币、版本号、名次、层数 */
   --text-number: var(--font-1x);
 
