@@ -48,11 +48,14 @@ function textElements(root: Element): HTMLElement[] {
   return [...found];
 }
 
+// 量字共用一个 Range。每个还没回收的 Range 在页面改动时都要跟着更新，量一次新建一个会越来越慢。
+let shared: Range | undefined;
+
 function firstTextRect(element: Element): DOMRect | undefined {
   const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
   for (let node = walker.nextNode(); node !== null; node = walker.nextNode()) {
     if (node.textContent?.trim() !== '') {
-      const range = document.createRange();
+      const range = (shared ??= document.createRange());
       range.selectNodeContents(node);
       return range.getClientRects()[0];
     }
