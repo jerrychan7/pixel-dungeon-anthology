@@ -4,11 +4,17 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { parseSync } from 'vite';
-import type { CategoryName } from './types';
+import { ANCHORS, SAME_AS } from './anchors';
+import type { CategoryName, EntryId } from './types';
 import { SCAN_TABLE, type ScanKind } from './scan-table';
 
-/** read 写取数结果里的字段名；skip 写为什么不取。 */
-export type SiteNote = { readonly read: string } | { readonly skip: string };
+/**
+ * read 写取数结果里的字段名，这个字段要出现在对应条目的数据里；skip 写为什么不取。
+ * 对应哪个条目按文件和类名推出；推不出（父类、Char 这类）或者推得不对时写 entry。
+ */
+export type SiteNote =
+  | { readonly read: string; readonly entry?: EntryId }
+  | { readonly skip: string };
 
 /** 文件（从 src/logic/ 起）→ 调用处 → 说明。调用处的写法是「类.方法: 调用的源码」。 */
 export type SiteTable = Readonly<Record<string, Readonly<Record<string, SiteNote>>>>;
@@ -147,27 +153,58 @@ export function sitesFor(category: CategoryName): Record<string, string[]> {
   return found;
 }
 
+/** 这一处按文件和类名对应哪个条目；推不出时返回 null。 */
+export function entryOfSite(file: string, key: string): EntryId | null {
+  const path = file.replace(/\.ts$/, '').replaceAll('/', '.');
+  const name = /^\w+/.exec(key)?.[0] ?? '';
+  const candidates = [`${path}.${name}`, path, `${path}.Seed`];
+  const found = candidates.find((id) => ANCHORS[SAME_AS[id] ?? id] !== undefined);
+  return found === undefined ? null : (SAME_AS[found] ?? found);
+}
+
+function noteProblem(
+  file: string,
+  key: string,
+  note: SiteNote,
+  fields: (id: EntryId) => ReadonlySet<string>,
+): string | null {
+  if ('skip' in note) {
+    return note.skip === '' ? `${file} ${key}：skip 没写原因` : null;
+  }
+  const entry = note.entry ?? entryOfSite(file, key);
+  if (entry === null) {
+    return `${file} ${key}：推不出是哪个条目，在说明里写 entry`;
+  }
+  return fields(entry).has(note.read)
+    ? null
+    : `${file} ${key}：取数结果里 ${entry} 的数据没有叫 ${note.read} 的字段`;
+}
+
 /**
- * 说明表和实际的调用处对不上的地方。required 是要说明的调用处，fields 是取数结果里出现过的
- * 全部字段名。缺说明的按可以直接粘进 sites.ts 的写法列出。
+ * 说明表和实际的调用处对不上的地方。required 是要说明的调用处，data 是取数结果。缺说明的按可以
+ * 直接粘进 sites.ts 的写法列出。
  */
 export function siteProblems(
   required: Readonly<Record<string, readonly string[]>>,
   table: SiteTable,
-  fields: ReadonlySet<string>,
+  data: unknown,
 ): string[] {
+  const known = new Map<EntryId, ReadonlySet<string>>();
+  const fields = (id: EntryId): ReadonlySet<string> => {
+    const found = known.get(id) ?? fieldsAbout(data, id);
+    known.set(id, found);
+    return found;
+  };
   const problems: string[] = [];
   for (const [file, keys] of Object.entries(required)) {
     for (const key of keys) {
       const note = table[file]?.[key];
-      if (note === undefined) {
-        problems.push(`没有说明：'${file}': { ${JSON.stringify(key)}: { skip: '' } }`);
-      } else if ('skip' in note ? note.skip === '' : !fields.has(note.read)) {
-        problems.push(
-          'skip' in note
-            ? `${file} ${key}：skip 没写原因`
-            : `${file} ${key}：取数结果里没有叫 ${note.read} 的字段`,
-        );
+      const problem =
+        note === undefined
+          ? `没有说明：'${file}': { ${JSON.stringify(key)}: { skip: '' } }`
+          : noteProblem(file, key, note, fields);
+      if (problem !== null) {
+        problems.push(problem);
       }
     }
   }
@@ -181,8 +218,7 @@ export function siteProblems(
   return problems;
 }
 
-/** 数据里出现过的全部字段名。 */
-export function fieldsOf(data: unknown, into: Set<string> = new Set()): Set<string> {
+function fieldsOf(data: unknown, into: Set<string>): Set<string> {
   if (Array.isArray(data)) {
     for (const item of data) {
       fieldsOf(item, into);
@@ -191,6 +227,34 @@ export function fieldsOf(data: unknown, into: Set<string> = new Set()): Set<stri
     for (const [key, value] of Object.entries(data)) {
       into.add(key);
       fieldsOf(value, into);
+    }
+  }
+  return into;
+}
+
+/**
+ * 取数结果里属于一个条目的全部字段名。属于它的部分是：键等于它编号的值，和 id 字段等于它编号
+ * 的对象。
+ */
+export function fieldsAbout(
+  data: unknown,
+  id: EntryId,
+  into: Set<string> = new Set(),
+): Set<string> {
+  if (Array.isArray(data)) {
+    for (const item of data) {
+      fieldsAbout(item, id, into);
+    }
+  } else if (typeof data === 'object' && data !== null) {
+    if ('id' in data && data.id === id) {
+      return fieldsOf(data, into);
+    }
+    for (const [key, value] of Object.entries(data)) {
+      if (key === id) {
+        fieldsOf(value, into);
+      } else {
+        fieldsAbout(value, id, into);
+      }
     }
   }
   return into;

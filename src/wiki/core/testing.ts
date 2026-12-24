@@ -1,18 +1,38 @@
 // 每个分类的 category.test.ts 调用它。只给测试用。分类的 implemented 是 false 时只查草稿。
 
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { setLanguage } from '@shared/i18n';
 import { ANCHORS } from './anchors';
+import { CATEGORIES } from './categories';
 import type { Category, Collected } from './category';
+import { toHtml } from './html';
 import { anchorOf, createContext } from './context';
 import { draftProblems } from './draft-format';
 import { pageLanguage } from './pages';
-import { fieldsOf, siteProblems, sitesFor } from './scan';
+import { siteProblems, sitesFor } from './scan';
+import { sharedProblems } from './shared-check';
 import { openScene } from './scene';
 import { stableText } from './stable';
 import type { SharedData } from './types';
 
 const NO_SHARED: SharedData = { drops: [], found: [], foundRuns: 0, buffSources: [] };
+
+/** 分类存下的取数结果。 */
+export function dataFile(category: Category): string {
+  return fileURLToPath(new URL(`../${category.name}/data.txt`, import.meta.url));
+}
+
+/**
+ * 用存下的结果代替现取，给要生成页面的测试用。还没做完的分类给一个空页面。
+ */
+export function storedCollect(category: Category): Collected {
+  if (!category.implemented) {
+    return { data: null, shared: {}, render: () => toHtml('') };
+  }
+  return category.restore(JSON.parse(readFileSync(dataFile(category), 'utf8')));
+}
 
 export function testCategory(category: Category): void {
   describe(category.name, () => {
@@ -25,8 +45,12 @@ export function testCategory(category: Category): void {
     });
 
     it.runIf(category.implemented)('负责的规则文件里每处随机数、伤害和状态都说明过', () => {
-      const fields = fieldsOf(once().data);
-      expect(siteProblems(sitesFor(category.name), category.sites, fields)).toEqual([]);
+      expect(siteProblems(sitesFor(category.name), category.sites, once().data)).toEqual([]);
+    });
+
+    it.runIf(category.implemented)('交给别的分类的编号和草稿键都存在', () => {
+      const drafts = new Map(CATEGORIES.map((one) => [one.name, one.draft]));
+      expect(sharedProblems(once().shared, drafts)).toEqual([]);
     });
 
     it.runIf(category.implemented)('负责的条目都有自己的一节', () => {
@@ -52,10 +76,14 @@ export function testCategory(category: Category): void {
     });
 
     it.runIf(category.implemented)('取数结果和存下的相同', async () => {
-      const first = stableText(once().data);
-      expect(stableText(category.collect().data)).toBe(first);
+      const text = `${stableText(once().data)}\n`;
+      const file = dataFile(category);
+      if (!existsSync(file)) {
+        writeFileSync(file, text);
+        throw new Error(`第一次写出 ${file}：看过内容以后把它提交，再跑一次。`);
+      }
       // 规则改了而结果变了时，看过差异再用 pnpm exec vitest run <这个目录> -u 更新。
-      await expect(`${first}\n`).toMatchFileSnapshot('./data.txt');
+      await expect(text).toMatchFileSnapshot(file);
     });
   });
 }

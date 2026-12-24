@@ -1,10 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { generateSite } from './site';
+import { generateSite, type SiteOptions } from './site';
+import { storedCollect } from './testing';
 
 const siteUrl = 'https://example.test/sub/';
 
 describe('generateSite', () => {
-  const site = generateSite({ languages: [{ code: 'en' }, { code: 'ja' }], siteUrl });
+  // 不现取数：取数快慢和这里查的东西无关。
+  const generate = (options: Omit<SiteOptions, 'siteUrl' | 'collect'>) =>
+    generateSite({ ...options, siteUrl, collect: storedCollect });
+  const site = generate({ languages: [{ code: 'en' }, { code: 'ja' }] });
   const page = (path: string) => site.pages.find((one) => one.path === path);
 
   it('生成全部分类页和目录页，机制说明只有自己有的语言，没有示例页', () => {
@@ -22,15 +26,18 @@ describe('generateSite', () => {
     const html = page('wiki/original/ja/potions/index.html')?.html ?? '';
     expect(html).toContain(`<link rel="canonical" href="${siteUrl}wiki/original/ja/potions/"`);
     expect(html).toContain(`hreflang="x-default" href="${siteUrl}wiki/original/potions/"`);
-    expect(page('wiki/original/potions/index.html')?.headings).toEqual(['Potions']);
     expect([...site.files.keys()].filter((file) => !file.startsWith('assets/wiki-'))).toEqual([]);
   });
 
   it('示例分类能单独生成，跨分类链接和图片都在', () => {
-    const one = generateSite({ languages: [{ code: 'en' }], siteUrl, categories: ['example'] });
+    const one = generate({ languages: [{ code: 'en' }], categories: ['example'] });
     expect(one.problems).toEqual([]);
     const html = one.pages.find((p) => p.path.includes('example'))?.html ?? '';
     expect(html).toContain('href="../weapons/#dagger"');
+    expect(html).toContain('src="../../../assets/wiki-client.js"');
+    expect(one.pages.find((p) => p.path.includes('example'))?.headings).toContain(
+      'Wand of Lightning',
+    );
     expect([...one.sheets].toSorted((a, b) => a.localeCompare(b, 'en'))).toEqual([
       'items.png',
       'statue.png',
@@ -38,6 +45,6 @@ describe('generateSite', () => {
   });
 
   it('不认识的分类名抛错', () => {
-    expect(() => generateSite({ languages: [], siteUrl, categories: ['nope'] })).toThrow('nope');
+    expect(() => generate({ languages: [], categories: ['nope'] })).toThrow('nope');
   });
 });

@@ -6,6 +6,7 @@ import { fill, html, percent, range, table } from './html';
 import { checkLinks } from './links';
 import { markdownProblems, renderMarkdown } from './markdown';
 import { pageLanguage, pagePath, relativeUrl } from './pages';
+import { sharedProblems } from './shared-check';
 import { openScene } from './scene';
 
 const context = (language: 'en' | 'ar' | 'zh-Hant' | 'ja') => {
@@ -71,6 +72,31 @@ describe('地址', () => {
       '<a href="../wands/#wand-of-blink">x</a>',
     );
     expect(() => ctx.link('items.potions.PotionOfNothing')).toThrow('PotionOfNothing');
+  });
+});
+
+describe('小标题和草稿占位符', () => {
+  it('小标题可以传渲染好的文字，只转义一次，字体用的文字不带标记', () => {
+    const ctx = context('en');
+    expect(String(ctx.heading(html`<i>${'a & b'}</i>`))).toBe('<h3><i>a &amp; b</i></h3>');
+    expect(ctx.headings).toEqual(['a & b']);
+    expect(() => ctx.entry('items.potions.PotionOfMight', '')).toThrow('空');
+  });
+});
+
+describe('共用数据的检查', () => {
+  it('编号、状态页和草稿键不存在时报', () => {
+    const source = {
+      buff: 'actors.buffs.Nothing',
+      from: { draft: 'effects' as const, key: 'none' },
+      turns: null,
+      strength: null,
+      chance: 1,
+      sampled: false,
+      condition: null,
+      byLevel: null,
+    };
+    expect(sharedProblems({ buffSources: [source] }, new Map())).toHaveLength(3);
   });
 });
 

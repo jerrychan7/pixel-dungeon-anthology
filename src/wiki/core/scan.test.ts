@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { SCAN_TABLE } from './scan-table';
 import {
-  fieldsOf,
+  entryOfSite,
   findSites,
   ownerOf,
   ruleFiles,
@@ -66,22 +66,42 @@ describe('扫描分工表', () => {
 });
 
 describe('siteProblems', () => {
-  const required = { 'a.ts': ['A.f: Random.Int(2)', 'A.g: x.damage(1)'] };
-  const fields = fieldsOf({ rows: [{ damage: 1 }] });
+  const file = 'items/wands/WandOfBlink.ts';
+  const required = { [file]: ['WandOfBlink.f: Random.Int(2)', 'WandOfBlink.g: x.damage(1)'] };
+  const data = {
+    'items.wands.WandOfBlink': { damage: 1 },
+    rows: [{ id: 'items.wands.WandOfLightning', speed: 1 }],
+  };
 
-  it('缺说明、字段不存在、没写原因、说明多余都报', () => {
+  it('缺说明、字段不在这个条目的数据里、没写原因、说明多余都报', () => {
     const problems = siteProblems(
       required,
-      { 'a.ts': { 'A.f: Random.Int(2)': { read: 'speed' }, 'A.h: gone': { skip: 'x' } } },
-      fields,
+      {
+        [file]: {
+          'WandOfBlink.f: Random.Int(2)': { read: 'speed' },
+          'WandOfBlink.h: gone': { skip: 'x' },
+        },
+      },
+      data,
     );
     expect(problems).toHaveLength(3);
     expect(
       siteProblems(
         required,
-        { 'a.ts': { 'A.f: Random.Int(2)': { skip: '' }, 'A.g: x.damage(1)': { read: 'damage' } } },
-        fields,
+        {
+          [file]: {
+            'WandOfBlink.f: Random.Int(2)': { skip: '' },
+            'WandOfBlink.g: x.damage(1)': { read: 'speed', entry: 'items.wands.WandOfLightning' },
+          },
+        },
+        data,
       ),
-    ).toEqual(['a.ts A.f: Random.Int(2)：skip 没写原因']);
+    ).toEqual([`${file} WandOfBlink.f: Random.Int(2)：skip 没写原因`]);
+  });
+
+  it('按文件和类名推出条目', () => {
+    expect(entryOfSite('actors/mobs/Yog.ts', 'Larva.damageRoll: x')).toBe('actors.mobs.Yog.Larva');
+    expect(entryOfSite('plants/Icecap.ts', 'Icecap.activate: x')).toBe('plants.Icecap.Seed');
+    expect(entryOfSite('actors/mobs/Mob.ts', 'Mob.act: x')).toBeNull();
   });
 });

@@ -10,7 +10,7 @@ import { copyFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
-import { runnerImport } from 'vite';
+import { build, runnerImport } from 'vite';
 import { buildLanguages } from '../../../scripts/lib/i18n/bundle.ts';
 import type { Messages } from '../../shared/i18n.ts';
 import { LANGUAGE_CODES, type LanguageCode } from '../../shared/languages.ts';
@@ -65,6 +65,22 @@ function messagesOf(json: string): Messages {
   return value;
 }
 
+// 浏览器脚本打成一个文件。
+async function buildClient(entry: string): Promise<string> {
+  const result = await build({
+    root,
+    configFile: false,
+    logLevel: 'error',
+    build: { write: false, lib: { entry: `${root}${entry}`, formats: ['es'] } },
+  });
+  const [bundle] = Array.isArray(result) ? result : [result];
+  if (!('output' in bundle)) {
+    throw new Error(`打包 ${entry} 没有得到结果。`);
+  }
+  const [chunk] = bundle.output;
+  return chunk.code;
+}
+
 async function generate(): Promise<void> {
   const wanted = values.lang === 'all' ? [...LANGUAGE_CODES] : values.lang.split(',');
   const built = await buildLanguages(root.replace(/\/$/, ''));
@@ -81,6 +97,7 @@ async function generate(): Promise<void> {
     ...(positionals.length === 0 ? {} : { categories: positionals }),
   });
 
+  const script = await buildClient(module.CLIENT_ENTRY);
   const out = resolve(values.out);
   const put = (path: string): string => {
     const file = `${out}/${path}`;
@@ -93,6 +110,7 @@ async function generate(): Promise<void> {
   for (const [path, text] of site.files) {
     writeFileSync(put(path), text);
   }
+  writeFileSync(put(module.CLIENT_SCRIPT), script);
   for (const sheet of site.sheets) {
     copyFileSync(`${root}assets/original/pixel-dungeon/${sheet}`, put(module.sheetPath(sheet)));
   }

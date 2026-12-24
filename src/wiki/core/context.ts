@@ -6,10 +6,10 @@ import type { RenderContext } from './category';
 import { common } from './draft';
 import { type Draft, draftText } from './draft-format';
 import { titleOf } from './game';
-import { fill, html, type Html, type HtmlValue } from './html';
+import { fill, html, type Html, type HtmlValue, ltr, plainText, range, toHtml } from './html';
 import { type PageId, pageLanguage, pagePath, relativeUrl } from './pages';
 import { sheetSize } from './png';
-import type { CategoryName, EntryId, SharedData, SpriteRef } from './types';
+import type { CategoryName, EntryId, SharedData, SpriteRef, TextParam } from './types';
 
 /** 产物里图片的路径，从站点根算。名字以 wiki- 开头，不会被当成装游戏时要下载的文件。 */
 export function sheetPath(sheet: string): string {
@@ -50,13 +50,6 @@ export function createContext(options: ContextOptions): PageContext {
   const titles = new Map<EntryId, string>();
   const from = pagePath(page, language);
 
-  const textFrom: RenderContext['textFrom'] = ({ draft, key }, params = {}) => {
-    const entry = drafts.get(draft)?.[key];
-    if (entry === undefined) {
-      throw new Error(`${draft} 的草稿里没有 ${key}。`);
-    }
-    return fill(draftText(entry, language), params);
-  };
   const title = (id: EntryId): string => {
     const known = titles.get(id) ?? titleOf(id, language);
     titles.set(id, known);
@@ -70,6 +63,29 @@ export function createContext(options: ContextOptions): PageContext {
     return other !== language && html` (<span lang="${other}">${LANGUAGES[other].name}</span>)`;
   };
 
+  const link: RenderContext['link'] = (id, label) => {
+    const target = anchorOf(id);
+    const same = target.page === page;
+    const url = same ? `#${target.anchor}` : `${pageUrl(target.page)}#${target.anchor}`;
+    return html`<a href="${url}">${label ?? title(id)}</a>${note(target.page)}`;
+  };
+  const param = (value: TextParam): HtmlValue => {
+    if (typeof value === 'number') {
+      return ltr(value);
+    }
+    return 'entry' in value ? link(value.entry) : range(value.min, value.max);
+  };
+  const textFrom: RenderContext['textFrom'] = ({ draft, key, params = {} }, extra = {}) => {
+    const entry = drafts.get(draft)?.[key];
+    if (entry === undefined) {
+      throw new Error(`${draft} 的草稿里没有 ${key}。`);
+    }
+    const own = Object.fromEntries(
+      Object.entries(params).map(([name, value]) => [name, param(value)]),
+    );
+    return fill(draftText(entry, language), { ...own, ...extra });
+  };
+
   return {
     language,
     page,
@@ -81,12 +97,7 @@ export function createContext(options: ContextOptions): PageContext {
     textFrom,
     text: (key, params) => textFrom({ draft: category, key }, params),
     common: (key, params = {}) => fill(draftText(common[key], language), params),
-    link(id, label) {
-      const target = anchorOf(id);
-      const same = target.page === page;
-      const url = same ? `#${target.anchor}` : `${pageUrl(target.page)}#${target.anchor}`;
-      return html`<a href="${url}">${label ?? title(id)}</a>${note(target.page)}`;
-    },
+    link,
     pageLink(target, label) {
       const name = label ?? draftText(common[`page.${target === '' ? 'home' : target}`], language);
       return html`<a href="${pageUrl(target)}">${name}</a>${note(target)}`;
@@ -94,6 +105,9 @@ export function createContext(options: ContextOptions): PageContext {
     entry(id, body): Html {
       const { anchor } = anchorOf(id);
       const name = title(id);
+      if (toHtml(body).source.trim() === '') {
+        throw new Error(`${id} 的正文是空的。`);
+      }
       headings.push(name);
       entries.push({ anchor, title: name });
       return html`<section id="${anchor}">
@@ -102,7 +116,7 @@ export function createContext(options: ContextOptions): PageContext {
       </section>`;
     },
     heading(text) {
-      headings.push(text);
+      headings.push(plainText(text));
       return html`<h3>${text}</h3>`;
     },
     sprite(ref: SpriteRef, alt = '', scale = 2) {

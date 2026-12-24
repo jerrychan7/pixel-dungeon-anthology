@@ -4,6 +4,7 @@ import type { LanguageCode } from '@shared/languages';
 import type { Draft } from './draft-format';
 import type { Html, HtmlValue } from './html';
 import type { PageId } from './pages';
+import { openScene } from './scene';
 import type { SiteTable } from './scan';
 import type { CategoryName, EntryId, SharedData, SpriteRef, TextRef } from './types';
 import type { CommonKey } from './draft';
@@ -25,10 +26,10 @@ export interface RenderContext {
   link(id: EntryId, label?: HtmlValue): Html;
   /** 指到一页的链接。那一页没有当前语言时指到退回的语言并注明。 */
   pageLink(page: PageId, label?: HtmlValue): Html;
-  /** 一个条目的一节：带锚点和标题。 */
+  /** 一个条目的一节：带锚点和标题。正文为空时抛错。 */
   entry(id: EntryId, body: HtmlValue): Html;
-  /** 页内的小标题。标题用游戏的像素字体，只能经这里或 entry 写，才能算进字体子集。 */
-  heading(text: string): Html;
+  /** 页内的小标题，可以传 ctx.common、ctx.text 的结果。标题用游戏的像素字体，只能经这里或 entry 写，才能算进字体子集。 */
+  heading(text: HtmlValue): Html;
   /** 从整张图里切出一块显示，按整数倍放大。 */
   sprite(ref: SpriteRef, alt?: string, scale?: number): Html;
 }
@@ -65,10 +66,17 @@ export interface Category {
   readonly sites: SiteTable;
   readonly previewOnly: boolean;
   collect(): Collected;
+  /** 用存下的取数结果（data.txt 的内容）代替重新取数。 */
+  restore(data: unknown): Collected;
 }
 
 export function defineCategory<Data>(spec: CategorySpec<Data>): Category {
   const { name, pages, implemented, draft, sites, previewOnly = false } = spec;
+  const of = (data: Data): Collected => ({
+    data,
+    shared: spec.shared?.(data) ?? {},
+    render: (page, ctx) => spec.render(page, data, ctx),
+  });
   return {
     name,
     pages,
@@ -77,12 +85,12 @@ export function defineCategory<Data>(spec: CategorySpec<Data>): Category {
     sites,
     previewOnly,
     collect() {
-      const data = spec.collect();
-      return {
-        data,
-        shared: spec.shared?.(data) ?? {},
-        render: (page, ctx) => spec.render(page, data, ctx),
-      };
+      // 从全新的状态取数，前一个分类留下的东西带不进来。
+      openScene();
+      return of(spec.collect());
     },
+    // data.txt 是同一个 collect 写出的 JSON，形状由取数结果的快照测试保证。
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+    restore: (data) => of(data as Data),
   };
 }

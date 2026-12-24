@@ -3,7 +3,7 @@
 import { LANGUAGE_CODES, type LanguageCode } from '@shared/languages';
 import { type Messages, setLanguage } from '@shared/i18n';
 import { SOURCE_URL } from '@shared/project-url';
-import { renderDirectory, renderPage, stylesheet } from '../layout/shell';
+import { renderDirectory, renderPage, STYLE_IMAGES, stylesheet } from '../layout/shell';
 import { ANCHORS } from './anchors';
 import { CATEGORIES } from './categories';
 import type { Category, Collected } from './category';
@@ -12,6 +12,7 @@ import { common } from './draft';
 import { type Draft, draftText } from './draft-format';
 import { titleOf } from './game';
 import { checkLinks } from './links';
+import { sharedProblems } from './shared-check';
 import { GAME, type PageId, isPage, PAGES, pageLanguage, pagePath, relativeUrl } from './pages';
 import { openScene } from './scene';
 import type { CategoryName, SharedData } from './types';
@@ -20,6 +21,9 @@ export { digestOf } from './draft-format';
 export { sheetPath } from './context';
 
 export const STYLESHEET = 'assets/wiki-style.css';
+/** 浏览器脚本：源文件和产物路径。打包由调用方做。 */
+export const CLIENT_ENTRY = 'src/wiki/layout/client.ts';
+export const CLIENT_SCRIPT = 'assets/wiki-client.js';
 const LICENCES = 'licenses/README.txt';
 
 export interface SiteOptions {
@@ -28,6 +32,10 @@ export interface SiteOptions {
   readonly categories?: readonly string[];
   /** 站点的正式网址，以 / 结尾。hreflang 和 canonical 要写完整地址。 */
   readonly siteUrl: string;
+  /** 样式表和脚本最后的文件路径（打包加了内容摘要时给），从站点根算。 */
+  readonly assets?: { readonly stylesheet?: string; readonly script?: string };
+  /** 怎样得到一个分类的取数结果；不给时现取。测试用存下的结果。 */
+  readonly collect?: (category: Category) => Collected;
 }
 
 export interface PageOutput {
@@ -110,7 +118,9 @@ function buildPage(build: Build, category: Category, page: PageId, language: Lan
       language: code,
       url: options.siteUrl + pagePath(page, code),
     })),
-    stylesheet: relativeUrl(path, STYLESHEET),
+    stylesheet: relativeUrl(path, options.assets?.stylesheet ?? STYLESHEET),
+    script: relativeUrl(path, options.assets?.script ?? CLIENT_SCRIPT),
+    siteHomeUrl: relativeUrl(path, ''),
     homeUrl: relativeUrl(path, pagePath('', language)),
     licencesUrl: relativeUrl(path, LICENCES),
     searchUrl: relativeUrl(path, searchPath(language)),
@@ -147,44 +157,9 @@ function searchData(build: Build, language: LanguageCode): string {
   );
 }
 
-export function generateSite(options: SiteOptions): Site {
-  const { categories } = options;
-  const unknown = categories?.filter((name) => !CATEGORIES.some((one) => one.name === name));
-  if (unknown !== undefined && unknown.length > 0) {
-    throw new Error(`没有这些分类：${unknown.join('、')}`);
-  }
-  const selected = CATEGORIES.filter((one) =>
-    categories === undefined ? !one.previewOnly : categories.includes(one.name),
-  );
-  // 反查数据要全部分类的，所以只生成一个分类时别的分类也取数。
-  setLanguage('en');
-  const collected = new Map(
-    CATEGORIES.filter((one) => !one.previewOnly || selected.includes(one)).map((one) => [
-      one.name,
-      one.collect(),
-    ]),
-  );
-  const build: Build = {
-    options,
-    selected,
-    collected,
-    shared: mergeShared([...collected.values()].map(({ shared }) => shared)),
-    drafts: new Map(CATEGORIES.map((one) => [one.name, one.draft])),
-    sheets: new Set(),
-  };
-
+// wiki/ 和 wiki/<语言>/ 下列出各个游戏的 wiki 的小页面。
+function directoryPages(options: SiteOptions): PageOutput[] {
   const pages: PageOutput[] = [];
-  const files = new Map<string, string>([[STYLESHEET, stylesheet()]]);
-  for (const { code } of options.languages) {
-    for (const category of selected) {
-      for (const page of category.pages) {
-        if (pageLanguage(page, code) === code) {
-          pages.push(buildPage(build, category, page, code));
-        }
-      }
-    }
-    files.set(searchPath(code), searchData(build, code));
-  }
   for (const { code } of options.languages) {
     const path = code === 'en' ? 'wiki/' : `wiki/${code}/`;
     const title = draftText(common.wiki, code);
@@ -192,7 +167,8 @@ export function generateSite(options: SiteOptions): Site {
       language: code,
       title,
       canonical: options.siteUrl + path,
-      stylesheet: relativeUrl(path, STYLESHEET),
+      stylesheet: relativeUrl(path, options.assets?.stylesheet ?? STYLESHEET),
+      siteHomeUrl: relativeUrl(path, ''),
       wikis: [
         {
           url: relativeUrl(path, pagePath('', code)),
@@ -207,7 +183,15 @@ export function generateSite(options: SiteOptions): Site {
     });
     pages.push({ path: `${path}index.html`, language: code, html, headings: [title] });
   }
+  return pages;
+}
 
+function linkProblems(
+  build: Build,
+  pages: readonly PageOutput[],
+  files: ReadonlyMap<string, string>,
+): string[] {
+  const { options, selected } = build;
   // 还没做完的分类和没有选中的分类，页面上没有条目，指到它们的锚点不查。
   const all = Object.keys(PAGES).filter(isPage);
   const unfinished = all.filter(
@@ -218,12 +202,82 @@ export function generateSite(options: SiteOptions): Site {
   );
   const generated = new Set(selected.flatMap((one) => one.pages));
   const absent = all.filter((page) => !generated.has(page));
-  const problems = checkLinks(pages, {
+  return checkLinks(pages, {
     game: `wiki/${GAME}/`,
     unfinished: skip,
     absent: new Set(LANGUAGE_CODES.flatMap((code) => absent.map((page) => pagePath(page, code)))),
-    files: new Set([...files.keys(), ...[...build.sheets].map(sheetPath), LICENCES]),
+    files: new Set([
+      ...files.keys(),
+      ...[...build.sheets].map(sheetPath),
+      LICENCES,
+      options.assets?.script ?? CLIENT_SCRIPT,
+      // 网站首页不归 wiki 生成。
+      '',
+    ]),
     source: SOURCE_URL,
   });
-  return { pages, files, sheets: build.sheets, problems };
+}
+
+// 样式表里指到的图片都要登记过。
+function styleProblems(css: string): string[] {
+  return [...css.matchAll(/url\(['"]?([^'")]+)/g)]
+    .map((match) => match[1] ?? '')
+    .filter((url) => !STYLE_IMAGES.some((image) => url === `wiki-${image}`))
+    .map((url) => `样式表里的 ${url} 没有列在 STYLE_IMAGES`);
+}
+
+export function generateSite(options: SiteOptions): Site {
+  const { categories } = options;
+  const unknown = categories?.filter((name) => !CATEGORIES.some((one) => one.name === name));
+  if (unknown !== undefined && unknown.length > 0) {
+    throw new Error(`没有这些分类：${unknown.join('、')}`);
+  }
+  const selected = CATEGORIES.filter((one) =>
+    categories === undefined ? !one.previewOnly : categories.includes(one.name),
+  );
+  // 反查数据要全部分类的，所以只生成一个分类时别的分类也取数。
+  setLanguage('en');
+  const collected = new Map(
+    CATEGORIES.filter((one) => !one.previewOnly || selected.includes(one)).map((one) => [
+      one.name,
+      options.collect?.(one) ?? one.collect(),
+    ]),
+  );
+  const build: Build = {
+    options,
+    selected,
+    collected,
+    shared: mergeShared([...collected.values()].map(({ shared }) => shared)),
+    drafts: new Map(CATEGORIES.map((one) => [one.name, one.draft])),
+    sheets: new Set(),
+  };
+
+  const pages: PageOutput[] = [];
+  const files = new Map<string, string>([[options.assets?.stylesheet ?? STYLESHEET, stylesheet()]]);
+  for (const image of STYLE_IMAGES) {
+    build.sheets.add(image);
+  }
+  for (const { code } of options.languages) {
+    for (const category of selected) {
+      for (const page of category.pages) {
+        if (pageLanguage(page, code) === code) {
+          pages.push(buildPage(build, category, page, code));
+        }
+      }
+    }
+    files.set(searchPath(code), searchData(build, code));
+  }
+  pages.push(...directoryPages(options));
+
+  const problems = linkProblems(build, pages, files);
+  return {
+    pages,
+    files,
+    sheets: build.sheets,
+    problems: [
+      ...problems,
+      ...sharedProblems(build.shared, build.drafts),
+      ...styleProblems(stylesheet()),
+    ],
+  };
 }

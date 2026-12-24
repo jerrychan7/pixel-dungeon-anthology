@@ -51,7 +51,7 @@ export function firstDepth(mob: EntryId): number | null {
   const found = Object.entries(mobChances).find(([, list]) => list.some(({ id }) => id === base));
   const depth = found === undefined ? OUTSIDE_THE_TABLES[base] : Number(found[0]);
   if (depth === undefined) {
-    throw new Error(`firstDepth：不知道 ${mob} 最早在哪一层出现，在 hit-chance.ts 里补上。`);
+    throw new Error(`firstDepth：不知道 ${mob} 最早在哪一层出现，报给改 src/wiki/core/ 的代理。`);
   }
   return depth;
 }

@@ -7,6 +7,12 @@ import { draftText } from '../core/draft-format';
 import { html, type Html, trustedHtml } from '../core/html';
 import type { ShellInput } from '../core/shell';
 
+/**
+ * 样式表里用到的原版图片（assets/original/pixel-dungeon/ 下的文件名，例如 'chrome.png'）。
+ * 列在这里的会复制到 assets/wiki-<名字>，样式表里写 url(wiki-<名字>)。
+ */
+export const STYLE_IMAGES: readonly string[] = [];
+
 export function stylesheet(): string {
   return `body { max-width: 48rem; margin: 0 auto; padding: 0 1rem; overflow-wrap: anywhere; }
 .sprite { display: inline-block; image-rendering: pixelated; }
@@ -57,7 +63,8 @@ export function renderPage(input: ShellInput): string {
       ${input.alternates
         .filter((one) => one.language === 'en')
         .map((one) => html`<link rel="alternate" hreflang="x-default" href="${one.url}" />`)}
-      <link rel="stylesheet" href="${input.stylesheet}" />`,
+      <link rel="stylesheet" href="${input.stylesheet}" />
+      <script type="module" src="${input.script}"></script>`,
     html`<header>
         <a href="${input.homeUrl}">${label('home')}</a>
         <nav>
@@ -102,6 +109,7 @@ export interface DirectoryInput {
   readonly title: string;
   readonly canonical: string;
   readonly stylesheet: string;
+  readonly siteHomeUrl: string;
   readonly wikis: readonly { readonly url: string; readonly title: string }[];
   readonly languages: ShellInput['languages'];
 }
@@ -114,6 +122,7 @@ export function renderDirectory(input: DirectoryInput): string {
       <link rel="canonical" href="${input.canonical}" />
       <link rel="stylesheet" href="${input.stylesheet}" />`,
     html`<main>
+      <a href="${input.siteHomeUrl}">${draftText(common.home, input.language)}</a>
       <h1>${input.title}</h1>
       <ul>
         ${input.wikis.map((one) => html`<li><a href="${one.url}">${one.title}</a></li>`)}

@@ -21,6 +21,8 @@
 | K 命中与伤害、饥饿 | `src/wiki/mechanics/combat/`、`src/wiki/mechanics/hunger/` |
 | L 升级、鉴定 | `src/wiki/mechanics/levelling/`、`src/wiki/mechanics/identification/` |
 
+扫描的字段要能对到条目：取数结果里属于一个条目的数据，用条目编号作键，或者在对象里写 `id: 条目编号`。
+
 每个目录里：`index.ts` 用 `defineCategory` 交出分类，`draft.ts` 是新写的文字，`sites.ts` 是扫描说明，`category.test.ts` 是测试，取数和渲染另开文件。照着 `src/wiki/example/` 写。做完把 `index.ts` 里的 `implemented` 改成 `true`，这时扫描、条目齐不齐、存下的取数结果三项检查开始生效。
 
 ## 数怎样取
@@ -34,7 +36,10 @@
 | 强化几级以后的物品 | `upgradeTo(item, level)`、`UPGRADE_LEVELS` |
 | 法杖的效果 | `castWand(scene, wand, cell)`，走完整的施放流程 |
 | 每种结果和精确概率 | `walk.ts` 的 `walk(prepare, act)`；`prepare` 每条分支重新摆场面，`act` 返回一个能写成 JSON 的值 |
-| 分支太多时 | `walkOrSample`：走不完就用固定种子抽样，结果的 `sampled` 是 `true`，页面上注明 |
+| 分支太多或算不准时 | `walkOrSample`：改用固定种子抽样，结果的 `sampled` 是 `true`，页面上注明 |
+| 状态的时长和强度 | `measure.ts` 的 `buffsOn(角色)` 给出 `turns` 和 `strength` |
+| 戴着戒指的英雄 | `scene.hero.belongings.ring1 = ring;` 再 `ring.activate(scene.hero)`，只赋值不调 `activate` 没有效果 |
+| 怪物的闪避 | 先设 `mob.enemySeen = true`，没发现英雄的怪物闪避是 0 |
 | 只要最小和最大 | `bounds(prepare, act)`，`rangeOf(distribution)` |
 | 某件事的概率 | `chanceThat(distribution, test)` |
 | 随层数变的值 | `over(DEPTHS, take)`，`varies(series)` |
@@ -44,7 +49,9 @@
 注意：
 
 - `Random.Int(a, b)` 不含 b，`IntRange` 两端都含，`NormalIntRange` 不均匀。`walk` 照这些算概率。
-- `Random.Float` 默认只记下范围，不分支；代码拿它和常数比较时，用 `floatCuts` 给出分界点才能得到精确概率。
+- `Random.Float` 是连续的，列不完：取到它而没给分界点时 `walk` 抛错，`bounds` 也抛错。代码拿它和常数比较时用 `floatCuts` 给出分界点（相对范围的位置，0 到 1 之间），`walk` 会在每段的两端各走一次，和给的分界点对不上就抛错。
+- `walk` 查不出的几种情形：`prepare` 里取的随机数由场面的固定种子定死，只会得到那一种结果，所以构造函数或摆场面时取随机数的东西（例如雕像的武器）要在 `act` 里造；分支之间漏掉的状态如果不改变可选结果的个数和权重，也查不出；`act` 里不能调用 `openScene`。
+- 默认最多 500 个分支、抽样 500 次。每个分类的 `collect()` 不超过 5 秒：推送前跑的测试每个分类取数一次，超了就少列几个强化等级或层数。
 - 只量目标受到什么。法杖的伤害不在 `onZap` 里的也有，所以走 `castWand`。
 - 读不到、只能从代码里看出来的规则写进草稿，见[取数带不出、要写进草稿的规则](../architecture/wiki.md#取数带不出要写进草稿的规则)。
 
@@ -54,26 +61,29 @@
 
 - 掉落 `drops`：E、F 产出。
 - 关卡统计 `found`、`foundRuns`：I 的脚本写 `src/wiki/levels/statistics.txt`（JSON，`{ "runs": 次数, "floors": [...] }`）。没有这个文件时页面照样生成。脚本从第 1 层起连续生成，跑 1000 局，不放进推送钩子跑的测试。
-- 状态来源 `buffSources`：每个分类交出自己负责的规则文件里造成的状态，G 补其余的并查有没有漏。
+- 状态来源 `buffSources`（时长、强度、概率随强化等级变时填 `byLevel`）：每个分类交出自己负责的规则文件里造成的状态，G 补其余的并查有没有漏。
 
 ## 页面和文字
 
-`render(page, data, ctx)` 返回 `Html`。用 `html` 模板拼，填进去的字符串自动转义；数值用 `range`、`percent`、`ltr`，表格用 `table`。每个条目一节用 `ctx.entry(id, body)`，链接用 `ctx.link(id)`（编号不在 `anchors.ts` 里会抛错），页内小标题只经 `ctx.heading`。
+`render(page, data, ctx)` 返回 `Html`。用 `html` 模板拼，填进去的字符串自动转义；数值用 `range`、`percent`、`ltr`，表格用 `table`。每个条目一节用 `ctx.entry(id, body)`，链接用 `ctx.link(id)`（编号不在 `anchors.ts` 里会抛错），页内小标题只经 `ctx.heading`，可以直接传 `ctx.common`、`ctx.text` 的结果。条目正文为空时抛错。
 
-草稿每条写中文和英文。讲规则的句子带 `rules: { files, digest }`，`files` 从 `src/` 起，摘要用 `pnpm run wiki digest <文件…>` 算。句子里不写数字，数字用 `{名字}` 占位，从取数结果填。多个分类都要的标签在 `core/draft.ts`，用 `ctx.common(键)`。
+版面（J）：网站首页的地址是 `siteHomeUrl`，浏览器脚本写在 `layout/client.ts`（打成 `assets/wiki-client.js`），样式表用到的原版图片列在 `layout/shell.ts` 的 `STYLE_IMAGES`，样式表里写 `url(wiki-文件名)`。
+
+草稿每条写中文和英文。给别的分类显示的句子用 `TextRef`，占位符的值写在它的 `params` 里（数、范围，或 `{ entry: 编号 }`）。
+讲规则的句子带 `rules: { files, digest }`，`files` 从 `src/` 起，摘要用 `pnpm run wiki digest <文件…>` 算。句子里不写数字，数字用 `{名字}` 占位，从取数结果填。多个分类都要的标签在 `core/draft.ts`，用 `ctx.common(键)`。
 
 机制说明（K、L）的正文是目录里的 `en.md` 和 `zh-Hans.md`，用 `readFileSync(new URL('./en.md', import.meta.url), 'utf8')` 读进来交给 `markdown.ts` 的 `renderMarkdown(source, values, ctx)`，支持的写法见该文件开头；用 `markdownProblems` 查占位符和直接写的数字。每条公式配一个测试，和规则代码用固定种子跑很多次的结果比。
 
 ## 扫描说明
 
-扫描检查按 `scan-table.ts` 找出你负责的规则文件，其中每一处取随机数、造成伤害、挂状态（怪物还有造出来以后改 `HT`、`defenseSkillValue`）都要在 `sites.ts` 里写一条：`{ read: '取数结果里的字段名' }` 或 `{ skip: '为什么不取' }`。测试失败时列出缺的条目，可以直接粘进去。
+扫描检查按 `scan-table.ts` 找出你负责的规则文件，其中每一处取随机数、造成伤害、挂状态（怪物还有造出来以后改 `HT`、`defenseSkillValue`）都要在 `sites.ts` 里写一条：`{ read: '字段名' }` 或 `{ skip: '为什么不取' }`。`read` 的字段要出现在对应条目的数据里；条目按文件和类名推出，推不出时（父类、`Char` 这类）写 `{ read: '字段名', entry: '条目编号' }`。测试失败时列出缺的条目，可以直接粘进去。
 
 ## 运行和检查
 
 ```bash
 source ~/.nvm/nvm.sh && nvm use 26
 pnpm run wiki                          # 全部页面（英文、简体中文）写到 wiki.ignore/
-pnpm run wiki monsters --lang zh-Hans  # 只生成一个分类
+pnpm run wiki monsters --lang zh-Hans  # 只生成一个分类；参数是分类名，不是页面名
 pnpm run wiki example                  # 看示例
 pnpm exec vitest run --project node src/wiki/monsters
 pnpm run typecheck && pnpm run lint && pnpm run fmt:check

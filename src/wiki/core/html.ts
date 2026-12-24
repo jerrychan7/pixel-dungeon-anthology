@@ -126,3 +126,15 @@ export function placeholders(template: string): string[] {
     (a, b) => a.localeCompare(b, 'en'),
   );
 }
+
+/** 去掉标记、还原转义，得到显示出来的文字。 */
+export function plainText(value: HtmlValue): string {
+  return render(value)
+    .replaceAll(/<[^>]*>/g, '')
+    .replaceAll('&lt;', '<')
+    .replaceAll('&gt;', '>')
+    .replaceAll('&quot;', '"')
+    .replaceAll('&#39;', "'")
+    .replaceAll('&amp;', '&')
+    .trim();
+}

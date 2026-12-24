@@ -28,9 +28,9 @@ export function checkLinks(
   for (const { path, html } of pages) {
     const targets = [
       ...html.matchAll(
-        /<a [^>]*href="([^"]*)"|url\(([^)]*)\)|<link rel="stylesheet" href="([^"]*)"/g,
+        /<a [^>]*href="([^"]*)"|url\(([^)]*)\)|<link rel="stylesheet" href="([^"]*)"|<script [^>]*src="([^"]*)"/g,
       ),
-    ].map((match) => match[1] ?? match[2] ?? match[3] ?? '');
+    ].map((match) => match[1] ?? match[2] ?? match[3] ?? match[4] ?? '');
     for (const target of targets) {
       if (target.startsWith(rules.source)) {
         continue;

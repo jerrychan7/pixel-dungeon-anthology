@@ -57,7 +57,7 @@ function block(lines: readonly string[], values: Values, ctx: RenderContext): Ht
   const [first = ''] = lines;
   const heading = /^(#{1,4}) +(.*)$/.exec(first);
   if (heading !== null && lines.length === 1) {
-    return ctx.heading(heading[2] ?? '');
+    return ctx.heading(inline(heading[2] ?? '', values, ctx));
   }
   if (first.startsWith('- ')) {
     const items: string[] = [];

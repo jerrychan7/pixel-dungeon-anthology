@@ -14,6 +14,10 @@ export interface ShellInput {
   readonly alternates: readonly { readonly language: LanguageCode; readonly url: string }[];
   /** 样式表的相对地址。 */
   readonly stylesheet: string;
+  /** 浏览器脚本（layout/client.ts 打成的）的相对地址。 */
+  readonly script: string;
+  /** 网站首页（选游戏的那一页）的相对地址。 */
+  readonly siteHomeUrl: string;
   readonly homeUrl: string;
   /** 本语言搜索数据的相对地址，内容是 [名字, 英文名, 相对首页的地址] 的数组。 */
   readonly searchUrl: string;
