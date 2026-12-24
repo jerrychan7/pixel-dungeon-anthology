@@ -84,6 +84,17 @@
 
 ## 页面和文字
 
+几页都要说的话在 `src/wiki/core/draft.ts` 里，用 `ctx.common` 取，不各写各的：
+
+| 名字 | 说什么 |
+|---|---|
+| `shopFloor21` | 第 21 层商店要什么条件才有 |
+| `timerRestarts` | 状态再次挂上时重新计时，不累加 |
+| `elementsShorten` | 戴元素之戒时缩短 |
+| `pickupTitle`、`pickupNote` | 每层捡到的概率的标题；统计口径的说明，写在页首一次 |
+
+适用于整页条目的通用规则用 `ctx.rules(标题, 正文)` 放在页首，默认收起，不在每个条目后面重复。
+
 `render(page, data, ctx)` 返回 `Html`。用 `html` 模板拼，填进去的字符串自动转义；数值用 `range`、`percent`、`ltr`，表格用 `table`。每个条目一节用 `ctx.entry(id, body)`，链接用 `ctx.link(id)`（编号不在 `anchors.ts` 里会抛错），页内小标题只经 `ctx.heading`，可以直接传 `ctx.common`、`ctx.text` 的结果；级别跟着位置（条目里 h3，条目外 h2），第二个参数给锚点的进页首目录。游戏说明里的 `_强调_` 在生成页面时统一换成强调，分类不用处理。条目正文为空时抛错。
 
 版面（J）：页首目录是外壳收到的 `contents`，每项 `{ anchor, title, level }`，按页面次序；`title` 是纯文字，`level` 2 是顶层，3 是条目里或下一级的小标题。网站首页的地址是 `siteHomeUrl`，浏览器脚本写在 `layout/client.ts`（打成 `assets/wiki-client.js`），样式表用到的原版图片列在 `layout/shell.ts` 的 `STYLE_IMAGES`，样式表里写 `url(wiki-文件名)`。标题字体写 `url(../fonts/wiki-title-编号.woff2)`，编号是 `src/shared/pixel-font.ts` 的语言编号和英文的 `en`。

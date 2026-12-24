@@ -3,7 +3,7 @@
 import { LANGUAGES, type LanguageCode } from '@shared/languages';
 import { ANCHORS, SAME_AS } from './anchors';
 import type { RenderContext } from './category';
-import { common } from './draft';
+import { COMMON_NUMBERS, common } from './draft';
 import { type Draft, draftText } from './draft-format';
 import { titleOf } from './game';
 import {
@@ -109,6 +109,9 @@ export function createContext(options: ContextOptions): PageContext {
     anchors.add(anchor);
   };
   const sheets = new Set<string>();
+  const fixed = Object.fromEntries(
+    Object.entries(COMMON_NUMBERS).map(([name, value]) => [name, ltr(value)]),
+  );
   const titles = new Map<EntryId, string>();
   const from = pagePath(page, language);
 
@@ -158,7 +161,8 @@ export function createContext(options: ContextOptions): PageContext {
     title,
     textFrom,
     text: (key, params) => textFrom({ draft: category, key }, params),
-    common: (key, params = {}) => fill(draftText(common[key], language, countOf(params)), params),
+    common: (key, params = {}) =>
+      fill(draftText(common[key], language, countOf(params)), { ...fixed, ...params }),
     link,
     pageLink(target, label) {
       const name = label ?? draftText(common[`page.${target === '' ? 'home' : target}`], language);
@@ -188,6 +192,15 @@ export function createContext(options: ContextOptions): PageContext {
       const tag = `h${Math.min(2 + depth, 5)}`;
       const id = anchor !== undefined && html` id="${anchor}"`;
       return html`${trustedHtml(`<${tag}`)}${id} data-sub>${text}${trustedHtml(`</${tag}>`)}`;
+    },
+    rules(summary, body): Html {
+      if (toHtml(body).source.trim() === '') {
+        throw new Error(`${page} 页的通用规则是空的。`);
+      }
+      return html`<details class="rules">
+        <summary>${summary}</summary>
+        ${body}
+      </details>`;
     },
     sprite(ref: SpriteRef, alt = '', scale = 2) {
       sheets.add(ref.sheet);

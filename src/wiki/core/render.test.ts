@@ -242,3 +242,16 @@ describe('checkLinks', () => {
     ]);
   });
 });
+
+describe('页首收起的通用规则', () => {
+  it('默认收起，标题和正文照给；正文为空时抛错', () => {
+    const ctx = context('en');
+    const out = String(ctx.rules('General rules', ctx.common('timerRestarts')));
+    expect(out).toContain('<details class="rules">');
+    expect(out).toContain('<summary>General rules</summary>');
+    expect(out).toContain('durations do not add up');
+    expect(String(ctx.common('shopFloor21'))).toContain('floor <bdi dir="ltr">21</bdi>');
+    expect(String(ctx.common('pickupNote'))).not.toContain('{');
+    expect(() => ctx.rules('x', '')).toThrow('通用规则');
+  });
+});

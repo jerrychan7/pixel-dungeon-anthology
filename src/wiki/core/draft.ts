@@ -2,6 +2,12 @@
 
 import type { Draft } from './draft-format';
 
+/**
+ * 共用句子里固定的数，ctx.common 自动填：句子里不直接写数字。第 21 层商店的层数见
+ * LastShopLevel.ts；抽样误差见 docs/operations/writing-wiki.md。
+ */
+export const COMMON_NUMBERS = { impShopDepth: 21, samplingError: 3 } as const;
+
 export const common = {
   wiki: { en: 'Wiki', 'zh-Hans': '资料站' },
   home: { en: 'Home', 'zh-Hans': '首页' },
@@ -37,6 +43,25 @@ export const common = {
   shopPrice: { en: 'Shop price', 'zh-Hans': '商店价' },
   sampled: { en: 'Estimated by sampling.', 'zh-Hans': '由抽样得到。' },
   value: { en: 'Value', 'zh-Hans': '数值' },
+  // 几个分类都要说的同一句话，各页照用，说法才一致。
+  shopFloor21: {
+    en: 'The shop on floor {impShopDepth} only exists if you finish the imp’s quest before you first reach that floor.',
+    'zh-Hans': '第 {impShopDepth} 层的商店要在第一次到这一层之前完成小恶魔的任务才有。',
+  },
+  timerRestarts: {
+    en: 'The timer starts over; durations do not add up.',
+    'zh-Hans': '重新计时，不累加。',
+  },
+  elementsShorten: {
+    en: 'Shorter while wearing a Ring of Elements.',
+    'zh-Hans': '戴元素之戒时缩短。',
+  },
+  pickupTitle: { en: 'Chance of finding it on each floor', 'zh-Hans': '每层捡到的概率' },
+  pickupNote: {
+    en: 'Shops, monster drops, trampled grass and the weapons of animated statues are not counted. Sampled values are off by up to about {samplingError} points. Floor {impShopDepth} and below assume the imp’s quest is done.',
+    'zh-Hans':
+      '不含商店出售、怪物掉落、踩高草所得和活化石像的武器。抽样得到的数有约 {samplingError} 个百分点的误差。第 {impShopDepth} 层起按已完成小恶魔的任务算。',
+  },
   // 变装状态的名字随装扮的职业变，条目标题用这个。
   disguise: { en: 'Disguise', 'zh-Hans': '变装' },
   // 附魔、刻印、延迟伤害的名字是模板，标题里填下面的词。

@@ -137,6 +137,7 @@ details.menu[open] { flex-basis: 100%; }
 .side ul, .pages-menu ul, .contents ul, .languages { columns: 9.5rem; column-gap: 12px; }
 .side li, .pages-menu li, .contents li, .languages li { break-inside: avoid; }
 .side a, .pages-menu a, .contents a, .languages a { display: block; padding-block: 0.375rem; }
+.rules > summary { padding-block: 0.25rem; }
 .contents li[data-level='3'] { padding-inline-start: 1rem; }
 .contents li[data-level='4'] { padding-inline-start: 2rem; }
 .contents li[data-level='5'], .contents li[data-level='6'] { padding-inline-start: 3rem; }

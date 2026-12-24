@@ -32,6 +32,8 @@ export interface RenderContext {
    * 页内的小标题，可以传 ctx.common、ctx.text 的结果。级别跟着位置：条目里是 h3，条目外是 h2，
    * depth 每加一再低一级。给了 anchor 的进页首目录；锚点发布以后不改。标题用游戏的像素字体，只能经这里或 entry 写，才能算进字体子集。 */
   heading(text: HtmlValue, anchor?: string, depth?: number): Html;
+  /** 页首收起的一栏通用规则：适用于整页条目、不必每条重复的话。读者点标题展开。 */
+  rules(title: HtmlValue, body: HtmlValue): Html;
   /** 从整张图里切出一块显示，按整数倍放大。 */
   sprite(ref: SpriteRef, alt?: string, scale?: number): Html;
 }
