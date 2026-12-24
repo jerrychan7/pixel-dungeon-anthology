@@ -13,6 +13,6 @@ export const sources = {
   'Paralysis.name': ['items/weapon/enchantments/Paralysis', 'TXT_STUNNING'],
   'Poison.name': ['items/weapon/enchantments/Poison', 'TXT_VENOMOUS'],
   'Shock.name': ['items/weapon/enchantments/Shock', 'TXT_SHOCKING'],
-  'Slowness.name': ['gdx:items/weapon/enchantments/Slowness', 'TXT_CHILLING'],
+  'Slowness.name': ['items/weapon/enchantments/Slow', 'TXT_CHILLING'],
   'Tempering.name': ['items/weapon/enchantments/Tempering', 'TXT_TEMPERED'],
 } satisfies JavaSources<typeof en>;
