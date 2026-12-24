@@ -1,4 +1,5 @@
 // 覆盖：[ScrollOfChallenge.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/scrolls/ScrollOfChallenge.java#doRead)、[ScrollOfLullaby.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/scrolls/ScrollOfLullaby.java#doRead)、[ScrollOfTerror.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/scrolls/ScrollOfTerror.java#doRead)、[ScrollOfPsionicBlast.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/scrolls/ScrollOfPsionicBlast.java#doRead)、[ScrollOfWipeOut.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/scrolls/ScrollOfWipeOut.java#AC_READ,TIME_TO_READ,TXT_BLINDED,actions,execute,doRead,isUpgradable,isIdentified)。
+// 1.9.2a 的改动见 [ScrollOfWipeOut.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/items/scrolls/ScrollOfWipeOut.java#doRead)、[ScrollHolder.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/items/bags/ScrollHolder.java#grab)。期望值按官方安装包。
 
 import { beforeEach, describe, expect, test, vi } from 'vitest';
 import type { ItemScene } from '@logic/testing/item-scene';
@@ -14,6 +15,7 @@ import { Mimic } from '@logic/actors/mobs/Mimic';
 import { Dungeon } from '@logic/Dungeon';
 import { Heap } from '@logic/items/Heap';
 import { HeapType } from '@logic/items/HeapType';
+import { ScrollHolder } from '@logic/items/bags/ScrollHolder';
 import { ScrollOfChallenge } from '@logic/items/scrolls/ScrollOfChallenge';
 import { ScrollOfLullaby } from '@logic/items/scrolls/ScrollOfLullaby';
 import { ScrollOfPsionicBlast } from '@logic/items/scrolls/ScrollOfPsionicBlast';
@@ -271,10 +273,16 @@ describe('毁灭卷轴', () => {
     // 音高由画面取随机数，逻辑里不取。
     expect(next).not.toHaveBeenCalledWith(0.6, 0.9);
     next.mockRestore();
-    expect(scene.view.events.find((e) => e.kind !== 'quickslotChanged')).toEqual({
-      kind: 'screenFlash',
-      color: 0xff6644,
-    });
+    expect(scene.view.events.filter((e) => e.kind !== 'quickslotChanged').slice(0, 2)).toEqual([
+      { kind: 'screenFlash', color: 0x224477 },
+      {
+        kind: 'particles',
+        at: { char: scene.hero.sprite.ref, part: 'center' },
+        name: 'wrath',
+        count: 30,
+        interval: 0.01,
+      },
+    ]);
     expect(scene.view.events.filter((event) => event.kind === 'sound')).toEqual([
       { kind: 'sound', name: Assets.SND_CURSED, volume: 0.3, rate: { min: 0.6, max: 0.9 } },
       { kind: 'sound', name: Assets.SND_CURSED, volume: 0.3, rate: { min: 0.6, max: 0.9 } },
@@ -298,7 +306,8 @@ describe('毁灭卷轴', () => {
       HeapType.CHEST,
     ]);
     const { events } = scene.view;
-    expect(events.filter((event) => event.kind === 'particles')).toEqual([
+    const atHeaps = events.filter((event) => event.kind === 'particles' && 'cell' in event.at);
+    expect(atHeaps).toEqual([
       {
         kind: 'particles',
         at: { cell: forSale.pos, part: 'center' },
@@ -323,6 +332,15 @@ describe('毁灭卷轴', () => {
     const seller = putMob(new Seller(), scene.center + 2);
     use(scene.hero, new ScrollOfWipeOut(), 'READ');
     expect(scene.level.heaps.get(seller.pos)?.type).toBe(HeapType.HEAP);
+  });
+
+  test('卷轴袋收它', () => {
+    const scroll = new ScrollOfWipeOut();
+    const holder = new ScrollHolder();
+    expect(holder.grab(scroll)).toBe(true);
+    holder.collect(scene.hero.belongings.backpack);
+    scroll.collect(scene.hero.belongings.backpack);
+    expect(holder.items).toEqual([scroll]);
   });
 
   test('失明时不能读，也不消耗', () => {

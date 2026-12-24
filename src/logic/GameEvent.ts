@@ -71,7 +71,8 @@ export type ParticleName =
   | 'shaft'
   | 'smoke'
   | 'snow'
-  | 'spark';
+  | 'spark'
+  | 'wrath';
 
 export type MagicName =
   | 'blueLight'

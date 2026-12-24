@@ -30,6 +30,7 @@ import { ShaftParticle } from '../effects/particles/ShaftParticle';
 import { SmokeParticle } from '../effects/particles/SmokeParticle';
 import { SnowParticle } from '../effects/particles/SnowParticle';
 import { SparkParticle } from '../effects/particles/SparkParticle';
+import { WrathParticle } from '../effects/particles/WrathParticle';
 import { Speck } from '../effects/Speck';
 import { SpellSprite } from '../effects/SpellSprite';
 import { Splash } from '../effects/Splash';
@@ -110,6 +111,7 @@ const PARTICLES: Readonly<Record<ParticleName, () => EmitterFactory>> = {
   smoke: () => SmokeParticle.FACTORY,
   snow: () => SnowParticle.FACTORY,
   spark: () => SparkParticle.FACTORY,
+  wrath: () => WrathParticle.FACTORY,
 };
 
 // 原版打碎、鉴定时的图案画在角色头顶：中心往上 16。

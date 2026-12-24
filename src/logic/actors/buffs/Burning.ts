@@ -1,5 +1,6 @@
 // 对应 [Burning.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/buffs/Burning.java#Burning,TXT_BURNS_UP,TXT_BURNED_TO_DEATH,DURATION,left,LEFT,storeInBundle,restoreFromBundle,act,reignite,icon,toString,duration,onDeath)。
 // act 里烧掉背包物品的部分单独写成 burnItem。
+// 1.9.2a 的改动见 [Burning.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/actors/buffs/Burning.java#act)。
 
 import { t } from '@logic/actors/buffs/i18n';
 import type { Char } from '@logic/actors/Char';
@@ -22,6 +23,7 @@ import { MysteryMeat } from '@logic/items/food/MysteryMeat';
 import { Heap } from '@logic/items/Heap';
 import { Resistance } from '@logic/items/rings/RingOfElements';
 import { Scroll } from '@logic/items/scrolls/Scroll';
+import { ScrollOfWipeOut } from '@logic/items/scrolls/ScrollOfWipeOut';
 import { LevelGrid } from '@logic/levels/LevelGrid';
 import { Random } from '@logic/outside';
 import { at, present } from '@shared/at';
@@ -87,7 +89,8 @@ export class Burning extends Buff implements Doom {
   private static burnItem(hero: Hero): void {
     const backpack = hero.belongings.backpack;
     const item = hero.belongings.randomUnequipped();
-    if (item instanceof Scroll) {
+    // 只有挑到灭绝卷轴时才多取一次随机数。
+    if (item instanceof Scroll || (item instanceof ScrollOfWipeOut && Random.Float() < 0.5)) {
       const burnt = present(item.detach(backpack), '烧掉的卷轴');
       GLog.w(() => t('Burning.burnsUp', { item: burnt.toString() }));
 

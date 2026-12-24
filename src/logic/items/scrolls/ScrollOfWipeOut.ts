@@ -1,4 +1,5 @@
 // 对应 [ScrollOfWipeOut.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/scrolls/ScrollOfWipeOut.java#ScrollOfWipeOut,AC_READ,TIME_TO_READ,TXT_BLINDED,actions,execute,doRead,isUpgradable,isIdentified,desc,price)。
+// 1.9.2a 的改动见 [ScrollOfWipeOut.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/items/scrolls/ScrollOfWipeOut.java#doRead)。
 
 import type { Hero } from '@logic/actors/hero/Hero';
 import { Assets } from '@content/Assets';
@@ -50,7 +51,8 @@ export class ScrollOfWipeOut extends Item {
   }
 
   private doRead(): void {
-    notify({ kind: 'screenFlash', color: 0xff6644 });
+    notify({ kind: 'screenFlash', color: 0x224477 });
+    Item.curUser.sprite.start('wrath', 0.01, 30, 'center');
 
     Invisibility.dispel();
 

@@ -1,4 +1,5 @@
 // 覆盖：[Flare.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/effects/Flare.java#update,draw,show)、[Enchanting.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/effects/Enchanting.java#update,show)、[CheckedCell.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/effects/CheckedCell.java#update)、[BlobEmitter.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/effects/BlobEmitter.java#emit)。
+// 1.9.2a 的改动见 [WrathParticle.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/effects/particles/WrathParticle.java#WrathParticle,FACTORY,reset,update)、[SacrificialParticle.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/effects/particles/SacrificialParticle.java#reset)。期望值按官方安装包。
 
 import { Assets } from '@content/Assets';
 import { Dungeon } from '@logic/Dungeon';
@@ -36,6 +37,7 @@ import { SmokeParticle } from './particles/SmokeParticle';
 import { SnowParticle } from './particles/SnowParticle';
 import { SparkParticle } from './particles/SparkParticle';
 import { WoolParticle } from './particles/WoolParticle';
+import { WrathParticle } from './particles/WrathParticle';
 
 const scene = vi.hoisted(() => ({ emitter: vi.fn(), ripple: vi.fn() }));
 vi.mock('@render/scenes/GameScene', () => ({ GameScene: scene }));
@@ -223,6 +225,7 @@ test('各种粒子的加法混合和最长寿命', () => {
     [SnowParticle.FACTORY, false, 1.2],
     [SparkParticle.FACTORY, true, 1],
     [WoolParticle.FACTORY, false, 1],
+    [WrathParticle.FACTORY, true, 0.5],
   ];
   for (const [factory, light, longest] of cases) {
     const emitter = new Emitter();
@@ -231,4 +234,40 @@ test('各种粒子的加法混合和最长寿命', () => {
     step(emitter, longest + 0.01);
     expect(emitter.countLiving()).toBe(0);
   }
+});
+
+test('灭绝卷轴的粒子：朝随机方向加速飞出，先细长后粗短，逐渐变淡', () => {
+  // 四分之一圈，朝下。
+  vi.spyOn(renderRandom, 'Float').mockReturnValue(Math.PI / 2);
+  const p = new WrathParticle();
+  p.reset(10, 20);
+  expect([p.x, p.y]).toEqual([10, 20]);
+  expect([p.rm, p.gm, p.bm, p.ra, p.ga, p.ba]).toEqual([
+    0,
+    0,
+    0,
+    0x44 / 255,
+    0x88 / 255,
+    0xee / 255,
+  ]);
+  expect(p.angle).toBeCloseTo(90, 4);
+  expect([p.speed.x, p.speed.y, p.acc.x, p.acc.y]).toEqual([
+    expect.closeTo(0, 4),
+    expect.closeTo(64, 4),
+    expect.closeTo(0, 4),
+    expect.closeTo(64, 4),
+  ]);
+  expect([p.scale.x, p.scale.y]).toEqual([16, 1]);
+  step(p, 0.1);
+  expect(p.am).toBeCloseTo(0.8, 5);
+  expect(p.scale.x).toBeCloseTo(16 / 0.9, 5);
+  expect(p.scale.y).toBeCloseTo(1.4, 5);
+});
+
+test('祭坛火的粒子带 -8 到 8 的水平速度', () => {
+  const float = vi.spyOn(renderRandom, 'Float').mockReturnValue(-3);
+  const p = new SacrificialParticle();
+  p.reset(0, 0);
+  expect(float.mock.calls).toEqual([[-8, 8]]);
+  expect([p.speed.x, p.speed.y]).toEqual([-3, 0]);
 });

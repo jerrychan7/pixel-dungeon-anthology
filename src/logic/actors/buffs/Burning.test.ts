@@ -1,4 +1,5 @@
 // 覆盖：[Burning.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/buffs/Burning.java#TXT_BURNS_UP,TXT_BURNED_TO_DEATH,DURATION,left,LEFT,storeInBundle,restoreFromBundle,act,reignite,icon,toString,duration,onDeath)、[Frost.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/buffs/Frost.java#DURATION,attachTo,detach,icon,toString,duration)。
+// 1.9.2a 的改动见 [Burning.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/actors/buffs/Burning.java#act)。期望值按官方安装包。
 
 import { beforeEach, describe, expect, test, vi } from 'vitest';
 import type { Item } from '@logic/items/Item';
@@ -27,6 +28,7 @@ import { Scroll } from '@logic/items/scrolls/Scroll';
 import { itemsRings } from '@logic/register/items-rings';
 import { itemsScrolls } from '@logic/register/items-scrolls';
 import { ScrollOfIdentify } from '@logic/items/scrolls/ScrollOfIdentify';
+import { ScrollOfWipeOut } from '@logic/items/scrolls/ScrollOfWipeOut';
 import { writableGrid } from '@logic/levels/LevelGrid';
 import { Random } from '@logic/outside';
 import { fillCharClasses, OpenLevel } from '@logic/testing/actors';
@@ -180,6 +182,30 @@ describe('燃烧', () => {
     expect(hero.belongings.backpack.items).not.toContain(scroll);
     expect(messages).toEqual(['You catch fire!', `${scroll.toString()} burns up!`]);
     expect(view.events).toContainEqual({ kind: 'sound', name: 'snd_burning.mp3' });
+  });
+
+  test.each([
+    [0.49, false],
+    [0.5, true],
+  ])('灭绝卷轴有一半机会烧掉：随机数 %f 时还在=%s', (roll, kept) => {
+    const { hero } = Dungeon;
+    const scroll = new ScrollOfWipeOut();
+    pick(scroll);
+    // 没有 reignite，熄灭不取随机数，这一次就是挑中灭绝卷轴时取的。
+    const float = vi.spyOn(Random, 'Float').mockReturnValue(roll);
+    Buff.affect(hero, Burning).act();
+    expect(float.mock.calls).toEqual([[]]);
+    expect(hero.belongings.backpack.items.includes(scroll)).toBe(kept);
+  });
+
+  test('挑到别的东西时，不为灭绝卷轴取随机数', () => {
+    const { hero } = Dungeon;
+    const float = vi.spyOn(Random, 'Float');
+    for (const item of [new ScrollOfIdentify(), new MysteryMeat()]) {
+      pick(item);
+      Buff.affect(hero, Burning).act();
+    }
+    expect(float).not.toHaveBeenCalled();
   });
 
   test('神秘的肉烤熟，背包放不下就掉在脚下', () => {
