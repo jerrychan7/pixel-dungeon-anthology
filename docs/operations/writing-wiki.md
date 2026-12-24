@@ -69,7 +69,7 @@
 
 版面（J）：网站首页的地址是 `siteHomeUrl`，浏览器脚本写在 `layout/client.ts`（打成 `assets/wiki-client.js`），样式表用到的原版图片列在 `layout/shell.ts` 的 `STYLE_IMAGES`，样式表里写 `url(wiki-文件名)`。标题字体写 `url(../fonts/wiki-title-编号.woff2)`，编号是 `src/shared/pixel-font.ts` 的语言编号和英文的 `en`。
 
-草稿每条写中文和英文。给别的分类显示的句子用 `TextRef`，占位符的值写在它的 `params` 里（数、范围，或 `{ entry: 编号 }`）。
+草稿每条写中文和英文。随数量变的写法写成 `{ one, other }`，按占位符 `{n}` 或 `{count}` 的数选。给别的分类显示的句子用 `TextRef`，占位符的值写在它的 `params` 里（数、范围，或 `{ entry: 编号 }`）。
 讲规则的句子带 `rules: { files, digest }`，`files` 从 `src/` 起，摘要用 `pnpm run wiki digest <文件…>` 算。句子里不写数字，数字用 `{名字}` 占位，从取数结果填。多个分类都要的标签在 `core/draft.ts`，用 `ctx.common(键)`。
 
 机制说明（K、L）的正文是目录里的 `en.md` 和 `zh-Hans.md`，用 `readFileSync(new URL('./en.md', import.meta.url), 'utf8')` 读进来交给 `markdown.ts` 的 `renderMarkdown(source, values, ctx)`，支持的写法见该文件开头；用 `markdownProblems` 查占位符和直接写的数字。每条公式配一个测试，和规则代码用固定种子跑很多次的结果比。

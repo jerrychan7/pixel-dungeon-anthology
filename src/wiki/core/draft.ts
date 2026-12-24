@@ -15,7 +15,7 @@ export const common = {
   },
   damage: { en: 'Damage', 'zh-Hans': '伤害' },
   duration: { en: 'Duration', 'zh-Hans': '持续时间' },
-  turns: { en: '{n} turns', 'zh-Hans': '{n} 回合' },
+  turns: { en: { one: '{n} turn', other: '{n} turns' }, 'zh-Hans': '{n} 回合' },
   chance: { en: 'Chance', 'zh-Hans': '概率' },
   level: { en: 'Upgrade level', 'zh-Hans': '强化等级' },
   depth: { en: 'Depth', 'zh-Hans': '层数' },

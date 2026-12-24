@@ -8,18 +8,37 @@ import { fileURLToPath } from 'node:url';
 import type { LanguageCode } from '@shared/languages';
 import { placeholders } from './html';
 
+/** 随数量变的写法，和词条里的复数一样按 Intl.PluralRules 选；数量取占位符 {n} 或 {count}。 */
+export interface PluralText {
+  readonly one?: string;
+  readonly other: string;
+}
+
 export interface DraftEntry {
-  readonly en: string;
-  readonly 'zh-Hans': string;
+  readonly en: string | PluralText;
+  readonly 'zh-Hans': string | PluralText;
   /** 这句话依据的规则文件（从 src/ 起的路径）和它们的内容摘要。只是标签时不写。 */
   readonly rules?: { readonly files: readonly string[]; readonly digest: string };
 }
 
 export type Draft = Readonly<Record<string, DraftEntry>>;
 
-/** 草稿阶段只有简体中文和英文，别的语言显示英文。 */
-export function draftText(entry: DraftEntry, language: LanguageCode): string {
-  return language === 'zh-Hans' ? entry['zh-Hans'] : entry.en;
+/** 草稿阶段只有简体中文和英文，别的语言显示英文。count 用来选单复数。 */
+export function draftText(entry: DraftEntry, language: LanguageCode, count?: number): string {
+  const shown = language === 'zh-Hans' ? 'zh-Hans' : 'en';
+  const text = entry[shown];
+  if (typeof text === 'string') {
+    return text;
+  }
+  const one = count !== undefined && new Intl.PluralRules(shown).select(count) === 'one';
+  return (one ? text.one : undefined) ?? text.other;
+}
+
+function forms(text: string | PluralText): string[] {
+  if (typeof text === 'string') {
+    return [text];
+  }
+  return text.one === undefined ? [text.other] : [text.one, text.other];
 }
 
 const SRC = fileURLToPath(new URL('../../', import.meta.url));
@@ -39,15 +58,16 @@ export function digestOf(files: readonly string[]): string {
 /** 草稿里的问题：缺译、占位符不一致、句子里写了数字、依据的规则文件改过。 */
 export function draftProblems(draft: Draft): string[] {
   return Object.entries(draft).flatMap(([key, entry]) => {
-    const { en, 'zh-Hans': zh, rules } = entry;
+    const { rules } = entry;
+    const all = [...forms(entry.en), ...forms(entry['zh-Hans'])];
     const problems: string[] = [];
-    if (en.trim() === '' || zh.trim() === '') {
+    if (all.some((text) => text.trim() === '')) {
       problems.push(`${key}：中文或英文是空的`);
     }
-    if (placeholders(en).join() !== placeholders(zh).join()) {
-      problems.push(`${key}：两种语言的占位符不一样`);
+    if (new Set(all.map((text) => placeholders(text).join())).size > 1) {
+      problems.push(`${key}：两种语言或单复数两种写法的占位符不一样`);
     }
-    if (/\d/.test(`${en}${zh}`.replaceAll(/\{[\w.-]+\}/g, ''))) {
+    if (/\d/.test(all.join(' ').replaceAll(/\{[\w.-]+\}/g, ''))) {
       problems.push(`${key}：新写的句子里不写数字，数字用占位符从取数结果填`);
     }
     if (rules !== undefined) {

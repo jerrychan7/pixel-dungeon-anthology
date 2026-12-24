@@ -50,17 +50,25 @@ export function putTarget(scene: Scene, distance = 2): Target {
 export interface BuffOn {
   readonly id: string;
   /**
-   * 还剩几回合。由状态自己决定何时结束（饥饿、狂怒、淤泥、地根护甲、阳光草治疗）时是 null；
-   * 燃烧可能提前熄灭，这里是最长能烧多久。
+   * 从现在起过几回合消失。由状态自己决定何时结束（饥饿、狂怒、淤泥、地根护甲、阳光草治疗）时是
+   * null；燃烧可能提前熄灭，这里是最长的。中毒、燃烧在挂上的当回合就先行动一次，所以比它们行动的
+   * 次数少 1。
    */
   readonly turns: number | null;
-  /** 状态自己记着的强度：流血和护甲树皮的级别、淤泥每回合的伤害、还能挡多少伤害等。没有时是 null。 */
+  /** 状态自己记着的强度：流血和护甲树皮的级别、淤泥每回合的伤害、还能挡多少伤害；中毒和燃烧是还要行动几次。没有时是 null。 */
   readonly strength: number | null;
 }
 
 interface BuffFields {
-  /** 剩余回合数记在哪个字段里，scale 是字段的一个单位等于几回合。 */
-  readonly turns?: { readonly field: string; readonly scale?: number };
+  /**
+   * 剩余时间记在哪个字段里。字段是还要行动几次，每次花 scale 回合；第一次行动就在当前时刻时
+   * （immediate），过 (次数 - 1) × scale 回合消失，否则过 次数 × scale 回合。
+   */
+  readonly turns?: {
+    readonly field: string;
+    readonly scale?: number;
+    readonly immediate?: boolean;
+  };
   readonly strength?: string;
   /** turns 按调度时间取（和 FlavourBuff 一样）。 */
   readonly timed?: boolean;
@@ -68,17 +76,20 @@ interface BuffFields {
 
 /** 不是 FlavourBuff 的状态把时长和强度记在哪里。新增的状态不在这里时测试失败。 */
 export const BUFF_FIELDS: Readonly<Record<string, BuffFields>> = {
-  'actors.buffs.Barkskin': { turns: { field: 'levelValue' }, strength: 'levelValue' },
+  'actors.buffs.Barkskin': {
+    turns: { field: 'levelValue', immediate: true },
+    strength: 'levelValue',
+  },
   'actors.buffs.Bleeding': { strength: 'level' },
-  'actors.buffs.Burning': { turns: { field: 'left' } },
+  'actors.buffs.Burning': { turns: { field: 'left', immediate: true }, strength: 'left' },
   'actors.buffs.Combo': { timed: true, strength: 'count' },
   'actors.buffs.Fury': {},
   'actors.buffs.Hunger': { strength: 'level' },
   'actors.buffs.Ooze': { strength: 'damage' },
-  'actors.buffs.Poison': { turns: { field: 'left' } },
+  'actors.buffs.Poison': { turns: { field: 'left', immediate: true }, strength: 'left' },
   'actors.buffs.Regeneration': {},
   // 每次行动花两回合。
-  'actors.buffs.Shadows': { turns: { field: 'left', scale: 2 } },
+  'actors.buffs.Shadows': { turns: { field: 'left', scale: 2, immediate: true } },
   'items.armor.glyphs.Viscosity.DeferedDamage': {
     turns: { field: 'damage' },
     strength: 'damage',
@@ -118,7 +129,8 @@ export function buffState(buff: Buff): BuffOn {
   const cooldown = buff.cooldown();
   let left: number | null = null;
   if (turns !== undefined) {
-    left = round(numberIn(buff, turns.field) * (turns.scale ?? 1));
+    const acts = Math.ceil(numberIn(buff, turns.field));
+    left = Math.max(0, acts - (turns.immediate === true ? 1 : 0)) * (turns.scale ?? 1);
   } else if (timed === true && cooldown < 1e9) {
     left = round(cooldown);
   }

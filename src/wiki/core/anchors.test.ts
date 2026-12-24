@@ -9,6 +9,7 @@ import { ANCHORS, SAME_AS, UNLISTED } from './anchors';
 import { anchorOf } from './context';
 import { titleOf } from './game';
 import { PAGES } from './pages';
+import { LANGUAGE_CODES } from '@shared/languages';
 import { openScene } from './scene';
 import { DEPTHS } from './measure';
 
@@ -92,6 +93,20 @@ describe('名字', () => {
       throw new TypeError('词条不是对象。');
     }
     chinese = value;
+  });
+
+  it('26 种语言的延迟伤害标题都不带括号', async () => {
+    const built = await buildLanguages(process.cwd());
+    const titles = LANGUAGE_CODES.map((code) => {
+      const value: unknown = JSON.parse(built.find((one) => one.code === code)?.json ?? '{}');
+      openScene();
+      setLanguage(code, isMessages(value) ? value : {});
+      return titleOf('items.armor.glyphs.Viscosity.DeferedDamage', code);
+    });
+    setLanguage('en');
+    expect(titles.filter((title) => title === '' || /[()（）{}]/.test(title))).toEqual([]);
+    expect(titles[LANGUAGE_CODES.indexOf('en')]).toBe('Defered damage');
+    expect(titles[LANGUAGE_CODES.indexOf('zh-Hans')]).toBe('延缓伤害');
   });
 
   it.each(['en', 'zh-Hans'] as const)('%s 下每个条目都取得到名字，不带没填的占位符', (language) => {

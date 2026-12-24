@@ -54,7 +54,8 @@ export function titleOf(id: EntryId, language: LanguageCode): string {
     return draftText(entry, language);
   }
   if (id === 'items.armor.glyphs.Viscosity.DeferedDamage') {
-    return glyphText('Viscosity.deferred', { damage: draftText(common.damageWord, language) });
+    // 游戏里这个状态的名字后面带括号写着还剩多少点伤害，标题只要前面的名字。
+    return glyphText('Viscosity.deferred', { damage: '' }).replace(/\s*[(（][^()（）]*[)）]$/, '');
   }
   if (id === 'actors.buffs.Disguise') {
     return draftText(common.disguise, language);

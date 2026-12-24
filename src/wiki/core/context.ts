@@ -42,6 +42,21 @@ export interface ContextOptions {
   readonly drafts: ReadonlyMap<CategoryName, Draft>;
 }
 
+// 选单复数用的数量：占位符 n 或 count 给的是一个数（或两端相同的范围）时用它。
+function countOf(params: Readonly<Record<string, unknown>>): number | undefined {
+  const value = params['count'] ?? params['n'];
+  if (typeof value === 'number') {
+    return value;
+  }
+  const same =
+    typeof value === 'object' &&
+    value !== null &&
+    'min' in value &&
+    'max' in value &&
+    value.min === value.max;
+  return same && typeof value.min === 'number' ? value.min : undefined;
+}
+
 export function createContext(options: ContextOptions): PageContext {
   const { language, page, shared, category, drafts } = options;
   const headings: string[] = [];
@@ -83,7 +98,8 @@ export function createContext(options: ContextOptions): PageContext {
     const own = Object.fromEntries(
       Object.entries(params).map(([name, value]) => [name, param(value)]),
     );
-    return fill(draftText(entry, language), { ...own, ...extra });
+    const count = countOf({ ...params, ...extra });
+    return fill(draftText(entry, language, count), { ...own, ...extra });
   };
 
   return {
@@ -96,7 +112,7 @@ export function createContext(options: ContextOptions): PageContext {
     title,
     textFrom,
     text: (key, params) => textFrom({ draft: category, key }, params),
-    common: (key, params = {}) => fill(draftText(common[key], language), params),
+    common: (key, params = {}) => fill(draftText(common[key], language, countOf(params)), params),
     link,
     pageLink(target, label) {
       const name = label ?? draftText(common[`page.${target === '' ? 'home' : target}`], language);

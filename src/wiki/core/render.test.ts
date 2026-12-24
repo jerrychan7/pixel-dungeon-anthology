@@ -84,6 +84,17 @@ describe('小标题和草稿占位符', () => {
   });
 });
 
+describe('单复数', () => {
+  it('数量是一时用单数，别的语言跟着英文，中文只有一种', () => {
+    const turns = (language: 'en' | 'ja', n: number) =>
+      String(context(language).common('turns', { n }));
+    expect(turns('en', 1)).toBe('1 turn');
+    expect(turns('en', 2)).toBe('2 turns');
+    expect(turns('ja', 1)).toBe('1 turn');
+    expect(String(context('en').common('turns', { n: range(1, 3) }))).toContain('turns');
+  });
+});
+
 describe('共用数据的检查', () => {
   it('编号、状态页和草稿键不存在时报', () => {
     const source = {
