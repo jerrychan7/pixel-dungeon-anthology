@@ -7,9 +7,9 @@
 - 1.9.2a 的依据是官方安装包 [Pixel_Dungeon-1.9.2a.apk](/upstream/Pixel_Dungeon-1.9.2a.apk)（SHA-256 `711216c9d55abff9b6a5039870c9f77f0ea06e8d374638689dadc1c35feac0c1`）里 `classes.dex` 的字节码和 `assets/` 里的图。安装包从哪里来、许可情况见[许可记录](/docs/licenses.md#原版-192a-的安装包)。官方没有公开 1.9.2a 的源码。
 - 官方 1.9.1 的源码在 `pd.ignore/original/pixel-dungeon`。
 - 第三方的 libGDX 移植 `pd.ignore/pixel-dungeon-gdx`（钉住的提交见 [upstream.lock.json](/upstream.lock.json)，版本升级在它的提交 `b9d5bb8`）只作参考，读它的 Java 代码比读字节码快。本文里 1.9.2a 的链接都指向它。它和官方不一样的地方，相应条目里都写了，以本文为准。
-- 字节码由 [dexdis.py](/scripts/apk/dexdis.py) 反汇编，再由 [compare.py](/scripts/apk/compare.py) 与 1.9.1 源码做机械比较（类和成员、字符串、数值常量、方法调用的次数和次序、大小比较的方向、行号偏移等），有出入的方法逐条读过。机械比较查不出的改动见[存疑的地方](#存疑的地方)。
+- 字节码由 [dexdis.py](/scripts/apk/dexdis.py) 反汇编，再由 [compare.py](/scripts/apk/compare.py) 与 1.9.1 源码做机械比较（类和成员、字符串、数值常量、方法调用的次数和次序、大小比较的方向、行号偏移等），有出入的方法逐条读过。这套比较查不出的几类改动后来另做比对查过，见[存疑的地方](#存疑的地方)。
 
-每条里的「固定种子结果」指固定种子比对 `original-baseline.test.ts`（草稿，还没合入）里会变的那一份：`levels` 是逐层生成，`turns` 是按固定办法玩一局，别的名字是摆好场面的比对。
+每条里的「固定种子结果」指固定种子比对 [original-baseline.test.ts](/src/logic/original-baseline.test.ts) 里会变的那一份：`levels` 是逐层生成，`turns` 是按固定办法玩一局，别的名字是摆好场面的比对。
 
 ### 怎样重跑反汇编和比较
 
@@ -75,7 +75,7 @@ scripts/apk/print-method.sh pixeldungeon.actors.Char spend
 ### 羊群法杖和绵羊
 
 - 1.9.1：召唤 `威力 + 2` 只，存在 `威力 + 3` 回合（另加随机的不到 2 回合）。羊不挡视线。羊的图消失前停在第 0 帧。
-- 1.9.2a：召唤 `(威力 + 5) / 2` 只（整数除法），存在 `威力 + 4` 回合。羊挡视线：`Char` 增加字段 `losBlocking`（第三方代码里叫 `blocking`，行为相同），只有羊置为真；算视野时先复制关卡的挡视线表，再把挡视线的角色所在格标上；召唤完和每只羊消失时重新观察。羊的图总是面朝英雄，消失时冒一团羊毛粒子（看得见时），死亡动画用第 4 帧，新的 `sheep.png` 从 64×16 变成 128×16，第 4 帧起全透明；前 4 帧是旧图左右翻过来的。说明里的 `magcially` 改为 `magically`。
+- 1.9.2a：召唤 `(威力 + 5) / 2` 只（整数除法），存在 `威力 + 4` 回合。羊挡视线：`Char` 增加字段 `losBlocking`（第三方代码里叫 `blocking`，行为相同），只有羊置为真；算视野时先复制关卡的挡视线表，再把挡视线的角色所在格标上；召唤完和每只羊消失时重新观察。羊消失时要先从本层移除（父类的 `destroy`）再观察，次序反过来那一格还是挡着的。挡视线只影响视野：弹道、寒冰药剂、净化药剂、冰冠花仍读关卡自己的表，不受羊影响，所以不能把羊写进 `LevelGrid.losBlocking`。羊的图总是面朝英雄，消失时冒 4 个羊毛粒子（看得见时），死亡动画用第 4 帧，新的 `sheep.png` 从 64×16 变成 128×16，第 4 帧起全透明；前 4 帧是旧图左右翻过来的。说明里的 `magcially` 改为 `magically`。
 - Java：1.9.1 的 [WandOfFlock.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/WandOfFlock.java#onZap,Sheep,act,description)、[SheepSprite.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/sprites/SheepSprite.java#SheepSprite)、[ShadowCaster.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/mechanics/ShadowCaster.java#castShadow,losBlocking)；1.9.2a 的 [WandOfFlock.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/items/wands/WandOfFlock.java#onZap,destroy,description)、[Char.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/actors/Char.java#blocking)、[ShadowCaster.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/mechanics/ShadowCaster.java#castShadow,losBlocking)、[SheepSprite.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/sprites/SheepSprite.java#SheepSprite,die,update)。
 - TypeScript：[WandOfFlock.ts](/src/logic/items/wands/WandOfFlock.ts)、[Char.ts](/src/logic/actors/Char.ts)、[ShadowCaster.ts](/src/logic/mechanics/ShadowCaster.ts#castShadow)（它直接读 `LevelGrid.losBlocking`，要改成读合并后的表）、[Level.ts](/src/logic/levels/Level.ts#updateFieldOfView)、[mob-specs.ts](/src/render/sprites/mob-specs.ts)、[mob-sprites.ts](/src/render/sprites/mob-sprites.ts#SheepSprite)、[en.ts](/src/logic/items/wands/i18n/en.ts)；图 `sheep.png` 和它在 [licenses.md](/docs/licenses.md) 里的校验值。
 - 存档：格式不变。`losBlocking` 由类决定，不用存。
@@ -84,7 +84,7 @@ scripts/apk/print-method.sh pixeldungeon.actors.Char spend
 ### 法杖合并
 
 - 1.9.1：没有这个功能。
-- 1.9.2a：身上同一种法杖不止一根时（装备着的和包里的都算），动作里多一个 `MERGE`。执行时先把这根从身上拿走，让玩家从同一种法杖里选一根。选中以后：放 `SND_EVOKE`、升级特效和施法动作；目标等级取两根里较高的；两项「已鉴定」取两根都已知时才为真；目标再升 1 级；记一条日志；花 2 回合；核对物品等级徽章。没选时把这根放回原处。如果拿走的是装备着的那根，合并后武器槽空着。分解魔弹法杖用的 `disenchantEquipped` 字段从 `WandOfMagicMissile` 挪到 `Wand`。消耗的是点了 `MERGE` 的那根，留下并升级的是在窗口里选中的那根。
+- 1.9.2a：身上同一种法杖不止一根时（装备着的和包里的都算），动作里多一个 `MERGE`，加在动作列表的最后（魔弹法杖的 `DISENCHANT` 在它后面，因为子类在父类返回之后才加）。执行时先把这根从身上拿走，让玩家从同一种法杖里选一根。选中以后：放 `SND_EVOKE` 和升级特效，调 `evoke(curUser)`（只在英雄身上放 5 个 `Speck.EVOKE` 光点，不播放施法动画，和分解魔弹法杖时一样）；目标等级取两根里较高的；两项「已鉴定」取两根都已知时才为真；目标再升 1 级；记一条日志，`%s` 是升级以后的 `wand.toString()`，带「+等级」（分解魔弹那句用的是 `name()`，不能照抄）；花 2 回合；核对物品等级徽章。没选时把这根放回原处。如果拿走的是装备着的那根，合并后武器槽空着。分解魔弹法杖用的 `disenchantEquipped` 字段从 `WandOfMagicMissile` 挪到 `Wand`。消耗的是点了 `MERGE` 的那根，留下并升级的是在窗口里选中的那根。消耗掉的那根剩下的充能不会并过去，留下的那根只按平常升级多 1 点。
 - Java：[Wand.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/items/wands/Wand.java#AC_MERGE,TIME_TO_MERGE,TXT_MERGED,TXT_SELECT_WAND,disenchantEquipped,mergeItemSelector,Wand,actions,doMerge,execute)、[Belongings.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/actors/hero/Belongings.java#getItems)、[WandOfMagicMissile.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/items/wands/WandOfMagicMissile.java#execute)；1.9.1 的 [Wand.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/Wand.java#actions,execute)、[WandOfMagicMissile.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/WandOfMagicMissile.java#disenchantEquipped,execute,itemSelector)。
 - TypeScript：[Wand.ts](/src/logic/items/wands/Wand.ts)、[WandOfMagicMissile.ts](/src/logic/items/wands/WandOfMagicMissile.ts)（选物品、放回原处的写法可以照用）、[Belongings.ts](/src/logic/actors/hero/Belongings.ts)、[action-label.ts](/src/ui/action-label.ts)、[en.ts](/src/ui/i18n/en.ts)、[en.ts](/src/logic/items/wands/i18n/en.ts)。只让选同一种法杖靠[背包选物品](#背包选物品)里的改动。
 - 存档：没有新字段。官方在提问之前就把点了 `MERGE` 的法杖拿走，提问期间存档的话存档里没有它（1.9.1 分解魔弹也是这样）。做 ① 时要确认本项目提问期间会不会存档。
@@ -95,16 +95,16 @@ scripts/apk/print-method.sh pixeldungeon.actors.Char spend
 ### 变装状态
 
 - 1.9.1：没有这个状态。
-- 1.9.2a：新状态 `Disguise`，持续 100 回合，只改外观。存 `costume`（一个职业）。抽装扮时在四个职业里反复抽，直到既不是英雄自己的职业、也不是当前装扮。挂上和解除时冒一团羊毛粒子（`Speck.WOOL`）；解除后英雄换回原样。英雄的图按装扮的职业取，护甲档次照旧；状态栏头像不变。状态图标是 32 号：`buffs.png` 只多了这一格；`large_buffs.png` 从 256×32 改成 128×128，也就是每行从 16 格变成 8 格，原有图标的编号和画面不变。
+- 1.9.2a：新状态 `Disguise`，持续 100 回合，只改外观。存 `costume`（一个职业）。抽装扮时在四个职业里反复抽，直到既不是英雄自己的职业、也不是当前装扮。挂上和解除时各冒 6 个羊毛粒子（`Speck.WOOL`）；解除后英雄换回原样。只有英雄按装扮的职业取图，护甲档次照旧；镜像仍按英雄自己的职业取图；状态栏头像不变。状态图标是 32 号：`buffs.png` 只多了这一格；`large_buffs.png` 从 256×32 改成 128×128，也就是每行从 16 格变成 8 格，原有图标的编号和画面不变。
 - Java：[Disguise.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/actors/buffs/Disguise.java#Disguise,COSTUME,DURATION,costume,choose,storeInBundle,restoreFromBundle,attachTo,detach,icon,toString)、[HeroSprite.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/sprites/HeroSprite.java#updateTexture,HeroSprite)、[BuffIndicator.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/ui/BuffIndicator.java#DISGUISE)。
-- TypeScript：新建 `src/logic/actors/buffs/Disguise.ts`，登记在 [actors-buffs.ts](/src/logic/register/actors-buffs.ts)；[BuffIcon.ts](/src/content/BuffIcon.ts)；英雄换图要经过 [CharSprite.ts](/src/logic/actors/CharSprite.ts)、[GameEvent.ts](/src/logic/GameEvent.ts)、[handle-event.ts](/src/render/scenes/handle-event.ts)、[HeroSprite.ts](/src/render/sprites/HeroSprite.ts)，读档和换层时 [GameScene.ts](/src/render/scenes/GameScene.ts) 建英雄精灵也要按装扮取图；[en.ts](/src/logic/actors/buffs/i18n/en.ts)；图 `buffs.png`、`large_buffs.png` 和它们在 [licenses.md](/docs/licenses.md) 里的校验值；[sheets.ts](/src/content/sheets.ts) 里大图标那张的尺寸改为 `[128, 128]`。[info-layout.ts](/src/ui/windows/info-layout.ts#largeBuffRect) 不用改：它写的 16 是一个图标的边长（像素），每行几个按图宽算出来。[info-layout.test.ts](/src/ui/windows/info-layout.test.ts) 里的坐标跟着改。
+- TypeScript：新建 `src/logic/actors/buffs/Disguise.ts`，登记在 [actors-buffs.ts](/src/logic/register/actors-buffs.ts)；[BuffIcon.ts](/src/content/BuffIcon.ts)；英雄换图要经过 [CharSprite.ts](/src/logic/actors/CharSprite.ts)、[GameEvent.ts](/src/logic/GameEvent.ts)、[handle-event.ts](/src/render/scenes/handle-event.ts)、[HeroSprite.ts](/src/render/sprites/HeroSprite.ts)，读档和换层时 [GameScene.ts](/src/render/scenes/GameScene.ts) 建英雄精灵也要按装扮取图（建镜像精灵的地方不按装扮，两者共用建精灵的代码时要分开）；[en.ts](/src/logic/actors/buffs/i18n/en.ts)；图 `buffs.png`、`large_buffs.png` 和它们在 [licenses.md](/docs/licenses.md) 里的校验值；[sheets.ts](/src/content/sheets.ts) 里大图标那张的尺寸改为 `[128, 128]`。[info-layout.ts](/src/ui/windows/info-layout.ts#largeBuffRect) 不用改：它写的 16 是一个图标的边长（像素），每行几个按图宽算出来。[info-layout.test.ts](/src/ui/windows/info-layout.test.ts) 里的坐标跟着改。
 - 存档：受影响。新编号 `actors.buffs.Disguise`，带字段 `costume`。
 - 固定种子结果：只有喝过嬗变之井以后才有。
 
 ### 喝嬗变之井
 
 - 1.9.1：英雄走到井上没有反应，井只对扔进去的物品起作用。
-- 1.9.2a：英雄走到井上会喝：放 `SND_DRINK`，挂 `Disguise` 100 回合（已经有时时长累加并换一个装扮），打断英雄当前的动作，记一条日志，从日志簿里删掉这口井，井用掉。
+- 1.9.2a：英雄走到井上会喝：放 `SND_DRINK`，挂 `Disguise` 100 回合（已经有时时长累加、换一个装扮、换图；这时 `attachTo` 不再执行，没有羊毛粒子），打断英雄当前的动作，记一条日志，从日志簿里删掉这口井，井用掉。
 - Java：1.9.1 的 [WellWater.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/blobs/WellWater.java#affect,affectHero)；1.9.2a 的 [WaterOfTransmutation.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/actors/blobs/WaterOfTransmutation.java#TXT_PROCCED,affectHero)。
 - TypeScript：[WaterOfTransmutation.ts](/src/logic/actors/blobs/WaterOfTransmutation.ts)、[WellWater.ts](/src/logic/actors/blobs/WellWater.ts)、[en.ts](/src/logic/actors/blobs/i18n/en.ts)。
 - 存档：井用掉以后和扔物品用掉一样。
@@ -112,7 +112,7 @@ scripts/apk/print-method.sh pixeldungeon.actors.Char spend
 
 ### 换图时画出整张职业图
 
-官方 1.9.2a 换装扮和换回原样时，会有一小段时间把整张职业图画在英雄的位置上。本项目照原版移植，也是这样；改不改见[原版行为的问题汇总](original-behavior-issues.md)的 C34。
+官方 1.9.2a 换装扮和换回原样时，有时会有一小段时间把整张职业图画在英雄的位置上；走上井喝水的那一步看不到。本项目照原版移植，也是这样；改不改见[原版行为的问题汇总](original-behavior-issues.md)的 C34。
 
 调用链：
 
@@ -128,6 +128,7 @@ scripts/apk/print-method.sh pixeldungeon.actors.Char spend
 - 休息中到期：休息期间不调用 `idle`，下一次取帧是站立动画换帧，每帧 1 秒。
 - 麻痹或冰冻着到期：动画停着（[CharSprite.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/sprites/CharSprite.java#add)），要等状态解除、动画重新走起来，或者英雄回到等待输入。
 - 原地等一回合到期：同一帧里就调用了 `idle`，看不到。
+- 走上井喝水：`Hero.getCloser` 先 `move(step)`（喝井、换图、重建动画），紧接着 `sprite.move` 播放新建的跑动动画，`MovieClip.play` 马上重新取帧，看不到。
 
 改法：`updateTexture` 末尾按当前动画的当前帧重新取一次帧。
 
@@ -145,7 +146,7 @@ scripts/apk/print-method.sh pixeldungeon.actors.Char spend
 ### 献祭之火
 
 - 1.9.1：火只给踩在上面的角色打标记。
-- 1.9.2a：火每次演化时，让本层除了踩在火上那一个以外的所有怪朝火走来（`beckon`）。这个循环写在「火上有角色」的判断里面，只有角色站在火上时才召怪。第三方代码把它写在判断外面，是错的。带标记的英雄攻击时，把目标也标记 5 回合。火的粒子多了随机的水平速度。
+- 1.9.2a：火每次演化时，让本层除了踩在火上那一个以外的所有怪朝火走来（`beckon`）。这个循环写在「火上有角色」的判断里面，只有角色站在火上时才召怪。第三方代码把它写在判断外面，是错的。带标记的英雄攻击时，把目标也标记 5 回合；这是 `attackProc` 的第一步，在武器的 `proc` 之前，放到后面的话被附魔当场打死的目标就不算献祭。火的粒子多了随机的水平速度。
 - Java：1.9.1 的 [SacrificialFire.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/blobs/SacrificialFire.java#evolve,Marked)、[Mob.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/Mob.java#beckon)；1.9.2a 的 [SacrificialFire.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/actors/blobs/SacrificialFire.java#evolve)、[Hero.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/actors/hero/Hero.java#attackProc)、[SacrificialParticle.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/effects/particles/SacrificialParticle.java#reset)。
 - TypeScript：[SacrificialFire.ts](/src/logic/actors/blobs/SacrificialFire.ts)、[Hero.ts](/src/logic/actors/hero/Hero.ts#attackProc)、[SacrificialParticle.ts](/src/render/effects/particles/SacrificialParticle.ts)（水平速度用画面的随机数）。
 - 官方的写法：
@@ -169,7 +170,7 @@ scripts/apk/print-method.sh pixeldungeon.actors.Char spend
 ### 镜像卷轴
 
 - 1.9.1：每个镜像用传送法杖的 `appear` 出现在英雄旁边。
-- 1.9.2a：镜像直接放到目标格，朝向和英雄一致，再加一个 `Mirroring`：从英雄的格子滑到目标格，同时从透明渐渐显出来，开始时放传送的声音和光点。
+- 1.9.2a：镜像直接放到目标格，朝向和英雄一致，再加一个 `Mirroring`：从英雄的格子滑到目标格，同时从透明渐渐显出来，开始时放传送的声音和光点。几个镜像是一个接一个滑出来的：每个 `Mirroring` 占住行动次序 0.15 秒，各放一次声音，还没轮到的镜像是全透明的。`WandOfBlink.appear` 本身没有改，复制刻印（`Multiplicity`）召出的镜像仍用它，没有滑动效果。
 - Java：1.9.1 的 [ScrollOfMirrorImage.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/scrolls/ScrollOfMirrorImage.java#doRead)、[WandOfBlink.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/WandOfBlink.java#appear)、[Pushing.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/effects/Pushing.java#act,Effect)；1.9.2a 的 [ScrollOfMirrorImage.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/items/scrolls/ScrollOfMirrorImage.java#doRead,Mirroring,effect,Effect,update)、[Pushing.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/effects/Pushing.java#sprite,act,effect,delay)。
 - TypeScript：[ScrollOfMirrorImage.ts](/src/logic/items/scrolls/ScrollOfMirrorImage.ts)、[Pushing.ts](/src/logic/effects/Pushing.ts)、[Slide.ts](/src/render/effects/Slide.ts)、[CharSprite.ts](/src/render/sprites/CharSprite.ts#slide)。
 - 存档：不变。
@@ -208,7 +209,7 @@ scripts/apk/print-method.sh pixeldungeon.actors.Char spend
 ### 小恶魔窗口
 
 - 1.9.1：自己的窗口，标题是代币的图和名字，一个按钮；领奖时拿走全部代币。
-- 1.9.2a：改成任务窗口 `WndQuest` 的子类，标题换成小恶魔的图和名字，正文和按钮文字不变。领奖时只拿走一个代币（官方调用的是 `detach`），其余留在背包里。这和 1.9.1 不同，很可能是作者的失误，但移植不改行为，按官方写只拿走一个。第三方代码在后面的提交 `cfaa4d4` 里自己改回了拿走全部，钉住的提交里是改回后的写法，不要照它。
+- 1.9.2a：改成任务窗口 `WndQuest` 的子类，标题换成小恶魔的图和名字，正文和按钮文字不变。改用任务窗口以后，横屏时窗口宽 144，不再固定 120。领奖时只拿走一个代币（官方调用的是 `detach`），其余留在背包里。这和 1.9.1 不同，很可能是作者的失误，但移植不改行为，按官方写只拿走一个。第三方代码在后面的提交 `cfaa4d4` 里自己改回了拿走全部，钉住的提交里是改回后的写法，不要照它。
 - Java：1.9.1 的 [WndImp.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndImp.java#WndImp,takeReward)；1.9.2a 的 [WndImp.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/windows/WndImp.java#WndImp,imp,tokens,onSelect)。
 - TypeScript：[Imp.ts](/src/logic/actors/mobs/npcs/Imp.ts#offerReward,takeReward)（`takeReward` 里的 `detachAll` 改为 `detach`）、[WndDialog.tsx](/src/ui/windows/WndDialog.tsx)。
 - 存档：不变。
@@ -371,7 +372,8 @@ scripts/apk/print-method.sh pixeldungeon.actors.Char spend
 
 ## 存疑的地方
 
-- 机械比较查不出的改动：同一个方法里两个数字对调而调用次序不变；把很常见的常量改成另一个（例如 0 改成 1）而行数、调用和运算都没变；相等与不等的方向、布尔取反。没有改动迹象的方法没有逐条读字节码。
+- 机械比较查不出哪些改动：已查清，没有漏掉的改动。[compare.py](/scripts/apk/compare.py) 查不出同一个方法里两个数字对调、0 和 1 这类常见常量互换、相等与不等的方向、布尔取反等。复核时另写了一套比对程序（没有入库）：解析 1.9.1 的源码和官方的字节码，把每个方法化成执行步骤和分支，两边从头同步走遍每条路径，比较方法调用和参数、字段和数组的写入、局部变量的赋值、判断的两边和方向、`switch` 分支、返回值和异常处理；另外比较全部字段、常量值、父类、接口和修饰符。覆盖 `classes.dex` 里 949 个 `com.watabou` 类（游戏和引擎）。把本文要移植的改动照着改进 1.9.1 源码的副本以后再比，这些改动涉及的方法全部一致；剩下的出入属于谷歌服务和内购，或者逐行读过、和 1.9.1 一致。
+- 那套比对程序可靠到什么程度：随机改动源码 530 处，发现 523 处。没发现的 7 处里，3 处改的是常量定义，由字段比较覆盖；4 处不影响结果（2 处对调了数值相等的参数，2 处对调的两句里有一句只是把字段读进局部变量）。它仍然看不出只读字段的那一步相对于前后调用的次序，以及浮点数百万分之一以内的差别。谷歌服务、内购、捐赠窗口的细节和 `com.watabou` 以外的类没有查。
 - 地砖图的改动只按像素比较过，没有逐格看画的是什么。移植以后要在画面上看一遍五个区域。
 
 ## 版本对应关系怎样继续成立
