@@ -10,9 +10,8 @@ import { copyFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
-import { build, runnerImport } from 'vite';
-import { buildLanguages } from '../../../scripts/lib/i18n/bundle.ts';
-import type { Messages } from '../../shared/i18n.ts';
+import { build } from 'vite';
+import { loadSite, wikiLanguages } from '../../../scripts/wiki/load.ts';
 import { LANGUAGE_CODES, type LanguageCode } from '../../shared/languages.ts';
 
 const root = fileURLToPath(new URL('../../../', import.meta.url));
@@ -26,20 +25,7 @@ const { values, positionals } = parseArgs({
   },
 });
 
-// 站点代码按 tsconfig 的别名引用别的部分，node 直接跑解析不了，交给 vite。
-const { module } = await runnerImport<typeof import('./site.ts')>(`${root}src/wiki/core/site.ts`, {
-  root,
-  configFile: false,
-  logLevel: 'error',
-  resolve: {
-    alias: Object.fromEntries(
-      ['logic', 'render', 'platform', 'content', 'shared'].map((part) => [
-        `@${part}`,
-        `${root}src/${part}`,
-      ]),
-    ),
-  },
-});
+const module = await loadSite(root.replace(/\/$/, ''));
 
 const [first, ...rest] = positionals;
 
@@ -51,18 +37,6 @@ if (first === 'digest') {
 
 function isLanguage(code: string): code is LanguageCode {
   return LANGUAGE_CODES.some((one) => one === code);
-}
-
-function isMessages(value: unknown): value is Messages {
-  return typeof value === 'object' && value !== null;
-}
-
-function messagesOf(json: string): Messages {
-  const value: unknown = JSON.parse(json);
-  if (!isMessages(value)) {
-    throw new TypeError('词条不是对象。');
-  }
-  return value;
 }
 
 // 浏览器脚本打成一个文件。
@@ -83,14 +57,15 @@ async function buildClient(entry: string): Promise<string> {
 
 async function generate(): Promise<void> {
   const wanted = values.lang === 'all' ? [...LANGUAGE_CODES] : values.lang.split(',');
-  const built = await buildLanguages(root.replace(/\/$/, ''));
-  const languages = wanted.map((code) => {
-    if (!isLanguage(code)) {
-      throw new Error(`没有 ${code} 这种语言。`);
-    }
-    const json = built.find((one) => one.code === code)?.json;
-    return json === undefined ? { code } : { code, messages: messagesOf(json) };
-  });
+  const languages = await wikiLanguages(
+    root.replace(/\/$/, ''),
+    wanted.map((code) => {
+      if (!isLanguage(code)) {
+        throw new Error(`没有 ${code} 这种语言。`);
+      }
+      return code;
+    }),
+  );
   const site = module.generateSite({
     languages,
     siteUrl: values['site-url'],

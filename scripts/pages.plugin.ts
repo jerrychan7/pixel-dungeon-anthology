@@ -1,4 +1,4 @@
-// 本项目有哪几个页面，开发服务器、预览服务器对页面目录的处理，以及打包时哪些页面不许带哪些代码。新写的。
+// 本项目有哪几个页面，开发服务器、预览服务器对页面目录的处理，以及打包时哪些页面的脚本不许带哪些代码。新写的。
 // 每个网址是一个真实目录，里面有 index.html，源文件放在和网址一样的位置。
 // 不带结尾斜杠的页面目录要转到带斜杠的地址，和 GitHub Pages 一样：页面里的相对地址按带斜杠的地址算。
 
@@ -14,10 +14,12 @@ export const PAGES = {
 
 /**
  * 入口名 → 这个页面的脚本直接和间接引入的模块里不许有的目录（从仓库根起，以 / 结尾）。
- * 打开首页的人不一定要玩，首页不能下载游戏的代码。
+ * 打开首页或 wiki 的人不一定要玩，它们不能下载游戏的代码。
  */
 const FORBIDDEN: Readonly<Record<string, readonly string[]>> = {
   hub: ['src/logic/', 'src/render/'],
+  // wiki 的浏览器脚本只做搜索，见 scripts/wiki.plugin.ts。
+  'wiki-client': ['src/logic/', 'src/render/', 'src/content/'],
 };
 
 /** 打包产物里的一个文件，这里只用到这几项。 */
@@ -62,15 +64,15 @@ function forbiddenModules(root: string, bundle: Readonly<Record<string, Output>>
 
 type Next = () => void;
 
-/** base 以 / 结尾。directories 是页面所在的目录，例如 original。 */
-function slashRedirect(
+/** base 以 / 结尾。isDirectory 回答一个从部署根起、不带结尾斜杠的地址是不是页面所在的目录。 */
+export function slashRedirect(
   base: string,
-  directories: readonly string[],
+  isDirectory: (path: string) => boolean,
 ): (request: IncomingMessage, response: ServerResponse, next: Next) => void {
   return (request, response, next) => {
     const url = request.url ?? '';
     const [path = ''] = url.split('?');
-    if (!directories.some((directory) => path === `${base}${directory}`)) {
+    if (!path.startsWith(base) || !isDirectory(path.slice(base.length))) {
       next();
       return;
     }
@@ -86,6 +88,7 @@ export function pages(): Plugin {
     const end = file.lastIndexOf('/');
     return end === -1 ? [] : [file.slice(0, end)];
   });
+  const isPage = (path: string): boolean => directories.includes(path);
   let root = '';
   return {
     name: 'pages',
@@ -99,10 +102,10 @@ export function pages(): Plugin {
       }
     },
     configureServer(server) {
-      server.middlewares.use(slashRedirect(server.config.base, directories));
+      server.middlewares.use(slashRedirect(server.config.base, isPage));
     },
     configurePreviewServer(server) {
-      server.middlewares.use(slashRedirect(server.config.base, directories));
+      server.middlewares.use(slashRedirect(server.config.base, isPage));
     },
   };
 }

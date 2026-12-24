@@ -1,0 +1,100 @@
+// 打包时 wiki 的全部文件：页面、样式表、搜索数据、图片和标题字体。除页面外文件名都带内容哈希，
+// 页面和样式表里的地址跟着改。浏览器脚本由打包工具生成，这里只要它最后的路径。新写的。
+
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { SITE_URL } from '../../src/shared/project-url.ts';
+import type { SiteOptions } from '../../src/wiki/core/site.ts';
+import { buildHeadingFont } from './fonts.ts';
+import type { SiteModule, WikiLanguage } from './load.ts';
+
+export interface WikiOutput {
+  /** 从站点根算的路径 → 内容。 */
+  readonly files: ReadonlyMap<string, string | Buffer>;
+  /** 死链接等问题，空数组表示没有。 */
+  readonly problems: readonly string[];
+}
+
+/** assets/wiki-items.png → assets/wiki-items.0123456789.png */
+function hashed(path: string, content: string | Buffer): string {
+  const hash = createHash('sha256').update(content).digest('hex').slice(0, 10);
+  return path.replace(/(?=\.[a-z0-9]+$)/, `.${hash}`);
+}
+
+/** 把页面里指到 assets/wiki-… 的地址换成带哈希的。没有对应文件时抛错。 */
+export function renameAssets(html: string, names: ReadonlyMap<string, string>): string {
+  return html.replaceAll(/assets\/wiki-[\w.-]+/g, (path) => {
+    const name = names.get(path);
+    if (name === undefined) {
+      throw new Error(`页面指到了没有生成的文件 ${path}。`);
+    }
+    return name;
+  });
+}
+
+export interface OutputOptions {
+  readonly root: string;
+  readonly site: SiteModule;
+  readonly languages: readonly WikiLanguage[];
+  /** 浏览器脚本打包后的路径，从站点根算。 */
+  readonly script: string;
+  readonly collect?: SiteOptions['collect'];
+}
+
+export async function wikiOutput(options: OutputOptions): Promise<WikiOutput> {
+  const { root, site: module, languages, script, collect } = options;
+  const site = module.generateSite({
+    languages,
+    siteUrl: SITE_URL,
+    ...(collect === undefined ? {} : { collect }),
+  });
+  const files = new Map<string, string | Buffer>();
+  const names = new Map([[module.CLIENT_SCRIPT, script]]);
+  const put = (path: string, content: string | Buffer): string => {
+    const name = hashed(path, content);
+    names.set(path, name);
+    files.set(name, content);
+    return name;
+  };
+
+  for (const sheet of site.sheets) {
+    put(module.sheetPath(sheet), readFileSync(join(root, 'assets/original/pixel-dungeon', sheet)));
+  }
+  let css = site.files.get(module.STYLESHEET) ?? '';
+  for (const [path, text] of site.files) {
+    if (path !== module.STYLESHEET) {
+      put(path, text);
+    }
+  }
+  for (const sheet of site.sheets) {
+    // 样式表也在 assets/ 下，写的是相对它的文件名。
+    const from = module.sheetPath(sheet);
+    const to = names.get(from) ?? from;
+    css = css.replaceAll(
+      `url(${from.slice('assets/'.length)})`,
+      `url(${to.slice('assets/'.length)})`,
+    );
+  }
+  const fonts = await Promise.all(
+    languages.map(async ({ code }) => {
+      const font = module.headingFont(code);
+      const headings = site.pages
+        .filter((page) => page.language === code)
+        .flatMap((page) => page.headings);
+      return {
+        path: `fonts/${font.name}.woff2`,
+        content: await buildHeadingFont(root, font, headings),
+      };
+    }),
+  );
+  for (const { path, content } of fonts) {
+    const name = put(path, content);
+    css = css.replaceAll(`url(../${path})`, `url(../${name})`);
+  }
+  put(module.STYLESHEET, css);
+  for (const { path, html } of site.pages) {
+    files.set(path, renameAssets(html, names));
+  }
+  return { files, problems: site.problems };
+}
