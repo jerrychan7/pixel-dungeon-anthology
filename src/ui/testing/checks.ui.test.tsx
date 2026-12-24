@@ -58,3 +58,13 @@ test('滚到滚动区域边框底下的部分不算看得到', () => {
   );
   expect(covered()).toEqual([]);
 });
+
+test('滚出滚动区域的按钮字，不算和区域外面的按钮重叠', () => {
+  const button = 'display:block;width:80px;height:20px;border:0;padding:0;white-space:nowrap';
+  page(
+    '<div style="position:absolute;left:0;top:0;width:100px;height:40px;overflow:auto">' +
+      `<div style="height:40px"></div><button style="${button}">Scrolled</button></div>` +
+      `<button style="${button};position:absolute;left:0;top:40px">Close</button>`,
+  );
+  expect(found(textProblems())).not.toContain('overlap');
+});

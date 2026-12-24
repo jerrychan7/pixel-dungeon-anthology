@@ -212,6 +212,19 @@ function wordRects(node: Text): DOMRect[] {
 
 const inkRects = (element: Element): DOMRect[] => textNodes(element).flatMap(wordRects);
 
+// 按钮里的字上下收到按钮看得到的范围里。
+function visibleRects(element: Element, rects: readonly DOMRect[]): DOMRect[] {
+  const part = visiblePart(element);
+  if (part === null) {
+    return [];
+  }
+  return rects.flatMap((r) => {
+    const top = Math.max(r.top, part.top);
+    const bottom = Math.min(r.bottom, part.bottom);
+    return bottom > top ? [new DOMRect(r.left, top, r.width, bottom - top)] : [];
+  });
+}
+
 // 页面上现在画出来的文字节点。
 function visibleText(root: Element): Text[] {
   return textNodes(reachable(root)).filter((node) => {
@@ -279,8 +292,13 @@ export function buttonText(root: Element = document.body, slack = 1): Problem[] 
       found.push(problem('text', element, `文字 ${box(out)} 超出按钮 ${box(rect)}`));
     }
   }
-  for (const [i, a] of buttons.entries()) {
-    for (const b of buttons.slice(i + 1)) {
+  // 滚出滚动区域的字看不见，不会和区域外面的按钮叠在一起：只比看得到的部分。
+  const seen = buttons.map(({ element, text }) => ({
+    element,
+    text: visibleRects(element, text),
+  }));
+  for (const [i, a] of seen.entries()) {
+    for (const b of seen.slice(i + 1)) {
       const overlap = a.text.some((x) =>
         b.text.some(
           (y) =>
