@@ -20,6 +20,37 @@
   background-repeat: no-repeat;
 }
 
+/* 滚动条照原版 ScrollPane 的滑块：宽 2 个原版像素，颜色 #7b8073，不透明度 0.5，拖动时为 1；
+   没有滑槽、圆角和箭头，内容放得下时浏览器不显示它。对页面上所有能滚动的地方生效。
+   原版的滑块叠在内容上面。浏览器里画了样式的滚动条要占宽度，所以出现滚动条时内容窄 2 个原版像素。
+   从右往左时浏览器把它放在左边。 */
+::-webkit-scrollbar {
+  width: calc(var(--px) * 2);
+  height: calc(var(--px) * 2);
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgb(123 128 115 / 50%);
+}
+
+::-webkit-scrollbar-thumb:active {
+  background: #7b8073;
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Firefox 不认 ::-webkit-scrollbar，只能改颜色和粗细档位，做不到指定宽度的方块滑块。
+   Chrome 里元素一旦设了下面两个属性，::-webkit-scrollbar 就不生效，所以只给不认它的浏览器。 */
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(123 128 115 / 50%) transparent;
+  }
+}
+
 .pd-visually-hidden {
   position: absolute;
   width: 1px;
@@ -355,8 +386,6 @@
 }
 
 .pd-scroll {
-  scrollbar-width: thin;
-  scrollbar-color: rgb(255 255 255 / 50%) transparent;
   overflow: hidden auto;
   overscroll-behavior: contain;
   max-height: calc(var(--px) * 100);
