@@ -1,0 +1,1096 @@
+{
+  "entries": {
+    "items.food.Food": {
+      "price": 10,
+      "keptOnResurrect": false,
+      "shop": [],
+      "startsWith": [
+        "WARRIOR",
+        "MAGE",
+        "ROGUE",
+        "HUNTRESS"
+      ],
+      "restores": 260,
+      "eatTurns": 3,
+      "perFloor": 0.8,
+      "warriorHeal": 5
+    },
+    "items.food.OverpricedRation": {
+      "price": 20,
+      "keptOnResurrect": false,
+      "shop": [
+        {
+          "depth": 6,
+          "price": 200
+        },
+        {
+          "depth": 11,
+          "price": 300
+        },
+        {
+          "depth": 16,
+          "price": 400
+        },
+        {
+          "depth": 21,
+          "price": 500
+        }
+      ],
+      "startsWith": [],
+      "restores": 100,
+      "eatTurns": 3
+    },
+    "items.food.Pasty": {
+      "price": 20,
+      "keptOnResurrect": false,
+      "shop": [],
+      "startsWith": [],
+      "restores": 360,
+      "eatTurns": 3,
+      "perFloor": 0.2
+    },
+    "items.food.MysteryMeat": {
+      "price": 5,
+      "keptOnResurrect": false,
+      "shop": [],
+      "startsWith": [],
+      "restores": 100,
+      "eatTurns": 3,
+      "effects": [
+        {
+          "kind": "buff",
+          "buff": "actors.buffs.Burning",
+          "turns": 8,
+          "strength": null,
+          "heal": null,
+          "cured": [],
+          "chance": 0.2
+        },
+        {
+          "kind": "buff",
+          "buff": "actors.buffs.Roots",
+          "turns": 10,
+          "strength": null,
+          "heal": null,
+          "cured": [],
+          "chance": 0.2
+        },
+        {
+          "kind": "buff",
+          "buff": "actors.buffs.Poison",
+          "turns": 20,
+          "strength": null,
+          "heal": null,
+          "cured": [],
+          "chance": 0.2
+        },
+        {
+          "kind": "buff",
+          "buff": "actors.buffs.Slow",
+          "turns": 10,
+          "strength": null,
+          "heal": null,
+          "cured": [],
+          "chance": 0.2
+        },
+        {
+          "kind": "nothing",
+          "buff": null,
+          "turns": null,
+          "strength": null,
+          "heal": null,
+          "cured": [],
+          "chance": 0.2
+        }
+      ],
+      "poison": [
+        {
+          "heroLevel": 1,
+          "maxHealth": 20,
+          "turns": 4,
+          "damage": 6
+        },
+        {
+          "heroLevel": 6,
+          "maxHealth": 45,
+          "turns": 9,
+          "damage": 21
+        },
+        {
+          "heroLevel": 11,
+          "maxHealth": 70,
+          "turns": 14,
+          "damage": 44
+        },
+        {
+          "heroLevel": 16,
+          "maxHealth": 95,
+          "turns": 19,
+          "damage": 76
+        },
+        {
+          "heroLevel": 21,
+          "maxHealth": 120,
+          "turns": 24,
+          "damage": 116
+        }
+      ]
+    },
+    "items.food.ChargrilledMeat": {
+      "price": 5,
+      "keptOnResurrect": false,
+      "shop": [],
+      "startsWith": [],
+      "restores": 100,
+      "eatTurns": 3
+    },
+    "items.food.FrozenCarpaccio": {
+      "price": 10,
+      "keptOnResurrect": false,
+      "shop": [],
+      "startsWith": [],
+      "restores": 100,
+      "eatTurns": 3,
+      "effects": [
+        {
+          "kind": "buff",
+          "buff": "actors.buffs.Invisibility",
+          "turns": 15,
+          "strength": null,
+          "heal": null,
+          "cured": [],
+          "chance": 0.2
+        },
+        {
+          "kind": "buff",
+          "buff": "actors.buffs.Barkskin",
+          "turns": 25,
+          "strength": 25,
+          "heal": null,
+          "cured": [],
+          "chance": 0.2
+        },
+        {
+          "kind": "cure",
+          "buff": null,
+          "turns": null,
+          "strength": null,
+          "heal": null,
+          "cured": [
+            "actors.buffs.Poison",
+            "actors.buffs.Cripple",
+            "actors.buffs.Weakness",
+            "actors.buffs.Bleeding"
+          ],
+          "chance": 0.2
+        },
+        {
+          "kind": "heal",
+          "buff": null,
+          "turns": null,
+          "strength": null,
+          "heal": 25,
+          "cured": [],
+          "chance": 0.2
+        },
+        {
+          "kind": "nothing",
+          "buff": null,
+          "turns": null,
+          "strength": null,
+          "heal": null,
+          "cured": [],
+          "chance": 0.2
+        }
+      ]
+    },
+    "plants.Dreamweed.Seed": {
+      "price": 10,
+      "keptOnResurrect": false,
+      "shop": [],
+      "startsWith": [],
+      "amongSeeds": 0.14285714285714285,
+      "alchemy": {
+        "potion": "items.potions.PotionOfInvisibility",
+        "chance": 0.6887417218543046
+      },
+      "vertigoTurns": 10
+    },
+    "plants.Earthroot.Seed": {
+      "price": 10,
+      "keptOnResurrect": false,
+      "shop": [],
+      "startsWith": [],
+      "amongSeeds": 0.14285714285714285,
+      "alchemy": {
+        "potion": "items.potions.PotionOfParalyticGas",
+        "chance": 0.6887417218543046
+      },
+      "armor": {
+        "blockPercent": 100
+      }
+    },
+    "plants.Fadeleaf.Seed": {
+      "price": 10,
+      "keptOnResurrect": false,
+      "shop": [],
+      "startsWith": [],
+      "amongSeeds": 0.14285714285714285,
+      "alchemy": {
+        "potion": "items.potions.PotionOfMindVision",
+        "chance": 0.7108167770419426
+      }
+    },
+    "plants.Firebloom.Seed": {
+      "price": 10,
+      "keptOnResurrect": false,
+      "shop": [],
+      "startsWith": [],
+      "amongSeeds": 0.14285714285714285,
+      "alchemy": {
+        "potion": "items.potions.PotionOfLiquidFlame",
+        "chance": 0.6997792494481236
+      },
+      "burnTurns": 8
+    },
+    "plants.Icecap.Seed": {
+      "price": 10,
+      "keptOnResurrect": false,
+      "shop": [],
+      "startsWith": [],
+      "amongSeeds": 0.14285714285714285,
+      "alchemy": {
+        "potion": "items.potions.PotionOfFrost",
+        "chance": 0.6887417218543046
+      },
+      "cells": 9,
+      "frostTurns": {
+        "min": 5,
+        "max": 7.5
+      }
+    },
+    "plants.Rotberry.Seed": {
+      "price": 10,
+      "keptOnResurrect": false,
+      "shop": [],
+      "startsWith": [],
+      "amongSeeds": 0,
+      "alchemy": {
+        "potion": "items.potions.PotionOfStrength",
+        "chance": 0.6666666666666666
+      },
+      "rootsTurns": 3
+    },
+    "plants.Sorrowmoss.Seed": {
+      "price": 10,
+      "keptOnResurrect": false,
+      "shop": [],
+      "startsWith": [],
+      "amongSeeds": 0.14285714285714285,
+      "alchemy": {
+        "potion": "items.potions.PotionOfToxicGas",
+        "chance": 0.6997792494481236
+      },
+      "poison": [
+        {
+          "depth": 1,
+          "turns": 4,
+          "damage": 6
+        },
+        {
+          "depth": 5,
+          "turns": 6,
+          "damage": 11
+        },
+        {
+          "depth": 10,
+          "turns": 9,
+          "damage": 21
+        },
+        {
+          "depth": 15,
+          "turns": 11,
+          "damage": 29
+        },
+        {
+          "depth": 20,
+          "turns": 14,
+          "damage": 44
+        },
+        {
+          "depth": 25,
+          "turns": 16,
+          "damage": 56
+        }
+      ]
+    },
+    "plants.Sungrass.Seed": {
+      "price": 10,
+      "keptOnResurrect": false,
+      "shop": [],
+      "startsWith": [],
+      "amongSeeds": 0.14285714285714285,
+      "alchemy": {
+        "potion": "items.potions.PotionOfHealing",
+        "chance": 0.7660044150110374
+      },
+      "heal": {
+        "healPercent": 10,
+        "every": 5
+      }
+    },
+    "items.keys.IronKey": {
+      "price": 0,
+      "keptOnResurrect": false,
+      "shop": [],
+      "startsWith": []
+    },
+    "items.keys.GoldenKey": {
+      "price": 0,
+      "keptOnResurrect": false,
+      "shop": [],
+      "startsWith": []
+    },
+    "items.keys.SkeletonKey": {
+      "price": 0,
+      "keptOnResurrect": false,
+      "shop": [],
+      "startsWith": []
+    },
+    "items.bags.Keyring": {
+      "price": 50,
+      "keptOnResurrect": false,
+      "shop": [],
+      "startsWith": [
+        "WARRIOR",
+        "MAGE",
+        "ROGUE",
+        "HUNTRESS"
+      ],
+      "size": 12,
+      "holds": [
+        "items.keys.IronKey",
+        "items.keys.GoldenKey",
+        "items.keys.SkeletonKey"
+      ]
+    },
+    "items.bags.ScrollHolder": {
+      "price": 50,
+      "keptOnResurrect": false,
+      "shop": [
+        {
+          "depth": 11,
+          "price": 750
+        }
+      ],
+      "startsWith": [],
+      "size": 12,
+      "holds": [
+        "items.scrolls.ScrollOfIdentify",
+        "items.scrolls.ScrollOfMagicMapping",
+        "items.scrolls.ScrollOfRecharging",
+        "items.scrolls.ScrollOfRemoveCurse",
+        "items.scrolls.ScrollOfTeleportation",
+        "items.scrolls.ScrollOfChallenge",
+        "items.scrolls.ScrollOfTerror",
+        "items.scrolls.ScrollOfLullaby",
+        "items.scrolls.ScrollOfPsionicBlast",
+        "items.scrolls.ScrollOfMirrorImage",
+        "items.scrolls.ScrollOfUpgrade",
+        "items.scrolls.ScrollOfEnchantment",
+        "items.scrolls.ScrollOfWipeOut"
+      ]
+    },
+    "items.bags.SeedPouch": {
+      "price": 50,
+      "keptOnResurrect": false,
+      "shop": [
+        {
+          "depth": 6,
+          "price": 500
+        }
+      ],
+      "startsWith": [],
+      "size": 8,
+      "holds": [
+        "plants.Dreamweed.Seed",
+        "plants.Earthroot.Seed",
+        "plants.Fadeleaf.Seed",
+        "plants.Firebloom.Seed",
+        "plants.Icecap.Seed",
+        "plants.Rotberry.Seed",
+        "plants.Sorrowmoss.Seed",
+        "plants.Sungrass.Seed"
+      ]
+    },
+    "items.bags.WandHolster": {
+      "price": 50,
+      "keptOnResurrect": false,
+      "shop": [
+        {
+          "depth": 16,
+          "price": 1000
+        }
+      ],
+      "startsWith": [],
+      "size": 12,
+      "holds": [
+        "items.wands.WandOfTeleportation",
+        "items.wands.WandOfSlowness",
+        "items.wands.WandOfFirebolt",
+        "items.wands.WandOfPoison",
+        "items.wands.WandOfRegrowth",
+        "items.wands.WandOfBlink",
+        "items.wands.WandOfLightning",
+        "items.wands.WandOfAmok",
+        "items.wands.WandOfReach",
+        "items.wands.WandOfFlock",
+        "items.wands.WandOfDisintegration",
+        "items.wands.WandOfAvalanche",
+        "items.wands.WandOfMagicMissile"
+      ]
+    },
+    "items.quest.CorpseDust": {
+      "price": 0,
+      "keptOnResurrect": true,
+      "shop": [],
+      "startsWith": []
+    },
+    "items.quest.DarkGold": {
+      "price": 1,
+      "keptOnResurrect": true,
+      "shop": [],
+      "startsWith": [],
+      "wanted": 15
+    },
+    "items.quest.DriedRose": {
+      "price": 0,
+      "keptOnResurrect": true,
+      "shop": [],
+      "startsWith": []
+    },
+    "items.quest.DwarfToken": {
+      "price": 100,
+      "keptOnResurrect": true,
+      "shop": [],
+      "startsWith": [],
+      "golems": 6,
+      "monks": 8
+    },
+    "items.quest.PhantomFish": {
+      "price": 0,
+      "keptOnResurrect": true,
+      "shop": [],
+      "startsWith": [],
+      "invisibilityTurns": 15
+    },
+    "items.quest.Pickaxe": {
+      "price": 0,
+      "keptOnResurrect": true,
+      "shop": [],
+      "startsWith": [],
+      "strength": 14,
+      "damage": {
+        "min": 3,
+        "max": 12
+      },
+      "mineTurns": 2,
+      "mineHunger": 36
+    },
+    "items.quest.RatSkull": {
+      "price": 100,
+      "keptOnResurrect": true,
+      "shop": [],
+      "startsWith": []
+    },
+    "items.Amulet": {
+      "price": 0,
+      "keptOnResurrect": true,
+      "shop": [],
+      "startsWith": []
+    },
+    "items.Ankh": {
+      "price": 50,
+      "keptOnResurrect": false,
+      "shop": [
+        {
+          "depth": 6,
+          "price": 500
+        },
+        {
+          "depth": 11,
+          "price": 750
+        },
+        {
+          "depth": 16,
+          "price": 1000
+        },
+        {
+          "depth": 21,
+          "price": 1250
+        }
+      ],
+      "startsWith": []
+    },
+    "items.ArmorKit": {
+      "price": 0,
+      "keptOnResurrect": true,
+      "shop": [],
+      "startsWith": []
+    },
+    "items.Bomb": {
+      "price": 10,
+      "keptOnResurrect": false,
+      "shop": [],
+      "startsWith": [],
+      "damage": [
+        {
+          "depth": 1,
+          "damage": {
+            "min": 2,
+            "max": 11
+          }
+        },
+        {
+          "depth": 6,
+          "damage": {
+            "min": 7,
+            "max": 21
+          }
+        },
+        {
+          "depth": 11,
+          "damage": {
+            "min": 12,
+            "max": 31
+          }
+        },
+        {
+          "depth": 16,
+          "damage": {
+            "min": 17,
+            "max": 41
+          }
+        },
+        {
+          "depth": 21,
+          "damage": {
+            "min": 22,
+            "max": 51
+          }
+        }
+      ],
+      "paralysisTurns": 2,
+      "quantity": {
+        "min": 1,
+        "max": 3
+      }
+    },
+    "items.Dewdrop": {
+      "price": 0,
+      "keptOnResurrect": false,
+      "shop": [],
+      "startsWith": [],
+      "heal": [
+        {
+          "depth": 1,
+          "heal": 1,
+          "huntress": 2
+        },
+        {
+          "depth": 6,
+          "heal": 2,
+          "huntress": 3
+        },
+        {
+          "depth": 11,
+          "heal": 3,
+          "huntress": 4
+        },
+        {
+          "depth": 16,
+          "heal": 4,
+          "huntress": 5
+        },
+        {
+          "depth": 21,
+          "heal": 5,
+          "huntress": 6
+        }
+      ]
+    },
+    "items.DewVial": {
+      "price": 0,
+      "keptOnResurrect": true,
+      "shop": [],
+      "startsWith": [],
+      "size": 10,
+      "drink": [
+        {
+          "drops": 1,
+          "percent": 5
+        },
+        {
+          "drops": 2,
+          "percent": 13
+        },
+        {
+          "drops": 3,
+          "percent": 21
+        },
+        {
+          "drops": 4,
+          "percent": 31
+        },
+        {
+          "drops": 5,
+          "percent": 41
+        },
+        {
+          "drops": 6,
+          "percent": 52
+        },
+        {
+          "drops": 7,
+          "percent": 63
+        },
+        {
+          "drops": 8,
+          "percent": 75
+        },
+        {
+          "drops": 9,
+          "percent": 88
+        },
+        {
+          "drops": 10,
+          "percent": 100
+        }
+      ]
+    },
+    "items.Gold": {
+      "price": 0,
+      "keptOnResurrect": false,
+      "shop": [],
+      "startsWith": [],
+      "amount": [
+        {
+          "depth": 1,
+          "amount": {
+            "min": 30,
+            "max": 59
+          }
+        },
+        {
+          "depth": 6,
+          "amount": {
+            "min": 80,
+            "max": 159
+          }
+        },
+        {
+          "depth": 11,
+          "amount": {
+            "min": 130,
+            "max": 259
+          }
+        },
+        {
+          "depth": 16,
+          "amount": {
+            "min": 180,
+            "max": 359
+          }
+        },
+        {
+          "depth": 21,
+          "amount": {
+            "min": 230,
+            "max": 459
+          }
+        }
+      ]
+    },
+    "items.Honeypot": {
+      "price": 50,
+      "keptOnResurrect": false,
+      "shop": [],
+      "startsWith": [],
+      "bee": [
+        {
+          "depth": 1,
+          "health": 20,
+          "damage": {
+            "min": 2,
+            "max": 5
+          }
+        },
+        {
+          "depth": 6,
+          "health": 45,
+          "damage": {
+            "min": 4,
+            "max": 11
+          }
+        },
+        {
+          "depth": 11,
+          "health": 70,
+          "damage": {
+            "min": 7,
+            "max": 17
+          }
+        },
+        {
+          "depth": 16,
+          "health": 95,
+          "damage": {
+            "min": 9,
+            "max": 23
+          }
+        },
+        {
+          "depth": 21,
+          "health": 120,
+          "damage": {
+            "min": 12,
+            "max": 30
+          }
+        }
+      ]
+    },
+    "items.LloydsBeacon": {
+      "price": 0,
+      "keptOnResurrect": true,
+      "shop": [],
+      "startsWith": []
+    },
+    "items.TomeOfMastery": {
+      "price": 0,
+      "keptOnResurrect": true,
+      "shop": [],
+      "startsWith": [],
+      "classes": [
+        {
+          "heroClass": "WARRIOR",
+          "ways": [
+            "GLADIATOR",
+            "BERSERKER"
+          ],
+          "turns": 10
+        },
+        {
+          "heroClass": "MAGE",
+          "ways": [
+            "BATTLEMAGE",
+            "WARLOCK"
+          ],
+          "turns": 10
+        },
+        {
+          "heroClass": "ROGUE",
+          "ways": [
+            "ASSASSIN",
+            "FREERUNNER"
+          ],
+          "turns": 10
+        },
+        {
+          "heroClass": "HUNTRESS",
+          "ways": [
+            "SNIPER",
+            "WARDEN"
+          ],
+          "turns": 10
+        }
+      ],
+      "furyBelow": 0.4
+    },
+    "items.Torch": {
+      "price": 10,
+      "keptOnResurrect": false,
+      "shop": [
+        {
+          "depth": 21,
+          "price": 250
+        }
+      ],
+      "startsWith": [],
+      "lightTurns": 250,
+      "viewDistance": 4
+    },
+    "items.Weightstone": {
+      "price": 40,
+      "keptOnResurrect": false,
+      "shop": [
+        {
+          "depth": 6,
+          "price": 400
+        },
+        {
+          "depth": 11,
+          "price": 600
+        },
+        {
+          "depth": 16,
+          "price": 800
+        }
+      ],
+      "startsWith": [],
+      "accuracy": 1.5,
+      "delay": 0.6
+    }
+  },
+  "plants": {
+    "id": "plants.Firebloom.Seed",
+    "wardenBarkskin": 0.3333333333333333,
+    "wardenSeed": 0.2000000000000001,
+    "wardenDew": 0.20000000000000004
+  },
+  "grass": {
+    "seed": 0.05555555555555555,
+    "dew": 0.16666666666666663
+  },
+  "buffSources": [
+    {
+      "buff": "actors.buffs.Burning",
+      "from": "items.food.MysteryMeat",
+      "turns": {
+        "min": 8,
+        "max": 8
+      },
+      "chance": 0.2,
+      "sampled": false,
+      "condition": null,
+      "strength": null,
+      "byLevel": null
+    },
+    {
+      "buff": "actors.buffs.Roots",
+      "from": "items.food.MysteryMeat",
+      "turns": {
+        "min": 10,
+        "max": 10
+      },
+      "chance": 0.2,
+      "sampled": false,
+      "condition": null,
+      "strength": null,
+      "byLevel": null
+    },
+    {
+      "buff": "actors.buffs.Poison",
+      "from": "items.food.MysteryMeat",
+      "turns": null,
+      "chance": 0.2,
+      "sampled": false,
+      "condition": {
+        "draft": "misc-items",
+        "key": "byHealthPoison"
+      },
+      "strength": null,
+      "byLevel": null
+    },
+    {
+      "buff": "actors.buffs.Slow",
+      "from": "items.food.MysteryMeat",
+      "turns": {
+        "min": 10,
+        "max": 10
+      },
+      "chance": 0.2,
+      "sampled": false,
+      "condition": null,
+      "strength": null,
+      "byLevel": null
+    },
+    {
+      "buff": "actors.buffs.Invisibility",
+      "from": "items.food.FrozenCarpaccio",
+      "turns": {
+        "min": 15,
+        "max": 15
+      },
+      "chance": 0.2,
+      "sampled": false,
+      "condition": null,
+      "strength": null,
+      "byLevel": null
+    },
+    {
+      "buff": "actors.buffs.Barkskin",
+      "from": "items.food.FrozenCarpaccio",
+      "turns": null,
+      "chance": 0.2,
+      "sampled": false,
+      "condition": {
+        "draft": "misc-items",
+        "key": "byHealthBarkskin"
+      },
+      "strength": null,
+      "byLevel": null
+    },
+    {
+      "buff": "actors.buffs.Invisibility",
+      "from": "items.quest.PhantomFish",
+      "turns": {
+        "min": 15,
+        "max": 15
+      },
+      "chance": 1,
+      "sampled": false,
+      "condition": null,
+      "strength": null,
+      "byLevel": null
+    },
+    {
+      "buff": "actors.buffs.Paralysis",
+      "from": "items.Bomb",
+      "turns": {
+        "min": 2,
+        "max": 2
+      },
+      "chance": 1,
+      "sampled": false,
+      "condition": {
+        "draft": "misc-items",
+        "key": "bombSurvivor"
+      },
+      "strength": null,
+      "byLevel": null
+    },
+    {
+      "buff": "actors.buffs.Light",
+      "from": "items.Torch",
+      "turns": {
+        "min": 250,
+        "max": 250
+      },
+      "chance": 1,
+      "sampled": false,
+      "condition": null,
+      "strength": null,
+      "byLevel": null
+    },
+    {
+      "buff": "actors.buffs.Fury",
+      "from": "items.TomeOfMastery",
+      "turns": null,
+      "chance": 1,
+      "sampled": false,
+      "condition": {
+        "draft": "misc-items",
+        "key": "tomeFury"
+      },
+      "strength": null,
+      "byLevel": null
+    },
+    {
+      "buff": "actors.buffs.Burning",
+      "from": "plants.Firebloom.Seed",
+      "turns": {
+        "min": 8,
+        "max": 8
+      },
+      "chance": 1,
+      "sampled": false,
+      "condition": null,
+      "strength": null,
+      "byLevel": null
+    },
+    {
+      "buff": "actors.buffs.Frost",
+      "from": "plants.Icecap.Seed",
+      "turns": {
+        "min": 5,
+        "max": 7.5
+      },
+      "chance": 1,
+      "sampled": false,
+      "condition": null,
+      "strength": null,
+      "byLevel": null
+    },
+    {
+      "buff": "actors.buffs.Poison",
+      "from": "plants.Sorrowmoss.Seed",
+      "turns": {
+        "min": 4,
+        "max": 16
+      },
+      "chance": 1,
+      "sampled": false,
+      "condition": {
+        "draft": "misc-items",
+        "key": "byDepth"
+      },
+      "strength": null,
+      "byLevel": null
+    },
+    {
+      "buff": "actors.buffs.Vertigo",
+      "from": "plants.Dreamweed.Seed",
+      "turns": {
+        "min": 10,
+        "max": 10
+      },
+      "chance": 1,
+      "sampled": false,
+      "condition": null,
+      "strength": null,
+      "byLevel": null
+    },
+    {
+      "buff": "plants.Sungrass.Health",
+      "from": "plants.Sungrass.Seed",
+      "turns": null,
+      "chance": 1,
+      "sampled": false,
+      "condition": {
+        "draft": "misc-items",
+        "key": "untilMoved"
+      },
+      "strength": null,
+      "byLevel": null
+    },
+    {
+      "buff": "plants.Earthroot.Armor",
+      "from": "plants.Earthroot.Seed",
+      "turns": null,
+      "chance": 1,
+      "sampled": false,
+      "condition": {
+        "draft": "misc-items",
+        "key": "untilMoved"
+      },
+      "strength": null,
+      "byLevel": null
+    },
+    {
+      "buff": "actors.buffs.Roots",
+      "from": "plants.Rotberry.Seed",
+      "turns": {
+        "min": 3,
+        "max": 3
+      },
+      "chance": 1,
+      "sampled": false,
+      "condition": null,
+      "strength": null,
+      "byLevel": null
+    },
+    {
+      "buff": "actors.buffs.Barkskin",
+      "from": "plants.Sungrass.Seed",
+      "turns": null,
+      "chance": 1,
+      "sampled": false,
+      "condition": {
+        "draft": "misc-items",
+        "key": "wardenAnyPlant"
+      },
+      "strength": null,
+      "byLevel": null
+    }
+  ]
+}
