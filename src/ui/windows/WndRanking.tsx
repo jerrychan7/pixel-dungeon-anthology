@@ -20,6 +20,7 @@ import { Isolated } from '../widgets/Isolated';
 import { ItemSlot } from '../widgets/ItemSlot';
 import { Tabs } from '../widgets/Tabs';
 import { BadgesList } from './BadgesList';
+import { WindowSize } from './WindowSize';
 import './windows.css';
 
 const tabs = () => [
@@ -61,6 +62,7 @@ export function WndRanking(props: {
       selected={selected()}
       onSelect={setSelected}
     >
+      <WindowSize of="WndRanking" />
       <div class="pd-ranking">
         <Switch>
           <Match when={selected() === 0}>

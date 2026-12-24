@@ -6,12 +6,14 @@ import { Icon } from '../widgets/Icon';
 import { IconTitle } from '../widgets/IconTitle';
 import { HighlightedText } from '../widgets/HighlightedText';
 import { terrainRect } from './info-layout';
+import { WindowSize } from './WindowSize';
 import './windows.css';
 
 export function WndInfoCell(props: { view: Extract<CellView, { readonly kind: 'terrain' }> }) {
   const icon = () => terrainRect(props.view.tiles, props.view.water, props.view.tile);
   return (
     <>
+      <WindowSize of="WndInfoCell" />
       <IconTitle
         icon={<Show when={icon()}>{(rect) => <Icon rect={rect()} />}</Show>}
         title={props.view.title}

@@ -7,11 +7,13 @@ import type { JournalEntry } from '@logic/queries/windows';
 import { For } from 'solid-js';
 import { Icon } from '../widgets/Icon';
 import { ScrollList } from '../widgets/ScrollList';
+import { WindowSize } from './WindowSize';
 import './windows.css';
 
 export function WndJournal(props: { entries: readonly JournalEntry[] }) {
   return (
     <>
+      <WindowSize of="WndJournal" />
       <h2 class="pd-title pd-centered">{t('WndJournal.title')}</h2>
       <ScrollList label={t('WndJournal.title')}>
         <ul class="pd-rows pd-journal">

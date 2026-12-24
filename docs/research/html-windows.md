@@ -4,7 +4,7 @@
 
 窗口按钮里的规则已经写在[写在窗口和场景里的规则](rules-in-windows-and-scenes.md)，本文只写显示什么、数据从哪来、点了调用什么、什么时候关。界面和逻辑怎样来往见[两边各实现什么](logic-to-view-calls.md#两边各实现什么)。
 
-原版的尺寸都按缩放之前的像素写，只当排版的参考：文字换行、按钮宽度、滚动都交给 CSS，不照搬坐标计算。
+原版的尺寸都按缩放之前的像素写。窗口的宽高和列表的行高照原版，见[窗口的大小](#窗口的大小)；窗口里面的文字换行、按钮宽度、滚动交给 CSS，不照搬坐标计算。
 
 ## 窗口的共同行为
 
@@ -16,6 +16,23 @@
 - 窗口打开时登记按键监听，关掉时取消。收到任何键都拦住下面的窗口和页面，所以几层窗口叠着时只有最上面的收到。[Window.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/Window.java#onSignal,destroy)
 - `hide` 直接关掉；返回键走 `onBackPressed`，默认就是 `hide`；菜单键默认没有作用。[Window.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/Window.java#hide,onBackPressed,onMenuPressed)
 - 外框的图有九种，都取自同一张图，切成九宫格：中间拉伸，四角不变形。[Chrome.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Chrome.java#Chrome,Type,TOAST,TOAST_TR,WINDOW,BUTTON,TAG,SCROLL,TAB_SET,TAB_SELECTED,TAB_UNSELECTED,get) 对应 CSS 的 `border-image`。`TOAST` 没有地方使用。
+
+### 窗口的大小
+
+原版每个窗口调用 `Window.resize` 给出内容区的宽高，外框的边另外加上。[Window.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/Window.java#resize) 网页版的外框宽高写的是连边在内的长度，所以比原版的数大左右、上下两条边（各 7）。数值写在 `src/ui/windows/windows.css` 开头，每个窗口内容里的 `WindowSize` 标出按哪一个窗口定；背包的宽在 `src/ui/windows/bag-layout.ts`。
+
+- **横竖屏。** 原版按 `PixelDungeon.landscape()` 在两套尺寸里选的有日志簿、图鉴、背包、消息窗口、带标题的说明窗口和任务对话，别的窗口只有一套。网页版按页面是不是宽大于高选。
+- **固定宽高。** 日志簿、图鉴、排行榜里的一局高度固定：内容少时窗口也这么高，空的日志簿也是；内容多时在里面滚动。[WndJournal.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndJournal.java#WndJournal,WIDTH,HEIGHT_P,HEIGHT_L) [WndCatalogus.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndCatalogus.java#WndCatalogus,WIDTH_P,HEIGHT_P,WIDTH_L,HEIGHT_L) [WndRanking.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndRanking.java#WIDTH,HEIGHT) 日志簿和图鉴一行高 `ITEM_HEIGHT`，行之间不留空。[WndJournal.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndJournal.java#ITEM_HEIGHT) [WndCatalogus.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndCatalogus.java#ITEM_HEIGHT)
+- **固定宽、高跟着内容。** 菜单、设置、挑战、英雄、物品、查看地形和植物、各种带按钮的对话、任务对话、带标题的说明。宽是各自的 `WIDTH`（或 `WIDTH_P`、`WIDTH_L`）。
+- **宽跟着内容，有上限。** 消息窗口、徽章说明、职业窗口：原版量出文字实际占的宽度再定窗口，`WIDTH` 只是换行的宽度。[WndMessage.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndMessage.java#WndMessage,WIDTH_P,WIDTH_L,MARGIN) [WndBadge.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBadge.java#WndBadge,WIDTH,MARGIN) [WndClass.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndClass.java#WIDTH)
+- **故事窗口**的宽也跟着文字走，原版的文字都长到换行，网页版固定写它的最宽值；原版高度最多 180，网页版跟着文字长高，译文长时不裁掉字。[WndStory.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndStory.java#WndStory,WIDTH,MARGIN)
+
+和原版有意不同的地方：
+
+- 屏幕放不下时外框缩到屏幕那么大，里面滚动。原版会超出屏幕，例如 320×568 的手机上默认倍数只有 128 宽。
+- 译文放不下时加宽：标签页和语言列表按 `fit-content.ts`，挑战窗口加宽到每个名字一行放得下。
+- 译文折行时日志簿、图鉴的行更高，固定高的窗口里滚动的那一块相应变短。
+- 语言列表和开源许可是网页版才有的，宽度另定。
 
 ### 窗口开着时世界不停
 

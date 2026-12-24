@@ -10,6 +10,7 @@ import { createSignal, Show } from 'solid-js';
 import { Button } from '../widgets/Button';
 import { settingsGame } from './settings-game';
 import { WndSettings } from './WndSettings';
+import { WindowSize } from './WindowSize';
 
 export function WndGame(props: {
   heroClass: HeroClass;
@@ -26,6 +27,7 @@ export function WndGame(props: {
   const [settings, setSettings] = createSignal(false);
   const menu = () => (
     <>
+      <WindowSize of="WndGame" />
       <Show when={game !== null}>
         <Button
           onClick={() => {

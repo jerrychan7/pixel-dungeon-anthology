@@ -5,6 +5,7 @@ import type { CellView } from '@logic/queries/describe-cell';
 import { BuffIndicator } from '../hud/BuffIndicator';
 import { HighlightedText } from '../widgets/HighlightedText';
 import { IconTitle } from '../widgets/IconTitle';
+import { WindowSize } from './WindowSize';
 import './windows.css';
 
 export function WndInfoMob(props: {
@@ -14,6 +15,7 @@ export function WndInfoMob(props: {
 }) {
   return (
     <>
+      <WindowSize of="WndInfoMob" />
       <IconTitle
         icon={props.icon}
         title={props.view.title}

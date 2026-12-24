@@ -10,7 +10,7 @@ import type { BagKind, BagsView, BagView } from '@logic/queries/windows';
 export const bagColumns = (wide: boolean): 4 | 6 => (wide ? 6 : 4);
 
 /** 窗口外框的宽度，单位是原版像素，给 WindowSpec.width。 */
-export const bagWindowWidth = (wide: boolean): number => (wide ? 187 : 130);
+export const bagWindowWidth = (wide: boolean): number => (wide ? 187 : 129);
 
 export type BagSlot =
   | {

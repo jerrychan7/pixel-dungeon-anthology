@@ -13,11 +13,14 @@ import { For, Show } from 'solid-js';
 import { Button } from '../widgets/Button';
 import { HighlightedText } from '../widgets/HighlightedText';
 import { IconTitle } from '../widgets/IconTitle';
+import { type SizedAs, WindowSize } from './WindowSize';
 import './windows.css';
 
 export interface WndDialogProps {
   /** 怪物或物品的图，由打开窗口的地方画好；物品图用 ItemIcon，发光才会闪 */
   readonly icon?: JSX.Element;
+  /** 原版是 WndQuest 一类或 WndError 时写，横屏的窗口比别的问题宽 */
+  readonly from?: 'WndQuest' | 'WndError';
   /** 空字符串时不留标题的位置 */
   readonly title: string;
   readonly titleTone?: 'degraded' | 'upgraded' | 'broken' | undefined;
@@ -39,9 +42,14 @@ export function largeText(props: {
   return props.largeText === true || (props.title !== '' && props.icon === undefined);
 }
 
+// 没有图标、没有标题的是原版的 WndMessage。
+const sizedAs = (props: WndDialogProps): SizedAs =>
+  props.from ?? (props.title === '' && props.icon === undefined ? 'WndMessage' : 'WndOptions');
+
 export function WndDialog(props: WndDialogProps) {
   return (
     <>
+      <WindowSize of={sizedAs(props)} />
       <Show when={props.title !== ''}>
         <IconTitle icon={props.icon} title={props.title} tone={props.titleTone} />
       </Show>

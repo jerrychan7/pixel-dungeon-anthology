@@ -6,6 +6,7 @@ import type { TitleTone } from '@logic/queries/item-view';
 import { HighlightedText } from '../widgets/HighlightedText';
 import { IconTitle } from '../widgets/IconTitle';
 import { ItemIcon } from '../widgets/ItemIcon';
+import { WindowSize } from './WindowSize';
 import './windows.css';
 
 export function WndInfoItem(props: {
@@ -16,6 +17,7 @@ export function WndInfoItem(props: {
 }) {
   return (
     <>
+      <WindowSize of="WndInfoItem" />
       <IconTitle icon={<ItemIcon look={props.look} />} title={props.title} tone={props.titleTone} />
       <HighlightedText text={props.text} />
     </>

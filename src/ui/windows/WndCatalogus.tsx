@@ -10,6 +10,7 @@ import { Isolated } from '../widgets/Isolated';
 import { ItemIcon } from '../widgets/ItemIcon';
 import { ScrollList } from '../widgets/ScrollList';
 import { Tabs } from '../widgets/Tabs';
+import { WindowSize } from './WindowSize';
 import './windows.css';
 
 // 上次看的是哪一页，和原版的静态字段一样，整个程序记一份。
@@ -75,6 +76,7 @@ export function WndCatalogus(props: {
         setTab(index);
       }}
     >
+      <WindowSize of="WndCatalogus" />
       <h2 class="pd-title pd-centered">{t('WndCatalogus.title')}</h2>
       {/* 换页时整个列表重建，滚动回到顶上。 */}
       <Show when={tab() === 0} fallback={list(props.scrolls, t('WndCatalogus.scrolls'))}>

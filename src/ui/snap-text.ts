@@ -65,8 +65,19 @@ function firstTextRect(element: Element): DOMRect | undefined {
 
 function snap(root: Element): void {
   const elements = textElements(root);
-  // 先全部放回原处，量到的才是排版给的位置。
+  // .pd-word 是居中的多行文字里的一个词（见 Words.tsx）。右边的余地留在装这些词的那一段上，
+  // 各行就都左移一半；段落的宽度跟着文字走时，宽度里也有这一截，和没拆成词的文字一样。
+  const lines = new Set<HTMLElement>();
   for (const element of elements) {
+    const line = element.classList.contains('pd-word')
+      ? element.parentElement?.closest<HTMLElement>(':not(em)')
+      : null;
+    if (line !== null && line !== undefined) {
+      lines.add(line);
+    }
+  }
+  // 先全部放回原处，量到的才是排版给的位置。
+  for (const element of [...elements, ...lines]) {
     element.style.transform = '';
     element.style.paddingRight = '';
   }
@@ -74,10 +85,18 @@ function snap(root: Element): void {
     const style = getComputedStyle(element);
     return {
       element,
-      // .pd-word 是居中的多行文字里的一个词：整行的宽度在外层，这里只能把每个词左移一半。
       word: element.classList.contains('pd-word'),
       extra: overhang(style.fontFamily, Number.parseFloat(style.fontSize)),
       padding: Number.parseFloat(style.paddingRight),
+    };
+  });
+  const reserved = [...lines].map((line) => {
+    const style = getComputedStyle(line);
+    return {
+      line,
+      padding:
+        Number.parseFloat(style.paddingRight) +
+        overhang(style.fontFamily, Number.parseFloat(style.fontSize)),
     };
   });
   for (const { element, word, extra, padding } of measured) {
@@ -86,15 +105,17 @@ function snap(root: Element): void {
       element.style.paddingRight = `${padding + extra}px`;
     }
   }
+  for (const { line, padding } of reserved) {
+    line.style.paddingRight = `${padding}px`;
+  }
   const density = window.devicePixelRatio;
   // 按先外后里的次序：外层挪过以后，里层量到的位置已经带上了它。
-  for (const { element, word, extra } of measured) {
+  for (const { element } of measured) {
     const rect = firstTextRect(element);
     if (rect === undefined) {
       continue;
     }
-    const shift = word ? -extra / 2 : 0;
-    const x = shift + snapOffset(rect.x + shift, density);
+    const x = snapOffset(rect.x, density);
     const y = snapOffset(rect.y, density);
     if (Math.abs(x) > 0.01 || Math.abs(y) > 0.01) {
       element.style.transform = `translate(${x}px, ${y}px)`;

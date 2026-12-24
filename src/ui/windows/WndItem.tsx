@@ -9,6 +9,7 @@ import { Button } from '../widgets/Button';
 import { HighlightedText } from '../widgets/HighlightedText';
 import { IconTitle } from '../widgets/IconTitle';
 import { ItemIcon } from '../widgets/ItemIcon';
+import { WindowSize } from './WindowSize';
 import './windows.css';
 
 export function WndItem(props: {
@@ -18,6 +19,7 @@ export function WndItem(props: {
 }) {
   return (
     <>
+      <WindowSize of="WndItem" />
       <IconTitle
         icon={<ItemIcon look={props.details.item.look} />}
         title={props.details.title}

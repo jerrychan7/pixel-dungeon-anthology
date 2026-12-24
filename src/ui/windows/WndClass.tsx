@@ -7,6 +7,7 @@ import { createSignal, For, Show } from 'solid-js';
 import { HighlightedText } from '../widgets/HighlightedText';
 import { TabPage, TabPages } from '../widgets/TabPages';
 import { Tabs } from '../widgets/Tabs';
+import { WindowSize } from './WindowSize';
 import './windows.css';
 
 export function WndClass(props: {
@@ -27,6 +28,7 @@ export function WndClass(props: {
       selected={selected()}
       onSelect={setSelected}
     >
+      <WindowSize of="WndClass" />
       <TabPages>
         <TabPage shown={selected() === 0}>
           <ul class="pd-perks">

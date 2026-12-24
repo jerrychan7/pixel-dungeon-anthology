@@ -77,4 +77,5 @@ export const NOT_SCANNED: Readonly<Record<string, string>> = {
   'start-windows': '函数，打开的窗口扫过。',
   StoryPages: '按情况换成 SurfaceScene 或 AmuletScene，这两页扫过。',
   Torches: '标题页的火把图，没有文字，不能点。',
+  WindowSize: '不显示的元素，只用来让样式认出是哪一个窗口。',
 };

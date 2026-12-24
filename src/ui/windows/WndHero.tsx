@@ -12,6 +12,7 @@ import { IconTitle } from '../widgets/IconTitle';
 import { TabPage, TabPages } from '../widgets/TabPages';
 import { Tabs } from '../widgets/Tabs';
 import { heroStats, largeBuffRect } from './info-layout';
+import { WindowSize } from './WindowSize';
 import './windows.css';
 
 export function WndHero(props: {
@@ -29,6 +30,7 @@ export function WndHero(props: {
       selected={tab()}
       onSelect={setTab}
     >
+      <WindowSize of="WndHero" />
       <TabPages>
         <TabPage shown={tab() === 0}>
           <IconTitle title={props.sheet.title} />

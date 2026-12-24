@@ -1,5 +1,120 @@
 /* 各个窗口内容的样式。长度都是 --px 的倍数。 */
 
+/* 外框的大小照原版各窗口的 WIDTH、HEIGHT（见 docs/research/html-windows.md 的「窗口的大小」）。
+   原版写的是内容区，这里连外框写：左右、上下的边都各是 7，所以比原版的数大 14。
+   屏幕放不下时宽高由 .pd-window-frame 的上限缩小。横竖屏和背包一样按页面是不是宽大于高。 */
+.pd-window-frame:has([data-window='WndChallenges']) {
+  --window-width: 122;
+}
+
+.pd-window-frame:has(:is([data-window='WndJournal'], [data-window='WndCatalogus'])) {
+  --window-width: 126;
+}
+
+.pd-window-frame:has(:is([data-window='WndRanking'], [data-window='WndSettings'])) {
+  --window-width: 126;
+}
+
+.pd-window-frame:has([data-window='WndHero']) {
+  --window-width: 114;
+}
+
+.pd-window-frame:has(
+  :is(
+    [data-window='WndOptions'],
+    [data-window='WndGame'],
+    [data-window='WndItem'],
+    [data-window='WndInfoCell'],
+    [data-window='WndInfoItem'],
+    [data-window='WndInfoPlant'],
+    [data-window='WndQuest'],
+    [data-window='WndError'],
+    [data-window='WndInfoMob'],
+    [data-window='WndMessage'],
+    [data-window='WndBadge']
+  )
+) {
+  --window-width: 134;
+}
+
+.pd-window-frame:has([data-window='WndClass']) {
+  --window-width: 124;
+}
+
+/* 这几个原版的宽度跟着内容走，上面的数是最宽。译文让标签放不下时照 fit-content.ts 加宽。 */
+.pd-window-frame:has(
+    :is([data-window='WndMessage'], [data-window='WndBadge'], [data-window='WndClass'])
+  ):not(:has([data-fit])) {
+  width: fit-content;
+  max-width: min(calc(var(--px) * var(--window-width)), 100vw);
+}
+
+/* 译文一行放不下勾选框的名字时加宽到放得下，最宽到屏幕：换行会让九项在手机横屏上放不下。 */
+.pd-window-frame:has([data-window='WndChallenges']) {
+  width: max-content;
+  min-width: min(calc(var(--px) * var(--window-width)), 100vw);
+  max-width: 100vw;
+}
+
+/* 原版这两个窗口的内容四周各留 4（MARGIN）。 */
+[data-window='WndMessage'] ~ .pd-text,
+.pd-badge {
+  padding: calc(var(--px) * 4);
+}
+
+/* 固定高的窗口：内容少时也这么高，内容多时中间的列表滚动。非标签页的外框有 2 像素的余地，见
+   widgets.css。 */
+.pd-window-frame:has(> [data-window='WndJournal']) {
+  height: calc(var(--px) * 174 + 2px);
+}
+
+.pd-window-frame:has([data-window='WndCatalogus']) {
+  height: calc(var(--px) * 174);
+}
+
+.pd-window-frame:has([data-window='WndCatalogus']) > .pd-tab-panel {
+  flex: 1;
+}
+
+.pd-window-frame:has([data-window='WndJournal'], [data-window='WndCatalogus']) .pd-scroll {
+  flex: 1;
+  min-height: 0;
+  max-height: none;
+}
+
+@media (orientation: landscape) {
+  .pd-window-frame:has(
+    :is(
+      [data-window='WndQuest'],
+      [data-window='WndError'],
+      [data-window='WndInfoMob'],
+      [data-window='WndMessage']
+    )
+  ) {
+    --window-width: 158;
+  }
+
+  .pd-window-frame:has([data-window='WndCatalogus']) {
+    --window-width: 142;
+    height: calc(var(--px) * 142);
+  }
+
+  .pd-window-frame:has(> [data-window='WndJournal']) {
+    height: calc(var(--px) * 158 + 2px);
+  }
+}
+
+/* 原版日志簿和图鉴一行高 18（ITEM_HEIGHT），行之间不另外留空；译文折行时行更高。 */
+.pd-window-frame:has([data-window='WndJournal'], [data-window='WndCatalogus']) .pd-rows {
+  gap: 0;
+}
+
+.pd-window-frame:has([data-window='WndJournal'], [data-window='WndCatalogus']) li,
+[data-window='WndCatalogus'] ~ .pd-scroll :is(.pd-plain-row, .pd-unknown) {
+  box-sizing: border-box;
+  min-height: calc(var(--px) * 18);
+}
+
 .pd-bag {
   display: grid;
   grid-template-columns: repeat(var(--columns, 4), calc(var(--px) * 28));
@@ -293,7 +408,9 @@
   display: flex;
   flex-direction: column;
   gap: calc(var(--px) * 4);
-  min-height: calc(var(--px) * 134);
+  /* 原版的 WndRanking 固定高 134，译文放不下时在里面滚动。 */
+  height: calc(var(--px) * 134);
+  overflow: hidden auto;
 }
 
 .pd-ranking .pd-scroll {

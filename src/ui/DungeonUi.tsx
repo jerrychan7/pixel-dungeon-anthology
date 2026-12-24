@@ -81,6 +81,8 @@ function dialog(data: DataOf<'dialog'>): JSX.Element {
   return (
     <WndDialog
       icon={dialogIcon(question.icon)}
+      // 带角色图的问题只有任务角色问，原版都是 WndQuest 一类。
+      from={question.icon !== null && 'char' in question.icon ? 'WndQuest' : undefined}
       title={question.title}
       titleTone={question.titleTone}
       text={question.text}

@@ -19,6 +19,7 @@ import { t } from './i18n';
 import { languageLabel } from './language-label';
 import type { SettingsGame } from './settings-game';
 import { steppedZoom, zoomButtons, zoomOffset } from './settings-state';
+import { WindowSize } from './WindowSize';
 import './windows.css';
 
 function Zoom(props: { game: SettingsGame }) {
@@ -162,6 +163,7 @@ export function WndSettings(props: { game?: SettingsGame | undefined }) {
         list = element;
       }}
     >
+      <WindowSize of="WndSettings" />
       <Show when={props.game} fallback={<TitleOptions />}>
         {(game) => <Zoom game={game()} />}
       </Show>

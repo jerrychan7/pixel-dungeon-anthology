@@ -8,6 +8,7 @@ import { WndDialog } from './WndDialog';
 export function WndError(props: { message: string }) {
   return (
     <WndDialog
+      from="WndError"
       icon={<Icon rect={Icons.WARNING} />}
       title={t('WndError.title')}
       text={props.message}
