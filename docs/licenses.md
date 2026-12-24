@@ -160,7 +160,7 @@ Remixed Dungeon 的关于页另按语言列了译者（`AboutScene_Translation_N
 | bee.png | `a270bcaf6b9415a952b0e26d801c1a1cca0805dd1faee96a7ce9e488123c4f8b` |
 | blacksmith.png | `e5791bbb22d778edff54560488e702ae85db8269b8bfb5747dbfffa86d2b9793` |
 | brute.png | `e3445b0550296668e4f2cf04b5adc305e97ed9d100439ddf2e1fcb7960ad37da` |
-| buffs.png | `b03831e7b1a5781d84fdda0615da090001d7bfc2841d8f3a3ab45cae37ecfc17` |
+| buffs.png | `0eafd6717de41495122e94797cf43edda134406e5bb2744bc6f1637085df2ac5` |
 | burning_fist.png | `4d13e046c8586a003dcd81b26cdba1886a2f275e125775586ebf7ced7c057bfb` |
 | chrome.png | `e19e665b146657ecf87a80a48b6b8899dc66c363f191847c46231aa18b07f0d9` |
 | crab.png | `2f9606f161913812cec4d0a364c568c8dc0172e2ca3d42fbbe74736fa23d5387` |
@@ -185,7 +185,7 @@ Remixed Dungeon 的关于页另按语言列了译者（`AboutScene_Translation_N
 | icons.png | `69ad1817d50b069ce5b26e36397b9a94b393a8bc456c042e7b506ce37de3fd8f` |
 | items.png | `40c03e87a425278b42ad81c638503e436daca08c8b2e16c30fb67da084243c79` |
 | king.png | `102b44f144ec535c810e5dda2543ed944d17c3217ab0754b9ebe7440be4d3afd` |
-| large_buffs.png | `1b3b8dff9b9a0ff04fbe805acbc48f0ec40cf59627b4b12a80c5ee203ebd1acb` |
+| large_buffs.png | `99f67f74654ecdb8e90f1376d98cd8c148c6d260f9a07ba5417c2df8d98465d0` |
 | larva.png | `09d4c37960dd52995cdfe491f9b6f1b878cc3e48b0482a7f6cc2305f446e076d` |
 | locked_badge.png | `f13b92350be980d1033209c3d38660666a0feb721df996ab3ebc8f014bc8865f` |
 | mage.png | `f62aa34153950aba1ffbd9a89e1c2fa7ddbb11e101cb11b2f9518b19da2de02d` |

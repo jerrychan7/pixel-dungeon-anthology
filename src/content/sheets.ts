@@ -25,7 +25,7 @@ export const SHEET_SIZES: Readonly<Record<string, readonly [width: number, heigh
   [Assets.FIREBALL]: [128, 32],
   [Assets.LOCKED]: [16, 16],
   [Assets.SPECKS]: [128, 8],
-  [Assets.BUFFS_LARGE]: [256, 32],
+  [Assets.BUFFS_LARGE]: [128, 128],
   [Assets.PLANTS]: [128, 16],
   [Assets.TILES_SEWERS]: [256, 64],
   [Assets.TILES_PRISON]: [256, 64],

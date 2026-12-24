@@ -21,8 +21,9 @@ describe('英雄窗口和查看窗口的数据', () => {
     ]);
   });
 
-  it('大状态图标一行 16 个', () => {
-    expect(largeBuffRect(BuffIcon.LIGHT)).toMatchObject({ x: 96, y: 16, width: 16 });
+  it('大状态图标一行 8 个', () => {
+    expect(largeBuffRect(BuffIcon.LIGHT)).toMatchObject({ x: 96, y: 32, width: 16 });
+    expect(largeBuffRect(BuffIcon.DISGUISE)).toMatchObject({ x: 0, y: 64 });
   });
 
   it('水用水面贴图，别的地形按编号切地砖图', () => {

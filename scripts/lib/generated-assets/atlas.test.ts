@@ -54,7 +54,8 @@ describe.skipIf(encoder === null)('生成的大图', () => {
   });
 
   test.runIf(MEASURED)('体积没有变大', () => {
-    expect(webp.length).toBeLessThan(133_000);
+    // 上限跟着素材走：换成 1.9.2a 的状态图标以后是 134196 字节。
+    expect(webp.length).toBeLessThan(135_000);
   });
 
   test('归它的路径它认得', () => {

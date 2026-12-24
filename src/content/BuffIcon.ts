@@ -1,4 +1,5 @@
 // 对应 [BuffIndicator.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/BuffIndicator.java#NONE,MIND_VISION,LEVITATION,FIRE,POISON,PARALYSIS,HUNGER,STARVATION,SLOW,OOZE,AMOK,TERROR,ROOTS,INVISIBLE,SHADOWS,WEAKNESS,FROST,BLINDNESS,COMBO,FURY,HEALING,ARMOR,HEART,LIGHT,CRIPPLE,BARKSKIN,IMMUNITY,BLEEDING,MARK,DEFERRED,VERTIGO,RAGE,SACRIFICE)。
+// 1.9.2a 的改动见 [BuffIndicator.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/ui/BuffIndicator.java#DISGUISE)。
 // 这里只有状态图标的编号，也就是图标在图片里的序号。画图标的那一半在界面。
 
 export class BuffIcon {
@@ -37,4 +38,5 @@ export class BuffIcon {
   static readonly VERTIGO = 29;
   static readonly RAGE = 30;
   static readonly SACRIFICE = 31;
+  static readonly DISGUISE = 32;
 }
