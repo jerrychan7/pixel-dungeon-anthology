@@ -3,7 +3,7 @@ import type { en } from './en';
 
 export default {
   Hub: {
-    title: 'Pixel Dungeon Verzameling: webeditie',
+    title: 'Pixel Dungeon Anthology: webeditie',
     description: 'Een onofficiële webverzameling van Pixel Dungeon en zijn varianten.',
     language: 'Taal',
     unreviewed: 'Deels niet nagekeken door een moedertaalspreker',

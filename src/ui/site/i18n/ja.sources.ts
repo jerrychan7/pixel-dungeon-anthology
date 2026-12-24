@@ -10,9 +10,7 @@ export default {
   'Hub.sourceCode': { own: '自译，未经母语者审校' },
   'Hub.licenses': { own: '自译，未经母语者审校' },
   'Hub.unofficial': { own: '自译，未经母语者审校' },
-  'PixelDungeon.name': {
-    own: '游戏界面里是英文原名；术语对照表要求 dungeon 写成ダンジョン；自译，未经母语者审校',
-  },
+  'PixelDungeon.name': { own: '自译，未经母语者审校' },
   'PixelDungeon.play': ['shattered', 'scenes.titlescene.play'],
   'PixelDungeon.portedFrom': { own: '自译，未经母语者审校' },
 } satisfies TranslationSources<typeof en>;

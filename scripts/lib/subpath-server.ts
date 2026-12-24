@@ -1,4 +1,4 @@
-// 检查打包产物用的静态服务器：只回子目录下的文件，别的路径一律 404，缓存头给得和 GitHub Pages 上的项目页差不多。
+// 检查打包产物用的静态服务器：只回子目录下的文件，别的路径一律返回 404 和 404.html，缓存头给得和 GitHub Pages 上的项目页差不多。
 // check-subpath.ts 和 check-offline.ts 用。新写的。
 
 import { existsSync, readFileSync, statSync } from 'node:fs';
@@ -62,6 +62,16 @@ function fileAt(directory: string, path: string): string | null {
   return existsSync(file) ? file : null;
 }
 
+/** 和 GitHub Pages 一样：没有的网址回部署根的 404.html，状态仍是 404。 */
+function notFound(directory: string, response: ServerResponse): void {
+  const page = join(directory, '404.html');
+  if (!existsSync(page)) {
+    response.writeHead(404).end();
+    return;
+  }
+  response.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' }).end(readFileSync(page));
+}
+
 export function serve(deployment: Deployment): Server {
   return createServer((request, response) => {
     const { directory } = deployment;
@@ -72,7 +82,7 @@ export function serve(deployment: Deployment): Server {
     const path = decodeURIComponent((request.url ?? '').split('?')[0] ?? '');
     const file = fileAt(directory, path);
     if (file === null) {
-      response.writeHead(404).end();
+      notFound(directory, response);
       return;
     }
     if (file === 'slash') {

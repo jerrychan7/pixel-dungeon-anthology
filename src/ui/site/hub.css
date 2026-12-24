@@ -170,6 +170,16 @@
   background-size: 100% 100%;
 }
 
+/* 图标的图案在 16 像素见方的框里偏上 1.5 个像素，往下挪到和文字对齐。阿拉伯语字体的字本身偏上，不挪。 */
+.hub-icon {
+  position: relative;
+  top: calc(var(--px) * 1.5);
+}
+
+.hub:lang(ar) .hub-icon {
+  top: 0;
+}
+
 .hub-footer {
   gap: 4px;
   margin-block-start: 24px;

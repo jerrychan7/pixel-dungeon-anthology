@@ -3,7 +3,7 @@ import type { en } from './en';
 
 export default {
   Hub: {
-    title: 'Pixel Dungeon gyűjtemény: webes kiadás',
+    title: 'Pixel Dungeon Anthology: Web Edition',
     description: 'A Pixel Dungeon és változatai nem hivatalos webes gyűjteménye.',
     language: 'Nyelv',
     unreviewed: 'Részben anyanyelvi lektorálás nélkül',

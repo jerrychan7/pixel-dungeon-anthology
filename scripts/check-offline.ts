@@ -18,6 +18,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { Browser, BrowserContext, Page } from 'playwright';
 import { OFFLINE_ENABLED } from '../src/shared/offline.ts';
+import { checkHubShown, checkNoProblems, watchPage } from './lib/hub-check.ts';
 import { check, type Deployment, TIMEOUT } from './lib/subpath-server.ts';
 import { writeWorker } from './offline.plugin.ts';
 
@@ -121,14 +122,18 @@ async function startGame(page: Page): Promise<void> {
 async function offlinePlay(browser: Browser, base: string, deployment: Deployment): Promise<void> {
   const context = await browser.newContext({ locale: 'zh-CN' });
   const first = await open(context, gameOf(base));
-  await waitCached(first, FIRST_VISIT);
+  // 首页的脚本和字体在装 service worker 时存下，没打开过首页也有。
+  await waitCached(first, [...FIRST_VISIT, 'assets/hub-', 'fonts/hub-zh-Hans-']);
   await first.close();
   deployment.down = true;
 
   // 只打开过游戏页，断网时首页也打得开，从首页点得进游戏。
   const hub = await context.newPage();
   hub.setDefaultTimeout(TIMEOUT);
+  const problems = watchPage(hub);
   await hub.goto(base);
+  await checkHubShown(hub, 'zh-Hans');
+  checkNoProblems(problems);
   await hub.locator('a[href="original/"]').click();
   await hub.locator('.pd-title-page').waitFor();
   await hub.close();

@@ -3,7 +3,7 @@ import type { en } from './en';
 
 export default {
   Hub: {
-    title: 'Pixel Dungeon-samlingen: webbutgåvan',
+    title: 'Pixel Dungeon Anthology: webbutgåvan',
     description: 'En inofficiell webbsamling med Pixel Dungeon och dess varianter.',
     language: 'Språk',
     unreviewed: 'Delvis inte granskad av någon med språket som modersmål',

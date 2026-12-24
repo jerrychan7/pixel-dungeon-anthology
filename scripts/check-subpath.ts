@@ -1,7 +1,8 @@
 // 把打包产物放在一个子目录下，用无头 Chrome 打开走一遍，查有没有取不到的文件。部署前必须过。新写的。
 // 用法：先 pnpm run build，再 pnpm run check:subpath。浏览器的选法和界面测试一样，见 docs/conventions/ui-testing.md。
 // VITE_SOURCE_REF 要和打包时设的一样。
-// 首页另查：打开它不下载游戏。
+// 首页另查：打开它不下载游戏；脚本起了作用（换成浏览器的语言、原版外框和字体）；换了语言后进游戏是同一种。
+// 不存在的网址另查：回的是 404.html。
 // 服务器见 lib/subpath-server.ts。断网能不能玩、发布新版本以后怎样换，见 check-offline.ts。
 // 另查浏览器缓存着旧版游戏页、它指的脚本已经被删掉时页面怎么办，见 original/index.html 里的处理。
 
@@ -9,8 +10,9 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { type Browser, chromium, type Page } from 'playwright';
 import { LICENSE_GROUPS, PROJECT_LICENSE } from '../src/shared/license-list.ts';
-import { LICENSES_PATH, sourceUrl } from '../src/shared/project-url.ts';
+import { LICENSES_PATH, SITE_URL, sourceUrl } from '../src/shared/project-url.ts';
 import { checkOffline } from './check-offline.ts';
+import { checkHubShown, checkNoProblems, watchPage } from './lib/hub-check.ts';
 import { check, type Deployment, listen, PREFIX, TIMEOUT } from './lib/subpath-server.ts';
 import { wantsBundled } from './lib/test-browser.ts';
 
@@ -161,31 +163,45 @@ async function walk(page: Page, base: string, requested: readonly string[]): Pro
   );
 }
 
-/**
- * 打开首页：不下载游戏的脚本、大图、声音和词条，不注册 service worker，链接能进游戏。
- * 不带结尾斜杠的地址要转到带斜杠的。
- */
-async function hub(browser: Browser, base: string): Promise<void> {
-  const context = await browser.newContext({ locale: 'en-US' });
-  const page = await context.newPage();
-  page.setDefaultTimeout(TIMEOUT);
-  const requested: string[] = [];
-  page.on('request', (request) => requested.push(new URL(request.url()).pathname));
-  await page.goto(base);
-  await icons(page, base);
-  const name = await page.title();
-  check(name === 'Pixel Dungeon Anthology: Web Edition', `首页的标题是 ${name}`);
+/** 首页不该请求的文件。位图字体、首页自己的字体和语言名字的字体可以。 */
+const GAME_FILES =
+  /\/(original-assets\/(?!font[^/]*\.woff2$)|assets\/(original|lang)-|fonts\/(?!hub-|names-)|languages\.json$|sw\.js$)|\.(mp3|pack)$/;
+
+/** 页面脚本要取的文件都取完后，查有没有游戏的文件，有没有注册 service worker。 */
+async function checkHubAlone(page: Page, requested: readonly string[]): Promise<void> {
   // 页面脚本要取文件、注册 service worker 的话，这段时间里会发出来。
   await page.waitForLoadState('networkidle');
   await page.waitForTimeout(1000);
-  const game =
-    /\/(original-assets\/|assets\/(original|lang)-|languages\.json$|sw\.js$)|\.(mp3|pack)$/;
-  const loaded = requested.filter((path) => game.test(path));
+  const loaded = requested.filter((path) => GAME_FILES.test(path));
   check(loaded.length === 0, `首页请求了游戏的文件：${loaded.join('、')}`);
   const registered = await page.evaluate(
     async () => (await navigator.serviceWorker.getRegistrations()).length,
   );
   check(registered === 0, '首页注册了 service worker。');
+}
+
+async function openHub(browser: Browser, locale: string) {
+  const context = await browser.newContext({ locale });
+  const page = await context.newPage();
+  page.setDefaultTimeout(TIMEOUT);
+  const requested: string[] = [];
+  page.on('request', (request) => requested.push(new URL(request.url()).pathname));
+  const problems = watchPage(page);
+  return { context, page, requested, problems };
+}
+
+/**
+ * 打开首页：不下载游戏的脚本、大图、声音和词条，不注册 service worker，链接能进游戏。
+ * 不带结尾斜杠的地址要转到带斜杠的。
+ */
+async function hub(browser: Browser, base: string): Promise<void> {
+  const { context, page, requested, problems } = await openHub(browser, 'en-US');
+  await page.goto(base);
+  await icons(page, base);
+  const name = await page.title();
+  check(name === 'Pixel Dungeon Anthology: Web Edition', `首页的标题是 ${name}`);
+  await checkHubAlone(page, requested);
+  checkNoProblems(problems);
 
   await page.locator('a[href="original/"]').click();
   await page.locator('.pd-title-page').waitFor();
@@ -194,6 +210,52 @@ async function hub(browser: Browser, base: string): Promise<void> {
   await page.locator('.pd-title-page').waitFor();
   check(page.url() === `${base}original/?keep=1`, `不带斜杠的地址打开后是 ${page.url()}`);
   await context.close();
+}
+
+/** 非英语的浏览器打开首页，再换一种语言进游戏。 */
+async function translatedHub(browser: Browser, base: string): Promise<void> {
+  const { context, page, requested, problems } = await openHub(browser, 'zh-CN');
+  await page.goto(base);
+  await checkHubShown(page, 'zh-Hans');
+  await checkHubAlone(page, requested);
+  check(
+    requested.some((path) => path.includes('/fonts/hub-zh-Hans-')),
+    '首页没有取自己的中文字体。',
+  );
+
+  await page.locator('.hub-lang').click();
+  await page.locator('.hub-list button[lang="ja"]').click();
+  await checkHubShown(page, 'ja');
+  await checkHubAlone(page, requested);
+  checkNoProblems(problems);
+  await page.locator('a[href="original/"]').click();
+  await page.locator('.pd-title-page').waitFor();
+  const inGame = await page.evaluate(() => document.documentElement.lang);
+  check(inGame === 'ja', `首页选了日语，游戏里是 ${inGame}`);
+  await context.close();
+}
+
+/** 打开不存在的网址，回的是部署根的 404.html：有回首页的链接，不再取别的文件。 */
+async function missingPage(browser: Browser, base: string): Promise<void> {
+  const page = await browser.newPage({ locale: 'en-US' });
+  page.setDefaultTimeout(TIMEOUT);
+  const requested: string[] = [];
+  const errors: string[] = [];
+  page.on('request', (request) => {
+    if (!request.url().startsWith('data:')) requested.push(request.url());
+  });
+  page.on('pageerror', (error) => errors.push(error.message));
+  const address = `${base}original/no/such/page`;
+  const response = await page.goto(address);
+  check(response?.status() === 404, `不存在的网址返回了 ${response?.status()}`);
+  const heading = await page.locator('h1').textContent();
+  check(heading === 'Page not found', `404 页面的标题是 ${heading}`);
+  const link = await page.locator('a').getAttribute('href');
+  check(link === SITE_URL, `404 页面的链接指到了 ${link}`);
+  await page.waitForLoadState('networkidle');
+  check(requested.length === 1, `404 页面还请求了：${requested.slice(1).join('、')}`);
+  check(errors.length === 0, `404 页面抛错：${errors.join('\n')}`);
+  await page.close();
 }
 
 /** 页面先拿到旧版的游戏页：能自己换到新版；一直拿到旧版时停下来提示，点重试能进去。 */
@@ -265,6 +327,8 @@ async function main(): Promise<void> {
     });
     try {
       await hub(browser, base);
+      await translatedHub(browser, base);
+      await missingPage(browser, base);
       await walk(page, base, requested);
       await staleEntry(browser, base, deployment);
       await checkOffline(browser, base, deployment);

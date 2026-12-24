@@ -3,7 +3,7 @@ import type { en } from './en';
 
 export default {
   Hub: {
-    title: 'Antologi Pixel Dungeon: Edisi Web',
+    title: 'Pixel Dungeon Anthology: Edisi Web',
     description: 'Koleksi web tidak rasmi bagi Pixel Dungeon dan variannya.',
     language: 'Bahasa',
     unreviewed: 'Sebahagian belum disemak penutur asli',

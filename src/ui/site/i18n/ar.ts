@@ -3,7 +3,7 @@ import type { en } from './en';
 
 export default {
   Hub: {
-    title: 'مختارات Pixel Dungeon: إصدار الويب',
+    title: 'Pixel Dungeon Anthology: نسخة الويب',
     description: 'مجموعة ويب غير رسمية تضم Pixel Dungeon ونسخها المعدلة.',
     language: 'اللغة',
     unreviewed: 'لم يراجع بعضها متحدث أصلي',

@@ -3,7 +3,7 @@ import type { en } from './en';
 
 export default {
   Hub: {
-    title: 'Pixel Dungeon Derlemesi: Web Sürümü',
+    title: 'Pixel Dungeon Anthology: Web Sürümü',
     description: 'Pixel Dungeon ve türevlerinin gayriresmî web derlemesi.',
     language: 'Dil',
     unreviewed: 'Bir kısmını anadili konuşan biri incelemedi',

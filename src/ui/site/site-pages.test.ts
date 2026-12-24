@@ -57,6 +57,7 @@ describe('404.html', () => {
 });
 
 test.each([
+  ['Hub.title', 'ui', 'App.pageTitle'],
   ['Hub.language', 'ui/windows', 'Language.label'],
   ['Hub.unreviewed', 'ui/windows', 'Language.unreviewed'],
   ['Hub.close', 'ui', 'App.close'],
@@ -74,9 +75,7 @@ test.each([
     }
     return node;
   };
-  // 日语界面里游戏名是英文原名，术语对照表要求新写的词条把 dungeon 写成ダンジョン。
-  const codes = LANGUAGE_CODES.filter((code) => !(mine === 'PixelDungeon.name' && code === 'ja'));
-  for (const code of codes) {
+  for (const code of LANGUAGE_CODES) {
     const game = await lookup(`${dir}/i18n/${code}.ts`, theirs);
     expect(typeof game).toBe('string');
     expect([code, await lookup(`ui/site/i18n/${code}.ts`, mine)]).toEqual([code, game]);

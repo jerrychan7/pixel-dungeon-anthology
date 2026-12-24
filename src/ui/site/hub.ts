@@ -49,6 +49,17 @@ const DESIGN_WIDTH = 150;
 /** 宽屏上一个原版像素最多这么多 CSS 像素。 */
 const LARGEST_PIXEL = 3;
 
+/** 打开首页时最多为像素字体等这么久（毫秒），到时间先用后备字体显示译文。 */
+const FONT_WAIT = 2000;
+
+/** 字体载完、载入失败或者等够时间后返回。 */
+function settled(faces: readonly FontFace[]): Promise<unknown> {
+  return Promise.race([
+    Promise.allSettled(faces.map((face) => face.load())),
+    new Promise((done) => setTimeout(done, FONT_WAIT)),
+  ]);
+}
+
 /** 窗口宽 width 个 CSS 像素时的界面倍数：一个原版像素是几个屏幕像素。 */
 export function hubZoom(width: number, density: number): number {
   const fit = Math.floor((width * density) / DESIGN_WIDTH);
@@ -129,7 +140,13 @@ export function startHub(): () => void {
     );
   };
 
-  const refresh = (search: string) => {
+  // 页面现在按哪个存着的设置显示的。另一个标签页改了设置时和它比。
+  let seen = appSettings.language();
+  // 第几次换语言。等字体的那一次，等到时已经又换过就不再做。
+  let turn = 0;
+
+  // waitForFont 为 true 时等像素字体到了再换文字：先换文字、字体后到，版面要跳两次。
+  const refresh = (search: string, waitForFont = false) => {
     const choice = chooseLanguage(
       search,
       appSettings,
@@ -146,18 +163,34 @@ export function startHub(): () => void {
     const { language } = choice;
     const messages =
       language === 'en' || language === 'test' ? {} : { 'ui/site': MESSAGES[language] };
-    useLanguage(language, messages, root);
-    root.dir = textDirection();
+    seen = appSettings.language();
     dropPixelFonts();
     pixel = addPixelFonts(language);
-    translate();
-    fit();
+    turn += 1;
+    const mine = turn;
+    const show = () => {
+      if (mine !== turn || signal.aborted) {
+        return;
+      }
+      useLanguage(language, messages, root);
+      root.dir = textDirection();
+      translate();
+      fit();
+    };
+    if (waitForFont && pixel.length > 0) {
+      fit();
+      void settled(pixel).then(show);
+    } else {
+      show();
+    }
   };
 
   const choiceButton = (code: LanguageCode, noteId: string): HTMLButtonElement => {
     const item = document.createElement('button');
     item.type = 'button';
     item.classList.add('hub-button', 'frame--button');
+    // 读屏软件念按钮的 aria-label 时按按钮的语言念。
+    item.lang = code;
     const name = document.createElement('bdi');
     name.className = 'hub-name';
     name.lang = code;
@@ -223,13 +256,24 @@ export function startHub(): () => void {
     },
     { signal },
   );
+  // 另一个标签页改了语言设置。
+  window.addEventListener(
+    'storage',
+    () => {
+      if (appSettings.language() !== seen) {
+        dialog.close();
+        refresh(location.search);
+      }
+    },
+    { signal },
+  );
   window.addEventListener('resize', fit, { signal });
 
   find<HTMLAnchorElement>('.hub-source').href = sourceUrl(import.meta.env.VITE_SOURCE_REF);
   find<HTMLElement>('.hub-lang > .hub-icon').style.backgroundImage = `url("${icon}")`;
   button.hidden = false;
   document.body.classList.add('hub-scripted');
-  refresh(location.search);
+  refresh(location.search, true);
 
   // 外框图读不出来时按钮用样式表里的普通边框。
   const image = new Image();

@@ -845,6 +845,21 @@
         },
         {
           "lang": "ja",
+          "where": "ui/site:Hub.title",
+          "reason": "游戏名 Pixel Dungeon 保留原文或只是作品名的一部分"
+        },
+        {
+          "lang": "ja",
+          "where": "ui/site:Hub.description",
+          "reason": "游戏名 Pixel Dungeon 保留原文或只是作品名的一部分"
+        },
+        {
+          "lang": "ja",
+          "where": "ui/site:PixelDungeon.name",
+          "reason": "游戏名 Pixel Dungeon 保留原文或只是作品名的一部分"
+        },
+        {
+          "lang": "ja",
           "where": "ui/pages:AboutScene.edition",
           "reason": "游戏名 Pixel Dungeon 保留原文或只是作品名的一部分"
         },

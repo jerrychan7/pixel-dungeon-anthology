@@ -29,6 +29,7 @@ async function open(code?: LanguageCode): Promise<void> {
   }
   stop = startHub();
   await vi.waitFor(() => {
+    expect(document.documentElement.lang).toBe(code ?? 'en');
     expect(document.documentElement.style.getPropertyValue('--chrome-button')).not.toBe('');
   });
   await document.fonts.ready;
@@ -40,6 +41,7 @@ afterEach(() => {
   document.body.innerHTML = '';
   document.body.className = '';
   localStorage.clear();
+  document.documentElement.lang = '';
 });
 
 const element = <T extends HTMLElement = HTMLElement>(selector: string): T => {
@@ -114,7 +116,7 @@ test('在列表里选语言，存进和游戏共用的设置', async () => {
   element('.hub-list bdi[lang="zh-Hans"]').click();
   expect(element<HTMLDialogElement>('.hub-languages').open).toBe(false);
   expect(appSettings.language()).toBe('zh-Hans');
-  expect(document.title).toBe('像素地牢合集·网页版');
+  expect(document.title).toBe('Pixel Dungeon Anthology: Web Edition（像素地牢合集·网页版）');
   expect(element('[data-t="play"]').textContent).toBe('开始');
   expect(element('a[href="original/"]').textContent).toBe('开始');
   expect(element('.hub-lang').getAttribute('aria-label')).toBe('语言 (Language)');
@@ -128,6 +130,20 @@ test('从内存里恢复时重新读语言设置', async () => {
   expect(element('[data-t="play"]').textContent).toBe('Play');
   window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }));
   expect(element('[data-t="play"]').textContent).toBe('Spielen');
+});
+
+test('另一个标签页换了语言，页面跟着换', async () => {
+  await open();
+  appSettings.setLanguage('de');
+  window.dispatchEvent(new StorageEvent('storage'));
+  expect(element('[data-t="play"]').textContent).toBe('Spielen');
+});
+
+test('语言按钮上标着自己的语言', async () => {
+  await open();
+  element('.hub-lang').click();
+  const arabic = element('.hub-list button[lang="ar"]');
+  expect(arabic.getAttribute('aria-label')).toBe('العربية');
 });
 
 test('键盘焦点看得见', async () => {
