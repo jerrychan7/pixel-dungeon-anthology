@@ -73,6 +73,7 @@ export default {
     reason: '对照英文复查后修改（术语、语体、人称或错误）',
   },
   'ActionLabel.mine': { own: '自译，未经母语者审校' },
+  'ActionLabel.merge': { own: '自译，未经母语者审校' },
   'ActionLabel.zap': {
     from: ['shattered', 'items.wands.wand.ac_zap'],
     edits: [['발사한다', '발사']],

@@ -13,6 +13,8 @@ export default {
     fizzles: 'tongkatmu hanya berdesis; sepertinya muatannya habis',
     selfTarget: 'Kamu tidak bisa membidik dirimu sendiri',
     identify: 'Kamu kini cukup mengenal {item} milikmu.',
+    merged: 'kamu menggabungkan dua tongkatmu menjadi satu: {item}',
+    selectToMerge: 'Pilih tongkat untuk digabungkan',
     prompt: 'Pilih arah tembakan',
     broken: '{item} rusak',
     unknownName: 'tongkat {wood}',

@@ -14,6 +14,8 @@ export default {
     fizzles: 'tu varita chisporrotea; debe de haberse quedado sin cargas',
     selfTarget: '¡No puedes elegirte como objetivo!',
     identify: 'Ya conoces bien este objeto: {item}.',
+    merged: 'combinaste dos de tus varitas para crear una: {item}',
+    selectToMerge: 'Selecciona una varita para combinar',
     prompt: 'Escoge una dirección para disparar',
     broken: '{item} (se rompió)',
     unknownName: 'varita de {wood}',

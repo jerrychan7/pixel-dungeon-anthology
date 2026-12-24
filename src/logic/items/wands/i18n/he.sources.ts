@@ -23,6 +23,8 @@ export default {
     reason: '改成不分性别、通顺的说法',
   },
   'Wand.identify': { own: '自译，未经母语者审校' },
+  'Wand.merged': { own: '自译，未经母语者审校' },
+  'Wand.selectToMerge': { own: '自译，未经母语者审校' },
   'Wand.prompt': {
     from: ['remixed', 'Wand_Prompt'],
     edits: [['בחר כיוון לירי', 'בחירת כיוון לירי']],

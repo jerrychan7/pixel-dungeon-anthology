@@ -26,6 +26,7 @@ export default {
     eat: 'ESZIK',
     mine: 'BÁNYÁSZÁS',
     zap: 'LŐ',
+    merge: 'EGYESÍTÉS',
     disenchant: 'VARÁZSTALANÍTÁS',
     reforge: 'ÁTKOVÁCSOL',
     plant: 'ELÜLTET',

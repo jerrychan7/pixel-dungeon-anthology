@@ -23,6 +23,8 @@ export default {
     reason: '对照英文改正拼写、标点和写法',
   },
   'Wand.identify': { own: '自译，未经母语者审校' },
+  'Wand.merged': { own: '自译，未经母语者审校' },
+  'Wand.selectToMerge': { own: '自译，未经母语者审校' },
   'Wand.prompt': {
     from: ['remixed', 'Wand_Prompt'],
     edits: [['اختر اتجاهًا للإطلاق', 'اختر اتجاه الإطلاق']],

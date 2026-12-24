@@ -28,6 +28,8 @@ export default {
     reason: '按评审意见订正拼写、标点、语法和误译',
   },
   'Wand.identify': { own: '自译，未经母语者审校' },
+  'Wand.merged': { own: '自译，未经母语者审校' },
+  'Wand.selectToMerge': { own: '自译，未经母语者审校' },
   'Wand.prompt': ['remixed', 'Wand_Prompt'],
   'Wand.broken': {
     own: '自译，未经母语者审校',

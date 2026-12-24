@@ -35,6 +35,7 @@ export default {
   'ActionLabel.mine': {
     own: '自译，未经母语者审校',
   },
+  'ActionLabel.merge': { own: '自译，未经母语者审校' },
   'ActionLabel.zap': ['shattered', 'items.artifacts.lloydsbeacon.ac_zap'],
   'ActionLabel.disenchant': {
     own: '自译，未经母语者审校',

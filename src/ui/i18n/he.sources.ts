@@ -59,6 +59,7 @@ export default {
     edits: [['לחצוב', 'חציבה']],
     reason: '改成不分性别、通顺的说法',
   },
+  'ActionLabel.merge': { own: '自译，未经母语者审校' },
   'ActionLabel.zap': { own: '自译，未经母语者审校' },
   'ActionLabel.disenchant': { own: '自译，未经母语者审校' },
   'ActionLabel.reforge': {

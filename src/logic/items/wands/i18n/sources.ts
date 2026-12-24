@@ -10,6 +10,8 @@ export const sources = {
   'Wand.fizzles': ['items/wands/Wand', 'TXT_FIZZLES'],
   'Wand.selfTarget': ['items/wands/Wand', 'TXT_SELF_TARGET'],
   'Wand.identify': ['items/wands/Wand', 'TXT_IDENTIFY'],
+  'Wand.merged': ['gdx:items/wands/Wand', 'TXT_MERGED'],
+  'Wand.selectToMerge': ['gdx:items/wands/Wand', 'TXT_SELECT_WAND'],
   'Wand.prompt': ['items/wands/Wand', 'prompt()'],
   'Wand.broken': { own: '原版是几段拼起来的句子，这里写成整句' },
   'Wand.unknownName': ['items/wands/Wand', 'name()'],

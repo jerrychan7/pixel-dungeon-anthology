@@ -26,6 +26,7 @@ export default {
     eat: '食べる',
     mine: '掘る',
     zap: '放つ',
+    merge: '合成',
     disenchant: 'エンチャント解除',
     reforge: '鍛え直す',
     plant: '植える',

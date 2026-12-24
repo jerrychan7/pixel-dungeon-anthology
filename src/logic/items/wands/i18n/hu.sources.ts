@@ -46,6 +46,8 @@ export default {
   },
   'Wand.selfTarget': ['shattered', 'items.wands.wand.self_target'],
   'Wand.identify': { own: '自译，未经母语者审校' },
+  'Wand.merged': { own: '自译，未经母语者审校' },
+  'Wand.selectToMerge': { own: '自译，未经母语者审校' },
   'Wand.prompt': {
     from: ['remixed', 'Wand_Prompt'],
     edits: [['Válassz egy irányt amerre irányítod a varázslatot', 'Válaszd ki, merre suhintasz']],

@@ -21,6 +21,7 @@
 // 对应 [ShortSword.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/weapon/melee/ShortSword.java#AC_REFORGE)。
 // 对应 [Plant.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/plants/Plant.java#AC_PLANT)。
 // About、Language 和 App 下的几条是本项目自己写的。
+// 1.9.2a 新增的句子见 [Wand.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/items/wands/Wand.java#AC_MERGE)。
 
 export const en = {
   ActionLabel: {
@@ -44,6 +45,7 @@ export const en = {
     eat: 'EAT',
     mine: 'MINE',
     zap: 'ZAP',
+    merge: 'MERGE',
     disenchant: 'DISENCHANT',
     reforge: 'REFORGE',
     plant: 'PLANT',

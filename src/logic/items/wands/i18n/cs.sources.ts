@@ -14,6 +14,8 @@ export default {
     reason: '订正误译、语法、主角性别指代或措辞',
   },
   'Wand.identify': { own: '自译，未经母语者审校' },
+  'Wand.merged': { own: '自译，未经母语者审校' },
+  'Wand.selectToMerge': { own: '自译，未经母语者审校' },
   'Wand.prompt': { own: '自译，未经母语者审校' },
   'Wand.broken': { own: '自译，未经母语者审校' },
   'Wand.unknownName': { own: '自译，未经母语者审校' },

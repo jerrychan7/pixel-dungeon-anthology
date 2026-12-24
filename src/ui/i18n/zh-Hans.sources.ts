@@ -34,6 +34,7 @@ export default {
   'ActionLabel.open': ['espd', 'items.bags.bag.ac_open'],
   'ActionLabel.eat': ['shattered', 'items.food.food.ac_eat'],
   'ActionLabel.mine': ['espd', 'items.quest.pickaxe.ac_mine'],
+  'ActionLabel.merge': { own: '自译：三家没有这句英文的现成译文' },
   'ActionLabel.zap': ['shattered', 'items.wands.wand.ac_zap'],
   'ActionLabel.disenchant': ['espd', 'items.wands.wandofmagicmissile.ac_dis'],
   'ActionLabel.reforge': ['espd', 'items.weapon.melee.shortsword.ac_reforge'],

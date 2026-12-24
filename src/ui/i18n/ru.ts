@@ -26,6 +26,7 @@ export default {
     eat: 'СЪЕСТЬ',
     mine: 'ДОБЫВАТЬ',
     zap: 'ИСПОЛЬЗОВАТЬ',
+    merge: 'ОБЪЕДИНИТЬ',
     disenchant: 'РАЗВОПЛОТИТЬ',
     reforge: 'ПЕРЕКОВАТЬ',
     plant: 'ПОСАДИТЬ',

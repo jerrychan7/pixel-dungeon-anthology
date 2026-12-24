@@ -26,6 +26,7 @@ export default {
     eat: 'JEDZ',
     mine: 'KOP',
     zap: 'STRZEL',
+    merge: 'POŁĄCZ',
     disenchant: 'ODCZARUJ',
     reforge: 'PRZEKUJ',
     plant: 'ZASADŹ',

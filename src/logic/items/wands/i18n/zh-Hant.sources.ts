@@ -27,6 +27,8 @@ export default {
     edits: [['己!', '己！']],
     reason: '对着英文复读后改正，统一用字、标点和术语',
   },
+  'Wand.merged': { own: '自译，未经母语者审校' },
+  'Wand.selectToMerge': { own: '自译，未经母语者审校' },
   'Wand.prompt': ['remixed', 'Wand_Prompt'],
   'Wand.unknownName': ['remixed', 'Wand_Name'],
   'Wand.woods.holly': {

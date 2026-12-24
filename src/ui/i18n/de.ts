@@ -26,6 +26,7 @@ export default {
     eat: 'ESSEN',
     mine: 'ABBAUEN',
     zap: 'FEUERN',
+    merge: 'VERSCHMELZEN',
     disenchant: 'ENTZAUBERN',
     reforge: 'UMSCHMIEDEN',
     plant: 'PFLANZEN',

@@ -15,6 +15,8 @@ export default {
   'Wand.fizzles': ['remixed', 'Wand_Fizzles'],
   'Wand.selfTarget': ['shattered', 'items.wands.wand.self_target'],
   'Wand.identify': { own: '自译，未经母语者审校' },
+  'Wand.merged': { own: '自译，未经母语者审校' },
+  'Wand.selectToMerge': { own: '自译，未经母语者审校' },
   'Wand.prompt': ['remixed', 'Wand_Prompt'],
   'Wand.broken': { own: '自译，未经母语者审校' },
   'Wand.unknownName': ['remixed', 'Wand_Name'],

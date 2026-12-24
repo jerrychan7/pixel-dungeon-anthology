@@ -26,6 +26,7 @@ export default {
     eat: 'JÍST',
     mine: 'KOPAT',
     zap: 'SESLAT',
+    merge: 'SLOUČIT',
     disenchant: 'ODČAROVAT',
     reforge: 'PŘEKOVAT',
     plant: 'ZASADIT',

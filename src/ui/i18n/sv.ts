@@ -26,6 +26,7 @@ export default {
     eat: 'ÄT',
     mine: 'BRYT',
     zap: 'AVFYRA',
+    merge: 'SLÅ IHOP',
     disenchant: 'AVFÖRTROLLA',
     reforge: 'SMID OM',
     plant: 'PLANTERA',

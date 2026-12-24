@@ -35,6 +35,8 @@ export default {
   'Wand.identify': {
     own: '自译，未经母语者审校',
   },
+  'Wand.merged': { own: '自译，未经母语者审校' },
+  'Wand.selectToMerge': { own: '自译，未经母语者审校' },
   'Wand.prompt': {
     from: ['remixed', 'Wand_Prompt'],
     edits: [['Entscheide wohin du schießen möchtest', 'Wähle die Schussrichtung']],

@@ -13,6 +13,8 @@ export default {
     fizzles: 'asan cızırdayıp sönüyor; şu an şarjı bitmiş olmalı',
     selfTarget: 'Kendini hedef alamazsın',
     identify: 'Artık yeterince tanıdığın eşya: {item}.',
+    merged: 'iki asanı birleştirip tek bir asa yaptın: {item}',
+    selectToMerge: 'Birleştirilecek bir asa seç',
     prompt: 'Ateşlenecek yönü seç',
     broken: 'kırık {item}',
     unknownName: '{wood} asa',

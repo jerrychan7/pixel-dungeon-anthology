@@ -43,6 +43,7 @@ export default {
   'ActionLabel.open': ['remixed', 'Bag_ACOpen'],
   'ActionLabel.eat': ['remixed', 'Food_ACEat'],
   'ActionLabel.mine': ['remixed', 'Pickaxe_ACMine'],
+  'ActionLabel.merge': { own: '自译，未经母语者审校' },
   'ActionLabel.zap': {
     from: ['remixed', 'Wand_ACZap'],
     edits: [['ZAP', 'TEMBAK']],

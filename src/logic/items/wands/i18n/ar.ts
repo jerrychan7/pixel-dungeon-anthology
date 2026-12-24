@@ -12,6 +12,8 @@ export default {
     fizzles: 'عصاك تفرقع دون أثر، لا بد أنها نفدت من الشحنات الآن',
     selfTarget: 'لا يمكنك استهداف نفسك',
     identify: 'صرت على دراية كافية بهذا الغرض ({item}).',
+    merged: 'دمجت عصوين من عصيّك لتصنع واحدة: {item}',
+    selectToMerge: 'اختر عصا لدمجها',
     prompt: 'اختر اتجاه الإطلاق',
     broken: '{item} (تالفة)',
     unknownName: 'عصا من خشب {wood}',

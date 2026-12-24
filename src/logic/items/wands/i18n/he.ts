@@ -12,6 +12,8 @@ export default {
     fizzles: 'השרביט שלך מקרטע; כנראה שנגמרו לו הטעינות לעת עתה',
     selfTarget: 'אין אפשרות לכוון לעצמך',
     identify: 'כעת ההיכרות שלך עם {item} מספיקה.',
+    merged: 'מיזגת שניים מהשרביטים שלך ויצרת: {item}',
+    selectToMerge: 'בחירת שרביט למיזוג',
     prompt: 'בחירת כיוון לירי',
     broken: '{item} (שבור)',
     unknownName: 'שרביט {wood}',

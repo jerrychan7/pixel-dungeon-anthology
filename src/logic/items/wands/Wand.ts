@@ -1,5 +1,7 @@
 // 对应 [Wand.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/Wand.java#Wand,USAGES_TO_KNOW,AC_ZAP,TXT_WOOD,TXT_DAMAGE,TXT_WEAPON,TXT_FIZZLES,TXT_SELF_TARGET,TXT_IDENTIFY,TIME_TO_ZAP,maxCharges,curCharges,charger,curChargeKnown,usagesToKnow,hitChars,wands,handler,wood,initWoods,save,restore,actions,doUnequip,activate,execute,onZap,collect,charge,onDetach,stopCharging,power,isKnown,setKnown,identify,toString,name,info,isIdentified,status,upgrade,degrade,maxDurability,updateLevel,initialCharges,min,max,fx,wandUsed,random,allKnown,price,UNFAMILIRIARITY,MAX_CHARGES,CUR_CHARGES,CUR_CHARGE_KNOWN,storeInBundle,restoreFromBundle,zapper,Charger,TIME_TO_CHARGE,attachTo,act,delay)。
 // 原版的外观名字和图两张表在 src/content/item-looks.ts，参加分配的类由 register 收下。
+// 1.9.2a 的改动见 [Wand.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/items/wands/Wand.java#AC_MERGE,TIME_TO_MERGE,TXT_MERGED,TXT_SELECT_WAND,disenchantEquipped,mergeItemSelector,Wand,actions,doMerge,execute)。
+// 原版的字段 disenchantEquipped 和 mergeItemSelector 只在提问前后用，这里是 takeOff 的返回值和提问的回调。
 
 import type { Char } from '@logic/actors/Char';
 import type { Hero } from '@logic/actors/hero/Hero';
@@ -15,7 +17,9 @@ import { Buff } from '@logic/actors/buffs/Buff';
 import { Invisibility } from '@logic/actors/buffs/Invisibility';
 import { HeroClass } from '@logic/actors/hero/HeroClass';
 import { Badges } from '@logic/Badges';
+import { idOfClass } from '@logic/class-ids';
 import { classOf } from '@logic/classes';
+import { itemOf } from '@logic/item-refs';
 import { Dungeon } from '@logic/Dungeon';
 import { GLog } from '@logic/GLog';
 import { EquipableItem } from '@logic/items/EquipableItem';
@@ -44,6 +48,8 @@ function isWandWood(label: string): label is WandWood {
 const USAGES_TO_KNOW = 40;
 
 const TIME_TO_ZAP = 1;
+
+const TIME_TO_MERGE = 2;
 
 const TIME_TO_CHARGE = 40;
 
@@ -81,6 +87,7 @@ function newHandler(bundle: Bundle | null): ItemStatusHandler<Wand> {
 
 export abstract class Wand extends KindOfWeapon {
   static readonly AC_ZAP = 'ZAP';
+  static readonly AC_MERGE = 'MERGE';
 
   // 造对象时就会调用子类的 initialCharges()，那时子类的字段还没有赋值，所以它只能返回常量。
   maxCharges = this.initialCharges();
@@ -147,12 +154,16 @@ export abstract class Wand extends KindOfWeapon {
     if (this.curCharges > 0 || !this.curChargeKnown) {
       actions.push(Wand.AC_ZAP);
     }
-    if (hero.heroClass !== HeroClass.MAGE) {
-      return actions.filter(
-        (action) => action !== EquipableItem.AC_EQUIP && action !== EquipableItem.AC_UNEQUIP,
-      );
+    const own =
+      hero.heroClass === HeroClass.MAGE
+        ? actions
+        : actions.filter(
+            (action) => action !== EquipableItem.AC_EQUIP && action !== EquipableItem.AC_UNEQUIP,
+          );
+    if (hero.belongings.getItems(this).length > 1) {
+      own.push(Wand.AC_MERGE);
     }
-    return actions;
+    return own;
   }
 
   // 照原版先停止充能，再看能不能卸下。
@@ -172,8 +183,71 @@ export abstract class Wand extends KindOfWeapon {
       ask({ kind: 'cell', prompt: t('Wand.prompt') }, (answer) => {
         Wand.zapper(answer);
       });
+    } else if (action === Wand.AC_MERGE) {
+      this.merge(hero);
     } else {
       super.execute(hero, action);
+    }
+  }
+
+  // 原版的 doMerge。提问以前就把这根拿走：选中的那一根留下并升级，这一根消失。
+  private merge(hero: Hero): void {
+    const equipped = this.takeOff(hero);
+    Item.curUser = hero;
+    const wandClass = idOfClass(this.constructor);
+    const title = t('Wand.selectToMerge');
+    ask({ kind: 'item', mode: 'wand', wandClass, title }, (answer) => {
+      if (answer === null) {
+        this.putBack(equipped);
+        return;
+      }
+      if (!('item' in answer)) {
+        throw new TypeError('选物品的问题，回答里没有物品。');
+      }
+      this.mergeInto(present(itemOf(answer.item), '要合并到的法杖'));
+    });
+  }
+
+  // 原版 mergeItemSelector 选了法杖的那一半。
+  private mergeInto(wand: Item): void {
+    if (!(wand instanceof Wand)) {
+      throw new TypeError('要合并到的物品不是法杖。');
+    }
+    const hero = Item.curUser;
+    notify({ kind: 'sound', name: Assets.SND_EVOKE });
+    classOf('ScrollOfUpgrade').upgrade(hero);
+    Item.evoke(hero);
+
+    wand.setLevel(Math.max(wand.level(), this.level()));
+    wand.levelKnown = wand.levelKnown && this.levelKnown;
+    wand.curChargeKnown = wand.curChargeKnown && this.curChargeKnown;
+    wand.upgrade();
+    GLog.w(() => t('Wand.merged', { item: wand.toString() }));
+
+    hero.spendAndNext(TIME_TO_MERGE);
+    Badges.validateItemLevelAquired(wand);
+  }
+
+  // 提问前把法杖从身上拿走，返回原来是不是装备着的。装备着的不停止充能，和原版一样。
+  protected takeOff(hero: Hero): boolean {
+    const equipped = hero.belongings.weapon === this;
+    if (equipped) {
+      hero.belongings.weapon = null;
+      this.updateQuickslot();
+    } else {
+      this.detach(hero.belongings.backpack);
+    }
+    return equipped;
+  }
+
+  // 没有选就放回原处。
+  protected putBack(equipped: boolean): void {
+    const hero = Item.curUser;
+    if (equipped) {
+      hero.belongings.weapon = this;
+      this.updateQuickslot();
+    } else {
+      this.collect(hero.belongings.backpack);
     }
   }
 

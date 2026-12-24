@@ -26,6 +26,7 @@ export default {
     eat: 'EET',
     mine: 'DELF',
     zap: 'SCHIET',
+    merge: 'SMELT SAMEN',
     disenchant: 'ONTTOVER',
     reforge: 'HERSMEED',
     plant: 'PLANT',

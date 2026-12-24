@@ -26,6 +26,7 @@ export default {
     eat: '食用',
     mine: '采掘',
     zap: '释放',
+    merge: '合并',
     disenchant: '分解',
     reforge: '重铸',
     plant: '种植',

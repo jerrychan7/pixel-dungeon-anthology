@@ -14,6 +14,8 @@ export default {
     fizzles: 'via vergo nur siblas; verŝajne ĝi nun ne havas ŝargojn',
     selfTarget: 'Vi ne povas alceli vin mem!',
     identify: 'Vi nun sufiĉe konas la aĵon: {item}.',
+    merged: 'vi kunfandis du viajn vergojn en unu: {item}',
+    selectToMerge: 'Elektu vergon por kunfandi',
     prompt: 'Elektu la direkton por pafi',
     broken: 'rompita {item}',
     unknownName: '{wood} vergo',

@@ -27,6 +27,7 @@ export const sources = {
   'ActionLabel.eat': ['items/food/Food', 'AC_EAT'],
   'ActionLabel.mine': ['items/quest/Pickaxe', 'AC_MINE'],
   'ActionLabel.zap': ['items/wands/Wand', 'AC_ZAP'],
+  'ActionLabel.merge': ['gdx:items/wands/Wand', 'AC_MERGE'],
   'ActionLabel.disenchant': ['items/wands/WandOfMagicMissile', 'AC_DISENCHANT'],
   'ActionLabel.reforge': ['items/weapon/melee/ShortSword', 'AC_REFORGE'],
   'ActionLabel.plant': ['plants/Plant', 'AC_PLANT'],

@@ -26,6 +26,7 @@ export default {
     eat: '먹기',
     mine: '채굴',
     zap: '발사',
+    merge: '합치기',
     disenchant: '마법 분해',
     reforge: '재주조',
     plant: '심기',

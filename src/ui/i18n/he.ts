@@ -26,6 +26,7 @@ export default {
     eat: 'אכילה',
     mine: 'חציבה',
     zap: 'ירייה',
+    merge: 'מיזוג',
     disenchant: 'הסרת כישוף',
     reforge: 'חישול מחדש',
     plant: 'שתילה',

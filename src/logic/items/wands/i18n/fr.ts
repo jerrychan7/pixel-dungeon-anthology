@@ -14,6 +14,8 @@ export default {
     fizzles: 'Votre baguette crépite, elle ne doit plus avoir de charges',
     selfTarget: 'Vous ne pouvez pas vous cibler !',
     identify: 'Vous connaissez maintenant bien cet objet : {item}.',
+    merged: 'Vous avez fusionné deux de vos baguettes en une seule : {item}.',
+    selectToMerge: 'Choisissez une baguette à fusionner',
     prompt: 'Choisissez la direction où tirer',
     broken: "{item} (hors d'usage)",
     unknownName: 'Baguette {wood}',

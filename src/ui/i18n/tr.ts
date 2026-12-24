@@ -26,6 +26,7 @@ export default {
     eat: 'YE',
     mine: 'KAZ',
     zap: 'ATEŞLE',
+    merge: 'BİRLEŞTİR',
     disenchant: 'BÜYÜYÜ BOZ',
     reforge: 'DÖV',
     plant: 'EK',

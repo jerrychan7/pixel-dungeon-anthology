@@ -12,6 +12,7 @@
 // 对应 [WandOfRegrowth.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/WandOfRegrowth.java#WandOfRegrowth,onZap,desc)。
 // 对应 [WandOfSlowness.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/WandOfSlowness.java#WandOfSlowness,onZap,desc)。
 // 对应 [WandOfTeleportation.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/WandOfTeleportation.java#WandOfTeleportation,onZap,desc)。
+// 1.9.2a 新增的句子见 [Wand.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/items/wands/Wand.java#TXT_MERGED,TXT_SELECT_WAND)。
 
 export const en = {
   Wand: {
@@ -22,6 +23,8 @@ export const en = {
     fizzles: 'your wand fizzles; it must be out of charges for now',
     selfTarget: "You can't target yourself",
     identify: 'You are now familiar enough with your {item}.',
+    merged: 'you merged two your wands to create one {item}',
+    selectToMerge: 'Select a wand to merge',
     prompt: 'Choose direction to zap',
     broken: 'broken {item}',
     unknownName: '{wood} wand',

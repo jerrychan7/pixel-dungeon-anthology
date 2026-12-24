@@ -26,6 +26,7 @@ export default {
     eat: 'COMER',
     mine: 'MINERAR',
     zap: 'ATIRAR',
+    merge: 'FUNDIR',
     disenchant: 'DESENCANTAR',
     reforge: 'REFORJAR',
     plant: 'PLANTAR',

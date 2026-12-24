@@ -34,6 +34,7 @@ export default {
   'ActionLabel.open': ['remixed', 'Bag_ACOpen'],
   'ActionLabel.eat': ['shattered', 'items.food.food.ac_eat'],
   'ActionLabel.mine': ['remixed', 'Pickaxe_ACMine'],
+  'ActionLabel.merge': { own: '自译，未经母语者审校' },
   'ActionLabel.zap': ['shattered', 'items.wands.wand.ac_zap'],
   'ActionLabel.disenchant': ['remixed', 'WandOfMagicMissile_ACDisenchant'],
   'ActionLabel.reforge': ['remixed', 'ShortSword_ACReforge'],

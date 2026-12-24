@@ -13,6 +13,8 @@ export default {
     fizzles: "la bacchetta fa cilecca; per ora dev'essere scarica",
     selfTarget: 'Non puoi mirare a te',
     identify: 'Ora conosci abbastanza questa bacchetta: {item}.',
+    merged: 'hai unito due delle tue bacchette in una sola: {item}',
+    selectToMerge: 'Seleziona una bacchetta da unire',
     prompt: 'Scegli la direzione del colpo',
     broken: '{item} fuori uso',
     unknownName: 'bacchetta di {wood}',

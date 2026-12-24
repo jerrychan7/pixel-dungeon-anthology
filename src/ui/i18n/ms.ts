@@ -26,6 +26,7 @@ export default {
     eat: 'MAKAN',
     mine: 'MELOMBONG',
     zap: 'TEMBAK',
+    merge: 'GABUNG',
     disenchant: 'NYAHSIHIR',
     reforge: 'TEMPA SEMULA',
     plant: 'TANAM',

@@ -13,6 +13,8 @@ export default {
     fizzles: 'je toverstaf sputtert; de ladingen zijn voorlopig op',
     selfTarget: 'Je kunt niet op jezelf richten',
     identify: 'Je bent nu vertrouwd genoeg met deze toverstaf: {item}.',
+    merged: 'je hebt twee van je toverstaven samengesmolten tot één: {item}',
+    selectToMerge: 'Kies een toverstaf om samen te smelten',
     prompt: 'Kies een richting voor de straal',
     broken: '{item} (kapot)',
     unknownName: '{wood} toverstaf',

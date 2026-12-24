@@ -13,6 +13,8 @@ export default {
     fizzles: 'różdżka tylko syczy; pewnie chwilowo zabrakło jej ładunków',
     selfTarget: 'Nie możesz celować w siebie',
     identify: 'Znasz już dobrze ten przedmiot: {item}.',
+    merged: 'Łączysz dwie swoje różdżki w jedną: {item}',
+    selectToMerge: 'Wybierz różdżkę do połączenia',
     prompt: 'Wybierz cel',
     broken: '{item} (do naprawy)',
     unknownName: '{wood} różdżka',

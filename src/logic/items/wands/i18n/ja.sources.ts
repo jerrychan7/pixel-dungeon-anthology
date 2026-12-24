@@ -30,6 +30,8 @@ export default {
     reason: '对着英文复读后改正，统一用字、标点和术语',
   },
   'Wand.selfTarget': ['shattered', 'items.wands.wand.self_target'],
+  'Wand.merged': { own: '自译，未经母语者审校' },
+  'Wand.selectToMerge': { own: '自译，未经母语者审校' },
   'Wand.prompt': ['remixed', 'Wand_Prompt'],
   'Wand.unknownName': {
     from: ['remixed', 'Wand_Name'],

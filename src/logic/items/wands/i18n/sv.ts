@@ -13,6 +13,8 @@ export default {
     fizzles: 'din trollstav fräser till; laddningarna måste vara slut för stunden',
     selfTarget: 'Du kan inte sikta på dig själv!',
     identify: 'Nu känner du ditt föremål ({item}) tillräckligt väl.',
+    merged: 'du slog ihop två av dina trollstavar till en: {item}',
+    selectToMerge: 'Välj en trollstav att slå ihop',
     prompt: 'Välj riktning att avfyra',
     broken: '{item} (sönder)',
     unknownName: 'trollstav av {wood}',

@@ -26,6 +26,7 @@ export default {
     eat: 'ĂN',
     mine: 'ĐÀO MỎ',
     zap: 'BẮN',
+    merge: 'HỢP NHẤT',
     disenchant: 'GIẢI PHÉP',
     reforge: 'RÈN LẠI',
     plant: 'TRỒNG',

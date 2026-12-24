@@ -1,5 +1,6 @@
 // 对应 [Belongings.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/hero/Belongings.java#Belongings,BACKPACK_SIZE,owner,backpack,weapon,armor,ring1,ring2,WEAPON,ARMOR,RING1,RING2,storeInBundle,restoreFromBundle,getItem,getKey,countIronKeys,identify,observe,uncurseEquipped,randomUnequipped,resurrect,charge,discharge,iterator,ItemIterator,index,backpackIterator,equipped,backpackIndex,hasNext,next)。
 // 原版的 ItemIterator 写成生成器方法；它的 remove 没有代码用到，不移植。
+// 1.9.2a 的改动见 [Belongings.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/actors/hero/Belongings.java#getItems)。
 
 import { t } from '@logic/actors/hero/i18n';
 import type { Hero } from '@logic/actors/hero/Hero';
@@ -98,6 +99,11 @@ export class Belongings implements Iterable<Item> {
       }
     }
     return null;
+  }
+
+  // 和 like 同一个类或者是它子类的物品，装备着的和各层包里的都算。
+  getItems(like: Item): Item[] {
+    return [...this].filter((item) => item instanceof like.constructor);
   }
 
   // 只查背包，子类不算。

@@ -26,6 +26,7 @@ export default {
     eat: 'ΦΑΕ',
     mine: 'ΕΞΟΡΥΞΕ',
     zap: 'ΕΞΑΠΟΛΥΣΕ',
+    merge: 'ΣΥΓΧΩΝΕΥΣΕ',
     disenchant: 'ΑΠΕΝΙΣΧΥΣΕ',
     reforge: 'ΣΦΥΡΗΛΑΤΗΣΕ',
     plant: 'ΦΥΤΕΨΕ',

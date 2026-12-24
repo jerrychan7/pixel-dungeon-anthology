@@ -10,6 +10,8 @@ export default {
   'Wand.fizzles': { own: '原译文不能直接用；自译，未经母语者审校' },
   'Wand.selfTarget': { own: '原译文不能直接用；自译，未经母语者审校' },
   'Wand.identify': { own: '自译，未经母语者审校' },
+  'Wand.merged': { own: '自译，未经母语者审校' },
+  'Wand.selectToMerge': { own: '自译，未经母语者审校' },
   'Wand.prompt': { own: '原译文不能直接用；自译，未经母语者审校' },
   'Wand.broken': { own: '自译，未经母语者审校' },
   'Wand.unknownName': ['remixed', 'Wand_Name'],

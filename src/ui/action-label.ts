@@ -23,6 +23,7 @@ const LABELS: Readonly<Record<string, () => string>> = {
   EAT: () => t('ActionLabel.eat'),
   MINE: () => t('ActionLabel.mine'),
   ZAP: () => t('ActionLabel.zap'),
+  MERGE: () => t('ActionLabel.merge'),
   DISENCHANT: () => t('ActionLabel.disenchant'),
   REFORGE: () => t('ActionLabel.reforge'),
   PLANT: () => t('ActionLabel.plant'),

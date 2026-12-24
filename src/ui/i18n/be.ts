@@ -27,6 +27,7 @@ export default {
     eat: "З'ЕСЦІ",
     mine: 'КАПАЦЬ',
     zap: 'ВЫКАРЫСТАЦЬ',
+    merge: 'АБ’ЯДНАЦЬ',
     disenchant: 'РАСЧАРАВАЦЬ',
     reforge: 'ПЕРАКАВАЦЬ',
     plant: 'ПАСАДЗІЦЬ',

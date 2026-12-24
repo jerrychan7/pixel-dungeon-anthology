@@ -26,6 +26,7 @@ export default {
     eat: 'أكل',
     mine: 'تعدين',
     zap: 'إطلاق',
+    merge: 'دمج',
     disenchant: 'نزع السحر',
     reforge: 'إعادة الصهر',
     plant: 'زرع',

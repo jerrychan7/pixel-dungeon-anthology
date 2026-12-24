@@ -13,6 +13,8 @@ export default {
     fizzles: 'a pálcád csak sistereg; úgy látszik, egyelőre kifogytak a töltetei',
     selfTarget: 'Magadat nem célozhatod!',
     identify: 'Már eléggé kiismerted ezt a tárgyat: {item}.',
+    merged: 'két pálcádat eggyé olvasztottad: {item}',
+    selectToMerge: 'Válassz egy egyesítendő pálcát',
     prompt: 'Válaszd ki, merre suhintasz',
     broken: 'törött {item}',
     unknownName: '{wood} pálca',

@@ -29,6 +29,7 @@ export default {
   'ActionLabel.open': ['remixed', 'Bag_ACOpen'],
   'ActionLabel.eat': ['shattered', 'items.artifacts.hornofplenty.ac_eat'],
   'ActionLabel.mine': ['remixed', 'Pickaxe_ACMine'],
+  'ActionLabel.merge': { own: '自译，未经母语者审校' },
   'ActionLabel.zap': ['shattered', 'items.artifacts.lloydsbeacon.ac_zap'],
   'ActionLabel.disenchant': { own: '原译文不能直接用；自译，未经母语者审校' },
   'ActionLabel.reforge': { own: '原译文不能直接用；自译，未经母语者审校' },

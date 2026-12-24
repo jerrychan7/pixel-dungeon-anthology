@@ -27,6 +27,7 @@ export default {
     eat: 'MANĜI',
     mine: 'MINI',
     zap: 'PAFI',
+    merge: 'KUNFANDI',
     disenchant: 'MALSORĈI',
     reforge: 'REFORĜI',
     plant: 'PLANTI',

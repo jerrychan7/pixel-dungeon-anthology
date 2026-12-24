@@ -1,5 +1,6 @@
 // 对应 [WandOfMagicMissile.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/wands/WandOfMagicMissile.java#WandOfMagicMissile,AC_DISENCHANT,TXT_SELECT_WAND,TXT_DISENCHANTED,TIME_TO_DISENCHANT,disenchantEquipped,L52-L55,actions,onZap,execute,isKnown,setKnown,initialCharges,itemSelector,desc)。
 // 原版的字段 disenchantEquipped 只在提问前后用，这里是 execute 里的局部变量。
+// 1.9.2a 把这个字段和放回原处的做法挪到了 Wand.ts。
 
 import { killedByWand } from '@logic/result-cause';
 import type { Hero } from '@logic/actors/hero/Hero';
@@ -56,14 +57,7 @@ export class WandOfMagicMissile extends Wand {
 
   override execute(hero: Hero, action: string): void {
     if (action === WandOfMagicMissile.AC_DISENCHANT) {
-      const equipped = hero.belongings.weapon === this;
-      if (equipped) {
-        // 没有停止充能，和原版一样。
-        hero.belongings.weapon = null;
-        this.updateQuickslot();
-      } else {
-        this.detach(hero.belongings.backpack);
-      }
+      const equipped = this.takeOff(hero);
 
       Item.curUser = hero;
       ask({ kind: 'item', mode: 'wand', title: t('WandOfMagicMissile.selectWand') }, (answer) => {
@@ -95,17 +89,6 @@ export class WandOfMagicMissile extends Wand {
     hero.spendAndNext(TIME_TO_DISENCHANT);
 
     Badges.validateItemLevelAquired(item);
-  }
-
-  // 原版 itemSelector 没有选的那一半：放回原处。
-  private putBack(equipped: boolean): void {
-    const hero = Item.curUser;
-    if (equipped) {
-      hero.belongings.weapon = this;
-      this.updateQuickslot();
-    } else {
-      this.collect(hero.belongings.backpack);
-    }
   }
 
   // 没有登记外观，总是认识。

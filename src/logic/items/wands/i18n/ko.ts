@@ -13,6 +13,8 @@ export default {
     fizzles: '당신의 마법 막대가 지글거리는 것을 보아 충전량이 바닥난 것 같습니다.',
     selfTarget: '당신은 스스로를 겨냥할 수 없습니다.',
     identify: '이제 {item}에 대해 충분히 알게 되었습니다.',
+    merged: '두 개의 마법 막대를 합쳐 {item}을(를) 만들었습니다.',
+    selectToMerge: '합칠 마법 막대를 선택하세요.',
     prompt: '공격할 방향을 선택하세요.',
     broken: '망가진 {item}',
     unknownName: '{wood} 마법 막대',

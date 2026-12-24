@@ -35,6 +35,7 @@ export default {
   'ActionLabel.open': ['remixed', 'Bag_ACOpen'],
   'ActionLabel.eat': ['shattered', 'items.artifacts.hornofplenty.ac_eat'],
   'ActionLabel.mine': ['remixed', 'Pickaxe_ACMine'],
+  'ActionLabel.merge': { own: '自译，未经母语者审校' },
   'ActionLabel.zap': {
     from: ['shattered', 'items.artifacts.lloydsbeacon.ac_zap'],
     edits: [['VUR', 'ATEŞLE']],

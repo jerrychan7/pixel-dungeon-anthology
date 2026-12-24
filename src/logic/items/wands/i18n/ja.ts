@@ -13,6 +13,8 @@ export default {
     fizzles: '杖はプシュッと不発に終わった。今はチャージ切れのようだ。',
     selfTarget: '自分自身は狙えない！',
     identify: '{item}の扱いにすっかり慣れた。',
+    merged: '2本の杖を合成して{item}を作った。',
+    selectToMerge: '合成する杖を選択',
     prompt: '振る方向を選ぶ',
     broken: '壊れた{item}',
     unknownName: '{wood}の杖',

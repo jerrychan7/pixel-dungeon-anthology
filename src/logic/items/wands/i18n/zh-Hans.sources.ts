@@ -11,6 +11,8 @@ export default {
   'Wand.fizzles': ['remixed', 'Wand_Fizzles'],
   'Wand.selfTarget': ['shattered', 'items.wands.wand.self_target'],
   'Wand.identify': ['espd', 'items.wands.wand.identify'],
+  'Wand.merged': { own: '自译：三家没有这句英文的现成译文' },
+  'Wand.selectToMerge': { own: '自译：三家没有这句英文的现成译文' },
   'Wand.prompt': ['remixed', 'Wand_Prompt'],
   'Wand.broken': { own: '自译：三家没有这句英文的现成译文' },
   'Wand.unknownName': ['espd', 'items.wands.wand.unknown_name'],

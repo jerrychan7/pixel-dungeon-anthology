@@ -13,6 +13,8 @@ export default {
     fizzles: 'đũa phép của bạn chỉ xì ra; chắc là tạm hết lượt dùng',
     selfTarget: 'Bạn không thể nhắm vào chính mình!',
     identify: 'Giờ bạn đã đủ quen với {item}.',
+    merged: 'bạn đã hợp nhất hai cây đũa phép thành một: {item}',
+    selectToMerge: 'Chọn một cây đũa phép để hợp nhất',
     prompt: 'Chọn hướng để phóng phép',
     broken: '{item} hỏng',
     unknownName: 'đũa phép gỗ {wood}',

@@ -13,6 +13,8 @@ export default {
     fizzles: 'tvoje hůlka jen zaprská; nejspíš jí došlo nabití',
     selfTarget: 'Na sebe mířit nemůžeš',
     identify: 'Svůj předmět ({item}) teď už znáš dost dobře.',
+    merged: 'slučuješ dvě své hůlky v jednu: {item}',
+    selectToMerge: 'Vyber hůlku ke sloučení',
     prompt: 'Vyber směr výboje',
     broken: 'rozbitá {item}',
     unknownName: '{wood} hůlka',

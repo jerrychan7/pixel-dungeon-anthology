@@ -14,6 +14,8 @@ export default {
     fizzles: 'Dein Zauberstab funkelt nur, seine Ladungen sind wohl verbraucht.',
     selfTarget: 'Du kannst dich selbst nicht als Ziel bestimmen.',
     identify: 'Du bist nun vertraut genug mit diesem Gegenstand: {item}.',
+    merged: 'Du hast zwei deiner Zauberstäbe zu einem verschmolzen: {item}.',
+    selectToMerge: 'Wähle einen Zauberstab zum Verschmelzen',
     prompt: 'Wähle die Schussrichtung',
     broken: '{item} (kaputt)',
     unknownName: '{wood}-Zauberstab',

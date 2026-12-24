@@ -13,6 +13,8 @@ export default {
     fizzles: '你的法杖滋滋作響：一定是沒能量了',
     selfTarget: '你不能瞄準你自己！',
     identify: '你現在對{item}夠熟悉了。',
+    merged: '你將兩根法杖合併成了一根{item}。',
+    selectToMerge: '選擇要合併的法杖',
     prompt: '選擇方向施放法術',
     broken: '損壞的{item}',
     unknownName: '{wood}法杖',

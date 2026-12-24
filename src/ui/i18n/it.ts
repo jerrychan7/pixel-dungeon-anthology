@@ -26,6 +26,7 @@ export default {
     eat: 'MANGIA',
     mine: 'ESTRAI',
     zap: 'COLPISCI',
+    merge: 'UNISCI',
     disenchant: 'DISINCANTA',
     reforge: 'RIFORGIA',
     plant: 'PIANTA',

@@ -10,6 +10,8 @@ export default {
   'Wand.fizzles': { own: '自译，未经母语者审校' },
   'Wand.selfTarget': ['shattered', 'items.wands.wand.self_target'],
   'Wand.identify': { own: '自译，未经母语者审校' },
+  'Wand.merged': { own: '自译，未经母语者审校' },
+  'Wand.selectToMerge': { own: '自译，未经母语者审校' },
   'Wand.prompt': { own: '自译，未经母语者审校' },
   'Wand.broken': { own: '自译，未经母语者审校' },
   'Wand.unknownName': { own: '自译，未经母语者审校' },

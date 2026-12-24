@@ -55,6 +55,7 @@ export default {
     reason: '订正误译、语法、主角性别指代或措辞',
   },
   'ActionLabel.mine': { own: '自译，未经母语者审校' },
+  'ActionLabel.merge': { own: '自译，未经母语者审校' },
   'ActionLabel.zap': { own: '自译，未经母语者审校' },
   'ActionLabel.disenchant': { own: '自译，未经母语者审校' },
   'ActionLabel.reforge': { own: '自译，未经母语者审校' },

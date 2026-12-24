@@ -14,6 +14,8 @@ export default {
     fizzles: 'sua varinha chiou; ela deve estar sem cargas por enquanto',
     selfTarget: 'Você não pode ser o alvo!',
     identify: 'Agora você conhece bem este item: {item}.',
+    merged: 'você fundiu duas das suas varinhas para criar uma: {item}',
+    selectToMerge: 'Selecione uma varinha para fundir',
     prompt: 'Escolha uma direção para atirar',
     broken: '{item} (se quebrou)',
     unknownName: 'varinha de {wood}',

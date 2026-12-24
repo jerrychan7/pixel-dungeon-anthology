@@ -35,6 +35,8 @@ export default {
   'Wand.identify': {
     own: '自译，未经母语者审校',
   },
+  'Wand.merged': { own: '自译，未经母语者审校' },
+  'Wand.selectToMerge': { own: '自译，未经母语者审校' },
   'Wand.prompt': ['remixed', 'Wand_Prompt'],
   'Wand.broken': {
     own: '自译，未经母语者审校',
