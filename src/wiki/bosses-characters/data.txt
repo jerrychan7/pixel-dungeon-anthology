@@ -1,0 +1,1807 @@
+{
+  "bosses": {
+    "stats": {
+      "actors.mobs.Goo": {
+        "id": "actors.mobs.Goo",
+        "depth": 5,
+        "health": 80,
+        "experience": 10,
+        "armorMax": 2,
+        "damage": {
+          "min": 2,
+          "max": 12
+        },
+        "hitsYou": 0.7,
+        "youHit": 0.5714,
+        "flying": false,
+        "resists": [
+          "actors.blobs.ToxicGas",
+          "items.weapon.enchantments.Death",
+          "items.scrolls.ScrollOfPsionicBlast"
+        ],
+        "immune": []
+      },
+      "actors.mobs.Tengu": {
+        "id": "actors.mobs.Tengu",
+        "depth": 10,
+        "health": 120,
+        "experience": 20,
+        "armorMax": 5,
+        "damage": {
+          "min": 8,
+          "max": 15
+        },
+        "hitsYou": 0.65,
+        "youHit": 0.475,
+        "flying": false,
+        "resists": [
+          "actors.blobs.ToxicGas",
+          "actors.buffs.Poison",
+          "items.weapon.enchantments.Death",
+          "items.scrolls.ScrollOfPsionicBlast"
+        ],
+        "immune": []
+      },
+      "actors.mobs.DM300": {
+        "id": "actors.mobs.DM300",
+        "depth": 15,
+        "health": 200,
+        "experience": 30,
+        "armorMax": 10,
+        "damage": {
+          "min": 18,
+          "max": 24
+        },
+        "hitsYou": 0.6607,
+        "youHit": 0.625,
+        "flying": false,
+        "resists": [
+          "items.weapon.enchantments.Death",
+          "items.scrolls.ScrollOfPsionicBlast"
+        ],
+        "immune": [
+          "actors.blobs.ToxicGas"
+        ]
+      },
+      "actors.mobs.King": {
+        "id": "actors.mobs.King",
+        "depth": 20,
+        "health": 300,
+        "experience": 40,
+        "armorMax": 14,
+        "damage": {
+          "min": 20,
+          "max": 38
+        },
+        "hitsYou": 0.625,
+        "youHit": 0.569,
+        "flying": false,
+        "resists": [
+          "actors.blobs.ToxicGas",
+          "items.weapon.enchantments.Death",
+          "items.scrolls.ScrollOfPsionicBlast",
+          "items.wands.WandOfDisintegration"
+        ],
+        "immune": [
+          "actors.buffs.Paralysis",
+          "actors.buffs.Vertigo"
+        ]
+      },
+      "actors.mobs.King.Undead": {
+        "id": "actors.mobs.King.Undead",
+        "depth": 20,
+        "health": 28,
+        "experience": 0,
+        "armorMax": 5,
+        "damage": {
+          "min": 12,
+          "max": 16
+        },
+        "hitsYou": 0.3333,
+        "youHit": 0.7414,
+        "flying": false,
+        "resists": [],
+        "immune": [
+          "items.weapon.enchantments.Death",
+          "actors.buffs.Paralysis"
+        ]
+      },
+      "actors.mobs.Yog": {
+        "id": "actors.mobs.Yog",
+        "depth": 25,
+        "health": 300,
+        "experience": 50,
+        "armorMax": 0,
+        "damage": null,
+        "hitsYou": null,
+        "youHit": 1,
+        "flying": false,
+        "resists": [],
+        "immune": [
+          "items.weapon.enchantments.Death",
+          "actors.buffs.Terror",
+          "actors.buffs.Amok",
+          "actors.buffs.Charm",
+          "actors.buffs.Sleep",
+          "actors.buffs.Burning",
+          "actors.blobs.ToxicGas",
+          "items.scrolls.ScrollOfPsionicBlast"
+        ]
+      },
+      "actors.mobs.Yog.RottingFist": {
+        "id": "actors.mobs.Yog.RottingFist",
+        "depth": 25,
+        "health": 300,
+        "experience": 0,
+        "armorMax": 15,
+        "damage": {
+          "min": 24,
+          "max": 36
+        },
+        "hitsYou": 0.5972,
+        "youHit": 0.6324,
+        "flying": false,
+        "resists": [
+          "actors.blobs.ToxicGas",
+          "items.weapon.enchantments.Death",
+          "items.scrolls.ScrollOfPsionicBlast"
+        ],
+        "immune": [
+          "actors.buffs.Amok",
+          "actors.buffs.Sleep",
+          "actors.buffs.Terror",
+          "actors.buffs.Poison",
+          "actors.buffs.Vertigo"
+        ]
+      },
+      "actors.mobs.Yog.BurningFist": {
+        "id": "actors.mobs.Yog.BurningFist",
+        "depth": 25,
+        "health": 200,
+        "experience": 0,
+        "armorMax": 15,
+        "damage": {
+          "min": 20,
+          "max": 32
+        },
+        "hitsYou": 0.5972,
+        "youHit": 0.6324,
+        "flying": false,
+        "resists": [
+          "actors.blobs.ToxicGas",
+          "items.weapon.enchantments.Death",
+          "items.scrolls.ScrollOfPsionicBlast"
+        ],
+        "immune": [
+          "actors.buffs.Amok",
+          "actors.buffs.Sleep",
+          "actors.buffs.Terror",
+          "actors.buffs.Burning"
+        ]
+      },
+      "actors.mobs.Yog.Larva": {
+        "id": "actors.mobs.Yog.Larva",
+        "depth": 25,
+        "health": 25,
+        "experience": 0,
+        "armorMax": 8,
+        "damage": {
+          "min": 15,
+          "max": 20
+        },
+        "hitsYou": 0.5167,
+        "youHit": 0.7059,
+        "flying": false,
+        "resists": [],
+        "immune": []
+      }
+    },
+    "special": {
+      "actors.mobs.Goo": {
+        "pumpTurns": 2,
+        "pumpChance": 0.3333,
+        "pumpedDamage": {
+          "min": 5,
+          "max": 30
+        },
+        "pumpedHit": 0.85,
+        "jumpHit": 0.7,
+        "ooze": {
+          "chance": 0.3333,
+          "turns": null
+        },
+        "healing": 1
+      },
+      "actors.mobs.Tengu": {
+        "attacksBeforeJump": 5
+      },
+      "actors.mobs.DM300": {
+        "rockChance": 0.125,
+        "rockTurns": 2,
+        "repairMissing": 50,
+        "repair": {
+          "min": 1,
+          "max": 49
+        }
+      },
+      "actors.mobs.King": {
+        "army": [
+          {
+            "from": 241,
+            "to": 300,
+            "count": 1
+          },
+          {
+            "from": 181,
+            "to": 240,
+            "count": 2
+          },
+          {
+            "from": 121,
+            "to": 180,
+            "count": 3
+          },
+          {
+            "from": 61,
+            "to": 120,
+            "count": 4
+          },
+          {
+            "from": 1,
+            "to": 60,
+            "count": 5
+          }
+        ]
+      },
+      "actors.mobs.King.Undead": {
+        "paralysis": {
+          "chance": 0.2,
+          "turns": 1
+        }
+      },
+      "actors.mobs.Yog": {
+        "damageShare": [
+          {
+            "fists": 2,
+            "share": 0.25
+          },
+          {
+            "fists": 1,
+            "share": 0.5
+          },
+          {
+            "fists": 0,
+            "share": 1
+          }
+        ],
+        "larvaChance": 1
+      },
+      "actors.mobs.Yog.RottingFist": {
+        "ooze": {
+          "chance": 0.3333,
+          "turns": null
+        },
+        "healing": 4
+      },
+      "actors.mobs.Yog.BurningFist": {
+        "rangedHit": 0.7986
+      },
+      "actors.mobs.Yog.Larva": {}
+    }
+  },
+  "thorns": 1,
+  "characters": {
+    "actors.mobs.npcs.Ghost": {
+      "floors": [
+        {
+          "depth": 2,
+          "chance": 0.3333
+        },
+        {
+          "depth": 3,
+          "chance": 0.3333
+        },
+        {
+          "depth": 4,
+          "chance": 0.3333
+        }
+      ],
+      "quests": [
+        {
+          "key": "CURSE",
+          "chance": 0.3335
+        },
+        {
+          "key": "RAT",
+          "chance": 0.3295
+        },
+        {
+          "key": "ROSE",
+          "chance": 0.337
+        }
+      ],
+      "roseKillsMax": 8,
+      "roseFirstChance": 0.125,
+      "weaponLevels": [
+        {
+          "key": -1,
+          "chance": 0.0005
+        },
+        {
+          "key": 0,
+          "chance": 0.326
+        },
+        {
+          "key": 1,
+          "chance": 0.3635
+        },
+        {
+          "key": 2,
+          "chance": 0.198
+        },
+        {
+          "key": 3,
+          "chance": 0.112
+        }
+      ],
+      "armorLevels": [
+        {
+          "key": -1,
+          "chance": 0.002
+        },
+        {
+          "key": 0,
+          "chance": 0.3635
+        },
+        {
+          "key": 1,
+          "chance": 0.3465
+        },
+        {
+          "key": 2,
+          "chance": 0.177
+        },
+        {
+          "key": 3,
+          "chance": 0.111
+        }
+      ],
+      "weaponTypes": [
+        {
+          "key": "items.weapon.melee.Knuckles",
+          "chance": 0.1605
+        },
+        {
+          "key": "items.weapon.melee.Quarterstaff",
+          "chance": 0.1535
+        },
+        {
+          "key": "items.weapon.melee.Dagger",
+          "chance": 0.1465
+        },
+        {
+          "key": "items.weapon.melee.Spear",
+          "chance": 0.14
+        },
+        {
+          "key": "items.weapon.melee.Sword",
+          "chance": 0.1115
+        },
+        {
+          "key": "items.weapon.melee.Mace",
+          "chance": 0.106
+        },
+        {
+          "key": "items.weapon.melee.Longsword",
+          "chance": 0.0645
+        },
+        {
+          "key": "items.weapon.melee.BattleAxe",
+          "chance": 0.062
+        },
+        {
+          "key": "items.weapon.melee.WarHammer",
+          "chance": 0.028
+        },
+        {
+          "key": "items.weapon.melee.Glaive",
+          "chance": 0.0275
+        }
+      ],
+      "armorTypes": [
+        {
+          "key": "items.armor.LeatherArmor",
+          "chance": 0.28
+        },
+        {
+          "key": "items.armor.ClothArmor",
+          "chance": 0.25
+        },
+        {
+          "key": "items.armor.MailArmor",
+          "chance": 0.234
+        },
+        {
+          "key": "items.armor.ScaleArmor",
+          "chance": 0.157
+        },
+        {
+          "key": "items.armor.PlateArmor",
+          "chance": 0.079
+        }
+      ],
+      "enchantedChance": 0.096,
+      "inscribedChance": 0.093
+    },
+    "actors.mobs.npcs.Wandmaker": {
+      "floors": [
+        {
+          "depth": 7,
+          "chance": 0.3333
+        },
+        {
+          "depth": 8,
+          "chance": 0.3333
+        },
+        {
+          "depth": 9,
+          "chance": 0.3333
+        }
+      ],
+      "battle": [
+        "items.wands.WandOfAvalanche",
+        "items.wands.WandOfDisintegration",
+        "items.wands.WandOfFirebolt",
+        "items.wands.WandOfLightning",
+        "items.wands.WandOfPoison"
+      ],
+      "other": [
+        "items.wands.WandOfAmok",
+        "items.wands.WandOfBlink",
+        "items.wands.WandOfReach",
+        "items.wands.WandOfRegrowth",
+        "items.wands.WandOfSlowness"
+      ],
+      "level": {
+        "min": 1,
+        "max": 3
+      }
+    },
+    "actors.mobs.npcs.Blacksmith": {
+      "floors": [
+        {
+          "depth": 12,
+          "chance": 0.3333
+        },
+        {
+          "depth": 13,
+          "chance": 0.3333
+        },
+        {
+          "depth": 14,
+          "chance": 0.3333
+        }
+      ],
+      "gold": 15,
+      "reforgeTurns": 2
+    },
+    "actors.mobs.npcs.Imp": {
+      "floors": [
+        {
+          "depth": 17,
+          "chance": 0.3333
+        },
+        {
+          "depth": 18,
+          "chance": 0.3333
+        },
+        {
+          "depth": 19,
+          "chance": 0.3333
+        }
+      ],
+      "golemTokens": 6,
+      "monkTokens": 8,
+      "tokensTaken": 1,
+      "tokenPrice": 100,
+      "ringLevel": {
+        "min": 3,
+        "max": 4
+      },
+      "cursed": true
+    },
+    "actors.mobs.npcs.Shopkeeper": {
+      "shops": [
+        {
+          "depth": 6,
+          "fixed": [
+            {
+              "item": "items.Ankh",
+              "count": 1,
+              "buy": {
+                "min": 500,
+                "max": 500
+              },
+              "sell": 50
+            },
+            {
+              "item": "items.armor.LeatherArmor",
+              "count": 1,
+              "buy": {
+                "min": 200,
+                "max": 200
+              },
+              "sell": 20
+            },
+            {
+              "item": "items.bags.SeedPouch",
+              "count": 1,
+              "buy": {
+                "min": 500,
+                "max": 500
+              },
+              "sell": 50
+            },
+            {
+              "item": "items.food.OverpricedRation",
+              "count": 2,
+              "buy": {
+                "min": 200,
+                "max": 200
+              },
+              "sell": 20
+            },
+            {
+              "item": "items.potions.PotionOfHealing",
+              "count": 1,
+              "buy": {
+                "min": 200,
+                "max": 300
+              },
+              "sell": 30
+            },
+            {
+              "item": "items.scrolls.ScrollOfIdentify",
+              "count": 1,
+              "buy": {
+                "min": 150,
+                "max": 300
+              },
+              "sell": 30
+            },
+            {
+              "item": "items.scrolls.ScrollOfMagicMapping",
+              "count": 1,
+              "buy": {
+                "min": 150,
+                "max": 250
+              },
+              "sell": 25
+            },
+            {
+              "item": "items.scrolls.ScrollOfRemoveCurse",
+              "count": 1,
+              "buy": {
+                "min": 150,
+                "max": 300
+              },
+              "sell": 30
+            },
+            {
+              "item": "items.Weightstone",
+              "count": 1,
+              "buy": {
+                "min": 400,
+                "max": 400
+              },
+              "sell": 40
+            }
+          ],
+          "oneOf": [
+            {
+              "item": "items.weapon.melee.Quarterstaff",
+              "count": 1,
+              "buy": {
+                "min": 400,
+                "max": 400
+              },
+              "sell": 40
+            },
+            {
+              "item": "items.weapon.melee.Spear",
+              "count": 1,
+              "buy": {
+                "min": 400,
+                "max": 400
+              },
+              "sell": 40
+            }
+          ],
+          "potions": {
+            "count": 3,
+            "buy": {
+              "min": 200,
+              "max": 800
+            }
+          },
+          "scrolls": {
+            "count": 1,
+            "buy": {
+              "min": 150,
+              "max": 800
+            }
+          }
+        },
+        {
+          "depth": 11,
+          "fixed": [
+            {
+              "item": "items.Ankh",
+              "count": 1,
+              "buy": {
+                "min": 750,
+                "max": 750
+              },
+              "sell": 50
+            },
+            {
+              "item": "items.armor.MailArmor",
+              "count": 1,
+              "buy": {
+                "min": 600,
+                "max": 600
+              },
+              "sell": 40
+            },
+            {
+              "item": "items.bags.ScrollHolder",
+              "count": 1,
+              "buy": {
+                "min": 750,
+                "max": 750
+              },
+              "sell": 50
+            },
+            {
+              "item": "items.food.OverpricedRation",
+              "count": 2,
+              "buy": {
+                "min": 300,
+                "max": 300
+              },
+              "sell": 20
+            },
+            {
+              "item": "items.potions.PotionOfHealing",
+              "count": 1,
+              "buy": {
+                "min": 300,
+                "max": 450
+              },
+              "sell": 30
+            },
+            {
+              "item": "items.scrolls.ScrollOfIdentify",
+              "count": 1,
+              "buy": {
+                "min": 225,
+                "max": 450
+              },
+              "sell": 30
+            },
+            {
+              "item": "items.scrolls.ScrollOfMagicMapping",
+              "count": 1,
+              "buy": {
+                "min": 225,
+                "max": 375
+              },
+              "sell": 25
+            },
+            {
+              "item": "items.scrolls.ScrollOfRemoveCurse",
+              "count": 1,
+              "buy": {
+                "min": 225,
+                "max": 450
+              },
+              "sell": 30
+            },
+            {
+              "item": "items.Weightstone",
+              "count": 1,
+              "buy": {
+                "min": 600,
+                "max": 600
+              },
+              "sell": 40
+            }
+          ],
+          "oneOf": [
+            {
+              "item": "items.weapon.melee.Mace",
+              "count": 1,
+              "buy": {
+                "min": 1200,
+                "max": 1200
+              },
+              "sell": 80
+            },
+            {
+              "item": "items.weapon.melee.Sword",
+              "count": 1,
+              "buy": {
+                "min": 1200,
+                "max": 1200
+              },
+              "sell": 80
+            }
+          ],
+          "potions": {
+            "count": 3,
+            "buy": {
+              "min": 300,
+              "max": 1200
+            }
+          },
+          "scrolls": {
+            "count": 1,
+            "buy": {
+              "min": 225,
+              "max": 1200
+            }
+          }
+        },
+        {
+          "depth": 16,
+          "fixed": [
+            {
+              "item": "items.Ankh",
+              "count": 1,
+              "buy": {
+                "min": 1000,
+                "max": 1000
+              },
+              "sell": 50
+            },
+            {
+              "item": "items.armor.ScaleArmor",
+              "count": 1,
+              "buy": {
+                "min": 1600,
+                "max": 1600
+              },
+              "sell": 80
+            },
+            {
+              "item": "items.bags.WandHolster",
+              "count": 1,
+              "buy": {
+                "min": 1000,
+                "max": 1000
+              },
+              "sell": 50
+            },
+            {
+              "item": "items.food.OverpricedRation",
+              "count": 2,
+              "buy": {
+                "min": 400,
+                "max": 400
+              },
+              "sell": 20
+            },
+            {
+              "item": "items.potions.PotionOfHealing",
+              "count": 1,
+              "buy": {
+                "min": 400,
+                "max": 600
+              },
+              "sell": 30
+            },
+            {
+              "item": "items.scrolls.ScrollOfIdentify",
+              "count": 1,
+              "buy": {
+                "min": 300,
+                "max": 600
+              },
+              "sell": 30
+            },
+            {
+              "item": "items.scrolls.ScrollOfMagicMapping",
+              "count": 1,
+              "buy": {
+                "min": 300,
+                "max": 500
+              },
+              "sell": 25
+            },
+            {
+              "item": "items.scrolls.ScrollOfRemoveCurse",
+              "count": 1,
+              "buy": {
+                "min": 300,
+                "max": 600
+              },
+              "sell": 30
+            },
+            {
+              "item": "items.Weightstone",
+              "count": 1,
+              "buy": {
+                "min": 800,
+                "max": 800
+              },
+              "sell": 40
+            }
+          ],
+          "oneOf": [
+            {
+              "item": "items.weapon.melee.BattleAxe",
+              "count": 1,
+              "buy": {
+                "min": 3200,
+                "max": 3200
+              },
+              "sell": 160
+            },
+            {
+              "item": "items.weapon.melee.Longsword",
+              "count": 1,
+              "buy": {
+                "min": 3200,
+                "max": 3200
+              },
+              "sell": 160
+            }
+          ],
+          "potions": {
+            "count": 3,
+            "buy": {
+              "min": 400,
+              "max": 1600
+            }
+          },
+          "scrolls": {
+            "count": 1,
+            "buy": {
+              "min": 300,
+              "max": 1600
+            }
+          }
+        },
+        {
+          "depth": 21,
+          "fixed": [
+            {
+              "item": "items.Ankh",
+              "count": 1,
+              "buy": {
+                "min": 1250,
+                "max": 1250
+              },
+              "sell": 50
+            },
+            {
+              "item": "items.food.OverpricedRation",
+              "count": 2,
+              "buy": {
+                "min": 500,
+                "max": 500
+              },
+              "sell": 20
+            },
+            {
+              "item": "items.potions.PotionOfHealing",
+              "count": 1,
+              "buy": {
+                "min": 500,
+                "max": 750
+              },
+              "sell": 30
+            },
+            {
+              "item": "items.scrolls.ScrollOfIdentify",
+              "count": 1,
+              "buy": {
+                "min": 375,
+                "max": 750
+              },
+              "sell": 30
+            },
+            {
+              "item": "items.scrolls.ScrollOfMagicMapping",
+              "count": 1,
+              "buy": {
+                "min": 375,
+                "max": 625
+              },
+              "sell": 25
+            },
+            {
+              "item": "items.scrolls.ScrollOfRemoveCurse",
+              "count": 1,
+              "buy": {
+                "min": 375,
+                "max": 750
+              },
+              "sell": 30
+            },
+            {
+              "item": "items.Torch",
+              "count": 2,
+              "buy": {
+                "min": 250,
+                "max": 250
+              },
+              "sell": 10
+            }
+          ],
+          "oneOf": [
+            {
+              "item": "items.armor.PlateArmor",
+              "count": 1,
+              "buy": {
+                "min": 4000,
+                "max": 4000
+              },
+              "sell": 160
+            },
+            {
+              "item": "items.weapon.melee.Glaive",
+              "count": 1,
+              "buy": {
+                "min": 8000,
+                "max": 8000
+              },
+              "sell": 320
+            },
+            {
+              "item": "items.weapon.melee.WarHammer",
+              "count": 1,
+              "buy": {
+                "min": 8000,
+                "max": 8000
+              },
+              "sell": 320
+            }
+          ],
+          "potions": {
+            "count": 3,
+            "buy": {
+              "min": 500,
+              "max": 2000
+            }
+          },
+          "scrolls": {
+            "count": 1,
+            "buy": {
+              "min": 375,
+              "max": 2000
+            }
+          }
+        }
+      ]
+    },
+    "actors.mobs.npcs.Bee": {
+      "depths": [
+        {
+          "depth": 1,
+          "health": 20,
+          "damage": {
+            "min": 2,
+            "max": 5
+          }
+        },
+        {
+          "depth": 2,
+          "health": 25,
+          "damage": {
+            "min": 2,
+            "max": 6
+          }
+        },
+        {
+          "depth": 3,
+          "health": 30,
+          "damage": {
+            "min": 3,
+            "max": 7
+          }
+        },
+        {
+          "depth": 4,
+          "health": 35,
+          "damage": {
+            "min": 3,
+            "max": 8
+          }
+        },
+        {
+          "depth": 5,
+          "health": 40,
+          "damage": {
+            "min": 4,
+            "max": 10
+          }
+        },
+        {
+          "depth": 6,
+          "health": 45,
+          "damage": {
+            "min": 4,
+            "max": 11
+          }
+        },
+        {
+          "depth": 7,
+          "health": 50,
+          "damage": {
+            "min": 5,
+            "max": 12
+          }
+        },
+        {
+          "depth": 8,
+          "health": 55,
+          "damage": {
+            "min": 5,
+            "max": 13
+          }
+        },
+        {
+          "depth": 9,
+          "health": 60,
+          "damage": {
+            "min": 6,
+            "max": 15
+          }
+        },
+        {
+          "depth": 10,
+          "health": 65,
+          "damage": {
+            "min": 6,
+            "max": 16
+          }
+        },
+        {
+          "depth": 11,
+          "health": 70,
+          "damage": {
+            "min": 7,
+            "max": 17
+          }
+        },
+        {
+          "depth": 12,
+          "health": 75,
+          "damage": {
+            "min": 7,
+            "max": 18
+          }
+        },
+        {
+          "depth": 13,
+          "health": 80,
+          "damage": {
+            "min": 8,
+            "max": 20
+          }
+        },
+        {
+          "depth": 14,
+          "health": 85,
+          "damage": {
+            "min": 8,
+            "max": 21
+          }
+        },
+        {
+          "depth": 15,
+          "health": 90,
+          "damage": {
+            "min": 9,
+            "max": 22
+          }
+        },
+        {
+          "depth": 16,
+          "health": 95,
+          "damage": {
+            "min": 9,
+            "max": 23
+          }
+        },
+        {
+          "depth": 17,
+          "health": 100,
+          "damage": {
+            "min": 10,
+            "max": 25
+          }
+        },
+        {
+          "depth": 18,
+          "health": 105,
+          "damage": {
+            "min": 10,
+            "max": 26
+          }
+        },
+        {
+          "depth": 19,
+          "health": 110,
+          "damage": {
+            "min": 11,
+            "max": 27
+          }
+        },
+        {
+          "depth": 20,
+          "health": 115,
+          "damage": {
+            "min": 11,
+            "max": 28
+          }
+        },
+        {
+          "depth": 21,
+          "health": 120,
+          "damage": {
+            "min": 12,
+            "max": 30
+          }
+        },
+        {
+          "depth": 22,
+          "health": 125,
+          "damage": {
+            "min": 12,
+            "max": 31
+          }
+        },
+        {
+          "depth": 23,
+          "health": 130,
+          "damage": {
+            "min": 13,
+            "max": 32
+          }
+        },
+        {
+          "depth": 24,
+          "health": 135,
+          "damage": {
+            "min": 13,
+            "max": 33
+          }
+        },
+        {
+          "depth": 25,
+          "health": 140,
+          "damage": {
+            "min": 14,
+            "max": 35
+          }
+        },
+        {
+          "depth": 26,
+          "health": 145,
+          "damage": {
+            "min": 14,
+            "max": 36
+          }
+        }
+      ],
+      "drain": 1
+    },
+    "actors.mobs.npcs.MirrorImage": {
+      "count": 3,
+      "health": 1,
+      "defense": 0,
+      "vanishes": true
+    }
+  },
+  "drops": [
+    {
+      "source": "actors.mobs.Goo",
+      "item": "items.keys.SkeletonKey",
+      "how": "kill",
+      "chance": 1,
+      "sampled": false,
+      "viaCategory": null,
+      "quantity": null,
+      "condition": null
+    },
+    {
+      "source": "actors.mobs.Goo",
+      "item": "items.LloydsBeacon",
+      "how": "kill",
+      "chance": 0.333,
+      "sampled": false,
+      "viaCategory": null,
+      "quantity": null,
+      "condition": null
+    },
+    {
+      "source": "actors.mobs.Tengu",
+      "item": "items.keys.SkeletonKey",
+      "how": "kill",
+      "chance": 1,
+      "sampled": false,
+      "viaCategory": null,
+      "quantity": null,
+      "condition": null
+    },
+    {
+      "source": "actors.mobs.Tengu",
+      "item": "items.TomeOfMastery",
+      "how": "kill",
+      "chance": 1,
+      "sampled": false,
+      "viaCategory": null,
+      "quantity": null,
+      "condition": {
+        "draft": "bosses-characters",
+        "key": "tomeCondition"
+      }
+    },
+    {
+      "source": "actors.mobs.DM300",
+      "item": "items.keys.SkeletonKey",
+      "how": "kill",
+      "chance": 1,
+      "sampled": false,
+      "viaCategory": null,
+      "quantity": null,
+      "condition": null
+    },
+    {
+      "source": "actors.mobs.DM300",
+      "item": "items.rings.RingOfThorns",
+      "how": "kill",
+      "chance": 0.333,
+      "sampled": false,
+      "viaCategory": null,
+      "quantity": null,
+      "condition": {
+        "draft": "bosses-characters",
+        "key": "thornsCondition",
+        "params": {
+          "level": 1
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.King",
+      "item": "items.ArmorKit",
+      "how": "kill",
+      "chance": 1,
+      "sampled": false,
+      "viaCategory": null,
+      "quantity": null,
+      "condition": null
+    },
+    {
+      "source": "actors.mobs.King",
+      "item": "items.keys.SkeletonKey",
+      "how": "kill",
+      "chance": 1,
+      "sampled": false,
+      "viaCategory": null,
+      "quantity": null,
+      "condition": null
+    },
+    {
+      "source": "actors.mobs.Yog",
+      "item": "items.keys.SkeletonKey",
+      "how": "kill",
+      "chance": 1,
+      "sampled": false,
+      "viaCategory": null,
+      "quantity": null,
+      "condition": null
+    },
+    {
+      "source": "actors.mobs.npcs.Ghost",
+      "item": "items.weapon.melee.Knuckles",
+      "how": "reward",
+      "chance": 0.1605,
+      "sampled": true,
+      "viaCategory": null,
+      "quantity": null,
+      "condition": {
+        "draft": "bosses-characters",
+        "key": "ghostWeaponCondition"
+      }
+    },
+    {
+      "source": "actors.mobs.npcs.Ghost",
+      "item": "items.weapon.melee.Quarterstaff",
+      "how": "reward",
+      "chance": 0.1535,
+      "sampled": true,
+      "viaCategory": null,
+      "quantity": null,
+      "condition": {
+        "draft": "bosses-characters",
+        "key": "ghostWeaponCondition"
+      }
+    },
+    {
+      "source": "actors.mobs.npcs.Ghost",
+      "item": "items.weapon.melee.Dagger",
+      "how": "reward",
+      "chance": 0.1465,
+      "sampled": true,
+      "viaCategory": null,
+      "quantity": null,
+      "condition": {
+        "draft": "bosses-characters",
+        "key": "ghostWeaponCondition"
+      }
+    },
+    {
+      "source": "actors.mobs.npcs.Ghost",
+      "item": "items.weapon.melee.Spear",
+      "how": "reward",
+      "chance": 0.14,
+      "sampled": true,
+      "viaCategory": null,
+      "quantity": null,
+      "condition": {
+        "draft": "bosses-characters",
+        "key": "ghostWeaponCondition"
+      }
+    },
+    {
+      "source": "actors.mobs.npcs.Ghost",
+      "item": "items.weapon.melee.Sword",
+      "how": "reward",
+      "chance": 0.1115,
+      "sampled": true,
+      "viaCategory": null,
+      "quantity": null,
+      "condition": {
+        "draft": "bosses-characters",
+        "key": "ghostWeaponCondition"
+      }
+    },
+    {
+      "source": "actors.mobs.npcs.Ghost",
+      "item": "items.weapon.melee.Mace",
+      "how": "reward",
+      "chance": 0.106,
+      "sampled": true,
+      "viaCategory": null,
+      "quantity": null,
+      "condition": {
+        "draft": "bosses-characters",
+        "key": "ghostWeaponCondition"
+      }
+    },
+    {
+      "source": "actors.mobs.npcs.Ghost",
+      "item": "items.weapon.melee.Longsword",
+      "how": "reward",
+      "chance": 0.0645,
+      "sampled": true,
+      "viaCategory": null,
+      "quantity": null,
+      "condition": {
+        "draft": "bosses-characters",
+        "key": "ghostWeaponCondition"
+      }
+    },
+    {
+      "source": "actors.mobs.npcs.Ghost",
+      "item": "items.weapon.melee.BattleAxe",
+      "how": "reward",
+      "chance": 0.062,
+      "sampled": true,
+      "viaCategory": null,
+      "quantity": null,
+      "condition": {
+        "draft": "bosses-characters",
+        "key": "ghostWeaponCondition"
+      }
+    },
+    {
+      "source": "actors.mobs.npcs.Ghost",
+      "item": "items.weapon.melee.WarHammer",
+      "how": "reward",
+      "chance": 0.028,
+      "sampled": true,
+      "viaCategory": null,
+      "quantity": null,
+      "condition": {
+        "draft": "bosses-characters",
+        "key": "ghostWeaponCondition"
+      }
+    },
+    {
+      "source": "actors.mobs.npcs.Ghost",
+      "item": "items.weapon.melee.Glaive",
+      "how": "reward",
+      "chance": 0.0275,
+      "sampled": true,
+      "viaCategory": null,
+      "quantity": null,
+      "condition": {
+        "draft": "bosses-characters",
+        "key": "ghostWeaponCondition"
+      }
+    },
+    {
+      "source": "actors.mobs.npcs.Ghost",
+      "item": "items.armor.LeatherArmor",
+      "how": "reward",
+      "chance": 0.28,
+      "sampled": true,
+      "viaCategory": null,
+      "quantity": null,
+      "condition": {
+        "draft": "bosses-characters",
+        "key": "ghostArmorCondition"
+      }
+    },
+    {
+      "source": "actors.mobs.npcs.Ghost",
+      "item": "items.armor.ClothArmor",
+      "how": "reward",
+      "chance": 0.25,
+      "sampled": true,
+      "viaCategory": null,
+      "quantity": null,
+      "condition": {
+        "draft": "bosses-characters",
+        "key": "ghostArmorCondition"
+      }
+    },
+    {
+      "source": "actors.mobs.npcs.Ghost",
+      "item": "items.armor.MailArmor",
+      "how": "reward",
+      "chance": 0.234,
+      "sampled": true,
+      "viaCategory": null,
+      "quantity": null,
+      "condition": {
+        "draft": "bosses-characters",
+        "key": "ghostArmorCondition"
+      }
+    },
+    {
+      "source": "actors.mobs.npcs.Ghost",
+      "item": "items.armor.ScaleArmor",
+      "how": "reward",
+      "chance": 0.157,
+      "sampled": true,
+      "viaCategory": null,
+      "quantity": null,
+      "condition": {
+        "draft": "bosses-characters",
+        "key": "ghostArmorCondition"
+      }
+    },
+    {
+      "source": "actors.mobs.npcs.Ghost",
+      "item": "items.armor.PlateArmor",
+      "how": "reward",
+      "chance": 0.079,
+      "sampled": true,
+      "viaCategory": null,
+      "quantity": null,
+      "condition": {
+        "draft": "bosses-characters",
+        "key": "ghostArmorCondition"
+      }
+    },
+    {
+      "source": "actors.mobs.npcs.Wandmaker",
+      "item": "items.wands.WandOfAvalanche",
+      "how": "reward",
+      "chance": 0.2,
+      "sampled": false,
+      "viaCategory": null,
+      "quantity": null,
+      "condition": {
+        "draft": "bosses-characters",
+        "key": "wandCondition"
+      }
+    },
+    {
+      "source": "actors.mobs.npcs.Wandmaker",
+      "item": "items.wands.WandOfDisintegration",
+      "how": "reward",
+      "chance": 0.2,
+      "sampled": false,
+      "viaCategory": null,
+      "quantity": null,
+      "condition": {
+        "draft": "bosses-characters",
+        "key": "wandCondition"
+      }
+    },
+    {
+      "source": "actors.mobs.npcs.Wandmaker",
+      "item": "items.wands.WandOfFirebolt",
+      "how": "reward",
+      "chance": 0.2,
+      "sampled": false,
+      "viaCategory": null,
+      "quantity": null,
+      "condition": {
+        "draft": "bosses-characters",
+        "key": "wandCondition"
+      }
+    },
+    {
+      "source": "actors.mobs.npcs.Wandmaker",
+      "item": "items.wands.WandOfLightning",
+      "how": "reward",
+      "chance": 0.2,
+      "sampled": false,
+      "viaCategory": null,
+      "quantity": null,
+      "condition": {
+        "draft": "bosses-characters",
+        "key": "wandCondition"
+      }
+    },
+    {
+      "source": "actors.mobs.npcs.Wandmaker",
+      "item": "items.wands.WandOfPoison",
+      "how": "reward",
+      "chance": 0.2,
+      "sampled": false,
+      "viaCategory": null,
+      "quantity": null,
+      "condition": {
+        "draft": "bosses-characters",
+        "key": "wandCondition"
+      }
+    },
+    {
+      "source": "actors.mobs.npcs.Wandmaker",
+      "item": "items.wands.WandOfAmok",
+      "how": "reward",
+      "chance": 0.2,
+      "sampled": false,
+      "viaCategory": null,
+      "quantity": null,
+      "condition": {
+        "draft": "bosses-characters",
+        "key": "wandCondition"
+      }
+    },
+    {
+      "source": "actors.mobs.npcs.Wandmaker",
+      "item": "items.wands.WandOfBlink",
+      "how": "reward",
+      "chance": 0.2,
+      "sampled": false,
+      "viaCategory": null,
+      "quantity": null,
+      "condition": {
+        "draft": "bosses-characters",
+        "key": "wandCondition"
+      }
+    },
+    {
+      "source": "actors.mobs.npcs.Wandmaker",
+      "item": "items.wands.WandOfReach",
+      "how": "reward",
+      "chance": 0.2,
+      "sampled": false,
+      "viaCategory": null,
+      "quantity": null,
+      "condition": {
+        "draft": "bosses-characters",
+        "key": "wandCondition"
+      }
+    },
+    {
+      "source": "actors.mobs.npcs.Wandmaker",
+      "item": "items.wands.WandOfRegrowth",
+      "how": "reward",
+      "chance": 0.2,
+      "sampled": false,
+      "viaCategory": null,
+      "quantity": null,
+      "condition": {
+        "draft": "bosses-characters",
+        "key": "wandCondition"
+      }
+    },
+    {
+      "source": "actors.mobs.npcs.Wandmaker",
+      "item": "items.wands.WandOfSlowness",
+      "how": "reward",
+      "chance": 0.2,
+      "sampled": false,
+      "viaCategory": null,
+      "quantity": null,
+      "condition": {
+        "draft": "bosses-characters",
+        "key": "wandCondition"
+      }
+    },
+    {
+      "source": "actors.mobs.npcs.Imp",
+      "item": "items.rings.RingOfMending",
+      "how": "reward",
+      "chance": 0.1,
+      "sampled": false,
+      "viaCategory": null,
+      "quantity": null,
+      "condition": null
+    },
+    {
+      "source": "actors.mobs.npcs.Imp",
+      "item": "items.rings.RingOfDetection",
+      "how": "reward",
+      "chance": 0.1,
+      "sampled": false,
+      "viaCategory": null,
+      "quantity": null,
+      "condition": null
+    },
+    {
+      "source": "actors.mobs.npcs.Imp",
+      "item": "items.rings.RingOfShadows",
+      "how": "reward",
+      "chance": 0.1,
+      "sampled": false,
+      "viaCategory": null,
+      "quantity": null,
+      "condition": null
+    },
+    {
+      "source": "actors.mobs.npcs.Imp",
+      "item": "items.rings.RingOfPower",
+      "how": "reward",
+      "chance": 0.1,
+      "sampled": false,
+      "viaCategory": null,
+      "quantity": null,
+      "condition": null
+    },
+    {
+      "source": "actors.mobs.npcs.Imp",
+      "item": "items.rings.RingOfHerbalism",
+      "how": "reward",
+      "chance": 0.1,
+      "sampled": false,
+      "viaCategory": null,
+      "quantity": null,
+      "condition": null
+    },
+    {
+      "source": "actors.mobs.npcs.Imp",
+      "item": "items.rings.RingOfAccuracy",
+      "how": "reward",
+      "chance": 0.1,
+      "sampled": false,
+      "viaCategory": null,
+      "quantity": null,
+      "condition": null
+    },
+    {
+      "source": "actors.mobs.npcs.Imp",
+      "item": "items.rings.RingOfEvasion",
+      "how": "reward",
+      "chance": 0.1,
+      "sampled": false,
+      "viaCategory": null,
+      "quantity": null,
+      "condition": null
+    },
+    {
+      "source": "actors.mobs.npcs.Imp",
+      "item": "items.rings.RingOfSatiety",
+      "how": "reward",
+      "chance": 0.1,
+      "sampled": false,
+      "viaCategory": null,
+      "quantity": null,
+      "condition": null
+    },
+    {
+      "source": "actors.mobs.npcs.Imp",
+      "item": "items.rings.RingOfHaste",
+      "how": "reward",
+      "chance": 0.1,
+      "sampled": false,
+      "viaCategory": null,
+      "quantity": null,
+      "condition": null
+    },
+    {
+      "source": "actors.mobs.npcs.Imp",
+      "item": "items.rings.RingOfElements",
+      "how": "reward",
+      "chance": 0.1,
+      "sampled": false,
+      "viaCategory": null,
+      "quantity": null,
+      "condition": null
+    },
+    {
+      "source": "actors.mobs.npcs.Blacksmith",
+      "item": "items.quest.Pickaxe",
+      "how": "reward",
+      "chance": 1,
+      "sampled": false,
+      "viaCategory": null,
+      "quantity": null,
+      "condition": {
+        "draft": "bosses-characters",
+        "key": "pickaxeCondition"
+      }
+    }
+  ],
+  "buffSources": [
+    {
+      "buff": "actors.buffs.Ooze",
+      "from": "actors.mobs.Goo",
+      "turns": null,
+      "chance": 0.3333,
+      "sampled": false,
+      "condition": {
+        "draft": "bosses-characters",
+        "key": "onHit"
+      },
+      "strength": null,
+      "byLevel": null
+    },
+    {
+      "buff": "actors.buffs.Ooze",
+      "from": "actors.mobs.Yog.RottingFist",
+      "turns": null,
+      "chance": 0.3333,
+      "sampled": false,
+      "condition": {
+        "draft": "bosses-characters",
+        "key": "onHit"
+      },
+      "strength": null,
+      "byLevel": null
+    },
+    {
+      "buff": "actors.buffs.Paralysis",
+      "from": "actors.mobs.King.Undead",
+      "turns": {
+        "min": 1,
+        "max": 1
+      },
+      "chance": 0.2,
+      "sampled": false,
+      "condition": {
+        "draft": "bosses-characters",
+        "key": "onHit"
+      },
+      "strength": null,
+      "byLevel": null
+    },
+    {
+      "buff": "actors.buffs.Paralysis",
+      "from": "actors.mobs.DM300",
+      "turns": {
+        "min": 2,
+        "max": 2
+      },
+      "chance": 0.125,
+      "sampled": false,
+      "condition": {
+        "draft": "bosses-characters",
+        "key": "rockCondition"
+      },
+      "strength": null,
+      "byLevel": null
+    }
+  ]
+}
