@@ -156,7 +156,7 @@ function variantChance(): number {
 }
 
 /** 一个固定大小、只有左边一扇门的房间，用画师画出来。 */
-function paintedRoom(scene: Scene, type: 'ALTAR'): void {
+function paintedRoom(scene: Scene, type: 'ALTAR' | 'SHOP'): void {
   const room = new Room().set(new Rect(10, 10, 18, 18));
   room.type = type;
   room.connected.set(new Room(), new RoomDoor(10, 14));
@@ -532,6 +532,45 @@ function shopPrices() {
   );
 }
 
+/**
+ * 一家商店固定有几件，和另外随机的药剂、卷轴各几件。随机那几件可能和固定的同名，所以画很多
+ * 次，取每种最少的件数当固定件数。
+ */
+function shopCounts() {
+  const stock = (depth: number, seed: number): EntryId[] => {
+    const scene = openScene({ depth, seed });
+    Generator.reset();
+    paintedRoom(scene, 'SHOP');
+    return [...scene.level.heaps.values()].flatMap((heap) =>
+      heap.items.map((item) => idOfClass(item.constructor)),
+    );
+  };
+  const times = (list: readonly EntryId[], id: EntryId): number =>
+    list.filter((one) => one === id).length;
+  return Object.fromEntries(
+    [6, 11, 16, 21].map((depth) => {
+      const shops = Array.from({ length: 40 }, (_, i) => stock(depth, i + 1));
+      const [first = []] = shops;
+      const fixed = Object.fromEntries(
+        [...new Set(shops.flat())]
+          .map((id) => [id, Math.min(...shops.map((list) => times(list, id)))] as const)
+          .filter(([, n]) => n > 0),
+      );
+      const random = (kind: string): number =>
+        first.filter((id) => id.startsWith(kind)).length -
+        Object.entries(fixed).reduce((sum, [id, n]) => sum + (id.startsWith(kind) ? n : 0), 0);
+      return [
+        `floors.${depth}`,
+        {
+          fixed,
+          randomPotions: random('items.potions.'),
+          randomScrolls: random('items.scrolls.'),
+        },
+      ];
+    }),
+  );
+}
+
 export function collectLevels() {
   const turns = statusTurns();
   const floors = Object.fromEntries(DEPTH_LIST.map((depth) => [`floors.${depth}`, floor(depth)]));
@@ -553,6 +592,8 @@ export function collectLevels() {
   };
   const buffSources: BuffSource[] = [
     source('actors.buffs.Burning', 'from.fire', single(turns.burning)),
+    source('actors.buffs.Burning', 'from.fireTrap', single(turns.burning)),
+    source('actors.buffs.Paralysis', 'from.paralyticTrap', single(turns.paralysis)),
     source('actors.buffs.Paralysis', 'from.paralyticGas', single(turns.paralysis)),
     source('actors.buffs.Vertigo', 'from.confusionGas', single(turns.vertigo)),
     source('actors.buffs.Frost', 'from.freezing', turns.frost),
@@ -582,6 +623,7 @@ export function collectLevels() {
     assigned: assigned(),
     roomOdds: ROOM_ODDS,
     shopPrices: shopPrices(),
+    shopCounts: shopCounts(),
     torchView: Light.DISTANCE,
     traps,
     turns,

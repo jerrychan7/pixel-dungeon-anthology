@@ -1342,6 +1342,66 @@
       }
     }
   },
+  "shopCounts": {
+    "floors.6": {
+      "fixed": {
+        "items.food.OverpricedRation": 2,
+        "items.scrolls.ScrollOfIdentify": 1,
+        "items.Ankh": 1,
+        "items.potions.PotionOfHealing": 1,
+        "items.Weightstone": 1,
+        "items.bags.SeedPouch": 1,
+        "items.armor.LeatherArmor": 1,
+        "items.scrolls.ScrollOfRemoveCurse": 1,
+        "items.scrolls.ScrollOfMagicMapping": 1
+      },
+      "randomPotions": 3,
+      "randomScrolls": 1
+    },
+    "floors.11": {
+      "fixed": {
+        "items.food.OverpricedRation": 2,
+        "items.scrolls.ScrollOfIdentify": 1,
+        "items.Ankh": 1,
+        "items.potions.PotionOfHealing": 1,
+        "items.Weightstone": 1,
+        "items.bags.ScrollHolder": 1,
+        "items.armor.MailArmor": 1,
+        "items.scrolls.ScrollOfRemoveCurse": 1,
+        "items.scrolls.ScrollOfMagicMapping": 1
+      },
+      "randomPotions": 3,
+      "randomScrolls": 1
+    },
+    "floors.16": {
+      "fixed": {
+        "items.food.OverpricedRation": 2,
+        "items.scrolls.ScrollOfIdentify": 1,
+        "items.Ankh": 1,
+        "items.potions.PotionOfHealing": 1,
+        "items.Weightstone": 1,
+        "items.bags.WandHolster": 1,
+        "items.armor.ScaleArmor": 1,
+        "items.scrolls.ScrollOfRemoveCurse": 1,
+        "items.scrolls.ScrollOfMagicMapping": 1
+      },
+      "randomPotions": 3,
+      "randomScrolls": 1
+    },
+    "floors.21": {
+      "fixed": {
+        "items.food.OverpricedRation": 2,
+        "items.scrolls.ScrollOfIdentify": 1,
+        "items.Ankh": 1,
+        "items.potions.PotionOfHealing": 1,
+        "items.Torch": 2,
+        "items.scrolls.ScrollOfMagicMapping": 1,
+        "items.scrolls.ScrollOfRemoveCurse": 1
+      },
+      "randomPotions": 3,
+      "randomScrolls": 1
+    }
+  },
   "torchView": 4,
   "traps": {
     "traps.ToxicTrap": {
@@ -1722,6 +1782,38 @@
       "turns": {
         "min": 8,
         "max": 8
+      },
+      "chance": 1,
+      "sampled": false,
+      "condition": null,
+      "strength": null,
+      "byLevel": null
+    },
+    {
+      "buff": "actors.buffs.Burning",
+      "from": {
+        "draft": "levels",
+        "key": "from.fireTrap"
+      },
+      "turns": {
+        "min": 8,
+        "max": 8
+      },
+      "chance": 1,
+      "sampled": false,
+      "condition": null,
+      "strength": null,
+      "byLevel": null
+    },
+    {
+      "buff": "actors.buffs.Paralysis",
+      "from": {
+        "draft": "levels",
+        "key": "from.paralyticTrap"
+      },
+      "turns": {
+        "min": 10,
+        "max": 10
       },
       "chance": 1,
       "sampled": false,
