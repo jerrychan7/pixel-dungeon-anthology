@@ -1,16 +1,24 @@
 // 期望值照原版算；提前解除的几条靠直接跑规则代码核对。
 
 import { describe, expect, it } from 'vitest';
+import { Barkskin } from '@logic/actors/buffs/Barkskin';
+import { Bleeding } from '@logic/actors/buffs/Bleeding';
 import { Buff } from '@logic/actors/buffs/Buff';
 import { Burning } from '@logic/actors/buffs/Burning';
 import { Frost } from '@logic/actors/buffs/Frost';
 import { Levitation } from '@logic/actors/buffs/Levitation';
+import { Poison } from '@logic/actors/buffs/Poison';
 import { Roots } from '@logic/actors/buffs/Roots';
+import { Slow } from '@logic/actors/buffs/Slow';
 import { Terror } from '@logic/actors/buffs/Terror';
+import { RingOfElements } from '@logic/items/rings/RingOfElements';
+import { WandOfSlowness } from '@logic/items/wands/WandOfSlowness';
 import { writableGrid } from '@logic/levels/LevelGrid';
+import { Terrain } from '@logic/levels/Terrain';
 import { setLanguage } from '@shared/i18n';
 import { CATEGORIES } from '../core/categories';
-import { putTarget } from '../core/measure';
+import { buffState, castWand, cellAt, putTarget, upgradeTo } from '../core/measure';
+import type { BuffSource } from '../core/types';
 import { openScene } from '../core/scene';
 import { createContext } from '../core/context';
 import { toHtml } from '../core/html';
@@ -39,6 +47,42 @@ describe('数值', () => {
   // 原版 Poison.act：(int)(left / 3) + 1。
   it('中毒', () => {
     expect(data.poison.byLeft[1]).toEqual({ left: 5, first: 2, total: 8 });
+  });
+
+  // 原版 Bleeding.act：下一级是 Int(level / 2, level)，所以最多 19 + 18 + … + 1。
+  it('流血的总伤害', () => {
+    expect(data.bleeding.byLevel[2]).toEqual({
+      level: 20,
+      total: { min: 18, max: 190 },
+      mean: 41.9,
+    });
+  });
+
+  // 开局就结算一次，所以第 26 次在第 250 回合。
+  it('多久变饿', () => {
+    expect(data.hunger.map(({ hungry, starving }) => [hungry, starving])).toEqual([
+      [250, 350],
+      [300, 420],
+    ]);
+  });
+
+  it('树肤、暗影和狙击标记持续多久', () => {
+    expect(data.barkskin.turns).toBe(9);
+    expect(data.shadows.left).toEqual({ min: 2, max: 4 });
+    expect(data.sniper.lasts).toBeCloseTo(1.1);
+  });
+
+  // 每次攻击花 1 回合时，第 5 击之后的时限不到 1 回合。
+  it('连击要求的攻击耗时', () => {
+    expect(data.combo.map(({ hits, needs }) => [hits, needs])).toEqual([
+      [2, 1.1],
+      [3, 1.1],
+      [4, 1.1],
+      [5, 1.01],
+      [6, 0.91],
+      [8, 0.71],
+      [10, 0.51],
+    ]);
   });
 
   // 原版 Burning.act：Float() > (2 + HP / HT) / 3 时熄灭。
@@ -91,18 +135,71 @@ describe('草稿里提前解除的说法', () => {
   });
 });
 
+const BLANK: BuffSource = {
+  buff: '',
+  from: '',
+  turns: null,
+  chance: 1,
+  sampled: false,
+  condition: null,
+  strength: null,
+  byLevel: null,
+};
+
 describe('来源', () => {
   // 别的分类交出的来源在它们做完以后开始查；取它们存下的取数结果。
   it('每一处给角色挂状态的代码，负责的分类都交出了来源', () => {
     const done = CATEGORIES.filter((one) => one.implemented && !one.previewOnly);
     const sources = done.flatMap((one) =>
-      one.name === 'effects' ? ownSources() : (storedCollect(one).shared.buffSources ?? []),
+      one.name === 'effects' ? ownSources(1) : (storedCollect(one).shared.buffSources ?? []),
     );
     expect(missingSources(sources, new Set(done.map((one) => one.name)))).toEqual([]);
   });
 
-  it('查得出没交的来源', () => {
-    expect(missingSources([], new Set(['wands-rings'])).length).toBeGreaterThan(5);
+  // 按调用处造出刚好够的一份来源，再一条条抽掉。
+  const complete = (): BuffSource[] =>
+    attachSites().map((site) => ({
+      ...BLANK,
+      buff: site.buff,
+      from: site.from ?? { draft: site.owner, key: 'any' },
+    }));
+  const owners = new Set(attachSites().map(({ owner }) => owner));
+  const without = (buff: string, from: string | null, owner?: string): string[] => {
+    const all = complete();
+    const at = all.findIndex(
+      (one) =>
+        one.buff === buff &&
+        (typeof one.from === 'string' ? one.from === from : one.from.draft === owner),
+    );
+    expect(at).toBeGreaterThanOrEqual(0);
+    return missingSources(all.toSpliced(at, 1), owners);
+  };
+
+  it('交够时不报', () => {
+    expect(missingSources(complete(), owners)).toEqual([]);
+  });
+
+  it.each([
+    // 献祭之火：状态分类自己的标记来源顶替不了。
+    ['actors.blobs.SacrificialFire.Marked', null, 'levels'],
+    // 高草和 Plant.ts 的树肤分属两个分类。
+    ['actors.buffs.Barkskin', null, 'levels'],
+    ['actors.buffs.Barkskin', null, 'misc-items'],
+    // 同一个分类里的两处。
+    ['actors.buffs.Cripple', null, 'levels'],
+    ['actors.buffs.Roots', null, 'levels'],
+    // 灵能震爆让怪物和自己失明。
+    ['actors.buffs.Blindness', 'items.scrolls.ScrollOfPsionicBlast', undefined],
+    // 酸蝎从蝎子继承来的残废。
+    ['actors.buffs.Cripple', 'actors.mobs.Acidic', undefined],
+  ])('少交一条 %s（%s %s）查得出', (buff, from, owner) => {
+    expect(without(buff, from, owner)).toHaveLength(1);
+  });
+
+  it('只有状态分类自己的来源时，别的分类缺的都报出来', () => {
+    const problems = missingSources(ownSources(1), new Set(['effects', 'levels']));
+    expect(problems.join()).toContain('SacrificialFire.ts');
+    expect(problems.every((line) => line.startsWith('levels '))).toBe(true);
   });
 
   it('别的分类交来的来源按强化等级、强度和概率列出来', () => {
@@ -125,7 +222,7 @@ describe('来源', () => {
             sampled: true,
             condition: null,
             strength: null,
-            byLevel: [at, { ...at, level: 1, turns: { min: 5, max: 7 } }],
+            byLevel: [at, { ...at, level: 3, turns: { min: 5, max: 7 } }],
           },
         ],
       },
@@ -136,27 +233,67 @@ describe('来源', () => {
     expect(page).toContain('时间累加');
     expect(page).toContain('元素戒指可缩短');
     expect(page).toContain('5–7');
+    // 强度整列都没有值，不显示这一列。
+    expect(page).not.toContain('<th>强度</th>');
   });
 
   it('重复挂上的算法和元素戒指', () => {
     const sites = attachSites();
     const how = (buff: string, from: string) =>
-      howOf(sites, {
-        buff: `actors.buffs.${buff}`,
-        from,
-        turns: null,
-        chance: 1,
-        sampled: false,
-        condition: null,
-        strength: null,
-        byLevel: null,
-      });
+      howOf(sites, { ...BLANK, buff: `actors.buffs.${buff}`, from });
     expect(how('Slow', 'items.wands.WandOfSlowness')).toEqual({ stacking: 'adds', ring: true });
     expect(how('Paralysis', 'actors.mobs.Senior')).toEqual({ stacking: 'atLeast', ring: false });
     expect(how('Poison', 'actors.mobs.Spinner')).toEqual({ stacking: 'replaces', ring: true });
-    expect(how('Terror', 'items.scrolls.ScrollOfTerror')).toEqual({
-      stacking: 'adds',
-      ring: false,
+    expect(how('Poison', 'items.weapon.enchantments.Poison')).toEqual({
+      stacking: 'replaces',
+      ring: true,
     });
+    // 法师护甲和燃烧飞镖只作用于怪物。
+    expect(how('Burning', 'items.armor.MageArmor')).toEqual({ stacking: 'replaces', ring: false });
+    expect(how('Burning', 'items.weapon.missiles.IncendiaryDart')?.ring).toBe(false);
+    // 魅惑刻印给怪物和自己各挂一次，自己身上的那次戒指有用。
+    expect(how('Charm', 'items.armor.glyphs.Affection')).toEqual({ stacking: 'adds', ring: true });
+  });
+
+  it('法杖朝紧挨着的墙施放会打到自己，戒指对它们有用', () => {
+    const scene = openScene();
+    scene.level.set(cellAt(scene, 1), Terrain.WALL);
+    castWand(scene, new WandOfSlowness(), cellAt(scene, 1));
+    expect(scene.hero.buff(Slow)).not.toBeNull();
+  });
+});
+
+// 页面上的几种说法：规则代码改了挂上的方式时这里失败。
+describe('重复挂上时怎样算', () => {
+  it('累加、只补足、换成新的值、取较大的', () => {
+    const { hero } = openScene();
+    Buff.affect(hero, Slow, 5);
+    Buff.affect(hero, Slow, 5);
+    expect(hero.buff(Slow)?.cooldown()).toBe(10);
+    Buff.prolong(hero, Slow, 3);
+    expect(hero.buff(Slow)?.cooldown()).toBe(10);
+
+    const poison = Buff.affect(hero, Poison);
+    poison.set(9);
+    poison.set(2);
+    expect(buffState(poison).turns).toBe(2);
+    const bleeding = Buff.affect(hero, Bleeding);
+    bleeding.set(9);
+    bleeding.set(2);
+    expect(buffState(bleeding).strength).toBe(2);
+
+    const bark = Buff.affect(hero, Barkskin);
+    bark.raiseLevel(9);
+    bark.raiseLevel(2);
+    expect(bark.level()).toBe(9);
+  });
+
+  it('戒指缩短燃烧', () => {
+    const { hero } = openScene();
+    const plain = Burning.duration(hero);
+    const ring = upgradeTo(new RingOfElements(), 2);
+    hero.belongings.ring1 = ring;
+    ring.activate(hero);
+    expect(Burning.duration(hero)).toBeLessThan(plain);
   });
 });

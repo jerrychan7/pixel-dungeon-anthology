@@ -191,16 +191,16 @@ export const draft = {
     rules: { files: ['logic/items/armor/glyphs/Viscosity.ts'], digest: '138ccd906665' },
   },
   'does.barkskin': {
-    en: 'It loses a level each turn. At level {level}, for example, it adds up to {armor} to damage blocked and lasts {turns} turns.',
-    'zh-Hans': '每回合降一级。例如等级为 {level} 时，减伤上限增加 {armor}，共持续 {turns} 回合。',
+    en: 'It loses one intensity each turn. At intensity {level}, for example, it adds up to {armor} to damage blocked and lasts {turns} turns.',
+    'zh-Hans': '每回合强度减一。例如强度为 {level} 时，减伤上限增加 {armor}，持续 {turns} 回合。',
     rules: {
       files: ['logic/actors/buffs/Barkskin.ts', 'logic/actors/hero/Hero.ts'],
       digest: 'fadec741365d',
     },
   },
   'does.bleeding': {
-    en: 'Each turn the level drops to a random value between half and just under the current one, and you lose that much health.',
-    'zh-Hans': '每回合级别随机降到当前的一半到比当前略低之间，并失去同样多的生命。',
+    en: 'Each turn the intensity drops to a random value between half and just under the current one, and you lose that much health.',
+    'zh-Hans': '每回合强度随机降到当前的一半到比当前略低之间，并失去同样多的生命。',
     rules: { files: ['logic/actors/buffs/Bleeding.ts'], digest: '3cf7a990fc68' },
   },
   'does.burning': {
@@ -210,11 +210,16 @@ export const draft = {
     rules: { files: ['logic/actors/buffs/Burning.ts'], digest: '16a48a47b4f8' },
   },
   'does.combo': {
-    en: 'Counts melee hits by a gladiator. From the third hit in a row each one deals extra damage; the next hit has to land within the time shown.',
-    'zh-Hans': '角斗士的近战命中会计数。连续第三击起每次加伤；下一击要在表中的时间内打中。',
+    en: 'Counts hits with an equipped melee weapon by a gladiator; bare hands and thrown weapons do not count. From the third hit in a row each one deals extra damage. The slower your attack, the shorter the streak.',
+    'zh-Hans':
+      '角斗士用装备着的近战武器命中时计数，空手和投掷不算。连续第三击起每次加伤。攻击越慢，能连的次数越少。',
     rules: {
-      files: ['logic/actors/buffs/Combo.ts', 'logic/actors/hero/Hero.ts'],
-      digest: 'd9e0776331dd',
+      files: [
+        'logic/actors/buffs/Combo.ts',
+        'logic/actors/hero/Hero.ts',
+        'logic/actors/hero/HeroActions.ts',
+      ],
+      digest: '506b73d25675',
     },
   },
   'does.cripple': {
@@ -248,8 +253,9 @@ export const draft = {
     },
   },
   'does.hunger': {
-    en: 'Health stops regenerating while starving, and each time hunger is checked there is a {chance} chance to take {damage} damage.',
-    'zh-Hans': '挨饿时不再自然回血，每次结算有 {chance} 的概率受到 {damage} 点伤害。',
+    en: 'Hunger is checked at the start and then at the interval below. While starving, health stops regenerating and each check has a {chance} chance to deal {damage} damage. Hiding in foliage lengthens the interval.',
+    'zh-Hans':
+      '开局结算一次，之后按下表的间隔结算。挨饿时不再自然回血，每次结算有 {chance} 的概率受到 {damage} 点伤害。藏在草木里时间隔变长。',
     rules: {
       files: ['logic/actors/buffs/Hunger.ts', 'logic/actors/buffs/Regeneration.ts'],
       digest: 'dd99ba8eed43',
@@ -287,7 +293,7 @@ export const draft = {
   'does.shadows': {
     en: 'Comes from standing in foliage with no enemy in sight, and fades {turns} turns after you leave. Hunger advances {slower} times as slowly while hidden.',
     'zh-Hans':
-      '没有敌人在视野里时站在草木中就会得到，离开后最多 {turns} 回合消失。隐藏时饥饿的结算间隔是平时的 {slower} 倍。',
+      '没有敌人在视野里时站在草木中就会得到，离开后再过 {turns} 回合消失。隐藏时饥饿的结算间隔是平时的 {slower} 倍。',
     rules: {
       files: [
         'logic/actors/buffs/Shadows.ts',
@@ -327,11 +333,16 @@ export const draft = {
     },
   },
   'does.marked': {
-    en: 'Anything that dies while marked counts as a sacrifice. A marked hero passes the mark to whatever they hit.',
-    'zh-Hans': '带着标记死去就算一次献祭。英雄带着标记时，打中谁就把谁也标记上。',
+    en: 'Dying while marked counts as a sacrifice to a sacrificial fire on the floor. A monster counts only if it would still give you experience. A marked hero passes the mark to whatever they hit.',
+    'zh-Hans':
+      '本层有献祭之火时，带着标记死去算一次献祭；怪物只有还能给你经验时才算。英雄带着标记时，打中谁就把谁也标记上。',
     rules: {
-      files: ['logic/actors/blobs/SacrificialFire.ts', 'logic/actors/hero/Hero.ts'],
-      digest: '17514bee85ca',
+      files: [
+        'logic/actors/blobs/SacrificialFire.ts',
+        'logic/actors/hero/Hero.ts',
+        'logic/actors/mobs/Mob.ts',
+      ],
+      digest: 'a01167dfce1e',
     },
   },
   'does.herbalHealing': {
@@ -367,11 +378,6 @@ export const draft = {
     'zh-Hans': '被冻住。',
     rules: { files: ['logic/actors/buffs/Frost.ts'], digest: 'fa39cca3bde2' },
   },
-  'ends.combo': {
-    en: 'No hit lands in time.',
-    'zh-Hans': '没有及时打中下一击。',
-    rules: { files: ['logic/actors/buffs/Combo.ts'], digest: 'a38d114673c4' },
-  },
   'ends.anyDamage': {
     en: 'Taking any damage.',
     'zh-Hans': '受到任何伤害。',
@@ -383,26 +389,23 @@ export const draft = {
     rules: { files: ['logic/actors/buffs/Fury.ts'], digest: '07e3d51035e2' },
   },
   'ends.invisibility': {
-    en: 'Attacking in melee, or using a wand or scroll while an enemy is in sight.',
-    'zh-Hans': '近战攻击，或者视野里有敌人时使用法杖、卷轴。',
+    en: 'Attacking in melee; or using a wand, a scroll or the warrior armor’s leap while an enemy is in sight. Thrown weapons do not end it.',
+    'zh-Hans': '近战攻击；或者视野里有敌人时使用法杖、卷轴、战士护甲的跳跃。投掷武器不会解除。',
     rules: {
       files: [
         'logic/actors/buffs/Invisibility.ts',
         'logic/actors/hero/Hero.ts',
         'logic/items/wands/Wand.ts',
+        'logic/items/armor/WarriorArmor.ts',
+        'logic/items/weapon/missiles/MissileWeapon.ts',
       ],
-      digest: '55a272914e53',
+      digest: '1a9dfe7e1d9d',
     },
   },
   'ends.ooze': {
     en: 'Stepping into water.',
     'zh-Hans': '走进水里。',
     rules: { files: ['logic/actors/buffs/Ooze.ts'], digest: 'ca192a955152' },
-  },
-  'ends.paralysis': {
-    en: 'Taking damage, by chance.',
-    'zh-Hans': '受到伤害时有一定概率解除。',
-    rules: { files: ['logic/actors/Char.ts'], digest: '168acf9659e9' },
   },
   'ends.roots': {
     en: 'Levitating. Anything already floating cannot be rooted.',
@@ -421,11 +424,6 @@ export const draft = {
     en: 'Throwing a weapon at any enemy uses it up.',
     'zh-Hans': '向任何敌人投掷一次就用掉。',
     rules: { files: ['logic/items/weapon/missiles/MissileWeapon.ts'], digest: '1fec71b06e22' },
-  },
-  'ends.terror': {
-    en: 'Taking damage (see above).',
-    'zh-Hans': '受到伤害（见上文）。',
-    rules: { files: ['logic/actors/buffs/Terror.ts'], digest: 'a5364afdc8c6' },
   },
   'ends.herbalHealing': {
     en: 'Moving, or reaching full health.',
@@ -470,9 +468,32 @@ export const draft = {
     'zh-Hans': '只补足到这么长，不累加',
     rules: { files: ['logic/actors/buffs/Buff.ts'], digest: '8882875702f7' },
   },
-  'stack.replaces': { en: 'replaces the old value', 'zh-Hans': '换成新的值' },
-  'stack.larger': { en: 'the larger value is kept', 'zh-Hans': '取较大的值' },
-  ringShortens: { en: 'shortened by the ring of elements', 'zh-Hans': '元素戒指可缩短' },
+  'stack.replaces': {
+    en: 'replaces the old value',
+    'zh-Hans': '换成新的值',
+    rules: {
+      files: [
+        'logic/actors/buffs/Poison.ts',
+        'logic/actors/buffs/Bleeding.ts',
+        'logic/actors/buffs/Burning.ts',
+        'logic/actors/buffs/Shadows.ts',
+        'logic/plants/Earthroot.ts',
+      ],
+      digest: '2836be0cd09c',
+    },
+  },
+  'stack.larger': {
+    en: 'the larger value is kept',
+    'zh-Hans': '取较大的值',
+    rules: {
+      files: ['logic/actors/buffs/Barkskin.ts', 'logic/plants/Earthroot.ts'],
+      digest: 'd6d27a180e0f',
+    },
+  },
+  ringShortens: {
+    en: 'on you, the ring of elements shortens it',
+    'zh-Hans': '挂在你身上时元素戒指可缩短',
+  },
   'from.always': { en: 'The hero always has this', 'zh-Hans': '英雄一直带着' },
   'from.berserker': {
     en: 'Berserker dropping to {percent}% health or less',
@@ -519,14 +540,13 @@ export const draft = {
   'head.ringResist': { en: 'Chance to resist damage', 'zh-Hans': '减轻伤害的概率' },
   'head.ends': { en: 'Ends early', 'zh-Hans': '提前解除' },
   'head.immune': { en: 'Immune', 'zh-Hans': '免疫' },
-  'head.level': { en: 'Starting level', 'zh-Hans': '初始级别' },
+  'head.level': { en: 'Starting intensity', 'zh-Hans': '初始强度' },
   'head.total': { en: 'Total damage', 'zh-Hans': '总伤害' },
   'head.average': { en: 'Average', 'zh-Hans': '平均' },
   'head.healthLeft': { en: 'Health left', 'zh-Hans': '剩余生命' },
   'head.goesOut': { en: 'Goes out each turn', 'zh-Hans': '每回合熄灭概率' },
   'head.hits': { en: 'Hit in a row', 'zh-Hans': '连击数' },
   'head.bonus': { en: 'Extra damage', 'zh-Hans': '额外伤害' },
-  'head.window': { en: 'Next hit within', 'zh-Hans': '下一击时限' },
   'head.hero': { en: 'Hero', 'zh-Hans': '英雄' },
   'head.hungry': { en: 'Hungry after', 'zh-Hans': '多久变饿' },
   'head.starving': { en: 'Starving after', 'zh-Hans': '多久开始挨饿' },
@@ -535,4 +555,41 @@ export const draft = {
   'head.left': { en: 'Turns left', 'zh-Hans': '剩余回合' },
   'head.now': { en: 'Damage this turn', 'zh-Hans': '本回合伤害' },
   'head.actionTime': { en: 'Time per action', 'zh-Hans': '行动耗时' },
+  'does.amok': {
+    en: 'Like an enraged monster, it will walk over cells it normally avoids, such as traps.',
+    'zh-Hans': '和激怒的怪物一样，会踩过平时避开的格子，例如陷阱。',
+    rules: { files: ['logic/Dungeon.ts'], digest: '5624e56e0440' },
+  },
+  'does.blindness': {
+    en: 'A blinded monster also sees only the cells next to it.',
+    'zh-Hans': '怪物失明时同样只看得见身边的格子。',
+    rules: {
+      files: [
+        'logic/levels/Level.ts',
+        'logic/items/armor/RogueArmor.ts',
+        'logic/items/scrolls/ScrollOfPsionicBlast.ts',
+      ],
+      digest: '132d9e7d9bbd',
+    },
+  },
+  'does.frost': {
+    en: 'Mystery meat in your backpack may turn into frozen carpaccio.',
+    'zh-Hans': '背包里的神秘的肉可能变成冷冻生肉片。',
+    rules: { files: ['logic/actors/buffs/Frost.ts'], digest: 'fa39cca3bde2' },
+  },
+  'does.levitation': {
+    en: 'When it ends you land and set off what is under you: a trap triggers, and over a chasm you fall.',
+    'zh-Hans': '结束时落地并触发脚下的格子：陷阱会启动，在深渊上会掉下去。',
+    rules: {
+      files: ['logic/actors/buffs/Levitation.ts', 'logic/levels/Level.ts'],
+      digest: '0e7ee66f684e',
+    },
+  },
+  'head.needs': { en: 'Attack time at most', 'zh-Hans': '攻击耗时不超过' },
+  'head.every': { en: 'Checked every', 'zh-Hans': '结算间隔' },
+  'condition.sniperTime': {
+    en: 'lasts {factor} times the time of that attack',
+    'zh-Hans': '持续这次攻击耗时的 {factor} 倍',
+    rules: { files: ['logic/actors/hero/Hero.ts'], digest: '22e1aace6396' },
+  },
 } satisfies Draft;

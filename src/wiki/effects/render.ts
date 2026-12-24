@@ -55,6 +55,10 @@ const t = (ctx: RenderContext, key: string, params?: Record<string, HtmlValue>):
   p(ctx.text(key, params));
 
 const DETAILS: Readonly<Record<string, Detail>> = {
+  'actors.buffs.Amok': (_, ctx) => t(ctx, 'does.amok'),
+  'actors.buffs.Blindness': (_, ctx) => t(ctx, 'does.blindness'),
+  'actors.buffs.Frost': (_, ctx) => t(ctx, 'does.frost'),
+  'actors.buffs.Levitation': (_, ctx) => t(ctx, 'does.levitation'),
   'actors.buffs.Barkskin': (data, ctx) =>
     t(ctx, 'does.barkskin', {
       level: data.barkskin.level,
@@ -71,7 +75,6 @@ const DETAILS: Readonly<Record<string, Detail>> = {
         ltr(row.mean),
       ]),
     ),
-    data.bleeding.byLevel.some((row) => row.sampled) && p(ctx.common('sampled')),
   ],
   'actors.buffs.Burning': (data, ctx) => {
     const { damage } = data.burning.atHealth[0] ?? { damage: { min: 0, max: 0 } };
@@ -89,8 +92,8 @@ const DETAILS: Readonly<Record<string, Detail>> = {
   'actors.buffs.Combo': (data, ctx) => [
     t(ctx, 'does.combo'),
     table(
-      [ctx.text('head.hits'), ctx.text('head.bonus'), ctx.text('head.window')],
-      data.combo.map((row) => [row.hits, ltr(`+${row.bonus}%`), turns(ctx, row.window)]),
+      [ctx.text('head.hits'), ctx.text('head.bonus'), ctx.text('head.needs')],
+      data.combo.map((row) => [row.hits, ltr(`+${row.bonus}%`), turns(ctx, row.needs)]),
     ),
   ],
   'actors.buffs.Cripple': (data, ctx) => t(ctx, 'does.cripple', { speed: percent(data.cripple) }),
@@ -112,11 +115,17 @@ const DETAILS: Readonly<Record<string, Detail>> = {
       damage: ltr(data.starving.damage),
     }),
     table(
-      [ctx.text('head.hero'), ctx.text('head.hungry'), ctx.text('head.starving')],
+      [
+        ctx.text('head.hero'),
+        ctx.text('head.hungry'),
+        ctx.text('head.starving'),
+        ctx.text('head.every'),
+      ],
       data.hunger.map((row) => [
         ctx.text(row.heroClass === 'ROGUE' ? 'hero.rogue' : 'hero.others'),
         turns(ctx, row.hungry),
         turns(ctx, row.starving),
+        turns(ctx, row.step),
       ]),
     ),
     p(ctx.pageLink('mechanics/hunger')),
@@ -142,7 +151,7 @@ const DETAILS: Readonly<Record<string, Detail>> = {
   ],
   'actors.buffs.Shadows': (data, ctx) =>
     t(ctx, 'does.shadows', {
-      turns: ltr(data.shadows.turns),
+      turns: range(data.shadows.left.min, data.shadows.left.max),
       slower: ltr(data.shadows.hungerSlower),
     }),
   'actors.buffs.Slow': (data, ctx) => [
@@ -172,16 +181,13 @@ const DETAILS: Readonly<Record<string, Detail>> = {
 const ENDS: Readonly<Record<string, readonly string[]>> = {
   'actors.buffs.Barkskin': ['ends.reload'],
   'actors.buffs.Burning': ['ends.burningWater', 'ends.burningFrost'],
-  'actors.buffs.Combo': ['ends.combo'],
   'actors.buffs.Frost': ['ends.anyDamage'],
   'actors.buffs.Fury': ['ends.fury'],
   'actors.buffs.Invisibility': ['ends.invisibility'],
   'actors.buffs.Ooze': ['ends.ooze'],
-  'actors.buffs.Paralysis': ['ends.paralysis'],
   'actors.buffs.Roots': ['ends.roots'],
   'actors.buffs.Shadows': ['ends.shadows'],
   'actors.buffs.SnipersMark': ['ends.sniper'],
-  'actors.buffs.Terror': ['ends.terror'],
   'plants.Sungrass.Health': ['ends.herbalHealing'],
   'plants.Earthroot.Armor': ['ends.herbalArmor'],
 };
@@ -202,20 +208,44 @@ function endsEarly(id: string, data: Data, ctx: RenderContext): HtmlValue {
   return all.length > 0 && [ctx.heading(ctx.text('head.ends')), lines(all)];
 }
 
-const atLevels = (ctx: RenderContext, source: BuffSource): HtmlValue =>
-  source.byLevel !== null &&
-  table(
-    [ctx.common('level'), ctx.common('duration'), ctx.text('strength'), ctx.common('chance')],
-    source.byLevel.map((row) => [
-      row.level,
-      row.turns === null ? '—' : turns(ctx, row.turns),
-      row.strength === null ? '—' : range(row.strength.min, row.strength.max),
-      percent(row.chance),
-    ]),
-  );
+// 手机上放不下全部等级，只列这几级；完整的数在来源那一件的页面上。
+const SHOWN_LEVELS: ReadonlySet<number> = new Set([0, 3, 6, 10]);
 
-function sourceLine(ctx: RenderContext, sites: readonly AttachSite[], source: BuffSource): Html {
+function atLevels(ctx: RenderContext, source: BuffSource): HtmlValue {
+  if (source.byLevel === null) {
+    return false;
+  }
+  const rows = source.byLevel.filter((row) => SHOWN_LEVELS.has(row.level));
+  const columns: readonly (readonly [HtmlValue, readonly (HtmlValue | null)[]])[] = [
+    [ctx.common('level'), rows.map((row) => row.level)],
+    [ctx.common('duration'), rows.map((row) => row.turns && turns(ctx, row.turns))],
+    [
+      ctx.text('strength'),
+      rows.map((row) => row.strength && range(row.strength.min, row.strength.max)),
+    ],
+    [ctx.common('chance'), rows.map((row) => percent(row.chance))],
+  ];
+  // 整列都没有值的不显示。
+  const shown = columns.filter(([, cells]) => cells.some((cell) => cell !== null));
+  return table(
+    shown.map(([head]) => head),
+    rows.map((_, i) => shown.map(([, cells]) => cells[i] ?? '—')),
+  );
+}
+
+/** 重复挂上和元素戒指的说明。 */
+function notesOf(ctx: RenderContext, sites: readonly AttachSite[], source: BuffSource): Html[] {
   const how = howOf(sites, source);
+  return [
+    ...(how === null || how.stacking === 'none' ? [] : [ctx.text(`stack.${how.stacking}`)]),
+    ...(how?.ring === true ? [ctx.text('ringShortens')] : []),
+  ];
+}
+
+const joined = (parts: readonly HtmlValue[]): HtmlValue =>
+  parts.map((part, i) => [i > 0 && ' · ', part]);
+
+function sourceLine(ctx: RenderContext, source: BuffSource, notes: readonly Html[]): Html {
   const from = typeof source.from === 'string' ? ctx.link(source.from) : ctx.textFrom(source.from);
   const parts: HtmlValue[] = [from];
   if (source.byLevel === null) {
@@ -232,24 +262,26 @@ function sourceLine(ctx: RenderContext, sites: readonly AttachSite[], source: Bu
   if (source.condition !== null) {
     parts.push(ctx.textFrom(source.condition));
   }
-  if (how !== null && how.stacking !== 'none') {
-    parts.push(ctx.text(`stack.${how.stacking}`));
-  }
-  if (how?.ring === true) {
-    parts.push(ctx.text('ringShortens'));
-  }
+  parts.push(...notes);
   if (source.sampled) {
     parts.push(ctx.common('sampled'));
   }
-  return html`${parts.map((part, i) => [i > 0 && ' · ', part])}${atLevels(ctx, source)}`;
+  return html`${joined(parts)}${atLevels(ctx, source)}`;
 }
 
 function sources(id: EntryId, ctx: RenderContext, sites: readonly AttachSite[]): HtmlValue {
   const own = ctx.shared.buffSources.filter((source) => source.buff === id);
+  const notes = own.map((source) => notesOf(ctx, sites, source));
+  // 各来源的说明都一样时只写一次。
+  const [first = []] = notes;
+  const common = own.length > 1 && notes.every((one) => String(one) === String(first)) ? first : [];
   return (
     own.length > 0 && [
       ctx.heading(ctx.common('causedBy')),
-      lines(own.map((source) => sourceLine(ctx, sites, source))),
+      common.length > 0 && p(joined(common)),
+      lines(
+        own.map((source, i) => sourceLine(ctx, source, common.length > 0 ? [] : (notes[i] ?? []))),
+      ),
     ]
   );
 }

@@ -22,6 +22,7 @@ import { SnipersMark } from '@logic/actors/buffs/SnipersMark';
 import { Terror } from '@logic/actors/buffs/Terror';
 import { Weakness } from '@logic/actors/buffs/Weakness';
 import { HeroClass } from '@logic/actors/hero/HeroClass';
+import { HeroSubClass } from '@logic/actors/hero/HeroSubClass';
 import { classOfId, idOfClass } from '@logic/class-ids';
 import { FrozenCarpaccio } from '@logic/items/food/FrozenCarpaccio';
 import { DeferedDamage } from '@logic/items/armor/glyphs/Viscosity';
@@ -36,7 +37,7 @@ import { objectOf } from '../core/game';
 import { putTarget, Target, UPGRADE_LEVELS, upgradeTo, cellAt } from '../core/measure';
 import { openScene, place, type Scene } from '../core/scene';
 import type { EntryId, Range } from '../core/types';
-import { bounds, chanceThat, walk, walkOrSample } from '../core/walk';
+import { bounds, chanceThat, walk } from '../core/walk';
 import { ownSources } from './sources';
 
 const round = (value: number): number => Math.round(value * 10000) / 10000;
@@ -192,34 +193,43 @@ function poison(left: number) {
   return { left, first: first[0] ?? 0, total: target.taken() };
 }
 
-function bleeding(level: number) {
-  // 分支很多，几个分支共用一个场面，每次换上新的状态。
-  const target = putTarget(openScene());
-  const result = walkOrSample(
+// 走一次行动，得到这一级流血下一次的级别（也是这次的伤害，0 是止住了）和概率。
+function bleedingStep(level: number) {
+  return walk(
     () => {
-      Buff.detach(target, Bleeding);
-      target.HP = target.HT;
-      target.hits.length = 0;
+      const target = putTarget(openScene());
       const buff = Buff.affect(target, Bleeding);
       buff.set(level);
       return { target, buff };
     },
     ({ target, buff }) => {
-      while (target.buff(Bleeding) !== null) {
-        buff.act();
-      }
+      buff.act();
       return target.taken();
     },
-    { maxBranches: 3000, runs: 3000 },
-  );
-  const values = result.outcomes.map((o) => o.value);
-  const mean = result.outcomes.reduce((sum, o) => sum + o.value * o.p, 0);
-  return {
-    level,
-    total: { min: Math.min(...values), max: Math.max(...values) },
-    mean: Math.round(mean * 10) / 10,
-    sampled: result.sampled,
-  };
+  ).outcomes;
+}
+
+// 每次的级别只由上一次决定，所以从低到高递推就能得到精确的总伤害。
+function bleeding(levels: readonly number[]) {
+  const totals = [{ min: 0, max: 0, mean: 0 }];
+  for (let level = 1; level <= Math.max(...levels); level += 1) {
+    const next = bleedingStep(level).map(({ value, p }) => {
+      const rest = totals[value];
+      if (rest === undefined) {
+        throw new Error(`流血 ${level} 级之后是 ${value} 级，没有变小。`);
+      }
+      return { p, min: value + rest.min, max: value + rest.max, mean: value + rest.mean };
+    });
+    totals.push({
+      min: Math.min(...next.map((one) => one.min)),
+      max: Math.max(...next.map((one) => one.max)),
+      mean: next.reduce((sum, one) => sum + one.mean * one.p, 0),
+    });
+  }
+  return levels.map((level) => {
+    const { min, max, mean } = totals[level] ?? { min: 0, max: 0, mean: 0 };
+    return { level, total: { min, max }, mean: Math.round(mean * 10) / 10 };
+  });
 }
 
 function oozeDamage(): number {
@@ -236,18 +246,22 @@ function deferredDamage(): number {
   return target.taken();
 }
 
+// 时间从开局算起。开局那一刻就结算第一次。
 function hungerOf(heroClass: HeroClass) {
   const scene = openScene({ heroClass });
   const hunger = Buff.affect(scene.hero, Hunger);
-  let turns = 0;
-  let hungry = 0;
+  let now = 0;
+  let hungry: number | null = null;
+  let starvingAt = 0;
   while (!hunger.isStarving()) {
-    turns += tick(hunger);
-    if (hungry === 0 && hunger.icon() >= 0) {
-      hungry = turns;
+    const step = tick(hunger);
+    if (hungry === null && hunger.icon() >= 0) {
+      hungry = now;
     }
+    starvingAt = now;
+    now += step;
   }
-  return { heroClass, hungry, starving: turns, step: tick(hunger) };
+  return { heroClass, hungry: hungry ?? 0, starving: starvingAt, step: tick(hunger) };
 }
 
 function starving() {
@@ -272,22 +286,35 @@ function starving() {
   };
 }
 
+// 状态在它自己行动时结束，过的时间是各次行动相隔的时间之和，不含结束那次之后的。
+function lifetime(buff: Buff): { turns: number; step: number } {
+  const target = buff.target;
+  let turns = 0;
+  let step = 0;
+  while (target.buffs().has(buff)) {
+    turns += step;
+    step = tick(buff);
+  }
+  return { turns, step };
+}
+
 function shadows() {
   const scene = openScene();
   const buff = Buff.affect(scene.hero, Shadows);
   buff.prolong();
-  let turns = 0;
-  while (scene.hero.buff(Shadows) !== null) {
-    turns += tick(buff);
-  }
-  const step = (hidden: boolean): number => {
+  const { turns, step } = lifetime(buff);
+  const hungerStep = (hidden: boolean): number => {
     const { hero } = openScene();
     if (hidden) {
       Buff.affect(hero, Shadows);
     }
     return tick(Buff.affect(hero, Hunger));
   };
-  return { turns, hungerSlower: round(step(true) / step(false)) };
+  // 离开草木时离下一次行动还有多久是不定的，所以还能藏多久是一个范围。
+  return {
+    left: { min: turns, max: turns + step },
+    hungerSlower: round(hungerStep(true) / hungerStep(false)),
+  };
 }
 
 function barkskin(level: number) {
@@ -295,11 +322,7 @@ function barkskin(level: number) {
   const buff = Buff.affect(scene.hero, Barkskin);
   buff.raiseLevel(level);
   const armor = scene.hero.dr();
-  let turns = 0;
-  while (scene.hero.buff(Barkskin) !== null) {
-    turns += tick(buff);
-  }
-  return { level, armor, turns };
+  return { level, armor, turns: lifetime(buff).turns };
 }
 
 function combo(hits: number) {
@@ -405,7 +428,14 @@ function sniper() {
   const plain = dart['throwDelay'](hero, target);
   Buff.affect(hero, SnipersMark).object = target.id();
   const marked = dart['throwDelay'](hero, target);
-  return { time: round(marked / plain) };
+
+  // 标记持续多久：让狙击手投掷命中一次，和这次攻击的耗时比。
+  hero.subClass = HeroSubClass.SNIPER;
+  hero.rangedWeapon = new Dart();
+  hero.attackProc(target, 0);
+  const mark = hero.buff(SnipersMark);
+  const lasts = round((mark?.cooldown() ?? 0) / hero.attackDelay());
+  return { time: round(marked / plain), lasts };
 }
 
 function disguise() {
@@ -417,6 +447,7 @@ function disguise() {
 }
 
 export function collect() {
+  const mark = sniper();
   return {
     ring: UPGRADE_LEVELS.map(ringAt),
     buffs: Object.fromEntries(
@@ -424,14 +455,18 @@ export function collect() {
     ),
     burning: burning(),
     poison: { id: 'actors.buffs.Poison', byLeft: [2, 5, 8, 11, 14].map(poison) },
-    bleeding: { id: 'actors.buffs.Bleeding', byLevel: [5, 10, 20].map(bleeding) },
+    bleeding: { id: 'actors.buffs.Bleeding', byLevel: bleeding([5, 10, 20]) },
     ooze: { id: 'actors.buffs.Ooze', damage: oozeDamage() },
     deferred: { id: 'items.armor.glyphs.Viscosity.DeferedDamage', damage: deferredDamage() },
     hunger: [HeroClass.WARRIOR, HeroClass.ROGUE].map(hungerOf),
     starving: starving(),
     shadows: shadows(),
     barkskin: barkskin(10),
-    combo: [2, 3, 4, 5, 6, 8, 10].map(combo),
+    // 时限从上一击结算时算起，下一击的耗时也在里面：要连到第 n 击，耗时不能超过前面各击的时限。
+    combo: [2, 3, 4, 5, 6, 8, 10].map((hits) => ({
+      ...combo(hits),
+      needs: Math.min(...Array.from({ length: hits - 1 }, (_, i) => combo(i + 1).window)),
+    })),
     cripple: speedWithCripple(),
     fury: fury(),
     herbalHealing: herbalHealing(),
@@ -444,7 +479,7 @@ export function collect() {
     },
     slowness: [1, 2, 5, 10, 20].map(slowness),
     weakness: weakness(),
-    sniper: sniper(),
+    sniper: mark,
     terror: Terror.DURATION,
     marked: Marked.DURATION,
     light: Light.DISTANCE,
@@ -458,6 +493,6 @@ export function collect() {
         return [id, icon];
       }),
     ),
-    buffSources: ownSources(),
+    buffSources: ownSources(mark.lasts),
   };
 }

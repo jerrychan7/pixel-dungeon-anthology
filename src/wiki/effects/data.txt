@@ -342,8 +342,7 @@
           "min": 3,
           "max": 10
         },
-        "mean": 5.3,
-        "sampled": false
+        "mean": 5.3
       },
       {
         "level": 10,
@@ -351,17 +350,15 @@
           "min": 8,
           "max": 45
         },
-        "mean": 16.6,
-        "sampled": false
+        "mean": 16.6
       },
       {
         "level": 20,
         "total": {
           "min": 18,
-          "max": 107
+          "max": 190
         },
-        "mean": 41.5,
-        "sampled": true
+        "mean": 41.9
       }
     ]
   },
@@ -376,14 +373,14 @@
   "hunger": [
     {
       "heroClass": "WARRIOR",
-      "hungry": 260,
-      "starving": 360,
+      "hungry": 250,
+      "starving": 350,
       "step": 10
     },
     {
       "heroClass": "ROGUE",
-      "hungry": 312,
-      "starving": 432,
+      "hungry": 300,
+      "starving": 420,
       "step": 12
     }
   ],
@@ -393,49 +390,59 @@
     "chance": 0.3
   },
   "shadows": {
-    "turns": 4,
+    "left": {
+      "min": 2,
+      "max": 4
+    },
     "hungerSlower": 1.5
   },
   "barkskin": {
     "level": 10,
     "armor": 10,
-    "turns": 10
+    "turns": 9
   },
   "combo": [
     {
       "hits": 2,
       "bonus": 0,
-      "window": 1.1
+      "window": 1.1,
+      "needs": 1.1
     },
     {
       "hits": 3,
       "bonus": 20,
-      "window": 1.11
+      "window": 1.11,
+      "needs": 1.1
     },
     {
       "hits": 4,
       "bonus": 40,
-      "window": 1.01
+      "window": 1.01,
+      "needs": 1.1
     },
     {
       "hits": 5,
       "bonus": 60,
-      "window": 0.91
+      "window": 0.91,
+      "needs": 1.01
     },
     {
       "hits": 6,
       "bonus": 80,
-      "window": 0.81
+      "window": 0.81,
+      "needs": 0.91
     },
     {
       "hits": 8,
       "bonus": 120,
-      "window": 0.61
+      "window": 0.61,
+      "needs": 0.71
     },
     {
       "hits": 10,
       "bonus": 160,
-      "window": 0.41
+      "window": 0.41,
+      "needs": 0.51
     }
   ],
   "cripple": 0.5,
@@ -499,7 +506,8 @@
   ],
   "weakness": 2,
   "sniper": {
-    "time": 0.5
+    "time": 0.5,
+    "lasts": 1.1
   },
   "terror": 10,
   "marked": 5,
@@ -594,7 +602,13 @@
       "turns": null,
       "chance": 1,
       "sampled": false,
-      "condition": null,
+      "condition": {
+        "draft": "effects",
+        "key": "condition.sniperTime",
+        "params": {
+          "factor": 1.1
+        }
+      },
       "strength": null,
       "byLevel": null
     },

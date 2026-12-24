@@ -37,6 +37,9 @@ const LOGIC = new URL('../../logic/', import.meta.url);
 
 /** 规则代码里状态类的写法和条目编号不同的几个。 */
 const OTHER_IDS: Readonly<Record<string, EntryId>> = {
+  ParalysisBuff: 'actors.buffs.Paralysis',
+  PoisonBuff: 'actors.buffs.Poison',
+  SlowBuff: 'actors.buffs.Slow',
   EarthrootArmor: 'plants.Earthroot.Armor',
   SungrassHealth: 'plants.Sungrass.Health',
   Marked: 'actors.blobs.SacrificialFire.Marked',
@@ -51,30 +54,43 @@ const NOT_SOURCES: Readonly<Record<string, string>> = {
   'items/Heap.ts': '火和寒气作用在还没现形的宝箱怪身上，来源是火和寒气本身',
 };
 
-function buffId(name: string): EntryId | null {
-  const bare = name === 'ParalysisBuff' || name === 'PoisonBuff' || name === 'SlowBuff';
-  const plain = bare ? name.slice(0, -'Buff'.length) : name;
-  return NO_ENTRY.has(plain) ? null : (OTHER_IDS[plain] ?? `actors.buffs.${plain}`);
+/** 这些文件里的状态只挂给怪物，英雄戴的元素戒指用不上。 */
+const MONSTERS_ONLY = /^items\/(weapon\/missiles\/|armor\/MageArmor\.ts)/;
+
+// 从调用开始到分号为止的整句，后面接着的 .set(...) 之类也在里面。
+function statementOf(source: string, call: string): string {
+  const flat = source.replaceAll(/\s+/g, ' ');
+  const start = flat.indexOf(call);
+  if (start === -1) {
+    throw new Error(`源码里找不到 ${call}。`);
+  }
+  const end = flat.indexOf(';', start);
+  return flat.slice(start, end === -1 ? flat.length : end);
 }
 
-function stackingOf(file: string, buff: string, call: string): Stacking {
-  if (buff === 'Poison' || buff === 'Bleeding' || buff === 'Shadows') {
+// 只看这一句里怎样写：挂上以后接着调用什么，或者用的是哪个静态方法。
+function stackingOf(statement: string): Stacking {
+  if (/\)\.(set|reignite|prolong)\(|\)\.levelValue =/.test(statement)) {
     return 'replaces';
   }
-  if (buff === 'Burning') {
-    return 'replaces';
-  }
-  if (buff === 'Barkskin') {
+  if (statement.includes(').raiseLevel(')) {
     return 'larger';
   }
-  if (buff === 'EarthrootArmor') {
-    return file.startsWith('plants/') ? 'replaces' : 'larger';
-  }
-  if (call.startsWith('Buff.prolong')) {
+  if (statement.startsWith('Buff.prolong')) {
     return 'atLeast';
   }
   // Buff.affect(目标, 类, 时长) 有第三个参数时累加。
-  return /^Buff\.affect\(\s*[\w.]+,\s*(classOf\('\w+'\)|\w+),/.test(call) ? 'adds' : 'none';
+  return /^Buff\.affect\(\s*[\w.]+,\s*(classOf\('\w+'\)|\w+),/.test(statement) ? 'adds' : 'none';
+}
+
+// 元素戒指是否缩短这一处挂上的时长。reignite 里用的是 Burning.duration，它按戒指缩短。
+function ringOf(file: string, statement: string): boolean {
+  const target = /\(\s*([\w.]+),/.exec(statement)?.[1];
+  const monster =
+    MONSTERS_ONLY.test(file) ||
+    target === 'mob' ||
+    (target === 'attacker' && file.startsWith('items/armor/glyphs/'));
+  return !monster && /duration(Factor)?\(|\.reignite\(/.test(statement);
 }
 
 const CALL =
@@ -85,74 +101,124 @@ function sitesIn(file: string): AttachSite[] {
   if (row === null || NOT_SOURCES[file] !== undefined || file === 'actors/buffs/Buff.ts') {
     return [];
   }
-  return findSites(file, readFileSync(new URL(file, LOGIC), 'utf8')).flatMap(({ key, kind }) => {
+  const text = readFileSync(new URL(file, LOGIC), 'utf8');
+  return findSites(file, text).flatMap(({ key, kind }) => {
     if (kind !== 'attach') {
       return [];
     }
-    let found: { buff: string; call: string } | null = null;
     const match = CALL.exec(key);
-    if (match !== null) {
-      found = { call: match[1] ?? '', buff: match[2] ?? match[3] ?? '' };
-    } else if (key.endsWith('debuff.attachTo(defender)')) {
-      // 延迟伤害不经 Buff 的静态方法挂上。
-      found = { call: key, buff: 'items.armor.glyphs.Viscosity.DeferedDamage' };
+    const place = { file, key, owner: row[1], from: entryOfSite(file, key) };
+    if (match === null) {
+      // 延迟伤害不经 Buff 的静态方法挂上；挂着时新的伤害累加上去。
+      const buff = 'items.armor.glyphs.Viscosity.DeferedDamage';
+      return key.endsWith('debuff.attachTo(defender)')
+        ? [{ ...place, buff, stacking: 'adds' as const, ring: false }]
+        : [];
     }
-    if (found === null) {
+    const name = match[2] ?? match[3] ?? '';
+    if (NO_ENTRY.has(name)) {
       return [];
     }
-    const { buff, call } = found;
-    const id = buff.includes('.') ? buff : buffId(buff);
-    if (id === null) {
-      return [];
-    }
-    const stacking = buff.includes('.') ? 'adds' : stackingOf(file, buff, call);
-    // 燃烧的时长总是按戒指缩短（reignite）；中毒的缩短写在 set 的参数里，各来源都有。
-    const ring = buff === 'Burning' || buff === 'Poison' || /duration(Factor)?\(/.test(call);
-    return [{ file, key, owner: row[1], buff: id, from: entryOfSite(file, key), stacking, ring }];
+    const statement = statementOf(text, match[1] ?? '');
+    const buff = OTHER_IDS[name] ?? `actors.buffs.${name}`;
+    return [{ ...place, buff, stacking: stackingOf(statement), ring: ringOf(file, statement) }];
   });
 }
 
+/**
+ * 子类继承来的调用处：父类挂状态的方法子类没有改，或者改了以后仍然调用父类的。父类本身没有条目的
+ * 不算，例如各种植物共用的 Plant.activate 交一条就够。
+ */
+function inherited(sites: readonly AttachSite[]): AttachSite[] {
+  const children = ruleFiles().flatMap((file) => {
+    const text = readFileSync(new URL(file, LOGIC), 'utf8');
+    return [...text.matchAll(/class (\w+) extends (\w+)/g)].map((found) => ({
+      file,
+      text,
+      name: found[1] ?? '',
+      parent: found[2] ?? '',
+    }));
+  });
+  const from = (parents: readonly AttachSite[]): AttachSite[] => {
+    const found = parents
+      .filter((site) => site.from !== null)
+      .flatMap((site) => {
+        const [parent = '', method = ''] = (site.key.split(':')[0] ?? '').split('.');
+        return children
+          .filter((child) => child.parent === parent)
+          .flatMap((child) => {
+            const own = new RegExp(`^  (override |protected |private |static )*${method}\\(`, 'm');
+            const entry = entryOfSite(child.file, `${child.name}.${method}`);
+            const owner = ownerOf(child.file)?.[1];
+            const kept = !own.test(child.text) || child.text.includes(`super.${method}(`);
+            return kept && entry !== null && entry !== site.from && owner !== undefined
+              ? [{ ...site, file: child.file, key: `${child.name}.${method}`, owner, from: entry }]
+              : [];
+          });
+      });
+    return found.length === 0 ? [] : [...found, ...from(found)];
+  };
+  return from(sites);
+}
+
 export function attachSites(): AttachSite[] {
-  return ruleFiles().flatMap(sitesIn);
+  const own = ruleFiles().flatMap(sitesIn);
+  return [...own, ...inherited(own)];
+}
+
+// 一个来源是不是这一处交出来的：有条目的看 from，没有条目的看这句话出自哪个分类的草稿。
+function covers(source: BuffSource, site: AttachSite): boolean {
+  if (source.buff !== site.buff) {
+    return false;
+  }
+  return typeof source.from === 'string'
+    ? source.from === site.from
+    : site.from === null && source.from.draft === site.owner;
 }
 
 /**
- * 找不到对应来源的调用处。只查 owners 里的分类。有条目的来源要用那个条目作 from，
- * 没有条目的用一句话作 from。
+ * 交得不够的来源。只查 owners 里的分类。同一个状态、同一个出处有几处调用，就要有几条来源：
+ * 有条目的出处是那个条目，没有条目的是负责分类的草稿里的一句话。
  */
 export function missingSources(
   sources: readonly BuffSource[],
   owners: ReadonlySet<CategoryName>,
 ): string[] {
-  return attachSites()
-    .filter((site) => owners.has(site.owner))
-    .filter(
-      (site) =>
-        !sources.some(
-          (source) =>
-            source.buff === site.buff &&
-            (site.from === null ? typeof source.from !== 'string' : source.from === site.from),
-        ),
-    )
-    .map((site) => `${site.owner} 没有交出来源：${site.file} ${site.key}`);
+  const groups = new Map<string, AttachSite[]>();
+  for (const site of attachSites().filter((one) => owners.has(one.owner))) {
+    const key = `${site.owner} ${site.buff} ${site.from ?? ''}`;
+    groups.set(key, [...(groups.get(key) ?? []), site]);
+  }
+  return [...groups.values()].flatMap((sites) => {
+    const [first] = sites;
+    const got = first === undefined ? 0 : sources.filter((s) => covers(s, first)).length;
+    return first === undefined || got >= sites.length
+      ? []
+      : [
+          `${first.owner} 的来源不够：${first.buff}，要 ${sites.length} 条，交了 ${got} 条。` +
+            sites.map((site) => `${site.file} ${site.key}`).join('；'),
+        ];
+  });
 }
 
 /**
- * 一个来源重复挂上时怎样算、元素戒指是否缩短。对不上唯一的调用处、几处又说法不一时返回 null。
+ * 一个来源重复挂上时怎样算、元素戒指是否缩短。对不上调用处时返回 null。同一出处的几处说法不一时
+ * 不说怎样累加；只要有一处会缩短就标出来，页面写的是「挂在你身上时」。
  */
 export function howOf(
   sites: readonly AttachSite[],
   source: BuffSource,
 ): Pick<AttachSite, 'stacking' | 'ring'> | null {
-  const same = sites.filter((site) => site.buff === source.buff);
-  const exact = same.filter((site) => site.from === source.from);
-  const candidates = exact.length > 0 ? exact : same.filter((site) => site.from === null);
+  const candidates = sites.filter((site) => covers(source, site));
   const [first] = candidates;
   if (first === undefined) {
     return null;
   }
-  const agree = candidates.every((s) => s.stacking === first.stacking && s.ring === first.ring);
-  return agree ? { stacking: first.stacking, ring: first.ring } : null;
+  const agree = candidates.every((site) => site.stacking === first.stacking);
+  return {
+    stacking: agree ? first.stacking : 'none',
+    ring: candidates.some((site) => site.ring),
+  };
 }
 
 const text = (key: string, params?: TextRef['params']): TextRef => ({
@@ -180,7 +246,7 @@ function source(
 }
 
 /** 英雄自身和状态之间造成的状态：这些规则文件归状态分类。 */
-export function ownSources(): BuffSource[] {
+export function ownSources(markFactor: number): BuffSource[] {
   return [
     source('actors.buffs.Hunger', text('from.always'), null),
     source(
@@ -189,7 +255,12 @@ export function ownSources(): BuffSource[] {
       null,
     ),
     source('actors.buffs.Combo', text('from.gladiator'), null),
-    source('actors.buffs.SnipersMark', text('from.sniper'), null),
+    source(
+      'actors.buffs.SnipersMark',
+      text('from.sniper'),
+      null,
+      text('condition.sniperTime', { factor: markFactor }),
+    ),
     source('actors.blobs.SacrificialFire.Marked', text('from.markedHero'), Marked.DURATION),
     source('actors.buffs.Light', 'actors.buffs.Burning', 1, text('condition.heroOnly')),
   ];
