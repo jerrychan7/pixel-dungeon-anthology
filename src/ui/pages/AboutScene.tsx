@@ -20,6 +20,9 @@ import '../widgets/widgets.css';
 import './pages.css';
 
 const LINK = 'pixeldungeon.watabou.ru';
+// 显示的文字照原版，点击去的地址不照原版：有人反馈原来的域名被别人占了，变成了赌场网站
+// （https://github.com/watabou/pixel-dungeon/issues/106，2026-01-20），所以改成原版的代码仓库。
+const LINK_TARGET = 'https://github.com/watabou/pixel-dungeon';
 
 export function AboutScene(props: { onBack: () => void }) {
   const stack = new WindowStack<() => JSX.Element>(() => {});
@@ -50,7 +53,7 @@ export function AboutScene(props: { onBack: () => void }) {
       </span>
       <div class="pd-about-text">
         <p>{t('AboutScene.text')}</p>
-        <a href={`http://${LINK}`} target="_blank" rel="noopener">
+        <a href={LINK_TARGET} target="_blank" rel="noopener">
           <Isolated text={LINK} />
         </a>
         {/* 名字和版本号放进同一个参数：t 给每个参数单独加方向隔离符，分成两个时从右往左会排成版本号在前。 */}
