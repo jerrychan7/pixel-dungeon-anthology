@@ -2,6 +2,8 @@
 
 import { itemChances } from '@content/item-chances';
 import { HeroClass } from '@logic/actors/hero/HeroClass';
+import { HeroSubClass } from '@logic/actors/hero/HeroSubClass';
+import { capitalizeShown } from '@shared/i18n';
 import { ANCHORS } from '../core/anchors';
 import type { RenderContext } from '../core/category';
 import { itemOf } from '../core/game';
@@ -13,12 +15,11 @@ import { ARMOR_IDS, CLASS_ARMORS, type collect, MELEE_IDS, MISSILE_IDS } from '.
 
 type Data = ReturnType<typeof collect>;
 
-const CLASS_KEYS: Readonly<Record<HeroClass, string>> = {
-  [HeroClass.WARRIOR]: 'warrior',
-  [HeroClass.MAGE]: 'mage',
-  [HeroClass.ROGUE]: 'rogue',
-  [HeroClass.HUNTRESS]: 'huntress',
-};
+/** 要先完成小恶魔任务才有商店的层。 */
+const LAST_SHOP = 21;
+
+/** 表里列到的最高等级，再往上用一行写每级的变化。 */
+const TOP_LEVEL = 5;
 
 function must<T>(value: T | undefined): T {
   if (value === undefined) {
@@ -61,15 +62,22 @@ function sources(data: Data, ctx: RenderContext, id: EntryId): Html {
       html`${ctx.text('starts')}:
       ${starts.map(
         ({ heroClass, quantity }, i) =>
-          html`${i > 0 && ' · '}${ctx.text(CLASS_KEYS[heroClass])}${
+          html`${i > 0 && ' · '}${capitalizeShown(HeroClass.title(heroClass))}${
             quantity > 1 && html` ${ltr(`×${quantity}`)}`
           }`,
       )}`,
     );
   }
   for (const shop of data.shops.filter(({ item }) => item === id)) {
+    const words = { depth: shop.depth, price: shop.price };
+    const sold =
+      shop.outOf === 1
+        ? ctx.text('sold', words)
+        : ctx.text('soldSometimes', { ...words, chance: percent(1 / shop.outOf) });
     lines.push(
-      ctx.text(shop.always ? 'sold' : 'soldSometimes', { depth: shop.depth, price: shop.price }),
+      shop.depth === LAST_SHOP
+        ? html`${sold} ${ctx.text('needsImp', { imp: ctx.link('actors.mobs.npcs.Imp') })}`
+        : sold,
     );
   }
   for (const [pool, key] of [
@@ -112,26 +120,47 @@ function header(ctx: RenderContext, id: EntryId): Html {
 
 type WeaponRow = Data['melee'][string]['levels'][number];
 
-function weaponTable(ctx: RenderContext, rows: readonly WeaponRow[]): Html {
+// 表只列到最高等级；再往上每级的变化相同，写成一行。
+function upToTop<T extends { readonly level: number }>(rows: readonly T[]): readonly T[] {
+  return rows.filter(({ level }) => level <= TOP_LEVEL);
+}
+
+// 最高两行，用来算每级的变化。
+function step<T extends { readonly level: number }>(rows: readonly T[]): readonly [T, T] {
+  return [
+    must(rows.find(({ level }) => level === TOP_LEVEL - 1)),
+    must(rows.find(({ level }) => level === TOP_LEVEL)),
+  ];
+}
+
+function weaponTable(ctx: RenderContext, rows: readonly WeaponRow[], wears: boolean): Html {
   const priced = rows.some(({ price }) => price > 0);
-  return table(
+  const [before, top] = step(rows);
+  const words = {
+    top: signed(TOP_LEVEL),
+    min: top.damage.min - before.damage.min,
+    max: top.damage.max - before.damage.max,
+  };
+  return html`${table(
     [
       ctx.common('level'),
       ctx.text('strengthNeed'),
       ctx.common('damage'),
-      ctx.text('hits'),
+      wears && ctx.text('hits'),
       priced && ctx.common('price'),
     ].filter((cell) => cell !== false),
-    rows.map((row) =>
+    upToTop(rows).map((row) =>
       [
         signed(row.level),
         row.strength,
         span(row.damage),
-        row.durability ?? '—',
+        wears && (row.durability ?? '—'),
         priced && row.price,
       ].filter((cell) => cell !== false),
     ),
-  );
+  )}
+  ${paragraph(ctx.text('beyondWeapon', words))}
+  ${priced && paragraph(ctx.text('beyondPrice', { price: top.price - before.price }))}`;
 }
 
 function meleeEntry(data: Data, ctx: RenderContext, id: EntryId): Html {
@@ -143,26 +172,28 @@ function meleeEntry(data: Data, ctx: RenderContext, id: EntryId): Html {
       [ctx.text('strengthNeed'), weapon.strength],
       [ctx.text('accuracy'), percent(weapon.accuracy)],
       [ctx.text('attackTime'), ltr(weapon.attackTime)],
-      [ctx.text('broken'), html`${ctx.common('damage')} ${span(weapon.broken.damage)}`],
     ])}
-    ${weaponTable(ctx, weapon.levels)} ${sources(data, ctx, id)}`,
+    ${weaponTable(ctx, weapon.levels, false)} ${sources(data, ctx, id)}`,
   );
 }
 
 function missileEntry(data: Data, ctx: RenderContext, id: EntryId): Html {
   const weapon = must(data.missiles[id]);
   const effects: HtmlValue[] = [];
+  const lasts = (name: string, turns: number): void => {
+    effects.push(ctx.text('lasts', { status: statusLink(ctx, name), turns }), ' ');
+  };
   if (weapon.paralysis !== null) {
-    effects.push(ctx.text('paralyses', { turns: weapon.paralysis }));
+    lasts('Paralysis', weapon.paralysis);
   }
   if (weapon.cripple !== null) {
-    effects.push(ctx.text('cripples', { turns: weapon.cripple }));
+    lasts('Cripple', weapon.cripple);
   }
   if (weapon.burning !== null) {
-    effects.push(ctx.text('burns', { turns: weapon.burning }), ' ', ctx.text('incendiaryFire'));
+    lasts('Burning', weapon.burning);
   }
   if (weapon.bleedingEqualsDamage !== null) {
-    effects.push(ctx.text('bleeds'));
+    effects.push(ctx.text('bleeds', { status: statusLink(ctx, 'Bleeding') }));
   }
   const rows: [HtmlValue, HtmlValue][] = [
     [ctx.text('strengthNeed'), weapon.strength],
@@ -172,20 +203,69 @@ function missileEntry(data: Data, ctx: RenderContext, id: EntryId): Html {
   if (effects.length > 0) {
     rows.push([ctx.text('onHit'), effects]);
   }
+  // 只有燃烧飞镖在空格上点火。
+  if (weapon.burning !== null) {
+    rows.push([ctx.text('onEmptyCell'), ctx.text('incendiaryFire')]);
+  }
   if (weapon.quantity !== null) {
     rows.push([ctx.text('quantity'), span(weapon.quantity)]);
   }
   if (weapon.price > 0 && weapon.levels === null) {
     rows.push([ctx.text('each'), ltr(weapon.price)]);
   }
-  if (weapon.broken !== null) {
-    rows.push([ctx.text('broken'), html`${ctx.common('damage')} ${span(weapon.broken.damage)}`]);
-  }
   return ctx.entry(
     id,
     html`${header(ctx, id)} ${facts(rows)}
-    ${weapon.levels !== null && weaponTable(ctx, weapon.levels)} ${sources(data, ctx, id)}`,
+    ${weapon.levels !== null && weaponTable(ctx, weapon.levels, true)} ${sources(data, ctx, id)}`,
   );
+}
+
+function statusLink(ctx: RenderContext, name: string): Html {
+  return ctx.link(`actors.buffs.${name}`);
+}
+
+function durabilityRules(ctx: RenderContext, rows: Data['rules']['weapon']['durability']): Html {
+  const last = must(rows.at(-1));
+  const floor = must(rows.find(({ hits }) => hits === last.hits));
+  const [before, top] = step(rows);
+  return html`${table(
+    [ctx.common('level'), ctx.text('hits')],
+    upToTop(rows).map((row) => [signed(row.level), row.hits]),
+  )}
+  ${paragraph(
+    ctx.text('beyondHits', {
+      top: signed(TOP_LEVEL),
+      step: before.hits - top.hits,
+      floor: floor.hits,
+      level: signed(floor.level),
+    }),
+  )}`;
+}
+
+function levelChances(
+  ctx: RenderContext,
+  levels: Data['rules']['weapon']['found']['levels'],
+): Html {
+  return html`${table(
+    [ctx.common('level'), ctx.common('chance')],
+    levels.map((row) => [signed(row.level), percent(row.chance)]),
+  )}
+  ${paragraph(ctx.text('beforePick'))}`;
+}
+
+// 鼠王房间的例外和穿戴时间，两页都写。
+function foundNotes(
+  data: Data,
+  ctx: RenderContext,
+  time: { readonly equipTime: number; readonly swapTime: number },
+): Html[] {
+  return [
+    ctx.text('ratKing', {
+      king: ctx.link('actors.mobs.npcs.RatKing'),
+      lowest: signed(data.rules.ratKingLowest),
+    }),
+    ctx.text('equipTime', { one: time.equipTime, swap: time.swapTime }),
+  ];
 }
 
 function loseTable(ctx: RenderContext, loses: Data['rules']['weapon']['loses']): Html {
@@ -202,7 +282,6 @@ function weaponRules(data: Data, ctx: RenderContext): Html {
     enchant: ctx.link('items.scrolls.ScrollOfEnchantment'),
     stone: ctx.link('items.Weightstone'),
     tempering: ctx.link('items.weapon.enchantments.Tempering'),
-    autoRepair: ctx.link('items.armor.glyphs.AutoRepair'),
   };
   return html`${ctx.heading(ctx.text('strengthTitle'))} ${paragraph(ctx.text('weaponShort'))}
   ${table(
@@ -232,8 +311,15 @@ function weaponRules(data: Data, ctx: RenderContext): Html {
   ${ctx.heading(ctx.text('upgradeTitle'))} ${paragraph(ctx.text('upgradeWeapon'))}
   ${paragraph(ctx.text('losesEnchantment'))} ${loseTable(ctx, rule.loses)}
   ${ctx.heading(ctx.text('wearTitle'))}
-  ${list([ctx.text('wear'), ctx.text('brokenEffect'), ctx.text('repair', scroll)])}
-  ${ctx.heading(ctx.text('changeTitle'))}
+  ${list([
+    ctx.text('wear'),
+    ctx.text('brokenEffect'),
+    ctx.text('repair', scroll),
+    ctx.text('repairEnchant', scroll),
+    ctx.text('repairStone', scroll),
+    ctx.text('repairTempering', scroll),
+  ])}
+  ${durabilityRules(ctx, rule.durability)} ${ctx.heading(ctx.text('changeTitle'))}
   ${list([
     ctx.text('stone', {
       stone: scroll.stone,
@@ -242,21 +328,20 @@ function weaponRules(data: Data, ctx: RenderContext): Html {
     }),
     ctx.text('reforge', {
       sword: ctx.link('items.weapon.melee.ShortSword'),
-      smith: ctx.link('actors.mobs.npcs.Blacksmith'),
     }),
+    ctx.text('smith', { smith: ctx.link('actors.mobs.npcs.Blacksmith') }),
   ])}
   ${ctx.heading(ctx.text('foundTitle'))}
   ${list([
-    ctx.text('foundWeapon', {
-      min: signed(rule.found.level.min),
-      max: signed(rule.found.level.max),
-      special: percent(Math.round(rule.found.special * 100) / 100),
-    }),
+    ctx.text('foundWeapon', { special: percent(Math.round(rule.found.special * 100) / 100) }),
+    ...foundNotes(data, ctx, rule),
+    ctx.text('statueWeapon', { statue: ctx.link('actors.mobs.Statue') }),
     ctx.text('identifyWeapon', { hits: rule.hitsToIdentify }),
     ctx.text('cursed'),
     ctx.text('shopRule'),
     ctx.text('enchantedPrice', { factor: percent(rule.enchantedPrice) }),
-  ])}`;
+  ])}
+  ${levelChances(ctx, rule.found.levels)}`;
 }
 
 function armorRules(data: Data, ctx: RenderContext): Html {
@@ -273,56 +358,53 @@ function armorRules(data: Data, ctx: RenderContext): Html {
   ${list([
     ctx.text('wear'),
     ctx.text('brokenEffect'),
-    ctx.text('repair', {
-      upgrade: ctx.link('items.scrolls.ScrollOfUpgrade'),
-      enchant: ctx.link('items.scrolls.ScrollOfEnchantment'),
-      stone: ctx.link('items.Weightstone'),
-      tempering: ctx.link('items.weapon.enchantments.Tempering'),
+    ctx.text('repair', { upgrade: ctx.link('items.scrolls.ScrollOfUpgrade') }),
+    ctx.text('repairEnchant', { enchant: ctx.link('items.scrolls.ScrollOfEnchantment') }),
+    ctx.text('repairAuto', {
       autoRepair: ctx.link('items.armor.glyphs.AutoRepair'),
+      gold: span(rule.repairCost),
     }),
   ])}
-  ${ctx.heading(ctx.text('foundTitle'))}
+  ${durabilityRules(ctx, rule.durability)} ${ctx.heading(ctx.text('foundTitle'))}
   ${list([
-    ctx.text('foundArmor', {
-      min: signed(rule.found.level.min),
-      max: signed(rule.found.level.max),
-      special: percent(rule.found.special),
-    }),
+    ctx.text('foundArmor', { special: percent(rule.found.special) }),
+    ...foundNotes(data, ctx, rule),
+    ctx.text('equipSpeed'),
     ctx.text('identifyArmor', { hits: rule.hitsToIdentify }),
     ctx.text('cursed'),
     ctx.text('shopRule'),
     ctx.text('enchantedPrice', { factor: percent(data.rules.weapon.enchantedPrice) }),
-  ])}`;
+  ])}
+  ${levelChances(ctx, rule.found.levels)}`;
 }
 
 function armorEntry(data: Data, ctx: RenderContext, id: EntryId): Html {
   const armor = must(data.armors[id]);
   const blocks = (max: number): Html => range(0, max);
+  const [before, top] = step(armor.levels);
   return ctx.entry(
     id,
-    html`${header(ctx, id)}
-    ${facts([
-      [ctx.text('strengthNeed'), armor.strength],
-      [ctx.text('broken'), html`${ctx.text('blocks')} ${blocks(armor.broken.blocks)}`],
-    ])}
+    html`${header(ctx, id)} ${facts([[ctx.text('strengthNeed'), armor.strength]])}
     ${table(
       [
         ctx.common('level'),
         ctx.text('strengthNeed'),
         ctx.text('blocks'),
         ctx.text('blocksGlyph'),
-        ctx.text('hits'),
         ctx.common('price'),
       ],
-      armor.levels.map((row) => [
+      upToTop(armor.levels).map((row) => [
         signed(row.level),
         row.strength,
         blocks(row.blocks),
         blocks(row.blocksWithGlyph),
-        row.durability ?? '—',
         row.price,
       ]),
     )}
+    ${paragraph(
+      ctx.text('beyondArmor', { top: signed(TOP_LEVEL), blocks: top.blocks - before.blocks }),
+    )}
+    ${paragraph(ctx.text('beyondPrice', { price: top.price - before.price }))}
     ${sources(data, ctx, id)}`,
   );
 }
@@ -335,7 +417,8 @@ function classRules(data: Data, ctx: RenderContext): Html {
       king: ctx.link('actors.mobs.King'),
     }),
   )}
-  ${paragraph(ctx.text('classFixed'))}
+  ${paragraph(ctx.text('classFixed'))} ${paragraph(ctx.text('classWorn'))}
+  ${paragraph(ctx.text('classNpc', { shopkeeper: ctx.link('actors.mobs.npcs.Shopkeeper') }))}
   ${table(
     [ctx.text('source'), ...must(data.madeFrom[0]).levels.map(({ level }) => signed(level))],
     data.madeFrom.map((row) => [
@@ -356,25 +439,28 @@ const ABILITY: Readonly<Record<string, string>> = {
 
 function classEntry(data: Data, ctx: RenderContext, id: EntryId): Html {
   const armor = must(data.classArmors[id]);
-  const turns = armor.paralysis ?? armor.roots ?? armor.blindness;
+  const words = {
+    turns: armor.paralysis ?? armor.roots ?? armor.blindness ?? 0,
+    paralysis: statusLink(ctx, 'Paralysis'),
+    burning: statusLink(ctx, 'Burning'),
+    roots: statusLink(ctx, 'Roots'),
+    blindness: statusLink(ctx, 'Blindness'),
+    fury: statusLink(ctx, 'Fury'),
+    berserker: capitalizeShown(HeroSubClass.title(HeroSubClass.BERSERKER)),
+    share: data.rules.furyShare,
+  };
   return ctx.entry(
     id,
-    html`${header(ctx, id)}
-    ${paragraph(ctx.text(must(ABILITY[id]), turns === null ? {} : { turns }))}
-    ${paragraph(
-      ctx.text('healthCost', {
-        cost: percent(armor.healthCost),
-        minimum: armor.minimumHealth,
-      }),
-    )}`,
+    html`${header(ctx, id)} ${paragraph(ctx.text(must(ABILITY[id]), words))}
+    ${paragraph(ctx.text('healthCost', { minimum: armor.minimumHealth }))}`,
   );
 }
 
 export function render(page: PageId, data: Data, ctx: RenderContext): Html {
   if (page === 'weapons') {
-    return html`${weaponRules(data, ctx)} ${MELEE_IDS.map((id) => meleeEntry(data, ctx, id))}
-    ${MISSILE_IDS.map((id) => missileEntry(data, ctx, id))}`;
+    return html`${MELEE_IDS.map((id) => meleeEntry(data, ctx, id))}
+    ${MISSILE_IDS.map((id) => missileEntry(data, ctx, id))} ${weaponRules(data, ctx)}`;
   }
-  return html`${armorRules(data, ctx)} ${ARMOR_IDS.map((id) => armorEntry(data, ctx, id))}
-  ${classRules(data, ctx)} ${CLASS_ARMORS.map(({ id }) => classEntry(data, ctx, id))}`;
+  return html`${ARMOR_IDS.map((id) => armorEntry(data, ctx, id))} ${classRules(data, ctx)}
+  ${CLASS_ARMORS.map(({ id }) => classEntry(data, ctx, id))} ${armorRules(data, ctx)}`;
 }

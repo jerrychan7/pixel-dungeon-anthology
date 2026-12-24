@@ -1,5 +1,7 @@
 {
   "rules": {
+    "ratKingLowest": -5,
+    "furyShare": 40,
     "weapon": {
       "id": "items.weapon.melee.ShortSword",
       "shortOfStrength": [
@@ -133,15 +135,130 @@
         }
       ],
       "found": {
-        "level": {
-          "min": -3,
-          "max": 3
-        },
+        "levels": [
+          {
+            "level": -3,
+            "chance": 0.02222222222222222
+          },
+          {
+            "level": -2,
+            "chance": 0.04444444444444444
+          },
+          {
+            "level": -1,
+            "chance": 0.1333333333333333
+          },
+          {
+            "level": 0,
+            "chance": 0.6
+          },
+          {
+            "level": 1,
+            "chance": 0.1333333333333333
+          },
+          {
+            "level": 2,
+            "chance": 0.044444444444444446
+          },
+          {
+            "level": 3,
+            "chance": 0.02222222222222223
+          }
+        ],
         "cursedIffDegraded": true,
         "special": 0.10107929107929106
       },
       "hitsToIdentify": 20,
       "enchantedPrice": 1.5,
+      "equipTime": 1,
+      "swapTime": 2,
+      "durability": [
+        {
+          "level": 1,
+          "hits": 75
+        },
+        {
+          "level": 2,
+          "hits": 70
+        },
+        {
+          "level": 3,
+          "hits": 65
+        },
+        {
+          "level": 4,
+          "hits": 60
+        },
+        {
+          "level": 5,
+          "hits": 55
+        },
+        {
+          "level": 6,
+          "hits": 50
+        },
+        {
+          "level": 7,
+          "hits": 45
+        },
+        {
+          "level": 8,
+          "hits": 40
+        },
+        {
+          "level": 9,
+          "hits": 35
+        },
+        {
+          "level": 10,
+          "hits": 30
+        },
+        {
+          "level": 11,
+          "hits": 25
+        },
+        {
+          "level": 12,
+          "hits": 20
+        },
+        {
+          "level": 13,
+          "hits": 15
+        },
+        {
+          "level": 14,
+          "hits": 10
+        },
+        {
+          "level": 15,
+          "hits": 5
+        },
+        {
+          "level": 16,
+          "hits": 5
+        },
+        {
+          "level": 17,
+          "hits": 5
+        },
+        {
+          "level": 18,
+          "hits": 5
+        },
+        {
+          "level": 19,
+          "hits": 5
+        },
+        {
+          "level": 20,
+          "hits": 5
+        }
+      ],
+      "statue": {
+        "enchanted": true,
+        "cursed": false,
+        "degraded": false
+      },
       "speedImbue": {
         "accuracy": 1,
         "attackTime": 0.6
@@ -220,14 +337,128 @@
         }
       ],
       "found": {
-        "level": {
-          "min": -3,
-          "max": 3
-        },
+        "levels": [
+          {
+            "level": -3,
+            "chance": 0.022222222222222223
+          },
+          {
+            "level": -2,
+            "chance": 0.044444444444444446
+          },
+          {
+            "level": -1,
+            "chance": 0.13333333333333336
+          },
+          {
+            "level": 0,
+            "chance": 0.6000000000000001
+          },
+          {
+            "level": 1,
+            "chance": 0.13333333333333336
+          },
+          {
+            "level": 2,
+            "chance": 0.044444444444444446
+          },
+          {
+            "level": 3,
+            "chance": 0.022222222222222223
+          }
+        ],
         "cursedIffDegraded": true,
         "special": 0.1
       },
       "hitsToIdentify": 10,
+      "equipTime": 2,
+      "swapTime": 4,
+      "durability": [
+        {
+          "level": 1,
+          "hits": 90
+        },
+        {
+          "level": 2,
+          "hits": 84
+        },
+        {
+          "level": 3,
+          "hits": 78
+        },
+        {
+          "level": 4,
+          "hits": 72
+        },
+        {
+          "level": 5,
+          "hits": 66
+        },
+        {
+          "level": 6,
+          "hits": 60
+        },
+        {
+          "level": 7,
+          "hits": 54
+        },
+        {
+          "level": 8,
+          "hits": 48
+        },
+        {
+          "level": 9,
+          "hits": 42
+        },
+        {
+          "level": 10,
+          "hits": 36
+        },
+        {
+          "level": 11,
+          "hits": 30
+        },
+        {
+          "level": 12,
+          "hits": 24
+        },
+        {
+          "level": 13,
+          "hits": 18
+        },
+        {
+          "level": 14,
+          "hits": 12
+        },
+        {
+          "level": 15,
+          "hits": 6
+        },
+        {
+          "level": 16,
+          "hits": 6
+        },
+        {
+          "level": 17,
+          "hits": 6
+        },
+        {
+          "level": 18,
+          "hits": 6
+        },
+        {
+          "level": 19,
+          "hits": 6
+        },
+        {
+          "level": 20,
+          "hits": 6
+        }
+      ],
+      "repairCost": {
+        "min": 1,
+        "max": 5
+      },
       "glyphCount": 11
     }
   },
@@ -236,12 +467,6 @@
       "strength": 10,
       "accuracy": 1.2,
       "attackTime": 1,
-      "broken": {
-        "damage": {
-          "min": 1,
-          "max": 8
-        }
-      },
       "levels": [
         {
           "level": -3,
@@ -389,12 +614,6 @@
       "strength": 10,
       "accuracy": 1,
       "attackTime": 0.5,
-      "broken": {
-        "damage": {
-          "min": 1,
-          "max": 5
-        }
-      },
       "levels": [
         {
           "level": -3,
@@ -542,12 +761,6 @@
       "strength": 11,
       "accuracy": 1,
       "attackTime": 1,
-      "broken": {
-        "damage": {
-          "min": 1,
-          "max": 12
-        }
-      },
       "levels": [
         {
           "level": -3,
@@ -695,12 +908,6 @@
       "strength": 12,
       "accuracy": 1,
       "attackTime": 1,
-      "broken": {
-        "damage": {
-          "min": 2,
-          "max": 12
-        }
-      },
       "levels": [
         {
           "level": -3,
@@ -848,12 +1055,6 @@
       "strength": 12,
       "accuracy": 1,
       "attackTime": 1.5,
-      "broken": {
-        "damage": {
-          "min": 2,
-          "max": 18
-        }
-      },
       "levels": [
         {
           "level": -3,
@@ -1001,12 +1202,6 @@
       "strength": 14,
       "accuracy": 1,
       "attackTime": 0.8,
-      "broken": {
-        "damage": {
-          "min": 3,
-          "max": 12
-        }
-      },
       "levels": [
         {
           "level": -3,
@@ -1154,12 +1349,6 @@
       "strength": 14,
       "accuracy": 1,
       "attackTime": 1,
-      "broken": {
-        "damage": {
-          "min": 3,
-          "max": 16
-        }
-      },
       "levels": [
         {
           "level": -3,
@@ -1307,12 +1496,6 @@
       "strength": 16,
       "accuracy": 1,
       "attackTime": 1,
-      "broken": {
-        "damage": {
-          "min": 4,
-          "max": 22
-        }
-      },
       "levels": [
         {
           "level": -3,
@@ -1460,12 +1643,6 @@
       "strength": 16,
       "accuracy": 1.2,
       "attackTime": 1,
-      "broken": {
-        "damage": {
-          "min": 4,
-          "max": 18
-        }
-      },
       "levels": [
         {
           "level": -3,
@@ -1613,12 +1790,6 @@
       "strength": 18,
       "accuracy": 1.2,
       "attackTime": 1,
-      "broken": {
-        "damage": {
-          "min": 5,
-          "max": 24
-        }
-      },
       "levels": [
         {
           "level": -3,
@@ -1766,12 +1937,6 @@
       "strength": 18,
       "accuracy": 1,
       "attackTime": 1,
-      "broken": {
-        "damage": {
-          "min": 5,
-          "max": 30
-        }
-      },
       "levels": [
         {
           "level": -3,
@@ -1934,8 +2099,7 @@
       "cripple": null,
       "burning": null,
       "bleedingEqualsDamage": null,
-      "levels": null,
-      "broken": null
+      "levels": null
     },
     "items.weapon.missiles.Boomerang": {
       "strength": 10,
@@ -2092,13 +2256,7 @@
           "durability": 48,
           "price": 0
         }
-      ],
-      "broken": {
-        "damage": {
-          "min": 1,
-          "max": 4
-        }
-      }
+      ]
     },
     "items.weapon.missiles.Shuriken": {
       "strength": 13,
@@ -2117,8 +2275,7 @@
       "cripple": null,
       "burning": null,
       "bleedingEqualsDamage": null,
-      "levels": null,
-      "broken": null
+      "levels": null
     },
     "items.weapon.missiles.IncendiaryDart": {
       "strength": 12,
@@ -2137,8 +2294,7 @@
       "cripple": null,
       "burning": 8,
       "bleedingEqualsDamage": null,
-      "levels": null,
-      "broken": null
+      "levels": null
     },
     "items.weapon.missiles.CurareDart": {
       "strength": 14,
@@ -2157,8 +2313,7 @@
       "cripple": null,
       "burning": null,
       "bleedingEqualsDamage": null,
-      "levels": null,
-      "broken": null
+      "levels": null
     },
     "items.weapon.missiles.Javelin": {
       "strength": 15,
@@ -2177,8 +2332,7 @@
       "cripple": 10,
       "burning": null,
       "bleedingEqualsDamage": null,
-      "levels": null,
-      "broken": null
+      "levels": null
     },
     "items.weapon.missiles.Tamahawk": {
       "strength": 17,
@@ -2197,16 +2351,12 @@
       "cripple": null,
       "burning": null,
       "bleedingEqualsDamage": true,
-      "levels": null,
-      "broken": null
+      "levels": null
     }
   },
   "armors": {
     "items.armor.ClothArmor": {
       "strength": 9,
-      "broken": {
-        "blocks": 2
-      },
       "levels": [
         {
           "level": -3,
@@ -2324,9 +2474,6 @@
     },
     "items.armor.LeatherArmor": {
       "strength": 11,
-      "broken": {
-        "blocks": 4
-      },
       "levels": [
         {
           "level": -3,
@@ -2444,9 +2591,6 @@
     },
     "items.armor.MailArmor": {
       "strength": 13,
-      "broken": {
-        "blocks": 6
-      },
       "levels": [
         {
           "level": -3,
@@ -2564,9 +2708,6 @@
     },
     "items.armor.ScaleArmor": {
       "strength": 15,
-      "broken": {
-        "blocks": 8
-      },
       "levels": [
         {
           "level": -3,
@@ -2684,9 +2825,6 @@
     },
     "items.armor.PlateArmor": {
       "strength": 17,
-      "broken": {
-        "blocks": 10
-      },
       "levels": [
         {
           "level": -3,
@@ -3043,73 +3181,73 @@
       "item": "items.armor.LeatherArmor",
       "depth": 6,
       "price": 200,
-      "always": true
+      "outOf": 1
     },
     {
       "item": "items.weapon.melee.Quarterstaff",
       "depth": 6,
       "price": 400,
-      "always": false
+      "outOf": 2
     },
     {
       "item": "items.weapon.melee.Spear",
       "depth": 6,
       "price": 400,
-      "always": false
+      "outOf": 2
     },
     {
       "item": "items.armor.MailArmor",
       "depth": 11,
       "price": 600,
-      "always": true
+      "outOf": 1
     },
     {
       "item": "items.weapon.melee.Mace",
       "depth": 11,
       "price": 1200,
-      "always": false
+      "outOf": 2
     },
     {
       "item": "items.weapon.melee.Sword",
       "depth": 11,
       "price": 1200,
-      "always": false
+      "outOf": 2
     },
     {
       "item": "items.armor.ScaleArmor",
       "depth": 16,
       "price": 1600,
-      "always": true
+      "outOf": 1
     },
     {
       "item": "items.weapon.melee.BattleAxe",
       "depth": 16,
       "price": 3200,
-      "always": false
+      "outOf": 2
     },
     {
       "item": "items.weapon.melee.Longsword",
       "depth": 16,
       "price": 3200,
-      "always": false
+      "outOf": 2
     },
     {
       "item": "items.armor.PlateArmor",
       "depth": 21,
       "price": 4000,
-      "always": false
+      "outOf": 3
     },
     {
       "item": "items.weapon.melee.Glaive",
       "depth": 21,
       "price": 8000,
-      "always": false
+      "outOf": 3
     },
     {
       "item": "items.weapon.melee.WarHammer",
       "depth": 21,
       "price": 8000,
-      "always": false
+      "outOf": 3
     }
   ],
   "buffSources": [

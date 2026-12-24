@@ -2,12 +2,15 @@
 
 import { glyphChances } from '@content/glyphs';
 import { itemChances } from '@content/item-chances';
+import { Fury } from '@logic/actors/buffs/Fury';
 import { HeroClass } from '@logic/actors/hero/HeroClass';
+import { Statue } from '@logic/actors/mobs/Statue';
 import { HeroSubClass } from '@logic/actors/hero/HeroSubClass';
 import { idOfClass } from '@logic/class-ids';
 import { Dungeon } from '@logic/Dungeon';
 import { Armor } from '@logic/items/armor/Armor';
 import { ClassArmor } from '@logic/items/armor/ClassArmor';
+import { AutoRepair } from '@logic/items/armor/glyphs/AutoRepair';
 import { HeapType } from '@logic/items/HeapType';
 import type { Item } from '@logic/items/Item';
 import { buyPrice } from '@logic/items/trade';
@@ -19,6 +22,7 @@ import { MissileWeapon } from '@logic/items/weapon/missiles/MissileWeapon';
 import { Weapon, WeaponImbue } from '@logic/items/weapon/Weapon';
 import { LevelGrid } from '@logic/levels/LevelGrid';
 import { Room, RoomDoor } from '@logic/levels/Room';
+import { paint as paintRatKing } from '@logic/levels/painters/RatKingPainter';
 import { paint as paintShop } from '@logic/levels/painters/ShopPainter';
 import { answerQuestion } from '@logic/questions';
 import { itemOf } from '../core/game';
@@ -92,14 +96,6 @@ function atLevel<T extends Item>(item: T, level: number): T {
   return level >= 0 ? upgradeTo(item, level) : item.degradeBy(-level);
 }
 
-// 打坏：照规则代码一次一次地用。
-function wearOut<T extends Item>(item: T): T {
-  while (!item.isBroken()) {
-    item.use();
-  }
-  return item;
-}
-
 // 减出来的负数打到目标身上按 0 算。
 function damageOf(weapon: Weapon): Range {
   return { min: Math.max(0, weapon.min()), max: Math.max(0, weapon.max()) };
@@ -143,18 +139,6 @@ function inscribedDR(id: EntryId, level: number): number {
   return armor.DR();
 }
 
-function brokenWeapon(id: EntryId) {
-  openScene();
-  const weapon = wearOut(upgradeTo(weaponOf(id), 1));
-  return { damage: damageOf(weapon) };
-}
-
-function brokenArmor(id: EntryId) {
-  openScene();
-  const armor = wearOut(upgradeTo(armorOf(id), 1));
-  return { blocks: armor.DR() };
-}
-
 function weaponBase(id: EntryId) {
   openScene();
   const weapon = weaponOf(id);
@@ -164,7 +148,6 @@ function weaponBase(id: EntryId) {
 function melee(id: EntryId) {
   return {
     ...weaponBase(id),
-    broken: brokenWeapon(id),
     levels: LEVELS.map((level) => weaponRow(id, level)),
   };
 }
@@ -213,7 +196,6 @@ function missile(id: EntryId) {
     burning: of('Burning')?.turns ?? null,
     bleedingEqualsDamage: bleeding === undefined ? null : bleeding.strength === PROC_DAMAGE,
     levels: boomerang ? LEVELS.map((level) => weaponRow(id, level)) : null,
-    broken: boomerang ? brokenWeapon(id) : null,
   };
 }
 
@@ -221,7 +203,6 @@ function armor(id: EntryId) {
   openScene();
   return {
     strength: armorOf(id).STR,
-    broken: brokenArmor(id),
     levels: LEVELS.map((level) => armorRow(id, level)),
   };
 }
@@ -356,11 +337,10 @@ function hitsToIdentify(kind: 'weapon' | 'armor'): number {
 
 // 捡到的近战武器或护甲可能是什么样子。
 function randomState(id: EntryId) {
+  // 场面只摆一次：random() 只改这件物品。分支有上千个，每个都重摆场面太慢。
+  openScene();
   const found = walk(
-    () => {
-      openScene();
-      return itemOf(id);
-    },
+    () => itemOf(id),
     (item) => {
       item.random();
       const special =
@@ -370,9 +350,14 @@ function randomState(id: EntryId) {
     },
     { maxBranches: 5000, floatCuts: [0.4] },
   );
-  const levels = found.outcomes.map(({ value }) => value.level);
+  const byLevel = new Map<number, number>();
+  for (const { value, p } of found.outcomes) {
+    byLevel.set(value.level, (byLevel.get(value.level) ?? 0) + p);
+  }
   return {
-    level: { min: Math.min(...levels), max: Math.max(...levels) },
+    levels: [...byLevel]
+      .toSorted(([a], [b]) => a - b)
+      .map(([level, chance]) => ({ level, chance })),
     cursedIffDegraded: found.outcomes.every(({ value }) => value.cursed === value.level < 0),
     special: found.outcomes.reduce((sum, { value, p }) => (value.special ? sum + p : sum), 0),
   };
@@ -398,11 +383,84 @@ function enchantedPrice(): number {
   return weapon.price() / plain;
 }
 
+// 换装备花的回合：空手时穿上，和手上已经有一件时换一件。
+function equipTime(make: () => Weapon | Armor, swap: boolean): number {
+  const scene = openScene();
+  const { hero } = scene;
+  hero.STRValue = 100;
+  if (swap) {
+    const old = make();
+    old.doEquip(hero);
+  }
+  const before = hero.cooldown();
+  make().doEquip(hero);
+  return hero.cooldown() - before;
+}
+
+// 打坏以前能用几次。
+function durabilityAt(make: () => Weapon | Armor) {
+  return Array.from({ length: 20 }, (_, i) => {
+    const level = i + 1;
+    openScene();
+    return { level, hits: upgradeTo(make(), level).maxDurability() };
+  });
+}
+
+// 雕像手里的武器：造很多个看它的样子。
+function statueWeapons() {
+  const seen = [];
+  for (let seed = 1; seed <= 60; seed += 1) {
+    openScene({ seed, depth: 8 });
+    const statue = new Statue();
+    const weapon: unknown = Reflect.get(statue, 'weapon');
+    if (!(weapon instanceof Weapon)) {
+      throw new TypeError('雕像手里不是武器。');
+    }
+    seen.push(weapon);
+  }
+  return {
+    enchanted: seen.every((weapon) => weapon.isEnchanted()),
+    cursed: seen.some((weapon) => weapon.cursed),
+    degraded: seen.some((weapon) => weapon.level() < 0),
+  };
+}
+
+// 自动修复刻印每修一次扣多少金币。
+function repairCost(id: EntryId): number {
+  const scene = openScene();
+  const armor = upgradeTo(armorOf(id), 1);
+  armor.inscribeWith(new AutoRepair());
+  Dungeon.gold = 1000;
+  armor.proc(putTarget(scene), scene.hero, 1);
+  return 1000 - Dungeon.gold;
+}
+
+// 鼠王房间箱子里的武器和护甲能低到几级。
+function ratKingLowest(): number {
+  let lowest = 0;
+  for (let seed = 1; seed <= 300; seed += 1) {
+    openScene({ seed, depth: 5 });
+    const room = new Room();
+    room.set(8, 8, 16, 16);
+    room.connected.set(new Room(), new RoomDoor(8, 12));
+    paintRatKing(Dungeon.level, room);
+    for (const heap of Dungeon.level.heaps.values()) {
+      const item = heap.peek();
+      if (item !== null && isGear(item)) {
+        lowest = Math.min(lowest, item.level());
+      }
+    }
+  }
+  return lowest;
+}
+
 function rules() {
   const SHORT = [1, 2, 3, 4];
   const sword = () => weaponOf(`${MELEE}Sword`);
   const mail = () => armorOf('items.armor.MailArmor');
   return {
+    ratKingLowest: ratKingLowest(),
+    furyShare: Math.round(Fury.LEVEL * 100),
     // 扫描说明里父类的调用处记到短剑和布甲名下。
     weapon: {
       id: `${MELEE}ShortSword`,
@@ -422,6 +480,10 @@ function rules() {
       found: randomState(`${MELEE}Sword`),
       hitsToIdentify: hitsToIdentify('weapon'),
       enchantedPrice: enchantedPrice(),
+      equipTime: equipTime(sword, false),
+      swapTime: equipTime(sword, true),
+      durability: durabilityAt(sword),
+      statue: statueWeapons(),
       speedImbue: imbued(WeaponImbue.SPEED),
       accuracyImbue: imbued(WeaponImbue.ACCURACY),
       // 随机武器里会出现的。
@@ -434,6 +496,13 @@ function rules() {
       loses: [0, 1, 2, 3, 4, 5].map((level) => ({ level, chance: lossChance(mail, level) })),
       found: randomState('items.armor.MailArmor'),
       hitsToIdentify: hitsToIdentify('armor'),
+      equipTime: equipTime(mail, false),
+      swapTime: equipTime(mail, true),
+      durability: durabilityAt(mail),
+      repairCost: rangeOf({
+        outcomes: ARMOR_IDS.map((id) => ({ value: repairCost(id), p: 1 / ARMOR_IDS.length })),
+        sampled: false,
+      }),
       glyphCount: glyphChances.length,
     },
   };
@@ -545,7 +614,7 @@ function starting() {
 
 const SHOP_SEEDS = 40;
 
-// 把商店画很多次，收集在卖的武器和护甲。有几次没出现过的，页面写明不是每局都卖。
+// 把商店画很多次，收集在卖的武器和护甲。抽样只用来找出有哪些候选，概率按候选件数算。
 function shopStock(depth: number) {
   const seen = new Map<EntryId, { price: number; times: number }>();
   for (let seed = 1; seed <= SHOP_SEEDS; seed += 1) {
@@ -563,8 +632,15 @@ function shopStock(depth: number) {
       }
     }
   }
+  // 每层的武器和护甲里，不是每次都出现的那几件是规则里「随机取一件」的候选，几件就是几分之一。
+  const choices = [...seen.values()].filter(({ times }) => times < SHOP_SEEDS).length;
   return [...seen]
-    .map(([item, { price, times }]) => ({ item, depth, price, always: times === SHOP_SEEDS }))
+    .map(([item, { price, times }]) => ({
+      item,
+      depth,
+      price,
+      outOf: times < SHOP_SEEDS ? choices : 1,
+    }))
     .toSorted((a, b) => a.item.localeCompare(b.item, 'en'));
 }
 
