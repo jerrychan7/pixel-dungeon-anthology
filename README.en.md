@@ -29,7 +29,6 @@ pnpm test         # run all tests
 pnpm run test:src # run only the tests under src/; test:scripts runs only those under scripts/
 pnpm run test:quick # run only the tests under src/ that run in Node, without the UI tests
 pnpm run test:sweep # run only the UI sweeps over all screens
-pnpm run mutate <source file> <mutations file>  # break the implementation one edit at a time and see whether the tests fail
 pnpm run lint     # lint (oxlint, import checks for the game logic, and reference checks)
 pnpm run fmt      # reformat files to the project's style
 pnpm run logic-imports # check how the files under src/logic/ import each other

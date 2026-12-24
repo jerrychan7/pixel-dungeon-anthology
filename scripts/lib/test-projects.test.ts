@@ -1,5 +1,4 @@
 import { describe, expect, it, vi } from 'vitest';
-import mutateConfig from './mutate/vitest.config.ts';
 import { testProjects } from './test-projects';
 
 const names = (projects: Awaited<ReturnType<typeof testProjects>>) =>
@@ -19,11 +18,5 @@ describe('测试分成哪几个项目', () => {
     expect(projects[0]?.test?.setupFiles).toEqual([
       expect.stringMatching(/test-coverage[/\\]setup\.ts$/),
     ]);
-  });
-
-  it('pnpm run mutate 能跑界面测试，并且不用磁盘上缓存的转换结果', async () => {
-    const projects = mutateConfig.test.projects;
-    expect(names(projects)).toEqual(names(await testProjects()));
-    expect(projects.filter((project) => project.test.fsModuleCache !== false)).toEqual([]);
   });
 });

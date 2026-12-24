@@ -4,7 +4,6 @@
 - 测试适应代码：不要为了测试给实现单独加导出或开口子。需要内部类型时从真实导出推导（例如 `Parameters<typeof apply>[0]`），或在测试里就地声明最小接口。
 - 上一条有一个例外：规则代码把一局的状态放在类的静态字段里，测试之间要把它们设回初值，所以可以有一个只给测试用的统一重置函数 `resetLogic`，放在 `src/logic/testing/`，为它需要的重置可以给实现加导出。用法见[逻辑的测试](../architecture/logic-core.md#测试)。
 - 逻辑的测试文件和 `src/logic/testing/` 可以 import `@platform`，用真的随机数和存档容器；`src/logic/` 下的其他文件不能。`src/logic/testing/` 只给测试用，测试以外的文件不能 import 它。这两条由 lint 检查。`src/ui/testing/` 同样只给测试用。
-- 确认测试真的能发现错误：用 `pnpm run mutate` 逐条把实现改错，看测试会不会失败，用法见[移植一个单元的步骤](../operations/porting-a-unit.md#4-写测试)。它默认同时跑两条改法；运行中途源文件、测试文件或它们载入的文件被人改了，它会停下，改完要重跑。
 - 看哪些移植过来的方法没有被任何测试执行：先跑 `pnpm run porting status`，再跑 `pnpm run untested`。它跑 `src/` 下在 Node 里执行的全部测试（不含界面测试），用 Node 自带的 V8 块覆盖量每个函数有没有执行、函数里哪些语句没执行，把状态是「已移植」的成员分类写到 `porting.ignore/untested.md`（可以在命令后面写别的输出路径），同名的 `.json` 是同一份数据。执行过不等于断言过：一个方法被测试执行到了，不说明它的结果错了测试会失败，写「覆盖：」仍然按下一条的标准判断。原版的成员按名字对到声明它的源文件里的函数上，改了名字的单列在「对不上」。
 - 有三个统计，回答的问题不同：
 
@@ -38,7 +37,7 @@
 
 几个检出同时跑完整测试时，处理器和内存不够，会互相拖慢、让用例超时。下面这些命令经过 `scripts/test-lock.ts`，整台机器上默认同时只运行一个，其余按先后顺序排队：`pnpm test`、`test:src`、`test:scripts`、`test:ui`、`test:sweep`、`coverage`、`untested`，以及 `build` 里打包的那一步。照常敲这些命令就行。
 
-不排队的：`pnpm run typecheck`、`lint`、`fmt`、`test:quick`（推送钩子跑它，推送不该被长测试挡住）、`test:watch`、`mutate`，以及直接运行的 `pnpm exec vitest run <测试文件>`。跑单个测试文件用最后这种。直接用 `pnpm exec vitest` 跑整套或界面扫描会绕过排队，不要这样做；别的耗资源命令要排队时写成 `node scripts/test-lock.ts -- <命令>`。
+不排队的：`pnpm run typecheck`、`lint`、`fmt`、`test:quick`（推送钩子跑它，推送不该被长测试挡住）、`test:watch`，以及直接运行的 `pnpm exec vitest run <测试文件>`。跑单个测试文件用最后这种。直接用 `pnpm exec vitest` 跑整套或界面扫描会绕过排队，不要这样做；别的耗资源命令要排队时写成 `node scripts/test-lock.ts -- <命令>`。
 
 - 看谁在运行、谁在排队：`pnpm run test:queue`。
 - 同时运行几个：环境变量 `PD_TEST_SLOTS`，默认 1。每个命令按自己读到的值判断能不能开始。

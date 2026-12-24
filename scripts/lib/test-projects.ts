@@ -82,7 +82,7 @@ export async function testProjects(
   if (env['PD_COVERAGE_DIR'] !== undefined) {
     return [nodeProject([COVERAGE_SETUP])];
   }
-  // 不在跑测试。vitest 命令会设 VITEST，脚本里直接调用 createVitest 时要自己传进来。
+  // 不在跑测试。vitest 命令会设 VITEST。
   if (env['VITEST'] === undefined) {
     return [nodeProject([])];
   }

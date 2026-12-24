@@ -50,7 +50,6 @@
 
 ## 剩下的事
 
-- 改错检查（`pnpm run mutate`）：小文件还要补跑。
 - 原版的行为问题：A 类和 B26 等用户定。清单和每条的建议在 `docs/research/original-behavior-issues.md`，用户回编号就改，一条一笔提交。
 - 手机上试触摸和震动，实际听一遍声音。
 - 正式打包和部署。

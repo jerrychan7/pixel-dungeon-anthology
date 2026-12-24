@@ -30,7 +30,6 @@ pnpm run test:src # 只跑 src/ 的测试；test:scripts 只跑 scripts/ 的
 pnpm run test:quick # 只跑 src/ 下在 Node 里跑的测试，不含界面测试
 pnpm run test:sweep # 只跑界面扫描
 pnpm run test:queue # 完整测试、打包等命令整台机器同时只跑一个，看谁在跑、谁在排队
-pnpm run mutate <源文件> <改法文件>  # 逐条把实现改错，看测试会不会失败
 pnpm run lint     # 静态检查（oxlint、规则代码的 import 检查与引用核对）
 pnpm run fmt      # 按项目配置自动排版
 pnpm run logic-imports # 检查 src/logic/ 的文件怎么互相 import

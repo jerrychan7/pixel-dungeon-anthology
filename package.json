@@ -25,7 +25,6 @@
     "fmt:check": "oxfmt --check",
     "prepare": "husky",
     "porting": "node scripts/porting.ts",
-    "mutate": "node scripts/mutate.ts",
     "untested": "node scripts/test-lock.ts -- node scripts/test-coverage.ts",
     "md-graph": "node scripts/md-graph.ts",
     "logic-imports": "node scripts/check-logic-imports.ts",
