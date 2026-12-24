@@ -11,7 +11,7 @@
 import { FAILURE } from './failure-messages';
 import { t } from './i18n';
 import type { JSX } from '@solidjs/web';
-import { createSignal, Errored, Match, onSettled, Show, Switch } from 'solid-js';
+import { createSignal, Errored, onSettled, Show } from 'solid-js';
 import { GameInput } from '@logic/GameInput';
 import { requireCompression } from '@shared/encode-png';
 import { AtlasImages } from '@platform/atlas-images';
@@ -44,6 +44,7 @@ import { TitleScene, type TitleTarget } from './pages/TitleScene';
 import { prepareLogic } from './prepare-logic';
 import { fitPageScale } from './page-scale';
 import { createStartup, failed, type StartupState } from './startup';
+import { StartupPhase, Waiting } from './StartupPhase';
 import { provideAssets } from './widgets/assets';
 import { installChrome } from './widgets/chrome';
 
@@ -120,52 +121,6 @@ function useSwitches(switched: () => void): () => number {
     }),
   );
   return switches;
-}
-
-function Waiting() {
-  return (
-    <main>
-      <progress aria-hidden="true" />
-    </main>
-  );
-}
-
-// 还没进游戏的几个阶段。
-function StartupPhase(props: { state: StartupState; onRetry: () => void }) {
-  const failure = () => (props.state.phase === 'failed' ? props.state : null);
-  const progress = () => (props.state.phase === 'loading' ? props.state : null);
-  return (
-    <Switch>
-      <Match when={props.state.phase === 'opening'}>
-        <main>
-          <p role="status">{t('App.readingSaves')}</p>
-        </main>
-      </Match>
-      <Match when={progress()}>
-        {(current) => (
-          <main>
-            <p role="status">{t('App.loadingImages')}</p>
-            <progress
-              value={current().done}
-              max={current().total}
-              aria-label={t('App.imageProgress')}
-            />
-          </main>
-        )}
-      </Match>
-      <Match when={failure()}>
-        {(current) => (
-          <main>
-            <p role="alert">{current().message()}</p>
-            <p>{current().detail?.()}</p>
-            <button type="button" hidden={!current().retry} onClick={props.onRetry}>
-              {t('App.retry')}
-            </button>
-          </main>
-        )}
-      </Match>
-    </Switch>
-  );
 }
 
 export default function App() {

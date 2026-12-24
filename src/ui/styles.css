@@ -29,14 +29,34 @@ body {
   background: #000;
 }
 
-/* 提示叠在页面上：容器本身不挡点击，只有提示挡。几条加起来比屏幕高时在这里滚动。 */
+/* 提示叠在页面上：容器本身不挡点击，只有提示挡。比给它的地方高时提示里的文字滚动，见
+   widgets/notice.css。 */
 .bottom-notices {
   position: fixed;
   inset-inline: 0;
   bottom: 0;
+  display: flex;
+  flex-direction: column;
   max-height: 100dvh;
-  overflow-y: auto;
   pointer-events: none;
+}
+
+.bottom-notices > [role] {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* 标题页给提示的地方是屏幕高减去标题图和四个入口（竖屏两行共 166 个原版像素，横屏一行 118），
+   提示再长也不盖住、不推走图标；屏幕太矮时仍留 44 给提示，标题页自己滚动。 */
+body:has(.pd-title-page) .bottom-notices {
+  max-height: max(100dvh - var(--px) * 166, var(--px) * 44);
+}
+
+@media (orientation: landscape) {
+  body:has(.pd-title-page) .bottom-notices {
+    max-height: max(100dvh - var(--px) * 118, var(--px) * 44);
+  }
 }
 
 /* 地牢里底部是工具栏和攻击按钮，提示改放在状态栏（高 32 个原版像素）下面，让开右边的一列标签（宽 24）。 */
@@ -44,6 +64,20 @@ body:has(.pd-hud) .bottom-notices {
   inset-inline: 0 calc(var(--px) * 24);
   top: calc(var(--px) * 32);
   bottom: auto;
+  /* 上面是状态栏的 32，下面给工具栏留 30。 */
+  max-height: calc(100dvh - var(--px) * 62);
+}
+
+/* 死后的重开按钮和横幅排在提示下面，见 hud/hud.css：状态栏 32、横幅 35、空 11、按钮 16。竖屏上按钮
+   很宽，还要让开左右两边工具栏上面的标签和按钮（从屏幕底算 58）；横屏上它们离得远，只留 2。 */
+body:has(.pd-restart) .bottom-notices {
+  max-height: max(100dvh - var(--px) * 152, var(--px) * 44);
+}
+
+@media (orientation: landscape) {
+  body:has(.pd-restart) .bottom-notices {
+    max-height: max(100dvh - var(--px) * 96, var(--px) * 36);
+  }
 }
 
 /* 启动页的提示，和上面的文字对齐。 */

@@ -453,8 +453,9 @@
 .pd-banner {
   position: fixed;
   left: 50%;
-  top: calc(100% / 3);
-  translate: -50% calc(-100% / 3);
+  /* 原版在上方三分之一处。页面上有提示时不高过提示的下沿（状态栏 32 加提示的高度）。 */
+  top: max((100% - var(--px) * 35) / 3, var(--px) * 32 + var(--notices-height, 0px));
+  translate: -50% 0;
   pointer-events: none;
 }
 .pd-banner-bossSlain {
@@ -506,8 +507,10 @@
 .pd-restart {
   position: absolute;
   left: 50%;
-  /* 在 Game Over 横幅（高 35）下面空 11。 */
-  top: calc((100% - var(--px) * 35) / 3 + var(--px) * 46);
+  /* 在 Game Over 横幅（高 35）下面空 11。横幅让开提示时一起下移。 */
+  top: calc(
+    max((100% - var(--px) * 35) / 3, var(--px) * 32 + var(--notices-height, 0px)) + var(--px) * 46
+  );
   translate: -50% 0;
   /* 从中间往右只剩半个屏幕，不写的话文字会折行。 */
   width: max-content;

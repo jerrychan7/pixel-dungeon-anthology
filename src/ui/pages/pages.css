@@ -427,6 +427,13 @@
   color: #888888;
 }
 
+/* 竖屏上阿拉伯语的「关于」按原版的宽度排成两行，伸到入口下面，页面底部有提示时第二行被挡住。 */
+@media (orientation: portrait) {
+  :root:lang(ar) .pd-dashboard {
+    grid-template-columns: repeat(2, calc(var(--px) * 62));
+  }
+}
+
 @media (orientation: landscape) {
   .pd-dashboard {
     grid-template-columns: repeat(4, calc(var(--px) * 48));

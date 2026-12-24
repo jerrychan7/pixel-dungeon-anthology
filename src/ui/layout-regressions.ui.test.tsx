@@ -296,7 +296,7 @@ test('存档一直卡住时提示能关掉，下次存档再出现', async () =>
   expect(height()).toBeGreaterThan(0);
 });
 
-test('标题页底部的提示不盖住下排的图标，放不下时滚到底能看全', async () => {
+test('标题页底部的提示不盖住下排的图标，长的提示自己滚动', async () => {
   await setUp({ width: 320, height: 568, density: 2 }, 'en');
   // 页面只把图片交给画布，这里不画画面。
   // oxlint-disable-next-line typescript/consistent-type-assertions, typescript/no-unsafe-type-assertion
@@ -317,20 +317,20 @@ test('标题页底部的提示不盖住下排的图标，放不下时滚到底�
   const page = document.querySelector<HTMLElement>('.pd-title-page')!;
   const full = page.clientHeight;
   // 用长到一定放不下的字。
-  setNotice('The game could not be saved. '.repeat(16));
-  const line = document.querySelector<HTMLElement>('.bottom-notices')!;
+  setNotice('The game could not be saved. '.repeat(30));
+  const notices = document.querySelector<HTMLElement>('.bottom-notices')!;
   await vi.waitFor(() => {
-    expect(line.getBoundingClientRect().height).toBeGreaterThan(0);
+    expect(notices.getBoundingClientRect().height).toBeGreaterThan(0);
     // 页面比提示容器的上沿多伸 2 像素，在提示上面的空白里，见 pages.css。
     expect(page.getBoundingClientRect().bottom - 2).toBeCloseTo(
-      line.getBoundingClientRect().top,
+      notices.getBoundingClientRect().top,
       0,
     );
   });
-  page.scrollTop = page.scrollHeight;
-  expect(page.scrollTop, '前提：放不下').toBeGreaterThan(0);
-  const last = [...document.querySelectorAll('.pd-dashboard-item')].at(-1)!;
+  const text = document.querySelector<HTMLElement>('.pd-notice-text')!;
+  expect(text.scrollHeight, '前提：文字放不下').toBeGreaterThan(text.clientHeight);
   const shown = document.querySelector('.pd-notice')!.getBoundingClientRect();
+  const last = [...document.querySelectorAll('.pd-dashboard-item')].at(-1)!;
   expect(last.getBoundingClientRect().bottom).toBeLessThanOrEqual(shown.top);
   expect(covered()).toEqual([]);
   // 提示收掉以后页面恢复整屏。

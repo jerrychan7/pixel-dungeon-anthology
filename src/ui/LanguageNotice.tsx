@@ -21,8 +21,12 @@ function message(status: Status, name: string): string {
   }
 }
 
-/** name 是没载到的那种语言自己的名字；null 表示不用提示。 */
-export function LanguageNotice(props: { name: string | null; onClose: () => void }) {
+/** name 是没载到的那种语言自己的名字；null 表示不用提示。waiting：有更要紧的提示，先不显示。 */
+export function LanguageNotice(props: {
+  name: string | null;
+  waiting: boolean;
+  onClose: () => void;
+}) {
   const [status, setStatus] = createSignal<Status>('failed');
   const retry = () => {
     setStatus('retrying');
@@ -42,10 +46,9 @@ export function LanguageNotice(props: { name: string | null; onClose: () => void
     );
   };
   return (
-    // 名字是 null 时整条不在页面上，下一次出现时从头开始。
     <Notice
       role="alert"
-      shown={props.name !== null}
+      shown={props.name !== null && !props.waiting}
       text={props.name === null ? '' : message(status(), props.name)}
     >
       <Show when={status() !== 'stale'}>

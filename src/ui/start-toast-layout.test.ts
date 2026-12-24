@@ -48,10 +48,12 @@ test('横幅顶边在屏幕和横幅高度之差的三分之一处，重开按�
     css,
     '}\n\n/* 原版 GameScene.showBanner：横向居中，顶边在屏幕和横幅高度之差的三分之一处。 */\n.pd-banner',
   );
-  expect(banner).toContain('top: calc(100% / 3);');
-  expect(banner).toContain('translate: -50% calc(-100% / 3);');
-  expect(rule(css, '\n.pd-restart')).toContain(
-    'top: calc((100% - var(--px) * 35) / 3 + var(--px) * 46);',
+  // 页面上有提示时不高过提示的下沿。
+  const top = 'max((100% - var(--px) * 35) / 3, var(--px) * 32 + var(--notices-height, 0px))';
+  expect(banner).toContain(`top: ${top};`);
+  expect(banner).toContain('translate: -50% 0;');
+  expect(rule(css, '\n.pd-restart').replaceAll(/\s+/g, ' ')).toContain(
+    `top: calc( ${top} + var(--px) * 46 );`,
   );
 });
 

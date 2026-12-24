@@ -39,6 +39,10 @@ html {
   /* 角上的数字：物品格、状态栏、标签、金币、版本号、名次、层数 */
   --text-number: var(--font-1x);
 
+  /* 启动中和启动失败的页面：界面字体可能没有载到，用系统字体 */
+  --text-startup: 400 1rem/1.6 system-ui, sans-serif;
+  --text-startup-detail: 400 0.8125rem/1.6 system-ui, sans-serif;
+
   --color-text: #fff;
   /* 标题、强调的字、焦点框 */
   --color-title: #ffff44;

@@ -20,9 +20,14 @@ import { Play } from '@logic/testing/play';
 import { Utils } from '@shared/Utils';
 import { capitalizeShown } from '@shared/i18n';
 import type { JSX } from '@solidjs/web';
+import { UnsupportedBrowserError } from '@platform/SaveOpener';
+import { ImageLoadError } from '@render/textures/ImageStore';
 import { vi } from 'vitest';
 import { appSettings } from '../app-settings';
 import { BottomNotices } from '../BottomNotices';
+import { FAILURE } from '../failure-messages';
+import { failed, type StartupState } from '../startup';
+import { StartupPhase } from '../StartupPhase';
 import type { Session, WindowData } from '../game-session';
 import { windowContent, type WindowContent } from '../DungeonUi';
 import { t as uiText } from '../i18n';
@@ -286,20 +291,27 @@ function otherPages(): Screen[] {
       prepare: earned,
       after: () => click('button.pd-badge-cell'),
     }),
+    startup('启动时读存档', { phase: 'opening' }),
+    startup('启动时载入图片', { phase: 'loading', done: 3, total: 10 }),
+    startup(
+      '启动失败可以重试',
+      failed(FAILURE.images, new ImageLoadError(['items.png'], undefined), true),
+    ),
+    startup('启动失败不能重试', failed(FAILURE.unsupported, new UnsupportedBrowserError(), false)),
     // 离开地牢带回的话只在地牢以外出现。
     page('标题页加语言没载到的提示', 'BottomNotices', title, {
       after: async () => {
-        await showTitleNotices({ languageFailed: 'Deutsch' });
+        await showMeasuredNotices({ languageFailed: 'Deutsch' });
       },
     }),
     page('标题页加离开地牢带回的话', 'BottomNotices', title, {
       after: async () => {
-        await showTitleNotices({ notice: uiText('App.saveFailed') });
+        await showMeasuredNotices({ notice: uiText('App.saveFailed') });
       },
     }),
     page('标题页加有新版本的提示', 'BottomNotices', title, {
       after: async () => {
-        await showTitleNotices({ updateReady: true });
+        await showMeasuredNotices({ updateReady: true });
       },
     }),
     page('关于页', 'AboutScene', about),
@@ -664,28 +676,41 @@ function hudScreens(): Screen[] {
       });
     }),
     inDungeon('死后的地牢界面', ['Hud', 'Banner'], die),
-    inDungeon('死后的地牢界面加存档失败的提示', ['Banner', 'BottomNotices'], (game) => {
-      die(game);
-      showNotices({ saveWarning: true });
-    }),
+    {
+      name: '死后的地牢界面加存档失败的提示',
+      covers: ['Banner', 'BottomNotices'],
+      async show(viewport, code) {
+        const game = startGame();
+        await setUp(viewport, code);
+        showHud(crowdedHud(game));
+        die(game);
+        await showMeasuredNotices({ saveWarning: true });
+      },
+    },
     notices('地牢里存档失败的提示', { saveWarning: true }),
     notices('地牢里语言没载到的提示', { languageFailed: 'Deutsch' }),
     notices('地牢里两条提示同时出现', { saveWarning: true, languageFailed: 'Deutsch' }),
   ];
 }
 
+function startup(name: string, state: StartupState): Screen {
+  return page(name, 'StartupPhase', () => <StartupPhase state={state} onRetry={none} />);
+}
+
 /** 地牢界面上面再出一条提示。 */
 function notices(name: string, shown: Parameters<typeof showNotices>[0]): Screen {
   return {
     name,
+    // 存档失败的提示排在前面，这时语言的提示还不显示。
     covers:
-      shown.languageFailed === undefined ? ['BottomNotices'] : ['BottomNotices', 'LanguageNotice'],
+      shown.saveWarning === true || shown.languageFailed === undefined
+        ? ['BottomNotices']
+        : ['BottomNotices', 'LanguageNotice'],
     async show(viewport, code) {
       const game = startGame();
       await setUp(viewport, code);
       showHud(crowdedHud(game));
-      showNotices(shown);
-      await settle();
+      await showMeasuredNotices(shown);
     },
   };
 }
@@ -709,8 +734,8 @@ function showNotices(shown: {
   ));
 }
 
-/** 标题页上出提示，并等它的高度量好：ResizeObserver 的回调要到浏览器画下一帧时才跑。 */
-async function showTitleNotices(shown: Parameters<typeof showNotices>[0]) {
+/** 出提示，并等它的高度量好（标题页和死后的横幅按它让位）：ResizeObserver 的回调要到浏览器画下一帧时才跑。 */
+async function showMeasuredNotices(shown: Parameters<typeof showNotices>[0]) {
   showNotices(shown);
   await new Promise(requestAnimationFrame);
   await settle();

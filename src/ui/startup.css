@@ -1,0 +1,35 @@
+/*
+ * 启动中和启动失败的页面。这时图片和界面字体可能都没有载到，只用纯色和系统字体。
+ * 按钮和 index.html 里入口脚本取不到时的按钮一个样子。
+ */
+
+html:has(.pd-startup) {
+  background: #000;
+  color: var(--color-text);
+}
+
+.pd-startup {
+  text-align: center;
+  font: var(--text-startup);
+  overflow-wrap: break-word;
+}
+
+.pd-startup-detail {
+  font: var(--text-startup-detail);
+  color: var(--color-muted);
+}
+
+.pd-startup button {
+  min-width: 144px;
+  min-height: 48px;
+  padding: 8px 24px;
+  border: 3px solid #000000;
+  border-radius: 0;
+  background: #8c2f2a;
+  box-shadow:
+    inset 3px 3px 0 #c8584a,
+    inset -3px -3px 0 #4a1512;
+  color: var(--color-text);
+  font: inherit;
+  cursor: pointer;
+}

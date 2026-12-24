@@ -16,17 +16,18 @@
 
 .pd-notice {
   box-sizing: border-box;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  /* 地方不够时只有文字滚动，按钮一直看得见。 */
+  grid-template-rows: minmax(0, 1fr) auto;
   gap: var(--px) calc(var(--px) * 3);
-  width: fit-content;
-  max-width: min(40rem, 100% - var(--px) * 2);
+  min-height: 0;
+  width: calc(100% - var(--px) * 2);
+  max-width: 60rem;
   margin: var(--px) auto;
   padding: 0 var(--px);
   color: var(--color-text);
-  font: var(--text-body);
+  font: var(--text-paragraph);
   text-align: center;
   /* 容器不挡点击，见 styles.css。 */
   pointer-events: auto;
@@ -34,13 +35,28 @@
 
 .pd-notice-text {
   margin: 0;
+  min-height: 0;
+  overflow: hidden auto;
+  align-content: center;
+  /* 文字贴像素时往下挪最多半个像素，不该因此滚动。留 2 像素余地，再用外边距抵掉。 */
+  padding-bottom: 2px;
+  margin-bottom: -2px;
 }
 
 .pd-notice-actions {
   display: flex;
   flex-wrap: wrap;
+  align-self: center;
   justify-content: center;
   gap: calc(var(--px) * 2);
+}
+
+/* 宽的屏幕上按钮和文字在同一行。 */
+@media (min-width: 600px) {
+  .pd-notice {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: minmax(0, 1fr);
+  }
 }
 
 /* 按钮上的字不折行。没有界面字体时按钮也保持够按的高度。 */

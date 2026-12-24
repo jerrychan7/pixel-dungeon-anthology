@@ -32,6 +32,7 @@ export const COMPONENTS = {
   RankingsScene: '.pd-record, .pd-no-games',
   ResumeButton: '.pd-tag-resume',
   StartScene: '.pd-start',
+  StartupPhase: '.pd-startup',
   StatusPane: '.pd-status',
   'status-particles': '.pd-blood',
   SurfaceScene: '.pd-surface-page',
@@ -67,7 +68,7 @@ export type Component = keyof typeof COMPONENTS;
 
 /** 不扫的组件文件和理由。 */
 export const NOT_SCANNED: Readonly<Record<string, string>> = {
-  App: '启动时直接建存档和引擎，在 app.browser.test.tsx 里打开；它写的载入和失败页面没有查。',
+  App: '启动时直接建存档和引擎，在 app.browser.test.tsx 里打开；它用到的载入和失败页面单独扫过。',
   Archs: '背景图，没有文字，不能点。',
   DungeonPage: '把地牢画布（要 WebGL）和 Hud、窗口摆在一起，这两层分别扫过。',
   DungeonUi: '没有自己的界面，按窗口数据挑一个窗口组件。',

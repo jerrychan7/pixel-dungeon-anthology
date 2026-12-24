@@ -140,7 +140,8 @@ const EXCEPTIONS: readonly Exception[] = [
   {
     check: 'text',
     screens: TITLE_SCREENS,
-    sizes: ['320×568@2', '390×844@3', '844×390@3', '1280×720@1'],
+    // 320 宽的竖屏上阿拉伯语的两列放宽了，名字不伸出去，见 pages.css。
+    sizes: ['390×844@3', '844×390@3', '1280×720@1'],
     codes: ['ar'],
     element: 'button.pd-dashboard-item',
     text: /^(التصنيفات|حول اللعبة)$/,

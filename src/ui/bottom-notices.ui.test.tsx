@@ -5,7 +5,12 @@ import { expect, test, vi } from 'vitest';
 import { BottomNotices } from './BottomNotices';
 import { t } from './i18n';
 import './pages/pages.css';
-import { setUp, settle, show } from './testing/env';
+import { failed } from './startup';
+import { FAILURE } from './failure-messages';
+import { ImageLoadError } from '@render/textures/ImageStore';
+import { StartupPhase } from './StartupPhase';
+import { cleanUp, COMPLETE_LANGUAGES, setUp, settle, show } from './testing/env';
+import { SCREENS } from './testing/screens';
 import { covered } from './testing/checks';
 
 const PHONE = { width: 390, height: 844, density: 3 };
@@ -147,3 +152,138 @@ test('标题页的版本号让到提示上面', async () => {
     expect(version()?.bottom).toBeLessThanOrEqual(box().getBoundingClientRect().top);
   });
 });
+
+test('同时有几条时一次只显示最要紧的，关掉一条出现下一条', async () => {
+  await setUp(PHONE, 'en');
+  const [save, setSave] = createSignal(true);
+  const [failedLanguage, setFailedLanguage] = createSignal<string | null>('Deutsch');
+  show(() => (
+    <BottomNotices
+      notice=""
+      saveWarning={save()}
+      languageFailed={failedLanguage()}
+      updateReady
+      onCloseNotice={() => {}}
+      onCloseSaveWarning={() => setSave(false)}
+      onCloseLanguage={() => setFailedLanguage(null)}
+    />
+  ));
+  await settle();
+  const texts = () =>
+    [...document.querySelectorAll('.pd-notice-text')].map((element) => element.textContent);
+  expect(texts()).toEqual([t('App.saveFailed')]);
+  box().querySelector('button')?.click();
+  await settle();
+  expect(texts()).toEqual([t('Language.loadFailed', { name: 'Deutsch' })]);
+  box().querySelector<HTMLElement>('button:last-child')?.click();
+  await settle();
+  expect(texts()).toEqual([t('App.newVersion')]);
+});
+
+const overlaps = (a: DOMRect, b: DOMRect): boolean =>
+  a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+
+function rect(selector: string): DOMRect {
+  const found = document.querySelector(selector);
+  if (found === null) {
+    throw new Error(`页面上没有 ${selector}`);
+  }
+  return found.getBoundingClientRect();
+}
+
+function styleOf(selector: string): CSSStyleDeclaration {
+  const found = document.querySelector(selector);
+  if (found === null) {
+    throw new Error(`页面上没有 ${selector}`);
+  }
+  return getComputedStyle(found);
+}
+
+const DEATH_SCREENS = [
+  { width: 320, height: 568, density: 2 },
+  { width: 844, height: 390, density: 3 },
+  { width: 390, height: 844, density: 3 },
+  { width: 1280, height: 720, density: 1 },
+];
+
+// Game Over 横幅不挡点击，查按钮有没有被盖住的扫描看不出它和提示叠在一起。
+test.each(
+  DEATH_SCREENS.flatMap((size) =>
+    (['en', 'zh-Hans', 'de', 'ar'] as const).map((code) => [size.width, code, size] as const),
+  ),
+)('死后的界面上提示、横幅、重开按钮互不遮挡：宽 %i %s', async (_width, code, size) => {
+  const screen = SCREENS.find((one) => one.name === '死后的地牢界面加存档失败的提示');
+  await screen?.show(size, code);
+  await vi.waitFor(() => {
+    const notice = rect('.pd-notice');
+    const banner = rect('.pd-banner');
+    const restart = rect('.pd-restart');
+    expect(overlaps(notice, banner), '提示和横幅').toBe(false);
+    expect(overlaps(notice, restart), '提示和重开按钮').toBe(false);
+    expect(overlaps(banner, restart), '横幅和重开按钮').toBe(false);
+    expect(restart.bottom).toBeLessThanOrEqual(size.height);
+    for (const tag of document.querySelectorAll('.pd-tag, .pd-tool')) {
+      const b = tag.getBoundingClientRect();
+      expect(
+        overlaps(restart, b),
+        `重开按钮 ${restart.top}-${restart.bottom} 和 ${tag.className} ${b.top}`,
+      ).toBe(false);
+    }
+    // 关闭按钮整个在提示里面，没有被滚走。
+    const close = rect('.pd-notice button');
+    expect(close.top).toBeGreaterThanOrEqual(notice.top);
+    expect(close.bottom).toBeLessThanOrEqual(notice.bottom);
+  });
+  expect(rect('.pd-notice-text').height, '至少看得见一行字').toBeGreaterThanOrEqual(
+    Number.parseFloat(styleOf('.pd-notice-text').lineHeight),
+  );
+});
+
+test.each(['en', 'ar'] as const)('启动失败页：深色底、红色按钮、说明在下面（%s）', async (code) => {
+  await setUp(PHONE, code);
+  const retry = vi.fn<() => void>();
+  show(() => (
+    <StartupPhase
+      state={failed(FAILURE.images, new ImageLoadError(['items.png'], undefined), true)}
+      onRetry={retry}
+    />
+  ));
+  await settle();
+  expect(getComputedStyle(document.documentElement).backgroundColor).toBe('rgb(0, 0, 0)');
+  expect(rect('main [role="alert"]').height).toBeGreaterThan(0);
+  expect(document.querySelector('main [role="alert"]')?.textContent).toBe(t('Failure.images'));
+  expect(document.querySelector('.pd-startup-detail')?.textContent).toContain('items.png');
+  const button = document.querySelector<HTMLButtonElement>('main button');
+  expect(button?.textContent).toBe(t('App.retry'));
+  expect(styleOf('main button').backgroundColor).toBe('rgb(140, 47, 42)');
+  expect(Number.parseFloat(styleOf('.pd-startup-detail').fontSize)).toBeLessThan(
+    Number.parseFloat(styleOf('main [role="alert"]').fontSize),
+  );
+  expect(rect('.pd-startup-detail').top).toBeGreaterThan(rect('main button').bottom);
+  button?.click();
+  expect(retry).toHaveBeenCalledOnce();
+});
+
+test.each(COMPLETE_LANGUAGES)(
+  '窄屏标题页上的提示不盖住四个入口和它们的名字（%s）',
+  async (code) => {
+    await setUp({ width: 320, height: 568, density: 2 }, code);
+    for (const name of [
+      '标题页加有新版本的提示',
+      '标题页加离开地牢带回的话',
+      '标题页加语言没载到的提示',
+    ]) {
+      await SCREENS.find((one) => one.name === name)?.show(
+        { width: 320, height: 568, density: 2 },
+        code,
+      );
+      const low = Math.max(
+        ...[...document.querySelectorAll('.pd-dashboard-item > *')].map(
+          (element) => element.getBoundingClientRect().bottom,
+        ),
+      );
+      expect(low, name).toBeLessThanOrEqual(rect('.pd-notice').top);
+      cleanUp();
+    }
+  },
+);

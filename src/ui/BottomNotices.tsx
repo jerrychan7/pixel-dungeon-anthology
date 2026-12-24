@@ -1,4 +1,5 @@
-// 页面上的提示，从上到下排，同时出现时都看得见，每一条都能关掉。新写的。
+// 页面上的提示，一次只显示最要紧的一条，关掉以后出现下一条。新写的。
+// 次序：存档失败、离开地牢带回的话、语言没载到、有新版本（这一条没有关掉的按钮，排在最后）。
 // 平时在页面底部；地牢里放在状态栏下面，底部的工具栏和右下的攻击按钮才点得到，见 styles.css。
 // 提示占的高度写在根元素的 --notices-height 上，标题页把这一段让出来，下排的按钮不被盖住，见
 // pages/pages.css。提示的高度随语言、屏幕宽度和有没有界面字体变，所以要量，不能在样式里写一个数。
@@ -37,6 +38,11 @@ export function BottomNotices(props: {
     };
   });
 
+  const noticeShown = () => !props.saveWarning && props.notice !== '';
+  const languageWaits = () => props.saveWarning || props.notice !== '';
+  const updateShown = () =>
+    props.updateReady === true && !languageWaits() && props.languageFailed === null;
+
   return (
     <div
       class="bottom-notices"
@@ -44,7 +50,7 @@ export function BottomNotices(props: {
         element = div;
       }}
     >
-      <Notice role="status" shown={props.updateReady === true} text={t('App.newVersion')}>
+      <Notice role="status" shown={updateShown()} text={t('App.newVersion')}>
         <Button
           onClick={() => {
             void reloadPage();
@@ -53,13 +59,17 @@ export function BottomNotices(props: {
           {t('App.update')}
         </Button>
       </Notice>
-      <Notice role="alert" shown={props.notice !== ''} text={props.notice}>
+      <Notice role="alert" shown={noticeShown()} text={props.notice}>
         <Button onClick={props.onCloseNotice}>{t('App.close')}</Button>
       </Notice>
       <Notice role="alert" shown={props.saveWarning} text={t('App.saveFailed')}>
         <Button onClick={props.onCloseSaveWarning}>{t('App.close')}</Button>
       </Notice>
-      <LanguageNotice name={props.languageFailed} onClose={props.onCloseLanguage} />
+      <LanguageNotice
+        name={props.languageFailed}
+        waiting={languageWaits()}
+        onClose={props.onCloseLanguage}
+      />
     </div>
   );
 }
