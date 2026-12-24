@@ -67,3 +67,4 @@
 | [research/i18n.md](research/i18n.md) | 多语言调研：现状、上游仓库的做法和现成译文、类型推导耗时、中文字体 |
 | [licenses.md](licenses.md) | 发布物里别人的代码、素材、译文、字体和依赖各用什么许可，发布时要一起给出什么 |
 | [roadmap.md](roadmap.md) | 接下来要做的事 |
+| [research/variants.md](research/variants.md) | 原版以外各变体移植前的调研：来历、和原版的差距、移植阻碍、许可、工作量和建议的次序 |

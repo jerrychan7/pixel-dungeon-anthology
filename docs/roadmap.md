@@ -14,6 +14,7 @@
 - 批量移植一个单元一个单元地做，每个单元可以单独审；谁写、谁审见 [conventions/workflow.md](conventions/workflow.md#分工)。
 - 移植以调研文档先行——每个单元先写 `docs/research/` 的调研文档，覆盖统计（`pnpm run refs -- coverage`）是硬门槛。
 - 原版贴图、音效沿用（GPL-3.0），移植时保留原作者版权与许可证。源文件进版本库，大图和字体在打包时生成，见 [原版的图片和声音从哪里来](architecture/tech-stack.md#原版的图片和声音从哪里来)。
+- 以后移植变体 Remixed，它的情况见[调研](research/variants.md#remixed)。
 
 ## 步骤
 
@@ -46,5 +47,6 @@
 
 ## 还没定
 
-- 变体之间怎样共用代码；插件和内置 wiki 的具体形式（插件已定的部分和建议见 [architecture/plugins.md](architecture/plugins.md)）。等游戏本体做完再定。
+- 变体之间怎样共用代码；下一个移植哪个变体。各变体的情况见 [research/variants.md](research/variants.md)。建议的次序（只是建议）：定共用代码的办法 → 存档按游戏分开并核对版本 → 地图大小跟着关卡走且原版测试全部通过 → espd → Remixed，理由和反对理由见[移植次序](research/variants.md#移植次序)。
+- 插件和内置 wiki 的具体形式（插件已定的部分和建议见 [architecture/plugins.md](architecture/plugins.md)）。等游戏本体做完再定。
 - 多语言（做法见 [architecture/i18n.md](architecture/i18n.md)）：四块英文横幅图片是否保留。
