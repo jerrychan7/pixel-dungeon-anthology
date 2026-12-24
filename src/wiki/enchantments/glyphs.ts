@@ -3,6 +3,9 @@
 import { glyphChances } from '@content/glyphs';
 import { ToxicGas } from '@logic/actors/blobs/ToxicGas';
 import { Buff } from '@logic/actors/buffs/Buff';
+import { Frost } from '@logic/actors/buffs/Frost';
+import { Elemental } from '@logic/actors/mobs/Elemental';
+import { ClassArmor } from '@logic/items/armor/ClassArmor';
 import { Hunger } from '@logic/actors/buffs/Hunger';
 import { Dungeon } from '@logic/Dungeon';
 import { type Armor, Glyph } from '@logic/items/armor/Armor';
@@ -16,10 +19,17 @@ import { WarriorArmor } from '@logic/items/armor/WarriorArmor';
 import { LevelGrid } from '@logic/levels/LevelGrid';
 import { idOfClass } from '@logic/class-ids';
 import { objectOf } from '../core/game';
-import { buffsOn, putTarget, type Target, UPGRADE_LEVELS, upgradeTo } from '../core/measure';
-import { openScene, type Scene } from '../core/scene';
+import {
+  buffsOn,
+  cellAt,
+  putTarget,
+  type Target,
+  UPGRADE_LEVELS,
+  upgradeTo,
+} from '../core/measure';
+import { openScene, place, type Scene } from '../core/scene';
 import type { Range } from '../core/types';
-import { chanceThat, observe, sample } from '../core/walk';
+import { observe, sample } from '../core/walk';
 import {
   HIT,
   BIG_HEALTH,
@@ -31,7 +41,8 @@ import {
   against,
 } from './shared';
 
-const DISPLACEMENT_RUNS = 400;
+/** 位移刻印按这几种视野里可落脚的格数分别算。 */
+export const OPEN_CELLS: readonly number[] = [25, 50, 100];
 
 function glyph(id: GlyphKey): Glyph {
   const made = objectOf(id);
@@ -48,7 +59,7 @@ interface Hit {
 }
 
 /** 穿布甲的英雄挨身边的角色一下。生命不满、带着饥饿、有金币，几种刻印要这些才生效。 */
-function hitScene(level: number, health = BIG_HEALTH): Hit {
+export function hitScene(level: number, health = BIG_HEALTH): Hit {
   const scene = openScene();
   const armor = upgradeTo(new ClothArmor(), level);
   scene.hero.belongings.armor = armor;
@@ -59,7 +70,7 @@ function hitScene(level: number, health = BIG_HEALTH): Hit {
   return { scene, armor, attacker: putTarget(scene, 1) };
 }
 
-function wear(id: GlyphKey, { scene, armor, attacker }: Hit): number {
+export function wear(id: GlyphKey, { scene, armor, attacker }: Hit): number {
   return glyph(id).proc(armor, attacker, scene.hero, HIT);
 }
 
@@ -199,31 +210,38 @@ function freezeTurns(): Range {
   return { min: min * scale, max: max * scale };
 }
 
+// 每次挨打随机取若干次格子，取到第一个可以落脚的就传送过去。最大值那一格是墙，所以这样
+// 执行一次正好把次数用完。
 function displacement(level: number) {
-  const at = hitScene(level);
-  const { hero, center } = at.scene;
-  Dungeon.observe();
-  const seen = [...Dungeon.visible];
-  const result = sample(
-    () => {
-      hero.pos = center;
-      seen.forEach((value, cell) => (Dungeon.visible[cell] = value));
-      return at;
-    },
-    () => {
-      wear('items.armor.glyphs.Displacement', at);
-      return hero.pos !== center;
-    },
-    { runs: DISPLACEMENT_RUNS },
+  const { calls } = observe(
+    () => hitScene(level),
+    (at) => wear('items.armor.glyphs.Displacement', at),
+    'max',
   );
-  return { level, chance: rounded(chanceThat(result, (moved) => moved)) };
+  const tries = calls.filter(
+    ({ method, args }) => method === 'Int' && args[0] === LevelGrid.LENGTH,
+  ).length;
+  const chances = OPEN_CELLS.map((cells) => ({
+    cells,
+    chance: rounded(1 - (1 - cells / LevelGrid.LENGTH) ** tries),
+  }));
+  return { level, tries, chances };
 }
 
-/** 抽样位移时英雄看得见的空地格数。 */
-function openCells(): number {
-  openScene();
-  Dungeon.observe();
-  return Dungeon.visible.filter((seen, cell) => seen && LevelGrid.passable[cell] === true).length;
+// 火焰元素被冻住时先受伤。
+function frozenElemental() {
+  const [min = 0, max = 0] = (['min', 'max'] as const).map(
+    (edge) =>
+      observe(
+        () => place(new Elemental(), cellAt(openScene(), 1)),
+        (foe) => {
+          Buff.affect(foe, Frost);
+          return foe.HT - foe.HP;
+        },
+        edge,
+      ).value,
+  );
+  return { min, max };
 }
 
 /** 挤开以后的伤害、镜像扣的血这类按比例的数，取随机数时用的上限。 */
@@ -280,7 +298,11 @@ export function classArmor() {
   const extra = armor.DR() - plain;
   const at = hitScene(0);
   wear('items.armor.glyphs.AutoRepair', { ...at, armor });
-  return { extraBlock: extra, gold: 1000 - Dungeon.gold };
+  const gold = 1000 - Dungeon.gold;
+  // 改造前的护甲强化过，看改造出来的职业护甲按几级算。
+  const { hero } = openScene();
+  const level = ClassArmor.upgrade(hero, upgradeTo(new ClothArmor(), 8)).effectiveLevel();
+  return { extraBlock: extra, gold, level };
 }
 
 /** 刻印另外记触发一次对穿戴者做了什么。 */
@@ -296,8 +318,8 @@ const glyphLevels = (id: GlyphKey) =>
 export function glyphData() {
   const displaced = UPGRADE_LEVELS.map(displacement);
   const displacementHead = glyphHead('items.armor.glyphs.Displacement');
-  // 位移的落点是随机取的格子，取最大值时落在墙上，挪没挪走看抽样的结果。
-  displacementHead.harm.moves = displaced.some(({ chance }) => chance > 0);
+  // 取最大值时落点在墙上，看不到被挪走，按取格子的次数判断。
+  displacementHead.harm.moves = displaced.some(({ tries }) => tries > 0);
   return {
     'items.armor.glyphs.Bounce': {
       ...glyphHead('items.armor.glyphs.Bounce'),
@@ -313,6 +335,7 @@ export function glyphData() {
       levels: glyphLevels('items.armor.glyphs.AntiEntropy'),
       freeze: freezeTurns(),
       burnTurns: selfBurnTurns(),
+      elemental: frozenElemental(),
     },
     'items.armor.glyphs.Multiplicity': {
       ...glyphHead('items.armor.glyphs.Multiplicity'),
@@ -340,7 +363,6 @@ export function glyphData() {
     'items.armor.glyphs.Displacement': {
       ...displacementHead,
       levels: displaced,
-      cells: openCells(),
     },
     'items.armor.glyphs.Entanglement': {
       ...glyphHead('items.armor.glyphs.Entanglement'),

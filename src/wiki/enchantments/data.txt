@@ -403,7 +403,7 @@
         },
         {
           "level": 1,
-          "healShare": 0.42833333333333334
+          "healShare": 0.42857142857142855
         },
         {
           "level": 2,
@@ -411,7 +411,7 @@
         },
         {
           "level": 3,
-          "healShare": 0.555
+          "healShare": 0.5555555555555556
         },
         {
           "level": 4,
@@ -419,7 +419,7 @@
         },
         {
           "level": 5,
-          "healShare": 0.6358333333333334
+          "healShare": 0.6363636363636364
         },
         {
           "level": 6,
@@ -427,11 +427,11 @@
         },
         {
           "level": 7,
-          "healShare": 0.6916666666666667
+          "healShare": 0.6923076923076923
         },
         {
           "level": 8,
-          "healShare": 0.7141666666666666
+          "healShare": 0.7142857142857143
         },
         {
           "level": 9,
@@ -549,7 +549,9 @@
         "period": 0.6
       },
       "immune": [],
-      "partly": [],
+      "partly": [
+        "actors.mobs.Shaman"
+      ],
       "levels": [
         {
           "level": 0,
@@ -631,47 +633,47 @@
       "levels": [
         {
           "level": 0,
-          "chance": 0.344
+          "chance": 0.3501
         },
         {
           "level": 1,
-          "chance": 0.4567
+          "chance": 0.4863
         },
         {
           "level": 2,
-          "chance": 0.5413
+          "chance": 0.571
         },
         {
           "level": 3,
-          "chance": 0.6087
+          "chance": 0.6285
         },
         {
           "level": 4,
-          "chance": 0.6467
+          "chance": 0.6707
         },
         {
           "level": 5,
-          "chance": 0.6787
+          "chance": 0.7029
         },
         {
           "level": 6,
-          "chance": 0.7033
+          "chance": 0.7285
         },
         {
           "level": 7,
-          "chance": 0.7213
+          "chance": 0.7493
         },
         {
           "level": 8,
-          "chance": 0.7413
+          "chance": 0.7665
         },
         {
           "level": 9,
-          "chance": 0.756
+          "chance": 0.7811
         },
         {
           "level": 10,
-          "chance": 0.766
+          "chance": 0.7936
         }
       ],
       "picks": [
@@ -794,61 +796,192 @@
       },
       "immune": [],
       "partly": [],
-      "levels": [
+      "scenes": [
         {
-          "level": 0,
-          "chance": 0.35,
-          "extra": 3
+          "weapon": "items.weapon.melee.ShortSword",
+          "foe": null,
+          "armor": 0,
+          "levels": [
+            {
+              "level": 0,
+              "chance": 0.3285,
+              "extra": 2.9
+            },
+            {
+              "level": 1,
+              "chance": 0.4295,
+              "extra": 2.9
+            },
+            {
+              "level": 2,
+              "chance": 0.464,
+              "extra": 2.9
+            },
+            {
+              "level": 3,
+              "chance": 0.4775,
+              "extra": 2.9
+            },
+            {
+              "level": 4,
+              "chance": 0.483,
+              "extra": 2.9
+            },
+            {
+              "level": 5,
+              "chance": 0.4835,
+              "extra": 2.9
+            },
+            {
+              "level": 6,
+              "chance": 0.4835,
+              "extra": 2.9
+            },
+            {
+              "level": 7,
+              "chance": 0.4835,
+              "extra": 2.9
+            },
+            {
+              "level": 8,
+              "chance": 0.4835,
+              "extra": 2.9
+            },
+            {
+              "level": 9,
+              "chance": 0.4835,
+              "extra": 2.9
+            },
+            {
+              "level": 10,
+              "chance": 0.4835,
+              "extra": 2.9
+            }
+          ]
         },
         {
-          "level": 1,
-          "chance": 0.4435,
-          "extra": 3
+          "weapon": "items.weapon.melee.WarHammer",
+          "foe": null,
+          "armor": 0,
+          "levels": [
+            {
+              "level": 0,
+              "chance": 0.3945,
+              "extra": 4.6
+            },
+            {
+              "level": 1,
+              "chance": 0.5465,
+              "extra": 6
+            },
+            {
+              "level": 2,
+              "chance": 0.627,
+              "extra": 7.2
+            },
+            {
+              "level": 3,
+              "chance": 0.6855,
+              "extra": 8.5
+            },
+            {
+              "level": 4,
+              "chance": 0.7235,
+              "extra": 9.8
+            },
+            {
+              "level": 5,
+              "chance": 0.749,
+              "extra": 11.2
+            },
+            {
+              "level": 6,
+              "chance": 0.7705,
+              "extra": 12.5
+            },
+            {
+              "level": 7,
+              "chance": 0.783,
+              "extra": 13.9
+            },
+            {
+              "level": 8,
+              "chance": 0.8,
+              "extra": 15.3
+            },
+            {
+              "level": 9,
+              "chance": 0.817,
+              "extra": 16.5
+            },
+            {
+              "level": 10,
+              "chance": 0.822,
+              "extra": 18.1
+            }
+          ]
         },
         {
-          "level": 2,
-          "chance": 0.482,
-          "extra": 3
-        },
-        {
-          "level": 3,
-          "chance": 0.495,
-          "extra": 3
-        },
-        {
-          "level": 4,
-          "chance": 0.4995,
-          "extra": 3
-        },
-        {
-          "level": 5,
-          "chance": 0.501,
-          "extra": 3
-        },
-        {
-          "level": 6,
-          "chance": 0.5015,
-          "extra": 3
-        },
-        {
-          "level": 7,
-          "chance": 0.5015,
-          "extra": 3
-        },
-        {
-          "level": 8,
-          "chance": 0.5015,
-          "extra": 3
-        },
-        {
-          "level": 9,
-          "chance": 0.5015,
-          "extra": 3
-        },
-        {
-          "level": 10,
-          "chance": 0.5015,
-          "extra": 3
+          "weapon": "items.weapon.melee.ShortSword",
+          "foe": "actors.mobs.Golem",
+          "armor": 12,
+          "levels": [
+            {
+              "level": 0,
+              "chance": 0.799,
+              "extra": 4.7
+            },
+            {
+              "level": 1,
+              "chance": 0.8545,
+              "extra": 5.8
+            },
+            {
+              "level": 2,
+              "chance": 0.8755,
+              "extra": 6.4
+            },
+            {
+              "level": 3,
+              "chance": 0.8805,
+              "extra": 6.7
+            },
+            {
+              "level": 4,
+              "chance": 0.8835,
+              "extra": 7
+            },
+            {
+              "level": 5,
+              "chance": 0.8845,
+              "extra": 7.2
+            },
+            {
+              "level": 6,
+              "chance": 0.8845,
+              "extra": 7.3
+            },
+            {
+              "level": 7,
+              "chance": 0.8845,
+              "extra": 7.3
+            },
+            {
+              "level": 8,
+              "chance": 0.8845,
+              "extra": 7.4
+            },
+            {
+              "level": 9,
+              "chance": 0.8845,
+              "extra": 7.4
+            },
+            {
+              "level": 10,
+              "chance": 0.8845,
+              "extra": 7.4
+            }
+          ]
         }
       ]
     },
@@ -1133,7 +1266,11 @@
         "min": 5,
         "max": 7.5
       },
-      "burnTurns": 8
+      "burnTurns": 8,
+      "elemental": {
+        "min": 1,
+        "max": 43
+      }
     },
     "items.armor.glyphs.Multiplicity": {
       "share": 0.09090909090909091,
@@ -1207,7 +1344,9 @@
         "period": 1
       },
       "immune": [],
-      "partly": [],
+      "partly": [
+        "actors.mobs.Shaman"
+      ],
       "harm": {
         "selfDamage": true,
         "selfStatus": [],
@@ -1278,7 +1417,7 @@
         "moves": false,
         "gold": 0,
         "hungerTurns": 36,
-        "healed": 239,
+        "healed": 144143,
         "freezes": false
       },
       "levels": [
@@ -1489,50 +1628,203 @@
       "levels": [
         {
           "level": 0,
-          "chance": 0.735
+          "tries": 5,
+          "chances": [
+            {
+              "cells": 25,
+              "chance": 0.1163
+            },
+            {
+              "cells": 50,
+              "chance": 0.2214
+            },
+            {
+              "cells": 100,
+              "chance": 0.4018
+            }
+          ]
         },
         {
           "level": 1,
-          "chance": 0.9275
+          "tries": 10,
+          "chances": [
+            {
+              "cells": 25,
+              "chance": 0.219
+            },
+            {
+              "cells": 50,
+              "chance": 0.3938
+            },
+            {
+              "cells": 100,
+              "chance": 0.6421
+            }
+          ]
         },
         {
           "level": 2,
-          "chance": 0.97
+          "tries": 15,
+          "chances": [
+            {
+              "cells": 25,
+              "chance": 0.3098
+            },
+            {
+              "cells": 50,
+              "chance": 0.5281
+            },
+            {
+              "cells": 100,
+              "chance": 0.7859
+            }
+          ]
         },
         {
           "level": 3,
-          "chance": 0.9925
+          "tries": 20,
+          "chances": [
+            {
+              "cells": 25,
+              "chance": 0.39
+            },
+            {
+              "cells": 50,
+              "chance": 0.6326
+            },
+            {
+              "cells": 100,
+              "chance": 0.8719
+            }
+          ]
         },
         {
           "level": 4,
-          "chance": 0.9975
+          "tries": 25,
+          "chances": [
+            {
+              "cells": 25,
+              "chance": 0.4609
+            },
+            {
+              "cells": 50,
+              "chance": 0.7139
+            },
+            {
+              "cells": 100,
+              "chance": 0.9234
+            }
+          ]
         },
         {
           "level": 5,
-          "chance": 1
+          "tries": 30,
+          "chances": [
+            {
+              "cells": 25,
+              "chance": 0.5236
+            },
+            {
+              "cells": 50,
+              "chance": 0.7773
+            },
+            {
+              "cells": 100,
+              "chance": 0.9542
+            }
+          ]
         },
         {
           "level": 6,
-          "chance": 1
+          "tries": 35,
+          "chances": [
+            {
+              "cells": 25,
+              "chance": 0.579
+            },
+            {
+              "cells": 50,
+              "chance": 0.8266
+            },
+            {
+              "cells": 100,
+              "chance": 0.9726
+            }
+          ]
         },
         {
           "level": 7,
-          "chance": 1
+          "tries": 40,
+          "chances": [
+            {
+              "cells": 25,
+              "chance": 0.6279
+            },
+            {
+              "cells": 50,
+              "chance": 0.865
+            },
+            {
+              "cells": 100,
+              "chance": 0.9836
+            }
+          ]
         },
         {
           "level": 8,
-          "chance": 1
+          "tries": 45,
+          "chances": [
+            {
+              "cells": 25,
+              "chance": 0.6712
+            },
+            {
+              "cells": 50,
+              "chance": 0.8949
+            },
+            {
+              "cells": 100,
+              "chance": 0.9902
+            }
+          ]
         },
         {
           "level": 9,
-          "chance": 1
+          "tries": 50,
+          "chances": [
+            {
+              "cells": 25,
+              "chance": 0.7094
+            },
+            {
+              "cells": 50,
+              "chance": 0.9182
+            },
+            {
+              "cells": 100,
+              "chance": 0.9941
+            }
+          ]
         },
         {
           "level": 10,
-          "chance": 1
+          "tries": 55,
+          "chances": [
+            {
+              "cells": 25,
+              "chance": 0.7432
+            },
+            {
+              "cells": 50,
+              "chance": 0.9363
+            },
+            {
+              "cells": 100,
+              "chance": 0.9965
+            }
+          ]
         }
-      ],
-      "cells": 241
+      ]
     },
     "items.armor.glyphs.Entanglement": {
       "share": 0.09090909090909091,
@@ -1670,7 +1962,8 @@
   ],
   "classArmor": {
     "extraBlock": 0,
-    "gold": 6
+    "gold": 6,
+    "level": 0
   },
   "upgradeLoss": [
     {
@@ -2301,7 +2594,11 @@
       "condition": {
         "draft": "enchantments",
         "key": "whenHeroHit",
-        "params": {}
+        "params": {
+          "statue": {
+            "entry": "actors.mobs.Statue"
+          }
+        }
       },
       "strength": null,
       "byLevel": [

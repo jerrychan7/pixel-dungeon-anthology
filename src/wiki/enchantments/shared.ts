@@ -10,13 +10,18 @@ import { Paralysis as ParalysisBuff } from '@logic/actors/buffs/Paralysis';
 import { Terror } from '@logic/actors/buffs/Terror';
 import { Char } from '@logic/actors/Char';
 import { Poison as PoisonBuff } from '@logic/actors/buffs/Poison';
+import { Slow } from '@logic/actors/buffs/Slow';
+import { Luck } from '@logic/items/weapon/enchantments/Luck';
+import { Electricity } from '@logic/levels/traps/LightningTrap';
 import { Glyph } from '@logic/items/armor/Armor';
 import { Death } from '@logic/items/weapon/enchantments/Death';
 import { Fire } from '@logic/items/weapon/enchantments/Fire';
+import { ShortSword } from '@logic/items/weapon/melee/ShortSword';
 import { Enchantment } from '@logic/items/weapon/Weapon';
 import { ANCHORS } from '../core/anchors';
 import { objectOf } from '../core/game';
-import { openScene } from '../core/scene';
+import { putTarget, type Target, upgradeTo } from '../core/measure';
+import { openScene, type Scene } from '../core/scene';
 import type { EntryId, Range } from '../core/types';
 import { ChoiceRandom, withRandom } from '../core/random';
 import { observe } from '../core/walk';
@@ -24,8 +29,8 @@ import { observe } from '../core/walk';
 /** 交给刻印的伤害，以及电击、电势两处例子里这一击的伤害。 */
 export const HIT = 20;
 
-/** 生命上限取得很大，按比例的数值不受取整影响。 */
-export const BIG_HEALTH = 1200;
+/** 生命上限取得很大，而且能被 6 到 16 的每个整数整除，按比例的数值不受取整影响。 */
+export const BIG_HEALTH = 720_720;
 
 /** 抽样得到的概率只留四位小数。 */
 export const rounded = (p: number): number => Math.round(p * 10_000) / 10_000;
@@ -96,17 +101,63 @@ export function firstDrawChance<S>(prepare: () => S, act: (scene: S) => boolean)
   return (n - low) / n;
 }
 
+export function enchantment(id: EnchantmentKey): Enchantment {
+  const made = objectOf(id);
+  if (!(made instanceof Enchantment)) {
+    throw new TypeError(`${id} 不是附魔。`);
+  }
+  return made;
+}
+
+export interface Duel {
+  readonly scene: Scene;
+  readonly weapon: ShortSword;
+  readonly target: Target;
+}
+
+/** 拿着短剑的英雄和身边的靶子。 */
+export function duel(level: number): Duel {
+  const scene = openScene();
+  const weapon = upgradeTo(new ShortSword(), level);
+  scene.hero.belongings.weapon = weapon;
+  // 力量正好够用，伤害里没有多出力量的那一份。
+  scene.hero.STRValue = weapon.STR;
+  return { scene, weapon, target: putTarget(scene, 1) };
+}
+
+export const strike = (
+  id: EnchantmentKey,
+  { scene, weapon, target }: Duel,
+  damage: number,
+): boolean => enchantment(id).proc(weapon, scene.hero, target, damage);
+
+// 附魔触发与否和场面无关，一个场面用到底。
+export function triggerChance(id: EnchantmentKey, level: number): number {
+  const at = duel(level);
+  return firstDrawChance(
+    () => at,
+    () => strike(id, at, HIT),
+  );
+}
+
 const FOES: readonly EntryId[] = Object.entries(ANCHORS)
   .filter(([, [page]]) => page === 'monsters' || page === 'bosses')
   .map(([id]) => id);
 
-/** 效果靠这些类起作用：伤害按来源的类查抗性和免疫，状态按状态的类查免疫。 */
-const EFFECTS: Partial<Record<EnchantmentKey | GlyphKey, readonly unknown[]>> = {
+/**
+ * 对别人造成效果时用到的类。测试里真的调用很多次，核对这张表和实际的伤害来源、状态一致。
+ * 效果靠这些类起作用：伤害按来源的类查抗性和免疫，状态按状态的类查免疫。
+ */
+export const EFFECTS: Partial<Record<EnchantmentKey | GlyphKey, readonly unknown[]>> = {
   'items.weapon.enchantments.Fire': [Fire, Burning],
   'items.weapon.enchantments.Poison': [PoisonBuff],
   'items.weapon.enchantments.Death': [Death],
   'items.weapon.enchantments.Paralysis': [ParalysisBuff],
   'items.weapon.enchantments.Horror': [Terror],
+  'items.weapon.enchantments.Slowness': [Slow],
+  'items.weapon.enchantments.Shock': [Electricity],
+  'items.weapon.enchantments.Luck': [Luck],
+  'items.armor.glyphs.Potential': [Electricity],
   'items.armor.glyphs.Affection': [Charm],
   'items.armor.glyphs.AntiEntropy': [Frost],
   'items.armor.glyphs.Stench': [ToxicGas],

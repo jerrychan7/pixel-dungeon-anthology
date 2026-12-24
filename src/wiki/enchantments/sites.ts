@@ -25,7 +25,7 @@ export const sites: SiteTable = {
     'Bounce.proc: Random.Int(level + 5)': { read: 'chance' },
   },
   'items/armor/glyphs/Displacement.ts': {
-    'Displacement.proc: Random.Int(LevelGrid.LENGTH)': { read: 'chance' },
+    'Displacement.proc: Random.Int(LevelGrid.LENGTH)': { read: 'tries' },
   },
   'items/armor/glyphs/Entanglement.ts': {
     'Entanglement.proc: Random.Int(4)': { read: 'chance' },
@@ -113,7 +113,7 @@ export const sites: SiteTable = {
       skip: '连锁到哪个相邻角色是随机的，页面只说跳到旁边',
     },
     'Shock.hit: Random.Int(Math.trunc(damage / 2), damage)': {
-      skip: '连锁的伤害大约是上一次的一半或更多，句子里写明',
+      skip: '连锁的伤害不少于上一跳的一半、比上一跳小，句子里写明',
     },
   },
   'items/weapon/enchantments/Slowness.ts': {

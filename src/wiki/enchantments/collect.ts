@@ -1,70 +1,33 @@
 // 附魔和刻印的取数：对强化等级 0 到 10 试调用 proc，记下触发的概率和效果。
-// 位移刻印、幸运附魔、不稳定附魔的分支走不完，用固定种子抽样。
+// 幸运附魔和不稳定附魔的取数在 picks.ts。
 
 import { enchantmentChances } from '@content/enchantments';
 import { Poison as PoisonBuff } from '@logic/actors/buffs/Poison';
 import { ClothArmor } from '@logic/items/armor/ClothArmor';
 import { Fire } from '@logic/items/weapon/enchantments/Fire';
 import { ShortSword } from '@logic/items/weapon/melee/ShortSword';
-import { Enchantment } from '@logic/items/weapon/Weapon';
-import { objectOf } from '../core/game';
-import { buffsOn, putTarget, type Target, UPGRADE_LEVELS, upgradeTo } from '../core/measure';
-import { openScene, type Scene } from '../core/scene';
+import { buffsOn, UPGRADE_LEVELS, upgradeTo } from '../core/measure';
+import { openScene } from '../core/scene';
 import type { BuffSource, EntryId, Range, TextRef } from '../core/types';
 import { ChoiceRandom, withRandom } from '../core/random';
-import { chanceThat, observe, sample, walk } from '../core/walk';
+import { chanceThat, observe, walk } from '../core/walk';
+import { instability, luckScenes } from './picks';
 import {
   HIT,
   BIG_HEALTH,
-  rounded,
   type EnchantmentKey,
   glowOf,
   shareOf,
-  firstDrawChance,
+  duel,
+  enchantment,
+  strike,
+  triggerChance,
   exactly,
   against,
 } from './shared';
 import { armorRows, classArmor, glyphData } from './glyphs';
 
 export const EXAMPLE_HITS: readonly number[] = [10, HIT, 40];
-
-const RUNS = { luck: 2000, instability: 1500 };
-
-function enchantment(id: EnchantmentKey): Enchantment {
-  const made = objectOf(id);
-  if (!(made instanceof Enchantment)) {
-    throw new TypeError(`${id} 不是附魔。`);
-  }
-  return made;
-}
-
-interface Duel {
-  readonly scene: Scene;
-  readonly weapon: ShortSword;
-  readonly target: Target;
-}
-
-/** 拿着短剑的英雄和身边的靶子。 */
-function duel(level: number): Duel {
-  const scene = openScene();
-  const weapon = upgradeTo(new ShortSword(), level);
-  scene.hero.belongings.weapon = weapon;
-  // 力量正好够用，伤害里没有多出力量的那一份。
-  scene.hero.STRValue = weapon.STR;
-  return { scene, weapon, target: putTarget(scene, 1) };
-}
-
-const strike = (id: EnchantmentKey, { scene, weapon, target }: Duel, damage: number): boolean =>
-  enchantment(id).proc(weapon, scene.hero, target, damage);
-
-// 附魔触发与否和场面无关，一个场面用到底。
-function triggerChance(id: EnchantmentKey, level: number): number {
-  const at = duel(level);
-  return firstDrawChance(
-    () => at,
-    () => strike(id, at, HIT),
-  );
-}
 
 /** 触发那一次里 Float 的两个参数。 */
 function floatRange(id: EnchantmentKey, level: number): Range {
@@ -174,40 +137,6 @@ function tempering(level: number) {
   return { level, chance: 1, restored };
 }
 
-function luck(level: number) {
-  const at = duel(level);
-  const result = sample(
-    () => {
-      at.target.hits.length = 0;
-      at.target.HP = at.target.HT;
-      return at;
-    },
-    () => {
-      strike('items.weapon.enchantments.Luck', at, at.scene.hero.damageRoll());
-      return at.target.taken();
-    },
-    { runs: RUNS.luck },
-  );
-  const chance = chanceThat(result, (n) => n > 0);
-  const sum = result.outcomes.reduce((total, { value, p }) => total + value * p, 0);
-  return { level, chance: rounded(chance), extra: chance === 0 ? 0 : Math.round(sum / chance) };
-}
-
-function instability(level: number) {
-  const at = duel(level);
-  at.scene.hero.HT = 30;
-  const result = sample(
-    () => {
-      at.scene.hero.HP = 10;
-      at.target.HP = at.target.HT;
-      return at;
-    },
-    () => strike('items.weapon.enchantments.Instability', at, HIT),
-    { runs: RUNS.instability },
-  );
-  return { level, chance: rounded(chanceThat(result, (hit) => hit)) };
-}
-
 function horror() {
   const at = duel(0);
   const onMob = observe(
@@ -296,7 +225,13 @@ function source(
     turns: first.turns,
     chance: first.chance,
     sampled: false,
-    condition: condition === null ? null : ref(condition),
+    condition:
+      condition === null
+        ? null
+        : ref(
+            condition,
+            condition === 'whenHeroHit' ? { statue: { entry: 'actors.mobs.Statue' } } : {},
+          ),
     strength: first.strength,
     byLevel: same ? null : rows,
   };
@@ -316,6 +251,7 @@ const chances = (id: EnchantmentKey) =>
   UPGRADE_LEVELS.map((level) => ({ level, chance: triggerChance(id, level) }));
 
 function enchantmentData() {
+  const scenes = luckScenes();
   const slow = 'items.weapon.enchantments.Slowness';
   const paralysis = 'items.weapon.enchantments.Paralysis';
   const unstable = 'items.weapon.enchantments.Instability';
@@ -350,10 +286,7 @@ function enchantmentData() {
     },
     'items.weapon.enchantments.Instability': {
       ...enchantmentHead(unstable),
-      levels: UPGRADE_LEVELS.map(instability),
-      picks: enchantmentChances
-        .filter(({ id }) => id !== unstable)
-        .map(({ id }) => ({ pick: id, share: shareOf(enchantmentChances, id, unstable) })),
+      ...instability(scenes),
     },
     'items.weapon.enchantments.Horror': {
       ...enchantmentHead('items.weapon.enchantments.Horror'),
@@ -362,7 +295,7 @@ function enchantmentData() {
     },
     'items.weapon.enchantments.Luck': {
       ...enchantmentHead('items.weapon.enchantments.Luck'),
-      levels: UPGRADE_LEVELS.map(luck),
+      scenes,
     },
     'items.weapon.enchantments.Tempering': {
       ...enchantmentHead('items.weapon.enchantments.Tempering'),
