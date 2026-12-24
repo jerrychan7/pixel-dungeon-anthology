@@ -1,0 +1,756 @@
+{
+  "hero": {
+    "levels": [
+      {
+        "level": 1,
+        "need": 10,
+        "total": 0,
+        "health": 20
+      },
+      {
+        "level": 2,
+        "need": 15,
+        "total": 10,
+        "health": 25
+      },
+      {
+        "level": 3,
+        "need": 20,
+        "total": 25,
+        "health": 30
+      },
+      {
+        "level": 4,
+        "need": 25,
+        "total": 45,
+        "health": 35
+      },
+      {
+        "level": 5,
+        "need": 30,
+        "total": 70,
+        "health": 40
+      },
+      {
+        "level": 6,
+        "need": 35,
+        "total": 100,
+        "health": 45
+      },
+      {
+        "level": 7,
+        "need": 40,
+        "total": 135,
+        "health": 50
+      },
+      {
+        "level": 8,
+        "need": 45,
+        "total": 175,
+        "health": 55
+      },
+      {
+        "level": 9,
+        "need": 50,
+        "total": 220,
+        "health": 60
+      },
+      {
+        "level": 10,
+        "need": 55,
+        "total": 270,
+        "health": 65
+      },
+      {
+        "level": 11,
+        "need": 60,
+        "total": 325,
+        "health": 70
+      },
+      {
+        "level": 12,
+        "need": 65,
+        "total": 385,
+        "health": 75
+      },
+      {
+        "level": 13,
+        "need": 70,
+        "total": 450,
+        "health": 80
+      },
+      {
+        "level": 14,
+        "need": 75,
+        "total": 520,
+        "health": 85
+      },
+      {
+        "level": 15,
+        "need": 80,
+        "total": 595,
+        "health": 90
+      },
+      {
+        "level": 16,
+        "need": 85,
+        "total": 675,
+        "health": 95
+      },
+      {
+        "level": 17,
+        "need": 90,
+        "total": 760,
+        "health": 100
+      },
+      {
+        "level": 18,
+        "need": 95,
+        "total": 850,
+        "health": 105
+      },
+      {
+        "level": 19,
+        "need": 100,
+        "total": 945,
+        "health": 110
+      },
+      {
+        "level": 20,
+        "need": 105,
+        "total": 1045,
+        "health": 115
+      },
+      {
+        "level": 21,
+        "need": 110,
+        "total": 1150,
+        "health": 120
+      },
+      {
+        "level": 22,
+        "need": 115,
+        "total": 1260,
+        "health": 125
+      },
+      {
+        "level": 23,
+        "need": 120,
+        "total": 1375,
+        "health": 130
+      },
+      {
+        "level": 24,
+        "need": 125,
+        "total": 1495,
+        "health": 135
+      },
+      {
+        "level": 25,
+        "need": 130,
+        "total": 1620,
+        "health": 140
+      },
+      {
+        "level": 26,
+        "need": 135,
+        "total": 1750,
+        "health": 145
+      },
+      {
+        "level": 27,
+        "need": 140,
+        "total": 1885,
+        "health": 150
+      },
+      {
+        "level": 28,
+        "need": 145,
+        "total": 2025,
+        "health": 155
+      },
+      {
+        "level": 29,
+        "need": 150,
+        "total": 2170,
+        "health": 160
+      },
+      {
+        "level": 30,
+        "need": 155,
+        "total": 2320,
+        "health": 165
+      }
+    ],
+    "startHealth": [
+      {
+        "heroClass": "WARRIOR",
+        "health": 20
+      },
+      {
+        "heroClass": "MAGE",
+        "health": 20
+      },
+      {
+        "heroClass": "ROGUE",
+        "health": 20
+      },
+      {
+        "heroClass": "HUNTRESS",
+        "health": 15
+      }
+    ],
+    "gain": {
+      "health": 5,
+      "attack": 1,
+      "defense": 1
+    },
+    "start": {
+      "attack": 10,
+      "defense": 5
+    },
+    "awareness": [
+      {
+        "level": 1,
+        "rogue": 0.15,
+        "other": 0.1
+      },
+      {
+        "level": 2,
+        "rogue": 0.2163,
+        "other": 0.1462
+      },
+      {
+        "level": 3,
+        "rogue": 0.2775,
+        "other": 0.19
+      },
+      {
+        "level": 4,
+        "rogue": 0.3339,
+        "other": 0.2316
+      },
+      {
+        "level": 5,
+        "rogue": 0.3859,
+        "other": 0.271
+      },
+      {
+        "level": 6,
+        "rogue": 0.4338,
+        "other": 0.3084
+      },
+      {
+        "level": 7,
+        "rogue": 0.478,
+        "other": 0.3439
+      },
+      {
+        "level": 8,
+        "rogue": 0.5187,
+        "other": 0.3776
+      },
+      {
+        "level": 9,
+        "rogue": 0.5563,
+        "other": 0.4095
+      }
+    ]
+  },
+  "mobs": {
+    "gives": [
+      {
+        "id": "actors.mobs.Rat",
+        "experience": 1,
+        "lastLevel": 5
+      },
+      {
+        "id": "actors.mobs.Albino",
+        "experience": 1,
+        "lastLevel": 5
+      },
+      {
+        "id": "actors.mobs.FetidRat",
+        "experience": 3,
+        "lastLevel": 5
+      },
+      {
+        "id": "actors.mobs.CursePersonification",
+        "experience": 3,
+        "lastLevel": 5
+      },
+      {
+        "id": "actors.mobs.Gnoll",
+        "experience": 2,
+        "lastLevel": 8
+      },
+      {
+        "id": "actors.mobs.Crab",
+        "experience": 3,
+        "lastLevel": 9
+      },
+      {
+        "id": "actors.mobs.Swarm",
+        "experience": 1,
+        "lastLevel": 10
+      },
+      {
+        "id": "actors.mobs.Skeleton",
+        "experience": 5,
+        "lastLevel": 10
+      },
+      {
+        "id": "actors.mobs.Thief",
+        "experience": 5,
+        "lastLevel": 10
+      },
+      {
+        "id": "actors.mobs.Bandit",
+        "experience": 5,
+        "lastLevel": 10
+      },
+      {
+        "id": "actors.mobs.Shaman",
+        "experience": 6,
+        "lastLevel": 14
+      },
+      {
+        "id": "actors.mobs.Bat",
+        "experience": 7,
+        "lastLevel": 15
+      },
+      {
+        "id": "actors.mobs.Brute",
+        "experience": 8,
+        "lastLevel": 15
+      },
+      {
+        "id": "actors.mobs.Shielded",
+        "experience": 8,
+        "lastLevel": 15
+      },
+      {
+        "id": "actors.mobs.Spinner",
+        "experience": 9,
+        "lastLevel": 16
+      },
+      {
+        "id": "actors.mobs.Elemental",
+        "experience": 10,
+        "lastLevel": 20
+      },
+      {
+        "id": "actors.mobs.Monk",
+        "experience": 11,
+        "lastLevel": 21
+      },
+      {
+        "id": "actors.mobs.Senior",
+        "experience": 11,
+        "lastLevel": 21
+      },
+      {
+        "id": "actors.mobs.Warlock",
+        "experience": 11,
+        "lastLevel": 21
+      },
+      {
+        "id": "actors.mobs.Golem",
+        "experience": 12,
+        "lastLevel": 22
+      },
+      {
+        "id": "actors.mobs.Succubus",
+        "experience": 12,
+        "lastLevel": 25
+      },
+      {
+        "id": "actors.mobs.Eye",
+        "experience": 13,
+        "lastLevel": 25
+      },
+      {
+        "id": "actors.mobs.Scorpio",
+        "experience": 14,
+        "lastLevel": 25
+      },
+      {
+        "id": "actors.mobs.Acidic",
+        "experience": 14,
+        "lastLevel": 25
+      },
+      {
+        "id": "actors.mobs.Goo",
+        "experience": 10,
+        "lastLevel": 30
+      },
+      {
+        "id": "actors.mobs.Tengu",
+        "experience": 20,
+        "lastLevel": 30
+      },
+      {
+        "id": "actors.mobs.DM300",
+        "experience": 30,
+        "lastLevel": 30
+      },
+      {
+        "id": "actors.mobs.King",
+        "experience": 40,
+        "lastLevel": 30
+      },
+      {
+        "id": "actors.mobs.Yog",
+        "experience": 50,
+        "lastLevel": 30
+      }
+    ],
+    "none": [
+      "actors.mobs.Statue",
+      "actors.mobs.Piranha",
+      "actors.mobs.Wraith",
+      "actors.mobs.King.Undead",
+      "actors.mobs.Yog.RottingFist",
+      "actors.mobs.Yog.BurningFist",
+      "actors.mobs.Yog.Larva"
+    ],
+    "mimic": [
+      {
+        "depth": 1,
+        "id": "actors.mobs.Mimic",
+        "experience": 2,
+        "lastLevel": 30
+      },
+      {
+        "depth": 6,
+        "id": "actors.mobs.Mimic",
+        "experience": 4,
+        "lastLevel": 30
+      },
+      {
+        "depth": 11,
+        "id": "actors.mobs.Mimic",
+        "experience": 6,
+        "lastLevel": 30
+      },
+      {
+        "depth": 16,
+        "id": "actors.mobs.Mimic",
+        "experience": 8,
+        "lastLevel": 30
+      },
+      {
+        "depth": 21,
+        "id": "actors.mobs.Mimic",
+        "experience": 10,
+        "lastLevel": 30
+      }
+    ]
+  },
+  "lootMargin": 2,
+  "subclasses": {
+    "gladiator": [
+      {
+        "hit": 1,
+        "bonus": 0,
+        "window": 1.1
+      },
+      {
+        "hit": 2,
+        "bonus": 0,
+        "window": 1.1
+      },
+      {
+        "hit": 3,
+        "bonus": 0.2,
+        "window": 1.11
+      },
+      {
+        "hit": 4,
+        "bonus": 0.4,
+        "window": 1.01
+      },
+      {
+        "hit": 5,
+        "bonus": 0.6,
+        "window": 0.91
+      },
+      {
+        "hit": 6,
+        "bonus": 0.8,
+        "window": 0.81
+      },
+      {
+        "hit": 7,
+        "bonus": 1,
+        "window": 0.71
+      },
+      {
+        "hit": 8,
+        "bonus": 1.2,
+        "window": 0.61
+      }
+    ],
+    "berserker": {
+      "fury": 0.4,
+      "bonus": 0.5,
+      "delay": [
+        {
+          "count": 0,
+          "delay": 1
+        },
+        {
+          "count": 1,
+          "delay": 1
+        },
+        {
+          "count": 2,
+          "delay": 0.875
+        },
+        {
+          "count": 3,
+          "delay": 0.8125
+        },
+        {
+          "count": 4,
+          "delay": 0.75
+        },
+        {
+          "count": 5,
+          "delay": 0.6875
+        },
+        {
+          "count": 6,
+          "delay": 0.625
+        },
+        {
+          "count": 7,
+          "delay": 0.5625
+        },
+        {
+          "count": 8,
+          "delay": 0.5
+        }
+      ]
+    },
+    "warlock": {
+      "heal": [
+        {
+          "depth": 1,
+          "health": 1
+        },
+        {
+          "depth": 6,
+          "health": 2
+        },
+        {
+          "depth": 11,
+          "health": 3
+        },
+        {
+          "depth": 16,
+          "health": 4
+        },
+        {
+          "depth": 21,
+          "health": 5
+        }
+      ],
+      "hunger": 10
+    },
+    "battlemage": {
+      "empty": {
+        "extra": 1,
+        "charges": 1
+      },
+      "full": {
+        "extra": 2,
+        "charges": 2
+      }
+    },
+    "assassin": {
+      "damage": 10,
+      "extra": {
+        "min": 1,
+        "max": 9
+      }
+    },
+    "sniper": {
+      "markTime": 1.1,
+      "throwTime": 0.5
+    },
+    "freerunner": {
+      "speed": 0.6,
+      "evasion": 2
+    },
+    "warden": {
+      "bark": 0.3333,
+      "seed": 0.2,
+      "dew": 0.2
+    },
+    "tome": {
+      "turns": 10,
+      "depth": 10
+    }
+  },
+  "upgrade": {
+    "melee": [
+      {
+        "tier": 1,
+        "min": 1,
+        "max": 1,
+        "strength": -1
+      },
+      {
+        "tier": 2,
+        "min": 1,
+        "max": 2,
+        "strength": -1
+      },
+      {
+        "tier": 3,
+        "min": 1,
+        "max": 3,
+        "strength": -1
+      },
+      {
+        "tier": 4,
+        "min": 1,
+        "max": 4,
+        "strength": -1
+      },
+      {
+        "tier": 5,
+        "min": 1,
+        "max": 5,
+        "strength": -1
+      }
+    ],
+    "armor": [
+      {
+        "tier": 1,
+        "block": 1,
+        "strength": -1
+      },
+      {
+        "tier": 2,
+        "block": 2,
+        "strength": -1
+      },
+      {
+        "tier": 3,
+        "block": 3,
+        "strength": -1
+      },
+      {
+        "tier": 4,
+        "block": 4,
+        "strength": -1
+      },
+      {
+        "tier": 5,
+        "block": 5,
+        "strength": -1
+      }
+    ],
+    "boomerang": {
+      "min": 1,
+      "max": 2,
+      "strength": 0
+    },
+    "wand": {
+      "charges": 1,
+      "mostCharges": 9
+    },
+    "ring": {
+      "level": 1
+    },
+    "not": [
+      "items.armor.WarriorArmor",
+      "items.armor.MageArmor",
+      "items.armor.RogueArmor",
+      "items.armor.HuntressArmor",
+      "items.rings.RingOfHaggler",
+      "items.rings.RingOfThorns"
+    ]
+  },
+  "durability": [
+    {
+      "level": 1,
+      "weapon": 75,
+      "boomerang": 120,
+      "armor": 90,
+      "wand": 90,
+      "ring": null
+    },
+    {
+      "level": 2,
+      "weapon": 70,
+      "boomerang": 112,
+      "armor": 84,
+      "wand": 84,
+      "ring": 1400
+    },
+    {
+      "level": 3,
+      "weapon": 65,
+      "boomerang": 104,
+      "armor": 78,
+      "wand": 78,
+      "ring": 1300
+    },
+    {
+      "level": 4,
+      "weapon": 60,
+      "boomerang": 96,
+      "armor": 72,
+      "wand": 72,
+      "ring": 1200
+    },
+    {
+      "level": 5,
+      "weapon": 55,
+      "boomerang": 88,
+      "armor": 66,
+      "wand": 66,
+      "ring": 1100
+    }
+  ],
+  "loss": [
+    {
+      "level": -1,
+      "weapon": 0,
+      "armor": 0
+    },
+    {
+      "level": 0,
+      "weapon": 0,
+      "armor": 0
+    },
+    {
+      "level": 1,
+      "weapon": 0,
+      "armor": 0
+    },
+    {
+      "level": 2,
+      "weapon": 0.5,
+      "armor": 0.5
+    },
+    {
+      "level": 3,
+      "weapon": 0.6667,
+      "armor": 0.6667
+    },
+    {
+      "level": 4,
+      "weapon": 0.75,
+      "armor": 0.75
+    },
+    {
+      "level": 5,
+      "weapon": 0.8,
+      "armor": 0.8
+    }
+  ]
+}

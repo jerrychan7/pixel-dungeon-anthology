@@ -1,0 +1,304 @@
+{
+  "looks": {
+    "wands": 12,
+    "rings": 12
+  },
+  "auto": {
+    "potions": {
+      "kinds": 12,
+      "after": 11
+    },
+    "scrolls": {
+      "kinds": 12,
+      "after": 11
+    },
+    "wands": {
+      "kinds": 12,
+      "after": 11
+    },
+    "rings": {
+      "kinds": 12,
+      "after": 11
+    }
+  },
+  "start": [
+    {
+      "heroClass": "WARRIOR",
+      "known": [
+        "items.potions.PotionOfStrength"
+      ]
+    },
+    {
+      "heroClass": "MAGE",
+      "known": [
+        "items.scrolls.ScrollOfIdentify"
+      ]
+    },
+    {
+      "heroClass": "ROGUE",
+      "known": [
+        "items.scrolls.ScrollOfMagicMapping",
+        "items.rings.RingOfShadows"
+      ]
+    },
+    {
+      "heroClass": "HUNTRESS",
+      "known": []
+    }
+  ],
+  "drinking": [
+    "items.potions.PotionOfHealing",
+    "items.potions.PotionOfExperience",
+    "items.potions.PotionOfToxicGas",
+    "items.potions.PotionOfLiquidFlame",
+    "items.potions.PotionOfStrength",
+    "items.potions.PotionOfParalyticGas",
+    "items.potions.PotionOfLevitation",
+    "items.potions.PotionOfMindVision",
+    "items.potions.PotionOfPurity",
+    "items.potions.PotionOfInvisibility",
+    "items.potions.PotionOfMight",
+    "items.potions.PotionOfFrost"
+  ],
+  "throwing": [
+    {
+      "id": "items.potions.PotionOfHealing",
+      "identified": false,
+      "inGas": false
+    },
+    {
+      "id": "items.potions.PotionOfExperience",
+      "identified": false,
+      "inGas": false
+    },
+    {
+      "id": "items.potions.PotionOfToxicGas",
+      "identified": true,
+      "inGas": true
+    },
+    {
+      "id": "items.potions.PotionOfLiquidFlame",
+      "identified": true,
+      "inGas": true
+    },
+    {
+      "id": "items.potions.PotionOfStrength",
+      "identified": false,
+      "inGas": false
+    },
+    {
+      "id": "items.potions.PotionOfParalyticGas",
+      "identified": true,
+      "inGas": true
+    },
+    {
+      "id": "items.potions.PotionOfLevitation",
+      "identified": false,
+      "inGas": false
+    },
+    {
+      "id": "items.potions.PotionOfMindVision",
+      "identified": false,
+      "inGas": false
+    },
+    {
+      "id": "items.potions.PotionOfPurity",
+      "identified": false,
+      "inGas": true
+    },
+    {
+      "id": "items.potions.PotionOfInvisibility",
+      "identified": false,
+      "inGas": false
+    },
+    {
+      "id": "items.potions.PotionOfMight",
+      "identified": false,
+      "inGas": false
+    },
+    {
+      "id": "items.potions.PotionOfFrost",
+      "identified": true,
+      "inGas": true
+    }
+  ],
+  "reading": [
+    "items.scrolls.ScrollOfIdentify",
+    "items.scrolls.ScrollOfMagicMapping",
+    "items.scrolls.ScrollOfRecharging",
+    "items.scrolls.ScrollOfRemoveCurse",
+    "items.scrolls.ScrollOfTeleportation",
+    "items.scrolls.ScrollOfChallenge",
+    "items.scrolls.ScrollOfTerror",
+    "items.scrolls.ScrollOfLullaby",
+    "items.scrolls.ScrollOfPsionicBlast",
+    "items.scrolls.ScrollOfMirrorImage",
+    "items.scrolls.ScrollOfUpgrade",
+    "items.scrolls.ScrollOfEnchantment"
+  ],
+  "mirrorWithoutRoom": false,
+  "wand": {
+    "uses": 40,
+    "afterOne": {
+      "type": true,
+      "level": false
+    },
+    "fizzle": {
+      "type": true,
+      "level": true
+    }
+  },
+  "ring": {
+    "turns": 200,
+    "rogueKnowsType": true,
+    "rogueKnowsLevel": false,
+    "otherKnowsType": false,
+    "equipShowsCurse": true
+  },
+  "gear": {
+    "weaponHits": 20,
+    "armorHits": 10,
+    "equipShows": {
+      "weaponCurse": true,
+      "weaponLevel": false,
+      "armorCurse": true,
+      "armorLevel": false
+    }
+  },
+  "well": {
+    "wornIdentified": true,
+    "carried": {
+      "curse": true,
+      "level": false
+    }
+  },
+  "found": {
+    "weapon": [
+      {
+        "level": -3,
+        "cursed": true,
+        "chance": 0.0222
+      },
+      {
+        "level": -2,
+        "cursed": true,
+        "chance": 0.0444
+      },
+      {
+        "level": -1,
+        "cursed": true,
+        "chance": 0.1333
+      },
+      {
+        "level": 0,
+        "cursed": false,
+        "chance": 0.6
+      },
+      {
+        "level": 1,
+        "cursed": false,
+        "chance": 0.1333
+      },
+      {
+        "level": 2,
+        "cursed": false,
+        "chance": 0.0444
+      },
+      {
+        "level": 3,
+        "cursed": false,
+        "chance": 0.0222
+      }
+    ],
+    "armor": [
+      {
+        "level": -3,
+        "cursed": true,
+        "chance": 0.0222
+      },
+      {
+        "level": -2,
+        "cursed": true,
+        "chance": 0.0444
+      },
+      {
+        "level": -1,
+        "cursed": true,
+        "chance": 0.1333
+      },
+      {
+        "level": 0,
+        "cursed": false,
+        "chance": 0.6
+      },
+      {
+        "level": 1,
+        "cursed": false,
+        "chance": 0.1333
+      },
+      {
+        "level": 2,
+        "cursed": false,
+        "chance": 0.0444
+      },
+      {
+        "level": 3,
+        "cursed": false,
+        "chance": 0.0222
+      }
+    ],
+    "ring": [
+      {
+        "level": -2,
+        "cursed": true,
+        "chance": 0.15
+      },
+      {
+        "level": -1,
+        "cursed": true,
+        "chance": 0.15
+      },
+      {
+        "level": 1,
+        "cursed": false,
+        "chance": 0.35
+      },
+      {
+        "level": 2,
+        "cursed": false,
+        "chance": 0.35
+      }
+    ],
+    "wand": [
+      {
+        "level": 0,
+        "cursed": false,
+        "chance": 0.5
+      },
+      {
+        "level": 1,
+        "cursed": false,
+        "chance": 0.425
+      },
+      {
+        "level": 2,
+        "cursed": false,
+        "chance": 0.075
+      }
+    ]
+  },
+  "degraded": {
+    "weapon": {
+      "tier": 3,
+      "min": -1,
+      "max": -3,
+      "strength": 1
+    },
+    "armor": {
+      "tier": 3,
+      "block": -3,
+      "strength": 1
+    },
+    "accuracy": 0.51
+  }
+}
