@@ -17,5 +17,6 @@ export default {
     edits: [['שחק', 'משחק']],
     reason: '改成不分性别、通顺的说法',
   },
+  'PixelDungeon.wiki': { own: '自译，未经母语者审校' },
   'PixelDungeon.portedFrom': { own: '自译，未经母语者审校' },
 } satisfies TranslationSources<typeof en>;

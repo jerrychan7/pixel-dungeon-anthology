@@ -17,6 +17,7 @@ export default {
   PixelDungeon: {
     name: 'Pixel Dungeon',
     play: 'Oyna',
+    wiki: 'Wiki',
     portedFrom: '{game} sürümünden uyarlandı',
   },
 } satisfies Translation<typeof en, 'tr'>;

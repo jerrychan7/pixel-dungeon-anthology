@@ -38,11 +38,17 @@ const TEXTS: Readonly<Record<string, () => string>> = {
   licenses: () => t('Hub.licenses'),
   pixelDungeonName: () => t('PixelDungeon.name'),
   play: () => t('PixelDungeon.play'),
+  wiki: () => t('PixelDungeon.wiki'),
   portedFrom: () =>
     t('PixelDungeon.portedFrom', {
       game: `${GAME_INFO.name} ${GAME_INFO.originalVersion}`,
     }),
 };
+
+/** 原版 wiki 首页的地址，相对首页。和 src/wiki/core/pages.ts 的 pagePath 一致，check:subpath 点进去核对。 */
+export function wikiHref(code: string): string {
+  return code === 'en' || code === 'test' ? 'wiki/original/' : `wiki/original/${code}/`;
+}
 
 /** 内容宽度按这么多个原版像素算界面倍数：标题横幅宽 128，两边留边。 */
 const DESIGN_WIDTH = 150;
@@ -103,6 +109,7 @@ export function startHub(): () => void {
   const button = find<HTMLButtonElement>('.hub-lang');
   const dialog = find<HTMLDialogElement>('.hub-languages');
   const list = find<HTMLElement>('.hub-list');
+  const wiki = find<HTMLAnchorElement>('.hub-wiki');
   const description = find<HTMLMetaElement>('meta[name="description"]');
   const aborted = new AbortController();
   const { signal } = aborted;
@@ -130,6 +137,7 @@ export function startHub(): () => void {
         element.textContent = text();
       }
     }
+    wiki.href = wikiHref(shownLanguage());
     document.title = t('Hub.pageTitle');
     description.content = t('Hub.description');
     // 看不懂当前语言的玩家也要认得出语言按钮，所以名称里带上英文。

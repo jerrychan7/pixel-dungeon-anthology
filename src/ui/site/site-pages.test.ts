@@ -23,6 +23,7 @@ const SHOWN: Readonly<Record<string, string>> = {
   licenses: en.Hub.licenses,
   pixelDungeonName: en.PixelDungeon.name,
   play: en.PixelDungeon.play,
+  wiki: en.PixelDungeon.wiki,
   portedFrom: en.PixelDungeon.portedFrom.replace('{game}', 'Pixel Dungeon __PORTED_VERSION__'),
 };
 

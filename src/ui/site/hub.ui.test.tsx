@@ -120,6 +120,7 @@ test('在列表里选语言，存进和游戏共用的设置', async () => {
   expect(element('h1').textContent).toBe('像素地牢合集·网页版');
   expect(element('[data-t="play"]').textContent).toBe('开始');
   expect(element('a[href="original/"]').textContent).toBe('开始');
+  expect(element('.hub-wiki').getAttribute('href')).toBe('wiki/original/zh-Hans/');
   expect(element('.hub-lang').getAttribute('aria-label')).toBe('语言 (Language)');
 });
 

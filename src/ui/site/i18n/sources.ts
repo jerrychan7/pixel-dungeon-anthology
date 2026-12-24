@@ -15,5 +15,6 @@ export const sources = {
   'Hub.unofficial': { own: '本项目自己写的文字' },
   'PixelDungeon.name': { own: '原版没有这句话：本项目加的无障碍名称' },
   'PixelDungeon.play': ['scenes/TitleScene', 'TXT_PLAY'],
+  'PixelDungeon.wiki': { own: '原版没有内置 wiki' },
   'PixelDungeon.portedFrom': { own: '本项目自己写的文字' },
 } satisfies JavaSources<typeof en>;

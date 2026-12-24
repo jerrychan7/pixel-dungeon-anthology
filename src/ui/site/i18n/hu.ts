@@ -17,6 +17,7 @@ export default {
   PixelDungeon: {
     name: 'Pixel Dungeon',
     play: 'Játék',
+    wiki: 'Wiki',
     portedFrom: 'A {game} átirata',
   },
 } satisfies Translation<typeof en, 'hu'>;

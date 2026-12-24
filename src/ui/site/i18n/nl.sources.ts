@@ -13,5 +13,6 @@ export default {
   'Hub.unofficial': { own: '自译，未经母语者审校' },
   'PixelDungeon.name': { own: '自译，未经母语者审校' },
   'PixelDungeon.play': { own: '按术语对照表统一用词，和上游译法不同；自译，未经母语者审校' },
+  'PixelDungeon.wiki': { own: '自译，未经母语者审校' },
   'PixelDungeon.portedFrom': { own: '自译，未经母语者审校' },
 } satisfies TranslationSources<typeof en>;

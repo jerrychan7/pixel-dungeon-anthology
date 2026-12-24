@@ -17,5 +17,6 @@ export default {
     edits: [['ра', 'уля']],
     reason: '对照英文复查后修改：«граць» — пра музыку, не пра гульню',
   },
+  'PixelDungeon.wiki': { own: '自译，未经母语者审校' },
   'PixelDungeon.portedFrom': { own: '自译，未经母语者审校' },
 } satisfies TranslationSources<typeof en>;

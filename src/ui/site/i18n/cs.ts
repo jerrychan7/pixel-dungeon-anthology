@@ -16,6 +16,7 @@ export default {
   PixelDungeon: {
     name: 'Pixel Dungeon',
     play: 'Hra',
+    wiki: 'Wiki',
     portedFrom: 'Portováno z {game}',
   },
 } satisfies Translation<typeof en, 'cs'>;

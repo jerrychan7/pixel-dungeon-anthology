@@ -17,6 +17,7 @@ export const en = {
   PixelDungeon: {
     name: 'Pixel Dungeon',
     play: 'Play',
+    wiki: 'Wiki',
     portedFrom: 'Ported from {game}',
   },
 } as const;

@@ -17,6 +17,7 @@ export default {
   PixelDungeon: {
     name: '픽셀 던전',
     play: '시작',
+    wiki: '위키',
     portedFrom: '{game}에서 이식',
   },
 } satisfies Translation<typeof en, 'ko'>;

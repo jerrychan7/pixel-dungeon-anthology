@@ -13,5 +13,6 @@ export default {
   'Hub.unofficial': { own: '自译，未经母语者审校' },
   'PixelDungeon.name': { own: '自译，未经母语者审校' },
   'PixelDungeon.play': ['shattered', 'scenes.titlescene.play'],
+  'PixelDungeon.wiki': { own: '本项目自写的文字' },
   'PixelDungeon.portedFrom': { own: '自译，未经母语者审校' },
 } satisfies TranslationSources<typeof en>;
