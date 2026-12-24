@@ -7,6 +7,8 @@ import { type Html, type HtmlValue, html, percent, range, table } from '../core/
 import { itemOf } from '../core/game';
 import { itemSprite } from '../core/png';
 import { capitalizeShown } from '@shared/i18n';
+import { Challenges } from '@content/Challenges';
+import { t as levelText } from '@logic/levels/i18n';
 import { anchorOf } from '../core/context';
 import { type collect, type Effect, type Entry, IDS } from './collect';
 
@@ -61,7 +63,73 @@ const LINKS: Readonly<Record<string, string>> = {
   herbalArmor: 'plants.Earthroot.Armor',
   light: 'actors.buffs.Light',
   paralysis: 'actors.buffs.Paralysis',
+  rat: 'actors.mobs.Rat',
+  gnoll: 'actors.mobs.Gnoll',
+  crab: 'actors.mobs.Crab',
+  wraith: 'actors.mobs.Wraith',
+  shopkeeper: 'actors.mobs.npcs.Shopkeeper',
+  keyring: 'items.bags.Keyring',
+  ankh: 'items.Ankh',
+  rotberry: 'plants.Rotberry.Seed',
+  ring: 'items.rings.RingOfHerbalism',
+  firstFloor: 'floors.1',
+  vialFloor: 'floors.3',
+  floor10: 'floors.10',
+  floor15: 'floors.15',
+  floor20: 'floors.20',
+  floor21: 'floors.21',
+  floor25: 'floors.25',
 };
+
+// 从游戏词条取的名字，跟着当前语言变。
+function names(): Record<string, string> {
+  const challenge = (mask: number): string => {
+    const name = Challenges.NAMES[Challenges.MASKS.indexOf(mask)];
+    if (name === undefined) {
+      throw new Error(`没有挑战 ${mask}。`);
+    }
+    return name;
+  };
+  return {
+    warrior: capitalizeShown(HeroClass.title('WARRIOR')),
+    mage: capitalizeShown(HeroClass.title('MAGE')),
+    rogue: capitalizeShown(HeroClass.title('ROGUE')),
+    warden: capitalizeShown(HeroSubClass.title('WARDEN')),
+    berserker: capitalizeShown(HeroSubClass.title('BERSERKER')),
+    noFood: challenge(Challenges.NO_FOOD),
+    noHerbalism: challenge(Challenges.NO_HERBALISM),
+    noScrolls: challenge(Challenges.NO_SCROLLS),
+    pot: levelText('Level.alchemyName'),
+    grass: levelText('Level.highGrassName'),
+  };
+}
+
+function params(ctx: RenderContext): Record<string, HtmlValue> {
+  return {
+    ...names(),
+    ...Object.fromEntries(Object.entries(LINKS).map(([name, target]) => [name, ctx.link(target)])),
+  };
+}
+
+// 阳春草和地缚根的两个百分数。
+function plantNumbers(entry: Entry): Record<string, HtmlValue> {
+  const found: Record<string, HtmlValue> = {};
+  if (entry.heal !== undefined && !Array.isArray(entry.heal)) {
+    found['healPercent'] = percent(entry.heal.healPercent / 100);
+    found['every'] = entry.heal.every;
+  }
+  if (entry.armor !== undefined) {
+    found['blockPercent'] = percent(entry.armor.blockPercent / 100);
+  }
+  if (entry.delay !== undefined && entry.accuracy !== undefined) {
+    found['accuracy'] = percent(entry.accuracy - 1);
+    found['delay'] = percent(1 - entry.delay);
+  }
+  if (entry.damage !== undefined && !Array.isArray(entry.damage)) {
+    found['damage'] = range(entry.damage.min, entry.damage.max);
+  }
+  return found;
+}
 
 function numbers(entry: Entry): Record<string, HtmlValue> {
   const found: Record<string, HtmlValue> = {};
@@ -79,16 +147,12 @@ function numbers(entry: Entry): Record<string, HtmlValue> {
   if (entry.furyBelow !== undefined) {
     found['furyBelow'] = percent(entry.furyBelow);
   }
-  if (entry.heal !== undefined && !Array.isArray(entry.heal)) {
-    found['healPercent'] = percent(entry.heal.healPercent / 100);
-    found['every'] = entry.heal.every;
-  }
-  if (entry.armor !== undefined) {
-    found['blockPercent'] = percent(entry.armor.blockPercent / 100);
-  }
-  if (entry.delay !== undefined && entry.accuracy !== undefined) {
-    found['accuracy'] = percent(entry.accuracy - 1);
-    found['delay'] = percent(1 - entry.delay);
+  Object.assign(found, plantNumbers(entry));
+  for (const name of ['curseDamage', 'inGarden'] as const) {
+    const chance = entry[name];
+    if (chance !== undefined) {
+      found[name] = percent(chance);
+    }
   }
   if (entry.classes?.[0] !== undefined) {
     found['turns'] = entry.classes[0].turns;
@@ -98,13 +162,10 @@ function numbers(entry: Entry): Record<string, HtmlValue> {
 
 /** 说明这一条的几句话。键是条目名，后面接 .1、.2。 */
 function sentences(ctx: RenderContext, id: string, entry: Entry, keys: readonly string[]): Html[] {
-  const params = {
-    ...Object.fromEntries(Object.entries(LINKS).map(([name, target]) => [name, ctx.link(target)])),
-    ...numbers(entry),
-  };
+  const values = { ...params(ctx), ...numbers(entry) };
   return keys
     .filter((key) => key.startsWith(`${keyOf(id)}.`))
-    .map((key) => paragraph(ctx.text(key, params)));
+    .map((key) => paragraph(ctx.text(key, values)));
 }
 
 function turns(ctx: RenderContext, n: number): Html {
@@ -130,6 +191,10 @@ function effectText(ctx: RenderContext, effect: Effect): HtmlValue {
   }
   if (effect.buff === 'actors.buffs.Poison') {
     return buff;
+  }
+  // 燃烧每回合都可能提前熄灭。
+  if (effect.buff === 'actors.buffs.Burning') {
+    return ctx.text('effect.upTo', { buff, turns: turns(ctx, effect.turns ?? 0) });
   }
   return html`${buff} ${turns(ctx, effect.turns ?? 0)}`;
 }
@@ -242,23 +307,38 @@ function holds(ctx: RenderContext, entry: Entry): Html | false {
 }
 
 function hungerLine(ctx: RenderContext, entry: Entry): Html | false {
-  return (
-    entry.restores !== undefined &&
-    paragraph(
-      ctx.text('restores', { n: entry.restores, eat: entry.eatTurns ?? 0, full: Hunger.STARVING }),
-    )
-  );
+  return entry.restores !== undefined && paragraph(ctx.text('restores', { n: entry.restores }));
+}
+
+function shopFacts(ctx: RenderContext, entry: Entry): Html[] {
+  const out: Html[] = [];
+  if (entry.shop.length > 0) {
+    out.push(
+      table(
+        [ctx.common('depth'), ctx.common('shopPrice')],
+        entry.shop.map((row) => [row.depth, row.price]),
+      ),
+    );
+    // 最后一家是小恶魔的，任务做完才开。
+    const last = entry.shop.find((row) => row.depth === LAST_SHOP);
+    if (last !== undefined) {
+      const imp = ctx.link('actors.mobs.npcs.Imp');
+      out.push(paragraph(ctx.text('lastShop', { depth: last.depth, imp })));
+    }
+  }
+  return out;
 }
 
 function facts(ctx: RenderContext, id: string, entry: Entry, data: Data): Html[] {
   const out: Html[] = [];
   if (entry.perFloor !== undefined) {
-    out.push(paragraph(ctx.text('perFloor', { chance: percent(entry.perFloor) })));
+    out.push(paragraph(ctx.text('perFloor', { ...names(), chance: percent(entry.perFloor) })));
   }
   if (entry.alchemy !== undefined) {
     out.push(
       paragraph(
-        ctx.text('alchemy', {
+        ctx.text(id === 'plants.Rotberry.Seed' ? 'alchemyRotberry' : 'alchemy', {
+          ...names(),
           potion: ctx.link(entry.alchemy.potion),
           chance: percent(entry.alchemy.chance),
         }),
@@ -280,22 +360,9 @@ function facts(ctx: RenderContext, id: string, entry: Entry, data: Data): Html[]
           : ctx.text('unsellable'),
     ),
   );
-  if (entry.shop.length > 0) {
-    out.push(
-      table(
-        [ctx.common('depth'), ctx.common('shopPrice')],
-        entry.shop.map((row) => [row.depth, row.price]),
-      ),
-    );
-    // 最后一家是小恶魔的，任务做完才开。
-    const last = entry.shop.find((row) => row.depth === LAST_SHOP);
-    if (last !== undefined) {
-      const imp = ctx.link('actors.mobs.npcs.Imp');
-      out.push(paragraph(ctx.text('lastShop', { depth: last.depth, imp })));
-    }
-  }
+  out.push(...shopFacts(ctx, entry));
   if (entry.keptOnResurrect && !id.startsWith('items.keys.')) {
-    out.push(paragraph(ctx.text('kept')));
+    out.push(paragraph(ctx.text('kept', params(ctx))));
   }
   const drops = ctx.shared.drops.filter((drop) => drop.item === id);
   if (drops.length > 0) {
@@ -322,7 +389,8 @@ function facts(ctx: RenderContext, id: string, entry: Entry, data: Data): Html[]
     out.push(paragraph(ctx.common('sampled')));
   }
   if (id === 'items.Dewdrop') {
-    out.push(paragraph(ctx.text('grassDew', { chance: percent(data.grass.dew) })));
+    const values = { ...params(ctx), chance: percent(data.grass.dew) };
+    out.push(paragraph(ctx.text('grassDew', values)));
   }
   return out;
 }
@@ -354,23 +422,36 @@ export function render(
   if (page !== 'food') {
     return html`${onPage.map(section)}`;
   }
-  const { plants, grass } = data;
+  const { plants, grass, hunger } = data;
+  const seed = { ...params(ctx), chance: percent(grass.seed) };
   const seedIntro = html`${ctx.heading(ctx.text('seeds'))}
   ${paragraph(ctx.text('seeds.use', { turns: plants.plantTurns }))}
-  ${paragraph(ctx.text('seeds.alchemy'))}
-  ${paragraph(ctx.text('seeds.grass', { chance: percent(grass.seed) }))}
-  ${paragraph(ctx.text('seeds.shop'))}
+  ${paragraph(ctx.text('seeds.alchemy', { ...names(), random: percent(plants.randomPotion) }))}
+  ${paragraph(ctx.text('seeds.grass', seed))} ${paragraph(ctx.text('seeds.shop', params(ctx)))}
   ${paragraph(
     ctx.text('seeds.warden', {
-      barkskin: ctx.link('actors.buffs.Barkskin'),
+      ...params(ctx),
       percent: percent(plants.wardenBarkskin),
+      grassPercent: percent(plants.wardenGrass),
       seed: percent(plants.wardenSeed),
       dew: percent(plants.wardenDew),
     }),
   )}`;
-  const heal = data.entries['items.food.Food']?.warriorHeal ?? 0;
-  return html`${paragraph(ctx.text('hunger', { hungry: Hunger.HUNGRY, starving: Hunger.STARVING }))}
-  ${paragraph(ctx.text('warriorMage', { heal }))}
+  const food = data.entries['items.food.Food'];
+  return html`${paragraph(
+    ctx.text('hunger', {
+      ...names(),
+      interval: hunger.full.interval,
+      rogueInterval: hunger.rogue.interval,
+      step: hunger.full.step,
+      hungry: Hunger.HUNGRY,
+      starving: Hunger.STARVING,
+      chance: percent(hunger.full.chance),
+      damage: hunger.full.damage,
+    }),
+  )}
+  ${paragraph(ctx.text('eating', { eat: food?.eatTurns ?? 0 }))}
+  ${paragraph(ctx.text('warriorMage', { ...names(), heal: food?.warriorHeal ?? 0 }))}
   ${onPage.filter((id) => !id.startsWith('plants.')).map(section)} ${seedIntro}
   ${onPage.filter((id) => id.startsWith('plants.')).map(section)}`;
 }

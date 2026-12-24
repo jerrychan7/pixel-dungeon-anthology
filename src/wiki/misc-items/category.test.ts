@@ -1,6 +1,16 @@
 import { describe, expect, it } from 'vitest';
+import { HeroClass } from '@logic/actors/hero/HeroClass';
+import { idOfClass } from '@logic/class-ids';
+import { DungeonSetup } from '@logic/DungeonSetup';
+import { DewVial } from '@logic/items/DewVial';
+import { Keyring } from '@logic/items/bags/Keyring';
+import { IronKey } from '@logic/items/keys/IronKey';
+import zhHans from '@logic/actors/hero/i18n/zh-Hans';
+import { GameScene } from '@logic/GameScene';
+import { openScene } from '../core/scene';
 import { testCategory } from '../core/testing';
 import { collect } from './collect';
+import { draft } from './draft';
 import { miscItems } from '.';
 
 testCategory(miscItems);
@@ -22,9 +32,10 @@ describe('食物', () => {
 });
 
 describe('植物和其他物品', () => {
-  // 原版 Heap.transmute：Random.Int(3) 是 0 时给随机药水，力量药水不在随机之列。
-  it('三颗腐莓种子炼出力量药水的概率是三分之二', () => {
-    expect(entries['plants.Rotberry.Seed']?.alchemy?.chance).toBeCloseTo(2 / 3);
+  // 原版 Heap.transmute：Random.Int(3) 是 0 时给随机药剂，力量药剂不在随机之列；
+  // 否则按数量比例挑一种种子。
+  it('一颗腐莓种子配两颗别的种子炼出力量药剂的概率是九分之二', () => {
+    expect(entries['plants.Rotberry.Seed']?.alchemy?.chance).toBeCloseTo(2 / 9);
   });
 
   // 原版 HighGrass：Random.Int(18) <= Random.Int(1)、Random.Int(6) <= Random.Int(1)。
@@ -43,5 +54,43 @@ describe('植物和其他物品', () => {
   it('露珠瓶装一颗和装满时回的生命', () => {
     const drink = entries['items.DewVial']?.drink ?? [];
     expect([drink[0]?.percent, drink.at(-1)?.percent]).toEqual([5, 100]);
+  });
+});
+
+describe('复活和露珠瓶', () => {
+  // 原版 Belongings.resurrect：钥匙环不是 unique，普通层里也和里面的钥匙一起丢。
+  it('带着钥匙环和钥匙复活后两者都没了', () => {
+    const { hero } = openScene();
+    const { backpack } = hero.belongings;
+    new Keyring().collect(backpack);
+    new IronKey().collect(backpack);
+    const held = () => [...hero.belongings].map((item) => idOfClass(item.constructor));
+    expect(held()).toEqual(expect.arrayContaining(['items.bags.Keyring', 'items.keys.IronKey']));
+    hero.resurrect(-1);
+    expect(held()).not.toContain('items.bags.Keyring');
+    expect(held()).not.toContain('items.keys.IronKey');
+  });
+
+  it('下水道头三层合起来正好出一个露珠瓶', () => {
+    for (let run = 0; run < 5; run += 1) {
+      // 画面开着时，生成关卡途中放物品会去读还没设好的当前关卡。
+      GameScene.isOpen = false;
+      DungeonSetup.init(HeroClass.WARRIOR, 0);
+      let vials = 0;
+      for (let depth = 1; depth <= 3; depth += 1) {
+        const level = DungeonSetup.newLevel();
+        DungeonSetup.switchLevel(level, level.entrance);
+        vials += [...level.heaps.values()]
+          .flatMap((heap) => heap.items)
+          .filter((item) => item instanceof DewVial).length;
+      }
+      expect(vials).toBe(1);
+    }
+  });
+
+  // 草稿里这两句给别的页面用，名字传不进去，只能写在句子里。
+  it('写在句子里的进阶职业名和游戏词条一致', () => {
+    expect(draft.wardenAnyPlant['zh-Hans']).toContain(zhHans.HeroSubClass.warden);
+    expect(draft.tomeFury['zh-Hans']).toContain(zhHans.HeroSubClass.berserker);
   });
 });

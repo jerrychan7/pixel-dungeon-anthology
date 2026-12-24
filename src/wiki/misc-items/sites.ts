@@ -37,7 +37,8 @@ export const sites: SiteTable = {
   },
   'items/Heap.ts': {
     'Heap.openSkeleton: hero.damage(Math.trunc(hero.HP / 2), this)': {
-      skip: '打开有诅咒物品的遗骨时的事，不属于某一种物品',
+      read: 'curseDamage',
+      entry: 'items.quest.CorpseDust',
     },
     'Heap.burn: Buff.affect(mimic, Burning)': { skip: '火烧到宝箱怪，写在怪物和状态里' },
     'Heap.freeze: Buff.prolong(mimic, Frost, Frost.duration(mimic) * Random.Float(1, 1.5))': {
@@ -52,7 +53,7 @@ export const sites: SiteTable = {
   },
   'items/ItemStatusHandler.ts': {
     'ItemStatusHandler.constructor: Random.Int(labelsLeft.length)': {
-      skip: '每局分配药水、卷轴、戒指的外观，写在那几类物品里',
+      skip: '每局分配药剂、卷轴、戒指的外观，写在那几类物品里',
     },
   },
   'items/quest/PhantomFish.ts': {

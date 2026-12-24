@@ -1,5 +1,4 @@
 // 食物、种子和植物、钥匙、背包、任务物品和其他物品的取数。能调用规则代码得到的都调用得到。
-
 import { itemChances } from '@content/item-chances';
 import { Bleeding } from '@logic/actors/buffs/Bleeding';
 import { Buff } from '@logic/actors/buffs/Buff';
@@ -11,41 +10,48 @@ import { Weakness } from '@logic/actors/buffs/Weakness';
 import { HeroClass } from '@logic/actors/hero/HeroClass';
 import { HeroSubClass } from '@logic/actors/hero/HeroSubClass';
 import { Bee } from '@logic/actors/mobs/npcs/Bee';
-import { Blacksmith, BlacksmithQuest } from '@logic/actors/mobs/npcs/Blacksmith';
-import { Imp, ImpQuest } from '@logic/actors/mobs/npcs/Imp';
-import { idOfClass } from '@logic/class-ids';
 import { Dewdrop } from '@logic/items/Dewdrop';
 import { DewVial } from '@logic/items/DewVial';
 import { Bomb } from '@logic/items/Bomb';
 import { Gold } from '@logic/items/Gold';
 import type { Item } from '@logic/items/Item';
 import type { Bag } from '@logic/items/bags/Bag';
-import { DarkGold } from '@logic/items/quest/DarkGold';
-import { DwarfToken } from '@logic/items/quest/DwarfToken';
-import { Pickaxe } from '@logic/items/quest/Pickaxe';
 import { TomeOfMastery } from '@logic/items/TomeOfMastery';
 import { buyPrice } from '@logic/items/trade';
 import { ShortSword } from '@logic/items/weapon/melee/ShortSword';
 import { WeaponImbue } from '@logic/items/weapon/Weapon';
-import { HighGrass } from '@logic/levels/features/HighGrass';
 import { paint as paintShop } from '@logic/levels/painters/ShopPainter';
 import { Room, RoomDoor } from '@logic/levels/Room';
 import { RoomType } from '@logic/levels/RoomType';
-import { Terrain } from '@logic/levels/Terrain';
 import { answerQuestion } from '@logic/questions';
 import { itemRef } from '@logic/item-refs';
 import { ClothArmor } from '@logic/items/armor/ClothArmor';
-import { Fire } from '@logic/actors/blobs/Fire';
-import { ConfusionGas } from '@logic/actors/blobs/ConfusionGas';
-import type { PlantSeed } from '@logic/plants/Plant';
-import { Random } from '@platform/Random';
 import { ANCHORS } from '../core/anchors';
 import { itemOf } from '../core/game';
-import { type BuffOn, buffsOn, cellAt, putTarget, type Target, upgradeTo } from '../core/measure';
-import { withRandom } from '../core/random';
-import { openScene, place, type Scene, settle } from '../core/scene';
+import { buffsOn, putTarget, upgradeTo } from '../core/measure';
+import { openScene } from '../core/scene';
 import type { BuffSource, Range } from '../core/types';
-import { chanceThat, rangeOf, walk } from '../core/walk';
+import { rangeOf, walk } from '../core/walk';
+import { BIG, classId, carried, healthy, one, poisonTotal, need } from './helpers';
+import {
+  wardenBarkskin,
+  wardenGrassBarkskin,
+  wardenFinds,
+  grass,
+  alchemy,
+  plantEffects,
+  gardenHoneypot,
+  sorrowmoss,
+} from './plants';
+import {
+  curseDamage,
+  roseKills,
+  impRewardLevel,
+  pickaxe,
+  goldWanted,
+  tokensWanted,
+  phantomFish,
+} from './quests';
 
 /** 这个分类两页上的全部条目，按页面上的次序。 */
 export const IDS: readonly string[] = Object.entries(ANCHORS)
@@ -59,7 +65,6 @@ const BAGS = IDS.filter((id) => id.startsWith('items.bags.'));
 const SOME_DEPTHS = [1, 6, 11, 16, 21];
 // 有商店的层。
 const SHOP_DEPTHS = [6, 11, 16, 21];
-const BIG = 1_000_000;
 const ITEM_PAGES: readonly string[] = [
   'weapons',
   'armor',
@@ -71,24 +76,38 @@ const ITEM_PAGES: readonly string[] = [
   'other-items',
 ];
 
-function classId(value: object): string {
-  return idOfClass(value.constructor);
-}
-
-/** 放进背包里的一件（或几件）。 */
-function carried<T extends Item>(scene: Scene, item: T, quantity = 1): T {
-  item.setQuantity(quantity);
-  item.collect(scene.hero.belongings.backpack);
-  return item;
-}
-
-/** 生命上限和当前生命按给的值设好的英雄。 */
-function healthy(scene: Scene, max: number, now = max): void {
-  scene.hero.HT = max;
-  scene.hero.HP = now;
-}
-
 // ---- 食物 ----
+
+// 一次饥饿结算：隔几回合、涨多少；挨饿以后扣血的概率和点数。
+function hungerTick(heroClass: HeroClass) {
+  const setup = (starving: boolean) => {
+    const scene = openScene({ heroClass });
+    healthy(scene, 100);
+    const hunger = Buff.affect(scene.hero, Hunger);
+    if (starving) {
+      hunger.satisfy(-BIG);
+    }
+    return { scene, hunger };
+  };
+  const fed = setup(false);
+  fed.hunger.act();
+  const starved = walk(
+    () => setup(true),
+    ({ scene, hunger }) => {
+      hunger.act();
+      return 100 - scene.hero.HP;
+    },
+    // 原版 Hunger.act 拿随机数和 0.3 比。
+    { floatCuts: [0.3] },
+  );
+  const hurt = starved.outcomes.find((outcome) => outcome.value > 0);
+  return {
+    interval: fed.hunger.cooldown(),
+    step: Number(Reflect.get(fed.hunger, 'level')),
+    chance: need(hurt).p,
+    damage: need(hurt).value,
+  };
+}
 
 /** 能吃的东西的编号。幻影鱼在任务物品里。 */
 const FOODS = IDS.filter((id) => id.startsWith('items.food.'));
@@ -173,18 +192,6 @@ function effects(id: string, debuffed: boolean) {
 
 // ---- 中毒 ----
 
-/** 挂上 turns 回合的中毒，一直走到解除，一共受到多少伤害。 */
-function poisonTotal(turns: number): number {
-  const scene = openScene();
-  healthy(scene, BIG);
-  const poison = Buff.affect(scene.hero, Poison);
-  poison.set(turns);
-  while (scene.hero.buff(Poison) !== null) {
-    poison.act();
-  }
-  return BIG - scene.hero.HP;
-}
-
 function meatPoison(heroLevel: number) {
   const maxHealth = openScene({ heroLevel }).hero.HT;
   // 和 MysteryMeat 一样：生命上限的五分之一回合。
@@ -192,207 +199,9 @@ function meatPoison(heroLevel: number) {
   return { heroLevel, maxHealth, turns, damage: poisonTotal(turns) };
 }
 
-// ---- 植物 ----
-
-/** 把种子种在英雄旁边第二格，让 ch 踩上去。 */
-function step(scene: Scene, id: string, ch: Scene['hero'] | Target | null): void {
-  const cell = ch === null ? cellAt(scene, 2) : ch.pos;
-  // id 是种子的编号，造出来的就是种子。
-  // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-  scene.level.plant(itemOf(id) as PlantSeed, cell).activate(ch);
-}
-
-function one(ch: Parameters<typeof buffsOn>[0], id: string): BuffOn {
-  const found = buffsOn(ch).find((buff) => buff.id === id);
-  if (found === undefined) {
-    throw new Error(`身上没有 ${id}。`);
-  }
-  return found;
-}
-
-function firebloom() {
-  const scene = openScene();
-  const target = putTarget(scene);
-  step(scene, 'plants.Firebloom.Seed', target);
-  scene.level.blobOf(Fire)?.act();
-  return { burnTurns: one(target, 'actors.buffs.Burning').turns };
-}
-
-// 冰冠花：周围几格结冰，冰冻时长的两端。
-function icecap() {
-  const at = (roll: number) => {
-    const scene = openScene();
-    const center = cellAt(scene, 3);
-    const width = cellAt(scene, 0, 1) - cellAt(scene, 0);
-    const around = [-1, 0, 1].flatMap((y) =>
-      [-1, 0, 1].map((x) => putTarget(scene, 3 + x + y * width)),
-    );
-    const far = putTarget(scene, 5);
-    // id 是种子的编号，造出来的就是种子。
-    // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-    const plant = scene.level.plant(itemOf('plants.Icecap.Seed') as PlantSeed, center);
-    withRandom(new Random(() => roll), () => {
-      plant.activate(around[4] ?? null);
-    });
-    const frozen = [...around, far].filter((target) =>
-      buffsOn(target).some((buff) => buff.id === 'actors.buffs.Frost'),
-    );
-    return { cells: frozen.length, turns: one(around[4] ?? far, 'actors.buffs.Frost').turns ?? 0 };
-  };
-  const low = at(0);
-  const high = at(1 - 1e-9);
-  return { cells: low.cells, frostTurns: { min: low.turns, max: high.turns } };
-}
-
-function sorrowmoss(depth: number) {
-  const scene = openScene({ depth });
-  healthy(scene, BIG);
-  step(scene, 'plants.Sorrowmoss.Seed', scene.hero);
-  const turns = one(scene.hero, 'actors.buffs.Poison').turns ?? 0;
-  return { depth, turns, damage: poisonTotal(turns) };
-}
-
-function dreamweed() {
-  const scene = openScene();
-  const target = putTarget(scene);
-  step(scene, 'plants.Dreamweed.Seed', target);
-  scene.level.blobOf(ConfusionGas)?.act();
-  return { vertigoTurns: one(target, 'actors.buffs.Vertigo').turns };
-}
-
-function sungrass() {
-  const scene = openScene();
-  healthy(scene, 100, 1);
-  step(scene, 'plants.Sungrass.Seed', scene.hero);
-  const health = [...scene.hero.buffs()].find((buff) => classId(buff) === 'plants.Sungrass.Health');
-  if (health === undefined) {
-    throw new Error('阳春草没有挂上草药疗养。');
-  }
-  health.act();
-  return { healPercent: scene.hero.HP - 1, every: health.cooldown() };
-}
-
-function earthroot() {
-  const scene = openScene();
-  healthy(scene, 100);
-  step(scene, 'plants.Earthroot.Seed', scene.hero);
-  return { blockPercent: one(scene.hero, 'plants.Earthroot.Armor').strength };
-}
-
-function rotberry() {
-  const scene = openScene();
-  const target = putTarget(scene);
-  step(scene, 'plants.Rotberry.Seed', target);
-  return { rootsTurns: one(target, 'actors.buffs.Roots').turns };
-}
-
-/** 守望者踩到植物得到的树皮护甲占生命上限的比例。 */
-function wardenBarkskin(): number {
-  const scene = openScene();
-  healthy(scene, 90);
-  scene.hero.subClass = HeroSubClass.WARDEN;
-  step(scene, 'plants.Sungrass.Seed', scene.hero);
-  return (one(scene.hero, 'actors.buffs.Barkskin').strength ?? 0) / 90;
-}
-
-/** 守望者开局时，植物枯萎掉出种子和露水的概率。 */
-function wardenFinds() {
-  const found = walk(
-    () => {
-      const scene = openScene();
-      scene.hero.subClass = HeroSubClass.WARDEN;
-      return scene;
-    },
-    (scene) => {
-      step(scene, 'plants.Fadeleaf.Seed', null);
-      const items = scene.level.heaps.get(cellAt(scene, 2))?.items ?? [];
-      const ids = items.map(classId);
-      return {
-        seed: ids.some((id) => id.startsWith('plants.')),
-        dew: ids.includes('items.Dewdrop'),
-      };
-    },
-    { maxBranches: 2000 },
-  );
-  return {
-    wardenSeed: chanceThat(found, (value) => value.seed),
-    wardenDew: chanceThat(found, (value) => value.dew),
-  };
-}
-
-/** 踩倒高草掉出种子和露水的概率，没有草药戒指。 */
-function grass() {
-  const found = walk(
-    () => {
-      const scene = openScene();
-      const cell = cellAt(scene, 2);
-      scene.level.set(cell, Terrain.HIGH_GRASS);
-      return { scene, cell };
-    },
-    ({ scene, cell }) => {
-      HighGrass.trample(scene.level, cell, null);
-      const ids = (scene.level.heaps.get(cell)?.items ?? []).map(classId);
-      return {
-        seed: ids.some((id) => id.startsWith('plants.')),
-        dew: ids.includes('items.Dewdrop'),
-      };
-    },
-    { maxBranches: 2000 },
-  );
-  return {
-    seed: chanceThat(found, (value) => value.seed),
-    dew: chanceThat(found, (value) => value.dew),
-  };
-}
-
-/** 三颗同样的种子扔进炼金锅，得到对应药水的概率。 */
-function alchemy(id: string) {
-  // id 是种子的编号。
-  // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-  const { alchemyClass } = itemOf(id) as PlantSeed;
-  if (alchemyClass === null) {
-    throw new Error(`${id} 没有对应的药水。`);
-  }
-  const potion = idOfClass(alchemyClass);
-  const found = walk(
-    () => {
-      const scene = openScene();
-      const seed = itemOf(id);
-      seed.setQuantity(3);
-      return { heap: scene.level.drop(seed, cellAt(scene, 2)) };
-    },
-    ({ heap }) => {
-      const made = heap.transmute();
-      return made === null ? null : classId(made);
-    },
-  );
-  return { potion, chance: chanceThat(found, (made) => made === potion) };
-}
-
 function tableChance(table: readonly { id: string; chance: number }[], id: string): number {
   const total = table.reduce((sum, row) => sum + row.chance, 0);
   return (table.find((row) => row.id === id)?.chance ?? 0) / total;
-}
-
-function plantEffects(id: string) {
-  switch (id) {
-    case 'plants.Firebloom.Seed':
-      return firebloom();
-    case 'plants.Icecap.Seed':
-      return icecap();
-    case 'plants.Sorrowmoss.Seed':
-      return { poison: [1, 5, 10, 15, 20, 25].map(sorrowmoss) };
-    case 'plants.Dreamweed.Seed':
-      return dreamweed();
-    case 'plants.Sungrass.Seed':
-      return { heal: sungrass() };
-    case 'plants.Earthroot.Seed':
-      return { armor: earthroot() };
-    case 'plants.Rotberry.Seed':
-      return rotberry();
-    default:
-      return {};
-  }
 }
 
 // ---- 商店、开局、背包 ----
@@ -564,66 +373,6 @@ function tome(heroClass: HeroClass) {
   return { heroClass, ways: [first.way, way(1).way], turns: first.turns };
 }
 
-function pickaxe() {
-  const scene = openScene({ depth: 11 });
-  const pick = new Pickaxe();
-  const hunger = Buff.affect(scene.hero, Hunger);
-  carried(scene, pick);
-  scene.level.set(cellAt(scene, 1), Terrain.WALL_DECO);
-  const before = Number(Reflect.get(hunger, 'level'));
-  const time = scene.hero.cooldown();
-  pick.execute(scene.hero, 'MINE');
-  const mineTurns = scene.hero.cooldown() - time;
-  settle(scene);
-  return {
-    strength: pick.STR,
-    damage: { min: pick.min(), max: pick.max() },
-    mineTurns,
-    mineHunger: Number(Reflect.get(hunger, 'level')) - before,
-  };
-}
-
-// 单独一个函数：直接读的话类型检查会认为它还是上面设的 false。
-const questDone = (): boolean => BlacksmithQuest.completed;
-
-/** 铁匠收下几块暗金矿才算完成。 */
-function goldWanted(): number {
-  for (let count = 1; ; count += 1) {
-    const scene = openScene({ depth: 12 });
-    BlacksmithQuest.given = true;
-    BlacksmithQuest.completed = false;
-    BlacksmithQuest.alternative = false;
-    carried(scene, new Pickaxe());
-    carried(scene, new DarkGold(), count);
-    place(new Blacksmith(), cellAt(scene, 1)).interact();
-    if (questDone()) {
-      return count;
-    }
-  }
-}
-
-/** 小恶魔要几个矮人徽记才给奖励。monks 是让杀武僧的那种任务。 */
-function tokensWanted(monks: boolean): number {
-  for (let count = 1; ; count += 1) {
-    const scene = openScene({ depth: 17 });
-    ImpQuest.given = true;
-    ImpQuest.completed = false;
-    ImpQuest.alternative = monks;
-    carried(scene, new DwarfToken(), count);
-    place(new Imp(), cellAt(scene, 1)).interact();
-    const question = scene.questions.at(-1);
-    if (question?.kind === 'dialog' && question.options.length > 0) {
-      return count;
-    }
-  }
-}
-
-function phantomFish() {
-  const scene = openScene();
-  carried(scene, itemOf('items.quest.PhantomFish')).execute(scene.hero, 'EAT');
-  return { invisibilityTurns: one(scene.hero, 'actors.buffs.Invisibility').turns };
-}
-
 function classWays() {
   const classes = Object.values(HeroClass).filter((v) => typeof v === 'string');
   return { classes: classes.map(tome), furyBelow: Fury.LEVEL };
@@ -665,9 +414,15 @@ const OWN: Readonly<Record<string, () => object>> = {
   }),
   'items.food.Food': () => ({ warriorHeal: warriorHeal() }),
   'items.quest.PhantomFish': phantomFish,
+  'items.quest.CorpseDust': () => ({ curseDamage: curseDamage() }),
+  'items.quest.DriedRose': () => ({ maxKills: roseKills() }),
   'items.quest.Pickaxe': pickaxe,
   'items.quest.DarkGold': () => ({ wanted: goldWanted() }),
-  'items.quest.DwarfToken': () => ({ golems: tokensWanted(false), monks: tokensWanted(true) }),
+  'items.quest.DwarfToken': () => ({
+    golems: tokensWanted(false),
+    monks: tokensWanted(true),
+    rewardLevel: impRewardLevel(),
+  }),
   'items.Bomb': bomb,
   'items.Gold': () => ({ amount: SOME_DEPTHS.map(goldAt) }),
   'items.Dewdrop': () => ({ heal: SOME_DEPTHS.map(dewAt) }),
@@ -676,7 +431,7 @@ const OWN: Readonly<Record<string, () => object>> = {
     size: vialSize(),
     drink: Array.from({ length: vialSize() }, (_, i) => vialAt(i + 1)),
   }),
-  'items.Honeypot': () => ({ bee: SOME_DEPTHS.map(beeAt) }),
+  'items.Honeypot': () => ({ bee: SOME_DEPTHS.map(beeAt), inGarden: gardenHoneypot() }),
   'items.Torch': () => ({ useTurns: useTurns('items.Torch', 'LIGHT'), ...torch() }),
   'items.Weightstone': () => ({
     useTurns: useTurns('items.Weightstone', 'APPLY', new ShortSword()),
@@ -733,7 +488,8 @@ export function collect() {
     const seed = SEEDS.includes(id)
       ? {
           amongSeeds: tableChance(itemChances.SEED, id),
-          alchemy: alchemy(id),
+          // 腐莓种子一局最多一颗，写一颗配两颗别的种子的情况。
+          alchemy: id === 'plants.Rotberry.Seed' ? alchemy(id, 1, 2) : alchemy(id),
           ...plantEffects(id),
         }
       : {};
@@ -758,19 +514,19 @@ export function collect() {
     plants: {
       id: 'plants.Firebloom.Seed',
       wardenBarkskin: wardenBarkskin(),
+      wardenGrass: wardenGrassBarkskin(),
+      // 三颗腐莓实际凑不出来，这里只用它算随机药剂的概率：力量药剂不在随机药剂里。
+      randomPotion: 1 - alchemy('plants.Rotberry.Seed').chance,
       ...wardenFinds(),
       plantTurns: seedTurns,
     },
     grass: grass(),
+    hunger: {
+      full: hungerTick(HeroClass.WARRIOR),
+      rogue: hungerTick(HeroClass.ROGUE),
+    },
     buffSources: buffSources(byId),
   };
-}
-
-function need<T>(value: T | undefined): T {
-  if (value === undefined) {
-    throw new Error('状态来源要用的数值没有取到。');
-  }
-  return value;
 }
 
 function buffSources(entries: Readonly<Record<string, Entry>>): BuffSource[] {
@@ -874,6 +630,10 @@ export interface Entry {
   mineTurns?: number;
   mineHunger?: number;
   wanted?: number;
+  curseDamage?: number;
+  maxKills?: number;
+  rewardLevel?: number;
+  inGarden?: number;
   golems?: number;
   monks?: number;
   paralysisTurns?: number;

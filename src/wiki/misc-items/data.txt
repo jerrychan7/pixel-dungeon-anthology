@@ -277,7 +277,7 @@
       "amongSeeds": 0,
       "alchemy": {
         "potion": "items.potions.PotionOfStrength",
-        "chance": 0.6666666666666666
+        "chance": 0.2222222222222222
       },
       "rootsTurns": 3
     },
@@ -454,7 +454,8 @@
       "price": 0,
       "keptOnResurrect": true,
       "shop": [],
-      "startsWith": []
+      "startsWith": [],
+      "curseDamage": 0.5
     },
     "items.quest.DarkGold": {
       "price": 1,
@@ -467,7 +468,8 @@
       "price": 0,
       "keptOnResurrect": true,
       "shop": [],
-      "startsWith": []
+      "startsWith": [],
+      "maxKills": 8
     },
     "items.quest.DwarfToken": {
       "price": 100,
@@ -475,7 +477,8 @@
       "shop": [],
       "startsWith": [],
       "golems": 6,
-      "monks": 8
+      "monks": 8,
+      "rewardLevel": 4
     },
     "items.quest.PhantomFish": {
       "price": 0,
@@ -759,7 +762,8 @@
             "max": 30
           }
         }
-      ]
+      ],
+      "inGarden": 0.49999999999999445
     },
     "items.LloydsBeacon": {
       "price": 0,
@@ -849,6 +853,8 @@
   "plants": {
     "id": "plants.Firebloom.Seed",
     "wardenBarkskin": 0.3333333333333333,
+    "wardenGrass": 0.3333333333333333,
+    "randomPotion": 0.33333333333333337,
     "wardenSeed": 0.2000000000000001,
     "wardenDew": 0.20000000000000004,
     "plantTurns": 1
@@ -856,6 +862,20 @@
   "grass": {
     "seed": 0.05555555555555555,
     "dew": 0.16666666666666663
+  },
+  "hunger": {
+    "full": {
+      "interval": 10,
+      "step": 10,
+      "chance": 0.3,
+      "damage": 1
+    },
+    "rogue": {
+      "interval": 12,
+      "step": 10,
+      "chance": 0.3,
+      "damage": 1
+    }
   },
   "buffSources": [
     {
