@@ -17,6 +17,8 @@
 | `./` | [index.html](/index.html) | 合集首页。打开它不下载游戏 |
 | `original/` | [original/index.html](/original/index.html) | 原版游戏 |
 
+首页的脚本直接或间接引入 `src/logic/`、`src/render/` 下的模块时打包失败。哪个入口不许带哪些目录，写在 [pages.plugin.ts](/scripts/pages.plugin.ts) 的 `FORBIDDEN` 里。
+
 部署根是放着 `sw.js`、manifest、`assets/`、生成的素材、各语言词条和许可文本的目录，这些只有一份。
 
 - 页面脚本要按部署根取文件时用 [site-root.ts](/src/ui/site-root.ts) 的 `SITE_ROOT`。`import.meta.env.BASE_URL` 在打包产物里是字符串 `./`，按当前页面解析，在 `original/` 下会指错地方。

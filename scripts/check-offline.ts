@@ -265,6 +265,35 @@ async function clickUpdate(
   await context.close();
 }
 
+/**
+ * 发布新版以后直接打开游戏页：页面已经是新的，不该提示更新。启用着的还是旧版的 service worker 时，
+ * 页面要拿自己的 HTML 来比。这里让服务器上的 sw.js 还是旧的，新版不会抢在页面检查之前启用。
+ */
+async function openNewPage(
+  browser: Browser,
+  base: string,
+  deployment: Deployment,
+  { first, second }: Versions,
+  work: string,
+): Promise<void> {
+  const mixed = join(work, 'new-page');
+  cpSync(second, mixed, { recursive: true });
+  cpSync(join(first, 'sw.js'), join(mixed, 'sw.js'));
+
+  deployment.directory = first;
+  const context = await browser.newContext({ locale: 'zh-CN' });
+  const before = await open(context, gameOf(base));
+  await waitCached(before, FIRST_VISIT);
+  await before.close();
+
+  deployment.directory = mixed;
+  const page = await open(context, gameOf(base));
+  check((await running(page)) === entryOf(second), '前提：打开的应当是新版页面。');
+  await page.waitForTimeout(3000);
+  check((await page.locator(NOTICE).count()) === 0, '新版页面提示有更新。');
+  await context.close();
+}
+
 /** 不点提示，下次打开是新版；控制着页面时拿到旧的游戏页不会一直重载；撤掉以后清理干净。 */
 async function laterAndRemoval(
   browser: Browser,
@@ -376,6 +405,7 @@ export async function checkOffline(
     await offlinePlay(browser, base, deployment);
     await twoTabs(browser, base, deployment, versions);
     await clickUpdate(browser, base, deployment, versions);
+    await openNewPage(browser, base, deployment, versions, work);
     await laterAndRemoval(browser, base, deployment, versions, removed);
   } finally {
     Object.assign(deployment, { directory: built, down: false, stale: 0 });

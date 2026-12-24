@@ -101,6 +101,29 @@ test('按次序取第一个有词条的语言，一个也没有时用英文', ()
   expect(fail([]).lang).toBe('en');
 });
 
+test('记自动载入次数用的键带页面路径，几个页面互不影响', () => {
+  const keyAt = (pathname: string): string[] => {
+    const keys: string[] = [];
+    runInNewContext(script, {
+      location: { pathname },
+      sessionStorage: {
+        getItem: () => null,
+        setItem() {},
+        removeItem: (key: string) => keys.push(key),
+      },
+      addEventListener(type: string, listener: () => void) {
+        // 页面载入成功时脚本清掉次数，这时能看到键。
+        if (type === 'load') listener();
+      },
+    });
+    return keys;
+  };
+  const game = keyAt('/site/original/');
+  expect(game).toHaveLength(1);
+  expect(game[0]).toContain('/site/original/');
+  expect(keyAt('/site/other/')).not.toEqual(game);
+});
+
 test('样子全部是内联的，深色底', () => {
   const app = fail(['en']);
   expect(app.style.cssText).toContain('color:#fff');

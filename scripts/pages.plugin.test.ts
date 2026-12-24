@@ -1,9 +1,10 @@
-// 开发服务器和预览服务器：页面目录的重定向、不存在的路径。
+// 开发服务器和预览服务器：页面目录的重定向、不存在的路径。打包：首页带进游戏代码时失败。
 
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import {
+  build,
   createServer,
   type InlineConfig,
   preview,
@@ -66,5 +67,61 @@ describe.each([
     for (const path of ['/nothing', '/nothing/', '/original/nothing']) {
       expect((await get(path)).status, path).toBe(404);
     }
+  });
+});
+
+/** 打包一个两页的小项目。hub 是首页脚本的内容。返回打包结果。 */
+async function bundle(hub: string): Promise<unknown> {
+  const project = mkdtempSync(join(tmpdir(), 'pd-pages-build-'));
+  const files = {
+    'index.html': '<script type="module" src="/src/ui/hub.js"></script>',
+    'original/index.html': '<script type="module" src="/src/ui/game.js"></script>',
+    'src/ui/hub.js': hub,
+    'src/ui/game.js':
+      "import { roll } from '../logic/roll.js';\nimport '../render/draw.js';\nroll();",
+    'src/ui/shared.js': "export { roll as shared } from '../logic/roll.js';",
+    'src/logic/roll.js': 'export const roll = () => console.log("roll");',
+    'src/render/draw.js': 'console.log("draw");',
+  };
+  for (const [file, text] of Object.entries(files)) {
+    mkdirSync(join(project, file, '..'), { recursive: true });
+    writeFileSync(join(project, file), text);
+  }
+  try {
+    return await build({
+      root: project,
+      configFile: false,
+      logLevel: 'silent',
+      plugins: [pages()],
+      build: {
+        write: false,
+        rolldownOptions: {
+          input: {
+            hub: join(project, 'index.html'),
+            original: join(project, 'original/index.html'),
+          },
+        },
+      },
+    });
+  } finally {
+    rmSync(project, { recursive: true, force: true });
+  }
+}
+
+describe('首页不许带游戏代码', () => {
+  test('首页不引入时打包成功', async () => {
+    await expect(bundle('console.log("hub");')).resolves.toBeDefined();
+  });
+
+  test.each([
+    ['直接引入', "import '../render/draw.js';", 'src/render/draw.js'],
+    ['经别的模块引入', "import { shared } from './shared.js';\nshared();", 'src/logic/roll.js'],
+    [
+      '用到时才引入',
+      "addEventListener('click', () => import('../render/draw.js'));",
+      'src/render/draw.js',
+    ],
+  ])('%s时打包失败，列出模块', async (_how, code, module) => {
+    await expect(bundle(code)).rejects.toThrow(`hub: ${module}`);
   });
 });

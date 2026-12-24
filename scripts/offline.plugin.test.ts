@@ -22,6 +22,33 @@ test('清单里是产物里的全部文件，不含 sw.js 和点开头的', () =
   expect(listFiles(directory).map((file) => file.path)).toEqual(['assets/a.js', 'index.html']);
 });
 
+test('wiki 的页面、脚本和字体不进清单', () => {
+  const site = mkdtempSync(join(tmpdir(), 'pd-offline-wiki-'));
+  for (const file of [
+    'wiki/index.html',
+    'wiki/original/index.html',
+    'assets/wiki-abc.js',
+    'fonts/wiki-ja.woff2',
+    'assets/a.js',
+    'original/index.html',
+  ]) {
+    mkdirSync(join(site, file, '..'), { recursive: true });
+    writeFileSync(join(site, file), file);
+  }
+  try {
+    expect(listFiles(site).map((file) => file.path)).toEqual([
+      'assets/a.js',
+      'original/index.html',
+    ]);
+  } finally {
+    rmSync(site, { recursive: true, force: true });
+  }
+});
+
+test('首页的小字体一开始就存', () => {
+  expect(storedNow('fonts/hub-ja-10.d10ece000b.woff2')).toBe(true);
+});
+
 test('译文、像素字体和曲子用到才存，别的一开始就存', () => {
   expect(
     [
