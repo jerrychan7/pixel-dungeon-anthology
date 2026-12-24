@@ -501,6 +501,20 @@
   color: var(--color-title);
 }
 
+/* 打开开源许可窗口的按钮，样子和上下的链接一样。 */
+.pd-about-licenses {
+  display: block;
+  margin: 0 0 calc(var(--px) * 8);
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--color-title);
+  text-align: start;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
 /* 上面是一段文字，和别的段落一样隔开。 */
 .pd-about-text a.pd-about-source {
   margin-top: calc(var(--px) * 8);

@@ -85,4 +85,14 @@ export default {
     music: 'Müzik',
     sound: 'Ses Efektleri',
   },
+  WndLicenses: {
+    originalGame: 'Orijinal oyun',
+    translations: 'Çeviriler',
+    fonts: 'Yazı tipleri',
+    libraries: 'Kütüphaneler',
+    fullRecord: 'Tam lisans kaydı',
+    loading: 'Yükleniyor…',
+    loadFailed: 'Lisans metni yüklenemedi.',
+    openFile: 'Dosyayı aç',
+  },
 } satisfies Translation<typeof en, 'tr'>;

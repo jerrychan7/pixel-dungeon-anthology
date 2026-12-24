@@ -103,4 +103,14 @@ export default {
     music: 'Muzik',
     sound: 'FX Bunyi',
   },
+  WndLicenses: {
+    originalGame: 'Permainan asal',
+    translations: 'Terjemahan',
+    fonts: 'Fon',
+    libraries: 'Pustaka',
+    fullRecord: 'Rekod lesen penuh',
+    loading: 'Memuatkan…',
+    loadFailed: 'Teks lesen tidak dapat dimuatkan.',
+    openFile: 'Buka fail',
+  },
 } satisfies Translation<typeof en, 'ms'>;

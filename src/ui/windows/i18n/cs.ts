@@ -103,4 +103,14 @@ export default {
     music: 'Hudba',
     sound: 'Zvukové efekty',
   },
+  WndLicenses: {
+    originalGame: 'Původní hra',
+    translations: 'Překlady',
+    fonts: 'Písma',
+    libraries: 'Knihovny',
+    fullRecord: 'Úplný přehled licencí',
+    loading: 'Načítání…',
+    loadFailed: 'Text licence se nepodařilo načíst.',
+    openFile: 'Otevřít soubor',
+  },
 } satisfies Translation<typeof en, 'cs'>;

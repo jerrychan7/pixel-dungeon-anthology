@@ -60,6 +60,18 @@ export interface Screen {
 // 画布上画什么这里查不了，没有 WebGL 时组件只会往控制台报错，换成什么也不画。
 vi.mock('../pages/torch-canvas', () => ({ startTorches: () => () => {} }));
 vi.mock('../pages/surface-canvas', () => ({ startSurface: () => ({ stop() {} }) }));
+// 这套环境里没有产物可取。原文用一段有长行和长网址的文字代替，名字带 seroval 的那份取不到。
+vi.mock('../windows/license-text', () => ({
+  licenseUrl: (file: string) => `/${file}`,
+  loadLicenseText: async (file: string) => {
+    if (file.includes('seroval')) {
+      throw new Error(file);
+    }
+    return 'Permission is hereby granted, free of charge, to any person obtaining a copy of this software.\nhttps://example.com/a/very/long/address/that/does/not/have/any/place/to/break/at/all\n'.repeat(
+      20,
+    );
+  },
+}));
 
 const none = () => {};
 // 页面只把它交给画布，画布在这里换掉了。
@@ -209,6 +221,13 @@ function rankingScreens(): Screen[] {
   ];
 }
 
+const about = () => <AboutScene onBack={none} />;
+
+async function licenseText(index: number): Promise<void> {
+  await click('.pd-about-licenses');
+  await click('.pd-licenses .pd-button', index);
+}
+
 function otherPages(): Screen[] {
   const title = () => <TitleScene images={images} onOpen={none} />;
   const badges = () => <BadgesScene onBack={none} />;
@@ -243,7 +262,13 @@ function otherPages(): Screen[] {
         await settle();
       },
     }),
-    page('关于页', 'AboutScene', () => <AboutScene onBack={none} />),
+    page('关于页', 'AboutScene', about),
+    page('开源许可', ['WndLicenses', 'WindowHost', 'GameWindow'], about, {
+      after: () => click('.pd-about-licenses'),
+    }),
+    // 清单里第一项是原版；倒数第二个是 seroval-plugins，它后面是本项目和关闭按钮。
+    page('许可原文', 'WndLicenseText', about, { after: () => licenseText(0) }),
+    page('许可原文取不到', 'WndLicenseText', about, { after: () => licenseText(-3) }),
     page('护身符页', 'AmuletScene', () => (
       <AmuletScene noText={false} onExit={none} onStay={none} />
     )),

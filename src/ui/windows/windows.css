@@ -289,6 +289,70 @@
   margin-block: calc(var(--px) * -2);
 }
 
+/* 开源许可的两个窗口：标题和关闭按钮不动，中间这一块滚动，窗口放不下时由它缩短。 */
+.pd-window-frame:has(> .pd-scroll > :is(.pd-licenses, .pd-license-text)) > .pd-scroll {
+  min-height: 0;
+  max-height: none;
+}
+
+.pd-licenses {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--px) * 2);
+}
+
+.pd-licenses h3 {
+  margin: calc(var(--px) * 3) 0 0;
+  font: var(--text-button);
+  color: var(--color-title);
+  text-align: center;
+}
+
+.pd-licenses hr {
+  width: 100%;
+  margin: calc(var(--px) * 3) 0 0;
+  border: 0;
+  border-top: var(--px) solid #7b8073;
+}
+
+.pd-licenses > .pd-button > .pd-button-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  padding-block: calc(var(--px) * 2);
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.pd-license-meta {
+  font: var(--text-caption);
+  color: var(--color-muted);
+}
+
+.pd-license-credits {
+  white-space: pre-line;
+}
+
+.pd-license-link {
+  display: block;
+  padding-block: calc(var(--px) * 3);
+  color: var(--color-title);
+  text-align: center;
+}
+
+/* 原文保留换行，长行和长网址折到下一行。 */
+.pd-license-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* 原文从左往右排，在从右往左的界面里也靠左。 */
+.pd-license-text > bdi {
+  display: block;
+  text-align: start;
+}
+
 /* 故事是黑字写在羊皮纸上，系统字体补的描边换成纸的颜色。 */
 [dir='rtl'] .pd-story {
   -webkit-text-stroke-color: rgb(196 186 158);

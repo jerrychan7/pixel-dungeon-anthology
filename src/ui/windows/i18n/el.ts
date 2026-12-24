@@ -85,4 +85,14 @@ export default {
     music: 'Μουσική',
     sound: 'Ηχητικά εφέ',
   },
+  WndLicenses: {
+    originalGame: 'Αρχικό παιχνίδι',
+    translations: 'Μεταφράσεις',
+    fonts: 'Γραμματοσειρές',
+    libraries: 'Βιβλιοθήκες',
+    fullRecord: 'Πλήρες αρχείο αδειών',
+    loading: 'Φόρτωση…',
+    loadFailed: 'Δεν ήταν δυνατή η φόρτωση του κειμένου της άδειας.',
+    openFile: 'Άνοιγμα του αρχείου',
+  },
 } satisfies Translation<typeof en, 'el'>;

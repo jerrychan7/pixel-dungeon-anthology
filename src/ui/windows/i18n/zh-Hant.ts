@@ -102,4 +102,14 @@ export default {
     music: '音樂',
     sound: '音效',
   },
+  WndLicenses: {
+    originalGame: '原版遊戲',
+    translations: '譯文',
+    fonts: '字型',
+    libraries: '程式庫',
+    fullRecord: '完整的授權紀錄',
+    loading: '正在載入……',
+    loadFailed: '授權條款原文沒有載入成功。',
+    openFile: '直接開啟檔案',
+  },
 } satisfies Translation<typeof en, 'zh-Hant'>;

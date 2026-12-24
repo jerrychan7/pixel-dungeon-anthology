@@ -86,4 +86,12 @@ export default {
   'WndSettings.quickslot': ['remixed', 'WndSettings_SecondQuickslot'],
   'WndSettings.music': ['remixed', 'WndSettings_Music'],
   'WndSettings.sound': ['remixed', 'WndSettings_Sound'],
+  'WndLicenses.originalGame': { own: '本项目自写的文字' },
+  'WndLicenses.translations': { own: '本项目自写的文字' },
+  'WndLicenses.fonts': { own: '本项目自写的文字' },
+  'WndLicenses.libraries': { own: '本项目自写的文字' },
+  'WndLicenses.fullRecord': { own: '本项目自写的文字' },
+  'WndLicenses.loading': { own: '本项目自写的文字' },
+  'WndLicenses.loadFailed': { own: '本项目自写的文字' },
+  'WndLicenses.openFile': { own: '本项目自写的文字' },
 } satisfies TranslationSources<typeof en>;

@@ -103,4 +103,14 @@ export default {
     music: '音楽',
     sound: '効果音',
   },
+  WndLicenses: {
+    originalGame: '原作ゲーム',
+    translations: '翻訳',
+    fonts: 'フォント',
+    libraries: 'ライブラリ',
+    fullRecord: 'ライセンス記録の全文',
+    loading: '読み込み中…',
+    loadFailed: 'ライセンスの本文を読み込めませんでした。',
+    openFile: 'ファイルを直接開く',
+  },
 } satisfies Translation<typeof en, 'ja'>;

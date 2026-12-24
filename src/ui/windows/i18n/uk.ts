@@ -103,4 +103,14 @@ export default {
     music: 'Музика',
     sound: 'Звуки',
   },
+  WndLicenses: {
+    originalGame: 'Оригінальна гра',
+    translations: 'Переклади',
+    fonts: 'Шрифти',
+    libraries: 'Бібліотеки',
+    fullRecord: 'Повний перелік ліцензій',
+    loading: 'Завантаження…',
+    loadFailed: 'Не вдалося завантажити текст ліцензії.',
+    openFile: 'Відкрити файл',
+  },
 } satisfies Translation<typeof en, 'uk'>;

@@ -109,4 +109,14 @@ export const en = {
     music: 'Music',
     sound: 'Sound FX',
   },
+  WndLicenses: {
+    originalGame: 'Original game',
+    translations: 'Translations',
+    fonts: 'Fonts',
+    libraries: 'Libraries',
+    fullRecord: 'Full license record',
+    loading: 'Loading…',
+    loadFailed: "Couldn't load the license text.",
+    openFile: 'Open the file',
+  },
 } as const;

@@ -103,4 +103,14 @@ export default {
     music: 'الموسيقى',
     sound: 'المؤثرات الصوتية',
   },
+  WndLicenses: {
+    originalGame: 'اللعبة الأصلية',
+    translations: 'الترجمات',
+    fonts: 'الخطوط',
+    libraries: 'المكتبات البرمجية',
+    fullRecord: 'سجل التراخيص الكامل',
+    loading: 'جارٍ التحميل…',
+    loadFailed: 'تعذر تحميل نص الترخيص.',
+    openFile: 'فتح الملف',
+  },
 } satisfies Translation<typeof en, 'ar'>;

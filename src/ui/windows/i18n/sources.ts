@@ -71,4 +71,12 @@ export const sources = {
   'WndSettings.quickslot': ['windows/WndSettings', 'TXT_QUICKSLOT'],
   'WndSettings.music': ['windows/WndSettings', 'TXT_MUSIC'],
   'WndSettings.sound': ['windows/WndSettings', 'TXT_SOUND'],
+  'WndLicenses.originalGame': { own: '原版没有开源许可窗口' },
+  'WndLicenses.translations': { own: '原版没有开源许可窗口' },
+  'WndLicenses.fonts': { own: '原版没有开源许可窗口' },
+  'WndLicenses.libraries': { own: '原版没有开源许可窗口' },
+  'WndLicenses.fullRecord': { own: '原版没有开源许可窗口' },
+  'WndLicenses.loading': { own: '原版没有开源许可窗口' },
+  'WndLicenses.loadFailed': { own: '原版没有开源许可窗口' },
+  'WndLicenses.openFile': { own: '原版没有开源许可窗口' },
 } satisfies JavaSources<typeof en>;

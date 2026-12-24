@@ -103,4 +103,14 @@ export default {
     music: 'מוזיקה',
     sound: 'אפקטים קוליים',
   },
+  WndLicenses: {
+    originalGame: 'המשחק המקורי',
+    translations: 'תרגומים',
+    fonts: 'גופנים',
+    libraries: 'ספריות תוכנה',
+    fullRecord: 'רשומת הרישיונות המלאה',
+    loading: 'בטעינה…',
+    loadFailed: 'טעינת נוסח הרישיון נכשלה.',
+    openFile: 'פתיחת הקובץ',
+  },
 } satisfies Translation<typeof en, 'he'>;

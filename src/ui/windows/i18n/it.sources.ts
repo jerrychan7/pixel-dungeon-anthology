@@ -81,4 +81,12 @@ export default {
   'WndSettings.quickslot': { own: '原译文不能直接用；自译，未经母语者审校' },
   'WndSettings.music': ['remixed', 'WndSettings_Music'],
   'WndSettings.sound': { own: '原译文不能直接用；自译，未经母语者审校' },
+  'WndLicenses.originalGame': { own: '自译，未经母语者审校' },
+  'WndLicenses.translations': { own: '自译，未经母语者审校' },
+  'WndLicenses.fonts': { own: '自译，未经母语者审校' },
+  'WndLicenses.libraries': { own: '自译，未经母语者审校' },
+  'WndLicenses.fullRecord': { own: '自译，未经母语者审校' },
+  'WndLicenses.loading': { own: '自译，未经母语者审校' },
+  'WndLicenses.loadFailed': { own: '自译，未经母语者审校' },
+  'WndLicenses.openFile': { own: '自译，未经母语者审校' },
 } satisfies TranslationSources<typeof en>;

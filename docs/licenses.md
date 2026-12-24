@@ -84,7 +84,13 @@
 - 按 `--prod` 列出的有 `solid-js`、`@solidjs/web`、`@solidjs/signals`、`seroval`、`seroval-plugins`、`csstype`，都是 MIT；MIT 要求分发时带上版权声明和许可文本，打包时复制到 `licenses/npm/`。`csstype` 是 `@solidjs/web` 依赖的类型声明，编译后没有任何代码进产物，所以不带它的许可；其余几个不管打包时用到多少都带上。
 - 生成大图用的 `sharp`（Apache-2.0，可选依赖）带着 libvips 的预编译包（LGPL-3.0-or-later）；装不上它的平台用系统装的 `cwebp`（libwebp，BSD-3-Clause）。两者都只在开发和打包时运行，不进产物。
 - 只在开发时用：大部分是 MIT，另有 Apache-2.0（TypeScript 等）、MPL-2.0（Vite 用的 `lightningcss`）、ISC、BSD-3-Clause、0BSD。它们的代码不进产物。
-- 加了进产物的依赖，要在 [licenses.plugin.ts](../scripts/licenses.plugin.ts) 里加上它的许可文件。
+- 加了进产物的依赖，要在 [licenses.plugin.ts](../scripts/licenses.plugin.ts) 里加上它的许可文件，在[游戏里的许可清单](#游戏里的许可清单)里加一项。
+
+## 游戏里的许可清单
+
+关于页的「开源许可」打开游戏里的窗口，按原版、译文、字体、程序库分组列出名称、作者和许可名，点一项显示产物里那份许可原文。列什么只写在 [license-list.ts](../src/shared/license-list.ts)。名称、作者、许可名照许可文件和本文，查不到的不写。
+
+往产物里加一份许可文件（放进 `public/licenses/`，或者写进打包插件）时，在清单里加一项；漏了的话 [licenses.plugin.test.ts](../scripts/licenses.plugin.test.ts) 失败。
 
 ## 发布网页时要一起给出什么
 
@@ -92,7 +98,7 @@
 
 还要做、打包脚本做不了的：
 
-- 页面上让玩家找得到源码和许可：关于页给出仓库地址和这份记录的链接。仓库要是公开的。
+- 页面上让玩家找得到源码和许可：关于页给出仓库地址和许可窗口，窗口最后链到这份记录。仓库要是公开的。
 - 源码要和发布的版本对得上：给出构建这一版用的提交或标签，并保持可以免费取得。GPLv3 第 6 条 d 项说的是从网络提供目标代码时，以同样方便的方式提供对应源码；网页游戏的代码发到了玩家的浏览器里，按分发对待。
 - 对应源码包括构建脚本和 `package.json`、锁文件。
 - 产物里带着原版的图片、声音和由原版字体图生成的字体，这份记录（注明原版作者、许可和改动）要跟着发布。

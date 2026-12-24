@@ -104,4 +104,14 @@ export default {
     music: 'Muziko',
     sound: 'Sonefektoj',
   },
+  WndLicenses: {
+    originalGame: 'Originala ludo',
+    translations: 'Tradukoj',
+    fonts: 'Tiparoj',
+    libraries: 'Bibliotekoj',
+    fullRecord: 'Plena registro de permesiloj',
+    loading: 'Ŝargado…',
+    loadFailed: 'Ne eblis ŝargi la tekston de la permesilo.',
+    openFile: 'Malfermi la dosieron',
+  },
 } satisfies Translation<typeof en, 'eo'>;

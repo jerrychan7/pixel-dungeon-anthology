@@ -103,4 +103,14 @@ export default {
     music: '음악',
     sound: '효과음',
   },
+  WndLicenses: {
+    originalGame: '원작 게임',
+    translations: '번역',
+    fonts: '글꼴',
+    libraries: '라이브러리',
+    fullRecord: '전체 라이선스 기록',
+    loading: '불러오는 중…',
+    loadFailed: '라이선스 원문을 불러오지 못했습니다.',
+    openFile: '파일 직접 열기',
+  },
 } satisfies Translation<typeof en, 'ko'>;

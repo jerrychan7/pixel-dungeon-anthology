@@ -103,4 +103,14 @@ export default {
     music: 'Zene',
     sound: 'Hangeffektek',
   },
+  WndLicenses: {
+    originalGame: 'Eredeti játék',
+    translations: 'Fordítások',
+    fonts: 'Betűtípusok',
+    libraries: 'Programkönyvtárak',
+    fullRecord: 'Teljes licencnyilvántartás',
+    loading: 'Betöltés…',
+    loadFailed: 'A licenc szövegét nem sikerült betölteni.',
+    openFile: 'Fájl megnyitása',
+  },
 } satisfies Translation<typeof en, 'hu'>;

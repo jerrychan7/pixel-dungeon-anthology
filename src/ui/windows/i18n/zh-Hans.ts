@@ -102,4 +102,14 @@ export default {
     music: '音乐',
     sound: '音效',
   },
+  WndLicenses: {
+    originalGame: '原版游戏',
+    translations: '译文',
+    fonts: '字体',
+    libraries: '程序库',
+    fullRecord: '完整的许可记录',
+    loading: '正在载入……',
+    loadFailed: '许可原文没有载入成功。',
+    openFile: '直接打开文件',
+  },
 } satisfies Translation<typeof en, 'zh-Hans'>;

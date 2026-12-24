@@ -55,6 +55,8 @@ export const COMPONENTS = {
   WndInfoPlant: '.pd-window .pd-icon-title',
   WndItem: '.pd-window .pd-actions',
   WndJournal: '.pd-window .pd-journal',
+  WndLicenses: '.pd-window .pd-licenses',
+  WndLicenseText: '.pd-window .pd-license-text, .pd-window [role="alert"] + .pd-license-link',
   WndRanking: '.pd-window .pd-ranking',
   WndSettings: '.pd-window .pd-settings',
   WndStory: '.pd-window .pd-story',

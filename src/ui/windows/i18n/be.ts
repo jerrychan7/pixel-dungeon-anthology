@@ -104,4 +104,14 @@ export default {
     music: 'Музыка',
     sound: 'Гукавыя эфекты',
   },
+  WndLicenses: {
+    originalGame: 'Арыгінальная гульня',
+    translations: 'Пераклады',
+    fonts: 'Шрыфты',
+    libraries: 'Бібліятэкі',
+    fullRecord: 'Поўны спіс ліцэнзій',
+    loading: 'Загрузка…',
+    loadFailed: 'Не ўдалося загрузіць тэкст ліцэнзіі.',
+    openFile: 'Адкрыць файл',
+  },
 } satisfies Translation<typeof en, 'be'>;

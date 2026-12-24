@@ -103,4 +103,14 @@ export default {
     music: 'Musik',
     sound: 'Suara FX',
   },
+  WndLicenses: {
+    originalGame: 'Game asli',
+    translations: 'Terjemahan',
+    fonts: 'Fon',
+    libraries: 'Pustaka',
+    fullRecord: 'Catatan lisensi lengkap',
+    loading: 'Memuat…',
+    loadFailed: 'Teks lisensi gagal dimuat.',
+    openFile: 'Buka berkas',
+  },
 } satisfies Translation<typeof en, 'id'>;

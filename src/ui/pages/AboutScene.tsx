@@ -1,13 +1,18 @@
-// 关于页。署名照原版，另加说明本项目是重写、译文取自哪里的两段，和本版源码、开源许可两个链接。
+// 关于页。署名照原版，另加说明本项目是重写、译文取自哪里的两段，本版源码的链接和打开开源许可窗口的按钮。
 // 对应 [AboutScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/AboutScene.java#AboutScene,TXT,LNK,create,onBackPressed)。
 
 import { t } from '@ui/pages/i18n';
 import { Icons } from '@content/Icons';
-import { LICENSES_PATH, SOURCE_URL } from '@shared/project-url';
+import { SOURCE_URL } from '@shared/project-url';
+import type { JSX } from '@solidjs/web';
 import { onSettled } from 'solid-js';
 import { t as uiText } from '../i18n';
+import { playClick } from '../widgets/click';
 import { Icon } from '../widgets/Icon';
 import { Isolated } from '../widgets/Isolated';
+import { WindowStack } from '../windows/window-stack';
+import { WindowHost } from '../windows/WindowHost';
+import { openLicenses } from '../windows/WndLicenses';
 import { ExitButton } from './ExitButton';
 import { fitScale, focusPage, listenEscape } from './page-frame';
 import '../widgets/widgets.css';
@@ -16,15 +21,22 @@ import './pages.css';
 const LINK = 'pixeldungeon.watabou.ru';
 
 export function AboutScene(props: { onBack: () => void }) {
+  const stack = new WindowStack<() => JSX.Element>(() => {});
+
   onSettled(() => {
     focusPage();
     const stopScale = fitScale();
     const stopKeys = listenEscape(() => {
-      props.onBack();
+      if (stack.top === null) {
+        props.onBack();
+      } else {
+        stack.back();
+      }
     });
     return () => {
       stopScale();
       stopKeys();
+      stack.clear();
     };
   });
 
@@ -45,15 +57,24 @@ export function AboutScene(props: { onBack: () => void }) {
         <a class="pd-about-source" href={SOURCE_URL} target="_blank" rel="noopener">
           {uiText('About.sourceCode')}
         </a>
-        <a href={`${import.meta.env.BASE_URL}${LICENSES_PATH}`} target="_blank" rel="noopener">
+        <button
+          type="button"
+          class="pd-about-licenses"
+          aria-haspopup="dialog"
+          onClick={() => {
+            playClick();
+            openLicenses(stack);
+          }}
+        >
           {uiText('About.licenses')}
-        </a>
+        </button>
       </div>
       <ExitButton
         onClick={() => {
           props.onBack();
         }}
       />
+      <WindowHost stack={stack} />
     </div>
   );
 }

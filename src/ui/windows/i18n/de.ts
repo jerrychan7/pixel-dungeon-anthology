@@ -103,4 +103,14 @@ export default {
     music: 'Musik',
     sound: 'Toneffekte',
   },
+  WndLicenses: {
+    originalGame: 'Originalspiel',
+    translations: 'Übersetzungen',
+    fonts: 'Schriftarten',
+    libraries: 'Bibliotheken',
+    fullRecord: 'Vollständige Lizenzübersicht',
+    loading: 'Wird geladen…',
+    loadFailed: 'Der Lizenztext konnte nicht geladen werden.',
+    openFile: 'Datei öffnen',
+  },
 } satisfies Translation<typeof en, 'de'>;

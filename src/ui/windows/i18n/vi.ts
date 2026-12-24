@@ -103,4 +103,14 @@ export default {
     music: 'Nhạc',
     sound: 'Hiệu ứng âm thanh',
   },
+  WndLicenses: {
+    originalGame: 'Trò chơi gốc',
+    translations: 'Bản dịch',
+    fonts: 'Phông chữ',
+    libraries: 'Thư viện',
+    fullRecord: 'Bản ghi giấy phép đầy đủ',
+    loading: 'Đang tải…',
+    loadFailed: 'Không tải được nội dung giấy phép.',
+    openFile: 'Mở tệp',
+  },
 } satisfies Translation<typeof en, 'vi'>;

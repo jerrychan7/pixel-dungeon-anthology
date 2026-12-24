@@ -134,4 +134,12 @@ export default {
     reason: '按术语对照表、对照英文核对意思，改错译、错字和语法',
   },
   'WndSettings.sound': ['remixed', 'WndSettings_Sound'],
+  'WndLicenses.originalGame': { own: '自译，未经母语者审校' },
+  'WndLicenses.translations': { own: '自译，未经母语者审校' },
+  'WndLicenses.fonts': { own: '自译，未经母语者审校' },
+  'WndLicenses.libraries': { own: '自译，未经母语者审校' },
+  'WndLicenses.fullRecord': { own: '自译，未经母语者审校' },
+  'WndLicenses.loading': { own: '自译，未经母语者审校' },
+  'WndLicenses.loadFailed': { own: '自译，未经母语者审校' },
+  'WndLicenses.openFile': { own: '自译，未经母语者审校' },
 } satisfies TranslationSources<typeof en>;
