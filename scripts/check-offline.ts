@@ -1,6 +1,7 @@
 // 用无头 Chrome 查 service worker：打开过一次后断网能不能玩，发布新版本以后开着的页面和下次打开各是哪一版，
 // 两个标签页时旧的那个怎样，
 // 撤掉 service worker 以后是不是清理干净。由 check-subpath.ts 调用。新写的。
+// 玩过以后看 wiki，缓存里不能有 wiki 的文件。
 // OFFLINE_ENABLED 关掉时只查撤掉版。
 // 「发布新版本」是把 dist/ 复制一份，改入口脚本和中文译文的内容和文件名，再生成一次 sw.js，不重新打包。
 
@@ -21,6 +22,7 @@ import { OFFLINE_ENABLED } from '../src/shared/offline.ts';
 import { checkHubShown, checkNoProblems, watchPage } from './lib/hub-check.ts';
 import { check, type Deployment, TIMEOUT } from './lib/subpath-server.ts';
 import { writeWorker } from './offline.plugin.ts';
+import { WIKI_FILE } from './wiki/built.ts';
 
 /** 打包产物里游戏页的入口脚本。 */
 function entryOf(directory: string): string {
@@ -170,7 +172,24 @@ async function offlinePlay(browser: Browser, base: string, deployment: Deploymen
   check((await language()) === 'zh-Hans', '断网时换到没取过的语言，界面语言变了。');
   check(errors.length === 0, `断网时页面抛错：${errors.join('\n')}`);
   deployment.down = false;
+  await wikiNotCached(page, base);
   await context.close();
+}
+
+/** 装着 service worker 时看过 wiki，缓存里也不能有它的文件。 */
+async function wikiNotCached(page: Page, base: string): Promise<void> {
+  for (const address of ['wiki/', 'wiki/original/ja/monsters/']) {
+    await page.goto(`${base}${address}`);
+    await page.waitForLoadState('networkidle');
+    await page.evaluate(() => document.fonts.ready);
+  }
+  check(
+    await page.evaluate(() => navigator.serviceWorker.controller !== null),
+    '前提：wiki 页面应当在 service worker 的作用范围里。',
+  );
+  const { urls } = await cachedFiles(page);
+  const wiki = urls.filter((url) => WIKI_FILE.test(url.slice(base.length)));
+  check(wiki.length === 0, `缓存里有 wiki 的文件：${wiki.join('、')}`);
 }
 
 interface Versions {

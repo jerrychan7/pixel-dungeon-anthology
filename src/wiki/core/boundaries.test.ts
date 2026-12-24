@@ -1,4 +1,5 @@
 import { readdirSync, readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { CATEGORIES } from './categories';
@@ -21,7 +22,14 @@ describe('哪些部分能互相 import', () => {
   it('src/wiki/ 以外的代码不 import 它', () => {
     const bad = [...sources('src'), ...sources('scripts')]
       .filter(({ file }) => !file.startsWith('src/wiki/') && !file.startsWith('scripts/wiki'))
-      .filter(({ imports }) => imports.some((from) => /(^|\/)wiki(\/|$)/.test(from)));
+      // 相对路径按引用它的文件换算，scripts/wiki/ 是生成 wiki 的脚本，别的检查脚本可以引用。
+      .filter(({ file, imports }) =>
+        imports.some((from) =>
+          from.startsWith('.')
+            ? join(dirname(file), from).startsWith('src/wiki/')
+            : /(^|\/)wiki(\/|$)/.test(from),
+        ),
+      );
     expect(bad.map(({ file }) => file)).toEqual([]);
   });
 

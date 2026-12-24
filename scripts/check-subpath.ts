@@ -4,6 +4,7 @@
 // 首页另查：打开它不下载游戏；脚本起了作用（换成浏览器的语言、原版外框和字体）；换了语言后进游戏是同一种。
 // 不存在的网址另查：回的是 404.html。
 // 服务器见 lib/subpath-server.ts。断网能不能玩、发布新版本以后怎样换，见 check-offline.ts。
+// wiki：打包出的文件见 wiki/built.ts，在浏览器里的行为见 wiki/subpath.ts。
 // 另查浏览器缓存着旧版游戏页、它指的脚本已经被删掉时页面怎么办，见 original/index.html 里的处理。
 
 import { existsSync, readFileSync } from 'node:fs';
@@ -15,6 +16,8 @@ import { checkOffline } from './check-offline.ts';
 import { checkHubShown, checkNoProblems, watchPage } from './lib/hub-check.ts';
 import { check, type Deployment, listen, PREFIX, TIMEOUT } from './lib/subpath-server.ts';
 import { wantsBundled } from './lib/test-browser.ts';
+import { wikiProblems } from './wiki/built.ts';
+import { checkWiki } from './wiki/subpath.ts';
 
 const root = join(import.meta.dirname, '..');
 const dist = join(root, 'dist');
@@ -209,7 +212,20 @@ async function hub(browser: Browser, base: string): Promise<void> {
   await page.goto(`${base}original?keep=1`);
   await page.locator('.pd-title-page').waitFor();
   check(page.url() === `${base}original/?keep=1`, `不带斜杠的地址打开后是 ${page.url()}`);
+  await page.goto(base);
+  await wikiButton(page, `${base}wiki/original/`, 'en');
   await context.close();
+}
+
+/** 点首页的 wiki 按钮，打开的是这种语言的 wiki，那一页能点回首页。 */
+async function wikiButton(page: Page, address: string, language: string): Promise<void> {
+  const base = page.url();
+  await page.locator('.hub-wiki').click();
+  await page.waitForURL(address);
+  const shown = await page.evaluate(() => document.documentElement.lang);
+  check(shown === language, `wiki 页面的语言是 ${shown}，应当是 ${language}`);
+  await page.locator('header > a').first().click();
+  await page.waitForURL(base);
 }
 
 /** 非英语的浏览器打开首页，再换一种语言进游戏。 */
@@ -227,6 +243,7 @@ async function translatedHub(browser: Browser, base: string): Promise<void> {
   await page.locator('.hub-list button[lang="ja"]').click();
   await checkHubShown(page, 'ja');
   await checkHubAlone(page, requested);
+  await wikiButton(page, `${base}wiki/original/ja/`, 'ja');
   checkNoProblems(problems);
   await page.locator('a[href="original/"]').click();
   await page.locator('.pd-title-page').waitFor();
@@ -304,6 +321,8 @@ async function main(): Promise<void> {
   const server = await listen(deployment);
   const { base } = server;
   const { origin } = new URL(base);
+  const inFiles = wikiProblems(dist);
+  check(inFiles.length === 0, `打包产物里的 wiki 有问题：\n${inFiles.join('\n')}`);
   const browser = await chromium.launch({ channel: wantsBundled() ? 'chromium' : 'chrome' });
   const problems: string[] = [];
   const requested: string[] = [];
@@ -329,6 +348,7 @@ async function main(): Promise<void> {
       await hub(browser, base);
       await translatedHub(browser, base);
       await missingPage(browser, base);
+      await checkWiki(browser, base);
       await walk(page, base, requested);
       await staleEntry(browser, base, deployment);
       await checkOffline(browser, base, deployment);

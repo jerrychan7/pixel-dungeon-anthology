@@ -1,5 +1,5 @@
 // 在子目录下用浏览器打开打包产物里的 wiki：直接打开一页能用、只取 wiki 的文件、不注册 service worker、
-// 搜索和换语言和回首页能用，玩过游戏以后缓存里也没有 wiki 的文件。新写的。
+// 搜索和换语言和回首页能用。check-subpath.ts 调用。缓存里没有 wiki 的文件由 check-offline.ts 查。新写的。
 
 import type { Browser, Page } from 'playwright';
 import { check, TIMEOUT } from '../lib/subpath-server.ts';
@@ -91,38 +91,7 @@ async function directPage(browser: Browser, base: string): Promise<void> {
   await context.close();
 }
 
-/** 装上 service worker 以后看过 wiki，缓存里不能有它的文件。 */
-async function notCached(browser: Browser, base: string): Promise<void> {
-  const context = await browser.newContext({ locale: 'en-US' });
-  const page = await context.newPage();
-  page.setDefaultTimeout(TIMEOUT);
-  await page.goto(`${base}original/`);
-  await page.locator('.pd-title-page').waitFor();
-  await page.evaluate(async () => {
-    await navigator.serviceWorker.ready;
-  });
-  await page.reload();
-  await page.locator('.pd-title-page').waitFor();
-  await page.goto(`${base}wiki/original/ja/monsters/`);
-  await page.waitForLoadState('networkidle');
-  await headingFontLoaded(page);
-  await page.goto(`${base}wiki/`);
-  await page.waitForLoadState('networkidle');
-  const cached = await page.evaluate(async () => {
-    const urls: string[] = [];
-    for (const name of await caches.keys()) {
-      urls.push(...(await (await caches.open(name)).keys()).map((request) => request.url));
-    }
-    return urls;
-  });
-  check(cached.length > 0, '缓存是空的，没有查到什么。');
-  const wiki = cached.filter((url) => WIKI_FILE.test(url.slice(base.length)));
-  check(wiki.length === 0, `缓存里有 wiki 的文件：${wiki.join('、')}`);
-  await context.close();
-}
-
 /** base 是部署根的网址。没有问题时返回，否则抛错。 */
 export async function checkWiki(browser: Browser, base: string): Promise<void> {
   await directPage(browser, base);
-  await notCached(browser, base);
 }
