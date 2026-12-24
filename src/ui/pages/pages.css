@@ -259,6 +259,7 @@
 
 .pd-exit,
 .pd-prefs,
+.pd-lang,
 .pd-dashboard-item,
 .pd-record,
 .pd-badge-cell {
@@ -271,20 +272,21 @@
   user-select: none;
 }
 
-:is(.pd-exit, .pd-prefs, .pd-dashboard-item, .pd-record, button.pd-badge-cell) {
+:is(.pd-exit, .pd-prefs, .pd-lang, .pd-dashboard-item, .pd-record, button.pd-badge-cell) {
   cursor: pointer;
 }
 
-:is(.pd-exit, .pd-prefs, .pd-dashboard-item, .pd-record, .pd-badge-cell):focus-visible {
+:is(.pd-exit, .pd-prefs, .pd-lang, .pd-dashboard-item, .pd-record, .pd-badge-cell):focus-visible {
   outline: var(--px) solid var(--color-title);
 }
 
-:is(.pd-exit, .pd-prefs, .pd-dashboard-item img):active {
+:is(.pd-exit, .pd-prefs, .pd-lang, .pd-dashboard-item img):active {
   filter: brightness(1.5);
 }
 
 .pd-exit,
-.pd-prefs {
+.pd-prefs,
+.pd-lang {
   position: fixed;
   top: 0;
   line-height: 0;
@@ -296,6 +298,19 @@
 
 .pd-prefs {
   inset-inline-start: 0;
+}
+
+/* 设置按钮占横向 0 到 16（单位是原版像素）。语言按钮从 18 开始，中间的 2 像素点了没有反应；
+   图标两边和下面各多出 2 像素也能点。图标的位置是横向 20、纵向 1，和设置图标上下大致居中对齐。 */
+.pd-lang {
+  inset-inline-start: calc(var(--px) * 18);
+  padding: calc(var(--px) * 1) calc(var(--px) * 2);
+}
+
+.pd-lang > .pd-sprite {
+  width: calc(var(--px) * 16);
+  height: calc(var(--px) * 16);
+  background-size: 100% 100%;
 }
 
 .pd-page-title {

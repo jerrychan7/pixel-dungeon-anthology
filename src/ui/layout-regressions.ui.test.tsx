@@ -18,6 +18,7 @@ import { windowContent } from './DungeonUi';
 import { t as hudText } from './hud/i18n';
 import { LootIndicator } from './hud/LootIndicator';
 import { StartScene } from './pages/StartScene';
+import { TitleScene } from './pages/TitleScene';
 import { LanguageList } from './windows/LanguageList';
 import { covered, scrollbars } from './testing/checks';
 import { onCleanUp, press, setUp, settle, show, showHud, startGame } from './testing/env';
@@ -307,4 +308,27 @@ test('语言列表里「未经母语者审校」只在最后写一次，名字�
     expect(button.querySelector('bdi')?.textContent).not.toContain('*');
     expect(button.textContent).not.toContain('审校');
   }
+});
+
+test('标题页的语言按钮和设置按钮不挨着，点了打开语言列表，Esc 关掉后焦点回到按钮', async () => {
+  setUp(PHONE, 'zh-Hans');
+  // 页面只把图片交给画布，这里不画画面。
+  // oxlint-disable-next-line typescript/consistent-type-assertions, typescript/no-unsafe-type-assertion
+  const images = {} as Parameters<typeof TitleScene>[0]['images'];
+  show(() => <TitleScene images={images} onOpen={none} />);
+  await settle();
+  const button = document.querySelector<HTMLElement>('.pd-lang')!;
+  expect(button.getAttribute('aria-label')).toBe('语言 (Language)');
+  const prefs = rect('.pd-prefs');
+  const own = rect('.pd-lang');
+  // 设置按钮宽 16 个原版像素，两个按钮之间空 2 个。
+  expect(own.left - prefs.right).toBeCloseTo(prefs.width / 8, 5);
+  button.focus();
+  press(button);
+  await settle();
+  expect(document.querySelector('dialog .pd-languages')).not.toBeNull();
+  window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+  await settle();
+  expect(document.querySelector('dialog')).toBeNull();
+  expect(document.activeElement).toBe(button);
 });

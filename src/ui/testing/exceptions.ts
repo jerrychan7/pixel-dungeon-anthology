@@ -107,7 +107,7 @@ const EXCEPTIONS: readonly Exception[] = [
   },
   {
     check: 'scroll',
-    screens: [...TITLE_SCREENS, '标题页的设置', '语言列表'],
+    screens: [...TITLE_SCREENS, '标题页的设置', '语言列表', '语言按钮打开的语言列表'],
     sizes: PHONES,
     codes: 'any',
     element: '.pd-title-page',

@@ -1,4 +1,4 @@
-// 设置窗口里选语言的列表，只列英文和有译文的语言。原版没有这一项。新写的。
+// 选语言的列表，设置窗口和标题页的语言按钮都用它，只列英文和有译文的语言。原版没有这一项。新写的。
 
 import { createSignal, createUniqueId, For, Show } from 'solid-js';
 import { GameInput } from '@logic/GameInput';

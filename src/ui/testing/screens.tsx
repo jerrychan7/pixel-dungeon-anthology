@@ -216,7 +216,8 @@ function otherPages(): Screen[] {
     outsideDungeon(unlockBadges);
   };
   return [
-    page('标题页', 'TitleScene', title),
+    page('标题页', ['TitleScene', 'LanguageButton'], title),
+    page('语言按钮打开的语言列表', 'LanguageList', title, { after: () => click('.pd-lang') }),
     page('标题页的设置', 'WndSettings', title, { after: () => click('.pd-prefs') }),
     page('语言列表', 'LanguageList', title, {
       after: async () => {

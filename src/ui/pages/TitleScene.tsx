@@ -1,7 +1,8 @@
 // 标题页。打开网页先到这里。
-// 原版的退出按钮网页版不放；左上角的按钮打开设置。两个火把画在一块小画布上，见 Torches.tsx。
+// 原版的退出按钮网页版不放；左上角的两个按钮打开设置和语言列表。两个火把画在一块小画布上，见 Torches.tsx。
 // 对应 [TitleScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/TitleScene.java#TitleScene,TXT_PLAY,TXT_HIGHSCORES,TXT_BADGES,TXT_ABOUT,create,placeTorch,DashboardItem,SIZE,IMAGE_SIZE,image,label,createChildren,layout,onTouchDown,onTouchUp)。
 // 对应 [PrefsButton.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/PrefsButton.java#PrefsButton,image,createChildren,layout,onTouchDown,onTouchUp,onClick)。
+// 语言按钮原版没有，加在设置按钮旁边，位置照 Easier Sprouted PD 的 [TitleScene.java](/pd.ignore/espd/app/src/main/java/com/github/epd/sprout/scenes/TitleScene.java#create)。
 
 import { t } from '@ui/pages/i18n';
 import { t as windowText } from '@ui/windows/i18n';
@@ -17,8 +18,10 @@ import { playSceneMusic } from '../audio';
 import { clickOnPress } from '../widgets/click';
 import { Icon } from '../widgets/Icon';
 import { WindowStack } from '../windows/window-stack';
+import { LanguageList } from '../windows/LanguageList';
 import { WindowHost } from '../windows/WindowHost';
 import { WndSettings } from '../windows/WndSettings';
+import { LanguageButton } from './LanguageButton';
 import { fitScale, focusPage, listenEscape } from './page-frame';
 import { Torches } from './Torches';
 import '../widgets/widgets.css';
@@ -90,6 +93,21 @@ export function TitleScene(props: {
       >
         <Icon rect={Icons.PREFS} />
       </button>
+      <LanguageButton
+        onClick={() => {
+          stack.open({
+            label: windowText('Language.label'),
+            content: () => (
+              <LanguageList
+                inGame={false}
+                onBack={() => {
+                  stack.back();
+                }}
+              />
+            ),
+          });
+        }}
+      />
       <p class="pd-version">
         <bdi dir="ltr">{VERSION}</bdi>
       </p>

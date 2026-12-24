@@ -37,6 +37,9 @@ const OTHER = ['other'] as const;
 const ONE_OTHER = ['one', 'other'] as const;
 const SLAVIC = ['one', 'few', 'many', 'other'] as const;
 
+/** 英文的「语言」一词。界面是别的语言时也照原样读出来，让看不懂当前语言的玩家认得语言按钮。 */
+export const ENGLISH_LANGUAGE_WORD = 'Language';
+
 /** 英文是词条键的来源，打在主程序里。其余语言的词条各打成一个 JSON。 */
 export const LANGUAGES = {
   en: {

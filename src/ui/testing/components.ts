@@ -22,6 +22,7 @@ export const COMPONENTS = {
   Hud: '.pd-hud',
   'hud-sprite': '.pd-tool .pd-sprite',
   InterlevelScene: '.pd-interlevel',
+  LanguageButton: '.pd-lang',
   LanguageList: '.pd-languages',
   LanguageNotice: '.bottom-notices [role="alert"] button[type="button"] + button',
   LootIndicator: '.pd-tag-item',
