@@ -29,3 +29,11 @@ Easier Sprouted PD 的图标图，标题页语言按钮的图标从里面切。
 - 来源：<https://github.com/TakWolf/fusion-pixel-font> 2026.11.10 版发布页的三个 `proportional-otf.woff2` 包。
 - 许可：SIL Open Font License 1.1，全文和它包含的上游字体的许可在 [public/licenses/fusion-pixel/](../public/licenses/fusion-pixel/OFL.txt)。
 - 改动：没有改动。只放了包里的一部分文件，放了哪些、每个文件的 sha256 见[许可记录](../docs/licenses.md#缝合像素字体)。
+
+## pixelated-elegance
+
+希伯来语的像素字体 Pixelated Elegance 0.4。打包和开发服务器按现在的词条从里面切出要用的字。
+
+- 来源：<https://ggbot.itch.io/pixelated-elegance-font>。作者 GGBotNet，希伯来字母是 Niv Baehr 画的。
+- 许可：CC0 1.0，全文是同目录的 `License.txt`。
+- 改动：没有改动。只放了包里的 TTF 和许可文件，sha256 见[许可记录](../docs/licenses.md#pixelated-elegance)。

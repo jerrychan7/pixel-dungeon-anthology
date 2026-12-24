@@ -48,6 +48,22 @@
 | misaki | 8 | 可自由使用、修改、分发 |
 | miseki-bitmap | 8 | OFL 1.1 |
 
+## Pixelated Elegance
+
+希伯来语的像素字体。
+
+- 来源：<https://ggbot.itch.io/pixelated-elegance-font> 的 0.4 版（2026-02-26 更新，这一版起有希伯来字母），2026-12-24 下载。换版本时这里的版本号和校验值一起改。
+- 作者：GGBotNet；希伯来字母是 Niv Baehr（blooperz）画的。
+- 许可：CC0 1.0，作者放弃著作权，不要求署名。发布包里的 `License.txt` 是 CC0 全文，原样放在 [assets/pixelated-elegance/](../assets/README.md) 和 [public/licenses/pixelated-elegance/](../public/licenses/pixelated-elegance/License.txt)。发布页和包里的说明没有提到用了别人的字体；拉丁字母和希伯来字母是不是全由这两位原创，没有别的办法核实。
+
+| 文件 | sha256 |
+|---|---|
+| `PixelatedElegance_Font_0_4.zip`（下载的包，不进版本库） | `743c09dd7c2289d7436bb40ea26e0d5a5c6f4843eee3e4ea7a4ee7e046aea453` |
+| [Pixelated Elegance.ttf](../assets/pixelated-elegance/Pixelated%20Elegance.ttf) | `1f253be437d5264d6d55904d50f282185dafe476163aa85fe78b1ff0d405057d` |
+| [License.txt](../assets/pixelated-elegance/License.txt) | `f4e7f373b9b996950337e8d41a4a2939c2d90b7725e9baf3d5084a22717ad328` |
+
+- 版本库里的两个文件是包里的原样文件。包里另有设计工程文件 `.pxf` 和指向作者网站的链接，没有放。
+
 ## 原版的代码和素材
 
 - [Pixel Dungeon](https://github.com/watabou/pixel-dungeon) 和它的游戏库 [PD-classes](https://github.com/watabou/PD-classes)，作者 Watabou，GPLv3。本项目的代码是用 TypeScript 按它们重写的，按 GPLv3 的衍生作品对待。钉住的提交见 [upstream.lock.json](../upstream.lock.json)。
@@ -96,7 +112,7 @@ Remixed Dungeon 的关于页另按语言列了译者（`AboutScene_Translation_N
 
 ## 发布网页时要一起给出什么
 
-打包产物的 `licenses/` 里有：本项目的 GPL 全文、这份记录（`README.txt`，相对链接改指产物里的文件或仓库网址）、npm 依赖的许可；字体的 OFL 和上游字体许可在 `licenses/fusion-pixel/`。
+打包产物的 `licenses/` 里有：本项目的 GPL 全文、这份记录（`README.txt`，相对链接改指产物里的文件或仓库网址）、npm 依赖的许可；字体的 OFL 和上游字体许可在 `licenses/fusion-pixel/`，Pixelated Elegance 的 CC0 全文在 `licenses/pixelated-elegance/`。
 
 还要做、打包脚本做不了的：
 

@@ -106,6 +106,12 @@ export const LICENSE_GROUPS: readonly LicenseGroup[] = [
         license: 'OFL 1.1',
         file: `${FONTS}/miseki-bitmap/LICENSE.txt`,
       },
+      {
+        name: 'Pixelated Elegance',
+        authors: 'GGBotNet, Niv Baehr',
+        license: 'CC0 1.0',
+        file: 'licenses/pixelated-elegance/License.txt',
+      },
     ],
   },
   {

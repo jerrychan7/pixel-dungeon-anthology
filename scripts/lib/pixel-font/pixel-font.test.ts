@@ -7,7 +7,7 @@ import { present } from '../../../src/shared/at.ts';
 import { pixelLanguage } from '../../../src/shared/pixel-font.ts';
 import { buildPixelFont } from './build.ts';
 import { baseChars, charsOf } from './charset.ts';
-import { readCmap, type SourceFont, woff2Tables } from './source.ts';
+import { openSourceFont, readCmap, type SourceFont, woff2Tables } from './source.ts';
 import { PIXEL_LANGUAGES, pixelFontGenerators, plannedSubsets } from './generator.ts';
 import { buildSubset, missingProblems } from './subsets.ts';
 import { vendorFont } from './vendor.ts';
@@ -31,6 +31,31 @@ test('版本库里的源字体和许可记录里的校验值一致', () => {
     const hash = createHash('sha256').update(readFileSync(join(directory, file)));
     expect(record, file).toContain(hash.digest('hex'));
   }
+});
+
+test('Pixelated Elegance 的文件和许可记录里的校验值一致，发布的许可是同一份', () => {
+  const record = readFileSync(join(root, 'docs/licenses.md'), 'utf8');
+  const read = (path: string): Buffer => readFileSync(join(root, path));
+  for (const file of ['Pixelated Elegance.ttf', 'License.txt']) {
+    const hash = createHash('sha256').update(read(`assets/pixelated-elegance/${file}`));
+    expect(record, file).toContain(hash.digest('hex'));
+  }
+  expect(read('public/licenses/pixelated-elegance/License.txt')).toEqual(
+    read('assets/pixelated-elegance/License.txt'),
+  );
+});
+
+test('TTF 的字形读成点阵：一个像素不是整数个字体单位时步进和高度取整', () => {
+  const file = readFileSync(join(root, 'assets/pixelated-elegance/Pixelated Elegance.ttf'));
+  const font = openSourceFont(file, 9);
+  expect([font.ascent, font.descent]).toEqual([7, 1]);
+  // ו（U+05D5）：宽 3、高 6 像素。
+  const vav = font.glyph(0x5d5);
+  expect(vav.advance).toBe(4);
+  expect(vav.pixels.map(([x, y]) => `${x},${y}`).toSorted()).toEqual(
+    ['0,5', '1,0', '1,1', '1,2', '1,3', '1,4', '1,5', '2,0'].toSorted(),
+  );
+  expect(font.glyph(0x20).pixels).toEqual([]);
 });
 
 test('latin 变体读 zh_hans 的文件，只换掉记下来的标点', () => {

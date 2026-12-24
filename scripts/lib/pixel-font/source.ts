@@ -1,5 +1,6 @@
-// 读缝合像素字体的源文件（woff2 装的 OpenType，轮廓是 CFF），把一个字还原成点阵。新写的。
-// 只处理这套字体用到的部分：CFF 轮廓只有横平竖直的线段，遇到曲线就抛错。只用 Node 自带的模块。
+// 读像素字体的源文件，把一个字还原成点阵。新写的。认两种文件：缝合像素字体是 woff2 装的 OpenType，轮廓是 CFF；
+// Pixelated Elegance 是 TTF，轮廓在 glyf 表。只处理这两套字体用到的部分：轮廓只有横平竖直的线段，
+// 遇到曲线或复合字形就抛错。只用 Node 自带的模块。
 
 import { brotliDecompressSync } from 'node:zlib';
 import { at, present } from '../../../src/shared/at.ts';
@@ -85,6 +86,20 @@ export function woff2Tables(file: Buffer): Map<string, Buffer> {
   for (const { tag, length } of entries) {
     tables.set(tag, body.subarray(offset, offset + length));
     offset += length;
+  }
+  return tables;
+}
+
+/** 把没压缩的 TTF 拆成一张张表。 */
+function sfntTables(file: Buffer): Map<string, Buffer> {
+  const tables = new Map<string, Buffer>();
+  for (let i = 0; i < file.readUInt16BE(4); i += 1) {
+    const record = 12 + i * 16;
+    const start = file.readUInt32BE(record + 8);
+    tables.set(
+      file.toString('latin1', record, record + 4),
+      file.subarray(start, start + file.readUInt32BE(record + 12)),
+    );
   }
   return tables;
 }
@@ -349,17 +364,9 @@ function fill(contours: Contour[], unit: number): [number, number][] {
   return pixels;
 }
 
-/** size 是字体的像素字号（8、10、12）。 */
-export function openSourceFont(file: Buffer, size: number): SourceFont {
-  const tables = woff2Tables(file);
-  const table = (tag: string): Buffer => present(tables.get(tag), `字体的 ${tag} 表`);
-  const unit = table('head').readUInt16BE(18) / size;
-  const hhea = table('hhea');
-  const hmtx = table('hmtx');
-  const metrics = hhea.readUInt16BE(34);
-  const cmap = readCmap(table('cmap'));
+type Outlines = (id: number) => Contour[];
 
-  const cff = table('CFF ');
+function cffOutlines(cff: Buffer): Outlines {
   const names = readIndex(cff, cff.readUInt8(2));
   const tops = readIndex(cff, names.end);
   const strings = readIndex(cff, tops.end);
@@ -373,18 +380,89 @@ export function openSourceFont(file: Buffer, size: number): SourceFont {
       ? [localSubrs(cff, top)]
       : readIndex(cff, fdArray).items.map((dict) => localSubrs(cff, readDict(dict)));
   const groups = select === undefined ? [] : fdSelect(cff, select, chars.length);
+  return (id) => contoursOf(at(chars, id), global, locals[groups[id] ?? 0] ?? []);
+}
+
+/** glyf 表里一个简单字形的轮廓。像素字体的点都在轮廓线上。 */
+function simpleGlyph(data: Buffer): Contour[] {
+  const count = data.readInt16BE(0);
+  if (count < 0) throw new Error('字形是拼出来的复合字形，还不支持。');
+  const ends = Array.from({ length: count }, (_, i) => data.readUInt16BE(10 + i * 2));
+  const points = (ends.at(-1) ?? -1) + 1;
+  // 轮廓末点的编号后面是提示指令的长度和指令。
+  let pos = 10 + count * 2;
+  pos += 2 + data.readUInt16BE(pos);
+  const flags: number[] = [];
+  while (flags.length < points) {
+    const flag = data.readUInt8(pos++);
+    flags.push(flag);
+    if (flag & 8) {
+      for (let repeat = data.readUInt8(pos++); repeat > 0; repeat -= 1) flags.push(flag);
+    }
+  }
+  if (flags.some((flag) => !(flag & 1))) throw new Error('字形里有曲线，像素字体应当只有直线。');
+  // 坐标存的是和前一个点的差：short 位表示一个字节，这时 same 位是正负号，否则表示和前一个相同。
+  const coordinates = (short: number, same: number): number[] => {
+    let value = 0;
+    return flags.map((flag) => {
+      if (flag & short) {
+        const step = data.readUInt8(pos++);
+        value += flag & same ? step : -step;
+      } else if (!(flag & same)) {
+        value += data.readInt16BE(pos);
+        pos += 2;
+      }
+      return value;
+    });
+  };
+  const xs = coordinates(2, 16);
+  const ys = coordinates(4, 32);
+  let start = 0;
+  return ends.map((end) => {
+    const contour: Contour = [];
+    for (let i = start; i <= end; i += 1) contour.push([at(xs, i), at(ys, i)]);
+    start = end + 1;
+    return contour;
+  });
+}
+
+/** longOffsets 是 head 表说 loca 表里的位置占 4 个字节（否则占 2 个，存的是一半）。 */
+function glyfOutlines(glyf: Buffer, loca: Buffer, longOffsets: boolean): Outlines {
+  const offset = (id: number): number =>
+    longOffsets ? loca.readUInt32BE(id * 4) : loca.readUInt16BE(id * 2) * 2;
+  return (id) => {
+    const [start, end] = [offset(id), offset(id + 1)];
+    // 空格这类没有轮廓的字形不占数据。
+    return start === end ? [] : simpleGlyph(glyf.subarray(start, end));
+  };
+}
+
+/** size 是字体的像素字号（8、9、10、12）。 */
+export function openSourceFont(file: Buffer, size: number): SourceFont {
+  const tables = file.toString('latin1', 0, 4) === 'wOF2' ? woff2Tables(file) : sfntTables(file);
+  const table = (tag: string): Buffer => present(tables.get(tag), `字体的 ${tag} 表`);
+  const head = table('head');
+  // Pixelated Elegance 的 em 是 2048 单位、9 个像素，一个像素不是整数个单位，坐标取了整，
+  // 所以步进和高度要四舍五入。
+  const unit = head.readUInt16BE(18) / size;
+  const hhea = table('hhea');
+  const hmtx = table('hmtx');
+  const metrics = hhea.readUInt16BE(34);
+  const cmap = readCmap(table('cmap'));
+  const outlines = tables.has('CFF ')
+    ? cffOutlines(table('CFF '))
+    : glyfOutlines(table('glyf'), table('loca'), head.readInt16BE(50) !== 0);
 
   return {
     unit,
-    ascent: hhea.readInt16BE(4) / unit,
-    descent: -hhea.readInt16BE(6) / unit,
+    ascent: Math.round(hhea.readInt16BE(4) / unit),
+    descent: Math.round(-hhea.readInt16BE(6) / unit),
     has: (code) => cmap.has(code),
     glyph(code) {
       const id = present(cmap.get(code), `字体里的 U+${code.toString(16)}`);
-      const local = locals[groups[id] ?? 0] ?? [];
       return {
-        advance: hmtx.readUInt16BE(Math.min(id, metrics - 1) * 4) / unit,
-        pixels: fill(contoursOf(at(chars, id), global, local), unit),
+        advance: Math.round(hmtx.readUInt16BE(Math.min(id, metrics - 1) * 4) / unit),
+        pixels: fill(outlines(id), unit),
       };
     },
   };
