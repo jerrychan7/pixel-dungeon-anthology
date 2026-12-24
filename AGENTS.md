@@ -11,3 +11,5 @@
 查上游的 Java 代码时用 codegraph，不要用搜索加逐个读文件的办法。`pd.ignore/` 下的仓库都建了索引，只是项目根目录没有 `.codegraph/`，所以「仓库根目录没有 `.codegraph/` 就不用 codegraph」这条规则在本项目不成立。原版的两个仓库（游戏代码 `pixel-dungeon` 和引擎 `PD-classes`）放在 `pd.ignore/original/` 下，共用这个目录的索引；其余六个仓库各自用自己目录下的索引。用 codegraph 的工具时把 `projectPath` 指到对应的目录；用命令行时先进入那个目录。例外：索引里只有游戏和引擎自己的代码，查它们在哪里用了 Java 或安卓自带的类和方法（例如 `Math.random()`、安卓的 `SparseArray`）时，codegraph 列不出来，用文本搜索。
 
 这几个游戏里有大量同名的类，例如 `Hero`、`Level`，不同游戏里的行号不能混用。查询前先确认 `projectPath` 指的是要查的那个游戏。索引不进版本库，换机器后按 README「目录」一节重建。
+
+完整测试、界面测试、扫描和打包用 `pnpm` 的脚本跑，不直接调 `vitest` 或 `vite build`：脚本会让几个检出排队运行，见 [testing.md](docs/conventions/testing.md#几个检出同时跑测试时排队)。

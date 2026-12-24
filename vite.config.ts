@@ -12,6 +12,7 @@ import { uiFonts } from './scripts/lib/generated-assets/original.ts';
 import { publishLicenses } from './scripts/licenses.plugin.ts';
 import { PIXEL_LANGUAGES, pixelFontGenerators } from './scripts/lib/pixel-font/generator.ts';
 import { testProjects } from './scripts/lib/test-projects.ts';
+import { testMaxWorkers } from './scripts/lib/test-workers.ts';
 import { unwatchedPaths } from './scripts/unwatched-paths.ts';
 
 const projects = await testProjects();
@@ -64,6 +65,9 @@ export default defineConfig({
     // 每个测试文件用自己的一份模块。规则代码把一局的状态放在类的静态字段里，
     // 几个测试文件共用一份模块时，前一个文件改过的状态会带到后一个。这也是默认值，写出来是为了不让人关掉。
     isolate: true,
+    // 一次测试同时开几个工作进程，可以用环境变量 PD_TEST_MAX_WORKERS 改。
+    // 几个检出同时跑测试的问题由 scripts/test-lock.ts 排队解决。
+    maxWorkers: testMaxWorkers(),
     // 每个用例、每个钩子最多 30 秒。scripts 下的测试常要启动 Node 子进程跑真实脚本，
     // 机器忙时会超过默认的 5 秒和 10 秒。判定靠的是断言，放宽上限不会让检查变松。
     testTimeout: 30_000,
