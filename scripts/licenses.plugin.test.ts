@@ -3,7 +3,7 @@ import { join, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { expect, test } from 'vitest';
 import { LICENSE_GROUPS, PROJECT_LICENSE } from '../src/shared/license-list.ts';
-import { LICENSES_PATH } from '../src/shared/project-url.ts';
+import { LICENSES_PATH, SOURCE_URL, sourceUrl } from '../src/shared/project-url.ts';
 import { licenseFiles, publishedLinks } from './licenses.plugin.ts';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -50,4 +50,15 @@ test('游戏里的许可清单和产物里的许可文件对得上', () => {
     published.filter((file) => !listed.has(file)),
     '产物里有、清单里没有的文件：在 src/shared/license-list.ts 里加一项',
   ).toEqual([]);
+});
+
+test('发布版的许可记录和源码链接指向打包用的标签，没有标签时指向默认的地方', () => {
+  const link = '[脚本](../scripts/licenses.plugin.ts)';
+  expect(publishedLinks(link)).toBe(`[脚本](${SOURCE_URL}/blob/main/scripts/licenses.plugin.ts)`);
+  expect(publishedLinks(link, 'v1.2.3')).toBe(
+    `[脚本](${SOURCE_URL}/blob/v1.2.3/scripts/licenses.plugin.ts)`,
+  );
+  expect(sourceUrl(undefined)).toBe(SOURCE_URL);
+  expect(sourceUrl('')).toBe(SOURCE_URL);
+  expect(sourceUrl('v1.2.3')).toBe(`${SOURCE_URL}/tree/v1.2.3`);
 });

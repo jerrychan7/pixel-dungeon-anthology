@@ -1,6 +1,11 @@
 // 让类型检查认识 vite 能处理、但 tsc 自己不认识的文件，例如样式表、图片、字体。
 /// <reference types="vite/client" />
 
+interface ImportMetaEnv {
+  /** 打包这一版用的标签，发布时设，见 docs/operations/releasing.md。 */
+  readonly VITE_SOURCE_REF?: string;
+}
+
 // 有译文的语言清单，由 scripts/languages.ts 生成。
 declare module 'virtual:languages' {
   const list: readonly {

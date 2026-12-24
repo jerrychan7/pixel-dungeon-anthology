@@ -19,6 +19,9 @@ import { unwatchedPaths } from './scripts/unwatched-paths.ts';
 const projects = await testProjects();
 
 export default defineConfig({
+  // 打包产物里的路径都写成相对的，放在哪个目录下都能用：GitHub Pages 在 /pixel-dungeon-anthology/ 下。
+  // 开发服务器和本地预览仍在根路径。页面只有 index.html 一个，没有会改变所在目录的地址。
+  base: './',
   // 界面用 Solid 2 写，代码里嵌的页面结构由这个插件在构建时转换。
   // generatedAssets 由版本库里的源素材生成产物，开发服务器和打包都用；fullReload 让一部分改动整页刷新。
   // languageIcon 从 espd 的图标图里切出语言按钮的图标；languages 把每种语言的词条打成单独的 JSON；publishLicenses 提供和打包许可文本。
