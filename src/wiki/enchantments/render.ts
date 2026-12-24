@@ -50,7 +50,7 @@ function glow(ctx: RenderContext, { color, period }: Glow): Html {
       aria-hidden="true"
       style="display:inline-block;width:0.9em;height:0.9em;border:1px solid #888;background:#${color}"
     ></span>
-    ${ctx.text(name)}${period < 1 && html` (${ctx.text('fast')})`}`;
+    ${ctx.text(name)}${period < 1 && ctx.text('fast')}`;
 }
 
 /** 表里单独列出的最高等级，再往上写成一行。 */
@@ -130,6 +130,8 @@ function luckTables(
 ): HtmlValue {
   return scenes.map(({ weapon, foe, armor, levels }) => {
     const sword = ctx.link(weapon);
+    const [first] = levels;
+    const same = levels.every(({ extra }) => extra === first?.extra) ? first?.extra : undefined;
     return html`<p>
         ${
           foe === null
@@ -137,7 +139,13 @@ function luckTables(
             : ctx.text('luckArmored', { sword, foe: ctx.link(foe), n: armor })
         }
       </p>
-      ${byLevel(ctx, levels, [chanceLine(ctx), [ctx.text('averageExtra'), (row) => row.extra]])}`;
+      ${same !== undefined && html`<p>${ctx.text('sameExtra', { n: same })}</p>`}
+      ${byLevel(ctx, levels, [
+        [ctx.common('chance'), (row) => percent(Math.round(row.chance * 100) / 100)],
+        ...(same === undefined
+          ? [[ctx.text('averageExtra'), (row: { extra: number }) => row.extra] as const]
+          : []),
+      ])}`;
   });
 }
 
@@ -246,6 +254,8 @@ function glyphBodies(ctx: RenderContext, data: Data): Record<GlyphKey, Html> {
           level: levelLabel(capLevel(affection.levels)),
         })}
       </p>
+      <p>${ctx.text('ignoresCharm')} ${list(ctx, affection.ignores)}</p>
+      <p>${ctx.text('pumped', { goo: ctx.link('actors.mobs.Goo') })}</p>
       ${chances(ctx, affection.levels)}
       ${table(
         [],
@@ -309,8 +319,8 @@ function glyphBodies(ctx: RenderContext, data: Data): Record<GlyphKey, Html> {
           shield: ctx.link('plants.Earthroot.Armor'),
         })}
       </p>
+      <p>${ctx.text('always', { chance: percent(entanglement.levels[0]?.chance ?? 0) })}</p>
       ${byLevel(ctx, entanglement.levels, [
-        chanceLine(ctx),
         [ctx.text('rooted', { roots: ctx.link('actors.buffs.Roots') }), (row) => row.rootTurns],
         [ctx.text('shield'), (row) => row.shield],
       ])}`,
@@ -372,42 +382,31 @@ function summary(ctx: RenderContext, data: Data): Html {
 }
 
 function rules(ctx: RenderContext, data: Data): Html {
-  return html`${ctx.heading(ctx.text('rulesTitle'))}
-    <p>${ctx.text('broken')}</p>
-    <p>${ctx.text('classLevel', { level: levelLabel(data.classArmor.level) })}</p>
-    <p>${ctx.text('glyphTrigger')}</p>
-    <p>${ctx.text('weaponSelf')}</p>
-    <p>
-      ${ctx.text('sources', {
-        scroll: ctx.link('items.scrolls.ScrollOfEnchantment'),
-        weapon: percent(data.found.weapon),
-        armor: percent(data.found.armor),
-        statue: ctx.link('actors.mobs.Statue'),
-        boomerang: ctx.link('items.weapon.missiles.Boomerang'),
-      })}
-    </p>
-    <p>${ctx.text('transmutation', { sword: ctx.link('items.weapon.melee.ShortSword') })}</p>
-    <p>${ctx.text('price', { percent: percent(data.priceFactor - 1) })}</p>
-    ${ctx.heading(ctx.text('lossTitle'))}
-    <p>
-      ${ctx.text('loss', {
-        scroll: ctx.link('items.scrolls.ScrollOfUpgrade'),
-        smith: ctx.link('actors.mobs.npcs.Blacksmith'),
-      })}
-    </p>
-    <p>
-      ${ctx.text('lossExcept', {
-        scroll: ctx.link('items.scrolls.ScrollOfUpgrade'),
-        sword: ctx.link('items.weapon.melee.ShortSword'),
-      })}
-    </p>
-    ${byLevel(ctx, data.upgradeLoss, [[ctx.text('lost'), (row) => percent(row.chance)]])}
-    ${ctx.heading(ctx.text('blockTitle'))}
-    <p>${ctx.text('block')}</p>
-    ${table(
-      [ctx.common('armor'), ctx.text('extraBlock')],
-      data.armors.map(({ armor, extraBlock }) => [ctx.link(armor), ltr(`+${extraBlock}`)]),
-    )}`;
+  return ctx.rules(
+    ctx.text('rulesTitle'),
+    html` <p>${ctx.text('broken')}</p>
+      <p>${ctx.text('classLevel', { level: levelLabel(data.classArmor.level) })}</p>
+      <p>${ctx.text('glyphTrigger')}</p>
+      <p>${ctx.text('weaponSelf')}</p>
+      <p>
+        ${ctx.text('sources', {
+          scroll: ctx.link('items.scrolls.ScrollOfEnchantment'),
+          weapon: percent(data.found.weapon),
+          armor: percent(data.found.armor),
+          statue: ctx.link('actors.mobs.Statue'),
+          boomerang: ctx.link('items.weapon.missiles.Boomerang'),
+        })}
+      </p>
+      <p>${ctx.text('transmutation', { sword: ctx.link('items.weapon.melee.ShortSword') })}</p>
+      <p>${ctx.text('price', { percent: percent(data.priceFactor - 1) })}</p>
+      <p>${ctx.text('loss', { page: ctx.pageLink('mechanics/levelling') })}</p>
+      ${ctx.heading(ctx.text('blockTitle'))}
+      <p>${ctx.text('block')}</p>
+      ${table(
+        [ctx.common('armor'), ctx.text('extraBlock')],
+        data.armors.map(({ armor, extraBlock }) => [ctx.link(armor), ltr(`+${extraBlock}`)]),
+      )}`,
+  );
 }
 
 // 对攻击者起作用的刻印：攻击者免疫时穿戴者照样可能中招。
@@ -422,31 +421,19 @@ function section(
   sources: readonly BuffSource[],
   [id, entry]: readonly [EnchantmentKey | GlyphKey, Omit<Head, 'harm'>],
   body: Html,
-  drawback: Html | false,
 ): Html {
-  return ctx.entry(
-    id,
-    html`${body} ${drawback} ${statuses(ctx, sources, id)} ${immunity(ctx, id, entry)}`,
-  );
+  return ctx.entry(id, html`${body} ${statuses(ctx, sources, id)} ${immunity(ctx, id, entry)}`);
 }
 
 export function render(data: Data, ctx: RenderContext): Html {
   const weapons = enchantmentBodies(ctx, data);
   const armors = glyphBodies(ctx, data);
-  const drawback = html`<p><strong>${ctx.text('harmsYou')}</strong></p>`;
   return html`<p>${ctx.text('intro')}</p>
-    ${summary(ctx, data)}
+    ${rules(ctx, data)} ${summary(ctx, data)}
     ${keys(data.enchantments).map((id) =>
-      section(ctx, data.buffSources, [id, data.enchantments[id]], weapons[id], false),
+      section(ctx, data.buffSources, [id, data.enchantments[id]], weapons[id]),
     )}
     ${keys(data.glyphs).map((id) =>
-      section(
-        ctx,
-        data.buffSources,
-        [id, data.glyphs[id]],
-        armors[id],
-        harmful(data.glyphs[id]) && drawback,
-      ),
-    )}
-    ${rules(ctx, data)}`;
+      section(ctx, data.buffSources, [id, data.glyphs[id]], armors[id]),
+    )}`;
 }

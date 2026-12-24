@@ -6,7 +6,7 @@ import { Poison as PoisonBuff } from '@logic/actors/buffs/Poison';
 import { ClothArmor } from '@logic/items/armor/ClothArmor';
 import { Fire } from '@logic/items/weapon/enchantments/Fire';
 import { ShortSword } from '@logic/items/weapon/melee/ShortSword';
-import { buffsOn, UPGRADE_LEVELS, upgradeTo } from '../core/measure';
+import { buffsOn, UPGRADE_LEVELS } from '../core/measure';
 import { openScene } from '../core/scene';
 import type { BuffSource, EntryId, Range, TextRef } from '../core/types';
 import { ChoiceRandom, withRandom } from '../core/random';
@@ -156,17 +156,6 @@ function horror() {
     'max',
   ).value;
   return { terrorTurns: onMob[0]?.turns ?? 0, vertigoTurns: onHero[0]?.turns ?? 0 };
-}
-
-function upgradeLoss(level: number): number {
-  const result = walk(
-    () => {
-      openScene();
-      return upgradeTo(new ShortSword(), level).enchantWith(new Fire());
-    },
-    (weapon) => weapon.upgrade().isEnchanted(),
-  );
-  return chanceThat(result, (kept) => !kept);
 }
 
 function foundEnchanted() {
@@ -418,7 +407,6 @@ export function collect() {
     glyphs: glyphEntries,
     armors: armorRows(),
     classArmor: classArmor(),
-    upgradeLoss: UPGRADE_LEVELS.map((level) => ({ level, chance: upgradeLoss(level) })),
     found: foundEnchanted(),
     priceFactor: priceFactor(),
     buffSources: statusSources(enchantmentEntries, glyphEntries),

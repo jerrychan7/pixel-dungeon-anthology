@@ -3,6 +3,10 @@
 import { glyphChances } from '@content/glyphs';
 import { ToxicGas } from '@logic/actors/blobs/ToxicGas';
 import { Buff } from '@logic/actors/buffs/Buff';
+import { Charm } from '@logic/actors/buffs/Charm';
+import { King } from '@logic/actors/mobs/King';
+import { Mob } from '@logic/actors/mobs/Mob';
+import { CityBossLevel } from '@logic/levels/CityBossLevel';
 import { Frost } from '@logic/actors/buffs/Frost';
 import { Elemental } from '@logic/actors/mobs/Elemental';
 import { ClassArmor } from '@logic/items/armor/ClassArmor';
@@ -19,16 +23,9 @@ import { WarriorArmor } from '@logic/items/armor/WarriorArmor';
 import { LevelGrid } from '@logic/levels/LevelGrid';
 import { idOfClass } from '@logic/class-ids';
 import { objectOf } from '../core/game';
-import {
-  buffsOn,
-  cellAt,
-  putTarget,
-  type Target,
-  UPGRADE_LEVELS,
-  upgradeTo,
-} from '../core/measure';
+import { buffsOn, cellAt, putTarget, Target, UPGRADE_LEVELS, upgradeTo } from '../core/measure';
 import { openScene, place, type Scene } from '../core/scene';
-import type { Range } from '../core/types';
+import type { EntryId, Range } from '../core/types';
 import { observe, sample } from '../core/walk';
 import {
   HIT,
@@ -39,6 +36,7 @@ import {
   shareOf,
   firstDrawChance,
   against,
+  FOES,
 } from './shared';
 
 /** 位移刻印按这几种视野里可落脚的格数分别算。 */
@@ -228,6 +226,29 @@ function displacement(level: number) {
   return { level, tries, chances };
 }
 
+// 中了魅惑仍能攻击身边英雄的怪物：给它挂上魅惑，问它还能不能打。
+function ignoresCharm(): EntryId[] {
+  return FOES.filter((id) => {
+    const scene = openScene();
+    const foe = objectOf(id);
+    if (!(foe instanceof Mob)) {
+      throw new TypeError(`${id} 不是怪物。`);
+    }
+    if (foe.immunities().has(Charm)) {
+      return false;
+    }
+    place(foe, cellAt(scene, 1));
+    if (foe instanceof King) {
+      // 两个台座都有人站着时国王不召唤，只贴身打。
+      for (const left of [true, false]) {
+        place(new Target(), CityBossLevel.pedestal(left));
+      }
+    }
+    Buff.affect(foe, Charm, 5).object = scene.hero.id();
+    return foe.canAttack(scene.hero);
+  });
+}
+
 // 火焰元素被冻住时先受伤。
 function frozenElemental() {
   const [min = 0, max = 0] = (['min', 'max'] as const).map(
@@ -329,6 +350,7 @@ export function glyphData() {
       ...glyphHead('items.armor.glyphs.Affection'),
       levels: glyphLevels('items.armor.glyphs.Affection'),
       charm: charmTurns(),
+      ignores: ignoresCharm(),
     },
     'items.armor.glyphs.AntiEntropy': {
       ...glyphHead('items.armor.glyphs.AntiEntropy'),

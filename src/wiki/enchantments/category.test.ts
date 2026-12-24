@@ -58,6 +58,13 @@ describe('触发概率', () => {
     expect(enchantmentAt(name, level)).toMatchObject({ chance });
   });
 
+  // 原版只有 Mob.canAttack 看魅惑，会远程攻击的怪物换掉了它。
+  it('萨满中了魅惑照样攻击，老鼠不行', () => {
+    const { ignores } = data.glyphs['items.armor.glyphs.Affection'];
+    expect(ignores).toContain('actors.mobs.Shaman');
+    expect(ignores).not.toContain('actors.mobs.Rat');
+  });
+
   it('魅惑刻印到六级以后不再提高', () => {
     expect(glyphAt('Affection', 6)).toMatchObject({ chance: 0.5 });
     expect(glyphAt('Affection', 10)).toMatchObject({ chance: 0.5 });
@@ -256,11 +263,6 @@ describe('比例和代价', () => {
     for (const list of [Object.values(data.enchantments), Object.values(data.glyphs)]) {
       expect(list.reduce((sum, { share }) => sum + share, 0)).toBeCloseTo(1);
     }
-  });
-
-  // 原版 Armor.upgrade：Random.Int(level) > 0 时去掉刻印。
-  it('升级时去掉附魔的概率', () => {
-    expect(data.upgradeLoss.map(({ chance }) => chance).slice(0, 4)).toEqual([0, 0, 0.5, 2 / 3]);
   });
 
   it('有刻印的护甲多挡下的伤害和修复刻印花的金币都等于护甲的阶', () => {

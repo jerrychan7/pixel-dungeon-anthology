@@ -48,21 +48,6 @@ export const draft = {
       digest: '3fb45d2b291e',
     },
   },
-  lossTitle: { en: 'Upgrading can remove it', 'zh-Hans': '升级可能去掉附魔和刻印' },
-  loss: {
-    en: 'Upgrading with {scroll} or by the {smith} may remove the enchantment or glyph. The column is the level before the upgrade.',
-    'zh-Hans': '用{scroll}或由{smith}升级时，附魔和刻印可能消失。列是升级前的等级。',
-    rules: {
-      files: [
-        'logic/items/weapon/Weapon.ts',
-        'logic/items/armor/Armor.ts',
-        'logic/actors/mobs/npcs/Blacksmith.ts',
-        'logic/items/scrolls/ScrollOfUpgrade.ts',
-      ],
-      digest: '80cb60b05ad4',
-    },
-  },
-  lost: { en: 'Chance to lose it', 'zh-Hans': '消失概率' },
   blockTitle: { en: 'Inscribed armor blocks more', 'zh-Hans': '有刻印的护甲减伤更高' },
   block: {
     en: 'Whatever the glyph, inscribed armor can block more damage. Class armor keeps the protection it had when it was made: a glyph added later does not raise it.',
@@ -89,7 +74,7 @@ export const draft = {
   harmsYou: { en: 'Has a cost or risk for the wearer', 'zh-Hans': '对穿戴者有代价或风险' },
   yes: { en: 'Yes', 'zh-Hans': '有' },
   comma: { en: ', ', 'zh-Hans': '、' },
-  fast: { en: 'blinks faster', 'zh-Hans': '闪得更快' },
+  fast: { en: ' (blinks faster)', 'zh-Hans': '（闪得更快）' },
   statuses: { en: 'Status effects:', 'zh-Hans': '相关状态：' },
   immune: { en: 'No effect on:', 'zh-Hans': '对这些无效：' },
   partly: { en: 'Only partly works on:', 'zh-Hans': '对这些只有部分效果：' },
@@ -109,7 +94,7 @@ export const draft = {
   goldPerHit: { en: 'Gold spent per hit taken', 'zh-Hans': '每次挨打花的金币' },
   onAttacker: { en: 'On the attacker', 'zh-Hans': '挂在攻击者身上' },
   onWearer: { en: 'On the wearer', 'zh-Hans': '挂在穿戴者身上' },
-  whenHeroHit: { en: 'When a {statue} uses it against you', 'zh-Hans': '{statue}拿着它打你时' },
+  whenHeroHit: { en: 'When the {statue} uses it against you', 'zh-Hans': '{statue}拿着它打你时' },
   fire: {
     en: 'Deals extra fire damage and may apply {burn} to the target.',
     'zh-Hans': '造成额外的火焰伤害，还可能让目标{burn}。',
@@ -117,14 +102,14 @@ export const draft = {
   },
   poison: {
     en: 'Applies {poison} to the target. It takes damage every turn. Applying it again restarts the timer; it does not add up.',
-    'zh-Hans': '让目标{poison}，之后每回合掉血。再次发动时重新计时，不叠加。',
+    'zh-Hans': '让目标{poison}，之后每回合掉血。再次发动时重新计时，不累加。',
     rules: {
       files: ['logic/items/weapon/enchantments/Poison.ts', 'logic/actors/buffs/Poison.ts'],
       digest: '70ad0ded7ba0',
     },
   },
   death: {
-    en: 'Tries to kill the target at once. Enemies that resist take a random amount of damage, from nothing up to their current health, instead; immune ones take none. A {statue} holding it can kill you outright too.',
+    en: 'Tries to kill the target at once. Enemies that resist take a random amount of damage, from nothing up to their current health, instead; immune ones take none. When the {statue} uses it against you, it can kill you outright too.',
     'zh-Hans':
       '尝试直接杀死目标。有抗性的敌人改为受到一次随机伤害（从零到它当前的生命），免疫的不受伤害。{statue}拿着它打你时，也可能直接杀死你。',
     rules: {
@@ -175,7 +160,7 @@ export const draft = {
     },
   },
   horror: {
-    en: 'Applies {fear} so the target flees; each time adds {terror} turns. Damaging it while less than {terror} turns are left always ends it; with {terror} or more left it stays. When a {statue} uses it against you, it applies {dizzy} instead, {vertigo} turns each time.',
+    en: 'Applies {fear} so the target flees; each time adds {terror} turns. Damaging it while less than {terror} turns are left always ends it; with {terror} or more left it stays. When the {statue} uses it against you, it applies {dizzy} instead, {vertigo} turns each time.',
     'zh-Hans':
       '让目标{fear}逃跑，每次发动增加 {terror} 回合。剩余不到 {terror} 回合时再受伤，一定解除；剩余 {terror} 回合或更多时不会解除。{statue}拿着它打你时改为让你{dizzy}，每次增加 {vertigo} 回合。',
     rules: {
@@ -209,12 +194,12 @@ export const draft = {
     },
   },
   affection: {
-    en: 'An adjacent attacker may get {charm}, and you get it from them too. While it lasts, neither side can attack the one who caused it. Applying it again adds to the time left. The chance stops rising at {level}.',
+    en: 'An adjacent attacker may get {charm}, and you get it from them too. While it lasts you cannot attack that enemy in melee; thrown weapons and wands work as usual. Applying it again adds to the time left. The chance stops rising at {level}.',
     'zh-Hans':
-      '贴身攻击你的角色可能被{charm}，你也会被它{charm}。持续期间不能攻击让自己中招的一方。再次发动时时间累加。强化到 {level} 以后概率不再提高。',
+      '贴身攻击你的角色可能被{charm}，你也会被它{charm}。持续期间你不能近战打它，投掷和法杖照常。再次发动时时间累加。强化到 {level} 以后概率不再提高。',
     rules: {
-      files: ['logic/items/armor/glyphs/Affection.ts'],
-      digest: 'd133e3df9cb0',
+      files: ['logic/items/armor/glyphs/Affection.ts', 'logic/actors/hero/HeroActions.ts'],
+      digest: '680c70a00fb1',
     },
   },
   antiEntropy: {
@@ -407,19 +392,6 @@ export const draft = {
       digest: '84ed795935f4',
     },
   },
-  lossExcept: {
-    en: 'Reading {scroll} on a broken item only repairs it: no level and no loss. Reforging another melee weapon with the {sword} always keeps the enchantment.',
-    'zh-Hans':
-      '对已经损坏的装备阅读{scroll}只会修好它：不升级，也不会丢。用{sword}重铸别的近战武器一定保留附魔。',
-    rules: {
-      files: [
-        'logic/items/scrolls/ScrollOfUpgrade.ts',
-        'logic/items/weapon/melee/ShortSword.ts',
-        'logic/items/weapon/melee/MeleeWeapon.ts',
-      ],
-      digest: 'eef844ec4399',
-    },
-  },
   classLevel: {
     en: 'Class armor keeps neither the level of the armor it was made from nor can it be upgraded, so its glyph always works as in the {level} column.',
     'zh-Hans':
@@ -440,5 +412,33 @@ export const draft = {
   durationTurns: {
     en: 'Duration (turns)',
     'zh-Hans': '持续回合',
+  },
+  loss: {
+    en: 'Upgrading can remove an enchantment or glyph; the odds are on the {page} page.',
+    'zh-Hans': '升级可能去掉附魔和刻印，概率见{page}页。',
+    rules: {
+      files: ['logic/items/weapon/Weapon.ts', 'logic/items/armor/Armor.ts'],
+      digest: '6c53d538a322',
+    },
+  },
+  ignoresCharm: {
+    en: 'These enemies keep attacking you even while charmed:',
+    'zh-Hans': '这些敌人中了魅惑也照样攻击你：',
+  },
+  always: {
+    en: 'The chance is {chance} at every level.',
+    'zh-Hans': '发动概率与强化等级无关：{chance}。',
+  },
+  sameExtra: {
+    en: 'Average extra damage: {n} at every level.',
+    'zh-Hans': '各级的平均额外伤害都是 {n}。',
+  },
+  pumped: {
+    en: 'A {goo} that is pumping up its attack also ignores the charm.',
+    'zh-Hans': '蓄力中的{goo}也不受魅惑限制。',
+    rules: {
+      files: ['logic/actors/mobs/Goo.ts'],
+      digest: 'bb2b6a95d2d2',
+    },
   },
 } satisfies Draft;

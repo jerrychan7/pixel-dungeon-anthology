@@ -1193,7 +1193,15 @@
           "min": 1,
           "max": 6
         }
-      }
+      },
+      "ignores": [
+        "actors.mobs.Shaman",
+        "actors.mobs.Warlock",
+        "actors.mobs.Eye",
+        "actors.mobs.Tengu",
+        "actors.mobs.King",
+        "actors.mobs.Yog.BurningFist"
+      ]
     },
     "items.armor.glyphs.AntiEntropy": {
       "share": 0.09090909090909091,
@@ -1965,52 +1973,6 @@
     "gold": 6,
     "level": 0
   },
-  "upgradeLoss": [
-    {
-      "level": 0,
-      "chance": 0
-    },
-    {
-      "level": 1,
-      "chance": 0
-    },
-    {
-      "level": 2,
-      "chance": 0.5
-    },
-    {
-      "level": 3,
-      "chance": 0.6666666666666666
-    },
-    {
-      "level": 4,
-      "chance": 0.75
-    },
-    {
-      "level": 5,
-      "chance": 0.8
-    },
-    {
-      "level": 6,
-      "chance": 0.8333333333333333
-    },
-    {
-      "level": 7,
-      "chance": 0.857142857142857
-    },
-    {
-      "level": 8,
-      "chance": 0.875
-    },
-    {
-      "level": 9,
-      "chance": 0.8888888888888891
-    },
-    {
-      "level": 10,
-      "chance": 0.8999999999999999
-    }
-  ],
   "found": {
     "weapon": 0.10107929107929106,
     "armor": 0.09999999999999991

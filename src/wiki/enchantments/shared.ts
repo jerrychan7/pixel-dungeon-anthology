@@ -140,7 +140,7 @@ export function triggerChance(id: EnchantmentKey, level: number): number {
   );
 }
 
-const FOES: readonly EntryId[] = Object.entries(ANCHORS)
+export const FOES: readonly EntryId[] = Object.entries(ANCHORS)
   .filter(([, [page]]) => page === 'monsters' || page === 'bosses')
   .map(([id]) => id);
 
