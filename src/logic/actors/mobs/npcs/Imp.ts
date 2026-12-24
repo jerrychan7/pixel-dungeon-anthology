@@ -1,4 +1,6 @@
 // 对应 [Imp.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/mobs/npcs/Imp.java#Imp,TXT_GOLEMS1,TXT_MONKS1,TXT_GOLEMS2,TXT_MONKS2,TXT_CYA,TXT_HEY,seenBefore,act,defenseSkill,defenseVerb,damage,add,reset,interact,tell,flee,description,Quest,alternative,spawned,given,completed,reward,NODE,ALTERNATIVE,SPAWNED,GIVEN,COMPLETED,REWARD,storeInBundle,restoreFromBundle,spawn,process,complete,isCompleted)和 [WndImp.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndImp.java#TXT_MESSAGE,TXT_REWARD,WndImp,takeReward) 里领奖的规则。
+// 1.9.2a 的改动见 [WndImp.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/windows/WndImp.java#WndImp,onSelect)：窗口改成任务窗口的样子，领奖只拿走一个矮人徽记。
+// 第三方钉住的提交里 onSelect 仍拿走全部徽记，这一点以官方安装包为准。
 
 import { capitalizeShown } from '@shared/i18n';
 import { t } from '@logic/actors/mobs/npcs/i18n';
@@ -115,13 +117,13 @@ export class Imp extends NPC {
     );
   }
 
-  // 原版的 new WndImp(this, tokens)。
+  // 原版的 new WndImp(this, tokens)，和别的任务窗口一样用角色的图和名字。
   private offerReward(tokens: DwarfToken): void {
     ask(
       {
         kind: 'dialog',
-        icon: { item: { image: tokens.image(), glowing: null } },
-        title: capitalizeShown(tokens.name()),
+        icon: { char: this.look() },
+        title: capitalizeShown(this.name),
         text: t('Imp.message'),
         options: [{ label: t('Imp.reward'), enabled: true }],
         closable: true,
@@ -263,7 +265,8 @@ export class ImpQuest {
   static takeReward(imp: Imp, tokens: DwarfToken): void {
     const reward = present(ImpQuest.reward, '小恶魔任务的奖励');
 
-    tokens.detachAll(Dungeon.hero.belongings.backpack);
+    // 和 1.9.1 不同：官方 1.9.2a 调用的是 detach，只拿走一个徽记，其余留在背包里。
+    tokens.detach(Dungeon.hero.belongings.backpack);
 
     reward.identify();
     if (reward.doPickUp(Dungeon.hero)) {

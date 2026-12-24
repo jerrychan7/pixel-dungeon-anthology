@@ -296,10 +296,13 @@ describe('小恶魔', () => {
     new DwarfToken().collect(scene.hero.belongings.backpack);
     imp.interact();
     expect(lastQuestion().text).toContain('heirloom');
+    // 窗口和别的任务窗口一样，标题是小恶魔的图和名字。
+    expect(lastQuestion()).toMatchObject({ icon: { char: imp.look() }, title: 'Ambitious imp' });
     const reward = ImpQuest.reward;
     answerQuestion(lastQuestion().id, { option: 0 });
     expect([...scene.hero.belongings]).toContain(reward);
-    expect(scene.hero.belongings.getItem(DwarfToken)).toBeNull();
+    // 和 1.9.1 不同：1.9.1 把徽记全部拿走，1.9.2a 只拿走一个。
+    expect(scene.hero.belongings.getItem(DwarfToken)?.quantity()).toBe(need - 1);
     expect(scene.level.mobs.has(imp)).toBe(false);
     expect(ImpQuest.isCompleted()).toBe(true);
     expect(ImpQuest.reward).toBeNull();
