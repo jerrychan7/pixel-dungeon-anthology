@@ -11,6 +11,7 @@ test('接好外部能力、写版本号；坏掉的徽章文件另存一份再�
   const written = new Map<string, string | null>();
   const saves = new SaveStorage({
     loadAll: () => Promise.resolve(new Map([['badges.dat', '不是存档']])),
+    leave: () => {},
     commit: (changes) => {
       for (const [name, text] of changes) {
         written.set(name, text);

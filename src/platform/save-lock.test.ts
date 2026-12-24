@@ -27,12 +27,16 @@ function settle(): Promise<void> {
   });
 }
 
-test('第一个拿到并且一直拿着，第二个拿不到', async () => {
+test('第一个拿到并且一直拿着，第二个拿不到；放掉以后能拿到', async () => {
   const locks = new FakeLocks();
-  expect(await holdLock(locks, 'saves')).toBe(true);
+  const release = await holdLock(locks, 'saves');
+  expect(release).not.toBeNull();
   await settle();
-  expect(await holdLock(locks, 'saves')).toBe(false);
-  expect(await holdLock(locks, '别的')).toBe(true);
+  expect(await holdLock(locks, 'saves')).toBeNull();
+  expect(await holdLock(locks, '别的')).not.toBeNull();
+  release?.();
+  await settle();
+  expect(await holdLock(locks, 'saves')).not.toBeNull();
 });
 
 test('申请本身出错时抛错', async () => {

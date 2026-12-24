@@ -36,6 +36,19 @@ function observe(observer: ResizeObserver, canvas: HTMLCanvasElement): void {
   }
 }
 
+// 正在运行的游戏，停掉时从这里去掉。
+const running = new Set<Game>();
+
+/**
+ * 页面要离开时调用：让正在运行的游戏做和切到后台时一样的事，也就是存档。
+ * 停掉的不做，包括画面出错停下的：那时游戏的状态可能是坏的。
+ */
+export function pauseRunningGames(): void {
+  for (const game of running) {
+    game.onPause();
+  }
+}
+
 /**
  * 开始每帧调用 game.onDrawFrame，返回停止的函数。
  * 页面在后台时不画；一帧里抛了错就停下，不再画后面的帧，调用 onError，错误照常报给浏览器。
@@ -89,6 +102,7 @@ export function runGame(
 
   function stop(): void {
     stopped = true;
+    running.delete(game);
     cancel();
     observer.disconnect();
     document.removeEventListener('visibilitychange', onVisibilityChange);
@@ -124,6 +138,7 @@ export function runGame(
     }
   }
 
+  running.add(game);
   observe(observer, canvas);
   document.addEventListener('visibilitychange', onVisibilityChange);
   if (document.visibilityState !== 'hidden') {

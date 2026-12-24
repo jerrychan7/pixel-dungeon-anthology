@@ -1,11 +1,10 @@
 // 打开存档的流程：拿独占锁，再把全部文件读进内存。浏览器的接口由构造时传入，这里不直接用。
 
+import { gameKey, saveDatabaseName, saveLockName } from '@shared/storage-names';
 import { IndexedDbBackend, type DatabaseFactory } from './IndexedDbBackend';
+import { Leftovers, type LeftoverStore } from './leftovers';
 import { holdLock, type LockRequester } from './save-lock';
 import { SaveStorage } from './SaveStorage';
-
-const DATABASE = 'pixel-dungeon-anthology';
-const LOCK = 'pixel-dungeon-anthology-saves';
 
 /** 浏览器没有存档要用的接口。重试没有用，要换浏览器或者换网址。 */
 export class UnsupportedBrowserError extends Error {
@@ -13,6 +12,10 @@ export class UnsupportedBrowserError extends Error {
 }
 
 export interface SaveEnvironment {
+  /** 游戏的编号，数据库、锁和备份的名字里带着它。 */
+  readonly game: string;
+  /** 浏览器禁止存储时是 null。 */
+  readonly localStorage: LeftoverStore | null;
   /** 浏览器没有这个接口时是 undefined。 */
   readonly locks: LockRequester | undefined;
   readonly indexedDB: DatabaseFactory | undefined;
@@ -22,7 +25,10 @@ export interface SaveEnvironment {
 
 export class SaveOpener {
   private readonly environment: SaveEnvironment;
-  private locked = false;
+  private release: (() => void) | null = null;
+  private saves: SaveStorage | null = null;
+  // 调用过 leave。
+  private left = false;
   // 重试时用同一个：它记着上一次超时了，这一次要多等。
   private backend: IndexedDbBackend | null = null;
   private opening: Promise<SaveStorage | null> | null = null;
@@ -52,6 +58,11 @@ export class SaveOpener {
     return this.opening;
   }
 
+  // 等待期间 left 可能被 leave 改掉，写成方法，类型检查才不会当它一直是假。
+  private hasLeft(): boolean {
+    return this.left;
+  }
+
   private async start(): Promise<SaveStorage | null> {
     const { locks, indexedDB } = this.environment;
     if (locks === undefined || indexedDB === undefined) {
@@ -60,17 +71,50 @@ export class SaveOpener {
           '浏览器太旧，或者网址是局域网里的 http 地址时会这样：要用 https 或者 localhost 打开。',
       );
     }
-    if (!this.locked) {
-      this.locked = await holdLock(locks, LOCK);
+    const { game } = this.environment;
+    this.release ??= await holdLock(locks, saveLockName(game));
+    // 等锁的时候页面离开了：锁放掉，什么都不再做。页面回来时整个刷新，所以这里一直不给结果。
+    if (this.hasLeft()) {
+      this.release?.();
+      return new Promise(() => {});
     }
-    if (!this.locked) {
+    if (this.release === null) {
       return null;
     }
 
-    this.backend ??= new IndexedDbBackend(indexedDB, DATABASE);
+    this.backend ??= new IndexedDbBackend(
+      indexedDB,
+      saveDatabaseName(game),
+      new Leftovers(this.environment.localStorage, gameKey(game, 'backup:')),
+      crypto.randomUUID(),
+    );
     const saves = new SaveStorage(this.backend);
-    await saves.loadAll();
+    try {
+      await saves.loadAll();
+    } catch (error) {
+      // 离开以后不许写，并备份的事务因此失败。
+      if (!this.hasLeft()) {
+        throw error;
+      }
+    }
+    if (this.hasLeft()) {
+      return new Promise(() => {});
+    }
+    this.saves = saves;
     this.environment.onOpened(saves);
     return saves;
+  }
+
+  // 页面要离开时调用：写最后一次存档、不许再写、放锁。次序不能换，放锁以后别的页面就会读存档。
+  // 之后这个对象不能再用。
+  leave(): void {
+    this.left = true;
+    if (this.saves !== null) {
+      this.saves.leave();
+    } else {
+      // 还在读：没有要写的，只是不许再写。
+      this.backend?.leave(new Map(), () => new Map());
+    }
+    this.release?.();
   }
 }

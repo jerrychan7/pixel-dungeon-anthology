@@ -13,6 +13,7 @@ test('读得出来的徽章文件原样保留，不另存', async () => {
   const commit = vi.fn(() => Promise.resolve());
   const saves = new SaveStorage({
     loadAll: () => Promise.resolve(new Map([['badges.dat', text]])),
+    leave: () => {},
     commit,
   });
   await saves.loadAll();

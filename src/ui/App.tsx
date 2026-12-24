@@ -13,6 +13,7 @@ import { t } from './i18n';
 import { t as pageText } from './pages/i18n';
 import type { JSX } from '@solidjs/web';
 import { createSignal, Errored, onSettled, Show } from 'solid-js';
+import { GAME_INFO } from '@content/game-info';
 import { GameInput } from '@logic/GameInput';
 import { requireCompression } from '@shared/encode-png';
 import { AtlasImages } from '@platform/atlas-images';
@@ -58,7 +59,7 @@ provideAssets((name) => atlas.url(name));
 // 缺了切图要用的接口时不往下走，归到浏览器不支持。
 async function openSaves(): Promise<SaveStorage | null> {
   requireCompression();
-  return openBrowserSaves();
+  return openBrowserSaves(GAME_INFO.id);
 }
 
 function loadFonts(): Promise<() => Promise<void>> {

@@ -9,14 +9,21 @@ export interface LockRequester {
   ): Promise<unknown>;
 }
 
-// 拿到时返回 true，并且一直拿着，直到页面关闭；别的标签页拿着时返回 false。
-export function holdLock(locks: LockRequester, name: string): Promise<boolean> {
+// 拿到时返回放锁的函数，不调用就一直拿着，直到页面关闭；别的标签页拿着时返回 null。
+export function holdLock(locks: LockRequester, name: string): Promise<(() => void) | null> {
   return new Promise((resolve, reject) => {
     locks
       .request(name, { ifAvailable: true }, (lock) => {
-        resolve(lock !== null);
-        // 返回的 Promise 一直不结束，锁就一直不放。
-        return lock === null ? undefined : new Promise<void>(() => {});
+        if (lock === null) {
+          resolve(null);
+          return undefined;
+        }
+        // 返回的 Promise 结束以前，锁一直不放。
+        const held = Promise.withResolvers<undefined>();
+        resolve(() => {
+          held.resolve(undefined);
+        });
+        return held.promise;
       })
       .catch(reject);
   });

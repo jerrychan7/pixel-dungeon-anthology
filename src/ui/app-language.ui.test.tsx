@@ -52,6 +52,7 @@ vi.mock('@platform/browser-saves', async () => {
   const { SaveStorage } = await import('@platform/SaveStorage');
   const storage = new SaveStorage({
     loadAll: () => Promise.resolve(new Map()),
+    leave: () => {},
     commit: () => Promise.resolve(),
   });
   const loaded = storage.loadAll();

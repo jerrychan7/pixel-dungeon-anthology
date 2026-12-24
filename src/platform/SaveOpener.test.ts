@@ -6,6 +6,7 @@ import {
   LOAD_TIMEOUT_MS,
   MAX_LOAD_TIMEOUT_MS,
 } from './IndexedDbBackend';
+import { Leftovers, type LeftoverStore } from './leftovers';
 import { SaveOpener, UnsupportedBrowserError } from './SaveOpener';
 import type { LockRequester } from './save-lock';
 import { SaveOpenError, type SaveStorage } from './SaveStorage';
@@ -49,6 +50,7 @@ class FakeTransaction extends Events {
   private readonly server: FakeServer;
   private readonly mode: string;
   private readonly draft: Map<unknown, unknown>;
+  private readonly changes: (() => void)[] = [];
 
   constructor(server: FakeServer, mode: string) {
     super();
@@ -57,9 +59,10 @@ class FakeTransaction extends Events {
     this.draft = new Map(server.rows);
   }
 
-  objectStore(): {
+  objectStore(table: string): {
     openCursor: () => FakeRequest<{ key: unknown; value: unknown; continue: () => void } | null>;
-    put: (text: string, name: string) => void;
+    get: (key: string) => FakeRequest<unknown>;
+    put: (value: unknown, name: string) => void;
     delete: (name: string) => void;
   } {
     // 没有主动提交的写事务，发现没有后续请求以后自己完成，比主动提交晚一些。
@@ -72,20 +75,35 @@ class FakeTransaction extends Events {
     }
     return {
       openCursor: () => this.openCursor(),
-      put: (text, name) => {
+      get: (key) => {
+        const request = new FakeRequest<unknown>(this.server.meta.get(key));
+        setTimeout(() => {
+          request.emit('success');
+        }, 0);
+        return request;
+      },
+      put: (value, name) => {
         if (this.server.putError?.name === name) {
           throw this.server.putError.error;
         }
-        this.draft.set(name, text);
+        this.changes.push(() => {
+          (table === 'meta' ? this.server.meta : this.server.rows).set(name, value);
+        });
       },
       delete: (name) => {
-        this.draft.delete(name);
+        this.changes.push(() => {
+          this.server.rows.delete(name);
+        });
       },
     };
   }
 
   commit(): void {
     this.committed = true;
+    // 页面离开时发起的写入没有下文。
+    if (this.server.loseWrites && this.mode === 'readwrite') {
+      return;
+    }
     setTimeout(() => {
       if (this.server.commitError !== null) {
         this.error = this.server.commitError;
@@ -113,7 +131,9 @@ class FakeTransaction extends Events {
   private complete(): void {
     if (this.state === 'open') {
       this.state = 'done';
-      this.server.rows = this.draft;
+      for (const change of this.changes) {
+        change();
+      }
       this.ending.resolve(undefined);
       this.emit('complete');
     }
@@ -177,9 +197,10 @@ class FakeDatabase extends Events {
   createObjectStore(): void {
     this.server.exists = true;
     this.server.rows = new Map();
+    this.server.meta = new Map();
   }
 
-  transaction(_store: string, mode: string): FakeTransaction {
+  transaction(_stores: string[], mode: string): FakeTransaction {
     if (this.server.transactionError !== null) {
       throw this.server.transactionError;
     }
@@ -199,6 +220,9 @@ class FakeDatabase extends Events {
 class FakeServer implements DatabaseFactory {
   exists = false;
   rows = new Map<unknown, unknown>();
+  meta = new Map<unknown, unknown>();
+  // 写事务提交以后一直没有结果、也不生效。
+  loseWrites = false;
   openError: Error | null = null;
   transactionError: Error | null = null;
   commitError: Error | null = null;
@@ -249,6 +273,7 @@ class FakeServer implements DatabaseFactory {
     await Promise.all(this.transactions.map(({ ended }) => ended));
     this.exists = false;
     this.rows = new Map();
+    this.meta = new Map();
     return true;
   }
 
@@ -267,6 +292,7 @@ class FakeServer implements DatabaseFactory {
 class FakeLocks implements LockRequester {
   taken = false;
   requests = 0;
+  released = 0;
 
   async request(
     _name: string,
@@ -275,6 +301,7 @@ class FakeLocks implements LockRequester {
   ): Promise<void> {
     this.requests += 1;
     await callback(this.taken ? null : {});
+    this.released += 1;
   }
 }
 
@@ -294,6 +321,8 @@ function setUp(files: Record<string, unknown> | null = null): Setup {
   const locks = new FakeLocks();
   const opened: SaveStorage[] = [];
   const opener = new SaveOpener({
+    game: 'original',
+    localStorage: null,
     locks,
     indexedDB: server,
     onOpened: (saves) => opened.push(saves),
@@ -363,10 +392,11 @@ test('浏览器缺少接口时抛单独的错误，写明局域网的 http 地�
   const server = new FakeServer();
   const locks = new FakeLocks();
   const onOpened = (): void => {};
-  const noLocks = new SaveOpener({ locks: undefined, indexedDB: server, onOpened }).open();
+  const shared = { game: 'original', localStorage: null, onOpened };
+  const noLocks = new SaveOpener({ ...shared, locks: undefined, indexedDB: server }).open();
   await expect(noLocks).rejects.toBeInstanceOf(UnsupportedBrowserError);
   await expect(noLocks).rejects.toThrow('局域网');
-  const noDatabase = new SaveOpener({ locks, indexedDB: undefined, onOpened }).open();
+  const noDatabase = new SaveOpener({ ...shared, locks, indexedDB: undefined }).open();
   await expect(noDatabase).rejects.toBeInstanceOf(UnsupportedBrowserError);
   expect(locks.requests).toBe(0);
 });
@@ -627,7 +657,7 @@ test('时限每次加倍，最多 40 秒', async () => {
 test('读成功以后时限回到 10 秒', async () => {
   vi.useFakeTimers();
   const server = new FakeServer();
-  const backend = new IndexedDbBackend(server, 'db');
+  const backend = new IndexedDbBackend(server, 'db', new Leftovers(null, ''), 'page');
   const load = async (delay: number, wait: number): Promise<unknown> => {
     server.openDelay = delay;
     const result = backend.loadAll().catch((error: unknown) => String(error));
@@ -682,4 +712,338 @@ test('读的时候连接断了，重新打开超时以后才到的连接也关�
   await failed;
   await vi.advanceTimersByTimeAsync(60_000);
   expect(server.connections.map(({ closed }) => closed)).toEqual([true, true]);
+});
+
+// 下面是离开页面。一个 Site 是同一个网址下共用的数据库和 localStorage，page() 是打开一次游戏页面。
+class FakeStorage implements LeftoverStore {
+  readonly items = new Map<string, string>();
+  full = false;
+  stuck = false;
+
+  get length(): number {
+    return this.items.size;
+  }
+
+  key(index: number): string | null {
+    return [...this.items.keys()][index] ?? null;
+  }
+
+  getItem(key: string): string | null {
+    return this.items.get(key) ?? null;
+  }
+
+  setItem(key: string, value: string): void {
+    if (this.full) {
+      throw new DOMException('满了', 'QuotaExceededError');
+    }
+    this.items.set(key, value);
+  }
+
+  // stuck 为真时删不掉，和页面在并进数据库以后、删掉以前就没了是同一个结果。
+  removeItem(key: string): void {
+    if (this.stuck) {
+      throw new Error('删不掉');
+    }
+    this.items.delete(key);
+  }
+}
+
+class Site {
+  readonly server = new FakeServer();
+  readonly storage = new FakeStorage();
+
+  async page(localStorage: LeftoverStore | null = this.storage) {
+    const locks = new FakeLocks();
+    const opener = new SaveOpener({
+      game: 'original',
+      localStorage,
+      locks,
+      indexedDB: this.server,
+      onOpened: () => {},
+    });
+    const saves = await openSaves(opener);
+    return { opener, saves, locks };
+  }
+
+  stored(name: string): number | undefined {
+    const text = this.server.rows.get(name);
+    return typeof text === 'string' ? Bundle.read(text)?.getInt('value') : undefined;
+  }
+}
+
+function settle(): Promise<void> {
+  return new Promise((resolve) => {
+    setTimeout(resolve, 10);
+  });
+}
+
+// 进了一层已经存好，又走了几步，离开时发起的写入丢了（WebKit）。
+async function lost(site: Site) {
+  const page = await site.page();
+  page.saves.write('game', bundleOf(1));
+  page.saves.write('depth1', bundleOf(1));
+  await page.saves.flush();
+  site.server.loseWrites = true;
+  page.saves.write('game', bundleOf(2));
+  page.saves.write('depth1', bundleOf(2));
+  page.opener.leave();
+  await settle();
+  site.server.loseWrites = false;
+  return page;
+}
+
+test('离开时的写入丢了：下次打开先把备份并进数据库再读，然后删掉备份', async () => {
+  const site = new Site();
+  await lost(site);
+  expect([site.stored('game'), site.storage.length]).toEqual([1, 1]);
+  const { saves } = await site.page();
+  expect(saves.read('game')?.getInt('value')).toBe(2);
+  expect([site.stored('game'), site.stored('depth1'), site.storage.length]).toEqual([2, 2, 0]);
+});
+
+test('备份写在 localStorage 里，键带游戏编号', async () => {
+  const site = new Site();
+  await lost(site);
+  expect(site.storage.key(0)).toMatch(/^pixel-dungeon-anthology:original:backup:.+/);
+});
+
+test('离开时的事务先发出，再放锁', async () => {
+  const site = new Site();
+  const { saves, opener, locks } = await site.page();
+  saves.write('game', bundleOf(1));
+  const before = site.server.transactions.length;
+  opener.leave();
+  expect(site.server.transactions).toHaveLength(before + 1);
+  expect(locks.released).toBe(0);
+  await settle();
+  expect(locks.released).toBe(1);
+  expect(site.stored('game')).toBe(1);
+});
+
+test('离开时没有没写成的内容：不留备份，不开事务', async () => {
+  const site = new Site();
+  const { saves, opener } = await site.page();
+  saves.write('game', bundleOf(1));
+  await saves.flush();
+  const before = site.server.transactions.length;
+  opener.leave();
+  await settle();
+  expect([site.server.transactions.length, site.storage.length]).toEqual([before, 0]);
+});
+
+test('离开时的写入成功了：备份的编号已经记过，下次只删不并', async () => {
+  const site = new Site();
+  const { saves, opener } = await site.page();
+  saves.write('game', bundleOf(2));
+  opener.leave();
+  await settle();
+  expect(site.storage.length).toBe(1);
+  const writer = site.server.meta.get('writer');
+  // 改掉内容：要是又并了一次，会变回 2。
+  site.server.rows.set('game', textOf(9));
+  const next = await site.page();
+  expect(next.saves.read('game')?.getInt('value')).toBe(9);
+  expect(site.server.meta.get('writer')).toEqual(writer);
+  expect(site.storage.length).toBe(0);
+});
+
+test('并进数据库以后备份没删掉，别的页面又存过：旧内容不盖掉新的', async () => {
+  const site = new Site();
+  await lost(site);
+  site.storage.stuck = true;
+  const second = await site.page();
+  expect([second.saves.read('game')?.getInt('value'), site.storage.length]).toEqual([2, 1]);
+  // 还没有别的写入时再读到同一份，也只删不并。
+  const again = await site.page();
+  expect(again.saves.read('game')?.getInt('value')).toBe(2);
+  again.saves.write('game', bundleOf(3));
+  await again.saves.flush();
+  site.storage.stuck = false;
+  const last = await site.page();
+  expect(last.saves.read('game')?.getInt('value')).toBe(3);
+  expect(site.storage.length).toBe(0);
+});
+
+test('备份比数据库里的旧（别的标签页后来存过）：删掉，不并', async () => {
+  const site = new Site();
+  await lost(site);
+  // 别的标签页没看到这份备份，读了数据库接着玩。
+  const kept = [...site.storage.items];
+  site.storage.items.clear();
+  const other = await site.page();
+  other.saves.write('game', bundleOf(3));
+  await other.saves.flush();
+  for (const [key, value] of kept) {
+    site.storage.items.set(key, value);
+  }
+  const last = await site.page();
+  expect(last.saves.read('game')?.getInt('value')).toBe(3);
+  expect(site.storage.length).toBe(0);
+});
+
+test('并进数据库的事务失败：不读存档，备份留着，重试成功', async () => {
+  const site = new Site();
+  await lost(site);
+  site.server.commitError = new Error('空间不够');
+  await expect(site.page()).rejects.toThrow('空间不够');
+  expect([site.stored('game'), site.storage.length]).toEqual([1, 1]);
+  site.server.commitError = null;
+  const { saves } = await site.page();
+  expect(saves.read('game')?.getInt('value')).toBe(2);
+});
+
+test.each([
+  ['删档', false],
+  ['删档时上一次写入还没结束', true],
+])('%s以后离开，这一局不会回来', async (_title, inFlight) => {
+  const site = new Site();
+  const { saves, opener } = await site.page();
+  saves.write('game', bundleOf(1));
+  await saves.flush();
+  site.server.loseWrites = true;
+  if (inFlight) {
+    saves.write('game', bundleOf(2));
+    await settle();
+  }
+  saves.delete('game');
+  opener.leave();
+  await settle();
+  site.server.loseWrites = false;
+  const next = await site.page();
+  expect(next.saves.read('game')).toBeNull();
+  expect(site.server.rows.has('game')).toBe(false);
+});
+
+test('留着备份的页面以后，别的页面删了存档：旧备份不把它写回来', async () => {
+  const site = new Site();
+  await lost(site);
+  site.storage.stuck = true;
+  const second = await site.page();
+  second.saves.delete('game');
+  await second.saves.flush();
+  site.storage.stuck = false;
+  const last = await site.page();
+  expect(last.saves.read('game')).toBeNull();
+});
+
+test.each([
+  ['localStorage 满了', true],
+  ['浏览器禁止存储', false],
+])('%s：离开时照样写数据库、放锁，不抛错', async (_title, full) => {
+  const site = new Site();
+  site.storage.full = full;
+  const { saves, opener, locks } = await site.page(full ? site.storage : null);
+  saves.write('game', bundleOf(1));
+  opener.leave();
+  await settle();
+  expect([site.stored('game'), locks.released, site.storage.length]).toEqual([1, 1, 0]);
+});
+
+test('备份被截断：删掉，用数据库里的内容', async () => {
+  const site = new Site();
+  await lost(site);
+  const [key, value] = [...site.storage.items][0] ?? ['', ''];
+  site.storage.items.set(key, value.slice(0, value.length / 2));
+  const { saves } = await site.page();
+  expect(saves.read('game')?.getInt('value')).toBe(1);
+  expect(site.storage.length).toBe(0);
+});
+
+test('离开以后回来的页面写什么都不进数据库，也不改备份', async () => {
+  const site = new Site();
+  const old = await site.page();
+  // 离开时有一次没写成的内容。
+  site.server.commitError = new Error('空间不够');
+  old.saves.write('game', bundleOf(2));
+  await expect(old.saves.flush()).rejects.toThrow('空间不够');
+  old.opener.leave();
+  await settle();
+  site.server.commitError = null;
+
+  const other = await site.page();
+  other.saves.write('game', bundleOf(3));
+  await other.saves.flush();
+
+  old.saves.write('game', bundleOf(4));
+  await expect(old.saves.flush()).rejects.toThrow('离开过');
+  old.opener.leave();
+  await settle();
+  expect([site.stored('game'), site.storage.length]).toEqual([3, 0]);
+});
+
+test('离开时一个事务在写、另一个排队：排队的不再自己接着写', async () => {
+  const site = new Site();
+  const { saves, opener } = await site.page();
+  saves.write('game', bundleOf(1));
+  await Promise.resolve();
+  await Promise.resolve();
+  saves.write('depth1', bundleOf(1));
+  const before = site.server.transactions.length;
+  opener.leave();
+  await settle();
+  expect(site.server.transactions).toHaveLength(before + 1);
+  expect([site.stored('game'), site.stored('depth1')]).toEqual([1, 1]);
+});
+
+test('离开时正在重新打开数据库：打开以后也不写，靠备份', async () => {
+  const site = new Site();
+  const { saves, opener } = await site.page();
+  site.server.disconnect(true);
+  saves.write('game', bundleOf(1));
+  await Promise.resolve();
+  await Promise.resolve();
+  opener.leave();
+  await settle();
+  expect(site.stored('game')).toBeUndefined();
+  const next = await site.page();
+  expect(next.saves.read('game')?.getInt('value')).toBe(1);
+});
+
+test('数据库被清掉以后离开：写全部文件', async () => {
+  const site = new Site();
+  const { saves, opener } = await site.page();
+  saves.write('game', bundleOf(1));
+  saves.write('depth1', bundleOf(1));
+  await saves.flush();
+  await site.server.deleteDatabase();
+  // 这一次写失败，库是新建的、空的。
+  site.server.commitError = new Error('空间不够');
+  saves.write('game', bundleOf(2));
+  await expect(saves.flush()).rejects.toThrow('空间不够');
+  site.server.commitError = null;
+  // 连接已经关掉，只能靠备份。备份里要有全部文件，不只是改过的。
+  opener.leave();
+  const next = await site.page();
+  expect([
+    next.saves.read('game')?.getInt('value'),
+    next.saves.read('depth1')?.getInt('value'),
+  ]).toEqual([2, 1]);
+});
+
+test('读存档的途中离开：放锁，不再写，一直不给结果', async () => {
+  const site = new Site();
+  await lost(site);
+  const locks = new FakeLocks();
+  const opener = new SaveOpener({
+    game: 'original',
+    localStorage: site.storage,
+    locks,
+    indexedDB: site.server,
+    onOpened: () => {
+      throw new Error('不该打开');
+    },
+  });
+  let settled = false;
+  void opener.open().finally(() => {
+    settled = true;
+  });
+  await Promise.resolve();
+  opener.leave();
+  await settle();
+  expect([locks.released, settled, site.stored('game'), site.storage.length]).toEqual([
+    1,
+    false,
+    1,
+    1,
+  ]);
 });

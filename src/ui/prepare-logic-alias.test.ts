@@ -10,6 +10,7 @@ import { prepareLogic } from './prepare-logic';
 test('1.9.1 存档里的减速附魔读回来是 Slowness', async () => {
   const saves = new SaveStorage({
     loadAll: () => Promise.resolve(new Map<string, string>()),
+    leave: () => {},
     commit: () => Promise.resolve(),
   });
   await saves.loadAll();

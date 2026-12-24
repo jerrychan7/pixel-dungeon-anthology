@@ -263,6 +263,7 @@ test('存档一直卡住时提示能关掉，下次存档再出现', async () =>
   // 这个浏览器存储的事务永远没有结果。
   const saves = new SaveStorage({
     loadAll: () => Promise.resolve(new Map<string, string>()),
+    leave: () => {},
     commit: () => new Promise<void>(() => {}),
   });
   await saves.loadAll();

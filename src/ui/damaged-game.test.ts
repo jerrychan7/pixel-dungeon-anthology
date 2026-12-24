@@ -8,6 +8,7 @@ import { isGameDamaged, setAsideDamagedGame } from './damaged-game';
 async function open(files: ReadonlyMap<string, string>) {
   const saves = new SaveStorage({
     loadAll: () => Promise.resolve(files),
+    leave: () => {},
     commit: () => Promise.resolve(),
   });
   await saves.loadAll();

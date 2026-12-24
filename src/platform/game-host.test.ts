@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { Game } from './Game';
-import { runGame } from './game-host';
+import { pauseRunningGames, runGame } from './game-host';
 import { processInput, queueKey } from './input-queue';
 import { Key, Keys } from './Keys';
 
@@ -287,4 +287,41 @@ test('页面转到后台和回来时丢掉还没处理的按键', () => {
   processInput();
   stop();
   expect(seen).toEqual([]);
+});
+
+test('页面要离开时只让还在运行的游戏暂停；停掉的和出错停下的不做', () => {
+  let paused = 0;
+  let broken = false;
+  const run = (): (() => void) =>
+    runGame(
+      new Game({
+        switchRequestedScene: () => {},
+        update: () => {
+          if (broken) {
+            throw new Error('坏了');
+          }
+        },
+        draw: () => {},
+        pause: () => {
+          paused += 1;
+        },
+      }),
+      canvas,
+    );
+
+  const stop = run();
+  pauseRunningGames();
+  expect(paused).toBe(1);
+  stop();
+  pauseRunningGames();
+  expect(paused).toBe(1);
+
+  run();
+  const contentRect: Partial<DOMRectReadOnly> = { width: 10, height: 10 };
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- 只用到宽高
+  resized([{ contentRect: contentRect as DOMRectReadOnly }]);
+  broken = true;
+  expect(runFrame).toThrow('坏了');
+  pauseRunningGames();
+  expect(paused).toBe(1);
 });

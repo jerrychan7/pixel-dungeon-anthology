@@ -14,6 +14,11 @@ export interface SaveBackend {
     changes: ReadonlyMap<string, string | null>,
     everything: () => ReadonlyMap<string, string>,
   ): Promise<void>;
+  // 页面要离开了。当场留备份并发起最后一次写入（changes 是空的时不写），以后的 commit 都不再写进存储。
+  leave(
+    changes: ReadonlyMap<string, string | null>,
+    everything: () => ReadonlyMap<string, string>,
+  ): void;
 }
 
 // 一个事务过了这么久还没有结果，就提示玩家。
@@ -33,12 +38,19 @@ export class SaveStorage {
   // 写进浏览器存储失败，或者很久没有结果时发出错误，以后又写成功时发出 null。界面用它提示玩家。
   // 很久没有结果以后，每次再写、删文件都再发一次，直到写成功或者明确失败。
   readonly failure = new Signal<Error | null>();
+  // 有没有还没写成功的内容，变化时发出。页面用它决定关闭以前要不要让浏览器问一句。
+  readonly unwritten = new Signal<boolean>();
 
   private readonly backend: SaveBackend;
   // loadAll 成功以前是 null。
   private files: Map<string, string> | null = null;
   // 改过或者删掉、还没有写成功的文件名。内容在写的那一刻从 files 里取，所以总是最新的。
   private readonly unsaved = new Set<string>();
+  // 正在写的那个事务里的文件名。
+  private writing: readonly string[] = [];
+  private hadUnwritten = false;
+  // 调用过 leave。
+  private left = false;
   private lastError: Error | null = null;
 
   // 正在写的那一轮。同一时间只有一个事务，先后才不会乱。
@@ -110,10 +122,26 @@ export class SaveStorage {
     this.changed(name);
   }
 
+  // 页面要离开时调用：没写成功的和正在写的文件一起交给 backend 写最后一次。以后内存里照常读写，
+  // 但不再写进浏览器存储：离开以后别的页面可能接着玩，回来的这个页面内容是旧的。
+  leave(): void {
+    if (this.left) {
+      return;
+    }
+    this.left = true;
+    const names = [...new Set([...this.writing, ...this.unsaved])];
+    const changes = this.files === null ? new Map<string, null>() : this.latest(names);
+    this.backend.leave(changes, () => this.loadedFiles());
+    this.track();
+  }
+
   // 等所有还没写成功的文件写完，包括以前失败的。仍然写不进去时抛错。
   async flush(): Promise<void> {
     // 写成功的通知里可能又写了文件，那不是失败，接着等。
     do {
+      if (this.left) {
+        throw new Error('页面已经离开过，不再写存档。');
+      }
       await this.save();
     } while (this.lastError === null && this.unsaved.size > 0);
     if (this.lastError !== null) {
@@ -130,6 +158,7 @@ export class SaveStorage {
 
   private changed(name: string): void {
     this.unsaved.add(name);
+    this.track();
     // 一个事务一直没有结果时，后面的存档都排在它后面，不会再有别的通知。玩家可能已经关掉了提示，
     // 这里再发一次。事务明确失败的情况不用管：下一次写失败时照常发。
     if (this.lastError instanceof SaveSlowError) {
@@ -148,10 +177,11 @@ export class SaveStorage {
   private async run(): Promise<void> {
     // 等当前这段同步代码执行完，这样接连写的游戏文件和关卡文件会进同一个事务。
     await Promise.resolve();
-    while (this.again && this.unsaved.size > 0) {
+    while (!this.left && this.again && this.unsaved.size > 0) {
       this.again = false;
       const names = [...this.unsaved];
       this.unsaved.clear();
+      this.writing = names;
       // 只提示，不另开事务：这一个以后仍然可能写成功，两个事务同时写，先后就乱了。
       const slow = setTimeout(() => {
         this.report(new SaveSlowError('存档很久没有写完。'));
@@ -167,6 +197,8 @@ export class SaveStorage {
         this.report(error instanceof Error ? error : new Error(String(error)));
       } finally {
         clearTimeout(slow);
+        this.writing = [];
+        this.track();
       }
     }
     // 和上面的判断之间不能有 await，否则中间调用的 save 会以为还在写，而实际没有人写。
@@ -178,7 +210,20 @@ export class SaveStorage {
     return new Map(names.map((name) => [name, files.get(name) ?? null]));
   }
 
+  // 离开以后一律当作没有：剩下的已经交给 leave，不该再拦着刷新。
+  private track(): void {
+    const now = !this.left && (this.writing.length > 0 || this.unsaved.size > 0);
+    if (now !== this.hadUnwritten) {
+      this.hadUnwritten = now;
+      this.unwritten.dispatch(now);
+    }
+  }
+
   private report(error: Error | null): void {
+    // 离开以后的失败不提示：回来时页面整个刷新。
+    if (this.left) {
+      return;
+    }
     const recovered = error === null && this.lastError !== null;
     this.lastError = error;
     if (error !== null || recovered) {

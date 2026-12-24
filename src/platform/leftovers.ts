@@ -1,0 +1,145 @@
+// 页面离开时还没写完的存档文件，同步写进 localStorage 留一份备份；下次拿到锁以后、读存档以前并进数据库。
+// WebKit 里页面离开时发起的 IndexedDB 写入会丢，同时写的 localStorage 留得住。新写的。
+
+/**
+ * 一次写入的编号：哪一次页面运行，以及它的第几次写入。每个写事务把自己的编号和内容一起记进数据库，
+ * 备份的编号就是它对应的那次写入的编号。
+ */
+export interface Stamp {
+  readonly session: string;
+  readonly seq: number;
+}
+
+export interface Leftover {
+  /** 页面离开时发起的那次写入。 */
+  readonly stamp: Stamp;
+  /** 这个页面读入存档时，数据库里记着的编号。从没写过时是 null。 */
+  readonly base: Stamp | null;
+  /** 文件名和内容，null 表示删掉。 */
+  readonly files: ReadonlyMap<string, string | null>;
+}
+
+// localStorage 里用到的部分。
+export type LeftoverStore = Pick<Storage, 'getItem' | 'setItem' | 'removeItem' | 'key' | 'length'>;
+
+export function isStamp(value: unknown): value is Stamp {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    'session' in value &&
+    typeof value.session === 'string' &&
+    'seq' in value &&
+    typeof value.seq === 'number'
+  );
+}
+
+/**
+ * 数据库里记着的编号是 current 时，这份备份还要不要并进去。只在两种情况下要：数据库还是这个页面读入时的样子，
+ * 或者最后写它的就是这个页面、并且早于离开时的那一次。其他情况下它的编号已经记过（离开时的写入成功了，
+ * 或者这份备份并过了、只是没删掉），或者别的页面后来写过。那时再写就是拿旧内容盖掉新内容，
+ * 还可能把删掉的存档写回来。
+ */
+export function isNewer({ stamp, base }: Leftover, current: Stamp | null): boolean {
+  if (current !== null && current.session === stamp.session) {
+    return current.seq < stamp.seq;
+  }
+  return current?.session === base?.session && current?.seq === base?.seq;
+}
+
+// 内容不全（例如写到一半被截断）或者不对时返回 null。
+function parse(text: string): Leftover | null {
+  let data: unknown;
+  try {
+    data = JSON.parse(text);
+  } catch {
+    return null;
+  }
+  if (
+    typeof data !== 'object' ||
+    data === null ||
+    !('stamp' in data && 'base' in data && 'files' in data)
+  ) {
+    return null;
+  }
+  const { stamp, base, files } = data;
+  if (!isStamp(stamp) || !(base === null || isStamp(base)) || !Array.isArray(files)) {
+    return null;
+  }
+  const entries = parseFiles(files);
+  return entries === null ? null : { stamp, base, files: entries };
+}
+
+function parseFiles(files: unknown[]): Map<string, string | null> | null {
+  const entries = new Map<string, string | null>();
+  for (const entry of files) {
+    if (!Array.isArray(entry)) {
+      return null;
+    }
+    const [name, content] = entry as unknown[];
+    if (typeof name !== 'string' || !(content === null || typeof content === 'string')) {
+      return null;
+    }
+    entries.set(name, content);
+  }
+  return entries;
+}
+
+/** localStorage 读写出错（浏览器禁止存储、空间满了）时不抛错。 */
+export class Leftovers {
+  private readonly store: LeftoverStore | null;
+  private readonly prefix: string;
+
+  constructor(store: LeftoverStore | null, prefix: string) {
+    this.store = store;
+    this.prefix = prefix;
+  }
+
+  save({ stamp, base, files }: Leftover): void {
+    try {
+      this.store?.setItem(
+        `${this.prefix}${stamp.session}`,
+        JSON.stringify({ stamp, base, files: [...files] }),
+      );
+    } catch (error) {
+      console.error('离开页面时没能在 localStorage 里留存档的备份', error);
+    }
+  }
+
+  /** 全部备份。读不出来的直接删掉。 */
+  read(): { key: string; leftover: Leftover }[] {
+    const found: { key: string; leftover: Leftover }[] = [];
+    try {
+      const { store } = this;
+      if (store === null) {
+        return found;
+      }
+      // 先列出全部键再处理：删掉一个以后序号会变。
+      const keys = Array.from({ length: store.length }, (_, index) => store.key(index));
+      for (const key of keys) {
+        if (key === null || !key.startsWith(this.prefix)) {
+          continue;
+        }
+        const text = store.getItem(key);
+        const leftover = text === null ? null : parse(text);
+        if (leftover === null) {
+          console.error(`存档的备份读不出来，删掉：${key}`);
+          this.remove(key);
+        } else {
+          found.push({ key, leftover });
+        }
+      }
+    } catch (error) {
+      console.error('读不了 localStorage 里的存档备份', error);
+    }
+    return found;
+  }
+
+  remove(key: string): void {
+    try {
+      this.store?.removeItem(key);
+    } catch (error) {
+      // 留着的话，下次它的编号已经记过，不会再写进去。
+      console.error(error);
+    }
+  }
+}

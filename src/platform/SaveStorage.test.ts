@@ -10,6 +10,7 @@ class FakeBackend implements SaveBackend {
   loadError: Error | null = null;
   commits: Changes[] = [];
   everything: (() => ReadonlyMap<string, string>) | null = null;
+  left: Changes[] = [];
   private waiting: { resolve: () => void; reject: (error: unknown) => void }[] = [];
 
   async loadAll(): Promise<ReadonlyMap<string, string>> {
@@ -17,6 +18,10 @@ class FakeBackend implements SaveBackend {
       throw this.loadError;
     }
     return this.stored;
+  }
+
+  leave(changes: ReadonlyMap<string, string | null>): void {
+    this.left.push([...changes]);
   }
 
   commit(
@@ -455,4 +460,56 @@ test('一个事务一直没有结果时，以后每次存档都再发一次提�
   saves.write('a', bundleOf(3));
   await vi.advanceTimersByTimeAsync(0);
   expect(failures).toHaveLength(count);
+});
+
+test('leave 交出正在写的和还没写的全部内容，只交一次', async () => {
+  const { backend, saves } = await open({ c: textOf(0) });
+  saves.write('a', bundleOf(1));
+  await settle();
+  // a 在写；下面两个排队。
+  saves.write('b', bundleOf(2));
+  saves.delete('c');
+  saves.leave();
+  saves.leave();
+  expect(backend.left).toHaveLength(1);
+  expect(new Map(backend.left[0])).toEqual(
+    new Map([
+      ['a', textOf(1)],
+      ['b', textOf(2)],
+      ['c', null],
+    ]),
+  );
+});
+
+test('leave 以后不再提交，flush 抛错，之后的失败不提示', async () => {
+  const { backend, saves, failures } = await open();
+  saves.write('a', bundleOf(1));
+  await settle();
+  saves.write('b', bundleOf(1));
+  saves.leave();
+  await backend.fail();
+  saves.write('a', bundleOf(2));
+  await settle();
+  await expect(saves.flush()).rejects.toThrow('离开过');
+  expect(backend.commits).toHaveLength(1);
+  expect(failures).toEqual([]);
+});
+
+test('有没写成的内容时发出真，写成了或者离开了发出假', async () => {
+  const { backend, saves } = await open();
+  const seen: boolean[] = [];
+  saves.unwritten.add({ onSignal: (value) => seen.push(value) });
+  saves.write('a', bundleOf(1));
+  saves.write('a', bundleOf(2));
+  await settle();
+  expect(seen).toEqual([true]);
+  await backend.succeed();
+  expect(seen).toEqual([true, false]);
+  saves.write('a', bundleOf(3));
+  await settle();
+  await backend.fail();
+  expect(seen).toEqual([true, false, true]);
+  saves.leave();
+  saves.write('a', bundleOf(4));
+  expect(seen).toEqual([true, false, true, false]);
 });

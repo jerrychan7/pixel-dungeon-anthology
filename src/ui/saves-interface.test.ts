@@ -7,6 +7,7 @@ import { SaveStorage } from '@platform/SaveStorage';
 test('平台服务的存档可以直接交给逻辑用', async () => {
   const storage = new SaveStorage({
     loadAll: () => Promise.resolve(new Map()),
+    leave: () => {},
     commit: () => Promise.resolve(),
   });
   await storage.loadAll();
