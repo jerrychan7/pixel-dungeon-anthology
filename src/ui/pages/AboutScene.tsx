@@ -3,7 +3,7 @@
 
 import { t } from '@ui/pages/i18n';
 import { Icons } from '@content/Icons';
-import { SOURCE_URL } from '@shared/project-url';
+import { sourceUrl } from '@shared/project-url';
 import type { JSX } from '@solidjs/web';
 import { onSettled } from 'solid-js';
 import { t as uiText } from '../i18n';
@@ -54,7 +54,12 @@ export function AboutScene(props: { onBack: () => void }) {
         </a>
         <p>{t('AboutScene.edition')}</p>
         <p>{t('AboutScene.translations')}</p>
-        <a class="pd-about-source" href={SOURCE_URL} target="_blank" rel="noopener">
+        <a
+          class="pd-about-source"
+          href={sourceUrl(import.meta.env.VITE_SOURCE_REF)}
+          target="_blank"
+          rel="noopener"
+        >
           {uiText('About.sourceCode')}
         </a>
         <button

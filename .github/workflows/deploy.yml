@@ -1,0 +1,77 @@
+# 发布到 GitHub Pages：推送版本标签 v* 时，或者手动给一个已有的标签（回退用）。
+# 完整检查通过才部署。说明见 docs/operations/releasing.md。
+name: deploy
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 要部署的标签，例如 v0.1.0
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+# 整个流程一次只跑一个，开始了的不取消。不只管部署那一步：否则先推的标签可能后部署，盖掉新版。
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  tag:
+    name: 核对标签
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      name: ${{ steps.verify.outputs.name }}
+      sha: ${{ steps.verify.outputs.sha }}
+    env:
+      TAG: ${{ inputs.tag || github.ref_name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/tags/${{ env.TAG }}
+          fetch-depth: 0
+          persist-credentials: false
+      - id: verify
+        run: |
+          version="$(node -p 'require("./package.json").version')"
+          if [ "$TAG" != "v$version" ]; then
+            echo "标签 $TAG 和 package.json 里的版本号 $version 对不上。"
+            exit 1
+          fi
+          if ! git merge-base --is-ancestor HEAD origin/main; then
+            echo "标签 $TAG 指向的提交不在 main 上。"
+            exit 1
+          fi
+          echo "name=$TAG" >> "$GITHUB_OUTPUT"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  checks:
+    needs: tag
+    uses: ./.github/workflows/checks.yml
+    with:
+      # 传提交号：流程跑到一半标签改指别处时，检查和部署的仍是核对过的那个提交。
+      ref: ${{ needs.tag.outputs.sha }}
+      source-ref: ${{ needs.tag.outputs.name }}
+      pages: true
+
+  deploy:
+    name: 部署
+    needs: checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        with:
+          artifact_name: ${{ needs.checks.outputs.artifact-name }}

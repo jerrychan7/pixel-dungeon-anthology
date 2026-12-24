@@ -41,10 +41,6 @@
 
 加一种语言的步骤见 [architecture/i18n.md](architecture/i18n.md#加一种语言)。
 
-## 还没做的工程事项
-
-- [ ] CI 跑完整测试。现在没有 CI，推送前的钩子只跑一部分测试，完整测试靠改动的人在合入 `main` 前自己跑 `pnpm test`。
-
 ## 还没定
 
 - 变体之间怎样共用代码（讨论到一半的[草稿](drafts/sharing-code.md)）；下一个移植哪个变体。各变体的情况见 [research/variants.md](research/variants.md)。建议的次序（只是建议）：定共用代码的办法 → 存档按游戏分开并核对版本 → 地图大小跟着关卡走且原版测试全部通过 → espd → Remixed，理由和反对理由见[移植次序](research/variants.md#移植次序)。

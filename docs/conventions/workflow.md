@@ -22,6 +22,7 @@
 - 提交按可审核单元拆：一个单元（一段脚本、一组文档、一个工具）一笔或几笔，不把不相关的改动混在一起。提交信息不写只在对话里成立的编号。
 - 用户授权批量推进时，可以按单元先提交，整体做完再一起审阅。用户说「持续推进」「按步骤做下去」这类话，就是授权批量推进，范围是当时说好的那一批单元；没有说好的，先列出打算做哪几个单元再开始。这批做完就停下来汇报。推送不包括在内，要另外授权。
 - 提交信息用多行中文：首行 `type: 概述`（需要时 `type(scope): 概述`），空一行后写根因、改了什么、影响范围。
+- 分支规则、版本标签和部署见[检查、发布和回退](../operations/releasing.md)。
 - 依赖写精确版本号，上游出处钉 commit SHA（见 [upstream.lock.json](../../upstream.lock.json)）。
 - 提交前、推送前的检查由钩子自动跑，见下面的「质量门」。
 
@@ -43,7 +44,8 @@
 
 - 提交前：钩子跑 `pnpm run lint`（oxlint、规则代码的 import 检查、引用核对）与 `pnpm run fmt:check`，任一不过就拦下。
 - 推送前：钩子跑 `pnpm run typecheck` 与 `pnpm run test:quick`。`test:quick` 只跑 `src/` 下在 Node 里跑的测试，不跑界面测试和 `scripts/` 的测试。
-- 合入 `main` 前：改动的人自己跑一次完整测试 `pnpm test`。钩子不跑完整测试；以后交给 CI，见 [roadmap.md](../roadmap.md#还没做的工程事项)。
+- 合入 `main` 前：改动的人自己跑一次完整测试 `pnpm test`。钩子不跑完整测试。
+- 推送 `main` 和开 PR 时，CI 跑完整检查，见[什么时候跑什么](../operations/releasing.md#什么时候跑什么)。
 - 改了界面，可以用 `pnpm run test:sweep` 单独跑界面扫描。
 - 平时改 `src/` 跑 `pnpm run test:src`，改 `scripts/` 跑 `pnpm run test:scripts`。`scripts/` 的测试要起很多子进程，改 `src/` 时不用每次都跑。
 - 命令表见仓库根的 [README.md](../../README.md)。

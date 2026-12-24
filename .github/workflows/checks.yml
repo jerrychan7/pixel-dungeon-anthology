@@ -1,0 +1,117 @@
+# 完整检查。只被别的流程调用：ci.yml（推送 main、PR）和 deploy.yml（发布）。
+# 静态检查、Node 测试、界面测试、界面扫描、打包互不依赖，同时跑。
+# 合起来要和本机的 pnpm test 跑一样多的测试：test:node、test:ui、test:sweep。
+name: checks
+
+on:
+  workflow_call:
+    inputs:
+      ref:
+        description: 检查哪个提交，不写时是触发流程的那个
+        type: string
+        default: ''
+      source-ref:
+        description: 打包时页面上的源码链接指向的标签
+        type: string
+        default: ''
+      pages:
+        description: 要不要把打包产物交给部署任务
+        type: boolean
+        default: false
+    outputs:
+      artifact-name:
+        description: pages 为 true 时打包产物的制品名
+        value: ${{ jobs.package.outputs.artifact-name }}
+
+permissions:
+  contents: read
+
+jobs:
+  static:
+    name: 静态检查
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref }}
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+        with:
+          upstream: 'true'
+      - run: pnpm run typecheck
+      - run: pnpm run lint
+      # lint 里的引用核对在缺上游仓库时只给警告，这里让它报错。
+      - run: pnpm run refs --strict
+      - run: pnpm run fmt:check
+
+  node-tests:
+    name: Node 测试
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      # 这个任务不跑界面测试，它们在 ui-tests 里。
+      PD_SKIP_UI_TESTS: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref }}
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+        with:
+          upstream: 'true'
+      # 有一项测试拿移植清单对账，清单不在时会跳过。
+      - run: pnpm run porting generate
+      - run: pnpm run test:node
+
+  ui-tests:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: 界面测试
+            script: test:ui
+          - name: 界面扫描
+            script: test:sweep
+    env:
+      PD_TEST_BROWSER: bundled
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref }}
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm run ${{ matrix.script }}
+
+  package:
+    name: 打包
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    # 名字带第几次运行：整个流程重跑时不会有两份同名的制品。只重跑部署任务时，
+    # 这个输出还是打包那一次的值，取得到原来那份。
+    outputs:
+      artifact-name: github-pages-${{ github.run_attempt }}
+    env:
+      PD_TEST_BROWSER: bundled
+      VITE_SOURCE_REF: ${{ inputs.source-ref }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref }}
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm run build
+      - run: pnpm run check:subpath
+      # 部署的就是上一步查过的这一份。
+      - if: inputs.pages
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          name: github-pages-${{ github.run_attempt }}
+          path: dist
+          # 一次运行在 30 天内可以重跑。
+          retention-days: 30

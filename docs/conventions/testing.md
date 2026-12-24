@@ -64,7 +64,7 @@ pnpm exec vitest run <测试文件或目录…> --coverage --coverage.include='<
 
 ## 几个检出同时跑测试时排队
 
-几个检出同时跑完整测试时，处理器和内存不够，会互相拖慢、让用例超时。下面这些命令经过 `scripts/test-lock.ts`，整台机器上默认同时只运行一个，其余按先后顺序排队：`pnpm test`、`test:src`、`test:scripts`、`test:ui`、`test:sweep`、`coverage`、`untested`，以及 `build` 里打包的那一步。照常敲这些命令就行。
+几个检出同时跑完整测试时，处理器和内存不够，会互相拖慢、让用例超时。下面这些命令经过 `scripts/test-lock.ts`，整台机器上默认同时只运行一个，其余按先后顺序排队：`pnpm test`、`test:src`、`test:node`、`test:scripts`、`test:ui`、`test:sweep`、`coverage`、`untested`、`check:subpath`，以及 `build` 里打包的那一步。照常敲这些命令就行。
 
 不排队的：`pnpm run typecheck`、`lint`、`fmt`、`test:quick`（推送钩子跑它，推送不该被长测试挡住）、`test:watch`，以及直接运行的 `pnpm exec vitest run <测试文件>`。跑单个测试文件用最后这种。直接用 `pnpm exec vitest` 跑整套或界面扫描会绕过排队，不要这样做；别的耗资源命令要排队时写成 `node scripts/test-lock.ts -- <命令>`。
 

@@ -8,6 +8,65 @@
     <!-- 还没有网站图标。写一个空的，浏览器就不会去请求 /favicon.ico 然后在控制台报 404。 -->
     <link rel="icon" href="data:," />
     <title>Pixel Dungeon Anthology: Web Edition</title>
+    <!--
+      入口脚本取不到时的处理。重新部署以后带哈希的旧脚本被删掉，浏览器缓存里的旧 index.html 还指着它。
+      第一次自动重新载入页面，还是取不到就显示提示和重试按钮。网址不改。
+      打包时插入的脚本标签排在这一段后面，所以它们的 error 事件这里收得到。
+    -->
+    <script>
+      {
+        const KEY = 'pd-entry-reloaded';
+        let failed = false;
+        // 先让浏览器不经缓存取一次 index.html，再重新载入。
+        const reload = () => {
+          fetch(location.href, { cache: 'reload' })
+            .catch(() => {})
+            .then(() => location.reload());
+        };
+        const show = () => {
+          const chinese = /^zh/i.test(navigator.language);
+          const text = document.createElement('p');
+          text.setAttribute('role', 'alert');
+          text.textContent = chinese
+            ? '页面没有载入成功。请检查网络后重试。'
+            : 'The page failed to load. Check your connection and try again.';
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.textContent = chinese ? '重试' : 'Retry';
+          button.addEventListener('click', reload);
+          const app = document.querySelector('#app');
+          app.style.textAlign = 'center';
+          app.replaceChildren(text, button);
+        };
+        addEventListener(
+          'error',
+          (event) => {
+            if (failed || !(event.target instanceof HTMLScriptElement)) return;
+            failed = true;
+            // 记不下「已经自动载入过」时不自动载入，否则可能一直循环。
+            let first = false;
+            try {
+              first = sessionStorage.getItem(KEY) === null;
+              sessionStorage.setItem(KEY, '1');
+            } catch {
+              first = false;
+            }
+            if (first) reload();
+            else if (document.readyState === 'loading') addEventListener('DOMContentLoaded', show);
+            else show();
+          },
+          true,
+        );
+        addEventListener('load', () => {
+          if (failed) return;
+          try {
+            sessionStorage.removeItem(KEY);
+          } catch {
+            // 读写不了时本来也没记下。
+          }
+        });
+      }
+    </script>
   </head>
   <body>
     <!-- 界面全部由 src/ui/main.tsx 生成并挂到 #app 上，这里只留一个空容器。 -->

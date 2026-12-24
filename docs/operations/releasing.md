@@ -1,0 +1,76 @@
+# 检查、发布和回退
+
+网页版部署在 GitHub Pages：<https://jerrychan7.github.io/pixel-dungeon-anthology/>。流程定义在 `.github/`：[ci.yml](../../.github/workflows/ci.yml)、[deploy.yml](../../.github/workflows/deploy.yml)，两者都调用同一份 [checks.yml](../../.github/workflows/checks.yml)。
+
+## 分支
+
+- 只有 `main` 一条长期分支。
+- 别的分支是短分支，合入 `main` 以后就删掉。
+- 小改动变基到 `main` 上再快进合入。大改动合入时保留合并提交。
+- 发布靠标签，不设发布分支。
+
+## 什么时候跑什么
+
+| 事件 | 完整检查 | 部署 |
+|---|---|---|
+| 推送 `main` | 跑 | 不部署 |
+| 开 PR（Pull Request，合并请求）、往 PR 推送 | 跑 | 不部署 |
+| 推送别的分支（没有开 PR） | 不跑 | 不部署 |
+| 推送标签 `v*` | 跑 | 检查通过才部署 |
+| 手动运行 `deploy`，填一个标签 | 跑 | 检查通过才部署 |
+
+同一分支连续推送，只保留最新的一次检查，之前没跑完的取消。
+
+`deploy` 整个流程（核对标签、检查、部署）一次只跑一个，已经开始的不取消。等着的最多一个：这时又来一个，原来等着的那个被取消，换成新来的。连续推几个标签或者同时手动运行时，中间的可能不会部署，需要的话再手动运行一次。
+
+完整检查分成几个同时跑的任务：类型、lint、格式；Node 里跑的测试；界面测试；界面扫描；打包并检查产物放在子目录下能不能用。三个跑测试的任务合起来覆盖本机 `pnpm test` 的测试项目，但有的用例看机器，在 CI 上会跳过：
+
+- [test-lock.test.ts](../../scripts/test-lock.test.ts) 里有一个中断信号的用例只在 macOS 上跑。
+- [atlas.test.ts](../../scripts/lib/generated-assets/atlas.test.ts) 里拿 `cwebp` 编出的字节做对比的用例，没装 `cwebp` 或者两边的版本对不上时跳过。
+
+`sharp` 装不上时相关用例本来会跳过，CI 在准备环境时就报错。
+
+## 发布一个版本
+
+1. 把 `package.json` 的 `version` 改成新版本号，提交到 `main` 并推送。标题页显示的就是这个版本号。
+2. 在这个提交上打标签 `v<版本号>`，推送标签：`git tag v0.1.0 && git push origin v0.1.0`。
+
+标签和 `package.json` 的版本号不一样，或者标签指向的提交不在 `main` 上时，部署流程直接失败。
+
+发布版的关于页源码链接和产物里的许可记录 `licenses/README.txt` 指向这个标签，标签由打包时的环境变量 `VITE_SOURCE_REF` 传入。已经发布过的标签不要删掉，也不要改指别的提交，页面上的链接要靠它找到对应的源码。产物里要一起给出的许可文件见[许可记录](../licenses.md#发布网页时要一起给出什么)。
+
+## 回退
+
+在仓库的 Actions 页面选 `deploy`，点 Run workflow，分支选 `main`，填要退回去的标签。或者用命令行：`gh workflow run deploy.yml -f tag=v0.1.0`。
+
+这样运行时，流程定义用的是所选分支上的，代码、依赖版本、Node 版本和 `.github/actions/setup` 用的是标签上的。`checks.yml` 改成依赖某个新脚本以后，没有这个脚本的旧标签会检查失败。
+
+回退和发布一样，完整检查通过才部署，没有跳过检查的选项。检查要按 `upstream.lock.json` 取上游源码：缓存里没有、某个上游仓库又下线或者删掉了钉住的提交时，检查失败，回退也就做不成。
+
+部署任务失败时可以在那次运行的页面上重跑，打包产物保留 30 天。
+
+回退只换页面文件。玩家浏览器里的存档不会跟着退回去。
+
+## 重新部署以后还开着旧页面的玩家
+
+重新部署以后，带哈希的旧文件不在了，浏览器缓存里的旧 `index.html` 还指着它们。入口脚本取不到时页面自动重新载入一次；还是取不到就显示提示和重试按钮，网址上的参数不变。做法在 [index.html](../../index.html) 里。
+
+## CI 和本机有什么不同
+
+- Node 的版本钉在 [.node-version](../../.node-version)，pnpm 的版本钉在 `package.json` 的 `packageManager`。
+- 界面测试用和 `playwright` 版本对应的 Chromium（`PD_TEST_BROWSER=bundled`，见[界面测试](../conventions/ui-testing.md#在哪里跑)）。系统字体和 macOS 不一样，界面扫描里用到系统字体的地方结果可能不同。
+- `CI=true` 时测试脚本不排队。
+- `pd.ignore/` 不进版本库。静态检查和 Node 测试两个任务用 [fetch-upstream.ts](../../scripts/fetch-upstream.ts) 按 [upstream.lock.json](../../upstream.lock.json) 取回钉住的提交并建 codegraph 索引，结果按锁定内容缓存。每个仓库只取钉住的那一个提交，没有历史。取不到时任务失败。
+
+## 子目录
+
+打包产物里的路径都是相对的，放在任何目录下都能用。`pnpm run build` 以后运行 `pnpm run check:subpath`，它把 `dist/` 放在 `/pixel-dungeon-anthology/` 下用无头 Chrome 打开，查标题页、许可文件、各语言文件、换语言、进地牢和声音请求，以及拿到旧 `index.html` 时的处理，见 [check-subpath.ts](../../scripts/check-subpath.ts)。部署上去的就是通过了这项检查的那一份产物。
+
+GitHub Pages 不能自定义响应头，页面不能依赖自定义的响应头。
+
+## GitHub 上要设置的
+
+- 仓库是公开的。
+- Settings → Pages → Build and deployment 的 Source 选 GitHub Actions。
+- Settings → Environments → `github-pages` → Deployment branches and tags：允许分支 `main`（手动运行用）和标签 `v*`（推送标签用）。只允许默认分支时，推送标签触发的部署会被拒绝。
+- Settings → Actions → General：允许使用 [setup](../../.github/actions/setup/action.yml) 里的 `pnpm/action-setup`。

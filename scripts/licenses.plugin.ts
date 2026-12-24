@@ -8,9 +8,9 @@ import { LICENSES_PATH, SOURCE_URL } from '../src/shared/project-url.ts';
 
 /**
  * docs/licenses.md 放进产物的 licenses/ 以后，相对链接指的地方不一样了：产物里有的文件改指产物里的那份，
- * 别的改指仓库网址。
+ * 别的改指仓库网址，指向打包这一版用的标签（ref），没有标签时指向 main。
  */
-export function publishedLinks(markdown: string): string {
+export function publishedLinks(markdown: string, ref = 'main'): string {
   return markdown.replaceAll(/\]\((?![a-z]+:|#)([^)\s]+)\)/g, (_match, link: string) => {
     const [path = '', anchor] = link.split('#');
     const file = posix.join('docs', path);
@@ -19,7 +19,7 @@ export function publishedLinks(markdown: string): string {
         ? 'GPL-3.0.txt'
         : file.startsWith('public/licenses/')
           ? file.slice('public/licenses/'.length)
-          : `${SOURCE_URL}/blob/main/${file}`;
+          : `${SOURCE_URL}/blob/${ref}/${file}`;
     return `](${published}${anchor === undefined ? '' : `#${anchor}`})`;
   });
 }
@@ -32,7 +32,16 @@ export function licenseFiles(root: string): Map<string, () => Buffer | string> {
   const copy = (path: () => string) => () => readFileSync(path());
   return new Map<string, () => Buffer | string>([
     ['licenses/GPL-3.0.txt', copy(() => join(root, 'LICENSE'))],
-    [LICENSES_PATH, () => publishedLinks(readFileSync(join(root, 'docs/licenses.md'), 'utf8'))],
+    [
+      LICENSES_PATH,
+      () => {
+        const ref = process.env['VITE_SOURCE_REF'];
+        return publishedLinks(
+          readFileSync(join(root, 'docs/licenses.md'), 'utf8'),
+          ref === '' ? undefined : ref,
+        );
+      },
+    ],
     ['licenses/npm/solid-js.txt', copy(() => join(solid(), 'LICENSE'))],
     ['licenses/npm/solidjs-web.txt', copy(() => join(web(), 'LICENSE'))],
     ['licenses/npm/solidjs-signals.txt', copy(() => join(solid(), '../@solidjs/signals/LICENSE'))],
