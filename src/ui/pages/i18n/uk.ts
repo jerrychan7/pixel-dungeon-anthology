@@ -8,6 +8,7 @@ export default {
   AboutScene: {
     title: 'Про гру',
     text: 'Код і графіка: Watabou\nМузика: Cube_Code\n\nЦю гру натхнено грою Brogue Браяна Вокера. Спробуй її на Windows, Mac OS чи Linux — вона чудова! ;)\n\nДокладніше — на офіційному сайті:',
+    portedFrom: 'Портовано з {game}',
     edition:
       'Це видання — переписана з нуля на TypeScript версія Pixel Dungeon, випущена за ліцензією GPLv3. Графіку взято з Pixel Dungeon від Watabou (GPLv3), зібрано в одне зображення та перетворено на WebP.',
     translations:

@@ -8,6 +8,7 @@ export default {
   AboutScene: {
     title: '資訊',
     text: '程式與美術：Watabou\n音樂：Cube_Code\n\n本遊戲受 Brian Walker 的 Brogue 啟發。歡迎在 Windows、Mac OS 或 Linux 上試玩——非常棒！;)\n\n更多資訊請造訪官方網站：',
+    portedFrom: '移植自 {game}',
     edition:
       '本版本是用 TypeScript 從零重寫的像素地牢，以 GPLv3 授權釋出。圖片來自 Watabou 的 Pixel Dungeon（GPLv3），拼成一張圖並轉成了 WebP。',
     translations:

@@ -8,6 +8,7 @@ export default {
   AboutScene: {
     title: 'Over',
     text: 'Code en graphics: Watabou\nMuziek: Cube_Code\n\nDit spel is geïnspireerd op Brogue van Brian Walker. Probeer het op Windows, Mac OS of Linux: het is geweldig! ;)\n\nBezoek de officiële website voor meer informatie:',
+    portedFrom: 'Geport van {game}',
     edition:
       'Deze editie is een volledig nieuwe herschrijving van Pixel Dungeon in TypeScript, uitgebracht onder GPLv3. De graphics komen uit Pixel Dungeon van Watabou (GPLv3), samengevoegd tot één afbeelding en omgezet naar WebP.',
     translations:

@@ -85,12 +85,21 @@ async function walk(page: Page, base: string, requested: readonly string[]): Pro
     typeof manifest === 'object' && manifest !== null && 'version' in manifest,
     'package.json 里没有版本号。',
   );
-  const version = `v ${String(manifest.version)}`;
+  const lock: unknown = JSON.parse(readFileSync(join(root, 'upstream.lock.json'), 'utf8'));
+  const original: unknown = isRecord(lock) ? lock['original/pixel-dungeon'] : null;
+  check(isRecord(original), 'upstream.lock.json 里没有原版仓库。');
+  // 括号里的简称在 src/content/game-info.ts，这里只核对两个版本号。
+  const version = `v ${String(manifest.version)} (`;
+  const ported = ` ${String(original['version'])})`;
 
   await page.goto(base);
   const title = page.locator('.pd-title-page');
   await title.waitFor();
-  check((await page.locator('.pd-version').textContent()) === version, `标题页没有显示 ${version}`);
+  const shown = (await page.locator('.pd-version').textContent()) ?? '';
+  check(
+    shown.startsWith(version) && shown.endsWith(ported),
+    `标题页应当显示 ${version}…${ported}，实际是 ${shown}`,
+  );
   await icons(page, base);
 
   // 关于页：源码链接和许可窗口。

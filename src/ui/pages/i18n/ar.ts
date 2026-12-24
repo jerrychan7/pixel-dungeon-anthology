@@ -8,6 +8,7 @@ export default {
   AboutScene: {
     title: 'حول اللعبة',
     text: 'البرمجة والرسوم: Watabou\nالموسيقى: Cube_Code\n\nهذه اللعبة مستوحاة من لعبة Brogue التي صنعها Brian Walker. جربها على Windows أو Mac OS أو Linux، إنها رائعة! ;)\n\nيرجى زيارة الموقع الرسمي لمزيد من المعلومات:',
+    portedFrom: 'منقولة من {game}',
     edition:
       'هذه النسخة إعادة كتابة كاملة من الصفر للعبة Pixel Dungeon بلغة TypeScript، وتُنشر برخصة GPLv3. الرسوم من Pixel Dungeon من صنع Watabou (GPLv3)، مجمّعة في صورة واحدة ومحوّلة إلى WebP.',
     translations:

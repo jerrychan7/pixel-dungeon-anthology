@@ -1,7 +1,8 @@
-// 关于页。署名照原版，另加说明本项目是重写、译文取自哪里的两段，本版源码的链接和打开开源许可窗口的按钮。
+// 关于页。署名照原版，另加移植自原版哪一版、说明本项目是重写、译文取自哪里的两段，本版源码的链接和打开开源许可窗口的按钮。
 // 对应 [AboutScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/AboutScene.java#AboutScene,TXT,LNK,create,onBackPressed)。
 
 import { t } from '@ui/pages/i18n';
+import { GAME_INFO } from '@content/game-info';
 import { Icons } from '@content/Icons';
 import { sourceUrl } from '@shared/project-url';
 import type { JSX } from '@solidjs/web';
@@ -52,6 +53,12 @@ export function AboutScene(props: { onBack: () => void }) {
         <a href={`http://${LINK}`} target="_blank" rel="noopener">
           <Isolated text={LINK} />
         </a>
+        {/* 名字和版本号放进同一个参数：t 给每个参数单独加方向隔离符，分成两个时从右往左会排成版本号在前。 */}
+        <p>
+          {t('AboutScene.portedFrom', {
+            game: `${GAME_INFO.name} ${GAME_INFO.originalVersion}`,
+          })}
+        </p>
         <p>{t('AboutScene.edition')}</p>
         <p>{t('AboutScene.translations')}</p>
         <a

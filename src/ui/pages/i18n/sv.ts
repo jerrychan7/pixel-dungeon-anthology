@@ -8,6 +8,7 @@ export default {
   AboutScene: {
     title: 'Om',
     text: 'Kod och grafik: Watabou\nMusik: Cube_Code\n\nSpelet är inspirerat av Brian Walkers Brogue. Prova det på Windows, Mac OS eller Linux - det är grymt! ;)\n\nBesök den officiella webbplatsen för mer information:',
+    portedFrom: 'Porterat från {game}',
     edition:
       'Den här utgåvan är en omskrivning av Pixel Dungeon från grunden i TypeScript, utgiven under GPLv3. Grafiken kommer från Watabous Pixel Dungeon (GPLv3), packad i en bild och konverterad till WebP.',
     translations:

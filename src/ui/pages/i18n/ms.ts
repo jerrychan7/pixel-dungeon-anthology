@@ -8,6 +8,7 @@ export default {
   AboutScene: {
     title: 'Perihal',
     text: 'Kod & grafik: Watabou\nMuzik: Cube_Code\n\nPermainan ini diilhamkan oleh Brogue karya Brian Walker. Cubalah di Windows, Mac OS atau Linux - memang hebat! ;)\n\nLawati laman web rasmi untuk maklumat lanjut:',
+    portedFrom: 'Diadaptasi daripada {game}',
     edition:
       'Edisi ini ialah penulisan semula Pixel Dungeon dari awal dalam TypeScript, dikeluarkan di bawah GPLv3. Grafiknya daripada Pixel Dungeon karya Watabou (GPLv3), digabungkan menjadi satu imej dan ditukar kepada WebP.',
     translations:

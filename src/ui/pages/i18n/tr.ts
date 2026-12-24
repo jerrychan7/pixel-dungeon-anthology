@@ -8,6 +8,7 @@ export default {
   AboutScene: {
     title: 'Hakkında',
     text: "Kod ve grafikler: Watabou\nMüzik: Cube_Code\n\nBu oyun Brian Walker'ın Brogue oyunundan esinlendi. Windows, Mac OS veya Linux'ta dene, harika! ;)\n\nEk bilgi için lütfen resmî siteyi ziyaret et:",
+    portedFrom: '{game} sürümünden uyarlandı',
     edition:
       "Bu sürüm, Pixel Dungeon'ın TypeScript ile baştan yazılmış halidir ve GPLv3 ile yayımlanmıştır. Grafikler Watabou'nun Pixel Dungeon'ından (GPLv3) alınıp tek görselde birleştirilmiş ve WebP'ye dönüştürülmüştür.",
     translations:

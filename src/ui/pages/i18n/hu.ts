@@ -8,6 +8,7 @@ export default {
   AboutScene: {
     title: 'Névjegy',
     text: 'Kód és grafika: Watabou\nZene: Cube_Code\n\nA játékot Brian Walker Brogue című játéka ihlette. Próbáld ki Windowson, Mac OS-en vagy Linuxon – nagyszerű! ;)\n\nTovábbi információért látogass el a hivatalos weboldalra:',
+    portedFrom: 'A {game} átirata',
     edition:
       'Ez a kiadás a Pixel Dungeon elölről, TypeScriptben megírt változata, GPLv3 licenc alatt. A grafika Watabou Pixel Dungeonjéből (GPLv3) származik, egyetlen képbe csomagolva és WebP formátumra alakítva.',
     translations:

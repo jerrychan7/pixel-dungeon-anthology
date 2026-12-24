@@ -6,6 +6,7 @@ import type { en } from './en';
 export default {
   'AboutScene.title': ['shattered', 'scenes.titlescene.about'],
   'AboutScene.text': { own: '自译，未经母语者审校' },
+  'AboutScene.portedFrom': { own: '自译，未经母语者审校' },
   'AboutScene.edition': { own: '自译，未经母语者审校' },
   'AboutScene.translations': { own: '自译，未经母语者审校' },
   'AmuletScene.amulet': ['shattered', 'items.amulet.name'],

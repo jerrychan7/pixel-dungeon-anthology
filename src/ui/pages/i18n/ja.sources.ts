@@ -47,6 +47,7 @@ export default {
   'TitleScene.about': ['shattered', 'scenes.titlescene.about'],
   'TitleScene.settings': ['shattered', 'scenes.titlescene.settings'],
   'AboutScene.text': { own: '自译，未经母语者审校' },
+  'AboutScene.portedFrom': { own: '自译，未经母语者审校' },
   'AboutScene.edition': { own: '自译，未经母语者审校' },
   'AboutScene.translations': { own: '自译，未经母语者审校' },
   'BadgesScene.locked': { own: '自译，未经母语者审校' },

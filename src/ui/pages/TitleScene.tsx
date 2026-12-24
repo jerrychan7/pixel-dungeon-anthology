@@ -9,6 +9,7 @@ import { t } from '@ui/pages/i18n';
 import { t as windowText } from '@ui/windows/i18n';
 import { Assets } from '@content/Assets';
 import { BannerSprites } from '@content/BannerSprites';
+import { GAME_INFO } from '@content/game-info';
 import { Icons } from '@content/Icons';
 import { gridRect } from '@content/sheets';
 import type { ImageStore } from '@render/textures/ImageStore';
@@ -30,7 +31,8 @@ import { Torches } from './Torches';
 import '../widgets/widgets.css';
 import './pages.css';
 
-const VERSION = `v ${version}`;
+// 本项目的版本号，括号里是这款游戏移植自原版的哪一版。原版字体只有 ASCII，没有「·」一类的分隔号。
+const VERSION = `v ${version} (${GAME_INFO.shortName} ${GAME_INFO.originalVersion})`;
 
 export type TitleTarget = 'start' | 'rankings' | 'badges' | 'about';
 

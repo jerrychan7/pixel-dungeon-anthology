@@ -10,6 +10,7 @@ export default {
     reason: '对照英文通读后改正语法和用词',
   },
   'AboutScene.text': { own: '自译，未经母语者审校' },
+  'AboutScene.portedFrom': { own: '自译，未经母语者审校' },
   'AboutScene.edition': { own: '自译，未经母语者审校' },
   'AboutScene.translations': { own: '自译，未经母语者审校' },
   'AmuletScene.amulet': ['shattered', 'items.amulet.name'],

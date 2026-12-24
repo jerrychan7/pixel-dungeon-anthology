@@ -6,6 +6,7 @@ import type { en } from './en';
 export const sources = {
   'AboutScene.title': { own: '原版没有这句话：本项目加的无障碍名称' },
   'AboutScene.text': ['scenes/AboutScene', 'TXT'],
+  'AboutScene.portedFrom': { own: '本项目自己写的文字' },
   'AboutScene.edition': { own: '本项目自己写的文字' },
   'AboutScene.translations': { own: '本项目自己写的文字' },
   'AmuletScene.amulet': { own: '原版没有这句话：本项目加的无障碍名称' },

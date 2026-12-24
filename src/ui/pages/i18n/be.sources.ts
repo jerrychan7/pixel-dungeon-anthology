@@ -10,6 +10,7 @@ export default {
     reason: '对照英文复查后修改：«Аб гульне» — памылковы склон',
   },
   'AboutScene.text': { own: '自译，未经母语者审校' },
+  'AboutScene.portedFrom': { own: '自译，未经母语者审校' },
   'AboutScene.edition': { own: '自译，未经母语者审校' },
   'AboutScene.translations': { own: '自译，未经母语者审校' },
   'AmuletScene.amulet': ['shattered', 'items.amulet.name'],

@@ -8,6 +8,7 @@ export default {
   AboutScene: {
     title: 'אודות',
     text: 'קוד וגרפיקה: Watabou\nמוזיקה: Cube_Code\n\nהמשחק הזה נוצר בהשראת Brogue של Brian Walker. כדאי לנסות אותו ב־Windows, ב־Mac OS או ב־Linux - הוא נהדר! ;)\n\nמידע נוסף באתר הרשמי:',
+    portedFrom: 'הוסב מ־{game}',
     edition:
       'המהדורה הזו היא שכתוב מאפס ב־TypeScript של Pixel Dungeon, המופץ ברישיון GPLv3. הגרפיקה היא מ־Pixel Dungeon של Watabou (GPLv3), ארוזה בתמונה אחת ומומרת ל־WebP.',
     translations:
