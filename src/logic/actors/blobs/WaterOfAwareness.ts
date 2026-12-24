@@ -47,7 +47,7 @@ export class WaterOfAwareness extends WellWater {
 
     Dungeon.hero.interrupt();
 
-    GLog.p(t('WaterOfAwareness.procced'));
+    GLog.p(() => t('WaterOfAwareness.procced'));
 
     Journal.remove('WELL_OF_AWARENESS');
 

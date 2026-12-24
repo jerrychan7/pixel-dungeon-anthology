@@ -118,7 +118,7 @@ export abstract class Weapon extends KindOfWeapon {
       this.hitsToKnow -= 1;
       if (this.hitsToKnow <= 0) {
         this.levelKnown = true;
-        GLog.i(t('Weapon.identify', { item: this.name(), result: this.toString() }));
+        GLog.i(() => t('Weapon.identify', { item: this.name(), result: this.toString() }));
         Badges.validateItemLevelAquired(this);
       }
     }
@@ -195,7 +195,7 @@ export abstract class Weapon extends KindOfWeapon {
   upgradeWithEnchantment(enchant: boolean): this {
     if (this.enchantment !== null) {
       if (!enchant && Random.Int(this.level()) > 0) {
-        GLog.w(t('Weapon.incompatible'));
+        GLog.w(() => t('Weapon.incompatible'));
         this.enchantWith(null);
       }
     } else if (enchant) {

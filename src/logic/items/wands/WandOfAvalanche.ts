@@ -69,7 +69,7 @@ export class WandOfAvalanche extends Wand {
 
     if (!Item.curUser.isAlive()) {
       Dungeon.fail(killedByWand(this, Dungeon.depth));
-      GLog.n(t('WandOfAvalanche.killed'));
+      GLog.n(() => t('WandOfAvalanche.killed'));
     }
   }
 

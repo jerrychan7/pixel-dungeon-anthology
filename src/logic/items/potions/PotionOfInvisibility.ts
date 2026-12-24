@@ -26,7 +26,7 @@ export class PotionOfInvisibility extends Potion {
   protected override apply(hero: Hero): void {
     this.setKnown();
     Buff.affect(hero, Invisibility, Invisibility.DURATION);
-    GLog.i(t('PotionOfInvisibility.apply'));
+    GLog.i(() => t('PotionOfInvisibility.apply'));
     notify({ kind: 'sound', name: Assets.SND_MELD });
   }
 

@@ -77,12 +77,12 @@ export class SacrificialFire extends Blob {
         const volume = fire.volume - exp;
         if (volume > 0) {
           fire.seed(fire.pos, volume);
-          GLog.w(t('SacrificialFire.worthy'));
+          GLog.w(() => t('SacrificialFire.worthy'));
         } else {
           fire.seed(fire.pos, 0);
           Journal.remove('SACRIFICIAL_FIRE');
 
-          GLog.w(t('SacrificialFire.reward'));
+          GLog.w(() => t('SacrificialFire.reward'));
           notify({
             kind: 'rays',
             at: { cell: fire.pos, part: 'center' },
@@ -93,7 +93,7 @@ export class SacrificialFire extends Blob {
           Dungeon.level.drop(new ScrollOfWipeOut(), fire.pos).dropped();
         }
       } else {
-        GLog.w(t('SacrificialFire.unworthy'));
+        GLog.w(() => t('SacrificialFire.unworthy'));
       }
     }
   }

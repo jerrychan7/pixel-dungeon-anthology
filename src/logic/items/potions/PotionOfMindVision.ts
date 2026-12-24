@@ -27,9 +27,9 @@ export class PotionOfMindVision extends Potion {
     Dungeon.observe();
 
     if (Dungeon.level.mobs.size > 0) {
-      GLog.i(t('PotionOfMindVision.others'));
+      GLog.i(() => t('PotionOfMindVision.others'));
     } else {
-      GLog.i(t('PotionOfMindVision.alone'));
+      GLog.i(() => t('PotionOfMindVision.alone'));
     }
   }
 

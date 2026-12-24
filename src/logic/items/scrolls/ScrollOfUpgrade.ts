@@ -29,7 +29,7 @@ export class ScrollOfUpgrade extends InventoryScroll {
     }
 
     ScrollOfUpgrade.upgrade(Item.curUser);
-    GLog.p(t('ScrollOfUpgrade.looksBetter', { item: item.name() }));
+    GLog.p(() => t('ScrollOfUpgrade.looksBetter', { item: item.name() }));
 
     Badges.validateItemLevelAquired(item);
   }

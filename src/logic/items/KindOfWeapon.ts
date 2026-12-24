@@ -33,7 +33,7 @@ export abstract class KindOfWeapon extends EquipableItem {
       this.cursedKnown = true;
       if (this.cursed) {
         EquipableItem.equipCursed(hero);
-        GLog.n(t('KindOfWeapon.equipCursed', { item: this.name() }));
+        GLog.n(() => t('KindOfWeapon.equipCursed', { item: this.name() }));
       }
 
       hero.spendAndNext(KindOfWeapon.TIME_TO_EQUIP);

@@ -42,11 +42,11 @@ export class ScrollOfTerror extends Scroll {
     }
 
     if (affected === null) {
-      GLog.i(t('ScrollOfTerror.flash'));
+      GLog.i(() => t('ScrollOfTerror.flash'));
     } else if (count === 1) {
-      GLog.i(t('ScrollOfTerror.one', { name: affected.name }));
+      GLog.i(() => t('ScrollOfTerror.one', { name: affected.name }));
     } else {
-      GLog.i(t('ScrollOfTerror.many'));
+      GLog.i(() => t('ScrollOfTerror.many'));
     }
     this.setKnown();
 

@@ -87,42 +87,44 @@ function totalLevel(buffs: Iterable<{ readonly level: number }>): number {
 }
 
 // 加上某种状态时报告的话，interrupts 是真的还会打断正在做的事。按原版判断的先后排列。
-function reportFor(buff: Buff): { readonly text: string; readonly interrupts: boolean } | null {
+function reportFor(
+  buff: Buff,
+): { readonly text: () => string; readonly interrupts: boolean } | null {
   if (buff instanceof Burning) {
-    return { text: t('Hero.catchFire'), interrupts: true };
+    return { text: () => t('Hero.catchFire'), interrupts: true };
   }
   if (buff instanceof Paralysis) {
-    return { text: t('Hero.paralysed'), interrupts: true };
+    return { text: () => t('Hero.paralysed'), interrupts: true };
   }
   if (buff instanceof Poison) {
-    return { text: t('Hero.poisoned'), interrupts: true };
+    return { text: () => t('Hero.poisoned'), interrupts: true };
   }
   if (buff instanceof Ooze) {
-    return { text: t('Hero.ooze'), interrupts: false };
+    return { text: () => t('Hero.ooze'), interrupts: false };
   }
   if (buff instanceof Roots) {
-    return { text: t('Hero.cantMove'), interrupts: false };
+    return { text: () => t('Hero.cantMove'), interrupts: false };
   }
   if (buff instanceof Weakness) {
-    return { text: t('Hero.weakened'), interrupts: false };
+    return { text: () => t('Hero.weakened'), interrupts: false };
   }
   if (buff instanceof Blindness) {
-    return { text: t('Hero.blinded'), interrupts: false };
+    return { text: () => t('Hero.blinded'), interrupts: false };
   }
   if (buff instanceof Fury) {
-    return { text: t('Hero.furious'), interrupts: false };
+    return { text: () => t('Hero.furious'), interrupts: false };
   }
   if (buff instanceof Charm) {
-    return { text: t('Hero.charmed'), interrupts: false };
+    return { text: () => t('Hero.charmed'), interrupts: false };
   }
   if (buff instanceof Cripple) {
-    return { text: t('Hero.crippled'), interrupts: false };
+    return { text: () => t('Hero.crippled'), interrupts: false };
   }
   if (buff instanceof Bleeding) {
-    return { text: t('Hero.bleeding'), interrupts: false };
+    return { text: () => t('Hero.bleeding'), interrupts: false };
   }
   if (buff instanceof Vertigo) {
-    return { text: t('Hero.spinning'), interrupts: true };
+    return { text: () => t('Hero.spinning'), interrupts: true };
   }
   return null;
 }
@@ -599,7 +601,7 @@ export class Hero extends Char {
     }
 
     if (levelUp) {
-      GLog.p(t('Hero.newLevel', { level: this.lvl }));
+      GLog.p(() => t('Hero.newLevel', { level: this.lvl }));
       this.sprite.showStatus('positive', t('Hero.levelUp'));
       notify({ kind: 'sound', name: Assets.SND_LEVELUP });
 

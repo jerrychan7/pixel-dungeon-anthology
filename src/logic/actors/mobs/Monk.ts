@@ -64,7 +64,7 @@ export class Monk extends Mob {
       if (weapon !== null && !(weapon instanceof classOf('Knuckles')) && !weapon.cursed) {
         hero.belongings.weapon = null;
         Dungeon.level.drop(weapon, hero.pos).dropped();
-        GLog.w(t('Monk.disarm', { name: this.name, weapon: weapon.name() }));
+        GLog.w(() => t('Monk.disarm', { name: this.name, weapon: weapon.name() }));
       }
     }
 

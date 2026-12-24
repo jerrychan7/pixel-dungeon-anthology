@@ -23,7 +23,7 @@ export class PotionOfLevitation extends Potion {
   protected override apply(hero: Hero): void {
     this.setKnown();
     Buff.affect(hero, Levitation, Levitation.DURATION);
-    GLog.i(t('PotionOfLevitation.apply'));
+    GLog.i(() => t('PotionOfLevitation.apply'));
   }
 
   override desc(): string {

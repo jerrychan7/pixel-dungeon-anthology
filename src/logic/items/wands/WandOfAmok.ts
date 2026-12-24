@@ -30,7 +30,7 @@ export class WandOfAmok extends Wand {
         Buff.affect(ch, Amok, 3 + this.power());
       }
     } else {
-      GLog.i(t('WandOfAmok.nothing'));
+      GLog.i(() => t('WandOfAmok.nothing'));
     }
   }
 

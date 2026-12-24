@@ -71,7 +71,7 @@ export class ArmorKit extends Item {
     hero.spend(TIME_TO_UPGRADE);
     hero.busy();
 
-    GLog.w(t('ArmorKit.upgraded', { item: armor.name() }));
+    GLog.w(() => t('ArmorKit.upgraded', { item: armor.name() }));
 
     const classArmor = ClassArmor.upgrade(hero, armor);
     if (hero.belongings.armor === armor) {

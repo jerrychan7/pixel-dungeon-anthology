@@ -82,7 +82,7 @@ export class Shaman extends Mob {
 
         if (!enemy.isAlive()) {
           Dungeon.fail(killedByMob(this, Dungeon.depth));
-          GLog.n(t('Shaman.lightning', { name: this.name }));
+          GLog.n(() => t('Shaman.lightning', { name: this.name }));
         }
       }
     } else {

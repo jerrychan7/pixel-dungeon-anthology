@@ -44,7 +44,7 @@ export class ScrollOfChallenge extends Scroll {
       }
     }
 
-    GLog.w(t('ScrollOfChallenge.roar'));
+    GLog.w(() => t('ScrollOfChallenge.roar'));
     this.setKnown();
 
     Item.curUser.sprite.start('scream', 0.3, 3, 'center');

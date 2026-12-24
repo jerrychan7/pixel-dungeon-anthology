@@ -38,20 +38,20 @@ export class MysteryMeat extends Food {
   private static effect(hero: Hero): void {
     switch (Random.Int(5)) {
       case 0:
-        GLog.w(t('MysteryMeat.hot'));
+        GLog.w(() => t('MysteryMeat.hot'));
         Buff.affect(hero, Burning).reignite(hero);
         break;
       case 1:
-        GLog.w(t('MysteryMeat.legs'));
+        GLog.w(() => t('MysteryMeat.legs'));
         Buff.prolong(hero, Roots, Paralysis.duration(hero));
         break;
       case 2:
-        GLog.w(t('MysteryMeat.notWell'));
+        GLog.w(() => t('MysteryMeat.notWell'));
         // 系数是小数，所以不截断。
         Buff.affect(hero, Poison).set((Poison.durationFactor(hero) * hero.HT) / 5);
         break;
       case 3:
-        GLog.w(t('MysteryMeat.stuffed'));
+        GLog.w(() => t('MysteryMeat.stuffed'));
         Buff.prolong(hero, Slow, Slow.duration(hero));
         break;
       default:

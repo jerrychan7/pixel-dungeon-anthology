@@ -34,7 +34,7 @@ export class LightningTrap {
 
         if (!ch.isAlive()) {
           Dungeon.fail(Utils.format(ResultDescriptions.TRAP, NAME, Dungeon.depth));
-          GLog.n(t('LightningTrap.onDeath'));
+          GLog.n(() => t('LightningTrap.onDeath'));
         } else {
           ch.belongings.charge(false);
         }

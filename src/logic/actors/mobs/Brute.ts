@@ -57,7 +57,7 @@ export class Brute extends Mob {
       this.enraged = true;
       this.spend(Actor.TICK);
       if (at(Dungeon.visible, this.pos)) {
-        GLog.w(t('Brute.enraged', { name: this.name }));
+        GLog.w(() => t('Brute.enraged', { name: this.name }));
         this.sprite.showStatus('negative', t('Brute.enragedStatus'));
       }
     }

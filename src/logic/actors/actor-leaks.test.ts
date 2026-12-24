@@ -114,7 +114,7 @@ test('打斗、上状态、任务角色说话里没有漏迁的文字', () => {
     mob.attack(hero);
     mob.HP = mob.HT = 10000;
     hero.attack(mob);
-    mob.yell('');
+    mob.yell(() => '');
     scene.level.mobs.delete(mob);
   }
   for (const id of ['Ghost', 'Blacksmith', 'Imp', 'RatKing', 'Wandmaker', 'ImpShopkeeper']) {

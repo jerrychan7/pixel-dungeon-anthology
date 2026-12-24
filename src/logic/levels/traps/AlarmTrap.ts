@@ -17,7 +17,7 @@ export class AlarmTrap {
     }
 
     if (at(Dungeon.visible, pos)) {
-      GLog.w(t('AlarmTrap.trigger'));
+      GLog.w(() => t('AlarmTrap.trigger'));
       notify({
         kind: 'particles',
         at: { cell: pos, part: 'center' },

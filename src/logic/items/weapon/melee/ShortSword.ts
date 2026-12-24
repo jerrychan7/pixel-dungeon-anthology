@@ -87,7 +87,7 @@ export class ShortSword extends MeleeWeapon {
       Item.curUser.sprite.start('up', 0.2, 3);
       Item.evoke(Item.curUser);
 
-      GLog.w(t('ShortSword.reforged', { item: item.name() }));
+      GLog.w(() => t('ShortSword.reforged', { item: item.name() }));
 
       item.safeUpgrade();
       Item.curUser.spendAndNext(TIME_TO_REFORGE);
@@ -95,7 +95,7 @@ export class ShortSword extends MeleeWeapon {
       Badges.validateItemLevelAquired(item);
     } else {
       if (item instanceof Boomerang) {
-        GLog.w(t('ShortSword.notBoomerang'));
+        GLog.w(() => t('ShortSword.notBoomerang'));
       }
 
       if (this.equipped) {

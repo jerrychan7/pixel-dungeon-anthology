@@ -94,7 +94,7 @@ export class DeferedDamage extends Buff {
         Dungeon.fail(
           Utils.format(ResultDescriptions.GLYPH, en.ResultDescriptions.viscosity, Dungeon.depth),
         );
-        GLog.n(t('Viscosity.killed'));
+        GLog.n(() => t('Viscosity.killed'));
 
         Badges.validateDeathFromGlyph();
       }

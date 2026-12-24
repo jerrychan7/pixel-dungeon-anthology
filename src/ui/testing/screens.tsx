@@ -355,7 +355,7 @@ function crowdedHud(game: Game): Game['hud'] {
     play.view.notify({ kind: 'heroTurn' });
     play.view.notify({ kind: 'heroBuffsChanged' });
     play.view.notify({ kind: 'pickedUp', look: { image: 5, glowing: null } });
-    GLog.w(uiText('App.saveFailed'));
+    GLog.w(() => uiText('App.saveFailed'));
   });
   return hud;
 }

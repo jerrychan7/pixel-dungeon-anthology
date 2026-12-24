@@ -106,7 +106,7 @@ export class WarriorArmor extends ClassArmor {
     if (hero.heroClass === HeroClass.WARRIOR) {
       return super.doEquip(hero);
     }
-    GLog.w(t('WarriorArmor.notWarrior'));
+    GLog.w(() => t('WarriorArmor.notWarrior'));
     return false;
   }
 

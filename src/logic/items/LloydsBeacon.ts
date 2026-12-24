@@ -71,12 +71,12 @@ export class LloydsBeacon extends Item {
     if (Dungeon.bossLevel()) {
       // 花了时间但没有交出回合。
       hero.spend(TIME_TO_USE);
-      GLog.w(t('LloydsBeacon.preventing'));
+      GLog.w(() => t('LloydsBeacon.preventing'));
       return;
     }
 
     if (LevelGrid.NEIGHBOURS8.some((offset) => Actor.findChar(hero.pos + offset) !== null)) {
-      GLog.w(t('LloydsBeacon.creatures'));
+      GLog.w(() => t('LloydsBeacon.creatures'));
       return;
     }
 
@@ -90,7 +90,7 @@ export class LloydsBeacon extends Item {
       hero.sprite.operate(hero.pos);
       notify({ kind: 'sound', name: Assets.SND_BEACON });
 
-      GLog.i(t('LloydsBeacon.set'));
+      GLog.i(() => t('LloydsBeacon.set'));
     } else if (this.returnDepth === Dungeon.depth) {
       this.reset();
       WandOfBlink.appear(hero, this.returnPos);

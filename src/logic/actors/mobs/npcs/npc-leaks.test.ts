@@ -41,8 +41,8 @@ beforeEach(() => {
   setLanguage('test');
   seen = [];
   const yell = vi.spyOn(Mob.prototype, 'yell');
-  yell.mockImplementation((text: string) => {
-    seen.push(text);
+  yell.mockImplementation((line: () => string) => {
+    seen.push(line());
   });
 });
 

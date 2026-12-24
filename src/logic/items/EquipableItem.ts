@@ -53,7 +53,7 @@ export abstract class EquipableItem extends Item {
   // single 是真时花完时间就轮到别人，后面还有别的动作时传 false。子类覆盖时要写同样的默认值。
   doUnequip(hero: Hero, collect: boolean, single = true): boolean {
     if (this.cursed) {
-      GLog.w(t('EquipableItem.unequipCursed', { item: this.name() }));
+      GLog.w(() => t('EquipableItem.unequipCursed', { item: this.name() }));
       return false;
     }
 

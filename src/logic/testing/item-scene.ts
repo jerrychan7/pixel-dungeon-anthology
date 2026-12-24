@@ -26,6 +26,7 @@ import { itemsBags } from '@logic/register/items-bags';
 import { actorsBuffs } from '@logic/register/actors-buffs';
 import { itemsPotions } from '@logic/register/items-potions';
 import { itemsScrolls } from '@logic/register/items-scrolls';
+import { forbidRandomInLogs, requireRewrite } from '@logic/testing/check-log-writers';
 import { FakeView } from '@logic/testing/FakeView';
 import { resetLogic } from '@logic/testing/reset-logic';
 
@@ -109,6 +110,7 @@ export interface ItemScene {
 export function openItemScene(seed = 1): ItemScene {
   const view = new FakeView();
   resetLogic({ seed, output: view });
+  forbidRandomInLogs();
 
   fillClasses({
     ...actorsBlobs.classes(),
@@ -153,7 +155,9 @@ export function openItemScene(seed = 1): ItemScene {
   const logs: LogMessage[] = [];
   GLog.update.add({
     onSignal: (message) => {
-      logs.push(message);
+      requireRewrite(message);
+      const { kind, text } = message;
+      logs.push({ kind, text });
     },
   });
   view.events.length = 0;

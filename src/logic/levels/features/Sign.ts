@@ -67,6 +67,6 @@ export class Sign {
     });
     notify({ kind: 'sound', name: Assets.SND_BURNING });
 
-    GLog.w(t('Sign.burn'));
+    GLog.w(() => t('Sign.burn'));
   }
 }

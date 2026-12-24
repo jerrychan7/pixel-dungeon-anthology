@@ -26,7 +26,7 @@ export class Combo extends Buff {
     if (this.count >= 3) {
       Badges.validateMasteryCombo(this.count);
 
-      GLog.p(t('Combo.hit', { count: this.count }));
+      GLog.p(() => t('Combo.hit', { count: this.count }));
       this.postpone(1.41 - this.count / 10);
       return Math.trunc((damage * (this.count - 2)) / 5);
     }

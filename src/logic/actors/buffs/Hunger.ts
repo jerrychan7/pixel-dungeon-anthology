@@ -45,7 +45,7 @@ export class Hunger extends Buff implements Doom {
 
       if (this.isStarving()) {
         if (Random.Float() < 0.3 && (hero.HP > 1 || !hero.paralysed)) {
-          GLog.n(t('Hunger.starving'));
+          GLog.n(() => t('Hunger.starving'));
           hero.damage(1, this);
 
           hero.interrupt();
@@ -59,12 +59,12 @@ export class Hunger extends Buff implements Doom {
         const newLevel = this.level + STEP - bonus;
         let statusUpdated = false;
         if (newLevel >= Hunger.STARVING) {
-          GLog.n(t('Hunger.starving'));
+          GLog.n(() => t('Hunger.starving'));
           statusUpdated = true;
 
           hero.interrupt();
         } else if (newLevel >= Hunger.HUNGRY && this.level < Hunger.HUNGRY) {
-          GLog.w(t('Hunger.hungry'));
+          GLog.w(() => t('Hunger.hungry'));
           statusUpdated = true;
         }
         this.level = newLevel;
@@ -117,6 +117,6 @@ export class Hunger extends Buff implements Doom {
     Badges.validateDeathFromHunger();
 
     Dungeon.fail(Utils.format(ResultDescriptions.HUNGER, Dungeon.depth));
-    GLog.n(t('Hunger.death'));
+    GLog.n(() => t('Hunger.death'));
   }
 }

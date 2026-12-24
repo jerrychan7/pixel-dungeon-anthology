@@ -27,7 +27,7 @@ export class PotionOfHealing extends Potion {
   protected override apply(_hero: Hero): void {
     this.setKnown();
     PotionOfHealing.heal(Dungeon.hero);
-    GLog.p(t('PotionOfHealing.apply'));
+    GLog.p(() => t('PotionOfHealing.apply'));
   }
 
   static heal(hero: Hero): void {

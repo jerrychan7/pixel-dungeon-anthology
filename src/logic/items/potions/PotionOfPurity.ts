@@ -44,13 +44,13 @@ export class PotionOfPurity extends Potion {
       this.setKnown();
 
       if (heroAffected) {
-        GLog.p(t('PotionOfPurity.freshness'));
+        GLog.p(() => t('PotionOfPurity.freshness'));
       }
     } else {
       super.shatter(cell);
 
       if (heroAffected) {
-        GLog.i(t('PotionOfPurity.freshness'));
+        GLog.i(() => t('PotionOfPurity.freshness'));
         this.setKnown();
       }
     }
@@ -92,7 +92,7 @@ export class PotionOfPurity extends Potion {
   }
 
   protected override apply(hero: Hero): void {
-    GLog.w(t('PotionOfPurity.noSmell'));
+    GLog.w(() => t('PotionOfPurity.noSmell'));
     Buff.prolong(hero, GasesImmunity, GasesImmunity.DURATION);
     this.setKnown();
   }

@@ -144,6 +144,8 @@ export class Sheep extends NPC {
   }
 
   override interact(): void {
-    this.yell(t(Random.element(QUOTES)));
+    // 随机挑哪句要在 yell 外面定下来：传进去的函数不止执行一次。
+    const quote = Random.element(QUOTES);
+    this.yell(() => t(quote));
   }
 }

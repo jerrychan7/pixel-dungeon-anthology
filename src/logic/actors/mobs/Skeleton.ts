@@ -58,7 +58,7 @@ export class Skeleton extends Mob {
 
     if (heroKilled) {
       Dungeon.fail(killedByMob(this, Dungeon.depth));
-      GLog.n(t('Skeleton.explosion'));
+      GLog.n(() => t('Skeleton.explosion'));
     }
   }
 

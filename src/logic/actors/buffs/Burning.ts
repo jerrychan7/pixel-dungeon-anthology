@@ -89,7 +89,7 @@ export class Burning extends Buff implements Doom {
     const item = hero.belongings.randomUnequipped();
     if (item instanceof Scroll) {
       const burnt = present(item.detach(backpack), '烧掉的卷轴');
-      GLog.w(t('Burning.burnsUp', { item: burnt.toString() }));
+      GLog.w(() => t('Burning.burnsUp', { item: burnt.toString() }));
 
       Heap.burnFX(hero.pos);
     } else if (item instanceof MysteryMeat) {
@@ -98,7 +98,7 @@ export class Burning extends Buff implements Doom {
       if (!steak.collect(backpack)) {
         Dungeon.level.drop(steak, hero.pos).dropped();
       }
-      GLog.w(t('Burning.burnsUp', { item: burnt.toString() }));
+      GLog.w(() => t('Burning.burnsUp', { item: burnt.toString() }));
 
       Heap.burnFX(hero.pos);
     }
@@ -126,6 +126,6 @@ export class Burning extends Buff implements Doom {
     Badges.validateDeathFromFire();
 
     Dungeon.fail(Utils.format(ResultDescriptions.BURNING, Dungeon.depth));
-    GLog.n(t('Burning.death'));
+    GLog.n(() => t('Burning.death'));
   }
 }

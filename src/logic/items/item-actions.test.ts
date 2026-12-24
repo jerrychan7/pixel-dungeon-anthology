@@ -395,7 +395,7 @@ describe('精通之书', () => {
     }
     world.hero.heroClass = HeroClass.WARRIOR;
     read().choose(HeroSubClass.BERSERKER);
-    expect(say).toHaveBeenCalledWith(line);
+    expect(say.mock.calls.map(([write]) => write())).toEqual([line]);
   });
 });
 
@@ -465,5 +465,5 @@ test('和羊说话，它叫一声', () => {
   const yell = vi.spyOn(sheep, 'yell').mockImplementation(() => {});
   useRolls(world.view, [pick(1, 4)]);
   sheep.interact();
-  expect(yell).toHaveBeenCalledWith('Baa?');
+  expect(yell.mock.calls.map(([line]) => line())).toEqual(['Baa?']);
 });

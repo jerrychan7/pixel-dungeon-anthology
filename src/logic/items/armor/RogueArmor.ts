@@ -54,7 +54,7 @@ export class RogueArmor extends ClassArmor {
       !(at(LevelGrid.passable, target) || at(LevelGrid.avoid, target)) ||
       Actor.findChar(target) !== null
     ) {
-      GLog.w(t('RogueArmor.fov'));
+      GLog.w(() => t('RogueArmor.fov'));
       return;
     }
 
@@ -89,7 +89,7 @@ export class RogueArmor extends ClassArmor {
     if (hero.heroClass === HeroClass.ROGUE) {
       return super.doEquip(hero);
     }
-    GLog.w(t('RogueArmor.notRogue'));
+    GLog.w(() => t('RogueArmor.notRogue'));
     return false;
   }
 

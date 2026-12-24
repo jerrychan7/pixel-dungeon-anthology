@@ -40,7 +40,7 @@ import { closeForTravel, createSurfaceBadge } from './leave-dungeon';
 import { createSession, type Session } from './game-session';
 import { setSettingsGame } from './windows/settings-game';
 import { createHud, type HudState } from './hud/hud-state';
-import { listenToLog, wipeLog } from './hud/log-store';
+import { listenToLog, retellLog, wipeLog } from './hud/log-store';
 import { applyUiFonts } from './bitmap-font-css';
 import { onLanguageSwitched } from './language-session';
 import { fontLanguage } from './font-language';
@@ -324,7 +324,7 @@ function startDungeon({ images, launch, switchScene, exit, onError, ui }: Dungeo
   // 换了语言只把界面上的字换掉。这一层、行动者和画面都不动：规则代码里的名字是用到时才按当前语言取的。
   const stopLanguage = onLanguageSwitched(() => {
     useFontsForLanguage();
-    // 打开着的窗口里是旧语言拼好的字，收掉；规则代码正等着回答的窗口留着。日志里已经写下的句子保留原样。
+    // 打开着的窗口里是旧语言拼好的字。规则代码正等着回答的窗口留着。
     session.stack.closeAnswerless();
     // 过场页盖着时不用管，新一层建好时界面件会重新做。
     if (scene !== null && hud !== null && !halted) {
@@ -336,6 +336,8 @@ function startDungeon({ images, launch, switchScene, exit, onError, ui }: Dungeo
       flush();
       finishAnimations();
     }
+    // 放在换字体和重建界面件以后：行数要按新字体量。过场页盖着时也要重写。
+    retellLog();
   });
 
   const stopUi = (): void => {

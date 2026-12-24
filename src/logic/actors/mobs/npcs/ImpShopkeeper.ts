@@ -19,7 +19,7 @@ export class ImpShopkeeper extends Shopkeeper {
 
   override act(): boolean {
     if (!this.seenBefore && at(Dungeon.visible, this.pos)) {
-      this.yell(t('ImpShopkeeper.greetings'));
+      this.yell(() => t('ImpShopkeeper.greetings'));
       this.seenBefore = true;
     }
 

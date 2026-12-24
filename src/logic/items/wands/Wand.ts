@@ -344,7 +344,7 @@ export abstract class Wand extends KindOfWeapon {
     this.curCharges -= 1;
     if (this.countUsage()) {
       this.identify();
-      GLog.w(t('Wand.identify', { item: this.name() }));
+      GLog.w(() => t('Wand.identify', { item: this.name() }));
     } else {
       this.updateQuickslot();
     }
@@ -411,7 +411,7 @@ export abstract class Wand extends KindOfWeapon {
     }
     const curUser = Item.curUser;
     if (answer.cell === curUser.pos) {
-      GLog.i(t('Wand.selfTarget'));
+      GLog.i(() => t('Wand.selfTarget'));
       return;
     }
 
@@ -439,7 +439,7 @@ export abstract class Wand extends KindOfWeapon {
       Invisibility.dispel();
     } else {
       curUser.spendAndNext(TIME_TO_ZAP);
-      GLog.w(t('Wand.fizzles'));
+      GLog.w(() => t('Wand.fizzles'));
       curWand.levelKnown = true;
 
       curWand.updateQuickslot();

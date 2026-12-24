@@ -112,7 +112,7 @@ export class Eye extends Mob {
 
         if (!ch.isAlive() && ch === Dungeon.hero) {
           Dungeon.fail(killedByMob(this, Dungeon.depth));
-          GLog.n(t('Eye.deathgaze', { name: this.name }));
+          GLog.n(() => t('Eye.deathgaze', { name: this.name }));
         }
       } else {
         ch.sprite.showStatus('neutral', ch.defenseVerb());

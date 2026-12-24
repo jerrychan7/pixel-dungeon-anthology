@@ -124,7 +124,7 @@ export class Goo extends Mob {
 
     if (at(Dungeon.visible, this.pos)) {
       this.sprite.showStatus('negative', '!!!');
-      GLog.n(t('Goo.pumping'));
+      GLog.n(() => t('Goo.pumping'));
     }
 
     return true;
@@ -175,12 +175,12 @@ export class Goo extends Mob {
 
     Badges.validateBossSlain();
 
-    this.yell(t('Goo.glurp'));
+    this.yell(() => t('Goo.glurp'));
   }
 
   override notice(): void {
     super.notice();
-    this.yell(t('Goo.glurpGlurp'));
+    this.yell(() => t('Goo.glurpGlurp'));
   }
 
   override description(): string {

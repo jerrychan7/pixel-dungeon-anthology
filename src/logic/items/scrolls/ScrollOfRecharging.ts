@@ -25,10 +25,10 @@ export class ScrollOfRecharging extends Scroll {
     Invisibility.dispel();
 
     if (count > 0) {
-      GLog.i(t('ScrollOfRecharging.charged', { count }));
+      GLog.i(() => t('ScrollOfRecharging.charged', { count }));
       Item.curUser.sprite.spellIcon('charge');
     } else {
-      GLog.i(t('ScrollOfRecharging.nothing'));
+      GLog.i(() => t('ScrollOfRecharging.nothing'));
     }
     this.setKnown();
 

@@ -1,6 +1,7 @@
 // 当前语言、词条的类型和造取词函数的办法。词条放在使用它的目录旁的 i18n/ 里。新写的。
 // 英文词条随代码打进主程序；别的语言在运行时整份交进来（见 setLanguage）。
 
+import { present } from '@shared/at';
 import { Utils } from '@shared/Utils';
 import {
   isPlural,
@@ -64,11 +65,56 @@ const NAME_PARAMS: ReadonlySet<string> = new Set([
 // 物品名后面的强化等级、数量和力量要求。
 const ITEM_SUFFIX = /(?:[+-]\d+)?(?: x\d+)?(?: :\d+\??)?$/;
 
+// 换语言以后要把写过的句子照样再拼一遍（地牢日志用）。recordText 执行期间 steps 不是 null：
+// t 和下面几个改字的函数不返回文字，而是把「用了哪条词、填了什么」记进 steps，返回带编号的记号。
+// 调用处把记号当普通文字拼接。记号用 Unicode 的私有区字符，词条里没有它们。
+let steps: (() => string)[] | null = null;
+const MARK = /\uE000(\d+)\uE001/;
+
+/** 带记号的字符串换成函数：调用时把每个记号换成那一步按当时的语言得到的文字。 */
+function rebuild(marked: string, from: readonly (() => string)[]): () => string {
+  const pieces = marked.split(MARK);
+  return () =>
+    pieces
+      .map((piece, index) =>
+        index % 2 === 0 ? piece : present(from[Number(piece)], '记下的取词步骤')(),
+      )
+      .join('');
+}
+
+/** 只在 recordText 执行期间调用：记下「对这几段文字做 transform」，返回代表结果的记号。 */
+function note(transform: (...texts: string[]) => string, ...marked: string[]): string {
+  const log = present(steps, '正在记的取词步骤');
+  const inputs = marked.map((text) => rebuild(text, log));
+  const index = log.push(() => transform(...inputs.map((input) => input()))) - 1;
+  return `\uE000${index}\uE001`;
+}
+
+/**
+ * 执行 write，记下它拼文字时用了哪些词条、填了什么。返回的函数每次调用时按那时的语言拼出这段
+ * 文字，不再读游戏里的对象：名字、数量、鉴定状态都是执行 write 那一刻的。
+ * write 只能取词和拼字符串，不能改游戏状态、不能用随机数，因为调用处还会另外执行它一次。
+ * write 里在 t 之外取好的现成文字原样记着，换语言时不变。
+ */
+export function recordText(write: () => string): () => string {
+  const outer = steps;
+  const own: (() => string)[] = [];
+  steps = own;
+  try {
+    return rebuild(write(), own);
+  } finally {
+    steps = outer;
+  }
+}
+
 /**
  * full 是 name 后面接了强化等级、数量、力量要求的整个物品名。从右往左时把接上去的每一段固定成
  * 从左往右，不然 +1、:11 显示成 1+、11:。别的语言和按英文拼的名字原样返回。
  */
 export function keepSuffixLtr(full: string, name: string): string {
+  if (steps !== null) {
+    return note((text = '', base = '') => keepSuffixLtr(text, base), full, name);
+  }
   return textDirection() === 'rtl'
     ? name + full.slice(name.length).replaceAll(/\S+/g, '\u2066$&\u2069')
     : full;
@@ -124,6 +170,9 @@ export function capitalizeShown(text: string): string {
   // 没有名字可显示时原样返回；Utils.capitalize 遇空串会抛错。
   if (text === '') {
     return text;
+  }
+  if (steps !== null) {
+    return note((value = '') => capitalizeShown(value), text);
   }
   // 从右往左的语言里开头可能是隔离符，要大写的是它后面的字。
   const isolates = /^[\u2066-\u2068]+/.exec(text)?.[0] ?? '';
@@ -191,6 +240,9 @@ export function stripIsolates(text: string): string {
 
 /** 给名词加冠词。只有英文要加。 */
 export function indefinite(noun: string): string {
+  if (steps !== null) {
+    return note((value = '') => indefinite(value), noun);
+  }
   return current === 'en' ? Utils.indefinite(noun) : noun;
 }
 
@@ -199,6 +251,9 @@ export function indefinite(noun: string): string {
  * 用于填进句子中间、英文里要大写而别的语言按词条写法的名字。
  */
 export function capitalizeInEnglish(text: string): string {
+  if (steps !== null) {
+    return note((value = '') => capitalizeInEnglish(value), text);
+  }
   return current === 'test' || current === 'en' || !languageInfo(current).complete
     ? capitalizeShown(text)
     : text;
@@ -399,7 +454,21 @@ export function translator<const E extends object>(
   scope: string,
   en: E & AllLiteral<E>,
 ): Translator<E> {
-  return (key: string, params: Values = {}): string => {
+  const say = (key: string, params: Values = {}): string => {
+    if (steps !== null) {
+      // 填进去的文字可能带着记号，按语言重拼时要先拼它们。数字原样记。
+      const texts = Object.entries(params).filter(
+        (entry): entry is [string, string] => typeof entry[1] === 'string',
+      );
+      return note(
+        (...values) =>
+          say(key, {
+            ...params,
+            ...Object.fromEntries(texts.map(([name], index) => [name, values[index] ?? ''])),
+          }),
+        ...texts.map(([, value]) => value),
+      );
+    }
     if (current !== 'en' && current !== 'test') {
       const table = Object.hasOwn(messages, scope) ? messages[scope] : undefined;
       const translated = template(lookup(table, key), current, params);
@@ -427,4 +496,5 @@ export function translator<const E extends object>(
     const filled = fill(key, english, current === 'test' ? params : englishParams(params), false);
     return fallback(filled);
   };
+  return say;
 }

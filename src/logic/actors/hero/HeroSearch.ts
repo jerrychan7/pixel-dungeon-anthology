@@ -65,7 +65,7 @@ export function search(hero: Hero, intentional: boolean): boolean {
   }
 
   if (smthFound) {
-    GLog.w(t('Hero.noticed'));
+    GLog.w(() => t('Hero.noticed'));
     notify({ kind: 'sound', name: Assets.SND_SECRET });
     hero.interrupt();
   }

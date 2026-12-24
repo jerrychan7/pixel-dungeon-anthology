@@ -67,6 +67,6 @@ export class Poison extends Buff implements Doom {
     Badges.validateDeathFromPoison();
 
     Dungeon.fail(Utils.format(ResultDescriptions.POISON, Dungeon.depth));
-    GLog.n(t('Poison.death'));
+    GLog.n(() => t('Poison.death'));
   }
 }

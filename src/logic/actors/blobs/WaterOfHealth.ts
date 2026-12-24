@@ -33,7 +33,7 @@ export class WaterOfHealth extends WellWater {
 
     Dungeon.hero.interrupt();
 
-    GLog.p(t('WaterOfHealth.procced'));
+    GLog.p(() => t('WaterOfHealth.procced'));
 
     Journal.remove('WELL_OF_HEALTH');
 

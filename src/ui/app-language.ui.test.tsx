@@ -397,8 +397,14 @@ async function switchTwice(yog: Yog, decoded: number, renderers: number): Promis
     expect(lines.length).toBeGreaterThan(0);
     await choose(code);
     await ready();
-    // 日志里已经写下的句子和它们的语言、方向都不变。
-    expect(logLines()).toEqual(lines);
+    // 日志里已经写下的句子换成新语言，语言和方向跟着换。
+    const retold = logLines();
+    expect(retold).not.toEqual(lines);
+    const marks = code === 'ar' ? 'ar rtl ' : 'zh-Hans ltr ';
+    expect(retold.filter((line) => !line.startsWith(marks))).toEqual([]);
+    expect(retold.map((line) => line.slice(marks.length)).join()).toMatch(
+      code === 'ar' ? /[\u0600-\u06FF]/ : /[一-鿿]/,
+    );
     expectOnlyClockMoved(before, state());
     expect(find('dialog')).toBeNull();
     expect(requests.every((url) => /lang\/|fonts\//.test(url))).toBe(true);

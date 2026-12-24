@@ -1,7 +1,7 @@
 // 对应 [Ring.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/rings/Ring.java#Ring,TICKS_TO_KNOW,TIME_TO_EQUIP,TXT_IDENTIFY,TXT_UNEQUIP_TITLE,TXT_UNEQUIP_MESSAGE,buff,rings,handler,gem,ticksToKnow,initGems,save,restore,syncGem,actions,doEquip,activate,doUnequip,isEquipped,effectiveLevel,renewBuff,getBroken,fix,maxDurability,isKnown,setKnown,toString,name,desc,info,isIdentified,identify,random,allKnown,price,UNFAMILIRIARITY,storeInBundle,restoreFromBundle,RingBuff,TXT_KNOWN,level,attachTo,act)。
 // 原版的外观名字和图两张表在 src/content/item-looks.ts，参加分配的类由 register 收下。
 
-import { capitalizeShown } from '@shared/i18n';
+import { capitalizeShown, recordText } from '@shared/i18n';
 import type { Char } from '@logic/actors/Char';
 import type { Hero } from '@logic/actors/hero/Hero';
 import type { Bundle } from '@logic/Bundlable';
@@ -148,7 +148,7 @@ export abstract class Ring extends EquipableItem {
     this.cursedKnown = true;
     if (this.cursed) {
       EquipableItem.equipCursed(hero);
-      GLog.n(t('Ring.tightens', { item: this.toString() }));
+      GLog.n(() => t('Ring.tightens', { item: this.toString() }));
     }
 
     hero.spendAndNext(TIME_TO_EQUIP);
@@ -343,7 +343,7 @@ export abstract class RingBuff extends Buff {
   override attachTo(target: Char): boolean {
     if (target.isHero() && target.heroClass === HeroClass.ROGUE && !this.ring.isKnown()) {
       this.ring.setKnown();
-      GLog.i(t('Ring.known', { item: this.ring.name() }));
+      GLog.i(() => t('Ring.known', { item: this.ring.name() }));
       Badges.validateItemLevelAquired(this.ring);
     }
 
@@ -352,9 +352,10 @@ export abstract class RingBuff extends Buff {
 
   override act(): boolean {
     if (this.countTick()) {
-      const gemName = this.ring.name();
+      // 鉴定以前的名字要现在记下来。
+      const gemName = recordText(() => this.ring.name());
       this.ring.identify();
-      GLog.w(t('Ring.identify', { item: gemName, result: this.ring.toString() }));
+      GLog.w(() => t('Ring.identify', { item: gemName(), result: this.ring.toString() }));
       Badges.validateItemLevelAquired(this.ring);
     }
 

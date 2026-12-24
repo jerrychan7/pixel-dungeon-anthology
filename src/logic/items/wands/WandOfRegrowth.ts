@@ -46,7 +46,7 @@ export class WandOfRegrowth extends Wand {
     ) {
       GameScene.addBlob(Blob.seed(cell, (this.power() + 2) * 20, Regrowth));
     } else {
-      GLog.i(t('WandOfRegrowth.nothing'));
+      GLog.i(() => t('WandOfRegrowth.nothing'));
     }
   }
 

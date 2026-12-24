@@ -49,7 +49,7 @@ export class WandOfMagicMissile extends Wand {
 
       if (ch === Item.curUser && !ch.isAlive()) {
         Dungeon.fail(killedByWand(this, Dungeon.depth));
-        GLog.n(t('WandOfMagicMissile.killed'));
+        GLog.n(() => t('WandOfMagicMissile.killed'));
       }
     }
   }
@@ -89,7 +89,7 @@ export class WandOfMagicMissile extends Wand {
     Item.evoke(hero);
 
     // 用的是升级以前的名字。
-    GLog.w(t('WandOfMagicMissile.disenchanted', { item: item.name() }));
+    GLog.w(() => t('WandOfMagicMissile.disenchanted', { item: item.name() }));
 
     item.upgrade();
     hero.spendAndNext(TIME_TO_DISENCHANT);

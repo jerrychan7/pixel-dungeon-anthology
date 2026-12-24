@@ -37,15 +37,15 @@ export class WandOfTeleportation extends Wand {
       }
 
       if (pos === -1) {
-        GLog.w(scrollText('ScrollOfTeleportation.noTeleport'));
+        GLog.w(() => scrollText('ScrollOfTeleportation.noTeleport'));
       } else {
         // 直接写 pos，不踩格子，原来的门也不关，和原版一样。
         ch.pos = pos;
         ch.sprite.place(ch.pos);
-        GLog.i(t('WandOfTeleportation.teleported', { name: hero.name, target: ch.name }));
+        GLog.i(() => t('WandOfTeleportation.teleported', { name: hero.name, target: ch.name }));
       }
     } else {
-      GLog.i(t('WandOfTeleportation.nothing'));
+      GLog.i(() => t('WandOfTeleportation.nothing'));
     }
   }
 

@@ -9,7 +9,7 @@ export const MAX_LINES = 3;
 export interface LogEntry {
   readonly kind: LogKind;
   readonly text: string;
-  /** 写下这段时的语言和书写方向。换了语言以后这段还是原来的字，照原来的方向显示。 */
+  /** 这段文字的语言和书写方向。换了语言以后记不下拼法的段落还是原来的字，照原来的显示。 */
   readonly lang: string;
   readonly dir: 'ltr' | 'rtl';
 }
@@ -56,29 +56,61 @@ function join(before: string, after: string): string {
   return `${before}${NO_SPACE_AFTER.test(before) ? '' : ' '}${after}`.trimStart();
 }
 
+/** 一句按某种语言写好、还没接到段落里的话。 */
+export type LogLine = LogEntry;
+
+/** 按当前语言把一条消息写成一句话。 */
+export function written({ kind, text }: LogMessage): LogLine {
+  return { kind, text: sentence(text), lang: language(), dir: textDirection() };
+}
+
 /** linesOf 返回这段文字在现在的宽度下占几行。 */
-export function appendMessage(
+export function appendLine(
   state: LogState,
-  message: LogMessage,
+  line: LogLine,
   linesOf: (text: string) => number,
 ): LogState {
-  const text = sentence(message.text);
   const last = state.entries.at(-1);
-  const lang = language();
-  // 换语言前后的句子不接在一段里。
+  // 两种语言的句子不接在一段里。
   const entries =
     state.open &&
     last !== undefined &&
-    last.kind === message.kind &&
-    last.lang === lang &&
+    last.kind === line.kind &&
+    last.lang === line.lang &&
     linesOf(last.text) < MAX_LINES
-      ? [...state.entries.slice(0, -1), { ...last, text: join(last.text, text) }]
-      : [...state.entries, { kind: message.kind, text, lang, dir: textDirection() }];
+      ? [...state.entries.slice(0, -1), { ...last, text: join(last.text, line.text) }]
+      : [...state.entries, line];
   let total = entries.reduce((sum, entry) => sum + linesOf(entry.text), 0);
   while (total > MAX_LINES) {
     total -= linesOf(entries.shift()?.text ?? '');
   }
   return { entries, open: entries.length > 0 };
+}
+
+export function appendMessage(
+  state: LogState,
+  message: LogMessage,
+  linesOf: (text: string) => number,
+): LogState {
+  return appendLine(state, written(message), linesOf);
+}
+
+/** 收到过的一条消息。 */
+export interface Received {
+  /** 收到时按那时的语言写好的话。记不下拼法的消息换语言以后仍用它。 */
+  readonly line: LogLine;
+  readonly rewrite: LogMessage['rewrite'];
+  /** 它和上一条消息之间没有换段。 */
+  readonly joins: boolean;
+}
+
+/** 按当前语言和现在的宽度，把收到过的消息依次重新写一遍。 */
+export function retell(received: readonly Received[], linesOf: (text: string) => number): LogState {
+  return received.reduce<LogState>((state, { line, rewrite, joins }) => {
+    const retold = rewrite === undefined ? line : written({ kind: line.kind, text: rewrite() });
+    const before = { entries: state.entries, open: joins && state.entries.length > 0 };
+    return appendLine(before, retold, linesOf);
+  }, EMPTY_LOG);
 }
 
 export function breakLine(state: LogState): LogState {

@@ -100,9 +100,9 @@ export class WandOfReach extends Wand {
             item instanceof PotionOfStrength) &&
           item.isKnown();
         if (important) {
-          GLog.p(t('WandOfReach.transported', { item: item.name() }));
+          GLog.p(() => t('WandOfReach.transported', { item: item.name() }));
         } else {
-          GLog.i(t('WandOfReach.transported', { item: item.name() }));
+          GLog.i(() => t('WandOfReach.transported', { item: item.name() }));
         }
       }
     } else {

@@ -72,7 +72,7 @@ export class Chasm {
         Badges.validateDeathFromFalling();
 
         Dungeon.fail(Utils.format(ResultDescriptions.FALL, Dungeon.depth));
-        GLog.n(t('Chasm.onDeath'));
+        GLog.n(() => t('Chasm.onDeath'));
       },
     };
     hero.damage(Random.IntRange(Math.trunc(hero.HT / 3), Math.trunc(hero.HT / 2)), fall);

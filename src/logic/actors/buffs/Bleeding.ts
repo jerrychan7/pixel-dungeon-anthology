@@ -54,7 +54,7 @@ export class Bleeding extends Buff {
 
         if (target === Dungeon.hero && !target.isAlive()) {
           Dungeon.fail(Utils.format(ResultDescriptions.BLEEDING, Dungeon.depth));
-          GLog.n(t('Bleeding.death'));
+          GLog.n(() => t('Bleeding.death'));
         }
 
         this.spend(Actor.TICK);

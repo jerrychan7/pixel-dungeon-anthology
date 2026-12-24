@@ -71,7 +71,7 @@ export class Pickaxe extends Weapon {
       (cell) => inCaves && at(Dungeon.level.map, cell) === Terrain.WALL_DECO,
     );
     if (vein === undefined) {
-      GLog.w(t('Pickaxe.noVein'));
+      GLog.w(() => t('Pickaxe.noVein'));
       return;
     }
 
@@ -100,7 +100,7 @@ export class Pickaxe extends Weapon {
     // 收进背包时又花一次捡东西的时间，放不下时没有。
     const gold = new DarkGold();
     if (gold.doPickUp(Dungeon.hero)) {
-      GLog.i(heroText('Hero.youNowHave', { item: gold.name() }));
+      GLog.i(() => heroText('Hero.youNowHave', { item: gold.name() }));
     } else {
       Dungeon.level.drop(gold, hero.pos).dropped();
     }

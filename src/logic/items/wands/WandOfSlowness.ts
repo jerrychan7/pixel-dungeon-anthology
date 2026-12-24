@@ -25,7 +25,7 @@ export class WandOfSlowness extends Wand {
       // 小数除法，不截断。
       Buff.affect(ch, Slow, Slow.duration(ch) / 3 + this.power());
     } else {
-      GLog.i(t('WandOfSlowness.nothing'));
+      GLog.i(() => t('WandOfSlowness.nothing'));
     }
   }
 

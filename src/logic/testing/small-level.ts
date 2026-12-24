@@ -22,6 +22,7 @@ import { actorsBlobs } from '@logic/register/actors-blobs';
 import { actorsBuffs } from '@logic/register/actors-buffs';
 import { levelsTraps } from '@logic/register/levels-traps';
 import { PathFinder } from '@logic/PathFinder';
+import { forbidRandomInLogs, requireRewrite } from '@logic/testing/check-log-writers';
 import { FakeView } from '@logic/testing/FakeView';
 import { resetLogic } from '@logic/testing/reset-logic';
 
@@ -72,6 +73,7 @@ export function eventsOf(view: FakeView, call: () => void): GameEvent[] {
 export function setScene(): SmallScene {
   const view = new FakeView();
   resetLogic({ seed: 1, output: view });
+  forbidRandomInLogs();
   fillClasses({
     ...actorsBuffs.classes(),
     ...actorsBlobs.classes(),
@@ -104,7 +106,9 @@ export function setScene(): SmallScene {
   const log: LogMessage[] = [];
   GLog.update.add({
     onSignal: (message) => {
-      log.push(message);
+      requireRewrite(message);
+      const { kind, text } = message;
+      log.push({ kind, text });
     },
   });
   return { view, level, hero, log };

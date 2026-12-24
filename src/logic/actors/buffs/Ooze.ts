@@ -28,7 +28,7 @@ export class Ooze extends Buff {
       target.damage(this.damage, this);
       if (!target.isAlive() && target === Dungeon.hero) {
         Dungeon.fail(Utils.format(ResultDescriptions.OOZE, Dungeon.depth));
-        GLog.n(t('Ooze.killed', { name: this.toString() }));
+        GLog.n(() => t('Ooze.killed', { name: this.toString() }));
       }
       this.spend(Actor.TICK);
     }

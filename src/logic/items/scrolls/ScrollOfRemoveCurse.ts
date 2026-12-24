@@ -34,9 +34,9 @@ export class ScrollOfRemoveCurse extends Scroll {
     Buff.detach(hero, Weakness);
 
     if (inBackpack || equipped) {
-      GLog.p(t('ScrollOfRemoveCurse.cleansed'));
+      GLog.p(() => t('ScrollOfRemoveCurse.cleansed'));
     } else {
-      GLog.i(t('ScrollOfRemoveCurse.notCleansed'));
+      GLog.i(() => t('ScrollOfRemoveCurse.notCleansed'));
     }
 
     this.setKnown();

@@ -337,7 +337,7 @@ export abstract class Mob extends Char {
     }
 
     if (Dungeon.hero.isAlive() && !at(Dungeon.visible, this.pos)) {
-      GLog.i(t('Mob.died'));
+      GLog.i(() => t('Mob.died'));
     }
   }
 
@@ -377,7 +377,8 @@ export abstract class Mob extends Char {
     this.sprite.showAlert();
   }
 
-  yell(str: string): void {
-    GLog.n(t('Mob.yell', { name: this.name, line: str }));
+  // line 返回喊的话。传函数是为了让日志记下那句话用的词条，见 GLog.ts。
+  yell(line: () => string): void {
+    GLog.n(() => t('Mob.yell', { name: this.name, line: line() }));
   }
 }

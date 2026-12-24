@@ -46,7 +46,7 @@ export class ScrollOfMagicMapping extends Scroll {
     }
     Dungeon.observe();
 
-    GLog.i(t('ScrollOfMagicMapping.layout'));
+    GLog.i(() => t('ScrollOfMagicMapping.layout'));
     if (noticed) {
       notify({ kind: 'sound', name: Assets.SND_SECRET });
     }

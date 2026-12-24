@@ -39,14 +39,14 @@ export class ScrollOfTeleportation extends Scroll {
     }
 
     if (pos === -1) {
-      GLog.w(t('ScrollOfTeleportation.noTeleport'));
+      GLog.w(() => t('ScrollOfTeleportation.noTeleport'));
     } else {
       WandOfBlink.appear(hero, pos);
       // appear 里英雄的 move 已经踩过一次，原版在这里又踩一次。
       Dungeon.level.press(pos, hero);
       Dungeon.observe();
 
-      GLog.i(t('ScrollOfTeleportation.teleported'));
+      GLog.i(() => t('ScrollOfTeleportation.teleported'));
     }
   }
 

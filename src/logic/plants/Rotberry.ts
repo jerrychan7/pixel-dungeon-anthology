@@ -67,7 +67,7 @@ export class RotberrySeed extends PlantSeed {
         mob.beckon(Dungeon.hero.pos);
       }
 
-      GLog.w(t('Rotberry.roar'));
+      GLog.w(() => t('Rotberry.roar'));
       notify({
         kind: 'particles',
         at: { cell: Dungeon.hero.pos, part: 'center' },

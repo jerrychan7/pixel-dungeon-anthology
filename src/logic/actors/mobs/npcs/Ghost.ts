@@ -429,12 +429,12 @@ export class GhostQuest {
       '幽灵任务的奖励',
     );
     if (reward.doPickUp(Dungeon.hero)) {
-      GLog.i(heroText('Hero.youNowHave', { item: reward.name() }));
+      GLog.i(() => heroText('Hero.youNowHave', { item: reward.name() }));
     } else {
       Dungeon.level.drop(reward, ghost.pos).dropped();
     }
 
-    ghost.yell(t('Ghost.farewell'));
+    ghost.yell(() => t('Ghost.farewell'));
     ghost.die(null);
 
     GhostQuest.complete();

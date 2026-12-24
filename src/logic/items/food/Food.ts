@@ -48,7 +48,7 @@ export class Food extends Item {
       this.detach(hero.belongings.backpack);
 
       present(hero.buff(classOf('Hunger')), '英雄的饥饿状态').satisfy(this.energy);
-      GLog.i(this.message());
+      GLog.i(() => this.message());
 
       switch (hero.heroClass) {
         case HeroClass.WARRIOR:

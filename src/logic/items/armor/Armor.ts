@@ -139,7 +139,7 @@ export abstract class Armor extends EquipableItem {
       this.cursedKnown = true;
       if (this.cursed) {
         EquipableItem.equipCursed(hero);
-        GLog.n(t('Armor.equipCursed', { item: this.toString() }));
+        GLog.n(() => t('Armor.equipCursed', { item: this.toString() }));
       }
 
       hero.sprite.updateArmor(hero.tier());
@@ -183,7 +183,7 @@ export abstract class Armor extends EquipableItem {
   upgradeWithGlyph(inscribe: boolean): this {
     if (this.glyph !== null) {
       if (!inscribe && Random.Int(this.level()) > 0) {
-        GLog.w(t('Armor.incompatible'));
+        GLog.w(() => t('Armor.incompatible'));
         this.inscribeWith(null);
       }
     } else if (inscribe) {
@@ -219,7 +219,7 @@ export abstract class Armor extends EquipableItem {
       this.hitsToKnow -= 1;
       if (this.hitsToKnow <= 0) {
         this.levelKnown = true;
-        GLog.w(t('Armor.identify', { item: this.name(), result: this.toString() }));
+        GLog.w(() => t('Armor.identify', { item: this.name(), result: this.toString() }));
         Badges.validateItemLevelAquired(this);
       }
     }

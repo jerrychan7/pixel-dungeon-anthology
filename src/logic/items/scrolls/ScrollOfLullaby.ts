@@ -43,11 +43,11 @@ export class ScrollOfLullaby extends Scroll {
     }
 
     if (affected === null) {
-      GLog.i(t('ScrollOfLullaby.melody'));
+      GLog.i(() => t('ScrollOfLullaby.melody'));
     } else if (count === 1) {
-      GLog.i(t('ScrollOfLullaby.one', { name: affected.name }));
+      GLog.i(() => t('ScrollOfLullaby.one', { name: affected.name }));
     } else {
-      GLog.i(t('ScrollOfLullaby.many'));
+      GLog.i(() => t('ScrollOfLullaby.many'));
     }
     this.setKnown();
 

@@ -91,7 +91,7 @@ export class Heap implements Bundlable {
           // 没有地方站，当成普通箱子打开。
           this.type = HeapType.CHEST;
         } else {
-          GLog.n(t('Heap.mimic'));
+          GLog.n(() => t('Heap.mimic'));
           this.destroy();
           return;
         }

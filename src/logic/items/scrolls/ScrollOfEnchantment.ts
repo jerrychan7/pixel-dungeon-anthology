@@ -36,7 +36,7 @@ export class ScrollOfEnchantment extends InventoryScroll {
     const { sprite } = Item.curUser;
     sprite.start('light', 0.1, 5);
     sprite.enchanting(item.look());
-    GLog.w(t('ScrollOfEnchantment.glows', { item: item.name() }));
+    GLog.w(() => t('ScrollOfEnchantment.glows', { item: item.name() }));
   }
 
   override desc(): string {

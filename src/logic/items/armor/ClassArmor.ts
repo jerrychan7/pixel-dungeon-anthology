@@ -80,9 +80,9 @@ export abstract class ClassArmor extends Armor {
     }
 
     if (hero.HP < 3) {
-      GLog.w(t('ClassArmor.lowHealth'));
+      GLog.w(() => t('ClassArmor.lowHealth'));
     } else if (!this.isEquipped(hero)) {
-      GLog.w(t('ClassArmor.notEquipped'));
+      GLog.w(() => t('ClassArmor.notEquipped'));
     } else {
       Item.curUser = hero;
       this.doSpecial();

@@ -87,7 +87,7 @@ export class Warlock extends Mob {
 
       if (!enemy.isAlive() && enemy === Dungeon.hero) {
         Dungeon.fail(killedByMob(this, Dungeon.depth));
-        GLog.n(t('Warlock.shadowBolt', { name: this.name }));
+        GLog.n(() => t('Warlock.shadowBolt', { name: this.name }));
       }
     } else {
       enemy.sprite.showStatus('neutral', enemy.defenseVerb());

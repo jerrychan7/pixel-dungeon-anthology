@@ -105,7 +105,7 @@ export class Weightstone extends Item {
 
     weapon.fix();
     weapon.imbue = imbue;
-    GLog.p(
+    GLog.p(() =>
       t(imbue === WeaponImbue.SPEED ? 'Weightstone.fast' : 'Weightstone.accurate', {
         item: weapon.name(),
       }),

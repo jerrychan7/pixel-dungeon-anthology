@@ -69,7 +69,7 @@ export class DewVial extends Item {
     }
 
     if (this.volume <= 0) {
-      GLog.w(t('DewVial.empty'));
+      GLog.w(() => t('DewVial.empty'));
       return;
     }
 
@@ -105,11 +105,11 @@ export class DewVial extends Item {
   }
 
   collectDew(dew: Dewdrop): void {
-    GLog.i(t('DewVial.collected'));
+    GLog.i(() => t('DewVial.collected'));
     this.volume += dew.quantity();
     if (this.volume >= MAX_VOLUME) {
       this.volume = MAX_VOLUME;
-      GLog.p(t('DewVial.full'));
+      GLog.p(() => t('DewVial.full'));
     }
 
     this.updateQuickslot();
@@ -127,7 +127,7 @@ export class DewVial extends Item {
       vial.executeDefault(hero);
       hero.sprite.start('shaft', 0.2, 3);
 
-      GLog.w(t('DewVial.autoDrink'));
+      GLog.w(() => t('DewVial.autoDrink'));
     }
   }
 

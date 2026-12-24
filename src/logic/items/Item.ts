@@ -205,7 +205,7 @@ export class Item implements Bundlable {
       return true;
     }
 
-    GLog.n(t('Item.packFull', { item: this.name() }));
+    GLog.n(() => t('Item.packFull', { item: this.name() }));
     return false;
   }
 
@@ -318,13 +318,13 @@ export class Item implements Bundlable {
     const before = this.durabilityValue;
     this.durabilityValue -= 1;
     if (before >= threshold && threshold > this.durabilityValue && this.levelKnown) {
-      GLog.w(t('Item.goingToBreak', { item: this.name() }));
+      GLog.w(() => t('Item.goingToBreak', { item: this.name() }));
     }
 
     if (this.isBroken()) {
       this.getBroken();
       if (this.levelKnown) {
-        GLog.n(t('Item.broken', { item: this.name() }));
+        GLog.n(() => t('Item.broken', { item: this.name() }));
         Dungeon.hero.interrupt();
 
         const at = { char: Dungeon.hero.sprite.ref, part: 'above' } as const;

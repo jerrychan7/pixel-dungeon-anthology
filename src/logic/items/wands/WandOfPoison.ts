@@ -24,7 +24,7 @@ export class WandOfPoison extends Wand {
     if (ch !== null) {
       Buff.affect(ch, Poison).set(Poison.durationFactor(ch) * (5 + this.power()));
     } else {
-      GLog.i(t('WandOfPoison.nothing'));
+      GLog.i(() => t('WandOfPoison.nothing'));
     }
   }
 

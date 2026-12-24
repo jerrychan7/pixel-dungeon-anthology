@@ -38,22 +38,22 @@ export class FrozenCarpaccio extends Food {
   private static effect(hero: Hero): void {
     switch (Random.Int(5)) {
       case 0:
-        GLog.i(t('FrozenCarpaccio.invisible'));
+        GLog.i(() => t('FrozenCarpaccio.invisible'));
         Buff.affect(hero, Invisibility, Invisibility.DURATION);
         break;
       case 1:
-        GLog.i(t('FrozenCarpaccio.harden'));
+        GLog.i(() => t('FrozenCarpaccio.harden'));
         Buff.affect(hero, Barkskin).raiseLevel(Math.trunc(hero.HT / 4));
         break;
       case 2:
-        GLog.i(t('FrozenCarpaccio.refresh'));
+        GLog.i(() => t('FrozenCarpaccio.refresh'));
         Buff.detach(hero, Poison);
         Buff.detach(hero, Cripple);
         Buff.detach(hero, Weakness);
         Buff.detach(hero, Bleeding);
         break;
       case 3:
-        GLog.i(t('FrozenCarpaccio.better'));
+        GLog.i(() => t('FrozenCarpaccio.better'));
         if (hero.HP < hero.HT) {
           hero.HP = Math.min(hero.HP + Math.trunc(hero.HT / 4), hero.HT);
           hero.sprite.burst('healing', 1);

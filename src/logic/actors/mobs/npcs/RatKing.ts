@@ -46,10 +46,10 @@ export class RatKing extends NPC {
     this.sprite.turnTo(this.pos, Dungeon.hero.pos);
     if (this.state === this.SLEEPEING) {
       this.notice();
-      this.yell(t('RatKing.notSleeping'));
+      this.yell(() => t('RatKing.notSleeping'));
       this.state = this.WANDERING;
     } else {
-      this.yell(t('RatKing.nonsense'));
+      this.yell(() => t('RatKing.nonsense'));
     }
   }
 

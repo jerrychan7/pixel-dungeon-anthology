@@ -58,7 +58,7 @@ export class MageArmor extends ClassArmor {
     if (hero.heroClass === HeroClass.MAGE) {
       return super.doEquip(hero);
     }
-    GLog.w(t('MageArmor.notMage'));
+    GLog.w(() => t('MageArmor.notMage'));
     return false;
   }
 

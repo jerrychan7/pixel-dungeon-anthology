@@ -165,7 +165,7 @@ export abstract class Char extends Actor implements SpriteOwner {
     }
 
     if (visibleFight) {
-      GLog.i(t('Char.hit', { attacker: this.name, defender: enemy.name }));
+      GLog.i(() => t('Char.hit', { attacker: this.name, defender: enemy.name }));
     }
 
     const ignoresArmor =
@@ -204,12 +204,12 @@ export abstract class Char extends Actor implements SpriteOwner {
 
   private reportKill(enemy: Char): void {
     if (enemy !== Dungeon.hero) {
-      GLog.i(t('Char.defeat', { attacker: this.name, defender: enemy.name }));
+      GLog.i(() => t('Char.defeat', { attacker: this.name, defender: enemy.name }));
     } else if (Dungeon.hero.killerGlyph === null) {
       Dungeon.fail(
         this.isBoss() ? killedByBoss(this, Dungeon.depth) : killedByMob(this, Dungeon.depth),
       );
-      GLog.n(t('Char.kill', { name: this.name }));
+      GLog.n(() => t('Char.kill', { name: this.name }));
     }
   }
 
@@ -217,9 +217,11 @@ export abstract class Char extends Actor implements SpriteOwner {
     const defense = enemy.defenseVerb();
     enemy.sprite.showStatus('neutral', defense);
     if ((this as Char) === Dungeon.hero) {
-      GLog.i(t('Char.youMissed', { enemy: enemy.name, verb: defense }));
+      GLog.i(() => t('Char.youMissed', { enemy: enemy.name, verb: enemy.defenseVerb() }));
     } else {
-      GLog.i(t('Char.smbMissed', { enemy: enemy.name, verb: defense, attacker: this.name }));
+      GLog.i(() =>
+        t('Char.smbMissed', { enemy: enemy.name, verb: enemy.defenseVerb(), attacker: this.name }),
+      );
     }
 
     notify({ kind: 'sound', name: Assets.SND_MISS });
@@ -282,7 +284,7 @@ export abstract class Char extends Actor implements SpriteOwner {
     if (this.buff(classOf('Paralysis')) !== null && Random.Int(taken) >= Random.Int(this.HP)) {
       Buff.detach(this, classOf('Paralysis'));
       if (at(Dungeon.visible, this.pos)) {
-        GLog.i(t('Char.outOfParalysis', { name: this.name }));
+        GLog.i(() => t('Char.outOfParalysis', { name: this.name }));
       }
     }
 

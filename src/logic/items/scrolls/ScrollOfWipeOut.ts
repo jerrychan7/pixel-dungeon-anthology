@@ -38,7 +38,7 @@ export class ScrollOfWipeOut extends Item {
   override execute(hero: Hero, action: string): void {
     if (action === ScrollOfWipeOut.AC_READ) {
       if (hero.buff(Blindness) !== null) {
-        GLog.w(t('ScrollOfWipeOut.blinded'));
+        GLog.w(() => t('ScrollOfWipeOut.blinded'));
       } else {
         Item.curUser = hero;
         Item.curItemOrNull = this.detach(hero.belongings.backpack);

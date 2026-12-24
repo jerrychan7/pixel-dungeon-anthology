@@ -25,7 +25,7 @@ export function buyPrice(item: Item): number {
 
 function earn(item: Item, price: number): void {
   new (classOf('Gold'))(price).doPickUp(Dungeon.hero);
-  GLog.i(t('Trade.sold', { item: item.name(), price }));
+  GLog.i(() => t('Trade.sold', { item: item.name(), price }));
 }
 
 // 整堆卖掉。穿着的卸不下来时什么也不做。
@@ -62,7 +62,7 @@ export function buy(heap: Heap): void {
   const price = buyPrice(item);
   Dungeon.gold -= price;
 
-  GLog.i(t('Trade.bought', { item: item.name(), price }));
+  GLog.i(() => t('Trade.bought', { item: item.name(), price }));
 
   if (!item.doPickUp(hero)) {
     Dungeon.level.drop(item, heap.pos).dropped();

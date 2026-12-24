@@ -74,7 +74,7 @@ export class DM300 extends Mob {
       this.sprite.burst('elmo', 5);
 
       if (at(Dungeon.visible, step) && Dungeon.hero.isAlive()) {
-        GLog.n(t('DM300.repairs'));
+        GLog.n(() => t('DM300.repairs'));
       }
     }
 
@@ -124,12 +124,12 @@ export class DM300 extends Mob {
 
     Badges.validateBossSlain();
 
-    this.yell(t('DM300.missionFailed'));
+    this.yell(() => t('DM300.missionFailed'));
   }
 
   override notice(): void {
     super.notice();
-    this.yell(t('DM300.unauthorised'));
+    this.yell(() => t('DM300.unauthorised'));
   }
 
   override description(): string {

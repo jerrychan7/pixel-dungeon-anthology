@@ -114,8 +114,8 @@ beforeEach(() => {
 
   log = [];
   GLog.update.add({
-    onSignal: (message) => {
-      log.push(message);
+    onSignal: ({ kind, text }) => {
+      log.push({ kind, text });
     },
   });
   fail = [];

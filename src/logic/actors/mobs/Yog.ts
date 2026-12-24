@@ -188,7 +188,7 @@ export class BurningFist extends Mob {
 
       if (!enemy.isAlive() && enemy === Dungeon.hero) {
         Dungeon.fail(killedByBoss(this, Dungeon.depth));
-        GLog.n(charText('Char.kill', { name: this.name }));
+        GLog.n(() => charText('Char.kill', { name: this.name }));
       }
       return true;
     }
@@ -342,12 +342,12 @@ export class Yog extends Mob {
     Dungeon.level.drop(new SkeletonKey(), this.pos).dropped();
     super.die(cause);
 
-    this.yell('...');
+    this.yell(() => '...');
   }
 
   override notice(): void {
     super.notice();
-    this.yell(t('Yog.hope'));
+    this.yell(() => t('Yog.hope'));
   }
 
   override description(): string {

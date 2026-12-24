@@ -83,7 +83,7 @@ export class Tengu extends Mob {
 
     Badges.validateBossSlain();
 
-    this.yell(t('Tengu.freeAtLast'));
+    this.yell(() => t('Tengu.freeAtLast'));
   }
 
   override getCloser(target: number): boolean {
@@ -153,7 +153,7 @@ export class Tengu extends Mob {
 
   override notice(): void {
     super.notice();
-    this.yell(t('Tengu.gotcha', { hero: HeroClass.title(Dungeon.hero.heroClass) }));
+    this.yell(() => t('Tengu.gotcha', { hero: HeroClass.title(Dungeon.hero.heroClass) }));
   }
 
   override description(): string {

@@ -48,7 +48,7 @@ export class WandOfFirebolt extends Wand {
 
       if (ch === Item.curUser && !ch.isAlive()) {
         Dungeon.fail(killedByWand(this, Dungeon.depth));
-        GLog.n(t('WandOfFirebolt.killed'));
+        GLog.n(() => t('WandOfFirebolt.killed'));
       }
     }
   }

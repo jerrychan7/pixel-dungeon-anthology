@@ -208,7 +208,7 @@ export class King extends Mob {
 
     Badges.validateBossSlain();
 
-    this.yell(t('King.cannotKill', { hero: HeroClass.title(Dungeon.hero.heroClass) }));
+    this.yell(() => t('King.cannotKill', { hero: HeroClass.title(Dungeon.hero.heroClass) }));
   }
 
   private maxArmySize(): number {
@@ -246,7 +246,7 @@ export class King extends Mob {
       } while (dist < undeadsToSummon);
     }
 
-    this.yell(t('King.arise'));
+    this.yell(() => t('King.arise'));
   }
 
   // 从 summon 里抽出来的。
@@ -261,7 +261,7 @@ export class King extends Mob {
 
   override notice(): void {
     super.notice();
-    this.yell(t('King.howDare'));
+    this.yell(() => t('King.howDare'));
   }
 
   override description(): string {

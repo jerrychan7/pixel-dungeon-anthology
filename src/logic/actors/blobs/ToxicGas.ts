@@ -71,6 +71,6 @@ export class ToxicGas extends Blob implements Doom {
     Badges.validateDeathFromGas();
 
     Dungeon.fail(Utils.format(ResultDescriptions.GAS, Dungeon.depth));
-    GLog.n(t('ToxicGas.died'));
+    GLog.n(() => t('ToxicGas.died'));
   }
 }

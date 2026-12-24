@@ -92,7 +92,7 @@ export class Bomb extends Item {
       Buff.prolong(ch, Paralysis, 2);
     } else if (ch === Dungeon.hero) {
       Dungeon.fail(Utils.format(ResultDescriptions.BOMB, Dungeon.depth));
-      GLog.n(t('Bomb.killed'));
+      GLog.n(() => t('Bomb.killed'));
     }
   }
 

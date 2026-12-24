@@ -282,12 +282,12 @@ export class WandmakerQuest {
     );
     reward.identify();
     if (reward.doPickUp(hero)) {
-      GLog.i(heroText('Hero.youNowHave', { item: reward.name() }));
+      GLog.i(() => heroText('Hero.youNowHave', { item: reward.name() }));
     } else {
       Dungeon.level.drop(reward, wandmaker.pos).dropped();
     }
 
-    wandmaker.yell(t('Wandmaker.farewell', { hero: hero.className() }));
+    wandmaker.yell(() => t('Wandmaker.farewell', { hero: hero.className() }));
     wandmaker.destroy();
 
     wandmaker.sprite.die();

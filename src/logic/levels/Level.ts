@@ -647,7 +647,7 @@ export abstract class Level implements Bundlable {
     const terrain = at(this.map, cell);
     const secretTrap = SECRET_TRAPS.get(terrain);
     if (secretTrap !== undefined) {
-      GLog.i(t('Level.hiddenPlate'));
+      GLog.i(() => t('Level.hiddenPlate'));
     }
 
     const trap = secretTrap ?? TRAPS.get(terrain);

@@ -41,7 +41,7 @@ export class PhantomFish extends Item {
       notify({ kind: 'sound', name: Assets.SND_EAT });
       notify({ kind: 'sound', name: Assets.SND_MELD });
 
-      GLog.i(t('PhantomFish.invisible'));
+      GLog.i(() => t('PhantomFish.invisible'));
       Buff.affect(hero, Invisibility, Invisibility.DURATION);
 
       hero.spend(TIME_TO_EAT);

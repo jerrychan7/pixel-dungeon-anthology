@@ -99,7 +99,7 @@ export class Thief extends Mob {
       return false;
     }
 
-    GLog.w(t('Thief.stole', { name: this.name, item: item.name() }));
+    GLog.w(() => t('Thief.stole', { name: this.name, item: item.name() }));
 
     item.detachAll(hero.belongings.backpack);
     this.item = item;

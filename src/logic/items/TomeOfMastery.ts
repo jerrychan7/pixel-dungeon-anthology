@@ -62,7 +62,7 @@ export class TomeOfMastery extends Item {
     }
 
     if (hero.buff(Blindness) !== null) {
-      GLog.w(t('TomeOfMastery.blinded'));
+      GLog.w(() => t('TomeOfMastery.blinded'));
       return;
     }
 
@@ -158,11 +158,11 @@ export class TomeOfMastery extends Item {
     hero.sprite.burst('mastery', 12);
     // 原版在英文句子里把子职业名写成大写开头。别的语言按词条里的写法填进句中，再给整句转首字母
     // 大写；没译完的语言显示的是英文句子。
-    const title = HeroSubClass.title(way);
-    const chosen = t('TomeOfMastery.chosen', {
-      way: capitalizeInEnglish(title),
-    });
-    GLog.w(capitalizeShown(chosen));
+    GLog.w(() =>
+      capitalizeShown(
+        t('TomeOfMastery.chosen', { way: capitalizeInEnglish(HeroSubClass.title(way)) }),
+      ),
+    );
 
     if (way === HeroSubClass.BERSERKER && hero.HP <= hero.HT * Fury.LEVEL) {
       Buff.affect(hero, Fury);

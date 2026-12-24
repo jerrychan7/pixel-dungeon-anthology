@@ -45,7 +45,7 @@ export class Imp extends NPC {
   override act(): boolean {
     if (!ImpQuest.given && at(Dungeon.visible, this.pos)) {
       if (!this.seenBefore) {
-        this.yell(t('Imp.hey', { hero: Dungeon.hero.className() }));
+        this.yell(() => t('Imp.hey', { hero: Dungeon.hero.className() }));
       }
       this.seenBefore = true;
     } else {
@@ -135,7 +135,7 @@ export class Imp extends NPC {
   }
 
   flee(): void {
-    this.yell(t('Imp.cya', { hero: Dungeon.hero.className() }));
+    this.yell(() => t('Imp.cya', { hero: Dungeon.hero.className() }));
 
     this.destroy();
     this.sprite.die();
@@ -267,7 +267,7 @@ export class ImpQuest {
 
     reward.identify();
     if (reward.doPickUp(Dungeon.hero)) {
-      GLog.i(heroText('Hero.youNowHave', { item: reward.name() }));
+      GLog.i(() => heroText('Hero.youNowHave', { item: reward.name() }));
     } else {
       Dungeon.level.drop(reward, imp.pos).dropped();
     }

@@ -123,7 +123,7 @@ it('不能点的工具按钮和快捷栏格子，长按不做事也不算处理�
   expect(run).toHaveBeenCalledTimes(1);
 });
 
-it('换语言以后的句子另起一段，原来那段不动', () => {
+it('换语言以后写的句子不接在另一种语言的段落后面', () => {
   const one = () => 1;
   const english = appendMessage(EMPTY_LOG, { kind: 'info', text: 'first' }, one);
   setLanguage('ar');

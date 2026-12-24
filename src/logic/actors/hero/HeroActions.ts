@@ -170,14 +170,14 @@ function actPickUp(hero: Hero, action: HeroActionPickUp): boolean {
     // 露珠自己会报告。
     if (!(item instanceof Dewdrop)) {
       if (isImportant(item)) {
-        GLog.p(t('Hero.youNowHave', { item: item.name() }));
+        GLog.p(() => t('Hero.youNowHave', { item: item.name() }));
       } else {
-        GLog.i(t('Hero.youNowHave', { item: item.name() }));
+        GLog.i(() => t('Hero.youNowHave', { item: item.name() }));
       }
     }
 
     if (!heap.isEmpty()) {
-      GLog.i(t('Hero.somethingElse'));
+      GLog.i(() => t('Hero.somethingElse'));
     }
     hero.curAction = null;
   } else {
@@ -215,7 +215,7 @@ function actOpenChest(hero: Hero, action: HeroActionOpenChest): boolean {
     hero.theKey = hero.belongings.getKey(GoldenKey, Dungeon.depth);
 
     if (hero.theKey === null) {
-      GLog.w(t('Hero.lockedChest'));
+      GLog.w(() => t('Hero.lockedChest'));
       hero.becomeReady();
       return false;
     }
@@ -245,7 +245,7 @@ function actUnlock(hero: Hero, action: HeroActionUnlock): boolean {
   }
 
   if (hero.theKey === null) {
-    GLog.w(t('Hero.lockedDoor'));
+    GLog.w(() => t('Hero.lockedDoor'));
     hero.becomeReady();
   } else {
     hero.spend(Key.TIME_TO_UNLOCK);

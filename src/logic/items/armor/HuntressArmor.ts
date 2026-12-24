@@ -58,7 +58,7 @@ export class HuntressArmor extends ClassArmor {
     }
 
     if (this.targets === 0) {
-      GLog.w(t('HuntressArmor.noEnemies'));
+      GLog.w(() => t('HuntressArmor.noEnemies'));
       return;
     }
 
@@ -73,7 +73,7 @@ export class HuntressArmor extends ClassArmor {
     if (hero.heroClass === HeroClass.HUNTRESS) {
       return super.doEquip(hero);
     }
-    GLog.w(t('HuntressArmor.notHuntress'));
+    GLog.w(() => t('HuntressArmor.notHuntress'));
     return false;
   }
 

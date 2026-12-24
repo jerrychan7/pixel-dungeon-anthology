@@ -2,13 +2,13 @@
 // 一段占几行用一个看不见的同宽元素量。
 
 import { For, onSettled } from 'solid-js';
-import { logEntries, measureLogWith } from './log-store';
+import { logEntries, measureLogOnScreen } from './log-store';
 import './hud.css';
 
 export function GameLog() {
   let probe: HTMLParagraphElement | undefined;
   onSettled(() => {
-    measureLogWith((text) => {
+    return measureLogOnScreen((text) => {
       if (probe === undefined) {
         return 1;
       }
@@ -16,9 +16,6 @@ export function GameLog() {
       const line = Number.parseFloat(getComputedStyle(probe).lineHeight);
       return Math.max(1, Math.round(probe.offsetHeight / line));
     });
-    return () => {
-      measureLogWith(() => 1);
-    };
   });
   return (
     <div class="pd-log" role="log">

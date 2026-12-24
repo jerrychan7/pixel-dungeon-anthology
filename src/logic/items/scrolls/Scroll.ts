@@ -98,7 +98,7 @@ export abstract class Scroll extends Item {
         Item.curItem = present(this.detach(hero.belongings.backpack), '要读的卷轴');
         this.doRead();
       } else {
-        GLog.w(t('Scroll.blinded'));
+        GLog.w(() => t('Scroll.blinded'));
       }
     } else {
       super.execute(hero, action);

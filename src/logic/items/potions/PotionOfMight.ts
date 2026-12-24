@@ -22,7 +22,7 @@ export class PotionOfMight extends PotionOfStrength {
     hero.HT += 5;
     hero.HP += 5;
     hero.sprite.showStatus('positive', t('PotionOfMight.status'));
-    GLog.p(t('PotionOfMight.apply'));
+    GLog.p(() => t('PotionOfMight.apply'));
 
     Badges.validateStrengthAttained();
   }

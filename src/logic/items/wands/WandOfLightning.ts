@@ -33,7 +33,7 @@ export class WandOfLightning extends Wand {
   protected override onZap(_cell: number): void {
     if (!Item.curUser.isAlive()) {
       Dungeon.fail(killedByWand(this, Dungeon.depth));
-      GLog.n(t('WandOfLightning.killed'));
+      GLog.n(() => t('WandOfLightning.killed'));
     }
   }
 

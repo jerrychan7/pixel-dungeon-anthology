@@ -178,7 +178,7 @@ export class Blacksmith extends NPC {
       equipable(first).doUnequip(hero, true);
     }
     first.upgrade();
-    GLog.p(t('Blacksmith.looksBetter', { item: first.name() }));
+    GLog.p(() => t('Blacksmith.looksBetter', { item: first.name() }));
     hero.spendAndNext(2);
     Badges.validateItemLevelAquired(first);
 
@@ -301,7 +301,7 @@ export class BlacksmithQuest {
     const { hero } = Dungeon;
     const pick = new Pickaxe();
     if (pick.doPickUp(hero)) {
-      GLog.i(heroText('Hero.youNowHave', { item: pick.name() }));
+      GLog.i(() => heroText('Hero.youNowHave', { item: pick.name() }));
     } else {
       Dungeon.level.drop(pick, hero.pos).dropped();
     }

@@ -79,7 +79,7 @@ test('统计和日志的监听者也清掉', () => {
   Statistics.deepestFloor = 5;
   Statistics.completedWithNoKilling = true;
   reset();
-  GLog.i('x');
+  GLog.i(() => 'x');
   expect(lines).toEqual([]);
   expect(Statistics.deepestFloor).toBe(0);
   expect(Statistics.completedWithNoKilling).toBe(false);

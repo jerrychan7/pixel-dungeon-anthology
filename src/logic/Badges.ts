@@ -72,16 +72,16 @@ function displayBadge(badge: Badge | null): void {
 
   if (globalBadges().has(badge)) {
     if (!Badge.meta(badge)) {
-      GLog.h(t('Badges.endorsed', { badge: Badge.description(badge) }));
+      GLog.h(() => t('Badges.endorsed', { badge: Badge.description(badge) }));
     }
   } else {
     globalBadges().add(badge);
     saveNeeded = true;
 
     if (Badge.meta(badge)) {
-      GLog.h(t('Badges.newSuper', { badge: Badge.description(badge) }));
+      GLog.h(() => t('Badges.newSuper', { badge: Badge.description(badge) }));
     } else {
-      GLog.h(t('Badges.new', { badge: Badge.description(badge) }));
+      GLog.h(() => t('Badges.new', { badge: Badge.description(badge) }));
     }
     notify({ kind: 'badge', badge });
   }

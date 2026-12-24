@@ -24,7 +24,7 @@ export class PotionOfStrength extends Potion {
 
     hero.STRValue += 1;
     hero.sprite.showStatus('positive', t('PotionOfStrength.status'));
-    GLog.p(t('PotionOfStrength.apply'));
+    GLog.p(() => t('PotionOfStrength.apply'));
 
     Badges.validateStrengthAttained();
   }

@@ -185,7 +185,7 @@ export abstract class Potion extends Item {
 
   shatter(cell: number): void {
     if (at(Dungeon.visible, cell)) {
-      GLog.i(t('Potion.shatter', { color: this.color() }));
+      GLog.i(() => t('Potion.shatter', { color: this.color() }));
       notify({ kind: 'sound', name: Assets.SND_SHATTER });
       this.splash(cell);
     }

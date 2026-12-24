@@ -273,21 +273,21 @@ function welcome(): void {
   const { depth, level } = Dungeon;
 
   if (depth < Statistics.deepestFloor) {
-    GLog.h(t('LevelChange.welcomeBack', { depth }));
+    GLog.h(() => t('LevelChange.welcomeBack', { depth }));
   } else {
-    GLog.h(t('LevelChange.welcome', { depth }));
+    GLog.h(() => t('LevelChange.welcome', { depth }));
     notify({ kind: 'sound', name: Assets.SND_DESCEND });
   }
 
   switch (level.feeling) {
     case 'CHASM':
-      GLog.w(t('LevelChange.chasm'));
+      GLog.w(() => t('LevelChange.chasm'));
       break;
     case 'WATER':
-      GLog.w(t('LevelChange.water'));
+      GLog.w(() => t('LevelChange.water'));
       break;
     case 'GRASS':
-      GLog.w(t('LevelChange.grass'));
+      GLog.w(() => t('LevelChange.grass'));
       break;
     case 'NONE':
       break;
@@ -295,11 +295,11 @@ function welcome(): void {
 
   // 只要是这种关卡就取一次随机数，读档出来的暗门数是 0 也取。
   if (level instanceof RegularLevel && level.secretDoors > Random.IntRange(3, 4)) {
-    GLog.w(t('LevelChange.secrets'));
+    GLog.w(() => t('LevelChange.secrets'));
   }
 
   if (Dungeon.nightMode && !Dungeon.bossLevel()) {
-    GLog.w(t('LevelChange.nightMode'));
+    GLog.w(() => t('LevelChange.nightMode'));
   }
 }
 

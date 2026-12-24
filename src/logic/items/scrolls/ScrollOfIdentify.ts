@@ -22,7 +22,7 @@ export class ScrollOfIdentify extends InventoryScroll {
     notify({ kind: 'identified', at: { char: Item.curUser.sprite.ref, part: 'above' } });
 
     item.identify();
-    GLog.i(t('ScrollOfIdentify.itIs', { item: item.toString() }));
+    GLog.i(() => t('ScrollOfIdentify.itIs', { item: item.toString() }));
 
     Badges.validateItemLevelAquired(item);
   }
