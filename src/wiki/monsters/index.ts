@@ -1,14 +1,16 @@
 import { defineCategory } from '../core/category';
-import { toHtml } from '../core/html';
+import { collect } from './collect';
 import { draft } from './draft';
+import { render } from './render';
 import { sites } from './sites';
 
 export const monsters = defineCategory({
   name: 'monsters',
   pages: ['monsters'],
-  implemented: false,
+  implemented: true,
   draft,
   sites,
-  collect: () => null,
-  render: () => toHtml(''),
+  collect,
+  shared: ({ drops, buffSources }) => ({ drops, buffSources }),
+  render: (_page, data, ctx) => render(data, ctx),
 });

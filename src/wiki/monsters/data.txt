@@ -1,0 +1,4380 @@
+{
+  "monsters": [
+    {
+      "hitsYou": 0.6875,
+      "youHit": 0.85,
+      "id": "actors.mobs.Rat",
+      "health": 8,
+      "armor": 1,
+      "experience": 1,
+      "speed": 1,
+      "flying": false,
+      "resistances": [],
+      "immunities": [],
+      "damage": {
+        "min": 1,
+        "max": 5
+      },
+      "attackTime": 1,
+      "maxLevel": 5,
+      "reference": 1,
+      "floors": [
+        {
+          "depth": 1,
+          "chance": 1
+        },
+        {
+          "depth": 2,
+          "chance": 0.5
+        },
+        {
+          "depth": 3,
+          "chance": 0.24876
+        },
+        {
+          "depth": 4,
+          "chance": 0.16556
+        }
+      ],
+      "variantOf": null,
+      "variantChance": null,
+      "loot": []
+    },
+    {
+      "hitsYou": 0.6875,
+      "youHit": 0.85,
+      "inflicts": [
+        {
+          "buff": "actors.buffs.Bleeding",
+          "chance": 0.5,
+          "turns": null,
+          "asStrongAsHit": true
+        }
+      ],
+      "id": "actors.mobs.Albino",
+      "health": 15,
+      "armor": 1,
+      "experience": 1,
+      "speed": 1,
+      "flying": false,
+      "resistances": [],
+      "immunities": [],
+      "damage": {
+        "min": 1,
+        "max": 5
+      },
+      "attackTime": 1,
+      "maxLevel": 5,
+      "reference": 1,
+      "floors": [
+        {
+          "depth": 1,
+          "chance": 0.03333
+        },
+        {
+          "depth": 2,
+          "chance": 0.01667
+        },
+        {
+          "depth": 3,
+          "chance": 0.00829
+        },
+        {
+          "depth": 4,
+          "chance": 0.00552
+        }
+      ],
+      "variantOf": "actors.mobs.Rat",
+      "variantChance": 0.03333,
+      "loot": []
+    },
+    {
+      "hitsYou": 0.72727,
+      "youHit": 0.81818,
+      "id": "actors.mobs.Gnoll",
+      "health": 12,
+      "armor": 2,
+      "experience": 2,
+      "speed": 1,
+      "flying": false,
+      "resistances": [],
+      "immunities": [],
+      "damage": {
+        "min": 2,
+        "max": 5
+      },
+      "attackTime": 1,
+      "maxLevel": 8,
+      "reference": 2,
+      "floors": [
+        {
+          "depth": 2,
+          "chance": 0.5
+        },
+        {
+          "depth": 3,
+          "chance": 0.49751
+        },
+        {
+          "depth": 4,
+          "chance": 0.33113
+        },
+        {
+          "depth": 8,
+          "chance": 0.12469
+        }
+      ],
+      "variantOf": null,
+      "variantChance": null,
+      "loot": [
+        {
+          "item": "items.Gold",
+          "chance": 0.5,
+          "sampled": false,
+          "quantity": {
+            "min": 40,
+            "max": 199
+          }
+        }
+      ]
+    },
+    {
+      "hitsYou": 0.70833,
+      "youHit": 0.79167,
+      "id": "actors.mobs.Crab",
+      "health": 15,
+      "armor": 4,
+      "experience": 3,
+      "speed": 2,
+      "flying": false,
+      "resistances": [],
+      "immunities": [],
+      "damage": {
+        "min": 3,
+        "max": 6
+      },
+      "attackTime": 1,
+      "maxLevel": 9,
+      "reference": 3,
+      "floors": [
+        {
+          "depth": 3,
+          "chance": 0.24876
+        },
+        {
+          "depth": 4,
+          "chance": 0.49669
+        }
+      ],
+      "variantOf": null,
+      "variantChance": null,
+      "loot": [
+        {
+          "item": "items.food.MysteryMeat",
+          "chance": 0.167,
+          "sampled": false,
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "hitsYou": 0.70833,
+      "youHit": 0.79167,
+      "splits": 2,
+      "byGeneration": [
+        {
+          "generation": 0,
+          "chance": 0.2
+        },
+        {
+          "generation": 1,
+          "chance": 0.1
+        },
+        {
+          "generation": 2,
+          "chance": 0.06667
+        },
+        {
+          "generation": 3,
+          "chance": 0.05
+        },
+        {
+          "generation": 4,
+          "chance": 0.04
+        }
+      ],
+      "id": "actors.mobs.Swarm",
+      "health": 80,
+      "armor": 0,
+      "experience": 1,
+      "speed": 1,
+      "flying": true,
+      "resistances": [],
+      "immunities": [],
+      "damage": {
+        "min": 1,
+        "max": 4
+      },
+      "attackTime": 1,
+      "maxLevel": 10,
+      "reference": 3,
+      "floors": [
+        {
+          "depth": 3,
+          "chance": 0.00498
+        },
+        {
+          "depth": 4,
+          "chance": 0.00331
+        },
+        {
+          "depth": 6,
+          "chance": 0.13889
+        },
+        {
+          "depth": 7,
+          "chance": 0.16667
+        },
+        {
+          "depth": 8,
+          "chance": 0.12469
+        },
+        {
+          "depth": 9,
+          "chance": 0.12453
+        }
+      ],
+      "variantOf": null,
+      "variantChance": null,
+      "loot": [
+        {
+          "item": "items.potions.PotionOfHealing",
+          "chance": 0.2,
+          "sampled": false,
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "hitsYou": 0.66667,
+      "youHit": 0.65385,
+      "explosion": {
+        "min": 3,
+        "max": 8
+      },
+      "id": "actors.mobs.Skeleton",
+      "health": 25,
+      "armor": 5,
+      "experience": 5,
+      "speed": 1,
+      "flying": false,
+      "resistances": [],
+      "immunities": [
+        "items.weapon.enchantments.Death"
+      ],
+      "damage": {
+        "min": 3,
+        "max": 8
+      },
+      "attackTime": 1,
+      "maxLevel": 10,
+      "reference": 4,
+      "floors": [
+        {
+          "depth": 4,
+          "chance": 0.00166
+        },
+        {
+          "depth": 6,
+          "chance": 0.55556
+        },
+        {
+          "depth": 7,
+          "chance": 0.5
+        },
+        {
+          "depth": 8,
+          "chance": 0.37406
+        },
+        {
+          "depth": 9,
+          "chance": 0.3736
+        }
+      ],
+      "variantOf": null,
+      "variantChance": null,
+      "loot": [
+        {
+          "item": "items.weapon.melee.Quarterstaff",
+          "chance": 0.0249,
+          "sampled": true,
+          "quantity": null
+        },
+        {
+          "item": "items.weapon.missiles.Shuriken",
+          "chance": 0.0247,
+          "sampled": true,
+          "quantity": null
+        },
+        {
+          "item": "items.weapon.melee.Spear",
+          "chance": 0.0233,
+          "sampled": true,
+          "quantity": null
+        },
+        {
+          "item": "items.weapon.missiles.CurareDart",
+          "chance": 0.01745,
+          "sampled": true,
+          "quantity": null
+        },
+        {
+          "item": "items.weapon.melee.Sword",
+          "chance": 0.0173,
+          "sampled": true,
+          "quantity": null
+        },
+        {
+          "item": "items.weapon.melee.Mace",
+          "chance": 0.01635,
+          "sampled": true,
+          "quantity": null
+        },
+        {
+          "item": "items.weapon.missiles.IncendiaryDart",
+          "chance": 0.0159,
+          "sampled": true,
+          "quantity": null
+        },
+        {
+          "item": "items.weapon.melee.Knuckles",
+          "chance": 0.0152,
+          "sampled": true,
+          "quantity": null
+        },
+        {
+          "item": "items.weapon.melee.Dagger",
+          "chance": 0.01385,
+          "sampled": true,
+          "quantity": null
+        },
+        {
+          "item": "items.weapon.missiles.Javelin",
+          "chance": 0.01235,
+          "sampled": true,
+          "quantity": null
+        },
+        {
+          "item": "items.weapon.melee.Longsword",
+          "chance": 0.0084,
+          "sampled": true,
+          "quantity": null
+        },
+        {
+          "item": "items.weapon.melee.BattleAxe",
+          "chance": 0.0068,
+          "sampled": true,
+          "quantity": null
+        },
+        {
+          "item": "items.weapon.missiles.Tamahawk",
+          "chance": 0.00465,
+          "sampled": true,
+          "quantity": null
+        },
+        {
+          "item": "items.weapon.melee.Glaive",
+          "chance": 0.00175,
+          "sampled": true,
+          "quantity": null
+        },
+        {
+          "item": "items.weapon.melee.WarHammer",
+          "chance": 0.0013,
+          "sampled": true,
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "hitsYou": 0.66667,
+      "youHit": 0.53846,
+      "inflicts": [],
+      "gold": 1,
+      "id": "actors.mobs.Thief",
+      "health": 20,
+      "armor": 3,
+      "experience": 5,
+      "speed": 1,
+      "flying": false,
+      "resistances": [],
+      "immunities": [],
+      "damage": {
+        "min": 1,
+        "max": 7
+      },
+      "attackTime": 0.5,
+      "maxLevel": 10,
+      "reference": 4,
+      "floors": [
+        {
+          "depth": 4,
+          "chance": 0.00166
+        },
+        {
+          "depth": 6,
+          "chance": 0.27778
+        },
+        {
+          "depth": 7,
+          "chance": 0.16667
+        },
+        {
+          "depth": 8,
+          "chance": 0.12469
+        },
+        {
+          "depth": 9,
+          "chance": 0.12453
+        }
+      ],
+      "variantOf": null,
+      "variantChance": null,
+      "loot": [
+        {
+          "item": "items.rings.RingOfHaggler",
+          "chance": 0.01,
+          "sampled": false,
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "hitsYou": 0.66667,
+      "youHit": 0.53846,
+      "inflicts": [
+        {
+          "buff": "actors.buffs.Blindness",
+          "chance": 1,
+          "turns": {
+            "min": 5,
+            "max": 11
+          },
+          "asStrongAsHit": false
+        }
+      ],
+      "gold": 1,
+      "id": "actors.mobs.Bandit",
+      "health": 20,
+      "armor": 3,
+      "experience": 5,
+      "speed": 1,
+      "flying": false,
+      "resistances": [],
+      "immunities": [],
+      "damage": {
+        "min": 1,
+        "max": 7
+      },
+      "attackTime": 0.5,
+      "maxLevel": 10,
+      "reference": 4,
+      "floors": [
+        {
+          "depth": 4,
+          "chance": 0.00006
+        },
+        {
+          "depth": 6,
+          "chance": 0.00926
+        },
+        {
+          "depth": 7,
+          "chance": 0.00556
+        },
+        {
+          "depth": 8,
+          "chance": 0.00416
+        },
+        {
+          "depth": 9,
+          "chance": 0.00415
+        }
+      ],
+      "variantOf": "actors.mobs.Thief",
+      "variantChance": 0.03333,
+      "loot": [
+        {
+          "item": "items.rings.RingOfHaggler",
+          "chance": 0.01,
+          "sampled": false,
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "hitsYou": 0.54545,
+      "youHit": 0.73333,
+      "zap": {
+        "damage": {
+          "min": 2,
+          "max": 11
+        },
+        "wetDamage": {
+          "min": 3,
+          "max": 16
+        },
+        "attackTime": 2,
+        "hitsYou": 0.77273
+      },
+      "id": "actors.mobs.Shaman",
+      "health": 18,
+      "armor": 4,
+      "experience": 6,
+      "speed": 1,
+      "flying": false,
+      "resistances": [
+        "Electricity"
+      ],
+      "immunities": [],
+      "damage": {
+        "min": 2,
+        "max": 6
+      },
+      "attackTime": 1,
+      "maxLevel": 14,
+      "reference": 6,
+      "floors": [
+        {
+          "depth": 6,
+          "chance": 0.02778
+        },
+        {
+          "depth": 7,
+          "chance": 0.16667
+        },
+        {
+          "depth": 8,
+          "chance": 0.24938
+        },
+        {
+          "depth": 9,
+          "chance": 0.3736
+        },
+        {
+          "depth": 13,
+          "chance": 0.16611
+        },
+        {
+          "depth": 14,
+          "chance": 0.11074
+        }
+      ],
+      "variantOf": null,
+      "variantChance": null,
+      "loot": [
+        {
+          "item": "items.scrolls.ScrollOfIdentify",
+          "chance": 0.08319,
+          "sampled": false,
+          "quantity": null
+        },
+        {
+          "item": "items.scrolls.ScrollOfTeleportation",
+          "chance": 0.02773,
+          "sampled": false,
+          "quantity": null
+        },
+        {
+          "item": "items.scrolls.ScrollOfRemoveCurse",
+          "chance": 0.0416,
+          "sampled": false,
+          "quantity": null
+        },
+        {
+          "item": "items.scrolls.ScrollOfRecharging",
+          "chance": 0.02773,
+          "sampled": false,
+          "quantity": null
+        },
+        {
+          "item": "items.scrolls.ScrollOfMagicMapping",
+          "chance": 0.0416,
+          "sampled": false,
+          "quantity": null
+        },
+        {
+          "item": "items.scrolls.ScrollOfChallenge",
+          "chance": 0.03328,
+          "sampled": false,
+          "quantity": null
+        },
+        {
+          "item": "items.scrolls.ScrollOfTerror",
+          "chance": 0.02218,
+          "sampled": false,
+          "quantity": null
+        },
+        {
+          "item": "items.scrolls.ScrollOfLullaby",
+          "chance": 0.02218,
+          "sampled": false,
+          "quantity": null
+        },
+        {
+          "item": "items.scrolls.ScrollOfPsionicBlast",
+          "chance": 0.01109,
+          "sampled": false,
+          "quantity": null
+        },
+        {
+          "item": "items.scrolls.ScrollOfMirrorImage",
+          "chance": 0.01664,
+          "sampled": false,
+          "quantity": null
+        },
+        {
+          "item": "items.scrolls.ScrollOfEnchantment",
+          "chance": 0.00277,
+          "sampled": false,
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "hitsYou": 0.625,
+      "youHit": 0.55882,
+      "id": "actors.mobs.Bat",
+      "health": 30,
+      "armor": 4,
+      "experience": 7,
+      "speed": 2,
+      "flying": true,
+      "resistances": [
+        "items.weapon.enchantments.Leech"
+      ],
+      "immunities": [],
+      "damage": {
+        "min": 6,
+        "max": 12
+      },
+      "attackTime": 1,
+      "maxLevel": 15,
+      "reference": 8,
+      "floors": [
+        {
+          "depth": 8,
+          "chance": 0.00249
+        },
+        {
+          "depth": 9,
+          "chance": 0.00249
+        },
+        {
+          "depth": 11,
+          "chance": 0.83333
+        },
+        {
+          "depth": 12,
+          "chance": 0.45455
+        },
+        {
+          "depth": 13,
+          "chance": 0.16611
+        },
+        {
+          "depth": 14,
+          "chance": 0.11074
+        }
+      ],
+      "variantOf": null,
+      "variantChance": null,
+      "loot": [
+        {
+          "item": "items.potions.PotionOfHealing",
+          "chance": 0.125,
+          "sampled": false,
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "hitsYou": 0.675,
+      "youHit": 0.58333,
+      "enraged": {
+        "below": 10,
+        "damage": {
+          "min": 10,
+          "max": 40
+        }
+      },
+      "id": "actors.mobs.Brute",
+      "health": 40,
+      "armor": 8,
+      "experience": 8,
+      "speed": 1,
+      "flying": false,
+      "resistances": [],
+      "immunities": [
+        "actors.buffs.Terror"
+      ],
+      "damage": {
+        "min": 8,
+        "max": 18
+      },
+      "attackTime": 1,
+      "maxLevel": 15,
+      "reference": 9,
+      "floors": [
+        {
+          "depth": 9,
+          "chance": 0.00125
+        },
+        {
+          "depth": 11,
+          "chance": 0.16667
+        },
+        {
+          "depth": 12,
+          "chance": 0.45455
+        },
+        {
+          "depth": 13,
+          "chance": 0.49834
+        },
+        {
+          "depth": 14,
+          "chance": 0.33223
+        }
+      ],
+      "variantOf": null,
+      "variantChance": null,
+      "loot": [
+        {
+          "item": "items.Gold",
+          "chance": 0.5,
+          "sampled": false,
+          "quantity": {
+            "min": 110,
+            "max": 319
+          }
+        }
+      ]
+    },
+    {
+      "hitsYou": 0.675,
+      "youHit": 0.45,
+      "enraged": {
+        "below": 10,
+        "damage": {
+          "min": 10,
+          "max": 40
+        }
+      },
+      "id": "actors.mobs.Shielded",
+      "health": 40,
+      "armor": 10,
+      "experience": 8,
+      "speed": 1,
+      "flying": false,
+      "resistances": [],
+      "immunities": [
+        "actors.buffs.Terror"
+      ],
+      "damage": {
+        "min": 8,
+        "max": 18
+      },
+      "attackTime": 1,
+      "maxLevel": 15,
+      "reference": 9,
+      "floors": [
+        {
+          "depth": 9,
+          "chance": 0.00004
+        },
+        {
+          "depth": 11,
+          "chance": 0.00556
+        },
+        {
+          "depth": 12,
+          "chance": 0.01515
+        },
+        {
+          "depth": 13,
+          "chance": 0.01661
+        },
+        {
+          "depth": 14,
+          "chance": 0.01107
+        }
+      ],
+      "variantOf": "actors.mobs.Brute",
+      "variantChance": 0.03333,
+      "loot": [
+        {
+          "item": "items.Gold",
+          "chance": 0.5,
+          "sampled": false,
+          "quantity": {
+            "min": 110,
+            "max": 319
+          }
+        }
+      ]
+    },
+    {
+      "hitsYou": 0.6,
+      "youHit": 0.66667,
+      "inflicts": [
+        {
+          "buff": "actors.buffs.Poison",
+          "chance": 0.5,
+          "turns": {
+            "min": 7,
+            "max": 8
+          },
+          "asStrongAsHit": false
+        }
+      ],
+      "id": "actors.mobs.Spinner",
+      "health": 50,
+      "armor": 6,
+      "experience": 9,
+      "speed": 1,
+      "flying": false,
+      "resistances": [
+        "actors.buffs.Poison"
+      ],
+      "immunities": [
+        "actors.buffs.Roots"
+      ],
+      "damage": {
+        "min": 12,
+        "max": 16
+      },
+      "attackTime": 1,
+      "maxLevel": 16,
+      "reference": 12,
+      "floors": [
+        {
+          "depth": 12,
+          "chance": 0.09091
+        },
+        {
+          "depth": 13,
+          "chance": 0.16611
+        },
+        {
+          "depth": 14,
+          "chance": 0.44297
+        }
+      ],
+      "variantOf": null,
+      "variantChance": null,
+      "loot": [
+        {
+          "item": "items.food.MysteryMeat",
+          "chance": 0.125,
+          "sampled": false,
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "hitsYou": 0.66,
+      "youHit": 0.54545,
+      "inflicts": [
+        {
+          "buff": "actors.buffs.Burning",
+          "chance": 0.5,
+          "turns": {
+            "min": 8,
+            "max": 8
+          },
+          "asStrongAsHit": false
+        }
+      ],
+      "frostDamage": {
+        "min": 1,
+        "max": 43
+      },
+      "id": "actors.mobs.Elemental",
+      "health": 65,
+      "armor": 5,
+      "experience": 10,
+      "speed": 1,
+      "flying": true,
+      "resistances": [],
+      "immunities": [
+        "actors.buffs.Burning",
+        "items.weapon.enchantments.Fire",
+        "items.wands.WandOfFirebolt",
+        "items.scrolls.ScrollOfPsionicBlast"
+      ],
+      "damage": {
+        "min": 16,
+        "max": 20
+      },
+      "attackTime": 1,
+      "maxLevel": 20,
+      "reference": 13,
+      "floors": [
+        {
+          "depth": 13,
+          "chance": 0.00332
+        },
+        {
+          "depth": 14,
+          "chance": 0.00221
+        },
+        {
+          "depth": 16,
+          "chance": 0.45455
+        },
+        {
+          "depth": 17,
+          "chance": 0.33333
+        },
+        {
+          "depth": 18,
+          "chance": 0.2
+        },
+        {
+          "depth": 19,
+          "chance": 0.14245
+        }
+      ],
+      "variantOf": null,
+      "variantChance": null,
+      "loot": [
+        {
+          "item": "items.potions.PotionOfLiquidFlame",
+          "chance": 0.1,
+          "sampled": false,
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "hitsYou": 0.7,
+      "youHit": 0.38333,
+      "disarm": 0.16667,
+      "id": "actors.mobs.Monk",
+      "health": 70,
+      "armor": 2,
+      "experience": 11,
+      "speed": 1,
+      "flying": false,
+      "resistances": [],
+      "immunities": [
+        "actors.buffs.Amok",
+        "actors.buffs.Terror"
+      ],
+      "damage": {
+        "min": 12,
+        "max": 16
+      },
+      "attackTime": 0.5,
+      "maxLevel": 21,
+      "reference": 14,
+      "floors": [
+        {
+          "depth": 14,
+          "chance": 0.00111
+        },
+        {
+          "depth": 16,
+          "chance": 0.09091
+        },
+        {
+          "depth": 17,
+          "chance": 0.33333
+        },
+        {
+          "depth": 18,
+          "chance": 0.4
+        },
+        {
+          "depth": 19,
+          "chance": 0.2849
+        }
+      ],
+      "variantOf": null,
+      "variantChance": null,
+      "loot": [
+        {
+          "item": "items.food.Food",
+          "chance": 0.083,
+          "sampled": false,
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "hitsYou": 0.7,
+      "youHit": 0.38333,
+      "inflicts": [
+        {
+          "buff": "actors.buffs.Paralysis",
+          "chance": 0.1,
+          "turns": {
+            "min": 1.1,
+            "max": 1.1
+          },
+          "asStrongAsHit": false
+        }
+      ],
+      "disarm": 0.16667,
+      "id": "actors.mobs.Senior",
+      "health": 70,
+      "armor": 2,
+      "experience": 11,
+      "speed": 1,
+      "flying": false,
+      "resistances": [],
+      "immunities": [
+        "actors.buffs.Amok",
+        "actors.buffs.Terror"
+      ],
+      "damage": {
+        "min": 12,
+        "max": 20
+      },
+      "attackTime": 0.5,
+      "maxLevel": 21,
+      "reference": 14,
+      "floors": [
+        {
+          "depth": 14,
+          "chance": 0.00004
+        },
+        {
+          "depth": 16,
+          "chance": 0.00303
+        },
+        {
+          "depth": 17,
+          "chance": 0.01111
+        },
+        {
+          "depth": 18,
+          "chance": 0.01333
+        },
+        {
+          "depth": 19,
+          "chance": 0.0095
+        }
+      ],
+      "variantOf": "actors.mobs.Monk",
+      "variantChance": 0.03333,
+      "loot": [
+        {
+          "item": "items.food.Food",
+          "chance": 0.083,
+          "sampled": false,
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "hitsYou": 0.6,
+      "youHit": 0.64,
+      "zap": {
+        "damage": {
+          "min": 12,
+          "max": 17
+        },
+        "wetDamage": null,
+        "attackTime": 1,
+        "hitsYou": 0.8
+      },
+      "inflicts": [
+        {
+          "buff": "actors.buffs.Weakness",
+          "chance": 0.5,
+          "turns": {
+            "min": 40,
+            "max": 40
+          },
+          "asStrongAsHit": false
+        }
+      ],
+      "id": "actors.mobs.Warlock",
+      "health": 70,
+      "armor": 8,
+      "experience": 11,
+      "speed": 1,
+      "flying": false,
+      "resistances": [
+        "items.weapon.enchantments.Death"
+      ],
+      "immunities": [],
+      "damage": {
+        "min": 12,
+        "max": 20
+      },
+      "attackTime": 1,
+      "maxLevel": 21,
+      "reference": 16,
+      "floors": [
+        {
+          "depth": 16,
+          "chance": 0.45455
+        },
+        {
+          "depth": 17,
+          "chance": 0.33333
+        },
+        {
+          "depth": 18,
+          "chance": 0.2
+        },
+        {
+          "depth": 19,
+          "chance": 0.14245
+        }
+      ],
+      "variantOf": null,
+      "variantChance": null,
+      "loot": [
+        {
+          "item": "items.potions.PotionOfHealing",
+          "chance": 0.24735,
+          "sampled": false,
+          "quantity": null
+        },
+        {
+          "item": "items.potions.PotionOfExperience",
+          "chance": 0.02199,
+          "sampled": false,
+          "quantity": null
+        },
+        {
+          "item": "items.potions.PotionOfToxicGas",
+          "chance": 0.08245,
+          "sampled": false,
+          "quantity": null
+        },
+        {
+          "item": "items.potions.PotionOfParalyticGas",
+          "chance": 0.05497,
+          "sampled": false,
+          "quantity": null
+        },
+        {
+          "item": "items.potions.PotionOfLiquidFlame",
+          "chance": 0.08245,
+          "sampled": false,
+          "quantity": null
+        },
+        {
+          "item": "items.potions.PotionOfLevitation",
+          "chance": 0.05497,
+          "sampled": false,
+          "quantity": null
+        },
+        {
+          "item": "items.potions.PotionOfMindVision",
+          "chance": 0.10993,
+          "sampled": false,
+          "quantity": null
+        },
+        {
+          "item": "items.potions.PotionOfPurity",
+          "chance": 0.06596,
+          "sampled": false,
+          "quantity": null
+        },
+        {
+          "item": "items.potions.PotionOfInvisibility",
+          "chance": 0.05497,
+          "sampled": false,
+          "quantity": null
+        },
+        {
+          "item": "items.potions.PotionOfFrost",
+          "chance": 0.05497,
+          "sampled": false,
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "hitsYou": 0.60714,
+      "youHit": 0.66667,
+      "id": "actors.mobs.Golem",
+      "health": 85,
+      "armor": 12,
+      "experience": 12,
+      "speed": 1,
+      "flying": false,
+      "resistances": [
+        "items.scrolls.ScrollOfPsionicBlast"
+      ],
+      "immunities": [
+        "actors.buffs.Amok",
+        "actors.buffs.Terror",
+        "Sleep"
+      ],
+      "damage": {
+        "min": 20,
+        "max": 40
+      },
+      "attackTime": 1.5,
+      "maxLevel": 22,
+      "reference": 18,
+      "floors": [
+        {
+          "depth": 18,
+          "chance": 0.2
+        },
+        {
+          "depth": 19,
+          "chance": 0.42735
+        }
+      ],
+      "variantOf": null,
+      "variantChance": null,
+      "loot": []
+    },
+    {
+      "hitsYou": 0.7125,
+      "youHit": 0.55357,
+      "inflicts": [
+        {
+          "buff": "actors.buffs.Charm",
+          "chance": 0.33333,
+          "turns": {
+            "min": 3,
+            "max": 7
+          },
+          "asStrongAsHit": false
+        }
+      ],
+      "id": "actors.mobs.Succubus",
+      "health": 80,
+      "armor": 10,
+      "experience": 12,
+      "speed": 1,
+      "flying": false,
+      "resistances": [
+        "items.weapon.enchantments.Leech"
+      ],
+      "immunities": [
+        "Sleep"
+      ],
+      "damage": {
+        "min": 15,
+        "max": 25
+      },
+      "attackTime": 1,
+      "maxLevel": 25,
+      "reference": 19,
+      "floors": [
+        {
+          "depth": 19,
+          "chance": 0.00285
+        },
+        {
+          "depth": 22,
+          "chance": 0.5
+        },
+        {
+          "depth": 23,
+          "chance": 0.25
+        },
+        {
+          "depth": 24,
+          "chance": 0.16667
+        }
+      ],
+      "variantOf": null,
+      "variantChance": null,
+      "loot": [
+        {
+          "item": "items.scrolls.ScrollOfLullaby",
+          "chance": 0.05,
+          "sampled": false,
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "hitsYou": 0.78333,
+      "youHit": 0.67742,
+      "zap": {
+        "damage": {
+          "min": 14,
+          "max": 20
+        },
+        "wetDamage": null,
+        "attackTime": 1.6,
+        "hitsYou": 0.78333
+      },
+      "id": "actors.mobs.Eye",
+      "health": 100,
+      "armor": 10,
+      "experience": 13,
+      "speed": 1,
+      "flying": true,
+      "resistances": [
+        "items.wands.WandOfDisintegration",
+        "items.weapon.enchantments.Death",
+        "items.weapon.enchantments.Leech"
+      ],
+      "immunities": [
+        "actors.buffs.Terror"
+      ],
+      "damage": null,
+      "attackTime": 1.6,
+      "maxLevel": 25,
+      "reference": 22,
+      "floors": [
+        {
+          "depth": 22,
+          "chance": 0.5
+        },
+        {
+          "depth": 23,
+          "chance": 0.5
+        },
+        {
+          "depth": 24,
+          "chance": 0.33333
+        }
+      ],
+      "variantOf": null,
+      "variantChance": null,
+      "loot": [
+        {
+          "item": "items.Dewdrop",
+          "chance": 0.5,
+          "sampled": false,
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "hitsYou": 0.625,
+      "youHit": 0.625,
+      "inflicts": [
+        {
+          "buff": "actors.buffs.Cripple",
+          "chance": 0.5,
+          "turns": {
+            "min": 10,
+            "max": 10
+          },
+          "asStrongAsHit": false
+        }
+      ],
+      "id": "actors.mobs.Scorpio",
+      "health": 95,
+      "armor": 16,
+      "experience": 14,
+      "speed": 1,
+      "flying": false,
+      "resistances": [
+        "items.weapon.enchantments.Leech",
+        "actors.buffs.Poison"
+      ],
+      "immunities": [],
+      "damage": {
+        "min": 20,
+        "max": 32
+      },
+      "attackTime": 1,
+      "maxLevel": 25,
+      "reference": 23,
+      "floors": [
+        {
+          "depth": 23,
+          "chance": 0.25
+        },
+        {
+          "depth": 24,
+          "chance": 0.5
+        }
+      ],
+      "variantOf": null,
+      "variantChance": null,
+      "loot": [
+        {
+          "item": "items.potions.PotionOfHealing",
+          "chance": 0.125,
+          "sampled": false,
+          "quantity": null
+        },
+        {
+          "item": "items.food.MysteryMeat",
+          "chance": 0.14583,
+          "sampled": false,
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "hitsYou": 0.625,
+      "youHit": 0.625,
+      "inflicts": [
+        {
+          "buff": "actors.buffs.Cripple",
+          "chance": 0.5,
+          "turns": {
+            "min": 10,
+            "max": 10
+          },
+          "asStrongAsHit": false
+        }
+      ],
+      "splash": {
+        "min": 0,
+        "max": 100
+      },
+      "id": "actors.mobs.Acidic",
+      "health": 95,
+      "armor": 16,
+      "experience": 14,
+      "speed": 1,
+      "flying": false,
+      "resistances": [
+        "items.weapon.enchantments.Leech",
+        "actors.buffs.Poison"
+      ],
+      "immunities": [],
+      "damage": {
+        "min": 20,
+        "max": 32
+      },
+      "attackTime": 1,
+      "maxLevel": 25,
+      "reference": 23,
+      "floors": [
+        {
+          "depth": 23,
+          "chance": 0.00833
+        },
+        {
+          "depth": 24,
+          "chance": 0.01667
+        }
+      ],
+      "variantOf": "actors.mobs.Scorpio",
+      "variantChance": 0.03333,
+      "loot": [
+        {
+          "item": "items.potions.PotionOfHealing",
+          "chance": 0.125,
+          "sampled": false,
+          "quantity": null
+        },
+        {
+          "item": "items.food.MysteryMeat",
+          "chance": 0.14583,
+          "sampled": false,
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "hitsYou": 0.75,
+      "youHit": 0.77273,
+      "id": "actors.mobs.FetidRat",
+      "health": 15,
+      "armor": 2,
+      "experience": 3,
+      "speed": 1,
+      "flying": false,
+      "resistances": [],
+      "immunities": [
+        "actors.buffs.Paralysis"
+      ],
+      "damage": {
+        "min": 2,
+        "max": 6
+      },
+      "attackTime": 1,
+      "maxLevel": 5,
+      "reference": 2,
+      "floors": [],
+      "variantOf": null,
+      "variantChance": null,
+      "loot": [
+        {
+          "item": "items.quest.RatSkull",
+          "chance": 1,
+          "sampled": false,
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "byDepth": [
+        {
+          "depth": 2,
+          "health": 16,
+          "armor": 1,
+          "experience": 3,
+          "damage": {
+            "min": 3,
+            "max": 5
+          },
+          "hitsYou": {
+            "min": 0.75,
+            "max": 0.75
+          },
+          "youHit": 0.45833
+        },
+        {
+          "depth": 3,
+          "health": 19,
+          "armor": 1,
+          "experience": 3,
+          "damage": {
+            "min": 3,
+            "max": 5
+          },
+          "hitsYou": {
+            "min": 0.73077,
+            "max": 0.73077
+          },
+          "youHit": 0.46154
+        },
+        {
+          "depth": 4,
+          "health": 22,
+          "armor": 1,
+          "experience": 3,
+          "damage": {
+            "min": 3,
+            "max": 5
+          },
+          "hitsYou": {
+            "min": 0.71429,
+            "max": 0.71429
+          },
+          "youHit": 0.46429
+        }
+      ],
+      "regeneration": 1,
+      "id": "actors.mobs.CursePersonification",
+      "health": 16,
+      "armor": 1,
+      "experience": 3,
+      "speed": 0.5,
+      "flying": true,
+      "resistances": [],
+      "immunities": [
+        "items.weapon.enchantments.Death",
+        "actors.buffs.Terror",
+        "actors.buffs.Paralysis",
+        "actors.buffs.Roots"
+      ],
+      "damage": {
+        "min": 3,
+        "max": 5
+      },
+      "attackTime": 1,
+      "maxLevel": 5,
+      "reference": null,
+      "floors": [],
+      "variantOf": null,
+      "variantChance": null,
+      "loot": []
+    },
+    {
+      "byDepth": [
+        {
+          "depth": 2,
+          "health": 20,
+          "armor": 0,
+          "experience": 2,
+          "damage": {
+            "min": 2,
+            "max": 5
+          },
+          "hitsYou": {
+            "min": 0.72727,
+            "max": 0.72727
+          },
+          "youHit": 0.77273
+        },
+        {
+          "depth": 3,
+          "health": 24,
+          "armor": 0,
+          "experience": 2,
+          "damage": {
+            "min": 2,
+            "max": 6
+          },
+          "hitsYou": {
+            "min": 0.70833,
+            "max": 0.70833
+          },
+          "youHit": 0.75
+        },
+        {
+          "depth": 4,
+          "health": 28,
+          "armor": 0,
+          "experience": 3,
+          "damage": {
+            "min": 2,
+            "max": 7
+          },
+          "hitsYou": {
+            "min": 0.69231,
+            "max": 0.69231
+          },
+          "youHit": 0.76923
+        },
+        {
+          "depth": 6,
+          "health": 36,
+          "armor": 0,
+          "experience": 4,
+          "damage": {
+            "min": 3,
+            "max": 9
+          },
+          "hitsYou": {
+            "min": 0.66667,
+            "max": 0.66667
+          },
+          "youHit": 0.76667
+        },
+        {
+          "depth": 7,
+          "health": 40,
+          "armor": 0,
+          "experience": 4,
+          "damage": {
+            "min": 4,
+            "max": 10
+          },
+          "hitsYou": {
+            "min": 0.65625,
+            "max": 0.65625
+          },
+          "youHit": 0.75
+        },
+        {
+          "depth": 8,
+          "health": 44,
+          "armor": 0,
+          "experience": 4,
+          "damage": {
+            "min": 4,
+            "max": 11
+          },
+          "hitsYou": {
+            "min": 0.64706,
+            "max": 0.64706
+          },
+          "youHit": 0.76471
+        },
+        {
+          "depth": 9,
+          "health": 48,
+          "armor": 0,
+          "experience": 5,
+          "damage": {
+            "min": 4,
+            "max": 12
+          },
+          "hitsYou": {
+            "min": 0.63889,
+            "max": 0.63889
+          },
+          "youHit": 0.75
+        },
+        {
+          "depth": 11,
+          "health": 56,
+          "armor": 0,
+          "experience": 6,
+          "damage": {
+            "min": 5,
+            "max": 14
+          },
+          "hitsYou": {
+            "min": 0.625,
+            "max": 0.625
+          },
+          "youHit": 0.75
+        },
+        {
+          "depth": 12,
+          "health": 60,
+          "armor": 0,
+          "experience": 6,
+          "damage": {
+            "min": 6,
+            "max": 15
+          },
+          "hitsYou": {
+            "min": 0.61905,
+            "max": 0.61905
+          },
+          "youHit": 0.7619
+        },
+        {
+          "depth": 13,
+          "health": 64,
+          "armor": 0,
+          "experience": 6,
+          "damage": {
+            "min": 6,
+            "max": 16
+          },
+          "hitsYou": {
+            "min": 0.61364,
+            "max": 0.61364
+          },
+          "youHit": 0.75
+        },
+        {
+          "depth": 14,
+          "health": 68,
+          "armor": 0,
+          "experience": 7,
+          "damage": {
+            "min": 6,
+            "max": 17
+          },
+          "hitsYou": {
+            "min": 0.6087,
+            "max": 0.6087
+          },
+          "youHit": 0.76087
+        },
+        {
+          "depth": 16,
+          "health": 76,
+          "armor": 0,
+          "experience": 8,
+          "damage": {
+            "min": 7,
+            "max": 19
+          },
+          "hitsYou": {
+            "min": 0.6,
+            "max": 0.6
+          },
+          "youHit": 0.76
+        },
+        {
+          "depth": 17,
+          "health": 80,
+          "armor": 0,
+          "experience": 8,
+          "damage": {
+            "min": 8,
+            "max": 20
+          },
+          "hitsYou": {
+            "min": 0.59615,
+            "max": 0.59615
+          },
+          "youHit": 0.75
+        },
+        {
+          "depth": 18,
+          "health": 84,
+          "armor": 0,
+          "experience": 8,
+          "damage": {
+            "min": 8,
+            "max": 21
+          },
+          "hitsYou": {
+            "min": 0.59259,
+            "max": 0.59259
+          },
+          "youHit": 0.75926
+        },
+        {
+          "depth": 19,
+          "health": 88,
+          "armor": 0,
+          "experience": 9,
+          "damage": {
+            "min": 8,
+            "max": 22
+          },
+          "hitsYou": {
+            "min": 0.58929,
+            "max": 0.58929
+          },
+          "youHit": 0.75
+        },
+        {
+          "depth": 22,
+          "health": 100,
+          "armor": 0,
+          "experience": 10,
+          "damage": {
+            "min": 10,
+            "max": 25
+          },
+          "hitsYou": {
+            "min": 0.58065,
+            "max": 0.58065
+          },
+          "youHit": 0.75806
+        },
+        {
+          "depth": 23,
+          "health": 104,
+          "armor": 0,
+          "experience": 10,
+          "damage": {
+            "min": 10,
+            "max": 26
+          },
+          "hitsYou": {
+            "min": 0.57813,
+            "max": 0.57813
+          },
+          "youHit": 0.75
+        },
+        {
+          "depth": 24,
+          "health": 108,
+          "armor": 0,
+          "experience": 11,
+          "damage": {
+            "min": 10,
+            "max": 27
+          },
+          "hitsYou": {
+            "min": 0.57576,
+            "max": 0.57576
+          },
+          "youHit": 0.75758
+        }
+      ],
+      "stolenGold": {
+        "chance": 0.33333,
+        "share": {
+          "min": 10,
+          "max": 50
+        }
+      },
+      "id": "actors.mobs.Mimic",
+      "health": 20,
+      "armor": 0,
+      "experience": 2,
+      "speed": 1,
+      "flying": false,
+      "resistances": [],
+      "immunities": [
+        "items.scrolls.ScrollOfPsionicBlast"
+      ],
+      "damage": {
+        "min": 2,
+        "max": 5
+      },
+      "attackTime": 1,
+      "maxLevel": 30,
+      "reference": null,
+      "floors": [],
+      "variantOf": null,
+      "variantChance": null,
+      "loot": []
+    },
+    {
+      "byDepth": [
+        {
+          "depth": 1,
+          "health": 20,
+          "armor": 1,
+          "experience": 0,
+          "damage": null,
+          "hitsYou": {
+            "min": 0.75,
+            "max": 0.79167
+          },
+          "youHit": 0.75
+        },
+        {
+          "depth": 2,
+          "health": 25,
+          "armor": 2,
+          "experience": 0,
+          "damage": null,
+          "hitsYou": {
+            "min": 0.72727,
+            "max": 0.76923
+          },
+          "youHit": 0.72727
+        },
+        {
+          "depth": 3,
+          "health": 30,
+          "armor": 3,
+          "experience": 0,
+          "damage": null,
+          "hitsYou": {
+            "min": 0.70833,
+            "max": 0.75
+          },
+          "youHit": 0.70833
+        },
+        {
+          "depth": 4,
+          "health": 35,
+          "armor": 4,
+          "experience": 0,
+          "damage": null,
+          "hitsYou": {
+            "min": 0.69231,
+            "max": 0.73333
+          },
+          "youHit": 0.69231
+        },
+        {
+          "depth": 6,
+          "health": 45,
+          "armor": 6,
+          "experience": 0,
+          "damage": null,
+          "hitsYou": {
+            "min": 0.66667,
+            "max": 0.72222
+          },
+          "youHit": 0.66667
+        },
+        {
+          "depth": 7,
+          "health": 50,
+          "armor": 7,
+          "experience": 0,
+          "damage": null,
+          "hitsYou": {
+            "min": 0.65625,
+            "max": 0.71053
+          },
+          "youHit": 0.65625
+        },
+        {
+          "depth": 8,
+          "health": 55,
+          "armor": 8,
+          "experience": 0,
+          "damage": null,
+          "hitsYou": {
+            "min": 0.64706,
+            "max": 0.7
+          },
+          "youHit": 0.64706
+        },
+        {
+          "depth": 9,
+          "health": 60,
+          "armor": 9,
+          "experience": 0,
+          "damage": null,
+          "hitsYou": {
+            "min": 0.63889,
+            "max": 0.69048
+          },
+          "youHit": 0.63889
+        },
+        {
+          "depth": 11,
+          "health": 70,
+          "armor": 11,
+          "experience": 0,
+          "damage": null,
+          "hitsYou": {
+            "min": 0.625,
+            "max": 0.6875
+          },
+          "youHit": 0.625
+        },
+        {
+          "depth": 12,
+          "health": 75,
+          "armor": 12,
+          "experience": 0,
+          "damage": null,
+          "hitsYou": {
+            "min": 0.61905,
+            "max": 0.68
+          },
+          "youHit": 0.61905
+        },
+        {
+          "depth": 13,
+          "health": 80,
+          "armor": 13,
+          "experience": 0,
+          "damage": null,
+          "hitsYou": {
+            "min": 0.61364,
+            "max": 0.67308
+          },
+          "youHit": 0.61364
+        },
+        {
+          "depth": 14,
+          "health": 85,
+          "armor": 14,
+          "experience": 0,
+          "damage": null,
+          "hitsYou": {
+            "min": 0.6087,
+            "max": 0.66667
+          },
+          "youHit": 0.6087
+        },
+        {
+          "depth": 16,
+          "health": 95,
+          "armor": 16,
+          "experience": 0,
+          "damage": null,
+          "hitsYou": {
+            "min": 0.6,
+            "max": 0.66667
+          },
+          "youHit": 0.6
+        },
+        {
+          "depth": 17,
+          "health": 100,
+          "armor": 17,
+          "experience": 0,
+          "damage": null,
+          "hitsYou": {
+            "min": 0.59615,
+            "max": 0.66129
+          },
+          "youHit": 0.59615
+        },
+        {
+          "depth": 18,
+          "health": 105,
+          "armor": 18,
+          "experience": 0,
+          "damage": null,
+          "hitsYou": {
+            "min": 0.59259,
+            "max": 0.65625
+          },
+          "youHit": 0.59259
+        },
+        {
+          "depth": 19,
+          "health": 110,
+          "armor": 19,
+          "experience": 0,
+          "damage": null,
+          "hitsYou": {
+            "min": 0.58929,
+            "max": 0.65152
+          },
+          "youHit": 0.58929
+        },
+        {
+          "depth": 22,
+          "health": 125,
+          "armor": 22,
+          "experience": 0,
+          "damage": null,
+          "hitsYou": {
+            "min": 0.58065,
+            "max": 0.64865
+          },
+          "youHit": 0.58065
+        },
+        {
+          "depth": 23,
+          "health": 130,
+          "armor": 23,
+          "experience": 0,
+          "damage": null,
+          "hitsYou": {
+            "min": 0.57813,
+            "max": 0.64474
+          },
+          "youHit": 0.57813
+        },
+        {
+          "depth": 24,
+          "health": 135,
+          "armor": 24,
+          "experience": 0,
+          "damage": null,
+          "hitsYou": {
+            "min": 0.57576,
+            "max": 0.64103
+          },
+          "youHit": 0.57576
+        }
+      ],
+      "weapons": [
+        {
+          "weapon": "items.weapon.melee.Mace",
+          "chance": 0.2032,
+          "damage": {
+            "min": 3,
+            "max": 12
+          },
+          "attackTime": 0.8,
+          "accuracy": 1
+        },
+        {
+          "weapon": "items.weapon.melee.Sword",
+          "chance": 0.1868,
+          "damage": {
+            "min": 3,
+            "max": 16
+          },
+          "attackTime": 1,
+          "accuracy": 1
+        },
+        {
+          "weapon": "items.weapon.melee.Longsword",
+          "chance": 0.1356,
+          "damage": {
+            "min": 4,
+            "max": 22
+          },
+          "attackTime": 1,
+          "accuracy": 1
+        },
+        {
+          "weapon": "items.weapon.melee.BattleAxe",
+          "chance": 0.1258,
+          "damage": {
+            "min": 4,
+            "max": 18
+          },
+          "attackTime": 1,
+          "accuracy": 1.2
+        },
+        {
+          "weapon": "items.weapon.melee.Quarterstaff",
+          "chance": 0.101,
+          "damage": {
+            "min": 2,
+            "max": 12
+          },
+          "attackTime": 1,
+          "accuracy": 1
+        },
+        {
+          "weapon": "items.weapon.melee.Spear",
+          "chance": 0.097,
+          "damage": {
+            "min": 2,
+            "max": 18
+          },
+          "attackTime": 1.5,
+          "accuracy": 1
+        },
+        {
+          "weapon": "items.weapon.melee.Glaive",
+          "chance": 0.051,
+          "damage": {
+            "min": 5,
+            "max": 30
+          },
+          "attackTime": 1,
+          "accuracy": 1
+        },
+        {
+          "weapon": "items.weapon.melee.WarHammer",
+          "chance": 0.0442,
+          "damage": {
+            "min": 5,
+            "max": 24
+          },
+          "attackTime": 1,
+          "accuracy": 1.2
+        },
+        {
+          "weapon": "items.weapon.melee.Dagger",
+          "chance": 0.0278,
+          "damage": {
+            "min": 1,
+            "max": 8
+          },
+          "attackTime": 1,
+          "accuracy": 1.2
+        },
+        {
+          "weapon": "items.weapon.melee.Knuckles",
+          "chance": 0.0276,
+          "damage": {
+            "min": 1,
+            "max": 5
+          },
+          "attackTime": 0.5,
+          "accuracy": 1
+        }
+      ],
+      "id": "actors.mobs.Statue",
+      "health": 20,
+      "armor": 1,
+      "experience": 0,
+      "speed": 1,
+      "flying": false,
+      "resistances": [
+        "ToxicGas",
+        "actors.buffs.Poison",
+        "items.weapon.enchantments.Death",
+        "items.scrolls.ScrollOfPsionicBlast"
+      ],
+      "immunities": [
+        "items.weapon.enchantments.Leech"
+      ],
+      "damage": {
+        "min": 1,
+        "max": 5
+      },
+      "attackTime": null,
+      "maxLevel": 30,
+      "reference": null,
+      "floors": [],
+      "variantOf": null,
+      "variantChance": null,
+      "loot": [
+        {
+          "item": "items.weapon.melee.Mace",
+          "chance": 0.2032,
+          "sampled": true,
+          "quantity": null
+        },
+        {
+          "item": "items.weapon.melee.Sword",
+          "chance": 0.1868,
+          "sampled": true,
+          "quantity": null
+        },
+        {
+          "item": "items.weapon.melee.Longsword",
+          "chance": 0.1356,
+          "sampled": true,
+          "quantity": null
+        },
+        {
+          "item": "items.weapon.melee.BattleAxe",
+          "chance": 0.1258,
+          "sampled": true,
+          "quantity": null
+        },
+        {
+          "item": "items.weapon.melee.Quarterstaff",
+          "chance": 0.101,
+          "sampled": true,
+          "quantity": null
+        },
+        {
+          "item": "items.weapon.melee.Spear",
+          "chance": 0.097,
+          "sampled": true,
+          "quantity": null
+        },
+        {
+          "item": "items.weapon.melee.Glaive",
+          "chance": 0.051,
+          "sampled": true,
+          "quantity": null
+        },
+        {
+          "item": "items.weapon.melee.WarHammer",
+          "chance": 0.0442,
+          "sampled": true,
+          "quantity": null
+        },
+        {
+          "item": "items.weapon.melee.Dagger",
+          "chance": 0.0278,
+          "sampled": true,
+          "quantity": null
+        },
+        {
+          "item": "items.weapon.melee.Knuckles",
+          "chance": 0.0276,
+          "sampled": true,
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "byDepth": [
+        {
+          "depth": 1,
+          "health": 15,
+          "armor": 1,
+          "experience": 0,
+          "damage": {
+            "min": 1,
+            "max": 6
+          },
+          "hitsYou": {
+            "min": 0.88636,
+            "max": 0.88636
+          },
+          "youHit": 0.41667
+        },
+        {
+          "depth": 2,
+          "health": 20,
+          "armor": 2,
+          "experience": 0,
+          "damage": {
+            "min": 2,
+            "max": 8
+          },
+          "hitsYou": {
+            "min": 0.875,
+            "max": 0.875
+          },
+          "youHit": 0.39286
+        },
+        {
+          "depth": 3,
+          "health": 25,
+          "armor": 3,
+          "experience": 0,
+          "damage": {
+            "min": 3,
+            "max": 10
+          },
+          "hitsYou": {
+            "min": 0.86538,
+            "max": 0.86538
+          },
+          "youHit": 0.375
+        },
+        {
+          "depth": 4,
+          "health": 30,
+          "armor": 4,
+          "experience": 0,
+          "damage": {
+            "min": 4,
+            "max": 12
+          },
+          "hitsYou": {
+            "min": 0.85714,
+            "max": 0.85714
+          },
+          "youHit": 0.36111
+        },
+        {
+          "depth": 6,
+          "health": 40,
+          "armor": 6,
+          "experience": 0,
+          "damage": {
+            "min": 6,
+            "max": 16
+          },
+          "hitsYou": {
+            "min": 0.84375,
+            "max": 0.84375
+          },
+          "youHit": 0.34091
+        },
+        {
+          "depth": 7,
+          "health": 45,
+          "armor": 7,
+          "experience": 0,
+          "damage": {
+            "min": 7,
+            "max": 18
+          },
+          "hitsYou": {
+            "min": 0.83824,
+            "max": 0.83824
+          },
+          "youHit": 0.33333
+        },
+        {
+          "depth": 8,
+          "health": 50,
+          "armor": 8,
+          "experience": 0,
+          "damage": {
+            "min": 8,
+            "max": 20
+          },
+          "hitsYou": {
+            "min": 0.83333,
+            "max": 0.83333
+          },
+          "youHit": 0.32692
+        },
+        {
+          "depth": 9,
+          "health": 55,
+          "armor": 9,
+          "experience": 0,
+          "damage": {
+            "min": 9,
+            "max": 22
+          },
+          "hitsYou": {
+            "min": 0.82895,
+            "max": 0.82895
+          },
+          "youHit": 0.32143
+        },
+        {
+          "depth": 11,
+          "health": 65,
+          "armor": 11,
+          "experience": 0,
+          "damage": {
+            "min": 11,
+            "max": 26
+          },
+          "hitsYou": {
+            "min": 0.82143,
+            "max": 0.82143
+          },
+          "youHit": 0.3125
+        },
+        {
+          "depth": 12,
+          "health": 70,
+          "armor": 12,
+          "experience": 0,
+          "damage": {
+            "min": 12,
+            "max": 28
+          },
+          "hitsYou": {
+            "min": 0.81818,
+            "max": 0.81818
+          },
+          "youHit": 0.30882
+        },
+        {
+          "depth": 13,
+          "health": 75,
+          "armor": 13,
+          "experience": 0,
+          "damage": {
+            "min": 13,
+            "max": 30
+          },
+          "hitsYou": {
+            "min": 0.81522,
+            "max": 0.81522
+          },
+          "youHit": 0.30556
+        },
+        {
+          "depth": 14,
+          "health": 80,
+          "armor": 14,
+          "experience": 0,
+          "damage": {
+            "min": 14,
+            "max": 32
+          },
+          "hitsYou": {
+            "min": 0.8125,
+            "max": 0.8125
+          },
+          "youHit": 0.30263
+        },
+        {
+          "depth": 16,
+          "health": 90,
+          "armor": 16,
+          "experience": 0,
+          "damage": {
+            "min": 16,
+            "max": 36
+          },
+          "hitsYou": {
+            "min": 0.80769,
+            "max": 0.80769
+          },
+          "youHit": 0.29762
+        },
+        {
+          "depth": 17,
+          "health": 95,
+          "armor": 17,
+          "experience": 0,
+          "damage": {
+            "min": 17,
+            "max": 38
+          },
+          "hitsYou": {
+            "min": 0.80556,
+            "max": 0.80556
+          },
+          "youHit": 0.29545
+        },
+        {
+          "depth": 18,
+          "health": 100,
+          "armor": 18,
+          "experience": 0,
+          "damage": {
+            "min": 18,
+            "max": 40
+          },
+          "hitsYou": {
+            "min": 0.80357,
+            "max": 0.80357
+          },
+          "youHit": 0.29348
+        },
+        {
+          "depth": 19,
+          "health": 105,
+          "armor": 19,
+          "experience": 0,
+          "damage": {
+            "min": 19,
+            "max": 42
+          },
+          "hitsYou": {
+            "min": 0.80172,
+            "max": 0.80172
+          },
+          "youHit": 0.29167
+        },
+        {
+          "depth": 22,
+          "health": 120,
+          "armor": 22,
+          "experience": 0,
+          "damage": {
+            "min": 22,
+            "max": 48
+          },
+          "hitsYou": {
+            "min": 0.79688,
+            "max": 0.79688
+          },
+          "youHit": 0.28704
+        },
+        {
+          "depth": 23,
+          "health": 125,
+          "armor": 23,
+          "experience": 0,
+          "damage": {
+            "min": 23,
+            "max": 50
+          },
+          "hitsYou": {
+            "min": 0.79545,
+            "max": 0.79545
+          },
+          "youHit": 0.28571
+        },
+        {
+          "depth": 24,
+          "health": 130,
+          "armor": 24,
+          "experience": 0,
+          "damage": {
+            "min": 24,
+            "max": 52
+          },
+          "hitsYou": {
+            "min": 0.79412,
+            "max": 0.79412
+          },
+          "youHit": 0.28448
+        }
+      ],
+      "id": "actors.mobs.Piranha",
+      "health": 15,
+      "armor": 1,
+      "experience": 0,
+      "speed": 2,
+      "flying": false,
+      "resistances": [],
+      "immunities": [
+        "actors.buffs.Burning",
+        "actors.buffs.Paralysis",
+        "ToxicGas",
+        "actors.buffs.Roots",
+        "actors.buffs.Frost"
+      ],
+      "damage": {
+        "min": 1,
+        "max": 6
+      },
+      "attackTime": 1,
+      "maxLevel": 30,
+      "reference": null,
+      "floors": [],
+      "variantOf": null,
+      "variantChance": null,
+      "loot": [
+        {
+          "item": "items.food.MysteryMeat",
+          "chance": 1,
+          "sampled": false,
+          "quantity": null
+        }
+      ]
+    },
+    {
+      "byDepth": [
+        {
+          "depth": 1,
+          "health": 1,
+          "armor": 0,
+          "experience": 0,
+          "damage": {
+            "min": 1,
+            "max": 4
+          },
+          "hitsYou": {
+            "min": 0.77273,
+            "max": 0.77273
+          },
+          "youHit": 0.09091
+        },
+        {
+          "depth": 2,
+          "health": 1,
+          "armor": 0,
+          "experience": 0,
+          "damage": {
+            "min": 1,
+            "max": 5
+          },
+          "hitsYou": {
+            "min": 0.75,
+            "max": 0.75
+          },
+          "youHit": 0.09167
+        },
+        {
+          "depth": 3,
+          "health": 1,
+          "armor": 0,
+          "experience": 0,
+          "damage": {
+            "min": 1,
+            "max": 6
+          },
+          "hitsYou": {
+            "min": 0.73077,
+            "max": 0.73077
+          },
+          "youHit": 0.09231
+        },
+        {
+          "depth": 4,
+          "health": 1,
+          "armor": 0,
+          "experience": 0,
+          "damage": {
+            "min": 1,
+            "max": 7
+          },
+          "hitsYou": {
+            "min": 0.71429,
+            "max": 0.71429
+          },
+          "youHit": 0.09286
+        },
+        {
+          "depth": 6,
+          "health": 1,
+          "armor": 0,
+          "experience": 0,
+          "damage": {
+            "min": 1,
+            "max": 9
+          },
+          "hitsYou": {
+            "min": 0.6875,
+            "max": 0.6875
+          },
+          "youHit": 0.09375
+        },
+        {
+          "depth": 7,
+          "health": 1,
+          "armor": 0,
+          "experience": 0,
+          "damage": {
+            "min": 1,
+            "max": 10
+          },
+          "hitsYou": {
+            "min": 0.67647,
+            "max": 0.67647
+          },
+          "youHit": 0.09412
+        },
+        {
+          "depth": 8,
+          "health": 1,
+          "armor": 0,
+          "experience": 0,
+          "damage": {
+            "min": 1,
+            "max": 11
+          },
+          "hitsYou": {
+            "min": 0.66667,
+            "max": 0.66667
+          },
+          "youHit": 0.09444
+        },
+        {
+          "depth": 9,
+          "health": 1,
+          "armor": 0,
+          "experience": 0,
+          "damage": {
+            "min": 1,
+            "max": 12
+          },
+          "hitsYou": {
+            "min": 0.65789,
+            "max": 0.65789
+          },
+          "youHit": 0.09474
+        },
+        {
+          "depth": 11,
+          "health": 1,
+          "armor": 0,
+          "experience": 0,
+          "damage": {
+            "min": 1,
+            "max": 14
+          },
+          "hitsYou": {
+            "min": 0.64286,
+            "max": 0.64286
+          },
+          "youHit": 0.09524
+        },
+        {
+          "depth": 12,
+          "health": 1,
+          "armor": 0,
+          "experience": 0,
+          "damage": {
+            "min": 1,
+            "max": 15
+          },
+          "hitsYou": {
+            "min": 0.63636,
+            "max": 0.63636
+          },
+          "youHit": 0.09545
+        },
+        {
+          "depth": 13,
+          "health": 1,
+          "armor": 0,
+          "experience": 0,
+          "damage": {
+            "min": 1,
+            "max": 16
+          },
+          "hitsYou": {
+            "min": 0.63043,
+            "max": 0.63043
+          },
+          "youHit": 0.09565
+        },
+        {
+          "depth": 14,
+          "health": 1,
+          "armor": 0,
+          "experience": 0,
+          "damage": {
+            "min": 1,
+            "max": 17
+          },
+          "hitsYou": {
+            "min": 0.625,
+            "max": 0.625
+          },
+          "youHit": 0.09583
+        },
+        {
+          "depth": 16,
+          "health": 1,
+          "armor": 0,
+          "experience": 0,
+          "damage": {
+            "min": 1,
+            "max": 19
+          },
+          "hitsYou": {
+            "min": 0.61538,
+            "max": 0.61538
+          },
+          "youHit": 0.09615
+        },
+        {
+          "depth": 17,
+          "health": 1,
+          "armor": 0,
+          "experience": 0,
+          "damage": {
+            "min": 1,
+            "max": 20
+          },
+          "hitsYou": {
+            "min": 0.61111,
+            "max": 0.61111
+          },
+          "youHit": 0.0963
+        },
+        {
+          "depth": 18,
+          "health": 1,
+          "armor": 0,
+          "experience": 0,
+          "damage": {
+            "min": 1,
+            "max": 21
+          },
+          "hitsYou": {
+            "min": 0.60714,
+            "max": 0.60714
+          },
+          "youHit": 0.09643
+        },
+        {
+          "depth": 19,
+          "health": 1,
+          "armor": 0,
+          "experience": 0,
+          "damage": {
+            "min": 1,
+            "max": 22
+          },
+          "hitsYou": {
+            "min": 0.60345,
+            "max": 0.60345
+          },
+          "youHit": 0.09655
+        },
+        {
+          "depth": 22,
+          "health": 1,
+          "armor": 0,
+          "experience": 0,
+          "damage": {
+            "min": 1,
+            "max": 25
+          },
+          "hitsYou": {
+            "min": 0.59375,
+            "max": 0.59375
+          },
+          "youHit": 0.09688
+        },
+        {
+          "depth": 23,
+          "health": 1,
+          "armor": 0,
+          "experience": 0,
+          "damage": {
+            "min": 1,
+            "max": 26
+          },
+          "hitsYou": {
+            "min": 0.59091,
+            "max": 0.59091
+          },
+          "youHit": 0.09697
+        },
+        {
+          "depth": 24,
+          "health": 1,
+          "armor": 0,
+          "experience": 0,
+          "damage": {
+            "min": 1,
+            "max": 27
+          },
+          "hitsYou": {
+            "min": 0.58824,
+            "max": 0.58824
+          },
+          "youHit": 0.09706
+        }
+      ],
+      "id": "actors.mobs.Wraith",
+      "health": 1,
+      "armor": 0,
+      "experience": 0,
+      "speed": 1,
+      "flying": true,
+      "resistances": [],
+      "immunities": [
+        "items.weapon.enchantments.Death",
+        "actors.buffs.Terror"
+      ],
+      "damage": {
+        "min": 1,
+        "max": 4
+      },
+      "attackTime": 1,
+      "maxLevel": 30,
+      "reference": null,
+      "floors": [],
+      "variantOf": null,
+      "variantChance": null,
+      "loot": []
+    }
+  ],
+  "drops": [
+    {
+      "source": "actors.mobs.Gnoll",
+      "item": "items.Gold",
+      "how": "kill",
+      "chance": 0.5,
+      "sampled": false,
+      "viaCategory": null,
+      "quantity": {
+        "min": 40,
+        "max": 199
+      },
+      "condition": {
+        "draft": "monsters",
+        "key": "ifLevel",
+        "params": {
+          "level": 10
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.Crab",
+      "item": "items.food.MysteryMeat",
+      "how": "kill",
+      "chance": 0.167,
+      "sampled": false,
+      "viaCategory": null,
+      "quantity": null,
+      "condition": {
+        "draft": "monsters",
+        "key": "ifLevel",
+        "params": {
+          "level": 11
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.Swarm",
+      "item": "items.potions.PotionOfHealing",
+      "how": "kill",
+      "chance": 0.2,
+      "sampled": false,
+      "viaCategory": null,
+      "quantity": null,
+      "condition": {
+        "draft": "monsters",
+        "key": "ifLevel",
+        "params": {
+          "level": 12
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.Skeleton",
+      "item": "items.weapon.melee.Quarterstaff",
+      "how": "kill",
+      "chance": 0.0249,
+      "sampled": true,
+      "viaCategory": "WEAPON",
+      "quantity": null,
+      "condition": {
+        "draft": "monsters",
+        "key": "ifSkeletonWeapon",
+        "params": {
+          "count": 3,
+          "potion": {
+            "entry": "items.potions.PotionOfStrength"
+          },
+          "level": 12
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.Skeleton",
+      "item": "items.weapon.missiles.Shuriken",
+      "how": "kill",
+      "chance": 0.0247,
+      "sampled": true,
+      "viaCategory": "WEAPON",
+      "quantity": null,
+      "condition": {
+        "draft": "monsters",
+        "key": "ifSkeletonWeapon",
+        "params": {
+          "count": 3,
+          "potion": {
+            "entry": "items.potions.PotionOfStrength"
+          },
+          "level": 12
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.Skeleton",
+      "item": "items.weapon.melee.Spear",
+      "how": "kill",
+      "chance": 0.0233,
+      "sampled": true,
+      "viaCategory": "WEAPON",
+      "quantity": null,
+      "condition": {
+        "draft": "monsters",
+        "key": "ifSkeletonWeapon",
+        "params": {
+          "count": 3,
+          "potion": {
+            "entry": "items.potions.PotionOfStrength"
+          },
+          "level": 12
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.Skeleton",
+      "item": "items.weapon.missiles.CurareDart",
+      "how": "kill",
+      "chance": 0.01745,
+      "sampled": true,
+      "viaCategory": "WEAPON",
+      "quantity": null,
+      "condition": {
+        "draft": "monsters",
+        "key": "ifSkeletonWeapon",
+        "params": {
+          "count": 3,
+          "potion": {
+            "entry": "items.potions.PotionOfStrength"
+          },
+          "level": 12
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.Skeleton",
+      "item": "items.weapon.melee.Sword",
+      "how": "kill",
+      "chance": 0.0173,
+      "sampled": true,
+      "viaCategory": "WEAPON",
+      "quantity": null,
+      "condition": {
+        "draft": "monsters",
+        "key": "ifSkeletonWeapon",
+        "params": {
+          "count": 3,
+          "potion": {
+            "entry": "items.potions.PotionOfStrength"
+          },
+          "level": 12
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.Skeleton",
+      "item": "items.weapon.melee.Mace",
+      "how": "kill",
+      "chance": 0.01635,
+      "sampled": true,
+      "viaCategory": "WEAPON",
+      "quantity": null,
+      "condition": {
+        "draft": "monsters",
+        "key": "ifSkeletonWeapon",
+        "params": {
+          "count": 3,
+          "potion": {
+            "entry": "items.potions.PotionOfStrength"
+          },
+          "level": 12
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.Skeleton",
+      "item": "items.weapon.missiles.IncendiaryDart",
+      "how": "kill",
+      "chance": 0.0159,
+      "sampled": true,
+      "viaCategory": "WEAPON",
+      "quantity": null,
+      "condition": {
+        "draft": "monsters",
+        "key": "ifSkeletonWeapon",
+        "params": {
+          "count": 3,
+          "potion": {
+            "entry": "items.potions.PotionOfStrength"
+          },
+          "level": 12
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.Skeleton",
+      "item": "items.weapon.melee.Knuckles",
+      "how": "kill",
+      "chance": 0.0152,
+      "sampled": true,
+      "viaCategory": "WEAPON",
+      "quantity": null,
+      "condition": {
+        "draft": "monsters",
+        "key": "ifSkeletonWeapon",
+        "params": {
+          "count": 3,
+          "potion": {
+            "entry": "items.potions.PotionOfStrength"
+          },
+          "level": 12
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.Skeleton",
+      "item": "items.weapon.melee.Dagger",
+      "how": "kill",
+      "chance": 0.01385,
+      "sampled": true,
+      "viaCategory": "WEAPON",
+      "quantity": null,
+      "condition": {
+        "draft": "monsters",
+        "key": "ifSkeletonWeapon",
+        "params": {
+          "count": 3,
+          "potion": {
+            "entry": "items.potions.PotionOfStrength"
+          },
+          "level": 12
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.Skeleton",
+      "item": "items.weapon.missiles.Javelin",
+      "how": "kill",
+      "chance": 0.01235,
+      "sampled": true,
+      "viaCategory": "WEAPON",
+      "quantity": null,
+      "condition": {
+        "draft": "monsters",
+        "key": "ifSkeletonWeapon",
+        "params": {
+          "count": 3,
+          "potion": {
+            "entry": "items.potions.PotionOfStrength"
+          },
+          "level": 12
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.Skeleton",
+      "item": "items.weapon.melee.Longsword",
+      "how": "kill",
+      "chance": 0.0084,
+      "sampled": true,
+      "viaCategory": "WEAPON",
+      "quantity": null,
+      "condition": {
+        "draft": "monsters",
+        "key": "ifSkeletonWeapon",
+        "params": {
+          "count": 3,
+          "potion": {
+            "entry": "items.potions.PotionOfStrength"
+          },
+          "level": 12
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.Skeleton",
+      "item": "items.weapon.melee.BattleAxe",
+      "how": "kill",
+      "chance": 0.0068,
+      "sampled": true,
+      "viaCategory": "WEAPON",
+      "quantity": null,
+      "condition": {
+        "draft": "monsters",
+        "key": "ifSkeletonWeapon",
+        "params": {
+          "count": 3,
+          "potion": {
+            "entry": "items.potions.PotionOfStrength"
+          },
+          "level": 12
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.Skeleton",
+      "item": "items.weapon.missiles.Tamahawk",
+      "how": "kill",
+      "chance": 0.00465,
+      "sampled": true,
+      "viaCategory": "WEAPON",
+      "quantity": null,
+      "condition": {
+        "draft": "monsters",
+        "key": "ifSkeletonWeapon",
+        "params": {
+          "count": 3,
+          "potion": {
+            "entry": "items.potions.PotionOfStrength"
+          },
+          "level": 12
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.Skeleton",
+      "item": "items.weapon.melee.Glaive",
+      "how": "kill",
+      "chance": 0.00175,
+      "sampled": true,
+      "viaCategory": "WEAPON",
+      "quantity": null,
+      "condition": {
+        "draft": "monsters",
+        "key": "ifSkeletonWeapon",
+        "params": {
+          "count": 3,
+          "potion": {
+            "entry": "items.potions.PotionOfStrength"
+          },
+          "level": 12
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.Skeleton",
+      "item": "items.weapon.melee.WarHammer",
+      "how": "kill",
+      "chance": 0.0013,
+      "sampled": true,
+      "viaCategory": "WEAPON",
+      "quantity": null,
+      "condition": {
+        "draft": "monsters",
+        "key": "ifSkeletonWeapon",
+        "params": {
+          "count": 3,
+          "potion": {
+            "entry": "items.potions.PotionOfStrength"
+          },
+          "level": 12
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.Thief",
+      "item": "items.rings.RingOfHaggler",
+      "how": "kill",
+      "chance": 0.01,
+      "sampled": false,
+      "viaCategory": null,
+      "quantity": null,
+      "condition": {
+        "draft": "monsters",
+        "key": "ifLevel",
+        "params": {
+          "level": 12
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.Bandit",
+      "item": "items.rings.RingOfHaggler",
+      "how": "kill",
+      "chance": 0.01,
+      "sampled": false,
+      "viaCategory": null,
+      "quantity": null,
+      "condition": {
+        "draft": "monsters",
+        "key": "ifLevel",
+        "params": {
+          "level": 12
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.Shaman",
+      "item": "items.scrolls.ScrollOfIdentify",
+      "how": "kill",
+      "chance": 0.08319,
+      "sampled": false,
+      "viaCategory": "SCROLL",
+      "quantity": null,
+      "condition": {
+        "draft": "monsters",
+        "key": "ifLevel",
+        "params": {
+          "level": 16
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.Shaman",
+      "item": "items.scrolls.ScrollOfTeleportation",
+      "how": "kill",
+      "chance": 0.02773,
+      "sampled": false,
+      "viaCategory": "SCROLL",
+      "quantity": null,
+      "condition": {
+        "draft": "monsters",
+        "key": "ifLevel",
+        "params": {
+          "level": 16
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.Shaman",
+      "item": "items.scrolls.ScrollOfRemoveCurse",
+      "how": "kill",
+      "chance": 0.0416,
+      "sampled": false,
+      "viaCategory": "SCROLL",
+      "quantity": null,
+      "condition": {
+        "draft": "monsters",
+        "key": "ifLevel",
+        "params": {
+          "level": 16
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.Shaman",
+      "item": "items.scrolls.ScrollOfRecharging",
+      "how": "kill",
+      "chance": 0.02773,
+      "sampled": false,
+      "viaCategory": "SCROLL",
+      "quantity": null,
+      "condition": {
+        "draft": "monsters",
+        "key": "ifLevel",
+        "params": {
+          "level": 16
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.Shaman",
+      "item": "items.scrolls.ScrollOfMagicMapping",
+      "how": "kill",
+      "chance": 0.0416,
+      "sampled": false,
+      "viaCategory": "SCROLL",
+      "quantity": null,
+      "condition": {
+        "draft": "monsters",
+        "key": "ifLevel",
+        "params": {
+          "level": 16
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.Shaman",
+      "item": "items.scrolls.ScrollOfChallenge",
+      "how": "kill",
+      "chance": 0.03328,
+      "sampled": false,
+      "viaCategory": "SCROLL",
+      "quantity": null,
+      "condition": {
+        "draft": "monsters",
+        "key": "ifLevel",
+        "params": {
+          "level": 16
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.Shaman",
+      "item": "items.scrolls.ScrollOfTerror",
+      "how": "kill",
+      "chance": 0.02218,
+      "sampled": false,
+      "viaCategory": "SCROLL",
+      "quantity": null,
+      "condition": {
+        "draft": "monsters",
+        "key": "ifLevel",
+        "params": {
+          "level": 16
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.Shaman",
+      "item": "items.scrolls.ScrollOfLullaby",
+      "how": "kill",
+      "chance": 0.02218,
+      "sampled": false,
+      "viaCategory": "SCROLL",
+      "quantity": null,
+      "condition": {
+        "draft": "monsters",
+        "key": "ifLevel",
+        "params": {
+          "level": 16
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.Shaman",
+      "item": "items.scrolls.ScrollOfPsionicBlast",
+      "how": "kill",
+      "chance": 0.01109,
+      "sampled": false,
+      "viaCategory": "SCROLL",
+      "quantity": null,
+      "condition": {
+        "draft": "monsters",
+        "key": "ifLevel",
+        "params": {
+          "level": 16
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.Shaman",
+      "item": "items.scrolls.ScrollOfMirrorImage",
+      "how": "kill",
+      "chance": 0.01664,
+      "sampled": false,
+      "viaCategory": "SCROLL",
+      "quantity": null,
+      "condition": {
+        "draft": "monsters",
+        "key": "ifLevel",
+        "params": {
+          "level": 16
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.Shaman",
+      "item": "items.scrolls.ScrollOfEnchantment",
+      "how": "kill",
+      "chance": 0.00277,
+      "sampled": false,
+      "viaCategory": "SCROLL",
+      "quantity": null,
+      "condition": {
+        "draft": "monsters",
+        "key": "ifLevel",
+        "params": {
+          "level": 16
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.Bat",
+      "item": "items.potions.PotionOfHealing",
+      "how": "kill",
+      "chance": 0.125,
+      "sampled": false,
+      "viaCategory": null,
+      "quantity": null,
+      "condition": {
+        "draft": "monsters",
+        "key": "ifLevel",
+        "params": {
+          "level": 17
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.Brute",
+      "item": "items.Gold",
+      "how": "kill",
+      "chance": 0.5,
+      "sampled": false,
+      "viaCategory": null,
+      "quantity": {
+        "min": 110,
+        "max": 319
+      },
+      "condition": {
+        "draft": "monsters",
+        "key": "ifLevel",
+        "params": {
+          "level": 17
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.Shielded",
+      "item": "items.Gold",
+      "how": "kill",
+      "chance": 0.5,
+      "sampled": false,
+      "viaCategory": null,
+      "quantity": {
+        "min": 110,
+        "max": 319
+      },
+      "condition": {
+        "draft": "monsters",
+        "key": "ifLevel",
+        "params": {
+          "level": 17
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.Spinner",
+      "item": "items.food.MysteryMeat",
+      "how": "kill",
+      "chance": 0.125,
+      "sampled": false,
+      "viaCategory": null,
+      "quantity": null,
+      "condition": {
+        "draft": "monsters",
+        "key": "ifLevel",
+        "params": {
+          "level": 18
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.Elemental",
+      "item": "items.potions.PotionOfLiquidFlame",
+      "how": "kill",
+      "chance": 0.1,
+      "sampled": false,
+      "viaCategory": null,
+      "quantity": null,
+      "condition": {
+        "draft": "monsters",
+        "key": "ifLevel",
+        "params": {
+          "level": 22
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.Monk",
+      "item": "items.food.Food",
+      "how": "kill",
+      "chance": 0.083,
+      "sampled": false,
+      "viaCategory": null,
+      "quantity": null,
+      "condition": {
+        "draft": "monsters",
+        "key": "ifLevel",
+        "params": {
+          "level": 23
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.Senior",
+      "item": "items.food.Food",
+      "how": "kill",
+      "chance": 0.083,
+      "sampled": false,
+      "viaCategory": null,
+      "quantity": null,
+      "condition": {
+        "draft": "monsters",
+        "key": "ifLevel",
+        "params": {
+          "level": 23
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.Warlock",
+      "item": "items.potions.PotionOfHealing",
+      "how": "kill",
+      "chance": 0.24735,
+      "sampled": false,
+      "viaCategory": "POTION",
+      "quantity": null,
+      "condition": {
+        "draft": "monsters",
+        "key": "ifLevel",
+        "params": {
+          "level": 23
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.Warlock",
+      "item": "items.potions.PotionOfExperience",
+      "how": "kill",
+      "chance": 0.02199,
+      "sampled": false,
+      "viaCategory": "POTION",
+      "quantity": null,
+      "condition": {
+        "draft": "monsters",
+        "key": "ifLevel",
+        "params": {
+          "level": 23
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.Warlock",
+      "item": "items.potions.PotionOfToxicGas",
+      "how": "kill",
+      "chance": 0.08245,
+      "sampled": false,
+      "viaCategory": "POTION",
+      "quantity": null,
+      "condition": {
+        "draft": "monsters",
+        "key": "ifLevel",
+        "params": {
+          "level": 23
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.Warlock",
+      "item": "items.potions.PotionOfParalyticGas",
+      "how": "kill",
+      "chance": 0.05497,
+      "sampled": false,
+      "viaCategory": "POTION",
+      "quantity": null,
+      "condition": {
+        "draft": "monsters",
+        "key": "ifLevel",
+        "params": {
+          "level": 23
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.Warlock",
+      "item": "items.potions.PotionOfLiquidFlame",
+      "how": "kill",
+      "chance": 0.08245,
+      "sampled": false,
+      "viaCategory": "POTION",
+      "quantity": null,
+      "condition": {
+        "draft": "monsters",
+        "key": "ifLevel",
+        "params": {
+          "level": 23
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.Warlock",
+      "item": "items.potions.PotionOfLevitation",
+      "how": "kill",
+      "chance": 0.05497,
+      "sampled": false,
+      "viaCategory": "POTION",
+      "quantity": null,
+      "condition": {
+        "draft": "monsters",
+        "key": "ifLevel",
+        "params": {
+          "level": 23
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.Warlock",
+      "item": "items.potions.PotionOfMindVision",
+      "how": "kill",
+      "chance": 0.10993,
+      "sampled": false,
+      "viaCategory": "POTION",
+      "quantity": null,
+      "condition": {
+        "draft": "monsters",
+        "key": "ifLevel",
+        "params": {
+          "level": 23
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.Warlock",
+      "item": "items.potions.PotionOfPurity",
+      "how": "kill",
+      "chance": 0.06596,
+      "sampled": false,
+      "viaCategory": "POTION",
+      "quantity": null,
+      "condition": {
+        "draft": "monsters",
+        "key": "ifLevel",
+        "params": {
+          "level": 23
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.Warlock",
+      "item": "items.potions.PotionOfInvisibility",
+      "how": "kill",
+      "chance": 0.05497,
+      "sampled": false,
+      "viaCategory": "POTION",
+      "quantity": null,
+      "condition": {
+        "draft": "monsters",
+        "key": "ifLevel",
+        "params": {
+          "level": 23
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.Warlock",
+      "item": "items.potions.PotionOfFrost",
+      "how": "kill",
+      "chance": 0.05497,
+      "sampled": false,
+      "viaCategory": "POTION",
+      "quantity": null,
+      "condition": {
+        "draft": "monsters",
+        "key": "ifLevel",
+        "params": {
+          "level": 23
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.Succubus",
+      "item": "items.scrolls.ScrollOfLullaby",
+      "how": "kill",
+      "chance": 0.05,
+      "sampled": false,
+      "viaCategory": null,
+      "quantity": null,
+      "condition": {
+        "draft": "monsters",
+        "key": "ifLevel",
+        "params": {
+          "level": 27
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.Eye",
+      "item": "items.Dewdrop",
+      "how": "kill",
+      "chance": 0.5,
+      "sampled": false,
+      "viaCategory": null,
+      "quantity": null,
+      "condition": {
+        "draft": "monsters",
+        "key": "ifLevel",
+        "params": {
+          "level": 27
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.Scorpio",
+      "item": "items.potions.PotionOfHealing",
+      "how": "kill",
+      "chance": 0.125,
+      "sampled": false,
+      "viaCategory": null,
+      "quantity": null,
+      "condition": {
+        "draft": "monsters",
+        "key": "ifLevel",
+        "params": {
+          "level": 27
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.Scorpio",
+      "item": "items.food.MysteryMeat",
+      "how": "kill",
+      "chance": 0.14583,
+      "sampled": false,
+      "viaCategory": null,
+      "quantity": null,
+      "condition": {
+        "draft": "monsters",
+        "key": "ifLevel",
+        "params": {
+          "level": 27
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.Acidic",
+      "item": "items.potions.PotionOfHealing",
+      "how": "kill",
+      "chance": 0.125,
+      "sampled": false,
+      "viaCategory": null,
+      "quantity": null,
+      "condition": {
+        "draft": "monsters",
+        "key": "ifLevel",
+        "params": {
+          "level": 27
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.Acidic",
+      "item": "items.food.MysteryMeat",
+      "how": "kill",
+      "chance": 0.14583,
+      "sampled": false,
+      "viaCategory": null,
+      "quantity": null,
+      "condition": {
+        "draft": "monsters",
+        "key": "ifLevel",
+        "params": {
+          "level": 27
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.FetidRat",
+      "item": "items.quest.RatSkull",
+      "how": "kill",
+      "chance": 1,
+      "sampled": false,
+      "viaCategory": null,
+      "quantity": null,
+      "condition": {
+        "draft": "monsters",
+        "key": "ifSkull",
+        "params": {
+          "ghost": {
+            "entry": "actors.mobs.npcs.Ghost"
+          },
+          "skull": {
+            "entry": "items.quest.RatSkull"
+          }
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.Statue",
+      "item": "items.weapon.melee.Mace",
+      "how": "kill",
+      "chance": 0.2032,
+      "sampled": true,
+      "viaCategory": "WEAPON",
+      "quantity": null,
+      "condition": {
+        "draft": "monsters",
+        "key": "ifStatueWeapon",
+        "params": {
+          "count": 4,
+          "potion": {
+            "entry": "items.potions.PotionOfStrength"
+          }
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.Statue",
+      "item": "items.weapon.melee.Sword",
+      "how": "kill",
+      "chance": 0.1868,
+      "sampled": true,
+      "viaCategory": "WEAPON",
+      "quantity": null,
+      "condition": {
+        "draft": "monsters",
+        "key": "ifStatueWeapon",
+        "params": {
+          "count": 4,
+          "potion": {
+            "entry": "items.potions.PotionOfStrength"
+          }
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.Statue",
+      "item": "items.weapon.melee.Longsword",
+      "how": "kill",
+      "chance": 0.1356,
+      "sampled": true,
+      "viaCategory": "WEAPON",
+      "quantity": null,
+      "condition": {
+        "draft": "monsters",
+        "key": "ifStatueWeapon",
+        "params": {
+          "count": 4,
+          "potion": {
+            "entry": "items.potions.PotionOfStrength"
+          }
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.Statue",
+      "item": "items.weapon.melee.BattleAxe",
+      "how": "kill",
+      "chance": 0.1258,
+      "sampled": true,
+      "viaCategory": "WEAPON",
+      "quantity": null,
+      "condition": {
+        "draft": "monsters",
+        "key": "ifStatueWeapon",
+        "params": {
+          "count": 4,
+          "potion": {
+            "entry": "items.potions.PotionOfStrength"
+          }
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.Statue",
+      "item": "items.weapon.melee.Quarterstaff",
+      "how": "kill",
+      "chance": 0.101,
+      "sampled": true,
+      "viaCategory": "WEAPON",
+      "quantity": null,
+      "condition": {
+        "draft": "monsters",
+        "key": "ifStatueWeapon",
+        "params": {
+          "count": 4,
+          "potion": {
+            "entry": "items.potions.PotionOfStrength"
+          }
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.Statue",
+      "item": "items.weapon.melee.Spear",
+      "how": "kill",
+      "chance": 0.097,
+      "sampled": true,
+      "viaCategory": "WEAPON",
+      "quantity": null,
+      "condition": {
+        "draft": "monsters",
+        "key": "ifStatueWeapon",
+        "params": {
+          "count": 4,
+          "potion": {
+            "entry": "items.potions.PotionOfStrength"
+          }
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.Statue",
+      "item": "items.weapon.melee.Glaive",
+      "how": "kill",
+      "chance": 0.051,
+      "sampled": true,
+      "viaCategory": "WEAPON",
+      "quantity": null,
+      "condition": {
+        "draft": "monsters",
+        "key": "ifStatueWeapon",
+        "params": {
+          "count": 4,
+          "potion": {
+            "entry": "items.potions.PotionOfStrength"
+          }
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.Statue",
+      "item": "items.weapon.melee.WarHammer",
+      "how": "kill",
+      "chance": 0.0442,
+      "sampled": true,
+      "viaCategory": "WEAPON",
+      "quantity": null,
+      "condition": {
+        "draft": "monsters",
+        "key": "ifStatueWeapon",
+        "params": {
+          "count": 4,
+          "potion": {
+            "entry": "items.potions.PotionOfStrength"
+          }
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.Statue",
+      "item": "items.weapon.melee.Dagger",
+      "how": "kill",
+      "chance": 0.0278,
+      "sampled": true,
+      "viaCategory": "WEAPON",
+      "quantity": null,
+      "condition": {
+        "draft": "monsters",
+        "key": "ifStatueWeapon",
+        "params": {
+          "count": 4,
+          "potion": {
+            "entry": "items.potions.PotionOfStrength"
+          }
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.Statue",
+      "item": "items.weapon.melee.Knuckles",
+      "how": "kill",
+      "chance": 0.0276,
+      "sampled": true,
+      "viaCategory": "WEAPON",
+      "quantity": null,
+      "condition": {
+        "draft": "monsters",
+        "key": "ifStatueWeapon",
+        "params": {
+          "count": 4,
+          "potion": {
+            "entry": "items.potions.PotionOfStrength"
+          }
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.Piranha",
+      "item": "items.food.MysteryMeat",
+      "how": "kill",
+      "chance": 1,
+      "sampled": false,
+      "viaCategory": null,
+      "quantity": null,
+      "condition": null
+    },
+    {
+      "source": "actors.mobs.Rat",
+      "item": "items.quest.DriedRose",
+      "how": "kill",
+      "chance": 0.125,
+      "sampled": false,
+      "viaCategory": null,
+      "quantity": null,
+      "condition": {
+        "draft": "monsters",
+        "key": "ifRose",
+        "params": {
+          "ghost": {
+            "entry": "actors.mobs.npcs.Ghost"
+          },
+          "rose": {
+            "entry": "items.quest.DriedRose"
+          }
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.Albino",
+      "item": "items.quest.DriedRose",
+      "how": "kill",
+      "chance": 0.125,
+      "sampled": false,
+      "viaCategory": null,
+      "quantity": null,
+      "condition": {
+        "draft": "monsters",
+        "key": "ifRose",
+        "params": {
+          "ghost": {
+            "entry": "actors.mobs.npcs.Ghost"
+          },
+          "rose": {
+            "entry": "items.quest.DriedRose"
+          }
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.Gnoll",
+      "item": "items.quest.DriedRose",
+      "how": "kill",
+      "chance": 0.125,
+      "sampled": false,
+      "viaCategory": null,
+      "quantity": null,
+      "condition": {
+        "draft": "monsters",
+        "key": "ifRose",
+        "params": {
+          "ghost": {
+            "entry": "actors.mobs.npcs.Ghost"
+          },
+          "rose": {
+            "entry": "items.quest.DriedRose"
+          }
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.Crab",
+      "item": "items.quest.DriedRose",
+      "how": "kill",
+      "chance": 0.125,
+      "sampled": false,
+      "viaCategory": null,
+      "quantity": null,
+      "condition": {
+        "draft": "monsters",
+        "key": "ifRose",
+        "params": {
+          "ghost": {
+            "entry": "actors.mobs.npcs.Ghost"
+          },
+          "rose": {
+            "entry": "items.quest.DriedRose"
+          }
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.Golem",
+      "item": "items.quest.DwarfToken",
+      "how": "kill",
+      "chance": 1,
+      "sampled": false,
+      "viaCategory": null,
+      "quantity": null,
+      "condition": {
+        "draft": "monsters",
+        "key": "ifImp",
+        "params": {
+          "imp": {
+            "entry": "actors.mobs.npcs.Imp"
+          }
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.Monk",
+      "item": "items.quest.DwarfToken",
+      "how": "kill",
+      "chance": 1,
+      "sampled": false,
+      "viaCategory": null,
+      "quantity": null,
+      "condition": {
+        "draft": "monsters",
+        "key": "ifImp",
+        "params": {
+          "imp": {
+            "entry": "actors.mobs.npcs.Imp"
+          }
+        }
+      }
+    },
+    {
+      "source": "actors.mobs.Senior",
+      "item": "items.quest.DwarfToken",
+      "how": "kill",
+      "chance": 1,
+      "sampled": false,
+      "viaCategory": null,
+      "quantity": null,
+      "condition": {
+        "draft": "monsters",
+        "key": "ifImp",
+        "params": {
+          "imp": {
+            "entry": "actors.mobs.npcs.Imp"
+          }
+        }
+      }
+    }
+  ],
+  "buffSources": [
+    {
+      "buff": "actors.buffs.Bleeding",
+      "from": "actors.mobs.Albino",
+      "turns": null,
+      "chance": 0.5,
+      "sampled": false,
+      "condition": {
+        "draft": "monsters",
+        "key": "onHit"
+      },
+      "strength": null,
+      "byLevel": null
+    },
+    {
+      "buff": "actors.buffs.Blindness",
+      "from": "actors.mobs.Bandit",
+      "turns": {
+        "min": 5,
+        "max": 11
+      },
+      "chance": 1,
+      "sampled": false,
+      "condition": {
+        "draft": "monsters",
+        "key": "onHit"
+      },
+      "strength": null,
+      "byLevel": null
+    },
+    {
+      "buff": "actors.buffs.Poison",
+      "from": "actors.mobs.Spinner",
+      "turns": {
+        "min": 7,
+        "max": 8
+      },
+      "chance": 0.5,
+      "sampled": false,
+      "condition": {
+        "draft": "monsters",
+        "key": "onHit"
+      },
+      "strength": null,
+      "byLevel": null
+    },
+    {
+      "buff": "actors.buffs.Burning",
+      "from": "actors.mobs.Elemental",
+      "turns": {
+        "min": 8,
+        "max": 8
+      },
+      "chance": 0.5,
+      "sampled": false,
+      "condition": {
+        "draft": "monsters",
+        "key": "onHit"
+      },
+      "strength": null,
+      "byLevel": null
+    },
+    {
+      "buff": "actors.buffs.Paralysis",
+      "from": "actors.mobs.Senior",
+      "turns": {
+        "min": 1.1,
+        "max": 1.1
+      },
+      "chance": 0.1,
+      "sampled": false,
+      "condition": {
+        "draft": "monsters",
+        "key": "onHit"
+      },
+      "strength": null,
+      "byLevel": null
+    },
+    {
+      "buff": "actors.buffs.Weakness",
+      "from": "actors.mobs.Warlock",
+      "turns": {
+        "min": 40,
+        "max": 40
+      },
+      "chance": 0.5,
+      "sampled": false,
+      "condition": {
+        "draft": "monsters",
+        "key": "onHit"
+      },
+      "strength": null,
+      "byLevel": null
+    },
+    {
+      "buff": "actors.buffs.Charm",
+      "from": "actors.mobs.Succubus",
+      "turns": {
+        "min": 3,
+        "max": 7
+      },
+      "chance": 0.33333,
+      "sampled": false,
+      "condition": {
+        "draft": "monsters",
+        "key": "onHit"
+      },
+      "strength": null,
+      "byLevel": null
+    },
+    {
+      "buff": "actors.buffs.Cripple",
+      "from": "actors.mobs.Scorpio",
+      "turns": {
+        "min": 10,
+        "max": 10
+      },
+      "chance": 0.5,
+      "sampled": false,
+      "condition": {
+        "draft": "monsters",
+        "key": "onHit"
+      },
+      "strength": null,
+      "byLevel": null
+    },
+    {
+      "buff": "actors.buffs.Cripple",
+      "from": "actors.mobs.Acidic",
+      "turns": {
+        "min": 10,
+        "max": 10
+      },
+      "chance": 0.5,
+      "sampled": false,
+      "condition": {
+        "draft": "monsters",
+        "key": "onHit"
+      },
+      "strength": null,
+      "byLevel": null
+    }
+  ]
+}
