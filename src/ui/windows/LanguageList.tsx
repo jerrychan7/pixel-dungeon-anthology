@@ -1,11 +1,12 @@
 // 选语言的列表，设置窗口和标题页的语言按钮都用它，只列英文和有译文的语言。原版没有这一项。新写的。
 
-import { createSignal, createUniqueId, For, Show } from 'solid-js';
+import { createSignal, createUniqueId, For, onSettled, Show } from 'solid-js';
 import { GameInput } from '@logic/GameInput';
 import type { LanguageCode } from '@shared/languages';
 import { blockPage } from '../block-page';
 import { choices, switchLanguage, wantedLanguage } from '../language-session';
 import { Button } from '../widgets/Button';
+import { fitContent } from '../widgets/fit-content';
 import { t } from './i18n';
 import { isUnreviewed, languageLabel } from './language-label';
 import { settingsGame } from './settings-game';
@@ -32,6 +33,8 @@ export function LanguageList(props: {
   const [busy, setBusy] = createSignal(false);
   const [failed, setFailed] = createSignal(false);
   const noteId = createUniqueId();
+  let list: HTMLDivElement | undefined;
+  onSettled(() => (list === undefined ? undefined : fitContent(list)));
   const choose = (code: LanguageCode) => {
     if (code === wantedLanguage()) {
       props.onBack();
@@ -47,7 +50,12 @@ export function LanguageList(props: {
     });
   };
   return (
-    <div class="pd-languages">
+    <div
+      class="pd-languages"
+      ref={(element) => {
+        list = element;
+      }}
+    >
       <For each={choices}>
         {(choice) => {
           const { code, percent } = choice;

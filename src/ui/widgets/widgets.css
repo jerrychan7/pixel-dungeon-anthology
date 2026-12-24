@@ -480,3 +480,41 @@
   clip-path: inset(calc(var(--px) * 3) 0 0);
   opacity: 0.6;
 }
+
+/* 按钮里的字放不下时版面跟着内容走，见 fit-content.ts。窗口加宽到内容那么宽，最宽到屏幕。 */
+.pd-window-frame:has([data-fit]) {
+  width: min-content;
+  min-width: min(calc(var(--px) * var(--window-width, 130)), 100vw);
+  max-width: 100vw;
+}
+
+/* 加到最宽还放不下时外框停在屏幕那么宽：能换行的内容算出来的最小宽度比屏幕窄。 */
+.pd-window-frame:has([data-fit='narrow']) {
+  width: 100vw;
+}
+
+/* 标签页的窗口只为放下标签加宽，页面里的长句子照原来的宽度换行。 */
+.pd-window-frame:has(.pd-tabs[data-fit]) .pd-tab-panel {
+  contain: inline-size;
+}
+
+.pd-tabs[data-fit] > .pd-tab {
+  min-width: max-content;
+}
+
+/* 屏幕那么宽还放不下时标签换行。这一条的高和下面的边距不变，第一行照旧挂在外框的下沿，
+   后面的行接在下面。 */
+.pd-tabs[data-fit='narrow'] {
+  flex-wrap: wrap;
+  align-content: flex-start;
+}
+
+.pd-tabs[data-fit='narrow'] > .frame--tab-selected {
+  min-height: calc(var(--px) * 18);
+}
+
+/* 给后面几行标签留出地方，窗口连它们一起居中，不伸出屏幕。 */
+.pd-window-frame.frame--tab-set:has(.pd-tabs[data-fit='narrow']) {
+  margin-bottom: var(--fit-below, 0);
+  max-height: calc(100dvh - var(--px) * 28 - var(--fit-below, 0px));
+}

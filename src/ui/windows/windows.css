@@ -154,6 +154,15 @@
   gap: calc(var(--px) * 2);
 }
 
+/* 有名字放不下时两列按名字的宽度分，窗口跟着加宽；屏幕那么宽还放不下就排成一列。见 fit-content.ts。 */
+.pd-languages[data-fit='wide'] {
+  grid-template-columns: repeat(2, minmax(min-content, 1fr));
+}
+
+.pd-languages[data-fit='narrow'] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 /* 解释星号的小字和「没有换成」那一句都占满一行。 */
 .pd-languages p {
   grid-column: 1 / -1;

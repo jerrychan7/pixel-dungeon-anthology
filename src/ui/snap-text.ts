@@ -109,7 +109,8 @@ export function keepTextSharp(): void {
     subtree: true,
     childList: true,
     characterData: true,
-    attributeFilter: ['class', 'open', 'hidden'],
+    // data-fit 换了排法，见 fit-content.ts。
+    attributeFilter: ['class', 'open', 'hidden', 'data-fit'],
   });
   // 界面倍数写在根元素的 style 上。
   observer.observe(document.documentElement, { attributeFilter: ['style'] });

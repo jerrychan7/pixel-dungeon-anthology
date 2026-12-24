@@ -6,8 +6,9 @@
 import type { SheetRect } from '@content/sheets';
 import { textDirection } from '@shared/i18n';
 import type { JSX } from '@solidjs/web';
-import { createUniqueId, For, Show } from 'solid-js';
+import { createUniqueId, For, onSettled, Show } from 'solid-js';
 import { playClick } from './click';
+import { fitContent } from './fit-content';
 import { Icon } from './Icon';
 import { nextTab } from './tab-keys';
 
@@ -26,6 +27,7 @@ export function Tabs(props: {
 }) {
   const id = createUniqueId();
   let list: HTMLDivElement | undefined;
+  onSettled(() => (list === undefined ? undefined : fitContent(list)));
   const move = (event: KeyboardEvent) => {
     const next = nextTab(props.selected, props.tabs.length, event.key, textDirection());
     if (next === null) {

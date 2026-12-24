@@ -115,12 +115,15 @@
 .pd-surface-over {
   display: grid;
   width: calc(var(--px) * 72);
-  height: calc(var(--px) * 20);
+  min-height: calc(var(--px) * 20);
 }
 
-/* 原版按钮上的字只有一行。别的语言的「游戏结束」比按钮里面宽一点时伸到边框上，不换行。 */
+/* 原版按钮上的字只有一行。别的语言的「游戏结束」比按钮宽时按钮向后面加宽；加到屏幕边上还放不下
+   才换行。这一栏居中，从它的起始边到屏幕边上是半个屏幕加 36 个原版像素。 */
 .pd-surface-over > .pd-button {
-  white-space: nowrap;
+  width: max-content;
+  min-width: 100%;
+  max-width: calc(50vw + var(--px) * 36);
 }
 
 .pd-archs-reversed > div {
