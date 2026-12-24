@@ -1,6 +1,7 @@
 // 对应 [Tilemap.java](/pd.ignore/original/PD-classes/com/watabou/noosa/Tilemap.java#Tilemap,texture,tileset,data,mapWidth,mapHeight,size,cellW,cellH,vertices,quads,updated,map,updateVertices,draw)。
 // 原版的 vertices 和 quads 存每一格的顶点，这里换成 grid.uvs，每格只存贴图坐标：
 // 格子画在哪里由行列和格子大小决定，画图接口的实现自己算。
+// 1.9.2a 的改动（getTile）依据官方安装包，第三方代码没有移植，见 [地砖的第二套画法](/docs/research/version-1-9-2a.md#地砖的第二套画法)。
 
 import { present } from '@shared/at';
 import { Rect } from '@shared/Rect';
@@ -68,6 +69,11 @@ export class Tilemap extends Visual {
     this.updated.set(0, 0, this.mapWidth, this.mapHeight);
   }
 
+  /** 第 pos 格画切图表的第几格。子类可以覆盖，画的图块就可以和地形数组里的值不同。 */
+  protected getTile(pos: number): number {
+    return present(this.data[pos], `Tilemap：地形数组的第 ${pos} 项`);
+  }
+
   protected updateVertices(grid: TileGrid): void {
     const { left, top, right, bottom } = this.updated;
     // 原版四条边是 int，(int) 漏写时编译不过；这里收到小数或 NaN 就抛错，否则会悄悄重画错格子。
@@ -87,7 +93,7 @@ export class Tilemap extends Visual {
     for (let i = top; i < bottom; i += 1) {
       for (let j = left; j < right; j += 1) {
         const pos = i * this.mapWidth + j;
-        const tile = present(this.data[pos], `Tilemap：地形数组的第 ${pos} 项`);
+        const tile = this.getTile(pos);
         const uv = present(this.tileset.get(tile), `Tilemap：切图表的第 ${tile} 格`);
         grid.uvs[pos * 4] = uv.left;
         grid.uvs[pos * 4 + 1] = uv.top;

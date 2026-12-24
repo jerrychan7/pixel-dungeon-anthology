@@ -1,5 +1,6 @@
 // 覆盖：[DungeonTilemap.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/DungeonTilemap.java#DungeonTilemap,SIZE,screenToTile,overlapsPoint,discover,tileToWorld,tileCenterToWorld,tile,overlapsScreenPoint)。
 
+import { createHash } from 'node:crypto';
 import { LevelGrid } from '@logic/levels/LevelGrid';
 import { Game } from '@platform/Game';
 import { PointF } from '@shared/PointF';
@@ -15,8 +16,8 @@ import { RecordingRenderer } from './recording-renderer';
 import { SmartTexture } from './textures/SmartTexture';
 import { TextureCache } from './textures/TextureCache';
 
-// 4 列 2 行，每格 16×16。
-const sheet = new SmartTexture(64, 32, { kind: 'image', name: 'tiles.png' });
+// 和地砖图一样大：16 列 8 行，每格 16×16。
+const sheet = new SmartTexture(256, 128, { kind: 'image', name: 'tiles.png' });
 TextureCache.add('tiles.png', sheet);
 
 afterEach(() => {
@@ -61,6 +62,8 @@ test('用本层的地砖图和地形数组，数组不复制', () => {
   const tiles = new DungeonTilemap(lvl);
   expect([tiles.width, tiles.height]).toEqual([512, 512]);
   tiles.camera = new Camera(0, 0, 100, 100, 1);
+  // PT 在第 33 格（第 1 行第 1 列）是 64，在第 32 格是 0。
+  lvl.map[32] = 5;
   lvl.map[33] = 5;
 
   const renderer = new RecordingRenderer();
@@ -72,7 +75,35 @@ test('用本层的地砖图和地形数组，数组不复制', () => {
   }
   expect(draw.grid).toMatchObject({ columns: 32, rows: 32, cellWidth: 16, cellHeight: 16 });
   expect(draw.grid.texture).toBe(sheet);
-  expect(draw.uvs.slice(33 * 4, 33 * 4 + 4)).toEqual(new Float32Array([0.25, 0.5, 0.5, 1]));
+  expect(draw.uvs.slice(32 * 4, 32 * 4 + 4)).toEqual(new Float32Array([0.3125, 0, 0.375, 0.125]));
+  expect(draw.uvs.slice(33 * 4, 33 * 4 + 4)).toEqual(new Float32Array([0.3125, 0.5, 0.375, 0.625]));
+});
+
+test('全图每一格画上半张还是下半张，和官方 1.9.2a 的常量表一致', () => {
+  const tiles = new DungeonTilemap(level());
+  tiles.camera = new Camera(0, 0, 100, 100, 1);
+  const renderer = new RecordingRenderer();
+  renderer.beginFrame(100, 100);
+  tiles.draw(renderer);
+  const [draw] = renderer.draws;
+  if (draw?.kind !== 'tiles') {
+    throw new Error('应该画一张地图');
+  }
+  // 地形全是 0，所以贴图的上边是 0.5 的格子就是加了 64 的格子。每行写成一个 32 位数。
+  const rows = Array.from({ length: LevelGrid.HEIGHT }, (_, y) => {
+    let bits = 0;
+    for (let x = 0; x < LevelGrid.WIDTH; x += 1) {
+      const top = draw.uvs[(y * LevelGrid.WIDTH + x) * 4 + 1];
+      bits += top === 0.5 ? 2 ** x : 0;
+    }
+    return bits.toString(16).padStart(8, '0');
+  });
+  expect([rows[0], rows[1], rows[31]]).toEqual(['bc3fd615', '63c41a2e', '1d94676e']);
+  const lower = draw.uvs.filter((value, i) => i % 4 === 1 && value === 0.5);
+  expect(lower).toHaveLength(514);
+  expect(createHash('sha256').update(rows.join()).digest('hex')).toBe(
+    '6290d4af1d8cee35694d1ac36c7cb5e22ad4f09a4d9eaeecd5f3bb9fab167ea1',
+  );
 });
 
 test('本层没有地砖图时抛错', () => {
@@ -128,9 +159,9 @@ test('tile 按地形编号取图，没有这种地砖时抛错', () => {
   const tiles = new DungeonTilemap(level());
   const image = tiles.tile(5);
   expect(image.texture).toBe(sheet);
-  expect(image.getFrame()).toEqual(new RectF(0.25, 0.5, 0.5, 1));
+  expect(image.getFrame()).toEqual(new RectF(0.3125, 0, 0.375, 0.125));
   expect([image.width, image.height]).toEqual([16, 16]);
-  expect(() => tiles.tile(8)).toThrow('第 8 种地砖');
+  expect(() => tiles.tile(128)).toThrow('第 128 种地砖');
 });
 
 test('discover 盖上旧地砖，0.6 秒里淡出，然后两个都移走', () => {
@@ -140,7 +171,8 @@ test('discover 盖上旧地砖，0.6 秒里淡出，然后两个都移走', () =
   expect(group.list).toHaveLength(3);
   const image = addedImage(group);
   expect(image.point()).toEqual(new PointF(32, 16));
-  expect(image.getFrame()).toEqual(new RectF(0.25, 0.5, 0.5, 1));
+  // 第 34 格在 PT 里是 64，旧地砖的淡出仍用上半张图。
+  expect(image.getFrame()).toEqual(new RectF(0.3125, 0, 0.375, 0.125));
   expect(image.alpha()).toBe(1);
 
   Game.elapsed = 0.3;
