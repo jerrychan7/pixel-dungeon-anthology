@@ -1,14 +1,14 @@
 import { defineCategory } from '../core/category';
-import { toHtml } from '../core/html';
 import { draft } from './draft';
+import { collect, render } from './home';
 import { sites } from './sites';
 
 export const layout = defineCategory({
   name: 'layout',
   pages: [''],
-  implemented: false,
+  implemented: true,
   draft,
   sites,
-  collect: () => null,
-  render: () => toHtml(''),
+  collect,
+  render: (_page, data, ctx) => render(data, ctx),
 });

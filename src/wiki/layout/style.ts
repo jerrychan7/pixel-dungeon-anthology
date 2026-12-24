@@ -1,0 +1,217 @@
+// 样式。边框照原版 chrome.png 里提示框那一块的像素颜色画：border-image 只能用整张图，切不出那一块。
+// 一个原版像素画成两个 CSS 像素。方向只用逻辑属性，从右往左的语言不另写。
+
+export const BASE_CSS = `
+:root {
+  color-scheme: dark;
+  --page: #151611;
+  --fill: #3b3e36;
+  --shade: #353831;
+  --edge: #62665b;
+  --light: #9fa896;
+  --text: #ececdf;
+  --muted: #c3c7b6;
+  --title: #ffff44;
+  --link: #ffe58a;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  padding: 8px;
+  background: var(--page);
+  color: var(--text);
+  font: 1rem/1.5 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+a { color: var(--link); text-underline-offset: 0.15em; }
+:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+bdi { white-space: nowrap; }
+ul, ol { padding-inline-start: 1.25rem; }
+img { max-width: 100%; }
+
+h1, h2, h3 {
+  font-family: var(--title-font, system-ui), system-ui, sans-serif;
+  font-weight: normal;
+  font-synthesis: none;
+  color: var(--title);
+  line-height: 1.4;
+  hyphens: auto;
+  margin-block: 0.5rem;
+}
+h1, h2, h3 { font-size: calc(var(--title-size, 12px) * 2); }
+h2 { border-block-end: 2px solid var(--edge); }
+/* 小标题和条目名一样大：原版的字再小一倍认不清。用颜色分开。 */
+h3 { color: var(--text); margin-block-start: 1rem; }
+
+/* 草稿阶段别的语言页面里夹着英文：每段按它自己的文字决定方向，句号才不会跑到前面。 */
+main p, main li, footer p { unicode-bidi: plaintext; }
+
+.frame, main section, .body:not(:has(section)) {
+  background: var(--fill);
+  border: 2px solid;
+  border-color: var(--light) var(--edge) var(--edge) var(--light);
+  outline: 2px solid #000;
+  box-shadow: inset 0 0 0 2px var(--edge), inset 0 0 0 4px var(--shade);
+  padding: 8px 12px;
+  margin-block: 0 12px;
+}
+main section:target { border-color: var(--title); box-shadow: inset 0 0 0 4px var(--title); }
+section, [id] { scroll-margin-block-start: 8px; }
+main section { display: flow-root; }
+main section > .sprite { float: inline-end; margin-inline-start: 8px; margin-block-end: 4px; }
+
+.sprite {
+  display: inline-block;
+  flex: none;
+  vertical-align: middle;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+}
+
+.scroll {
+  clear: both;
+  max-width: 100%;
+  overflow-x: auto;
+  margin-block: 0.5rem;
+  background:
+    linear-gradient(to right, var(--fill) 40%, transparent) left / 3rem 100% no-repeat local,
+    linear-gradient(to left, var(--fill) 40%, transparent) right / 3rem 100% no-repeat local,
+    linear-gradient(to right, #000a, transparent) left / 0.75rem 100% no-repeat scroll,
+    linear-gradient(to left, #000a, transparent) right / 0.75rem 100% no-repeat scroll;
+}
+/* 汉字只在空格和标点处断行，「每次减伤」这类短句才不会被挤成一两个字一行。 */
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow-wrap: normal;
+  word-break: keep-all;
+  font-variant-numeric: tabular-nums;
+}
+th, td {
+  text-align: start;
+  vertical-align: top;
+  padding-block: 0.125rem;
+  padding-inline: 0.25rem 0.625rem;
+  border-block-end: 1px solid var(--edge);
+}
+th { color: var(--muted); font-size: 0.875rem; }
+td { min-width: 2.5rem; }
+/* 第一列是等级、层数或名字：横向滚动时留在原处。 */
+tr > :first-child {
+  position: sticky;
+  inset-inline-start: 0;
+  background: var(--fill);
+  border-inline-end: 1px solid var(--edge);
+}
+
+.skip { position: absolute; inset-block-start: -10rem; }
+.skip:focus { position: static; display: inline-block; margin-block-end: 8px; }
+.hidden-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; }
+header > a, summary { padding-block: 0.5rem; }
+header > a { display: inline-block; }
+header .brand { flex: 1 1 8rem; color: var(--title); }
+summary { cursor: pointer; color: var(--link); }
+header summary { display: inline-block; }
+header summary svg { vertical-align: -0.2em; margin-inline-end: 0.3em; }
+.pages-menu summary::before { content: '≡ '; }
+details.menu[open] { flex-basis: 100%; }
+.side ul, .pages-menu ul, .contents ul, .languages, .results, .tiles {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.side ul, .pages-menu ul, .contents ul, .languages { columns: 9.5rem; column-gap: 12px; }
+.side li, .pages-menu li, .contents li, .languages li { break-inside: avoid; }
+.side a, .pages-menu a, .contents a, .languages a { display: block; padding-block: 0.375rem; }
+[aria-current='page'] { color: var(--title); font-weight: bold; text-decoration: none; }
+
+search { flex: 1 1 100%; margin-block: 4px; }
+search input {
+  width: 100%;
+  font: inherit;
+  padding: 0.4rem 0.6rem;
+  color: var(--text);
+  background: var(--page);
+  border: 2px solid var(--light);
+}
+search p { margin: 0; color: var(--muted); font-size: 0.875rem; }
+.results li + li { border-block-start: 1px solid var(--edge); }
+.results a { display: block; padding-block: 0.5rem; text-decoration: none; }
+.results b { display: block; }
+.results small { display: inline-block; color: var(--muted); margin-inline-end: 0.75em; }
+
+.side { display: none; }
+footer { color: var(--muted); font-size: 0.875rem; padding-block-end: 3.5rem; }
+footer a { display: inline-block; padding-block: 0.5rem; margin-inline-end: 1rem; }
+.top {
+  position: fixed;
+  inset-block-end: 8px;
+  inset-inline-end: 8px;
+  width: 2.75rem;
+  height: 2.75rem;
+  display: grid;
+  place-content: center;
+  background: var(--fill);
+  border: 2px solid var(--light);
+  outline: 2px solid #000;
+  text-decoration: none;
+  font-size: 1.25rem;
+}
+
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr)); gap: 8px; }
+.tiles li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+  padding: 10px 4px;
+  background: var(--shade);
+  border: 2px solid var(--edge);
+  hyphens: auto;
+}
+.tiles li:hover { border-color: var(--light); }
+.tiles li:focus-within { outline: 3px solid #fff; }
+.tiles .icon { display: grid; place-content: center; min-height: 32px; }
+.tiles a::after { content: ''; position: absolute; inset: 0; }
+.tiles a:focus-visible { outline: none; }
+.tiles small { color: var(--muted); }
+
+.directory { max-width: 32rem; margin-inline: auto; }
+.directory .tiles { grid-template-columns: 1fr; margin-block-end: 12px; }
+
+@media (min-width: 62rem) {
+  .layout {
+    display: grid;
+    grid-template-columns: 14rem minmax(0, 48rem);
+    justify-content: center;
+    align-items: start;
+    column-gap: 16px;
+  }
+  .layout > header, .layout > footer { grid-column: 1 / -1; }
+  main { min-width: 0; }
+  .side {
+    display: block;
+    position: sticky;
+    inset-block-start: 8px;
+    max-height: calc(100vh - 16px);
+    overflow-y: auto;
+  }
+  .side ul { columns: 1; }
+  .pages-menu { display: none; }
+  header .brand { flex: 1 1 auto; }
+  search { flex: 0 1 20rem; }
+}
+`;

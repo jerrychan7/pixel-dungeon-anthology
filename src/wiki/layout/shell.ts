@@ -1,11 +1,15 @@
-// 页面外壳和样式。这一版只够看内容，版面、样式、搜索和语言切换在这个目录里做。
+// 页面外壳。除了搜索，页面上的东西没有脚本也能用。
 
-import { LANGUAGES, type LanguageCode } from '@shared/languages';
+import { ENGLISH_LANGUAGE_WORD, LANGUAGES, type LanguageCode } from '@shared/languages';
 import { SOURCE_URL } from '@shared/project-url';
-import { common } from '../core/draft';
+import { common, type CommonKey } from '../core/draft';
 import { draftText } from '../core/draft-format';
 import { html, type Html, trustedHtml } from '../core/html';
+import { pageLanguage } from '../core/pages';
 import type { ShellInput } from '../core/shell';
+import { draft } from './draft';
+import { headingFontCss } from './fonts';
+import { BASE_CSS } from './style';
 
 /**
  * 样式表里用到的原版图片（assets/original/pixel-dungeon/ 下的文件名，例如 'chrome.png'）。
@@ -14,12 +18,13 @@ import type { ShellInput } from '../core/shell';
 export const STYLE_IMAGES: readonly string[] = [];
 
 export function stylesheet(): string {
-  return `body { max-width: 48rem; margin: 0 auto; padding: 0 1rem; overflow-wrap: anywhere; }
-.sprite { display: inline-block; image-rendering: pixelated; }
-.scroll { overflow-x: auto; }
-th, td { text-align: start; padding-block: 0.25rem; padding-inline: 0 1rem; }
-`;
+  return `${headingFontCss()}\n${BASE_CSS}`;
 }
+
+const GLOBE = trustedHtml(
+  '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" aria-hidden="true">' +
+    '<circle cx="9" cy="9" r="7.5"/><ellipse cx="9" cy="9" rx="3.5" ry="7.5"/><path d="M1.5 9h15"/></svg>',
+);
 
 function document(language: LanguageCode, head: Html, body: Html): string {
   return String(
@@ -28,6 +33,7 @@ function document(language: LanguageCode, head: Html, body: Html): string {
         <head>
           <meta charset="utf-8" />
           <meta name="viewport" content="width=device-width, initial-scale=1" />
+          <meta name="theme-color" content="#151611" />
           ${head}
         </head>
         <body>
@@ -37,70 +43,137 @@ function document(language: LanguageCode, head: Html, body: Html): string {
   );
 }
 
+// 看不懂当前语言的读者靠英文的「语言」认出这个按钮；页面上的词已经是它时不再念一遍。
+function englishWord(shown: string): Html | false {
+  return shown !== ENGLISH_LANGUAGE_WORD && html` <span lang="en">${ENGLISH_LANGUAGE_WORD}</span>`;
+}
+
 function languageLinks(languages: ShellInput['languages']): Html {
-  return html`<ul>
+  return html`<ul class="languages">
     ${languages.map(
       ({ language, url, current }) =>
         html`<li>
-          <a href="${url}" lang="${language}" aria-current="${current ? 'page' : 'false'}">
-            ${LANGUAGES[language].name}
-          </a>
+          <a
+            href="${url}"
+            lang="${language}"
+            hreflang="${language}"
+            data-language
+            aria-current="${current ? 'page' : 'false'}"
+            >${LANGUAGES[language].name}</a
+          >
         </li>`,
     )}
   </ul>`;
 }
 
+function pageList(input: ShellInput): Html {
+  return html`<ul>
+    ${input.pages.map((one) => {
+      // 这一页没有当前语言时，标题是退回的那种语言。
+      const shown = pageLanguage(one.page, input.language);
+      return html`<li>
+        <a href="${one.url}" lang="${shown}" aria-current="${one.current ? 'page' : 'false'}"
+          >${one.title}</a
+        >
+      </li>`;
+    })}
+  </ul>`;
+}
+
+function alternateLinks(alternates: ShellInput['alternates']): Html {
+  return html`${alternates.map(
+    (one) => html`<link rel="alternate" hreflang="${one.language}" href="${one.url}" />`,
+  )}
+  ${alternates
+    .filter((one) => one.language === 'en')
+    .map((one) => html`<link rel="alternate" hreflang="x-default" href="${one.url}" />`)}`;
+}
+
+// 数和紧跟着的单位不分两行：数后面、词前面的那个空格换成不断行的。填进句子里的数有的套着
+// <bdi>（range、percent、ltr），有的就是文字。
+function keepUnits(body: Html): Html {
+  return trustedHtml(String(body).replaceAll(/(\d(?:<\/bdi>)?) (?=\p{L})/gu, '$1&nbsp;'));
+}
+
+// 页首目录。条目多时先收起来，免得第一屏全是目录。
+function contents(input: ShellInput, label: string): Html | false {
+  const { length } = input.contents;
+  return (
+    length > 1 &&
+    html`<nav class="contents frame" aria-label="${label}">
+      <details${trustedHtml(length <= 12 ? ' open' : '')}>
+        <summary><span dir="auto">${label}</span> (<bdi>${length}</bdi>)</summary>
+        <ul>
+          ${input.contents.map((one) => html`<li><a href="#${one.anchor}">${one.title}</a></li>`)}
+        </ul>
+      </details>
+    </nav>`
+  );
+}
+
 export function renderPage(input: ShellInput): string {
   const { language } = input;
-  const label = (key: keyof typeof common): string => draftText(common[key], language);
+  const label = (key: CommonKey): string => draftText(common[key], language);
+  const own = (key: keyof typeof draft): string => draftText(draft[key], language);
+  const siteName = label('page.home');
   return document(
     language,
-    html`<title>${input.title}</title>
+    html`<title>${input.title === siteName ? siteName : `${input.title} · ${siteName}`}</title>
       <link rel="canonical" href="${input.canonical}" />
-      ${input.alternates.map(
-        (one) => html`<link rel="alternate" hreflang="${one.language}" href="${one.url}" />`,
-      )}
-      ${input.alternates
-        .filter((one) => one.language === 'en')
-        .map((one) => html`<link rel="alternate" hreflang="x-default" href="${one.url}" />`)}
+      ${alternateLinks(input.alternates)}
       <link rel="stylesheet" href="${input.stylesheet}" />
       <script type="module" src="${input.script}"></script>`,
-    html`<header>
-        <a href="${input.homeUrl}">${label('home')}</a>
-        <nav>
-          <ul>
-            ${input.pages.map(
-              (one) =>
-                html`<li>
-                  <a href="${one.url}" aria-current="${one.current ? 'page' : 'false'}">
-                    ${one.title}
-                  </a>
-                </li>`,
-            )}
-          </ul>
-        </nav>
-        <details>
-          <summary>${label('languages')}</summary>
-          ${languageLinks(input.languages)}
-        </details>
-      </header>
-      <main>
-        <h1>${input.title}</h1>
-        ${
-          input.contents.length > 0 &&
-          html`<nav aria-label="${label('contents')}">
-            <ul>
-              ${input.contents.map((one) => html`<li><a href="#${one.anchor}">${one.title}</a></li>`)}
-            </ul>
-          </nav>`
-        }
-        ${input.body}
-      </main>
-      <footer>
-        <p>${label('unofficial')}</p>
-        <a href="${SOURCE_URL}">${label('source')}</a>
-        <a href="${input.licencesUrl}">${label('licences')}</a>
-      </footer>`,
+    html`<a class="skip" href="#main">${own('skip')}</a>
+      <div class="layout">
+        <header class="frame" id="top">
+          <a href="${input.siteHomeUrl}">${label('home')}</a>
+          <a class="brand" href="${input.homeUrl}">${siteName}</a>
+          <details class="menu">
+            <summary>
+              ${GLOBE}<span class="hidden-text"
+                >${label('languages')}${englishWord(label('languages'))}: </span
+              >${LANGUAGES[language].name}
+            </summary>
+            ${languageLinks(input.languages)}
+          </details>
+          <details class="menu pages-menu">
+            <summary>${own('allPages')}</summary>
+            <nav aria-label="${own('allPages')}">${pageList(input)}</nav>
+          </details>
+          <search
+            hidden
+            data-url="${input.searchUrl}"
+            data-home="${input.homeUrl}"
+            data-none="${own('noResults')}"
+            data-count="${own('results')}"
+            data-failed="${own('searchFailed')}"
+          >
+            <input
+              type="search"
+              aria-label="${own('search')}"
+              placeholder="${own('search')}"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              enterkeyhint="search"
+            />
+            <p role="status"></p>
+            <ul class="results"></ul>
+          </search>
+        </header>
+        <nav class="side frame" aria-label="${own('allPages')}">${pageList(input)}</nav>
+        <main id="main">
+          <h1>${input.title}</h1>
+          ${contents(input, label('contents'))}
+          <div class="body">${keepUnits(input.body)}</div>
+        </main>
+        <footer>
+          <p>${label('unofficial')}</p>
+          <a href="${SOURCE_URL}">${label('source')}</a>
+          <a href="${input.licencesUrl}">${label('licences')}</a>
+        </footer>
+      </div>
+      <a class="top" href="#top" aria-label="${own('top')}" title="${own('top')}">↑</a>`,
   );
 }
 
@@ -114,20 +187,31 @@ export interface DirectoryInput {
   readonly languages: ShellInput['languages'];
 }
 
+// 目录页各语言的完整网址：从本页的网址去掉 wiki/[语言/] 得到站点根。
+function directoryAlternates(input: DirectoryInput): ShellInput['alternates'] {
+  const path = (language: LanguageCode): string =>
+    language === 'en' ? 'wiki/' : `wiki/${language}/`;
+  const root = input.canonical.slice(0, -path(input.language).length);
+  return input.languages.map(({ language }) => ({ language, url: root + path(language) }));
+}
+
 /** /wiki/ 下列出各个 wiki 的小页面。 */
 export function renderDirectory(input: DirectoryInput): string {
   return document(
     input.language,
     html`<title>${input.title}</title>
       <link rel="canonical" href="${input.canonical}" />
+      ${alternateLinks(directoryAlternates(input))}
       <link rel="stylesheet" href="${input.stylesheet}" />`,
-    html`<main>
+    html`<main class="directory">
       <a href="${input.siteHomeUrl}">${draftText(common.home, input.language)}</a>
       <h1>${input.title}</h1>
-      <ul>
+      <ul class="tiles">
         ${input.wikis.map((one) => html`<li><a href="${one.url}">${one.title}</a></li>`)}
       </ul>
-      ${languageLinks(input.languages)}
+      <nav class="frame" aria-label="${draftText(common.languages, input.language)}">
+        ${languageLinks(input.languages)}
+      </nav>
     </main>`,
   );
 }

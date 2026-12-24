@@ -1,0 +1,97 @@
+// wiki 首页：按类别列出各页，每页配一个游戏里的图和条目数。
+
+import { ANCHORS } from '../core/anchors';
+import type { RenderContext } from '../core/category';
+import { itemOf, objectOf } from '../core/game';
+import { html, type Html } from '../core/html';
+import type { PageId } from '../core/pages';
+import { itemSprite, mobSprite } from '../core/png';
+import type { SpriteRef } from '../core/types';
+import { Char } from '@logic/actors/Char';
+import type { draft } from './draft';
+
+const GROUPS: readonly (readonly [keyof typeof draft, readonly PageId[]])[] = [
+  [
+    'groupItems',
+    ['weapons', 'armor', 'potions', 'scrolls', 'wands', 'rings', 'food', 'other-items'],
+  ],
+  ['groupCreatures', ['monsters', 'bosses', 'characters', 'effects', 'enchantments']],
+  ['groupDungeon', ['floors', 'rooms']],
+  [
+    'groupRules',
+    ['mechanics/combat', 'mechanics/hunger', 'mechanics/levelling', 'mechanics/identification'],
+  ],
+];
+
+const item = (id: string): SpriteRef => itemSprite(itemOf(id).image());
+
+function creature(id: string): SpriteRef {
+  const made = objectOf(id);
+  if (!(made instanceof Char) || !('spriteId' in made) || typeof made.spriteId !== 'string') {
+    throw new TypeError(`${id} 没有图。`);
+  }
+  return mobSprite(made.spriteId);
+}
+
+/** 整张图第一行里的第几格。 */
+const tile = (sheet: string, column: number, size: number): SpriteRef => ({
+  sheet,
+  x: column * size,
+  y: 0,
+  width: size,
+  height: size,
+});
+
+export function collect(): Partial<Record<PageId, SpriteRef>> {
+  return {
+    weapons: item('items.weapon.melee.Sword'),
+    armor: item('items.armor.PlateArmor'),
+    potions: item('items.potions.PotionOfHealing'),
+    scrolls: item('items.scrolls.ScrollOfUpgrade'),
+    wands: item('items.wands.WandOfMagicMissile'),
+    rings: item('items.rings.RingOfPower'),
+    food: item('items.food.Food'),
+    'other-items': item('items.keys.IronKey'),
+    monsters: creature('actors.mobs.Rat'),
+    bosses: creature('actors.mobs.Goo'),
+    characters: creature('actors.mobs.npcs.Shopkeeper'),
+    // 原版 buffs.png 里中毒的图标。
+    effects: tile('buffs.png', 3, 7),
+    enchantments: item('items.scrolls.ScrollOfEnchantment'),
+    // 原版地形图里向下的楼梯和门。
+    floors: tile('tiles0.png', 8, 16),
+    rooms: tile('tiles0.png', 5, 16),
+    'mechanics/combat': item('items.weapon.melee.Dagger'),
+    'mechanics/hunger': item('items.food.Pasty'),
+    'mechanics/levelling': item('items.potions.PotionOfExperience'),
+    'mechanics/identification': item('items.scrolls.ScrollOfIdentify'),
+  };
+}
+
+export function render(icons: ReturnType<typeof collect>, ctx: RenderContext): Html {
+  const counts = new Map<PageId, number>();
+  for (const [page] of Object.values(ANCHORS)) {
+    counts.set(page, (counts.get(page) ?? 0) + 1);
+  }
+  const tileOf = (page: PageId): Html => {
+    const icon = icons[page];
+    const count = counts.get(page);
+    return html`<li>
+      <span class="icon" aria-hidden="true">
+        ${icon !== undefined && ctx.sprite(icon, '', icon.width < 10 ? 4 : 2)}
+      </span>
+      <span>${ctx.pageLink(page)}</span>
+      ${count !== undefined && html`<small><bdi>${count}</bdi></small>`}
+    </li>`;
+  };
+  return html`<p>${ctx.text('intro')}</p>
+    ${GROUPS.map(
+      ([name, pages]) =>
+        html`<section>
+          ${ctx.heading(ctx.text(name))}
+          <ul class="tiles">
+            ${pages.map(tileOf)}
+          </ul>
+        </section>`,
+    )}`;
+}

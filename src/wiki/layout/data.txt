@@ -1,0 +1,135 @@
+{
+  "weapons": {
+    "sheet": "items.png",
+    "x": 64,
+    "y": 32,
+    "width": 16,
+    "height": 16
+  },
+  "armor": {
+    "sheet": "items.png",
+    "x": 64,
+    "y": 48,
+    "width": 16,
+    "height": 16
+  },
+  "potions": {
+    "sheet": "items.png",
+    "x": 16,
+    "y": 112,
+    "width": 16,
+    "height": 16
+  },
+  "scrolls": {
+    "sheet": "items.png",
+    "x": 16,
+    "y": 80,
+    "width": 16,
+    "height": 16
+  },
+  "wands": {
+    "sheet": "items.png",
+    "x": 48,
+    "y": 0,
+    "width": 16,
+    "height": 16
+  },
+  "rings": {
+    "sheet": "items.png",
+    "x": 64,
+    "y": 64,
+    "width": 16,
+    "height": 16
+  },
+  "food": {
+    "sheet": "items.png",
+    "x": 64,
+    "y": 0,
+    "width": 16,
+    "height": 16
+  },
+  "other-items": {
+    "sheet": "items.png",
+    "x": 16,
+    "y": 16,
+    "width": 16,
+    "height": 16
+  },
+  "monsters": {
+    "sheet": "rat.png",
+    "x": 0,
+    "y": 0,
+    "width": 16,
+    "height": 15
+  },
+  "bosses": {
+    "sheet": "goo.png",
+    "x": 0,
+    "y": 0,
+    "width": 20,
+    "height": 14
+  },
+  "characters": {
+    "sheet": "shopkeeper.png",
+    "x": 14,
+    "y": 0,
+    "width": 14,
+    "height": 14
+  },
+  "effects": {
+    "sheet": "buffs.png",
+    "x": 21,
+    "y": 0,
+    "width": 7,
+    "height": 7
+  },
+  "enchantments": {
+    "sheet": "items.png",
+    "x": 64,
+    "y": 80,
+    "width": 16,
+    "height": 16
+  },
+  "floors": {
+    "sheet": "tiles0.png",
+    "x": 128,
+    "y": 0,
+    "width": 16,
+    "height": 16
+  },
+  "rooms": {
+    "sheet": "tiles0.png",
+    "x": 80,
+    "y": 0,
+    "width": 16,
+    "height": 16
+  },
+  "mechanics/combat": {
+    "sheet": "items.png",
+    "x": 48,
+    "y": 32,
+    "width": 16,
+    "height": 16
+  },
+  "mechanics/hunger": {
+    "sheet": "items.png",
+    "x": 0,
+    "y": 224,
+    "width": 16,
+    "height": 16
+  },
+  "mechanics/levelling": {
+    "sheet": "items.png",
+    "x": 80,
+    "y": 112,
+    "width": 16,
+    "height": 16
+  },
+  "mechanics/identification": {
+    "sheet": "items.png",
+    "x": 112,
+    "y": 80,
+    "width": 16,
+    "height": 16
+  }
+}
