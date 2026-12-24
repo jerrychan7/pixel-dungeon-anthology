@@ -89,7 +89,9 @@ export default defineConfig({
         'src/shared/Callback.ts',
         'src/ui/pages/pages.ts',
       ],
-      reporter: ['text-summary', 'html'],
+      // text 在终端逐个文件列四项比例和没执行到的行号。maxCols: 0 让行号列不按终端宽度截断；
+      // skipFull: false 让四项都是 100% 的文件也列出来（在代理里运行时 Vitest 默认省略它们）。
+      reporter: ['text-summary', ['text', { maxCols: 0, skipFull: false }], 'html'],
       reportsDirectory: 'coverage',
     },
   },

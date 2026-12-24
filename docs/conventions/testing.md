@@ -16,7 +16,7 @@
 
   `coverage` 和 `untested` 量的是执行过没有。执行过不等于断言过：结果错了测试未必失败。
 
-- `pnpm run coverage` 只跑 `src/` 下的测试并统计 `src/` 下的代码，没有被任何测试载入的文件按 0% 列出；测试文件、`src/logic/testing/` 和只声明类型的文件不计，名单在 `vite.config.ts` 的 `test.coverage`。终端里打印四项总比例，细节看 `coverage/index.html`（在 macOS 上 `open coverage/index.html`）：按目录点进文件，没执行到的语句和分支在源码上有底色标记，行号旁是执行次数。不设最低线，`pnpm test` 和推送钩子不做这项统计。
+- `pnpm run coverage` 只跑 `src/` 下的测试并统计 `src/` 下的代码，没有被任何测试载入的文件按 0% 列出；测试文件、`src/logic/testing/` 和只声明类型的文件不计，名单在 `vite.config.ts` 的 `test.coverage`。终端里打印四项总比例和每个文件的四项比例、没执行到的行号，细节看 `coverage/index.html`（在 macOS 上 `open coverage/index.html`）：按目录点进文件，没执行到的语句和分支在源码上有底色标记，行号旁是执行次数。不设最低线，`pnpm test` 和推送钩子不做这项统计。
   - `src/ui` 和 `src/render` 里有要在浏览器里才能运行的代码（页面组件、WebGL2 画图等），多数测试在 Node 里跑，这些文件的比例低不说明逻辑部分缺测试。看 `src/logic`、`src/platform` 时按目录分开看，不要只看总数。
 - 覆盖声明：移植代码的测试文件在文件开头写一行注释，声明它覆盖哪些 Java 方法和属性（属性指字段、常量、枚举常量，定义见[移植清单怎么写](../porting/README.md)），写法和源文件的「对应」注释相同（见 [references.md](references.md)）。例如：
 
@@ -48,16 +48,19 @@
 8. 审核代理按以上各条逐条看测试，把违反的地方列出来。
 9. 修 bug 或写关键规则时，手工把实现改错一处，确认测试会失败，再改回来。不需要专门的工具，也不要求逐条都做。
 
-第 7 条用下面的命令。只看一个源文件时，不用排队：
+第 7 条看覆盖率报告。只看一部分源文件时，直接用 `vitest`：写明要跑哪些测试，再用 `--coverage.include` 写明要看哪些源文件（可以写多个，可以用通配符）。这样只跑这些测试，不用排队。
 
 ```sh
-pnpm exec vitest run <测试文件…> --coverage --coverage.include=<源文件> --coverage.reporter=text --coverage.reporter=html
+pnpm exec vitest run <测试文件或目录…> --coverage --coverage.include='<源文件或目录/**/*.ts>'
 ```
 
-看一批文件时用 `pnpm run coverage`，它跑 `src/` 下的全部测试，要排队。
+- 只有写在命令里的测试算数，别的测试走到的行在这份报告里算没走到。
+- 测试路径按文件路径里包含的文字匹配，不要写 `src/ui` 这样的上层目录，那会把界面扫描也带上。
+- `pnpm run coverage` 跑 `src/` 下的全部测试，要排队；它的命令里已经带着路径 `src`，后面再加路径缩不小范围。
 
-- 终端的 `% Branch` 一列是走到的分支比例。`Uncovered Line #s` 一列在还有行没执行时只列没执行的行，不能靠它找全没走到的分支。
-- 要找全，打开 `coverage/index.html`，点进源文件：黄色底的是没走到的分支；行里的 `I` 表示 `if` 成立的那一边没走到，`E` 表示不成立的那一边没走到。
+终端里先是总比例，然后每个文件一行：语句、分支、函数、行四项比例和 `Uncovered Line #s`。最后这一列在文件还有行没执行时只列没执行的行，行全执行了才列有分支没走到的行。要找全没走到的分支，打开 `coverage/index.html`，点进源文件：黄色底的是没走到的分支；行里的 `I` 表示 `if` 成立的那一边没走到，`E` 表示不成立的那一边没走到。下一次运行会覆盖 `coverage/`。
+
+覆盖率只说明代码执行过，不说明结果查得对不对。后者靠上面其他几条和审核。覆盖率不进推送钩子。
 
 ## 几个检出同时跑测试时排队
 
