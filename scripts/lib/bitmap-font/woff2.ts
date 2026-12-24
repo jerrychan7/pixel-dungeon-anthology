@@ -302,11 +302,13 @@ export interface FontMetrics {
   readonly descent: number;
   /** 字符编码和字形编号，编码从小到大，只能在 U+FFFF 以内。 */
   readonly codes: readonly (readonly [number, number])[];
+  /** 另外放进字体的表，例如连写字母要的 GSUB。 */
+  readonly tables?: ReadonlyMap<string, Buffer>;
 }
 
 function fontTables(
   { glyphs, alphas, layered }: ColorGlyphs,
-  { name, em, ascent, descent, codes }: FontMetrics,
+  { name, em, ascent, descent, codes, tables }: FontMetrics,
 ): Map<string, Buffer> {
   const data = glyphs.map(glyfEntry);
   const loca = [0];
@@ -329,6 +331,7 @@ function fontTables(
   });
 
   return new Map([
+    ...(tables ?? []),
     [
       'COLR',
       Buffer.concat([
@@ -442,6 +445,9 @@ const KNOWN_TAGS: Readonly<Record<string, number>> = {
   post: 7,
   glyf: 10,
   loca: 11,
+  GDEF: 26,
+  GPOS: 27,
+  GSUB: 28,
   COLR: 34,
   CPAL: 35,
 };
