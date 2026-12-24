@@ -28,6 +28,7 @@ pnpm dev          # 启动开发服务器，地址是 http://127.0.0.1:5173（�
 pnpm test         # 跑全部测试；界面测试要用本机装好的 Chrome，没装时跳过它们并说明原因
 pnpm run test:src # 只跑 src/ 的测试；test:scripts 只跑 scripts/ 的
 pnpm run test:quick # 只跑 src/ 下在 Node 里跑的测试，不含界面测试
+pnpm run test:node # 只跑在 Node 里跑的测试（src/ 和 scripts/）
 pnpm run test:sweep # 只跑界面扫描
 pnpm run test:queue # 完整测试、打包等命令整台机器同时只跑一个，看谁在跑、谁在排队
 pnpm run lint     # 静态检查（oxlint、规则代码的 import 检查与引用核对）
@@ -37,6 +38,7 @@ pnpm run refs     # 核对文档与源码注释里的引用
 pnpm run refs -- coverage <仓库>     # 列出某仓库里还没被调研文档引用的 Java 文件，和被引用的文件里还没被指到的成员
 pnpm run md-graph # 按小节查询文档（md-graph 子命令）
 pnpm run build    # 类型检查加打包，产物在 dist/
+pnpm run check:subpath # 打包以后，查产物放在子目录下能不能用
 pnpm run fonts    # 报告打包时会切出哪些像素字体、有没有缺字
 ```
 
@@ -56,7 +58,7 @@ pnpm run fonts    # 报告打包时会切出哪些像素字体、有没有缺字
 
 原版的图片和声音源文件在 `assets/original/pixel-dungeon/`，像素字体的源文件在 `assets/fusion-pixel/`。大图、声音包、界面字体和像素字体子集在打包和开发时由它们生成，不提交（见 [tech-stack.md](docs/architecture/tech-stack.md#原版的图片和声音从哪里来)）；开发、测试、打包都不需要 `pd.ignore/`。
 
-提交时会自动跑 lint（oxlint、规则代码的 import 检查与引用核对）和格式检查，推送前会自动跑类型检查和 `src/` 下在 Node 里跑的测试（`pnpm run test:quick`）。钩子不跑界面测试和 `scripts/` 的测试：合入 `main` 前自己跑一次 `pnpm test`，以后交给 CI。引用核对要用到 codegraph 的索引，没建索引时会报错并提示建法。
+提交时会自动跑 lint（oxlint、规则代码的 import 检查与引用核对）和格式检查，推送前会自动跑类型检查和 `src/` 下在 Node 里跑的测试（`pnpm run test:quick`）。钩子不跑界面测试和 `scripts/` 的测试：合入 `main` 前自己跑一次 `pnpm test`。推送 `main`、开 PR 和发布时 CI 会再跑完整检查，见[检查、发布和回退](docs/operations/releasing.md)。引用核对要用到 codegraph 的索引，没建索引时会报错并提示建法。
 
 查文档用 `pnpm run refs -- find <路径>`、`pnpm run refs -- explore <关键词>`、`pnpm run refs -- unused`、`pnpm run refs -- coverage <仓库>`，详细见 [references.md](docs/conventions/references.md)。
 
