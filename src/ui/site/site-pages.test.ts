@@ -1,7 +1,7 @@
 // 首页和 404 页面里手写的内容：网站地址、英文文字、和游戏界面相同的那几条词条。新写的。
 
-import { readdirSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { existsSync, readFileSync, statSync } from 'node:fs';
+import { dirname, join, relative } from 'node:path';
 import { describe, expect, test } from 'vitest';
 import { LANGUAGE_CODES } from '@shared/languages';
 import { SITE_URL, SOURCE_URL } from '@shared/project-url';
@@ -26,8 +26,15 @@ const SHOWN: Readonly<Record<string, string>> = {
   portedFrom: en.PixelDungeon.portedFrom.replace('{game}', 'Pixel Dungeon __PORTED_VERSION__'),
 };
 
-test('首页的规范地址、标题和描述', () => {
-  expect(index).toContain(`<link rel="canonical" href="${SITE_URL}" />`);
+test.each([
+  ['index.html', SITE_URL],
+  ['original/index.html', `${SITE_URL}original/`],
+])('%s 的规范地址是这一页的完整网址', (file, address) => {
+  const found = [...read(file).matchAll(/<link rel="canonical" href="([^"]*)"/g)];
+  expect(found.map(([, url]) => url)).toEqual([address]);
+});
+
+test('首页的标题、描述和源码链接', () => {
   expect(index).toContain(`<title>${en.Hub.title}</title>`);
   expect(index).toContain(`content="${en.Hub.description}"`);
   expect(index).toContain(`href="${SOURCE_URL}"`);
@@ -76,12 +83,41 @@ test.each([
   }
 });
 
-test('首页的代码不引入规则代码和画图代码', () => {
-  const directory = import.meta.dirname;
-  const imports = readdirSync(directory)
-    .filter((file) => file.endsWith('.ts') && !file.includes('.test.'))
-    .flatMap((file) => [
-      ...readFileSync(join(directory, file), 'utf8').matchAll(/from '([^']+)'/g),
-    ]);
-  expect(imports.filter(([, from]) => /@logic|@render/.test(from ?? ''))).toEqual([]);
+// 一个模块运行时引入的本项目模块。只引类型的 import 打包时去掉，不算。
+function importsOf(file: string): string[] {
+  const source = readFileSync(file, 'utf8');
+  const found = source.matchAll(/^(?:import|export)\s+(?!type\s)(?:[^'";]*?\sfrom\s+)?'([^']+)'/gm);
+  return [...found].flatMap(([, from = '']) => {
+    const alias = /^@(logic|render|ui|platform|content|shared)\/(.*)$/.exec(from);
+    let path: string;
+    if (alias !== null) {
+      path = join(root, 'src', alias[1] ?? '', alias[2] ?? '');
+    } else if (from.startsWith('.')) {
+      path = join(dirname(file), from);
+    } else {
+      return [];
+    }
+    if (/\.(css|png|json)(\?url)?$/.test(path)) {
+      return [];
+    }
+    const module = ['', '.ts', '.tsx', '/index.ts']
+      .map((end) => `${path}${end}`)
+      .find((each) => existsSync(each) && statSync(each).isFile());
+    if (module === undefined) {
+      throw new Error(`${file} 引入的 ${from} 找不到。`);
+    }
+    return [module];
+  });
+}
+
+test('首页的脚本连同它引入的共用模块，不带进规则代码和画图代码', () => {
+  const seen = new Set([join(import.meta.dirname, 'main.ts')]);
+  for (const file of seen) {
+    for (const next of importsOf(file)) {
+      seen.add(next);
+    }
+  }
+  const reached = [...seen].map((file) => relative(root, file));
+  expect(reached).toContain('src/shared/i18n.ts');
+  expect(reached.filter((file) => /^src\/(logic|render)\//.test(file))).toEqual([]);
 });
