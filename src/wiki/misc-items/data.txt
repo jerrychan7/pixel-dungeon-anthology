@@ -536,7 +536,8 @@
       "price": 0,
       "keptOnResurrect": true,
       "shop": [],
-      "startsWith": []
+      "startsWith": [],
+      "useTurns": 2
     },
     "items.Bomb": {
       "price": 10,
@@ -624,6 +625,7 @@
       "keptOnResurrect": true,
       "shop": [],
       "startsWith": [],
+      "useTurns": 1,
       "size": 10,
       "drink": [
         {
@@ -763,7 +765,8 @@
       "price": 0,
       "keptOnResurrect": true,
       "shop": [],
-      "startsWith": []
+      "startsWith": [],
+      "useTurns": 1
     },
     "items.TomeOfMastery": {
       "price": 0,
@@ -816,6 +819,7 @@
         }
       ],
       "startsWith": [],
+      "useTurns": 1,
       "lightTurns": 250,
       "viewDistance": 4
     },
@@ -837,6 +841,7 @@
         }
       ],
       "startsWith": [],
+      "useTurns": 2,
       "accuracy": 1.5,
       "delay": 0.6
     }
@@ -845,7 +850,8 @@
     "id": "plants.Firebloom.Seed",
     "wardenBarkskin": 0.3333333333333333,
     "wardenSeed": 0.2000000000000001,
-    "wardenDew": 0.20000000000000004
+    "wardenDew": 0.20000000000000004,
+    "plantTurns": 1
   },
   "grass": {
     "seed": 0.05555555555555555,
@@ -1081,14 +1087,14 @@
     },
     {
       "buff": "actors.buffs.Barkskin",
-      "from": "plants.Sungrass.Seed",
-      "turns": null,
-      "chance": 1,
-      "sampled": false,
-      "condition": {
+      "from": {
         "draft": "misc-items",
         "key": "wardenAnyPlant"
       },
+      "turns": null,
+      "chance": 1,
+      "sampled": false,
+      "condition": null,
       "strength": null,
       "byLevel": null
     }

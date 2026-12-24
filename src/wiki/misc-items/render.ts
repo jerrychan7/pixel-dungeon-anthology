@@ -12,6 +12,8 @@ import { type collect, type Effect, type Entry, IDS } from './collect';
 
 type Data = ReturnType<typeof collect>;
 
+const LAST_SHOP = 21;
+
 /** 条目正文里草稿的句子，键是「条目编号末段」。 */
 function keyOf(id: string): string {
   return id.replace(/^(items|plants)\./, '').replace(/^(food|bags|keys|quest)\./, '');
@@ -285,6 +287,12 @@ function facts(ctx: RenderContext, id: string, entry: Entry, data: Data): Html[]
         entry.shop.map((row) => [row.depth, row.price]),
       ),
     );
+    // 最后一家是小恶魔的，任务做完才开。
+    const last = entry.shop.find((row) => row.depth === LAST_SHOP);
+    if (last !== undefined) {
+      const imp = ctx.link('actors.mobs.npcs.Imp');
+      out.push(paragraph(ctx.text('lastShop', { depth: last.depth, imp })));
+    }
   }
   if (entry.keptOnResurrect && !id.startsWith('items.keys.')) {
     out.push(paragraph(ctx.text('kept')));
@@ -347,9 +355,11 @@ export function render(
     return html`${onPage.map(section)}`;
   }
   const { plants, grass } = data;
-  const seedIntro = html`${ctx.heading(ctx.text('seeds'))} ${paragraph(ctx.text('seeds.use'))}
+  const seedIntro = html`${ctx.heading(ctx.text('seeds'))}
+  ${paragraph(ctx.text('seeds.use', { turns: plants.plantTurns }))}
   ${paragraph(ctx.text('seeds.alchemy'))}
   ${paragraph(ctx.text('seeds.grass', { chance: percent(grass.seed) }))}
+  ${paragraph(ctx.text('seeds.shop'))}
   ${paragraph(
     ctx.text('seeds.warden', {
       barkskin: ctx.link('actors.buffs.Barkskin'),

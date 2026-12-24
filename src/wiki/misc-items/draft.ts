@@ -13,20 +13,29 @@ export const draft = {
     'zh-Hans': '种子和植物',
   },
   'seeds.use': {
-    en: 'Throw a seed, or plant it at your feet, to grow its plant. The plant works once, when a creature or an item touches it, and then withers.',
+    en: 'Throw a seed, or plant it at your feet, which takes {turns} turn, to grow its plant. The plant works once, when a creature walking on the ground or an item touches it, and then withers. Levitating and flying creatures pass over it.',
     'zh-Hans':
-      '把种子扔出去，或种在脚下，就长出植物。植物在生物或物品碰到它时起作用一次，然后枯萎。',
-    rules: { files: ['logic/plants/Plant.ts', 'logic/levels/Level.ts'], digest: '127fb470cbca' },
+      '把种子扔出去，或花 {turns} 回合种在脚下，就长出植物。植物在地面行走的生物或物品碰到它时起作用一次，然后枯萎。飘浮和飞行的生物从上面经过不会触发。',
+    rules: {
+      files: [
+        'logic/plants/Plant.ts',
+        'logic/levels/Level.ts',
+        'logic/actors/hero/Hero.ts',
+        'logic/actors/mobs/Mob.ts',
+      ],
+      digest: 'aab1f4614cfa',
+    },
   },
   'seeds.alchemy': {
-    en: 'Put three seeds into an alchemy pot to get a potion. With mixed seeds, the result favours the kind you put more of, and is sometimes a random potion.',
+    en: 'Put at least three seeds into an alchemy pot to get a potion. With mixed seeds, the result favours the kind you put more of, and is sometimes a random potion.',
     'zh-Hans':
-      '往炼金锅里放进三颗种子可以炼出药水。种子混着放时，放得多的那种更容易成为结果，也可能得到随机药水。',
+      '往炼金锅里放进至少三颗种子可以炼出药水。种子混着放时，放得多的那种更容易成为结果，也可能得到随机药水。',
     rules: { files: ['logic/items/Heap.ts'], digest: '70845c6e347b' },
   },
   'seeds.grass': {
-    en: 'Trampling high grass drops a random seed {chance} of the time; a ring of herbalism raises this.',
-    'zh-Hans': '踩倒高草时有 {chance} 的概率掉出一颗随机种子；草药学戒指提高这个概率。',
+    en: 'Trampling high grass drops a random seed {chance} of the time without a ring of herbalism, which raises this. Nothing drops in the no-herbalism challenge.',
+    'zh-Hans':
+      '没戴草药学戒指时，踩倒高草有 {chance} 的概率掉出一颗随机种子；戒指提高这个概率。在禁草药挑战里什么都不掉。',
     rules: { files: ['logic/levels/features/HighGrass.ts'], digest: '7cdf0a9c7534' },
   },
   'seeds.warden': {
@@ -53,8 +62,8 @@ export const draft = {
     },
   },
   perFloor: {
-    en: 'Each ordinary floor places one food; this is it {chance} of the time.',
-    'zh-Hans': '每个普通楼层会放一份食物，是它的概率为 {chance}。',
+    en: 'Each ordinary floor places one food; this is it {chance} of the time. In the no-food challenge it is turned into gold.',
+    'zh-Hans': '每个普通楼层会放一份食物，是它的概率为 {chance}。在禁食挑战里它会变成金币。',
     rules: { files: ['logic/levels/Level.ts', 'content/item-chances.ts'], digest: '2d99b9c1c847' },
   },
   alchemy: {
@@ -364,12 +373,18 @@ export const draft = {
     rules: { files: ['logic/actors/mobs/npcs/Ghost.ts'], digest: '43b0eabd9192' },
   },
   'RatSkull.1': {
-    en: 'Wanted by the {ghost}, who gives a weapon or an armor for it. Once you have taken the quest, killing a creature on that floor brings out the {fetidRat}, which drops it.',
+    en: 'Wanted by the {ghost}, who gives a weapon or an armor for it. Once you have taken the quest, killing a rat, gnoll or crab on that floor brings out the {fetidRat}, which drops it.',
     'zh-Hans':
-      '{ghost}要的东西，带回去可以换一把武器或一件护甲。接下任务后，在那一层杀怪会引来{fetidRat}，它会掉出这个头骨。',
+      '{ghost}要的东西，带回去可以换一把武器或一件护甲。接下任务后，在那一层杀老鼠、豺狼人或螃蟹会引来{fetidRat}，它会掉出这个头骨。',
     rules: {
-      files: ['logic/actors/mobs/npcs/Ghost.ts', 'logic/actors/mobs/FetidRat.ts'],
-      digest: '845f46863d86',
+      files: [
+        'logic/actors/mobs/npcs/Ghost.ts',
+        'logic/actors/mobs/FetidRat.ts',
+        'logic/actors/mobs/Rat.ts',
+        'logic/actors/mobs/Gnoll.ts',
+        'logic/actors/mobs/Crab.ts',
+      ],
+      digest: 'aa3b24c2f8f0',
     },
   },
   'Pickaxe.1': {
@@ -391,9 +406,9 @@ export const draft = {
     },
   },
   'DarkGold.1': {
-    en: 'Bring {wanted} of them and the {pickaxe} to the {blacksmith}. All of them are taken, even extra ones; in return the blacksmith reforges two items.',
+    en: 'When the blacksmith asks for dark gold, bring {wanted} of them and the {pickaxe} to the {blacksmith}. All of them are taken, even extra ones; in return the blacksmith reforges two items, once.',
     'zh-Hans':
-      '带 {wanted} 块和{pickaxe}交给{blacksmith}。多出来的也全部收走；回报是帮你重铸两件物品。',
+      '铁匠要暗金矿时，带 {wanted} 块和{pickaxe}交给{blacksmith}。多出来的也全部收走；回报是帮你重铸两件物品，只有一次。',
     rules: { files: ['logic/actors/mobs/npcs/Blacksmith.ts'], digest: '55f1a548e05a' },
   },
   'DwarfToken.1': {
@@ -420,25 +435,31 @@ export const draft = {
     },
   },
   'Ankh.1': {
-    en: 'When you die you are asked whether to use it. You return with full health, keeping what you have equipped, your keys and quest or other unique items; other items and all gold are lost. Curses on equipped items are lifted.',
+    en: 'When you are about to die, a full dew vial is drunk first; otherwise you are asked whether to use the ankh. You return with full health, keeping what you have equipped and quest and other special items. Everything else is lost: all gold, your progress to the next level, and your bags with everything in them, so keys in the key ring go too. Curses on equipped items are lifted.',
     'zh-Hans':
-      '死亡时会问你要不要用它。复活时生命全满，保留已装备的物品、钥匙，以及任务物品等独一无二的东西；其余物品和全部金币丢失。装备上的诅咒解除。',
+      '快死时，装满的露珠瓶会先自动喝掉；否则会问你要不要用重生十字架。复活时生命全满，保留已装备的物品，以及任务物品等特殊物品。其余全部丢失：所有金币、当前这一级的经验，还有背包里的袋子和袋里的东西，所以钥匙环里的钥匙也一起丢掉。装备上的诅咒解除。',
     rules: {
-      files: ['logic/actors/hero/Hero.ts', 'logic/actors/hero/Belongings.ts'],
-      digest: '7e1d820a4c19',
+      files: [
+        'logic/actors/hero/Hero.ts',
+        'logic/actors/hero/Belongings.ts',
+        'logic/items/bags/Keyring.ts',
+        'logic/items/DewVial.ts',
+      ],
+      digest: '0dfe53e4a327',
     },
   },
   'Ankh.2': {
-    en: 'On an ordinary floor you stay on that floor, with its monsters replaced. On a boss floor the whole floor is made anew and its keys you held are lost.',
-    'zh-Hans': '在普通楼层原地重来，怪物换一批。在首领层整层重新生成，手里这一层的钥匙也丢掉。',
+    en: 'On an ordinary floor you stay on that floor and its monsters are reset. On a boss floor the whole floor is made anew.',
+    'zh-Hans': '在普通楼层原地重来，怪物重置。在首领层整层重新生成。',
     rules: {
       files: ['logic/LevelChange.ts', 'logic/levels/Level.ts', 'logic/actors/hero/Belongings.ts'],
       digest: '7bfc9dc92cb1',
     },
   },
   'ArmorKit.1': {
-    en: 'Dropped by the {king}. The new class armor keeps the old armor’s strength requirement, protection and glyph, and can use your class ability.',
-    'zh-Hans': '{king}掉落。做成的职业护甲保留原护甲的力量需求、防御和刻印，并能使用职业技能。',
+    en: 'Dropped by the {king}. Applying it takes {useTurns} turns. The new class armor keeps the old armor’s strength requirement, protection and glyph, and can use your class ability.',
+    'zh-Hans':
+      '{king}掉落。使用花 {useTurns} 回合，做成的职业护甲保留原护甲的力量需求、防御和刻印，并能使用职业技能。',
     rules: {
       files: [
         'logic/items/ArmorKit.ts',
@@ -449,10 +470,13 @@ export const draft = {
     },
   },
   'Bomb.1': {
-    en: 'Explodes where it lands, hurting every creature on that tile and the tiles around it, you included, and destroying things that burn. Survivors get {paralysis} for {paralysisTurns} turns. Armor lowers the damage.',
+    en: 'Explodes where it lands, hurting what is on that tile and the tiles around it, you included, and destroying things that burn. Survivors get {paralysis} for {paralysisTurns} turns. Armor lowers the damage. A shopkeeper caught in it leaves and the goods vanish.',
     'zh-Hans':
-      '在落点爆炸，伤到落点和周围格子里的所有生物（包括你自己），并毁掉能烧的东西。没死的生物{paralysis} {paralysisTurns} 回合。护甲能减轻伤害。',
-    rules: { files: ['logic/items/Bomb.ts'], digest: '985b10cce11d' },
+      '在落点爆炸，伤到落点和周围格子里的生物（包括你自己），并毁掉能烧的东西。没死的生物{paralysis} {paralysisTurns} 回合。护甲能减轻伤害。炸到店主，店主会离开，货物消失。',
+    rules: {
+      files: ['logic/items/Bomb.ts', 'logic/actors/mobs/npcs/Shopkeeper.ts'],
+      digest: 'be3f6904a2cd',
+    },
   },
   'Bomb.2': {
     en: 'Found in groups of {quantity}.',
@@ -477,9 +501,9 @@ export const draft = {
     },
   },
   'DewVial.1': {
-    en: 'One appears per run, in the sewers. It holds {size} drops; drinking empties it, and more drops heal disproportionately more. When full it is drunk for you as you are about to die.',
+    en: 'At most one appears per run, in the sewers. It holds {size} drops; drinking takes {useTurns} turn and empties it, and more drops heal disproportionately more. When full it is drunk for you as you are about to die.',
     'zh-Hans':
-      '每局在下水道出现一个。最多装 {size} 颗露珠；喝一次倒空，攒得越多，每颗回得越多。装满时，在你将要死亡时自动喝掉。',
+      '每局最多在下水道出现一个。最多装 {size} 颗露珠；花 {useTurns} 回合喝一次，倒空，攒得越多，每颗回得越多。装满时，在你将要死亡时自动喝掉。',
     rules: {
       files: ['logic/items/DewVial.ts', 'logic/levels/SewerLevel.ts', 'logic/actors/hero/Hero.ts'],
       digest: 'a1f82de7003c',
@@ -504,8 +528,9 @@ export const draft = {
     rules: { files: ['logic/levels/painters/GardenPainter.ts'], digest: '534635905fce' },
   },
   'LloydsBeacon.1': {
-    en: 'First set it to mark where you stand; later return to that spot, even from another floor. Returning clears the mark, and the beacon can be set again.',
-    'zh-Hans': '先设置，记下脚下的位置；之后可以回到那里，隔层也行。返回后记号清掉，信标还能再设。',
+    en: 'First set it to mark where you stand, which takes {useTurns} turn; later return to that spot, even from another floor. Returning clears the mark, and the beacon can be set again.',
+    'zh-Hans':
+      '花 {useTurns} 回合设置，记下脚下的位置；之后可以回到那里，隔层也行。返回后记号清掉，信标还能再设。',
     rules: { files: ['logic/items/LloydsBeacon.ts'], digest: '70f678d52e63' },
   },
   'LloydsBeacon.2': {
@@ -520,8 +545,9 @@ export const draft = {
     rules: { files: ['logic/items/TomeOfMastery.ts'], digest: '8376f020b59d' },
   },
   'TomeOfMastery.2': {
-    en: 'Dropped by {tengu}. Heroes who have already earned the class’s mastery badge start with one instead.',
-    'zh-Hans': '{tengu}掉落。已经拿到该职业精通徽章的，开局就带一本。',
+    en: 'Heroes who have already earned the class’s mastery badge start with one. {tengu} drops one too, unless you have the badge and have not chosen a subclass yet.',
+    'zh-Hans':
+      '已经拿到该职业精通徽章的，开局就带一本。{tengu}也会掉落一本；但有徽章而还没选进阶职业时不掉。',
     rules: {
       files: ['logic/actors/mobs/Tengu.ts', 'logic/actors/hero/init-hero.ts'],
       digest: 'e0d86fe6d7aa',
@@ -536,26 +562,41 @@ export const draft = {
     },
   },
   'Torch.1': {
-    en: 'Lighting it gives {light} for {lightTurns} turns: you see at least {viewDistance} tiles. It matters in the demon halls, where you see less the deeper you go. Each floor there has one.',
+    en: 'Lighting it takes {useTurns} turn and gives {light} for {lightTurns} turns: you see at least {viewDistance} tiles. It matters in the demon halls, where you see less the deeper you go. One lies on each floor there except the shop floor and the boss floor.',
     'zh-Hans':
-      '点燃后得到{light}，持续 {lightTurns} 回合：至少能看 {viewDistance} 格。恶魔大厅越往下看得越近，在那里很有用。恶魔大厅每层放一支。',
+      '花 {useTurns} 回合点燃，得到{light}，持续 {lightTurns} 回合：至少能看 {viewDistance} 格。恶魔大厅越往下看得越近，在那里很有用。恶魔大厅除商店层和首领层外，每层放一支。',
     rules: {
-      files: ['logic/items/Torch.ts', 'logic/actors/buffs/Light.ts', 'logic/levels/HallsLevel.ts'],
-      digest: '00a862ce8f5d',
+      files: [
+        'logic/items/Torch.ts',
+        'logic/actors/buffs/Light.ts',
+        'logic/levels/HallsLevel.ts',
+        'logic/levels/LastShopLevel.ts',
+      ],
+      digest: '4471ab9c53fe',
     },
   },
   'Weightstone.1': {
-    en: 'Apply it to a melee weapon or a boomerang and choose: {accuracy} more accuracy, or attacks that take {delay} less time. It also restores the weapon’s durability, and a new choice replaces the old one.',
+    en: 'Apply it to a melee weapon or a boomerang, which takes {useTurns} turns, and choose: {accuracy} more accuracy, or attacks that take {delay} less time. It also restores the weapon’s durability, and a new choice replaces the old one.',
     'zh-Hans':
-      '用在近战武器或回旋镖上，二选一：精准提高 {accuracy}，或每次攻击用时减少 {delay}。同时修复武器的耐久；再用一次会替换原来的选择。',
+      '花 {useTurns} 回合用在近战武器或回旋镖上，二选一：精准提高 {accuracy}，或每次攻击用时减少 {delay}。同时修复武器的耐久；再用一次会替换原来的选择。',
     rules: {
       files: ['logic/items/Weightstone.ts', 'logic/items/weapon/Weapon.ts'],
       digest: '424e48626acf',
     },
   },
   grassDew: {
-    en: 'Trampling high grass drops a dewdrop {chance} of the time.',
-    'zh-Hans': '踩倒高草时有 {chance} 的概率掉出露珠。',
+    en: 'Without a ring of herbalism, trampling high grass drops a dewdrop {chance} of the time. Nothing drops in the no-herbalism challenge.',
+    'zh-Hans': '没戴草药学戒指时，踩倒高草有 {chance} 的概率掉出露珠。在禁草药挑战里什么都不掉。',
     rules: { files: ['logic/levels/features/HighGrass.ts'], digest: '7cdf0a9c7534' },
+  },
+  'seeds.shop': {
+    en: 'A shopkeeper touched by a plant’s fire, cold or gas leaves, and the goods vanish.',
+    'zh-Hans': '店主被植物的火、寒气或气体波及就会离开，货物消失。',
+    rules: { files: ['logic/actors/mobs/npcs/Shopkeeper.ts'], digest: 'b61e96b4d44a' },
+  },
+  lastShop: {
+    en: 'The shop on floor {depth} is there only once the quest of the {imp} is done.',
+    'zh-Hans': '第 {depth} 层的商店要完成{imp}的任务后才有。',
+    rules: { files: ['logic/levels/LastShopLevel.ts'], digest: '2bdd5b0189a9' },
   },
 } satisfies Draft;

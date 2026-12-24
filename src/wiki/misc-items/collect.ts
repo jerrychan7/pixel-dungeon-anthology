@@ -33,6 +33,8 @@ import { Room, RoomDoor } from '@logic/levels/Room';
 import { RoomType } from '@logic/levels/RoomType';
 import { Terrain } from '@logic/levels/Terrain';
 import { answerQuestion } from '@logic/questions';
+import { itemRef } from '@logic/item-refs';
+import { ClothArmor } from '@logic/items/armor/ClothArmor';
 import { Fire } from '@logic/actors/blobs/Fire';
 import { ConfusionGas } from '@logic/actors/blobs/ConfusionGas';
 import type { PlantSeed } from '@logic/plants/Plant';
@@ -627,6 +629,31 @@ function classWays() {
   return { classes: classes.map(tome), furyBelow: Fury.LEVEL };
 }
 
+/** 做一个动作花的回合。answer 是动作接着问选哪件物品时的回答。 */
+function useTurns(id: string, action: string, answer: Item | null = null): number {
+  const scene = openScene();
+  healthy(scene, 100, 1);
+  const item = carried(scene, itemOf(id));
+  if (item instanceof DewVial) {
+    item.fill();
+  }
+  if (answer !== null) {
+    carried(scene, answer);
+  }
+  const before = scene.hero.cooldown();
+  item.execute(scene.hero, action);
+  const question = scene.questions.at(-1);
+  if (answer !== null && question !== undefined) {
+    answerQuestion(question.id, { item: itemRef(answer) });
+  }
+  // 磨刀石选完武器还要选提高哪一项。
+  const choice = scene.questions.at(-1);
+  if (choice !== question && choice !== undefined) {
+    answerQuestion(choice.id, { option: 0 });
+  }
+  return scene.hero.cooldown() - before;
+}
+
 /** 某一个条目特有的数值。 */
 const OWN: Readonly<Record<string, () => object>> = {
   'items.food.MysteryMeat': () => ({
@@ -645,12 +672,20 @@ const OWN: Readonly<Record<string, () => object>> = {
   'items.Gold': () => ({ amount: SOME_DEPTHS.map(goldAt) }),
   'items.Dewdrop': () => ({ heal: SOME_DEPTHS.map(dewAt) }),
   'items.DewVial': () => ({
+    useTurns: useTurns('items.DewVial', 'DRINK'),
     size: vialSize(),
     drink: Array.from({ length: vialSize() }, (_, i) => vialAt(i + 1)),
   }),
   'items.Honeypot': () => ({ bee: SOME_DEPTHS.map(beeAt) }),
-  'items.Torch': torch,
-  'items.Weightstone': weightstone,
+  'items.Torch': () => ({ useTurns: useTurns('items.Torch', 'LIGHT'), ...torch() }),
+  'items.Weightstone': () => ({
+    useTurns: useTurns('items.Weightstone', 'APPLY', new ShortSword()),
+    ...weightstone(),
+  }),
+  'items.ArmorKit': () => ({
+    useTurns: useTurns('items.ArmorKit', 'APPLY', new ClothArmor()),
+  }),
+  'items.LloydsBeacon': () => ({ useTurns: useTurns('items.LloydsBeacon', 'SET') }),
   'items.TomeOfMastery': classWays,
 };
 
@@ -716,6 +751,7 @@ export function collect() {
   });
 
   const byId: Record<string, Entry> = Object.fromEntries(entries);
+  const seedTurns = useTurns('plants.Sungrass.Seed', 'PLANT');
   return {
     entries: byId,
     // 不属于某一个种子的几个数，挂在第一种种子下面，扫描说明指到这里。
@@ -723,6 +759,7 @@ export function collect() {
       id: 'plants.Firebloom.Seed',
       wardenBarkskin: wardenBarkskin(),
       ...wardenFinds(),
+      plantTurns: seedTurns,
     },
     grass: grass(),
     buffSources: buffSources(byId),
@@ -795,7 +832,11 @@ function buffSources(entries: Readonly<Record<string, Entry>>): BuffSource[] {
       'plants.Rotberry.Seed',
       need(of('plants.Rotberry.Seed').rootsTurns),
     ),
-    source('actors.buffs.Barkskin', 'plants.Sungrass.Seed', null, 1, note('wardenAnyPlant')),
+    // Plant.ts 没有条目，来源写一句话。
+    {
+      ...source('actors.buffs.Barkskin', '', null),
+      from: { draft: 'misc-items', key: 'wardenAnyPlant' },
+    },
   ];
 }
 
@@ -843,6 +884,7 @@ export interface Entry {
   drink?: { drops: number; percent: number }[];
   bee?: { depth: number; health: number; damage: Range }[];
   lightTurns?: number;
+  useTurns?: number;
   viewDistance?: number;
   accuracy?: number;
   delay?: number;
