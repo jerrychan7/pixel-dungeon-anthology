@@ -105,6 +105,16 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/setup
       - run: pnpm exec playwright install --with-deps chromium
+      # 撤掉 service worker 是把开关改成 false 再发布，平时就查这样的产物过不过得去。
+      # 排在正式打包前面：部署的是最后打的那一份。旧标签上没有这个开关时跳过。
+      - name: 关掉 service worker 开关时打包并检查
+        run: |
+          test -f src/shared/offline.ts || exit 0
+          sed -i 's/OFFLINE_ENABLED: boolean = true/OFFLINE_ENABLED: boolean = false/' src/shared/offline.ts
+          grep -q 'OFFLINE_ENABLED: boolean = false' src/shared/offline.ts
+          pnpm run build
+          pnpm run check:subpath
+          git checkout src/shared/offline.ts
       - run: pnpm run build
       # 回退到还没有 service worker 的标签时，产物里没有 sw.js，玩家那里装过的会一直留着。
       # 补一份只删缓存、注销自己的，见 docs/operations/releasing.md 的「回退」。

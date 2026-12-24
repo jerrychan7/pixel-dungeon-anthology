@@ -1,75 +1,20 @@
 // 把打包产物放在一个子目录下，用无头 Chrome 打开走一遍，查有没有取不到的文件。部署前必须过。新写的。
 // 用法：先 pnpm run build，再 pnpm run check:subpath。浏览器的选法和界面测试一样，见 docs/conventions/ui-testing.md。
 // VITE_SOURCE_REF 要和打包时设的一样。
-// 服务器只回子目录下的文件，别的路径一律 404，缓存头也给得和 GitHub Pages 上的项目页差不多。
+// 服务器见 lib/subpath-server.ts。断网能不能玩、发布新版本以后怎样换，见 check-offline.ts。
 // 另查浏览器缓存着旧 index.html、它指的脚本已经被删掉时页面怎么办，见 index.html 里的处理。
 
-import { existsSync, readFileSync, statSync } from 'node:fs';
-import { createServer, type Server } from 'node:http';
-import { extname, join, normalize, sep } from 'node:path';
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { type Browser, chromium, type Page } from 'playwright';
 import { LICENSE_GROUPS, PROJECT_LICENSE } from '../src/shared/license-list.ts';
 import { LICENSES_PATH, sourceUrl } from '../src/shared/project-url.ts';
+import { checkOffline } from './check-offline.ts';
+import { check, type Deployment, listen, PREFIX, TIMEOUT } from './lib/subpath-server.ts';
 import { wantsBundled } from './lib/test-browser.ts';
 
-const PREFIX = '/pixel-dungeon-anthology/';
 const root = join(import.meta.dirname, '..');
 const dist = join(root, 'dist');
-const TIMEOUT = 60_000;
-
-const TYPES: Readonly<Record<string, string>> = {
-  '.css': 'text/css; charset=utf-8',
-  '.html': 'text/html; charset=utf-8',
-  '.js': 'text/javascript; charset=utf-8',
-  '.json': 'application/json; charset=utf-8',
-  '.mp3': 'audio/mpeg',
-  '.png': 'image/png',
-  '.txt': 'text/plain; charset=utf-8',
-  '.webmanifest': 'application/manifest+json',
-  '.webp': 'image/webp',
-  '.woff2': 'font/woff2',
-};
-
-/** 接下来还要把几次 index.html 的请求回成旧版的。 */
-interface Deployment {
-  stale: number;
-}
-
-/** 旧版的 index.html：指向的脚本和样式表在服务器上已经没有了。 */
-function outdated(html: string): string {
-  return html.replaceAll(/(\.\/assets\/[^"]+)\.(js|css)"/g, '$1-old.$2"');
-}
-
-function serve(deployment: Deployment): Server {
-  return createServer((request, response) => {
-    const path = decodeURIComponent((request.url ?? '').split('?')[0] ?? '');
-    const inside = path.startsWith(PREFIX) ? normalize(path.slice(PREFIX.length) || '.') : '..';
-    let file = join(dist, inside);
-    if (inside.split(sep)[0] !== '..' && existsSync(file) && statSync(file).isDirectory()) {
-      file = join(file, 'index.html');
-    }
-    if (inside.split(sep)[0] === '..' || !existsSync(file)) {
-      response.writeHead(404).end();
-      return;
-    }
-    response.writeHead(200, {
-      'Content-Type': TYPES[extname(file)] ?? 'application/octet-stream',
-      'Cache-Control': 'max-age=600',
-    });
-    if (file === join(dist, 'index.html') && deployment.stale > 0) {
-      deployment.stale -= 1;
-      response.end(outdated(readFileSync(file, 'utf8')));
-      return;
-    }
-    response.end(readFileSync(file));
-  });
-}
-
-function check(condition: boolean, message: string): asserts condition {
-  if (!condition) {
-    throw new Error(message);
-  }
-}
 
 /** 取一个产物里的文件，确认取得到。返回正文。 */
 async function get(page: Page, base: string, file: string): Promise<string> {
@@ -242,14 +187,10 @@ async function staleEntry(browser: Browser, base: string, deployment: Deployment
 
 async function main(): Promise<void> {
   check(existsSync(join(dist, 'index.html')), '没有 dist/index.html，先运行 pnpm run build。');
-  const deployment: Deployment = { stale: 0 };
-  const server = serve(deployment);
-  await new Promise<void>((done) => {
-    server.listen(0, '127.0.0.1', done);
-  });
-  const address = server.address();
-  check(typeof address === 'object' && address !== null, '服务器没有监听到端口。');
-  const origin = `http://127.0.0.1:${address.port}`;
+  const deployment: Deployment = { directory: dist, stale: 0, down: false };
+  const server = await listen(deployment);
+  const { base } = server;
+  const { origin } = new URL(base);
   const browser = await chromium.launch({ channel: wantsBundled() ? 'chromium' : 'chrome' });
   const problems: string[] = [];
   const requested: string[] = [];
@@ -272,8 +213,9 @@ async function main(): Promise<void> {
       if (message.type() === 'error') problems.push(`控制台报错：${message.text()}`);
     });
     try {
-      await walk(page, `${origin}${PREFIX}`, requested);
-      await staleEntry(browser, `${origin}${PREFIX}`, deployment);
+      await walk(page, base, requested);
+      await staleEntry(browser, base, deployment);
+      await checkOffline(browser, base, deployment);
     } catch (error) {
       problems.push(error instanceof Error ? error.message : String(error));
     }
