@@ -17,6 +17,8 @@ export interface WindowSpec<C> {
   /** 读屏软件读出的窗口名称 */
   readonly label: string;
   readonly content: C;
+  /** 窗口里说明情况的正文的 id，读屏软件念完名称接着念它 */
+  readonly describedBy?: string;
   /** 外框的图，不写是普通窗口 */
   readonly frame?: ChromeType;
   /** 外框的宽度，单位是原版像素，不写是 130。横屏背包一行六格要 187 左右。 */
@@ -42,6 +44,8 @@ export class WindowStack<C> {
   private lastKey = 0;
   private readonly listeners = new Set<() => void>();
   private readonly answer: (question: QuestionId, answer: Answer) => void;
+  // 还有几处要求窗口别关。
+  private holds = 0;
   private readonly keyListener = {
     onSignal: (key: Key): void => {
       // 松开也拦住，下面的页面一个按键都收不到。
@@ -125,10 +129,27 @@ export class WindowStack<C> {
     this.update([]);
   }
 
+  /** 收起规则代码没在等回答的窗口，不调用任何回调。 */
+  closeAnswerless(): void {
+    this.update(this.windows.filter((entry) => entry.question !== null));
+  }
+
+  /** 从现在起返回键和点外面关不掉任何窗口，直到调用返回的函数。close 和 clear 不受影响。 */
+  keepOpen(): () => void {
+    this.holds += 1;
+    let held = true;
+    return () => {
+      if (held) {
+        held = false;
+        this.holds -= 1;
+      }
+    };
+  }
+
   /** 按返回键或点外面：只作用于最上面的窗口。 */
   back(): void {
     const { top } = this;
-    if (top === null || top.closable === false) {
+    if (top === null || top.closable === false || this.holds > 0) {
       return;
     }
     this.close(top.key);

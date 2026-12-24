@@ -22,6 +22,8 @@ export interface WndDialogProps {
   readonly title: string;
   readonly titleTone?: 'degraded' | 'upgraded' | 'broken' | undefined;
   readonly text: string;
+  /** 正文那一段的 id，给窗口的 describedBy 用 */
+  readonly textId?: string;
   /** 配重石的问题有图标，正文也用大字 */
   readonly largeText?: boolean | undefined;
   readonly options?: readonly { readonly label: string; readonly enabled: boolean }[];
@@ -45,7 +47,7 @@ export function WndDialog(props: WndDialogProps) {
       </Show>
       <Show when={props.text !== ''}>
         {/* 没有图标、有标题的是原版的 WndOptions，它的正文大两号。 */}
-        <HighlightedText text={props.text} large={largeText(props)} />
+        <HighlightedText id={props.textId} text={props.text} large={largeText(props)} />
       </Show>
       <For each={props.options ?? []}>
         {(option, index) => (

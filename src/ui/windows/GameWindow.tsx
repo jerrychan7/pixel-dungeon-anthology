@@ -10,6 +10,7 @@ import { createOutsideClick } from './outside-click';
 
 export function GameWindow(props: {
   label: string;
+  describedBy?: string | undefined;
   frame?: ChromeType | undefined;
   /** 外框的宽度，单位是原版像素，不写是 130 */
   width?: number | undefined;
@@ -33,6 +34,7 @@ export function GameWindow(props: {
     <dialog
       class="pd-window"
       aria-label={props.label}
+      aria-describedby={props.describedBy}
       closedby="none"
       ref={(element) => {
         dialog = element;

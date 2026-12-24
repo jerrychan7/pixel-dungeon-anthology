@@ -4,9 +4,9 @@
 import { For, Show } from 'solid-js';
 import { splitHighlighted } from './highlight';
 
-export function HighlightedText(props: { text: string; large?: boolean }) {
+export function HighlightedText(props: { text: string; large?: boolean; id?: string | undefined }) {
   return (
-    <p class={['pd-text', { 'pd-text-large': props.large === true }]}>
+    <p id={props.id} class={['pd-text', { 'pd-text-large': props.large === true }]}>
       <For each={splitHighlighted(props.text)}>
         {(part) => (
           <Show when={part.highlighted} fallback={part.text}>
