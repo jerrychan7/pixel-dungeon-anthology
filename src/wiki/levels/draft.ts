@@ -81,7 +81,7 @@ export const draft = {
   },
   food: {
     en: 'A ration or a pasty is generated here (gold instead in the no-food challenge).',
-    'zh-Hans': '本层会生成一份口粮或馅饼（禁食挑战里换成金币）。',
+    'zh-Hans': '本层会生成一份口粮或馅饼（挑战「缩餐节食」里换成金币）。',
     rules: {
       files: ['logic/levels/Level.ts', 'logic/levels/RegularLevel.ts'],
       digest: '0f7cf4b42a24',
