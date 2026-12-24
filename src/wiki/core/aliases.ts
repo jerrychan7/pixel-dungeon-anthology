@@ -29,6 +29,7 @@ export const TOPIC_WORDS: Readonly<Record<string, Words>> = {
   'mechanics/hunger#stages': { en: ['starving'], 'zh-Hans': ['饿', '挨饿'] },
   'effects#poison': { en: ['cure poison', 'antidote'], 'zh-Hans': ['解毒'] },
   'effects#burning': { en: ['on fire', 'put out fire'], 'zh-Hans': ['灭火', '着火'] },
+  'floors#traps': { en: ['trap'], 'zh-Hans': ['陷阱'] },
   'floors#trap-toxic': { en: ['trap'], 'zh-Hans': ['陷阱'] },
   'floors#trap-fire': { en: ['trap'], 'zh-Hans': ['陷阱'] },
   'floors#trap-paralytic': { en: ['trap'], 'zh-Hans': ['陷阱'] },
@@ -41,7 +42,7 @@ export const TOPIC_WORDS: Readonly<Record<string, Words>> = {
   'rooms#well-health': { en: ['well'], 'zh-Hans': ['泉', '井'] },
   'rooms#well-awareness': { en: ['well'], 'zh-Hans': ['泉', '井'] },
   'rooms#well-transmutation': { en: ['well'], 'zh-Hans': ['泉', '井'] },
-  'rooms#laboratory': { en: ['alchemy', 'brew'], 'zh-Hans': ['炼金', '炼金釜'] },
+  'food#alchemy-pot': { en: ['alchemy', 'brew'], 'zh-Hans': ['炼金', '炼金锅'] },
 };
 
 // 名字里的一段换一种常见叫法（旧译名、别的版本的译名）：两种叫法都能找到。

@@ -171,6 +171,10 @@ describe('生成出的整站', () => {
       expect(missing).toEqual([]);
     });
 
+    it('搜“陷阱”时陷阱的总标题排最前', () => {
+      expect(searcher(entries('zh-Hans'))('陷阱')[0]?.[2]).toMatch(/floors\/#traps$/);
+    });
+
     // 审核时提的十个问题，各用读者会打的词找，前几条里要有讲它的地方。
     it.each([
       ['萨满', 'monsters/#shaman'],
@@ -184,10 +188,11 @@ describe('生成出的整站', () => {
       ['泉', 'rooms/#well-health'],
       ['隐身', 'effects/#invisibility'],
       ['火焰陷阱', 'floors/#trap-fire'],
-      ['陷阱', 'floors/#trap-toxic'],
+      ['陷阱', 'floors/#traps'],
       ['治疗药水', 'potions/#potion-of-healing'],
       ['隐身药水', 'potions/#potion-of-invisibility'],
       ['尤格', 'bosses/#yog'],
+      ['炼金', 'food/#alchemy-pot'],
     ])('搜“%s”', (query, target) => {
       const found = searcher(entries('zh-Hans'))(query)
         .slice(0, 3)

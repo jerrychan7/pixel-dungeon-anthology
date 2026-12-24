@@ -364,8 +364,8 @@ function trapSection(data: Data, ctx: RenderContext): Html {
   const { share } = data.features['features.chasm'];
   const grass = data.features['features.highGrass'];
   const { traps } = storedStatistics();
-  return html`<div id="traps">
-    ${ctx.heading(ctx.text('traps'))}
+  return html`<div>
+    ${ctx.heading(ctx.text('traps'), 'traps')}
     <p>${ctx.text('trapsIntro')}</p>
     ${TRAPS.map(([name, terrain, anchor]) => {
       const depths = traps.filter((one) => one.trap === name).map((one) => one.depth);
