@@ -2,6 +2,7 @@
   "original/pixel-dungeon": {
     "url": "https://github.com/watabou/pixel-dungeon",
     "version": "1.9.1",
+    "ported": "1.9.2a",
     "commit": "ca458a28f053612973d5d6059dae5f6f2ca4fcb7",
     "committed": "2015-10-01"
   },

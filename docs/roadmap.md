@@ -1,11 +1,12 @@
 # 接下来要做的事
 
-目标：用 TypeScript 重写像素地牢，第一款做原版 1.9.1。做法见 [architecture/tech-stack.md](architecture/tech-stack.md)。规范和骨架已经定好，现在开始往里填内容。
+目标：用 TypeScript 重写像素地牢，第一款做原版 1.9.2a。做法见 [architecture/tech-stack.md](architecture/tech-stack.md)。规范和骨架已经定好，现在开始往里填内容。
 
 ## 已定的做法
 
 - 先做规范和骨架，再往里填内容。内容多了才知道规范哪里要改，但规范得先有，不然内容一多就乱。
 - 架构设计写在实现之前：先划好边界，再写代码。现在的架构见 [architecture/boundaries.md](architecture/boundaries.md)：只定到包这一层，文件一级的划分和其余细节留到各单元的调研文档里定。
+- 原版从 1.9.1 直接升到 1.9.2a，不同时保留两套。官方没有公开 1.9.2a 的源码，改动取自官方安装包的字节码，改了什么见[调研文档](research/version-1-9-2a.md)。
 - 不做对照器：不改原版的 Java 代码来生成标准答案。
 - 重写得对不对，用三层验证：单元测试（同一种子、同一输入，结果可复现）、数据表逐项 diff、人工或脚本通关。见 [conventions/testing.md](conventions/testing.md)。
 - 规则代码向画面和界面报告哪些事件，不预先定全表，从试点和第一批画面单元里长出来；对外接口里的命令和事件只用普通数据。

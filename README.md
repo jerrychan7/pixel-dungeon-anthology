@@ -10,6 +10,8 @@
 - 游戏规则用 TypeScript 从零重写，不依赖原来的 Java 代码。
 - 希望支持插件和内置 wiki。
 
+第一款移植的是原版 Pixel Dungeon 1.9.2a。官方没有公开 1.9.2a 的源码：1.9.2a 相对 1.9.1 的改动取自版本库 `upstream/` 里官方安装包的字节码，第三方的 pixel-dungeon-gdx 只作参考。
+
 ## 状态
 
 项目刚起步：开发用的工具链已经搭好，还没有可玩的内容。
@@ -68,14 +70,14 @@ pnpm run fonts    # 报告打包时会切出哪些像素字体、有没有缺字
 
 | 目录 | 上游 | 说明 |
 | --- | --- | --- |
-| `original/pixel-dungeon` | <https://github.com/watabou/pixel-dungeon> | 原版的游戏代码，以 1.9.1 为准 |
+| `original/pixel-dungeon` | <https://github.com/watabou/pixel-dungeon> | 原版的游戏代码，钉在 1.9.1（官方没有公开 1.9.2a 的源码） |
 | `original/PD-classes` | <https://github.com/watabou/PD-classes> | 原版用的游戏库（Noosa），也就是引擎 |
 | `SproutedPixelDungeon` | <https://github.com/dachhack/SproutedPixelDungeon> | Sprouted Pixel Dungeon，源码在分支 `v0.1.1`（`master` 是空壳） |
 | `YetAnotherPixelDungeon` | <https://github.com/ConsideredHamster/YetAnotherPixelDungeon> | Yet Another Pixel Dungeon |
 | `shattered-pixel-dungeon` | <https://github.com/00-Evan/shattered-pixel-dungeon> | Shattered Pixel Dungeon，libGDX 版 |
 | `remixed-dungeon` | <https://github.com/nyrds/remixed-dungeon> | Remixed Dungeon，libGDX 版 |
 | `espd` | <https://gitlab.com/K.W.W.T/espd> | Easier Sprouted PD（简单发芽），中文版 |
-| `pixel-dungeon-gdx` | <https://github.com/gnojus/pixel-dungeon-gdx> | 第三方把原版搬到 libGDX 的移植，内容对应 1.9.2a。不是上游，只用来对照 1.9.2a 相对 1.9.1 改了什么 |
+| `pixel-dungeon-gdx` | <https://github.com/gnojus/pixel-dungeon-gdx> | 第三方把原版搬到 libGDX 的移植，内容对应 1.9.2a。不是上游。移植 1.9.2a 相对 1.9.1 的改动时作参考代码，1.9.2a 改过或新增的部分英文句子也以它为出处；依据是官方安装包，两者不一致时以安装包为准 |
 
 下面的命令用 `pnpm exec`，先运行 `pnpm install` 装依赖。
 

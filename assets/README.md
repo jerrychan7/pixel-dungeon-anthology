@@ -10,8 +10,8 @@
 - 来源：<https://github.com/watabou/pixel-dungeon> 的 `assets/` 目录，提交 `ca458a28f053612973d5d6059dae5f6f2ca4fcb7`（版本 1.9.1）。
 - 作者：Watabou。原版的关于页另写了音乐作者 Cube_Code。
 - 许可：原版仓库按 GPLv3 发布，这里的文件同样按 GPLv3 分发，全文见 [LICENSE](../LICENSE)。
-- 1.9.2a 改过的 9 张图：`buffs.png`、`items.png`、`large_buffs.png`、`sheep.png`、`tiles0.png`、`tiles1.png`、`tiles2.png`、`tiles3.png`、`tiles4.png`。升级到 1.9.2a 时换成官方安装包 `Pixel_Dungeon-1.9.2a.apk`（SHA-256 `711216c9d55abff9b6a5039870c9f77f0ea06e8d374638689dadc1c35feac0c1`）里 `assets/` 的同名文件。安装包在版本库里的 [upstream/](../upstream/Pixel_Dungeon-1.9.2a.apk)；没有找到针对 1.9.2a 的许可说明，见[许可记录](../docs/licenses.md#原版-192a-的安装包)。
-- 改动：没有改动。上面 9 张图换入以后和安装包逐字节相同，其余文件和上游提交逐字节相同。每个文件的 sha256 见[许可记录](../docs/licenses.md#原版素材的校验值)。
+- 1.9.2a 改过的 9 张图：`buffs.png`、`items.png`、`large_buffs.png`、`sheep.png`、`tiles0.png`、`tiles1.png`、`tiles2.png`、`tiles3.png`、`tiles4.png`。取自官方安装包 `Pixel_Dungeon-1.9.2a.apk`（SHA-256 `711216c9d55abff9b6a5039870c9f77f0ea06e8d374638689dadc1c35feac0c1`）里 `assets/` 的同名文件。安装包在版本库里的 [upstream/](../upstream/Pixel_Dungeon-1.9.2a.apk)；没有找到针对 1.9.2a 的许可说明，见[许可记录](../docs/licenses.md#原版-192a-的安装包)。
+- 改动：没有改动。上面 9 张图和安装包逐字节相同，其余文件和上游提交逐字节相同。每个文件的 sha256 见[许可记录](../docs/licenses.md#原版素材的校验值)。
 - 没有确认：素材有没有单独的授权约定，见 [许可记录](../docs/licenses.md#原版的代码和素材)。
 
 ## espd

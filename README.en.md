@@ -10,6 +10,8 @@ Pixel Dungeon Anthology: Web Edition brings Pixel Dungeon and its variants to th
 - The game rules are being rewritten from scratch in TypeScript, without relying on the original Java code.
 - We would like to add plugin support and a built-in wiki.
 
+The first game being ported is the original Pixel Dungeon 1.9.2a. No source code was ever published for 1.9.2a: what it changed relative to 1.9.1 was taken from the bytecode of the official APK in `upstream/`, with the third-party pixel-dungeon-gdx used only as a reference.
+
 ## Status
 
 The project has just started: the development toolchain is set up, but there is nothing to play yet.
@@ -65,14 +67,14 @@ To query the docs, use `pnpm run refs -- find <path>`, `pnpm run refs -- explore
 
 | Directory | Upstream | Notes |
 | --- | --- | --- |
-| `original/pixel-dungeon` | <https://github.com/watabou/pixel-dungeon> | The original game's code; version 1.9.1 is the reference |
+| `original/pixel-dungeon` | <https://github.com/watabou/pixel-dungeon> | The original game's code, pinned at 1.9.1 (no source code was published for 1.9.2a) |
 | `original/PD-classes` | <https://github.com/watabou/PD-classes> | The game library used by the original (Noosa), that is, its engine |
 | `SproutedPixelDungeon` | <https://github.com/dachhack/SproutedPixelDungeon> | Sprouted Pixel Dungeon. The source is on branch `v0.1.1`; `master` is an empty shell |
 | `YetAnotherPixelDungeon` | <https://github.com/ConsideredHamster/YetAnotherPixelDungeon> | Yet Another Pixel Dungeon |
 | `shattered-pixel-dungeon` | <https://github.com/00-Evan/shattered-pixel-dungeon> | Shattered Pixel Dungeon, libGDX version |
 | `remixed-dungeon` | <https://github.com/nyrds/remixed-dungeon> | Remixed Dungeon, libGDX version |
 | `espd` | <https://gitlab.com/K.W.W.T/espd> | Easier Sprouted PD, a Chinese edition |
-| `pixel-dungeon-gdx` | <https://github.com/gnojus/pixel-dungeon-gdx> | A third-party port of the original game to libGDX, matching 1.9.2a. Not an upstream; it is only used to compare what 1.9.2a changed relative to 1.9.1 |
+| `pixel-dungeon-gdx` | <https://github.com/gnojus/pixel-dungeon-gdx> | A third-party port of the original game to libGDX, matching 1.9.2a. Not an upstream. It is reference code for porting what 1.9.2a changed relative to 1.9.1, and the cited source of some of the English sentences changed or added in 1.9.2a. The official APK is the authority: where the two differ, the APK wins |
 
 The commands below use `pnpm exec`; run `pnpm install` first to install the dependencies.
 

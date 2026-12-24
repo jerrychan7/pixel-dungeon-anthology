@@ -145,7 +145,7 @@ Remixed Dungeon 的关于页另按语言列了译者（`AboutScene_Translation_N
 
 版本库里 `assets/original/pixel-dungeon/` 下每个文件的 sha256。换文件时一起改。文件的来源有两处：
 
-- `buffs.png`、`items.png`、`large_buffs.png`、`sheep.png`、`tiles0.png`、`tiles1.png`、`tiles2.png`、`tiles3.png`、`tiles4.png` 这 9 张图在 1.9.2a 里改过，升级到 1.9.2a 时换成官方安装包 `Pixel_Dungeon-1.9.2a.apk`（SHA-256 `711216c9d55abff9b6a5039870c9f77f0ea06e8d374638689dadc1c35feac0c1`）里 `assets/` 的同名文件，和安装包逐字节相同。安装包的来源和许可情况见[原版 1.9.2a 的安装包](#原版-192a-的安装包)。还没换的图仍是下一条提交里的文件。
+- `buffs.png`、`items.png`、`large_buffs.png`、`sheep.png`、`tiles0.png`、`tiles1.png`、`tiles2.png`、`tiles3.png`、`tiles4.png` 这 9 张图在 1.9.2a 里改过，取自官方安装包 `Pixel_Dungeon-1.9.2a.apk`（SHA-256 `711216c9d55abff9b6a5039870c9f77f0ea06e8d374638689dadc1c35feac0c1`）里 `assets/` 的同名文件，和安装包逐字节相同。安装包的来源和许可情况见[原版 1.9.2a 的安装包](#原版-192a-的安装包)。
 - 其余文件和上游提交 `ca458a28f053612973d5d6059dae5f6f2ca4fcb7`（版本 1.9.1）的 `assets/` 里的同名文件逐字节相同。
 
 | 文件 | sha256 |

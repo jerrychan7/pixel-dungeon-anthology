@@ -42,7 +42,9 @@
 
 同一次发布里有好几种改动时，只要其中有一种要动中间位，就动中间位。
 
-移植自原版的哪一版不写进版本号，显示在页面上：标题页角上是 `v 0.1.0 (PD 1.9.1)`，括号里是游戏的简称和原版版本；关于页另有一句「移植自 Pixel Dungeon 1.9.1」。原版版本号取自 `upstream.lock.json`，游戏的名字和简称在 [game-info.ts](../../src/content/game-info.ts)。
+移植自原版的哪一版不写进版本号，显示在页面上：标题页角上是 `v 0.1.0 (PD 1.9.2a)`，括号里是游戏的简称和原版版本；关于页另有一句「移植自 Pixel Dungeon 1.9.2a」。原版版本号取自 `upstream.lock.json` 里 `original/pixel-dungeon` 的 `ported`，游戏的名字和简称在 [game-info.ts](../../src/content/game-info.ts)。
+
+官方没有公开 1.9.2a 的源码。钉住的原版源码（同一条里的 `version` 和 `commit`）仍是 1.9.1；1.9.2a 相对 1.9.1 的改动取自 [upstream/](../../upstream/Pixel_Dungeon-1.9.2a.apk) 里官方安装包的字节码，第三方的 pixel-dungeon-gdx 只作参考。细节见[调研文档](../research/version-1-9-2a.md#来源和可信程度)。
 
 标签仍是 `v<版本号>`，不带原版版本。
 

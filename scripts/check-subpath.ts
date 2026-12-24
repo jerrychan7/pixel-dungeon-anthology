@@ -90,7 +90,7 @@ async function walk(page: Page, base: string, requested: readonly string[]): Pro
   check(isRecord(original), 'upstream.lock.json 里没有原版仓库。');
   // 括号里的简称在 src/content/game-info.ts，这里只核对两个版本号。
   const version = `v ${String(manifest.version)} (`;
-  const ported = ` ${String(original['version'])})`;
+  const ported = ` ${String(original['ported'])})`;
 
   await page.goto(base);
   const title = page.locator('.pd-title-page');
