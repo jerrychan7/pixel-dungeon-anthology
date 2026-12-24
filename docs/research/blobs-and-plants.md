@@ -90,6 +90,7 @@
   2. 否则井上有物品时，拿最上面的一件问 `affectItem`。返回 `null` 表示没有作用，把这件物品弹到旁边随机一个能走或者属于「避开」的格子上。[WellWater.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/blobs/WellWater.java#affect:95-105)
   3. 返回原来那件表示只改了它自己；返回新的一件时，原来的多于一件就减一、把新的放上去，只有一件就替换。然后水用完。[WellWater.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/blobs/WellWater.java#affect:77-93)
 - `affectHero` 默认返回假，`affectItem` 默认返回 `null`，由三种水覆盖。[WellWater.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/blobs/WellWater.java#affectHero,affectItem) 嬗变之水没有覆盖 `affectHero`，所以英雄走上去没有作用。[WaterOfTransmutation.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/blobs/WaterOfTransmutation.java#affectItem) [WaterOfHealth.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/blobs/WaterOfHealth.java#affectHero,affectItem) [WaterOfAwareness.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/blobs/WaterOfAwareness.java#affectHero,affectItem)
+- 上一条说的是 1.9.1。1.9.2a 的嬗变之水覆盖了 `affectHero`，英雄走上去会喝，见[喝嬗变之井](version-1-9-2a.md#喝嬗变之井)。
 
 弹开物品时又会往地上放物品，放下时会触发那一格的踩踏。[Level.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/Level.java#drop:593-595) 所以 `affect` 执行途中，陷阱、植物等都可能被触发。
 

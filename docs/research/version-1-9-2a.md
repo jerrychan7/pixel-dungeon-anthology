@@ -97,7 +97,7 @@ scripts/apk/print-method.sh pixeldungeon.actors.Char spend
 - 1.9.1：没有这个状态。
 - 1.9.2a：新状态 `Disguise`，持续 100 回合，只改外观。存 `costume`（一个职业）。抽装扮时在四个职业里反复抽，直到既不是英雄自己的职业、也不是当前装扮。挂上和解除时冒一团羊毛粒子（`Speck.WOOL`）；解除后英雄换回原样。英雄的图按装扮的职业取，护甲档次照旧；状态栏头像不变。状态图标是 32 号：`buffs.png` 只多了这一格；`large_buffs.png` 从 256×32 改成 128×128，也就是每行从 16 格变成 8 格，原有图标的编号和画面不变。
 - Java：[Disguise.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/actors/buffs/Disguise.java#Disguise,COSTUME,DURATION,costume,choose,storeInBundle,restoreFromBundle,attachTo,detach,icon,toString)、[HeroSprite.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/sprites/HeroSprite.java#updateTexture,HeroSprite)、[BuffIndicator.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/ui/BuffIndicator.java#DISGUISE)。
-- TypeScript：新建 `src/logic/actors/buffs/Disguise.ts`，登记在 [actors-buffs.ts](/src/logic/register/actors-buffs.ts)；[BuffIcon.ts](/src/content/BuffIcon.ts)；英雄换图要经过 [CharSprite.ts](/src/logic/actors/CharSprite.ts)、[GameEvent.ts](/src/logic/GameEvent.ts)、[handle-event.ts](/src/render/scenes/handle-event.ts)、[HeroSprite.ts](/src/render/sprites/HeroSprite.ts)，读档和换层时 [GameScene.ts](/src/render/scenes/GameScene.ts) 建英雄精灵也要按装扮取图；[en.ts](/src/logic/actors/buffs/i18n/en.ts)；图 `buffs.png`、`large_buffs.png` 和它们在 [licenses.md](/docs/licenses.md) 里的校验值；[sheets.ts](/src/content/sheets.ts) 里大图标那张的尺寸改为 `[128, 128]`，[info-layout.ts](/src/ui/windows/info-layout.ts#largeBuffRect) 里写死的每行 16 格改为 8 格，[info-layout.test.ts](/src/ui/windows/info-layout.test.ts) 里的坐标跟着改。
+- TypeScript：新建 `src/logic/actors/buffs/Disguise.ts`，登记在 [actors-buffs.ts](/src/logic/register/actors-buffs.ts)；[BuffIcon.ts](/src/content/BuffIcon.ts)；英雄换图要经过 [CharSprite.ts](/src/logic/actors/CharSprite.ts)、[GameEvent.ts](/src/logic/GameEvent.ts)、[handle-event.ts](/src/render/scenes/handle-event.ts)、[HeroSprite.ts](/src/render/sprites/HeroSprite.ts)，读档和换层时 [GameScene.ts](/src/render/scenes/GameScene.ts) 建英雄精灵也要按装扮取图；[en.ts](/src/logic/actors/buffs/i18n/en.ts)；图 `buffs.png`、`large_buffs.png` 和它们在 [licenses.md](/docs/licenses.md) 里的校验值；[sheets.ts](/src/content/sheets.ts) 里大图标那张的尺寸改为 `[128, 128]`。[info-layout.ts](/src/ui/windows/info-layout.ts#largeBuffRect) 不用改：它写的 16 是一个图标的边长（像素），每行几个按图宽算出来。[info-layout.test.ts](/src/ui/windows/info-layout.test.ts) 里的坐标跟着改。
 - 存档：受影响。新编号 `actors.buffs.Disguise`，带字段 `costume`。
 - 固定种子结果：只有喝过嬗变之井以后才有。
 
@@ -109,6 +109,27 @@ scripts/apk/print-method.sh pixeldungeon.actors.Char spend
 - TypeScript：[WaterOfTransmutation.ts](/src/logic/actors/blobs/WaterOfTransmutation.ts)、[WellWater.ts](/src/logic/actors/blobs/WellWater.ts)、[en.ts](/src/logic/actors/blobs/i18n/en.ts)。
 - 存档：井用掉以后和扔物品用掉一样。
 - 固定种子结果：`turns` 里走到嬗变之井时。`transmutation` 场面只往井里扔物品，不变。
+
+### 换图时画出整张职业图
+
+官方 1.9.2a 换装扮和换回原样时，会有一小段时间把整张职业图画在英雄的位置上。本项目照原版移植，也是这样；改不改见[原版行为的问题汇总](original-behavior-issues.md)的 C34。
+
+调用链：
+
+1. [Disguise.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/actors/buffs/Disguise.java#detach)（喝井时是 [WaterOfTransmutation.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/actors/blobs/WaterOfTransmutation.java#affectHero)）调用 [HeroSprite.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/sprites/HeroSprite.java#updateTexture)。
+2. `updateTexture` 先换贴图。引擎换贴图时把取图范围设成整张图：[Image.java](/pd.ignore/original/PD-classes/com/watabou/noosa/Image.java#texture)。整张职业图是 256×128 像素，一帧是 12×15。
+3. 接着 `updateArmor` 按护甲重新建各个动画对象，但不播放任何一个。
+4. 画面要等到调用 `play`（例如英雄回到等待输入时的 `idle`），或者当前动画换到下一帧，才重新取一帧：[MovieClip.java](/pd.ignore/original/PD-classes/com/watabou/noosa/MovieClip.java#play,updateAnimation)。
+5. 镜头跟着英雄精灵的中心：[Camera.java](/pd.ignore/original/PD-classes/com/watabou/noosa/Camera.java#update,focusOn)。整张图的中心比一帧的中心偏右 122、偏下 56.5 个游戏像素，镜头跟着跳过去再跳回来。
+
+什么时候看得到，取决于换图以后多久有下一次取帧：
+
+- 走路途中：下一次取帧是跑动动画换帧，每帧 0.05 秒。
+- 休息中到期：休息期间不调用 `idle`，下一次取帧是站立动画换帧，每帧 1 秒。
+- 麻痹或冰冻着到期：动画停着（[CharSprite.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/sprites/CharSprite.java#add)），要等状态解除、动画重新走起来，或者英雄回到等待输入。
+- 原地等一回合到期：同一帧里就调用了 `idle`，看不到。
+
+改法：`updateTexture` 末尾按当前动画的当前帧重新取一次帧。
 
 ## 狂战士、献祭之火、镜像和灭绝卷轴
 

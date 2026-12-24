@@ -348,6 +348,7 @@ export type GameEvent =
   | { readonly kind: 'alert'; readonly char: CharRef; readonly on: boolean }
   | { readonly kind: 'armor'; readonly char: CharRef; readonly tier: number }
   | { readonly kind: 'sprint'; readonly char: CharRef; readonly on: boolean }
+  | { readonly kind: 'texture'; readonly char: CharRef; readonly sheet: string }
   | { readonly kind: 'state'; readonly char: CharRef; readonly state: CharState; readonly on: boolean }
   | { readonly kind: 'flash'; readonly char: CharRef }
   | { readonly kind: 'text'; readonly char: CharRef; readonly text: string; readonly tone: Tone }
