@@ -40,7 +40,7 @@ No experience: {none}.
 
 {table.gladiatorText}
 
-Only melee weapon hits count. The chain ends if the next hit comes too late. The extra damage and the time allowed between hits are on [hitting and damage](page:mechanics/combat#damage).
+Only melee weapon hits count. The chain ends if the next hit comes too late. The extra damage and the time allowed between hits are on [hitting and damage](page:mechanics/combat#combo).
 
 {table.berserkerText}
 
