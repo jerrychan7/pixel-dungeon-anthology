@@ -1,6 +1,6 @@
 # 内置 wiki 怎么做
 
-状态：设计，还没有实现。第一次公开发布时一起发布。
+状态：分类页面、版面和接入打包已经实现，首页到 wiki 的链接和发布前的子目录检查还没有接上。第一次公开发布时一起发布。
 
 ## 范围和已定的事
 
@@ -169,7 +169,9 @@
 1. 取数：造对象、读表、试调用、统计，得到一份和语言无关的数据（编号、数值、图的位置、条目之间的引用）。随机数用固定种子，同一份代码两次生成结果相同。
 2. 取词：每种语言调用一次 `setLanguage`，取名字和说明。
 3. 渲染：普通的 TypeScript 函数拼字符串，用默认转义的模板标签。不用 Solid，页面里不带框架。
-4. 一个 Vite 插件把 HTML、`search.json` 作为打包产物写出（`emitFile`）。wiki 的脚本和样式是一个打包入口，脚本、样式、`search.json`、图片放在 `assets/` 下，文件名以 `wiki-` 开头并带内容哈希；字体放在 `fonts/wiki-…`。开发服务器用同样的地址按请求现场生成。
+4. Vite 插件 [wiki.plugin.ts](../../scripts/wiki.plugin.ts) 在打包最后、生成 `sw.js` 之前把页面和它们的文件写出（`emitFile`）。浏览器脚本是一个单独的打包入口；样式表、搜索数据、图片放在 `assets/` 下，文件名以 `wiki-` 开头并带内容哈希；字体放在 `fonts/wiki-…`。页面和样式表里的地址跟着改成带哈希的。死链接和缺字让打包失败。
+
+开发服务器按请求现场生成一页，地址和打包出来的一样，只是文件名里没有哈希。第一次请求时取数，之后 `src/wiki/`、`src/logic/`、`src/content/`、`src/shared/`、`src/render/` 或原版图片里有文件改了就扔掉重取，打开着的页面自动刷新。
 
 代码放在新目录 `src/wiki/`。它可以 import `logic`、`content`、`shared`、`platform`，以及 `render` 里只含数据的 `mob-specs.ts`；别的部分不 import 它。浏览器里运行的那部分脚本只做搜索，不引入 `src/logic/`、`src/render/`。实现时把这几条补进[架构骨架](boundaries.md#哪部分可以-import-哪部分)。
 
@@ -240,6 +242,8 @@
 | 试调用读错了东西 | 用固定种子真的调用很多次，伤害都落在取到的范围内且两端都出现过，掉落频率和取到的概率相近 | `src/wiki/` |
 | 漏译文 | `check-i18n`；另对每个条目在每种语言下取一次名字和说明，不许抛错、不许为空 | `scripts/` |
 | 死链接、缺字 | 扫描生成出的全部 HTML 的链接、锚点和图片地址；查标题缺字 | 打包 |
+| 产物里的地址和文件 | 每种语言的每一页都在；改成带哈希的名字以后链接、样式表和搜索数据里的地址仍指得到；页面不取 wiki 以外的文件；`canonical`、`hreflang`、回首页的链接；大小不超过 [built.ts](../../scripts/wiki/built.ts) 里的上限 | `scripts/wiki/built.ts`（还没有接进 `check:subpath`） |
+| 在子目录下打开 | 直接打开一页、搜索、换语言、回首页、不带斜杠的地址、不注册 service worker、玩过游戏以后缓存里没有 wiki 的文件 | `scripts/wiki/subpath.ts`（还没有接进 `check:subpath`） |
 | 版面 | 照[界面测试办法](../conventions/ui-testing.md)查 320 像素宽和从右往左时不横向溢出 | `scripts/` |
 | 子路径和离线 | [check-subpath.ts](../../scripts/check-subpath.ts) 加上 wiki 的页面；[check-offline.ts](../../scripts/check-offline.ts) 查 `sw.js` 的清单里没有任何 wiki 文件 | `scripts/` |
 | 回首页 | 生成出的每个 wiki 页面都有回网站首页的链接 | 打包 |

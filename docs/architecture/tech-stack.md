@@ -10,14 +10,15 @@
 
 ## 页面和部署根
 
-网站有两个页面，打包成一份产物。每个网址是一个真实目录，里面有 `index.html`，源文件放在和网址一样的位置。页面列在 [pages.plugin.ts](/scripts/pages.plugin.ts) 里。
+网站打包成一份产物。每个网址是一个真实目录，里面有 `index.html`，源文件放在和网址一样的位置。手写的页面列在 [pages.plugin.ts](/scripts/pages.plugin.ts) 里；`wiki/` 下的页面是打包时生成的。
 
 | 网址（从部署根起） | 源文件 | 内容 |
 |---|---|---|
 | `./` | [index.html](/index.html) | 合集首页。打开它不下载游戏 |
 | `original/` | [original/index.html](/original/index.html) | 原版游戏 |
+| `wiki/`、`wiki/original/` 下 | 没有手写的文件，由 [wiki.plugin.ts](/scripts/wiki.plugin.ts) 生成 | 内置 wiki，见[内置 wiki](wiki.md) |
 
-首页的脚本直接或间接引入 `src/logic/`、`src/render/` 下的模块时打包失败。哪个入口不许带哪些目录，写在 [pages.plugin.ts](/scripts/pages.plugin.ts) 的 `FORBIDDEN` 里。
+首页或 wiki 的脚本直接或间接引入 `src/logic/`、`src/render/` 下的模块时打包失败。哪个入口不许带哪些目录，写在 [pages.plugin.ts](/scripts/pages.plugin.ts) 的 `FORBIDDEN` 里。
 
 部署根是放着 `sw.js`、manifest、`assets/`、生成的素材、各语言词条和许可文本的目录，这些只有一份。
 
