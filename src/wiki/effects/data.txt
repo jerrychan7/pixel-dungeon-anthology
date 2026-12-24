@@ -384,6 +384,40 @@
       "step": 12
     }
   ],
+  "foods": [
+    {
+      "from": "items.food.Food",
+      "turns": 260
+    },
+    {
+      "from": "items.food.Pasty",
+      "turns": null
+    },
+    {
+      "from": "items.food.OverpricedRation",
+      "turns": 100
+    },
+    {
+      "from": "items.food.MysteryMeat",
+      "turns": 100
+    },
+    {
+      "from": "items.food.ChargrilledMeat",
+      "turns": 100
+    },
+    {
+      "from": "items.food.FrozenCarpaccio",
+      "turns": 100
+    },
+    {
+      "from": "actors.blobs.WaterOfHealth",
+      "turns": null
+    },
+    {
+      "from": "warlock",
+      "turns": 10
+    }
+  ],
   "starving": {
     "id": "actors.buffs.Hunger",
     "damage": 1,
@@ -401,50 +435,6 @@
     "armor": 10,
     "turns": 9
   },
-  "combo": [
-    {
-      "hits": 2,
-      "bonus": 0,
-      "window": 1.1,
-      "needs": 1.1
-    },
-    {
-      "hits": 3,
-      "bonus": 20,
-      "window": 1.11,
-      "needs": 1.1
-    },
-    {
-      "hits": 4,
-      "bonus": 40,
-      "window": 1.01,
-      "needs": 1.1
-    },
-    {
-      "hits": 5,
-      "bonus": 60,
-      "window": 0.91,
-      "needs": 1.01
-    },
-    {
-      "hits": 6,
-      "bonus": 80,
-      "window": 0.81,
-      "needs": 0.91
-    },
-    {
-      "hits": 8,
-      "bonus": 120,
-      "window": 0.61,
-      "needs": 0.71
-    },
-    {
-      "hits": 10,
-      "bonus": 160,
-      "window": 0.41,
-      "needs": 0.51
-    }
-  ],
   "cripple": 0.5,
   "fury": {
     "health": 0.4,

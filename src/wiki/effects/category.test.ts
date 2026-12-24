@@ -1,5 +1,6 @@
 // 期望值照原版算；提前解除的几条靠直接跑规则代码核对。
 
+import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { Barkskin } from '@logic/actors/buffs/Barkskin';
 import { Bleeding } from '@logic/actors/buffs/Bleeding';
@@ -24,7 +25,7 @@ import { createContext } from '../core/context';
 import { toHtml } from '../core/html';
 import { storedCollect, testCategory } from '../core/testing';
 import { collect } from './collect';
-import { attachSites, howOf, missingSources, ownSources } from './sources';
+import { attachSites, howOf, missingSources, ownSources, BLOB_CAUSES } from './sources';
 import { effects } from '.';
 
 testCategory(effects);
@@ -72,16 +73,16 @@ describe('数值', () => {
     expect(data.sniper.lasts).toBeCloseTo(1.1);
   });
 
-  // 每次攻击花 1 回合时，第 5 击之后的时限不到 1 回合。
-  it('连击要求的攻击耗时', () => {
-    expect(data.combo.map(({ hits, needs }) => [hits, needs])).toEqual([
-      [2, 1.1],
-      [3, 1.1],
-      [4, 1.1],
-      [5, 1.01],
-      [6, 0.91],
-      [8, 0.71],
-      [10, 0.51],
+  it('吃什么回多少', () => {
+    expect(data.foods.map(({ from, turns }) => [from.split('.').at(-1), turns])).toEqual([
+      ['Food', 260],
+      ['Pasty', null],
+      ['OverpricedRation', 100],
+      ['MysteryMeat', 100],
+      ['ChargrilledMeat', 100],
+      ['FrozenCarpaccio', 100],
+      ['WaterOfHealth', null],
+      ['warlock', 10],
     ]);
   });
 
@@ -231,7 +232,7 @@ describe('来源', () => {
     });
     const page = String(toHtml(effects.restore(data).render('effects', ctx)));
     expect(page).toContain('时间累加');
-    expect(page).toContain('元素戒指可缩短');
+    expect(page).toContain('戴元素之戒时缩短');
     expect(page).toContain('5–7');
     // 强度整列都没有值，不显示这一列。
     expect(page).not.toContain('<th>强度</th>');
@@ -295,5 +296,43 @@ describe('重复挂上时怎样算', () => {
     hero.belongings.ring1 = ring;
     ring.activate(hero);
     expect(Burning.duration(hero)).toBeLessThan(plain);
+  });
+});
+
+describe('气体和火的来源', () => {
+  const LOGIC = new URL('../../logic/', import.meta.url);
+
+  // 放出火或麻痹气体的文件里，这几个不在气体和火那一行后面列出：它们自己有一行，或者是火的蔓延。
+  const OWN_ROW = [
+    'actors/buffs/Burning.ts',
+    'items/potions/PotionOfLiquidFlame.ts',
+    'items/potions/PotionOfParalyticGas.ts',
+    'levels/traps/FireTrap.ts',
+    'levels/traps/ParalyticTrap.ts',
+    'items/wands/WandOfFirebolt.ts',
+    'items/weapon/missiles/IncendiaryDart.ts',
+    'plants/Firebloom.ts',
+  ];
+
+  it.each([
+    ['Fire', 'from.fire'],
+    ['ParalyticGas', 'from.paralyticGas'],
+  ])('放出 %s 的地方都列了', (blob, key) => {
+    const files = readdirSync(LOGIC, { recursive: true, encoding: 'utf8' })
+      .filter((file) => file.endsWith('.ts') && !file.endsWith('.test.ts'))
+      .filter((file) =>
+        new RegExp(`Blob\\.seed\\([^;]*\\b${blob}\\)`).test(
+          readFileSync(new URL(file, LOGIC), 'utf8'),
+        ),
+      )
+      .filter((file) => !OWN_ROW.includes(file));
+    const listed = (BLOB_CAUSES[key] ?? []).map((id) => {
+      const name = id.split('.').at(-1) ?? id;
+      // 燃烧之拳写在 Yog 的文件里。
+      return name === 'BurningFist' ? 'Yog' : name;
+    });
+    const byName = (names: readonly string[]) => names.toSorted((a, b) => a.localeCompare(b));
+    const found = files.map((file) => file.split('/').at(-1)?.replace('.ts', '') ?? '');
+    expect(byName(found)).toEqual(byName(listed));
   });
 });

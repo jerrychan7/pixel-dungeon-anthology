@@ -32,8 +32,8 @@ export const draft = {
     rules: { files: ['logic/actors/buffs/Burning.ts'], digest: '16a48a47b4f8' },
   },
   'about.Charm': {
-    en: 'You cannot strike in melee the one who charmed you.',
-    'zh-Hans': '不能近战攻击魅惑你的那个角色。',
+    en: 'You cannot strike in melee the one who charmed you; thrown weapons and wands work as usual.',
+    'zh-Hans': '不能近战攻击魅惑你的那个角色，投掷和法杖照常。',
     rules: {
       files: ['logic/actors/mobs/Mob.ts', 'logic/actors/hero/HeroActions.ts'],
       digest: 'c18844159d21',
@@ -132,8 +132,8 @@ export const draft = {
     },
   },
   'about.Shadows': {
-    en: 'Hidden in foliage: monsters cannot see you, and you barely see them.',
-    'zh-Hans': '藏在草木里：怪物看不见你，你也只看得见身边。',
+    en: 'Hidden in the light of the {garden}: monsters cannot see you, and you barely see them.',
+    'zh-Hans': '藏在{garden}的光里：怪物看不见你，你也只看得见身边。',
     rules: {
       files: ['logic/actors/buffs/Shadows.ts', 'logic/levels/Level.ts'],
       digest: '1d6c68f3bc86',
@@ -209,10 +209,17 @@ export const draft = {
       '每回合 {damage} 点伤害，最长 {turns} 回合。可能烧掉背包里的卷轴、把神秘的肉烤熟，并点燃脚下可燃的地面。生命损失越多越可能提前熄灭，满血时不会。',
     rules: { files: ['logic/actors/buffs/Burning.ts'], digest: '16a48a47b4f8' },
   },
+  'does.charm': {
+    en: 'A charmed monster usually cannot attack the one who charmed it, but some still do. They are listed under {glyph}.',
+    'zh-Hans': '怪物中了魅惑后通常打不了让它中招的一方，但有几种照样能打，名单见{glyph}。',
+    rules: {
+      files: ['logic/actors/mobs/Mob.ts'],
+      digest: 'f55532e0aeee',
+    },
+  },
   'does.combo': {
-    en: 'Counts hits with an equipped melee weapon by a gladiator; bare hands and thrown weapons do not count. From the third hit in a row each one deals extra damage. The slower your attack, the shorter the streak.',
-    'zh-Hans':
-      '角斗士用装备着的近战武器命中时计数，空手和投掷不算。连续第三击起每次加伤。攻击越慢，能连的次数越少。',
+    en: 'Each melee hit in a row adds damage; the chain ends if the next hit comes too late. The table is on this page: {page}',
+    'zh-Hans': '近战连续命中时伤害越来越高，下一击来得太晚连击就断了。数值见{page}。',
     rules: {
       files: [
         'logic/actors/buffs/Combo.ts',
@@ -228,9 +235,9 @@ export const draft = {
     rules: { files: ['logic/actors/Char.ts', 'logic/actors/mobs/Mob.ts'], digest: '73b63446c121' },
   },
   'does.disguise': {
-    en: 'Lasts {turns} turns. Drinking from the well of transmutation again adds {again} turns and changes to another costume, never your own class.',
+    en: 'Lasts {turns} turns. Drinking from the {well} again adds {again} turns and changes to another costume, never your own class.',
     'zh-Hans':
-      '持续 {turns} 回合。再喝一次嬗变之井会再加 {again} 回合，并换一身装扮，但不会是自己的职业。',
+      '持续 {turns} 回合。再喝一次{well}会再加 {again} 回合，并换一身装扮，但不会是自己的职业。',
     rules: {
       files: ['logic/actors/buffs/Disguise.ts', 'logic/actors/blobs/WaterOfTransmutation.ts'],
       digest: '848ee7233741',
@@ -245,17 +252,17 @@ export const draft = {
     },
   },
   'does.gases': {
-    en: 'Toxic gas does no harm, and these cannot be applied: {list}. It does not remove one you already have.',
-    'zh-Hans': '毒气不造成伤害，下列状态挂不上来：{list}。已经有的不会因此解除。',
+    en: 'Toxic gas does no damage, and you do not get any of these: {list}. Ones you already have stay.',
+    'zh-Hans': '毒气不造成伤害，也不会陷入这些状态：{list}。已经有的不会因此解除。',
     rules: {
       files: ['logic/actors/buffs/GasesImmunity.ts', 'logic/actors/hero/Hero.ts'],
       digest: 'be2578b9fb9e',
     },
   },
   'does.hunger': {
-    en: 'Hunger is checked at the start and then at the interval below. While starving, health stops regenerating and each check has a {chance} chance to deal {damage} damage. Hiding in foliage lengthens the interval.',
+    en: 'Hunger is checked at the start and then at the interval below. While starving, health stops regenerating and each check has a {chance} chance to deal {damage} damage. The interval is longer while you have {shadows}.',
     'zh-Hans':
-      '开局结算一次，之后按下表的间隔结算。挨饿时不再自然回血，每次结算有 {chance} 的概率受到 {damage} 点伤害。藏在草木里时间隔变长。',
+      '开局结算一次，之后按下表的间隔结算。挨饿时不再自然回血，每次结算有 {chance} 的概率受到 {damage} 点伤害。带着{shadows}时间隔变长。',
     rules: {
       files: ['logic/actors/buffs/Hunger.ts', 'logic/actors/buffs/Regeneration.ts'],
       digest: 'dd99ba8eed43',
@@ -291,9 +298,9 @@ export const draft = {
     rules: { files: ['logic/actors/buffs/Poison.ts'], digest: '97690b69a046' },
   },
   'does.shadows': {
-    en: 'Comes from standing in foliage with no enemy in sight, and fades {turns} turns after you leave. Hunger advances {slower} times as slowly while hidden.',
+    en: 'Comes from standing in the light of the {garden} with no enemy in sight, and fades {turns} turns after you leave. Hunger advances {slower} times as slowly while hidden.',
     'zh-Hans':
-      '没有敌人在视野里时站在草木中就会得到，离开后再过 {turns} 回合消失。隐藏时饥饿的结算间隔是平时的 {slower} 倍。',
+      '没有敌人在视野里时站在{garden}的光里就会得到，离开后再过 {turns} 回合消失。隐藏时饥饿的结算间隔是平时的 {slower} 倍。',
     rules: {
       files: [
         'logic/actors/buffs/Shadows.ts',
@@ -326,7 +333,7 @@ export const draft = {
   },
   'does.weakness': {
     en: 'Strength is {strength} lower, and all wands are emptied when it starts.',
-    'zh-Hans': '力量降低 {strength}，挂上时所有法杖的充能清零。',
+    'zh-Hans': '力量降低 {strength}，陷入时所有法杖的充能清零。',
     rules: {
       files: ['logic/actors/buffs/Weakness.ts', 'logic/actors/hero/Hero.ts'],
       digest: '1ef4c084999c',
@@ -352,7 +359,7 @@ export const draft = {
   },
   'does.herbalArmor': {
     en: 'From the plant it can absorb damage equal to {share} of your maximum health. It does nothing for monsters.',
-    'zh-Hans': '踩到地根草时，能挡下相当于生命上限 {share} 的伤害。对怪物没有作用。',
+    'zh-Hans': '踩到地缚根时，能挡下相当于生命上限 {share} 的伤害。对怪物没有作用。',
     rules: {
       files: ['logic/plants/Earthroot.ts', 'logic/actors/hero/Hero.ts'],
       digest: 'a549dabcab8c',
@@ -389,8 +396,8 @@ export const draft = {
     rules: { files: ['logic/actors/buffs/Fury.ts'], digest: '07e3d51035e2' },
   },
   'ends.invisibility': {
-    en: 'Attacking in melee; or using a wand, a scroll or the warrior armor’s leap while an enemy is in sight. Thrown weapons do not end it.',
-    'zh-Hans': '近战攻击；或者视野里有敌人时使用法杖、卷轴、战士护甲的跳跃。投掷武器不会解除。',
+    en: 'With an enemy in sight: a melee attack, using a wand, reading a scroll or the warrior armor’s leap. Throwing does not end it.',
+    'zh-Hans': '视野里有敌人时，近战、用法杖、读卷轴、战士护甲的跳跃会现身，投掷不会。',
     rules: {
       files: [
         'logic/actors/buffs/Invisibility.ts',
@@ -435,11 +442,6 @@ export const draft = {
     'zh-Hans': '移动，或者能挡的伤害用完。',
     rules: { files: ['logic/plants/Earthroot.ts'], digest: '5b943a4fa7ca' },
   },
-  repeat: {
-    en: 'Each source below says what happens when the effect is already there: time adds up, or is only topped up, or the old value is replaced.',
-    'zh-Hans': '下面每个来源都注明了身上已经有这种状态时怎样算：时间累加、只补足，或者换成新的值。',
-    rules: { files: ['logic/actors/buffs/Buff.ts'], digest: '8882875702f7' },
-  },
   ring: {
     en: 'It shortens some negative effects (marked at each source) and may reduce the damage of fire, poison, toxic gas, lightning and some monsters’ magic to a random lower amount.',
     'zh-Hans':
@@ -463,11 +465,6 @@ export const draft = {
     'zh-Hans': '时间累加',
     rules: { files: ['logic/actors/buffs/Buff.ts'], digest: '8882875702f7' },
   },
-  'stack.atLeast': {
-    en: 'refreshes to this length, does not add',
-    'zh-Hans': '只补足到这么长，不累加',
-    rules: { files: ['logic/actors/buffs/Buff.ts'], digest: '8882875702f7' },
-  },
   'stack.replaces': {
     en: 'replaces the old value',
     'zh-Hans': '换成新的值',
@@ -489,10 +486,6 @@ export const draft = {
       files: ['logic/actors/buffs/Barkskin.ts', 'logic/plants/Earthroot.ts'],
       digest: 'd6d27a180e0f',
     },
-  },
-  ringShortens: {
-    en: 'on you, the ring of elements shortens it',
-    'zh-Hans': '挂在你身上时元素戒指可缩短',
   },
   'from.always': { en: 'The hero always has this', 'zh-Hans': '英雄一直带着' },
   'from.berserker': {
@@ -524,8 +517,8 @@ export const draft = {
     rules: { files: ['logic/actors/buffs/Burning.ts'], digest: '16a48a47b4f8' },
   },
   'cure.well': {
-    en: 'the well of health does the same',
-    'zh-Hans': '生命之井效果相同',
+    en: 'the {well} does the same',
+    'zh-Hans': '{well}效果相同',
     rules: { files: ['logic/actors/blobs/WaterOfHealth.ts'], digest: '17af6628c93a' },
   },
   strength: { en: 'intensity', 'zh-Hans': '强度' },
@@ -535,7 +528,6 @@ export const draft = {
   },
   'hero.rogue': { en: 'Rogue', 'zh-Hans': '盗贼' },
   'hero.others': { en: 'Other classes', 'zh-Hans': '其他职业' },
-  'head.repeat': { en: 'Repeated effects', 'zh-Hans': '重复挂上时' },
   'head.ringDuration': { en: 'Effect lasts', 'zh-Hans': '状态时长' },
   'head.ringResist': { en: 'Chance to resist damage', 'zh-Hans': '减轻伤害的概率' },
   'head.ends': { en: 'Ends early', 'zh-Hans': '提前解除' },
@@ -545,8 +537,6 @@ export const draft = {
   'head.average': { en: 'Average', 'zh-Hans': '平均' },
   'head.healthLeft': { en: 'Health left', 'zh-Hans': '剩余生命' },
   'head.goesOut': { en: 'Goes out each turn', 'zh-Hans': '每回合熄灭概率' },
-  'head.hits': { en: 'Hit in a row', 'zh-Hans': '连击数' },
-  'head.bonus': { en: 'Extra damage', 'zh-Hans': '额外伤害' },
   'head.hero': { en: 'Hero', 'zh-Hans': '英雄' },
   'head.hungry': { en: 'Hungry after', 'zh-Hans': '多久变饿' },
   'head.starving': { en: 'Starving after', 'zh-Hans': '多久开始挨饿' },
@@ -556,8 +546,8 @@ export const draft = {
   'head.now': { en: 'Damage this turn', 'zh-Hans': '本回合伤害' },
   'head.actionTime': { en: 'Time per action', 'zh-Hans': '行动耗时' },
   'does.amok': {
-    en: 'Like an enraged monster, it will walk over cells it normally avoids, such as traps.',
-    'zh-Hans': '和激怒的怪物一样，会踩过平时避开的格子，例如陷阱。',
+    en: 'Like a monster under {rage}, it will walk over cells it normally avoids, such as traps.',
+    'zh-Hans': '和陷入{rage}的怪物一样，会踩过平时避开的格子，例如陷阱。',
     rules: { files: ['logic/Dungeon.ts'], digest: '5624e56e0440' },
   },
   'does.blindness': {
@@ -585,11 +575,28 @@ export const draft = {
       digest: '0e7ee66f684e',
     },
   },
-  'head.needs': { en: 'Attack time at most', 'zh-Hans': '攻击耗时不超过' },
   'head.every': { en: 'Checked every', 'zh-Hans': '结算间隔' },
   'condition.sniperTime': {
     en: 'lasts {factor} times the time of that attack',
     'zh-Hans': '持续这次攻击耗时的 {factor} 倍',
     rules: { files: ['logic/actors/hero/Hero.ts'], digest: '22e1aace6396' },
   },
+  'rules.title': {
+    en: 'When an effect repeats, and the {ring}',
+    'zh-Hans': '重复挂上时，和{ring}',
+  },
+  'rules.repeat': {
+    en: 'Unless a source says otherwise, getting an effect you already have works like this:',
+    'zh-Hans': '来源没有另外注明时，身上已经有这种状态时这样算：',
+    rules: { files: ['logic/actors/buffs/Buff.ts'], digest: '8882875702f7' },
+  },
+  'from.warlock': {
+    en: 'Warlock gaining experience',
+    'zh-Hans': '术士得到经验',
+    rules: { files: ['logic/actors/hero/Hero.ts'], digest: '22e1aace6396' },
+  },
+  'food.all': { en: 'all of it', 'zh-Hans': '全部' },
+  'head.food': { en: 'Food', 'zh-Hans': '吃什么' },
+  'head.restores': { en: 'Hunger put off by', 'zh-Hans': '饥饿推迟' },
+  'list.from': { en: '{what}: {list}', 'zh-Hans': '{what}：{list}' },
 } satisfies Draft;

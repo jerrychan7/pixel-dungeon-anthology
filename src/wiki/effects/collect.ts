@@ -2,11 +2,17 @@
 
 import type { Char } from '@logic/actors/Char';
 import { Marked } from '@logic/actors/blobs/SacrificialFire';
+import { WaterOfHealth } from '@logic/actors/blobs/WaterOfHealth';
+import { ChargrilledMeat } from '@logic/items/food/ChargrilledMeat';
+import { Food } from '@logic/items/food/Food';
+import { MysteryMeat } from '@logic/items/food/MysteryMeat';
+import { OverpricedRation } from '@logic/items/food/OverpricedRation';
+import { Pasty } from '@logic/items/food/Pasty';
+import type { Hero } from '@logic/actors/hero/Hero';
 import { Barkskin } from '@logic/actors/buffs/Barkskin';
 import { Bleeding } from '@logic/actors/buffs/Bleeding';
 import { Buff } from '@logic/actors/buffs/Buff';
 import { Burning } from '@logic/actors/buffs/Burning';
-import { Combo } from '@logic/actors/buffs/Combo';
 import { Cripple } from '@logic/actors/buffs/Cripple';
 import { Disguise } from '@logic/actors/buffs/Disguise';
 import { Fury } from '@logic/actors/buffs/Fury';
@@ -264,6 +270,52 @@ function hungerOf(heroClass: HeroClass) {
   return { heroClass, hungry: hungry ?? 0, starving: starvingAt, step: tick(hunger) };
 }
 
+/** 能直接放一口生命之泉给英雄喝。 */
+class Well extends WaterOfHealth {
+  drink(hero: Hero): void {
+    this.affectHero(hero);
+  }
+}
+
+/** 吃下每样东西把饥饿往后推几回合；turns 为 null 表示推回开局时的样子。 */
+function foods(): { from: EntryId; turns: number | null }[] {
+  const row = (from: EntryId, change: (scene: Scene) => void) => {
+    const turns = turnsUntilStarving(change);
+    return { from, turns: turns === Hunger.STARVING ? null : turns };
+  };
+  const eaten = [Food, Pasty, OverpricedRation, MysteryMeat, ChargrilledMeat, FrozenCarpaccio].map(
+    (FoodClass) =>
+      row(idOfClass(FoodClass), ({ hero }) => {
+        const food = new FoodClass();
+        food.collect(hero.belongings.backpack);
+        food.execute(hero, 'EAT');
+      }),
+  );
+  return [
+    ...eaten,
+    row('actors.blobs.WaterOfHealth', ({ hero }) => {
+      new Well().drink(hero);
+    }),
+    row('warlock', ({ hero }) => {
+      hero.subClass = HeroSubClass.WARLOCK;
+      hero.earnExp(1);
+    }),
+  ];
+}
+
+/** 已经挨饿的战士做一件事以后，再过几回合重新挨饿。 */
+function turnsUntilStarving(change: (scene: Scene) => void): number {
+  const scene = openScene();
+  const hunger = Buff.affect(scene.hero, Hunger);
+  hunger.satisfy(-Hunger.STARVING);
+  change(scene);
+  let turns = 0;
+  while (!hunger.isStarving() && turns < Hunger.STARVING * 2) {
+    turns += tick(hunger);
+  }
+  return turns;
+}
+
 function starving() {
   const result = walk(
     () => {
@@ -323,15 +375,6 @@ function barkskin(level: number) {
   buff.raiseLevel(level);
   const armor = scene.hero.dr();
   return { level, armor, turns: lifetime(buff).turns };
-}
-
-function combo(hits: number) {
-  const scene = openScene();
-  const target = putTarget(scene, 1);
-  const buff = Buff.affect(scene.hero, Combo);
-  buff.count = hits - 1;
-  const bonus = buff.hit(target, 100);
-  return { hits, bonus, window: round(buff.cooldown()) };
 }
 
 function speedWithCripple(): number {
@@ -459,14 +502,10 @@ export function collect() {
     ooze: { id: 'actors.buffs.Ooze', damage: oozeDamage() },
     deferred: { id: 'items.armor.glyphs.Viscosity.DeferedDamage', damage: deferredDamage() },
     hunger: [HeroClass.WARRIOR, HeroClass.ROGUE].map(hungerOf),
+    foods: foods(),
     starving: starving(),
     shadows: shadows(),
     barkskin: barkskin(10),
-    // 时限从上一击结算时算起，下一击的耗时也在里面：要连到第 n 击，耗时不能超过前面各击的时限。
-    combo: [2, 3, 4, 5, 6, 8, 10].map((hits) => ({
-      ...combo(hits),
-      needs: Math.min(...Array.from({ length: hits - 1 }, (_, i) => combo(i + 1).window)),
-    })),
     cripple: speedWithCripple(),
     fury: fury(),
     herbalHealing: herbalHealing(),

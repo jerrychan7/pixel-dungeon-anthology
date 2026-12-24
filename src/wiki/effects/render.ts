@@ -1,11 +1,12 @@
-// 状态页：先说重复挂上和元素戒指怎样算，再按状态一节一节列数值、来源、提前解除的办法和免疫。
+// 状态页：页首折叠着重复挂上和元素之戒的通用规则，再按状态一节一节列数值、提前解除的办法、免疫和来源。
 
 import { Assets } from '@content/Assets';
+import { JournalFeature } from '@logic/Journal';
 import type { RenderContext } from '../core/category';
 import { html, type Html, type HtmlValue, ltr, percent, range, table } from '../core/html';
 import type { BuffSource, EntryId, Range } from '../core/types';
 import type { BUFF_IDS, collect } from './collect';
-import { type AttachSite, attachSites, howOf } from './sources';
+import { type AttachSite, attachSites, BLOB_CAUSES, hiddenRow, howFor } from './sources';
 
 type Data = ReturnType<typeof collect>;
 
@@ -43,9 +44,22 @@ const lines = (items: readonly HtmlValue[]): Html =>
 
 const p = (value: HtmlValue): Html => html`<p>${value}</p>`;
 
-function list(ctx: RenderContext, ids: readonly EntryId[]): HtmlValue {
+function list(ctx: RenderContext, items: readonly HtmlValue[]): HtmlValue {
   const comma = ctx.language.startsWith('zh') ? '、' : ', ';
-  return ids.map((id, i) => [i > 0 && comma, ctx.link(id)]);
+  return items.map((item, i) => [i > 0 && comma, item]);
+}
+
+const links = (ctx: RenderContext, ids: readonly EntryId[]): HtmlValue =>
+  list(
+    ctx,
+    ids.map((id) => ctx.link(id)),
+  );
+
+// 生命之泉没有自己的条目，名字从游戏词条取。
+function foodName(ctx: RenderContext, id: EntryId): HtmlValue {
+  return id === 'actors.blobs.WaterOfHealth'
+    ? JournalFeature.desc(JournalFeature.WELL_OF_HEALTH)
+    : ctx.link(id);
 }
 
 /** 每个状态自己的数值。没有数值可说的状态只有那一句说明。 */
@@ -55,7 +69,7 @@ const t = (ctx: RenderContext, key: string, params?: Record<string, HtmlValue>):
   p(ctx.text(key, params));
 
 const DETAILS: Readonly<Record<string, Detail>> = {
-  'actors.buffs.Amok': (_, ctx) => t(ctx, 'does.amok'),
+  'actors.buffs.Amok': (_, ctx) => t(ctx, 'does.amok', { rage: ctx.link('actors.buffs.Rage') }),
   'actors.buffs.Blindness': (_, ctx) => t(ctx, 'does.blindness'),
   'actors.buffs.Frost': (_, ctx) => t(ctx, 'does.frost'),
   'actors.buffs.Levitation': (_, ctx) => t(ctx, 'does.levitation'),
@@ -89,18 +103,16 @@ const DETAILS: Readonly<Record<string, Detail>> = {
       ),
     ];
   },
-  'actors.buffs.Combo': (data, ctx) => [
-    t(ctx, 'does.combo'),
-    table(
-      [ctx.text('head.hits'), ctx.text('head.bonus'), ctx.text('head.needs')],
-      data.combo.map((row) => [row.hits, ltr(`+${row.bonus}%`), turns(ctx, row.needs)]),
-    ),
-  ],
+  'actors.buffs.Charm': (_, ctx) =>
+    t(ctx, 'does.charm', { glyph: ctx.link('items.armor.glyphs.Affection') }),
+  'actors.buffs.Combo': (_, ctx) =>
+    t(ctx, 'does.combo', { page: ctx.pageLink('mechanics/combat') }),
   'actors.buffs.Cripple': (data, ctx) => t(ctx, 'does.cripple', { speed: percent(data.cripple) }),
   'actors.buffs.Disguise': (data, ctx) =>
     t(ctx, 'does.disguise', {
       turns: ltr(data.disguise.turns),
       again: ltr(data.disguise.again),
+      well: JournalFeature.desc(JournalFeature.WELL_OF_TRANSMUTATION),
     }),
   'actors.buffs.Fury': (data, ctx) =>
     t(ctx, 'does.fury', {
@@ -108,11 +120,12 @@ const DETAILS: Readonly<Record<string, Detail>> = {
       damage: ltr(data.fury.damage),
     }),
   'actors.buffs.GasesImmunity': (data, ctx) =>
-    t(ctx, 'does.gases', { list: list(ctx, data.gases) }),
+    t(ctx, 'does.gases', { list: links(ctx, data.gases) }),
   'actors.buffs.Hunger': (data, ctx) => [
     t(ctx, 'does.hunger', {
       chance: percent(data.starving.chance),
       damage: ltr(data.starving.damage),
+      shadows: ctx.link('actors.buffs.Shadows'),
     }),
     table(
       [
@@ -126,6 +139,13 @@ const DETAILS: Readonly<Record<string, Detail>> = {
         turns(ctx, row.hungry),
         turns(ctx, row.starving),
         turns(ctx, row.step),
+      ]),
+    ),
+    table(
+      [ctx.text('head.food'), ctx.text('head.restores')],
+      data.foods.map((row) => [
+        row.from === 'warlock' ? ctx.text('from.warlock') : foodName(ctx, row.from),
+        row.turns === null ? ctx.text('food.all') : turns(ctx, row.turns),
       ]),
     ),
     p(ctx.pageLink('mechanics/hunger')),
@@ -153,6 +173,7 @@ const DETAILS: Readonly<Record<string, Detail>> = {
     t(ctx, 'does.shadows', {
       turns: range(data.shadows.left.min, data.shadows.left.max),
       slower: ltr(data.shadows.hungerSlower),
+      garden: JournalFeature.desc(JournalFeature.GARDEN),
     }),
   'actors.buffs.Slow': (data, ctx) => [
     t(ctx, 'does.slowness'),
@@ -201,7 +222,10 @@ function endsEarly(id: string, data: Data, ctx: RenderContext): HtmlValue {
     return [
       ctx.link(entry),
       chance < 1 && [' · ', ctx.common('chance'), ' ', percent(chance)],
-      how === 'healing' && [' · ', ctx.text('cure.well')],
+      how === 'healing' && [
+        ' · ',
+        ctx.text('cure.well', { well: JournalFeature.desc(JournalFeature.WELL_OF_HEALTH) }),
+      ],
     ];
   });
   const all = [...(ENDS[id] ?? []).map((key) => ctx.text(key)), ...cures];
@@ -233,21 +257,53 @@ function atLevels(ctx: RenderContext, source: BuffSource): HtmlValue {
   );
 }
 
-/** 重复挂上和元素戒指的说明。 */
+// 时长固定的状态，换成新值和重新计时是一回事。
+const RESTARTS: ReadonlySet<string> = new Set(['actors.buffs.Burning', 'actors.buffs.Shadows']);
+
+function saysShorter(ctx: RenderContext, source: BuffSource): boolean {
+  const ring = ctx.title('items.rings.RingOfElements').toLowerCase();
+  return (
+    source.condition !== null && String(ctx.textFrom(source.condition)).toLowerCase().includes(ring)
+  );
+}
+
+/**
+ * 和页首通用规则不一样的地方：累加、换成新值、取较大值，以及元素之戒能不能缩短。
+ */
 function notesOf(ctx: RenderContext, sites: readonly AttachSite[], source: BuffSource): Html[] {
-  const how = howOf(sites, source);
+  const how = howFor(sites, source, ctx.shared.buffSources);
+  const stacking = how?.stacking ?? 'none';
+  const usual =
+    stacking === 'none' ||
+    stacking === 'atLeast' ||
+    (stacking === 'replaces' && RESTARTS.has(source.buff));
   return [
-    ...(how === null || how.stacking === 'none' ? [] : [ctx.text(`stack.${how.stacking}`)]),
-    ...(how?.ring === true ? [ctx.text('ringShortens')] : []),
+    ...(usual ? [] : [ctx.text(`stack.${stacking}`)]),
+    // 有的分类在条件里已经写了戒指，不再写第二遍。
+    ...(how?.ring === true && !saysShorter(ctx, source) ? [ctx.common('elementsShorten')] : []),
   ];
 }
 
 const joined = (parts: readonly HtmlValue[]): HtmlValue =>
   parts.map((part, i) => [i > 0 && ' · ', part]);
 
+// 气体和火本身不是玩家认得的东西，后面接着列出放出它的药剂、陷阱和怪物。
+function fromOf(ctx: RenderContext, from: BuffSource['from']): HtmlValue {
+  if (typeof from === 'string') {
+    return ctx.link(from);
+  }
+  const causes = BLOB_CAUSES[from.key];
+  if (causes === undefined) {
+    return ctx.textFrom(from);
+  }
+  return ctx.text('list.from', {
+    what: ctx.textFrom(from),
+    list: links(ctx, causes),
+  });
+}
+
 function sourceLine(ctx: RenderContext, source: BuffSource, notes: readonly Html[]): Html {
-  const from = typeof source.from === 'string' ? ctx.link(source.from) : ctx.textFrom(source.from);
-  const parts: HtmlValue[] = [from];
+  const parts: HtmlValue[] = [fromOf(ctx, source.from)];
   if (source.byLevel === null) {
     if (source.turns !== null) {
       parts.push(turns(ctx, source.turns));
@@ -270,7 +326,8 @@ function sourceLine(ctx: RenderContext, source: BuffSource, notes: readonly Html
 }
 
 function sources(id: EntryId, ctx: RenderContext, sites: readonly AttachSite[]): HtmlValue {
-  const own = ctx.shared.buffSources.filter((source) => source.buff === id);
+  const all = ctx.shared.buffSources;
+  const own = all.filter((source) => source.buff === id && !hiddenRow(source, all));
   const notes = own.map((source) => notesOf(ctx, sites, source));
   // 各来源的说明都一样时只写一次。
   const [first = []] = notes;
@@ -286,16 +343,23 @@ function sources(id: EntryId, ctx: RenderContext, sites: readonly AttachSite[]):
   );
 }
 
-function ringSection(data: Data, ctx: RenderContext): Html {
-  return html`<section>
-    ${ctx.heading(ctx.text('head.repeat'))} ${p(ctx.text('repeat'))}
-    ${ctx.heading(ctx.link('items.rings.RingOfElements'))} ${p(ctx.text('ring'))}
+/** 页首折叠起来的通用规则：重复挂上时怎样算，元素之戒管什么。 */
+function rules(data: Data, ctx: RenderContext): HtmlValue {
+  const ring = ctx.link('items.rings.RingOfElements');
+  return ctx.rules(
+    ctx.text('rules.title', { ring: ctx.title('items.rings.RingOfElements') }),
+    html`${p([
+      ctx.text('rules.repeat'),
+      !ctx.language.startsWith('zh') && ' ',
+      ctx.common('timerRestarts'),
+    ])}
+    ${ctx.heading(ring)} ${p(ctx.text('ring'))}
     ${table(
       [ctx.common('level'), ctx.text('head.ringDuration'), ctx.text('head.ringResist')],
       data.ring.map((row) => [row.level, percent(row.duration), percent(row.resist)]),
     )}
-    ${p(ctx.text('ringCursed'))}
-  </section>`;
+    ${p(ctx.text('ringCursed'))}`,
+  );
 }
 
 /** 条目编号到草稿里说明句子的键。 */
@@ -309,10 +373,12 @@ export function render(data: Data, ctx: RenderContext): Html {
     const immune = data.buffs[id]?.immune ?? [];
     return ctx.entry(
       id,
-      html`${iconOf(ctx, data.iconOf[id] ?? 0, ctx.title(id))} ${p(ctx.text(aboutKey(id)))}
-      ${DETAILS[id]?.(data, ctx)} ${sources(id, ctx, sites)} ${endsEarly(id, data, ctx)}
-      ${immune.length > 0 && [ctx.heading(ctx.text('head.immune')), p(list(ctx, immune))]}`,
+      html`${iconOf(ctx, data.iconOf[id] ?? 0, ctx.title(id))}
+      ${p(ctx.text(aboutKey(id), { garden: JournalFeature.desc(JournalFeature.GARDEN) }))}
+      ${DETAILS[id]?.(data, ctx)} ${endsEarly(id, data, ctx)}
+      ${immune.length > 0 && [ctx.heading(ctx.text('head.immune')), p(links(ctx, immune))]}
+      ${sources(id, ctx, sites)}`,
     );
   });
-  return html`${ringSection(data, ctx)} ${sections}`;
+  return html`${rules(data, ctx)} ${sections}`;
 }
