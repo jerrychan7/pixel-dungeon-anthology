@@ -2,6 +2,7 @@
 
 import { LANGUAGE_CODES, type LanguageCode } from '@shared/languages';
 import { type Messages, setLanguage } from '@shared/i18n';
+import { pixelLanguage } from '@shared/pixel-font';
 import { SOURCE_URL } from '@shared/project-url';
 import { renderDirectory, renderPage, STYLE_IMAGES, stylesheet } from '../layout/shell';
 import { ANCHORS } from './anchors';
@@ -218,12 +219,21 @@ function linkProblems(
   });
 }
 
-// 样式表里指到的图片都要登记过。
-function styleProblems(css: string): string[] {
+// 标题字体的地址：每种有像素字体的语言一份，加英文的。字体文件由打包那一步生成。
+const TITLE_FONTS: ReadonlySet<string> = new Set(
+  ['en', ...LANGUAGE_CODES.flatMap((code) => pixelLanguage(code)?.id ?? [])].map(
+    (id) => `../fonts/wiki-title-${id}.woff2`,
+  ),
+);
+
+/** 样式表里指到的图片要登记过，字体只能是标题字体。 */
+export function styleProblems(css: string): string[] {
   return [...css.matchAll(/url\(['"]?([^'")]+)/g)]
     .map((match) => match[1] ?? '')
-    .filter((url) => !STYLE_IMAGES.some((image) => url === `wiki-${image}`))
-    .map((url) => `样式表里的 ${url} 没有列在 STYLE_IMAGES`);
+    .filter(
+      (url) => !TITLE_FONTS.has(url) && !STYLE_IMAGES.some((image) => url === `wiki-${image}`),
+    )
+    .map((url) => `样式表里的 ${url} 既没有列在 STYLE_IMAGES，也不是标题字体`);
 }
 
 export function generateSite(options: SiteOptions): Site {

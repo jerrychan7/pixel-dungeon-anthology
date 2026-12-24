@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { generateSite, type SiteOptions } from './site';
+import { generateSite, type SiteOptions, styleProblems } from './site';
 import { storedCollect } from './testing';
 
 const siteUrl = 'https://example.test/sub/';
@@ -46,5 +46,17 @@ describe('generateSite', () => {
 
   it('不认识的分类名抛错', () => {
     expect(() => generate({ languages: [], categories: ['nope'] })).toThrow('nope');
+  });
+});
+
+describe('styleProblems', () => {
+  it('标题字体放行，编号写错和没登记的图片要报', () => {
+    const css = (url: string) => `a { src: url('${url}'); }`;
+    for (const id of ['en', 'zh-Hans', 'pt-BR', 'he', 'ar']) {
+      expect(styleProblems(css(`../fonts/wiki-title-${id}.woff2`))).toEqual([]);
+    }
+    for (const url of ['../fonts/wiki-title-zh.woff2', '../fonts/zh-Hans-12.woff2', 'wiki-x.png']) {
+      expect(styleProblems(css(url))).toHaveLength(1);
+    }
   });
 });
