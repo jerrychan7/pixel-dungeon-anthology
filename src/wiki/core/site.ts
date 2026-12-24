@@ -9,7 +9,7 @@ import { CATEGORIES } from './categories';
 import type { Category, Collected } from './category';
 import { type ContentsItem, contentsOf, createContext, sheetPath } from './context';
 import { englishGrammar } from './english';
-import { emphasize } from './html';
+import { emphasize, plainText, trustedHtml } from './html';
 import { common } from './draft';
 import { type Draft, draftText } from './draft-format';
 import { checkLinks } from './links';
@@ -54,7 +54,7 @@ export interface PageOutput {
   readonly path: string;
   readonly language: LanguageCode;
   readonly html: string;
-  /** 本页用标题字体显示的文字，用来切字体子集和查缺字。 */
+  /** 本页 h1–h6 的文字，用来切字体子集和查缺字。 */
   readonly headings: readonly string[];
 }
 
@@ -111,7 +111,7 @@ function renderBody(build: Build, category: Category, page: PageId, language: La
   }
   const contents = contentsOf(body);
   build.contents.set(`${language} ${page}`, contents);
-  return { body, contents, headings: ctx.headings };
+  return { body, contents };
 }
 
 // 搜索数据要的目录：这一页这种语言已经渲染过就用存下的。
@@ -119,6 +119,17 @@ function contentsFor(build: Build, category: Category, page: PageId, language: L
   return (
     build.contents.get(`${language} ${page}`) ??
     renderBody(build, category, page, language).contents
+  );
+}
+
+/**
+ * 页面里用标题字体显示的文字。从最后的 HTML 里取，不经 ctx.heading 直接写的标题也算得到。
+ * 标签之间和属性里的 < 都转义过，不会把别处当成标题。
+ */
+export function headingTexts(html: string): string[] {
+  return [...html.matchAll(/<(h[1-6])\b[^>]*>([\s\S]*?)<\/\1>/g)].map((match) =>
+    // 不断行空格按空格画。
+    plainText(trustedHtml((match[2] ?? '').replaceAll('&nbsp;', ' '))),
   );
 }
 
@@ -133,7 +144,7 @@ function searchOf(build: Build, code: LanguageCode): string {
 
 function buildPage(build: Build, category: Category, page: PageId, language: LanguageCode) {
   const { options, selected } = build;
-  const { body, contents, headings } = renderBody(build, category, page, language);
+  const { body, contents } = renderBody(build, category, page, language);
   const path = pagePath(page, language);
   const own = options.languages
     .map(({ code }) => code)
@@ -171,7 +182,7 @@ function buildPage(build: Build, category: Category, page: PageId, language: Lan
     contents,
     body: language === 'en' ? englishGrammar(emphasize(body)) : emphasize(body),
   });
-  return { path: `${path}index.html`, language, html, headings: [title, ...headings] };
+  return { path: `${path}index.html`, language, html, headings: headingTexts(html) };
 }
 
 // wiki/ 和 wiki/<语言>/ 下列出各个游戏的 wiki 的小页面。
@@ -196,7 +207,7 @@ function directoryPage(options: SiteOptions, code: LanguageCode): PageOutput {
       current: one.code === code,
     })),
   });
-  return { path: `${path}index.html`, language: code, html, headings: [title] };
+  return { path: `${path}index.html`, language: code, html, headings: headingTexts(html) };
 }
 
 function linkProblems(

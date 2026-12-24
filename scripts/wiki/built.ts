@@ -1,11 +1,13 @@
-// 查打包产物里的 wiki：页面齐不齐、链接和锚点指到的东西在不在、有没有用到游戏的文件、离线清单里有没有
-// wiki 的文件、大小有没有超出上限。只读文件，不开浏览器。新写的。
+// 查打包产物里的 wiki：页面齐不齐，每页的语言、网址、样式表和脚本对不对，链接和锚点指到的东西在不在，
+// 有没有用到游戏的文件、空文件和没人引用的文件，搜索数据全不全，离线清单里有没有 wiki 的文件，大小有没有
+// 超出上限。只读文件，不开浏览器。新写的。
 
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { LANGUAGE_CODES } from '../../src/shared/languages.ts';
 import { SITE_URL } from '../../src/shared/project-url.ts';
-import { routes } from '../../src/wiki/core/pages.ts';
+import { ANCHORS } from '../../src/wiki/core/anchors.ts';
+import { type Route, routes } from '../../src/wiki/core/pages.ts';
 
 /**
  * 字节数上限。现在 wiki 一共约 22 MB，最大的一页约 90 KB，最大的字体约 35 KB。超出时先看是什么变大了，
@@ -25,23 +27,48 @@ const ROOT = 'http://built.invalid/sub/';
 
 interface Reference {
   readonly url: string;
-  /** 页面要取来才能显示的文件，和读者点了才去的链接。 */
-  readonly kind: 'resource' | 'link';
+  /** 页面要取来才能显示的文件、网站的图标，和读者点了才去的链接。 */
+  readonly kind: 'resource' | 'icon' | 'link';
 }
 
 function references(html: string): Reference[] {
   const found = html.matchAll(
-    /<a\s[^>]*?href="([^"]*)"|<link rel="stylesheet" href="([^"]*)"|\ssrc="([^"]*)"|url\(['"]?([^'")]*)|data-(?:url|home)="([^"]*)"/g,
+    /<a\s[^>]*?href="([^"]*)"|<link\s+rel="icon"[^>]*?href="([^"]*)"|<link\s+rel="stylesheet"\s+href="([^"]*)"|\ssrc="([^"]*)"|url\(['"]?([^'")]*)|data-(?:url|home)="([^"]*)"/g,
   );
-  return [...found].map(([, link, style, src, image, data]) =>
-    link === undefined
-      ? { url: style ?? src ?? image ?? data ?? '', kind: 'resource' }
-      : { url: link, kind: 'link' },
-  );
+  return [...found].map(([, link, icon, style, src, image, data]) => {
+    if (link !== undefined) return { url: link, kind: 'link' };
+    if (icon !== undefined) return { url: icon, kind: 'icon' };
+    return { url: style ?? src ?? image ?? data ?? '', kind: 'resource' };
+  });
+}
+
+/** 打包后的脚本还要引入的别的脚本。 */
+function imports(script: string): Reference[] {
+  const found = script.matchAll(/(?:\bfrom|\bimport)\s*\(?\s*["'`]([^"'`]+)["'`]/g);
+  return [...found].map(([, url = '']) => ({ url, kind: 'resource' }));
+}
+
+/** 一个文件里写着的全部地址。 */
+function referencesIn(site: Site, path: string): Reference[] {
+  if (path.endsWith('.js')) return imports(site.read(path));
+  return path.endsWith('.html') || path.endsWith('.css') ? references(site.read(path)) : [];
 }
 
 function idsOf(html: string): Set<string> {
   return new Set([...html.matchAll(/ id="([^"]+)"/g)].map((match) => match[1] ?? ''));
+}
+
+/** from 里写的 url 指到部署根下的哪个文件；指到部署根外面时返回 null。 */
+function targetOf(from: string, url: string): { path: string; hash: string } | null {
+  const target = new URL(url, ROOT + from);
+  if (!target.href.startsWith(ROOT)) {
+    return null;
+  }
+  const path = decodeURIComponent(target.href.slice(ROOT.length).replace(/[?#].*$/, ''));
+  return {
+    path: path === '' || path.endsWith('/') ? `${path}index.html` : path,
+    hash: target.hash.slice(1),
+  };
 }
 
 interface Site {
@@ -74,47 +101,77 @@ function problemOf(site: Site, from: string, { url, kind }: Reference): string |
   if (/^https?:\/\//.test(url)) {
     return kind === 'link' ? null : `要从别的网站取 ${url}`;
   }
-  const target = new URL(url, ROOT + from);
-  if (!target.href.startsWith(ROOT)) {
+  const target = targetOf(from, url);
+  if (target === null) {
     return `${url} 指到了部署根外面`;
   }
-  let path = decodeURIComponent(target.href.slice(ROOT.length).replace(/[?#].*$/, ''));
-  if (path === '' || path.endsWith('/')) {
-    path += 'index.html';
-  }
+  const { path, hash } = target;
   if (!site.files.has(path)) {
     return `${url} 指到的文件不存在`;
+  }
+  if (statSync(join(site.directory, path)).size === 0) {
+    return `${url} 指到的是空文件`;
   }
   if (kind === 'resource' && !WIKI_FILE.test(path)) {
     return `${url} 用到了不属于 wiki 的文件`;
   }
+  if (kind === 'icon' && !path.startsWith('icons/')) {
+    return `图标指到了 ${url}`;
+  }
   // 网站首页不归 wiki 生成，它的锚点不查。
-  if (
-    target.hash !== '' &&
-    WIKI_FILE.test(path) &&
-    !idsOf(site.read(path)).has(target.hash.slice(1))
-  ) {
+  if (hash !== '' && WIKI_FILE.test(path) && !idsOf(site.read(path)).has(hash)) {
     return `${url} 指到的锚点不存在`;
   }
   return null;
 }
 
-function addressProblems(site: Site, path: string, html: string): string[] {
+// 一页应当列出的各语言网址：有这一页的每种语言，加上指英文页的 x-default。每项是「语言 网址」。
+function alternatesOf(route: Route): string[] {
+  const same = routes(LANGUAGE_CODES).filter((one) => one.page === route.page);
+  return same
+    .flatMap(({ language, path }) => [
+      `${language} ${SITE_URL}${path}`,
+      ...(language === 'en' ? [`x-default ${SITE_URL}${path}`] : []),
+    ])
+    .toSorted();
+}
+
+function countOf(html: string, pattern: RegExp): number {
+  return [...html.matchAll(pattern)].length;
+}
+
+function headProblems(route: Route, html: string): string[] {
   const problems: string[] = [];
-  const directory = path.slice(0, -'index.html'.length);
-  const canonical = /<link rel="canonical" href="([^"]*)"/.exec(html)?.[1];
-  if (canonical !== SITE_URL + directory) {
+  const language = /<html lang="([^"]*)"/.exec(html)?.[1];
+  if (language !== route.language) {
+    problems.push(`页面的语言是 ${language ?? '（没有）'}，地址里是 ${route.language}`);
+  }
+  const canonical = /<link\s+rel="canonical"\s+href="([^"]*)"/.exec(html)?.[1];
+  if (canonical !== SITE_URL + route.path) {
     problems.push(`canonical 是 ${canonical ?? '（没有）'}`);
   }
-  for (const [, url = ''] of html.matchAll(
-    /<link rel="alternate" hreflang="[^"]+" href="([^"]*)"/g,
-  )) {
-    if (!url.startsWith(SITE_URL) || !site.files.has(`${url.slice(SITE_URL.length)}index.html`)) {
-      problems.push(`hreflang 指到了 ${url}`);
+  const listed = [
+    ...html.matchAll(/<link\s+rel="alternate"\s+hreflang="([^"]+)"\s+href="([^"]*)"/g),
+  ]
+    .map(([, code, url]) => `${code} ${url}`)
+    .toSorted();
+  if (listed.join('\n') !== alternatesOf(route).join('\n')) {
+    problems.push('hreflang 列的语言和网址不对');
+  }
+  const counted = [
+    ['样式表', /<link\s+rel="stylesheet"/g, 1],
+    // 目录页没有搜索，不带脚本。
+    ['脚本', /<script\s[^>]*src=/g, route.page === null ? 0 : 1],
+    ['图标', /<link\s+rel="icon"/g, 1],
+  ] as const;
+  for (const [name, pattern, wanted] of counted) {
+    const found = countOf(html, pattern);
+    if (found !== wanted) {
+      problems.push(`${name}有 ${found} 个，应当是 ${wanted} 个`);
     }
   }
   // 装成应用以后 iOS 上没有后退按钮，每页都要能回网站首页。
-  const home = `${'../'.repeat(directory.split('/').length - 1)}`;
+  const home = '../'.repeat(route.path.split('/').length - 1);
   if (!html.includes(`href="${home}"`)) {
     problems.push('没有回网站首页的链接');
   }
@@ -122,26 +179,43 @@ function addressProblems(site: Site, path: string, html: string): string[] {
 }
 
 function pageProblems(site: Site): string[] {
-  const expected = routes(LANGUAGE_CODES).map(({ path }) => `${path}index.html`);
-  const problems = expected.filter((path) => !site.files.has(path)).map((path) => `缺 ${path}`);
-  const known = new Set(expected);
+  const expected = new Map(
+    routes(LANGUAGE_CODES).map((route) => [`${route.path}index.html`, route]),
+  );
+  const problems = [...expected.keys()]
+    .filter((path) => !site.files.has(path))
+    .map((path) => `缺 ${path}`);
   for (const path of site.files) {
-    if (!path.startsWith('wiki/')) {
-      continue;
-    }
-    if (!known.has(path)) {
+    const route = expected.get(path);
+    if (route !== undefined) {
+      problems.push(...headProblems(route, site.read(path)).map((one) => `${path}：${one}`));
+    } else if (path.startsWith('wiki/')) {
       problems.push(`多出了 ${path}`);
+    }
+  }
+  return problems;
+}
+
+// 页面、样式表、脚本里写的地址都要指得到；wiki 的样式表、脚本、图片、字体和搜索数据都要有人引用。
+function referenceProblems(site: Site): string[] {
+  const problems: string[] = [];
+  const used = new Set<string>();
+  for (const from of site.files) {
+    if (!WIKI_FILE.test(from)) {
       continue;
     }
-    const html = site.read(path);
-    problems.push(
-      ...[
-        ...references(html).map((one) => problemOf(site, path, one)),
-        ...addressProblems(site, path, html),
-      ]
-        .filter((problem) => problem !== null)
-        .map((problem) => `${path}：${problem}`),
-    );
+    for (const reference of referencesIn(site, from)) {
+      const problem = problemOf(site, from, reference);
+      if (problem !== null) {
+        problems.push(`${from}：${problem}`);
+      }
+      used.add(targetOf(from, reference.url)?.path ?? '');
+    }
+  }
+  for (const path of site.files) {
+    if (WIKI_FILE.test(path) && !path.startsWith('wiki/') && !used.has(path)) {
+      problems.push(`没有页面用到 ${path}`);
+    }
   }
   return problems;
 }
@@ -152,28 +226,23 @@ function searchAddresses(data: unknown): string[] {
   return entries.map((entry) => (Array.isArray(entry) ? String(entry[2]) : ''));
 }
 
-// 样式表里指到的字体和图片，和各语言搜索数据里的地址。
-function dataProblems(site: Site): string[] {
+// 各语言搜索数据里的地址，相对那种语言的 wiki 首页。
+function searchProblems(site: Site): string[] {
   const problems: string[] = [];
+  // 搜索数据里除了小节标题，至少有全部条目。
+  const entries = Object.keys(ANCHORS).length;
   for (const path of site.files) {
-    if (!path.startsWith('assets/wiki-')) {
-      continue;
-    }
-    if (path.endsWith('.css')) {
-      problems.push(
-        ...references(site.read(path))
-          .map((one) => problemOf(site, path, one))
-          .filter((problem) => problem !== null)
-          .map((problem) => `${path}：${problem}`),
-      );
-    }
     const code = /^assets\/wiki-search-(.+)\.[0-9a-f]{10}\.json$/.exec(path)?.[1];
     if (code === undefined) {
       continue;
     }
     const home = `wiki/original/${code === 'en' ? '' : `${code}/`}`;
+    const addresses = searchAddresses(JSON.parse(site.read(path)));
+    if (addresses.length < entries) {
+      problems.push(`${path}：只有 ${addresses.length} 项，条目有 ${entries} 个`);
+    }
     problems.push(
-      ...searchAddresses(JSON.parse(site.read(path)))
+      ...addresses
         .map((url) => problemOf(site, home, { url, kind: 'link' }))
         .filter((problem) => problem !== null)
         .map((problem) => `${path}：${problem}`),
@@ -224,7 +293,8 @@ export function wikiProblems(directory: string): string[] {
   const site = openSite(directory);
   return [
     ...pageProblems(site),
-    ...dataProblems(site),
+    ...referenceProblems(site),
+    ...searchProblems(site),
     ...sizeProblems(site),
     ...offlineProblems(site),
   ];

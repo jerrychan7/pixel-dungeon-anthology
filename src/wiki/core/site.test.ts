@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { generateSite, type SiteOptions, styleProblems } from './site';
+import { generateSite, headingTexts, type SiteOptions, styleProblems } from './site';
 import { storedCollect } from './testing';
 
 const siteUrl = 'https://example.test/sub/';
@@ -46,6 +46,14 @@ describe('generateSite', () => {
 
   it('不认识的分类名抛错', () => {
     expect(() => generate({ languages: [], categories: ['nope'] })).toThrow('nope');
+  });
+});
+
+describe('headingTexts', () => {
+  it('直接写的标题也取到，实体和不断行空格换回字', () => {
+    const html =
+      '<h1>a</h1><section><h2 id="x">1&nbsp;层 &amp; <bdi>2</bdi></h2><h3>★龘</h3></section>';
+    expect(headingTexts(html)).toEqual(['a', '1 层 & 2', '★龘']);
   });
 });
 
