@@ -101,6 +101,19 @@ Remixed Dungeon 的关于页另按语言列了译者（`AboutScene_Translation_N
 - GPLv3 第 5 条要求改过的文件写明改了、什么时候改的，词条文件开头的说明就是为这个。
 - 没有确认：这些仓库里由社区翻译者贡献的译文是否都按仓库的许可提交；除上面 Remixed Dungeon 关于页的名单外没有查到译者名单。关于页致谢这三个项目。
 
+## 原版 1.9.2a 的安装包
+
+调研原版 1.9.2a 时用作依据的官方安装包在版本库里：[upstream/Pixel_Dungeon-1.9.2a.apk](../upstream/Pixel_Dungeon-1.9.2a.apk)，原样放入，没有改动。打包产物和离线缓存清单里没有它。
+
+| 文件 | sha256 |
+|---|---|
+| `Pixel_Dungeon-1.9.2a.apk` | `711216c9d55abff9b6a5039870c9f77f0ea06e8d374638689dadc1c35feac0c1` |
+
+- 来源：文件由本仓库的使用者提供。它原来从哪里下载的，本项目没有记录。
+- 没有找到为 1.9.2a 发布的源码，也没有找到针对 1.9.2a 的许可说明。官方 1.9.1 的源码以 GPLv3 发布。本项目不声明这个安装包适用什么许可。
+- 安装包里除了游戏和引擎的代码、素材，还带着谷歌的库：`classes.dex` 里有 `com.google.android.gms`（Google Play 服务，包括登录）和 `com.android.vending.billing`（应用内购买）下的类。
+- 没有确认：能不能在版本库里再分发这个安装包和它带的谷歌的库。
+
 ## npm 依赖
 
 列出方法：`pnpm licenses list --prod` 是进产物的，`pnpm licenses list --dev` 是只在开发时用的。

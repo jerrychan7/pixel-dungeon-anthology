@@ -3,3 +3,6 @@
 *.mp3 binary
 *.woff2 binary
 *.ttf binary
+
+# 原版 1.9.2a 的官方安装包。
+*.apk binary

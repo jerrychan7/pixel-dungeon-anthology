@@ -93,6 +93,8 @@ pnpm run fonts    # 报告打包时会切出哪些像素字体、有没有缺字
 
    索引建在各仓库自己目录下的 `.codegraph/` 里，记的是建索引时文件的内容。以后把某个仓库切到别的提交，例如更新 [`upstream.lock.json`](upstream.lock.json) 之后，要在同一个目录里运行 `pnpm exec codegraph sync`，让索引跟上新的内容。`init` 只管第一次建索引，对已经建好的索引不做任何事。索引坏了就删掉那个 `.codegraph/` 目录，再按上面的命令建一次。
 
+版本库里还有查原版 1.9.2a 用的两样东西：`upstream/` 放官方安装包（许可情况见 [docs/licenses.md](docs/licenses.md#原版-192a-的安装包)），`scripts/apk/` 放反汇编和比较它的脚本（用法见[调研文档](docs/research/version-1-9-2a.md#怎样重跑反汇编和比较)）。
+
 ## 许可证
 
 本项目以 GNU General Public License version 3 or later（GPL-3.0-or-later，GNU 通用公共许可证第 3 版或更新版本）发布，全文见 [LICENSE](LICENSE)。上面 7 个上游仓库也都以 GPL 第 3 版发布。`pixel-dungeon-gdx` 没有单独的许可证文件，它的源码大多保留原版的 GPL 头。

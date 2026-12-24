@@ -4,12 +4,26 @@
 
 ## 来源和可信程度
 
-- 1.9.2a 的依据是官方安装包 `Pixel_Dungeon-1.9.2a.apk`（SHA-256 `711216c9d55abff9b6a5039870c9f77f0ea06e8d374638689dadc1c35feac0c1`）里 `classes.dex` 的字节码和 `assets/` 里的图。安装包不进版本库。官方没有公开 1.9.2a 的源码。
+- 1.9.2a 的依据是官方安装包 [Pixel_Dungeon-1.9.2a.apk](/upstream/Pixel_Dungeon-1.9.2a.apk)（SHA-256 `711216c9d55abff9b6a5039870c9f77f0ea06e8d374638689dadc1c35feac0c1`）里 `classes.dex` 的字节码和 `assets/` 里的图。安装包从哪里来、许可情况见[许可记录](/docs/licenses.md#原版-192a-的安装包)。官方没有公开 1.9.2a 的源码。
 - 官方 1.9.1 的源码在 `pd.ignore/original/pixel-dungeon`。
 - 第三方的 libGDX 移植 `pd.ignore/pixel-dungeon-gdx`（钉住的提交见 [upstream.lock.json](/upstream.lock.json)，版本升级在它的提交 `b9d5bb8`）只作参考，读它的 Java 代码比读字节码快。本文里 1.9.2a 的链接都指向它。它和官方不一样的地方，相应条目里都写了，以本文为准。
-- 字节码与 1.9.1 源码做过机械比较（类和成员、字符串、数值常量、方法调用的次数和次序、大小比较的方向、行号偏移等），有出入的方法逐条读过。机械比较查不出的改动见[存疑的地方](#存疑的地方)。
+- 字节码由 [dexdis.py](/scripts/apk/dexdis.py) 反汇编，再由 [compare.py](/scripts/apk/compare.py) 与 1.9.1 源码做机械比较（类和成员、字符串、数值常量、方法调用的次数和次序、大小比较的方向、行号偏移等），有出入的方法逐条读过。机械比较查不出的改动见[存疑的地方](#存疑的地方)。
 
 每条里的「固定种子结果」指固定种子比对 `original-baseline.test.ts`（草稿，还没合入）里会变的那一份：`levels` 是逐层生成，`turns` 是按固定办法玩一局，别的名字是摆好场面的比对。
+
+### 怎样重跑反汇编和比较
+
+需要 `python3`、`unzip`，以及 `pd.ignore/original/` 下的 `pixel-dungeon` 和 `PD-classes` 两个仓库。在仓库根目录运行：
+
+```sh
+scripts/apk/disassemble.sh
+scripts/apk/print-method.sh pixeldungeon.actors.Char spend
+```
+
+- [disassemble.sh](/scripts/apk/disassemble.sh) 从安装包里取出 `classes.dex`，反汇编到 `plans.ignore/apk-disasm/`（可以用第一个参数换成别的目录）。每个顶层类连同内部类一个 `.txt` 文件，`_compare.txt` 是机械比较的结果。
+- [print-method.sh](/scripts/apk/print-method.sh) 打印某个类里匹配的方法。第一个参数是反汇编结果里的文件名（不带 `.txt`），后面是方法名的正则。
+- 反汇编和反编译的结果不进版本库。
+- `_compare.txt` 里有几处的排列次序每次运行可能不同：开头的匿名类配对各行，以及个别「缺少源数字」列表里的数。内容不变。要让两次结果逐字节相同，得固定 Python 的哈希种子；脚本用 `python3 -I` 运行，这个参数会忽略环境变量 `PYTHONHASHSEED`。
 
 ## 减速、法杖平衡与合并
 
