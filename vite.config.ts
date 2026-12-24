@@ -15,7 +15,9 @@ import { siteIcons } from './scripts/lib/generated-assets/icons.ts';
 import { uiFonts } from './scripts/lib/generated-assets/original.ts';
 import { publishLicenses } from './scripts/licenses.plugin.ts';
 import { PIXEL_LANGUAGES, pixelFontGenerators } from './scripts/lib/pixel-font/generator.ts';
+import { hubFontGenerators } from './scripts/lib/pixel-font/hub.ts';
 import { nameFontGenerators } from './scripts/lib/pixel-font/names.ts';
+import { hubPage } from './scripts/hub-page.plugin.ts';
 import { testProjects } from './scripts/lib/test-projects.ts';
 import { testMaxWorkers } from './scripts/lib/test-workers.ts';
 import { unwatchedPaths } from './scripts/unwatched-paths.ts';
@@ -33,11 +35,12 @@ export default defineConfig({
   // generatedAssets 由版本库里的源素材生成产物，开发服务器和打包都用；fullReload 让一部分改动整页刷新。
   // languageIcon 从 espd 的图标图里切出语言按钮的图标；languages 把每种语言的词条打成单独的 JSON；entryFailure 把入口脚本取不到时的话按语言写进游戏页；publishLicenses 提供和打包许可文本。
   // offline 在打包最后生成 service worker（sw.js），断网也能玩靠它。
-  // pages 把不带斜杠的页面目录转到带斜杠的地址。
+  // pages 把不带斜杠的页面目录转到带斜杠的地址。hubPage 把两个版本号写进首页。
   // lanAccess 让局域网里的设备能用 https 打开开发服务器和预览服务器。
   plugins: [
     solid(),
     pages(),
+    hubPage(fileURLToPath(new URL('.', import.meta.url))),
     languages(fileURLToPath(new URL('.', import.meta.url))),
     fullReload(),
     entryFailure(fileURLToPath(new URL('.', import.meta.url))),
@@ -52,6 +55,7 @@ export default defineConfig({
       siteIcons(),
       ...PIXEL_LANGUAGES.flatMap((language) => pixelFontGenerators(language)),
       ...nameFontGenerators(),
+      ...hubFontGenerators(),
     ]),
     offline(),
   ],

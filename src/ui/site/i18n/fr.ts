@@ -1,0 +1,21 @@
+import type { Translation } from '@shared/i18n';
+import type { en } from './en';
+
+export default {
+  Hub: {
+    title: 'Anthologie Pixel Dungeon : édition web',
+    description: 'Une compilation web non officielle de Pixel Dungeon et de ses variantes.',
+    language: 'Langue',
+    unreviewed: 'Traduction en partie non relue par un natif',
+    close: 'Fermer',
+    sourceCode: 'Code source de cette version',
+    licenses: 'Licences',
+    unofficial:
+      'Projet de fans non officiel, sans lien avec Watabou ni avec les auteurs des variantes.',
+  },
+  PixelDungeon: {
+    name: 'Pixel Dungeon',
+    play: 'Jouer',
+    portedFrom: 'Portage de {game}',
+  },
+} satisfies Translation<typeof en, 'fr'>;

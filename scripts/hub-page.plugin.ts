@@ -1,0 +1,44 @@
+// vite 插件：首页 index.html 不靠脚本也要写着移植自哪一版和本项目的版本号，打包和开发服务器处理它时
+// 从 upstream.lock.json 和 package.json 填进去。新写的。
+
+import { readFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import type { Plugin } from 'vite';
+import { PAGES } from './pages.plugin.ts';
+
+export interface Versions {
+  /** 移植自原版的哪一版。 */
+  readonly ported: string;
+  /** 本项目的版本号。 */
+  readonly project: string;
+}
+
+export function readVersions(root: string): Versions {
+  const json = (file: string): unknown => JSON.parse(readFileSync(join(root, file), 'utf8'));
+  const field = (value: unknown, key: string): unknown =>
+    typeof value === 'object' && value !== null ? (Reflect.get(value, key) as unknown) : undefined;
+  const ported = field(field(json('upstream.lock.json'), 'original/pixel-dungeon'), 'ported');
+  const project = field(json('package.json'), 'version');
+  if (typeof ported !== 'string' || typeof project !== 'string') {
+    throw new Error('读不到版本号。');
+  }
+  return { ported, project };
+}
+
+export function insertVersions(html: string, { ported, project }: Versions): string {
+  return html.replaceAll('__PORTED_VERSION__', ported).replaceAll('__PROJECT_VERSION__', project);
+}
+
+export function hubPage(directory: string): Plugin {
+  const root = resolve(directory);
+  return {
+    name: 'hub-page',
+    transformIndexHtml: {
+      order: 'pre',
+      handler: (html, context) =>
+        context.filename === join(root, PAGES.hub)
+          ? insertVersions(html, readVersions(root))
+          : html,
+    },
+  };
+}

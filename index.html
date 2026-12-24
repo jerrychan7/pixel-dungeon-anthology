@@ -3,12 +3,13 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="dark" />
     <title>Pixel Dungeon Anthology: Web Edition</title>
     <meta
       name="description"
       content="An unofficial web collection of Pixel Dungeon and its variants."
     />
+    <!-- 和 src/shared/project-url.ts 的 SITE_URL 一致，由测试核对。 -->
     <link rel="canonical" href="https://jerrychan7.github.io/pixel-dungeon-anthology/" />
     <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png" />
     <link rel="apple-touch-icon" href="icons/apple-touch-180.png" />
@@ -16,11 +17,57 @@
     <meta name="theme-color" content="#000000" />
     <meta name="apple-mobile-web-app-title" content="PD Anthology" />
   </head>
-  <body>
-    <!-- 首页：打开它不下载游戏。这个页面不注册 service worker，由游戏页面注册的那个在断网时给出它。 -->
-    <main>
-      <h1>Pixel Dungeon Anthology: Web Edition</h1>
-      <p><a href="original/">Pixel Dungeon</a></p>
+  <!--
+    首页：打开它不下载游戏。这个页面不注册 service worker，由游戏页面注册的那个在断网时给出它。
+    链接和英文文字直接写在这里，src/ui/site/ 的脚本只做翻译和换样子。data-t 是那段脚本认的词条。
+  -->
+  <body class="hub">
+    <main class="hub-main">
+      <h1 data-t="title">Pixel Dungeon Anthology: Web Edition</h1>
+      <ul class="hub-games">
+        <li class="hub-game frame--window">
+          <h2>
+            <span class="hub-banner" aria-hidden="true"><span class="hub-signs"></span></span>
+            <span class="hub-hidden" data-t="pixelDungeonName">Pixel Dungeon</span>
+          </h2>
+          <p data-t="portedFrom">Ported from Pixel Dungeon __PORTED_VERSION__</p>
+          <a class="hub-button frame--button" href="original/" data-t="play">Play</a>
+          <!-- wiki 的链接放在这里，由 wiki 接入打包时加。 -->
+        </li>
+      </ul>
+      <button type="button" class="hub-button frame--button hub-lang" aria-haspopup="dialog" hidden>
+        <span class="hub-icon" aria-hidden="true"></span>
+        <span data-t="language">Language</span>
+      </button>
     </main>
+    <footer class="hub-footer">
+      <p data-t="unofficial">
+        An unofficial fan project, not affiliated with Watabou or the authors of any variant.
+      </p>
+      <p class="hub-version"><bdi dir="ltr">v __PROJECT_VERSION__</bdi></p>
+      <p class="hub-links">
+        <a
+          class="hub-source"
+          href="https://github.com/jerrychan7/pixel-dungeon-anthology"
+          data-t="sourceCode"
+          >Source code of this edition</a
+        >
+        <a href="licenses/README.txt" data-t="licenses">Licenses</a>
+      </p>
+    </footer>
+    <dialog class="hub-languages" aria-labelledby="hub-languages-title">
+      <div class="hub-window frame--window">
+        <h2 id="hub-languages-title" data-t="language">Language</h2>
+        <div class="hub-list"></div>
+        <p class="hub-note" id="hub-note">
+          <span aria-hidden="true">*</span>
+          <span data-t="unreviewed">Partly not reviewed by a native speaker</span>
+        </p>
+        <button type="button" class="hub-button frame--button hub-close" data-t="close">
+          Close
+        </button>
+      </div>
+    </dialog>
+    <script type="module" src="/src/ui/site/main.ts"></script>
   </body>
 </html>

@@ -1,0 +1,21 @@
+import type { Translation } from '@shared/i18n';
+import type { en } from './en';
+
+export default {
+  Hub: {
+    title: 'Антологія Pixel Dungeon: вебвидання',
+    description: 'Неофіційна вебзбірка гри Pixel Dungeon та її варіантів.',
+    language: 'Мова',
+    unreviewed: 'Частково не перевірено носієм мови',
+    close: 'Закрити',
+    sourceCode: 'Вихідний код цього видання',
+    licenses: 'Ліцензії',
+    unofficial:
+      'Це неофіційний фанатський проєкт, не пов’язаний ні з Watabou, ні з авторами варіантів гри.',
+  },
+  PixelDungeon: {
+    name: 'Pixel Dungeon',
+    play: 'Грати',
+    portedFrom: 'Портовано з {game}',
+  },
+} satisfies Translation<typeof en, 'uk'>;

@@ -1,0 +1,21 @@
+import type { Translation } from '@shared/i18n';
+import type { en } from './en';
+
+export default {
+  Hub: {
+    title: 'Ανθολογία Pixel Dungeon: έκδοση web',
+    description: 'Μια ανεπίσημη συλλογή του Pixel Dungeon και των παραλλαγών του για τον ιστό.',
+    language: 'Γλώσσα',
+    unreviewed: 'Εν μέρει χωρίς έλεγχο από φυσικό ομιλητή',
+    close: 'Κλείσιμο',
+    sourceCode: 'Πηγαίος κώδικας αυτής της έκδοσης',
+    licenses: 'Άδειες χρήσης',
+    unofficial:
+      'Ανεπίσημο έργο θαυμαστών, χωρίς σχέση με τον Watabou ή τους δημιουργούς των παραλλαγών.',
+  },
+  PixelDungeon: {
+    name: 'Pixel Dungeon',
+    play: 'Παίξε',
+    portedFrom: 'Μεταφορά του {game}',
+  },
+} satisfies Translation<typeof en, 'el'>;

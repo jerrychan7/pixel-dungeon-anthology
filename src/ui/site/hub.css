@@ -1,0 +1,255 @@
+/*
+ * 首页的样式。首页是正常滚动的文档。长度是 --px 的倍数，--px 是一个原版像素在页面上的长度；
+ * 脚本按窗口宽度算整数倍，脚本没跑起来时取下面的值。外框由 chrome-patches.ts 装上。
+ */
+
+@import '../text.css';
+
+:root {
+  --px: min(3px, calc((100vw - 2rem) / 148));
+
+  color-scheme: dark;
+}
+
+.hub {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 16px 8px;
+  background: #000;
+  color: var(--color-text);
+  text-align: center;
+  overflow-wrap: break-word;
+}
+
+.hub [class*='frame--'],
+.hub-banner,
+.hub-signs,
+.hub-icon {
+  image-rendering: pixelated;
+}
+
+.hub [hidden] {
+  display: none;
+}
+
+.hub h1,
+.hub h2,
+.hub p {
+  margin: 0;
+}
+
+.hub h1 {
+  color: var(--color-title);
+}
+
+.hub-main,
+.hub-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+/* 一款游戏时居中；游戏多了以后宽屏排成几列。 */
+.hub-games {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hub-game {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: calc(var(--px) * 144);
+  max-width: 100%;
+}
+
+.hub-banner {
+  position: relative;
+  display: block;
+  width: calc(var(--px) * 128);
+  height: calc(var(--px) * 70);
+  background: url('../../../assets/original/pixel-dungeon/banners.png') 0 0 / calc(var(--px) * 128)
+    calc(var(--px) * 256) no-repeat;
+}
+
+/* 标题图上一亮一灭的招牌，和游戏标题页的相同。 */
+.hub-signs {
+  position: absolute;
+  top: 0;
+  /* 不写的话它按文字居中的位置放，伸出标题图。 */
+  inset-inline-start: 0;
+  width: 100%;
+  height: calc(var(--px) * 57);
+  background: url('../../../assets/original/pixel-dungeon/banners.png') 0 calc(var(--px) * -161) /
+    calc(var(--px) * 128) calc(var(--px) * 256) no-repeat;
+  mix-blend-mode: plus-lighter;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hub-signs {
+    animation: hub-signs 6.283s linear infinite;
+  }
+}
+
+/* 亮度是 sin(-t)，负数时看不见。 */
+@keyframes hub-signs {
+  0%,
+  50% {
+    opacity: 0;
+  }
+
+  62.5%,
+  87.5% {
+    opacity: 0.707;
+  }
+
+  75% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+.hub-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.hub-button {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--px) * 2);
+  min-width: min(100%, calc(var(--px) * 64));
+  min-height: max(48px, calc(var(--px) * 16));
+  max-width: 100%;
+  padding: 0 calc(var(--px) * 4);
+  border: 2px solid #777;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.hub-button:active {
+  filter: brightness(1.2);
+}
+
+.hub-button[aria-current] {
+  color: var(--color-title);
+}
+
+.hub :is(a, button):focus-visible {
+  outline: 3px solid var(--color-title);
+  outline-offset: 2px;
+}
+
+.hub-icon {
+  flex: none;
+  width: calc(var(--px) * 16);
+  height: calc(var(--px) * 16);
+  background-size: 100% 100%;
+}
+
+.hub-footer {
+  gap: 4px;
+  margin-block-start: 24px;
+  color: var(--color-pale);
+}
+
+.hub-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 24px;
+}
+
+.hub-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  color: inherit;
+  /* 下划线离开字形，不然像素字体里看着像单词之间连着下划线。 */
+  text-underline-offset: 0.25em;
+}
+
+.hub-languages {
+  width: calc(var(--px) * 180);
+  max-width: calc(100vw - 8px);
+  max-height: calc(100dvh - 8px);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  overflow: visible;
+}
+
+.hub-languages::backdrop {
+  background: rgb(0 0 0 / 80%);
+}
+
+.hub-window {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--px) * 3);
+  max-height: calc(100dvh - 8px);
+  background-color: #000;
+}
+
+.hub-list {
+  display: grid;
+  /* 一列至少放得下最长的单词和后面的星号。 */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(9rem, var(--px) * 76)), 1fr));
+  gap: calc(var(--px) * 2);
+  /* 屏幕很矮时列表也留得下一行，整个窗口不再缩。 */
+  min-height: 52px;
+  overflow: auto;
+  /* 焦点框画在按钮外面，留出地方才不被裁掉。 */
+  padding: 5px;
+}
+
+.hub-list > .hub-button {
+  padding-inline: var(--px);
+}
+
+/* 脚本跑起来以后换成游戏的字体。 */
+.hub-scripted {
+  font: var(--text-paragraph);
+}
+
+.hub-scripted h1,
+.hub-scripted h2 {
+  font: var(--text-title);
+}
+
+.hub-scripted .hub-button {
+  font: var(--text-button);
+}
+
+.hub-scripted .hub-name {
+  font: var(--text-language-name);
+}
+
+.hub-scripted .hub-version {
+  font: var(--text-number);
+}

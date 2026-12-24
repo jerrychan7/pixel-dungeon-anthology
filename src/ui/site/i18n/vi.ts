@@ -1,0 +1,21 @@
+import type { Translation } from '@shared/i18n';
+import type { en } from './en';
+
+export default {
+  Hub: {
+    title: 'Tuyển tập Pixel Dungeon: Bản web',
+    description: 'Bộ sưu tập web không chính thức gồm Pixel Dungeon và các biến thể.',
+    language: 'Ngôn ngữ',
+    unreviewed: 'Một phần chưa được người bản ngữ rà soát',
+    close: 'Đóng',
+    sourceCode: 'Mã nguồn của bản này',
+    licenses: 'Giấy phép',
+    unofficial:
+      'Đây là dự án không chính thức của người hâm mộ, không liên quan đến Watabou hay tác giả các biến thể.',
+  },
+  PixelDungeon: {
+    name: 'Pixel Dungeon',
+    play: 'Chơi',
+    portedFrom: 'Chuyển thể từ {game}',
+  },
+} satisfies Translation<typeof en, 'vi'>;
