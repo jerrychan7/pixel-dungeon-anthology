@@ -9,6 +9,7 @@ import { GameScene as LogicScene } from '@logic/GameScene';
 import { Dungeon } from '@logic/Dungeon';
 import type { GameEvent } from '@logic/GameEvent';
 import { GameInput } from '@logic/GameInput';
+import { PlateArmor } from '@logic/items/armor/PlateArmor';
 import { Heap } from '@logic/items/Heap';
 import { LevelGrid } from '@logic/levels/LevelGrid';
 import { Play } from '@logic/testing/play';
@@ -133,6 +134,29 @@ test('英雄精灵按装扮取图，收到换图事件再换；镜像不受装�
   Buff.affect(Dungeon.hero, Disguise, Disguise.DURATION).costume = 'MAGE';
   LogicScene.addMob(mirror);
   expect(s.sprites.char(mirror.sprite.ref).sprite.texture).toBe(TextureCache.get(Assets.WARRIOR));
+});
+
+// 换贴图以后取图范围是整张图，下一次 idle 要从按现在护甲新切的帧里取。
+test('换图以后再站立，取到的是新图里现在护甲那一行的一帧', () => {
+  Buff.affect(Dungeon.hero, Disguise, Disguise.DURATION).costume = 'MAGE';
+  const s = create();
+  const { sprite } = s.sprites.char(hero());
+  vi.spyOn(Dungeon.hero, 'tier').mockReturnValue(3);
+  Buff.detach(Dungeon.hero, Disguise);
+  sprite.idle();
+  expect([sprite.width, sprite.height]).toEqual([12, 15]);
+  expect(sprite.getFrame().top * sprite.texture.height).toBe(3 * 15);
+});
+
+test('装扮着换护甲：还是装扮那张图，换到新护甲那一行', () => {
+  Buff.affect(Dungeon.hero, Disguise, Disguise.DURATION).costume = 'MAGE';
+  const s = create();
+  const { sprite } = s.sprites.char(hero());
+  expect(new PlateArmor().doEquip(Dungeon.hero)).toBe(true);
+  sprite.idle();
+  expect(sprite.texture).toBe(TextureCache.get(Assets.MAGE));
+  expect([sprite.width, sprite.height]).toEqual([12, 15]);
+  expect(sprite.getFrame().top * sprite.texture.height).toBe(5 * 15);
 });
 
 test('没有地牢画面时，静态方法抛错', () => {

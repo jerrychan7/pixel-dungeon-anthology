@@ -5,6 +5,7 @@ import type { GameEvent } from '@logic/GameEvent';
 import type { SmallScene } from '@logic/testing/small-level';
 import { Assets } from '@content/Assets';
 import { BuffIcon } from '@content/BuffIcon';
+import { Actor } from '@logic/actors/Actor';
 import { WaterOfTransmutation } from '@logic/actors/blobs/WaterOfTransmutation';
 import { WellWater } from '@logic/actors/blobs/WellWater';
 import { Buff } from '@logic/actors/buffs/Buff';
@@ -105,6 +106,24 @@ test('到时间解除：冒羊毛，换回自己职业的图', () => {
   });
   expect(scene.hero.buff(Disguise)).toBeNull();
   expect(events).toContainEqual(wool(HERO_POS));
+  expect(textures(events)).toEqual([Assets.WARRIOR]);
+});
+
+test('挂上 100 回合后，由回合调度自己解除', () => {
+  Buff.affect(scene.hero, Disguise, Disguise.DURATION).choose('WARRIOR', null);
+  let turns = 0;
+  const events = eventsOf(scene.view, () => {
+    Actor.process();
+    // 每次轮到英雄就原地等一回合。
+    while (scene.hero.buff(Disguise) !== null && turns < 200) {
+      scene.hero.rest(false);
+      turns += 1;
+      scene.hero.next();
+      Actor.process();
+    }
+  });
+  // 时间到 100 时英雄和状态同时轮到，先加入的英雄先行动，所以第 101 次等待才解除。
+  expect(turns).toBe(101);
   expect(textures(events)).toEqual([Assets.WARRIOR]);
 });
 
