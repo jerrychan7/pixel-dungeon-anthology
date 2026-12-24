@@ -37,8 +37,18 @@ onReset(() => {
 export function fillClassIds(entries: readonly StoredClass[]): void {
   const ids = new Map<unknown, string>();
   const classes = new Map<string, AnyClass>();
-  for (const { id, cl } of entries) {
-    if (ids.has(cl) || classes.has(id)) {
+  // 编号和旧编号共用一套名字。
+  const used = new Set<string>();
+  for (const entry of entries) {
+    const { id, cl } = entry;
+    const names = [id, ...((entry.restorable ? entry.aliases : undefined) ?? [])];
+    for (const name of names) {
+      if (used.has(name)) {
+        throw new Error(`fillClassIds：编号 ${name} 或类 ${cl.name} 重复了。`);
+      }
+      used.add(name);
+    }
+    if (ids.has(cl)) {
       throw new Error(`fillClassIds：编号 ${id} 或类 ${cl.name} 重复了。`);
     }
     ids.set(cl, id);

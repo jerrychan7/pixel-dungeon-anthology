@@ -2,12 +2,16 @@
 // 1.9.2a 的部分对照 [Wand.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/items/wands/Wand.java#AC_MERGE,TIME_TO_MERGE,TXT_MERGED,TXT_SELECT_WAND,mergeItemSelector,actions,doMerge,execute)、[Belongings.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/actors/hero/Belongings.java#getItems)。
 
 import type { ItemScene } from '@logic/testing/item-scene';
-import { beforeEach, describe, expect, test } from 'vitest';
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
+import { Assets } from '@content/Assets';
+import { Badge } from '@content/Badge';
+import { Badges } from '@logic/Badges';
+import { QuickSlot } from '@logic/QuickSlot';
 import { HeroClass } from '@logic/actors/hero/HeroClass';
 import { idOfClass } from '@logic/class-ids';
 import { itemRef } from '@logic/item-refs';
 import { WandHolster } from '@logic/items/bags/WandHolster';
-import type { Wand } from '@logic/items/wands/Wand';
+import { Charger, type Wand } from '@logic/items/wands/Wand';
 import { WandOfPoison } from '@logic/items/wands/WandOfPoison';
 import { WandOfSlowness } from '@logic/items/wands/WandOfSlowness';
 import { answerQuestion } from '@logic/questions';
@@ -19,6 +23,10 @@ let scene: ItemScene;
 beforeEach(() => {
   scene = openMagicScene();
   scene.hero.heroClass = HeroClass.MAGE;
+});
+
+afterEach(() => {
+  vi.restoreAllMocks();
 });
 
 function carry(wand: Wand = new WandOfSlowness()): Wand {
@@ -107,6 +115,29 @@ describe('提问', () => {
   });
 });
 
+describe('拿走装备着的那根', () => {
+  test('刷新快捷栏，它的充能状态不停止', () => {
+    const source = wield();
+    const target = carry();
+    expect(scene.hero.buffsOf(Charger).size).toBe(2);
+    // 只有放在快捷栏里的物品刷新时才通知快捷栏。
+    QuickSlot.primaryValue = source;
+    const refresh = vi.spyOn(QuickSlot, 'refresh');
+    const question = startMerge(source);
+    expect(refresh).toHaveBeenCalled();
+    expect(scene.hero.buffsOf(Charger).size).toBe(2);
+    answerQuestion(question, { item: itemRef(target) });
+    expect(scene.hero.buffsOf(Charger).size).toBe(2);
+  });
+
+  test('拿走包里的那根时停止它的充能状态', () => {
+    const source = carry();
+    carry();
+    startMerge(source);
+    expect(scene.hero.buffsOf(Charger).size).toBe(1);
+  });
+});
+
 describe('选中以后', () => {
   test.each([
     [0, 0, 1],
@@ -152,6 +183,74 @@ describe('选中以后', () => {
     mergeInto(source, target);
     expect(target.levelKnown).toBe(status !== null);
     expect(target.status()).toBe(status);
+  });
+
+  test('只有被消耗的那根充能未知时，结果不显示充能数', () => {
+    const source = carry();
+    const target = carry();
+    source.levelKnown = true;
+    target.identify();
+    mergeInto(source, target);
+    expect(target.status()).toBe('?/3');
+  });
+
+  test('放声音，出升级特效和 evoke 的光点', () => {
+    const source = carry();
+    const target = carry();
+    const question = startMerge(source);
+    scene.view.events.length = 0;
+    answerQuestion(question, { item: itemRef(target) });
+    const char = scene.hero.sprite.ref;
+    expect(scene.view.events).toContainEqual({ kind: 'sound', name: Assets.SND_EVOKE });
+    expect(scene.view.events).toContainEqual({
+      kind: 'particles',
+      at: { char, part: 'area' },
+      name: 'up',
+      count: 3,
+      interval: 0.2,
+    });
+    expect(scene.view.events).toContainEqual({
+      kind: 'particles',
+      at: { char, part: 'area' },
+      name: 'evoke',
+      count: 5,
+      interval: 0,
+    });
+  });
+
+  test('合成的等级够了就发物品等级徽章', () => {
+    const source = carry();
+    const target = carry();
+    source.upgradeBy(1);
+    target.upgradeBy(2);
+    source.levelKnown = true;
+    target.levelKnown = true;
+    expect(Badges.filtered(false)).not.toContain(Badge.ITEM_LEVEL_1);
+    mergeInto(source, target);
+    expect(Badges.filtered(false)).toContain(Badge.ITEM_LEVEL_1);
+  });
+
+  test.each([
+    ['被消耗的那根', true, false],
+    ['选中的那根', false, true],
+  ])('%s有诅咒时，合出来的没有诅咒', (_name, sourceCursed, targetCursed) => {
+    const source = carry();
+    const target = carry();
+    source.cursed = sourceCursed;
+    target.cursed = targetCursed;
+    mergeInto(source, target);
+    expect(target.cursed).toBe(false);
+    expect(target.cursedKnown).toBe(true);
+  });
+
+  test('装备着的诅咒法杖也能这样拿下来', () => {
+    const source = wield();
+    source.cursed = true;
+    source.cursedKnown = true;
+    const target = carry();
+    mergeInto(source, target);
+    expect(scene.hero.belongings.weapon).toBeNull();
+    expect(target.cursed).toBe(false);
   });
 
   test('日志用原版的句子', () => {

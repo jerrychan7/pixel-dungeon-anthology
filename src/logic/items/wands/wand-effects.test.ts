@@ -9,10 +9,10 @@ import { Regrowth } from '@logic/actors/blobs/Regrowth';
 import { Amok } from '@logic/actors/buffs/Amok';
 import { Burning } from '@logic/actors/buffs/Burning';
 import { Poison } from '@logic/actors/buffs/Poison';
-import { Buff } from '@logic/actors/buffs/Buff';
 import { Dungeon } from '@logic/Dungeon';
 import { Slow } from '@logic/actors/buffs/Slow';
 import { WandOfAmok } from '@logic/items/wands/WandOfAmok';
+import { RingOfElements } from '@logic/items/rings/RingOfElements';
 import { WandOfAvalanche } from '@logic/items/wands/WandOfAvalanche';
 import { WandOfBlink } from '@logic/items/wands/WandOfBlink';
 import { WandOfDisintegration } from '@logic/items/wands/WandOfDisintegration';
@@ -82,11 +82,13 @@ describe('打到角色的法杖', () => {
   });
 
   test.each([
-    [1, 5],
-    [0.5, 2.5],
-  ])('减速：时长是（强度 + 4）乘元素戒指的折扣 %s', (factor, turns) => {
-    vi.spyOn(Buff, 'durationFactor').mockReturnValue(factor);
+    ['没有元素戒指', null, 5],
+    ['元素戒指 +2', 2, 3.75],
+  ])('减速：时长是（强度 + 4）乘折扣，%s', (_name, level, turns) => {
     const target = mob(3);
+    if (level !== null) {
+      new RingOfElements().upgradeBy(level).activate(target);
+    }
     const wand = new WandOfSlowness();
     wand.upgrade();
     zap(scene, wand, target.pos);
@@ -228,6 +230,25 @@ describe('羊群', () => {
     one.act();
     expect(sheep()).toHaveLength(1);
     expect(observe).toHaveBeenCalledTimes(1);
+  });
+
+  test('羊背后的格子看不见，这只羊消失以后又看得见', () => {
+    // 羊停在墙前一格，墙就是它背后的格子。
+    const behind = scene.center + 5;
+    scene.level.set(behind, Terrain.WALL);
+    Dungeon.observe();
+    expect(Dungeon.visible[behind]).toBe(true);
+
+    zap(scene, new WandOfFlock(), scene.center + 4);
+    const one = sheep().find((s) => s.pos === scene.center + 4);
+    expect(one).toBeDefined();
+    expect(Dungeon.visible[behind]).toBe(false);
+
+    // 第一次行动定下存在时间，第二次消失。别的羊还在，看的是这一只消失时重新观察的结果。
+    one?.act();
+    one?.act();
+    expect(sheep()).not.toContain(one);
+    expect(Dungeon.visible[behind]).toBe(true);
   });
 
   test('羊放完以后重新看一遍', () => {

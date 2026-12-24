@@ -329,16 +329,25 @@ export class Bundle {
   }
 
   private static addId(cl: AnyStoredClass, id: string): void {
-    if (Bundle.ids.has(cl) || [...Bundle.ids.values()].includes(id)) {
+    if (Bundle.ids.has(cl) || Bundle.taken(id)) {
       throw new Error(`Bundle：编号 ${id} 或类 ${cl.name} 已经登记过。`);
     }
     Bundle.ids.set(cl, id);
   }
 
+  // 这个字符串是不是已经当编号或者旧编号用了。
+  private static taken(id: string): boolean {
+    return Bundle.aliases.has(id) || [...Bundle.ids.values()].includes(id);
+  }
+
+  // 原版重复登记时后一次盖掉前一次；这里抛错，因为盖掉以后旧存档会读成别的类。
   static addAlias(cl: StoredClass, alias: string): void {
     const id = Bundle.ids.get(cl);
     if (id === undefined) {
       throw new Error(`Bundle.addAlias：类 ${cl.name} 还没有登记编号。`);
+    }
+    if (Bundle.taken(alias)) {
+      throw new Error(`Bundle.addAlias：旧编号 ${alias} 已经用过。`);
     }
     Bundle.aliases.set(alias, id);
   }

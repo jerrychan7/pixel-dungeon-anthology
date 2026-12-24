@@ -61,3 +61,22 @@ test('编号重复、类重复都抛错，原来的表不变', () => {
   expect(idOfClass(Fire)).toBe('old');
   expect(classOfId('a')).toBeNull();
 });
+
+test('旧编号和现有编号或别的旧编号重复时抛错', () => {
+  const renamed = (id: string, cl: new () => Fire, aliases: string[]): StoredClass => ({
+    id,
+    restorable: true,
+    cl,
+    aliases,
+  });
+  for (const entries of [
+    [entry('a', Water), renamed('b', Fire, ['a'])],
+    [renamed('b', Fire, ['a']), entry('a', Water)],
+    [renamed('b', Fire, ['x']), renamed('c', BigFire, ['x'])],
+    [renamed('b', Fire, ['x', 'x'])],
+  ]) {
+    expect(() => {
+      fillClassIds(entries);
+    }).toThrow('重复了');
+  }
+});

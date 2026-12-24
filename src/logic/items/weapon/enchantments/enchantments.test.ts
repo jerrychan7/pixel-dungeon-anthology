@@ -2,7 +2,7 @@
 // 1.9.2a 的部分对照 [Slowness.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/items/weapon/enchantments/Slowness.java#proc)。
 
 import type { Enchantment } from '@logic/items/weapon/Weapon';
-import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 import { enchantmentChances } from '@content/enchantments';
 import { Actor } from '@logic/actors/Actor';
 import { Burning } from '@logic/actors/buffs/Burning';
@@ -18,6 +18,8 @@ import { Badges } from '@logic/Badges';
 import { OpenLevel } from '@logic/testing/actors';
 import { fillClasses } from '@logic/classes';
 import { Dungeon } from '@logic/Dungeon';
+import { Ring } from '@logic/items/rings/Ring';
+import { RingOfElements } from '@logic/items/rings/RingOfElements';
 import { Dagger } from '@logic/items/weapon/melee/Dagger';
 import { LevelGrid, writableGrid } from '@logic/levels/LevelGrid';
 import { LightningTrap } from '@logic/levels/traps/LightningTrap';
@@ -39,7 +41,6 @@ import { Shock } from './Shock';
 import { Bundle } from '@platform/Bundle';
 import { registerStored } from '@logic/testing/register-stored';
 import { storedClasses } from '@logic/register-all';
-import { Buff } from '@logic/actors/buffs/Buff';
 import { Slowness } from './Slowness';
 import { Tempering } from './Tempering';
 
@@ -269,12 +270,16 @@ test.each([
 });
 
 test('Slowness：时长还要乘元素戒指的折扣', () => {
-  vi.spyOn(Buff, 'durationFactor').mockReturnValue(0.5);
+  // 分戒指外观要取随机数，先给够。
+  roll(...Array.from({ length: 50 }, () => 0));
+  itemsRings.register();
+  Ring.initGems();
   const defender = new Dummy(B);
-  // 等级 2：Random.Float(1, 4) 掷到一半是 2.5。
+  new RingOfElements().upgradeBy(2).activate(defender);
+  // 等级 2：Random.Float(1, 4) 掷到一半是 2.5；+2 的戒指打七五折。
   roll(pick(5, 6), 0.5);
   new Slowness().proc(weaponOf(2), new Dummy(A), defender, 1);
-  expect(defender.buff(SlowBuff)?.cooldown()).toBeCloseTo(1.25);
+  expect(defender.buff(SlowBuff)?.cooldown()).toBeCloseTo(1.875);
 });
 
 test('1.9.1 存档里类名是 Slow 的附魔读回来是 Slowness', () => {

@@ -415,6 +415,18 @@ test('重复登记类或编号、给没登记的类加旧编号，都抛错', ()
   }).toThrow(Error);
 });
 
+test('旧编号和现有编号或别的旧编号重复时抛错', () => {
+  // 'item' 是现有编号，'old-item' 是已经登记的旧编号。
+  for (const alias of ['item', 'effect', 'old-item']) {
+    expect(() => {
+      Bundle.addAlias(Item, alias);
+    }).toThrow(/旧编号/);
+  }
+  expect(() => {
+    Bundle.addClass(Unregistered, 'old-item');
+  }).toThrow(/已经登记过/);
+});
+
 test('read 在解析失败或者最外层不是对象时返回 null', () => {
   expect(Bundle.read('')).toBeNull();
   expect(Bundle.read('{"a":')).toBeNull();

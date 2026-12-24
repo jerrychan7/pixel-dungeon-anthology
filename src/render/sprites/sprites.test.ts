@@ -1,8 +1,10 @@
 // 覆盖：[ScorpioSprite.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/sprites/ScorpioSprite.java#attack,onComplete) 等各个精灵。
 
 import { Assets } from '@content/Assets';
+import { Hero } from '@logic/actors/hero/Hero';
 import { Dungeon } from '@logic/Dungeon';
 import { Game } from '@platform/Game';
+import { Speck } from '@render/effects/Speck';
 import { Camera } from '@render/noosa/Camera';
 import { Group } from '@render/noosa/Group';
 import { Emitter } from '@render/noosa/particles/Emitter';
@@ -178,4 +180,31 @@ test('英雄精灵连上以后按一帧的尺寸定位，换护甲图以后也�
   sprite.place(hero.pos);
   expect(at()).toEqual(expected());
   Camera.main = null;
+});
+
+test('绵羊的图总是面朝英雄', () => {
+  const hero = new Hero();
+  Dungeon.hero = hero;
+  // 羊在第 1 列，每行 32 格。
+  const { sprite } = place(new mobs.SheepSprite());
+  hero.pos = 32;
+  sprite.update();
+  expect(sprite.flipHorizontal).toBe(true);
+  hero.pos = 40;
+  sprite.update();
+  expect(sprite.flipHorizontal).toBe(false);
+});
+
+test('绵羊消失时看得见才冒羊毛，死亡动画是第 4 帧', () => {
+  const burst = vi.spyOn(Emitter.prototype, 'burst').mockImplementation(() => {});
+  const hidden = place(new mobs.SheepSprite()).sprite;
+  hidden.visible = false;
+  hidden.die();
+  expect(burst).not.toHaveBeenCalled();
+  const { sprite } = place(new mobs.SheepSprite());
+  sprite.die();
+  expect(burst).toHaveBeenCalledExactlyOnceWith(Speck.factory(Speck.WOOL), 4);
+  expect(sprite['curAnim']).toBe(sprite['dieAnim']);
+  expect(parseFrames(SPRITE_SPECS.SheepSprite.die[2])).toEqual([4]);
+  burst.mockRestore();
 });
