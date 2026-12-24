@@ -26,11 +26,16 @@ test('不监听根目录下的 *.ignore 和 coverage，项目自己在 .ignore �
     server: { middlewareMode: true, ws: false, watch: { ignored: unwatchedPaths(root) } },
   });
   try {
-    await new Promise<void>((resolve) => {
-      server.watcher.once('ready', () => {
-        resolve();
+    // ready 只发一次，createServer 返回时可能已经发过了（目录很小，扫得快），那时再挂监听永远
+    // 等不到。chokidar 扫完就把 _readyEmitted 置为 true，之后才发事件；查它和挂监听之间没有异步
+    // 步骤，两种先后次序都不会错过。
+    if (Reflect.get(server.watcher, '_readyEmitted') !== true) {
+      await new Promise<void>((resolve) => {
+        server.watcher.once('ready', () => {
+          resolve();
+        });
       });
-    });
+    }
     const watched = Object.entries(server.watcher.getWatched()).flatMap(([directory, names]) =>
       names.map((name) => join(directory, name)),
     );
