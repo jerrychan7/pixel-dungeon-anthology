@@ -1,4 +1,5 @@
-// 在真的 Chrome 里从入口打开整个应用：标题页、窗口的焦点和 Esc、进地牢后画布有画面。新写的。
+// 在真的 Chrome 里从入口打开整个应用：标题页、窗口的焦点和 Esc、换语言不重载也不重新下载、
+// 语言列表的字体、进地牢后画布有画面。新写的。
 // 应用整个页面只能打开一次，几个用例接着上一个的页面往下走，次序不能换。
 
 import { cdp, page, userEvent } from 'vitest/browser';
@@ -137,7 +138,7 @@ test('换语言：文字换掉，页面不重载，图片和声音不重新下�
     expect(requests.some((path) => path.endsWith('.pack'))).toBe(true);
   }, WAIT);
   await requestsRecorded();
-  const before = requests.length;
+  const before = [...requests];
   const title = get('.pd-title-page');
 
   await click('.pd-lang');
@@ -148,9 +149,10 @@ test('换语言：文字换掉，页面不重载，图片和声音不重新下�
   }, WAIT);
   await requestsRecorded();
 
-  const after = requests.slice(before);
+  const after = requests.slice(before.length);
   expect(after, '前提：换语言的下载看得到').toContain('/lang/de.json');
-  expect(after.filter(isMedia)).toEqual([]);
+  // 标题音乐等声音包下完才开始下载，可能现在才第一次取，不算。
+  expect(after.filter((path) => isMedia(path) && before.includes(path))).toEqual([]);
   // 页面重载的话，原来的标题页就不在了。
   expect(get('.pd-title-page')).toBe(title);
 });
@@ -194,12 +196,11 @@ async function fontsUsed(selector: string): Promise<{ font: string; custom: bool
   );
 }
 
-test('语言列表里每种语言的名字都用自己的像素字体，没有用系统字体的', async () => {
+test('语言列表里没有哪种语言的名字用了系统字体', async () => {
   await click('.pd-lang');
   await vi.waitFor(() => get('.pd-languages'), WAIT);
   const names = [...document.querySelectorAll('.pd-languages bdi[lang]')];
   expect(names.length, '前提').toBeGreaterThan(20);
-  // 名字用的字体打开列表以后才下载。
   await vi.waitFor(async () => {
     const used = await fontsUsed('.pd-languages bdi[lang]');
     expect(used).toHaveLength(names.length);

@@ -1,4 +1,4 @@
-// 以前出过的界面问题，一个问题一条。第 10 条要量真字体，在 button-text.font.test.tsx。
+// 以前出过的界面问题，一个问题一条。第 10 条在 button-text.ui.test.tsx。
 // 怎样加界面测试见 docs/conventions/ui-testing.md。新写的。
 // 元素找不到时让测试抛错就行。
 /* oxlint-disable typescript/no-non-null-assertion, typescript/unbound-method */

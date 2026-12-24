@@ -1,4 +1,4 @@
-// 要载入项目字体才量得准的界面问题。怎样加界面测试见 docs/conventions/ui-testing.md。新写的。
+// 选职业页按钮上的字放得下。怎样加界面测试见 docs/conventions/ui-testing.md。新写的。
 
 import { expect, test } from 'vitest';
 import { GameInput } from '@logic/GameInput';

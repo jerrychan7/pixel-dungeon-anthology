@@ -17,8 +17,6 @@ import { listenToLog, wipeLog } from '../hud/log-store';
 import { Hud } from '../hud/Hud';
 import { fitPageScale } from '../page-scale';
 import { keepTextSharp } from '../snap-text';
-import { provideAssets } from '../widgets/assets';
-import { Chrome, chromeCss } from '../widgets/chrome';
 import { WindowHost } from '../windows/WindowHost';
 import '../styles.css';
 import '../widgets/widgets.css';
@@ -26,9 +24,10 @@ import '../pages/pages.css';
 import '../pages/scenes.css';
 import '../windows/windows.css';
 import '../hud/hud.css';
-import { host, resize } from './host';
+import { loadFonts, loadImages } from './browser';
 import { loadTestLanguage } from './messages';
 import { longMessages } from './rtl-text';
+import { setViewport } from './set-viewport';
 import type { Viewport } from './viewports';
 
 /** 语言表里标为完整的全部语言，新加的语言不用改测试。 */
@@ -80,36 +79,13 @@ export const onCleanUp = (dispose: () => void): void => {
   disposers.push(dispose);
 };
 
-function useEmptyImages(): void {
-  provideAssets((name) => `/original-assets/${name}`);
-  // 外框的图换成一张空图：这里不画画面，只要边框的宽度对。
-  for (const name of Object.keys(Chrome)) {
-    document.documentElement.style.setProperty(
-      `--chrome-${name}`,
-      'url("data:image/png;base64,iVBORw0KGgo=")',
-    );
-  }
-  const style = document.createElement('style');
-  style.textContent = chromeCss();
-  document.head.append(style);
-  document.documentElement.style.setProperty(
-    '--status-sheet-rtl',
-    'url("data:image/png;base64,iVBORw0KGgo=")',
-  );
-}
-
 // 页面整个只做一次：图片网址、外框样式和文字对齐。
 let prepared = false;
 async function prepare(): Promise<void> {
   if (prepared) {
     return;
   }
-  const { loadImages } = host();
-  if (loadImages === undefined) {
-    useEmptyImages();
-  } else {
-    await loadImages();
-  }
+  await loadImages();
   prepared = true;
   keepTextSharp();
   // 转动和淡入淡出停在起点：查的时候转到哪个角度不固定，结果会时好时坏。
@@ -124,8 +100,8 @@ async function prepare(): Promise<void> {
  */
 export async function setUp(viewport: Viewport, code: TestedLanguage): Promise<void> {
   const shown = rootLanguage(code);
-  await resize(viewport);
-  await host().loadFonts(shown);
+  await setViewport(viewport);
+  await loadFonts(shown);
   await prepare();
   await useTested(code);
   setFontLanguage(shown);

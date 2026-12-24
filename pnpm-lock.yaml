@@ -58,12 +58,6 @@ importers:
         specifier: 5.1.2
         version: 5.1.2(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(vite@8.4.4(@types/node@26.6.12))
     optionalDependencies:
-      '@native-dom/vitest':
-        specifier: 0.0.15
-        version: 0.0.15(@vitest/browser-playwright@5.1.2)(@vitest/browser@5.1.2)(vitest@5.1.2)
-      chamdom:
-        specifier: 0.1.7
-        version: 0.1.7(vitest@5.1.2)
       sharp:
         specifier: 0.35.5
         version: 0.35.5(@types/node@26.6.12)
@@ -97,58 +91,6 @@ packages:
 
   '@blazediff/core@1.10.0':
     resolution: {integrity: sha512-AOQff0zgR7cGsZL+4E7hVkmujoPUpm0J9xzWGWZj5wCjd3gmxESXAPfKyuzs93VdpQNFhHlBhfOjrcZ+XTERtQ==}
-
-  '@chamdom/binding-darwin-arm64@0.1.7':
-    resolution: {integrity: sha512-MaPDeWrIKHvvadHNScXkHMmBM+7OgID9Sd/C+7jwAUSW8OgKoPtsTwbAdYfRisyCu4u0VpmWcs6uX3Qxua+Sag==}
-    engines: {node: '>=22.14'}
-    cpu: [arm64]
-    os: [darwin]
-
-  '@chamdom/binding-darwin-x64@0.1.7':
-    resolution: {integrity: sha512-QC3+wMC1Cb9ULGS6B/QcEm21zUSvoda00MLclivxSwsBC5QrEncSouUCK2vadoucByd9h3yAoxUWEPbaP9wvZQ==}
-    engines: {node: '>=22.14'}
-    cpu: [x64]
-    os: [darwin]
-
-  '@chamdom/binding-linux-arm64-gnu@0.1.7':
-    resolution: {integrity: sha512-T3xHCy2UVDdyycZs++Qjes6DpneAbQ+uFuRq3XNXBinPvHKH9x2qk4Ippy5R6pvMgNM+RRGHVD/jnSOnmevPTg==}
-    engines: {node: '>=22.14'}
-    cpu: [arm64]
-    os: [linux]
-    libc: [glibc]
-
-  '@chamdom/binding-linux-arm64-musl@0.1.7':
-    resolution: {integrity: sha512-Doaw9ox47np4NP01Yj24TNjkY21ZLlX8qnSGxD3ls2q2Kd/hEAsfZjzHyMFWFprAjOTTsbwcvIKtpQXoOu6rog==}
-    engines: {node: '>=22.14'}
-    cpu: [arm64]
-    os: [linux]
-    libc: [musl]
-
-  '@chamdom/binding-linux-x64-gnu@0.1.7':
-    resolution: {integrity: sha512-gp+zhM2OISLOwscUcNTVI7AXVL3KCf2pO7/ALRcGCcZo9vh3VpQxICUcnlGoC1rOa4Dr+QIuJ9ZpCLNKLWpWDw==}
-    engines: {node: '>=22.14'}
-    cpu: [x64]
-    os: [linux]
-    libc: [glibc]
-
-  '@chamdom/binding-linux-x64-musl@0.1.7':
-    resolution: {integrity: sha512-c0HTvqkh8ZBG89S3XpqqL0DxUqdcwnLkyoYpHAYhVrkOqMhSZQoW3T49oAYKoLvmqRpopdowZR4D0An620kOfw==}
-    engines: {node: '>=22.14'}
-    cpu: [x64]
-    os: [linux]
-    libc: [musl]
-
-  '@chamdom/binding-win32-arm64-msvc@0.1.7':
-    resolution: {integrity: sha512-xwaXN8w/Od7iiVG8hwKhL6H19/36Kjnr0RQ8T4Vm+UsddAVKHUXPtHET/qKIKELnJLF609BowUkyIJDP3dr8+w==}
-    engines: {node: '>=22.14'}
-    cpu: [arm64]
-    os: [win32]
-
-  '@chamdom/binding-win32-x64-msvc@0.1.7':
-    resolution: {integrity: sha512-bW5ZZzEEMQd/5GwctgqCrS4XXWK0H6eukBH0wfZc4y1phWIYvdK5J7nlwA6xHW+XQ3qQZ9stGFrfIg3AKr4e3g==}
-    engines: {node: '>=22.14'}
-    cpu: [x64]
-    os: [win32]
 
   '@colbymchenry/codegraph-darwin-arm64@1.6.7':
     resolution: {integrity: sha512-hWWj5/pz5pmU2VAlGHIpYFU3AHnVWDDalAs4kmakm6whvtn/LtwKp8W2Oa3LewyCTakcywaYN944dgqF6KglqA==}
@@ -368,160 +310,12 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@napi-rs/canvas-android-arm64@1.2.1':
-    resolution: {integrity: sha512-CtM+0Xieqc8jMyIm6sPLbnvDut4/BmSAP+HQnbbwPcw3ZG+bY1NhwndtpOzAPcNbIPyWuiShSF99/Ja7vYeXbw==}
-    engines: {node: '>= 10'}
-    cpu: [arm64]
-    os: [android]
-
-  '@napi-rs/canvas-darwin-arm64@1.2.1':
-    resolution: {integrity: sha512-DazlaWwTa1xIdROpA8e95ttU4yNedl6brXbqBm+upoQ/1WIpmDu4zwanYp6ftGIbrjMld/OjJK15kFrDPWLoEQ==}
-    engines: {node: '>= 10'}
-    cpu: [arm64]
-    os: [darwin]
-
-  '@napi-rs/canvas-darwin-x64@1.2.1':
-    resolution: {integrity: sha512-XU9zFjeRusfeP49/Dk4CNqvMzxOiBtrl6Qoyndp2Wxk0LhJxgiUhhSMGLIripipZZKfKJOo1h/k8FswMVk0PuA==}
-    engines: {node: '>= 10'}
-    cpu: [x64]
-    os: [darwin]
-
-  '@napi-rs/canvas-linux-arm-gnueabihf@1.2.1':
-    resolution: {integrity: sha512-24R1MI8ZcWSrqU5rD+hRelWsoExMc4Bo8vRbIIge4f5X97P4pvrPMIMV0e5szSyU9y5aF8gA+CCXwWWRwFthYg==}
-    engines: {node: '>= 10'}
-    cpu: [arm]
-    os: [linux]
-
-  '@napi-rs/canvas-linux-arm64-gnu@1.2.1':
-    resolution: {integrity: sha512-2pxxAlQ3wTYxqZnuqXhQbE4sTvLC1/dYkuPpudggCgvQXRb6KYm6K01UAL2kWqpkTqFmy6kHfIjLJ/86vQhOnQ==}
-    engines: {node: '>= 10'}
-    cpu: [arm64]
-    os: [linux]
-    libc: [glibc]
-
-  '@napi-rs/canvas-linux-arm64-musl@1.2.1':
-    resolution: {integrity: sha512-+Ksk8ilbmbA4oMu+BfOL/WZMeDY0Z40TblthqS8Ssr6K7MFXh9707O1H3uJcVx3H7plXWsDuycGai20FBRO0sg==}
-    engines: {node: '>= 10'}
-    cpu: [arm64]
-    os: [linux]
-    libc: [musl]
-
-  '@napi-rs/canvas-linux-riscv64-gnu@1.2.1':
-    resolution: {integrity: sha512-B7Y0cljUn/kTmDiSJ7q94axEvQMJLoJZX8FDf8+JdvAkQiUR2tHnDomGIxtHsvXGmzf3UE736YdtvNLEfCDjdg==}
-    engines: {node: '>= 10'}
-    cpu: [riscv64]
-    os: [linux]
-    libc: [glibc]
-
-  '@napi-rs/canvas-linux-x64-gnu@1.2.1':
-    resolution: {integrity: sha512-1/7y8Yx589PcQE8Xuvc0ZLRwEsjA1FonfV+ZWUS4s+pwI6Aa5i+VHUhAv+pR1692A+mIjuaH5FpH89+CFK0Nng==}
-    engines: {node: '>= 10'}
-    cpu: [x64]
-    os: [linux]
-    libc: [glibc]
-
-  '@napi-rs/canvas-linux-x64-musl@1.2.1':
-    resolution: {integrity: sha512-fiO90vFdt9Kq3v+sPHSczzbpRi2CTMx6NQdfD31zfJFeouXVR8EeiGyHpXuV5wwE6ui7IQLmVTHq7Uz3V0xq/w==}
-    engines: {node: '>= 10'}
-    cpu: [x64]
-    os: [linux]
-    libc: [musl]
-
-  '@napi-rs/canvas-win32-arm64-msvc@1.2.1':
-    resolution: {integrity: sha512-COZrzxhGGpWwP+3xMtppDz3J7ycLKsIZfClKxAmJRZFR5sVmiujy+ShnMyzmQtzTzpFInxkzQ35maAxYjR88kA==}
-    engines: {node: '>= 10'}
-    cpu: [arm64]
-    os: [win32]
-
-  '@napi-rs/canvas-win32-x64-msvc@1.2.1':
-    resolution: {integrity: sha512-oPzPLrFlox/NAcqVVT8mHaXF0FsQ2XXX3nWy/l5yV/NksxBf9V/nnCes+O5fz+xzzwDNVjL5EOk7+siz5HmfCA==}
-    engines: {node: '>= 10'}
-    cpu: [x64]
-    os: [win32]
-
-  '@napi-rs/canvas@1.2.1':
-    resolution: {integrity: sha512-dTFJYKi4eE9Yr9FlLi7hN/Q+15VVmpnA1HrKkTzGQuWiVw5MWBL2reLXAaXUMENmzKxtlqYCtCp1NIeQqx+uEA==}
-    engines: {node: '>= 10'}
-
   '@napi-rs/wasm-runtime@1.2.7':
     resolution: {integrity: sha512-zJccwplOAbgfZju95IUHazLnx9RAPtPN2YGJXI6UbrgeaR9QfPjGrQL6ERkSAtnVCA4Q+83ApGyaX5zdpCaKkQ==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=23.5.0}
     peerDependencies:
       '@emnapi/core': ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3
       '@emnapi/runtime': ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3
-
-  '@native-dom/native-core-darwin-arm64@0.0.15':
-    resolution: {integrity: sha512-/U8B6nBqewCODpC6OZp1R2GAbpT9Y3IW0kEQxZGWTGsTTpo0ECZlfaGqXyf90e5OOM2nDrXaExqe3b1z/gw7qA==}
-    engines: {node: ^22.12.0 || ^24.0.0 || >=26.0.0}
-    cpu: [arm64]
-    os: [darwin]
-
-  '@native-dom/native-core-darwin-x64@0.0.15':
-    resolution: {integrity: sha512-dxRX97vQ/5XdDe4HlTEpnad+uiorP61CwGia+f/NJtMTZs2PbOdANXUjZjD533dWlTN2q8m1oa5pNnrYIYfx6w==}
-    engines: {node: ^22.12.0 || ^24.0.0 || >=26.0.0}
-    cpu: [x64]
-    os: [darwin]
-
-  '@native-dom/native-core-linux-arm64-gnu@0.0.15':
-    resolution: {integrity: sha512-wkWrJtiPFfCWuYBE6z6NqqCu9BTcGEdfyKXPEZw2rUBMcQyDMGWAImVY0nws/rfSK0kKf9KR6Y4w6/BJzwWbQA==}
-    engines: {node: ^22.12.0 || ^24.0.0 || >=26.0.0}
-    cpu: [arm64]
-    os: [linux]
-    libc: [glibc]
-
-  '@native-dom/native-core-linux-arm64-musl@0.0.15':
-    resolution: {integrity: sha512-FYiCmkhxEtk8Oth91CaSIWD4vREl1BfnvUa2SqOXnMToRDTEjNSlFEPBh2YixLY+pnPwuZRozMkR1BHrnG/OWg==}
-    engines: {node: ^22.12.0 || ^24.0.0 || >=26.0.0}
-    cpu: [arm64]
-    os: [linux]
-    libc: [musl]
-
-  '@native-dom/native-core-linux-x64-gnu@0.0.15':
-    resolution: {integrity: sha512-QfBbXCUlyPeBvxh/HcuAiR5PDdYYlA0yDpQNBiUpqmqXFAokcsM63139TQCmFSeZq5ECdqhFP7FEd/1V/ei8/g==}
-    engines: {node: ^22.12.0 || ^24.0.0 || >=26.0.0}
-    cpu: [x64]
-    os: [linux]
-    libc: [glibc]
-
-  '@native-dom/native-core-linux-x64-musl@0.0.15':
-    resolution: {integrity: sha512-0V9gnK8hQmgqauECHHL/OvA8P2nyOjdpe7KpWLgpTsnXLPnbeiaE/NdrG7CkhFQuvGIvV+7CEPIGmktjqEKsxA==}
-    engines: {node: ^22.12.0 || ^24.0.0 || >=26.0.0}
-    cpu: [x64]
-    os: [linux]
-    libc: [musl]
-
-  '@native-dom/native-core-win32-arm64-msvc@0.0.15':
-    resolution: {integrity: sha512-XCgXWVgODAgp9NwhlVewIlj19ZuUzMRRprZw2F0rDAbd+27j9RjHNaFx0wm8JiQ2NYyWMF9QULeGfU5E2cRHsA==}
-    engines: {node: ^22.12.0 || ^24.0.0 || >=26.0.0}
-    cpu: [arm64]
-    os: [win32]
-
-  '@native-dom/native-core-win32-x64-msvc@0.0.15':
-    resolution: {integrity: sha512-gsJSwH+6nF2SeFRNWCYLNYR2Ku0MlU8eRnz0H3UwFY4HKTGxOwBiDX2rhmi3/+Bc8B71L/vC2f94M83VH76FYA==}
-    engines: {node: ^22.12.0 || ^24.0.0 || >=26.0.0}
-    cpu: [x64]
-    os: [win32]
-
-  '@native-dom/native-core@0.0.15':
-    resolution: {integrity: sha512-O2AyMbH3zl7hzbzWhXLLkc33O0wcvRRpqq+RBldbLaN0rL5KUW7OmORuthHyZcLr/tPDa65KrLLCE9hW7+5gow==}
-    engines: {node: ^22.12.0 || ^24.0.0 || >=26.0.0}
-
-  '@native-dom/runtime@0.0.15':
-    resolution: {integrity: sha512-gQQgzH/w9L0aU2mtTG2dYMeqHJ6kT5CDgg1kE5cv907SBFjJDp5eqJjgOB1VcMwk5szZ3Orzd/aCPwmusQ+kQA==}
-    engines: {node: ^22.12.0 || ^24.0.0 || >=26.0.0}
-
-  '@native-dom/vitest@0.0.15':
-    resolution: {integrity: sha512-M3JfXNgTi+JK2zBA/YGTjnqHrZUNkAVKqPfFbdhOq3N/sMhP1OCQtAtA57BOf5zmriFEguSGUJb8c0HtbfBmCA==}
-    engines: {node: ^22.12.0 || ^24.0.0 || >=26.0.0}
-    peerDependencies:
-      '@vitest/browser': '>=5.0.0 <6'
-      '@vitest/browser-playwright': '>=5.0.0 <6'
-      vitest: '>=5.0.0 <6'
-    peerDependenciesMeta:
-      '@vitest/browser':
-        optional: true
-      '@vitest/browser-playwright':
-        optional: true
 
   '@oxc-project/types@0.163.0':
     resolution: {integrity: sha512-qhrnX/CaAe5hmDfzReWpZifJ7hJ7hfR4ChsDF355GjyoQAJjB2wXy5aFvJqpNCu1sEevUO45REl7JgtF1X+y8w==}
@@ -1177,27 +971,6 @@ packages:
     resolution: {integrity: sha512-XWAtwJ6OHO+tj0EKCs0Y2UamnyOxseZWltU4x2U2wh8g4AigdjwvtUjvLP2tqkA/avxHEtzxNaqGq/YGNwckKg==}
     engines: {node: '>=18'}
 
-  chamdom@0.1.7:
-    resolution: {integrity: sha512-JlisM34gUUvfolhC4DLlzINTpDJRfpaSHMYaiscT8Jpcgr2py7v4SpUYWSnAGQCsy5x0ga1CHoSc9iXDk4kGJg==}
-    engines: {node: '>=22.14'}
-    peerDependencies:
-      '@jest/fake-timers': '>=29'
-      jest-mock: '>=29'
-      jest-util: '>=29'
-      tough-cookie: '>=6'
-      vitest: '>=3'
-    peerDependenciesMeta:
-      '@jest/fake-timers':
-        optional: true
-      jest-mock:
-        optional: true
-      jest-util:
-        optional: true
-      tough-cookie:
-        optional: true
-      vitest:
-        optional: true
-
   convert-source-map@2.0.0:
     resolution: {integrity: sha512-Kvp459HrV2FEJ1CAsi1Ku+MY3kasH19TFykTz2xWmMeq6bk2NU3XXvfJ+Q61m0xktWwt+1HSYf3JZsTms3aRJg==}
 
@@ -1633,30 +1406,6 @@ snapshots:
 
   '@blazediff/core@1.10.0': {}
 
-  '@chamdom/binding-darwin-arm64@0.1.7':
-    optional: true
-
-  '@chamdom/binding-darwin-x64@0.1.7':
-    optional: true
-
-  '@chamdom/binding-linux-arm64-gnu@0.1.7':
-    optional: true
-
-  '@chamdom/binding-linux-arm64-musl@0.1.7':
-    optional: true
-
-  '@chamdom/binding-linux-x64-gnu@0.1.7':
-    optional: true
-
-  '@chamdom/binding-linux-x64-musl@0.1.7':
-    optional: true
-
-  '@chamdom/binding-win32-arm64-msvc@0.1.7':
-    optional: true
-
-  '@chamdom/binding-win32-x64-msvc@0.1.7':
-    optional: true
-
   '@colbymchenry/codegraph-darwin-arm64@1.6.7':
     optional: true
 
@@ -1821,111 +1570,11 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.3
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@napi-rs/canvas-android-arm64@1.2.1':
-    optional: true
-
-  '@napi-rs/canvas-darwin-arm64@1.2.1':
-    optional: true
-
-  '@napi-rs/canvas-darwin-x64@1.2.1':
-    optional: true
-
-  '@napi-rs/canvas-linux-arm-gnueabihf@1.2.1':
-    optional: true
-
-  '@napi-rs/canvas-linux-arm64-gnu@1.2.1':
-    optional: true
-
-  '@napi-rs/canvas-linux-arm64-musl@1.2.1':
-    optional: true
-
-  '@napi-rs/canvas-linux-riscv64-gnu@1.2.1':
-    optional: true
-
-  '@napi-rs/canvas-linux-x64-gnu@1.2.1':
-    optional: true
-
-  '@napi-rs/canvas-linux-x64-musl@1.2.1':
-    optional: true
-
-  '@napi-rs/canvas-win32-arm64-msvc@1.2.1':
-    optional: true
-
-  '@napi-rs/canvas-win32-x64-msvc@1.2.1':
-    optional: true
-
-  '@napi-rs/canvas@1.2.1':
-    optionalDependencies:
-      '@napi-rs/canvas-android-arm64': 1.2.1
-      '@napi-rs/canvas-darwin-arm64': 1.2.1
-      '@napi-rs/canvas-darwin-x64': 1.2.1
-      '@napi-rs/canvas-linux-arm-gnueabihf': 1.2.1
-      '@napi-rs/canvas-linux-arm64-gnu': 1.2.1
-      '@napi-rs/canvas-linux-arm64-musl': 1.2.1
-      '@napi-rs/canvas-linux-riscv64-gnu': 1.2.1
-      '@napi-rs/canvas-linux-x64-gnu': 1.2.1
-      '@napi-rs/canvas-linux-x64-musl': 1.2.1
-      '@napi-rs/canvas-win32-arm64-msvc': 1.2.1
-      '@napi-rs/canvas-win32-x64-msvc': 1.2.1
-    optional: true
-
   '@napi-rs/wasm-runtime@1.2.7(@emnapi/core@1.11.3)(@emnapi/runtime@1.11.3)':
     dependencies:
       '@emnapi/core': 1.11.3
       '@emnapi/runtime': 1.11.3
       '@tybys/wasm-util': 0.10.5
-    optional: true
-
-  '@native-dom/native-core-darwin-arm64@0.0.15':
-    optional: true
-
-  '@native-dom/native-core-darwin-x64@0.0.15':
-    optional: true
-
-  '@native-dom/native-core-linux-arm64-gnu@0.0.15':
-    optional: true
-
-  '@native-dom/native-core-linux-arm64-musl@0.0.15':
-    optional: true
-
-  '@native-dom/native-core-linux-x64-gnu@0.0.15':
-    optional: true
-
-  '@native-dom/native-core-linux-x64-musl@0.0.15':
-    optional: true
-
-  '@native-dom/native-core-win32-arm64-msvc@0.0.15':
-    optional: true
-
-  '@native-dom/native-core-win32-x64-msvc@0.0.15':
-    optional: true
-
-  '@native-dom/native-core@0.0.15':
-    optionalDependencies:
-      '@native-dom/native-core-darwin-arm64': 0.0.15
-      '@native-dom/native-core-darwin-x64': 0.0.15
-      '@native-dom/native-core-linux-arm64-gnu': 0.0.15
-      '@native-dom/native-core-linux-arm64-musl': 0.0.15
-      '@native-dom/native-core-linux-x64-gnu': 0.0.15
-      '@native-dom/native-core-linux-x64-musl': 0.0.15
-      '@native-dom/native-core-win32-arm64-msvc': 0.0.15
-      '@native-dom/native-core-win32-x64-msvc': 0.0.15
-    optional: true
-
-  '@native-dom/runtime@0.0.15':
-    dependencies:
-      '@native-dom/native-core': 0.0.15
-    optionalDependencies:
-      '@napi-rs/canvas': 1.2.1
-    optional: true
-
-  '@native-dom/vitest@0.0.15(@vitest/browser-playwright@5.1.2)(@vitest/browser@5.1.2)(vitest@5.1.2)':
-    dependencies:
-      '@native-dom/runtime': 0.0.15
-      vitest: 5.1.2(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(vite@8.4.4(@types/node@26.6.12))
-    optionalDependencies:
-      '@vitest/browser': 5.1.2(vite@8.4.4(@types/node@26.6.12))(vitest@5.1.2)
-      '@vitest/browser-playwright': 5.1.2(playwright@1.66.1)(vite@8.4.4(@types/node@26.6.12))(vitest@5.1.2)
     optional: true
 
   '@oxc-project/types@0.163.0': {}
@@ -2339,19 +1988,6 @@ snapshots:
       js-tokens: 10.0.3
 
   chai@6.3.0: {}
-
-  chamdom@0.1.7(vitest@5.1.2):
-    optionalDependencies:
-      '@chamdom/binding-darwin-arm64': 0.1.7
-      '@chamdom/binding-darwin-x64': 0.1.7
-      '@chamdom/binding-linux-arm64-gnu': 0.1.7
-      '@chamdom/binding-linux-arm64-musl': 0.1.7
-      '@chamdom/binding-linux-x64-gnu': 0.1.7
-      '@chamdom/binding-linux-x64-musl': 0.1.7
-      '@chamdom/binding-win32-arm64-msvc': 0.1.7
-      '@chamdom/binding-win32-x64-msvc': 0.1.7
-      vitest: 5.1.2(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(vite@8.4.4(@types/node@26.6.12))
-    optional: true
 
   convert-source-map@2.0.0: {}
 

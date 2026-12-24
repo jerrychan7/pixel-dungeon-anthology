@@ -6,9 +6,9 @@ const names = (projects: Awaited<ReturnType<typeof testProjects>>) =>
 const available = () => Promise.resolve(null);
 
 describe('测试分成哪几个项目', () => {
-  it('打包和开发服务器读配置时不去看引擎和浏览器', async () => {
+  it('打包和开发服务器读配置时不去看浏览器', async () => {
     const unavailable = vi.fn(available);
-    expect(names(await testProjects({}, unavailable, unavailable))).toEqual(['node']);
+    expect(names(await testProjects({}, unavailable))).toEqual(['node']);
     expect(unavailable).not.toHaveBeenCalled();
   });
 
@@ -20,20 +20,20 @@ describe('测试分成哪几个项目', () => {
     ]);
   });
 
-  it('没有浏览器时只少掉浏览器里的那几个项目，并说明原因', async () => {
+  it('没有浏览器时只跑 Node 里的测试，说明原因，只说一次', async () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
-    vi.stubEnv('UI_TESTS_SKIP_SHOWN', '');
+    vi.stubEnv('UI_TESTS_SKIP_SHOWN', undefined);
     const env = { VITEST: 'true' };
-    const simulated = names(
-      await testProjects(env, available, () => Promise.resolve('没有浏览器')),
-    );
-    expect(simulated).toContain('ui');
-    expect(simulated).not.toContain('browser');
+    const missing = () => Promise.resolve('没有浏览器');
+    expect(names(await testProjects(env, missing))).toEqual(['node']);
+    await testProjects(env, missing);
     expect(warn).toHaveBeenCalledExactlyOnceWith('没有浏览器');
-
-    const all = names(await testProjects(env, available, available));
-    expect(all).toEqual([...simulated, 'app', 'browser', 'browser sweep']);
     warn.mockRestore();
     vi.unstubAllEnvs();
+  });
+
+  it('有浏览器时加上界面测试的几个项目', async () => {
+    const all = names(await testProjects({ VITEST: 'true' }, available));
+    expect(all).toEqual(['node', 'app', 'ui', 'sweep']);
   });
 });

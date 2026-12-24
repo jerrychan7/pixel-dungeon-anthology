@@ -39,6 +39,16 @@ test('两个按钮的字叠在一起单独算一种问题', async () => {
   expect(found(textProblems())).toContain('overlap');
 });
 
+test('按钮里几个词从不同的边伸出去，每一边都报', async () => {
+  await page(
+    '<button style="position:absolute;left:100px;top:100px;width:60px;height:20px;border:0;padding:0">' +
+      '<span style="position:absolute;left:0;top:12px">a</span>' +
+      '<span style="position:absolute;left:56px;top:0">Wide</span></button>',
+  );
+  const [out] = textProblems().filter((p) => p.check === 'text');
+  expect(out?.sides).toBe('right bottom');
+});
+
 test('能滚动的区域里，看得到的按钮照样查超出屏幕和被盖住', async () => {
   await page(
     '<div style="position:absolute;left:0;top:0;width:400px;height:100px;overflow:auto">' +

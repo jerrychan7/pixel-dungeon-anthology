@@ -57,10 +57,10 @@ export interface Screen {
   readonly show: (viewport: Viewport, code: TestedLanguage) => Promise<void> | void;
 }
 
-// 画布上画什么这里查不了，没有 WebGL 时组件只会往控制台报错，换成什么也不画。
+// 画布上画什么这里不查，每一屏都画的话扫描会慢很多，换成什么也不画。
 vi.mock('../pages/torch-canvas', () => ({ startTorches: () => () => {} }));
 vi.mock('../pages/surface-canvas', () => ({ startSurface: () => ({ stop() {} }) }));
-// 这套环境里没有产物可取。原文用一段有长行和长网址的文字代替，名字带 seroval 的那份取不到。
+// 许可原文用一段固定的、有长行和长网址的文字代替，名字带 seroval 的那份取不到。
 vi.mock('../windows/license-text', () => ({
   licenseUrl: (file: string) => `/${file}`,
   loadLicenseText: async (file: string) => {

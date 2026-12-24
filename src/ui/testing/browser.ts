@@ -6,7 +6,12 @@ import { browserAtlas, readPixels } from '@platform/browser-images';
 import { ImageStore } from '@render/textures/ImageStore';
 import { FONT_SHEETS } from '@shared/bitmap-font';
 import type { LanguageCode } from '@shared/languages';
-import { pixelFontFamily, pixelLanguage } from '@shared/pixel-font';
+import {
+  NAME_FONT_SIZES,
+  nameFontFamily,
+  pixelFontFamily,
+  pixelLanguage,
+} from '@shared/pixel-font';
 import { ASSET_PATH } from '../asset-path';
 import { bitmapFontFamily } from '../bitmap-font-css';
 import { deployUrl } from '../deploy-url';
@@ -37,21 +42,30 @@ let fontsOf: LanguageCode | null = null;
 // 每个网址的字体只下载一次。
 const faces = new Map<string, FontFace>();
 
-class SharedFace {
-  private readonly key: string;
-  private readonly create: () => FontFace;
+/** 载入时记进 own，和页面自己的 FontFace 一样用。 */
+const sharedFace = (own: Set<FontFace>) =>
+  class {
+    private readonly key: string;
+    private readonly create: () => FontFace;
 
-  constructor(family: string, source: string) {
-    this.key = `${family} ${source}`;
-    this.create = () => new FontFace(family, source);
-  }
+    constructor(family: string, source: string) {
+      this.key = `${family} ${source}`;
+      this.create = () => new FontFace(family, source);
+    }
 
-  load(): Promise<FontFace> {
-    const face = faces.get(this.key) ?? this.create();
-    faces.set(this.key, face);
-    return face.load();
-  }
-}
+    async load(): Promise<FontFace> {
+      const face = faces.get(this.key) ?? this.create();
+      faces.set(this.key, face);
+      own.add(face);
+      try {
+        return await face.load();
+      } catch (error) {
+        // 失败过的 FontFace 再载入还是失败，下次要新建一个。
+        faces.delete(this.key);
+        throw error;
+      }
+    }
+  };
 
 /**
  * 载入这种语言用的字体，用的是页面自己的载入代码。像素字体的名字不分语言，所以先去掉上一种语言的。
@@ -64,12 +78,21 @@ export async function loadFonts(code: LanguageCode): Promise<void> {
   // 中途失败时，下一个用例要重新载入。
   fontsOf = null;
   document.fonts.clear();
-  await loadUiFonts(document.fonts, assetUrlOf, SharedFace, () => {}, { urlOf: deployUrl, code })();
+  const own = new Set<FontFace>();
+  await loadUiFonts(document.fonts, assetUrlOf, sharedFace(own), () => {}, {
+    urlOf: deployUrl,
+    code,
+  })();
   const wanted = [
     ...Object.values(FONT_SHEETS).map(({ name }) => bitmapFontFamily(name)),
+    ...NAME_FONT_SIZES.map((size) => nameFontFamily(size)),
     ...(pixelLanguage(code)?.sizes ?? []).map((size) => pixelFontFamily(size)),
   ];
   const missing = (): string[] => {
+    // 上一种语言晚到的字体名字相同，不能混进来。
+    for (const face of [...document.fonts].filter((f) => !own.has(f))) {
+      document.fonts.delete(face);
+    }
     const loaded = new Set(
       [...document.fonts]
         .filter(({ status }) => status === 'loaded')

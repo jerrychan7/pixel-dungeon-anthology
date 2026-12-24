@@ -30,7 +30,7 @@ import { appSettings } from './app-settings';
 import { listenToBackGesture } from './back-gesture';
 import { startLanguage } from './language-session';
 import { press, settle } from './testing/env';
-import { resize } from './testing/host';
+import { setViewport } from './testing/set-viewport';
 import { testMessages } from './testing/messages';
 import '@logic/reset';
 import './styles.css';
@@ -92,7 +92,7 @@ vi.mock('@render/webgl2', async () => {
   };
 });
 
-// 这个环境不通知画布的大小，自己按固定的大小推帧。
+// 不接真的画布，自己按固定的大小推帧，测试才能停住和放开主循环。
 vi.mock('@platform/game-host', async () => {
   const { Game } = await import('@platform/Game');
   return {
@@ -560,7 +560,7 @@ test('换语言不刷新页面，图片和画图的东西只做一次', async ()
     configurable: true,
     value: Object.assign(new Set(), { addEventListener: () => {} }),
   });
-  await resize({ width: 360, height: 640, density: 2 });
+  await setViewport({ width: 360, height: 640, density: 2 });
   appSettings.setLanguage('en');
   appSettings.setIntro(false);
   startLanguage('', []);

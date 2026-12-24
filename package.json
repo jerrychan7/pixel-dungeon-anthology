@@ -12,10 +12,10 @@
     "test": "node scripts/test-lock.ts -- vitest run",
     "test:src": "node scripts/test-lock.ts -- vitest run src",
     "test:scripts": "node scripts/test-lock.ts -- vitest run scripts",
-    "test:ui": "node scripts/test-lock.ts -- vitest run --project ui --project font --project browser --project app",
+    "test:ui": "node scripts/test-lock.ts -- vitest run --project ui --project app",
     "test:queue": "node scripts/test-lock.ts status",
     "test:quick": "vitest run --project node src/",
-    "test:sweep": "node scripts/test-lock.ts -- vitest run --project \"layout*\" --project \"text*\" --project \"screens*\"",
+    "test:sweep": "node scripts/test-lock.ts -- vitest run --project \"screens*\"",
     "test:watch": "vitest",
     "coverage": "node scripts/test-lock.ts -- vitest run src --coverage",
     "lint": "pnpm run lint:code && pnpm run logic-imports && pnpm run refs && pnpm run i18n",
@@ -55,8 +55,6 @@
     "vitest": "5.1.2"
   },
   "optionalDependencies": {
-    "@native-dom/vitest": "0.0.15",
-    "chamdom": "0.1.7",
     "sharp": "0.35.5"
   },
   "engines": {

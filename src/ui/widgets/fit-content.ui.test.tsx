@@ -3,7 +3,7 @@
 
 import { expect, test } from 'vitest';
 import { cleanUp, settle } from '../testing/env';
-import { resize } from '../testing/host';
+import { setViewport } from '../testing/set-viewport';
 import { SCREENS } from '../testing/screens';
 
 const DESKTOP = { width: 1280, height: 720, density: 1 };
@@ -107,7 +107,7 @@ test('标签换行时外框停在屏幕宽，第一行挂在原处，后面的�
     expect(box(tab).bottom).toBeLessThanOrEqual(DESKTOP.height);
   }
 
-  await resize(WIDE_DESKTOP);
+  await setViewport(WIDE_DESKTOP);
   window.dispatchEvent(new Event('resize'));
   await frames();
   expect(tabs.dataset['fit']).not.toBe('narrow');

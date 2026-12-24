@@ -87,8 +87,7 @@ const plainName = (element: Element): string => describeElement(element).replace
 
 // 左右伸到区域外面的最外层的画得出东西的元素，写成 父元素>它自己（各是 标签.类名）；没有时返回空字符串。按画出来的位置算，
 // 里面另有一层裁掉或滚动的，归那一层管。
-// 不能只比 scrollWidth 和 clientWidth：这个引擎算 scrollWidth 时不计 translate，居中用
-// translate: -50% 的元素会被当成伸出去半个。
+// 只比 scrollWidth 和 clientWidth 说不出是谁伸出去的，例外名单要按伸出的元素写。
 function sticking(area: Element): string {
   // 内容区从左边框里面算起。
   const left = area.getBoundingClientRect().left + area.clientLeft;
@@ -154,8 +153,7 @@ function visiblePart(element: Element): DOMRect | null {
       bottom = Math.min(bottom, inside + at.clientHeight);
     }
   }
-  // clientHeight 是取整过的数，刚好滚出去的元素会算出不到 1 个像素的一条，实际看不见也点不到。
-  return bottom - top > 1 ? new DOMRect(left, top, right - left, bottom - top) : null;
+  return bottom - top > 0.5 ? new DOMRect(left, top, right - left, bottom - top) : null;
 }
 
 // 可点的东西：按钮、链接和整行可点的勾选框。
@@ -281,6 +279,8 @@ export function clippedText(root: Element = document.body, slack = 1): Problem[]
 // 浏览器把字体的上下高度各取整到整数个像素，量到的文字框会比画出来的字高一点，竖向多容许这么多。
 const ROUNDING = 0.5;
 
+const SIDES = ['left', 'right', 'top', 'bottom'];
+
 function sidesOut(text: DOMRect, rect: DOMRect, slack: number): string {
   const over = {
     left: text.left < rect.left - slack,
@@ -319,15 +319,13 @@ export function buttonText(root: Element = document.body, slack = 1): Problem[] 
     }));
   const found: Problem[] = [];
   for (const { element, rect, text } of buttons) {
-    const out = text.find((t) => sidesOut(t, rect, slack) !== '');
-    if (out !== undefined) {
-      const sides = sidesOut(out, rect, slack);
-      found.push(
-        problem('text', element, `文字 ${box(out)} 超出按钮 ${box(rect)}`, {
-          sides,
-          beyond: farthest(text, rect),
-        }),
-      );
+    const out = text.filter((t) => sidesOut(t, rect, slack) !== '');
+    const [first] = out;
+    if (first !== undefined) {
+      const over = new Set(out.flatMap((t) => sidesOut(t, rect, slack).split(' ')));
+      const sides = SIDES.filter((side) => over.has(side)).join(' ');
+      const detail = `文字 ${box(first)} 超出按钮 ${box(rect)}`;
+      found.push(problem('text', element, detail, { sides, beyond: farthest(text, rect) }));
     }
   }
   // 滚出滚动区域的字看不见，不会和区域外面的按钮叠在一起：只比看得到的部分。

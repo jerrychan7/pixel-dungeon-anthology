@@ -26,21 +26,8 @@ export interface Box {
   readonly y: number;
   readonly width: number;
   readonly height: number;
-  /**
-   * 自己的文字（含里面的 bdi）有隔离符。`@native-dom/vitest` 给隔离符算了宽度，浏览器里不占地方，
-   * 所以在浏览器里量时要把 boxes 的 isolatesTakeSpace 写成假，照常比宽度。
-   */
-  readonly isolated: boolean;
   /** snap-text.ts 在这个元素和它外面各层右边补的宽度加在一起。 */
   readonly overhang: number;
-}
-
-function hasIsolates(element: Element): boolean {
-  return [...element.childNodes].some(
-    (node) =>
-      (node.nodeType === Node.TEXT_NODE || node.nodeName === 'BDI') &&
-      /[\u2066-\u2069]/u.test(node.textContent ?? ''),
-  );
 }
 
 function padding(element: Element | null): number {
@@ -52,9 +39,9 @@ function padding(element: Element | null): number {
 
 /**
  * 页面上每个占一块地方的元素的位置。行内的元素（包括行内块）不量：它们在一行里的次序按文字的
- * 方向排，这个引擎不做这件事。
+ * 方向排，不是整个左右翻过来。
  */
-export function boxes(isolatesTakeSpace: boolean, root: Element = document.body): Box[] {
+export function boxes(root: Element = document.body): Box[] {
   return [...root.querySelectorAll('*')]
     .filter((element) => element.closest(SKIPPED.join(',')) === null)
     .filter((element) => {
@@ -65,8 +52,7 @@ export function boxes(isolatesTakeSpace: boolean, root: Element = document.body)
       const { x, y, width, height } = element.getBoundingClientRect();
       const name = describeElement(element).replace(/「.*/su, '');
       const overhang = padding(element);
-      const isolated = isolatesTakeSpace && hasIsolates(element);
-      return { name, x, y, width, height, isolated, overhang };
+      return { name, x, y, width, height, overhang };
     })
     .filter(({ width, height }) => width > 0 && height > 0);
 }
@@ -78,17 +64,15 @@ const SLACK = 1;
 const show = ({ x, y, width, height }: Box): string =>
   [x, y, width, height].map((v) => +v.toFixed(1)).join(',');
 
-// 带隔离符的元素宽度量不准，只比上下位置和高度，再比靠边的那一侧（居中的比中线）。
 function matches(want: Box, got: Box): boolean {
   const near = (a: number, b: number, extra = got.overhang): boolean =>
     Math.abs(a - b) <= SLACK + extra;
-  if (!near(want.y, got.y, 0) || !near(want.height, got.height, 0)) {
-    return false;
-  }
-  return got.isolated
-    ? near(want.x + want.width, got.x + got.width) ||
-        near(want.x + want.width / 2, got.x + got.width / 2)
-    : near(want.x, got.x) && near(want.width, got.width);
+  return (
+    near(want.y, got.y, 0) &&
+    near(want.height, got.height, 0) &&
+    near(want.x, got.x) &&
+    near(want.width, got.width)
+  );
 }
 
 /** 宽 screen 的屏幕上，rtl 里的每一项应当是 ltr 里同一项左右翻过来。返回对不上的。 */
