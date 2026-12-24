@@ -31,6 +31,8 @@ export function fold(text: string): string {
     text
       .normalize('NFKD')
       .toLowerCase()
+      // 从右往左的文字里常夹着看不见的方向符号。
+      .replaceAll(/\p{Cf}/gu, '')
       .replaceAll(/(?![\u3099\u309A])\p{M}/gu, '')
       .replaceAll(/[ıłđðøħæœßþςةىـ]/g, (letter) => LETTERS[letter] ?? letter)
       .replaceAll(/[ァ-ヶ]/g, (kana) => String.fromCharCode(kana.charCodeAt(0) - 0x60))
@@ -41,26 +43,40 @@ export function fold(text: string): string {
   );
 }
 
+// 德语没法输入变音字母时写成 ae、oe、ue。名字多备一种这样的写法。
+const UMLAUTS: Readonly<Record<string, string>> = { ä: 'ae', ö: 'oe', ü: 'ue' };
+
+function spellings(name: string): string[] {
+  const spelled = name
+    .normalize('NFC')
+    .toLowerCase()
+    .replaceAll(/[äöü]/g, (letter) => UMLAUTS[letter] ?? letter);
+  return [...new Set([fold(name), fold(spelled)])];
+}
+
 // 名字和要找的字有多像，越小越靠前；对不上是 null。
 function rank(name: string, query: string): number | null {
   const joined = name.replaceAll(' ', '');
   const compact = query.replaceAll(' ', '');
-  if (joined.startsWith(compact)) {
+  if (joined === compact) {
     return 0;
   }
-  if (` ${name}`.includes(` ${query}`)) {
+  if (joined.startsWith(compact)) {
     return 1;
+  }
+  if (` ${name}`.includes(` ${query}`)) {
+    return 2;
   }
   // 几个词可以换次序写。
   const found = joined.includes(compact) || query.split(' ').every((word) => name.includes(word));
-  return found ? 2 : null;
+  return found ? 3 : null;
 }
 
 /** 做好一份可以反复查的索引。返回的函数按相像程度排结果，同样像的保持原来的次序。 */
 export function searcher(entries: readonly SearchEntry[]): (query: string) => SearchEntry[] {
   const index = entries.map((entry) => ({
     entry,
-    name: fold(entry[0]),
+    names: spellings(entry[0]),
     english: fold(entry[1]),
   }));
   return (query) => {
@@ -69,10 +85,11 @@ export function searcher(entries: readonly SearchEntry[]): (query: string) => Se
       return [];
     }
     return index
-      .flatMap(({ entry, name, english }) => {
-        const own = rank(name, wanted);
+      .flatMap(({ entry, names, english }) => {
+        const own = names.map((name) => rank(name, wanted) ?? Infinity);
+        // 只有英文名对上的排在名字对上的后面。
         const other = rank(english, wanted);
-        const best = Math.min(own ?? Infinity, other === null ? Infinity : other + 3);
+        const best = Math.min(...own, other === null ? Infinity : other + 4);
         return best === Infinity ? [] : [{ entry, best }];
       })
       .toSorted((a, b) => a.best - b.best)

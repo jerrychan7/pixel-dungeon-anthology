@@ -95,6 +95,36 @@ function keepUnits(body: Html): Html {
   return trustedHtml(String(body).replaceAll(/(\d(?:<\/bdi>)?) (?=\p{L})/gu, '$1&nbsp;'));
 }
 
+// 正文里不属于任何条目的部分（例如一页开头的总则）各自框起来，和条目一样有底色。整页没有条目时
+// 由样式给整个正文加框。
+export function frameLooseText(body: string): string {
+  const parts: { text: string; section: boolean }[] = [];
+  let depth = 0;
+  let from = 0;
+  for (const tag of body.matchAll(/<section\b|<\/section>/g)) {
+    const opening = tag[0] !== '</section>';
+    if (opening && depth === 0) {
+      parts.push({ text: body.slice(from, tag.index), section: false });
+      from = tag.index;
+    }
+    depth += opening ? 1 : -1;
+    if (depth === 0) {
+      const end = tag.index + tag[0].length;
+      parts.push({ text: body.slice(from, end), section: true });
+      from = end;
+    }
+  }
+  if (parts.length === 0) {
+    return body;
+  }
+  parts.push({ text: body.slice(from), section: false });
+  return parts
+    .map(({ text, section }) =>
+      section || text.trim() === '' ? text : `<div class="frame">${text}</div>`,
+    )
+    .join('');
+}
+
 // 页首目录。条目多时先收起来，免得第一屏全是目录。
 function contents(input: ShellInput, label: string): Html | false {
   const { length } = input.contents;
@@ -146,6 +176,8 @@ export function renderPage(input: ShellInput): string {
             data-home="${input.homeUrl}"
             data-none="${own('noResults')}"
             data-count="${own('results')}"
+            data-first="${own('firstResults')}"
+            data-loading="${own('loading')}"
             data-failed="${own('searchFailed')}"
           >
             <input
@@ -157,15 +189,17 @@ export function renderPage(input: ShellInput): string {
               spellcheck="false"
               enterkeyhint="search"
             />
-            <p role="status"></p>
-            <ul class="results"></ul>
+            <div class="panel">
+              <p role="status"></p>
+              <ul class="results"></ul>
+            </div>
           </search>
         </header>
         <nav class="side frame" aria-label="${own('allPages')}">${pageList(input)}</nav>
         <main id="main">
           <h1>${input.title}</h1>
           ${contents(input, label('contents'))}
-          <div class="body">${keepUnits(input.body)}</div>
+          <div class="body">${trustedHtml(frameLooseText(String(keepUnits(input.body))))}</div>
         </main>
         <footer>
           <p>${label('unofficial')}</p>

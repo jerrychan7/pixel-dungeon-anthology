@@ -5,6 +5,7 @@ import { storedCollect, testCategory } from '../core/testing';
 import { layout } from '.';
 import { headingFont } from './fonts';
 import { fold, type SearchEntry, searcher } from './search';
+import { frameLooseText } from './shell';
 
 testCategory(layout);
 
@@ -41,6 +42,24 @@ describe('按名字搜索', () => {
     expect(urls('healing potion')).toEqual(['d']);
     expect(urls('ha')).toEqual(['a', 'b']);
     expect(urls(' - ')).toEqual([]);
+  });
+
+  it('名字完全相同的排在只是开头相同的前面', () => {
+    const swords = searcher([
+      ['Miecz długi', 'Longsword', 'long'],
+      ['Miecz', 'Sword', 'plain'],
+    ]);
+    expect(swords('miecz').map((entry) => entry[2])).toEqual(['plain', 'long']);
+  });
+
+  it('德语变音字母写成 ae、oe、ue 也能找；看不见的方向符号不算', () => {
+    const german = searcher([
+      ['Rüstung', 'Armor', 'armor'],
+      ['سيف', 'Sword', 'sword'],
+    ]);
+    expect(german('ruestung')).toHaveLength(1);
+    expect(german('rustung')).toHaveLength(1);
+    expect(german('\u200Fسيف')).toHaveLength(1);
   });
 });
 
@@ -80,6 +99,14 @@ describe('页面外壳', () => {
     const example = pages.find((one) => one.path.includes('/example/'))?.html ?? '';
     // 示例页有一句「Blocks 0 to 1 damage per hit」，两个数后面各跟一个词。
     expect(example).toContain('Blocks 0&nbsp;to 1&nbsp;damage');
+  });
+
+  it('条目之外的内容各自加框，条目本身和没有条目的页面不动', () => {
+    const section = '<section id="a"><section></section></section>';
+    expect(frameLooseText(`<p>x</p>${section} <table></table>`)).toBe(
+      `<div class="frame"><p>x</p></div>${section}<div class="frame"> <table></table></div>`,
+    );
+    expect(frameLooseText('<p>x</p>')).toBe('<p>x</p>');
   });
 
   it('标题字体每种语言一个，希伯来语 9 像素，阿拉伯语 10 像素', () => {

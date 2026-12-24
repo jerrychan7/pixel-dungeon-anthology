@@ -9,6 +9,11 @@ export const draft = {
   search: { en: 'Search by name', 'zh-Hans': '按名字搜索' },
   noResults: { en: 'Nothing found.', 'zh-Hans': '没有找到。' },
   results: { en: 'Results: {n}', 'zh-Hans': '找到 {n} 项' },
+  firstResults: {
+    en: 'Results: {n}. Showing the first {shown}.',
+    'zh-Hans': '找到 {n} 项，只列出前 {shown} 项。',
+  },
+  loading: { en: 'Loading…', 'zh-Hans': '正在载入…' },
   searchFailed: {
     en: 'Search could not be loaded. Try again.',
     'zh-Hans': '搜索数据没有载入，请再试一次。',
