@@ -111,8 +111,8 @@ describe('页面外壳', () => {
     const combat = page('wiki/original/mechanics/combat/index.html');
     expect(combat).toContain('<li data-level="2"><a href="#attack-order">');
     expect(combat).toContain('<details open>');
-    const potions = page('wiki/original/potions/index.html');
-    expect(potions).not.toContain('<details open>');
+    const weapons = page('wiki/original/weapons/index.html');
+    expect(weapons).not.toContain('<details open>');
   });
 
   it('条目之外的内容各自加框，条目本身和没有条目的页面不动', () => {
