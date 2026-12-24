@@ -1,6 +1,7 @@
 // 页面上说的每种鉴定办法和次数，用固定种子另做一遍和规则代码比。
 
-import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { beforeAll, describe, expect, it } from 'vitest';
 import { RingOfMending } from '@logic/items/rings/RingOfMending';
 import { RingOfAccuracy } from '@logic/items/rings/RingOfAccuracy';
 import { PotionOfPurity } from '@logic/items/potions/PotionOfPurity';
@@ -12,7 +13,14 @@ import { Statue } from '@logic/actors/mobs/Statue';
 import { Weapon } from '@logic/items/weapon/Weapon';
 import { ShortSword } from '@logic/items/weapon/melee/ShortSword';
 import { ClothArmor } from '@logic/items/armor/ClothArmor';
+import { Bones } from '@logic/Bones';
+import { registerAll, storedClasses } from '@logic/register-all';
+import { registerStored } from '@logic/testing/register-stored';
+import { Item } from '@logic/items/Item';
+import { Dart } from '@logic/items/weapon/missiles/Dart';
+import { GhostQuest } from '@logic/actors/mobs/npcs/Ghost';
 import { cellAt } from '../../core/measure';
+import { markdownProblems } from '../../core/markdown';
 import { seededRandom, withRandom } from '../../core/random';
 import { openScene } from '../../core/scene';
 import { testCategory } from '../../core/testing';
@@ -22,6 +30,14 @@ import { identification } from '.';
 testCategory(identification);
 
 const data = collect();
+
+describe('正文', () => {
+  it('两种语言的占位符和锚点一致，依据的规则文件没改过', () => {
+    const source = (language: string): string =>
+      readFileSync(new URL(`./${language}.md`, import.meta.url), 'utf8');
+    expect(markdownProblems({ en: source('en'), 'zh-Hans': source('zh-Hans') })).toEqual([]);
+  });
+});
 
 describe('找到的物品', () => {
   it.each([
@@ -93,5 +109,66 @@ describe('鉴定', () => {
     ring.activate(hero);
     expect(hero.attackSkill(null)).toBeCloseTo(1000 / 1.4 ** 2, -1);
     expect(data.degraded.accuracy).toBeCloseTo(1 / 1.4 ** 2, 2);
+  });
+});
+
+describe('任务奖励已鉴定', () => {
+  it('幽灵造出来的武器和护甲', () => {
+    // 找出生格子要有看不见的地方，整层看得见会一直循环。
+    const { level } = openScene({ depth: 4, visible: false });
+    GhostQuest.reset();
+    // 场面的关卡不是 RegularLevel，这个方法只用到找出生格子和放怪物。
+    const spawn: unknown = Reflect.get(GhostQuest, 'spawn');
+    if (typeof spawn !== 'function') {
+      throw new TypeError('没有 spawn。');
+    }
+    Reflect.apply(spawn, GhostQuest, [level]);
+    for (const name of ['weapon', 'armor']) {
+      const reward: unknown = Reflect.get(GhostQuest, name);
+      expect(reward instanceof Item && reward.isIdentified()).toBe(true);
+    }
+  });
+});
+
+describe('遗骨', () => {
+  // 遗骨写进文件，要先登记类的编号。
+  beforeAll(() => {
+    registerAll();
+    registerStored(storedClasses());
+  });
+
+  it('装备带诅咒、等级未知，上限按层数', () => {
+    const { times, per, plus } = data.bones;
+    for (let depth = 1; depth <= 26; depth += 1) {
+      const { hero } = openScene({ depth });
+      hero.belongings.weapon = new ShortSword().upgradeBy(30);
+      hero.belongings.armor = new ClothArmor().upgradeBy(30);
+      hero.belongings.ring1 = new RingOfMending().upgradeBy(30);
+      hero.belongings.ring2 = new RingOfMending().upgradeBy(30);
+      Bones.leave();
+      const found = Bones.get();
+      expect([found?.cursed, found?.cursedKnown, found?.levelKnown]).toEqual([true, true, false]);
+      expect(found?.level()).toBe(Math.trunc(((depth - plus) * times) / per) + plus);
+    }
+  });
+
+  it('可堆叠的投掷武器不带诅咒', () => {
+    const { hero } = openScene();
+    hero.belongings.weapon = new Dart();
+    hero.belongings.armor = null;
+    hero.belongings.ring1 = null;
+    hero.belongings.ring2 = null;
+    let checked = 0;
+    for (let seed = 1; seed <= 40; seed += 1) {
+      withRandom(seededRandom(seed), () => {
+        Bones.leave();
+      });
+      const found = Bones.get();
+      if (found instanceof Dart) {
+        expect(found.cursed).toBe(false);
+        checked += 1;
+      }
+    }
+    expect(checked).toBeGreaterThan(0);
   });
 });

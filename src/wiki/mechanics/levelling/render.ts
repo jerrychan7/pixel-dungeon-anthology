@@ -16,7 +16,9 @@ import {
 import { renderMarkdown, type Values } from '../../core/markdown';
 import { type Levelling } from './collect';
 
-const signed = (value: number): Html => ltr(value > 0 ? `+${value}` : String(value));
+const signed = (value: number): Html =>
+  ltr(value > 0 ? `+${value}` : String(value).replace('-', '−'));
+const separator = (ctx: RenderContext): string => (ctx.language === 'zh-Hans' ? '、' : ', ');
 
 function source(language: string): string {
   return readFileSync(new URL(`./${language}.md`, import.meta.url), 'utf8');
@@ -44,7 +46,9 @@ function tables(data: Levelling, ctx: RenderContext): Readonly<Record<string, Ht
     ),
     xp: table(
       [t('level'), t('need'), t('total')],
-      hero.levels.map(({ level, need, total }) => [ltr(level), ltr(need), ltr(total)]),
+      hero.levels
+        .filter(({ level }) => level <= 10 || level % 5 === 0)
+        .map(({ level, need, total }) => [ltr(level), ltr(need), ltr(total)]),
     ),
     awareness: table(
       [t('level'), t('awarenessRogue'), t('awarenessOther')],
@@ -124,7 +128,7 @@ function tables(data: Levelling, ctx: RenderContext): Readonly<Record<string, Ht
         t('rings'),
       ],
       data.durability.map(({ level, weapon, boomerang, armor, wand, ring }) => [
-        signed(level),
+        level === data.durabilityFloor ? t('atLeast', { level: ltr(level) }) : signed(level),
         uses(weapon),
         uses(boomerang),
         uses(armor),
@@ -154,11 +158,25 @@ function values(data: Levelling, ctx: RenderContext): Values {
     'gain.defense': hero.gain.defense,
     'start.attack': hero.start.attack,
     'start.defense': hero.start.defense,
+    'awareness.first': hero.awareness[0]?.level ?? 0,
     'awareness.last': hero.awareness.at(-1)?.level ?? 0,
+    'combo.turn': 1,
+    'combo.last': subclasses.gladiator.find(({ window }) => window < 1)?.hit ?? 0,
+    'combo.window': subclasses.gladiator.find(({ window }) => window < 1)?.window ?? 0,
+    'combo.rows': subclasses.gladiator.length,
+    'battlemage.empty': subclasses.battlemage.empty.extra,
+    'durability.floor': data.durabilityFloor,
+    'reforge.turns': data.turns.reforge,
+    'merge.turns': data.turns.merge,
+    'disenchant.turns': data.turns.disenchant,
+    ankh: ctx.link('items.Ankh'),
+    shortSword: ctx.link('items.weapon.melee.ShortSword'),
+    boomerang: ctx.link('items.weapon.missiles.Boomerang'),
+    magicMissile: ctx.link('items.wands.WandOfMagicMissile'),
     'loot.margin': lootMargin,
     // 丢附魔的公式里减掉的那个数：这一级起丢失的概率是零。
     'loss.one': data.loss.findLast(({ weapon }) => weapon === 0)?.level ?? 0,
-    none: toHtml(data.mobs.none.flatMap((id, i) => [i === 0 ? '' : ', ', ctx.link(id)])),
+    none: toHtml(data.mobs.none.flatMap((id, i) => [i === 0 ? '' : separator(ctx), ctx.link(id)])),
     'tome.turns': tome.turns,
     'tome.depth': tome.depth,
     'fury.health': percent(berserker.fury),
@@ -176,7 +194,9 @@ function values(data: Levelling, ctx: RenderContext): Values {
     tengu: ctx.link('actors.mobs.Tengu'),
     tomeItem: ctx.link('items.TomeOfMastery'),
     blacksmith: ctx.link('actors.mobs.npcs.Blacksmith'),
-    notUpgradable: toHtml(data.upgrade.not.flatMap((id, i) => [i === 0 ? '' : ', ', ctx.link(id)])),
+    notUpgradable: toHtml(
+      data.upgrade.not.flatMap((id, i) => [i === 0 ? '' : separator(ctx), ctx.link(id)]),
+    ),
     upgradeScroll: ctx.link('items.scrolls.ScrollOfUpgrade'),
     enchantScroll: ctx.link('items.scrolls.ScrollOfEnchantment'),
     removeCurse: ctx.link('items.scrolls.ScrollOfRemoveCurse'),

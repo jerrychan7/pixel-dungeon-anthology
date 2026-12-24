@@ -20,10 +20,11 @@ import { ScaleArmor } from '@logic/items/armor/ScaleArmor';
 import { Dewdrop } from '@logic/items/Dewdrop';
 import { Gold } from '@logic/items/Gold';
 import { PlantSeed } from '@logic/plants/Plant';
-import type { Item } from '@logic/items/Item';
+import { Item } from '@logic/items/Item';
 import { RingOfAccuracy } from '@logic/items/rings/RingOfAccuracy';
 import { TomeOfMastery } from '@logic/items/TomeOfMastery';
 import { Wand } from '@logic/items/wands/Wand';
+import { WandOfMagicMissile } from '@logic/items/wands/WandOfMagicMissile';
 import { WandOfFirebolt } from '@logic/items/wands/WandOfFirebolt';
 import { Glaive } from '@logic/items/weapon/melee/Glaive';
 import { Sword } from '@logic/items/weapon/melee/Sword';
@@ -465,9 +466,20 @@ export const WEARING = {
   ring: () => new RingOfAccuracy(),
 } as const;
 
-function durability() {
+// 从这一级起，再高能用的次数也不变。
+function durabilityFloor(): number {
   openScene();
-  return [1, 2, 3, 4, 5].map((level) => ({
+  const uses = (level: number): number | null => usesToBreak(upgradeTo(WEARING.weapon(), level));
+  let level = 1;
+  while (uses(level) !== uses(level + 1)) {
+    level += 1;
+  }
+  return level;
+}
+
+function durability(floor: number) {
+  openScene();
+  return [1, 2, 3, 4, 5, floor].map((level) => ({
     level,
     weapon: usesToBreak(upgradeTo(WEARING.weapon(), level)),
     boomerang: usesToBreak(upgradeTo(WEARING.boomerang(), level)),
@@ -475,6 +487,21 @@ function durability() {
     wand: usesToBreak(upgradeTo(WEARING.wand(), level)),
     ring: usesToBreak(upgradeTo(WEARING.ring(), level)),
   }));
+}
+
+/** 短剑重铸、合并法杖、分解魔弹法杖各花几回合。 */
+function otherUpgradeTurns() {
+  const spent = (act: (hero: Hero) => void): number => {
+    const { hero } = openScene();
+    Reflect.set(Item, 'curUser', hero);
+    act(hero);
+    return round(hero.cooldown());
+  };
+  return {
+    reforge: spent(() => call(new ShortSword().upgradeBy(1), 'onSelect', [new Spear()])),
+    merge: spent(() => call(new WandOfFirebolt(), 'mergeInto', [new WandOfFirebolt()])),
+    disenchant: spent(() => call(WandOfMagicMissile, 'disenchantInto', [new WandOfFirebolt()])),
+  };
 }
 
 // 强化一把带附魔的武器或一件带刻印的护甲时还保得住的机会。
@@ -514,13 +541,16 @@ function keepChance(kind: 'weapon' | 'armor', level: number): number {
 export const LOSS_LEVELS: readonly number[] = [-1, 0, 1, 2, 3, 4, 5];
 
 export function collect() {
+  const floor = durabilityFloor();
   return {
     hero: heroTable(),
     mobs: mobTable(),
     lootMargin: lootMargin(),
     subclasses: subclasses(),
     upgrade: perUpgrade(),
-    durability: durability(),
+    durabilityFloor: floor,
+    durability: durability(floor),
+    turns: otherUpgradeTurns(),
     loss: LOSS_LEVELS.map((level) => ({
       level,
       weapon: round(1 - keepChance('weapon', level)),

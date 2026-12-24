@@ -674,6 +674,7 @@
       "items.rings.RingOfThorns"
     ]
   },
+  "durabilityFloor": 15,
   "durability": [
     {
       "level": 1,
@@ -714,8 +715,21 @@
       "armor": 66,
       "wand": 66,
       "ring": 1100
+    },
+    {
+      "level": 15,
+      "weapon": 5,
+      "boomerang": 8,
+      "armor": 6,
+      "wand": 6,
+      "ring": 100
     }
   ],
+  "turns": {
+    "reforge": 2,
+    "merge": 2,
+    "disenchant": 2
+  },
   "loss": [
     {
       "level": -1,

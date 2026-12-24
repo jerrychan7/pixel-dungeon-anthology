@@ -1,6 +1,10 @@
 // 页面上的公式和数，和规则代码用固定种子跑很多次的结果比。
 
-import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { describe, expect, it, vi } from 'vitest';
+import { Badges } from '@logic/Badges';
+import { Tengu } from '@logic/actors/mobs/Tengu';
+import { TomeOfMastery } from '@logic/items/TomeOfMastery';
 import { Buff } from '@logic/actors/buffs/Buff';
 import { Combo } from '@logic/actors/buffs/Combo';
 import { Hunger } from '@logic/actors/buffs/Hunger';
@@ -10,11 +14,15 @@ import { ClothArmor } from '@logic/items/armor/ClothArmor';
 import { Item } from '@logic/items/Item';
 import { ScrollOfUpgrade } from '@logic/items/scrolls/ScrollOfUpgrade';
 import { WandOfFirebolt } from '@logic/items/wands/WandOfFirebolt';
+import { WandOfMagicMissile } from '@logic/items/wands/WandOfMagicMissile';
+import { Blacksmith } from '@logic/actors/mobs/npcs/Blacksmith';
 import { ShortSword } from '@logic/items/weapon/melee/ShortSword';
+import { Spear } from '@logic/items/weapon/melee/Spear';
 import { objectOf } from '../../core/game';
-import { putTarget } from '../../core/measure';
+import { cellAt, putTarget } from '../../core/measure';
+import { markdownProblems } from '../../core/markdown';
 import { seededRandom, withRandom } from '../../core/random';
-import { openScene } from '../../core/scene';
+import { openScene, place } from '../../core/scene';
 import { testCategory } from '../../core/testing';
 import { ARMORS, collect, MELEE, usesToBreak, WEARING } from './collect';
 import { levelling } from '.';
@@ -23,6 +31,14 @@ testCategory(levelling);
 
 const data = collect();
 const random = seededRandom(7);
+
+describe('正文', () => {
+  it('两种语言的占位符和锚点一致，依据的规则文件没改过', () => {
+    const source = (language: string): string =>
+      readFileSync(new URL(`./${language}.md`, import.meta.url), 'utf8');
+    expect(markdownProblems({ en: source('en'), 'zh-Hans': source('zh-Hans') })).toEqual([]);
+  });
+});
 
 describe('经验', () => {
   it('升下一级要 5 + 5 × L，多出的留着', () => {
@@ -136,10 +152,11 @@ describe('丢附魔', () => {
 });
 
 describe('耐久', () => {
-  it('能用的次数是系数 × (16 − 等级)，零级和一级戒指不会坏', () => {
+  it('能用的次数是系数 × (16 − 等级)，高到一定等级不再减少，零级和一级戒指不会坏', () => {
     openScene();
-    for (let level = 0; level <= 12; level += 1) {
-      const left = 16 - level;
+    expect(data.durabilityFloor).toBe(15);
+    for (let level = 0; level <= 25; level += 1) {
+      const left = Math.max(16 - level, 1);
       for (const [kind, k] of [
         ['weapon', 5],
         ['boomerang', 8],
@@ -199,5 +216,92 @@ describe('其余子职业', () => {
     expect(data.subclasses.warden.bark).toBeCloseTo(1 / 3, 3);
     expect(data.subclasses.warden.seed).toBeCloseTo(0.2);
     expect(data.subclasses.warden.dew).toBeCloseTo(0.2);
+  });
+});
+
+describe('别的加等级办法', () => {
+  const run = (target: object, name: string, args: unknown[]): void => {
+    const method: unknown = Reflect.get(target, name);
+    if (typeof method !== 'function') {
+      throw new TypeError(name);
+    }
+    Reflect.apply(method, target, args);
+  };
+  const start = () => {
+    const { hero } = openScene();
+    Reflect.set(Item, 'curUser', hero);
+    return hero;
+  };
+
+  it('短剑重铸保留附魔、解除诅咒', () => {
+    for (let seed = 1; seed <= 50; seed += 1) {
+      start();
+      const target = new Spear().upgradeBy(5).enchant();
+      target.cursed = true;
+      withRandom(seededRandom(seed), () => {
+        run(new ShortSword().upgradeBy(1), 'onSelect', [target]);
+      });
+      expect([target.level(), target.isEnchanted(), target.cursed]).toEqual([6, true, false]);
+    }
+  });
+
+  it('合并出的法杖是较高的一根再加一级，没有诅咒', () => {
+    start();
+    const from = new WandOfFirebolt().upgradeBy(3);
+    const into = new WandOfFirebolt().upgradeBy(1);
+    into.cursed = true;
+    run(from, 'mergeInto', [into]);
+    expect([into.level(), into.cursed]).toEqual([4, false]);
+  });
+
+  it('分解魔弹法杖给选中的法杖加一级，解除诅咒', () => {
+    start();
+    const wand = new WandOfFirebolt();
+    wand.cursed = true;
+    run(WandOfMagicMissile, 'disenchantInto', [wand]);
+    expect([wand.level(), wand.cursed]).toEqual([1, false]);
+  });
+
+  it('铁匠只收鉴定过、没诅咒、不低于零级的两件同样物品', () => {
+    openScene();
+    const pair = () => [new ShortSword().identify(), new ShortSword().identify()] as const;
+    const [a, b] = pair();
+    expect(Blacksmith.verify(a, b)).toBeNull();
+    expect(Blacksmith.verify(new ShortSword(), b)).not.toBeNull();
+    a.cursed = true;
+    expect(Blacksmith.verify(a, b)).not.toBeNull();
+    const [c, d] = pair();
+    c.degrade();
+    expect(Blacksmith.verify(c, d)).not.toBeNull();
+  });
+});
+
+describe('经验清零', () => {
+  it('复活后当前等级的经验没有了', () => {
+    const { hero } = openScene();
+    hero.earnExp(3);
+    hero.resurrect(1);
+    expect(hero.exp).toBe(0);
+  });
+});
+
+describe('天狗掉书', () => {
+  it('没有精通徽章，或者已经有子职业时掉', () => {
+    const drops = (unlocked: boolean, subClass: 'NONE' | 'SNIPER'): boolean => {
+      const scene = openScene({ depth: 10, visible: false });
+      const { hero, level } = scene;
+      hero.subClass = subClass;
+      const spy = vi.spyOn(Badges, 'isUnlocked').mockReturnValue(unlocked);
+      const tengu = new Tengu();
+      const cell = cellAt(scene, 2);
+      place(tengu, cell);
+      tengu.die(null);
+      spy.mockRestore();
+      const heap = level.heaps.get(cell);
+      return heap !== null && heap.items.some((item) => item instanceof TomeOfMastery);
+    };
+    expect(drops(false, 'NONE')).toBe(true);
+    expect(drops(true, 'SNIPER')).toBe(true);
+    expect(drops(true, 'NONE')).toBe(false);
   });
 });

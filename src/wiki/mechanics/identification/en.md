@@ -1,4 +1,5 @@
-## What is unknown at first
+## What is unknown at first {#unknown}
+<!-- rules: logic/items/Item.ts logic/items/potions/Potion.ts logic/items/scrolls/Scroll.ts logic/items/wands/Wand.ts logic/items/rings/Ring.ts logic/actors/hero/init-hero.ts | digest: 07ab42fbf794 -->
 
 Each new game shuffles the looks: potion colours, scroll runes, wand woods and ring gems. Until you identify a kind you only see its look. Once you learn the kind of one item, you know that kind everywhere.
 
@@ -11,29 +12,34 @@ Each new game shuffles the looks: potion colours, scroll runes, wand woods and r
 
 The last unknown kind identifies itself: after {potions.after} of the {potions.kinds} potions, {scrolls.after} of the {scrolls.kinds} scrolls, {wands.after} of the {wands.kinds} wands or {rings.after} of the {rings.kinds} rings.
 
-## Potions
+## Potions {#potions}
+<!-- rules: logic/items/potions/Potion.ts logic/items/potions/PotionOfToxicGas.ts logic/items/potions/PotionOfLiquidFlame.ts logic/items/potions/PotionOfParalyticGas.ts logic/items/potions/PotionOfFrost.ts logic/items/potions/PotionOfPurity.ts | digest: cb686e358bbd -->
 
 Drinking any potion identifies it. Throwing it identifies only some:
 
 {table.throwing}
 
-## Scrolls
+## Scrolls {#scrolls}
+<!-- rules: logic/items/scrolls/Scroll.ts logic/items/scrolls/InventoryScroll.ts logic/items/scrolls/ScrollOfMirrorImage.ts | digest: 24155b6e2c67 -->
 
-Reading a scroll identifies it, except the {mirrorImage} when there is no room for any image. A scroll that asks you to pick an item is identified as soon as you read it; if you then pick nothing, it is still used up.
+Reading a scroll identifies it, except the {mirrorImage} when there is no room for any image. A scroll that asks you to pick an item is identified as soon as you read it. If this reading is what identified it and you pick nothing, you are asked to confirm: the scroll is then used up, or you go back and pick. If you already knew the kind, cancelling returns the scroll to your backpack.
 
-## Wands
+## Wands {#wands}
+<!-- rules: logic/items/wands/Wand.ts | digest: 06cdc92ef12a -->
 
 - The first zap shows which kind it is.
 - Zapping a wand with no charges left also shows its level.
 - After {wand.uses} zaps that use a charge, everything about that wand is known.
 
-## Rings
+## Rings {#rings}
+<!-- rules: logic/items/rings/Ring.ts logic/items/EquipableItem.ts | digest: 460797850c64 -->
 
 - Putting a ring on shows whether it is cursed.
 - A rogue learns its kind at once.
 - After {ring.turns} turns of being worn everything about that ring is known.
 
-## Weapons and armor
+## Weapons and armor {#weapons-armor}
+<!-- rules: logic/items/weapon/Weapon.ts logic/items/armor/Armor.ts | digest: 6c53d538a322 -->
 
 - Equipping shows whether it is cursed.
 - A weapon shows its level after {weapon.hits} hits that land.
@@ -41,28 +47,32 @@ Reading a scroll identifies it, except the {mirrorImage} when there is no room f
 
 The count belongs to the item and is kept when you take it off.
 
-## Other ways
+## Other ways {#other-ways}
+<!-- rules: logic/items/scrolls/ScrollOfIdentify.ts logic/items/scrolls/ScrollOfUpgrade.ts logic/actors/blobs/WaterOfAwareness.ts logic/actors/blobs/WellWater.ts logic/levels/painters/ShopPainter.ts logic/actors/mobs/npcs/Ghost.ts logic/actors/mobs/npcs/Wandmaker.ts logic/actors/mobs/npcs/Imp.ts logic/actors/mobs/Statue.ts | digest: 6157e4775bf9 -->
 
 - {identifyScroll} makes everything about one item known.
 - The {wellOfAwareness} works once. Drinking from it identifies everything you wear, and shows only the curses of what you carry. Throwing an item in identifies that item instead.
 - {upgradeScroll} shows that the item is not cursed, but not its level. On a broken item it only repairs.
 - Already identified: weapons and armor sold in shops, the quest rewards of the {ghost}, the {wandmaker} and the {imp}, and the weapon a {statue} drops.
 
-## Levels of found items
+## Levels of found items {#found-levels}
+<!-- rules: logic/items/Item.ts logic/items/weapon/Weapon.ts logic/items/armor/Armor.ts logic/items/rings/Ring.ts logic/items/wands/Wand.ts logic/items/Generator.ts logic/levels/painters/RatKingPainter.ts logic/items/rings/RingOfHaggler.ts logic/items/rings/RingOfThorns.ts logic/actors/mobs/npcs/Imp.ts | digest: d615e6f04c7d -->
 
-An item generated at random can be above or below the normal level. For weapons, armor and rings, a level below zero from this roll comes with a curse. Wands are never below zero. The {ratKing} keeps weapons and armor that can be below zero without a curse.
+An item generated at random can be above or below the normal level. For weapons, armor and rings, a level below zero from this roll comes with a curse. Wands are never below zero. The {ratKing} keeps weapons and armor that can be below zero without a curse. Randomly dropped weapons and armor are made in pairs and the one whose strength requirement fits better is kept; the table gives the chances for a single item. The {haggler} and the {thorns} are fully identified when picked up; found ones are always +{ring.fixed} (the one from the {imp} is higher).
 
 {table.found}
 
-## Cursed items
+## Cursed items {#cursed}
+<!-- rules: logic/items/Item.ts logic/items/rings/Ring.ts logic/items/scrolls/ScrollOfRemoveCurse.ts logic/items/scrolls/ScrollOfEnchantment.ts logic/items/scrolls/ScrollOfUpgrade.ts logic/items/weapon/melee/ShortSword.ts logic/items/wands/Wand.ts logic/items/wands/WandOfMagicMissile.ts logic/items/bag-mode.ts logic/actors/mobs/npcs/Blacksmith.ts logic/actors/mobs/npcs/Imp.ts logic/actors/blobs/WaterOfHealth.ts logic/actors/hero/Belongings.ts logic/Bones.ts logic/items/Heap.ts logic/actors/mobs/Wraith.ts logic/actors/mobs/npcs/Shopkeeper.ts | digest: 31de8125e175 -->
 
 - A cursed weapon, armor or ring cannot be taken off. You find out when you put it on, or earlier through identification.
 - Once you know it is cursed, it sells for half. It cannot be sold while equipped. The {blacksmith} refuses it.
-- {removeCurse} lifts the curse from everything you wear and from the items in your backpack, but not from items inside other bags. {upgradeScroll} and {enchantScroll} lift it from one item. Drinking from the {wellOfHealth} or being revived by an {ankh} lifts it from what you wear.
-- A piece of equipment left in the remains of a previous hero is cursed. Its level is unknown and cannot be higher than a limit set by the depth. Opening remains that hold a cursed item calls a {wraith}, or takes half your health if there is no room for one.
+- {removeCurse} lifts the curse from everything you wear and from the items in your backpack, but not from items inside other bags. Any upgrade lifts it from the item upgraded: {upgradeScroll}, the weapon chosen in a {shortSword} reforge, the wand left after a merge, or the wand chosen when disenchanting a {magicMissile}. {enchantScroll} lifts it from a melee weapon, the {boomerang} or armor. Drinking from the {wellOfHealth} or being revived by an {ankh} lifts it from what you wear.
+- A piece of equipment left in the remains of a previous hero is cursed, except thrown weapons held in the hand. Its level is unknown and at most (depth − {bones.plus}) × {bones.times} ÷ {bones.per}, rounded down, plus {bones.plus}. Opening remains that hold a cursed item calls a {wraith} on that square; if the square is taken (for example you stand on it), you lose half your current health, rounded down, instead.
 - The {imp} gives a ring that is upgraded and cursed at the same time.
 
-## Negative level
+## Negative level {#negative-level}
+<!-- rules: logic/items/Item.ts logic/items/weapon/melee/MeleeWeapon.ts logic/items/armor/Armor.ts logic/items/rings/Ring.ts logic/items/rings/RingOfAccuracy.ts | digest: 8d48673fea10 -->
 
 A curse and a negative level are separate things: an item can have either without the other. Each level below zero undoes one upgrade.
 

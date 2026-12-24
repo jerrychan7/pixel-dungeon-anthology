@@ -1,4 +1,10 @@
 {
+  "bones": {
+    "times": 3,
+    "per": 5,
+    "plus": 1
+  },
+  "fixedRing": 1,
   "looks": {
     "wands": 12,
     "rings": 12

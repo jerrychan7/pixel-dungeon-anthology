@@ -9,6 +9,7 @@ import { MailArmor } from '@logic/items/armor/MailArmor';
 import { Item } from '@logic/items/Item';
 import { Potion } from '@logic/items/potions/Potion';
 import { RingOfAccuracy } from '@logic/items/rings/RingOfAccuracy';
+import { RingOfHaggler } from '@logic/items/rings/RingOfHaggler';
 import { RingOfMending } from '@logic/items/rings/RingOfMending';
 import { Scroll } from '@logic/items/scrolls/Scroll';
 import { ScrollOfMirrorImage } from '@logic/items/scrolls/ScrollOfMirrorImage';
@@ -336,10 +337,16 @@ function degraded() {
   };
 }
 
+// 遗骨里的装备等级上限是 (层数 − plus) × times ÷ per 向下取整再加 plus。公式写在 Bones 里，
+// 测试逐层和它比。
+const BONES_LIMIT = { times: 3, per: 5, plus: 1 } as const;
+
 export function collect() {
   const potions = idsOn('potions');
   const scrolls = idsOn('scrolls');
   return {
+    bones: BONES_LIMIT,
+    fixedRing: new RingOfHaggler().random().level(),
     looks: { wands: wandLooks.length, rings: ringLooks.length },
     auto: {
       potions: autoKnown('potions'),

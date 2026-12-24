@@ -7,14 +7,16 @@ import { type Html, type HtmlValue, ltr, percent, table, toHtml } from '../../co
 import { renderMarkdown, type Values } from '../../core/markdown';
 import type { Identification } from './collect';
 
-const signed = (value: number): Html => ltr(value > 0 ? `+${value}` : String(value));
+const signed = (value: number): Html =>
+  ltr(value > 0 ? `+${value}` : String(value).replace('-', '−'));
+const separator = (ctx: RenderContext): string => (ctx.language === 'zh-Hans' ? '、' : ', ');
 
 function source(language: string): string {
   return readFileSync(new URL(`./${language}.md`, import.meta.url), 'utf8');
 }
 
 function links(ids: readonly string[], ctx: RenderContext): Html {
-  return toHtml(ids.flatMap((id, i) => [i === 0 ? '' : ', ', ctx.link(id)]));
+  return toHtml(ids.flatMap((id, i) => [i === 0 ? '' : separator(ctx), ctx.link(id)]));
 }
 
 function tables(data: Identification, ctx: RenderContext): Readonly<Record<string, Html>> {
@@ -66,6 +68,13 @@ function values(data: Identification, ctx: RenderContext): Values {
     'rings.after': auto.rings.after,
     'wand.uses': wand.uses,
     'ring.turns': ring.turns,
+    'ring.fixed': data.fixedRing,
+    'bones.times': data.bones.times,
+    'bones.per': data.bones.per,
+    'bones.plus': data.bones.plus,
+    shortSword: ctx.link('items.weapon.melee.ShortSword'),
+    haggler: ctx.link('items.rings.RingOfHaggler'),
+    thorns: ctx.link('items.rings.RingOfThorns'),
     'weapon.hits': gear.weaponHits,
     'armor.hits': gear.armorHits,
     'weapon.tier': degraded.weapon.tier,

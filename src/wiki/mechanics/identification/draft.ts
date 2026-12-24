@@ -6,7 +6,7 @@ export const draft = {
   class: { en: 'Class', 'zh-Hans': '职业' },
   knows: { en: 'Knows at the start', 'zh-Hans': '开局认识' },
   nothing: { en: 'nothing', 'zh-Hans': '什么都不认识' },
-  potion: { en: 'Potion', 'zh-Hans': '药水' },
+  potion: { en: 'Potion', 'zh-Hans': '药剂' },
   thrown: { en: 'Thrown where you can see', 'zh-Hans': '扔在看得见的地方' },
   yes: { en: 'identified', 'zh-Hans': '认出' },
   no: { en: 'stays unknown', 'zh-Hans': '认不出' },
