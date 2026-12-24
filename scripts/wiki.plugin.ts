@@ -2,9 +2,9 @@
 // 页面不经打包工具处理，只有浏览器脚本是一个打包入口，所以这些页面不依赖游戏的脚本、声音和词条。
 // 地址和文件名见 docs/architecture/wiki.md。
 
-import { existsSync, readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { join, relative, resolve } from 'node:path';
+import { join, relative } from 'node:path';
 import type { Plugin, ViteDevServer } from 'vite';
 import { LANGUAGE_CODES } from '../src/shared/languages.ts';
 import { SITE_URL } from '../src/shared/project-url.ts';
@@ -61,6 +61,15 @@ async function headingFont(root: string, loaded: Loaded, file: string): Promise<
   return buildHeadingFont(root, module.headingFont(code), headings);
 }
 
+// 地址里的文件名不能直接拼进路径：带 .. 的地址能读到本机任何文件，经局域网转发时别的设备也能读。
+// 只认图片目录里现在列得出的文件名。
+function originalImage(root: string, name: string): Buffer | null {
+  const directory = join(root, 'assets/original/pixel-dungeon');
+  return name.endsWith('.png') && readdirSync(directory).includes(name)
+    ? readFileSync(join(directory, name))
+    : null;
+}
+
 /** path 是去掉部署根和查询串的地址；返回内容类型和内容，没有这个文件时返回 null。 */
 async function respond(
   server: ViteDevServer,
@@ -91,8 +100,8 @@ async function respond(
     return { type: 'application/json', body: builder.search(search) };
   }
   if (path.startsWith('assets/wiki-')) {
-    const image = join(root, 'assets/original/pixel-dungeon', path.slice('assets/wiki-'.length));
-    return existsSync(image) ? { type: 'image/png', body: readFileSync(image) } : null;
+    const image = originalImage(root, path.slice('assets/wiki-'.length));
+    return image === null ? null : { type: 'image/png', body: image };
   }
   const font = await headingFont(root, loaded, path);
   return font === null ? null : { type: 'font/woff2', body: font };
@@ -148,14 +157,12 @@ function devServer(server: ViteDevServer): void {
 
 export function wiki(): Plugin {
   let root = '';
-  let out = '';
   let script = '';
   let site: SiteModule | null = null;
   return {
     name: 'wiki',
     configResolved(config) {
       ({ root } = config);
-      out = resolve(config.root, config.build.outDir);
     },
     async buildStart() {
       if (this.environment.mode !== 'build') return;
@@ -184,12 +191,8 @@ export function wiki(): Plugin {
     },
     configureServer: devServer,
     configurePreviewServer(server) {
-      server.middlewares.use(
-        slashRedirect(
-          server.config.base,
-          (path) => OWN.test(path) && existsSync(join(out, path, 'index.html')),
-        ),
-      );
+      // 按页面清单认目录，不按请求的地址去查磁盘。
+      server.middlewares.use(slashRedirect(server.config.base, (path) => ROUTES.has(`${path}/`)));
     },
   };
 }

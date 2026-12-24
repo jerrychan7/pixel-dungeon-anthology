@@ -1,8 +1,12 @@
 // 开发服务器按请求生成 wiki；打包后的页面里的地址换成带内容哈希的。生成全部页面由打包那一步跑，
 // 产物由 wiki/built.ts 查。
 
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { request } from 'node:http';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createServer, type ViteDevServer } from 'vite';
+import { createServer, preview, type PreviewServer, type ViteDevServer } from 'vite';
 import { afterAll, beforeAll, describe, expect, test } from 'vitest';
 import { wiki } from './wiki.plugin.ts';
 import { renameAssets } from './wiki/output.ts';
@@ -77,6 +81,99 @@ describe('开发服务器', () => {
       expect([path, (await get(path)).status]).toEqual([path, 404]);
     }
   });
+});
+
+// fetch 发出以前会把 .. 规整掉，这里要把地址原样发出去。
+function raw(port: number, path: string): Promise<{ status: number; body: string }> {
+  return new Promise((done, failed) => {
+    request({ host: '127.0.0.1', port, path }, (response) => {
+      let body = '';
+      response.setEncoding('utf8');
+      response.on('data', (chunk: string) => {
+        body += chunk;
+      });
+      response.on('end', () => {
+        done({ status: response.statusCode ?? 0, body });
+      });
+    })
+      .on('error', failed)
+      .end();
+  });
+}
+
+function portOf(address: unknown): number {
+  if (typeof address !== 'object' || address === null || !('port' in address)) {
+    throw new Error('服务器没有监听到端口。');
+  }
+  return Number(address.port);
+}
+
+// 图片目录往上三级是项目根目录，那里有 package.json。
+const OUTSIDE = [
+  '/assets/wiki-../../../package.json',
+  '/assets/wiki-..%2F..%2F..%2Fpackage.json',
+  '/assets/wiki-%2e%2e/%2e%2e/%2e%2e/package.json',
+  '/assets/wiki-%252e%252e/package.json',
+  '/assets/wiki-..\\..\\..\\package.json',
+  '/assets/wiki-..%5C..%5C..%5Cpackage.json',
+  '/assets/wiki-/etc/passwd',
+  '/assets/wiki-%2Fetc%2Fpasswd',
+  '/assets/wiki-../pixel-dungeon/items.png',
+  '/assets/wiki-../../../node_modules/vite/package.json',
+  '/assets/wiki-',
+  '/assets/wiki-..',
+  '/assets/wiki-items.png%00.json',
+  '/assets/wiki-search-../../../package.json',
+  '/fonts/wiki-../../package.json',
+  '/fonts/wiki-title-../../../package.json',
+  '/wiki/../package.json',
+  '/wiki/original/../../package.json',
+  '/wiki/%2e%2e/package.json',
+];
+
+test('开发服务器不读图片目录以外的文件', { timeout: 120_000 }, async () => {
+  const port = portOf(server.httpServer?.address());
+  expect((await raw(port, '/assets/wiki-items.png')).status).toBe(200);
+  for (const path of OUTSIDE) {
+    const { status, body } = await raw(port, path);
+    // wiki/.. 这类地址由 Vite 自己的处理接手时也不能给出文件。
+    expect([path, body.includes('"devDependencies"'), body.includes('root:')]).toEqual([
+      path,
+      false,
+      false,
+    ]);
+    if (path.startsWith('/assets/wiki-') || path.startsWith('/fonts/wiki-')) {
+      expect([path, status]).toEqual([path, 404]);
+    }
+  }
+});
+
+test('预览服务器只给页面清单里的目录补斜杠，不按地址去查磁盘', async () => {
+  const directory = mkdtempSync(join(tmpdir(), 'pd-wiki-preview-'));
+  let built: PreviewServer | undefined;
+  try {
+    for (const name of ['dist/wiki/original', 'outside']) {
+      mkdirSync(join(directory, name), { recursive: true });
+      writeFileSync(join(directory, name, 'index.html'), name);
+    }
+    built = await preview({
+      root: directory,
+      base: './',
+      appType: 'mpa',
+      configFile: false,
+      logLevel: 'silent',
+      plugins: [wiki()],
+      preview: { port: 0, host: '127.0.0.1' },
+    });
+    const port = portOf(built.httpServer.address());
+    expect((await raw(port, '/wiki/original')).status).toBe(302);
+    for (const path of ['/wiki/../../outside', '/wiki/%2e%2e/%2e%2e/outside']) {
+      expect([path, (await raw(port, path)).status]).not.toEqual([path, 302]);
+    }
+  } finally {
+    await built?.close();
+    rmSync(directory, { recursive: true, force: true });
+  }
 });
 
 test('页面里指到的文件换成带哈希的名字，没生成的文件要报', () => {
