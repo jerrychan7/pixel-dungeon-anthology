@@ -1,4 +1,5 @@
-## How hunger grows
+## How hunger grows {#growth}
+<!-- rules: logic/actors/buffs/Hunger.ts logic/actors/hero/Hero.ts logic/actors/buffs/Shadows.ts logic/actors/blobs/Foliage.ts | digest: 4db0f4fae821 -->
 
 Every hero has a hunger value. It starts at zero, rises by {gain} every {interval} turns and goes down when the hero eats.
 
@@ -9,7 +10,8 @@ Every hero has a hunger value. It starts at zero, rises by {gain} every {interva
 
 For the {rogue} it rises only every {rogue.interval} turns. The table shows the turn on which a new hero reaches each stage. The first rise is on turn zero; counting again after eating down to zero takes at most one interval longer. Under {shadows} (standing in the foliage of the {garden} with no enemy in sight) the interval is {shadows.interval} turns instead of {interval} ({rogue}: {shadows.rogue}).
 
-## What each stage does
+## What each stage does {#stages}
+<!-- rules: logic/actors/buffs/Hunger.ts logic/actors/buffs/Regeneration.ts logic/actors/hero/Hero.ts | digest: 7bb1728ccb21 -->
 
 **Hungry**: a message and an icon, nothing else.
 
@@ -19,7 +21,8 @@ For the {rogue} it rises only every {rogue.interval} turns. The table shows the 
 - Health no longer regenerates, and resting until healthy stops.
 - The {freerunner}'s evasion and speed bonuses are lost.
 
-## Regeneration
+## Regeneration {#regeneration}
+<!-- rules: logic/actors/buffs/Regeneration.ts logic/items/rings/RingOfMending.ts | digest: 18fd78632b19 -->
 
 While not starving and below full health, you regain one health every {regen.interval} turns. The {ringMending} shortens the interval; a cursed or degraded one lengthens it:
 
@@ -34,7 +37,8 @@ While not starving and below full health, you regain one health every {regen.int
 | {mending.6.level} | {mending.6.interval} |
 | {mending.7.level} | {mending.7.interval} |
 
-## What feeds how much
+## What feeds how much {#food}
+<!-- rules: logic/items/food/Food.ts logic/items/food/Pasty.ts logic/items/food/OverpricedRation.ts logic/items/food/MysteryMeat.ts logic/items/food/ChargrilledMeat.ts logic/items/food/FrozenCarpaccio.ts logic/items/Heap.ts | digest: 3bb630493021 -->
 
 Eating takes {eat.turns} turns. The table shows how much the hunger value drops. It cannot go below zero; the rest is wasted. For example, eating a {ration.name} at {meal.before} leaves {meal.after}.
 
@@ -51,7 +55,8 @@ Eating takes {eat.turns} turns. The table shows how much the hunger value drops.
 - {carpaccio.name}: {carpaccio.side} chance of something good (invisibility, bark skin, cure or healing).
 - The {warrior} regains up to {warrior.heal} health with each meal. The {mage} recharges wands by eating.
 
-## Other things that change hunger
+## Other things that change hunger {#other-changes}
+<!-- rules: logic/actors/blobs/WaterOfHealth.ts logic/actors/hero/Hero.ts logic/actors/hero/HeroActions.ts logic/items/quest/Pickaxe.ts logic/items/armor/glyphs/Metabolism.ts | digest: fd8f90053735 -->
 
 - Drinking from a well of health: hunger drops to zero.
 - A {warlock} gaining experience (from a kill or a potion of experience): hunger drops by {warlock.energy} and health is restored (up to {warlock.heal} on floor {warlock.depth}, more on deeper floors).
@@ -61,7 +66,8 @@ Eating takes {eat.turns} turns. The table shows how much the hunger value drops.
 
 The last three add nothing once you are starving, and the glyph does not heal then.
 
-## {ringSatiety}
+## {ringSatiety} {#ring-of-satiety}
+<!-- rules: logic/actors/buffs/Hunger.ts logic/items/rings/RingOfSatiety.ts | digest: 3fa6d66b7594 -->
 
 Each rise is {gain} minus the ring level, and two rings add up. For example a +{satiety.example} ring makes each rise {satiety.exampleGain}. A cursed or degraded ring has a negative level and makes you hungry faster. Higher levels follow the same rule. The table is for heroes other than the {rogue}.
 
@@ -76,7 +82,8 @@ Each rise is {gain} minus the ring level, and two rings add up. For example a +{
 | {satiety.6.level} | {satiety.6.gain} | {satiety.6.hungry} | {satiety.6.starving} |
 | {satiety.7.level} | {satiety.7.gain} | {satiety.7.hungry} | {satiety.7.starving} |
 
-## Where food comes from
+## Where food comes from {#food-sources}
+<!-- rules: logic/actors/hero/init-hero.ts logic/levels/Level.ts logic/levels/RegularLevel.ts logic/levels/LastShopLevel.ts logic/levels/painters/ShopPainter.ts logic/levels/painters/StoragePainter.ts logic/levels/painters/PitPainter.ts content/item-chances.ts logic/Dungeon.ts | digest: 8e78078b837f -->
 
 - Every hero starts with one {ration.name}.
 - Each floor gets one piece of food when it is generated ({floor.ration} {ration.name}, {floor.pasty} {pasty.name}), except these floors: {floors.none}.

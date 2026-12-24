@@ -1,4 +1,5 @@
-## The order of one attack
+## The order of one attack {#attack-order}
+<!-- rules: logic/actors/Char.ts logic/actors/hero/Hero.ts | digest: 1794e02fb039 -->
 
 Melee and thrown attacks both go like this:
 
@@ -11,7 +12,8 @@ Melee and thrown attacks both go like this:
 
 Wands do not roll to hit, and armor does not reduce them.
 
-## Whether you hit
+## Whether you hit {#hit-chance}
+<!-- rules: logic/actors/Char.ts logic/actors/mobs/Eye.ts logic/actors/mobs/Shaman.ts logic/actors/mobs/Warlock.ts logic/actors/mobs/Yog.ts | digest: a3bb5e534337 -->
 
 Each side picks a random number between zero and its own accuracy (or evasion). The attack hits if the attacker's number is not lower than the defender's.
 
@@ -32,7 +34,8 @@ Magic attacks of monsters have the attacker's number {magicFactor}: the gaze of 
 
 The chances to hit and be hit for each monster are on the [monster page](page:monsters).
 
-## Surprise attacks
+## Surprise attacks {#surprise}
+<!-- rules: logic/actors/mobs/Mob.ts logic/actors/mobs/AiState.ts logic/actors/buffs/Paralysis.ts logic/actors/buffs/Frost.ts logic/actors/mobs/Mimic.ts logic/actors/mobs/Wraith.ts logic/actors/mobs/Yog.ts logic/actors/mobs/Swarm.ts logic/actors/mobs/Thief.ts logic/actors/mobs/Bandit.ts | digest: 8fa376bac8e5 -->
 
 If a monster had not noticed you on its last turn, its evasion counts as zero and you always hit. This covers sleeping monsters, monsters that could not see you behind a door or a corner, and attacks made under {invisibility}. Being hit does not make it notice you at once: it has to get its turn first. A monster under {paralysis} or {frost} also has zero evasion. The {mimic} and the {wraith} notice you as soon as they appear.
 
@@ -40,7 +43,8 @@ The {assassinName} deals extra damage to a monster that has not noticed them. Th
 
 {yog} itself always counts as not having noticed you: every attack on it hits.
 
-## Your accuracy and evasion
+## Your accuracy and evasion {#accuracy-evasion}
+<!-- rules: logic/actors/hero/Hero.ts logic/items/weapon/Weapon.ts | digest: 5508dea06ecd -->
 
 A level one hero has {hero.accuracy} accuracy and {hero.evasion} evasion, and gains {level.accuracy} and {level.evasion} with each level. For example, accuracy at level {ex.level} is {ex.levelAccuracy}.
 
@@ -58,7 +62,8 @@ Worked examples:
 - A level {ex.level} hero with a +{ex.ringLevel} ring of accuracy has accuracy {ex.ringAccuracy}.
 - A level one {rogue} with {ex.rogueSpare} strength to spare in armor and a level one ring of evasion has evasion {ex.rogueEvasion}.
 
-## Armor
+## Armor {#armor}
+<!-- rules: logic/actors/Char.ts logic/actors/hero/Hero.ts logic/items/armor/Armor.ts logic/actors/buffs/Barkskin.ts logic/levels/traps/GrippingTrap.ts logic/items/Bomb.ts logic/actors/mobs/Skeleton.ts | digest: 60b1421355f4 -->
 
 Each time you are hit, armor blocks a whole number from zero to its armor value, all equally likely. Armor value = tier × ({armor.tier} + upgrade level, plus {armor.glyph} with a glyph). For example {plate} +{ex.plate.level} with a glyph, tier {ex.plate.tier}, has armor {ex.plate.value}. Broken armor counts as not upgraded. {barkskin} adds to the armor value.
 
@@ -70,7 +75,8 @@ Armor does not block damage that is not a hit: gases, burning, poison, hunger an
 - A {bomb} blast: damage is reduced by a number from zero up to, but not including, the armor value.
 - The blast of a dying {skeleton}: damage is reduced by a number from zero to half the armor value.
 
-## Your damage
+## Your damage {#damage}
+<!-- rules: logic/actors/hero/Hero.ts logic/items/KindOfWeapon.ts logic/items/weapon/Weapon.ts logic/items/weapon/melee/MeleeWeapon.ts logic/items/wands/Wand.ts logic/actors/buffs/Fury.ts logic/actors/buffs/Combo.ts | digest: 82513d7a4173 -->
 
 - Unarmed: always {unarmed.weak} while strength is at most {unarmed.threshold}; at {unarmed.strength} strength it is {unarmed.strong}.
 - With a weapon: between the weapon's minimum and maximum, middle values more often than the ends. See the [weapon page](page:weapons).
@@ -79,7 +85,8 @@ Armor does not block damage that is not a hit: gases, burning, poison, hunger an
 - A {battlemageName} hitting with a wand adds the wand's current charges. When the hit deals damage and the wand is not full, one charge is restored first; a full wand loses extra durability instead. For example a {missileWand} with {mage.charges} charges adds {mage.extra}.
 - A {gladiator} hitting repeatedly with a melee weapon gets extra damage from hit {combo.from} on: first {combo.first} of that hit's damage, then {combo.step} more with each hit. For example {ex.combo.damage} damage on hit {combo.last} adds {ex.combo.extra}. The count starts over when the time to the next hit exceeds this many turns: {combo.window1} after each of the first two hits, {combo.window3} after the third, {combo.window4} after the fourth, {combo.window5} after the fifth, {combo.window6} after the sixth. So with one hit per turn the chain ends at hit {combo.last} ({combo.most} extra); weapons taking more than {combo.window1} turns per hit cannot chain.
 
-## Too little strength
+## Too little strength {#low-strength}
+<!-- rules: logic/actors/hero/Hero.ts logic/items/weapon/Weapon.ts | digest: 5508dea06ecd -->
 
 Count how many points the requirement of an item is above your strength; each point compounds. Weapon and armor are counted separately.
 
@@ -99,7 +106,8 @@ Count how many points the requirement of an item is above your strength; each po
 
 For example, a level one hero two points short has accuracy {ex.shortAccuracy}. Too little strength does not lower weapon damage or armor value.
 
-## Attack speed
+## Attack speed {#attack-speed}
+<!-- rules: logic/actors/Char.ts logic/actors/hero/Hero.ts logic/items/weapon/Weapon.ts logic/items/weapon/missiles/MissileWeapon.ts logic/actors/buffs/Slow.ts logic/actors/buffs/SnipersMark.ts | digest: 493a20012d92 -->
 
 An attack takes the weapon's own time (one turn unarmed, see the [weapon page](page:weapons)), multiplied by:
 

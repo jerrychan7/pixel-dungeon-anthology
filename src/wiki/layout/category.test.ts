@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { LANGUAGE_CODES } from '@shared/languages';
+import { trustedHtml } from '../core/html';
 import { generateSite, type Site } from '../core/site';
 import { storedCollect, testCategory } from '../core/testing';
 import { layout } from '.';
 import { headingFont } from './fonts';
 import { fold, type SearchEntry, searcher } from './search';
-import { frameLooseText } from './shell';
+import { frameLooseText, keepUnits } from './shell';
 
 testCategory(layout);
 
@@ -99,6 +100,19 @@ describe('页面外壳', () => {
     const example = pages.find((one) => one.path.includes('/example/'))?.html ?? '';
     // 示例页有一句「Blocks 0 to 1 damage per hit」，两个数后面各跟一个词。
     expect(example).toContain('Blocks 0&nbsp;to 1&nbsp;damage');
+  });
+
+  it('标签名以数字结尾时，标签里的空格不动', () => {
+    const body = '<h2 id="a" data-sub>1 turn</h2>';
+    expect(String(keepUnits(trustedHtml(body)))).toBe('<h2 id="a" data-sub>1&nbsp;turn</h2>');
+  });
+
+  it('页首目录列出条目和小标题，超过 12 项时先收起来', () => {
+    const combat = page('wiki/original/mechanics/combat/index.html');
+    expect(combat).toContain('<li data-level="2"><a href="#attack-order">');
+    expect(combat).toContain('<details open>');
+    const potions = page('wiki/original/potions/index.html');
+    expect(potions).not.toContain('<details open>');
   });
 
   it('条目之外的内容各自加框，条目本身和没有条目的页面不动', () => {

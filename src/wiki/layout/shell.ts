@@ -90,9 +90,11 @@ function alternateLinks(alternates: ShellInput['alternates']): Html {
 }
 
 // 数和紧跟着的单位不分两行：数后面、词前面的那个空格换成不断行的。填进句子里的数有的套着
-// <bdi>（range、percent、ltr），有的就是文字。
-function keepUnits(body: Html): Html {
-  return trustedHtml(String(body).replaceAll(/(\d(?:<\/bdi>)?) (?=\p{L})/gu, '$1&nbsp;'));
+// <bdi>（range、percent、ltr），有的就是文字。标签里的空格不换，否则 `<h2 id>` 这样的标签会坏掉。
+export function keepUnits(body: Html): Html {
+  return trustedHtml(
+    String(body).replaceAll(/(\d(?:<\/bdi>)?) (?![^<>]*>)(?=\p{L})/gu, '$1&nbsp;'),
+  );
 }
 
 // 正文里不属于任何条目的部分（例如一页开头的总则）各自框起来，和条目一样有底色。整页没有条目时
@@ -125,7 +127,7 @@ export function frameLooseText(body: string): string {
     .join('');
 }
 
-// 页首目录。条目多时先收起来，免得第一屏全是目录。
+// 页首目录：条目和小标题，小标题缩进。超过 12 项时先收起来，免得第一屏全是目录。
 function contents(input: ShellInput, label: string): Html | false {
   const { length } = input.contents;
   return (
@@ -134,7 +136,10 @@ function contents(input: ShellInput, label: string): Html | false {
       <details${trustedHtml(length <= 12 ? ' open' : '')}>
         <summary><span dir="auto">${label}</span> (<bdi>${length}</bdi>)</summary>
         <ul>
-          ${input.contents.map((one) => html`<li><a href="#${one.anchor}">${one.title}</a></li>`)}
+          ${input.contents.map(
+            (one) =>
+              html`<li data-level="${one.level}"><a href="#${one.anchor}">${one.title}</a></li>`,
+          )}
         </ul>
       </details>
     </nav>`

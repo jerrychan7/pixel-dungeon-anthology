@@ -1,4 +1,5 @@
-## 一次攻击按什么次序算
+## 一次攻击按什么次序算 {#attack-order}
+<!-- rules: logic/actors/Char.ts logic/actors/hero/Hero.ts | digest: 1794e02fb039 -->
 
 近战和投掷都按下面的次序：
 
@@ -11,7 +12,8 @@
 
 法杖不掷命中，也不被护甲减伤。
 
-## 能不能打中
+## 能不能打中 {#hit-chance}
+<!-- rules: logic/actors/Char.ts logic/actors/mobs/Eye.ts logic/actors/mobs/Shaman.ts logic/actors/mobs/Warlock.ts logic/actors/mobs/Yog.ts | digest: a3bb5e534337 -->
 
 双方各在零到自己的命中值（或闪避值）之间随机取一个数，攻击方取到的不小于防守方就算打中。
 
@@ -32,7 +34,8 @@
 
 各种怪物打中你和被你打中的概率写在[怪物页](page:monsters)。
 
-## 偷袭
+## 偷袭 {#surprise}
+<!-- rules: logic/actors/mobs/Mob.ts logic/actors/mobs/AiState.ts logic/actors/buffs/Paralysis.ts logic/actors/buffs/Frost.ts logic/actors/mobs/Mimic.ts logic/actors/mobs/Wraith.ts logic/actors/mobs/Yog.ts logic/actors/mobs/Swarm.ts logic/actors/mobs/Thief.ts logic/actors/mobs/Bandit.ts | digest: 8fa376bac8e5 -->
 
 怪物上一次行动时没有发现你，它的闪避值按零算，你必定打中。睡着的、隔着门或拐角看不到你的、你{invisibility}时都是如此。挨打本身不会让它立刻发现你：要等轮到它行动。{paralysis}或{frost}的怪物闪避值也按零算。{mimic}和{wraith}一出现就已经发现了你。
 
@@ -40,7 +43,8 @@
 
 {yog}本体一直算作没发现你：谁打它都必中。
 
-## 你的命中值和闪避值
+## 你的命中值和闪避值 {#accuracy-evasion}
+<!-- rules: logic/actors/hero/Hero.ts logic/items/weapon/Weapon.ts | digest: 5508dea06ecd -->
 
 一级英雄命中值 {hero.accuracy}、闪避值 {hero.evasion}，每升一级分别加 {level.accuracy} 和 {level.evasion}。例如 {ex.level} 级的命中值是 {ex.levelAccuracy}。
 
@@ -58,7 +62,8 @@
 - {ex.level} 级英雄戴 +{ex.ringLevel} 的精准戒指，命中值 {ex.ringAccuracy}。
 - 一级{rogue}的护甲有 {ex.rogueSpare} 点力量富余、戴一级闪避戒指，闪避值 {ex.rogueEvasion}。
 
-## 护甲
+## 护甲 {#armor}
+<!-- rules: logic/actors/Char.ts logic/actors/hero/Hero.ts logic/items/armor/Armor.ts logic/actors/buffs/Barkskin.ts logic/levels/traps/GrippingTrap.ts logic/items/Bomb.ts logic/actors/mobs/Skeleton.ts | digest: 60b1421355f4 -->
 
 每次被打中，护甲挡下零到护甲值之间的一个整数，每个数机会相同。护甲值 = 阶数 ×（{armor.tier} + 强化等级，有刻印再加 {armor.glyph}）。例如 +{ex.plate.level} 带刻印的{plate}，阶数 {ex.plate.tier}，护甲值 {ex.plate.value}。损坏的护甲按没有强化算。{barkskin}再加在护甲值上。
 
@@ -70,7 +75,8 @@
 - {bomb}爆炸：伤害减去零到护甲值之间、但不到护甲值的一个数。
 - {skeleton}死时的爆炸：伤害减去零到护甲值一半之间的一个数。
 
-## 你的伤害
+## 你的伤害 {#damage}
+<!-- rules: logic/actors/hero/Hero.ts logic/items/KindOfWeapon.ts logic/items/weapon/Weapon.ts logic/items/weapon/melee/MeleeWeapon.ts logic/items/wands/Wand.ts logic/actors/buffs/Fury.ts logic/actors/buffs/Combo.ts | digest: 82513d7a4173 -->
 
 - 空手：力量不超过 {unarmed.threshold} 时固定是 {unarmed.weak}；力量 {unarmed.strength} 时是 {unarmed.strong}。
 - 拿武器：在武器的最小和最大伤害之间取值，中间的数出现得多，两端少。数值见[武器页](page:weapons)。
@@ -79,7 +85,8 @@
 - {battlemageName}拿法杖打中时，再加上法杖当前的充能数。打出伤害而充能没满时，先回复一点再计算；已经充满时改为多消耗一点耐久。例如充能 {mage.charges} 点的{missileWand}追加 {mage.extra}。
 - {gladiator}用近战武器连续打中，从第 {combo.from} 下起按本次伤害追加：第一次追加 {combo.first}，往后每下多 {combo.step}。例如第 {combo.last} 下打出 {ex.combo.damage} 点时追加 {ex.combo.extra}。两下之间的间隔超过下面的回合数就重新数起：前两下之后是 {combo.window1}，第三下之后 {combo.window3}，第四下 {combo.window4}，第五下 {combo.window5}，第六下 {combo.window6}，越来越短。所以一回合打一下最多连到第 {combo.last} 下（追加 {combo.most}）；一下超过 {combo.window1} 回合的武器连不起来。
 
-## 力量不够
+## 力量不够 {#low-strength}
+<!-- rules: logic/actors/hero/Hero.ts logic/items/weapon/Weapon.ts | digest: 5508dea06ecd -->
 
 装备要求的力量比你的力量高几点，就按下面两张表算，每差一点连乘一次。武器和护甲分开算。
 
@@ -99,7 +106,8 @@
 
 例如一级英雄差两点力量时命中值是 {ex.shortAccuracy}。力量不够不降低武器伤害和护甲值。
 
-## 出手快慢
+## 出手快慢 {#attack-speed}
+<!-- rules: logic/actors/Char.ts logic/actors/hero/Hero.ts logic/items/weapon/Weapon.ts logic/items/weapon/missiles/MissileWeapon.ts logic/actors/buffs/Slow.ts logic/actors/buffs/SnipersMark.ts | digest: 493a20012d92 -->
 
 一次攻击花的时间是武器自己的耗时（空手是一回合，见[武器页](page:weapons)），再乘上：
 

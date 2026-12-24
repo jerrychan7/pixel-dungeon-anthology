@@ -31,7 +31,7 @@ bdi { white-space: nowrap; }
 ul, ol { padding-inline-start: 1.25rem; }
 img { max-width: 100%; }
 
-h1, h2, h3 {
+h1, h2, h3, h4, h5, h6 {
   font-family: var(--title-font, system-ui), system-ui, sans-serif;
   font-weight: normal;
   font-synthesis: none;
@@ -40,10 +40,11 @@ h1, h2, h3 {
   hyphens: auto;
   margin-block: 0.5rem;
 }
-h1, h2, h3 { font-size: calc(var(--title-size, 12px) * 2); }
+h1, h2, h3, h4, h5, h6 { font-size: calc(var(--title-size, 12px) * 2); }
 h2 { border-block-end: 2px solid var(--edge); }
 /* 小标题和条目名一样大：原版的字再小一倍认不清。用颜色分开。 */
-h3 { color: var(--text); margin-block-start: 1rem; }
+h3, h4, h5, h6 { color: var(--text); margin-block-start: 1rem; }
+h4, h5, h6 { color: var(--muted); }
 
 /* 草稿阶段别的语言页面里夹着英文：每段按它自己的文字决定方向，句号才不会跑到前面。 */
 main p, main li, footer p { unicode-bidi: plaintext; }
@@ -136,6 +137,9 @@ details.menu[open] { flex-basis: 100%; }
 .side ul, .pages-menu ul, .contents ul, .languages { columns: 9.5rem; column-gap: 12px; }
 .side li, .pages-menu li, .contents li, .languages li { break-inside: avoid; }
 .side a, .pages-menu a, .contents a, .languages a { display: block; padding-block: 0.375rem; }
+.contents li[data-level='3'] { padding-inline-start: 1rem; }
+.contents li[data-level='4'] { padding-inline-start: 2rem; }
+.contents li[data-level='5'], .contents li[data-level='6'] { padding-inline-start: 3rem; }
 [aria-current='page'] { color: var(--title); font-weight: bold; text-decoration: none; }
 
 search { position: relative; flex: 1 1 100%; margin-block: 4px; }
