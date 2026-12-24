@@ -16,10 +16,7 @@ import { Dungeon } from '@logic/Dungeon';
 import type { Heap } from '@logic/items/Heap';
 import { HeapType } from '@logic/items/HeapType';
 import { Item } from '@logic/items/Item';
-import { Armor } from '@logic/items/armor/Armor';
-import { ClothArmor } from '@logic/items/armor/ClothArmor';
 import { InventoryScroll } from '@logic/items/scrolls/InventoryScroll';
-import { Weapon } from '@logic/items/weapon/Weapon';
 import { Food } from '@logic/items/food/Food';
 import { Scroll } from '@logic/items/scrolls/Scroll';
 import { ScrollOfWipeOut } from '@logic/items/scrolls/ScrollOfWipeOut';
@@ -30,7 +27,7 @@ import { buffsOn, putTarget } from '../core/measure';
 import { seededRandom, withRandom } from '../core/random';
 import { openScene, place, settle, type Scene } from '../core/scene';
 import type { EntryId, Range } from '../core/types';
-import { bounds, chanceThat, walk } from '../core/walk';
+import { bounds, walk } from '../core/walk';
 import { extremes, prices } from './potions';
 
 /** 不同卷轴多出来的字段。没有这种效果的卷轴没有对应的字段。 */
@@ -42,11 +39,6 @@ export interface ScrollData {
   readonly immune?: readonly EntryId[];
   readonly resists?: readonly EntryId[];
   readonly turns?: number | null;
-  readonly erases?: readonly {
-    readonly level: number;
-    readonly weapon: number;
-    readonly armor: number;
-  }[];
   readonly picksItem: boolean;
   readonly damage?: readonly { readonly health: number; readonly damage: Range }[];
   readonly blindHero?: Range;
@@ -311,44 +303,6 @@ function upgrade() {
   return sword.level() - before;
 }
 
-function toLevel(item: Item, level: number): void {
-  while (item.level() < level) {
-    item.upgrade();
-  }
-  while (item.level() > level) {
-    item.degrade();
-  }
-}
-
-/** 强化前是某一级的带附魔武器、带刻印护甲，强化一次后丢掉它的概率。 */
-function erases() {
-  const lost = (level: number, make: () => Weapon | Armor): number => {
-    const made = walk(
-      () => {
-        const scene = openScene();
-        const item = make();
-        toLevel(item, level);
-        if (item instanceof Weapon) {
-          item.enchant();
-        } else {
-          item.inscribe();
-        }
-        return { scene, item };
-      },
-      ({ scene, item }) => {
-        upgradeOnce(scene, item);
-        return item instanceof Weapon ? !item.isEnchanted() : item.glyph === null;
-      },
-    );
-    return Math.round(chanceThat(made, (hit) => hit) * 1e4) / 1e4;
-  };
-  return [-3, -2, -1, 0, 1, 2, 3, 4, 5].map((level) => ({
-    level,
-    weapon: lost(level, () => new ShortSword()),
-    armor: lost(level, () => new ClothArmor()),
-  }));
-}
-
 /** 读了要先选一件物品的卷轴。 */
 function picksItem(id: string): boolean {
   openScene();
@@ -371,7 +325,7 @@ export function collectScrolls(): Record<string, ScrollData> {
     'items.scrolls.ScrollOfLullaby': lullaby(),
     'items.scrolls.ScrollOfPsionicBlast': psionic(),
     'items.scrolls.ScrollOfMirrorImage': mirror(),
-    'items.scrolls.ScrollOfUpgrade': { levels: upgrade(), erases: erases() },
+    'items.scrolls.ScrollOfUpgrade': { levels: upgrade() },
     [WIPE_OUT]: { ...wipeOut(), burnChance: wipeOutBurns(), skeletonBlast: skeletonBlast() },
   };
   return Object.fromEntries(

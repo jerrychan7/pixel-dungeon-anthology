@@ -74,11 +74,6 @@ export const draft = {
     'zh-Hans': '在这种房间里献祭足够多的生物后给的奖励：{room}',
     rules: rules('e37c99392aae', 'logic/actors/blobs/SacrificialFire.ts'),
   },
-  foundNote: {
-    en: 'Share of sampled runs with at least one on a floor, lowest to highest in each region. Boss floors and floors with a shop are not counted, nor are monster drops:',
-    'zh-Hans':
-      '抽样的整局里，某层至少有一个的比例（每个区域从最低到最高，不算首领层和有商店的层，不含怪物掉落）：',
-  },
   noHealing: {
     en: 'With the {challenge} challenge it is replaced by gold.',
     'zh-Hans': '开启挑战「{challenge}」时它会换成金币。',
@@ -145,23 +140,25 @@ export const draft = {
     ),
   },
   invisibilityEnds: {
-    en: 'Attacking ends it early, and so does using a wand or reading a scroll with an enemy in view.',
-    'zh-Hans': '攻击会提前现身；看得见敌人时用法杖或读卷轴也会。',
+    en: 'With an enemy in sight, attacking in melee, using a wand, reading a scroll or the leap of warrior armor ends it. Thrown weapons do not.',
+    'zh-Hans': '视野里有敌人时，近战、用法杖、读卷轴、用战士护甲的跳跃会现身，投掷武器不会。',
     rules: rules(
-      '55a272914e53',
+      '1a9dfe7e1d9d',
       'logic/actors/buffs/Invisibility.ts',
       'logic/actors/hero/Hero.ts',
       'logic/items/wands/Wand.ts',
+      'logic/items/armor/WarriorArmor.ts',
+      'logic/items/weapon/missiles/MissileWeapon.ts',
     ),
   },
   noEffectThrown: {
-    en: 'Thrown anywhere but your own feet, it just breaks: nothing happens to anyone, and it stays unidentified.',
-    'zh-Hans': '扔到自己脚下以外的地方只是摔碎：对谁都没有效果，也认不出它。',
+    en: 'Thrown anywhere but your own feet, these just break, with no effect on anyone, and stay unidentified: {list}',
+    'zh-Hans': '这些药剂扔到自己脚下以外只是摔碎，对谁都没有效果，也认不出：{list}',
     rules: rules('2418b778fcb0', `${POTION}/Potion.ts`),
   },
   breaksInSight: {
-    en: 'Seeing it break identifies it.',
-    'zh-Hans': '看见它摔碎就认出来了。',
+    en: 'Seeing one of these break identifies it: {list}',
+    'zh-Hans': '看见这些药剂摔碎就认出来了：{list}',
     rules: rules(
       '123777d553dd',
       `${POTION}/PotionOfToxicGas.ts`,
@@ -170,8 +167,8 @@ export const draft = {
     ),
   },
   asDrunk: {
-    en: 'Drinking it breaks it at your own feet.',
-    'zh-Hans': '喝下去等于在自己脚下摔碎。',
+    en: 'Drinking one of these breaks it at your own feet: {list}',
+    'zh-Hans': '这些药剂喝下去等于在自己脚下摔碎：{list}',
     rules: rules('2418b778fcb0', `${POTION}/Potion.ts`),
   },
   gasSpread: {
@@ -374,8 +371,8 @@ export const draft = {
     rules: rules('40d3f73aa211', 'logic/items/bags/ScrollHolder.ts'),
   },
   shopkeeper: {
-    en: 'If a {shopkeeper} is in view, they leave and the goods are gone.',
-    'zh-Hans': '视野里有{shopkeeper}时，{shopkeeper}会离开，商品一起消失。',
+    en: 'Reading one of these with a {shopkeeper} in view makes them leave, and the goods are gone: {list}',
+    'zh-Hans': '视野里有{shopkeeper}时读这些卷轴，店主会离开，商品一起消失：{list}',
     rules: rules('b61e96b4d44a', 'logic/actors/mobs/npcs/Shopkeeper.ts'),
   },
   unaffected: {
@@ -389,7 +386,10 @@ export const draft = {
 
   // 状态来源的条件。
   whenDrunk: { en: 'when drunk', 'zh-Hans': '喝下时' },
-  inFrost: { en: 'within the freezing area', 'zh-Hans': '在冻结范围里' },
+  inFrost: {
+    en: 'within the freezing area; shorter with a ring of elements',
+    'zh-Hans': '在冻结范围里；戴元素之戒时缩短',
+  },
   rageCondition: {
     en: 'monsters in view; turns equal the distance in steps',
     'zh-Hans': '视野里的怪物，回合数等于距离的格数',
@@ -401,13 +401,13 @@ export const draft = {
     'zh-Hans': '卖价 {sell}；商店价（第 {floors} 层）：{prices}',
   },
   immunityBlocks: {
-    en: 'While immune, {gas} does not hurt you, and these do not affect you: {list}',
-    'zh-Hans': '免疫期间{gas}伤不到你，这些状态也挂不上：{list}',
+    en: 'While immune, {gas} does not hurt you, and you do not get: {list}',
+    'zh-Hans': '免疫期间{gas}伤不到你，也不会陷入：{list}',
     rules: rules('466b94ae905c', 'logic/actors/buffs/GasesImmunity.ts'),
   },
   images: {
-    en: 'Your {image} in view is affected too.',
-    'zh-Hans': '视野里你自己的{image}也会受影响。',
+    en: 'Your {image} in view is affected too by: {list}',
+    'zh-Hans': '视野里你自己的{image}也会受这些卷轴影响：{list}',
     rules: rules('4b631dcfb00d', 'logic/actors/mobs/npcs/MirrorImage.ts'),
   },
   deaf: {
@@ -423,11 +423,6 @@ export const draft = {
   noneChance: {
     en: 'None at all',
     'zh-Hans': '一个也没有',
-  },
-  shopOpens: {
-    en: 'The shop on floor {depth} opens only after the {imp} quest.',
-    'zh-Hans': '第 {depth} 层的商店要先完成{imp}的任务才开。',
-    rules: rules('2bdd5b0189a9', 'logic/levels/LastShopLevel.ts'),
   },
   shopRandomPotions: {
     en: 'Every shop also sells {n} random potions.',
@@ -486,28 +481,126 @@ export const draft = {
     'zh-Hans': '{effect}并不是看不见：唯一的作用是走路时不再避开陷阱这类危险的格子。',
     rules: rules('ed3b985b829a', 'logic/Dungeon.ts', 'logic/actors/buffs/Rage.ts'),
   },
-  upgradeErases: {
-    en: 'Upgrading an item that has an enchantment or glyph can strip it, unless its level before the upgrade is {level} or lower, or it is broken. The chance by level before the upgrade:',
+  labFloors: {
+    en: 'Floors {floors} often have a {room}.',
+    'zh-Hans': '常有{room}的是第 {floors} 层。',
+    rules: rules('30ab0457bc80', 'logic/levels/RegularLevel.ts'),
+  },
+  foundSplit: {
+    en: 'About {lab} on ordinary floors that often have a laboratory, about {other} on other ordinary floors.',
+    'zh-Hans': '常有实验室的普通层约 {lab}，其他普通层约 {other}。',
+  },
+  foundEven: {
+    en: 'About {chance} on each ordinary floor.',
+    'zh-Hans': '每个普通层约 {chance}。',
+  },
+  quotaFloorTitle: {
+    en: 'Chance that a floor gets one of the set-aside copies:',
+    'zh-Hans': '专门安排的那一份放在某一层的概率：',
+  },
+  upgradeMayStrip: {
+    en: 'Upgrading an item that has an enchantment or glyph can strip it. Chances: {page}',
+    'zh-Hans': '强化带附魔或刻印的物品可能把它抹掉，概率见：{page}',
+    rules: rules('6c53d538a322', 'logic/items/weapon/Weapon.ts', 'logic/items/armor/Armor.ts'),
+  },
+  potionRulesTitle: {
+    en: 'Rules for all potions',
+    'zh-Hans': '药剂的通用规则',
+  },
+  scrollRulesTitle: {
+    en: 'Rules for all scrolls',
+    'zh-Hans': '卷轴的通用规则',
+  },
+  potionRiskTitle: {
+    en: 'Drinking an unidentified potion',
+    'zh-Hans': '喝没认出的药剂会发生什么',
+  },
+  scrollRiskTitle: {
+    en: 'Reading an unidentified scroll',
+    'zh-Hans': '读没认出的卷轴会发生什么',
+  },
+  riskWhat: {
+    en: 'What happens',
+    'zh-Hans': '会发生什么',
+  },
+  riskShare: {
+    en: 'Share',
+    'zh-Hans': '占比',
+  },
+  potionRiskNote: {
+    en: 'Shares are among randomly generated potions; set-aside ones such as {strength} are not counted. Kinds you already know cannot be the unknown one, so the shares shift.',
     'zh-Hans':
-      '强化带附魔或刻印的物品可能把它抹掉。强化前是 {level} 级及以下、或者物品已经损坏时不会。按强化前的等级：',
-    rules: rules(
-      '7f5393366ac6',
-      'logic/items/weapon/Weapon.ts',
-      'logic/items/armor/Armor.ts',
-      'logic/items/scrolls/ScrollOfUpgrade.ts',
-    ),
+      '占比按随机生成的药剂算，专门安排的（例如{strength}）不在内。已经认出的种类不会再是没认出的，剩下的占比会跟着变。',
   },
-  levelBefore: {
-    en: 'Level before',
-    'zh-Hans': '强化前等级',
+  scrollRiskNote: {
+    en: 'Shares are among randomly generated scrolls; set-aside ones such as {upgrade} are not counted. Rows overlap. Kinds you already know cannot be the unknown one, so the shares shift.',
+    'zh-Hans':
+      '占比按随机生成的卷轴算，专门安排的（例如{upgrade}）不在内；几行之间有重叠。已经认出的种类不会再是没认出的，剩下的占比会跟着变。',
   },
-  eraseChance: {
-    en: 'Chance to lose it',
-    'zh-Hans': '抹掉的概率',
+  riskToxic: {
+    en: 'Toxic gas at your feet: {potion}',
+    'zh-Hans': '脚下冒出毒气：{potion}',
+    rules: rules('a774bc6465c1', 'logic/items/potions/PotionOfToxicGas.ts'),
   },
-  quotaFloorNote: {
-    en: 'Chance that a given floor gets one of these set-aside copies, worked out from the rules; random ones are not counted:',
-    'zh-Hans': '专门安排的那些，放在某一层的概率（按规则算，不含随机生成的）：',
-    rules: rules('cd45cf462d23', 'logic/Dungeon.ts', 'logic/levels/Level.ts'),
+  riskParalytic: {
+    en: 'Paralytic gas at your feet: {potion}',
+    'zh-Hans': '脚下冒出麻痹气体：{potion}',
+    rules: rules('4388c00c45c0', 'logic/items/potions/PotionOfParalyticGas.ts'),
+  },
+  riskFlame: {
+    en: 'You are set on fire: {potion}',
+    'zh-Hans': '脚下起火：{potion}',
+    rules: rules('cb5000913d93', 'logic/items/potions/PotionOfLiquidFlame.ts'),
+  },
+  riskFrost: {
+    en: 'You are frozen: {potion}',
+    'zh-Hans': '自己被冻住：{potion}',
+    rules: rules('ae31e4e5aa9d', 'logic/items/potions/PotionOfFrost.ts'),
+  },
+  riskSafe: {
+    en: 'Nothing harmful',
+    'zh-Hans': '没有害处',
+  },
+  riskChallenge: {
+    en: 'Monsters on the floor come for you: {scroll}',
+    'zh-Hans': '本层怪物赶来找你：{scroll}',
+    rules: rules('d8214ffb3c82', 'logic/items/scrolls/ScrollOfChallenge.ts'),
+  },
+  riskBlind: {
+    en: 'You are blinded (monsters in view are hurt): {scroll}',
+    'zh-Hans': '你自己失明（视野里的怪物受伤）：{scroll}',
+    rules: rules('7dc13c607238', 'logic/items/scrolls/ScrollOfPsionicBlast.ts'),
+  },
+  riskTeleport: {
+    en: 'You are moved elsewhere on the floor: {scroll}',
+    'zh-Hans': '被传送到本层别处：{scroll}',
+    rules: rules('14578557b3b8', 'logic/items/scrolls/ScrollOfTeleportation.ts'),
+  },
+  riskPick: {
+    en: 'You must choose an item; giving up and confirming wastes it: {scroll}',
+    'zh-Hans': '要选一件物品，放弃并确认就白白用掉：{scroll}',
+    rules: rules('e86a8e329f68', 'logic/items/scrolls/InventoryScroll.ts'),
+  },
+  riskShop: {
+    en: 'A shopkeeper in view leaves and the goods are gone: {scroll}',
+    'zh-Hans': '视野里的店主离开，商品消失：{scroll}',
+    rules: rules('b61e96b4d44a', 'logic/actors/mobs/npcs/Shopkeeper.ts'),
+  },
+  inGas: {
+    en: 'within its gas',
+    'zh-Hans': '在它放出的气体里',
+  },
+  inFire: {
+    en: 'in the fire it starts',
+    'zh-Hans': '在它点起的火里',
+  },
+  ordinaryFloors: {
+    en: 'An ordinary floor is one that is neither a boss floor nor a floor with a shop.',
+    'zh-Hans': '普通层指首领层和有商店的层以外的楼层。',
+  },
+  potionShopkeeper: {
+    en: 'Breaking one of these on a {shopkeeper} makes them leave, and the goods are gone: {list}',
+    'zh-Hans': '把这些药剂摔在{shopkeeper}身上，店主会离开，商品一起消失：{list}',
+    rules: rules('b61e96b4d44a', 'logic/actors/mobs/npcs/Shopkeeper.ts'),
   },
 } satisfies Draft;

@@ -7,6 +7,7 @@ import { HeroClass } from '@logic/actors/hero/HeroClass';
 import { t as potionText } from '@logic/items/potions/i18n';
 import { t as scrollText } from '@logic/items/scrolls/i18n';
 import type { RenderContext } from '../core/category';
+import { pickupChance } from '../core/found';
 import { itemOf } from '../core/game';
 import { html, type Html, type HtmlValue, percent, range, table } from '../core/html';
 import type { PageId } from '../core/pages';
@@ -73,28 +74,50 @@ function priceLine(
   );
 }
 
+/** 区域里真正会放下专门安排物品的层。 */
+function placedFloors(data: Data, from: number, to: number): [number, number] {
+  const floors = Array.from({ length: to - from + 1 }, (_, i) => from + i).filter(
+    (depth) => !data.floors.discarding.includes(depth),
+  );
+  return [Math.min(...floors), Math.max(...floors)];
+}
+
 function quotaBlock(data: Data, ctx: RenderContext, kind: Quota): Html {
   return html`<p>${ctx.text('quota')}</p>
     ${table(
       [ctx.text('region'), ctx.text('count'), ctx.text('average'), ctx.text('noneChance')],
       data.quotas[kind].map((row) => [
-        range(row.from, row.to),
+        range(...placedFloors(data, row.from, row.to)),
         range(row.min, row.max),
         row.mean,
         percent(row.none),
       ]),
-    )}
-    ${data.floors.discarding.map((depth) => paragraph(ctx.text('lost', { depth })))}`;
+    )}`;
 }
 
-/** 专门安排的东西放在某一层的概率，按规则算，不用抽样的关卡统计。 */
+/** 专门安排的东西放在某一层的概率，按规则算。相邻区域数值相同的并成一行。 */
 function quotaFloors(data: Data, ctx: RenderContext, id: EntryId, kind: Quota): Html {
   // 不随机生成的东西，丢掉那一份的层上一个也没有。
   const never = (data.potions[id] ?? data.scrolls[id])?.chance === 0 ? data.floors.discarding : [];
-  return html`<p>${ctx.text('quotaFloorNote')}</p>
+  const rows: { from: number; to: number; min: number; max: number }[] = [];
+  for (const {
+    from,
+    to,
+    floorChance: { min, max },
+  } of data.quotas[kind]) {
+    const [first, last] = placedFloors(data, from, to);
+    const previous = rows.at(-1);
+    if (previous !== undefined && previous.min === min && previous.max === max) {
+      previous.to = last;
+    } else {
+      rows.push({ from: first, to: last, min, max });
+    }
+  }
+  return html`<p>${ctx.text('quotaFloorTitle')}</p>
     ${table(
       [ctx.text('region'), ctx.common('chance')],
-      data.quotas[kind].map(({ from, to, floorChance: { min, max } }) => [
+      rows.map(({ from, to, min, max }) => [
+        // 并起来的一行里可能夹着丢掉物品的层，下面另外写明。
         range(from, to),
         min === max ? percent(min) : html`${percent(min)}–${percent(max)}`,
       ]),
@@ -102,31 +125,44 @@ function quotaFloors(data: Data, ctx: RenderContext, id: EntryId, kind: Quota): 
     ${never.map((depth) => paragraph(ctx.text('foundNone', { depth })))}`;
 }
 
-/** 关卡统计：每个区域里各层比例的最低和最高。有商店的层不算，商店货另外写。 */
+/** 常有实验室的层：原版 RegularLevel 在层数除以 5 余 2 时优先放实验室。 */
+const hasLaboratory = (depth: number) => depth % 5 === 2;
+const LAB_FLOORS = REGIONS.flatMap(([from, to]) =>
+  Array.from({ length: to - from + 1 }, (_, i) => from + i).filter(hasLaboratory),
+);
+
+/** 普通楼层（不算首领层和有商店的层）捡到的概率，取整数百分比。 */
 function foundBlock(data: Data, ctx: RenderContext, id: EntryId): HtmlValue {
   const kind = QUOTAS[id];
   if (kind !== undefined) {
     return quotaFloors(data, ctx, id, kind);
   }
-  const found = ctx.shared.found.filter(
-    (one) => one.item === id && !SHOP_DEPTHS.includes(one.depth),
-  );
-  if (found.length === 0) {
+  const floors = REGIONS.flatMap(([from, to]) =>
+    Array.from({ length: to - from + 1 }, (_, i) => from + i),
+  ).filter((depth) => !SHOP_DEPTHS.includes(depth));
+  const mean = (depths: readonly number[]): number => {
+    const sum = depths.reduce((total, depth) => {
+      const one = ctx.shared.found.find((found) => found.item === id && found.depth === depth);
+      return total + (one === undefined ? 0 : pickupChance(one));
+    }, 0);
+    return Math.round((sum / depths.length) * 100) / 100;
+  };
+  const all = mean(floors);
+  if (all === 0) {
     return false;
   }
-  const rows = REGIONS.flatMap(([from, to]) => {
-    const chances = found
-      .filter((one) => one.depth >= from && one.depth <= to)
-      .map((one) => one.chance);
-    if (chances.length === 0) {
-      return [];
-    }
-    return [
-      [range(from, to), html`${percent(Math.min(...chances))}–${percent(Math.max(...chances))}`],
-    ];
-  });
-  return html`<p>${ctx.text('foundNote')}</p>
-    ${table([ctx.text('region'), ctx.common('chance')], rows)}`;
+  const lab = mean(floors.filter(hasLaboratory));
+  const other = mean(floors.filter((depth) => !hasLaboratory(depth)));
+  // 抽样误差约 3 个百分点：差得够多才分开写。
+  const split = lab - other >= 0.03 && lab >= other * 1.3;
+  return html`${ctx.heading(ctx.common('pickupTitle'))}
+    <p>
+      ${
+        split
+          ? ctx.text('foundSplit', { lab: percent(lab), other: percent(other) })
+          : ctx.text('foundEven', { chance: percent(all) })
+      }
+    </p>`;
 }
 
 function drops(ctx: RenderContext, id: EntryId): HtmlValue {
@@ -242,11 +278,8 @@ interface PotionWriter {
   readonly potion: PotionData;
 }
 
-const nothing = ({ ctx }: PotionWriter) => paragraph(ctx.text('noEffectThrown'));
-const helpful = (writer: PotionWriter, drink: HtmlValue): Effects => ({
-  drink,
-  thrown: nothing(writer),
-});
+// 扔出去没有效果的几种，扔的说明在通用规则里。
+const helpful = (drink: HtmlValue): Effects => ({ drink, thrown: false });
 
 function gets({ ctx, potion }: PotionWriter, name: string): Html {
   const turns = potion.drink.buffs.find((one) => one.id === `actors.buffs.${name}`)?.turns ?? 0;
@@ -256,18 +289,8 @@ function gets({ ctx, potion }: PotionWriter, name: string): Html {
 const gas = (ctx: RenderContext, cloud: { turns: number; tiles: number }) =>
   paragraph(ctx.text('gasSpread', { tiles: cloud.tiles, turns: cloud.turns }));
 
-// 在脚下摔碎和扔出去一样的几种。
-const broken = ({ ctx, potion }: PotionWriter, body: HtmlValue): Effects => ({
-  drink: paragraph(ctx.text('asDrunk')),
-  thrown: [
-    body,
-    potion.shopkeeperLeaves && shopkeeperLine(ctx),
-    paragraph(ctx.text('breaksInSight')),
-  ],
-});
-
-const shopkeeperLine = (ctx: RenderContext) =>
-  paragraph(ctx.text('shopkeeper', { shopkeeper: ctx.link(SHOPKEEPER) }));
+// 在脚下摔碎和扔出去一样的几种，这一条和店主的反应在通用规则里。
+const broken = (body: HtmlValue): Effects => ({ drink: false, thrown: body });
 
 /** 免疫和伤害打折的名单，空的不写。 */
 function protectedLines(
@@ -281,19 +304,11 @@ function protectedLines(
   ];
 }
 
-const gasesCancel = (ctx: RenderContext) =>
-  paragraph(
-    ctx.text('gasesCancel', {
-      toxic: ctx.link(`${P}ToxicGas`),
-      paralytic: ctx.link(`${P}ParalyticGas`),
-    }),
-  );
-
 function toxic(writer: PotionWriter): Effects {
   const { data, ctx } = writer;
   const cloud = data.effects.toxic;
   const head = (cloud.damage[0]?.rows ?? []).map((row) => ctx.text('maxHealth', { n: row.health }));
-  return broken(writer, [
+  return broken([
     gas(ctx, cloud),
     paragraph(ctx.text('toxicHurts')),
     table(
@@ -304,25 +319,24 @@ function toxic(writer: PotionWriter): Effects {
       ]),
     ),
     protectedLines(ctx, cloud),
-    gasesCancel(ctx),
   ]);
 }
 
 function paralytic(writer: PotionWriter): Effects {
   const { data, ctx } = writer;
   const cloud = data.effects.paralytic;
-  return broken(writer, [
+  return broken([
     gas(ctx, cloud),
     paragraph(ctx.text('paralyses', { effect: buff(ctx, 'Paralysis'), turns: cloud.paralysis })),
+    paragraph(ctx.common('elementsShorten')),
     protectedLines(ctx, cloud),
-    gasesCancel(ctx),
   ]);
 }
 
 function flame(writer: PotionWriter): Effects {
   const { data, ctx } = writer;
   const { turns, damage } = data.effects.flame.burning;
-  return broken(writer, [
+  return broken([
     paragraph(ctx.text('flameBreaks', { turns: data.effects.flame.turns })),
     paragraph(
       ctx.text('burningDoes', {
@@ -338,7 +352,7 @@ function flame(writer: PotionWriter): Effects {
 function frost(writer: PotionWriter): Effects {
   const { data, ctx } = writer;
   const { reach, turns } = data.effects.frost;
-  return broken(writer, [
+  return broken([
     paragraph(ctx.text('frostBreaks', { reach })),
     paragraph(
       ctx.text('frozenDoes', {
@@ -346,6 +360,7 @@ function frost(writer: PotionWriter): Effects {
         turns: range(turns.min, turns.max),
       }),
     ),
+    paragraph(ctx.common('elementsShorten')),
     protectedLines(ctx, data.effects.frost),
     paragraph(
       ctx.text('frozenElemental', {
@@ -360,7 +375,6 @@ function frost(writer: PotionWriter): Effects {
 const POTIONS: Readonly<Record<string, (writer: PotionWriter) => Effects>> = {
   Healing: (writer) =>
     helpful(
-      writer,
       paragraph(
         writer.ctx.text('healDrink', {
           effects: links(writer.ctx, writer.potion.drink.cured),
@@ -368,15 +382,11 @@ const POTIONS: Readonly<Record<string, (writer: PotionWriter) => Effects>> = {
       ),
     ),
   Experience: (writer) =>
-    helpful(writer, paragraph(writer.ctx.text('expDrink', { n: writer.potion.drink.levels }))),
+    helpful(paragraph(writer.ctx.text('expDrink', { n: writer.potion.drink.levels }))),
   Strength: (writer) =>
-    helpful(
-      writer,
-      paragraph(writer.ctx.text('strengthDrink', { n: writer.potion.drink.strength })),
-    ),
+    helpful(paragraph(writer.ctx.text('strengthDrink', { n: writer.potion.drink.strength }))),
   Might: (writer) =>
     helpful(
-      writer,
       paragraph(
         writer.ctx.text('mightDrink', {
           str: writer.potion.drink.strength,
@@ -385,9 +395,9 @@ const POTIONS: Readonly<Record<string, (writer: PotionWriter) => Effects>> = {
       ),
     ),
   Invisibility: (writer) =>
-    helpful(writer, [gets(writer, 'Invisibility'), paragraph(writer.ctx.text('invisibilityEnds'))]),
-  Levitation: (writer) => helpful(writer, gets(writer, 'Levitation')),
-  MindVision: (writer) => helpful(writer, gets(writer, 'MindVision')),
+    helpful([gets(writer, 'Invisibility'), paragraph(writer.ctx.text('invisibilityEnds'))]),
+  Levitation: (writer) => helpful(gets(writer, 'Levitation')),
+  MindVision: (writer) => helpful(gets(writer, 'MindVision')),
   ToxicGas: toxic,
   ParalyticGas: paralytic,
   LiquidFlame: flame,
@@ -401,6 +411,7 @@ const POTIONS: Readonly<Record<string, (writer: PotionWriter) => Effects>> = {
           gas: writer.ctx.link(`${P}ToxicGas`),
         }),
       ),
+      paragraph(writer.ctx.common('timerRestarts')),
     ],
     thrown: paragraph(
       writer.ctx.text('purityClears', {
@@ -425,8 +436,8 @@ function potionEntry(data: Data, ctx: RenderContext, id: EntryId): Html {
   return ctx.entry(
     id,
     html`<p>${itemOf(id).desc()}</p>
-      ${ctx.heading(ctx.text('drinking'))} ${drink} ${ctx.heading(ctx.text('throwing'))} ${thrown}
-      ${sources(data, ctx, id)}
+      ${drink !== false && [ctx.heading(ctx.text('drinking')), drink]}
+      ${thrown !== false && [ctx.heading(ctx.text('throwing')), thrown]} ${sources(data, ctx, id)}
       ${
         id === `${P}Healing` &&
         paragraph(ctx.text('noHealing', { challenge: contentText('Challenges.noHealing') }))
@@ -491,17 +502,10 @@ const SCROLLS: Readonly<Record<string, ScrollWriter>> = {
       }),
     ),
   ],
-  Upgrade: (ctx, { levels = 0, erases = [] }) => {
-    const risky = erases.filter((row) => row.weapon > 0);
-    return [
-      paragraph(ctx.text('upgradeRead', { n: levels })),
-      paragraph(ctx.text('upgradeErases', { level: (risky[0]?.level ?? 1) - 1 })),
-      table(
-        [ctx.text('levelBefore'), ctx.text('eraseChance')],
-        risky.map((row) => [row.level, percent(row.weapon)]),
-      ),
-    ];
-  },
+  Upgrade: (ctx, { levels = 0 }) => [
+    paragraph(ctx.text('upgradeRead', { n: levels })),
+    paragraph(ctx.text('upgradeMayStrip', { page: ctx.pageLink('mechanics/levelling') })),
+  ],
   Enchantment: (ctx) => paragraph(ctx.text('enchantRead')),
   WipeOut: (ctx, { burnChance = 0, skeletonBlast = false }) => [
     paragraph(ctx.text('wipeRead')),
@@ -528,8 +532,6 @@ function scrollEntry(data: Data, ctx: RenderContext, id: EntryId): Html {
     html`${id === WIPE_OUT && ctx.sprite(itemSprite(item.image()), item.name())}
       <p>${item.desc()}</p>
       ${ctx.heading(ctx.text('reading'))} ${write(ctx, scroll, data)}
-      ${scroll.shopkeeperLeaves && shopkeeperLine(ctx)}
-      ${scroll.hitsImages && paragraph(ctx.text('images', { image: ctx.link(IMAGE) }))}
       ${
         (scroll.immune ?? []).length > 0 &&
         paragraph(ctx.text('unaffected', { list: links(ctx, scroll.immune ?? []) }))
@@ -542,29 +544,117 @@ function scrollEntry(data: Data, ctx: RenderContext, id: EntryId): Html {
   );
 }
 
-const shopOpens = (ctx: RenderContext) =>
-  paragraph(
-    ctx.text('shopOpens', {
-      depth: SHOP_DEPTHS.at(-1) ?? 0,
-      imp: ctx.link('actors.mobs.npcs.Imp'),
+/** 某种条件的药剂或卷轴，写成一串链接。 */
+function potionsThat(data: Data, ctx: RenderContext, pick: (one: PotionData) => boolean) {
+  return links(
+    ctx,
+    POTION_IDS.filter((id) => {
+      const potion = data.potions[id];
+      return potion !== undefined && pick(potion);
     }),
   );
+}
+
+function scrollsThat(data: Data, ctx: RenderContext, pick: (one: ScrollData) => boolean) {
+  return links(
+    ctx,
+    SCROLL_IDS.filter((id) => {
+      const scroll: ScrollData | undefined = data.scrolls[id];
+      return scroll !== undefined && pick(scroll);
+    }),
+  );
+}
+
+const sum = (values: readonly number[]) => values.reduce((total, value) => total + value, 0);
+
+/** 喝下没认出的药剂有害处的几种和各占多少。 */
+function potionRisk(data: Data, ctx: RenderContext): Html {
+  const share = (id: EntryId) => data.potions[id]?.chance ?? 0;
+  const harmful = (
+    [
+      ['riskToxic', 'ToxicGas'],
+      ['riskParalytic', 'ParalyticGas'],
+      ['riskFlame', 'LiquidFlame'],
+      ['riskFrost', 'Frost'],
+    ] as const
+  ).map(([key, name]) => [key, `${P}${name}`] as const);
+  const rows = harmful.map(([key, id]) => [
+    ctx.text(key, { potion: ctx.link(id) }),
+    percent(share(id)),
+  ]);
+  const safe = 1 - sum(harmful.map(([, id]) => share(id)));
+  return html`${table(
+      [ctx.text('riskWhat'), ctx.text('riskShare')],
+      [...rows, [ctx.text('riskSafe'), percent(safe)]],
+    )}
+    <p>${ctx.text('potionRiskNote', { strength: ctx.link(`${P}Strength`) })}</p>`;
+}
+
+/** 读没认出的卷轴会出事的几种情况和各占多少。 */
+function scrollRisk(data: Data, ctx: RenderContext): Html {
+  const row = (
+    key: 'riskChallenge' | 'riskBlind' | 'riskTeleport' | 'riskPick' | 'riskShop',
+    pick: (id: EntryId, one: ScrollData) => boolean,
+  ) => {
+    const ids = SCROLL_IDS.filter((id) => {
+      const scroll: ScrollData | undefined = data.scrolls[id];
+      // 灭绝卷轴的样子固定，不会认不出。
+      return id !== WIPE_OUT && scroll !== undefined && pick(id, scroll);
+    }).filter((id) => (data.scrolls[id]?.chance ?? 0) > 0);
+    return [
+      ctx.text(key, { scroll: links(ctx, ids) }),
+      percent(sum(ids.map((id) => data.scrolls[id]?.chance ?? 0))),
+    ];
+  };
+  return html`${table(
+      [ctx.text('riskWhat'), ctx.text('riskShare')],
+      [
+        row('riskChallenge', (id) => id === `${S}Challenge`),
+        row('riskBlind', (id) => id === `${S}PsionicBlast`),
+        row('riskTeleport', (id) => id === `${S}Teleportation`),
+        row('riskPick', (_, one) => one.picksItem),
+        row('riskShop', (_, one) => one.shopkeeperLeaves),
+      ],
+    )}
+    <p>${ctx.text('scrollRiskNote', { upgrade: ctx.link(`${S}Upgrade`) })}</p>`;
+}
 
 function potionRules(data: Data, ctx: RenderContext): Html {
-  const names = (pick: (one: PotionData) => boolean) =>
-    links(
-      ctx,
-      POTION_IDS.filter((id) => {
-        const potion = data.potions[id];
-        return potion !== undefined && pick(potion);
-      }),
-    );
-  return html`${paragraph(ctx.text('potionRandom'))} ${looks(ctx, 'potions')}
+  // 喝下等于在脚下摔碎的几种：扔出去伤得到生物的。
+  const breaks = potionsThat(data, ctx, (one) => one.affects);
+  const quiet = links(
+    ctx,
+    POTION_IDS.filter((id) => data.potions[id]?.affects === false && id !== `${P}Purity`),
+  );
+  return html`${paragraph(ctx.common('pickupNote'))} ${paragraph(ctx.text('ordinaryFloors'))}
+  ${paragraph(
+    ctx.text('labFloors', { room: ctx.link('rooms.LABORATORY'), floors: list(ctx, LAB_FLOORS) }),
+  )}
+  ${paragraph(ctx.text('potionRandom'))} ${looks(ctx, 'potions')}
   ${paragraph(ctx.text('potionThrowRule'))}
+  ${paragraph(ctx.text('noEffectThrown', { list: quiet }))}
+  ${paragraph(ctx.text('asDrunk', { list: breaks }))}
+  ${paragraph(
+    ctx.text('breaksInSight', {
+      list: potionsThat(data, ctx, (one) => one.thrown.identifiedByThrow),
+    }),
+  )}
+  ${paragraph(
+    ctx.text('potionShopkeeper', {
+      shopkeeper: ctx.link(SHOPKEEPER),
+      list: potionsThat(data, ctx, (one) => one.shopkeeperLeaves),
+    }),
+  )}
+  ${paragraph(
+    ctx.text('gasesCancel', {
+      toxic: ctx.link(`${P}ToxicGas`),
+      paralytic: ctx.link(`${P}ParalyticGas`),
+    }),
+  )}
   ${paragraph(
     ctx.text('potionAsk', {
-      harmful: names((one) => one.asksBeforeDrink),
-      helpful: names((one) => one.asksBeforeThrow),
+      harmful: potionsThat(data, ctx, (one) => one.asksBeforeDrink),
+      helpful: potionsThat(data, ctx, (one) => one.asksBeforeThrow),
     }),
   )}
   ${paragraph(
@@ -575,7 +665,9 @@ function potionRules(data: Data, ctx: RenderContext): Html {
     }),
   )}
   ${paragraph(ctx.text('brewMore', { n: data.alchemy.seeds, pot: alchemyPot() }))}
-  ${paragraph(ctx.text('shopRandomPotions', { n: data.shop.potions.random }))} ${shopOpens(ctx)}
+  ${data.floors.discarding.map((depth) => paragraph(ctx.text('lost', { depth })))}
+  ${paragraph(ctx.text('shopRandomPotions', { n: data.shop.potions.random }))}
+  ${paragraph(ctx.common('shopFloor21'))}
   ${paragraph(
     ctx.text('laboratory', {
       room: ctx.link('rooms.LABORATORY'),
@@ -587,24 +679,29 @@ function potionRules(data: Data, ctx: RenderContext): Html {
 
 function scrollRules(data: Data, ctx: RenderContext): Html {
   const wipe = ctx.link(WIPE);
-  const scrollsThat = (pick: (one: ScrollData) => boolean) =>
-    links(
-      ctx,
-      SCROLL_IDS.filter((id) => {
-        const scroll: ScrollData | undefined = data.scrolls[id];
-        return scroll !== undefined && pick(scroll);
-      }),
-    );
-  return html`${paragraph(ctx.text('scrollRandom', { wipe }))} ${looks(ctx, 'scrolls')}
+  return html`${paragraph(ctx.common('pickupNote'))} ${paragraph(ctx.text('ordinaryFloors'))}
+  ${paragraph(ctx.text('scrollRandom', { wipe }))} ${looks(ctx, 'scrolls')}
   ${paragraph(
     ctx.text('scrollRule', { mirror: ctx.link(`${S}MirrorImage`), image: ctx.link(IMAGE) }),
   )}
-  ${paragraph(ctx.text('pickRule', { list: scrollsThat((one) => one.picksItem) }))}
+  ${paragraph(ctx.text('pickRule', { list: scrollsThat(data, ctx, (one) => one.picksItem) }))}
   ${paragraph(
     ctx.text('mindVisionRule', {
       effect: buff(ctx, 'MindVision'),
       shopkeeper: ctx.link(SHOPKEEPER),
-      list: scrollsThat((one) => one.shopkeeperLeaves),
+      list: scrollsThat(data, ctx, (one) => one.shopkeeperLeaves),
+    }),
+  )}
+  ${paragraph(
+    ctx.text('shopkeeper', {
+      shopkeeper: ctx.link(SHOPKEEPER),
+      list: scrollsThat(data, ctx, (one) => one.shopkeeperLeaves),
+    }),
+  )}
+  ${paragraph(
+    ctx.text('images', {
+      image: ctx.link(IMAGE),
+      list: scrollsThat(data, ctx, (one) => one.hitsImages),
     }),
   )}
   ${paragraph(ctx.text('scrollBurns', { wipe, holder: ctx.link(HOLDER) }))}
@@ -615,7 +712,9 @@ function scrollRules(data: Data, ctx: RenderContext): Html {
       wipe,
     }),
   )}
-  ${paragraph(ctx.text('shopRandomScrolls', { n: data.shop.scrolls.random }))} ${shopOpens(ctx)}
+  ${data.floors.discarding.map((depth) => paragraph(ctx.text('lost', { depth })))}
+  ${paragraph(ctx.text('shopRandomScrolls', { n: data.shop.scrolls.random }))}
+  ${paragraph(ctx.common('shopFloor21'))}
   ${paragraph(
     ctx.text('library', {
       room: ctx.link('rooms.LIBRARY'),
@@ -627,7 +726,11 @@ function scrollRules(data: Data, ctx: RenderContext): Html {
 
 export function render(page: PageId, data: Data, ctx: RenderContext): Html {
   if (page === 'potions') {
-    return html`${POTION_IDS.map((id) => potionEntry(data, ctx, id))} ${potionRules(data, ctx)}`;
+    return html`${ctx.rules(ctx.text('potionRiskTitle'), potionRisk(data, ctx))}
+    ${ctx.rules(ctx.text('potionRulesTitle'), potionRules(data, ctx))}
+    ${POTION_IDS.map((id) => potionEntry(data, ctx, id))}`;
   }
-  return html`${SCROLL_IDS.map((id) => scrollEntry(data, ctx, id))} ${scrollRules(data, ctx)}`;
+  return html`${ctx.rules(ctx.text('scrollRiskTitle'), scrollRisk(data, ctx))}
+  ${ctx.rules(ctx.text('scrollRulesTitle'), scrollRules(data, ctx))}
+  ${SCROLL_IDS.map((id) => scrollEntry(data, ctx, id))}`;
 }

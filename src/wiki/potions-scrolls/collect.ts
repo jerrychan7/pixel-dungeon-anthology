@@ -95,6 +95,13 @@ export function collect() {
       when('whenDrunk'),
     ),
     source('Frost', potion('Frost'), effects.frost.turns, when('inFrost')),
+    source('Paralysis', potion('ParalyticGas'), fixed(effects.paralytic.paralysis), when('inGas')),
+    source(
+      'Burning',
+      potion('LiquidFlame'),
+      fixed(effects.flame.burning.turns ?? 0),
+      when('inFire'),
+    ),
     source('Terror', scroll('Terror'), fixed(scrolls[scroll('Terror')]?.turns ?? 0)),
     source('Rage', scroll('Challenge'), null, when('rageCondition')),
     source('Blindness', scroll('PsionicBlast'), blindTarget, when('onEnemies')),

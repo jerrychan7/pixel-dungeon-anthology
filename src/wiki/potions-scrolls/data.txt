@@ -880,54 +880,7 @@
       "shopkeeperLeaves": false,
       "picksItem": true,
       "hitsImages": false,
-      "levels": 1,
-      "erases": [
-        {
-          "level": -3,
-          "weapon": 0,
-          "armor": 0
-        },
-        {
-          "level": -2,
-          "weapon": 0,
-          "armor": 0
-        },
-        {
-          "level": -1,
-          "weapon": 0,
-          "armor": 0
-        },
-        {
-          "level": 0,
-          "weapon": 0,
-          "armor": 0
-        },
-        {
-          "level": 1,
-          "weapon": 0,
-          "armor": 0
-        },
-        {
-          "level": 2,
-          "weapon": 0.5,
-          "armor": 0.5
-        },
-        {
-          "level": 3,
-          "weapon": 0.6667,
-          "armor": 0.6667
-        },
-        {
-          "level": 4,
-          "weapon": 0.75,
-          "armor": 0.75
-        },
-        {
-          "level": 5,
-          "weapon": 0.8,
-          "armor": 0.8
-        }
-      ]
+      "levels": 1
     },
     "items.scrolls.ScrollOfEnchantment": {
       "chance": 0.008403361344537815,
@@ -1686,6 +1639,38 @@
       "condition": {
         "draft": "potions-scrolls",
         "key": "inFrost"
+      },
+      "strength": null,
+      "byLevel": null
+    },
+    {
+      "buff": "actors.buffs.Paralysis",
+      "from": "items.potions.PotionOfParalyticGas",
+      "turns": {
+        "min": 10,
+        "max": 10
+      },
+      "chance": 1,
+      "sampled": false,
+      "condition": {
+        "draft": "potions-scrolls",
+        "key": "inGas"
+      },
+      "strength": null,
+      "byLevel": null
+    },
+    {
+      "buff": "actors.buffs.Burning",
+      "from": "items.potions.PotionOfLiquidFlame",
+      "turns": {
+        "min": 8,
+        "max": 8
+      },
+      "chance": 1,
+      "sampled": false,
+      "condition": {
+        "draft": "potions-scrolls",
+        "key": "inFire"
       },
       "strength": null,
       "byLevel": null
