@@ -43,6 +43,7 @@ export default {
       'Z wody w tej studni emanuje moc zdrowia. Napij się z niej, aby uleczyć rany i zaspokoić głód.',
   },
   WaterOfTransmutation: {
+    procced: 'Bierzesz łyk i czujesz, że coś się w tobie zmienia.',
     tileDesc:
       'Z wody w tej studni emanuje moc przemiany. Wrzuć do studni przedmiot, aby zmienić go w coś innego.',
   },

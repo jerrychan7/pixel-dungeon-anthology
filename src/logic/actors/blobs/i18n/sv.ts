@@ -43,6 +43,7 @@ export default {
       'Hälsans kraft strålar från vattnet i denna brunn. Ta en klunk för att läka dina sår och stilla hungern.',
   },
   WaterOfTransmutation: {
+    procced: 'Du dricker en klunk och känner hur något förändras inom dig.',
     tileDesc:
       'Förvandlingens kraft strålar från vattnet i denna brunn. Kasta ett föremål i brunnen för att förvandla det till något annat.',
   },

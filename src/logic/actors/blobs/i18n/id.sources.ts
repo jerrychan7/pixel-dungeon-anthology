@@ -61,6 +61,7 @@ export default {
     ],
     reason: '称呼统一成 kamu、aku',
   },
+  'WaterOfTransmutation.procced': { own: '自译，未经母语者审校' },
   'WaterOfTransmutation.tileDesc': {
     from: ['remixed', 'WaterOfTransmutation_Info'],
     edits: [

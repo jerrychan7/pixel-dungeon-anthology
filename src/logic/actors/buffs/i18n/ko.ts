@@ -33,6 +33,12 @@ export default {
   Cripple: {
     name: '불구',
   },
+  Disguise: {
+    warrior: '전사로 변장',
+    mage: '마법사로 변장',
+    rogue: '도적으로 변장',
+    huntress: '사냥꾼으로 변장',
+  },
   Frost: {
     name: '빙결',
   },

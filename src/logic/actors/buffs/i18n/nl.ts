@@ -33,6 +33,12 @@ export default {
   Cripple: {
     name: 'kreupel',
   },
+  Disguise: {
+    warrior: 'vermomd als krijger',
+    mage: 'vermomd als magiër',
+    rogue: 'vermomd als schurk',
+    huntress: 'vermomd als jageres',
+  },
   Frost: {
     name: 'bevroren',
   },

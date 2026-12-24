@@ -33,6 +33,12 @@ export default {
   Cripple: {
     name: 'aleijado',
   },
+  Disguise: {
+    warrior: 'disfarce de guerreiro',
+    mage: 'disfarce de mago',
+    rogue: 'disfarce de ladino',
+    huntress: 'disfarce de caçadora',
+  },
   Frost: {
     name: 'congelado',
   },

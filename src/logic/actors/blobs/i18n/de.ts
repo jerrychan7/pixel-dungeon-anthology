@@ -43,6 +43,7 @@ export default {
       'Die Kraft der Gesundheit strahlt aus dem Wasser dieses Brunnens. Nimm einen Schluck, um deine Wunden zu heilen und deinen Hunger zu stillen.',
   },
   WaterOfTransmutation: {
+    procced: 'Als du einen Schluck nimmst, fühlst du, wie sich etwas in dir verändert.',
     tileDesc:
       'Die Kraft der Veränderung strömt durch das Wasser dieses Brunnens. Wirf einen Gegenstand in den Brunnen, um ihn in etwas anderes zu verwandeln.',
   },

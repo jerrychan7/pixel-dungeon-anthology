@@ -25,6 +25,7 @@
 // 对应 [Terror.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/buffs/Terror.java#toString)。
 // 对应 [Vertigo.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/buffs/Vertigo.java#toString)。
 // 对应 [Weakness.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/buffs/Weakness.java#toString)。
+// 1.9.2a 的改动见 [Disguise.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/actors/buffs/Disguise.java#toString)。
 
 export const en = {
   Amok: {
@@ -54,6 +55,12 @@ export const en = {
   },
   Cripple: {
     name: 'Crippled',
+  },
+  Disguise: {
+    warrior: 'Disguised as a warrior',
+    mage: 'Disguised as a mage',
+    rogue: 'Disguised as a rogue',
+    huntress: 'Disguised as a huntress',
   },
   Frost: {
     name: 'Frozen',

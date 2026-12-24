@@ -38,6 +38,7 @@ export default {
     reason: '对照英文改正拼写、标点和写法',
   },
   'WaterOfHealth.tileDesc': { own: '自译，未经母语者审校' },
+  'WaterOfTransmutation.procced': { own: '自译，未经母语者审校' },
   'WaterOfTransmutation.tileDesc': { own: '自译，未经母语者审校' },
   'Web.tileDesc': { own: '自译，未经母语者审校' },
 } satisfies TranslationSources<typeof en>;

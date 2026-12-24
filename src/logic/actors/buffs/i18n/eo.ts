@@ -34,6 +34,12 @@ export default {
   Cripple: {
     name: 'kripligita',
   },
+  Disguise: {
+    warrior: 'maskita kiel batalisto',
+    mage: 'maskita kiel magiisto',
+    rogue: 'maskita kiel fripono',
+    huntress: 'maskita kiel ĉasistino',
+  },
   Frost: {
     name: 'frostigita',
   },

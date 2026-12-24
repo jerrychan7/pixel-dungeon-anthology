@@ -25,6 +25,7 @@ export default {
   'WaterOfAwareness.tileDesc': { own: '自译，未经母语者审校' },
   'WaterOfHealth.procced': { own: '自译，未经母语者审校' },
   'WaterOfHealth.tileDesc': { own: '自译，未经母语者审校' },
+  'WaterOfTransmutation.procced': { own: '自译，未经母语者审校' },
   'WaterOfTransmutation.tileDesc': {
     from: ['remixed', 'WaterOfTransmutation_Info'],
     edits: [

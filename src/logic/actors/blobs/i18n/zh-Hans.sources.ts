@@ -32,6 +32,7 @@ export default {
   },
   'WaterOfHealth.procced': ['shattered', 'actors.blobs.waterofhealth.procced'],
   'WaterOfHealth.tileDesc': { own: '要人看：espd 多了换行；这一条意思相符' },
+  'WaterOfTransmutation.procced': { own: '没有现成译文，自译' },
   'WaterOfTransmutation.tileDesc': {
     from: ['remixed', 'WaterOfTransmutation_Info'],
     reason: 'espd 多了换行',

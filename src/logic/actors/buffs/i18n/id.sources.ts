@@ -56,6 +56,10 @@ export default {
     edits: [['pincang', 'Pincang']],
     reason: '大小写、标点照英文',
   },
+  'Disguise.warrior': { own: '自译，未经母语者审校' },
+  'Disguise.mage': { own: '自译，未经母语者审校' },
+  'Disguise.rogue': { own: '自译，未经母语者审校' },
+  'Disguise.huntress': { own: '自译，未经母语者审校' },
   'Frost.name': {
     from: ['shattered', 'actors.buffs.frost.name'],
     edits: [['membeku', 'Membeku']],

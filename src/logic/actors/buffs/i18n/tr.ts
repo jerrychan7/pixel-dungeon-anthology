@@ -23,6 +23,12 @@ export default {
     hungryName: 'aç',
     starvingName: 'çok aç',
   },
+  Disguise: {
+    warrior: 'savaşçı kılığında',
+    mage: 'büyücü kılığında',
+    rogue: 'haydut kılığında',
+    huntress: 'avcı kılığında',
+  },
   Invisibility: { name: 'görünmez' },
   Levitation: { name: 'havada' },
   Light: { name: 'aydınlanmış' },

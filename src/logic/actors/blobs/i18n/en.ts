@@ -8,6 +8,7 @@
 // 对应 [WaterOfHealth.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/blobs/WaterOfHealth.java#TXT_PROCCED,tileDesc)。
 // 对应 [WaterOfTransmutation.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/blobs/WaterOfTransmutation.java#tileDesc)。
 // 对应 [Web.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/blobs/Web.java#tileDesc)。
+// 1.9.2a 的改动见 [WaterOfTransmutation.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/actors/blobs/WaterOfTransmutation.java#TXT_PROCCED)。
 
 export const en = {
   ConfusionGas: {
@@ -48,6 +49,7 @@ export const en = {
       'Power of health radiates from the water of this well. Take a sip from it to heal your wounds and satisfy hunger.',
   },
   WaterOfTransmutation: {
+    procced: 'As you take a sip, you feel something changes in you.',
     tileDesc:
       'Power of change radiates from the water of this well. Throw an item into the well to turn it into something else.',
   },

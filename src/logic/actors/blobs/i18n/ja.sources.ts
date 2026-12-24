@@ -11,6 +11,7 @@ export default {
   'ParalyticGas.tileDesc': ['shattered', 'actors.blobs.paralyticgas.desc'],
   'ToxicGas.tileDesc': ['shattered', 'actors.blobs.toxicgas.desc'],
   'WaterOfHealth.procced': ['shattered', 'actors.blobs.waterofhealth.procced'],
+  'WaterOfTransmutation.procced': { own: '自译，未经母语者审校' },
   'WaterOfTransmutation.tileDesc': ['remixed', 'WaterOfTransmutation_Info'],
   'Web.tileDesc': ['remixed', 'Web_Info'],
   'SacrificialFire.worthy': { own: '自译，未经母语者审校' },

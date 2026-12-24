@@ -33,6 +33,12 @@ export default {
   Cripple: {
     name: 'lerokkant',
   },
+  Disguise: {
+    warrior: 'harcosnak álcázva',
+    mage: 'mágusnak álcázva',
+    rogue: 'zsiványnak álcázva',
+    huntress: 'vadásznőnek álcázva',
+  },
   Frost: {
     name: 'megfagyva',
   },

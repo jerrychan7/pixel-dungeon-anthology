@@ -43,6 +43,7 @@ export default {
       'Kuasa kesihatan memancar dari air perigi ini. Hirup airnya untuk menyembuhkan luka anda dan menghilangkan rasa lapar.',
   },
   WaterOfTransmutation: {
+    procced: 'Sebaik anda menghirupnya, anda rasa ada sesuatu yang berubah dalam diri anda.',
     tileDesc:
       'Kuasa perubahan memancar dari air perigi ini. Lempar satu item ke dalam perigi untuk menjelmakannya menjadi benda lain.',
   },

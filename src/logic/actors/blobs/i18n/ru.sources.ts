@@ -36,6 +36,7 @@ export default {
     reason: '对照英文复查后修改（术语、语体、人称或错误）',
   },
   'WaterOfHealth.tileDesc': ['remixed', 'WaterOfHealth_Info'],
+  'WaterOfTransmutation.procced': { own: '自译，未经母语者审校' },
   'WaterOfTransmutation.tileDesc': ['remixed', 'WaterOfTransmutation_Info'],
   'Web.tileDesc': ['remixed', 'Web_Info'],
 } satisfies TranslationSources<typeof en>;

@@ -44,6 +44,7 @@ export default {
     edits: [['curativo', 'de salud']],
     reason: '按术语表、上下文和原版意思改过',
   },
+  'WaterOfTransmutation.procced': { own: '自译，未经母语者审校' },
   'WaterOfTransmutation.tileDesc': ['remixed', 'WaterOfTransmutation_Info'],
   'Web.tileDesc': {
     from: ['remixed', 'Web_Info'],

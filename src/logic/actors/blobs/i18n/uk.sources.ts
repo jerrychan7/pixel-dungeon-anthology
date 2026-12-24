@@ -50,6 +50,7 @@ export default {
   'WaterOfHealth.tileDesc': {
     own: '自译，未经母语者审校',
   },
+  'WaterOfTransmutation.procced': { own: '自译，未经母语者审校' },
   'WaterOfTransmutation.tileDesc': {
     from: ['remixed', 'WaterOfTransmutation_Info'],
     edits: [

@@ -1,4 +1,5 @@
 // 对应 [HeroSprite.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/sprites/HeroSprite.java)。
+// 1.9.2a 的改动见 [HeroSprite.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/sprites/HeroSprite.java#updateTexture,HeroSprite)。
 // avatar 只给界面用，没有移植。原版构造里自己连到 Dungeon.hero，这里由建它的地方调用 link。
 
 import { Assets } from '@content/Assets';
@@ -72,6 +73,12 @@ export class HeroSprite extends CharSprite {
       20,
       19,
     );
+  }
+
+  // 和原版一样换完图就按现在的护甲重新切帧，不重新播放动画：下一次换动画或者换帧时才看到帧。
+  updateTexture(spritesheet: string): void {
+    this.setTexture(spritesheet);
+    this.updateArmor(this.hero.tier());
   }
 
   override place(cell: number): void {

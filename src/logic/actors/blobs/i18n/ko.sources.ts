@@ -62,6 +62,7 @@ export default {
     reason: '对照英文复查后修改（术语、语体、人称或错误）',
   },
   'WaterOfHealth.tileDesc': { own: '自译，未经母语者审校' },
+  'WaterOfTransmutation.procced': { own: '自译，未经母语者审校' },
   'WaterOfTransmutation.tileDesc': {
     from: ['remixed', 'WaterOfTransmutation_Info'],
     edits: [['안으로 던져넣어 ', '안에 던져 넣어 ']],

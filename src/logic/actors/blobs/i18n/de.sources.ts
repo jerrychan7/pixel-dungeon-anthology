@@ -59,6 +59,7 @@ export default {
     ],
     reason: '订正原译文的错误，按术语对照表统一',
   },
+  'WaterOfTransmutation.procced': { own: '自译，未经母语者审校' },
   'WaterOfTransmutation.tileDesc': ['remixed', 'WaterOfTransmutation_Info'],
   'Web.tileDesc': ['remixed', 'Web_Info'],
 } satisfies TranslationSources<typeof en>;

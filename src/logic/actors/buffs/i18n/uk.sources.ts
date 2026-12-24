@@ -33,6 +33,10 @@ export default {
   'Cripple.name': {
     own: '自译，未经母语者审校',
   },
+  'Disguise.warrior': { own: '自译，未经母语者审校' },
+  'Disguise.mage': { own: '自译，未经母语者审校' },
+  'Disguise.rogue': { own: '自译，未经母语者审校' },
+  'Disguise.huntress': { own: '自译，未经母语者审校' },
   'Frost.name': {
     own: '自译，未经母语者审校',
   },

@@ -19,6 +19,7 @@ export default {
   'WaterOfAwareness.tileDesc': { own: '自译，未经母语者审校' },
   'WaterOfHealth.procced': ['shattered', 'actors.blobs.waterofhealth.procced'],
   'WaterOfHealth.tileDesc': { own: '自译，未经母语者审校' },
+  'WaterOfTransmutation.procced': { own: '自译，未经母语者审校' },
   'WaterOfTransmutation.tileDesc': ['remixed', 'WaterOfTransmutation_Info'],
   'Web.tileDesc': ['remixed', 'Web_Info'],
 } satisfies TranslationSources<typeof en>;

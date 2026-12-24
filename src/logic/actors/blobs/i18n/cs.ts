@@ -43,6 +43,7 @@ export default {
       'Z vody této studny vyzařuje síla zdraví. Napij se z ní, zahojíš si rány a utišíš hlad.',
   },
   WaterOfTransmutation: {
+    procced: 'Během toho, co piješ, cítíš, jak se v tobě něco mění.',
     tileDesc:
       'Z vody této studny vyzařuje síla proměny. Vhoď do studny předmět a promění se v něco jiného.',
   },

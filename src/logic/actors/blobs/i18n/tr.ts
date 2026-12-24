@@ -33,6 +33,7 @@ export default {
       'Bu kuyunun suyundan sağlığın gücü yayılıyor. Yaralarını iyileştirmek ve açlığını gidermek için bir yudum al.',
   },
   WaterOfTransmutation: {
+    procced: 'Bir yudum aldığında içinde bir şeylerin değiştiğini hissediyorsun.',
     tileDesc:
       'Bu kuyunun suyundan değişimin gücü yayılıyor. Kuyuya bir eşya atarak onu başka bir şeye dönüştür.',
   },

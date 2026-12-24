@@ -44,6 +44,7 @@ export default {
       'La povo de sano radias el la akvo de ĉi tiu puto. Trinku glutaĵon por sanigi viajn vundojn kaj kontentigi la malsaton.',
   },
   WaterOfTransmutation: {
+    procced: 'Trinkinte glutaĵon el la puto, vi sentas, ke io ŝanĝiĝas en vi.',
     tileDesc:
       'La povo de ŝanĝo radias el la akvo de ĉi tiu puto. Ĵetu aĵon en la puton por igi ĝin io alia.',
   },

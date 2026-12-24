@@ -44,6 +44,7 @@ export default {
       'Sức mạnh sự sống tỏa ra từ nước giếng này. Hãy nhấp một ngụm để chữa lành vết thương và hết đói.',
   },
   WaterOfTransmutation: {
+    procced: 'Khi nhấp một ngụm, bạn cảm thấy có gì đó đang thay đổi trong mình.',
     tileDesc:
       'Sức mạnh của sự biến đổi tỏa ra từ nước của giếng này. Hãy ném một vật phẩm vào giếng để biến nó thành thứ khác.',
   },

@@ -1,11 +1,19 @@
 // 对应 [WaterOfTransmutation.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/actors/blobs/WaterOfTransmutation.java#WaterOfTransmutation,affectItem,changeWeapon,changeRing,changeWand,changeSeed,changeScroll,changePotion,tileDesc)。
 // 原版的 use 只设定粒子，归画面，不在这里。
+// 1.9.2a 的改动见 [WaterOfTransmutation.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/actors/blobs/WaterOfTransmutation.java#TXT_PROCCED,affectHero)。
 
 import { t } from '@logic/actors/blobs/i18n';
 import type { ItemCategory } from '@content/ItemCategory';
+import type { Hero } from '@logic/actors/hero/Hero';
 import type { GeneratedItems } from '@logic/items/Generator';
 import type { Item } from '@logic/items/Item';
+import { Assets } from '@content/Assets';
 import { WellWater } from '@logic/actors/blobs/WellWater';
+import { Disguise } from '@logic/actors/buffs/Disguise';
+import { Buff } from '@logic/actors/buffs/Buff';
+import { Dungeon } from '@logic/Dungeon';
+import { GLog } from '@logic/GLog';
+import { notify } from '@logic/outside';
 import { Generator } from '@logic/items/Generator';
 import { Potion } from '@logic/items/potions/Potion';
 import { PotionOfMight } from '@logic/items/potions/PotionOfMight';
@@ -157,6 +165,23 @@ function change(item: Item): Item | null {
 }
 
 export class WaterOfTransmutation extends WellWater {
+  // 喝一口换一身装扮。已经装扮着时时长累加，并换成另一个。
+  protected override affectHero(hero: Hero): boolean {
+    notify({ kind: 'sound', name: Assets.SND_DRINK });
+
+    const worn = hero.buff(Disguise)?.costume ?? null;
+    Buff.affect(hero, Disguise, Disguise.DURATION).choose(hero.heroClass, worn);
+
+    Dungeon.hero.interrupt();
+    hero.sprite.updateTexture(Disguise.heroSpritesheet(hero));
+
+    GLog.h(() => t('WaterOfTransmutation.procced'));
+
+    Journal.remove('WELL_OF_TRANSMUTATION');
+
+    return true;
+  }
+
   protected override affectItem(item: Item): Item | null {
     const changed = change(item);
 

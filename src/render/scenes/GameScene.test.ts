@@ -1,7 +1,11 @@
 // 覆盖：[GameScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/GameScene.java#terrain,water,ripples,tiles,fog,emitters,effects,gases,mobs,spells,statuses,emoicons,cellSelector,scene,create:119-206,destroy,pause,update,brightness,add:487-489,effect,ripple,spellSprite,emitter,status,updateMap:523-527,updateMap:529-533,discoverTile,afterObserve,flash)。
 
 import { Assets } from '@content/Assets';
+import { Buff } from '@logic/actors/buffs/Buff';
+import { Disguise } from '@logic/actors/buffs/Disguise';
 import type { Mob } from '@logic/actors/mobs/Mob';
+import { MirrorImage } from '@logic/actors/mobs/npcs/MirrorImage';
+import { GameScene as LogicScene } from '@logic/GameScene';
 import { Dungeon } from '@logic/Dungeon';
 import type { GameEvent } from '@logic/GameEvent';
 import { GameInput } from '@logic/GameInput';
@@ -116,6 +120,20 @@ const hero = (): number => Dungeon.hero.sprite.ref;
 function anyMob(): Mob {
   return present([...Dungeon.level.mobs][0], '第一层应该有怪物');
 }
+
+test('英雄精灵按装扮取图，收到换图事件再换；镜像不受装扮影响', () => {
+  Buff.affect(Dungeon.hero, Disguise, Disguise.DURATION).costume = 'HUNTRESS';
+  const s = create();
+  const sheet = () => s.sprites.char(hero()).sprite.texture;
+  expect(sheet()).toBe(TextureCache.get(Assets.HUNTRESS));
+  Buff.detach(Dungeon.hero, Disguise);
+  expect(sheet()).toBe(TextureCache.get(Assets.WARRIOR));
+  const mirror = new MirrorImage();
+  mirror.duplicate(Dungeon.hero);
+  Buff.affect(Dungeon.hero, Disguise, Disguise.DURATION).costume = 'MAGE';
+  LogicScene.addMob(mirror);
+  expect(s.sprites.char(mirror.sprite.ref).sprite.texture).toBe(TextureCache.get(Assets.WARRIOR));
+});
 
 test('没有地牢画面时，静态方法抛错', () => {
   expect(() => GameScene.emitter()).toThrow('没有地牢画面');
@@ -243,6 +261,7 @@ function everyEvent(): Record<GameEvent['kind'], GameEvent[]> {
     ],
     armor: [{ kind: 'armor', char: me, tier: 2 }],
     sprint: [{ kind: 'sprint', char: me, on: true }],
+    texture: [{ kind: 'texture', char: me, sheet: Assets.MAGE }],
     state: (
       ['burning', 'levitating', 'invisible', 'paralysed', 'frozen', 'illuminated'] as const
     ).flatMap((state) => [

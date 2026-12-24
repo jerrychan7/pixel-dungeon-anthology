@@ -33,6 +33,12 @@ export default {
   Cripple: {
     name: 'Tempang',
   },
+  Disguise: {
+    warrior: 'Menyamar sebagai satria',
+    mage: 'Menyamar sebagai ahli sihir',
+    rogue: 'Menyamar sebagai pengembara',
+    huntress: 'Menyamar sebagai pemburu',
+  },
   Frost: {
     name: 'Membeku',
   },

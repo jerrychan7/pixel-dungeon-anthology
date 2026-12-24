@@ -75,6 +75,7 @@ export default {
     ],
     reason: '来源把健康之力写成生命之力，Minum ia 不通',
   },
+  'WaterOfTransmutation.procced': { own: '自译，未经母语者审校' },
   'WaterOfTransmutation.tileDesc': {
     from: ['remixed', 'WaterOfTransmutation_Info'],
     edits: [

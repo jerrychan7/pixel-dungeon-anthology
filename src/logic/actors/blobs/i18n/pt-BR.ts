@@ -43,6 +43,7 @@ export default {
       'O poder de saúde irradia a partir da água deste poço. Tome um gole dela para curar suas feridas e satisfazer a fome.',
   },
   WaterOfTransmutation: {
+    procced: 'Ao tomar um gole, você sente algo mudar em você.',
     tileDesc:
       'O Poder da mudança irradia a partir da água deste poço. Jogue um item dentro do poço para transformá-lo em outra coisa.',
   },

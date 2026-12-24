@@ -25,6 +25,10 @@ export default {
   },
   'Combo.name': ['shattered', 'actors.buffs.combo.name'],
   'Cripple.name': ['shattered', 'actors.buffs.cripple.name'],
+  'Disguise.warrior': { own: '没有现成译文，自译' },
+  'Disguise.mage': { own: '没有现成译文，自译' },
+  'Disguise.rogue': { own: '没有现成译文，自译' },
+  'Disguise.huntress': { own: '没有现成译文，自译' },
   'Frost.name': ['shattered', 'actors.buffs.frost.name'],
   'Fury.name': {
     from: ['remixed', 'FuryBuff_Name'],

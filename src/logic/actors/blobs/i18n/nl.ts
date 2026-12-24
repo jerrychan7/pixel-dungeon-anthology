@@ -43,6 +43,7 @@ export default {
       'Uit het water van deze put straalt de kracht van gezondheid. Neem er een slok van om je wonden te genezen en je honger te stillen.',
   },
   WaterOfTransmutation: {
+    procced: 'Terwijl je een slok neemt, voel je dat er iets in je verandert.',
     tileDesc:
       'Uit het water van deze put straalt de kracht van verandering. Gooi een voorwerp in de put om het in iets anders te veranderen.',
   },

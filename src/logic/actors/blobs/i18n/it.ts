@@ -43,6 +43,7 @@ export default {
       "L'acqua di questo pozzo irradia il potere della salute. Bevine un sorso per guarire le ferite e saziare la fame.",
   },
   WaterOfTransmutation: {
+    procced: 'Appena bevi un sorso, senti che qualcosa cambia in te.',
     tileDesc:
       "L'acqua di questo pozzo irradia il potere del mutamento. Getta un oggetto nel pozzo per trasformarlo in qualcos'altro.",
   },

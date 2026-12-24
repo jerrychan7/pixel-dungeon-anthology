@@ -33,6 +33,12 @@ export default {
   Cripple: {
     name: 'Zmrzačení',
   },
+  Disguise: {
+    warrior: 'Převlek za válečníka',
+    mage: 'Převlek za mága',
+    rogue: 'Převlek za zloděje',
+    huntress: 'Převlek za lovkyni',
+  },
   Frost: {
     name: 'Zmrazení',
   },

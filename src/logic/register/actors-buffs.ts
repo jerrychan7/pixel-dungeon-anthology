@@ -10,6 +10,7 @@ import { Burning } from '@logic/actors/buffs/Burning';
 import { Charm } from '@logic/actors/buffs/Charm';
 import { Combo } from '@logic/actors/buffs/Combo';
 import { Cripple } from '@logic/actors/buffs/Cripple';
+import { Disguise } from '@logic/actors/buffs/Disguise';
 import { Frost } from '@logic/actors/buffs/Frost';
 import { Fury } from '@logic/actors/buffs/Fury';
 import { GasesImmunity } from '@logic/actors/buffs/GasesImmunity';
@@ -44,6 +45,7 @@ export const actorsBuffs = {
     Charm,
     Combo,
     Cripple,
+    Disguise,
     Frost,
     Fury,
     GasesImmunity,
@@ -77,6 +79,7 @@ export const actorsBuffs = {
     { id: 'actors.buffs.Charm', restorable: true, cl: Charm },
     { id: 'actors.buffs.Combo', restorable: true, cl: Combo },
     { id: 'actors.buffs.Cripple', restorable: true, cl: Cripple },
+    { id: 'actors.buffs.Disguise', restorable: true, cl: Disguise },
     { id: 'actors.buffs.Frost', restorable: true, cl: Frost },
     { id: 'actors.buffs.Fury', restorable: true, cl: Fury },
     { id: 'actors.buffs.GasesImmunity', restorable: true, cl: GasesImmunity },

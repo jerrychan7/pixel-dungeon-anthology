@@ -48,6 +48,10 @@ export default {
     edits: [['què', 'Què']],
     reason: '对照英文改正，未经母语者审校',
   },
+  'Disguise.warrior': { own: '自译，未经母语者审校' },
+  'Disguise.mage': { own: '自译，未经母语者审校' },
+  'Disguise.rogue': { own: '自译，未经母语者审校' },
+  'Disguise.huntress': { own: '自译，未经母语者审校' },
   'Frost.name': {
     from: ['shattered', 'actors.buffs.frost.name'],
     edits: [['đóng băng', 'Đóng băng']],

@@ -43,6 +43,7 @@ export default {
       "Le pouvoir de la santé rayonne de l'eau de ce puits. Prenez-en une gorgée pour soigner vos blessures et calmer votre faim.",
   },
   WaterOfTransmutation: {
+    procced: 'En buvant une gorgée, vous sentez que quelque chose change en vous.',
     tileDesc:
       "Le pouvoir du changement rayonne de l'eau de ce puits. Jetez-y un objet pour le transformer en autre chose.",
   },

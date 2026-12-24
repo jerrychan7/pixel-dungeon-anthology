@@ -48,6 +48,10 @@ export default {
     edits: [['شلل', 'عرج']],
     reason: '对照英文通读后改正语法和用词',
   },
+  'Disguise.warrior': { own: '自译，未经母语者审校' },
+  'Disguise.mage': { own: '自译，未经母语者审校' },
+  'Disguise.rogue': { own: '自译，未经母语者审校' },
+  'Disguise.huntress': { own: '自译，未经母语者审校' },
   'Frost.name': {
     from: ['shattered', 'actors.buffs.frost.name'],
     edits: [['متجمد', 'تجمد']],

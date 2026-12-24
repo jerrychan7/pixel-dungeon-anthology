@@ -40,6 +40,7 @@ export default {
     tileDesc: '生命的力量从井里涌出。喝下井水能在治愈伤口的同时填饱肚子。',
   },
   WaterOfTransmutation: {
+    procced: '你小酌一口后，感觉自己身上起了某种变化。',
     tileDesc: '变化的力量从这口井的水中散发出来。把一件东西扔进井里，它就能变成别的东西。',
   },
   Web: {

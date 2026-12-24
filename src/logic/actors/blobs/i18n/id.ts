@@ -43,6 +43,7 @@ export default {
       'Kekuatan penyembuhan terpancar dari air sumur ini. Sesaplah airnya untuk menyembuhkan lukamu dan menghilangkan rasa lapar.',
   },
   WaterOfTransmutation: {
+    procced: 'Saat menyesapnya, kamu merasa ada sesuatu yang berubah dalam dirimu.',
     tileDesc:
       'Kekuatan perubahan terpancar dari air sumur ini. Lemparkan sebuah barang ke dalam sumur untuk mengubahnya menjadi barang lain.',
   },

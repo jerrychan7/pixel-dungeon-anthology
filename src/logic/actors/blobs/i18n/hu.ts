@@ -43,6 +43,7 @@ export default {
       'A kút vizéből az egészség ereje sugárzik. Igyál egy kortyot, hogy begyógyuljanak a sebeid és elmúljon az éhséged.',
   },
   WaterOfTransmutation: {
+    procced: 'Belekortyolva érzed, hogy valami megváltozik benned.',
     tileDesc:
       'A kút vizéből sugárzik a változás ereje. Dobj bele egy tárgyat és a kút átváltoztatja azt valami mássá.',
   },

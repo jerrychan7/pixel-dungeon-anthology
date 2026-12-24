@@ -33,6 +33,12 @@ export default {
   Cripple: {
     name: 'Què',
   },
+  Disguise: {
+    warrior: 'Cải trang thành chiến binh',
+    mage: 'Cải trang thành pháp sư',
+    rogue: 'Cải trang thành kẻ cướp',
+    huntress: 'Cải trang thành nữ thợ săn',
+  },
   Frost: {
     name: 'Đóng băng',
   },

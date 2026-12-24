@@ -22,6 +22,7 @@ export default {
     ],
     reason: '对着英文复读后改正，统一用字、标点和术语',
   },
+  'WaterOfTransmutation.procced': { own: '没有现成译文，自译' },
   'WaterOfTransmutation.tileDesc': {
     from: ['remixed', 'WaterOfTransmutation_Info'],
     edits: [['水裏', '水裡']],

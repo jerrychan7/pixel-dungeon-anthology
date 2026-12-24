@@ -27,6 +27,12 @@ export default {
     hungryName: 'πείνα',
     starvingName: 'λιμοκτονία',
   },
+  Disguise: {
+    warrior: 'μεταμφίεση σε πολεμιστή',
+    mage: 'μεταμφίεση σε μάγο',
+    rogue: 'μεταμφίεση σε κλέφτη',
+    huntress: 'μεταμφίεση σε κυνηγό',
+  },
   Invisibility: { name: 'αορατότητα' },
   Levitation: { name: 'αιώρηση' },
   Light: { name: 'φωτισμός' },

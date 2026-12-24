@@ -11,6 +11,7 @@
 import { Dungeon } from '@logic/Dungeon';
 import type { Blob } from '@logic/actors/blobs/Blob';
 import type { Char } from '@logic/actors/Char';
+import { Disguise } from '@logic/actors/buffs/Disguise';
 import { HeroClass } from '@logic/actors/hero/HeroClass';
 import { idOfClass } from '@logic/class-ids';
 import type { CharRef, GameEvent, WaitId } from '@logic/GameEvent';
@@ -319,7 +320,13 @@ export class GameScene extends PixelScene implements DungeonView {
   // 英雄照原版先 link 再加进层，隐身时直接是半透明的，不会换层时闪一下。
   // 冰冻例外：冰块要加进精灵所在的层。
   private addCharSprite(layer: Group, char: Char, kind: string): CharEntry {
-    const sprite = createCharSprite(kind, HeroClass.spritesheet(Dungeon.hero.heroClass));
+    const sprite = createCharSprite(
+      kind,
+      // 装扮只换英雄自己的图，镜像还是按职业。
+      kind === 'HeroSprite'
+        ? Disguise.heroSpritesheet(Dungeon.hero)
+        : HeroClass.spritesheet(Dungeon.hero.heroClass),
+    );
     const isHero = char === Dungeon.hero;
     const entry = this.registry.addChar(char, sprite, isHero);
     // link 加状态时会看 visible，例如着火要不要出声。

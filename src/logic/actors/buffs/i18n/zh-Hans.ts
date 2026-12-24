@@ -33,6 +33,12 @@ export default {
   Cripple: {
     name: '残废',
   },
+  Disguise: {
+    warrior: '伪装成战士',
+    mage: '伪装成法师',
+    rogue: '伪装成盗贼',
+    huntress: '伪装成女猎手',
+  },
   Frost: {
     name: '冻结',
   },

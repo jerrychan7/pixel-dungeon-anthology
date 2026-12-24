@@ -302,6 +302,7 @@ type OnCharEvent = Extract<
       | 'shown'
       | 'armor'
       | 'sprint'
+      | 'texture'
       | 'flash'
       | 'text'
       | 'bleed'
@@ -338,6 +339,13 @@ function onChar(target: EventTarget, event: OnCharEvent): void {
       const { sprite } = registry.char(event.char);
       if (sprite instanceof HeroSprite || sprite instanceof MirrorSprite) {
         sprite.updateArmor(event.tier);
+      }
+      break;
+    }
+    case 'texture': {
+      const { sprite } = registry.char(event.char);
+      if (sprite instanceof HeroSprite) {
+        sprite.updateTexture(event.sheet);
       }
       break;
     }
@@ -559,6 +567,7 @@ export function handleEvent(target: EventTarget, event: GameEvent): void {
     case 'shown':
     case 'armor':
     case 'sprint':
+    case 'texture':
     case 'flash':
     case 'text':
     case 'bleed':

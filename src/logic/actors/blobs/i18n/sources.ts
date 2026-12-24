@@ -19,6 +19,7 @@ export const sources = {
   'WaterOfAwareness.tileDesc': ['actors/blobs/WaterOfAwareness', 'tileDesc()'],
   'WaterOfHealth.procced': ['actors/blobs/WaterOfHealth', 'TXT_PROCCED'],
   'WaterOfHealth.tileDesc': ['actors/blobs/WaterOfHealth', 'tileDesc()'],
+  'WaterOfTransmutation.procced': ['gdx:actors/blobs/WaterOfTransmutation', 'TXT_PROCCED'],
   'WaterOfTransmutation.tileDesc': ['actors/blobs/WaterOfTransmutation', 'tileDesc()'],
   'Web.tileDesc': ['actors/blobs/Web', 'tileDesc()'],
 } satisfies JavaSources<typeof en>;

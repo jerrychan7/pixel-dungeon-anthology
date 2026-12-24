@@ -43,6 +43,7 @@ export default {
       'Un poder de salud irradia del agua de este pozo. Bebe un trago para curar tus heridas y satisfacer tu hambre.',
   },
   WaterOfTransmutation: {
+    procced: 'Al tomar un trago, sientes que algo cambia en ti.',
     tileDesc:
       'El poder del cambio irradia del agua de este pozo. Tira un objeto al pozo para convertirlo en otra cosa.',
   },

@@ -169,6 +169,11 @@ export class CharSprite {
     notify({ kind: 'armor', char: this.ref, tier });
   }
 
+  // 只有英雄用，对应 1.9.2a 的 HeroSprite.updateTexture：换一张职业图。原版自己读变装状态决定用哪张，这里由调用方传。
+  updateTexture(sheet: string): void {
+    notify({ kind: 'texture', char: this.ref, sheet });
+  }
+
   // 只有英雄用。和原版一样把参数原样返回，调用方拿它决定速度。
   sprint(on: boolean): boolean {
     notify({ kind: 'sprint', char: this.ref, on });
