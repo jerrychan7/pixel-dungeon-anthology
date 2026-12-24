@@ -1,14 +1,16 @@
 import { defineCategory } from '../core/category';
-import { toHtml } from '../core/html';
+import { collect } from './collect';
 import { draft } from './draft';
+import { render } from './render';
 import { sites } from './sites';
 
 export const effects = defineCategory({
   name: 'effects',
   pages: ['effects'],
-  implemented: false,
+  implemented: true,
   draft,
   sites,
-  collect: () => null,
-  render: () => toHtml(''),
+  collect,
+  shared: ({ buffSources }) => ({ buffSources }),
+  render: (_page, data, ctx) => render(data, ctx),
 });

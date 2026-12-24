@@ -1,0 +1,634 @@
+{
+  "ring": [
+    {
+      "level": 0,
+      "duration": 1,
+      "resist": 0
+    },
+    {
+      "level": 1,
+      "duration": 0.8333,
+      "resist": 0.25
+    },
+    {
+      "level": 2,
+      "duration": 0.75,
+      "resist": 0.4
+    },
+    {
+      "level": 3,
+      "duration": 0.7,
+      "resist": 0.5
+    },
+    {
+      "level": 4,
+      "duration": 0.6667,
+      "resist": 0.5714
+    },
+    {
+      "level": 5,
+      "duration": 0.6429,
+      "resist": 0.625
+    },
+    {
+      "level": 6,
+      "duration": 0.625,
+      "resist": 0.6667
+    },
+    {
+      "level": 7,
+      "duration": 0.6111,
+      "resist": 0.7
+    },
+    {
+      "level": 8,
+      "duration": 0.6,
+      "resist": 0.7273
+    },
+    {
+      "level": 9,
+      "duration": 0.5909,
+      "resist": 0.75
+    },
+    {
+      "level": 10,
+      "duration": 0.5833,
+      "resist": 0.7692
+    }
+  ],
+  "buffs": {
+    "actors.buffs.Amok": {
+      "immune": [
+        "actors.mobs.Monk",
+        "actors.mobs.Senior",
+        "actors.mobs.Golem",
+        "actors.mobs.Yog",
+        "actors.mobs.Yog.RottingFist",
+        "actors.mobs.Yog.BurningFist"
+      ],
+      "cures": []
+    },
+    "actors.buffs.Barkskin": {
+      "immune": [],
+      "cures": []
+    },
+    "actors.buffs.Bleeding": {
+      "immune": [],
+      "cures": [
+        {
+          "how": "healing",
+          "chance": 1
+        },
+        {
+          "how": "carpaccio",
+          "chance": 0.2
+        }
+      ]
+    },
+    "actors.buffs.Blindness": {
+      "immune": [],
+      "cures": []
+    },
+    "actors.buffs.Burning": {
+      "immune": [
+        "actors.mobs.Elemental",
+        "actors.mobs.Piranha",
+        "actors.mobs.Yog",
+        "actors.mobs.Yog.BurningFist",
+        "actors.mobs.npcs.MirrorImage"
+      ],
+      "cures": []
+    },
+    "actors.buffs.Charm": {
+      "immune": [
+        "actors.mobs.Yog"
+      ],
+      "cures": []
+    },
+    "actors.buffs.Combo": {
+      "immune": [],
+      "cures": []
+    },
+    "actors.buffs.Cripple": {
+      "immune": [],
+      "cures": [
+        {
+          "how": "healing",
+          "chance": 1
+        },
+        {
+          "how": "carpaccio",
+          "chance": 0.2
+        }
+      ]
+    },
+    "actors.buffs.Disguise": {
+      "immune": [],
+      "cures": []
+    },
+    "actors.buffs.Frost": {
+      "immune": [
+        "actors.mobs.Piranha"
+      ],
+      "cures": []
+    },
+    "actors.buffs.Fury": {
+      "immune": [],
+      "cures": []
+    },
+    "actors.buffs.GasesImmunity": {
+      "immune": [],
+      "cures": []
+    },
+    "actors.buffs.Hunger": {
+      "immune": [],
+      "cures": []
+    },
+    "actors.buffs.Invisibility": {
+      "immune": [],
+      "cures": []
+    },
+    "actors.buffs.Levitation": {
+      "immune": [],
+      "cures": []
+    },
+    "actors.buffs.Light": {
+      "immune": [],
+      "cures": []
+    },
+    "actors.buffs.MindVision": {
+      "immune": [],
+      "cures": []
+    },
+    "actors.buffs.Ooze": {
+      "immune": [],
+      "cures": []
+    },
+    "actors.buffs.Paralysis": {
+      "immune": [
+        "actors.mobs.FetidRat",
+        "actors.mobs.CursePersonification",
+        "actors.mobs.Piranha",
+        "actors.mobs.King",
+        "actors.mobs.King.Undead",
+        "actors.mobs.npcs.Ghost"
+      ],
+      "cures": []
+    },
+    "actors.buffs.Poison": {
+      "immune": [
+        "actors.mobs.Yog.RottingFist",
+        "actors.mobs.npcs.Bee"
+      ],
+      "cures": [
+        {
+          "how": "healing",
+          "chance": 1
+        },
+        {
+          "how": "carpaccio",
+          "chance": 0.2
+        }
+      ]
+    },
+    "actors.buffs.Rage": {
+      "immune": [],
+      "cures": []
+    },
+    "actors.buffs.Roots": {
+      "immune": [
+        "actors.mobs.Spinner",
+        "actors.mobs.CursePersonification",
+        "actors.mobs.Piranha",
+        "actors.mobs.npcs.Ghost"
+      ],
+      "cures": []
+    },
+    "actors.buffs.Shadows": {
+      "immune": [],
+      "cures": []
+    },
+    "actors.buffs.SnipersMark": {
+      "immune": [],
+      "cures": []
+    },
+    "actors.buffs.Terror": {
+      "immune": [
+        "actors.mobs.Brute",
+        "actors.mobs.Shielded",
+        "actors.mobs.Monk",
+        "actors.mobs.Senior",
+        "actors.mobs.Golem",
+        "actors.mobs.Eye",
+        "actors.mobs.CursePersonification",
+        "actors.mobs.Wraith",
+        "actors.mobs.Yog",
+        "actors.mobs.Yog.RottingFist",
+        "actors.mobs.Yog.BurningFist"
+      ],
+      "cures": []
+    },
+    "actors.buffs.Vertigo": {
+      "immune": [
+        "actors.mobs.King",
+        "actors.mobs.Yog.RottingFist"
+      ],
+      "cures": []
+    },
+    "actors.buffs.Weakness": {
+      "immune": [],
+      "cures": [
+        {
+          "how": "healing",
+          "chance": 1
+        },
+        {
+          "how": "removeCurse",
+          "chance": 1
+        },
+        {
+          "how": "carpaccio",
+          "chance": 0.2
+        }
+      ]
+    },
+    "actors.buffs.Slow": {
+      "immune": [],
+      "cures": []
+    },
+    "plants.Sungrass.Health": {
+      "immune": [],
+      "cures": []
+    },
+    "plants.Earthroot.Armor": {
+      "immune": [],
+      "cures": []
+    },
+    "actors.blobs.SacrificialFire.Marked": {
+      "immune": [],
+      "cures": []
+    },
+    "items.armor.glyphs.Viscosity.DeferedDamage": {
+      "immune": [],
+      "cures": []
+    }
+  },
+  "burning": {
+    "id": "actors.buffs.Burning",
+    "turns": 8,
+    "atHealth": [
+      {
+        "health": 0.75,
+        "damage": {
+          "min": 1,
+          "max": 4
+        },
+        "goesOut": 0.0833
+      },
+      {
+        "health": 0.5,
+        "damage": {
+          "min": 1,
+          "max": 4
+        },
+        "goesOut": 0.1667
+      },
+      {
+        "health": 0.25,
+        "damage": {
+          "min": 1,
+          "max": 4
+        },
+        "goesOut": 0.25
+      }
+    ]
+  },
+  "poison": {
+    "id": "actors.buffs.Poison",
+    "byLeft": [
+      {
+        "left": 2,
+        "first": 1,
+        "total": 2
+      },
+      {
+        "left": 5,
+        "first": 2,
+        "total": 8
+      },
+      {
+        "left": 8,
+        "first": 3,
+        "total": 17
+      },
+      {
+        "left": 11,
+        "first": 4,
+        "total": 29
+      },
+      {
+        "left": 14,
+        "first": 5,
+        "total": 44
+      }
+    ]
+  },
+  "bleeding": {
+    "id": "actors.buffs.Bleeding",
+    "byLevel": [
+      {
+        "level": 5,
+        "total": {
+          "min": 3,
+          "max": 10
+        },
+        "mean": 5.3,
+        "sampled": false
+      },
+      {
+        "level": 10,
+        "total": {
+          "min": 8,
+          "max": 45
+        },
+        "mean": 16.6,
+        "sampled": false
+      },
+      {
+        "level": 20,
+        "total": {
+          "min": 18,
+          "max": 107
+        },
+        "mean": 41.5,
+        "sampled": true
+      }
+    ]
+  },
+  "ooze": {
+    "id": "actors.buffs.Ooze",
+    "damage": 1
+  },
+  "deferred": {
+    "id": "items.armor.glyphs.Viscosity.DeferedDamage",
+    "damage": 1
+  },
+  "hunger": [
+    {
+      "heroClass": "WARRIOR",
+      "hungry": 260,
+      "starving": 360,
+      "step": 10
+    },
+    {
+      "heroClass": "ROGUE",
+      "hungry": 312,
+      "starving": 432,
+      "step": 12
+    }
+  ],
+  "starving": {
+    "id": "actors.buffs.Hunger",
+    "damage": 1,
+    "chance": 0.3
+  },
+  "shadows": {
+    "turns": 4,
+    "hungerSlower": 1.5
+  },
+  "barkskin": {
+    "level": 10,
+    "armor": 10,
+    "turns": 10
+  },
+  "combo": [
+    {
+      "hits": 2,
+      "bonus": 0,
+      "window": 1.1
+    },
+    {
+      "hits": 3,
+      "bonus": 20,
+      "window": 1.11
+    },
+    {
+      "hits": 4,
+      "bonus": 40,
+      "window": 1.01
+    },
+    {
+      "hits": 5,
+      "bonus": 60,
+      "window": 0.91
+    },
+    {
+      "hits": 6,
+      "bonus": 80,
+      "window": 0.81
+    },
+    {
+      "hits": 8,
+      "bonus": 120,
+      "window": 0.61
+    },
+    {
+      "hits": 10,
+      "bonus": 160,
+      "window": 0.41
+    }
+  ],
+  "cripple": 0.5,
+  "fury": {
+    "health": 0.4,
+    "damage": 1.5
+  },
+  "herbalHealing": {
+    "share": 0.1,
+    "every": 5
+  },
+  "herbalArmor": {
+    "share": 1
+  },
+  "gases": [
+    "actors.buffs.Paralysis",
+    "actors.buffs.Vertigo"
+  ],
+  "paralysis": {
+    "id": "actors.buffs.Paralysis",
+    "breaks": [
+      {
+        "health": 20,
+        "damage": 2,
+        "chance": 0.075
+      },
+      {
+        "health": 20,
+        "damage": 5,
+        "chance": 0.15
+      },
+      {
+        "health": 20,
+        "damage": 10,
+        "chance": 0.275
+      }
+    ],
+    "evasion": 0.5
+  },
+  "slowness": [
+    {
+      "left": 1,
+      "time": 1.2
+    },
+    {
+      "left": 2,
+      "time": 1.4
+    },
+    {
+      "left": 5,
+      "time": 2
+    },
+    {
+      "left": 10,
+      "time": 3
+    },
+    {
+      "left": 20,
+      "time": 5
+    }
+  ],
+  "weakness": 2,
+  "sniper": {
+    "time": 0.5
+  },
+  "terror": 10,
+  "marked": 5,
+  "light": 4,
+  "disguise": {
+    "turns": 100,
+    "again": 100
+  },
+  "iconOf": {
+    "actors.buffs.Amok": 9,
+    "actors.buffs.Barkskin": 24,
+    "actors.buffs.Bleeding": 26,
+    "actors.buffs.Blindness": 16,
+    "actors.buffs.Burning": 2,
+    "actors.buffs.Charm": 21,
+    "actors.buffs.Combo": 17,
+    "actors.buffs.Cripple": 23,
+    "actors.buffs.Disguise": 32,
+    "actors.buffs.Frost": 15,
+    "actors.buffs.Fury": 18,
+    "actors.buffs.GasesImmunity": 25,
+    "actors.buffs.Hunger": 5,
+    "actors.buffs.Invisibility": 12,
+    "actors.buffs.Levitation": 1,
+    "actors.buffs.Light": 22,
+    "actors.buffs.MindVision": 0,
+    "actors.buffs.Ooze": 8,
+    "actors.buffs.Paralysis": 4,
+    "actors.buffs.Poison": 3,
+    "actors.buffs.Rage": 30,
+    "actors.buffs.Roots": 11,
+    "actors.buffs.Shadows": 13,
+    "actors.buffs.SnipersMark": 27,
+    "actors.buffs.Terror": 10,
+    "actors.buffs.Vertigo": 29,
+    "actors.buffs.Weakness": 14,
+    "actors.buffs.Slow": 7,
+    "plants.Sungrass.Health": 19,
+    "plants.Earthroot.Armor": 20,
+    "actors.blobs.SacrificialFire.Marked": 31,
+    "items.armor.glyphs.Viscosity.DeferedDamage": 28
+  },
+  "buffSources": [
+    {
+      "buff": "actors.buffs.Hunger",
+      "from": {
+        "draft": "effects",
+        "key": "from.always"
+      },
+      "turns": null,
+      "chance": 1,
+      "sampled": false,
+      "condition": null,
+      "strength": null,
+      "byLevel": null
+    },
+    {
+      "buff": "actors.buffs.Fury",
+      "from": {
+        "draft": "effects",
+        "key": "from.berserker",
+        "params": {
+          "percent": 40
+        }
+      },
+      "turns": null,
+      "chance": 1,
+      "sampled": false,
+      "condition": null,
+      "strength": null,
+      "byLevel": null
+    },
+    {
+      "buff": "actors.buffs.Combo",
+      "from": {
+        "draft": "effects",
+        "key": "from.gladiator"
+      },
+      "turns": null,
+      "chance": 1,
+      "sampled": false,
+      "condition": null,
+      "strength": null,
+      "byLevel": null
+    },
+    {
+      "buff": "actors.buffs.SnipersMark",
+      "from": {
+        "draft": "effects",
+        "key": "from.sniper"
+      },
+      "turns": null,
+      "chance": 1,
+      "sampled": false,
+      "condition": null,
+      "strength": null,
+      "byLevel": null
+    },
+    {
+      "buff": "actors.blobs.SacrificialFire.Marked",
+      "from": {
+        "draft": "effects",
+        "key": "from.markedHero"
+      },
+      "turns": {
+        "min": 5,
+        "max": 5
+      },
+      "chance": 1,
+      "sampled": false,
+      "condition": null,
+      "strength": null,
+      "byLevel": null
+    },
+    {
+      "buff": "actors.buffs.Light",
+      "from": "actors.buffs.Burning",
+      "turns": {
+        "min": 1,
+        "max": 1
+      },
+      "chance": 1,
+      "sampled": false,
+      "condition": {
+        "draft": "effects",
+        "key": "condition.heroOnly"
+      },
+      "strength": null,
+      "byLevel": null
+    }
+  ]
+}
