@@ -35,6 +35,7 @@ import { SewerLevel } from '@logic/levels/SewerLevel';
 import { Terrain } from '@logic/levels/Terrain';
 import { setMobScene } from '@logic/testing/mob-scene';
 import { pick, useRolls } from '@logic/testing/rolls';
+import { Random } from '@logic/outside';
 import { present } from '@shared/at';
 import { beforeEach, describe, expect, test, vi } from 'vitest';
 
@@ -159,6 +160,23 @@ test.each([1, 2, 3, 4, 5, 6])('恶魔大厅首领层第 %i 次生成：出口贴
   }
   expect([Terrain.WALL, Terrain.WALL_DECO]).toContain(level.map[level.exit + 1]);
   expect(level.map[level.exit + WIDTH]).not.toBe(Terrain.WALL);
+});
+
+test('恶魔大厅的墙有四分之一的机会变成墙饰，左边和上边是墙饰时不取随机数', () => {
+  const level = new HallsLevel();
+  level.map = Array.from({ length: LevelGrid.LENGTH }, () => Terrain.WALL);
+  Reflect.set(level, 'roomEntrance', { random: () => cell(3, 2) });
+  const int = vi.spyOn(Random, 'Int').mockReturnValue(0);
+  call(level, 'decorate');
+  expect(new Set(int.mock.calls.map((args) => args.join()))).toEqual(new Set(['4']));
+  // 每次都取到 0：墙饰和普通墙交错排开，只有变成墙饰的格子取过随机数。
+  const first = cell(1, 1);
+  expect([level.map[first], level.map[first + 1], level.map[first + 2]]).toEqual([
+    Terrain.WALL_DECO,
+    Terrain.WALL,
+    Terrain.WALL_DECO,
+  ]);
+  expect(int).toHaveBeenCalledTimes(level.map.filter((t) => t === Terrain.WALL_DECO).length);
 });
 
 test('没有坑房间的层，掉下去落在重新取的刷新格上', () => {

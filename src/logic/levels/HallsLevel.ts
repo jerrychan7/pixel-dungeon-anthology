@@ -1,5 +1,6 @@
 // 对应 [HallsLevel.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/levels/HallsLevel.java#HallsLevel,L37-L44,create,tilesTex,waterTex,water,grass,decorate,tileName,tileDesc)。
 // 熔岩火星和 addVisuals 归画面。
+// 1.9.2a 的改动（墙饰的概率）见 [HallsLevel.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/levels/HallsLevel.java#decorate)。
 
 import { t } from '@logic/levels/i18n';
 import { Assets } from '@content/Assets';
@@ -63,7 +64,7 @@ export class HallsLevel extends RegularLevel {
         map[i] === Terrain.WALL &&
         map[i - 1] !== Terrain.WALL_DECO &&
         map[i - WIDTH] !== Terrain.WALL_DECO &&
-        Random.Int(20) === 0
+        Random.Int(4) === 0
       ) {
         map[i] = Terrain.WALL_DECO;
       }
