@@ -89,22 +89,18 @@ export const draft = {
       digest: 'f82d9596d4cd',
     },
   },
-  amongSeeds: {
-    en: 'A random seed is this one {chance} of the time.',
-    'zh-Hans': '随机出现的种子是它的概率为 {chance}。',
-  },
   startsWith: {
     en: 'Every hero starts with one.',
     'zh-Hans': '每个英雄开局都带一个。',
     rules: { files: ['logic/actors/hero/init-hero.ts'], digest: '60337f7d7109' },
   },
   unsellable: {
-    en: 'Cannot be sold.',
-    'zh-Hans': '不能卖。',
+    en: 'Cannot be sold: {list}.',
+    'zh-Hans': '不能卖：{list}。',
   },
   kept: {
-    en: 'Kept when an {ankh} brings you back.',
-    'zh-Hans': '用{ankh}复活时保留。',
+    en: 'Kept when an {ankh} brings you back: {list}.',
+    'zh-Hans': '用{ankh}复活时保留：{list}。',
     rules: { files: ['logic/actors/hero/Belongings.ts'], digest: '603a795a3493' },
   },
   poisonByDepth: {
@@ -167,9 +163,47 @@ export const draft = {
     en: '(strength {percent} of max health, fading each turn)',
     'zh-Hans': '（强度是生命上限的 {percent}，每回合减弱）',
   },
+  rules: {
+    en: 'General rules',
+    'zh-Hans': '通用规则',
+  },
+  'found.normal': {
+    en: 'every ordinary floor',
+    'zh-Hans': '普通楼层每层',
+  },
+  'found.depth': {
+    en: 'floor {list}',
+    'zh-Hans': '第 {list} 层',
+  },
+  'found.depths': {
+    en: 'floors {list}',
+    'zh-Hans': '第 {list} 层',
+  },
+  'found.others': {
+    en: 'other floors',
+    'zh-Hans': '其余各层',
+  },
+  'found.about': {
+    en: '{where}, about {chance}',
+    'zh-Hans': '{where}约 {chance}',
+  },
+  'found.sure': {
+    en: '{where}, always',
+    'zh-Hans': '{where}一定有',
+  },
+  'seeds.common': {
+    en: 'A seed sells for {price}. A random seed is each kind {chance} of the time (never a {rotberry}), and on an ordinary floor you find a given kind about {found} of the time.',
+    'zh-Hans':
+      '种子每颗卖 {price}。随机出现的种子是某一种的概率为 {chance}（不会是{rotberry}）；普通楼层每层捡到指定一种的概率约 {found}。',
+  },
+  bagSlot: {
+    en: 'A bag itself takes one slot of your backpack.',
+    'zh-Hans': '袋子本身占背包一格。',
+    rules: { files: ['logic/items/bags/Bag.ts', 'logic/items/Item.ts'], digest: '1604ab7cdfc9' },
+  },
   holds: {
-    en: 'Has {size} slots, for: {list}. The bag itself takes one slot of your backpack.',
-    'zh-Hans': '有 {size} 格，能放：{list}。袋子本身占背包一格。',
+    en: 'Has {size} slots, for: {list}.',
+    'zh-Hans': '有 {size} 格，能放：{list}。',
     rules: { files: ['logic/items/bags/Bag.ts', 'logic/items/Item.ts'], digest: '1604ab7cdfc9' },
   },
   byHealthPoison: {
@@ -304,11 +338,13 @@ export const draft = {
     rules: { files: ['logic/plants/Fadeleaf.ts'], digest: 'c3bae7c5e6b0' },
   },
   'Fadeleaf.Seed.2': {
-    en: 'Nothing is teleported on {floor10}, {floor15}, {floor20}, {floor21}, {floor25} or the last floor.',
-    'zh-Hans': '在{floor10}、{floor15}、{floor20}、{floor21}、{floor25}和最后一层传送不了。',
+    en: 'Nothing is teleported on {floor5}, {floor10}, {floor15}, {floor20}, {floor21}, {floor25} or the last floor.',
+    'zh-Hans':
+      '在{floor5}、{floor10}、{floor15}、{floor20}、{floor21}、{floor25}和最后一层传送不了。',
     rules: {
       files: [
         'logic/plants/Fadeleaf.ts',
+        'logic/levels/SewerBossLevel.ts',
         'logic/levels/PrisonBossLevel.ts',
         'logic/levels/CavesBossLevel.ts',
         'logic/levels/CityBossLevel.ts',
@@ -316,7 +352,7 @@ export const draft = {
         'logic/levels/HallsBossLevel.ts',
         'logic/levels/LastLevel.ts',
       ],
-      digest: '326df219b41c',
+      digest: 'fb8f99ae7fdc',
     },
   },
   'Rotberry.Seed.1': {
@@ -335,7 +371,7 @@ export const draft = {
   'IronKey.1': {
     en: 'Opens a locked door on the floor it was found on. It lies on the same floor as the door of a {vault}, {library}, {laboratory}, {crypt}, {treasury}, {statue} or {armory}; the one in a {pit} is in the remains and lets you out.',
     'zh-Hans':
-      '打开拾到它那一层的上锁的门。有{vault}、{library}、{laboratory}、{crypt}、{treasury}、{statue}、{armory}的楼层会放一把；{pit}里的那把在遗骨中，用来出去。',
+      '打开拾到它那一层的上锁的门。有{vault}、{library}、{laboratory}、{crypt}、{treasury}、{statue}、{armory}的楼层会放一把；{pit}里的那把在遗骸中，用来出去。',
     rules: {
       files: [
         'logic/levels/painters/VaultPainter.ts',
@@ -439,13 +475,13 @@ export const draft = {
   },
   'CorpseDust.1': {
     en: 'Wanted by the {wandmaker}, who gives one of two wands for it. It lies in skeletal remains on the floor.',
-    'zh-Hans': '{wandmaker}要的东西，带回去可以从两根法杖里选一根。它在本层的遗骨里。',
+    'zh-Hans': '{wandmaker}要的东西，带回去可以从两根法杖里选一根。它在本层的遗骸里。',
     rules: { files: ['logic/actors/mobs/npcs/Wandmaker.ts'], digest: '3ad13178369a' },
   },
   'CorpseDust.2': {
     en: 'It is cursed: opening the remains that hold it releases a {wraith}. If there is no room for one, you lose {curseDamage} of your current health.',
     'zh-Hans':
-      '它带诅咒：打开装着它的遗骨会放出一只{wraith}；没有地方出现时，扣掉当前生命的 {curseDamage}。',
+      '它带诅咒：打开装着它的遗骸会放出一只{wraith}；没有地方出现时，扣掉当前生命的 {curseDamage}。',
     rules: {
       files: ['logic/items/Heap.ts', 'logic/items/quest/CorpseDust.ts'],
       digest: 'dca56ddd9ed2',
@@ -483,9 +519,9 @@ export const draft = {
     },
   },
   'Pickaxe.1': {
-    en: 'The {blacksmith} lends it for their quest and takes it back. It mines dark gold from the veins in cave walls; mining takes {mineTurns} turns and costs {mineHunger} of hunger.',
+    en: 'The {blacksmith} lends it for their quest and takes it back. It mines dark gold from the veins in cave walls; mining takes {mineTurns} turns (picking up the gold included) and costs {mineHunger} of hunger.',
     'zh-Hans':
-      '{blacksmith}交代任务时借给你，完成时收回。用它挖洞穴墙上的暗金矿脉，每次花 {mineTurns} 回合，增加 {mineHunger} 点饥饿。',
+      '{blacksmith}交代任务时借给你，完成时收回。用它挖洞穴墙上的暗金矿脉，每次花 {mineTurns} 回合（含捡起），增加 {mineHunger} 点饥饿。',
     rules: {
       files: ['logic/actors/mobs/npcs/Blacksmith.ts', 'logic/items/quest/Pickaxe.ts'],
       digest: 'dbfe5c89ef09',
@@ -513,8 +549,9 @@ export const draft = {
     rules: { files: ['logic/actors/mobs/npcs/Imp.ts'], digest: '52b50997af5c' },
   },
   'DwarfToken.2': {
-    en: 'The reward is a +{rewardLevel} ring that is cursed. Only one token is taken; the rest stay with you.',
-    'zh-Hans': '奖励是一枚 +{rewardLevel} 但带诅咒的戒指。只会收走一个徽记，剩下的留在背包里。',
+    en: 'The reward is a +{rewardLow} or +{rewardHigh} ring that is cursed. Only one token is taken; the rest stay with you.',
+    'zh-Hans':
+      '奖励是一枚 +{rewardLow} 或 +{rewardHigh} 但带诅咒的戒指。只会收走一个徽记，剩下的留在背包里。',
     rules: { files: ['logic/actors/mobs/npcs/Imp.ts'], digest: '52b50997af5c' },
   },
   'Amulet.1': {
@@ -566,7 +603,7 @@ export const draft = {
     },
   },
   'Bomb.1': {
-    en: 'Explodes where it lands, hurting what is on that tile and the tiles around it, you included, and destroying things that burn. Those hurt and not killed are {paralysis} for {paralysisTurns} turns. Armor lowers the damage. A {shopkeeper} caught in it leaves and the goods vanish.',
+    en: 'Explodes where it lands, hurting what is on that tile and the tiles around it, you included, and destroying things that burn. Those hurt and not killed are {paralysis} for {paralysisTurns} turns. Armor lowers the damage, and blocking all of it also avoids the {paralysis}. A {shopkeeper} caught in it leaves and the goods vanish.',
     'zh-Hans':
       '在落点爆炸，伤到落点和周围格子里的生物（包括你自己），并毁掉能烧的东西。受了伤而没死的生物{paralysis} {paralysisTurns} 回合。护甲能减轻伤害，伤害全被挡掉时不会{paralysis}。炸到{shopkeeper}，对方会离开，货物消失。',
     rules: {
@@ -650,14 +687,13 @@ export const draft = {
   },
   'TomeOfMastery.1': {
     en: 'Reading it gives your hero a subclass and takes {turns} turns; you cannot read while blinded. A second tome lets you switch to the other one.',
-    'zh-Hans':
-      '阅读后获得一个进阶职业，要花 {turns} 回合；失明时读不了。再得到一本可以改选另一个。',
+    'zh-Hans': '阅读后获得一个专精，要花 {turns} 回合；失明时读不了。再得到一本可以改选另一个。',
     rules: { files: ['logic/items/TomeOfMastery.ts'], digest: '8376f020b59d' },
   },
   'TomeOfMastery.2': {
     en: 'Heroes who have already earned the class’s mastery badge start with one. {tengu} drops one too, unless you have the badge and have not chosen a subclass yet.',
     'zh-Hans':
-      '已经拿到该职业精通徽章的，开局就带一本。{tengu}也会掉落一本；但有徽章而还没选进阶职业时不掉。',
+      '已经拿到该职业精通徽章的，开局就带一本。{tengu}也会掉落一本；但有徽章而还没选专精时不掉。',
     rules: {
       files: ['logic/actors/mobs/Tengu.ts', 'logic/actors/hero/init-hero.ts'],
       digest: 'e0d86fe6d7aa',
@@ -665,7 +701,7 @@ export const draft = {
   },
   'TomeOfMastery.3': {
     en: 'Choosing {berserker} while at or below {furyBelow} health makes you furious at once.',
-    'zh-Hans': '生命不高于 {furyBelow} 时选{berserker}，会立刻狂怒。',
+    'zh-Hans': '生命不高于 {furyBelow} 时选{berserker}，会立刻狂暴。',
     rules: {
       files: ['logic/items/TomeOfMastery.ts', 'logic/actors/buffs/Fury.ts'],
       digest: 'c3229c350a8f',
@@ -704,10 +740,5 @@ export const draft = {
     en: 'A {shopkeeper} touched by a plant’s fire, cold or gas leaves, and the goods vanish.',
     'zh-Hans': '{shopkeeper}被植物的火、寒气或气体波及就会离开，货物消失。',
     rules: { files: ['logic/actors/mobs/npcs/Shopkeeper.ts'], digest: 'b61e96b4d44a' },
-  },
-  lastShop: {
-    en: 'The shop on floor {depth} is there only once the quest of the {imp} is done.',
-    'zh-Hans': '第 {depth} 层的商店要完成{imp}的任务后才有。',
-    rules: { files: ['logic/levels/LastShopLevel.ts'], digest: '2bdd5b0189a9' },
   },
 } satisfies Draft;

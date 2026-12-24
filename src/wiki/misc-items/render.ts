@@ -10,11 +10,14 @@ import { capitalizeShown } from '@shared/i18n';
 import { Challenges } from '@content/Challenges';
 import { t as levelText } from '@logic/levels/i18n';
 import { anchorOf } from '../core/context';
+import { marks, pickupFloors, pickupLine } from './found';
 import { type collect, type Effect, type Entry, IDS } from './collect';
 
 type Data = ReturnType<typeof collect>;
 
 const LAST_SHOP = 21;
+
+const isSeed = (id: string): boolean => id.startsWith('plants.');
 
 /** 条目正文里草稿的句子，键是「条目编号末段」。 */
 function keyOf(id: string): string {
@@ -74,6 +77,7 @@ const LINKS: Readonly<Record<string, string>> = {
   ring: 'items.rings.RingOfHerbalism',
   firstFloor: 'floors.1',
   vialFloor: 'floors.3',
+  floor5: 'floors.5',
   floor10: 'floors.10',
   floor15: 'floors.15',
   floor20: 'floors.20',
@@ -154,6 +158,10 @@ function numbers(entry: Entry): Record<string, HtmlValue> {
       found[name] = percent(chance);
     }
   }
+  if (entry.reward !== undefined) {
+    found['rewardLow'] = entry.reward.min;
+    found['rewardHigh'] = entry.reward.max;
+  }
   if (entry.classes?.[0] !== undefined) {
     found['turns'] = entry.classes[0].turns;
   }
@@ -172,6 +180,11 @@ function turns(ctx: RenderContext, n: number): Html {
   return ctx.common('turns', { n });
 }
 
+function linkList(ctx: RenderContext, ids: readonly string[]): Html {
+  const { list } = marks(ctx);
+  return html`${ids.map((id, i) => html`${i > 0 && list}${ctx.link(id)}`)}`;
+}
+
 function effectText(ctx: RenderContext, effect: Effect): HtmlValue {
   if (effect.kind === 'nothing') {
     return ctx.text('effect.nothing');
@@ -181,7 +194,7 @@ function effectText(ctx: RenderContext, effect: Effect): HtmlValue {
   }
   if (effect.kind === 'cure') {
     return ctx.text('effect.cure', {
-      list: html`${effect.cured.map((id, i) => html`${i > 0 && ', '}${ctx.link(id)}`)}`,
+      list: linkList(ctx, effect.cured),
     });
   }
   const buff = ctx.link(effect.buff ?? '');
@@ -296,12 +309,12 @@ function holds(ctx: RenderContext, entry: Entry): Html | false {
     if (page === 'wands' || page === 'scrolls') {
       return ctx.pageLink(page);
     }
-    return html`${ids.map((id, i) => html`${i > 0 && ', '}${ctx.link(id)}`)}`;
+    return linkList(ctx, ids);
   });
   return paragraph(
     ctx.text('holds', {
       size: entry.size ?? 0,
-      list: html`${parts.map((part, i) => html`${i > 0 && ', '}${part}`)}`,
+      list: html`${parts.map((part, i) => html`${i > 0 && marks(ctx).list}${part}`)}`,
     }),
   );
 }
@@ -310,27 +323,46 @@ function hungerLine(ctx: RenderContext, entry: Entry): Html | false {
   return entry.restores !== undefined && paragraph(ctx.text('restores', { n: entry.restores }));
 }
 
-function shopFacts(ctx: RenderContext, entry: Entry): Html[] {
-  const out: Html[] = [];
-  if (entry.shop.length > 0) {
-    out.push(
-      table(
-        [ctx.common('depth'), ctx.common('shopPrice')],
-        entry.shop.map((row) => [row.depth, row.price]),
-      ),
-    );
-    // 最后一家是小恶魔的，任务做完才开。
-    const last = entry.shop.find((row) => row.depth === LAST_SHOP);
-    if (last !== undefined) {
-      const imp = ctx.link('actors.mobs.npcs.Imp');
-      out.push(paragraph(ctx.text('lastShop', { depth: last.depth, imp })));
-    }
-  }
-  return out;
+function shopTable(ctx: RenderContext, entry: Entry): Html | false {
+  return (
+    entry.shop.length > 0 &&
+    table(
+      [ctx.common('depth'), ctx.common('shopPrice')],
+      entry.shop.map((row) => [row.depth, row.price]),
+    )
+  );
 }
 
+// 掉落来源。概率和条件相同的来源写在一起，条件只说一次。
+function dropLine(ctx: RenderContext, id: string): Html | false {
+  const groups = new Map<string, { sources: string[]; tail: Html }>();
+  const zh = ctx.language.startsWith('zh');
+  for (const drop of ctx.shared.drops.filter((one) => one.item === id)) {
+    const condition = drop.condition === null ? null : ctx.textFrom(drop.condition);
+    const tail = html`${percent(drop.chance)}${
+      condition !== null && (zh ? html`（${condition}）` : html` (${condition})`)
+    }`;
+    const group = groups.get(String(tail)) ?? { sources: [], tail };
+    if (!group.sources.includes(drop.source)) {
+      group.sources.push(drop.source);
+    }
+    groups.set(String(tail), group);
+  }
+  const { colon, semicolon } = marks(ctx);
+  return (
+    groups.size > 0 &&
+    paragraph(
+      html`${ctx.common('droppedBy')}${colon}${[...groups.values()].map(
+        (group, i) => html`${i > 0 && semicolon}${linkList(ctx, group.sources)} ${group.tail}`,
+      )}`,
+    )
+  );
+}
+
+// 这种种子的价钱、随机出现的比例、每层捡到的概率都和别的种子一样，写在页首。
 function facts(ctx: RenderContext, id: string, entry: Entry, data: Data): Html[] {
   const out: Html[] = [];
+  const { colon } = marks(ctx);
   if (entry.perFloor !== undefined) {
     out.push(paragraph(ctx.text('perFloor', { ...names(), chance: percent(entry.perFloor) })));
   }
@@ -345,54 +377,116 @@ function facts(ctx: RenderContext, id: string, entry: Entry, data: Data): Html[]
       ),
     );
   }
-  if (entry.amongSeeds !== undefined && entry.amongSeeds > 0) {
-    out.push(paragraph(ctx.text('amongSeeds', { chance: percent(entry.amongSeeds) })));
-  }
   if (entry.startsWith.length === Object.keys(HeroClass).filter((k) => /^[A-Z]+$/.test(k)).length) {
     out.push(paragraph(ctx.text('startsWith')));
   }
-  out.push(
-    paragraph(
-      entry.price > 0
-        ? html`${ctx.common('price')}: ${entry.price}`
-        : id === 'items.Gold'
-          ? ''
-          : ctx.text('unsellable'),
-    ),
-  );
-  out.push(...shopFacts(ctx, entry));
-  if (entry.keptOnResurrect && !id.startsWith('items.keys.')) {
-    out.push(paragraph(ctx.text('kept', params(ctx))));
+  if (entry.price > 0 && !isSeed(id)) {
+    out.push(paragraph(html`${ctx.common('price')}${colon}${entry.price}`));
   }
-  const drops = ctx.shared.drops.filter((drop) => drop.item === id);
-  if (drops.length > 0) {
-    out.push(
-      paragraph(
-        html`${ctx.common('droppedBy')}:
-        ${drops.map(
-          (drop, i) =>
-            html`${i > 0 && '; '}${ctx.link(drop.source)}
-            ${percent(drop.chance)}${drop.condition !== null && html` (${ctx.textFrom(drop.condition)})`}`,
-        )}`,
-      ),
-    );
+  const shop = shopTable(ctx, entry);
+  if (shop !== false) {
+    out.push(shop);
   }
-  const found = ctx.shared.found.filter((row) => row.item === id);
-  if (found.length > 0) {
-    out.push(
-      paragraph(ctx.common('foundOn')),
-      table(
-        [ctx.common('depth'), ctx.common('chance')],
-        found.map((row) => [row.depth, percent(row.chance)]),
-      ),
+  const drops = dropLine(ctx, id);
+  if (drops !== false) {
+    out.push(drops);
+  }
+  // 露珠瓶和护符在哪几层已经写在句子里；种子的写在页首。
+  if (!isSeed(id) && id !== 'items.DewVial' && id !== 'items.Amulet') {
+    const line = pickupLine(
+      ctx,
+      ctx.shared.found.filter((row) => row.item === id),
     );
-    out.push(paragraph(ctx.common('sampled')));
+    if (line !== false) {
+      out.push(line);
+    }
   }
   if (id === 'items.Dewdrop') {
     const values = { ...params(ctx), chance: percent(data.grass.dew) };
     out.push(paragraph(ctx.text('grassDew', values)));
   }
   return out;
+}
+
+// 一页里各条目都要说的话，只在页首说一次。
+function pageRules(ctx: RenderContext, data: Data, onPage: readonly string[]): Html[] {
+  const entries = onPage.map((id) => [id, data.entries[id]] as const);
+  const sellsAtLastShop = entries.some(
+    ([, entry]) => entry?.shop.some((row) => row.depth === LAST_SHOP) === true,
+  );
+  const kept = entries
+    .filter(([id, entry]) => entry?.keptOnResurrect === true && !id.startsWith('items.keys.'))
+    .map(([id]) => id);
+  const unsellable = entries
+    .filter(([id, entry]) => entry?.price === 0 && id !== 'items.Gold')
+    .map(([id]) => id);
+  return [
+    ...(kept.length > 0
+      ? [paragraph(ctx.text('kept', { ...params(ctx), list: linkList(ctx, kept) }))]
+      : []),
+    ...(unsellable.length > 0
+      ? [paragraph(ctx.text('unsellable', { list: linkList(ctx, unsellable) }))]
+      : []),
+    ...(sellsAtLastShop ? [paragraph(ctx.common('shopFloor21'))] : []),
+    ...(onPage.some((id) => id.startsWith('items.bags.')) ? [paragraph(ctx.text('bagSlot'))] : []),
+    paragraph(ctx.common('pickupNote')),
+  ];
+}
+
+function seedRules(ctx: RenderContext, data: Data): Html[] {
+  const { plants, grass } = data;
+  const seeds = IDS.filter(isSeed).flatMap((id) => {
+    const entry = data.entries[id];
+    return entry !== undefined && (entry.amongSeeds ?? 0) > 0 ? [{ id, entry }] : [];
+  });
+  const floors = seeds.flatMap(({ id }) =>
+    pickupFloors(ctx.shared.found.filter((row) => row.item === id)),
+  );
+  const first = seeds[0]?.entry;
+  const found = floors.reduce((sum, floor) => sum + floor.p, 0) / floors.length;
+  return [
+    paragraph(ctx.text('seeds.use', { turns: plants.plantTurns })),
+    paragraph(ctx.text('seeds.grass', { ...params(ctx), chance: percent(grass.seed) })),
+    paragraph(
+      ctx.text('seeds.common', {
+        price: first?.price ?? 0,
+        chance: percent(first?.amongSeeds ?? 0),
+        found: percent(Math.round(found * 100) / 100),
+        rotberry: ctx.link('plants.Rotberry.Seed'),
+      }),
+    ),
+    paragraph(ctx.text('seeds.shop', params(ctx))),
+    paragraph(
+      ctx.text('seeds.warden', {
+        ...params(ctx),
+        percent: percent(plants.wardenBarkskin),
+        grassPercent: percent(plants.wardenGrass),
+        seed: percent(plants.wardenSeed),
+        dew: percent(plants.wardenDew),
+      }),
+    ),
+  ];
+}
+
+function foodRules(ctx: RenderContext, data: Data): Html[] {
+  const { hunger } = data;
+  const food = data.entries['items.food.Food'];
+  return [
+    paragraph(
+      ctx.text('hunger', {
+        ...names(),
+        interval: hunger.full.interval,
+        rogueInterval: hunger.rogue.interval,
+        step: hunger.full.step,
+        hungry: Hunger.HUNGRY,
+        starving: Hunger.STARVING,
+        chance: percent(hunger.full.chance),
+        damage: hunger.full.damage,
+      }),
+    ),
+    paragraph(ctx.text('eating', { eat: food?.eatTurns ?? 0 })),
+    paragraph(ctx.text('warriorMage', { ...names(), heal: food?.warriorHeal ?? 0 })),
+  ];
 }
 
 export function render(
@@ -419,39 +513,16 @@ export function render(
     );
   };
   const onPage = IDS.filter((id) => anchorOf(id).page === page);
+  const general = pageRules(ctx, data, onPage);
   if (page !== 'food') {
-    return html`${onPage.map(section)}`;
+    return html`${ctx.rules(ctx.text('rules'), html`${general}`)} ${onPage.map(section)}`;
   }
-  const { plants, grass, hunger } = data;
-  const seed = { ...params(ctx), chance: percent(grass.seed) };
-  const seedIntro = html`${ctx.heading(ctx.text('seeds'))}
-  ${paragraph(ctx.text('seeds.use', { turns: plants.plantTurns }))}
-  ${paragraph(ctx.text('seeds.alchemy', { ...names(), random: percent(plants.randomPotion) }))}
-  ${paragraph(ctx.text('seeds.grass', seed))} ${paragraph(ctx.text('seeds.shop', params(ctx)))}
-  ${paragraph(
-    ctx.text('seeds.warden', {
-      ...params(ctx),
-      percent: percent(plants.wardenBarkskin),
-      grassPercent: percent(plants.wardenGrass),
-      seed: percent(plants.wardenSeed),
-      dew: percent(plants.wardenDew),
-    }),
-  )}`;
-  const food = data.entries['items.food.Food'];
-  return html`${paragraph(
-    ctx.text('hunger', {
-      ...names(),
-      interval: hunger.full.interval,
-      rogueInterval: hunger.rogue.interval,
-      step: hunger.full.step,
-      hungry: Hunger.HUNGRY,
-      starving: Hunger.STARVING,
-      chance: percent(hunger.full.chance),
-      damage: hunger.full.damage,
-    }),
-  )}
-  ${paragraph(ctx.text('eating', { eat: food?.eatTurns ?? 0 }))}
-  ${paragraph(ctx.text('warriorMage', { ...names(), heal: food?.warriorHeal ?? 0 }))}
-  ${onPage.filter((id) => !id.startsWith('plants.')).map(section)} ${seedIntro}
-  ${onPage.filter((id) => id.startsWith('plants.')).map(section)}`;
+  const alchemy = paragraph(
+    ctx.text('seeds.alchemy', { ...names(), random: percent(data.plants.randomPotion) }),
+  );
+  return html`${ctx.rules(ctx.text('rules'), html`${foodRules(ctx, data)} ${general}`)}
+  ${ctx.rules(ctx.text('seeds'), html`${seedRules(ctx, data)}`)}
+  ${onPage.filter((id) => !isSeed(id)).map(section)} ${ctx.heading(ctx.text('seeds'))}
+  ${onPage.filter(isSeed).map(section)}
+  ${ctx.heading(levelText('Level.alchemyName'), 'alchemy-pot')} ${alchemy}`;
 }

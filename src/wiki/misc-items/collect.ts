@@ -46,7 +46,7 @@ import {
 import {
   curseDamage,
   roseKills,
-  impRewardLevel,
+  impRewardLevels,
   pickaxe,
   goldWanted,
   tokensWanted,
@@ -421,7 +421,7 @@ const OWN: Readonly<Record<string, () => object>> = {
   'items.quest.DwarfToken': () => ({
     golems: tokensWanted(false),
     monks: tokensWanted(true),
-    rewardLevel: impRewardLevel(),
+    reward: impRewardLevels(),
   }),
   'items.Bomb': bomb,
   'items.Gold': () => ({ amount: SOME_DEPTHS.map(goldAt) }),
@@ -632,7 +632,7 @@ export interface Entry {
   wanted?: number;
   curseDamage?: number;
   maxKills?: number;
-  rewardLevel?: number;
+  reward?: Range;
   inGarden?: number;
   golems?: number;
   monks?: number;

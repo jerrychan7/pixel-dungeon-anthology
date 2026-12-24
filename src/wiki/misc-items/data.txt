@@ -478,7 +478,10 @@
       "startsWith": [],
       "golems": 6,
       "monks": 8,
-      "rewardLevel": 4
+      "reward": {
+        "min": 3,
+        "max": 4
+      }
     },
     "items.quest.PhantomFish": {
       "price": 0,
@@ -497,7 +500,7 @@
         "min": 3,
         "max": 12
       },
-      "mineTurns": 2,
+      "mineTurns": 3,
       "mineHunger": 36
     },
     "items.quest.RatSkull": {

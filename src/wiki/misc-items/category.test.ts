@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { HeroClass } from '@logic/actors/hero/HeroClass';
 import { idOfClass } from '@logic/class-ids';
+import { Dungeon } from '@logic/Dungeon';
 import { DungeonSetup } from '@logic/DungeonSetup';
 import { DewVial } from '@logic/items/DewVial';
 import { Keyring } from '@logic/items/bags/Keyring';
@@ -92,5 +93,20 @@ describe('复活和露珠瓶', () => {
   it('写在句子里的进阶职业名和游戏词条一致', () => {
     expect(draft.wardenAnyPlant['zh-Hans']).toContain(zhHans.HeroSubClass.warden);
     expect(draft.tomeFury['zh-Hans']).toContain(zhHans.HeroSubClass.berserker);
+  });
+});
+
+describe('传送', () => {
+  // 消逝草那句列出的层挑不出传送的落点。
+  it('首领层、最后的商店层和护符层挑不出随机位置', () => {
+    for (const depth of [5, 10, 15, 20, 21, 25, 26]) {
+      GameScene.isOpen = false;
+      DungeonSetup.init(HeroClass.WARRIOR, 0);
+      Dungeon.depth = depth - 1;
+      const level = DungeonSetup.newLevel();
+      DungeonSetup.switchLevel(level, level.entrance);
+      const cells = Array.from({ length: 20 }, () => level.randomRespawnCell());
+      expect([depth, ...new Set(cells)]).toEqual([depth, -1]);
+    }
   });
 });

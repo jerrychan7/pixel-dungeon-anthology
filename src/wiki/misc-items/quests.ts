@@ -1,4 +1,5 @@
 // 任务和任务物品的取数。
+import type { Range } from '../core/types';
 import { Buff } from '@logic/actors/buffs/Buff';
 import { Hunger } from '@logic/actors/buffs/Hunger';
 import { Blacksmith, BlacksmithQuest } from '@logic/actors/mobs/npcs/Blacksmith';
@@ -58,12 +59,27 @@ export function roseKills(): number {
   });
 }
 
-// 小恶魔奖励的戒指的强化等级。
-export function impRewardLevel(): number {
-  // 第 19 层一定出现小恶魔。
-  const scene = openScene({ depth: 19 });
-  ImpQuest.spawn(questLevel(scene));
-  return need(ImpQuest.reward ?? undefined).level();
+// 固定种子的随机数，让结果每次一样。
+function seeded(seed: number): Random {
+  let state = seed;
+  return new Random(() => {
+    state = (state * 48271) % 2147483647;
+    return state / 2147483647;
+  });
+}
+
+// 小恶魔奖励的戒指的强化等级：抽 40 次，取出现过的最低和最高。
+export function impRewardLevels(): Range {
+  const levels = Array.from({ length: 40 }, (_, i) => {
+    // 第 19 层一定出现小恶魔。
+    const level = questLevel(openScene({ depth: 19 }));
+    Reflect.set(ImpQuest, 'spawned', false);
+    withRandom(seeded(i + 1), () => {
+      ImpQuest.spawn(level);
+    });
+    return need(ImpQuest.reward ?? undefined).level();
+  });
+  return { min: Math.min(...levels), max: Math.max(...levels) };
 }
 
 export function pickaxe() {
@@ -75,8 +91,9 @@ export function pickaxe() {
   const before = Number(Reflect.get(hunger, 'level'));
   const time = scene.hero.cooldown();
   pick.execute(scene.hero, 'MINE');
-  const mineTurns = scene.hero.cooldown() - time;
+  // 挖完才捡起暗金矿，捡起也花时间。
   settle(scene);
+  const mineTurns = scene.hero.cooldown() - time;
   return {
     strength: pick.STR,
     damage: { min: pick.min(), max: pick.max() },
