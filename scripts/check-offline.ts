@@ -139,7 +139,9 @@ async function offlinePlay(browser: Browser, base: string, deployment: Deploymen
   // 装成应用要用的 manifest 和图标也存下了。
   const kept = await page.evaluate(async () =>
     Promise.all(
-      ['manifest.webmanifest', 'icons/favicon-32.png'].map(async (file) => (await fetch(file)).ok),
+      ['../manifest.webmanifest', '../icons/favicon-32.png'].map(
+        async (file) => (await fetch(file)).ok,
+      ),
     ),
   );
   check(kept.every(Boolean), '断网时取不到 manifest 或图标。');
@@ -217,7 +219,10 @@ async function twoTabs(
   check((await running(playing)) === entryOf(first), '玩着的标签页应当还是旧版。');
   check((await playing.locator(NOTICE).count()) === 0, '地牢里出现了新版本提示。');
   // 服务器上已经没有旧的入口脚本，缓存里还有。
-  const old = await playing.evaluate(async (path) => (await fetch(path)).status, entryOf(first));
+  const old = await playing.evaluate(
+    async (path) => (await fetch(`../${path}`)).status,
+    entryOf(first),
+  );
   check(old === 200, `旧页面取旧文件得到 ${old}。`);
   await context.close();
 }
