@@ -113,6 +113,10 @@ for (const dir of i18nDirs(root)) {
       ? [sources[index] ?? '']
       : [],
   );
+  // index.html 里的话由打包插件从 src/ui/i18n 取，那个文件不在 src/ 下。
+  if (dir === 'src/ui/i18n') {
+    users.push(readFileSync(join(root, 'scripts/entry-failure.plugin.ts'), 'utf8'));
+  }
   for (const key of unusedKeys(keys(await english(root, dir)), users)) {
     console.log(`${dir} 里没人用的键：${key}`);
     failed += 1;

@@ -101,6 +101,7 @@ export default {
     edits: [['اغلاق', 'إغلاق']],
     reason: '对照英文改正拼写、标点和写法',
   },
+  'App.pageFailed': { own: '自译，未经母语者审校' },
   'Failure.openSavesDetail': { own: '自译，未经母语者审校' },
   'Failure.saveSlowDetail': { own: '自译，未经母语者审校' },
   'Failure.seeConsole': { own: '自译，未经母语者审校' },

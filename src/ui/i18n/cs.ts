@@ -53,6 +53,7 @@ export default {
     slow: 'Trvá to dlouho. Můžeš dál čekat, nebo obnovit stránku.',
     saveFailed: 'Hru se nepodařilo uložit. Pokud teď stránku zavřeš, přijdeš o postup.',
     close: 'Zavřít',
+    pageFailed: 'Stránku se nepodařilo načíst. Zkontroluj připojení a zkus to znovu.',
   },
   Failure: {
     openSavesDetail: 'Prohlížeči se nepodařilo otevřít databázi uložených her.',

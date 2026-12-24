@@ -53,6 +53,7 @@ export default {
     slow: 'To trwa długo. Możesz poczekać lub odświeżyć stronę.',
     saveFailed: 'Nie udało się zapisać gry. Jeśli teraz zamkniesz stronę, stracisz postępy.',
     close: 'Zamknij',
+    pageFailed: 'Nie udało się wczytać strony. Sprawdź połączenie i spróbuj ponownie.',
   },
   Failure: {
     openSavesDetail: 'Przeglądarka nie mogła otworzyć bazy zapisów.',

@@ -1,6 +1,7 @@
 import { fileURLToPath } from 'node:url';
 import solid from '@solidjs/vite-plugin';
 import { defineConfig } from 'vitest/config';
+import { entryFailure } from './scripts/entry-failure.plugin.ts';
 import { fullReload } from './scripts/full-reload.ts';
 import { deniedPaths, lanAccess } from './scripts/lan-access.plugin.ts';
 import { languageIcon } from './scripts/language-icon.plugin.ts';
@@ -26,13 +27,14 @@ export default defineConfig({
   base: './',
   // 界面用 Solid 2 写，代码里嵌的页面结构由这个插件在构建时转换。
   // generatedAssets 由版本库里的源素材生成产物，开发服务器和打包都用；fullReload 让一部分改动整页刷新。
-  // languageIcon 从 espd 的图标图里切出语言按钮的图标；languages 把每种语言的词条打成单独的 JSON；publishLicenses 提供和打包许可文本。
+  // languageIcon 从 espd 的图标图里切出语言按钮的图标；languages 把每种语言的词条打成单独的 JSON；entryFailure 把入口脚本取不到时的话按语言写进 index.html；publishLicenses 提供和打包许可文本。
   // offline 在打包最后生成 service worker（sw.js），断网也能玩靠它。
   // lanAccess 让局域网里的设备能用 https 打开开发服务器和预览服务器。
   plugins: [
     solid(),
     languages(fileURLToPath(new URL('.', import.meta.url))),
     fullReload(),
+    entryFailure(fileURLToPath(new URL('.', import.meta.url))),
     languageIcon(),
     lanAccess(fileURLToPath(new URL('.', import.meta.url))),
     publishLicenses(fileURLToPath(new URL('.', import.meta.url))),

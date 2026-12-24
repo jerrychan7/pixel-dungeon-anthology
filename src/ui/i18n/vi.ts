@@ -53,6 +53,7 @@ export default {
     slow: 'Việc này đang mất nhiều thời gian. Bạn có thể đợi tiếp hoặc tải lại trang.',
     saveFailed: 'Không lưu được trò chơi. Nếu đóng trang bây giờ, bạn sẽ mất tiến trình.',
     close: 'Đóng',
+    pageFailed: 'Không tải được trang. Hãy kiểm tra kết nối rồi thử lại.',
   },
   Failure: {
     openSavesDetail: 'Trình duyệt không mở được cơ sở dữ liệu lưu trò chơi.',

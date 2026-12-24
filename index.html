@@ -33,16 +33,38 @@
             .catch(() => {})
             .then(() => location.reload());
         };
+        // 语言代码 → [提示, 重试按钮, 从右往左时是 1]。打包时从词条写进来，见 scripts/entry-failure.plugin.ts。
+        const TEXTS = __ENTRY_FAILURE_TEXT__;
+        // 按浏览器的语言次序取第一个有词条的，归并规则和 src/shared/languages.ts 的 matchLanguage 相同。
+        const pick = () => {
+          for (const tag of navigator.languages) {
+            try {
+              const { language, script } = new Intl.Locale(tag.replaceAll('_', '-')).maximize();
+              let code = language;
+              if (language === 'zh') code = script === 'Hant' ? 'zh-Hant' : 'zh-Hans';
+              if (language === 'pt') code = 'pt-BR';
+              if (Object.hasOwn(TEXTS, code)) return code;
+            } catch {
+              // 认不出的标记跳过。
+            }
+          }
+          return 'en';
+        };
+        // 这时别的文件可能一个也取不到，样子全部写成内联的。
         const show = () => {
-          const chinese = /^zh/i.test(navigator.language);
+          const code = pick();
+          const [message, retry, rtl] = TEXTS[code];
           const text = document.createElement('p');
           text.setAttribute('role', 'alert');
-          text.textContent = chinese
-            ? '页面没有载入成功。请检查网络后重试。'
-            : 'The page failed to load. Check your connection and try again.';
+          text.textContent = message;
+          text.style.cssText = 'margin:0 0 20px';
           const button = document.createElement('button');
           button.type = 'button';
-          button.textContent = chinese ? '重试' : 'Retry';
+          button.textContent = retry;
+          button.style.cssText =
+            'min-height:48px;min-width:144px;padding:8px 24px;font:inherit;color:#fff;background:#8c2f2a;' +
+            'border:3px solid #000;border-radius:0;cursor:pointer;' +
+            'box-shadow:inset 3px 3px 0 #c8584a,inset -3px -3px 0 #4a1512';
           // 点重试从头走一遍上面的几步。由点击触发，不会自己循环。
           button.addEventListener('click', () => {
             try {
@@ -52,8 +74,13 @@
             }
             reload();
           });
+          document.documentElement.style.background = '#000';
           const app = document.querySelector('#app');
-          app.style.textAlign = 'center';
+          app.lang = code;
+          app.dir = rtl ? 'rtl' : 'ltr';
+          app.style.cssText =
+            'box-sizing:border-box;max-width:32em;margin:0 auto;padding:32px 16px;text-align:center;' +
+            'color:#fff;font:16px/1.6 system-ui,sans-serif;overflow-wrap:break-word';
           app.replaceChildren(text, button);
         };
         const showWhenParsed = () => {

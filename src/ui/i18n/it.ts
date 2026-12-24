@@ -53,6 +53,7 @@ export default {
     slow: 'Ci sta mettendo molto. Puoi continuare ad aspettare o ricaricare la pagina.',
     saveFailed: 'Impossibile salvare la partita. Se chiudi la pagina ora, perderai i progressi.',
     close: 'Chiudi',
+    pageFailed: 'Impossibile caricare la pagina. Controlla la connessione e riprova.',
   },
   Failure: {
     openSavesDetail: 'Il browser non è riuscito ad aprire il database dei salvataggi.',

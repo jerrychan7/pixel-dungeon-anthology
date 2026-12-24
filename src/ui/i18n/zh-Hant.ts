@@ -53,6 +53,7 @@ export default {
     slow: '花了很久仍沒有結果。可以繼續等，或重新整理頁面。',
     saveFailed: '無法寫入存檔。現在關閉頁面會遺失進度。',
     close: '關閉',
+    pageFailed: '頁面沒有載入成功。請檢查網路後重試。',
   },
   Failure: {
     openSavesDetail: '瀏覽器無法開啟存檔資料庫。',

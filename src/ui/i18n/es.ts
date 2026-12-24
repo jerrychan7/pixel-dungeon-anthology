@@ -54,6 +54,7 @@ export default {
     saveFailed:
       'No se ha podido guardar la partida. Si cierras la página ahora, perderás el progreso.',
     close: 'Cerrar',
+    pageFailed: 'No se ha podido cargar la página. Comprueba tu conexión e inténtalo de nuevo.',
   },
   Failure: {
     openSavesDetail: 'El navegador no ha podido abrir la base de datos de partidas guardadas.',

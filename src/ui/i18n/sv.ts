@@ -53,6 +53,7 @@ export default {
     slow: 'Det här tar lång tid. Du kan vänta eller ladda om sidan.',
     saveFailed: 'Spelet kunde inte sparas. Om du stänger sidan nu förlorar du dina framsteg.',
     close: 'Stäng',
+    pageFailed: 'Sidan kunde inte laddas. Kontrollera anslutningen och försök igen.',
   },
   Failure: {
     openSavesDetail: 'Webbläsaren kunde inte öppna databasen med sparade spel.',

@@ -54,6 +54,7 @@ export default {
     saveFailed:
       'Permainan tidak dapat disimpan. Jika anda menutup halaman sekarang, kemajuan anda akan hilang.',
     close: 'Tutup',
+    pageFailed: 'Halaman gagal dimuatkan. Semak sambungan anda dan cuba lagi.',
   },
   Failure: {
     openSavesDetail: 'Pelayar tidak dapat membuka pangkalan data permainan tersimpan.',

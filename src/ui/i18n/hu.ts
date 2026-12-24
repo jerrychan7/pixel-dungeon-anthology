@@ -54,6 +54,7 @@ export default {
     saveFailed:
       'A játékot nem sikerült elmenteni. Ha most bezárod az oldalt, elveszik az előrehaladásod.',
     close: 'Bezárás',
+    pageFailed: 'Az oldalt nem sikerült betölteni. Ellenőrizd a kapcsolatot, és próbáld újra.',
   },
   Failure: {
     openSavesDetail: 'A böngésző nem tudta megnyitni a mentések adatbázisát.',

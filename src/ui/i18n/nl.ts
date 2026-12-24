@@ -54,6 +54,8 @@ export default {
     saveFailed:
       'Het spel kon niet worden opgeslagen. Als je de pagina nu sluit, verlies je je voortgang.',
     close: 'Sluiten',
+    pageFailed:
+      'De pagina kon niet worden geladen. Controleer je verbinding en probeer het opnieuw.',
   },
   Failure: {
     openSavesDetail: 'De browser kon de database met opgeslagen spellen niet openen.',

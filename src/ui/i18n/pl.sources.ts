@@ -87,6 +87,7 @@ export default {
     own: '自译，未经母语者审校',
   },
   'App.close': { own: '自译，未经母语者审校' },
+  'App.pageFailed': { own: '自译，未经母语者审校' },
   'Failure.openSavesDetail': {
     own: '自译，未经母语者审校',
   },

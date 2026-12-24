@@ -53,6 +53,7 @@ export default {
     slow: 'Ini memakan waktu lama. Kamu bisa terus menunggu, atau muat ulang halaman.',
     saveFailed: 'Game tidak bisa disimpan. Jika halaman ditutup sekarang, kemajuanmu akan hilang.',
     close: 'Tutup',
+    pageFailed: 'Halaman gagal dimuat. Periksa koneksimu lalu coba lagi.',
   },
   Failure: {
     openSavesDetail: 'Browser tidak bisa membuka basis data game tersimpan.',

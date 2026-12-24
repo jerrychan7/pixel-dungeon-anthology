@@ -48,6 +48,7 @@ export const sources = {
   'App.slow': { own: '原版没有这句话；本项目原来只写了中文，英文是这次自译的' },
   'App.saveFailed': { own: '原版没有这句话；本项目原来只写了中文，英文是这次自译的' },
   'App.close': { own: '原版没有存档失败的提示，这是提示上关掉它的按钮' },
+  'App.pageFailed': { own: '原版没有这句话；本项目原来只在 index.html 里写了中英文' },
   'Failure.startFailed': { own: '原版没有这句话；本项目原来只写了中文，英文是这次自译的' },
   'Failure.unsupported': { own: '原版没有这句话；本项目原来只写了中文，英文是这次自译的' },
   'Failure.unsupportedDetail': { own: '原版没有这句话；本项目原来只写了中文，英文是这次自译的' },

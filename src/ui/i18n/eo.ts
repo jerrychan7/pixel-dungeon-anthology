@@ -54,6 +54,7 @@ export default {
     slow: 'Tio daŭras longe. Vi povas plu atendi aŭ reŝargi la paĝon.',
     saveFailed: 'Ne eblis konservi la ludon. Se vi nun fermos la paĝon, vi perdos la progreson.',
     close: 'Fermi',
+    pageFailed: 'La paĝo ne ŝargiĝis. Kontrolu vian konekton kaj reprovu.',
   },
   Failure: {
     openSavesDetail: 'La retumilo ne povis malfermi la datumbazon de konservitaj ludoj.',

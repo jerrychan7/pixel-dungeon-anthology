@@ -54,6 +54,7 @@ export default {
     saveFailed:
       'Não foi possível salvar o jogo. Se fechar a página agora, você perderá o progresso.',
     close: 'Fechar',
+    pageFailed: 'Não foi possível carregar a página. Verifique sua conexão e tente de novo.',
   },
   Failure: {
     openSavesDetail: 'O navegador não conseguiu abrir o banco de dados de jogos salvos.',

@@ -53,6 +53,7 @@ export default {
     slow: '用了很久还没有结果。可以接着等，或者刷新页面。',
     saveFailed: '存档没有写成功，现在关掉页面会丢进度。',
     close: '关闭',
+    pageFailed: '页面没有载入成功。请检查网络后重试。',
   },
   Failure: {
     openSavesDetail: '打不开存档的数据库。',

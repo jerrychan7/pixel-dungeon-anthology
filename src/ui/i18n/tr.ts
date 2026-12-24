@@ -50,6 +50,7 @@ export default {
     slow: 'Bu uzun sürüyor. Beklemeye devam edebilir veya sayfayı yenileyebilirsin.',
     saveFailed: 'Oyun kaydedilemedi. Sayfayı şimdi kapatırsan ilerlemeni kaybedersin.',
     close: 'Kapat',
+    pageFailed: 'Sayfa yüklenemedi. Bağlantını kontrol edip tekrar dene.',
   },
   Failure: {
     openSavesDetail: 'Tarayıcı, kayıtlı oyunlar veritabanını açamadı.',

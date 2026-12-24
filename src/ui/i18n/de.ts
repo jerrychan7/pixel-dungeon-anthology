@@ -54,6 +54,8 @@ export default {
     saveFailed:
       'Das Spiel konnte nicht gespeichert werden. Wenn du die Seite jetzt schließt, geht Fortschritt verloren.',
     close: 'Schließen',
+    pageFailed:
+      'Die Seite konnte nicht geladen werden. Prüfe deine Verbindung und versuche es erneut.',
   },
   Failure: {
     openSavesDetail: 'Der Browser konnte die Spielstand-Datenbank nicht öffnen.',
