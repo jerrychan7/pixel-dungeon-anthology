@@ -51,9 +51,27 @@
 
 回退只换页面文件。玩家浏览器里的存档不会跟着退回去。
 
+退到还没有 service worker 的标签时，打包产物里没有 `sw.js`。部署流程这时补一份只删缓存、注销自己的（[checks.yml](../../.github/workflows/checks.yml) 的打包任务）。玩家浏览器里装过的 service worker 在下一次联网打开时换成它。换掉以前，它仍然可能给出缓存里退回之前的那一版：断网打不到服务器时，和服务器超过 4 秒没应答时。这两种情况下回退对这个玩家还没有生效。
+
+只把文件删掉而不补这一份的话，浏览器查更新拿到 404，装过的 service worker 会一直留着。用别的办法部署旧版本时要自己补。
+
 ## 重新部署以后还开着旧页面的玩家
 
-重新部署以后，带哈希的旧文件不在了，浏览器缓存里的旧 `index.html` 还指着它们。入口脚本取不到时页面自动重新载入一次；还是取不到就显示提示和重试按钮，网址上的参数不变。做法在 [index.html](../../index.html) 里。
+装了 service worker 的玩家有旧文件的缓存，怎样换到新版见[断网也能玩](../architecture/tech-stack.md#断网也能玩)。下面说的是没有缓存的情况。
+
+重新部署以后，带哈希的旧文件不在了，浏览器缓存里的旧 `index.html` 还指着它们。入口脚本取不到时页面自动重新载入一次；还是取不到、又没有缓存可用时显示提示和重试按钮（点了重试，上面几步从头走一遍），网址上的参数不变。做法在 [index.html](../../index.html) 里。
+
+## 撤掉 service worker
+
+不能直接删掉 `sw.js`：浏览器查更新时拿到 404，原来装的那个会一直留着。
+
+1. 把 [offline.ts](../../src/shared/offline.ts) 的 `OFFLINE_ENABLED` 改成 `false`，提交，照上面发布一个版本。
+2. 这一版的 `sw.js` 只删掉本项目的缓存并注销自己，页面不再注册它。开着的页面不会被刷新，存档不受影响。
+3. 这样的版本要一直发布下去：很久没打开过的玩家，下次打开时还要靠这个 `sw.js` 才能清掉旧的。所以撤掉以后不要删掉打包插件，`sw.js` 这个文件名也不要改。
+
+`check:subpath` 按开关查：关掉时只查页面不注册、装过的 service worker 换成这一版 `sw.js` 以后清掉缓存并注销。CI 的打包任务每次都先关掉开关打包查一遍，再打正式的包。
+
+要恢复时把 `OFFLINE_ENABLED` 改回 `true` 再发布。
 
 ## CI 和本机有什么不同
 
@@ -64,7 +82,7 @@
 
 ## 子目录
 
-打包产物里的路径都是相对的，放在任何目录下都能用。`pnpm run build` 以后运行 `pnpm run check:subpath`，它把 `dist/` 放在 `/pixel-dungeon-anthology/` 下用无头 Chrome 打开，查标题页、图标和 manifest、许可文件、各语言文件、换语言、进地牢和声音请求，以及拿到旧 `index.html` 时的处理，见 [check-subpath.ts](../../scripts/check-subpath.ts)。部署上去的就是通过了这项检查的那一份产物。
+打包产物里的路径都是相对的，放在任何目录下都能用。`pnpm run build` 以后运行 `pnpm run check:subpath`，它把 `dist/` 放在 `/pixel-dungeon-anthology/` 下用无头 Chrome 打开，查标题页、图标和 manifest、许可文件、各语言文件、换语言、进地牢和声音请求，以及拿到旧 `index.html` 时的处理，见 [check-subpath.ts](../../scripts/check-subpath.ts)。同一条命令接着查 service worker：打开过一次后断网能不能玩、发布新版本以后开着的页面和下次打开各是哪一版、撤掉以后是不是清理干净，见 [check-offline.ts](../../scripts/check-offline.ts)。部署上去的就是通过了这项检查的那一份产物。
 
 GitHub Pages 不能自定义响应头，页面不能依赖自定义的响应头。
 
