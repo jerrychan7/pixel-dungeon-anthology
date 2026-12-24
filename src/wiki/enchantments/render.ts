@@ -54,15 +54,33 @@ function glow(ctx: RenderContext, { color, period }: Glow): Html {
 }
 
 /** 每个强化等级一列的表。 */
+/** 表里单独列出的最高等级，再往上写成一行。 */
+const TABLE_TOP = 5;
+
+const levelLabel = (level: number): Html => ltr(level === 0 ? '≤0' : `+${level}`);
+
+/**
+ * 每个强化等级一列的表。负的等级和零级一样（测试里核对），合成一列。高于 TABLE_TOP 的等级不进表，
+ * 只把最高的那一级写成一行。
+ */
 function byLevel<Row extends { readonly level: number }>(
   ctx: RenderContext,
   rows: readonly Row[],
   lines: readonly (readonly [HtmlValue, (row: Row) => HtmlValue])[],
 ): Html {
-  return table(
-    [ctx.common('level'), ...rows.map(({ level }) => ltr(level === 0 ? '0' : `+${level}`))],
-    lines.map(([label, cell]) => [label, ...rows.map(cell)]),
-  );
+  const shown = rows.filter(({ level }) => level <= TABLE_TOP);
+  const last = rows.at(-1);
+  return html`${table(
+    [ctx.common('level'), ...shown.map(({ level }) => levelLabel(level))],
+    lines.map(([label, cell]) => [label, ...shown.map(cell)]),
+  )}
+  ${
+    last !== undefined &&
+    html`<p>
+      ${ctx.text('higher', { level: levelLabel(last.level) })}
+      ${lines.map(([label, cell], i) => html`${i > 0 && ctx.text('comma')}${label} ${cell(last)}`)}
+    </p>`
+  }`;
 }
 
 const span = (value: Range): Html => range(value.min, value.max);
@@ -116,13 +134,17 @@ function enchantmentBodies(ctx: RenderContext, data: Data): Record<EnchantmentKe
   const luck = data.enchantments['items.weapon.enchantments.Luck'];
   const tempering = data.enchantments['items.weapon.enchantments.Tempering'];
   return {
-    'items.weapon.enchantments.Fire': html`<p>${ctx.text('fire')}</p>
+    'items.weapon.enchantments.Fire': html`<p>
+        ${ctx.text('fire', { burn: ctx.link('actors.buffs.Burning') })}
+      </p>
       ${byLevel(ctx, fire.levels, [
         chanceLine(ctx),
         [ctx.text('extraDamage'), (row) => span(row.damage)],
         [ctx.text('setOnFire'), (row) => percent(row.burnChance)],
       ])}`,
-    'items.weapon.enchantments.Poison': html`<p>${ctx.text('poison')}</p>
+    'items.weapon.enchantments.Poison': html`<p>
+        ${ctx.text('poison', { poison: ctx.link('actors.buffs.Poison') })}
+      </p>
       ${byLevel(ctx, poison.levels, [
         chanceLine(ctx),
         [ctx.common('duration'), (row) => row.turns],
@@ -130,12 +152,16 @@ function enchantmentBodies(ctx: RenderContext, data: Data): Record<EnchantmentKe
       ])}`,
     'items.weapon.enchantments.Death': html`<p>${ctx.text('death')}</p>
       ${chances(ctx, death.levels)}`,
-    'items.weapon.enchantments.Paralysis': html`<p>${ctx.text('paralysis')}</p>
+    'items.weapon.enchantments.Paralysis': html`<p>
+        ${ctx.text('paralysis', { paralysis: ctx.link('actors.buffs.Paralysis') })}
+      </p>
       ${byLevel(ctx, paralysis.levels, [
         chanceLine(ctx),
         [ctx.common('duration'), (row) => span(row.turns)],
       ])}`,
-    'items.weapon.enchantments.Slowness': html`<p>${ctx.text('slowness')}</p>
+    'items.weapon.enchantments.Slowness': html`<p>
+        ${ctx.text('slowness', { slow: ctx.link('actors.buffs.Slow') })}
+      </p>
       ${byLevel(ctx, slowness.levels, [
         chanceLine(ctx),
         [ctx.common('duration'), (row) => span(row.turns)],
@@ -155,7 +181,7 @@ function enchantmentBodies(ctx: RenderContext, data: Data): Record<EnchantmentKe
         instability.picks.map(({ pick, share }) => [ctx.link(pick), percent(share)]),
       )}`,
     'items.weapon.enchantments.Horror': html`<p>
-        ${ctx.text('horror', { terror: horror.terrorTurns, vertigo: horror.vertigoTurns })}
+        ${ctx.text('horror', { terror: horror.terrorTurns, vertigo: horror.vertigoTurns, fear: ctx.link('actors.buffs.Terror'), dizzy: ctx.link('actors.buffs.Vertigo') })}
       </p>
       ${chances(ctx, horror.levels)}`,
     'items.weapon.enchantments.Luck': html`<p>${ctx.text('luck')}</p>
@@ -163,7 +189,7 @@ function enchantmentBodies(ctx: RenderContext, data: Data): Record<EnchantmentKe
         chanceLine(ctx),
         [ctx.text('averageExtra'), (row) => row.extra],
       ])}
-      <p>${ctx.text('luckScene')}</p>
+      <p>${ctx.text('luckScene', { sword: ctx.link('items.weapon.melee.ShortSword') })}</p>
       ${sampled(ctx)}`,
     'items.weapon.enchantments.Tempering': html`<p>
       ${ctx.text('tempering', { restored: Math.max(...tempering.levels.map((row) => row.restored)) })}
@@ -183,22 +209,41 @@ function glyphBodies(ctx: RenderContext, data: Data): Record<GlyphKey, Html> {
   const stench = data.glyphs['items.armor.glyphs.Stench'];
   const viscosity = data.glyphs['items.armor.glyphs.Viscosity'];
   return {
-    'items.armor.glyphs.Affection': html`<p>${ctx.text('affection')}</p>
+    'items.armor.glyphs.Affection': html`<p>
+        ${ctx.text('affection', { charm: ctx.link('actors.buffs.Charm') })}
+      </p>
       ${chances(ctx, affection.levels)}
       ${table(
         [],
         [
-          [ctx.text('attackerCharmed'), ctx.common('turns', { n: span(affection.charm.attacker) })],
-          [ctx.text('youCharmed'), ctx.common('turns', { n: span(affection.charm.wearer) })],
+          [
+            ctx.text('attackerCharmed', { charm: ctx.link('actors.buffs.Charm') }),
+            ctx.common('turns', { n: span(affection.charm.attacker) }),
+          ],
+          [
+            ctx.text('youCharmed', { charm: ctx.link('actors.buffs.Charm') }),
+            ctx.common('turns', { n: span(affection.charm.wearer) }),
+          ],
         ],
       )}`,
-    'items.armor.glyphs.AntiEntropy': html`<p>${ctx.text('antiEntropy')}</p>
+    'items.armor.glyphs.AntiEntropy': html`<p>
+        ${ctx.text('antiEntropy', {
+          freeze: ctx.link('actors.buffs.Frost'),
+          burn: ctx.link('actors.buffs.Burning'),
+        })}
+      </p>
       ${chances(ctx, antiEntropy.levels)}
       ${table(
         [],
         [
-          [ctx.text('attackerFrozen'), ctx.common('turns', { n: span(antiEntropy.freeze) })],
-          [ctx.text('youBurn'), ctx.common('turns', { n: antiEntropy.burnTurns })],
+          [
+            ctx.text('attackerFrozen', { freeze: ctx.link('actors.buffs.Frost') }),
+            ctx.common('turns', { n: span(antiEntropy.freeze) }),
+          ],
+          [
+            ctx.text('youBurn', { burn: ctx.link('actors.buffs.Burning') }),
+            ctx.common('turns', { n: antiEntropy.burnTurns }),
+          ],
         ],
       )}`,
     'items.armor.glyphs.AutoRepair': html`<p>${ctx.text('autoRepair')}</p>
@@ -213,10 +258,15 @@ function glyphBodies(ctx: RenderContext, data: Data): Record<GlyphKey, Html> {
       ${chances(ctx, displacement.levels)}
       <p>${ctx.text('displacementScene', { cells: displacement.cells })}</p>
       ${sampled(ctx)}`,
-    'items.armor.glyphs.Entanglement': html`<p>${ctx.text('entanglement')}</p>
+    'items.armor.glyphs.Entanglement': html`<p>
+        ${ctx.text('entanglement', {
+          roots: ctx.link('actors.buffs.Roots'),
+          shield: ctx.link('plants.Earthroot.Armor'),
+        })}
+      </p>
       ${byLevel(ctx, entanglement.levels, [
         chanceLine(ctx),
-        [ctx.text('rooted'), (row) => row.rootTurns],
+        [ctx.text('rooted', { roots: ctx.link('actors.buffs.Roots') }), (row) => row.rootTurns],
         [ctx.text('shield'), (row) => row.shield],
       ])}`,
     'items.armor.glyphs.Metabolism': html`<p>
@@ -227,7 +277,10 @@ function glyphBodies(ctx: RenderContext, data: Data): Record<GlyphKey, Html> {
       </p>
       ${chances(ctx, metabolism.levels)}`,
     'items.armor.glyphs.Multiplicity': html`<p>
-        ${ctx.text('multiplicity', { share: percent(multiplicity.damageShare) })}
+        ${ctx.text('multiplicity', {
+          share: percent(multiplicity.damageShare),
+          image: ctx.link('actors.mobs.npcs.MirrorImage'),
+        })}
       </p>
       ${chances(ctx, multiplicity.levels)}`,
     'items.armor.glyphs.Potential': html`<p>${ctx.text('potential')}</p>
@@ -257,41 +310,48 @@ function summary(ctx: RenderContext, data: Data): Html {
     ctx.text('share'),
   ];
   return html`${ctx.heading(ctx.text('weaponList'))}
-    <p>${ctx.text('noWeaponHarm')}</p>
-    ${table(
-      head('weapon'),
-      keys(data.enchantments).map((id) => [
-        ctx.link(id),
-        glow(ctx, data.enchantments[id].glow),
-        percent(data.enchantments[id].share),
-      ]),
-    )}
-    ${ctx.heading(ctx.text('glyphList'))}
-    ${table(
-      [...head('armorWord'), ctx.text('harmsYou')],
-      keys(data.glyphs).map((id) => [
-        ctx.link(id),
-        glow(ctx, data.glyphs[id].glow),
-        percent(data.glyphs[id].share),
-        harmful(data.glyphs[id]) ? ctx.text('yes') : '–',
-      ]),
-    )}`;
+  ${table(
+    head('weapon'),
+    keys(data.enchantments).map((id) => [
+      ctx.link(id),
+      glow(ctx, data.enchantments[id].glow),
+      percent(data.enchantments[id].share),
+    ]),
+  )}
+  ${ctx.heading(ctx.text('glyphList'))}
+  ${table(
+    [...head('armorWord'), ctx.text('harmsYou')],
+    keys(data.glyphs).map((id) => [
+      ctx.link(id),
+      glow(ctx, data.glyphs[id].glow),
+      percent(data.glyphs[id].share),
+      harmful(data.glyphs[id]) ? ctx.text('yes') : '–',
+    ]),
+  )}`;
 }
 
-function intro(ctx: RenderContext, data: Data): Html {
-  return html`<p>${ctx.text('intro')}</p>
+function rules(ctx: RenderContext, data: Data): Html {
+  return html`${ctx.heading(ctx.text('rulesTitle'))}
+    <p>${ctx.text('broken')}</p>
+    <p>${ctx.text('glyphTrigger')}</p>
+    <p>${ctx.text('weaponSelf')}</p>
     <p>
       ${ctx.text('sources', {
         scroll: ctx.link('items.scrolls.ScrollOfEnchantment'),
         weapon: percent(data.found.weapon),
         armor: percent(data.found.armor),
         statue: ctx.link('actors.mobs.Statue'),
+        boomerang: ctx.link('items.weapon.missiles.Boomerang'),
       })}
     </p>
     <p>${ctx.text('price', { percent: percent(data.priceFactor - 1) })}</p>
-    <p>${ctx.text('broken')}</p>
     ${ctx.heading(ctx.text('lossTitle'))}
-    <p>${ctx.text('loss', { scroll: ctx.link('items.scrolls.ScrollOfUpgrade') })}</p>
+    <p>
+      ${ctx.text('loss', {
+        scroll: ctx.link('items.scrolls.ScrollOfUpgrade'),
+        smith: ctx.link('actors.mobs.npcs.Blacksmith'),
+      })}
+    </p>
     ${byLevel(ctx, data.upgradeLoss, [[ctx.text('lost'), (row) => percent(row.chance)]])}
     ${ctx.heading(ctx.text('blockTitle'))}
     <p>${ctx.text('block')}</p>
@@ -320,17 +380,19 @@ export function render(data: Data, ctx: RenderContext): Html {
   const weapons = enchantmentBodies(ctx, data);
   const armors = glyphBodies(ctx, data);
   const drawback = html`<p><strong>${ctx.text('harmsYou')}</strong></p>`;
-  return html`${intro(ctx, data)} ${summary(ctx, data)}
-  ${keys(data.enchantments).map((id) =>
-    section(ctx, data.buffSources, [id, data.enchantments[id]], weapons[id], false),
-  )}
-  ${keys(data.glyphs).map((id) =>
-    section(
-      ctx,
-      data.buffSources,
-      [id, data.glyphs[id]],
-      armors[id],
-      harmful(data.glyphs[id]) && drawback,
-    ),
-  )}`;
+  return html`<p>${ctx.text('intro')}</p>
+    ${summary(ctx, data)}
+    ${keys(data.enchantments).map((id) =>
+      section(ctx, data.buffSources, [id, data.enchantments[id]], weapons[id], false),
+    )}
+    ${keys(data.glyphs).map((id) =>
+      section(
+        ctx,
+        data.buffSources,
+        [id, data.glyphs[id]],
+        armors[id],
+        harmful(data.glyphs[id]) && drawback,
+      ),
+    )}
+    ${rules(ctx, data)}`;
 }

@@ -8,6 +8,7 @@ import { putTarget, upgradeTo } from '../core/measure';
 import { seededRandom, withRandom } from '../core/random';
 import { openScene } from '../core/scene';
 import { testCategory } from '../core/testing';
+import { observe } from '../core/walk';
 import { collect } from './collect';
 import { HIT } from './shared';
 import { enchantments } from '.';
@@ -96,5 +97,34 @@ describe('比例和代价', () => {
 
   it('职业护甲加刻印不提高减伤', () => {
     expect(data.classArmor).toEqual({ extraBlock: 0, gold: 6 });
+  });
+});
+
+// 页面把负的等级和零级合成一列。
+describe('降级的装备', () => {
+  it.each(Object.keys(data.enchantments))('%s 的 proc 只用不小于零的等级', (id) => {
+    const made = objectOf(id);
+    if (!(made instanceof Enchantment)) {
+      throw new TypeError(id);
+    }
+    const run = (level: number) => {
+      const scene = openScene();
+      const weapon = new ShortSword();
+      for (let i = 0; i < level; i += 1) {
+        weapon.degrade();
+      }
+      const target = putTarget(scene, 1);
+      return observe(
+        () => null,
+        () => made.proc(weapon, scene.hero, target, HIT),
+        'max',
+      ).calls;
+    };
+    // 幸运附魔取的是短剑自己的伤害，上下限随等级变，只比较取随机数的次数和方法。
+    const methods = (level: number) => run(level).map(({ method }) => method);
+    expect(methods(3)).toEqual(methods(0));
+    if (!id.endsWith('.Luck')) {
+      expect(run(3)).toEqual(run(0));
+    }
   });
 });

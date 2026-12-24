@@ -4,18 +4,18 @@ import type { Draft } from '../core/draft-format';
 
 export const draft = {
   intro: {
-    en: 'Enchantments are on weapons and can take effect when you hit. Glyphs are on armor and can take effect when you are hit. An item holds one at a time. In the tables below, the columns are the upgrade level of the item.',
+    en: 'Enchantments are on weapons and can take effect when you hit. Glyphs are on armor and can take effect when you are hit. An item holds one at a time.',
     'zh-Hans':
-      '附魔在武器上，打中时可能发动；刻印在护甲上，挨打时可能发动。一件装备同时只能有一个。下面表格的列是装备的强化等级。',
+      '附魔在武器上，打中时可能发动；刻印在护甲上，挨打时可能发动。一件装备同时只能有一个。',
     rules: {
       files: ['logic/items/weapon/Weapon.ts', 'logic/items/armor/Armor.ts'],
       digest: '6c53d538a322',
     },
   },
   sources: {
-    en: 'Sources: {scroll} puts one on, replacing the current one with a different one. A melee weapon or armor you find may already have one (weapon: {weapon}, armor: {armor}). The weapon of a {statue} always has one.',
+    en: 'Sources: reading {scroll} puts one on a melee weapon, {boomerang} or armor, replacing the current one with a different one. A melee weapon or armor you find may already have one (weapon: {weapon}, armor: {armor}). The weapon held by the {statue} is always enchanted.',
     'zh-Hans':
-      '来源：{scroll}可以加上一个，已经有的话换成另一种。捡到的近战武器和护甲可能自带（武器：{weapon}，护甲：{armor}）。{statue}拿的武器一定带附魔。',
+      '来源：阅读{scroll}可以给近战武器、{boomerang}或护甲加上一个，已经有的话换成另一种。捡到的近战武器和护甲可能自带（武器：{weapon}，护甲：{armor}）。{statue}拿的武器一定带附魔。',
     rules: {
       files: [
         'logic/items/weapon/Weapon.ts',
@@ -23,21 +23,26 @@ export const draft = {
         'logic/items/weapon/melee/MeleeWeapon.ts',
         'logic/actors/mobs/Statue.ts',
         'logic/items/scrolls/ScrollOfEnchantment.ts',
+        'logic/items/bag-mode.ts',
       ],
-      digest: 'ee4a8c4491f3',
+      digest: '5b5fda518017',
     },
   },
   price: {
-    en: 'An enchanted melee weapon or inscribed armor is worth {percent} more.',
-    'zh-Hans': '带附魔的近战武器、带刻印的护甲价钱多 {percent}。',
+    en: 'An enchanted melee weapon, or inscribed armor other than class armor, is worth {percent} more.',
+    'zh-Hans': '带附魔的近战武器、带刻印的普通护甲价钱多 {percent}。',
     rules: {
-      files: ['logic/items/armor/Armor.ts', 'logic/items/weapon/melee/MeleeWeapon.ts'],
-      digest: 'cc4781b8e8c8',
+      files: [
+        'logic/items/armor/Armor.ts',
+        'logic/items/weapon/melee/MeleeWeapon.ts',
+        'logic/items/armor/ClassArmor.ts',
+      ],
+      digest: 'ab91aacc6ea7',
     },
   },
   broken: {
-    en: 'For chances and effects, a broken or degraded item counts as upgrade level zero.',
-    'zh-Hans': '算概率和效果时，损坏或降级的装备按零级算。',
+    en: 'A level below zero counts as zero for the chances and effects, and so does a broken item.',
+    'zh-Hans': '算概率和效果时，负的强化等级按零级算，损坏的装备也按零级算。',
     rules: {
       files: ['logic/items/Item.ts', 'logic/items/weapon/Weapon.ts', 'logic/items/armor/Armor.ts'],
       digest: '3fb45d2b291e',
@@ -45,8 +50,8 @@ export const draft = {
   },
   lossTitle: { en: 'Upgrading can remove it', 'zh-Hans': '升级可能去掉附魔和刻印' },
   loss: {
-    en: 'Upgrading with {scroll} or at the blacksmith may remove the enchantment or glyph. The column is the level before the upgrade.',
-    'zh-Hans': '用{scroll}或铁匠升级时，附魔和刻印可能消失。列是升级前的等级。',
+    en: 'Upgrading with {scroll} or by the {smith} may remove the enchantment or glyph. The column is the level before the upgrade.',
+    'zh-Hans': '用{scroll}或由{smith}升级时，附魔和刻印可能消失。列是升级前的等级。',
     rules: {
       files: [
         'logic/items/weapon/Weapon.ts',
@@ -58,7 +63,7 @@ export const draft = {
     },
   },
   lost: { en: 'Chance to lose it', 'zh-Hans': '消失概率' },
-  blockTitle: { en: 'Every glyph adds protection', 'zh-Hans': '有刻印的护甲减伤更高' },
+  blockTitle: { en: 'Inscribed armor blocks more', 'zh-Hans': '有刻印的护甲减伤更高' },
   block: {
     en: 'Whatever the glyph, inscribed armor can block more damage. Class armor keeps the protection it had when it was made: a glyph added later does not raise it.',
     'zh-Hans':
@@ -79,26 +84,6 @@ export const draft = {
   extraBlock: { en: 'Extra damage blocked (maximum)', 'zh-Hans': '减伤上限增加' },
   weaponList: { en: 'Weapon enchantments', 'zh-Hans': '武器附魔' },
   glyphList: { en: 'Armor glyphs', 'zh-Hans': '护甲刻印' },
-  noWeaponHarm: {
-    en: 'No weapon enchantment harms the one wielding it.',
-    'zh-Hans': '武器附魔都不会伤到使用者自己。',
-    rules: {
-      files: [
-        'logic/items/weapon/enchantments/Death.ts',
-        'logic/items/weapon/enchantments/Fire.ts',
-        'logic/items/weapon/enchantments/Horror.ts',
-        'logic/items/weapon/enchantments/Instability.ts',
-        'logic/items/weapon/enchantments/Leech.ts',
-        'logic/items/weapon/enchantments/Luck.ts',
-        'logic/items/weapon/enchantments/Paralysis.ts',
-        'logic/items/weapon/enchantments/Poison.ts',
-        'logic/items/weapon/enchantments/Shock.ts',
-        'logic/items/weapon/enchantments/Slowness.ts',
-        'logic/items/weapon/enchantments/Tempering.ts',
-      ],
-      digest: '0ecbdde40a0e',
-    },
-  },
   glow: { en: 'Glow', 'zh-Hans': '发光颜色' },
   share: { en: 'Share when picked at random', 'zh-Hans': '随机时抽中的比例' },
   harmsYou: { en: 'Has a cost or risk for the wearer', 'zh-Hans': '对穿戴者有代价或风险' },
@@ -115,45 +100,45 @@ export const draft = {
   hitDamage: { en: 'Damage of the hit', 'zh-Hans': '这一击的伤害' },
   picked: { en: 'Acts as', 'zh-Hans': '当作' },
   averageExtra: { en: 'Average extra damage', 'zh-Hans': '平均额外伤害' },
-  rooted: { en: 'Turns rooted', 'zh-Hans': '定身回合' },
+  rooted: { en: '{roots} (turns)', 'zh-Hans': '{roots}回合' },
   shield: { en: 'Damage absorbed', 'zh-Hans': '可吸收伤害' },
-  attackerCharmed: { en: 'Attacker charmed', 'zh-Hans': '攻击者被魅惑' },
-  youCharmed: { en: 'You are charmed', 'zh-Hans': '你被魅惑' },
-  attackerFrozen: { en: 'Attacker frozen', 'zh-Hans': '攻击者被冰冻' },
-  youBurn: { en: 'You catch fire', 'zh-Hans': '你着火' },
+  attackerCharmed: { en: 'Attacker: {charm}', 'zh-Hans': '攻击者{charm}' },
+  youCharmed: { en: 'You: {charm}', 'zh-Hans': '你{charm}' },
+  attackerFrozen: { en: 'Attacker: {freeze}', 'zh-Hans': '攻击者{freeze}' },
+  youBurn: { en: 'You: {burn}', 'zh-Hans': '你{burn}' },
   goldPerHit: { en: 'Gold spent per hit taken', 'zh-Hans': '每次挨打花的金币' },
   onAttacker: { en: 'On the attacker', 'zh-Hans': '挂在攻击者身上' },
   onWearer: { en: 'On the wearer', 'zh-Hans': '挂在穿戴者身上' },
   whenHeroHit: { en: 'When the weapon is used against you', 'zh-Hans': '这把武器用来打你时' },
   fire: {
-    en: 'Deals extra fire damage and may set the target on fire.',
-    'zh-Hans': '造成额外的火焰伤害，还可能点燃目标。',
+    en: 'Deals extra fire damage and may apply {burn} to the target.',
+    'zh-Hans': '造成额外的火焰伤害，还可能让目标{burn}。',
     rules: { files: ['logic/items/weapon/enchantments/Fire.ts'], digest: '944ef88a76f7' },
   },
   poison: {
-    en: 'Poisons the target. It takes damage every turn.',
-    'zh-Hans': '让目标中毒，之后每回合掉血。',
+    en: 'Applies {poison} to the target. It takes damage every turn.',
+    'zh-Hans': '让目标{poison}，之后每回合掉血。',
     rules: {
       files: ['logic/items/weapon/enchantments/Poison.ts', 'logic/actors/buffs/Poison.ts'],
       digest: '70ad0ded7ba0',
     },
   },
   death: {
-    en: 'Kills the target outright.',
-    'zh-Hans': '直接杀死目标。',
+    en: 'Tries to kill the target at once. Some enemies resist it or are immune (listed below).',
+    'zh-Hans': '尝试直接杀死目标。有些敌人会抵抗或免疫（见下面）。',
     rules: { files: ['logic/items/weapon/enchantments/Death.ts'], digest: 'e53fa58a6799' },
   },
   paralysis: {
-    en: 'Paralyses the target. Taking damage can wake it early.',
-    'zh-Hans': '让目标麻痹。受到伤害可能让它提前恢复。',
+    en: 'Applies {paralysis} to the target. Taking damage can end it early.',
+    'zh-Hans': '让目标{paralysis}。受到伤害可能让它提前结束。',
     rules: {
       files: ['logic/items/weapon/enchantments/Paralysis.ts', 'logic/actors/Char.ts'],
       digest: '287fafd3ac9b',
     },
   },
   slowness: {
-    en: 'Slows the target. The longer the slow has left, the slower it is.',
-    'zh-Hans': '让目标减速。剩余时间越长，动作越慢。',
+    en: 'Applies {slow} to the target. The longer it has left, the slower the target.',
+    'zh-Hans': '让目标{slow}。剩余时间越长，动作越慢。',
     rules: {
       files: ['logic/items/weapon/enchantments/Slowness.ts', 'logic/actors/buffs/Slow.ts'],
       digest: 'f632fbb311f9',
@@ -165,9 +150,9 @@ export const draft = {
     rules: { files: ['logic/items/weapon/enchantments/Leech.ts'], digest: '38fc78f27a2d' },
   },
   shock: {
-    en: 'Lightning hits the target for extra damage, less than half of the hit (at least one). It then jumps to characters next to it, each taking about half or more of the previous jolt. It never jumps to you. Damage in water is doubled.',
+    en: 'Lightning hits the target for extra damage, less than half of the hit (at least one). It then jumps to characters next to it, friend or foe, each taking about half or more of the previous jolt. It never jumps back to the attacker. Damage in water is doubled.',
     'zh-Hans':
-      '闪电对目标追加伤害，不到这一击的一半（至少一点），再跳到旁边的角色身上，每次大约是上一次的一半或更多。不会跳到你身上。站在水里伤害加倍。',
+      '闪电对目标追加伤害，不到这一击的一半（至少一点），再跳到旁边的角色身上（不分敌我），每次大约是上一次的一半或更多。不会跳回攻击者身上。站在水里伤害加倍。',
     rules: { files: ['logic/items/weapon/enchantments/Shock.ts'], digest: '5d82d87c73bf' },
   },
   instability: {
@@ -179,9 +164,9 @@ export const draft = {
     },
   },
   horror: {
-    en: 'Frightens the target so it flees (up to {terror} turns). Damaging it again later can end the fear. Used against you, it makes you dizzy for {vertigo} turns instead.',
+    en: 'Applies {fear} so the target flees (up to {terror} turns). Damaging it again later can end it. Used against you, it applies {dizzy} for {vertigo} turns instead.',
     'zh-Hans':
-      '让目标恐惧逃跑（最多 {terror} 回合），之后再伤到它可能让它清醒。用来打你时改为让你眩晕 {vertigo} 回合。',
+      '让目标{fear}逃跑（最多 {terror} 回合），之后再伤到它可能解除。用来打你时改为让你{dizzy} {vertigo} 回合。',
     rules: {
       files: ['logic/items/weapon/enchantments/Horror.ts', 'logic/actors/buffs/Terror.ts'],
       digest: '42d8fd19b900',
@@ -193,16 +178,16 @@ export const draft = {
     rules: { files: ['logic/items/weapon/enchantments/Luck.ts'], digest: '987e23ac3866' },
   },
   luckScene: {
-    en: 'The numbers assume a short sword, just enough strength for it and a target without armor. Against armored targets it triggers more often.',
-    'zh-Hans': '数值按短剑、力量刚好够用、目标没有护甲计算。对有护甲的目标发动得更多。',
+    en: 'The numbers assume the {sword}, just enough strength for it and a target without armor. Against armored targets it triggers more often.',
+    'zh-Hans': '数值按{sword}、力量刚好够用、目标没有护甲计算。对有护甲的目标发动得更多。',
     rules: {
       files: ['logic/items/weapon/enchantments/Luck.ts', 'logic/actors/Char.ts'],
       digest: '22ba8cff8b7c',
     },
   },
   tempering: {
-    en: 'Every hit restores durability ({restored} point), so the weapon practically never wears out.',
-    'zh-Hans': '每次打中都修复耐久（{restored} 点），武器基本不会磨坏。',
+    en: 'Every hit restores durability ({restored} point), so a weapon that still works does not wear down to breaking. It does not mend a broken one.',
+    'zh-Hans': '每次打中都修复耐久（{restored} 点），还没坏的武器不会被磨坏。已经损坏的修不回来。',
     rules: {
       files: [
         'logic/items/weapon/enchantments/Tempering.ts',
@@ -213,14 +198,14 @@ export const draft = {
     },
   },
   affection: {
-    en: 'An adjacent attacker may be charmed, and you are charmed by it too. A charmed character cannot attack the one who charmed it. Upgrades past a certain level no longer help.',
+    en: 'An adjacent attacker may get {charm}, and you get it from them too. While it lasts, neither side can attack the one who caused it. The chance stops rising past a certain level.',
     'zh-Hans':
-      '贴身攻击你的角色可能被魅惑，你也会被它魅惑。被魅惑时不能攻击对方。强化超过一定等级后概率不再提高。',
+      '贴身攻击你的角色可能被{charm}，你也会被它{charm}。持续期间不能攻击让自己中招的一方。强化超过一定等级后概率不再提高。',
     rules: { files: ['logic/items/armor/glyphs/Affection.ts'], digest: 'd133e3df9cb0' },
   },
   antiEntropy: {
-    en: 'May freeze an adjacent attacker and set you on fire. Damaging the frozen attacker thaws it.',
-    'zh-Hans': '可能冻住贴身的攻击者，同时让你着火。打被冻住的目标会解冻。',
+    en: 'May apply {freeze} to an adjacent attacker and {burn} to you. Damaging the frozen attacker thaws it.',
+    'zh-Hans': '可能让贴身的攻击者{freeze}，同时让你{burn}。打攻击者会让它解冻。',
     rules: {
       files: ['logic/items/armor/glyphs/AntiEntropy.ts', 'logic/actors/Char.ts'],
       digest: '0c396348e5cc',
@@ -246,9 +231,9 @@ export const draft = {
     'zh-Hans': '概率取决于视野里有多少空地。表中按视野里有 {cells} 格空地的开阔地计算。',
   },
   entanglement: {
-    en: 'May root you in place and give you herbal armor, which absorbs damage until you move. Higher levels root you for less time. Flying characters are not rooted.',
+    en: 'May apply {roots} to you and give you {shield}, which absorbs damage until you move. Higher levels root you for less time. While flying you are not rooted.',
     'zh-Hans':
-      '可能把你定在原地，同时给你草药护甲，在你移动之前替你吸收伤害。等级越高定身越短。飞行时不会被定身。',
+      '可能让你被{roots}在原地，同时给你{shield}，在你移动之前替你吸收伤害。等级越高缠绕越短。飞行时不会被缠住。',
     rules: {
       files: [
         'logic/items/armor/glyphs/Entanglement.ts',
@@ -268,8 +253,8 @@ export const draft = {
     },
   },
   multiplicity: {
-    en: 'May create a mirror image of you next to you, at the cost of up to {share} of your maximum health. This can kill you.',
-    'zh-Hans': '可能在身边造出你的镜像，代价是扣掉最多 {share} 生命上限的血量，可能致死。',
+    en: 'If there is room, may create a {image} next to you, at the cost of up to {share} of your maximum health. This can kill you.',
+    'zh-Hans': '身边有空位时可能造出你的{image}，代价是扣掉最多 {share} 生命上限的血量，可能致死。',
     rules: { files: ['logic/items/armor/glyphs/Multiplicity.ts'], digest: 'f761bebdbda7' },
   },
   potential: {
@@ -309,4 +294,41 @@ export const draft = {
   purple: { en: 'purple', 'zh-Hans': '紫色' },
   lightBlue: { en: 'light blue', 'zh-Hans': '浅蓝色' },
   darkGreen: { en: 'dark green', 'zh-Hans': '暗绿色' },
+  rulesTitle: { en: 'General rules', 'zh-Hans': '通用规则' },
+  higher: { en: 'At {level}:', 'zh-Hans': '{level} 时：' },
+  glyphTrigger: {
+    en: 'Glyphs react only to an enemy’s ordinary attack that lands. Traps, gas, fire and magic such as bolts and beams do not set them off.',
+    'zh-Hans': '只有敌人打中你的普通攻击能让刻印发动。陷阱、毒气、火和法术射线之类的伤害不会。',
+    rules: {
+      files: [
+        'logic/actors/Char.ts',
+        'logic/actors/mobs/Warlock.ts',
+        'logic/actors/mobs/Shaman.ts',
+        'logic/actors/mobs/Eye.ts',
+      ],
+      digest: 'fa2ca0f4972d',
+    },
+  },
+  weaponSelf: {
+    en: 'The enchantment on your own weapon does not hurt you directly. A target set on fire on something flammable can still start a fire that burns you.',
+    'zh-Hans':
+      '自己手里武器的附魔不会直接伤到自己。但被点燃的目标站在可燃的地面上时会引起火，火能烧到你。',
+    rules: {
+      files: [
+        'logic/items/weapon/enchantments/Death.ts',
+        'logic/items/weapon/enchantments/Fire.ts',
+        'logic/items/weapon/enchantments/Horror.ts',
+        'logic/items/weapon/enchantments/Instability.ts',
+        'logic/items/weapon/enchantments/Leech.ts',
+        'logic/items/weapon/enchantments/Luck.ts',
+        'logic/items/weapon/enchantments/Paralysis.ts',
+        'logic/items/weapon/enchantments/Poison.ts',
+        'logic/items/weapon/enchantments/Shock.ts',
+        'logic/items/weapon/enchantments/Slowness.ts',
+        'logic/items/weapon/enchantments/Tempering.ts',
+        'logic/actors/buffs/Burning.ts',
+      ],
+      digest: 'f382bdc5a51f',
+    },
+  },
 } satisfies Draft;
