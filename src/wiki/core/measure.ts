@@ -50,9 +50,9 @@ export function putTarget(scene: Scene, distance = 2): Target {
 export interface BuffOn {
   readonly id: string;
   /**
-   * 从现在起过几回合消失。由状态自己决定何时结束（饥饿、狂怒、淤泥、地根护甲、阳光草治疗）时是
-   * null；燃烧可能提前熄灭，这里是最长的。中毒、燃烧在挂上的当回合就先行动一次，所以比它们行动的
-   * 次数少 1。
+   * 时长，按玩家要知道的数给。每回合造成伤害的状态（燃烧、中毒、延迟伤害）是造成几次伤害：燃烧是
+   * 8。其余状态是挂上以后过几回合消失。由状态自己决定何时结束（饥饿、狂怒、淤泥、地根护甲、
+   * 阳光草治疗）时是 null；燃烧可能提前熄灭，这里是最多几次。
    */
   readonly turns: number | null;
   /** 状态自己记着的强度：流血和护甲树皮的级别、淤泥每回合的伤害、还能挡多少伤害；中毒和燃烧是还要行动几次。没有时是 null。 */
@@ -61,8 +61,9 @@ export interface BuffOn {
 
 interface BuffFields {
   /**
-   * 剩余时间记在哪个字段里。字段是还要行动几次，每次花 scale 回合；第一次行动就在当前时刻时
-   * （immediate），过 (次数 - 1) × scale 回合消失，否则过 次数 × scale 回合。
+   * 时长记在哪个字段里。字段是还要行动几次（燃烧、中毒每次行动造成一次伤害，时长就是这个数）。
+   * 不造成伤害的状态每次花 scale 回合，第一次行动就在当前时刻时（immediate），过
+   * (次数 - 1) × scale 回合消失，否则过 次数 × scale 回合。
    */
   readonly turns?: {
     readonly field: string;
@@ -81,12 +82,12 @@ export const BUFF_FIELDS: Readonly<Record<string, BuffFields>> = {
     strength: 'levelValue',
   },
   'actors.buffs.Bleeding': { strength: 'level' },
-  'actors.buffs.Burning': { turns: { field: 'left', immediate: true }, strength: 'left' },
+  'actors.buffs.Burning': { turns: { field: 'left' }, strength: 'left' },
   'actors.buffs.Combo': { timed: true, strength: 'count' },
   'actors.buffs.Fury': {},
   'actors.buffs.Hunger': { strength: 'level' },
   'actors.buffs.Ooze': { strength: 'damage' },
-  'actors.buffs.Poison': { turns: { field: 'left', immediate: true }, strength: 'left' },
+  'actors.buffs.Poison': { turns: { field: 'left' }, strength: 'left' },
   'actors.buffs.Regeneration': {},
   // 每次行动花两回合。
   'actors.buffs.Shadows': { turns: { field: 'left', scale: 2, immediate: true } },

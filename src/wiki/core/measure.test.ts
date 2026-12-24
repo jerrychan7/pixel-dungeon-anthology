@@ -60,8 +60,8 @@ describe('buffsOn', () => {
     Buff.affect(target, Barkskin).raiseLevel(10);
     Buff.prolong(target, Paralysis, 3);
     expect(buffsOn(target)).toEqual([
-      { id: 'actors.buffs.Poison', turns: 5, strength: 6 },
-      { id: 'actors.buffs.Burning', turns: 7, strength: 8 },
+      { id: 'actors.buffs.Poison', turns: 6, strength: 6 },
+      { id: 'actors.buffs.Burning', turns: 8, strength: 8 },
       { id: 'actors.buffs.Bleeding', turns: null, strength: 5 },
       { id: 'actors.buffs.Barkskin', turns: 9, strength: 10 },
       { id: 'actors.buffs.Paralysis', turns: 3, strength: null },
@@ -102,10 +102,26 @@ function start(buff: Buff, ch: Char): void {
   }
 }
 
+// 每回合造成伤害的状态：时长是造成几次伤害。
+function hurts(buff: Buff): boolean {
+  return buff instanceof Burning || buff instanceof Poison || buff instanceof DeferedDamage;
+}
+
+// 让它行动到消失，数角色掉了几次血。
+function damaged(ch: Char, buff: Buff): number {
+  let times = 0;
+  for (let i = 0; i < 100 && ch.buffs().has(buff); i += 1) {
+    const before = ch.HP;
+    buff.act();
+    times += ch.HP < before ? 1 : 0;
+  }
+  return times;
+}
+
 // 参加列表要在收集测试时就有类表。
 openScene();
 
-describe('逐回合推进数出来的时长', () => {
+describe('逐回合推进数出来的时长和伤害次数', () => {
   it.each(buffIds().filter((id) => id !== 'items.wands.Wand.Charger'))('%s', (id) => {
     const { hero } = openScene();
     const buff = objectOf(id);
@@ -119,7 +135,7 @@ describe('逐回合推进数出来的时长', () => {
     const { turns } = buffState(buff);
     // turns 是 null 的由血量、地形这些决定何时结束，不数。
     if (turns !== null) {
-      expect(lasted(hero, buff)).toBeCloseTo(turns, 6);
+      expect(hurts(buff) ? damaged(hero, buff) : lasted(hero, buff)).toBeCloseTo(turns, 6);
     }
   });
 });

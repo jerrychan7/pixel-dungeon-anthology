@@ -37,7 +37,7 @@
 | 法杖的效果 | `castWand(scene, wand, cell)`，走完整的施放流程 |
 | 每种结果和精确概率 | `walk.ts` 的 `walk(prepare, act)`；`prepare` 每条分支重新摆场面，`act` 返回一个能写成 JSON 的值 |
 | 分支太多或算不准时 | `walkOrSample`：改用固定种子抽样，结果的 `sampled` 是 `true`，页面上注明 |
-| 状态的时长和强度 | `measure.ts` 的 `buffsOn(角色)` 给出 `turns` 和 `strength` |
+| 状态的时长和强度 | `measure.ts` 的 `buffsOn(角色)` 给出 `turns` 和 `strength`，时长的定义见下面 |
 | 戴着戒指的英雄 | `scene.hero.belongings.ring1 = ring;` 再 `ring.activate(scene.hero)`，只赋值不调 `activate` 没有效果 |
 | 怪物的闪避 | 先设 `mob.enemySeen = true`，没发现英雄的怪物闪避是 0 |
 | 只要最小和最大 | `bounds(prepare, act)`，`rangeOf(distribution)` |
@@ -54,6 +54,12 @@
 - 默认最多 500 个分支、抽样 500 次。每个分类的 `collect()` 不超过 5 秒：推送前跑的测试每个分类取数一次，超了就少列几个强化等级或层数。
 - 只量目标受到什么。法杖的伤害不在 `onZap` 里的也有，所以走 `castWand`。
 - 读不到、只能从代码里看出来的规则写进草稿，见[取数带不出、要写进草稿的规则](../architecture/wiki.md#取数带不出要写进草稿的规则)。
+
+时长 `turns` 按玩家要知道的数给：
+
+- 每回合造成伤害的状态（燃烧、中毒、延迟伤害）是造成几次伤害。燃烧是 8，不按它挂上后过几回合消失算（那样是 7，因为挂上的当回合就受第一次伤害）。
+- 其余状态是挂上以后过几回合消失。
+- 由状态自己决定何时结束（流血、淤泥、饥饿、地根护甲等）是 `null`。
 
 ## 几个分类共用的数据
 
