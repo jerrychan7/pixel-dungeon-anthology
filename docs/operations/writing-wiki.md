@@ -66,8 +66,21 @@
 类型在 `types.ts` 的 `SharedData`。分类用 `defineCategory` 的 `shared(data)` 交出自己那部分，渲染时从 `ctx.shared` 读全部分类的。
 
 - 掉落 `drops`：E、F 产出。
-- 关卡统计 `found`、`foundRuns`：I 的脚本写 `src/wiki/levels/statistics.txt`（JSON，`{ "runs": 次数, "floors": [...] }`）。没有这个文件时页面照样生成。脚本从第 1 层起连续生成，跑 1000 局，不放进推送钩子跑的测试。
+- 关卡统计 `found`、`foundRuns`：I 的脚本写 `src/wiki/levels/statistics.txt`（JSON，`{ "runs": 次数, "floors": [...] }`）。没有这个文件时页面照样生成。脚本从第 1 层起连续生成，跑 1000 局，不放进推送钩子跑的测试。怎样读见下面。
 - 状态来源 `buffSources`（时长、强度、概率随强化等级变时填 `byLevel`）：每个分类交出自己负责的规则文件里造成的状态，G 补其余的并查有没有漏。
+
+### 关卡统计怎样读
+
+页面上写“捡到”的概率时用 `src/wiki/core/found.ts` 的 `pickupChance`，它按下面的读法算：
+
+- 有 `rule` 就用 `rule`：它是按规则算出的分配概率，不从 `chance` 里扣 `shopChance`。力量药剂、升级卷轴、注魔卷轴、露珠瓶由楼层分类带上它。
+- 没有 `rule` 时，`chance` 含商店出售，写“捡到”要扣掉 `shopChance`。
+
+统计里要注意的：
+
+- 不含怪物掉落、踩高草所得和活化石像的武器。
+- 第 21 层以完成小恶魔任务为前提。
+- 抽样误差约 3 个百分点，页面上不写小数。
 
 ## 页面和文字
 

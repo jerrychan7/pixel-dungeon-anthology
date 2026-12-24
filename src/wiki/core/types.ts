@@ -96,6 +96,8 @@ export interface FoundOnFloor {
   readonly rooms: readonly { readonly room: RoomType; readonly chance: number }[];
   /** 这一层的商店在出售它的比例。 */
   readonly shopChance: number;
+  /** 按规则算出的、这一层分配到它的概率（不含随机掉落和商店出售）；没有确定规则的不给。 */
+  readonly rule?: number;
 }
 
 /**
