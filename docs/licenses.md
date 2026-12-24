@@ -69,7 +69,7 @@
 
 - [Pixel Dungeon](https://github.com/watabou/pixel-dungeon) 和它的游戏库 [PD-classes](https://github.com/watabou/PD-classes)，作者 Watabou，GPLv3。本项目的代码是用 TypeScript 按它们重写的，按 GPLv3 的衍生作品对待。钉住的提交见 [upstream.lock.json](../upstream.lock.json)。
 - 图片和声音在原版仓库的 `assets/` 里，仓库整体是 GPLv3。界面字体是由原版的字体图生成的，同样对待。
-- **源文件在版本库里**（2026-12-23 起）：82 个 PNG 和 49 个 MP3 原样放在 [assets/original/pixel-dungeon/](../assets/README.md)，没有改动。每个文件的 sha256 见本文末尾的[原版素材的校验值](#原版素材的校验值)。
+- **源文件在版本库里**（2026-12-23 起）：82 个 PNG 和 49 个 MP3 原样放在 [assets/original/pixel-dungeon/](../assets/README.md)，没有改动；其中 9 张图取自官方 1.9.2a 安装包，见下面校验值一节。每个文件的 sha256 见本文末尾的[原版素材的校验值](#原版素材的校验值)。
 - **打包产物里有**：图片拼成的大图和坐标表、由字体图生成的界面字体、声音。图片和声音出自 Watabou 的 Pixel Dungeon，按 GPLv3 分发。本项目的改动：82 张 PNG 拼成一张并转成无损 WebP，每张图的像素没有改，PNG 里附带的色彩信息块和 Photoshop、ImageReady 写的说明信息没有保留（页面载入时再按坐标切回各张）；字体图加黑描边、改成彩色字体；短声音在产物里拼成一个文件，点击声另外内嵌在主程序脚本里，声音数据都没有改，也没有重新编码。见[原版的图片和声音从哪里来](architecture/tech-stack.md#原版的图片和声音从哪里来)。
 - 没有确认：素材有没有单独的授权约定。原版的关于页单独写了音乐作者 Cube_Code；仓库里没有找到只针对音乐的许可说明。
 
@@ -143,7 +143,10 @@ Remixed Dungeon 的关于页另按语言列了译者（`AboutScene_Translation_N
 
 ## 原版素材的校验值
 
-版本库里 `assets/original/pixel-dungeon/` 下每个文件的 sha256，和上游提交 `ca458a28f053612973d5d6059dae5f6f2ca4fcb7` 的 `assets/` 里的同名文件相同。换上游版本时一起改。
+版本库里 `assets/original/pixel-dungeon/` 下每个文件的 sha256。换文件时一起改。文件的来源有两处：
+
+- `buffs.png`、`items.png`、`large_buffs.png`、`sheep.png`、`tiles0.png`、`tiles1.png`、`tiles2.png`、`tiles3.png`、`tiles4.png` 这 9 张图在 1.9.2a 里改过，升级到 1.9.2a 时换成官方安装包 `Pixel_Dungeon-1.9.2a.apk`（SHA-256 `711216c9d55abff9b6a5039870c9f77f0ea06e8d374638689dadc1c35feac0c1`）里 `assets/` 的同名文件，和安装包逐字节相同。安装包的来源和许可情况见[原版 1.9.2a 的安装包](#原版-192a-的安装包)。还没换的图仍是下一条提交里的文件。
+- 其余文件和上游提交 `ca458a28f053612973d5d6059dae5f6f2ca4fcb7`（版本 1.9.1）的 `assets/` 里的同名文件逐字节相同。
 
 | 文件 | sha256 |
 |---|---|
