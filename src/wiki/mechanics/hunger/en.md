@@ -2,12 +2,12 @@
 
 Every hero has a hunger value. It starts at zero, rises by {gain} every {interval} turns and goes down when the hero eats.
 
-| Stage | Value | Turns | {rogue} turns |
+| Stage | Value | On turn | {rogue} |
 |---|---|---|---|
 | Hungry | {hungry} | {hungryAfter} | {rogue.hungry} |
 | Starving | {starving} | {starvingAfter} | {rogue.starving} |
 
-For the {rogue} it rises only every {rogue.interval} turns. The turns in the table count from a hunger value of zero. Under {shadows} (standing in the foliage of the {garden} with no enemy in sight) the interval is {shadows.interval} turns instead of {interval}.
+For the {rogue} it rises only every {rogue.interval} turns. The table shows the turn on which a new hero reaches each stage. The first rise is on turn zero; counting again after eating down to zero takes at most one interval longer. Under {shadows} (standing in the foliage of the {garden} with no enemy in sight) the interval is {shadows.interval} turns instead of {interval} ({rogue}: {shadows.rogue}).
 
 ## What each stage does
 
@@ -15,23 +15,28 @@ For the {rogue} it rises only every {rogue.interval} turns. The turns in the tab
 
 **Starving**:
 
-- Every {interval} turns ({rogue}: {rogue.interval}) there is a {starve.chance} chance to lose {starve.damage} health, which also interrupts what you are doing. You can starve to death. The one exception: it does not hurt at one health while under {paralysis}.
+- Every {interval} turns ({rogue}: {rogue.interval}) there is a {starve.chance} chance to lose {starve.damage} health, which also interrupts what you are doing. You can starve to death. The one exception: it does not hurt at one health while under {paralysis}. On average that is one health in about {starve.average} turns (slower for the {rogue}).
 - Health no longer regenerates, and resting until healthy stops.
 - The {freerunner}'s evasion and speed bonuses are lost.
 
 ## Regeneration
 
-While not starving and below full health, you regain one health every {regen.interval} turns. The {ringMending} shortens the interval:
+While not starving and below full health, you regain one health every {regen.interval} turns. The {ringMending} shortens the interval; a cursed or degraded one lengthens it:
 
 | Ring level | Turns per health point |
 |---|---|
 | {mending.0.level} | {mending.0.interval} |
 | {mending.1.level} | {mending.1.interval} |
 | {mending.2.level} | {mending.2.interval} |
+| {mending.3.level} | {mending.3.interval} |
+| {mending.4.level} | {mending.4.interval} |
+| {mending.5.level} | {mending.5.interval} |
+| {mending.6.level} | {mending.6.interval} |
+| {mending.7.level} | {mending.7.interval} |
 
 ## What feeds how much
 
-Eating takes {eat.turns} turns. The table shows how much the hunger value drops. It cannot go below zero; the rest is wasted.
+Eating takes {eat.turns} turns. The table shows how much the hunger value drops. It cannot go below zero; the rest is wasted. For example, eating a {ration.name} at {meal.before} leaves {meal.after}.
 
 | Food | Hunger reduced |
 |---|---|
@@ -49,7 +54,7 @@ Eating takes {eat.turns} turns. The table shows how much the hunger value drops.
 ## Other things that change hunger
 
 - Drinking from a well of health: hunger drops to zero.
-- A {warlock} gaining experience from a kill: hunger drops by {warlock.energy} and health is restored (up to {warlock.heal} on floor {warlock.depth}, more on deeper floors).
+- A {warlock} gaining experience (from a kill or a potion of experience): hunger drops by {warlock.energy} and health is restored (up to {warlock.heal} on floor {warlock.depth}, more on deeper floors).
 - Taking stairs up or down: hunger rises by {stairs}.
 - Mining dark gold with a {pickaxe}: rises by {pickaxeCost}.
 - {metabolism} healing you through its glyph: rises by {metabolismCost}.
@@ -58,18 +63,24 @@ The last three add nothing once you are starving, and the glyph does not heal th
 
 ## {ringSatiety}
 
-Each level of the ring makes every rise one point smaller, and two rings add up. A cursed or degraded ring makes you hungry faster. The table is for heroes other than the {rogue}.
+Each rise is {gain} minus the ring level, and two rings add up. For example a +{satiety.example} ring makes each rise {satiety.exampleGain}. A cursed or degraded ring has a negative level and makes you hungry faster. Higher levels follow the same rule. The table is for heroes other than the {rogue}.
 
-| Ring level | Rise each time | Turns until hungry | Turns until starving |
+| Ring level | Rise each time | Hungry on turn | Starving on turn |
 |---|---|---|---|
 | {satiety.0.level} | {satiety.0.gain} | {satiety.0.hungry} | {satiety.0.starving} |
 | {satiety.1.level} | {satiety.1.gain} | {satiety.1.hungry} | {satiety.1.starving} |
 | {satiety.2.level} | {satiety.2.gain} | {satiety.2.hungry} | {satiety.2.starving} |
 | {satiety.3.level} | {satiety.3.gain} | {satiety.3.hungry} | {satiety.3.starving} |
+| {satiety.4.level} | {satiety.4.gain} | {satiety.4.hungry} | {satiety.4.starving} |
+| {satiety.5.level} | {satiety.5.gain} | {satiety.5.hungry} | {satiety.5.starving} |
+| {satiety.6.level} | {satiety.6.gain} | {satiety.6.hungry} | {satiety.6.starving} |
+| {satiety.7.level} | {satiety.7.gain} | {satiety.7.hungry} | {satiety.7.starving} |
 
 ## Where food comes from
 
 - Every hero starts with one {ration.name}.
-- Each floor except boss floors gets one piece of food when it is generated: {floor.ration} {ration.name}, {floor.pasty} {pasty.name}.
-- Shops sell the {overpriced.name}, and some monsters drop food: see the [monster page](page:monsters).
+- Each floor gets one piece of food when it is generated ({floor.ration} {ration.name}, {floor.pasty} {pasty.name}), except these floors: {floors.none}.
+- Storage rooms and pit rooms may hold more food.
+- The shops on floors {shops.free} sell the {overpriced.name}, {shops.rations} each; the shop on floor {shops.quest} appears only after the {imp}'s quest is done.
+- Some monsters drop food: see the [monster page](page:monsters).
 - With the "{noFood}" challenge, food that would appear on the floor turns into gold.

@@ -4,49 +4,77 @@
   "normal": {
     "interval": 10,
     "gain": 10,
-    "hungryAfter": 260,
-    "starvingAfter": 360
+    "hungryAfter": 250,
+    "starvingAfter": 350
   },
   "rogue": {
     "interval": 12,
     "gain": 10,
-    "hungryAfter": 312,
-    "starvingAfter": 432
+    "hungryAfter": 300,
+    "starvingAfter": 420
   },
   "shadows": {
     "interval": 15,
     "gain": 10,
-    "hungryAfter": 390,
-    "starvingAfter": 540
+    "hungryAfter": 375,
+    "starvingAfter": 525
   },
   "satiety": [
+    {
+      "level": -3,
+      "interval": 10,
+      "gain": 13,
+      "hungryAfter": 190,
+      "starvingAfter": 270
+    },
+    {
+      "level": -2,
+      "interval": 10,
+      "gain": 12,
+      "hungryAfter": 210,
+      "starvingAfter": 290
+    },
     {
       "level": -1,
       "interval": 10,
       "gain": 11,
-      "hungryAfter": 240,
-      "starvingAfter": 330
+      "hungryAfter": 230,
+      "starvingAfter": 320
     },
     {
       "level": 1,
       "interval": 10,
       "gain": 9,
-      "hungryAfter": 290,
-      "starvingAfter": 400
+      "hungryAfter": 280,
+      "starvingAfter": 390
     },
     {
       "level": 2,
       "interval": 10,
       "gain": 8,
-      "hungryAfter": 330,
-      "starvingAfter": 450
+      "hungryAfter": 320,
+      "starvingAfter": 440
     },
     {
       "level": 3,
       "interval": 10,
       "gain": 7,
-      "hungryAfter": 380,
-      "starvingAfter": 520
+      "hungryAfter": 370,
+      "starvingAfter": 510
+    },
+    {
+      "level": 4,
+      "interval": 10,
+      "gain": 6,
+      "hungryAfter": 430,
+      "starvingAfter": 590
+    },
+    {
+      "level": 5,
+      "interval": 10,
+      "gain": 5,
+      "hungryAfter": 510,
+      "starvingAfter": 710
     }
   ],
   "starve": {
@@ -56,6 +84,18 @@
   "regeneration": {
     "interval": 10,
     "mending": [
+      {
+        "level": -3,
+        "interval": 17.28
+      },
+      {
+        "level": -2,
+        "interval": 14.4
+      },
+      {
+        "level": -1,
+        "interval": 12
+      },
       {
         "level": 1,
         "interval": 8.3333
@@ -67,6 +107,14 @@
       {
         "level": 3,
         "interval": 5.787
+      },
+      {
+        "level": 4,
+        "interval": 4.8225
+      },
+      {
+        "level": 5,
+        "interval": 4.0188
       }
     ]
   },
@@ -134,6 +182,70 @@
       "chance": 0.2
     }
   ],
+  "floors": {
+    "none": [
+      5,
+      10,
+      15,
+      20,
+      21,
+      25,
+      26
+    ],
+    "always": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14,
+      16,
+      17,
+      18,
+      19,
+      22,
+      23,
+      24
+    ],
+    "shops": [
+      {
+        "depth": 6,
+        "rations": 2,
+        "needsQuest": false
+      },
+      {
+        "depth": 11,
+        "rations": 2,
+        "needsQuest": false
+      },
+      {
+        "depth": 16,
+        "rations": 2,
+        "needsQuest": false
+      },
+      {
+        "depth": 21,
+        "rations": 2,
+        "needsQuest": true
+      }
+    ]
+  },
+  "meal": {
+    "before": 300,
+    "after": 40
+  },
+  "rogueShadows": {
+    "interval": 18,
+    "gain": 10,
+    "hungryAfter": 450,
+    "starvingAfter": 630
+  },
   "costs": {
     "stairs": 36,
     "pickaxe": 36,

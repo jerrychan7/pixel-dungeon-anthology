@@ -3,6 +3,8 @@
 import { readFileSync } from 'node:fs';
 import { HeroClass } from '@logic/actors/hero/HeroClass';
 import { HeroSubClass } from '@logic/actors/hero/HeroSubClass';
+import { at } from '@shared/at';
+import { hitChance } from '../../core/hit-chance';
 import type { RenderContext } from '../../core/category';
 import { type Html, type HtmlValue, ltr, percent, range } from '../../core/html';
 import { renderMarkdown, type Values } from '../../core/markdown';
@@ -33,6 +35,11 @@ function tableValues(data: Data): Values {
   ]);
   const all: [string, HtmlValue][] = [...hit, ...short];
   return Object.fromEntries(all);
+}
+
+// 一回合一下时连击最多到第几下：第一个接不上下一下的。
+function lastHit(data: Data): number {
+  return data.combo.windows.findIndex((window) => window < 1) + 1;
 }
 
 export function values(data: Data, ctx: RenderContext): Values {
@@ -73,6 +80,57 @@ export function values(data: Data, ctx: RenderContext): Values {
     'combo.step': percent(data.combo.step),
     'freerunner.evasion': times(data.freerunner.evasion),
     'freerunner.speed': times(data.freerunner.speed),
+    'ex.hit.attack': data.base.accuracy,
+    'ex.hit.defense': data.base.evasion,
+    'ex.hit.chance': percent(hitChance(data.base.accuracy, data.base.evasion)),
+    'ex.miss.defense': data.base.accuracy * 2,
+    'ex.miss.chance': percent(hitChance(data.base.accuracy, data.base.accuracy * 2)),
+    'ex.miss.magic': percent(hitChance(data.base.accuracy, data.base.accuracy * 2, true)),
+    'ex.combo.damage': data.examples.combo.damage,
+    'ex.combo.extra': data.examples.combo.extra,
+    'ex.level': data.examples.level,
+    'ex.levelAccuracy': data.examples.levelAccuracy,
+    'ex.ringLevel': data.examples.ringLevel,
+    'ex.ringTwice': times(data.examples.ringTwice),
+    'ex.ringAccuracy': data.examples.ringAccuracy,
+    'ex.rogueSpare': data.examples.rogueSpare,
+    'ex.rogueEvasion': data.examples.rogueEvasion,
+    'ex.shortAccuracy': data.examples.shortAccuracy,
+    'ex.spear.fit': data.examples.spear.fit,
+    'ex.spear.short': data.examples.spear.short,
+    'ex.plate.tier': data.examples.plate.tier,
+    'ex.plate.level': data.examples.plate.level,
+    'ex.plate.value': data.examples.plate.value,
+    'ex.rolled': data.strike.plain.rolled,
+    'ex.blocked': data.strike.plain.blocked,
+    'ex.plain': data.strike.plain.dealt,
+    'ex.furious': data.strike.furious.dealt,
+    'slow.half': data.slow.half.turns,
+    'slow.halfFactor': times(data.slow.half.factor),
+    'slow.divisor': data.slow.divisor,
+    'berserker.share': ltr(`1/${1 / data.berserker.perNeighbour}`),
+    'berserker.two': times(data.berserker.two),
+    'berserker.eight': times(data.berserker.eight),
+    markLasts: times(data.markLasts),
+    'mage.charges': data.battlemage.charges,
+    'mage.extra': data.battlemage.extra,
+    'combo.window1': at(data.combo.windows, 0),
+    'combo.window3': at(data.combo.windows, 2),
+    'combo.window4': at(data.combo.windows, 3),
+    'combo.window5': at(data.combo.windows, 4),
+    'combo.window6': at(data.combo.windows, 5),
+    'combo.last': lastHit(data),
+    'combo.most': percent(data.combo.first + data.combo.step * (lastHit(data) - data.combo.from)),
+    exempt: data.assassinExempt.flatMap((id, i) => [
+      i > 0 ? (ctx.language === 'zh-Hans' ? '、' : ', ') : '',
+      link(id),
+    ]),
+    battlemageName: HeroSubClass.title(HeroSubClass.BATTLEMAGE),
+    plate: link('items.armor.PlateArmor'),
+    spear: link('items.weapon.melee.Spear'),
+    missileWand: link('items.wands.WandOfMagicMissile'),
+    skeleton: link('actors.mobs.Skeleton'),
+    bomb: link('items.Bomb'),
     rogueEvasion: data.roguePerPoint,
     cripple: times(data.cripple),
     'slow.turns': data.slow.turns,

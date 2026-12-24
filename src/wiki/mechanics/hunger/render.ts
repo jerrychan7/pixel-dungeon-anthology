@@ -21,6 +21,12 @@ export function source(language: string): string {
 const signed = (value: number): Html => ltr(value > 0 ? `+${value}` : value);
 const turns = (value: number): Html => ltr(Number(value.toFixed(1)));
 
+const depths = (list: readonly number[], ctx: RenderContext): Html =>
+  ltr(list.join(ctx.language === 'zh-Hans' ? '、' : ', '));
+
+const shopDepths = (data: Data, needsQuest: boolean): number[] =>
+  data.floors.shops.filter((shop) => shop.needsQuest === needsQuest).map((shop) => shop.depth);
+
 function rows(data: Data, ctx: RenderContext): Values {
   const satiety = data.satiety.flatMap((row, i): [string, HtmlValue][] => [
     [`satiety.${i}.level`, signed(row.level)],
@@ -41,7 +47,7 @@ function rows(data: Data, ctx: RenderContext): Values {
 }
 
 export function values(data: Data, ctx: RenderContext): Values {
-  const meal = at(data.food, 0);
+  const first = at(data.food, 0);
   return {
     ...rows(data, ctx),
     hungry: data.hungry,
@@ -54,11 +60,22 @@ export function values(data: Data, ctx: RenderContext): Values {
     'rogue.hungry': data.rogue.hungryAfter,
     'rogue.starving': data.rogue.starvingAfter,
     'shadows.interval': data.shadows.interval,
+    'shadows.rogue': data.rogueShadows.interval,
+    'starve.average': Math.round(data.normal.interval / data.starve.chance),
+    'meal.before': data.meal.before,
+    'meal.after': data.meal.after,
+    'satiety.example': at(data.satiety, 4).level,
+    'satiety.exampleGain': at(data.satiety, 4).gain,
+    'floors.none': depths(data.floors.none, ctx),
+    'shops.free': depths(shopDepths(data, false), ctx),
+    'shops.quest': depths(shopDepths(data, true), ctx),
+    'shops.rations': at(data.floors.shops, 0).rations,
+    imp: ctx.link('actors.mobs.npcs.Imp'),
     'starve.chance': percent(data.starve.chance),
     'starve.damage': data.starve.damage,
     'regen.interval': data.regeneration.interval,
-    'eat.turns': meal.turns,
-    'warrior.heal': meal.warriorHeal,
+    'eat.turns': first.turns,
+    'warrior.heal': first.warriorHeal,
     'mystery.side': percent(data.sides.mystery),
     'carpaccio.side': percent(data.sides.carpaccio),
     'floor.ration': percent(at(data.floorFood, 0).chance),

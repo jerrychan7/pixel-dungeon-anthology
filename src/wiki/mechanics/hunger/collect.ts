@@ -13,6 +13,10 @@ import { perform } from '@logic/actors/hero/HeroActions';
 import { HeroClass } from '@logic/actors/hero/HeroClass';
 import { HeroSubClass } from '@logic/actors/hero/HeroSubClass';
 import { Dungeon } from '@logic/Dungeon';
+import { GameScene } from '@logic/GameScene';
+import { DungeonSetup } from '@logic/DungeonSetup';
+import { ImpQuest } from '@logic/actors/mobs/npcs/Imp';
+import { Statistics } from '@logic/Statistics';
 import { Metabolism } from '@logic/items/armor/glyphs/Metabolism';
 import { PlateArmor } from '@logic/items/armor/PlateArmor';
 import { ChargrilledMeat } from '@logic/items/food/ChargrilledMeat';
@@ -33,10 +37,12 @@ import { openScene, type Scene, type SceneOptions, settle } from '../../core/sce
 import { chanceThat, walk, walkOrSample } from '../../core/walk';
 
 // 页面的表里列的饱食之戒：诅咒的降级戒指和几个强化等级。
-export const SATIETY_LEVELS = [-1, 1, 2, 3];
-const MENDING_LEVELS = [1, 2, 3];
+export const SATIETY_LEVELS = [-3, -2, -1, 1, 2, 3, 4, 5];
+const MENDING_LEVELS = [-3, -2, -1, 1, 2, 3, 4, 5];
 // 代码拿它和 Random.Float() 比；给错了 walk 会抛错。
 const STARVE_CUT = 0.3;
+// 数食物时生成几局。
+const GAMES = 3;
 
 const round = (value: number): number => Math.round(value * 10_000) / 10_000;
 
@@ -87,7 +93,7 @@ interface Pace {
   readonly interval: number;
   /** 每次涨多少。 */
   readonly gain: number;
-  /** 从零到饥饿、到饿坏各要几回合。 */
+  /** 新开局的英雄第几回合变饥饿、变饿坏。第一次增长在第零回合。 */
   readonly hungryAfter: number;
   readonly starvingAfter: number;
 }
@@ -99,13 +105,16 @@ function pace(prepare: () => Alive): Pace {
   const { hero, hunger } = prepare();
   let turns = 0;
   let hungryAfter = 0;
+  let starvingAfter = 0;
   while (!hunger.isStarving()) {
+    const now = turns;
     turns += actOnce(hunger);
+    starvingAfter = now;
     if (hungryAfter === 0 && level(hero) >= Hunger.HUNGRY) {
-      hungryAfter = turns;
+      hungryAfter = now;
     }
   }
-  return { interval, gain, hungryAfter, starvingAfter: turns };
+  return { interval, gain, hungryAfter, starvingAfter };
 }
 
 function satietyPace(ringLevel: number): Pace & { level: number } {
@@ -140,7 +149,7 @@ function starving() {
 
 function regeneration(mending: number): number {
   const { hero } = alive();
-  if (mending > 0) {
+  if (mending !== 0) {
     wear(hero, new RingOfMending(), mending);
   }
   hero.HP = 1;
@@ -261,6 +270,54 @@ function wellEnergy(): number {
   return Hunger.STARVING - level(hero);
 }
 
+// 按层生成很多局，数每一层地上的食物。商店卖的高价口粮另外数。
+function floors(questDone: boolean) {
+  const found = Array.from({ length: 26 }, (_, i) => ({ depth: i + 1, plain: 0, shop: 0 }));
+  for (let seed = 1; seed <= GAMES; seed += 1) {
+    openScene({ seed });
+    // 生成关卡时画面还没有打开。
+    GameScene.isOpen = false;
+    ImpQuest.completed = questDone;
+    Dungeon.depth = 0;
+    Statistics.deepestFloor = 0;
+    for (const floor of found) {
+      const items = [...DungeonSetup.newLevel().heaps.values()].flatMap((heap) => [...heap.items]);
+      const shop = items.filter((item) => item instanceof OverpricedRation).length;
+      floor.shop = Math.max(floor.shop, shop);
+      floor.plain += items.filter((item) => item instanceof Food).length > shop ? 1 : 0;
+    }
+  }
+  return found;
+}
+
+function foodFloors() {
+  const done = floors(true);
+  const open = floors(false);
+  return {
+    // 一局都没有食物的层。
+    none: done.filter(({ plain }) => plain === 0).map(({ depth }) => depth),
+    // 每一局都有的层。
+    always: done.filter(({ plain }) => plain === GAMES).map(({ depth }) => depth),
+    shops: done
+      .filter(({ shop }) => shop > 0)
+      .map(({ depth, shop }) => ({
+        depth,
+        rations: shop,
+        needsQuest: at(open, depth - 1).shop === 0,
+      })),
+  };
+}
+
+// 饥饿值是 before 时吃一份口粮以后是多少。
+function meal(before: number) {
+  const { hero, hunger } = alive();
+  setLevel(hunger, before);
+  const food = new Food();
+  food.collect(hero.belongings.backpack);
+  food.execute(hero, Food.AC_EAT);
+  return { before, after: level(hero) };
+}
+
 function floorFood() {
   const total = itemChances.FOOD.reduce((sum, { chance }) => sum + chance, 0);
   return itemChances.FOOD.filter(({ chance }) => chance > 0).map(({ id, chance }) => ({
@@ -300,6 +357,13 @@ export function collect() {
       carpaccio: sideChance(() => new FrozenCarpaccio()),
     },
     floorFood: floorFood(),
+    floors: foodFloors(),
+    meal: meal(300),
+    rogueShadows: pace(() => {
+      const made = alive({ heroClass: HeroClass.ROGUE });
+      Buff.affect(made.hero, Shadows);
+      return made;
+    }),
     costs: { stairs: stairsCost(), pickaxe: pickaxeCost(), metabolism: metabolismCost() },
     warlock: warlockKill(),
     well: wellEnergy(),

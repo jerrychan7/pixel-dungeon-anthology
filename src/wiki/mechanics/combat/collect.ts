@@ -2,6 +2,13 @@
 // 公式本身写在两份 .md 里，category.test.ts 逐条对照规则代码。
 
 import { Random } from '@platform/Random';
+import { LevelGrid } from '@logic/levels/LevelGrid';
+import { Mob } from '@logic/actors/mobs/Mob';
+import { WandOfMagicMissile } from '@logic/items/wands/WandOfMagicMissile';
+import { Spear } from '@logic/items/weapon/melee/Spear';
+import { present } from '@shared/at';
+import { ANCHORS } from '../../core/anchors';
+import { objectOf } from '../../core/game';
 import { Combo } from '@logic/actors/buffs/Combo';
 import { Buff } from '@logic/actors/buffs/Buff';
 import { Cripple } from '@logic/actors/buffs/Cripple';
@@ -85,8 +92,8 @@ function bigHero(options: SceneOptions = {}): Stand {
   return made;
 }
 
-function wear(hero: Hero, ring: Ring): void {
-  hero.belongings.ring1 = upgradeTo(ring, 1);
+function wear(hero: Hero, ring: Ring, level = 1): void {
+  hero.belongings.ring1 = upgradeTo(ring, level);
   hero.belongings.ring1.activate(hero);
 }
 
@@ -272,8 +279,8 @@ function assassin(damage: number) {
 function berserker(neighbours: number): number {
   const { scene, hero } = stand();
   hero.subClass = HeroSubClass.BERSERKER;
-  for (let i = 0; i < neighbours; i += 1) {
-    place(new Target(), cellAt(scene, i - 1, 1));
+  for (const offset of LevelGrid.NEIGHBOURS8.slice(0, neighbours)) {
+    place(new Target(), scene.center + offset);
   }
   return hero.attackDelay();
 }
@@ -321,10 +328,14 @@ function freerunner() {
   const walk = stepTime(hero);
   hero.subClass = HeroSubClass.FREERUNNER;
   hero.curAction = new HeroActionMove(0);
-  return {
-    evasion: round(hero.defenseSkill(hero) / still),
-    speed: round(walk / stepTime(hero)),
-  };
+  const evasion = round(hero.defenseSkill(hero) / still);
+  const speed = round(walk / stepTime(hero));
+
+  // 力量差一点时，移动中和站着的闪避值之比。
+  armor(hero, 1);
+  const moving = hero.defenseSkill(hero);
+  hero.curAction = null;
+  return { evasion, speed, evasionShort: round(moving / hero.defenseSkill(hero)) };
 }
 
 function roguePerPoint(): number {
@@ -333,6 +344,122 @@ function roguePerPoint(): number {
   const fit = hero.defenseSkill(hero);
   armor(hero, -1);
   return hero.defenseSkill(hero) - fit;
+}
+
+// 没发现英雄时不吃刺客追加伤害的怪物。页面上的怪物和首领逐个真的调用。
+function assassinExempt(): string[] {
+  const attackable = Object.entries(ANCHORS)
+    .filter(
+      ([id, [page]]) => id.startsWith('actors.mobs.') && ['monsters', 'bosses'].includes(page),
+    )
+    .map(([id]) => id);
+  return attackable.filter((id) => {
+    const { scene, hero } = stand();
+    hero.subClass = HeroSubClass.ASSASSIN;
+    const mob = objectOf(id);
+    if (!(mob instanceof Mob)) {
+      throw new TypeError(`${id} 不是怪物。`);
+    }
+    place(mob, cellAt(scene, 1));
+    mob.enemySeen = false;
+    return mob.defenseProc(hero, 10) === 10;
+  });
+}
+
+// 连击第几下之后还能隔几回合接上。
+function comboWindows(): number[] {
+  return [1, 2, 3, 4, 5, 6].map((hit) => {
+    const { scene, hero } = stand();
+    const buff = Buff.affect(hero, Combo);
+    buff.count = hit - 1;
+    buff.hit(putTarget(scene, 1), 10);
+    return round(buff.cooldown());
+  });
+}
+
+// 投掷标记维持几倍的出手耗时。
+function markLasts(): number {
+  const { scene, hero } = stand({ heroClass: HeroClass.HUNTRESS });
+  hero.subClass = HeroSubClass.SNIPER;
+  const dart = new Dart();
+  hero.STRValue = BIG;
+  hero.rangedWeapon = dart;
+  hero.attackProc(putTarget(scene), 1);
+  return round(present(hero.buff(SnipersMark), '狙击标记').cooldown() / hero.attackDelay());
+}
+
+// 战斗法师拿满充能的法杖打中一下，比原伤害多多少。
+function battlemage() {
+  const { scene, hero } = stand({ heroClass: HeroClass.MAGE });
+  hero.subClass = HeroSubClass.BATTLEMAGE;
+  const wand = new WandOfMagicMissile();
+  hero.belongings.weapon = wand;
+  const charges = wand.curCharges;
+  return { charges, extra: hero.attackProc(putTarget(scene, 1), 10) - 10 };
+}
+
+// 一级战士带布甲以外的东西时，各公式的算例。数都是调用规则得到的。
+function examples() {
+  const accurate = stand({ heroLevel: 5 });
+  wear(accurate.hero, new RingOfAccuracy(), 2);
+  const level5 = stand({ heroLevel: 5 });
+
+  const rogue = stand({ heroClass: HeroClass.ROGUE });
+  armor(rogue.hero, -2);
+  wear(rogue.hero, new RingOfEvasion(), 1);
+
+  const weak = stand();
+  sword(weak.hero, 2);
+
+  const spear = stand();
+  const held = new Spear();
+  spear.hero.belongings.weapon = held;
+  spear.hero.STRValue = held.STR;
+  const spearFit = spear.hero.attackDelay();
+  spear.hero.STRValue = held.STR - 1;
+
+  openScene();
+  const plate = upgradeTo(new PlateArmor(), 2).inscribe();
+
+  const ringed = bigHero();
+  wear(ringed.hero, new RingOfAccuracy(), 2);
+
+  // 连击里一回合一下能到的最后一下。
+  const chain = stand();
+  const buff = Buff.affect(chain.hero, Combo);
+  buff.count = 4;
+  const extra = buff.hit(putTarget(chain.scene, 1), 10);
+
+  return {
+    combo: { hit: 5, damage: 10, extra },
+    level: 5,
+    levelAccuracy: level5.hero.attackSkill(level5.hero),
+    ringLevel: 2,
+    ringAccuracy: accurate.hero.attackSkill(accurate.hero),
+    ringTwice: round(ringed.hero.attackSkill(ringed.hero) / BIG),
+    rogueSpare: 2,
+    rogueEvasion: rogue.hero.defenseSkill(rogue.hero),
+    shortAccuracy: weak.hero.attackSkill(weak.hero),
+    spear: { fit: round(spearFit), short: round(spear.hero.attackDelay()) },
+    plate: { tier: plate.tier, level: 2, value: plate.DR() },
+  };
+}
+
+// 掷出最大值时的一次攻击：空手，力量使伤害上限是 rolled，目标护甲值是 blocked。
+function strike(furious: boolean) {
+  const { scene, hero } = stand();
+  hero.STRValue = 19;
+  if (furious) {
+    Buff.affect(hero, Fury);
+  }
+  const target = putTarget(scene, 1);
+  Reflect.set(target, 'dr', () => 4);
+  const top = new Random(() => 0.999_999);
+  return withRandom(top, () => {
+    const rolled = top.IntRange(1, hero.STR() - 9);
+    hero.attack(target);
+    return { rolled, blocked: target.dr(), dealt: target.taken() };
+  });
 }
 
 function cripple(): number {
@@ -381,12 +508,24 @@ export function collect() {
       // 身边有几个角色起才加快。
       from: [1, 2, 3].find((count) => berserker(count) !== none) ?? 0,
       perNeighbour: round((1 - berserker(2) / none) / 2),
+      two: round(berserker(2) / none),
+      eight: round(berserker(8) / none),
     },
     sniperMark: sniperMark(),
-    combo: combo(),
+    markLasts: markLasts(),
+    battlemage: battlemage(),
+    examples: examples(),
+    strike: { plain: strike(false), furious: strike(true) },
+    assassinExempt: assassinExempt(),
+    combo: { ...combo(), windows: comboWindows() },
     freerunner: freerunner(),
     roguePerPoint: roguePerPoint(),
     cripple: cripple(),
-    slow: { turns: slowTurns, factor: slow(slowTurns) },
+    slow: {
+      turns: slowTurns,
+      factor: slow(slowTurns),
+      half: { turns: slowTurns / 2, factor: slow(slowTurns / 2) },
+      divisor: round(slowTurns / (slow(slowTurns) - 1)),
+    },
   };
 }

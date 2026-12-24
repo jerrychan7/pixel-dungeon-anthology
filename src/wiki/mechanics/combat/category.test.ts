@@ -2,6 +2,16 @@
 
 import { describe, expect, it } from 'vitest';
 import { Buff } from '@logic/actors/buffs/Buff';
+import { Combo } from '@logic/actors/buffs/Combo';
+import { SnipersMark } from '@logic/actors/buffs/SnipersMark';
+import type { Mob } from '@logic/actors/mobs/Mob';
+import { Eye } from '@logic/actors/mobs/Eye';
+import { Shaman } from '@logic/actors/mobs/Shaman';
+import { Skeleton } from '@logic/actors/mobs/Skeleton';
+import { Warlock } from '@logic/actors/mobs/Warlock';
+import { BurningFist, Yog } from '@logic/actors/mobs/Yog';
+import { Bomb } from '@logic/items/Bomb';
+import { GrippingTrap } from '@logic/levels/traps/GrippingTrap';
 import { Fury } from '@logic/actors/buffs/Fury';
 import { Slow } from '@logic/actors/buffs/Slow';
 import { Char } from '@logic/actors/Char';
@@ -15,9 +25,9 @@ import { setLanguage } from '@shared/i18n';
 import { createContext } from '../../core/context';
 import { hitChance } from '../../core/hit-chance';
 import { markdownProblems } from '../../core/markdown';
-import { castWand, cellAt, putTarget, Target, upgradeTo } from '../../core/measure';
+import { buffsOn, castWand, cellAt, putTarget, Target, upgradeTo } from '../../core/measure';
 import { seededRandom, withRandom } from '../../core/random';
-import { openScene, place } from '../../core/scene';
+import { openScene, place, settle } from '../../core/scene';
 import { testCategory } from '../../core/testing';
 import { combat } from '.';
 import { collect } from './collect';
@@ -270,6 +280,161 @@ describe('不掷命中、跳过护甲', () => {
   });
 });
 
+describe('偷袭的例外', () => {
+  it('逐个真的调用：只有蝇群、小偷和强盗不吃追加伤害', () => {
+    expect(data.assassinExempt).toEqual([
+      'actors.mobs.Swarm',
+      'actors.mobs.Thief',
+      'actors.mobs.Bandit',
+    ]);
+    const scene = openScene();
+    scene.hero.subClass = HeroSubClass.ASSASSIN;
+    const yog = place(new Yog(), cellAt(scene, 4));
+    withRandom(seededRandom(1), () => {
+      expect(yog.defenseProc(scene.hero, 10)).toBeGreaterThan(10);
+    });
+    expect(yog.enemySeen).toBe(false);
+    expect(yog.defenseSkill(scene.hero)).toBe(0);
+  });
+});
+
+// 页面说怪物的魔法攻击不被护甲减伤，身上的戒指、植物和刻印也不起作用。
+describe('怪物的魔法攻击', () => {
+  it.each([
+    ['萨满', Shaman],
+    ['术士', Warlock],
+    ['邪眼', Eye],
+    ['燃烧之拳', BurningFist],
+  ])('%s隔着距离打中时不掷护甲、不走 defenseProc', (_name, Monster) => {
+    let damaged = 0;
+    for (let seed = 1; seed <= 20; seed += 1) {
+      const scene = openScene();
+      const { hero } = scene;
+      hero.live();
+      hero.HP = hero.HT = 1000;
+      Reflect.set(hero, 'dr', () => 1_000_000);
+      let procs = 0;
+      Reflect.set(hero, 'defenseProc', (_enemy: Char, damage: number) => {
+        procs += 1;
+        return damage;
+      });
+      const mob: Mob = place(new Monster(), cellAt(scene, 3));
+      mob.enemy = hero;
+      withRandom(seededRandom(seed), () => {
+        if (mob instanceof Eye) {
+          expect(mob.canAttack(hero)).toBe(true);
+          mob.attack(hero);
+        } else if (mob instanceof BurningFist) {
+          mob.attack(hero);
+        } else {
+          mob.doAttack(hero);
+          settle(scene);
+        }
+      });
+      expect(procs).toBe(0);
+      damaged += hero.HP < 1000 ? 1 : 0;
+    }
+    expect(damaged).toBeGreaterThan(5);
+  });
+});
+
+describe('算护甲值的三种例外', () => {
+  it('夹人的陷阱、炸弹、骷髅的爆炸', () => {
+    const bleeding = new Set<number>();
+    const blast = new Set<number>();
+    const bones = new Set<number>();
+    for (let seed = 1; seed <= 200; seed += 1) {
+      const scene = openScene({ depth: 7 });
+      const { hero } = scene;
+      hero.HP = hero.HT = 1000;
+      Reflect.set(hero, 'dr', () => 8);
+      withRandom(seededRandom(seed), () => {
+        GrippingTrap.trigger(hero.pos, hero);
+      });
+      bleeding.add(buffsOn(hero).find(({ id }) => id === 'actors.buffs.Bleeding')?.strength ?? 0);
+
+      const skeleton = place(new Skeleton(), cellAt(scene, 1));
+      Reflect.set(skeleton, 'damageRoll', () => 20);
+      withRandom(seededRandom(seed), () => {
+        skeleton.die(null);
+      });
+      bones.add(1000 - hero.HP);
+
+      hero.HP = 1000;
+      const bomb = new Bomb();
+      withRandom(seededRandom(seed), () => {
+        bomb['hurt'](hero.pos);
+      });
+      blast.add(1000 - hero.HP);
+    }
+    const sorted = (set: Set<number>): number[] => [...set].toSorted((a, b) => a - b);
+    // 七层：流血是层数加三减去零到四。
+    expect(sorted(bleeding)).toEqual([6, 7, 8, 9, 10]);
+    expect(sorted(bones)).toEqual([16, 17, 18, 19, 20]);
+    // 爆炸掷 8 到 23，再减零到七。
+    expect(Math.min(...blast)).toBe(1);
+    expect(Math.max(...blast)).toBe(23);
+  });
+});
+
+describe('角斗士和战斗法师', () => {
+  it('连击允许的间隔越来越短', () => {
+    expect(data.combo.windows).toEqual([1.1, 1.1, 1.11, 1.01, 0.91, 0.81]);
+  });
+
+  it('一回合一下最多到第五下，超过间隔就重数', () => {
+    for (const delay of [1, 1.2]) {
+      const scene = openScene();
+      const target = putTarget(scene, 1);
+      const buff = Buff.affect(scene.hero, Combo);
+      let best = 0;
+      let count = 0;
+      for (let i = 0; i < 20; i += 1) {
+        buff.hit(target, 10);
+        count += 1;
+        best = Math.max(best, count);
+        // 过了 delay 回合才打下一下：把状态的到期时刻提前这么多，已经过期就从头数。
+        buff.spend(-delay);
+        if (buff.cooldown() < 0) {
+          buff.count = 0;
+          count = 0;
+        }
+      }
+      expect(best).toBe(delay === 1 ? 5 : 1);
+    }
+  });
+
+  it('战斗法师加法杖的充能，投掷时也做标记', () => {
+    expect(data.battlemage.extra).toBe(data.battlemage.charges);
+    const scene = openScene({ heroClass: HeroClass.MAGE });
+    scene.hero.subClass = HeroSubClass.BATTLEMAGE;
+    scene.hero.rangedWeapon = new Dart();
+    scene.hero.attackProc(putTarget(scene), 1);
+    expect(scene.hero.buff(SnipersMark)).not.toBeNull();
+    expect(data.markLasts).toBe(1.1);
+  });
+});
+
+describe('算例', () => {
+  it('和页面的公式对得上', () => {
+    const { examples } = data;
+    // 第五下追加本次伤害的五分之三，它也是一回合一下能到的最后一下。
+    expect(examples.combo).toEqual({ hit: 5, damage: 10, extra: 6 });
+    expect(data.combo.windows.findIndex((window) => window < 1) + 1).toBe(examples.combo.hit);
+    expect(examples.levelAccuracy).toBe(14);
+    expect(examples.ringAccuracy).toBe(Math.trunc(14 * 1.4 ** 2));
+    // 一级盗贼布甲以外的护甲，多两点力量：（五加二）乘一点二。
+    expect(examples.rogueEvasion).toBe(Math.trunc((5 + 2) * 1.2));
+    expect(examples.shortAccuracy).toBe(Math.trunc(10 / 1.5 ** 2));
+    expect(examples.spear).toEqual({ fit: 1.5, short: 1.8 });
+    expect(examples.plate).toEqual({ tier: 5, level: 2, value: 25 });
+    expect(data.strike.plain).toEqual({ rolled: 10, blocked: 4, dealt: 6 });
+    expect(data.strike.furious.dealt).toBe(11);
+    expect(data.slow.divisor).toBe(5);
+    expect(data.freerunner.evasionShort).toBe(1);
+  });
+});
+
 describe('出手耗时和其他倍数', () => {
   it('狂战士身边两个起，每个角色少十六分之一', () => {
     const around = [
@@ -302,7 +467,8 @@ describe('出手耗时和其他倍数', () => {
       // 页面写的是剩十回合时的倍数，算法是一加剩余回合的五分之一。
       expect(hero.cooldown() - before).toBeCloseTo(1 + left / 5, 6);
     }
-    expect(data.slow).toEqual({ turns: 10, factor: 1 + 10 / 5 });
+    expect(data.slow).toMatchObject({ turns: 10, factor: 1 + 10 / 5 });
+    expect(data.slow.half).toEqual({ turns: 5, factor: 1 + 5 / 5 });
   });
 
   it('配重、标记、投掷、连击、跑酷者', () => {
@@ -311,8 +477,8 @@ describe('出手耗时和其他倍数', () => {
     expect(data.sniperMark).toBe(0.5);
     expect(data.adjacentThrow).toBe(0.5);
     expect(data.throwing).toEqual({ warriorAccuracy: 3, huntressAccuracy: 2 });
-    expect(data.combo).toEqual({ from: 3, first: 0.2, step: 0.2 });
-    expect(data.freerunner).toEqual({ evasion: 2, speed: 1.6 });
+    expect(data.combo).toMatchObject({ from: 3, first: 0.2, step: 0.2 });
+    expect(data.freerunner).toEqual({ evasion: 2, speed: 1.6, evasionShort: 1 });
     expect(data.rings).toEqual({ accuracy: 1.4, evasion: 1.2, haste: 1.1, paralysedEvasion: 0.5 });
     expect(data.fury).toEqual({ factor: 1.5, health: 0.4 });
     expect(data.magicFactor).toBe(2);

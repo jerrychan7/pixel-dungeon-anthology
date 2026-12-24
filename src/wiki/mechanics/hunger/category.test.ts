@@ -2,6 +2,12 @@
 
 import { describe, expect, it } from 'vitest';
 import { Hunger } from '@logic/actors/buffs/Hunger';
+import { Shadows } from '@logic/actors/buffs/Shadows';
+import { Blob } from '@logic/actors/blobs/Blob';
+import { Foliage } from '@logic/actors/blobs/Foliage';
+import { Rat } from '@logic/actors/mobs/Rat';
+import { Potion } from '@logic/items/potions/Potion';
+import { PotionOfExperience } from '@logic/items/potions/PotionOfExperience';
 import { Regeneration } from '@logic/actors/buffs/Regeneration';
 import { HeroSubClass } from '@logic/actors/hero/HeroSubClass';
 import { Food } from '@logic/items/food/Food';
@@ -13,7 +19,8 @@ import { setLanguage } from '@shared/i18n';
 import { createContext } from '../../core/context';
 import { markdownProblems } from '../../core/markdown';
 import { seededRandom, withRandom } from '../../core/random';
-import { openScene } from '../../core/scene';
+import { cellAt } from '../../core/measure';
+import { openScene, place } from '../../core/scene';
 import { testCategory } from '../../core/testing';
 import { hunger } from '.';
 import { alive, collect, level, wear } from './collect';
@@ -45,7 +52,7 @@ describe('页面', () => {
 
 describe('饥饿的增长', () => {
   // 页面的说法：每隔一段时间涨「十减戒指等级」。
-  it.each([-2, -1, 0, 1, 2, 3, 5])('饱食之戒 %i 级，连续二百回合', (ringLevel) => {
+  it.each([-3, -2, -1, 0, 1, 2, 3, 5])('饱食之戒 %i 级，连续二百回合', (ringLevel) => {
     const { hero, hunger: buff } = alive();
     if (ringLevel !== 0) {
       wear(hero, new RingOfSatiety(), ringLevel);
@@ -57,10 +64,21 @@ describe('饥饿的增长', () => {
     expect(buff.cooldown()).toBe(20 * data.normal.interval);
   });
 
-  it('两个阶段的回合数', () => {
-    expect([data.normal.hungryAfter, data.normal.starvingAfter]).toEqual([260, 360]);
-    expect([data.rogue.hungryAfter, data.rogue.starvingAfter]).toEqual([312, 432]);
+  it('两个阶段在第几回合', () => {
+    expect([data.normal.hungryAfter, data.normal.starvingAfter]).toEqual([250, 350]);
+    expect([data.rogue.hungryAfter, data.rogue.starvingAfter]).toEqual([300, 420]);
     expect(data.shadows.interval).toBe(1.5 * data.normal.interval);
+    expect(data.rogueShadows.interval).toBe(18);
+  });
+
+  it('按回合先后让状态行动，第二百五十回合变饿', () => {
+    const { hero, hunger: buff } = alive();
+    let now = 0;
+    while (level(hero) < Hunger.HUNGRY) {
+      now = buff.cooldown();
+      buff.act();
+    }
+    expect(now).toBe(data.normal.hungryAfter);
   });
 });
 
@@ -103,9 +121,9 @@ describe('饿坏', () => {
 
 describe('自然恢复', () => {
   it('戒指每一级把间隔除以一点二', () => {
-    for (const ringLevel of [0, 1, 2, 3]) {
+    for (const ringLevel of [-2, 0, 1, 2, 3, 5]) {
       const { hero } = alive();
-      if (ringLevel > 0) {
+      if (ringLevel !== 0) {
         wear(hero, new RingOfMending(), ringLevel);
       }
       hero.HP = 1;
@@ -155,11 +173,52 @@ describe('食物', () => {
   });
 });
 
+describe('暗影融合', () => {
+  it('站在花圃的叶丛里、看不到敌人时才有', () => {
+    for (const enemy of [false, true]) {
+      const scene = openScene();
+      const { hero } = scene;
+      const foliage = Blob.seed(hero.pos, 1, Foliage);
+      if (enemy) {
+        place(new Rat(), cellAt(scene, 2));
+        hero['checkVisibleMobs']();
+      }
+      foliage.act();
+      expect(hero.buff(Shadows) !== null).toBe(!enemy);
+    }
+  });
+});
+
+describe('每一层的食物', () => {
+  it('生成出来数：首领层、二十一层和二十六层没有', () => {
+    expect(data.floors.none).toEqual([5, 10, 15, 20, 21, 25, 26]);
+    expect(data.floors.always).toHaveLength(26 - data.floors.none.length);
+    expect(data.floors.shops).toEqual([
+      { depth: 6, rations: 2, needsQuest: false },
+      { depth: 11, rations: 2, needsQuest: false },
+      { depth: 16, rations: 2, needsQuest: false },
+      { depth: 21, rations: 2, needsQuest: true },
+    ]);
+  });
+});
+
 describe('别的影响', () => {
   it('楼梯、镐、代谢刻印、术士和生命之泉', () => {
     expect(data.costs).toEqual({ stairs: 36, pickaxe: 36, metabolism: 36 });
     expect(data.warlock).toEqual({ energy: 10, depth: 11, heal: 3 });
     expect(data.well).toBe(data.starving);
+  });
+
+  it('术士喝经验药水也算', () => {
+    const { hero, hunger: buff } = alive();
+    hero.subClass = HeroSubClass.WARLOCK;
+    buff.satisfy(-100);
+    hero.HP = 1;
+    const potion = new PotionOfExperience();
+    potion.collect(hero.belongings.backpack);
+    potion.execute(hero, Potion.AC_DRINK);
+    expect(level(hero)).toBe(100 - data.warlock.energy);
+    expect(hero.HP).toBeGreaterThan(1);
   });
 
   it('术士回血的上限每五层加一', () => {
