@@ -16,6 +16,13 @@ const PHONE = { width: 360, height: 640, density: 2 };
 let respond: (url: string) => Promise<Response>;
 let signals: AbortSignal[];
 
+// 下载的答复是假的，真的浏览器不认里面的字体。
+class Face {
+  load(): Promise<Face> {
+    return Promise.resolve(this);
+  }
+}
+
 beforeEach(() => {
   signals = [];
   appSettings.setLanguage('en');
@@ -27,6 +34,7 @@ afterEach(() => {
   cleanUp();
   setLanguage('en');
   vi.unstubAllGlobals();
+  vi.restoreAllMocks();
 });
 
 const fail = () => Promise.resolve(new Response('', { status: 500 }));
@@ -115,6 +123,8 @@ test('失败时上面再开一个窗口，写着哪种语言和原因，重试�
   expect(top.textContent).toContain('简体中文');
   expect(top.textContent).toContain('Check your connection');
   expect(failureButtons().map((b) => b.textContent)).toEqual(['Retry', "Don't change language"]);
+  vi.stubGlobal('FontFace', Face);
+  vi.spyOn(document.fonts, 'add').mockReturnValue(document.fonts);
   respond = () => Promise.resolve(Response.json({}));
   press(failureButtons()[0]!);
   await vi.waitFor(() => {

@@ -27,7 +27,7 @@ const here: Machine = {
 
 /** 能用时返回 null，该跳过时返回要打印给人看的一句原因，装坏了时抛错。 */
 export async function uiTestsUnavailable(machine: Machine = here): Promise<string | null> {
-  const skipped = '跳过界面测试（*.ui.test.tsx、*.font.test.tsx、*.sweep.tsx）';
+  const skipped = '跳过在模拟的页面里跑的界面测试（*.ui.test.tsx、*.font.test.tsx、*.sweep.tsx）';
   if (machine.env['PD_SKIP_UI_TESTS'] === '1') {
     return `${skipped}：环境变量 PD_SKIP_UI_TESTS=1。`;
   }

@@ -2,7 +2,8 @@
 // 换成长的，看版面怎样变。新写的。
 
 import { expect, test } from 'vitest';
-import { cleanUp, resize, settle } from '../testing/env';
+import { cleanUp, settle } from '../testing/env';
+import { resize } from '../testing/host';
 import { SCREENS } from '../testing/screens';
 
 const DESKTOP = { width: 1280, height: 720, density: 1 };
@@ -95,7 +96,7 @@ test('标签换行时外框停在屏幕宽，第一行挂在原处，后面的�
   const frame = get('.pd-window-frame');
   const hang = box(tabs).top - box(frame).bottom;
   // 两个放得进一行，三个放不进。
-  await rename(all('.pd-tab-text'), 'W'.repeat(14));
+  await rename(all('.pd-tab-text'), 'W'.repeat(17));
   expect(tabs.dataset['fit']).toBe('narrow');
   expect(box(frame).width).toBe(DESKTOP.width);
   expect(box(tabs).top - box(frame).bottom).toBeCloseTo(hang, 0);
@@ -106,7 +107,7 @@ test('标签换行时外框停在屏幕宽，第一行挂在原处，后面的�
     expect(box(tab).bottom).toBeLessThanOrEqual(DESKTOP.height);
   }
 
-  resize(WIDE_DESKTOP);
+  await resize(WIDE_DESKTOP);
   window.dispatchEvent(new Event('resize'));
   await frames();
   expect(tabs.dataset['fit']).not.toBe('narrow');

@@ -26,7 +26,10 @@ export interface Box {
   readonly y: number;
   readonly width: number;
   readonly height: number;
-  /** 自己的文字（含里面的 bdi）有隔离符。这个引擎给隔离符算了宽度，浏览器里不占地方。 */
+  /**
+   * 自己的文字（含里面的 bdi）有隔离符。`@native-dom/vitest` 给隔离符算了宽度，浏览器里不占地方，
+   * 所以在浏览器里量时要把 boxes 的 isolatesTakeSpace 写成假，照常比宽度。
+   */
   readonly isolated: boolean;
   /** snap-text.ts 在这个元素和它外面各层右边补的宽度加在一起。 */
   readonly overhang: number;
@@ -51,7 +54,7 @@ function padding(element: Element | null): number {
  * 页面上每个占一块地方的元素的位置。行内的元素（包括行内块）不量：它们在一行里的次序按文字的
  * 方向排，这个引擎不做这件事。
  */
-export function boxes(root: Element = document.body): Box[] {
+export function boxes(isolatesTakeSpace: boolean, root: Element = document.body): Box[] {
   return [...root.querySelectorAll('*')]
     .filter((element) => element.closest(SKIPPED.join(',')) === null)
     .filter((element) => {
@@ -62,7 +65,8 @@ export function boxes(root: Element = document.body): Box[] {
       const { x, y, width, height } = element.getBoundingClientRect();
       const name = describeElement(element).replace(/「.*/su, '');
       const overhang = padding(element);
-      return { name, x, y, width, height, isolated: hasIsolates(element), overhang };
+      const isolated = isolatesTakeSpace && hasIsolates(element);
+      return { name, x, y, width, height, isolated, overhang };
     })
     .filter(({ width, height }) => width > 0 && height > 0);
 }

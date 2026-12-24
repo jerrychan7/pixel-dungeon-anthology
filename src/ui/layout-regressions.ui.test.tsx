@@ -24,6 +24,9 @@ import { covered, scrollbars } from './testing/checks';
 import { onCleanUp, press, setUp, settle, show, showHud, startGame } from './testing/env';
 import type { Viewport } from './testing/viewports';
 
+// 画布上画什么这里查不了。
+vi.mock('./pages/torch-canvas', () => ({ startTorches: () => () => {} }));
+
 const PHONE: Viewport = { width: 360, height: 640, density: 2 };
 const DESKTOP: Viewport = { width: 1280, height: 720, density: 1 };
 
@@ -36,7 +39,7 @@ async function dungeon(
   prompt: string | null = null,
 ) {
   const game = startGame();
-  setUp(viewport, code);
+  await setUp(viewport, code);
   showHud(game.hud, { prompt, windows: game.session.stack });
   await settle();
   return game;
@@ -114,8 +117,8 @@ test('丢掉装备着的法杖以后快捷栏格子跟着变灰', async () => {
   expect(bright()).toBe(false);
 });
 
-test('按下时不能点的按钮，松手时能点了这一次也不算', () => {
-  setUp(PHONE, 'en');
+test('按下时不能点的按钮，松手时能点了这一次也不算', async () => {
+  await setUp(PHONE, 'en');
   const [disabled, setDisabled] = createSignal(true);
   const onClick = vi.fn();
   const root = show(() => (
@@ -154,9 +157,9 @@ test('窗口的影子不画在外框上', async () => {
 });
 
 test('横屏选职业页的内容高 124、底下的按钮区宽 224（原版的数）', async () => {
-  setUp(DESKTOP, 'en');
+  await setUp(DESKTOP, 'en');
   startGame();
-  setUp(DESKTOP, 'en');
+  await setUp(DESKTOP, 'en');
   show(() => <StartScene settings={appSettings} error={null} onLaunch={none} onBack={none} />);
   await settle();
   const px = Number.parseFloat(document.documentElement.style.getPropertyValue('--px'));
@@ -236,7 +239,7 @@ test('横幅出来以后再开的菜单盖住横幅', async () => {
 test('提示条和存档失败的提示不盖住按钮', async () => {
   const small: Viewport = { width: 320, height: 568, density: 2 };
   const game = startGame();
-  setUp(small, 'de');
+  await setUp(small, 'de');
   showHud(game.hud, { prompt: hudText('Toolbar.examinePrompt') });
   show(() => (
     <BottomNotices
@@ -255,7 +258,7 @@ test('提示条和存档失败的提示不盖住按钮', async () => {
 });
 
 test('存档一直卡住时提示能关掉，下次存档再出现', async () => {
-  setUp(PHONE, 'en');
+  await setUp(PHONE, 'en');
   const [warning, setWarning] = createSignal(false);
   // 这个浏览器存储的事务永远没有结果。
   const saves = new SaveStorage({
@@ -294,7 +297,7 @@ test('存档一直卡住时提示能关掉，下次存档再出现', async () =>
 });
 
 test('语言列表里「未经母语者审校」只在最后写一次，名字后面只放星号', async () => {
-  setUp(PHONE, 'zh-Hans');
+  await setUp(PHONE, 'zh-Hans');
   show(() => <LanguageList inGame={false} backText="Close" onBack={none} />);
   await settle();
   const note = document.querySelector('.pd-languages-note')!;
@@ -311,7 +314,7 @@ test('语言列表里「未经母语者审校」只在最后写一次，名字�
 });
 
 test('标题页的语言按钮和设置按钮不挨着，点了打开语言列表，Esc 关掉后焦点回到按钮', async () => {
-  setUp(PHONE, 'zh-Hans');
+  await setUp(PHONE, 'zh-Hans');
   // 页面只把图片交给画布，这里不画画面。
   // oxlint-disable-next-line typescript/consistent-type-assertions, typescript/no-unsafe-type-assertion
   const images = {} as Parameters<typeof TitleScene>[0]['images'];

@@ -25,7 +25,7 @@
 ```sh
 pnpm install      # 安装依赖
 pnpm dev          # 启动开发服务器，地址是 http://127.0.0.1:5173（局域网里另有 https 地址，见下）
-pnpm test         # 跑全部测试
+pnpm test         # 跑全部测试；界面测试要用本机装好的 Chrome，没装时跳过它们并说明原因
 pnpm run test:src # 只跑 src/ 的测试；test:scripts 只跑 scripts/ 的
 pnpm run test:quick # 只跑 src/ 下在 Node 里跑的测试，不含界面测试
 pnpm run test:sweep # 只跑界面扫描

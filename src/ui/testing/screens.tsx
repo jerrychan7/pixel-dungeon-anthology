@@ -128,7 +128,7 @@ function page(
     covers: [covers].flat(),
     async show(viewport, code) {
       (options.prepare ?? outsideDungeon)();
-      setUp(viewport, code);
+      await setUp(viewport, code);
       show(ui);
       await settle();
       await options.after?.();
@@ -201,7 +201,7 @@ function startScreens(): Screen[] {
         outsideDungeon(() => {
           Badges.validateVictory();
         });
-        setUp(viewport, code);
+        await setUp(viewport, code);
         show(startPage);
         await settle();
         await click('.pd-challenge');
@@ -375,7 +375,7 @@ function inDungeon(
     covers,
     async show(viewport, code) {
       const game = startGame();
-      setUp(viewport, code);
+      await setUp(viewport, code);
       showHud(hud ? crowdedHud(game) : game.hud, { windows: game.session.stack });
       await open(game, game.session);
       await settle();
@@ -634,7 +634,7 @@ function hudScreens(): Screen[] {
     covers: ['Hud', 'Toast'],
     async show(viewport, code) {
       const game = startGame();
-      setUp(viewport, code);
+      await setUp(viewport, code);
       showHud(crowdedHud(game), { prompt: text() });
       await settle();
     },
@@ -679,7 +679,7 @@ function notices(name: string, shown: Parameters<typeof showNotices>[0]): Screen
       shown.languageFailed === undefined ? ['BottomNotices'] : ['BottomNotices', 'LanguageNotice'],
     async show(viewport, code) {
       const game = startGame();
-      setUp(viewport, code);
+      await setUp(viewport, code);
       showHud(crowdedHud(game));
       showNotices(shown);
       await settle();
