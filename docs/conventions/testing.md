@@ -75,11 +75,15 @@ pnpm exec vitest run <测试文件或目录…> --coverage --coverage.include='<
 | `levels.txt` | 四个职业各开一局，逐层生成第 1 到 26 层的地图、怪物、物品 |
 | `turns.txt` | 四个职业从第 1 层按固定的办法玩起，每步一行。途中会直接把英雄放到出口旁边，最深到第 5 层 |
 | `wands.txt`、`enchantments.txt`、`glyphs.txt`、`slow.txt` | 每根法杖、每种武器附魔、每种护甲刻印、带减速状态时的行动 |
-| `berserker.txt`、`sacrifice.txt`、`mirror-images.txt`、`wipe-out.txt`、`transmutation.txt` | 狂战士、献祭之火、镜像卷轴、灭绝卷轴、嬗变井 |
+| `berserker.txt`、`berserker-surrounded.txt`、`sacrifice.txt`、`mirror-images.txt`、`wipe-out.txt`、`transmutation.txt` | 狂战士（包括身边另有 0、1、3 只怪时每一下花的时间）、献祭之火（包括火上没有角色时）、镜像卷轴、灭绝卷轴、嬗变井 |
 | `imp-quest.txt` | 小恶魔任务从接任务到完成后的第 21 层商店 |
 | `halls-mobs.txt`、`halls-floors.txt` | 恶魔大厅的怪和 Yog；在生成出来的第 22 到 26 层里走动 |
 
-除了 `levels.txt`、`turns.txt`、`imp-quest.txt`、`halls-floors.txt`，场面都摆在测试手工铺的房间里，改了关卡生成不会让它们跟着变。场面的做法在 [baseline-scenes.ts](../../src/logic/testing/baseline-scenes.ts)。
+除了 `levels.txt`、`turns.txt`、`imp-quest.txt`、`halls-floors.txt`，场面都摆在测试手工铺的房间里。这些场面开局时不生成第 1 层，换成房间以后换一串随机数，所以改了关卡生成（例如特殊房间的次序）不会让它们跟着变。
+
+`imp-quest.txt` 和 `halls-floors.txt` 要在生成出来的层里做事：它们开局时直接生成要用的那一层，生成前后各换一次随机数序列。层里的地图、怪物、物品仍然由生成规则决定，改了关卡生成，这两个文件连同 `levels.txt`、`turns.txt` 会跟着变，这不能靠换随机数序列避免。
+
+场面的做法在 [baseline-scenes.ts](../../src/logic/testing/baseline-scenes.ts)。
 
 没有覆盖到的：第 6 到 21 层只比对生成结果，没有在里面走动（第 19 层只做小恶魔任务）；Goo、Tengu、DM-300、矮人王都没有打过；铁匠、老法杖匠、幽灵的任务；炼金、植物和陷阱只在走到时顺带触发；投掷武器和转职后的其他七个分支；存档再读档。每种附魔和刻印只打固定的次数，几率很小的分支不一定触发过。
 

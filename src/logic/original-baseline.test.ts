@@ -104,6 +104,7 @@ test.each([
   ['护甲刻印', 'glyphs', scenes.glyphs],
   ['减速状态', 'slow', scenes.slowed],
   ['狂战士', 'berserker', scenes.berserker],
+  ['狂战士周围有怪', 'berserker-surrounded', scenes.surrounded],
   ['献祭之火', 'sacrifice', scenes.sacrifice],
   ['镜像卷轴', 'mirror-images', scenes.mirrorImages],
   ['灭绝卷轴', 'wipe-out', scenes.wipeOut],

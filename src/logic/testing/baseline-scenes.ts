@@ -9,6 +9,7 @@ import type { Item } from '@logic/items/Item';
 import type { Mob } from '@logic/actors/mobs/Mob';
 import type { Enchantment } from '@logic/items/weapon/Weapon';
 import type { Wand } from '@logic/items/wands/Wand';
+import { vi } from 'vitest';
 import { Actor } from '@logic/actors/Actor';
 import { SacrificialFire } from '@logic/actors/blobs/SacrificialFire';
 import { WaterOfTransmutation } from '@logic/actors/blobs/WaterOfTransmutation';
@@ -27,6 +28,7 @@ import { Scorpio } from '@logic/actors/mobs/Scorpio';
 import { Succubus } from '@logic/actors/mobs/Succubus';
 import { Yog } from '@logic/actors/mobs/Yog';
 import { Dungeon } from '@logic/Dungeon';
+import { DungeonSaves } from '@logic/DungeonSaves';
 import { DungeonSetup } from '@logic/DungeonSetup';
 import { GameScene } from '@logic/GameScene';
 import { ClothArmor } from '@logic/items/armor/ClothArmor';
@@ -120,18 +122,14 @@ function cell(dx: number, dy = 0): number {
   return CENTER + dx + dy * LevelGrid.WIDTH;
 }
 
-// 开一局，把当前层换成四面是墙、里面全是空地的房间。
-function arena(seed: number, heroClass: HeroClass, depth = 1): Run {
-  const run = new Run(seed, heroClass);
-  Actor.clear();
-  Dungeon.depth = depth;
+// 四面是墙、里面全是空地的房间。
+function room(): Level {
   const level = new Arena();
   level.map = Array.from({ length: LevelGrid.LENGTH }, () => Terrain.WALL);
   level.visited = level.map.map(() => false);
   level.mapped = level.map.map(() => true);
-  level.entrance = cell(-RADIUS);
+  level.entrance = CENTER;
   level.exit = cell(RADIUS);
-  Dungeon.level = level;
   for (let at_ = 0; at_ < LevelGrid.LENGTH; at_ += 1) {
     const inside =
       Math.abs((at_ % LevelGrid.WIDTH) - 16) <= RADIUS &&
@@ -144,8 +142,27 @@ function arena(seed: number, heroClass: HeroClass, depth = 1): Run {
       at_ < 6 * LevelGrid.WIDTH;
     level.set(at_, inside || hidden ? Terrain.EMPTY : Terrain.WALL);
   }
-  DungeonSetup.switchLevel(level, CENTER);
+  return level;
+}
+
+// 开一局，第 depth 层是上面的房间，英雄站在中间。
+function arena(seed: number, heroClass: HeroClass, depth = 1): Run {
+  // 进入一层时游戏会存档，这个房间的类没有登记编号，存不了。
+  const save = vi.spyOn(DungeonSaves, 'saveAll').mockImplementation(() => {});
+  const run = new Run(seed, heroClass, () => {
+    Dungeon.depth = depth;
+    return room();
+  });
+  save.mockRestore();
   return run;
+}
+
+// 开一局，直接生成第 depth 层，不经过前面的层。
+function generated(seed: number, heroClass: HeroClass, depth: number): Run {
+  return new Run(seed, heroClass, () => {
+    Dungeon.depth = depth - 1;
+    return DungeonSetup.newLevel();
+  });
 }
 
 // 按平常下楼的步骤走到第 depth 层。
@@ -348,6 +365,33 @@ export function berserker(): string[] {
   return run.lines;
 }
 
+// 狂战士身边除了挨打的那只怪，另外站着 0、1、3 只，记下每一下花的时间。
+export function surrounded(): string[] {
+  const others = [cell(0, -1), cell(-1), cell(0, 1)];
+  return [0, 1, 3].flatMap((count) =>
+    (['血多', '血少'] as const).flatMap((health) => {
+      const run = arena(1450 + count, 'WARRIOR', 8);
+      heroAs(1000);
+      Dungeon.hero.subClass = HeroSubClass.BERSERKER;
+      Dungeon.hero.HP = health === '血多' ? 900 : 300;
+      const target = spawn(new Brute(), cell(1), 3000);
+      for (const pos of others.slice(0, count)) {
+        spawn(new Brute(), pos, 3000);
+      }
+      // 第一次点怪时英雄刚发现敌人，动作被打断，不花时间。先点掉这一次。
+      run.tap(target.pos);
+      for (let i = 1; i <= 6; i += 1) {
+        const before = Actor['now'];
+        run.tap(target.pos);
+        // 第一下之前英雄的时间是比 0 小一点点的数，按 0 算。
+        const spent = Actor['now'] - Math.max(before, 0);
+        run.record(`另有${count}只 ${health} 第${i}下`, [`耗时=${spent.toFixed(3)}`]);
+      }
+      return run.lines;
+    }),
+  );
+}
+
 // 在献祭之火上接连杀怪直到给出奖励，再让英雄自己死在火上。
 export function sacrifice(): string[] {
   const run = arena(1500, 'WARRIOR', 3);
@@ -377,6 +421,25 @@ export function sacrifice(): string[] {
   for (let i = 1; i <= 6 && Dungeon.hero.isAlive(); i += 1) {
     run.rest();
     run.record(`英雄在火上 第${i}回合`);
+  }
+  return [...run.lines, ...emptyFire()];
+}
+
+// 火上没有角色，旁边站着不动的怪。
+function emptyFire(): string[] {
+  const run = arena(1501, 'WARRIOR', 3);
+  heroAs(200, 25);
+  const fire = new SacrificialFire();
+  fire.seed(cell(3), 20);
+  Dungeon.level.blobs.set(SacrificialFire, fire);
+  Actor.add(fire);
+  for (const pos of [cell(4), cell(3, 1), cell(2, -1), cell(5)]) {
+    const mob = spawn(new Gnoll(), pos);
+    mob.state = mob.PASSIVE;
+  }
+  for (let i = 1; i <= 8; i += 1) {
+    run.rest();
+    run.record(`火上没有角色 第${i}回合`);
   }
   return run.lines;
 }
@@ -468,10 +531,9 @@ export function transmutation(): string[] {
 export function impQuest(): string[] {
   // 两个种子分别抽到杀武僧和杀魔像。
   return [1900, 1902].flatMap((seed, index) => {
-    const run = new Run(seed, 'WARRIOR');
-    const name = `任务${index + 1}`;
     // 第 19 层一定出现小恶魔。
-    descendTo(run, 19);
+    const run = generated(seed, 'WARRIOR', 19);
+    const name = `任务${index + 1}`;
     const imp = at(
       [...Dungeon.level.mobs].filter((mob) => mob instanceof Imp),
       0,
@@ -517,6 +579,8 @@ export function impQuest(): string[] {
     run.choose = 0;
     visit('交任务领奖励');
     run.choose = null;
+    // 第 19 层里打怪取了几次随机数，不影响第 21 层。
+    run.reseed(seed + 1);
     descendTo(run, 21);
     run.lines.push(
       [
@@ -581,8 +645,9 @@ export function hallsFloors(): string[] {
     [26, 'WARRIOR'],
   ] as const;
   return floors.flatMap(([depth, heroClass]) => {
-    const run = new Run(2200 + depth, heroClass);
-    descendTo(run, depth);
+    const run = generated(2200 + depth, heroClass, depth);
+    // 生成这一层取了几次随机数，不影响后面的行动。
+    run.reseed(2300 + depth);
     heroAs(1000, 25);
     Dungeon.level.mapped.fill(true);
     for (let step = 0; step < 30 && Dungeon.hero.isAlive() && Dungeon.depth === depth; step += 1) {

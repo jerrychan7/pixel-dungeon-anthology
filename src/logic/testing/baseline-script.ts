@@ -2,9 +2,12 @@
 
 import type { HeroClass } from '@logic/actors/hero/HeroClass';
 import type { Item } from '@logic/items/Item';
+import type { Level } from '@logic/levels/Level';
 import type { Mob } from '@logic/actors/mobs/Mob';
+import { vi } from 'vitest';
 import { Actor } from '@logic/actors/Actor';
 import { Dungeon } from '@logic/Dungeon';
+import { DungeonSetup } from '@logic/DungeonSetup';
 import { GLog } from '@logic/GLog';
 import { GameInput } from '@logic/GameInput';
 import { itemRef } from '@logic/item-refs';
@@ -51,11 +54,24 @@ export class Run {
   private recordedEvents = 0;
   private recordedQuestions = 0;
 
-  constructor(seed: number, heroClass: HeroClass) {
+  // 不传 firstLevel 时和平常开局一样生成第 1 层。传了时开局不生成第 1 层，用它返回的那一层代替：
+  // 这样生成第 1 层的规则改了，不影响这一局。调用它之前换一次随机数序列，开局时取了几次随机数
+  // 也不影响后面。
+  constructor(seed: number, heroClass: HeroClass, firstLevel?: () => Level) {
     this.play = new Play(seed);
     this.reseed(seed);
     GLog.update.add({ onSignal: ({ text }) => void this.logs.push(text) });
-    this.play.start(heroClass);
+    if (firstLevel === undefined) {
+      this.play.start(heroClass);
+    } else {
+      const stub = vi.spyOn(DungeonSetup, 'newLevel').mockImplementationOnce(() => {
+        // 只替换这一次，原来的方法先放回去，firstLevel 里可以照常调用它。
+        stub.mockRestore();
+        this.reseed(seed);
+        return firstLevel();
+      });
+      this.play.start(heroClass);
+    }
     for (const item of [
       new OverpricedRation(),
       new PotionOfHealing(),
@@ -78,7 +94,7 @@ export class Run {
   }
 
   /** 记一行：英雄、这一层上的东西，和上一行以后的日志、事件、提问。 */
-  record(title: string): void {
+  record(title: string, extra: readonly string[] = []): void {
     const { events, questions } = this.play.view;
     const sent = events.slice(this.recordedEvents);
     const asked = questions.slice(this.recordedQuestions);
@@ -87,6 +103,7 @@ export class Run {
     this.lines.push(
       [
         title,
+        ...extra,
         ...heroFields(),
         // 当前这一层上，从上次把时间归零起过了几回合。
         `时间=${Math.max(Actor['now'], 0).toFixed(3)}`,
