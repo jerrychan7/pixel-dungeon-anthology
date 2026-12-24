@@ -123,8 +123,10 @@ export type GameEvent =
       readonly from: number;
       readonly to: number;
       readonly seconds: number;
+      readonly fadesIn?: boolean;
       readonly wait: WaitId;
     }
+  | { readonly kind: 'mirror'; readonly char: CharRef; readonly of: CharRef }
   | {
       readonly kind: 'act';
       readonly char: CharRef;

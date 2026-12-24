@@ -2,6 +2,7 @@
 // 见 [角色的 sprite](/docs/architecture/logic-core.md#角色的-sprite)。画图的那一半在 src/render/。
 // 对应 [CharSprite.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/sprites/CharSprite.java#CharSprite,place,showStatus,idle,move,interruptMotion,attack,operate,zap,turnTo,jump,die,burst,bloodBurstA,flash,add,remove,showAlert,hideAlert)。
 // 方法名照原版，每个方法和原版哪几个方法有关，见 [CharSprite 的方法](/docs/research/common-logic-parts.md#charsprite-的方法)。
+// 1.9.2a 的改动见 [Pushing.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/effects/Pushing.java#act)、[ScrollOfMirrorImage.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/items/scrolls/ScrollOfMirrorImage.java#doRead,Mirroring)。
 
 import type {
   Amount,
@@ -39,11 +40,17 @@ export class CharSprite {
   // 画面用的角色编号，不进存档。不能用 Actor.id()，调用它会改变规则。
   readonly ref: CharRef;
   private readonly ch: SpriteOwner;
+  private erased = false;
 
   constructor(ch: SpriteOwner) {
     lastRef += 1;
     this.ref = lastRef;
     this.ch = ch;
+  }
+
+  // 对应原版的 parent 不是空：只有 vanish 会立刻把精灵从层里拿掉，die 和 fall 要等动画放完。
+  get hasParent(): boolean {
+    return !this.erased;
   }
 
   // 查等待表，角色身上不记。
@@ -114,14 +121,28 @@ export class CharSprite {
   }
 
   // 被推开、交换位置用。seconds 是从 from 滑到 to 的秒数。
-  slide(from: number, to: number, seconds: number, then: () => void): void {
-    notify({ kind: 'slide', char: this.ref, from, to, seconds, wait: waitFor(then) });
+  // fadesIn 是真时，滑动的同时从透明渐渐显出来。
+  slide(from: number, to: number, seconds: number, then: () => void, fadesIn = false): void {
+    const event = {
+      kind: 'slide',
+      char: this.ref,
+      from,
+      to,
+      seconds,
+      wait: waitFor(then),
+    } as const;
+    notify(fadesIn ? { ...event, fadesIn } : event);
   }
 
   // fadeIn 是淡入的秒数，不写表示直接出现。
   place(cell: number, fadeIn?: number): void {
     const event = { kind: 'place', char: this.ref, cell } as const;
     notify(fadeIn === undefined ? event : { ...event, fadeIn });
+  }
+
+  // 镜像出场前：朝向和 other 一样，变成全透明，等着滑动时渐渐显出来。
+  mirror(other: CharSprite): void {
+    notify({ kind: 'mirror', char: this.ref, of: other.ref });
   }
 
   turnTo(from: number, to: number): void {
@@ -146,6 +167,7 @@ export class CharSprite {
 
   // 立刻消失，原版是 killAndErase。
   vanish(): void {
+    this.erased = true;
     notify({ kind: 'charRemoved', char: this.ref, how: 'vanish' });
   }
 

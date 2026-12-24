@@ -1,4 +1,5 @@
 // 覆盖：[CharSprite.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/sprites/CharSprite.java#link,move,interruptMotion,attack,zap,turnTo,jump,die,update,flash,add,remove,kill,onComplete)、[MobSprite.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/sprites/MobSprite.java#update,onComplete,fall)。
+// 1.9.2a 的改动见 [ScrollOfMirrorImage.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/items/scrolls/ScrollOfMirrorImage.java#Effect,update)。期望值按官方安装包。
 
 import { Assets } from '@content/Assets';
 import { writableGrid } from '@logic/levels/LevelGrid';
@@ -169,6 +170,26 @@ test('滑动匀减速到终点后交还', () => {
   expect(sprite.x).toBeCloseTo(28, 5);
   run(0.11);
   expect([sprite.x, finished.mock.calls]).toEqual([32, [[6]]]);
+});
+
+test('渐显的滑动：透明度按过去的时间走，最后一帧略大于 1', () => {
+  const { sprite, run } = setup();
+  sprite.am = 0;
+  sprite.slide(33, 34, 0.15, 6, true);
+  run(0.05);
+  expect(sprite.am).toBeCloseTo(1 / 3, 5);
+  run(0.05);
+  expect(sprite.am).toBeCloseTo(2 / 3, 5);
+  run(0.1);
+  expect(sprite.am).toBeCloseTo(4 / 3, 5);
+});
+
+test('不渐显的滑动不动透明度', () => {
+  const { sprite, run } = setup();
+  sprite.am = 0.4;
+  sprite.slide(33, 34, 0.2, 6);
+  run(0.1);
+  expect(sprite.am).toBe(0.4);
 });
 
 test('滑动被顶掉：旧编号马上交还，只有新的那个写坐标，放完交还新编号', () => {

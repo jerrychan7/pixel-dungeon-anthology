@@ -274,6 +274,7 @@ function everyEvent(): Record<GameEvent['kind'], GameEvent[]> {
     act: [act(char, 'attack'), act(char, 'zap'), act(me, 'operate'), act(me, 'read')],
     place: [{ kind: 'place', char, cell: mob.pos, fadeIn: 0.1 }],
     turn: [{ kind: 'turn', char, from: cell, to: cell + 1 }],
+    mirror: [{ kind: 'mirror', char, of: me }],
     idle: [{ kind: 'idle', char }],
     shown: [
       { kind: 'shown', char: me, on: false },
@@ -415,6 +416,16 @@ test('光芒和鉴定图标按写的是角色还是格子放进不同的层', ()
   expect(children(gases).at(-1)).toBeInstanceOf(Identification);
   s.handleEvent({ kind: 'identified', at: { char: me, part: 'above' } });
   expect(children(mobs).at(-1)).toBeInstanceOf(Identification);
+});
+
+test.each([true, false])('mirror：全透明，朝向和给的角色一样（朝左=%s）', (flip) => {
+  const s = create();
+  const mob = anyMob();
+  const { sprite } = s.sprites.char(mob.sprite.ref);
+  s.sprites.char(hero()).sprite.flipHorizontal = flip;
+  sprite.flipHorizontal = !flip;
+  s.handleEvent({ kind: 'mirror', char: mob.sprite.ref, of: hero() });
+  expect([sprite.am, sprite.flipHorizontal]).toEqual([0, flip]);
 });
 
 test('narrow 的溅射方向向上、锥角更窄', () => {

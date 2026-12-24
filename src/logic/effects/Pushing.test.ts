@@ -1,4 +1,5 @@
 // 覆盖：[Pushing.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/effects/Pushing.java#Pushing,sprite,from,to,effect,act,DELAY,update)。
+// 1.9.2a 的改动见 [Pushing.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/effects/Pushing.java#act)。期望值按官方安装包。
 
 import { Actor } from '@logic/actors/Actor';
 import { Char } from '@logic/actors/Char';
@@ -60,4 +61,22 @@ test('造的时候角色还没有登场，就直接移走自己，不停住世�
   expect(pushing.act()).toBe(true);
   expect(Actor.all().has(pushing)).toBe(false);
   expect(view.events).toEqual([]);
+});
+
+test('精灵已经从层里拿掉时，直接移走自己，不滑动', () => {
+  ch.spriteOrNull = new CharSprite(ch);
+  const pushing = new Pushing(ch, 7, 9);
+  Actor.add(pushing);
+  ch.sprite.vanish();
+  view.events.length = 0;
+  expect(pushing.act()).toBe(true);
+  expect(Actor.all().has(pushing)).toBe(false);
+  expect(view.events).toEqual([]);
+});
+
+test('放死亡动画时精灵还在层里，照样滑动', () => {
+  ch.spriteOrNull = new CharSprite(ch);
+  const pushing = new Pushing(ch, 7, 9);
+  ch.sprite.die();
+  expect(pushing.act()).toBe(false);
 });

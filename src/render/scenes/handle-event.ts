@@ -173,6 +173,7 @@ type CharEvent = Extract<
       | 'move'
       | 'jump'
       | 'slide'
+      | 'mirror'
       | 'act'
       | 'place'
       | 'turn'
@@ -209,7 +210,11 @@ function applyToChar(target: EventTarget, event: CharEvent): void {
       sprite.jump(event.from, event.to, event.wait);
       break;
     case 'slide':
-      sprite.slide(event.from, event.to, event.seconds, event.wait);
+      sprite.slide(event.from, event.to, event.seconds, event.wait, event.fadesIn);
+      break;
+    case 'mirror':
+      sprite.am = 0;
+      sprite.flipHorizontal = target.registry.char(event.of).sprite.flipHorizontal;
       break;
     case 'act':
       act(target, sprite, event);
@@ -293,6 +298,7 @@ type OnCharEvent = Extract<
       | 'move'
       | 'jump'
       | 'slide'
+      | 'mirror'
       | 'act'
       | 'place'
       | 'turn'
@@ -321,6 +327,7 @@ function onChar(target: EventTarget, event: OnCharEvent): void {
     case 'move':
     case 'jump':
     case 'slide':
+    case 'mirror':
     case 'act':
     case 'place':
     case 'turn':
@@ -558,6 +565,7 @@ export function handleEvent(target: EventTarget, event: GameEvent): void {
     case 'move':
     case 'jump':
     case 'slide':
+    case 'mirror':
     case 'act':
     case 'place':
     case 'turn':

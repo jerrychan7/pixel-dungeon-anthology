@@ -7,6 +7,7 @@
 // - move 不调用 onMotionComplete，逻辑自己调用。
 // - place 先结束并移除移动补间。
 // - 两个监听方法叫 onAnimComplete、onTweenComplete。
+// 1.9.2a 的改动见 [ScrollOfMirrorImage.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/items/scrolls/ScrollOfMirrorImage.java#Effect,update)。
 
 import { Assets } from '@content/Assets';
 import type { CharState, Tone, WaitId } from '@logic/GameEvent';
@@ -230,7 +231,7 @@ export class CharSprite extends MovieClip implements TweenerListener, AnimationL
   }
 
   /** 被推开、交换位置时的滑动。 */
-  slide(from: number, to: number, seconds: number, wait: WaitId): void {
+  slide(from: number, to: number, seconds: number, wait: WaitId, fadesIn = false): void {
     // 旧的滑动要移走，否则两个一起写坐标。它的编号马上交还。
     this.sliding?.killAndErase();
     this.finishSlide();
@@ -242,6 +243,7 @@ export class CharSprite extends MovieClip implements TweenerListener, AnimationL
         this.finishSlide();
       }
     });
+    slide.fadesIn = fadesIn;
     this.sliding = slide;
     present(this.parent, '精灵所在的层').add(slide);
   }

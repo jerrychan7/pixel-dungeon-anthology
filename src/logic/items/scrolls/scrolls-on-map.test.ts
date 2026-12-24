@@ -1,12 +1,16 @@
 // 覆盖：[ScrollOfMagicMapping.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/scrolls/ScrollOfMagicMapping.java#TXT_LAYOUT,doRead,discover)、[ScrollOfMirrorImage.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/scrolls/ScrollOfMirrorImage.java#NIMAGES,doRead)、[ScrollOfRecharging.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/scrolls/ScrollOfRecharging.java#doRead,charge)、[ScrollOfTeleportation.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/items/scrolls/ScrollOfTeleportation.java#TXT_TELEPORTED,TXT_NO_TELEPORT,doRead,teleportHero)。
+// 1.9.2a 的改动见 [ScrollOfMirrorImage.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/items/scrolls/ScrollOfMirrorImage.java#doRead,Mirroring,effect)。期望值按官方安装包。
 
 import { beforeEach, describe, expect, test, vi } from 'vitest';
 import type { ItemScene } from '@logic/testing/item-scene';
 import { Assets } from '@content/Assets';
+import { Actor } from '@logic/actors/Actor';
+import { present } from '@shared/at';
+import { eventsOf } from '@logic/testing/small-level';
 import { MirrorImage } from '@logic/actors/mobs/npcs/MirrorImage';
 import { Dungeon } from '@logic/Dungeon';
 import { ScrollOfMagicMapping } from '@logic/items/scrolls/ScrollOfMagicMapping';
-import { ScrollOfMirrorImage } from '@logic/items/scrolls/ScrollOfMirrorImage';
+import { Mirroring, ScrollOfMirrorImage } from '@logic/items/scrolls/ScrollOfMirrorImage';
 import { ScrollOfRecharging } from '@logic/items/scrolls/ScrollOfRecharging';
 import { ScrollOfTeleportation } from '@logic/items/scrolls/ScrollOfTeleportation';
 import { LevelGrid, writableGrid } from '@logic/levels/LevelGrid';
@@ -94,6 +98,67 @@ describe('镜像卷轴', () => {
     expect(scroll.isKnown()).toBe(true);
     expect(sounds(scene.view.events).at(-1)).toBe(Assets.SND_READ);
     expect(scene.view.events.at(-1)).toMatchObject({ kind: 'act', pose: 'read' });
+  });
+
+  test('镜像先放到格子上再走过去，全透明、朝向同英雄，读的时候不放传送的声音', () => {
+    const order: string[] = [];
+    vi.spyOn(MirrorImage.prototype, 'move').mockImplementation(function (
+      this: MirrorImage,
+      cell: number,
+    ) {
+      order.push(scene.view.events.at(-1)?.kind ?? '');
+      this.pos = cell;
+    });
+    use(scene.hero, new ScrollOfMirrorImage(), 'READ');
+
+    expect(order).toEqual(['place', 'place', 'place']);
+    const { events } = scene.view;
+    expect(events.filter((event) => event.kind === 'place')).toEqual(
+      images().map((image) => ({ kind: 'place', char: image.sprite.ref, cell: image.pos })),
+    );
+    expect(events.filter((event) => event.kind === 'mirror')).toEqual(
+      images().map((image) => ({
+        kind: 'mirror',
+        char: image.sprite.ref,
+        of: scene.hero.sprite.ref,
+      })),
+    );
+    expect(sounds(events)).toEqual([Assets.SND_READ]);
+    expect(events.filter((event) => event.kind === 'slide')).toEqual([]);
+  });
+
+  test('镜像排在英雄前面，一个一个从英雄脚下滑出来，带光点和传送的声音', () => {
+    use(scene.hero, new ScrollOfMirrorImage(), 'READ');
+    const mirrorings = [...Actor.all()].filter((actor) => actor instanceof Mirroring);
+    expect(mirrorings).toHaveLength(3);
+    for (const actor of mirrorings) {
+      expect(actor['time']).toBe(Actor['now'] - 1);
+    }
+
+    const [first] = images();
+    const image = present(first, '第一个镜像');
+    const events = eventsOf(scene.view, () => {
+      expect(present(mirrorings[0], '第一个动画').act()).toBe(false);
+    });
+    expect(events).toEqual([
+      {
+        kind: 'particles',
+        at: { char: image.sprite.ref, part: 'area' },
+        name: 'light',
+        count: 3,
+        interval: 0.2,
+      },
+      { kind: 'sound', name: Assets.SND_TELEPORT },
+      {
+        kind: 'slide',
+        char: image.sprite.ref,
+        from: scene.center,
+        to: image.pos,
+        seconds: 0.15,
+        fadesIn: true,
+        wait: expect.any(Number) as unknown,
+      },
+    ]);
   });
 
   test('按下标取格子、按下标去掉', () => {
