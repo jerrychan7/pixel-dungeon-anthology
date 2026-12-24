@@ -78,8 +78,12 @@ function levelTable(ctx: RenderContext, rows: readonly Row[], columns: readonly 
     top !== undefined &&
     num(top, 'level') > SHOWN &&
     html`<p>
-      ${ctx.text('higher', { level: num(top, 'level') })}
-      ${columns.map(([head, cell], i) => html`${i > 0 ? ' · ' : ''}${head} ${cell(top)}`)}
+      ${[
+        ctx.text('higher', { level: num(top, 'level') }),
+        // 全角冒号后面不加空格。
+        ctx.language === 'zh-Hans' ? '' : ' ',
+        columns.map(([head, cell], i) => html`${i > 0 ? ' · ' : ''}${head} ${cell(top)}`),
+      ]}
     </p>`
   }`;
 }
@@ -98,18 +102,16 @@ function foundSentence(ctx: RenderContext, id: string): Html | false {
     .reduce((sum, one) => sum + one.chance, 0);
   const min = Math.min(...chances);
   const max = Math.max(...chances);
-  return html`<p>
-    ${ctx.common('pickupTitle')}${colon(ctx)}
-    ${ctx.text(min === max ? 'foundSame' : 'foundRange', {
-      min,
-      max,
-      vault: Math.round((vault / total) * 10) * 10,
-      room: ctx.common('room.VAULT'),
-    })}
-  </p>`;
+  const found = ctx.text(min === max ? 'foundSame' : 'foundRange', {
+    min,
+    max,
+    vault: Math.round((vault / total) * 10) * 10,
+    room: ctx.common('room.VAULT'),
+  });
+  // 全角冒号后面不能有空格，所以几段接在一行里。
+  const colon = ctx.language === 'zh-Hans' ? '：' : ': ';
+  return html`<p>${[ctx.common('pickupTitle'), colon, found]}</p>`;
 }
-
-const colon = (ctx: RenderContext): string => (ctx.language === 'zh-Hans' ? '：' : ': ');
 
 // 这件物品从哪里来：掉落和关卡统计，别的分类给出。
 function sources(ctx: RenderContext, id: string): Html {
