@@ -80,6 +80,16 @@ function pageList(input: ShellInput): Html {
   </ul>`;
 }
 
+// 不写图标的话浏览器去取域名根下的 favicon.ico。图标是网站的，不归 wiki。
+function icon(siteHomeUrl: string): Html {
+  return html`<link
+    rel="icon"
+    type="image/png"
+    sizes="32x32"
+    href="${siteHomeUrl}icons/favicon-32.png"
+  />`;
+}
+
 function alternateLinks(alternates: ShellInput['alternates']): Html {
   return html`${alternates.map(
     (one) => html`<link rel="alternate" hreflang="${one.language}" href="${one.url}" />`,
@@ -155,7 +165,7 @@ export function renderPage(input: ShellInput): string {
     language,
     html`<title>${input.title === siteName ? siteName : `${input.title} · ${siteName}`}</title>
       <link rel="canonical" href="${input.canonical}" />
-      ${alternateLinks(input.alternates)}
+      ${alternateLinks(input.alternates)} ${icon(input.siteHomeUrl)}
       <link rel="stylesheet" href="${input.stylesheet}" />
       <script type="module" src="${input.script}"></script>`,
     html`<a class="skip" href="#main">${own('skip')}</a>
@@ -240,7 +250,7 @@ export function renderDirectory(input: DirectoryInput): string {
     input.language,
     html`<title>${input.title}</title>
       <link rel="canonical" href="${input.canonical}" />
-      ${alternateLinks(directoryAlternates(input))}
+      ${alternateLinks(directoryAlternates(input))} ${icon(input.siteHomeUrl)}
       <link rel="stylesheet" href="${input.stylesheet}" />`,
     html`<main class="directory">
       <a href="${input.siteHomeUrl}">${draftText(common.home, input.language)}</a>
