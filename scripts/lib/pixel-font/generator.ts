@@ -16,8 +16,7 @@ import {
 } from '../../../src/shared/pixel-font.ts';
 import type { AssetGenerator } from '../generated-assets/cache.ts';
 import { snapshotCode } from '../generated-assets/code-files.ts';
-import { defaultExport } from '../i18n/bundle.ts';
-import { i18nDirs } from '../i18n/tables.ts';
+import { defaultExport, gameI18nDirs } from '../i18n/bundle.ts';
 import { missingProblems, planSubset, planSubsets, sourcesFor, type Subset } from './subsets.ts';
 import { sourceFile } from './vendor.ts';
 
@@ -34,14 +33,14 @@ export const PIXEL_LANGUAGES: readonly PixelLanguage[] = LANGUAGE_CODES.flatMap(
   (code) => pixelLanguage(code) ?? [],
 );
 
-/** 这种语言的词条文件，绝对路径。 */
+/** 这种语言在游戏里的词条文件，绝对路径。 */
 export function translationFiles({ id }: PixelLanguage, root = ROOT): string[] {
-  return i18nDirs(root)
+  return gameI18nDirs(root)
     .map((dir) => join(root, dir, `${id}.ts`))
     .filter((file) => existsSync(file));
 }
 
-function strings(value: unknown): string[] {
+export function strings(value: unknown): string[] {
   if (typeof value === 'string') return [value];
   return typeof value === 'object' && value !== null ? Object.values(value).flatMap(strings) : [];
 }
@@ -63,7 +62,7 @@ const THREADS = Math.max(1, availableParallelism() - 1);
 let busy = 0;
 const queue: (() => void)[] = [];
 
-async function inWorker(root: string, subset: Subset): Promise<Buffer> {
+export async function inWorker(root: string, subset: Subset): Promise<Buffer> {
   while (busy >= THREADS) {
     await new Promise<void>((resolve) => {
       queue.push(resolve);
