@@ -1,0 +1,3193 @@
+{
+  "enchantments": {
+    "items.weapon.enchantments.Fire": {
+      "share": 0.23809523809523808,
+      "glow": {
+        "color": "ff4400",
+        "period": 1
+      },
+      "immune": [
+        "actors.mobs.Elemental"
+      ],
+      "partly": [
+        "actors.mobs.Piranha",
+        "actors.mobs.Yog",
+        "actors.mobs.Yog.BurningFist"
+      ],
+      "levels": [
+        {
+          "level": 0,
+          "chance": 0.3333333333333333,
+          "damage": {
+            "min": 1,
+            "max": 1
+          },
+          "burnChance": 0.16666666666666666,
+          "burnTurns": 8
+        },
+        {
+          "level": 1,
+          "chance": 0.5,
+          "damage": {
+            "min": 1,
+            "max": 2
+          },
+          "burnChance": 0.25,
+          "burnTurns": 8
+        },
+        {
+          "level": 2,
+          "chance": 0.6,
+          "damage": {
+            "min": 1,
+            "max": 3
+          },
+          "burnChance": 0.3,
+          "burnTurns": 8
+        },
+        {
+          "level": 3,
+          "chance": 0.6666666666666666,
+          "damage": {
+            "min": 1,
+            "max": 4
+          },
+          "burnChance": 0.3333333333333333,
+          "burnTurns": 8
+        },
+        {
+          "level": 4,
+          "chance": 0.7142857142857143,
+          "damage": {
+            "min": 1,
+            "max": 5
+          },
+          "burnChance": 0.35714285714285715,
+          "burnTurns": 8
+        },
+        {
+          "level": 5,
+          "chance": 0.75,
+          "damage": {
+            "min": 1,
+            "max": 6
+          },
+          "burnChance": 0.375,
+          "burnTurns": 8
+        },
+        {
+          "level": 6,
+          "chance": 0.7777777777777778,
+          "damage": {
+            "min": 1,
+            "max": 7
+          },
+          "burnChance": 0.3888888888888889,
+          "burnTurns": 8
+        },
+        {
+          "level": 7,
+          "chance": 0.8,
+          "damage": {
+            "min": 1,
+            "max": 8
+          },
+          "burnChance": 0.4,
+          "burnTurns": 8
+        },
+        {
+          "level": 8,
+          "chance": 0.8181818181818182,
+          "damage": {
+            "min": 1,
+            "max": 9
+          },
+          "burnChance": 0.4090909090909091,
+          "burnTurns": 8
+        },
+        {
+          "level": 9,
+          "chance": 0.8333333333333334,
+          "damage": {
+            "min": 1,
+            "max": 10
+          },
+          "burnChance": 0.4166666666666667,
+          "burnTurns": 8
+        },
+        {
+          "level": 10,
+          "chance": 0.8461538461538461,
+          "damage": {
+            "min": 1,
+            "max": 11
+          },
+          "burnChance": 0.4230769230769231,
+          "burnTurns": 8
+        }
+      ]
+    },
+    "items.weapon.enchantments.Poison": {
+      "share": 0.23809523809523808,
+      "glow": {
+        "color": "4400aa",
+        "period": 1
+      },
+      "immune": [
+        "actors.mobs.Yog.RottingFist"
+      ],
+      "partly": [
+        "actors.mobs.Spinner",
+        "actors.mobs.Scorpio",
+        "actors.mobs.Acidic",
+        "actors.mobs.Statue",
+        "actors.mobs.Tengu"
+      ],
+      "levels": [
+        {
+          "level": 0,
+          "chance": 0.3333333333333333,
+          "turns": 1,
+          "total": 1
+        },
+        {
+          "level": 1,
+          "chance": 0.5,
+          "turns": 2,
+          "total": 2
+        },
+        {
+          "level": 2,
+          "chance": 0.6,
+          "turns": 3,
+          "total": 4
+        },
+        {
+          "level": 3,
+          "chance": 0.6666666666666666,
+          "turns": 4,
+          "total": 6
+        },
+        {
+          "level": 4,
+          "chance": 0.7142857142857143,
+          "turns": 5,
+          "total": 8
+        },
+        {
+          "level": 5,
+          "chance": 0.75,
+          "turns": 6,
+          "total": 11
+        },
+        {
+          "level": 6,
+          "chance": 0.7777777777777778,
+          "turns": 7,
+          "total": 14
+        },
+        {
+          "level": 7,
+          "chance": 0.8,
+          "turns": 8,
+          "total": 17
+        },
+        {
+          "level": 8,
+          "chance": 0.8181818181818182,
+          "turns": 9,
+          "total": 21
+        },
+        {
+          "level": 9,
+          "chance": 0.8333333333333334,
+          "turns": 10,
+          "total": 25
+        },
+        {
+          "level": 10,
+          "chance": 0.8461538461538461,
+          "turns": 11,
+          "total": 29
+        }
+      ]
+    },
+    "items.weapon.enchantments.Death": {
+      "share": 0.023809523809523808,
+      "glow": {
+        "color": "000000",
+        "period": 1
+      },
+      "immune": [
+        "actors.mobs.Skeleton",
+        "actors.mobs.CursePersonification",
+        "actors.mobs.Wraith",
+        "actors.mobs.King.Undead",
+        "actors.mobs.Yog"
+      ],
+      "partly": [
+        "actors.mobs.Warlock",
+        "actors.mobs.Eye",
+        "actors.mobs.Statue",
+        "actors.mobs.Goo",
+        "actors.mobs.Tengu",
+        "actors.mobs.DM300",
+        "actors.mobs.King",
+        "actors.mobs.Yog.RottingFist",
+        "actors.mobs.Yog.BurningFist"
+      ],
+      "levels": [
+        {
+          "level": 0,
+          "chance": 0.08
+        },
+        {
+          "level": 1,
+          "chance": 0.0891089108910891
+        },
+        {
+          "level": 2,
+          "chance": 0.09803921568627451
+        },
+        {
+          "level": 3,
+          "chance": 0.10679611650485436
+        },
+        {
+          "level": 4,
+          "chance": 0.11538461538461539
+        },
+        {
+          "level": 5,
+          "chance": 0.12380952380952381
+        },
+        {
+          "level": 6,
+          "chance": 0.1320754716981132
+        },
+        {
+          "level": 7,
+          "chance": 0.14018691588785046
+        },
+        {
+          "level": 8,
+          "chance": 0.14814814814814814
+        },
+        {
+          "level": 9,
+          "chance": 0.1559633027522936
+        },
+        {
+          "level": 10,
+          "chance": 0.16363636363636364
+        }
+      ]
+    },
+    "items.weapon.enchantments.Paralysis": {
+      "share": 0.047619047619047616,
+      "glow": {
+        "color": "ccaa44",
+        "period": 1
+      },
+      "immune": [
+        "actors.mobs.FetidRat",
+        "actors.mobs.CursePersonification",
+        "actors.mobs.Piranha",
+        "actors.mobs.King",
+        "actors.mobs.King.Undead"
+      ],
+      "partly": [],
+      "levels": [
+        {
+          "level": 0,
+          "chance": 0.125,
+          "turns": {
+            "min": 1,
+            "max": 1.5
+          }
+        },
+        {
+          "level": 1,
+          "chance": 0.2222222222222222,
+          "turns": {
+            "min": 1,
+            "max": 2.5
+          }
+        },
+        {
+          "level": 2,
+          "chance": 0.3,
+          "turns": {
+            "min": 1,
+            "max": 3.5
+          }
+        },
+        {
+          "level": 3,
+          "chance": 0.36363636363636365,
+          "turns": {
+            "min": 1,
+            "max": 4.5
+          }
+        },
+        {
+          "level": 4,
+          "chance": 0.4166666666666667,
+          "turns": {
+            "min": 1,
+            "max": 5.5
+          }
+        },
+        {
+          "level": 5,
+          "chance": 0.46153846153846156,
+          "turns": {
+            "min": 1,
+            "max": 6.5
+          }
+        },
+        {
+          "level": 6,
+          "chance": 0.5,
+          "turns": {
+            "min": 1,
+            "max": 7.5
+          }
+        },
+        {
+          "level": 7,
+          "chance": 0.5333333333333333,
+          "turns": {
+            "min": 1,
+            "max": 8.5
+          }
+        },
+        {
+          "level": 8,
+          "chance": 0.5625,
+          "turns": {
+            "min": 1,
+            "max": 9.5
+          }
+        },
+        {
+          "level": 9,
+          "chance": 0.5882352941176471,
+          "turns": {
+            "min": 1,
+            "max": 10.5
+          }
+        },
+        {
+          "level": 10,
+          "chance": 0.6111111111111112,
+          "turns": {
+            "min": 1,
+            "max": 11.5
+          }
+        }
+      ]
+    },
+    "items.weapon.enchantments.Leech": {
+      "share": 0.023809523809523808,
+      "glow": {
+        "color": "660022",
+        "period": 1
+      },
+      "immune": [],
+      "partly": [],
+      "levels": [
+        {
+          "level": 0,
+          "healShare": 0.3333333333333333
+        },
+        {
+          "level": 1,
+          "healShare": 0.42833333333333334
+        },
+        {
+          "level": 2,
+          "healShare": 0.5
+        },
+        {
+          "level": 3,
+          "healShare": 0.555
+        },
+        {
+          "level": 4,
+          "healShare": 0.6
+        },
+        {
+          "level": 5,
+          "healShare": 0.6358333333333334
+        },
+        {
+          "level": 6,
+          "healShare": 0.6666666666666666
+        },
+        {
+          "level": 7,
+          "healShare": 0.6916666666666667
+        },
+        {
+          "level": 8,
+          "healShare": 0.7141666666666666
+        },
+        {
+          "level": 9,
+          "healShare": 0.7333333333333333
+        },
+        {
+          "level": 10,
+          "healShare": 0.75
+        }
+      ]
+    },
+    "items.weapon.enchantments.Slowness": {
+      "share": 0.047619047619047616,
+      "glow": {
+        "color": "0044ff",
+        "period": 1
+      },
+      "immune": [],
+      "partly": [],
+      "levels": [
+        {
+          "level": 0,
+          "chance": 0.25,
+          "turns": {
+            "min": 1,
+            "max": 2
+          }
+        },
+        {
+          "level": 1,
+          "chance": 0.4,
+          "turns": {
+            "min": 1,
+            "max": 3
+          }
+        },
+        {
+          "level": 2,
+          "chance": 0.5,
+          "turns": {
+            "min": 1,
+            "max": 4
+          }
+        },
+        {
+          "level": 3,
+          "chance": 0.5714285714285714,
+          "turns": {
+            "min": 1,
+            "max": 5
+          }
+        },
+        {
+          "level": 4,
+          "chance": 0.625,
+          "turns": {
+            "min": 1,
+            "max": 6
+          }
+        },
+        {
+          "level": 5,
+          "chance": 0.6666666666666666,
+          "turns": {
+            "min": 1,
+            "max": 7
+          }
+        },
+        {
+          "level": 6,
+          "chance": 0.7,
+          "turns": {
+            "min": 1,
+            "max": 8
+          }
+        },
+        {
+          "level": 7,
+          "chance": 0.7272727272727273,
+          "turns": {
+            "min": 1,
+            "max": 9
+          }
+        },
+        {
+          "level": 8,
+          "chance": 0.75,
+          "turns": {
+            "min": 1,
+            "max": 10
+          }
+        },
+        {
+          "level": 9,
+          "chance": 0.7692307692307693,
+          "turns": {
+            "min": 1,
+            "max": 11
+          }
+        },
+        {
+          "level": 10,
+          "chance": 0.7857142857142857,
+          "turns": {
+            "min": 1,
+            "max": 12
+          }
+        }
+      ]
+    },
+    "items.weapon.enchantments.Shock": {
+      "share": 0.14285714285714285,
+      "glow": {
+        "color": "ffffff",
+        "period": 0.6
+      },
+      "immune": [],
+      "partly": [],
+      "levels": [
+        {
+          "level": 0,
+          "chance": 0.25
+        },
+        {
+          "level": 1,
+          "chance": 0.4
+        },
+        {
+          "level": 2,
+          "chance": 0.5
+        },
+        {
+          "level": 3,
+          "chance": 0.5714285714285714
+        },
+        {
+          "level": 4,
+          "chance": 0.625
+        },
+        {
+          "level": 5,
+          "chance": 0.6666666666666666
+        },
+        {
+          "level": 6,
+          "chance": 0.7
+        },
+        {
+          "level": 7,
+          "chance": 0.7272727272727273
+        },
+        {
+          "level": 8,
+          "chance": 0.75
+        },
+        {
+          "level": 9,
+          "chance": 0.7692307692307693
+        },
+        {
+          "level": 10,
+          "chance": 0.7857142857142857
+        }
+      ],
+      "examples": [
+        {
+          "hit": 10,
+          "damage": {
+            "min": 1,
+            "max": 4
+          }
+        },
+        {
+          "hit": 20,
+          "damage": {
+            "min": 1,
+            "max": 9
+          }
+        },
+        {
+          "hit": 40,
+          "damage": {
+            "min": 1,
+            "max": 19
+          }
+        }
+      ]
+    },
+    "items.weapon.enchantments.Instability": {
+      "share": 0.07142857142857142,
+      "glow": {
+        "color": "ffffff",
+        "period": 0.6
+      },
+      "immune": [],
+      "partly": [],
+      "levels": [
+        {
+          "level": 0,
+          "chance": 0.344
+        },
+        {
+          "level": 1,
+          "chance": 0.4567
+        },
+        {
+          "level": 2,
+          "chance": 0.5413
+        },
+        {
+          "level": 3,
+          "chance": 0.6087
+        },
+        {
+          "level": 4,
+          "chance": 0.6467
+        },
+        {
+          "level": 5,
+          "chance": 0.6787
+        },
+        {
+          "level": 6,
+          "chance": 0.7033
+        },
+        {
+          "level": 7,
+          "chance": 0.7213
+        },
+        {
+          "level": 8,
+          "chance": 0.7413
+        },
+        {
+          "level": 9,
+          "chance": 0.756
+        },
+        {
+          "level": 10,
+          "chance": 0.766
+        }
+      ],
+      "picks": [
+        {
+          "pick": "items.weapon.enchantments.Fire",
+          "share": 0.2564102564102564
+        },
+        {
+          "pick": "items.weapon.enchantments.Poison",
+          "share": 0.2564102564102564
+        },
+        {
+          "pick": "items.weapon.enchantments.Death",
+          "share": 0.02564102564102564
+        },
+        {
+          "pick": "items.weapon.enchantments.Paralysis",
+          "share": 0.05128205128205128
+        },
+        {
+          "pick": "items.weapon.enchantments.Leech",
+          "share": 0.02564102564102564
+        },
+        {
+          "pick": "items.weapon.enchantments.Slowness",
+          "share": 0.05128205128205128
+        },
+        {
+          "pick": "items.weapon.enchantments.Shock",
+          "share": 0.15384615384615385
+        },
+        {
+          "pick": "items.weapon.enchantments.Horror",
+          "share": 0.05128205128205128
+        },
+        {
+          "pick": "items.weapon.enchantments.Luck",
+          "share": 0.05128205128205128
+        },
+        {
+          "pick": "items.weapon.enchantments.Tempering",
+          "share": 0.07692307692307693
+        }
+      ]
+    },
+    "items.weapon.enchantments.Horror": {
+      "share": 0.047619047619047616,
+      "glow": {
+        "color": "222222",
+        "period": 1
+      },
+      "immune": [
+        "actors.mobs.Brute",
+        "actors.mobs.Shielded",
+        "actors.mobs.Monk",
+        "actors.mobs.Senior",
+        "actors.mobs.Golem",
+        "actors.mobs.Eye",
+        "actors.mobs.CursePersonification",
+        "actors.mobs.Wraith",
+        "actors.mobs.Yog",
+        "actors.mobs.Yog.RottingFist",
+        "actors.mobs.Yog.BurningFist"
+      ],
+      "partly": [],
+      "levels": [
+        {
+          "level": 0,
+          "chance": 0.2
+        },
+        {
+          "level": 1,
+          "chance": 0.3333333333333333
+        },
+        {
+          "level": 2,
+          "chance": 0.42857142857142855
+        },
+        {
+          "level": 3,
+          "chance": 0.5
+        },
+        {
+          "level": 4,
+          "chance": 0.5555555555555556
+        },
+        {
+          "level": 5,
+          "chance": 0.6
+        },
+        {
+          "level": 6,
+          "chance": 0.6363636363636364
+        },
+        {
+          "level": 7,
+          "chance": 0.6666666666666666
+        },
+        {
+          "level": 8,
+          "chance": 0.6923076923076923
+        },
+        {
+          "level": 9,
+          "chance": 0.7142857142857143
+        },
+        {
+          "level": 10,
+          "chance": 0.7333333333333333
+        }
+      ],
+      "terrorTurns": 10,
+      "vertigoTurns": 10
+    },
+    "items.weapon.enchantments.Luck": {
+      "share": 0.047619047619047616,
+      "glow": {
+        "color": "00ff00",
+        "period": 1
+      },
+      "immune": [],
+      "partly": [],
+      "levels": [
+        {
+          "level": 0,
+          "chance": 0.35,
+          "extra": 3
+        },
+        {
+          "level": 1,
+          "chance": 0.4435,
+          "extra": 3
+        },
+        {
+          "level": 2,
+          "chance": 0.482,
+          "extra": 3
+        },
+        {
+          "level": 3,
+          "chance": 0.495,
+          "extra": 3
+        },
+        {
+          "level": 4,
+          "chance": 0.4995,
+          "extra": 3
+        },
+        {
+          "level": 5,
+          "chance": 0.501,
+          "extra": 3
+        },
+        {
+          "level": 6,
+          "chance": 0.5015,
+          "extra": 3
+        },
+        {
+          "level": 7,
+          "chance": 0.5015,
+          "extra": 3
+        },
+        {
+          "level": 8,
+          "chance": 0.5015,
+          "extra": 3
+        },
+        {
+          "level": 9,
+          "chance": 0.5015,
+          "extra": 3
+        },
+        {
+          "level": 10,
+          "chance": 0.5015,
+          "extra": 3
+        }
+      ]
+    },
+    "items.weapon.enchantments.Tempering": {
+      "share": 0.07142857142857142,
+      "glow": {
+        "color": "cc8888",
+        "period": 1
+      },
+      "immune": [],
+      "partly": [],
+      "levels": [
+        {
+          "level": 0,
+          "chance": 1,
+          "restored": 0
+        },
+        {
+          "level": 1,
+          "chance": 1,
+          "restored": 1
+        },
+        {
+          "level": 2,
+          "chance": 1,
+          "restored": 1
+        },
+        {
+          "level": 3,
+          "chance": 1,
+          "restored": 1
+        },
+        {
+          "level": 4,
+          "chance": 1,
+          "restored": 1
+        },
+        {
+          "level": 5,
+          "chance": 1,
+          "restored": 1
+        },
+        {
+          "level": 6,
+          "chance": 1,
+          "restored": 1
+        },
+        {
+          "level": 7,
+          "chance": 1,
+          "restored": 1
+        },
+        {
+          "level": 8,
+          "chance": 1,
+          "restored": 1
+        },
+        {
+          "level": 9,
+          "chance": 1,
+          "restored": 1
+        },
+        {
+          "level": 10,
+          "chance": 1,
+          "restored": 1
+        }
+      ]
+    }
+  },
+  "glyphs": {
+    "items.armor.glyphs.Bounce": {
+      "share": 0.09090909090909091,
+      "glow": {
+        "color": "ffffff",
+        "period": 0.6
+      },
+      "immune": [],
+      "partly": [],
+      "harm": {
+        "selfDamage": false,
+        "selfStatus": [],
+        "moves": false,
+        "gold": 0,
+        "hungerTurns": 0,
+        "healed": 0,
+        "freezes": false
+      },
+      "levels": [
+        {
+          "level": 0,
+          "chance": 0.2
+        },
+        {
+          "level": 1,
+          "chance": 0.3333333333333333
+        },
+        {
+          "level": 2,
+          "chance": 0.42857142857142855
+        },
+        {
+          "level": 3,
+          "chance": 0.5
+        },
+        {
+          "level": 4,
+          "chance": 0.5555555555555556
+        },
+        {
+          "level": 5,
+          "chance": 0.6
+        },
+        {
+          "level": 6,
+          "chance": 0.6363636363636364
+        },
+        {
+          "level": 7,
+          "chance": 0.6666666666666666
+        },
+        {
+          "level": 8,
+          "chance": 0.6923076923076923
+        },
+        {
+          "level": 9,
+          "chance": 0.7142857142857143
+        },
+        {
+          "level": 10,
+          "chance": 0.7333333333333333
+        }
+      ]
+    },
+    "items.armor.glyphs.Affection": {
+      "share": 0.09090909090909091,
+      "glow": {
+        "color": "ff4488",
+        "period": 1
+      },
+      "immune": [
+        "actors.mobs.Yog"
+      ],
+      "partly": [],
+      "harm": {
+        "selfDamage": false,
+        "selfStatus": [
+          "actors.buffs.Charm"
+        ],
+        "moves": false,
+        "gold": 0,
+        "hungerTurns": 0,
+        "healed": 0,
+        "freezes": false
+      },
+      "levels": [
+        {
+          "level": 0,
+          "chance": 0.2
+        },
+        {
+          "level": 1,
+          "chance": 0.2
+        },
+        {
+          "level": 2,
+          "chance": 0.3333333333333333
+        },
+        {
+          "level": 3,
+          "chance": 0.3333333333333333
+        },
+        {
+          "level": 4,
+          "chance": 0.42857142857142855
+        },
+        {
+          "level": 5,
+          "chance": 0.42857142857142855
+        },
+        {
+          "level": 6,
+          "chance": 0.5
+        },
+        {
+          "level": 7,
+          "chance": 0.5
+        },
+        {
+          "level": 8,
+          "chance": 0.5
+        },
+        {
+          "level": 9,
+          "chance": 0.5
+        },
+        {
+          "level": 10,
+          "chance": 0.5
+        }
+      ],
+      "charm": {
+        "attacker": {
+          "min": 3,
+          "max": 7
+        },
+        "wearer": {
+          "min": 1,
+          "max": 6
+        }
+      }
+    },
+    "items.armor.glyphs.AntiEntropy": {
+      "share": 0.09090909090909091,
+      "glow": {
+        "color": "0000ff",
+        "period": 1
+      },
+      "immune": [
+        "actors.mobs.Piranha"
+      ],
+      "partly": [],
+      "harm": {
+        "selfDamage": false,
+        "selfStatus": [
+          "actors.buffs.Burning"
+        ],
+        "moves": false,
+        "gold": 0,
+        "hungerTurns": 0,
+        "healed": 0,
+        "freezes": true
+      },
+      "levels": [
+        {
+          "level": 0,
+          "chance": 0.16666666666666666
+        },
+        {
+          "level": 1,
+          "chance": 0.2857142857142857
+        },
+        {
+          "level": 2,
+          "chance": 0.375
+        },
+        {
+          "level": 3,
+          "chance": 0.4444444444444444
+        },
+        {
+          "level": 4,
+          "chance": 0.5
+        },
+        {
+          "level": 5,
+          "chance": 0.5454545454545454
+        },
+        {
+          "level": 6,
+          "chance": 0.5833333333333334
+        },
+        {
+          "level": 7,
+          "chance": 0.6153846153846154
+        },
+        {
+          "level": 8,
+          "chance": 0.6428571428571429
+        },
+        {
+          "level": 9,
+          "chance": 0.6666666666666666
+        },
+        {
+          "level": 10,
+          "chance": 0.6875
+        }
+      ],
+      "freeze": {
+        "min": 5,
+        "max": 7.5
+      },
+      "burnTurns": 8
+    },
+    "items.armor.glyphs.Multiplicity": {
+      "share": 0.09090909090909091,
+      "glow": {
+        "color": "ccaa88",
+        "period": 1
+      },
+      "immune": [],
+      "partly": [],
+      "harm": {
+        "selfDamage": true,
+        "selfStatus": [],
+        "moves": false,
+        "gold": 0,
+        "hungerTurns": 0,
+        "healed": 0,
+        "freezes": false
+      },
+      "levels": [
+        {
+          "level": 0,
+          "chance": 0.16666666666666666
+        },
+        {
+          "level": 1,
+          "chance": 0.16666666666666666
+        },
+        {
+          "level": 2,
+          "chance": 0.2857142857142857
+        },
+        {
+          "level": 3,
+          "chance": 0.2857142857142857
+        },
+        {
+          "level": 4,
+          "chance": 0.375
+        },
+        {
+          "level": 5,
+          "chance": 0.375
+        },
+        {
+          "level": 6,
+          "chance": 0.4444444444444444
+        },
+        {
+          "level": 7,
+          "chance": 0.4444444444444444
+        },
+        {
+          "level": 8,
+          "chance": 0.5
+        },
+        {
+          "level": 9,
+          "chance": 0.5
+        },
+        {
+          "level": 10,
+          "chance": 0.5454545454545454
+        }
+      ],
+      "damageShare": 0.16666666666666666
+    },
+    "items.armor.glyphs.Potential": {
+      "share": 0.09090909090909091,
+      "glow": {
+        "color": "66ccee",
+        "period": 1
+      },
+      "immune": [],
+      "partly": [],
+      "harm": {
+        "selfDamage": true,
+        "selfStatus": [],
+        "moves": false,
+        "gold": 0,
+        "hungerTurns": 0,
+        "healed": 0,
+        "freezes": false
+      },
+      "levels": [
+        {
+          "level": 0,
+          "chance": 0.14285714285714285
+        },
+        {
+          "level": 1,
+          "chance": 0.25
+        },
+        {
+          "level": 2,
+          "chance": 0.3333333333333333
+        },
+        {
+          "level": 3,
+          "chance": 0.4
+        },
+        {
+          "level": 4,
+          "chance": 0.45454545454545453
+        },
+        {
+          "level": 5,
+          "chance": 0.5
+        },
+        {
+          "level": 6,
+          "chance": 0.5384615384615384
+        },
+        {
+          "level": 7,
+          "chance": 0.5714285714285714
+        },
+        {
+          "level": 8,
+          "chance": 0.6
+        },
+        {
+          "level": 9,
+          "chance": 0.625
+        },
+        {
+          "level": 10,
+          "chance": 0.6470588235294118
+        }
+      ]
+    },
+    "items.armor.glyphs.Metabolism": {
+      "share": 0.09090909090909091,
+      "glow": {
+        "color": "cc0000",
+        "period": 1
+      },
+      "immune": [],
+      "partly": [],
+      "harm": {
+        "selfDamage": false,
+        "selfStatus": [],
+        "moves": false,
+        "gold": 0,
+        "hungerTurns": 36,
+        "healed": 239,
+        "freezes": false
+      },
+      "levels": [
+        {
+          "level": 0,
+          "chance": 0.2
+        },
+        {
+          "level": 1,
+          "chance": 0.2
+        },
+        {
+          "level": 2,
+          "chance": 0.3333333333333333
+        },
+        {
+          "level": 3,
+          "chance": 0.3333333333333333
+        },
+        {
+          "level": 4,
+          "chance": 0.42857142857142855
+        },
+        {
+          "level": 5,
+          "chance": 0.42857142857142855
+        },
+        {
+          "level": 6,
+          "chance": 0.5
+        },
+        {
+          "level": 7,
+          "chance": 0.5
+        },
+        {
+          "level": 8,
+          "chance": 0.5555555555555556
+        },
+        {
+          "level": 9,
+          "chance": 0.5555555555555556
+        },
+        {
+          "level": 10,
+          "chance": 0.6
+        }
+      ],
+      "healShare": 0.2
+    },
+    "items.armor.glyphs.Stench": {
+      "share": 0.09090909090909091,
+      "glow": {
+        "color": "22cc44",
+        "period": 1
+      },
+      "immune": [
+        "actors.mobs.Piranha",
+        "actors.mobs.DM300",
+        "actors.mobs.Yog"
+      ],
+      "partly": [
+        "actors.mobs.Statue",
+        "actors.mobs.Goo",
+        "actors.mobs.Tengu",
+        "actors.mobs.King",
+        "actors.mobs.Yog.RottingFist",
+        "actors.mobs.Yog.BurningFist"
+      ],
+      "harm": {
+        "selfDamage": true,
+        "selfStatus": [],
+        "moves": false,
+        "gold": 0,
+        "hungerTurns": 0,
+        "healed": 0,
+        "freezes": false
+      },
+      "levels": [
+        {
+          "level": 0,
+          "chance": 0.2
+        },
+        {
+          "level": 1,
+          "chance": 0.3333333333333333
+        },
+        {
+          "level": 2,
+          "chance": 0.42857142857142855
+        },
+        {
+          "level": 3,
+          "chance": 0.5
+        },
+        {
+          "level": 4,
+          "chance": 0.5555555555555556
+        },
+        {
+          "level": 5,
+          "chance": 0.6
+        },
+        {
+          "level": 6,
+          "chance": 0.6363636363636364
+        },
+        {
+          "level": 7,
+          "chance": 0.6666666666666666
+        },
+        {
+          "level": 8,
+          "chance": 0.6923076923076923
+        },
+        {
+          "level": 9,
+          "chance": 0.7142857142857143
+        },
+        {
+          "level": 10,
+          "chance": 0.7333333333333333
+        }
+      ]
+    },
+    "items.armor.glyphs.Viscosity": {
+      "share": 0.09090909090909091,
+      "glow": {
+        "color": "8844cc",
+        "period": 1
+      },
+      "immune": [],
+      "partly": [],
+      "harm": {
+        "selfDamage": false,
+        "selfStatus": [],
+        "moves": false,
+        "gold": 0,
+        "hungerTurns": 0,
+        "healed": 0,
+        "freezes": false
+      },
+      "levels": [
+        {
+          "level": 0,
+          "chance": 0.14285714285714285
+        },
+        {
+          "level": 1,
+          "chance": 0.25
+        },
+        {
+          "level": 2,
+          "chance": 0.3333333333333333
+        },
+        {
+          "level": 3,
+          "chance": 0.4
+        },
+        {
+          "level": 4,
+          "chance": 0.45454545454545453
+        },
+        {
+          "level": 5,
+          "chance": 0.5
+        },
+        {
+          "level": 6,
+          "chance": 0.5384615384615384
+        },
+        {
+          "level": 7,
+          "chance": 0.5714285714285714
+        },
+        {
+          "level": 8,
+          "chance": 0.6
+        },
+        {
+          "level": 9,
+          "chance": 0.625
+        },
+        {
+          "level": 10,
+          "chance": 0.6470588235294118
+        }
+      ],
+      "perTurn": 1
+    },
+    "items.armor.glyphs.Displacement": {
+      "share": 0.09090909090909091,
+      "glow": {
+        "color": "66aaff",
+        "period": 1
+      },
+      "immune": [],
+      "partly": [],
+      "harm": {
+        "selfDamage": false,
+        "selfStatus": [],
+        "moves": true,
+        "gold": 0,
+        "hungerTurns": 0,
+        "healed": 0,
+        "freezes": false
+      },
+      "levels": [
+        {
+          "level": 0,
+          "chance": 0.735
+        },
+        {
+          "level": 1,
+          "chance": 0.9275
+        },
+        {
+          "level": 2,
+          "chance": 0.97
+        },
+        {
+          "level": 3,
+          "chance": 0.9925
+        },
+        {
+          "level": 4,
+          "chance": 0.9975
+        },
+        {
+          "level": 5,
+          "chance": 1
+        },
+        {
+          "level": 6,
+          "chance": 1
+        },
+        {
+          "level": 7,
+          "chance": 1
+        },
+        {
+          "level": 8,
+          "chance": 1
+        },
+        {
+          "level": 9,
+          "chance": 1
+        },
+        {
+          "level": 10,
+          "chance": 1
+        }
+      ],
+      "cells": 241
+    },
+    "items.armor.glyphs.Entanglement": {
+      "share": 0.09090909090909091,
+      "glow": {
+        "color": "448822",
+        "period": 1
+      },
+      "immune": [],
+      "partly": [],
+      "harm": {
+        "selfDamage": false,
+        "selfStatus": [
+          "actors.buffs.Roots"
+        ],
+        "moves": false,
+        "gold": 0,
+        "hungerTurns": 0,
+        "healed": 0,
+        "freezes": false
+      },
+      "levels": [
+        {
+          "level": 0,
+          "chance": 0.25,
+          "rootTurns": 5,
+          "shield": 5
+        },
+        {
+          "level": 1,
+          "chance": 0.25,
+          "rootTurns": 5,
+          "shield": 10
+        },
+        {
+          "level": 2,
+          "chance": 0.25,
+          "rootTurns": 5,
+          "shield": 15
+        },
+        {
+          "level": 3,
+          "chance": 0.25,
+          "rootTurns": 5,
+          "shield": 20
+        },
+        {
+          "level": 4,
+          "chance": 0.25,
+          "rootTurns": 5,
+          "shield": 25
+        },
+        {
+          "level": 5,
+          "chance": 0.25,
+          "rootTurns": 4,
+          "shield": 30
+        },
+        {
+          "level": 6,
+          "chance": 0.25,
+          "rootTurns": 4,
+          "shield": 35
+        },
+        {
+          "level": 7,
+          "chance": 0.25,
+          "rootTurns": 4,
+          "shield": 40
+        },
+        {
+          "level": 8,
+          "chance": 0.25,
+          "rootTurns": 4,
+          "shield": 45
+        },
+        {
+          "level": 9,
+          "chance": 0.25,
+          "rootTurns": 4,
+          "shield": 50
+        },
+        {
+          "level": 10,
+          "chance": 0.25,
+          "rootTurns": 3,
+          "shield": 55
+        }
+      ]
+    },
+    "items.armor.glyphs.AutoRepair": {
+      "share": 0.09090909090909091,
+      "glow": {
+        "color": "cc8888",
+        "period": 1
+      },
+      "immune": [],
+      "partly": [],
+      "harm": {
+        "selfDamage": false,
+        "selfStatus": [],
+        "moves": false,
+        "gold": 1,
+        "hungerTurns": 0,
+        "healed": 0,
+        "freezes": false
+      }
+    }
+  },
+  "armors": [
+    {
+      "armor": "items.armor.ClothArmor",
+      "extraBlock": 1,
+      "gold": 1
+    },
+    {
+      "armor": "items.armor.LeatherArmor",
+      "extraBlock": 2,
+      "gold": 2
+    },
+    {
+      "armor": "items.armor.MailArmor",
+      "extraBlock": 3,
+      "gold": 3
+    },
+    {
+      "armor": "items.armor.ScaleArmor",
+      "extraBlock": 4,
+      "gold": 4
+    },
+    {
+      "armor": "items.armor.PlateArmor",
+      "extraBlock": 5,
+      "gold": 5
+    }
+  ],
+  "classArmor": {
+    "extraBlock": 0,
+    "gold": 6
+  },
+  "upgradeLoss": [
+    {
+      "level": 0,
+      "chance": 0
+    },
+    {
+      "level": 1,
+      "chance": 0
+    },
+    {
+      "level": 2,
+      "chance": 0.5
+    },
+    {
+      "level": 3,
+      "chance": 0.6666666666666666
+    },
+    {
+      "level": 4,
+      "chance": 0.75
+    },
+    {
+      "level": 5,
+      "chance": 0.8
+    },
+    {
+      "level": 6,
+      "chance": 0.8333333333333333
+    },
+    {
+      "level": 7,
+      "chance": 0.857142857142857
+    },
+    {
+      "level": 8,
+      "chance": 0.875
+    },
+    {
+      "level": 9,
+      "chance": 0.8888888888888891
+    },
+    {
+      "level": 10,
+      "chance": 0.8999999999999999
+    }
+  ],
+  "found": {
+    "weapon": 0.10107929107929106,
+    "armor": 0.09999999999999991
+  },
+  "priceFactor": 1.5,
+  "buffSources": [
+    {
+      "buff": "actors.buffs.Burning",
+      "from": "items.weapon.enchantments.Fire",
+      "turns": {
+        "min": 8,
+        "max": 8
+      },
+      "chance": 0.16666666666666666,
+      "sampled": false,
+      "condition": null,
+      "strength": null,
+      "byLevel": [
+        {
+          "level": 0,
+          "chance": 0.16666666666666666,
+          "turns": {
+            "min": 8,
+            "max": 8
+          },
+          "strength": null
+        },
+        {
+          "level": 1,
+          "chance": 0.25,
+          "turns": {
+            "min": 8,
+            "max": 8
+          },
+          "strength": null
+        },
+        {
+          "level": 2,
+          "chance": 0.3,
+          "turns": {
+            "min": 8,
+            "max": 8
+          },
+          "strength": null
+        },
+        {
+          "level": 3,
+          "chance": 0.3333333333333333,
+          "turns": {
+            "min": 8,
+            "max": 8
+          },
+          "strength": null
+        },
+        {
+          "level": 4,
+          "chance": 0.35714285714285715,
+          "turns": {
+            "min": 8,
+            "max": 8
+          },
+          "strength": null
+        },
+        {
+          "level": 5,
+          "chance": 0.375,
+          "turns": {
+            "min": 8,
+            "max": 8
+          },
+          "strength": null
+        },
+        {
+          "level": 6,
+          "chance": 0.3888888888888889,
+          "turns": {
+            "min": 8,
+            "max": 8
+          },
+          "strength": null
+        },
+        {
+          "level": 7,
+          "chance": 0.4,
+          "turns": {
+            "min": 8,
+            "max": 8
+          },
+          "strength": null
+        },
+        {
+          "level": 8,
+          "chance": 0.4090909090909091,
+          "turns": {
+            "min": 8,
+            "max": 8
+          },
+          "strength": null
+        },
+        {
+          "level": 9,
+          "chance": 0.4166666666666667,
+          "turns": {
+            "min": 8,
+            "max": 8
+          },
+          "strength": null
+        },
+        {
+          "level": 10,
+          "chance": 0.4230769230769231,
+          "turns": {
+            "min": 8,
+            "max": 8
+          },
+          "strength": null
+        }
+      ]
+    },
+    {
+      "buff": "actors.buffs.Poison",
+      "from": "items.weapon.enchantments.Poison",
+      "turns": {
+        "min": 1,
+        "max": 1
+      },
+      "chance": 0.3333333333333333,
+      "sampled": false,
+      "condition": null,
+      "strength": null,
+      "byLevel": [
+        {
+          "level": 0,
+          "chance": 0.3333333333333333,
+          "turns": {
+            "min": 1,
+            "max": 1
+          },
+          "strength": null
+        },
+        {
+          "level": 1,
+          "chance": 0.5,
+          "turns": {
+            "min": 2,
+            "max": 2
+          },
+          "strength": null
+        },
+        {
+          "level": 2,
+          "chance": 0.6,
+          "turns": {
+            "min": 3,
+            "max": 3
+          },
+          "strength": null
+        },
+        {
+          "level": 3,
+          "chance": 0.6666666666666666,
+          "turns": {
+            "min": 4,
+            "max": 4
+          },
+          "strength": null
+        },
+        {
+          "level": 4,
+          "chance": 0.7142857142857143,
+          "turns": {
+            "min": 5,
+            "max": 5
+          },
+          "strength": null
+        },
+        {
+          "level": 5,
+          "chance": 0.75,
+          "turns": {
+            "min": 6,
+            "max": 6
+          },
+          "strength": null
+        },
+        {
+          "level": 6,
+          "chance": 0.7777777777777778,
+          "turns": {
+            "min": 7,
+            "max": 7
+          },
+          "strength": null
+        },
+        {
+          "level": 7,
+          "chance": 0.8,
+          "turns": {
+            "min": 8,
+            "max": 8
+          },
+          "strength": null
+        },
+        {
+          "level": 8,
+          "chance": 0.8181818181818182,
+          "turns": {
+            "min": 9,
+            "max": 9
+          },
+          "strength": null
+        },
+        {
+          "level": 9,
+          "chance": 0.8333333333333334,
+          "turns": {
+            "min": 10,
+            "max": 10
+          },
+          "strength": null
+        },
+        {
+          "level": 10,
+          "chance": 0.8461538461538461,
+          "turns": {
+            "min": 11,
+            "max": 11
+          },
+          "strength": null
+        }
+      ]
+    },
+    {
+      "buff": "actors.buffs.Paralysis",
+      "from": "items.weapon.enchantments.Paralysis",
+      "turns": {
+        "min": 1,
+        "max": 1.5
+      },
+      "chance": 0.125,
+      "sampled": false,
+      "condition": null,
+      "strength": null,
+      "byLevel": [
+        {
+          "level": 0,
+          "chance": 0.125,
+          "turns": {
+            "min": 1,
+            "max": 1.5
+          },
+          "strength": null
+        },
+        {
+          "level": 1,
+          "chance": 0.2222222222222222,
+          "turns": {
+            "min": 1,
+            "max": 2.5
+          },
+          "strength": null
+        },
+        {
+          "level": 2,
+          "chance": 0.3,
+          "turns": {
+            "min": 1,
+            "max": 3.5
+          },
+          "strength": null
+        },
+        {
+          "level": 3,
+          "chance": 0.36363636363636365,
+          "turns": {
+            "min": 1,
+            "max": 4.5
+          },
+          "strength": null
+        },
+        {
+          "level": 4,
+          "chance": 0.4166666666666667,
+          "turns": {
+            "min": 1,
+            "max": 5.5
+          },
+          "strength": null
+        },
+        {
+          "level": 5,
+          "chance": 0.46153846153846156,
+          "turns": {
+            "min": 1,
+            "max": 6.5
+          },
+          "strength": null
+        },
+        {
+          "level": 6,
+          "chance": 0.5,
+          "turns": {
+            "min": 1,
+            "max": 7.5
+          },
+          "strength": null
+        },
+        {
+          "level": 7,
+          "chance": 0.5333333333333333,
+          "turns": {
+            "min": 1,
+            "max": 8.5
+          },
+          "strength": null
+        },
+        {
+          "level": 8,
+          "chance": 0.5625,
+          "turns": {
+            "min": 1,
+            "max": 9.5
+          },
+          "strength": null
+        },
+        {
+          "level": 9,
+          "chance": 0.5882352941176471,
+          "turns": {
+            "min": 1,
+            "max": 10.5
+          },
+          "strength": null
+        },
+        {
+          "level": 10,
+          "chance": 0.6111111111111112,
+          "turns": {
+            "min": 1,
+            "max": 11.5
+          },
+          "strength": null
+        }
+      ]
+    },
+    {
+      "buff": "actors.buffs.Slow",
+      "from": "items.weapon.enchantments.Slowness",
+      "turns": {
+        "min": 1,
+        "max": 2
+      },
+      "chance": 0.25,
+      "sampled": false,
+      "condition": null,
+      "strength": null,
+      "byLevel": [
+        {
+          "level": 0,
+          "chance": 0.25,
+          "turns": {
+            "min": 1,
+            "max": 2
+          },
+          "strength": null
+        },
+        {
+          "level": 1,
+          "chance": 0.4,
+          "turns": {
+            "min": 1,
+            "max": 3
+          },
+          "strength": null
+        },
+        {
+          "level": 2,
+          "chance": 0.5,
+          "turns": {
+            "min": 1,
+            "max": 4
+          },
+          "strength": null
+        },
+        {
+          "level": 3,
+          "chance": 0.5714285714285714,
+          "turns": {
+            "min": 1,
+            "max": 5
+          },
+          "strength": null
+        },
+        {
+          "level": 4,
+          "chance": 0.625,
+          "turns": {
+            "min": 1,
+            "max": 6
+          },
+          "strength": null
+        },
+        {
+          "level": 5,
+          "chance": 0.6666666666666666,
+          "turns": {
+            "min": 1,
+            "max": 7
+          },
+          "strength": null
+        },
+        {
+          "level": 6,
+          "chance": 0.7,
+          "turns": {
+            "min": 1,
+            "max": 8
+          },
+          "strength": null
+        },
+        {
+          "level": 7,
+          "chance": 0.7272727272727273,
+          "turns": {
+            "min": 1,
+            "max": 9
+          },
+          "strength": null
+        },
+        {
+          "level": 8,
+          "chance": 0.75,
+          "turns": {
+            "min": 1,
+            "max": 10
+          },
+          "strength": null
+        },
+        {
+          "level": 9,
+          "chance": 0.7692307692307693,
+          "turns": {
+            "min": 1,
+            "max": 11
+          },
+          "strength": null
+        },
+        {
+          "level": 10,
+          "chance": 0.7857142857142857,
+          "turns": {
+            "min": 1,
+            "max": 12
+          },
+          "strength": null
+        }
+      ]
+    },
+    {
+      "buff": "actors.buffs.Terror",
+      "from": "items.weapon.enchantments.Horror",
+      "turns": {
+        "min": 10,
+        "max": 10
+      },
+      "chance": 0.2,
+      "sampled": false,
+      "condition": null,
+      "strength": null,
+      "byLevel": [
+        {
+          "level": 0,
+          "chance": 0.2,
+          "turns": {
+            "min": 10,
+            "max": 10
+          },
+          "strength": null
+        },
+        {
+          "level": 1,
+          "chance": 0.3333333333333333,
+          "turns": {
+            "min": 10,
+            "max": 10
+          },
+          "strength": null
+        },
+        {
+          "level": 2,
+          "chance": 0.42857142857142855,
+          "turns": {
+            "min": 10,
+            "max": 10
+          },
+          "strength": null
+        },
+        {
+          "level": 3,
+          "chance": 0.5,
+          "turns": {
+            "min": 10,
+            "max": 10
+          },
+          "strength": null
+        },
+        {
+          "level": 4,
+          "chance": 0.5555555555555556,
+          "turns": {
+            "min": 10,
+            "max": 10
+          },
+          "strength": null
+        },
+        {
+          "level": 5,
+          "chance": 0.6,
+          "turns": {
+            "min": 10,
+            "max": 10
+          },
+          "strength": null
+        },
+        {
+          "level": 6,
+          "chance": 0.6363636363636364,
+          "turns": {
+            "min": 10,
+            "max": 10
+          },
+          "strength": null
+        },
+        {
+          "level": 7,
+          "chance": 0.6666666666666666,
+          "turns": {
+            "min": 10,
+            "max": 10
+          },
+          "strength": null
+        },
+        {
+          "level": 8,
+          "chance": 0.6923076923076923,
+          "turns": {
+            "min": 10,
+            "max": 10
+          },
+          "strength": null
+        },
+        {
+          "level": 9,
+          "chance": 0.7142857142857143,
+          "turns": {
+            "min": 10,
+            "max": 10
+          },
+          "strength": null
+        },
+        {
+          "level": 10,
+          "chance": 0.7333333333333333,
+          "turns": {
+            "min": 10,
+            "max": 10
+          },
+          "strength": null
+        }
+      ]
+    },
+    {
+      "buff": "actors.buffs.Vertigo",
+      "from": "items.weapon.enchantments.Horror",
+      "turns": {
+        "min": 10,
+        "max": 10
+      },
+      "chance": 0.2,
+      "sampled": false,
+      "condition": {
+        "draft": "enchantments",
+        "key": "whenHeroHit",
+        "params": {}
+      },
+      "strength": null,
+      "byLevel": [
+        {
+          "level": 0,
+          "chance": 0.2,
+          "turns": {
+            "min": 10,
+            "max": 10
+          },
+          "strength": null
+        },
+        {
+          "level": 1,
+          "chance": 0.3333333333333333,
+          "turns": {
+            "min": 10,
+            "max": 10
+          },
+          "strength": null
+        },
+        {
+          "level": 2,
+          "chance": 0.42857142857142855,
+          "turns": {
+            "min": 10,
+            "max": 10
+          },
+          "strength": null
+        },
+        {
+          "level": 3,
+          "chance": 0.5,
+          "turns": {
+            "min": 10,
+            "max": 10
+          },
+          "strength": null
+        },
+        {
+          "level": 4,
+          "chance": 0.5555555555555556,
+          "turns": {
+            "min": 10,
+            "max": 10
+          },
+          "strength": null
+        },
+        {
+          "level": 5,
+          "chance": 0.6,
+          "turns": {
+            "min": 10,
+            "max": 10
+          },
+          "strength": null
+        },
+        {
+          "level": 6,
+          "chance": 0.6363636363636364,
+          "turns": {
+            "min": 10,
+            "max": 10
+          },
+          "strength": null
+        },
+        {
+          "level": 7,
+          "chance": 0.6666666666666666,
+          "turns": {
+            "min": 10,
+            "max": 10
+          },
+          "strength": null
+        },
+        {
+          "level": 8,
+          "chance": 0.6923076923076923,
+          "turns": {
+            "min": 10,
+            "max": 10
+          },
+          "strength": null
+        },
+        {
+          "level": 9,
+          "chance": 0.7142857142857143,
+          "turns": {
+            "min": 10,
+            "max": 10
+          },
+          "strength": null
+        },
+        {
+          "level": 10,
+          "chance": 0.7333333333333333,
+          "turns": {
+            "min": 10,
+            "max": 10
+          },
+          "strength": null
+        }
+      ]
+    },
+    {
+      "buff": "actors.buffs.Charm",
+      "from": "items.armor.glyphs.Affection",
+      "turns": {
+        "min": 3,
+        "max": 7
+      },
+      "chance": 0.2,
+      "sampled": false,
+      "condition": {
+        "draft": "enchantments",
+        "key": "onAttacker",
+        "params": {}
+      },
+      "strength": null,
+      "byLevel": [
+        {
+          "level": 0,
+          "chance": 0.2,
+          "turns": {
+            "min": 3,
+            "max": 7
+          },
+          "strength": null
+        },
+        {
+          "level": 1,
+          "chance": 0.2,
+          "turns": {
+            "min": 3,
+            "max": 7
+          },
+          "strength": null
+        },
+        {
+          "level": 2,
+          "chance": 0.3333333333333333,
+          "turns": {
+            "min": 3,
+            "max": 7
+          },
+          "strength": null
+        },
+        {
+          "level": 3,
+          "chance": 0.3333333333333333,
+          "turns": {
+            "min": 3,
+            "max": 7
+          },
+          "strength": null
+        },
+        {
+          "level": 4,
+          "chance": 0.42857142857142855,
+          "turns": {
+            "min": 3,
+            "max": 7
+          },
+          "strength": null
+        },
+        {
+          "level": 5,
+          "chance": 0.42857142857142855,
+          "turns": {
+            "min": 3,
+            "max": 7
+          },
+          "strength": null
+        },
+        {
+          "level": 6,
+          "chance": 0.5,
+          "turns": {
+            "min": 3,
+            "max": 7
+          },
+          "strength": null
+        },
+        {
+          "level": 7,
+          "chance": 0.5,
+          "turns": {
+            "min": 3,
+            "max": 7
+          },
+          "strength": null
+        },
+        {
+          "level": 8,
+          "chance": 0.5,
+          "turns": {
+            "min": 3,
+            "max": 7
+          },
+          "strength": null
+        },
+        {
+          "level": 9,
+          "chance": 0.5,
+          "turns": {
+            "min": 3,
+            "max": 7
+          },
+          "strength": null
+        },
+        {
+          "level": 10,
+          "chance": 0.5,
+          "turns": {
+            "min": 3,
+            "max": 7
+          },
+          "strength": null
+        }
+      ]
+    },
+    {
+      "buff": "actors.buffs.Charm",
+      "from": "items.armor.glyphs.Affection",
+      "turns": {
+        "min": 1,
+        "max": 6
+      },
+      "chance": 0.2,
+      "sampled": false,
+      "condition": {
+        "draft": "enchantments",
+        "key": "onWearer",
+        "params": {}
+      },
+      "strength": null,
+      "byLevel": [
+        {
+          "level": 0,
+          "chance": 0.2,
+          "turns": {
+            "min": 1,
+            "max": 6
+          },
+          "strength": null
+        },
+        {
+          "level": 1,
+          "chance": 0.2,
+          "turns": {
+            "min": 1,
+            "max": 6
+          },
+          "strength": null
+        },
+        {
+          "level": 2,
+          "chance": 0.3333333333333333,
+          "turns": {
+            "min": 1,
+            "max": 6
+          },
+          "strength": null
+        },
+        {
+          "level": 3,
+          "chance": 0.3333333333333333,
+          "turns": {
+            "min": 1,
+            "max": 6
+          },
+          "strength": null
+        },
+        {
+          "level": 4,
+          "chance": 0.42857142857142855,
+          "turns": {
+            "min": 1,
+            "max": 6
+          },
+          "strength": null
+        },
+        {
+          "level": 5,
+          "chance": 0.42857142857142855,
+          "turns": {
+            "min": 1,
+            "max": 6
+          },
+          "strength": null
+        },
+        {
+          "level": 6,
+          "chance": 0.5,
+          "turns": {
+            "min": 1,
+            "max": 6
+          },
+          "strength": null
+        },
+        {
+          "level": 7,
+          "chance": 0.5,
+          "turns": {
+            "min": 1,
+            "max": 6
+          },
+          "strength": null
+        },
+        {
+          "level": 8,
+          "chance": 0.5,
+          "turns": {
+            "min": 1,
+            "max": 6
+          },
+          "strength": null
+        },
+        {
+          "level": 9,
+          "chance": 0.5,
+          "turns": {
+            "min": 1,
+            "max": 6
+          },
+          "strength": null
+        },
+        {
+          "level": 10,
+          "chance": 0.5,
+          "turns": {
+            "min": 1,
+            "max": 6
+          },
+          "strength": null
+        }
+      ]
+    },
+    {
+      "buff": "actors.buffs.Frost",
+      "from": "items.armor.glyphs.AntiEntropy",
+      "turns": {
+        "min": 5,
+        "max": 7.5
+      },
+      "chance": 0.16666666666666666,
+      "sampled": false,
+      "condition": {
+        "draft": "enchantments",
+        "key": "onAttacker",
+        "params": {}
+      },
+      "strength": null,
+      "byLevel": [
+        {
+          "level": 0,
+          "chance": 0.16666666666666666,
+          "turns": {
+            "min": 5,
+            "max": 7.5
+          },
+          "strength": null
+        },
+        {
+          "level": 1,
+          "chance": 0.2857142857142857,
+          "turns": {
+            "min": 5,
+            "max": 7.5
+          },
+          "strength": null
+        },
+        {
+          "level": 2,
+          "chance": 0.375,
+          "turns": {
+            "min": 5,
+            "max": 7.5
+          },
+          "strength": null
+        },
+        {
+          "level": 3,
+          "chance": 0.4444444444444444,
+          "turns": {
+            "min": 5,
+            "max": 7.5
+          },
+          "strength": null
+        },
+        {
+          "level": 4,
+          "chance": 0.5,
+          "turns": {
+            "min": 5,
+            "max": 7.5
+          },
+          "strength": null
+        },
+        {
+          "level": 5,
+          "chance": 0.5454545454545454,
+          "turns": {
+            "min": 5,
+            "max": 7.5
+          },
+          "strength": null
+        },
+        {
+          "level": 6,
+          "chance": 0.5833333333333334,
+          "turns": {
+            "min": 5,
+            "max": 7.5
+          },
+          "strength": null
+        },
+        {
+          "level": 7,
+          "chance": 0.6153846153846154,
+          "turns": {
+            "min": 5,
+            "max": 7.5
+          },
+          "strength": null
+        },
+        {
+          "level": 8,
+          "chance": 0.6428571428571429,
+          "turns": {
+            "min": 5,
+            "max": 7.5
+          },
+          "strength": null
+        },
+        {
+          "level": 9,
+          "chance": 0.6666666666666666,
+          "turns": {
+            "min": 5,
+            "max": 7.5
+          },
+          "strength": null
+        },
+        {
+          "level": 10,
+          "chance": 0.6875,
+          "turns": {
+            "min": 5,
+            "max": 7.5
+          },
+          "strength": null
+        }
+      ]
+    },
+    {
+      "buff": "actors.buffs.Burning",
+      "from": "items.armor.glyphs.AntiEntropy",
+      "turns": {
+        "min": 8,
+        "max": 8
+      },
+      "chance": 0.16666666666666666,
+      "sampled": false,
+      "condition": {
+        "draft": "enchantments",
+        "key": "onWearer",
+        "params": {}
+      },
+      "strength": null,
+      "byLevel": [
+        {
+          "level": 0,
+          "chance": 0.16666666666666666,
+          "turns": {
+            "min": 8,
+            "max": 8
+          },
+          "strength": null
+        },
+        {
+          "level": 1,
+          "chance": 0.2857142857142857,
+          "turns": {
+            "min": 8,
+            "max": 8
+          },
+          "strength": null
+        },
+        {
+          "level": 2,
+          "chance": 0.375,
+          "turns": {
+            "min": 8,
+            "max": 8
+          },
+          "strength": null
+        },
+        {
+          "level": 3,
+          "chance": 0.4444444444444444,
+          "turns": {
+            "min": 8,
+            "max": 8
+          },
+          "strength": null
+        },
+        {
+          "level": 4,
+          "chance": 0.5,
+          "turns": {
+            "min": 8,
+            "max": 8
+          },
+          "strength": null
+        },
+        {
+          "level": 5,
+          "chance": 0.5454545454545454,
+          "turns": {
+            "min": 8,
+            "max": 8
+          },
+          "strength": null
+        },
+        {
+          "level": 6,
+          "chance": 0.5833333333333334,
+          "turns": {
+            "min": 8,
+            "max": 8
+          },
+          "strength": null
+        },
+        {
+          "level": 7,
+          "chance": 0.6153846153846154,
+          "turns": {
+            "min": 8,
+            "max": 8
+          },
+          "strength": null
+        },
+        {
+          "level": 8,
+          "chance": 0.6428571428571429,
+          "turns": {
+            "min": 8,
+            "max": 8
+          },
+          "strength": null
+        },
+        {
+          "level": 9,
+          "chance": 0.6666666666666666,
+          "turns": {
+            "min": 8,
+            "max": 8
+          },
+          "strength": null
+        },
+        {
+          "level": 10,
+          "chance": 0.6875,
+          "turns": {
+            "min": 8,
+            "max": 8
+          },
+          "strength": null
+        }
+      ]
+    },
+    {
+      "buff": "actors.buffs.Roots",
+      "from": "items.armor.glyphs.Entanglement",
+      "turns": {
+        "min": 5,
+        "max": 5
+      },
+      "chance": 0.25,
+      "sampled": false,
+      "condition": {
+        "draft": "enchantments",
+        "key": "onWearer",
+        "params": {}
+      },
+      "strength": null,
+      "byLevel": [
+        {
+          "level": 0,
+          "chance": 0.25,
+          "turns": {
+            "min": 5,
+            "max": 5
+          },
+          "strength": null
+        },
+        {
+          "level": 1,
+          "chance": 0.25,
+          "turns": {
+            "min": 5,
+            "max": 5
+          },
+          "strength": null
+        },
+        {
+          "level": 2,
+          "chance": 0.25,
+          "turns": {
+            "min": 5,
+            "max": 5
+          },
+          "strength": null
+        },
+        {
+          "level": 3,
+          "chance": 0.25,
+          "turns": {
+            "min": 5,
+            "max": 5
+          },
+          "strength": null
+        },
+        {
+          "level": 4,
+          "chance": 0.25,
+          "turns": {
+            "min": 5,
+            "max": 5
+          },
+          "strength": null
+        },
+        {
+          "level": 5,
+          "chance": 0.25,
+          "turns": {
+            "min": 4,
+            "max": 4
+          },
+          "strength": null
+        },
+        {
+          "level": 6,
+          "chance": 0.25,
+          "turns": {
+            "min": 4,
+            "max": 4
+          },
+          "strength": null
+        },
+        {
+          "level": 7,
+          "chance": 0.25,
+          "turns": {
+            "min": 4,
+            "max": 4
+          },
+          "strength": null
+        },
+        {
+          "level": 8,
+          "chance": 0.25,
+          "turns": {
+            "min": 4,
+            "max": 4
+          },
+          "strength": null
+        },
+        {
+          "level": 9,
+          "chance": 0.25,
+          "turns": {
+            "min": 4,
+            "max": 4
+          },
+          "strength": null
+        },
+        {
+          "level": 10,
+          "chance": 0.25,
+          "turns": {
+            "min": 3,
+            "max": 3
+          },
+          "strength": null
+        }
+      ]
+    },
+    {
+      "buff": "plants.Earthroot.Armor",
+      "from": "items.armor.glyphs.Entanglement",
+      "turns": null,
+      "chance": 0.25,
+      "sampled": false,
+      "condition": {
+        "draft": "enchantments",
+        "key": "onWearer",
+        "params": {}
+      },
+      "strength": {
+        "min": 5,
+        "max": 5
+      },
+      "byLevel": [
+        {
+          "level": 0,
+          "chance": 0.25,
+          "turns": null,
+          "strength": {
+            "min": 5,
+            "max": 5
+          }
+        },
+        {
+          "level": 1,
+          "chance": 0.25,
+          "turns": null,
+          "strength": {
+            "min": 10,
+            "max": 10
+          }
+        },
+        {
+          "level": 2,
+          "chance": 0.25,
+          "turns": null,
+          "strength": {
+            "min": 15,
+            "max": 15
+          }
+        },
+        {
+          "level": 3,
+          "chance": 0.25,
+          "turns": null,
+          "strength": {
+            "min": 20,
+            "max": 20
+          }
+        },
+        {
+          "level": 4,
+          "chance": 0.25,
+          "turns": null,
+          "strength": {
+            "min": 25,
+            "max": 25
+          }
+        },
+        {
+          "level": 5,
+          "chance": 0.25,
+          "turns": null,
+          "strength": {
+            "min": 30,
+            "max": 30
+          }
+        },
+        {
+          "level": 6,
+          "chance": 0.25,
+          "turns": null,
+          "strength": {
+            "min": 35,
+            "max": 35
+          }
+        },
+        {
+          "level": 7,
+          "chance": 0.25,
+          "turns": null,
+          "strength": {
+            "min": 40,
+            "max": 40
+          }
+        },
+        {
+          "level": 8,
+          "chance": 0.25,
+          "turns": null,
+          "strength": {
+            "min": 45,
+            "max": 45
+          }
+        },
+        {
+          "level": 9,
+          "chance": 0.25,
+          "turns": null,
+          "strength": {
+            "min": 50,
+            "max": 50
+          }
+        },
+        {
+          "level": 10,
+          "chance": 0.25,
+          "turns": null,
+          "strength": {
+            "min": 55,
+            "max": 55
+          }
+        }
+      ]
+    },
+    {
+      "buff": "items.armor.glyphs.Viscosity.DeferedDamage",
+      "from": "items.armor.glyphs.Viscosity",
+      "turns": null,
+      "chance": 0.14285714285714285,
+      "sampled": false,
+      "condition": {
+        "draft": "enchantments",
+        "key": "onWearer",
+        "params": {}
+      },
+      "strength": null,
+      "byLevel": [
+        {
+          "level": 0,
+          "chance": 0.14285714285714285,
+          "turns": null,
+          "strength": null
+        },
+        {
+          "level": 1,
+          "chance": 0.25,
+          "turns": null,
+          "strength": null
+        },
+        {
+          "level": 2,
+          "chance": 0.3333333333333333,
+          "turns": null,
+          "strength": null
+        },
+        {
+          "level": 3,
+          "chance": 0.4,
+          "turns": null,
+          "strength": null
+        },
+        {
+          "level": 4,
+          "chance": 0.45454545454545453,
+          "turns": null,
+          "strength": null
+        },
+        {
+          "level": 5,
+          "chance": 0.5,
+          "turns": null,
+          "strength": null
+        },
+        {
+          "level": 6,
+          "chance": 0.5384615384615384,
+          "turns": null,
+          "strength": null
+        },
+        {
+          "level": 7,
+          "chance": 0.5714285714285714,
+          "turns": null,
+          "strength": null
+        },
+        {
+          "level": 8,
+          "chance": 0.6,
+          "turns": null,
+          "strength": null
+        },
+        {
+          "level": 9,
+          "chance": 0.625,
+          "turns": null,
+          "strength": null
+        },
+        {
+          "level": 10,
+          "chance": 0.6470588235294118,
+          "turns": null,
+          "strength": null
+        }
+      ]
+    }
+  ]
+}
