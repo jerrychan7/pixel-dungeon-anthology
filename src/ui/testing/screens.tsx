@@ -223,9 +223,14 @@ function rankingScreens(): Screen[] {
 
 const about = () => <AboutScene onBack={none} />;
 
-async function licenseText(index: number): Promise<void> {
+/** 打开清单里名称是 name 的那一项。 */
+async function licenseText(name: string): Promise<void> {
   await click('.pd-about-licenses');
-  await click('.pd-licenses .pd-button', index);
+  const names = [...document.querySelectorAll('.pd-licenses .pd-license-name')];
+  await click(
+    '.pd-licenses .pd-button',
+    names.findIndex((element) => element.textContent === name),
+  );
 }
 
 function otherPages(): Screen[] {
@@ -266,9 +271,8 @@ function otherPages(): Screen[] {
     page('开源许可', ['WndLicenses', 'WindowHost', 'GameWindow'], about, {
       after: () => click('.pd-about-licenses'),
     }),
-    // 清单里第一项是原版；倒数第二个是 seroval-plugins，它后面是本项目和关闭按钮。
-    page('许可原文', 'WndLicenseText', about, { after: () => licenseText(0) }),
-    page('许可原文取不到', 'WndLicenseText', about, { after: () => licenseText(-3) }),
+    page('许可原文', 'WndLicenseText', about, { after: () => licenseText('Pixel Dungeon') }),
+    page('许可原文取不到', 'WndLicenseText', about, { after: () => licenseText('seroval') }),
     page('护身符页', 'AmuletScene', () => (
       <AmuletScene noText={false} onExit={none} onStay={none} />
     )),

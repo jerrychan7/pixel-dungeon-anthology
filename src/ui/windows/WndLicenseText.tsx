@@ -12,23 +12,14 @@ export function WndLicenseText(props: { name: string; file: string; onClose: () 
   const [text, setText] = createSignal<string | null>(null);
   const [failed, setFailed] = createSignal(false);
 
+  // 关窗以后才到的结果写进这个窗口自己的状态，不影响别的窗口，所以不用取消。
   onSettled(() => {
-    let open = true;
     loadLicenseText(props.file)
-      .then((loaded) => {
-        if (open) {
-          setText(loaded);
-        }
-      })
+      .then(setText)
       .catch((error: unknown) => {
         console.error(error);
-        if (open) {
-          setFailed(true);
-        }
+        setFailed(true);
       });
-    return () => {
-      open = false;
-    };
   });
 
   return (
