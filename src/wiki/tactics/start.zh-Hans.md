@@ -55,14 +55,14 @@
 - 挨饿前一定要吃：挨饿时[不会自然恢复，还会掉血](page:mechanics/hunger#stages)。
 - 少在两层之间来回跑：[每次走楼梯都增加饥饿值](page:mechanics/hunger#other-changes)。
 
-## 试未鉴定的药剂 {#testing-potions}
+## 试不认识的药剂 {#testing-potions}
 
 <!-- rules: logic/items/potions/Potion.ts logic/actors/blobs/ToxicGas.ts logic/actors/buffs/Burning.ts logic/actors/mobs/npcs/Shopkeeper.ts logic/actors/blobs/Blob.ts logic/levels/Terrain.ts logic/items/potions/PotionOfStrength.ts | digest: b55a9d887b1c -->
 
 **【规则】**
 
-- {items.potions.PotionOfToxicGas}、{items.potions.PotionOfLiquidFlame}、{items.potions.PotionOfParalyticGas}喝下去会伤到或定住自己。鉴定以后再喝，游戏会先问一遍。
-- 有几种扔出去就能鉴定出来（[药剂怎样鉴定](page:mechanics/identification#potions)）。
+- {items.potions.PotionOfToxicGas}、{items.potions.PotionOfLiquidFlame}、{items.potions.PotionOfParalyticGas}喝下去会伤到或定住自己。认出以后再喝，游戏会先问一遍。
+- 有几种扔出去就能认出来（[药剂怎样认出](page:mechanics/identification#potions)）。
 - 毒气每回合的伤害[随层数增加](page:floors)。
 
 **【建议】**
@@ -72,17 +72,17 @@
 - 旁边又有门更好：出毒气就出门走开，关着的门[挡住气体](page:floors)。两样不能兼得时选水。
 - 麻痹时动不了，[闪避也会降低](page:mechanics/combat#accuracy-evasion)。
 - 别在{actors.mobs.npcs.Shopkeeper}面前试药和卷轴：[他会带着货离开](entry:actors.mobs.npcs.Shopkeeper)。
-- 鉴定出{items.potions.PotionOfStrength}就喝掉：[力量永久提高](entry:items.potions.PotionOfStrength)。
+- 认出{items.potions.PotionOfStrength}就喝掉：[力量永久提高](entry:items.potions.PotionOfStrength)。
 - 想试就趁层数浅的时候试：[毒气越深越痛](page:floors)。
-- 扔出去更安全，但只有[一部分能鉴定出来](page:mechanics/identification#potions)，扔掉的{items.potions.PotionOfStrength}也就没了。
+- 扔出去更安全，但只有[一部分能认出来](page:mechanics/identification#potions)，扔掉的{items.potions.PotionOfStrength}也就没了。
 
-## 读未鉴定的卷轴 {#testing-scrolls}
+## 读不认识的卷轴 {#testing-scrolls}
 
 <!-- rules: logic/items/scrolls/Scroll.ts logic/items/scrolls/ScrollOfChallenge.ts logic/items/scrolls/ScrollOfTeleportation.ts logic/items/scrolls/ScrollOfRemoveCurse.ts | digest: 89b9affad713 -->
 
 **【规则】**
 
-- 读了就能鉴定出来。要选物品的卷轴会让你从背包里挑（[卷轴怎样鉴定](page:mechanics/identification#scrolls)）。
+- 读了就能认出来。要选物品的卷轴会让你从背包里挑（[卷轴怎样认出](page:mechanics/identification#scrolls)）。
 - {items.scrolls.ScrollOfChallenge}把整层的怪物都引过来；{items.scrolls.ScrollOfTeleportation}把你送到本层别的地方。
 - [失明](entry:actors.buffs.Blindness)时读不了卷轴。
 
@@ -116,7 +116,7 @@
 **【建议】**
 
 - 看到锁着的门，先在本层找钥匙：[钥匙就在这一层](entry:items.keys.IronKey)。
-- 这层有上面三种房间时，先别扔掉或乱喝本层捡到的未鉴定的药剂：[过房间要用的那一瓶也在这一层](entry:items.potions.PotionOfLiquidFlame)。
+- 这层有上面三种房间时，先别扔掉或乱喝本层捡到的不认识的药剂：[过房间要用的那一瓶也在这一层](entry:items.potions.PotionOfLiquidFlame)。
 - 别站在门洞里打{actors.mobs.Piranha}：门里第一格就是水，它咬得到你。在门洞放一件东西让门关不上，退到门外一格再投掷：[它离不开水](entry:actors.mobs.Piranha)。
 
 ## 升级卷轴用在哪 {#upgrading}

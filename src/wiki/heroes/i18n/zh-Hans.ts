@@ -9,7 +9,7 @@ export default {
   weapon: '手里的武器',
   carried: '另带',
   quickslot: '快捷栏',
-  known: '开局已鉴定',
+  known: '开局就认得',
   unlock: '解锁',
   none: '无',
   always: '可选',
@@ -24,7 +24,7 @@ export default {
   warrior2: '{sword}可以重铸，见{upgrading}。',
   warrior3: '投掷时，命中值按武器的力量需求高了 {points} 点来算。伤害和出手时间不受影响。',
   warrior4: '吃任何食物都顺带回复最多 {heal} 点生命。',
-  warrior5: '{potion}开局就已鉴定。',
+  warrior5: '开局就认得{potion}。',
   mage1: '{wand}可以分解，见{upgrading}。',
   mage2:
     '法师只有升级过的法杖充能更快：充能一次的时间是 {base} 回合除以“法杖等级加一”的平方根。没升级过的法杖（包括开局那根）和别的职业一样快，游戏的文字没有提这个条件。损坏的法杖按没升级过算。',
@@ -33,15 +33,15 @@ export default {
   chargeOther: '其他职业',
   mage3: '吃任何食物，身上的每根法杖（装备着的和背包里的）都回复 {charge} 点充能。',
   mage4: '只有法师能把法杖装备到武器栏。当武器用没有力量需求，近战伤害见{wands}。',
-  mage5: '{scroll}开局就已鉴定。',
+  mage5: '开局就认得{scroll}。',
   rogue1: '开局的戒指是 +{level} 的{ring}，已经戴上。',
-  rogue2: '戴上未鉴定的戒指，马上鉴定出是哪种戒指，但不知道几级。',
+  rogue2: '戴上还不认得的戒指，马上认出是哪种戒指，但不知道几级。',
   rogue3:
     '每有一点多出的力量（超出身上护甲要求的部分），闪避值加 {bonus}。什么护甲都算，轻甲只是多出的力量更多；游戏的文字只说轻甲。',
   rogue4:
     '走路时发现隐藏格子的概率更高：{first} 级 {low}，{last} 级起 {high}；其他职业是 {otherLow} 和 {otherHigh}。读档以后按 {first} 级算，见{noticing}。',
   rogue5: '饥饿值每 {rogue} 回合涨一次，其他职业每 {other} 回合。见{hunger}。',
-  rogue6: '{scroll}开局就已鉴定。',
+  rogue6: '开局就认得{scroll}。',
   huntress1: '开局生命是 {health}，其他职业是 {base}。',
   huntress2: '{boomerang}扔出去会飞回来；和别的投掷武器不同，它能升级。',
   huntress3:

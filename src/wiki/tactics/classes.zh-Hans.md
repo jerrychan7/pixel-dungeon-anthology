@@ -4,7 +4,7 @@
 
 **【规则】**
 
-- 开局力量多一点，带{items.weapon.melee.ShortSword}和飞镖，{items.potions.PotionOfStrength}开局就已鉴定。吃东西时回血。（[开局和特性](page:heroes#warrior)）
+- 开局力量多一点，带{items.weapon.melee.ShortSword}和飞镖，认得{items.potions.PotionOfStrength}。吃东西时回血。（[开局和特性](page:heroes#warrior)）
 
 **【建议】**
 
@@ -18,7 +18,7 @@
 
 **【规则】**
 
-- 开局带{items.weapon.melee.Knuckles}和{items.wands.WandOfMagicMissile}，{items.scrolls.ScrollOfIdentify}开局就已鉴定。只有法师能把法杖装备成近战武器，吃东西给法杖充能。（[开局和特性](page:heroes#mage)）
+- 开局带{items.weapon.melee.Knuckles}和{items.wands.WandOfMagicMissile}，认得{items.scrolls.ScrollOfIdentify}。只有法师能把法杖装备成近战武器，吃东西给法杖充能。（[开局和特性](page:heroes#mage)）
 
 **【建议】**
 
@@ -33,7 +33,7 @@
 
 **【规则】**
 
-- 开局带{items.weapon.melee.Dagger}、{items.rings.RingOfShadows}和飞镖，{items.scrolls.ScrollOfMagicMapping}开局就已鉴定。更容易发现隐藏的东西，饥饿增长更慢。（[开局和特性](page:heroes#rogue)）
+- 开局带{items.weapon.melee.Dagger}、{items.rings.RingOfShadows}和飞镖，认得{items.scrolls.ScrollOfMagicMapping}。更容易发现隐藏的东西，饥饿增长更慢。（[开局和特性](page:heroes#rogue)）
 
 **【建议】**
 

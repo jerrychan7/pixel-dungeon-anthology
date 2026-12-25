@@ -23,7 +23,7 @@ export default {
   wandGain: '效果更强；充能次数加 {charges}，最多 {most}',
   ring: '戒指',
   ringGain: '效果等级 +{level}',
-  upgradeLevel: '强化等级',
+  upgradeLevel: '物品等级',
   weapons: '近战武器',
   armors: '护甲',
   wands: '法杖',

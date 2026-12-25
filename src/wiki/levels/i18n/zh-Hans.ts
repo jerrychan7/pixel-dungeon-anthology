@@ -33,7 +33,7 @@ export default {
   sale: '出售的货物',
   item: '物品',
   saleRandom:
-    '另有随机药剂 {potions} 瓶、随机卷轴 {scrolls} 张。未鉴定时药剂 {potion}、卷轴 {scroll} 金币；鉴定后按种类定价：药剂 {potionKnown}，卷轴 {scrollKnown}。',
+    '另有随机药剂 {potions} 瓶、随机卷轴 {scrolls} 张。没认出时药剂 {potion}、卷轴 {scroll} 金币；认出后按种类定价：药剂 {potionKnown}，卷轴 {scrollKnown}。',
   traps: '陷阱与地形',
   trapsIntro:
     '多数陷阱起初是隐藏的，触发一次就失效。飘浮的角色不会触发陷阱，怪物不会触发没被发现的陷阱。把东西扔到陷阱上也会触发。',
@@ -148,7 +148,7 @@ export default {
   goods: '货物和价格见各商店层：{floors}。',
   dewVial: '{item}：一局必有一个，在第 {floors} 层中的某一层。',
   bossExit: '出口锁着，首领掉落的{key}能打开它。',
-  priceHead: '商店价（未鉴定 / 已鉴定）',
+  priceHead: '商店价（没认出 / 认出后）',
   mustHave:
     '储藏室、坑底房、陷阱房和水池房里可能是本层必放的东西（钥匙、食物、力量药剂、升级卷轴等）；图书馆只会抽到卷轴，实验室只会抽到药剂。',
   shopPeople: '房间里的角色：{keeper}；第 {depth} 层是{imp}。',

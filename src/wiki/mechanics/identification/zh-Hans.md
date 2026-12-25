@@ -1,28 +1,30 @@
 ## 一开始不知道什么 {#unknown}
 <!-- rules: logic/items/Item.ts logic/items/potions/Potion.ts logic/items/scrolls/Scroll.ts logic/items/wands/Wand.ts logic/items/rings/Ring.ts logic/actors/hero/init-hero.ts | digest: 07ab42fbf794 -->
 
-每局新游戏都会打乱外观：药剂的颜色、卷轴的符文、法杖的木料、戒指的宝石。一种东西鉴定之前只能看到外观。鉴定出一件是哪一种，这一种就都鉴定了。
+本页里，“认出”指知道一件药剂、卷轴、法杖或戒指是哪一种；“鉴定”指连等级和诅咒也全部知道。
+
+每局新游戏都会打乱外观：药剂的颜色、卷轴的符文、法杖的木料、戒指的宝石。认出一种之前只能看到外观。知道了一件是哪一种，这一种就都认识了。
 
 - 药剂和卷轴：是哪一种。
 - 法杖和戒指：是哪一种，以及这一件的等级、诅咒，法杖还有充能次数。
 - 武器和护甲：这一件的等级和诅咒。附魔和刻印从一开始就写在名字里。
-- 总是已知：投掷武器（包括{boomerang}）、食物、种子和钥匙。{magicMissile}的种类一直是已鉴定的。
+- 总是已知：投掷武器（包括{boomerang}）、食物、种子和钥匙。{magicMissile}一直认得出是哪种法杖。
 
 {table.start}
 
-最后一种未鉴定的会自动鉴定：{potions.kinds} 种药剂鉴定出 {potions.after} 种、{scrolls.kinds} 种卷轴鉴定出 {scrolls.after} 种、{wands.kinds} 种法杖鉴定出 {wands.after} 种、{rings.kinds} 种戒指鉴定出 {rings.after} 种以后。
+最后一种不认识的会自动认出：{potions.kinds} 种药剂认出 {potions.after} 种、{scrolls.kinds} 种卷轴认出 {scrolls.after} 种、{wands.kinds} 种法杖认出 {wands.after} 种、{rings.kinds} 种戒指认出 {rings.after} 种以后。
 
 ## 药剂 {#potions}
 <!-- rules: logic/items/potions/Potion.ts logic/items/potions/PotionOfToxicGas.ts logic/items/potions/PotionOfLiquidFlame.ts logic/items/potions/PotionOfParalyticGas.ts logic/items/potions/PotionOfFrost.ts logic/items/potions/PotionOfPurity.ts | digest: cb686e358bbd -->
 
-喝下任何药剂都能鉴定它。扔出去只有一部分能鉴定：
+喝下任何药剂都能认出它。扔出去只有一部分能认出：
 
 {table.throwing}
 
 ## 卷轴 {#scrolls}
 <!-- rules: logic/items/scrolls/Scroll.ts logic/items/scrolls/InventoryScroll.ts logic/items/scrolls/ScrollOfMirrorImage.ts | digest: 24155b6e2c67 -->
 
-阅读就能鉴定卷轴，例外是没有地方放镜像时的{mirrorImage}。要选物品的卷轴一读就鉴定。如果是靠这次阅读才鉴定的，什么也不选时会先弹窗确认：确认就用掉卷轴，否则回去重选。本来就已鉴定的种类，取消后卷轴退回背包。
+阅读就能认出卷轴，例外是没有地方放镜像时的{mirrorImage}。要选物品的卷轴一读就认出。如果是靠这次阅读才认出的，什么也不选时会先弹窗确认：确认就用掉卷轴，否则回去重选。本来就认识的种类，取消后卷轴退回背包。
 
 ## 法杖 {#wands}
 <!-- rules: logic/items/wands/Wand.ts | digest: 06cdc92ef12a -->

@@ -10956,10 +10956,10 @@
     {
       "en": "upgrade level",
       "category": "机制用词",
-      "note": "物品的等级（+1、+2）。英文里只写 level 时看上下文，说物品的译成它，说英雄的译成 hero level",
+      "note": "物品的等级（+1、+2）。英文里只写 level 时看上下文，说物品的译成它，说英雄的译成 hero level。简体中文写「物品等级」或「等级」，不写「强化等级」：提高等级在游戏里叫升级（upgrade），再写「强化」就成了两个词",
       "pattern": "\\b(?:upgrade|wand|ring)\\s+levels?\\b",
       "tr": {
-        "zh-Hans": ["强化等级", "等级"],
+        "zh-Hans": ["物品等级", "等级"],
         "zh-Hant": ["強化等級", "等級"]
       },
       "from": {

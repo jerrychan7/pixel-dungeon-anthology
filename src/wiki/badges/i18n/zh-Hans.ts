@@ -93,7 +93,7 @@ export default {
   normalHead: '原本',
   darkHead: '开启后',
   noScrolls:
-    '{upgrade}仍然能找到，{wipe}不受影响。{well}能把{upgrade}换成{enchant}。开局就已鉴定的卷轴仍然是已鉴定的。',
+    '{upgrade}仍然能找到，{wipe}不受影响。{well}能把{upgrade}换成{enchant}。开局就认得的卷轴仍然认得。',
   rankings: '排行榜与得分',
   scoreRule:
     '得分 =（本局累计捡到的金币 + 英雄等级 × 到过的最深层 × {k}），通关再乘以 {win}。卖东西得到的也算，花掉的金币不扣。',

@@ -14,7 +14,7 @@ export default {
   duration: '持续时间',
   turns: '{n} 回合',
   chance: '概率',
-  level: '强化等级',
+  level: '物品等级',
   depth: '层数',
   floor: '第 {depth} 层',
   health: '生命',

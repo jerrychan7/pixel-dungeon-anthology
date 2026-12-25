@@ -51,7 +51,7 @@
 先做加法：{rogue}穿着护甲且力量有富余时，每多一点力量闪避值加 {rogueEvasion}。然后乘上下面的倍数，最后向下取整：
 
 - {ringAccuracy}每一级命中值{ring.accuracy}；{ringEvasion}每一级闪避值{ring.evasion}。逐级连乘，例如 +{ex.ringLevel} 的精准戒指是{ex.ringTwice}。
-- 武器自己的精准见[武器页](page:weapons)；用{weightstone}为精准打磨过的武器命中值再{imbue.accuracy}。
+- 武器自己的精准见[武器页](page:weapons)；用{weightstone}打磨后偏向精准的武器，命中值再{imbue.accuracy}。
 - 向紧挨着的敌人投掷，命中值{adjacentThrow}。
 - {warrior}投掷时，力量需求当作高 {warrior.throw} 点来算命中；{huntress}投掷时当作低 {huntress.throw} 点来算命中和速度。
 - 被{paralysis}时闪避值{paralysed}。
@@ -65,7 +65,7 @@
 ## 护甲 {#armor}
 <!-- rules: logic/actors/Char.ts logic/actors/hero/Hero.ts logic/items/armor/Armor.ts logic/actors/buffs/Barkskin.ts logic/levels/traps/GrippingTrap.ts logic/items/Bomb.ts logic/actors/mobs/Skeleton.ts | digest: 60b1421355f4 -->
 
-每次被打中，护甲挡下零到护甲值之间的一个整数，每个数机会相同。护甲值 = 阶数 ×（{armor.tier} + 强化等级，有刻印再加 {armor.glyph}）。例如 +{ex.plate.level} 带刻印的{plate}，阶数 {ex.plate.tier}，护甲值 {ex.plate.value}。损坏的护甲按没升级过算。{barkskin}再加在护甲值上。
+每次被打中，护甲挡下零到护甲值之间的一个整数，每个数机会相同。护甲值 = 阶数 ×（{armor.tier} + 物品等级，有刻印再加 {armor.glyph}）。例如 +{ex.plate.level} 带刻印的{plate}，阶数 {ex.plate.tier}，护甲值 {ex.plate.value}。损坏的护甲按没升级过算。{barkskin}再加在护甲值上。
 
 怪物的护甲也这样掷。{sniper}的投掷攻击跳过目标的护甲。
 
@@ -126,7 +126,7 @@
 一次攻击花的时间是武器自己的耗时（空手是一回合，见[武器页](page:weapons)），再乘上：
 
 - 力量不够的倍数（上表）。
-- 为速度打磨过的武器{imbue.speed}。
+- 偏向速度的武器{imbue.speed}。
 - {berserkerName}身边八格里的角色达到 {berserker.from} 个时，每个角色让近战耗时减少原来的 {berserker.share}，敌我都算。两个时{berserker.two}，八格站满时{berserker.eight}。
 - {ringHaste}每一级让你做任何事的速度{ring.haste}。
 - {slowName}状态下耗时乘（1 + 剩余回合 ÷ {slow.divisor}）：还剩 {slow.turns} 回合时{slow.factor}，剩 {slow.half} 回合时{slow.halfFactor}。
