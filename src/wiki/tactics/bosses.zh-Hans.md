@@ -18,7 +18,7 @@
 
 **【建议】**
 
-- 它睡着时从远处先投掷：[没发现你就不会闪避](page:mechanics/combat#surprise)。走到身边会惊醒它。
+- 它睡着时从远处先投掷：[没发现你就不会闪避](page:mechanics/combat#surprise)。不戴{items.rings.RingOfShadows}、也没在飘浮时，走到身边一定惊醒它。
 - 看到“!!!”就退到离它至少 {goo.away} 格：[它一挪步蓄力就取消](entry:actors.mobs.Goo)。退不到这么远就留下继续打。
 - 把它引到干地上打：[在水里会回血](entry:actors.mobs.Goo)。
 - 淤泥不会自己消失，踩进水里[洗掉](entry:actors.buffs.Ooze)，再带它离开水。

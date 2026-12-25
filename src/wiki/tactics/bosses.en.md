@@ -18,7 +18,7 @@ The table compares only paralysis, terror, lullaby, poison, fire and toxic gas; 
 
 **[Advice]**
 
-- While it sleeps, throw first from a distance: [it cannot dodge before it notices you](page:mechanics/combat#surprise). Walking up wakes it.
+- While it sleeps, throw first from a distance: [it cannot dodge before it notices you](page:mechanics/combat#surprise). Without {items.rings.RingOfShadows} and while not levitating, walking up always wakes it.
 - On "!!!", get at least {goo.away} cells away: [the moment it has to step, the charge is lost](entry:actors.mobs.Goo). If you cannot get that far, stay and keep hitting.
 - Lure it onto dry ground: [water heals it](entry:actors.mobs.Goo).
 - Ooze does not wear off: step into water to [wash it off](entry:actors.buffs.Ooze), then draw it away again.

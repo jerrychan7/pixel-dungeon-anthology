@@ -203,12 +203,12 @@ describe('生成出的整站', () => {
 
     it('导航和 wiki 首页的链接上写明剧透', () => {
       const link =
-        /href="[^"]*bosses\/"[^>]*>[^<]*(<[^/a][^>]*>)?\s*<small class="spoiler-tag">剧透</g;
+        /href="(?:\.\.?\/)*bosses\/"[^>]*>[^<]*(<[^/a][^>]*>)?\s*<small class="spoiler-tag">剧透</g;
       // 首页有两处导航列表和一个图标格子，别的页有两处导航列表。
       expect(page('zh-Hans/').match(link)).toHaveLength(3);
       expect(page('zh-Hans/potions/').match(link)).toHaveLength(2);
-      // 首领、徽章、挑战三页，每页三处。
-      expect(page('zh-Hans/').match(/class="spoiler-tag"/g)).toHaveLength(9);
+      // 首领、徽章、挑战和打法里的首领、区域共五页，每页三处。
+      expect(page('zh-Hans/').match(/class="spoiler-tag"/g)).toHaveLength(15);
     });
   });
 
