@@ -7,7 +7,7 @@
 - 掷目标的护甲：这次挡下多少。
 - 掷攻击方的伤害，再减去挡下的数，最低是零。
 - 攻击方的附带效果：武器附魔，{gladiator}的连击追加伤害，{battlemageName}的法杖充能伤害等。
-- 目标方的效果：偷袭的追加伤害；英雄挨打时是{ringThorns}、{earthroot}和护甲刻印。
+- 目标方的效果：{assassinName}打中没发现自己的怪物时的追加伤害；英雄挨打时是{ringThorns}、{earthroot}和护甲刻印。
 - 目标对这种来源有抗性或免疫时再削减，然后扣生命。
 
 法杖不掷命中，也不被护甲减伤。
@@ -82,7 +82,7 @@
 - 拿武器：在武器的最小和最大伤害之间取值，中间的数出现得多，两端少。数值见[武器页](page:weapons)。
 - 力量超过武器要求时，再加零到多出点数之间的一个数。{huntress}只有投掷时有这份加成，其他职业只有近战时有。
 - {fury}时掷出的伤害{fury.factor}（向下取整），然后才减护甲。例如掷出 {ex.rolled}、护甲挡下 {ex.blocked}：平时造成 {ex.plain}，狂暴时造成 {ex.furious}。{berserkerName}不论因为什么掉血，剩下的生命不超过上限的 {fury.health} 就进入这个状态；生命回到这条线以上时状态消失。
-- {battlemageName}拿法杖打中时，再加上法杖当前的充能数。打出伤害而充能没满时，先回复一点再计算；已经充满时改为多消耗一点耐久。例如充能 {mage.charges} 点的{missileWand}追加 {mage.extra}。
+- {battlemageName}拿法杖打中时，再加上法杖当前的充能数。打出伤害而充能没满时，先回复一点再计算；已经充满时改为多消耗一点耐久。例如充满时充能是 {mage.charges} 点的{missileWand}追加 {mage.extra}。
 - {gladiator}用近战武器连续打中时追加伤害，见下面的连击表。
 
 ### 连击表 {#combo}

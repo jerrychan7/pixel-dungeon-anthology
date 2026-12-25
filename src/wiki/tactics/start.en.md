@@ -10,7 +10,7 @@
 {advice}
 
 - When a monster follows you, wait right beside the closed door: as it walks through it has not seen you yet, so your blow [cannot miss](page:mechanics/combat#surprise). Fast ones ({actors.mobs.Crab}, {actors.mobs.Bat}) may see you first.
-- Throw something at a sleeping monster from a distance: [an unaware monster does not dodge](page:mechanics/combat#surprise). Without a {items.rings.RingOfShadows} and while not levitating, walking up to it wakes it for certain; waking costs it a turn, so you still strike first, but it can dodge.
+- Throw something at a sleeping monster from a distance: [an unaware monster does not dodge](page:mechanics/combat#surprise). Unless you wear a {items.rings.RingOfShadows}, levitate or are invisible, walking up to it wakes it for certain; waking costs it a turn, so you still strike first, but it can dodge.
 
 ## Searching {#searching}
 
@@ -82,7 +82,7 @@
 
 {rules}
 
-- Reading a scroll identifies it. Scrolls that work on an item let you pick one from your backpack ([how scrolls are identified](page:mechanics/identification#scrolls)).
+- Reading a scroll identifies it. Scrolls that work on an item let you pick one that you wear or carry ([how scrolls are identified](page:mechanics/identification#scrolls)).
 - {items.scrolls.ScrollOfChallenge} draws every monster on the floor to you; {items.scrolls.ScrollOfTeleportation} sends you elsewhere on the floor.
 - You cannot read while you have [blindness](entry:actors.buffs.Blindness).
 
@@ -111,7 +111,7 @@
 {rules}
 
 - The {items.keys.IronKey} for a locked room is generated on the same floor.
-- A floor with a {rooms.STORAGE}, {rooms.TRAPS} or {rooms.POOL} room also gets the matching potion: {items.potions.PotionOfLiquidFlame}, {items.potions.PotionOfLevitation} or {items.potions.PotionOfInvisibility}.
+- A floor with one of the rooms {rooms.STORAGE}, {rooms.TRAPS} or {rooms.POOL} also gets the matching potion: {items.potions.PotionOfLiquidFlame}, {items.potions.PotionOfLevitation} or {items.potions.PotionOfInvisibility}.
 
 {advice}
 
@@ -147,10 +147,10 @@
 
 {advice}
 
-- Leave the tombs of a {rooms.CRYPT} until a wand has a charge for each {actors.mobs.Wraith}, and open them where few tiles around you are free: [wands never miss](page:mechanics/combat#attack-order), melee rarely hits them.
+- Leave tombs shut until a wand has a charge for each {actors.mobs.Wraith}, and open them where few tiles around you are free: [wands do not roll to hit](page:mechanics/combat#attack-order), melee rarely hits them.
 - Before searching remains, note the nearest door: a cursed item inside [calls up](page:mechanics/identification#cursed) a {actors.mobs.Wraith}. Step out, wait right beside the door, and your strike as it comes in [cannot miss](page:mechanics/combat#surprise).
 - When hurt, leave chests shut: [one may be a mimic](entry:actors.mobs.Mimic).
-- Leave {actors.mobs.Statue} until you are ready: [it does not move unless hit](entry:actors.mobs.Statue).
+- Leave {actors.mobs.Statue} until you are ready: [it stays still until it takes damage](entry:actors.mobs.Statue), but reading {items.scrolls.ScrollOfTerror} or {items.scrolls.ScrollOfLullaby} with it in view also sets it moving.
 - When hurt, stay off the fire of the {rooms.ALTAR}: [it draws monsters](entry:rooms.ALTAR).
 
 ## Dew vial and going upstairs {#dew-vial}
@@ -159,11 +159,11 @@
 
 {rules}
 
-- Only a full {items.DewVial} is drunk automatically when you fall. The fuller it is, the more each share of it heals.
+- Only a full {items.DewVial} is drunk automatically when your health runs out. The fuller it is, the more each share of it heals.
 - With full health, a {items.Dewdrop} you walk over goes into the vial.
 - Floors you leave are saved as they were, with everything on the ground.
 
 {advice}
 
 - Collect dew while healthy, and keep a nearly full vial: [only a full one saves your life](entry:items.DewVial).
-- Leave what you cannot carry or use yet and come back for it: [floors are kept](page:floors), though stairs [cost hunger](page:mechanics/hunger#other-changes).
+- Leave what you cannot carry or use yet and come back for it: floors are kept as you left them, though stairs [cost hunger](page:mechanics/hunger#other-changes).

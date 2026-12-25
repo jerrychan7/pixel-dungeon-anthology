@@ -23,7 +23,7 @@
 {advice}
 
 - 平时用法杖远程削血，法杖空了再近战：[法杖会慢慢回充能](page:wands)。
-- 等到“饥饿”再吃，挑法杖没满的时候：[每根法杖回一点充能](page:mechanics/hunger#food)。
+- 等到“饥饿”再吃，挑法杖没满的时候：[每根法杖回一点充能](page:heroes#mage)。
 - 专精选[{sub.BATTLEMAGE}](page:heroes#battlemage)：打算拿着法杖近战时，[近战能给它充能并加伤害](page:heroes#battlemage)。
 - 专精选[{sub.WARLOCK}](page:heroes#warlock)：打算多清怪时，[击杀回血并减饥饿](page:heroes#warlock)；太弱而不给经验的怪不回。
 
@@ -53,6 +53,6 @@
 {advice}
 
 - 先扔{items.weapon.missiles.Boomerang}再近战：[回旋镖会飞回来，还能升级](entry:items.weapon.missiles.Boomerang)。
-- 别让怪物贴上来才扔：[对相邻的目标投掷命中减半](page:mechanics/combat#hit-chance)。
+- 别让怪物贴上来才扔：[对相邻的目标投掷命中减半](page:mechanics/combat#accuracy-evasion)。
 - 专精选[{sub.SNIPER}](page:heroes#sniper)：以投掷为主时，[远程无视护甲](page:mechanics/combat#armor)。
-- 专精选[{sub.WARDEN}](page:heroes#warden)：喜欢利用高草时，[踩草得树肤，植物更有用](page:heroes#warden)；开了禁用草药的挑战时收益变少。
+- 专精选[{sub.WARDEN}](page:heroes#warden)：喜欢利用高草时，[踩草得树肤，植物更有用](page:heroes#warden)；开了「{noHerbalism}」挑战时收益变少。

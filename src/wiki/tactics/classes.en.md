@@ -23,7 +23,7 @@
 {advice}
 
 - Wear enemies down with the wand and switch to melee when it is empty: [wands slowly recharge](page:wands).
-- Wait until you are hungry to eat, and pick a moment when a wand is not full: [each wand regains one charge](page:mechanics/hunger#food).
+- Wait until you are hungry to eat, and pick a moment when a wand is not full: [each wand regains one charge](page:heroes#mage).
 - Pick [{sub.BATTLEMAGE}](page:heroes#battlemage) if you will fight with the wand in hand: [melee charges it and adds damage](page:heroes#battlemage).
 - Pick [{sub.WARLOCK}](page:heroes#warlock) if you clear many monsters: [kills heal and ease hunger](page:heroes#warlock); monsters too weak to give experience do not.
 
@@ -53,6 +53,6 @@
 {advice}
 
 - Throw the {items.weapon.missiles.Boomerang} before closing in: [it comes back and can be upgraded](entry:items.weapon.missiles.Boomerang).
-- Do not wait until they are beside you to throw: [accuracy against an adjacent target is halved](page:mechanics/combat#hit-chance).
+- Do not wait until they are beside you to throw: [accuracy against an adjacent target is halved](page:mechanics/combat#accuracy-evasion).
 - Pick [{sub.SNIPER}](page:heroes#sniper) if you mostly throw: [ranged hits ignore armor](page:mechanics/combat#armor).
-- Pick [{sub.WARDEN}](page:heroes#warden) if you like tall grass: [grass gives bark armor and plants help more](page:heroes#warden); less under the no-herbalism challenge.
+- Pick [{sub.WARDEN}](page:heroes#warden) if you like tall grass: [grass gives bark armor and plants help more](page:heroes#warden); less under the “{noHerbalism}” challenge.

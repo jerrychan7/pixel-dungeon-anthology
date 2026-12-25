@@ -11,12 +11,12 @@
 
 {advice}
 
-- Do not count on outrunning {actors.mobs.Crab}: [it is fast](entry:actors.mobs.Crab), so leave it alone while hurt.
+- Do not count on outrunning {actors.mobs.Crab}: [it is fast](entry:actors.mobs.Crab), so leave it alone while you are hurt.
 - Heal up and bring healing to the boss: once {actors.mobs.Goo} moves, [the stairs are flooded](entry:actors.mobs.Goo) and there is no way back. See [bosses](page:tactics/bosses#goo).
 
 **Quest: {actors.mobs.npcs.Ghost}** (one of floors {ghost.floors})
 
-- For the rose, [only monsters on that floor count](entry:actors.mobs.npcs.Ghost); the drop is certain by kill {ghost.kills}.
+- For the rose, kill {actors.mobs.Rat}, {actors.mobs.Gnoll} or {actors.mobs.Crab}: [only kills on that floor count](entry:actors.mobs.npcs.Ghost), and the drop is certain by kill {ghost.kills}.
 - For the rat skull, {actors.mobs.FetidRat} [releases paralytic gas when hit](entry:actors.mobs.FetidRat): attack from range if you can.
 - Against {actors.mobs.CursePersonification}, [it knocks you back a tile](entry:actors.mobs.CursePersonification): keep chasms and traps away from your back.
 
@@ -38,7 +38,7 @@
 - Fight {actors.mobs.Swarm} in a corridor or doorway: [fewer free tiles, fewer places to split into](entry:actors.mobs.Swarm).
 - When {actors.mobs.Skeleton} is low, finish it from a distance if you can: [the blast only reaches adjacent tiles](entry:actors.mobs.Skeleton).
 - Go after a thief with throws or a wand: {actors.mobs.Thief} is as fast as you, and [drops what it stole when it dies](entry:actors.mobs.Thief).
-- Against {actors.mobs.Shaman}, stay out of water and close in: [water makes the zap worse](entry:actors.mobs.Shaman), and adjacent it can only strike.
+- Against {actors.mobs.Shaman}, stay out of water and close in: [water makes the zap worse](entry:actors.mobs.Shaman), and next to you it can only attack in melee.
 - Before entering the arena, [find the key chest](entry:items.keys.IronKey) in the room outside.
 
 **Quest: {actors.mobs.npcs.Wandmaker}** (one of floors {wandmaker.floors})
@@ -86,7 +86,7 @@
 {advice}
 
 - Do not use fire on {actors.mobs.Elemental}: [it is immune](entry:actors.mobs.Elemental).
-- Get next to {actors.mobs.Warlock} quickly: [adjacent it only strikes](entry:actors.mobs.Warlock), which armor reduces.
+- Get next to {actors.mobs.Warlock} quickly: [adjacent it only attacks in melee](entry:actors.mobs.Warlock), which armor reduces.
 - When {actors.mobs.Monk} disarms you, [the weapon lies at your feet](entry:actors.mobs.Monk): picking up and equipping take a turn each. {items.weapon.melee.Knuckles} cannot be knocked away.
 - If {actors.mobs.Elemental} sets you alight, step into water: [it puts the fire out](entry:actors.buffs.Burning).
 - Do not rely on {items.scrolls.ScrollOfTerror} or {items.scrolls.ScrollOfLullaby} against {actors.mobs.Golem}: [it is immune](entry:actors.mobs.Golem).

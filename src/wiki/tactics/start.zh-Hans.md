@@ -10,7 +10,7 @@
 {advice}
 
 - 怪物追过来时，紧挨着关上的门等它：它开门进来的那一下还没看见你，你这一击[一定命中](page:mechanics/combat#surprise)；跑得快的（{actors.mobs.Crab}、{actors.mobs.Bat}）可能先看见你。
-- 看到睡着的怪物，先从远处投掷：[没发现你的怪物不会闪避](page:mechanics/combat#surprise)。不戴{items.rings.RingOfShadows}、也没在飘浮时，走到身边它一定会醒；醒来花它一回合，第一下仍是你先打，只是它能闪避。
+- 看到睡着的怪物，先从远处投掷：[没发现你的怪物不会闪避](page:mechanics/combat#surprise)。不戴{items.rings.RingOfShadows}、也没在飘浮或隐形时，走到身边它一定会醒；醒来花它一回合，第一下仍是你先打，只是它能闪避。
 
 ## 搜索 {#searching}
 
@@ -82,7 +82,7 @@
 
 {rules}
 
-- 读了就能认出来。要选物品的卷轴会让你从背包里挑（[卷轴怎样认出](page:mechanics/identification#scrolls)）。
+- 读了就能认出来。要选物品的卷轴会让你从身上穿戴的和背包里的物品中挑（[卷轴怎样认出](page:mechanics/identification#scrolls)）。
 - {items.scrolls.ScrollOfChallenge}把整层的怪物都引过来；{items.scrolls.ScrollOfTeleportation}把你送到本层别的地方。
 - [失明](entry:actors.buffs.Blindness)时读不了卷轴。
 
@@ -147,10 +147,10 @@
 
 {advice}
 
-- {rooms.CRYPT}的墓先留着，法杖的充能够一只{actors.mobs.Wraith}一发时再开，站在身边空格少的位置：[法杖不掷命中](page:mechanics/combat#attack-order)，近战很难打中它们。
+- 坟墓先留着，法杖的充能够一只{actors.mobs.Wraith}一发时再开，站在身边空格少的位置：[法杖不掷命中](page:mechanics/combat#attack-order)，近战很难打中它们。
 - 翻遗骸前看好最近的门：里面有诅咒物品时[会冒出](page:mechanics/identification#cursed)一只{actors.mobs.Wraith}，退到门外紧挨着门等它，它进门时[必中](page:mechanics/combat#surprise)。
 - 血少时别开宝箱：[可能是宝箱怪](entry:actors.mobs.Mimic)。
-- 没准备好别打{actors.mobs.Statue}：[不打它就不动](entry:actors.mobs.Statue)。
+- 没准备好别打{actors.mobs.Statue}：[不受伤它就不动](entry:actors.mobs.Statue)，但看得见它时读{items.scrolls.ScrollOfTerror}或{items.scrolls.ScrollOfLullaby}也会让它动起来。
 - 血少时别碰{rooms.ALTAR}的火：[它会引来怪物](entry:rooms.ALTAR)。
 
 ## 露珠瓶和上楼 {#dew-vial}
@@ -166,4 +166,4 @@
 {advice}
 
 - 满血时顺路收露珠，快满了就留着：[满瓶才能救命](entry:items.DewVial)。
-- 带不走或暂时不用的东西放原地，需要时再上楼拿：[楼层会保存](page:floors)，只是走楼梯[要花饥饿值](page:mechanics/hunger#other-changes)。
+- 带不走或暂时不用的东西放原地，需要时再上楼拿：楼层会原样保存，只是走楼梯[要花饥饿值](page:mechanics/hunger#other-changes)。

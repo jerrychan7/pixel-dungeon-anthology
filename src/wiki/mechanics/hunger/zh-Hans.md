@@ -24,7 +24,7 @@
 ## 自然恢复 {#regeneration}
 <!-- rules: logic/actors/buffs/Regeneration.ts logic/items/rings/RingOfMending.ts | digest: 18fd78632b19 -->
 
-没有极度饥饿而且生命不满时，每 {regen.interval} 回合恢复一点生命。戴{ringMending}间隔变短，诅咒或负等级的戒指让它变长：
+没有极度饥饿而且生命不满时，每 {regen.interval} 回合恢复一点生命。戴{ringMending}间隔变短，负等级的戒指让它变长：
 
 | 戒指等级 | 几回合恢复一点 |
 |---|---|
@@ -63,14 +63,14 @@
 - {warlock}得到经验时（击杀或喝经验药剂）：饥饿值降 {warlock.energy}，并回复生命（第 {warlock.depth} 层最多 {warlock.heal} 点，层数越深越多）。
 - 上下楼梯：饥饿值涨 {stairs}。
 - 用{pickaxe}挖暗金矿：涨 {pickaxeCost}。
-- 护甲的{metabolism}刻印触发回血时：涨 {metabolismCost}。
+- {metabolism}的刻印触发回血时：涨 {metabolismCost}。
 
 后三项在已经极度饥饿时不再增加，代谢刻印这时也不回血。
 
 ## {ringSatiety} {#ring-of-satiety}
 <!-- rules: logic/actors/buffs/Hunger.ts logic/items/rings/RingOfSatiety.ts | digest: 3fa6d66b7594 -->
 
-每次的增长是 {gain} 减去戒指等级，两枚戒指相加。例如 +{satiety.example} 的戒指每次涨 {satiety.exampleGain}。诅咒或负等级的戒指等级是负数，让人饿得更快。更高的等级照这个算法。下表是不是{rogue}时的情形。
+每次的增长是 {gain} 减去戒指等级，两枚戒指相加。例如 +{satiety.example} 的戒指每次涨 {satiety.exampleGain}。负等级的戒指让人饿得更快。更高的等级照这个算法。下表是不是{rogue}时的情形。
 
 | 戒指等级 | 每次涨 | 第几回合饥饿 | 第几回合极度饥饿 |
 |---|---|---|---|

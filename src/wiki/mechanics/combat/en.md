@@ -7,7 +7,7 @@ Melee and thrown attacks both go like this:
 - Roll the target's armor: how much it blocks this time.
 - Roll the attacker's damage and subtract the blocked amount, down to zero at least.
 - The attacker's extras: weapon enchantment, the {gladiator}'s combo damage, the {battlemageName}'s wand charges and so on.
-- The target's effects: extra damage from a surprise attack; when the hero is hit, {ringThorns}, {earthroot} and the armor glyph.
+- The target's effects: the {assassinName}'s extra damage to a monster that has not noticed them; when the hero is hit, {ringThorns}, {earthroot} and the armor glyph.
 - Resistance or immunity to this source reduces the damage, then health is lost.
 
 Wands do not roll to hit, and armor does not reduce them.
@@ -37,7 +37,7 @@ The chances to hit and be hit for each monster are on the [monster page](page:mo
 ## Surprise attacks {#surprise}
 <!-- rules: logic/actors/mobs/Mob.ts logic/actors/mobs/AiState.ts logic/actors/buffs/Paralysis.ts logic/actors/buffs/Frost.ts logic/actors/mobs/Mimic.ts logic/actors/mobs/Wraith.ts logic/actors/mobs/Yog.ts logic/actors/mobs/Swarm.ts logic/actors/mobs/Thief.ts logic/actors/mobs/Bandit.ts | digest: 8fa376bac8e5 -->
 
-If a monster had not noticed you on its last turn, its evasion counts as zero and you always hit. This covers sleeping monsters, monsters that could not see you behind a door or a corner, and attacks made under {invisibility}. Being hit does not make it notice you at once: it has to get its turn first. A monster under {paralysis} or {frost} also has zero evasion. The {mimic} and the {wraith} notice you as soon as they appear.
+If a monster had not noticed you on its last turn, its evasion counts as zero and you always hit. This covers sleeping monsters, monsters that could not see you behind a door or a corner, and attacks made while you are {invisibility}. Being hit does not make it notice you at once: it has to get its turn first. A monster that is {paralysis} or {frost} also has zero evasion. The {mimic} and the {wraith} notice you as soon as they appear.
 
 The {assassinName} deals extra damage to a monster that has not noticed them. The damage here means what is left after armor and the attacker's extras. The extra is a number from one up to one less than that damage, for example {assassin.extra} on {assassin.damage} damage; on very small damage it is {assassin.small}, also when armor blocked everything. These do not take the extra: {exempt}.
 
@@ -51,10 +51,10 @@ A level one hero has {hero.accuracy} accuracy and {hero.evasion} evasion, and ga
 First add: a {rogue} wearing armor with strength to spare gets {rogueEvasion} evasion for each extra point. Then multiply by the following and round down:
 
 - Each level of the {ringAccuracy}: accuracy {ring.accuracy}. Each level of the {ringEvasion}: evasion {ring.evasion}. Levels compound, for example a +{ex.ringLevel} ring of accuracy is {ex.ringTwice}.
-- Each weapon's own accuracy is on the [weapon page](page:weapons). A weapon balanced for accuracy with a {weightstone} gets accuracy {imbue.accuracy} more.
+- Each weapon's own accuracy is on the [weapon page](page:weapons). On a weapon balanced for accuracy with a {weightstone}, accuracy is multiplied once more: {imbue.accuracy}.
 - Throwing at an adjacent enemy: accuracy {adjacentThrow}.
 - When the {warrior} throws, the strength requirement counts as {warrior.throw} higher for accuracy. When the {huntress} throws, it counts as {huntress.throw} lower for accuracy and speed.
-- Under {paralysis}: evasion {paralysed}.
+- While you are {paralysis}: evasion {paralysed}.
 - A {freerunnerName} who is not starving, is strong enough for the worn armor and is in the middle of an action such as moving: evasion {freerunner.evasion}.
 
 Worked examples:
@@ -82,7 +82,7 @@ Armor does not block damage that is not a hit: gases, burning, poison, hunger an
 - With a weapon: between the weapon's minimum and maximum, middle values more often than the ends. See the [weapon page](page:weapons).
 - With more strength than the weapon needs, add a number from zero to the spare points. The {huntress} gets this only when throwing, other classes only in melee.
 - Under {fury}, the rolled damage is {fury.factor} (rounded down), and armor is subtracted afterwards. For example, rolling {ex.rolled} against {ex.blocked} blocked deals {ex.plain} normally and {ex.furious} under fury. A {berserkerName} enters it after losing health for any reason and being left with {fury.health} of maximum health or less; it ends when health is above that again.
-- A {battlemageName} hitting with a wand adds the wand's current charges. When the hit deals damage and the wand is not full, one charge is restored first; a full wand loses extra durability instead. For example a {missileWand} with {mage.charges} charges adds {mage.extra}.
+- A {battlemageName} hitting with a wand adds the wand's current charges. When the hit deals damage and the wand is not full, one charge is restored first; a full wand loses extra durability instead. For example a full {missileWand} with {mage.charges} charges adds {mage.extra}.
 - A {gladiator} hitting repeatedly with a melee weapon deals extra damage: see the combo table below.
 
 ### Combo table {#combo}
@@ -129,9 +129,9 @@ An attack takes the weapon's own time (one turn unarmed, see the [weapon page](p
 - A weapon balanced for speed: {imbue.speed}.
 - For a {berserkerName} with at least {berserker.from} characters in the eight tiles around, each of them takes {berserker.share} off the melee attack time, friend or foe. With two the time is {berserker.two}, with all eight tiles taken {berserker.eight}.
 - Each level of the {ringHaste} makes everything you do {ring.haste} as fast.
-- Under {slowName} the time is multiplied by (1 + turns left ÷ {slow.divisor}): {slow.factor} with {slow.turns} turns left, {slow.halfFactor} with {slow.half}.
+- While you are {slowName} the time is multiplied by (1 + turns left ÷ {slow.divisor}): {slow.factor} with {slow.turns} turns left, {slow.halfFactor} with {slow.half}.
 - A thrown hit by a {sniper} or a {battlemageName} marks the target; the next throw at it takes {sniperMark} the time. The mark lasts only {markLasts} the weapon’s usual attack time, so throw again at once.
 
 For example a {spear} takes {ex.spear.fit} turns per hit with enough strength and {ex.spear.short} one point short.
 
-{crippleName} only affects walking (time {cripple}), not attacking. A {freerunnerName} who is not starving and is strong enough for the worn armor runs at {freerunner.speed} speed.
+Being {crippleName} only affects walking (time {cripple}), not attacking. A {freerunnerName} who is not starving and is strong enough for the worn armor runs at {freerunner.speed} speed.

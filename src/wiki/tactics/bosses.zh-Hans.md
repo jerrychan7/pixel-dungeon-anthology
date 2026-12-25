@@ -22,7 +22,7 @@
 
 {advice}
 
-- 它睡着时从远处先投掷：[没发现你就不会闪避](page:mechanics/combat#surprise)。不戴{items.rings.RingOfShadows}、也没在飘浮时，走到身边一定惊醒它。
+- 它睡着时从远处先投掷：[没发现你就不会闪避](page:mechanics/combat#surprise)。不戴{items.rings.RingOfShadows}、也没在飘浮或隐形时，走到身边一定惊醒它。
 - 看到“!!!”就退到离它至少 {goo.away} 格：[它一挪步蓄力就取消](entry:actors.mobs.Goo)。退不到这么远就留下继续打。
 - 把它引到干地上打：[在水里会回血](entry:actors.mobs.Goo)。
 - 淤泥不会自己消失，踩进水里[洗掉](entry:actors.buffs.Ooze)，再带它离开水。
@@ -37,7 +37,7 @@
 {rules}
 
 - 只要和你之间直线无阻，任何距离都能打你；看得见你却打不到时瞬移。
-- 阶段：从第 {tengu.attacks} 次出手起，挨着你时改为跳走，同时可能把场地里的地面变成看得见的毒镖陷阱。靠墙一圈不会变。
+- 阶段：从第 {tengu.attacks} 次出手起，挨着你时改为瞬移走，然后重新数起。每次瞬移都可能把场地里的地面变成看得见的毒镖陷阱。靠墙一圈不会变。
 - 进竞技场的门是锁的，{items.keys.IronKey}在门外房间的宝箱里。
 
 {advice}

@@ -8,7 +8,7 @@ Every hero has a hunger value. It starts at zero, rises by {gain} every {interva
 | Hungry | {hungry} | {hungryAfter} | {rogue.hungry} |
 | Starving | {starving} | {starvingAfter} | {rogue.starving} |
 
-For the {rogue} it rises only every {rogue.interval} turns. The table shows the turn on which a new hero reaches each stage. The first rise is on turn zero; counting again after eating down to zero takes at most one interval longer. Under {shadows} (standing in the light of the {garden} with no enemy in sight) the interval is {shadows.interval} turns instead of {interval} ({rogue}: {shadows.rogue}).
+For the {rogue} it rises only every {rogue.interval} turns. The table shows the turn on which a new hero reaches each stage. The first rise is on turn zero; counting again after eating down to zero takes at most one interval longer. While you are {shadows} (standing in the light of the {garden} with no enemy in sight) the interval is {shadows.interval} turns instead of {interval} ({rogue}: {shadows.rogue}).
 
 ## What each stage does {#stages}
 <!-- rules: logic/actors/buffs/Hunger.ts logic/actors/buffs/Regeneration.ts logic/actors/hero/Hero.ts | digest: 7bb1728ccb21 -->
@@ -17,14 +17,14 @@ For the {rogue} it rises only every {rogue.interval} turns. The table shows the 
 
 **Starving**:
 
-- Every {interval} turns ({rogue}: {rogue.interval}) there is a {starve.chance} chance to lose {starve.damage} health, which also interrupts what you are doing. You can starve to death. The one exception: it does not hurt at one health while under {paralysis}. On average that is one health in about {starve.average} turns (slower for the {rogue}).
+- Every {interval} turns ({rogue}: {rogue.interval}) there is a {starve.chance} chance to lose {starve.damage} health, which also interrupts what you are doing. You can starve to death. The one exception: it does not hurt while you are {paralysis} and have only one health left. On average that is one health in about {starve.average} turns (slower for the {rogue}).
 - Health no longer regenerates, and resting until healthy stops.
 - The {freerunner}'s evasion and speed bonuses are lost.
 
 ## Regeneration {#regeneration}
 <!-- rules: logic/actors/buffs/Regeneration.ts logic/items/rings/RingOfMending.ts | digest: 18fd78632b19 -->
 
-While not starving and below full health, you regain one health every {regen.interval} turns. The {ringMending} shortens the interval; a cursed or degraded one lengthens it:
+While not starving and below full health, you regain one health every {regen.interval} turns. The {ringMending} shortens the interval; one with a negative level lengthens it:
 
 | Ring level | Turns per health point |
 |---|---|
@@ -70,7 +70,7 @@ The last three add nothing once you are starving, and the glyph does not heal th
 ## {ringSatiety} {#ring-of-satiety}
 <!-- rules: logic/actors/buffs/Hunger.ts logic/items/rings/RingOfSatiety.ts | digest: 3fa6d66b7594 -->
 
-Each rise is {gain} minus the ring level, and two rings add up. For example a +{satiety.example} ring makes each rise {satiety.exampleGain}. A cursed or degraded ring has a negative level and makes you hungry faster. Higher levels follow the same rule. The table is for heroes other than the {rogue}.
+Each rise is {gain} minus the ring level, and two rings add up. For example a +{satiety.example} ring makes each rise {satiety.exampleGain}. A ring with a negative level makes you hungry faster. Higher levels follow the same rule. The table is for heroes other than the {rogue}.
 
 | Ring level | Rise each time | Hungry on turn | Starving on turn |
 |---|---|---|---|
@@ -91,4 +91,4 @@ Each rise is {gain} minus the ring level, and two rings add up. For example a +{
 - Storage rooms and pit rooms may hold more food.
 - The shops on floors {shops.all} sell the {overpriced.name}, {shops.rations} each; all their goods are on the [floor page](page:floors). {shopFloor21}
 - Some monsters drop food: see the [monster page](page:monsters).
-- With the "{noFood}" challenge, food that would appear on the floor turns into gold.
+- With the "{noFood}" challenge, food that would lie on the ground turns into gold.

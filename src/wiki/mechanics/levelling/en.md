@@ -45,7 +45,7 @@ Reading the {tomeItem} gives a subclass; {tengu} on floor {tome.depth} drops it.
 
 Other ways to add a level:
 
-- After the quest, the {blacksmith} reforges once: give two identical items, both identified, neither cursed nor below level zero. The better one gets an upgrade and the other is destroyed.
+- After the quest, the {blacksmith} reforges once: give two items of the same kind, both identified, neither cursed nor below level zero. The one with the higher level gets an upgrade and the other is destroyed.
 - An upgraded {shortSword} can be reforged away: it is used up and another melee weapon (not the {boomerang}) gets an upgrade. This takes {reforge.turns} turns.
 - A wand can be merged when you carry more than one of its kind. No quest or identification is needed. The wand you merge from disappears; the one you pick stays, one level above the higher of the two. This takes {merge.turns} turns. The level of the result is shown only if both levels were known.
 - An upgraded {magicMissile} can be disenchanted: it disappears and another wand you pick gets an upgrade. This takes {disenchant.turns} turns.
@@ -71,5 +71,5 @@ A cursed weapon, armor or ring cannot be taken off once equipped. Ways to lift t
 
 - Read a {removeCurse}. It works on everything you wear and on the items in your backpack, but not on items inside other bags.
 - Upgrade the item. Every upgrade removes its curse: {upgradeScroll}, a {shortSword} reforge, a merge, or disenchanting a {magicMissile}.
-- Use an {enchantScroll} on a melee weapon, the {boomerang} or armor.
+- Use a {enchantScroll} on a melee weapon, the {boomerang} or armor.
 - Drink from the {wellOfHealth}, or be revived by an {ankh}: both free everything you wear.
