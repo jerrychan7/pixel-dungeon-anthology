@@ -2,6 +2,7 @@
 // 它们是函数，不是组件：常常直接填进草稿的占位符，写成 { n: range(1, 3) }。
 
 import type { JSX } from '@solidjs/web';
+import type { Range } from '../core/types';
 
 /** 从右往左的页面里也从左往右排：数值、+1、12/20。 */
 export function ltr(value: string | number): JSX.Element {
@@ -16,6 +17,16 @@ function trim(value: number, digits: number): string {
 /** 一个数或者一个范围。两端相同时只写一个数。 */
 export function range(min: number, max: number): JSX.Element {
   return ltr(min === max ? trim(min, 2) : `${trim(min, 2)}–${trim(max, 2)}`);
+}
+
+/** 取数结果里的一个范围，两端相同时只写一个数。 */
+export function span({ min, max }: Range): JSX.Element {
+  return range(min, max);
+}
+
+/** 强化等级这类带正负号的数：+3、0、-1。 */
+export function signed(value: number): JSX.Element {
+  return ltr(value > 0 ? `+${value}` : value);
 }
 
 /** 0 到 1 之间的概率写成百分数。不是零但舍入成零的写 <0.1%。 */

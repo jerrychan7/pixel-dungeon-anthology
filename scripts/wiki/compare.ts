@@ -4,7 +4,7 @@
 //   pnpm run wiki:compare save <目录>              生成全部语言的全部页面，存到目录里（要在仓库外面）
 //   pnpm run wiki:compare <目录>                   再生成一遍，和存下的比；有不同时退出码是 1
 //   pnpm run wiki:compare <目录> --page potions,scrolls --lang en,ar   只比这些页面、这些语言
-//   加 --all                                      列出每一处不同，不写时每页最多 3 处、一共最多 20 页
+//   加 --all                                      列出每一处不同。不写时同一页的几种语言只列第一种的，每页最多 3 处
 //
 // 取数用各分类存下的 data.txt，不重新取。存下的目录里有各语言的词条和大图的坐标表，比较时用存下的那份，
 // 所以只反映写页面的代码、草稿和 data.txt 的改动。
@@ -142,6 +142,26 @@ function report(path: string, before: string, after: string): string[] {
       ];
 }
 
+// 路径里去掉语言一段：同一页的几种语言常常是同一处改动。
+const withoutLanguage = (path: string): string =>
+  LANGUAGE_CODES.reduce((text, code) => text.replace(`/${code}/`, '/'), path);
+
+function print(reports: readonly (readonly string[])[]): void {
+  if (values.all) {
+    console.log(reports.flat().join('\n'));
+    return;
+  }
+  const groups = Map.groupBy(reports, ([first = '']) =>
+    withoutLanguage(first.split('：')[0] ?? ''),
+  );
+  for (const [lines = [], ...rest] of groups.values()) {
+    console.log(lines.join('\n'));
+    if (rest.length > 0) {
+      console.log(`  这一页另有 ${rest.length} 种语言也不同，加 --all 列出`);
+    }
+  }
+}
+
 async function compare(directory: string): Promise<boolean> {
   // 存这个文件的是上面的 save。
   // oxlint-disable-next-line typescript/no-unsafe-type-assertion
@@ -167,9 +187,7 @@ async function compare(directory: string): Promise<boolean> {
   if (problems.length > 0) {
     reports.push(['链接等检查报的问题：', ...problems]);
   }
-  for (const lines of values.all ? reports : reports.slice(0, 20)) {
-    console.log(lines.join('\n'));
-  }
+  print(reports);
   console.log(
     reports.length === 0
       ? `${files.size} 个文件全部相同，比较用了 ${seconds(from)}。`

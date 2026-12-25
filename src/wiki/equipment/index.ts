@@ -1,8 +1,9 @@
 import { defineCategory } from '../core/category';
+import { Armor } from './Armor';
 import { collect } from './collect';
 import { draft } from './draft';
-import { render } from './render';
 import { sites } from './sites';
+import { Weapons } from './Weapons';
 
 export const equipment = defineCategory({
   name: 'equipment',
@@ -12,5 +13,5 @@ export const equipment = defineCategory({
   sites,
   collect,
   shared: ({ buffSources }) => ({ buffSources }),
-  render,
+  render: (page, data) => (page === 'weapons' ? Weapons({ data }) : Armor({ data })),
 });

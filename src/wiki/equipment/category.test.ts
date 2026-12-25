@@ -10,7 +10,6 @@ import { collect } from './collect';
 import { equipment } from '.';
 import { MELEE_IDS, MISSILE_IDS } from './collect';
 import { draft } from './draft';
-import { render } from './render';
 
 testCategory(equipment);
 
@@ -66,7 +65,7 @@ describe('武器页的总表', () => {
     drafts: new Map([['equipment', draft]]),
     atlas: TEST_ATLAS,
   });
-  const html = String(render('weapons', data, ctx));
+  const html = equipment.restore(data).render('weapons', ctx);
   const [top = ''] = /<details class="overview"[\s\S]*?<\/details>/.exec(html) ?? [];
   const row = (id: string): string[] =>
     cellsOf(rowsOf(top).find((one) => one.includes(`href="#${anchorOf(id).anchor}"`)) ?? '');
