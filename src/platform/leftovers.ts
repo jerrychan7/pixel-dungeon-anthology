@@ -84,11 +84,14 @@ function shaped(data: unknown): Leftover | null {
   if (
     typeof data !== 'object' ||
     data === null ||
-    !('stamp' in data && 'base' in data && 'full' in data && 'files' in data)
+    !('stamp' in data && 'base' in data && 'files' in data)
   ) {
     return null;
   }
-  const { stamp, base, full, files } = data;
+  const { stamp, base, files } = data;
+  // 提交 5266aa03 和 fbe89531 之间的代码写的备份没有 full。当作只有一部分文件：空数据库不并它、也不删，
+  // 其余情况的处理和当时一样。
+  const full = 'full' in data ? data.full : false;
   if (!isStamp(stamp) || !(base === null || isStamp(base))) {
     return null;
   }

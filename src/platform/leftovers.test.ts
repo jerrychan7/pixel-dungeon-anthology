@@ -67,3 +67,14 @@ test.each(['null', '{"stamp":1}', '{"stamp":{"session":"a","seq":1},"base":null}
     expect(oneBackup(text).read()).toEqual({ found: [], unfinished: [], unknown: true });
   },
 );
+
+test('早期写法的备份没有 full：当作只有一部分文件，不当作新版本', () => {
+  const stamp = { session: 'a', seq: 1 };
+  const read = oneBackup(
+    JSON.stringify({ stamp, base: null, files: [['warrior.dat', '1']] }),
+  ).read();
+  expect(read.unknown).toBe(false);
+  expect(read.found.map(({ leftover }) => leftover)).toEqual([
+    { stamp, base: null, full: false, files: new Map([['warrior.dat', '1']]) },
+  ]);
+});

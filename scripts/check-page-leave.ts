@@ -95,7 +95,32 @@ async function rest(page: Page, count: number): Promise<void> {
   for (let n = 0; n < count; n += 1) {
     await page.locator('.pd-tool').first().click();
     await sleep(300);
+    await turnDone(page);
   }
+}
+
+// 回合要跟着画面走：没有新的一帧，或者旁边怪物的攻击动画没放完时，固定等一段时间以后这一回合还没走完，
+// 存档里少一回合。先等两帧，让按钮变得不能点；再等它能点。
+async function turnDone(page: Page): Promise<void> {
+  await page.evaluate(
+    () =>
+      new Promise<void>((done, fail) => {
+        const timer = setTimeout(() => {
+          fail(new Error('一分钟没有两帧画面。'));
+        }, 60_000);
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            clearTimeout(timer);
+            done();
+          });
+        });
+      }),
+  );
+  await page.waitForFunction(
+    () => document.querySelector('.pd-tool')?.getAttribute('aria-disabled') === null,
+    undefined,
+    { timeout: 60_000 },
+  );
 }
 
 // 不离开页面，让游戏像切到后台那样存一次档。

@@ -108,6 +108,15 @@ async function loadLook(
   await waitFonts();
 }
 
+// NewerSave 用的载入。玩的途中发现的新版本存档，图片和字体早已载过。
+function loadStartupLook(
+  phase: StartupState['phase'],
+  images: ImageStore<ImageBitmap>,
+  loadLanguage: () => Promise<unknown>,
+): Promise<void> {
+  return phase === 'newer' ? loadLook(images, () => {}, loadLanguage) : Promise.resolve();
+}
+
 // 写不进去时提示玩家，参数是 null 表示以前没写成功的内容已经写进去了；发现存档是新版本写的时换成
 // NewerSave。
 function watchSaves(
@@ -213,15 +222,7 @@ export default function App() {
     });
   };
   onSettled(begin);
-  // 玩的途中发现的新版本存档，图片和字体早已载过。
-  const loadNewerLook = () =>
-    state().phase === 'newer'
-      ? loadLook(
-          images,
-          () => {},
-          () => languageFailure.load(),
-        )
-      : Promise.resolve();
+  const loadNewerLook = () => loadStartupLook(state().phase, images, () => languageFailure.load());
 
   const spoken = useSpoken();
 
