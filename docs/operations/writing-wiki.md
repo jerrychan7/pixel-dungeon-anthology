@@ -110,7 +110,7 @@
 
 页面怎样写见[用组件写页面](#用组件写页面)。游戏说明里的 `_强调_` 在生成页面时统一换成强调，分类不用处理。
 
-版面（J）：页首目录是外壳收到的 `contents`，每项 `{ anchor, title, level }`，按页面次序；`title` 是纯文字，`level` 2 是顶层，3 是条目里或下一级的小标题。网站首页的地址是 `siteHomeUrl`，浏览器脚本写在 `layout/client.ts`（打成 `assets/wiki-client.js`）。样式表里不用图片；页面里的图用 `<Sprite>` 从游戏的大图上切，见[页面里的图](../architecture/wiki.md#页面里的图)。标题字体写 `url(../fonts/wiki-title-编号.woff2)`，编号是 `src/shared/pixel-font.ts` 的语言编号和英文的 `en`。
+版面（J）：页首目录是外壳收到的 `contents`，每项 `{ anchor, title, level }`，按页面次序；`title` 是纯文字，`level` 2 是顶层，3 是条目里或下一级的小标题。网站首页的地址是 `siteHomeUrl`，浏览器脚本写在 `layout/client.ts`（打成 `assets/wiki-client.js`）。样式在 `layout/style/`，见[三种外观](../architecture/wiki-looks.md#样式表)；页面里的图用 `<Sprite>` 从游戏的大图上切，见[页面里的图](../architecture/wiki.md#页面里的图)。标题字体写 `url(../fonts/wiki-title-编号.woff2)`，编号是 `src/shared/pixel-font.ts` 的语言编号和英文的 `en`。
 
 草稿每条写中文和英文。随数量变的写法写成 `{ one, other }`，按占位符 `{n}` 或 `{count}` 的数选。给别的分类显示的句子用 `TextRef`，占位符的值写在它的 `params` 里（数、范围，或 `{ entry: 编号 }`）。
 讲规则的句子带 `rules: { files, digest }`，`files` 从 `src/` 起，摘要用 `pnpm run wiki digest <文件…>` 算。句子里不写数字，数字用 `{名字}` 占位，从取数结果填。多个分类都要的标签在 `core/draft.ts`，用 `ctx.common(键)`。
@@ -150,17 +150,17 @@ function Luck(props: { rows: Data['luck'] }) {
 | 写什么 | 用什么 |
 |---|---|
 | 一个条目 | `<Entry id="条目编号">正文</Entry>` |
-| 不是条目的一节，带框和标题 | `<Section anchor="锚点" title={标题}>正文</Section>` |
+| 不是条目的一节，带标题 | `<Section anchor="锚点" title={标题}>正文</Section>` |
 | 小标题 | `<Heading anchor="锚点" depth={1}>`，两个参数都可以不写。条目里是 h3，条目外是 h2，`depth` 每加一再低一级 |
 | 页首收起的通用规则 | `<Rules title={标题}>正文</Rules>` |
 | 指到条目、指到一页的链接 | `<EntryLink id="条目编号" />`、`<PageLink page="页面名" anchor="锚点" />`，不写内容时用名字 |
-| 条目开头的图和游戏里的说明 | `<ItemIntro id="条目编号" />`、`<MobIntro id="条目编号" />`。说明不是 `desc()`、`description()` 时写在内容里：`<ItemIntro id={id}>{item.info()}</ItemIntro>`。图或名字特别时用 `<Intro picture={图}>说明</Intro>`；只有说明时用 `<Description>` |
-| 条目的几项数值，左边名称、右边值，没有表头 | `<Facts rows={[[名称, 值], …]} />` |
+| 条目开头的图和游戏里的说明 | `<ItemIntro id="条目编号" />`、`<MobIntro id="条目编号" />`。说明不是 `desc()`、`description()` 时写在内容里：`<ItemIntro id={id}>{item.info()}</ItemIntro>`。图特别时用 `<Intro picture={图块}>说明</Intro>`，`picture` 是哪一块图（`SpriteRef`，例如 `itemSprite(…)`、`mobPicture(编号)`），不是组件；只有说明时用 `<Description>` |
+| 条目的几项数值，左边名称、右边值，没有表头 | `<Facts rows={[[名称, 值], …]} />`，紧跟在上一行那几个组件后面，见[条目怎样排](#条目怎样排) |
 | 有表头的表格 | `<Table head={[…]} rows={[[…], …]} />` |
 | 列表 | `<List items={[…]} />` |
 | 别处的图 | `<ItemSprite id="条目编号" name="名字" />`、`<MobSprite …>`，别的图用 `<Sprite of={图块} name="名字" />`。旁边已经写着名字时不给 `name` |
 | 页首总表 | `<Overview tables={[…]} />`，每行给条目编号、图和各格 |
-| 机制说明 | `<Markdown source={…} values={…} tables={{ 名字: 表 }} />` |
+| 机制说明、打法 | `<Markdown source={…} values={…} tables={{ 名字: 表 }} />`。正文分栏写规则和建议时加 `asides`，见[打法页](../architecture/wiki.md#打法页) |
 | 数值 | 函数 `ltr`、`range`、`span`、`signed`、`times`（×1.5）、`percent`；抽样得到的概率用 `wholePercent`，两个概率写成一段用 `percentRange`；“3 回合”用 `<Turns n={3} />` |
 | 连着的层数写成 1–3、6 | `core/floor-spans.ts` 的 `floorSpans(层数)` |
 | 物品由谁掉落 | `<DroppedBy id="条目编号" />` |
@@ -169,7 +169,44 @@ function Luck(props: { rows: Data['luck'] }) {
 | 冒号、分号、括号 | `marksOf(ctx.language)` 的 `colon`、`semicolon`、`brackets` |
 | 按编号取一项，取不到就抛错 | `core/must.ts` 的 `must(值)` |
 
-一个条目由名字、说明、图和数值、其余几块组成，换外观时这四块要分开排。所以游戏里的说明、条目的图和没有表头的数值只用上面的 `ItemIntro` 这类组件和 `Facts` 写，不直接写 `<p>` 和 `<Sprite>`；wiki 自己写的话才用 `<p>`。
+### 条目怎样排
+
+[三种外观](../architecture/wiki-looks.md)把条目的几块放在不同的地方，靠下面的次序和组件认出它们。`<Entry>` 里从上到下是：
+
+1. `ItemIntro`、`MobIntro`、`Intro` 或 `Description`：图和游戏里的说明。
+2. `Facts`：这个条目的几项数值。一个条目最多一个，**紧跟在第 1 块后面**，中间不插别的东西。走进地牢把它和图一起放到右边，隔开了就留在正文里。
+3. 其余：wiki 自己写的句子、列表、小标题、有表头的表格。
+
+- 游戏里的说明、条目的图和没有表头的数值只用上面这几个组件写，不直接写 `<p>` 和 `<Sprite>`；wiki 自己写的话才用 `<p>`。
+- 一项数值是「名称和一个值」：名称是现成的标签，值是数、范围、百分数、是否、一两个链接。要用一句话才说得清的（带条件、带原因、几种情形分开说）留作句子。
+- 值太长时 `Facts` 让它自己占一行，不用另外处理。
+- 名称放进 `Facts` 以后不带冒号。原来写在 `<p>` 里的那一行整个去掉，不要两处都写。
+- 一项没有值的（概率是零、不出售）不进 `rows`，不写「无」。全部没有时不写 `<Facts>`：`rows.length > 0 && <Facts rows={rows} />`。
+- 几个条目都一样、已经写在页首通用规则里的数，不在每个条目里重复。
+
+武器（`equipment/Weapons.tsx`）、怪物（`monsters/Monsters.tsx`）、首领（`bosses-characters/BossPage.tsx`）是照这个次序写的例子。
+
+各分类里还是句子、可以改成 `Facts` 的数值：
+
+| 分类 | 改什么 | 不动什么 |
+|---|---|---|
+| `misc-items` | `ItemEntry` 里在 `<ItemIntro>` 后面加 `Facts`：卖价（`Sourcing` 里手拼的那一行）、恢复的生命（`restores`）、每层捡到的概率（`PickupLine` 的内容，名称用 `pickupTitle`） | 种子的价钱和概率写在页首，条目里仍不写。`DropLine` 带条件，留作句子。`ShopTable` 是有表头的表 |
+| `wands-rings` | `Wands.tsx`：随机出现的比例（`share`）。`parts.tsx` 的 `FoundSentence`：改成给出一行 `[名称, 值]`，由法杖和戒指的条目放进 `Facts` | 掉落来源列表 `DroppedBy` |
+| `potions-scrolls` | 卖价、商店价（`PriceLine` 拆成两行，要新写两个标签，不再用 `prices`、`pricesUnsold` 两句）、随机抽到的概率（`Sources` 开头的 `randomChance`，同样要一个标签） | 页首通用规则里的 `PriceLine` 跟着改成 `Facts`。升级卷轴、力量药剂的数量表，酿造、泉、祭坛的句子。药剂图的外观每局随机，条目仍没有图 |
+| `enchantments` | 条目开头加 `Facts`：随机抽到的比例、发光颜色，两样现在只在页首总表里，总表照旧。友爱刻印和反熵刻印（`ArmorGlyphs.tsx`）现有的两张 `Facts` 并进开头这一张 | 各强化等级的表、触发条件的句子 |
+| `levels` | `Floors.tsx`：开局怪物数（`startCount`）、视野（`view`）。这两句改成标签和值 | 楼层没有图，也没有游戏里的说明，`Facts` 写在 `<Entry>` 的最前面。房间没有要改的 |
+| `effects` | 树肤的强度和减伤、残废的速度、狂怒的伤害这类「一个状态一两个固定的数」 | 随等级、生命变的表；要说明何时发生的句子 |
+| `heroes`、`badges`、`bosses-characters` 的角色页 | 没有要改的 | |
+
+改的步骤：
+
+1. 只改自己分类的目录。标签先找 `core/draft.ts` 里现成的（`price`、`chance`、`pickupTitle` 等），没有时写进本分类的 `draft.ts`，中英文都写，只写名称，不带冒号和数。去掉不再用的草稿。
+2. `pnpm run wiki:compare --page 页面名 --lang en,zh-Hans,ar` 看差异。应当只有：句子换成 `<table class="facts">` 里的行，其余一处不变。锚点、链接、小标题的级别不应当变。
+3. 改对应的测试：从 `Facts` 里取数用 `rowsOf`、`cellsOf`。不要删掉断言。
+4. `pnpm exec vitest run --project node src/wiki/分类 src/wiki/layout`、`pnpm run typecheck`、`pnpm run lint`。
+5. `pnpm run wiki 分类` 生成页面，三种外观、宽 390 和 1280 像素各看一眼：数值在图旁边或紧跟说明，名称和值没有挤成一团。
+
+### 有意不一样的几处
 
 几处写法各分类不一样，是有意留着的，改的时候不要顺手统一：
 
@@ -177,7 +214,7 @@ function Luck(props: { rows: Data['luck'] }) {
 - `signed` 的负号平常是连字符。鉴定页和升级页用 −，写 `signed(数, '\u2212')`。
 - 状态页的回合数套着从左往右的标记，写 `<Turns n={ltr(数)} />`，别的页直接写 `<Turns n={数} />`。
 
-规则：
+### 规则
 
 - **名字。** 组件写成大写开头的名词，说清它显示什么，例如 `Sources`、`LevelTable`。只在一个分类里用的组件放在那个分类的目录里；三个分类以上写法相同时才放进 `components/`，由派任务的代理安排。
 - **参数。** 写成 `props.rows`，不在参数列表里解构，和游戏里一样。`children` 只能读一次，读一次就算一遍里面的组件：写 `props.children !== undefined && <div>{props.children}</div>` 会算两遍，里面有带锚点的小标题时报“锚点用了两次”。要判断有没有内容时，先 `const text = props.children`，再用 `text`；里面可能有小标题的不能这样提前取，改成由调用的地方决定写不写。
