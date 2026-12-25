@@ -1,11 +1,11 @@
-// 条目里“每层捡到的概率”那一行：把各层的数归成一两句话。
+// 条目里“每层捡到的概率”那一项：把各层的数归成一两句话。
 
 import type { JSX } from '@solidjs/web';
 import { floorSpans } from '../core/floor-spans';
 import { joined, marksOf } from '../components/List';
 import { wholePercent } from '../components/numbers';
 import { pickupChance } from '../core/found';
-import { type PageInfo, usePage } from '../core/page-context';
+import type { PageInfo } from '../core/page-context';
 import type { FoundOnFloor } from '../core/types';
 
 interface Floor {
@@ -61,12 +61,11 @@ export function pickupFloors(rows: readonly FoundOnFloor[]): Floor[] {
     .toSorted((a, b) => a.depth - b.depth);
 }
 
-/** 条目里的那一行。一层都捡不到时什么都不写。 */
-export function PickupLine(props: { rows: readonly FoundOnFloor[] }) {
-  const ctx = usePage();
-  const floors = pickupFloors(props.rows);
+/** 条目里“每层捡到的概率”的值。一层都捡不到时没有。 */
+export function pickupValue(ctx: PageInfo, rows: readonly FoundOnFloor[]): JSX.Element | undefined {
+  const floors = pickupFloors(rows);
   if (floors.length === 0) {
-    return false;
+    return undefined;
   }
   const sure = floors.filter((floor) => floor.p === 1);
   const parts = [
@@ -76,12 +75,5 @@ export function PickupLine(props: { rows: readonly FoundOnFloor[] }) {
       floors.filter((floor) => floor.p < 1),
     ),
   ];
-  const { colon, semicolon } = marksOf(ctx.language, true);
-  return (
-    <p>
-      {ctx.common('pickupTitle')}
-      {colon}
-      {joined(parts, semicolon)}
-    </p>
-  );
+  return joined(parts, marksOf(ctx.language, true).semicolon);
 }

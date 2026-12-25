@@ -7,14 +7,14 @@ import { EntryLink } from '../components/links';
 import { EntryLinks, marksOf } from '../components/List';
 import { percent, range } from '../components/numbers';
 import { Entry as EntrySection } from '../components/sections';
-import { Table } from '../components/Table';
+import { Facts, Table } from '../components/Table';
 import { itemOf } from '../core/game';
 import { plainText } from '../core/markup';
 import { type PageInfo, usePage } from '../core/page-context';
 import type { collect, Entry } from './collect';
 import { EntryTables, Holds } from './EntryTables';
 import { draft } from './draft';
-import { PickupLine } from './found';
+import { pickupValue } from './found';
 import { isSeed, names, params } from './words';
 
 export type Data = ReturnType<typeof collect>;
@@ -146,11 +146,8 @@ function DropLine(props: { id: string }) {
 function Sourcing(props: { id: string; entry: Entry; data: Data }) {
   const ctx = usePage();
   const { id, entry, data } = props;
-  const { colon } = marksOf(ctx.language, true);
   const startsWithAll =
     entry.startsWith.length === Object.keys(HeroClass).filter((k) => /^[A-Z]+$/.test(k)).length;
-  // 露珠瓶和护符在哪几层已经写在句子里；种子的写在页首。
-  const showsPickup = !isSeed(id) && id !== 'items.DewVial' && id !== 'items.Amulet';
   return (
     <>
       {entry.perFloor !== undefined && (
@@ -166,21 +163,35 @@ function Sourcing(props: { id: string; entry: Entry; data: Data }) {
         </p>
       )}
       {startsWithAll && <p>{ctx.text('startsWith')}</p>}
-      {entry.price > 0 && !isSeed(id) && (
-        <p>
-          {ctx.common('price')}
-          {colon}
-          {entry.price}
-        </p>
-      )}
       <ShopTable rows={entry.shop} />
       <DropLine id={id} />
-      {showsPickup && <PickupLine rows={ctx.shared.found.filter((row) => row.item === id)} />}
       {id === 'items.Dewdrop' && (
         <p>{ctx.text('grassDew', { ...params(), chance: percent(data.grass.dew) })}</p>
       )}
     </>
   );
+}
+
+// 紧跟在说明后面的几项数值。种子的价钱和概率写在页首。
+function factsOf(ctx: PageInfo, id: string, entry: Entry): [JSX.Element, JSX.Element][] {
+  const rows: [JSX.Element, JSX.Element][] = [];
+  if (entry.price > 0 && !isSeed(id)) {
+    rows.push([ctx.common('price'), entry.price]);
+  }
+  if (entry.restores !== undefined) {
+    rows.push([ctx.text('restores'), entry.restores]);
+  }
+  // 露珠瓶和护符在哪几层已经写在句子里。
+  if (!isSeed(id) && id !== 'items.DewVial' && id !== 'items.Amulet') {
+    const found = pickupValue(
+      ctx,
+      ctx.shared.found.filter((row) => row.item === id),
+    );
+    if (found !== undefined) {
+      rows.push([ctx.common('pickupTitle'), found]);
+    }
+  }
+  return rows;
 }
 
 export function ItemEntry(props: { id: string; data: Data }) {
@@ -195,10 +206,11 @@ export function ItemEntry(props: { id: string; data: Data }) {
   if (id === 'items.Gold') {
     item.setQuantity(0);
   }
+  const rows = factsOf(ctx, id, entry);
   return (
     <EntrySection id={id}>
       <ItemIntro id={id}>{item.info()}</ItemIntro>
-      {entry.restores !== undefined && <p>{ctx.text('restores', { n: entry.restores })}</p>}
+      {rows.length > 0 && <Facts rows={rows} />}
       <Sentences id={id} entry={entry} />
       <Holds entry={entry} />
       <EntryTables entry={entry} />

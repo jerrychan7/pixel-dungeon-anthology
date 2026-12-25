@@ -54,8 +54,8 @@ export const draft = {
     },
   },
   restores: {
-    en: 'Takes away {n} of hunger.',
-    'zh-Hans': '减少 {n} 点饥饿。',
+    en: 'Hunger removed',
+    'zh-Hans': '减少饥饿',
     rules: {
       files: ['logic/items/food/Food.ts', 'logic/actors/buffs/Hunger.ts'],
       digest: 'cd2980b0e829',
