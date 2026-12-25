@@ -38,6 +38,7 @@ export default {
   attackerFrozen: 'Saldırgan: {freeze} etkisi, süre',
   youBurn: 'Sen: {burn} etkisi, süre',
   upTo: 'en fazla {turns}',
+  armorColumn: 'Zırhlar',
   goldPerHit: 'Alınan vuruş başına harcanan altın',
   onAttacker: 'Saldırganda',
   onWearer: 'Giyende',

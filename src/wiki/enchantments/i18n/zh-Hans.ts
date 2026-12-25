@@ -36,6 +36,7 @@ export default {
   attackerFrozen: '攻击者{freeze}的时间',
   youBurn: '你{burn}的时间',
   upTo: '最长 {turns}',
+  armorColumn: '护甲',
   goldPerHit: '每次挨打花的金币',
   onAttacker: '挂在攻击者身上',
   onWearer: '挂在穿戴者身上',

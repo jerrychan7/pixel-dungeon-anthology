@@ -43,6 +43,7 @@ export default {
     ways: 'Birini seç',
   },
   effect: {
+    turns: '{buff} {turns}',
     nothing: 'Başka etki yok',
     upTo: '{buff} etkisi, en fazla {turns}',
     heal: 'Maksimum canının {percent} kadarını yeniler',

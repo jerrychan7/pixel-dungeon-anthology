@@ -19,7 +19,6 @@ export default {
   moveSpeed: '移动速度',
   spare: '多出的力量',
   extraDamage: '每击额外伤害',
-  upTo: '最多 {n}',
   strengthNeed: '力量需求',
   hits: '几次后损坏',
   blocks: '每次减伤',

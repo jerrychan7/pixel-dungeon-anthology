@@ -39,6 +39,7 @@ export default {
   attackerFrozen: 'Нападник: {freeze}, тривалість',
   youBurn: 'Ти: {burn}, тривалість',
   upTo: 'до {turns}',
+  armorColumn: 'Обладунки',
   goldPerHit: 'Золота за кожен удар по тобі',
   onAttacker: 'на нападнику',
   onWearer: 'на власнику',

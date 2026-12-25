@@ -19,7 +19,6 @@ export default {
   moveSpeed: 'Mozgási sebesség',
   spare: 'Fölös erő',
   extraDamage: 'Többletsebzés találatonként',
-  upTo: 'legfeljebb {n}',
   strengthNeed: 'Erőigény',
   hits: 'Találatok a törésig',
   blocks: 'Elnyelt sebzés találatonként',

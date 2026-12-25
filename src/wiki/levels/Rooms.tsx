@@ -120,7 +120,8 @@ function Inside(props: { room: RoomStatistics }) {
   return (
     room.mobs.length > 0 && (
       <p>
-        {ctx.text('creatures')} <EntryLinks ids={room.mobs.map((one) => one.mob)} />{' '}
+        {ctx.text('creatures')} <EntryLinks ids={room.mobs.map((one) => one.mob)} />
+        {marksOf(ctx.language).space}
         {room.creatures.max > 1 && ctx.text('count', { count: span(room.creatures) })}
       </p>
     )
@@ -182,8 +183,8 @@ function FloorLines(props: { room: RoomStatistics }) {
   const often = room.floors.filter((one) => one.chance > 0.5);
   const rest = room.floors.filter((one) => one.chance <= 0.5);
   const main = rest.length > 0 ? rest : often;
-  const floors = (list: RoomStatistics['floors']): string =>
-    floorSpans(list.map((one) => one.depth)).join(marksOf(ctx.language).comma);
+  const floors = (list: RoomStatistics['floors']): JSX.Element =>
+    ltr(floorSpans(list.map((one) => one.depth)).join(marksOf(ctx.language).comma));
   const usual = room.floors.map((one) => one.depth).join(' ') === usualFloors();
   return (
     <>
@@ -258,7 +259,7 @@ function RoomRules(props: { data: Data }) {
       {rooms.length > 0 && (
         <p>
           {ctx.text('usualFloors', {
-            floors: floorSpans(depths).join(marksOf(ctx.language).comma),
+            floors: ltr(floorSpans(depths).join(marksOf(ctx.language).comma)),
           })}
         </p>
       )}

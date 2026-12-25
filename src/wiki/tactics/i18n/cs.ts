@@ -3,7 +3,7 @@ import type { en } from './en';
 
 export default {
   intro:
-    '„Pravidla“ uvádějí, co dělají herní pravidla. „Rady“ jsou vlastní doporučení této wiki odvozená z těchto pravidel; každé uvádí svůj důvod s odkazem na místo, kde je ta skutečnost zapsaná.',
+    '„Rules“ uvádějí, co dělají herní pravidla. „Advice“ jsou vlastní doporučení této wiki odvozená z těchto pravidel; každé uvádí svůj důvod s odkazem na místo, kde je ta skutečnost zapsaná.',
   newcomer: 'Neznáš ještě obrazovku? Nejdřív si přečti {screen} a {controls}.',
   spoilerBosses: 'Tato stránka ukazuje, jak se chová každý boss a jak s ním bojovat.',
   spoilerRegions: 'Tato stránka ukazuje nebezpečí, úkoly a bosse každé oblasti.',

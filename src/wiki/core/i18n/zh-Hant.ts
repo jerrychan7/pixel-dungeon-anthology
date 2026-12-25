@@ -29,7 +29,6 @@ export default {
   price: '賣價',
   shopPrice: '商店售價',
   sampled: '由抽樣估計得出。',
-  value: '數值',
   shopFloor21: '只有在第一次到達第 {impShopDepth} 層之前完成小惡魔的任務，那一層才會有商店。',
   timerRestarts: '重新計時，持續時間不累加。',
   elementsShorten: '戴著元素之戒時縮短。',
@@ -97,5 +96,13 @@ export default {
     PIT: '坑底房',
     ALTAR: '獻祭室',
   },
-  marks: { comma: '、', colon: '：', semicolon: '；', open: '（', close: '）' },
+  marks: {
+    comma: '、',
+    colon: '：',
+    semicolon: '；',
+    open: '（',
+    close: '）',
+    space: '',
+    percent: '{n}%',
+  },
 } satisfies WikiTranslation<typeof en>;

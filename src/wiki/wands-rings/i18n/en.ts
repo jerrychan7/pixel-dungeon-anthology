@@ -19,7 +19,6 @@ export const en = {
   oneTarget: 'One target',
   twoTargets: 'Two targets',
   threeTargets: 'Three targets',
-  burning: 'Burning (turns)',
   radius: 'Radius (tiles)',
   centerDamage: 'Damage at centre',
   edgeDamage: 'Damage at edge',

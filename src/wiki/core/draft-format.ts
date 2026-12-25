@@ -73,7 +73,8 @@ export function draftProblems(draft: Draft): string[] {
     const { rules } = entry;
     const all = [...forms(entry.en), ...forms(entry['zh-Hans'])];
     const problems: string[] = [];
-    if (all.some((text) => text.trim() === '')) {
+    // marks.space 是两个句子之间的字符，中文本来就是空串。
+    if (key !== 'marks.space' && all.some((text) => text.trim() === '')) {
       problems.push(`${key}：中文或英文是空的`);
     }
     if (new Set(all.map((text) => placeholders(text).join())).size > 1) {

@@ -14,7 +14,6 @@ export default {
   special: 'התנהגות',
   quest: 'משימה',
   reward: 'פרס',
-  oneOf: 'אחד מאלה',
   army: 'גמדים מתים־חיים',
   fistsAlive: 'אגרופים חיים',
   damageTaken: 'נזק שנגרם לו',

@@ -100,8 +100,8 @@ export default {
   comboLink: 'таблица комбо',
   armorShared: 'Общее для всех способностей брони',
   armorKit: 'Для классовой брони нужны {kit}: их роняет {king} на этаже {depth}.',
-  upgradingSection: '«Улучшение предметов»',
-  noticingSection: '«Обнаружение скрытого»',
-  levelsSection: '«Опыт и уровни героя»',
+  upgradingSection: '«Upgrading items»',
+  noticingSection: '«Noticing hidden things»',
+  levelsSection: '«Experience and hero levels»',
   wandsLink: '«Палочки»',
 } satisfies WikiTranslation<typeof en>;

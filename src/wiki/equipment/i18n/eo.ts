@@ -19,7 +19,6 @@ export default {
   moveSpeed: 'Movrapido',
   spare: 'Superflua povo',
   extraDamage: 'Aldona damaĝo en bato',
-  upTo: 'ĝis {n}',
   strengthNeed: 'Povo-postulo',
   hits: 'Batoj ĝis rompiĝo',
   blocks: 'Sorbata damaĝo en bato',

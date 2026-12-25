@@ -43,6 +43,7 @@ export default {
     ways: 'Elektu unu el',
   },
   effect: {
+    turns: '{buff} {turns}',
     nothing: 'Nenio alia',
     upTo: '{buff}, maksimume dum {turns}',
     heal: 'Redonas {percent} de la maksimuma sano',

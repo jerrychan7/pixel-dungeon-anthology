@@ -29,7 +29,6 @@ export default {
   price: 'Цана продажу',
   shopPrice: 'Цана ў краме',
   sampled: 'Ацэнена паводле выпадковай выбаркі.',
-  value: 'Значэнне',
   shopFloor21:
     'Крама на паверсе {impShopDepth} ёсць, толькі калі вы выканаеце заданне нячысціка да таго, як упершыню дойдзеце да гэтага паверха.',
   timerRestarts: 'Адлік пачынаецца нанова, працягласць не складваецца.',
@@ -98,5 +97,13 @@ export default {
     PIT: 'Яма',
     ALTAR: 'Ахвярная зала',
   },
-  marks: { comma: ', ', colon: ': ', semicolon: '; ', open: ' (', close: ')' },
+  marks: {
+    comma: ', ',
+    colon: ': ',
+    semicolon: '; ',
+    open: ' (',
+    close: ')',
+    space: ' ',
+    percent: '{n}%',
+  },
 } satisfies WikiTranslation<typeof en>;

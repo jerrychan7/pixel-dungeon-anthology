@@ -19,7 +19,6 @@ export default {
   moveSpeed: 'מהירות תנועה',
   spare: 'כוח עודף',
   extraDamage: 'נזק נוסף בכל פגיעה',
-  upTo: 'עד {n}',
   strengthNeed: 'דרישת כוח',
   hits: 'פגיעות עד לשבירה',
   blocks: 'נזק שנספג בכל פגיעה',

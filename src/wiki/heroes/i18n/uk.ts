@@ -101,8 +101,8 @@ export default {
   armorShared: 'Спільне для всіх здібностей обладунку',
   armorKit:
     'Обладунок класу виготовляють за допомогою предмета «{kit}», який залишає {king} на поверсі {depth}.',
-  upgradingSection: '«Покращення предметів»',
-  noticingSection: '«Як помітити приховане»',
-  levelsSection: '«Досвід і рівні героя»',
+  upgradingSection: '«Upgrading items»',
+  noticingSection: '«Noticing hidden things»',
+  levelsSection: '«Experience and hero levels»',
   wandsLink: 'сторінку паличок',
 } satisfies WikiTranslation<typeof en>;

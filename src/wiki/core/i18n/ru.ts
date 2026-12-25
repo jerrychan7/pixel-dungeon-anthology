@@ -29,7 +29,6 @@ export default {
   price: 'Цена продажи',
   shopPrice: 'Цена в магазине',
   sampled: 'Оценка по случайной выборке.',
-  value: 'Значение',
   shopFloor21:
     'Магазин на этаже {impShopDepth} появляется, только если выполнить задание беса до того, как впервые попадёшь на этот этаж.',
   timerRestarts: 'Отсчёт начинается заново, длительность не складывается.',
@@ -98,5 +97,13 @@ export default {
     PIT: 'Яма',
     ALTAR: 'Жертвенный зал',
   },
-  marks: { comma: ', ', colon: ': ', semicolon: '; ', open: ' (', close: ')' },
+  marks: {
+    comma: ', ',
+    colon: ': ',
+    semicolon: '; ',
+    open: ' (',
+    close: ')',
+    space: ' ',
+    percent: '{n}%',
+  },
 } satisfies WikiTranslation<typeof en>;

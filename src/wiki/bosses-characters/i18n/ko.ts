@@ -16,7 +16,6 @@ export default {
   special: '행동 방식',
   quest: '퀘스트',
   reward: '보상',
-  oneOf: '다음 중 하나',
   army: '언데드 드워프 수',
   fistsAlive: '살아 있는 주먹',
   damageTaken: '받는 피해',

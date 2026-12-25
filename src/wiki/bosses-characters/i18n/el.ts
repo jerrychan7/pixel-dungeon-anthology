@@ -16,7 +16,6 @@ export default {
   special: 'Συμπεριφορά',
   quest: 'Αποστολή',
   reward: 'Ανταμοιβή',
-  oneOf: 'Ένα από',
   army: 'Απέθαντοι νάνοι',
   fistsAlive: 'Ζωντανές γροθιές',
   damageTaken: 'Ζημιά που δέχεται',

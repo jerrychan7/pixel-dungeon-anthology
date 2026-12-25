@@ -19,7 +19,6 @@ export default {
   moveSpeed: 'Скорость передвижения',
   spare: 'Избыток силы',
   extraDamage: 'Доп. урон за удар',
-  upTo: 'до {n}',
   strengthNeed: 'Требуемая сила',
   hits: 'Ударов до поломки',
   blocks: 'Поглощение урона за удар',

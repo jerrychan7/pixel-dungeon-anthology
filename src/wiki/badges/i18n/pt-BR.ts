@@ -10,7 +10,7 @@ export default {
   listRule:
     'A lista do jogo mostra só o melhor de cada conjunto: o grau mais alto de um emblema com vários graus; o mais avançado dos emblemas de chefe; o emblema das quatro causas de morte no lugar dos individuais; o emblema de todos os itens no lugar dos quatro de identificação; qualquer outro emblema da seção Vitória no lugar do primeiro emblema do amuleto; o emblema de todas as subclasses no lugar do emblema de todas as classes. Os emblemas escondidos continuam conquistados.',
   unlocks: 'O que os emblemas liberam',
-  needs: 'requer',
+  unlockNeeds: '{what}: requer {badge}',
   colon: ': ',
   unlockHuntress: 'a classe {name}',
   unlockTome:

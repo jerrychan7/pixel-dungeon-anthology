@@ -9,7 +9,7 @@ export default {
   listRule:
     '游戏里的徽章列表每一组只显示最好的一个：分级徽章只显示最高一级；首领徽章只显示靠后的；凑齐四种死法的徽章代替单个死法；认全物品的徽章代替四个鉴定徽章；通关一节里别的徽章代替第一个护符徽章；用全部专精的首领徽章代替用全部职业的那个。被收起的徽章仍然算得到过。',
   unlocks: '徽章解锁什么',
-  needs: '需要',
+  unlockNeeds: '{what}：需要 {badge}',
   colon: '：',
   unlockHuntress: '职业“{name}”',
   unlockTome:

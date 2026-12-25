@@ -39,6 +39,7 @@ export default {
   attackerFrozen: 'Нападнік: «{freeze}», працягласць',
   youBurn: 'Вы: «{burn}», працягласць',
   upTo: 'не больш за {turns}',
+  armorColumn: 'Даспехі',
   goldPerHit: 'Золата за кожны атрыманы ўдар',
   onAttacker: 'На нападніку',
   onWearer: 'На носьбіце',

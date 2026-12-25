@@ -20,7 +20,6 @@ export default {
   oneTarget: 'מטרה אחת',
   twoTargets: 'שתי מטרות',
   threeTargets: 'שלוש מטרות',
-  burning: 'בעירה (תורות)',
   radius: 'רדיוס (משבצות)',
   centerDamage: 'נזק במרכז',
   edgeDamage: 'נזק בשוליים',

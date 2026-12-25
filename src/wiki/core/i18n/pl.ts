@@ -29,7 +29,6 @@ export default {
   price: 'Cena sprzedaży',
   shopPrice: 'Cena w sklepie',
   sampled: 'Oszacowane na podstawie losowych prób.',
-  value: 'Wartość',
   shopFloor21:
     'Sklep na piętrze {impShopDepth} istnieje tylko wtedy, gdy wykonasz zadanie diablika, zanim pierwszy raz dotrzesz na to piętro.',
   timerRestarts: 'Czas liczy się od nowa; czasy trwania się nie sumują.',
@@ -98,5 +97,13 @@ export default {
     PIT: 'Jama',
     ALTAR: 'Komnata ofiarna',
   },
-  marks: { comma: ', ', colon: ': ', semicolon: '; ', open: ' (', close: ')' },
+  marks: {
+    comma: ', ',
+    colon: ': ',
+    semicolon: '; ',
+    open: ' (',
+    close: ')',
+    space: ' ',
+    percent: '{n}%',
+  },
 } satisfies WikiTranslation<typeof en>;

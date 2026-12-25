@@ -19,7 +19,6 @@ export default {
   moveSpeed: 'Velocidad de movimiento',
   spare: 'Exceso de fuerza',
   extraDamage: 'Daño extra por golpe',
-  upTo: 'hasta {n}',
   strengthNeed: 'Fuerza necesaria',
   hits: 'Golpes hasta romperse',
   blocks: 'Daño absorbido por golpe',

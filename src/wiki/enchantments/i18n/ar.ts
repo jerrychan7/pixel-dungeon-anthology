@@ -37,6 +37,7 @@ export default {
   attackerFrozen: 'المهاجم: {freeze}، المدة',
   youBurn: 'أنت: {burn}، المدة',
   upTo: 'حتى {turns}',
+  armorColumn: 'الدروع',
   goldPerHit: 'الذهب المنفق مع كل ضربة تتلقاها',
   onAttacker: 'على المهاجم',
   onWearer: 'على لابس الدرع',

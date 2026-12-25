@@ -29,7 +29,6 @@ export default {
   price: 'Vendoprezo',
   shopPrice: 'Prezo en vendejo',
   sampled: 'Taksite per specimenado.',
-  value: 'Valoro',
   shopFloor21:
     'La vendejo en la keletaĝo {impShopDepth} ekzistas nur, se vi plenumas la taskon de la koboldo, antaŭ ol vi unuafoje atingas tiun keletaĝon.',
   timerRestarts: 'La tempomezuro rekomenciĝas; la daŭroj ne adiciiĝas.',
@@ -98,5 +97,13 @@ export default {
     PIT: 'Fosaĵo',
     ALTAR: 'Ofera ĉambro',
   },
-  marks: { comma: ', ', colon: ': ', semicolon: '; ', open: ' (', close: ')' },
+  marks: {
+    comma: ', ',
+    colon: ': ',
+    semicolon: '; ',
+    open: ' (',
+    close: ')',
+    space: ' ',
+    percent: '{n}%',
+  },
 } satisfies WikiTranslation<typeof en>;

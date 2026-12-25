@@ -10,7 +10,7 @@ export default {
   listRule:
     'Listan i spelet visar bara det bästa i varje grupp: den högsta nivån av ett emblem i flera steg, det senaste av bossemblemen, emblemet för alla fyra dödsorsaker i stället för de enskilda, emblemet för alla föremål i stället för de fyra identifieringsemblemen, vilket annat emblem som helst under Vinst i stället för det första amulettemblemet och emblemet för alla inriktningar i stället för det för alla klasser. Dolda emblem är ändå intjänade.',
   unlocks: 'Vad emblem låser upp',
-  needs: 'kräver',
+  unlockNeeds: '{what}: kräver {badge}',
   colon: ': ',
   unlockHuntress: 'klassen {name}',
   unlockTome:

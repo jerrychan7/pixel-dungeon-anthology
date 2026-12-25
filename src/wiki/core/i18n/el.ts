@@ -29,7 +29,6 @@ export default {
   price: 'Τιμή πώλησης',
   shopPrice: 'Τιμή στο κατάστημα',
   sampled: 'Εκτίμηση με δειγματοληψία.',
-  value: 'Μέγεθος',
   shopFloor21:
     'Το κατάστημα στον όροφο {impShopDepth} υπάρχει μόνο αν τελειώσεις την αποστολή του δαιμονίου πριν φτάσεις για πρώτη φορά σε αυτόν τον όροφο.',
   timerRestarts: 'Ο χρόνος ξεκινά από την αρχή· οι διάρκειες δεν αθροίζονται.',
@@ -98,5 +97,13 @@ export default {
     PIT: 'Λάκκος',
     ALTAR: 'Αίθουσα θυσιών',
   },
-  marks: { comma: ', ', colon: ': ', semicolon: '· ', open: ' (', close: ')' },
+  marks: {
+    comma: ', ',
+    colon: ': ',
+    semicolon: '· ',
+    open: ' (',
+    close: ')',
+    space: ' ',
+    percent: '{n}%',
+  },
 } satisfies WikiTranslation<typeof en>;

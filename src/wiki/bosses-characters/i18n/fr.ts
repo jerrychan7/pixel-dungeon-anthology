@@ -16,7 +16,6 @@ export default {
   special: 'Comportement',
   quest: 'Quête',
   reward: 'Récompense',
-  oneOf: "L'un de",
   army: 'Morts-vivants nains',
   fistsAlive: 'Poings en vie',
   damageTaken: "Dégâts qu'il subit",

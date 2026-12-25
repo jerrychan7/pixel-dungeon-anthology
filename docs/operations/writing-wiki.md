@@ -198,6 +198,7 @@ function Luck(props: { rows: Data['luck'] }) {
 
 几处写法各分类不一样，是有意留着的，改的时候不要顺手统一：
 
+- 两个句子之间写 `marksOf(ctx.language).space`，不写死空格：中文和日语是空串。百分号放在数的哪一边是词条 `marks.percent`，程序里用 `percent` 或 `percentText`，不自己拼 `%`。
 - 把名字连成一行的标点是词条 `marks.*`。繁体中文没译这几条时和英文一样，只有状态页、其他物品页和徽章页的括号在繁体页也用简体中文的全角标点，写 `<Names traditional>`、`marksOf(ctx.language, true)`。
 - `signed` 的负号平常是连字符。鉴定页和升级页用 −，写 `signed(数, '\u2212')`。
 - 状态页的回合数套着从左往右的标记，写 `<Turns n={ltr(数)} />`，别的页直接写 `<Turns n={数} />`。

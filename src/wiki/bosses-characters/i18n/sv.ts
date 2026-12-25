@@ -16,7 +16,6 @@ export default {
   special: 'Beteende',
   quest: 'Uppdrag',
   reward: 'Belöning',
-  oneOf: 'En av',
   army: 'Odöda dvärgar',
   fistsAlive: 'Levande nävar',
   damageTaken: 'Skada den tar',

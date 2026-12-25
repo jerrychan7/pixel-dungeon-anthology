@@ -12,7 +12,16 @@ import { Table } from '../components/Table';
 import { must } from '../core/must';
 import { type PageInfo, usePage } from '../core/page-context';
 import { heroSprite } from '../core/png';
-import { anchorOfName, classTitle, type Data, type Way, WAYS, wayTitle } from './parts';
+import {
+  anchorOfName,
+  classTitle,
+  classWord,
+  type Data,
+  type Way,
+  WAYS,
+  wayTitle,
+  wayWord,
+} from './parts';
 
 // 指到本页一种专精的链接。
 function WayLink(props: { way: Way }) {
@@ -116,7 +125,7 @@ function ClassArmorAbility(props: { data: Data; heroClass: HeroClass }) {
     roots: <StatusLink name="Roots" />,
     blindness: <StatusLink name="Blindness" />,
     fury: <StatusLink name="Fury" />,
-    berserker: wayTitle('BERSERKER'),
+    berserker: wayWord('BERSERKER'),
     share: Math.round(data.subclasses.berserker.share * 100),
   };
   return (
@@ -225,7 +234,7 @@ export function ClassSection(props: { data: Data; heroClass: HeroClass }) {
       {cl === HeroClass.HUNTRESS && (
         <p>
           {ctx.text('unlockHuntress', {
-            huntress: classTitle(cl),
+            huntress: classWord(cl),
             boss: <EntryLink id="actors.mobs.DM300" />,
             depth: data.unlockDepth,
           })}
@@ -243,8 +252,8 @@ export function ClassSection(props: { data: Data; heroClass: HeroClass }) {
       {equipThrown && (
         <p>
           {ctx.text('throwEquip', {
-            rogue: classTitle(HeroClass.ROGUE),
-            huntress: classTitle(HeroClass.HUNTRESS),
+            rogue: classWord(HeroClass.ROGUE),
+            huntress: classWord(HeroClass.HUNTRESS),
           })}
         </p>
       )}

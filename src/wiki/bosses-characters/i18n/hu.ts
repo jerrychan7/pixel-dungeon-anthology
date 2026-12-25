@@ -17,7 +17,6 @@ export default {
   special: 'Viselkedés',
   quest: 'Küldetés',
   reward: 'Jutalom',
-  oneOf: 'Ezek egyike',
   army: 'Élőholt törpék',
   fistsAlive: 'Élő öklök',
   damageTaken: 'Elszenvedett sebzés',

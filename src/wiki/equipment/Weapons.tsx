@@ -3,7 +3,7 @@
 import type { JSX } from '@solidjs/web';
 import { ItemIntro } from '../components/Intro';
 import { EntryLink, PageLink, StatusLink } from '../components/links';
-import { joined, List } from '../components/List';
+import { joined, List, marksOf } from '../components/List';
 import { ltr, percent, signed, span, wholePercent } from '../components/numbers';
 import { Overview, type OverviewRow } from '../components/Overview';
 import { Entry, Heading } from '../components/sections';
@@ -89,7 +89,7 @@ function Thrown(props: { data: Data; id: EntryId }) {
     [ctx.text('throwTime'), ltr(weapon.attackTime)],
   ];
   if (effects.length > 0) {
-    rows.push([ctx.text('onHit'), joined(effects, ' ')]);
+    rows.push([ctx.text('onHit'), joined(effects, marksOf(ctx.language).space)]);
   }
   // 只有燃烧飞镖在空格上点火。
   if (weapon.burning !== null) {

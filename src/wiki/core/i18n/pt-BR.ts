@@ -29,7 +29,6 @@ export default {
   price: 'Preço de venda',
   shopPrice: 'Preço na loja',
   sampled: 'Estimado por amostragem.',
-  value: 'Valor',
   shopFloor21:
     'A loja do andar {impShopDepth} só existe se você concluir a missão do imp antes de chegar a esse andar pela primeira vez.',
   timerRestarts: 'A contagem recomeça; as durações não se somam.',
@@ -98,5 +97,13 @@ export default {
     PIT: 'Fosso',
     ALTAR: 'Câmara de sacrifício',
   },
-  marks: { comma: ', ', colon: ': ', semicolon: '; ', open: ' (', close: ')' },
+  marks: {
+    comma: ', ',
+    colon: ': ',
+    semicolon: '; ',
+    open: ' (',
+    close: ')',
+    space: ' ',
+    percent: '{n}%',
+  },
 } satisfies WikiTranslation<typeof en>;

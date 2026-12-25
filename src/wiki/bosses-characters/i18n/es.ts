@@ -16,7 +16,6 @@ export default {
   special: 'Comportamiento',
   quest: 'Misión',
   reward: 'Recompensa',
-  oneOf: 'Uno de estos',
   army: 'Enanos no-muertos',
   fistsAlive: 'Puños vivos',
   damageTaken: 'Daño que recibe',

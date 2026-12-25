@@ -20,7 +20,6 @@ export default {
   oneTarget: 'Ett mål',
   twoTargets: 'Två mål',
   threeTargets: 'Tre mål',
-  burning: 'Brinner (turer)',
   radius: 'Radie (rutor)',
   centerDamage: 'Skada i mitten',
   edgeDamage: 'Skada i utkanten',

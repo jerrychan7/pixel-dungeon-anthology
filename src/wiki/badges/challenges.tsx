@@ -2,7 +2,7 @@
 
 import { Badge } from '@content/Badge';
 import { Challenges } from '@content/Challenges';
-import { capitalizeShown } from '@shared/i18n';
+import { capitalizeInEnglish } from '@shared/i18n';
 import { t } from '@logic/i18n';
 import { HeroSubClass } from '@logic/actors/hero/HeroSubClass';
 import type { JSX } from '@solidjs/web';
@@ -73,7 +73,7 @@ const SECTIONS: readonly Section[] = [
   {
     anchor: 'no-herbalism',
     text: (ctx) =>
-      ctx.text('noHerbalism', { warden: capitalizeShown(HeroSubClass.title('WARDEN')) }),
+      ctx.text('noHerbalism', { warden: capitalizeInEnglish(HeroSubClass.title('WARDEN')) }),
     blocks: bags,
   },
   {

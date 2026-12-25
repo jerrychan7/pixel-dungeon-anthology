@@ -13,7 +13,7 @@ import { usePage } from '../core/page-context';
 import type { EntryId } from '../core/types';
 import { ClassSection } from './ClassSection';
 import type { DraftKey } from './draft';
-import { anchorOfName, classTitle, type Data } from './parts';
+import { anchorOfName, classTitle, classWord, type Data } from './parts';
 
 type Start = Data['classes'][number];
 
@@ -195,7 +195,7 @@ function AllHeroes(props: { data: Data }) {
             last: awareness.other.last,
             low: percent(searching.other.low),
             high: percent(searching.other.high),
-            rogue: classTitle(HeroClass.ROGUE),
+            rogue: classWord(HeroClass.ROGUE),
             rogueLow: percent(searching.rogue.low),
             rogueHigh: percent(searching.rogue.high),
             ring: <EntryLink id="items.rings.RingOfDetection" />,

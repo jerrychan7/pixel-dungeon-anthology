@@ -16,7 +16,6 @@ export default {
   special: 'Kelakuan',
   quest: 'Misi',
   reward: 'Ganjaran',
-  oneOf: 'Salah satu daripada',
   army: 'Orang kerdil hidup semula',
   fistsAlive: 'Tinju yang hidup',
   damageTaken: 'Kecederaan diterima',

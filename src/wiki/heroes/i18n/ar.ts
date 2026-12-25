@@ -96,8 +96,8 @@ export default {
   comboLink: 'جدول سلسلة الضربات',
   armorShared: 'كل قدرات دروع الفئات',
   armorKit: 'يُصنع درع الفئة باستخدام {kit} الذي يُسقطه الزعيم {king} في الطابق {depth}.',
-  upgradingSection: '«ترقية الأغراض»',
-  noticingSection: '«ملاحظة الأشياء المخفية»',
-  levelsSection: '«الخبرة ومستويات البطل»',
+  upgradingSection: '«Upgrading items»',
+  noticingSection: '«Noticing hidden things»',
+  levelsSection: '«Experience and hero levels»',
   wandsLink: 'صفحة العصي',
 } satisfies WikiTranslation<typeof en>;

@@ -96,8 +96,8 @@ export default {
   comboLink: 'טבלת הקומבו',
   armorShared: 'משותף לכל יכולות שריון המקצוע',
   armorKit: 'את שריון המקצוע מכינים בעזרת הפריט {kit}, שנופל מהבוס {king} (קומה {depth}).',
-  upgradingSection: '"שדרוג פריטים"',
-  noticingSection: '"הבחנה בדברים נסתרים"',
-  levelsSection: '"ניסיון ורמות גיבור"',
+  upgradingSection: '"Upgrading items"',
+  noticingSection: '"Noticing hidden things"',
+  levelsSection: '"Experience and hero levels"',
   wandsLink: 'דף השרביטים',
 } satisfies WikiTranslation<typeof en>;

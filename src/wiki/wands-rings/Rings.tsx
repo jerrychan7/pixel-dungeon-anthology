@@ -119,7 +119,8 @@ function RingCommon(props: { data: Data }) {
         })}
       </p>
       <p>
-        {ctx.text('ringBreak', { from: worn?.level ?? 0, broken: rings.common.brokenLevel })}{' '}
+        {ctx.text('ringBreak', { from: worn?.level ?? 0, broken: rings.common.brokenLevel })}
+        {marksOf(ctx.language).space}
         {ctx.text('notSold')}
       </p>
       <LevelTable

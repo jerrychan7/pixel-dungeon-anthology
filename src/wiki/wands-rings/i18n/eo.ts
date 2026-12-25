@@ -20,7 +20,6 @@ export default {
   oneTarget: 'Unu celo',
   twoTargets: 'Du celoj',
   threeTargets: 'Tri celoj',
-  burning: 'Brulado (temperoj)',
   radius: 'Radiuso (ĉeloj)',
   centerDamage: 'Damaĝo en la centro',
   edgeDamage: 'Damaĝo ĉe la rando',

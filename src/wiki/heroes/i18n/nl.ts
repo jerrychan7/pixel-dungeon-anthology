@@ -103,8 +103,8 @@ export default {
   armorShared: 'Alle harnasvaardigheden',
   armorKit:
     'Een klassenharnas maak je met de {kit} die de {king} op verdieping {depth} laat vallen.',
-  upgradingSection: '“Voorwerpen verbeteren”',
-  noticingSection: '“Verborgen dingen opmerken”',
-  levelsSection: '“Ervaring en heldenniveaus”',
+  upgradingSection: '“Upgrading items”',
+  noticingSection: '“Noticing hidden things”',
+  levelsSection: '“Experience and hero levels”',
   wandsLink: 'de pagina over toverstaven',
 } satisfies WikiTranslation<typeof en>;

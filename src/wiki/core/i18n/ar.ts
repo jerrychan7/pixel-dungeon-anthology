@@ -36,7 +36,6 @@ export default {
   price: 'سعر البيع',
   shopPrice: 'سعر المتجر',
   sampled: 'قيمة تقديرية بأخذ العينات.',
-  value: 'القيمة',
   shopFloor21:
     'لا يوجد المتجر في الطابق {impShopDepth} إلا إذا أنهيت مهمة العفريت الطموح قبل أن تصل إلى هذا الطابق أول مرة.',
   timerRestarts: 'يبدأ المؤقت من جديد؛ ولا تُجمع المدد.',
@@ -105,5 +104,13 @@ export default {
     PIT: 'حفرة',
     ALTAR: 'حجرة القرابين',
   },
-  marks: { comma: '، ', colon: ': ', semicolon: '؛ ', open: ' (', close: ')' },
+  marks: {
+    comma: '، ',
+    colon: ': ',
+    semicolon: '؛ ',
+    open: ' (',
+    close: ')',
+    space: ' ',
+    percent: '\u2066{n}%\u2069',
+  },
 } satisfies WikiTranslation<typeof en>;

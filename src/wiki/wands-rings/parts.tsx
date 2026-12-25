@@ -73,8 +73,7 @@ export function LevelTable(props: { rows: readonly Row[]; columns: readonly Colu
       {top !== undefined && num(top, 'level') > SHOWN && (
         <p>
           {ctx.text('higher', { level: num(top, 'level') })}
-          {/* 全角冒号后面不加空格。 */}
-          {marksOf(ctx.language).colon === '：' ? '' : ' '}
+          {marksOf(ctx.language).space}
           {joined(
             columns.map(([head, cell]) => (
               <>

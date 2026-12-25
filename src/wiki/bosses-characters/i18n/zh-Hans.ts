@@ -14,7 +14,6 @@ export default {
   special: '特点',
   quest: '任务',
   reward: '奖励',
-  oneOf: '下面之一',
   army: '随从数量',
   fistsAlive: '活着的拳头',
   damageTaken: '它实际受到的伤害',

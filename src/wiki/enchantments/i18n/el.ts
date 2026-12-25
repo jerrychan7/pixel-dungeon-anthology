@@ -39,6 +39,7 @@ export default {
   attackerFrozen: 'Επιτιθέμενος: {freeze}, διάρκεια',
   youBurn: 'Εσύ: {burn}, διάρκεια',
   upTo: 'έως {turns}',
+  armorColumn: 'Πανοπλίες',
   goldPerHit: 'Χρυσός ανά χτύπημα που δέχεσαι',
   onAttacker: 'Στον επιτιθέμενο',
   onWearer: 'Σε όποιον τη φοράει',

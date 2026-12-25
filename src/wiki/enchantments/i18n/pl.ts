@@ -38,6 +38,7 @@ export default {
   attackerFrozen: 'Napastnik: {freeze}, czas trwania',
   youBurn: 'Ty: {burn}, czas trwania',
   upTo: 'maks. {turns}',
+  armorColumn: 'Zbroje',
   goldPerHit: 'Złoto za każde otrzymane trafienie',
   onAttacker: 'Na napastniku',
   onWearer: 'Na noszącym',

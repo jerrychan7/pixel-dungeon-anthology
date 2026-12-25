@@ -29,7 +29,6 @@ export default {
   price: 'Satış fiyatı',
   shopPrice: 'Dükkân fiyatı',
   sampled: 'Örnekleme ile tahmin edildi.',
-  value: 'Değer',
   shopFloor21:
     '{impShopDepth}. kattaki dükkân, yalnızca o kata ilk kez varmadan önce küçük şeytanın görevini bitirirsen açılır.',
   timerRestarts: 'Süre baştan başlar; süreler toplanmaz.',
@@ -98,5 +97,13 @@ export default {
     PIT: 'Çukur',
     ALTAR: 'Kurban odası',
   },
-  marks: { comma: ', ', colon: ': ', semicolon: '; ', open: ' (', close: ')' },
+  marks: {
+    comma: ', ',
+    colon: ': ',
+    semicolon: '; ',
+    open: ' (',
+    close: ')',
+    space: ' ',
+    percent: '%{n}',
+  },
 } satisfies WikiTranslation<typeof en>;

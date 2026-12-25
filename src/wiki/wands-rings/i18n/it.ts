@@ -20,7 +20,6 @@ export default {
   oneTarget: 'Un bersaglio',
   twoTargets: 'Due bersagli',
   threeTargets: 'Tre bersagli',
-  burning: 'In fiamme (turni)',
   radius: 'Raggio (caselle)',
   centerDamage: 'Danni al centro',
   edgeDamage: 'Danni al bordo',

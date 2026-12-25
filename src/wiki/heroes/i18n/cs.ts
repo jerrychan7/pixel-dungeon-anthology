@@ -102,8 +102,8 @@ export default {
   armorShared: 'Všechny schopnosti epické zbroje povolání',
   armorKit:
     'Epická zbroj se vyrábí předmětem {kit}, který nechává boss {king} na {depth}. podlaží.',
-  upgradingSection: '„Vylepšování předmětů“',
-  noticingSection: '„Odhalování skrytých věcí“',
-  levelsSection: '„Zkušenosti a úroveň hrdiny“',
+  upgradingSection: '„Upgrading items“',
+  noticingSection: '„Noticing hidden things“',
+  levelsSection: '„Experience and hero levels“',
   wandsLink: 'stránka o hůlkách',
 } as const satisfies WikiTranslation<typeof en>;

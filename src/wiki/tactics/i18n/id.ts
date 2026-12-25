@@ -3,7 +3,7 @@ import type { en } from './en';
 
 export default {
   intro:
-    '“Aturan” berisi apa yang dilakukan aturan game. “Saran” adalah usulan wiki ini sendiri yang disimpulkan dari aturan itu. Tiap saran memberi alasan dengan tautan ke tempat faktanya ditulis.',
+    '“Rules” berisi apa yang dilakukan aturan game. “Advice” adalah usulan wiki ini sendiri yang disimpulkan dari aturan itu. Tiap saran memberi alasan dengan tautan ke tempat faktanya ditulis.',
   newcomer: 'Belum mengenal tampilannya? Baca {screen} dan {controls} dulu.',
   spoilerBosses: 'Halaman ini menunjukkan perilaku tiap bos dan cara melawannya.',
   spoilerRegions: 'Halaman ini menunjukkan bahaya, misi, dan bos di tiap wilayah.',

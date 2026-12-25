@@ -11,7 +11,7 @@ export default {
   listRule:
     'De lijst in het spel toont van elke reeks alleen het beste: het hoogste niveau van een insigne met meerdere niveaus; het laatste van de eindbaasinsignes; het insigne voor alle vier de doodsoorzaken in plaats van de losse; het insigne voor alle voorwerpen in plaats van de vier identificatie-insignes; elk ander insigne onder Winnen in plaats van het eerste amuletinsigne; het insigne voor alle subklassen in plaats van dat voor alle klassen. Verborgen insignes heb je nog steeds verdiend.',
   unlocks: 'Wat insignes ontgrendelen',
-  needs: 'vereist',
+  unlockNeeds: '{what}: vereist {badge}',
   colon: ': ',
   unlockHuntress: 'de klasse {name}',
   unlockTome:

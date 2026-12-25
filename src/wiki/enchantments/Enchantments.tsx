@@ -205,7 +205,7 @@ function CommonRules(props: { data: Data }) {
       <Heading>{ctx.text('blockTitle')}</Heading>
       <p>{ctx.text('block')}</p>
       <Table
-        head={[ctx.common('armor'), ctx.text('extraBlock')]}
+        head={[ctx.text('armorColumn'), ctx.text('extraBlock')]}
         rows={data.armors.map(({ armor, extraBlock }) => [
           <EntryLink id={armor} />,
           ltr(`+${extraBlock}`),

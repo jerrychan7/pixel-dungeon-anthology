@@ -29,7 +29,6 @@ export default {
   price: 'Prix de vente',
   shopPrice: 'Prix en boutique',
   sampled: 'Estimation par échantillonnage.',
-  value: 'Valeur',
   shopFloor21:
     "La boutique de l'étage {impShopDepth} n'existe que si vous terminez la quête du diablotin avant d'atteindre cet étage pour la première fois.",
   timerRestarts: "Le décompte repart de zéro ; les durées ne s'additionnent pas.",
@@ -99,5 +98,13 @@ export default {
     PIT: 'Fosse',
     ALTAR: 'Chambre sacrificielle',
   },
-  marks: { comma: ', ', colon: ' : ', semicolon: ' ; ', open: ' (', close: ')' },
+  marks: {
+    comma: ', ',
+    colon: ' : ',
+    semicolon: ' ; ',
+    open: ' (',
+    close: ')',
+    space: ' ',
+    percent: '{n}%',
+  },
 } satisfies WikiTranslation<typeof en>;

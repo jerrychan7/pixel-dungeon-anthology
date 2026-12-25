@@ -3,7 +3,7 @@
 import { Assets } from '@content/Assets';
 import { Intro } from '../components/Intro';
 import { EntryLink } from '../components/links';
-import { EntryLinks } from '../components/List';
+import { EntryLinks, marksOf } from '../components/List';
 import { percent } from '../components/numbers';
 import { Entry, Heading, Rules } from '../components/sections';
 import { Facts, Table } from '../components/Table';
@@ -34,7 +34,7 @@ function CommonRules(props: { data: Data }) {
     <Rules title={ctx.text('rules.title', { ring: ctx.title('items.rings.RingOfElements') })}>
       <p>
         {ctx.text('rules.repeat')}
-        {!ctx.language.startsWith('zh') && ' '}
+        {marksOf(ctx.language).space}
         {ctx.common('timerRestarts')}
       </p>
       <Heading>

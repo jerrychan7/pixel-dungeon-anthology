@@ -29,7 +29,6 @@ export default {
   price: 'Si vende a',
   shopPrice: 'Prezzo in negozio',
   sampled: 'Stima ottenuta per campionamento.',
-  value: 'Valore',
   shopFloor21:
     "Il negozio al piano {impShopDepth} c'è solo se completi la missione del diavoletto prima di raggiungere quel piano per la prima volta.",
   timerRestarts: 'Il conteggio riparte da capo; le durate non si sommano.',
@@ -98,5 +97,13 @@ export default {
     PIT: 'Fossa',
     ALTAR: 'Camera sacrificale',
   },
-  marks: { comma: ', ', colon: ': ', semicolon: '; ', open: ' (', close: ')' },
+  marks: {
+    comma: ', ',
+    colon: ': ',
+    semicolon: '; ',
+    open: ' (',
+    close: ')',
+    space: ' ',
+    percent: '{n}%',
+  },
 } satisfies WikiTranslation<typeof en>;

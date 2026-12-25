@@ -39,6 +39,7 @@ export default {
   attackerFrozen: 'Támadó: {freeze}, időtartam',
   youBurn: 'Te: {burn}, időtartam',
   upTo: 'legfeljebb {turns}',
+  armorColumn: 'Páncélok',
   goldPerHit: 'Elköltött arany elszenvedett találatonként',
   onAttacker: 'A támadón',
   onWearer: 'A viselőn',

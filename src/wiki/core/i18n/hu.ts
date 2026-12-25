@@ -29,7 +29,6 @@ export default {
   price: 'Eladási ár',
   shopPrice: 'Bolti ár',
   sampled: 'Mintavételes becslés.',
-  value: 'Érték',
   shopFloor21:
     'A kazamata {impShopDepth}. emeletén csak akkor van bolt, ha teljesíted a kisördög küldetését, mielőtt először odaérsz.',
   timerRestarts: 'Az időzítő újraindul, az időtartamok nem adódnak össze.',
@@ -98,5 +97,13 @@ export default {
     PIT: 'Verem',
     ALTAR: 'Áldozati kamra',
   },
-  marks: { comma: ', ', colon: ': ', semicolon: '; ', open: ' (', close: ')' },
+  marks: {
+    comma: ', ',
+    colon: ': ',
+    semicolon: '; ',
+    open: ' (',
+    close: ')',
+    space: ' ',
+    percent: '{n}%',
+  },
 } satisfies WikiTranslation<typeof en>;

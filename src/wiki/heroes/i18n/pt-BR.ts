@@ -100,8 +100,8 @@ export default {
   comboLink: 'a tabela de combos',
   armorShared: 'Todas as habilidades da armadura de classe',
   armorKit: 'A armadura de classe é feita com o {kit} que o {king} deixa cair no andar {depth}.',
-  upgradingSection: '“Aprimoramento de itens”',
-  noticingSection: '“Como notar coisas escondidas”',
-  levelsSection: '“Experiência e níveis do herói”',
+  upgradingSection: '“Upgrading items”',
+  noticingSection: '“Noticing hidden things”',
+  levelsSection: '“Experience and hero levels”',
   wandsLink: 'a página das varinhas',
 } satisfies WikiTranslation<typeof en>;

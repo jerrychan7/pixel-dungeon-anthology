@@ -43,6 +43,7 @@ export default {
     ways: 'Chọn một trong',
   },
   effect: {
+    turns: '{buff} {turns}',
     nothing: 'Không có gì khác',
     upTo: '{buff}, tối đa {turns}',
     heal: 'Hồi {percent} máu tối đa',

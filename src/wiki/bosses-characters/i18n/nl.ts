@@ -16,7 +16,6 @@ export default {
   special: 'Gedrag',
   quest: 'Opdracht',
   reward: 'Beloning',
-  oneOf: 'Een van deze',
   army: 'Ondode dwergen',
   fistsAlive: 'Levende vuisten',
   damageTaken: 'Schade die hij oploopt',

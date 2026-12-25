@@ -19,7 +19,6 @@ export default {
   moveSpeed: 'Rörelsehastighet',
   spare: 'Överflödig styrka',
   extraDamage: 'Extra skada per träff',
-  upTo: 'upp till {n}',
   strengthNeed: 'Styrkekrav',
   hits: 'Träffar tills föremålet går sönder',
   blocks: 'Absorberad skada per träff',

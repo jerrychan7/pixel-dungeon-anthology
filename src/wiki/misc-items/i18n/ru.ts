@@ -43,6 +43,7 @@ export default {
     ways: 'Один на выбор',
   },
   effect: {
+    turns: '{buff} {turns}',
     nothing: 'Больше ничего',
     upTo: 'Эффект «{buff}», самое большее {turns}',
     heal: 'Восстанавливает {percent} максимального здоровья',

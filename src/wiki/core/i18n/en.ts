@@ -28,7 +28,6 @@ export const en = {
   price: 'Sells for',
   shopPrice: 'Shop price',
   sampled: 'Estimated by sampling.',
-  value: 'Value',
   // 几个分类都要说的同一句话，各页照用，说法才一致。
   shopFloor21:
     'The shop on floor {impShopDepth} only exists if you finish the imp’s quest before you first reach that floor.',
@@ -102,5 +101,13 @@ export const en = {
     ALTAR: 'Altar',
   },
   // 把名字、数连成一行用的标点。open 带着它前面的空格。
-  marks: { comma: ', ', colon: ': ', semicolon: '; ', open: ' (', close: ')' },
+  marks: {
+    comma: ', ',
+    colon: ': ',
+    semicolon: '; ',
+    open: ' (',
+    close: ')',
+    space: ' ',
+    percent: '{n}%',
+  },
 } as const;

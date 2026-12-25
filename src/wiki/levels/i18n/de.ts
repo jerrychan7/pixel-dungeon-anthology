@@ -14,7 +14,7 @@ export default {
   bossFloor: 'Boss-Ebene: {boss}',
   shopFloor: 'Auf dieser Ebene gibt es einen Laden.',
   lastFloor: 'Die letzte Ebene. Keine Monster.',
-  monsters: 'Monster:',
+  monsters: 'Monster',
   startCount: 'Anzahl der Monster',
   variant:
     'Ein nachrückendes Monster wird mit einer Chance von {chance} zu seiner seltenen Variante.',

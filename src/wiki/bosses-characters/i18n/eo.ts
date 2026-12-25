@@ -16,7 +16,6 @@ export default {
   special: 'Konduto',
   quest: 'Tasko',
   reward: 'Rekompenco',
-  oneOf: 'Unu el',
   army: 'Nemortintaj gnomoj',
   fistsAlive: 'Vivantaj pugnoj',
   damageTaken: 'Ricevata damaĝo',

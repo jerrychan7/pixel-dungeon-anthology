@@ -39,6 +39,7 @@ export default {
   attackerFrozen: 'Attaquant : {freeze}, durée',
   youBurn: 'Vous : {burn}, durée',
   upTo: "jusqu'à {turns}",
+  armorColumn: 'Armures',
   goldPerHit: 'Or dépensé par coup reçu',
   onAttacker: "Sur l'attaquant",
   onWearer: 'Sur le porteur',

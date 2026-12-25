@@ -103,8 +103,8 @@ export default {
   comboLink: 'le tableau des combos',
   armorShared: "Toutes les capacités d'armure",
   armorKit: "L'armure de classe se fabrique avec le {kit} que le {king} lâche à l'étage {depth}.",
-  upgradingSection: '« Amélioration des objets »',
-  noticingSection: '« Remarquer les choses cachées »',
-  levelsSection: '« Expérience et niveaux du héros »',
+  upgradingSection: '« Upgrading items »',
+  noticingSection: '« Noticing hidden things »',
+  levelsSection: '« Experience and hero levels »',
   wandsLink: 'la page des baguettes',
 } satisfies WikiTranslation<typeof en>;

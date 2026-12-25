@@ -5,7 +5,7 @@ import type { LanguageCode } from '@shared/languages';
 import type { JSX } from '@solidjs/web';
 import { Intro } from '../components/Intro';
 import { EntryLink, PageLink } from '../components/links';
-import { List } from '../components/List';
+import { List, marksOf } from '../components/List';
 import { ltr, percent, span } from '../components/numbers';
 import { Entry, Rules } from '../components/sections';
 import { mobOf, mobPicture } from '../components/Sprite';
@@ -114,7 +114,8 @@ function Monster(props: { monster: MonsterRow; data: Data }) {
           {ctx.text('variant', {
             base: <EntryLink id={monster.variantOf} />,
             chance: percent(must(monster.variantChance)),
-          })}{' '}
+          })}
+          {marksOf(ctx.language).space}
           {ctx.text('sameAsBase', { base: <EntryLink id={monster.variantOf} /> })}
         </p>
       )}

@@ -29,7 +29,6 @@ export default {
   price: 'Se vende por',
   shopPrice: 'Precio en la tienda',
   sampled: 'Estimado por muestreo.',
-  value: 'Valor',
   shopFloor21:
     'La tienda del piso {impShopDepth} solo existe si completas la misión del diablillo antes de llegar a ese piso por primera vez.',
   timerRestarts: 'El tiempo vuelve a empezar; las duraciones no se suman.',
@@ -98,5 +97,13 @@ export default {
     PIT: 'Foso',
     ALTAR: 'Cámara de sacrificios',
   },
-  marks: { comma: ', ', colon: ': ', semicolon: '; ', open: ' (', close: ')' },
+  marks: {
+    comma: ', ',
+    colon: ': ',
+    semicolon: '; ',
+    open: ' (',
+    close: ')',
+    space: ' ',
+    percent: '{n}%',
+  },
 } satisfies WikiTranslation<typeof en>;

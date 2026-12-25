@@ -43,6 +43,7 @@ export default {
     ways: '二つから一つ選択',
   },
   effect: {
+    turns: '{buff} {turns}',
     nothing: 'ほかの効果なし',
     upTo: '{buff}（最大{turns}）',
     heal: '最大体力の{percent}回復',

@@ -1,7 +1,7 @@
 // 徽章页。
 
 import { Badge } from '@content/Badge';
-import { capitalizeShown } from '@shared/i18n';
+import { capitalizeInEnglish } from '@shared/i18n';
 import { HeroClass } from '@logic/actors/hero/HeroClass';
 import { HeroSubClass } from '@logic/actors/hero/HeroSubClass';
 import type { JSX } from '@solidjs/web';
@@ -111,6 +111,15 @@ const run = (badge: Badge, condition: JSX.Element, rest?: JSX.Element): BadgeRow
 ];
 const across = (badge: Badge, condition: JSX.Element) => [badge, condition, 'across'] as const;
 
+// 解锁条件要的那个徽章：图标和说明。
+function Required(props: { badge: Parameters<typeof Badge.description>[0] }) {
+  return (
+    <>
+      <BadgeIcon badge={props.badge} /> {Badge.description(props.badge)}
+    </>
+  );
+}
+
 // 攒东西、认东西和买东西的徽章。
 function Collecting(props: { data: Data }) {
   const ctx = usePage();
@@ -124,7 +133,8 @@ function Collecting(props: { data: Data }) {
     return (
       <>
         <EntryLink id={id} />
-        {floors.length > 0 && paren(ctx, ctx.text('soldOn', { floors: ltr(floors.join(', ')) }))}
+        {floors.length > 0 &&
+          paren(ctx, ctx.text('soldOn', { floors: ltr(floors.join(marksOf(ctx.language).comma)) }))}
       </>
     );
   };
@@ -193,7 +203,7 @@ export function BadgesPage(props: { data: Data }) {
   const one = (list: Data['piranhas'], key: string, params: Record<string, JSX.Element> = {}) =>
     list.map(({ badge, n }) => run(badge, ctx.text(key, { n, ...params })));
   const subclass = (way: Exclude<Parameters<typeof HeroSubClass.title>[0], 'NONE'>) =>
-    capitalizeShown(HeroSubClass.title(way));
+    capitalizeInEnglish(HeroSubClass.title(way));
   const amulet = { amulet: <EntryLink id="items.Amulet" /> };
 
   return (
@@ -206,17 +216,18 @@ export function BadgesPage(props: { data: Data }) {
       <List
         items={[
           <>
-            {ctx.text('unlockHuntress', {
-              name: capitalizeShown(HeroClass.title(HeroClass.HUNTRESS)),
+            {ctx.text('unlockNeeds', {
+              what: ctx.text('unlockHuntress', {
+                name: capitalizeInEnglish(HeroClass.title(HeroClass.HUNTRESS)),
+              }),
+              badge: <Required badge="BOSS_SLAIN_3" />,
             })}
-            {ctx.text('colon')}
-            {ctx.text('needs')} <BadgeIcon badge="BOSS_SLAIN_3" />{' '}
-            {Badge.description('BOSS_SLAIN_3')}
           </>,
           <>
-            <PageLink page="challenges" />
-            {ctx.text('colon')}
-            {ctx.text('needs')} <BadgeIcon badge="VICTORY" /> {Badge.description('VICTORY')}
+            {ctx.text('unlockNeeds', {
+              what: <PageLink page="challenges" />,
+              badge: <Required badge="VICTORY" />,
+            })}
           </>,
           ctx.text('unlockTome', {
             tome: <EntryLink id="items.TomeOfMastery" />,
@@ -262,7 +273,7 @@ export function BadgesPage(props: { data: Data }) {
           ),
           across('RARE', [
             ctx.text('rare'),
-            ctx.language.startsWith('zh') ? '' : ' ',
+            marksOf(ctx.language).space,
             <EntryLinks
               ids={[
                 'actors.mobs.Albino',

@@ -29,7 +29,6 @@ export default {
   price: 'Ціна продажу',
   shopPrice: 'Ціна в крамниці',
   sampled: 'Оцінено вибіркою.',
-  value: 'Значення',
   shopFloor21:
     'Крамниця на поверсі {impShopDepth} є лише тоді, коли завдання біса виконано ще до того, як ти вперше дістанешся цього поверху.',
   timerRestarts: 'Відлік починається спочатку; тривалість не додається.',
@@ -98,5 +97,13 @@ export default {
     PIT: 'Яма',
     ALTAR: 'Жертовна зала',
   },
-  marks: { comma: ', ', colon: ': ', semicolon: '; ', open: ' (', close: ')' },
+  marks: {
+    comma: ', ',
+    colon: ': ',
+    semicolon: '; ',
+    open: ' (',
+    close: ')',
+    space: ' ',
+    percent: '{n}%',
+  },
 } satisfies WikiTranslation<typeof en>;

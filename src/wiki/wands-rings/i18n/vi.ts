@@ -20,7 +20,6 @@ export default {
   oneTarget: 'Một mục tiêu',
   twoTargets: 'Hai mục tiêu',
   threeTargets: 'Ba mục tiêu',
-  burning: 'Cháy (lượt)',
   radius: 'Bán kính (ô)',
   centerDamage: 'Sát thương ở tâm',
   edgeDamage: 'Sát thương ở rìa',

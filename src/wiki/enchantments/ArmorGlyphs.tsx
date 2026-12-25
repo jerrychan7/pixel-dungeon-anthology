@@ -98,7 +98,7 @@ export function glyphBodies(data: Data): Record<GlyphKey, () => JSX.Element> {
       <>
         <p>{ctx.text('autoRepair')}</p>
         <Table
-          head={[ctx.common('armor'), ctx.text('goldPerHit')]}
+          head={[ctx.text('armorColumn'), ctx.text('goldPerHit')]}
           rows={data.armors.map(({ armor, gold }) => [<EntryLink id={armor} />, gold])}
         />
         <p>{ctx.text('classGold', { gold: data.classArmor.gold })}</p>

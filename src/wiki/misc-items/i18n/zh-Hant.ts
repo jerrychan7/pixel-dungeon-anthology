@@ -43,6 +43,7 @@ export default {
     ways: '二選一',
   },
   effect: {
+    turns: '{buff} {turns}',
     nothing: '沒有其他效果',
     upTo: '{buff}，最多 {turns}',
     heal: '恢復生命上限的 {percent}',

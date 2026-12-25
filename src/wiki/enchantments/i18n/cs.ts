@@ -38,6 +38,7 @@ export default {
   attackerFrozen: 'Útočník: {freeze}, doba trvání',
   youBurn: 'Ty: {burn}, doba trvání',
   upTo: 'nejvýš {turns}',
+  armorColumn: 'Zbroje',
   goldPerHit: 'Zlato utracené za každý obdržený zásah',
   onAttacker: 'Na útočníka',
   onWearer: 'Na nositele',

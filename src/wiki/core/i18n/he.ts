@@ -29,7 +29,6 @@ export default {
   price: 'מחיר מכירה',
   shopPrice: 'מחיר בחנות',
   sampled: 'הערכה על סמך דגימה.',
-  value: 'ערך',
   shopFloor21:
     'החנות בקומה {impShopDepth} קיימת רק אם משלימים את המשימה של האימפ לפני שמגיעים לקומה הזו בפעם הראשונה.',
   timerRestarts: 'הספירה מתחילה מחדש, ומשכי הזמן לא מצטברים.',
@@ -98,5 +97,13 @@ export default {
     PIT: 'בור',
     ALTAR: 'חדר הקרבה',
   },
-  marks: { comma: ', ', colon: ': ', semicolon: '; ', open: ' (', close: ')' },
+  marks: {
+    comma: ', ',
+    colon: ': ',
+    semicolon: '; ',
+    open: ' (',
+    close: ')',
+    space: ' ',
+    percent: '\u2066{n}%\u2069',
+  },
 } satisfies WikiTranslation<typeof en>;

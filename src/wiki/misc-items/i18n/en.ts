@@ -42,6 +42,7 @@ export const en = {
     ways: 'Choose one of',
   },
   effect: {
+    turns: '{buff} {turns}',
     nothing: 'Nothing else',
     upTo: '{buff} for up to {turns}',
     heal: 'Heals {percent} of max health',

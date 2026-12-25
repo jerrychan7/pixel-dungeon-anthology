@@ -19,7 +19,6 @@ export default {
   moveSpeed: 'Kelajuan pergerakan',
   spare: 'Lebihan kekuatan',
   extraDamage: 'Kecederaan tambahan setiap pukulan',
-  upTo: 'paling banyak {n}',
   strengthNeed: 'Keperluan kekuatan',
   hits: 'Pukulan sebelum rosak',
   blocks: 'Kecederaan diserap setiap pukulan',

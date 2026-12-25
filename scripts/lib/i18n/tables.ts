@@ -152,7 +152,10 @@ export function typingProblems(en: unknown, translation: unknown, code: Language
     return [
       ...(/\s!\p{L}/u.test(text) ? [`${key} 里像是混进了译者的备注`] : []),
       ...(text.includes('  ') ? [`${key} 里有连着的两个空格`] : []),
-      ...(spaced && text.startsWith(' ') !== source.startsWith(' ')
+      // 韩语的括号前面不空格，英文是“空格加括号”时译文可以直接以括号开头。
+      ...(spaced &&
+      text.startsWith(' ') !== source.startsWith(' ') &&
+      !(code === 'ko' && source.startsWith(' (') && text.startsWith('('))
         ? [`${key} 句首的空格和英文不一样`]
         : []),
       ...(spaced && text.endsWith(' ') !== source.endsWith(' ')

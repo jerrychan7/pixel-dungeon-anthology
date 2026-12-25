@@ -102,8 +102,8 @@ export default {
   comboLink: 'la tabella delle combo',
   armorShared: "Tutte le abilità dell'armatura di classe",
   armorKit: "L'armatura di classe si crea con il {kit} che il {king} lascia al piano {depth}.",
-  upgradingSection: '“Migliorare gli oggetti”',
-  noticingSection: '“Notare le cose nascoste”',
-  levelsSection: "“Esperienza e livelli dell'eroe”",
+  upgradingSection: '“Upgrading items”',
+  noticingSection: '“Noticing hidden things”',
+  levelsSection: '“Experience and hero levels”',
   wandsLink: 'la pagina delle bacchette',
 } satisfies WikiTranslation<typeof en>;

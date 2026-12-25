@@ -20,7 +20,6 @@ export default {
   oneTarget: 'Eén doelwit',
   twoTargets: 'Twee doelwitten',
   threeTargets: 'Drie doelwitten',
-  burning: 'Brandduur (beurten)',
   radius: 'Straal (vakjes)',
   centerDamage: 'Schade in het midden',
   edgeDamage: 'Schade aan de rand',

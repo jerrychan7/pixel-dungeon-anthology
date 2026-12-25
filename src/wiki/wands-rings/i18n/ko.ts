@@ -20,7 +20,6 @@ export default {
   oneTarget: '대상 하나',
   twoTargets: '대상 둘',
   threeTargets: '대상 셋',
-  burning: '연소(턴)',
   radius: '반경(칸)',
   centerDamage: '중심 피해',
   edgeDamage: '가장자리 피해',

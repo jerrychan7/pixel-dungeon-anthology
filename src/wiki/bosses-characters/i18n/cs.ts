@@ -16,7 +16,6 @@ export default {
   special: 'Chování',
   quest: 'Úkol',
   reward: 'Odměna',
-  oneOf: 'Jedno z',
   army: 'Nemrtví trpaslíci',
   fistsAlive: 'Živé pěsti',
   damageTaken: 'Utrpěné poškození',

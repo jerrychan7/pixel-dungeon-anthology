@@ -16,7 +16,6 @@ export default {
   special: 'Zachowanie',
   quest: 'Zadanie',
   reward: 'Nagroda',
-  oneOf: 'Jedno z',
   army: 'Nieumarłe krasnoludy',
   fistsAlive: 'Żywe pięści',
   damageTaken: 'Otrzymywane obrażenia',

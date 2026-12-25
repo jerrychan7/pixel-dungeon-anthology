@@ -14,7 +14,7 @@ export default {
   bossFloor: 'طابق الزعيم: {boss}',
   shopFloor: 'في هذا الطابق متجر.',
   lastFloor: 'الطابق الأخير. لا وحوش فيه.',
-  monsters: 'الوحوش:',
+  monsters: 'الوحوش',
   startCount: 'عدد الوحوش',
   variant: 'الوحش الذي يظهر بدلًا من غيره يتحول إلى نوعه النادر باحتمال {chance}.',
   always: 'دائمًا في هذا الطابق:',

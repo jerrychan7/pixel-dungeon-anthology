@@ -20,7 +20,6 @@ export default {
   oneTarget: 'Satu sasaran',
   twoTargets: 'Dua sasaran',
   threeTargets: 'Tiga sasaran',
-  burning: 'Terbakar (giliran)',
   radius: 'Jejari (petak)',
   centerDamage: 'Kecederaan di tengah',
   edgeDamage: 'Kecederaan di tepi',

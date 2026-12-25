@@ -16,7 +16,6 @@ export default {
   special: 'Паводзіны',
   quest: 'Заданне',
   reward: 'Узнагарода',
-  oneOf: 'Адно з',
   army: 'Мёртвыя дварфы',
   fistsAlive: 'Жывых кулакоў',
   damageTaken: 'Шкода, якую ён атрымлівае',

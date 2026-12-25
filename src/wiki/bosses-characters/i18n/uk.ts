@@ -15,7 +15,6 @@ export default {
   special: 'Поведінка',
   quest: 'Завдання',
   reward: 'Нагорода',
-  oneOf: 'Одне з',
   army: 'Дварфів-нежиті',
   fistsAlive: 'Живих кулаків',
   damageTaken: 'Отримувана шкода',

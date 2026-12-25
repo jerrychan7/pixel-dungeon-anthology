@@ -19,7 +19,6 @@ export default {
   moveSpeed: 'Hareket hızı',
   spare: 'Fazla güç',
   extraDamage: 'Vuruş başına ek hasar',
-  upTo: 'en fazla {n}',
   strengthNeed: 'Güç gereksinimi',
   hits: 'Kırılana kadar vuruş',
   blocks: 'Vuruş başına emilen hasar',

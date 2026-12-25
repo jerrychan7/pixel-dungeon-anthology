@@ -39,6 +39,7 @@ export default {
   attackerFrozen: 'Atakanto: {freeze}, daŭro',
   youBurn: 'Vi: {burn}, daŭro',
   upTo: 'ĝis {turns}',
+  armorColumn: 'Defendaĵoj',
   goldPerHit: 'Oro elspezata por ĉiu ricevita bato',
   onAttacker: 'Sur la atakanto',
   onWearer: 'Sur la portanto',

@@ -102,8 +102,8 @@ export default {
   comboLink: 'la tabla de combos',
   armorShared: 'Común a todas las habilidades de armadura',
   armorKit: 'La armadura de clase se hace con el {kit} que suelta el {king} en el piso {depth}.',
-  upgradingSection: '“Mejorar objetos”',
-  noticingSection: '“Detectar cosas ocultas”',
-  levelsSection: '“Experiencia y niveles del héroe”',
+  upgradingSection: '“Upgrading items”',
+  noticingSection: '“Noticing hidden things”',
+  levelsSection: '“Experience and hero levels”',
   wandsLink: 'la página de varitas',
 } satisfies WikiTranslation<typeof en>;

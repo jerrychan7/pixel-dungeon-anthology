@@ -145,7 +145,7 @@ function QuestPeople(props: { start: number; end: number }) {
     const chance = seen.reduce((sum, one) => sum + one.chance, 0);
     const params = {
       npc: <EntryLink id={id} />,
-      floors: floorSpans(seen.map((one) => one.depth)).join(marksOf(ctx.language).comma),
+      floors: ltr(floorSpans(seen.map((one) => one.depth)).join(marksOf(ctx.language).comma)),
     };
     return chance > 0.999 ? (
       <p>{ctx.text('questSure', params)}</p>
@@ -163,7 +163,8 @@ function Monsters(props: { floor: LevelsData['floors'][string] }) {
     floor.mobs.length > 0 && (
       <>
         <p>
-          {ctx.text('monsters')}{' '}
+          {ctx.text('monsters')}
+          {marksOf(ctx.language).colon}
           <Names
             items={floor.mobs.map(({ id, share }) => (
               <>
@@ -243,7 +244,7 @@ function PickupSection(props: { data: Data }) {
       .map(([id, values]) => ({ depth: Number(id.slice('floors.'.length)), values }))
       .filter((one) => one.depth >= region.start && one.depth <= region.end);
     return [
-      floorSpans(found.map((one) => one.depth)).join(', '),
+      ltr(floorSpans(found.map((one) => one.depth)).join(marksOf(ctx.language).comma)),
       ...ASSIGNED.map((item) => {
         const values = found.map((one) => one.values[item] ?? 0);
         return percentRange(Math.min(...values), Math.max(...values));
@@ -299,7 +300,8 @@ function FloorRules(props: { data: Data }) {
         {ctx.text('feelings', {
           chance: percent(must(feelings[0]).chance),
           depth: 21,
-        })}{' '}
+        })}
+        {marksOf(ctx.language).space}
         <Names items={feelings.map((one) => ctx.text(`feeling.${one.feeling}`))} />
       </p>
       <p>{ctx.text('bossExit', { key: <EntryLink id="items.keys.SkeletonKey" /> })}</p>

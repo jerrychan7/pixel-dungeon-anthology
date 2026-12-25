@@ -2,7 +2,7 @@
 
 import type { JSX } from '@solidjs/web';
 import { EntryLink } from '../components/links';
-import { ltr, percent, span } from '../components/numbers';
+import { ltr, percent, span, percentText } from '../components/numbers';
 import type { PageInfo, TextValues } from '../core/page-context';
 import type { MonsterRow } from './collect';
 
@@ -56,7 +56,10 @@ function attackMoves(monster: MonsterRow, say: Say): void {
   }
   if (monster.stolenGold !== undefined) {
     const { chance, share } = monster.stolenGold;
-    say('mimicGold', { chance: percent(chance), share: ltr(`${share.min}–${share.max}%`) });
+    say('mimicGold', {
+      chance: percent(chance),
+      share: ltr(percentText(`${share.min}–${share.max}`)),
+    });
   }
 }
 

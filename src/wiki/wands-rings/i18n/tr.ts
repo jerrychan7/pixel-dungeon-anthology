@@ -20,7 +20,6 @@ export default {
   oneTarget: 'Tek hedef',
   twoTargets: 'İki hedef',
   threeTargets: 'Üç hedef',
-  burning: 'Yanma (tur)',
   radius: 'Yarıçap (kare)',
   centerDamage: 'Merkez hasarı',
   edgeDamage: 'Kenar hasarı',

@@ -16,7 +16,6 @@ export default {
   special: 'Comportamento',
   quest: 'Missione',
   reward: 'Ricompensa',
-  oneOf: 'Uno tra',
   army: 'Nani non-morti',
   fistsAlive: 'Pugni in vita',
   damageTaken: 'Danni che subisce',

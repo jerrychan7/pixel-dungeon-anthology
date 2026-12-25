@@ -6,7 +6,7 @@ import type { JSX } from '@solidjs/web';
 import { floorSpans } from '../core/floor-spans';
 import { EntryLink } from '../components/links';
 import { marksOf, Names } from '../components/List';
-import { percent, percentRange, span, wholePercent } from '../components/numbers';
+import { ltr, percent, percentRange, span, wholePercent } from '../components/numbers';
 import { Heading } from '../components/sections';
 import { Table } from '../components/Table';
 import { type PageInfo, usePage } from '../core/page-context';
@@ -109,7 +109,7 @@ export function TrapSection(props: { data: Data }) {
             {depths.length > 0 && (
               <p>
                 {ctx.text('trapFloors', {
-                  floors: floorSpans(depths).join(marksOf(ctx.language).comma),
+                  floors: ltr(floorSpans(depths).join(marksOf(ctx.language).comma)),
                 })}
               </p>
             )}

@@ -101,8 +101,8 @@ export default {
   armorShared: 'Агульнае для ўсіх здольнасцей даспеху',
   armorKit:
     'Даспех класа робяць з дапамогай прадмета «{kit}», які пакідае бос «{king}» на паверсе {depth}.',
-  upgradingSection: '«Паляпшэнне прадметаў»',
-  noticingSection: '«Як заўважыць схаванае»',
-  levelsSection: '«Досвед і ўзроўні героя»',
+  upgradingSection: '«Upgrading items»',
+  noticingSection: '«Noticing hidden things»',
+  levelsSection: '«Experience and hero levels»',
   wandsLink: 'старонка пра палачкі',
 } satisfies WikiTranslation<typeof en>;

@@ -20,7 +20,6 @@ export default {
   oneTarget: 'Un objetivo',
   twoTargets: 'Dos objetivos',
   threeTargets: 'Tres objetivos',
-  burning: 'Ardiendo (turnos)',
   radius: 'Radio (casillas)',
   centerDamage: 'Daño en el centro',
   edgeDamage: 'Daño en el borde',

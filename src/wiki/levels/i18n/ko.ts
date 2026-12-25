@@ -14,7 +14,7 @@ export default {
   bossFloor: '보스 층: {boss}',
   shopFloor: '이 층에는 상점이 있습니다.',
   lastFloor: '마지막 층입니다. 몬스터가 없습니다.',
-  monsters: '몬스터:',
+  monsters: '몬스터',
   startCount: '몬스터 수',
   variant: '새로 보충되는 몬스터는 {chance} 확률로 희귀 변종이 됩니다.',
   always: '이 층에 항상 있는 것:',

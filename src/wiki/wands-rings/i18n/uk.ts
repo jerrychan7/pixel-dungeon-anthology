@@ -20,7 +20,6 @@ export default {
   oneTarget: 'Одна ціль',
   twoTargets: 'Дві цілі',
   threeTargets: 'Три цілі',
-  burning: 'Горіння (ходи)',
   radius: 'Радіус (клітинки)',
   centerDamage: 'Шкода в центрі',
   edgeDamage: 'Шкода на краю',

@@ -3,7 +3,7 @@ import type { en } from './en';
 
 export default {
   intro:
-    '“Peraturan” menyenaraikan perkara yang dilakukan oleh peraturan permainan. “Nasihat” ialah cadangan Wiki ini sendiri, yang dirumuskan daripada peraturan tersebut; setiap satu memberikan sebabnya dengan pautan ke tempat fakta itu ditulis.',
+    '“Rules” menyenaraikan perkara yang dilakukan oleh peraturan permainan. “Advice” ialah cadangan Wiki ini sendiri, yang dirumuskan daripada peraturan tersebut; setiap satu memberikan sebabnya dengan pautan ke tempat fakta itu ditulis.',
   newcomer: 'Belum biasa dengan skrin permainan? Baca {screen} dan {controls} dahulu.',
   spoilerBosses: 'Halaman ini menunjukkan tingkah laku setiap bos dan cara melawannya.',
   spoilerRegions: 'Halaman ini menunjukkan bahaya, misi dan bos di setiap wilayah.',

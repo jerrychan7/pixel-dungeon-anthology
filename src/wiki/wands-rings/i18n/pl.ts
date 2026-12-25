@@ -20,7 +20,6 @@ export default {
   oneTarget: 'Jeden cel',
   twoTargets: 'Dwa cele',
   threeTargets: 'Trzy cele',
-  burning: 'Podpalenie (tury)',
   radius: 'Promień (pola)',
   centerDamage: 'Obrażenia w środku',
   edgeDamage: 'Obrażenia na skraju',

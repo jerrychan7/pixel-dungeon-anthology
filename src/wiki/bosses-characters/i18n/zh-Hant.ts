@@ -14,7 +14,6 @@ export default {
   special: '行為特點',
   quest: '任務',
   reward: '獎賞',
-  oneOf: '以下其一',
   army: '矮人亡靈數量',
   fistsAlive: '存活的拳頭',
   damageTaken: '它受到的傷害',

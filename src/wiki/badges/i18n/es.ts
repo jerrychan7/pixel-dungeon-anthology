@@ -10,7 +10,7 @@ export default {
   listRule:
     'La lista del juego muestra solo la mejor de cada grupo: el grado más alto de una medalla con varios grados; la más reciente de las medallas de jefes; la medalla de las cuatro causas de muerte en lugar de las individuales; la medalla de todos los objetos en lugar de las cuatro de identificación; cualquier otra medalla del apartado Victoria en lugar de la primera del Amuleto de Yendor; la medalla de todas las subclases en lugar de la de todas las clases. Las medallas ocultas siguen contando como conseguidas.',
   unlocks: 'Qué desbloquean las medallas',
-  needs: 'requiere',
+  unlockNeeds: '{what}: requiere {badge}',
   colon: ': ',
   unlockHuntress: 'la clase {name}',
   unlockTome:

@@ -10,7 +10,7 @@ export default {
   listRule:
     'Lista w grze pokazuje z każdej grupy tylko najlepszą odznakę: najwyższy stopień odznaki wielostopniowej; najpóźniejszą z odznak za bossów; odznakę za cztery przyczyny śmierci zamiast pojedynczych; odznakę za wszystkie przedmioty zamiast czterech odznak identyfikacji; dowolną inną odznakę z działu „Zwycięstwo” zamiast pierwszej odznaki za Amulet; odznakę za wszystkie specjalizacje zamiast tej za wszystkie klasy. Ukryte odznaki nadal są zdobyte.',
   unlocks: 'Co odblokowują odznaki',
-  needs: 'wymaga odznaki',
+  unlockNeeds: '{what}: wymaga odznaki {badge}',
   colon: ': ',
   unlockHuntress: 'klasa {name}',
   unlockTome:

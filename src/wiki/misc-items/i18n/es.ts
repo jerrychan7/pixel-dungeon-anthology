@@ -44,6 +44,7 @@ export default {
     ways: 'Elige una de',
   },
   effect: {
+    turns: '{buff} {turns}',
     nothing: 'Nada más',
     upTo: '{buff}, hasta {turns}',
     heal: 'Cura un {percent} de la vida máxima',

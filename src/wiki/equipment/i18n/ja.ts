@@ -19,7 +19,6 @@ export default {
   moveSpeed: '移動速度',
   spare: '過剰な力',
   extraDamage: '一撃の追加ダメージ',
-  upTo: '最大{n}',
   strengthNeed: '必要な力',
   hits: '壊れるまでの回数',
   blocks: '防ぐダメージ',

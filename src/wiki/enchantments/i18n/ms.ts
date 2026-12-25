@@ -39,6 +39,7 @@ export default {
   attackerFrozen: 'Penyerang: tempoh kesan {freeze}',
   youBurn: 'Anda: tempoh kesan {burn}',
   upTo: 'paling lama {turns}',
+  armorColumn: 'Zirah',
   goldPerHit: 'Emas dibelanjakan setiap kali dipukul',
   onAttacker: 'Pada penyerang',
   onWearer: 'Pada pemakai',

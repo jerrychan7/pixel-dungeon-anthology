@@ -43,6 +43,7 @@ export default {
     ways: 'בחירה באחד מאלה',
   },
   effect: {
+    turns: '{buff} {turns}',
     nothing: 'שום דבר נוסף',
     upTo: '{buff} למשך {turns} לכל היותר',
     heal: 'ריפוי של {percent} מהבריאות המרבית',

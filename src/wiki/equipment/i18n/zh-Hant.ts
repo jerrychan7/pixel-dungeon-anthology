@@ -19,7 +19,6 @@ export default {
   moveSpeed: '移動速度',
   spare: '多出的力量',
   extraDamage: '每次命中追加傷害',
-  upTo: '最多 {n}',
   strengthNeed: '力量需求',
   hits: '損壞前可用次數',
   blocks: '每次抵擋的傷害',

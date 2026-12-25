@@ -11,7 +11,7 @@ export default {
   listRule:
     'Oyundaki liste her kümeden yalnızca en iyisini gösterir: kademeli rozetin en yüksek seviyesi; baş düşman rozetlerinden en ilerideki; tek tek ölüm nedenleri yerine dört ölüm nedeninin tümü için olan rozet; dört tanımlama rozeti yerine tüm eşyalar rozeti; ilk muska rozeti yerine Zafer bölümündeki başka bir rozet; tüm sınıflar rozeti yerine tüm alt sınıflar rozeti. Gizlenen rozetler yine kazanılmış sayılır.',
   unlocks: 'Rozetlerin açtıkları',
-  needs: 'gereken',
+  unlockNeeds: '{what}: {badge} gerekir',
   colon: ': ',
   unlockHuntress: '{name} sınıfı',
   unlockTome:

@@ -39,6 +39,7 @@ export default {
   attackerFrozen: 'Aanvaller: {freeze}, duur',
   youBurn: 'Jij: {burn}, duur',
   upTo: 'tot {turns}',
+  armorColumn: 'Harnassen',
   goldPerHit: 'Goud per treffer die je krijgt',
   onAttacker: 'Op de aanvaller',
   onWearer: 'Op de drager',

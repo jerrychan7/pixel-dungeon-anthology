@@ -102,8 +102,8 @@ export default {
   armorShared: 'Komune al ĉiuj klasaj kapabloj',
   armorKit:
     'Klasan defendaĵon oni faras per {kit}, kiun faligas la ĉefmonstro {king} en la keletaĝo {depth}.',
-  upgradingSection: '“Plibonigo de aĵoj”',
-  noticingSection: '“Rimarkado de kaŝitaj aferoj”',
-  levelsSection: '“Sperto kaj niveloj de la heroo”',
+  upgradingSection: '“Upgrading items”',
+  noticingSection: '“Noticing hidden things”',
+  levelsSection: '“Experience and hero levels”',
   wandsLink: 'pri vergoj',
 } satisfies WikiTranslation<typeof en>;

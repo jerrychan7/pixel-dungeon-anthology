@@ -11,7 +11,7 @@ export default {
   listRule:
     'A játékban levő lista minden csoportból csak a legjobbat mutatja: a többfokozatú medál legmagasabb fokozatát; a főellenséges medálok közül a legutolsót; a mind a négy halálokért járó medált az egy-egy halálokért járók helyett; az összes tárgyért járó medált a négy azonosítási medál helyett; a „Győzelem” alatt bármelyik másik medált az első amulettes medál helyett; az összes alosztályért járó medált az összes kasztért járó helyett. Az elrejtett medálok is megvannak.',
   unlocks: 'Mit oldanak fel a medálok',
-  needs: 'ehhez kell:',
+  unlockNeeds: '{what}: ehhez kell: {badge}',
   colon: ': ',
   unlockHuntress: 'a {name} kaszt',
   unlockTome:

@@ -19,7 +19,6 @@ export default {
   moveSpeed: 'Szybkość ruchu',
   spare: 'Nadmiar siły',
   extraDamage: 'Dodatkowe obrażenia na trafienie',
-  upTo: 'maks. {n}',
   strengthNeed: 'Wymagana siła',
   hits: 'Trafienia do zepsucia',
   blocks: 'Pochłaniane obrażenia na trafienie',

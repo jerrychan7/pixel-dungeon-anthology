@@ -10,7 +10,7 @@ export default {
   listRule:
     'Seznam ve hře ukazuje jen nejlepší z každé sady: nejvyšší stupeň odstupňovaného odznaku; nejpozdější z odznaků za bosse; odznak za všechny čtyři příčiny smrti místo jednotlivých; odznak za všechny předměty místo čtyř odznaků za identifikaci; kterýkoli jiný odznak ze skupiny Vítězství místo prvního odznaku za Amulet; odznak za všechny specializace místo odznaku za všechna povolání. Skryté odznaky se stále počítají jako získané.',
   unlocks: 'Co odznaky odemykají',
-  needs: 'vyžaduje',
+  unlockNeeds: '{what}: vyžaduje {badge}',
   colon: ': ',
   unlockHuntress: 'povolání {name}',
   unlockTome:

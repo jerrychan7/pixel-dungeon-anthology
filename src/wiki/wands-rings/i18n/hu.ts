@@ -20,7 +20,6 @@ export default {
   oneTarget: 'Egy célpont',
   twoTargets: 'Két célpont',
   threeTargets: 'Három célpont',
-  burning: 'Égés (kör)',
   radius: 'Hatósugár (mező)',
   centerDamage: 'Sebzés középen',
   edgeDamage: 'Sebzés a szélen',

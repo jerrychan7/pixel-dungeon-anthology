@@ -19,7 +19,6 @@ export default {
   moveSpeed: '이동 속도',
   spare: '초과 힘',
   extraDamage: '명중당 추가 피해',
-  upTo: '최대 {n}',
   strengthNeed: '힘 요구치',
   hits: '망가지기까지의 횟수',
   blocks: '공격당 막는 피해',

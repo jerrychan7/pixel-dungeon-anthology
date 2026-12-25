@@ -20,7 +20,6 @@ export default {
   oneTarget: 'Ein Ziel',
   twoTargets: 'Zwei Ziele',
   threeTargets: 'Drei Ziele',
-  burning: 'Brennen (Züge)',
   radius: 'Radius (Felder)',
   centerDamage: 'Schaden im Zentrum',
   edgeDamage: 'Schaden am Rand',

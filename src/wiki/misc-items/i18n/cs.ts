@@ -43,6 +43,7 @@ export default {
     ways: 'Na výběr jedno z',
   },
   effect: {
+    turns: '{buff} {turns}',
     nothing: 'Nic dalšího',
     upTo: '{buff}, nejdéle {turns}',
     heal: 'Vyléčí {percent} maximálního zdraví',

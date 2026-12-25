@@ -124,12 +124,13 @@ describe('几个分类都用的写法', () => {
   const shown = (language: Parameters<typeof options>[0], view: Parameters<typeof markupIn>[1]) =>
     markupIn(createPageInfo(options(language)), view);
 
-  it('名字连成一行：平常只有简体中文用顿号，给了 traditional 时繁体也用', () => {
+  it('名字连成一行：按语言用顿号或逗号', () => {
     const items = ['a', <b>b</b>, 'c'];
     expect(shown('zh-Hans', () => <Names items={items} />)).toBe('a、<b>b</b>、c');
-    expect(shown('zh-Hant', () => <Names items={items} />)).toBe('a, <b>b</b>, c');
+    expect(shown('zh-Hant', () => <Names items={items} />)).toBe('a、<b>b</b>、c');
     expect(shown('zh-Hant', () => <Names items={items} traditional />)).toBe('a、<b>b</b>、c');
-    expect(shown('ja', () => <Names items={items} traditional />)).toBe('a, <b>b</b>, c');
+    expect(shown('ja', () => <Names items={items} traditional />)).toBe('a、<b>b</b>、c');
+    expect(shown('en', () => <Names items={items} />)).toBe('a, <b>b</b>, c');
     const ids = ['items.potions.PotionOfMight', 'items.potions.PotionOfFrost'];
     expect(english(() => <EntryLinks ids={ids} />)).toBe(
       '<a href="#potion-of-might">Potion of Might</a>, <a href="#potion-of-frost">Potion of Frost</a>',
@@ -371,7 +372,7 @@ describe('单复数', () => {
       plainText(createPageInfo(options(language)).common('turns', { n }));
     expect(turns('en', 1)).toBe('1 turn');
     expect(turns('en', 2)).toBe('2 turns');
-    expect(turns('ja', 1)).toBe('1 turn');
+    expect(turns('ja', 1)).toBe('1ターン');
     const page = createPageInfo(options('en'));
     expect(plainText(page.common('turns', { n: range(1, 3) }))).toBe('1–3 turns');
     expect(plainText(page.common('turns', { n: range(1, 1) }))).toBe('1 turn');

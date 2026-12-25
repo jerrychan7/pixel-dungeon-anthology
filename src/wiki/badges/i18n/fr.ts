@@ -10,7 +10,7 @@ export default {
   listRule:
     "La liste du jeu n'affiche que le meilleur de chaque série : le niveau le plus élevé d'un badge à paliers ; le plus avancé des badges de boss ; le badge des quatre causes de mort à la place des badges séparés ; le badge de tous les objets à la place des quatre badges d'identification ; n'importe quel autre badge de la section Victoire à la place du premier badge de l'amulette ; le badge de toutes les sous-classes à la place de celui de toutes les classes. Les badges cachés restent obtenus.",
   unlocks: 'Ce que débloquent les badges',
-  needs: 'nécessite',
+  unlockNeeds: '{what} : nécessite {badge}',
   colon: ' : ',
   unlockHuntress: 'la classe {name}',
   unlockTome:

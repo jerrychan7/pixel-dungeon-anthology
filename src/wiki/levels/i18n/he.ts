@@ -91,7 +91,7 @@ export default {
   },
   provided: 'בקומה הזו יש גם {item}.',
   vaultKey: 'בשביל התיבות צריך גם את הפריט {key}, שנמצא בקומה הזו.',
-  floorsSeen: 'קומות \u2066{floors}\u2069, {chance} בכל אחת; לפחות פעם אחת במשחק: {game}.',
+  floorsSeen: 'קומות {floors}, {chance} בכל אחת; לפחות פעם אחת במשחק: {game}.',
   contents: 'תכולה',
   kindColumn: 'סוג',
   inRoom: 'סיכוי בחדר',
@@ -146,12 +146,11 @@ export default {
   torch: 'עם לפיד דולק טווח הראייה הוא לפחות {cells} משבצות.',
   usualView:
     'בלי האתגר "{challenge}", טווח הראייה ברוב הקומות הוא {cells} משבצות; בקומות שבהן הוא קצר יותר זה כתוב.',
-  questSure: '{npc}: פעם אחת בכל משחק, באחת מהקומות \u2066{floors}\u2069.',
-  questMostly:
-    '{npc}: לכל היותר באחת מהקומות \u2066{floors}\u2069; ההופעה קורית ב־{chance} מהמשחקים.',
+  questSure: '{npc}: פעם אחת בכל משחק, באחת מהקומות {floors}.',
+  questMostly: '{npc}: לכל היותר באחת מהקומות {floors}; ההופעה קורית ב־{chance} מהמשחקים.',
   noSpawn:
     'בקומה הזו לא מונחים המזון ושאר הפריטים שקומה רגילה מקבלת. מה שהיה אמור להופיע כאן הולך לאיבוד.',
-  floorsMostly: 'נפוץ בהרבה בקומות \u2066{floors}\u2069: {chance}.',
+  floorsMostly: 'נפוץ בהרבה בקומות {floors}: {chance}.',
   goods: 'הסחורה והמחירים מפורטים בכל קומה שיש בה חנות: {floors}.',
   dewVial: '{item}: בדיוק אחד בכל משחק, באחת מהקומות {floors}.',
   bossExit: 'היציאה נעולה; הבוס מפיל את הפריט {key}, שפותח אותה.',
@@ -167,14 +166,14 @@ export default {
   startNote:
     'מספר המפלצות הוא כמה יש כשמגיעים לקומה, בלי החדרים המיוחדים. במקום מפלצות שנהרגו מופיעות לאט חדשות.',
   variantNames: 'זנים נדירים: {names}',
-  trapFloors: 'קומות: \u2066{floors}\u2069.',
+  trapFloors: 'קומות: {floors}.',
   summonOne: '{count} ({chance})',
   rule: {
     locked: 'דלת נעולה נפתחת בעזרת {key} שנמצא באותה קומה.',
     door: 'סיכוי לדלת נסתרת: בקומה {first} אין; בקומות {rising} הוא עולה מ־{early} עד {last}; מקומה {fixed} והלאה {later}. לחנות בקומה {depth} אף פעם אין דלת כזו.',
     barricade: 'מתרסים וכונניות ספרים אפשר לשרוף: באותה קומה מונח הפריט {item}.',
   },
-  usualFloors: 'אם לא כתוב אחרת בחדר, הוא יכול להופיע בקומות \u2066{floors}\u2069.',
+  usualFloors: 'אם לא כתוב אחרת בחדר, הוא יכול להופיע בקומות {floors}.',
   floorsUsual: 'הסיכוי בכל קומה: {chance}; לפחות פעם אחת במשחק: {game}.',
   quantity: 'כמות',
   from: {

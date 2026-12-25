@@ -39,6 +39,7 @@ export default {
   attackerFrozen: '攻撃者：{freeze}の時間',
   youBurn: 'あなた：{burn}の時間',
   upTo: '最大{turns}',
+  armorColumn: '鎧',
   goldPerHit: '被弾ごとの消費ゴールド',
   onAttacker: '攻撃者に付く',
   onWearer: '装備者に付く',

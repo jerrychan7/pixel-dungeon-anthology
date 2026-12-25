@@ -29,7 +29,6 @@ export default {
   price: 'Giá bán',
   shopPrice: 'Giá ở cửa hàng',
   sampled: 'Ước tính bằng cách lấy mẫu.',
-  value: 'Giá trị',
   shopFloor21:
     'Cửa hàng ở tầng {impShopDepth} chỉ có khi bạn hoàn thành nhiệm vụ của tiểu quỷ trước lúc đến tầng đó lần đầu.',
   timerRestarts: 'Tính lại thời gian từ đầu, không cộng dồn.',
@@ -98,5 +97,13 @@ export default {
     PIT: 'Đáy hố',
     ALTAR: 'Phòng hiến tế',
   },
-  marks: { comma: ', ', colon: ': ', semicolon: '; ', open: ' (', close: ')' },
+  marks: {
+    comma: ', ',
+    colon: ': ',
+    semicolon: '; ',
+    open: ' (',
+    close: ')',
+    space: ' ',
+    percent: '{n}%',
+  },
 } satisfies WikiTranslation<typeof en>;

@@ -99,8 +99,8 @@ export default {
   comboLink: 'kombo tablosu',
   armorShared: 'Tüm sınıf zırhı yetenekleri',
   armorKit: 'Sınıf zırhı, {king} tarafından {depth}. katta düşürülen {kit} ile yapılır.',
-  upgradingSection: '“Eşya yükseltme”',
-  noticingSection: '“Gizli şeyleri fark etme”',
-  levelsSection: '“Deneyim ve kahraman seviyeleri”',
+  upgradingSection: '“Upgrading items”',
+  noticingSection: '“Noticing hidden things”',
+  levelsSection: '“Experience and hero levels”',
   wandsLink: 'asalar sayfası',
 } satisfies WikiTranslation<typeof en>;

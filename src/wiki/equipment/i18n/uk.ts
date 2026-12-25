@@ -19,7 +19,6 @@ export default {
   moveSpeed: 'Швидкість руху',
   spare: 'Надлишок сили',
   extraDamage: 'Додаткова шкода за удар',
-  upTo: 'до {n}',
   strengthNeed: 'Потрібна сила',
   hits: 'Ударів до поломки',
   blocks: 'Поглинання шкоди за удар',

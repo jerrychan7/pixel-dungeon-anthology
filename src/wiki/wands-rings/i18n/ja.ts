@@ -20,7 +20,6 @@ export default {
   oneTarget: '対象が一体',
   twoTargets: '対象が二体',
   threeTargets: '対象が三体',
-  burning: '燃焼（ターン）',
   radius: '半径（マス）',
   centerDamage: '中心のダメージ',
   edgeDamage: '端のダメージ',

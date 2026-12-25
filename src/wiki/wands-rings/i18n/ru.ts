@@ -20,7 +20,6 @@ export default {
   oneTarget: 'Одна цель',
   twoTargets: 'Две цели',
   threeTargets: 'Три цели',
-  burning: 'Горение (ходов)',
   radius: 'Радиус (клеток)',
   centerDamage: 'Урон в центре',
   edgeDamage: 'Урон у края',

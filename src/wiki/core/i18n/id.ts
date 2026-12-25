@@ -29,7 +29,6 @@ export default {
   price: 'Harga jual',
   shopPrice: 'Harga toko',
   sampled: 'Diperkirakan lewat pengambilan sampel.',
-  value: 'Nilai',
   shopFloor21:
     'Toko di lantai {impShopDepth} hanya ada jika kamu menyelesaikan misi imp sebelum pertama kali mencapai lantai itu.',
   timerRestarts: 'Waktunya dihitung ulang dari awal; durasinya tidak menumpuk.',
@@ -98,5 +97,13 @@ export default {
     PIT: 'Dasar lubang',
     ALTAR: 'Ruang persembahan',
   },
-  marks: { comma: ', ', colon: ': ', semicolon: '; ', open: ' (', close: ')' },
+  marks: {
+    comma: ', ',
+    colon: ': ',
+    semicolon: '; ',
+    open: ' (',
+    close: ')',
+    space: ' ',
+    percent: '{n}%',
+  },
 } satisfies WikiTranslation<typeof en>;

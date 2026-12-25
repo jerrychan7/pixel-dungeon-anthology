@@ -16,7 +16,6 @@ export default {
   special: 'Поведение',
   quest: 'Задание',
   reward: 'Награда',
-  oneOf: 'Одно из',
   army: 'Дворфы-нежить',
   fistsAlive: 'Живых дланей',
   damageTaken: 'Получаемый урон',

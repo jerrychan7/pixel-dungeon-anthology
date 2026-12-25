@@ -19,7 +19,6 @@ export default {
   moveSpeed: 'Хуткасць руху',
   spare: 'Лішак сілы',
   extraDamage: 'Дадатковая шкода за ўдар',
-  upTo: 'не больш за {n}',
   strengthNeed: 'Патрэбная сіла',
   hits: 'Удараў да паломкі',
   blocks: 'Паглынае шкоды за ўдар',

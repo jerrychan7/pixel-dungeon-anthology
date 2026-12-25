@@ -16,7 +16,6 @@ export default {
   special: 'Hành vi',
   quest: 'Nhiệm vụ',
   reward: 'Phần thưởng',
-  oneOf: 'Một trong số',
   army: 'Số người lùn xác sống',
   fistsAlive: 'Nắm đấm còn sống',
   damageTaken: 'Sát thương nó phải nhận',

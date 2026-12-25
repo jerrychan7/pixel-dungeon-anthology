@@ -4,7 +4,7 @@ import { Challenges } from '@content/Challenges';
 import { HeroClass } from '@logic/actors/hero/HeroClass';
 import { HeroSubClass } from '@logic/actors/hero/HeroSubClass';
 import { t as levelText } from '@logic/levels/i18n';
-import { capitalizeShown } from '@shared/i18n';
+import { capitalizeInEnglish, language } from '@shared/i18n';
 import type { JSX } from '@solidjs/web';
 import { EntryLink } from '../components/links';
 
@@ -70,6 +70,14 @@ const LINKS: Readonly<Record<string, string>> = {
   floor25: 'floors.25',
 };
 
+// 游戏的地形名首字母大写。填进句子中间时改成小写；英文照原样，德语的名词本来就大写。
+function midSentence(name: string): string {
+  const code = language();
+  return code === 'en' || code === 'de'
+    ? name
+    : name.charAt(0).toLocaleLowerCase(code) + name.slice(1);
+}
+
 // 从游戏词条取的名字，跟着当前语言变。
 export function names(): Record<string, string> {
   const challenge = (mask: number): string => {
@@ -80,16 +88,16 @@ export function names(): Record<string, string> {
     return name;
   };
   return {
-    warrior: capitalizeShown(HeroClass.title('WARRIOR')),
-    mage: capitalizeShown(HeroClass.title('MAGE')),
-    rogue: capitalizeShown(HeroClass.title('ROGUE')),
-    warden: capitalizeShown(HeroSubClass.title('WARDEN')),
-    berserker: capitalizeShown(HeroSubClass.title('BERSERKER')),
+    warrior: capitalizeInEnglish(HeroClass.title('WARRIOR')),
+    mage: capitalizeInEnglish(HeroClass.title('MAGE')),
+    rogue: capitalizeInEnglish(HeroClass.title('ROGUE')),
+    warden: capitalizeInEnglish(HeroSubClass.title('WARDEN')),
+    berserker: capitalizeInEnglish(HeroSubClass.title('BERSERKER')),
     noFood: challenge(Challenges.NO_FOOD),
     noHerbalism: challenge(Challenges.NO_HERBALISM),
     noScrolls: challenge(Challenges.NO_SCROLLS),
-    pot: levelText('Level.alchemyName'),
-    grass: levelText('Level.highGrassName'),
+    pot: midSentence(levelText('Level.alchemyName')),
+    grass: midSentence(levelText('Level.highGrassName')),
   };
 }
 

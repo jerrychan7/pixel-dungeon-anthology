@@ -35,11 +35,7 @@ function effectText(ctx: PageInfo, effect: Effect): JSX.Element {
   if (effect.buff === 'actors.buffs.Burning') {
     return ctx.text('effect.upTo', { buff, turns: <Turns n={must(effect.turns)} /> });
   }
-  return (
-    <>
-      {buff} <Turns n={must(effect.turns)} />
-    </>
-  );
+  return ctx.text('effect.turns', { buff, turns: <Turns n={must(effect.turns)} /> });
 }
 
 export function EntryTables(props: { entry: Entry }) {

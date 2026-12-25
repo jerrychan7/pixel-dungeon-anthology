@@ -43,6 +43,7 @@ export default {
     ways: 'Διάλεξε ένα από',
   },
   effect: {
+    turns: '{buff} {turns}',
     nothing: 'Τίποτε άλλο',
     upTo: '{buff}: έως {turns}',
     heal: 'Αναπληρώνει το {percent} της μέγιστης ζωής',

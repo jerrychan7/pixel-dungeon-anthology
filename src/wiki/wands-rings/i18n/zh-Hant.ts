@@ -20,7 +20,6 @@ export default {
   oneTarget: '一個目標',
   twoTargets: '兩個目標',
   threeTargets: '三個目標',
-  burning: '燃燒（回合）',
   radius: '半徑（格）',
   centerDamage: '中心傷害',
   edgeDamage: '邊緣傷害',

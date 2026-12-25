@@ -38,6 +38,7 @@ export const en = {
   attackerFrozen: 'Attacker: {freeze}, duration',
   youBurn: 'You: {burn}, duration',
   upTo: 'up to {turns}',
+  armorColumn: 'Armor',
   goldPerHit: 'Gold spent per hit taken',
   onAttacker: 'On the attacker',
   onWearer: 'On the wearer',

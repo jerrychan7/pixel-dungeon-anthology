@@ -19,7 +19,6 @@ export const en = {
   moveSpeed: 'Movement speed',
   spare: 'Spare strength',
   extraDamage: 'Extra damage per hit',
-  upTo: 'up to {n}',
   strengthNeed: 'Strength need',
   hits: 'Hits before breaking',
   blocks: 'Damage blocked per hit',

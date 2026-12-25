@@ -11,7 +11,7 @@ export default {
   listRule:
     "L'elenco nel gioco mostra solo la migliore di ogni serie: il livello più alto di una medaglia a livelli; l'ultima in ordine tra le medaglie dei boss; la medaglia per tutte e quattro le cause di morte invece delle singole; la medaglia per tutti gli oggetti invece delle quattro medaglie di identificazione; qualsiasi altra medaglia nella sezione Vittoria invece della prima medaglia dell'amuleto; la medaglia per tutte le sottoclassi invece di quella per tutte le classi. Le medaglie nascoste restano comunque ottenute.",
   unlocks: 'Che cosa sbloccano le medaglie',
-  needs: 'serve',
+  unlockNeeds: '{what}: serve {badge}',
   colon: ': ',
   unlockHuntress: 'la classe {name}',
   unlockTome:

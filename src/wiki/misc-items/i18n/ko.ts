@@ -43,6 +43,7 @@ export default {
     ways: '둘 중 하나 선택',
   },
   effect: {
+    turns: '{buff} {turns}',
     nothing: '다른 효과 없음',
     upTo: '{buff}, 최대 {turns}',
     heal: '최대 체력의 {percent} 회복',

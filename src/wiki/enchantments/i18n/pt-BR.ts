@@ -39,6 +39,7 @@ export default {
   attackerFrozen: 'Atacante: duração do efeito {freeze}',
   youBurn: 'Você: duração do efeito {burn}',
   upTo: 'até {turns}',
+  armorColumn: 'Armaduras',
   goldPerHit: 'Ouro gasto por golpe sofrido',
   onAttacker: 'No atacante',
   onWearer: 'Em quem usa',

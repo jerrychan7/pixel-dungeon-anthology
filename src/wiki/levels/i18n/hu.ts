@@ -14,7 +14,7 @@ export default {
   bossFloor: 'Főellenséges emelet: {boss}',
   shopFloor: 'Ezen az emeleten van bolt.',
   lastFloor: 'Az utolsó emelet. Nincsenek szörnyek.',
-  monsters: 'Szörnyek:',
+  monsters: 'Szörnyek',
   startCount: 'Szörnyek száma',
   variant: 'A pótlásként megjelenő szörny {chance} eséllyel a ritka változata lesz.',
   always: 'Ezen az emeleten mindig van:',

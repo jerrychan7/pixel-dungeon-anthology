@@ -9,7 +9,7 @@ import type { JSX } from '@solidjs/web';
 import { DroppedBy } from '../components/DroppedBy';
 import { Intro } from '../components/Intro';
 import { EntryLink } from '../components/links';
-import { EntryLinks, Names } from '../components/List';
+import { EntryLinks, Names, marksOf } from '../components/List';
 import { percent, Turns } from '../components/numbers';
 import { Entry, Rules } from '../components/sections';
 import { itemOf } from '../core/game';
@@ -92,8 +92,10 @@ function WandCommon(props: { data: Data }) {
         {ctx.text('zapTime', {
           turns: <Turns n={common.zapTime} />,
           through: <EntryLinks ids={THROUGH} />,
-        })}{' '}
-        {ctx.text('selfZap')}{' '}
+        })}
+        {marksOf(ctx.language).space}
+        {ctx.text('selfZap')}
+        {marksOf(ctx.language).space}
         {ctx.text('shopkeeper', { shopkeeper: <EntryLink id="actors.mobs.npcs.Shopkeeper" /> })}
       </p>
       <LevelTable
@@ -110,7 +112,8 @@ function WandCommon(props: { data: Data }) {
       />
       <p>{ctx.text('recharging')}</p>
       <p>
-        {ctx.text('meleeRule')}{' '}
+        {ctx.text('meleeRule')}
+        {marksOf(ctx.language).space}
         {ctx.text('battlemageRule', {
           name: battlemage(),
           wand: <EntryLink id="items.wands.WandOfMagicMissile" />,
@@ -135,12 +138,14 @@ function WandCommon(props: { data: Data }) {
         {ctx.text('wandBreak', {
           base: common.brokenLevel,
           wand: <EntryLink id="items.wands.WandOfDisintegration" />,
-        })}{' '}
+        })}
+        {marksOf(ctx.language).space}
         {ctx.text('notSold')}
       </p>
       {example !== undefined && (
         <p>
-          {ctx.text('merge', { turns: <Turns n={example.turns} /> })}{' '}
+          {ctx.text('merge', { turns: <Turns n={example.turns} /> })}
+          {marksOf(ctx.language).space}
           {ctx.text('mergeExample', {
             a: example.source,
             b: example.target,
@@ -228,7 +233,9 @@ const WAND_EFFECTS: Record<WandId, (of: Effect) => JSX.Element> = {
   'items.wands.WandOfPoison': ({ ctx, columns }) => (
     <>
       <p>
-        {ctx.text('poison')} {ctx.common('timerRestarts')}
+        {ctx.text('poison')}
+        {marksOf(ctx.language).space}
+        {ctx.common('timerRestarts')}
       </p>
       {columns([
         [

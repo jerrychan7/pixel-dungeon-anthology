@@ -17,7 +17,6 @@ export default {
   special: 'Perilaku',
   quest: 'Misi',
   reward: 'Hadiah',
-  oneOf: 'Salah satu dari',
   army: 'Kurcaci mayat hidup',
   fistsAlive: 'Tinju yang masih hidup',
   damageTaken: 'Kerusakan yang diterimanya',

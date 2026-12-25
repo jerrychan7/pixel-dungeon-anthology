@@ -44,6 +44,7 @@ export default {
     ways: 'Una a scelta tra',
   },
   effect: {
+    turns: '{buff} {turns}',
     nothing: "Nient'altro",
     upTo: '{buff} fino a {turns}',
     heal: 'Cura: {percent} della salute massima',

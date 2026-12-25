@@ -19,7 +19,6 @@ export default {
   moveSpeed: 'سرعة الحركة',
   spare: 'فائض القوة',
   extraDamage: 'الضرر الإضافي في كل ضربة',
-  upTo: 'حتى {n}',
   strengthNeed: 'القوة اللازمة',
   hits: 'الضربات قبل التلف',
   blocks: 'الضرر الممتص في كل ضربة',

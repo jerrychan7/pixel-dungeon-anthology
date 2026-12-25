@@ -20,7 +20,6 @@ export default {
   oneTarget: 'هدف واحد',
   twoTargets: 'هدفان',
   threeTargets: 'ثلاثة أهداف',
-  burning: 'الاحتراق (أدوار)',
   radius: 'نصف القطر (خانات)',
   centerDamage: 'الضرر في المركز',
   edgeDamage: 'الضرر عند الطرف',

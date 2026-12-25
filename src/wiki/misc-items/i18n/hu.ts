@@ -43,6 +43,7 @@ export default {
     ways: 'Ezek egyike választható',
   },
   effect: {
+    turns: '{buff} {turns}',
     nothing: 'Semmi más',
     upTo: '{buff}, legfeljebb {turns}ig',
     heal: 'Visszaadja a maximális életerő {percent}-át',

@@ -10,7 +10,7 @@ export const en = {
   listRule:
     'The list in the game shows only the best of each set: the highest level of a tiered badge; the latest of the boss badges; the badge for all four death causes instead of the single ones; the badge for all items instead of the four identification badges; any other badge under Winning instead of the first Amulet badge; the badge for all subclasses instead of the one for all classes. Hidden badges are still earned.',
   unlocks: 'What badges unlock',
-  needs: 'needs',
+  unlockNeeds: '{what}: needs {badge}',
   colon: ': ',
   unlockHuntress: 'the {name} class',
   unlockTome:

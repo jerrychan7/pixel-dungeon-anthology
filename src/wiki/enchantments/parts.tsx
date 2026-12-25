@@ -1,7 +1,7 @@
 // 附魔和刻印两部分都用的几块。
 
 import type { JSX } from '@solidjs/web';
-import { Names } from '../components/List';
+import { Names, marksOf } from '../components/List';
 import { ltr, percent } from '../components/numbers';
 import { Table } from '../components/Table';
 import { usePage } from '../core/page-context';
@@ -36,7 +36,8 @@ export function ByLevel<Row extends { readonly level: number }>(props: {
       />
       {last !== undefined && (
         <p>
-          {ctx.text('higher', { level: levelLabel(last.level) })}{' '}
+          {ctx.text('higher', { level: levelLabel(last.level) })}
+          {marksOf(ctx.language).space}
           <Names
             items={lines.map(([label, cell]) => (
               <>

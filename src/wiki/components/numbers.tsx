@@ -2,6 +2,9 @@
 // 除了 Turns 都是函数，不是组件：常常直接填进词条的占位符，写成 { n: range(1, 3) }。
 
 import type { JSX } from '@solidjs/web';
+import { language } from '@shared/i18n';
+import { common } from '../core/draft';
+import { draftText } from '../core/draft-format';
 import { plainText } from '../core/markup';
 import { usePage } from '../core/page-context';
 import type { Range } from '../core/types';
@@ -62,10 +65,17 @@ export function Turns(props: { n: JSX.Element | Range }) {
   return usePage().common('turns', { n: isRange(n) ? span(n) : n });
 }
 
+/** 数后面或前面加百分号，位置按这一页的语言。 */
+export function percentText(n: string): string {
+  // 不从页面上取语言：percent 在页面外面也能调用。查漏用的 test 语言照英文写。
+  const code = language();
+  return draftText(common['marks.percent'], code === 'test' ? 'en' : code).replace('{n}', n);
+}
+
 /** 0 到 1 之间的概率写成百分数。不是零但舍入成零的写 <0.1%。 */
 export function percent(p: number): JSX.Element {
   if (p > 0 && p < 0.0005) {
-    return ltr('<0.1%');
+    return ltr(`<${percentText('0.1')}`);
   }
-  return ltr(`${trim(p * 100, 1)}%`);
+  return ltr(percentText(trim(p * 100, 1)));
 }

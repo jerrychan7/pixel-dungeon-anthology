@@ -1,7 +1,7 @@
 // 护甲页的正文。
 
 import { HeroSubClass } from '@logic/actors/hero/HeroSubClass';
-import { capitalizeShown } from '@shared/i18n';
+import { capitalizeInEnglish } from '@shared/i18n';
 import { ItemIntro } from '../components/Intro';
 import { EntryLink, PageLink, StatusLink } from '../components/links';
 import { List } from '../components/List';
@@ -133,7 +133,7 @@ function ClassArmor(props: { data: Data; id: EntryId }) {
     roots: <StatusLink name="Roots" />,
     blindness: <StatusLink name="Blindness" />,
     fury: <StatusLink name="Fury" />,
-    berserker: capitalizeShown(HeroSubClass.title(HeroSubClass.BERSERKER)),
+    berserker: capitalizeInEnglish(HeroSubClass.title(HeroSubClass.BERSERKER)),
     share: props.data.rules.furyShare,
   };
   return (

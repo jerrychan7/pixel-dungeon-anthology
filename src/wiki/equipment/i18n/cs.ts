@@ -19,7 +19,6 @@ export default {
   moveSpeed: 'Rychlost pohybu',
   spare: 'Přebytečná síla',
   extraDamage: 'Poškození navíc na zásah',
-  upTo: 'až {n}',
   strengthNeed: 'Potřebná síla',
   hits: 'Zásahů do rozbití',
   blocks: 'Pohltí na zásah',

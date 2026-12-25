@@ -29,7 +29,6 @@ export default {
   price: 'Prodejní cena',
   shopPrice: 'Cena v obchodě',
   sampled: 'Odhad z náhodných vzorků.',
-  value: 'Hodnota',
   shopFloor21:
     'Obchod na {impShopDepth}. podlaží existuje, jen když splníš úkol impa dřív, než na to podlaží poprvé dojdeš.',
   timerRestarts: 'Odpočet začne znovu od začátku; doby trvání se nesčítají.',
@@ -98,5 +97,13 @@ export default {
     PIT: 'Jáma',
     ALTAR: 'Obětní komnata',
   },
-  marks: { comma: ', ', colon: ': ', semicolon: '; ', open: ' (', close: ')' },
+  marks: {
+    comma: ', ',
+    colon: ': ',
+    semicolon: '; ',
+    open: ' (',
+    close: ')',
+    space: ' ',
+    percent: '{n}%',
+  },
 } satisfies WikiTranslation<typeof en>;

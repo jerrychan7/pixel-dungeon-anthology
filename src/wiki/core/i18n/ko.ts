@@ -29,7 +29,6 @@ export default {
   price: '판매 가격',
   shopPrice: '상점 가격',
   sampled: '표본을 뽑아 추정한 값입니다.',
-  value: '값',
   shopFloor21:
     '{impShopDepth}층의 상점은 그 층에 처음 도착하기 전에 임프의 퀘스트를 끝내야만 생깁니다.',
   timerRestarts: '시간을 처음부터 다시 세며, 지속 시간은 누적되지 않습니다.',
@@ -98,5 +97,13 @@ export default {
     PIT: '구덩이 방',
     ALTAR: '제물의 방',
   },
-  marks: { comma: ', ', colon: ': ', semicolon: '; ', open: ' (', close: ')' },
+  marks: {
+    comma: ', ',
+    colon: ': ',
+    semicolon: '; ',
+    open: '(',
+    close: ')',
+    space: ' ',
+    percent: '{n}%',
+  },
 } satisfies WikiTranslation<typeof en>;

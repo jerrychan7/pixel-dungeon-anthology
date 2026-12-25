@@ -29,7 +29,6 @@ export default {
   price: '売値',
   shopPrice: '店の価格',
   sampled: 'サンプリングによる推定値。',
-  value: '数値',
   shopFloor21:
     '{impShopDepth}階の店は、その階に初めて着く前にインプのクエストを達成した場合だけ現れる。',
   timerRestarts: 'ターン数は最初から数え直しになり、合算されない。',
@@ -98,5 +97,13 @@ export default {
     PIT: '穴の底の部屋',
     ALTAR: '生贄の間',
   },
-  marks: { comma: '、', colon: '：', semicolon: '；', open: '（', close: '）' },
+  marks: {
+    comma: '、',
+    colon: '：',
+    semicolon: '；',
+    open: '（',
+    close: '）',
+    space: '',
+    percent: '{n}%',
+  },
 } satisfies WikiTranslation<typeof en>;

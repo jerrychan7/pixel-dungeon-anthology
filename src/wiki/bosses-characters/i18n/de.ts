@@ -16,7 +16,6 @@ export default {
   special: 'Verhalten',
   quest: 'Quest',
   reward: 'Belohnung',
-  oneOf: 'Eines davon',
   army: 'Untote Zwerge',
   fistsAlive: 'Lebende Fäuste',
   damageTaken: 'Erlittener Schaden',

@@ -39,6 +39,7 @@ export default {
   attackerFrozen: 'Атакующий: эффект «{freeze}», длительность',
   youBurn: 'Ты: эффект «{burn}», длительность',
   upTo: 'максимум {turns}',
+  armorColumn: 'Броня',
   goldPerHit: 'Золото за каждый полученный удар',
   onAttacker: 'На атакующем',
   onWearer: 'На владельце',

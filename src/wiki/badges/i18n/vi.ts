@@ -10,7 +10,7 @@ export default {
   listRule:
     'Danh sách trong trò chơi chỉ hiện cái tốt nhất của mỗi nhóm: cấp cao nhất của huy hiệu nhiều cấp; huy hiệu trùm mới nhất; huy hiệu cho cả bốn nguyên nhân chết thay cho từng cái riêng; huy hiệu cho mọi vật phẩm thay cho bốn huy hiệu nhận diện; một huy hiệu khác ở mục Chiến thắng thay cho huy hiệu Bùa đầu tiên; huy hiệu cho mọi lớp phụ thay cho huy hiệu cho mọi lớp. Huy hiệu bị ẩn vẫn được tính là đã nhận.',
   unlocks: 'Huy hiệu mở khóa những gì',
-  needs: 'cần',
+  unlockNeeds: '{what}: cần {badge}',
   colon: ': ',
   unlockHuntress: 'lớp {name}',
   unlockTome:

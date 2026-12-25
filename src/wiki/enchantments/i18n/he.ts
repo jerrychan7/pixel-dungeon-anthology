@@ -37,6 +37,7 @@ export default {
   attackerFrozen: 'התוקף: משך ההשפעה {freeze}',
   youBurn: 'עליך: משך ההשפעה {burn}',
   upTo: 'עד {turns}',
+  armorColumn: 'שריון',
   goldPerHit: 'זהב לכל פגיעה בך',
   onAttacker: 'על התוקף',
   onWearer: 'על הלובש',

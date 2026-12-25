@@ -43,6 +43,7 @@ export default {
     ways: 'Välj en av',
   },
   effect: {
+    turns: '{buff} {turns}',
     nothing: 'Inget annat',
     upTo: '{buff} i upp till {turns}',
     heal: 'Läker {percent} av maxhälsan',

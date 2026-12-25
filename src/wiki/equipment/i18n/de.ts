@@ -19,7 +19,6 @@ export default {
   moveSpeed: 'Bewegungsgeschwindigkeit',
   spare: 'Überschüssige Stärke',
   extraDamage: 'Zusatzschaden pro Treffer',
-  upTo: 'bis zu {n}',
   strengthNeed: 'Stärkeanforderung',
   hits: 'Treffer bis kaputt',
   blocks: 'Absorbierter Schaden pro Treffer',

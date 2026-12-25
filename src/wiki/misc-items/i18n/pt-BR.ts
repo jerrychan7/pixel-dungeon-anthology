@@ -43,6 +43,7 @@ export default {
     ways: 'Escolha entre',
   },
   effect: {
+    turns: '{buff} {turns}',
     nothing: 'Nada mais',
     upTo: '{buff} por até {turns}',
     heal: 'Recupera {percent} da vida máxima',

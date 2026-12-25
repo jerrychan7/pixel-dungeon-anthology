@@ -20,7 +20,6 @@ export default {
   oneTarget: 'Jeden cíl',
   twoTargets: 'Dva cíle',
   threeTargets: 'Tři cíle',
-  burning: 'Hoření (tahy)',
   radius: 'Poloměr (políčka)',
   centerDamage: 'Poškození uprostřed',
   edgeDamage: 'Poškození na okraji',

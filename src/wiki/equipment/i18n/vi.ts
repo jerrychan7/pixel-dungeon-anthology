@@ -19,7 +19,6 @@ export default {
   moveSpeed: 'Tốc độ di chuyển',
   spare: 'Sức mạnh dư',
   extraDamage: 'Sát thương thêm mỗi đòn',
-  upTo: 'tối đa {n}',
   strengthNeed: 'Yêu cầu sức mạnh',
   hits: 'Số đòn đến khi hỏng',
   blocks: 'Sát thương hấp thụ mỗi đòn',

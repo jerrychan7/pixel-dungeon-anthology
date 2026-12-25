@@ -29,7 +29,6 @@ export default {
   price: 'Verkoopprijs',
   shopPrice: 'Winkelprijs',
   sampled: 'Geschat met steekproeven.',
-  value: 'Waarde',
   shopFloor21:
     'De winkel op verdieping {impShopDepth} is er alleen als je de opdracht van de imp voltooit voordat je die verdieping voor het eerst bereikt.',
   timerRestarts: 'De tijd begint opnieuw te lopen; de duur wordt niet opgeteld.',
@@ -98,5 +97,13 @@ export default {
     PIT: 'Kuil',
     ALTAR: 'Offerkamer',
   },
-  marks: { comma: ', ', colon: ': ', semicolon: '; ', open: ' (', close: ')' },
+  marks: {
+    comma: ', ',
+    colon: ': ',
+    semicolon: '; ',
+    open: ' (',
+    close: ')',
+    space: ' ',
+    percent: '{n}%',
+  },
 } satisfies WikiTranslation<typeof en>;

@@ -11,7 +11,7 @@ export default {
   listRule:
     'La listo en la ludo montras nur la plej bonan el ĉiu grupo: la plej altan nivelon de ŝtupa ordeno; la plej lastan el la ordenoj pri ĉefmonstroj; la ordenon pri ĉiuj kvar mortokaŭzoj anstataŭ la unuopaj; la ordenon pri ĉiuj aĵoj anstataŭ la kvar pri identigado; ĉiun alian ordenon sub “Venko” anstataŭ la unua ordeno pri la amuleto; la ordenon pri ĉiuj specialiĝoj anstataŭ tiu pri ĉiuj klasoj. La kaŝitaj ordenoj tamen restas gajnitaj.',
   unlocks: 'Kion ordenoj malŝlosas',
-  needs: 'necesas',
+  unlockNeeds: '{what}: necesas {badge}',
   colon: ': ',
   unlockHuntress: 'la klaso {name}',
   unlockTome:

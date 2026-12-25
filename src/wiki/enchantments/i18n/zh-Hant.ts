@@ -37,6 +37,7 @@ export default {
   attackerFrozen: '攻擊者：{freeze}持續時間',
   youBurn: '你：{burn}持續時間',
   upTo: '最多 {turns}',
+  armorColumn: '護甲',
   goldPerHit: '每次被命中花費的金幣',
   onAttacker: '在攻擊者身上',
   onWearer: '在穿戴者身上',

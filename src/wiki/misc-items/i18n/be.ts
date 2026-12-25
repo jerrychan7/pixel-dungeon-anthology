@@ -44,6 +44,7 @@ export default {
     ways: 'Адно на выбар',
   },
   effect: {
+    turns: '{buff} {turns}',
     nothing: 'Больш нічога',
     upTo: '{buff}, не больш за {turns}',
     heal: 'Аднаўляе {percent} максімальнага здароўя',

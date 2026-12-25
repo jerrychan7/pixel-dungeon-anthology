@@ -2,7 +2,7 @@
 
 import { HeroClass } from '@logic/actors/hero/HeroClass';
 import { HeroSubClass } from '@logic/actors/hero/HeroSubClass';
-import { capitalizeShown } from '@shared/i18n';
+import { capitalizeInEnglish, capitalizeShown } from '@shared/i18n';
 import type { collect } from './collect';
 
 export type Data = ReturnType<typeof collect>;
@@ -21,3 +21,6 @@ export const anchorOfName = (name: string): string => name.toLowerCase();
 
 export const classTitle = (cl: HeroClass): string => capitalizeShown(HeroClass.title(cl));
 export const wayTitle = (way: Way): string => capitalizeShown(HeroSubClass.title(way));
+/** 填进句子中间的职业名和专精名：英文大写，别的语言照游戏词条。 */
+export const classWord = (cl: HeroClass): string => capitalizeInEnglish(HeroClass.title(cl));
+export const wayWord = (way: Way): string => capitalizeInEnglish(HeroSubClass.title(way));

@@ -15,7 +15,6 @@ export default {
   special: '行動',
   quest: 'クエスト',
   reward: '報酬',
-  oneOf: '次のうち一つ',
   army: 'アンデッドドワーフ',
   fistsAlive: '生きている拳',
   damageTaken: '受けるダメージ',

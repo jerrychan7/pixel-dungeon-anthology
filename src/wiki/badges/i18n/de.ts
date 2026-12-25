@@ -11,7 +11,7 @@ export default {
   listRule:
     'Die Liste im Spiel zeigt aus jeder Gruppe nur das beste: bei einem gestuften Abzeichen die höchste Stufe; das letzte der Boss-Abzeichen; das Abzeichen für alle vier Todesursachen statt der einzelnen; das Abzeichen für alle Gegenstände statt der vier Identifizierungsabzeichen; unter „Sieg“ jedes andere Abzeichen statt des ersten Amulett-Abzeichens; das Abzeichen für alle Unterklassen statt dem für alle Klassen. Ausgeblendete Abzeichen sind trotzdem verdient.',
   unlocks: 'Was Abzeichen freischalten',
-  needs: 'benötigt',
+  unlockNeeds: '{what}: benötigt {badge}',
   colon: ': ',
   unlockHuntress: 'die Klasse {name}',
   unlockTome:

@@ -39,6 +39,7 @@ export default {
   attackerFrozen: 'Kẻ tấn công: thời gian hiệu ứng {freeze}',
   youBurn: 'Bạn: thời gian hiệu ứng {burn}',
   upTo: 'tối đa {turns}',
+  armorColumn: 'Áo giáp',
   goldPerHit: 'Vàng tốn mỗi đòn phải chịu',
   onAttacker: 'Trên kẻ tấn công',
   onWearer: 'Trên người mặc',

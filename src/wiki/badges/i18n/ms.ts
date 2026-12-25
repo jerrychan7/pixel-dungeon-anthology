@@ -11,7 +11,7 @@ export default {
   listRule:
     'Senarai dalam permainan hanya menunjukkan yang terbaik bagi setiap set: tahap tertinggi bagi lencana bertingkat; lencana bos yang paling kemudian; lencana untuk keempat-empat punca kematian, bukannya lencana setiap punca; lencana untuk semua item, bukannya empat lencana pengecaman; mana-mana lencana lain di bawah Kemenangan, bukannya lencana Azimat yang pertama; lencana untuk semua subkelas, bukannya lencana untuk semua kelas. Lencana yang tersembunyi tetap dikira sudah diperoleh.',
   unlocks: 'Perkara yang dibuka oleh lencana',
-  needs: 'memerlukan',
+  unlockNeeds: '{what}: memerlukan {badge}',
   colon: ': ',
   unlockHuntress: 'kelas {name}',
   unlockTome:

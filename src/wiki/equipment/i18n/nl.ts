@@ -19,7 +19,6 @@ export default {
   moveSpeed: 'Bewegingssnelheid',
   spare: 'Overtollige kracht',
   extraDamage: 'Extra schade per treffer',
-  upTo: 'tot {n}',
   strengthNeed: 'Vereiste kracht',
   hits: 'Treffers tot het kapot is',
   blocks: 'Opgevangen schade per treffer',

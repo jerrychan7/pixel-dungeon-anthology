@@ -20,7 +20,6 @@ export default {
   oneTarget: 'Ένας στόχος',
   twoTargets: 'Δύο στόχοι',
   threeTargets: 'Τρεις στόχοι',
-  burning: 'Κάψιμο (γύροι)',
   radius: 'Ακτίνα (τετράγωνα)',
   centerDamage: 'Ζημιά στο κέντρο',
   edgeDamage: 'Ζημιά στην άκρη',

@@ -29,7 +29,6 @@ export default {
   price: 'Verkaufspreis',
   shopPrice: 'Ladenpreis',
   sampled: 'Durch Stichproben geschätzt.',
-  value: 'Wert',
   shopFloor21:
     'Den Laden auf Ebene {impShopDepth} gibt es nur, wenn du die Quest des Wichts abschließt, bevor du diese Ebene zum ersten Mal erreichst.',
   timerRestarts: 'Die Zeit beginnt von vorn; die Dauern addieren sich nicht.',
@@ -98,5 +97,13 @@ export default {
     PIT: 'Grube',
     ALTAR: 'Opferkammer',
   },
-  marks: { comma: ', ', colon: ': ', semicolon: '; ', open: ' (', close: ')' },
+  marks: {
+    comma: ', ',
+    colon: ': ',
+    semicolon: '; ',
+    open: ' (',
+    close: ')',
+    space: ' ',
+    percent: '{n}%',
+  },
 } satisfies WikiTranslation<typeof en>;

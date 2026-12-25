@@ -16,7 +16,6 @@ export default {
   special: 'Davranış',
   quest: 'Görev',
   reward: 'Ödül',
-  oneOf: 'Şunlardan biri',
   army: 'Ölümsüz cüce sayısı',
   fistsAlive: 'Yaşayan yumruklar',
   damageTaken: 'Aldığı hasar',

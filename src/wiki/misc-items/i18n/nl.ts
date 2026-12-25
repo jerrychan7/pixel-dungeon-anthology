@@ -43,6 +43,7 @@ export default {
     ways: 'Keuze uit',
   },
   effect: {
+    turns: '{buff} {turns}',
     nothing: 'Verder niets',
     upTo: '{buff}, tot {turns}',
     heal: 'Geneest {percent} van de maximale gezondheid',

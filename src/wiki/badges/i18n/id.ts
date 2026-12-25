@@ -11,7 +11,7 @@ export default {
   listRule:
     'Daftar di dalam game hanya menampilkan yang terbaik dari tiap kelompok. Dari lencana berjenjang, hanya jenjang tertinggi. Dari lencana bos, hanya yang paling akhir. Lencana empat penyebab kematian menggantikan lencana satuannya. Lencana semua barang menggantikan empat lencana identifikasi. Lencana lain di bagian Kemenangan menggantikan lencana Jimat yang pertama. Lencana semua subkelas menggantikan lencana semua kelas. Lencana yang tersembunyi tetap terhitung sudah didapat.',
   unlocks: 'Apa yang dibuka oleh lencana',
-  needs: 'membutuhkan',
+  unlockNeeds: '{what}: membutuhkan {badge}',
   colon: ': ',
   unlockHuntress: 'kelas {name}',
   unlockTome:

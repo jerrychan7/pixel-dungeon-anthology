@@ -16,7 +16,6 @@ export const en = {
   special: 'Behaviour',
   quest: 'Quest',
   reward: 'Reward',
-  oneOf: 'One of',
   army: 'Undead dwarves',
   fistsAlive: 'Fists alive',
   damageTaken: 'Damage it takes',

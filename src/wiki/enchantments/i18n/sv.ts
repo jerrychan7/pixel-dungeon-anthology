@@ -39,6 +39,7 @@ export default {
   attackerFrozen: 'Angriparen: {freeze}, varaktighet',
   youBurn: 'Du: {burn}, varaktighet',
   upTo: 'upp till {turns}',
+  armorColumn: 'Rustningar',
   goldPerHit: 'Guld per träff du tar',
   onAttacker: 'På angriparen',
   onWearer: 'På bäraren',

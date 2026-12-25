@@ -29,7 +29,6 @@ export default {
   price: 'Säljs för',
   shopPrice: 'Butikspris',
   sampled: 'Uppskattat med stickprov.',
-  value: 'Värde',
   shopFloor21:
     'Butiken på våning {impShopDepth} finns bara om du klarar smådjävulens uppdrag innan du når den våningen för första gången.',
   timerRestarts: 'Tiden börjar om; varaktigheterna läggs inte ihop.',
@@ -98,5 +97,13 @@ export default {
     PIT: 'Grop',
     ALTAR: 'Offerkammare',
   },
-  marks: { comma: ', ', colon: ': ', semicolon: '; ', open: ' (', close: ')' },
+  marks: {
+    comma: ', ',
+    colon: ': ',
+    semicolon: '; ',
+    open: ' (',
+    close: ')',
+    space: ' ',
+    percent: '{n}%',
+  },
 } satisfies WikiTranslation<typeof en>;

@@ -29,7 +29,6 @@ export default {
   price: 'Harga jualan',
   shopPrice: 'Harga kedai',
   sampled: 'Dianggarkan melalui pensampelan.',
-  value: 'Nilai',
   shopFloor21:
     'Kedai di aras {impShopDepth} hanya ada jika anda menyelesaikan misi momok sebelum sampai ke aras itu buat kali pertama.',
   timerRestarts: 'Kiraan masa bermula semula; tempohnya tidak dijumlahkan.',
@@ -98,5 +97,13 @@ export default {
     PIT: 'Bilik lubang',
     ALTAR: 'Bilik korban',
   },
-  marks: { comma: ', ', colon: ': ', semicolon: '; ', open: ' (', close: ')' },
+  marks: {
+    comma: ', ',
+    colon: ': ',
+    semicolon: '; ',
+    open: ' (',
+    close: ')',
+    space: ' ',
+    percent: '{n}%',
+  },
 } satisfies WikiTranslation<typeof en>;

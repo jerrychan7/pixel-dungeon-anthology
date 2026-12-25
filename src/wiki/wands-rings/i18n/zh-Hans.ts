@@ -20,7 +20,6 @@ export default {
   oneTarget: '穿过一个',
   twoTargets: '穿过两个',
   threeTargets: '穿过三个',
-  burning: '燃烧回合（最多）',
   radius: '范围（格）',
   centerDamage: '中心伤害',
   edgeDamage: '边缘伤害',

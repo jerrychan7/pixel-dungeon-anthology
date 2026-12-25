@@ -12,6 +12,7 @@ import type { JSX } from '@solidjs/web';
 import { EntryLink, PageLink } from '../components/links';
 import { Heading, Section } from '../components/sections';
 import { Sprite } from '../components/Sprite';
+import { marksOf } from '../components/List';
 import { plainText } from '../core/markup';
 import { type PageInfo, usePage } from '../core/page-context';
 import type { SpriteRef } from '../core/types';
@@ -261,7 +262,8 @@ function MapMark(props: { id: string; name: string; text: string; shown?: JSX.El
       <strong>
         <bdi>{ctx.text(props.name)}</bdi>
       </strong>
-      : {ctx.text(props.text)}
+      {marksOf(ctx.language).colon}
+      {ctx.text(props.text)}
     </li>
   );
 }

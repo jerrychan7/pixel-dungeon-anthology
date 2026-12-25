@@ -43,6 +43,7 @@ export default {
     ways: 'Одне на вибір',
   },
   effect: {
+    turns: '{buff} {turns}',
     nothing: 'Більше нічого',
     upTo: '{buff}, щонайбільше {turns}',
     heal: "Відновлює {percent} максимального здоров'я",

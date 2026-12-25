@@ -43,6 +43,7 @@ export default {
     ways: 'Pilih salah satu',
   },
   effect: {
+    turns: '{buff} {turns}',
     nothing: 'Tiada kesan lain',
     upTo: '{buff}, paling lama {turns}',
     heal: 'Memulihkan {percent} daripada hayat maksimum',

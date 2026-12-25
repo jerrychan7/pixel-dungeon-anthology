@@ -16,7 +16,6 @@ export default {
   special: 'السلوك',
   quest: 'المهمة',
   reward: 'المكافأة',
-  oneOf: 'واحد من',
   army: 'الأقزام من الأحياء الأموات',
   fistsAlive: 'القبضات الحية',
   damageTaken: 'الضرر الذي يتلقاه',

@@ -101,8 +101,8 @@ export default {
   comboLink: 'kombinationstabellen',
   armorShared: 'Alla rustningsförmågor',
   armorKit: 'Klassrustning görs med {kit}, som {king} släpper på våning {depth}.',
-  upgradingSection: '”Uppgradera föremål”',
-  noticingSection: '”Upptäcka dolda saker”',
-  levelsSection: '”Erfarenhet och hjältenivåer”',
+  upgradingSection: '”Upgrading items”',
+  noticingSection: '”Noticing hidden things”',
+  levelsSection: '”Experience and hero levels”',
   wandsLink: 'sidan om trollstavar',
 } satisfies WikiTranslation<typeof en>;
