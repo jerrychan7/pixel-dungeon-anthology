@@ -10,8 +10,16 @@ import { CACHE_PREFIX, OFFLINE_ENABLED, WORKER_FILE } from '../src/shared/offlin
 
 const SOURCE = join(import.meta.dirname, '../src/platform/service-worker.ts');
 
-/** 不进清单的文件：wiki 的页面、脚本、样式和字体。wiki 断网时不能看，改 wiki 也不让浏览器装新版本。 */
-const UNLISTED: readonly RegExp[] = [/^wiki\//, /^(assets|fonts)\/wiki-/];
+/**
+ * 不进清单的文件：wiki 的页面、脚本、样式和字体，wiki 断网时不能看，改 wiki 也不让浏览器装新版本；
+ * 只给搜索引擎和链接预览取的站点地图和分享图，玩游戏用不到。
+ */
+const UNLISTED: readonly RegExp[] = [
+  /^wiki\//,
+  /^(assets|fonts)\/wiki-/,
+  /^sitemap\.xml$/,
+  /^preview\.png$/,
+];
 
 /**
  * 装 service worker 时就存的文件。不在其中的用到才存：

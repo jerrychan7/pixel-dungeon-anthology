@@ -23,13 +23,15 @@ test('清单里是产物里的全部文件，不含 sw.js 和点开头的', () =
   expect(listFiles(directory).map((file) => file.path)).toEqual(['assets/a.js', 'index.html']);
 });
 
-test('wiki 的页面、脚本和字体不进清单', () => {
+test('wiki 的页面、脚本和字体，站点地图和分享图不进清单', () => {
   const site = mkdtempSync(join(tmpdir(), 'pd-offline-wiki-'));
   for (const file of [
     'wiki/index.html',
     'wiki/original/index.html',
     'assets/wiki-abc.js',
     'fonts/wiki-ja.woff2',
+    'sitemap.xml',
+    'preview.png',
     'assets/a.js',
     'original/index.html',
   ]) {

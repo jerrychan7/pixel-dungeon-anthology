@@ -1,4 +1,4 @@
-// 打包时 wiki 的全部文件：页面、样式表、搜索数据和标题字体。除页面外文件名都带内容哈希，
+// 打包时 wiki 的全部文件：页面、样式表、搜索数据、标题字体和整个网站的站点地图。除页面和站点地图外文件名都带内容哈希，
 // 页面和样式表里的地址跟着改。浏览器脚本由打包工具生成，这里只要它最后的路径。页面里的图用游戏的大图，
 // 这里不写图片。新写的。
 
@@ -7,6 +7,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { SITE_URL } from '../../src/shared/project-url.ts';
 import type { SiteOptions } from '../../src/wiki/core/site.ts';
+import { SITEMAP_FILE, sitemapXml } from '../seo/sitemap.ts';
 import { checkGameLinks } from '../wiki-links.plugin.ts';
 import { buildHeadingFont } from './fonts.ts';
 import type { SiteModule, WikiLanguage } from './load.ts';
@@ -103,6 +104,8 @@ export async function wikiOutput(options: OutputOptions): Promise<WikiOutput> {
   for (const { path, html } of site.pages) {
     files.set(path, renameAssets(html, names));
   }
+  // 整个网站的站点地图，首页和游戏页也在里面。页面清单只有生成器知道，所以在这里写。
+  files.set(SITEMAP_FILE, sitemapXml(site.pages));
   const codes = languages.map(({ code }) => code);
   return { files, problems: [...site.problems, ...checkGameLinks(site.pages, codes)] };
 }
