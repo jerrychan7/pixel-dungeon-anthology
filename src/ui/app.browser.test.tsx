@@ -13,13 +13,15 @@ const note = (event: ErrorEvent | PromiseRejectionEvent): void => {
   errors.push(String(event instanceof ErrorEvent ? event.message : event.reason));
 };
 
+const noteRequest = ({ request }: { request: { url: string } }): void => {
+  const { pathname, search } = new URL(request.url);
+  requests.push(`${pathname}${search}`);
+};
+
 beforeAll(async () => {
   localStorage.clear();
   const chrome = cdp();
-  chrome.on('Network.requestWillBeSent', ({ request }) => {
-    const { pathname, search } = new URL(request.url);
-    requests.push(`${pathname}${search}`);
-  });
+  chrome.on('Network.requestWillBeSent', noteRequest);
   await chrome.send('Network.enable');
   // 图片、字体载入失败时应用自己接住，只在控制台里写一句。
   vi.spyOn(console, 'error').mockImplementation((...args: unknown[]) => {
@@ -35,7 +37,10 @@ beforeAll(async () => {
   // 开发服务器第一次给语言清单（virtual:languages）时要收齐全部语言的词条，要十几秒，机器忙时更久。
 }, 120_000);
 
-afterAll(() => {
+afterAll(async () => {
+  // 不停掉的话，页面关闭时还在发的请求会报到已经断开的连接上，整次测试以 rpc is closed 失败。
+  await cdp().send('Network.disable');
+  cdp().off('Network.requestWillBeSent', noteRequest);
   vi.restoreAllMocks();
   window.removeEventListener('error', note);
   window.removeEventListener('unhandledrejection', note);
