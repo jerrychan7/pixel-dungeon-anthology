@@ -55,7 +55,7 @@
 - 向紧挨着的敌人投掷，命中值{adjacentThrow}。
 - {warrior}投掷时，力量需求当作高 {warrior.throw} 点来算命中；{huntress}投掷时当作低 {huntress.throw} 点来算命中和速度。
 - 被{paralysis}时闪避值{paralysed}。
-- {freerunnerName}没有饿坏、力量够穿身上的护甲、并且正在执行移动之类的动作时，闪避值{freerunner.evasion}。
+- {freerunnerName}没有挨饿、力量够穿身上的护甲、并且正在执行移动之类的动作时，闪避值{freerunner.evasion}。
 
 算例：
 
@@ -130,8 +130,8 @@
 - {berserkerName}身边八格里的角色达到 {berserker.from} 个时，每个角色让近战耗时减少原来的 {berserker.share}，敌我都算。两个时{berserker.two}，八格站满时{berserker.eight}。
 - {ringHaste}每一级让你做任何事的速度{ring.haste}。
 - {slowName}状态下耗时乘（1 + 剩余回合 ÷ {slow.divisor}）：还剩 {slow.turns} 回合时{slow.factor}，剩 {slow.half} 回合时{slow.halfFactor}。
-- {sniper}和{battlemageName}投掷命中后会标记目标，下一次向它投掷耗时{sniperMark}。标记只维持这次出手耗时的{markLasts}，要马上接着投。
+- {sniper}和{battlemageName}投掷命中后会标记目标，下一次向它投掷耗时{sniperMark}。标记只维持这件武器平时出手耗时的{markLasts}，要马上接着投。
 
 例如{spear}力量够时一下 {ex.spear.fit} 回合，差一点时 {ex.spear.short} 回合。
 
-{crippleName}只影响走路（耗时{cripple}），不影响出手。{freerunnerName}没有饿坏、力量也够穿身上的护甲时，跑动速度{freerunner.speed}。
+{crippleName}只影响走路（耗时{cripple}），不影响出手。{freerunnerName}没有挨饿、力量也够穿身上的护甲时，跑动速度{freerunner.speed}。

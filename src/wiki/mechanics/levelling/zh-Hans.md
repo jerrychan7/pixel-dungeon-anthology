@@ -7,9 +7,7 @@
 
 每升一级：生命上限 +{gain.health}（同时回复这么多），命中 +{gain.attack}，闪避 +{gain.defense}。英雄开局时命中是 {start.attack}，闪避是 {start.defense}。升级不加力量。
 
-开局生命：
-
-{table.startHealth}
+开局生命随职业不同，见[英雄](page:heroes#compare)。
 
 ## 发现隐藏的东西 {#noticing}
 <!-- rules: logic/actors/hero/Hero.ts logic/actors/hero/HeroSearch.ts | digest: cb13d13b6ea0 -->
@@ -34,47 +32,9 @@
 不给经验的：{none}。
 
 ## 专精 {#subclasses}
-<!-- rules: logic/actors/hero/Hero.ts logic/actors/hero/HeroSubClass.ts logic/actors/mobs/Tengu.ts logic/items/TomeOfMastery.ts logic/actors/buffs/Combo.ts logic/actors/buffs/Fury.ts logic/actors/buffs/SnipersMark.ts logic/actors/buffs/Barkskin.ts logic/levels/features/HighGrass.ts logic/plants/Plant.ts logic/items/weapon/missiles/MissileWeapon.ts logic/items/wands/Wand.ts | digest: 0dab61bfa4d1 -->
+<!-- rules: logic/actors/mobs/Tengu.ts logic/items/TomeOfMastery.ts | digest: 75d302a713ae -->
 
-{tengu}在第 {tome.depth} 层掉落{tomeItem}。某个职业捡起过一次以后，这个职业的新游戏开局就带着它；这时只有你已经读掉了自己那本，{tengu}才会再掉一本。阅读需要 {tome.turns} 回合，失明时读不了。以后再读一本，可以换成本职业的另一种专精。
-
-{table.gladiatorText}
-
-只有近战武器的命中算数。下一下来得太晚，连击就断了。额外伤害和两下之间的时限见[命中与伤害](page:mechanics/combat#combo)。
-
-{table.berserkerText}
-
-受伤后生命不超过上限的 {fury.health} 时进入狂暴，伤害增加 {fury.bonus}，生命回到这条线以上时结束。
-
-身边站着至少两个角色（敌我都算）时攻击更快：
-
-{table.berserker}
-
-{table.battlemageText}
-
-把法杖装在武器栏时，造成伤害的命中先给这根法杖回复一次充能，再按回复后的充能次数增加伤害，所以拿空法杖造成伤害的一击加 {battlemage.empty} 点。已经充满的法杖不再回复；强化过的改为损耗一点耐久。战斗法师投掷时也会像狙击手一样标记目标。
-
-{table.warlockText}
-
-只在得到经验时触发，杀死不给经验的怪物没有效果。同时回复饱腹度：饥饿值退回 {warlock.hunger} 回合的量。各层的回复量：
-
-{table.warlock}
-
-{table.assassinText}
-
-对还没发现你的怪物有效。原本造成 {assassin.damage} 点伤害时，额外伤害是 {assassin.extra}。
-
-{table.freerunnerText}
-
-没有挨饿、护甲也没超过你的力量时，移动速度提高 {runner.speed}，移动中闪避乘 {runner.evasion}。
-
-{table.sniperText}
-
-投掷武器无视护甲。投掷命中后标记目标，持续 {sniper.mark} 倍攻击耗时。下一次投掷如果还是打它，只花平时 {sniper.throw} 的时间。
-
-{table.wardenText}
-
-踩上高草或植物得到树肤，数值是生命上限的 {warden.bark}，每回合减一点。植物枯萎时可能留下种子（{warden.seed}）或露珠（{warden.dew}）。
+读{tomeItem}获得专精，由第 {tome.depth} 层的{tengu}掉落。怎样得到书、八个专精各自的效果，见[英雄](page:heroes#subclasses)。
 
 ## 强化物品 {#upgrading}
 <!-- rules: logic/items/Item.ts logic/items/scrolls/ScrollOfUpgrade.ts logic/items/weapon/Weapon.ts logic/items/weapon/melee/MeleeWeapon.ts logic/items/armor/Armor.ts logic/items/wands/Wand.ts logic/items/rings/Ring.ts logic/items/weapon/missiles/Boomerang.ts logic/items/weapon/melee/ShortSword.ts logic/items/wands/WandOfMagicMissile.ts logic/actors/mobs/npcs/Blacksmith.ts logic/items/rings/RingOfHaggler.ts logic/items/rings/RingOfThorns.ts | digest: 3f28d1779bb9 -->

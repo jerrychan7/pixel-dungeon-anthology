@@ -558,8 +558,8 @@ export const draft = {
   },
   'head.every': { en: 'Checked every', 'zh-Hans': '结算间隔' },
   'condition.sniperTime': {
-    en: 'lasts {factor} times the time of that attack',
-    'zh-Hans': '持续这次攻击耗时的 {factor} 倍',
+    en: 'lasts {factor} times the weapon’s usual attack time',
+    'zh-Hans': '持续这件武器平时出手耗时的 {factor} 倍',
     rules: { files: ['logic/actors/hero/Hero.ts'], digest: '22e1aace6396' },
   },
   'rules.title': {

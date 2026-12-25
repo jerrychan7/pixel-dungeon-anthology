@@ -13,8 +13,6 @@ export const draft = {
   monster: { en: 'Monster', 'zh-Hans': '怪物' },
   xp: { en: 'Experience', 'zh-Hans': '经验' },
   lastLevel: { en: 'Up to hero level', 'zh-Hans': '英雄等级不超过' },
-  neighbours: { en: 'Characters around you', 'zh-Hans': '身边的角色数' },
-  attackTime: { en: 'Attack time', 'zh-Hans': '攻击耗时' },
   item: { en: 'Item', 'zh-Hans': '物品' },
   gain: { en: 'Each upgrade', 'zh-Hans': '每强化一级' },
   melee: { en: 'Melee weapon of tier {tier}', 'zh-Hans': '{tier} 阶近战武器' },

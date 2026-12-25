@@ -1,19 +1,7 @@
 import { readFileSync } from 'node:fs';
-import { capitalizeShown } from '@shared/i18n';
-import { HeroClass } from '@logic/actors/hero/HeroClass';
-import { HeroSubClass } from '@logic/actors/hero/HeroSubClass';
 import { JournalFeature } from '@logic/Journal';
 import type { RenderContext } from '../../core/category';
-import {
-  type Html,
-  html,
-  type HtmlValue,
-  ltr,
-  percent,
-  range,
-  table,
-  toHtml,
-} from '../../core/html';
+import { type Html, type HtmlValue, ltr, percent, table, toHtml } from '../../core/html';
 import { renderMarkdown, type Values } from '../../core/markdown';
 import { type Levelling } from './collect';
 
@@ -25,26 +13,12 @@ function source(language: string): string {
   return readFileSync(new URL(`./${language}.md`, import.meta.url), 'utf8');
 }
 
-function subclass(way: Exclude<HeroSubClass, 'NONE'>): Html {
-  return html`<p>
-    <strong>${capitalizeShown(HeroSubClass.title(way))}</strong>
-    ${HeroSubClass.desc(way).replaceAll('_', '')}
-  </p>`;
-}
-
 function tables(data: Levelling, ctx: RenderContext): Readonly<Record<string, Html>> {
   const t = (key: string, params?: Readonly<Record<string, HtmlValue>>): Html =>
     ctx.text(key, params);
   const uses = (value: number | null): HtmlValue => (value === null ? t('never') : ltr(value));
-  const { hero, mobs, upgrade, subclasses } = data;
+  const { hero, mobs, upgrade } = data;
   return {
-    startHealth: table(
-      [t('class'), t('health')],
-      hero.startHealth.map(({ heroClass, health }) => [
-        capitalizeShown(HeroClass.title(heroClass)),
-        ltr(health),
-      ]),
-    ),
     xp: table(
       [t('level'), t('need'), t('total')],
       hero.levels
@@ -71,25 +45,6 @@ function tables(data: Levelling, ctx: RenderContext): Readonly<Record<string, Ht
         ltr(lastLevel),
       ]),
     ),
-    gladiatorText: subclass('GLADIATOR'),
-    berserkerText: subclass('BERSERKER'),
-    berserker: table(
-      [t('neighbours'), t('attackTime')],
-      subclasses.berserker.delay.map(({ count, delay }) => [ltr(count), percent(delay)]),
-    ),
-    battlemageText: subclass('BATTLEMAGE'),
-    warlockText: subclass('WARLOCK'),
-    warlock: table(
-      [ctx.common('depth'), ctx.common('health')],
-      subclasses.warlock.heal.map(({ depth, health }, i, all) => {
-        const next = all[i + 1]?.depth;
-        return [next === undefined ? ltr(`${depth}+`) : range(depth, next - 1), signed(health)];
-      }),
-    ),
-    assassinText: subclass('ASSASSIN'),
-    freerunnerText: subclass('FREERUNNER'),
-    sniperText: subclass('SNIPER'),
-    wardenText: subclass('WARDEN'),
     upgrade: table(
       [t('item'), t('gain')],
       [
@@ -141,11 +96,10 @@ function tables(data: Levelling, ctx: RenderContext): Readonly<Record<string, Ht
 }
 
 function values(data: Levelling, ctx: RenderContext): Values {
-  const { hero, subclasses, lootMargin } = data;
+  const { hero, tome, lootMargin } = data;
   const [first, second] = hero.levels;
   const need = first?.need ?? 0;
   const step = (second?.need ?? 0) - need;
-  const { berserker, warlock, assassin, sniper, freerunner, warden, tome } = subclasses;
   return {
     'xp.base': need - step,
     'xp.step': step,
@@ -157,7 +111,6 @@ function values(data: Levelling, ctx: RenderContext): Values {
     'start.defense': hero.start.defense,
     'awareness.first': hero.awareness[0]?.level ?? 0,
     'awareness.last': hero.awareness.at(-1)?.level ?? 0,
-    'battlemage.empty': subclasses.battlemage.empty.extra,
     'durability.floor': data.durabilityFloor,
     'reforge.turns': data.turns.reforge,
     'merge.turns': data.turns.merge,
@@ -173,18 +126,6 @@ function values(data: Levelling, ctx: RenderContext): Values {
     none: toHtml(data.mobs.none.flatMap((id, i) => [i === 0 ? '' : separator(ctx), ctx.link(id)])),
     'tome.turns': tome.turns,
     'tome.depth': tome.depth,
-    'fury.health': percent(berserker.fury),
-    'fury.bonus': percent(berserker.bonus),
-    'warlock.hunger': warlock.hunger,
-    'assassin.damage': assassin.damage,
-    'assassin.extra': range(assassin.extra.min, assassin.extra.max),
-    'sniper.mark': sniper.markTime,
-    'sniper.throw': percent(sniper.throwTime),
-    'runner.speed': percent(freerunner.speed),
-    'runner.evasion': freerunner.evasion,
-    'warden.bark': percent(warden.bark),
-    'warden.seed': percent(warden.seed),
-    'warden.dew': percent(warden.dew),
     tengu: ctx.link('actors.mobs.Tengu'),
     tomeItem: ctx.link('items.TomeOfMastery'),
     blacksmith: ctx.link('actors.mobs.npcs.Blacksmith'),

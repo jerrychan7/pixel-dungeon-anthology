@@ -7,9 +7,7 @@ Going from level L to the next takes {xp.base} + {xp.step} × L experience: {xp.
 
 Each level gives +{gain.health} maximum health (and heals that much), +{gain.attack} accuracy and +{gain.defense} evasion. A hero starts with accuracy {start.attack} and evasion {start.defense}. Levels do not give strength.
 
-Starting health:
-
-{table.startHealth}
+Starting health depends on the class: see [heroes](page:heroes#compare).
 
 ## Noticing hidden things {#noticing}
 <!-- rules: logic/actors/hero/Hero.ts logic/actors/hero/HeroSearch.ts | digest: cb13d13b6ea0 -->
@@ -34,47 +32,9 @@ The {mimic} gets stronger with depth and gives more experience:
 No experience: {none}.
 
 ## Subclasses {#subclasses}
-<!-- rules: logic/actors/hero/Hero.ts logic/actors/hero/HeroSubClass.ts logic/actors/mobs/Tengu.ts logic/items/TomeOfMastery.ts logic/actors/buffs/Combo.ts logic/actors/buffs/Fury.ts logic/actors/buffs/SnipersMark.ts logic/actors/buffs/Barkskin.ts logic/levels/features/HighGrass.ts logic/plants/Plant.ts logic/items/weapon/missiles/MissileWeapon.ts logic/items/wands/Wand.ts | digest: 0dab61bfa4d1 -->
+<!-- rules: logic/actors/mobs/Tengu.ts logic/items/TomeOfMastery.ts | digest: 75d302a713ae -->
 
-{tengu} drops the {tomeItem} on floor {tome.depth}. Once you have picked it up with a class, new games with that class start with it; {tengu} then drops another only if you have already read yours. Reading it takes {tome.turns} turns and you cannot read while blinded. A later tome lets you switch to the other subclass of your class.
-
-{table.gladiatorText}
-
-Only melee weapon hits count. The chain ends if the next hit comes too late. The extra damage and the time allowed between hits are on [hitting and damage](page:mechanics/combat#combo).
-
-{table.berserkerText}
-
-Fury starts when damage leaves you at or below {fury.health} of maximum health, adds {fury.bonus} damage and ends once you are above that line.
-
-Attacks are faster when at least two characters, friend or foe, stand next to you:
-
-{table.berserker}
-
-{table.battlemageText}
-
-With a wand in the weapon slot, a hit that does damage first restores one charge to that wand, then adds the wand's charges to the damage, so such a hit with an empty wand adds {battlemage.empty}. A full wand gains no charge and loses a point of durability instead, if it is upgraded. Battlemages also mark targets like snipers when they throw.
-
-{table.warlockText}
-
-It happens only when you gain experience, so killing a monster that gives none does nothing. It also feeds you: hunger goes back by as much as {warlock.hunger} turns add. Health restored by depth:
-
-{table.warlock}
-
-{table.assassinText}
-
-It works on a monster that has not noticed you. For a hit of {assassin.damage} damage the extra is {assassin.extra}.
-
-{table.freerunnerText}
-
-While not starving and not wearing armor too heavy for you, you move {runner.speed} faster and your evasion while moving is multiplied by {runner.evasion}.
-
-{table.sniperText}
-
-Thrown weapons ignore armor. A thrown hit marks the target for {sniper.mark} attack times. If your next throw is at the marked target, it takes {sniper.throw} of the usual time.
-
-{table.wardenText}
-
-Stepping on high grass or a plant gives barkskin worth {warden.bark} of maximum health, which fades by one point each turn. A plant that withers may leave a seed ({warden.seed}) or a dewdrop ({warden.dew}).
+Reading the {tomeItem} gives a subclass; {tengu} on floor {tome.depth} drops it. How to get the book and what each of the eight subclasses does: see [heroes](page:heroes#subclasses).
 
 ## Upgrading items {#upgrading}
 <!-- rules: logic/items/Item.ts logic/items/scrolls/ScrollOfUpgrade.ts logic/items/weapon/Weapon.ts logic/items/weapon/melee/MeleeWeapon.ts logic/items/armor/Armor.ts logic/items/wands/Wand.ts logic/items/rings/Ring.ts logic/items/weapon/missiles/Boomerang.ts logic/items/weapon/melee/ShortSword.ts logic/items/wands/WandOfMagicMissile.ts logic/actors/mobs/npcs/Blacksmith.ts logic/items/rings/RingOfHaggler.ts logic/items/rings/RingOfThorns.ts | digest: 3f28d1779bb9 -->

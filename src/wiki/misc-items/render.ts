@@ -459,8 +459,6 @@ function seedRules(ctx: RenderContext, data: Data): Html[] {
     paragraph(
       ctx.text('seeds.warden', {
         ...params(ctx),
-        percent: percent(plants.wardenBarkskin),
-        grassPercent: percent(plants.wardenGrass),
         seed: percent(plants.wardenSeed),
         dew: percent(plants.wardenDew),
       }),

@@ -1,13 +1,7 @@
 // 页面上的公式和数，和规则代码用固定种子跑很多次的结果比。
 
 import { readFileSync } from 'node:fs';
-import { describe, expect, it, vi } from 'vitest';
-import { Badges } from '@logic/Badges';
-import { Tengu } from '@logic/actors/mobs/Tengu';
-import { TomeOfMastery } from '@logic/items/TomeOfMastery';
-import { Buff } from '@logic/actors/buffs/Buff';
-import { Combo } from '@logic/actors/buffs/Combo';
-import { Hunger } from '@logic/actors/buffs/Hunger';
+import { describe, expect, it } from 'vitest';
 import { Mob } from '@logic/actors/mobs/Mob';
 import { Dungeon } from '@logic/Dungeon';
 import { ClothArmor } from '@logic/items/armor/ClothArmor';
@@ -19,10 +13,9 @@ import { Blacksmith } from '@logic/actors/mobs/npcs/Blacksmith';
 import { ShortSword } from '@logic/items/weapon/melee/ShortSword';
 import { Spear } from '@logic/items/weapon/melee/Spear';
 import { objectOf } from '../../core/game';
-import { cellAt, putTarget } from '../../core/measure';
 import { markdownProblems } from '../../core/markdown';
 import { seededRandom, withRandom } from '../../core/random';
-import { openScene, place } from '../../core/scene';
+import { openScene } from '../../core/scene';
 import { testCategory } from '../../core/testing';
 import { ARMORS, collect, MELEE, usesToBreak, WEARING } from './collect';
 import { levelling } from '.';
@@ -116,22 +109,6 @@ describe('强化', () => {
   });
 });
 
-describe('战斗法师', () => {
-  it('命中只给手里的法杖回复充能，别的法杖不动', () => {
-    const scene = openScene();
-    const { hero } = scene;
-    hero.subClass = 'BATTLEMAGE';
-    const held = new WandOfFirebolt();
-    const other = new WandOfFirebolt();
-    hero.belongings.weapon = held;
-    other.collect(hero.belongings.backpack);
-    held.curCharges = 0;
-    other.curCharges = 0;
-    hero.attackProc(putTarget(scene, 1), 5);
-    expect([held.curCharges, other.curCharges]).toEqual([1, 0]);
-  });
-});
-
 describe('丢附魔', () => {
   it('L 级时的概率是 (L − 1) / L', () => {
     for (const level of [0, 1, 2, 3, 5, 10]) {
@@ -168,54 +145,6 @@ describe('耐久', () => {
         expect(usesToBreak(WEARING[kind]().upgradeBy(level))).toBe(never ? null : k * left);
       }
     }
-  });
-});
-
-describe('角斗士', () => {
-  it('第 n 下的额外伤害是原伤害 × (n − 2) / 5', () => {
-    const scene = openScene();
-    const target = putTarget(scene);
-    const combo = Buff.affect(scene.hero, Combo);
-    for (let i = 0; i < 100; i += 1) {
-      const damage = random.IntRange(0, 50);
-      const n = random.IntRange(1, 10);
-      combo.count = n - 1;
-      expect(combo.hit(target, damage)).toBe(n < 3 ? 0 : Math.trunc((damage * (n - 2)) / 5));
-    }
-  });
-});
-
-describe('其余专精', () => {
-  it('术士的回复量是 1 + (层数 − 1) / 5 取整', () => {
-    for (let run = 0; run < 100; run += 1) {
-      const depth = random.IntRange(1, 26);
-      const { hero } = openScene({ depth, equipped: true, seed: run + 1 });
-      hero.subClass = 'WARLOCK';
-      Buff.affect(hero, Hunger);
-      hero.HP = 1;
-      hero.earnExp(1);
-      expect(hero.HP - 1).toBe(1 + Math.trunc((depth - 1) / 5));
-    }
-  });
-
-  it('刺客的额外伤害在 1 到原伤害减 1 之间', () => {
-    const scene = openScene();
-    scene.hero.subClass = 'ASSASSIN';
-    const target = putTarget(scene, 1);
-    const seen = new Set<number>();
-    withRandom(seededRandom(3), () => {
-      for (let i = 0; i < 500; i += 1) {
-        seen.add(target.defenseProc(scene.hero, 10) - 10);
-      }
-    });
-    expect([Math.min(...seen), Math.max(...seen)]).toEqual([1, 9]);
-    expect(data.subclasses.assassin.extra).toEqual({ min: 1, max: 9 });
-  });
-
-  it('看护者的树肤是生命上限的三分之一，枯萎掉种子和露珠', () => {
-    expect(data.subclasses.warden.bark).toBeCloseTo(1 / 3, 3);
-    expect(data.subclasses.warden.seed).toBeCloseTo(0.2);
-    expect(data.subclasses.warden.dew).toBeCloseTo(0.2);
   });
 });
 
@@ -282,26 +211,5 @@ describe('经验清零', () => {
     hero.earnExp(3);
     hero.resurrect(1);
     expect(hero.exp).toBe(0);
-  });
-});
-
-describe('天狗掉书', () => {
-  it('没有精通徽章，或者已经有专精时掉', () => {
-    const drops = (unlocked: boolean, subClass: 'NONE' | 'SNIPER'): boolean => {
-      const scene = openScene({ depth: 10, visible: false });
-      const { hero, level } = scene;
-      hero.subClass = subClass;
-      const spy = vi.spyOn(Badges, 'isUnlocked').mockReturnValue(unlocked);
-      const tengu = new Tengu();
-      const cell = cellAt(scene, 2);
-      place(tengu, cell);
-      tengu.die(null);
-      spy.mockRestore();
-      const heap = level.heaps.get(cell);
-      return heap !== null && heap.items.some((item) => item instanceof TomeOfMastery);
-    };
-    expect(drops(false, 'NONE')).toBe(true);
-    expect(drops(true, 'SNIPER')).toBe(true);
-    expect(drops(true, 'NONE')).toBe(false);
   });
 });

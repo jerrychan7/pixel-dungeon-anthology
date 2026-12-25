@@ -1,12 +1,6 @@
 // 升级页的数。英雄的部分试调用 Hero，经验的部分向每种怪物取，物品的部分对同一个对象反复强化。
 
-import { Buff } from '@logic/actors/buffs/Buff';
-import { Barkskin } from '@logic/actors/buffs/Barkskin';
-import { Fury } from '@logic/actors/buffs/Fury';
-import { Hunger } from '@logic/actors/buffs/Hunger';
-import { SnipersMark } from '@logic/actors/buffs/SnipersMark';
 import type { Hero } from '@logic/actors/hero/Hero';
-import { HeroActionMove } from '@logic/actors/hero/HeroAction';
 import { HeroClass } from '@logic/actors/hero/HeroClass';
 import { Mimic } from '@logic/actors/mobs/Mimic';
 import { Mob } from '@logic/actors/mobs/Mob';
@@ -16,9 +10,7 @@ import { LeatherArmor } from '@logic/items/armor/LeatherArmor';
 import { MailArmor } from '@logic/items/armor/MailArmor';
 import { PlateArmor } from '@logic/items/armor/PlateArmor';
 import { ScaleArmor } from '@logic/items/armor/ScaleArmor';
-import { Dewdrop } from '@logic/items/Dewdrop';
 import { Gold } from '@logic/items/Gold';
-import { PlantSeed } from '@logic/plants/Plant';
 import { Item } from '@logic/items/Item';
 import { RingOfAccuracy } from '@logic/items/rings/RingOfAccuracy';
 import { TomeOfMastery } from '@logic/items/TomeOfMastery';
@@ -32,15 +24,12 @@ import type { MeleeWeapon } from '@logic/items/weapon/melee/MeleeWeapon';
 import { ShortSword } from '@logic/items/weapon/melee/ShortSword';
 import { Spear } from '@logic/items/weapon/melee/Spear';
 import { Boomerang } from '@logic/items/weapon/missiles/Boomerang';
-import { Dart } from '@logic/items/weapon/missiles/Dart';
-import { HighGrass } from '@logic/levels/features/HighGrass';
-import { Terrain } from '@logic/levels/Terrain';
 import { ANCHORS } from '../../core/anchors';
 import { itemOf, objectOf } from '../../core/game';
 import { firstDepth } from '../../core/hit-chance';
-import { cellAt, putTarget, upgradeTo } from '../../core/measure';
+import { cellAt, upgradeTo } from '../../core/measure';
 import { openScene, place } from '../../core/scene';
-import type { EntryId, Range } from '../../core/types';
+import type { EntryId } from '../../core/types';
 import { chanceThat, walk } from '../../core/walk';
 
 export const CLASSES: readonly HeroClass[] = ['WARRIOR', 'MAGE', 'ROGUE', 'HUNTRESS'];
@@ -48,8 +37,8 @@ export const CLASSES: readonly HeroClass[] = ['WARRIOR', 'MAGE', 'ROGUE', 'HUNTR
 /** 经验表列到几级。 */
 export const TABLE_LEVELS = 30;
 
-/** 术士回血按这几层列。 */
-export const WARLOCK_DEPTHS: readonly number[] = [1, 6, 11, 16, 21];
+/** 宝箱怪的表按这几层列。 */
+export const MIMIC_DEPTHS: readonly number[] = [1, 6, 11, 16, 21];
 
 const round = (value: number): number => Math.round(value * 10_000) / 10_000;
 
@@ -89,10 +78,6 @@ function heroTable() {
   const second = statsAt(2);
   return {
     levels,
-    startHealth: CLASSES.map((heroClass) => ({
-      heroClass,
-      health: openScene({ heroClass, equipped: true }).hero.HT,
-    })),
     gain: {
       health: second.health - first.health,
       attack: second.attack - first.attack,
@@ -108,7 +93,8 @@ function awarenessTable() {
   const at = (level: number, heroClass: HeroClass): number => {
     // 一级的数是开局时算的，以后每次升级重算。
     const scene = openScene({ heroClass, heroLevel: level, equipped: level === 1 });
-    return round(scene.hero.awareness);
+    // 多留几位：按四位取整以后，页面再取一位小数会差零点一。
+    return Math.round(scene.hero.awareness * 1_000_000) / 1_000_000;
   };
   const rows: { level: number; rogue: number; other: number }[] = [];
   for (let level = 1; level <= TABLE_LEVELS; level += 1) {
@@ -166,7 +152,7 @@ function mobTable() {
       .filter(({ experience }) => experience > 0)
       .toSorted((a, b) => a.lastLevel - b.lastLevel || a.experience - b.experience),
     none: found.filter(({ experience }) => experience === 0).map(({ id }) => id),
-    mimic: WARLOCK_DEPTHS.map((depth) => ({ depth, ...experienceOf('actors.mobs.Mimic', depth) })),
+    mimic: MIMIC_DEPTHS.map((depth) => ({ depth, ...experienceOf('actors.mobs.Mimic', depth) })),
   };
 }
 
@@ -192,186 +178,6 @@ function lootMargin(): number {
     }
   }
   return margin;
-}
-
-function withHunger(hero: Hero, level: number): Hunger {
-  const hunger = Buff.affect(hero, Hunger);
-  hunger.satisfy(-level);
-  return hunger;
-}
-
-function hungerLevel(hunger: Hunger): number {
-  return Number(Reflect.get(hunger, 'level'));
-}
-
-function neighbours(count: number): number {
-  const scene = openScene({ equipped: true });
-  scene.hero.subClass = 'BERSERKER';
-  const offsets = [
-    [-1, -1],
-    [0, -1],
-    [1, -1],
-    [-1, 0],
-    [1, 0],
-    [-1, 1],
-    [0, 1],
-    [1, 1],
-  ] as const;
-  const alone = scene.hero.attackDelay();
-  for (const [dx, dy] of offsets.slice(0, count)) {
-    const mob = objectOf('actors.mobs.Rat');
-    if (!(mob instanceof Mob)) {
-      throw new TypeError('老鼠不是怪物。');
-    }
-    place(mob, cellAt(scene, dx, dy));
-  }
-  return round(scene.hero.attackDelay() / alone);
-}
-
-function furyBonus(): number {
-  const strongest = (furious: boolean): number => {
-    const { hero } = openScene();
-    hero.STRValue = 29;
-    if (furious) {
-      Buff.affect(hero, Fury);
-    }
-    return walk(
-      () => hero,
-      (who) => who.damageRoll(),
-    ).outcomes.reduce((max, { value }) => Math.max(max, value), 0);
-  };
-  return round(strongest(true) / strongest(false) - 1);
-}
-
-function warlock() {
-  return {
-    heal: WARLOCK_DEPTHS.map((depth) => {
-      const { hero } = openScene({ depth });
-      hero.subClass = 'WARLOCK';
-      withHunger(hero, 0);
-      hero.HP = 1;
-      hero.earnExp(1);
-      return { depth, health: hero.HP - 1 };
-    }),
-    hunger: (() => {
-      const { hero } = openScene();
-      hero.subClass = 'WARLOCK';
-      const hunger = withHunger(hero, 200);
-      hero.earnExp(1);
-      return 200 - hungerLevel(hunger);
-    })(),
-  };
-}
-
-function battlemage() {
-  const hit = (charges: number): { extra: number; charges: number } => {
-    const scene = openScene();
-    const { hero } = scene;
-    hero.subClass = 'BATTLEMAGE';
-    const wand = new WandOfFirebolt();
-    hero.belongings.weapon = wand;
-    wand.curCharges = charges;
-    const extra = hero.attackProc(putTarget(scene, 1), 10) - 10;
-    return { extra, charges: wand.curCharges };
-  };
-  return { empty: hit(0), full: hit(new WandOfFirebolt().maxCharges) };
-}
-
-function assassin(damage: number): Range {
-  const distribution = walk(
-    () => {
-      const scene = openScene();
-      scene.hero.subClass = 'ASSASSIN';
-      return { scene, target: putTarget(scene, 1) };
-    },
-    ({ scene, target }) => target.defenseProc(scene.hero, damage) - damage,
-  );
-  const values = distribution.outcomes.map(({ value }) => value);
-  return { min: Math.min(...values), max: Math.max(...values) };
-}
-
-function sniper() {
-  const scene = openScene();
-  scene.hero.subClass = 'SNIPER';
-  const target = putTarget(scene, 3);
-  const dart = new Dart();
-  const delay = (): number => Number(call(dart, 'throwDelay', [scene.hero, target]));
-  const plain = delay();
-  scene.hero.rangedWeapon = dart;
-  scene.hero.attackProc(target, 1);
-  const mark = scene.hero.buff(SnipersMark);
-  const lasts = round((mark?.cooldown() ?? 0) / scene.hero.attackDelay());
-  const marked = delay();
-  return { markTime: lasts, throwTime: round(marked / plain) };
-}
-
-function freerunner() {
-  const measure = (subClass: 'NONE' | 'FREERUNNER'): { speed: number; evasion: number } => {
-    const { hero } = openScene({ heroClass: HeroClass.ROGUE, heroLevel: 20 });
-    hero.subClass = subClass;
-    withHunger(hero, 0);
-    hero.curAction = new HeroActionMove(0);
-    return { speed: hero.speed(), evasion: hero.defenseSkill(hero) };
-  };
-  const plain = measure('NONE');
-  const runner = measure('FREERUNNER');
-  return {
-    speed: round(runner.speed / plain.speed - 1),
-    evasion: round(runner.evasion / plain.evasion),
-  };
-}
-
-function warden() {
-  const scene = openScene();
-  scene.hero.subClass = 'WARDEN';
-  // 上限取得大，取整就几乎不影响比例。
-  scene.hero.HT = 30_000;
-  scene.level.set(scene.hero.pos, Terrain.HIGH_GRASS);
-  HighGrass.trample(scene.level, scene.hero.pos, scene.hero);
-  const bark = scene.hero.buff(Barkskin)?.level() ?? 0;
-  const drops = (kind: abstract new () => Item): number =>
-    round(
-      chanceThat(
-        walk(
-          () => {
-            const one = openScene();
-            one.hero.subClass = 'WARDEN';
-            const plant = objectOf('plants.Sorrowmoss');
-            Reflect.set(plant, 'pos', one.center);
-            return { one, plant };
-          },
-          ({ one, plant }) => {
-            call(plant, 'wither');
-            const heap = one.level.heaps.get(one.center);
-            return heap !== null && heap.items.some((item) => item instanceof kind);
-          },
-          { maxBranches: 2000 },
-        ),
-        (found) => found,
-      ),
-    );
-  return {
-    bark: round(bark / scene.hero.HT),
-    seed: drops(PlantSeed),
-    dew: drops(Dewdrop),
-  };
-}
-
-function subclasses() {
-  return {
-    berserker: {
-      fury: Fury.LEVEL,
-      bonus: furyBonus(),
-      delay: Array.from({ length: 9 }, (_, count) => ({ count, delay: neighbours(count) })),
-    },
-    warlock: warlock(),
-    battlemage: battlemage(),
-    assassin: { damage: 10, extra: assassin(10) },
-    sniper: sniper(),
-    freerunner: freerunner(),
-    warden: warden(),
-    tome: { turns: TomeOfMastery.TIME_TO_READ, depth: firstDepth('actors.mobs.Tengu') ?? 0 },
-  };
 }
 
 export const MELEE: readonly (new () => MeleeWeapon)[] = [
@@ -532,7 +338,7 @@ export function collect() {
     hero: heroTable(),
     mobs: mobTable(),
     lootMargin: lootMargin(),
-    subclasses: subclasses(),
+    tome: { turns: TomeOfMastery.TIME_TO_READ, depth: firstDepth('actors.mobs.Tengu') ?? 0 },
     upgrade: perUpgrade(),
     durabilityFloor: floor,
     durability: durability(floor),

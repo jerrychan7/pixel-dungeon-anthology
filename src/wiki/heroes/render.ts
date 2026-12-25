@@ -14,7 +14,7 @@ type Start = Data['classes'][number];
 
 type Way = Exclude<HeroSubClass, 'NONE'>;
 
-const WAYS: Readonly<Record<HeroClass, readonly [Way, Way]>> = {
+export const WAYS: Readonly<Record<HeroClass, readonly [Way, Way]>> = {
   WARRIOR: ['GLADIATOR', 'BERSERKER'],
   MAGE: ['BATTLEMAGE', 'WARLOCK'],
   ROGUE: ['ASSASSIN', 'FREERUNNER'],
@@ -40,7 +40,7 @@ const status = (ctx: RenderContext, name: string): Html => ctx.link(`actors.buff
 const quantity = (ctx: RenderContext, item: EntryId, n: number): HtmlValue =>
   n > 1 ? ctx.text('quantity', { item: ctx.link(item), n }) : ctx.link(item);
 
-// 三个人人都有的东西写在表外面。
+// 两样人人都带的东西写在表外面。
 const SHARED_ITEMS = new Set(['items.food.Food', 'items.bags.Keyring']);
 
 function carried(ctx: RenderContext, start: Start): HtmlValue[] {
@@ -57,36 +57,47 @@ function carried(ctx: RenderContext, start: Start): HtmlValue[] {
 const lines = (values: readonly HtmlValue[]): HtmlValue =>
   values.map((value) => html`<div>${value}</div>`);
 
+// 一张表放两个职业，窄屏上不用横向滚动。
+const PAIRS: readonly (readonly HeroClass[])[] = [
+  ['WARRIOR', 'MAGE'],
+  ['ROGUE', 'HUNTRESS'],
+];
+
 function comparison(data: Data, ctx: RenderContext): Html {
-  const row = (key: DraftKey, cell: (start: Start) => HtmlValue): HtmlValue[] => [
-    ctx.text(key),
-    ...data.classes.map(cell),
-  ];
   const boss = ctx.link('actors.mobs.DM300');
-  return html`${ctx.heading(ctx.text('compare'), 'compare')}
-  ${table(
-    [
-      ctx.text('classColumn'),
-      ...data.classes.map(({ heroClass }) =>
-        inPage(anchorOfName(heroClass), classTitle(heroClass), ctx),
-      ),
-    ],
-    [
-      row('health', (start) => start.health),
-      row('strength', (start) => start.strength),
-      row('weapon', (start) => ctx.link(start.weapon)),
-      row('carried', (start) => lines(carried(ctx, start))),
-      row('quickslot', (start) => ctx.link(start.quickslot)),
-      row('known', (start) =>
-        start.known.length === 0 ? ctx.text('none') : lines(start.known.map((id) => ctx.link(id))),
-      ),
-      row('unlock', (start) =>
-        start.heroClass === HeroClass.HUNTRESS
-          ? ctx.text('unlockShort', { boss })
-          : ctx.text('always'),
-      ),
-    ],
-  )}
+  const pair = (classes: readonly HeroClass[]): Html => {
+    const starts = data.classes.filter(({ heroClass }) => classes.includes(heroClass));
+    const row = (key: DraftKey, cell: (start: Start) => HtmlValue): HtmlValue[] => [
+      ctx.text(key),
+      ...starts.map(cell),
+    ];
+    return table(
+      [
+        ctx.text('classColumn'),
+        ...starts.map(({ heroClass }) =>
+          inPage(anchorOfName(heroClass), classTitle(heroClass), ctx),
+        ),
+      ],
+      [
+        row('health', (start) => start.health),
+        row('strength', (start) => start.strength),
+        row('weapon', (start) => ctx.link(start.weapon)),
+        row('carried', (start) => lines(carried(ctx, start))),
+        row('quickslot', (start) => ctx.link(start.quickslot)),
+        row('known', (start) =>
+          start.known.length === 0
+            ? ctx.text('none')
+            : lines(start.known.map((id) => ctx.link(id))),
+        ),
+        row('unlock', (start) =>
+          start.heroClass === HeroClass.HUNTRESS
+            ? ctx.text('unlockShort', { boss })
+            : ctx.text('always'),
+        ),
+      ],
+    );
+  };
+  return html`${ctx.heading(ctx.text('compare'), 'compare')} ${PAIRS.map(pair)}
   ${paragraph(
     ctx.text('common', {
       armor: ctx.link(must(data.classes[0]).armor),
@@ -95,9 +106,6 @@ function comparison(data: Data, ctx: RenderContext): Html {
     }),
   )}`;
 }
-
-const labelled = (ctx: RenderContext, key: DraftKey, value: HtmlValue): Html =>
-  ctx.text('labelled', { label: ctx.text(key), value: html`${value}` });
 
 function must<T>(value: T | undefined): T {
   if (value === undefined) {
@@ -110,8 +118,8 @@ function must<T>(value: T | undefined): T {
 function traits(data: Data, ctx: RenderContext, cl: HeroClass): Html[] {
   const start = must(data.classes.find(({ heroClass }) => heroClass === cl));
   const base = must(data.classes.find(({ heroClass }) => heroClass === HeroClass.MAGE));
-  const upgrading = ctx.pageLink('mechanics/levelling', undefined, 'upgrading');
-  const noticing = ctx.pageLink('mechanics/levelling', undefined, 'noticing');
+  const upgrading = ctx.pageLink('mechanics/levelling', ctx.text('upgradingSection'), 'upgrading');
+  const noticing = ctx.pageLink('mechanics/levelling', ctx.text('noticingSection'), 'noticing');
   const hunger = ctx.pageLink('mechanics/hunger', undefined, 'growth');
   const { awareness, dew, missile, eating } = data;
   const exact: Readonly<Record<HeroClass, () => Html[]>> = {
@@ -160,6 +168,9 @@ function traits(data: Data, ctx: RenderContext, cl: HeroClass): Html[] {
       ctx.text('huntress3', { points: missile.huntress }),
       ctx.text('huntress4', {
         extra: dew.near - dew.otherNear,
+        first: 1,
+        every: data.subclasses.warlock.every,
+        from: data.subclasses.warlock.from,
         near: dew.near,
         far: dew.far,
         otherNear: dew.otherNear,
@@ -185,23 +196,27 @@ function armor(data: Data, ctx: RenderContext, cl: HeroClass): Html {
     share: Math.round(data.subclasses.berserker.share * 100),
   };
   return html`${ctx.heading(ctx.text('armorTitle'), undefined, 1)}
-  ${paragraph(
-    ctx.text('armorFrom', {
-      armor: ctx.link(ability.suit),
+  ${paragraph(ctx.text('armorFrom', { armor: ctx.link(ability.suit) }))}
+  ${paragraph(ctx.text(key, words))}`;
+}
+
+// 四种职业护甲都一样的规则，整页只说一次。
+function armorRules(data: Data, ctx: RenderContext): Html {
+  return html`${ctx.heading(ctx.text('armorShared'), undefined, 1)}
+  ${list([
+    ctx.text('armorKit', {
       kit: ctx.link('items.ArmorKit'),
       king: ctx.link('actors.mobs.King'),
       depth: data.kingDepth,
     }),
-  )}
-  ${paragraph(ctx.text(key, words))}
-  ${paragraph(ctx.text('healthCost', { minimum: ability.minimum }))}
-  ${paragraph(ctx.text('classWorn'))}
-  ${paragraph(ctx.text('classNpc', { shopkeeper: ctx.link('actors.mobs.npcs.Shopkeeper') }))}`;
+    ctx.text('healthCost', { minimum: must(data.armor[0]).minimum }),
+    ctx.text('classWorn'),
+    ctx.text('classNpc', { shopkeeper: ctx.link('actors.mobs.npcs.Shopkeeper') }),
+  ])}`;
 }
 
 function subclass(data: Data, ctx: RenderContext, way: Way): Html {
   const s = data.subclasses;
-  const levelling = ctx.pageLink('mechanics/levelling', ctx.text('warlockTable'), 'subclasses');
   const effects: Readonly<Record<Way, () => Html[]>> = {
     GLADIATOR: () => [
       ctx.text('gladiator', {
@@ -218,6 +233,8 @@ function subclass(data: Data, ctx: RenderContext, way: Way): Html {
         fury: status(ctx, 'Fury'),
       }),
       ctx.text('berserkerSpeed', {
+        each: percent(s.berserker.each),
+        speed: ctx.pageLink('mechanics/combat', undefined, 'attack-speed'),
         from: s.berserker.from,
         two: percent(s.berserker.fewer),
         eight: percent(s.berserker.most),
@@ -226,10 +243,8 @@ function subclass(data: Data, ctx: RenderContext, way: Way): Html {
     WARLOCK: () => [
       ctx.text('warlock', {
         experience: ctx.link(data.experiencePotion),
-        min: s.warlock.min,
-        max: s.warlock.max,
-        hunger: s.warlock.hunger,
-        table: levelling,
+        ...s.warlock,
+        first: 1,
       }),
     ],
     BATTLEMAGE: () => [
@@ -239,6 +254,12 @@ function subclass(data: Data, ctx: RenderContext, way: Way): Html {
     ASSASSIN: () => [
       ctx.text('assassin', {
         ...s.assassin,
+        exempt: data.assassinExempt
+          .flatMap((id, i) => [
+            i === 0 ? '' : ctx.language === 'zh-Hans' ? '、' : ', ',
+            ctx.link(id),
+          ])
+          .reduce<Html>((all, one) => html`${all}${one}`, html``),
         surprise: ctx.pageLink('mechanics/combat', undefined, 'surprise'),
       }),
     ],
@@ -248,10 +269,7 @@ function subclass(data: Data, ctx: RenderContext, way: Way): Html {
     ],
     SNIPER: () => [ctx.text('sniper', { mark: s.sniper.mark, half: percent(s.sniper.half) })],
     WARDEN: () => [
-      ctx.text('wardenBark', {
-        barkskin: status(ctx, 'Barkskin'),
-        share: percent(s.warden.share),
-      }),
+      ctx.text('wardenBark', { barkskin: status(ctx, 'Barkskin') }),
       ctx.text('wardenLoot', { seed: percent(s.warden.seed), dew: percent(s.warden.dew) }),
     ],
   };
@@ -260,21 +278,12 @@ function subclass(data: Data, ctx: RenderContext, way: Way): Html {
 }
 
 function classSection(data: Data, ctx: RenderContext, cl: HeroClass): Html {
-  const start = must(data.classes.find(({ heroClass }) => heroClass === cl));
   const [first, second] = WAYS[cl];
   const perks = HeroClass.perks(cl);
   const exact = traits(data, ctx, cl);
   if (perks.length !== exact.length) {
     throw new Error(`${cl} 的特性有 ${perks.length} 条，页面上写了 ${exact.length} 条。`);
   }
-  const unlock =
-    cl === HeroClass.HUNTRESS
-      ? ctx.text('unlockHuntress', {
-          huntress: classTitle(cl),
-          boss: ctx.link('actors.mobs.DM300'),
-          depth: data.unlockDepth,
-        })
-      : ctx.text('always');
   const equipThrown = cl === HeroClass.ROGUE || cl === HeroClass.HUNTRESS;
   return html`<section>
     ${ctx.heading(classTitle(cl), anchorOfName(cl))}
@@ -285,18 +294,16 @@ function classSection(data: Data, ctx: RenderContext, cl: HeroClass): Html {
         second: inPage(anchorOfName(second), wayTitle(second), ctx),
       }),
     )}
-    ${ctx.heading(ctx.text('starting'), undefined, 1)}
-    ${list([
-      html`${ctx.text('health')} ${start.health} · ${ctx.text('strength')} ${start.strength}`,
-      labelled(ctx, 'weapon', ctx.link(start.weapon)),
-      labelled(
-        ctx,
-        'carried',
-        carried(ctx, start).map((item, i) => html`${i > 0 && ' · '}${item}`),
-      ),
-      labelled(ctx, 'quickslot', ctx.link(start.quickslot)),
-      labelled(ctx, 'unlock', unlock),
-    ])}
+    ${
+      cl === HeroClass.HUNTRESS &&
+      paragraph(
+        ctx.text('unlockHuntress', {
+          huntress: classTitle(cl),
+          boss: ctx.link('actors.mobs.DM300'),
+          depth: data.unlockDepth,
+        }),
+      )
+    }
     ${ctx.heading(ctx.text('traits'), undefined, 1)}
     ${list(
       perks.map(
@@ -333,21 +340,27 @@ function tomeSection(data: Data, ctx: RenderContext): Html {
 }
 
 function shared(data: Data, ctx: RenderContext): Html {
-  const { growth, searching, regeneration } = data;
+  const { searching, regeneration, awareness } = data;
   const potion = 'items.potions.PotionOfStrength';
   return html`${ctx.heading(ctx.text('allTitle'), 'all-heroes')}
   ${list([
-    ctx.text('growth', growth),
-    ctx.text('experience', {
-      base: growth.base,
-      step: growth.step,
-      table: ctx.pageLink('mechanics/levelling', ctx.text('xpTable'), 'hero-levels'),
+    ctx.text('growth', {
+      levels: ctx.pageLink('mechanics/levelling', ctx.text('levelsSection'), 'hero-levels'),
     }),
     ctx.text('cap', { limit: data.expLimit, experience: ctx.link(data.experiencePotion) }),
     ctx.text('searching', {
-      ...searching,
+      distance: searching.distance,
+      turns: searching.turns,
+      long: searching.long,
+      first: 1,
+      last: awareness.other.last,
+      low: percent(searching.other.low),
+      high: percent(searching.other.high),
+      rogue: classTitle(HeroClass.ROGUE),
+      rogueLow: percent(searching.rogue.low),
+      rogueHigh: percent(searching.rogue.high),
       ring: ctx.link('items.rings.RingOfDetection'),
-      noticing: ctx.pageLink('mechanics/levelling', undefined, 'noticing'),
+      noticing: ctx.pageLink('mechanics/levelling', ctx.text('noticingSection'), 'noticing'),
     }),
     ctx.text('regeneration', {
       ...regeneration,
@@ -358,7 +371,8 @@ function shared(data: Data, ctx: RenderContext): Html {
       short: ctx.pageLink('mechanics/combat', ctx.text('lowStrength'), 'low-strength'),
       damage: ctx.pageLink('mechanics/combat', ctx.text('spareStrength'), 'damage'),
     }),
-  ])}`;
+  ])}
+  ${armorRules(data, ctx)}`;
 }
 
 export function render(data: Data, ctx: RenderContext): Html {

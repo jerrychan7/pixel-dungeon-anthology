@@ -88,6 +88,8 @@ export const TOPIC_WORDS: Readonly<Record<string, Words>> = {
   'rooms#well-awareness': { en: ['well'], 'zh-Hans': ['泉', '井'] },
   'rooms#well-transmutation': { en: ['well'], 'zh-Hans': ['泉', '井'] },
   'food#alchemy-pot': { en: ['alchemy', 'brew'], 'zh-Hans': ['炼金', '炼金锅'] },
+  'heroes#compare': { en: ['class', 'classes'], 'zh-Hans': ['职业'] },
+  'heroes#subclasses': { en: ['subclass', 'mastery'], 'zh-Hans': ['子职业', '转职'] },
 };
 
 // 名字里的一段换一种常见叫法（旧译名、别的版本的译名）：两种叫法都能找到。

@@ -26,7 +26,6 @@ import { TomeOfMastery } from '@logic/items/TomeOfMastery';
 import { Charger } from '@logic/items/wands/Wand';
 import { WandOfMagicMissile } from '@logic/items/wands/WandOfMagicMissile';
 import { Dart } from '@logic/items/weapon/missiles/Dart';
-import { HighGrass } from '@logic/levels/features/HighGrass';
 import { LevelGrid } from '@logic/levels/LevelGrid';
 import { Terrain } from '@logic/levels/Terrain';
 import { Sungrass } from '@logic/plants/Sungrass';
@@ -37,7 +36,7 @@ import { ANCHORS } from '../core/anchors';
 import { objectOf } from '../core/game';
 import { firstDepth } from '../core/hit-chance';
 import { buffsOn, cellAt, putTarget, upgradeTo } from '../core/measure';
-import { openScene, type Scene, settle } from '../core/scene';
+import { openScene, place, type Scene, settle } from '../core/scene';
 import { chanceThat, walk } from '../core/walk';
 
 const round = (value: number): number => Math.round(value * 1000) / 1000;
@@ -126,6 +125,9 @@ function missilePoints(heroClass: HeroClass, short: number): number {
   };
   return Math.round(Math.log(factor(HeroClass.ROGUE) / factor(heroClass)) / Math.log(1.5));
 }
+
+/** 有怪物和高草的最后一层：再下面是护符层。 */
+const LAST_FLOOR = 25;
 
 function dew(heroClass: HeroClass, depth: number): number {
   const { hero } = started(heroClass, 1, depth);
@@ -240,6 +242,7 @@ function berserker() {
     from += 1;
   }
   return {
+    each: round(delay(from) / delay(0) - delay(from + 1) / delay(0)),
     share: Fury.LEVEL,
     factor: round(damage(true) / damage(false)),
     from,
@@ -258,8 +261,19 @@ function warlock() {
     hero.earnExp(1);
     return { heal: hero.HP - 1, hunger: 100 - Number(Reflect.get(hunger, 'level')) };
   };
-  const heals = Array.from({ length: 26 }, (_, i) => floor(i + 1).heal);
-  return { min: Math.min(...heals), max: Math.max(...heals), hunger: floor(1).hunger };
+  const heals = Array.from({ length: LAST_FLOOR }, (_, i) => floor(i + 1).heal);
+  const min = present(heals[0]);
+  const max = Math.max(...heals);
+  // 回复量每过同样多层加一次。
+  const every = heals.findIndex((heal) => heal > min);
+  return {
+    min,
+    max,
+    step: present(heals[every]) - min,
+    every,
+    from: heals.indexOf(max) + 1,
+    hunger: floor(1).hunger,
+  };
 }
 
 function battlemage() {
@@ -338,10 +352,6 @@ function sniper() {
 }
 
 function warden() {
-  const scene = subclassed(HeroClass.HUNTRESS, HeroSubClass.WARDEN);
-  scene.hero.HT = 100;
-  HighGrass.trample(scene.level, scene.hero.pos, scene.hero);
-  const bark = present(buffsOn(scene.hero).find((buff) => buff.id === 'actors.buffs.Barkskin'));
   const loot = walk(
     () => {
       const prepared = subclassed(HeroClass.HUNTRESS, HeroSubClass.WARDEN);
@@ -358,63 +368,65 @@ function warden() {
     { maxBranches: 5000 },
   );
   return {
-    share: present(bark.strength) / 100,
     seed: round(chanceThat(loot, (items) => items.includes('seed'))),
     dew: round(chanceThat(loot, (items) => items.includes('dew'))),
   };
 }
 
-function growth() {
-  const level = (lvl: number) => {
-    const scene = openScene({ heroLevel: lvl });
-    const { hero } = scene;
-    const target = putTarget(scene);
-    return {
-      health: hero.HT,
-      accuracy: hero.attackSkill(target),
-      evasion: hero.defenseSkill(target),
-      next: hero.maxExp(),
-    };
-  };
-  const one = level(1);
-  const two = level(2);
-  return {
-    health: two.health - one.health,
-    accuracy: two.accuracy - one.accuracy,
-    evasion: two.evasion - one.evasion,
-    attack: one.accuracy,
-    defense: one.evasion,
-    base: one.next - (two.next - one.next),
-    step: two.next - one.next,
-  };
+/** 没发现英雄时不吃刺客追加伤害的怪物和首领，逐个真的调用。 */
+function assassinExempt(): string[] {
+  return monstersAndBosses().filter((id) => {
+    const scene = subclassed(HeroClass.ROGUE, HeroSubClass.ASSASSIN);
+    const mob = objectOf(id);
+    if (!(mob instanceof Mob)) {
+      throw new TypeError(`${id} 不是怪物。`);
+    }
+    place(mob, cellAt(scene, 1));
+    mob.enemySeen = false;
+    return mob.defenseProc(scene.hero, 10) === 10;
+  });
+}
+
+function monstersAndBosses(): string[] {
+  return Object.entries(ANCHORS)
+    .filter(
+      ([id, [page]]) => id.startsWith('actors.mobs.') && (page === 'monsters' || page === 'bosses'),
+    )
+    .map(([id]) => id);
 }
 
 /** 给经验的怪物里，经验等级上限最高的那个。 */
 function expLimit(): number {
-  const limits = Object.entries(ANCHORS)
-    .filter(([, [page]]) => page === 'monsters' || page === 'bosses')
-    .map(([id]) => objectOf(id))
+  const limits = monstersAndBosses()
+    .map((id) => objectOf(id))
     .filter((made) => made instanceof Mob && Number(Reflect.get(made, 'EXP')) > 0)
     .map((made) => Number(Reflect.get(made, 'maxLvl')));
   return Math.max(...limits);
 }
 
-function searching() {
-  const spent = (scene: Scene): number => {
-    const before = scene.hero.cooldown();
-    scene.hero.search(true);
-    return round(scene.hero.cooldown() - before);
-  };
-  const { awareness: chance } = started(HeroClass.WARRIOR).hero;
+/** 找到了东西时花更多回合的概率。 */
+function searchingLong(heroClass: HeroClass, heroLevel: number) {
+  const { awareness: chance } = started(heroClass, heroLevel).hero;
   const found = walk(
     () => {
-      const scene = started(HeroClass.WARRIOR);
+      const scene = started(heroClass, heroLevel);
       scene.level.set(cellAt(scene, 1), Terrain.SECRET_DOOR);
       return scene;
     },
     spent,
     { floatCuts: [2 * chance - chance * chance] },
   );
+  const long = Math.max(...found.outcomes.map(({ value }) => value));
+  return { turns: long, chance: round(chanceThat(found, (value) => value === long)) };
+}
+
+function spent(scene: Scene): number {
+  const before = scene.hero.cooldown();
+  scene.hero.search(true);
+  return round(scene.hero.cooldown() - before);
+}
+
+function searching(last: number) {
   let distance = 0;
   for (let d = 1; d <= 3; d += 1) {
     const scene = started(HeroClass.WARRIOR);
@@ -423,10 +435,16 @@ function searching() {
       distance = d;
     }
   }
+  const chances = (heroClass: HeroClass) => ({
+    low: searchingLong(heroClass, 1).chance,
+    high: searchingLong(heroClass, last).chance,
+  });
   return {
     distance,
     turns: spent(started(HeroClass.WARRIOR)),
-    long: Math.max(...found.outcomes.map(({ value }) => value)),
+    long: searchingLong(HeroClass.WARRIOR, 1).turns,
+    other: chances(HeroClass.WARRIOR),
+    rogue: chances(HeroClass.ROGUE),
   };
 }
 
@@ -459,9 +477,9 @@ export function collect() {
     },
     dew: {
       near: dew(HeroClass.HUNTRESS, 1),
-      far: dew(HeroClass.HUNTRESS, 26),
+      far: dew(HeroClass.HUNTRESS, LAST_FLOOR),
       otherNear: dew(HeroClass.WARRIOR, 1),
-      otherFar: dew(HeroClass.WARRIOR, 26),
+      otherFar: dew(HeroClass.WARRIOR, LAST_FLOOR),
     },
     sensed: { huntress: sensed(HeroClass.HUNTRESS), other: sensed(HeroClass.WARRIOR) },
     hunger: { rogue: hungerTurns(HeroClass.ROGUE), other: hungerTurns(HeroClass.WARRIOR) },
@@ -477,16 +495,16 @@ export function collect() {
       sniper: sniper(),
       warden: warden(),
     },
+    assassinExempt: assassinExempt(),
     tome: {
       turns: TomeOfMastery.TIME_TO_READ,
       depth: present(firstDepth('actors.mobs.Tengu')),
     },
     unlockDepth: present(firstDepth('actors.mobs.DM300')),
     kingDepth: present(firstDepth('actors.mobs.King')),
-    growth: growth(),
     expLimit: expLimit(),
     experiencePotion: idOfClass(PotionOfExperience),
-    searching: searching(),
+    searching: searching(awareness(HeroClass.WARRIOR).last),
     regeneration: regeneration(),
   };
 }

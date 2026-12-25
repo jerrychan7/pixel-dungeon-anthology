@@ -157,9 +157,9 @@
   },
   "dew": {
     "near": 2,
-    "far": 7,
+    "far": 6,
     "otherNear": 1,
-    "otherFar": 6
+    "otherFar": 5
   },
   "sensed": {
     "huntress": [
@@ -205,6 +205,7 @@
       "step": 0.2
     },
     "berserker": {
+      "each": 0.063,
       "share": 0.4,
       "factor": 1.5,
       "from": 2,
@@ -213,7 +214,10 @@
     },
     "warlock": {
       "min": 1,
-      "max": 6,
+      "max": 5,
+      "step": 1,
+      "every": 5,
+      "from": 21,
       "hunger": 10
     },
     "battlemage": {
@@ -236,32 +240,35 @@
       "half": 0.5
     },
     "warden": {
-      "share": 0.33,
       "seed": 0.2,
       "dew": 0.2
     }
   },
+  "assassinExempt": [
+    "actors.mobs.Swarm",
+    "actors.mobs.Thief",
+    "actors.mobs.Bandit"
+  ],
   "tome": {
     "turns": 10,
     "depth": 10
   },
   "unlockDepth": 15,
   "kingDepth": 20,
-  "growth": {
-    "health": 5,
-    "accuracy": 1,
-    "evasion": 1,
-    "attack": 10,
-    "defense": 5,
-    "base": 5,
-    "step": 5
-  },
   "expLimit": 30,
   "experiencePotion": "items.potions.PotionOfExperience",
   "searching": {
     "distance": 1,
     "turns": 2,
-    "long": 4
+    "long": 4,
+    "other": {
+      "low": 0.81,
+      "high": 0.349
+    },
+    "rogue": {
+      "low": 0.722,
+      "high": 0.197
+    }
   },
   "regeneration": {
     "health": 1,

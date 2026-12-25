@@ -19,6 +19,7 @@
 | I 楼层和房间、关卡统计 | `src/wiki/levels/`、`scripts/wiki/levels*` |
 | J 版面、样式、首页、目录页、搜索、语言切换 | `src/wiki/layout/` |
 | K 命中与伤害、饥饿 | `src/wiki/mechanics/combat/`、`src/wiki/mechanics/hunger/` |
+| 第三轮 英雄 | `src/wiki/heroes/` |
 | L 升级、鉴定 | `src/wiki/mechanics/levelling/`、`src/wiki/mechanics/identification/` |
 
 扫描的字段要能对到条目：取数结果里属于一个条目的数据，用条目编号作键，或者在对象里写 `id: 条目编号`。

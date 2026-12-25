@@ -182,24 +182,6 @@
         "health": 165
       }
     ],
-    "startHealth": [
-      {
-        "heroClass": "WARRIOR",
-        "health": 20
-      },
-      {
-        "heroClass": "MAGE",
-        "health": 20
-      },
-      {
-        "heroClass": "ROGUE",
-        "health": 20
-      },
-      {
-        "heroClass": "HUNTRESS",
-        "health": 15
-      }
-    ],
     "gain": {
       "health": 5,
       "attack": 1,
@@ -217,8 +199,8 @@
       },
       {
         "level": 2,
-        "rogue": 0.2163,
-        "other": 0.1462
+        "rogue": 0.216339,
+        "other": 0.146185
       },
       {
         "level": 3,
@@ -227,33 +209,33 @@
       },
       {
         "level": 4,
-        "rogue": 0.3339,
-        "other": 0.2316
+        "rogue": 0.333888,
+        "other": 0.231567
       },
       {
         "level": 5,
-        "rogue": 0.3859,
+        "rogue": 0.385875,
         "other": 0.271
       },
       {
         "level": 6,
-        "rogue": 0.4338,
-        "other": 0.3084
+        "rogue": 0.433805,
+        "other": 0.30841
       },
       {
         "level": 7,
-        "rogue": 0.478,
+        "rogue": 0.477994,
         "other": 0.3439
       },
       {
         "level": 8,
-        "rogue": 0.5187,
-        "other": 0.3776
+        "rogue": 0.518734,
+        "other": 0.377569
       },
       {
         "level": 9,
-        "rogue": 0.5563,
-        "other": 0.4095
+        "rogue": 0.556295,
+        "other": 0.40951
       }
     ]
   },
@@ -448,108 +430,9 @@
     ]
   },
   "lootMargin": 2,
-  "subclasses": {
-    "berserker": {
-      "fury": 0.4,
-      "bonus": 0.5,
-      "delay": [
-        {
-          "count": 0,
-          "delay": 1
-        },
-        {
-          "count": 1,
-          "delay": 1
-        },
-        {
-          "count": 2,
-          "delay": 0.875
-        },
-        {
-          "count": 3,
-          "delay": 0.8125
-        },
-        {
-          "count": 4,
-          "delay": 0.75
-        },
-        {
-          "count": 5,
-          "delay": 0.6875
-        },
-        {
-          "count": 6,
-          "delay": 0.625
-        },
-        {
-          "count": 7,
-          "delay": 0.5625
-        },
-        {
-          "count": 8,
-          "delay": 0.5
-        }
-      ]
-    },
-    "warlock": {
-      "heal": [
-        {
-          "depth": 1,
-          "health": 1
-        },
-        {
-          "depth": 6,
-          "health": 2
-        },
-        {
-          "depth": 11,
-          "health": 3
-        },
-        {
-          "depth": 16,
-          "health": 4
-        },
-        {
-          "depth": 21,
-          "health": 5
-        }
-      ],
-      "hunger": 10
-    },
-    "battlemage": {
-      "empty": {
-        "extra": 1,
-        "charges": 1
-      },
-      "full": {
-        "extra": 2,
-        "charges": 2
-      }
-    },
-    "assassin": {
-      "damage": 10,
-      "extra": {
-        "min": 1,
-        "max": 9
-      }
-    },
-    "sniper": {
-      "markTime": 1.1,
-      "throwTime": 0.5
-    },
-    "freerunner": {
-      "speed": 0.6,
-      "evasion": 2
-    },
-    "warden": {
-      "bark": 0.3333,
-      "seed": 0.2,
-      "dew": 0.2
-    },
-    "tome": {
-      "turns": 10,
-      "depth": 10
-    }
+  "tome": {
+    "turns": 10,
+    "depth": 10
   },
   "upgrade": {
     "melee": [

@@ -45,9 +45,9 @@ export const draft = {
     rules: { files: ['logic/levels/features/HighGrass.ts'], digest: '7cdf0a9c7534' },
   },
   'seeds.warden': {
-    en: 'For a {warden}, stepping on a plant gives {barkskin} worth {percent} of max health, and a withering plant may leave a seed ({seed}) or a dewdrop ({dew}). Trampling {grass} also gives {barkskin}, worth {grassPercent}.',
+    en: 'For a {warden}, stepping on a plant gives {barkskin} worth a third of max health (rounded down), and a withering plant may leave a seed ({seed}) or a dewdrop ({dew}). Trampling {grass} also gives {barkskin} of the same strength.',
     'zh-Hans':
-      '{warden}踩到植物会得到{barkskin}，强度是生命上限的 {percent}；植物枯萎时还可能留下种子（{seed}）或露珠（{dew}）。踩倒{grass}也得到{barkskin}，强度是生命上限的 {grassPercent}。',
+      '{warden}踩到植物会得到{barkskin}，强度是生命上限的三分之一（向下取整）；植物枯萎时还可能留下种子（{seed}）或露珠（{dew}）。踩倒{grass}也得到同样强度的{barkskin}。',
     rules: {
       files: ['logic/plants/Plant.ts', 'logic/levels/features/HighGrass.ts'],
       digest: '9b3247fc8517',
