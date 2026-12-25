@@ -1,28 +1,28 @@
 ## 一开始不知道什么 {#unknown}
 <!-- rules: logic/items/Item.ts logic/items/potions/Potion.ts logic/items/scrolls/Scroll.ts logic/items/wands/Wand.ts logic/items/rings/Ring.ts logic/actors/hero/init-hero.ts | digest: 07ab42fbf794 -->
 
-每局新游戏都会打乱外观：药剂的颜色、卷轴的符文、法杖的木料、戒指的宝石。认出一种之前只能看到外观。知道了一件是哪一种，这一种就都认识了。
+每局新游戏都会打乱外观：药剂的颜色、卷轴的符文、法杖的木料、戒指的宝石。一种东西鉴定之前只能看到外观。鉴定出一件是哪一种，这一种就都鉴定了。
 
 - 药剂和卷轴：是哪一种。
 - 法杖和戒指：是哪一种，以及这一件的等级、诅咒，法杖还有充能次数。
 - 武器和护甲：这一件的等级和诅咒。附魔和刻印从一开始就写在名字里。
-- 总是已知：投掷武器（包括{boomerang}）、食物、种子和钥匙。{magicMissile}一直认得出是哪种法杖。
+- 总是已知：投掷武器（包括{boomerang}）、食物、种子和钥匙。{magicMissile}的种类一直是已鉴定的。
 
 {table.start}
 
-最后一种不认识的会自动认出：{potions.kinds} 种药剂认出 {potions.after} 种、{scrolls.kinds} 种卷轴认出 {scrolls.after} 种、{wands.kinds} 种法杖认出 {wands.after} 种、{rings.kinds} 种戒指认出 {rings.after} 种以后。
+最后一种未鉴定的会自动鉴定：{potions.kinds} 种药剂鉴定出 {potions.after} 种、{scrolls.kinds} 种卷轴鉴定出 {scrolls.after} 种、{wands.kinds} 种法杖鉴定出 {wands.after} 种、{rings.kinds} 种戒指鉴定出 {rings.after} 种以后。
 
 ## 药剂 {#potions}
 <!-- rules: logic/items/potions/Potion.ts logic/items/potions/PotionOfToxicGas.ts logic/items/potions/PotionOfLiquidFlame.ts logic/items/potions/PotionOfParalyticGas.ts logic/items/potions/PotionOfFrost.ts logic/items/potions/PotionOfPurity.ts | digest: cb686e358bbd -->
 
-喝下任何药剂都能认出它。扔出去只有一部分能认出：
+喝下任何药剂都能鉴定它。扔出去只有一部分能鉴定：
 
 {table.throwing}
 
 ## 卷轴 {#scrolls}
 <!-- rules: logic/items/scrolls/Scroll.ts logic/items/scrolls/InventoryScroll.ts logic/items/scrolls/ScrollOfMirrorImage.ts | digest: 24155b6e2c67 -->
 
-阅读就能认出卷轴，例外是没有地方放镜像时的{mirrorImage}。要选物品的卷轴一读就认出。如果是靠这次阅读才认出的，什么也不选时会先弹窗确认：确认就用掉卷轴，否则回去重选。本来就认识的种类，取消后卷轴退回背包。
+阅读就能鉴定卷轴，例外是没有地方放镜像时的{mirrorImage}。要选物品的卷轴一读就鉴定。如果是靠这次阅读才鉴定的，什么也不选时会先弹窗确认：确认就用掉卷轴，否则回去重选。本来就已鉴定的种类，取消后卷轴退回背包。
 
 ## 法杖 {#wands}
 <!-- rules: logic/items/wands/Wand.ts | digest: 06cdc92ef12a -->
@@ -68,7 +68,7 @@
 受诅咒的武器、护甲和戒指脱不下来。解除诅咒以后就能脱下，办法有：
 
 - 阅读{removeCurse}。身上穿戴的和背包里的物品都解除，装在别的小包里的不算。
-- 强化它：{upgradeScroll}、{shortSword}重铸选中的武器、合并后留下的法杖、分解{magicMissile}时选中的法杖。
+- 升级它：{upgradeScroll}、{shortSword}重铸选中的武器、合并后留下的法杖、分解{magicMissile}时选中的法杖。
 - 对近战武器、{boomerang}或护甲使用{enchantScroll}。
 - 喝{wellOfHealth}的水，或者用{ankh}复活：身上穿戴的全部解除。
 
@@ -77,14 +77,14 @@
 - 装备上时就会知道有诅咒，也可能通过鉴定提前知道。
 - 知道有诅咒以后卖价减半。装备着时卖不掉。{blacksmith}不收。
 - 之前英雄遗骸里的装备带诅咒（拿在手上的投掷武器除外），等级未知，上限是（层数 − {bones.plus}）× {bones.times} ÷ {bones.per} 向下取整再加 {bones.plus}。打开装着诅咒物品的遗骸会在那一格招来一个{wraith}；那一格被占着（例如你站在上面）时，改为扣掉当前生命的一半（向下取整）。
-- {imp}给的戒指既强化过又带诅咒。
+- {imp}给的戒指既升级过又带诅咒。
 
 ## 负等级 {#negative-level}
 <!-- rules: logic/items/Item.ts logic/items/weapon/melee/MeleeWeapon.ts logic/items/armor/Armor.ts logic/items/rings/Ring.ts logic/items/rings/RingOfAccuracy.ts | digest: 8d48673fea10 -->
 
-诅咒和负等级是两回事，一件物品可以只有其中一个。每低于零一级，等于撤销一次强化。
+诅咒和负等级是两回事，一件物品可以只有其中一个。每低于零一级，等于撤销一次升级。
 
 - {weapon.tier} 阶武器：最低伤害 −{weapon.min}，最高伤害 −{weapon.max}，力量需求 +{weapon.str}。
 - {armor.tier} 阶护甲：减伤上限 −{armor.block}（不会低于没有减伤），力量需求 +{armor.str}。
 - 戒指：效果反过来。比零低两级的{accuracyRing}让你的命中只剩 {ring.accuracy}。
-- 只有强化过的物品会磨损，所以负等级的物品不会坏。
+- 只有升级过的物品会磨损，所以负等级的物品不会坏。

@@ -13,7 +13,7 @@ export default {
   xp: '经验',
   lastLevel: '英雄等级不超过',
   item: '物品',
-  gain: '每强化一级',
+  gain: '每升级一次',
   melee: '{tier} 阶近战武器',
   meleeGain: '最低伤害 +{min}，最高伤害 +{max}，力量需求 {strength}',
   armor: '{tier} 阶护甲',
@@ -30,7 +30,7 @@ export default {
   rings: '戒指',
   atLeast: '+{level} 及以上',
   never: '不会坏',
-  before: '强化前的等级',
+  before: '升级前的等级',
   lossWeapon: '丢附魔',
   lossArmor: '丢刻印',
 } satisfies WikiTranslation<typeof en>;

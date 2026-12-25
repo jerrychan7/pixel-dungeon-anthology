@@ -4,13 +4,13 @@
 
 **【规则】**
 
-- 开局力量多一点，带{items.weapon.melee.ShortSword}和飞镖，认识{items.potions.PotionOfStrength}。吃东西时回血。（[开局和特性](page:heroes#warrior)）
+- 开局力量多一点，带{items.weapon.melee.ShortSword}和飞镖，{items.potions.PotionOfStrength}开局就已鉴定。吃东西时回血。（[开局和特性](page:heroes#warrior)）
 
 **【建议】**
 
 - 受伤又饿了的时候再吃：[吃东西能回血](page:mechanics/hunger#food)。
 - 专精选[{sub.GLADIATOR}](page:heroes#gladiator)：适合一直拿近战武器连续砍的打法，[连续命中叠伤害](page:mechanics/combat#combo)，投掷不算。
-- 专精选[{sub.BERSERKER}](page:heroes#berserker)：适合敢在低血量继续打的人，[生命低时伤害提高](page:heroes#berserker)；被围住时出手也更快。
+- 专精选[{sub.BERSERKER}](page:heroes#berserker)：适合敢在生命很低时继续打的人，[生命低时伤害提高](page:heroes#berserker)；被围住时出手也更快。
 
 ## {class.MAGE} {#mage}
 
@@ -18,7 +18,7 @@
 
 **【规则】**
 
-- 开局带{items.weapon.melee.Knuckles}和{items.wands.WandOfMagicMissile}，认识{items.scrolls.ScrollOfIdentify}。只有法师能把法杖装备成近战武器，吃东西给法杖充能。（[开局和特性](page:heroes#mage)）
+- 开局带{items.weapon.melee.Knuckles}和{items.wands.WandOfMagicMissile}，{items.scrolls.ScrollOfIdentify}开局就已鉴定。只有法师能把法杖装备成近战武器，吃东西给法杖充能。（[开局和特性](page:heroes#mage)）
 
 **【建议】**
 
@@ -33,7 +33,7 @@
 
 **【规则】**
 
-- 开局带{items.weapon.melee.Dagger}、{items.rings.RingOfShadows}和飞镖，认识{items.scrolls.ScrollOfMagicMapping}。更容易发现隐藏的东西，饥饿增长更慢。（[开局和特性](page:heroes#rogue)）
+- 开局带{items.weapon.melee.Dagger}、{items.rings.RingOfShadows}和飞镖，{items.scrolls.ScrollOfMagicMapping}开局就已鉴定。更容易发现隐藏的东西，饥饿增长更慢。（[开局和特性](page:heroes#rogue)）
 
 **【建议】**
 

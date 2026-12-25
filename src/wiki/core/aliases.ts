@@ -43,7 +43,7 @@ export const TOPIC_WORDS: Readonly<Record<string, Words>> = {
   'interface/screen#search': { en: ['magnifying glass'], 'zh-Hans': ['放大镜'] },
   'interface/screen#wait': { en: ['clock', 'rest'], 'zh-Hans': ['时钟', '休息'] },
   'interface/screen#enemies': { en: ['skull', 'enemy'], 'zh-Hans': ['骷髅', '敌人'] },
-  'interface/screen#pickup': { en: ['blue button'], 'zh-Hans': ['蓝色按钮', '捡起'] },
+  'interface/screen#pickup': { en: ['blue button'], 'zh-Hans': ['蓝色按钮', '捡起', '捡东西'] },
   'interface/screen#banners': { en: ['restart', 'start again'], 'zh-Hans': ['重开', '重新开局'] },
   'interface/windows#settings': {
     en: ['brightness', 'music', 'sound', 'language', 'fullscreen', 'full screen'],
@@ -61,6 +61,7 @@ export const TOPIC_WORDS: Readonly<Record<string, Words>> = {
       ...(REMAINS['zh-Hans'] ?? []),
     ],
   },
+  'mechanics/levelling#upgrading': { 'zh-Hans': ['强化', '强化物品'] },
   'mechanics/levelling#curses': {
     en: ['curse', 'cursed', ...(REMOVE_CURSE.en ?? [])],
     'zh-Hans': ['诅咒', '脱不下', ...(REMOVE_CURSE['zh-Hans'] ?? [])],
@@ -72,7 +73,7 @@ export const TOPIC_WORDS: Readonly<Record<string, Words>> = {
   },
   'other-items#ankh': RESURRECT,
   'rooms#pit': REMAINS,
-  'rooms#altar': { en: ['sacrifice'], 'zh-Hans': ['献祭', '祭坛'] },
+  'rooms#altar': { en: ['sacrifice'], 'zh-Hans': ['献祭', '祭坛', '献祭之火'] },
   'floors#new-monsters': {
     en: ['night', 'respawn'],
     'zh-Hans': ['夜晚', '夜里', '刷怪'],
@@ -89,7 +90,7 @@ export const TOPIC_WORDS: Readonly<Record<string, Words>> = {
   },
   'mechanics/identification#unknown': {
     en: ['identify', 'unidentified'],
-    'zh-Hans': ['鉴定', '未鉴定', '没认出'],
+    'zh-Hans': ['鉴定', '未鉴定', '认出', '没认出'],
   },
   'mechanics/identification#scrolls': {
     en: ['unidentified scroll'],
@@ -97,7 +98,7 @@ export const TOPIC_WORDS: Readonly<Record<string, Words>> = {
   },
   'mechanics/combat#surprise': { en: ['sneak attack'], 'zh-Hans': ['背刺'] },
   'mechanics/hunger#food': { en: ['eat', 'food'], 'zh-Hans': ['饿', '吃什么'] },
-  'mechanics/hunger#stages': { en: ['starving'], 'zh-Hans': ['饿', '挨饿'] },
+  'mechanics/hunger#stages': { en: ['starving'], 'zh-Hans': ['饿', '挨饿', '饿坏'] },
   'effects#poison': { en: ['cure poison', 'antidote'], 'zh-Hans': ['解毒'] },
   'effects#burning': { en: ['on fire', 'put out fire'], 'zh-Hans': ['灭火', '着火'] },
   'floors#traps': { en: ['trap'], 'zh-Hans': ['陷阱'] },
@@ -122,6 +123,13 @@ export const TOPIC_WORDS: Readonly<Record<string, Words>> = {
 const RENAMED: Partial<Record<LanguageCode, readonly (readonly [string, string])[]>> = {
   'zh-Hans': [
     ['药剂', '药水'],
+    ['升级', '强化'],
+    ['宝箱', '箱子'],
+    ['隐藏门', '暗门'],
+    ['祭火', '献祭之火'],
+    ['致眩气体', '迷乱气体'],
+    ['负等级', '降级'],
+    ['静谧花圃', '花园'],
     ['隐形', '隐身'],
     ['Yog-Dzewa', '尤格'],
     ['蜕变之泉', '嬗变之井'],

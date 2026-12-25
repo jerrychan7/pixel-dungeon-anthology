@@ -15,7 +15,7 @@
 **任务：{actors.mobs.npcs.Ghost}**（{ghost.floors} 层之一）
 
 - 要玫瑰时，[只有他所在那一层的怪物算数](entry:actors.mobs.npcs.Ghost)，最多打到第 {ghost.kills} 只一定出。
-- 要鼠头时，目标是{actors.mobs.FetidRat}，它挨打时[放出麻痹气体](entry:actors.mobs.FetidRat)：能远程就远程打。
+- 要巨大的老鼠头骨时，目标是{actors.mobs.FetidRat}，它挨打时[放出麻痹气体](entry:actors.mobs.FetidRat)：能远程就远程打。
 - 要除掉{actors.mobs.CursePersonification}时，它[会把你撞退一格](entry:actors.mobs.CursePersonification)：背后别是深渊或陷阱。
 
 ## {region.10} {#prison}
@@ -85,7 +85,7 @@
 
 **任务：{actors.mobs.npcs.Imp}**（{imp.floors} 层之一）
 
-- 杀魔像要 {imp.golem} 个{items.quest.DwarfToken}，杀武僧要 {imp.monk} 个。奖励是已鉴定的[强化戒指，带诅咒](entry:actors.mobs.npcs.Imp)：想能换下来，先放在背包里读{items.scrolls.ScrollOfRemoveCurse}再戴。
+- 杀魔像要 {imp.golem} 个{items.quest.DwarfToken}，杀武僧要 {imp.monk} 个。奖励是已鉴定的[升级过的戒指，带诅咒](entry:actors.mobs.npcs.Imp)：想能换下来，先放在背包里读{items.scrolls.ScrollOfRemoveCurse}再戴。
 
 ## {region.26} {#halls}
 

@@ -343,6 +343,11 @@ describe('生成出的整站', () => {
       ['解除诅咒', 'scrolls/#scroll-of-remove-curse'],
       ['暗门', 'mechanics/levelling/#noticing'],
       ['遗骸', 'mechanics/identification/#cursed'],
+      // 译名改成游戏里的叫法以后，旧叫法仍然找得到。
+      ['强化', 'mechanics/levelling/#upgrading'],
+      ['强化卷轴', 'scrolls/#scroll-of-upgrade'],
+      ['箱子怪', 'monsters/#mimic'],
+      ['献祭之火', 'rooms/#altar'],
       ['监狱', 'floors/#prison'],
       ['任务', 'characters/#ghost'],
       ['祭坛', 'rooms/#altar'],

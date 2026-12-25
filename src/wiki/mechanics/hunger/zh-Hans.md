@@ -6,7 +6,7 @@
 | 阶段 | 饥饿值 | 第几回合 | {rogue} |
 |---|---|---|---|
 | 饥饿 | {hungry} | {hungryAfter} | {rogue.hungry} |
-| 饿坏 | {starving} | {starvingAfter} | {rogue.starving} |
+| 极度饥饿 | {starving} | {starvingAfter} | {rogue.starving} |
 
 {rogue}每 {rogue.interval} 回合才涨一次。表里是新开局的英雄进入各阶段的回合。第一次增长在第零回合，吃到饥饿值为零以后重新计算时，最多再晚一个间隔。处在{shadows}状态时（站在{garden}的光里，并且没看到敌人），间隔从 {interval} 回合变成 {shadows.interval} 回合（{rogue}是 {shadows.rogue} 回合）。
 
@@ -15,7 +15,7 @@
 
 **饥饿**：只有提示和图标，没有别的影响。
 
-**饿坏**：
+**极度饥饿**：
 
 - 每 {interval} 回合（{rogue}是 {rogue.interval} 回合）有 {starve.chance} 的概率掉 {starve.damage} 点生命，并打断正在做的事。会饿死。只有一种例外：生命只剩一点而且{paralysis}时不掉。平均约 {starve.average} 回合掉一点（{rogue}更慢）。
 - 不再自然恢复生命。休息到痊愈也会停下。
@@ -24,7 +24,7 @@
 ## 自然恢复 {#regeneration}
 <!-- rules: logic/actors/buffs/Regeneration.ts logic/items/rings/RingOfMending.ts | digest: 18fd78632b19 -->
 
-没饿坏而且生命不满时，每 {regen.interval} 回合恢复一点生命。戴{ringMending}间隔变短，诅咒或降级的戒指让它变长：
+没有极度饥饿而且生命不满时，每 {regen.interval} 回合恢复一点生命。戴{ringMending}间隔变短，诅咒或负等级的戒指让它变长：
 
 | 戒指等级 | 几回合恢复一点 |
 |---|---|
@@ -65,14 +65,14 @@
 - 用{pickaxe}挖暗金矿：涨 {pickaxeCost}。
 - 护甲的{metabolism}刻印触发回血时：涨 {metabolismCost}。
 
-后三项在已经饿坏时不再增加，代谢刻印这时也不回血。
+后三项在已经极度饥饿时不再增加，代谢刻印这时也不回血。
 
 ## {ringSatiety} {#ring-of-satiety}
 <!-- rules: logic/actors/buffs/Hunger.ts logic/items/rings/RingOfSatiety.ts | digest: 3fa6d66b7594 -->
 
-每次的增长是 {gain} 减去戒指等级，两枚戒指相加。例如 +{satiety.example} 的戒指每次涨 {satiety.exampleGain}。诅咒或降级的戒指等级是负数，让人饿得更快。更高的等级照这个算法。下表是不是{rogue}时的情形。
+每次的增长是 {gain} 减去戒指等级，两枚戒指相加。例如 +{satiety.example} 的戒指每次涨 {satiety.exampleGain}。诅咒或负等级的戒指等级是负数，让人饿得更快。更高的等级照这个算法。下表是不是{rogue}时的情形。
 
-| 戒指等级 | 每次涨 | 第几回合饥饿 | 第几回合饿坏 |
+| 戒指等级 | 每次涨 | 第几回合饥饿 | 第几回合极度饥饿 |
 |---|---|---|---|
 | {satiety.0.level} | {satiety.0.gain} | {satiety.0.hungry} | {satiety.0.starving} |
 | {satiety.1.level} | {satiety.1.gain} | {satiety.1.hungry} | {satiety.1.starving} |

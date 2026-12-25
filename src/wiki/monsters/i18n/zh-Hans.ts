@@ -5,7 +5,7 @@ export default {
   respawnPointer: '打死的怪会慢慢补上，夜里更快。见{page}。',
   introHit: '命中率对照不带任何装备、等级等于所写层数的战士。还没发现你的怪物不会闪避。',
   introResist:
-    '受到抗性来源的伤害时，只受到从零到全额之间的随机值。免疫的来源对它不造成伤害，也不会陷入对应的状态。',
+    '受到抗性来源的伤害时，只受到从零到全额之间的随机值。对来源免疫的怪物不受它的伤害，也不会陷入对应的状态。',
   introLevel:
     '经验后面写的是还能拿到经验的最高英雄等级。英雄比它高出超过 {n} 级后，平常的掉落也不再出现。',
   monster: '怪物',
@@ -15,7 +15,7 @@ export default {
   notSpawned: '下面这些不在各层的普通出怪里，怎样遇到见条目。',
   hitAgainst: '命中率对照不带装备的战士，等级等于这种怪开始常见的那一层；具体层数见条目。',
   meleeDamage: '近战伤害',
-  attackTime: '每次攻击用时',
+  attackTime: '每次攻击回合数',
   speed: '移动速度',
   speedValue: '英雄的 {n} 倍',
   flying: '飞行',
@@ -36,10 +36,10 @@ export default {
   hasVariant: '稀有变种：{variant}。',
   bleed: '每次打中有 {chance} 的概率附加{effect}状态，强度等于这一下的伤害。',
   steal:
-    '它手里没东西时，打中会偷走你一样没装备的东西并逃跑：整叠一起拿走，也可能是整个小包连同里面的东西。杀死它会掉出来。',
+    '它手里没东西时，打中会偷走你一样没装备的东西并逃跑：整叠一起拿走，也可能是整个袋子连同里面的东西。杀死它会掉出来。',
   fleeGold: '它逃跑时，每挨一次武器攻击掉 {n} 金币。',
   blind: '偷到东西时还会给你附加{effect}状态 {turns} 回合。',
-  batHeal: '它打掉多少生命，自己就回复多少，不超过生命上限。',
+  batHeal: '它造成多少伤害，自己就回复多少生命，不超过生命上限。',
   enraged: '生命低于 {health} 时被激怒，伤害变为 {damage}。激怒时它会耽搁一回合。',
   poison:
     '每次打中有 {chance} 的概率附加{effect}状态 {turns} 回合。之后它后退并在身后结网，直到状态结束或无路可退。',
@@ -48,7 +48,7 @@ export default {
   disarm: '每次打中有 {chance} 的概率把你手里的武器打落在脚下。{knuckles}和被诅咒的武器打不掉。',
   paralyse: '每次打中有 {chance} 的概率附加{effect}状态 {turns} 回合。',
   charm:
-    '每次打中有 {chance} 的概率附加{effect}状态 {turns} 回合。期间不能近战打它，投掷和法杖照常。',
+    '每次打中有 {chance} 的概率附加{effect}状态 {turns} 回合。期间不能近战打这只怪物，投掷和法杖照常。',
   blink:
     '看得见要去的地方、距离又超过 {n} 格时，它直接瞬移过去。瞬移不花时间，落到你身边能马上出手。之后要走 {steps} 步才能再次瞬移。',
   keepAway: '它打不了相邻的格子，只从远处射击，并且躲着你走。',
@@ -71,14 +71,14 @@ export default {
     '受到伤害、被施加{terror}或{amok}状态、或者被{lullaby}催眠以前，它一动不动。伤害、攻击速度和精准取决于手里那件带附魔的武器。',
   whereStatue: '守在{room}里。',
   wherePiranha: '生活在{room}的水里，离开水就死。',
-  whereWraith: '打开墓碑时，你上下左右的空格各出现一只；翻到带诅咒物品的遗骸时，在遗骸处出现一只。',
+  whereWraith: '打开坟墓时，你上下左右的空格各出现一只；翻到带诅咒物品的遗骸时，在遗骸处出现一只。',
   whereMimic:
-    '有些箱子其实是它：第 {from} 层起的普通箱子；{treasury}里的箱子有时也是（第 {first} 层也可能）；第 {king} 层的{ratKing}里有一个。死后掉出箱子里原有的东西。',
+    '有些宝箱其实是它：第 {from} 层起的普通宝箱；{treasury}里的宝箱有时也是（第 {first} 层也可能）；第 {king} 层的{ratKing}里有一个。死后掉出宝箱里原有的东西。',
   whereFetid: '接下{ghost}要{skull}的任务后，在那一层下一次杀死{rat}、{gnoll}或{crab}时出现。',
   whereCurse: '你答应帮{ghost}解除诅咒时，幽灵原地变成它。',
   ifLevel: '英雄不超过 {level} 级时',
   ifSkeletonWeapon: '英雄不超过 {level} 级时',
-  ifStatueWeapon: '就是它手里那件',
+  ifStatueWeapon: '就是它手里那件武器',
   ifRose: '只在{ghost}要{rose}的任务中；这是首杀的概率，之后递增到必掉',
   ifImp: '只在{imp}要你猎杀这种怪物、任务没完成时',
   onHit: '打中时',
@@ -92,7 +92,7 @@ export default {
   statueDrop: '掉落它手里那件武器（概率见上表）。',
   ifSkull: '它只在接下{ghost}要{skull}的任务后出现',
   statueTable:
-    '表里是没强化过的数值；雕像有 {chance} 的概率拿着强化过的武器，伤害更高。按本局已出现过 {count} 瓶{potion}算。',
+    '表里是没升级过的数值；雕像有 {chance} 的概率拿着升级过的武器，伤害更高。按本局已出现过 {count} 瓶{potion}算。',
   betweenRows: '只列一部分层数，其余和相邻的行相近。',
   healthStep: '每深一层生命多 {n}。',
   pieces: '{n} 个',
@@ -103,6 +103,6 @@ export default {
   sameAsBase: '这里没列出的数值和{base}相同。',
   sameDrops: '掉落和{base}相同。',
   skeletonWeapon:
-    '从几次抽取里取强化最低的一件，力量需求接近你的更常见。按本局已出现过 {count} 瓶{potion}算。',
+    '从几次抽取里取升级最少的一件，力量需求接近你的更常见。按本局已出现过 {count} 瓶{potion}算。',
   splitChance: '分裂过 {times} 次的蝇群掉{potion}的概率依次是 {list}。',
 } satisfies WikiTranslation<typeof en>;
