@@ -16,7 +16,7 @@ export default {
   PixelDungeon: {
     name: '像素地牢',
     play: '开始',
-    wiki: '资料站',
+    wiki: 'Wiki',
     portedFrom: '移植自 {game}',
   },
 } satisfies Translation<typeof en, 'zh-Hans'>;

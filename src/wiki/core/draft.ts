@@ -9,7 +9,7 @@ import type { Draft } from './draft-format';
 export const COMMON_NUMBERS = { impShopDepth: 21, samplingError: 3 } as const;
 
 export const common = {
-  wiki: { en: 'Wiki', 'zh-Hans': '资料站' },
+  wiki: { en: 'Wiki', 'zh-Hans': 'Wiki' },
   home: { en: 'Home', 'zh-Hans': '首页' },
   contents: { en: 'On this page', 'zh-Hans': '本页内容' },
   languages: { en: 'Language', 'zh-Hans': '语言' },
@@ -68,7 +68,7 @@ export const common = {
   weapon: { en: 'weapon', 'zh-Hans': '武器' },
   armorWord: { en: 'armor', 'zh-Hans': '护甲' },
   damageWord: { en: 'damage', 'zh-Hans': '伤害' },
-  'page.home': { en: 'Pixel Dungeon Wiki', 'zh-Hans': '像素地牢资料站' },
+  'page.home': { en: 'Pixel Dungeon Wiki', 'zh-Hans': '像素地牢 Wiki' },
   'page.weapons': { en: 'Weapons', 'zh-Hans': '武器' },
   'page.armor': { en: 'Armor', 'zh-Hans': '护甲' },
   'page.potions': { en: 'Potions', 'zh-Hans': '药剂' },
