@@ -159,7 +159,7 @@ describe.skipIf(unavailable !== null)('含剧透的页面', { timeout: 120_000 }
     await expectNotice(page);
 
     await page.goto(`${base}wiki/original/zh-Hans/`);
-    await page.locator('.tiles a', { hasText: '首领' }).click();
+    await page.locator('.tiles a[href="bosses/"]').click();
     await page.waitForURL(`${base}${BOSSES}`);
     await expectNotice(page);
 

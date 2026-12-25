@@ -46,7 +46,7 @@ export const draft = {
     ['ui/pages/StartScene.tsx'],
     'the {name} class',
     '职业“{name}”',
-    '84e401a7502d',
+    '2ab44df00a37',
   ),
   unlockTome: rule(
     [
@@ -302,7 +302,7 @@ export const draft = {
     ['ui/pages/StartScene.tsx', 'ui/windows/WndChallenges.tsx', 'logic/DungeonSetup.ts'],
     'Challenges unlock once you have {badge}. Choose them before starting a new game, in any combination. They cannot be changed during that game.',
     '得到{badge}徽章后解锁挑战。开新局前选择，几项可以任意组合，这一局里不能再改。',
-    'e1e114efbdd5',
+    'efd0d44d604a',
   ),
   effectsOnRecords: rule(
     [
