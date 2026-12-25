@@ -362,8 +362,8 @@ main:has(.overview) .contents {
 .overview .tile {
   display: grid;
   place-content: center;
-  width: 40px;
-  height: 40px;
+  width: 32px;
+  height: 32px;
   background: var(--floor) 50% 50% / 32px;
   image-rendering: pixelated;
 }
@@ -402,17 +402,24 @@ main:has(.overview) .contents {
     align-items: center;
     gap: 0.375rem;
   }
-  .overview tbody th a:has(.tile) {
-    grid-template-columns: 40px 1fr;
-    gap: 0.5rem;
-  }
   .overview tbody th .sprite {
     justify-self: center;
+  }
+  .overview tbody th a:has(.tile) {
+    grid-template-columns: 32px 1fr;
   }
 }
 @media (min-width: 40rem) {
   .overview .wide {
     display: table-cell;
+  }
+  .overview .tile {
+    width: 40px;
+    height: 40px;
+  }
+  .overview tbody th a:has(.tile) {
+    grid-template-columns: 40px 1fr;
+    gap: 0.5rem;
   }
   .overview :is(th, td) {
     padding-inline: 0.5rem;
