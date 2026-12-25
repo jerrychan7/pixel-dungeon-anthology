@@ -1,7 +1,7 @@
 import { defineCategory } from '../core/category';
 import { collect } from './collect';
 import { draft } from './draft';
-import { render } from './render';
+import { Effects } from './Effects';
 import { sites } from './sites';
 
 export const effects = defineCategory({
@@ -12,5 +12,5 @@ export const effects = defineCategory({
   sites,
   collect,
   shared: ({ buffSources }) => ({ buffSources }),
-  render: (_page, data, ctx) => render(data, ctx),
+  render: (_page, data) => Effects({ data }),
 });
