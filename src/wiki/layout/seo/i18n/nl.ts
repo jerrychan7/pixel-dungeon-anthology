@@ -150,7 +150,7 @@ export default {
       'Zo overleef je de eerste verdiepingen van Pixel Dungeon: verrassingsaanvallen, zoeken, rusten en onbekende dranken testen, elke tip met de regel erachter.',
   },
   'tactics/regions': {
-    title: 'Tactiek: vijf regio’s, gevaren en opdrachten',
+    title: 'Tactiek: de vijf regio’s, gevaren en opdrachten',
     description:
       'Gevaren en opdrachten van de vijf regio’s van Pixel Dungeon en hoe je je voorbereidt, elke tip met de regel erachter. Met spoilers; de pagina waarschuwt eerst.',
   },
@@ -160,7 +160,7 @@ export default {
       'Gedrag en aanpak van elke eindbaas in Pixel Dungeon en welke effecten werken, elke tip met de regel erachter. Met spoilers; de pagina waarschuwt eerst.',
   },
   'tactics/classes': {
-    title: 'Tactiek: de klassen en hoe je ze speelt',
+    title: 'Tactiek: klassen en hoe je ze speelt',
     description:
       'Zo speel je de krijger, magiër, schurk en jageres in Pixel Dungeon: sterke punten, het begin van het spel en subklassen, elke tip met de regel erachter.',
   },

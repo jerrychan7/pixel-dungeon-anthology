@@ -145,12 +145,12 @@ export default {
       'Identifier potions, parchemins, baguettes, anneaux, armes et armures dans Pixel Dungeon, ce que peuvent être les trouvailles, lever les malédictions.',
   },
   'tactics/start': {
-    title: 'Tactique : survivre aux premiers étages',
+    title: 'Tactique : les premiers étages et la survie',
     description:
       'Survivre aux premiers étages de Pixel Dungeon : attaques surprises, fouille, repos et essai des potions inconnues, chaque conseil avec sa règle.',
   },
   'tactics/regions': {
-    title: 'Tactique : cinq régions, dangers et quêtes',
+    title: 'Tactique : les cinq régions, dangers et quêtes',
     description:
       'Les dangers et quêtes des cinq régions de Pixel Dungeon et comment vous préparer, chaque conseil avec sa règle. Spoilers ; la page demande avant.',
   },

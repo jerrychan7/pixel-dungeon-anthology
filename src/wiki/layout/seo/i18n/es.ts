@@ -125,7 +125,7 @@ export default {
       'Qué cambia cada desafío de Pixel Dungeon, qué medallas impide y cómo se cuenta la puntuación. Contiene spoilers: la página pregunta antes.',
   },
   'mechanics/combat': {
-    title: 'Daño, armadura y probabilidad de acertar',
+    title: 'Golpes y daño: acierto y armadura',
     description:
       'Cómo decide Pixel Dungeon si un ataque acierta, cómo se calculan el daño y la armadura, y qué cambian el ataque por sorpresa y la falta de fuerza.',
   },
@@ -145,22 +145,22 @@ export default {
       'Cómo identificar pociones, pergaminos, varitas, anillos, armas y armaduras en Pixel Dungeon, qué puedes encontrar y cómo quitar maldiciones.',
   },
   'tactics/start': {
-    title: 'Tácticas: sobrevivir a los primeros pisos',
+    title: 'Tácticas: los primeros pisos y cómo salir vivo',
     description:
       'Cómo sobrevivir a los primeros pisos de Pixel Dungeon: atacar por sorpresa, buscar, descansar y probar pociones, cada consejo con su regla.',
   },
   'tactics/regions': {
-    title: 'Tácticas: regiones, peligros y misiones',
+    title: 'Tácticas: las cinco regiones y sus peligros',
     description:
       'Peligros y misiones de las cinco regiones de Pixel Dungeon y cómo prepararte, cada consejo con su regla. Contiene spoilers; se avisa antes.',
   },
   'tactics/bosses': {
-    title: 'Tácticas: cómo luchar contra los jefes',
+    title: 'Tácticas: jefes y cómo luchar contra ellos',
     description:
       'Cómo actúa cada jefe de Pixel Dungeon, cómo luchar y qué efectos le afectan, cada consejo con su regla. Contiene spoilers; se avisa antes.',
   },
   'tactics/classes': {
-    title: 'Tácticas: cómo jugar con cada clase',
+    title: 'Tácticas: clases y cómo jugar con ellas',
     description:
       'Cómo jugar con el guerrero, mago, pícaro y cazadora en Pixel Dungeon: puntos fuertes, primeros pasos y subclases, cada consejo con su regla.',
   },

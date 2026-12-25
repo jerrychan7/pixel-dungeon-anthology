@@ -145,7 +145,7 @@ export default {
       'Cara mengidentifikasi ramuan, gulungan, tongkat, cincin, senjata, dan zirah di Pixel Dungeon, isi barang temuan, dan cara lepas kutukan.',
   },
   'tactics/start': {
-    title: 'Taktik: bertahan di lantai awal',
+    title: 'Taktik: lantai awal dan cara bertahan',
     description:
       'Cara bertahan di lantai awal Pixel Dungeon: serangan mendadak, mencari, beristirahat, dan menguji ramuan tak dikenal, beserta aturannya.',
   },

@@ -135,7 +135,7 @@ export default {
       'A que ritmo a fome cresce no Pixel Dungeon, quando ela começa e passa a tirar vida, quanto cada comida rende e o que muda para o ladino.',
   },
   'mechanics/levelling': {
-    title: 'Experiência, aprimoramento e durabilidade',
+    title: 'Subir de nível: experiência e durabilidade',
     description:
       'A experiência para cada nível do herói no Pixel Dungeon e o que o nível dá, e como funcionam aprimoramento de itens, durabilidade e maldições.',
   },
@@ -145,22 +145,22 @@ export default {
       'Como identificar poções, pergaminhos, varinhas, anéis, armas e armaduras no Pixel Dungeon, o que um item achado pode ser e como sai a maldição.',
   },
   'tactics/start': {
-    title: 'Táticas: como sobreviver aos primeiros andares',
+    title: 'Táticas: os primeiros andares e como sobreviver',
     description:
       'Como sobreviver aos primeiros andares do Pixel Dungeon: ataque surpresa, procurar, descansar e testar poções desconhecidas, cada dica com sua regra.',
   },
   'tactics/regions': {
-    title: 'Táticas: cinco regiões, perigos e missões',
+    title: 'Táticas: as cinco regiões, perigos e missões',
     description:
       'Perigos e missões das cinco regiões do Pixel Dungeon e como se preparar, cada dica com sua regra. Contém spoilers; a página pergunta antes de mostrá-los.',
   },
   'tactics/bosses': {
-    title: 'Táticas: os chefes e como enfrentá-los',
+    title: 'Táticas: chefes e como enfrentá-los',
     description:
       'Como age cada chefe do Pixel Dungeon, como vencê-lo, que efeitos o afetam; cada dica com sua regra. Contém spoilers; a página pergunta antes de mostrá-los.',
   },
   'tactics/classes': {
-    title: 'Táticas: as classes e como jogar com elas',
+    title: 'Táticas: classes e como jogar com elas',
     description:
       'Como jogar de guerreiro, mago, ladino e caçadora no Pixel Dungeon: pontos fortes, começo de partida e subclasses, cada dica com sua regra.',
   },

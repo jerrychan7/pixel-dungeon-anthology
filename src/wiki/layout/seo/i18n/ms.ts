@@ -125,7 +125,7 @@ export default {
       'Perubahan oleh setiap cabaran Pixel Dungeon, lencana yang tidak boleh diperoleh dan cara skor dikira. Ada spoiler; halaman bertanya dahulu.',
   },
   'mechanics/combat': {
-    title: 'Peluang mengena, kecederaan dan zirah',
+    title: 'Peluang mengena dan kecederaan, serta zirah',
     description:
       'Cara Pixel Dungeon menentukan sama ada serangan mengena, cara kecederaan dan zirah dikira, serta kesan serangan mengejut dan kekurangan kekuatan.',
   },
@@ -145,7 +145,7 @@ export default {
       'Cara mengenal pasti posyen, skrol, tongkat sakti, cincin, senjata dan zirah dalam Pixel Dungeon, sifat yang mungkin ada pada item dan cara membatalkan sumpahan.',
   },
   'tactics/start': {
-    title: 'Taktik: cara terus hidup di aras-aras awal',
+    title: 'Taktik: aras-aras awal dan cara terus hidup',
     description:
       'Cara terus hidup di aras awal Pixel Dungeon: serangan mengejut, mencari, berehat dan menguji posyen yang belum dikenal pasti, setiap tip dengan peraturannya.',
   },
@@ -155,12 +155,12 @@ export default {
       'Bahaya dan misi di lima wilayah Pixel Dungeon serta persediaannya, setiap tip dengan peraturannya. Ada spoiler; halaman bertanya dahulu.',
   },
   'tactics/bosses': {
-    title: 'Taktik: bos dan cara melawannya',
+    title: 'Taktik: bos dan cara menentangnya',
     description:
       'Tindakan setiap bos Pixel Dungeon, cara melawannya dan kesan yang menjejaskannya, setiap tip dengan peraturannya. Ada spoiler; halaman bertanya dahulu.',
   },
   'tactics/classes': {
-    title: 'Taktik: kelas dan cara memainkannya',
+    title: 'Taktik: kelas dan cara menggunakannya',
     description:
       'Cara bermain satria, ahli sihir, pengembara dan pemburu dalam Pixel Dungeon: kelebihan, permulaan dan subkelas, setiap tip dengan peraturannya.',
   },

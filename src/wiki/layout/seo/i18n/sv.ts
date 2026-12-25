@@ -135,7 +135,7 @@ export default {
       'Hur snabbt hungern växer i Pixel Dungeon, när du blir hungrig och börjar förlora hälsa, hur länge varje mat räcker och vad som skiljer för skurken.',
   },
   'mechanics/levelling': {
-    title: 'Nivåer: erfarenhet, uppgradering, slitage',
+    title: 'Gå upp i nivå: erfarenhet, uppgradering, slitage',
     description:
       'Erfarenheten som varje nivå i Pixel Dungeon kräver och vad en nivå ger, samt hur uppgradering av föremål, hållbarhet och förbannelser fungerar.',
   },
@@ -145,12 +145,12 @@ export default {
       'Så identifierar du drycker, skriftrullar, trollstavar, ringar, vapen och rustningar i Pixel Dungeon, vad fynd kan vara och hur förbannelser hävs.',
   },
   'tactics/start': {
-    title: 'Taktik: överlev de första våningarna',
+    title: 'Taktik: de första våningarna och hur du överlever',
     description:
       'Så överlever du de första våningarna i Pixel Dungeon: överraskningsattacker, sökning, vila och test av okända drycker, varje tips med sin regel.',
   },
   'tactics/regions': {
-    title: 'Taktik: regionernas faror och uppdrag',
+    title: 'Taktik: de fem regionerna, faror och uppdrag',
     description:
       'Farorna och uppdragen i de fem regionerna i Pixel Dungeon och hur du förbereder dig, varje tips med sin regel. Spoilrar; sidan frågar först.',
   },

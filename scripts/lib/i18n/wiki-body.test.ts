@@ -55,7 +55,7 @@ const GERMAN = [
   '',
 ].join('\n');
 
-const check = (translation: string, code: 'de' | 'ar' | 'zh-Hant' | 'zh-Hans' = 'de') =>
+const check = (translation: string, code: 'de' | 'ar' | 'he' | 'zh-Hant' | 'zh-Hans' = 'de') =>
   checkBody({
     english: ENGLISH,
     translation,
@@ -141,15 +141,19 @@ test('和英文一字不差的段落只作提示', () => {
 });
 
 test('中文查标点和用字，从右往左的语言查会错位的符号', () => {
-  const only = (translation: string, code: 'ar' | 'zh-Hant'): readonly string[] =>
+  const only = (translation: string, code: 'ar' | 'he' | 'zh-Hant'): readonly string[] =>
     check(translation, code).problems.map((one) => one.split('：')[1] ?? '');
   expect(only(GERMAN.replace('der Tür.', 'der Tür,'), 'zh-Hant')).toContain(
     '有半角标点或单个省略号 ,',
   );
   expect(only(GERMAN.replace('der Tür', '裏'), 'zh-Hant')).toContain('有繁体中文不用的写法 裏');
   expect(only(GERMAN.replace('{health} |', '+{health} |'), 'ar')).toEqual([
-    '紧挨占位符或数的符号会错位，把符号和它一起写在 U+2066、U+2069 中间',
+    '紧挨占位符、数或公式字母的符号会错位，把符号和它一起写在 U+2066、U+2069 中间',
   ]);
+  // 公式里的字母是从左往右写的，不隔开时整个公式倒过来。
+  const formula = (text: string) => only(GERMAN.replace('{health} |', `{health} ${text} |`), 'he');
+  expect(formula('A ÷ D')).toHaveLength(1);
+  expect(formula('\u2066A ÷ D\u2069')).toEqual([]);
 });
 
 test('术语和同一节同一位置的英文对着查', () => {

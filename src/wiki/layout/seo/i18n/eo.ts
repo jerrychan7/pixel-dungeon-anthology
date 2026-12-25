@@ -145,17 +145,17 @@ export default {
       'Kiel identigi eliksirojn, skribrulaĵojn, vergojn, ringojn, armilojn kaj defendaĵojn en Pixel Dungeon, kio povas esti trovita aĵo kaj kiel forigi malbenon.',
   },
   'tactics/start': {
-    title: 'Taktiko: travivi la unuajn keletaĝojn',
+    title: 'Taktiko: la unuaj keletaĝoj kaj travivado',
     description:
       'Kiel travivi la unuajn keletaĝojn de Pixel Dungeon: surprizaj atakoj, priserĉado, ripozo kaj provado de nekonataj eliksiroj, ĉiu konsilo kun sia regulo.',
   },
   'tactics/regions': {
-    title: 'Taktiko: regionoj, danĝeroj kaj taskoj',
+    title: 'Taktiko: la kvin regionoj, danĝeroj, taskoj',
     description:
       'Danĝeroj kaj taskoj de la kvin regionoj de Pixel Dungeon kaj kiel prepariĝi, ĉiu konsilo kun sia regulo. Kun spojleroj; la paĝo demandas antaŭ montro.',
   },
   'tactics/bosses': {
-    title: 'Taktiko: kiel batali kontraŭ ĉefmonstroj',
+    title: 'Taktiko: ĉefmonstroj kaj kiel venki ilin',
     description:
       'Kiel agas ĉiu ĉefmonstro de Pixel Dungeon, kiel batali kontraŭ ĝi kaj kiuj efikoj influas ĝin, ĉiu konsilo kun regulo. Kun spojleroj; la paĝo demandas antaŭe.',
   },

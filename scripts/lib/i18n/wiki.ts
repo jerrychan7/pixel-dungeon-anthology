@@ -118,7 +118,7 @@ export function textWidth(text: string): number {
 const DESCRIPTION = { min: 70, max: 160 } as const;
 
 /**
- * 页面标题和描述的长度、是否重复。seo、common 是这种语言的文字，缺的用英文补好了。{version}、{n}
+ * 页面标题和描述的长度、是否重复，标题是不是以页面名开头。seo、common 是这种语言的文字，缺的用英文补好了。{version}、{n}
  * 按版本号和两位数算。
  */
 export function seoProblems(seo: unknown, common: unknown, code: LanguageCode): string[] {
@@ -142,6 +142,11 @@ export function seoProblems(seo: unknown, common: unknown, code: LanguageCode): 
     const problems: string[] = [];
     if (textWidth(title) > max) {
       problems.push(`${page}.title 接上网站名以后宽度 ${textWidth(title)}，最多 ${max}：${title}`);
+    }
+    // 打包后的检查（scripts/seo/check-text.ts）要求标题以页面上的大标题开头。
+    const heading = text(common, `page.${page}`);
+    if (page !== 'home' && page !== 'directory' && !own.startsWith(heading)) {
+      problems.push(`${page}.title 要以页面名「${heading}」开头：${own}`);
     }
     const width = textWidth(description);
     if (width < DESCRIPTION.min || width > DESCRIPTION.max) {

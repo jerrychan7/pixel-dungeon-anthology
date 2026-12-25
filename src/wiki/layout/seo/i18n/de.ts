@@ -140,7 +140,7 @@ export default {
       'Wie viel Erfahrung jede Stufe in Pixel Dungeon braucht und was sie bringt, dazu wie Aufwerten, Haltbarkeit und Flüche funktionieren.',
   },
   'mechanics/identification': {
-    title: 'Tränke, Schriftrollen, Ausrüstung identifizieren',
+    title: 'Identifizieren: Tränke, Rollen und Ausrüstung',
     description:
       'Wie du Tränke, Schriftrollen, Zauberstäbe, Ringe, Waffen und Rüstungen in Pixel Dungeon identifizierst, was Funde sein können und wie Flüche brechen.',
   },
@@ -150,7 +150,7 @@ export default {
       'So überlebst du die ersten Ebenen in Pixel Dungeon: Überraschungsangriffe, Suchen, Ausruhen und Tränke testen, jeder Tipp mit seiner Regel.',
   },
   'tactics/regions': {
-    title: 'Taktik: Gefahren und Quests der Regionen',
+    title: 'Taktik: die fünf Regionen, Gefahren und Quests',
     description:
       'Gefahren und Quests der fünf Regionen in Pixel Dungeon und wie du dich vorbereitest, jeder Tipp mit Regel. Enthält Spoiler; die Seite fragt vorher.',
   },
@@ -160,7 +160,7 @@ export default {
       'Wie jeder Boss in Pixel Dungeon handelt, wie du ihn bekämpfst und welche Effekte wirken, jeder Tipp mit Regel. Enthält Spoiler; die Seite fragt vorher.',
   },
   'tactics/classes': {
-    title: 'Taktik: die Klassen richtig spielen',
+    title: 'Taktik: Klassen richtig spielen',
     description:
       'So spielst du Krieger, Magier, Schurke und Jägerin in Pixel Dungeon: Stärken, Spielbeginn und Unterklassen, jeder Tipp mit seiner Regel.',
   },

@@ -41,6 +41,12 @@ describe('页面标题和描述', () => {
       'food.title',
     ]);
   });
+
+  test('标题不以页面名开头的报出来', () => {
+    const seo = { armor: { title: 'All the armor', description: 'x'.repeat(80) } };
+    const found = seoProblems(seo, { page: { home: 'Wiki', armor: 'Armor' } }, 'de');
+    expect(found).toEqual(['armor.title 要以页面名「Armor」开头：All the armor']);
+  });
 });
 
 test('没人用的键找得出来，拼出来的键算用到', () => {

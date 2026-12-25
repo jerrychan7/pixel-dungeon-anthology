@@ -135,7 +135,7 @@ export default {
       'Jak szybko rośnie głód w Pixel Dungeon, kiedy go czujesz i zaczynasz tracić zdrowie, na ile starcza jedzenie i co jest inne u łotrzyka.',
   },
   'mechanics/levelling': {
-    title: 'Poziomy, doświadczenie, ulepszenia i trwałość',
+    title: 'Zdobywanie poziomów: doświadczenie i ulepszenia',
     description:
       'Ile doświadczenia wymaga każdy poziom w Pixel Dungeon i co daje, a także jak działają ulepszanie przedmiotów, trwałość i klątwy.',
   },
@@ -145,7 +145,7 @@ export default {
       'Jak zidentyfikować mikstury, zwoje, różdżki, pierścienie, broń i zbroje w Pixel Dungeon, czym mogą być znaleziska i jak zdjąć klątwę.',
   },
   'tactics/start': {
-    title: 'Taktyka: jak przetrwać pierwsze piętra',
+    title: 'Taktyka: pierwsze piętra i jak je przetrwać',
     description:
       'Jak przetrwać pierwsze piętra Pixel Dungeon: ataki z zaskoczenia, szukanie, odpoczynek i testowanie nieznanych mikstur. Porady z zasadami.',
   },

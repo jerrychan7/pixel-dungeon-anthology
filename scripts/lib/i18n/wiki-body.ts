@@ -6,7 +6,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { LanguageCode } from '../../../src/shared/languages.ts';
+import { type LanguageCode, LANGUAGES } from '../../../src/shared/languages.ts';
 import { MECHANICS_LANGUAGES } from '../../../src/wiki/core/pages.ts';
 import { glossaryOf, type Line, STRICT, type TermEntry, violations } from './glossary.ts';
 import { hantProblems, punctuationProblems } from './punctuation.ts';
@@ -282,6 +282,14 @@ function structureProblems(en: Section[], own: Section[], inside: boolean, repor
   }
 }
 
+/** 从右往左的语言里，公式的字母旁边有运算符，又没有写在 U+2066、U+2069 中间：整个公式会倒过来。 */
+function looseFormula(text: string, code: LanguageCode): boolean {
+  return (
+    LANGUAGES[code].direction === 'rtl' &&
+    /\b[A-Z]\)? *[−÷×+/]|[−÷×+/] *\(?[A-Z]\b/u.test(text.replaceAll(/\u2066[^\u2069]*\u2069/g, ' '))
+  );
+}
+
 // 一个单元里的标点和用字。
 function scriptProblems(code: LanguageCode, unit: Unit, report: Report): void {
   const text = shown(unit.text).replaceAll(/`[^`]*`/g, '');
@@ -301,8 +309,11 @@ function scriptProblems(code: LanguageCode, unit: Unit, report: Report): void {
       report(unit.line, `有繁体中文不用的写法 ${word}`);
     }
   }
-  if (mirroredSymbols({ text }, code).length > 0) {
-    report(unit.line, '紧挨占位符或数的符号会错位，把符号和它一起写在 U+2066、U+2069 中间');
+  if (mirroredSymbols({ text }, code).length > 0 || looseFormula(text, code)) {
+    report(
+      unit.line,
+      '紧挨占位符、数或公式字母的符号会错位，把符号和它一起写在 U+2066、U+2069 中间',
+    );
   }
 }
 

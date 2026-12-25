@@ -145,7 +145,7 @@ export default {
       'Cách nhận diện thuốc, cuộn giấy, đũa phép, nhẫn, vũ khí, áo giáp trong Pixel Dungeon, đồ tìm được có thể ra sao và giải nguyền thế nào.',
   },
   'tactics/start': {
-    title: 'Chiến thuật: sống sót qua những tầng đầu',
+    title: 'Chiến thuật: những tầng đầu và cách sống sót',
     description:
       'Cách sống sót ở những tầng đầu Pixel Dungeon: tấn công bất ngờ, tìm kiếm, nghỉ và thử thuốc lạ, mỗi lời khuyên kèm quy tắc.',
   },

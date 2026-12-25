@@ -145,7 +145,7 @@ export default {
       'Hogyan azonosíthatók a Pixel Dungeonben a bájitalok, tekercsek, pálcák, gyűrűk, fegyverek és páncélok, mit találhatsz, és mi veszi le az átkot.',
   },
   'tactics/start': {
-    title: 'Taktika: így éld túl az első emeleteket',
+    title: 'Taktika: az első emeletek és a túlélés',
     description:
       'A Pixel Dungeon első emeleteinek túlélése: meglepetésszerű támadás, keresés, pihenés, ismeretlen bájitalok próbája, minden tanács a szabályával.',
   },
@@ -155,12 +155,12 @@ export default {
       'A Pixel Dungeon öt régiójának veszélyei, küldetései és a felkészülés, minden tanács a szabályával. Spoileres; megjelenítés előtt rákérdez.',
   },
   'tactics/bosses': {
-    title: 'Taktika: harc a főellenségek ellen',
+    title: 'Taktika: főellenségek és a harc ellenük',
     description:
       'Hogyan viselkednek a Pixel Dungeon főellenségei, hogyan küzdj ellenük, és mely hatások fognak rajtuk. Spoileres; megjelenítés előtt rákérdez.',
   },
   'tactics/classes': {
-    title: 'Taktika: a kasztok és a játékstílusuk',
+    title: 'Taktika: kasztok és a játékstílusuk',
     description:
       'Így játssz a harcossal, a mágussal, a zsivánnyal és a vadásznővel a Pixel Dungeonben: erősségek, kezdés, alosztályok, a tanácsok szabályaival.',
   },

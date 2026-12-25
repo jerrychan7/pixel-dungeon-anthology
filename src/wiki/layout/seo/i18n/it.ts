@@ -135,7 +135,7 @@ export default {
       'Quanto in fretta cresce la fame in Pixel Dungeon, quando hai fame e inizi a perdere salute, quanto dura ogni cibo e che cosa cambia per il ladro.',
   },
   'mechanics/levelling': {
-    title: 'Livelli, miglioramenti e durabilità',
+    title: 'Salire di livello: miglioramenti e durata',
     description:
       "L'esperienza per ogni livello di Pixel Dungeon e che cosa dà un livello, più il funzionamento di miglioramenti, durabilità e maledizioni.",
   },
@@ -145,7 +145,7 @@ export default {
       'Come identificare pozioni, pergamene, bacchette, anelli, armi e armature in Pixel Dungeon, che cosa possono essere e come togliere le maledizioni.',
   },
   'tactics/start': {
-    title: 'Tattiche: sopravvivere ai primi piani',
+    title: 'Tattiche: i primi piani del dungeon e consigli',
     description:
       'Come sopravvivere ai primi piani di Pixel Dungeon: attacchi a sorpresa, ricerca, riposo e prova di pozioni ignote, ogni consiglio con la sua regola.',
   },
@@ -155,12 +155,12 @@ export default {
       'Pericoli e missioni delle cinque regioni di Pixel Dungeon e come prepararsi, ogni consiglio con la sua regola. Contiene spoiler; la pagina chiede prima.',
   },
   'tactics/bosses': {
-    title: 'Tattiche: come affrontare i boss',
+    title: 'Tattiche: i boss e come affrontarli',
     description:
       'Come agisce ogni boss di Pixel Dungeon, come combatterlo e quali stati funzionano, ogni consiglio con la sua regola. Spoiler: la pagina chiede prima.',
   },
   'tactics/classes': {
-    title: 'Tattiche: come giocare le classi',
+    title: 'Tattiche: le classi e come giocarle',
     description:
       'Come giocare guerriero, mago, ladro e cacciatrice in Pixel Dungeon: punti di forza, inizi e sottoclassi, ogni consiglio con la sua regola.',
   },
