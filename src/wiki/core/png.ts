@@ -101,11 +101,17 @@ export function itemSprite(image: number): SpriteRef {
 // 地形图 tiles0.png 到 tiles4.png 各是哪个区域。
 const REGION_NAMES = ['sewers', 'prison', 'caves', 'city', 'halls'];
 
-// 水和岸的接边按四周的地形分成 WATER_TILES 起的十几格，只有第一格和最后一格有自己的常量。
+// 水面按四周的地形分成 WATER_TILES 起的 16 格，只有第一格和最后一格有自己的常量。中间各格的编号减去
+// WATER_TILES 以后，上 1、右 2、下 4、左 8 相加，表示哪几边不画岸（那一边是水，或是墙、门这类带
+// UNSTITCHABLE 标志的地形）。名字按这个顺序写出这几边，例如右和下是 water-right-down。
+const WATER_SIDES = ['up', 'right', 'down', 'left'];
+
 function terrainName(terrain: number): string {
-  return !TERRAIN_NAMES.has(terrain) && terrain > Terrain.WATER_TILES && terrain < Terrain.WATER
-    ? `water-tiles-${terrain - Terrain.WATER_TILES}`
-    : nameOf(TERRAIN_NAMES, terrain, 'Terrain ');
+  if (terrain <= Terrain.WATER_TILES || terrain >= Terrain.WATER) {
+    return nameOf(TERRAIN_NAMES, terrain, 'Terrain ');
+  }
+  const bits = terrain - Terrain.WATER_TILES;
+  return ['water', ...WATER_SIDES.filter((_, i) => bits & (1 << i))].join('-');
 }
 
 /** 某个区域（0 到 4）地形图里的一格。 */
