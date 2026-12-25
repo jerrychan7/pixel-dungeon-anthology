@@ -14,7 +14,7 @@
 
 ## 搜索 {#searching}
 
-<!-- rules: logic/actors/hero/HeroSearch.ts | digest: 1c3a2469df42 -->
+<!-- rules: logic/actors/hero/HeroSearch.ts | digest: 0ab999cbf7e3 -->
 
 **【规则】**
 

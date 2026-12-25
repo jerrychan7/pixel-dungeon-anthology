@@ -136,7 +136,7 @@ export const draft = {
   rogue4: rule(
     'The chance to notice a hidden tile while walking is higher: {low} at level {first} and {high} from level {last}, against {otherLow} and {otherHigh} for the other classes. After loading a saved game it is worked out as if at level {first}; see {noticing}.',
     '走路时发现隐藏格子的概率更高：{first} 级 {low}，{last} 级起 {high}；其他职业是 {otherLow} 和 {otherHigh}。读档以后按 {first} 级算，见{noticing}。',
-    'cb13d13b6ea0',
+    '05ee241a3281',
     [HERO, 'logic/actors/hero/HeroSearch.ts'],
   ),
   rogue5: rule(
@@ -307,7 +307,7 @@ export const draft = {
   searching: rule(
     'Searching checks the tiles up to {distance} away and always finds what is hidden there. It takes {turns} turns if nothing is found; when something is, it may take {long}: the chance is {low} at level {first} and {high} from level {last} ({rogueLow} and {rogueHigh} for the {rogue}). {ring} changes the distance. Noticing things while walking: {noticing}.',
     '主动搜索检查周围 {distance} 格，藏着的东西一定找到。没找到东西花 {turns} 回合；找到时可能花 {long} 回合，概率在 {first} 级是 {low}，{last} 级起是 {high}（{rogue}是 {rogueLow} 和 {rogueHigh}）。{ring}改变范围。走路时自己发现的概率见{noticing}。',
-    'cb13d13b6ea0',
+    '05ee241a3281',
     ['logic/actors/hero/HeroSearch.ts', HERO],
   ),
   regeneration: rule(

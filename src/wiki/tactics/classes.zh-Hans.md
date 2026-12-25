@@ -29,7 +29,7 @@
 
 ## {class.ROGUE} {#rogue}
 
-<!-- rules: logic/actors/hero/init-hero.ts logic/actors/hero/Hero.ts logic/actors/buffs/Hunger.ts logic/actors/hero/HeroSearch.ts logic/actors/mobs/Mob.ts logic/actors/mobs/AiState.ts | digest: 910c74c0ff00 -->
+<!-- rules: logic/actors/hero/init-hero.ts logic/actors/hero/Hero.ts logic/actors/buffs/Hunger.ts logic/actors/hero/HeroSearch.ts logic/actors/mobs/Mob.ts logic/actors/mobs/AiState.ts | digest: dac6feee90e8 -->
 
 **【规则】**
 
