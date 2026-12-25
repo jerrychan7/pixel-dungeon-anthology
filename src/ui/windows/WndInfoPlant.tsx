@@ -4,7 +4,6 @@
 import { Icon } from '../widgets/Icon';
 import { HighlightedText } from '../widgets/HighlightedText';
 import { IconTitle } from '../widgets/IconTitle';
-import { WikiCorner } from '../widgets/WikiCorner';
 import { plantRect } from './info-layout';
 import { WindowSize } from './WindowSize';
 import './windows.css';
@@ -21,7 +20,8 @@ export function WndInfoPlant(props: {
       <IconTitle
         icon={<Icon rect={plantRect(props.image)} />}
         title={props.title}
-        corner={<WikiCorner subject={props.subject} alone />}
+        wikiSubject={props.subject}
+        takesFocus
       />
       <HighlightedText text={props.text} />
     </>

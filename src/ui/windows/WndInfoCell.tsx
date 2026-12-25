@@ -5,7 +5,6 @@ import type { CellView } from '@logic/queries/describe-cell';
 import { Show } from 'solid-js';
 import { Icon } from '../widgets/Icon';
 import { IconTitle } from '../widgets/IconTitle';
-import { WikiCorner } from '../widgets/WikiCorner';
 import { HighlightedText } from '../widgets/HighlightedText';
 import { terrainRect } from './info-layout';
 import { WindowSize } from './WindowSize';
@@ -19,7 +18,8 @@ export function WndInfoCell(props: { view: Extract<CellView, { readonly kind: 't
       <IconTitle
         icon={<Show when={icon()}>{(rect) => <Icon rect={rect()} />}</Show>}
         title={props.view.title}
-        corner={<WikiCorner subject={props.view.subject} alone />}
+        wikiSubject={props.view.subject}
+        takesFocus
       />
       <HighlightedText text={props.view.text} />
     </>

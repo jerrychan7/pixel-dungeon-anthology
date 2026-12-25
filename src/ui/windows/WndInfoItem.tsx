@@ -7,7 +7,6 @@ import type { TitleTone } from '@logic/queries/item-view';
 import { HighlightedText } from '../widgets/HighlightedText';
 import { IconTitle } from '../widgets/IconTitle';
 import { ItemIcon } from '../widgets/ItemIcon';
-import { WikiCorner } from '../widgets/WikiCorner';
 import { WindowSize } from './WindowSize';
 import './windows.css';
 
@@ -25,7 +24,8 @@ export function WndInfoItem(props: {
         icon={<ItemIcon look={props.look} />}
         title={props.title}
         tone={props.titleTone}
-        corner={<WikiCorner subject={props.subject} alone />}
+        wikiSubject={props.subject}
+        takesFocus
       />
       <HighlightedText text={props.text} />
     </>

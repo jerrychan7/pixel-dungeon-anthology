@@ -9,6 +9,8 @@ import { Mimic } from '@logic/actors/mobs/Mimic';
 import { GameQueries } from '@logic/GameQueries';
 import { Heap } from '@logic/items/Heap';
 import { HeapType } from '@logic/items/HeapType';
+import { Armor } from '@logic/items/armor/Armor';
+import { Weapon } from '@logic/items/weapon/Weapon';
 import { Potion } from '@logic/items/potions/Potion';
 import { Scroll } from '@logic/items/scrolls/Scroll';
 import { ScrollOfWipeOut } from '@logic/items/scrolls/ScrollOfWipeOut';
@@ -44,9 +46,10 @@ const isItemClass = (cl: new () => unknown): cl is new () => Item => cl.prototyp
 const itemsUnder = (prefix: string): (new () => Item)[] =>
   storedClasses()
     .flatMap((entry) =>
+      // 编号是 items.前缀.类名，再多一段的是类里面的状态、下一级包里的类。
       entry.restorable &&
       entry.id.startsWith(`items.${prefix}.`) &&
-      entry.id.split('.').length === 3
+      entry.id.split('.').length === prefix.split('.').length + 2
         ? [entry.cl]
         : [],
     )
@@ -55,11 +58,12 @@ const itemsUnder = (prefix: string): (new () => Item)[] =>
 // 和物品窗口拿到的是同一份。背包装不下全部种类，这里不往背包里放。
 const details = detailsOf;
 
-function heapAt(type: HeapType, item: Item): void {
+// items 的第一件在最上面。
+function heapAt(type: HeapType, ...items: Item[]): void {
   const heap = new Heap();
   heap.pos = CELL;
   heap.type = type;
-  heap.items.push(item);
+  heap.items.push(...items);
   world.level.heaps.put(CELL, heap);
 }
 
@@ -98,16 +102,45 @@ describe('药剂、卷轴、法杖和戒指', () => {
   });
 });
 
-test('诅咒、等级和附魔不改变链接', () => {
-  const plain = wikiUrl(details(new ShortSword()).subject);
-  expect(plain).toBe('/wiki/original/weapons/#short-sword');
-  const sword = new ShortSword();
-  sword.upgrade();
-  sword.enchant();
-  sword.cursed = true;
-  expect(wikiUrl(details(sword).subject)).toBe(plain);
-  sword.identify();
-  expect(wikiUrl(details(sword).subject)).toBe(plain);
+// 带上诅咒、等级、附魔或刻印。
+function altered(item: Item): Item {
+  item.upgrade();
+  if (item instanceof Weapon) {
+    item.enchant();
+  } else if (item instanceof Armor) {
+    item.inscribe();
+  }
+  item.cursed = true;
+  return item;
+}
+
+test.each(['weapon.melee', 'weapon.missiles', 'armor', 'rings', 'wands'])(
+  '诅咒、等级、附魔和刻印不改变链接：%s',
+  (prefix) => {
+    const classes = itemsUnder(prefix);
+    expect(classes.length).toBeGreaterThan(5);
+    for (const cl of classes) {
+      const clean = new cl();
+      const other = altered(new cl());
+      // 没认出种类、没鉴定时比一次，鉴定以后再比一次。
+      expect([cl.name, details(other).subject]).toEqual([cl.name, details(clean).subject]);
+      other.cursedKnown = true;
+      expect([cl.name, details(other).subject]).toEqual([cl.name, details(clean).subject]);
+      clean.identify();
+      other.identify();
+      expect([cl.name, details(other).subject]).toEqual([cl.name, details(clean).subject]);
+    }
+  },
+);
+
+test('几件叠在一起的物品堆，链接跟着最上面那件', () => {
+  const potion = present(itemsUnder('potions')[0], '药剂类');
+  const known = () => new ShortSword();
+  const unknown = () => new potion();
+  heapAt(HeapType.HEAP, known(), unknown());
+  expect(cellUrl()).toBe('/wiki/original/weapons/#short-sword');
+  heapAt(HeapType.HEAP, unknown(), known());
+  expect(cellUrl()).toBe('/wiki/original/potions/');
 });
 
 test('箱子、坟墓和遗骨不放链接，宝箱怪和普通箱子一样', () => {
@@ -140,17 +173,33 @@ test('现了形的宝箱怪和羊群法杖的绵羊链到自己讲到的地方',
   }
 });
 
-test('没发现的陷阱和暗门不放链接，现了形的陷阱链到楼层页上的那一节', () => {
+test('没发现的陷阱和暗门不放链接', () => {
   const secret = Object.entries(Terrain).filter(([name]) => name.startsWith('SECRET_'));
   expect(secret.length).toBeGreaterThan(8);
   for (const [name, tile] of secret) {
     world.level.map[CELL] = Number(tile);
     expect([name, cellUrl()]).toEqual([name, null]);
   }
-  world.level.map[CELL] = Terrain.TOXIC_TRAP;
-  expect(cellUrl()).toBe('/wiki/original/floors/#trap-toxic');
   world.level.map[CELL] = Terrain.INACTIVE_TRAP;
   expect(cellUrl()).toBeNull();
+});
+
+test.each([
+  ['TOXIC_TRAP', 'floors/#trap-toxic'],
+  ['FIRE_TRAP', 'floors/#trap-fire'],
+  ['PARALYTIC_TRAP', 'floors/#trap-paralytic'],
+  ['POISON_TRAP', 'floors/#trap-poison'],
+  ['ALARM_TRAP', 'floors/#trap-alarm'],
+  ['LIGHTNING_TRAP', 'floors/#trap-lightning'],
+  ['GRIPPING_TRAP', 'floors/#trap-gripping'],
+  ['SUMMONING_TRAP', 'floors/#trap-summoning'],
+  ['CHASM', 'floors/#chasm'],
+  ['HIGH_GRASS', 'floors/#high-grass'],
+  ['WELL', 'rooms/#magic-well'],
+  ['ALCHEMY', 'rooms/#laboratory'],
+] as const)('现了形的地形 %s 链到 %s', (name, target) => {
+  world.level.map[CELL] = Terrain[name];
+  expect(cellUrl()).toBe(`/wiki/original/${target}`);
 });
 
 test('图鉴里不认识的种类点不开，认识的链到自己的条目', () => {

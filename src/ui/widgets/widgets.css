@@ -529,7 +529,7 @@
   margin-bottom: calc(var(--px) * -5);
 }
 
-/* 指到内置 wiki 的链接，原版没有。样子是游戏的按钮。 */
+/* 指到内置 wiki 的链接，原版没有。菜单里用按钮的框，别处用灰框。 */
 .pd-wiki {
   box-sizing: border-box;
   display: flex;
@@ -561,8 +561,7 @@
   min-height: calc(var(--px) * 14);
 }
 
-/* 只用来在打开窗口时接住焦点，见 WikiCorner.tsx。 */
-.pd-focus-start {
-  position: absolute;
+/* 标题只在打开窗口时接住焦点（见 IconTitle.tsx），不能操作，不画焦点框。 */
+.pd-title:focus {
   outline: none;
 }

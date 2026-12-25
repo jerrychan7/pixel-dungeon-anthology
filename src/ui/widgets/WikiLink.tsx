@@ -2,7 +2,7 @@
 // 在新标签页打开，正在玩的这一局留在原来的页面里。各种语言都写「Wiki」，不用翻译。
 
 import { WIKI_LABEL } from '@shared/wiki-path';
-import { playClick } from './click';
+import { clickOnPress } from './click';
 import './widgets.css';
 
 export function WikiLink(props: {
@@ -18,9 +18,8 @@ export function WikiLink(props: {
       target="_blank"
       rel="noopener"
       lang="en"
-      onClick={() => {
-        playClick();
-      }}
+      // 和别的按钮一样按下就响：松开以后页面转到后台，声音会被挂起。打开链接由浏览器做。
+      {...clickOnPress(() => {})}
     >
       {WIKI_LABEL}
     </a>

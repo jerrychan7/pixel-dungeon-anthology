@@ -6,7 +6,6 @@ import type { CellView } from '@logic/queries/describe-cell';
 import { BuffIndicator } from '../hud/BuffIndicator';
 import { HighlightedText } from '../widgets/HighlightedText';
 import { IconTitle } from '../widgets/IconTitle';
-import { WikiCorner } from '../widgets/WikiCorner';
 import { WindowSize } from './WindowSize';
 import './windows.css';
 
@@ -23,7 +22,8 @@ export function WndInfoMob(props: {
         title={props.view.title}
         health={props.view.health}
         beside={<BuffIndicator buffs={props.view.buffs} />}
-        corner={<WikiCorner subject={props.view.subject} alone />}
+        wikiSubject={props.view.subject}
+        takesFocus
       />
       <HighlightedText text={props.view.text} />
     </>

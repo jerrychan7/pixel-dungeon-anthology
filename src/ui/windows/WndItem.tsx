@@ -10,7 +10,6 @@ import { Button } from '../widgets/Button';
 import { HighlightedText } from '../widgets/HighlightedText';
 import { IconTitle } from '../widgets/IconTitle';
 import { ItemIcon } from '../widgets/ItemIcon';
-import { WikiCorner } from '../widgets/WikiCorner';
 import { WindowSize } from './WindowSize';
 import './windows.css';
 
@@ -29,7 +28,8 @@ export function WndItem(props: {
         tone={props.details.titleTone}
         health={props.details.item.durability}
         healthLabel={t('WndItem.durability')}
-        corner={<WikiCorner subject={props.details.subject} alone={!hasActions()} />}
+        wikiSubject={props.details.subject}
+        takesFocus={!hasActions()}
       />
       <HighlightedText text={props.details.info} />
       <Show when={hasActions()}>
