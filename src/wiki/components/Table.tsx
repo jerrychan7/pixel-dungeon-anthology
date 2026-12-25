@@ -36,7 +36,7 @@ const widthOf = (text: string): number =>
   text.length + (text.match(/[\u3000-\u9FFF\uAC00-\uD7AF\uFF00-\uFFEF]/g)?.length ?? 0);
 
 /** 值写出来超过这么宽时自己占一行，不和别的数值并排。 */
-const LONG = 28;
+const LONG = 20;
 
 /**
  * 一个条目的几项数值，一行一项：左边是名称，右边是值。没有表头。

@@ -114,9 +114,9 @@ describe('组件变成 HTML', () => {
       '<table class="facts"><tbody><tr><th scope="row">a</th><td>1</td></tr></tbody></table>',
     );
     // 汉字算两个字母宽，标签不算。
-    expect(facts('x'.repeat(28))).not.toContain('class="long"');
-    expect(facts(<b>{'字'.repeat(14)}</b>)).not.toContain('class="long"');
-    expect(facts('字'.repeat(15))).toContain('<tr class="long">');
+    expect(facts('x'.repeat(20))).not.toContain('class="long"');
+    expect(facts(<b>{'字'.repeat(10)}</b>)).not.toContain('class="long"');
+    expect(facts('字'.repeat(11))).toContain('<tr class="long">');
   });
 });
 
