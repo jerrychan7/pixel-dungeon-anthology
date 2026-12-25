@@ -230,23 +230,24 @@
   position: relative;
   z-index: 1;
 }
-/* 原版给外框染色，这里盖一层相乘的颜色。 */
-.pd-tag::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: var(--tag-color);
-  mix-blend-mode: multiply;
+/* 外框换成染好色的图。去掉按钮自带的底色，图里透明的角才是透明的。两个类名是为了盖过后装上的
+   .frame--tag。 */
+.pd-tag.frame--tag {
+  background: none;
+  border-image-source: var(--tag-image);
 }
 /* 不能点时外框不变：攻击只淡目标的图，捡取只淡物品和它的数字，继续按钮不淡。 */
 .pd-tag[aria-disabled='true'] > :is(.pd-tag-target, .pd-item-icon, .pd-tag-count) {
   opacity: 0.3;
 }
+.pd-tag-flash.frame--tag {
+  border-image-source: var(--chrome-tag-flash);
+}
 .pd-tag-flash {
   position: absolute;
-  inset: 0;
-  background: #fff;
-  /* 盖在染色层上面，先是白的，淡掉以后露出标签色。 */
+  /* 连外框的边一起盖住。 */
+  inset: calc(var(--px) * -3);
+  /* 盖在染色的外框上面，先是白的，淡掉以后露出标签色。 */
   z-index: 1;
   animation: pd-flash 0.5s linear forwards;
 }

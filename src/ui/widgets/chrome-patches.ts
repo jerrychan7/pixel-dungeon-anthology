@@ -44,6 +44,42 @@ export const Chrome = {
 
 export type ChromeType = keyof typeof Chrome;
 
+/** 标签外框染的颜色：敌人数和攻击目标、捡东西、继续。 */
+export const TAG_COLORS = ['#ff4c4c', '#1f75cc', '#cdd5c0'] as const;
+export type TagColor = (typeof TAG_COLORS)[number];
+
+// 原版给标签外框的整张九宫格染色（NinePatch.hardlight，每个像素乘上颜色），边框也在内。这里在
+// 启动时就把图染好：CSS 盖一层相乘的颜色盖不到边框，盖到边框时又会把透明的角涂上颜色。
+// 'flash' 是原版 lightness 等于 1 时的样子：不透明的像素全是白色。把它按不透明度盖在染色的图上，
+// 得到的颜色和原版变白再退回的算式相同。
+function cutTags(document: Document, tile: HTMLCanvasElement): void {
+  const paint = (name: string, color: (channel: number, index: number) => number) => {
+    const canvas = document.createElement('canvas');
+    canvas.width = tile.width;
+    canvas.height = tile.height;
+    const context = canvas.getContext('2d');
+    const source = tile.getContext('2d');
+    if (context === null || source === null) {
+      throw new Error('cutTags：拿不到画布。');
+    }
+    const image = source.getImageData(0, 0, tile.width, tile.height);
+    image.data.forEach((channel, at) => {
+      if (at % 4 !== 3) {
+        image.data[at] = color(channel, at % 4);
+      }
+    });
+    context.putImageData(image, 0, 0);
+    document.documentElement.style.setProperty(`--chrome-${name}`, `url("${canvas.toDataURL()}")`);
+  };
+  for (const tag of TAG_COLORS) {
+    const rgb = [1, 3, 5].map((at) => Number.parseInt(tag.slice(at, at + 2), 16));
+    paint(`tag-${tag.slice(1)}`, (channel, index) =>
+      Math.round((channel * (rgb[index] ?? 0)) / 255),
+    );
+  }
+  paint('tag-flash', () => 255);
+}
+
 // 生成每种外框的样式规则。.frame--<名字> 的边宽随 --px 放大。
 export function chromeCss(): string {
   return Object.entries(Chrome)
@@ -67,6 +103,9 @@ export function cutChrome(document: Document, image: CanvasImageSource): void {
     }
     context.drawImage(image, p.x, p.y, p.width, p.height, 0, 0, p.width, p.height);
     document.documentElement.style.setProperty(`--chrome-${name}`, `url("${canvas.toDataURL()}")`);
+    if (name === 'tag') {
+      cutTags(document, canvas);
+    }
   }
 
   const style = document.createElement('style');
