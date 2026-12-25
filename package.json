@@ -7,6 +7,7 @@
   "scripts": {
     "dev": "vite",
     "build": "pnpm run typecheck && node scripts/test-lock.ts -- vite build",
+    "analyze": "node scripts/test-lock.ts -- node scripts/analyze.ts",
     "preview": "pnpm run build && vite preview",
     "check:subpath": "node scripts/test-lock.ts -- node scripts/check-subpath.ts",
     "check:leave": "node scripts/test-lock.ts -- node scripts/check-page-leave.ts",
@@ -56,6 +57,7 @@
     "oxlint-plugin-eslint": "1.98.0",
     "oxlint-tsgolint": "7.1.2000",
     "playwright": "1.66.1",
+    "rollup-plugin-visualizer": "7.3.0",
     "schema-dts": "2.1.0",
     "typescript": "7.1.2",
     "vite": "8.4.4",

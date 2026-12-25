@@ -43,6 +43,7 @@ pnpm run refs -- coverage <仓库>     # 列出某仓库里还没被调研文档
 pnpm run md-graph # 按小节查询文档（md-graph 子命令）
 pnpm run build    # 类型检查加打包，产物在 dist/
 pnpm run preview  # 先打包，再打开产物看：http://127.0.0.1:4173 。站点地图、离线缓存这些只有打包后才有；不想重新打包时用 pnpm exec vite preview
+pnpm run analyze  # 看 JS 由哪些模块组成、各占多大：另外打包一次，完成后打开报告，不动 dist/
 pnpm run check:subpath # 打包以后，查产物放在子目录下能不能用
 pnpm run fonts    # 报告打包时会切出哪些像素字体、有没有缺字
 ```
