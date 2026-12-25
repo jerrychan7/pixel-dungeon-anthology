@@ -90,13 +90,6 @@
     "width": 16,
     "height": 15
   },
-  "bosses": {
-    "sheet": "goo.png",
-    "x": 0,
-    "y": 0,
-    "width": 20,
-    "height": 14
-  },
   "characters": {
     "sheet": "shopkeeper.png",
     "x": 14,
@@ -115,20 +108,6 @@
     "sheet": "items.png",
     "x": 64,
     "y": 80,
-    "width": 16,
-    "height": 16
-  },
-  "badges": {
-    "sheet": "badges.png",
-    "x": 96,
-    "y": 32,
-    "width": 16,
-    "height": 16
-  },
-  "challenges": {
-    "sheet": "badges.png",
-    "x": 112,
-    "y": 64,
     "width": 16,
     "height": 16
   },
@@ -178,20 +157,6 @@
     "sheet": "items.png",
     "x": 0,
     "y": 240,
-    "width": 16,
-    "height": 16
-  },
-  "tactics/regions": {
-    "sheet": "items.png",
-    "x": 64,
-    "y": 160,
-    "width": 16,
-    "height": 16
-  },
-  "tactics/bosses": {
-    "sheet": "items.png",
-    "x": 0,
-    "y": 16,
     "width": 16,
     "height": 16
   },

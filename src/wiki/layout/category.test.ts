@@ -216,6 +216,23 @@ describe('生成出的整站', () => {
       expect(marked('zh-Hans/')).toHaveLength(10);
     });
 
+    it('页面列表和首页的格子里，含剧透的页面一律画锁着的门，别的页面各有自己的图', () => {
+      const icons = elementsOf(page('zh-Hans/'), 'a', 'li').filter(
+        ({ inside }) => /class="(mini|icon)"/.test(inside) && !inside.includes('<li'),
+      );
+      const doors = new Set<string>();
+      for (const { inside } of icons) {
+        const picture = /<span class="sprite"[^>]*background-position:([^;"]*)/.exec(inside)?.[1];
+        expect(picture, textOfMarkup(inside)).toBeDefined();
+        if (inside.includes('class="spoiler-tag"')) {
+          expect(inside).toContain('data-sheet="tiles0.png"');
+          doors.add(picture ?? '');
+        }
+      }
+      // 列表里是一倍，格子里是两倍，各是同一扇门。
+      expect(doors.size).toBe(2);
+    });
+
     it('页首画面里只有一扇门，不画首领', () => {
       const cast = (path: string) => {
         const html = page(path);

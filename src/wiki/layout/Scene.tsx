@@ -2,7 +2,7 @@
 
 import { Sprite } from '../components/Sprite';
 import { must } from '../core/must';
-import { usePage } from '../core/page-context';
+import { type PageInfo, usePage } from '../core/page-context';
 import type { PageId } from '../core/pages';
 import { tileSprite } from '../core/png';
 import type { SpriteRef } from '../core/types';
@@ -21,6 +21,11 @@ export function regionOf(page: PageId): number {
 }
 
 export const LOCKED_DOOR = tileSprite(10);
+
+/** 代表一页的图。含剧透的页面一律是锁着的门：它们在每一页的页面列表里，图本身就会透露内容。 */
+export function pageIcon(ctx: PageInfo, page: PageId): SpriteRef | undefined {
+  return ctx.spoils(page) ? LOCKED_DOOR : ctx.shared.pageIcons[page];
+}
 
 const LOGO: SpriteRef = { sheet: 'banners.png', x: 0, y: 0, width: 128, height: 70 };
 

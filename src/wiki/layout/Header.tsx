@@ -14,6 +14,7 @@ import { draft } from './draft';
 import { GROUPS } from './groups';
 import { LookChoices } from './looks';
 
+import { pageIcon } from './Scene';
 const PAGE_LIST = 'page-list';
 const LOOK_LIST = 'look-list';
 const LANGUAGE_LIST = 'language-list';
@@ -84,9 +85,10 @@ type PageEntry = ShellInput['pages'][number];
 // 列表里的一页。组名在上面写过一次，「打法：首领」列在「打法」下面时，前面那几个字只留给读屏器和
 // 搜索结果。
 function PageItem(props: { page: PageEntry; group: string }) {
-  const { language, shared } = usePage();
+  const ctx = usePage();
+  const { language } = ctx;
   const { page, group } = props;
-  const icon = shared.pageIcons[page.page];
+  const icon = pageIcon(ctx, page.page);
   const prefix = new RegExp(`^${group}[:：]\\s*`).exec(page.title)?.[0] ?? '';
   return (
     <li>
