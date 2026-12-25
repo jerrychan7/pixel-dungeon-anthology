@@ -625,7 +625,7 @@ function twoFloors(ends: readonly Figures[], cell: (one: Figures) => Html): Html
   const [first = html``, last = first] = ends.map(cell);
   return String(first) === String(last)
     ? first
-    : [first, html`<br /><bdi dir="ltr" class="wraps">→ ${last}</bdi>`];
+    : [first, html`<br /><bdi dir="ltr" class="wraps arrow">→ ${last}</bdi>`];
 }
 
 function rangedLine(value: Html, ctx: RenderContext): Html {
@@ -665,8 +665,8 @@ function nameTag(monster: MonsterRow, ctx: RenderContext): Html | false {
   return (
     first !== undefined &&
     last !== undefined &&
-    html`${ctx.common('floor', { depth: ltr(first.depth) })} →
-    ${ctx.common('floor', { depth: ltr(last.depth) })}`
+    html`${ctx.common('floor', { depth: ltr(first.depth) })} →<br />
+      ${ctx.common('floor', { depth: ltr(last.depth) })}`
   );
 }
 

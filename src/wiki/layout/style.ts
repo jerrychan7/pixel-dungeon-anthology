@@ -126,6 +126,10 @@ main:has(.overview) > .contents { display: none; }
 .overview small { display: block; color: var(--muted); font-size: 0.75rem; }
 .overview tbody + tbody tr:first-child > * { border-block-start: 2px solid var(--light); }
 .overview th[scope='rowgroup'] { min-width: 0; color: var(--muted); }
+/* 箭头和它后面的数在 360 像素宽起不分两行；更窄时放不下，允许分开。 */
+@media (min-width: 22.5rem) {
+  .overview bdi.arrow { white-space: nowrap; }
+}
 /* 回到顶部的按钮固定在角上，会盖住最后一列。360 像素宽起让出一点位置；更窄时放不下。 */
 @media (min-width: 22.5rem) and (max-width: 39.99rem) {
   .overview tr > :nth-child(5) { padding-inline-end: 22px; }
