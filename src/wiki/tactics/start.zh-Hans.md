@@ -148,7 +148,7 @@
 **【建议】**
 
 - {rooms.CRYPT}的墓先留着，法杖的充能够一只{actors.mobs.Wraith}一发时再开，站在身边空格少的位置：[法杖不掷命中](page:mechanics/combat#attack-order)，近战很难打中它们。
-- 翻遗骸前看好最近的门：里面有诅咒物品时[会冒出一只{actors.mobs.Wraith}](page:mechanics/identification#cursed)，退到门外紧挨着门等它，它进门时[必中](page:mechanics/combat#surprise)。
+- 翻遗骸前看好最近的门：里面有诅咒物品时[会冒出](page:mechanics/identification#cursed)一只{actors.mobs.Wraith}，退到门外紧挨着门等它，它进门时[必中](page:mechanics/combat#surprise)。
 - 血少时别开宝箱：[可能是宝箱怪](entry:actors.mobs.Mimic)。
 - 没准备好别打{actors.mobs.Statue}：[不打它就不动](entry:actors.mobs.Statue)。
 - 血少时别碰{rooms.ALTAR}的火：[它会引来怪物](entry:rooms.ALTAR)。

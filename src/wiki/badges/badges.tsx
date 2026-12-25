@@ -59,16 +59,20 @@ function BadgeTitle(props: { badge: Badge }) {
   );
 }
 
+/** 一个徽章：条件写成一段；rest 是列表这类不能写在段落里的部分，接在这一段后面。 */
+type BadgeRow = readonly [badge: Badge, condition: JSX.Element, scope: Scope, rest?: JSX.Element];
+
 /** 每个徽章一个小标题，下面是条件。 */
-function BadgeList(props: { list: readonly (readonly [Badge, JSX.Element, Scope])[] }) {
+function BadgeList(props: { list: readonly BadgeRow[] }) {
   const ctx = usePage();
-  return props.list.map(([badge, condition, scope]) => (
+  return props.list.map(([badge, condition, scope, rest]) => (
     <>
       <BadgeTitle badge={badge} />
       <p>
         {condition}
         {paren(ctx, ctx.text(scope))}
       </p>
+      {rest}
     </>
   ));
 }
@@ -99,7 +103,12 @@ function bossLink(n: number): JSX.Element {
   return <EntryLink id={BOSS_IDS[n] ?? ''} />;
 }
 
-const run = (badge: Badge, condition: JSX.Element) => [badge, condition, 'run'] as const;
+const run = (badge: Badge, condition: JSX.Element, rest?: JSX.Element): BadgeRow => [
+  badge,
+  condition,
+  'run',
+  rest,
+];
 const across = (badge: Badge, condition: JSX.Element) => [badge, condition, 'across'] as const;
 
 // 攒东西、认东西和买东西的徽章。
@@ -156,7 +165,8 @@ function Collecting(props: { data: Data }) {
             }),
           ),
           across('ALL_ITEMS_IDENTIFIED', ctx.text('allItems')),
-          run('ALL_BAGS_BOUGHT', [
+          run(
+            'ALL_BAGS_BOUGHT',
             ctx.text('bags'),
             <List
               items={[
@@ -165,7 +175,7 @@ function Collecting(props: { data: Data }) {
                 'items.bags.WandHolster',
               ].map(found)}
             />,
-          ]),
+          ),
           run('RING_OF_HAGGLER', ringFrom('items.rings.RingOfHaggler', 'haggler')),
           run('RING_OF_THORNS', ringFrom('items.rings.RingOfThorns', 'thorns')),
         ]}

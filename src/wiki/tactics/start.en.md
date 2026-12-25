@@ -148,7 +148,7 @@
 **[Advice]**
 
 - Leave the tombs of a {rooms.CRYPT} until a wand has a charge for each {actors.mobs.Wraith}, and open them where few tiles around you are free: [wands never miss](page:mechanics/combat#attack-order), melee rarely hits them.
-- Before searching remains, note the nearest door: a cursed item inside [calls up a {actors.mobs.Wraith}](page:mechanics/identification#cursed). Step out, wait right beside the door, and your strike as it comes in [cannot miss](page:mechanics/combat#surprise).
+- Before searching remains, note the nearest door: a cursed item inside [calls up](page:mechanics/identification#cursed) a {actors.mobs.Wraith}. Step out, wait right beside the door, and your strike as it comes in [cannot miss](page:mechanics/combat#surprise).
 - When hurt, leave chests shut: [one may be a mimic](entry:actors.mobs.Mimic).
 - Leave {actors.mobs.Statue} until you are ready: [it does not move unless hit](entry:actors.mobs.Statue).
 - When hurt, stay off the fire of the {rooms.ALTAR}: [it draws monsters](entry:rooms.ALTAR).

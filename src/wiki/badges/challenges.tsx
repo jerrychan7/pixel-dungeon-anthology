@@ -29,6 +29,8 @@ function BadgeLink(props: { badge: Badge }) {
 interface Section {
   readonly anchor: string;
   readonly text: (ctx: PageInfo, data: Data) => JSX.Element;
+  /** 接在这段说明后面、不能写在段落里的部分，例如表。 */
+  readonly table?: (ctx: PageInfo, data: Data) => JSX.Element;
   /** 因为这项挑战而得不到的徽章。 */
   readonly blocks?: (data: Data) => readonly Badge[];
 }
@@ -84,16 +86,15 @@ const SECTIONS: readonly Section[] = [
   },
   {
     anchor: 'darkness',
-    text: (ctx, data) => (
-      <>
-        {ctx.text('darkness', { torch: <EntryLink id="items.Torch" />, n: data.torchView })}
-        <Table
-          head={[ctx.text('floorsHead'), ctx.text('normalHead'), ctx.text('darkHead')]}
-          rows={data.darkness
-            .filter((row) => row.normal !== row.dark)
-            .map((row) => [range(row.from, row.to), ltr(row.normal), ltr(row.dark)])}
-        />
-      </>
+    text: (ctx, data) =>
+      ctx.text('darkness', { torch: <EntryLink id="items.Torch" />, n: data.torchView }),
+    table: (ctx, data) => (
+      <Table
+        head={[ctx.text('floorsHead'), ctx.text('normalHead'), ctx.text('darkHead')]}
+        rows={data.darkness
+          .filter((row) => row.normal !== row.dark)
+          .map((row) => [range(row.from, row.to), ltr(row.normal), ltr(row.dark)])}
+      />
     ),
   },
   {
@@ -130,6 +131,7 @@ function ChallengeSection(props: { data: Data; challenge: Data['challenges'][num
         </p>
       )}
       <p>{section.text(ctx, props.data)}</p>
+      {section.table?.(ctx, props.data)}
       {blocks.length > 0 && (
         <>
           <p>

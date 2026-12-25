@@ -14,6 +14,7 @@ import { looseSounds, soundPack } from './scripts/lib/generated-assets/audio.ts'
 import { siteIcons } from './scripts/lib/generated-assets/icons.ts';
 import { uiFonts } from './scripts/lib/generated-assets/original.ts';
 import { publishLicenses } from './scripts/licenses.plugin.ts';
+import { seo } from './scripts/seo.plugin.ts';
 import { PIXEL_LANGUAGES, pixelFontGenerators } from './scripts/lib/pixel-font/generator.ts';
 import { hubFontGenerators } from './scripts/lib/pixel-font/hub.ts';
 import { nameFontGenerators } from './scripts/lib/pixel-font/names.ts';
@@ -39,6 +40,7 @@ export default defineConfig({
   // offline 在打包最后生成 service worker（sw.js），断网也能玩靠它。
   // pages 把不带斜杠的页面目录转到带斜杠的地址。hubPage 把两个版本号写进首页。
   // wiki 在打包时生成 wiki/ 下的全部页面，开发服务器按请求生成。wikiLinks 给游戏里指到它的链接提供地址表。
+  // seo 在产物写完以后查每一页给搜索引擎看的东西和结构，有问题时打包失败。
   // lanAccess 让局域网里的设备能用 https 打开开发服务器和预览服务器。
   plugins: [
     solid(),
@@ -63,6 +65,8 @@ export default defineConfig({
     wiki(),
     wikiLinks(),
     offline(),
+    // 读写好的全部产物，所以排在最后。
+    seo(),
   ],
   resolve: {
     // 六个部分的导入别名，和 tsconfig.json 的 compilerOptions.paths 保持一致。

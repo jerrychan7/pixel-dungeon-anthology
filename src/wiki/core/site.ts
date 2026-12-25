@@ -111,7 +111,7 @@ interface Build {
   readonly findable: Map<string, readonly ContentsItem[]>;
 }
 
-const SPOILER_PAGES: ReadonlySet<PageId> = new Set(
+export const SPOILER_PAGES: ReadonlySet<PageId> = new Set(
   CATEGORIES.flatMap((one) => Object.keys(one.spoilers).filter(isPage)),
 );
 
@@ -177,6 +177,11 @@ function searchOf(build: Build, code: LanguageCode): string {
   });
 }
 
+/** 这一页的标题结尾写的网站名。page 是 null 时是 wiki/ 下的目录页。 */
+export function siteName(page: PageId | null, language: LanguageCode): string {
+  return page === null ? seoText('anthology.short', language) : pageTitle('', language);
+}
+
 /** 除标题和描述以外每一页都一样的几项。 */
 function sharedSeo(siteUrl: string, language: LanguageCode) {
   return {
@@ -199,7 +204,7 @@ function pageSeoOf(
   const { siteUrl } = build.options;
   const { translated } = build;
   const name: SeoPage = page === '' ? 'home' : page;
-  const wikiName = pageTitle('', language);
+  const wikiName = siteName(page, language);
   const heading = seoText(`${name}.title`, language);
   const canonical = pageUrl(pagePath(page, language), siteUrl);
   const crumbs = [
@@ -279,15 +284,15 @@ function buildPage(build: Build, category: Category, page: PageId, language: Lan
 function directorySeo(build: Build, language: LanguageCode): PageSeo {
   const { siteUrl, languages } = build.options;
   const { translated } = build;
-  const siteName = seoText('anthology.short', language);
-  const title = `${seoText('directory.title', language)} · ${siteName}`;
+  const name = siteName(null, language);
+  const title = `${seoText('directory.title', language)} · ${name}`;
   const canonical = pageUrl(directoryPath(language), siteUrl);
   return {
     ...sharedSeo(siteUrl, language),
     title,
     description: seoText('directory.description', language),
     canonical,
-    siteName,
+    siteName: name,
     listing: isIndexed(null, language, translated)
       ? {
           indexed: true,
