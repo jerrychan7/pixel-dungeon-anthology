@@ -47,6 +47,11 @@ function spriteCorner(atlas: SpriteAtlas, ref: SpriteRef): [x: number, y: number
   return [left + ref.x, top + ref.y];
 }
 
+/** wiki 自己的图在产物里的路径，从站点根算。名字以 wiki- 开头，不会被当成装游戏时要下载的文件。 */
+export function picturePath(file: string): string {
+  return `assets/wiki-${file}`;
+}
+
 /** 条目在哪一页、锚点是什么。指到没有条目的编号时抛错。 */
 export function anchorOf(id: EntryId): { page: PageId; anchor: string } {
   const found = ANCHORS[SAME_AS[id] ?? id];
@@ -59,6 +64,8 @@ export function anchorOf(id: EntryId): { page: PageId; anchor: string } {
 export interface PageContext extends RenderContext {
   /** 这一页用标题字体显示的文字，按出现次序。 */
   readonly headings: readonly string[];
+  /** 用到的 wiki 自己的图。 */
+  readonly pictures: ReadonlySet<string>;
 }
 
 export interface ContextOptions {
@@ -136,6 +143,7 @@ export function createContext(options: ContextOptions): PageContext {
     }
     anchors.add(anchor);
   };
+  const pictures = new Set<string>();
   const fixed = Object.fromEntries(
     Object.entries(COMMON_NUMBERS).map(([name, value]) => [name, ltr(value)]),
   );
@@ -184,6 +192,7 @@ export function createContext(options: ContextOptions): PageContext {
     page,
     shared,
     headings,
+    pictures,
     title,
     spoils: (target) => options.spoilers?.has(target) === true,
     textFrom,
@@ -230,6 +239,10 @@ export function createContext(options: ContextOptions): PageContext {
         <summary>${summary}</summary>
         ${body}
       </details>`;
+    },
+    picture(file) {
+      pictures.add(file);
+      return relativeUrl(from, picturePath(file));
     },
     sprite(ref: SpriteRef, alt = '', scale = 2) {
       const [x, y] = spriteCorner(atlas, ref);

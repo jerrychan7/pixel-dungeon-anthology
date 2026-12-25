@@ -1,6 +1,8 @@
 // wiki 首页：按类别列出各页，每页配一个游戏里的图和条目数。
 
 import { GAME_INFO } from '@content/game-info';
+import { Icons } from '@content/Icons';
+import { TOOLBAR_SPRITES } from '@content/interface-values';
 import { ANCHORS } from '../core/anchors';
 import type { RenderContext } from '../core/category';
 import { itemOf, objectOf } from '../core/game';
@@ -13,6 +15,7 @@ import { Char } from '@logic/actors/Char';
 import type { draft } from './draft';
 
 const GROUPS: readonly (readonly [keyof typeof draft, readonly PageId[]])[] = [
+  ['groupInterface', ['interface/screen', 'interface/controls', 'interface/windows']],
   [
     'groupItems',
     ['weapons', 'armor', 'potions', 'scrolls', 'wands', 'rings', 'food', 'other-items'],
@@ -48,6 +51,9 @@ const tile = (sheet: string, column: number, size: number): SpriteRef => ({
 
 export function collect(): Partial<Record<PageId, SpriteRef>> {
   return {
+    'interface/screen': TOOLBAR_SPRITES.examine,
+    'interface/controls': Icons.TARGET,
+    'interface/windows': Icons.BACKPACK,
     heroes: heroSprite('WARRIOR'),
     weapons: item('items.weapon.melee.Sword'),
     armor: item('items.armor.PlateArmor'),

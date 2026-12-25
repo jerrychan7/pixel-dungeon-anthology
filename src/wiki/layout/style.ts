@@ -247,6 +247,76 @@ footer a { display: inline-block; padding-block: 0.5rem; margin-inline-end: 1rem
 .tiles a:focus-visible { outline: none; }
 .tiles small { color: var(--muted); }
 
+/* 讲界面的几页。图按整数倍放大；编号方块的位置是图里的坐标。 */
+.screen { display: flex; flex-direction: column; gap: 8px; }
+.screen > ol { margin: 0; }
+.shot {
+  --s: 2px;
+  position: relative;
+  flex: none;
+  align-self: center;
+  width: calc(var(--w) * var(--s));
+  padding-block: calc(var(--strip) * var(--s));
+}
+.shot img {
+  display: block;
+  width: 100%;
+  height: calc(var(--h) * var(--s));
+  image-rendering: pixelated;
+}
+.shot span {
+  position: absolute;
+  left: calc(var(--x) * var(--s));
+  top: calc((var(--strip) + var(--y)) * var(--s));
+  width: calc(var(--badge) * var(--s));
+  height: calc(var(--badge) * var(--s));
+  translate: -50% -50%;
+  display: grid;
+  place-content: center;
+  background: #000;
+  border: 1px solid var(--title);
+  color: var(--title);
+  font: bold calc(var(--badge) * var(--s) * 0.65) / 1 system-ui, sans-serif;
+}
+.mark { display: inline-block; vertical-align: middle; margin-inline-end: 0.4em; }
+li:target { outline: 2px solid var(--title); }
+.swatch, .swatch-health, .swatch-searched { width: 1em; height: 1em; border: 1px solid #000; }
+.swatch-health { height: 0.4em; background: linear-gradient(to right, #00ee00 60%, #cc0000 60%); }
+.swatch-searched { background: #55aaff; }
+.samples { list-style: none; padding: 0; }
+.said { display: inline-block; background: #000; padding-inline: 0.4em; }
+.slot-example {
+  position: relative;
+  display: grid;
+  place-content: center;
+  width: 8rem;
+  height: 8rem;
+  margin-inline: auto;
+  background: var(--edge);
+  border: 2px solid #000;
+}
+.slot-example b {
+  position: absolute;
+  width: 1.5rem;
+  text-align: center;
+  background: #000;
+  color: var(--title);
+}
+.slot-example b:nth-of-type(1) { inset-block-start: 0; inset-inline-start: 0; }
+.slot-example b:nth-of-type(2) { inset-block-start: 0; inset-inline-end: 0; }
+.slot-example b:nth-of-type(3) { inset-block-end: 0; inset-inline-end: 0; }
+.slot-example b:nth-of-type(4) { inset-block-end: 0; inset-inline-start: 0; }
+dt { color: var(--title); }
+dd { margin-block-end: 0.4rem; }
+@media (min-width: 62rem) {
+  .screen { flex-direction: row; align-items: flex-start; }
+  .screen > .shot { position: sticky; inset-block-start: 8px; align-self: flex-start; }
+}
+/* 三倍的图高过七百像素，窗口矮时仍用两倍，停住以后才看得全。 */
+@media (min-width: 62rem) and (min-height: 52rem) {
+  .screen > .shot { --s: 3px; }
+}
+
 .directory { max-width: 32rem; margin-inline: auto; }
 .directory .tiles { grid-template-columns: 1fr; margin-block-end: 12px; }
 

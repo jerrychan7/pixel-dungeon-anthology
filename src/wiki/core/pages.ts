@@ -9,6 +9,9 @@ export const GAME = 'original';
 /** 页面名，也是地址里 wiki/original/[语言/] 后面的部分；首页是空串。 */
 export const PAGES = {
   '': 'layout',
+  'interface/screen': 'interface',
+  'interface/controls': 'interface',
+  'interface/windows': 'interface',
   heroes: 'heroes',
   weapons: 'equipment',
   armor: 'equipment',

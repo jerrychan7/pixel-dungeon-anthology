@@ -22,6 +22,7 @@ export const draft = {
     en: 'Names and numbers come from the code of this game.',
     'zh-Hans': '这里的名字和数值直接取自本游戏的代码。',
   },
+  groupInterface: { en: 'Screen and controls', 'zh-Hans': '界面和操作' },
   version: {
     en: 'This wiki describes the original {game}, version {version}, not its variants.',
     'zh-Hans': '本 Wiki 讲的是原版 {game} {version}，不包括其他改版。',

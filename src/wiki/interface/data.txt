@@ -1,0 +1,434 @@
+{
+  "longPressSeconds": 1,
+  "searchTurns": 2,
+  "floating": {
+    "default": "#ffffff",
+    "positive": "#00ff00",
+    "neutral": "#ffff00",
+    "warning": "#ff8800",
+    "negative": "#ff0000"
+  },
+  "log": {
+    "info": "#fff",
+    "positive": "#0f0",
+    "warning": "#ff8800",
+    "negative": "#f00",
+    "highlight": "#ff0"
+  },
+  "slots": {
+    "equipped": "#63665b",
+    "unidentified": "#634d5d",
+    "cursed": "#7d3344"
+  },
+  "buffs": [
+    {
+      "icon": 0,
+      "id": "actors.buffs.MindVision"
+    },
+    {
+      "icon": 1,
+      "id": "actors.buffs.Levitation"
+    },
+    {
+      "icon": 2,
+      "id": "actors.buffs.Burning"
+    },
+    {
+      "icon": 3,
+      "id": "actors.buffs.Poison"
+    },
+    {
+      "icon": 4,
+      "id": "actors.buffs.Paralysis"
+    },
+    {
+      "icon": 5,
+      "id": "actors.buffs.Hunger"
+    },
+    {
+      "icon": 6,
+      "id": "actors.buffs.Hunger"
+    },
+    {
+      "icon": 7,
+      "id": "actors.buffs.Slow"
+    },
+    {
+      "icon": 8,
+      "id": "actors.buffs.Ooze"
+    },
+    {
+      "icon": 9,
+      "id": "actors.buffs.Amok"
+    },
+    {
+      "icon": 10,
+      "id": "actors.buffs.Terror"
+    },
+    {
+      "icon": 11,
+      "id": "actors.buffs.Roots"
+    },
+    {
+      "icon": 12,
+      "id": "actors.buffs.Invisibility"
+    },
+    {
+      "icon": 13,
+      "id": "actors.buffs.Shadows"
+    },
+    {
+      "icon": 14,
+      "id": "actors.buffs.Weakness"
+    },
+    {
+      "icon": 15,
+      "id": "actors.buffs.Frost"
+    },
+    {
+      "icon": 16,
+      "id": "actors.buffs.Blindness"
+    },
+    {
+      "icon": 17,
+      "id": "actors.buffs.Combo"
+    },
+    {
+      "icon": 18,
+      "id": "actors.buffs.Fury"
+    },
+    {
+      "icon": 19,
+      "id": "plants.Sungrass.Health"
+    },
+    {
+      "icon": 20,
+      "id": "plants.Earthroot.Armor"
+    },
+    {
+      "icon": 21,
+      "id": "actors.buffs.Charm"
+    },
+    {
+      "icon": 22,
+      "id": "actors.buffs.Light"
+    },
+    {
+      "icon": 23,
+      "id": "actors.buffs.Cripple"
+    },
+    {
+      "icon": 24,
+      "id": "actors.buffs.Barkskin"
+    },
+    {
+      "icon": 25,
+      "id": "actors.buffs.GasesImmunity"
+    },
+    {
+      "icon": 26,
+      "id": "actors.buffs.Bleeding"
+    },
+    {
+      "icon": 27,
+      "id": "actors.buffs.SnipersMark"
+    },
+    {
+      "icon": 28,
+      "id": "items.armor.glyphs.Viscosity.DeferedDamage"
+    },
+    {
+      "icon": 29,
+      "id": "actors.buffs.Vertigo"
+    },
+    {
+      "icon": 30,
+      "id": "actors.buffs.Rage"
+    },
+    {
+      "icon": 31,
+      "id": "actors.blobs.SacrificialFire.Marked"
+    },
+    {
+      "icon": 32,
+      "id": "actors.buffs.Disguise"
+    }
+  ],
+  "buffSprites": {
+    "0": {
+      "sheet": "buffs.png",
+      "x": 0,
+      "y": 0,
+      "width": 7,
+      "height": 7
+    },
+    "1": {
+      "sheet": "buffs.png",
+      "x": 7,
+      "y": 0,
+      "width": 7,
+      "height": 7
+    },
+    "2": {
+      "sheet": "buffs.png",
+      "x": 14,
+      "y": 0,
+      "width": 7,
+      "height": 7
+    },
+    "3": {
+      "sheet": "buffs.png",
+      "x": 21,
+      "y": 0,
+      "width": 7,
+      "height": 7
+    },
+    "4": {
+      "sheet": "buffs.png",
+      "x": 28,
+      "y": 0,
+      "width": 7,
+      "height": 7
+    },
+    "5": {
+      "sheet": "buffs.png",
+      "x": 35,
+      "y": 0,
+      "width": 7,
+      "height": 7
+    },
+    "6": {
+      "sheet": "buffs.png",
+      "x": 42,
+      "y": 0,
+      "width": 7,
+      "height": 7
+    },
+    "7": {
+      "sheet": "buffs.png",
+      "x": 49,
+      "y": 0,
+      "width": 7,
+      "height": 7
+    },
+    "8": {
+      "sheet": "buffs.png",
+      "x": 56,
+      "y": 0,
+      "width": 7,
+      "height": 7
+    },
+    "9": {
+      "sheet": "buffs.png",
+      "x": 63,
+      "y": 0,
+      "width": 7,
+      "height": 7
+    },
+    "10": {
+      "sheet": "buffs.png",
+      "x": 70,
+      "y": 0,
+      "width": 7,
+      "height": 7
+    },
+    "11": {
+      "sheet": "buffs.png",
+      "x": 77,
+      "y": 0,
+      "width": 7,
+      "height": 7
+    },
+    "12": {
+      "sheet": "buffs.png",
+      "x": 84,
+      "y": 0,
+      "width": 7,
+      "height": 7
+    },
+    "13": {
+      "sheet": "buffs.png",
+      "x": 91,
+      "y": 0,
+      "width": 7,
+      "height": 7
+    },
+    "14": {
+      "sheet": "buffs.png",
+      "x": 98,
+      "y": 0,
+      "width": 7,
+      "height": 7
+    },
+    "15": {
+      "sheet": "buffs.png",
+      "x": 105,
+      "y": 0,
+      "width": 7,
+      "height": 7
+    },
+    "16": {
+      "sheet": "buffs.png",
+      "x": 112,
+      "y": 0,
+      "width": 7,
+      "height": 7
+    },
+    "17": {
+      "sheet": "buffs.png",
+      "x": 119,
+      "y": 0,
+      "width": 7,
+      "height": 7
+    },
+    "18": {
+      "sheet": "buffs.png",
+      "x": 0,
+      "y": 7,
+      "width": 7,
+      "height": 7
+    },
+    "19": {
+      "sheet": "buffs.png",
+      "x": 7,
+      "y": 7,
+      "width": 7,
+      "height": 7
+    },
+    "20": {
+      "sheet": "buffs.png",
+      "x": 14,
+      "y": 7,
+      "width": 7,
+      "height": 7
+    },
+    "21": {
+      "sheet": "buffs.png",
+      "x": 21,
+      "y": 7,
+      "width": 7,
+      "height": 7
+    },
+    "22": {
+      "sheet": "buffs.png",
+      "x": 28,
+      "y": 7,
+      "width": 7,
+      "height": 7
+    },
+    "23": {
+      "sheet": "buffs.png",
+      "x": 35,
+      "y": 7,
+      "width": 7,
+      "height": 7
+    },
+    "24": {
+      "sheet": "buffs.png",
+      "x": 42,
+      "y": 7,
+      "width": 7,
+      "height": 7
+    },
+    "25": {
+      "sheet": "buffs.png",
+      "x": 49,
+      "y": 7,
+      "width": 7,
+      "height": 7
+    },
+    "26": {
+      "sheet": "buffs.png",
+      "x": 56,
+      "y": 7,
+      "width": 7,
+      "height": 7
+    },
+    "27": {
+      "sheet": "buffs.png",
+      "x": 63,
+      "y": 7,
+      "width": 7,
+      "height": 7
+    },
+    "28": {
+      "sheet": "buffs.png",
+      "x": 70,
+      "y": 7,
+      "width": 7,
+      "height": 7
+    },
+    "29": {
+      "sheet": "buffs.png",
+      "x": 77,
+      "y": 7,
+      "width": 7,
+      "height": 7
+    },
+    "30": {
+      "sheet": "buffs.png",
+      "x": 84,
+      "y": 7,
+      "width": 7,
+      "height": 7
+    },
+    "31": {
+      "sheet": "buffs.png",
+      "x": 91,
+      "y": 7,
+      "width": 7,
+      "height": 7
+    },
+    "32": {
+      "sheet": "buffs.png",
+      "x": 98,
+      "y": 7,
+      "width": 7,
+      "height": 7
+    }
+  },
+  "tools": {
+    "wait": {
+      "sheet": "toolbar.png",
+      "x": 0,
+      "y": 7,
+      "width": 20,
+      "height": 25
+    },
+    "search": {
+      "sheet": "toolbar.png",
+      "x": 20,
+      "y": 7,
+      "width": 20,
+      "height": 25
+    },
+    "examine": {
+      "sheet": "toolbar.png",
+      "x": 40,
+      "y": 7,
+      "width": 21,
+      "height": 25
+    },
+    "inventory": {
+      "sheet": "toolbar.png",
+      "x": 60,
+      "y": 7,
+      "width": 23,
+      "height": 25
+    },
+    "quickslot": {
+      "sheet": "toolbar.png",
+      "x": 83,
+      "y": 7,
+      "width": 22,
+      "height": 25
+    }
+  },
+  "exampleWeapon": {
+    "sheet": "items.png",
+    "x": 64,
+    "y": 32,
+    "width": 16,
+    "height": 16
+  }
+}

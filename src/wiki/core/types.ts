@@ -25,6 +25,7 @@ export type CategoryName =
   | 'levels'
   | 'layout'
   | 'tactics'
+  | 'interface'
   | 'mechanics/combat'
   | 'mechanics/hunger'
   | 'mechanics/levelling'

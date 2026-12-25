@@ -1,4 +1,25 @@
 {
+  "interface/screen": {
+    "sheet": "toolbar.png",
+    "x": 40,
+    "y": 7,
+    "width": 21,
+    "height": 25
+  },
+  "interface/controls": {
+    "sheet": "icons.png",
+    "x": 0,
+    "y": 13,
+    "width": 16,
+    "height": 16
+  },
+  "interface/windows": {
+    "sheet": "icons.png",
+    "x": 58,
+    "y": 0,
+    "width": 10,
+    "height": 10
+  },
   "heroes": {
     "sheet": "avatars.png",
     "x": 0,

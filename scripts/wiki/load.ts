@@ -17,7 +17,7 @@ export async function loadSite(root: string): Promise<SiteModule> {
     logLevel: 'error',
     resolve: {
       alias: Object.fromEntries(
-        ['logic', 'render', 'platform', 'content', 'shared'].map((part) => [
+        ['logic', 'render', 'platform', 'content', 'shared', 'ui'].map((part) => [
           `@${part}`,
           join(root, 'src', part),
         ]),

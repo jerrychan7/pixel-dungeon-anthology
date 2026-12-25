@@ -2,6 +2,7 @@
 // 页面不经打包工具处理，只有浏览器脚本是一个打包入口，所以这些页面不依赖游戏的脚本、声音和词条。
 // 地址和文件名见 docs/architecture/wiki.md。
 
+import { readdirSync, readFileSync } from 'node:fs';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { join, relative } from 'node:path';
 import type { Plugin, ViteDevServer } from 'vite';
@@ -20,7 +21,7 @@ import { wikiOutput } from './wiki/output.ts';
 export const CLIENT_CHUNK = 'wiki-client';
 
 /** 改了这些目录里的文件，生成出的页面可能变。 */
-const SOURCES = /^(src\/(wiki|logic|content|shared|render)\/|assets\/original\/)/;
+const SOURCES = /^(src\/(wiki|logic|content|shared|render|ui)\/|assets\/original\/)/;
 
 const ROUTES = new Map(routes(LANGUAGE_CODES).map((route) => [route.path, route]));
 
@@ -63,6 +64,14 @@ async function headingFont(root: string, loaded: Loaded, file: string): Promise<
   return buildHeadingFont(root, module.headingFont(code), headings);
 }
 
+// wiki 自己的图。地址里的文件名不能直接拼进路径，只认目录里列得出的文件名。
+function ownPicture(root: string, name: string): Buffer | null {
+  const directory = join(root, 'src/wiki/interface');
+  return name.endsWith('.webp') && readdirSync(directory).includes(name)
+    ? readFileSync(join(directory, name))
+    : null;
+}
+
 /** path 是去掉部署根和查询串的地址；返回内容类型和内容，没有这个文件时返回 null。 */
 async function respond(
   server: ViteDevServer,
@@ -91,6 +100,10 @@ async function respond(
   const search = LANGUAGE_CODES.find((code) => module.searchPath(code) === path);
   if (search !== undefined) {
     return { type: 'application/json', body: builder.search(search) };
+  }
+  if (path.startsWith('assets/wiki-')) {
+    const picture = ownPicture(root, path.slice('assets/wiki-'.length));
+    return picture === null ? null : { type: 'image/webp', body: picture };
   }
   const font = await headingFont(root, loaded, path);
   return font === null ? null : { type: 'font/woff2', body: font };

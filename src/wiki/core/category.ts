@@ -39,6 +39,8 @@ export interface RenderContext {
   heading(text: HtmlValue, anchor?: string, depth?: number): Html;
   /** 页首收起的一栏通用规则：适用于整页条目、不必每条重复的话。读者点标题展开。 */
   rules(title: HtmlValue, body: HtmlValue): Html;
+  /** src/wiki/interface/ 下一张自己的图在这一页上的地址。 */
+  picture(file: string): string;
   /** 从整张图里切出一块显示，按整数倍放大。 */
   sprite(ref: SpriteRef, alt?: string, scale?: number): Html;
 }

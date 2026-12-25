@@ -37,6 +37,12 @@ export const TOOLBAR_SPRITES = {
   quickslot: tool(83, 22),
 } as const;
 
+/** 状态栏的底图里楼梯和钥匙的小图，数字写在它们左边。 */
+export const STATUS_GLYPHS = {
+  depth: { sheet: Assets.STATUS, x: 88, y: 6, width: 6, height: 6 },
+  keys: { sheet: Assets.STATUS, x: 104, y: 6, width: 5, height: 6 },
+} as const;
+
 /** 状态栏的底图里这一块画着菜单按钮。 */
 export const MENU_SPRITE: SheetRect = {
   sheet: Assets.STATUS,

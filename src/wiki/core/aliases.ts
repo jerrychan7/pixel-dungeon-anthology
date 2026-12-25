@@ -24,6 +24,17 @@ export const GAME_WORDS: Readonly<Record<string, () => readonly string[]>> = {
 };
 
 export const TOPIC_WORDS: Readonly<Record<string, Words>> = {
+  'interface/screen#parts': { en: ['arrow', 'button'], 'zh-Hans': ['箭头', '按钮'] },
+  'interface/screen#marks': {
+    en: ['exclamation mark', 'crosshair', 'health bar'],
+    'zh-Hans': ['感叹号', '准星', '血条'],
+  },
+  'interface/controls#gestures': { en: ['long press', 'hold'], 'zh-Hans': ['长按'] },
+  'interface/controls#mouse': { en: ['right click'], 'zh-Hans': ['右键'] },
+  'interface/controls#keyboard': { en: ['shortcut', 'hotkey'], 'zh-Hans': ['快捷键'] },
+  'interface/controls#aiming': { en: ['aim', 'throw'], 'zh-Hans': ['瞄准'] },
+  'interface/controls#camera': { en: ['zoom'], 'zh-Hans': ['放大', '缩放'] },
+  'interface/controls#not-available': { en: ['minimap'], 'zh-Hans': ['小地图'] },
   'mechanics/identification#cursed': {
     en: ['curse', 'cursed', 'cannot unequip', ...(REMOVE_CURSE.en ?? []), ...(REMAINS.en ?? [])],
     'zh-Hans': [

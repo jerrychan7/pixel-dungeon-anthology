@@ -52,10 +52,13 @@
 | 打法：五个区域 | `tactics/regions/` | 不列条目 |
 | 打法：首领 | `tactics/bosses/` | 不列条目 |
 | 打法：职业 | `tactics/classes/` | 不列条目 |
+| 地牢画面 | `interface/screen/` | 没有条目 |
+| 操作 | `interface/controls/` | 没有条目 |
+| 窗口和菜单 | `interface/windows/` | 没有条目 |
 
-机制说明四页在 `mechanics/combat/`、`hunger/`、`levelling/`、`identification/`，打法四页在 `tactics/` 下，第一版都只有 `en` 和 `zh-Hans`。
+讲界面的三页怎么做见 [wiki 里讲游戏界面的几页怎么做](wiki-interface-guide.md)。机制说明四页在 `mechanics/combat/`、`hunger/`、`levelling/`、`identification/`，打法四页在 `tactics/` 下，第一版都只有 `en` 和 `zh-Hans`。
 
-合计 `19 × 26 + 8 × 2 = 510` 个文件，另有 `/wiki/` 的目录页，按语言是 `wiki/` 和 `wiki/<语言>/`，26 个。
+合计 `22 × 26 + 8 × 2 = 588` 个文件，另有 `/wiki/` 的目录页，按语言是 `wiki/` 和 `wiki/<语言>/`，26 个。
 
 英雄页的内容：
 

@@ -7,7 +7,13 @@ import { SOURCE_URL } from '@shared/project-url';
 import { renderDirectory, renderPage, stylesheet } from '../layout/shell';
 import { CATEGORIES } from './categories';
 import type { Category, Collected } from './category';
-import { type ContentsItem, contentsOf, createContext, type SpriteAtlas } from './context';
+import {
+  type ContentsItem,
+  contentsOf,
+  createContext,
+  type SpriteAtlas,
+  picturePath,
+} from './context';
 import { englishGrammar } from './english';
 import { emphasize, plainText, trustedHtml } from './html';
 import { common } from './draft';
@@ -31,6 +37,7 @@ import type { CategoryName, SharedData } from './types';
 
 export { digestOf } from './draft-format';
 export type { SpriteAtlas } from './context';
+export { picturePath };
 export { headingFont, stylesheet };
 
 export const STYLESHEET = 'assets/wiki-style.css';
@@ -64,6 +71,8 @@ export interface Site {
   readonly pages: readonly PageOutput[];
   /** 页面以外要写的文本文件：样式表和各语言的搜索数据。 */
   readonly files: ReadonlyMap<string, string>;
+  /** 用到的 wiki 自己的图，src/wiki/interface/ 下的文件名。 */
+  readonly pictures: ReadonlySet<string>;
   /** 死链接等问题，空数组表示没有。 */
   readonly problems: readonly string[];
 }
@@ -87,6 +96,7 @@ interface Build {
   readonly collected: ReadonlyMap<CategoryName, Collected>;
   readonly shared: SharedData;
   readonly drafts: ReadonlyMap<CategoryName, Draft>;
+  readonly pictures: Set<string>;
   /** 各页各语言的目录，键是“语言 页面”。 */
   readonly contents: Map<string, readonly ContentsItem[]>;
 }
@@ -130,6 +140,9 @@ function renderBody(build: Build, category: Category, page: PageId, language: La
   const body = build.collected.get(category.name)?.render(page, ctx);
   if (body === undefined) {
     throw new Error(`${category.name} 没有取数。`);
+  }
+  for (const picture of ctx.pictures) {
+    build.pictures.add(picture);
   }
   const contents = contentsOf(body);
   build.contents.set(`${language} ${page}`, contents);
@@ -257,6 +270,7 @@ function linkProblems(
     files: new Set([
       ...files.keys(),
       options.atlas.path,
+      ...[...build.pictures].map(picturePath),
       LICENCES,
       CLIENT_SCRIPT,
       // 网站首页不归 wiki 生成。
@@ -287,6 +301,8 @@ export interface SiteBuilder {
   page(page: PageId, language: LanguageCode): PageOutput | null;
   directory(language: LanguageCode): PageOutput;
   search(language: LanguageCode): string;
+  /** 用到的 wiki 自己的图，src/wiki/interface/ 下的文件名。 */
+  readonly pictures: ReadonlySet<string>;
   generate(): Site;
 }
 
@@ -313,6 +329,7 @@ export function createSite(options: SiteOptions): SiteBuilder {
     collected,
     shared: mergeShared([...collected.values()].map(({ shared }) => shared)),
     drafts: new Map(CATEGORIES.map((one) => [one.name, one.draft])),
+    pictures: new Set(),
     contents: new Map(),
   };
 
@@ -325,6 +342,7 @@ export function createSite(options: SiteOptions): SiteBuilder {
     },
     directory: (language) => directoryPage(options, language),
     search: (language) => searchOf(build, language),
+    pictures: build.pictures,
     generate: () => generateAll(build),
   };
 }
@@ -353,6 +371,7 @@ function generateAll(build: Build): Site {
   return {
     pages,
     files,
+    pictures: build.pictures,
     problems: [
       ...problems,
       ...sharedProblems(build.shared, build.drafts),

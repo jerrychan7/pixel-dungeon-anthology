@@ -302,6 +302,9 @@ describe('生成出的整站', () => {
     // 审核时提的十个问题，各用读者会打的词找，前几条里要有讲它的地方。
     it.each([
       ['萨满', 'monsters/#shaman'],
+      ['长按', 'interface/controls/#gestures'],
+      ['感叹号', 'interface/screen/#marks'],
+      ['小地图', 'interface/controls/#not-available'],
       ['没认出的卷轴', 'mechanics/identification/#scrolls'],
       ['商店', 'rooms/#shop'],
       ['附魔', 'mechanics/levelling/#enchantment-loss'],

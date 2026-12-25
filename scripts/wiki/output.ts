@@ -3,6 +3,8 @@
 // 这里不写图片。新写的。
 
 import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { SITE_URL } from '../../src/shared/project-url.ts';
 import type { SiteOptions } from '../../src/wiki/core/site.ts';
 import { checkGameLinks } from '../wiki-links.plugin.ts';
@@ -73,6 +75,9 @@ export async function wikiOutput(options: OutputOptions): Promise<WikiOutput> {
     return name;
   };
 
+  for (const picture of site.pictures) {
+    put(module.picturePath(picture), readFileSync(join(root, 'src/wiki/interface', picture)));
+  }
   for (const [path, text] of site.files) {
     if (path !== module.STYLESHEET) {
       put(path, text);
