@@ -302,6 +302,16 @@ function floorRules(data: Data, ctx: RenderContext): Html {
   );
 }
 
+function respawnSection(data: Data, ctx: RenderContext): Html {
+  const none = DEPTH_LIST.filter((depth) => data.floors[`floors.${depth}`]?.respawns !== true);
+  const { day, night, nightEnds } = data.respawn;
+  return html`${ctx.heading(ctx.text('respawnTitle'), 'new-monsters')}
+    <p>${ctx.text('respawn', { day })}</p>
+    <p>${ctx.text('respawnNone', { floors: ltr(spans(none, listSeparator(ctx))) })}</p>
+    <p>${ctx.text('night', { hour: nightEnds, night })}</p>
+    <p>${ctx.text('respawnAmulet', { amulet: ctx.link('items.Amulet') })}</p>`;
+}
+
 function trapDetails(data: Data, ctx: RenderContext, name: (typeof TRAPS)[number][0]): HtmlValue {
   const { traps } = data;
   switch (name) {
@@ -391,7 +401,7 @@ function trapSection(data: Data, ctx: RenderContext): Html {
 }
 
 function floorsPage(data: Data, ctx: RenderContext): Html {
-  return html`${floorRules(data, ctx)} ${pickupSection(data, ctx)}
+  return html`${floorRules(data, ctx)} ${respawnSection(data, ctx)} ${pickupSection(data, ctx)}
   ${REGIONS.map((region) => [
     ctx.heading(ctx.text(`region.${region.end}`), region.anchor),
     questPeople(ctx, region.start, region.end),

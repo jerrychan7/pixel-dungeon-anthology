@@ -8,6 +8,8 @@ import { Keyring } from '@logic/items/bags/Keyring';
 import { IronKey } from '@logic/items/keys/IronKey';
 import zhHans from '@logic/actors/hero/i18n/zh-Hans';
 import { GameScene } from '@logic/GameScene';
+import { ClassArmor } from '@logic/items/armor/ClassArmor';
+import { PlateArmor } from '@logic/items/armor/PlateArmor';
 import { openScene } from '../core/scene';
 import { testCategory } from '../core/testing';
 import { collect } from './collect';
@@ -108,5 +110,20 @@ describe('传送', () => {
       const cells = Array.from({ length: 20 }, () => level.randomRespawnCell());
       expect([depth, ...new Set(cells)]).toEqual([depth, -1]);
     }
+  });
+});
+
+describe('护甲工具包用在损坏的护甲上', () => {
+  it('职业护甲固定下降低后的防御，修不回来', () => {
+    const { hero } = openScene();
+    const armor = new PlateArmor();
+    armor.upgrade().upgrade();
+    const whole = armor.DR();
+    Reflect.set(armor, 'durabilityValue', 0);
+    expect(armor.isBroken()).toBe(true);
+    const made = ClassArmor.upgrade(hero, armor);
+    expect(made.DR()).toBeLessThan(whole);
+    armor.fix();
+    expect(made.DR()).toBe(new PlateArmor().DR());
   });
 });

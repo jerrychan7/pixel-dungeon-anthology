@@ -1,6 +1,11 @@
 import type { Draft } from '../core/draft-format';
 
 export const draft = {
+  respawnPointer: {
+    en: 'Monsters you kill are slowly replaced, faster at night. See {page}.',
+    'zh-Hans': '打死的怪会慢慢补上，夜里更快。见{page}。',
+    rules: { files: ['logic/levels/Level.ts'], digest: '5089efb23f3c' },
+  },
   introHit: {
     en: 'Hit chances are against a warrior with no equipment whose level equals the floor named. A monster that has not noticed you cannot dodge.',
     'zh-Hans': '命中率对照不带任何装备、等级等于所写层数的战士。还没发现你的怪物不会闪避。',

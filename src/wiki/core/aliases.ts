@@ -47,6 +47,10 @@ export const TOPIC_WORDS: Readonly<Record<string, Words>> = {
   'other-items#ankh': RESURRECT,
   'rooms#pit': REMAINS,
   'rooms#altar': { en: ['sacrifice'], 'zh-Hans': ['献祭', '祭坛'] },
+  'floors#new-monsters': {
+    en: ['night', 'respawn'],
+    'zh-Hans': ['夜晚', '夜里', '刷怪'],
+  },
   'floors#city': { 'zh-Hans': ['城市'] },
   'floors#caves': { 'zh-Hans': ['矿洞'] },
   'characters#ghost': QUEST,

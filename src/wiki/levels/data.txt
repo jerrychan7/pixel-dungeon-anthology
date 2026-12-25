@@ -17,7 +17,8 @@
       "mobCount": {
         "min": 3,
         "max": 5
-      }
+      },
+      "respawns": true
     },
     "floors.2": {
       "depth": 2,
@@ -53,7 +54,8 @@
       "mobCount": {
         "min": 4,
         "max": 6
-      }
+      },
+      "respawns": true
     },
     "floors.3": {
       "depth": 3,
@@ -97,7 +99,8 @@
       "mobCount": {
         "min": 5,
         "max": 7
-      }
+      },
+      "respawns": true
     },
     "floors.4": {
       "depth": 4,
@@ -146,7 +149,8 @@
       "mobCount": {
         "min": 6,
         "max": 8
-      }
+      },
+      "respawns": true
     },
     "floors.5": {
       "depth": 5,
@@ -155,7 +159,8 @@
       "mobs": [],
       "variants": [],
       "feelings": [],
-      "mobCount": null
+      "mobCount": null,
+      "respawns": false
     },
     "floors.6": {
       "depth": 6,
@@ -199,7 +204,8 @@
       "mobCount": {
         "min": 3,
         "max": 5
-      }
+      },
+      "respawns": true
     },
     "floors.7": {
       "depth": 7,
@@ -243,7 +249,8 @@
       "mobCount": {
         "min": 4,
         "max": 6
-      }
+      },
+      "respawns": true
     },
     "floors.8": {
       "depth": 8,
@@ -295,7 +302,8 @@
       "mobCount": {
         "min": 5,
         "max": 7
-      }
+      },
+      "respawns": true
     },
     "floors.9": {
       "depth": 9,
@@ -344,7 +352,8 @@
       "mobCount": {
         "min": 6,
         "max": 8
-      }
+      },
+      "respawns": true
     },
     "floors.10": {
       "depth": 10,
@@ -353,7 +362,8 @@
       "mobs": [],
       "variants": [],
       "feelings": [],
-      "mobCount": null
+      "mobCount": null,
+      "respawns": false
     },
     "floors.11": {
       "depth": 11,
@@ -389,7 +399,8 @@
       "mobCount": {
         "min": 3,
         "max": 5
-      }
+      },
+      "respawns": true
     },
     "floors.12": {
       "depth": 12,
@@ -429,7 +440,8 @@
       "mobCount": {
         "min": 4,
         "max": 6
-      }
+      },
+      "respawns": true
     },
     "floors.13": {
       "depth": 13,
@@ -477,7 +489,8 @@
       "mobCount": {
         "min": 5,
         "max": 7
-      }
+      },
+      "respawns": true
     },
     "floors.14": {
       "depth": 14,
@@ -526,7 +539,8 @@
       "mobCount": {
         "min": 6,
         "max": 8
-      }
+      },
+      "respawns": true
     },
     "floors.15": {
       "depth": 15,
@@ -535,7 +549,8 @@
       "mobs": [],
       "variants": [],
       "feelings": [],
-      "mobCount": null
+      "mobCount": null,
+      "respawns": false
     },
     "floors.16": {
       "depth": 16,
@@ -575,7 +590,8 @@
       "mobCount": {
         "min": 3,
         "max": 5
-      }
+      },
+      "respawns": true
     },
     "floors.17": {
       "depth": 17,
@@ -615,7 +631,8 @@
       "mobCount": {
         "min": 4,
         "max": 6
-      }
+      },
+      "respawns": true
     },
     "floors.18": {
       "depth": 18,
@@ -659,7 +676,8 @@
       "mobCount": {
         "min": 5,
         "max": 7
-      }
+      },
+      "respawns": true
     },
     "floors.19": {
       "depth": 19,
@@ -703,7 +721,8 @@
       "mobCount": {
         "min": 6,
         "max": 8
-      }
+      },
+      "respawns": true
     },
     "floors.20": {
       "depth": 20,
@@ -712,7 +731,8 @@
       "mobs": [],
       "variants": [],
       "feelings": [],
-      "mobCount": null
+      "mobCount": null,
+      "respawns": false
     },
     "floors.21": {
       "depth": 21,
@@ -734,7 +754,8 @@
           "chance": 0.1
         }
       ],
-      "mobCount": null
+      "mobCount": null,
+      "respawns": false
     },
     "floors.22": {
       "depth": 22,
@@ -768,7 +789,8 @@
       "mobCount": {
         "min": 4,
         "max": 6
-      }
+      },
+      "respawns": true
     },
     "floors.23": {
       "depth": 23,
@@ -808,7 +830,8 @@
       "mobCount": {
         "min": 5,
         "max": 7
-      }
+      },
+      "respawns": true
     },
     "floors.24": {
       "depth": 24,
@@ -844,7 +867,8 @@
       "mobCount": {
         "min": 6,
         "max": 8
-      }
+      },
+      "respawns": true
     },
     "floors.25": {
       "depth": 25,
@@ -853,7 +877,8 @@
       "mobs": [],
       "variants": [],
       "feelings": [],
-      "mobCount": null
+      "mobCount": null,
+      "respawns": false
     },
     "floors.26": {
       "depth": 26,
@@ -862,10 +887,16 @@
       "mobs": [],
       "variants": [],
       "feelings": [],
-      "mobCount": null
+      "mobCount": null,
+      "respawns": false
     }
   },
   "variantChance": 0.03333333333333333,
+  "respawn": {
+    "day": 50,
+    "night": 25,
+    "nightEnds": 7
+  },
   "secretDoor": {
     "early": 0.1,
     "last": 0.14285714285714285,

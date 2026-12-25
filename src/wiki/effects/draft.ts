@@ -175,6 +175,20 @@ export const draft = {
       digest: 'fadec741365d',
     },
   },
+  'does.barkskinFrom': {
+    en: 'A Warden who steps into high grass or onto a plant gets an intensity of a third of maximum health (rounded down); eating {carpaccio} sometimes gives a quarter (rounded down). Getting it again only raises it to the new value if that is higher; it does not add up.',
+    'zh-Hans':
+      '守望者踩进高草或踩上植物时，强度是生命上限的三分之一（向下取整）；吃{carpaccio}有时会得到，强度是四分之一（向下取整）。再次得到时，新值更高才提上去，不会叠加。',
+    rules: {
+      files: [
+        'logic/levels/features/HighGrass.ts',
+        'logic/plants/Plant.ts',
+        'logic/items/food/FrozenCarpaccio.ts',
+        'logic/actors/buffs/Barkskin.ts',
+      ],
+      digest: '44f1c662b69f',
+    },
+  },
   'does.bleeding': {
     en: 'Each turn the intensity drops to a random value between half and just under the current one, and you lose that much health.',
     'zh-Hans': '每回合强度随机降到当前的一半到比当前略低之间，并失去同样多的生命。',

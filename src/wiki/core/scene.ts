@@ -75,6 +75,8 @@ export interface SceneOptions {
   readonly visible?: boolean;
   /** 英雄带着开局的装备和力量（战士：短剑、布甲）。默认是空手、没有护甲的英雄。 */
   readonly equipped?: boolean;
+  /** 设备当地时间是几点，默认中午。 */
+  readonly hour?: number;
 }
 
 export interface Scene {
@@ -87,10 +89,10 @@ export interface Scene {
 }
 
 // 规则代码对外的接口接上假的实现，只记下事件和提问。
-function connectOutside(events: GameEvent[], questions: Question[]): void {
+function connectOutside(events: GameEvent[], questions: Question[], hour: number): void {
   connect({
     random: switchRandom,
-    clock: { now: () => 0, hour: () => 12 },
+    clock: { now: () => 0, hour: () => hour },
     files: new MemoryFiles(),
     output: {
       notify: (event: GameEvent) => {
@@ -125,7 +127,7 @@ function emptyLevel(): WikiLevel {
 
 export function openScene(options: SceneOptions = {}): Scene {
   const { seed = 1, depth = 1, heroClass = HeroClass.WARRIOR, heroLevel = 1 } = options;
-  const { visible = true, equipped = false } = options;
+  const { visible = true, equipped = false, hour = 12 } = options;
   const events: GameEvent[] = [];
   const questions: Question[] = [];
 
@@ -134,7 +136,7 @@ export function openScene(options: SceneOptions = {}): Scene {
   }
   resetAll();
   switchRandom.source = seededRandom(seed);
-  connectOutside(events, questions);
+  connectOutside(events, questions, hour);
   registerAll();
   // 开一局：分配药剂颜色这类外观、重置任务和统计，造一个带开局装备的英雄。
   DungeonSetup.init(heroClass, 0);

@@ -132,3 +132,12 @@ describe('带着标记的英雄怎样把标记传出去', () => {
     expect(rat.buff(Marked)).toBeNull();
   });
 });
+
+describe('新怪物与夜晚', () => {
+  it('补怪间隔、夜里的钟点和不补怪的层', () => {
+    const data = collectLevels();
+    expect(data.respawn).toEqual({ day: 50, night: 25, nightEnds: 7 });
+    const without = Object.values(data.floors).filter((floor) => !floor.respawns);
+    expect(without.map((floor) => floor.depth)).toEqual([5, 10, 15, 20, 21, 25, 26]);
+  });
+});

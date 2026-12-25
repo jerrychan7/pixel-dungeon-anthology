@@ -20,6 +20,10 @@ import { setLanguage } from '@shared/i18n';
 import { CATEGORIES } from '../core/categories';
 import { buffState, castWand, cellAt, putTarget, upgradeTo } from '../core/measure';
 import type { BuffSource } from '../core/types';
+import { Hunger } from '@logic/actors/buffs/Hunger';
+import { HighGrass } from '@logic/levels/features/HighGrass';
+import { FrozenCarpaccio } from '@logic/items/food/FrozenCarpaccio';
+import { Dungeon } from '@logic/Dungeon';
 import { openScene } from '../core/scene';
 import { createContext } from '../core/context';
 import { toHtml } from '../core/html';
@@ -338,5 +342,30 @@ describe('气体和火的来源', () => {
     for (const file of files) {
       expect(listed, file).toContain(ROW_OF[file]);
     }
+  });
+});
+
+describe('树肤的初始强度', () => {
+  it('守望者踩高草是生命上限的三分之一，向下取整；不会叠加', () => {
+    const { hero } = openScene();
+    hero.subClass = 'WARDEN';
+    hero.HT = 32;
+    HighGrass.trample(Dungeon.level, hero.pos, hero);
+    HighGrass.trample(Dungeon.level, hero.pos, hero);
+    expect(hero.buff(Barkskin)?.level()).toBe(10);
+  });
+
+  it('冻肉薄片有时给四分之一，向下取整', () => {
+    const found = new Set<number>();
+    for (let seed = 1; seed <= 60; seed += 1) {
+      const { hero } = openScene({ seed });
+      hero.HT = 30;
+      const food = new FrozenCarpaccio();
+      Buff.affect(hero, Hunger);
+      food.collect(hero.belongings.backpack);
+      food.execute(hero, 'EAT');
+      found.add(hero.buff(Barkskin)?.level() ?? 0);
+    }
+    expect([...found].toSorted((a, b) => a - b)).toEqual([0, 7]);
   });
 });

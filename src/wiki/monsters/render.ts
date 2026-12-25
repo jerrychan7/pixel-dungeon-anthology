@@ -565,5 +565,8 @@ export function render(data: Data, ctx: RenderContext): Html {
     <p>${ctx.text('introLevel', { n: ltr(data.lootMargin) })}</p>
     <p>${ctx.text('introDuration', { ring: ctx.link('items.rings.RingOfElements') })}</p>`;
   return html`${ctx.rules(ctx.text('aboutFigures'), rules)}
-  ${data.monsters.map((monster) => section(monster, data, ctx))}`;
+    <p>
+      ${ctx.text('respawnPointer', { page: ctx.pageLink('floors', undefined, 'new-monsters') })}
+    </p>
+    ${data.monsters.map((monster) => section(monster, data, ctx))}`;
 }

@@ -73,12 +73,14 @@ const DETAILS: Readonly<Record<string, Detail>> = {
   'actors.buffs.Blindness': (_, ctx) => t(ctx, 'does.blindness'),
   'actors.buffs.Frost': (_, ctx) => t(ctx, 'does.frost'),
   'actors.buffs.Levitation': (_, ctx) => t(ctx, 'does.levitation'),
-  'actors.buffs.Barkskin': (data, ctx) =>
+  'actors.buffs.Barkskin': (data, ctx) => [
+    t(ctx, 'does.barkskinFrom', { carpaccio: ctx.link('items.food.FrozenCarpaccio') }),
     t(ctx, 'does.barkskin', {
       level: data.barkskin.level,
       armor: ltr(data.barkskin.armor),
       turns: ltr(data.barkskin.turns),
     }),
+  ],
   'actors.buffs.Bleeding': (data, ctx) => [
     t(ctx, 'does.bleeding'),
     table(

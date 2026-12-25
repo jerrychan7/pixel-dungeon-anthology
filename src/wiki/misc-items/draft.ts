@@ -602,6 +602,20 @@ export const draft = {
       digest: '5ed9819444b9',
     },
   },
+  'ArmorKit.2': {
+    en: 'The protection is copied as it is at that moment: used on broken armor, the class armor keeps the reduced protection for good. Repair the armor first.',
+    'zh-Hans':
+      '防御按使用那一刻的数值固定下来：用在损坏的护甲上，做成的职业护甲会一直保持降低后的防御。损坏的护甲最好先修好再用。',
+    rules: {
+      files: [
+        'logic/items/ArmorKit.ts',
+        'logic/items/armor/ClassArmor.ts',
+        'logic/items/armor/Armor.ts',
+        'logic/items/Item.ts',
+      ],
+      digest: '6aac4a8eb8ba',
+    },
+  },
   'Bomb.1': {
     en: 'Explodes where it lands, hurting what is on that tile and the tiles around it, you included, and destroying things that burn. Those hurt and not killed are {paralysis} for {paralysisTurns} turns. Armor lowers the damage, and blocking all of it also avoids the {paralysis}. A {shopkeeper} caught in it leaves and the goods vanish.',
     'zh-Hans':

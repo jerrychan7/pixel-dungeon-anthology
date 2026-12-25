@@ -94,7 +94,36 @@ function floor(depth: number) {
         : [],
     feelings: feelings(depth),
     mobCount: boss !== null || depth === 21 || depth === 26 ? null : count,
+    respawns: level.respawner() !== null && count.max > 0,
   };
+}
+
+// 补怪的 Actor 行动一次花掉的时间。空场地的怪物上限是 0，不会真的补。
+function respawnInterval(night: boolean): number {
+  const scene = openScene();
+  Dungeon.nightMode = night;
+  const actor = scene.level.respawner();
+  if (actor === null) {
+    throw new Error('空场地没有补怪的 Actor。');
+  }
+  actor.act();
+  const time: unknown = Reflect.get(actor, 'time');
+  if (typeof time !== 'number') {
+    throw new TypeError('读不到补怪用掉的时间。');
+  }
+  return time;
+}
+
+/** 进一层时设备时间从几点起不算夜里。 */
+function nightEnds(): number {
+  for (let hour = 0; hour < 24; hour += 1) {
+    const scene = openScene({ hour });
+    DungeonSetup.switchLevel(scene.level, scene.center);
+    if (!Dungeon.nightMode) {
+      return hour;
+    }
+  }
+  throw new Error('一天里每个钟点都算夜里。');
 }
 
 // 首领层不取特点。chooseFeeling 是关卡类内部的方法，用 Reflect 调用。
@@ -616,6 +645,7 @@ export function collectLevels() {
   return {
     floors,
     variantChance: variantChance(),
+    respawn: { day: respawnInterval(false), night: respawnInterval(true), nightEnds: nightEnds() },
     secretDoor: {
       early: secretDoorChance(2),
       last: secretDoorChance(5),

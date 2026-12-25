@@ -154,6 +154,7 @@
 | 区域的介绍 | 直接读 [story-texts.ts](../../src/content/story-texts.ts)；区域的短名字是页面标签 |
 | 怪物表 | 直接读 `Bestiary.ts` |
 | 怪物数量、陷阱数量和种类权重 | 试调用 `nMobs`、`nTraps`、`trapChances` |
+| 哪些层补怪物、补怪间隔、几点以前算夜里 | 试调用换层和补怪的 Actor；写在楼层页「新怪物与夜晚」一节 |
 | 各种房间出现的比例、房间里会有什么、各层能捡到什么 | 关卡统计 |
 | 地形的名字和说明 | 直接读 `tileName`、`tileDesc` |
 

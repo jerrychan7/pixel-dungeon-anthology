@@ -1,6 +1,7 @@
 // 楼层页和房间页的新文字。句子里不写数字，数字用占位符从取数结果填。
 
 import { altarDraft } from './altar-draft';
+import { respawnDraft } from './respawn-draft';
 import type { Draft } from '../core/draft-format';
 
 export const draft = {
@@ -544,6 +545,7 @@ export const draft = {
     rules: { files: ['logic/actors/blobs/SacrificialFire.ts'], digest: 'e37c99392aae' },
   },
   ...altarDraft,
+  ...respawnDraft,
   torch: {
     en: 'A lit torch raises your view to at least {cells} tiles.',
     'zh-Hans': '点火把后视野至少有 {cells} 格。',
