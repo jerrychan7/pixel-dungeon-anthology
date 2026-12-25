@@ -1,9 +1,7 @@
 // 一种怪的招式：近身和远程攻击各做什么、掉血和死亡时有什么反应。
 
-import { t as levelText } from '@logic/levels/i18n';
 import type { JSX } from '@solidjs/web';
 import { EntryLink } from '../components/links';
-import { Names } from '../components/List';
 import { ltr, percent, span } from '../components/numbers';
 import type { PageInfo, TextValues } from '../core/page-context';
 import type { MonsterRow } from './collect';
@@ -143,29 +141,4 @@ export function rangedLines(monster: MonsterRow, ctx: PageInfo): JSX.Element[] {
       }),
     ),
   ];
-}
-
-// 电击不只来自一处，逐个列出，读者从别的页能对上。
-function electricity(ctx: PageInfo): JSX.Element {
-  return ctx.text('source.Electricity', {
-    wand: <EntryLink id="items.wands.WandOfLightning" />,
-    shock: <EntryLink id="items.weapon.enchantments.Shock" />,
-    potential: <EntryLink id="items.armor.glyphs.Potential" />,
-    trap: levelText('Level.lightningTrapName'),
-  });
-}
-
-/** 抗性、免疫里列的几种伤害来源和状态，连成一行。 */
-export function sourceNames(sources: readonly string[], ctx: PageInfo): JSX.Element {
-  const one = (source: string): JSX.Element => {
-    // 写成「某附魔的效果」，免得读成整把武器不起作用。
-    if (source.startsWith('items.weapon.enchantments.')) {
-      return ctx.text('enchantEffect', { name: <EntryLink id={source} /> });
-    }
-    if (source === 'Electricity') {
-      return electricity(ctx);
-    }
-    return source.includes('.') ? <EntryLink id={source} /> : ctx.text(`source.${source}`);
-  };
-  return <Names items={sources.map(one)} />;
 }

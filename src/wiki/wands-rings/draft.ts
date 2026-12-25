@@ -600,10 +600,6 @@ export const draft = {
     'zh-Hans': '{shopkeeper}挨到伤害或被挂上状态就会离开，能打到多个角色的法杖容易误伤。',
     rules: { files: ['logic/actors/mobs/npcs/Shopkeeper.ts'], digest: 'b61e96b4d44a' },
   },
-  oneTurn: {
-    en: '{n} turn',
-    'zh-Hans': '{n} 回合',
-  },
   effectNote: {
     en: 'A {ring} changes the strength of the wand effects, except teleportation.',
     'zh-Hans': '{ring}会让各法杖的效果变强或变弱，传送除外。',

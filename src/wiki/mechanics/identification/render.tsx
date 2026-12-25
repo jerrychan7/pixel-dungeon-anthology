@@ -1,3 +1,5 @@
+// 鉴定页：把取数结果填进两份 .md 的占位符，和 {table.名字} 换成的几张表。
+
 import { capitalizeShown } from '@shared/i18n';
 import { HeroClass } from '@logic/actors/hero/HeroClass';
 import { JournalFeature } from '@logic/Journal';

@@ -24,7 +24,6 @@ export const screenDraft = {
   'name.compass': { en: 'Compass', 'zh-Hans': '指南针' },
   'name.level': { en: 'Level', 'zh-Hans': '等级' },
   'name.experience': { en: 'Experience bar', 'zh-Hans': '经验条' },
-  'name.health': { en: 'Health bar', 'zh-Hans': '生命条' },
   'name.statusIcons': { en: 'Status icons', 'zh-Hans': '状态图标' },
   'name.depth': { en: 'Floor number', 'zh-Hans': '层数' },
   'name.keys': { en: 'Keys', 'zh-Hans': '钥匙' },

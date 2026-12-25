@@ -1,4 +1,4 @@
-// 普通怪物页。每种怪一节：图、游戏里的说明、招式、数值、出现层数、掉落。
+// 普通怪物页。每种怪一节：图、游戏里的说明、数值、招式、按层列的表、掉落。
 
 import { t } from '@logic/actors/mobs/i18n';
 import type { JSX } from '@solidjs/web';

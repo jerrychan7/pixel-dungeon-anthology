@@ -129,29 +129,6 @@ function ClassArmorAbility(props: { data: Data; heroClass: HeroClass }) {
   );
 }
 
-/** 四种职业护甲都一样的规则，整页只说一次。 */
-export function ArmorRules(props: { data: Data }) {
-  const ctx = usePage();
-  const { data } = props;
-  return (
-    <>
-      <Heading depth={1}>{ctx.text('armorShared')}</Heading>
-      <List
-        items={[
-          ctx.text('armorKit', {
-            kit: <EntryLink id="items.ArmorKit" />,
-            king: <EntryLink id="actors.mobs.King" />,
-            depth: data.kingDepth,
-          }),
-          ctx.text('healthCost', { minimum: must(data.armor[0]).minimum }),
-          ctx.text('classWorn'),
-          ctx.text('classNpc', { shopkeeper: <EntryLink id="actors.mobs.npcs.Shopkeeper" /> }),
-        ]}
-      />
-    </>
-  );
-}
-
 // 每种专精在代码里实际的效果。
 function effects(data: Data, ctx: PageInfo, way: Way): JSX.Element[] {
   const s = data.subclasses;

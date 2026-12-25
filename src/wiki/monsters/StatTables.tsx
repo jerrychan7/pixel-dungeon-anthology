@@ -1,7 +1,9 @@
 // 一种怪的数值表：固定的几项、出现层数，和随层数变的怪按层列的表。
 
+import { t as levelText } from '@logic/levels/i18n';
 import type { JSX } from '@solidjs/web';
-import { joined, marksOf } from '../components/List';
+import { EntryLink } from '../components/links';
+import { joined, marksOf, Names } from '../components/List';
 import { ltr, percent, percentRange, range, span } from '../components/numbers';
 import { Heading } from '../components/sections';
 import { Facts, Table } from '../components/Table';
@@ -9,7 +11,7 @@ import { markupOf } from '../core/markup';
 import { markupIn, type PageInfo, usePage } from '../core/page-context';
 import type { Range } from '../core/types';
 import type { Data, MonsterRow } from './collect';
-import { onlyRanged, sourceNames } from './Moves';
+import { onlyRanged } from './Moves';
 
 /** 打中概率的一个范围，两端相同时只写一个数。 */
 export function chances({ min, max }: Range): JSX.Element {
@@ -102,6 +104,31 @@ function depthColumns(monster: MonsterRow, ctx: PageInfo) {
     fixed: columns.filter(({ cell }) => same(cell)),
     moving: columns.filter(({ cell }) => !same(cell)),
   };
+}
+
+// 电击不只来自一处，逐个列出，读者从别的页能对上。
+function electricity(ctx: PageInfo): JSX.Element {
+  return ctx.text('source.Electricity', {
+    wand: <EntryLink id="items.wands.WandOfLightning" />,
+    shock: <EntryLink id="items.weapon.enchantments.Shock" />,
+    potential: <EntryLink id="items.armor.glyphs.Potential" />,
+    trap: levelText('Level.lightningTrapName'),
+  });
+}
+
+// 抗性、免疫里列的几种伤害来源和状态，连成一行。
+function sourceNames(sources: readonly string[], ctx: PageInfo): JSX.Element {
+  const one = (source: string): JSX.Element => {
+    // 写成「某附魔的效果」，免得读成整把武器不起作用。
+    if (source.startsWith('items.weapon.enchantments.')) {
+      return ctx.text('enchantEffect', { name: <EntryLink id={source} /> });
+    }
+    if (source === 'Electricity') {
+      return electricity(ctx);
+    }
+    return source.includes('.') ? <EntryLink id={source} /> : ctx.text(`source.${source}`);
+  };
+  return <Names items={sources.map(one)} />;
 }
 
 function statRows(monster: MonsterRow, ctx: PageInfo): Row[] {

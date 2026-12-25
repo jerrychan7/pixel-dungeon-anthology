@@ -73,7 +73,6 @@ export const draft = {
   share: { en: 'Share when picked at random', 'zh-Hans': '随机时抽中的比例' },
   harmsYou: { en: 'Has a cost or risk for the wearer', 'zh-Hans': '对穿戴者有代价或风险' },
   yes: { en: 'Yes', 'zh-Hans': '有' },
-  comma: { en: ', ', 'zh-Hans': '、' },
   fast: { en: ' (blinks faster)', 'zh-Hans': '（闪得更快）' },
   statuses: { en: 'Status effects:', 'zh-Hans': '相关状态：' },
   immune: { en: 'No effect on:', 'zh-Hans': '对这些无效：' },

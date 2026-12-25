@@ -11,7 +11,7 @@ import { itemOf } from '../core/game';
 import { must } from '../core/must';
 import { usePage } from '../core/page-context';
 import type { EntryId } from '../core/types';
-import { ArmorRules, ClassSection } from './ClassSection';
+import { ClassSection } from './ClassSection';
 import type { DraftKey } from './draft';
 import { anchorOfName, classTitle, type Data } from './parts';
 
@@ -138,6 +138,29 @@ function Tome(props: { data: Data }) {
       <p>{ctx.text('tomeRead', tome)}</p>
       <p>{ctx.text('tomeBadge')}</p>
       <p>{ctx.text('tomeStart', tome)}</p>
+    </>
+  );
+}
+
+// 四种职业护甲都一样的规则，整页只说一次。
+function ArmorRules(props: { data: Data }) {
+  const ctx = usePage();
+  const { data } = props;
+  return (
+    <>
+      <Heading depth={1}>{ctx.text('armorShared')}</Heading>
+      <List
+        items={[
+          ctx.text('armorKit', {
+            kit: <EntryLink id="items.ArmorKit" />,
+            king: <EntryLink id="actors.mobs.King" />,
+            depth: data.kingDepth,
+          }),
+          ctx.text('healthCost', { minimum: must(data.armor[0]).minimum }),
+          ctx.text('classWorn'),
+          ctx.text('classNpc', { shopkeeper: <EntryLink id="actors.mobs.npcs.Shopkeeper" /> }),
+        ]}
+      />
     </>
   );
 }

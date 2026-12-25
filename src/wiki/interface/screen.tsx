@@ -77,47 +77,46 @@ function parts(data: InterfaceData): Readonly<Record<PartId, (ctx: PageInfo) => 
       shown?: SpriteRef,
     ) =>
     (ctx: PageInfo): Item => ({ id, name: name(ctx), text: text(ctx), icon: shown });
-  const named = (key: string) => (ctx: PageInfo) => ctx.text(key);
+  const words = (key: string) => (ctx: PageInfo) => ctx.text(key);
   const own = (label: () => string) => (): JSX.Element => label();
-  const said = named;
   return {
-    hero: part('hero', named('name.hero'), said('part.hero'), avatar),
-    compass: part('compass', named('name.compass'), said('part.compass'), Icons.COMPASS),
-    level: part('level', named('name.level'), said('part.level')),
-    experience: part('experience', named('name.experience'), said('part.experience')),
+    hero: part('hero', words('name.hero'), words('part.hero'), avatar),
+    compass: part('compass', words('name.compass'), words('part.compass'), Icons.COMPASS),
+    level: part('level', words('name.level'), words('part.level')),
+    experience: part('experience', words('name.experience'), words('part.experience')),
     health: part(
       'health',
       own(() => hud('StatusPane.health')),
-      said('part.health'),
+      words('part.health'),
     ),
     'status-icons': part(
       'status-icons',
-      named('name.statusIcons'),
+      words('name.statusIcons'),
       (ctx) => ctx.text('part.statusIcons', { tab: windows('WndHero.buffs') }),
       data.buffSprites[String(BuffIcon.HUNGER)],
     ),
-    depth: part('depth', named('name.depth'), said('part.depth'), STATUS_GLYPHS.depth),
-    keys: part('keys', named('name.keys'), said('part.keys'), STATUS_GLYPHS.keys),
+    depth: part('depth', words('name.depth'), words('part.depth'), STATUS_GLYPHS.depth),
+    keys: part('keys', words('name.keys'), words('part.keys'), STATUS_GLYPHS.keys),
     menu: part(
       'menu',
       own(() => hud('StatusPane.menu')),
-      said('part.menu'),
+      words('part.menu'),
       MENU_SPRITE,
     ),
-    enemies: part('enemies', named('name.enemies'), said('part.enemies'), Icons.SKULL),
-    pickup: part('pickup', named('name.pickup'), said('part.pickup')),
+    enemies: part('enemies', words('name.enemies'), words('part.enemies'), Icons.SKULL),
+    pickup: part('pickup', words('name.pickup'), words('part.pickup')),
     resume: part(
       'resume',
       own(() => hud('ResumeButton.resume')),
-      said('part.resume'),
+      words('part.resume'),
       Icons.RESUME,
     ),
-    attack: part('attack', named('name.attack'), said('part.attack')),
-    messages: part('messages', named('name.messages'), said('part.messages')),
+    attack: part('attack', words('name.attack'), words('part.attack')),
+    messages: part('messages', words('name.messages'), words('part.messages')),
     wait: part(
       'wait',
       own(() => hud('Toolbar.wait')),
-      said('part.wait'),
+      words('part.wait'),
       data.tools.wait,
     ),
     search: part(
@@ -129,20 +128,25 @@ function parts(data: InterfaceData): Readonly<Record<PartId, (ctx: PageInfo) => 
     examine: part(
       'examine',
       own(() => hud('Toolbar.examine')),
-      said('part.examine'),
+      words('part.examine'),
       data.tools.examine,
     ),
-    backpack: part('backpack', named('name.backpack'), said('part.backpack'), data.tools.inventory),
+    backpack: part(
+      'backpack',
+      words('name.backpack'),
+      words('part.backpack'),
+      data.tools.inventory,
+    ),
     'second-quickslot': part(
       'second-quickslot',
-      named('name.secondQuickslot'),
-      said('part.secondQuickslot'),
+      words('name.secondQuickslot'),
+      words('part.secondQuickslot'),
       data.tools.quickslot,
     ),
     quickslot: part(
       'quickslot',
-      named('name.quickslot'),
-      said('part.quickslot'),
+      words('name.quickslot'),
+      words('part.quickslot'),
       data.tools.quickslot,
     ),
   };
