@@ -5,7 +5,15 @@ import { contentsOf } from '../core/body';
 import { createPageInfo } from '../core/page-info';
 import { textOfMarkup } from '../core/markup';
 import { openScene } from '../core/scene';
-import { cellsOf, entryOf, overviewOf, rowsOf, TEST_ATLAS, testCategory } from '../core/testing';
+import {
+  cellsOf,
+  entryOf,
+  overviewOf,
+  rowsOf,
+  NO_SHARED,
+  TEST_ATLAS,
+  testCategory,
+} from '../core/testing';
 import { collect } from './collect';
 import { equipment } from '.';
 import { MELEE_IDS, MISSILE_IDS } from './collect';
@@ -55,7 +63,7 @@ describe('武器页的总表', () => {
   const info = createPageInfo({
     language: 'en',
     page: 'weapons',
-    shared: { drops: [], found: [], foundRuns: 0, buffSources: [] },
+    shared: NO_SHARED,
     category: 'equipment',
     drafts: new Map([['equipment', draft]]),
     atlas: TEST_ATLAS,

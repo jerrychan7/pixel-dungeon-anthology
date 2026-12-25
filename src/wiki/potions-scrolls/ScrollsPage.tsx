@@ -7,7 +7,6 @@ import { EntryLink, PageLink, StatusLink } from '../components/links';
 import { EntryLinks } from '../components/List';
 import { percent, range, span } from '../components/numbers';
 import { Entry, Heading, Rules } from '../components/sections';
-import { Sprite } from '../components/Sprite';
 import { Table } from '../components/Table';
 import { must } from '../core/must';
 import { itemOf } from '../core/game';
@@ -127,11 +126,7 @@ function ScrollEntry(props: { data: Data; id: EntryId }) {
   }
   return (
     <Entry id={id}>
-      <Intro
-        picture={id === WIPE_OUT && <Sprite of={itemSprite(item.image())} name={item.name()} />}
-      >
-        {item.desc()}
-      </Intro>
+      <Intro picture={id === WIPE_OUT ? itemSprite(item.image()) : undefined}>{item.desc()}</Intro>
       <Heading>{ctx.text('reading')}</Heading>
       {write(ctx, scroll, data)}
       <Protection of={scroll} />

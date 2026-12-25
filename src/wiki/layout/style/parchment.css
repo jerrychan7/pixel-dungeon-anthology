@@ -1,0 +1,240 @@
+/*
+ * 羊皮纸：地牢的石板地上摊着一卷羊皮纸，正文是纸上的字。浅底深字，白天也好读。
+ * 卷轴的两头是原版卷轴提示框的上下两段，纸色取卷轴高光的 #e4dfc5。
+ */
+@media screen {
+  [data-look='parchment'] {
+    color-scheme: light;
+    --page: #211f1c;
+    --sheet: #e4dfc5;
+    --behind: var(--sheet);
+    --raised: #d8d0b0;
+    --slot: #4a4d44;
+    --line: #c3b78f;
+    --text: #2e2315;
+    --muted: #655233;
+    --strong: #24180c;
+    --link: #1c5470;
+    --rubric: #8a2f12;
+    --note: #f3efdc;
+    --advice: #2f5a2c;
+    --button: #8a2f12;
+    --button-text: #ffffff;
+    --focus: #1d4fa0;
+    --bar: #191714;
+    --bar-text: #e4dfc5;
+    --bar-muted: #b3a98b;
+    --menu: #2a2722;
+    --field: #2a2722;
+    --field-line: #8b8169;
+    --gap: 1rem;
+
+    /* 石板上的东西用浅字。 */
+    header,
+    .side,
+    .skip {
+      color-scheme: dark;
+      --focus: #ffffff;
+      --link: #ffffff;
+    }
+    .layout > main {
+      --px: 2px;
+      border: solid transparent;
+      border-width: calc(10 * var(--px)) calc(5 * var(--px)) calc(9 * var(--px));
+      border-image: var(--scroll) 10 5 9 / calc(10 * var(--px)) calc(5 * var(--px))
+        calc(9 * var(--px)) stretch;
+      background: var(--sheet) padding-box;
+      image-rendering: pixelated;
+      padding: 1rem 0.75rem 2rem;
+      margin-block-start: 0.75rem;
+    }
+    h1 {
+      text-align: center;
+    }
+    h2 {
+      color: var(--rubric);
+    }
+
+    /* 条目之间一行像素虚线。 */
+    section {
+      padding-block-start: 2rem;
+      margin-block-start: 2rem;
+      background: repeating-linear-gradient(90deg, var(--line) 0 6px, transparent 6px 12px) top /
+        100% 2px no-repeat;
+    }
+    section:target > h2 {
+      background: var(--raised);
+    }
+    .slot,
+    .tiles .icon {
+      box-shadow:
+        inset 2px 2px #0006,
+        inset -2px -2px #fff3;
+    }
+
+    /* 数值写成书的目录那样：名称、一串点、数。 */
+    .facts {
+      max-width: none;
+    }
+    .facts tbody {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+      gap: 0 2rem;
+    }
+    .facts tr {
+      align-items: baseline;
+      gap: 0;
+      border: 0;
+    }
+    .facts :is(th, td) {
+      padding: 0.25rem 0;
+    }
+    .facts th {
+      display: flex;
+      flex: 1;
+      align-items: baseline;
+    }
+    .facts th::after {
+      content: '';
+      flex: 1;
+      min-width: 1rem;
+      margin-inline: 0.5rem;
+      border-block-end: 2px dotted var(--line);
+    }
+    .facts td {
+      font-weight: 600;
+    }
+    .facts .long {
+      grid-column: 1 / -1;
+      justify-content: flex-start;
+    }
+    .facts .long th {
+      flex: 0 0 auto;
+    }
+    .facts .long th::after {
+      min-width: 2rem;
+    }
+    .facts .long td {
+      font-weight: normal;
+    }
+
+    thead th {
+      border-block-end: 2px solid var(--muted);
+    }
+    .scroll :is(td, tbody th) {
+      border-block-end: 0;
+    }
+    .scroll tbody tr:nth-child(even) > * {
+      background: var(--raised);
+    }
+    .scroll tbody tr:hover > * {
+      background: #cdc39c;
+    }
+    .overview tbody .sprite {
+      background-color: var(--slot);
+      box-shadow: 0 0 0 2px var(--slot);
+    }
+
+    .contents ul {
+      columns: 9.5rem;
+      display: block;
+    }
+    .contents li {
+      break-inside: avoid;
+    }
+    .contents a {
+      padding-block: 0.3rem;
+    }
+    .contents a,
+    .overview th a {
+      color: var(--strong);
+    }
+
+    /* 建议是夹在书里的一张便条。 */
+    .advice {
+      background: var(--note);
+      box-shadow: 4px 4px var(--line);
+      padding: 0.75rem 1rem;
+    }
+    .advice .kind {
+      display: flex;
+      align-items: center;
+    }
+
+    .spoiler-notice {
+      text-align: center;
+      padding-block: 1rem;
+    }
+    .spoiler-notice p {
+      margin-inline: auto;
+      justify-content: center;
+    }
+
+    .tiles {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem 0.5rem;
+    }
+    .tiles li {
+      width: 6.75rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      line-height: 1.35;
+    }
+    .tiles .icon {
+      width: 64px;
+      height: 64px;
+      background: var(--slot);
+      margin-block-end: 0.375rem;
+    }
+    .tiles li:hover .icon {
+      background: #62665b;
+    }
+    &[data-page='home'] :is(.frame, section > h2) {
+      text-align: center;
+    }
+    &[data-page='home'] .frame p {
+      margin: 0.25rem auto 0;
+    }
+    /* wiki/ 下的目录页没有纸，字直接写在石板上。 */
+    .directory {
+      --strong: #f1e5c6;
+      --link: #e4dfc5;
+      --focus: #ffffff;
+    }
+
+    /* 强制配色下不铺石板，免得字压在花纹上。 */
+    @media (forced-colors: none) {
+      body {
+        background:
+          linear-gradient(#17151199, #171511b3),
+          var(--floor-0) 0 0 / 64px var(--page);
+        image-rendering: pixelated;
+      }
+    }
+    @media (min-width: 40rem) {
+      .layout > main {
+        --px: 3px;
+        padding: 1.5rem 2.25rem 2.5rem;
+      }
+    }
+    @media (min-width: 62rem) {
+      .side :is(a, .group) {
+        padding-inline: 0.75rem;
+      }
+      .side a:hover {
+        background: #0006;
+      }
+      .side a[aria-current='page'] {
+        background: var(--sheet);
+        color: var(--strong);
+      }
+      .side a[aria-current='page'] small {
+        color: var(--muted);
+      }
+    }
+  }
+}

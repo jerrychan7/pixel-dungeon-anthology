@@ -40,7 +40,8 @@ describe('generateSite', () => {
       'Wand of Lightning',
     );
     const sheets = [...html.matchAll(/data-sheet="([^"]*)"/g)].map((match) => match[1]);
-    expect(new Set(sheets)).toEqual(new Set(['items.png', 'statue.png']));
+    // 战士站在页首画面里，不是条目的图。
+    expect(new Set(sheets)).toEqual(new Set(['items.png', 'statue.png', 'warrior.png']));
   });
 
   it('不认识的分类名抛错', () => {

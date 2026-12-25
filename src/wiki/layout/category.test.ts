@@ -6,8 +6,12 @@ import { defineCategory } from '../core/category';
 import { TOPIC_WORDS } from '../core/aliases';
 import { generateSite, type Site } from '../core/site';
 import { storedCollect, TEST_ATLAS, testCategory } from '../core/testing';
+import { elementsOf } from '../core/body';
+import { textOfMarkup } from '../core/markup';
+import { PAGES } from '../core/pages';
 import { layout } from '.';
 import { headingFont } from './fonts';
+import { LOOKS } from './looks';
 import { fold, type SearchEntry, searcher } from './search';
 import { frameLooseText, keepUnits } from './shell';
 
@@ -106,7 +110,7 @@ describe('生成出的整站', () => {
     });
 
     it('从右往左的语言在根元素上写方向，目录页列出各语言版本', () => {
-      expect(page('wiki/original/he/potions/index.html')).toContain('<html lang="he" dir="rtl">');
+      expect(page('wiki/original/he/potions/index.html')).toContain('<html lang="he" dir="rtl" ');
       expect(page('wiki/ar/index.html')).toContain(
         'hreflang="x-default" href="https://example.test/sub/wiki/"',
       );
@@ -126,8 +130,8 @@ describe('生成出的整站', () => {
     });
 
     it('标签名以数字结尾时，标签里的空格不动', () => {
-      const body = '<h2 id="a" data-sub>1 turn</h2>';
-      expect(keepUnits(body)).toBe('<h2 id="a" data-sub>1&nbsp;turn</h2>');
+      const body = '<h2 id="a" title="b">1 turn</h2>';
+      expect(keepUnits(body)).toBe('<h2 id="a" title="b">1&nbsp;turn</h2>');
     });
 
     it('页首目录列出条目和小标题，超过 12 项时先收起来', () => {
@@ -138,7 +142,7 @@ describe('生成出的整站', () => {
       expect(weapons).not.toContain('<details open>');
     });
 
-    it('条目之外的内容各自加框，条目本身和没有条目的页面不动', () => {
+    it('条目之外的内容各自包一层，条目本身和没有条目的页面不动', () => {
       const section = '<section id="a"><section></section></section>';
       expect(frameLooseText(`<p>x</p>${section} <table></table>`)).toBe(
         `<div class="frame"><p>x</p></div>${section}<div class="frame"> <table></table></div>`,
@@ -168,8 +172,8 @@ describe('生成出的整站', () => {
         'class="spoiler-notice',
         '<script>',
         'class="spoiler-content" data-nosnippet',
-        'class="contents frame"',
-        '<section id="goo">',
+        'class="contents pack"',
+        'id="goo"',
       ].map((part) => html.indexOf(part));
       expect(order).not.toContain(-1);
       expect(order).toEqual(order.toSorted((a, b) => a - b));
@@ -200,14 +204,83 @@ describe('生成出的整站', () => {
       expect(page('characters/')).not.toContain('spoiler-content');
     });
 
-    it('导航和 wiki 首页的链接上写明剧透', () => {
-      const link =
-        /href="(?:\.\.?\/)*bosses\/"[^>]*>[^<]*(<[^/a][^>]*>)?\s*<small class="spoiler-tag">剧透</g;
-      // 首页有两处导航列表和一个图标格子，别的页有两处导航列表。
-      expect(page('zh-Hans/').match(link)).toHaveLength(3);
-      expect(page('zh-Hans/potions/').match(link)).toHaveLength(2);
-      // 首领、徽章、挑战和打法里的首领、区域共五页，每页三处。
-      expect(page('zh-Hans/').match(/class="spoiler-tag"/g)).toHaveLength(15);
+    it('页面列表和 wiki 首页的链接上写明剧透', () => {
+      const marked = (path: string) =>
+        elementsOf(page(path), 'a').filter(({ inside }) => inside.includes('class="spoiler-tag">'));
+      const bosses = (path: string) =>
+        marked(path).filter(({ tag }) => /href="(\.\.?\/)*bosses\/"/.test(tag));
+      // 首页有页面列表和格子，别的页只有页面列表。
+      expect(bosses('zh-Hans/')).toHaveLength(2);
+      expect(bosses('zh-Hans/potions/')).toHaveLength(1);
+      // 首领、徽章、挑战和打法里的首领、区域共五页，每页两处。
+      expect(marked('zh-Hans/')).toHaveLength(10);
+    });
+
+    it('页首画面里只有一扇门，不画首领', () => {
+      const cast = (path: string) => {
+        const html = page(path);
+        const from = html.indexOf('<div class="cast"');
+        const inside = html.slice(from, html.indexOf('</div>', from));
+        return [...inside.matchAll(/data-sheet="([^"]*)"/g)].map((match) => match[1]);
+      };
+      expect(cast('zh-Hans/bosses/')).toEqual(['tiles0.png']);
+      expect(cast('zh-Hans/monsters/').slice(0, 2)).toEqual(['rat.png', 'rat.png']);
+      expect(cast('zh-Hans/potions/')).toEqual(['warrior.png', 'items.png']);
+    });
+  });
+
+  // 在浏览器里换外观由 scripts/wiki/looks.test.ts 查，颜色由 style/style.test.ts 查。
+  describe('三种外观', () => {
+    const page = (path: string): string =>
+      site().pages.find((one) => one.path === `${path}index.html`)?.html ?? '';
+
+    it('每一页都写着默认的外观，换外观的脚本在样式表前面', () => {
+      for (const { path, html } of site().pages) {
+        expect(html, path).toMatch(/^<!doctype html>\n<html [^>]*data-look="dungeon"/);
+        expect(html, path).toContain('<meta name="theme-color" content="#0b0c0f">');
+        const [script, style] = [
+          'data-key="pixel-dungeon-anthology:wiki-look"',
+          '"stylesheet"',
+        ].map((part) => html.indexOf(part));
+        expect(script, path).toBeGreaterThan(0);
+        expect(script, path).toBeLessThan(style ?? 0);
+      }
+    });
+
+    it('一栏三个选项，默认的那个选中；样式表里每种都有自己的一段', () => {
+      const inputs = elementsOf(page('wiki/original/zh-Hans/potions/'), 'label')
+        .map(({ inside }) => inside)
+        .filter((inside) => inside.includes('name="look"'));
+      expect(inputs.map((one) => /value="([^"]*)"/.exec(one)?.[1])).toEqual(
+        LOOKS.map(({ name }) => name),
+      );
+      expect(inputs.map((one) => one.includes(' checked'))).toEqual([true, false, false]);
+      const css = site().files.get('assets/wiki-style.css') ?? '';
+      for (const { name } of LOOKS) {
+        expect(css).toContain(`[data-look='${name}'] {`);
+        expect(css).toContain(`.thumb.${name} {`);
+      }
+    });
+
+    it('页面列表只有一份，每一页都在里面，按首页的分组排', () => {
+      const html = page('wiki/original/zh-Hans/tactics/start/');
+      const lists = elementsOf(html, 'nav').filter(({ tag }) => tag.includes('class="side"'));
+      expect(lists).toHaveLength(1);
+      const listed = elementsOf(lists[0]?.inside ?? '', 'a');
+      expect(listed).toHaveLength(
+        Object.keys(PAGES).filter((one) => !/^$|example/.test(one)).length,
+      );
+      // 组名写过一次，后面的「打法：」只给读屏器和搜索结果。
+      expect(textOfMarkup(listed.at(-4)?.inside ?? '')).toBe('打法：开头几层');
+      expect(listed.at(-4)?.inside).toContain('<span class="hidden-text">打法：</span>');
+    });
+
+    it('目录里的条目带着自己的图，有总表的页面不放', () => {
+      const contents = (path: string) =>
+        elementsOf(page(path), 'nav').find(({ tag }) => tag.includes('class="contents'))?.inside;
+      expect(contents('wiki/original/bosses/')?.match(/class="slot"/g)).toHaveLength(9);
+      expect(contents('wiki/original/weapons/')).not.toContain('class="slot"');
+      expect(contents('wiki/original/tactics/start/')).not.toContain('class="slot"');
     });
   });
 

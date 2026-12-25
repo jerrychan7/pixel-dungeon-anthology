@@ -1,38 +1,18 @@
 // 在浏览器里查含剧透的页面（首领页）：读者选“显示内容”以前，从哪里进来都看不到内容；选了以后看得到。
 // 页面用存下的取数结果生成，由本文件起的服务器发出，不需要打包。没有可用的浏览器时跳过。新写的。
 
-import { readFileSync } from 'node:fs';
-import { createServer, type ServerResponse } from 'node:http';
-import { stripTypeScriptTypes } from 'node:module';
-import { fileURLToPath } from 'node:url';
 import { type Browser, type BrowserContext, chromium, type Page } from 'playwright';
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
-import { generateSite, type Site } from '../../src/wiki/core/site.ts';
-import { storedCollect, TEST_ATLAS } from '../../src/wiki/core/testing.ts';
 import { browserUnavailable, wantsBundled } from '../lib/test-browser.ts';
-import { wikiLanguages } from './load.ts';
+import { openPage, type PageOptions, send, serveWiki, type WikiServer } from './test-server.ts';
 
-const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const BOSSES = 'wiki/original/zh-Hans/bosses/';
 const KEY = 'pixel-dungeon-anthology:original:wiki-spoiler:bosses';
 
 const unavailable = await browserUnavailable();
 
-function send(response: ServerResponse, type: string, body: string): void {
-  response.writeHead(200, {
-    'Content-Type': `${type}; charset=utf-8`,
-    'Cache-Control': 'no-store',
-  });
-  response.end(body);
-}
-
-// 浏览器脚本只去掉类型就能运行。
-function script(name: string): string {
-  return stripTypeScriptTypes(readFileSync(`${ROOT}src/wiki/layout/${name}.ts`, 'utf8'));
-}
-
 describe.skipIf(unavailable !== null)('含剧透的页面', { timeout: 120_000 }, () => {
-  let site: Site;
+  let server: WikiServer | undefined;
   let browser: Browser | undefined;
   let base = '';
   let elsewhere = '';
@@ -40,46 +20,28 @@ describe.skipIf(unavailable !== null)('含剧透的页面', { timeout: 120_000 }
   let hold: ((finish: () => void) => void) | null = null;
   const contexts: BrowserContext[] = [];
 
-  const server = createServer((request, response) => {
-    const path = decodeURIComponent(new URL(request.url ?? '/', 'http://x').pathname).slice(1);
-    const page = site.pages.find((one) => one.path === `${path}index.html`);
-    if (path === 'results') {
-      // 代替搜索引擎的结果页。
-      send(response, 'text/html', `<a href="${base}${BOSSES}#tengu">result</a>`);
-    } else if (page !== undefined && hold !== null) {
-      const cut = page.html.indexOf('</h2>', page.html.indexOf('<section id="goo">'));
-      response.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-      response.write(page.html.slice(0, cut));
-      hold(() => response.end(page.html.slice(cut)));
-    } else if (page !== undefined) {
-      send(response, 'text/html', page.html);
-    } else if (path === 'assets/wiki-client.js') {
-      send(response, 'text/javascript', script('client').replace("'./search'", "'./search.js'"));
-    } else if (path === 'assets/search.js') {
-      send(response, 'text/javascript', script('search'));
-    } else if (site.files.has(path)) {
-      const type = path.endsWith('.css') ? 'text/css' : 'application/json';
-      send(response, type, site.files.get(path) ?? '');
-    } else {
-      response.writeHead(204).end();
-    }
-  });
-
   beforeAll(async () => {
-    site = generateSite({
-      languages: await wikiLanguages(ROOT.slice(0, -1), ['en', 'zh-Hans']),
-      siteUrl: 'https://example.test/',
-      atlas: TEST_ATLAS,
-      // 只生成用得到的页面，慢的机器上也快。
+    server = await serveWiki({
       categories: ['layout', 'potions-scrolls', 'bosses-characters', 'badges'],
-      collect: storedCollect,
+      special(path, html, response) {
+        if (path === 'results') {
+          // 代替搜索引擎的结果页。
+          send(response, 'text/html', `<a href="${base}${BOSSES}#tengu">result</a>`);
+          return true;
+        }
+        if (html === undefined || hold === null) {
+          return false;
+        }
+        const cut = html.indexOf('</h2>', html.indexOf('id="goo"'));
+        response.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+        response.write(html.slice(0, cut));
+        hold(() => response.end(html.slice(cut)));
+        return true;
+      },
     });
-    await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
-    const address = server.address();
-    if (address === null || typeof address === 'string') throw new Error('服务器没有端口。');
-    base = `http://127.0.0.1:${address.port}/`;
+    ({ base } = server);
     // 换一个主机名就是另一个网站。
-    elsewhere = `http://localhost:${address.port}/results`;
+    elsewhere = `http://localhost:${server.port}/results`;
     browser = await chromium.launch({ channel: wantsBundled() ? 'chromium' : 'chrome' });
   }, 300_000);
 
@@ -90,41 +52,10 @@ describe.skipIf(unavailable !== null)('含剧透的页面', { timeout: 120_000 }
 
   afterAll(async () => {
     await browser?.close();
-    server.closeAllConnections();
-    server.close();
+    server?.close();
   });
 
-  async function open(
-    options: { javaScript?: boolean; blocked?: boolean; noNavigation?: boolean } = {},
-  ): Promise<Page> {
-    if (browser === undefined) throw new Error('浏览器没有启动。');
-    const context = await browser.newContext({
-      javaScriptEnabled: options.javaScript !== false,
-      viewport: { width: 390, height: 844 },
-    });
-    contexts.push(context);
-    if (options.blocked === true) {
-      await context.addInitScript(() => {
-        Object.defineProperty(window, 'localStorage', {
-          get() {
-            throw new DOMException('blocked', 'SecurityError');
-          },
-        });
-      });
-    }
-    if (options.noNavigation === true) {
-      // 没有 Navigation API 的浏览器。
-      await context.addInitScript(() => {
-        Object.defineProperty(window, 'navigation', { value: undefined });
-      });
-    }
-    const page = await context.newPage();
-    page.setDefaultTimeout(30_000);
-    page.on('pageerror', (error) => {
-      throw error;
-    });
-    return page;
-  }
+  const open = (options?: PageOptions): Promise<Page> => openPage(browser, contexts, options);
 
   /** 目录和每个条目是不是都看得到。一部分看得到、一部分看不到时抛错。 */
   async function shown(page: Page): Promise<boolean> {
@@ -153,8 +84,8 @@ describe.skipIf(unavailable !== null)('含剧透的页面', { timeout: 120_000 }
     await expectNotice(page);
 
     await page.goto(`${base}wiki/original/zh-Hans/potions/`);
-    await page.locator('.pages-menu summary').click();
-    await page.locator('.pages-menu a', { hasText: '首领' }).click();
+    await page.getByRole('button', { name: '全部页面' }).click();
+    await page.locator('.side a[href="../bosses/"]').click();
     await page.waitForURL(`${base}${BOSSES}`);
     await expectNotice(page);
 
@@ -299,8 +230,10 @@ describe.skipIf(unavailable !== null)('含剧透的页面', { timeout: 120_000 }
     await expect
       .poll(() => page.evaluate(() => document.activeElement?.className))
       .toBe('spoiler-show');
+    // 页首有一行一直停在顶上，提示停在它下面。
     const top = (await page.locator('.spoiler-notice').boundingBox())?.y ?? -1;
-    expect(Math.abs(top)).toBeLessThan(10);
+    expect(top).toBeGreaterThanOrEqual(0);
+    expect(top).toBeLessThan(100);
   });
 
   /** 在新标签页里打开首领页：没有上一页。直接用 newPage 开的页面前面还有一条空白页的记录。 */

@@ -31,6 +31,11 @@ export function itemSprite(image: number, sheet = 'items.png'): SpriteRef {
   };
 }
 
+/** 第一个区域的地形图里的第几格。 */
+export function tileSprite(index: number): SpriteRef {
+  return itemSprite(index, 'tiles0.png');
+}
+
 /** 徽章图，image 是 Badge.image() 的值。 */
 export function badgeSprite(image: number): SpriteRef {
   return itemSprite(image, 'badges.png');

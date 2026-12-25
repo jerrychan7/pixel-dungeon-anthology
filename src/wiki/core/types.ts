@@ -3,6 +3,7 @@
 
 import type { ItemCategory } from '@content/ItemCategory';
 import type { RoomType } from '@logic/levels/RoomType';
+import type { PageId } from './pages';
 
 /**
  * 一个条目的编号。类的条目用类表里的编号（例如 'items.potions.PotionOfHealing'），
@@ -141,4 +142,6 @@ export interface SharedData {
   /** found 是由多少局抽样得到的，还没有统计时是 0。 */
   readonly foundRuns: number;
   readonly buffSources: readonly BuffSource[];
+  /** 各页用哪个图代表。 */
+  readonly pageIcons: Readonly<Partial<Record<PageId, SpriteRef>>>;
 }

@@ -14,23 +14,7 @@ import { usePage } from '../core/page-context';
 import type { PageId } from '../core/pages';
 import { badgeSprite, heroSprite, itemSprite, mobSprite } from '../core/png';
 import type { SpriteRef } from '../core/types';
-import type { draft } from './draft';
-
-const GROUPS: readonly (readonly [keyof typeof draft, readonly PageId[]])[] = [
-  ['groupInterface', ['interface/screen', 'interface/controls', 'interface/windows']],
-  [
-    'groupItems',
-    ['weapons', 'armor', 'potions', 'scrolls', 'wands', 'rings', 'food', 'other-items'],
-  ],
-  ['groupCreatures', ['heroes', 'monsters', 'bosses', 'characters', 'effects', 'enchantments']],
-  ['groupDungeon', ['floors', 'rooms']],
-  ['groupRecords', ['badges', 'challenges']],
-  [
-    'groupRules',
-    ['mechanics/combat', 'mechanics/hunger', 'mechanics/levelling', 'mechanics/identification'],
-  ],
-  ['groupTactics', ['tactics/start', 'tactics/regions', 'tactics/bosses', 'tactics/classes']],
-];
+import { GROUPS } from './groups';
 
 const item = (id: string): SpriteRef => itemSprite(itemOf(id).image());
 
@@ -51,6 +35,7 @@ const tile = (sheet: string, column: number, size: number): SpriteRef => ({
   height: size,
 });
 
+/** 各页用哪个图代表。首页的格子、页面列表和页首画面都用它。 */
 export function collect(): Partial<Record<PageId, SpriteRef>> {
   return {
     'interface/screen': TOOLBAR_SPRITES.examine,
@@ -115,7 +100,7 @@ function Tile(props: { page: PageId; icon: SpriteRef | undefined; count: number 
   );
 }
 
-export function Home(props: { icons: ReturnType<typeof collect> }) {
+export function Home() {
   const ctx = usePage();
   const counts = new Map<PageId, number>();
   for (const [page] of Object.values(ANCHORS)) {
@@ -129,7 +114,7 @@ export function Home(props: { icons: ReturnType<typeof collect> }) {
         <Section title={ctx.text(name)}>
           <ul class="tiles">
             {pages.map((page) => (
-              <Tile page={page} icon={props.icons[page]} count={counts.get(page)} />
+              <Tile page={page} icon={ctx.shared.pageIcons[page]} count={counts.get(page)} />
             ))}
           </ul>
         </Section>

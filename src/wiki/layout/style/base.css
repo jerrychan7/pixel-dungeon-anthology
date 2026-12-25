@@ -1,0 +1,1054 @@
+/*
+ * 三种样子共用的样式：尺寸、排列、表格、菜单和搜索框。颜色只写变量，这里的值是默认的走进地牢，
+ * night.css 和 parchment.css 换掉它们。打印和认不出嵌套写法的旧浏览器只用这一份。
+ * 方向只用逻辑属性，从右往左的语言不另写。
+ */
+:root {
+  color-scheme: dark;
+  --page: #121418;
+  --sheet: #1b1e24;
+  --raised: #252932;
+  --slot: #2b303a;
+  --line: #333844;
+  --text: #d6d8dc;
+  --muted: #a0a5b0;
+  --strong: #ffffff;
+  --link: #a9cc8b;
+  --advice: #a9cc8b;
+  --button: #a9cc8b;
+  --button-text: #121418;
+  --focus: #ffffff;
+  /* 页首、菜单和页面列表。 */
+  --bar: #0b0c0f;
+  --bar-text: #e3e5e9;
+  --bar-muted: #a0a5b0;
+  --menu: #1b1e24;
+  --field: #1b1e24;
+  --field-line: #717784;
+  /* 宽屏时页面列表、间隔、正文各多宽。 */
+  --nav: 12rem;
+  --gap: 2rem;
+  --main: 52rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  /* 页首有一行一直停在顶上，跳到锚点时让出它的高度。 */
+  scroll-padding-block-start: 4.25rem;
+}
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font:
+    1rem/1.65 system-ui,
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+/* 正文里的链接带一条淡的下划线。列表、目录和表里第一列的名字本来就看得出能点，不画线。 */
+a {
+  color: var(--link);
+  text-decoration: underline 1px color-mix(in srgb, currentColor 45%, transparent);
+  text-underline-offset: 0.2em;
+}
+a:hover {
+  text-decoration-color: currentColor;
+}
+:is(nav, .languages, .crumbs, .tiles, .results) a,
+.overview th a {
+  text-decoration: none;
+}
+:is(nav, .languages, .crumbs, .tiles) a:hover,
+.overview th a:hover {
+  text-decoration: underline;
+}
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+bdi {
+  white-space: nowrap;
+}
+/* 两个百分数连成的范围整个从左往右排，放不下时可以在中间换行。 */
+bdi.wraps {
+  white-space: normal;
+}
+img {
+  max-width: 100%;
+}
+
+/* 上下间隔只写在上边，条目排成网格时间隔不会加倍。 */
+p,
+ul,
+ol,
+dl {
+  margin-block: 0.75rem 0;
+}
+p {
+  text-wrap: pretty;
+}
+ul,
+ol {
+  padding-inline-start: 1.25rem;
+}
+main li {
+  margin-block: 0.3rem;
+}
+main li::marker {
+  color: var(--muted);
+}
+main :is(p, li) {
+  max-width: 42rem;
+}
+/* 草稿阶段别的语言页面里夹着英文：每段按它自己的文字决定方向，句号才不会跑到前面。 */
+main :is(p, li),
+footer p {
+  unicode-bidi: plaintext;
+}
+li:target {
+  outline: 2px solid var(--link);
+  outline-offset: 4px;
+}
+dt {
+  font-weight: 600;
+  color: var(--strong);
+}
+dd {
+  margin: 0 0 0.75rem;
+}
+
+/*
+ * 像素字体只在整数倍时清楚：页名三倍，条目名两倍。更小的标题改用正文字体，靠粗细和颜色分级。
+ * 字体里带着一圈黑边，在深底上发糊，在羊皮纸上糊成一团，用 --plain 换成透明的（见 index.ts）。
+ */
+h1,
+h2 {
+  font-family: var(--title-font, system-ui), system-ui, sans-serif;
+  font-weight: normal;
+  font-synthesis: none;
+  font-palette: --plain;
+  color: var(--strong);
+  line-height: 1.3;
+  text-wrap: balance;
+  hyphens: auto;
+  margin: 0;
+}
+h1 {
+  font-size: calc(var(--title-size, 12px) * 3);
+}
+h2 {
+  font-size: calc(var(--title-size, 12px) * 2);
+}
+main h2 {
+  margin-block-start: 2.75rem;
+}
+:is(section, .frame, .body) > h2:first-child {
+  margin-block-start: 0;
+}
+h3,
+h4,
+h5,
+h6 {
+  font-size: 1rem;
+  line-height: 1.4;
+  margin-block: 1.5rem 0;
+  color: var(--strong);
+}
+h4,
+h5,
+h6 {
+  color: var(--muted);
+}
+:is(h3, h4, h5, h6) + * {
+  margin-block-start: 0.375rem;
+}
+
+.sprite {
+  display: inline-block;
+  flex: none;
+  vertical-align: middle;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+}
+/* 只有走进地牢显示的装饰：页首画面里的东西、页面列表和目录里的小图。 */
+.mini,
+.logo,
+.cast,
+.contents .slot {
+  display: none;
+}
+
+/* 条目：图在名字左边，其余依次排在下面。 */
+section {
+  margin-block-start: 2.5rem;
+}
+.slot {
+  display: grid;
+  place-content: center;
+  flex: none;
+  min-width: 48px;
+  min-height: 48px;
+  background: var(--slot);
+  image-rendering: pixelated;
+}
+section:has(> .slot) {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 0.875rem;
+}
+section:has(> .slot) > :where(:not(.slot)) {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+section > .slot {
+  grid-area: 1 / 1;
+}
+section:has(> .slot) > h2 {
+  grid-area: 1 / 2;
+  align-self: center;
+}
+
+.scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  margin-block: 1rem 0;
+}
+/* 汉字只在空格和标点处断行，「每次减伤」这类短句才不会被挤成一两个字一行。 */
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow-wrap: normal;
+  word-break: keep-all;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.45;
+}
+th,
+td {
+  text-align: start;
+  vertical-align: top;
+  padding: 0.45rem 0.5rem;
+  border-block-end: 1px solid var(--line);
+}
+th {
+  font-weight: normal;
+}
+thead th {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  vertical-align: bottom;
+}
+.scroll td {
+  min-width: 2.75rem;
+}
+.scroll table {
+  min-width: min(100%, 26rem);
+}
+/* 第一列是等级、层数或名字：横向滚动时留在原处。--behind 是表后面的底色。 */
+.scroll tr > :first-child {
+  position: sticky;
+  inset-inline-start: 0;
+  background: var(--behind, var(--page));
+}
+caption {
+  text-align: start;
+  color: var(--muted);
+  font-size: 0.875rem;
+  padding-block: 0.25rem 0.5rem;
+}
+tr:has(.sprite) > * {
+  vertical-align: middle;
+}
+td > h3 {
+  margin: 0;
+}
+.scroll tbody tr:hover > * {
+  background-color: var(--raised);
+}
+
+/* 条目的几项数值：一行一项，名称在前。 */
+.facts {
+  display: block;
+  max-width: 26rem;
+  margin-block: 1rem 0;
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+.facts tbody {
+  display: block;
+}
+.facts tr {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  border-block-end: 1px solid var(--line);
+}
+.facts :is(th, td) {
+  padding: 0.375rem 0;
+  border: 0;
+}
+.facts th {
+  color: var(--muted);
+}
+
+/* 一页开头的总表。它列了全部条目，页首目录不再显示。 */
+main:has(.overview) .contents {
+  display: none;
+}
+.overview table {
+  width: 100%;
+}
+.overview .scroll {
+  margin-block: 0.5rem 1.5rem;
+}
+.overview caption small {
+  display: block;
+}
+.overview :is(th, td) {
+  padding-inline: 0.125rem 0.25rem;
+  vertical-align: middle;
+}
+/* 表头在窄屏上分几行写，单词放不下时才从中间断开，320 像素宽时整张表不用横向滚动。 */
+.overview thead th {
+  font-size: 0.6875rem;
+  line-height: 1.25;
+  word-break: normal;
+  overflow-wrap: break-word;
+  hyphens: auto;
+  vertical-align: bottom;
+}
+.overview td {
+  min-width: 0;
+  font-size: 0.875rem;
+}
+.overview tbody th {
+  min-width: 4.75em;
+  hyphens: auto;
+}
+.overview tbody th a {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.overview small {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+.overview th[scope='rowgroup'] {
+  min-width: 0;
+  color: var(--muted);
+  padding-block-start: 1.25rem;
+}
+.overview .wide {
+  display: none;
+}
+@media (min-width: 22.5rem) {
+  /* 箭头和它后面的数在 360 像素宽起不分两行；更窄时放不下，允许分开。 */
+  .overview bdi.arrow {
+    white-space: nowrap;
+  }
+  /* 图的宽度不一，放在同样宽的一栏里居中，名字才对得齐。 */
+  .overview tbody th a {
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    align-items: center;
+    gap: 0.375rem;
+  }
+  .overview tbody th .sprite {
+    justify-self: center;
+  }
+}
+@media (min-width: 40rem) {
+  .overview .wide {
+    display: table-cell;
+  }
+  .overview :is(th, td) {
+    padding-inline: 0.5rem;
+  }
+  .overview thead th {
+    font-size: 0.8125rem;
+  }
+  .overview td {
+    font-size: 0.9375rem;
+  }
+}
+
+summary {
+  cursor: pointer;
+}
+:is(.contents, .rules) summary,
+.overview > summary {
+  color: var(--muted);
+  padding-block: 0.375rem;
+}
+.contents,
+.overview {
+  margin-block-end: 1.5rem;
+}
+.contents ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+}
+.contents li {
+  margin: 0;
+}
+.contents a {
+  display: block;
+  padding-block: 0.375rem;
+}
+.contents a,
+.overview th a {
+  color: var(--text);
+}
+
+.skip {
+  position: absolute;
+  inset-block-start: -10rem;
+}
+.skip:focus {
+  position: static;
+  display: inline-block;
+  margin: 8px;
+}
+.hidden-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* 页首。窄屏上第一行随页面滚走，页面列表、搜索框、外观和语言这一行留在顶上。 */
+header {
+  position: sticky;
+  inset-block-start: -2.5rem;
+  z-index: 5;
+  background: var(--bar);
+  color: var(--bar-text);
+  padding-inline: 1rem;
+}
+/*
+ * html 的 scroll-padding 把顶上这一行算作看不见的地方，焦点移到这一行时浏览器会去滚动页面，正在看的内容
+ * 就走了。把这几样东西算作在它下面。
+ */
+header :is(a, button, input) {
+  scroll-margin-block: -4.25rem 4.25rem;
+}
+/* 用键盘走到第一行的链接时，整个页首都显示出来。 */
+header:has(.crumbs :focus-visible) {
+  inset-block-start: 0;
+}
+.crumbs {
+  display: flex;
+  align-items: center;
+  height: 2.5rem;
+  margin: 0;
+  white-space: nowrap;
+}
+.crumbs a {
+  padding-block: 0.375rem;
+  color: var(--bar-muted);
+}
+.crumbs .brand {
+  color: var(--bar-text);
+}
+.crumbs .brand::before {
+  content: '/';
+  color: var(--bar-muted);
+  margin-inline: 0.5rem;
+}
+.tools {
+  display: flex;
+  align-items: center;
+  height: 3.25rem;
+  margin-inline: -0.625rem;
+}
+.tool {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  font: inherit;
+  color: var(--bar-text);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.tool:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+/* 窄屏只显示图标，字留给读屏器。 */
+.tools .label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.pages-button {
+  margin-inline-end: auto;
+}
+/* 没有脚本时换不了样子。 */
+:root:not([data-switchable]) .look-button {
+  display: none;
+}
+
+/* 语言和外观的一栏，窄屏时从屏幕底边出来。打开、点别处收起和 Esc 由浏览器做。 */
+.sheet:popover-open {
+  position: fixed;
+  inset: auto 0 0;
+  width: auto;
+  max-width: none;
+  max-height: 80vh;
+  margin: 0;
+  padding: 1rem 1rem 1.5rem;
+  border: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--menu);
+  color: var(--bar-text);
+  box-shadow: 0 0 2rem #000c;
+}
+:is(#page-list, #language-list)::backdrop {
+  background: #0009;
+}
+.groups,
+.groups ul,
+.languages,
+.results,
+.tiles {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.groups > li {
+  margin-block-end: 0.75rem;
+}
+.group {
+  display: block;
+  color: var(--bar-muted);
+  font-size: 0.8125rem;
+  padding-block: 0.25rem;
+}
+:is(.groups, .languages) a {
+  display: block;
+  color: var(--bar-text);
+  padding-block: 0.375rem;
+}
+.languages {
+  columns: 9rem;
+  column-gap: 1rem;
+}
+.languages li {
+  break-inside: avoid;
+}
+:is(.groups, .languages) a[aria-current='page'] {
+  color: var(--link);
+}
+.spoiler-tag {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+nav .spoiler-tag {
+  color: var(--bar-muted);
+}
+/* 页面列表只写了一份：窄屏时从旁边出来，宽屏时停在左边。 */
+.side {
+  color: var(--bar-text);
+}
+.side:popover-open {
+  position: fixed;
+  inset-block: 0;
+  inset-inline: 0 auto;
+  width: min(20rem, 86vw);
+  height: auto;
+  max-height: none;
+  margin: 0;
+  padding: 1rem 1.25rem 2rem;
+  border: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--menu);
+}
+
+search {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  margin-inline: 0.25rem;
+}
+search input {
+  width: 100%;
+  height: 2.25rem;
+  font: inherit;
+  padding: 0 0.75rem;
+  color: var(--bar-text);
+  background: var(--field);
+  border: 1px solid var(--field-line);
+  border-radius: 0;
+}
+search input::placeholder {
+  color: var(--bar-muted);
+  opacity: 1;
+}
+.panel {
+  position: absolute;
+  inset-block-start: calc(100% + 0.375rem);
+  inset-inline: 0;
+  z-index: 3;
+  max-height: 60vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--menu);
+  box-shadow: 0 1rem 1rem #0008;
+}
+.panel[data-closed] {
+  visibility: hidden;
+}
+.panel p {
+  margin: 0;
+  color: var(--bar-muted);
+  font-size: 0.8125rem;
+}
+.panel p:not(:empty) {
+  padding: 0.5rem 0.75rem 0;
+}
+.results a {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  color: var(--bar-text);
+}
+.results b {
+  display: block;
+  font-weight: normal;
+}
+.results small {
+  display: inline-block;
+  color: var(--bar-muted);
+  margin-inline-end: 0.75em;
+}
+
+.layout > main {
+  padding: 1rem 1rem 3rem;
+}
+.scene {
+  margin-block-end: 1.25rem;
+}
+footer {
+  color: var(--bar-muted);
+  font-size: 0.8125rem;
+  padding: 1rem;
+}
+footer a {
+  display: inline-block;
+  padding-block: 0.5rem;
+  margin-inline-end: 1rem;
+  color: inherit;
+}
+.top {
+  position: fixed;
+  inset-block-end: 1rem;
+  inset-inline-end: 1rem;
+  z-index: 2;
+  /* 字号放大时不跟着变大，免得盖住正文。 */
+  width: 44px;
+  height: 44px;
+  font-size: 20px;
+  display: grid;
+  place-content: center;
+  text-decoration: none;
+  background: var(--menu);
+  color: var(--bar-text);
+}
+/* 在页首时不显示，滚下去以后才出现。认不出滚动时间线的浏览器一直显示。 */
+@supports (animation-timeline: scroll()) {
+  .top {
+    opacity: 0;
+    visibility: hidden;
+    animation: appear linear both;
+    animation-timeline: scroll();
+    animation-range: 40vh 80vh;
+  }
+  @keyframes appear {
+    from {
+      opacity: 0;
+      visibility: hidden;
+    }
+    to {
+      opacity: 1;
+      visibility: visible;
+    }
+  }
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
+  gap: 0.5rem;
+  margin-block-start: 0.875rem;
+}
+.tiles li {
+  position: relative;
+  max-width: none;
+  margin: 0;
+  hyphens: auto;
+}
+.tiles .icon {
+  display: grid;
+  place-content: center;
+  flex: none;
+}
+.tiles a {
+  color: var(--strong);
+}
+.tiles a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.tiles li:has(a:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
+}
+.tiles a:focus-visible {
+  outline: none;
+}
+.tiles small {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+/* 打法页的规则和建议。 */
+.kind {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.kind .sprite {
+  margin-inline-end: 0.5rem;
+}
+.fact {
+  margin-block-start: 0.75rem;
+}
+.fact .kind {
+  color: var(--muted);
+}
+.advice {
+  margin-block-start: 1.25rem;
+}
+.advice .kind {
+  color: var(--advice);
+}
+:is(.fact, .advice) .kind + * {
+  margin-block-start: 0.25rem;
+}
+
+/* 含剧透的页面。哪一块显示由 spoiler.tsx 写在页面里的样式决定。 */
+.spoiler label,
+.spoiler button.spoiler-show {
+  font: inherit;
+  font-weight: 600;
+  padding: 0.625rem 1.5rem;
+  border: 0;
+  background: var(--button);
+  color: var(--button-text);
+  cursor: pointer;
+}
+.spoiler-check:focus-visible ~ .spoiler-notice label {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.spoiler-choices {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+.spoiler-back {
+  padding-block: 0.5rem;
+}
+.spoiler-remember {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.spoiler button.spoiler-again {
+  font: inherit;
+  font-size: 0.8125rem;
+  padding: 0.25rem 0;
+  margin-block-end: 0.75rem;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  text-decoration: underline 1px;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+.door {
+  display: block;
+}
+
+/* 讲界面的几页：编号方块压在截图上，图按整数倍放大；编号方块的位置是图里的坐标。 */
+.screen {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-block-start: 1rem;
+}
+.screen > ol {
+  margin: 0;
+}
+.shot {
+  --s: 2px;
+  position: relative;
+  flex: none;
+  align-self: center;
+  width: calc(var(--w) * var(--s));
+  padding-block: calc(var(--strip) * var(--s));
+}
+.shot img {
+  display: block;
+  width: 100%;
+  height: calc(var(--h) * var(--s));
+  image-rendering: pixelated;
+}
+.shot span {
+  position: absolute;
+  left: calc(var(--x) * var(--s));
+  top: calc((var(--strip) + var(--y)) * var(--s));
+  width: calc(var(--badge) * var(--s));
+  height: calc(var(--badge) * var(--s));
+  translate: -50% -50%;
+  display: grid;
+  place-content: center;
+  font:
+    bold calc(var(--badge) * var(--s) * 0.65) / 1 system-ui,
+    sans-serif;
+}
+.shot span,
+.slot-example b {
+  background: var(--button);
+  color: var(--button-text);
+}
+.mark {
+  display: inline-block;
+  vertical-align: middle;
+  margin-inline-end: 0.4em;
+}
+.swatch,
+.swatch-health,
+.swatch-searched {
+  width: 1em;
+  height: 1em;
+  border: 1px solid var(--muted);
+}
+.swatch-health {
+  height: 0.5em;
+  background: linear-gradient(to right, #00ee00 60%, #cc0000 60%);
+}
+.swatch-searched {
+  background: #55aaff;
+}
+.samples {
+  list-style: none;
+  padding: 0;
+}
+.said {
+  display: inline-block;
+  background: #000;
+  padding-inline: 0.4em;
+}
+.slot-example {
+  position: relative;
+  display: grid;
+  place-content: center;
+  width: 8rem;
+  height: 8rem;
+  margin-block: 1rem;
+  background: #4a4d44;
+}
+.slot-example b {
+  position: absolute;
+  width: 1.5rem;
+  text-align: center;
+}
+.slot-example b:nth-of-type(-n + 2) {
+  inset-block-start: 0;
+}
+.slot-example b:nth-of-type(n + 3) {
+  inset-block-end: 0;
+}
+.slot-example b:nth-of-type(3n + 1) {
+  inset-inline-start: 0;
+}
+.slot-example b:nth-of-type(2),
+.slot-example b:nth-of-type(3) {
+  inset-inline-end: 0;
+}
+
+/* wiki/ 下的目录页。 */
+.directory {
+  max-width: 32rem;
+  margin-inline: auto;
+  padding: 2rem 1rem;
+}
+
+@media (min-width: 40rem) {
+  .tools {
+    gap: 1rem;
+    margin-inline: 0;
+  }
+  .tools .label {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+  }
+  search {
+    margin: 0;
+  }
+}
+@media (min-width: 62rem) {
+  .layout {
+    --wide: calc(var(--nav) + var(--gap) + var(--main));
+    /* 内容两边空出多少。 */
+    --side-space: max(1.5rem, calc(50% - var(--wide) / 2));
+    display: grid;
+    grid-template-columns:
+      [full-start] minmax(1.5rem, 1fr) [nav-start] var(--nav) [nav-end] var(--gap)
+      [main-start] minmax(0, var(--main)) [main-end] minmax(1.5rem, 1fr) [full-end];
+  }
+  .layout > :is(header, footer) {
+    grid-column: full;
+    padding-inline: var(--side-space);
+  }
+  header {
+    inset-block-start: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 3.5rem;
+  }
+  .tools {
+    flex: 0 1 38rem;
+  }
+  .pages-button {
+    display: none;
+  }
+  .sheet:popover-open {
+    inset-block: 3.5rem auto;
+    inset-inline: auto var(--side-space);
+    padding: 1rem 1.5rem;
+  }
+  #language-list {
+    width: 34rem;
+  }
+  #language-list::backdrop {
+    background: none;
+  }
+  .languages {
+    columns: 3;
+  }
+  .side {
+    grid-area: 2 / nav;
+    display: block;
+    position: sticky;
+    inset: 3.5rem auto auto;
+    align-self: start;
+    width: auto;
+    height: auto;
+    max-height: calc(100vh - 3.5rem);
+    margin: 0;
+    padding: 1.5rem 0 2rem;
+    border: 0;
+    background: none;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+  }
+  .side a {
+    padding-block: 0.2rem;
+  }
+  .layout > main {
+    grid-area: 2 / main;
+    min-width: 0;
+    padding: 1.5rem 0 4rem;
+  }
+  .screen {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+  .screen > .shot {
+    position: sticky;
+    inset-block-start: 5rem;
+    align-self: flex-start;
+  }
+}
+
+/* 强制配色去掉底色和阴影，靠底色分开的几块另画边线。 */
+@media (forced-colors: active) {
+  .slot,
+  .top,
+  .sheet,
+  .side:popover-open,
+  .panel:not([data-closed]),
+  .advice,
+  .tiles li {
+    border: 1px solid;
+  }
+  [aria-current='page'] {
+    outline: 1px solid;
+  }
+}
+
+@media print {
+  :root {
+    color-scheme: light;
+    --page: #ffffff;
+    --raised: #ffffff;
+    --slot: #ffffff;
+    --line: #999999;
+    --text: #000000;
+    --muted: #333333;
+    --strong: #000000;
+    --link: #000000;
+    --advice: #000000;
+    --bar-muted: #333333;
+  }
+  header,
+  .side,
+  .top,
+  .skip,
+  .door,
+  main .contents {
+    display: none;
+  }
+  .layout,
+  .layout > main {
+    display: block;
+    padding: 0;
+  }
+  .scroll {
+    overflow: visible;
+  }
+  .scroll tr > :first-child {
+    position: static;
+  }
+  section {
+    break-inside: avoid-page;
+  }
+}

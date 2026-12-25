@@ -1,3 +1,4 @@
+import type { JSX } from '@solidjs/web';
 import { describe, expect, it } from 'vitest';
 import { Intro, ItemIntro, MobIntro } from '../components/Intro';
 import { EntryLink, PageLink, StatusLink } from '../components/links';
@@ -13,8 +14,8 @@ import {
   Turns,
   wholePercent,
 } from '../components/numbers';
-import { Entry, Heading, Rules } from '../components/sections';
-import { Sprite } from '../components/Sprite';
+import { Entry, Heading, Rules, Section } from '../components/sections';
+import { mobPicture, Sprite } from '../components/Sprite';
 import { Facts, Table } from '../components/Table';
 import { checkBody, contentsOf, emphasize, listedOf } from './body';
 import { common } from './draft';
@@ -29,14 +30,14 @@ import { createPageInfo, type PageOptions } from './page-info';
 import { pageLanguage, pagePath, relativeUrl } from './pages';
 import { sharedProblems } from './shared-check';
 import { openScene } from './scene';
-import { TEST_ATLAS } from './testing';
+import { NO_SHARED, TEST_ATLAS } from './testing';
 
 const options = (language: 'en' | 'ar' | 'zh-Hans' | 'zh-Hant' | 'ja'): PageOptions => {
   openScene();
   return {
     language,
     page: 'potions',
-    shared: { drops: [], found: [], foundRuns: 0, buffSources: [] },
+    shared: NO_SHARED,
     category: 'potions-scrolls',
     drafts: new Map(),
     atlas: TEST_ATLAS,
@@ -104,13 +105,18 @@ describe('组件变成 HTML', () => {
     expect(markupOf(() => percent(0.0001))).toBe('<bdi dir="ltr">&lt;0.1%</bdi>');
   });
 
-  it('有表头的表格和没有表头的几项数值', () => {
+  it('有表头的表格和没有表头的几项数值，写出来太长的值自己占一行', () => {
     expect(markupOf(() => <Table head={['a']} rows={[['b']]} />)).toBe(
       '<div class="scroll"><table><thead><tr><th>a</th></tr></thead><tbody><tr><td>b</td></tr></tbody></table></div>',
     );
-    expect(markupOf(() => <Facts rows={[['a', 1]]} />)).toBe(
-      '<div class="scroll"><table><tbody><tr><td>a</td><td>1</td></tr></tbody></table></div>',
+    const facts = (value: JSX.Element) => markupOf(() => <Facts rows={[['a', value]]} />);
+    expect(facts(1)).toBe(
+      '<table class="facts"><tbody><tr><th scope="row">a</th><td>1</td></tr></tbody></table>',
     );
+    // 汉字算两个字母宽，标签不算。
+    expect(facts('x'.repeat(28))).not.toContain('class="long"');
+    expect(facts(<b>{'字'.repeat(14)}</b>)).not.toContain('class="long"');
+    expect(facts('字'.repeat(15))).toContain('<tr class="long">');
   });
 });
 
@@ -155,15 +161,36 @@ describe('几个分类都用的写法', () => {
     expect(floorSpans([])).toEqual([]);
   });
 
-  it('条目开头：图在前，说明在后，说明可以换', () => {
+  it('条目开头：图在前，说明在后，说明可以换；标题已经写着名字，图对读屏器隐藏', () => {
     const potion = english(() => <ItemIntro id="items.potions.PotionOfMight" />);
     expect(potion).toMatch(
-      /^<span class="sprite"[^>]*aria-label="Potion of Might"[^>]*><\/span><p>/,
+      /^<span class="slot"><span class="sprite"[^>]*aria-hidden="true"[^>]*><\/span><\/span><p class="about">/,
     );
     const rat = english(() => <MobIntro id="actors.mobs.Rat">x</MobIntro>);
-    expect(rat).toMatch(/data-sheet="rat.png".*<\/span><p>x<\/p>$/);
-    expect(english(() => <Intro>x</Intro>)).toBe('<p>x</p>');
+    expect(rat).toMatch(/data-sheet="rat.png".*<\/span><p class="about">x<\/p>$/);
+    expect(english(() => <Intro>x</Intro>)).toBe('<p class="about">x</p>');
     expect(() => english(() => <MobIntro id="items.potions.PotionOfMight" />)).toThrow('不是怪物');
+  });
+
+  it('条目和带锚点的一节的图记在它的锚点下，页首目录和页首画面用它', () => {
+    const page = createPageInfo(options('en'));
+    const rat = mobPicture('actors.mobs.Rat');
+    markupIn(page, () => (
+      <>
+        <Entry id="items.potions.PotionOfMight">
+          <Intro picture={rat} />
+        </Entry>
+        <Section anchor="some-part" title="x">
+          <Intro picture={rat} />
+        </Section>
+        <Section title="y">
+          <Intro picture={rat} />
+        </Section>
+        <Intro picture={rat} />
+      </>
+    ));
+    expect([...page.entryPictures.keys()]).toEqual(['potion-of-might', 'some-part']);
+    expect(page.entryPictures.get('some-part')).toEqual(rat);
   });
 });
 
@@ -236,8 +263,8 @@ describe('小标题的级别和目录', () => {
       </>
     ));
     expect(body).toBe(
-      '<h2 id="rules" data-sub>Rules</h2><section id="potion-of-might"><h2>Potion of Might</h2>' +
-        '<h3 id="might-rules" data-sub>a &amp; b</h3><h4 data-sub>plain</h4></section>',
+      '<h2 id="rules">Rules</h2><section id="potion-of-might"><h2>Potion of Might</h2>' +
+        '<h3 id="might-rules">a &amp; b</h3><h4>plain</h4></section>',
     );
     expect(contentsOf(body)).toEqual([
       { anchor: 'rules', title: 'Rules', level: 2 },
@@ -287,13 +314,13 @@ describe('小标题的级别和目录', () => {
     const entry = (rest: string): string =>
       `<section class="a > b" id="x"><div><h2 class="name">X</h2></div>${rest}</section>`;
     const anchors = new Map([['x', 'entry']] as const);
-    expect(contentsOf(`${entry('<h3 class="c" id="y">Y</h3>')}<h2 data-sub id="z">Z</h2>`)).toEqual(
-      [
-        { anchor: 'x', title: 'X', level: 2 },
-        { anchor: 'y', title: 'Y', level: 3 },
-        { anchor: 'z', title: 'Z', level: 2 },
-      ],
-    );
+    expect(
+      contentsOf(`${entry('<h3 class="c" id="y">Y</h3>')}<h2 class="d" id="z">Z</h2>`),
+    ).toEqual([
+      { anchor: 'x', title: 'X', level: 2 },
+      { anchor: 'y', title: 'Y', level: 3 },
+      { anchor: 'z', title: 'Z', level: 2 },
+    ]);
     expect(() => {
       checkBody(entry('<div class="rest"> </div>'), anchors);
     }).toThrow('正文是空的');
@@ -318,7 +345,7 @@ describe('小标题的级别和目录', () => {
   it('机制说明的标题没写锚点、重复、两种语言不同时报', () => {
     expect(() => english(() => <Markdown source="## 标题" values={{}} />)).toThrow('锚点');
     const out = english(() => <Markdown source={'## A {#a}\n\n### B {#b}'} values={{}} />);
-    expect(out).toBe('<h2 id="a" data-sub>A</h2><h3 id="b" data-sub>B</h3>');
+    expect(out).toBe('<h2 id="a">A</h2><h3 id="b">B</h3>');
     expect(
       markdownProblems({ en: '## A {#a-2}\n## B', 'zh-Hans': '## 甲 {#x}\n## 乙 {#x}' }),
     ).toEqual([
@@ -390,7 +417,7 @@ describe('机制说明', () => {
 
   it('渲染标题、段落、列表、表格，占位符填上', () => {
     const out = english(() => <Markdown source={source} values={{ 'a.b': 7 }} />);
-    expect(out).toContain('<h2 id="first-part" data-sub>标题</h2>');
+    expect(out).toContain('<h2 id="first-part">标题</h2>');
     expect(out).toContain('<p>第一行第二行 <bdi dir="ltr">7</bdi> <strong>粗</strong></p>');
     expect(out).toContain('<li><a href="../wands/">法杖</a></li>');
     expect(out).toContain('<th>x</th>');
@@ -402,8 +429,26 @@ describe('机制说明', () => {
     const out = english(() => (
       <Markdown source={text} values={{}} tables={{ one: <Facts rows={[['a', 'b']]} /> }} />
     ));
-    expect(out).toMatch(/^<p>前面<\/p><div class="scroll">.*<\/div><p>后面<\/p>$/);
+    expect(out).toMatch(/^<p>前面<\/p><table class="facts">.*<\/table><p>后面<\/p>$/);
     expect(() => english(() => <Markdown source={text} values={{}} />)).toThrow('one');
+  });
+
+  it('正文分栏写规则和建议：到下一栏或下一个标题为止，规则后面跟着建议时包在一起', () => {
+    const text = [
+      '前面\n\n**【规则】**\n\n- 甲\n\n**【建议】**\n\n- 乙\n\n丙',
+      '## 标题 {#b}\n\n中间\n\n**【建议】**\n\n丁',
+    ].join('\n\n');
+    const asides = { 规则: 'fact', 建议: 'advice' } as const;
+    const out = english(() => <Markdown source={text} values={{}} asides={asides} />);
+    // 建议前面的木牌是装饰。
+    expect(out.replaceAll(/<span class="sprite"[^>]*><\/span>/g, '#')).toBe(
+      '<p>前面</p><div class="pair">' +
+        '<div class="fact"><p class="kind">规则</p><ul><li>甲</li></ul></div>' +
+        '<div class="advice"><p class="kind">#建议</p><ul><li>乙</li></ul><p>丙</p></div></div>' +
+        '<h2 id="b">标题</h2><p>中间</p>' +
+        '<div class="advice"><p class="kind">#建议</p><p>丁</p></div>',
+    );
+    expect(() => english(() => <Markdown source="**【别的】**" values={{}} />)).toThrow('别的');
   });
 
   it('两种语言的占位符不同、正文直接写数字时报', () => {

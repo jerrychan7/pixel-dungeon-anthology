@@ -46,11 +46,16 @@ export function mobOf(id: EntryId): Mob {
   return made;
 }
 
+/** 一种怪物或角色的图是哪一块。 */
+export function mobPicture(id: EntryId): SpriteRef {
+  const { spriteId } = mobOf(id);
+  if (spriteId === null) {
+    throw new TypeError(`${id} 没有图。`);
+  }
+  return mobSprite(spriteId);
+}
+
 /** 一种怪物或角色的图，name 的用法和 ItemSprite 一样。 */
 export function MobSprite(props: { id: EntryId; name?: string }) {
-  const { spriteId } = mobOf(props.id);
-  if (spriteId === null) {
-    throw new TypeError(`${props.id} 没有图。`);
-  }
-  return <Sprite of={mobSprite(spriteId)} name={props.name} />;
+  return <Sprite of={mobPicture(props.id)} name={props.name} />;
 }

@@ -18,6 +18,13 @@ export const draft = {
     en: 'Search could not be loaded. Try again.',
     'zh-Hans': '搜索数据没有载入，请再试一次。',
   },
+  look: { en: 'Appearance', 'zh-Hans': '外观' },
+  lookDungeon: { en: 'Into the dungeon', 'zh-Hans': '走进地牢' },
+  lookDungeonNote: { en: 'Scenes and cards', 'zh-Hans': '地牢画面和资料卡' },
+  lookNight: { en: 'Night reading', 'zh-Hans': '夜读' },
+  lookNightNote: { en: 'Dark and plain', 'zh-Hans': '深色，没有装饰' },
+  lookParchment: { en: 'Parchment', 'zh-Hans': '羊皮纸' },
+  lookParchmentNote: { en: 'Light, for daytime', 'zh-Hans': '浅色，适合白天' },
   intro: {
     en: 'Names and numbers come from the code of this game.',
     'zh-Hans': '这里的名字和数值直接取自本游戏的代码。',

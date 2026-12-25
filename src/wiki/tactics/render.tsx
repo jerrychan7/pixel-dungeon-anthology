@@ -28,6 +28,8 @@ const SUBCLASSES = [
   'SNIPER',
   'WARDEN',
 ] as const;
+// 正文里两种栏的名字，两种语言的都列。
+const ASIDES = { 规则: 'fact', 建议: 'advice', Rules: 'fact', Advice: 'advice' } as const;
 // 占位符写条目编号时换成指到那个条目的链接。
 const ENTRY = /\{((?:actors|items|plants|rooms)\.[\w.]+)\}/g;
 
@@ -120,6 +122,7 @@ export function TacticsPage(props: { page: PageId; data: Tactics }) {
         source={text}
         values={values(text, props.data, ctx.language)}
         tables={{ works: <BossDefences data={props.data} /> }}
+        asides={ASIDES}
       />
     </>
   );

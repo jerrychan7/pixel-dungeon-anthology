@@ -36,9 +36,10 @@ interface Reference {
   readonly kind: 'resource' | 'icon' | 'link';
 }
 
+// 直接写在样式表里的图（data: 网址）不是引用。
 function references(html: string): Reference[] {
   const found = html.matchAll(
-    /<a\s[^>]*?href="([^"]*)"|<link\s+rel="icon"[^>]*?href="([^"]*)"|<link\s+rel="stylesheet"\s+href="([^"]*)"|\ssrc="([^"]*)"|url\(['"]?([^'")]*)|data-(?:url|home)="([^"]*)"/g,
+    /<a\s[^>]*?href="([^"]*)"|<link\s+rel="icon"[^>]*?href="([^"]*)"|<link\s+rel="stylesheet"\s+href="([^"]*)"|\ssrc="([^"]*)"|url\(['"]?(?!data:)([^'")]*)|data-(?:url|home)="([^"]*)"/g,
   );
   return [...found].map(([, link, icon, style, src, image, data]) => {
     if (link !== undefined) return { url: link, kind: 'link' };

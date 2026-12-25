@@ -28,7 +28,7 @@ import { buffState, castWand, cellAt, putTarget, upgradeTo } from '../core/measu
 import type { BuffSource } from '../core/types';
 import { openScene } from '../core/scene';
 import { createPageInfo } from '../core/page-info';
-import { storedCollect, TEST_ATLAS, testCategory } from '../core/testing';
+import { storedCollect, NO_SHARED, TEST_ATLAS, testCategory } from '../core/testing';
 import { collect } from './collect';
 import { attachSites, howOf, missingSources, ownSources, rowsOf } from './sources';
 import { effects } from '.';
@@ -216,9 +216,7 @@ describe('来源', () => {
       language: 'zh-Hans',
       page: 'effects',
       shared: {
-        drops: [],
-        found: [],
-        foundRuns: 0,
+        ...NO_SHARED,
         buffSources: [
           {
             buff: 'actors.buffs.Slow',

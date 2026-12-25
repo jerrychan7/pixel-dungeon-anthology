@@ -82,7 +82,7 @@ async function directPage(browser: Browser, base: string): Promise<void> {
   await page.waitForURL(`${base}wiki/original/zh-Hans/potions/#potion-of-strength`);
 
   // 换语言停在同一个条目上。
-  await page.locator('header details.menu:not(.pages-menu) summary').click();
+  await page.locator('button[popovertarget="language-list"]').click();
   await page.locator('header a[data-language][lang="ar"]').click();
   await page.waitForURL(`${base}wiki/original/ar/potions/#potion-of-strength`);
   check(

@@ -1,0 +1,344 @@
+/*
+ * 走进地牢，默认的样子：每页开头是一幅用原版图块画的地牢，本页的东西站在地板上；一组页面用一个区域的
+ * 地板和颜色。目录是背包里的格子，条目是左文右图的资料卡。别的颜色在 base.css。
+ */
+@media screen {
+  [data-look='dungeon'] {
+    --nav: 11.5rem;
+    --main: 57rem;
+    /* 缺四个角的方块，像素画里的圆角。 */
+    --notch: polygon(
+      4px 0,
+      calc(100% - 4px) 0,
+      calc(100% - 4px) 4px,
+      100% 4px,
+      100% calc(100% - 4px),
+      calc(100% - 4px) calc(100% - 4px),
+      calc(100% - 4px) 100%,
+      4px 100%,
+      4px calc(100% - 4px),
+      0 calc(100% - 4px),
+      0 4px,
+      4px 4px
+    );
+    /* 页首画面正好露出一排拱门和一格地板，首页露出两排。 */
+    --tile: 32px;
+    --scene: calc(128px + var(--tile));
+
+    /* 五个区域的地板，和取自那个区域的颜色：苔藓、砂岩、矿石、蓝石砖、岩浆。 */
+    &[data-region='0'] {
+      --floor: var(--floor-0);
+    }
+    &[data-region='1'] {
+      --floor: var(--floor-1);
+      --link: #e0c083;
+      --advice: #e0c083;
+      --button: #e0c083;
+    }
+    &[data-region='2'] {
+      --floor: var(--floor-2);
+      --link: #e8b45e;
+      --advice: #e8b45e;
+      --button: #e8b45e;
+    }
+    &[data-region='3'] {
+      --floor: var(--floor-3);
+      --link: #9dbdf0;
+      --advice: #9dbdf0;
+      --button: #9dbdf0;
+    }
+    &[data-region='4'] {
+      --floor: var(--floor-4);
+      --link: #f59d88;
+      --advice: #f59d88;
+      --button: #f59d88;
+    }
+
+    .layout > main {
+      padding: 0 0.75rem 3rem;
+    }
+    .scene {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 0.75rem;
+      min-height: var(--scene);
+      padding: 1.5rem 1rem calc(var(--tile) / 2);
+      margin-inline: -0.75rem;
+      overflow: hidden;
+      background:
+        var(--floor) 0 100% / var(--tile) var(--tile) repeat-x,
+        linear-gradient(transparent 40%, #0009) 0 0 / 100% calc(100% - var(--tile)) no-repeat,
+        var(--arcs-front) 50% calc(100% - var(--tile)) / 128px,
+        var(--arcs-back) 50% calc(100% - var(--tile)) / 64px #000;
+      image-rendering: pixelated;
+    }
+    .logo {
+      display: block;
+    }
+    .cast {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 3rem 0.75rem;
+      height: 48px;
+    }
+    &[data-page='home'] {
+      --scene: calc(256px + var(--tile));
+
+      .scene {
+        align-items: center;
+        padding-block-start: 1rem;
+      }
+      h1 {
+        font-size: calc(var(--title-size, 12px) * 2);
+      }
+      .frame {
+        text-align: center;
+        color: var(--muted);
+      }
+      .frame p {
+        margin: 0.25rem auto 0;
+      }
+    }
+    /* 页首画面里已经有一扇锁着的门。 */
+    .door {
+      display: none;
+    }
+
+    /* 资料卡：一层底色，没有边线。 */
+    section {
+      --behind: var(--sheet);
+      position: relative;
+      isolation: isolate;
+      padding: 1rem;
+      margin-block: 0.75rem 0;
+    }
+    section::before,
+    .advice::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: var(--sheet);
+      clip-path: var(--notch);
+    }
+    .frame + section {
+      margin-block-start: 1.5rem;
+    }
+    section:target {
+      --behind: var(--raised);
+    }
+    section:target::before {
+      background: var(--raised);
+    }
+    &[data-page='home'] section {
+      padding: 0;
+      margin-block-start: 2rem;
+    }
+    &[data-page='home'] section::before {
+      content: none;
+    }
+    .about,
+    .body > p:first-child {
+      color: var(--muted);
+    }
+    section > .slot {
+      width: 56px;
+      height: 56px;
+      background:
+        linear-gradient(#0000 60%, #0007),
+        var(--floor) 50% 50% / 32px;
+    }
+    .facts th {
+      flex: none;
+      font-size: 0.875rem;
+    }
+    .facts td {
+      color: var(--strong);
+      text-align: end;
+    }
+    .facts .long,
+    .facts .long > * {
+      display: block;
+      text-align: start;
+    }
+    .facts .long th {
+      padding-block-end: 0;
+    }
+    .facts .long td {
+      padding-block-start: 0;
+    }
+
+    .pack details[open] summary {
+      margin-block-end: 0.375rem;
+    }
+    .pack ul {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(4.75rem, 1fr));
+      gap: 0.5rem;
+    }
+    .pack a {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.375rem;
+      text-align: center;
+      font-size: 0.8125rem;
+      line-height: 1.3;
+      padding: 0;
+    }
+    .pack .slot {
+      display: grid;
+      width: 100%;
+      height: 56px;
+      overflow: hidden;
+      clip-path: var(--notch);
+    }
+    .pack a:not(:has(.slot)) {
+      justify-content: center;
+      min-height: 56px;
+    }
+    .pack a:hover .slot {
+      background: var(--line);
+    }
+
+    .advice {
+      position: relative;
+      isolation: isolate;
+      padding: 0.75rem 1rem;
+    }
+    .advice::before {
+      background: var(--raised);
+    }
+    .advice .kind {
+      display: flex;
+      align-items: center;
+    }
+
+    .tiles li {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      line-height: 1.35;
+      padding: 0.5rem 0.25rem 0.75rem;
+      background: var(--slot);
+      clip-path: var(--notch);
+    }
+    .tiles .icon {
+      height: 60px;
+    }
+    .tiles li:hover {
+      background: var(--line);
+    }
+
+    .side a {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .mini {
+      display: grid;
+      place-content: center;
+      flex: none;
+      width: 24px;
+      height: 24px;
+      overflow: hidden;
+    }
+
+    @media (min-width: 40rem) {
+      --tile: 48px;
+
+      .scene {
+        padding-block-end: 1.75rem;
+      }
+      .cast {
+        gap: 3rem 2rem;
+      }
+      .tiles {
+        grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+      }
+    }
+    /* 够宽时图放大，和紧跟着说明的数值一起浮到右边，图和名字齐平。 */
+    @media (min-width: 46rem) {
+      section:has(> .slot) {
+        display: flow-root;
+      }
+      section > .slot,
+      section > .slot + .facts,
+      section > .slot + .about + .facts {
+        float: inline-end;
+        clear: inline-end;
+        width: 15rem;
+        margin-inline-start: 2rem;
+      }
+      section > .slot {
+        height: 128px;
+        margin-block-start: calc(var(--title-size, 12px) * -2.6);
+        background-size: auto, 48px;
+      }
+      section > .slot > .sprite {
+        scale: 2;
+      }
+      section > .slot ~ .facts {
+        margin-block-start: 0.25rem;
+      }
+    }
+    @media (min-width: 62rem) {
+      /* 页首画面横贯整个窗口，页面列表从它下面开始，所以画面的高度是定的。 */
+      .layout > main {
+        grid-column: full;
+        display: grid;
+        grid-template-columns: subgrid;
+        align-content: start;
+        padding: 0 0 4rem;
+      }
+      .layout > main > * {
+        grid-column: main;
+        min-width: 0;
+      }
+      .layout > main > .scene {
+        grid-column: full;
+        height: var(--scene);
+        margin: 0 0 1.5rem;
+        padding-inline: var(--side-space);
+      }
+      .side {
+        z-index: 1;
+        margin-block-start: var(--scene);
+      }
+      &[data-page='home'] .frame {
+        text-align: start;
+      }
+      &[data-page='home'] .frame p {
+        margin-inline: 0;
+      }
+      section {
+        padding: 1.5rem;
+        margin-block-start: 1rem;
+      }
+      .pair {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+        align-items: start;
+        margin-block-start: 0.5rem;
+      }
+      .pair .fact {
+        padding-block: 0.75rem;
+        margin: 0;
+      }
+      .pair .advice {
+        margin: 0;
+      }
+    }
+    /* 三倍的图高过七百像素，窗口够高时才用，停住以后才看得全。 */
+    @media (min-width: 62rem) and (min-height: 52rem) {
+      .screen > .shot {
+        --s: 3px;
+      }
+    }
+  }
+}

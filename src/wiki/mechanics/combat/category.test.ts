@@ -28,7 +28,7 @@ import { markdownProblems, readMarkdown } from '../../core/markdown';
 import { buffsOn, castWand, cellAt, putTarget, Target, upgradeTo } from '../../core/measure';
 import { seededRandom, withRandom } from '../../core/random';
 import { openScene, place, settle } from '../../core/scene';
-import { TEST_ATLAS, testCategory } from '../../core/testing';
+import { NO_SHARED, TEST_ATLAS, testCategory } from '../../core/testing';
 import { combat } from '.';
 import { collect } from './collect';
 
@@ -69,7 +69,7 @@ describe('页面', () => {
       const info = createPageInfo({
         language,
         page: 'mechanics/combat',
-        shared: { drops: [], found: [], foundRuns: 0, buffSources: [] },
+        shared: NO_SHARED,
         category: 'mechanics/combat',
         drafts: new Map(),
         atlas: TEST_ATLAS,

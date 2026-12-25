@@ -12,7 +12,7 @@ import { plainText } from './markup';
 import type { PageInfo, TextValues } from './page-context';
 import { type PageId, pageLanguage, pagePath, picturePath, relativeUrl } from './pages';
 import type { SpriteAtlas } from './sprite-atlas';
-import type { CategoryName, EntryId, SharedData, TextParam } from './types';
+import type { CategoryName, EntryId, SharedData, SpriteRef, TextParam } from './types';
 
 export interface PageOptions {
   readonly language: LanguageCode;
@@ -56,6 +56,7 @@ export function createPageInfo(options: PageOptions): PageInfo {
   const { language, page, shared, category, drafts, atlas, spoilers } = options;
   const anchors = new Map<string, 'entry' | 'heading'>();
   const pictures = new Set<string>();
+  const entryPictures = new Map<string, SpriteRef>();
   const titles = new Map<EntryId, string>();
   const from = pagePath(page, language);
   const fixed: TextValues = mapValues(COMMON_NUMBERS, ltr);
@@ -97,6 +98,10 @@ export function createPageInfo(options: PageOptions): PageInfo {
         throw new Error(`${page} 页里锚点 ${anchor} 用了两次。`);
       }
       anchors.set(anchor, kind);
+    },
+    entryPictures,
+    depict(anchor, picture) {
+      entryPictures.set(anchor, picture);
     },
   };
 }

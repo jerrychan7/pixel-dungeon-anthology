@@ -2,12 +2,14 @@
 
 import type { JSX } from '@solidjs/web';
 import { headingOf, headings } from '../core/markdown';
+import { tileSprite } from '../core/png';
 import type { TextValues } from '../core/page-context';
 import { isPage } from '../core/pages';
 import { EntryLink, PageLink } from './links';
 import { List } from './List';
 import { ltr } from './numbers';
 import { Heading } from './sections';
+import { Sprite } from './Sprite';
 import { Table } from './Table';
 
 function MarkdownLink(props: { target: string; children: JSX.Element }) {
@@ -106,8 +108,66 @@ function Block(props: { lines: readonly string[]; values: TextValues; top: numbe
   return <p>{inline(text, values)}</p>;
 }
 
+/** 正文里的一栏是哪一种：规则，或者按规则推出的建议。 */
+export type AsideKind = 'fact' | 'advice';
+
+/** 单独占一行的 **【名字】** 或 **[名字]** 开一栏，到下一栏或下一个标题为止。 */
+const ASIDE = /^\*\*[【[]([^\]】]+)[\]】]\*\*$/;
+
+interface Part {
+  /** null 是不在栏里的内容。 */
+  readonly kind: AsideKind | null;
+  readonly label: string;
+  readonly blocks: string[];
+}
+
+type Asides = Readonly<Record<string, AsideKind>>;
+
+// 按栏分开。标题结束一栏。
+function partsOf(blocks: readonly string[], asides: Asides): Part[] {
+  let open: Part = { kind: null, label: '', blocks: [] };
+  const parts = [open];
+  const start = (part: Part): void => {
+    open = part;
+    parts.push(part);
+  };
+  for (const block of blocks) {
+    const label = ASIDE.exec(block)?.[1];
+    if (label !== undefined) {
+      const kind = asides[label];
+      if (kind === undefined) {
+        throw new Error(`没有登记叫「${label}」的一栏。`);
+      }
+      start({ kind, label, blocks: [] });
+      continue;
+    }
+    if (headingOf(block) !== null && open.kind !== null) {
+      start({ kind: null, label: '', blocks: [] });
+    }
+    open.blocks.push(block);
+  }
+  return parts.filter(({ kind, blocks: own }) => kind !== null || own.length > 0);
+}
+
+// 一条规则后面紧跟着建议时，两栏放在一组。
+function grouped(parts: readonly Part[]): Part[][] {
+  const groups: Part[][] = [];
+  for (const part of parts) {
+    const group = groups.at(-1);
+    if (part.kind === 'advice' && group?.at(-1)?.kind === 'fact') {
+      group.push(part);
+    } else {
+      groups.push([part]);
+    }
+  }
+  return groups;
+}
+
+/** 游戏里写着提示的木牌。 */
+const SIGN = tileSprite(29);
+
 // 不含表格的一段。
-function Text(props: { source: string; values: TextValues }) {
+function Text(props: { source: string; values: TextValues; asides: Asides }) {
   const blocks = props.source
     .replaceAll('\r\n', '\n')
     .replaceAll(/^ *<!--.*--> *$/gm, '')
@@ -116,27 +176,41 @@ function Text(props: { source: string; values: TextValues }) {
     .map((part) => part.trim())
     .filter((part) => part !== '');
   const top = Math.min(...headings(props.source).map(({ depth }) => depth));
-  return (
-    <>
-      {blocks.map((block) => (
-        <Block lines={block.split('\n')} values={props.values} top={top} />
-      ))}
-    </>
+  const written = (part: Part) => {
+    const inside = part.blocks.map((block) => (
+      <Block lines={block.split('\n')} values={props.values} top={top} />
+    ));
+    // 建议前面画一块木牌。
+    return part.kind === null ? (
+      inside
+    ) : (
+      <div class={part.kind}>
+        <p class="kind">
+          {part.kind === 'advice' && <Sprite of={SIGN} />}
+          {part.label}
+        </p>
+        {inside}
+      </div>
+    );
+  };
+  return grouped(partsOf(blocks, props.asides)).map((group) =>
+    group.length > 1 ? <div class="pair">{group.map(written)}</div> : group.map(written),
   );
 }
 
 /**
  * 一篇机制说明。占位符 {名字} 从 values 填，值是数时套上从左往右的标记；单独占一行的 {table.名字} 换成
- * tables 里的那张表。
+ * tables 里的那张表。正文分栏写规则和建议时（打法页），asides 说明各栏名是哪一种。
  */
 export function Markdown(props: {
   source: string;
   values: TextValues;
   tables?: Readonly<Record<string, JSX.Element>>;
+  asides?: Asides;
 }) {
   return props.source.split(/^\{table\.(\w+)\}$/m).map((part, i) => {
     if (i % 2 === 0) {
-      return <Text source={part} values={props.values} />;
+      return <Text source={part} values={props.values} asides={props.asides ?? {}} />;
     }
     const table = props.tables?.[part];
     if (table === undefined) {

@@ -1,0 +1,101 @@
+/*
+ * 选外观的一栏：三张卡片，每张有一块用样式画的小样。小样画的是另外两种样子，所以颜色写死，
+ * 不用随样子变的变量。改了某种样子的底色、标题或链接的颜色时，这里跟着改。
+ */
+#look-list fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+#look-list legend {
+  padding: 0;
+  margin-block-end: 0.5rem;
+  color: var(--bar-muted);
+  font-size: 0.8125rem;
+}
+#look-list label {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0.5rem;
+  cursor: pointer;
+  border: 2px solid transparent;
+}
+#look-list label:hover {
+  background: #ffffff14;
+}
+#look-list label:has(:checked) {
+  border-color: var(--bar-text);
+}
+#look-list label:has(:focus-visible) {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+#look-list input {
+  margin: 0;
+  width: 1.125rem;
+  height: 1.125rem;
+  accent-color: #ffffff;
+}
+#look-list input:focus-visible {
+  outline: none;
+}
+#look-list b {
+  display: block;
+  font-weight: 600;
+}
+#look-list small {
+  display: block;
+  color: var(--bar-muted);
+  font-size: 0.8125rem;
+}
+
+.thumb {
+  width: 84px;
+  height: 56px;
+  image-rendering: pixelated;
+  box-shadow: 0 0 0 1px #fff4;
+}
+.thumb.dungeon {
+  background:
+    linear-gradient(#fff, #fff) 6px 6px / 22px 5px no-repeat,
+    var(--floor-0) 0 20px / 12px 12px repeat-x,
+    linear-gradient(#2b303a, #2b303a) 58px 37px / 20px 14px no-repeat,
+    linear-gradient(#a9cc8b, #a9cc8b) 6px 38px / 14px 3px no-repeat,
+    repeating-linear-gradient(#a0a5b0 0 2px, #0000 2px 5px) 6px 44px / 44px 9px no-repeat,
+    linear-gradient(#121418, #121418) 0 32px / 100% 24px no-repeat,
+    var(--arcs-front) 0 -8px / 28px 28px repeat-x #000;
+}
+.thumb.night {
+  background:
+    linear-gradient(#f6f1e2, #f6f1e2) 8px 8px / 26px 5px no-repeat,
+    linear-gradient(#e6bf73, #e6bf73) 8px 21px / 14px 3px no-repeat,
+    repeating-linear-gradient(#a19d92 0 2px, #0000 2px 6px) 8px 28px / 58px 20px no-repeat,
+    #1b1b1d;
+}
+.thumb.parchment {
+  background:
+    linear-gradient(#ffffeb 2px, #cabd9f 2px 5px, #92876b 5px) 8px 5px / 68px 7px no-repeat,
+    linear-gradient(#8a2f12, #8a2f12) 30px 18px / 24px 4px no-repeat,
+    repeating-linear-gradient(#655233 0 2px, #0000 2px 6px) 16px 28px / 50px 26px no-repeat,
+    linear-gradient(#e4dfc5, #e4dfc5) 11px 12px / 62px 44px no-repeat,
+    linear-gradient(#171511a0, #171511a0),
+    var(--floor-0) 0 0 / 16px;
+}
+/* 三张卡片够放时排成一行。 */
+@media (min-width: 40rem) and (max-width: 61.99rem) {
+  #look-list fieldset {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (forced-colors: active) {
+  .thumb {
+    forced-color-adjust: none;
+  }
+  #look-list label:has(:checked) {
+    border-color: Highlight;
+  }
+}

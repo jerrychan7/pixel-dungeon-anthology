@@ -7,7 +7,7 @@ import { EntryLink, PageLink } from '../components/links';
 import { List } from '../components/List';
 import { ltr, percent, span } from '../components/numbers';
 import { Entry, Rules } from '../components/sections';
-import { MobSprite, mobOf } from '../components/Sprite';
+import { mobOf, mobPicture } from '../components/Sprite';
 import { Table } from '../components/Table';
 import { must } from '../core/must';
 import { usePage } from '../core/page-context';
@@ -104,9 +104,8 @@ function Monster(props: { monster: MonsterRow; data: Data }) {
     monster.variantOf !== null && text === description(monster.variantOf, ctx.language);
   return (
     <Entry id={monster.id}>
-      <Intro picture={<MobSprite id={monster.id} name={mobOf(monster.id).name} />}>
-        {repeated ? undefined : text}
-      </Intro>
+      <Intro picture={mobPicture(monster.id)}>{repeated ? undefined : text}</Intro>
+      <StatFacts monster={monster} data={data} />
       {monster.variantOf !== null && (
         <p>
           {ctx.text('variant', {
@@ -120,7 +119,6 @@ function Monster(props: { monster: MonsterRow; data: Data }) {
         <p>{ctx.text('hasVariant', { variant: <EntryLink id={variant.id} /> })}</p>
       )}
       {where !== undefined && <p>{ctx.text(where, whereParams(monster, data))}</p>}
-      <StatFacts monster={monster} data={data} />
       {lines.length > 0 && <List items={lines} />}
       <WeaponTable monster={monster} data={data} />
       <DepthTable monster={monster} data={data} />

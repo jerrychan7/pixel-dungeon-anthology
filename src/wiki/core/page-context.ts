@@ -9,7 +9,7 @@ import type { CommonKey } from './draft';
 import { markupOf } from './markup';
 import type { PageId } from './pages';
 import type { SpriteAtlas } from './sprite-atlas';
-import type { EntryId, SharedData, TextRef } from './types';
+import type { EntryId, SharedData, SpriteRef, TextRef } from './types';
 
 /** 填进草稿占位符的值：数、文字、链接这类组件。 */
 export type TextValues = Readonly<Record<string, JSX.Element>>;
@@ -44,6 +44,10 @@ export interface PageInfo {
   claim(anchor: string, kind: 'entry' | 'heading'): void;
   /** 记下的锚点。 */
   readonly anchors: Anchors;
+  /** 记下锚点是 anchor 的那一节用哪个图。页首目录和页首画面用它。 */
+  depict(anchor: string, picture: SpriteRef): void;
+  /** 记下的图，锚点 → 图，按页面上的次序。 */
+  readonly entryPictures: ReadonlyMap<string, SpriteRef>;
 }
 
 const PageContext = createContext<PageInfo>();

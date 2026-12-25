@@ -11,7 +11,6 @@ import { EntryLink } from '../components/links';
 import { EntryLinks, Names } from '../components/List';
 import { percent, Turns } from '../components/numbers';
 import { Entry, Rules } from '../components/sections';
-import { Sprite } from '../components/Sprite';
 import { itemOf } from '../core/game';
 import { type PageInfo, usePage } from '../core/page-context';
 import { itemSprite } from '../core/png';
@@ -338,9 +337,7 @@ export function Wands(props: { data: Data }) {
         const missile = id === 'items.wands.WandOfMagicMissile';
         return (
           <Entry id={id}>
-            <Intro picture={missile && <Sprite of={itemSprite(wand.image())} name={wand.name()} />}>
-              {wand.desc()}
-            </Intro>
+            <Intro picture={missile ? itemSprite(wand.image()) : undefined}>{wand.desc()}</Intro>
             {missile && <p>{ctx.text('startsOnly', { hero: HeroClass.title(HeroClass.MAGE) })}</p>}
             {wandEffect(id, data, ctx)}
             <p>{selfText(id, data, ctx)}</p>

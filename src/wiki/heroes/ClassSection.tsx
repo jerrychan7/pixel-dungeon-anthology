@@ -8,7 +8,6 @@ import { EntryLink, PageLink, StatusLink } from '../components/links';
 import { EntryLinks, List } from '../components/List';
 import { percent } from '../components/numbers';
 import { Heading, Section } from '../components/sections';
-import { Sprite } from '../components/Sprite';
 import { Table } from '../components/Table';
 import { must } from '../core/must';
 import { type PageInfo, usePage } from '../core/page-context';
@@ -216,7 +215,7 @@ export function ClassSection(props: { data: Data; heroClass: HeroClass }) {
   const equipThrown = cl === HeroClass.ROGUE || cl === HeroClass.HUNTRESS;
   return (
     <Section anchor={anchorOfName(cl)} title={classTitle(cl)}>
-      <Intro picture={<Sprite of={heroSprite(cl)} name={classTitle(cl)} scale={3} />} />
+      <Intro picture={heroSprite(cl)} />
       <p>
         {ctx.text('choices', {
           first: <WayLink way={first} />,

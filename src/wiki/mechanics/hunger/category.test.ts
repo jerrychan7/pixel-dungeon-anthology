@@ -22,7 +22,7 @@ import { markdownProblems, readMarkdown } from '../../core/markdown';
 import { seededRandom, withRandom } from '../../core/random';
 import { cellAt } from '../../core/measure';
 import { openScene, place } from '../../core/scene';
-import { TEST_ATLAS, testCategory } from '../../core/testing';
+import { NO_SHARED, TEST_ATLAS, testCategory } from '../../core/testing';
 import { hunger } from '.';
 import { alive, collect, level, wear } from './collect';
 
@@ -44,7 +44,7 @@ describe('页面', () => {
       const info = createPageInfo({
         language,
         page: 'mechanics/hunger',
-        shared: { drops: [], found: [], foundRuns: 0, buffSources: [] },
+        shared: NO_SHARED,
         category: 'mechanics/hunger',
         drafts: new Map(),
         atlas: TEST_ATLAS,

@@ -1,0 +1,264 @@
+// 在浏览器里查三种外观：默认是哪一种，读者选了以后各页、各语言、别的标签页和后退回来的页面都跟着变，
+// 第一次画页面以前就换好；没有脚本、不许存数据时是默认的那种。没有可用的浏览器时跳过。新写的。
+
+import { type Browser, type BrowserContext, chromium, type Page } from 'playwright';
+import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
+import { LOOKS } from '../../src/wiki/layout/looks.tsx';
+import { browserUnavailable, wantsBundled } from '../lib/test-browser.ts';
+import { openPage, type PageOptions, serveWiki, type WikiServer } from './test-server.ts';
+
+const KEY = 'pixel-dungeon-anthology:wiki-look';
+const WEAPONS = 'wiki/original/zh-Hans/weapons/';
+const BOSSES = 'wiki/original/zh-Hans/bosses/';
+
+const unavailable = await browserUnavailable();
+
+describe.skipIf(unavailable !== null)('三种外观', { timeout: 120_000 }, () => {
+  let server: WikiServer | undefined;
+  let browser: Browser | undefined;
+  let base = '';
+  /** 不为空时，页面发到正文开头就停住，调用它才发完。 */
+  let hold: ((finish: () => void) => void) | null = null;
+  const contexts: BrowserContext[] = [];
+
+  beforeAll(async () => {
+    server = await serveWiki({
+      categories: ['layout', 'equipment', 'bosses-characters'],
+      languages: ['en', 'zh-Hans', 'ar'],
+      special(_path, html, response) {
+        if (html === undefined || hold === null) {
+          return false;
+        }
+        const cut = html.indexOf('<main');
+        response.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+        response.write(html.slice(0, cut));
+        hold(() => response.end(html.slice(cut)));
+        return true;
+      },
+    });
+    ({ base } = server);
+    browser = await chromium.launch({ channel: wantsBundled() ? 'chromium' : 'chrome' });
+  }, 300_000);
+
+  afterEach(async () => {
+    hold = null;
+    await Promise.all(contexts.splice(0).map((context) => context.close()));
+  });
+
+  afterAll(async () => {
+    await browser?.close();
+    server?.close();
+  });
+
+  const open = (options?: PageOptions): Promise<Page> => openPage(browser, contexts, options);
+
+  const lookOf = (page: Page) => page.evaluate(() => document.documentElement.dataset['look']);
+
+  const button = (page: Page) => page.getByRole('button', { name: '外观' });
+  const choice = (page: Page, name: string) => page.getByRole('radio', { name });
+
+  async function choose(page: Page, name: string): Promise<void> {
+    await button(page).click();
+    await choice(page, name).click();
+    await page.keyboard.press('Escape');
+  }
+
+  /** 外观、浏览器工具栏的颜色、选中的一项和页面的底色都是这一种。 */
+  async function expectLook(page: Page, name: string): Promise<void> {
+    const look = LOOKS.find((one) => one.name === name);
+    expect(await lookOf(page)).toBe(name);
+    const seen = await page.evaluate(() => ({
+      color: document.querySelector('meta[name="theme-color"]')?.getAttribute('content'),
+      checked: [...document.querySelectorAll<HTMLInputElement>('input[name="look"]')]
+        .filter((one) => one.checked)
+        .map((one) => one.value),
+      bar: getComputedStyle(document.documentElement).getPropertyValue('--bar'),
+    }));
+    expect(seen).toEqual({ color: look?.color, checked: [name], bar: look?.color });
+  }
+
+  it('没有选过时是走进地牢，存着不认识的名字时也是', async () => {
+    const page = await open();
+    await page.goto(`${base}${WEAPONS}`);
+    await expectLook(page, 'dungeon');
+    await page.evaluate((key) => {
+      localStorage.setItem(key, 'nothing');
+    }, KEY);
+    await page.reload();
+    await expectLook(page, 'dungeon');
+  });
+
+  it('用键盘换：打开时焦点在选中的一项上，方向键立刻换，按 Esc 收起后焦点回到按钮', async () => {
+    const page = await open();
+    await page.goto(`${base}${WEAPONS}`);
+    await button(page).press('Enter');
+    const focused = () => page.evaluate(() => document.activeElement?.getAttribute('value'));
+    expect(await focused()).toBe('dungeon');
+    await page.keyboard.press('ArrowDown');
+    expect(await focused()).toBe('night');
+    await expectLook(page, 'night');
+    await page.keyboard.press('Escape');
+    expect(await choice(page, '夜读').isVisible()).toBe(false);
+    expect(await button(page).evaluate((one) => one === document.activeElement)).toBe(true);
+  });
+
+  it('选过以后刷新、换页、换语言、到目录页都是它', async () => {
+    const page = await open();
+    await page.goto(`${base}${WEAPONS}`);
+    await choose(page, '羊皮纸');
+    await expectLook(page, 'parchment');
+    await page.reload();
+    await expectLook(page, 'parchment');
+    for (const path of [BOSSES, 'wiki/original/weapons/', 'wiki/original/ar/']) {
+      await page.goto(`${base}${path}`);
+      await expectLook(page, 'parchment');
+    }
+    await page.goto(`${base}wiki/`);
+    expect(await lookOf(page)).toBe('parchment');
+  });
+
+  it('正文还没传来时就已经换好，不会先画一遍默认的外观', async () => {
+    const page = await open();
+    await page.goto(`${base}${WEAPONS}`);
+    await choose(page, '羊皮纸');
+    let finish: (() => void) | undefined;
+    const held = new Promise<void>((resolve) => {
+      hold = (end) => {
+        finish = end;
+        resolve();
+      };
+    });
+    await page.goto(`${base}${BOSSES}`, { waitUntil: 'commit' });
+    await held;
+    await page.locator('#page-list').waitFor({ state: 'attached' });
+    expect(await page.locator('main').count()).toBe(0);
+    expect(await lookOf(page)).toBe('parchment');
+    finish?.();
+    await page.waitForLoadState('load');
+    await expectLook(page, 'parchment');
+  });
+
+  it('别的标签页跟着换，清掉存的数据以后回到默认', async () => {
+    const page = await open();
+    await page.goto(`${base}${WEAPONS}`);
+    const other = await page.context().newPage();
+    await other.goto(`${base}${BOSSES}`);
+    await choose(page, '夜读');
+    await expect.poll(() => lookOf(other)).toBe('night');
+    await expectLook(other, 'night');
+    await page.evaluate(() => {
+      localStorage.clear();
+    });
+    await expect.poll(() => lookOf(other)).toBe('dungeon');
+  });
+
+  it('后退、前进回来的页面是后来选的那种，浏览器原样恢复的也是', async () => {
+    const page = await open();
+    await page.goto(`${base}${WEAPONS}`);
+    await page.goto(`${base}${BOSSES}`);
+    await choose(page, '羊皮纸');
+    await page.goBack();
+    await expect.poll(() => lookOf(page)).toBe('parchment');
+    await choose(page, '夜读');
+    await page.goForward();
+    await expect.poll(() => lookOf(page)).toBe('night');
+    // 无头浏览器不一定原样恢复页面，这里直接发那个事件。
+    await page.evaluate((key) => {
+      localStorage.setItem(key, 'parchment');
+      dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }));
+    }, KEY);
+    await expectLook(page, 'parchment');
+  });
+
+  it('不许存数据时是默认的外观，换了只管这一页', async () => {
+    const page = await open({ blocked: true });
+    await page.goto(`${base}${WEAPONS}`);
+    await expectLook(page, 'dungeon');
+    await choose(page, '夜读');
+    await expectLook(page, 'night');
+    await page.evaluate(() =>
+      dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })),
+    );
+    await expectLook(page, 'night');
+    await page.reload();
+    await expectLook(page, 'dungeon');
+  });
+
+  it('没有脚本时是默认的外观，没有选外观的按钮，页面列表和语言照样打得开', async () => {
+    const page = await open({ javaScript: false });
+    await page.goto(`${base}${WEAPONS}`);
+    expect(await page.locator('html').getAttribute('data-look')).toBe('dungeon');
+    expect(await button(page).isVisible()).toBe(false);
+    const list = page.locator('.side a[href="../bosses/"]');
+    expect(await list.isVisible()).toBe(false);
+    await page.getByRole('button', { name: '全部页面' }).click();
+    expect(await list.isVisible()).toBe(true);
+    await page.keyboard.press('Escape');
+    expect(await list.isVisible()).toBe(false);
+    await page.getByRole('button', { name: '语言' }).click();
+    expect(await page.locator('a[data-language][lang="ar"]').isVisible()).toBe(true);
+  });
+
+  it('换了以后正在看的那一段留在原处', async () => {
+    const page = await open();
+    await page.goto(`${base}${WEAPONS}`);
+    await page.evaluate(() => {
+      document.querySelector('#longsword')?.scrollIntoView();
+    });
+    const top = async () => (await page.locator('#longsword h2').boundingBox())?.y ?? -1;
+    const before = await top();
+    expect(before).toBeLessThan(200);
+    // 焦点移到停在顶上的那一行时页面也不动。
+    await button(page).focus();
+    expect(await top()).toBe(before);
+    await choose(page, '羊皮纸');
+    expect(Math.abs((await top()) - before)).toBeLessThan(40);
+  });
+
+  it('滚下去以后用键盘走到页首第一行的链接时看得见它', async () => {
+    const page = await open();
+    await page.goto(`${base}${WEAPONS}`);
+    await page.evaluate(() => {
+      document.querySelector('#longsword')?.scrollIntoView();
+    });
+    await page.getByRole('button', { name: '全部页面' }).focus();
+    await page.keyboard.press('Shift+Tab');
+    const link = page.locator('.crumbs .brand');
+    expect(await link.evaluate((one) => one === document.activeElement)).toBe(true);
+    expect((await link.boundingBox())?.y).toBeGreaterThanOrEqual(0);
+  });
+
+  it('宽屏时页面列表停在旁边，不用打开', async () => {
+    const page = await open({ width: 1280 });
+    await page.goto(`${base}${WEAPONS}`);
+    for (const { name } of LOOKS) {
+      await page.evaluate((look) => {
+        document.documentElement.dataset['look'] = look;
+      }, name);
+      expect(await page.locator('.side a[href="../bosses/"]').isVisible(), name).toBe(true);
+      expect(await page.getByRole('button', { name: '全部页面' }).isVisible(), name).toBe(false);
+      const list = await page.locator('.side').boundingBox();
+      const title = await page.locator('.overview').boundingBox();
+      expect((list?.x ?? 0) + (list?.width ?? 0), name).toBeLessThan(title?.x ?? 0);
+    }
+  });
+
+  it('320 像素宽时三种都不用横向滚动，从右往左的页面也是', async () => {
+    const page = await open({ width: 320 });
+    const wide: string[] = [];
+    for (const path of ['', 'weapons/', 'bosses/', 'ar/weapons/', 'zh-Hans/bosses/']) {
+      await page.goto(`${base}wiki/original/${path}`);
+      for (const { name } of LOOKS) {
+        const extra = await page.evaluate((look) => {
+          document.documentElement.dataset['look'] = look;
+          document.querySelector<HTMLElement>('.spoiler')?.setAttribute('data-shown', '');
+          return document.documentElement.scrollWidth - document.documentElement.clientWidth;
+        }, name);
+        if (extra > 0) {
+          wide.push(`${path} ${name} 多出 ${extra} 像素`);
+        }
+      }
+    }
+    expect(wide).toEqual([]);
+  });
+});

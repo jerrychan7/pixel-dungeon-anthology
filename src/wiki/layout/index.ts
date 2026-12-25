@@ -10,5 +10,6 @@ export const layout = defineCategory({
   draft,
   sites,
   collect,
-  render: (_page, icons) => Home({ icons }),
+  shared: (pageIcons) => ({ pageIcons }),
+  render: () => Home(),
 });

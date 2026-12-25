@@ -6,11 +6,10 @@ import { EntryLink } from '../components/links';
 import { EntryLinks } from '../components/List';
 import { percent } from '../components/numbers';
 import { Entry, Heading, Rules } from '../components/sections';
-import { Sprite } from '../components/Sprite';
 import { Table } from '../components/Table';
 import { must } from '../core/must';
 import { usePage } from '../core/page-context';
-import type { EntryId } from '../core/types';
+import type { EntryId, SpriteRef } from '../core/types';
 import { EndsEarly, Sources } from './causes';
 import type { BUFF_IDS } from './collect';
 import { type Data, DETAILS } from './details';
@@ -19,20 +18,14 @@ import { type AttachSite, attachSites } from './sources';
 const ICON = 16;
 const ICONS_PER_ROW = 8;
 
-function StatusIcon(props: { icon: number; name: string }) {
-  return (
-    <Sprite
-      of={{
-        sheet: Assets.BUFFS_LARGE,
-        x: (props.icon % ICONS_PER_ROW) * ICON,
-        y: Math.floor(props.icon / ICONS_PER_ROW) * ICON,
-        width: ICON,
-        height: ICON,
-      }}
-      name={props.name}
-    />
-  );
-}
+/** 状态的图标。icon 是第几个。 */
+const statusIcon = (icon: number): SpriteRef => ({
+  sheet: Assets.BUFFS_LARGE,
+  x: (icon % ICONS_PER_ROW) * ICON,
+  y: Math.floor(icon / ICONS_PER_ROW) * ICON,
+  width: ICON,
+  height: ICON,
+});
 
 /** 页首折叠起来的通用规则：重复挂上时怎样算，元素之戒管什么。 */
 function CommonRules(props: { data: Data }) {
@@ -77,7 +70,7 @@ function Status(props: { data: Data; id: EntryId; sites: readonly AttachSite[] }
   const immune = data.buffs[id]?.immune ?? [];
   return (
     <Entry id={id}>
-      <Intro picture={<StatusIcon icon={must(data.iconOf[id])} name={ctx.title(id)} />} />
+      <Intro picture={statusIcon(must(data.iconOf[id]))} />
       {!DETAILS_SAY_IT.has(id) && <p>{ctx.text(aboutKey(id))}</p>}
       {DETAILS[id]?.(data, ctx)}
       <EndsEarly id={id} data={data} />

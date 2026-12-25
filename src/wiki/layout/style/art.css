@@ -1,0 +1,11 @@
+/* 由 scripts/wiki/look-art.ts 从原版图片生成，不手改。 */
+:root {
+  --scroll: url('data:image/webp;base64,UklGRpwAAABXRUJQVlA4TI8AAAAvHUAHELWwrW1bRjuq0IUu9KEFLYjFalGCEubhfnN4pDMRoZo2ktzsxeq0GI5A/PIVNZKk+Ne2+D1mPhH9V5C2AdM9BTMBxD5lAbippPRl8fM7JQbFZn8odEaoqqxnyuyrETshcoCoin1nR46Pwg7gRZdFRfLQEauoZcYnCqCDLyRyZA34C9/+vu/OMdAvAAA=');
+  --arcs-front: url('data:image/webp;base64,UklGRkgAAABXRUJQVlA4TDsAAAAvP8APEDUobts2WiXv7D/i1bt9Fcoh+le+/+sgvQWMaS9CM16khr9oMPhFk61eNDroi2Z/9Jc6XZ1eAQA=');
+  --arcs-back: url('data:image/webp;base64,UklGRkIAAABXRUJQVlA4TDUAAAAvH8AHAFDaRpKzfNn1X21Ojx6JBVO8N4WEBCmka//Xgf0IoCYPELQfIHH0AKkf/5AbY0+xAQA=');
+  --floor-0: url('data:image/webp;base64,UklGRoIAAABXRUJQVlA4THYAAAAvD8ADAJVAjWTbVpUUCo+C980/sNlimVVrqvL8/f2Pfz6+vH3DPMEQ3dpuWweRnaYxV40UsRgqJhVpYnq6VWTrum1mUXvqDWSqQ0zF28kN1B3ttrWIdN0RuSo4mKIskissAFm3ttp229Ym6+rtUK7YiEyiDKsC');
+  --floor-1: url('data:image/webp;base64,UklGRhIBAABXRUJQVlA4TAYBAAAvD8ADAKehoG0bKdY4HX9qLwcDadumGnZPJ8i2Da250OdfbdoGjFNm37H+CwIFKQgpvp8bUEKhJEWiQKEkIgELbLMr95sBKQAxANi0ra6Q7FApzCnJkiEwiOh/nJbQU8TaPl3CGp0xvai+bHZ+3Ap85/Im7jKDaxzKKE8CQ6XocVPU+M3XkS7sO0Gr0H1yzYYXcyqpFvW3U/w165P1VgetWWps4/pjf0nKNE2Teyqz6BJCKg618F6EHRM7txfwxtkYA0gON0XaP4jrjYAND3RahH/ncK+hPxf8IBZwTQRAJGMh8xCiJEbEPpm244u6zosDnXIK9GtUqJzYz4EHdvCxP+1OFtgw');
+  --floor-2: url('data:image/webp;base64,UklGRmQAAABXRUJQVlA4TFgAAAAvD8ADAHU4aiNJksjMubv8GS6HjI+lIG0DFrY79//vf7yF33A8ozaYEAFCMKBi2wZYjZnZtrHCRsmmYlRtVLNhINC2RdkgKQKmhIJsITVmVFTCVBl/VYEC');
+  --floor-3: url('data:image/webp;base64,UklGRoAAAABXRUJQVlA4THQAAAAvD8ADAHVAiiTJkURqn+Ikf1bLoSwyzIJgkub/k6sNCLJtQwLb/v634If/c+3dHsdMBzAlNWMZfCwyfTZYmpRVHCwjM0mDY5qOrA6WKUtVBqthamEBXKUx0x0wbagaZ9AxLUUr4DTbUjugj5pxgzqsitQBAw==');
+  --floor-4: url('data:image/webp;base64,UklGRk4AAABXRUJQVlA4TEEAAAAvD8ADAIWSNpIgDatg8PmXuA87TqRtm8JHPV7032zaNriZRd+AI83dAdTuTltD5COK1RG11JylzYU0uCU19/5vAAA=');
+}

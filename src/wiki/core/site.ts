@@ -4,7 +4,8 @@ import { LANGUAGE_CODES, type LanguageCode } from '@shared/languages';
 import { type Messages, setLanguage } from '@shared/i18n';
 import { pixelLanguage } from '@shared/pixel-font';
 import { SOURCE_URL } from '@shared/project-url';
-import { renderDirectory, renderPage, stylesheet } from '../layout/shell';
+import { renderDirectory, renderPage } from '../layout/shell';
+import { stylesheet } from '../layout/style';
 import { headingFont } from '../layout/fonts';
 import { CATEGORIES } from './categories';
 import type { Category, Collected } from './category';
@@ -83,6 +84,7 @@ function mergeShared(all: readonly Partial<SharedData>[]): SharedData {
     found: all.flatMap((part) => part.found ?? []),
     foundRuns: Math.max(0, ...all.map((part) => part.foundRuns ?? 0)),
     buffSources: all.flatMap((part) => part.buffSources ?? []),
+    pageIcons: Object.fromEntries(all.flatMap((part) => Object.entries(part.pageIcons ?? {}))),
   };
 }
 
@@ -143,7 +145,7 @@ function renderBody(build: Build, category: Category, page: PageId, language: La
   const contents = contentsOf(body);
   const findable = [...contents, ...listedOf(body)];
   build.findable.set(`${language} ${page}`, findable);
-  return { body, contents, findable };
+  return { body, contents, findable, info };
 }
 
 // 搜索数据要的小标题和列表项：这一页这种语言已经渲染过就用存下的。
@@ -165,7 +167,7 @@ function searchOf(build: Build, code: LanguageCode): string {
 
 function buildPage(build: Build, category: Category, page: PageId, language: LanguageCode) {
   const { options, selected } = build;
-  const { body, contents } = renderBody(build, category, page, language);
+  const { body, contents, info } = renderBody(build, category, page, language);
   const path = pagePath(page, language);
   const own = options.languages
     .map(({ code }) => code)
@@ -181,7 +183,7 @@ function buildPage(build: Build, category: Category, page: PageId, language: Lan
       current: one === page,
       spoiler: SPOILER_PAGES.has(one),
     }));
-  const html = renderPage({
+  const shell = {
     language,
     title,
     canonical: options.siteUrl + path,
@@ -204,7 +206,8 @@ function buildPage(build: Build, category: Category, page: PageId, language: Lan
     contents,
     spoiler: spoilerOf(category, page, language),
     body: language === 'en' ? englishGrammar(emphasize(body)) : emphasize(body),
-  });
+  };
+  const html = renderPage(shell, info);
   return { path: `${path}index.html`, language, html, headings: headingTexts(html) };
 }
 
@@ -273,12 +276,12 @@ const TITLE_FONTS: ReadonlySet<string> = new Set(
   ),
 );
 
-/** 样式表里只能指到标题字体。样式表里不用图片。 */
+/** 样式表里只能指到标题字体，和直接写在里面的几小块原版图片（layout/style/art.css）。 */
 export function styleProblems(css: string): string[] {
   return [...css.matchAll(/url\(['"]?([^'")]+)/g)]
     .map((match) => match[1] ?? '')
-    .filter((url) => !TITLE_FONTS.has(url))
-    .map((url) => `样式表里的 ${url} 不是标题字体`);
+    .filter((url) => !TITLE_FONTS.has(url) && !url.startsWith('data:image/webp;'))
+    .map((url) => `样式表里的 ${url} 不是标题字体，也不是写在样式表里的图`);
 }
 
 /** 取一次数以后，页面可以一页一页地生成。开发服务器按请求调用，打包和命令行用 generate。 */

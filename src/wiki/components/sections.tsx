@@ -6,8 +6,18 @@ import { anchorOf } from '../core/anchors';
 import { usePage } from '../core/page-context';
 import type { EntryId } from '../core/types';
 
-/** 是不是写在一个条目里面。 */
-const InsideEntry = createContext(false);
+interface Place {
+  /** 所在的那一节的锚点。 */
+  readonly anchor: string | undefined;
+  /** 那一节是不是一个条目。 */
+  readonly entry: boolean;
+}
+
+/** 写在哪一节里面。 */
+const PlaceContext = createContext<Place>({ anchor: undefined, entry: false });
+
+/** 所在的那一节的锚点，不在带锚点的一节里时是 undefined。只能在组件里调用。 */
+export const useSectionAnchor = (): string | undefined => useContext(PlaceContext).anchor;
 
 /**
  * 一个条目的一节：带锚点和标题。
@@ -21,7 +31,7 @@ export function Entry(props: { id: EntryId; children: JSX.Element }) {
   return (
     <section id={anchor}>
       <h2>{page.title(props.id)}</h2>
-      <InsideEntry value={true}>{props.children}</InsideEntry>
+      <PlaceContext value={{ anchor, entry: true }}>{props.children}</PlaceContext>
     </section>
   );
 }
@@ -39,22 +49,17 @@ export function Heading(props: { anchor?: string; depth?: number; children: JSX.
     }
     page.claim(anchor, 'heading');
   }
-  const level = Math.min(2 + (props.depth ?? 0), 5) + (useContext(InsideEntry) ? 1 : 0);
+  const level = Math.min(2 + (props.depth ?? 0), 5) + (useContext(PlaceContext).entry ? 1 : 0);
   const Tag = dynamic(() => `h${level}`);
-  // 已经没有代码用 data-sub。去掉它全部页面的输出都会变，等下次改页面的样子时一起去掉。
-  return (
-    <Tag id={anchor} data-sub>
-      {props.children}
-    </Tag>
-  );
+  return <Tag id={anchor}>{props.children}</Tag>;
 }
 
-/** 不是条目的一节，带框和标题。给了 anchor 的进页首目录和搜索。 */
+/** 不是条目的一节，带标题。给了 anchor 的进页首目录和搜索。 */
 export function Section(props: { title: JSX.Element; anchor?: string; children: JSX.Element }) {
   return (
     <section>
       <Heading anchor={props.anchor}>{props.title}</Heading>
-      {props.children}
+      <PlaceContext value={{ anchor: props.anchor, entry: false }}>{props.children}</PlaceContext>
     </section>
   );
 }

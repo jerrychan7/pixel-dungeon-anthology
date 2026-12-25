@@ -20,7 +20,14 @@ import { openScene } from './scene';
 import { stableText } from './stable';
 import type { SharedData } from './types';
 
-const NO_SHARED: SharedData = { drops: [], found: [], foundRuns: 0, buffSources: [] };
+/** 别的分类什么都没有交出来。 */
+export const NO_SHARED: SharedData = {
+  drops: [],
+  found: [],
+  foundRuns: 0,
+  buffSources: [],
+  pageIcons: {},
+};
 
 // 假的大图：原版的图从上到下排，左边空出几个像素，横、纵坐标都不是 0，页面漏加原图的位置时看得出来。
 function makeTestAtlas(): SpriteAtlas {

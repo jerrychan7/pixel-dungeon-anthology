@@ -11,7 +11,15 @@ import { contentsOf } from '../core/body';
 import { createPageInfo } from '../core/page-info';
 import { textOfMarkup } from '../core/markup';
 import { seededRandom, withRandom } from '../core/random';
-import { cellsOf, entryOf, overviewOf, rowsOf, TEST_ATLAS, testCategory } from '../core/testing';
+import {
+  cellsOf,
+  entryOf,
+  overviewOf,
+  rowsOf,
+  NO_SHARED,
+  TEST_ATLAS,
+  testCategory,
+} from '../core/testing';
 import { putTarget } from '../core/measure';
 import { openScene, place, settle } from '../core/scene';
 import { collect, type MonsterRow } from './collect';
@@ -163,7 +171,7 @@ describe('怪物页的总表', () => {
   const info = createPageInfo({
     language: 'en',
     page: 'monsters',
-    shared: { drops: data.drops, found: [], foundRuns: 0, buffSources: [] },
+    shared: { ...NO_SHARED, drops: data.drops },
     category: 'monsters',
     drafts: new Map([['monsters', draft]]),
     atlas: TEST_ATLAS,

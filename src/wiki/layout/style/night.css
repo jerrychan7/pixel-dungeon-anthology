@@ -1,0 +1,205 @@
+/* 夜读：没有外框，靠留白、字的大小和深浅分层次。像一本排版安静的说明书，图放在物品格里。 */
+@media screen {
+  [data-look='night'] {
+    --page: #1b1b1d;
+    --sheet: #1b1b1d;
+    --raised: #242427;
+    --slot: #2a2a2e;
+    --line: #34343a;
+    --text: #d8d5cb;
+    --muted: #a19d92;
+    --strong: #f6f1e2;
+    --link: #e6bf73;
+    --advice: #8fc49a;
+    --button: #e6bf73;
+    --button-text: #1b1b1d;
+    --bar: #1b1b1d;
+    --bar-text: #d8d5cb;
+    --bar-muted: #a19d92;
+    --menu: #242427;
+    --field: #242427;
+    --field-line: #77746b;
+    --nav: 11.5rem;
+    --gap: 3.5rem;
+    --main: 44rem;
+
+    /* 条目之间只有留白和一条细线。 */
+    section {
+      padding-block-start: 2.5rem;
+      border-block-start: 1px solid var(--line);
+    }
+    .frame + section {
+      margin-block-start: 1.25rem;
+    }
+    section:target > h2 {
+      color: var(--link);
+    }
+    .about {
+      color: var(--muted);
+    }
+
+    /* 数值排成一行几个：小字的名称在上，数在下。放不下的一项自己占一行。 */
+    .facts {
+      max-width: none;
+    }
+    .facts tbody {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
+      gap: 0.875rem 1rem;
+    }
+    .facts tr {
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 0;
+      border: 0;
+    }
+    .facts :is(th, td) {
+      padding: 0;
+    }
+    .facts th {
+      font-size: 0.8125rem;
+    }
+    .facts td {
+      font-size: 1.125rem;
+      color: var(--strong);
+    }
+    .facts .long {
+      grid-column: 1 / -1;
+    }
+    .facts .long td {
+      font-size: 1rem;
+    }
+
+    .advice {
+      border-inline-start: 3px solid var(--advice);
+      padding-inline-start: 1rem;
+    }
+    .kind .sprite {
+      display: none;
+    }
+
+    .tiles {
+      grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+      gap: 0.5rem 1rem;
+    }
+    .tiles li {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      column-gap: 0.75rem;
+      padding-block: 0.25rem;
+    }
+    .tiles .icon {
+      grid-row: 1 / 3;
+      width: 48px;
+      height: 48px;
+      background: var(--slot);
+      overflow: hidden;
+    }
+    .tiles li:not(:has(> small)) > :nth-child(2) {
+      grid-row: 1 / 3;
+    }
+    .tiles li > small {
+      grid-column: 2;
+      line-height: 1.2;
+    }
+    .tiles li:hover .icon {
+      background: var(--line);
+    }
+    &[data-page='home'] section {
+      margin-block-start: 2rem;
+      padding-block-start: 1.5rem;
+    }
+    &[data-page='home'] .frame p {
+      margin-block-start: 0.25rem;
+      color: var(--muted);
+    }
+
+    @media (min-width: 40rem) {
+      .facts tbody {
+        grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+      }
+    }
+    @media (min-width: 62rem) {
+      .side a:not([aria-current='page']) {
+        color: var(--muted);
+      }
+      :is(.side, .contents) a:hover {
+        color: var(--strong);
+      }
+    }
+    /* 够宽时目录停在右边，跟着正文走。 */
+    @media (min-width: 78rem) {
+      --main: 59rem;
+
+      .layout > main {
+        display: grid;
+        grid-template-columns: minmax(0, 44rem) 11.5rem;
+        column-gap: 3.5rem;
+        align-content: start;
+      }
+      .layout > main > *,
+      .spoiler-content > * {
+        grid-column: 1;
+        min-width: 0;
+      }
+      .layout > main > .spoiler {
+        grid-column: 1 / 3;
+      }
+      .spoiler[data-shown] > .spoiler-content,
+      .spoiler-check:checked ~ .spoiler-content {
+        display: grid;
+        grid-template-columns: minmax(0, 44rem) 11.5rem;
+        column-gap: 3.5rem;
+      }
+      .spoiler-content > .spoiler-again {
+        justify-self: start;
+      }
+      main .contents,
+      main:has(.overview) .contents {
+        display: block;
+        grid-column: 2;
+        grid-row: 1 / span 4;
+        align-self: start;
+        position: sticky;
+        inset-block-start: 3.5rem;
+        max-height: calc(100vh - 3.5rem);
+        overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: var(--line) transparent;
+        padding-block: 0.25rem 2rem;
+        margin: 0;
+        font-size: 0.875rem;
+      }
+      /* 目录在这里总是展开的，不能收起。 */
+      .contents details::details-content {
+        content-visibility: visible;
+        display: block;
+        block-size: auto;
+      }
+      .contents summary {
+        list-style: none;
+        pointer-events: none;
+        padding-block-start: 0;
+      }
+      .contents summary::-webkit-details-marker {
+        display: none;
+      }
+      .contents ul {
+        flex-direction: column;
+        border-inline-start: 1px solid var(--line);
+        padding-inline-start: 1rem;
+      }
+      .contents a {
+        color: var(--muted);
+        padding-block: 0.2rem;
+      }
+      .contents li[data-level='3'] {
+        padding-inline-start: 0.75rem;
+      }
+      .contents li[data-level='4'] {
+        padding-inline-start: 1.5rem;
+      }
+    }
+  }
+}

@@ -7,7 +7,7 @@ import { Challenges } from '@content/Challenges';
 import { Dungeon } from '@logic/Dungeon';
 import { createPageInfo } from '../core/page-info';
 import { openScene } from '../core/scene';
-import { TEST_ATLAS, testCategory } from '../core/testing';
+import { NO_SHARED, TEST_ATLAS, testCategory } from '../core/testing';
 import { collect } from './collect';
 import { anchorFor } from './badges';
 import { badges } from '.';
@@ -22,7 +22,7 @@ function page(id: 'badges' | 'challenges'): string {
   const info = createPageInfo({
     language: 'en',
     page: id,
-    shared: { drops: [], found: [], foundRuns: 0, buffSources: [] },
+    shared: NO_SHARED,
     category: 'badges',
     drafts: new Map([['badges', badges.draft]]),
     atlas: TEST_ATLAS,

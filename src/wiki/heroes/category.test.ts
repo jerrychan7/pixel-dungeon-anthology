@@ -29,7 +29,7 @@ import { createPageInfo } from '../core/page-info';
 import { cellAt, putTarget } from '../core/measure';
 import { seededRandom, withRandom } from '../core/random';
 import { openScene, place, settle } from '../core/scene';
-import { storedCollect, TEST_ATLAS, testCategory } from '../core/testing';
+import { storedCollect, NO_SHARED, TEST_ATLAS, testCategory } from '../core/testing';
 import { collect } from './collect';
 import { heroes } from '.';
 import { WAYS } from './parts';
@@ -79,7 +79,7 @@ describe('页面', () => {
     const info = createPageInfo({
       language: 'en',
       page: 'heroes',
-      shared: { drops: [], found: [], foundRuns: 0, buffSources: [] },
+      shared: NO_SHARED,
       category: 'heroes',
       drafts: new Map([['heroes', heroes.draft]]),
       atlas: TEST_ATLAS,

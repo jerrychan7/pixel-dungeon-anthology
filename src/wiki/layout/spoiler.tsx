@@ -4,16 +4,18 @@
 // 自己把它展开，读者还没选就看到了内容。
 // - 没有脚本时“显示内容”是一个复选框，勾上由样式显示内容。
 // - 有脚本时换成按钮，并记住选过的页面，见 spoiler-inline.js。
-// 不显示内容的样式写在页面里，样式表没有载入时内容也不会露出来。
+// 不显示内容的样式写在页面里，样式表没有载入时内容也不会露出来。按钮和文字的样子在 style/ 里。
 
 import { readFileSync } from 'node:fs';
 import type { LanguageCode } from '@shared/languages';
 import { gameKey } from '@shared/storage-names';
 import type { JSX } from '@solidjs/web';
+import { Sprite } from '../components/Sprite';
 import { draftText } from '../core/draft-format';
 import { scriptCode } from '../core/markup';
 import { GAME, type PageId } from '../core/pages';
 import { draft } from './draft';
+import { LOCKED_DOOR } from './Scene';
 
 const SCRIPT = scriptCode(readFileSync(new URL('./spoiler-inline.js', import.meta.url), 'utf8'));
 
@@ -26,23 +28,7 @@ const STYLE = `
 .spoiler-check { position: absolute; opacity: 0; }
 /* 没有脚本时显示内容以后复选框还能走到：得到焦点时让它看得见。 */
 .spoiler-check:checked:focus-visible { position: static; opacity: 1; }
-.spoiler-choices { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
-.spoiler label, .spoiler button {
-  display: inline-block;
-  font: inherit;
-  cursor: pointer;
-  color: var(--link);
-  background: var(--shade);
-  border: 2px solid var(--light);
-  outline: 2px solid #000;
-  padding: 0.5rem 1rem;
-}
-.spoiler-check:focus-visible ~ .spoiler-notice label, .spoiler button:focus-visible {
-  outline: 3px solid #fff;
-}
-.spoiler-back { display: inline-block; padding-block: 0.5rem; }
-.spoiler-remember { color: var(--muted); font-size: 0.875rem; }
-.spoiler .spoiler-again { display: none; margin-block-end: 12px; font-size: 0.875rem; }
+.spoiler .spoiler-again { display: none; }
 .spoiler[data-remembers] > .spoiler-content > .spoiler-again { display: inline-block; }
 @media print {
   .spoiler-choices, .spoiler-remember,
@@ -75,7 +61,10 @@ export function Spoiler(props: {
     // 各语言的版本共用一个名字：在一种语言里选过，换语言不再问。
     <div class="spoiler" data-key={gameKey(GAME, `wiki-spoiler:${props.page}`)}>
       <input type="checkbox" class="spoiler-check" id="spoiler-check" autocomplete="off" />
-      <div class="spoiler-notice frame">
+      <div class="spoiler-notice">
+        <span class="door">
+          <Sprite of={LOCKED_DOOR} scale={4} />
+        </span>
         <p>
           <strong>{own('spoilerWarning')}</strong>
         </p>
