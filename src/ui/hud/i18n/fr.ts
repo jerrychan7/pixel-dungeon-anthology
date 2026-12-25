@@ -28,7 +28,7 @@ export default {
     busy: 'Occupé',
   },
   DangerIndicator: {
-    visibleEnemies: 'Ennemis visibles : {count}',
+    visibleEnemies: { one: 'Ennemis visibles : {count}', other: 'Ennemis visibles : {count}' },
   },
   LootIndicator: {
     pickUp: 'Prendre',

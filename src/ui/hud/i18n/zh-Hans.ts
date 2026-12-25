@@ -6,7 +6,7 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   Toolbar: {
-    examinePrompt: '选择检查一个区域',
+    examinePrompt: '选择检视一个区域',
     label: '工具栏',
     wait: '等待',
     search: '搜索',
@@ -28,7 +28,7 @@ export default {
     busy: '忙碌中',
   },
   DangerIndicator: {
-    visibleEnemies: '视野内有{count}个敌人',
+    visibleEnemies: { other: '视野内有{count}个敌人' },
   },
   LootIndicator: {
     pickUp: '拾取',

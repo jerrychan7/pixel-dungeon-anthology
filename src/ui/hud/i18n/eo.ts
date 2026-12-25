@@ -29,7 +29,7 @@ export default {
     busy: 'Okupata',
   },
   DangerIndicator: {
-    visibleEnemies: '{count} videbla malamiko|{count} videblaj malamikoj',
+    visibleEnemies: { one: '{count} videbla malamiko', other: '{count} videblaj malamikoj' },
   },
   LootIndicator: {
     pickUp: 'Kolekti',

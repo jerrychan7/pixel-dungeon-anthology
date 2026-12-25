@@ -28,7 +28,7 @@ export default {
     busy: 'Sibuk',
   },
   DangerIndicator: {
-    visibleEnemies: '{count} musuh kelihatan',
+    visibleEnemies: { other: '{count} musuh kelihatan' },
   },
   LootIndicator: {
     pickUp: 'Ambil',

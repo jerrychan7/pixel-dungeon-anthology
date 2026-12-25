@@ -28,7 +28,7 @@ export default {
     busy: 'In azione',
   },
   DangerIndicator: {
-    visibleEnemies: 'Nemici in vista: {count}',
+    visibleEnemies: { one: 'Nemici in vista: {count}', other: 'Nemici in vista: {count}' },
   },
   LootIndicator: {
     pickUp: 'Raccogli',

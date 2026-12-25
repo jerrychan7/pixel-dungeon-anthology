@@ -33,18 +33,25 @@ export interface ItemSlotProps {
   readonly enabled?: () => boolean;
 }
 
+// 三个角的文字已经写进按钮的名称（slotLabel），对读屏软件藏起来，免得读两遍。
 function Contents(props: { item: ItemView; hideParams: boolean; plain: boolean }) {
   return (
     <>
       <ItemIcon class="pd-slot-icon" look={props.item.look} />
-      <span class="pd-slot-top-left">
+      <span class="pd-slot-top-left" aria-hidden="true">
         <bdi dir="ltr">{shownText(props.item.topLeft)}</bdi>
       </span>
       <Show when={!props.hideParams}>
-        <span class={['pd-slot-top-right', `pd-tone-${props.item.strength?.tone ?? 'normal'}`]}>
+        <span
+          class={['pd-slot-top-right', `pd-tone-${props.item.strength?.tone ?? 'normal'}`]}
+          aria-hidden="true"
+        >
           <bdi dir="ltr">{props.item.strength?.text}</bdi>
         </span>
-        <span class={['pd-slot-bottom-right', `pd-tone-${props.item.level?.tone ?? 'normal'}`]}>
+        <span
+          class={['pd-slot-bottom-right', `pd-tone-${props.item.level?.tone ?? 'normal'}`]}
+          aria-hidden="true"
+        >
           <bdi dir="ltr">{props.item.level?.text}</bdi>
         </span>
       </Show>

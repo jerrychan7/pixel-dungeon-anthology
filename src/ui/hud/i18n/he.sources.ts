@@ -16,7 +16,9 @@ export default {
   'Banner.gameOver': { own: '自译，未经母语者审校' },
   'Banner.bossSlain': { own: '自译，未经母语者审校' },
   'BusyIndicator.busy': { own: '自译，未经母语者审校' },
-  'DangerIndicator.visibleEnemies': { own: '自译，未经母语者审校' },
+  'DangerIndicator.visibleEnemies.one': { own: '自译，未经母语者审校' },
+  'DangerIndicator.visibleEnemies.two': { own: '自译，未经母语者审校' },
+  'DangerIndicator.visibleEnemies.other': { own: '自译，未经母语者审校' },
   'LootIndicator.pickUp': {
     from: ['remixed', 'Item_ACPickup'],
     edits: [['לקחת', 'איסוף']],

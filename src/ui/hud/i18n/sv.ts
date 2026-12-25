@@ -28,7 +28,7 @@ export default {
     busy: 'Upptagen',
   },
   DangerIndicator: {
-    visibleEnemies: 'Synliga fiender: {count}',
+    visibleEnemies: { one: 'Synliga fiender: {count}', other: 'Synliga fiender: {count}' },
   },
   LootIndicator: {
     pickUp: 'Plocka upp',

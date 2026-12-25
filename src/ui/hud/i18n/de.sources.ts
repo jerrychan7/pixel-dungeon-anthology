@@ -31,7 +31,10 @@ export default {
   'BusyIndicator.busy': {
     own: '自译，未经母语者审校',
   },
-  'DangerIndicator.visibleEnemies': {
+  'DangerIndicator.visibleEnemies.one': {
+    own: '自译，未经母语者审校',
+  },
+  'DangerIndicator.visibleEnemies.other': {
     own: '自译，未经母语者审校',
   },
   'LootIndicator.pickUp': ['shattered', 'scenes.gamescene.pick_up'],

@@ -17,7 +17,9 @@ export default {
   AttackIndicator: { attack: 'Saldır: {name}' },
   Banner: { gameOver: 'Oyun Bitti', bossSlain: 'Baş düşman yenildi' },
   BusyIndicator: { busy: 'Meşgul' },
-  DangerIndicator: { visibleEnemies: 'Görünen düşman: {count}' },
+  DangerIndicator: {
+    visibleEnemies: { one: 'Görünen düşman: {count}', other: 'Görünen düşman: {count}' },
+  },
   LootIndicator: { pickUp: 'Topla' },
   ResumeButton: { resume: 'Devam et' },
   StatusPane: { hero: 'Kahraman', health: 'Can', menu: 'Menü' },

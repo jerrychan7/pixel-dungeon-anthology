@@ -6,11 +6,11 @@ import type { Translation } from '@shared/i18n';
 
 export default {
   Toolbar: {
-    examinePrompt: '選擇檢查一個區域',
+    examinePrompt: '選擇檢視一個區域',
     label: '工具列',
     wait: '等待',
     search: '搜尋',
-    examine: '搜查',
+    examine: '檢視',
     inventory: '打開背包',
   },
   QuickSlot: {
@@ -28,7 +28,7 @@ export default {
     busy: '忙碌中',
   },
   DangerIndicator: {
-    visibleEnemies: '視野內有{count}個敵人',
+    visibleEnemies: { other: '視野內有{count}個敵人' },
   },
   LootIndicator: {
     pickUp: '拿起',

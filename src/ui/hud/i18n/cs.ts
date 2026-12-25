@@ -28,7 +28,11 @@ export default {
     busy: 'Zaneprázdněno',
   },
   DangerIndicator: {
-    visibleEnemies: 'Nepřátel na dohled: {count}',
+    visibleEnemies: {
+      one: 'Nepřátel na dohled: {count}',
+      few: 'Nepřátel na dohled: {count}',
+      other: 'Nepřátel na dohled: {count}',
+    },
   },
   LootIndicator: {
     pickUp: 'Sebrat',

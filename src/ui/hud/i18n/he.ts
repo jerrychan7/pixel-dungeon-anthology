@@ -28,7 +28,11 @@ export default {
     busy: 'עסוק',
   },
   DangerIndicator: {
-    visibleEnemies: 'אויבים בטווח ראייה: {count}',
+    visibleEnemies: {
+      one: 'אויבים בטווח ראייה: {count}',
+      two: 'אויבים בטווח ראייה: {count}',
+      other: 'אויבים בטווח ראייה: {count}',
+    },
   },
   LootIndicator: {
     pickUp: 'איסוף',

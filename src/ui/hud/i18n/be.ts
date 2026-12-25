@@ -29,8 +29,12 @@ export default {
     busy: 'Заняты',
   },
   DangerIndicator: {
-    visibleEnemies:
-      '{count} бачны вораг|{count} бачныя ворагі|{count} бачных ворагаў|{count} бачнага ворага',
+    visibleEnemies: {
+      one: '{count} бачны вораг',
+      few: '{count} бачныя ворагі',
+      many: '{count} бачных ворагаў',
+      other: '{count} бачнага ворага',
+    },
   },
   LootIndicator: {
     pickUp: 'Падабраць',

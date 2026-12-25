@@ -28,7 +28,7 @@ export default {
   'Banner.gameOver': ['remixed', 'SurfaceScene_GameOver'],
   'Banner.bossSlain': { own: '自译，未经母语者审校' },
   'BusyIndicator.busy': { own: '自译，未经母语者审校' },
-  'DangerIndicator.visibleEnemies': { own: '自译，未经母语者审校' },
+  'DangerIndicator.visibleEnemies.other': { own: '自译，未经母语者审校' },
   'LootIndicator.pickUp': ['remixed', 'Item_ACPickup'],
   'ResumeButton.resume': { own: '自译，未经母语者审校' },
   'StatusPane.hero': { own: '自译，未经母语者审校' },

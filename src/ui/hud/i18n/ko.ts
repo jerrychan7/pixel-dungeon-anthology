@@ -28,7 +28,7 @@ export default {
     busy: '처리 중',
   },
   DangerIndicator: {
-    visibleEnemies: '보이는 적: {count}',
+    visibleEnemies: { other: '보이는 적: {count}' },
   },
   LootIndicator: {
     pickUp: '줍기',

@@ -28,7 +28,12 @@ export default {
     busy: 'Занято',
   },
   DangerIndicator: {
-    visibleEnemies: 'Видимых врагов: {count}',
+    visibleEnemies: {
+      one: 'Видимых врагов: {count}',
+      few: 'Видимых врагов: {count}',
+      many: 'Видимых врагов: {count}',
+      other: 'Видимых врагов: {count}',
+    },
   },
   LootIndicator: {
     pickUp: 'Взять',

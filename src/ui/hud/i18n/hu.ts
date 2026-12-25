@@ -28,7 +28,7 @@ export default {
     busy: 'Folyamatban',
   },
   DangerIndicator: {
-    visibleEnemies: '{count} látható ellenség',
+    visibleEnemies: { one: '{count} látható ellenség', other: '{count} látható ellenség' },
   },
   LootIndicator: {
     pickUp: 'Felvesz',

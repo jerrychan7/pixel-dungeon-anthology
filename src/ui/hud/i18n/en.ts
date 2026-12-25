@@ -26,7 +26,7 @@ export const en = {
     busy: 'Busy',
   },
   DangerIndicator: {
-    visibleEnemies: '{count} visible enemies',
+    visibleEnemies: { one: '{count} visible enemy', other: '{count} visible enemies' },
   },
   LootIndicator: {
     pickUp: 'Pick up',

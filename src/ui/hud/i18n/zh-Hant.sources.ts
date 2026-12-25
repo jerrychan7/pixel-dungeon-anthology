@@ -5,7 +5,7 @@ import type { en } from './en';
 
 // 第三项是取用时去掉的后缀。own 是没照抄的原因。
 export default {
-  'Toolbar.examinePrompt': ['remixed', 'Toolbar_Info2'],
+  'Toolbar.examinePrompt': { own: '来源写「檢查」，这里和按钮的名字统一用「檢視」' },
   'QuickSlot.selectItem': ['remixed', 'QuickSlot_SelectedItem'],
   'Banner.gameOver': ['shattered', 'scenes.surfacescene.exit'],
   'LootIndicator.pickUp': ['shattered', 'scenes.gamescene.pick_up'],
@@ -14,14 +14,14 @@ export default {
   'Toast.close': ['shattered', 'windows.wndsupportprompt.close'],
   'Toolbar.wait': ['shattered', 'windows.wndkeybindings.wait'],
   'Toolbar.search': ['shattered', 'actors.hero.hero.search'],
-  'Toolbar.examine': ['shattered', 'scenes.gamescene.examine'],
+  'Toolbar.examine': { own: '来源写「搜查」，和「搜索」按钮分不清，和简体一样用「檢視」' },
   'Toolbar.inventory': ['shattered', 'windows.wndkeybindings.inventory'],
   'Toolbar.label': { own: '自译，未经母语者审校' },
   'QuickSlot.empty': { own: '自译，未经母语者审校' },
   'AttackIndicator.attack': { own: '自译，未经母语者审校' },
   'Banner.bossSlain': { own: '自译，未经母语者审校' },
   'BusyIndicator.busy': { own: '自译，未经母语者审校' },
-  'DangerIndicator.visibleEnemies': { own: '自译，未经母语者审校' },
+  'DangerIndicator.visibleEnemies.other': { own: '自译，未经母语者审校' },
   'ResumeButton.resume': { own: '自译，未经母语者审校' },
   'StatusPane.hero': { own: '自译，未经母语者审校' },
 } satisfies TranslationSources<typeof en>;

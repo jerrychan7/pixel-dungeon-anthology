@@ -68,6 +68,12 @@
   color: inherit;
   font: inherit;
 }
+/* 头像、菜单和工具栏按钮的焦点框和快捷栏、窗口里的按钮一样。浏览器默认的深蓝细线在深色上看不见。 */
+.pd-status button:focus-visible,
+.pd-tool:focus-visible {
+  outline: var(--px) solid var(--color-title);
+  outline-offset: calc(var(--px) * -1);
+}
 .pd-avatar {
   inset-inline-start: 0;
   top: 0;

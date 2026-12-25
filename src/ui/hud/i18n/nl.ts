@@ -28,7 +28,7 @@ export default {
     busy: 'Bezig',
   },
   DangerIndicator: {
-    visibleEnemies: 'Zichtbare vijanden: {count}',
+    visibleEnemies: { one: 'Zichtbare vijanden: {count}', other: 'Zichtbare vijanden: {count}' },
   },
   LootIndicator: {
     pickUp: 'Pak op',

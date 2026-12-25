@@ -28,7 +28,7 @@ export default {
     busy: '処理中',
   },
   DangerIndicator: {
-    visibleEnemies: '視界内の敵：{count}体',
+    visibleEnemies: { other: '視界内の敵：{count}体' },
   },
   LootIndicator: {
     pickUp: '拾う',

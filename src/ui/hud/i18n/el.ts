@@ -17,7 +17,9 @@ export default {
   AttackIndicator: { attack: 'Επίθεση: {name}' },
   Banner: { gameOver: 'Τέλος παιχνιδιού', bossSlain: 'Ο αρχηγός νικήθηκε' },
   BusyIndicator: { busy: 'Σε εξέλιξη' },
-  DangerIndicator: { visibleEnemies: 'Ορατοί εχθροί: {count}' },
+  DangerIndicator: {
+    visibleEnemies: { one: 'Ορατοί εχθροί: {count}', other: 'Ορατοί εχθροί: {count}' },
+  },
   LootIndicator: { pickUp: 'Μάζεμα' },
   ResumeButton: { resume: 'Συνέχιση' },
   StatusPane: { hero: 'Ήρωας', health: 'Ζωή', menu: 'Μενού' },

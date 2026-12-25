@@ -28,7 +28,14 @@ export default {
     busy: 'مشغول',
   },
   DangerIndicator: {
-    visibleEnemies: 'أعداء في مرمى البصر: {count}',
+    visibleEnemies: {
+      zero: 'أعداء في مرمى البصر: {count}',
+      one: 'أعداء في مرمى البصر: {count}',
+      two: 'أعداء في مرمى البصر: {count}',
+      few: 'أعداء في مرمى البصر: {count}',
+      many: 'أعداء في مرمى البصر: {count}',
+      other: 'أعداء في مرمى البصر: {count}',
+    },
   },
   LootIndicator: {
     pickUp: 'التقاط',

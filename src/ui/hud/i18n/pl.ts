@@ -28,7 +28,12 @@ export default {
     busy: 'Zajęte',
   },
   DangerIndicator: {
-    visibleEnemies: 'Widoczni wrogowie: {count}',
+    visibleEnemies: {
+      one: 'Widoczni wrogowie: {count}',
+      few: 'Widoczni wrogowie: {count}',
+      many: 'Widoczni wrogowie: {count}',
+      other: 'Widoczni wrogowie: {count}',
+    },
   },
   LootIndicator: {
     pickUp: 'Podnieś',

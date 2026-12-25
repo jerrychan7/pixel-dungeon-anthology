@@ -28,7 +28,7 @@ export default {
     busy: 'Đang bận',
   },
   DangerIndicator: {
-    visibleEnemies: '{count} kẻ địch trong tầm nhìn',
+    visibleEnemies: { other: '{count} kẻ địch trong tầm nhìn' },
   },
   LootIndicator: {
     pickUp: 'Nhặt lên',
