@@ -12,6 +12,8 @@ Terror keeps {actors.mobs.Goo}, {actors.mobs.Tengu} and {actors.mobs.King} from 
 
 <!-- rules: logic/actors/mobs/Goo.ts logic/levels/SewerBossLevel.ts logic/actors/buffs/Ooze.ts logic/actors/buffs/Burning.ts logic/actors/mobs/Mob.ts logic/actors/mobs/AiState.ts | digest: f9640fff3078 -->
 
+{table.goo}
+
 **[Rules]**
 
 - Once it moves, the stairs up are flooded until it dies. In water it regains {goo.heal} health per turn.
@@ -30,6 +32,8 @@ Terror keeps {actors.mobs.Goo}, {actors.mobs.Tengu} and {actors.mobs.King} from 
 
 <!-- rules: logic/actors/mobs/Tengu.ts logic/levels/PrisonBossLevel.ts | digest: 7aa75930ee88 -->
 
+{table.tengu}
+
 **[Rules]**
 
 - It hits from any distance along a clear straight line; when it sees you but cannot hit, it teleports.
@@ -45,6 +49,8 @@ Terror keeps {actors.mobs.Goo}, {actors.mobs.Tengu} and {actors.mobs.King} from 
 ## {actors.mobs.DM300} {#dm300}
 
 <!-- rules: logic/actors/mobs/DM300.ts logic/levels/CavesBossLevel.ts logic/actors/buffs/GasesImmunity.ts logic/actors/mobs/AiState.ts logic/actors/blobs/ToxicGas.ts logic/items/potions/PotionOfPurity.ts | digest: 0743ca1f4e93 -->
+
+{table.dm300}
 
 **[Rules]**
 
@@ -64,6 +70,8 @@ Terror keeps {actors.mobs.Goo}, {actors.mobs.Tengu} and {actors.mobs.King} from 
 
 <!-- rules: logic/actors/mobs/King.ts logic/actors/Char.ts logic/levels/CityBossLevel.ts | digest: 0a1176dc22be -->
 
+{table.king}
+
 **[Rules]**
 
 - His armor is heavy. While short of minions he walks to a pedestal to summon {actors.mobs.King.Undead} instead of attacking; the two pedestals alternate.
@@ -80,6 +88,8 @@ Terror keeps {actors.mobs.Goo}, {actors.mobs.Tengu} and {actors.mobs.King} from 
 ## {actors.mobs.Yog} {#yog}
 
 <!-- rules: logic/actors/mobs/Yog.ts logic/levels/HallsBossLevel.ts logic/actors/Char.ts logic/actors/buffs/Burning.ts logic/actors/blobs/Fire.ts | digest: 9cbfaa607ab1 -->
+
+{table.yog}
 
 **[Rules]**
 

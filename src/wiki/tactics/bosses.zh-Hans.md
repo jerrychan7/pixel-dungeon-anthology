@@ -12,6 +12,8 @@
 
 <!-- rules: logic/actors/mobs/Goo.ts logic/levels/SewerBossLevel.ts logic/actors/buffs/Ooze.ts logic/actors/buffs/Burning.ts logic/actors/mobs/Mob.ts logic/actors/mobs/AiState.ts | digest: f9640fff3078 -->
 
+{table.goo}
+
 **【规则】**
 
 - 它一动，上楼的楼梯就被淹，打死才能离开。在水里每回合回 {goo.heal} 点生命。
@@ -30,6 +32,8 @@
 
 <!-- rules: logic/actors/mobs/Tengu.ts logic/levels/PrisonBossLevel.ts | digest: 7aa75930ee88 -->
 
+{table.tengu}
+
 **【规则】**
 
 - 只要和你之间直线无阻，任何距离都能打你；看得见你却打不到时瞬移。
@@ -45,6 +49,8 @@
 ## {actors.mobs.DM300} {#dm300}
 
 <!-- rules: logic/actors/mobs/DM300.ts logic/levels/CavesBossLevel.ts logic/actors/buffs/GasesImmunity.ts logic/actors/mobs/AiState.ts logic/actors/blobs/ToxicGas.ts logic/items/potions/PotionOfPurity.ts | digest: 0743ca1f4e93 -->
+
+{table.dm300}
 
 **【规则】**
 
@@ -64,6 +70,8 @@
 
 <!-- rules: logic/actors/mobs/King.ts logic/actors/Char.ts logic/levels/CityBossLevel.ts | digest: 0a1176dc22be -->
 
+{table.king}
+
 **【规则】**
 
 - 他护甲很厚。手下不够数时走到基座上召唤{actors.mobs.King.Undead}，而不是打你；两个基座轮换。
@@ -80,6 +88,8 @@
 ## {actors.mobs.Yog} {#yog}
 
 <!-- rules: logic/actors/mobs/Yog.ts logic/levels/HallsBossLevel.ts logic/actors/Char.ts logic/actors/buffs/Burning.ts logic/actors/blobs/Fire.ts | digest: 9cbfaa607ab1 -->
+
+{table.yog}
 
 **【规则】**
 

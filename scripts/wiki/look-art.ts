@@ -36,6 +36,7 @@ export const PIECES: Readonly<Record<string, Piece>> = {
     [0, 1, 2, 3, 4].flatMap((region) => [
       [`floor-${region}`, square(`tiles${region}.png`, 16, 0, 16)],
       [`wall-${region}`, square(`tiles${region}.png`, 64, 0, 16)],
+      [`water-${region}`, square(`water${region}.png`, 0, 0, 32)],
     ]),
   ),
 };

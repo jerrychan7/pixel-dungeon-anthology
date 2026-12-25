@@ -918,11 +918,50 @@ h2:has(+ .vista)::before {
   inset-inline-start: calc(var(--column) * var(--tile));
   top: calc((var(--row) + 1) * var(--tile));
 }
+/* 水面图块只有岸边，水在下面。 */
+.vista-tiles .water {
+  background: var(--water) calc(var(--column) * var(--tile) * -1)
+    calc(var(--row) * var(--tile) * -1) / calc(var(--tile) * 2);
+}
 .vista .sprite {
   display: block;
 }
-.vista a:hover {
+/* 打首领：怪物和战士隔开几格，转过来对着他。 */
+.fight {
+  flex-wrap: nowrap;
+  column-gap: 1.25rem;
+}
+/* 有四只时（Yog 那一幅）窄屏上要挤一挤才站得下。 */
+.fight:has(a:nth-of-type(4)) {
+  column-gap: 0.25rem;
+}
+.fight > .sprite {
+  margin-inline-end: 1.25rem;
+}
+@media (min-width: 40rem) {
+  .fight,
+  .fight:has(a:nth-of-type(4)) {
+    column-gap: 1.5rem;
+  }
+  .fight > .sprite {
+    margin-inline-end: 4rem;
+  }
+}
+.fight a > .sprite {
+  scale: -1 1;
+}
+.vista a {
+  position: relative;
+}
+.vista a:hover > .sprite {
   translate: 0 -3px;
+}
+/* 脚下的一格和地板对齐：怪物的脚离这一格的下沿三分之一格。 */
+.vista .base {
+  position: absolute;
+  z-index: -1;
+  inset-block-end: calc(var(--tile) / -3);
+  left: calc(50% - var(--tile) / 2);
 }
 
 /* 讲界面的几页：编号方块压在截图上，图按整数倍放大；编号方块的位置是图里的坐标。 */
