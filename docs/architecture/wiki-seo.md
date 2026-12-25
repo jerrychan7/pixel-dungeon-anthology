@@ -300,7 +300,7 @@ wiki 页面的 `<head>` 由外壳里的 `Head` 组件写出，分类和页面都
 
 | 步 | 做什么 | 主要改哪些文件 |
 |---|---|---|
-| 1 | 先加 html-validate，修好它查出的三处结构错误 | `package.json`、[badges.ts](../../src/wiki/badges/badges.ts) 的「全包裹购入」（段落里放了列表）、[challenges.ts](../../src/wiki/badges/challenges.ts) 的「没入黑暗」（段落里放了表格）、[start.zh-Hans.md](../../src/wiki/tactics/start.zh-Hans.md) 和英文版第 151 行（链接里套了链接） |
+| 1 | 先加 html-validate，修好它查出的三处结构错误 | `package.json`、[badges.tsx](../../src/wiki/badges/badges.tsx) 的「全包裹购入」（段落里放了列表）、[challenges.tsx](../../src/wiki/badges/challenges.tsx) 的「没入黑暗」（段落里放了表格）、[start.zh-Hans.md](../../src/wiki/tactics/start.zh-Hans.md) 和英文版第 151 行（链接里套了链接） |
 | 2 | 写检查程序和它的测试，先不接到打包上 | 新的 `scripts/seo/check.ts`、`scripts/seo/check.test.ts`；[built.ts](../../scripts/wiki/built.ts) 里查规范网址、语言列表的部分搬过来 |
 | 3 | 算出哪些页面收录；语言列表只列收录的；加 `noindex` | [pages.ts](../../src/wiki/core/pages.ts)、[site.ts](../../src/wiki/core/site.ts) |
 | 4 | 标题和描述的表，中英文 | 新的 `src/wiki/layout/page-seo.ts`、含剧透页面的描述从 `spoiler` 里挪出来 |

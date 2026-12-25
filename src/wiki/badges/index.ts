@@ -1,8 +1,8 @@
-// 徽章页和挑战页（排行榜得分写在挑战页末尾）。取数在 collect.ts，页面在 badges.ts、challenges.ts。
+// 徽章页和挑战页（排行榜得分写在挑战页末尾）。取数在 collect.ts，页面在 badges.tsx、challenges.tsx。
 
 import { defineCategory } from '../core/category';
-import { renderBadges } from './badges';
-import { renderChallenges } from './challenges';
+import { BadgesPage } from './badges';
+import { ChallengesPage } from './challenges';
 import { collect } from './collect';
 import { draft } from './draft';
 import { sites } from './sites';
@@ -15,6 +15,5 @@ export const badges = defineCategory({
   draft,
   sites,
   collect,
-  render: (page, data, ctx) =>
-    page === 'badges' ? renderBadges(data, ctx) : renderChallenges(data, ctx),
+  render: (page, data) => (page === 'badges' ? BadgesPage({ data }) : ChallengesPage({ data })),
 });

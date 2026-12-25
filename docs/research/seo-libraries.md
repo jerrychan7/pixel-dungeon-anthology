@@ -111,8 +111,8 @@ vite-plugin-sitemap 用 Vite 8 开发，能运行，但在我们的站点上写�
 
 | 错误 | 出处 | 页面 |
 |---|---|---|
-| 段落里放了列表 | [badges.ts](../../src/wiki/badges/badges.ts) 里「全包裹购入」那个徽章 | 徽章页，26 种语言 |
-| 段落里放了表格 | [challenges.ts](../../src/wiki/badges/challenges.ts) 里「没入黑暗」那项挑战 | 挑战页，26 种语言 |
+| 段落里放了列表 | [badges.tsx](../../src/wiki/badges/badges.tsx) 里「全包裹购入」那个徽章 | 徽章页，26 种语言 |
+| 段落里放了表格 | [challenges.tsx](../../src/wiki/badges/challenges.tsx) 里「没入黑暗」那项挑战 | 挑战页，26 种语言 |
 | 链接里又套了链接 | [start.zh-Hans.md](../../src/wiki/tactics/start.zh-Hans.md) 和英文版里讲遗骸的那一条 | 打法的开头几层，2 种语言 |
 
 浏览器会自己补救，读者看到的差别很小：段落提前结束，链接断成两截。
