@@ -58,6 +58,7 @@ function BadgeTitle(props: { badge: Badge }) {
   const anchor = anchorFor(props.badge);
   const page = usePage();
   const picture = badgeSprite(Badge.image(props.badge));
+  page.depict(anchor, picture);
   page.stand(anchor, picture, kindOf(props.badge));
   return (
     <Heading anchor={anchor} depth={1}>

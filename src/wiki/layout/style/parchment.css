@@ -142,7 +142,7 @@
       box-shadow: none;
     }
 
-    .contents ul {
+    .contents:not(.grouped) ul {
       columns: 9.5rem;
       display: block;
     }

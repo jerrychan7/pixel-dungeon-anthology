@@ -430,6 +430,31 @@ summary {
 .overview th a {
   color: var(--text);
 }
+/* 分了组的目录：一组一行，左边是组名，右边是这一组的各项。窄屏上组名单独占一行。 */
+.grouped details > ul {
+  display: block;
+}
+.grouped [data-level='2'] {
+  padding-block: 0.375rem;
+  border-block-start: 1px solid var(--line);
+}
+.grouped [data-level='2'] > a {
+  font-weight: 600;
+  color: var(--strong);
+}
+.grouped ul ul a {
+  color: var(--muted);
+}
+.grouped a:hover {
+  color: var(--strong);
+}
+@media (min-width: 40rem) {
+  .grouped [data-level='2'] {
+    display: grid;
+    grid-template-columns: 9rem minmax(0, 1fr);
+    gap: 0 1.25rem;
+  }
+}
 
 .skip {
   position: absolute;

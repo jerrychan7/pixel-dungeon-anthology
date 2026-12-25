@@ -143,36 +143,64 @@ export function frameLooseText(body: string): string {
     .join('');
 }
 
-// 页首目录：条目和小标题，小标题缩进。超过 12 项时先收起来，免得第一屏全是目录。
-// 过半的条目有图时，每项前面放上它的图，走进地牢把它们排成背包里的格子，别的外观不显示。有总表的页面
-// 上目录只在夜读的宽屏上出现，不放图。
-function Contents(props: { label: string; items: ShellInput['contents']; hasOverview: boolean }) {
+type ContentsItems = ShellInput['contents'];
+
+// 把下一级的小标题归到前面最近的一个顶层标题下面。
+function groupsOf(
+  items: ContentsItems,
+): readonly (readonly [ContentsItems[number], ContentsItems])[] {
+  const groups: [ContentsItems[number], ContentsItems[number][]][] = [];
+  for (const item of items) {
+    const group = groups.at(-1);
+    if (item.level === 2 || group === undefined) {
+      groups.push([item, []]);
+    } else {
+      group[1].push(item);
+    }
+  }
+  return groups;
+}
+
+// 页首目录：条目和小标题。超过 12 项时先收起来，免得第一屏全是目录。
+// - 过半的条目有图时，每项前面放上它的图，走进地牢把它们排成背包里的格子，别的外观不显示。有总表的页面
+//   上目录只在夜读的宽屏上出现，不放图。
+// - 过半的项是下一级的小标题时按顶层标题分组，一组一行，图缩成一倍放在名字前面。连成一片的话看不出哪些是标题、哪些属于它。
+function Contents(props: { label: string; items: ContentsItems; hasOverview: boolean }) {
   const { entryPictures } = usePage();
   const { items } = props;
   const pictured = items.filter(({ anchor }) => entryPictures.has(anchor)).length;
-  const pack = !props.hasOverview && pictured * 2 >= items.length;
+  const pictures = !props.hasOverview && pictured * 2 >= items.length;
+  const grouped = items.filter(({ level }) => level > 2).length * 2 >= items.length;
+  const pack = pictures && !grouped;
+  const entry = ({ anchor, level, title }: ContentsItems[number], under: ContentsItems = []) => {
+    const picture = pictures ? entryPictures.get(anchor) : undefined;
+    return (
+      <li data-level={level}>
+        <a href={`#${anchor}`}>
+          {picture !== undefined && (
+            <span class="slot">
+              <Sprite of={picture} scale={grouped ? 1 : 2} />
+            </span>
+          )}
+          <span>{title}</span>
+        </a>
+        {under.length > 0 && <ul>{under.map((item) => entry(item))}</ul>}
+      </li>
+    );
+  };
   return (
-    <nav class={pack ? 'contents pack' : 'contents'} aria-label={props.label}>
+    <nav
+      class={`contents${pack ? ' pack' : ''}${grouped ? ' grouped' : ''}`}
+      aria-label={props.label}
+    >
       <details open={items.length <= 12}>
         <summary>
           <span dir="auto">{props.label}</span> (<bdi>{items.length}</bdi>)
         </summary>
         <ul>
-          {items.map(({ anchor, level, title }) => {
-            const picture = pack ? entryPictures.get(anchor) : undefined;
-            return (
-              <li data-level={level}>
-                <a href={`#${anchor}`}>
-                  {picture !== undefined && (
-                    <span class="slot">
-                      <Sprite of={picture} />
-                    </span>
-                  )}
-                  <span>{title}</span>
-                </a>
-              </li>
-            );
-          })}
+          {grouped
+            ? groupsOf(items).map(([head, under]) => entry(head, under))
+            : items.map((item) => entry(item))}
         </ul>
       </details>
     </nav>
