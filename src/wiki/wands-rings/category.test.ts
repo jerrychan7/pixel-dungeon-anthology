@@ -29,7 +29,8 @@ import { ruleFiles } from '../core/scan';
 import { testCategory } from '../core/testing';
 import { collectRings, wearing } from './collect-rings';
 import { collectWands } from './collect-wands';
-import { RESISTED, SHORTENED, THROUGH } from './render';
+import { RESISTED, SHORTENED } from './Rings';
+import { THROUGH } from './Wands';
 import { wandsRings } from '.';
 
 testCategory(wandsRings);
