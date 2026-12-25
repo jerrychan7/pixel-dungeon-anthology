@@ -36,7 +36,8 @@
     "glossary": "node scripts/glossary.ts",
     "i18n-match": "node scripts/i18n-match.ts",
     "fonts": "node scripts/build-fonts.ts",
-    "wiki": "node src/wiki/core/cli.ts"
+    "wiki": "node src/wiki/core/cli.ts",
+    "wiki:compare": "node scripts/wiki/compare.ts"
   },
   "dependencies": {
     "@solidjs/web": "2.0.6",
