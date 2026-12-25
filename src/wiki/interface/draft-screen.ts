@@ -112,7 +112,7 @@ export const screenDraft = {
   'part.menu': {
     en: 'Opens the game menu.',
     'zh-Hans': '打开游戏菜单。',
-    rules: { files: ['ui/windows/WndGame.tsx', 'ui/hud/StatusPane.tsx'], digest: 'e67ecea26f7f' },
+    rules: { files: ['ui/windows/WndGame.tsx', 'ui/hud/StatusPane.tsx'], digest: '3ef840fc7d76' },
   },
   'part.enemies': {
     en: 'How many enemies you can see, sleeping ones too. Each tap moves the view to the next one and puts a health bar over it; tapping when it already has the bar removes the bar.',
@@ -176,7 +176,7 @@ export const screenDraft = {
     'zh-Hans': '点它，再点地图上的一格，看那里是什么。不花回合。',
     rules: {
       files: ['ui/hud/Toolbar.tsx', 'ui/cell-selection.ts', 'logic/queries/describe-cell.ts'],
-      digest: '1eff7ec8d02b',
+      digest: '32cbf6ea9770',
     },
   },
   'part.backpack': {
@@ -265,7 +265,7 @@ export const screenDraft = {
     'zh-Hans': '怪物跟丢了英雄没有标记。用“{button}”看它现在在做什么。',
     rules: {
       files: ['logic/actors/mobs/AiState.ts', 'logic/queries/describe-cell.ts'],
-      digest: 'ab7049561431',
+      digest: 'bb653e59bfb8',
     },
   },
   // 颜色

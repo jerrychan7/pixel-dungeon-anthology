@@ -454,6 +454,7 @@
     "game": [
       "WndGame.settings",
       "WndGame.challenges",
+      "Wiki",
       "WndGame.start",
       "WndGame.rankings",
       "WndGame.mainMenu",

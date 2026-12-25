@@ -1,5 +1,6 @@
 // 第三页：窗口和菜单。背包和物品格、别的窗口、菜单和设置、地牢以外的页面。新写的。
 
+import { WIKI_LABEL } from '@shared/wiki-path';
 import { t as pages } from '@ui/pages/i18n';
 import { t } from '@ui/windows/i18n';
 import type { RenderContext } from '../core/category';
@@ -44,7 +45,7 @@ export function renderWindows(data: InterfaceData, ctx: RenderContext): Html {
     html`<dl>
       ${list.map(
         ([key, text]) =>
-          html`<dt>${t(key)}</dt>
+          html`<dt>${key === WIKI_LABEL ? key : t(key)}</dt>
             <dd>${ctx.text(text)}</dd>`,
       )}
     </dl>`;
@@ -70,6 +71,7 @@ export function renderWindows(data: InterfaceData, ctx: RenderContext): Html {
     )}
     ${block('journal', t('WndJournal.title'), p(ctx.text('journal.text')))}
     ${block('examine-window', ctx.text('name.examine'), p(ctx.text('examine.text')))}
+    ${block('wiki-link', ctx.text('head.wikiLink'), p(ctx.text('wikiLink.text')), p(ctx.text('wikiLink.unknown')))}
     ${block('game-menu', ctx.text('head.gameMenu'), options(GAME_MENU))}
     ${block(
       'settings',
@@ -89,6 +91,7 @@ export function renderWindows(data: InterfaceData, ctx: RenderContext): Html {
           badges: pages('TitleScene.badges'),
           about: pages('TitleScene.about'),
           settings: pages('TitleScene.settings'),
+          wiki: WIKI_LABEL,
         }),
       ),
     )}

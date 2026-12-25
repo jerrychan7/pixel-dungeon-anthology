@@ -76,7 +76,7 @@ export const controlsDraft = {
   'how.noKeys': {
     en: 'Not possible; only the toolbar and side buttons work',
     'zh-Hans': '不能，只能用工具栏和画面边上的按钮',
-    rules: { files: ['ui/game-session.ts', 'platform/browser-input.ts'], digest: 'fe345aefe99a' },
+    rules: { files: ['ui/game-session.ts', 'platform/browser-input.ts'], digest: '208c292b7634' },
   },
   'how.dragFinger': {
     en: 'Drag with one finger',
@@ -135,7 +135,7 @@ export const controlsDraft = {
   'how.esc': {
     en: 'Press Esc',
     'zh-Hans': '按 Esc',
-    rules: { files: ['platform/browser-input.ts', 'ui/game-session.ts'], digest: 'fe345aefe99a' },
+    rules: { files: ['platform/browser-input.ts', 'ui/game-session.ts'], digest: '208c292b7634' },
   },
   'how.tapOutside': {
     en: 'Tap outside it',
@@ -160,7 +160,7 @@ export const controlsDraft = {
   'how.escMenu': {
     en: 'Press Esc when there is nothing to cancel',
     'zh-Hans': '没有事可取消时按 Esc',
-    rules: { files: ['ui/game-session.ts', 'ui/cell-selection.ts'], digest: 'd5b1c9976f5c' },
+    rules: { files: ['ui/game-session.ts', 'ui/cell-selection.ts'], digest: 'dce30c0a0b02' },
   },
   'how.bagButton': {
     en: 'Tap the backpack button',
@@ -175,7 +175,7 @@ export const controlsDraft = {
   'how.menuKey': {
     en: 'Press the context menu key; it opens the bag you looked at last, and pressing it again closes it',
     'zh-Hans': '按键盘上的菜单键，打开上次看的那个包，再按一次关掉',
-    rules: { files: ['platform/browser-input.ts', 'ui/game-session.ts'], digest: 'fe345aefe99a' },
+    rules: { files: ['platform/browser-input.ts', 'ui/game-session.ts'], digest: '208c292b7634' },
   },
   'how.tab': {
     en: 'Tab and Shift with Tab; Enter or Space presses. In tabs, use the arrow keys, Home and End',
@@ -239,7 +239,7 @@ export const controlsDraft = {
     en: 'The game does not pause while a window is open. A hero walking a long way keeps going, even down the stairs, and the window shows things as they were when it opened.',
     'zh-Hans':
       '窗口开着时游戏不停。走远路时打开窗口，英雄接着走，甚至会下楼；窗口里的内容是打开那一刻的样子。',
-    rules: { files: ['ui/game-session.ts', 'ui/info-windows.ts'], digest: '9266fd35f3cb' },
+    rules: { files: ['ui/game-session.ts', 'ui/info-windows.ts'], digest: '16808f055556' },
   },
   'head.camera': { en: 'Moving and zooming the view', 'zh-Hans': '拖动和缩放' },
   'camera.text': {
@@ -270,7 +270,7 @@ export const controlsDraft = {
   'no.keys': {
     en: 'The keyboard cannot walk your hero, and no letter keys are bound to search or wait. The mouse wheel does not zoom. Gamepads are not supported.',
     'zh-Hans': '键盘不能让英雄走路，搜索、等待这些按钮没有配字母键。滚轮不能缩放地图。不支持手柄。',
-    rules: { files: ['platform/browser-input.ts', 'ui/game-session.ts'], digest: 'fe345aefe99a' },
+    rules: { files: ['platform/browser-input.ts', 'ui/game-session.ts'], digest: '208c292b7634' },
   },
   'no.tooltips': {
     en: 'Hovering over a button shows no tooltip.',

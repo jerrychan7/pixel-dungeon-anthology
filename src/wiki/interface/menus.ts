@@ -1,10 +1,13 @@
 // 游戏菜单和两种设置窗口里有什么。手写的列表，浏览器里的检查打开真的窗口核对名字。新写的。
 
-// 每一项是 [窗口词条, 说明句子的键]。
+import { WIKI_LABEL } from '@shared/wiki-path';
+
+// 每一项是 [按钮上的字在窗口词条里的键, 说明句子的键]。到 wiki 的链接上各种语言都写 WIKI_LABEL，没有词条。
 
 export const GAME_MENU = [
   ['WndGame.settings', 'menu.settings'],
   ['WndGame.challenges', 'menu.challenges'],
+  [WIKI_LABEL, 'menu.wiki'],
   ['WndGame.start', 'menu.start'],
   ['WndGame.rankings', 'menu.rankings'],
   ['WndGame.mainMenu', 'menu.mainMenu'],
