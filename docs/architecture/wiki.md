@@ -196,12 +196,50 @@
 
 1. 取数：造对象、读表、试调用、统计，得到一份和语言无关的数据（编号、数值、图的位置、条目之间的引用）。随机数用固定种子，同一份代码两次生成结果相同。
 2. 取词：每种语言调用一次 `setLanguage`，取名字和说明。
-3. 渲染：普通的 TypeScript 函数拼字符串，用默认转义的模板标签。不用 Solid，页面里不带框架。
+3. 渲染：页面用 SolidJS 的组件写，和游戏界面一样，在 Node 里变成静态的 HTML。读者的浏览器不下载 Solid，页面里也没有它的编号、注释和脚本，见[用组件写页面](#用组件写页面)。
 4. Vite 插件 [wiki.plugin.ts](../../scripts/wiki.plugin.ts) 在打包最后、生成 `sw.js` 之前把页面和它们的文件写出（`emitFile`）。浏览器脚本是一个单独的打包入口；样式表和搜索数据放在 `assets/` 下，文件名以 `wiki-` 开头并带内容哈希；字体放在 `fonts/wiki-…`。wiki 不另写出原版图片，页面里的图用游戏的那张[大图](tech-stack.md#图片拼成的大图)，见[页面里的图](#页面里的图)。页面和样式表里的地址跟着改成带哈希的。死链接和缺字让打包失败。
 
 开发服务器按请求现场生成一页，地址和打包出来的一样，只是文件名里没有哈希。第一次请求时取数，之后 `src/wiki/`、`src/logic/`、`src/content/`、`src/shared/`、`src/render/`、`src/ui/` 或原版图片里有文件改了就扔掉重取，打开着的页面自动刷新。
 
 代码放在新目录 `src/wiki/`。它可以 import `logic`、`content`、`shared`、`platform`，以及 `render` 里只含数据的 `mob-specs.ts`；别的部分不 import 它。浏览器里运行的那部分脚本只做搜索，不引入 `src/logic/`、`src/render/`。实现时把这几条补进[架构骨架](boundaries.md#哪部分可以-import-哪部分)。
+
+### 用组件写页面
+
+wiki 改用 SolidJS 写是使用者 2026-12-25 定的：和游戏界面同一种写法，结构多的页面比拼字符串好读。怎样写见[写 wiki 的一个分类](../operations/writing-wiki.md#用组件写页面)。
+
+**编译。** 组件要先编译才能运行，编译成什么由运行的地方决定：
+
+| 在哪里运行 | 谁编译 | 编译成什么 |
+|---|---|---|
+| 打包、开发服务器、`pnpm run wiki`、`pnpm run wiki:compare` | [load.ts](../../scripts/wiki/load.ts) 载入 `src/wiki/` 时带的那份 Solid 插件 | 直接拼出 HTML 的代码 |
+| Vitest 的 `node` 项目 | `vite.config.ts` 里的那份 Solid 插件。项目写明了 `environment: 'node'`，插件按服务器的方式编译 | 同上 |
+| 游戏界面 | `vite.config.ts` 里的那份 Solid 插件 | 在浏览器里创建元素的代码 |
+
+游戏的打包入口引不到 `src/wiki/` 的组件，所以两种编译结果不会混用。wiki 的浏览器脚本带进组件或 `node_modules/` 里的任何包时打包失败（[pages.plugin.ts](../../scripts/pages.plugin.ts)）。`load.ts` 里的 `noExternal` 让 Solid 的几个包由同一处载入，否则会同时有两份 Solid，组件报 `NoOwnerError`。
+
+**变成 HTML。** 只经过 [markup.ts](../../src/wiki/core/markup.ts) 的 `markupOf`。Solid 有几件事要在这里处理：
+
+- 两段文字在数组或片段里挨着时，Solid 在中间写注释 `<!--!$-->`，没有选项可以关。`markupOf` 把它删掉。填进来的文字里的 `<` 都转义过，写进 `<script>` 的代码也不许有 `<!--`，所以不会误删。
+- 标签名要算出来的元素（小标题）带着编号 `_hk`，外面包一层 Solid 自带的 `NoHydration` 就没有了。
+- Solid 只转义文字里的 `<`、`&` 和属性里的 `<`、`&`、`"`，不转义 `>`。用正则式处理整页 HTML 时用 `markup.ts` 的 `TAG` 认标签。
+- Solid 不转义 `<script>` 里的内容。写数据用 `scriptData`，它把 `<` 换成 `\u003c`；写本项目自己的脚本用 `scriptCode`，里面有 `</script` 或 `<!--` 时抛错。
+- `<!doctype html>` 组件里写不出来，由外壳拼在最前面。
+
+打包后的检查（[built.ts](../../scripts/wiki/built.ts)）查每一页有没有留下编号和注释。
+
+**正文先变成文字，再放进外壳。** 游戏说明里的 `_强调_`、英文的单复数、数和单位之间不断行的空格、条目以外内容的外框，都要看到整页的文字才能做，所以正文先变成 HTML 文字，处理完再用 `innerHTML` 放进外壳。外壳的 `<head>` 是 [shell.tsx](../../src/wiki/layout/shell.tsx) 里的 `Head` 组件，每一项都从传给它的数据来，给搜索引擎看的标签加在那里。
+
+**新旧写法并存。** 还没改的分类用 `html` 模板标签和收到的 `ctx`，集中在 [html.ts](../../src/wiki/core/html.ts) 和 [context.tsx](../../src/wiki/core/context.tsx) 两个文件里：
+
+- `html` 模板的结果带着 Solid 给渲染好的一段加的记号，写进组件里原样接上；组件填进 `html` 模板时取出它的 HTML。
+- `ctx.entry`、`ctx.link` 这些方法都交给组件去做，只把结果换成旧写法用的 `Html`，所以同一样东西没有两份实现。
+- 一个分类改完，别的分类和共用部分都不用动。
+
+全部分类改完以后：
+
+1. 删掉 `html.ts` 和 `context.tsx`，删掉 `render.test.tsx` 里「旧写法和组件互相放」一组测试。
+2. `category.tsx` 的 `render` 去掉第三个参数，`site.ts`、`testing.ts` 和各分类的测试把 `createContext` 换成 `page-info.ts` 的 `createPageInfo`。
+3. 小标题上的 `data-sub` 只给旧写法降级用，去掉它。这一步会改变输出，单独提交。
 
 ### 离线
 
@@ -228,7 +266,7 @@
 
 ### 武器页和普通怪物页开头的总表
 
-两页开头各有总表，一个条目一行，名字（带图）链到条目。总表代替页首目录：标题沿用「本页内容」，可以收起；页面上有总表时样式表把页首目录藏起来。表的标记在 `layout/overview.ts`，表里的数和条目用同一份取数结果。没有按列排序。
+两页开头各有总表，一个条目一行，名字（带图）链到条目。总表代替页首目录：标题沿用「本页内容」，可以收起；页面上有总表时样式表把页首目录藏起来。表的标记在 `components/Overview.tsx`，表里的数和条目用同一份取数结果。没有按列排序。
 
 武器页分近战和投掷两张表，各按力量需求从低到高排，条目的次序相同。伤害是强化等级 0 的数，只有近战表的标题写明（投掷武器里只有回旋镖能强化）。
 

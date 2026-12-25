@@ -3,6 +3,7 @@
 - 全部用 TypeScript 重写，不沿用 Java 代码。不把 Java 程序转换成别的语言，也不给原版引擎写网页兼容层；原版源码只用来当参考。
 - 地牢画面画在画布上：地砖、迷雾、角色和物品的图、动画、粒子、角色头顶的伤害数字和血条。画布用 WebGL2 画，画图的实现是独立的模块，以后能换，见[画图接口和它的实现](renderer.md)。
 - 界面用原生 HTML 和 CSS，不画在画布里：标题页、开新游戏、排行榜、徽章、游戏进行中的工具栏、快捷栏、物品格、日志、状态栏（里面有英雄自己的血条）、各种指示器，以及全部弹窗。
+- 游戏界面和内置 wiki 都用 SolidJS 2 的组件写。游戏界面在浏览器里运行；wiki 在打包时变成静态的 HTML，读者的浏览器不下载 Solid，见[用组件写页面](wiki.md#用组件写页面)。
 - Java 的 `float` 和 `int` 在 TypeScript 里都用 `number`（双精度）表示，不模拟单精度舍入，也不模拟 32 位整数回绕和浮点转整数的窄化规则。移植过来的浮点计算和原版会有末位差异，数字转成的字符串格式也不同，这些差异接受。
 - 原版在运行时会报错的地方，移植后也要抛错，不让程序带着错误的数据继续算。抛什么异常、消息怎么写按 TypeScript 的习惯定，不照搬 Java 的异常类型。
 
@@ -18,7 +19,7 @@
 | `original/` | [original/index.html](/original/index.html) | 原版游戏 |
 | `wiki/`、`wiki/original/` 下 | 没有手写的文件，由 [wiki.plugin.ts](/scripts/wiki.plugin.ts) 生成 | 内置 wiki，见[内置 wiki](wiki.md) |
 
-首页或 wiki 的脚本直接或间接引入 `src/logic/`、`src/render/` 下的模块时打包失败。哪个入口不许带哪些目录，写在 [pages.plugin.ts](/scripts/pages.plugin.ts) 的 `FORBIDDEN` 里。
+首页或 wiki 的脚本直接或间接引入 `src/logic/`、`src/render/` 下的模块时打包失败。wiki 的脚本也不许带页面的组件和 `node_modules/` 里的包。哪个入口不许带哪些目录，写在 [pages.plugin.ts](/scripts/pages.plugin.ts) 的 `FORBIDDEN` 里。
 
 部署根是放着 `sw.js`、manifest、`assets/`、生成的素材、各语言词条和许可文本的目录，这些只有一份。
 

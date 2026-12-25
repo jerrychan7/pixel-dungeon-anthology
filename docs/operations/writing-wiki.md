@@ -4,7 +4,7 @@
 
 ## 改哪些文件
 
-只改自己分类的目录。`src/wiki/core/` 只读；缺什么向派任务的代理提出。
+只改自己分类的目录。`src/wiki/core/` 和 `src/wiki/components/` 只读；缺什么向派任务的代理提出。
 
 | 任务 | 目录 |
 |---|---|
@@ -24,7 +24,7 @@
 
 扫描的字段要能对到条目：取数结果里属于一个条目的数据，用条目编号作键，或者在对象里写 `id: 条目编号`。
 
-每个目录里：`index.ts` 用 `defineCategory` 交出分类，`draft.ts` 是新写的文字，`sites.ts` 是扫描说明，`category.test.ts` 是测试，取数和渲染另开文件。照着 `src/wiki/example/` 写。做完把 `index.ts` 里的 `implemented` 改成 `true`，这时扫描、条目齐不齐、存下的取数结果三项检查开始生效。
+每个目录里：`index.ts` 用 `defineCategory` 交出分类，`draft.ts` 是新写的文字，`sites.ts` 是扫描说明，`category.test.ts` 是测试，取数写在 `collect.ts`，页面用组件写在 `.tsx` 文件里。照着 `src/wiki/example/` 写，大一点的分类看 `src/wiki/equipment/`。做完把 `index.ts` 里的 `implemented` 改成 `true`，这时扫描、条目齐不齐、存下的取数结果三项检查开始生效。
 
 ## 数怎样取
 
@@ -85,7 +85,7 @@
 
 ## 页面和文字
 
-几页都要说的话在 `src/wiki/core/draft.ts` 里，用 `ctx.common` 取，不各写各的：
+几页都要说的话在 `src/wiki/core/draft.ts` 里，用 `ctx.common` 取，不各写各的。`ctx` 是组件里 `usePage()` 的结果：
 
 | 名字 | 说什么 |
 |---|---|
@@ -96,9 +96,9 @@
 
 ### 搜索和页首目录
 
-页首目录和按名字搜索里，除了条目，还有带锚点的小标题。要让一节能搜到，给它锚点：`ctx.heading(标题, '锚点')`，机制说明的标题本来就有。名字取渲染出的标题，中英文各取各的，不用另外登记。锚点发布以后不改。
+页首目录和按名字搜索里，除了条目，还有带锚点的小标题。要让一节能搜到，给它锚点：`<Heading anchor="锚点">标题</Heading>`，机制说明的标题本来就有。名字取渲染出的标题，中英文各取各的，不用另外登记。锚点发布以后不改。
 
-链到别的页的某一节用 `ctx.pageLink(页面, 文字, 锚点)`，机制说明里写 `page:页面名#锚点`；那一页没有这个锚点时生成失败。
+链到别的页的某一节用 `<PageLink page="页面" anchor="锚点">文字</PageLink>`，机制说明里写 `page:页面名#锚点`；那一页没有这个锚点时生成失败。
 
 读者会用的别的词（陷阱、诅咒、解毒、旧译名）登记在 `src/wiki/core/aliases.ts`。
 
@@ -106,16 +106,78 @@
 
 英文页面上，填进来的数是 1 时单位改成单数，元音开头的名字前面的 a 改成 an（`src/wiki/core/english.ts`），草稿里不用为此另写。
 
-适用于整页条目的通用规则用 `ctx.rules(标题, 正文)` 放在页首，默认收起，不在每个条目后面重复。
+适用于整页条目的通用规则用 `<Rules title={标题}>正文</Rules>` 放在页首，默认收起，不在每个条目后面重复。
 
-`render(page, data, ctx)` 返回 `Html`。用 `html` 模板拼，填进去的字符串自动转义；数值用 `range`、`percent`、`ltr`，表格用 `table`。每个条目一节用 `ctx.entry(id, body)`，链接用 `ctx.link(id)`（编号不在 `anchors.ts` 里会抛错），页内小标题只经 `ctx.heading`，可以直接传 `ctx.common`、`ctx.text` 的结果；级别跟着位置（条目里 h3，条目外 h2），第二个参数给锚点的进页首目录。游戏说明里的 `_强调_` 在生成页面时统一换成强调，分类不用处理。条目正文为空时抛错。
+页面怎样写见[用组件写页面](#用组件写页面)。游戏说明里的 `_强调_` 在生成页面时统一换成强调，分类不用处理。
 
-版面（J）：页首目录是外壳收到的 `contents`，每项 `{ anchor, title, level }`，按页面次序；`title` 是纯文字，`level` 2 是顶层，3 是条目里或下一级的小标题。网站首页的地址是 `siteHomeUrl`，浏览器脚本写在 `layout/client.ts`（打成 `assets/wiki-client.js`）。样式表里不用图片；页面里的图用 `ctx.sprite` 从游戏的大图上切，见[页面里的图](../architecture/wiki.md#页面里的图)。标题字体写 `url(../fonts/wiki-title-编号.woff2)`，编号是 `src/shared/pixel-font.ts` 的语言编号和英文的 `en`。
+版面（J）：页首目录是外壳收到的 `contents`，每项 `{ anchor, title, level }`，按页面次序；`title` 是纯文字，`level` 2 是顶层，3 是条目里或下一级的小标题。网站首页的地址是 `siteHomeUrl`，浏览器脚本写在 `layout/client.ts`（打成 `assets/wiki-client.js`）。样式表里不用图片；页面里的图用 `<Sprite>` 从游戏的大图上切，见[页面里的图](../architecture/wiki.md#页面里的图)。标题字体写 `url(../fonts/wiki-title-编号.woff2)`，编号是 `src/shared/pixel-font.ts` 的语言编号和英文的 `en`。
 
 草稿每条写中文和英文。随数量变的写法写成 `{ one, other }`，按占位符 `{n}` 或 `{count}` 的数选。给别的分类显示的句子用 `TextRef`，占位符的值写在它的 `params` 里（数、范围，或 `{ entry: 编号 }`）。
 讲规则的句子带 `rules: { files, digest }`，`files` 从 `src/` 起，摘要用 `pnpm run wiki digest <文件…>` 算。句子里不写数字，数字用 `{名字}` 占位，从取数结果填。多个分类都要的标签在 `core/draft.ts`，用 `ctx.common(键)`。
 
-机制说明（K、L）的正文是目录里的 `en.md` 和 `zh-Hans.md`，用 `readFileSync(new URL('./en.md', import.meta.url), 'utf8')` 读进来交给 `markdown.ts` 的 `renderMarkdown(source, values, ctx)`，支持的写法见该文件开头。每个标题末尾写 `{#锚点}`，两种语言相同。有文字的每一节，在标题下面（或者上一级标题下面、文件开头）写一行 `<!-- rules: logic/a.ts logic/b.ts | digest: 摘要 -->`；用 `markdownProblems` 查占位符和直接写的数字。每条公式配一个测试，和规则代码用固定种子跑很多次的结果比。
+机制说明（K、L）的正文是目录里的 `en.md` 和 `zh-Hans.md`，用 `readFileSync(new URL('./en.md', import.meta.url), 'utf8')` 读进来交给 `<Markdown source={正文} values={占位符的值} />`，支持的写法见 `core/markdown.ts` 开头。每个标题末尾写 `{#锚点}`，两种语言相同。有文字的每一节，在标题下面（或者上一级标题下面、文件开头）写一行 `<!-- rules: logic/a.ts logic/b.ts | digest: 摘要 -->`；用 `markdownProblems` 查占位符和直接写的数字。每条公式配一个测试，和规则代码用固定种子跑很多次的结果比。
+
+## 用组件写页面
+
+页面用 SolidJS 的组件写，在打包时变成 HTML，见[设计](../architecture/wiki.md#用组件写页面)。页面生成以后不再变化，所以不用 `createSignal`、`createMemo`、事件处理和 `onSettled`。要在浏览器里动的东西写在 `layout/client.ts`。
+
+`index.ts` 里按页面名挑组件：
+
+```ts
+render: (page, data) => (page === 'weapons' ? Weapons({ data }) : Armor({ data })),
+```
+
+组件里用 `usePage()` 取正在生成的这一页，变量名写 `ctx`：
+
+```tsx
+function Luck(props: { rows: Data['luck'] }) {
+  const ctx = usePage();
+  return (
+    <Entry id="items.weapon.enchantments.Luck">
+      <p>{ctx.text('luck')}</p>
+      <Table
+        head={[ctx.common('level'), ctx.common('chance')]}
+        rows={props.rows.map((row) => [row.level, percent(row.chance)])}
+      />
+      {props.rows.some((row) => row.sampled) && <p>{ctx.common('sampled')}</p>}
+    </Entry>
+  );
+}
+```
+
+现成的组件和函数在 `src/wiki/components/`：
+
+| 写什么 | 用什么 |
+|---|---|
+| 一个条目 | `<Entry id="条目编号">正文</Entry>` |
+| 小标题 | `<Heading anchor="锚点" depth={1}>`，两个参数都可以不写。条目里是 h3，条目外是 h2，`depth` 每加一再低一级 |
+| 页首收起的通用规则 | `<Rules title={标题}>正文</Rules>` |
+| 指到条目、指到一页的链接 | `<EntryLink id="条目编号" />`、`<PageLink page="页面名" anchor="锚点" />`，不写内容时用名字 |
+| 图 | `<ItemSprite id="条目编号" named />`，别的图用 `<Sprite of={图块} name="名字" />`。旁边已经写着名字时不给 `named` 和 `name` |
+| 表格、列表 | `<Table head={[…]} rows={[[…]]} />`，没有表头时不写 `head`；`<List items={[…]} />` |
+| 页首总表、机制说明 | `<Overview tables={[…]} />`、`<Markdown source={…} values={…} />` |
+| 数值 | 函数 `ltr`、`range`、`span`、`signed`、`percent` |
+| 几样东西连成一行 | 函数 `joined(东西, ' · ')` |
+
+规则：
+
+- **名字。** 组件写成大写开头的名词，说清它显示什么，例如 `Sources`、`LevelTable`。只在一个分类里用的组件放在那个分类的目录里；三个分类以上写法相同时才放进 `components/`，由派任务的代理安排。
+- **参数。** 写成 `props.rows`，不在参数列表里解构，和游戏里一样。`children` 尤其不能提前取出来：条目里的小标题要在条目里面才算，级别才对。
+- **小标题直接写在 `<Entry>` 里面**，或者写在 `<Entry>` 里用到的组件里。先存进变量再放进去，级别会错，生成时抛错并指出是哪个标题。链接、图、表格可以先存进变量。
+- **列表用 `.map()`，有条件的部分用 `&&` 或者 `? :`。** 不用 `<For>` 和 `<Show>`，它们是给会变化的列表和条件用的。条件要是真假值，`{count > 0 && …}`，不写 `{count && …}`。一整块可能没有内容时，组件返回 `条件 && (…)`。
+- **名字填进句子里。** 句子在草稿里，链接作占位符的值：`ctx.text('smith', { smith: <EntryLink id="…" /> })`。不要把一句话拆成几段拼起来，各语言的词序不同。
+- **行内元素之间的空格。** 换行和缩进在组件里不算空格，这和 HTML 不同。两个行内元素（链接、数、加粗、图标）之间要有空格时，写在同一行，或者在行尾写 `{' '}`；`pnpm run fmt` 折行时会自动补上。段落、表格、列表之间不用管。
+- **属性。** 写 HTML 里的名字：`class`、`colspan`、`for`、`aria-label`。值是 `undefined` 或 `false` 时不写出这个属性，`true` 只写名字。要写出文字 `false` 的（`aria-current`、`spellcheck`）给字符串。样式变量写 `style={{ '--名字': 值 }}`。
+- **只能放文字的地方**（`aria-label` 这类）用 `plainText(组件)` 取显示出来的字。
+- **转义。** 花括号里的文字和属性自动转义。不用 `innerHTML`。写进 `<script>` 的内容 Solid 不转义，数据用 `scriptData`，见 `core/markup.ts`。
+- **花括号里只放文字、数、组件和它们的数组。** 把取数结果里的对象（例如 `{ min, max }`）放进去，类型检查不一定报，页面上什么都不显示。范围用 `span(…)`。
+- **片段 `<>…</>` 只在一次要返回几个并排的元素时用。** 直接写在标签里会编译失败，也没有必要。
+
+测试：
+
+- 查整页时用分类的 `render` 得到 HTML 文字，和生成页面走同一条路：`分类.restore(data).render('页面名', createContext({ … }))`。
+- 单独查一个组件时写成 `.test.tsx`，用 `markupIn(createPageInfo({ … }), () => <组件 />)`，例子见 `core/render.test.tsx`。
+- 从 HTML 里取文字用 `textOfMarkup`。组件里的 `<br />` 输出成 `<br>`，文字里的 `>`、`'` 不转义，测试里的正则式照这个写。
 
 ## 含剧透的页面
 
@@ -137,6 +199,44 @@ spoiler: { en: 'This page shows …', 'zh-Hans': '这一页写明了……' },
 
 扫描检查按 `scan-table.ts` 找出你负责的规则文件，其中每一处取随机数、造成伤害、挂状态（怪物还有造出来以后改 `HT`、`defenseSkillValue`）都要在 `sites.ts` 里写一条：`{ read: '字段名' }` 或 `{ skip: '为什么不取' }`。`read` 的字段要出现在对应条目的数据里；条目按文件和类名推出，推不出时（父类、`Char` 这类）写 `{ read: '字段名', entry: '条目编号' }`。测试失败时列出缺的条目，可以直接粘进去。
 
+## 改写一个分类
+
+把还用 `html` 模板的分类改成组件，输出不许变。一个分类一个代理，只改自己的目录，互不等待。
+
+1. 在动手以前存一份改以前的页面。目录要在仓库外面，几个代理各用各的：
+
+   ```bash
+   pnpm run wiki:compare save /tmp/wiki-before-monsters
+   ```
+
+2. 把 `render.ts` 改名成 `.tsx`（`git mv`，留住历史）。先原样逐个函数改，再拆组件；一个文件超过 400 行时按内容拆开，例如按页面、按“来路”这样的一块。取数、草稿、测试数据不动。
+
+   | 原来 | 改成 |
+   |---|---|
+   | 收到 `ctx`、返回 `Html` 的函数 | 返回一块的写成组件，用 `usePage()`；返回一格、一个词的仍写成函数，类型写 `JSX.Element`，要用 `ctx` 时收 `PageInfo` |
+   | `` html`<p>${x}</p>` `` | `<p>{x}</p>` |
+   | `ctx.entry(id, …)`、`ctx.heading(…)`、`ctx.rules(…)` | `<Entry>`、`<Heading>`、`<Rules>` |
+   | `ctx.link(id)`、`ctx.pageLink(page, 文字, 锚点)`、`ctx.sprite(图块, 名字, 倍数)` | `<EntryLink>`、`<PageLink>`、`<Sprite>` |
+   | `table([], rows)`、`table(head, rows)` | `<Table rows>`、`<Table head rows>` |
+   | `renderMarkdown(正文, 值, ctx)`、`overview(ctx, 表)` | `<Markdown>`、`<Overview>` |
+   | `core/html` 的 `ltr`、`range`、`percent` | `components/numbers` 的同名函数 |
+   | `HtmlValue`、`Html` | `JSX.Element` |
+   | 用 `String(x)` 比较两段是不是一样 | 比较造出它的数据；做不到时用 `markupOf(() => x)` |
+
+   `ctx.text`、`ctx.textFrom`、`ctx.common` 的参数照抄，看起来多余的也不要删：传进去的数和默认填的数，标记不一样。
+
+3. 边改边比，只比自己的页面，几秒钟一次。首页写成 `home`：
+
+   ```bash
+   pnpm run wiki:compare /tmp/wiki-before-monsters --page monsters --lang en,zh-Hans,ar
+   ```
+
+   报“改以前 `…</a> <bdi>…`、现在 `…</a><bdi>…`”的是少了空格，加 `{' '}`。
+
+4. 全部改完，不带参数再跑一次（约半分钟，全部语言、全部页面），要写“全部相同”。再跑本分类的测试、`typecheck`、`lint`。确认目录里没有再引用 `core/html` 和 `core/context`（测试里的 `createContext` 除外）。
+
+比较的办法：两边都拆成标签和文字逐段比。属性的次序、转义的写法、块的边上和 flex、grid 里的空白这些看不出来的差别不算，其余都报，包括行内元素之间的空格、注释和小标题的级别。规则写在 `scripts/wiki/page-diff.ts` 开头。合并了 main、页面本身有改动时，存下的那份就过时了，要在合并后、自己的改动以前的那个提交上重新存。
+
 ## 运行和检查
 
 ```bash
@@ -144,6 +244,7 @@ source ~/.nvm/nvm.sh && nvm use 26
 pnpm run wiki                          # 全部页面（英文、简体中文）写到 wiki.ignore/
 pnpm run wiki monsters --lang zh-Hans  # 只生成一个分类；参数是分类名，不是页面名
 pnpm run wiki example                  # 看示例
+pnpm run wiki:compare save <目录>      # 改写法以前存一份全部页面，再用 wiki:compare <目录> 比较
 pnpm exec vitest run --project node src/wiki/monsters
 pnpm run typecheck && pnpm run lint && pnpm run fmt:check
 ```

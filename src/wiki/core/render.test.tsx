@@ -57,6 +57,19 @@ describe('组件变成 HTML', () => {
     ).toBe('ab c<br>');
   });
 
+  it('属性：样式变量、只写名字的、不写出的、写成文字 false 的', () => {
+    const missing: string | undefined = undefined;
+    expect(
+      markupOf(() => (
+        <p style={{ '--row': 2, width: '4px' }} data-x hidden={false} lang={missing}>
+          <input aria-current="false" spellcheck="false" />
+        </p>
+      )),
+    ).toBe(
+      '<p style="--row:2;width:4px" data-x><input aria-current="false" spellcheck="false"></p>',
+    );
+  });
+
   it('占位符填组件，缺值时抛错', () => {
     expect(markupOf(() => fill('{a} & {b}', { a: <i>1</i>, b: '<' }))).toBe('<i>1</i> &amp; &lt;');
     expect(() => fill('{a}', {})).toThrow('{a}');
