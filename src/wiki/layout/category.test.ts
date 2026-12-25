@@ -2,6 +2,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { buildLanguages } from '../../../scripts/lib/i18n/bundle';
 import type { Messages } from '@shared/i18n';
 import { LANGUAGE_CODES } from '@shared/languages';
+import { defineCategory } from '../core/category';
 import { trustedHtml } from '../core/html';
 import { TOPIC_WORDS } from '../core/aliases';
 import { generateSite, type Site } from '../core/site';
@@ -172,7 +173,22 @@ describe('生成出的整站', () => {
       expect(order).not.toContain(-1);
       expect(order).toEqual(order.toSorted((a, b) => a - b));
       expect(html).toContain('.spoiler-content { display: none; }');
-      expect(html).toContain('<meta name="description" content="里面写明了');
+      expect(html).toContain('<meta name="description" content="这一页写明了');
+    });
+
+    it('声明了不属于本分类的页面时抛错', () => {
+      expect(() =>
+        defineCategory({
+          name: 'layout',
+          pages: [''],
+          implemented: false,
+          draft: {},
+          sites: {},
+          spoilers: { bosses: 'spoiler' },
+          collect: () => null,
+          render: () => trustedHtml(''),
+        }),
+      ).toThrow('不属于它的页面');
     });
 
     it('各语言记在同一个名字下，别的页面没有提示', () => {

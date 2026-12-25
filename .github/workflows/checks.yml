@@ -86,6 +86,10 @@ jobs:
       - uses: ./.github/actions/setup
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm run ${{ matrix.script }}
+      # 这个文件在 node 项目里，要开浏览器：node-tests 不装浏览器，在那边整组跳过，所以在这里跑。
+      - name: wiki 含剧透页面的浏览器测试
+        if: matrix.script == 'test:ui'
+        run: pnpm exec vitest run --project node scripts/wiki/spoiler.test.ts
 
   package:
     name: 打包

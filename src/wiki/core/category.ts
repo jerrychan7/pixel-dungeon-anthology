@@ -88,6 +88,12 @@ export interface Category {
 export function defineCategory<Data>(spec: CategorySpec<Data>): Category {
   const { name, pages, implemented, draft, sites, previewOnly = false } = spec;
   const { spoilers = {} } = spec;
+  // 别的分类的页面写在这里时，链接会标“剧透”，页面上却没有提示。
+  const owned: readonly string[] = pages;
+  const foreign = Object.keys(spoilers).filter((page) => !owned.includes(page));
+  if (foreign.length > 0) {
+    throw new Error(`${name} 的 spoilers 里有不属于它的页面：${foreign.join('、')}`);
+  }
   const of = (data: Data): Collected => ({
     data,
     shared: spec.shared?.(data) ?? {},

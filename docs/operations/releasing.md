@@ -25,6 +25,7 @@
 
 完整检查分成几个同时跑的任务：类型、lint、格式；Node 里跑的测试；界面测试；界面扫描；打包并检查产物放在子目录下能不能用。三个跑测试的任务合起来覆盖本机 `pnpm test` 的测试项目，但有的用例看机器，在 CI 上会跳过：
 
+- [wiki 含剧透页面的测试](../../scripts/wiki/spoiler.test.ts)要开浏览器，Node 测试的任务里整组跳过，界面测试的任务单独跑它。
 - [test-lock.test.ts](../../scripts/test-lock.test.ts) 里有一个中断信号的用例只在 macOS 上跑。
 - [atlas.test.ts](../../scripts/lib/generated-assets/atlas.test.ts) 里拿 `cwebp` 编出的字节做对比的用例，没装 `cwebp` 或者两边的版本对不上时跳过。
 

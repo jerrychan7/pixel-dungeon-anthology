@@ -31,7 +31,7 @@ function script(name: string): string {
   return stripTypeScriptTypes(readFileSync(`${ROOT}src/wiki/layout/${name}.ts`, 'utf8'));
 }
 
-describe.skipIf(unavailable !== null)('含剧透的页面', { timeout: 60_000 }, () => {
+describe.skipIf(unavailable !== null)('含剧透的页面', { timeout: 120_000 }, () => {
   let site: Site;
   let browser: Browser | undefined;
   let base = '';
@@ -69,6 +69,8 @@ describe.skipIf(unavailable !== null)('含剧透的页面', { timeout: 60_000 },
     site = generateSite({
       languages: await wikiLanguages(ROOT.slice(0, -1), ['en', 'zh-Hans']),
       siteUrl: 'https://example.test/',
+      // 只生成用得到的页面，慢的机器上也快。
+      categories: ['layout', 'potions-scrolls', 'bosses-characters'],
       collect: storedCollect,
     });
     await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
@@ -91,7 +93,9 @@ describe.skipIf(unavailable !== null)('含剧透的页面', { timeout: 60_000 },
     server.close();
   });
 
-  async function open(options: { javaScript?: boolean; blocked?: boolean } = {}): Promise<Page> {
+  async function open(
+    options: { javaScript?: boolean; blocked?: boolean; noNavigation?: boolean } = {},
+  ): Promise<Page> {
     if (browser === undefined) throw new Error('浏览器没有启动。');
     const context = await browser.newContext({
       javaScriptEnabled: options.javaScript !== false,
@@ -107,8 +111,14 @@ describe.skipIf(unavailable !== null)('含剧透的页面', { timeout: 60_000 },
         });
       });
     }
+    if (options.noNavigation === true) {
+      // 没有 Navigation API 的浏览器。
+      await context.addInitScript(() => {
+        Object.defineProperty(window, 'navigation', { value: undefined });
+      });
+    }
     const page = await context.newPage();
-    page.setDefaultTimeout(10_000);
+    page.setDefaultTimeout(30_000);
     page.on('pageerror', (error) => {
       throw error;
     });
@@ -190,7 +200,7 @@ describe.skipIf(unavailable !== null)('含剧透的页面', { timeout: 60_000 },
     expect(await page.evaluate(() => scrollY)).toBe(0);
   });
 
-  it('选过以后直接显示，换语言也是；点“下次先提示”以后又提示', async () => {
+  it('选过以后直接显示，换语言也是；点“收起内容”以后又提示', async () => {
     const page = await open();
     await page.goto(`${base}${BOSSES}`);
     await showButton(page).click();
@@ -200,47 +210,149 @@ describe.skipIf(unavailable !== null)('含剧透的页面', { timeout: 60_000 },
     expect(await shown(page)).toBe(true);
 
     await page.goto(`${base}${BOSSES}`);
-    await page.getByRole('button', { name: '下次进这一页时先提示我' }).click();
+    await page.getByRole('button', { name: '收起内容，下次先提示我' }).click();
     expect(await shown(page)).toBe(false);
     expect(await page.evaluate(() => document.activeElement?.className)).toBe('spoiler-show');
     await page.reload();
     await expectNotice(page);
   });
 
-  it('页面还没传完时：没选过的看不到已经传到的内容，选过的直接看到', async () => {
-    const page = await open();
-    for (const chosen of [false, true]) {
-      let finish: (() => void) | undefined;
-      hold = null;
-      if (chosen) {
-        await page.goto(`${base}wiki/original/zh-Hans/potions/`);
-        await page.evaluate((key) => {
-          localStorage.setItem(key, '1');
-        }, KEY);
-      }
-      const held = new Promise<void>((resolve) => {
-        hold = (end) => {
-          finish = end;
-          resolve();
-        };
-      });
-      await page.goto(`${base}${BOSSES}`, { waitUntil: 'commit' });
-      await held;
-      await page.locator('#goo').waitFor({ state: 'attached' });
-      expect(await page.locator('#goo h2').isVisible()).toBe(chosen);
+  /** 打开一页，内容传到第一个条目的标题就停住。返回让它传完的函数。 */
+  async function openHalf(page: Page, url: string): Promise<() => Promise<void>> {
+    let finish: (() => void) | undefined;
+    const held = new Promise<void>((resolve) => {
+      hold = (end) => {
+        finish = end;
+        resolve();
+      };
+    });
+    await page.goto(url, { waitUntil: 'commit' });
+    await held;
+    await page.locator('#goo').waitFor({ state: 'attached' });
+    hold = null;
+    return async () => {
       finish?.();
       await page.waitForLoadState('load');
-    }
+    };
+  }
+
+  it('页面还没传完时：没选过的看不到已经传到的内容，选过的直接看到', async () => {
+    const page = await open();
+    let finish = await openHalf(page, `${base}${BOSSES}`);
+    expect(await page.locator('#goo h2').isVisible()).toBe(false);
+    await finish();
+    await page.evaluate((key) => {
+      localStorage.setItem(key, '1');
+    }, KEY);
+    await page.goto(`${base}wiki/original/zh-Hans/potions/`);
+    finish = await openHalf(page, `${base}${BOSSES}`);
+    expect(await page.locator('#goo h2').isVisible()).toBe(true);
+    await finish();
   });
 
-  it('“返回”回到上一页；没有上一页时去 wiki 首页', async () => {
-    const first = await open();
-    // 在新标签页里打开，没有上一页。直接用 newPage 开的页面前面还有一条空白页的历史记录。
+  it('页面还没传完时点“显示内容”：传完以后到锚点那一节', async () => {
+    const page = await open();
+    const finish = await openHalf(page, `${base}${BOSSES}#tengu`);
+    await showButton(page).click();
+    expect(await page.evaluate(() => document.activeElement?.className)).toBe('spoiler-content');
+    await finish();
+    expect(await page.evaluate(() => document.activeElement?.id)).toBe('tengu');
+  });
+
+  it('页面还没传完时点“显示内容”又滚动过：传完以后不再滚到锚点', async () => {
+    const page = await open();
+    await page.setViewportSize({ width: 390, height: 300 });
+    const finish = await openHalf(page, `${base}${BOSSES}#goo`);
+    await showButton(page).click();
+    // 数本页脚本以后还滚不滚。不查最后停在哪里：浏览器自己在载入完时也会跳一次锚点。
+    await page.evaluate(() => {
+      scrollTo(0, 0);
+      Element.prototype.scrollIntoView = () => {
+        document.body.dataset['pulled'] = '';
+      };
+    });
+    await finish();
+    expect(await page.locator('body').getAttribute('data-pulled')).toBeNull();
+  });
+
+  it('停在提示上时点本页的搜索结果：滚到提示，焦点在“显示内容”上', async () => {
+    const page = await open();
+    await page.setViewportSize({ width: 390, height: 300 });
+    await page.goto(`${base}${BOSSES}`);
+    await page.locator('search input').fill('天狗');
+    await page.locator('search .results a').first().click();
+    await expect
+      .poll(() => page.evaluate(() => document.activeElement?.className))
+      .toBe('spoiler-show');
+    const top = (await page.locator('.spoiler-notice').boundingBox())?.y ?? -1;
+    expect(Math.abs(top)).toBeLessThan(10);
+  });
+
+  /** 在新标签页里打开首领页：没有上一页。直接用 newPage 开的页面前面还有一条空白页的记录。 */
+  async function newTab(options: { noNavigation?: boolean } = {}): Promise<Page> {
+    const first = await open(options);
     await first.goto(`${base}wiki/original/zh-Hans/potions/`);
     const opened = first.context().waitForEvent('page');
     await first.evaluate((url) => window.open(url, '_blank', 'noopener'), `${base}${BOSSES}`);
     const tab = await opened;
-    await tab.getByRole('link', { name: '回 Wiki 首页' }).click();
+    tab.setDefaultTimeout(30_000);
+    await tab.waitForLoadState('load');
+    return tab;
+  }
+
+  const wikiHome = (page: Page) => page.getByRole('link', { name: '回 Wiki 首页' });
+
+  async function searchTengu(page: Page): Promise<void> {
+    await page.locator('search input').fill('天狗');
+    await page.locator('search .results a').first().click();
+    await page.waitForURL(`${base}${BOSSES}#tengu`);
+  }
+
+  it('没有上一页、地址换过锚点时，“回 Wiki 首页”照样去首页', async () => {
+    for (const noNavigation of [false, true]) {
+      const tab = await newTab({ noNavigation });
+      await searchTengu(tab);
+      // 没有 Navigation API 时分不清历史记录是不是只差锚点，按钮写“返回上一页”。
+      await tab.locator('.spoiler-back').click();
+      await tab.waitForURL(`${base}wiki/original/zh-Hans/`);
+    }
+  });
+
+  it('去过别的页面又后退到第一条记录时，“返回”不是点了没反应', async () => {
+    const tab = await newTab();
+    await tab.goto(`${base}wiki/original/zh-Hans/potions/`);
+    await tab.goBack();
+    await wikiHome(tab).click();
+    await tab.waitForURL(`${base}wiki/original/zh-Hans/`);
+  });
+
+  it('点过“返回”以后目录链接照常', async () => {
+    const tab = await newTab({ noNavigation: true });
+    await searchTengu(tab);
+    await tab.locator('.spoiler-back').click();
+    await tab.waitForURL(`${base}wiki/original/zh-Hans/`);
+    await tab.goBack();
+    await showButton(tab).click();
+    await tab.locator('.contents a', { hasText: '天狗' }).click();
+    await tab.waitForTimeout(1500);
+    expect(tab.url()).toBe(`${base}${BOSSES}#tengu`);
+  });
+
+  it('从别的网站过来的，“返回”回到那个网站，本页换过锚点也一样', async () => {
+    const page = await open();
+    await page.goto(elsewhere);
+    await page.locator('a').click();
+    await page.waitForURL(`${base}${BOSSES}#tengu`);
+    await page.evaluate(() => {
+      location.hash = 'yog';
+    });
+    await page.getByRole('link', { name: '返回上一页' }).click();
+    await page.waitForURL(elsewhere);
+  });
+
+  it('“返回”回到上一页；没有上一页时去 wiki 首页', async () => {
+    const tab = await newTab();
+    await wikiHome(tab).click();
     await tab.waitForURL(`${base}wiki/original/zh-Hans/`);
 
     const page = await open();
@@ -284,7 +396,12 @@ describe.skipIf(unavailable !== null)('含剧透的页面', { timeout: 60_000 },
     expect(await shown(page)).toBe(false);
     await page.locator('label', { hasText: '显示内容' }).click();
     expect(await shown(page)).toBe(true);
-    await page.getByRole('checkbox', { name: '显示内容' }).press('Space');
+    const box = page.getByRole('checkbox', { name: '显示内容' });
+    await box.focus();
+    await page.keyboard.press('Shift+Tab');
+    await page.keyboard.press('Tab');
+    expect(await box.evaluate((one) => getComputedStyle(one).opacity)).toBe('1');
+    await box.press('Space');
     expect(await shown(page)).toBe(false);
   });
 

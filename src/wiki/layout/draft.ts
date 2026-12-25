@@ -29,14 +29,14 @@ export const draft = {
   // 含剧透的页面，见 spoiler.ts。
   spoilerTag: { en: 'Spoilers', 'zh-Hans': '剧透' },
   spoilerWarning: { en: 'This page contains spoilers.', 'zh-Hans': '这一页含有剧透。' },
-  spoilerShow: { en: 'Show it', 'zh-Hans': '显示内容' },
+  spoilerShow: { en: 'Show the page', 'zh-Hans': '显示内容' },
   spoilerBack: { en: 'Go back', 'zh-Hans': '返回上一页' },
   spoilerHome: { en: 'Go to the wiki home', 'zh-Hans': '回 Wiki 首页' },
   spoilerRemember: {
     en: 'This browser remembers your choice for this page.',
-    'zh-Hans': '选择显示以后，这个浏览器记住这一页，下次直接显示。',
+    'zh-Hans': '选了以后，这个浏览器会记住，下次直接显示这一页。',
   },
-  spoilerAgain: { en: 'Warn me again on this page', 'zh-Hans': '下次进这一页时先提示我' },
+  spoilerAgain: { en: 'Hide and warn me next time', 'zh-Hans': '收起内容，下次先提示我' },
   groupItems: { en: 'Items', 'zh-Hans': '物品' },
   groupCreatures: { en: 'Creatures and effects', 'zh-Hans': '生物和状态' },
   groupDungeon: { en: 'Dungeon', 'zh-Hans': '地牢' },

@@ -23,6 +23,8 @@ const STYLE = `
 .spoiler [hidden] { display: none; }
 .spoiler-content:focus { outline: none; }
 .spoiler-check { position: absolute; opacity: 0; }
+/* 没有脚本时显示内容以后复选框还能走到：得到焦点时让它看得见。 */
+.spoiler-check:checked:focus-visible { position: static; opacity: 1; }
 .spoiler-choices { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
 .spoiler label, .spoiler button {
   display: inline-block;

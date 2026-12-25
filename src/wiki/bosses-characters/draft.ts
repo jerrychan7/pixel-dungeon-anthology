@@ -5,8 +5,8 @@ import type { Draft } from '../core/draft-format';
 export const draft = {
   // 首领页的剧透提示。
   spoiler: {
-    en: 'It shows each boss: how it fights, its numbers and what it drops.',
-    'zh-Hans': '里面写明了每个首领的打法特点、数值和掉落。',
+    en: 'This page shows how each boss fights, its numbers and what it drops.',
+    'zh-Hans': '这一页写明了每个首领的打法特点、数值和掉落。',
   },
   generalRules: {
     en: 'General rules',
