@@ -311,6 +311,66 @@ describe.skipIf(unavailable !== null)('三种外观', { timeout: 120_000 }, () =
     }
   });
 
+  it('条目的数值：名称里链接前面的空格还在，值太长时排到名称下面，不把名称挤成几行', async () => {
+    const rows = [
+      '<tr><th scope="row">Attacker: <a href="#a">Charmed</a></th><td>3–7 turns</td></tr>',
+      '<tr><th scope="row">发光颜色</th><td>白色（闪得更快）</td></tr>',
+      '<tr><th scope="row">每层捡到的概率</th><td>每个普通楼层约 80%</td></tr>',
+      '<tr class="long"><th scope="row">每层捡到的概率</th><td>第 10 层一定有；第 2、7、12、17、22 层约 92%；其余各层约 65%；开启挑战以后只在有商店的楼层出现，别的楼层都没有</td></tr>',
+    ].join('');
+    for (const width of [390, 1280]) {
+      const page = await open({ width });
+      for (const path of ['zh-Hans/weapons/', 'ar/weapons/']) {
+        await page.goto(`${base}wiki/original/${path}`);
+        for (const { name } of LOOKS) {
+          const seen = await page.evaluate(
+            ({ look, html }) => {
+              const root = document.documentElement;
+              root.dataset['look'] = look;
+              const body = document.querySelector('#longsword .facts tbody');
+              if (body === null) {
+                throw new Error('没有数值表');
+              }
+              body.innerHTML = html;
+              // 按文字本身占的高度数行，不算格子的内边距。
+              const lines = (cell: Element) => {
+                const text = document.createRange();
+                text.selectNodeContents(cell);
+                const line = Number.parseFloat(getComputedStyle(cell).lineHeight);
+                return Math.max(1, Math.round(text.getBoundingClientRect().height / line));
+              };
+              const cells = [...body.querySelectorAll('tr')].map((row) => [...row.children]);
+              const text = body.querySelector('th')?.firstChild;
+              if (!(text instanceof Text)) {
+                throw new Error('名称里没有文字');
+              }
+              const space = document.createRange();
+              space.setStart(text, text.length - 1);
+              space.setEnd(text, text.length);
+              const [label, value] = cells.at(-1) ?? [];
+              return {
+                space: space.getBoundingClientRect().width,
+                labels: cells.map(([one]) => (one === undefined ? 0 : lines(one))),
+                values: cells.slice(0, 2).map(([, one]) => (one === undefined ? 0 : lines(one))),
+                below:
+                  (value?.getBoundingClientRect().top ?? 0) -
+                  (label?.getBoundingClientRect().bottom ?? 0),
+                extra: root.scrollWidth - root.clientWidth,
+              };
+            },
+            { look: name, html: rows },
+          );
+          const where = `${width} ${path} ${name}`;
+          expect(seen.space, where).toBeGreaterThan(1);
+          expect(seen.labels, where).toEqual([1, 1, 1, 1]);
+          expect(seen.values, where).toEqual([1, 1]);
+          expect(seen.below, where).toBeGreaterThan(-4);
+          expect(seen.extra, where).toBeLessThanOrEqual(0);
+        }
+      }
+    }
+  });
+
   it('夜读的宽屏上目录总是展开，用 Tab 走不到收起它的那一行', async () => {
     const page = await open({ width: 1400 });
     await page.goto(`${base}wiki/original/zh-Hans/monsters/`);

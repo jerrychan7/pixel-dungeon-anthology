@@ -44,17 +44,16 @@
     }
     .facts tbody {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
       gap: 0.875rem 1rem;
     }
     .facts tr {
-      flex-direction: column;
-      justify-content: flex-start;
-      gap: 0;
+      display: block;
+      padding: 0;
       border: 0;
     }
     .facts :is(th, td) {
-      padding: 0;
+      display: block;
     }
     .facts th {
       font-size: 0.8125rem;
@@ -117,7 +116,7 @@
 
     @media (min-width: 40rem) {
       .facts tbody {
-        grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
       }
     }
     @media (min-width: 62rem) {

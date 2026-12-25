@@ -82,38 +82,39 @@
       grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
       gap: 0 2rem;
     }
+    /*
+     * 那串点从值往回画，一直画到这一行的开头，经过名称的那一段被名称的底色盖住。值换到下一行时，点全在
+     * 这一行外面，被裁掉。裁的时候四边多留一点，链接的焦点框还看得见；名称的底色也往外多盖这么宽。
+     */
     .facts tr {
-      align-items: baseline;
       gap: 0;
+      padding-block: 0.25rem;
       border: 0;
-    }
-    .facts :is(th, td) {
-      padding: 0.25rem 0;
+      clip-path: inset(-0.25rem);
     }
     .facts th {
-      display: flex;
-      flex: 1;
-      align-items: baseline;
-    }
-    .facts th::after {
-      content: '';
-      flex: 1;
-      min-width: 1rem;
-      margin-inline: 0.5rem;
-      border-block-end: 2px dotted var(--line);
+      position: relative;
+      z-index: 1;
+      margin-inline-start: -0.25rem;
+      padding-inline: 0.25rem 0.5rem;
+      background: var(--sheet);
     }
     .facts td {
+      position: relative;
       font-weight: 600;
+    }
+    .facts td::before {
+      content: '';
+      position: absolute;
+      inset-inline-end: calc(100% + 0.5rem);
+      inset-block-end: 0.375rem;
+      width: 60rem;
+      border-block-end: 2px dotted var(--line);
     }
     .facts .long {
       grid-column: 1 / -1;
       justify-content: flex-start;
-    }
-    .facts .long th {
-      flex: 0 1 auto;
-    }
-    .facts .long th::after {
-      min-width: 2rem;
+      column-gap: 2.5rem;
     }
     .facts .long td {
       font-weight: normal;
