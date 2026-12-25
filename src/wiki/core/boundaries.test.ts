@@ -40,7 +40,7 @@ describe('哪些部分能互相 import', () => {
           (from) =>
             (from.startsWith('@ui') && !/^@ui\/([a-z-]+\/)?i18n$/.test(from)) ||
             (from.startsWith('@render') && from !== '@render/sprites/mob-specs') ||
-            (!file.endsWith('.test.ts') && /(^|\/)testing(\/|-)|\/testing\//.test(from)),
+            (!/\.test\.tsx?$/.test(file) && /(^|\/)testing(\/|-)|\/testing\//.test(from)),
         )
         .map((from) => `${file}: ${from}`),
     );

@@ -26,7 +26,6 @@ import { FrozenCarpaccio } from '@logic/items/food/FrozenCarpaccio';
 import { Dungeon } from '@logic/Dungeon';
 import { openScene } from '../core/scene';
 import { createContext } from '../core/context';
-import { toHtml } from '../core/html';
 import { storedCollect, TEST_ATLAS, testCategory } from '../core/testing';
 import { collect } from './collect';
 import { attachSites, howOf, missingSources, ownSources, rowsOf } from './sources';
@@ -235,7 +234,7 @@ describe('来源', () => {
       drafts: new Map([['effects', effects.draft]]),
       atlas: TEST_ATLAS,
     });
-    const page = String(toHtml(effects.restore(data).render('effects', ctx)));
+    const page = effects.restore(data).render('effects', ctx);
     expect(page).toContain('时间累加');
     expect(page).toContain('戴元素之戒时缩短');
     expect(page).toContain('5–7');
