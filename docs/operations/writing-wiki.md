@@ -184,6 +184,7 @@ function Luck(props: { rows: Data['luck'] }) {
 - **属性。** 写 HTML 里的名字：`class`、`colspan`、`for`、`aria-label`。值是 `undefined` 或 `false` 时不写出这个属性，`true` 只写名字。要写出文字 `false` 的（`aria-current`、`spellcheck`）给字符串。样式变量写 `style={{ '--名字': 值 }}`。
 - **只能放文字的地方**（`aria-label` 这类）用 `plainText(组件)` 取显示出来的字。
 - **转义。** 花括号里的文字和属性自动转义。不用 `innerHTML`。写进 `<script>` 的内容 Solid 不转义，数据用 `scriptData`，见 `core/markup.ts`。
+- **箭头、连接号、中文这类字符**直接写在标签之间，例如 `{low}–{high}`，不用写成 `{'–'}` 或编号。Solid 编译时把写死的这些字符变成 `&#8211;` 这样的编号，生成 HTML 的那一步统一换回来。
 - **花括号里只放文字、数、组件和它们的数组。** 把取数结果里的对象（例如 `{ min, max }`）放进去，类型检查不一定报；生成页面和 `wiki:compare` 时抛错，测试里不抛。范围用 `span(…)`。
 - **模块最外层只能写普通标签**，例如 `const SHAPE = <span aria-hidden="true">◆</span>`。`<EntryLink>` 这类要用 `usePage()` 的组件写在最外层，载入时就抛错，要写成函数。
 - **按编号查写法的表**，例如 `effects` 的 `DETAILS`、`potions-scrolls` 的 `POTIONS`，里面写函数，不写组件，收 `(data, ctx: PageInfo)`，返回 `JSX.Element`，在 `<Entry>` 里面调用。

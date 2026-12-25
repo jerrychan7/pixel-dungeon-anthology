@@ -220,6 +220,7 @@ wiki 改用 SolidJS 写是使用者 2026-12-25 定的：和游戏界面同一种
 **变成 HTML。** 只经过 [markup.ts](../../src/wiki/core/markup.ts) 的 `markupOf`。Solid 有几件事要在这里处理：
 
 - 两段文字在数组或片段里挨着时，Solid 在中间写注释 `<!--!$-->`，没有选项可以关。`markupOf` 把它删掉。填进来的文字里的 `<` 都转义过，写进 `<script>` 的代码也不许有 `<!--`，所以不会误删。
+- 写死在标签之间和属性里的 →、中文这些 ASCII 以外的字符，编译成 `&#8594;` 这样的编号。`markupOf` 换回原来的字符，`<script>`、`<style>` 里的不动。
 - 标签名要算出来的元素（小标题）带着编号 `_hk`，外面包一层 Solid 自带的 `NoHydration` 就没有了。
 - Solid 只转义文字里的 `<`、`&` 和属性里的 `<`、`&`、`"`，不转义 `>`。用正则式处理整页 HTML 时用 `markup.ts` 的 `TAG` 认标签。
 - Solid 不转义 `<script>` 里的内容。写数据用 `scriptData`，它把 `<` 换成 `\u003c`；写本项目自己的脚本用 `scriptCode`，里面有 `</script` 或 `<!--` 时抛错。

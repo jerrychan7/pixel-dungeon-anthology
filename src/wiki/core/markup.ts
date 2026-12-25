@@ -9,6 +9,18 @@ import { type JSX, NoHydration, renderToString } from '@solidjs/web';
  */
 const TEXT_BREAK = '<!--!$-->';
 
+/**
+ * 写死在标签之间和属性里的 →、–、中文，Solid 编译成 &#8594; 这样的编号。换回原来的字符，后面按文字处理
+ * 整页的几步才认得它们。只换 ASCII 以外的，<、& 这类换了会变成标签。从别处填进来的文字里有这几个字符时，
+ * & 已经转义过，不会对上。<script>、<style> 里的内容不是 HTML 文字，整段跳过。
+ */
+const NUMBERED = /<(script|style)\b[\s\S]*?<\/\1>|&#(\d+);/g;
+
+const withCharacters = (html: string): string =>
+  html.replaceAll(NUMBERED, (whole, _tag: string | undefined, code: string | undefined) =>
+    code === undefined || Number(code) < 128 ? whole : String.fromCodePoint(Number(code)),
+  );
+
 /** view 返回的组件生成的 HTML。view 里才能用 usePage 这类向上级取东西的函数。 */
 export function markupOf(view: () => JSX.Element): string {
   const page = renderToString(
@@ -21,7 +33,7 @@ export function markupOf(view: () => JSX.Element): string {
       }),
     { noScripts: true },
   );
-  return page.replaceAll(TEXT_BREAK, '');
+  return withCharacters(page.replaceAll(TEXT_BREAK, ''));
 }
 
 /** HTML 里的一个标签。属性的值里可能有 >：Solid 不转义它。 */

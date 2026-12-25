@@ -14,10 +14,6 @@ import { REGULAR_DEPTHS } from './floors';
 import { onlyRanged } from './Moves';
 import { chances } from './StatTables';
 
-// 箭头从变量里取：直接写在标签之间或者写成花括号里的字面量时，编译出来是 &#8594;，从 HTML 里取文字的
-// textOfMarkup 不认得它。
-const ARROW = String.fromCodePoint(0x2192);
-
 // 几个层数写成几段。中间只隔着不出普通怪物的层（首领层等）时算连着。
 function floorRuns(depths: readonly number[], ctx: PageInfo): JSX.Element {
   const runs: { from: number; to: number }[] = [];
@@ -82,7 +78,7 @@ function twoFloors(ends: readonly Figures[], cell: (one: Figures) => JSX.Element
         <>
           <br />
           <bdi dir="ltr" class="wraps arrow">
-            {ARROW} {last}
+            → {last}
           </bdi>
         </>,
       ];
@@ -132,7 +128,7 @@ function nameTag(monster: MonsterRow, ctx: PageInfo): JSX.Element {
     first !== undefined &&
     last !== undefined && (
       <>
-        {ctx.common('floor', { depth: ltr(first.depth) })} {ARROW}
+        {ctx.common('floor', { depth: ltr(first.depth) })} →
         <br />
         {ctx.common('floor', { depth: ltr(last.depth) })}
       </>

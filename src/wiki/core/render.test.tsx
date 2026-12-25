@@ -70,6 +70,18 @@ describe('组件变成 HTML', () => {
     );
   });
 
+  it('写死的箭头、中文和表情原样输出，尖括号仍然转义，脚本里的内容不动', () => {
+    expect(
+      markupOf(() => (
+        <p title="→ 中">
+          a → 中文 – 😀 &lt;<b>{'&#8594;'}</b>
+        </p>
+      )),
+    ).toBe('<p title="→ 中">a → 中文 – 😀 &lt;<b>&amp;#8594;</b></p>');
+    expect(plainText(<i>1 → 2</i>)).toBe('1 → 2');
+    expect(markupOf(() => <script innerHTML={'"&#8594;"'} />)).toBe('<script>"&#8594;"</script>');
+  });
+
   it('占位符填组件，缺值时抛错', () => {
     expect(markupOf(() => fill('{a} & {b}', { a: <i>1</i>, b: '<' }))).toBe('<i>1</i> &amp; &lt;');
     expect(() => fill('{a}', {})).toThrow('{a}');
