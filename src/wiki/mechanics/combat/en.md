@@ -127,7 +127,7 @@ An attack takes the weapon's own time (one turn unarmed, see the [weapon page](p
 
 - The strength penalty above.
 - A weapon balanced for speed: {imbue.speed}.
-- For a {berserkerName} with at least {berserker.from} characters in the eight cells around, each of them takes {berserker.share} off the melee attack time, friend or foe. With two the time is {berserker.two}, with all eight cells taken {berserker.eight}.
+- For a {berserkerName} with at least {berserker.from} characters in the eight tiles around, each of them takes {berserker.share} off the melee attack time, friend or foe. With two the time is {berserker.two}, with all eight tiles taken {berserker.eight}.
 - Each level of the {ringHaste} makes everything you do {ring.haste} as fast.
 - Under {slowName} the time is multiplied by (1 + turns left ÷ {slow.divisor}): {slow.factor} with {slow.turns} turns left, {slow.halfFactor} with {slow.half}.
 - A thrown hit by a {sniper} or a {battlemageName} marks the target; the next throw at it takes {sniperMark} the time. The mark lasts only {markLasts} the weapon’s usual attack time, so throw again at once.

@@ -15,13 +15,13 @@ Terror keeps {actors.mobs.Goo}, {actors.mobs.Tengu} and {actors.mobs.King} from 
 **[Rules]**
 
 - Once it moves, the stairs up are flooded until it dies. In water it regains {goo.heal} health per turn.
-- Phase: before attacking it may charge for {goo.pumpTurns} turns ("!!!"); the charged attack reaches {goo.reach} cells.
+- Phase: before attacking it may charge for {goo.pumpTurns} turns ("!!!"); the charged attack reaches {goo.reach} tiles.
 - Its hits may cover you in [ooze](entry:actors.buffs.Ooze).
 
 **[Advice]**
 
 - While it sleeps, throw first from a distance: [it cannot dodge before it notices you](page:mechanics/combat#surprise). Without a {items.rings.RingOfShadows} and while not levitating, walking up always wakes it.
-- On "!!!", get at least {goo.away} cells away: [the moment it has to step, the charge is lost](entry:actors.mobs.Goo). If you cannot get that far, stay and keep hitting.
+- On "!!!", get at least {goo.away} tiles away: [the moment it has to step, the charge is lost](entry:actors.mobs.Goo). If you cannot get that far, stay and keep hitting.
 - Lure it onto dry ground: [water heals it](entry:actors.mobs.Goo).
 - Ooze does not wear off: step into water to [wash it off](entry:actors.buffs.Ooze), then draw it away again.
 - {items.potions.PotionOfLiquidFlame} works: [it is not immune to fire](entry:actors.mobs.Goo), but [water puts fire out](entry:actors.buffs.Burning).

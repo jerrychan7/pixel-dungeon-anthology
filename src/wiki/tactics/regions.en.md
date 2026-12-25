@@ -16,7 +16,7 @@
 
 - For the rose, [only monsters on that floor count](entry:actors.mobs.npcs.Ghost); the drop is certain by kill {ghost.kills}.
 - For the rat skull, {actors.mobs.FetidRat} [releases paralytic gas when hit](entry:actors.mobs.FetidRat): attack from range if you can.
-- Against {actors.mobs.CursePersonification}, [it knocks you back a cell](entry:actors.mobs.CursePersonification): keep chasms and traps away from your back.
+- Against {actors.mobs.CursePersonification}, [it knocks you back a tile](entry:actors.mobs.CursePersonification): keep chasms and traps away from your back.
 
 ## {region.10} {#prison}
 
@@ -25,14 +25,14 @@
 **[Rules]**
 
 - {actors.mobs.Skeleton} explodes on death, hurting everything around it.
-- {actors.mobs.Swarm} splits into a free neighbouring cell when hit.
+- {actors.mobs.Swarm} splits into a free neighbouring tile when hit.
 - {actors.mobs.Thief} steals from your backpack and runs; you get it back by killing it.
 - {actors.mobs.Shaman} zaps from a distance, harder if the target stands in water.
 
 **[Advice]**
 
-- Fight {actors.mobs.Swarm} in a corridor or doorway: [fewer free cells, fewer places to split into](entry:actors.mobs.Swarm).
-- When {actors.mobs.Skeleton} is low, finish it from a distance if you can: [the blast only reaches adjacent cells](entry:actors.mobs.Skeleton).
+- Fight {actors.mobs.Swarm} in a corridor or doorway: [fewer free tiles, fewer places to split into](entry:actors.mobs.Swarm).
+- When {actors.mobs.Skeleton} is low, finish it from a distance if you can: [the blast only reaches adjacent tiles](entry:actors.mobs.Skeleton).
 - Go after a thief with throws or a wand: {actors.mobs.Thief} is as fast as you, and [drops what it stole when it dies](entry:actors.mobs.Thief).
 - Against {actors.mobs.Shaman}, stay out of water and close in: [water makes the zap worse](entry:actors.mobs.Shaman), and adjacent it can only strike.
 - Before entering the arena, [find the key chest](entry:items.keys.IronKey) in the room outside.
@@ -47,7 +47,7 @@
 
 **[Rules]**
 
-- You see less far here: {caves.view} cells.
+- You see less far here: {caves.view} tiles.
 - {actors.mobs.Bat} is fast and heals when it hits you.
 - {actors.mobs.Brute} becomes enraged at low health and hits much harder.
 - {actors.mobs.Spinner} gives you [poison](entry:actors.buffs.Poison), flees and leaves webs.

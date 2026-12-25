@@ -117,7 +117,7 @@
 
 - At a locked door, look for the key on this floor: [it is here](entry:items.keys.IronKey).
 - On a floor with one of those three rooms, do not throw away or gulp unknown potions found there: [the one you need for the room is among them](entry:items.potions.PotionOfLiquidFlame).
-- Do not fight {actors.mobs.Piranha} from the doorway: the first cell inside is water and it can bite you there. Drop something in the doorway so the door stays open, step one cell back and throw: [it cannot leave the water](entry:actors.mobs.Piranha).
+- Do not fight {actors.mobs.Piranha} from the doorway: the first tile inside is water and it can bite you there. Drop something in the doorway so the door stays open, step one tile back and throw: [it cannot leave the water](entry:actors.mobs.Piranha).
 
 ## Where to spend upgrade scrolls {#upgrading}
 
@@ -143,11 +143,11 @@
 
 **[Rules]**
 
-- Opening a tomb calls up {actors.mobs.Wraith} on the free cells above, below and beside you; some chests are {actors.mobs.Mimic}.
+- Opening a tomb calls up {actors.mobs.Wraith} on the free tiles above, below and beside you; some chests are {actors.mobs.Mimic}.
 
 **[Advice]**
 
-- Leave the tombs of a {rooms.CRYPT} until a wand has a charge for each {actors.mobs.Wraith}, and open them where few cells around you are free: [wands never miss](page:mechanics/combat#attack-order), melee rarely hits them.
+- Leave the tombs of a {rooms.CRYPT} until a wand has a charge for each {actors.mobs.Wraith}, and open them where few tiles around you are free: [wands never miss](page:mechanics/combat#attack-order), melee rarely hits them.
 - Before searching remains, note the nearest door: a cursed item inside [calls up a {actors.mobs.Wraith}](page:mechanics/identification#cursed). Step out, wait right beside the door, and your strike as it comes in [cannot miss](page:mechanics/combat#surprise).
 - When hurt, leave chests shut: [one may be a mimic](entry:actors.mobs.Mimic).
 - Leave {actors.mobs.Statue} until you are ready: [it does not move unless hit](entry:actors.mobs.Statue).

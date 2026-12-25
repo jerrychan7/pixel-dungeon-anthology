@@ -66,8 +66,8 @@ export const en = {
     asleep: 'Asleep',
     alert: 'Noticed you',
     targetHealth: 'Health bar over a head',
-    searched: 'Searched cell',
-    fog: 'Dark and dimmed cells',
+    searched: 'Searched tile',
+    fog: 'Dark and dimmed tiles',
     'tab-backpack': 'Backpack tab',
     'tab-seeds': 'Seed pouch tab',
     'tab-scrolls': 'Scroll holder tab',
@@ -109,14 +109,14 @@ export const en = {
       other:
         'Searches around your hero for hidden doors, traps and objects. What is in range and in view is always found. It takes at least {n} turns.',
     },
-    examine: 'Tap it, then a cell, to read what is there. It takes no turn.',
+    examine: 'Tap it, then a tile, to read what is there. It takes no turn.',
     backpack: 'Tap to open the backpack. Hold to open the catalogue of potions and scrolls.',
     secondQuickslot:
       'Turn it on in the settings inside the game. If it stays empty, it is off again after you leave the game and continue.',
     quickslot:
       'Uses the item in it. When it is empty or used up, tapping lets you choose one. Hold to change it.',
     busy: 'Turning dots under the portrait mean your hero is busy; the toolbar is dimmed and does not respond.',
-    prompt: 'Appears when you need to pick a cell, and says what for. The cross cancels.',
+    prompt: 'Appears when you need to pick a tile, and says what for. The cross cancels.',
     gold: 'When your gold changes, the amount shows over the backpack button for a moment. Things you pick up fly into that button.',
     banners:
       'Large banners mark a defeated boss and the end of the game, and a button under the last one starts again. A banner also appears when you earn a badge. A failed save is reported under the status bar.',
@@ -130,7 +130,7 @@ export const en = {
     targetHealth:
       'Green is the health left. It appears on the monster you hit up close, threw or zapped at, or picked with the enemy button. Only one monster has it at a time.',
     crosshair: 'The quickslot is aiming at this monster.',
-    searched: 'Cells you have just searched flash blue.',
+    searched: 'Tiles you have just searched flash blue.',
     fog: 'Black: not visited and unknown. Dimmed: visited but out of sight, and monsters there are not shown. Dimmed and bluish: not visited, but revealed by a scroll of magic mapping.',
     noLost:
       'There is no mark for a monster that has lost track of you. Use {button} to see what it is doing.',
@@ -161,14 +161,14 @@ export const en = {
     intro: 'How to do things by touch, with a mouse and with a keyboard.',
   },
   tap: {
-    intro: 'Tap or click a cell. The first line that fits decides what your hero does:',
+    intro: 'Tap or click a tile. The first line that fits decides what your hero does:',
     pot: 'An alchemy pot: choose a seed to cook as soon as you can see it; otherwise walk towards it first.',
     char: 'A character you can see: attack a monster, or walk over and talk to a quest giver or shopkeeper.',
     heap: 'An item you can see: walk there and pick it up, buy it or open it, even if it is under your feet.',
     door: 'A locked door: walk there and unlock it.',
     stairs:
       'Stairs: walk there and go up or down, with no further question. The way up on the first floor only lets you out when you carry the amulet.',
-    else: 'Anything else: walk there. Black, unknown cells cannot be reached. A chasm next to you first asks whether you want to jump.',
+    else: 'Anything else: walk there. Black, unknown tiles cannot be reached. A chasm next to you first asks whether you want to jump.',
     busy: 'While your hero is already doing something, a tap anywhere only stops them.',
   },
   col: {
@@ -187,8 +187,8 @@ export const en = {
     focus: 'Move between buttons',
   },
   how: {
-    tapCell: 'Tap the cell',
-    clickCell: 'Click the cell',
+    tapCell: 'Tap the tile',
+    clickCell: 'Click the tile',
     noKeys: 'Not possible; only the toolbar and side buttons work',
     dragFinger: 'Drag with one finger',
     dragMouse: 'Drag with the button held',
@@ -224,7 +224,7 @@ export const en = {
     first:
       'With a thrown weapon or a wand in the quickslot, tap it once to aim. If a visible enemy can be hit, a crosshair appears on the slot and on that enemy.',
     second:
-      'Tap the slot again to throw or zap at it, or tap a cell yourself. Without a crosshair you have to pick a cell.',
+      'Tap the slot again to throw or zap at it, or tap a tile yourself. Without a crosshair you have to pick a tile.',
     which:
       'The last target is kept while it can still be hit; otherwise it is the first enemy that can be hit, not always the nearest.',
     cancel: 'The cross on the prompt bar, or Esc, gives up.',

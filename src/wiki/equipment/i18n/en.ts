@@ -68,7 +68,7 @@ export const en = {
     'Class armor is made by using {kit}, dropped by {king}, on any armor. It keeps that armor’s strength need, damage blocking and glyph as they are at that moment.',
   classFixed:
     'It cannot be upgraded afterwards, never wears out and has no sale price. Only the matching class can wear it.',
-  incendiaryFire: 'Starts a fire if the cell can burn.',
+  incendiaryFire: 'Starts a fire if the tile can burn.',
   bleedingFromDamage: 'Strength equals the damage of the hit.',
   thrownHeld:
     'Only the huntress and the rogue can wield thrown weapons. Used in melee, each hit uses one up, except for the boomerang.',
@@ -106,13 +106,13 @@ export const en = {
   healthCost:
     'Using the ability costs a third of your current health and needs at least {minimum} health.',
   warriorArmor:
-    'Heroic leap: jump to a chosen cell. Everyone next to the landing spot gets {paralysis} for {turns} turns. A {berserker} whose health is left at {share}% or less gets {fury}.',
+    'Heroic leap: jump to a chosen tile. Everyone next to the landing spot gets {paralysis} for {turns} turns. A {berserker} whose health is left at {share}% or less gets {fury}.',
   mageArmor: 'Molten earth: everyone in sight gets {burning}, and {roots} for {turns} turns.',
   rogueArmor:
-    'Smoke bomb: jump to a free cell in sight. Everyone you could see gets {blindness} for {turns} turns, and enemies lose track of you.',
+    'Smoke bomb: jump to a free tile in sight. Everyone you could see gets {blindness} for {turns} turns, and enemies lose track of you.',
   huntressArmor:
     'Spectral blades: attack everyone in sight with the weapon in your hand, in the time of one attack.',
-  onEmptyCell: 'Thrown at an empty cell',
+  onEmptyCell: 'Thrown at an empty tile',
   lasts: '{status}: {turns} turns',
   bleeds: '{status}, starting at the damage dealt',
   furyCondition: 'Berserker only, when the leap leaves health low enough.',

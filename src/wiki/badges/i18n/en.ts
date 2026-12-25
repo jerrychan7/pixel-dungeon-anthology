@@ -103,7 +103,7 @@ export const en = {
   swarm:
     'When a sleeping monster notices its target (usually you, possibly a mirror image), every other monster on the floor is called to where that target is at that moment. {statue}, {yog}, shopkeepers and other non-hostile characters ignore the call.',
   darkness:
-    'Sight is shorter on the floors below; other floors are unchanged, and so is how far monsters see. With light from a {torch} you see {n} cells even then.',
+    'Sight is shorter on the floors below; other floors are unchanged, and so is how far monsters see. With light from a {torch} you see {n} tiles even then.',
   floorsHead: 'Floors',
   normalHead: 'Normal',
   darkHead: 'Darkness',
