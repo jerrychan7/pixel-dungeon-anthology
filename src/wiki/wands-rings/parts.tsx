@@ -1,7 +1,7 @@
 // 法杖页和戒指页都用的几块。
 
 import type { JSX } from '@solidjs/web';
-import { joined } from '../components/List';
+import { joined, marksOf } from '../components/List';
 import { signed, span } from '../components/numbers';
 import { Sprite } from '../components/Sprite';
 import { Facts, Table } from '../components/Table';
@@ -74,7 +74,7 @@ export function LevelTable(props: { rows: readonly Row[]; columns: readonly Colu
         <p>
           {ctx.text('higher', { level: num(top, 'level') })}
           {/* 全角冒号后面不加空格。 */}
-          {ctx.language === 'zh-Hans' ? '' : ' '}
+          {marksOf(ctx.language).colon === '：' ? '' : ' '}
           {joined(
             columns.map(([head, cell]) => (
               <>

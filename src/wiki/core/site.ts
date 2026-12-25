@@ -111,7 +111,7 @@ function spoilerOf(category: Category, page: PageId, language: LanguageCode) {
   }
   const entry = category.draft[key];
   if (entry === undefined) {
-    throw new Error(`${category.name} 的草稿里没有 ${key}。`);
+    throw new Error(`${category.name} 的词条里没有 ${key}。`);
   }
   return { page, kind: draftText(entry, language) };
 }

@@ -37,19 +37,25 @@ export function translatedCodes(root: string, dir: string): LanguageCode[] {
   );
 }
 
+/** wiki 的词条目录。页面是打包时生成的，不用 t 取词，一种语言可以只译一部分，见 wiki.ts。 */
+export function isWikiDir(dir: string): boolean {
+  return dir.startsWith('src/wiki/');
+}
+
 /**
  * 目录里少文件、多出别的文件、index.ts 写得不对、译文文件没按自己的语言检查类型，各报一条。
- * 标为完整的语言每个目录都要有文件：整个文件没有时类型检查发现不了。
+ * 标为完整的语言每个目录都要有文件：整个文件没有时类型检查发现不了。wiki 的目录没有 index.ts，
+ * 只要求英文和简体中文两个文件。
  */
 export function layoutProblems(root: string, dir: string): string[] {
   const present = readdirSync(join(root, dir));
   const codes = LANGUAGE_CODES.filter((code) => code !== 'en');
-  const needed = [
-    ...FILES,
-    ...codes.filter((code) => languageInfo(code).complete).map((code) => `${code}.ts`),
-  ];
+  const wiki = isWikiDir(dir);
+  const files = wiki ? ['en.ts'] : FILES;
+  const required = wiki ? ['zh-Hans'] : codes.filter((code) => languageInfo(code).complete);
+  const needed = [...files, ...required.map((code) => `${code}.ts`)];
   const allowed = new Set([
-    ...FILES,
+    ...files,
     'sources.ts',
     ...codes.flatMap((code) => [`${code}.ts`, `${code}.sources.ts`]),
   ]);
@@ -67,8 +73,9 @@ export function layoutProblems(root: string, dir: string): string[] {
   }
   for (const code of translatedCodes(root, dir)) {
     const text = readFileSync(join(root, dir, `${code}.ts`), 'utf8');
-    if (!text.includes(`satisfies Translation<typeof en, '${code}'>`)) {
-      problems.push(`${dir}/${code}.ts：要写 satisfies Translation<typeof en, '${code}'>`);
+    const type = wiki ? 'WikiTranslation<typeof en>' : `Translation<typeof en, '${code}'>`;
+    if (!text.includes(`satisfies ${type}`)) {
+      problems.push(`${dir}/${code}.ts：要写 satisfies ${type}`);
     }
   }
   return problems;

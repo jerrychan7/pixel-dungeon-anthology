@@ -91,7 +91,7 @@ describe('复活和露珠瓶', () => {
     }
   });
 
-  // 草稿里这两句给别的页面用，名字传不进去，只能写在句子里。
+  // 词条里这两句给别的页面用，名字传不进去，只能写在句子里。
   it('写在句子里的进阶职业名和游戏词条一致', () => {
     expect(draft.wardenAnyPlant['zh-Hans']).toContain(zhHans.HeroSubClass.warden);
     expect(draft.tomeFury['zh-Hans']).toContain(zhHans.HeroSubClass.berserker);

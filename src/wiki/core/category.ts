@@ -17,7 +17,7 @@ export interface CategorySpec<Data> {
   readonly draft: Draft;
   readonly sites: SiteTable;
   /**
-   * 哪些页含剧透。键是页面名，值是本分类草稿里的一个键，那句话说明这一页会透露哪一类内容。列在
+   * 哪些页含剧透。键是页面名，值是本分类词条里的一个键，那句话说明这一页会透露哪一类内容。列在
    * 这里的页面，读者选“显示内容”以前只看到标题和提示，导航和 wiki 首页的链接上写“剧透”。
    */
   readonly spoilers?: Readonly<Partial<Record<PageId, string>>>;
@@ -27,7 +27,7 @@ export interface CategorySpec<Data> {
   collect(): Data;
   /** 从取数结果里给别的分类反查用的部分。 */
   shared?(data: Data): Partial<SharedData>;
-  /** 一页的正文。语言、草稿、别的分类的数据在组件里用 usePage() 取。 */
+  /** 一页的正文。语言、词条、别的分类的数据在组件里用 usePage() 取。 */
   render(page: PageId, data: Data): JSX.Element;
 }
 

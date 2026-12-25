@@ -127,11 +127,11 @@ export function ItemsPage(props: { page: PageId; data: Data }) {
         <FoodRules data={data} />
         <PageRules data={data} onPage={onPage} />
       </Rules>
-      <Rules title={ctx.text('seeds')}>
+      <Rules title={ctx.text('seeds.title')}>
         <SeedRules data={data} />
       </Rules>
       {onPage.filter((id) => !isSeed(id)).map(section)}
-      <Heading>{ctx.text('seeds')}</Heading>
+      <Heading>{ctx.text('seeds.title')}</Heading>
       {onPage.filter(isSeed).map(section)}
       <Heading anchor="alchemy-pot">{levelText('Level.alchemyName')}</Heading>
       <p>{ctx.text('seeds.alchemy', { ...names(), random: percent(data.plants.randomPotion) })}</p>

@@ -113,7 +113,7 @@ describe('数值', () => {
   });
 });
 
-describe('草稿里提前解除的说法', () => {
+describe('词条里提前解除的说法', () => {
   it('水扑灭燃烧，冰冻也是', () => {
     const scene = openScene();
     const target = putTarget(scene);

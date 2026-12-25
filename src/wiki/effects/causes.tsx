@@ -94,7 +94,7 @@ function LevelTable(props: { byLevel: NonNullable<BuffSource['byLevel']> }) {
 // 时长固定的状态，换成新值和重新计时是一回事。
 const RESTARTS: ReadonlySet<string> = new Set(['actors.buffs.Burning', 'actors.buffs.Shadows']);
 
-/** 和页首通用规则不一样的地方：累加、换成新值、取较大值。给出草稿里那几句话的键。 */
+/** 和页首通用规则不一样的地方：累加、换成新值、取较大值。给出词条里那几句话的键。 */
 function notesOf(ctx: PageInfo, sites: readonly AttachSite[], row: Row): string[] {
   const stacking = howFor(sites, row.basis, ctx.shared.buffSources)?.stacking ?? 'none';
   const usual =

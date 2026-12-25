@@ -166,7 +166,7 @@ export function attachSites(): AttachSite[] {
   return [...own, ...inherited(own)];
 }
 
-// 一个来源是不是这一处交出来的：有条目的看 from，没有条目的看这句话出自哪个分类的草稿。
+// 一个来源是不是这一处交出来的：有条目的看 from，没有条目的看这句话出自哪个分类的词条。
 function covers(source: BuffSource, site: AttachSite): boolean {
   if (source.buff !== site.buff) {
     return false;
@@ -178,7 +178,7 @@ function covers(source: BuffSource, site: AttachSite): boolean {
 
 /**
  * 交得不够的来源。只查 owners 里的分类。同一个状态、同一个出处有几处调用，就要有几条来源：
- * 有条目的出处是那个条目，没有条目的是负责分类的草稿里的一句话。
+ * 有条目的出处是那个条目，没有条目的是负责分类的词条里的一句话。
  */
 export function missingSources(
   sources: readonly BuffSource[],

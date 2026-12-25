@@ -64,7 +64,7 @@ export function createPageInfo(options: PageOptions): PageInfo {
   const textFrom: PageInfo['textFrom'] = ({ draft, key, params = {} }, extra = {}) => {
     const entry = drafts.get(draft)?.[key];
     if (entry === undefined) {
-      throw new Error(`${draft} 的草稿里没有 ${key}。`);
+      throw new Error(`${draft} 的词条里没有 ${key}。`);
     }
     const count = countOf({ ...params, ...extra });
     return fill(draftText(entry, language, count), { ...mapValues(params, valueOf), ...extra });

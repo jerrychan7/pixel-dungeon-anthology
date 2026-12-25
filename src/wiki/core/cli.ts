@@ -4,7 +4,7 @@
 //   pnpm run wiki monsters levels      只生成这些分类的页面
 //   pnpm run wiki --lang all           全部语言（--lang ja,de 指定几种）
 //   pnpm run wiki --out 目录 --site-url 网址
-//   pnpm run wiki digest <规则文件…>   打印草稿条目要写的内容摘要，路径从 src/ 起
+//   pnpm run wiki digest <规则文件…>   打印词条条目要写的内容摘要，路径从 src/ 起
 
 import { copyFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';

@@ -379,7 +379,7 @@ describe('单复数', () => {
 });
 
 describe('共用数据的检查', () => {
-  it('编号、状态页和草稿键不存在时报', () => {
+  it('编号、状态页和词条键不存在时报', () => {
     const source = {
       buff: 'actors.buffs.Nothing',
       from: { draft: 'effects' as const, key: 'none' },
@@ -461,7 +461,7 @@ describe('机制说明', () => {
   });
 });
 
-describe('草稿检查', () => {
+describe('词条检查', () => {
   it('共用标签没有问题', () => {
     expect(draftProblems(common)).toEqual([]);
   });

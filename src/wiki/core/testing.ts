@@ -1,4 +1,4 @@
-// 每个分类的 category.test.ts 调用它。只给测试用。分类的 implemented 是 false 时只查草稿。
+// 每个分类的 category.test.ts 调用它。只给测试用。分类的 implemented 是 false 时只查词条。
 
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -99,7 +99,7 @@ export function testCategory(category: Category): void {
     let cached: Collected | null = null;
     const once = (): Collected => (cached ??= category.collect());
 
-    it('草稿的两种语言对得上，依据的规则文件没有改过', () => {
+    it('词条的两种语言对得上，依据的规则文件没有改过', () => {
       expect(draftProblems(category.draft)).toEqual([]);
     });
 
@@ -111,7 +111,7 @@ export function testCategory(category: Category): void {
       expect(siteProblems(sitesFor(category.name), category.sites, once().data)).toEqual([]);
     });
 
-    it.runIf(category.implemented)('交给别的分类的编号和草稿键都存在', () => {
+    it.runIf(category.implemented)('交给别的分类的编号和词条键都存在', () => {
       const drafts = new Map(CATEGORIES.map((one) => [one.name, one.draft]));
       expect(sharedProblems(once().shared, drafts)).toEqual([]);
     });

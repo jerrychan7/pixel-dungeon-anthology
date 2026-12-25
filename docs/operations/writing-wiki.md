@@ -1,6 +1,6 @@
 # 写 wiki 的一个分类
 
-设计见 [wiki.md](../architecture/wiki.md)。这里写第 2 批的代理改哪些文件、数怎样取、草稿怎样写、怎样运行和检查。
+设计见 [wiki.md](../architecture/wiki.md)。这里写改哪些文件、数怎样取、新写的文字怎样写、怎样运行和检查、怎样翻译。
 
 ## 改哪些文件
 
@@ -24,7 +24,7 @@
 
 扫描的字段要能对到条目：取数结果里属于一个条目的数据，用条目编号作键，或者在对象里写 `id: 条目编号`。
 
-每个目录里：`index.ts` 用 `defineCategory` 交出分类，`draft.ts` 是新写的文字，`sites.ts` 是扫描说明，`category.test.ts` 是测试，取数写在 `collect.ts`，页面用组件写在 `.tsx` 文件里。照着 `src/wiki/example/` 写，大一点的分类看 `src/wiki/equipment/`。做完把 `index.ts` 里的 `implemented` 改成 `true`，这时扫描、条目齐不齐、存下的取数结果三项检查开始生效。
+每个目录里：`index.ts` 用 `defineCategory` 交出分类，新写的文字在 `i18n/`（`draft.ts` 把它们合成条目），`sites.ts` 是扫描说明，`category.test.ts` 是测试，取数写在 `collect.ts`，页面用组件写在 `.tsx` 文件里。照着 `src/wiki/example/` 写，大一点的分类看 `src/wiki/equipment/`。做完把 `index.ts` 里的 `implemented` 改成 `true`，这时扫描、条目齐不齐、存下的取数结果三项检查开始生效。
 
 ## 数怎样取
 
@@ -54,7 +54,7 @@
 - `walk` 查不出的几种情形：`prepare` 里取的随机数由场面的固定种子定死，只会得到那一种结果，所以构造函数或摆场面时取随机数的东西（例如雕像的武器）要在 `act` 里造；分支之间漏掉的状态如果不改变可选结果的个数和权重，也查不出；`act` 里不能调用 `openScene`。
 - 默认最多 500 个分支、抽样 500 次。每个分类的 `collect()` 不超过 5 秒：推送前跑的测试每个分类取数一次，超了就少列几个强化等级或层数。
 - 只量目标受到什么。法杖的伤害不在 `onZap` 里的也有，所以走 `castWand`。
-- 读不到、只能从代码里看出来的规则写进草稿，见[取数带不出、要写进草稿的规则](../architecture/wiki.md#取数带不出要写进草稿的规则)。
+- 读不到、只能从代码里看出来的规则写进词条，见[取数带不出、要写进词条的规则](../architecture/wiki.md#取数带不出要写进词条的规则)。
 
 时长 `turns` 按玩家要知道的数给：
 
@@ -85,7 +85,7 @@
 
 ## 页面和文字
 
-几页都要说的话在 `src/wiki/core/draft.ts` 里，用 `ctx.common` 取，不各写各的。`ctx` 是组件里 `usePage()` 的结果：
+几页都要说的话在 `src/wiki/core/i18n/` 里，用 `ctx.common` 取，不各写各的。`ctx` 是组件里 `usePage()` 的结果：
 
 | 名字 | 说什么 |
 |---|---|
@@ -104,7 +104,7 @@
 
 状态页的来源不把火和气体单独列一行，列放出它们的药剂、种子、法杖、怪物和陷阱；`src/wiki/effects/category.test.ts` 核对规则代码里放出火和气体的每一处都有对应的一行。
 
-英文页面上，填进来的数是 1 时单位改成单数，元音开头的名字前面的 a 改成 an（`src/wiki/core/english.ts`），草稿里不用为此另写。
+英文页面上，填进来的数是 1 时单位改成单数，元音开头的名字前面的 a 改成 an（`src/wiki/core/english.ts`），词条里不用为此另写。
 
 适用于整页条目的通用规则用 `<Rules title={标题}>正文</Rules>` 放在页首，默认收起，不在每个条目后面重复。
 
@@ -112,8 +112,8 @@
 
 版面（J）：页首目录是外壳收到的 `contents`，每项 `{ anchor, title, level }`，按页面次序；`title` 是纯文字，`level` 2 是顶层，3 是条目里或下一级的小标题。网站首页的地址是 `siteHomeUrl`，浏览器脚本写在 `layout/client.ts`（打成 `assets/wiki-client.js`）。样式在 `layout/style/`，见[三种外观](../architecture/wiki-looks.md#样式表)；页面里的图用 `<Sprite>` 从游戏的大图上切，见[页面里的图](../architecture/wiki.md#页面里的图)。标题字体写 `url(../fonts/wiki-title-编号.woff2)`，编号是 `src/shared/pixel-font.ts` 的语言编号和英文的 `en`。
 
-草稿每条写中文和英文。随数量变的写法写成 `{ one, other }`，按占位符 `{n}` 或 `{count}` 的数选。给别的分类显示的句子用 `TextRef`，占位符的值写在它的 `params` 里（数、范围，或 `{ entry: 编号 }`）。
-讲规则的句子带 `rules: { files, digest }`，`files` 从 `src/` 起，摘要用 `pnpm run wiki digest <文件…>` 算。句子里不写数字，数字用 `{名字}` 占位，从取数结果填。多个分类都要的标签在 `core/draft.ts`，用 `ctx.common(键)`。
+新写的文字按分类放在各自目录的 `i18n/` 里，共用标签在 `src/wiki/core/i18n/`，页面标题和描述在 `src/wiki/layout/seo/i18n/`：`en.ts` 定有哪些键，`zh-Hans.ts` 是简体中文，两个都要写全；`sources.ts`、`zh-Hans.sources.ts` 用 `ownSources` 写出处，不用逐条添。键里的点号在文件里写成嵌套的对象。分类的 `draft.ts` 用 `wikiTexts` 把它们合成条目，代码里用带点号的完整键取。
+讲规则的句子在本目录的 `text-rules.ts` 里写依据哪些文件（从 `src/` 起）和摘要，依据相同的键列在一项里，摘要用 `pnpm run wiki digest <文件…>` 算。随数量变的英文写成 `{ one, other }`，按占位符 `{n}` 或 `{count}` 的数选。给别的分类显示的句子用 `TextRef`，占位符的值写在它的 `params` 里（数、范围，或 `{ entry: 编号 }`）。句子里不写数字，数字用 `{名字}` 占位，从取数结果填。多个分类都要的标签用 `ctx.common(键)`。没人用的键 `pnpm run i18n` 会报。
 
 机制说明（K、L）的正文是目录里的 `en.md` 和 `zh-Hans.md`，用 `readMarkdown(import.meta.url, ctx.language)` 读进来交给 `<Markdown source={正文} values={占位符的值} />`，单独占一行的 `{table.名字}` 换成 `tables` 里的表，支持的写法见 `core/markdown.ts` 开头。每个标题末尾写 `{#锚点}`，两种语言相同。有文字的每一节，在标题下面（或者上一级标题下面、文件开头）写一行 `<!-- rules: logic/a.ts logic/b.ts | digest: 摘要 -->`；用 `markdownProblems` 查占位符和直接写的数字。每条公式配一个测试，和规则代码用固定种子跑很多次的结果比。
 
@@ -188,7 +188,7 @@ function Luck(props: { rows: Data['luck'] }) {
 
 把一个分类里写成句子的数值改成 `Facts` 的步骤：
 
-1. 只改自己分类的目录。标签先找 `core/draft.ts` 里现成的（`price`、`chance`、`pickupTitle` 等），没有时写进本分类的 `draft.ts`，中英文都写，只写名称，不带冒号和数。去掉不再用的草稿。
+1. 只改自己分类的目录。标签先找 `core/draft.ts` 里现成的（`price`、`chance`、`pickupTitle` 等），没有时写进本分类的 `i18n/`，中英文都写，只写名称，不带冒号和数。去掉不再用的词条。
 2. `pnpm run wiki:compare --page 页面名 --lang en,zh-Hans,ar` 看差异。应当只有：句子换成 `<table class="facts">` 里的行，其余一处不变。锚点、链接、小标题的级别不应当变。
 3. 改对应的测试：从 `Facts` 里取数用 `rowsOf`、`cellsOf`。不要删掉断言。
 4. `pnpm exec vitest run --project node src/wiki/分类 src/wiki/layout`、`pnpm run typecheck`、`pnpm run lint`。
@@ -198,7 +198,7 @@ function Luck(props: { rows: Data['luck'] }) {
 
 几处写法各分类不一样，是有意留着的，改的时候不要顺手统一：
 
-- 中文标点（顿号、全角冒号和括号）平常只有简体中文页用，因为繁体页的句子还是英文。状态页、其他物品页和徽章页的括号在繁体页也用，写 `<Names traditional>`、`marksOf(ctx.language, true)`。
+- 把名字连成一行的标点是词条 `marks.*`。繁体中文没译这几条时和英文一样，只有状态页、其他物品页和徽章页的括号在繁体页也用简体中文的全角标点，写 `<Names traditional>`、`marksOf(ctx.language, true)`。
 - `signed` 的负号平常是连字符。鉴定页和升级页用 −，写 `signed(数, '\u2212')`。
 - 状态页的回合数套着从左往右的标记，写 `<Turns n={ltr(数)} />`，别的页直接写 `<Turns n={数} />`。
 
@@ -208,7 +208,7 @@ function Luck(props: { rows: Data['luck'] }) {
 - **参数。** 写成 `props.rows`，不在参数列表里解构，和游戏里一样。`children` 只能读一次，读一次就算一遍里面的组件：写 `props.children !== undefined && <div>{props.children}</div>` 会算两遍，里面有带锚点的小标题时报“锚点用了两次”。要判断有没有内容时，先 `const text = props.children`，再用 `text`；里面可能有小标题的不能这样提前取，改成由调用的地方决定写不写。
 - **小标题直接写在 `<Entry>` 里面**，或者写在 `<Entry>` 里用到的组件里。先存进变量再放进去，变量在进入条目以前就算好了，级别会高一级。没写 `depth` 的，生成时抛错并指出是哪个标题；写了 `depth` 的查不出来，页面上静静地错一级，要自己看。链接、图、表格可以先存进变量。
 - **列表用 `.map()`，有条件的部分用 `&&` 或者 `? :`。** 不用 `<For>` 和 `<Show>`，它们是给会变化的列表和条件用的。条件要是真假值，`{count > 0 && …}`，不写 `{count && …}`。一整块可能没有内容时，组件返回 `条件 && (…)`，条件写在标签外面：段落、列表、表格、小标题里什么都没有时生成会抛错。
-- **名字填进句子里。** 句子在草稿里，链接作占位符的值：`ctx.text('smith', { smith: <EntryLink id="…" /> })`。不要把一句话拆成几段拼起来，各语言的词序不同。
+- **名字填进句子里。** 句子在词条里，链接作占位符的值：`ctx.text('smith', { smith: <EntryLink id="…" /> })`。不要把一句话拆成几段拼起来，各语言的词序不同。
 - **行内元素之间的空格。** 换行和缩进在组件里不算空格，这和 HTML 不同。两个行内元素（链接、数、加粗、图标）之间要有空格时，写在同一行，或者在行尾写 `{' '}`；`pnpm run fmt` 折行时会自动补上。段落、表格、列表之间不用管。
 - **属性。** 写 HTML 里的名字：`class`、`colspan`、`for`、`aria-label`。值是 `undefined` 或 `false` 时不写出这个属性，`true` 只写名字。要写出文字 `false` 的（`aria-current`、`spellcheck`）给字符串。样式变量写 `style={{ '--名字': 值 }}`。
 - **只能放文字的地方**（`aria-label` 这类）用 `plainText(组件)` 取显示出来的字。
@@ -229,7 +229,7 @@ function Luck(props: { rows: Data['luck'] }) {
 
 ## 含剧透的页面
 
-一页写的是玩家喜欢自己摸索的东西（首领的打法和数值这类）时，读者要先确认才看得到。在分类的 `index.ts` 里列出页面名，值是本分类 `draft.ts` 里的一个键：
+一页写的是玩家喜欢自己摸索的东西（首领的打法和数值这类）时，读者要先确认才看得到。在分类的 `index.ts` 里列出页面名，值是本分类词条里的一个键：
 
 ```ts
 spoilers: { bosses: 'spoiler' },
@@ -270,6 +270,48 @@ spoiler: { en: 'This page shows …', 'zh-Hans': '这一页写明了……' },
 3. 改完以后去掉 `--lang` 比这几页的全部语言。改了 `core/`、`components/`、`layout/` 时再比全部页面：`pnpm run wiki:compare`，约半分钟，占内存多，会排队。
 
 两边都拆成标签和文字逐段比。属性的次序、转义的写法、块的边上和 flex、grid 里的空白这些看不出来的差别不算，其余都报，包括行内元素之间的空格、注释和小标题的级别。规则和报不出来的几种差别写在 `scripts/wiki/page-diff.ts` 开头。
+
+## 翻译 wiki
+
+一个代理译一种语言。术语、语气、怎样绕开名字的词形变化和逐项核对的清单见[翻译的步骤](translating.md)，这里只写文件、占位符和命令。
+
+**要写的文件。** 每个有 `en.ts` 的词条目录写两个文件，`src/wiki/example/` 只在本地预览里用，不用译。目录用 `find src/wiki -name en.ts -path '*i18n*'` 列出。
+
+```ts
+// src/wiki/equipment/i18n/ru.ts
+import type { WikiTranslation } from '../../core/translations';
+import type { en } from './en';
+
+export default {
+  weapon: 'Оружие',
+} satisfies WikiTranslation<typeof en>;
+
+// src/wiki/equipment/i18n/ru.sources.ts
+import { ownSources } from '../../core/own-sources';
+import ru from './ru';
+
+export default ownSources(ru, '自译，未经母语者审校');
+```
+
+引用路径里 `core/` 前面的 `../` 个数随目录深度变，照同目录的 `zh-Hans.ts` 写。不改 `en.ts`、`zh-Hans.ts`、`text-rules.ts` 和页面代码；发现英文写错或和中文说的不一样时报给派任务的代理。机制说明和打法的 `.md` 只有英文和简体中文，不译。繁体中文是单独一种语言，要自己译。
+
+**占位符。** `{wand}`、`{n}`、`{depth}` 这类原样保留，个数和名字要和英文一致，可以换位置。名字（物品、怪物、状态、房间等）由程序填游戏自己的译名，或者填 wiki 别的词条，不要自己写在句子里。填进去的名字是词典里的原形，不按格变化。不知道一个占位符填什么时，对照同一个键的中文，或者在本分类的 `.tsx` 里搜这个键。句子里不直接写数字。从右往左的语言里，紧挨占位符的 `+ - : / %` 和它一起写在 U+2066、U+2069 中间。
+
+有两句把游戏里的名字直接写在了句子里（`src/wiki/misc-items/i18n/` 的 `wardenAnyPlant`、`tomeFury`，名字传不进去），译时用游戏里这种语言的专精名，见 `src/logic/actors/hero/i18n/`。
+
+**复数。** 句子里有 `{n}` 或 `{count}` 时，可以写成几种形式，要写齐[语言表](../../src/shared/languages.ts)里这种语言的 `plurals`：`{ one: '{n} ход', few: '{n} хода', many: '{n} ходов', other: '{n} хода' }`。英文这一条已经分单复数、而这种语言有不止一种形式时必须写。按数量选形式只看 `{n}` 或 `{count}` 这一个数；它是一个两端不同的范围（例如“{n} 回合”填 3–5）时用 `other`；句子里别的数不影响形式。
+
+**页面标题和描述**在 `src/wiki/layout/seo/i18n/`。`{version}` 是原版版本号，`{n}` 是条目数。宽度按中文、日文、韩文字和全角标点算 2、别的字母算 1：标题接上“ · ”和网站名（本语言的 `page.home`；`directory.title` 接 `anthology.short`，`home.title` 不接）以后，中文最多 60，别的语言最多 70；描述在 70 到 160 之间；同一种语言里标题、描述互不相同。含剧透页面的描述不写条目的名字。见 [wiki 的搜索引擎优化](../architecture/wiki-seo.md)。
+
+**检查一种语言**（缺键、多键、占位符、复数形式、出处、标点、标题和描述的长度、术语）：
+
+```bash
+pnpm run i18n --wiki ru
+```
+
+缺一条或有一处问题时退出码是 1。“和英文相同”只是请确认不是漏译。俄语这类有词形变化的语言，术语表的不一致只列出来，请逐条看。文件的类型另用 `pnpm run typecheck` 查。
+
+**看页面：** `pnpm run wiki --lang en,ru` 生成到 `wiki.ignore/`，标题字体缺字时它会报错；再运行它打印出的 `python3 -m http.server` 命令。没译的句子显示英文。这条命令重新取数，占内存多，几个代理不要同时运行。
 
 ## 运行和检查
 

@@ -1,4 +1,4 @@
-// 各分类交出的共用数据里，编号和草稿的键要存在。
+// 各分类交出的共用数据里，编号和词条的键要存在。
 
 import { ANCHORS, SAME_AS } from './anchors';
 import type { Draft } from './draft-format';
@@ -19,7 +19,7 @@ export function sharedProblems(
       return;
     }
     if (drafts.get(ref.draft)?.[ref.key] === undefined) {
-      problems.push(`${where}：${ref.draft} 的草稿里没有 ${ref.key}`);
+      problems.push(`${where}：${ref.draft} 的词条里没有 ${ref.key}`);
     }
     for (const value of Object.values(ref.params ?? {})) {
       if (typeof value === 'object' && 'entry' in value) {

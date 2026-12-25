@@ -30,7 +30,7 @@ function foodName(id: EntryId): JSX.Element {
 /** 每个状态自己的句子和表。一两个固定的数写在 FACTS。 */
 type Detail = (data: Data, ctx: PageInfo) => JSX.Element;
 
-// 草稿里的一句，单独成段。
+// 词条里的一句，单独成段。
 const sentence = (ctx: PageInfo, key: string, params?: TextValues): JSX.Element => (
   <p>{ctx.text(key, params)}</p>
 );

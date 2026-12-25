@@ -58,7 +58,7 @@ const DETAILS_SAY_IT: ReadonlySet<string> = new Set([
   'actors.buffs.Weakness',
 ]);
 
-/** 条目编号到草稿里说明句子的键。 */
+/** 条目编号到词条里说明句子的键。 */
 export function aboutKey(id: (typeof BUFF_IDS)[number]): string {
   return `about.${id.split('.').at(-1) === 'Armor' ? 'HerbalArmor' : (id.split('.').at(-1) ?? id)}`;
 }

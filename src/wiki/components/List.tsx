@@ -2,6 +2,8 @@
 
 import type { LanguageCode } from '@shared/languages';
 import type { JSX } from '@solidjs/web';
+import { common } from '../core/draft';
+import { draftText } from '../core/draft-format';
 import { usePage } from '../core/page-context';
 import type { EntryId } from '../core/types';
 import { EntryLink } from './links';
@@ -31,17 +33,22 @@ export interface Marks {
   readonly brackets: readonly [open: string, close: string];
 }
 
-const CHINESE: Marks = { comma: '、', colon: '：', semicolon: '；', brackets: ['（', '）'] };
-const OTHERS: Marks = { comma: ', ', colon: ': ', semicolon: '; ', brackets: [' (', ')'] };
-
 /**
- * 把名字、数连成一行用的标点：中文用全角的。繁体页的草稿还是英文，所以平常只有简体中文用；
- * traditional 为真时繁体中文也用，状态页和其他物品页一直是这样。见
+ * 把名字、数连成一行用的标点，每种语言在词条里写自己的。繁体中文没译这几条时：traditional 为真的页面
+ * （状态页和其他物品页一直是这样）用简体中文的全角标点，别的页面和英文一样。见
  * docs/operations/writing-wiki.md 的「用组件写页面」。
  */
 export function marksOf(language: LanguageCode, traditional = false): Marks {
-  const chinese = traditional ? language.startsWith('zh') : language === 'zh-Hans';
-  return chinese ? CHINESE : OTHERS;
+  const untranslated = common['marks.comma'][language] === undefined;
+  const source = traditional && language === 'zh-Hant' && untranslated ? 'zh-Hans' : language;
+  const mark = (key: 'comma' | 'colon' | 'semicolon' | 'open' | 'close'): string =>
+    draftText(common[`marks.${key}`], source);
+  return {
+    comma: mark('comma'),
+    colon: mark('colon'),
+    semicolon: mark('semicolon'),
+    brackets: [mark('open'), mark('close')],
+  };
 }
 
 /** 几个名字连成一行，按语言用顿号或逗号隔开。traditional 见 marksOf。 */

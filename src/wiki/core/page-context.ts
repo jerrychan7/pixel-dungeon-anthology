@@ -1,4 +1,4 @@
-// 组件怎样拿到正在生成的这一页：语言、草稿里的句子、名字、地址。
+// 组件怎样拿到正在生成的这一页：语言、词条里的句子、名字、地址。
 // 生成一页时用 markupIn 把它交给里面的组件，组件里用 usePage() 取，不用一层层往下传。
 
 import type { LanguageCode } from '@shared/languages';
@@ -11,7 +11,7 @@ import type { PageId } from './pages';
 import type { SpriteAtlas } from './sprite-atlas';
 import type { EntryId, SharedData, SpriteRef, TextRef } from './types';
 
-/** 填进草稿占位符的值：数、文字、链接这类组件。 */
+/** 填进词条占位符的值：数、文字、链接这类组件。 */
 export type TextValues = Readonly<Record<string, JSX.Element>>;
 
 export interface PageInfo {
@@ -24,9 +24,9 @@ export interface PageInfo {
   readonly atlas: SpriteAtlas;
   /** 从本页到大图的相对地址。 */
   readonly atlasUrl: string;
-  /** 本分类草稿里的一句话，占位符用 values 填。 */
+  /** 本分类词条里的一句话，占位符用 values 填。 */
   text(key: string, values?: TextValues): JSX.Element;
-  /** 别的分类草稿里的一句话。 */
+  /** 别的分类词条里的一句话。 */
   textFrom(ref: TextRef, values?: TextValues): JSX.Element;
   /** 各分类共用的标签。 */
   common(key: CommonKey, values?: TextValues): JSX.Element;

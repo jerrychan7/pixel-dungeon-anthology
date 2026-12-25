@@ -20,7 +20,7 @@ export const sites: SiteTable = {
     'Undead.damageRoll: Random.NormalIntRange(12, 16)': { read: 'damage' },
     'Undead.attackProc: Random.Int(MAX_ARMY_SIZE)': { read: 'paralysis' },
     'Undead.attackProc: Buff.prolong(enemy, Paralysis, 1)': { read: 'paralysis' },
-    'Undead.damage: super.damage(dmg, src)': { skip: '照常受伤，清掉毒气的规则写在草稿里' },
+    'Undead.damage: super.damage(dmg, src)': { skip: '照常受伤，清掉毒气的规则写在词条里' },
     'King.damageRoll: Random.NormalIntRange(20, 38)': { read: 'damage' },
   },
   'actors/mobs/npcs/Bee.ts': {

@@ -1,4 +1,4 @@
-// 草稿句子里的占位符，写成 {name}。
+// 词条句子里的占位符，写成 {name}。
 
 import type { JSX } from '@solidjs/web';
 import type { TextValues } from './page-context';

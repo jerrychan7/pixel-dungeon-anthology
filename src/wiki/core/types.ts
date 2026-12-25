@@ -63,7 +63,7 @@ export interface SpriteRef {
 /** 占位符的值：一个数、一个范围，或者一个条目（显示成链接）。 */
 export type TextParam = number | Range | { readonly entry: EntryId };
 
-/** 某个分类草稿里的一句话。别的分类渲染时用 ctx.textFrom 取。 */
+/** 某个分类词条里的一句话。别的分类渲染时用 ctx.textFrom 取。 */
 export interface TextRef {
   readonly draft: CategoryName;
   readonly key: string;

@@ -13,6 +13,8 @@ export function hantProblems(text: string): string[] {
 const KEPT: ReadonlySet<string> = new Set([
   // 没鉴定的卷轴名照抄 Easier Sprouted。
   'logic/items/scrolls Scroll.unknownName',
+  // wiki 搜索框的提示，和原版界面的「载入中…」一样用单个省略号。
+  'wiki/layout loading',
 ]);
 
 /** 返回一条中文里不该出现的标点；没有时是空数组。 */

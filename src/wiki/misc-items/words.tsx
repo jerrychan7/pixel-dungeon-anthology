@@ -11,7 +11,7 @@ import { EntryLink } from '../components/links';
 /** 种子的条目编号都以 plants. 开头。 */
 export const isSeed = (id: string): boolean => id.startsWith('plants.');
 
-// 草稿里带链接的句子用的占位符。
+// 词条里带链接的句子用的占位符。
 const LINKS: Readonly<Record<string, string>> = {
   ghost: 'actors.mobs.npcs.Ghost',
   wandmaker: 'actors.mobs.npcs.Wandmaker',
@@ -93,7 +93,7 @@ export function names(): Record<string, string> {
   };
 }
 
-/** 上面两种合在一起，填进草稿里带链接的句子。 */
+/** 上面两种合在一起，填进词条里带链接的句子。 */
 export function params(): Record<string, JSX.Element> {
   return {
     ...names(),

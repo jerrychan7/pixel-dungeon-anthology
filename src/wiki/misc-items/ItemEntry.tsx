@@ -20,7 +20,7 @@ import { isSeed, names, params } from './words';
 
 export type Data = ReturnType<typeof collect>;
 
-/** 条目正文里草稿的句子，键是「条目编号末段」。 */
+/** 条目正文里词条的句子，键是「条目编号末段」。 */
 function keyOf(id: string): string {
   return id.replace(/^(items|plants)\./, '').replace(/^(food|bags|keys|quest)\./, '');
 }

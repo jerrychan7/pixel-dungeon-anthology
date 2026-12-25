@@ -1,5 +1,5 @@
 // 英文页面上由占位符拼出来的单复数和冠词：“1 turns”改成“1 turn”，“a Animated statue”改成
-// “an Animated statue”。草稿里的句子不必为每个占位符写两种写法。
+// “an Animated statue”。词条里的句子不必为每个占位符写两种写法。
 
 // 数前面紧挨着数字、小数点或范围号的不是“一个”。
 const ONE =

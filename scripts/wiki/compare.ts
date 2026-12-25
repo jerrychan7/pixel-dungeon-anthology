@@ -11,7 +11,7 @@
 // 参照放在家目录的 .cache/ 下，这台机器上的几个检出共用一份，由派任务的代理从改写以前的提交存一次。
 // 比全部页面和存参照占的内存多，经 scripts/test-lock.ts 排队；带 --page 的不排队。
 // 取数用各分类存下的 data.txt，不重新取。参照里有各语言的词条和大图的坐标表，比较时用那一份，所以只反映
-// 写页面的代码、草稿和 data.txt 的改动。
+// 写页面的代码、词条和 data.txt 的改动。
 
 import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';

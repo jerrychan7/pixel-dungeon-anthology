@@ -1,6 +1,7 @@
 // 检查多语言：没经过 t 的英文只许减少，每个键都要有人用，加载和构造时不取词。实现在 scripts/lib/i18n/。
 // 每个文件还剩几处英文记在 scripts/lib/i18n/remaining.json。迁完一批以后用 --update 把记录改小（不会改大）。
 // 加 --all 列出每一处英文。退出码：0 没有问题；1 有问题。
+// --wiki <语言代码> 只查这一种语言的 wiki 词条，缺一条也算问题，见 docs/operations/writing-wiki.md。
 
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -22,6 +23,7 @@ import {
   NAME_GROUPS,
   extraKeys,
   i18nDirs,
+  isWikiDir,
   keys,
   layoutProblems,
   leaves,
@@ -36,10 +38,28 @@ import {
 import { glossaryOf } from './lib/i18n/glossary.ts';
 import { compareBaseline, readBaseline, translatedLines } from './lib/i18n/glossary-lines.ts';
 import { hantProblems, punctuationProblems } from './lib/i18n/punctuation.ts';
-import { type LanguageCode, languageInfo } from '../src/shared/languages.ts';
+import { checkWiki, wikiDirs, wikiUnused } from './lib/i18n/wiki.ts';
+import { LANGUAGE_CODES, type LanguageCode, languageInfo } from '../src/shared/languages.ts';
 
 const root = process.cwd();
 const all = process.argv.includes('--all');
+
+const wikiAt = process.argv.indexOf('--wiki');
+if (wikiAt >= 0) {
+  const code = LANGUAGE_CODES.find((one) => one === process.argv[wikiAt + 1] && one !== 'en');
+  if (code === undefined) {
+    console.error('i18n：--wiki 后面写一种语言的代码，例如 --wiki ru。');
+    process.exit(1);
+  }
+  const { missing, problems, notes, total } = await checkWiki(root, code);
+  for (const [dir, lacking] of missing) {
+    console.log(`${dir}/${code}.ts 缺 ${lacking.length} 条：${lacking.join(' ')}`);
+  }
+  console.log([...notes, ...problems].join('\n'));
+  const lacking = [...missing.values()].flat().length;
+  console.log(`wiki ${code}：共 ${total} 条，缺 ${lacking} 条，${problems.length} 处问题。`);
+  process.exit(lacking === 0 && problems.length === 0 ? 0 : 1);
+}
 
 const files = ['content', 'logic', 'platform', 'render', 'shared', 'ui']
   .flatMap((part) =>
@@ -108,6 +128,9 @@ for (const dir of i18nDirs(root)) {
     console.log(problem);
     failed += 1;
   }
+  if (isWikiDir(dir)) {
+    continue;
+  }
   const users = files.flatMap((file, index) =>
     [...translators(file, sources[index] ?? '').values()].includes(dir)
       ? [sources[index] ?? '']
@@ -127,7 +150,8 @@ for (const dir of i18nDirs(root)) {
 const missing = new Map<LanguageCode, string[]>();
 const totals = new Map<LanguageCode, number>();
 const started = new Set(i18nDirs(root).flatMap((dir) => translatedCodes(root, dir)));
-for (const dir of i18nDirs(root)) {
+const gameDirs = i18nDirs(root).filter((dir) => !isWikiDir(dir));
+for (const dir of gameDirs) {
   const en = await english(root, dir);
   for (const code of started) {
     const file = join(root, dir, `${code}.ts`);
@@ -177,6 +201,25 @@ for (const [code, dirs] of missing) {
   console.log(`${code} 还差 ${totals.get(code)} 条：${dirs.join('，')}`);
 }
 
+// wiki 的词条：简体中文缺了算问题，别的语言只报缺多少；写法不对的都算问题。
+for (const problem of await wikiUnused(root)) {
+  console.log(problem);
+  failed += 1;
+}
+const wikiStarted = new Set(wikiDirs(root).flatMap((dir) => translatedCodes(root, dir)));
+for (const code of wikiStarted) {
+  const { missing: lacking, problems } = await checkWiki(root, code, { terms: false });
+  const count = [...lacking.values()].flat().length;
+  if (count > 0) {
+    console.log(`wiki ${code} 还差 ${count} 条`);
+    failed += code === 'zh-Hans' ? 1 : 0;
+  }
+  for (const problem of problems) {
+    console.log(problem);
+    failed += 1;
+  }
+}
+
 // 同一类里两样东西的名字不能译成一样的。没译完的语言只列出来。
 for (const [group, { dirs, keys: pattern }] of Object.entries(NAME_GROUPS)) {
   for (const code of started) {
@@ -208,8 +251,8 @@ for (const one of terms.gone) {
   failed += 1;
 }
 
-// 没有照抄来源的译文逐条列出来，让看的人知道哪些是本项目改过或自己写的。
-for (const dir of i18nDirs(root)) {
+// 没有照抄来源的译文逐条列出来，让看的人知道哪些是本项目改过或自己写的。wiki 的全部是自己写的，不列。
+for (const dir of gameDirs) {
   for (const code of translatedCodes(root, dir)) {
     const file = join(root, dir, `${code}.sources.ts`);
     const sources = existsSync(file) ? await defaultExport(file) : {};

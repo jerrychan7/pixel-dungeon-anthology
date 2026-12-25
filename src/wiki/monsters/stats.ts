@@ -62,7 +62,7 @@ export function hitRates(
 // 血饮附魔只给攻击者回血，既不以它自己的名义造成伤害，也不是状态。
 const NO_EFFECT: ReadonlySet<string> = new Set(['items.weapon.enchantments.Leech']);
 
-// 抗性和免疫记的是伤害来源的类。有条目的写条目编号，没有条目的写类名，页面用草稿里的叫法。
+// 抗性和免疫记的是伤害来源的类。有条目的写条目编号，没有条目的写类名，页面用词条里的叫法。
 function sourceName(source: unknown): string {
   if (typeof source !== 'function') {
     throw new TypeError('抗性或免疫里有一项不是类。');

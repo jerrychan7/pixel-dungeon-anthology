@@ -1,5 +1,5 @@
 // 数值的写法。从右往左的页面里数值也从左往右排，所以都套一层 <bdi dir="ltr">。
-// 除了 Turns 都是函数，不是组件：常常直接填进草稿的占位符，写成 { n: range(1, 3) }。
+// 除了 Turns 都是函数，不是组件：常常直接填进词条的占位符，写成 { n: range(1, 3) }。
 
 import type { JSX } from '@solidjs/web';
 import { plainText } from '../core/markup';

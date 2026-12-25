@@ -1,6 +1,7 @@
 // 普通怪物页。每种怪一节：图、游戏里的说明、数值、招式、按层列的表、掉落。
 
 import { t } from '@logic/actors/mobs/i18n';
+import type { LanguageCode } from '@shared/languages';
 import type { JSX } from '@solidjs/web';
 import { Intro } from '../components/Intro';
 import { EntryLink, PageLink } from '../components/links';
@@ -9,6 +10,8 @@ import { ltr, percent, span } from '../components/numbers';
 import { Entry, Rules } from '../components/sections';
 import { mobOf, mobPicture } from '../components/Sprite';
 import { Table } from '../components/Table';
+import { common } from '../core/draft';
+import { draftText } from '../core/draft-format';
 import { must } from '../core/must';
 import { usePage } from '../core/page-context';
 import type { EntryId } from '../core/types';
@@ -20,12 +23,12 @@ import { moves, rangedLines } from './Moves';
 import { DepthTable, StatFacts } from './StatTables';
 
 /** 游戏里的说明。雕像的说明要填手里武器的名字，这里填「武器」；两边的下划线是游戏里的高亮记号。 */
-function description(id: EntryId, language: string): string {
+function description(id: EntryId, language: LanguageCode): string {
   const mob = mobOf(id);
   const text =
     id === 'actors.mobs.Statue'
       ? t('Statue.desc', {
-          weapon: language === 'zh-Hans' ? '武器' : 'weapon',
+          weapon: draftText(common.weapon, language),
         })
       : mob.description();
   return text.replaceAll('_', '');

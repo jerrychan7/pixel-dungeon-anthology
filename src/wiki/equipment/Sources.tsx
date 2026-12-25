@@ -20,7 +20,7 @@ const LAST_SHOP: number = COMMON_NUMBERS.impShopDepth;
 
 const DOT = ' · ';
 
-// 区域和里面会随机放东西的层。首领层和第 21 层不放。区域的名字在楼层分类的草稿里。
+// 区域和里面会随机放东西的层。首领层和第 21 层不放。区域的名字在楼层分类的词条里。
 const REGIONS = [
   { key: 'region.5', floors: [1, 2, 3, 4] },
   { key: 'region.10', floors: [6, 7, 8, 9] },
