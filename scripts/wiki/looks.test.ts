@@ -215,6 +215,42 @@ describe.skipIf(unavailable !== null)('三种外观', { timeout: 120_000 }, () =
     expect(Math.abs((await top()) - before)).toBeLessThan(40);
   });
 
+  it('宽屏时也留在原处：夜读的目录停在旁边，不能拿它当参照', async () => {
+    const page = await open({ width: 1400 });
+    for (const [path, id] of [
+      ['armor/', 'mail-armor'],
+      ['weapons/', 'longsword'],
+    ] as const) {
+      await page.goto(`${base}wiki/original/zh-Hans/${path}`);
+      const top = async () => (await page.locator(`#${id} h2`).boundingBox())?.y ?? -1;
+      for (const [from, to] of [
+        ['夜读', '走进地牢'],
+        ['夜读', '羊皮纸'],
+        ['走进地牢', '夜读'],
+      ] as const) {
+        await choose(page, from);
+        await page.evaluate((target) => {
+          document.querySelector(`#${target}`)?.scrollIntoView();
+        }, id);
+        const before = await top();
+        await choose(page, to);
+        expect(Math.abs((await top()) - before), `${path} ${from}换成${to}`).toBeLessThan(40);
+      }
+    }
+  });
+
+  it('别的标签页里换了外观，这一页也留在原处', async () => {
+    const page = await open();
+    await page.goto(`${base}${WEAPONS}#longsword`);
+    const top = async () => (await page.locator('#longsword h2').boundingBox())?.y ?? -1;
+    const before = await top();
+    const other = await page.context().newPage();
+    await other.goto(`${base}${BOSSES}`);
+    await choose(other, '夜读');
+    await expect.poll(() => lookOf(page)).toBe('night');
+    expect(Math.abs((await top()) - before)).toBeLessThan(40);
+  });
+
   it('滚下去以后用键盘走到页首第一行的链接时看得见它', async () => {
     const page = await open();
     await page.goto(`${base}${WEAPONS}`);

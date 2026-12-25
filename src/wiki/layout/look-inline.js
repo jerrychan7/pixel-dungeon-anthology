@@ -38,16 +38,20 @@
     }
   };
 
-  // 换样子以后各处的高度都变了：让屏幕最上面的那一段留在原处。有的浏览器自己也会挪，先关掉，免得挪两次。
+  // 换样子以后各处的高度都变了：让屏幕最上面的那一段正文留在原处。只在正文里找：目录在夜读的宽屏上停在
+  // 旁边，一直在屏幕里。有的浏览器自己也会挪，先关掉，免得挪两次。
   const keepPlace = (/** @type {() => void} */ change) => {
     const top = 72;
-    const mark = [...document.querySelectorAll('main :is(h1, h2, h3, p, li, tr)')].find(
-      (one) => one.getBoundingClientRect().bottom > top,
+    const scrolled = scrollY > 0;
+    // 收起的一栏里的东西没有显示，却仍有位置，要跳过。
+    const mark = [...document.querySelectorAll('h1, .body :is(h2, h3, p, li, tr)')].find(
+      (one) => one.getBoundingClientRect().bottom > top && one.checkVisibility(),
     );
     const before = mark?.getBoundingClientRect().top ?? 0;
     root.style.overflowAnchor = 'none';
     change();
-    if (scrollY > 0 && mark !== undefined) {
+    // 换完以后不显示了，就没有地方可对，不动。
+    if (scrolled && mark?.checkVisibility() === true) {
       scrollBy(0, mark.getBoundingClientRect().top - before);
     }
     requestAnimationFrame(() => {
@@ -79,14 +83,18 @@
   // 别的标签页里换了样子，或者清掉了网站存的数据。
   addEventListener('storage', (event) => {
     if (event.key === key || event.key === null) {
-      show(stored());
+      keepPlace(() => {
+        show(stored());
+      });
     }
   });
   // 后退、前进时浏览器可能原样恢复页面，这期间读者可能已经在别的页面换过。
   addEventListener('pageshow', (event) => {
     const look = stored();
     if (event.persisted && look !== undefined) {
-      show(look);
+      keepPlace(() => {
+        show(look);
+      });
     }
   });
 })();
