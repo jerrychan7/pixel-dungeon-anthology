@@ -6,15 +6,18 @@
 
 我们的情形：页面是打包时由自己的代码拼出来的静态 HTML，一共 536 个 wiki 页面，26 种语言，页面里用相对地址，部署在 github.io 的子路径下，另有手写的首页和游戏页。项目要求 Node 26，用 Vite 8 和 TypeScript 7，许可是 GPL-3.0-or-later。
 
+调研分两轮。第一轮按现在拼字符串的写法查。之后使用者定下 wiki 改用 SolidJS 组件写，打包时渲染成静态 HTML，读者的浏览器里不带 Solid。第二轮按这个前提重查，见[改用 SolidJS 组件以后](#改用-solidjs-组件以后)。两轮的结论相同，下表对两种写法都成立。
+
 ## 结论
 
 | 部分 | 建议 | 原因 |
 |---|---|---|
-| 标题、描述、分享用的标签 | 自己写 | 约 32 行。用 unhead 写出的内容完全一样，调用它的代码也要 40 行左右 |
-| 结构化数据 | 自己写，也不装类型包 | 只剩面包屑一种，约 15 行 |
+| 标题、描述、分享用的标签 | 自己写成一个 Solid 组件 | 约 30 行。用 Solid 官方的 @solidjs/meta 写是 31 行，还会漏掉一条语言标签 |
+| 结构化数据 | 自己写，也不装类型包 | 只剩面包屑一种，约 15 行。放进 `<script>` 的文字要自己转义，Solid 不管 |
 | 站点地图 | 自己写 | 约 8 行。专门的 Vite 插件在我们的地址下写出的结果是错的 |
 | 各页标签的核对 | 自己写，加在 [built.ts](../../scripts/wiki/built.ts) 里 | 约 60 行。「哪些语言该收录」只有我们自己知道 |
 | HTML 结构的检查 | **用 html-validate**，只作开发依赖 | 试用时在 54 个页面里查出三处真的结构错误，现有的检查都没发现。自己写要先有一个 HTML 解析器 |
+| 整套换成 Astro 这类框架 | 不提议 | 能用 Solid 2 的只有 Astro 比较成熟，换过去省下的少，要重做的多 |
 | 预览图 | 自己写截图脚本，生成的图存进版本库 | 只有一张图。Playwright 已经装着；satori 会把像素图放大得发糊 |
 
 「全部自己写、不加依赖」这个设想，除了 HTML 结构检查以外都成立。
@@ -28,7 +31,7 @@
 在仓库外面的临时目录里从 npm 装各个包，不运行安装脚本。没有改本项目的 `package.json`。
 
 - 用打包出来的全部 536 个 wiki 页面作输入，网址换成假的域名。
-- 自己写了一份用完就扔的实现，和库的输出逐页比较。去掉空行和注释：各种标签 32 行，结构化数据 15 行，站点地图 8 行，核对 61 行。转义函数 [html.ts](../../src/wiki/core/html.ts) 里已经有，没有算进去。
+- 自己写了一份用完就扔的实现，和库的输出逐页比较。去掉空行和注释：各种标签 32 行，结构化数据 15 行，站点地图 8 行，核对 61 行。转义函数 [html.ts](../../src/wiki/core/html.ts) 里已经有，没有算进去。这是第一轮的数，组件的写法见[改用 SolidJS 组件以后](#改用-solidjs-组件以后)。
 - 检查类的工具，除了跑正常的页面，还故意弄坏几处，看查不查得到。
 
 耗时是在同时跑着别的任务的机器上量的，只看数量级。
@@ -157,6 +160,120 @@ agentic-seo-check 是例外。它能直接读打包产物的目录，断网也�
 
 图的尺寸用 1200×630，Facebook 的[文档](https://developers.facebook.com/documentation/sharing/webmasters/images)建议至少这么大。
 
+## 改用 SolidJS 组件以后
+
+项目用的是 Solid 2.0.6（`solid-js` 和 `@solidjs/web`，2026-12-20）。很多库的说明还是按 Solid 1 写的，下面都按 Solid 2 查。
+
+试用的做法：在仓库外面装好包，用打包工具的 `runnerImport` 载入组件，`@solidjs/vite-plugin` 设 `ssr: false`，再用 `renderToString` 加 `noScripts: true` 渲染。这样出来的 HTML 没有脚本，也没有给浏览器接管用的编号。536 页、26 种语言在一个进程里渲染，前一页的标签没有带到后一页。
+
+### 写在 `<head>` 里的标签
+
+| 候选 | 版本和日期 | 支持 Solid 2 吗 | 结果 |
+|---|---|---|---|
+| 直接在外壳组件的 `<head>` 里写 | | 是 | **建议** |
+| `@solidjs/web` 自带的 `useHead` | 2.0.6，2026-12-20 | 是 | 不用另装，但我们用不上 |
+| [@solidjs/meta](https://github.com/solidjs/solid-meta) | 2.0.0，2026-11-17，MIT，没有别的依赖 | 是。Solid 1 用 0.29 版 | 试了，能用，有一处要小心 |
+| [@unhead/solid-js](https://www.npmjs.com/package/@unhead/solid-js) | 3.5.5，2026-12-01，MIT | **不能**。登记的条件是 1.9 以上，实际一载入就报错：它要用的 `solid-js/web` 在 Solid 2 里没有了 | 试了，用不了 |
+
+没有找到叫 solid-seo 或 solid-helmet 的包。
+
+Solid 2 不会把写在正文里的 `<title>` 挪进 `<head>`，写在哪里就输出在哪里。用 `useHead` 登记的标签，渲染时才会放进 `<head>`。@solidjs/meta 只是把 `useHead` 包成 `<Title>`、`<Meta>`、`<Link>` 几个组件。它们解决的是：深处的组件要改标题，切换页面时要把标题换回来。我们每页的标签在外壳里一次写齐，没有这个问题。
+
+直接写的组件，30 行：
+
+```tsx
+export function SeoHead(props: Seo) {
+  return (
+    <>
+      <title>{props.title}</title>
+      <meta name="description" content={props.description} />
+      <Show when={!props.indexed}>
+        <meta name="robots" content="noindex" />
+      </Show>
+      <link rel="canonical" href={props.url} />
+      <For each={props.alternates}>
+        {(one) => <link rel="alternate" hreflang={one.language} href={one.url} />}
+      </For>
+      <meta property="og:type" content="website" />
+      <meta property="og:site_name" content={SITE_NAME} />
+      <meta property="og:title" content={props.title} />
+      <meta property="og:description" content={props.description} />
+      <meta property="og:url" content={props.url} />
+      <meta property="og:image" content={`${SITE}icons/preview.png`} />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta property="og:image:alt" content={SITE_NAME} />
+      <meta name="twitter:card" content="summary_large_image" />
+      <Show when={props.indexed}>
+        <script type="application/ld+json" innerHTML={scriptJson(breadcrumbs(props.trail))} />
+      </Show>
+    </>
+  );
+}
+```
+
+另有约 24 行是输入的类型、`breadcrumbs` 和 `scriptJson`，两种写法都要。
+
+用 @solidjs/meta 写是 31 行，把标签名换成它的组件名就是。差别有三处：
+
+- **它会丢掉一条语言标签。** 它把 `rel` 和 `href` 都相同的 `<link>` 当成同一个，只留最后一个。英文页同时是 `en` 和 `x-default`，网址一样，`en` 那条就没了。56 个收录的页面全都少了一条，没有任何提示。给每条写上不同的 `key` 以后，536 页的标签和直接写的相同。直接用 `useHead` 也一样。
+- 每个标签上多一个 `data-dh` 属性，留给浏览器接管用，我们用不上。
+- 标签的次序由它排，样式表跑到标题前面。
+
+### 载入时会遇到的一个问题
+
+开发模式的 `runnerImport` 把 `@solidjs/web` 一起处理，却让 @solidjs/meta 走 Node 自己的载入，于是同时有两份 Solid，渲染时报 `NoOwnerError`。设 `resolve.noExternal: [/solid/]` 就好了。不用 @solidjs/meta 时遇不到，但以后装任何依赖 Solid 的包都会遇到。
+
+### 结构化数据
+
+- **放进 `<script>` 的文字，Solid 不转义。** 写成子内容或 `innerHTML` 都一样，数据里有 `</script>` 时标签会提前结束。普通标签的文字和属性它会转义。所以要像上面的 `scriptJson` 那样，先把 `<` 换成 `\u003c`。@solidjs/meta 的 `<Script>` 会自己换。
+- schema-dts 能给组件的属性当类型，TypeScript 7.1.2 下写错属性名会报错。前面不装它的理由没有变。
+- 没有找到支持 Solid 2、专门写结构化数据的组件包。
+
+### 现成的整套方案
+
+| 方案 | 版本和日期 | Solid 2 | Vite 8 | 静态输出、站点地图和语言标签 |
+|---|---|---|---|---|
+| [Astro](https://github.com/withastro/astro) 加 [@astrojs/solid-js](https://www.npmjs.com/package/@astrojs/solid-js) | 7.5.3，2026-12-21；8.0.1，2026-12-10 | 支持 | 用的就是 | 本来就做静态站。站点地图是另一个官方包，标签自己写 |
+| [@solidjs/vite-plugin](https://github.com/solidjs/solid-vite-plugin) 的 `start` 加 [prerender-crawler](https://github.com/solidjs/prerender-crawler) | 3.0.1，2026-11-17；0.3.0，2026-10-20 | 支持，是 Solid 官方的 | 支持 | 顺着链接把每页存成文件。站点地图会跳过 `noindex` 的页面，没有语言列表 |
+| [TanStack Start](https://github.com/TanStack/router) 的 Solid 版 | 正式版 1.170.3 用 Solid 1；2.0.0-rc.12，2026-11-23 用 Solid 2 | 只有预发布版 | 支持 | 能存成文件。站点地图的各语言网址要逐页自己填，修改时间没填就写打包当天 |
+| [SolidStart](https://github.com/solidjs/solid-start) | 2.2.5，2026-12-08 | **不支持**，要 Solid 1.9 | 支持 | Solid 2 上由上面第二行的 `start` 代替，这是那个插件的说明里写的 |
+| [vike-solid](https://github.com/vikejs/vike-solid) | 0.8.11，2026-12-09 | **不支持**，要 Solid 1.8 以上的 1.x | 支持 | 没有细看 |
+| [vite-plugin-solid](https://www.npmjs.com/package/vite-plugin-solid) | 2.11.17，2026-11-18 | **不支持**，Solid 2 的插件改名为 @solidjs/vite-plugin | 支持 | 只编译组件 |
+
+只有 Astro 真的试了，其余看的是各自的说明、登记的条件和代码。
+
+Astro 用同一个 `SeoHead` 组件，一次打包 536 页约 1.5 秒，内存最多约 400 MB。只抽看了德语的药剂页，标签齐全。同时看到：
+
+- 装下来 315 个包，200 MB。
+- 每个由组件画出的标签上都留着 `_hk` 编号，虽然这些页面不在浏览器里运行。
+- 站点地图把 `noindex` 的页面也列了进去。它按网址的第一段认语言，我们的语言在中间，所以认不出，要自己写函数过滤和补上。
+- 检查 `.astro` 文件类型的 [@astrojs/check](https://www.npmjs.com/package/@astrojs/check)（0.9.12，2026-10-21）只登记了 TypeScript 5 和 6，没有 7。
+
+把现在的生成器搬到这类框架上，得失大致如此：
+
+| 我们的需要 | 搬过去以后 |
+|---|---|
+| 从游戏代码取数，规则代码里有静态字段，每次要从头执行 | 照旧自己写，换个地方调用 |
+| 开发时按请求生成一页，改了源文件自动刷新 | 框架自带。这是最大的好处，能省掉 [wiki.plugin.ts](../../scripts/wiki.plugin.ts) 一半左右的代码（推断） |
+| 26 种语言，语言在网址中间，机制说明和打法只有两种语言 | 各框架自带的多语言网址都不是这个样子，要用自己的页面清单 |
+| 相对地址，放在哪个子路径下都能打开 | 这些框架写的是固定的绝对路径，要改做法和 [check-subpath.ts](../../scripts/check-subpath.ts) |
+| 标题字体按最后的 HTML 切子集，图用游戏的大图，离线清单排除 wiki | 照旧自己写，要接到框架的打包步骤上 |
+| 和游戏一起打包成一份产物 | 变成两次打包，再合到一起 |
+| 含剧透的提示、[built.ts](../../scripts/wiki/built.ts) 的检查 | 照旧 |
+| 标签、规范网址、语言列表 | 照旧自己写，没有一个框架会替我们写 |
+
+**没有一个值得提议。** 框架擅长的是路由、浏览器里的交互和从零开始的站点，我们的难处在取数和核对，搬过去都还在。SEO 这一块一行也省不下来。
+
+以后 wiki 要是需要很多在浏览器里运行的组件，或者要和游戏分开发布，可以再看 Astro。
+
+### 第一轮的结论还成立吗
+
+- **标签、面包屑、站点地图自己写：成立。** 标签从函数变成组件，行数差不多。站点地图不是 HTML，照旧拼字符串。
+- **html-validate：成立，用处比以前小一点。** Solid 的编译器会查嵌套：在同一个组件里把 `<ul>` 写进 `<p>`、把 `<a>` 写进 `<a>`，载入时就报错。隔着组件它看不出来，试过，照样输出错的 HTML，html-validate 查得到。wiki 里那三处错误都是内容从别的函数传进来的，改成组件以后编译器大概仍然看不出（推断）。
+- **预览图用截图：成立，** 和怎样写页面无关。
+- **各页标签的核对：成立。** 它看的是最后的 HTML。Solid 输出的标签没有结尾的 `/`，属性按写的次序排，[built.ts](../../scripts/wiki/built.ts) 里认规范网址和语言列表的那几条照样能用。
+
 ## 对照谷歌文档以后要改的地方
 
 ### 没译好的语言
@@ -237,4 +354,5 @@ agentic-seo-check 是例外。它能直接读打包产物的目录，断网也�
 - 没有用谷歌的富媒体搜索结果测试和 Schema 标记校验器试过，它们要联网提交网页。发布以后各查一页。
 - 没有查本项目的域名根下现在有没有 `robots.txt`。
 - 没有查必应和别的搜索引擎对 `noindex`、语言列表和站点地图的规定。
+- TanStack Start、prerender-crawler、vike-solid 和 SolidStart 没有试，写的是它们的说明、登记的条件和代码。
 - 没有试 Takumi、Unlighthouse、@seomator/seo-audit 和 seo-crawl-audit，写的只是它们自己的说明和登记处里的数据。
