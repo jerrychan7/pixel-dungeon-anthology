@@ -158,6 +158,22 @@ describe('遗骸', () => {
     }
   });
 
+  it('遗骸里可能有戴过的还价戒指和荆棘戒指，仍是固定等级，带诅咒', () => {
+    for (const Special of [RingOfHaggler, RingOfThorns]) {
+      const { hero } = openScene({ depth: 11 });
+      const ring = new Special().random();
+      ring.identify();
+      hero.belongings.weapon = ring;
+      hero.belongings.armor = ring;
+      hero.belongings.ring1 = ring;
+      hero.belongings.ring2 = ring;
+      Bones.leave();
+      const found = Bones.get();
+      expect(found).toBeInstanceOf(Special);
+      expect([found?.cursed, found?.level()]).toEqual([true, data.fixedRing]);
+    }
+  });
+
   it('可堆叠的投掷武器不带诅咒', () => {
     const { hero } = openScene();
     hero.belongings.weapon = new Dart();

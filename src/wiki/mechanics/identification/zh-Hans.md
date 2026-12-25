@@ -56,9 +56,9 @@
 - 本来就鉴定好的：商店卖的武器和护甲，{ghost}、{wandmaker}、{imp}的任务奖励，{statue}掉的武器。
 
 ## 找到的物品是几级 {#found-levels}
-<!-- rules: logic/items/Item.ts logic/items/weapon/Weapon.ts logic/items/armor/Armor.ts logic/items/rings/Ring.ts logic/items/wands/Wand.ts logic/items/Generator.ts logic/levels/painters/RatKingPainter.ts logic/items/rings/RingOfHaggler.ts logic/items/rings/RingOfThorns.ts logic/actors/mobs/npcs/Imp.ts logic/actors/mobs/Thief.ts logic/actors/mobs/Bandit.ts logic/actors/mobs/DM300.ts content/item-chances.ts | digest: 873765b0a35d -->
+<!-- rules: logic/items/Item.ts logic/items/weapon/Weapon.ts logic/items/armor/Armor.ts logic/items/rings/Ring.ts logic/items/wands/Wand.ts logic/items/Generator.ts logic/levels/painters/RatKingPainter.ts logic/items/rings/RingOfHaggler.ts logic/items/rings/RingOfThorns.ts logic/actors/mobs/npcs/Imp.ts logic/actors/mobs/Thief.ts logic/actors/mobs/Bandit.ts logic/actors/mobs/DM300.ts content/item-chances.ts logic/Bones.ts | digest: f7175b012727 -->
 
-随机生成的物品可能高于或低于普通等级。武器、护甲和戒指这样抽到负等级时带诅咒。法杖不会是负等级。{ratKing}房间里的武器和护甲可能是负等级但没有诅咒。随机掉落的武器和护甲是造两件、留下力量要求更接近的那件；表里是单件的概率。{haggler}和{thorns}不会随机生成，只由{thief}、{bandit}和{dm300}掉落，固定 +{ring.fixed}，捡起时就完全鉴定。
+随机生成的物品可能高于或低于普通等级。武器、护甲和戒指这样抽到负等级时带诅咒。法杖不会是负等级。{ratKing}房间里的武器和护甲可能是负等级但没有诅咒。随机掉落的武器和护甲是造两件、留下力量要求更接近的那件；表里是单件的概率。{haggler}和{thorns}不会随机生成，由{thief}、{bandit}和{dm300}掉落；此外，之前的英雄遗骸里也可能有那位英雄戴过的这两种戒指，那一枚带诅咒。它们固定 +{ring.fixed}，捡起时就完全鉴定。
 
 {table.found}
 
