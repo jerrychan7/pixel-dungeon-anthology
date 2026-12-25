@@ -1,9 +1,10 @@
-// 药水和卷轴两页。取数在 collect.ts，页面在 render.ts。
+// 药水和卷轴两页。取数在 collect.ts，页面在 PotionsPage.tsx 和 ScrollsPage.tsx，两页共用的几块在 Sources.tsx。
 
 import { defineCategory } from '../core/category';
 import { collect } from './collect';
 import { draft } from './draft';
-import { render } from './render';
+import { PotionsPage } from './PotionsPage';
+import { ScrollsPage } from './ScrollsPage';
 import { sites } from './sites';
 
 export const potionsScrolls = defineCategory({
@@ -14,5 +15,5 @@ export const potionsScrolls = defineCategory({
   sites,
   collect,
   shared: ({ buffSources }) => ({ buffSources }),
-  render: (page, data, ctx) => render(page, data, ctx),
+  render: (page, data) => (page === 'potions' ? PotionsPage({ data }) : ScrollsPage({ data })),
 });
