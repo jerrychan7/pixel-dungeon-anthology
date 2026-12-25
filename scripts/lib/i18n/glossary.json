@@ -1,5 +1,5 @@
 {
-  "_source": "译法取自 shattered-pixel-dungeon、espd、remixed-dungeon 的译文和本项目自译；三个仓库都是 GPLv3，见 docs/licenses.md。from 只记自译的。",
+  "_source": "译法取自 shattered-pixel-dungeon、espd、remixed-dungeon 的译文和本项目自译；三个仓库都是 GPLv3，见 docs/licenses.md。from 的写法见 docs/architecture/i18n.md 的「术语对照表」，早先加的条目只记了自译的。",
   "terms": [
     {
       "en": "assassin",
@@ -28,7 +28,11 @@
         "id": ["pembunuh"],
         "ms": ["pembunuh"],
         "ar": ["مغتال"],
-        "he": ["מתנקש"]
+        "he": ["מתנקש"],
+        "fr": ["assassin"]
+      },
+      "from": {
+        "fr": "logic/actors/hero:HeroSubClass.assassin"
       }
     },
     {
@@ -61,7 +65,8 @@
         "ar": ["حقيبة الظهر", "حقيبة ظهر"],
         "he": ["תרמיל", "תיק"]
       },
-      "sentences": false
+      "sentences": false,
+      "note": "背包。游戏工具栏上打开它的按钮，读屏软件念的名称英文写 Inventory，是同一样东西"
     },
     {
       "en": "battlemage",
@@ -259,9 +264,13 @@
         "id": ["penyihir"],
         "ms": ["ahli sihir"],
         "ar": ["ساحر", "سحرة"],
-        "he": ["קוסם", "קוסמים"]
+        "he": ["קוסם", "קוסמים"],
+        "fr": ["mage"]
       },
-      "note": "四个职业之一"
+      "note": "四个职业之一",
+      "from": {
+        "fr": "logic/actors/hero:HeroClass.mage"
+      }
     },
     {
       "en": "rogue",
@@ -432,7 +441,7 @@
     {
       "en": "accuracy",
       "category": "机制用词",
-      "note": "命中和准头",
+      "note": "参加计算的命中值，不是打中的概率；概率见 hit chance",
       "pattern": "\\baccura(?:cy|te)\\b",
       "tr": {
         "zh-Hans": ["命中", "精准", "准确"],
@@ -465,8 +474,8 @@
     {
       "en": "armor",
       "category": "机制用词",
-      "note": "护甲这一类装备；具体哪一件见物品节",
-      "pattern": "\\barmor\\b",
+      "note": "护甲这一类装备；具体哪一件见物品节。每次挡下多少伤害的那个数见 armor value",
+      "pattern": "\\barmou?rs?\\b",
       "tr": {
         "zh-Hans": ["护甲", "盔甲"],
         "zh-Hant": ["護甲", "盔甲"],
@@ -583,7 +592,7 @@
     {
       "en": "broken",
       "category": "机制用词",
-      "note": "装备用坏了；原版没有单独的“耐久”一词",
+      "note": "装备用坏了，耐久是零。等级低于零是 degraded，和它分开",
       "pattern": "\\b(?:broken|break soon)\\b",
       "tr": {
         "zh-Hans": ["损坏", "坏"],
@@ -648,7 +657,7 @@
     {
       "en": "character level",
       "category": "机制用词",
-      "note": "英雄或物品的等级；层数另有一条",
+      "note": "英雄或物品的等级；层数另有一条。wiki 里单说英雄的见 hero level，单说物品的见 upgrade level",
       "pattern": "\\blevel \\{(?:level|lvl)\\}|\\blevel \\d+ reached|\\bexperience level",
       "tr": {
         "zh-Hans": ["级"],
@@ -684,7 +693,7 @@
     {
       "en": "curse",
       "category": "机制用词",
-      "note": "装备的诅咒",
+      "note": "装备的诅咒；uncursed 是没有诅咒",
       "pattern": "\\bcurse[ds]?\\b",
       "tr": {
         "zh-Hans": ["诅咒"],
@@ -750,7 +759,7 @@
     {
       "en": "depth",
       "category": "机制用词",
-      "note": "地牢的第几层；和等级英文都叫 level",
+      "note": "地牢的第几层；和等级英文都叫 level。wiki 的英文多半写 floor，见 floor",
       "pattern": "\\b(?:on level \\{depth\\}|level \\{depth\\}|depth)\\b",
       "tr": {
         "zh-Hans": ["层"],
@@ -783,8 +792,8 @@
     {
       "en": "dungeon",
       "category": "机制用词",
-      "note": "地牢",
-      "pattern": "\\bdungeons?\\b",
+      "note": "地牢。游戏名 Pixel Dungeon 另有一条",
+      "pattern": "(?<!\\bpixel\\s+)\\bdungeons?\\b",
       "tr": {
         "zh-Hans": ["地牢"],
         "zh-Hant": ["地牢"],
@@ -814,106 +823,16 @@
       },
       "except": [
         {
-          "lang": "fr",
-          "where": "ui*",
-          "reason": "游戏名 Pixel Dungeon 不译"
-        },
-        {
-          "lang": "fr",
-          "where": "logic:LevelChange.welcome*",
-          "reason": "游戏名 Pixel Dungeon 不译"
-        },
-        {
-          "lang": "fr",
-          "where": "logic/actors/hero:Hero.leave",
-          "reason": "游戏名 Pixel Dungeon 不译"
-        },
-        {
-          "lang": "ja",
-          "where": "logic/actors/hero:Hero.leave",
-          "reason": "游戏名 Pixel Dungeon 保留原文或只是作品名的一部分"
-        },
-        {
-          "lang": "ja",
-          "where": "logic:LevelChange.welcome*",
-          "reason": "游戏名 Pixel Dungeon 保留原文或只是作品名的一部分"
-        },
-        {
-          "lang": "ja",
-          "where": "ui:App.pageTitle",
-          "reason": "游戏名 Pixel Dungeon 保留原文或只是作品名的一部分"
-        },
-        {
-          "lang": "ja",
-          "where": "ui/site:Hub.title",
-          "reason": "游戏名 Pixel Dungeon 保留原文或只是作品名的一部分"
-        },
-        {
-          "lang": "ja",
-          "where": "ui/site:Hub.pageTitle",
-          "reason": "游戏名 Pixel Dungeon 保留原文或只是作品名的一部分"
-        },
-        {
-          "lang": "ja",
-          "where": "ui/site:Hub.description",
-          "reason": "游戏名 Pixel Dungeon 保留原文或只是作品名的一部分"
-        },
-        {
-          "lang": "ja",
-          "where": "ui/site:PixelDungeon.name",
-          "reason": "游戏名 Pixel Dungeon 保留原文或只是作品名的一部分"
-        },
-        {
-          "lang": "ja",
-          "where": "ui/pages:AboutScene.edition",
-          "reason": "游戏名 Pixel Dungeon 保留原文或只是作品名的一部分"
-        },
-        {
-          "lang": "ja",
+          "lang": "*",
           "where": "ui/pages:AboutScene.translations",
-          "reason": "游戏名 Pixel Dungeon 保留原文或只是作品名的一部分"
-        },
-        {
-          "lang": "ja",
-          "where": "ui/pages:TitleScene.name",
-          "reason": "游戏名 Pixel Dungeon 保留原文或只是作品名的一部分"
-        },
-        {
-          "lang": "zh-Hant",
-          "where": "ui/pages:AboutScene.translations",
-          "reason": "游戏名 Pixel Dungeon 保留原文或只是作品名的一部分"
-        },
-        {
-          "lang": "ko",
-          "where": "ui*",
-          "reason": "游戏名 Pixel Dungeon 不翻"
-        },
-        {
-          "lang": "ru",
-          "where": "ui*",
-          "reason": "游戏名 Pixel Dungeon 不翻"
-        },
-        {
-          "lang": "ru",
-          "where": "logic/actors/hero:Hero.leave",
-          "reason": "游戏名 Pixel Dungeon 不翻"
-        },
-        {
-          "lang": "ru",
-          "where": "logic:LevelChange.*",
-          "reason": "游戏名 Pixel Dungeon 不翻"
-        },
-        {
-          "lang": "ru",
-          "where": "logic/items:LloydsBeacon.setAt",
-          "reason": "游戏名 Pixel Dungeon 不翻"
+          "reason": "别的游戏的名字"
         }
       ]
     },
     {
       "en": "enchant",
       "category": "机制用词",
-      "note": "武器附带的魔法效果；护甲上的叫 glyph",
+      "note": "武器附带的魔法效果；护甲上的叫 glyph，带 glyph 的护甲英文叫 inscribed armor",
       "pattern": "\\b(?:dis)?enchant(?:ed|ment|ments)?\\b",
       "tr": {
         "zh-Hans": ["附魔"],
@@ -944,11 +863,6 @@
       },
       "except": [
         {
-          "lang": "de",
-          "where": "ui:ActionLabel.disenchant",
-          "reason": "动词 ENTZAUBERN"
-        },
-        {
           "lang": "zh-Hant",
           "where": "content:ResultDescriptions.viscosity",
           "reason": "护甲上的附魔叫刻印"
@@ -987,21 +901,6 @@
           "lang": "ru",
           "where": "logic/items/armor/glyphs:Viscosity.killed",
           "reason": "英文的 enchantment 指的是刻印"
-        },
-        {
-          "lang": "ru",
-          "where": "logic/actors/hero:HeroClass.magePerk1",
-          "reason": "disenchant 译作 развоплотить"
-        },
-        {
-          "lang": "ru",
-          "where": "logic/items/wands:WandOfMagicMissile.disenchanted",
-          "reason": "disenchant 译作 развоплотить"
-        },
-        {
-          "lang": "ru",
-          "where": "ui:ActionLabel.disenchant",
-          "reason": "disenchant 译作 развоплотить"
         }
       ]
     },
@@ -1086,7 +985,7 @@
     {
       "en": "evasion",
       "category": "机制用词",
-      "note": "躲开攻击",
+      "note": "参加计算的闪避值。英文里数值叫 evasion，动作叫 dodge，用同一个词根；躲开的概率不是它",
       "pattern": "\\b(?:evad(?:e|ed|es|ing)|evasion|dodg(?:e|ed|es|ing))\\b",
       "tr": {
         "zh-Hans": ["闪避", "躲"],
@@ -1152,7 +1051,7 @@
     {
       "en": "glyph",
       "category": "机制用词",
-      "note": "护甲附带的魔法效果，和武器的 enchantment 分开译",
+      "note": "护甲附带的魔法效果，和武器的 enchantment 分开译。inscribed armor 是带 glyph 的护甲",
       "pattern": "\\bglyphs?\\b",
       "tr": {
         "zh-Hans": ["刻印"],
@@ -1312,8 +1211,8 @@
     {
       "en": "key",
       "category": "机制用词",
-      "note": "钥匙",
-      "pattern": "\\bkeys?\\b",
+      "note": "钥匙。键盘上的键（arrow keys、letter keys、context menu key）是另一个意思",
+      "pattern": "(?<!\\b(?:arrow|letter|menu)\\s+)\\bkeys?\\b",
       "tr": {
         "zh-Hans": ["钥匙"],
         "zh-Hant": ["鑰匙"],
@@ -1927,7 +1826,8 @@
         "id": ["bumerang"],
         "ms": ["boomerang"],
         "ar": ["بوميرانج"],
-        "he": ["בומרנג"]
+        "he": ["בומרנג"],
+        "fr": ["boomerang"]
       },
       "replaces": {
         "zh-Hans": ["回力镖"]
@@ -1935,7 +1835,8 @@
       "from": {
         "sv": "自译",
         "uk": "自译",
-        "vi": "自译"
+        "vi": "自译",
+        "fr": "logic/items/weapon/missiles:Boomerang.name"
       }
     },
     {
@@ -2269,7 +2170,8 @@
       },
       "from": {
         "uk": "自译"
-      }
+      },
+      "note": "露珠；英文里的 dew 是同一样东西"
     },
     {
       "en": "dried rose",
@@ -4377,7 +4279,11 @@
         "id": ["Gulungan Enchantment"],
         "ms": ["Skrol Sihir"],
         "ar": ["لفافة التعويذ"],
-        "he": ["מגילת כישוף"]
+        "he": ["מגילת כישוף"],
+        "de": ["Schriftrolle der Verzauberung"],
+        "fr": ["parchemin d'enchantement"],
+        "es": ["pergamino de encantamiento"],
+        "pt-BR": ["pergaminho de encantamento"]
       },
       "from": {
         "zh-Hant": "自译",
@@ -4396,7 +4302,11 @@
         "vi": "自译",
         "it": "自译",
         "nl": "自译",
-        "ms": "自译"
+        "ms": "自译",
+        "de": "logic/items/scrolls:ScrollOfEnchantment.name",
+        "fr": "logic/items/scrolls:ScrollOfEnchantment.name",
+        "es": "logic/items/scrolls:ScrollOfEnchantment.name",
+        "pt-BR": "logic/items/scrolls:ScrollOfEnchantment.name"
       }
     },
     {
@@ -4900,10 +4810,16 @@
         "id": ["shuriken"],
         "ms": ["shuriken"],
         "ar": ["شوريكين"],
-        "he": ["שוריקן"]
+        "he": ["שוריקן"],
+        "fr": ["shuriken"],
+        "es": ["shuriken"],
+        "pt-BR": ["shuriken"]
       },
       "from": {
-        "vi": "自译"
+        "vi": "自译",
+        "fr": "logic/items/weapon/missiles:Shuriken.name",
+        "es": "logic/items/weapon/missiles:Shuriken.name",
+        "pt-BR": "logic/items/weapon/missiles:Shuriken.name"
       }
     },
     {
@@ -5037,7 +4953,11 @@
         "id": ["tomahawk"],
         "ms": ["tomahawk"],
         "ar": ["فأس توماهوك"],
-        "he": ["טומהוק"]
+        "he": ["טומהוק"],
+        "fr": ["tomahawk"]
+      },
+      "from": {
+        "fr": "logic/items/weapon/missiles:Tamahawk.name"
       }
     },
     {
@@ -5099,7 +5019,13 @@
         "id": ["Buku Penguasaan Ulang"],
         "ms": ["Buku Kepakaran Semula"],
         "ar": ["كتاب إعادة الإتقان"],
-        "he": ["ספר ההסבה"]
+        "he": ["ספר ההסבה"],
+        "zh-Hant": ["改修之書"],
+        "ja": ["再習熟の学術本"],
+        "de": ["Buch der Neuausrichtung"],
+        "fr": ["manuel de respécialisation"],
+        "es": ["Tomo de Nueva Maestría"],
+        "pt-BR": ["Livro da Nova Maestria"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -5118,7 +5044,13 @@
         "it": "自译",
         "nl": "自译",
         "id": "自译",
-        "ms": "自译"
+        "ms": "自译",
+        "zh-Hant": "logic/items:TomeOfMastery.remasteryName",
+        "ja": "logic/items:TomeOfMastery.remasteryName",
+        "de": "logic/items:TomeOfMastery.remasteryName",
+        "fr": "logic/items:TomeOfMastery.remasteryName",
+        "es": "logic/items:TomeOfMastery.remasteryName",
+        "pt-BR": "logic/items:TomeOfMastery.remasteryName"
       }
     },
     {
@@ -5571,7 +5503,13 @@
         "id": ["Tongkat Jangkau"],
         "ms": ["Tongkat Sakti Jangkauan"],
         "ar": ["عصا المدى"],
-        "he": ["שרביט הישג יד"]
+        "he": ["שרביט הישג יד"],
+        "zh-Hant": ["取物法杖"],
+        "ja": ["念動の杖"],
+        "de": ["Zauberstab des Greifens"],
+        "fr": ["baguette de préhension"],
+        "es": ["Varita de Alcance"],
+        "pt-BR": ["Varinha de Alcance"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -5590,7 +5528,13 @@
         "it": "自译",
         "nl": "自译",
         "id": "自译",
-        "ms": "自译"
+        "ms": "自译",
+        "zh-Hant": "logic/items/wands:WandOfReach.name",
+        "ja": "logic/items/wands:WandOfReach.name",
+        "de": "logic/items/wands:WandOfReach.name",
+        "fr": "logic/items/wands:WandOfReach.name",
+        "es": "logic/items/wands:WandOfReach.name",
+        "pt-BR": "logic/items/wands:WandOfReach.name"
       }
     },
     {
@@ -6078,7 +6022,13 @@
         "id": ["perwujudan kutukan"],
         "ms": ["jelmaan sumpahan"],
         "ar": ["تجسّد اللعنة"],
-        "he": ["התגלמות הקללה"]
+        "he": ["התגלמות הקללה"],
+        "zh-Hant": ["詛咒化身"],
+        "ja": ["呪いの化身"],
+        "de": ["Verkörperung des Fluchs"],
+        "fr": ["incarnation de la malédiction"],
+        "es": ["encarnación de la maldición"],
+        "pt-BR": ["personificação da maldição"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -6097,7 +6047,13 @@
         "it": "自译",
         "nl": "自译",
         "id": "自译",
-        "ms": "自译"
+        "ms": "自译",
+        "zh-Hant": "logic/actors/mobs:CursePersonification.name",
+        "ja": "logic/actors/mobs:CursePersonification.name",
+        "de": "logic/actors/mobs:CursePersonification.name",
+        "fr": "logic/actors/mobs:CursePersonification.name",
+        "es": "logic/actors/mobs:CursePersonification.name",
+        "pt-BR": "logic/actors/mobs:CursePersonification.name"
       }
     },
     {
@@ -6160,7 +6116,13 @@
         "tr": ["DM-350"],
         "el": ["DM-350"],
         "ar": ["DM-350"],
-        "he": ["DM-350"]
+        "he": ["DM-350"],
+        "zh-Hant": ["DM-350"],
+        "ja": ["DM-350"],
+        "de": ["DM-350"],
+        "fr": ["DM-350"],
+        "es": ["DM-350"],
+        "pt-BR": ["DM-350"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -6179,7 +6141,13 @@
         "it": "自译",
         "nl": "自译",
         "id": "自译",
-        "ms": "自译"
+        "ms": "自译",
+        "zh-Hant": "logic/actors/mobs:DM300.otherName",
+        "ja": "logic/actors/mobs:DM300.otherName",
+        "de": "logic/actors/mobs:DM300.otherName",
+        "fr": "logic/actors/mobs:DM300.otherName",
+        "es": "logic/actors/mobs:DM300.otherName",
+        "pt-BR": "logic/actors/mobs:DM300.otherName"
       }
     },
     {
@@ -6273,7 +6241,13 @@
         "id": ["gema Yog-Dzewa"],
         "ms": ["gema Yog-Dzewa"],
         "ar": ["صدى يوج-دزيفا"],
-        "he": ["הד של יוג־דזווה"]
+        "he": ["הד של יוג־דזווה"],
+        "zh-Hant": ["猶格-德澤瓦的迴響"],
+        "ja": ["ヨグ＝ゼーヴァの残響"],
+        "de": ["Echo von Yog-Dzewa"],
+        "fr": ["écho de Yog-Dzewa"],
+        "es": ["eco de Yog-Dzewa"],
+        "pt-BR": ["eco de Yog-Dzewa"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -6292,7 +6266,13 @@
         "it": "自译",
         "nl": "自译",
         "id": "自译",
-        "ms": "自译"
+        "ms": "自译",
+        "zh-Hant": "logic/actors/mobs:Yog.otherName",
+        "ja": "logic/actors/mobs:Yog.otherName",
+        "de": "logic/actors/mobs:Yog.otherName",
+        "fr": "logic/actors/mobs:Yog.otherName",
+        "es": "logic/actors/mobs:Yog.otherName",
+        "pt-BR": "logic/actors/mobs:Yog.otherName"
       }
     },
     {
@@ -6597,13 +6577,15 @@
         "id": ["golem"],
         "ms": ["golem"],
         "ar": ["غولم"],
-        "he": ["גולם", "גולמים"]
+        "he": ["גולם", "גולמים"],
+        "fr": ["golem"]
       },
       "from": {
         "es": "自译",
         "pt-BR": "自译",
         "tr": "自译",
-        "vi": "自译"
+        "vi": "自译",
+        "fr": "logic/actors/mobs:Golem.name"
       }
     },
     {
@@ -6741,7 +6723,13 @@
         "id": ["kenangan Tengu"],
         "ms": ["kenangan Tengu"],
         "ar": ["ذكرى تينغو"],
-        "he": ["זכר טנגו"]
+        "he": ["זכר טנגו"],
+        "zh-Hant": ["天狗的殘影"],
+        "ja": ["天狗の残影"],
+        "de": ["Erinnerung an Tengu"],
+        "fr": ["souvenir de Tengu"],
+        "es": ["recuerdo de Tengu"],
+        "pt-BR": ["lembrança de Tengu"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -6760,7 +6748,13 @@
         "it": "自译",
         "nl": "自译",
         "id": "自译",
-        "ms": "自译"
+        "ms": "自译",
+        "zh-Hant": "logic/actors/mobs:Tengu.otherName",
+        "ja": "logic/actors/mobs:Tengu.otherName",
+        "de": "logic/actors/mobs:Tengu.otherName",
+        "fr": "logic/actors/mobs:Tengu.otherName",
+        "es": "logic/actors/mobs:Tengu.otherName",
+        "pt-BR": "logic/actors/mobs:Tengu.otherName"
       }
     },
     {
@@ -6825,7 +6819,8 @@
         "id": ["monster"],
         "ms": ["raksasa"],
         "ar": ["وحش"],
-        "he": ["מפלצת"]
+        "he": ["מפלצת"],
+        "pt-BR": ["criatura"]
       },
       "sentences": false,
       "from": {
@@ -6834,7 +6829,8 @@
         "be": "自译",
         "eo": "自译",
         "it": "自译",
-        "nl": "自译"
+        "nl": "自译",
+        "pt-BR": "logic/actors:Char.name"
       }
     },
     {
@@ -7050,7 +7046,8 @@
       },
       "from": {
         "uk": "自译"
-      }
+      },
+      "note": "监狱里的骷髅；矮人国王那一节的 skeletons 是 undead dwarf"
     },
     {
       "en": "spawn of Goo",
@@ -7074,7 +7071,13 @@
         "id": ["anak Goo"],
         "ms": ["anak Goo"],
         "ar": ["ذرية غوو"],
-        "he": ["צאצא גוגו"]
+        "he": ["צאצא גוגו"],
+        "zh-Hant": ["黏咕的子嗣"],
+        "ja": ["グゥの落とし子"],
+        "de": ["Schleimbrut"],
+        "fr": ["rejeton de Goo"],
+        "es": ["engendro de Gú"],
+        "pt-BR": ["cria de Goo"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -7093,7 +7096,13 @@
         "it": "自译",
         "nl": "自译",
         "id": "自译",
-        "ms": "自译"
+        "ms": "自译",
+        "zh-Hant": "logic/actors/mobs:Goo.spawnName",
+        "ja": "logic/actors/mobs:Goo.spawnName",
+        "de": "logic/actors/mobs:Goo.spawnName",
+        "fr": "logic/actors/mobs:Goo.spawnName",
+        "es": "logic/actors/mobs:Goo.spawnName",
+        "pt-BR": "logic/actors/mobs:Goo.spawnName"
       }
     },
     {
@@ -7233,7 +7242,8 @@
         "eo": "自译",
         "uk": "自译",
         "it": "自译"
-      }
+      },
+      "note": "矮人国王召唤的手下。wiki 的英文里也写 skeletons、minions，指的都是它，不是怪物 skeleton"
     },
     {
       "en": "undead King of Dwarves",
@@ -7257,7 +7267,13 @@
         "id": ["Raja Kurcaci mayat hidup"],
         "ms": ["Raja Orang Kerdil mayat hidup"],
         "ar": ["ملك الأقزام الميت الحي"],
-        "he": ["מלך הגמדים המת־חי"]
+        "he": ["מלך הגמדים המת־חי"],
+        "zh-Hant": ["亡靈矮人國王"],
+        "ja": ["不死のドワーフの王"],
+        "de": ["untoter Zwergenkönig"],
+        "fr": ["Roi des nains mort-vivant"],
+        "es": ["Rey de los Enanos no-muerto"],
+        "pt-BR": ["Rei dos Anões morto-vivo"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -7273,7 +7289,13 @@
         "hu": "自译",
         "vi": "自译",
         "it": "自译",
-        "nl": "自译"
+        "nl": "自译",
+        "zh-Hant": "logic/actors/mobs:King.otherName",
+        "ja": "logic/actors/mobs:King.otherName",
+        "de": "logic/actors/mobs:King.otherName",
+        "fr": "logic/actors/mobs:King.otherName",
+        "es": "logic/actors/mobs:King.otherName",
+        "pt-BR": "logic/actors/mobs:King.otherName"
       }
     },
     {
@@ -7417,7 +7439,8 @@
         "uk": "自译",
         "it": "自译",
         "nl": "自译"
-      }
+      },
+      "note": "wiki 的句子里只写 imp"
     },
     {
       "en": "golden bee",
@@ -7520,7 +7543,8 @@
       },
       "from": {
         "nl": "自译"
-      }
+      },
+      "note": "wiki 的句子里只写 wandmaker"
     },
     {
       "en": "rat king",
@@ -7585,7 +7609,8 @@
         "ms": ["hantu sedih"],
         "ar": ["الشبح الحزين"],
         "he": ["רוח הרפאים העצובה", "רוח העצובה"]
-      }
+      },
+      "note": "wiki 的句子里只写 ghost"
     },
     {
       "en": "shopkeeper",
@@ -7647,7 +7672,8 @@
         "ms": ["tukang besi troll"],
         "ar": ["حدّاد الترول", "الحداد"],
         "he": ["נפח טרול"]
-      }
+      },
+      "note": "wiki 的句子里只写 blacksmith；作房间名时见 blacksmith"
     },
     {
       "en": "Amok",
@@ -7714,7 +7740,8 @@
         "ar": ["جلد اللحاء"],
         "he": ["עור קליפת עץ"]
       },
-      "sentences": false
+      "sentences": false,
+      "note": "状态名；wiki 的英文里也写 bark armor"
     },
     {
       "en": "Bleeding",
@@ -7809,7 +7836,13 @@
         "tr": ["öfkeden kör"],
         "el": ["τυφλή οργή"],
         "ar": ["عمى الغضب"],
-        "he": ["עיוור מזעם"]
+        "he": ["עיוור מזעם"],
+        "zh-Hant": ["狂怒致盲"],
+        "ja": ["怒りで盲目"],
+        "de": ["blind vor Wut"],
+        "fr": ["aveuglé par la rage"],
+        "es": ["Cegado por la ira"],
+        "pt-BR": ["Cego de raiva"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -7828,9 +7861,16 @@
         "it": "自译",
         "nl": "自译",
         "id": "自译",
-        "ms": "自译"
+        "ms": "自译",
+        "zh-Hant": "logic/actors/buffs:Rage.name",
+        "ja": "logic/actors/buffs:Rage.name",
+        "de": "logic/actors/buffs:Rage.name",
+        "fr": "logic/actors/buffs:Rage.name",
+        "es": "logic/actors/buffs:Rage.name",
+        "pt-BR": "logic/actors/buffs:Rage.name"
       },
-      "sentences": false
+      "sentences": false,
+      "note": "怪物朝响声冲过去时的状态（挑战卷轴引起），不是失明。简体中文、繁体中文现在的译法是误译，改成什么待用户定，先不动"
     },
     {
       "en": "Burning",
@@ -7900,7 +7940,8 @@
       "sentences": false,
       "from": {
         "uk": "自译"
-      }
+      },
+      "note": "wiki 的英文里也只写 ooze"
     },
     {
       "en": "Charmed",
@@ -7962,9 +8003,18 @@
         "tr": ["kombo"],
         "el": ["διαδοχή χτυπημάτων"],
         "ar": ["سلسلة ضربات", "سلسلة من"],
-        "he": ["קומבו"]
+        "he": ["קומבו"],
+        "fr": ["combo"],
+        "es": ["combo"],
+        "pt-BR": ["combo"]
       },
-      "sentences": false
+      "sentences": false,
+      "note": "角斗士连续打中；wiki 的英文里也写 chain",
+      "from": {
+        "fr": "logic/actors/buffs:Combo.name",
+        "es": "logic/actors/buffs:Combo.name",
+        "pt-BR": "logic/actors/buffs:Combo.name"
+      }
     },
     {
       "en": "Crippled",
@@ -8071,7 +8121,8 @@
       "from": {
         "pl": "自译",
         "uk": "自译"
-      }
+      },
+      "note": "狂战士生命低时的状态；和 enraged、Blinded with rage 是三样东西，译法要分得开"
     },
     {
       "en": "Hungry",
@@ -8166,7 +8217,13 @@
         "tr": ["gazlara bağışık"],
         "el": ["ανοσία στα αέρια"],
         "ar": ["مناعة من الغازات"],
-        "he": ["חסינות לגזים"]
+        "he": ["חסינות לגזים"],
+        "zh-Hant": ["氣體免疫"],
+        "ja": ["ガス無効"],
+        "de": ["immun gegen Gase"],
+        "fr": ["immunisé aux gaz"],
+        "es": ["Inmune a los gases"],
+        "pt-BR": ["Imune a gases"]
       },
       "from": {
         "ko": "自译",
@@ -8184,7 +8241,13 @@
         "it": "自译",
         "nl": "自译",
         "id": "自译",
-        "ms": "自译"
+        "ms": "自译",
+        "zh-Hant": "logic/actors/buffs:GasesImmunity.name",
+        "ja": "logic/actors/buffs:GasesImmunity.name",
+        "de": "logic/actors/buffs:GasesImmunity.name",
+        "fr": "logic/actors/buffs:GasesImmunity.name",
+        "es": "logic/actors/buffs:GasesImmunity.name",
+        "pt-BR": "logic/actors/buffs:GasesImmunity.name"
       },
       "sentences": false
     },
@@ -8214,11 +8277,15 @@
         "tr": ["görünmez"],
         "el": ["αορατότητα"],
         "ar": ["اختفاء"],
-        "he": ["בלתי נראה"]
+        "he": ["בלתי נראה"],
+        "fr": ["invisible"],
+        "es": ["Invisible"]
       },
       "sentences": false,
       "from": {
-        "uk": "自译"
+        "uk": "自译",
+        "fr": "logic/actors/buffs:Invisibility.name",
+        "es": "logic/actors/buffs:Invisibility.name"
       }
     },
     {
@@ -8323,7 +8390,8 @@
       "sentences": false,
       "from": {
         "uk": "自译"
-      }
+      },
+      "note": "状态名；名词 paralysis 另有一条"
     },
     {
       "en": "Poisoned",
@@ -8358,7 +8426,8 @@
       "sentences": false,
       "from": {
         "uk": "自译"
-      }
+      },
+      "note": "状态名；名词 poison 另有一条"
     },
     {
       "en": "Rooted",
@@ -8523,7 +8592,13 @@
         "tr": ["dehşet"],
         "el": ["τρόμος"],
         "ar": ["رعب"],
-        "he": ["אימה"]
+        "he": ["אימה"],
+        "zh-Hant": ["恐懼"],
+        "ja": ["恐怖"],
+        "de": ["Terror"],
+        "fr": ["terreur"],
+        "es": ["Terror"],
+        "pt-BR": ["Terror"]
       },
       "from": {
         "ko": "自译",
@@ -8540,7 +8615,13 @@
         "it": "自译",
         "nl": "自译",
         "id": "自译",
-        "ms": "自译"
+        "ms": "自译",
+        "zh-Hant": "logic/actors/buffs:Terror.name",
+        "ja": "logic/actors/buffs:Terror.name",
+        "de": "logic/actors/buffs:Terror.name",
+        "fr": "logic/actors/buffs:Terror.name",
+        "es": "logic/actors/buffs:Terror.name",
+        "pt-BR": "logic/actors/buffs:Terror.name"
       },
       "sentences": false
     },
@@ -8637,7 +8718,13 @@
         "tr": ["hedef alınmış"],
         "el": ["στο στόχαστρο"],
         "ar": ["تحت مرمى القناص"],
-        "he": ["על הכוונת"]
+        "he": ["על הכוונת"],
+        "zh-Hant": ["狙擊標記"],
+        "ja": ["狙撃手の標的"],
+        "de": ["anvisiert"],
+        "fr": ["ciblé"],
+        "es": ["En el punto de mira"],
+        "pt-BR": ["Na mira"]
       },
       "from": {
         "ko": "自译",
@@ -8655,9 +8742,16 @@
         "it": "自译",
         "nl": "自译",
         "id": "自译",
-        "ms": "自译"
+        "ms": "自译",
+        "zh-Hant": "logic/actors/buffs:SnipersMark.name",
+        "ja": "logic/actors/buffs:SnipersMark.name",
+        "de": "logic/actors/buffs:SnipersMark.name",
+        "fr": "logic/actors/buffs:SnipersMark.name",
+        "es": "logic/actors/buffs:SnipersMark.name",
+        "pt-BR": "logic/actors/buffs:SnipersMark.name"
       },
-      "sentences": false
+      "sentences": false,
+      "note": "狙击手打中以后留在目标身上的标记，wiki 里叫 mark；和 Marked for sacrifice 的标记是两样东西"
     },
     {
       "en": "Marked for sacrifice",
@@ -8681,7 +8775,13 @@
         "tr": ["kurban olarak işaretli"],
         "el": ["σημάδι θυσίας"],
         "ar": ["موسوم قربانًا", "يوسم قربانًا"],
-        "he": ["סימון לקורבן"]
+        "he": ["סימון לקורבן"],
+        "zh-Hant": ["獻祭標記"],
+        "ja": ["生贄の印"],
+        "de": ["als Opfer markiert"],
+        "fr": ["marqué pour le sacrifice"],
+        "es": ["Marcado para el sacrificio"],
+        "pt-BR": ["Marcado para sacrifício"]
       },
       "from": {
         "zh-Hans": "自译",
@@ -8700,8 +8800,15 @@
         "it": "自译",
         "nl": "自译",
         "id": "自译",
-        "ms": "自译"
-      }
+        "ms": "自译",
+        "zh-Hant": "logic/actors/blobs:Marked.name",
+        "ja": "logic/actors/blobs:Marked.name",
+        "de": "logic/actors/blobs:Marked.name",
+        "fr": "logic/actors/blobs:Marked.name",
+        "es": "logic/actors/blobs:Marked.name",
+        "pt-BR": "logic/actors/blobs:Marked.name"
+      },
+      "note": "祭火留下的标记，wiki 里叫 mark；和狙击手的标记（Zeroed in）是两样东西"
     },
     {
       "en": "Alarm trap",
@@ -8780,7 +8887,8 @@
         "es": "自译",
         "it": "自译",
         "nl": "自译"
-      }
+      },
+      "note": "炼金锅"
     },
     {
       "en": "Barricade",
@@ -8809,9 +8917,13 @@
         "tr": ["Barikat"],
         "el": ["Οχύρωμα"],
         "ar": ["متراس"],
-        "he": ["מתרס"]
+        "he": ["מתרס"],
+        "fr": ["Barricade"]
       },
-      "sentences": false
+      "sentences": false,
+      "from": {
+        "fr": "logic/levels:Level.barricadeName"
+      }
     },
     {
       "en": "Bookshelf",
@@ -9236,7 +9348,8 @@
       "from": {
         "de": "自译"
       },
-      "sentences": false
+      "sentences": false,
+      "note": "脚下的地板；地牢的一层见机制用词的 floor"
     },
     {
       "en": "Fluorescent moss",
@@ -9436,7 +9549,9 @@
         "el": ["Ψηλό γρασίδι"],
         "ar": ["عشب طويل"],
         "he": ["עשב גבוה"]
-      }
+      },
+      "note": "高草；wiki 的英文里也写 tall grass",
+      "pattern": "\\b(?:high|tall)\\s+grass\\b"
     },
     {
       "en": "Lightning trap",
@@ -9670,11 +9785,15 @@
         "tr": ["Kaide"],
         "el": ["Βάθρο"],
         "ar": ["قاعدة"],
-        "he": ["הדום"]
+        "he": ["הדום"],
+        "es": ["Pedestal"],
+        "pt-BR": ["Pedestal"]
       },
       "sentences": false,
       "from": {
-        "uk": "自译"
+        "uk": "自译",
+        "es": "logic/levels:Level.pedestalName",
+        "pt-BR": "logic/levels:Level.pedestalName"
       }
     },
     {
@@ -9816,9 +9935,15 @@
         "tr": ["Heykel"],
         "el": ["Άγαλμα"],
         "ar": ["تمثال"],
-        "he": ["פסל"]
+        "he": ["פסל"],
+        "de": ["Statue"],
+        "fr": ["Statue"]
       },
-      "sentences": false
+      "sentences": false,
+      "from": {
+        "de": "logic/levels:Level.statueName",
+        "fr": "logic/levels:Level.statueName"
+      }
     },
     {
       "en": "Summoning trap",
@@ -9960,7 +10085,8 @@
       },
       "from": {
         "uk": "自译"
-      }
+      },
+      "note": "不起作用的陷阱，看地图时显示这个名字。wiki 里 dormant trap、inactive trap 是同一种地形：天狗和 DM-300 那里的没有被触发过，译成“失效的陷阱”更准"
     },
     {
       "en": "Unlocked depth exit",
@@ -10488,7 +10614,10 @@
         "tr": ["kahramanca atılma"],
         "el": ["ηρωικό άλμα"],
         "ar": ["القفزة البطولية"],
-        "he": ["זינוק הרואי"]
+        "he": ["זינוק הרואי"],
+        "zh-Hant": ["英勇跳躍"],
+        "ja": ["英雄の跳躍"],
+        "ko": ["영웅의 도약"]
       },
       "replaces": {
         "zh-Hans": ["英勇跳跃"]
@@ -10497,7 +10626,10 @@
         "be": "自译",
         "eo": "自译",
         "it": "自译",
-        "nl": "自译"
+        "nl": "自译",
+        "zh-Hant": "ui:ActionLabel.heroicLeap",
+        "ja": "ui:ActionLabel.heroicLeap",
+        "ko": "ui:ActionLabel.heroicLeap"
       }
     },
     {
@@ -10518,7 +10650,10 @@
         "tr": ["hayalet bıçaklar"],
         "el": ["φασματικές λεπίδες"],
         "ar": ["النصال الشبحية", "الشفرات الطيفية"],
-        "he": ["להבים ערטילאיים"]
+        "he": ["להבים ערטילאיים"],
+        "zh-Hant": ["靈能之刃"],
+        "ja": ["スペクトルブレード"],
+        "ko": ["귀검"]
       },
       "replaces": {
         "zh-Hans": ["幻影之刃", "幻影飞刀", "幻影飞刃"]
@@ -10527,7 +10662,10 @@
         "be": "自译",
         "eo": "自译",
         "it": "自译",
-        "nl": "自译"
+        "nl": "自译",
+        "zh-Hant": "ui:ActionLabel.spectralBlades",
+        "ja": "ui:ActionLabel.spectralBlades",
+        "ko": "ui:ActionLabel.spectralBlades"
       }
     },
     {
@@ -10548,7 +10686,3918 @@
         "tr": ["Sürü aklı"],
         "el": ["Ευφυΐα σμήνους"],
         "ar": ["ذكاء السرب"],
-        "he": ["אינטליגנציית להקה"]
+        "he": ["אינטליגנציית להקה"],
+        "zh-Hant": ["集群智能"],
+        "ja": ["群れの知性"],
+        "ko": ["집단 지성"],
+        "ru": ["Единый разум"],
+        "de": ["Schwarmintelligenz"],
+        "fr": ["Intelligence collective"],
+        "es": ["Enjambre"],
+        "pt-BR": ["Inteligência do bando"],
+        "pl": ["Inteligencja roju"],
+        "uk": ["Ройовий інтелект"]
+      },
+      "from": {
+        "zh-Hant": "content:Challenges.swarmIntelligence",
+        "ja": "content:Challenges.swarmIntelligence",
+        "ko": "content:Challenges.swarmIntelligence",
+        "ru": "content:Challenges.swarmIntelligence",
+        "de": "content:Challenges.swarmIntelligence",
+        "fr": "content:Challenges.swarmIntelligence",
+        "es": "content:Challenges.swarmIntelligence",
+        "pt-BR": "content:Challenges.swarmIntelligence",
+        "pl": "content:Challenges.swarmIntelligence",
+        "uk": "content:Challenges.swarmIntelligence"
+      }
+    },
+    {
+      "en": "turn",
+      "category": "机制用词",
+      "note": "游戏里的一回合。turn into（变成）、turn red（变红）、turn on（打开）不是它",
+      "pattern": "(?<!\\bin )\\bturns?\\b(?!\\s+(?:into|red|on|off|it|you|out|up|to|back|invisible|dots|and)\\b)(?!\\s+(?:[\\w’']+\\s+){1,4}into\\b)",
+      "tr": {
+        "zh-Hans": ["回合"],
+        "zh-Hant": ["回合"]
+      },
+      "from": {
+        "zh-Hans": "自译",
+        "zh-Hant": "自译"
+      }
+    },
+    {
+      "en": "tile",
+      "category": "机制用词",
+      "note": "地图上的一格。wiki 的英文里 tile、cell、square 和 steps away 的 step 是同一样东西，都译成这个词",
+      "pattern": "\\b(?:tiles?|cells?)\\b(?!\\s+are\\s+missing)",
+      "tr": {
+        "zh-Hans": ["格"],
+        "zh-Hant": ["格"]
+      },
+      "from": {
+        "zh-Hans": "自译",
+        "zh-Hant": "自译"
+      }
+    },
+    {
+      "en": "floor",
+      "category": "机制用词",
+      "note": "地牢的一层，和 depth 是同一样东西，用同一个词；脚下的地面、地板见地形节的 Floor",
+      "pattern": "(?<!\\b(?:plain|weak|onto the|free|on the|turn|turns|relights the|covers the|cover the|of the|off the)\\s+)\\bfloors?\\b(?!\\s+(?:at your feet|or grass|in the arena))",
+      "tr": {
+        "zh-Hans": ["层"],
+        "zh-Hant": ["層"],
+        "ja": ["階"],
+        "ko": ["층"],
+        "ru": ["этаж", "глубин"],
+        "de": ["Ebene", "Tiefe"],
+        "fr": ["étage", "profondeur"],
+        "es": ["piso", "profundidad"],
+        "pt-BR": ["andar"],
+        "it": ["piano", "piani"],
+        "nl": ["verdieping", "verdiepingen"],
+        "pl": ["piętro"],
+        "uk": ["поверх"],
+        "tr": ["kat"],
+        "el": ["όροφος", "όροφ", "ορόφ", "Όροφ", "βάθος"],
+        "hu": ["emelet"],
+        "id": ["lantai", "kedalaman"],
+        "ms": ["aras", "kedalaman"],
+        "vi": ["tầng"],
+        "cs": ["podlaží"],
+        "sv": ["våning", "djup"],
+        "be": ["паверх"],
+        "eo": ["keletaĝ"],
+        "ar": ["طابق", "طوابق"],
+        "he": ["קומה", "עומק"]
+      },
+      "from": {
+        "zh-Hans": "logic:LevelChange.secrets",
+        "zh-Hant": "logic:LevelChange.secrets",
+        "ja": "content:ResultDescriptions.poison",
+        "ko": "content:ResultDescriptions.poison",
+        "ru": "content:ResultDescriptions.poison",
+        "de": "content:ResultDescriptions.poison",
+        "fr": "content:ResultDescriptions.poison",
+        "es": "content:ResultDescriptions.poison",
+        "pt-BR": "content:ResultDescriptions.poison",
+        "it": "content:ResultDescriptions.poison",
+        "nl": "content:ResultDescriptions.poison",
+        "pl": "content:ResultDescriptions.poison",
+        "uk": "content:ResultDescriptions.poison",
+        "tr": "content:ResultDescriptions.poison",
+        "el": "content:ResultDescriptions.poison",
+        "hu": "content:ResultDescriptions.poison",
+        "id": "content:ResultDescriptions.poison",
+        "ms": "content:ResultDescriptions.poison",
+        "vi": "content:ResultDescriptions.poison",
+        "cs": "content:ResultDescriptions.poison",
+        "sv": "content:ResultDescriptions.poison",
+        "be": "content:ResultDescriptions.poison",
+        "eo": "content:ResultDescriptions.poison",
+        "ar": "content:ResultDescriptions.poison",
+        "he": "content:ResultDescriptions.poison"
+      }
+    },
+    {
+      "en": "ordinary floor",
+      "category": "机制用词",
+      "note": "既不是首领层、也没有商店的层",
+      "pattern": "\\bordinary\\s+floors?\\b",
+      "tr": {
+        "zh-Hans": ["普通楼层", "普通层"],
+        "zh-Hant": ["普通樓層", "普通層"]
+      },
+      "from": {
+        "zh-Hans": "自译",
+        "zh-Hant": "自译"
+      }
+    },
+    {
+      "en": "boss floor",
+      "category": "机制用词",
+      "note": "有首领的那一层",
+      "pattern": "\\bboss\\s+floors?\\b",
+      "tr": {
+        "zh-Hans": ["首领层"],
+        "zh-Hant": ["首領層"]
+      },
+      "from": {
+        "zh-Hans": "自译",
+        "zh-Hant": "自译"
+      }
+    },
+    {
+      "en": "region",
+      "category": "机制用词",
+      "note": "地牢分成的五段，每段五层左右，各有自己的首领",
+      "pattern": "\\bregions?\\b",
+      "tr": {
+        "zh-Hans": ["区域"],
+        "zh-Hant": ["區域"]
+      },
+      "from": {
+        "zh-Hans": "自译",
+        "zh-Hant": "自译"
+      }
+    },
+    {
+      "en": "stairs",
+      "category": "机制用词",
+      "note": "上下楼的楼梯",
+      "pattern": "\\bstairs\\b",
+      "tr": {
+        "zh-Hans": ["楼梯"],
+        "zh-Hant": ["樓梯"]
+      },
+      "from": {
+        "zh-Hans": "logic/levels:Level.entranceDesc",
+        "zh-Hant": "logic/levels:Level.entranceDesc"
+      }
+    },
+    {
+      "en": "chance",
+      "category": "机制用词",
+      "note": "概率。英文里的 odds、likelihood 也译成这个词；a chance to drink a potion 是“机会”，不是它",
+      "sentences": false,
+      "tr": {
+        "zh-Hans": ["概率"],
+        "zh-Hant": ["機率"]
+      },
+      "from": {
+        "zh-Hans": "自译",
+        "zh-Hant": "自译"
+      }
+    },
+    {
+      "en": "hit chance",
+      "category": "机制用词",
+      "note": "打中的概率（百分数）。和 accuracy（参加计算的命中值）是两样东西，不能用同一个词",
+      "pattern": "\\bhit\\s+chances?\\b|\\bchances?\\s+(?:to\\s+hit|you\\s+hit|it\\s+hits)\\b",
+      "tr": {
+        "zh-Hans": ["命中率", "打中", "命中"],
+        "zh-Hant": ["命中率", "打中", "命中", "擊中"]
+      },
+      "from": {
+        "zh-Hans": "自译",
+        "zh-Hant": "自译"
+      }
+    },
+    {
+      "en": "share",
+      "category": "机制用词",
+      "note": "在同类里占的比例（百分数）；share one corner 里的动词不是它",
+      "pattern": "^share\\b|\\bshares?\\s+(?:of\\s+random|are)\\b",
+      "tr": {
+        "zh-Hans": ["占比", "各占"],
+        "zh-Hant": ["佔比", "各佔"]
+      },
+      "from": {
+        "zh-Hans": "自译",
+        "zh-Hant": "自译"
+      }
+    },
+    {
+      "en": "strength requirement",
+      "category": "机制用词",
+      "note": "装备要求的力量点数。英文里的 strength need、strength needed、requirement 是同一样东西",
+      "pattern": "\\bstrength\\s+(?:requirements?|needs?|needed)\\b",
+      "tr": {
+        "zh-Hans": ["力量需求"],
+        "zh-Hant": ["力量需求"]
+      },
+      "from": {
+        "zh-Hans": "logic/levels/features:Sign.tip3",
+        "zh-Hant": "logic/levels/features:Sign.tip3"
+      }
+    },
+    {
+      "en": "spare strength",
+      "category": "机制用词",
+      "note": "比装备要求多出来的力量。英文里的 strength to spare、spare points 是同一样东西",
+      "pattern": "\\bspare\\s+strength\\b|\\bstrength\\s+to\\s+spare\\b|\\bspare\\s+points?\\b",
+      "tr": {
+        "zh-Hans": ["多出的力量", "多余的力量"],
+        "zh-Hant": ["多出的力量", "多餘的力量"]
+      },
+      "from": {
+        "zh-Hans": "自译",
+        "zh-Hant": "自译"
+      }
+    },
+    {
+      "en": "armor value",
+      "category": "机制用词",
+      "note": "护甲的数值，每次最多挡下这么多伤害；和 armor（护甲这件东西）要能分开",
+      "pattern": "\\barmor\\s+value\\b",
+      "tr": {
+        "zh-Hans": ["护甲值"],
+        "zh-Hant": ["護甲值"]
+      },
+      "from": {
+        "zh-Hans": "自译",
+        "zh-Hant": "自译"
+      }
+    },
+    {
+      "en": "block",
+      "category": "机制用词",
+      "note": "护甲挡下一部分伤害。英文里的 absorb、soak up、protection、damage reduction 说的是同一件事；block sight（挡住视线）不是它",
+      "pattern": "\\bdamage\\s+block(?:ed|ing)\\b|\\bblocks\\b(?!\\s+(?:sight|the\\s+view))|\\bblocked\\s+per\\b",
+      "tr": {
+        "zh-Hans": ["减伤", "挡"],
+        "zh-Hant": ["減傷", "擋"]
+      },
+      "from": {
+        "zh-Hans": "自译",
+        "zh-Hant": "自译"
+      }
+    },
+    {
+      "en": "upgrade level",
+      "category": "机制用词",
+      "note": "物品的等级（+1、+2）。英文里只写 level 时看上下文，说物品的译成它，说英雄的译成 hero level",
+      "pattern": "\\b(?:upgrade|wand|ring)\\s+levels?\\b",
+      "tr": {
+        "zh-Hans": ["强化等级", "等级"],
+        "zh-Hant": ["強化等級", "等級"]
+      },
+      "from": {
+        "zh-Hans": "自译",
+        "zh-Hant": "自译"
+      }
+    },
+    {
+      "en": "hero level",
+      "category": "机制用词",
+      "note": "英雄的等级，和物品的 upgrade level 分开",
+      "pattern": "\\bhero\\s+levels?\\b",
+      "tr": {
+        "zh-Hans": ["英雄等级", "级"],
+        "zh-Hant": ["英雄等級", "級"]
+      },
+      "from": {
+        "zh-Hans": "自译",
+        "zh-Hant": "自译"
+      }
+    },
+    {
+      "en": "level up",
+      "category": "机制用词",
+      "note": "英雄升一级；物品升级是 upgrade",
+      "pattern": "\\blevel(?:l?ing)?[- ]ups?\\b|\\blevelling\\s+up\\b",
+      "tr": {
+        "zh-Hans": ["升级", "升"],
+        "zh-Hant": ["升級", "升"]
+      },
+      "from": {
+        "zh-Hans": "logic/actors/hero:Hero.levelUp",
+        "zh-Hant": "logic/actors/hero:Hero.levelUp"
+      }
+    },
+    {
+      "en": "durability",
+      "category": "机制用词",
+      "note": "装备的耐久。游戏的物品窗口里有这个标签",
+      "pattern": "\\bdurability\\b",
+      "tr": {
+        "zh-Hans": ["耐久"],
+        "zh-Hant": ["耐久"],
+        "ja": ["耐久度"],
+        "ko": ["내구도"],
+        "ru": ["Прочность"],
+        "de": ["Haltbarkeit"],
+        "fr": ["Durabilité"],
+        "es": ["Durabilidad"],
+        "pt-BR": ["Durabilidade"],
+        "it": ["Durabilità"],
+        "nl": ["Duurzaamheid"],
+        "pl": ["Trwałość"],
+        "uk": ["Міцність"],
+        "tr": ["Dayanıklılık"],
+        "el": ["Αντοχή"],
+        "hu": ["Tartósság"],
+        "id": ["Daya Tahan"],
+        "ms": ["Ketahanan"],
+        "vi": ["Độ bền"],
+        "cs": ["Výdrž"],
+        "sv": ["Hållbarhet"],
+        "be": ["Трываласць"],
+        "eo": ["Fortikeco"],
+        "ar": ["المتانة"],
+        "he": ["עמידות"]
+      },
+      "from": {
+        "zh-Hans": "ui/windows:WndItem.durability",
+        "zh-Hant": "ui/windows:WndItem.durability",
+        "ja": "ui/windows:WndItem.durability",
+        "ko": "ui/windows:WndItem.durability",
+        "ru": "ui/windows:WndItem.durability",
+        "de": "ui/windows:WndItem.durability",
+        "fr": "ui/windows:WndItem.durability",
+        "es": "ui/windows:WndItem.durability",
+        "pt-BR": "ui/windows:WndItem.durability",
+        "it": "ui/windows:WndItem.durability",
+        "nl": "ui/windows:WndItem.durability",
+        "pl": "ui/windows:WndItem.durability",
+        "uk": "ui/windows:WndItem.durability",
+        "tr": "ui/windows:WndItem.durability",
+        "el": "ui/windows:WndItem.durability",
+        "hu": "ui/windows:WndItem.durability",
+        "id": "ui/windows:WndItem.durability",
+        "ms": "ui/windows:WndItem.durability",
+        "vi": "ui/windows:WndItem.durability",
+        "cs": "ui/windows:WndItem.durability",
+        "sv": "ui/windows:WndItem.durability",
+        "be": "ui/windows:WndItem.durability",
+        "eo": "ui/windows:WndItem.durability",
+        "ar": "ui/windows:WndItem.durability",
+        "he": "ui/windows:WndItem.durability"
+      }
+    },
+    {
+      "en": "wear out",
+      "category": "机制用词",
+      "note": "装备用一次就少一点耐久，用到坏为止；和 wear（穿戴）不是一个词",
+      "pattern": "\\bwears?\\s+(?:out|down)\\b|\\bworn\\s+out\\b|\\bwearing\\s+down\\b",
+      "tr": {
+        "zh-Hans": ["磨损"],
+        "zh-Hant": ["磨損"]
+      },
+      "from": {
+        "zh-Hans": "自译",
+        "zh-Hant": "自译"
+      }
+    },
+    {
+      "en": "repair",
+      "category": "机制用词",
+      "note": "恢复耐久，也用在 DM-300 修好自己。英文里的 mend 是同一样",
+      "pattern": "\\brepair(?:s|ed|ing)?\\b",
+      "tr": {
+        "zh-Hans": ["修复", "修"],
+        "zh-Hant": ["修復", "修"]
+      },
+      "from": {
+        "zh-Hans": "logic/actors/mobs:DM300.repairs",
+        "zh-Hant": "logic/actors/mobs:DM300.repairs"
+      }
+    },
+    {
+      "en": "degraded",
+      "category": "机制用词",
+      "note": "等级低于零的装备。英文里的 negative level、below zero 是同一样东西；和 broken（用坏了）不同，不能译成“损坏”",
+      "pattern": "\\bdegrad(?:e|es|ed)\\b",
+      "tr": {
+        "zh-Hans": ["负等级", "负向等级", "负"],
+        "zh-Hant": ["負等級", "負向等級"]
+      },
+      "from": {
+        "zh-Hans": "logic/items/weapon/melee:MeleeWeapon.intro.degraded",
+        "zh-Hant": "logic/items/weapon/melee:MeleeWeapon.intro.degraded"
+      }
+    },
+    {
+      "en": "negative level",
+      "category": "机制用词",
+      "note": "低于零的等级，见 degraded",
+      "pattern": "\\bnegative\\s+levels?\\b",
+      "tr": {
+        "zh-Hans": ["负等级", "负"],
+        "zh-Hant": ["負等級", "負"]
+      },
+      "from": {
+        "zh-Hans": "logic/items/weapon/melee:MeleeWeapon.intro.degraded",
+        "zh-Hant": "logic/items/weapon/melee:MeleeWeapon.intro.degraded"
+      }
+    },
+    {
+      "en": "surprise attack",
+      "category": "机制用词",
+      "note": "怪物还没发现你时打它。英文里的 sneak attack 是同一样东西",
+      "pattern": "\\b(?:surprise|sneak)\\s+attacks?\\b",
+      "tr": {
+        "zh-Hans": ["偷袭"],
+        "zh-Hant": ["偷襲"]
+      },
+      "from": {
+        "zh-Hans": "logic/levels/features:Sign.tip9",
+        "zh-Hant": "logic/levels/features:Sign.tip9"
+      }
+    },
+    {
+      "en": "notice",
+      "category": "机制用词",
+      "note": "怪物发现你（之后它才会闪避）；也用于你发现暗门和陷阱。不是“公告”",
+      "pattern": "\\bnotic(?:e|es|ed)\\s+you\\b|\\bnot\\s+noticed\\b",
+      "tr": {
+        "zh-Hans": ["发现", "注意到"],
+        "zh-Hant": ["發現", "注意到"]
+      },
+      "from": {
+        "zh-Hans": "logic/items/rings:RingOfShadows.info",
+        "zh-Hant": "logic/items/rings:RingOfShadows.info"
+      }
+    },
+    {
+      "en": "remove the curse",
+      "category": "机制用词",
+      "note": "解除诅咒。英文里 lift、remove、lose the curse 是同一件事，用和 Scroll of Remove Curse 同一个动词",
+      "pattern": "\\b(?:lift|remov|los|dispel)\\w*\\s+(?:\\w+\\s+){0,2}curses?\\b|\\bcurses?\\s+(?:is\\s+|are\\s+)?lifted\\b",
+      "tr": {
+        "zh-Hans": ["解除诅咒", "解除"],
+        "zh-Hant": ["解除詛咒", "解除"]
+      },
+      "from": {
+        "zh-Hans": "自译",
+        "zh-Hant": "自译"
+      }
+    },
+    {
+      "en": "charge",
+      "category": "机制用词",
+      "note": "法杖里的一次充能；Goo 的 charge up（蓄力）是另一条",
+      "pattern": "\\bcharges?\\b(?!\\s+(?:up|for|more|is\\s+lost)\\b)",
+      "tr": {
+        "zh-Hans": ["充能"],
+        "zh-Hant": ["充能"]
+      },
+      "from": {
+        "zh-Hans": "logic/actors/hero:HeroSubClass.battlemageDesc",
+        "zh-Hant": "logic/actors/hero:HeroSubClass.battlemageDesc"
+      }
+    },
+    {
+      "en": "recharge",
+      "category": "机制用词",
+      "note": "法杖慢慢恢复充能",
+      "pattern": "\\brecharg\\w*",
+      "tr": {
+        "zh-Hans": ["充能"],
+        "zh-Hant": ["充能"]
+      },
+      "from": {
+        "zh-Hans": "logic/items/scrolls:ScrollOfRecharging.name",
+        "zh-Hant": "logic/items/scrolls:ScrollOfRecharging.name"
+      }
+    },
+    {
+      "en": "charge up",
+      "category": "机制用词",
+      "note": "首领 Goo 停下来蓄力，下一击更重；和法杖的 charge 不是一回事",
+      "pattern": "\\bcharges?\\s+up\\b|\\bcharged\\s+attack\\b|\\bmay\\s+charge\\s+for\\b|\\bpumping\\s+(?:itself\\s+)?up\\b",
+      "tr": {
+        "zh-Hans": ["蓄力"],
+        "zh-Hant": ["蓄力"]
+      },
+      "from": {
+        "zh-Hans": "自译",
+        "zh-Hant": "logic/actors/mobs:Goo.pumping"
+      }
+    },
+    {
+      "en": "status effect",
+      "category": "机制用词",
+      "note": "中毒、麻痹、隐形这类状态。游戏的英雄窗口里这一页叫 Buffs；英文里的 effect、debuff 指的也是它",
+      "pattern": "\\bstatus\\s+effects?\\b|\\bdebuffs?\\b|\\bbuffs?\\b",
+      "tr": {
+        "zh-Hans": ["状态"],
+        "zh-Hant": ["狀態"],
+        "ja": ["追加効果"],
+        "ko": ["버프"],
+        "ru": ["Эфф-ты"],
+        "de": ["Effekte"],
+        "fr": ["Améliorations"],
+        "es": ["Efectos"],
+        "pt-BR": ["Efeitos"],
+        "it": ["Stati attivi"],
+        "nl": ["Effecten"],
+        "pl": ["Efekty"],
+        "uk": ["Ефекти"],
+        "tr": ["Etkiler"],
+        "el": ["Επιδράσεις"],
+        "hu": ["Hatások"],
+        "id": ["Buff"],
+        "ms": ["Kesan"],
+        "vi": ["Hiệu ứng"],
+        "cs": ["Efekty"],
+        "sv": ["Effekter"],
+        "be": ["Эфекты"],
+        "eo": ["Efikoj"],
+        "ar": ["التأثيرات"],
+        "he": ["השפעות"]
+      },
+      "from": {
+        "zh-Hans": "ui/windows:WndHero.buffs",
+        "zh-Hant": "ui/windows:WndHero.buffs",
+        "ja": "ui/windows:WndHero.buffs",
+        "ko": "ui/windows:WndHero.buffs",
+        "ru": "ui/windows:WndHero.buffs",
+        "de": "ui/windows:WndHero.buffs",
+        "fr": "ui/windows:WndHero.buffs",
+        "es": "ui/windows:WndHero.buffs",
+        "pt-BR": "ui/windows:WndHero.buffs",
+        "it": "ui/windows:WndHero.buffs",
+        "nl": "ui/windows:WndHero.buffs",
+        "pl": "ui/windows:WndHero.buffs",
+        "uk": "ui/windows:WndHero.buffs",
+        "tr": "ui/windows:WndHero.buffs",
+        "el": "ui/windows:WndHero.buffs",
+        "hu": "ui/windows:WndHero.buffs",
+        "id": "ui/windows:WndHero.buffs",
+        "ms": "ui/windows:WndHero.buffs",
+        "vi": "ui/windows:WndHero.buffs",
+        "cs": "ui/windows:WndHero.buffs",
+        "sv": "ui/windows:WndHero.buffs",
+        "be": "ui/windows:WndHero.buffs",
+        "eo": "ui/windows:WndHero.buffs",
+        "ar": "ui/windows:WndHero.buffs",
+        "he": "ui/windows:WndHero.buffs"
+      },
+      "except": [
+        {
+          "lang": "*",
+          "where": "logic/actors/hero:HeroSubClass.wardenDesc",
+          "reason": "armor buff 说的是树肤这一种"
+        }
+      ]
+    },
+    {
+      "en": "immune",
+      "category": "机制用词",
+      "note": "完全不受影响；和 resist（只减少一部分）分开",
+      "pattern": "\\bimmun(?:e|ity|ities)\\b",
+      "tr": {
+        "zh-Hans": ["免疫"],
+        "zh-Hant": ["免疫"]
+      },
+      "from": {
+        "zh-Hans": "logic/actors/buffs:GasesImmunity.name",
+        "zh-Hant": "logic/actors/buffs:GasesImmunity.name"
+      },
+      "except": [
+        {
+          "lang": "*",
+          "where": "logic/items/rings:RingOfHaggler.info",
+          "reason": "说的是盗贼不来偷，不是免疫"
+        }
+      ]
+    },
+    {
+      "en": "resist",
+      "category": "机制用词",
+      "note": "伤害变成一个更小的随机数；和 immune 分开",
+      "pattern": "\\bresist(?:s|ed|ing|ance|ances)?\\b",
+      "tr": {
+        "zh-Hans": ["抗性", "抵抗"],
+        "zh-Hant": ["抗性", "抵抗"]
+      },
+      "from": {
+        "zh-Hans": "logic/items/rings:RingOfElements.info",
+        "zh-Hant": "logic/items/rings:RingOfElements.info"
+      }
+    },
+    {
+      "en": "summon",
+      "category": "机制用词",
+      "note": "召唤出怪物",
+      "pattern": "\\bsummon(?:s|ed)?\\b",
+      "tr": {
+        "zh-Hans": ["召唤", "召"],
+        "zh-Hant": ["召喚", "召"]
+      },
+      "from": {
+        "zh-Hans": "logic/levels:Level.summoningTrapName",
+        "zh-Hant": "logic/levels:Level.summoningTrapName"
+      }
+    },
+    {
+      "en": "trigger",
+      "category": "机制用词",
+      "note": "让陷阱、植物或刻印起作用。英文里的 set off 是同一件事",
+      "pattern": "\\b(?:sets?|setting)\\s+(?:it\\s+|a\\s+trap\\s+|traps\\s+)?off\\b(?!\\s+a\\s+trap\\s+or)|\\btrigger(?:s|ed)?\\b(?!\\s+traps?)",
+      "tr": {
+        "zh-Hans": ["触发"],
+        "zh-Hant": ["觸發"]
+      },
+      "from": {
+        "zh-Hans": "logic/levels:Level.inactiveTrapDesc",
+        "zh-Hant": "logic/levels:Level.inactiveTrapDesc"
+      }
+    },
+    {
+      "en": "night",
+      "category": "机制用词",
+      "note": "夜里：玩家设备的时间在早上之前，怪物补得更快",
+      "pattern": "\\bnight(?:time)?\\b(?!\\s+reading)",
+      "tr": {
+        "zh-Hans": ["夜晚", "夜"],
+        "zh-Hant": ["夜晚", "夜", "晚上"]
+      },
+      "from": {
+        "zh-Hans": "content:Badge.nightHunter",
+        "zh-Hant": "自译"
+      }
+    },
+    {
+      "en": "new monsters",
+      "category": "机制用词",
+      "note": "杀掉的怪物过一段时间会补上新的。英文里的 replacement monster、replaced 是同一件事，没有用 respawn",
+      "pattern": "\\bnew\\s+monsters?\\b",
+      "tr": {
+        "zh-Hans": ["新怪物", "新怪", "补出来的怪"],
+        "zh-Hant": ["新怪物"]
+      },
+      "from": {
+        "zh-Hans": "自译",
+        "zh-Hant": "自译"
+      }
+    },
+    {
+      "en": "rare variant",
+      "category": "机制用词",
+      "note": "偶尔代替普通怪物出现的稀有种类；its variants（根据原版改出来的别的游戏）是另一个意思",
+      "pattern": "\\brare\\s+variants?\\b",
+      "tr": {
+        "zh-Hans": ["稀有变种"],
+        "zh-Hant": ["稀有變種"]
+      },
+      "from": {
+        "zh-Hans": "自译",
+        "zh-Hant": "自译"
+      }
+    },
+    {
+      "en": "score",
+      "category": "机制用词",
+      "note": "一局的得分",
+      "pattern": "\\bscore\\b",
+      "tr": {
+        "zh-Hans": ["得分"],
+        "zh-Hant": ["得分"]
+      },
+      "from": {
+        "zh-Hans": "自译",
+        "zh-Hant": "自译"
+      }
+    },
+    {
+      "en": "challenge",
+      "category": "机制用词",
+      "note": "开局前可以选的挑战；挑战卷轴另有一条",
+      "pattern": "\\bchallenges?\\b",
+      "tr": {
+        "zh-Hans": ["挑战"],
+        "zh-Hant": ["挑戰"],
+        "ja": ["挑戦"],
+        "ko": ["도전"],
+        "ru": ["Испытания"],
+        "de": ["Herausforderungen"],
+        "fr": ["Défis"],
+        "es": ["Desafíos"],
+        "pt-BR": ["Desafios"],
+        "it": ["Sfide"],
+        "nl": ["Uitdagingen"],
+        "pl": ["Wyzwania"],
+        "uk": ["Випробування"],
+        "tr": ["Meydan Okumalar"],
+        "el": ["Προκλήσεις"],
+        "hu": ["Kihívások"],
+        "id": ["Tantangan"],
+        "ms": ["Cabaran"],
+        "vi": ["Thử thách"],
+        "cs": ["Výzvy"],
+        "sv": ["Utmaningar"],
+        "be": ["Выклікі"],
+        "eo": ["Defioj"],
+        "ar": ["تحديات"],
+        "he": ["אתגרים"]
+      },
+      "from": {
+        "zh-Hans": "ui/windows:WndChallenges.title",
+        "zh-Hant": "ui/windows:WndChallenges.title",
+        "ja": "ui/windows:WndChallenges.title",
+        "ko": "ui/windows:WndChallenges.title",
+        "ru": "ui/windows:WndChallenges.title",
+        "de": "ui/windows:WndChallenges.title",
+        "fr": "ui/windows:WndChallenges.title",
+        "es": "ui/windows:WndChallenges.title",
+        "pt-BR": "ui/windows:WndChallenges.title",
+        "it": "ui/windows:WndChallenges.title",
+        "nl": "ui/windows:WndChallenges.title",
+        "pl": "ui/windows:WndChallenges.title",
+        "uk": "ui/windows:WndChallenges.title",
+        "tr": "ui/windows:WndChallenges.title",
+        "el": "ui/windows:WndChallenges.title",
+        "hu": "ui/windows:WndChallenges.title",
+        "id": "ui/windows:WndChallenges.title",
+        "ms": "ui/windows:WndChallenges.title",
+        "vi": "ui/windows:WndChallenges.title",
+        "cs": "ui/windows:WndChallenges.title",
+        "sv": "ui/windows:WndChallenges.title",
+        "be": "ui/windows:WndChallenges.title",
+        "eo": "ui/windows:WndChallenges.title",
+        "ar": "ui/windows:WndChallenges.title",
+        "he": "ui/windows:WndChallenges.title"
+      }
+    },
+    {
+      "en": "class",
+      "category": "机制用词",
+      "note": "英雄的职业",
+      "pattern": "\\bclass(?:es)?\\b",
+      "tr": {
+        "zh-Hans": ["职业"],
+        "zh-Hant": ["職業"]
+      },
+      "from": {
+        "zh-Hans": "ui/pages:StartScene.unlock",
+        "zh-Hant": "ui/pages:StartScene.unlock"
+      },
+      "except": [
+        {
+          "lang": "*",
+          "where": "ui/pages:StartScene.winTheGame",
+          "reason": "character class 可以只译成角色"
+        }
+      ]
+    },
+    {
+      "en": "subclass",
+      "category": "机制用词",
+      "note": "读精通之书以后选的一个；它不叫 mastery",
+      "pattern": "\\bsubclass(?:es)?\\b",
+      "tr": {
+        "zh-Hans": ["专精"],
+        "zh-Hant": ["專精"]
+      },
+      "from": {
+        "zh-Hans": "ui/windows:WndClass.mastery",
+        "zh-Hant": "ui/windows:WndClass.mastery"
+      }
+    },
+    {
+      "en": "class armor",
+      "category": "机制用词",
+      "note": "用护甲工具箱改成的职业专用护甲。游戏里 Armor kit 的说明把它叫 epic armor",
+      "pattern": "\\bclass\\s+armor\\b",
+      "tr": {
+        "zh-Hans": ["职业护甲"],
+        "zh-Hant": ["職業護甲"]
+      },
+      "from": {
+        "zh-Hans": "自译",
+        "zh-Hant": "自译"
+      }
+    },
+    {
+      "en": "class ability",
+      "category": "机制用词",
+      "note": "职业护甲带的主动技能。英文里的 class armor ability、armor ability 是同一样东西",
+      "pattern": "\\b(?:class|armor)\\s+abilit(?:y|ies)\\b",
+      "tr": {
+        "zh-Hans": ["护甲技能", "职业技能"],
+        "zh-Hant": ["護甲技能", "職業技能"]
+      },
+      "from": {
+        "zh-Hans": "自译",
+        "zh-Hant": "自译"
+      }
+    },
+    {
+      "en": "mastery badge",
+      "category": "机制用词",
+      "note": "说明一个职业已经拿到过精通之书的记录；wiki 在徽章页解释它。和精通之书用同一个词根",
+      "pattern": "\\bmastery\\s+badges?\\b",
+      "tr": {
+        "zh-Hans": ["精通徽章"],
+        "zh-Hant": ["精通徽章"]
+      },
+      "from": {
+        "zh-Hans": "自译",
+        "zh-Hant": "自译"
+      }
+    },
+    {
+      "en": "tier",
+      "category": "机制用词",
+      "note": "武器和护甲的阶，1 到 5 或 6；tiered badge（分几级的徽章）是另一个意思",
+      "pattern": "\\btiers?\\b",
+      "tr": {
+        "zh-Hans": ["阶"],
+        "zh-Hant": ["階"]
+      },
+      "from": {
+        "zh-Hans": "logic/items/weapon/melee:MeleeWeapon.intro.plain",
+        "zh-Hant": "logic/items/weapon/melee:MeleeWeapon.intro.plain"
+      }
+    },
+    {
+      "en": "melee weapon",
+      "category": "机制用词",
+      "note": "拿在手里近身打的武器；melee attack 用同一个词根",
+      "pattern": "\\bmelee\\s+weapons?\\b",
+      "tr": {
+        "zh-Hans": ["近战武器", "近战"],
+        "zh-Hant": ["近戰武器", "近戰"]
+      },
+      "from": {
+        "zh-Hans": "logic/items/weapon/melee:MeleeWeapon.intro.plain",
+        "zh-Hant": "logic/items/weapon/melee:MeleeWeapon.intro.plain"
+      }
+    },
+    {
+      "en": "thrown weapon",
+      "category": "机制用词",
+      "note": "扔出去用的武器（飞镖、回旋镖这些）。英文里的 thrown hits、throws 用同一个词根",
+      "pattern": "\\bthrown[- ]weapons?\\b",
+      "tr": {
+        "zh-Hans": ["投掷武器", "投掷"],
+        "zh-Hant": ["投擲武器", "投擲"]
+      },
+      "from": {
+        "zh-Hans": "自译",
+        "zh-Hant": "自译"
+      }
+    },
+    {
+      "en": "hero",
+      "category": "机制用词",
+      "note": "玩家控制的人物；wiki 的正文多半写 you，说规则时才写 the hero",
+      "pattern": "\\bhero(?:es)?\\b",
+      "tr": {
+        "zh-Hans": ["英雄"],
+        "zh-Hant": ["英雄"],
+        "ja": ["ヒーロー"],
+        "ko": ["영웅"],
+        "ru": ["Герой"],
+        "de": ["Held"],
+        "fr": ["Héros"],
+        "es": ["Héroe"],
+        "pt-BR": ["Herói"],
+        "it": ["Eroe"],
+        "nl": ["Held"],
+        "pl": ["Bohater"],
+        "uk": ["Герой"],
+        "tr": ["Kahraman"],
+        "el": ["Ήρωας"],
+        "hu": ["Hős"],
+        "id": ["Pahlawan"],
+        "ms": ["Adiwira"],
+        "vi": ["Nhân vật"],
+        "cs": ["Hrdina"],
+        "sv": ["Hjälte"],
+        "be": ["Герой"],
+        "eo": ["Heroo"],
+        "ar": ["البطل"],
+        "he": ["גיבור"]
+      },
+      "from": {
+        "zh-Hans": "ui/hud:StatusPane.hero",
+        "zh-Hant": "ui/hud:StatusPane.hero",
+        "ja": "ui/hud:StatusPane.hero",
+        "ko": "ui/hud:StatusPane.hero",
+        "ru": "ui/hud:StatusPane.hero",
+        "de": "ui/hud:StatusPane.hero",
+        "fr": "ui/hud:StatusPane.hero",
+        "es": "ui/hud:StatusPane.hero",
+        "pt-BR": "ui/hud:StatusPane.hero",
+        "it": "ui/hud:StatusPane.hero",
+        "nl": "ui/hud:StatusPane.hero",
+        "pl": "ui/hud:StatusPane.hero",
+        "uk": "ui/hud:StatusPane.hero",
+        "tr": "ui/hud:StatusPane.hero",
+        "el": "ui/hud:StatusPane.hero",
+        "hu": "ui/hud:StatusPane.hero",
+        "id": "ui/hud:StatusPane.hero",
+        "ms": "ui/hud:StatusPane.hero",
+        "vi": "ui/hud:StatusPane.hero",
+        "cs": "ui/hud:StatusPane.hero",
+        "sv": "ui/hud:StatusPane.hero",
+        "be": "ui/hud:StatusPane.hero",
+        "eo": "ui/hud:StatusPane.hero",
+        "ar": "ui/hud:StatusPane.hero",
+        "he": "ui/hud:StatusPane.hero"
+      }
+    },
+    {
+      "en": "enemy",
+      "category": "机制用词",
+      "note": "和你为敌的怪物；英文里的 foe 是同一个意思",
+      "pattern": "\\benem(?:y|ies)\\b",
+      "tr": {
+        "zh-Hans": ["敌人", "敌"],
+        "zh-Hant": ["敵人", "敵"]
+      },
+      "from": {
+        "zh-Hans": "content:Badge.monstersSlain1",
+        "zh-Hant": "content:Badge.monstersSlain1"
+      }
+    },
+    {
+      "en": "character",
+      "category": "机制用词",
+      "note": "规则里指英雄、怪物和中立人物中的任何一个，英文里的 creature 多半也是这个意思。用作 wiki 页面名 Characters 时只指任务人物和商人这些；语言里分得开就用两个词，见“character (page)”",
+      "pattern": "(?<!^)\\bcharacters?\\b(?!\\s+class)|^characters\\b(?=\\s+\\w)",
+      "tr": {
+        "zh-Hans": ["角色", "人物"],
+        "zh-Hant": ["角色", "人物"]
+      },
+      "from": {
+        "zh-Hans": "自译",
+        "zh-Hant": "自译"
+      }
+    },
+    {
+      "en": "character (page)",
+      "category": "机制用词",
+      "note": "wiki 页面名 Characters：任务人物、商人、老鼠王、蜜蜂和镜像",
+      "pattern": "^characters(?=:|$)",
+      "tr": {
+        "zh-Hans": ["角色"],
+        "zh-Hant": ["角色"]
+      },
+      "from": {
+        "zh-Hans": "自译",
+        "zh-Hant": "自译"
+      }
+    },
+    {
+      "en": "quest",
+      "category": "机制用词",
+      "note": "角色交给你做的事。英文里的 task、job、request 指的是同一件事",
+      "pattern": "\\bquests?\\b",
+      "tr": {
+        "zh-Hans": ["任务"],
+        "zh-Hant": ["任務"]
+      },
+      "from": {
+        "zh-Hans": "自译",
+        "zh-Hant": "自译"
+      },
+      "except": [
+        {
+          "lang": "*",
+          "where": "logic/actors/mobs/npcs:Wandmaker.farewell",
+          "reason": "泛指冒险，不是任务"
+        }
+      ]
+    },
+    {
+      "en": "quest giver",
+      "category": "机制用词",
+      "note": "给任务的四个角色：鬼魂、老杖匠、铁匠、小恶魔",
+      "pattern": "\\bquest\\s+givers?\\b",
+      "tr": {
+        "zh-Hans": ["任务角色", "给任务的"],
+        "zh-Hant": ["任務角色", "給任務的"]
+      },
+      "from": {
+        "zh-Hans": "自译",
+        "zh-Hant": "自译"
+      }
+    },
+    {
+      "en": "reward",
+      "category": "机制用词",
+      "note": "完成任务或献祭得到的东西",
+      "pattern": "\\brewards?\\b",
+      "tr": {
+        "zh-Hans": ["奖励"],
+        "zh-Hant": ["獎賞"]
+      },
+      "from": {
+        "zh-Hans": "logic/actors/mobs/npcs:Imp.message",
+        "zh-Hant": "logic/actors/mobs/npcs:Imp.golems1"
+      }
+    },
+    {
+      "en": "reforge",
+      "category": "机制用词",
+      "note": "用掉一件装备让另一件升一级：铁匠做的，或战士的短剑",
+      "pattern": "\\breforg\\w*",
+      "tr": {
+        "zh-Hans": ["重铸"],
+        "zh-Hant": ["重鑄"]
+      },
+      "from": {
+        "zh-Hans": "ui:ActionLabel.reforge",
+        "zh-Hant": "ui:ActionLabel.reforge"
+      }
+    },
+    {
+      "en": "merge",
+      "category": "机制用词",
+      "note": "两根同种法杖合成一根；铁匠那里只用 reforge",
+      "pattern": "\\bmerg(?:e|es|ed)\\b",
+      "tr": {
+        "zh-Hans": ["合并"],
+        "zh-Hant": ["合併"]
+      },
+      "from": {
+        "zh-Hans": "ui:ActionLabel.merge",
+        "zh-Hant": "ui:ActionLabel.merge"
+      }
+    },
+    {
+      "en": "disenchant",
+      "category": "机制用词",
+      "note": "用掉一根法杖让另一根升一级；和去掉附魔（lose the enchantment）不是一回事",
+      "pattern": "\\bdisenchant\\w*",
+      "tr": {
+        "zh-Hans": ["分解"],
+        "zh-Hant": ["解除附魔", "解除"]
+      },
+      "from": {
+        "zh-Hans": "ui:ActionLabel.disenchant",
+        "zh-Hant": "ui:ActionLabel.disenchant"
+      }
+    },
+    {
+      "en": "zap",
+      "category": "机制用词",
+      "note": "使用法杖。英文里的 use a wand 是同一件事；怪物的 zap 是放闪电",
+      "pattern": "\\bzap(?:s|ped|ping)?\\b",
+      "tr": {
+        "zh-Hans": ["施放", "释放"],
+        "zh-Hant": ["施放", "釋放"]
+      },
+      "from": {
+        "zh-Hans": "logic/items/wands:Wand.prompt",
+        "zh-Hant": "logic/items/wands:Wand.prompt"
+      }
+    },
+    {
+      "en": "bolt",
+      "category": "机制用词",
+      "note": "法杖放出的、沿直线飞的那一发",
+      "pattern": "(?<!\\b(?:shadow|lightning)\\s+)\\bbolts?\\b",
+      "tr": {
+        "zh-Hans": ["飞弹"],
+        "zh-Hant": ["飛彈"]
+      },
+      "from": {
+        "zh-Hans": "自译",
+        "zh-Hant": "自译"
+      }
+    },
+    {
+      "en": "magic attack",
+      "category": "机制用词",
+      "note": "怪物的远程魔法攻击，护甲不减伤",
+      "pattern": "\\bmagic\\s+attacks?\\b",
+      "tr": {
+        "zh-Hans": ["魔法攻击"],
+        "zh-Hant": ["魔法攻擊"]
+      },
+      "from": {
+        "zh-Hans": "自译",
+        "zh-Hant": "自译"
+      }
+    },
+    {
+      "en": "drop",
+      "category": "机制用词",
+      "note": "怪物死后掉出来的东西。英文里的 loot、monster drops 是同一样东西；Drops in the vial 是露珠的滴数，drop something 是把东西放下，都不是它",
+      "pattern": "^drops$|^dropped\\s+by$|\\bmonster\\s+drops\\b|\\bloot\\b(?!\\s+and\\b)",
+      "tr": {
+        "zh-Hans": ["掉落", "掉"],
+        "zh-Hant": ["掉落", "掉"]
+      },
+      "from": {
+        "zh-Hans": "自译",
+        "zh-Hant": "自译"
+      }
+    },
+    {
+      "en": "search",
+      "category": "机制用词",
+      "note": "英雄主动搜索周围。wiki 页首的按名字搜索（Search by name）是另一回事，但多数语言用同一个词",
+      "pattern": "\\bsearch(?:es|ing)?\\b(?!\\s+(?:by|could|engine))",
+      "tr": {
+        "zh-Hans": ["搜索", "寻找", "搜寻", "找"],
+        "zh-Hant": ["搜尋", "搜索", "找"],
+        "ja": ["探索"],
+        "ko": ["탐색"],
+        "ru": ["поиск"],
+        "de": ["suchen"],
+        "fr": ["fouiller"],
+        "es": ["buscar"],
+        "pt-BR": ["procurar"],
+        "it": ["Cerca"],
+        "nl": ["Zoek"],
+        "pl": ["Szukaj"],
+        "uk": ["Шукати"],
+        "tr": ["Ara"],
+        "el": ["Αναζήτηση"],
+        "hu": ["Keresés"],
+        "id": ["Cari"],
+        "ms": ["Cari"],
+        "vi": ["Tìm kiếm"],
+        "cs": ["Hledat"],
+        "sv": ["Sök"],
+        "be": ["Пошук"],
+        "eo": ["Priserĉi"],
+        "ar": ["بحث"],
+        "he": ["חיפוש"]
+      },
+      "from": {
+        "zh-Hans": "ui/hud:Toolbar.search",
+        "zh-Hant": "ui/hud:Toolbar.search",
+        "ja": "ui/hud:Toolbar.search",
+        "ko": "ui/hud:Toolbar.search",
+        "ru": "ui/hud:Toolbar.search",
+        "de": "ui/hud:Toolbar.search",
+        "fr": "ui/hud:Toolbar.search",
+        "es": "ui/hud:Toolbar.search",
+        "pt-BR": "ui/hud:Toolbar.search",
+        "it": "ui/hud:Toolbar.search",
+        "nl": "ui/hud:Toolbar.search",
+        "pl": "ui/hud:Toolbar.search",
+        "uk": "ui/hud:Toolbar.search",
+        "tr": "ui/hud:Toolbar.search",
+        "el": "ui/hud:Toolbar.search",
+        "hu": "ui/hud:Toolbar.search",
+        "id": "ui/hud:Toolbar.search",
+        "ms": "ui/hud:Toolbar.search",
+        "vi": "ui/hud:Toolbar.search",
+        "cs": "ui/hud:Toolbar.search",
+        "sv": "ui/hud:Toolbar.search",
+        "be": "ui/hud:Toolbar.search",
+        "eo": "ui/hud:Toolbar.search",
+        "ar": "ui/hud:Toolbar.search",
+        "he": "ui/hud:Toolbar.search"
+      }
+    },
+    {
+      "en": "rest",
+      "category": "机制用词",
+      "note": "按住等待按钮休息；the rest（其余的）不是它",
+      "pattern": "\\bresting\\b|\\bto\\s+rest\\b",
+      "tr": {
+        "zh-Hans": ["休息"],
+        "zh-Hant": ["休息"]
+      },
+      "from": {
+        "zh-Hans": "自译",
+        "zh-Hant": "自译"
+      }
+    },
+    {
+      "en": "view distance",
+      "category": "机制用词",
+      "note": "看得见多远。英文里的 sight、you see at least … tiles 说的是同一件事",
+      "pattern": "\\bview\\s+distance\\b",
+      "tr": {
+        "zh-Hans": ["视野半径", "视野"],
+        "zh-Hant": ["視野半徑", "視野"]
+      },
+      "from": {
+        "zh-Hans": "自译",
+        "zh-Hant": "自译"
+      }
+    },
+    {
+      "en": "maximum health",
+      "category": "机制用词",
+      "note": "生命的上限",
+      "pattern": "\\bmax(?:imum)?\\s+health\\b",
+      "tr": {
+        "zh-Hans": ["生命上限"],
+        "zh-Hant": ["生命上限"]
+      },
+      "from": {
+        "zh-Hans": "自译",
+        "zh-Hant": "自译"
+      }
+    },
+    {
+      "en": "regeneration",
+      "category": "机制用词",
+      "note": "不挨饿时慢慢恢复生命",
+      "pattern": "\\bregenerat\\w*",
+      "tr": {
+        "zh-Hans": ["自然恢复", "再生", "恢复"],
+        "zh-Hant": ["自然恢復", "再生", "恢復"]
+      },
+      "from": {
+        "zh-Hans": "自译",
+        "zh-Hant": "自译"
+      }
+    },
+    {
+      "en": "movement speed",
+      "category": "机制用词",
+      "note": "走一格要多少时间",
+      "pattern": "\\bmove(?:ment)?\\s+speed\\b",
+      "tr": {
+        "zh-Hans": ["移动速度"],
+        "zh-Hant": ["移動速度"]
+      },
+      "from": {
+        "zh-Hans": "logic/items/armor:Armor.encumberedWorn",
+        "zh-Hant": "logic/items/armor:Armor.encumberedWorn"
+      }
+    },
+    {
+      "en": "balance",
+      "category": "机制用词",
+      "note": "用 weightstone 把武器改得更快或更准，两样选一样",
+      "pattern": "\\bbalanc(?:e|es|ed)\\b",
+      "tr": {
+        "zh-Hans": ["打磨", "磨制"],
+        "zh-Hant": ["打磨"]
+      },
+      "from": {
+        "zh-Hans": "logic/items/weapon/melee:MeleeWeapon.balancedSpeed",
+        "zh-Hant": "logic/items/weapon/melee:MeleeWeapon.balancedSpeed"
+      }
+    },
+    {
+      "en": "sacrifice",
+      "category": "机制用词",
+      "note": "在祭火上献祭生物",
+      "pattern": "\\bsacrific(?:e|es|ed|ing)\\b",
+      "tr": {
+        "zh-Hans": ["献祭", "祭品"],
+        "zh-Hant": ["獻祭", "祭品"]
+      },
+      "from": {
+        "zh-Hans": "logic/actors/blobs:Marked.name",
+        "zh-Hant": "logic/actors/blobs:Marked.name"
+      }
+    },
+    {
+      "en": "enraged",
+      "category": "机制用词",
+      "note": "豺狼暴徒生命低时进入的状态。和狂战士的 Fury、怪物身上的 Blinded with rage 是三样东西，译法要分得开",
+      "pattern": "\\benrag(?:e|ed|es|ing)\\b",
+      "tr": {
+        "zh-Hans": ["激怒"],
+        "zh-Hant": ["激怒"],
+        "ja": ["激怒"],
+        "ko": ["분노"],
+        "ru": ["в ярости"],
+        "de": ["rasend"],
+        "fr": ["enragé"],
+        "es": ["enfurecido"],
+        "pt-BR": ["Enfurecido"],
+        "it": ["furia"],
+        "nl": ["woedend"],
+        "pl": ["wściekły"],
+        "uk": ["лють"],
+        "tr": ["çılgına döndü"],
+        "el": ["εξαγρίωση"],
+        "hu": ["feldühített"],
+        "id": ["marah"],
+        "ms": ["berang"],
+        "vi": ["nổi giận"],
+        "cs": ["zuří"],
+        "sv": ["rasande"],
+        "be": ["у лютасці"],
+        "eo": ["kolera"],
+        "ar": ["غضب"],
+        "he": ["זועם"]
+      },
+      "from": {
+        "zh-Hans": "logic/actors/mobs:Brute.enragedStatus",
+        "zh-Hant": "logic/actors/mobs:Brute.enragedStatus",
+        "ja": "logic/actors/mobs:Brute.enragedStatus",
+        "ko": "logic/actors/mobs:Brute.enragedStatus",
+        "ru": "logic/actors/mobs:Brute.enragedStatus",
+        "de": "logic/actors/mobs:Brute.enragedStatus",
+        "fr": "logic/actors/mobs:Brute.enragedStatus",
+        "es": "logic/actors/mobs:Brute.enragedStatus",
+        "pt-BR": "logic/actors/mobs:Brute.enragedStatus",
+        "it": "logic/actors/mobs:Brute.enragedStatus",
+        "nl": "logic/actors/mobs:Brute.enragedStatus",
+        "pl": "logic/actors/mobs:Brute.enragedStatus",
+        "uk": "logic/actors/mobs:Brute.enragedStatus",
+        "tr": "logic/actors/mobs:Brute.enragedStatus",
+        "el": "logic/actors/mobs:Brute.enragedStatus",
+        "hu": "logic/actors/mobs:Brute.enragedStatus",
+        "id": "logic/actors/mobs:Brute.enragedStatus",
+        "ms": "logic/actors/mobs:Brute.enragedStatus",
+        "vi": "logic/actors/mobs:Brute.enragedStatus",
+        "cs": "logic/actors/mobs:Brute.enragedStatus",
+        "sv": "logic/actors/mobs:Brute.enragedStatus",
+        "be": "logic/actors/mobs:Brute.enragedStatus",
+        "eo": "logic/actors/mobs:Brute.enragedStatus",
+        "ar": "logic/actors/mobs:Brute.enragedStatus",
+        "he": "logic/actors/mobs:Brute.enragedStatus"
+      }
+    },
+    {
+      "en": "alchemy",
+      "category": "机制用词",
+      "note": "把种子放进炼金锅煮成药剂",
+      "pattern": "\\balchemy\\b",
+      "tr": {
+        "zh-Hans": ["炼金"],
+        "zh-Hant": ["煉藥"]
+      },
+      "from": {
+        "zh-Hans": "logic/levels:Level.alchemyName",
+        "zh-Hant": "logic/levels:Level.alchemyName"
+      }
+    },
+    {
+      "en": "run",
+      "category": "机制用词",
+      "note": "从开局到死亡或通关的一局。英文里的 game（every game、one per game）是同一样东西",
+      "pattern": "\\bwhole\\s+run\\b|\\b(?:every|per)\\s+run\\b",
+      "tr": {
+        "zh-Hans": ["一局", "局"],
+        "zh-Hant": ["一局", "局"]
+      },
+      "from": {
+        "zh-Hans": "自译",
+        "zh-Hant": "自译"
+      }
+    },
+    {
+      "en": "poison",
+      "category": "状态",
+      "note": "名词：中毒造成的伤害。状态栏上的名字见 Poisoned，词根相同",
+      "pattern": "(?<!\\bof\\s)\\bpoison\\b(?!\\s+dart)",
+      "tr": {
+        "zh-Hans": ["中毒", "毒"],
+        "zh-Hant": ["中毒", "毒"]
+      },
+      "from": {
+        "zh-Hans": "content:Badge.deathFromPoison",
+        "zh-Hant": "content:Badge.deathFromPoison"
+      }
+    },
+    {
+      "en": "paralysis",
+      "category": "状态",
+      "note": "名词和动词。状态栏上的名字见 Paralysed，词根相同",
+      "pattern": "\\bparaly[sz](?:is|e|es)\\b",
+      "tr": {
+        "zh-Hans": ["麻痹"],
+        "zh-Hant": ["麻痺"]
+      },
+      "from": {
+        "zh-Hans": "logic/items/weapon/missiles:CurareDart.info",
+        "zh-Hant": "logic/items/weapon/missiles:CurareDart.info"
+      }
+    },
+    {
+      "en": "toxic gas",
+      "category": "环境效果",
+      "note": "毒气；和 Potion of Toxic Gas 用同一个词",
+      "tr": {
+        "zh-Hans": ["毒气"],
+        "zh-Hant": ["毒氣"]
+      },
+      "from": {
+        "zh-Hans": "logic/levels:Level.toxicTrapName",
+        "zh-Hant": "logic/levels:Level.toxicTrapName"
+      }
+    },
+    {
+      "en": "paralytic gas",
+      "category": "环境效果",
+      "note": "麻痹气体；和 Potion of Paralytic Gas 用同一个词",
+      "tr": {
+        "zh-Hans": ["麻痹气体"],
+        "zh-Hant": ["麻痺氣體"]
+      },
+      "from": {
+        "zh-Hans": "logic/actors/blobs:ParalyticGas.tileDesc",
+        "zh-Hant": "logic/actors/blobs:ParalyticGas.tileDesc"
+      }
+    },
+    {
+      "en": "confusion gas",
+      "category": "环境效果",
+      "note": "让人眩晕的气体",
+      "tr": {
+        "zh-Hans": ["致眩气体"],
+        "zh-Hant": ["致眩氣體"]
+      },
+      "from": {
+        "zh-Hans": "logic/actors/blobs:ConfusionGas.tileDesc",
+        "zh-Hant": "logic/actors/blobs:ConfusionGas.tileDesc"
+      }
+    },
+    {
+      "en": "spider web",
+      "category": "环境效果",
+      "note": "洞穴蜘蛛留下的网；游戏里只叫 web",
+      "pattern": "\\b(?:spider\\s+)?webs?\\b(?!\\s+edition)",
+      "tr": {
+        "zh-Hans": ["蛛网", "蜘蛛网", "网"],
+        "zh-Hant": ["蜘蛛網", "網"]
+      },
+      "from": {
+        "zh-Hans": "logic/actors/blobs:Web.tileDesc",
+        "zh-Hant": "logic/actors/blobs:Web.tileDesc"
+      }
+    },
+    {
+      "en": "sacrificial fire",
+      "category": "环境效果",
+      "note": "献祭室里的火",
+      "tr": {
+        "zh-Hans": ["祭火"],
+        "zh-Hant": ["祭火"]
+      },
+      "from": {
+        "zh-Hans": "logic/actors/blobs:SacrificialFire.tileDesc",
+        "zh-Hant": "logic/actors/blobs:SacrificialFire.tileDesc"
+      }
+    },
+    {
+      "en": "sewers",
+      "category": "区域和房间",
+      "note": "第一个区域，第 1 到 5 层",
+      "tr": {
+        "zh-Hans": ["下水道"],
+        "zh-Hant": ["下水道"]
+      },
+      "from": {
+        "zh-Hans": "logic/actors/mobs:Rat.desc",
+        "zh-Hant": "logic/actors/mobs:Rat.desc"
+      }
+    },
+    {
+      "en": "prison",
+      "category": "区域和房间",
+      "note": "第二个区域，第 6 到 10 层",
+      "tr": {
+        "zh-Hans": ["监狱"],
+        "zh-Hant": ["監獄"]
+      },
+      "from": {
+        "zh-Hans": "content:WndStory.prison",
+        "zh-Hant": "content:WndStory.prison"
+      }
+    },
+    {
+      "en": "caves",
+      "category": "区域和房间",
+      "note": "第三个区域，第 11 到 15 层",
+      "tr": {
+        "zh-Hans": ["洞穴"],
+        "zh-Hant": ["洞穴"]
+      },
+      "from": {
+        "zh-Hans": "content:WndStory.caves",
+        "zh-Hant": "content:WndStory.caves"
+      }
+    },
+    {
+      "en": "dwarven city",
+      "category": "区域和房间",
+      "note": "第四个区域，第 16 到 20 层。游戏的故事里叫 Dwarven Metropolis",
+      "pattern": "\\bdwarven\\s+(?:city|metropolis)\\b",
+      "tr": {
+        "zh-Hans": ["矮人都市"],
+        "zh-Hant": ["矮人都市"]
+      },
+      "from": {
+        "zh-Hans": "content:WndStory.metropolis",
+        "zh-Hant": "content:WndStory.metropolis"
+      }
+    },
+    {
+      "en": "demon halls",
+      "category": "区域和房间",
+      "note": "第五个区域，第 21 层以下",
+      "pattern": "\\bdemon\\s+halls\\b",
+      "tr": {
+        "zh-Hans": ["恶魔大厅"],
+        "zh-Hant": ["惡魔大廳"]
+      },
+      "from": {
+        "zh-Hans": "content:WndStory.halls",
+        "zh-Hant": "content:WndStory.halls"
+      }
+    },
+    {
+      "en": "special room",
+      "category": "区域和房间",
+      "note": "有特定内容的房间，wiki 的房间页列的就是它们",
+      "pattern": "\\bspecial\\s+rooms?\\b",
+      "tr": {
+        "zh-Hans": ["特殊房间"],
+        "zh-Hant": ["特殊房間"]
+      },
+      "from": {
+        "zh-Hans": "自译",
+        "zh-Hant": "自译"
+      }
+    },
+    {
+      "en": "shop",
+      "category": "区域和房间",
+      "note": "商店；地牢里店主的那个房间",
+      "pattern": "\\bshops?\\b",
+      "tr": {
+        "zh-Hans": ["商店"],
+        "zh-Hant": ["商店"]
+      },
+      "from": {
+        "zh-Hans": "logic/levels/features:Sign.tip4",
+        "zh-Hant": "logic/levels/features:Sign.tip4"
+      }
+    },
+    {
+      "en": "blacksmith",
+      "category": "区域和房间",
+      "note": "作房间名时是铁匠铺；作人物时是 troll blacksmith 的简称",
+      "sentences": false,
+      "tr": {
+        "zh-Hans": ["铁匠铺"],
+        "zh-Hant": ["鐵匠鋪"]
+      },
+      "from": {
+        "zh-Hans": "自译",
+        "zh-Hant": "自译"
+      }
+    },
+    {
+      "en": "treasury",
+      "category": "区域和房间",
+      "note": "放金币和箱子的上锁房间",
+      "pattern": "\\btreasur(?:y|ies)\\b",
+      "tr": {
+        "zh-Hans": ["宝库"],
+        "zh-Hant": ["寶庫"]
+      },
+      "from": {
+        "zh-Hans": "自译",
+        "zh-Hant": "自译"
+      }
+    },
+    {
+      "en": "armory",
+      "category": "区域和房间",
+      "note": "放武器和护甲的上锁房间",
+      "pattern": "\\barmor(?:y|ies)\\b",
+      "tr": {
+        "zh-Hans": ["军械库"],
+        "zh-Hant": ["軍械庫"]
+      },
+      "from": {
+        "zh-Hans": "自译",
+        "zh-Hant": "自译"
+      }
+    },
+    {
+      "en": "library",
+      "category": "区域和房间",
+      "note": "放卷轴的上锁房间",
+      "pattern": "\\blibrar(?:y|ies)\\b",
+      "tr": {
+        "zh-Hans": ["图书馆"],
+        "zh-Hant": ["圖書館"]
+      },
+      "from": {
+        "zh-Hans": "logic/levels:PrisonLevel.bookshelfDesc",
+        "zh-Hant": "logic/levels:PrisonLevel.bookshelfDesc"
+      },
+      "except": [
+        {
+          "lang": "*",
+          "where": "ui/windows:WndLicenses.libraries",
+          "reason": "软件用的程序库"
+        }
+      ]
+    },
+    {
+      "en": "laboratory",
+      "category": "区域和房间",
+      "note": "有炼金锅和药剂的上锁房间",
+      "pattern": "\\blaborator(?:y|ies)\\b",
+      "tr": {
+        "zh-Hans": ["实验室"],
+        "zh-Hant": ["實驗室"]
+      },
+      "from": {
+        "zh-Hans": "自译",
+        "zh-Hant": "自译"
+      }
+    },
+    {
+      "en": "vault",
+      "category": "区域和房间",
+      "note": "只放一根法杖或一枚戒指的上锁房间，奖品在基座或锁着的箱子里",
+      "tr": {
+        "zh-Hans": ["珍品室"],
+        "zh-Hant": ["珍品室"]
+      },
+      "from": {
+        "zh-Hans": "自译",
+        "zh-Hant": "自译"
+      },
+      "except": [
+        {
+          "lang": "*",
+          "where": "logic/actors/mobs:Piranha.desc",
+          "reason": "泛指藏宝的地方，不是房间名"
+        }
+      ]
+    },
+    {
+      "en": "trap room",
+      "category": "区域和房间",
+      "note": "用陷阱或深渊挡着奖品的房间",
+      "tr": {
+        "zh-Hans": ["陷阱房"],
+        "zh-Hant": ["陷阱房"]
+      },
+      "from": {
+        "zh-Hans": "自译",
+        "zh-Hant": "自译"
+      }
+    },
+    {
+      "en": "storage",
+      "category": "区域和房间",
+      "note": "堆着各种物品、用木障封门的房间",
+      "pattern": "^storage$|\\bstorage\\s+rooms?\\b",
+      "tr": {
+        "zh-Hans": ["储藏室"],
+        "zh-Hant": ["儲藏室"]
+      },
+      "from": {
+        "zh-Hans": "自译",
+        "zh-Hant": "自译"
+      }
+    },
+    {
+      "en": "magic well",
+      "category": "区域和房间",
+      "note": "有魔法水的井，三种水见下面三条",
+      "tr": {
+        "zh-Hans": ["魔法井"],
+        "zh-Hant": ["魔法井"]
+      },
+      "from": {
+        "zh-Hans": "自译",
+        "zh-Hant": "自译"
+      }
+    },
+    {
+      "en": "garden",
+      "category": "区域和房间",
+      "note": "长满高草的房间。游戏的日志里有这个名字",
+      "tr": {
+        "zh-Hans": ["静谧花圃"],
+        "zh-Hant": ["靜謐花圃"],
+        "ja": ["庭園"],
+        "ko": ["정원"],
+        "ru": ["сад"],
+        "de": ["Garten"],
+        "fr": ["jardin"],
+        "es": ["jardín"],
+        "pt-BR": ["jardim"],
+        "it": ["Giardino"],
+        "nl": ["Tuin"],
+        "pl": ["Ogród"],
+        "uk": ["Сад"],
+        "tr": ["Bahçe"],
+        "el": ["Κήπος"],
+        "hu": ["Kert"],
+        "id": ["Taman"],
+        "ms": ["Taman"],
+        "vi": ["Vườn"],
+        "cs": ["Zahrada"],
+        "sv": ["Trädgård"],
+        "be": ["сад"],
+        "eo": ["ĝardeno"],
+        "ar": ["حديقة"],
+        "he": ["גן"]
+      },
+      "from": {
+        "zh-Hans": "logic:Journal.garden",
+        "zh-Hant": "logic:Journal.garden",
+        "ja": "logic:Journal.garden",
+        "ko": "logic:Journal.garden",
+        "ru": "logic:Journal.garden",
+        "de": "logic:Journal.garden",
+        "fr": "logic:Journal.garden",
+        "es": "logic:Journal.garden",
+        "pt-BR": "logic:Journal.garden",
+        "it": "logic:Journal.garden",
+        "nl": "logic:Journal.garden",
+        "pl": "logic:Journal.garden",
+        "uk": "logic:Journal.garden",
+        "tr": "logic:Journal.garden",
+        "el": "logic:Journal.garden",
+        "hu": "logic:Journal.garden",
+        "id": "logic:Journal.garden",
+        "ms": "logic:Journal.garden",
+        "vi": "logic:Journal.garden",
+        "cs": "logic:Journal.garden",
+        "sv": "logic:Journal.garden",
+        "be": "logic:Journal.garden",
+        "eo": "logic:Journal.garden",
+        "ar": "logic:Journal.garden",
+        "he": "logic:Journal.garden"
+      },
+      "except": [
+        {
+          "lang": "*",
+          "where": "logic/actors/blobs:Foliage.tileDesc",
+          "reason": "说明里泛指花园，不是房间名"
+        }
+      ]
+    },
+    {
+      "en": "crypt",
+      "category": "区域和房间",
+      "note": "放着一座坟墓的上锁房间",
+      "tr": {
+        "zh-Hans": ["墓室"],
+        "zh-Hant": ["墓室"]
+      },
+      "from": {
+        "zh-Hans": "自译",
+        "zh-Hant": "自译"
+      }
+    },
+    {
+      "en": "statue room",
+      "category": "区域和房间",
+      "note": "有一排雕像、其中一个会动的房间",
+      "tr": {
+        "zh-Hans": ["雕像房"],
+        "zh-Hant": ["雕像房"]
+      },
+      "from": {
+        "zh-Hans": "自译",
+        "zh-Hant": "自译"
+      }
+    },
+    {
+      "en": "pool",
+      "category": "区域和房间",
+      "note": "灌满水、养着食人鱼的房间",
+      "tr": {
+        "zh-Hans": ["水池房", "水池"],
+        "zh-Hant": ["水池房", "水池"]
+      },
+      "from": {
+        "zh-Hans": "自译",
+        "zh-Hant": "自译"
+      }
+    },
+    {
+      "en": "rat king's room",
+      "category": "区域和房间",
+      "note": "老鼠王待的隐藏房间",
+      "tr": {
+        "zh-Hans": ["鼠王房"],
+        "zh-Hant": ["鼠王房"]
+      },
+      "from": {
+        "zh-Hans": "自译",
+        "zh-Hant": "自译"
+      }
+    },
+    {
+      "en": "weak floor",
+      "category": "区域和房间",
+      "note": "一半是深渊、踩上去会塌的房间",
+      "tr": {
+        "zh-Hans": ["脆弱地板"],
+        "zh-Hant": ["脆弱地板"]
+      },
+      "from": {
+        "zh-Hans": "自译",
+        "zh-Hant": "自译"
+      }
+    },
+    {
+      "en": "pit",
+      "category": "区域和房间",
+      "note": "从上一层掉下来落到的上锁房间，要拿遗骸里的钥匙出去",
+      "pattern": "^pit$|\\bpit\\s+rooms?\\b",
+      "tr": {
+        "zh-Hans": ["坑底房"],
+        "zh-Hant": ["坑底房"]
+      },
+      "from": {
+        "zh-Hans": "自译",
+        "zh-Hant": "自译"
+      }
+    },
+    {
+      "en": "altar",
+      "category": "区域和房间",
+      "note": "有祭火的房间。游戏的日志里叫 Sacrificial chamber，两处用同一个名字",
+      "pattern": "\\baltars?\\b|\\bsacrificial\\s+chamber\\b",
+      "tr": {
+        "zh-Hans": ["献祭室"],
+        "zh-Hant": ["獻祭室"],
+        "ja": ["生贄の間"],
+        "ko": ["제물의 방"],
+        "ru": ["Жертвенный зал"],
+        "de": ["Opferkammer"],
+        "fr": ["Chambre sacrificielle"],
+        "es": ["Cámara de sacrificios"],
+        "pt-BR": ["Câmara de sacrifício"],
+        "it": ["Camera sacrificale"],
+        "nl": ["Offerkamer"],
+        "pl": ["Komnata ofiarna"],
+        "uk": ["Жертовна зала"],
+        "tr": ["Kurban odası"],
+        "el": ["Αίθουσα θυσιών"],
+        "hu": ["Áldozati kamra"],
+        "id": ["Ruang persembahan"],
+        "ms": ["Bilik korban"],
+        "vi": ["Phòng hiến tế"],
+        "cs": ["Obětní komnata"],
+        "sv": ["Offerkammare"],
+        "be": ["ахвярная зала"],
+        "eo": ["ofera ĉambro"],
+        "ar": ["حجرة القرابين"],
+        "he": ["חדר ההקרבה"]
+      },
+      "from": {
+        "zh-Hans": "logic:Journal.sacrificialFire",
+        "zh-Hant": "logic:Journal.sacrificialFire",
+        "ja": "logic:Journal.sacrificialFire",
+        "ko": "logic:Journal.sacrificialFire",
+        "ru": "logic:Journal.sacrificialFire",
+        "de": "logic:Journal.sacrificialFire",
+        "fr": "logic:Journal.sacrificialFire",
+        "es": "logic:Journal.sacrificialFire",
+        "pt-BR": "logic:Journal.sacrificialFire",
+        "it": "logic:Journal.sacrificialFire",
+        "nl": "logic:Journal.sacrificialFire",
+        "pl": "logic:Journal.sacrificialFire",
+        "uk": "logic:Journal.sacrificialFire",
+        "tr": "logic:Journal.sacrificialFire",
+        "el": "logic:Journal.sacrificialFire",
+        "hu": "logic:Journal.sacrificialFire",
+        "id": "logic:Journal.sacrificialFire",
+        "ms": "logic:Journal.sacrificialFire",
+        "vi": "logic:Journal.sacrificialFire",
+        "cs": "logic:Journal.sacrificialFire",
+        "sv": "logic:Journal.sacrificialFire",
+        "be": "logic:Journal.sacrificialFire",
+        "eo": "logic:Journal.sacrificialFire",
+        "ar": "logic:Journal.sacrificialFire",
+        "he": "logic:Journal.sacrificialFire"
+      }
+    },
+    {
+      "en": "well of health",
+      "category": "区域和房间",
+      "note": "三种魔法井之一",
+      "tr": {
+        "zh-Hans": ["生命之泉"],
+        "zh-Hant": ["生命之泉"],
+        "ja": ["回復の泉"],
+        "ko": ["체력의 우물"],
+        "ru": ["источник здоровья"],
+        "de": ["Brunnen der Gesundheit"],
+        "fr": ["puits de santé"],
+        "es": ["pozo de vida"],
+        "pt-BR": ["poço de saúde"],
+        "it": ["Pozzo della salute"],
+        "nl": ["Put van Gezondheid"],
+        "pl": ["Studnia zdrowia"],
+        "uk": ["Колодязь здоров'я"],
+        "tr": ["Sağlık kuyusu"],
+        "el": ["Πηγάδι της ζωής"],
+        "hu": ["Gyógykút"],
+        "id": ["Sumur Kesehatan"],
+        "ms": ["Perigi Kesihatan"],
+        "vi": ["Giếng sinh lực"],
+        "cs": ["Studna zdraví"],
+        "sv": ["Hälsobrunn"],
+        "be": ["калодзеж здароўя"],
+        "eo": ["puto de sano"],
+        "ar": ["بئر الصحة"],
+        "he": ["באר הבריאות"]
+      },
+      "from": {
+        "zh-Hans": "logic:Journal.wellOfHealth",
+        "zh-Hant": "logic:Journal.wellOfHealth",
+        "ja": "logic:Journal.wellOfHealth",
+        "ko": "logic:Journal.wellOfHealth",
+        "ru": "logic:Journal.wellOfHealth",
+        "de": "logic:Journal.wellOfHealth",
+        "fr": "logic:Journal.wellOfHealth",
+        "es": "logic:Journal.wellOfHealth",
+        "pt-BR": "logic:Journal.wellOfHealth",
+        "it": "logic:Journal.wellOfHealth",
+        "nl": "logic:Journal.wellOfHealth",
+        "pl": "logic:Journal.wellOfHealth",
+        "uk": "logic:Journal.wellOfHealth",
+        "tr": "logic:Journal.wellOfHealth",
+        "el": "logic:Journal.wellOfHealth",
+        "hu": "logic:Journal.wellOfHealth",
+        "id": "logic:Journal.wellOfHealth",
+        "ms": "logic:Journal.wellOfHealth",
+        "vi": "logic:Journal.wellOfHealth",
+        "cs": "logic:Journal.wellOfHealth",
+        "sv": "logic:Journal.wellOfHealth",
+        "be": "logic:Journal.wellOfHealth",
+        "eo": "logic:Journal.wellOfHealth",
+        "ar": "logic:Journal.wellOfHealth",
+        "he": "logic:Journal.wellOfHealth"
+      }
+    },
+    {
+      "en": "well of awareness",
+      "category": "区域和房间",
+      "note": "三种魔法井之一",
+      "tr": {
+        "zh-Hans": ["觉察之泉"],
+        "zh-Hant": ["覺察之泉"],
+        "ja": ["知覚の泉"],
+        "ko": ["지식의 우물"],
+        "ru": ["источник мудрости"],
+        "de": ["Brunnen der Wahrnehmung"],
+        "fr": ["puits de connaissance"],
+        "es": ["pozo del conocimiento"],
+        "pt-BR": ["poço da percepção"],
+        "it": ["Pozzo della consapevolezza"],
+        "nl": ["Put van Bewustzijn"],
+        "pl": ["Studnia świadomości"],
+        "uk": ["Колодязь знань"],
+        "tr": ["Farkındalık kuyusu"],
+        "el": ["Πηγάδι της επίγνωσης"],
+        "hu": ["Éberség kútja"],
+        "id": ["Sumur Pengetahuan"],
+        "ms": ["Perigi Kesedaran"],
+        "vi": ["Giếng nhận thức"],
+        "cs": ["Studna vědění"],
+        "sv": ["Insiktens brunn"],
+        "be": ["калодзеж усведамлення"],
+        "eo": ["puto de scio"],
+        "ar": ["بئر الوعي"],
+        "he": ["באר המודעות"]
+      },
+      "from": {
+        "zh-Hans": "logic:Journal.wellOfAwareness",
+        "zh-Hant": "logic:Journal.wellOfAwareness",
+        "ja": "logic:Journal.wellOfAwareness",
+        "ko": "logic:Journal.wellOfAwareness",
+        "ru": "logic:Journal.wellOfAwareness",
+        "de": "logic:Journal.wellOfAwareness",
+        "fr": "logic:Journal.wellOfAwareness",
+        "es": "logic:Journal.wellOfAwareness",
+        "pt-BR": "logic:Journal.wellOfAwareness",
+        "it": "logic:Journal.wellOfAwareness",
+        "nl": "logic:Journal.wellOfAwareness",
+        "pl": "logic:Journal.wellOfAwareness",
+        "uk": "logic:Journal.wellOfAwareness",
+        "tr": "logic:Journal.wellOfAwareness",
+        "el": "logic:Journal.wellOfAwareness",
+        "hu": "logic:Journal.wellOfAwareness",
+        "id": "logic:Journal.wellOfAwareness",
+        "ms": "logic:Journal.wellOfAwareness",
+        "vi": "logic:Journal.wellOfAwareness",
+        "cs": "logic:Journal.wellOfAwareness",
+        "sv": "logic:Journal.wellOfAwareness",
+        "be": "logic:Journal.wellOfAwareness",
+        "eo": "logic:Journal.wellOfAwareness",
+        "ar": "logic:Journal.wellOfAwareness",
+        "he": "logic:Journal.wellOfAwareness"
+      }
+    },
+    {
+      "en": "well of transmutation",
+      "category": "区域和房间",
+      "note": "三种魔法井之一",
+      "tr": {
+        "zh-Hans": ["蜕变之泉"],
+        "zh-Hant": ["嬗化之井"],
+        "ja": ["変異の井戸"],
+        "ko": ["변환의 우물"],
+        "ru": ["Источник Трансмутации"],
+        "de": ["Brunnen der Verwandlung"],
+        "fr": ["Puits de transmutation"],
+        "es": ["Pozo de la Transmutación"],
+        "pt-BR": ["poço de transmutação"],
+        "it": ["Pozzo della trasmutazione"],
+        "nl": ["Put van Transmutatie"],
+        "pl": ["Studnia transmutacji"],
+        "uk": ["Колодязь трансмутації"],
+        "tr": ["Dönüşüm kuyusu"],
+        "el": ["Πηγάδι μεταστοιχείωσης"],
+        "hu": ["Átalakulás kútja"],
+        "id": ["Sumur Transmutasi"],
+        "ms": ["Perigi Transmutasi"],
+        "vi": ["Giếng chuyển hóa"],
+        "cs": ["Studna proměny"],
+        "sv": ["Förvandlingens brunn"],
+        "be": ["калодзеж ператварэння"],
+        "eo": ["puto de transformo"],
+        "ar": ["بئر التحويل"],
+        "he": ["באר ההמרה"]
+      },
+      "from": {
+        "zh-Hans": "logic:Journal.wellOfTransmutation",
+        "zh-Hant": "logic:Journal.wellOfTransmutation",
+        "ja": "logic:Journal.wellOfTransmutation",
+        "ko": "logic:Journal.wellOfTransmutation",
+        "ru": "logic:Journal.wellOfTransmutation",
+        "de": "logic:Journal.wellOfTransmutation",
+        "fr": "logic:Journal.wellOfTransmutation",
+        "es": "logic:Journal.wellOfTransmutation",
+        "pt-BR": "logic:Journal.wellOfTransmutation",
+        "it": "logic:Journal.wellOfTransmutation",
+        "nl": "logic:Journal.wellOfTransmutation",
+        "pl": "logic:Journal.wellOfTransmutation",
+        "uk": "logic:Journal.wellOfTransmutation",
+        "tr": "logic:Journal.wellOfTransmutation",
+        "el": "logic:Journal.wellOfTransmutation",
+        "hu": "logic:Journal.wellOfTransmutation",
+        "id": "logic:Journal.wellOfTransmutation",
+        "ms": "logic:Journal.wellOfTransmutation",
+        "vi": "logic:Journal.wellOfTransmutation",
+        "cs": "logic:Journal.wellOfTransmutation",
+        "sv": "logic:Journal.wellOfTransmutation",
+        "be": "logic:Journal.wellOfTransmutation",
+        "eo": "logic:Journal.wellOfTransmutation",
+        "ar": "logic:Journal.wellOfTransmutation",
+        "he": "logic:Journal.wellOfTransmutation"
+      }
+    },
+    {
+      "en": "hidden door",
+      "category": "区域和房间",
+      "note": "要搜索才看得见的门。英文里的 secret door 是同一样东西",
+      "pattern": "\\b(?:hidden|secret)\\s+doors?\\b",
+      "tr": {
+        "zh-Hans": ["隐藏门", "隐藏的门"],
+        "zh-Hant": ["隱藏門", "隱藏的門"]
+      },
+      "from": {
+        "zh-Hans": "logic/levels/features:Sign.tip2",
+        "zh-Hant": "logic/levels/features:Sign.tip2"
+      }
+    },
+    {
+      "en": "chest",
+      "category": "容器",
+      "note": "普通的箱子",
+      "tr": {
+        "zh-Hans": ["宝箱"],
+        "zh-Hant": ["寶箱"],
+        "ja": ["宝箱"],
+        "ko": ["보물 상자"],
+        "ru": ["Сундук"],
+        "de": ["Truhe"],
+        "fr": ["Coffre"],
+        "es": ["Cofre"],
+        "pt-BR": ["Baú"],
+        "it": ["Forziere"],
+        "nl": ["Kist"],
+        "pl": ["Skrzynia"],
+        "uk": ["Скриня"],
+        "tr": ["Sandık"],
+        "el": ["Σεντούκι"],
+        "hu": ["Láda"],
+        "id": ["Peti"],
+        "ms": ["Peti"],
+        "vi": ["Rương"],
+        "cs": ["Truhla"],
+        "sv": ["Kista"],
+        "be": ["Куфар"],
+        "eo": ["Kofro"],
+        "ar": ["صندوق"],
+        "he": ["תיבה"]
+      },
+      "from": {
+        "zh-Hans": "logic/queries:describeCell.chest",
+        "zh-Hant": "logic/queries:describeCell.chest",
+        "ja": "logic/queries:describeCell.chest",
+        "ko": "logic/queries:describeCell.chest",
+        "ru": "logic/queries:describeCell.chest",
+        "de": "logic/queries:describeCell.chest",
+        "fr": "logic/queries:describeCell.chest",
+        "es": "logic/queries:describeCell.chest",
+        "pt-BR": "logic/queries:describeCell.chest",
+        "it": "logic/queries:describeCell.chest",
+        "nl": "logic/queries:describeCell.chest",
+        "pl": "logic/queries:describeCell.chest",
+        "uk": "logic/queries:describeCell.chest",
+        "tr": "logic/queries:describeCell.chest",
+        "el": "logic/queries:describeCell.chest",
+        "hu": "logic/queries:describeCell.chest",
+        "id": "logic/queries:describeCell.chest",
+        "ms": "logic/queries:describeCell.chest",
+        "vi": "logic/queries:describeCell.chest",
+        "cs": "logic/queries:describeCell.chest",
+        "sv": "logic/queries:describeCell.chest",
+        "be": "logic/queries:describeCell.chest",
+        "eo": "logic/queries:describeCell.chest",
+        "ar": "logic/queries:describeCell.chest",
+        "he": "logic/queries:describeCell.chest"
+      }
+    },
+    {
+      "en": "locked chest",
+      "category": "容器",
+      "note": "要金钥匙的箱子",
+      "tr": {
+        "zh-Hans": ["上锁的宝箱"],
+        "zh-Hant": ["上鎖的寶箱"],
+        "ja": ["鍵がかかった宝箱"],
+        "ko": ["잠긴 보물 상자"],
+        "ru": ["Запертый сундук"],
+        "de": ["Verschlossene Truhe"],
+        "fr": ["Coffre fermé à clé"],
+        "es": ["Cofre cerrado con llave"],
+        "pt-BR": ["Baú trancado"],
+        "it": ["Forziere chiuso a chiave"],
+        "nl": ["Afgesloten kist"],
+        "pl": ["Zamknięta skrzynia"],
+        "uk": ["Замкнена скриня"],
+        "tr": ["Kilitli sandık"],
+        "el": ["Κλειδωμένο σεντούκι"],
+        "hu": ["Lezárt láda"],
+        "id": ["Peti terkunci"],
+        "ms": ["Peti berkunci"],
+        "vi": ["Rương bị khóa"],
+        "cs": ["Zamčená truhla"],
+        "sv": ["Låst kista"],
+        "be": ["Замкнёны куфар"],
+        "eo": ["Ŝlosita kofro"],
+        "ar": ["صندوق مغلق"],
+        "he": ["תיבה נעולה"]
+      },
+      "from": {
+        "zh-Hans": "logic/queries:describeCell.lockedChest",
+        "zh-Hant": "logic/queries:describeCell.lockedChest",
+        "ja": "logic/queries:describeCell.lockedChest",
+        "ko": "logic/queries:describeCell.lockedChest",
+        "ru": "logic/queries:describeCell.lockedChest",
+        "de": "logic/queries:describeCell.lockedChest",
+        "fr": "logic/queries:describeCell.lockedChest",
+        "es": "logic/queries:describeCell.lockedChest",
+        "pt-BR": "logic/queries:describeCell.lockedChest",
+        "it": "logic/queries:describeCell.lockedChest",
+        "nl": "logic/queries:describeCell.lockedChest",
+        "pl": "logic/queries:describeCell.lockedChest",
+        "uk": "logic/queries:describeCell.lockedChest",
+        "tr": "logic/queries:describeCell.lockedChest",
+        "el": "logic/queries:describeCell.lockedChest",
+        "hu": "logic/queries:describeCell.lockedChest",
+        "id": "logic/queries:describeCell.lockedChest",
+        "ms": "logic/queries:describeCell.lockedChest",
+        "vi": "logic/queries:describeCell.lockedChest",
+        "cs": "logic/queries:describeCell.lockedChest",
+        "sv": "logic/queries:describeCell.lockedChest",
+        "be": "logic/queries:describeCell.lockedChest",
+        "eo": "logic/queries:describeCell.lockedChest",
+        "ar": "logic/queries:describeCell.lockedChest",
+        "he": "logic/queries:describeCell.lockedChest"
+      }
+    },
+    {
+      "en": "crystal chest",
+      "category": "容器",
+      "note": "看得见里面、要金钥匙的箱子",
+      "tr": {
+        "zh-Hans": ["水晶宝箱"],
+        "zh-Hant": ["水晶寶箱"],
+        "ja": ["水晶の宝箱"],
+        "ko": ["수정 상자"],
+        "ru": ["Хрустальный сундук"],
+        "de": ["Kristalltruhe"],
+        "fr": ["Coffre en cristal"],
+        "es": ["Cofre de cristal"],
+        "pt-BR": ["Baú de cristal"],
+        "it": ["Forziere di cristallo"],
+        "nl": ["Kristallen kist"],
+        "pl": ["Kryształowa skrzynia"],
+        "uk": ["Кришталева скриня"],
+        "tr": ["Kristal sandık"],
+        "el": ["Κρυστάλλινο σεντούκι"],
+        "hu": ["Kristályláda"],
+        "id": ["Peti kristal"],
+        "ms": ["Peti kristal"],
+        "vi": ["Rương pha lê"],
+        "cs": ["Krystalová truhla"],
+        "sv": ["Kristallkista"],
+        "be": ["Крыштальны куфар"],
+        "eo": ["Kristala kofro"],
+        "ar": ["صندوق كريستالي"],
+        "he": ["תיבת בדולח"]
+      },
+      "from": {
+        "zh-Hans": "logic/queries:describeCell.crystalChest",
+        "zh-Hant": "logic/queries:describeCell.crystalChest",
+        "ja": "logic/queries:describeCell.crystalChest",
+        "ko": "logic/queries:describeCell.crystalChest",
+        "ru": "logic/queries:describeCell.crystalChest",
+        "de": "logic/queries:describeCell.crystalChest",
+        "fr": "logic/queries:describeCell.crystalChest",
+        "es": "logic/queries:describeCell.crystalChest",
+        "pt-BR": "logic/queries:describeCell.crystalChest",
+        "it": "logic/queries:describeCell.crystalChest",
+        "nl": "logic/queries:describeCell.crystalChest",
+        "pl": "logic/queries:describeCell.crystalChest",
+        "uk": "logic/queries:describeCell.crystalChest",
+        "tr": "logic/queries:describeCell.crystalChest",
+        "el": "logic/queries:describeCell.crystalChest",
+        "hu": "logic/queries:describeCell.crystalChest",
+        "id": "logic/queries:describeCell.crystalChest",
+        "ms": "logic/queries:describeCell.crystalChest",
+        "vi": "logic/queries:describeCell.crystalChest",
+        "cs": "logic/queries:describeCell.crystalChest",
+        "sv": "logic/queries:describeCell.crystalChest",
+        "be": "logic/queries:describeCell.crystalChest",
+        "eo": "logic/queries:describeCell.crystalChest",
+        "ar": "logic/queries:describeCell.crystalChest",
+        "he": "logic/queries:describeCell.crystalChest"
+      }
+    },
+    {
+      "en": "tomb",
+      "category": "容器",
+      "note": "墓室里的坟墓，打开会冒出怨灵；英文里的 tombstone、grave 是同一样东西",
+      "pattern": "\\btomb(?:s|stones?)?\\b",
+      "tr": {
+        "zh-Hans": ["坟墓", "墓"],
+        "zh-Hant": ["墳墓", "墓"],
+        "ja": ["墓"],
+        "ko": ["무덤"],
+        "ru": ["Могила"],
+        "de": ["Grabmal"],
+        "fr": ["Tombe"],
+        "es": ["Tumba"],
+        "pt-BR": ["Tumba"],
+        "it": ["Lapide"],
+        "nl": ["Graftombe"],
+        "pl": ["Grób"],
+        "uk": ["Гробниця"],
+        "tr": ["Mezar"],
+        "el": ["Τάφος"],
+        "hu": ["Sír"],
+        "id": ["Kuburan"],
+        "ms": ["Makam"],
+        "vi": ["Mộ"],
+        "cs": ["Hrobka"],
+        "sv": ["Grav"],
+        "be": ["Магіла"],
+        "eo": ["Tombo"],
+        "ar": ["قبر"],
+        "he": ["קבר"]
+      },
+      "from": {
+        "zh-Hans": "logic/queries:describeCell.tomb",
+        "zh-Hant": "logic/queries:describeCell.tomb",
+        "ja": "logic/queries:describeCell.tomb",
+        "ko": "logic/queries:describeCell.tomb",
+        "ru": "logic/queries:describeCell.tomb",
+        "de": "logic/queries:describeCell.tomb",
+        "fr": "logic/queries:describeCell.tomb",
+        "es": "logic/queries:describeCell.tomb",
+        "pt-BR": "logic/queries:describeCell.tomb",
+        "it": "logic/queries:describeCell.tomb",
+        "nl": "logic/queries:describeCell.tomb",
+        "pl": "logic/queries:describeCell.tomb",
+        "uk": "logic/queries:describeCell.tomb",
+        "tr": "logic/queries:describeCell.tomb",
+        "el": "logic/queries:describeCell.tomb",
+        "hu": "logic/queries:describeCell.tomb",
+        "id": "logic/queries:describeCell.tomb",
+        "ms": "logic/queries:describeCell.tomb",
+        "vi": "logic/queries:describeCell.tomb",
+        "cs": "logic/queries:describeCell.tomb",
+        "sv": "logic/queries:describeCell.tomb",
+        "be": "logic/queries:describeCell.tomb",
+        "eo": "logic/queries:describeCell.tomb",
+        "ar": "logic/queries:describeCell.tomb",
+        "he": "logic/queries:describeCell.tomb"
+      }
+    },
+    {
+      "en": "remains",
+      "category": "容器",
+      "note": "地上的一堆骨头，里面可能有东西；英文里的 skeletal remains、pile of bones 是同一样东西。和怪物 skeleton 分开",
+      "pattern": "\\bskeletal\\s+remains\\b|^remains$|\\b(?:the|of|in|opening|opens?|searching|chests,|tombs)\\s+remains\\b(?!\\s+(?:after|on))|\\bremains\\s+(?:hold|that\\s+hold|of\\s+a)\\b",
+      "tr": {
+        "zh-Hans": ["遗骸"],
+        "zh-Hant": ["遺骸"],
+        "ja": ["骸骨となった遺体"],
+        "ko": ["해골 잔해"],
+        "ru": ["Куча костей"],
+        "de": ["Gebeine"],
+        "fr": ["Ossements"],
+        "es": ["Restos de huesos"],
+        "pt-BR": ["Restos de esqueleto"],
+        "it": ["Resti scheletrici"],
+        "nl": ["Skeletresten"],
+        "pl": ["Szczątki szkieletu"],
+        "uk": ["Кості"],
+        "tr": ["İskelet kalıntıları"],
+        "el": ["Σκελετικά λείψανα"],
+        "hu": ["Csontmaradványok"],
+        "id": ["Kerangka mayat"],
+        "ms": ["Tulang manusia"],
+        "vi": ["Hài cốt"],
+        "cs": ["Kosterní pozůstatky"],
+        "sv": ["Skelettdelar"],
+        "be": ["Куча костак"],
+        "eo": ["Skeletaj restaĵoj"],
+        "ar": ["بقايا هيكليّة"],
+        "he": ["שרידי שלד"]
+      },
+      "from": {
+        "zh-Hans": "logic/queries:describeCell.skeleton",
+        "zh-Hant": "logic/queries:describeCell.skeleton",
+        "ja": "logic/queries:describeCell.skeleton",
+        "ko": "logic/queries:describeCell.skeleton",
+        "ru": "logic/queries:describeCell.skeleton",
+        "de": "logic/queries:describeCell.skeleton",
+        "fr": "logic/queries:describeCell.skeleton",
+        "es": "logic/queries:describeCell.skeleton",
+        "pt-BR": "logic/queries:describeCell.skeleton",
+        "it": "logic/queries:describeCell.skeleton",
+        "nl": "logic/queries:describeCell.skeleton",
+        "pl": "logic/queries:describeCell.skeleton",
+        "uk": "logic/queries:describeCell.skeleton",
+        "tr": "logic/queries:describeCell.skeleton",
+        "el": "logic/queries:describeCell.skeleton",
+        "hu": "logic/queries:describeCell.skeleton",
+        "id": "logic/queries:describeCell.skeleton",
+        "ms": "logic/queries:describeCell.skeleton",
+        "vi": "logic/queries:describeCell.skeleton",
+        "cs": "logic/queries:describeCell.skeleton",
+        "sv": "logic/queries:describeCell.skeleton",
+        "be": "logic/queries:describeCell.skeleton",
+        "eo": "logic/queries:describeCell.skeleton",
+        "ar": "logic/queries:describeCell.skeleton",
+        "he": "logic/queries:describeCell.skeleton"
+      }
+    },
+    {
+      "en": "bag",
+      "category": "容器",
+      "note": "背包里的小袋子：种子袋、卷轴筒、法杖套、钥匙环的统称；背包（backpack）另有一条",
+      "pattern": "\\bbags?\\b",
+      "tr": {
+        "zh-Hans": ["袋子", "袋"],
+        "zh-Hant": ["袋子", "袋"]
+      },
+      "from": {
+        "zh-Hans": "自译",
+        "zh-Hant": "自译"
+      }
+    },
+    {
+      "en": "shadow bolt",
+      "category": "敌人的招式",
+      "note": "矮人术士的远程攻击",
+      "tr": {
+        "zh-Hans": ["暗影箭"],
+        "zh-Hant": ["暗影箭"]
+      },
+      "from": {
+        "zh-Hans": "logic/actors/mobs:Warlock.shadowBolt",
+        "zh-Hant": "logic/actors/mobs:Warlock.shadowBolt"
+      }
+    },
+    {
+      "en": "deathgaze",
+      "category": "敌人的招式",
+      "note": "邪眼的攻击。英文里的 gaze、beam 是同一样东西",
+      "tr": {
+        "zh-Hans": ["死亡凝视"],
+        "zh-Hant": ["死亡凝視"]
+      },
+      "from": {
+        "zh-Hans": "logic/actors/mobs:Eye.deathgaze",
+        "zh-Hant": "logic/actors/mobs:Eye.deathgaze"
+      }
+    },
+    {
+      "en": "molten earth",
+      "category": "职业技能",
+      "note": "法师职业护甲的技能",
+      "tr": {
+        "zh-Hans": ["熔岩之怒"],
+        "zh-Hant": ["熔融之土"]
+      },
+      "from": {
+        "zh-Hans": "ui:ActionLabel.moltenEarth",
+        "zh-Hant": "ui:ActionLabel.moltenEarth"
+      }
+    },
+    {
+      "en": "smoke bomb",
+      "category": "职业技能",
+      "note": "盗贼职业护甲的技能",
+      "tr": {
+        "zh-Hans": ["烟幕爆炸"],
+        "zh-Hant": ["煙霧爆彈"]
+      },
+      "from": {
+        "zh-Hans": "ui:ActionLabel.smokeBomb",
+        "zh-Hant": "ui:ActionLabel.smokeBomb"
+      }
+    },
+    {
+      "en": "toolbar",
+      "category": "界面用词",
+      "note": "屏幕底部的一排按钮",
+      "tr": {
+        "zh-Hans": ["工具栏"],
+        "zh-Hant": ["工具列"],
+        "ja": ["ツールバー"],
+        "ko": ["도구 모음"],
+        "ru": ["Панель инструментов"],
+        "de": ["Werkzeugleiste"],
+        "fr": ["Barre d'outils"],
+        "es": ["Barra de herramientas"],
+        "pt-BR": ["Barra de ferramentas"],
+        "it": ["Barra degli strumenti"],
+        "nl": ["Werkbalk"],
+        "pl": ["Pasek narzędzi"],
+        "uk": ["Панель інструментів"],
+        "tr": ["Araç çubuğu"],
+        "el": ["Γραμμή εργαλείων"],
+        "hu": ["Eszköztár"],
+        "id": ["Bilah alat"],
+        "ms": ["Bar alat"],
+        "vi": ["Thanh công cụ"],
+        "cs": ["Panel nástrojů"],
+        "sv": ["Verktygsfält"],
+        "be": ["Панэль інструментаў"],
+        "eo": ["Ilobreto"],
+        "ar": ["شريط الأدوات"],
+        "he": ["סרגל כלים"]
+      },
+      "from": {
+        "zh-Hans": "ui/hud:Toolbar.label",
+        "zh-Hant": "ui/hud:Toolbar.label",
+        "ja": "ui/hud:Toolbar.label",
+        "ko": "ui/hud:Toolbar.label",
+        "ru": "ui/hud:Toolbar.label",
+        "de": "ui/hud:Toolbar.label",
+        "fr": "ui/hud:Toolbar.label",
+        "es": "ui/hud:Toolbar.label",
+        "pt-BR": "ui/hud:Toolbar.label",
+        "it": "ui/hud:Toolbar.label",
+        "nl": "ui/hud:Toolbar.label",
+        "pl": "ui/hud:Toolbar.label",
+        "uk": "ui/hud:Toolbar.label",
+        "tr": "ui/hud:Toolbar.label",
+        "el": "ui/hud:Toolbar.label",
+        "hu": "ui/hud:Toolbar.label",
+        "id": "ui/hud:Toolbar.label",
+        "ms": "ui/hud:Toolbar.label",
+        "vi": "ui/hud:Toolbar.label",
+        "cs": "ui/hud:Toolbar.label",
+        "sv": "ui/hud:Toolbar.label",
+        "be": "ui/hud:Toolbar.label",
+        "eo": "ui/hud:Toolbar.label",
+        "ar": "ui/hud:Toolbar.label",
+        "he": "ui/hud:Toolbar.label"
+      }
+    },
+    {
+      "en": "quickslot",
+      "category": "界面用词",
+      "note": "快捷栏：能放一件物品、点一下就用。英文也写 quick slot",
+      "pattern": "\\bquick\\s?slots?\\b",
+      "tr": {
+        "zh-Hans": ["快捷栏"],
+        "zh-Hant": ["快捷欄"]
+      },
+      "from": {
+        "zh-Hans": "ui/hud:QuickSlot.empty",
+        "zh-Hant": "ui/windows:WndSettings.quickslot"
+      }
+    },
+    {
+      "en": "inventory",
+      "category": "界面用词",
+      "note": "工具栏上打开背包的按钮，读屏软件念的名称；wiki 的英文写 Backpack，见 backpack",
+      "sentences": false,
+      "tr": {
+        "zh-Hans": ["打开背包"],
+        "zh-Hant": ["打開背包"],
+        "ja": ["荷物"],
+        "ko": ["인벤토리"],
+        "ru": ["Инвентарь"],
+        "de": ["Inventar"],
+        "fr": ["Inventaire"],
+        "es": ["Inventario"],
+        "pt-BR": ["Inventário"],
+        "it": ["Inventario"],
+        "nl": ["Inventaris"],
+        "pl": ["Ekwipunek"],
+        "uk": ["Інвентар"],
+        "tr": ["Envanter"],
+        "el": ["Αντικείμενα"],
+        "hu": ["Hátizsák"],
+        "id": ["Perlengkapan"],
+        "ms": ["Inventori"],
+        "vi": ["Túi đồ"],
+        "cs": ["Inventář"],
+        "sv": ["Packning"],
+        "be": ["Інвентар"],
+        "eo": ["Dorsosako"],
+        "ar": ["الحقيبة"],
+        "he": ["תיק"]
+      },
+      "from": {
+        "zh-Hans": "ui/hud:Toolbar.inventory",
+        "zh-Hant": "ui/hud:Toolbar.inventory",
+        "ja": "ui/hud:Toolbar.inventory",
+        "ko": "ui/hud:Toolbar.inventory",
+        "ru": "ui/hud:Toolbar.inventory",
+        "de": "ui/hud:Toolbar.inventory",
+        "fr": "ui/hud:Toolbar.inventory",
+        "es": "ui/hud:Toolbar.inventory",
+        "pt-BR": "ui/hud:Toolbar.inventory",
+        "it": "ui/hud:Toolbar.inventory",
+        "nl": "ui/hud:Toolbar.inventory",
+        "pl": "ui/hud:Toolbar.inventory",
+        "uk": "ui/hud:Toolbar.inventory",
+        "tr": "ui/hud:Toolbar.inventory",
+        "el": "ui/hud:Toolbar.inventory",
+        "hu": "ui/hud:Toolbar.inventory",
+        "id": "ui/hud:Toolbar.inventory",
+        "ms": "ui/hud:Toolbar.inventory",
+        "vi": "ui/hud:Toolbar.inventory",
+        "cs": "ui/hud:Toolbar.inventory",
+        "sv": "ui/hud:Toolbar.inventory",
+        "be": "ui/hud:Toolbar.inventory",
+        "eo": "ui/hud:Toolbar.inventory",
+        "ar": "ui/hud:Toolbar.inventory",
+        "he": "ui/hud:Toolbar.inventory"
+      }
+    },
+    {
+      "en": "portrait",
+      "category": "界面用词",
+      "note": "状态栏里英雄的头像",
+      "sentences": false,
+      "tr": {
+        "zh-Hans": ["头像"],
+        "zh-Hant": ["頭像"]
+      },
+      "from": {
+        "zh-Hans": "自译",
+        "zh-Hant": "自译"
+      }
+    },
+    {
+      "en": "compass",
+      "category": "界面用词",
+      "note": "指向下楼楼梯的小箭头",
+      "sentences": false,
+      "tr": {
+        "zh-Hans": ["指南针"],
+        "zh-Hant": ["指南針"]
+      },
+      "from": {
+        "zh-Hans": "自译",
+        "zh-Hant": "自译"
+      }
+    },
+    {
+      "en": "status icons",
+      "category": "界面用词",
+      "note": "状态栏上的小图标，每个状态一个",
+      "sentences": false,
+      "tr": {
+        "zh-Hans": ["状态图标"],
+        "zh-Hant": ["狀態圖示"]
+      },
+      "from": {
+        "zh-Hans": "自译",
+        "zh-Hant": "自译"
+      }
+    },
+    {
+      "en": "experience bar",
+      "category": "界面用词",
+      "note": "状态栏上沿的细线",
+      "sentences": false,
+      "tr": {
+        "zh-Hans": ["经验条"],
+        "zh-Hant": ["經驗條"]
+      },
+      "from": {
+        "zh-Hans": "自译",
+        "zh-Hant": "自译"
+      }
+    },
+    {
+      "en": "health bar",
+      "category": "界面用词",
+      "note": "生命条，也指怪物头上的",
+      "pattern": "\\bhealth\\s+bars?\\b",
+      "tr": {
+        "zh-Hans": ["血条"],
+        "zh-Hant": ["血條"]
+      },
+      "from": {
+        "zh-Hans": "自译",
+        "zh-Hant": "自译"
+      }
+    },
+    {
+      "en": "prompt bar",
+      "category": "界面用词",
+      "note": "选一格时出现的那条提示",
+      "pattern": "\\bprompt\\s+bar\\b",
+      "tr": {
+        "zh-Hans": ["提示条"],
+        "zh-Hant": ["提示條"]
+      },
+      "from": {
+        "zh-Hans": "自译",
+        "zh-Hant": "自译"
+      }
+    },
+    {
+      "en": "banner",
+      "category": "界面用词",
+      "note": "屏幕中间出现的大字：打倒首领、游戏结束、得到徽章",
+      "pattern": "\\bbanners?\\b",
+      "tr": {
+        "zh-Hans": ["横幅"],
+        "zh-Hant": ["橫幅"]
+      },
+      "from": {
+        "zh-Hans": "自译",
+        "zh-Hant": "自译"
+      }
+    },
+    {
+      "en": "crosshair",
+      "category": "界面用词",
+      "note": "瞄准时出现的准星",
+      "pattern": "\\bcrosshairs?\\b",
+      "tr": {
+        "zh-Hans": ["准星"],
+        "zh-Hant": ["準星"]
+      },
+      "from": {
+        "zh-Hans": "自译",
+        "zh-Hant": "自译"
+      }
+    },
+    {
+      "en": "message",
+      "category": "界面用词",
+      "note": "左下角的日志里的一行",
+      "pattern": "\\bmessages?\\b",
+      "tr": {
+        "zh-Hans": ["消息"],
+        "zh-Hant": ["訊息"]
+      },
+      "from": {
+        "zh-Hans": "自译",
+        "zh-Hant": "自译"
+      }
+    },
+    {
+      "en": "wait",
+      "category": "界面用词",
+      "note": "按钮：过一回合",
+      "sentences": false,
+      "tr": {
+        "zh-Hans": ["等待"],
+        "zh-Hant": ["等待"],
+        "ja": ["待機"],
+        "ko": ["대기"],
+        "ru": ["Ждать"],
+        "de": ["Warten"],
+        "fr": ["Attendre"],
+        "es": ["Esperar"],
+        "pt-BR": ["Esperar"],
+        "it": ["Attendi"],
+        "nl": ["Wacht"],
+        "pl": ["Czekaj"],
+        "uk": ["Чекати"],
+        "tr": ["Bekle"],
+        "el": ["Αναμονή"],
+        "hu": ["Várakozás"],
+        "id": ["Tunggu"],
+        "ms": ["Tunggu"],
+        "vi": ["Chờ"],
+        "cs": ["Čekat"],
+        "sv": ["Vänta"],
+        "be": ["Чакаць"],
+        "eo": ["Atendi"],
+        "ar": ["انتظار"],
+        "he": ["המתנה"]
+      },
+      "from": {
+        "zh-Hans": "ui/hud:Toolbar.wait",
+        "zh-Hant": "ui/hud:Toolbar.wait",
+        "ja": "ui/hud:Toolbar.wait",
+        "ko": "ui/hud:Toolbar.wait",
+        "ru": "ui/hud:Toolbar.wait",
+        "de": "ui/hud:Toolbar.wait",
+        "fr": "ui/hud:Toolbar.wait",
+        "es": "ui/hud:Toolbar.wait",
+        "pt-BR": "ui/hud:Toolbar.wait",
+        "it": "ui/hud:Toolbar.wait",
+        "nl": "ui/hud:Toolbar.wait",
+        "pl": "ui/hud:Toolbar.wait",
+        "uk": "ui/hud:Toolbar.wait",
+        "tr": "ui/hud:Toolbar.wait",
+        "el": "ui/hud:Toolbar.wait",
+        "hu": "ui/hud:Toolbar.wait",
+        "id": "ui/hud:Toolbar.wait",
+        "ms": "ui/hud:Toolbar.wait",
+        "vi": "ui/hud:Toolbar.wait",
+        "cs": "ui/hud:Toolbar.wait",
+        "sv": "ui/hud:Toolbar.wait",
+        "be": "ui/hud:Toolbar.wait",
+        "eo": "ui/hud:Toolbar.wait",
+        "ar": "ui/hud:Toolbar.wait",
+        "he": "ui/hud:Toolbar.wait"
+      }
+    },
+    {
+      "en": "examine",
+      "category": "界面用词",
+      "note": "按钮：查看一格上有什么",
+      "pattern": "\\bexamin(?:e|ing)\\b",
+      "tr": {
+        "zh-Hans": ["检视"],
+        "zh-Hant": ["檢視"],
+        "ja": ["調べる"],
+        "ko": ["조사"],
+        "ru": ["Исследовать"],
+        "de": ["Untersuchen"],
+        "fr": ["Examiner"],
+        "es": ["Examinar"],
+        "pt-BR": ["Examinar"],
+        "it": ["Esamina"],
+        "nl": ["Onderzoek"],
+        "pl": ["Zbadaj"],
+        "uk": ["Оглянути"],
+        "tr": ["İncele"],
+        "el": ["Εξέταση"],
+        "hu": ["Vizsgálat"],
+        "id": ["Periksa"],
+        "ms": ["Periksa"],
+        "vi": ["Xem xét"],
+        "cs": ["Prozkoumat"],
+        "sv": ["Undersök"],
+        "be": ["Даследаваць"],
+        "eo": ["Ekzameni"],
+        "ar": ["فحص"],
+        "he": ["בדיקה"]
+      },
+      "from": {
+        "zh-Hans": "ui/hud:Toolbar.examine",
+        "zh-Hant": "ui/hud:Toolbar.examine",
+        "ja": "ui/hud:Toolbar.examine",
+        "ko": "ui/hud:Toolbar.examine",
+        "ru": "ui/hud:Toolbar.examine",
+        "de": "ui/hud:Toolbar.examine",
+        "fr": "ui/hud:Toolbar.examine",
+        "es": "ui/hud:Toolbar.examine",
+        "pt-BR": "ui/hud:Toolbar.examine",
+        "it": "ui/hud:Toolbar.examine",
+        "nl": "ui/hud:Toolbar.examine",
+        "pl": "ui/hud:Toolbar.examine",
+        "uk": "ui/hud:Toolbar.examine",
+        "tr": "ui/hud:Toolbar.examine",
+        "el": "ui/hud:Toolbar.examine",
+        "hu": "ui/hud:Toolbar.examine",
+        "id": "ui/hud:Toolbar.examine",
+        "ms": "ui/hud:Toolbar.examine",
+        "vi": "ui/hud:Toolbar.examine",
+        "cs": "ui/hud:Toolbar.examine",
+        "sv": "ui/hud:Toolbar.examine",
+        "be": "ui/hud:Toolbar.examine",
+        "eo": "ui/hud:Toolbar.examine",
+        "ar": "ui/hud:Toolbar.examine",
+        "he": "ui/hud:Toolbar.examine"
+      }
+    },
+    {
+      "en": "resume",
+      "category": "界面用词",
+      "note": "按钮：接着做被打断的事",
+      "sentences": false,
+      "tr": {
+        "zh-Hans": ["继续行动"],
+        "zh-Hant": ["繼續行動"],
+        "ja": ["行動を再開"],
+        "ko": ["계속하기"],
+        "ru": ["Продолжить"],
+        "de": ["Weiter"],
+        "fr": ["Reprendre"],
+        "es": ["Continuar"],
+        "pt-BR": ["Continuar"],
+        "it": ["Riprendi"],
+        "nl": ["Hervat"],
+        "pl": ["Wznów"],
+        "uk": ["Продовжити"],
+        "tr": ["Devam et"],
+        "el": ["Συνέχιση"],
+        "hu": ["Folytatás"],
+        "id": ["Lanjutkan"],
+        "ms": ["Sambung"],
+        "vi": ["Tiếp tục"],
+        "cs": ["Pokračovat"],
+        "sv": ["Återuppta"],
+        "be": ["Працягнуць"],
+        "eo": ["Daŭrigi"],
+        "ar": ["متابعة"],
+        "he": ["המשך"]
+      },
+      "from": {
+        "zh-Hans": "ui/hud:ResumeButton.resume",
+        "zh-Hant": "ui/hud:ResumeButton.resume",
+        "ja": "ui/hud:ResumeButton.resume",
+        "ko": "ui/hud:ResumeButton.resume",
+        "ru": "ui/hud:ResumeButton.resume",
+        "de": "ui/hud:ResumeButton.resume",
+        "fr": "ui/hud:ResumeButton.resume",
+        "es": "ui/hud:ResumeButton.resume",
+        "pt-BR": "ui/hud:ResumeButton.resume",
+        "it": "ui/hud:ResumeButton.resume",
+        "nl": "ui/hud:ResumeButton.resume",
+        "pl": "ui/hud:ResumeButton.resume",
+        "uk": "ui/hud:ResumeButton.resume",
+        "tr": "ui/hud:ResumeButton.resume",
+        "el": "ui/hud:ResumeButton.resume",
+        "hu": "ui/hud:ResumeButton.resume",
+        "id": "ui/hud:ResumeButton.resume",
+        "ms": "ui/hud:ResumeButton.resume",
+        "vi": "ui/hud:ResumeButton.resume",
+        "cs": "ui/hud:ResumeButton.resume",
+        "sv": "ui/hud:ResumeButton.resume",
+        "be": "ui/hud:ResumeButton.resume",
+        "eo": "ui/hud:ResumeButton.resume",
+        "ar": "ui/hud:ResumeButton.resume",
+        "he": "ui/hud:ResumeButton.resume"
+      }
+    },
+    {
+      "en": "attack",
+      "category": "界面用词",
+      "note": "按钮：打旁边的怪物",
+      "sentences": false,
+      "tr": {
+        "zh-Hans": ["攻击"],
+        "zh-Hant": ["攻擊"]
+      },
+      "from": {
+        "zh-Hans": "ui/hud:AttackIndicator.attack",
+        "zh-Hant": "ui/hud:AttackIndicator.attack"
+      }
+    },
+    {
+      "en": "pick up",
+      "category": "界面用词",
+      "note": "按钮：捡起脚下的东西",
+      "sentences": false,
+      "tr": {
+        "zh-Hans": ["拾取"],
+        "zh-Hant": ["拿起"],
+        "ja": ["拾う"],
+        "ko": ["줍기"],
+        "ru": ["Взять"],
+        "de": ["Aufsammeln"],
+        "fr": ["Prendre"],
+        "es": ["Recoger"],
+        "pt-BR": ["Pegar"],
+        "it": ["Raccogli"],
+        "nl": ["Pak op"],
+        "pl": ["Podnieś"],
+        "uk": ["Підняти"],
+        "tr": ["Topla"],
+        "el": ["Μάζεμα"],
+        "hu": ["Felvesz"],
+        "id": ["Ambil"],
+        "ms": ["Ambil"],
+        "vi": ["Nhặt lên"],
+        "cs": ["Sebrat"],
+        "sv": ["Plocka upp"],
+        "be": ["Падабраць"],
+        "eo": ["Kolekti"],
+        "ar": ["التقاط"],
+        "he": ["איסוף"]
+      },
+      "from": {
+        "zh-Hans": "ui/hud:LootIndicator.pickUp",
+        "zh-Hant": "ui/hud:LootIndicator.pickUp",
+        "ja": "ui/hud:LootIndicator.pickUp",
+        "ko": "ui/hud:LootIndicator.pickUp",
+        "ru": "ui/hud:LootIndicator.pickUp",
+        "de": "ui/hud:LootIndicator.pickUp",
+        "fr": "ui/hud:LootIndicator.pickUp",
+        "es": "ui/hud:LootIndicator.pickUp",
+        "pt-BR": "ui/hud:LootIndicator.pickUp",
+        "it": "ui/hud:LootIndicator.pickUp",
+        "nl": "ui/hud:LootIndicator.pickUp",
+        "pl": "ui/hud:LootIndicator.pickUp",
+        "uk": "ui/hud:LootIndicator.pickUp",
+        "tr": "ui/hud:LootIndicator.pickUp",
+        "el": "ui/hud:LootIndicator.pickUp",
+        "hu": "ui/hud:LootIndicator.pickUp",
+        "id": "ui/hud:LootIndicator.pickUp",
+        "ms": "ui/hud:LootIndicator.pickUp",
+        "vi": "ui/hud:LootIndicator.pickUp",
+        "cs": "ui/hud:LootIndicator.pickUp",
+        "sv": "ui/hud:LootIndicator.pickUp",
+        "be": "ui/hud:LootIndicator.pickUp",
+        "eo": "ui/hud:LootIndicator.pickUp",
+        "ar": "ui/hud:LootIndicator.pickUp",
+        "he": "ui/hud:LootIndicator.pickUp"
+      }
+    },
+    {
+      "en": "menu",
+      "category": "界面用词",
+      "note": "游戏菜单",
+      "sentences": false,
+      "tr": {
+        "zh-Hans": ["菜单"],
+        "zh-Hant": ["選單"],
+        "ja": ["メニュー"],
+        "ko": ["메뉴"],
+        "ru": ["Меню"],
+        "de": ["Menü"],
+        "fr": ["Menu"],
+        "es": ["Menú"],
+        "pt-BR": ["Menu"],
+        "it": ["Menu"],
+        "nl": ["Menu"],
+        "pl": ["Menu"],
+        "uk": ["Меню"],
+        "tr": ["Menü"],
+        "el": ["Μενού"],
+        "hu": ["Menü"],
+        "id": ["Menu"],
+        "ms": ["Menu"],
+        "vi": ["Menu"],
+        "cs": ["Menu"],
+        "sv": ["Meny"],
+        "be": ["Меню"],
+        "eo": ["Menuo"],
+        "ar": ["القائمة"],
+        "he": ["תפריט"]
+      },
+      "from": {
+        "zh-Hans": "ui/hud:StatusPane.menu",
+        "zh-Hant": "ui/hud:StatusPane.menu",
+        "ja": "ui/hud:StatusPane.menu",
+        "ko": "ui/hud:StatusPane.menu",
+        "ru": "ui/hud:StatusPane.menu",
+        "de": "ui/hud:StatusPane.menu",
+        "fr": "ui/hud:StatusPane.menu",
+        "es": "ui/hud:StatusPane.menu",
+        "pt-BR": "ui/hud:StatusPane.menu",
+        "it": "ui/hud:StatusPane.menu",
+        "nl": "ui/hud:StatusPane.menu",
+        "pl": "ui/hud:StatusPane.menu",
+        "uk": "ui/hud:StatusPane.menu",
+        "tr": "ui/hud:StatusPane.menu",
+        "el": "ui/hud:StatusPane.menu",
+        "hu": "ui/hud:StatusPane.menu",
+        "id": "ui/hud:StatusPane.menu",
+        "ms": "ui/hud:StatusPane.menu",
+        "vi": "ui/hud:StatusPane.menu",
+        "cs": "ui/hud:StatusPane.menu",
+        "sv": "ui/hud:StatusPane.menu",
+        "be": "ui/hud:StatusPane.menu",
+        "eo": "ui/hud:StatusPane.menu",
+        "ar": "ui/hud:StatusPane.menu",
+        "he": "ui/hud:StatusPane.menu"
+      }
+    },
+    {
+      "en": "settings",
+      "category": "界面用词",
+      "note": "设置窗口",
+      "pattern": "\\bsettings\\b",
+      "tr": {
+        "zh-Hans": ["设置"],
+        "zh-Hant": ["設定"],
+        "ja": ["設定"],
+        "ko": ["설정"],
+        "ru": ["Настройки"],
+        "de": ["Einstellungen"],
+        "fr": ["Réglages"],
+        "es": ["Opciones"],
+        "pt-BR": ["Ajustes"],
+        "it": ["Impostazioni"],
+        "nl": ["Instellingen"],
+        "pl": ["Ustawienia"],
+        "uk": ["Параметри"],
+        "tr": ["Ayarlar"],
+        "el": ["Ρυθμίσεις"],
+        "hu": ["Beállítások"],
+        "id": ["Pengaturan"],
+        "ms": ["Tetapan"],
+        "vi": ["Cài đặt"],
+        "cs": ["Nastavení"],
+        "sv": ["Inställningar"],
+        "be": ["Налады"],
+        "eo": ["Agordoj"],
+        "ar": ["إعدادات"],
+        "he": ["הגדרות"]
+      },
+      "from": {
+        "zh-Hans": "ui/windows:WndSettings.label",
+        "zh-Hant": "ui/windows:WndSettings.label",
+        "ja": "ui/windows:WndSettings.label",
+        "ko": "ui/windows:WndSettings.label",
+        "ru": "ui/windows:WndSettings.label",
+        "de": "ui/windows:WndSettings.label",
+        "fr": "ui/windows:WndSettings.label",
+        "es": "ui/windows:WndSettings.label",
+        "pt-BR": "ui/windows:WndSettings.label",
+        "it": "ui/windows:WndSettings.label",
+        "nl": "ui/windows:WndSettings.label",
+        "pl": "ui/windows:WndSettings.label",
+        "uk": "ui/windows:WndSettings.label",
+        "tr": "ui/windows:WndSettings.label",
+        "el": "ui/windows:WndSettings.label",
+        "hu": "ui/windows:WndSettings.label",
+        "id": "ui/windows:WndSettings.label",
+        "ms": "ui/windows:WndSettings.label",
+        "vi": "ui/windows:WndSettings.label",
+        "cs": "ui/windows:WndSettings.label",
+        "sv": "ui/windows:WndSettings.label",
+        "be": "ui/windows:WndSettings.label",
+        "eo": "ui/windows:WndSettings.label",
+        "ar": "ui/windows:WndSettings.label",
+        "he": "ui/windows:WndSettings.label"
+      },
+      "except": [
+        {
+          "lang": "*",
+          "where": "ui:Failure.webgl2",
+          "reason": "浏览器的设置"
+        }
+      ]
+    },
+    {
+      "en": "rankings",
+      "category": "界面用词",
+      "note": "排行榜",
+      "pattern": "\\brankings\\b",
+      "tr": {
+        "zh-Hans": ["排行榜"],
+        "zh-Hant": ["排行榜"],
+        "ja": ["ランキング"],
+        "ko": ["랭킹"],
+        "ru": ["Рекорды"],
+        "de": ["Rangliste"],
+        "fr": ["Classement"],
+        "es": ["Clasificación"],
+        "pt-BR": ["Classificação"],
+        "it": ["Classifica"],
+        "nl": ["Ranglijst"],
+        "pl": ["Ranking"],
+        "uk": ["Рейтинг"],
+        "tr": ["Sıralama"],
+        "el": ["Κατάταξη"],
+        "hu": ["Ranglista"],
+        "id": ["Peringkat"],
+        "ms": ["Kedudukan"],
+        "vi": ["Xếp hạng"],
+        "cs": ["Žebříček"],
+        "sv": ["Topplista"],
+        "be": ["Рэйтынг"],
+        "eo": ["Ranglisto"],
+        "ar": ["التصنيفات"],
+        "he": ["דירוגים"]
+      },
+      "from": {
+        "zh-Hans": "ui/pages:TitleScene.rankings",
+        "zh-Hant": "ui/pages:TitleScene.rankings",
+        "ja": "ui/pages:TitleScene.rankings",
+        "ko": "ui/pages:TitleScene.rankings",
+        "ru": "ui/pages:TitleScene.rankings",
+        "de": "ui/pages:TitleScene.rankings",
+        "fr": "ui/pages:TitleScene.rankings",
+        "es": "ui/pages:TitleScene.rankings",
+        "pt-BR": "ui/pages:TitleScene.rankings",
+        "it": "ui/pages:TitleScene.rankings",
+        "nl": "ui/pages:TitleScene.rankings",
+        "pl": "ui/pages:TitleScene.rankings",
+        "uk": "ui/pages:TitleScene.rankings",
+        "tr": "ui/pages:TitleScene.rankings",
+        "el": "ui/pages:TitleScene.rankings",
+        "hu": "ui/pages:TitleScene.rankings",
+        "id": "ui/pages:TitleScene.rankings",
+        "ms": "ui/pages:TitleScene.rankings",
+        "vi": "ui/pages:TitleScene.rankings",
+        "cs": "ui/pages:TitleScene.rankings",
+        "sv": "ui/pages:TitleScene.rankings",
+        "be": "ui/pages:TitleScene.rankings",
+        "eo": "ui/pages:TitleScene.rankings",
+        "ar": "ui/pages:TitleScene.rankings",
+        "he": "ui/pages:TitleScene.rankings"
+      }
+    },
+    {
+      "en": "journal",
+      "category": "界面用词",
+      "note": "窗口：记着哪一层有哪些井、花园、任务人物",
+      "pattern": "\\bjournal\\b",
+      "tr": {
+        "zh-Hans": ["日志"],
+        "zh-Hant": ["日誌"],
+        "ja": ["日誌"],
+        "ko": ["일지"],
+        "ru": ["Журнал"],
+        "de": ["Tagebuch"],
+        "fr": ["Journal"],
+        "es": ["Diario"],
+        "pt-BR": ["Diário"],
+        "it": ["Diario"],
+        "nl": ["Dagboek"],
+        "pl": ["Dziennik"],
+        "uk": ["Журнал"],
+        "tr": ["Günlük"],
+        "el": ["Ημερολόγιο"],
+        "hu": ["Napló"],
+        "id": ["Jurnal"],
+        "ms": ["Jurnal"],
+        "vi": ["Sổ tay"],
+        "cs": ["Deník"],
+        "sv": ["Dagbok"],
+        "be": ["Запісы"],
+        "eo": ["Taglibro"],
+        "ar": ["اليوميات"],
+        "he": ["יומן"]
+      },
+      "from": {
+        "zh-Hans": "ui/windows:WndJournal.title",
+        "zh-Hant": "ui/windows:WndJournal.title",
+        "ja": "ui/windows:WndJournal.title",
+        "ko": "ui/windows:WndJournal.title",
+        "ru": "ui/windows:WndJournal.title",
+        "de": "ui/windows:WndJournal.title",
+        "fr": "ui/windows:WndJournal.title",
+        "es": "ui/windows:WndJournal.title",
+        "pt-BR": "ui/windows:WndJournal.title",
+        "it": "ui/windows:WndJournal.title",
+        "nl": "ui/windows:WndJournal.title",
+        "pl": "ui/windows:WndJournal.title",
+        "uk": "ui/windows:WndJournal.title",
+        "tr": "ui/windows:WndJournal.title",
+        "el": "ui/windows:WndJournal.title",
+        "hu": "ui/windows:WndJournal.title",
+        "id": "ui/windows:WndJournal.title",
+        "ms": "ui/windows:WndJournal.title",
+        "vi": "ui/windows:WndJournal.title",
+        "cs": "ui/windows:WndJournal.title",
+        "sv": "ui/windows:WndJournal.title",
+        "be": "ui/windows:WndJournal.title",
+        "eo": "ui/windows:WndJournal.title",
+        "ar": "ui/windows:WndJournal.title",
+        "he": "ui/windows:WndJournal.title"
+      }
+    },
+    {
+      "en": "Catalogus",
+      "category": "界面用词",
+      "note": "窗口：全部药剂和卷轴的图鉴。英文也写 catalogue",
+      "pattern": "\\bcatalog(?:us|ue)\\b",
+      "tr": {
+        "zh-Hans": ["图鉴"],
+        "zh-Hant": ["圖鑑"],
+        "ja": ["図鑑"],
+        "ko": ["도감"],
+        "ru": ["Каталог"],
+        "de": ["Katalog"],
+        "fr": ["Catalogue"],
+        "es": ["Catálogo"],
+        "pt-BR": ["Catálogo"],
+        "it": ["Catalogo"],
+        "nl": ["Catalogus"],
+        "pl": ["Katalog"],
+        "uk": ["Каталог"],
+        "tr": ["Katalog"],
+        "el": ["Κατάλογος"],
+        "hu": ["Katalógus"],
+        "id": ["Katalog"],
+        "ms": ["Katalog"],
+        "vi": ["Danh mục"],
+        "cs": ["Katalog"],
+        "sv": ["Katalog"],
+        "be": ["Каталог"],
+        "eo": ["Katalogo"],
+        "ar": ["دليل الأغراض"],
+        "he": ["קטלוג"]
+      },
+      "from": {
+        "zh-Hans": "ui/windows:WndCatalogus.title",
+        "zh-Hant": "ui/windows:WndCatalogus.title",
+        "ja": "ui/windows:WndCatalogus.title",
+        "ko": "ui/windows:WndCatalogus.title",
+        "ru": "ui/windows:WndCatalogus.title",
+        "de": "ui/windows:WndCatalogus.title",
+        "fr": "ui/windows:WndCatalogus.title",
+        "es": "ui/windows:WndCatalogus.title",
+        "pt-BR": "ui/windows:WndCatalogus.title",
+        "it": "ui/windows:WndCatalogus.title",
+        "nl": "ui/windows:WndCatalogus.title",
+        "pl": "ui/windows:WndCatalogus.title",
+        "uk": "ui/windows:WndCatalogus.title",
+        "tr": "ui/windows:WndCatalogus.title",
+        "el": "ui/windows:WndCatalogus.title",
+        "hu": "ui/windows:WndCatalogus.title",
+        "id": "ui/windows:WndCatalogus.title",
+        "ms": "ui/windows:WndCatalogus.title",
+        "vi": "ui/windows:WndCatalogus.title",
+        "cs": "ui/windows:WndCatalogus.title",
+        "sv": "ui/windows:WndCatalogus.title",
+        "be": "ui/windows:WndCatalogus.title",
+        "eo": "ui/windows:WndCatalogus.title",
+        "ar": "ui/windows:WndCatalogus.title",
+        "he": "ui/windows:WndCatalogus.title"
+      }
+    },
+    {
+      "en": "title page",
+      "category": "界面用词",
+      "note": "游戏的标题画面",
+      "pattern": "\\btitle\\s+page\\b",
+      "tr": {
+        "zh-Hans": ["标题页"],
+        "zh-Hant": ["標題頁"]
+      },
+      "from": {
+        "zh-Hans": "自译",
+        "zh-Hant": "自译"
+      }
+    },
+    {
+      "en": "wiki",
+      "category": "页面用词",
+      "note": "本站的 Wiki，各语言都不译，只定大小写和性",
+      "pattern": "\\bwikis?\\b",
+      "tr": {
+        "zh-Hans": ["Wiki"],
+        "zh-Hant": ["Wiki"],
+        "ja": ["Wiki"],
+        "ko": ["위키"],
+        "ru": ["Вики"],
+        "de": ["Wiki"],
+        "fr": ["Wiki"],
+        "es": ["Wiki"],
+        "pt-BR": ["Wiki"],
+        "it": ["Wiki"],
+        "nl": ["Wiki"],
+        "pl": ["Wiki"],
+        "uk": ["Вікі"],
+        "tr": ["Wiki"],
+        "el": ["Wiki"],
+        "hu": ["Wiki"],
+        "id": ["Wiki"],
+        "ms": ["Wiki"],
+        "vi": ["Wiki"],
+        "cs": ["Wiki"],
+        "sv": ["Wiki"],
+        "be": ["Вікі"],
+        "eo": ["Vikio"],
+        "ar": ["ويكي"],
+        "he": ["ויקי"]
+      },
+      "from": {
+        "zh-Hans": "ui/site:PixelDungeon.wiki",
+        "zh-Hant": "ui/site:PixelDungeon.wiki",
+        "ja": "ui/site:PixelDungeon.wiki",
+        "ko": "ui/site:PixelDungeon.wiki",
+        "ru": "ui/site:PixelDungeon.wiki",
+        "de": "ui/site:PixelDungeon.wiki",
+        "fr": "ui/site:PixelDungeon.wiki",
+        "es": "ui/site:PixelDungeon.wiki",
+        "pt-BR": "ui/site:PixelDungeon.wiki",
+        "it": "ui/site:PixelDungeon.wiki",
+        "nl": "ui/site:PixelDungeon.wiki",
+        "pl": "ui/site:PixelDungeon.wiki",
+        "uk": "ui/site:PixelDungeon.wiki",
+        "tr": "ui/site:PixelDungeon.wiki",
+        "el": "ui/site:PixelDungeon.wiki",
+        "hu": "ui/site:PixelDungeon.wiki",
+        "id": "ui/site:PixelDungeon.wiki",
+        "ms": "ui/site:PixelDungeon.wiki",
+        "vi": "ui/site:PixelDungeon.wiki",
+        "cs": "ui/site:PixelDungeon.wiki",
+        "sv": "ui/site:PixelDungeon.wiki",
+        "be": "ui/site:PixelDungeon.wiki",
+        "eo": "ui/site:PixelDungeon.wiki",
+        "ar": "ui/site:PixelDungeon.wiki",
+        "he": "ui/site:PixelDungeon.wiki"
+      }
+    },
+    {
+      "en": "on this page",
+      "category": "页面用词",
+      "note": "页首目录的标题",
+      "sentences": false,
+      "tr": {
+        "zh-Hans": ["本页内容"],
+        "zh-Hant": ["本頁內容"]
+      },
+      "from": {
+        "zh-Hans": "自译",
+        "zh-Hant": "自译"
+      }
+    },
+    {
+      "en": "at a glance",
+      "category": "页面用词",
+      "note": "页首总表的标题",
+      "sentences": false,
+      "tr": {
+        "zh-Hans": ["一览"],
+        "zh-Hant": ["一覽"]
+      },
+      "from": {
+        "zh-Hans": "自译",
+        "zh-Hant": "自译"
+      }
+    },
+    {
+      "en": "spoiler",
+      "category": "页面用词",
+      "note": "剧透",
+      "pattern": "\\bspoilers?\\b",
+      "tr": {
+        "zh-Hans": ["剧透"],
+        "zh-Hant": ["劇透"]
+      },
+      "from": {
+        "zh-Hans": "自译",
+        "zh-Hant": "自译"
+      }
+    },
+    {
+      "en": "rules",
+      "category": "页面用词",
+      "note": "打法页里写游戏规则的一栏，也是导航里一组页面的名字；和 advice 相对",
+      "pattern": "^rules$|\\[rules\\]|“rules”",
+      "tr": {
+        "zh-Hans": ["规则"],
+        "zh-Hant": ["規則"]
+      },
+      "from": {
+        "zh-Hans": "自译",
+        "zh-Hant": "自译"
+      }
+    },
+    {
+      "en": "advice",
+      "category": "页面用词",
+      "note": "打法页里写建议的一栏",
+      "pattern": "\\badvice\\b",
+      "tr": {
+        "zh-Hans": ["建议"],
+        "zh-Hant": ["建議"]
+      },
+      "from": {
+        "zh-Hans": "自译",
+        "zh-Hant": "自译"
+      }
+    },
+    {
+      "en": "tactics",
+      "category": "页面用词",
+      "note": "打法页的名字，页面标题都以它开头",
+      "pattern": "\\btactics\\b",
+      "tr": {
+        "zh-Hans": ["打法"],
+        "zh-Hant": ["打法"]
+      },
+      "from": {
+        "zh-Hans": "自译",
+        "zh-Hant": "自译"
+      }
+    },
+    {
+      "en": "Pixel Dungeon",
+      "category": "页面用词",
+      "note": "原版游戏的名字，照游戏标题页的写法；接 Wiki 时是本 wiki 的名字",
+      "pattern": "\\bPixel\\s+Dungeon\\b(?!\\s+Anthology)",
+      "tr": {
+        "zh-Hans": ["像素地牢"],
+        "zh-Hant": ["像素地牢"],
+        "ja": ["Pixel Dungeon"],
+        "ko": ["픽셀 던전"],
+        "ru": ["Pixel Dungeon"],
+        "de": ["Pixel Dungeon"],
+        "fr": ["Pixel Dungeon"],
+        "es": ["Pixel Dungeon"],
+        "pt-BR": ["Pixel Dungeon"],
+        "it": ["Pixel Dungeon"],
+        "nl": ["Pixel Dungeon"],
+        "pl": ["Pixel Dungeon"],
+        "uk": ["Pixel Dungeon"],
+        "tr": ["Pixel Dungeon"],
+        "el": ["Pixel Dungeon"],
+        "hu": ["Pixel Dungeon"],
+        "id": ["Pixel Dungeon"],
+        "ms": ["Pixel Dungeon"],
+        "vi": ["Pixel Dungeon"],
+        "cs": ["Pixel Dungeon"],
+        "sv": ["Pixel Dungeon"],
+        "be": ["Pixel Dungeon"],
+        "eo": ["Pixel Dungeon"],
+        "ar": ["Pixel Dungeon"],
+        "he": ["Pixel Dungeon"]
+      },
+      "from": {
+        "zh-Hans": "ui/pages:TitleScene.name",
+        "zh-Hant": "ui/pages:TitleScene.name",
+        "ja": "ui/pages:TitleScene.name",
+        "ko": "ui/pages:TitleScene.name",
+        "ru": "ui/pages:TitleScene.name",
+        "de": "ui/pages:TitleScene.name",
+        "fr": "ui/pages:TitleScene.name",
+        "es": "ui/pages:TitleScene.name",
+        "pt-BR": "ui/pages:TitleScene.name",
+        "it": "ui/pages:TitleScene.name",
+        "nl": "ui/pages:TitleScene.name",
+        "pl": "ui/pages:TitleScene.name",
+        "uk": "ui/pages:TitleScene.name",
+        "tr": "ui/pages:TitleScene.name",
+        "el": "ui/pages:TitleScene.name",
+        "hu": "ui/pages:TitleScene.name",
+        "id": "ui/pages:TitleScene.name",
+        "ms": "ui/pages:TitleScene.name",
+        "vi": "ui/pages:TitleScene.name",
+        "cs": "ui/pages:TitleScene.name",
+        "sv": "ui/pages:TitleScene.name",
+        "be": "ui/pages:TitleScene.name",
+        "eo": "ui/pages:TitleScene.name",
+        "ar": "ui/pages:TitleScene.name",
+        "he": "ui/pages:TitleScene.name"
+      },
+      "except": [
+        {
+          "lang": "*",
+          "where": "ui/pages:AboutScene.translations",
+          "reason": "别的游戏的名字"
+        },
+        {
+          "lang": "*",
+          "where": "logic/items:LloydsBeacon.setAt",
+          "reason": "译文里只说地牢"
+        }
+      ]
+    },
+    {
+      "en": "Pixel Dungeon Anthology",
+      "category": "页面用词",
+      "note": "本网站的名字，照游戏页标题里的写法",
+      "pattern": "\\bPixel\\s+Dungeon\\s+Anthology\\b(?!:)",
+      "tr": {
+        "zh-Hans": ["像素地牢合集"],
+        "zh-Hant": ["像素地牢合輯"]
+      },
+      "from": {
+        "zh-Hans": "ui:App.pageTitle",
+        "zh-Hant": "ui:App.pageTitle"
+      }
+    },
+    {
+      "en": "Into the dungeon",
+      "category": "页面用词",
+      "note": "外观的名字之一（把页面画成地牢场面）；和挑战 Into darkness 不是一回事",
+      "sentences": false,
+      "tr": {
+        "zh-Hans": ["走进地牢"],
+        "zh-Hant": ["走進地牢"]
+      },
+      "from": {
+        "zh-Hans": "自译",
+        "zh-Hant": "自译"
+      }
+    },
+    {
+      "en": "Night reading",
+      "category": "页面用词",
+      "note": "外观的名字之一（深色、朴素）",
+      "sentences": false,
+      "tr": {
+        "zh-Hans": ["夜读"],
+        "zh-Hant": ["夜讀"]
+      },
+      "from": {
+        "zh-Hans": "自译",
+        "zh-Hant": "自译"
+      }
+    },
+    {
+      "en": "Parchment",
+      "category": "页面用词",
+      "note": "外观的名字之一（浅色，像羊皮纸）。有些语言的“卷轴”就是羊皮纸，这里只是材料的名字",
+      "sentences": false,
+      "tr": {
+        "zh-Hans": ["羊皮纸"],
+        "zh-Hant": ["羊皮紙"]
+      },
+      "from": {
+        "zh-Hans": "自译",
+        "zh-Hant": "自译"
+      }
+    },
+    {
+      "en": "On diet",
+      "category": "挑战",
+      "note": "挑战：没有食物",
+      "tr": {
+        "zh-Hans": ["缩餐节食"],
+        "zh-Hant": ["縮餐節食"],
+        "ja": ["ダイエット中"],
+        "ko": ["다이어트 중"],
+        "ru": ["На диете"],
+        "de": ["Auf Diät"],
+        "fr": ["Au régime"],
+        "es": ["A dieta"],
+        "pt-BR": ["De dieta"],
+        "it": ["A dieta"],
+        "nl": ["Op dieet"],
+        "pl": ["Na diecie"],
+        "uk": ["На дієті"],
+        "tr": ["Diyette"],
+        "el": ["Σε δίαιτα"],
+        "hu": ["Fogyókúrán"],
+        "id": ["Sedang diet"],
+        "ms": ["Sedang berdiet"],
+        "vi": ["Ăn kiêng"],
+        "cs": ["Na dietě"],
+        "sv": ["Fastar"],
+        "be": ["На дыеце"],
+        "eo": ["Je fasto"],
+        "ar": ["حمية غذائية"],
+        "he": ["דיאטה"]
+      },
+      "from": {
+        "zh-Hans": "content:Challenges.noFood",
+        "zh-Hant": "content:Challenges.noFood",
+        "ja": "content:Challenges.noFood",
+        "ko": "content:Challenges.noFood",
+        "ru": "content:Challenges.noFood",
+        "de": "content:Challenges.noFood",
+        "fr": "content:Challenges.noFood",
+        "es": "content:Challenges.noFood",
+        "pt-BR": "content:Challenges.noFood",
+        "it": "content:Challenges.noFood",
+        "nl": "content:Challenges.noFood",
+        "pl": "content:Challenges.noFood",
+        "uk": "content:Challenges.noFood",
+        "tr": "content:Challenges.noFood",
+        "el": "content:Challenges.noFood",
+        "hu": "content:Challenges.noFood",
+        "id": "content:Challenges.noFood",
+        "ms": "content:Challenges.noFood",
+        "vi": "content:Challenges.noFood",
+        "cs": "content:Challenges.noFood",
+        "sv": "content:Challenges.noFood",
+        "be": "content:Challenges.noFood",
+        "eo": "content:Challenges.noFood",
+        "ar": "content:Challenges.noFood",
+        "he": "content:Challenges.noFood"
+      }
+    },
+    {
+      "en": "Faith is my armor",
+      "category": "挑战",
+      "note": "挑战：没有护甲",
+      "tr": {
+        "zh-Hans": ["信念护体"],
+        "zh-Hant": ["以信念為護甲"],
+        "ja": ["信仰が鎧となる"],
+        "ko": ["믿음이 나의 갑옷"],
+        "ru": ["Вера - моя броня"],
+        "de": ["Der Glaube ist meine Rüstung"],
+        "fr": ["Ma foi est mon armure"],
+        "es": ["La fe es mi armadura"],
+        "pt-BR": ["Fé é minha armadura"],
+        "it": ["La fede come difesa"],
+        "nl": ["Geloof is mijn harnas"],
+        "pl": ["Wiara mym pancerzem"],
+        "uk": ["Віра — мій обладунок"],
+        "tr": ["İnancım zırhımdır"],
+        "el": ["Πίστη ως πανοπλία"],
+        "hu": ["A hit a páncélom"],
+        "id": ["Iman adalah zirahku"],
+        "ms": ["Iman ialah zirah saya"],
+        "vi": ["Áo giáp bằng niềm tin"],
+        "cs": ["Víra je má zbroj"],
+        "sv": ["Tron är min rustning"],
+        "be": ["Мяне абараняе вера"],
+        "eo": ["Kredo defendu min!"],
+        "ar": ["الإيمان درعي"],
+        "he": ["האמונה היא השריון שלי"]
+      },
+      "from": {
+        "zh-Hans": "content:Challenges.noArmor",
+        "zh-Hant": "content:Challenges.noArmor",
+        "ja": "content:Challenges.noArmor",
+        "ko": "content:Challenges.noArmor",
+        "ru": "content:Challenges.noArmor",
+        "de": "content:Challenges.noArmor",
+        "fr": "content:Challenges.noArmor",
+        "es": "content:Challenges.noArmor",
+        "pt-BR": "content:Challenges.noArmor",
+        "it": "content:Challenges.noArmor",
+        "nl": "content:Challenges.noArmor",
+        "pl": "content:Challenges.noArmor",
+        "uk": "content:Challenges.noArmor",
+        "tr": "content:Challenges.noArmor",
+        "el": "content:Challenges.noArmor",
+        "hu": "content:Challenges.noArmor",
+        "id": "content:Challenges.noArmor",
+        "ms": "content:Challenges.noArmor",
+        "vi": "content:Challenges.noArmor",
+        "cs": "content:Challenges.noArmor",
+        "sv": "content:Challenges.noArmor",
+        "be": "content:Challenges.noArmor",
+        "eo": "content:Challenges.noArmor",
+        "ar": "content:Challenges.noArmor",
+        "he": "content:Challenges.noArmor"
+      }
+    },
+    {
+      "en": "Pharmacophobia",
+      "category": "挑战",
+      "note": "挑战：没有治疗药剂",
+      "tr": {
+        "zh-Hans": ["恐药异症"],
+        "zh-Hant": ["恐藥異症"],
+        "ja": ["薬物恐怖症"],
+        "ko": ["의약공포증"],
+        "ru": ["Фармакофобия"],
+        "de": ["Pharmakophobie"],
+        "fr": ["Pharmacophobie"],
+        "es": ["Farmacofobia"],
+        "pt-BR": ["Farmacofobia"],
+        "it": ["Farmacofobia"],
+        "nl": ["Farmacofobie"],
+        "pl": ["Farmakofobia"],
+        "uk": ["Фармакофобія"],
+        "tr": ["Ecza korkusu"],
+        "el": ["Φαρμακοφοβία"],
+        "hu": ["Gyógyszeriszony"],
+        "id": ["Fobia Obat"],
+        "ms": ["Takut ubat"],
+        "vi": ["Chứng sợ thuốc"],
+        "cs": ["Farmakofóbie"],
+        "sv": ["Farmakofobi"],
+        "be": ["Фармакафобія"],
+        "eo": ["Sen drogoj"],
+        "ar": ["رهاب الأدوية"],
+        "he": ["פחד מתרופות"]
+      },
+      "from": {
+        "zh-Hans": "content:Challenges.noHealing",
+        "zh-Hant": "content:Challenges.noHealing",
+        "ja": "content:Challenges.noHealing",
+        "ko": "content:Challenges.noHealing",
+        "ru": "content:Challenges.noHealing",
+        "de": "content:Challenges.noHealing",
+        "fr": "content:Challenges.noHealing",
+        "es": "content:Challenges.noHealing",
+        "pt-BR": "content:Challenges.noHealing",
+        "it": "content:Challenges.noHealing",
+        "nl": "content:Challenges.noHealing",
+        "pl": "content:Challenges.noHealing",
+        "uk": "content:Challenges.noHealing",
+        "tr": "content:Challenges.noHealing",
+        "el": "content:Challenges.noHealing",
+        "hu": "content:Challenges.noHealing",
+        "id": "content:Challenges.noHealing",
+        "ms": "content:Challenges.noHealing",
+        "vi": "content:Challenges.noHealing",
+        "cs": "content:Challenges.noHealing",
+        "sv": "content:Challenges.noHealing",
+        "be": "content:Challenges.noHealing",
+        "eo": "content:Challenges.noHealing",
+        "ar": "content:Challenges.noHealing",
+        "he": "content:Challenges.noHealing"
+      }
+    },
+    {
+      "en": "Barren land",
+      "category": "挑战",
+      "note": "挑战：没有种子和露珠",
+      "tr": {
+        "zh-Hans": ["荒芜之地"],
+        "zh-Hant": ["荒蕪之地"],
+        "ja": ["荒廃した大地"],
+        "ko": ["황무지"],
+        "ru": ["Бесплодная земля"],
+        "de": ["Ödland"],
+        "fr": ["Terres arides"],
+        "es": ["Tierra estéril"],
+        "pt-BR": ["Terra estéril"],
+        "it": ["Terre aride"],
+        "nl": ["Onvruchtbaar land"],
+        "pl": ["Ziemia jałowa"],
+        "uk": ["Випалена земля"],
+        "tr": ["Kurak arazi"],
+        "el": ["Άγονη γη"],
+        "hu": ["Terméketlen vidék"],
+        "id": ["Tanah gersang"],
+        "ms": ["Tanah tandus"],
+        "vi": ["Vùng đất cằn cỗi"],
+        "cs": ["Neúrodná půda"],
+        "sv": ["Ödemark"],
+        "be": ["Бясплодная зямля"],
+        "eo": ["Senfrukta tero"],
+        "ar": ["أرض جرداء"],
+        "he": ["ארץ עקרה"]
+      },
+      "from": {
+        "zh-Hans": "content:Challenges.noHerbalism",
+        "zh-Hant": "content:Challenges.noHerbalism",
+        "ja": "content:Challenges.noHerbalism",
+        "ko": "content:Challenges.noHerbalism",
+        "ru": "content:Challenges.noHerbalism",
+        "de": "content:Challenges.noHerbalism",
+        "fr": "content:Challenges.noHerbalism",
+        "es": "content:Challenges.noHerbalism",
+        "pt-BR": "content:Challenges.noHerbalism",
+        "it": "content:Challenges.noHerbalism",
+        "nl": "content:Challenges.noHerbalism",
+        "pl": "content:Challenges.noHerbalism",
+        "uk": "content:Challenges.noHerbalism",
+        "tr": "content:Challenges.noHerbalism",
+        "el": "content:Challenges.noHerbalism",
+        "hu": "content:Challenges.noHerbalism",
+        "id": "content:Challenges.noHerbalism",
+        "ms": "content:Challenges.noHerbalism",
+        "vi": "content:Challenges.noHerbalism",
+        "cs": "content:Challenges.noHerbalism",
+        "sv": "content:Challenges.noHerbalism",
+        "be": "content:Challenges.noHerbalism",
+        "eo": "content:Challenges.noHerbalism",
+        "ar": "content:Challenges.noHerbalism",
+        "he": "content:Challenges.noHerbalism"
+      }
+    },
+    {
+      "en": "Into darkness",
+      "category": "挑战",
+      "note": "挑战：看得更近",
+      "tr": {
+        "zh-Hans": ["没入黑暗"],
+        "zh-Hant": ["沒入黑暗"],
+        "ja": ["暗闇の中で"],
+        "ko": ["어둠 속으로"],
+        "ru": ["Во тьме"],
+        "de": ["In die Finsternis"],
+        "fr": ["Obscurité"],
+        "es": ["En la oscuridad"],
+        "pt-BR": ["Na escuridão"],
+        "it": ["Nell'oscurità"],
+        "nl": ["De duisternis in"],
+        "pl": ["W ciemność"],
+        "uk": ["У пітьмі"],
+        "tr": ["Karanlığa doğru"],
+        "el": ["Μες στο σκοτάδι"],
+        "hu": ["Sötétség"],
+        "id": ["Menuju kegelapan"],
+        "ms": ["Ke dalam kegelapan"],
+        "vi": ["Vào trong bóng tối"],
+        "cs": ["Do temnoty"],
+        "sv": ["In i mörkret"],
+        "be": ["У цемры"],
+        "eo": ["Mallumen"],
+        "ar": ["في قلب الظلام"],
+        "he": ["אל האפלה"]
+      },
+      "from": {
+        "zh-Hans": "content:Challenges.darkness",
+        "zh-Hant": "content:Challenges.darkness",
+        "ja": "content:Challenges.darkness",
+        "ko": "content:Challenges.darkness",
+        "ru": "content:Challenges.darkness",
+        "de": "content:Challenges.darkness",
+        "fr": "content:Challenges.darkness",
+        "es": "content:Challenges.darkness",
+        "pt-BR": "content:Challenges.darkness",
+        "it": "content:Challenges.darkness",
+        "nl": "content:Challenges.darkness",
+        "pl": "content:Challenges.darkness",
+        "uk": "content:Challenges.darkness",
+        "tr": "content:Challenges.darkness",
+        "el": "content:Challenges.darkness",
+        "hu": "content:Challenges.darkness",
+        "id": "content:Challenges.darkness",
+        "ms": "content:Challenges.darkness",
+        "vi": "content:Challenges.darkness",
+        "cs": "content:Challenges.darkness",
+        "sv": "content:Challenges.darkness",
+        "be": "content:Challenges.darkness",
+        "eo": "content:Challenges.darkness",
+        "ar": "content:Challenges.darkness",
+        "he": "content:Challenges.darkness"
+      }
+    },
+    {
+      "en": "Forbidden runes",
+      "category": "挑战",
+      "note": "挑战：没有卷轴",
+      "tr": {
+        "zh-Hans": ["禁忌咒文"],
+        "zh-Hant": ["禁忌咒文"],
+        "ja": ["禁断のルーン文字"],
+        "ko": ["금지된 룬"],
+        "ru": ["Запретные руны"],
+        "de": ["Verbotene Runen"],
+        "fr": ["Runes interdites"],
+        "es": ["Runas prohibidas"],
+        "pt-BR": ["Runas proibidas"],
+        "it": ["Rune proibite"],
+        "nl": ["Verboden runen"],
+        "pl": ["Zakazane runy"],
+        "uk": ["Заборонені руни"],
+        "tr": ["Yasak rünler"],
+        "el": ["Απαγορευμένοι ρούνοι"],
+        "hu": ["Tiltott rúnák"],
+        "id": ["Rune terlarang"],
+        "ms": ["Rune Terlarang"],
+        "vi": ["Chữ rune bị cấm"],
+        "cs": ["Zakázané runy"],
+        "sv": ["Förbjudna runor"],
+        "be": ["Забароненыя руны"],
+        "eo": ["Malpermesataj runoj"],
+        "ar": ["النقوش المحرمة"],
+        "he": ["כתבים אסורים"]
+      },
+      "from": {
+        "zh-Hans": "content:Challenges.noScrolls",
+        "zh-Hant": "content:Challenges.noScrolls",
+        "ja": "content:Challenges.noScrolls",
+        "ko": "content:Challenges.noScrolls",
+        "ru": "content:Challenges.noScrolls",
+        "de": "content:Challenges.noScrolls",
+        "fr": "content:Challenges.noScrolls",
+        "es": "content:Challenges.noScrolls",
+        "pt-BR": "content:Challenges.noScrolls",
+        "it": "content:Challenges.noScrolls",
+        "nl": "content:Challenges.noScrolls",
+        "pl": "content:Challenges.noScrolls",
+        "uk": "content:Challenges.noScrolls",
+        "tr": "content:Challenges.noScrolls",
+        "el": "content:Challenges.noScrolls",
+        "hu": "content:Challenges.noScrolls",
+        "id": "content:Challenges.noScrolls",
+        "ms": "content:Challenges.noScrolls",
+        "vi": "content:Challenges.noScrolls",
+        "cs": "content:Challenges.noScrolls",
+        "sv": "content:Challenges.noScrolls",
+        "be": "content:Challenges.noScrolls",
+        "eo": "content:Challenges.noScrolls",
+        "ar": "content:Challenges.noScrolls",
+        "he": "content:Challenges.noScrolls"
       }
     }
   ]
