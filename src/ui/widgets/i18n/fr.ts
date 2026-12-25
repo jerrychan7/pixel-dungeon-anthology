@@ -16,6 +16,7 @@ export default {
     cursed: 'maudit',
     unidentified: 'non identifié',
     durability: 'durabilité {green} sur {total}',
+    broken: "hors d'usage",
     separator: ', ',
   },
 } satisfies Translation<typeof en, 'fr'>;

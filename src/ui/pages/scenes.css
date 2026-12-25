@@ -1,4 +1,4 @@
-/* 过场、护身符和结局页，和选职业页上的介绍。长度是 --px 的倍数。 */
+/* 过场、介绍、护身符和结局页。长度是 --px 的倍数。 */
 
 .pd-black {
   background: #000;
@@ -13,6 +13,12 @@
 @keyframes pd-intro-fade {
   from {
     opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pd-fading .pd-intro-page .pd-window {
+    animation: none;
   }
 }
 
@@ -140,11 +146,6 @@
 
 .pd-archs-reversed > div {
   animation-direction: reverse;
-}
-
-/* 原版的介绍是单独一个黑底场景；这里开在选职业页上，把后面遮黑。地牢里的故事窗口不在 .pd-page 里。 */
-.pd-page .pd-window[aria-label='Story']::backdrop {
-  background: #000;
 }
 
 /* 横屏高度只有 160，间距收小才放得下。 */

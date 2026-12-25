@@ -16,6 +16,7 @@ export default {
     cursed: '저주받음',
     unidentified: '미감정',
     durability: '내구도 {total} 중 {green}',
+    broken: '망가짐',
     separator: ', ',
   },
 } satisfies Translation<typeof en, 'ko'>;

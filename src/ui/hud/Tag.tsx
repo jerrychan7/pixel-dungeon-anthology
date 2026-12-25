@@ -44,6 +44,7 @@ export function Tag(
       class="pd-tag frame--tag"
       style={{
         '--tag-image': `var(--chrome-tag-${props.color.slice(1)})`,
+        '--tag-image-rtl': `var(--chrome-tag-${props.color.slice(1)}-rtl)`,
         height: `calc(var(--px) * ${props.height ?? 22})`,
       }}
       aria-label={props.label}

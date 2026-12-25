@@ -33,6 +33,7 @@ export default {
   'ItemSlot.durability': {
     own: '自译，未经母语者审校',
   },
+  'ItemSlot.broken': { own: '自译，未经母语者审校' },
   'ItemSlot.separator': {
     own: '自译，未经母语者审校',
   },

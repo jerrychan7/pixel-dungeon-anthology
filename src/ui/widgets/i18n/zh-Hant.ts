@@ -16,6 +16,7 @@ export default {
     cursed: '受詛咒',
     unidentified: '未鑑定',
     durability: '耐久{green}/{total}',
+    broken: '損壞',
     separator: '，',
   },
 } satisfies Translation<typeof en, 'zh-Hant'>;

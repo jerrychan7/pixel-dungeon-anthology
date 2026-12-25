@@ -16,6 +16,7 @@ export default {
     cursed: '已诅咒',
     unidentified: '未鉴定',
     durability: '耐久{green}/{total}',
+    broken: '损坏',
     separator: '，',
   },
 } satisfies Translation<typeof en, 'zh-Hans'>;

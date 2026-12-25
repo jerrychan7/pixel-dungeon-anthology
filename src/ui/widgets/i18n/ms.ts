@@ -16,6 +16,7 @@ export default {
     cursed: 'disumpah',
     unidentified: 'belum dikenal pasti',
     durability: 'ketahanan {green} daripada {total}',
+    broken: 'rosak',
     separator: ', ',
   },
 } satisfies Translation<typeof en, 'ms'>;

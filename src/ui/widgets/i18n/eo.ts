@@ -17,6 +17,7 @@ export default {
     cursed: 'malbenita',
     unidentified: 'neidentigita',
     durability: 'fortikeco {green} el {total}',
+    broken: 'rompita',
     separator: ', ',
   },
 } satisfies Translation<typeof en, 'eo'>;

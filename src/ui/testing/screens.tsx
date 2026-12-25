@@ -198,7 +198,6 @@ function startScreens(): Screen[] {
       prepare: savedGame,
       after: () => click('.pd-start-actions button', 1),
     }),
-    open('开局介绍', 'WndStory', () => click('.pd-start-actions button')),
     open('职业说明', 'WndClass', () => click('.pd-shield')),
     open('挑战没解锁', 'WndDialog', () => click('.pd-challenge')),
     {
@@ -338,7 +337,7 @@ function otherPages(): Screen[] {
     }),
     page('许可原文', 'WndLicenseText', about, { after: () => licenseText('Pixel Dungeon') }),
     page('许可原文取不到', 'WndLicenseText', about, { after: () => licenseText('seroval') }),
-    page('介绍页', 'IntroScene', () => <IntroScene onDone={none} />),
+    page('介绍页', ['IntroScene', 'WndStory'], () => <IntroScene onDone={none} />),
     page('护身符页', 'AmuletScene', () => (
       <AmuletScene noText={false} onExit={none} onStay={none} />
     )),

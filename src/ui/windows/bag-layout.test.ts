@@ -12,6 +12,7 @@ const item = (name: string): ItemView => ({
   strength: null,
   level: null,
   equipped: false,
+  broken: false,
   mark: null,
   durability: 0.5,
   hasDefaultAction: false,

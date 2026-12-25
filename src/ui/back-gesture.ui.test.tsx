@@ -15,6 +15,7 @@ import { AmuletScene } from './pages/AmuletScene';
 import { BadgesScene } from './pages/BadgesScene';
 import { DungeonPage } from './pages/DungeonPage';
 import { InterlevelScene } from './pages/InterlevelScene';
+import { IntroScene } from './pages/IntroScene';
 import { RankingsScene } from './pages/RankingsScene';
 import { StartScene } from './pages/StartScene';
 import { SurfaceScene } from './pages/SurfaceScene';
@@ -178,6 +179,7 @@ test.each([
       />
     ),
   ],
+  ['介绍页', (onDone: () => void) => <IntroScene onDone={onDone} />],
   ['护身符页', (onStay: () => void) => <AmuletScene noText onExit={none} onStay={onStay} />],
 ])('%s：返回做的事和按 Esc 一样', async (_name, page) => {
   startGame();

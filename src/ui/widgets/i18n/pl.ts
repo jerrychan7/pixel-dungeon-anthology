@@ -16,6 +16,7 @@ export default {
     cursed: 'przeklęte',
     unidentified: 'niezidentyfikowane',
     durability: 'trwałość {green} z {total}',
+    broken: 'do naprawy',
     separator: ', ',
   },
 } satisfies Translation<typeof en, 'pl'>;

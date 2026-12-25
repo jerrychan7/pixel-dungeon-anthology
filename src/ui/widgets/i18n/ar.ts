@@ -16,6 +16,7 @@ export default {
     cursed: 'ملعون',
     unidentified: 'غير معروف',
     durability: 'المتانة {green} من {total}',
+    broken: 'تالف',
     separator: '، ',
   },
 } satisfies Translation<typeof en, 'ar'>;

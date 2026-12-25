@@ -64,7 +64,7 @@
 
 ### 标签 Tag
 
-四个按钮共用的底：给定颜色，出现或内容变化时先变白再退回原色。[Tag.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/Tag.java#Tag,r,g,b,bg,lightness,createChildren,layout,flash,update) 用 CSS 动画，每次闪都要重新开始放。
+四个按钮共用的底：给定颜色，出现或内容变化时先变白再退回原色。[Tag.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/Tag.java#Tag,r,g,b,bg,lightness,createChildren,layout,flash,update) 用 CSS 动画，每次闪都要重新开始放。原版给整张外框染色，网页版在启动切图时按三种标签色把外框染好（[chrome-patches.ts](/src/ui/widgets/chrome-patches.ts)）。
 
 | 标签 | 什么时候出现 | 点了做什么 |
 |---|---|---|
@@ -181,7 +181,7 @@
 
 ## 地牢以外的页面
 
-页面之间怎样切换，由 `src/ui/` 里一个信号记着现在是哪一页。原版有两种切换：菜单类页面之间直接换，其余从黑色淡入一秒。[PixelScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/PixelScene.java#noFade,fadeIn:252-258) [PixelDungeon.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/PixelDungeon.java#switchNoFade) 网页版用 CSS 做淡入：和原版一样在整个窗口上盖一层黑色，一秒里变透明。页面本身的透明度不动，页面里的加法混合在淡入期间才能照常加到拱门上。哪次换页要淡入由 `src/ui/pages/navigation.ts` 的 `fadesIn` 决定。
+页面之间怎样切换，由 `src/ui/` 里一个信号记着现在是哪一页。原版有两种切换：菜单类页面之间直接换，其余从黑色淡入一秒。[PixelScene.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/scenes/PixelScene.java#noFade,fadeIn:252-258) [PixelDungeon.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/PixelDungeon.java#switchNoFade) 网页版用 CSS 做淡入：和原版一样在整个窗口上盖一层黑色，一秒里变透明。页面本身的透明度不动，页面里的加法混合在淡入期间才能照常加到拱门上。哪次换页要淡入由 `src/ui/pages/navigation.ts` 的 `fadesIn` 决定。介绍页是例外：它的故事窗口是模态对话框，黑色盖层盖不到，改成让窗口自己从透明变出来。系统开了「减少动态效果」时不淡入。
 
 共用的装饰：
 

@@ -15,6 +15,7 @@ export default {
     cursed: '呪われている',
     unidentified: '未識別',
     durability: '耐久{green}/{total}',
+    broken: '壊れた',
     separator: '、',
   },
 } satisfies Translation<typeof en, 'ja'>;

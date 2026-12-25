@@ -16,6 +16,7 @@ export default {
     cursed: 'prokleté',
     unidentified: 'neidentifikované',
     durability: 'výdrž {green} z {total}',
+    broken: 'rozbito',
     separator: ', ',
   },
 } satisfies Translation<typeof en, 'cs'>;

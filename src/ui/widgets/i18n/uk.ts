@@ -16,6 +16,7 @@ export default {
     cursed: 'прокляте',
     unidentified: 'не розпізнано',
     durability: 'міцність {green} з {total}',
+    broken: 'зламано',
     separator: ', ',
   },
 } satisfies Translation<typeof en, 'uk'>;

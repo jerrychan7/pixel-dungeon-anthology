@@ -16,6 +16,7 @@ export default {
     cursed: 'vervloekt',
     unidentified: 'niet geïdentificeerd',
     durability: 'duurzaamheid {green} van {total}',
+    broken: 'kapot',
     separator: ', ',
   },
 } satisfies Translation<typeof en, 'nl'>;

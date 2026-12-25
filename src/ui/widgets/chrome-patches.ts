@@ -52,6 +52,7 @@ export type TagColor = (typeof TAG_COLORS)[number];
 // 启动时就把图染好：CSS 盖一层相乘的颜色盖不到边框，盖到边框时又会把透明的角涂上颜色。
 // 'flash' 是原版 lightness 等于 1 时的样子：不透明的像素全是白色。把它按不透明度盖在染色的图上，
 // 得到的颜色和原版变白再退回的算式相同。
+// 从右往左时整个界面左右翻，外框也翻：每张另存一张名字以 -rtl 结尾的翻过的图。
 function cutTags(document: Document, tile: HTMLCanvasElement): void {
   const paint = (name: string, color: (channel: number, index: number) => number) => {
     const canvas = document.createElement('canvas');
@@ -70,6 +71,19 @@ function cutTags(document: Document, tile: HTMLCanvasElement): void {
     });
     context.putImageData(image, 0, 0);
     document.documentElement.style.setProperty(`--chrome-${name}`, `url("${canvas.toDataURL()}")`);
+    const mirrored = document.createElement('canvas');
+    mirrored.width = tile.width;
+    mirrored.height = tile.height;
+    const flipped = mirrored.getContext('2d');
+    if (flipped === null) {
+      throw new Error('cutTags：拿不到画布。');
+    }
+    flipped.scale(-1, 1);
+    flipped.drawImage(canvas, -tile.width, 0);
+    document.documentElement.style.setProperty(
+      `--chrome-${name}-rtl`,
+      `url("${mirrored.toDataURL()}")`,
+    );
   };
   for (const tag of TAG_COLORS) {
     const rgb = [1, 3, 5].map((at) => Number.parseInt(tag.slice(at, at + 2), 16));

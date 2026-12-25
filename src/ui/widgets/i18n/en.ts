@@ -12,6 +12,7 @@ export const en = {
     cursed: 'cursed',
     unidentified: 'unidentified',
     durability: 'durability {green} of {total}',
+    broken: 'broken',
     separator: ', ',
   },
 } as const;

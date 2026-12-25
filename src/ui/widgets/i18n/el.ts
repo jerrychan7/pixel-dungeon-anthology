@@ -16,6 +16,7 @@ export default {
     cursed: 'με κατάρα',
     unidentified: 'χωρίς αναγνώριση',
     durability: 'αντοχή {green} από {total}',
+    broken: 'εκτός χρήσης',
     separator: ', ',
   },
 } satisfies Translation<typeof en, 'el'>;

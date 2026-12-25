@@ -5,7 +5,11 @@ import type { en } from './en';
 
 // 第三项是取用时去掉的后缀。own 是没照抄的原因。
 export default {
-  'Toolbar.examinePrompt': { own: '来源写「检查」，这里和按钮的名字统一用「检视」' },
+  'Toolbar.examinePrompt': {
+    from: ['remixed', 'Toolbar_Info2'],
+    edits: [['检查', '检视']],
+    reason: '和按钮的名字统一用「检视」',
+  },
   'QuickSlot.selectItem': ['remixed', 'QuickSlot_SelectedItem'],
   'QuickSlot.empty': { own: '本项目自写的文字' },
   'AttackIndicator.attack': { own: '本项目自写的文字' },

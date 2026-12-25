@@ -68,9 +68,11 @@
   color: inherit;
   font: inherit;
 }
-/* 头像、菜单和工具栏按钮的焦点框和快捷栏、窗口里的按钮一样。浏览器默认的深蓝细线在深色上看不见。 */
+/* 头像、菜单、工具栏、标签和提示条关闭按钮的焦点框和快捷栏、窗口里的按钮一样。浏览器默认的深蓝细线在深色上看不见。 */
 .pd-status button:focus-visible,
-.pd-tool:focus-visible {
+.pd-tool:focus-visible,
+.pd-tag:focus-visible,
+.pd-toast button:focus-visible {
   outline: var(--px) solid var(--color-title);
   outline-offset: calc(var(--px) * -1);
 }
@@ -248,6 +250,12 @@
 }
 .pd-tag-flash.frame--tag {
   border-image-source: var(--chrome-tag-flash);
+}
+[dir='rtl'] .pd-tag.frame--tag {
+  border-image-source: var(--tag-image-rtl);
+}
+[dir='rtl'] .pd-tag-flash.frame--tag {
+  border-image-source: var(--chrome-tag-flash-rtl);
 }
 .pd-tag-flash {
   position: absolute;

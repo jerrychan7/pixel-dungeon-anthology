@@ -1,6 +1,7 @@
 // 把一件物品换成界面要的普通数据。
 // 对应 [ItemSlot.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/ItemSlot.java#item,TXT_STRENGTH,TXT_TYPICAL_STR,TXT_LEVEL,TXT_CURSED)、[WndBag.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndBag.java#item:313-313,item:354-400) 和 [WndItem.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/windows/WndItem.java#WndItem)。
 
+import { Wand } from '@logic/items/wands/Wand';
 import { capitalizeShown } from '@shared/i18n';
 import type { ItemLook, ItemRef } from '@logic/GameEvent';
 import type { Item } from '@logic/items/Item';
@@ -31,6 +32,8 @@ export interface ItemView {
     readonly tone: 'upgraded' | 'warning' | 'degraded';
   } | null;
   readonly equipped: boolean;
+  /** 玩家看得出它坏了：和 toString() 写「损坏」的条件一样 */
+  readonly broken: boolean;
   /** 背包格子的底色 */
   readonly mark: 'cursed' | 'unidentified' | null;
   /** 0 到 1，不能升级或者等级未知时是 null。背包格子另外还要主人活着才画，见 BagsView.ownerAlive */
@@ -103,6 +106,8 @@ export function viewOf(item: Item): ItemView {
     strength: strengthOf(item),
     level: levelOf(item),
     equipped: item.isEquipped(Dungeon.hero),
+    // 法杖没鉴定等级时名字里也写损坏（Wand.toString）。
+    broken: item instanceof Wand ? item.isBroken() : item.visiblyBroken(),
     mark: markOf(item),
     durability: durabilityOf(item),
     hasDefaultAction: item.defaultAction !== null,

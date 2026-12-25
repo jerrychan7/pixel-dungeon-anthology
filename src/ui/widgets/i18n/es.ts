@@ -16,6 +16,7 @@ export default {
     cursed: 'con maldición',
     unidentified: 'sin identificar',
     durability: 'durabilidad {green} de {total}',
+    broken: 'se rompió',
     separator: ', ',
   },
 } satisfies Translation<typeof en, 'es'>;

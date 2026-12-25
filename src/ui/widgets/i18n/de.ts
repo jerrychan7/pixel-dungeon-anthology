@@ -16,6 +16,7 @@ export default {
     cursed: 'verflucht',
     unidentified: 'nicht identifiziert',
     durability: 'Haltbarkeit {green} von {total}',
+    broken: 'kaputt',
     separator: ', ',
   },
 } satisfies Translation<typeof en, 'de'>;

@@ -16,6 +16,7 @@ export default {
     cursed: 'bị nguyền',
     unidentified: 'chưa nhận diện',
     durability: 'độ bền {green} trên {total}',
+    broken: 'hỏng',
     separator: ', ',
   },
 } satisfies Translation<typeof en, 'vi'>;

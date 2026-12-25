@@ -43,6 +43,8 @@ const SAMPLES_Y = [0, 1, 2, 8, 19, 20, 21];
 
 /** 返回和预期差得超过 1 的像素。expected 由图上的颜色算出不透明处应有的颜色。 */
 async function wrongPixels(px: number, expected: (tile: Rgb) => Rgb): Promise<string[]> {
+  // 从右往左时外框左右翻过来。
+  const mirrored = document.documentElement.dir === 'rtl';
   const tile = await pixels(chromeUrl);
   const shot = await page.screenshot({
     element: present(document.querySelector('.tag-backdrop'), '底板'),
@@ -55,7 +57,7 @@ async function wrongPixels(px: number, expected: (tile: Rgb) => Rgb): Promise<st
   for (const y of SAMPLES_Y) {
     for (const x of SAMPLES_X) {
       const from = tile(
-        tag.x + sourceAt(x, WIDTH, tag.width, 6),
+        tag.x + sourceAt(mirrored ? WIDTH - 1 - x : x, WIDTH, tag.width, 6),
         tag.y + sourceAt(y, HEIGHT, tag.height, 6),
       );
       const want = from[3] === 0 ? BACKDROP : expected(from);

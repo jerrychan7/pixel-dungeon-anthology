@@ -15,5 +15,6 @@ export default {
   'ItemSlot.cursed': { own: '本项目自写的文字' },
   'ItemSlot.unidentified': { own: '本项目自写的文字' },
   'ItemSlot.durability': { own: '本项目自写的文字' },
+  'ItemSlot.broken': { own: '本项目自写的文字' },
   'ItemSlot.separator': { own: '本项目自写的文字' },
 } satisfies TranslationSources<typeof en>;

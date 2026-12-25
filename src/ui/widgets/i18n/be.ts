@@ -17,6 +17,7 @@ export default {
     cursed: 'праклята',
     unidentified: 'не апазнана',
     durability: 'трываласць {green} з {total}',
+    broken: 'зламана',
     separator: ', ',
   },
 } satisfies Translation<typeof en, 'be'>;

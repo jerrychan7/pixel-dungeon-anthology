@@ -22,7 +22,12 @@ export function shownText(text: string | null): string | null {
 
 /** 读屏软件读出的名称：格子里画出来的信息都写成字。 */
 export function slotLabel(item: ItemView): string {
-  const parts = [item.name];
+  // 用不带后缀的名字：item.name 是 toString()，数量、等级、力量要求、充能这些后缀下面各有一项，
+  // 用它会读两遍。后缀里只有「损坏」下面没有，单独加一项。
+  const parts = [item.plainName];
+  if (item.broken) {
+    parts.push(t('ItemSlot.broken'));
+  }
   if (item.topLeft !== null && item.topLeft !== '') {
     const { topLeft } = item;
     parts.push(

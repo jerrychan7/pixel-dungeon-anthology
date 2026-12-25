@@ -16,6 +16,7 @@ export default {
     cursed: 'lanetli',
     unidentified: 'tanımlanmamış',
     durability: 'dayanıklılık {green}/{total}',
+    broken: 'kırık',
     separator: ', ',
   },
 } satisfies Translation<typeof en, 'tr'>;

@@ -15,5 +15,6 @@ export default {
   'ItemSlot.cursed': { own: '自译，未经母语者审校' },
   'ItemSlot.unidentified': { own: '自译，未经母语者审校' },
   'ItemSlot.durability': { own: '自译，未经母语者审校' },
+  'ItemSlot.broken': { own: '自译，未经母语者审校' },
   'ItemSlot.separator': { own: '自译，未经母语者审校' },
 } satisfies TranslationSources<typeof en>;

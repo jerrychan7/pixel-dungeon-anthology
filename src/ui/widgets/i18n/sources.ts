@@ -14,5 +14,6 @@ export const sources = {
   'ItemSlot.cursed': { own: '原版没有这句话：本项目加的无障碍名称' },
   'ItemSlot.unidentified': { own: '原版没有这句话：本项目加的无障碍名称' },
   'ItemSlot.durability': { own: '原版没有这句话：本项目加的无障碍名称' },
+  'ItemSlot.broken': { own: '原版没有这句话：本项目加的无障碍名称' },
   'ItemSlot.separator': { own: '原版没有这句话：本项目加的无障碍名称' },
 } satisfies JavaSources<typeof en>;

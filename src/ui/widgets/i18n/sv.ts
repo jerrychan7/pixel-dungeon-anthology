@@ -16,6 +16,7 @@ export default {
     cursed: 'förbannad',
     unidentified: 'oidentifierad',
     durability: 'hållbarhet {green} av {total}',
+    broken: 'sönder',
     separator: ', ',
   },
 } satisfies Translation<typeof en, 'sv'>;

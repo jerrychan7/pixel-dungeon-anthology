@@ -16,6 +16,7 @@ export default {
     cursed: 'átkozott',
     unidentified: 'azonosítatlan',
     durability: 'tartósság: {green} / {total}',
+    broken: 'törött',
     separator: ', ',
   },
 } satisfies Translation<typeof en, 'hu'>;

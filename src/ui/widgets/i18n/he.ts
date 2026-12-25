@@ -16,6 +16,7 @@ export default {
     cursed: 'מקולל',
     unidentified: 'לא מזוהה',
     durability: 'עמידות {green} מתוך {total}',
+    broken: 'במצב שבור',
     separator: ', ',
   },
 } satisfies Translation<typeof en, 'he'>;
