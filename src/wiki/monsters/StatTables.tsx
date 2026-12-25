@@ -11,13 +11,18 @@ import type { Range } from '../core/types';
 import type { Data, MonsterRow } from './collect';
 import { onlyRanged, sourceNames } from './Moves';
 
+// 连接号从变量里取，理由和 MonsterOverview.tsx 里的箭头一样。
+const DASH = String.fromCodePoint(0x2013);
+
 /** 打中概率的一个范围，两端相同时只写一个数。 */
 export function chances({ min, max }: Range): JSX.Element {
   return min === max ? (
     percent(min)
   ) : (
     <bdi dir="ltr" class="wraps">
-      {percent(min)}–{percent(max)}
+      {percent(min)}
+      {DASH}
+      {percent(max)}
     </bdi>
   );
 }
