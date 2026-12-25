@@ -42,7 +42,7 @@ export function glyphFacts(data: Data): Partial<Record<GlyphKey, readonly Fact[]
       ],
       [
         ctx.text('youBurn', { burn: <EntryLink id="actors.buffs.Burning" /> }),
-        <Turns n={antiEntropy.burnTurns} />,
+        ctx.text('upTo', { turns: <Turns n={antiEntropy.burnTurns} /> }),
       ],
     ],
   };

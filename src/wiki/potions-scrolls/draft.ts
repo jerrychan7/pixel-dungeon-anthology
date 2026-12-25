@@ -483,12 +483,12 @@ export const draft = {
     rules: rules('30ab0457bc80', 'logic/levels/RegularLevel.ts'),
   },
   foundSplit: {
-    en: 'About {lab} on ordinary floors that often have a laboratory, about {other} on other ordinary floors.',
-    'zh-Hans': '常有实验室的普通层约 {lab}，其他普通层约 {other}。',
+    en: 'about {lab} on ordinary floors that often have a laboratory, about {other} on other ordinary floors',
+    'zh-Hans': '常有实验室的普通层约 {lab}，其他普通层约 {other}',
   },
   foundEven: {
-    en: 'About {chance} on each ordinary floor.',
-    'zh-Hans': '每个普通层约 {chance}。',
+    en: 'ordinary floors, about {chance}',
+    'zh-Hans': '普通楼层约 {chance}',
   },
   quotaFloorTitle: {
     en: 'Chance that a floor gets one of the set-aside copies:',

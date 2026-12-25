@@ -181,22 +181,12 @@ function Luck(props: { rows: Data['luck'] }) {
 - 一项数值是「名称和一个值」：名称是现成的标签，值是数、范围、百分数、是否、一两个链接。要用一句话才说得清的（带条件、带原因、几种情形分开说）留作句子。
 - 值太长时 `Facts` 让它自己占一行，不用另外处理。
 - 名称放进 `Facts` 以后不带冒号。原来写在 `<p>` 里的那一行整个去掉，不要两处都写。
-- 一项没有值的（概率是零、不出售）不进 `rows`，不写「无」。全部没有时不写 `<Facts>`：`rows.length > 0 && <Facts rows={rows} />`。
+- 一项没有值的（概率是零、不出售）不进 `rows`，不写「无」。全部没有时不写 `<Facts>`：`rows.length > 0 && <Facts rows={rows} />`。药剂和卷轴例外：商店不出售、不会随机出现照样写出来，免得读者以为缺了数据。
 - 几个条目都一样、已经写在页首通用规则里的数，不在每个条目里重复。
 
 武器（`equipment/Weapons.tsx`）、怪物（`monsters/Monsters.tsx`）、首领（`bosses-characters/BossPage.tsx`）是照这个次序写的例子。
 
-各分类里还是句子、可以改成 `Facts` 的数值：
-
-| 分类 | 改什么 | 不动什么 |
-|---|---|---|
-| `wands-rings` | `Wands.tsx`：随机出现的比例（`share`）。`parts.tsx` 的 `FoundSentence`：改成给出一行 `[名称, 值]`，由法杖和戒指的条目放进 `Facts` | 掉落来源列表 `DroppedBy` |
-| `enchantments` | 条目开头加 `Facts`：随机抽到的比例、发光颜色，两样现在只在页首总表里，总表照旧。友爱刻印和反熵刻印（`ArmorGlyphs.tsx`）现有的两张 `Facts` 并进开头这一张 | 各强化等级的表、触发条件的句子 |
-| `levels` | `Floors.tsx`：开局怪物数（`startCount`）、视野（`view`）。这两句改成标签和值 | 楼层没有图，也没有游戏里的说明，`Facts` 写在 `<Entry>` 的最前面。房间没有要改的 |
-| `effects` | 树肤的强度和减伤、残废的速度、狂怒的伤害这类「一个状态一两个固定的数」 | 随等级、生命变的表；要说明何时发生的句子 |
-| `heroes`、`badges`、`bosses-characters` 的角色页 | 没有要改的 | |
-
-改的步骤：
+把一个分类里写成句子的数值改成 `Facts` 的步骤：
 
 1. 只改自己分类的目录。标签先找 `core/draft.ts` 里现成的（`price`、`chance`、`pickupTitle` 等），没有时写进本分类的 `draft.ts`，中英文都写，只写名称，不带冒号和数。去掉不再用的草稿。
 2. `pnpm run wiki:compare --page 页面名 --lang en,zh-Hans,ar` 看差异。应当只有：句子换成 `<table class="facts">` 里的行，其余一处不变。锚点、链接、小标题的级别不应当变。

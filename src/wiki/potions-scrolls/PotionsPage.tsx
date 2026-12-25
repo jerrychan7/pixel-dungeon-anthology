@@ -23,7 +23,7 @@ import {
   sum,
   transmutationWell,
 } from './parts';
-import { Sources } from './Sources';
+import { foundValue, Sources } from './Sources';
 
 type PotionData = Data['potions'][string];
 
@@ -217,6 +217,10 @@ function PotionEntry(props: { data: Data; id: EntryId }) {
     ctx.text('potionShare'),
     potion.chance > 0 ? percent(potion.chance) : ctx.text('notRandom'),
   ]);
+  const found = foundValue(ctx, id);
+  if (found !== undefined) {
+    rows.push([ctx.common('pickupTitle'), found]);
+  }
   return (
     <Entry id={id}>
       <Description>{itemOf(id).desc()}</Description>

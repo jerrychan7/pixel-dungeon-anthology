@@ -19,7 +19,7 @@ export const draft = {
     rules: { files: ['logic/actors/buffs/Bleeding.ts'], digest: '3cf7a990fc68' },
   },
   'about.Blindness': {
-    en: 'You only see the cells next to you and cannot read scrolls.',
+    en: 'You only see the tiles next to you and cannot read scrolls.',
     'zh-Hans': '只看得见身边的格子，也读不了卷轴。',
     rules: {
       files: ['logic/levels/Level.ts', 'logic/items/scrolls/Scroll.ts'],
@@ -106,7 +106,7 @@ export const draft = {
     rules: { files: ['logic/actors/buffs/Poison.ts'], digest: '97690b69a046' },
   },
   'about.Rage': {
-    en: 'A monster rushes toward the noise and will cross cells it normally avoids, such as traps.',
+    en: 'A monster rushes toward the noise and will cross tiles it normally avoids, such as traps.',
     'zh-Hans': '怪物朝动静冲过来，连陷阱这类平时避开的格子也照走。',
     rules: { files: ['logic/Dungeon.ts'], digest: '5624e56e0440' },
   },
@@ -244,8 +244,8 @@ export const draft = {
     },
   },
   'does.fury': {
-    en: 'It applies while health is at or below {health}.',
-    'zh-Hans': '生命不高于 {health} 时处于这个状态。',
+    en: 'Only a berserker gets it, at or below {health} health.',
+    'zh-Hans': '只有狂战士会狂暴，生命要不高于 {health}。',
     rules: {
       files: ['logic/actors/buffs/Fury.ts', 'logic/actors/hero/Hero.ts'],
       digest: '3f8d945ae068',
@@ -269,7 +269,7 @@ export const draft = {
     },
   },
   'value.atLeast': {
-    en: 'at least {distance} cells',
+    en: 'at least {distance} tiles',
     'zh-Hans': '至少 {distance} 格',
     rules: { files: ['logic/actors/buffs/Light.ts'], digest: '0f5fa02ff9f7' },
   },
@@ -531,12 +531,12 @@ export const draft = {
   'head.now': { en: 'Damage this turn', 'zh-Hans': '本回合伤害' },
   'head.actionTime': { en: 'Time per action', 'zh-Hans': '行动耗时' },
   'does.amok': {
-    en: 'Like a monster under {rage}, it will walk over cells it normally avoids, such as traps.',
+    en: 'Like a monster under {rage}, it will walk over tiles it normally avoids, such as traps.',
     'zh-Hans': '和陷入{rage}的怪物一样，会踩过平时避开的格子，例如陷阱。',
     rules: { files: ['logic/Dungeon.ts'], digest: '5624e56e0440' },
   },
   'does.blindness': {
-    en: 'A blinded monster also sees only the cells next to it.',
+    en: 'A blinded monster also sees only the tiles next to it.',
     'zh-Hans': '怪物失明时同样只看得见身边的格子。',
     rules: {
       files: [
@@ -588,6 +588,10 @@ export const draft = {
     en: 'Damage per turn',
     'zh-Hans': '每回合伤害',
   },
+  'fact.damageDealt': {
+    en: 'Damage dealt',
+    'zh-Hans': '造成的伤害',
+  },
   'fact.speed': {
     en: 'Movement speed',
     'zh-Hans': '移动速度',
@@ -602,6 +606,10 @@ export const draft = {
   },
   'fact.restores': {
     en: 'Health restored each time',
-    'zh-Hans': '每次恢复生命',
+    'zh-Hans': '每次恢复的生命',
+  },
+  'fact.restoresEvery': {
+    en: 'Restores every',
+    'zh-Hans': '恢复间隔',
   },
 } satisfies Draft;

@@ -55,7 +55,7 @@ export const FACTS: Readonly<Record<string, Fact>> = {
     [ctx.text('fact.speed'), ctx.text('value.ofNormal', { speed: percent(data.cripple) })],
   ],
   'actors.buffs.Disguise': (data, ctx) => [[ctx.common('duration'), turns(data.disguise.turns)]],
-  'actors.buffs.Fury': (data, ctx) => [[ctx.common('damage'), times(data.fury.damage)]],
+  'actors.buffs.Fury': (data, ctx) => [[ctx.text('fact.damageDealt'), times(data.fury.damage)]],
   'actors.buffs.Light': (data, ctx) => [
     [ctx.text('fact.view'), ctx.text('value.atLeast', { distance: ltr(data.light) })],
   ],
@@ -66,7 +66,7 @@ export const FACTS: Readonly<Record<string, Fact>> = {
       ctx.text('fact.restores'),
       ctx.text('value.ofMaximum', { share: percent(data.herbalHealing.share) }),
     ],
-    [ctx.text('head.every'), turns(data.herbalHealing.every)],
+    [ctx.text('fact.restoresEvery'), turns(data.herbalHealing.every)],
   ],
   'items.armor.glyphs.Viscosity.DeferedDamage': (data, ctx) => [
     damagePerTurn(ctx, ltr(data.deferred.damage)),

@@ -61,6 +61,10 @@ export const draft = {
       digest: 'cd2980b0e829',
     },
   },
+  points: {
+    en: '{points}',
+    'zh-Hans': '{points} 点',
+  },
   warriorMage: {
     en: 'Eating any food listed here also heals a {warrior} {heal} health and gives a {mage}’s wands one charge.',
     'zh-Hans':
@@ -71,8 +75,9 @@ export const draft = {
     },
   },
   perFloor: {
-    en: 'Each ordinary floor places one food; this is it {chance} of the time. In the “{noFood}” challenge it is turned into gold.',
-    'zh-Hans': '每个普通楼层会放一份食物，是它的概率为 {chance}。在“{noFood}”挑战里它会变成金币。',
+    en: 'Each ordinary floor places one food, and the chance that this one food is of this kind is {chance}. The chance of finding it above is counted from many generated runs, so it can differ slightly. In the “{noFood}” challenge the food is turned into gold.',
+    'zh-Hans':
+      '每个普通楼层会放一份食物，这一份是这种食物的概率为 {chance}。上面的捡到概率是生成很多局数出来的，和它略有出入。在“{noFood}”挑战里食物会变成金币。',
     rules: { files: ['logic/levels/Level.ts', 'content/item-chances.ts'], digest: '2d99b9c1c847' },
   },
   alchemy: {
@@ -168,8 +173,8 @@ export const draft = {
     'zh-Hans': '通用规则',
   },
   'found.normal': {
-    en: 'every ordinary floor',
-    'zh-Hans': '普通楼层每层',
+    en: 'ordinary floors',
+    'zh-Hans': '普通楼层',
   },
   'found.depth': {
     en: 'floor {list}',

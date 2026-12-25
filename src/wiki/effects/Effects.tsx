@@ -50,7 +50,7 @@ function CommonRules(props: { data: Data }) {
   );
 }
 
-// 这几个状态的数值句子已经把它是什么说全了，不再另写一句。
+// 这几个状态的数值表和句子已经把它是什么说全了，不再另写一句。
 const DETAILS_SAY_IT: ReadonlySet<string> = new Set([
   'actors.buffs.Fury',
   'actors.buffs.GasesImmunity',

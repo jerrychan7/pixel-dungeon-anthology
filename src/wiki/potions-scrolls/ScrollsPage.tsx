@@ -23,7 +23,7 @@ import {
   SCROLL_PREFIX,
   sum,
 } from './parts';
-import { Sources } from './Sources';
+import { foundValue, Sources } from './Sources';
 
 const WIPE = 'items.scrolls.ScrollOfWipeOut';
 const HOLDER = 'items.bags.ScrollHolder';
@@ -129,6 +129,10 @@ function ScrollEntry(props: { data: Data; id: EntryId }) {
     ctx.text('scrollShare'),
     scroll.chance > 0 ? percent(scroll.chance) : ctx.text('notRandom'),
   ]);
+  const found = foundValue(ctx, id);
+  if (found !== undefined) {
+    rows.push([ctx.common('pickupTitle'), found]);
+  }
   return (
     <Entry id={id}>
       <Intro picture={id === WIPE_OUT ? itemSprite(item.image()) : undefined}>{item.desc()}</Intro>

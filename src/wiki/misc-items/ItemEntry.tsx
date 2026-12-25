@@ -180,7 +180,7 @@ function factsOf(ctx: PageInfo, id: string, entry: Entry): [JSX.Element, JSX.Ele
     rows.push([ctx.common('price'), entry.price]);
   }
   if (entry.restores !== undefined) {
-    rows.push([ctx.text('restores'), entry.restores]);
+    rows.push([ctx.text('restores'), ctx.text('points', { points: entry.restores })]);
   }
   if (entry.holds !== undefined) {
     rows.push([ctx.text('slots'), must(entry.size)]);

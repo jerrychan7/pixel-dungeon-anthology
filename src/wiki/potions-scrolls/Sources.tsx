@@ -1,6 +1,7 @@
 // 一种药剂或卷轴从哪里来。药水页和卷轴页都用。
 
 import { HeroClass } from '@logic/actors/hero/HeroClass';
+import type { JSX } from '@solidjs/web';
 import { DroppedBy } from '../components/DroppedBy';
 import { EntryLink } from '../components/links';
 import { Names } from '../components/List';
@@ -8,7 +9,7 @@ import { percent, percentRange, range } from '../components/numbers';
 import { Heading } from '../components/sections';
 import { Table } from '../components/Table';
 import { pickupChance } from '../core/found';
-import { usePage } from '../core/page-context';
+import { type PageInfo, usePage } from '../core/page-context';
 import { placedRows } from '../core/quota-table';
 import type { EntryId } from '../core/types';
 import {
@@ -98,13 +99,11 @@ function QuotaFloors(props: { data: Data; id: EntryId; kind: Quota }) {
   );
 }
 
-/** 普通楼层（不算首领层和有商店的层）捡到的概率，取整数百分比。 */
-function Found(props: { data: Data; id: EntryId }) {
-  const ctx = usePage();
-  const { data, id } = props;
-  const kind = QUOTAS[id];
-  if (kind !== undefined) {
-    return <QuotaFloors data={data} id={id} kind={kind} />;
+/** 数值表里每层捡到的概率：普通楼层（不算首领层和有商店的层），取整数百分比。 */
+export function foundValue(ctx: PageInfo, id: EntryId): JSX.Element | undefined {
+  // 专门安排的几种按规则另列一张表。
+  if (QUOTAS[id] !== undefined) {
+    return undefined;
   }
   const floors = REGIONS.flatMap(([from, to]) =>
     Array.from({ length: to - from + 1 }, (_, i) => from + i),
@@ -118,22 +117,14 @@ function Found(props: { data: Data; id: EntryId }) {
   };
   const all = mean(floors);
   if (all === 0) {
-    return false;
+    return undefined;
   }
   const lab = mean(floors.filter(hasLaboratory));
   const other = mean(floors.filter((depth) => !hasLaboratory(depth)));
   // 抽样误差约 3 个百分点：差得够多才分开写。
-  const split = lab - other >= 0.03 && lab >= other * 1.3;
-  return (
-    <>
-      <Heading>{ctx.common('pickupTitle')}</Heading>
-      <p>
-        {split
-          ? ctx.text('foundSplit', { lab: percent(lab), other: percent(other) })
-          : ctx.text('foundEven', { chance: percent(all) })}
-      </p>
-    </>
-  );
+  return lab - other >= 0.03 && lab >= other * 1.3
+    ? ctx.text('foundSplit', { lab: percent(lab), other: percent(other) })
+    : ctx.text('foundEven', { chance: percent(all) });
 }
 
 const ROOMS: Readonly<Record<string, EntryId>> = {
@@ -204,7 +195,7 @@ export function Sources(props: { data: Data; id: EntryId }) {
       )}
       {id === WIPE_OUT && <p>{ctx.text('fromAltar', { room: <EntryLink id="rooms.ALTAR" /> })}</p>}
       <DroppedBy id={id} />
-      <Found data={data} id={id} />
+      {quota !== undefined && <QuotaFloors data={data} id={id} kind={quota} />}
       {known !== undefined && (
         <p>
           {ctx.text('startKnown', {

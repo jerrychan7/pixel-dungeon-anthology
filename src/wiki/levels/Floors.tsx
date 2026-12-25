@@ -1,5 +1,6 @@
 // 楼层页的正文。
 
+import { t as contentText } from '@content/i18n';
 import type { JSX } from '@solidjs/web';
 import { floorSpans } from '../core/floor-spans';
 import { EntryLink } from '../components/links';
@@ -302,6 +303,12 @@ function FloorRules(props: { data: Data }) {
         <Names items={feelings.map((one) => ctx.text(`feeling.${one.feeling}`))} />
       </p>
       <p>{ctx.text('bossExit', { key: <EntryLink id="items.keys.SkeletonKey" /> })}</p>
+      <p>
+        {ctx.text('usualView', {
+          challenge: contentText('Challenges.darkness'),
+          cells: Math.max(...Object.values(data.floors).map((floor) => floor.viewDistance)),
+        })}
+      </p>
       <p>{ctx.text('torch', { cells: data.torchView })}</p>
       {runs > 0 && <p>{ctx.text('statsNote', { runs })}</p>}
     </Rules>

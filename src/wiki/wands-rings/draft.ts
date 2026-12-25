@@ -45,7 +45,7 @@ export const draft = {
   },
   share: {
     en: 'Share of random wands',
-    'zh-Hans': '在随机生成的法杖里占',
+    'zh-Hans': '随机法杖占比',
   },
   onTarget: {
     en: 'Damage',

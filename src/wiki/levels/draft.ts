@@ -49,7 +49,7 @@ export const draft = {
     'zh-Hans': '怪物',
   },
   startCount: {
-    en: 'Monsters',
+    en: 'Monster count',
     'zh-Hans': '怪物数',
     rules: {
       files: ['logic/levels/Level.ts', 'logic/levels/RegularLevel.ts'],
@@ -103,8 +103,8 @@ export const draft = {
       '除第一层和首领层外，下面每种特殊地形各有 {chance} 的概率（首领层的前一层不会是深渊层；第 {depth} 层只有深渊层起作用）：',
   },
   view: {
-    en: 'View',
-    'zh-Hans': '视野',
+    en: 'View distance',
+    'zh-Hans': '视野半径',
     rules: {
       files: [
         'logic/levels/CavesLevel.ts',
@@ -547,6 +547,12 @@ export const draft = {
     en: 'A lit torch raises your view to at least {cells} tiles.',
     'zh-Hans': '点火把后视野至少有 {cells} 格。',
     rules: { files: ['logic/actors/buffs/Light.ts'], digest: '0f5fa02ff9f7' },
+  },
+  usualView: {
+    en: 'Without the “{challenge}” challenge, the view distance is {cells} tiles on most floors; floors where it is shorter say so.',
+    'zh-Hans':
+      '不开挑战「{challenge}」时，多数楼层的视野半径是 {cells} 格；更短的楼层在条目里写明。',
+    rules: { files: ['logic/levels/Level.ts'], digest: '5089efb23f3c' },
   },
   'door.OPEN': {
     en: 'Ordinary door, never hidden.',
