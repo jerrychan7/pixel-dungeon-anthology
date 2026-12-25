@@ -488,7 +488,7 @@ export interface SaveFiles {
 
 `SaveStorage.write` 给每个存档文件的最外层加一项 `saveFormat`，值是整数常量 `SAVE_FORMAT_VERSION`，现在是 1，见 [SaveStorage.ts](/src/platform/SaveStorage.ts)。游戏、关卡、徽章、排行榜、遗骨文件都有。它记在每个文件里，不是整套存档记一个：各个文件写入的时间不同，一个很久以前写的关卡文件可以和刚写的游戏文件放在一起。`setAside` 另存的坏文件和离开页面时的备份照抄原文本，版本号是被抄内容原来的。
 
-它和游戏文件里的 `version` 不是一回事。`version` 是移植自原版的应用版本号，只在游戏文件里，每次发布都可能变，存档格式不一定跟着变。[Dungeon.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Dungeon.java#VERSION,saveGame)
+它和游戏文件里的 `version` 不是一回事。`version` 这一项移植自原版，值是本项目的应用版本号，只在游戏文件里，每次发布都可能变，存档格式不一定跟着变。[Dungeon.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/Dungeon.java#VERSION,saveGame)
 
 新代码不能再正确读出旧文件时，把 `SAVE_FORMAT_VERSION` 加一，并在读文件的地方（`SaveStorage.read`）写把旧内容改成新格式的步骤。没有 `saveFormat` 的文件是加这一项以前写的，内容格式和 1 相同。
 
