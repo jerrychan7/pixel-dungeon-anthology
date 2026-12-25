@@ -1,4 +1,5 @@
-// 选语言的列表，设置窗口和标题页的语言按钮都用它，只列英文和有译文的语言。列表滚动，下面离开用的按钮
+// 游戏里选语言的列表，设置窗口和标题页的语言按钮都用它，只列英文和有译文的语言。按钮里的内容和样式
+// 在 language-list.ts，首页的语言列表也用那一份；这里是换语言的过程。列表滚动，下面离开用的按钮
 // 不跟着滚。点了一种语言以后那个按钮上转着原版表示忙的小图标，这期间窗口关不掉、别的语言点不了，
 // 底部的按钮是取消；换不成时在上面再开一个窗口。原版没有这一项。新写的。
 
@@ -16,6 +17,7 @@ import { Icons } from '@content/Icons';
 import { GameInput } from '@logic/GameInput';
 import { LANGUAGES, type LanguageCode } from '@shared/languages';
 import { t as uiText } from '../i18n';
+import { languageAttributes, languageContent, languageNote } from '../language-list';
 import {
   choices,
   reloadPage,
@@ -25,12 +27,10 @@ import {
 } from '../language-session';
 import { LanguageStaleError } from '../load-language';
 import { Button } from '../widgets/Button';
-import { fitContent } from '../widgets/fit-content';
 import { Icon } from '../widgets/Icon';
 import { ScrollList } from '../widgets/ScrollList';
 import { t } from './i18n';
 import { isUnreviewed } from './language-label';
-import { LanguageName, spokenName } from './LanguageName';
 import { settingsGame } from './settings-game';
 import { WndDialog } from './WndDialog';
 import { HostStack } from './WindowHost';
@@ -68,11 +68,10 @@ export function LanguageList(props: {
   const stack = useContext(HostStack);
   let abort: AbortController | null = null;
   let list: HTMLDivElement | undefined;
-  onSettled(() => (list === undefined ? undefined : fitContent(list)));
   // 焦点放在正在用的语言上。等窗口打开以后再放：打开时浏览器会把焦点放到第一个能聚焦的地方。
   onSettled(() => {
     queueMicrotask(() => {
-      list?.querySelector<HTMLElement>('.pd-highlighted')?.focus();
+      list?.querySelector<HTMLElement>('[aria-current]')?.focus();
     });
   });
   // 列表被别的代码收掉时不再下载。
@@ -173,13 +172,15 @@ export function LanguageList(props: {
           <For each={choices}>
             {(choice) => {
               const { code, percent } = choice;
+              const attributes = languageAttributes(code, noteId, percent);
               return (
                 <Button
-                  tone={code === wantedLanguage() ? 'highlighted' : undefined}
+                  current={code === wantedLanguage()}
+                  lang={attributes.lang}
+                  label={attributes.label}
+                  describedBy={attributes.describedBy}
                   disabled={loading() !== null && loading()?.code !== code}
                   busy={loading()?.code === code}
-                  label={spokenName(code, percent)}
-                  describedBy={isUnreviewed(code) ? noteId : undefined}
                   onClick={() => {
                     choose(code);
                   }}
@@ -191,23 +192,13 @@ export function LanguageList(props: {
                     </Show>
                   }
                 >
-                  <LanguageName code={code} percent={percent} />
-                  <Show when={isUnreviewed(code)}>
-                    {/* 星号放在 <bdi> 外面，跟着界面的方向排在名字后面。U+2060 让它不单独换到下一行。
-                        读屏软件不念星号，念按钮的说明，也就是列表最后那一句。 */}
-                    <span class="pd-language-name" aria-hidden="true">
-                      {'\u2060*'}
-                    </span>
-                  </Show>
+                  {languageContent(code, percent)}
                 </Button>
               );
             }}
           </For>
           <Show when={choices.some((choice) => isUnreviewed(choice.code))}>
-            <p class="pd-languages-note" id={noteId}>
-              <span aria-hidden="true">* </span>
-              {t('Language.unreviewed')}
-            </p>
+            {languageNote(noteId, t('Language.unreviewed'))}
           </Show>
           {/* 这一行一直在，里面的字变了读屏软件才会念。 */}
           <p class="pd-visually-hidden" role="status">

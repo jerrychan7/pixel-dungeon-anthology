@@ -20,6 +20,10 @@ export interface ButtonProps {
   readonly label?: string | undefined;
   /** 补充说明这个按钮的元素的 id */
   readonly describedBy?: string | undefined;
+  /** 读屏软件念按钮的名称时按这种语言念 */
+  readonly lang?: string | undefined;
+  /** 一组按钮里正在用的那一个，标给读屏软件 */
+  readonly current?: boolean;
   readonly tone?: 'highlighted' | undefined;
   readonly autofocus?: boolean;
   /** 不放默认的点击声，原版不是 RedButton 的部件用 */
@@ -49,6 +53,8 @@ export function Button(props: ButtonProps) {
       autofocus={props.autofocus}
       aria-label={props.label}
       aria-describedby={props.describedBy}
+      aria-current={props.current === true ? 'true' : undefined}
+      lang={props.lang}
       aria-keyshortcuts={props.onLongPress === undefined ? undefined : 'Shift+Enter'}
       {...handlers}
     >

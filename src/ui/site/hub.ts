@@ -5,14 +5,7 @@ import { GAME_INFO } from '@content/game-info';
 import { defaultZoomFor } from '@shared/default-zoom';
 import { hubFontFile, hubPixelLanguage } from '@shared/hub-font';
 import { language as shownLanguage, textDirection } from '@shared/i18n';
-import {
-  ENGLISH_LANGUAGE_WORD,
-  LANGUAGE_CODES,
-  LANGUAGES,
-  type LanguageCode,
-  languageInfo,
-  shownName,
-} from '@shared/languages';
+import { ENGLISH_LANGUAGE_WORD, LANGUAGE_CODES, type LanguageCode } from '@shared/languages';
 import { FONT_SHEETS } from '@shared/bitmap-font';
 import { NAME_FONT_SIZES, nameFontFamily, nameFontFile, pixelFontFamily } from '@shared/pixel-font';
 import { sourceUrl } from '@shared/project-url';
@@ -23,8 +16,10 @@ import { chooseLanguage, useLanguage } from '../apply-language';
 import { ASSET_PATH } from '../asset-path';
 import { applyUiFonts, bitmapFontFamily, bitmapFontFile } from '../bitmap-font-css';
 import { deployUrl } from '../deploy-url';
+import { languageAttributes, languageContent, languageNote } from '../language-list';
 import { cutChrome } from '../widgets/chrome-patches';
 import { applyUiScale, uiPixel } from '../widgets/scale';
+import { isUnreviewed } from '../windows/language-label';
 import { t } from './i18n';
 import { MESSAGES } from './messages';
 
@@ -34,7 +29,6 @@ const TEXTS: Readonly<Record<string, () => string>> = {
   language: () => t('Hub.language'),
   close: () => t('Hub.close'),
   unofficial: () => t('Hub.unofficial'),
-  unreviewed: () => t('Hub.unreviewed'),
   sourceCode: () => t('Hub.sourceCode'),
   licenses: () => t('Hub.licenses'),
   pixelDungeonName: () => t('PixelDungeon.name'),
@@ -50,6 +44,9 @@ const TEXTS: Readonly<Record<string, () => string>> = {
 export function wikiHref(code: string): string {
   return code === 'en' || code === 'test' ? 'wiki/original/' : `wiki/original/${code}/`;
 }
+
+/** 语言列表最后解释星号那一句的 id。 */
+const NOTE_ID = 'hub-note';
 
 /** 内容宽度按这么多个原版像素算界面倍数：标题横幅宽 128，两边留边。 */
 const DESIGN_WIDTH = 150;
@@ -209,26 +206,18 @@ export function startHub(): () => void {
     const item = document.createElement('button');
     item.type = 'button';
     item.classList.add('hub-button', 'frame--button');
-    // 读屏软件念按钮的 aria-label 时按按钮的语言念。
-    item.lang = code;
-    const name = document.createElement('bdi');
-    name.className = 'hub-name';
-    name.lang = code;
-    name.textContent = shownName(code);
-    item.append(name);
-    // 画出来的字和名字不一样时（阿拉伯语用展示形式），读屏软件念正常的名字。
-    if (shownName(code) !== LANGUAGES[code].name) {
-      item.setAttribute('aria-label', LANGUAGES[code].name);
+    const attributes = languageAttributes(code, noteId);
+    item.lang = attributes.lang;
+    if (attributes.label !== undefined) {
+      item.setAttribute('aria-label', attributes.label);
     }
-    if (languageInfo(code).unreviewed === true) {
-      const star = document.createElement('span');
-      // 和名字用同一个小字体：首页自己的小字体只含首页词条里的字。
-      star.className = 'hub-name';
-      star.setAttribute('aria-hidden', 'true');
-      star.textContent = '*';
-      item.append(star);
-      item.setAttribute('aria-describedby', noteId);
+    if (attributes.describedBy !== undefined) {
+      item.setAttribute('aria-describedby', attributes.describedBy);
     }
+    const text = document.createElement('span');
+    text.className = 'pd-button-text';
+    text.append(...languageContent(code));
+    item.append(text);
     if (code === shownLanguage()) {
       item.setAttribute('aria-current', 'true');
     }
@@ -243,8 +232,10 @@ export function startHub(): () => void {
   button.addEventListener(
     'click',
     () => {
-      const note = find<HTMLElement>('.hub-note');
-      list.replaceChildren(...LANGUAGE_CODES.map((code) => choiceButton(code, note.id)));
+      list.replaceChildren(
+        ...LANGUAGE_CODES.map((code) => choiceButton(code, NOTE_ID)),
+        ...(LANGUAGE_CODES.some(isUnreviewed) ? [languageNote(NOTE_ID, t('Hub.unreviewed'))] : []),
+      );
       dialog.showModal();
       list.querySelector<HTMLElement>('[aria-current]')?.focus();
     },

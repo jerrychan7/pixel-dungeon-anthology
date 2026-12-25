@@ -24,7 +24,6 @@ export const COMPONENTS = {
   InterlevelScene: '.pd-interlevel',
   LanguageButton: '.pd-lang',
   LanguageList: '.pd-languages',
-  LanguageName: '.pd-language-name',
   LanguageNotice: '.bottom-notices [role="alert"] .pd-notice-actions > button + button',
   LootIndicator: '.pd-tag-item',
   PickedUpItem: '.pd-picked-up',

@@ -1,0 +1,43 @@
+/*
+ * 语言列表的样式，首页和游戏共用。.pd-languages 是放各语言按钮的元素。长度是 --px 的倍数。
+ * 按钮的外框和字体由各页面自己的按钮样式定。
+ */
+
+.pd-languages {
+  display: grid;
+  /* 放得下几列排几列。一列至少放得下最长的单词和后面的星号。 */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(9rem, var(--px) * 76)), 1fr));
+  gap: calc(var(--px) * 2);
+}
+
+.pd-languages > button {
+  min-width: 0;
+  padding-inline: var(--px);
+  /* 名字放不下一行时换行，一个单词比一列还宽时在单词中间断开。 */
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.pd-languages > button > .pd-button-text {
+  min-width: 0;
+}
+
+/* 当前语言。 */
+.pd-languages > [aria-current] {
+  color: var(--color-title);
+}
+
+.pd-language-name {
+  font: var(--text-language-name);
+}
+
+/* 解释星号的小字占满一行。 */
+.pd-languages > p {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.pd-languages > .pd-languages-note {
+  font: var(--text-caption);
+  text-align: center;
+}

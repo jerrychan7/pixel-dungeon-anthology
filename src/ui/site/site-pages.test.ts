@@ -18,7 +18,6 @@ const SHOWN: Readonly<Record<string, string>> = {
   language: en.Hub.language,
   close: en.Hub.close,
   unofficial: en.Hub.unofficial,
-  unreviewed: en.Hub.unreviewed,
   sourceCode: en.Hub.sourceCode,
   licenses: en.Hub.licenses,
   pixelDungeonName: en.PixelDungeon.name,

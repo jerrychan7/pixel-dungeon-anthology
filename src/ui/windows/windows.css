@@ -15,6 +15,12 @@
   --window-width: 126;
 }
 
+/* 语言列表放得下几列排几列（见 language-list.css），和首页的语言窗口一样宽。设置窗口换成语言列表时
+   也用这个宽度，所以写在上一条后面。 */
+.pd-window-frame:has(.pd-languages) {
+  --window-width: 180;
+}
+
 .pd-window-frame:has([data-window='WndHero']) {
   --window-width: 114;
 }
@@ -268,25 +274,6 @@
   gap: calc(var(--px) * 2);
 }
 
-.pd-languages {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: calc(var(--px) * 2);
-}
-
-.pd-language-name {
-  font: var(--text-language-name);
-}
-
-/* 有名字放不下时两列按名字的宽度分，窗口跟着加宽；屏幕那么宽还放不下就排成一列。见 fit-content.ts。 */
-.pd-languages[data-fit='wide'] {
-  grid-template-columns: repeat(2, minmax(min-content, 1fr));
-}
-
-.pd-languages[data-fit='narrow'] {
-  grid-template-columns: minmax(0, 1fr);
-}
-
 .pd-languages > .pd-button[aria-busy='true'] {
   position: relative;
 }
@@ -306,17 +293,6 @@
   .pd-languages-busy {
     animation: none;
   }
-}
-
-/* 解释星号的小字占满一行。 */
-.pd-languages p {
-  grid-column: 1 / -1;
-  margin: 0;
-}
-
-.pd-languages .pd-languages-note {
-  font: var(--text-caption);
-  text-align: center;
 }
 
 .pd-zoom {

@@ -1,17 +1,32 @@
-// 语言列表底部离开用的按钮：两个入口点了各自到哪里，列表滚到底时它还在。新写的。
+// 语言列表：两个入口打开时的样子，底部离开用的按钮点了各自到哪里，各种屏幕和语言下的版面。新写的。
 
 import { expect, test } from 'vitest';
+import { LANGUAGE_CODES } from '@shared/languages';
+import {
+  brokenWords,
+  buttonText,
+  clippedText,
+  covered,
+  outside,
+  scrollbars,
+} from '../testing/checks';
+import { fontsUsed } from '../testing/fonts-used';
 import { cleanUp, press, settle } from '../testing/env';
 import { SCREENS } from '../testing/screens';
+import { type Viewport, VIEWPORTS } from '../testing/viewports';
 
 const PHONE_LANDSCAPE = { width: 568, height: 320, density: 2 };
 
-async function open(name: string): Promise<void> {
+function screenNamed(name: string) {
   const screen = SCREENS.find((s) => s.name === name);
   if (screen === undefined) {
     throw new Error(`没有 ${name} 这一屏`);
   }
-  await screen.show(PHONE_LANDSCAPE, 'en');
+  return screen;
+}
+
+async function open(name: string, viewport: Viewport = PHONE_LANDSCAPE): Promise<void> {
+  await screenNamed(name).show(viewport, 'en');
 }
 
 const find = (selector: string) => document.querySelector<HTMLElement>(selector);
@@ -54,7 +69,7 @@ test.each(['语言按钮打开的语言列表', '语言列表'])(
   '%s：打开时焦点在正在用的语言上',
   async (name) => {
     await open(name);
-    expect(document.activeElement).toBe(get('.pd-languages .pd-highlighted'));
+    expect(document.activeElement).toBe(get('.pd-languages [aria-current]'));
     cleanUp();
   },
 );
@@ -75,6 +90,83 @@ test('名字都用语言名字的小字体画', async () => {
   for (const name of names) {
     expect(getComputedStyle(name).fontFamily).toMatch(/^pd-names-/);
   }
+  cleanUp();
+});
+
+/** 列表排了几列。 */
+const columns = () =>
+  new Set(
+    [...document.querySelectorAll('.pd-languages > button')].map((button) =>
+      Math.round(button.getBoundingClientRect().left),
+    ),
+  ).size;
+
+test.each([
+  { viewport: { width: 320, height: 568, density: 2 }, expected: 1 },
+  { viewport: { width: 1280, height: 720, density: 1 }, expected: 2 },
+])('$viewport.width 宽时排 $expected 列', async ({ viewport, expected }) => {
+  await open('语言按钮打开的语言列表', viewport);
+  expect(columns()).toBe(expected);
+  cleanUp();
+});
+
+test.each(
+  ['语言按钮打开的语言列表', '语言列表'].flatMap((name) =>
+    VIEWPORTS.map((viewport) => ({ name, ...viewport })),
+  ),
+)(
+  '$name：$width×$height 上每种语言都放得下',
+  async ({ name, ...viewport }) => {
+    const screen = screenNamed(name);
+    for (const code of LANGUAGE_CODES) {
+      await screen.show(viewport, code);
+      await document.fonts.ready;
+      await settle();
+      const dialog = get('dialog');
+      const problems = [
+        ...scrollbars(dialog),
+        ...outside(),
+        ...covered(),
+        ...buttonText(dialog),
+        ...clippedText(dialog),
+        ...brokenWords(dialog),
+      ].map((p) => `${p.check} ${p.element} ${p.detail}`);
+      expect([code, problems]).toEqual([code, []]);
+      const frame = get('.pd-window-frame');
+      const list = get('.pd-scroll');
+      // 文字对齐把字右移最多半个像素，算进可滚动范围会多出 1 像素。
+      expect([code, list.scrollWidth - list.clientWidth <= 1]).toEqual([code, true]);
+      const outer = frame.getBoundingClientRect();
+      const inner = list.getBoundingClientRect();
+      // 列表和里面的按钮都在外框里面，不压到框上。
+      for (const button of list.querySelectorAll('button')) {
+        const { left, right } = button.getBoundingClientRect();
+        expect([code, left >= inner.left - 0.5, right <= inner.right + 0.5]).toEqual([
+          code,
+          true,
+          true,
+        ]);
+      }
+      expect([code, inner.left > outer.left, inner.right < outer.right]).toEqual([
+        code,
+        true,
+        true,
+      ]);
+      cleanUp();
+    }
+  },
+  120_000,
+);
+
+test.each(['zh-Hans', 'ar'] as const)('%s 界面下星号用像素字体画', async (code) => {
+  const screen = screenNamed('语言按钮打开的语言列表');
+  await screen.show(PHONE_LANDSCAPE, code);
+  await document.fonts.ready;
+  const stars = '.pd-languages button [aria-hidden], .pd-languages-note > [aria-hidden]';
+  const count = document.querySelectorAll(stars).length;
+  expect(count, '前提').toBeGreaterThan(1);
+  const used = await fontsUsed(stars);
+  expect(used.filter((fonts) => fonts.length === 0 || fonts.some((f) => !f.custom))).toEqual([]);
   cleanUp();
 });
 

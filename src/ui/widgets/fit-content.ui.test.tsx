@@ -1,4 +1,4 @@
-// 按钮里的字放不下时版面跟着内容走：语言列表、排行榜详情的标签、地面结局页的按钮。测试把按钮上的字
+// 按钮里的字放不下时版面跟着内容走：排行榜详情的标签、地面结局页的按钮。测试把按钮上的字
 // 换成长的，看版面怎样变。新写的。
 
 import { expect, test } from 'vitest';
@@ -51,28 +51,6 @@ async function rename(elements: HTMLElement[], text: string): Promise<() => Prom
   await set(elements.map(() => text));
   return () => set(before);
 }
-
-test('语言列表：放得下不加属性；放不下先加宽，再排成一列；字变短后变回原样', async () => {
-  await open('语言按钮打开的语言列表');
-  const list = get('.pd-languages');
-  const frame = get('.pd-window-frame');
-  const width = box(frame).width;
-  expect(list.dataset['fit']).toBeUndefined();
-  const names = all('.pd-languages bdi').slice(0, 1);
-
-  const restore = await rename(names, 'W'.repeat(25));
-  expect(list.dataset['fit']).toBe('wide');
-  expect(box(frame).width).toBeGreaterThan(width);
-  await restore();
-  expect(list.dataset['fit']).toBeUndefined();
-  expect(box(frame).width).toBe(width);
-
-  await rename(names, 'W'.repeat(70));
-  expect(list.dataset['fit']).toBe('narrow');
-  const lefts = all('.pd-languages > .pd-button').map((button) => box(button).left);
-  expect(new Set(lefts).size).toBe(1);
-  cleanUp();
-});
 
 test('标签：放得下不加属性；放不下先加宽；屏幕加宽后去掉属性', async () => {
   await open('排行榜里的数据页');

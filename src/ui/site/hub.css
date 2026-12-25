@@ -154,10 +154,6 @@
   filter: brightness(1.2);
 }
 
-.hub-button[aria-current] {
-  color: var(--color-title);
-}
-
 .hub :is(a, button):focus-visible {
   outline: 3px solid var(--color-title);
   outline-offset: 2px;
@@ -249,20 +245,13 @@
   background-color: #000;
 }
 
+/* 列数和间距见 language-list.css。 */
 .hub-list {
-  display: grid;
-  /* 一列至少放得下最长的单词和后面的星号。 */
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(9rem, var(--px) * 76)), 1fr));
-  gap: calc(var(--px) * 2);
   /* 屏幕很矮时列表也留得下一行，整个窗口不再缩。 */
   min-height: 52px;
   overflow: auto;
   /* 焦点框画在按钮外面，留出地方才不被裁掉。 */
   padding: 5px;
-}
-
-.hub-list > .hub-button {
-  padding-inline: var(--px);
 }
 
 /* 脚本跑起来以后换成游戏的字体，上边给语言按钮让出地方，标题不和它叠在一起。 */
@@ -278,10 +267,6 @@
 
 .hub-scripted .hub-button {
   font: var(--text-button);
-}
-
-.hub-scripted .hub-name {
-  font: var(--text-language-name);
 }
 
 .hub-scripted .hub-version {
