@@ -10,10 +10,15 @@ import { ScrollOfTerror } from '@logic/items/scrolls/ScrollOfTerror';
 import { LevelGrid } from '@logic/levels/LevelGrid';
 import { SungrassSeed } from '@logic/plants/Sungrass';
 import { openScene, place } from '../core/scene';
-import { testCategory } from '../core/testing';
+import { testCategory, NO_SHARED, TEST_ATLAS, entryOf, rowsOf, cellsOf } from '../core/testing';
 import { chanceThat, walk } from '../core/walk';
 import { collect } from './collect';
 import { potionsScrolls } from '.';
+import { setLanguage } from '@shared/i18n';
+import { elementsOf } from '../core/body';
+import { textOfMarkup } from '../core/markup';
+import { createPageInfo } from '../core/page-info';
+import { anchorOf } from '../core/anchors';
 
 testCategory(potionsScrolls);
 
@@ -175,5 +180,45 @@ describe('楼层规则', () => {
       return far.buff(Terror) !== null;
     };
     expect([afraid(false), afraid(true)]).toEqual([false, true]);
+  });
+});
+
+// 一个条目开头数值表的各行，每行是名称和值的文字。
+function factsIn(anchor: string): string[][] {
+  openScene();
+  setLanguage('en');
+  const info = createPageInfo({
+    language: 'en',
+    page: 'potions',
+    // 每层都按 10% 给，页面上的数不随抽样结果变。
+    shared: {
+      ...NO_SHARED,
+      found: Array.from({ length: 25 }, (_, i) => ({
+        item: 'items.potions.PotionOfHealing',
+        depth: i + 1,
+        chance: 0.1,
+        shopChance: 0,
+        rooms: [],
+      })),
+    },
+    category: 'potions-scrolls',
+    drafts: new Map([['potions-scrolls', potionsScrolls.draft]]),
+    atlas: TEST_ATLAS,
+  });
+  const html = potionsScrolls.restore(data).render('potions', info);
+  const table = elementsOf(entryOf(html, anchor), 'table').find(({ tag }) =>
+    tag.includes('class="facts"'),
+  );
+  return rowsOf(table?.inside ?? '').map((row) => cellsOf(row).map(textOfMarkup));
+}
+
+describe('条目开头的数值表', () => {
+  it('治疗药剂的价钱、随机占比和捡到概率', () => {
+    expect(factsIn(anchorOf('items.potions.PotionOfHealing').anchor)).toEqual([
+      ['Sells for', '30'],
+      ['Shop price on floors 6 / 11 / 16 / 21', '300 / 450 / 600 / 750'],
+      ['Share of random potions', '29.8%'],
+      ['Chance of finding it on each floor', 'ordinary floors, about 10%'],
+    ]);
   });
 });

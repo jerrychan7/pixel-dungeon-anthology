@@ -26,12 +26,17 @@ import { castWand, cellAt, putTarget, Target, upgradeTo } from '../core/measure'
 import { ChoiceRandom, seededRandom, withRandom } from '../core/random';
 import { openScene, place } from '../core/scene';
 import { ruleFiles } from '../core/scan';
-import { testCategory } from '../core/testing';
+import { testCategory, NO_SHARED, TEST_ATLAS, entryOf, rowsOf, cellsOf } from '../core/testing';
 import { collectRings, wearing } from './collect-rings';
 import { collectWands } from './collect-wands';
 import { RESISTED, SHORTENED } from './Rings';
 import { THROUGH } from './Wands';
 import { wandsRings } from '.';
+import { setLanguage } from '@shared/i18n';
+import { elementsOf } from '../core/body';
+import { textOfMarkup } from '../core/markup';
+import { createPageInfo } from '../core/page-info';
+import { anchorOf } from '../core/anchors';
 
 testCategory(wandsRings);
 
@@ -294,5 +299,34 @@ describe('戒指的数', () => {
     expect(rings.entries['items.rings.RingOfElements']).toMatchObject({
       resisted: { min: 0, max: 10 },
     });
+  });
+});
+
+// 一个条目开头数值表的各行，每行是名称和值的文字。
+function factsIn(anchor: string): string[][] {
+  openScene();
+  setLanguage('en');
+  const info = createPageInfo({
+    language: 'en',
+    page: 'wands',
+    shared: NO_SHARED,
+    category: 'wands-rings',
+    drafts: new Map([['wands-rings', wandsRings.draft]]),
+    atlas: TEST_ATLAS,
+  });
+  const html = wandsRings
+    .restore({ wands: collectWands(), rings: collectRings() })
+    .render('wands', info);
+  const table = elementsOf(entryOf(html, anchor), 'table').find(({ tag }) =>
+    tag.includes('class="facts"'),
+  );
+  return rowsOf(table?.inside ?? '').map((row) => cellsOf(row).map(textOfMarkup));
+}
+
+describe('条目开头的数值表', () => {
+  it('火球法杖的随机占比', () => {
+    expect(factsIn(anchorOf('items.wands.WandOfFirebolt').anchor)).toEqual([
+      ['Share of random wands', '13.3%'],
+    ]);
   });
 });

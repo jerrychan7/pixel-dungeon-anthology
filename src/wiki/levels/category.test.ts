@@ -11,10 +11,14 @@ import { storedClasses } from '@logic/register-all';
 import { Bundle } from '@platform/Bundle';
 import { castWand } from '../core/measure';
 import { openScene, place, type Scene, WikiLevel } from '../core/scene';
-import { testCategory } from '../core/testing';
+import { testCategory, NO_SHARED, TEST_ATLAS, entryOf, rowsOf, cellsOf } from '../core/testing';
 import { collect as potionsScrolls } from '../potions-scrolls/collect';
 import { levels } from '.';
 import { collectLevels } from './collect';
+import { setLanguage } from '@shared/i18n';
+import { elementsOf } from '../core/body';
+import { textOfMarkup } from '../core/markup';
+import { createPageInfo } from '../core/page-info';
 
 testCategory(levels);
 
@@ -139,5 +143,33 @@ describe('新怪物与夜晚', () => {
     expect(data.respawn).toEqual({ day: 50, night: 25, nightEnds: 7 });
     const without = Object.values(data.floors).filter((floor) => !floor.respawns);
     expect(without.map((floor) => floor.depth)).toEqual([5, 10, 15, 20, 21, 25, 26]);
+  });
+});
+
+// 一个条目开头数值表的各行，每行是名称和值的文字。
+function factsIn(anchor: string): string[][] {
+  openScene();
+  setLanguage('en');
+  const info = createPageInfo({
+    language: 'en',
+    page: 'floors',
+    shared: NO_SHARED,
+    category: 'levels',
+    drafts: new Map([['levels', levels.draft]]),
+    atlas: TEST_ATLAS,
+  });
+  const html = levels.restore(collectLevels()).render('floors', info);
+  const table = elementsOf(entryOf(html, anchor), 'table').find(({ tag }) =>
+    tag.includes('class="facts"'),
+  );
+  return rowsOf(table?.inside ?? '').map((row) => cellsOf(row).map(textOfMarkup));
+}
+
+describe('楼层开头的数值表', () => {
+  it('第 22 层的怪物数和视野', () => {
+    expect(factsIn('floor-22')).toEqual([
+      ['Monster count', '4–6'],
+      ['View distance', '3 tiles'],
+    ]);
   });
 });

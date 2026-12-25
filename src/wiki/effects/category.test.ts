@@ -28,10 +28,19 @@ import { buffState, castWand, cellAt, putTarget, upgradeTo } from '../core/measu
 import type { BuffSource } from '../core/types';
 import { openScene } from '../core/scene';
 import { createPageInfo } from '../core/page-info';
-import { storedCollect, NO_SHARED, TEST_ATLAS, testCategory } from '../core/testing';
-import { collect } from './collect';
+import {
+  storedCollect,
+  NO_SHARED,
+  TEST_ATLAS,
+  testCategory,
+  entryOf,
+  rowsOf as tableRows,
+  cellsOf,
+} from '../core/testing';
+import { collect, BUFF_IDS } from './collect';
 import { attachSites, howOf, missingSources, ownSources, rowsOf } from './sources';
 import { effects } from '.';
+import { FACTS } from './details';
 
 testCategory(effects);
 
@@ -369,5 +378,39 @@ describe('树肤的初始强度', () => {
       found.add(hero.buff(Barkskin)?.level() ?? 0);
     }
     expect([...found].toSorted((a, b) => a - b)).toEqual([0, 7]);
+  });
+});
+
+// 一个条目开头数值表的各行，每行是名称和值的文字。
+function factsIn(anchor: string): string[][] {
+  openScene();
+  setLanguage('en');
+  const info = createPageInfo({
+    language: 'en',
+    page: 'effects',
+    shared: NO_SHARED,
+    category: 'effects',
+    drafts: new Map([['effects', effects.draft]]),
+    atlas: TEST_ATLAS,
+  });
+  const html = effects.restore(data).render('effects', info);
+  const table = elementsOf(entryOf(html, anchor), 'table').find(({ tag }) =>
+    tag.includes('class="facts"'),
+  );
+  return tableRows(table?.inside ?? '').map((row) => cellsOf(row).map(textOfMarkup));
+}
+
+describe('条目开头的数值表', () => {
+  it('每一行数值表的键都是页面上的状态', () => {
+    expect(BUFF_IDS).toEqual(expect.arrayContaining(Object.keys(FACTS)));
+  });
+
+  it('燃烧、狂暴和发光', () => {
+    expect(factsIn('burning')).toEqual([
+      ['Damage per turn', '1–4'],
+      ['Duration', 'up to 8 turns'],
+    ]);
+    expect(factsIn('fury')).toEqual([['Damage dealt', '×1.5']]);
+    expect(factsIn('light')).toEqual([['View distance', 'at least 4 tiles']]);
   });
 });
