@@ -1,7 +1,6 @@
 // 房间页的正文。
 
 import type { JSX } from '@solidjs/web';
-import { floorSpans } from '../core/floor-spans';
 import { EntryLink, PageLink } from '../components/links';
 import { EntryLinks, marksOf, Names } from '../components/List';
 import { ltr, percent, percentRange, span } from '../components/numbers';
@@ -11,7 +10,7 @@ import { ANCHORS } from '../core/anchors';
 import { type PageInfo, usePage } from '../core/page-context';
 import type { EntryId } from '../core/types';
 import type { LevelsData as Data } from './collect';
-import { about } from './parts';
+import { about, floorList } from './parts';
 import { RoomExtra } from './RoomExtra';
 import { type RoomStatistics, storedStatistics } from './statistics';
 
@@ -184,7 +183,7 @@ function FloorLines(props: { room: RoomStatistics }) {
   const rest = room.floors.filter((one) => one.chance <= 0.5);
   const main = rest.length > 0 ? rest : often;
   const floors = (list: RoomStatistics['floors']): JSX.Element =>
-    ltr(floorSpans(list.map((one) => one.depth)).join(marksOf(ctx.language).comma));
+    floorList(list.map((one) => one.depth));
   const usual = room.floors.map((one) => one.depth).join(' ') === usualFloors();
   return (
     <>
@@ -259,7 +258,7 @@ function RoomRules(props: { data: Data }) {
       {rooms.length > 0 && (
         <p>
           {ctx.text('usualFloors', {
-            floors: ltr(floorSpans(depths).join(marksOf(ctx.language).comma)),
+            floors: floorList(depths),
           })}
         </p>
       )}

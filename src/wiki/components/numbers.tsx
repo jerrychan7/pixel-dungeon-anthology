@@ -48,7 +48,19 @@ export function percentRange(
   write: (p: number) => JSX.Element = percent,
 ): JSX.Element {
   const [low, high] = [write(min), write(max)];
-  return plainText(low) === plainText(high) ? low : [low, '–', high];
+  if (plainText(low) === plainText(high)) {
+    return low;
+  }
+  const both = [low, '–', high];
+  // 从右往左的页面里两端各是一段从左往右的文字，整个范围不套一层时高的一端会排到前面。
+  const code = language();
+  return code === 'he' || code === 'ar' ? (
+    <bdi dir="ltr" class="wraps">
+      {both}
+    </bdi>
+  ) : (
+    both
+  );
 }
 
 /** 倍数，最多两位小数：×1.5。 */

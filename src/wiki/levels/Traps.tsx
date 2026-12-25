@@ -3,14 +3,14 @@
 import { SewerLevel } from '@logic/levels/SewerLevel';
 import { Terrain } from '@logic/levels/Terrain';
 import type { JSX } from '@solidjs/web';
-import { floorSpans } from '../core/floor-spans';
 import { EntryLink } from '../components/links';
-import { marksOf, Names } from '../components/List';
-import { ltr, percent, percentRange, span, wholePercent } from '../components/numbers';
+import { Names } from '../components/List';
+import { percent, percentRange, span, wholePercent } from '../components/numbers';
 import { Heading } from '../components/sections';
 import { Table } from '../components/Table';
 import { type PageInfo, usePage } from '../core/page-context';
 import { TERRAIN_ANCHORS } from '../core/terrain-anchors';
+import { floorList } from './parts';
 import type { LevelsData as Data } from './collect';
 import { storedStatistics } from './statistics';
 
@@ -109,7 +109,7 @@ export function TrapSection(props: { data: Data }) {
             {depths.length > 0 && (
               <p>
                 {ctx.text('trapFloors', {
-                  floors: ltr(floorSpans(depths).join(marksOf(ctx.language).comma)),
+                  floors: floorList(depths),
                 })}
               </p>
             )}

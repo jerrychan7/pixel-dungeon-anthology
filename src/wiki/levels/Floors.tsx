@@ -2,7 +2,6 @@
 
 import { t as contentText } from '@content/i18n';
 import type { JSX } from '@solidjs/web';
-import { floorSpans } from '../core/floor-spans';
 import { EntryLink } from '../components/links';
 import { EntryLinks, marksOf, Names } from '../components/List';
 import { ltr, percent, percentRange, range, span } from '../components/numbers';
@@ -15,7 +14,7 @@ import { usePage } from '../core/page-context';
 import { placedRows } from '../core/quota-table';
 import type { EntryId } from '../core/types';
 import { DEPTH_LIST, type LevelsData } from './collect';
-import { about } from './parts';
+import { about, floorList } from './parts';
 import { type Statistics, storedStatistics } from './statistics';
 import { TrapSection } from './Traps';
 
@@ -145,7 +144,7 @@ function QuestPeople(props: { start: number; end: number }) {
     const chance = seen.reduce((sum, one) => sum + one.chance, 0);
     const params = {
       npc: <EntryLink id={id} />,
-      floors: ltr(floorSpans(seen.map((one) => one.depth)).join(marksOf(ctx.language).comma)),
+      floors: floorList(seen.map((one) => one.depth)),
     };
     return chance > 0.999 ? (
       <p>{ctx.text('questSure', params)}</p>
@@ -244,7 +243,7 @@ function PickupSection(props: { data: Data }) {
       .map(([id, values]) => ({ depth: Number(id.slice('floors.'.length)), values }))
       .filter((one) => one.depth >= region.start && one.depth <= region.end);
     return [
-      ltr(floorSpans(found.map((one) => one.depth)).join(marksOf(ctx.language).comma)),
+      floorList(found.map((one) => one.depth)),
       ...ASSIGNED.map((item) => {
         const values = found.map((one) => one.values[item] ?? 0);
         return percentRange(Math.min(...values), Math.max(...values));
@@ -328,7 +327,7 @@ function RespawnSection(props: { data: Data }) {
       <p>{ctx.text('respawn', { day })}</p>
       <p>
         {ctx.text('respawnNone', {
-          floors: ltr(floorSpans(none).join(marksOf(ctx.language).comma)),
+          floors: floorList(none),
         })}
       </p>
       <p>{ctx.text('night', { hour: nightEnds, night })}</p>
