@@ -266,13 +266,13 @@
 
 ### 怎样截
 
-脚本 `scripts/wiki/interface-picture.ts` 用 Playwright 打开开发服务器上的游戏，和现有的界面检查用同一个浏览器。
+脚本 [interface-picture.ts](/scripts/wiki/interface-picture.ts) 自己开一个开发服务器，用 Playwright 在一个全新的浏览器环境里打开游戏，和现有的界面检查用同一个浏览器。平时玩的存档和设置它碰不到。重截用 `node scripts/wiki/interface-picture.ts`。
 
 - 窗口取游戏竖屏允许的最小宽高，屏幕密度取一。这时游戏的默认倍数正好是一，一个原版像素就是图里的一个像素，图最小而且不模糊。最小宽高在 [default-zoom.ts](/src/shared/default-zoom.ts#MIN_WIDTH_P,MIN_HEIGHT_P)。
-- 场面由脚本摆：开新局，把地图换成一间手写的小房间，清掉原来的怪物和物品，再放上一只相邻的怪物、一只睡着的怪物、脚下的物品、一个状态、被打断的动作、两格快捷栏，让全部部分同时出现。
-- 图里不留文字：消息不画，也不在有飘字时截。所以不用每种语言一张，只要从左往右和从右往左各一张。
-- 截图的同时从页面上量出每个部分的位置，和图一起存。编号按这些位置放，不手写坐标；小的部分另写一个偏移，免得编号盖住它。
-- 图存成无损 WebP：`src/wiki/interface/screen-ltr.webp`、`screen-rtl.webp`，位置存在同一目录的 `screen.json`。打包时改成 `assets/wiki-` 开头带哈希的名字，照 wiki 别的文件处理。
+- 场面由 [interface-scene.ts](/src/ui/testing/interface-scene.ts#stageScene,interruptScene) 摆：开新局，把整层换成一间手写的小房间，放上一只相邻的怪物、一只睡着的怪物、脚下的物品、一个状态、两格快捷栏，存档，刷新页面再继续；读档以后再记上被打断的动作、让怪物头上出现血条。走一遍存档和读档，画面是按新的一层建出来的。
+- 图里不留文字：消息不画，飘字和闪白放完以后才截。所以不用每种语言一张，只要从左往右（英语界面）和从右往左（阿拉伯语界面）各一张。
+- 截图的同时从页面上量出每个部分的位置，和图一起存。编号放在哪一边写在 [parts.ts](/src/wiki/interface/parts.ts#PARTS)，不手写坐标。图的上面和下面各留一条空白，状态栏最上面一排和工具栏的编号放在那里，不盖住它们指的东西。
+- 图存成无损 WebP：`src/wiki/interface/screen-ltr.webp`、`screen-rtl.webp`，位置存在同一目录的 `screen.json`。脚本用项目的编码器和 cwebp 最强的参数各编一次，取解出来和截图逐像素相同而且最小的。打包时改成 `assets/wiki-` 开头带哈希的名字，照 wiki 别的文件处理。
 
 小图标和这张图无关：时钟、放大镜、骷髅、「Zz」这些从大图上切，和 wiki 别的页用同一个切图办法，坐标读 [Icons.ts](/src/content/Icons.ts#Icons) 和大图的坐标表 [atlas.ts](/src/shared/atlas.ts)。
 
@@ -288,9 +288,9 @@
 
 ### 怎样知道图过时了
 
-1. 界面测试把同一个场面摆出来，重新量每个部分的位置，和 `screen.json` 比，差了就失败，并说明要重跑哪条命令。它和现有的界面测试一起在 CI 上跑。
-2. `src/ui/testing/components.ts` 里列着全部界面组件。地牢画面里的每一个，要么在编号列表里有一条，要么写明为什么没有。新加一个按钮而没有写说明时失败。
-3. 图依据的文件（状态栏、工具栏、标签的组件和样式，外框、状态栏、工具栏、图标几张原版图片）的内容摘要和图存在一起。摘要变了检查失败，重跑脚本，看过图以后换上新摘要。
+1. 界面测试 [wiki-picture.ui.test.tsx](/src/ui/testing/wiki-picture.ui.test.tsx) 把同一个场面摆出来，重新量每个部分的位置，和 `screen.json` 比，差了就失败，并说明要重跑哪条命令。它和现有的界面测试一起在 CI 上跑。
+2. `src/ui/hud/` 下的每个组件文件，要么在 [parts.ts](/src/wiki/interface/parts.ts#HUD_COMPONENTS) 里写着是编号列表的哪几条，要么写明为什么没有。新加一个按钮而没有写说明时失败。
+3. 图依据的文件（[picture.ts](/src/wiki/interface/picture.ts#PICTURE_INPUTS) 列着：状态栏、工具栏、标签的组件和样式，场面的代码，外框、状态栏、工具栏、图标几张原版图片）的内容摘要和图存在一起。摘要变了检查失败，重跑脚本，看过图以后换上新摘要。
 4. 每张图有大小上限，写在 [built.ts](/scripts/wiki/built.ts) 里别的上限旁边。
 
 不在 CI 上逐个像素比：地图里的水面和怪物在动，不同版本的浏览器画出来的字也可能不同。脚本加 `--check` 时在本机比状态栏、按钮和工具栏那几块。

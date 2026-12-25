@@ -20,6 +20,8 @@ export const LIMITS = {
   total: 40 * 1024 * 1024,
   page: 200 * 1024,
   font: 80 * 1024,
+  /** 讲地牢画面的那两张图，现在每张约 6 KB。 */
+  picture: 20 * 1024,
 } as const;
 
 /** wiki 自己的文件（从部署根起）。 */
@@ -336,6 +338,12 @@ function searchProblems(site: Site): string[] {
   return problems;
 }
 
+function limitOf(path: string): number {
+  if (path.endsWith('.html')) return LIMITS.page;
+  if (path.startsWith('fonts/')) return LIMITS.font;
+  return path.startsWith('assets/wiki-screen-') ? LIMITS.picture : LIMITS.total;
+}
+
 function sizeProblems(site: Site): string[] {
   const problems: string[] = [];
   let total = 0;
@@ -345,11 +353,7 @@ function sizeProblems(site: Site): string[] {
     }
     const { size } = statSync(join(site.directory, path));
     total += size;
-    const limit = path.endsWith('.html')
-      ? LIMITS.page
-      : path.startsWith('fonts/')
-        ? LIMITS.font
-        : LIMITS.total;
+    const limit = limitOf(path);
     if (size > limit) {
       problems.push(`${path} 有 ${size} 字节，上限是 ${limit}`);
     }
