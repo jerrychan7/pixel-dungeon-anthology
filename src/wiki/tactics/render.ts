@@ -6,7 +6,7 @@ import { HeroClass } from '@logic/actors/hero/HeroClass';
 import { HeroSubClass } from '@logic/actors/hero/HeroSubClass';
 import type { RenderContext } from '../core/category';
 import { draftText } from '../core/draft-format';
-import { html, type Html, range } from '../core/html';
+import { html, type Html, type HtmlValue, range, table } from '../core/html';
 import { renderMarkdown, type Values } from '../core/markdown';
 import type { PageId } from '../core/pages';
 import { draft as levels } from '../levels/draft';
@@ -31,6 +31,20 @@ export function source(page: PageId, language: string): string {
   return readFileSync(new URL(`./${name}.${language}.md`, import.meta.url), 'utf8');
 }
 
+function works(data: Tactics, ctx: RenderContext): Html {
+  const names = (ids: readonly string[]): HtmlValue =>
+    ids.length === 0
+      ? '—'
+      : ids.map((id, i) => [
+          i > 0 && (ctx.language === 'zh-Hans' ? '、' : ', '),
+          ctx.text(`effect.${id.slice(id.lastIndexOf('.') + 1)}`),
+        ]);
+  return table(
+    [ctx.text('boss'), ctx.text('immune'), ctx.text('resists')],
+    data.works.map(({ id, immune, resists }) => [ctx.link(id), names(immune), names(resists)]),
+  );
+}
+
 function values(text: string, data: Tactics, ctx: RenderContext): Values {
   const floors = ({ min, max }: { min: number; max: number }) => range(min, max);
   return {
@@ -53,7 +67,12 @@ function values(text: string, data: Tactics, ctx: RenderContext): Values {
     'food.energy': data.food,
     hungry: data.hungry,
     starving: data.starving,
-    'enchant.safe': data.enchantSafe,
+    'enchant.lose': data.enchantLose,
+    'food.turns': data.foodTurns,
+    'food.heal': data.foodHeals,
+    'halls.min': data.hallsMin,
+    'halls.boss': data.hallsBoss,
+    'purity.turns': data.purityTurns,
     'caves.view': data.cavesView,
     'goo.heal': data.goo.healing,
     'goo.pumpTurns': data.goo.pumpTurns,
@@ -73,6 +92,9 @@ function values(text: string, data: Tactics, ctx: RenderContext): Values {
 
 export function render(page: PageId, data: Tactics, ctx: RenderContext): Html {
   const text = source(page, ctx.language);
+  const filled = values(text, data, ctx);
+  // 单独占一行的 {table.works} 换成首领对状态和气体的免疫、抵抗表。
+  const parts = text.split(/^\{table\.works\}$/m);
   return html`<p>${ctx.text('intro')}</p>
-    ${renderMarkdown(text, values(text, data, ctx), ctx)}`;
+    ${parts.map((part, i) => [i > 0 && works(data, ctx), renderMarkdown(part, filled, ctx)])}`;
 }

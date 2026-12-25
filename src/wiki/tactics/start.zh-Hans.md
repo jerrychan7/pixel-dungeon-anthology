@@ -1,6 +1,6 @@
 ## 偷袭和门 {#surprise}
 
-<!-- rules: logic/actors/mobs/Mob.ts logic/actors/Char.ts logic/levels/Terrain.ts logic/levels/features/Door.ts | digest: b7f53ffc75df -->
+<!-- rules: logic/actors/mobs/Mob.ts logic/actors/Char.ts logic/levels/Terrain.ts logic/levels/features/Door.ts logic/actors/mobs/AiState.ts | digest: 866d05b339da -->
 
 **【规则】**
 
@@ -9,8 +9,8 @@
 
 **【建议】**
 
-- 怪物追过来时，隔着关上的门等它：它开门进来的那一下还没看见你，你这一击[一定命中](page:mechanics/combat#surprise)。
-- 看到睡着的怪物，走到身边直接打第一下：[没发现你的怪物不会闪避](page:mechanics/combat#surprise)。
+- 怪物追过来时，紧挨着关上的门等它：它开门进来的那一下还没看见你，你这一击[一定命中](page:mechanics/combat#surprise)。
+- 看到睡着的怪物，先从远处投掷：[没发现你的怪物不会闪避](page:mechanics/combat#surprise)。不戴{items.rings.RingOfShadows}、也没在飘浮时，走到身边它一定会醒；醒来花它一回合，第一下仍是你先打，只是它能闪避。
 
 ## 搜索 {#searching}
 
@@ -23,7 +23,6 @@
 **【建议】**
 
 - 路走不通时在死路和长墙边主动搜索：[身边的暗门一定能搜出来](page:mechanics/levelling#noticing)。
-- 不要每走一步都搜：搜索要花时间，[饥饿值照样增长](page:mechanics/hunger#growth)。
 
 ## 休息 {#resting}
 
@@ -39,15 +38,16 @@
 
 - 打完一仗，不挨饿就先休息回血再开下一扇门：[生命随时间恢复](page:mechanics/hunger#regeneration)。
 - 不要没事长时间休息：时间照样走，[饥饿值会涨](page:mechanics/hunger#growth)，而食物有限。
+- 一份{items.food.Food}约够 {food.turns} 回合，只够[自然回复](page:mechanics/hunger#regeneration) {food.heal} 点生命：缺得多时用治疗手段。
 
 ## 食物 {#food}
 
-<!-- rules: logic/actors/buffs/Hunger.ts logic/items/food/Food.ts logic/levels/Level.ts logic/actors/hero/HeroActions.ts | digest: fd96f2c9c63d -->
+<!-- rules: logic/actors/buffs/Hunger.ts logic/items/food/Food.ts logic/levels/Level.ts logic/actors/hero/HeroActions.ts logic/levels/LastShopLevel.ts | digest: 20048eaab1e0 -->
 
 **【规则】**
 
 - {items.food.Food}减 {food.energy} 点饥饿值，饥饿值到 {hungry} 进入“饥饿”，到 {starving} 开始挨饿掉血（[各阶段](page:mechanics/hunger#stages)）。
-- 除首领层外，每层生成一份食物（[食物从哪里来](page:mechanics/hunger#food-sources)）。
+- 多数普通层各生成一份食物；首领层、最后一家商店那层和最底层没有（[食物从哪里来](page:mechanics/hunger#food-sources)）。
 
 **【建议】**
 
@@ -57,7 +57,7 @@
 
 ## 试不认识的药剂 {#testing-potions}
 
-<!-- rules: logic/items/potions/Potion.ts logic/actors/blobs/ToxicGas.ts logic/actors/buffs/Burning.ts | digest: a3a9f0845b44 -->
+<!-- rules: logic/items/potions/Potion.ts logic/actors/blobs/ToxicGas.ts logic/actors/buffs/Burning.ts logic/actors/mobs/npcs/Shopkeeper.ts logic/actors/blobs/Blob.ts | digest: 01797220db29 -->
 
 **【规则】**
 
@@ -67,8 +67,11 @@
 
 **【建议】**
 
-- 喝之前周围不要有怪物，并站在水边或水里：着火时[进水就灭](entry:actors.buffs.Burning)，麻痹时动不了，[闪避也会降低](page:mechanics/combat#accuracy-evasion)。
-- 喝出毒气马上走开：[每回合都掉血](page:floors)。
+- 有卷轴要读的先读，再试药：喝到{items.potions.PotionOfLiquidFlame}，[背包里的卷轴可能被烧掉](entry:actors.buffs.Burning)。
+- 喝之前周围不要有怪物，紧挨着一扇门喝：出毒气就出门走开，关上的门[挡住毒气](page:floors)。
+- 旁边备着水：[着火进水就灭](entry:actors.buffs.Burning)。麻痹时动不了，[闪避也会降低](page:mechanics/combat#accuracy-evasion)。
+- 别在{actors.mobs.npcs.Shopkeeper}面前试药和卷轴：[他会带着货离开](entry:actors.mobs.npcs.Shopkeeper)。
+- 认出{items.potions.PotionOfStrength}就喝掉：[力量永久提高](entry:items.potions.PotionOfStrength)。
 - 想试就趁层数浅的时候试：[毒气越深越痛](page:floors)。
 - 扔出去更安全，但只有[一部分能认出来](page:mechanics/identification#potions)，扔掉的{items.potions.PotionOfStrength}也就没了。
 
@@ -80,12 +83,11 @@
 
 - 读了就能认出来。要选物品的卷轴会让你从背包里挑（[卷轴怎样认出](page:mechanics/identification#scrolls)）。
 - {items.scrolls.ScrollOfChallenge}把整层的怪物都引过来；{items.scrolls.ScrollOfTeleportation}把你送到本层别的地方。
-- {actors.buffs.Blindness}时读不了卷轴。
+- [失明](entry:actors.buffs.Blindness)时读不了卷轴。
 
 **【建议】**
 
 - 读之前背包里带着没鉴定的或想升级的装备：[读出要选物品的卷轴时](page:mechanics/identification#scrolls)才用得上。
-- 受诅咒或没鉴定的装备读之前放在身上或背包里，不要装在小包里：{items.scrolls.ScrollOfRemoveCurse}[只处理身上和背包](page:mechanics/identification#cursed)。
 - 附近的怪物先清掉再读：读出{items.scrolls.ScrollOfChallenge}时[整层怪物都会过来](entry:items.scrolls.ScrollOfChallenge)。
 
 ## 诅咒装备 {#curses}
@@ -99,7 +101,7 @@
 **【建议】**
 
 - 不急用时，没鉴定的装备先别穿：[穿上才发现诅咒就脱不下来了](page:mechanics/identification#cursed)。
-- 被诅咒装备卡住时，用{items.scrolls.ScrollOfRemoveCurse}或{items.scrolls.ScrollOfUpgrade}：[两种都能解开](page:mechanics/identification#cursed)。
+- 被诅咒装备卡住时先用{items.scrolls.ScrollOfRemoveCurse}。{items.scrolls.ScrollOfUpgrade}[也能解开](page:mechanics/identification#cursed)，但数量有限，只在这件本来就要长期用时才值得。
 
 ## 钥匙和特殊房间 {#rooms}
 
@@ -114,24 +116,41 @@
 
 - 看到锁着的门，先在本层找钥匙：[钥匙就在这一层](entry:items.keys.IronKey)。
 - 这层有上面三种房间时，先别扔掉或乱喝本层捡到的不认识的药剂：[过房间要用的那一瓶也在这一层](entry:items.potions.PotionOfLiquidFlame)。
-- 有远程手段就从门口打{actors.mobs.Piranha}：[它离不开水](entry:actors.mobs.Piranha)，追不上岸。
+- 别站在门洞里打{actors.mobs.Piranha}：门里第一格就是水，它咬得到你。在门洞放一件东西让门关不上，退到门外一格再投掷：[它离不开水](entry:actors.mobs.Piranha)。
 
 ## 升级卷轴用在哪 {#upgrading}
 
-<!-- rules: logic/Dungeon.ts logic/items/Item.ts logic/items/weapon/Weapon.ts logic/items/weapon/melee/MeleeWeapon.ts logic/items/armor/Armor.ts | digest: 118511e35c57 -->
+<!-- rules: logic/Dungeon.ts logic/items/Item.ts logic/items/weapon/Weapon.ts logic/items/weapon/melee/MeleeWeapon.ts logic/items/armor/Armor.ts logic/items/scrolls/ScrollOfUpgrade.ts | digest: b25f54d176d2 -->
 
 **【规则】**
 
 - 开头这一区能生成几张{items.scrolls.ScrollOfUpgrade}不固定（[生成数量](entry:items.scrolls.ScrollOfUpgrade)）。
-- 升级降低武器和护甲的力量要求；阶越高的武器，每升一级最大伤害加得越多（[强化物品](page:mechanics/levelling#upgrading)）。
+- 升级降低武器和护甲的力量需求；阶越高的武器，每升一级最大伤害加得越多（[强化物品](page:mechanics/levelling#upgrading)）。
 - 升级过的装备[会磨损](page:mechanics/levelling#durability)，再升级会修好。
-- 附魔武器或带刻印的护甲在 +{enchant.safe} 以上时，再升级[可能丢掉附魔](page:mechanics/levelling#enchantment-loss)。
+- 附魔武器或带刻印的护甲从 +{enchant.lose} 起，再升级[可能丢掉附魔](page:mechanics/levelling#enchantment-loss)。
 
 **【建议】**
 
-- 卷轴集中给打算长期用的高阶装备：[高阶装备每升一级加得多](page:mechanics/levelling#upgrading)。
-- 力量不够拿的装备，升级也能解决一部分：[每升一级力量要求降低](page:mechanics/levelling#upgrading)。
-- 手上留得住的话留一张：装备快坏时[升级能修好](page:mechanics/levelling#durability)。
+- 卷轴集中给打算长期用的高阶装备：[高阶装备每升一级加得多](page:mechanics/levelling#upgrading)。代价是[等级越高坏得越快](page:mechanics/levelling#durability)。
+- 力量不够拿的装备，升级也能解决一部分：[每升一级力量需求降低](page:mechanics/levelling#upgrading)。
+- 留一张时要在装备坏掉之前用：[升级能补耐久](page:mechanics/levelling#durability)，已经坏了的只修好、[不加等级](entry:items.scrolls.ScrollOfUpgrade)。
+- 别的办法：{items.weapon.melee.ShortSword}重铸、合并[法杖](page:wands)、{actors.mobs.npcs.Blacksmith}[重铸](entry:actors.mobs.npcs.Blacksmith)（留两件同种装备）。
+
+## 墓、遗骸、箱子和雕像 {#dangers}
+
+<!-- rules: logic/items/Heap.ts logic/actors/mobs/Wraith.ts logic/actors/mobs/Mimic.ts logic/actors/mobs/Statue.ts logic/actors/blobs/SacrificialFire.ts logic/levels/RegularLevel.ts | digest: f7cda25061dd -->
+
+**【规则】**
+
+- 开墓会在你上下左右的空格招出{actors.mobs.Wraith}；有些箱子是{actors.mobs.Mimic}。
+
+**【建议】**
+
+- 开{rooms.CRYPT}的墓时站在身边空格少的位置，用法杖打：[法杖不掷命中](page:mechanics/combat#attack-order)。
+- 不要站在遗骸上打开：里面有诅咒物品时[会扣掉一半生命](page:mechanics/identification#cursed)。
+- 血少时别开箱子：[可能是宝箱怪](entry:actors.mobs.Mimic)。
+- 没准备好别打{actors.mobs.Statue}：[不打它就不动](entry:actors.mobs.Statue)。
+- 血少时别碰{rooms.ALTAR}的火：[它会引来怪物](entry:rooms.ALTAR)。
 
 ## 露水瓶和上楼 {#dew-vial}
 

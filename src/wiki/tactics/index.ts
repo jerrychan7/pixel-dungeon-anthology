@@ -8,6 +8,7 @@ export const tactics = defineCategory({
   name: 'tactics',
   pages: ['tactics/start', 'tactics/regions', 'tactics/bosses', 'tactics/classes'],
   implemented: true,
+  spoilers: { 'tactics/bosses': 'spoilerBosses', 'tactics/regions': 'spoilerRegions' },
   draft,
   sites,
   collect,

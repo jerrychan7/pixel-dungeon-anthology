@@ -1,9 +1,79 @@
 {
   "regen": 10,
+  "foodTurns": 260,
+  "foodHeals": 26,
+  "hallsMin": 1,
+  "hallsBoss": 3,
+  "purityTurns": 5,
+  "works": [
+    {
+      "id": "actors.mobs.Goo",
+      "immune": [],
+      "resists": [
+        "actors.blobs.ToxicGas"
+      ]
+    },
+    {
+      "id": "actors.mobs.Tengu",
+      "immune": [],
+      "resists": [
+        "actors.buffs.Poison",
+        "actors.blobs.ToxicGas"
+      ]
+    },
+    {
+      "id": "actors.mobs.DM300",
+      "immune": [
+        "actors.blobs.ToxicGas"
+      ],
+      "resists": []
+    },
+    {
+      "id": "actors.mobs.King",
+      "immune": [
+        "actors.buffs.Paralysis"
+      ],
+      "resists": [
+        "actors.blobs.ToxicGas"
+      ]
+    },
+    {
+      "id": "actors.mobs.Yog",
+      "immune": [
+        "actors.buffs.Terror",
+        "actors.buffs.Sleep",
+        "actors.buffs.Burning",
+        "actors.blobs.ToxicGas"
+      ],
+      "resists": []
+    },
+    {
+      "id": "actors.mobs.Yog.RottingFist",
+      "immune": [
+        "actors.buffs.Terror",
+        "actors.buffs.Sleep",
+        "actors.buffs.Poison"
+      ],
+      "resists": [
+        "actors.blobs.ToxicGas"
+      ]
+    },
+    {
+      "id": "actors.mobs.Yog.BurningFist",
+      "immune": [
+        "actors.buffs.Terror",
+        "actors.buffs.Sleep",
+        "actors.buffs.Burning"
+      ],
+      "resists": [
+        "actors.blobs.ToxicGas"
+      ]
+    }
+  ],
   "food": 260,
   "hungry": 260,
   "starving": 360,
-  "enchantSafe": 1,
+  "enchantLose": 2,
   "cavesView": 6,
   "goo": {
     "healing": 1,

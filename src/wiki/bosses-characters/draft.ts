@@ -164,8 +164,8 @@ export const draft = {
     rules: { files: ['logic/actors/mobs/Tengu.ts'], digest: '6ec75ea29a56' },
   },
   tenguTraps: {
-    en: 'Each teleport can turn a few dormant traps into poison dart traps.',
-    'zh-Hans': '每次瞬移可能把几个失效的陷阱变成毒镖陷阱。',
+    en: 'Each teleport can turn a few dormant traps into poison dart traps. The ring along the walls never changes.',
+    'zh-Hans': '每次瞬移可能把几个失效的陷阱变成毒镖陷阱。靠墙一圈不会变。',
     rules: {
       files: ['logic/actors/mobs/Tengu.ts', 'logic/levels/PrisonBossLevel.ts'],
       digest: '7aa75930ee88',
@@ -186,6 +186,11 @@ export const draft = {
     'zh-Hans':
       '它每走一步，身边某一格会落石。指定的一格被砸中的概率是 {chance}，那里的角色麻痹 {turns} 回合。',
     rules: { files: ['logic/actors/mobs/DM300.ts'], digest: 'ec6b8410edfb' },
+  },
+  dmStay: {
+    en: 'While it is next to you it does not walk.',
+    'zh-Hans': '挨着你时它不走动。',
+    rules: { files: ['logic/actors/mobs/AiState.ts'], digest: 'b858799a301e' },
   },
   dmRepair: {
     en: 'Stepping on a dormant trap, it repairs a random amount, less than the health it is missing.',
@@ -211,6 +216,11 @@ export const draft = {
   kingArmy: {
     en: 'The lower his health, the more skeletons he keeps:',
     'zh-Hans': '他的生命越少，维持的随从越多：',
+    rules: { files: ['logic/actors/mobs/King.ts'], digest: '63b3d7828ced' },
+  },
+  kingAfter: {
+    en: 'His minions remain after he dies.',
+    'zh-Hans': '他死后随从还在。',
     rules: { files: ['logic/actors/mobs/King.ts'], digest: '63b3d7828ced' },
   },
   undeadStun: {
@@ -251,8 +261,8 @@ export const draft = {
     },
   },
   yogLarva: {
-    en: 'Every physical hit on it spawns a {larva} next to it, if there is room.',
-    'zh-Hans': '每次被攻击打中，只要身边有空位，就生出一只{larva}。',
+    en: 'Every melee or thrown hit on it spawns a {larva} next to it, if there is room.',
+    'zh-Hans': '每次被近战或投掷打中，只要身边有空位，就生出一只{larva}。',
     rules: { files: ['logic/actors/mobs/Yog.ts'], digest: '0ea9a3f1bbbf' },
   },
   fistWater: {
@@ -271,8 +281,8 @@ export const draft = {
     rules: { files: ['logic/actors/mobs/Yog.ts'], digest: '0ea9a3f1bbbf' },
   },
   larvaBorn: {
-    en: 'Born from {yog} when it is hit.',
-    'zh-Hans': '{yog}被打中时生出来的。',
+    en: 'Born from {yog} when a melee or thrown attack hits it.',
+    'zh-Hans': '{yog}被近战或投掷打中时生出来的。',
     rules: { files: ['logic/actors/mobs/Yog.ts'], digest: '0ea9a3f1bbbf' },
   },
   noArmorReduce: {

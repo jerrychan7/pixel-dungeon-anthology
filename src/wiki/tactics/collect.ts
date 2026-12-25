@@ -2,12 +2,15 @@
 
 import { Hunger } from '@logic/actors/buffs/Hunger';
 import { Regeneration } from '@logic/actors/buffs/Regeneration';
+import { GasesImmunity } from '@logic/actors/buffs/GasesImmunity';
 import { Goo } from '@logic/actors/mobs/Goo';
 import { Weapon } from '@logic/items/weapon/Weapon';
 import { ShortSword } from '@logic/items/weapon/melee/ShortSword';
 import { Death } from '@logic/items/weapon/enchantments/Death';
 import { Food } from '@logic/items/food/Food';
 import { CavesLevel } from '@logic/levels/CavesLevel';
+import { HallsBossLevel } from '@logic/levels/HallsBossLevel';
+import { HallsLevel } from '@logic/levels/HallsLevel';
 import { collectBosses } from '../bosses-characters/bosses';
 import { collectQuests } from '../bosses-characters/quests';
 import { cellAt } from '../core/measure';
@@ -39,6 +42,40 @@ function regenTurns(): number {
   return buff.cooldown() - before;
 }
 
+/** 吃一份口粮顶几回合。 */
+function foodTurns(energy: number): number {
+  const { hero } = openScene();
+  const buff = new Hunger();
+  buff.attachTo(hero);
+  const before = buff.cooldown();
+  buff.act();
+  const grown: unknown = Reflect.get(buff, 'level');
+  if (typeof grown !== 'number' || grown <= 0) {
+    throw new TypeError('读不到饥饿值的增长。');
+  }
+  return Math.floor((energy * (buff.cooldown() - before)) / grown);
+}
+
+/** 打法页的表里列的状态和气体。 */
+export const EFFECTS = [
+  'actors.buffs.Paralysis',
+  'actors.buffs.Terror',
+  'actors.buffs.Sleep',
+  'actors.buffs.Poison',
+  'actors.buffs.Burning',
+  'actors.blobs.ToxicGas',
+] as const;
+
+const TABLE_BOSSES = [
+  'actors.mobs.Goo',
+  'actors.mobs.Tengu',
+  'actors.mobs.DM300',
+  'actors.mobs.King',
+  'actors.mobs.Yog',
+  'actors.mobs.Yog.RottingFist',
+  'actors.mobs.Yog.BurningFist',
+] as const;
+
 /** 附魔武器最高几级时再升级一定不丢附魔。 */
 function safeEnchantLevel(): number {
   openScene();
@@ -58,7 +95,7 @@ function safeEnchantLevel(): number {
 }
 
 export function collect() {
-  const { special } = collectBosses();
+  const { special, stats } = collectBosses();
   const quests = collectQuests();
   const floors = (quest: { floors: readonly { depth: number }[] }) => ({
     min: Math.min(...quest.floors.map((one) => one.depth)),
@@ -72,15 +109,33 @@ export function collect() {
   const reach = gooReach();
   openScene({ depth: 11 });
   const cavesView = new CavesLevel().viewDistance;
+  // 恶魔大厅最靠下的普通层和首领层。
+  openScene({ depth: 24 });
+  const hallsMin = new HallsLevel().viewDistance;
+  openScene({ depth: 25 });
+  const hallsBoss = new HallsBossLevel().viewDistance;
+  const regen = regenTurns();
+  const turns = foodTurns(food);
+  const works = TABLE_BOSSES.map((id) => ({
+    id,
+    immune: EFFECTS.filter((effect) => stats[id].immune.includes(effect)),
+    resists: EFFECTS.filter((effect) => stats[id].resists.includes(effect)),
+  }));
   const ghost = quests['actors.mobs.npcs.Ghost'];
   const blacksmith = quests['actors.mobs.npcs.Blacksmith'];
   const imp = quests['actors.mobs.npcs.Imp'];
   return {
-    regen: regenTurns(),
+    regen,
+    foodTurns: turns,
+    foodHeals: Math.floor(turns / regen),
+    hallsMin,
+    hallsBoss,
+    purityTurns: GasesImmunity.DURATION,
+    works,
     food,
     hungry: Hunger.HUNGRY,
     starving: Hunger.STARVING,
-    enchantSafe: safeEnchantLevel(),
+    enchantLose: safeEnchantLevel() + 1,
     cavesView,
     goo: {
       healing: special['actors.mobs.Goo'].healing,

@@ -1,6 +1,6 @@
 ## Surprise and doors {#surprise}
 
-<!-- rules: logic/actors/mobs/Mob.ts logic/actors/Char.ts logic/levels/Terrain.ts logic/levels/features/Door.ts | digest: b7f53ffc75df -->
+<!-- rules: logic/actors/mobs/Mob.ts logic/actors/Char.ts logic/levels/Terrain.ts logic/levels/features/Door.ts logic/actors/mobs/AiState.ts | digest: 866d05b339da -->
 
 **[Rules]**
 
@@ -9,8 +9,8 @@
 
 **[Advice]**
 
-- When a monster follows you, wait behind the closed door: as it walks through it has not seen you yet, so your blow [cannot miss](page:mechanics/combat#surprise).
-- Walk up to a sleeping monster and strike first: [it does not dodge before it notices you](page:mechanics/combat#surprise).
+- When a monster follows you, wait right beside the closed door: as it walks through it has not seen you yet, so your blow [cannot miss](page:mechanics/combat#surprise).
+- Throw something at a sleeping monster from a distance: [an unaware monster does not dodge](page:mechanics/combat#surprise). Without {items.rings.RingOfShadows} and while not levitating, walking up to it wakes it for certain; waking costs it a turn, so you still strike first, but it can dodge.
 
 ## Searching {#searching}
 
@@ -23,7 +23,6 @@
 **[Advice]**
 
 - At a dead end or along a long wall, search: [a secret door beside you is always found](page:mechanics/levelling#noticing).
-- Do not search at every step: searching takes time and [hunger keeps growing](page:mechanics/hunger#growth).
 
 ## Resting {#resting}
 
@@ -39,15 +38,16 @@
 
 - After a fight, if you are not starving, rest before opening the next door: [health returns with time](page:mechanics/hunger#regeneration).
 - Do not rest longer than you need: time passes, [hunger grows](page:mechanics/hunger#growth), and food is limited.
+- One {items.food.Food} lasts about {food.turns} turns, enough to [regain](page:mechanics/hunger#regeneration) only {food.heal} health: for a large loss, use healing.
 
 ## Food {#food}
 
-<!-- rules: logic/actors/buffs/Hunger.ts logic/items/food/Food.ts logic/levels/Level.ts logic/actors/hero/HeroActions.ts | digest: fd96f2c9c63d -->
+<!-- rules: logic/actors/buffs/Hunger.ts logic/items/food/Food.ts logic/levels/Level.ts logic/actors/hero/HeroActions.ts logic/levels/LastShopLevel.ts | digest: 20048eaab1e0 -->
 
 **[Rules]**
 
 - {items.food.Food} takes off {food.energy} hunger. At {hungry} you are hungry; at {starving} you starve and lose health ([stages](page:mechanics/hunger#stages)).
-- Every floor except boss floors gets one food item ([where food comes from](page:mechanics/hunger#food-sources)).
+- Most ordinary floors get one food item; boss floors, the floor of the last shop and the bottom floor do not ([where food comes from](page:mechanics/hunger#food-sources)).
 
 **[Advice]**
 
@@ -57,7 +57,7 @@
 
 ## Trying an unknown potion {#testing-potions}
 
-<!-- rules: logic/items/potions/Potion.ts logic/actors/blobs/ToxicGas.ts logic/actors/buffs/Burning.ts | digest: a3a9f0845b44 -->
+<!-- rules: logic/items/potions/Potion.ts logic/actors/blobs/ToxicGas.ts logic/actors/buffs/Burning.ts logic/actors/mobs/npcs/Shopkeeper.ts logic/actors/blobs/Blob.ts | digest: 01797220db29 -->
 
 **[Rules]**
 
@@ -67,8 +67,11 @@
 
 **[Advice]**
 
-- Drink with no monster around, at or in water: [water puts out fire](entry:actors.buffs.Burning), and while paralysed you cannot move and [dodge worse](page:mechanics/combat#accuracy-evasion).
-- If it is toxic gas, walk out at once: [it hurts every turn](page:floors).
+- Read the scrolls you mean to read before trying potions: {items.potions.PotionOfLiquidFlame} [may burn scrolls in your backpack](entry:actors.buffs.Burning).
+- Drink with no monster around and right beside a door: if it is toxic gas, step out; the closed door [holds the gas back](page:floors).
+- Have water at hand: [it puts out fire](entry:actors.buffs.Burning). While paralysed you cannot move and [dodge worse](page:mechanics/combat#accuracy-evasion).
+- Do not test potions or scrolls in front of {actors.mobs.npcs.Shopkeeper}: [he leaves with his goods](entry:actors.mobs.npcs.Shopkeeper).
+- Drink {items.potions.PotionOfStrength} as soon as you know it: [the strength is permanent](entry:items.potions.PotionOfStrength).
 - Try potions early: [toxic gas hurts more deeper down](page:floors).
 - Throwing is safer, but [only some kinds are identified that way](page:mechanics/identification#potions), and a thrown {items.potions.PotionOfStrength} is gone.
 
@@ -80,12 +83,11 @@
 
 - Reading a scroll identifies it. Scrolls that work on an item let you pick one from your backpack ([how scrolls are identified](page:mechanics/identification#scrolls)).
 - {items.scrolls.ScrollOfChallenge} draws every monster on the floor to you; {items.scrolls.ScrollOfTeleportation} sends you elsewhere on the floor.
-- You cannot read while you have {actors.buffs.Blindness}.
+- You cannot read while you have [blindness](entry:actors.buffs.Blindness).
 
 **[Advice]**
 
 - Carry unidentified gear, or gear you want to upgrade, when you read: [a scroll that asks for an item](page:mechanics/identification#scrolls) is only useful with one.
-- Keep suspect gear worn or in the backpack, not in a small bag: {items.scrolls.ScrollOfRemoveCurse} [only reaches those](page:mechanics/identification#cursed).
 - Clear nearby monsters first: {items.scrolls.ScrollOfChallenge} [calls the whole floor](entry:items.scrolls.ScrollOfChallenge).
 
 ## Cursed gear {#curses}
@@ -99,7 +101,7 @@
 **[Advice]**
 
 - If there is no hurry, do not put on unidentified gear: [a curse you discover by wearing it keeps it on](page:mechanics/identification#cursed).
-- Stuck with a cursed item, use {items.scrolls.ScrollOfRemoveCurse} or {items.scrolls.ScrollOfUpgrade}: [either frees it](page:mechanics/identification#cursed).
+- Stuck with a cursed item, use {items.scrolls.ScrollOfRemoveCurse} first. {items.scrolls.ScrollOfUpgrade} [frees it too](page:mechanics/identification#cursed), but they are few: only worth it on gear you mean to keep.
 
 ## Keys and special rooms {#rooms}
 
@@ -114,24 +116,41 @@
 
 - At a locked door, look for the key on this floor: [it is here](entry:items.keys.IronKey).
 - On a floor with one of those three rooms, do not throw away or gulp unknown potions found there: [the one you need for the room is among them](entry:items.potions.PotionOfLiquidFlame).
-- With ranged attacks, fight {actors.mobs.Piranha} from the door: [it cannot leave the water](entry:actors.mobs.Piranha) to chase you.
+- Do not fight {actors.mobs.Piranha} from the doorway: the first cell inside is water and it can bite you there. Drop something in the doorway so the door stays open, step one cell back and throw: [it cannot leave the water](entry:actors.mobs.Piranha).
 
 ## Where to spend upgrade scrolls {#upgrading}
 
-<!-- rules: logic/Dungeon.ts logic/items/Item.ts logic/items/weapon/Weapon.ts logic/items/weapon/melee/MeleeWeapon.ts logic/items/armor/Armor.ts | digest: 118511e35c57 -->
+<!-- rules: logic/Dungeon.ts logic/items/Item.ts logic/items/weapon/Weapon.ts logic/items/weapon/melee/MeleeWeapon.ts logic/items/armor/Armor.ts logic/items/scrolls/ScrollOfUpgrade.ts | digest: b25f54d176d2 -->
 
 **[Rules]**
 
 - How many {items.scrolls.ScrollOfUpgrade} the first region gives is not fixed ([how many appear](entry:items.scrolls.ScrollOfUpgrade)).
 - Upgrading lowers the strength a weapon or armor asks for; the higher the tier of a weapon, the more maximum damage each level adds ([upgrading](page:mechanics/levelling#upgrading)).
 - Upgraded gear [wears out](page:mechanics/levelling#durability); another upgrade repairs it.
-- Above +{enchant.safe}, upgrading an enchanted weapon or inscribed armor [may remove the magic](page:mechanics/levelling#enchantment-loss).
+- From +{enchant.lose} on, upgrading an enchanted weapon or inscribed armor [may remove the magic](page:mechanics/levelling#enchantment-loss).
 
 **[Advice]**
 
-- Put scrolls into the high-tier gear you mean to keep: [each level gives it more](page:mechanics/levelling#upgrading).
+- Put scrolls into the high-tier gear you mean to keep: [each level gives it more](page:mechanics/levelling#upgrading). The price: [the higher the level, the faster it wears](page:mechanics/levelling#durability).
 - Gear you are not strong enough for can be helped by upgrades: [each level lowers the requirement](page:mechanics/levelling#upgrading).
-- If you can, keep one back: when gear is about to break, [an upgrade repairs it](page:mechanics/levelling#durability).
+- If you keep one back, use it before the gear breaks: [an upgrade restores durability](page:mechanics/levelling#durability), but on broken gear it only repairs and [adds no level](entry:items.scrolls.ScrollOfUpgrade).
+- Other ways: reforging with the {items.weapon.melee.ShortSword}, merging [wands](page:wands), and the [reforge](entry:actors.mobs.npcs.Blacksmith) of {actors.mobs.npcs.Blacksmith} (keep two of a kind).
+
+## Tombs, remains, chests and statues {#dangers}
+
+<!-- rules: logic/items/Heap.ts logic/actors/mobs/Wraith.ts logic/actors/mobs/Mimic.ts logic/actors/mobs/Statue.ts logic/actors/blobs/SacrificialFire.ts logic/levels/RegularLevel.ts | digest: f7cda25061dd -->
+
+**[Rules]**
+
+- Opening a tomb calls up {actors.mobs.Wraith} on the free cells above, below and beside you; some chests are {actors.mobs.Mimic}.
+
+**[Advice]**
+
+- Open tombs in a {rooms.CRYPT} where few cells around you are free, and use a wand: [wands never miss](page:mechanics/combat#attack-order).
+- Do not open remains while standing on them: a cursed item inside then [takes half your health](page:mechanics/identification#cursed).
+- When hurt, leave chests shut: [one may be a mimic](entry:actors.mobs.Mimic).
+- Leave {actors.mobs.Statue} until you are ready: [it does not move unless hit](entry:actors.mobs.Statue).
+- When hurt, stay off the fire of the {rooms.ALTAR}: [it draws monsters](entry:rooms.ALTAR).
 
 ## Dew vial and going upstairs {#dew-vial}
 

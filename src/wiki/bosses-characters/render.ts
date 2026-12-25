@@ -133,6 +133,7 @@ function bossNotes(id: BossId, data: Data, ctx: RenderContext): HtmlValue {
           turns: special[id].rockTurns,
         }),
         ctx.text('dmRepair'),
+        ctx.text('dmStay'),
       ]);
     case 'actors.mobs.King':
       return html`${list([
@@ -140,6 +141,7 @@ function bossNotes(id: BossId, data: Data, ctx: RenderContext): HtmlValue {
         ctx.text('kingSummon'),
         ctx.text('kingBlock'),
         ctx.text('kingArmy'),
+        ctx.text('kingAfter'),
       ])}
       ${table(
         [ctx.common('health'), ctx.text('army')],

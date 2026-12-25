@@ -179,8 +179,9 @@ export const draft = {
     },
   },
   disarm: {
-    en: 'Each hit has a {chance} chance to knock your weapon onto the floor. {knuckles} and cursed weapons stay in your hands.',
-    'zh-Hans': '每次打中有 {chance} 的概率打掉你手里的武器。{knuckles}和被诅咒的武器打不掉。',
+    en: 'Each hit has a {chance} chance to knock your weapon onto the floor at your feet. {knuckles} and cursed weapons stay in your hands.',
+    'zh-Hans':
+      '每次打中有 {chance} 的概率把你手里的武器打落在脚下。{knuckles}和被诅咒的武器打不掉。',
     rules: { files: ['logic/actors/mobs/Monk.ts'], digest: 'd357d1201192' },
   },
   paralyse: {

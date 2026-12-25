@@ -1,17 +1,14 @@
 ## {region.5} {#sewers}
 
-<!-- rules: logic/actors/mobs/Swarm.ts logic/actors/mobs/Crab.ts logic/actors/mobs/Albino.ts logic/actors/mobs/Goo.ts logic/actors/mobs/npcs/Ghost.ts logic/actors/mobs/FetidRat.ts logic/actors/mobs/CursePersonification.ts | digest: 0e192956a0a1 -->
+<!-- rules: logic/actors/mobs/Swarm.ts logic/actors/mobs/Crab.ts logic/actors/mobs/Albino.ts logic/actors/mobs/Goo.ts logic/actors/mobs/npcs/Ghost.ts logic/actors/mobs/FetidRat.ts logic/actors/mobs/CursePersonification.ts content/Bestiary.ts | digest: 71d04dea4982 -->
 
 **【规则】**
 
-- {actors.mobs.Swarm}挨打时会分裂到身边的空格。
 - {actors.mobs.Crab}移动得比你快。
-- {actors.mobs.Albino}咬人会造成{actors.buffs.Bleeding}。
-- 首领是{actors.mobs.Goo}。
+- {actors.mobs.Albino}咬人会造成[流血](entry:actors.buffs.Bleeding)。
 
 **【建议】**
 
-- 在走廊或门口打{actors.mobs.Swarm}：[旁边空格少，分裂的地方就少](entry:actors.mobs.Swarm)。
 - 别指望甩掉{actors.mobs.Crab}：[它跑得快](entry:actors.mobs.Crab)，生命不多时先别惊动它。
 - 打首领前把生命回满，带上治疗手段：{actors.mobs.Goo}[动起来以后楼梯就被淹了](entry:actors.mobs.Goo)，退不回去。打法见[首领](page:tactics/bosses#goo)。
 
@@ -23,19 +20,20 @@
 
 ## {region.10} {#prison}
 
-<!-- rules: logic/actors/mobs/Skeleton.ts logic/actors/mobs/Thief.ts logic/actors/mobs/Shaman.ts logic/levels/PrisonBossLevel.ts logic/actors/mobs/npcs/Wandmaker.ts | digest: 0d660f146e20 -->
+<!-- rules: logic/actors/mobs/Skeleton.ts logic/actors/mobs/Thief.ts logic/actors/mobs/Shaman.ts logic/levels/PrisonBossLevel.ts logic/actors/mobs/npcs/Wandmaker.ts content/Bestiary.ts logic/actors/mobs/Swarm.ts | digest: c084006b3d4f -->
 
 **【规则】**
 
 - {actors.mobs.Skeleton}死时爆炸，伤到周围一圈。
+- {actors.mobs.Swarm}挨打时会分裂到身边的空格。
 - {actors.mobs.Thief}偷走背包里的东西后逃跑，打死它才拿得回来。
 - {actors.mobs.Shaman}隔着距离放电，站在水里的目标受伤更重。
-- 首领是{actors.mobs.Tengu}。
 
 **【建议】**
 
-- {actors.mobs.Skeleton}血少时，能隔开距离用远程收尾就隔开：[爆炸只伤贴着的](entry:actors.mobs.Skeleton)；躲不开就先保证护甲在身。
-- 被偷了马上追：{actors.mobs.Thief}[死时掉出偷走的东西](entry:actors.mobs.Thief)。
+- 在走廊或门口打{actors.mobs.Swarm}：[旁边空格少，分裂的地方就少](entry:actors.mobs.Swarm)。
+- {actors.mobs.Skeleton}血少时，能隔开距离用远程收尾就隔开：[爆炸只伤贴着的](entry:actors.mobs.Skeleton)。
+- 被偷了马上用投掷或法杖追打：{actors.mobs.Thief}和你一样快，空手追不上；它[死时掉出偷走的东西](entry:actors.mobs.Thief)。
 - 打{actors.mobs.Shaman}时离开水面并贴上去：[水里挨电更痛](entry:actors.mobs.Shaman)，贴身时它只能近战。
 - 进竞技场前在门外的房间[找到钥匙箱](entry:items.keys.IronKey)。
 
@@ -52,8 +50,7 @@
 - 这一区视野比前面短，只看得 {caves.view} 格。
 - {actors.mobs.Bat}移动快，打中你能回血。
 - {actors.mobs.Brute}生命很低时发怒，伤害大增。
-- {actors.mobs.Spinner}让你{actors.buffs.Poison}后逃开，沿路留下蛛网。
-- 首领是{actors.mobs.DM300}。
+- {actors.mobs.Spinner}让你[中毒](entry:actors.buffs.Poison)后逃开，沿路留下蛛网。
 
 **【建议】**
 
@@ -69,7 +66,7 @@
 
 ## {region.20} {#city}
 
-<!-- rules: logic/actors/mobs/Elemental.ts logic/actors/mobs/Warlock.ts logic/actors/mobs/Monk.ts logic/actors/mobs/Golem.ts logic/actors/mobs/npcs/Imp.ts | digest: 8f022b2a1197 -->
+<!-- rules: logic/actors/mobs/Elemental.ts logic/actors/mobs/Warlock.ts logic/actors/mobs/Monk.ts logic/actors/mobs/Golem.ts logic/actors/mobs/npcs/Imp.ts logic/actors/buffs/Burning.ts | digest: c0380802c430 -->
 
 **【规则】**
 
@@ -77,34 +74,34 @@
 - {actors.mobs.Warlock}隔着距离放暗影箭。
 - {actors.mobs.Monk}能打掉你手上的武器。
 - {actors.mobs.Golem}护甲厚，出手慢。
-- 首领是{actors.mobs.King}。
 
 **【建议】**
 
 - 不要用火对付{actors.mobs.Elemental}：[它免疫](entry:actors.mobs.Elemental)。
 - 尽快贴到{actors.mobs.Warlock}身边：[紧挨着时它只用近战](entry:actors.mobs.Warlock)，护甲能减伤。
-- 武器被{actors.mobs.Monk}打掉后立刻捡回：[武器掉在脚下](entry:actors.mobs.Monk)。
+- 武器被{actors.mobs.Monk}打掉后，[武器掉在脚下](entry:actors.mobs.Monk)：捡起和装备各花一回合。{items.weapon.melee.Knuckles}打不掉。
+- {actors.mobs.Elemental}点着你时踩进水里：[进水就灭](entry:actors.buffs.Burning)。
 - 别把{items.scrolls.ScrollOfTerror}或{items.scrolls.ScrollOfLullaby}指望在{actors.mobs.Golem}身上：[它免疫](entry:actors.mobs.Golem)。
 
 **任务：{actors.mobs.npcs.Imp}**（{imp.floors} 层之一）
 
-- 要 {imp.golem} 个或 {imp.monk} 个{items.quest.DwarfToken}。奖励是[高等级但带诅咒的戒指](entry:actors.mobs.npcs.Imp)：戴上前想好，戴上就脱不下来。
+- 杀魔像要 {imp.golem} 个{items.quest.DwarfToken}，杀武僧要 {imp.monk} 个。奖励是已鉴定的[强化戒指，带诅咒](entry:actors.mobs.npcs.Imp)：想能换下来，先放在背包里读{items.scrolls.ScrollOfRemoveCurse}再戴。
 
 ## {region.26} {#halls}
 
-<!-- rules: logic/levels/HallsLevel.ts logic/items/Torch.ts logic/actors/buffs/Light.ts logic/actors/mobs/Succubus.ts logic/actors/mobs/Eye.ts logic/actors/mobs/Scorpio.ts logic/levels/HallsBossLevel.ts | digest: 233f2030bb32 -->
+<!-- rules: logic/levels/HallsLevel.ts logic/items/Torch.ts logic/actors/buffs/Light.ts logic/actors/mobs/Succubus.ts logic/actors/mobs/Eye.ts logic/actors/mobs/Scorpio.ts logic/levels/HallsBossLevel.ts logic/levels/LastShopLevel.ts logic/actors/buffs/Charm.ts logic/actors/hero/HeroActions.ts | digest: 57f725a5acaf -->
 
 **【规则】**
 
-- 视野随层数缩短；首领层以外每层生成一支{items.Torch}。
-- {actors.mobs.Succubus}会{actors.buffs.Charm}你。
+- 视野在普通层越往下越短，最少只有 {halls.min} 格，首领层是 {halls.boss} 格。商店层和首领层以外每层生成一支{items.Torch}。
+- {actors.mobs.Succubus}会[魅惑](entry:actors.buffs.Charm)你。
 - {actors.mobs.Eye}的射线无视护甲。
 - {actors.mobs.Scorpio}只在不相邻时攻击。
-- 首领是{actors.mobs.Yog}。
 
 **【建议】**
 
 - 点上{items.Torch}再探路：[视野会扩大](entry:items.Torch)，能先发现敌人。
 - 贴到{actors.mobs.Scorpio}身边打，最好堵在死路或门口：[相邻时它不能攻击](entry:actors.mobs.Scorpio)，只会想拉开。
-- 生命少时躲开{actors.mobs.Eye}的直线，拐到墙后：[射线沿直线飞，穿甲也没用](entry:actors.mobs.Eye)。
-- 进最后一层前带足治疗手段和远程手段：[楼梯会消失](entry:actors.mobs.Yog)。打法见[首领](page:tactics/bosses#yog)。
+- 生命少时躲开{actors.mobs.Eye}的直线，拐到墙后：[射线沿直线飞，护甲挡不住](entry:actors.mobs.Eye)。
+- 被{actors.mobs.Succubus}魅惑后打不了它时，改用投掷或法杖：[魅惑只拦住近身攻击](entry:actors.buffs.Charm)。
+- 进首领层前带足治疗手段和远程手段：[楼梯会消失](entry:actors.mobs.Yog)。打法见[首领](page:tactics/bosses#yog)。
