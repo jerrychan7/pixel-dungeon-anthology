@@ -116,7 +116,7 @@ tr > :first-child {
   border-inline-end: 1px solid var(--edge);
 }
 
-/* 一页开头的总表（layout/overview.ts）。它列了全部条目，页首目录不再显示。 */
+/* 一页开头的总表（components/Overview.tsx）。它列了全部条目，页首目录不再显示。 */
 main:has(.overview) > .contents { display: none; }
 .overview table { width: 100%; }
 /* 窄屏时表伸进外框的内边距里一点，多出放名字的宽度。 */
