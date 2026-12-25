@@ -5,6 +5,7 @@ import { ringLooks } from '@content/item-looks';
 import { HeroClass } from '@logic/actors/hero/HeroClass';
 import { t as ringText } from '@logic/items/rings/i18n';
 import type { JSX } from '@solidjs/web';
+import { DroppedBy } from '../components/DroppedBy';
 import { Description } from '../components/Intro';
 import { EntryLink, PageLink } from '../components/links';
 import { List, marksOf, Names } from '../components/List';
@@ -15,13 +16,13 @@ import { type PageInfo, usePage } from '../core/page-context';
 import {
   type Column,
   type Data,
+  EntryFacts,
   LevelTable,
   Looks,
   num,
   obj,
   rowsOf,
   SHOWN,
-  Sources,
   spanAt,
 } from './parts';
 
@@ -327,11 +328,12 @@ export function Rings(props: { data: Data }) {
       {itemChances.RING.map(({ id }) => (
         <Entry id={id}>
           <Description>{itemOf(id).desc()}</Description>
+          <EntryFacts id={id} />
           {id === 'items.rings.RingOfShadows' && (
             <p>{ctx.text('startsWith', { hero: HeroClass.title(HeroClass.ROGUE) })}</p>
           )}
           {ringEffect(id, data, ctx)}
-          <Sources id={id} />
+          <DroppedBy id={id} />
         </Entry>
       ))}
       <Looks names={names} images={ringLooks.map(({ image }) => image)} />

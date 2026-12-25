@@ -6,6 +6,7 @@ import { HeroSubClass } from '@logic/actors/hero/HeroSubClass';
 import { t as wandText } from '@logic/items/wands/i18n';
 import { capitalizeShown } from '@shared/i18n';
 import type { JSX } from '@solidjs/web';
+import { DroppedBy } from '../components/DroppedBy';
 import { Intro } from '../components/Intro';
 import { EntryLink } from '../components/links';
 import { EntryLinks, Names } from '../components/List';
@@ -18,6 +19,7 @@ import { WANDS, type WandId } from './collect-wands';
 import {
   type Column,
   type Data,
+  EntryFacts,
   LevelTable,
   Looks,
   num,
@@ -25,7 +27,6 @@ import {
   type Row,
   rowsOf,
   SHOWN,
-  Sources,
   spanAt,
 } from './parts';
 
@@ -338,15 +339,11 @@ export function Wands(props: { data: Data }) {
         return (
           <Entry id={id}>
             <Intro picture={missile ? itemSprite(wand.image()) : undefined}>{wand.desc()}</Intro>
+            <EntryFacts id={id} rows={share > 0 ? [[ctx.text('share'), percent(share)]] : []} />
             {missile && <p>{ctx.text('startsOnly', { hero: HeroClass.title(HeroClass.MAGE) })}</p>}
             {wandEffect(id, data, ctx)}
             <p>{selfText(id, data, ctx)}</p>
-            {share > 0 && (
-              <p>
-                {ctx.text('share')} {percent(share)}
-              </p>
-            )}
-            <Sources id={id} />
+            <DroppedBy id={id} />
           </Entry>
         );
       })}

@@ -1,13 +1,12 @@
 // 法杖页和戒指页都用的几块。
 
 import type { JSX } from '@solidjs/web';
-import { DroppedBy } from '../components/DroppedBy';
-import { joined, marksOf } from '../components/List';
+import { joined } from '../components/List';
 import { signed, span } from '../components/numbers';
 import { Sprite } from '../components/Sprite';
-import { Table } from '../components/Table';
+import { Facts, Table } from '../components/Table';
 import { pickupChance } from '../core/found';
-import { usePage } from '../core/page-context';
+import { type PageInfo, usePage } from '../core/page-context';
 import { itemSprite } from '../core/png';
 import type { EntryId } from '../core/types';
 import type { collectRings } from './collect-rings';
@@ -90,13 +89,14 @@ export function LevelTable(props: { rows: readonly Row[]; columns: readonly Colu
   );
 }
 
+type Fact = readonly [name: JSX.Element, value: JSX.Element];
+
 // 每层能捡到的概率都差不多，写成一句范围，加上其中有多少来自珍品室。
-function FoundSentence(props: { id: EntryId }) {
-  const ctx = usePage();
-  const rows = ctx.shared.found.filter((row) => row.item === props.id);
+function foundFact(ctx: PageInfo, id: EntryId): Fact | undefined {
+  const rows = ctx.shared.found.filter((row) => row.item === id);
   const chances = rows.map((row) => Math.round(pickupChance(row) * 100)).filter((n) => n > 0);
   if (chances.length === 0) {
-    return false;
+    return undefined;
   }
   const total = rows.reduce((sum, row) => sum + row.chance - row.shopChance, 0);
   const vault = rows
@@ -111,23 +111,15 @@ function FoundSentence(props: { id: EntryId }) {
     vault: Math.round((vault / total) * 10) * 10,
     room: ctx.common('room.VAULT'),
   });
-  return (
-    <p>
-      {ctx.common('pickupTitle')}
-      {marksOf(ctx.language).colon}
-      {found}
-    </p>
-  );
+  return [ctx.common('pickupTitle'), found];
 }
 
-/** 这件物品从哪里来：掉落和关卡统计，别的分类给出。 */
-export function Sources(props: { id: EntryId }) {
-  return (
-    <>
-      <DroppedBy id={props.id} />
-      <FoundSentence id={props.id} />
-    </>
-  );
+/** 条目的几项数值：调用处给的几项，再加每层捡到的概率。一项都没有时不写。 */
+export function EntryFacts(props: { id: EntryId; rows?: readonly Fact[] }) {
+  const ctx = usePage();
+  const found = foundFact(ctx, props.id);
+  const rows = [...(props.rows ?? []), ...(found === undefined ? [] : [found])];
+  return rows.length > 0 && <Facts rows={rows} />;
 }
 
 /** 页末：没鉴定时的几种外观和名字。 */
