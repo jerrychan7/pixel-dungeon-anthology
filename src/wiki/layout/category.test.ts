@@ -205,7 +205,8 @@ describe('生成出的整站', () => {
       // 首页有两处导航列表和一个图标格子，别的页有两处导航列表。
       expect(page('zh-Hans/').match(link)).toHaveLength(3);
       expect(page('zh-Hans/potions/').match(link)).toHaveLength(2);
-      expect(page('zh-Hans/').match(/class="spoiler-tag"/g)).toHaveLength(3);
+      // 首领、徽章、挑战三页，每页三处。
+      expect(page('zh-Hans/').match(/class="spoiler-tag"/g)).toHaveLength(9);
     });
   });
 
@@ -216,6 +217,16 @@ describe('生成出的整站', () => {
       // oxlint-disable-next-line typescript/no-unsafe-type-assertion
       return JSON.parse(text) as SearchEntry[];
     };
+
+    it('徽章的名字就是获得条件，不进搜索数据；分组的小标题和挑战的名字照常能搜到', () => {
+      const urls = entries('zh-Hans').map((entry) => entry[2]);
+      const badges = urls.filter((url) => url.includes('badges/#'));
+      expect(badges.some((url) => url.endsWith('#fighting'))).toBe(true);
+      expect(
+        badges.filter((url) => /#(piranhas|level-reached-1|death-from-fire)$/.test(url)),
+      ).toEqual([]);
+      expect(urls.some((url) => url.endsWith('challenges/#no-food'))).toBe(true);
+    });
 
     it('登记了词的小节都在页面上', () => {
       const urls = new Set(entries('zh-Hans').map((entry) => entry[2].replace(/^zh-Hans\//, '')));

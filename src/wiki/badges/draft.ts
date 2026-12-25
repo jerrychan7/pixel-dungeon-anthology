@@ -16,6 +16,15 @@ function rule(
 const label = (en: string, zh: string): DraftEntry => ({ en, 'zh-Hans': zh });
 
 export const draft = {
+  // 两页的剧透提示。
+  spoilerBadges: label(
+    'This page shows how every badge is earned.',
+    '这一页写明了每个徽章的获得条件。',
+  ),
+  spoilerChallenges: label(
+    'This page shows what each challenge changes and how the score is counted.',
+    '这一页写明了每个挑战改了什么，以及得分怎样算。',
+  ),
   intro: rule(
     BADGES,
     'Every badge you earn is kept for all later games. The counters behind most badges start again at zero in each new game.',

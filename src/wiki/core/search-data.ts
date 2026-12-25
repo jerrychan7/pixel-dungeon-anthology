@@ -36,7 +36,11 @@ function sectionsOf(input: SearchInput): Found[] {
         const english = new Map(
           input.contentsOf(category, page, 'en').map(({ anchor, title }) => [anchor, title]),
         );
+        // 含剧透的页面上，条目里和更下一级的小标题可能本身就是内容（徽章在游戏里的名字就是获得条件），
+        // 搜索结果里不列，只列顶层的小标题。
+        const spoiler = category.spoilers[page] !== undefined;
         return shown
+          .filter(({ level }) => !spoiler || level === 2)
           .filter(({ anchor }) => !entries.has(`${page}#${anchor}`))
           .map(({ anchor, title }) => ({
             page,

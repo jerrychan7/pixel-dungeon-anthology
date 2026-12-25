@@ -11,6 +11,7 @@ export const badges = defineCategory({
   name: 'badges',
   pages: ['badges', 'challenges'],
   implemented: true,
+  spoilers: { badges: 'spoilerBadges', challenges: 'spoilerChallenges' },
   draft,
   sites,
   collect,

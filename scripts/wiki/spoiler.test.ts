@@ -70,7 +70,7 @@ describe.skipIf(unavailable !== null)('含剧透的页面', { timeout: 120_000 }
       languages: await wikiLanguages(ROOT.slice(0, -1), ['en', 'zh-Hans']),
       siteUrl: 'https://example.test/',
       // 只生成用得到的页面，慢的机器上也快。
-      categories: ['layout', 'potions-scrolls', 'bosses-characters'],
+      categories: ['layout', 'potions-scrolls', 'bosses-characters', 'badges'],
       collect: storedCollect,
     });
     await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
@@ -190,6 +190,20 @@ describe.skipIf(unavailable !== null)('含剧透的页面', { timeout: 120_000 }
     const top = (await page.locator('#tengu').boundingBox())?.y ?? -1;
     expect(top).toBeGreaterThanOrEqual(0);
     expect(top).toBeLessThan(100);
+  });
+
+  it('带徽章锚点进徽章页，显示内容以后到那个徽章', async () => {
+    const page = await open();
+    for (const anchor of ['level-reached-4', 'piranhas']) {
+      await page.goto(`${base}wiki/original/zh-Hans/badges/#${anchor}`);
+      expect(await page.locator(`#${anchor}`).isVisible()).toBe(false);
+      await showButton(page).click();
+      expect(await page.evaluate(() => document.activeElement?.id)).toBe(anchor);
+      const top = (await page.locator(`#${anchor}`).boundingBox())?.y ?? -1;
+      expect(top).toBeGreaterThanOrEqual(0);
+      expect(top).toBeLessThan(100);
+      await page.getByRole('button', { name: '收起内容，下次先提示我' }).click();
+    }
   });
 
   it('没有锚点时焦点移到内容上，页面停在开头', async () => {
