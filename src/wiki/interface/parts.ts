@@ -17,6 +17,8 @@ export interface Part {
   readonly shift?: number | 'end';
   /** 竖直方向的位移 */
   readonly drop?: number;
+  /** 看得见的长度，从书写方向的开头量起。元素比看得见的部分长时才写。 */
+  readonly length?: number;
 }
 
 /** 按编号次序。 */
@@ -25,7 +27,8 @@ export const PARTS = [
   { id: 'compass', side: 'under', drop: 4 },
   { id: 'level', side: 'after', drop: 3 },
   { id: 'experience', side: 'top', shift: 'end' },
-  { id: 'health', side: 'under', shift: -10, drop: 1 },
+  // 血条的图宽 64，末尾一截是透明的，框里的槽长 47。
+  { id: 'health', side: 'under', shift: -10, drop: 1, length: 47 },
   { id: 'status-icons', side: 'under' },
   { id: 'depth', side: 'top' },
   { id: 'keys', side: 'top' },
@@ -119,3 +122,20 @@ export const HUD_COMPONENTS: Readonly<Record<string, readonly PartId[] | string>
   Toast: '要点一格时才出现，列在图后面的 prompt 里。',
   Toolbar: ['wait', 'search', 'examine', 'backpack'],
 };
+
+/** 这个方向的图上各个部分看得见的范围。有的部分在另一个里面（等级在头像的角上），所以从大到小排。 */
+export function areas(
+  image: PictureData,
+  direction: Direction,
+): { readonly id: PartId; readonly rect: Rect }[] {
+  return PARTS.map((part: Part & { readonly id: PartId }) => {
+    const rect = image.parts[direction][part.id];
+    if (rect === undefined) {
+      throw new Error(`screen.json 里没有 ${part.id}。`);
+    }
+    const [x, y, width, height] = rect;
+    const length = part.length ?? width;
+    const from = direction === 'ltr' ? x : x + width - length;
+    return { id: part.id, rect: [from, y, length, height] as const };
+  }).toSorted((a, b) => b.rect[2] * b.rect[3] - a.rect[2] * a.rect[3]);
+}

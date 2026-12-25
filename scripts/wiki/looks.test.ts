@@ -23,7 +23,7 @@ describe.skipIf(unavailable !== null)('三种外观', { timeout: 120_000 }, () =
 
   beforeAll(async () => {
     server = await serveWiki({
-      categories: ['layout', 'equipment', 'monsters', 'bosses-characters'],
+      categories: ['layout', 'equipment', 'monsters', 'bosses-characters', 'interface'],
       languages: ['en', 'zh-Hans', 'ar'],
       special(_path, html, response) {
         if (html === undefined || hold === null) {
@@ -379,6 +379,54 @@ describe.skipIf(unavailable !== null)('三种外观', { timeout: 120_000 }, () =
     expect(await contents.locator('details').getAttribute('open')).toBeNull();
     expect(await contents.getByRole('link', { name: '豺狼萨满' }).isVisible()).toBe(true);
     expect(await contents.locator('summary').isVisible()).toBe(false);
+  });
+
+  it('点编号或截图上的一个部分，说明和图上的部分一起亮起来；点别处取消，页面不滚动', async () => {
+    for (const width of [390, 1280]) {
+      const page = await open({ width });
+      await page.goto(`${base}wiki/original/zh-Hans/interface/screen/`);
+      const seen = () =>
+        page.evaluate(() => ({
+          lit: document.querySelector('li:target')?.id ?? null,
+          parts: [...document.querySelectorAll<HTMLElement>('[data-lit]')].map(
+            (one) => one.dataset['part'],
+          ),
+          hash: location.hash,
+          top: window.scrollY,
+        }));
+      const inView = (selector: string) =>
+        page.locator(selector).evaluate((one) => {
+          const { top, bottom } = one.getBoundingClientRect();
+          return top >= 0 && bottom <= innerHeight;
+        });
+
+      await page.locator('.shot .number', { hasText: /^18$/ }).click();
+      // 图上的编号、图上的框和列表里的编号。
+      const lit = await seen();
+      expect(lit).toMatchObject({ lit: 'backpack', hash: '#backpack' });
+      expect(lit.parts).toEqual(['backpack', 'backpack', 'backpack']);
+      expect(await inView('li:target')).toBe(true);
+      await page.locator('li:target strong').click();
+      expect(await seen()).toEqual(lit);
+
+      // 带着锚点打开时也亮。
+      await page.reload();
+      await expect.poll(async () => (await seen()).parts).toEqual(lit.parts);
+
+      // 等级在头像的角上，两个都点得到。
+      for (const part of ['hero', 'level']) {
+        await page.locator(`.area[data-part="${part}"]`).click({ position: { x: 5, y: 5 } });
+        expect((await seen()).parts).toEqual([part, part, part]);
+      }
+
+      await page.locator('li#search .number').click();
+      expect((await seen()).parts).toEqual(['search', 'search', 'search']);
+      expect(await inView('.area[data-lit]')).toBe(true);
+      const { top } = await seen();
+      // 直接发事件：click() 会先把图滚到屏幕里，看不出页面自己动没动。
+      await page.locator('.shot img').dispatchEvent('click');
+      await expect.poll(seen).toEqual({ lit: null, parts: [], hash: '', top });
+    }
   });
 
   /** 假装浏览器不认识一样东西：把页面和样式表里写到它的地方换掉。 */

@@ -1,5 +1,6 @@
-// 浏览器里运行的脚本，打包成 assets/wiki-client.js：按名字搜索，切换语言时带上锚点。只能引用本目录和
-// 浏览器自带的东西，不能引用规则和画面代码。页面要交给它的东西写在 <search> 元素的 data- 属性里。
+// 浏览器里运行的脚本，打包成 assets/wiki-client.js：按名字搜索，切换语言时带上锚点，取消条目的高亮。
+// 只能引用本目录和浏览器自带的东西，不能引用规则和画面代码。页面要交给它的东西写在 <search> 元素的
+// data- 属性里。
 
 import { type SearchEntry, searcher } from './search';
 
@@ -187,5 +188,58 @@ if (box !== null) {
 for (const link of document.querySelectorAll<HTMLAnchorElement>('a[data-language]')) {
   link.addEventListener('click', () => {
     link.hash = location.hash;
+  });
+}
+
+// 跳到列表里的一条时它会亮起来（li:target）。点别的地方就取消，地址里的锚点一起去掉。
+document.addEventListener('click', (event) => {
+  const lit = document.querySelector('li:target');
+  const { target } = event;
+  if (
+    lit === null ||
+    !(target instanceof Element) ||
+    lit.contains(target) ||
+    target.closest('a, button, input, label, summary') !== null ||
+    getSelection()?.isCollapsed === false
+  ) {
+    return;
+  }
+  // 只有跳到别的锚点才会让 :target 重新算。跳到一个不存在的锚点，页面不滚动；用 replace，不多一条历史记录。
+  location.replace('#-');
+  history.replaceState(history.state, '', location.pathname + location.search);
+});
+
+// 讲画面的那一页：点一个编号或图上的一个部分，它们和说明一起亮起来。另一边已经在屏幕里时页面不动，不在时
+// 滚到它，手机上图和说明是上下排的。没有脚本时只跳到说明。
+const parts = document.querySelectorAll<HTMLElement>('[data-part]');
+if (parts.length > 0) {
+  const light = (): void => {
+    // 看地址，不看 :target：带着锚点打开页面时，脚本运行得比浏览器标出目标早。
+    const lit = location.hash.slice(1);
+    for (const part of parts) {
+      part.toggleAttribute('data-lit', part.dataset['part'] === lit);
+    }
+  };
+  addEventListener('hashchange', light);
+  light();
+  document.addEventListener('click', (event) => {
+    const { target } = event;
+    const link =
+      target instanceof Element ? target.closest<HTMLAnchorElement>('a[data-part]') : null;
+    if (link === null || event.ctrlKey || event.metaKey || event.shiftKey) {
+      return;
+    }
+    event.preventDefault();
+    const { scrollX: left, scrollY: top } = window;
+    location.hash = link.hash;
+    scrollTo(left, top);
+    light();
+    const other = link.closest('li') === null ? 'li:target' : '.area[data-lit]';
+    const box = document.querySelector(other);
+    const seen = box?.getBoundingClientRect();
+    const bar = document.querySelector('header')?.getBoundingClientRect().bottom ?? 0;
+    if (seen !== undefined && (seen.top < bar || seen.bottom > innerHeight)) {
+      box?.scrollIntoView({ block: 'center' });
+    }
   });
 }

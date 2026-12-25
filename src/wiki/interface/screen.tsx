@@ -18,7 +18,7 @@ import { type PageInfo, usePage } from '../core/page-context';
 import type { SpriteRef } from '../core/types';
 import { type InterfaceData, LOG_KINDS } from './collect';
 import { LISTED, type Listed } from './icons';
-import { badges, BADGE, type PartId, STRIP } from './parts';
+import { areas, badges, BADGE, type PartId, STRIP } from './parts';
 import { pictureFile, readPictureData } from './picture';
 
 /** 画在文字旁边的小图，读屏软件不念。 */
@@ -55,11 +55,30 @@ interface Item {
   readonly icon?: SpriteRef | undefined;
 }
 
-// 编号列表的每一条和后面「有时才出现的」几条。
-function ListItem(props: { item: Item }) {
-  const { item } = props;
+// 编号方块，图上和列表里各一个。点了以后说明和图上的那个部分一起亮起来，见 layout/client.ts。两边写着
+// 同样的东西，所以键盘和读屏软件不走这些方块。
+function Number(props: { id: string; n: number; name: JSX.Element; style?: string }) {
+  return (
+    <a
+      class="number"
+      href={`#${props.id}`}
+      data-part={props.id}
+      title={plainText(props.name)}
+      tabindex={-1}
+      aria-hidden="true"
+      style={props.style}
+    >
+      {String(props.n)}
+    </a>
+  );
+}
+
+// 编号列表的每一条和后面「有时才出现的」几条。有编号的给 n。
+function ListItem(props: { item: Item; n?: number }) {
+  const { item, n } = props;
   return (
     <li id={item.id} data-find>
+      {n !== undefined && <Number id={item.id} n={n} name={item.name} />}
       {item.icon !== undefined && <Mark of={item.icon} scale={item.icon.height > 16 ? 1 : 2} />}
       <strong>
         <bdi>{item.name}</bdi>
@@ -153,8 +172,9 @@ function parts(data: InterfaceData): Readonly<Record<PartId, (ctx: PageInfo) => 
   };
 }
 
-// 图上的编号方块是叠上去的，位置是图里的坐标，所以用 left 和 top，不随书写方向翻转。
-function Shot() {
+// 图上的编号方块是叠上去的，位置是图里的坐标，所以用 left 和 top，不随书写方向翻转。area 盖在
+// 每个部分上，点它和点编号一样，选中时描一圈框。
+function Shot(props: { items: ReturnType<typeof parts> }) {
   const ctx = usePage();
   const image = readPictureData();
   const { direction } = LANGUAGES[ctx.language];
@@ -167,10 +187,24 @@ function Shot() {
         height={image.height}
         alt={plainText(ctx.text('screen.alt'))}
       />{' '}
-      {badges(image, direction).map(({ x, y }, index) => (
-        <span aria-hidden="true" style={`--x:${x};--y:${y}`}>
-          {String(index + 1)}
-        </span>
+      {badges(image, direction).map(({ id, x, y }, index) => (
+        <Number
+          id={id}
+          n={index + 1}
+          name={props.items[id](ctx).name}
+          style={`--x:${x};--y:${y}`}
+        />
+      ))}
+      {areas(image, direction).map(({ id, rect: [x, y, width, height] }) => (
+        <a
+          class="area"
+          href={`#${id}`}
+          data-part={id}
+          title={plainText(props.items[id](ctx).name)}
+          tabindex={-1}
+          aria-hidden="true"
+          style={`--x:${x};--y:${y};--width:${width};--height:${height}`}
+        />
       ))}
     </div>
   );
@@ -195,10 +229,10 @@ function Numbered(props: { data: InterfaceData }) {
   return (
     <Section anchor="parts" title={ctx.text('head.parts')}>
       <div class="screen">
-        <Shot />
+        <Shot items={items} />
         <ol>
-          {badges(image, direction).map(({ id }) => (
-            <ListItem item={items[id](ctx)} />
+          {badges(image, direction).map(({ id }, index) => (
+            <ListItem item={items[id](ctx)} n={index + 1} />
           ))}
         </ol>
       </div>
