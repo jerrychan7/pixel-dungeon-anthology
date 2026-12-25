@@ -10,7 +10,7 @@ import { t as hud } from '@ui/hud/i18n';
 import { t as windows } from '@ui/windows/i18n';
 import type { JSX } from '@solidjs/web';
 import { EntryLink, PageLink } from '../components/links';
-import { Heading } from '../components/sections';
+import { Heading, Section } from '../components/sections';
 import { Sprite } from '../components/Sprite';
 import { plainText } from '../core/markup';
 import { type PageInfo, usePage } from '../core/page-context';
@@ -188,8 +188,7 @@ function Numbered(props: { data: InterfaceData }) {
     { id: 'banners', name: ctx.text('name.banners'), text: ctx.text('part.banners') },
   ];
   return (
-    <section>
-      <Heading anchor="parts">{ctx.text('head.parts')}</Heading>
+    <Section anchor="parts" title={ctx.text('head.parts')}>
       <div class="screen">
         <Shot />
         <ol>
@@ -206,7 +205,7 @@ function Numbered(props: { data: InterfaceData }) {
           <ListItem item={item} />
         ))}
       </ul>
-    </section>
+    </Section>
   );
 }
 
@@ -227,8 +226,7 @@ const STARVING = 6;
 function FindByIcon(props: { data: InterfaceData }) {
   const ctx = usePage();
   return (
-    <section>
-      <Heading anchor="icons">{ctx.text('head.icons')}</Heading>
+    <Section anchor="icons" title={ctx.text('head.icons')}>
       <ul class="tiles">
         {LISTED.map((one) => (
           <Tile of={glyph(props.data, one.icon)}>
@@ -246,7 +244,7 @@ function FindByIcon(props: { data: InterfaceData }) {
           </Tile>
         ))}
       </ul>
-    </section>
+    </Section>
   );
 }
 
@@ -271,8 +269,7 @@ function Swatch(props: { kind: string }) {
 function Marks() {
   const ctx = usePage();
   return (
-    <section>
-      <Heading anchor="marks">{ctx.text('head.marks')}</Heading>
+    <Section anchor="marks" title={ctx.text('head.marks')}>
       <ul class="marks">
         <MapMark
           id="asleep"
@@ -302,7 +299,7 @@ function Marks() {
         <MapMark id="fog" name="name.fog" text="mark.fog" />
       </ul>
       <p>{ctx.text('mark.noLost', { button: hud('Toolbar.examine') })}</p>
-    </section>
+    </Section>
   );
 }
 
@@ -323,23 +320,21 @@ function Colours(props: { data: InterfaceData }) {
   const { floating, log } = props.data;
   return (
     <>
-      <section>
-        <Heading anchor="numbers">{ctx.text('head.numbers')}</Heading>
+      <Section anchor="numbers" title={ctx.text('head.numbers')}>
         <p>{ctx.text('numbers.intro')}</p>
         <ul class="samples">
           {(['default', 'positive', 'neutral', 'warning', 'negative'] as const).map((kind) => (
             <ColourSample colour={floating[kind]} text={`floating.${kind}`} />
           ))}
         </ul>
-      </section>
-      <section>
-        <Heading anchor="message-colors">{ctx.text('head.messageColors')}</Heading>
+      </Section>
+      <Section anchor="message-colors" title={ctx.text('head.messageColors')}>
         <ul class="samples">
           {LOG_KINDS.map((kind) => (
             <ColourSample colour={log[kind] ?? ''} text={`log.${kind}`} />
           ))}
         </ul>
-      </section>
+      </Section>
     </>
   );
 }

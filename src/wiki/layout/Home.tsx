@@ -4,7 +4,7 @@ import { GAME_INFO } from '@content/game-info';
 import { Icons } from '@content/Icons';
 import { TOOLBAR_SPRITES } from '@content/interface-values';
 import { PageLink } from '../components/links';
-import { Heading } from '../components/sections';
+import { Section } from '../components/sections';
 import { Sprite } from '../components/Sprite';
 import { ANCHORS } from '../core/anchors';
 import { itemOf, objectOf } from '../core/game';
@@ -126,14 +126,13 @@ export function Home(props: { icons: ReturnType<typeof collect> }) {
       <p>{ctx.text('version', { game: GAME_INFO.name, version: GAME_INFO.originalVersion })}</p>
       <p>{ctx.text('intro')}</p>
       {GROUPS.map(([name, pages]) => (
-        <section>
-          <Heading>{ctx.text(name)}</Heading>
+        <Section title={ctx.text(name)}>
           <ul class="tiles">
             {pages.map((page) => (
               <Tile page={page} icon={props.icons[page]} count={counts.get(page)} />
             ))}
           </ul>
-        </section>
+        </Section>
       ))}
     </>
   );

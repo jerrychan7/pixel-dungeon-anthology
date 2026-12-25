@@ -1,4 +1,4 @@
-// 页面正文分成的几块：条目、小标题、收起的通用规则。
+// 页面正文分成的几块：条目、别的带框的一节、小标题、收起的通用规则。
 
 import { dynamic, type JSX } from '@solidjs/web';
 import { createContext, useContext } from 'solid-js';
@@ -46,6 +46,16 @@ export function Heading(props: { anchor?: string; depth?: number; children: JSX.
     <Tag id={anchor} data-sub>
       {props.children}
     </Tag>
+  );
+}
+
+/** 不是条目的一节，带框和标题。给了 anchor 的进页首目录和搜索。 */
+export function Section(props: { title: JSX.Element; anchor?: string; children: JSX.Element }) {
+  return (
+    <section>
+      <Heading anchor={props.anchor}>{props.title}</Heading>
+      {props.children}
+    </section>
   );
 }
 

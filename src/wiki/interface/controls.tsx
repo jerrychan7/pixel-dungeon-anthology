@@ -4,7 +4,7 @@ import { t as hud } from '@ui/hud/i18n';
 import type { JSX } from '@solidjs/web';
 import { PageLink } from '../components/links';
 import { List } from '../components/List';
-import { Heading } from '../components/sections';
+import { Section } from '../components/sections';
 import { Table } from '../components/Table';
 import { usePage } from '../core/page-context';
 import type { InterfaceData } from './collect';
@@ -18,8 +18,7 @@ function Operations(props: { data: InterfaceData; name: keyof typeof OPERATIONS 
   const ctx = usePage();
   const { name } = props;
   return (
-    <section>
-      <Heading anchor={name}>{ctx.text(`head.${name}`)}</Heading>
+    <Section anchor={name} title={ctx.text(`head.${name}`)}>
       <div class="operations">
         <Table
           head={[ctx.text('col.want'), ctx.text('col.how')]}
@@ -29,7 +28,7 @@ function Operations(props: { data: InterfaceData; name: keyof typeof OPERATIONS 
           ])}
         />
       </div>
-    </section>
+    </Section>
   );
 }
 
@@ -37,12 +36,11 @@ function Operations(props: { data: InterfaceData; name: keyof typeof OPERATIONS 
 function Paragraphs(props: { name: string; anchor: string; items: readonly JSX.Element[] }) {
   const ctx = usePage();
   return (
-    <section>
-      <Heading anchor={props.anchor}>{ctx.text(props.name)}</Heading>
+    <Section anchor={props.anchor} title={ctx.text(props.name)}>
       {props.items.map((one) => (
         <p>{one}</p>
       ))}
-    </section>
+    </Section>
   );
 }
 
@@ -52,8 +50,7 @@ export function ControlsPage(props: { data: InterfaceData }) {
   return (
     <>
       <p>{ctx.text('controls.intro')}</p>
-      <section>
-        <Heading anchor="tap">{ctx.text('head.tap')}</Heading>
+      <Section anchor="tap" title={ctx.text('head.tap')}>
         <p>{ctx.text('tap.intro')}</p>
         <ol>
           {TAP.map((one) => (
@@ -61,7 +58,7 @@ export function ControlsPage(props: { data: InterfaceData }) {
           ))}
         </ol>
         <p>{ctx.text('tap.busy')}</p>
-      </section>
+      </Section>
       <Operations data={data} name="gestures" />
       <Operations data={data} name="mouse" />
       <Operations data={data} name="keyboard" />
@@ -88,10 +85,9 @@ export function ControlsPage(props: { data: InterfaceData }) {
         ]}
       />
       <Paragraphs name="head.camera" anchor="camera" items={[ctx.text('camera.text')]} />
-      <section>
-        <Heading anchor="not-available">{ctx.text('head.notAvailable')}</Heading>
+      <Section anchor="not-available" title={ctx.text('head.notAvailable')}>
         <List items={NOT_AVAILABLE.map((one) => ctx.text(`no.${one}`))} />
-      </section>
+      </Section>
       <p>{ctx.text('next.controls', { page: <PageLink page="interface/windows" /> })}</p>
     </>
   );

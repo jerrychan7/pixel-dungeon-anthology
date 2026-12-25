@@ -150,6 +150,7 @@ function Luck(props: { rows: Data['luck'] }) {
 | 写什么 | 用什么 |
 |---|---|
 | 一个条目 | `<Entry id="条目编号">正文</Entry>` |
+| 不是条目的一节，带框和标题 | `<Section anchor="锚点" title={标题}>正文</Section>` |
 | 小标题 | `<Heading anchor="锚点" depth={1}>`，两个参数都可以不写。条目里是 h3，条目外是 h2，`depth` 每加一再低一级 |
 | 页首收起的通用规则 | `<Rules title={标题}>正文</Rules>` |
 | 指到条目、指到一页的链接 | `<EntryLink id="条目编号" />`、`<PageLink page="页面名" anchor="锚点" />`，不写内容时用名字 |

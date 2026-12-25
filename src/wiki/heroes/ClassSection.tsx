@@ -7,7 +7,7 @@ import { Description, Intro } from '../components/Intro';
 import { EntryLink, PageLink, StatusLink } from '../components/links';
 import { EntryLinks, List } from '../components/List';
 import { percent } from '../components/numbers';
-import { Heading } from '../components/sections';
+import { Heading, Section } from '../components/sections';
 import { Sprite } from '../components/Sprite';
 import { Table } from '../components/Table';
 import { must } from '../core/must';
@@ -238,8 +238,7 @@ export function ClassSection(props: { data: Data; heroClass: HeroClass }) {
   }
   const equipThrown = cl === HeroClass.ROGUE || cl === HeroClass.HUNTRESS;
   return (
-    <section>
-      <Heading anchor={anchorOfName(cl)}>{classTitle(cl)}</Heading>
+    <Section anchor={anchorOfName(cl)} title={classTitle(cl)}>
       <Intro picture={<Sprite of={heroSprite(cl)} name={classTitle(cl)} scale={3} />} />
       <p>
         {ctx.text('choices', {
@@ -276,6 +275,6 @@ export function ClassSection(props: { data: Data; heroClass: HeroClass }) {
       <ClassArmorAbility data={data} heroClass={cl} />
       <Subclass data={data} way={first} />
       <Subclass data={data} way={second} />
-    </section>
+    </Section>
   );
 }
