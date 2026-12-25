@@ -22,19 +22,46 @@ const BOSS_IDS: readonly EntryId[] = [
 export const icon = (ctx: RenderContext, badge: Badge): Html =>
   ctx.sprite(badgeSprite(Badge.image(badge)), Badge.description(badge));
 
-/** 一行一个徽章：图、游戏里的名字、条件。 */
+type Scope = 'run' | 'across';
+
+/** 徽章在页面上的锚点，从代码里的名字来，发布以后不改。 */
+export function anchorFor(badge: Badge): string {
+  return badge.toLowerCase().replaceAll('_', '-');
+}
+
+export function paren(ctx: RenderContext, value: HtmlValue): Html {
+  return ctx.language.startsWith('zh') ? html`（${value}）` : html` (${value})`;
+}
+
+// 图和游戏里的名字做成带锚点的小标题，按名字能搜到。
+function title(ctx: RenderContext, badge: Badge): Html {
+  return ctx.heading(html`${icon(ctx, badge)} ${Badge.description(badge)}`, anchorFor(badge), 1);
+}
+
+/** 每个徽章一个小标题，下面是条件。 */
 function rows(
   ctx: RenderContext,
-  list: readonly (readonly [Badge, HtmlValue, 'run' | 'across'])[],
-): Html {
-  return table(
-    [],
-    list.map(([badge, condition, scope]) => [
-      icon(ctx, badge),
-      html`<strong>${Badge.description(badge)}</strong><br />${condition}
-        <small>（${ctx.text(scope)}）</small>`,
-    ]),
+  list: readonly (readonly [Badge, HtmlValue, Scope])[],
+): HtmlValue {
+  return list.map(
+    ([badge, condition, scope]) =>
+      html`${title(ctx, badge)}
+        <p>${condition}${paren(ctx, ctx.text(scope))}</p>`,
   );
+}
+
+/** 一组分级徽章：条件说一次，下面列出每一级的门槛。 */
+function tiers(
+  ctx: RenderContext,
+  condition: HtmlValue,
+  scope: Scope,
+  list: readonly { readonly badge: Badge; readonly n: number }[],
+): Html {
+  return html`<p>${condition}${paren(ctx, ctx.text(scope))}</p>
+    ${table(
+      ['', ctx.text('threshold')],
+      list.map(({ badge, n }) => [title(ctx, badge), ltr(n)]),
+    )}`;
 }
 
 export function links(ctx: RenderContext, ids: readonly EntryId[]): HtmlValue {
@@ -48,8 +75,8 @@ function bossLink(ctx: RenderContext, n: number): Html {
 export function renderBadges(data: Data, ctx: RenderContext): Html {
   const run = (badge: Badge, condition: HtmlValue) => [badge, condition, 'run'] as const;
   const across = (badge: Badge, condition: HtmlValue) => [badge, condition, 'across'] as const;
-  const tiered = (key: keyof Data & ('level' | 'monsters' | 'gold' | 'food' | 'cooked')) =>
-    data[key].map(({ badge, n }) => run(badge, ctx.text(key, { n })));
+  const tiered = (key: 'level' | 'monsters' | 'gold' | 'food' | 'cooked') =>
+    tiers(ctx, ctx.text(key), 'run', data[key]);
   const one = (list: Data['piranhas'], key: string, params: Record<string, HtmlValue> = {}) =>
     list.map(({ badge, n }) => run(badge, ctx.text(key, { n, ...params })));
   const identified = (badge: Badge, { n, total }: Data['identified']['potions'], key: string) =>
@@ -60,7 +87,7 @@ export function renderBadges(data: Data, ctx: RenderContext): Html {
       .map((one) => one.depth);
     return html`<li>
       ${ctx.link(id)}${
-        floors.length > 0 && html`（${ctx.text('soldOn', { floors: ltr(floors.join(', ')) })}）`
+        floors.length > 0 && paren(ctx, ctx.text('soldOn', { floors: ltr(floors.join(', ')) }))
       }
     </li>`;
   };
@@ -93,49 +120,44 @@ export function renderBadges(data: Data, ctx: RenderContext): Html {
         ${ctx.text('unlockTome', {
           tome: ctx.link('items.TomeOfMastery'),
           boss: bossLink(ctx, 1),
-        })}${ctx.text('colon')}${ctx.text('needs')}
-        ${ctx.text('needTome', {
-          tome: ctx.link('items.TomeOfMastery'),
         })}
       </li>
     </ul>
 
-    ${ctx.heading(ctx.text('groupGrowth'), 'growth')} ${rows(ctx, tiered('level'))}
-    ${rows(
+    ${ctx.heading(ctx.text('groupGrowth'), 'growth')} ${tiered('level')}
+    ${tiers(
       ctx,
-      data.strength.map(({ badge, n }) =>
-        run(
-          badge,
-          ctx.text('strength', {
-            n,
-            a: ctx.link('items.potions.PotionOfStrength'),
-            b: ctx.link('items.potions.PotionOfMight'),
-          }),
-        ),
-      ),
+      ctx.text('strength', {
+        a: ctx.link('items.potions.PotionOfStrength'),
+        b: ctx.link('items.potions.PotionOfMight'),
+      }),
+      'run',
+      data.strength,
     )}
-    ${rows(
-      ctx,
-      data.item.map(({ badge, n }) => run(badge, ctx.text('itemLevel', { n }))),
-    )}
-    ${ctx.heading(ctx.text('groupKills'), 'fighting')} ${rows(ctx, tiered('monsters'))}
+    ${tiers(ctx, ctx.text('itemLevel'), 'run', data.item)}
+    ${ctx.heading(ctx.text('groupKills'), 'fighting')} ${tiered('monsters')}
     ${rows(ctx, [
       ...one(data.piranhas, 'piranhas', { piranha: ctx.link('actors.mobs.Piranha') }),
       ...one(data.night, 'night', { hour: data.nightEnds }),
-      run('NO_MONSTERS_SLAIN', ctx.text('noKill')),
-      ...one(data.combo, 'combo', { gladiator: subclass('GLADIATOR') }),
+      run('NO_MONSTERS_SLAIN', ctx.text('noKill', { shop: data.lastShopDepth })),
+      ...data.combo.map(({ badge, n }) =>
+        run(badge, [
+          ctx.text('combo', { n, gladiator: subclass('GLADIATOR') }),
+          paren(ctx, ctx.pageLink('mechanics/combat', ctx.text('comboTable'), 'combo')),
+        ]),
+      ),
       run('GRIM_WEAPON', ctx.text('grim', { death: ctx.link('items.weapon.enchantments.Death') })),
-      across(
-        'RARE',
-        html`${ctx.text('rare')}
-        ${links(ctx, [
+      across('RARE', [
+        ctx.text('rare'),
+        ctx.language.startsWith('zh') ? '' : ' ',
+        links(ctx, [
           'actors.mobs.Albino',
           'actors.mobs.Bandit',
           'actors.mobs.Shielded',
           'actors.mobs.Senior',
           'actors.mobs.Acidic',
-        ])}`,
-      ),
+        ]),
+      ]),
     ])}
     ${ctx.heading(ctx.text('groupBosses'), 'bosses')}
     ${rows(ctx, [
@@ -148,13 +170,19 @@ export function renderBadges(data: Data, ctx: RenderContext): Html {
       across('BOSS_SLAIN_1_ALL_CLASSES', ctx.text('bossClasses', { boss: bossLink(ctx, 0) })),
       across('BOSS_SLAIN_3_ALL_SUBCLASSES', ctx.text('bossSubclasses', { boss: bossLink(ctx, 2) })),
     ])}
-    ${ctx.heading(ctx.text('groupCollect'), 'collecting')} ${rows(ctx, tiered('gold'))}
-    ${rows(ctx, tiered('food'))} ${rows(ctx, tiered('cooked'))}
+    ${ctx.heading(ctx.text('groupCollect'), 'collecting')} ${tiered('gold')} ${tiered('food')}
+    ${tiered('cooked')}
     ${rows(ctx, [
       identified('ALL_POTIONS_IDENTIFIED', data.identified.potions, 'identified'),
       identified('ALL_SCROLLS_IDENTIFIED', data.identified.scrolls, 'identified'),
       identified('ALL_RINGS_IDENTIFIED', data.identified.rings, 'identifiedRings'),
-      identified('ALL_WANDS_IDENTIFIED', data.identified.wands, 'identified'),
+      run(
+        'ALL_WANDS_IDENTIFIED',
+        ctx.text('identifiedWands', {
+          ...data.identified.wands,
+          wand: ctx.link('items.wands.WandOfMagicMissile'),
+        }),
+      ),
       across('ALL_ITEMS_IDENTIFIED', ctx.text('allItems')),
       run(
         'ALL_BAGS_BOUGHT',
@@ -196,13 +224,10 @@ export function renderBadges(data: Data, ctx: RenderContext): Html {
       run('CHAMPION', ctx.text('champion')),
     ])}
     ${ctx.heading(ctx.text('groupGames'), 'games')}
-    ${rows(
-      ctx,
-      data.games.map(({ badge, n }) => across(badge, ctx.text('games', { n }))),
-    )}
+    ${tiers(ctx, ctx.text('games'), 'across', data.games)}
     ${ctx.heading(ctx.text('hidden'), 'hidden-records')}
     <p>${ctx.text('hiddenText')}</p>
     ${ctx.heading(ctx.text('unobtainable'), 'unobtainable')}
     <p>${ctx.text('unobtainableText')}</p>
-    <p>${icon(ctx, 'SUPPORTER')} ${Badge.description('SUPPORTER')}</p>`;
+    ${title(ctx, 'SUPPORTER')}`;
 }

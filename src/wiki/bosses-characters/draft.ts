@@ -505,11 +505,15 @@ export const draft = {
     },
   },
   shopChallenge: {
-    en: 'With some challenges on, these goods are turned into a pile of gold on the shelf, which costs {price} to “buy”:',
-    'zh-Hans': '开着某些挑战时，下面这些货在架上变成一堆金币，花 {price} 金币就能“买”走：',
+    en: 'With some challenges on, these goods are turned into a pile of gold on the shelf. Its price is {price}, so you can simply take it:',
+    'zh-Hans': '开着某些挑战时，下面这些货在架上变成一堆金币。它的价格是 {price}，可以直接拿走：',
     rules: {
-      files: ['logic/levels/Level.ts', 'logic/levels/painters/ShopPainter.ts'],
-      digest: '0cad27066b3a',
+      files: [
+        'logic/levels/Level.ts',
+        'logic/levels/painters/ShopPainter.ts',
+        'logic/actors/hero/HeroActions.ts',
+      ],
+      digest: '5a72d884cec9',
     },
   },
   shopSell: {

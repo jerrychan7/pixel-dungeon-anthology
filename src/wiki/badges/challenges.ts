@@ -3,13 +3,14 @@
 import { Badge } from '@content/Badge';
 import { Challenges } from '@content/Challenges';
 import { capitalizeShown } from '@shared/i18n';
+import { t } from '@logic/i18n';
 import { HeroSubClass } from '@logic/actors/hero/HeroSubClass';
 import type { RenderContext } from '../core/category';
 import { html, type Html, type HtmlValue, ltr, range, table } from '../core/html';
-import { type Data, icon, links } from './badges';
+import { anchorFor, type Data, icon, links } from './badges';
 
 const badge = (ctx: RenderContext, one: Badge): Html =>
-  html`${icon(ctx, one)} ${ctx.pageLink('badges', Badge.description(one))}`;
+  html`${icon(ctx, one)} ${ctx.pageLink('badges', Badge.description(one), anchorFor(one))}`;
 
 interface Section {
   readonly anchor: string;
@@ -17,6 +18,10 @@ interface Section {
   /** 因为这项挑战而得不到的徽章。 */
   readonly blocks?: (data: Data) => readonly Badge[];
 }
+
+// 名字是游戏里的，链到有井的房间。
+const well = (ctx: RenderContext): Html =>
+  ctx.link('rooms.MAGIC_WELL', t('Journal.wellOfTransmutation'));
 
 const bags = (): readonly Badge[] => ['ALL_BAGS_BOUGHT'];
 
@@ -29,13 +34,25 @@ const SECTIONS: readonly Section[] = [
   },
   {
     anchor: 'no-armor',
-    text: (ctx) =>
+    text: (ctx, data) =>
       ctx.text('noArmor', {
         cloth: ctx.link('items.armor.ClothArmor'),
         ghost: ctx.link('actors.mobs.npcs.Ghost'),
+        level: ltr(data.ghostArmorLevel),
       }),
   },
-  { anchor: 'no-healing', text: (ctx) => ctx.text('noHealing') },
+  {
+    anchor: 'no-healing',
+    text: (ctx) =>
+      ctx.text('noHealing', {
+        well: well(ctx),
+        badge: ctx.pageLink(
+          'badges',
+          Badge.description('ALL_POTIONS_IDENTIFIED'),
+          anchorFor('ALL_POTIONS_IDENTIFIED'),
+        ),
+      }),
+  },
   {
     anchor: 'no-herbalism',
     text: (ctx) =>
@@ -67,6 +84,8 @@ const SECTIONS: readonly Section[] = [
       ctx.text('noScrolls', {
         upgrade: ctx.link('items.scrolls.ScrollOfUpgrade'),
         enchant: ctx.link('items.scrolls.ScrollOfEnchantment'),
+        wipe: ctx.link('items.scrolls.ScrollOfWipeOut'),
+        well: well(ctx),
       }),
     blocks: () => ['ALL_SCROLLS_IDENTIFIED', 'ALL_BAGS_BOUGHT'],
   },

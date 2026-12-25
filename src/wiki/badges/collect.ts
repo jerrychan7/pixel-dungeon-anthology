@@ -2,6 +2,7 @@
 
 import { Badge } from '@content/Badge';
 import { Challenges } from '@content/Challenges';
+import { GhostQuest } from '@logic/actors/mobs/npcs/Ghost';
 import { Light } from '@logic/actors/buffs/Light';
 import { Badges } from '@logic/Badges';
 import { Dungeon } from '@logic/Dungeon';
@@ -16,6 +17,7 @@ import { Ring } from '@logic/items/rings/Ring';
 import { Scroll } from '@logic/items/scrolls/Scroll';
 import { Wand } from '@logic/items/wands/Wand';
 import { ShortSword } from '@logic/items/weapon/melee/ShortSword';
+import { LastShopLevel } from '@logic/levels/LastShopLevel';
 import { clock } from '@logic/outside';
 import { Rankings } from '@logic/Rankings';
 import { storedClasses } from '@logic/register-all';
@@ -200,6 +202,34 @@ function nightEnds(): number {
   throw new Error('整天都算夜里。');
 }
 
+// 开着信念护体生成下水道的最后一个普通层，幽灵一定出现，读它备好的护甲奖励。
+function ghostArmorLevel(): number {
+  openScene({ depth: 3 });
+  Dungeon.challenges = Challenges.NO_ARMOR;
+  GameScene.isOpen = false;
+  Generator.reset();
+  DungeonSetup.newLevel();
+  const { armor } = GhostQuest;
+  if (armor === null) {
+    throw new Error('幽灵没有备好护甲奖励。');
+  }
+  return armor.level();
+}
+
+/** 商店层里最深的那一层：从它下楼时不判定不杀怪徽章。 */
+function lastShopDepth(): number {
+  const depth = DEPTHS.findLast((one) => {
+    openScene({ depth: one - 1 });
+    GameScene.isOpen = false;
+    Generator.reset();
+    return DungeonSetup.newLevel() instanceof LastShopLevel;
+  });
+  if (depth === undefined) {
+    throw new Error('没有找到最后一个商店层。');
+  }
+  return depth;
+}
+
 function scoreOf(gold: number, level: number, floor: number, win: boolean): number {
   openScene({ depth: floor });
   Dungeon.hero.lvl = level;
@@ -251,6 +281,8 @@ export function collect() {
     torchView: Light.DISTANCE,
     challenges: Challenges.MASKS.map((mask) => ({ mask, replaced: replaced(mask) })),
     darkness: darkness(),
+    ghostArmorLevel: ghostArmorLevel(),
+    lastShopDepth: lastShopDepth(),
     score: score(),
   };
 }

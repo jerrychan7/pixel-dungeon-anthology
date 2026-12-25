@@ -313,6 +313,8 @@
       "dark": 3
     }
   ],
+  "ghostArmorLevel": -1,
+  "lastShopDepth": 21,
   "score": {
     "perLevelAndFloor": 100,
     "perGold": 1,
