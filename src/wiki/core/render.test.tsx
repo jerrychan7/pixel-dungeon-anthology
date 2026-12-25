@@ -162,11 +162,12 @@ describe('几个分类都用的写法', () => {
     expect(floorSpans([])).toEqual([]);
   });
 
-  it('条目开头：图在前，说明在后，说明可以换；标题已经写着名字，图对读屏器隐藏', () => {
+  it('条目开头：图在前，说明在后，说明可以换；标题已经写着名字，图不带名字', () => {
     const potion = english(() => <ItemIntro id="items.potions.PotionOfMight" />);
     expect(potion).toMatch(
-      /^<span class="slot"><span class="sprite"[^>]*aria-hidden="true"[^>]*><\/span><\/span><p class="about">/,
+      /^<span class="slot"><span class="sprite"[^>]*><\/span><\/span><p class="about">/,
     );
+    expect(potion).not.toContain('aria-');
     const rat = english(() => <MobIntro id="actors.mobs.Rat">x</MobIntro>);
     expect(rat).toMatch(/data-sheet="rat.png".*<\/span><p class="about">x<\/p>$/);
     expect(english(() => <Intro>x</Intro>)).toBe('<p class="about">x</p>');
@@ -589,7 +590,7 @@ describe('图从大图上切', () => {
     const atlas = { ...TEST_ATLAS, images: { 'items.png': [100, 200, 128, 112] as const } };
     const page = createPageInfo({ ...options('en'), atlas });
     const out = markupIn(page, () => <Sprite of={ref} />);
-    expect(out).toMatch(/^<span class="sprite" data-sheet="items.png" aria-hidden="true" style="/);
+    expect(out).toMatch(/^<span class="sprite" data-sheet="items.png" style="/);
     expect(out).toContain('background-image:url(../../../original-assets/atlas-test.webp)');
     expect(out).toContain('background-position:-264px -432px');
     expect(out).toContain(`background-size:${atlas.width * 2}px ${atlas.height * 2}px`);

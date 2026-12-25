@@ -165,6 +165,11 @@ const DAMAGES: readonly (readonly [string, Damage, string])[] = [
     edit(JA, '>home</a>', '>home</a><a href="/pixel-dungeon-anthology/">x</a>'),
     '指到了部署根外面',
   ],
+  [
+    '多写了默认值',
+    edit(JA, '<a href', '<a aria-current="false" href'),
+    '写了 aria-current="false"',
+  ],
   ['没有回首页的链接', edit(JA, /<a href="[^"]*">home<\/a>/, ''), '没有回网站首页的链接'],
   ['字体太大', put(FONT, 'x'.repeat(LIMITS.font + 1)), `${FONT} 有`],
   ['进了离线清单', edit('sw.js', '"index.html"', '"wiki/index.html"'), 'sw.js 的清单里有'],

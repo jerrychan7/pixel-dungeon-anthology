@@ -5,7 +5,7 @@ import { itemSprite, mobSprite } from '../core/png';
 import { spriteCorner } from '../core/sprite-atlas';
 import type { EntryId, SpriteRef } from '../core/types';
 
-/** 从整张图里切出一块显示，按整数倍放大，默认两倍。没有名字的图只是装饰，读屏器跳过。 */
+/** 从整张图里切出一块显示，按整数倍放大，默认两倍。没有名字的图只是装饰：它是没有文字的空标签，读屏器本来就不念。 */
 export function Sprite(props: { of: SpriteRef; name?: string; scale?: number }) {
   const { atlas, atlasUrl } = usePage();
   const { under, ...top } = props.of;
@@ -27,7 +27,6 @@ export function Sprite(props: { of: SpriteRef; name?: string; scale?: number }) 
     <span
       class="sprite"
       data-sheet={sheet}
-      aria-hidden={name === '' ? 'true' : undefined}
       role={name === '' ? undefined : 'img'}
       aria-label={name === '' ? undefined : name}
       style={{

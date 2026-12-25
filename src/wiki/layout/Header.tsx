@@ -45,7 +45,7 @@ export function LanguageLinks(props: { languages: ShellInput['languages'] }) {
             lang={language}
             hreflang={language}
             data-language
-            aria-current={current ? 'page' : 'false'}
+            aria-current={current ? 'page' : undefined}
           >
             {LANGUAGES[language].name}
           </a>
@@ -97,7 +97,7 @@ function PageItem(props: { page: PageEntry; group: string }) {
       <a
         href={page.url}
         lang={pageLanguage(page.page, language)}
-        aria-current={page.current ? 'page' : 'false'}
+        aria-current={page.current ? 'page' : undefined}
       >
         <span class="mini">{icon !== undefined && <Sprite of={icon} scale={1} />}</span>
         <span>

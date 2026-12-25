@@ -239,6 +239,10 @@ function headProblems(route: Route, html: string): string[] {
   if (left !== null) {
     problems.push(`留下了 Solid 给浏览器用的 ${left[0].trim()}`);
   }
+  // 和不写这个属性的意思一样，页面列表和语言列表每页几十处，写了只是白占字节。
+  if (html.includes('aria-current="false"')) {
+    problems.push('写了 aria-current="false"');
+  }
   // 装成应用以后 iOS 上没有后退按钮，每页都要能回网站首页。
   const home = '../'.repeat(route.path.split('/').length - 1);
   if (!html.includes(`href="${home}"`)) {

@@ -136,7 +136,11 @@ describe('生成出的整站', () => {
 
     it('页首目录列出条目和小标题，超过 12 项的文字目录先收起来', () => {
       const combat = page('wiki/original/mechanics/combat/index.html');
-      expect(combat).toContain('<li data-level="2"><a href="#attack-order">');
+      expect(combat).toContain('<li><a href="#attack-order">');
+      // 分组的目录二级、三级都写着，夜读的宽屏靠它缩进。
+      const heroes = page('wiki/original/heroes/index.html');
+      expect(heroes).toContain('<li data-level="2">');
+      expect(heroes).toContain('<li data-level="3">');
       expect(combat).toContain('<details open>');
       const weapons = page('wiki/original/weapons/index.html');
       expect(weapons).not.toContain('<details open>');
