@@ -113,5 +113,5 @@
 - Light a {items.Torch} before exploring: [you see farther](entry:items.Torch) and spot enemies first.
 - Get next to {actors.mobs.Scorpio}, ideally in a dead end or doorway: [adjacent it cannot attack](entry:actors.mobs.Scorpio), it only tries to back off.
 - Low on health, leave the straight line of {actors.mobs.Eye} and get behind a wall: [its beam flies straight and armor does not stop it](entry:actors.mobs.Eye).
-- If {actors.mobs.Succubus} has charmed you, throw or zap: [charm only stops melee on the charmer](entry:actors.buffs.Charm).
+- If {actors.mobs.Succubus} has charmed you, use thrown weapons or a wand: [charm only stops melee on the charmer](entry:actors.buffs.Charm).
 - Bring healing and ranged attacks to the boss floor: [the stairs vanish](entry:actors.mobs.Yog). See [bosses](page:tactics/bosses#yog).

@@ -1,6 +1,6 @@
 // 页面和地址。页面名发布以后不改。
 
-import type { LanguageCode } from '@shared/languages';
+import { LANGUAGE_CODES, type LanguageCode } from '../../shared/languages.ts';
 import type { CategoryName } from './types';
 
 /** 游戏在地址里的编号。 */
@@ -48,10 +48,11 @@ export const PAGES = {
 export type PageId = keyof typeof PAGES;
 
 /**
- * 有机制说明和打法页正文的语言；没有的语言链到 pageLanguage 指的那一种。scripts/lib/i18n/wiki-body.ts
- * 用 node 直接读这个文件，这里要引值时写相对路径（'../../shared/languages.ts'），不写 @shared。
+ * 有机制说明和打法页正文的语言，现在是全部。以后新增的语言在八篇译好以前先从这里去掉，链接就指到
+ * pageLanguage 给的那一种。scripts/lib/i18n/wiki-body.ts 用 node 直接读这个文件，所以语言表写成
+ * 相对路径，不写 @shared。
  */
-export const MECHANICS_LANGUAGES: readonly LanguageCode[] = ['en', 'zh-Hans'];
+export const MECHANICS_LANGUAGES: readonly LanguageCode[] = LANGUAGE_CODES;
 
 /** 这一页在这种语言里实际用哪种语言的版本。 */
 export function pageLanguage(page: PageId, language: LanguageCode): LanguageCode {

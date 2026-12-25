@@ -165,5 +165,5 @@
 
 {advice}
 
-- Collect dew while healthy, and keep a nearly full vial: [only a full one saves your life](entry:items.DewVial).
+- Collect dew while at full health, and save a nearly full vial instead of drinking it: [only a full one saves your life](entry:items.DewVial).
 - Leave what you cannot carry or use yet and come back for it: floors are kept as you left them, though stairs [cost hunger](page:mechanics/hunger#other-changes).

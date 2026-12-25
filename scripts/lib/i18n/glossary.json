@@ -1948,6 +1948,11 @@
           "lang": "ja",
           "where": "logic/actors/mobs/npcs:ImpShopkeeper.desc",
           "reason": "指小恶魔的强弱，不是力量属性"
+        },
+        {
+          "lang": "zh-Hant",
+          "where": "wiki/mechanics/combat#armor:item1",
+          "reason": "指流血的强度，不是英雄的力量"
         }
       ],
       "grammar": {
@@ -17570,7 +17575,19 @@
         "el": "宾语是 ριπή、ξόρκι，不说 εξαπολύω ραβδί；只说“用法杖”时写 χρησιμοποιώ ραβδί",
         "ar": "阳性；动词 أطلق / يطلق العصا，按钮上是 إطلاق",
         "ru": "использовать 完成体和未完成体同形；名词 использование палочки。按钮上是 ИСПОЛЬЗОВАТЬ"
-      }
+      },
+      "except": [
+        {
+          "lang": "zh-Hant",
+          "where": "wiki/tactics/regions#prison:item4",
+          "reason": "指豺狼萨满放闪电，不是使用法杖"
+        },
+        {
+          "lang": "zh-Hant",
+          "where": "wiki/tactics/regions#prison:item8",
+          "reason": "指豺狼萨满放闪电，不是使用法杖"
+        }
+      ]
     },
     {
       "en": "bolt",

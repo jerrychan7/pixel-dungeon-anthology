@@ -91,7 +91,7 @@ describe('开发服务器', () => {
     for (const path of ['wiki', 'wiki/original', 'wiki/original/ja/potions']) {
       expect([path, (await get(path)).status]).toEqual([path, 302]);
     }
-    for (const path of ['wiki/original/nothing/', 'wiki/original/ja/mechanics/hunger/']) {
+    for (const path of ['wiki/original/nothing/', 'wiki/original/ja/nothing/']) {
       expect([path, (await get(path)).status]).toEqual([path, 404]);
     }
   });

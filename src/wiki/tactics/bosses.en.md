@@ -23,7 +23,7 @@ Terror keeps {actors.mobs.Goo}, {actors.mobs.Tengu} and {actors.mobs.King} from 
 {advice}
 
 - While it sleeps, throw first from a distance: [it cannot dodge before it notices you](page:mechanics/combat#surprise). Unless you wear a {items.rings.RingOfShadows}, levitate or are invisible, walking up always wakes it.
-- On "!!!", get at least {goo.away} tiles away: [the moment it has to step, the charge is lost](entry:actors.mobs.Goo). If you cannot get that far, stay and keep hitting.
+- On "!!!", move until you are at least {goo.away} tiles from it: [the moment it has to step, the charge is lost](entry:actors.mobs.Goo). If you cannot get that far, stay and keep hitting.
 - Lure it onto dry ground: [water heals it](entry:actors.mobs.Goo).
 - Ooze does not wear off: step into water to [wash it off](entry:actors.buffs.Ooze), then draw it away again.
 - {items.potions.PotionOfLiquidFlame} works: [it is not immune to fire](entry:actors.mobs.Goo), but [water puts fire out](entry:actors.buffs.Burning).
@@ -43,7 +43,7 @@ Terror keeps {actors.mobs.Goo}, {actors.mobs.Tengu} and {actors.mobs.King} from 
 {advice}
 
 - Get the key first: [its chest is in the room outside](entry:items.keys.IronKey).
-- Do not detour around traps: [new ones are visible](entry:actors.mobs.Tengu) and when you tap a distant tile the hero walks around them; every extra step is another hit on you.
+- Do not take long ways round because of traps: [new ones are visible](entry:actors.mobs.Tengu) and when you tap a distant tile the hero walks around them; every extra step is another hit on you.
 - With melee only, just close in: [distance does not stop it hitting you](entry:actors.mobs.Tengu).
 
 ## {actors.mobs.DM300} {#dm300}
@@ -55,7 +55,7 @@ Terror keeps {actors.mobs.Goo}, {actors.mobs.Tengu} and {actors.mobs.King} from 
 {rules}
 
 - It releases toxic gas where it stands every turn.
-- Phase: only when it walks do rocks fall (they may paralyse whoever is beside it), and stepping on an inactive trap repairs it.
+- Phase: only when it walks do rocks fall (they may paralyse whoever is beside it), and when it steps on an inactive trap it repairs itself.
 - The entrance closes behind you until it dies.
 
 {advice}
@@ -64,7 +64,7 @@ Terror keeps {actors.mobs.Goo}, {actors.mobs.Tengu} and {actors.mobs.King} from 
 - Bring healing and drink it on the spot rather than walking off to recover: [it releases more gas every turn](entry:actors.mobs.DM300).
 - Use ranged attacks while it walks up, then fight in melee. [Paralysis works](page:tactics/bosses#what-works): throw {items.potions.PotionOfParalyticGas} from afar, use ranged attacks while it is held, and stay out of the gas.
 - Do not use terror on it: it walks off, and on an inactive trap it [repairs itself](entry:actors.mobs.DM300).
-- Drinking {items.potions.PotionOfPurity} [protects you from toxic gas and paralysis](entry:actors.buffs.GasesImmunity) for {purity.turns} turns, good for a close finish.
+- Drinking {items.potions.PotionOfPurity} [protects you from toxic gas and paralysis](entry:actors.buffs.GasesImmunity) for {purity.turns} turns, good for finishing the fight in melee.
 
 ## {actors.mobs.King} {#king}
 

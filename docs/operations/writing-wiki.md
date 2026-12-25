@@ -342,7 +342,7 @@ pnpm run wiki digest src/wiki/tactics/start.ru.md --write    # 只写一篇
 
 不带 `--wiki` 的 `pnpm run i18n` 查已有的全部正文；缺的文件只在这种语言列在 `MECHANICS_LANGUAGES` 里时算问题。简体中文不比各节里的个数、占位符、链接和数字（它有两处分段和占位符个数与英文不同），术语的不一致只算提示。实现在 `scripts/lib/i18n/wiki-body.ts`。
 
-**让页面生成出来。** `src/wiki/core/pages.ts` 的 `MECHANICS_LANGUAGES` 列出有这八页的语言。一种语言的八篇都通过检查以后把它加进去；没列的语言链到英文版，繁体中文链到简体版。
+**让页面生成出来。** `src/wiki/core/pages.ts` 的 `MECHANICS_LANGUAGES` 列出有这八页的语言，现在是全部。新增的语言在八篇都通过检查以前先不列进去；没列的语言链到英文版，繁体中文链到简体版。
 
 ## 运行和检查
 
