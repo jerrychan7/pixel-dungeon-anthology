@@ -361,6 +361,11 @@ function resourcesOf(element: Element): Resource[] {
   if ((name === 'img' || name === 'script') && src !== undefined) {
     found.push({ condition: name, url: src });
   }
+  const href = attributes.get('href');
+  // SVG 里引用别的文件里的图形。
+  if (name === 'use' && href !== undefined && !href.startsWith('#')) {
+    found.push({ condition: 'use', url: href });
+  }
   const css = name === 'style' ? textOf(element) : (attributes.get('style') ?? '');
   found.push(...cssUrls(css).map((url): Resource => ({ condition: 'style-url', url })));
   return found;

@@ -25,6 +25,12 @@ function script(name: string): string {
   return stripTypeScriptTypes(readFileSync(`${ROOT}src/wiki/layout/${name}.ts`, 'utf8'));
 }
 
+function contentType(path: string): string {
+  if (path.endsWith('.css')) return 'text/css';
+  if (path.endsWith('.svg')) return 'image/svg+xml';
+  return path.endsWith('.js') ? 'text/javascript' : 'application/json';
+}
+
 export interface WikiServer {
   readonly site: Site;
   /** 部署根的网址，以 / 结尾。 */
@@ -63,8 +69,7 @@ export async function serveWiki(options: ServerOptions): Promise<WikiServer> {
     } else if (path === 'assets/search.js') {
       send(response, 'text/javascript', script('search'));
     } else if (site.files.has(path)) {
-      const type = path.endsWith('.css') ? 'text/css' : 'application/json';
-      send(response, type, site.files.get(path) ?? '');
+      send(response, contentType(path), site.files.get(path) ?? '');
     } else {
       response.writeHead(204).end();
     }

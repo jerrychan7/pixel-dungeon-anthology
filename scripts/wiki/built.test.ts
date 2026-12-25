@@ -37,6 +37,7 @@ const SPRITE_STYLE = [
   '.shot img{max-width:1px!important}',
 ].join('\n');
 const ICON = 'icons/favicon-32.png';
+const SHAPES = 'assets/wiki-icons.0000000000.svg';
 const search = (code: LanguageCode): string => `assets/wiki-search-${code}.0000000000.json`;
 
 function write(site: string, path: string, content: string): void {
@@ -54,6 +55,7 @@ function pageOf(route: Route): string {
     route.page === null ? '' : `<script type="module" src="${up}${SCRIPT}"></script>`,
     `</head><body><a href="${up}">home</a>`,
     sprite,
+    `<svg width="18" height="18"><use href="${up}${SHAPES}#menu"></use></svg>`,
     route.page === null ? '' : `<search data-url="${up}${search(route.language)}"></search>`,
     '</body></html>',
   ].join('\n');
@@ -68,6 +70,7 @@ beforeAll(() => {
   }
   write(good, STYLE, `@font-face{src:url(../${FONT})}\n${SPRITE_STYLE}`);
   write(good, SCRIPT, 'console.log(1)');
+  write(good, SHAPES, '<svg><symbol id="menu"></symbol></svg>');
   write(good, FONT, 'font');
   write(good, IMAGE, 'webp');
   write(good, MANIFEST, JSON.stringify(ATLAS));
@@ -119,6 +122,8 @@ const DAMAGES: readonly (readonly [string, Damage, string])[] = [
     '留下了 Solid 给浏览器用的 <!--',
   ],
   ['删字体', drop(FONT), '指到的文件不存在'],
+  ['删页首图标', drop(SHAPES), '指到的文件不存在'],
+  ['页首图标里没有要的图形', edit(SHAPES, 'id="menu"', 'id="x"'), '指到的锚点不存在'],
   ['删大图', drop(IMAGE), '指到的文件不存在'],
   ['删坐标表', drop(MANIFEST), '产物里没有图片坐标表'],
   ['图块超出原图', edit(STYLE, '--x:32;', '--x:120;'), '图块 item-short-sword 超出了 items.png'],

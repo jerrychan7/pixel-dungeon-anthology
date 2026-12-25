@@ -4,7 +4,6 @@
 // 顶上，页面列表排到正文后面，见 base.css 末尾。
 
 import { ENGLISH_LANGUAGE_WORD, LANGUAGES, type LanguageCode } from '@shared/languages';
-import type { JSX } from '@solidjs/web';
 import { Sprite } from '../components/Sprite';
 import { common } from '../core/draft';
 import { draftText } from '../core/draft-format';
@@ -13,6 +12,7 @@ import { pageLanguage } from '../core/pages';
 import type { ShellInput } from '../core/shell';
 import { draft } from './draft';
 import { GROUPS } from './groups';
+import type { HeaderIcon } from './header-icons';
 import { LookChoices } from './looks';
 import { pageIcon } from './Scene';
 
@@ -20,17 +20,11 @@ const PAGE_LIST = 'page-list';
 const LOOK_LIST = 'look-list';
 const LANGUAGE_LIST = 'language-list';
 
-function Icon(props: { children: JSX.Element }) {
+// 图形在 wiki-icons.svg 里。宽高写在页面上，图形取到以前按钮不跳动。
+function Icon(props: { url: string; name: HeaderIcon }) {
   return (
-    <svg
-      width="18"
-      height="18"
-      viewBox="0 0 18 18"
-      fill="none"
-      stroke="currentColor"
-      aria-hidden="true"
-    >
-      {props.children}
+    <svg width="18" height="18" aria-hidden="true">
+      <use href={`${props.url}#${props.name}`} />
     </svg>
   );
 }
@@ -57,15 +51,11 @@ export function LanguageLinks(props: { languages: ShellInput['languages'] }) {
 
 // 按钮上写当前语言的名字。看不懂当前语言的读者靠英文的「语言」认出这个按钮；页面上的词已经是它时不再
 // 念一遍。
-function LanguageButton(props: { language: LanguageCode }) {
+function LanguageButton(props: { language: LanguageCode; icons: string }) {
   const word = draftText(common.languages, props.language);
   return (
     <button type="button" class="tool" popovertarget={LANGUAGE_LIST}>
-      <Icon>
-        <circle cx="9" cy="9" r="7.5" />
-        <ellipse cx="9" cy="9" rx="3.5" ry="7.5" />
-        <path d="M1.5 9h15" />
-      </Icon>
+      <Icon url={props.icons} name="globe" />
       <span class="hidden-text">
         {word}
         {word !== ENGLISH_LANGUAGE_WORD && (
@@ -204,29 +194,15 @@ export function Header(props: { page: ShellInput }) {
     <header>
       <div class="tools">
         <button type="button" class="tool pages-button" popovertarget={PAGE_LIST}>
-          <Icon>
-            <path d="M1 4h16M1 9h16M1 14h16" stroke-width="2" />
-          </Icon>
+          <Icon url={page.iconsUrl} name="menu" />
           <span class="label">{draftText(draft.allPages, language)}</span>
         </button>
         <Search language={language} dataUrl={page.searchUrl} homeUrl={page.homeUrl} />
         <button type="button" class="tool look-button" popovertarget={LOOK_LIST}>
-          <Icon>
-            {/* 调色板 */}
-            <path
-              d="M9 1.75a7.25 7.25 0 1 0 0 14.5c1.1 0 1.75-.8 1.75-1.7 0-1-.75-1.35-.75-2.2 0-.85.7-1.4 1.6-1.4h1.9c1.6 0 2.75-1.15 2.75-2.75C16.25 4.6 13 1.75 9 1.75z"
-              stroke-width="1.5"
-            />
-            <g fill="currentColor" stroke="none">
-              <circle cx="4.9" cy="8.9" r="1.2" />
-              <circle cx="6.9" cy="5.3" r="1.2" />
-              <circle cx="11" cy="5.2" r="1.2" />
-              <circle cx="13.4" cy="8.2" r="1.2" />
-            </g>
-          </Icon>
+          <Icon url={page.iconsUrl} name="palette" />
           <span class="label">{draftText(draft.look, language)}</span>
         </button>
-        <LanguageButton language={language} />
+        <LanguageButton language={language} icons={page.iconsUrl} />
       </div>
       <div class="sheet" id={LOOK_LIST} popover="auto">
         <LookChoices language={language} />

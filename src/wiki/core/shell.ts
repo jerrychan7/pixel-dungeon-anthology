@@ -45,6 +45,8 @@ export interface ShellInput {
   readonly stylesheet: string;
   /** 浏览器脚本（layout/client.ts 打成的）的相对地址。 */
   readonly script: string;
+  /** 页首按钮的图标文件（layout/header-icons.ts）的相对地址。 */
+  readonly iconsUrl: string;
   /** 网站首页（选游戏的那一页）的相对地址。 */
   readonly siteHomeUrl: string;
   readonly homeUrl: string;

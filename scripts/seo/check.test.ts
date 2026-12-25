@@ -35,7 +35,9 @@ function putResources(put: (name: string, content: string) => void): void {
   for (const [name, html] of good) {
     const found = html
       .toString()
-      .matchAll(/<(?:link|script|img)\b[^>]*?(?:href|src)="([^":]*)"|url\(([^)'":]*)\)/g);
+      .matchAll(
+        /<(?:link|script|img|use)\b[^>]*?(?:href|src)="([^":#]*)(?:#[^"]*)?"|url\(([^)'":]*)\)/g,
+      );
     for (const [, address, url] of found) {
       const wanted = new URL(address ?? url ?? '', `http://built.invalid/${name}`).pathname.slice(
         1,
@@ -471,6 +473,7 @@ const DAMAGES: { readonly [R in RuleName]: Readonly<Record<Condition<R>, Damage>
     link: remove(fileLike(/^assets\/wiki-.*\.css$/), POTIONS),
     img: addToBody(POTIONS, '<img src="nowhere.png" alt="">'),
     script: remove(fileLike(/^assets\/wiki-.*\.js$/), POTIONS),
+    use: addToBody(POTIONS, '<svg aria-hidden="true"><use href="nowhere.svg#a"></use></svg>'),
     'style-url': addToBody(POTIONS, '<span style="background:url(nowhere.png)"></span>'),
     'css-url': {
       get page() {

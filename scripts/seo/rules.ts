@@ -63,7 +63,7 @@ export const CONDITIONS = {
   'charset-viewport': ['charset', 'charset-late', 'viewport', 'viewport-width'],
   'no-base-refresh': ['base', 'refresh'],
   links: ['missing', 'index-html', 'anchor'],
-  resources: ['link', 'img', 'script', 'style-url', 'css-url'],
+  resources: ['link', 'img', 'script', 'use', 'style-url', 'css-url'],
   reachable: ['unreached'],
   'link-name': ['empty'],
   'dev-address': ['localhost', 'ipv4', 'ipv6', 'any-address'],
