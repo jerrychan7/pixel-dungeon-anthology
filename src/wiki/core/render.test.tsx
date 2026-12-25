@@ -8,11 +8,9 @@ import { Entry, Heading, Rules } from '../components/sections';
 import { Sprite } from '../components/Sprite';
 import { Facts, Table } from '../components/Table';
 import { checkBody, contentsOf, emphasize } from './body';
-import { createContext } from './context';
 import { common } from './draft';
 import { digestOf, draftProblems } from './draft-format';
 import { fill } from './fill';
-import { html } from './html';
 import { checkLinks } from './links';
 import { markdownProblems, rulesProblems } from './markdown';
 import { markupOf, plainText, scriptCode, scriptData } from './markup';
@@ -150,43 +148,6 @@ describe('写进 <script> 的内容', () => {
     expect(scriptCode('if (a < b && c) {}')).toBe('if (a < b && c) {}');
     expect(() => scriptCode('"</SCRIPT>"')).toThrow('</SCRIPT');
     expect(() => scriptCode('"<!--"')).toThrow('<!--');
-  });
-});
-
-// 还有分类没改成组件时两种写法会互相放。html.ts 和 context.tsx 删掉时这一组一起删。
-describe('旧写法和组件互相放', () => {
-  const inner = html`<b>${'<a href="x">&'}</b>`;
-  const escaped = '<b>&lt;a href=&quot;x&quot;&gt;&amp;</b>';
-
-  it('html 模板写在组件里原样接上，组件填进 html 模板也是', () => {
-    expect(String(html`<p>${inner}${[1, null, false]}</p>`)).toBe(`<p>${escaped}1</p>`);
-    expect(markupOf(() => <p>{inner}</p>)).toBe(`<p>${escaped}</p>`);
-    const parts = ['x', '<'];
-    const mixed = (
-      <>
-        {parts[0]}
-        {parts[1]} <i>{parts}</i>
-      </>
-    );
-    expect(String(html`<p>${mixed}</p>`)).toBe('<p>x&lt; <i>x<!--!$-->&lt;</i></p>');
-  });
-
-  it('不是文字也不是组件的对象填进模板时抛错', () => {
-    const data = { min: 1 };
-    expect(() => html`${data}`).toThrow('min');
-  });
-
-  it('ctx 的方法给出和组件一样的结果，条目里的小标题降一级', () => {
-    const ctx = createContext(options('en'));
-    expect(String(ctx.link('items.potions.PotionOfMight', 'x'))).toBe(
-      '<a href="#potion-of-might">x</a>',
-    );
-    const body = html`${ctx.heading('a & b', 'might-rules')}${ctx.heading('plain')}`;
-    expect(String(ctx.entry('items.potions.PotionOfMight', body))).toContain(
-      '<h3 id="might-rules" data-sub>a &amp; b</h3><h3 data-sub>',
-    );
-    expect(() => ctx.entry('items.potions.PotionOfHealing', '')).toThrow('空');
-    expect(() => ctx.rules('x', '')).toThrow('通用规则');
   });
 });
 

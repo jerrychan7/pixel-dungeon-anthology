@@ -25,7 +25,7 @@ import { HighGrass } from '@logic/levels/features/HighGrass';
 import { FrozenCarpaccio } from '@logic/items/food/FrozenCarpaccio';
 import { Dungeon } from '@logic/Dungeon';
 import { openScene } from '../core/scene';
-import { createContext } from '../core/context';
+import { createPageInfo } from '../core/page-info';
 import { storedCollect, TEST_ATLAS, testCategory } from '../core/testing';
 import { collect } from './collect';
 import { attachSites, howOf, missingSources, ownSources, rowsOf } from './sources';
@@ -210,7 +210,7 @@ describe('来源', () => {
     openScene();
     setLanguage('zh-Hans');
     const at = { level: 0, turns: { min: 4, max: 4 }, strength: null, chance: 0.5 };
-    const ctx = createContext({
+    const info = createPageInfo({
       language: 'zh-Hans',
       page: 'effects',
       shared: {
@@ -234,7 +234,7 @@ describe('来源', () => {
       drafts: new Map([['effects', effects.draft]]),
       atlas: TEST_ATLAS,
     });
-    const page = effects.restore(data).render('effects', ctx);
+    const page = effects.restore(data).render('effects', info);
     expect(page).toContain('时间累加');
     expect(page).toContain('戴元素之戒时缩短');
     expect(page).toContain('5–7');

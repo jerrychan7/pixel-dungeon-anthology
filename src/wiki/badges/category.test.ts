@@ -5,7 +5,7 @@ import { Food } from '@logic/items/food/Food';
 import { initHero } from '@logic/actors/hero/init-hero';
 import { Challenges } from '@content/Challenges';
 import { Dungeon } from '@logic/Dungeon';
-import { createContext } from '../core/context';
+import { createPageInfo } from '../core/page-info';
 import { openScene } from '../core/scene';
 import { TEST_ATLAS, testCategory } from '../core/testing';
 import { collect } from './collect';
@@ -19,7 +19,7 @@ const data = collect();
 function page(id: 'badges' | 'challenges'): string {
   openScene();
   setLanguage('en');
-  const ctx = createContext({
+  const info = createPageInfo({
     language: 'en',
     page: id,
     shared: { drops: [], found: [], foundRuns: 0, buffSources: [] },
@@ -27,7 +27,7 @@ function page(id: 'badges' | 'challenges'): string {
     drafts: new Map([['badges', badges.draft]]),
     atlas: TEST_ATLAS,
   });
-  return String(badges.collect().render(id, ctx));
+  return badges.collect().render(id, info);
 }
 
 const count = (text: string, part: string) => text.split(part).length - 1;

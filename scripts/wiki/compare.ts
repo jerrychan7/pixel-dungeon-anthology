@@ -1,4 +1,4 @@
-// 改写 wiki 页面的写法时核对输出没有变：先存一份改以前的全部页面，改完再生成一遍，逐页比较。新写的。
+// 整理写 wiki 页面的代码时核对输出没有变：先存一份改以前的全部页面，改完再生成一遍，逐页比较。新写的。
 // 哪些差别不算见 page-diff.ts，用法见 docs/operations/writing-wiki.md。
 //
 //   pnpm run wiki:compare --page monsters         生成怪物页的全部语言，和参照比；有不同时退出码是 1

@@ -22,7 +22,7 @@ import { WandOfMagicMissile } from '@logic/items/wands/WandOfMagicMissile';
 import { Dart } from '@logic/items/weapon/missiles/Dart';
 import { ShortSword } from '@logic/items/weapon/melee/ShortSword';
 import { setLanguage } from '@shared/i18n';
-import { createContext } from '../../core/context';
+import { createPageInfo } from '../../core/page-info';
 import { hitChance } from '../../core/hit-chance';
 import { markdownProblems } from '../../core/markdown';
 import { buffsOn, castWand, cellAt, putTarget, Target, upgradeTo } from '../../core/measure';
@@ -64,7 +64,7 @@ describe('页面', () => {
     for (const language of ['en', 'zh-Hans'] as const) {
       openScene();
       setLanguage(language);
-      const ctx = createContext({
+      const info = createPageInfo({
         language,
         page: 'mechanics/combat',
         shared: { drops: [], found: [], foundRuns: 0, buffSources: [] },
@@ -72,7 +72,7 @@ describe('页面', () => {
         drafts: new Map(),
         atlas: TEST_ATLAS,
       });
-      const page = String(combat.restore(data).render('mechanics/combat', ctx));
+      const page = combat.restore(data).render('mechanics/combat', info);
       expect(page).not.toMatch(/\{[\w.-]+\}/);
       expect(page).toContain('<table>');
     }

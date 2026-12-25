@@ -36,8 +36,8 @@ const OTHERS: Marks = { comma: ', ', colon: ': ', semicolon: '; ', brackets: [' 
 
 /**
  * 把名字、数连成一行用的标点：中文用全角的。繁体页的草稿还是英文，所以平常只有简体中文用；
- * traditional 为真时繁体中文也用，状态页和其他物品页一直是这样。哪些分类用哪一种见
- * docs/operations/writing-wiki.md。
+ * traditional 为真时繁体中文也用，状态页和其他物品页一直是这样。见
+ * docs/operations/writing-wiki.md 的「用组件写页面」。
  */
 export function marksOf(language: LanguageCode, traditional = false): Marks {
   const chinese = traditional ? language.startsWith('zh') : language === 'zh-Hans';

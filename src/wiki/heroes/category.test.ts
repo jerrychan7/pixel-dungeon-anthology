@@ -24,7 +24,7 @@ import { ShortSword } from '@logic/items/weapon/melee/ShortSword';
 import { HighGrass } from '@logic/levels/features/HighGrass';
 import { answerQuestion } from '@logic/questions';
 import { setLanguage } from '@shared/i18n';
-import { createContext } from '../core/context';
+import { createPageInfo } from '../core/page-info';
 import { cellAt, putTarget } from '../core/measure';
 import { seededRandom, withRandom } from '../core/random';
 import { openScene, place, settle } from '../core/scene';
@@ -75,7 +75,7 @@ describe('页面', () => {
   it('锚点发布以后不改', () => {
     openScene();
     setLanguage('en');
-    const ctx = createContext({
+    const info = createPageInfo({
       language: 'en',
       page: 'heroes',
       shared: { drops: [], found: [], foundRuns: 0, buffSources: [] },
@@ -83,7 +83,7 @@ describe('页面', () => {
       drafts: new Map([['heroes', heroes.draft]]),
       atlas: TEST_ATLAS,
     });
-    const html = String(storedCollect(heroes).render('heroes', ctx));
+    const html = storedCollect(heroes).render('heroes', info);
     expect([...html.matchAll(/<h[2-5] id="([^"]+)"/g)].map((match) => match[1])).toEqual([
       'compare',
       'subclasses',

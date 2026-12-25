@@ -17,7 +17,7 @@ import { RingOfMending } from '@logic/items/rings/RingOfMending';
 import { RingOfSatiety } from '@logic/items/rings/RingOfSatiety';
 import { at, present } from '@shared/at';
 import { setLanguage } from '@shared/i18n';
-import { createContext } from '../../core/context';
+import { createPageInfo } from '../../core/page-info';
 import { markdownProblems } from '../../core/markdown';
 import { seededRandom, withRandom } from '../../core/random';
 import { cellAt } from '../../core/measure';
@@ -37,7 +37,7 @@ describe('页面', () => {
     for (const language of ['en', 'zh-Hans'] as const) {
       openScene();
       setLanguage(language);
-      const ctx = createContext({
+      const info = createPageInfo({
         language,
         page: 'mechanics/hunger',
         shared: { drops: [], found: [], foundRuns: 0, buffSources: [] },
@@ -45,7 +45,7 @@ describe('页面', () => {
         drafts: new Map(),
         atlas: TEST_ATLAS,
       });
-      const page = String(hunger.restore(data).render('mechanics/hunger', ctx));
+      const page = hunger.restore(data).render('mechanics/hunger', info);
       expect(page).not.toMatch(/\{[\w.-]+\}/);
       expect(page).toContain('<table>');
     }

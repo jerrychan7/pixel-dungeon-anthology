@@ -41,6 +41,7 @@ export function Heading(props: { anchor?: string; depth?: number; children: JSX.
   }
   const level = Math.min(2 + (props.depth ?? 0), 5) + (useContext(InsideEntry) ? 1 : 0);
   const Tag = dynamic(() => `h${level}`);
+  // 已经没有代码用 data-sub。去掉它全部页面的输出都会变，等下次改页面的样子时一起去掉。
   return (
     <Tag id={anchor} data-sub>
       {props.children}

@@ -2,15 +2,12 @@
 
 import type { JSX } from '@solidjs/web';
 import { checkBody } from './body';
-import type { RenderContext } from './context';
 import type { Draft } from './draft-format';
-import { markupIn } from './page-context';
+import { markupIn, type PageInfo } from './page-context';
 import type { PageId } from './pages';
 import { openScene } from './scene';
 import type { SiteTable } from './scan';
 import type { CategoryName, SharedData } from './types';
-
-export type { RenderContext } from './context';
 
 export interface CategorySpec<Data> {
   readonly name: CategoryName;
@@ -30,8 +27,8 @@ export interface CategorySpec<Data> {
   collect(): Data;
   /** 从取数结果里给别的分类反查用的部分。 */
   shared?(data: Data): Partial<SharedData>;
-  /** 一页的正文。用组件写的分类不需要 ctx，组件里用 usePage()；ctx 给还没改的分类用。 */
-  render(page: PageId, data: Data, ctx: RenderContext): JSX.Element;
+  /** 一页的正文。语言、草稿、别的分类的数据在组件里用 usePage() 取。 */
+  render(page: PageId, data: Data): JSX.Element;
 }
 
 /** 取过数的分类。 */
@@ -39,7 +36,7 @@ export interface Collected {
   readonly data: unknown;
   readonly shared: Partial<SharedData>;
   /** 一页正文的 HTML。 */
-  render(page: PageId, ctx: RenderContext): string;
+  render(page: PageId, info: PageInfo): string;
 }
 
 export interface Category {
@@ -67,8 +64,8 @@ export function defineCategory<Data>(spec: CategorySpec<Data>): Category {
   const of = (data: Data): Collected => ({
     data,
     shared: spec.shared?.(data) ?? {},
-    render(page, ctx) {
-      const body = markupIn(ctx.info, () => spec.render(page, data, ctx));
+    render(page, info) {
+      const body = markupIn(info, () => spec.render(page, data));
       checkBody(body);
       return body;
     },

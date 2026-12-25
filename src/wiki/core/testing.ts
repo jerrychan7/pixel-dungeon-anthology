@@ -8,10 +8,10 @@ import { anchorOf, ANCHORS } from './anchors';
 import { CATEGORIES } from './categories';
 import type { Category, Collected } from './category';
 import { rulesProblems } from './markdown';
-import { createContext } from './context';
 import type { SpriteAtlas } from './sprite-atlas';
 import { ASSETS, sheetSize } from './png';
 import { draftProblems } from './draft-format';
+import { createPageInfo } from './page-info';
 import { pageLanguage } from './pages';
 import { siteProblems, sitesFor } from './scan';
 import { sharedProblems } from './shared-check';
@@ -90,7 +90,7 @@ export function testCategory(category: Category): void {
         setLanguage('en');
         const language = pageLanguage(page, 'en');
         const drafts = new Map([[category.name, category.draft]]);
-        const ctx = createContext({
+        const info = createPageInfo({
           language,
           page,
           shared: { ...NO_SHARED, ...collected.shared },
@@ -98,7 +98,7 @@ export function testCategory(category: Category): void {
           drafts,
           atlas: TEST_ATLAS,
         });
-        const html = collected.render(page, ctx);
+        const html = collected.render(page, info);
         return Object.keys(ANCHORS)
           .filter((id) => anchorOf(id).page === page)
           .filter((id) => !html.includes(`id="${anchorOf(id).anchor}"`));

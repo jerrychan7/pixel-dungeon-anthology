@@ -8,7 +8,6 @@ import { renderDirectory, renderPage, stylesheet } from '../layout/shell';
 import { CATEGORIES } from './categories';
 import type { Category, Collected } from './category';
 import { type ContentsItem, contentsOf, emphasize, headingTexts, listedOf } from './body';
-import { createContext } from './context';
 import { englishGrammar } from './english';
 import { common } from './draft';
 import { type Draft, draftText } from './draft-format';
@@ -27,6 +26,7 @@ import {
   picturePath,
   relativeUrl,
 } from './pages';
+import { createPageInfo } from './page-info';
 import { openScene } from './scene';
 import type { SpriteAtlas } from './sprite-atlas';
 import type { CategoryName, SharedData } from './types';
@@ -124,7 +124,7 @@ function renderBody(build: Build, category: Category, page: PageId, language: La
   const messages = options.languages.find((one) => one.code === language)?.messages;
   setLanguage(language, messages);
   const { atlas } = options;
-  const ctx = createContext({
+  const info = createPageInfo({
     language,
     page,
     shared,
@@ -133,11 +133,11 @@ function renderBody(build: Build, category: Category, page: PageId, language: La
     atlas,
     spoilers: SPOILER_PAGES,
   });
-  const body = build.collected.get(category.name)?.render(page, ctx);
+  const body = build.collected.get(category.name)?.render(page, info);
   if (body === undefined) {
     throw new Error(`${category.name} 没有取数。`);
   }
-  for (const picture of ctx.pictures) {
+  for (const picture of info.pictures) {
     build.pictures.add(picture);
   }
   const contents = contentsOf(body);

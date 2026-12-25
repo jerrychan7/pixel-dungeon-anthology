@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { setLanguage } from '@shared/i18n';
 import { anchorOf } from '../core/anchors';
 import { contentsOf } from '../core/body';
-import { createContext } from '../core/context';
+import { createPageInfo } from '../core/page-info';
 import { textOfMarkup } from '../core/markup';
 import { openScene } from '../core/scene';
 import { TEST_ATLAS, testCategory } from '../core/testing';
@@ -57,7 +57,7 @@ describe('武器页的总表', () => {
   openScene();
   setLanguage('en');
   const data = collect();
-  const ctx = createContext({
+  const info = createPageInfo({
     language: 'en',
     page: 'weapons',
     shared: { drops: [], found: [], foundRuns: 0, buffSources: [] },
@@ -65,7 +65,7 @@ describe('武器页的总表', () => {
     drafts: new Map([['equipment', draft]]),
     atlas: TEST_ATLAS,
   });
-  const html = equipment.restore(data).render('weapons', ctx);
+  const html = equipment.restore(data).render('weapons', info);
   const [top = ''] = /<details class="overview"[\s\S]*?<\/details>/.exec(html) ?? [];
   const row = (id: string): string[] =>
     cellsOf(rowsOf(top).find((one) => one.includes(`href="#${anchorOf(id).anchor}"`)) ?? '');

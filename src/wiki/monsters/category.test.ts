@@ -7,7 +7,7 @@ import { Dungeon } from '@logic/Dungeon';
 import { setLanguage } from '@shared/i18n';
 import { anchorOf } from '../core/anchors';
 import { contentsOf } from '../core/body';
-import { createContext } from '../core/context';
+import { createPageInfo } from '../core/page-info';
 import { textOfMarkup } from '../core/markup';
 import { Generator } from '@logic/items/Generator';
 import { seededRandom, withRandom } from '../core/random';
@@ -160,7 +160,7 @@ const monster = row;
 describe('怪物页的总表', () => {
   openScene();
   setLanguage('en');
-  const ctx = createContext({
+  const info = createPageInfo({
     language: 'en',
     page: 'monsters',
     shared: { drops: data.drops, found: [], foundRuns: 0, buffSources: [] },
@@ -168,7 +168,7 @@ describe('怪物页的总表', () => {
     drafts: new Map([['monsters', draft]]),
     atlas: TEST_ATLAS,
   });
-  const html = monsters.restore(data).render('monsters', ctx);
+  const html = monsters.restore(data).render('monsters', info);
   const [top = ''] = /<details class="overview"[\s\S]*?<\/details>/.exec(html) ?? [];
   const text = (source: string): string =>
     textOfMarkup(source.replaceAll(/<small>[\s\S]*?<\/small>/g, '').replaceAll(/\s+/g, ' '));
