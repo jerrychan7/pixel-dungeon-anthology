@@ -260,24 +260,7 @@
     "items.potions.PotionOfStrength": {
       "chance": 0,
       "sell": 100,
-      "shop": [
-        {
-          "depth": 6,
-          "price": 1000
-        },
-        {
-          "depth": 11,
-          "price": 1500
-        },
-        {
-          "depth": 16,
-          "price": 2000
-        },
-        {
-          "depth": 21,
-          "price": 2500
-        }
-      ],
+      "shop": [],
       "asksBeforeDrink": false,
       "asksBeforeThrow": true,
       "drink": {
@@ -442,24 +425,7 @@
     "items.potions.PotionOfMight": {
       "chance": 0,
       "sell": 200,
-      "shop": [
-        {
-          "depth": 6,
-          "price": 2000
-        },
-        {
-          "depth": 11,
-          "price": 3000
-        },
-        {
-          "depth": 16,
-          "price": 4000
-        },
-        {
-          "depth": 21,
-          "price": 5000
-        }
-      ],
+      "shop": [],
       "asksBeforeDrink": false,
       "asksBeforeThrow": true,
       "drink": {
@@ -859,24 +825,7 @@
     "items.scrolls.ScrollOfUpgrade": {
       "chance": 0,
       "sell": 15,
-      "shop": [
-        {
-          "depth": 6,
-          "price": 150
-        },
-        {
-          "depth": 11,
-          "price": 225
-        },
-        {
-          "depth": 16,
-          "price": 300
-        },
-        {
-          "depth": 21,
-          "price": 375
-        }
-      ],
+      "shop": [],
       "shopkeeperLeaves": false,
       "picksItem": true,
       "hitsImages": false,
@@ -910,24 +859,7 @@
     "items.scrolls.ScrollOfWipeOut": {
       "chance": 0,
       "sell": 100,
-      "shop": [
-        {
-          "depth": 6,
-          "price": 1000
-        },
-        {
-          "depth": 11,
-          "price": 1500
-        },
-        {
-          "depth": 16,
-          "price": 2000
-        },
-        {
-          "depth": 21,
-          "price": 2500
-        }
-      ],
+      "shop": [],
       "shopkeeperLeaves": false,
       "picksItem": false,
       "hitsImages": false,
@@ -1387,6 +1319,130 @@
         "max": 3,
         "mean": 0.96,
         "none": 0.2991
+      }
+    ]
+  },
+  "placed": {
+    "strength": [
+      {
+        "depth": 4,
+        "outcomes": [
+          {
+            "value": 2,
+            "p": 1
+          }
+        ]
+      },
+      {
+        "depth": 9,
+        "outcomes": [
+          {
+            "value": 4,
+            "p": 1
+          }
+        ]
+      },
+      {
+        "depth": 14,
+        "outcomes": [
+          {
+            "value": 6,
+            "p": 1
+          }
+        ]
+      },
+      {
+        "depth": 19,
+        "outcomes": [
+          {
+            "value": 8,
+            "p": 1
+          }
+        ]
+      },
+      {
+        "depth": 24,
+        "outcomes": [
+          {
+            "value": 8,
+            "p": 0.25
+          },
+          {
+            "value": 9,
+            "p": 0.75
+          }
+        ]
+      }
+    ],
+    "upgrade": [
+      {
+        "depth": 4,
+        "outcomes": [
+          {
+            "value": 2,
+            "p": 0.6
+          },
+          {
+            "value": 3,
+            "p": 0.4
+          }
+        ]
+      },
+      {
+        "depth": 9,
+        "outcomes": [
+          {
+            "value": 5,
+            "p": 0.72
+          },
+          {
+            "value": 6,
+            "p": 0.28
+          }
+        ]
+      },
+      {
+        "depth": 14,
+        "outcomes": [
+          {
+            "value": 8,
+            "p": 0.744
+          },
+          {
+            "value": 9,
+            "p": 0.256
+          }
+        ]
+      },
+      {
+        "depth": 19,
+        "outcomes": [
+          {
+            "value": 11,
+            "p": 0.7488
+          },
+          {
+            "value": 12,
+            "p": 0.2512
+          }
+        ]
+      },
+      {
+        "depth": 24,
+        "outcomes": [
+          {
+            "value": 11,
+            "p": 0.07488
+          },
+          {
+            "value": 12,
+            "p": 0.54976
+          },
+          {
+            "value": 13,
+            "p": 0.37536
+          }
+        ]
       }
     ]
   },

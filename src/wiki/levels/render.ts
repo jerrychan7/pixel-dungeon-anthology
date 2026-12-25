@@ -13,18 +13,19 @@ import { ANCHORS } from '../core/anchors';
 import type { RenderContext } from '../core/category';
 import { html, type Html, type HtmlValue, ltr, percent, range, table } from '../core/html';
 import { pickupChance } from '../core/found';
+import { placedRows } from '../core/quota-table';
 import type { EntryId } from '../core/types';
 import { DEPTH_LIST, type LevelsData } from './collect';
 import { type RoomStatistics, type Statistics, storedStatistics } from './statistics';
 
 export type Data = LevelsData;
 
-const REGIONS: readonly { end: number; start: number; chapter: number }[] = [
-  { start: 1, end: 5, chapter: 0 },
-  { start: 6, end: 10, chapter: 1 },
-  { start: 11, end: 15, chapter: 2 },
-  { start: 16, end: 20, chapter: 3 },
-  { start: 21, end: 26, chapter: 4 },
+const REGIONS: readonly { end: number; start: number; chapter: number; anchor: string }[] = [
+  { start: 1, end: 5, chapter: 0, anchor: 'sewers' },
+  { start: 6, end: 10, chapter: 1, anchor: 'prison' },
+  { start: 11, end: 15, chapter: 2, anchor: 'caves' },
+  { start: 16, end: 20, chapter: 3, anchor: 'city' },
+  { start: 21, end: 26, chapter: 4, anchor: 'halls' },
 ];
 
 // 页面上各区域只数到首领层；总量统计里第五段记在 25。
@@ -254,27 +255,26 @@ function pickupSection(data: Data, ctx: RenderContext): Html {
     ];
   });
   const { totals } = storedStatistics();
-  const totalRows = REGIONS.map((region) => [
-    ctx.text(`region.${region.end}`),
-    ...ASSIGNED.map((item) => {
-      const one = totals.find((t) => t.item === item && t.region === totalRegion(region.end));
-      if (one === undefined) {
-        return '';
-      }
-      // 注魔卷轴没有固定的上下限，只写平均数。
-      const average = Math.round(one.average * 10) / 10;
-      return item === 'items.scrolls.ScrollOfEnchantment' || one.min === one.max
-        ? range(average, average)
-        : range(one.min, one.max);
-    }),
-  ]);
+  // 注魔卷轴没有固定的上下限，只写平均数。
+  const enchant = 'items.scrolls.ScrollOfEnchantment';
+  const totalRows = REGIONS.map((region) => {
+    const one = totals.find((t) => t.item === enchant && t.region === totalRegion(region.end));
+    const average = one === undefined ? undefined : Math.round(one.average * 10) / 10;
+    return [ctx.text(`region.${region.end}`), average === undefined ? '' : range(average, average)];
+  });
   const head = (first: Html): HtmlValue[] => [first, ...ASSIGNED.map((item) => ctx.link(item))];
   return html`${ctx.heading(ctx.common('pickupTitle'))}
     <p>${ctx.text('maybe')}</p>
     ${table(head(ctx.text('floorsColumn')), rows)}
     <p>${ctx.text('dewVial', { item: ctx.link('items.DewVial'), floors: ltr('1–3') })}</p>
+    <p>${ctx.common('placedTitle')}</p>
+    ${table(
+      ['', ctx.link('items.scrolls.ScrollOfUpgrade'), ctx.link('items.potions.PotionOfStrength')],
+      placedRows(ctx, [data.placed.upgrade, data.placed.strength]),
+    )}
+    <p>${ctx.common('placedNote')}</p>
     <p>${ctx.text('totalsNote')}</p>
-    ${table(head(ctx.text('regionColumn')), totalRows)}`;
+    ${table([ctx.text('regionColumn'), ctx.link(enchant)], totalRows)}`;
 }
 
 // 各层都一样的话只在页首说一次。
@@ -393,7 +393,7 @@ function trapSection(data: Data, ctx: RenderContext): Html {
 function floorsPage(data: Data, ctx: RenderContext): Html {
   return html`${floorRules(data, ctx)} ${pickupSection(data, ctx)}
   ${REGIONS.map((region) => [
-    ctx.heading(ctx.text(`region.${region.end}`)),
+    ctx.heading(ctx.text(`region.${region.end}`), region.anchor),
     questPeople(ctx, region.start, region.end),
     DEPTH_LIST.filter((depth) => depth >= region.start && depth <= region.end).map((depth) =>
       ctx.entry(`floors.${depth}`, floorBody(data, ctx, depth)),
@@ -595,11 +595,13 @@ function altarExtra(data: Data, ctx: RenderContext): Html {
         turns: data.turns.marked,
       })}
     </p>
+    <p>${ctx.text('altarMark', { mark: ctx.link('actors.blobs.SacrificialFire.Marked') })}</p>
     ${table(
       [ctx.common('depth'), ctx.text('altarNeed')],
       experience.map((row) => [row.depth, row.experience]),
     )}
-    <p>${ctx.text('altarReward', { item: ctx.link('items.scrolls.ScrollOfWipeOut') })}</p>`;
+    <p>${ctx.text('altarReward', { item: ctx.link('items.scrolls.ScrollOfWipeOut') })}</p>
+    <p>${ctx.text('altarAfter', { item: ctx.link('items.scrolls.ScrollOfWipeOut') })}</p>`;
 }
 
 function extra(data: Data, ctx: RenderContext, room: string): HtmlValue {

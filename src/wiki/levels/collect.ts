@@ -41,6 +41,7 @@ import { SummoningTrap } from '@logic/levels/traps/SummoningTrap';
 import { Rect } from '@shared/Rect';
 import { ANCHORS } from '../core/anchors';
 import { buffsOn } from '../core/measure';
+import { placedUpTo } from '../core/quota';
 import { openScene, type Scene } from '../core/scene';
 import type { BuffSource, EntryId, Range } from '../core/types';
 import { bounds, chanceThat, rangeOf, walk } from '../core/walk';
@@ -625,6 +626,11 @@ export function collectLevels() {
     shopPrices: shopPrices(),
     shopCounts: shopCounts(),
     torchView: Light.DISTANCE,
+    // 第 21 层照样安排，但不放到地上。
+    placed: {
+      strength: placedUpTo('strength', [21]),
+      upgrade: placedUpTo('upgrade', [21]),
+    },
     traps,
     turns,
     rooms: {

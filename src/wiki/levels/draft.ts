@@ -1,5 +1,6 @@
 // 楼层页和房间页的新文字。句子里不写数字，数字用占位符从取数结果填。
 
+import { altarDraft } from './altar-draft';
 import type { Draft } from '../core/draft-format';
 
 export const draft = {
@@ -529,9 +530,9 @@ export const draft = {
     'zh-Hans': '需要献上的经验',
   },
   altarWorth: {
-    en: 'Each monster sacrificed counts as {times} times its experience. Once your level is too high for it to give you experience, it counts nothing. The mark lasts {turns} turns, and while something stands in the fire the other monsters come over. The hero counts too.',
+    en: 'Each monster sacrificed counts as {times} times its experience. Once your level is too high for it to give you experience, it counts nothing. The mark lasts {turns} turns and is renewed while you stay in the fire, and while something stands in the fire the other monsters come over. The hero counts too.',
     'zh-Hans':
-      '每献上一只怪物，按它经验值的 {times} 倍计入；你的等级高到它不再给经验时，献上也不计。标记持续 {turns} 回合；火里有角色时，别的怪物会赶过来。英雄自己死在标记里也算。',
+      '每献上一只怪物，按它经验值的 {times} 倍计入；你的等级高到它不再给经验时，献上也不计。标记持续 {turns} 回合，还站在火里就一直续着；火里有角色时，别的怪物会赶过来。英雄自己死在标记里也算。',
     rules: {
       files: ['logic/actors/blobs/SacrificialFire.ts', 'logic/actors/mobs/Mob.ts'],
       digest: 'e89abc634535',
@@ -542,6 +543,7 @@ export const draft = {
     'zh-Hans': '奖励：{item}。',
     rules: { files: ['logic/actors/blobs/SacrificialFire.ts'], digest: 'e37c99392aae' },
   },
+  ...altarDraft,
   torch: {
     en: 'A lit torch raises your view to at least {cells} tiles.',
     'zh-Hans': '点火把后视野至少有 {cells} 格。',
@@ -661,8 +663,8 @@ export const draft = {
     'zh-Hans': '区域',
   },
   totalsNote: {
-    en: 'How many are generated in each region in one game, from the sampled games (enchantment: the average).',
-    'zh-Hans': '每个区域一局生成几个，取自统计（注魔卷轴是平均数）。',
+    en: 'Average number of enchantment scrolls generated in each region, from the sampled games.',
+    'zh-Hans': '每个区域平均生成几张注魔卷轴，取自统计。',
   },
   startNote: {
     en: 'The monster count is how many are there when you arrive, not counting special rooms. Killed ones are slowly replaced.',

@@ -59,6 +59,7 @@
 <!-- rules: logic/actors/blobs/WaterOfHealth.ts logic/actors/hero/Hero.ts logic/actors/hero/HeroActions.ts logic/items/quest/Pickaxe.ts logic/items/armor/glyphs/Metabolism.ts | digest: fd8f90053735 -->
 
 - 喝生命之泉：饥饿值清零。
+- 用{ankh}复活：饥饿值从零开始，不管是怎么死的。
 - {warlock}得到经验时（击杀或喝经验药剂）：饥饿值降 {warlock.energy}，并回复生命（第 {warlock.depth} 层最多 {warlock.heal} 点，层数越深越多）。
 - 上下楼梯：饥饿值涨 {stairs}。
 - 用{pickaxe}挖暗金矿：涨 {pickaxeCost}。

@@ -103,6 +103,7 @@ export function values(data: Data, ctx: RenderContext): Values {
     invisibility: ctx.link('actors.buffs.Invisibility'),
     barkskin: ctx.link('actors.buffs.Barkskin'),
     pickaxe: ctx.link('items.quest.Pickaxe'),
+    ankh: ctx.link('items.Ankh'),
     metabolism: ctx.link('items.armor.glyphs.Metabolism'),
   };
 }

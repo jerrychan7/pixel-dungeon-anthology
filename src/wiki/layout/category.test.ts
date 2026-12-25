@@ -171,6 +171,54 @@ describe('生成出的整站', () => {
       expect(missing).toEqual([]);
     });
 
+    it.each([
+      ['狂战士', 'mechanics/levelling/#subclasses'],
+      ['角斗士', 'mechanics/levelling/#subclasses'],
+      ['术士', 'mechanics/levelling/#subclasses'],
+      ['战斗法师', 'mechanics/levelling/#subclasses'],
+      ['刺客', 'mechanics/levelling/#subclasses'],
+      ['疾行者', 'mechanics/levelling/#subclasses'],
+      ['狙击手', 'mechanics/levelling/#subclasses'],
+      ['守望者', 'mechanics/levelling/#subclasses'],
+      ['复活', 'other-items/#ankh'],
+      ['resurrect', 'other-items/#ankh'],
+      ['解除诅咒', 'mechanics/identification/#cursed'],
+      ['解除诅咒', 'scrolls/#scroll-of-remove-curse'],
+      ['暗门', 'mechanics/levelling/#noticing'],
+      ['遗骸', 'mechanics/identification/#cursed'],
+      ['监狱', 'floors/#prison'],
+      ['任务', 'characters/#ghost'],
+      ['SoU', 'scrolls/#scroll-of-upgrade'],
+      ['PoS', 'potions/#potion-of-strength'],
+      ['SoMM', 'scrolls/#scroll-of-magic-mapping'],
+      ['SoT', 'scrolls/#scroll-of-teleportation'],
+      ['SoT', 'scrolls/#scroll-of-terror'],
+    ])('中文页搜“%s”找得到 %s', (query, target) => {
+      const urls = searcher(entries('zh-Hans'))(query).map((entry) => entry[2]);
+      expect(urls.some((url) => url.endsWith(target))).toBe(true);
+    });
+
+    it.each([
+      ['berserker', 'mechanics/levelling/#subclasses'],
+      ['warden', 'mechanics/levelling/#subclasses'],
+      ['resurrect', 'other-items/#ankh'],
+      ['uncurse', 'scrolls/#scroll-of-remove-curse'],
+      ['secret door', 'mechanics/levelling/#noticing'],
+      ['remains', 'mechanics/identification/#cursed'],
+      ['prison', 'floors/#prison'],
+      ['SoU', 'scrolls/#scroll-of-upgrade'],
+      ['PoH', 'potions/#potion-of-healing'],
+      ['PoP', 'potions/#potion-of-purity'],
+      ['PoP', 'potions/#potion-of-paralytic-gas'],
+      ['RoH', 'rings/#ring-of-haste'],
+      ['RoH', 'rings/#ring-of-herbalism'],
+      ['WoF', 'wands/#wand-of-firebolt'],
+      ['WoF', 'wands/#wand-of-flock'],
+    ])('英文页搜“%s”找得到 %s', (query, target) => {
+      const urls = searcher(entries('en'))(query).map((entry) => entry[2]);
+      expect(urls.some((url) => url.endsWith(target))).toBe(true);
+    });
+
     it('搜“陷阱”时陷阱的总标题排最前', () => {
       expect(searcher(entries('zh-Hans'))('陷阱')[0]?.[2]).toMatch(/floors\/#traps$/);
     });

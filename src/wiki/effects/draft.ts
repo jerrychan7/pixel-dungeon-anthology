@@ -312,9 +312,9 @@ export const draft = {
     },
   },
   'does.marked': {
-    en: 'Dying while marked counts as a sacrifice to a sacrificial fire on the floor. A monster counts only if it would still give you experience. A marked hero passes the mark to whatever they hit.',
+    en: 'Dying while marked counts as a sacrifice to a sacrificial fire on the floor. A monster counts only if it would still give you experience. A marked hero passes the mark to whatever they hit with a melee attack or a thrown weapon, but not with a wand.',
     'zh-Hans':
-      '本层有献祭之火时，带着标记死去算一次献祭；怪物只有还能给你经验时才算。英雄带着标记时，打中谁就把谁也标记上。',
+      '本层有献祭之火时，带着标记死去算一次献祭；怪物只有还能给你经验时才算。英雄带着标记时，近战（空手也算）或投掷打中谁就把谁也标记上，法杖打中不传。',
     rules: {
       files: [
         'logic/actors/blobs/SacrificialFire.ts',

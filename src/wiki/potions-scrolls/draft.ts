@@ -400,6 +400,11 @@ export const draft = {
     en: 'Sells for {sell}. Shop price on floors {floors}: {prices}',
     'zh-Hans': '卖价 {sell}；商店价（第 {floors} 层）：{prices}',
   },
+  pricesUnsold: {
+    en: 'Sells for {sell}. Shops do not sell it.',
+    'zh-Hans': '卖价 {sell}。商店不出售。',
+    rules: rules('ea6a12696559', 'logic/levels/painters/ShopPainter.ts', 'content/item-chances.ts'),
+  },
   immunityBlocks: {
     en: 'While immune, {gas} does not hurt you, and you do not get: {list}',
     'zh-Hans': '免疫期间{gas}伤不到你，也不会陷入：{list}',

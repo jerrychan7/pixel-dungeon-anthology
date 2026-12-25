@@ -10,6 +10,7 @@ import { Potion } from '@logic/items/potions/Potion';
 import { PotionOfExperience } from '@logic/items/potions/PotionOfExperience';
 import { Regeneration } from '@logic/actors/buffs/Regeneration';
 import { HeroSubClass } from '@logic/actors/hero/HeroSubClass';
+import { Ankh } from '@logic/items/Ankh';
 import { Food } from '@logic/items/food/Food';
 import { MysteryMeat } from '@logic/items/food/MysteryMeat';
 import { RingOfMending } from '@logic/items/rings/RingOfMending';
@@ -229,5 +230,19 @@ describe('别的影响', () => {
       hero.earnExp(1);
       expect(hero.HP - 1).toBe(1 + Math.trunc((depth - 1) / 5));
     }
+  });
+});
+
+describe('复活', () => {
+  // 原版 Char.destroy 去掉全部状态，Hero.resurrect 调用 live 重新挂上饥饿。
+  it('用重生十字架复活后饥饿值从零开始', () => {
+    const { scene, hero, hunger } = alive();
+    hunger.satisfy(-Hunger.STARVING);
+    new Ankh().collect(hero.belongings.backpack);
+    hero.damage(hero.HT, hero);
+    expect(scene.questions).toHaveLength(1);
+    hero.resurrect(-1);
+    expect(level(hero)).toBe(0);
+    expect(hero.buff(Hunger)).not.toBeNull();
   });
 });

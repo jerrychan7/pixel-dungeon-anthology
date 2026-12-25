@@ -1,5 +1,6 @@
 // wiki 首页：按类别列出各页，每页配一个游戏里的图和条目数。
 
+import { GAME_INFO } from '@content/game-info';
 import { ANCHORS } from '../core/anchors';
 import type { RenderContext } from '../core/category';
 import { itemOf, objectOf } from '../core/game';
@@ -84,7 +85,10 @@ export function render(icons: ReturnType<typeof collect>, ctx: RenderContext): H
       ${count !== undefined && html`<small><bdi>${count}</bdi></small>`}
     </li>`;
   };
-  return html`<p>${ctx.text('intro')}</p>
+  return html`<p>
+      ${ctx.text('version', { game: GAME_INFO.name, version: GAME_INFO.originalVersion })}
+    </p>
+    <p>${ctx.text('intro')}</p>
     ${GROUPS.map(
       ([name, pages]) =>
         html`<section>

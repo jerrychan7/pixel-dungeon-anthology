@@ -2,16 +2,55 @@
 // 登记读者会用的词（陷阱、诅咒、解毒）。小节的名字不用登记：写了锚点的 ctx.heading 和机制说明的
 // 标题自动能搜到。
 
+import { HeroSubClass } from '@logic/actors/hero/HeroSubClass';
 import type { LanguageCode } from '@shared/languages';
 
 type Words = Partial<Record<LanguageCode, readonly string[]>>;
 
+const REMOVE_CURSE: Words = {
+  en: ['remove curse', 'uncurse', 'lift curse'],
+  'zh-Hans': ['解除诅咒', '去诅咒', '解咒'],
+};
+const REMAINS: Words = { en: ['remains', 'bones'], 'zh-Hans': ['遗骸', '尸骨'] };
+const RESURRECT: Words = { en: ['resurrect', 'revive'], 'zh-Hans': ['复活'] };
+const QUEST: Words = { en: ['quest'], 'zh-Hans': ['任务'] };
+
+/**
+ * 读者会用游戏里的名字找、而那个名字不是条目也不是小标题的节：名字从游戏的词条取。
+ * 要在设好语言以后调用。
+ */
+export const GAME_WORDS: Readonly<Record<string, () => readonly string[]>> = {
+  'mechanics/levelling#subclasses': () =>
+    HeroSubClass.values.flatMap((one) => HeroSubClass.title(one) ?? []),
+};
+
 export const TOPIC_WORDS: Readonly<Record<string, Words>> = {
   'mechanics/identification#cursed': {
-    en: ['curse', 'cursed', 'cannot unequip'],
-    'zh-Hans': ['诅咒', '脱不下'],
+    en: ['curse', 'cursed', 'cannot unequip', ...(REMOVE_CURSE.en ?? []), ...(REMAINS.en ?? [])],
+    'zh-Hans': [
+      '诅咒',
+      '脱不下',
+      ...(REMOVE_CURSE['zh-Hans'] ?? []),
+      ...(REMAINS['zh-Hans'] ?? []),
+    ],
   },
-  'mechanics/levelling#curses': { en: ['curse', 'cursed'], 'zh-Hans': ['诅咒', '脱不下'] },
+  'mechanics/levelling#curses': {
+    en: ['curse', 'cursed', ...(REMOVE_CURSE.en ?? [])],
+    'zh-Hans': ['诅咒', '脱不下', ...(REMOVE_CURSE['zh-Hans'] ?? [])],
+  },
+  'scrolls#scroll-of-remove-curse': REMOVE_CURSE,
+  'mechanics/levelling#subclasses': { en: ['subclass'], 'zh-Hans': ['专精', '转职'] },
+  'mechanics/levelling#noticing': {
+    en: ['secret door', 'hidden door', 'search'],
+    'zh-Hans': ['暗门', '隐藏门', '搜索'],
+  },
+  'other-items#ankh': RESURRECT,
+  'rooms#pit': REMAINS,
+  'rooms#altar': { en: ['sacrifice'], 'zh-Hans': ['献祭'] },
+  'characters#ghost': QUEST,
+  'characters#wandmaker': QUEST,
+  'characters#blacksmith': QUEST,
+  'characters#imp': QUEST,
   'mechanics/levelling#enchantment-loss': {
     en: ['enchantment', 'glyph'],
     'zh-Hans': ['附魔', '刻印', '附魔没了'],
@@ -64,8 +103,32 @@ const RENAMED: Partial<Record<LanguageCode, readonly (readonly [string, string])
   ],
 };
 
-/** 一个搜索结果除了名字和英文名以外还能按哪些词找到。英文的词在别的语言页面上也能用。 */
-export function aliasesOf(target: string, name: string, language: LanguageCode): string[] {
+/**
+ * 药剂、卷轴、法杖、戒指英文名的常见缩写，例如 Scroll of Upgrade 是 SoU。后面有几个词时，各取首字母
+ * 和只取第一个词的首字母两种都认（SoMM、SoM）。几种东西缩写相同时都会搜到。
+ */
+function abbreviations(english: string): string[] {
+  const match = /^(Potion|Scroll|Wand|Ring) of (.+)$/.exec(english);
+  if (match === null) {
+    return [];
+  }
+  const [, kind = '', rest = ''] = match;
+  const initials = rest.split(' ').map((word) => word.charAt(0));
+  const head = `${kind.charAt(0)}o`;
+  return [...new Set([head + initials.join(''), head + (initials[0] ?? '')])];
+}
+
+/**
+ * 一个搜索结果除了名字和英文名以外还能按哪些词找到。英文的词在别的语言页面上也能用。
+ * game 是 GAME_WORDS 在本页语言和英文下取到的名字。
+ */
+export function aliasesOf(
+  target: string,
+  name: string,
+  english_: string,
+  language: LanguageCode,
+  game: readonly string[],
+): string[] {
   const words = TOPIC_WORDS[target];
   const own = words?.[language] ?? [];
   const english = language === 'en' ? [] : (words?.en ?? []);
@@ -74,5 +137,6 @@ export function aliasesOf(target: string, name: string, language: LanguageCode):
   for (const [from, to] of RENAMED[language] ?? []) {
     spelled = spelled.flatMap((one) => (one.includes(from) ? [one, one.replace(from, to)] : [one]));
   }
-  return [...new Set([...own, ...english, ...spelled.slice(1)])];
+  const found = [...own, ...english, ...game, ...abbreviations(english_), ...spelled.slice(1)];
+  return [...new Set(found)];
 }

@@ -8,6 +8,7 @@ import { PotionOfHealing } from '@logic/items/potions/PotionOfHealing';
 import { Scroll } from '@logic/items/scrolls/Scroll';
 import { ScrollOfIdentify } from '@logic/items/scrolls/ScrollOfIdentify';
 import { RoomType } from '@logic/levels/RoomType';
+import { placedUpTo } from '../core/quota';
 import { openScene } from '../core/scene';
 import type { BuffSource, Range, TextRef } from '../core/types';
 import { collectEffects, collectPotions, prices } from './potions';
@@ -53,6 +54,31 @@ function source(
 
 const fixed = (n: number): Range => ({ min: n, max: n });
 const when = (key: string): TextRef => ({ draft: 'potions-scrolls', key });
+
+interface Priced {
+  readonly shop: readonly { readonly depth: number; readonly price: number }[];
+}
+
+/**
+ * 商店的药水和卷轴只有两个来路：每家固定的几种，和按类别权重随机生成的几份。两样都不沾的
+ * 不会上架，去掉它的商店价。
+ */
+function dropUnsold<E extends Priced>(
+  entries: Readonly<Record<string, E>>,
+  weights: readonly { readonly id: string; readonly chance: number }[],
+  fixedStock: readonly { readonly id: string; readonly count: number }[],
+): Record<string, E> {
+  const sold = new Set([
+    ...weights.filter(({ chance }) => chance > 0).map(({ id }) => id),
+    ...fixedStock.filter(({ count }) => count > 0).map(({ id }) => id),
+  ]);
+  return Object.fromEntries(
+    Object.entries(entries).map(([id, entry]) => [
+      id,
+      sold.has(id) ? entry : { ...entry, shop: [] },
+    ]),
+  );
+}
 
 export function collect() {
   const potions = collectPotions();
@@ -108,19 +134,25 @@ export function collect() {
     source('Blindness', scroll('PsionicBlast'), blindHero, when('onYou')),
   ];
 
+  const shop = shopStock();
+
   return {
-    potions,
-    scrolls,
+    potions: dropUnsold(potions, itemChances.POTION, shop.potions.each),
+    scrolls: dropUnsold(scrolls, itemChances.SCROLL, shop.scrolls.each),
     effects,
     unknown,
     startKnown: startKnown(),
     quotas,
+    placed: {
+      strength: placedUpTo('strength', floors.discarding),
+      upgrade: placedUpTo('upgrade', floors.discarding),
+    },
     floors,
     rooms: {
       laboratory: roomPrizes(RoomType.LABORATORY, Potion),
       library: roomPrizes(RoomType.LIBRARY, Scroll),
     },
-    shop: shopStock(),
+    shop,
     alchemy: alchemy(),
     buffSources,
   };

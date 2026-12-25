@@ -51,6 +51,20 @@ describe('各区域一定出现的数量', () => {
   });
 });
 
+describe('商店卖不卖', () => {
+  // 原版 ShopPainter 只用固定的几种和 Generator.random；权重是 0 的和不在表里的不会上架。
+  it('不上架的不写商店价，卖价照写', () => {
+    const entries = Object.entries({ ...data.potions, ...data.scrolls });
+    const unsold = entries.filter(([, one]) => one.shop.length === 0);
+    expect(unsold.map(([id, one]) => [id.split('.').at(-1), one.sell])).toEqual([
+      ['PotionOfStrength', 100],
+      ['PotionOfMight', 200],
+      ['ScrollOfUpgrade', 15],
+      ['ScrollOfWipeOut', 100],
+    ]);
+  });
+});
+
 describe('喝和扔', () => {
   // 原版 Invisibility、Levitation、MindVision、GasesImmunity 的 DURATION。
   it('喝下以后状态的回合数', () => {

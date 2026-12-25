@@ -62,6 +62,18 @@ export const common = {
     'zh-Hans':
       '不含商店出售、怪物掉落、踩高草所得和活化石像的武器。抽样得到的数有约 {samplingError} 个百分点的误差。第 {impShopDepth} 层起按已完成小恶魔的任务算。',
   },
+  // 升级卷轴和力量药剂的累计数，药水页、卷轴页、楼层页都用。
+  placedTitle: {
+    en: 'Total set aside and placed by the floors, counting from the start of a run:',
+    'zh-Hans': '从开局算起，楼层专门安排并放下的累计个数：',
+  },
+  placedNote: {
+    en: 'Only what floor generation is guaranteed to place. Other ways to get one (a well of transmutation, alchemy and so on) are not included.',
+    'zh-Hans': '只算楼层生成时专门安排放下的；蜕变之泉、炼金等别的来路不算在内。',
+  },
+  upToFloor: { en: 'By floor {depth}', 'zh-Hans': '到第 {depth} 层为止' },
+  wholeRun: { en: 'Whole run', 'zh-Hans': '整局' },
+  countChance: { en: '{n} ({p})', 'zh-Hans': '{n}（{p}）' },
   // 变装状态的名字随装扮的职业变，条目标题用这个。
   disguise: { en: 'Disguise', 'zh-Hans': '变装' },
   // 附魔、刻印、延迟伤害的名字是模板，标题里填下面的词。

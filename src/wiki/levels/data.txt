@@ -1403,6 +1403,130 @@
     }
   },
   "torchView": 4,
+  "placed": {
+    "strength": [
+      {
+        "depth": 4,
+        "outcomes": [
+          {
+            "value": 2,
+            "p": 1
+          }
+        ]
+      },
+      {
+        "depth": 9,
+        "outcomes": [
+          {
+            "value": 4,
+            "p": 1
+          }
+        ]
+      },
+      {
+        "depth": 14,
+        "outcomes": [
+          {
+            "value": 6,
+            "p": 1
+          }
+        ]
+      },
+      {
+        "depth": 19,
+        "outcomes": [
+          {
+            "value": 8,
+            "p": 1
+          }
+        ]
+      },
+      {
+        "depth": 24,
+        "outcomes": [
+          {
+            "value": 8,
+            "p": 0.25
+          },
+          {
+            "value": 9,
+            "p": 0.75
+          }
+        ]
+      }
+    ],
+    "upgrade": [
+      {
+        "depth": 4,
+        "outcomes": [
+          {
+            "value": 2,
+            "p": 0.6
+          },
+          {
+            "value": 3,
+            "p": 0.4
+          }
+        ]
+      },
+      {
+        "depth": 9,
+        "outcomes": [
+          {
+            "value": 5,
+            "p": 0.72
+          },
+          {
+            "value": 6,
+            "p": 0.28
+          }
+        ]
+      },
+      {
+        "depth": 14,
+        "outcomes": [
+          {
+            "value": 8,
+            "p": 0.744
+          },
+          {
+            "value": 9,
+            "p": 0.256
+          }
+        ]
+      },
+      {
+        "depth": 19,
+        "outcomes": [
+          {
+            "value": 11,
+            "p": 0.7488
+          },
+          {
+            "value": 12,
+            "p": 0.2512
+          }
+        ]
+      },
+      {
+        "depth": 24,
+        "outcomes": [
+          {
+            "value": 11,
+            "p": 0.07488
+          },
+          {
+            "value": 12,
+            "p": 0.54976
+          },
+          {
+            "value": 13,
+            "p": 0.37536
+          }
+        ]
+      }
+    ]
+  },
   "traps": {
     "traps.ToxicTrap": {
       "id": "traps.ToxicTrap",

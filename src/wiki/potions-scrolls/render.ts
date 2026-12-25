@@ -12,6 +12,7 @@ import { itemOf } from '../core/game';
 import { html, type Html, type HtmlValue, percent, range, table } from '../core/html';
 import type { PageId } from '../core/pages';
 import { itemSprite } from '../core/png';
+import { placedRows } from '../core/quota-table';
 import type { EntryId } from '../core/types';
 import type { collect } from './collect';
 import { POTION_IDS, SHOP_DEPTHS } from './potions';
@@ -65,6 +66,9 @@ function priceLine(
   ctx: RenderContext,
   price: { readonly sell: number; readonly shop: ScrollData['shop'] },
 ): Html {
+  if (price.shop.length === 0) {
+    return paragraph(ctx.text('pricesUnsold', { sell: price.sell }));
+  }
   return paragraph(
     ctx.text('prices', {
       sell: price.sell,
@@ -83,6 +87,12 @@ function placedFloors(data: Data, from: number, to: number): [number, number] {
 }
 
 function quotaBlock(data: Data, ctx: RenderContext, kind: Quota): Html {
+  // 有固定上限的两种写累计数：各区域的范围分开列会被读者直接相加，加出实际拿不到的总数。
+  if (kind !== 'enchantment') {
+    return html`<p>${ctx.common('placedTitle')}</p>
+      ${table(['', ctx.text('count')], placedRows(ctx, [data.placed[kind]]))}
+      <p>${ctx.common('placedNote')}</p>`;
+  }
   return html`<p>${ctx.text('quota')}</p>
     ${table(
       [ctx.text('region'), ctx.text('count'), ctx.text('average'), ctx.text('noneChance')],

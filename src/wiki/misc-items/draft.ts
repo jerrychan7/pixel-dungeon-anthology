@@ -567,9 +567,9 @@ export const draft = {
     },
   },
   'Ankh.1': {
-    en: 'When you are about to die, a full {vial} is drunk first; otherwise you are asked whether to use the {ankh}. You return with full health, keeping what you have equipped and quest and other special items (but not the {rotberry}). Everything else is lost: all gold, your progress to the next level, and your bags with everything in them, so keys in the {keyring} go too. Curses on equipped items are lifted.',
+    en: 'When you are about to die, a full {vial} is drunk first; otherwise you are asked whether to use the {ankh}. You return with full health and your hunger back at zero, keeping what you have equipped and quest and other special items (but not the {rotberry}). Everything else is lost: all gold, your progress to the next level, and your bags with everything in them, so keys in the {keyring} go too. Curses on equipped items are lifted.',
     'zh-Hans':
-      '快死时，装满的{vial}会先自动喝掉；否则会问你要不要用{ankh}。复活时生命全满，保留已装备的物品，以及任务物品等特殊物品（{rotberry}除外）。其余全部丢失：所有金币、当前这一级的经验，还有背包里的袋子和袋里的东西，所以{keyring}里的钥匙也一起丢掉。装备上的诅咒解除。',
+      '快死时，装满的{vial}会先自动喝掉；否则会问你要不要用{ankh}。复活时生命全满，饥饿值从零开始，保留已装备的物品，以及任务物品等特殊物品（{rotberry}除外）。其余全部丢失：所有金币、当前这一级的经验，还有背包里的袋子和袋里的东西，所以{keyring}里的钥匙也一起丢掉。装备上的诅咒解除。',
     rules: {
       files: [
         'logic/actors/hero/Hero.ts',

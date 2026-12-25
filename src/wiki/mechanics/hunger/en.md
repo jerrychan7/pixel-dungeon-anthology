@@ -59,6 +59,7 @@ Eating takes {eat.turns} turns. The table shows how much the hunger value drops.
 <!-- rules: logic/actors/blobs/WaterOfHealth.ts logic/actors/hero/Hero.ts logic/actors/hero/HeroActions.ts logic/items/quest/Pickaxe.ts logic/items/armor/glyphs/Metabolism.ts | digest: fd8f90053735 -->
 
 - Drinking from a well of health: hunger drops to zero.
+- Coming back with {ankh}: hunger starts again from zero, whatever killed you.
 - A {warlock} gaining experience (from a kill or a potion of experience): hunger drops by {warlock.energy} and health is restored (up to {warlock.heal} on floor {warlock.depth}, more on deeper floors).
 - Taking stairs up or down: hunger rises by {stairs}.
 - Mining dark gold with a {pickaxe}: rises by {pickaxeCost}.

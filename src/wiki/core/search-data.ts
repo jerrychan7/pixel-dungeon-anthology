@@ -3,7 +3,7 @@
 
 import { type Messages, setLanguage } from '@shared/i18n';
 import type { LanguageCode } from '@shared/languages';
-import { aliasesOf } from './aliases';
+import { aliasesOf, GAME_WORDS } from './aliases';
 import { ANCHORS } from './anchors';
 import type { Category } from './category';
 import { anchorOf, type ContentsItem } from './context';
@@ -65,14 +65,29 @@ function entriesOf(input: SearchInput): Found[] {
   }));
 }
 
+// GAME_WORDS 里的名字，本页语言的和英文的。
+function gameWords(input: SearchInput): Map<string, string[]> {
+  const found = new Map<string, string[]>();
+  for (const language of ['en', input.language] as const) {
+    openScene();
+    setLanguage(language, language === 'en' ? undefined : input.messages);
+    for (const [target, names] of Object.entries(GAME_WORDS)) {
+      found.set(target, [...new Set([...(found.get(target) ?? []), ...names()])]);
+    }
+  }
+  return found;
+}
+
 export function searchData(input: SearchInput): string {
   const { language } = input;
   const home = pagePath('', language);
   const found = [...sectionsOf(input), ...entriesOf(input)];
+  const words = gameWords(input);
   return JSON.stringify(
     found.map(({ page, anchor, name, english }) => {
       const url = `${relativeUrl(home, pagePath(page, pageLanguage(page, language)))}#${anchor}`;
-      const aliases = aliasesOf(`${page}#${anchor}`, name, language);
+      const target = `${page}#${anchor}`;
+      const aliases = aliasesOf(target, name, english, language, words.get(target) ?? []);
       return aliases.length === 0 ? [name, english, url] : [name, english, url, aliases];
     }),
   );
