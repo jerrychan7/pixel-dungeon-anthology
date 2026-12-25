@@ -13,12 +13,14 @@ import { type Route, routes } from '../../src/wiki/core/pages.ts';
 import { SPOILER_CALL } from '../../src/wiki/layout/head-script.ts';
 
 /**
- * 字节数上限。26 种语言各 30 页都齐时，wiki 一共约 37 MB，最大的一页约 120 KB，
- * 最大的字体约 35 KB。超出时先看是什么变大了，有理由再改这里。
+ * 字节数上限。26 种语言各 30 页都齐时，wiki 一共约 33 MB，最大的一页约 108 KB，页面外壳最大约
+ * 16.7 KB，最大的字体约 35 KB。超出时先看是什么变大了，有理由再改这里。
  */
 export const LIMITS = {
   total: 40 * 1024 * 1024,
-  page: 200 * 1024,
+  page: 160 * 1024,
+  /** 页面里 <main> 以外的部分：<head>、页首、页面列表、页脚。页面列表或语言列表变回每页写全时会超。 */
+  shell: 18 * 1024,
   font: 80 * 1024,
   /** 讲地牢画面的那两张图，现在每张约 6 KB。 */
   picture: 20 * 1024,
@@ -527,6 +529,13 @@ function sizeProblems(site: Site): string[] {
     const limit = limitOf(path);
     if (size > limit) {
       problems.push(`${path} 有 ${size} 字节，上限是 ${limit}`);
+    }
+    if (path.startsWith('wiki/') && path.endsWith('.html')) {
+      const shell =
+        size - Buffer.byteLength(/<main[\s>][\s\S]*<\/main>/.exec(site.read(path))?.[0] ?? '');
+      if (shell > LIMITS.shell) {
+        problems.push(`${path} 的 <main> 以外有 ${shell} 字节，上限是 ${LIMITS.shell}`);
+      }
     }
   }
   if (total > LIMITS.total) {

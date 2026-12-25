@@ -220,9 +220,22 @@ const DAMAGES: readonly (readonly [string, Damage, string])[] = [
     '写了 aria-current="false"',
   ],
   ['没有回首页的链接', edit(JA, /<a href="[^"]*">home<\/a>/, ''), '没有回网站首页的链接'],
+  ['页面太大', edit(JA, '</body>', `<main>${'x'.repeat(LIMITS.page)}</main></body>`), `${JA} 有`],
+  [
+    '页面外壳太大',
+    edit(JA, '</body>', `${'x'.repeat(LIMITS.shell)}</body>`),
+    `${JA} 的 <main> 以外有`,
+  ],
   ['字体太大', put(FONT, 'x'.repeat(LIMITS.font + 1)), `${FONT} 有`],
   ['进了离线清单', edit('sw.js', '"index.html"', '"wiki/index.html"'), 'sw.js 的清单里有'],
 ];
+
+test('正文再大也不算进外壳', () => {
+  const site = mkdtempSync(join(work, 'main-'));
+  cpSync(good, site, { recursive: true });
+  edit(JA, '</body>', `<main id="main">${'x'.repeat(LIMITS.shell)}</main></body>`)(site);
+  expect(wikiProblems(site)).toEqual([]);
+});
 
 test('不是原版图片的图可以带，例如界面截图', () => {
   const site = mkdtempSync(join(work, 'screen-'));
