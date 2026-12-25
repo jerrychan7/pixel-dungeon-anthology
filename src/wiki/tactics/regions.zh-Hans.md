@@ -2,6 +2,8 @@
 
 <!-- rules: logic/actors/mobs/Swarm.ts logic/actors/mobs/Crab.ts logic/actors/mobs/Albino.ts logic/actors/mobs/Goo.ts logic/actors/mobs/npcs/Ghost.ts logic/actors/mobs/FetidRat.ts logic/actors/mobs/CursePersonification.ts content/Bestiary.ts | digest: 71d04dea4982 -->
 
+{table.sewers}
+
 **【规则】**
 
 - {actors.mobs.Crab}移动得比你快。
@@ -21,6 +23,8 @@
 ## {region.10} {#prison}
 
 <!-- rules: logic/actors/mobs/Skeleton.ts logic/actors/mobs/Thief.ts logic/actors/mobs/Shaman.ts logic/levels/PrisonBossLevel.ts logic/actors/mobs/npcs/Wandmaker.ts content/Bestiary.ts logic/actors/mobs/Swarm.ts | digest: c084006b3d4f -->
+
+{table.prison}
 
 **【规则】**
 
@@ -45,6 +49,8 @@
 
 <!-- rules: logic/levels/CavesLevel.ts logic/actors/mobs/Bat.ts logic/actors/mobs/Brute.ts logic/actors/mobs/Spinner.ts logic/actors/mobs/DM300.ts logic/actors/mobs/npcs/Blacksmith.ts | digest: 659cc206eac9 -->
 
+{table.caves}
+
 **【规则】**
 
 - 这一区视野比前面短，只看得 {caves.view} 格。
@@ -68,6 +74,8 @@
 
 <!-- rules: logic/actors/mobs/Elemental.ts logic/actors/mobs/Warlock.ts logic/actors/mobs/Monk.ts logic/actors/mobs/Golem.ts logic/actors/mobs/npcs/Imp.ts logic/actors/buffs/Burning.ts | digest: c0380802c430 -->
 
+{table.city}
+
 **【规则】**
 
 - {actors.mobs.Elemental}会点着人，不怕火，冰冻伤它。
@@ -90,6 +98,8 @@
 ## {region.26} {#halls}
 
 <!-- rules: logic/levels/HallsLevel.ts logic/items/Torch.ts logic/actors/buffs/Light.ts logic/actors/mobs/Succubus.ts logic/actors/mobs/Eye.ts logic/actors/mobs/Scorpio.ts logic/levels/HallsBossLevel.ts logic/levels/LastShopLevel.ts logic/actors/buffs/Charm.ts logic/actors/hero/HeroActions.ts | digest: 57f725a5acaf -->
+
+{table.halls}
 
 **【规则】**
 

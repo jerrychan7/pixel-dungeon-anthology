@@ -137,7 +137,7 @@
       background-color: var(--slot);
       box-shadow: 0 0 0 2px var(--slot);
     }
-    .body :is(.slot, .icon, .kind) .sprite {
+    .body :is(.slot, .icon, .kind, .vista) .sprite {
       background-color: transparent;
       box-shadow: none;
     }

@@ -16,6 +16,7 @@ import { type TextValues, usePage } from '../core/page-context';
 import type { PageId } from '../core/pages';
 import { draft as levels } from '../levels/draft';
 import type { Tactics } from './collect';
+import { Vista } from './Vista';
 
 const CLASSES = ['WARRIOR', 'MAGE', 'ROGUE', 'HUNTRESS'] as const;
 const SUBCLASSES = [
@@ -121,7 +122,14 @@ export function TacticsPage(props: { page: PageId; data: Tactics }) {
       <Markdown
         source={text}
         values={values(text, props.data, ctx.language)}
-        tables={{ works: <BossDefences data={props.data} /> }}
+        tables={{
+          works: <BossDefences data={props.data} />,
+          sewers: <Vista region={0} />,
+          prison: <Vista region={1} />,
+          caves: <Vista region={2} />,
+          city: <Vista region={3} />,
+          halls: <Vista region={4} />,
+        }}
         asides={ASIDES}
       />
     </>

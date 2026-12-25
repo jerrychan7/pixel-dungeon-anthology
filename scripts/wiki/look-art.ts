@@ -27,13 +27,16 @@ const square = (sheet: string, left: number, top: number, size: number): Piece =
   height: size,
 });
 
-/** 样式表里的变量名 → 切哪一块。地板是五个区域地形图里的第 1 格。 */
+/** 样式表里的变量名 → 切哪一块。地板和墙是五个区域地形图里的第 1 格和第 4 格。 */
 export const PIECES: Readonly<Record<string, Piece>> = {
   scroll: square('chrome.png', 33, 33, 30),
   'arcs-front': square('arcs2.png', 0, 0, 64),
   'arcs-back': square('arcs1.png', 0, 0, 32),
   ...Object.fromEntries(
-    [0, 1, 2, 3, 4].map((region) => [`floor-${region}`, square(`tiles${region}.png`, 16, 0, 16)]),
+    [0, 1, 2, 3, 4].flatMap((region) => [
+      [`floor-${region}`, square(`tiles${region}.png`, 16, 0, 16)],
+      [`wall-${region}`, square(`tiles${region}.png`, 64, 0, 16)],
+    ]),
   ),
 };
 
