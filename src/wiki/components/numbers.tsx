@@ -2,6 +2,7 @@
 // 除了 Turns 都是函数，不是组件：常常直接填进草稿的占位符，写成 { n: range(1, 3) }。
 
 import type { JSX } from '@solidjs/web';
+import { plainText } from '../core/markup';
 import { usePage } from '../core/page-context';
 import type { Range } from '../core/types';
 
@@ -30,6 +31,26 @@ export function span({ min, max }: Range): JSX.Element {
  */
 export function signed(value: number, minus: '-' | '\u2212' = '-'): JSX.Element {
   return ltr(value > 0 ? `+${value}` : String(value).replace('-', minus));
+}
+
+/** 只写整数百分比，给抽样得到的、有几个百分点误差的概率用。 */
+export function wholePercent(p: number): JSX.Element {
+  return percent(Math.round(p * 100) / 100);
+}
+
+/** 两个概率写成一段，写出来一样时只写一个。write 是一个概率怎样写，默认是 percent。 */
+export function percentRange(
+  min: number,
+  max: number,
+  write: (p: number) => JSX.Element = percent,
+): JSX.Element {
+  const [low, high] = [write(min), write(max)];
+  return plainText(low) === plainText(high) ? low : [low, '–', high];
+}
+
+/** 倍数，最多两位小数：×1.5。 */
+export function times(value: number): JSX.Element {
+  return ltr(`×${trim(value, 2)}`);
 }
 
 const isRange = (value: unknown): value is Range =>

@@ -4,7 +4,7 @@ import { Hunger } from '@logic/actors/buffs/Hunger';
 import { t as levelText } from '@logic/levels/i18n';
 import { EntryLink } from '../components/links';
 import { EntryLinks } from '../components/List';
-import { percent } from '../components/numbers';
+import { percent, wholePercent } from '../components/numbers';
 import { Heading, Rules } from '../components/sections';
 import { must } from '../core/must';
 import { anchorOf } from '../core/anchors';
@@ -65,7 +65,7 @@ function SeedRules(props: { data: Data }) {
         {ctx.text('seeds.common', {
           price: must(first).price,
           chance: percent(must(must(first).amongSeeds)),
-          found: percent(Math.round(found * 100) / 100),
+          found: wholePercent(found),
           rotberry: <EntryLink id="plants.Rotberry.Seed" />,
         })}
       </p>

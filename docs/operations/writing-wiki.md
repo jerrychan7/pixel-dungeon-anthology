@@ -115,7 +115,7 @@
 草稿每条写中文和英文。随数量变的写法写成 `{ one, other }`，按占位符 `{n}` 或 `{count}` 的数选。给别的分类显示的句子用 `TextRef`，占位符的值写在它的 `params` 里（数、范围，或 `{ entry: 编号 }`）。
 讲规则的句子带 `rules: { files, digest }`，`files` 从 `src/` 起，摘要用 `pnpm run wiki digest <文件…>` 算。句子里不写数字，数字用 `{名字}` 占位，从取数结果填。多个分类都要的标签在 `core/draft.ts`，用 `ctx.common(键)`。
 
-机制说明（K、L）的正文是目录里的 `en.md` 和 `zh-Hans.md`，用 `readFileSync(new URL('./en.md', import.meta.url), 'utf8')` 读进来交给 `<Markdown source={正文} values={占位符的值} />`，支持的写法见 `core/markdown.ts` 开头。每个标题末尾写 `{#锚点}`，两种语言相同。有文字的每一节，在标题下面（或者上一级标题下面、文件开头）写一行 `<!-- rules: logic/a.ts logic/b.ts | digest: 摘要 -->`；用 `markdownProblems` 查占位符和直接写的数字。每条公式配一个测试，和规则代码用固定种子跑很多次的结果比。
+机制说明（K、L）的正文是目录里的 `en.md` 和 `zh-Hans.md`，用 `readMarkdown(import.meta.url, ctx.language)` 读进来交给 `<Markdown source={正文} values={占位符的值} />`，单独占一行的 `{table.名字}` 换成 `tables` 里的表，支持的写法见 `core/markdown.ts` 开头。每个标题末尾写 `{#锚点}`，两种语言相同。有文字的每一节，在标题下面（或者上一级标题下面、文件开头）写一行 `<!-- rules: logic/a.ts logic/b.ts | digest: 摘要 -->`；用 `markdownProblems` 查占位符和直接写的数字。每条公式配一个测试，和规则代码用固定种子跑很多次的结果比。
 
 ## 用组件写页面
 
@@ -159,8 +159,11 @@ function Luck(props: { rows: Data['luck'] }) {
 | 有表头的表格 | `<Table head={[…]} rows={[[…], …]} />` |
 | 列表 | `<List items={[…]} />` |
 | 别处的图 | `<ItemSprite id="条目编号" name="名字" />`、`<MobSprite …>`，别的图用 `<Sprite of={图块} name="名字" />`。旁边已经写着名字时不给 `name` |
-| 页首总表、机制说明 | `<Overview tables={[…]} />`、`<Markdown source={…} values={…} />` |
-| 数值 | 函数 `ltr`、`range`、`span`、`signed`、`percent`；“3 回合”用 `<Turns n={3} />` |
+| 页首总表 | `<Overview tables={[…]} />`，每行给条目编号、图和各格 |
+| 机制说明 | `<Markdown source={…} values={…} tables={{ 名字: 表 }} />` |
+| 数值 | 函数 `ltr`、`range`、`span`、`signed`、`times`（×1.5）、`percent`；抽样得到的概率用 `wholePercent`，两个概率写成一段用 `percentRange`；“3 回合”用 `<Turns n={3} />` |
+| 连着的层数写成 1–3、6 | `core/floor-spans.ts` 的 `floorSpans(层数)` |
+| 物品由谁掉落 | `<DroppedBy id="条目编号" />` |
 | 指到状态的链接 | `<StatusLink name="Burning" />` |
 | 几个名字、几个条目链接连成一行 | `<Names items={[…]} />`、`<EntryLinks ids={[…]} />`；用别的符号隔开时用函数 `joined(东西, ' · ')` |
 | 冒号、分号、括号 | `marksOf(ctx.language)` 的 `colon`、`semicolon`、`brackets` |

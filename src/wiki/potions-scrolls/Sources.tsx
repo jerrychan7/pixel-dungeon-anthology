@@ -1,5 +1,6 @@
 // 药水页和卷轴页都用的几块：页首的外观列表、价钱、从哪里来。
 
+import { DroppedBy } from '../components/DroppedBy';
 import { potionLooks, scrollLooks } from '@content/item-looks';
 import { t as gameText } from '@logic/i18n';
 import { HeroClass } from '@logic/actors/hero/HeroClass';
@@ -7,7 +8,7 @@ import { t as potionText } from '@logic/items/potions/i18n';
 import { t as scrollText } from '@logic/items/scrolls/i18n';
 import { EntryLink } from '../components/links';
 import { List, Names } from '../components/List';
-import { percent, range } from '../components/numbers';
+import { percent, percentRange, range } from '../components/numbers';
 import { Heading } from '../components/sections';
 import { Sprite } from '../components/Sprite';
 import { Table } from '../components/Table';
@@ -141,13 +142,7 @@ function QuotaFloors(props: { data: Data; id: EntryId; kind: Quota }) {
         rows={rows.map(({ from, to, min, max }) => [
           // 并起来的一行里可能夹着丢掉物品的层，下面另外写明。
           range(from, to),
-          min === max ? (
-            percent(min)
-          ) : (
-            <>
-              {percent(min)}–{percent(max)}
-            </>
-          ),
+          percentRange(min, max),
         ])}
       />
       {never.map((depth) => (
@@ -198,26 +193,6 @@ function Found(props: { data: Data; id: EntryId }) {
           : ctx.text('foundEven', { chance: percent(all) })}
       </p>
     </>
-  );
-}
-
-function Drops(props: { id: EntryId }) {
-  const ctx = usePage();
-  const found = ctx.shared.drops.filter((drop) => drop.item === props.id);
-  return (
-    found.length > 0 && (
-      <>
-        <p>{ctx.common('droppedBy')}</p>
-        <List
-          items={found.map((drop) => (
-            <>
-              <EntryLink id={drop.source} /> {percent(drop.chance)}{' '}
-              {drop.condition !== null && ctx.textFrom(drop.condition)}
-            </>
-          ))}
-        />
-      </>
-    )
   );
 }
 
@@ -295,7 +270,7 @@ export function Sources(props: { data: Data; id: EntryId }) {
         <p>{ctx.text('fromWell', { well: transmutationWell(), from: <EntryLink id={from} /> })}</p>
       )}
       {id === WIPE_OUT && <p>{ctx.text('fromAltar', { room: <EntryLink id="rooms.ALTAR" /> })}</p>}
-      <Drops id={id} />
+      <DroppedBy id={id} />
       <Found data={data} id={id} />
       {known !== undefined && (
         <p>

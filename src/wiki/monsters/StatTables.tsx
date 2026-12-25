@@ -2,7 +2,7 @@
 
 import type { JSX } from '@solidjs/web';
 import { joined, marksOf } from '../components/List';
-import { ltr, percent, range, span } from '../components/numbers';
+import { ltr, percent, percentRange, range, span } from '../components/numbers';
 import { Heading } from '../components/sections';
 import { Facts, Table } from '../components/Table';
 import { markupOf } from '../core/markup';
@@ -17,7 +17,7 @@ export function chances({ min, max }: Range): JSX.Element {
     percent(min)
   ) : (
     <bdi dir="ltr" class="wraps">
-      {percent(min)}–{percent(max)}
+      {percentRange(min, max)}
     </bdi>
   );
 }

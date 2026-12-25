@@ -24,14 +24,13 @@ import { ShortSword } from '@logic/items/weapon/melee/ShortSword';
 import { setLanguage } from '@shared/i18n';
 import { createPageInfo } from '../../core/page-info';
 import { hitChance } from '../../core/hit-chance';
-import { markdownProblems } from '../../core/markdown';
+import { markdownProblems, readMarkdown } from '../../core/markdown';
 import { buffsOn, castWand, cellAt, putTarget, Target, upgradeTo } from '../../core/measure';
 import { seededRandom, withRandom } from '../../core/random';
 import { openScene, place, settle } from '../../core/scene';
 import { TEST_ATLAS, testCategory } from '../../core/testing';
 import { combat } from '.';
 import { collect } from './collect';
-import { source } from './render';
 
 testCategory(combat);
 
@@ -59,7 +58,10 @@ class Fighter extends Target {
 describe('页面', () => {
   it('两种语言的占位符一样，正文里没有数字，都能渲染出来', () => {
     // 一和二是命中公式本身的常数（1 − D ÷ 2A），下面「打中的概率」对照规则代码核对。
-    const sources = { en: source('en'), 'zh-Hans': source('zh-Hans') };
+    const sources = {
+      en: readMarkdown(import.meta.url, 'en'),
+      'zh-Hans': readMarkdown(import.meta.url, 'zh-Hans'),
+    };
     expect(markdownProblems(sources, ['1', '2'])).toEqual([]);
     for (const language of ['en', 'zh-Hans'] as const) {
       openScene();

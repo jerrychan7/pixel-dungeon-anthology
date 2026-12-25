@@ -4,7 +4,7 @@ import type { JSX } from '@solidjs/web';
 import { ItemIntro } from '../components/Intro';
 import { EntryLink, PageLink, StatusLink } from '../components/links';
 import { joined, List } from '../components/List';
-import { ltr, percent, signed, span } from '../components/numbers';
+import { ltr, percent, signed, span, wholePercent } from '../components/numbers';
 import { Overview, type OverviewRow } from '../components/Overview';
 import { Entry, Heading } from '../components/sections';
 import { ItemSprite } from '../components/Sprite';
@@ -194,16 +194,6 @@ function UpgradeRules(props: { rule: Data['rules']['weapon'] }) {
   );
 }
 
-// 总表第一列：图和名字，链到条目。
-function NameCell(props: { id: EntryId }) {
-  return (
-    <EntryLink id={props.id}>
-      <ItemSprite id={props.id} />
-      <span>{usePage().title(props.id)}</span>
-    </EntryLink>
-  );
-}
-
 // 页首总表。近战的伤害取没强化过的那一行。
 function WeaponOverview(props: {
   data: Data;
@@ -220,7 +210,8 @@ function WeaponOverview(props: {
     const weapon = must(data.melee[id]);
     const plain = must(weapon.levels.find(({ level }) => level === 0));
     return {
-      name: <NameCell id={id} />,
+      id,
+      picture: <ItemSprite id={id} />,
       cells: [
         weapon.strength,
         span(plain.damage),
@@ -233,7 +224,8 @@ function WeaponOverview(props: {
     const weapon = must(data.missiles[id]);
     const statuses = statusesOf(weapon).map(({ name }) => <StatusLink name={name} />);
     return {
-      name: <NameCell id={id} />,
+      id,
+      picture: <ItemSprite id={id} />,
       cells: [
         weapon.strength,
         span(weapon.damage),
@@ -288,7 +280,7 @@ export function Weapons(props: { data: Data }) {
           data={data}
           rule={rule}
           special={ctx.text('foundWeapon', {
-            special: percent(Math.round(rule.found.special * 100) / 100),
+            special: wholePercent(rule.found.special),
           })}
           own={ctx.text('statueWeapon', { statue: <EntryLink id="actors.mobs.Statue" /> })}
           identify={ctx.text('identifyWeapon', { hits: rule.hitsToIdentify })}

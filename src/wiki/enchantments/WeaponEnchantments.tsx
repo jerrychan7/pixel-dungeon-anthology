@@ -2,7 +2,7 @@
 
 import type { JSX } from '@solidjs/web';
 import { EntryLink } from '../components/links';
-import { percent, span } from '../components/numbers';
+import { percent, span, wholePercent } from '../components/numbers';
 import { Table } from '../components/Table';
 import { type PageInfo, usePage } from '../core/page-context';
 import { ByLevel, chanceLine, Chances, type Data } from './parts';
@@ -28,7 +28,7 @@ function luckTables(
         <ByLevel
           rows={levels}
           lines={[
-            [ctx.common('chance'), (row) => percent(Math.round(row.chance * 100) / 100)],
+            [ctx.common('chance'), (row) => wholePercent(row.chance)],
             ...(same === undefined
               ? [[ctx.text('averageExtra'), (row: { extra: number }) => row.extra] as const]
               : []),

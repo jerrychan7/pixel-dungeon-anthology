@@ -8,7 +8,7 @@ import type { JSX } from '@solidjs/web';
 import { Description } from '../components/Intro';
 import { EntryLink, PageLink } from '../components/links';
 import { List, marksOf, Names } from '../components/List';
-import { ltr, percent, signed, Turns } from '../components/numbers';
+import { ltr, percent, signed, times, Turns } from '../components/numbers';
 import { Entry, Rules } from '../components/sections';
 import { itemOf } from '../core/game';
 import { type PageInfo, usePage } from '../core/page-context';
@@ -51,8 +51,6 @@ export const RESISTED = [
   'items.weapon.enchantments.Shock',
   'items.armor.glyphs.Potential',
 ];
-
-const times = (factor: number): JSX.Element => ltr(`×${Number(factor.toFixed(2))}`);
 
 interface RingEffect {
   readonly data: Data;

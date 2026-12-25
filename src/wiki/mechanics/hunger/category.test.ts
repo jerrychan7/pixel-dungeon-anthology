@@ -18,14 +18,13 @@ import { RingOfSatiety } from '@logic/items/rings/RingOfSatiety';
 import { at, present } from '@shared/at';
 import { setLanguage } from '@shared/i18n';
 import { createPageInfo } from '../../core/page-info';
-import { markdownProblems } from '../../core/markdown';
+import { markdownProblems, readMarkdown } from '../../core/markdown';
 import { seededRandom, withRandom } from '../../core/random';
 import { cellAt } from '../../core/measure';
 import { openScene, place } from '../../core/scene';
 import { TEST_ATLAS, testCategory } from '../../core/testing';
 import { hunger } from '.';
 import { alive, collect, level, wear } from './collect';
-import { source } from './render';
 
 testCategory(hunger);
 
@@ -33,7 +32,12 @@ const data = collect();
 
 describe('页面', () => {
   it('两种语言的占位符一样，正文里没有数字，都能渲染出来', () => {
-    expect(markdownProblems({ en: source('en'), 'zh-Hans': source('zh-Hans') })).toEqual([]);
+    expect(
+      markdownProblems({
+        en: readMarkdown(import.meta.url, 'en'),
+        'zh-Hans': readMarkdown(import.meta.url, 'zh-Hans'),
+      }),
+    ).toEqual([]);
     for (const language of ['en', 'zh-Hans'] as const) {
       openScene();
       setLanguage(language);

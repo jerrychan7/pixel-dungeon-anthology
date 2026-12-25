@@ -5,7 +5,7 @@ import type { JSX } from '@solidjs/web';
 import { at } from '@shared/at';
 import { EntryLink, PageLink } from '../components/links';
 import { joined, List, Names } from '../components/List';
-import { ltr, percent, signed } from '../components/numbers';
+import { ltr, percent, signed, wholePercent } from '../components/numbers';
 import { Heading } from '../components/sections';
 import { usePage } from '../core/page-context';
 import type { EntryId } from '../core/types';
@@ -34,9 +34,6 @@ function FloorLine(props: {
   );
 }
 
-// 整局统计出来的比例只写整数百分比。
-export const rough = (p: number): JSX.Element => percent(Math.round(p * 100) / 100);
-
 function LinkList(props: { ids: readonly EntryId[] }) {
   return (
     <List
@@ -50,7 +47,9 @@ function LinkList(props: { ids: readonly EntryId[] }) {
 // 奖励可能是哪几种装备，和各自的概率。
 function TypeList(props: { rows: readonly { key: string; chance: number }[] }) {
   return (
-    <List items={props.rows.map((row) => [<EntryLink id={row.key} />, ' ', rough(row.chance)])} />
+    <List
+      items={props.rows.map((row) => [<EntryLink id={row.key} />, ' ', wholePercent(row.chance)])}
+    />
   );
 }
 
@@ -90,8 +89,8 @@ export function Ghost(props: { data: Characters['actors.mobs.npcs.Ghost'] }) {
       <p>{ctx.text('ghostReward')}</p>
       <p>
         {ctx.text('ghostEnchant', {
-          weapon: rough(data.enchantedChance),
-          armor: rough(data.inscribedChance),
+          weapon: wholePercent(data.enchantedChance),
+          armor: wholePercent(data.inscribedChance),
         })}
       </p>
       <p>
@@ -156,7 +155,7 @@ export function Wandmaker(props: { data: Characters['actors.mobs.npcs.Wandmaker'
         ]}
       />
       <p>{ctx.text('wmShares')}</p>
-      <List items={data.types.map((row) => [wmItem(row.key), ' ', rough(row.chance)])} />
+      <List items={data.types.map((row) => [wmItem(row.key), ' ', wholePercent(row.chance)])} />
       <Heading>{ctx.text('reward')}</Heading>
       <p>{ctx.text('wmReward')}</p>
       <p>

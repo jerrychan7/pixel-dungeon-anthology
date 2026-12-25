@@ -3,6 +3,8 @@
 import type { JSX } from '@solidjs/web';
 import { plainText } from '../core/markup';
 import { usePage } from '../core/page-context';
+import type { EntryId } from '../core/types';
+import { EntryLink } from './links';
 import { ltr } from './numbers';
 
 export interface OverviewColumn {
@@ -12,8 +14,11 @@ export interface OverviewColumn {
 }
 
 export interface OverviewRow {
-  /** 指到条目的链接，里面是图和名字。 */
-  readonly name: JSX.Element;
+  /** 这一行是哪个条目。第一格是它的图和名字，链到条目。 */
+  readonly id: EntryId;
+  readonly picture: JSX.Element;
+  /** 名字下面的小字。 */
+  readonly note?: JSX.Element;
   /** 和列一一对应。 */
   readonly cells: readonly JSX.Element[];
 }
@@ -48,6 +53,7 @@ function GroupHeading(props: { columns: readonly OverviewColumn[]; children: JSX
 }
 
 function OneTable(props: { table: OverviewTable }) {
+  const page = usePage();
   const { caption, columns, note, groups } = props.table;
   const wide = (i: number): string | undefined => (columns[i]?.wide === true ? 'wide' : undefined);
   return (
@@ -69,9 +75,17 @@ function OneTable(props: { table: OverviewTable }) {
         {groups.map(({ heading, rows }) => (
           <tbody>
             {heading !== undefined && <GroupHeading columns={columns}>{heading}</GroupHeading>}
-            {rows.map(({ name, cells }) => (
+            {rows.map(({ id, picture, note: tag = false, cells }) => (
               <tr>
-                <th scope="row">{name}</th>
+                <th scope="row">
+                  <EntryLink id={id}>
+                    {picture}
+                    <span>
+                      {page.title(id)}
+                      {tag !== false && <small>{tag}</small>}
+                    </span>
+                  </EntryLink>
+                </th>
                 {cells.map((cell, i) => (
                   <td class={wide(i + 1)}>{cell}</td>
                 ))}

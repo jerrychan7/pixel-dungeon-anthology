@@ -139,22 +139,14 @@ function nameTag(monster: MonsterRow, ctx: PageInfo): JSX.Element {
 function overviewRow(monster: MonsterRow, ctx: PageInfo): OverviewRow {
   const ends = figures(monster);
   const { id } = monster;
-  const tag = nameTag(monster, ctx);
-  const name = (
-    <EntryLink id={id}>
-      <MobSprite id={id} />
-      <span>
-        {ctx.title(id)}
-        {tag !== false && <small>{tag}</small>}
-      </span>
-    </EntryLink>
-  );
   const depths =
     monster.floors.length > 0
       ? monster.floors.map(({ depth }) => depth)
       : (monster.byDepth?.map(({ depth }) => depth) ?? QUEST_DEPTHS);
   return {
-    name,
+    id,
+    picture: <MobSprite id={id} />,
+    note: nameTag(monster, ctx),
     cells: [
       floorRuns(depths, ctx),
       twoFloors(ends, ({ health }) => ltr(health)),

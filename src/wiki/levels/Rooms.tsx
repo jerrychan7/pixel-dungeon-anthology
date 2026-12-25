@@ -1,17 +1,17 @@
 // 房间页的正文。
 
+import { floorSpans } from '../core/floor-spans';
 import type { JSX } from '@solidjs/web';
 import { EntryLink, PageLink } from '../components/links';
 import { EntryLinks, marksOf, Names } from '../components/List';
-import { ltr, percent, span } from '../components/numbers';
+import { ltr, percent, percentRange, span } from '../components/numbers';
 import { Entry, Heading, Rules } from '../components/sections';
 import { Table } from '../components/Table';
 import { ANCHORS } from '../core/anchors';
-import { markupOf } from '../core/markup';
 import { type PageInfo, usePage } from '../core/page-context';
 import type { EntryId } from '../core/types';
 import type { LevelsData as Data } from './collect';
-import { about, spans } from './parts';
+import { about } from './parts';
 import { RoomExtra } from './RoomExtra';
 import { type RoomStatistics, storedStatistics } from './statistics';
 
@@ -161,17 +161,8 @@ function ShopPointer() {
   return <p>{ctx.text('goods', { floors: <Names items={floors} /> })}</p>;
 }
 
-function chanceRange(chances: readonly number[]): JSX.Element {
-  const low = about(Math.min(...chances));
-  const high = about(Math.max(...chances));
-  return markupOf(() => low) === markupOf(() => high) ? (
-    low
-  ) : (
-    <>
-      {low}–{high}
-    </>
-  );
-}
+const chanceRange = (chances: readonly number[]): JSX.Element =>
+  percentRange(Math.min(...chances), Math.max(...chances), about);
 
 // 多数特殊房间能出现的那些层，只在页首列一次。
 function usualFloors(): string {
@@ -192,10 +183,7 @@ function FloorLines(props: { room: RoomStatistics }) {
   const rest = room.floors.filter((one) => one.chance <= 0.5);
   const main = rest.length > 0 ? rest : often;
   const floors = (list: RoomStatistics['floors']): string =>
-    spans(
-      list.map((one) => one.depth),
-      marksOf(ctx.language).comma,
-    );
+    floorSpans(list.map((one) => one.depth)).join(marksOf(ctx.language).comma);
   const usual = room.floors.map((one) => one.depth).join(' ') === usualFloors();
   return (
     <>
@@ -268,7 +256,11 @@ function RoomRules(props: { data: Data }) {
     <Rules title={ctx.text('rulesTitle')}>
       <p>{ctx.text('roomsNote')}</p>
       {rooms.length > 0 && (
-        <p>{ctx.text('usualFloors', { floors: spans(depths, marksOf(ctx.language).comma) })}</p>
+        <p>
+          {ctx.text('usualFloors', {
+            floors: floorSpans(depths).join(marksOf(ctx.language).comma),
+          })}
+        </p>
       )}
       <p>{ctx.text('rule.locked', { key: <EntryLink id="items.keys.IronKey" /> })}</p>
       <p>

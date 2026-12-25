@@ -1,6 +1,5 @@
 // 页面上的公式和数，和规则代码用固定种子跑很多次的结果比。
 
-import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { Mob } from '@logic/actors/mobs/Mob';
 import { Dungeon } from '@logic/Dungeon';
@@ -13,7 +12,7 @@ import { Blacksmith } from '@logic/actors/mobs/npcs/Blacksmith';
 import { ShortSword } from '@logic/items/weapon/melee/ShortSword';
 import { Spear } from '@logic/items/weapon/melee/Spear';
 import { objectOf } from '../../core/game';
-import { markdownProblems } from '../../core/markdown';
+import { markdownProblems, readMarkdown } from '../../core/markdown';
 import { seededRandom, withRandom } from '../../core/random';
 import { openScene } from '../../core/scene';
 import { testCategory } from '../../core/testing';
@@ -27,9 +26,12 @@ const random = seededRandom(7);
 
 describe('正文', () => {
   it('两种语言的占位符和锚点一致，依据的规则文件没改过', () => {
-    const source = (language: string): string =>
-      readFileSync(new URL(`./${language}.md`, import.meta.url), 'utf8');
-    expect(markdownProblems({ en: source('en'), 'zh-Hans': source('zh-Hans') })).toEqual([]);
+    expect(
+      markdownProblems({
+        en: readMarkdown(import.meta.url, 'en'),
+        'zh-Hans': readMarkdown(import.meta.url, 'zh-Hans'),
+      }),
+    ).toEqual([]);
   });
 });
 

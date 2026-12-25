@@ -5,8 +5,14 @@
 // 由取数结果填；正文里的数字只能来自占位符。
 // 这里是认标题的办法和各项检查，变成页面在 components/Markdown.tsx。
 
+import { readFileSync } from 'node:fs';
 import { digestOf } from './draft-format';
 import { placeholders } from './fill';
+
+/** 读一个分类目录里的正文。here 写 import.meta.url，name 是不带 .md 的文件名。 */
+export function readMarkdown(here: string, name: string): string {
+  return readFileSync(new URL(`./${name}.md`, here), 'utf8');
+}
 
 const HEADING = /^(#{1,4}) +(.*)$/;
 // 标题末尾手写的锚点。

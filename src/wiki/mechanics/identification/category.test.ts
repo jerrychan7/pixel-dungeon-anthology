@@ -1,6 +1,5 @@
 // 页面上说的每种鉴定办法和次数，用固定种子另做一遍和规则代码比。
 
-import { readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { RingOfMending } from '@logic/items/rings/RingOfMending';
 import { RingOfAccuracy } from '@logic/items/rings/RingOfAccuracy';
@@ -26,7 +25,7 @@ import { Thief } from '@logic/actors/mobs/Thief';
 import { RingOfHaggler } from '@logic/items/rings/RingOfHaggler';
 import { RingOfThorns } from '@logic/items/rings/RingOfThorns';
 import { cellAt } from '../../core/measure';
-import { markdownProblems } from '../../core/markdown';
+import { markdownProblems, readMarkdown } from '../../core/markdown';
 import { seededRandom, withRandom } from '../../core/random';
 import { openScene } from '../../core/scene';
 import { testCategory } from '../../core/testing';
@@ -39,9 +38,12 @@ const data = collect();
 
 describe('正文', () => {
   it('两种语言的占位符和锚点一致，依据的规则文件没改过', () => {
-    const source = (language: string): string =>
-      readFileSync(new URL(`./${language}.md`, import.meta.url), 'utf8');
-    expect(markdownProblems({ en: source('en'), 'zh-Hans': source('zh-Hans') })).toEqual([]);
+    expect(
+      markdownProblems({
+        en: readMarkdown(import.meta.url, 'en'),
+        'zh-Hans': readMarkdown(import.meta.url, 'zh-Hans'),
+      }),
+    ).toEqual([]);
   });
 });
 

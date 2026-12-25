@@ -5,12 +5,12 @@ import type { JSX } from '@solidjs/web';
 import { at } from '@shared/at';
 import { EntryLink } from '../components/links';
 import { joined, List, marksOf, Names } from '../components/List';
-import { percent, span } from '../components/numbers';
+import { percent, span, wholePercent } from '../components/numbers';
 import { Entry, Rules } from '../components/sections';
 import { Table } from '../components/Table';
 import { usePage } from '../core/page-context';
 import { type Characters, type Data, Portrait } from './parts';
-import { Blacksmith, Ghost, Imp, rough, Wandmaker } from './QuestGivers';
+import { Blacksmith, Ghost, Imp, Wandmaker } from './QuestGivers';
 
 function Shopkeeper(props: { data: Characters['actors.mobs.npcs.Shopkeeper'] }) {
   const ctx = usePage();
@@ -61,7 +61,7 @@ function RatKing(props: { data: Characters['actors.mobs.npcs.RatKing'] }) {
       items={[
         ctx.text('ratWhere', {
           floor: <EntryLink id={`floors.${data.depth}`}>{data.depth}</EntryLink>,
-          chance: rough(data.chance),
+          chance: wholePercent(data.chance),
           runs: data.runs,
         }),
         ctx.text('ratTalk'),

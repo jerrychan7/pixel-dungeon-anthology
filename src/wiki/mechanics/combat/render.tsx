@@ -1,6 +1,6 @@
 // 把取数结果填进两份 .md 的占位符。
 
-import { readFileSync } from 'node:fs';
+import { readMarkdown } from '../../core/markdown';
 import { HeroClass } from '@logic/actors/hero/HeroClass';
 import { HeroSubClass } from '@logic/actors/hero/HeroSubClass';
 import { at } from '@shared/at';
@@ -10,18 +10,10 @@ import { EntryLink } from '../../components/links';
 import { Markdown } from '../../components/Markdown';
 import { type TextValues, usePage } from '../../core/page-context';
 import { EntryLinks } from '../../components/List';
-import { ltr, percent, range } from '../../components/numbers';
+import { ltr, percent, range, times } from '../../components/numbers';
 import type { collect } from './collect';
 
 type Data = ReturnType<typeof collect>;
-
-/** 这一页的 Markdown 源文件。 */
-export function source(language: string): string {
-  const file = language === 'zh-Hans' ? './zh-Hans.md' : './en.md';
-  return readFileSync(new URL(file, import.meta.url), 'utf8');
-}
-
-const times = (value: number): JSX.Element => ltr(`×${Number(value.toFixed(2))}`);
 
 function tableValues(data: Data): TextValues {
   const hit = data.hit.flatMap((row, i): [string, JSX.Element][] => [
@@ -180,5 +172,7 @@ export function values(data: Data): TextValues {
 
 export function CombatPage(props: { data: Data }) {
   const ctx = usePage();
-  return <Markdown source={source(ctx.language)} values={values(props.data)} />;
+  return (
+    <Markdown source={readMarkdown(import.meta.url, ctx.language)} values={values(props.data)} />
+  );
 }

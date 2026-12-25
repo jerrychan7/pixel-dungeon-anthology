@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readMarkdown } from '../../core/markdown';
 import { JournalFeature } from '@logic/Journal';
 import type { JSX } from '@solidjs/web';
 import { EntryLink } from '../../components/links';
@@ -9,10 +9,6 @@ import { ltr, percent, signed } from '../../components/numbers';
 import { Table } from '../../components/Table';
 import { EntryLinks } from '../../components/List';
 import { type Levelling } from './collect';
-
-function source(language: string): string {
-  return readFileSync(new URL(`./${language}.md`, import.meta.url), 'utf8');
-}
 
 function tables(data: Levelling, ctx: PageInfo): Readonly<Record<string, JSX.Element>> {
   const t = (key: string, params?: Readonly<Record<string, JSX.Element>>): JSX.Element =>
@@ -167,20 +163,13 @@ function values(data: Levelling): TextValues {
   };
 }
 
-/** 单独占一行的 {table.名字} 换成生成的表，别的文字照机制说明的 Markdown 渲染。 */
 export function LevellingPage(props: { data: Levelling }) {
   const ctx = usePage();
-  const made = tables(props.data, ctx);
-  const filled = values(props.data);
-  const parts = source(ctx.language).split(/^\{table\.(\w+)\}$/m);
-  return parts.map((part, i) => {
-    if (i % 2 === 0) {
-      return <Markdown source={part} values={filled} />;
-    }
-    const found = made[part];
-    if (found === undefined) {
-      throw new Error(`没有叫 ${part} 的表。`);
-    }
-    return found;
-  });
+  return (
+    <Markdown
+      source={readMarkdown(import.meta.url, ctx.language)}
+      values={values(props.data)}
+      tables={tables(props.data, ctx)}
+    />
+  );
 }

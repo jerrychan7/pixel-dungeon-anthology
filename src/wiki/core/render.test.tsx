@@ -3,7 +3,16 @@ import { Intro, ItemIntro, MobIntro } from '../components/Intro';
 import { EntryLink, PageLink, StatusLink } from '../components/links';
 import { EntryLinks, List, Names } from '../components/List';
 import { Markdown } from '../components/Markdown';
-import { ltr, percent, range, signed, Turns } from '../components/numbers';
+import {
+  ltr,
+  percent,
+  percentRange,
+  range,
+  signed,
+  times,
+  Turns,
+  wholePercent,
+} from '../components/numbers';
 import { Entry, Heading, Rules } from '../components/sections';
 import { Sprite } from '../components/Sprite';
 import { Facts, Table } from '../components/Table';
@@ -11,6 +20,7 @@ import { checkBody, contentsOf, emphasize, listedOf } from './body';
 import { common } from './draft';
 import { digestOf, draftProblems } from './draft-format';
 import { fill } from './fill';
+import { floorSpans } from './floor-spans';
 import { checkLinks } from './links';
 import { markdownProblems, rulesProblems } from './markdown';
 import { markupOf, plainText, scriptCode, scriptData } from './markup';
@@ -133,6 +143,16 @@ describe('几个分类都用的写法', () => {
     expect(plainText([signed(2), ' ', signed(-1), ' ', signed(-1, '\u2212')])).toBe(
       '+2 -1 \u22121',
     );
+  });
+
+  it('概率和倍数：只写整数的、写成一段的、写出来一样时只写一个', () => {
+    expect(plainText(wholePercent(0.126))).toBe('13%');
+    expect(plainText(percentRange(0.1, 0.25))).toBe('10%–25%');
+    expect(plainText(percentRange(0.1, 0.10001))).toBe('10%');
+    expect(plainText(percentRange(0.121, 0.124, wholePercent))).toBe('12%');
+    expect(plainText(times(1.5))).toBe('×1.5');
+    expect(floorSpans([1, 2, 3, 6, 8, 9])).toEqual(['1–3', '6', '8–9']);
+    expect(floorSpans([])).toEqual([]);
   });
 
   it('条目开头：图在前，说明在后，说明可以换', () => {
@@ -375,6 +395,15 @@ describe('机制说明', () => {
     expect(out).toContain('<li><a href="../wands/">法杖</a></li>');
     expect(out).toContain('<th>x</th>');
     expect(() => english(() => <Markdown source="{c}" values={{}} />)).toThrow('{c}');
+  });
+
+  it('单独占一行的 {table.名字} 换成给的表，没有这张表时抛错', () => {
+    const text = '前面\n\n{table.one}\n\n后面';
+    const out = english(() => (
+      <Markdown source={text} values={{}} tables={{ one: <Facts rows={[['a', 'b']]} /> }} />
+    ));
+    expect(out).toMatch(/^<p>前面<\/p><div class="scroll">.*<\/div><p>后面<\/p>$/);
+    expect(() => english(() => <Markdown source={text} values={{}} />)).toThrow('one');
   });
 
   it('两种语言的占位符不同、正文直接写数字时报', () => {

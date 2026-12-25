@@ -106,8 +106,8 @@ function Block(props: { lines: readonly string[]; values: TextValues; top: numbe
   return <p>{inline(text, values)}</p>;
 }
 
-/** 一篇机制说明。占位符 {名字} 从 values 填，值是数时套上从左往右的标记。 */
-export function Markdown(props: { source: string; values: TextValues }) {
+// 不含表格的一段。
+function Text(props: { source: string; values: TextValues }) {
   const blocks = props.source
     .replaceAll('\r\n', '\n')
     .replaceAll(/^ *<!--.*--> *$/gm, '')
@@ -123,4 +123,25 @@ export function Markdown(props: { source: string; values: TextValues }) {
       ))}
     </>
   );
+}
+
+/**
+ * 一篇机制说明。占位符 {名字} 从 values 填，值是数时套上从左往右的标记；单独占一行的 {table.名字} 换成
+ * tables 里的那张表。
+ */
+export function Markdown(props: {
+  source: string;
+  values: TextValues;
+  tables?: Readonly<Record<string, JSX.Element>>;
+}) {
+  return props.source.split(/^\{table\.(\w+)\}$/m).map((part, i) => {
+    if (i % 2 === 0) {
+      return <Text source={part} values={props.values} />;
+    }
+    const table = props.tables?.[part];
+    if (table === undefined) {
+      throw new Error(`没有叫 ${part} 的表。`);
+    }
+    return table;
+  });
 }

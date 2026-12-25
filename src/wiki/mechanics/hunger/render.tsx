@@ -1,12 +1,13 @@
 // 把取数结果填进两份 .md 的占位符。
 
-import { readFileSync } from 'node:fs';
+import { readMarkdown } from '../../core/markdown';
 import { Challenges } from '@content/Challenges';
 import { HeroClass } from '@logic/actors/hero/HeroClass';
 import { HeroSubClass } from '@logic/actors/hero/HeroSubClass';
 import { at } from '@shared/at';
 import type { JSX } from '@solidjs/web';
 import { EntryLink } from '../../components/links';
+import { marksOf } from '../../components/List';
 import { Markdown } from '../../components/Markdown';
 import { type PageInfo, type TextValues, usePage } from '../../core/page-context';
 import { ltr, percent, signed } from '../../components/numbers';
@@ -14,16 +15,10 @@ import type { collect } from './collect';
 
 type Data = ReturnType<typeof collect>;
 
-/** 这一页的 Markdown 源文件。 */
-export function source(language: string): string {
-  const file = language === 'zh-Hans' ? './zh-Hans.md' : './en.md';
-  return readFileSync(new URL(file, import.meta.url), 'utf8');
-}
-
 const turns = (value: number): JSX.Element => ltr(Number(value.toFixed(1)));
 
 const depths = (list: readonly number[], ctx: PageInfo): JSX.Element =>
-  ltr(list.join(ctx.language === 'zh-Hans' ? '、' : ', '));
+  ltr(list.join(marksOf(ctx.language).comma));
 
 function rows(data: Data): TextValues {
   const satiety = data.satiety.flatMap((row, i): [string, JSX.Element][] => [
@@ -111,5 +106,10 @@ export function values(data: Data, ctx: PageInfo): TextValues {
 
 export function HungerPage(props: { data: Data }) {
   const ctx = usePage();
-  return <Markdown source={source(ctx.language)} values={values(props.data, ctx)} />;
+  return (
+    <Markdown
+      source={readMarkdown(import.meta.url, ctx.language)}
+      values={values(props.data, ctx)}
+    />
+  );
 }

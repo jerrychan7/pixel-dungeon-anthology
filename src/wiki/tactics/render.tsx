@@ -1,6 +1,6 @@
 // 每页的正文是 <页名最后一段>.<语言>.md，占位符在这里填。
 
-import { readFileSync } from 'node:fs';
+import { readMarkdown } from '../core/markdown';
 import { capitalizeShown } from '@shared/i18n';
 import type { LanguageCode } from '@shared/languages';
 import { HeroClass } from '@logic/actors/hero/HeroClass';
@@ -33,7 +33,7 @@ const ENTRY = /\{((?:actors|items|plants|rooms)\.[\w.]+)\}/g;
 
 export function source(page: PageId, language: string): string {
   const name = page.slice('tactics/'.length);
-  return readFileSync(new URL(`./${name}.${language}.md`, import.meta.url), 'utf8');
+  return readMarkdown(import.meta.url, `${name}.${language}`);
 }
 
 // 首领对状态和气体的免疫、抵抗表。
@@ -105,9 +105,6 @@ function values(text: string, data: Tactics, language: LanguageCode): TextValues
 export function TacticsPage(props: { page: PageId; data: Tactics }) {
   const ctx = usePage();
   const text = source(props.page, ctx.language);
-  const filled = values(text, props.data, ctx.language);
-  // 单独占一行的 {table.works} 换成首领对状态和气体的免疫、抵抗表。
-  const parts = text.split(/^\{table\.works\}$/m);
   return (
     <>
       <p>{ctx.text('intro')}</p>
@@ -119,12 +116,11 @@ export function TacticsPage(props: { page: PageId; data: Tactics }) {
           })}
         </p>
       )}
-      {parts.map((part, i) => (
-        <>
-          {i > 0 && <BossDefences data={props.data} />}
-          <Markdown source={part} values={filled} />
-        </>
-      ))}
+      <Markdown
+        source={text}
+        values={values(text, props.data, ctx.language)}
+        tables={{ works: <BossDefences data={props.data} /> }}
+      />
     </>
   );
 }

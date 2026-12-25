@@ -1,20 +1,20 @@
 // 楼层页的正文。
 
+import { floorSpans } from '../core/floor-spans';
 import type { JSX } from '@solidjs/web';
 import { EntryLink } from '../components/links';
 import { EntryLinks, marksOf, Names } from '../components/List';
-import { ltr, percent, range, span } from '../components/numbers';
+import { ltr, percent, percentRange, range, span } from '../components/numbers';
 import { Entry, Heading, Rules } from '../components/sections';
 import { Table } from '../components/Table';
 import { must } from '../core/must';
 import { ANCHORS } from '../core/anchors';
 import { pickupChance } from '../core/found';
-import { markupOf } from '../core/markup';
 import { usePage } from '../core/page-context';
 import { placedRows } from '../core/quota-table';
 import type { EntryId } from '../core/types';
 import { DEPTH_LIST, type LevelsData } from './collect';
-import { about, spans } from './parts';
+import { about } from './parts';
 import { type Statistics, storedStatistics } from './statistics';
 import { TrapSection } from './Traps';
 
@@ -144,10 +144,7 @@ function QuestPeople(props: { start: number; end: number }) {
     const chance = seen.reduce((sum, one) => sum + one.chance, 0);
     const params = {
       npc: <EntryLink id={id} />,
-      floors: spans(
-        seen.map((one) => one.depth),
-        marksOf(ctx.language).comma,
-      ),
+      floors: floorSpans(seen.map((one) => one.depth)).join(marksOf(ctx.language).comma),
     };
     return chance > 0.999 ? (
       <p>{ctx.text('questSure', params)}</p>
@@ -239,18 +236,10 @@ function PickupSection(props: { data: Data }) {
       .map(([id, values]) => ({ depth: Number(id.slice('floors.'.length)), values }))
       .filter((one) => one.depth >= region.start && one.depth <= region.end);
     return [
-      spans(found.map((one) => one.depth)),
+      floorSpans(found.map((one) => one.depth)).join(', '),
       ...ASSIGNED.map((item) => {
         const values = found.map((one) => one.values[item] ?? 0);
-        const low = percent(Math.min(...values));
-        const high = percent(Math.max(...values));
-        return markupOf(() => low) === markupOf(() => high) ? (
-          low
-        ) : (
-          <>
-            {low}–{high}
-          </>
-        );
+        return percentRange(Math.min(...values), Math.max(...values));
       }),
     ];
   });
@@ -322,7 +311,11 @@ function RespawnSection(props: { data: Data }) {
     <>
       <Heading anchor="new-monsters">{ctx.text('respawnTitle')}</Heading>
       <p>{ctx.text('respawn', { day })}</p>
-      <p>{ctx.text('respawnNone', { floors: ltr(spans(none, marksOf(ctx.language).comma)) })}</p>
+      <p>
+        {ctx.text('respawnNone', {
+          floors: ltr(floorSpans(none).join(marksOf(ctx.language).comma)),
+        })}
+      </p>
       <p>{ctx.text('night', { hour: nightEnds, night })}</p>
       <p>{ctx.text('respawnAmulet', { amulet: <EntryLink id="items.Amulet" /> })}</p>
     </>

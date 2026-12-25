@@ -1,9 +1,9 @@
 // 法杖页和戒指页都用的几块。
 
+import { DroppedBy } from '../components/DroppedBy';
 import type { JSX } from '@solidjs/web';
-import { EntryLink } from '../components/links';
-import { joined, List, marksOf } from '../components/List';
-import { percent, signed, span } from '../components/numbers';
+import { joined, marksOf } from '../components/List';
+import { signed, span } from '../components/numbers';
 import { Sprite } from '../components/Sprite';
 import { Table } from '../components/Table';
 import { pickupChance } from '../core/found';
@@ -122,23 +122,9 @@ function FoundSentence(props: { id: EntryId }) {
 
 /** 这件物品从哪里来：掉落和关卡统计，别的分类给出。 */
 export function Sources(props: { id: EntryId }) {
-  const ctx = usePage();
-  const drops = ctx.shared.drops.filter((drop) => drop.item === props.id);
   return (
     <>
-      {drops.length > 0 && (
-        <>
-          <p>{ctx.common('droppedBy')}</p>
-          <List
-            items={drops.map((drop) => (
-              <>
-                <EntryLink id={drop.source} /> {percent(drop.chance)}{' '}
-                {drop.condition !== null && ctx.textFrom(drop.condition)}
-              </>
-            ))}
-          />
-        </>
-      )}
+      <DroppedBy id={props.id} />
       <FoundSentence id={props.id} />
     </>
   );

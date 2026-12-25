@@ -1,17 +1,17 @@
 // 楼层页讲陷阱、深渊和高草的一节。
 
+import { floorSpans } from '../core/floor-spans';
 import { SewerLevel } from '@logic/levels/SewerLevel';
 import { Terrain } from '@logic/levels/Terrain';
 import type { JSX } from '@solidjs/web';
 import { EntryLink } from '../components/links';
 import { marksOf, Names } from '../components/List';
-import { percent, span } from '../components/numbers';
+import { percent, percentRange, span, wholePercent } from '../components/numbers';
 import { Heading } from '../components/sections';
 import { Table } from '../components/Table';
 import { type PageInfo, usePage } from '../core/page-context';
 import { TERRAIN_ANCHORS } from '../core/terrain-anchors';
 import type { LevelsData as Data } from './collect';
-import { spans } from './parts';
 import { storedStatistics } from './statistics';
 
 // 第三项是小节的锚点，发布以后不改。
@@ -36,12 +36,7 @@ function trapDetails(data: Data, ctx: PageInfo, name: (typeof TRAPS)[number][0])
     case 'LightningTrap': {
       const { share } = traps['traps.LightningTrap'];
       return ctx.text(`trap.${name}`, {
-        share: (
-          <>
-            {percent(Math.round(share.min * 100) / 100)}–
-            {percent(Math.round(share.max * 100) / 100)}
-          </>
-        ),
+        share: percentRange(share.min, share.max, wholePercent),
       });
     }
     case 'GrippingTrap':
@@ -113,7 +108,9 @@ export function TrapSection(props: { data: Data }) {
             <p>{trapDetails(props.data, ctx, name)}</p>
             {depths.length > 0 && (
               <p>
-                {ctx.text('trapFloors', { floors: spans(depths, marksOf(ctx.language).comma) })}
+                {ctx.text('trapFloors', {
+                  floors: floorSpans(depths).join(marksOf(ctx.language).comma),
+                })}
               </p>
             )}
           </>
@@ -126,11 +123,7 @@ export function TrapSection(props: { data: Data }) {
       </Heading>
       <p>
         {ctx.text('chasm', {
-          share: (
-            <>
-              {percent(share.min)}–{percent(share.max)}
-            </>
-          ),
+          share: percentRange(share.min, share.max),
         })}
       </p>
       <Heading anchor={TERRAIN_ANCHORS.HIGH_GRASS} depth={1}>
