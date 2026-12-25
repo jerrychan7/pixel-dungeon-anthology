@@ -192,6 +192,19 @@ describe('几个分类都用的写法', () => {
     ));
     expect([...page.entryPictures.keys()]).toEqual(['potion-of-might', 'some-part']);
     expect(page.entryPictures.get('some-part')).toEqual(rat);
+    // 同一张图只站一个，指到第一节。
+    expect([...page.standing.values()]).toEqual([{ anchor: 'potion-of-might', picture: rat }]);
+  });
+
+  it('站到页首画面里的图和目录的图各记各的，同一个 kind 只站第一个', () => {
+    const page = createPageInfo(options('en'));
+    const rat = mobPicture('actors.mobs.Rat');
+    const other = { ...rat, x: rat.x + rat.width };
+    page.stand('first', rat, 'level');
+    page.stand('second', other, 'level');
+    page.stand('third', other);
+    expect([...page.standing.values()].map(({ anchor }) => anchor)).toEqual(['first', 'third']);
+    expect(page.entryPictures.size).toBe(0);
   });
 });
 

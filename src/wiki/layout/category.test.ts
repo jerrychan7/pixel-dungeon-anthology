@@ -233,14 +233,16 @@ describe('生成出的整站', () => {
       expect(doors.size).toBe(2);
     });
 
-    it('页首画面里只有一扇门，不画首领', () => {
+    it('页首画面里先只有一扇门，首领放在要选了才显示的一层里', () => {
       const cast = (path: string) => {
         const html = page(path);
         const from = html.indexOf('<div class="cast"');
         const inside = html.slice(from, html.indexOf('</div>', from));
         return [...inside.matchAll(/data-sheet="([^"]*)"/g)].map((match) => match[1]);
       };
-      expect(cast('zh-Hans/bosses/')).toEqual(['tiles0.png']);
+      expect(page('zh-Hans/bosses/')).toMatch(
+        /<div class="cast"[^>]*><span class="sprite" data-sheet="tiles0.png"[^>]*><\/span><span class="cast-spoiler" data-nosnippet[^>]*><a href="#goo"/,
+      );
       expect(cast('zh-Hans/monsters/').slice(0, 2)).toEqual(['rat.png', 'rat.png']);
       expect(cast('zh-Hans/potions/')).toEqual(['warrior.png', 'items.png']);
     });

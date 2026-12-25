@@ -18,7 +18,9 @@ export function Description(props: { children: JSX.Element }) {
 function Picture(props: { of: SpriteRef }) {
   const anchor = useSectionAnchor();
   if (anchor !== undefined) {
-    usePage().depict(anchor, props.of);
+    const page = usePage();
+    page.depict(anchor, props.of);
+    page.stand(anchor, props.of);
   }
   return (
     <span class="slot">

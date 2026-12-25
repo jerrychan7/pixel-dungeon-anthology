@@ -24,6 +24,9 @@ const STYLE = `
 .spoiler[data-shown] > .spoiler-content, .spoiler-check:checked ~ .spoiler-content { display: block; }
 .spoiler[data-shown] > .spoiler-notice, .spoiler-check:checked ~ .spoiler-notice { display: none; }
 .spoiler [hidden] { display: none; }
+/* 页首画面里，锁着的门后面站着的东西也一样。 */
+.cast-spoiler { display: none; }
+.scene:has(~ .spoiler[data-shown], ~ .spoiler > .spoiler-check:checked) .cast-spoiler { display: contents; }
 .spoiler-content:focus { outline: none; }
 .spoiler-check { position: absolute; opacity: 0; }
 /* 没有脚本时显示内容以后复选框还能走到：得到焦点时让它看得见。 */

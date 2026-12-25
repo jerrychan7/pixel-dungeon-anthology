@@ -44,10 +44,17 @@ export interface PageInfo {
   claim(anchor: string, kind: 'entry' | 'heading'): void;
   /** 记下的锚点。 */
   readonly anchors: Anchors;
-  /** 记下锚点是 anchor 的那一节用哪个图。页首目录和页首画面用它。 */
+  /** 记下页首目录里锚点是 anchor 的那一项前面放哪个图。 */
   depict(anchor: string, picture: SpriteRef): void;
-  /** 记下的图，锚点 → 图，按页面上的次序。 */
+  /** 目录用的图，锚点 → 图，按页面上的次序。 */
   readonly entryPictures: ReadonlyMap<string, SpriteRef>;
+  /**
+   * 让锚点是 anchor 的那一节的图站到页首画面里，和目录用不用图无关。几节的图只差一点（例如分级的徽章）时
+   * 写同一个 kind，只站第一个；不写时，图完全一样的才算同一种。
+   */
+  stand(anchor: string, picture: SpriteRef, kind?: string): void;
+  /** 站到页首画面里的图，每种一个，按页面上的次序。 */
+  readonly standing: ReadonlyMap<string, { readonly anchor: string; readonly picture: SpriteRef }>;
 }
 
 const PageContext = createContext<PageInfo>();

@@ -57,6 +57,7 @@ export function createPageInfo(options: PageOptions): PageInfo {
   const anchors = new Map<string, 'entry' | 'heading'>();
   const pictures = new Set<string>();
   const entryPictures = new Map<string, SpriteRef>();
+  const standing = new Map<string, { anchor: string; picture: SpriteRef }>();
   const titles = new Map<EntryId, string>();
   const from = pagePath(page, language);
   const fixed: TextValues = mapValues(COMMON_NUMBERS, ltr);
@@ -102,6 +103,12 @@ export function createPageInfo(options: PageOptions): PageInfo {
     entryPictures,
     depict(anchor, picture) {
       entryPictures.set(anchor, picture);
+    },
+    standing,
+    stand(anchor, picture, kind = JSON.stringify(picture)) {
+      if (!standing.has(kind)) {
+        standing.set(kind, { anchor, picture });
+      }
     },
   };
 }

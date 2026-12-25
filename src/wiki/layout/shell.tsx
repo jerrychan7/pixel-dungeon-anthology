@@ -211,7 +211,7 @@ function PageBody(props: { page: ShellInput; siteName: string }) {
         <Header page={page} />
         <PageList pages={page.pages} />
         <main id="main">
-          <Scene title={page.title} spoils={spoiler !== undefined} />
+          <Scene title={page.title} spoils={spoiler !== undefined} contents={page.contents} />
           {spoiler === undefined ? (
             <Content page={page} />
           ) : (

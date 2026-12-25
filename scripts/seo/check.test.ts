@@ -489,7 +489,7 @@ const DAMAGES: { readonly [R in RuleName]: Readonly<Record<Condition<R>, Damage>
   },
   nosnippet: {
     contents: edit(BOSSES, 'class="spoiler-content"', 'class="other"'),
-    content: edit(BOSSES, ' data-nosnippet', ''),
+    content: edit(BOSSES, 'class="spoiler-content" data-nosnippet', 'class="spoiler-content"'),
     section: addToBody(BOSSES, '<section><h2>x</h2></section>'),
   },
   'html-validate': { structure: addToBody(POTIONS, '<p><ul><li>a</li></ul></p>') },
@@ -498,6 +498,11 @@ const DAMAGES: { readonly [R in RuleName]: Readonly<Record<Condition<R>, Damage>
 
 /** 审核时发现查不出的写法，和上面的表没有写到的样子。第二项是应当报出的规则和情形。 */
 const MUTATIONS: readonly (readonly [string, string, Damage])[] = [
+  [
+    '页首画面里的剧透图没有挡住摘录',
+    'nosnippet:content',
+    edit(BOSSES, 'class="cast-spoiler" data-nosnippet', 'class="cast-spoiler"'),
+  ],
   [
     'bingbot 的 noindex',
     'robots-absent:other-crawler',

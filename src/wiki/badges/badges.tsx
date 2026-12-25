@@ -50,10 +50,17 @@ function paren(ctx: PageInfo, value: JSX.Element): JSX.Element {
   );
 }
 
+// 分级的徽章（BOSS_SLAIN_1 到 4）和“用全部职业”的那几个（BOSS_SLAIN_1_ALL_CLASSES）图案相同，只差边上的标记。
+const kindOf = (badge: Badge): string => badge.replace(/(_\d+)?(_ALL_(SUB)?CLASSES)?$/, '');
+
 // 图和游戏里的名字做成带锚点的小标题，按名字能搜到。
 function BadgeTitle(props: { badge: Badge }) {
+  const anchor = anchorFor(props.badge);
+  const page = usePage();
+  const picture = badgeSprite(Badge.image(props.badge));
+  page.stand(anchor, picture, kindOf(props.badge));
   return (
-    <Heading anchor={anchorFor(props.badge)} depth={1}>
+    <Heading anchor={anchor} depth={1}>
       <BadgeIcon badge={props.badge} /> {Badge.description(props.badge)}
     </Heading>
   );

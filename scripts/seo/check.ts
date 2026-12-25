@@ -319,7 +319,11 @@ function checkHidden(page: Page, report: Report): void {
     report('nosnippet', condition, page.file, '含剧透的内容要在 data-nosnippet 里面');
   };
   if (contents.length !== 1) wrong('contents');
-  if (!contents.every(hidden)) wrong('content');
+  // 页首画面里的图带着条目的名字。
+  const pictures = document.elements.filter(
+    (one) => one.attributes.get('class') === 'cast-spoiler',
+  );
+  if (![...contents, ...pictures].every(hidden)) wrong('content');
   if (!named(document, 'section').every(hidden)) wrong('section');
 }
 
