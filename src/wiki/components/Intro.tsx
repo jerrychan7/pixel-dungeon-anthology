@@ -15,7 +15,7 @@ export function Description(props: { children: JSX.Element }) {
 }
 
 // 一节开头的图。标题已经写着名字，读屏器跳过它。
-function Picture(props: { of: SpriteRef }) {
+function Picture(props: { of: SpriteRef; planks?: boolean }) {
   const anchor = useSectionAnchor();
   if (anchor !== undefined) {
     const page = usePage();
@@ -23,18 +23,21 @@ function Picture(props: { of: SpriteRef }) {
     page.stand(anchor, props.of);
   }
   return (
-    <span class="slot">
+    <span class={props.planks === true ? 'slot planks' : 'slot'}>
       <Sprite of={props.of} />
     </span>
   );
 }
 
-/** 图和说明，写在一节的最前面。没有图时不给 picture，没有说明时不写内容。 */
-export function Intro(props: { picture?: SpriteRef; children?: JSX.Element }) {
+/**
+ * 图和说明，写在一节的最前面。没有图时不给 picture，没有说明时不写内容。东西摆在木地板上时给 planks，
+ * 走进地牢外观里图后面的石砖换成木板。
+ */
+export function Intro(props: { picture?: SpriteRef; planks?: boolean; children?: JSX.Element }) {
   const text = props.children;
   return (
     <>
-      {props.picture !== undefined && <Picture of={props.picture} />}
+      {props.picture !== undefined && <Picture of={props.picture} planks={props.planks} />}
       {text !== undefined && <Description>{text}</Description>}
     </>
   );

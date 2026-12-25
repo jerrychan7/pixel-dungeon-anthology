@@ -58,6 +58,8 @@ export interface SpriteRef {
   readonly y: number;
   readonly width: number;
   readonly height: number;
+  /** 垫在下面的一块，大小相同：图上有透明的地方要露出别的图时写，例如炼金釜里的水。 */
+  readonly under?: SpriteRef;
 }
 
 /** 占位符的值：一个数、一个范围，或者一个条目（显示成链接）。 */

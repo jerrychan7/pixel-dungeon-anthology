@@ -5,8 +5,8 @@ import { Terrain } from '@logic/levels/Terrain';
 import { mobPicture, Sprite } from '../components/Sprite';
 import { anchorOf } from '../core/anchors';
 import { usePage } from '../core/page-context';
-import { itemSprite } from '../core/png';
-import type { EntryId, SpriteRef } from '../core/types';
+import { itemSprite, standingHero } from '../core/png';
+import type { EntryId } from '../core/types';
 
 /** 一格图块：[地形编号, 第几列, 第几行]。第 0 行是贴着地板的那排墙，窄屏上放不下的列被裁掉。 */
 type Tile = readonly [terrain: number, column: number, row: number];
@@ -142,7 +142,6 @@ export const VIEWS: Readonly<Record<string, View>> = {
   },
 };
 
-const HERO: SpriteRef = { sheet: 'warrior.png', x: 0, y: 15, width: 12, height: 15 };
 const SCALE = 3;
 
 /** 图里的名字正文都写着，所以键盘和读屏软件不走这些图。 */
@@ -165,7 +164,7 @@ export function Vista(props: { view: View }) {
           </span>
         ))}
       </div>
-      {fight && <Sprite of={HERO} scale={SCALE} />}
+      {fight && <Sprite of={standingHero()} scale={SCALE} />}
       {standing.map((id) => {
         const { page, anchor } = anchorOf(id);
         const base = under[id];

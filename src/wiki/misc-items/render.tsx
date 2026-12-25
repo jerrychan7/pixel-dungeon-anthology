@@ -2,14 +2,16 @@
 
 import { Hunger } from '@logic/actors/buffs/Hunger';
 import { t as levelText } from '@logic/levels/i18n';
+import { Intro } from '../components/Intro';
 import { EntryLink } from '../components/links';
 import { EntryLinks } from '../components/List';
 import { percent, wholePercent } from '../components/numbers';
-import { Heading, Rules } from '../components/sections';
+import { Heading, Rules, Section } from '../components/sections';
 import { must } from '../core/must';
 import { anchorOf } from '../core/anchors';
 import { usePage } from '../core/page-context';
 import type { PageId } from '../core/pages';
+import { alchemyPot } from '../core/png';
 import { IDS } from './collect';
 import { pickupFloors } from './found';
 import { type Data, ItemEntry } from './ItemEntry';
@@ -133,8 +135,12 @@ export function ItemsPage(props: { page: PageId; data: Data }) {
       {onPage.filter((id) => !isSeed(id)).map(section)}
       <Heading>{ctx.text('seeds.title')}</Heading>
       {onPage.filter(isSeed).map(section)}
-      <Heading anchor="alchemy-pot">{levelText('Level.alchemyName')}</Heading>
-      <p>{ctx.text('seeds.alchemy', { ...names(), random: percent(data.plants.randomPotion) })}</p>
+      <Section anchor="alchemy-pot" title={levelText('Level.alchemyName')}>
+        <Intro picture={alchemyPot()} planks />
+        <p>
+          {ctx.text('seeds.alchemy', { ...names(), random: percent(data.plants.randomPotion) })}
+        </p>
+      </Section>
     </>
   );
 }

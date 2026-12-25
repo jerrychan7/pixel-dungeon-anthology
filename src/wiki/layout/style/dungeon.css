@@ -182,6 +182,14 @@
       image-rendering: pixelated;
       mask-image: linear-gradient(#000 25%, #0000);
     }
+    /* 图里带着一圈木地板，和周围的地板一起变淡，不然那一圈比周围亮。从中间偏下开始，图只淡一点底边。 */
+    section > .planks {
+      --floor: var(--planks);
+      mask-image: linear-gradient(#000 55%, #0000);
+    }
+    section > .planks::before {
+      mask-image: none;
+    }
     .facts th {
       font-size: 0.875rem;
     }
@@ -314,7 +322,11 @@
       section > .slot::before {
         background-size: 48px;
       }
-      section > .slot > .sprite {
+      /* 和放大以后的图一样大，图里那圈木头才接得上。 */
+      section > .planks::before {
+        background-size: 64px;
+      }
+      section > .slot > * {
         scale: 2;
       }
       section > .slot ~ .facts {

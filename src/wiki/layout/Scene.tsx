@@ -6,7 +6,7 @@ import { Sprite } from '../components/Sprite';
 import { must } from '../core/must';
 import { type PageInfo, usePage } from '../core/page-context';
 import type { PageId } from '../core/pages';
-import { tileSprite } from '../core/png';
+import { standingHero, tileSprite } from '../core/png';
 import type { SpriteRef } from '../core/types';
 import type { ShellInput } from '../core/shell';
 
@@ -49,7 +49,7 @@ const HEROES: readonly Standing[] = (
     ['ranger.png', 'huntress', HeroClass.HUNTRESS],
   ] as const
 ).map(([sheet, anchor, cl]) => ({
-  picture: { sheet, x: 0, y: 15, width: 12, height: 15 },
+  picture: standingHero(sheet),
   entry: { page: 'heroes', anchor },
   name: () => capitalizeShown(HeroClass.title(cl)),
 }));

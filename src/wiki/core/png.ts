@@ -3,6 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { HeroClass } from '@logic/actors/hero/HeroClass';
+import { Terrain } from '@logic/levels/Terrain';
 import { parseFrames, SPRITE_SPECS } from '@render/sprites/mob-specs';
 import type { SpriteRef } from './types';
 
@@ -34,6 +35,19 @@ export function itemSprite(image: number, sheet = 'items.png'): SpriteRef {
 /** 第一个区域的地形图里的第几格。 */
 export function tileSprite(index: number): SpriteRef {
   return itemSprite(index, 'tiles0.png');
+}
+
+/** 穿布甲的英雄在地牢里站着的第一帧。sheet 是那个职业的图。 */
+export function standingHero(sheet = 'warrior.png'): SpriteRef {
+  return { sheet, x: 0, y: 15, width: 12, height: 15 };
+}
+
+/** 炼金釜。地形图里那一格盛水的地方是透明的，下面垫着水面。 */
+export function alchemyPot(): SpriteRef {
+  return {
+    ...tileSprite(Terrain.ALCHEMY),
+    under: { sheet: 'water0.png', x: 0, y: 0, width: ITEM_SIZE, height: ITEM_SIZE },
+  };
 }
 
 /** 徽章图，image 是 Badge.image() 的值。 */

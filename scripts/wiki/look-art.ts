@@ -32,6 +32,8 @@ export const PIECES: Readonly<Record<string, Piece>> = {
   scroll: square('chrome.png', 33, 33, 30),
   'arcs-front': square('arcs2.png', 0, 0, 64),
   'arcs-back': square('arcs1.png', 0, 0, 32),
+  // 实验室、图书馆这些房间的木地板，第 14 格。
+  planks: square('tiles0.png', 224, 0, 16),
   ...Object.fromEntries(
     [0, 1, 2, 3, 4].flatMap((region) => [
       [`floor-${region}`, square(`tiles${region}.png`, 16, 0, 16)],

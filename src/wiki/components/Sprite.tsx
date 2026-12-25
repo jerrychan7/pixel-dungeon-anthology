@@ -8,6 +8,15 @@ import type { EntryId, SpriteRef } from '../core/types';
 /** 从整张图里切出一块显示，按整数倍放大，默认两倍。没有名字的图只是装饰，读屏器跳过。 */
 export function Sprite(props: { of: SpriteRef; name?: string; scale?: number }) {
   const { atlas, atlasUrl } = usePage();
+  const { under, ...top } = props.of;
+  if (under !== undefined) {
+    return (
+      <span class="layers">
+        <Sprite of={under} scale={props.scale} />
+        <Sprite of={top} name={props.name} scale={props.scale} />
+      </span>
+    );
+  }
   const { sheet, width, height } = props.of;
   const [x, y] = spriteCorner(atlas, props.of);
   const scale = props.scale ?? 2;
