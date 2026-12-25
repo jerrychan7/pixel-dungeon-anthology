@@ -49,8 +49,8 @@ export const draft = {
     'zh-Hans': '怪物',
   },
   startCount: {
-    en: 'Monsters: {count}',
-    'zh-Hans': '怪物数：{count}',
+    en: 'Monsters',
+    'zh-Hans': '怪物数',
     rules: {
       files: ['logic/levels/Level.ts', 'logic/levels/RegularLevel.ts'],
       digest: '0f7cf4b42a24',
@@ -103,8 +103,8 @@ export const draft = {
       '除第一层和首领层外，下面每种特殊地形各有 {chance} 的概率（首领层的前一层不会是深渊层；第 {depth} 层只有深渊层起作用）：',
   },
   view: {
-    en: 'View: {cells} tiles.',
-    'zh-Hans': '视野：{cells} 格。',
+    en: 'View',
+    'zh-Hans': '视野',
     rules: {
       files: [
         'logic/levels/CavesLevel.ts',
@@ -113,6 +113,10 @@ export const draft = {
       ],
       digest: 'e5bb1eaf0953',
     },
+  },
+  viewCells: {
+    en: { one: '{n} tile', other: '{n} tiles' },
+    'zh-Hans': '{n} 格',
   },
   sale: {
     en: 'On sale',

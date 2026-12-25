@@ -6,7 +6,7 @@ import { EntryLink } from '../components/links';
 import { EntryLinks, marksOf, Names } from '../components/List';
 import { ltr, percent, percentRange, range, span } from '../components/numbers';
 import { Entry, Heading, Rules } from '../components/sections';
-import { Table } from '../components/Table';
+import { Facts, Table } from '../components/Table';
 import { must } from '../core/must';
 import { ANCHORS } from '../core/anchors';
 import { pickupChance } from '../core/found';
@@ -190,8 +190,16 @@ function FloorBody(props: { data: Data; depth: number }) {
   const sure = ctx.shared.found
     .filter((one) => one.depth === depth && pickupChance(one) === 1)
     .filter((one) => one.item === 'items.Torch' || one.item === 'items.Amulet');
+  const facts: [JSX.Element, JSX.Element][] = [];
+  if (floor.mobCount !== null) {
+    facts.push([ctx.text('startCount'), span(floor.mobCount)]);
+  }
+  if (floor.viewDistance < 8) {
+    facts.push([ctx.text('view'), ctx.text('viewCells', { n: floor.viewDistance })]);
+  }
   return (
     <>
+      {facts.length > 0 && <Facts rows={facts} />}
       {floor.boss !== null && (
         <p>{ctx.text('bossFloor', { boss: <EntryLink id={floor.boss} /> })}</p>
       )}
@@ -208,14 +216,12 @@ function FloorBody(props: { data: Data; depth: number }) {
       )}
       {depth === 26 && <p>{ctx.text('lastFloor')}</p>}
       <Monsters floor={floor} />
-      {floor.mobCount !== null && <p>{ctx.text('startCount', { count: span(floor.mobCount) })}</p>}
       {sure.length > 0 && (
         <p>
           {ctx.text('always')} <EntryLinks ids={sure.map((one) => one.item)} />
         </p>
       )}
       {depth === 5 && <RatKing />}
-      {floor.viewDistance < 8 && <p>{ctx.text('view', { cells: floor.viewDistance })}</p>}
       <ShopTable data={data} depth={depth} />
     </>
   );
