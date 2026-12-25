@@ -6,13 +6,13 @@ import { EntryLink } from '../components/links';
 import { EntryLinks } from '../components/List';
 import { percent } from '../components/numbers';
 import { Entry, Heading, Rules } from '../components/sections';
-import { Table } from '../components/Table';
+import { Facts, Table } from '../components/Table';
 import { must } from '../core/must';
 import { usePage } from '../core/page-context';
 import type { EntryId, SpriteRef } from '../core/types';
 import { EndsEarly, Sources } from './causes';
 import type { BUFF_IDS } from './collect';
-import { type Data, DETAILS } from './details';
+import { type Data, DETAILS, FACTS } from './details';
 import { type AttachSite, attachSites } from './sources';
 
 const ICON = 16;
@@ -68,9 +68,11 @@ function Status(props: { data: Data; id: EntryId; sites: readonly AttachSite[] }
   const ctx = usePage();
   const { data, id } = props;
   const immune = data.buffs[id]?.immune ?? [];
+  const facts = FACTS[id]?.(data, ctx) ?? [];
   return (
     <Entry id={id}>
       <Intro picture={statusIcon(must(data.iconOf[id]))} />
+      {facts.length > 0 && <Facts rows={facts} />}
       {!DETAILS_SAY_IT.has(id) && <p>{ctx.text(aboutKey(id))}</p>}
       {DETAILS[id]?.(data, ctx)}
       <EndsEarly id={id} data={data} />

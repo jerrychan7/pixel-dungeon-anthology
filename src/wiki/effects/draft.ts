@@ -195,9 +195,14 @@ export const draft = {
     rules: { files: ['logic/actors/buffs/Bleeding.ts'], digest: '3cf7a990fc68' },
   },
   'does.burning': {
-    en: '{damage} damage per turn for up to {turns} turns. It can destroy an unequipped scroll, or cook mystery meat, and sets flammable ground on fire. The more health you have lost, the more likely it goes out early; at full health it never does.',
+    en: 'It can destroy an unequipped scroll, or cook mystery meat, and sets flammable ground on fire. The more health you have lost, the more likely it goes out early; at full health it never does.',
     'zh-Hans':
-      '每回合 {damage} 点伤害，最长 {turns} 回合。可能烧掉背包里的卷轴、把神秘的肉烤熟，并点燃脚下可燃的地面。生命损失越多越可能提前熄灭，满血时不会。',
+      '可能烧掉背包里的卷轴、把神秘的肉烤熟，并点燃脚下可燃的地面。生命损失越多越可能提前熄灭，满血时不会。',
+    rules: { files: ['logic/actors/buffs/Burning.ts'], digest: '16a48a47b4f8' },
+  },
+  'value.upTo': {
+    en: 'up to {turns}',
+    'zh-Hans': '最长 {turns}',
     rules: { files: ['logic/actors/buffs/Burning.ts'], digest: '16a48a47b4f8' },
   },
   'does.charm': {
@@ -221,22 +226,26 @@ export const draft = {
     },
   },
   'does.cripple': {
-    en: 'Movement speed is {speed} of normal. Attacking is not affected.',
-    'zh-Hans': '移动速度是平时的 {speed}，攻击不受影响。',
+    en: 'Attacking is not affected.',
+    'zh-Hans': '攻击不受影响。',
+    rules: { files: ['logic/actors/Char.ts', 'logic/actors/mobs/Mob.ts'], digest: '73b63446c121' },
+  },
+  'value.ofNormal': {
+    en: '{speed} of normal',
+    'zh-Hans': '平时的 {speed}',
     rules: { files: ['logic/actors/Char.ts', 'logic/actors/mobs/Mob.ts'], digest: '73b63446c121' },
   },
   'does.disguise': {
-    en: 'Lasts {turns} turns. Drinking from the {well} again adds {again} turns and changes to another costume, never your own class.',
-    'zh-Hans':
-      '持续 {turns} 回合。再喝一次{well}会再加 {again} 回合，并换一身装扮，但不会是自己的职业。',
+    en: 'Drinking from the {well} again adds {again} turns and changes to another costume, never your own class.',
+    'zh-Hans': '再喝一次{well}会再加 {again} 回合，并换一身装扮，但不会是自己的职业。',
     rules: {
       files: ['logic/actors/buffs/Disguise.ts', 'logic/actors/blobs/WaterOfTransmutation.ts'],
       digest: '848ee7233741',
     },
   },
   'does.fury': {
-    en: 'At or below {health} health, damage is multiplied by {damage}.',
-    'zh-Hans': '生命不高于 {health} 时，伤害乘以 {damage}。',
+    en: 'It applies while health is at or below {health}.',
+    'zh-Hans': '生命不高于 {health} 时处于这个状态。',
     rules: {
       files: ['logic/actors/buffs/Fury.ts', 'logic/actors/hero/Hero.ts'],
       digest: '3f8d945ae068',
@@ -259,15 +268,10 @@ export const draft = {
       digest: 'dd99ba8eed43',
     },
   },
-  'does.light': {
-    en: 'View distance is at least {distance} cells.',
-    'zh-Hans': '视野半径至少为 {distance} 格。',
+  'value.atLeast': {
+    en: 'at least {distance} cells',
+    'zh-Hans': '至少 {distance} 格',
     rules: { files: ['logic/actors/buffs/Light.ts'], digest: '0f5fa02ff9f7' },
-  },
-  'does.ooze': {
-    en: '{damage} damage per turn.',
-    'zh-Hans': '每回合 {damage} 点伤害。',
-    rules: { files: ['logic/actors/buffs/Ooze.ts'], digest: 'ca192a955152' },
   },
   'does.paralysis': {
     en: 'While paralysed or frozen, your evasion is {evasion} of normal; a paralysed monster cannot dodge at all. Damage may end paralysis: the larger it is compared with your health, the likelier.',
@@ -318,8 +322,8 @@ export const draft = {
     },
   },
   'does.weakness': {
-    en: 'Strength is {strength} lower, and all wands are emptied when it starts.',
-    'zh-Hans': '力量降低 {strength}，陷入时所有法杖的充能清零。',
+    en: 'All wands are emptied when it starts.',
+    'zh-Hans': '陷入时所有法杖的充能清零。',
     rules: {
       files: ['logic/actors/buffs/Weakness.ts', 'logic/actors/hero/Hero.ts'],
       digest: '1ef4c084999c',
@@ -338,9 +342,9 @@ export const draft = {
       digest: 'a01167dfce1e',
     },
   },
-  'does.herbalHealing': {
-    en: 'Restores {share} of maximum health every {turns} turns.',
-    'zh-Hans': '每 {turns} 回合恢复生命上限的 {share}。',
+  'value.ofMaximum': {
+    en: '{share} of maximum health',
+    'zh-Hans': '生命上限的 {share}',
     rules: { files: ['logic/plants/Sungrass.ts'], digest: '590619c0b313' },
   },
   'does.herbalArmor': {
@@ -352,8 +356,8 @@ export const draft = {
     },
   },
   'does.deferred': {
-    en: '{damage} damage per turn until all of it has been paid. New deferred damage is added on.',
-    'zh-Hans': '每回合结算 {damage} 点伤害，直到扣完。新拖延的伤害会累加上去。',
+    en: 'It goes on until all the deferred damage has been paid. New deferred damage is added on.',
+    'zh-Hans': '一直结算到拖延的伤害扣完。新拖延的伤害会累加上去。',
     rules: { files: ['logic/items/armor/glyphs/Viscosity.ts'], digest: '138ccd906665' },
   },
   'ends.reload': {
@@ -580,4 +584,24 @@ export const draft = {
   'hunger.more': { en: 'More on this page: {page}', 'zh-Hans': '详见{page}。' },
   'head.food': { en: 'Food', 'zh-Hans': '吃什么' },
   'head.restores': { en: 'Hunger put off by', 'zh-Hans': '饥饿推迟' },
+  'fact.damagePerTurn': {
+    en: 'Damage per turn',
+    'zh-Hans': '每回合伤害',
+  },
+  'fact.speed': {
+    en: 'Movement speed',
+    'zh-Hans': '移动速度',
+  },
+  'fact.view': {
+    en: 'View distance',
+    'zh-Hans': '视野半径',
+  },
+  'fact.strength': {
+    en: 'Strength',
+    'zh-Hans': '力量',
+  },
+  'fact.restores': {
+    en: 'Health restored each time',
+    'zh-Hans': '每次恢复生命',
+  },
 } satisfies Draft;

@@ -4,7 +4,7 @@ import { JournalFeature } from '@logic/Journal';
 import type { JSX } from '@solidjs/web';
 import { EntryLink, PageLink } from '../components/links';
 import { EntryLinks } from '../components/List';
-import { ltr, percent, range, span, Turns } from '../components/numbers';
+import { ltr, percent, range, signed, span, times, Turns } from '../components/numbers';
 import { Table } from '../components/Table';
 import { must } from '../core/must';
 import type { PageInfo, TextValues } from '../core/page-context';
@@ -27,13 +27,51 @@ function foodName(id: EntryId): JSX.Element {
   );
 }
 
-/** 每个状态自己的数值。没有数值可说的状态只有那一句说明。 */
+/** 每个状态自己的句子和表。一两个固定的数写在 FACTS。 */
 type Detail = (data: Data, ctx: PageInfo) => JSX.Element;
 
 // 草稿里的一句，单独成段。
 const sentence = (ctx: PageInfo, key: string, params?: TextValues): JSX.Element => (
   <p>{ctx.text(key, params)}</p>
 );
+
+/** 一个状态的一两个固定的数，写成名称和值。 */
+type Fact = (data: Data, ctx: PageInfo) => [name: JSX.Element, value: JSX.Element][];
+
+const damagePerTurn = (ctx: PageInfo, damage: JSX.Element): [JSX.Element, JSX.Element] => [
+  ctx.text('fact.damagePerTurn'),
+  damage,
+];
+
+export const FACTS: Readonly<Record<string, Fact>> = {
+  'actors.buffs.Burning': (data, ctx) => {
+    const { damage } = must(data.burning.atHealth[0]);
+    return [
+      damagePerTurn(ctx, range(damage.min, damage.max)),
+      [ctx.common('duration'), ctx.text('value.upTo', { turns: turns(data.burning.turns) })],
+    ];
+  },
+  'actors.buffs.Cripple': (data, ctx) => [
+    [ctx.text('fact.speed'), ctx.text('value.ofNormal', { speed: percent(data.cripple) })],
+  ],
+  'actors.buffs.Disguise': (data, ctx) => [[ctx.common('duration'), turns(data.disguise.turns)]],
+  'actors.buffs.Fury': (data, ctx) => [[ctx.common('damage'), times(data.fury.damage)]],
+  'actors.buffs.Light': (data, ctx) => [
+    [ctx.text('fact.view'), ctx.text('value.atLeast', { distance: ltr(data.light) })],
+  ],
+  'actors.buffs.Ooze': (data, ctx) => [damagePerTurn(ctx, ltr(data.ooze.damage))],
+  'actors.buffs.Weakness': (data, ctx) => [[ctx.text('fact.strength'), signed(-data.weakness)]],
+  'plants.Sungrass.Health': (data, ctx) => [
+    [
+      ctx.text('fact.restores'),
+      ctx.text('value.ofMaximum', { share: percent(data.herbalHealing.share) }),
+    ],
+    [ctx.text('head.every'), turns(data.herbalHealing.every)],
+  ],
+  'items.armor.glyphs.Viscosity.DeferedDamage': (data, ctx) => [
+    damagePerTurn(ctx, ltr(data.deferred.damage)),
+  ],
+};
 
 export const DETAILS: Readonly<Record<string, Detail>> = {
   'actors.buffs.Amok': (_, ctx) =>
@@ -59,12 +97,8 @@ export const DETAILS: Readonly<Record<string, Detail>> = {
     />,
   ],
   'actors.buffs.Burning': (data, ctx) => {
-    const { damage } = must(data.burning.atHealth[0]);
     return [
-      sentence(ctx, 'does.burning', {
-        damage: range(damage.min, damage.max),
-        turns: ltr(data.burning.turns),
-      }),
+      sentence(ctx, 'does.burning'),
       <Table
         head={[ctx.text('head.healthLeft'), ctx.text('head.goesOut')]}
         rows={data.burning.atHealth.map((row) => [percent(row.health), percent(row.goesOut)])}
@@ -75,19 +109,14 @@ export const DETAILS: Readonly<Record<string, Detail>> = {
     sentence(ctx, 'does.charm', { glyph: <EntryLink id="items.armor.glyphs.Affection" /> }),
   'actors.buffs.Combo': (_, ctx) =>
     sentence(ctx, 'does.combo', { page: <PageLink page="mechanics/combat" /> }),
-  'actors.buffs.Cripple': (data, ctx) =>
-    sentence(ctx, 'does.cripple', { speed: percent(data.cripple) }),
+  'actors.buffs.Cripple': (_, ctx) => sentence(ctx, 'does.cripple'),
   'actors.buffs.Disguise': (data, ctx) =>
     sentence(ctx, 'does.disguise', {
-      turns: ltr(data.disguise.turns),
       again: ltr(data.disguise.again),
       well: JournalFeature.desc(JournalFeature.WELL_OF_TRANSMUTATION),
     }),
   'actors.buffs.Fury': (data, ctx) =>
-    sentence(ctx, 'does.fury', {
-      health: percent(data.fury.health),
-      damage: ltr(data.fury.damage),
-    }),
+    sentence(ctx, 'does.fury', { health: percent(data.fury.health) }),
   'actors.buffs.GasesImmunity': (data, ctx) =>
     sentence(ctx, 'does.gases', { list: <EntryLinks ids={data.gases} traditional /> }),
   'actors.buffs.Hunger': (data, ctx) => [
@@ -119,8 +148,6 @@ export const DETAILS: Readonly<Record<string, Detail>> = {
     />,
     <p>{ctx.text('hunger.more', { page: <PageLink page="mechanics/hunger" /> })}</p>,
   ],
-  'actors.buffs.Light': (data, ctx) => sentence(ctx, 'does.light', { distance: ltr(data.light) }),
-  'actors.buffs.Ooze': (data, ctx) => sentence(ctx, 'does.ooze', { damage: ltr(data.ooze.damage) }),
   'actors.buffs.Paralysis': (data, ctx) => [
     sentence(ctx, 'does.paralysis', { evasion: percent(data.paralysis.evasion) }),
     <Table
@@ -153,16 +180,9 @@ export const DETAILS: Readonly<Record<string, Detail>> = {
   'actors.buffs.SnipersMark': (data, ctx) =>
     sentence(ctx, 'does.sniper', { time: percent(data.sniper.time) }),
   'actors.buffs.Terror': (data, ctx) => sentence(ctx, 'does.terror', { turns: ltr(data.terror) }),
-  'actors.buffs.Weakness': (data, ctx) =>
-    sentence(ctx, 'does.weakness', { strength: ltr(data.weakness) }),
+  'actors.buffs.Weakness': (_, ctx) => sentence(ctx, 'does.weakness'),
   'actors.blobs.SacrificialFire.Marked': (data, ctx) => sentence(ctx, 'does.marked'),
-  'plants.Sungrass.Health': (data, ctx) =>
-    sentence(ctx, 'does.herbalHealing', {
-      share: percent(data.herbalHealing.share),
-      turns: ltr(data.herbalHealing.every),
-    }),
   'plants.Earthroot.Armor': (data, ctx) =>
     sentence(ctx, 'does.herbalArmor', { share: percent(data.herbalArmor.share) }),
-  'items.armor.glyphs.Viscosity.DeferedDamage': (data, ctx) =>
-    sentence(ctx, 'does.deferred', { damage: ltr(data.deferred.damage) }),
+  'items.armor.glyphs.Viscosity.DeferedDamage': (_, ctx) => sentence(ctx, 'does.deferred'),
 };
