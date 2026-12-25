@@ -3,7 +3,7 @@ import { setLanguage } from '@shared/i18n';
 import { anchorOf, contentsOf, createContext } from '../core/context';
 import { plainText, trustedHtml } from '../core/html';
 import { openScene } from '../core/scene';
-import { testCategory } from '../core/testing';
+import { TEST_ATLAS, testCategory } from '../core/testing';
 import { collect } from './collect';
 import { equipment } from '.';
 import { MELEE_IDS, MISSILE_IDS } from './collect';
@@ -62,6 +62,7 @@ describe('武器页的总表', () => {
     shared: { drops: [], found: [], foundRuns: 0, buffSources: [] },
     category: 'equipment',
     drafts: new Map([['equipment', draft]]),
+    atlas: TEST_ATLAS,
   });
   const html = String(render('weapons', data, ctx));
   const [top = ''] = /<details class="overview"[\s\S]*?<\/details>/.exec(html) ?? [];

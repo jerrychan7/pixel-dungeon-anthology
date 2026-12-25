@@ -9,7 +9,8 @@ import { CATEGORIES } from './categories';
 import type { Category, Collected } from './category';
 import { toHtml } from './html';
 import { rulesProblems } from './markdown';
-import { anchorOf, createContext } from './context';
+import { anchorOf, createContext, type SpriteAtlas } from './context';
+import { ASSETS, sheetSize } from './png';
 import { draftProblems } from './draft-format';
 import { pageLanguage } from './pages';
 import { siteProblems, sitesFor } from './scan';
@@ -19,6 +20,20 @@ import { stableText } from './stable';
 import type { SharedData } from './types';
 
 const NO_SHARED: SharedData = { drops: [], found: [], foundRuns: 0, buffSources: [] };
+
+// 假的大图：原版的图从上到下排，左边空出几个像素，横、纵坐标都不是 0，页面漏加原图的位置时看得出来。
+function makeTestAtlas(): SpriteAtlas {
+  const images: Record<string, readonly [number, number, number, number]> = {};
+  let [x, y, widest] = [7, 5, 0];
+  for (const name of readdirSync(ASSETS).filter((file) => file.endsWith('.png'))) {
+    const { width, height } = sheetSize(name);
+    images[name] = [x, y, width, height];
+    [y, widest] = [y + height, Math.max(widest, width)];
+  }
+  return { path: 'original-assets/atlas-test.webp', width: x + widest, height: y, images };
+}
+
+export const TEST_ATLAS: SpriteAtlas = makeTestAtlas();
 
 /** 分类存下的取数结果。 */
 export function dataFile(category: Category): string {
@@ -81,6 +96,7 @@ export function testCategory(category: Category): void {
           shared: { ...NO_SHARED, ...collected.shared },
           category: category.name,
           drafts,
+          atlas: TEST_ATLAS,
         });
         const html = String(collected.render(page, ctx));
         return Object.keys(ANCHORS)

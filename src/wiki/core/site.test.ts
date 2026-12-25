@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { generateSite, headingTexts, type SiteOptions, styleProblems } from './site';
-import { storedCollect } from './testing';
+import { storedCollect, TEST_ATLAS } from './testing';
 
 const siteUrl = 'https://example.test/sub/';
 
 describe('generateSite', () => {
   // 不现取数：取数快慢和这里查的东西无关。
-  const generate = (options: Omit<SiteOptions, 'siteUrl' | 'collect'>) =>
-    generateSite({ ...options, siteUrl, collect: storedCollect });
+  const generate = (options: Omit<SiteOptions, 'siteUrl' | 'collect' | 'atlas'>) =>
+    generateSite({ ...options, siteUrl, atlas: TEST_ATLAS, collect: storedCollect });
   const site = generate({ languages: [{ code: 'en' }, { code: 'ja' }] });
   const page = (path: string) => site.pages.find((one) => one.path === path);
 
@@ -38,10 +38,8 @@ describe('generateSite', () => {
     expect(one.pages.find((p) => p.path.includes('example'))?.headings).toContain(
       'Wand of Lightning',
     );
-    expect([...one.sheets].toSorted((a, b) => a.localeCompare(b, 'en'))).toEqual([
-      'items.png',
-      'statue.png',
-    ]);
+    const sheets = [...html.matchAll(/data-sheet="([^"]*)"/g)].map((match) => match[1]);
+    expect(new Set(sheets)).toEqual(new Set(['items.png', 'statue.png']));
   });
 
   it('不认识的分类名抛错', () => {

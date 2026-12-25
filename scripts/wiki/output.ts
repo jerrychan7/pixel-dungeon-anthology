@@ -1,9 +1,8 @@
-// 打包时 wiki 的全部文件：页面、样式表、搜索数据、图片和标题字体。除页面外文件名都带内容哈希，
-// 页面和样式表里的地址跟着改。浏览器脚本由打包工具生成，这里只要它最后的路径。新写的。
+// 打包时 wiki 的全部文件：页面、样式表、搜索数据和标题字体。除页面外文件名都带内容哈希，
+// 页面和样式表里的地址跟着改。浏览器脚本由打包工具生成，这里只要它最后的路径。页面里的图用游戏的大图，
+// 这里不写图片。新写的。
 
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { SITE_URL } from '../../src/shared/project-url.ts';
 import type { SiteOptions } from '../../src/wiki/core/site.ts';
 import { buildHeadingFont } from './fonts.ts';
@@ -16,7 +15,7 @@ export interface WikiOutput {
   readonly problems: readonly string[];
 }
 
-/** assets/wiki-items.png → assets/wiki-items.0123456789.png */
+/** assets/wiki-style.css → assets/wiki-style.0123456789.css */
 function hashed(path: string, content: string | Buffer): string {
   const hash = createHash('sha256').update(content).digest('hex').slice(0, 10);
   return path.replace(/(?=\.[a-z0-9]+$)/, `.${hash}`);
@@ -52,14 +51,16 @@ export interface OutputOptions {
   readonly languages: readonly WikiLanguage[];
   /** 浏览器脚本打包后的路径，从站点根算。 */
   readonly script: string;
+  readonly atlas: SiteOptions['atlas'];
   readonly collect?: SiteOptions['collect'];
 }
 
 export async function wikiOutput(options: OutputOptions): Promise<WikiOutput> {
-  const { root, site: module, languages, script, collect } = options;
+  const { root, site: module, languages, script, atlas, collect } = options;
   const site = module.generateSite({
     languages,
     siteUrl: SITE_URL,
+    atlas,
     ...(collect === undefined ? {} : { collect }),
   });
   const files = new Map<string, string | Buffer>();
@@ -71,9 +72,6 @@ export async function wikiOutput(options: OutputOptions): Promise<WikiOutput> {
     return name;
   };
 
-  for (const sheet of site.sheets) {
-    put(module.sheetPath(sheet), readFileSync(join(root, 'assets/original/pixel-dungeon', sheet)));
-  }
   for (const [path, text] of site.files) {
     if (path !== module.STYLESHEET) {
       put(path, text);

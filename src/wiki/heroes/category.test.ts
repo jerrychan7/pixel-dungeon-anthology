@@ -28,7 +28,7 @@ import { createContext } from '../core/context';
 import { cellAt, putTarget } from '../core/measure';
 import { seededRandom, withRandom } from '../core/random';
 import { openScene, place, settle } from '../core/scene';
-import { storedCollect, testCategory } from '../core/testing';
+import { storedCollect, TEST_ATLAS, testCategory } from '../core/testing';
 import { collect } from './collect';
 import { heroes } from '.';
 import { WAYS } from './render';
@@ -81,6 +81,7 @@ describe('页面', () => {
       shared: { drops: [], found: [], foundRuns: 0, buffSources: [] },
       category: 'heroes',
       drafts: new Map([['heroes', heroes.draft]]),
+      atlas: TEST_ATLAS,
     });
     const html = String(storedCollect(heroes).render('heroes', ctx));
     expect([...html.matchAll(/<h[2-5] id="([^"]+)"/g)].map((match) => match[1])).toEqual([

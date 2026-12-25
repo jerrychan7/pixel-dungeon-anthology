@@ -4,10 +4,10 @@ import { LANGUAGE_CODES, type LanguageCode } from '@shared/languages';
 import { type Messages, setLanguage } from '@shared/i18n';
 import { pixelLanguage } from '@shared/pixel-font';
 import { SOURCE_URL } from '@shared/project-url';
-import { renderDirectory, renderPage, STYLE_IMAGES, stylesheet } from '../layout/shell';
+import { renderDirectory, renderPage, stylesheet } from '../layout/shell';
 import { CATEGORIES } from './categories';
 import type { Category, Collected } from './category';
-import { type ContentsItem, contentsOf, createContext, sheetPath } from './context';
+import { type ContentsItem, contentsOf, createContext, type SpriteAtlas } from './context';
 import { englishGrammar } from './english';
 import { emphasize, plainText, trustedHtml } from './html';
 import { common } from './draft';
@@ -30,7 +30,7 @@ import { openScene } from './scene';
 import type { CategoryName, SharedData } from './types';
 
 export { digestOf } from './draft-format';
-export { sheetPath } from './context';
+export type { SpriteAtlas } from './context';
 export { headingFont, stylesheet };
 
 export const STYLESHEET = 'assets/wiki-style.css';
@@ -45,6 +45,8 @@ export interface SiteOptions {
   readonly categories?: readonly string[];
   /** 站点的正式网址，以 / 结尾。hreflang 和 canonical 要写完整地址。 */
   readonly siteUrl: string;
+  /** 页面里的图从哪张大图上切。 */
+  readonly atlas: SpriteAtlas;
   /** 怎样得到一个分类的取数结果；不给时现取。测试用存下的结果。 */
   readonly collect?: (category: Category) => Collected;
 }
@@ -62,8 +64,6 @@ export interface Site {
   readonly pages: readonly PageOutput[];
   /** 页面以外要写的文本文件：样式表和各语言的搜索数据。 */
   readonly files: ReadonlyMap<string, string>;
-  /** 页面用到的图片。源文件在 assets/original/pixel-dungeon/，要放到 sheetPath(名字)。 */
-  readonly sheets: ReadonlySet<string>;
   /** 死链接等问题，空数组表示没有。 */
   readonly problems: readonly string[];
 }
@@ -87,7 +87,6 @@ interface Build {
   readonly collected: ReadonlyMap<CategoryName, Collected>;
   readonly shared: SharedData;
   readonly drafts: ReadonlyMap<CategoryName, Draft>;
-  readonly sheets: Set<string>;
   /** 各页各语言的目录，键是“语言 页面”。 */
   readonly contents: Map<string, readonly ContentsItem[]>;
 }
@@ -118,20 +117,19 @@ function renderBody(build: Build, category: Category, page: PageId, language: La
   openScene();
   const messages = options.languages.find((one) => one.code === language)?.messages;
   setLanguage(language, messages);
+  const { atlas } = options;
   const ctx = createContext({
     language,
     page,
     shared,
     category: category.name,
     drafts,
+    atlas,
     spoilers: SPOILER_PAGES,
   });
   const body = build.collected.get(category.name)?.render(page, ctx);
   if (body === undefined) {
     throw new Error(`${category.name} 没有取数。`);
-  }
-  for (const sheet of ctx.sheets) {
-    build.sheets.add(sheet);
   }
   const contents = contentsOf(body);
   build.contents.set(`${language} ${page}`, contents);
@@ -258,7 +256,7 @@ function linkProblems(
     absent: new Set(LANGUAGE_CODES.flatMap((code) => absent.map((page) => pagePath(page, code)))),
     files: new Set([
       ...files.keys(),
-      ...[...build.sheets].map(sheetPath),
+      options.atlas.path,
       LICENCES,
       CLIENT_SCRIPT,
       // 网站首页不归 wiki 生成。
@@ -275,14 +273,12 @@ const TITLE_FONTS: ReadonlySet<string> = new Set(
   ),
 );
 
-/** 样式表里指到的图片要登记过，字体只能是标题字体。 */
+/** 样式表里只能指到标题字体。样式表里不用图片。 */
 export function styleProblems(css: string): string[] {
   return [...css.matchAll(/url\(['"]?([^'")]+)/g)]
     .map((match) => match[1] ?? '')
-    .filter(
-      (url) => !TITLE_FONTS.has(url) && !STYLE_IMAGES.some((image) => url === `wiki-${image}`),
-    )
-    .map((url) => `样式表里的 ${url} 既没有列在 STYLE_IMAGES，也不是标题字体`);
+    .filter((url) => !TITLE_FONTS.has(url))
+    .map((url) => `样式表里的 ${url} 不是标题字体`);
 }
 
 /** 取一次数以后，页面可以一页一页地生成。开发服务器按请求调用，打包和命令行用 generate。 */
@@ -291,8 +287,6 @@ export interface SiteBuilder {
   page(page: PageId, language: LanguageCode): PageOutput | null;
   directory(language: LanguageCode): PageOutput;
   search(language: LanguageCode): string;
-  /** 目前生成过的页面用到的图片。 */
-  readonly sheets: ReadonlySet<string>;
   generate(): Site;
 }
 
@@ -319,7 +313,6 @@ export function createSite(options: SiteOptions): SiteBuilder {
     collected,
     shared: mergeShared([...collected.values()].map(({ shared }) => shared)),
     drafts: new Map(CATEGORIES.map((one) => [one.name, one.draft])),
-    sheets: new Set(STYLE_IMAGES),
     contents: new Map(),
   };
 
@@ -332,7 +325,6 @@ export function createSite(options: SiteOptions): SiteBuilder {
     },
     directory: (language) => directoryPage(options, language),
     search: (language) => searchOf(build, language),
-    sheets: build.sheets,
     generate: () => generateAll(build),
   };
 }
@@ -361,7 +353,6 @@ function generateAll(build: Build): Site {
   return {
     pages,
     files,
-    sheets: build.sheets,
     problems: [
       ...problems,
       ...sharedProblems(build.shared, build.drafts),

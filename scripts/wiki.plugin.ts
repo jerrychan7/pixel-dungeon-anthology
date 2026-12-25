@@ -2,7 +2,6 @@
 // 页面不经打包工具处理，只有浏览器脚本是一个打包入口，所以这些页面不依赖游戏的脚本、声音和词条。
 // 地址和文件名见 docs/architecture/wiki.md。
 
-import { readdirSync, readFileSync } from 'node:fs';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { join, relative } from 'node:path';
 import type { Plugin, ViteDevServer } from 'vite';
@@ -12,6 +11,7 @@ import { routes } from '../src/wiki/core/pages.ts';
 import type { SiteBuilder } from '../src/wiki/core/site.ts';
 import { needsFullReload } from './full-reload.ts';
 import { slashRedirect } from './pages.plugin.ts';
+import { spriteAtlas } from './wiki/atlas.ts';
 import { buildHeadingFont } from './wiki/fonts.ts';
 import { loadSite, type SiteModule, wikiLanguages } from './wiki/load.ts';
 import { wikiOutput } from './wiki/output.ts';
@@ -37,7 +37,8 @@ type Body = string | Buffer;
 async function load(root: string): Promise<Loaded> {
   const module = await loadSite(root);
   const languages = await wikiLanguages(root);
-  return { module, builder: module.createSite({ languages, siteUrl: SITE_URL }) };
+  const { atlas } = await spriteAtlas(root);
+  return { module, builder: module.createSite({ languages, siteUrl: SITE_URL, atlas }) };
 }
 
 // 页面里没有 Vite 的客户端时，改了源文件不会自己刷新。
@@ -60,15 +61,6 @@ async function headingFont(root: string, loaded: Loaded, file: string): Promise<
       page === null ? builder.directory(code).headings : (builder.page(page, code)?.headings ?? []),
     );
   return buildHeadingFont(root, module.headingFont(code), headings);
-}
-
-// 地址里的文件名不能直接拼进路径：带 .. 的地址能读到本机任何文件，经局域网转发时别的设备也能读。
-// 只认图片目录里现在列得出的文件名。
-function originalImage(root: string, name: string): Buffer | null {
-  const directory = join(root, 'assets/original/pixel-dungeon');
-  return name.endsWith('.png') && readdirSync(directory).includes(name)
-    ? readFileSync(join(directory, name))
-    : null;
 }
 
 /** path 是去掉部署根和查询串的地址；返回内容类型和内容，没有这个文件时返回 null。 */
@@ -99,10 +91,6 @@ async function respond(
   const search = LANGUAGE_CODES.find((code) => module.searchPath(code) === path);
   if (search !== undefined) {
     return { type: 'application/json', body: builder.search(search) };
-  }
-  if (path.startsWith('assets/wiki-')) {
-    const image = originalImage(root, path.slice('assets/wiki-'.length));
-    return image === null ? null : { type: 'image/png', body: image };
   }
   const font = await headingFont(root, loaded, path);
   return font === null ? null : { type: 'font/woff2', body: font };
@@ -199,11 +187,14 @@ export function wiki(): Plugin {
     async generateBundle() {
       if (site === null) return;
       const languages = await wikiLanguages(root);
+      // 大图这个文件由 generated-assets.plugin.ts 写出，这里只要它的路径和坐标表。
+      const { atlas } = await spriteAtlas(root);
       const { files, problems } = await wikiOutput({
         root,
         site,
         languages,
         script: this.getFileName(script),
+        atlas,
       });
       if (problems.length > 0) {
         this.error(`wiki 页面有问题：\n${problems.join('\n')}`);

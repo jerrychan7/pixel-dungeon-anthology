@@ -54,7 +54,7 @@
 
 ### 图片拼成的大图
 
-[atlas.ts](/scripts/lib/generated-assets/atlas.ts) 把 82 张 PNG 拼成一张无损 WebP（`atlas-<内容哈希>.webp`，2560×896，160066 字节），另出一份坐标表 `atlas.json`，页面只下载这两个。
+[atlas.ts](/scripts/lib/generated-assets/atlas.ts) 把 82 张 PNG 拼成一张无损 WebP（`atlas-<内容哈希>.webp`，2560×928，160250 字节），另出一份坐标表 `atlas.json`，游戏页面只下载这两个。wiki 页面用 CSS 背景定位直接显示这张大图的一部分，坐标在打包时写进页面，不下载坐标表，见[页面里的图](wiki.md#页面里的图)。
 
 编码在 [encoder.ts](/scripts/lib/generated-assets/encoder.ts)，两条路：
 

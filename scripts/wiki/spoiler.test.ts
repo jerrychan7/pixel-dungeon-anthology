@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { type Browser, type BrowserContext, chromium, type Page } from 'playwright';
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { generateSite, type Site } from '../../src/wiki/core/site.ts';
-import { storedCollect } from '../../src/wiki/core/testing.ts';
+import { storedCollect, TEST_ATLAS } from '../../src/wiki/core/testing.ts';
 import { browserUnavailable, wantsBundled } from '../lib/test-browser.ts';
 import { wikiLanguages } from './load.ts';
 
@@ -69,6 +69,7 @@ describe.skipIf(unavailable !== null)('含剧透的页面', { timeout: 120_000 }
     site = generateSite({
       languages: await wikiLanguages(ROOT.slice(0, -1), ['en', 'zh-Hans']),
       siteUrl: 'https://example.test/',
+      atlas: TEST_ATLAS,
       // 只生成用得到的页面，慢的机器上也快。
       categories: ['layout', 'potions-scrolls', 'bosses-characters', 'badges'],
       collect: storedCollect,

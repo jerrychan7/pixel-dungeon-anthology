@@ -2,6 +2,8 @@
 // 搜索和换语言和回首页能用。check-subpath.ts 调用。缓存里没有 wiki 的文件由 check-offline.ts 查。新写的。
 
 import type { Browser, Page } from 'playwright';
+import { ATLAS_IMAGE } from '../../src/shared/atlas.ts';
+import { ASSET_PATH } from '../../src/ui/asset-path.ts';
 import { check, TIMEOUT } from '../lib/subpath-server.ts';
 import { WIKI_FILE } from './built.ts';
 
@@ -41,6 +43,25 @@ async function headingFontLoaded(page: Page): Promise<void> {
   check(status.join() === 'loaded', `${page.url()} 的标题字体是 ${status.join() || '没有用上'}`);
 }
 
+/** 大图从部署根起的路径。 */
+const ATLAS = new RegExp(`^${ASSET_PATH}${ATLAS_IMAGE.source.slice(1)}`);
+
+// 页面里第一个图块的背景取得到、是图片。收起的内容里的图浏览器不会自己取。
+async function spritesShown(page: Page): Promise<void> {
+  const size = await page.evaluate(async () => {
+    const sprite = document.querySelector('.sprite');
+    const url = /url\("([^"]*)"\)/.exec(
+      sprite === null ? '' : getComputedStyle(sprite).backgroundImage,
+    )?.[1];
+    if (url === undefined) return 0;
+    const image = new Image();
+    image.src = url;
+    await image.decode();
+    return image.naturalWidth;
+  });
+  check(size > 0, `${page.url()} 的图块没有背景图`);
+}
+
 /** 装成应用以后 iOS 上没有后退按钮，wiki 要能自己走回首页。 */
 async function directPage(browser: Browser, base: string): Promise<void> {
   const context = await browser.newContext({ locale: 'en-US' });
@@ -71,9 +92,16 @@ async function directPage(browser: Browser, base: string): Promise<void> {
   await page.waitForLoadState('networkidle');
   await headingFontLoaded(page);
 
-  // 打开页面只取页面自己和 wiki 的文件，加上网站的图标。
+  // 打开页面只取页面自己和 wiki 的文件，加上网站的图标和游戏的那张大图。
+  // 这一页的图都在收起的内容里，浏览器可能还没有取大图，这里取一次。
+  await spritesShown(page);
   const others = requested.filter((path) => !WIKI_FILE.test(path) && !path.startsWith('icons/'));
-  check(others.length === 0, `wiki 页面请求了别的文件：${others.join('、')}`);
+  const images = new Set(others.filter((path) => ATLAS.test(path)));
+  check(images.size === 1, `wiki 页面应当只取一张大图，取的是：${others.join('、') || '（没有）'}`);
+  check(
+    others.every((path) => ATLAS.test(path)),
+    `wiki 页面请求了别的文件：${others.join('、')}`,
+  );
   const registered = await page.evaluate(
     async () => (await navigator.serviceWorker.getRegistrations()).length,
   );

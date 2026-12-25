@@ -8,7 +8,10 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createServer, preview, type PreviewServer, type ViteDevServer } from 'vite';
 import { afterAll, beforeAll, describe, expect, test, vi } from 'vitest';
+import { generatedAssets } from './generated-assets.plugin.ts';
+import { atlas } from './lib/generated-assets/atlas.ts';
 import { wiki } from './wiki.plugin.ts';
+import { spriteAtlas } from './wiki/atlas.ts';
 import { renameAssets, renameStyle } from './wiki/output.ts';
 
 const root = fileURLToPath(new URL('..', import.meta.url)).replace(/[/\\]$/, '');
@@ -22,7 +25,7 @@ beforeAll(async () => {
     appType: 'mpa',
     configFile: false,
     logLevel: 'silent',
-    plugins: [wiki()],
+    plugins: [generatedAssets([atlas()]), wiki()],
     server: { port: 0, host: '127.0.0.1', watch: null },
     optimizeDeps: { noDiscovery: true },
   });
@@ -61,7 +64,6 @@ describe('开发服务器', () => {
       ['assets/wiki-style.css', 'text/css'],
       ['assets/wiki-client.js', 'text/javascript'],
       ['assets/wiki-search-ja.json', 'application/json'],
-      ['assets/wiki-items.png', 'image/png'],
       ['fonts/wiki-title-ja.woff2', 'font/woff2'],
       ['fonts/wiki-title-en.woff2', 'font/woff2'],
     ] as const;
@@ -70,6 +72,18 @@ describe('开发服务器', () => {
       expect([path, response.status]).toEqual([path, 200]);
       expect(response.type).toContain(type);
     }
+  });
+
+  test('页面里的图用游戏的那张大图，不另给一份原版图片', { timeout: 120_000 }, async () => {
+    const { atlas: built } = await spriteAtlas(root);
+    const page = await get('wiki/original/potions/');
+    const urls = new Set(
+      [...page.body.matchAll(/background-image:url\(([^)]*)\)/g)].map((match) => match[1]),
+    );
+    expect(urls).toEqual(new Set([`../../../${built.path}`]));
+    const image = await get(built.path);
+    expect([image.status, image.type]).toEqual([200, 'image/webp']);
+    expect((await get('assets/wiki-items.png')).status).toBe(404);
   });
 
   test('目录页有，不带斜杠的地址转到带斜杠的，没有的页面是 404', { timeout: 120_000 }, async () => {
@@ -99,12 +113,12 @@ test('原版图片改了，打开着的页面要刷新；full-reload.ts 已经�
 
 test('样式表里的地址带不带引号都换成带哈希的名字', () => {
   const names = new Map([
-    ['assets/wiki-chrome.png', 'assets/wiki-chrome.0123456789.png'],
+    ['assets/wiki-chrome.css', 'assets/wiki-chrome.0123456789.css'],
     ['fonts/wiki-title-en.woff2', 'fonts/wiki-title-en.0123456789.woff2'],
   ]);
-  const css = `a{b:url(wiki-chrome.png);c:url('wiki-chrome.png');d:url("../fonts/wiki-title-en.woff2")}`;
+  const css = `a{b:url(wiki-chrome.css);c:url('wiki-chrome.css');d:url("../fonts/wiki-title-en.woff2")}`;
   expect(renameStyle(css, names)).toBe(
-    `a{b:url(wiki-chrome.0123456789.png);c:url('wiki-chrome.0123456789.png');d:url("../fonts/wiki-title-en.0123456789.woff2")}`,
+    `a{b:url(wiki-chrome.0123456789.css);c:url('wiki-chrome.0123456789.css');d:url("../fonts/wiki-title-en.0123456789.woff2")}`,
   );
 });
 
@@ -133,7 +147,7 @@ function portOf(address: unknown): number {
   return Number(address.port);
 }
 
-// 图片目录往上三级是项目根目录，那里有 package.json。
+// 这些地址想读到项目根目录的 package.json 或本机的别的文件。
 const OUTSIDE = [
   '/assets/wiki-../../../package.json',
   '/assets/wiki-..%2F..%2F..%2Fpackage.json',
@@ -156,9 +170,9 @@ const OUTSIDE = [
   '/wiki/%2e%2e/package.json',
 ];
 
-test('开发服务器不读图片目录以外的文件', { timeout: 120_000 }, async () => {
+test('开发服务器不读地址里写的磁盘路径', { timeout: 120_000 }, async () => {
   const port = portOf(server.httpServer?.address());
-  expect((await raw(port, '/assets/wiki-items.png')).status).toBe(200);
+  expect((await raw(port, '/assets/wiki-style.css')).status).toBe(200);
   for (const path of OUTSIDE) {
     const { status, body } = await raw(port, path);
     // wiki/.. 这类地址由 Vite 自己的处理接手时也不能给出文件。
@@ -202,9 +216,9 @@ test('预览服务器只给页面清单里的目录补斜杠，不按地址去�
 });
 
 test('页面里指到的文件换成带哈希的名字，没生成的文件要报', () => {
-  const names = new Map([['assets/wiki-items.png', 'assets/wiki-items.0123456789.png']]);
-  expect(renameAssets('url(../../assets/wiki-items.png)', names)).toBe(
-    'url(../../assets/wiki-items.0123456789.png)',
+  const names = new Map([['assets/wiki-style.css', 'assets/wiki-style.0123456789.css']]);
+  expect(renameAssets('href="../../assets/wiki-style.css"', names)).toBe(
+    'href="../../assets/wiki-style.0123456789.css"',
   );
   expect(() => renameAssets('href="assets/wiki-none.css"', names)).toThrow('wiki-none.css');
 });

@@ -8,6 +8,7 @@ import { markdownProblems, renderMarkdown, rulesProblems } from './markdown';
 import { pageLanguage, pagePath, relativeUrl } from './pages';
 import { sharedProblems } from './shared-check';
 import { openScene } from './scene';
+import { TEST_ATLAS } from './testing';
 
 const context = (language: 'en' | 'ar' | 'zh-Hant' | 'ja') => {
   openScene();
@@ -17,6 +18,7 @@ const context = (language: 'en' | 'ar' | 'zh-Hant' | 'ja') => {
     shared: { drops: [], found: [], foundRuns: 0, buffSources: [] },
     category: 'potions-scrolls',
     drafts: new Map(),
+    atlas: TEST_ATLAS,
   });
 };
 
@@ -280,5 +282,34 @@ describe('链到别的页的某一节', () => {
       },
     );
     expect(problems).toEqual(['wiki/original/a/index.html：链接 ../b/#nothing 指到的锚点不存在']);
+  });
+});
+
+describe('图从大图上切', () => {
+  const ref = { sheet: 'items.png', x: 32, y: 16, width: 16, height: 16 };
+
+  it('背景位置是原图在大图里的位置加图块在原图里的位置，背景大小按整张大图放大', () => {
+    const atlas = { ...TEST_ATLAS, images: { 'items.png': [100, 200, 128, 112] as const } };
+    openScene();
+    const ctx = createContext({
+      language: 'en',
+      page: 'potions',
+      shared: { drops: [], found: [], foundRuns: 0, buffSources: [] },
+      category: 'potions-scrolls',
+      drafts: new Map(),
+      atlas,
+    });
+    const out = String(ctx.sprite(ref, '', 2));
+    expect(out).toContain('background-image:url(../../../original-assets/atlas-test.webp)');
+    expect(out).toContain('background-position:-264px -432px');
+    expect(out).toContain(`background-size:${atlas.width * 2}px ${atlas.height * 2}px`);
+    expect(out).toContain('width:32px;height:32px');
+  });
+
+  it('大图里没有的原图、超出原图的图块都抛错', () => {
+    const ctx = context('en');
+    expect(() => ctx.sprite({ ...ref, sheet: 'none.png' })).toThrow('none.png');
+    expect(() => ctx.sprite({ ...ref, x: 120 })).toThrow('超出了原图');
+    expect(() => ctx.sprite({ ...ref, y: -1 })).toThrow('超出了原图');
   });
 });

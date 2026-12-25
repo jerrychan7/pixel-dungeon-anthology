@@ -12,12 +12,6 @@ import { headingFontCss } from './fonts';
 import { spoilerBlock, spoilerHead } from './spoiler';
 import { BASE_CSS } from './style';
 
-/**
- * 样式表里用到的原版图片（assets/original/pixel-dungeon/ 下的文件名，例如 'chrome.png'）。
- * 列在这里的会复制到 assets/wiki-<名字>，样式表里写 url(wiki-<名字>)。
- */
-export const STYLE_IMAGES: readonly string[] = [];
-
 export function stylesheet(): string {
   return `${headingFontCss()}\n${BASE_CSS}`;
 }

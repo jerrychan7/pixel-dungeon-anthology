@@ -1,5 +1,6 @@
 // 渲染一页时用的东西：链接、名字、草稿、图。
 
+import type { AtlasRect } from '@shared/atlas';
 import { LANGUAGES, type LanguageCode } from '@shared/languages';
 import { ANCHORS, SAME_AS } from './anchors';
 import type { RenderContext } from './category';
@@ -18,12 +19,32 @@ import {
   trustedHtml,
 } from './html';
 import { type PageId, pageLanguage, pagePath, relativeUrl } from './pages';
-import { sheetSize } from './png';
 import type { CategoryName, EntryId, SharedData, SpriteRef, TextParam } from './types';
 
-/** 产物里图片的路径，从站点根算。名字以 wiki- 开头，不会被当成装游戏时要下载的文件。 */
-export function sheetPath(sheet: string): string {
-  return `assets/wiki-${sheet}`;
+/**
+ * 页面里的图都从这张大图上切：它就是游戏下载的那一张，拼着全部原版图片，坐标表见
+ * [atlas.ts](/src/shared/atlas.ts)。path 是大图从站点根算的路径，其余几项和坐标表里的一样。
+ */
+export interface SpriteAtlas {
+  readonly path: string;
+  readonly width: number;
+  readonly height: number;
+  /** 键是原图的文件名。 */
+  readonly images: Readonly<Record<string, AtlasRect>>;
+}
+
+/** 图块在大图里左上角的横、纵坐标。大图里没有这张原图、或者图块超出原图时抛错。 */
+function spriteCorner(atlas: SpriteAtlas, ref: SpriteRef): [x: number, y: number] {
+  const rect = atlas.images[ref.sheet];
+  if (rect === undefined) {
+    throw new Error(`大图里没有 ${ref.sheet}。`);
+  }
+  const [left, top, width, height] = rect;
+  // 超出原图的部分在大图里是别的图。
+  if (ref.x < 0 || ref.y < 0 || ref.x + ref.width > width || ref.y + ref.height > height) {
+    throw new Error(`图块 ${JSON.stringify(ref)} 超出了原图的 ${width}×${height}。`);
+  }
+  return [left + ref.x, top + ref.y];
 }
 
 /** 条目在哪一页、锚点是什么。指到没有条目的编号时抛错。 */
@@ -38,8 +59,6 @@ export function anchorOf(id: EntryId): { page: PageId; anchor: string } {
 export interface PageContext extends RenderContext {
   /** 这一页用标题字体显示的文字，按出现次序。 */
   readonly headings: readonly string[];
-  /** 用到的图片。 */
-  readonly sheets: ReadonlySet<string>;
 }
 
 export interface ContextOptions {
@@ -50,6 +69,7 @@ export interface ContextOptions {
   readonly drafts: ReadonlyMap<CategoryName, Draft>;
   /** 含剧透的页面。 */
   readonly spoilers?: ReadonlySet<PageId>;
+  readonly atlas: SpriteAtlas;
 }
 
 // 选单复数用的数量：占位符 n 或 count 给的是一个数（或两端相同的范围）时用它。
@@ -107,7 +127,7 @@ function demoted(body: Html): Html {
 }
 
 export function createContext(options: ContextOptions): PageContext {
-  const { language, page, shared, category, drafts } = options;
+  const { language, page, shared, category, drafts, atlas } = options;
   const headings: string[] = [];
   const anchors = new Set<string>();
   const claim = (anchor: string): void => {
@@ -116,7 +136,6 @@ export function createContext(options: ContextOptions): PageContext {
     }
     anchors.add(anchor);
   };
-  const sheets = new Set<string>();
   const fixed = Object.fromEntries(
     Object.entries(COMMON_NUMBERS).map(([name, value]) => [name, ltr(value)]),
   );
@@ -165,7 +184,6 @@ export function createContext(options: ContextOptions): PageContext {
     page,
     shared,
     headings,
-    sheets,
     title,
     spoils: (target) => options.spoilers?.has(target) === true,
     textFrom,
@@ -214,19 +232,19 @@ export function createContext(options: ContextOptions): PageContext {
       </details>`;
     },
     sprite(ref: SpriteRef, alt = '', scale = 2) {
-      sheets.add(ref.sheet);
-      const size = sheetSize(ref.sheet);
-      const url = relativeUrl(from, sheetPath(ref.sheet));
+      const [x, y] = spriteCorner(atlas, ref);
+      const url = relativeUrl(from, atlas.path);
       const style = [
         `width:${ref.width * scale}px`,
         `height:${ref.height * scale}px`,
         `background-image:url(${url})`,
-        `background-position:-${ref.x * scale}px -${ref.y * scale}px`,
-        `background-size:${size.width * scale}px ${size.height * scale}px`,
+        `background-position:-${x * scale}px -${y * scale}px`,
+        `background-size:${atlas.width * scale}px ${atlas.height * scale}px`,
       ].join(';');
       // 没有名字的图只是装饰，读屏器跳过。
       const named = alt === '' ? html`aria-hidden="true"` : html`role="img" aria-label="${alt}"`;
-      return html`<span class="sprite" ${named} style="${style}"></span>`;
+      // data-sheet 写明切的是哪张原图，打包后的检查按它核对图块没有出界。
+      return html`<span class="sprite" data-sheet="${ref.sheet}" ${named} style="${style}"></span>`;
     },
   };
 }

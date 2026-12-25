@@ -9,7 +9,7 @@ import { anchorOf, contentsOf, createContext } from '../core/context';
 import { plainText, trustedHtml } from '../core/html';
 import { Generator } from '@logic/items/Generator';
 import { seededRandom, withRandom } from '../core/random';
-import { testCategory } from '../core/testing';
+import { TEST_ATLAS, testCategory } from '../core/testing';
 import { putTarget } from '../core/measure';
 import { openScene, place, settle } from '../core/scene';
 import { collect, type MonsterRow } from './collect';
@@ -165,6 +165,7 @@ describe('怪物页的总表', () => {
     shared: { drops: data.drops, found: [], foundRuns: 0, buffSources: [] },
     category: 'monsters',
     drafts: new Map([['monsters', draft]]),
+    atlas: TEST_ATLAS,
   });
   const html = String(render(data, ctx));
   const [top = ''] = /<details class="overview"[\s\S]*?<\/details>/.exec(html) ?? [];

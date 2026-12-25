@@ -28,7 +28,7 @@ import { markdownProblems } from '../../core/markdown';
 import { buffsOn, castWand, cellAt, putTarget, Target, upgradeTo } from '../../core/measure';
 import { seededRandom, withRandom } from '../../core/random';
 import { openScene, place, settle } from '../../core/scene';
-import { testCategory } from '../../core/testing';
+import { TEST_ATLAS, testCategory } from '../../core/testing';
 import { combat } from '.';
 import { collect } from './collect';
 import { source } from './render';
@@ -70,6 +70,7 @@ describe('页面', () => {
         shared: { drops: [], found: [], foundRuns: 0, buffSources: [] },
         category: 'mechanics/combat',
         drafts: new Map(),
+        atlas: TEST_ATLAS,
       });
       const page = String(combat.restore(data).render('mechanics/combat', ctx));
       expect(page).not.toMatch(/\{[\w.-]+\}/);

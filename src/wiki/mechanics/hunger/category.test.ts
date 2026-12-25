@@ -22,7 +22,7 @@ import { markdownProblems } from '../../core/markdown';
 import { seededRandom, withRandom } from '../../core/random';
 import { cellAt } from '../../core/measure';
 import { openScene, place } from '../../core/scene';
-import { testCategory } from '../../core/testing';
+import { TEST_ATLAS, testCategory } from '../../core/testing';
 import { hunger } from '.';
 import { alive, collect, level, wear } from './collect';
 import { source } from './render';
@@ -43,6 +43,7 @@ describe('页面', () => {
         shared: { drops: [], found: [], foundRuns: 0, buffSources: [] },
         category: 'mechanics/hunger',
         drafts: new Map(),
+        atlas: TEST_ATLAS,
       });
       const page = String(hunger.restore(data).render('mechanics/hunger', ctx));
       expect(page).not.toMatch(/\{[\w.-]+\}/);

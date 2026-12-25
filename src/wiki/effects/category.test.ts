@@ -27,7 +27,7 @@ import { Dungeon } from '@logic/Dungeon';
 import { openScene } from '../core/scene';
 import { createContext } from '../core/context';
 import { toHtml } from '../core/html';
-import { storedCollect, testCategory } from '../core/testing';
+import { storedCollect, TEST_ATLAS, testCategory } from '../core/testing';
 import { collect } from './collect';
 import { attachSites, howOf, missingSources, ownSources, rowsOf } from './sources';
 import { effects } from '.';
@@ -233,6 +233,7 @@ describe('来源', () => {
       },
       category: 'effects',
       drafts: new Map([['effects', effects.draft]]),
+      atlas: TEST_ATLAS,
     });
     const page = String(toHtml(effects.restore(data).render('effects', ctx)));
     expect(page).toContain('时间累加');

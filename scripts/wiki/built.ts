@@ -1,11 +1,14 @@
 // 查打包产物里的 wiki：页面齐不齐，每页的语言、网址、样式表和脚本对不对，链接和锚点指到的东西在不在，
-// 有没有用到游戏的文件、空文件和没人引用的文件，搜索数据全不全，离线清单里有没有 wiki 的文件，大小有没有
-// 超出上限。只读文件，不开浏览器。新写的。
+// 有没有用到游戏的文件（图标和那张大图除外）、空文件和没人引用的文件，页面里的每个图块是不是从大图里它
+// 那张原图的范围内切的，搜索数据全不全，离线清单里有没有 wiki 的文件，大小有没有超出上限。只读文件，不开
+// 浏览器。新写的。
 
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
+import { type AtlasManifest, parseAtlasManifest } from '../../src/shared/atlas.ts';
 import { LANGUAGE_CODES } from '../../src/shared/languages.ts';
 import { SITE_URL } from '../../src/shared/project-url.ts';
+import { ASSET_PATH } from '../../src/ui/asset-path.ts';
 import { ANCHORS } from '../../src/wiki/core/anchors.ts';
 import { type Route, routes } from '../../src/wiki/core/pages.ts';
 
@@ -76,7 +79,12 @@ interface Site {
   /** 从部署根起的全部文件。 */
   readonly files: ReadonlySet<string>;
   readonly read: (path: string) => string;
+  /** 产物里的图片坐标表，没有时是 null。 */
+  readonly atlas: AtlasManifest | null;
 }
+
+// 产物里的坐标表，文件名带哈希。
+const MANIFEST = new RegExp(`^${ASSET_PATH}atlas\\.[0-9a-f]{10}\\.json$`);
 
 function openSite(directory: string): Site {
   const files = new Set(
@@ -85,14 +93,17 @@ function openSite(directory: string): Site {
       .map((entry) => relative(directory, join(entry.parentPath, entry.name)).split(sep).join('/')),
   );
   const cache = new Map<string, string>();
+  const read = (path: string): string => {
+    const known = cache.get(path) ?? readFileSync(join(directory, path), 'utf8');
+    cache.set(path, known);
+    return known;
+  };
+  const manifest = [...files].find((path) => MANIFEST.test(path));
   return {
     directory,
     files,
-    read(path) {
-      const known = cache.get(path) ?? readFileSync(join(directory, path), 'utf8');
-      cache.set(path, known);
-      return known;
-    },
+    read,
+    atlas: manifest === undefined ? null : parseAtlasManifest(JSON.parse(read(manifest))),
   };
 }
 
@@ -112,7 +123,8 @@ function problemOf(site: Site, from: string, { url, kind }: Reference): string |
   if (statSync(join(site.directory, path)).size === 0) {
     return `${url} 指到的是空文件`;
   }
-  if (kind === 'resource' && !WIKI_FILE.test(path)) {
+  const image = site.atlas === null ? null : `${ASSET_PATH}${site.atlas.image}`;
+  if (kind === 'resource' && path !== image && !WIKI_FILE.test(path)) {
     return `${url} 用到了不属于 wiki 的文件`;
   }
   if (kind === 'icon' && !path.startsWith('icons/')) {
@@ -123,6 +135,79 @@ function problemOf(site: Site, from: string, { url, kind }: Reference): string |
     return `${url} 指到的锚点不存在`;
   }
   return null;
+}
+
+// 页面里的图块：切的是哪张原图、大小、大图的地址、背景位置和背景大小。
+const SPRITE =
+  /<span\s+class="sprite"\s+data-sheet="([^"]*)"[^>]*?style="width:(\d+)px;height:(\d+)px;background-image:url\(([^)]*)\);background-position:-(\d+)px -(\d+)px;background-size:(\d+)px (\d+)px"/g;
+
+/** 一个图块有什么问题，没有问题时返回 null。 */
+function spriteProblem(
+  atlas: AtlasManifest,
+  from: string,
+  [, sheet = '', width, height, url = '', x, y, fullWidth, fullHeight]: RegExpExecArray,
+): string | null {
+  const path = targetOf(from, url)?.path;
+  if (path !== `${ASSET_PATH}${atlas.image}`) {
+    return `图块的背景是 ${url}，不是大图`;
+  }
+  const scale = Number(fullWidth) / atlas.width;
+  if (!Number.isInteger(scale) || scale < 1 || Number(fullHeight) !== atlas.height * scale) {
+    return `图块的背景大小 ${fullWidth}×${fullHeight} 不是大图的整数倍`;
+  }
+  const rect = atlas.images[sheet];
+  if (rect === undefined) {
+    return `大图里没有 ${sheet}`;
+  }
+  const [left, top, sheetWidth, sheetHeight] = rect;
+  const [cellX, cellY] = [Number(x) / scale - left, Number(y) / scale - top];
+  const inside =
+    [cellX, cellY].every((value) => Number.isInteger(value) && value >= 0) &&
+    cellX + Number(width) / scale <= sheetWidth &&
+    cellY + Number(height) / scale <= sheetHeight;
+  return inside ? null : `图块超出了 ${sheet}：背景位置 -${x}px -${y}px，大小 ${width}×${height}`;
+}
+
+function spriteProblems(site: Site): string[] {
+  const problems: string[] = [];
+  for (const path of site.files) {
+    if (!path.startsWith('wiki/') || !path.endsWith('.html')) {
+      continue;
+    }
+    const html = site.read(path);
+    const found = [...html.matchAll(SPRITE)];
+    // 页面里的图块都要认得出来，否则下面的检查漏掉它。
+    const written = countOf(html, /class="sprite"/g);
+    if (found.length !== written) {
+      problems.push(`${path}：有 ${written} 个图块，认得出的只有 ${found.length} 个`);
+    }
+    const { atlas } = site;
+    if (atlas === null) {
+      if (written > 0) problems.push(`${path}：产物里没有图片坐标表`);
+      continue;
+    }
+    problems.push(
+      ...found
+        .map((match) => spriteProblem(atlas, path, match))
+        .filter((problem) => problem !== null)
+        .map((problem) => `${path}：${problem}`),
+    );
+  }
+  return problems;
+}
+
+// 原版图片不另带一份，页面里从大图上切。不是原版图片的图（例如界面截图 assets/wiki-screen-*.webp）可以带。
+function imageProblems(site: Site): string[] {
+  // 坐标表里的键是原图的文件名。
+  const originals = new Set(
+    Object.keys(site.atlas?.images ?? {}).map((name) => name.replace(/\.png$/, '')),
+  );
+  return [...site.files]
+    .filter((path) => {
+      const name = /^assets\/wiki-([^/]+?)(\.[0-9a-f]{10})?\.(png|webp|gif|jpe?g)$/.exec(path)?.[1];
+      return name !== undefined && originals.has(name);
+    })
+    .map((path) => `wiki 不应当带原版图片的副本 ${path}`);
 }
 
 // 一页应当列出的各语言网址：有这一页的每种语言，加上指英文页的 x-default。每项是「语言 网址」。
@@ -294,6 +379,8 @@ export function wikiProblems(directory: string): string[] {
   return [
     ...pageProblems(site),
     ...referenceProblems(site),
+    ...spriteProblems(site),
+    ...imageProblems(site),
     ...searchProblems(site),
     ...sizeProblems(site),
     ...offlineProblems(site),

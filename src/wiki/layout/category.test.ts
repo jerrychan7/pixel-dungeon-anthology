@@ -6,7 +6,7 @@ import { defineCategory } from '../core/category';
 import { trustedHtml } from '../core/html';
 import { TOPIC_WORDS } from '../core/aliases';
 import { generateSite, type Site } from '../core/site';
-import { storedCollect, testCategory } from '../core/testing';
+import { storedCollect, TEST_ATLAS, testCategory } from '../core/testing';
 import { layout } from '.';
 import { headingFont } from './fonts';
 import { fold, type SearchEntry, searcher } from './search';
@@ -89,6 +89,7 @@ describe('生成出的整站', () => {
     built = generateSite({
       languages: [{ code: 'en' }, { code: 'zh-Hans', messages }, { code: 'he' }, { code: 'ar' }],
       siteUrl: 'https://example.test/sub/',
+      atlas: TEST_ATLAS,
       collect: storedCollect,
     });
   }, 300_000);
@@ -116,6 +117,7 @@ describe('生成出的整站', () => {
       const { pages } = generateSite({
         languages: [{ code: 'en' }],
         siteUrl: 'https://example.test/',
+        atlas: TEST_ATLAS,
         categories: ['example'],
         collect: storedCollect,
       });
