@@ -72,7 +72,7 @@ export const draft = {
   ),
   warrior3: rule(
     'When throwing, accuracy is worked out as if the weapon needed {points} more strength. Damage and throwing time are not affected.',
-    '投掷时，命中值按武器的力量要求高了 {points} 点来算。伤害和出手时间不受影响。',
+    '投掷时，命中值按武器的力量需求高了 {points} 点来算。伤害和出手时间不受影响。',
     'e2d9038c065d',
     [WEAPON],
   ),
@@ -109,7 +109,7 @@ export const draft = {
   ),
   mage4: rule(
     'Only a mage can equip a wand as a weapon. It has no strength requirement; see {wands} for its melee damage.',
-    '只有法师能把法杖装进武器栏。当武器用没有力量要求，近战伤害见{wands}。',
+    '只有法师能把法杖装进武器栏。当武器用没有力量需求，近战伤害见{wands}。',
     '06cdc92ef12a',
     [WAND],
   ),
@@ -161,7 +161,7 @@ export const draft = {
   ),
   huntress3: rule(
     'Spare strength adds damage to thrown weapons and not to melee weapons, the reverse of the other classes. When throwing, accuracy and speed are also worked out as if the weapon needed {points} less strength.',
-    '多出的力量只加在投掷伤害上，近战武器没有这份加成（其他职业正好相反；游戏的文字没提近战）。投掷的命中和速度还按力量要求低了 {points} 点来算。',
+    '多出的力量只加在投掷伤害上，近战武器没有这份加成（其他职业正好相反；游戏的文字没提近战）。投掷的命中和速度还按力量需求低了 {points} 点来算。',
     'e2d9038c065d',
     [WEAPON],
   ),

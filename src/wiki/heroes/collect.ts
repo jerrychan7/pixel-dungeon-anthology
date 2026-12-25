@@ -115,7 +115,7 @@ function chargeTurns(heroClass: HeroClass, level: number): number {
   return Math.round(charger.cooldown() * 10) / 10;
 }
 
-/** 投掷时力量要求等于被改了几点：和盗贼比命中系数和耗时。 */
+/** 投掷时力量需求等于被改了几点：和盗贼比命中系数和耗时。 */
 function missilePoints(heroClass: HeroClass, short: number): number {
   const factor = (cl: HeroClass): number => {
     const { hero } = openScene({ heroClass: cl });
