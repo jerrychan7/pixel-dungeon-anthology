@@ -308,26 +308,26 @@ export const screenDraft = {
   'log.info': {
     en: 'White: an ordinary event.',
     'zh-Hans': '白色：普通的事。',
-    rules: { files: ['logic/GLog.ts', 'ui/hud/hud.css'], digest: '96e37835986d' },
+    rules: { files: ['logic/GLog.ts', 'ui/hud/hud.css'], digest: 'f3f940c0ea5b' },
   },
   'log.positive': {
     en: 'Green: something good.',
     'zh-Hans': '绿色：好事。',
-    rules: { files: ['logic/GLog.ts', 'ui/hud/hud.css'], digest: '96e37835986d' },
+    rules: { files: ['logic/GLog.ts', 'ui/hud/hud.css'], digest: 'f3f940c0ea5b' },
   },
   'log.warning': {
     en: 'Orange: a warning.',
     'zh-Hans': '橙色：警告。',
-    rules: { files: ['logic/GLog.ts', 'ui/hud/hud.css'], digest: '96e37835986d' },
+    rules: { files: ['logic/GLog.ts', 'ui/hud/hud.css'], digest: 'f3f940c0ea5b' },
   },
   'log.negative': {
     en: 'Red: something bad.',
     'zh-Hans': '红色：坏事。',
-    rules: { files: ['logic/GLog.ts', 'ui/hud/hud.css'], digest: '96e37835986d' },
+    rules: { files: ['logic/GLog.ts', 'ui/hud/hud.css'], digest: 'f3f940c0ea5b' },
   },
   'log.highlight': {
     en: 'Yellow: something to take note of.',
     'zh-Hans': '黄色：要留意的事。',
-    rules: { files: ['logic/GLog.ts', 'ui/hud/hud.css'], digest: '96e37835986d' },
+    rules: { files: ['logic/GLog.ts', 'ui/hud/hud.css'], digest: 'f3f940c0ea5b' },
   },
 } satisfies Draft;

@@ -35,26 +35,26 @@ export const windowsDraft = {
         'logic/items/keys/Key.ts',
         'logic/items/DewVial.ts',
       ],
-      digest: '7cbc8fc87a48',
+      digest: '6a440f2b010a',
     },
   },
   'slot.strength': {
     en: 'Strength needed by a weapon or armour. After a colon it is exact, and red when you are too weak; in orange with a question mark it is only usual for that kind.',
     'zh-Hans':
       '武器和护甲要的力量。冒号加数字是准确的，力量不够时变红；橙色的数字加问号是还没鉴定，只是这一种通常要的值。',
-    rules: { files: ['logic/queries/item-view.ts'], digest: '657766d458e3' },
+    rules: { files: ['logic/queries/item-view.ts'], digest: 'fb67d3760438' },
   },
   'slot.level': {
     en: 'Upgrade level: green above zero, red below, orange when broken. Nothing at zero.',
     'zh-Hans': '强化等级。正的绿色，负的红色，坏了的橙色，是零时不写。',
-    rules: { files: ['logic/queries/item-view.ts'], digest: '657766d458e3' },
+    rules: { files: ['logic/queries/item-view.ts'], digest: 'fb67d3760438' },
   },
   'slot.durability': {
     en: 'Three small squares show durability: fewer green ones means more worn. Not drawn while the level is unknown.',
     'zh-Hans': '三个小方块是耐久，绿的越少越旧。不知道等级时不画。',
     rules: {
       files: ['ui/widgets/ItemSlot.tsx', 'logic/queries/item-view.ts'],
-      digest: 'ad7116dadff6',
+      digest: 'e4ab5a968f34',
     },
   },
   'slot.equipped': {
@@ -67,7 +67,7 @@ export const windowsDraft = {
     'zh-Hans': '紫色：没鉴定。',
     rules: {
       files: ['ui/widgets/widgets.css', 'logic/queries/item-view.ts'],
-      digest: '20b097a6ba56',
+      digest: '9823e8348793',
     },
   },
   'slot.cursed': {
@@ -75,7 +75,7 @@ export const windowsDraft = {
     'zh-Hans': '红色：已经知道有诅咒。',
     rules: {
       files: ['ui/widgets/widgets.css', 'logic/queries/item-view.ts'],
-      digest: '20b097a6ba56',
+      digest: '9823e8348793',
     },
   },
   'slot.faded': {
@@ -245,12 +245,12 @@ export const windowsDraft = {
   },
   'head.chooseHero': { en: 'Choosing a hero', 'zh-Hans': '选英雄' },
   'choose.text': {
-    en: 'Tap a class to select it and tap it again to read about it. Each class has its own saved game, and starting a new one deletes it. The challenges button works once you have won a game. Some classes have to be unlocked first.',
+    en: 'Tap a class to select it and tap it again to read about it. Each class has its own saved game, and starting a new one deletes it. The challenges button works once you have won a game. Some classes have to be unlocked first. The first time you start a new game, a story is shown on a black page; close it to enter the dungeon.',
     'zh-Hans':
-      '点一下选中一个职业，再点一下看它的特点。每个职业各有一份存档，开新游戏会删掉它现在的进度。挑战按钮要通关以后才能用。有的职业要先解锁。',
+      '点一下选中一个职业，再点一下看它的特点。每个职业各有一份存档，开新游戏会删掉它现在的进度。挑战按钮要通关以后才能用。有的职业要先解锁。第一次开新游戏时，先在黑底上看一段故事，关掉它进地牢。',
     rules: {
-      files: ['ui/pages/StartScene.tsx', 'ui/pages/start-state.ts'],
-      digest: 'e74dd23b1b84',
+      files: ['ui/pages/StartScene.tsx', 'ui/pages/start-state.ts', 'ui/pages/IntroScene.tsx'],
+      digest: 'e4b4ab974c6d',
     },
   },
   'head.rankings': { en: 'Rankings', 'zh-Hans': '排行榜' },

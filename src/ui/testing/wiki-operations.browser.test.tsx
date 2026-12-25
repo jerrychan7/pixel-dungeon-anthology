@@ -129,8 +129,8 @@ async function drag(kind: 'touch' | 'mouse', from: Point, by: Point) {
 
 /** 地图中间。镜头跟着英雄时他在这里。 */
 const centre = (): Point => ({ x: window.innerWidth / 2, y: window.innerHeight / 2 });
-/** 窗口外面的一处。 */
-const corner: Point = { x: 6, y: 300 };
+/** 窗口外面的一处。窄屏上窗口和屏幕一样宽，要取在它上边以上。 */
+const corner: Point = { x: 6, y: 120 };
 const zoom = () => Camera.orMain(null).zoom;
 const scroll = () => {
   const camera = Camera.orMain(null);
