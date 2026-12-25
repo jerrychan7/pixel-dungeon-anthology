@@ -5,9 +5,11 @@ import { Challenges } from '@content/Challenges';
 import { HeroClass } from '@logic/actors/hero/HeroClass';
 import { HeroSubClass } from '@logic/actors/hero/HeroSubClass';
 import { at } from '@shared/at';
-import type { RenderContext } from '../../core/category';
-import { type Html, type HtmlValue, ltr, percent } from '../../core/html';
-import { renderMarkdown, type Values } from '../../core/context';
+import type { JSX } from '@solidjs/web';
+import { EntryLink } from '../../components/links';
+import { Markdown } from '../../components/Markdown';
+import { type PageInfo, type TextValues, usePage } from '../../core/page-context';
+import { ltr, percent, signed } from '../../components/numbers';
 import type { collect } from './collect';
 
 type Data = ReturnType<typeof collect>;
@@ -18,35 +20,34 @@ export function source(language: string): string {
   return readFileSync(new URL(file, import.meta.url), 'utf8');
 }
 
-const signed = (value: number): Html => ltr(value > 0 ? `+${value}` : value);
-const turns = (value: number): Html => ltr(Number(value.toFixed(1)));
+const turns = (value: number): JSX.Element => ltr(Number(value.toFixed(1)));
 
-const depths = (list: readonly number[], ctx: RenderContext): Html =>
+const depths = (list: readonly number[], ctx: PageInfo): JSX.Element =>
   ltr(list.join(ctx.language === 'zh-Hans' ? '、' : ', '));
 
-function rows(data: Data, ctx: RenderContext): Values {
-  const satiety = data.satiety.flatMap((row, i): [string, HtmlValue][] => [
+function rows(data: Data): TextValues {
+  const satiety = data.satiety.flatMap((row, i): [string, JSX.Element][] => [
     [`satiety.${i}.level`, signed(row.level)],
     [`satiety.${i}.gain`, row.gain],
     [`satiety.${i}.hungry`, row.hungryAfter],
     [`satiety.${i}.starving`, row.starvingAfter],
   ]);
-  const mending = data.regeneration.mending.flatMap((row, i): [string, HtmlValue][] => [
+  const mending = data.regeneration.mending.flatMap((row, i): [string, JSX.Element][] => [
     [`mending.${i}.level`, signed(row.level)],
     [`mending.${i}.interval`, turns(row.interval)],
   ]);
-  const food = data.food.flatMap((row): [string, HtmlValue][] => [
-    [`${row.key}.name`, ctx.link(row.id)],
+  const food = data.food.flatMap((row): [string, JSX.Element][] => [
+    [`${row.key}.name`, <EntryLink id={row.id} />],
     [`${row.key}.energy`, row.energy],
   ]);
-  const all: [string, HtmlValue][] = [...satiety, ...mending, ...food];
+  const all: [string, JSX.Element][] = [...satiety, ...mending, ...food];
   return Object.fromEntries(all);
 }
 
-export function values(data: Data, ctx: RenderContext): Values {
+export function values(data: Data, ctx: PageInfo): TextValues {
   const first = at(data.food, 0);
   return {
-    ...rows(data, ctx),
+    ...rows(data),
     hungry: data.hungry,
     starving: data.starving,
     interval: data.normal.interval,
@@ -91,23 +92,24 @@ export function values(data: Data, ctx: RenderContext): Values {
     warlock: HeroSubClass.title(HeroSubClass.WARLOCK),
     freerunner: HeroSubClass.title(HeroSubClass.FREERUNNER),
     noFood: at(Challenges.NAMES, 0),
-    ringSatiety: ctx.link('items.rings.RingOfSatiety'),
-    ringMending: ctx.link('items.rings.RingOfMending'),
-    shadows: ctx.link('actors.buffs.Shadows'),
-    garden: ctx.link('rooms.GARDEN'),
-    paralysis: ctx.link('actors.buffs.Paralysis'),
-    burning: ctx.link('actors.buffs.Burning'),
-    roots: ctx.link('actors.buffs.Roots'),
-    poison: ctx.link('actors.buffs.Poison'),
-    slowName: ctx.link('actors.buffs.Slow'),
-    invisibility: ctx.link('actors.buffs.Invisibility'),
-    barkskin: ctx.link('actors.buffs.Barkskin'),
-    pickaxe: ctx.link('items.quest.Pickaxe'),
-    ankh: ctx.link('items.Ankh'),
-    metabolism: ctx.link('items.armor.glyphs.Metabolism'),
+    ringSatiety: <EntryLink id="items.rings.RingOfSatiety" />,
+    ringMending: <EntryLink id="items.rings.RingOfMending" />,
+    shadows: <EntryLink id="actors.buffs.Shadows" />,
+    garden: <EntryLink id="rooms.GARDEN" />,
+    paralysis: <EntryLink id="actors.buffs.Paralysis" />,
+    burning: <EntryLink id="actors.buffs.Burning" />,
+    roots: <EntryLink id="actors.buffs.Roots" />,
+    poison: <EntryLink id="actors.buffs.Poison" />,
+    slowName: <EntryLink id="actors.buffs.Slow" />,
+    invisibility: <EntryLink id="actors.buffs.Invisibility" />,
+    barkskin: <EntryLink id="actors.buffs.Barkskin" />,
+    pickaxe: <EntryLink id="items.quest.Pickaxe" />,
+    ankh: <EntryLink id="items.Ankh" />,
+    metabolism: <EntryLink id="items.armor.glyphs.Metabolism" />,
   };
 }
 
-export function render(data: Data, ctx: RenderContext): Html {
-  return renderMarkdown(source(ctx.language), values(data, ctx), ctx);
+export function HungerPage(props: { data: Data }) {
+  const ctx = usePage();
+  return <Markdown source={source(ctx.language)} values={values(props.data, ctx)} />;
 }
