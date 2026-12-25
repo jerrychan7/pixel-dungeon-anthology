@@ -11,6 +11,9 @@ import { Food } from '@logic/items/food/Food';
 import { CavesLevel } from '@logic/levels/CavesLevel';
 import { HallsBossLevel } from '@logic/levels/HallsBossLevel';
 import { HallsLevel } from '@logic/levels/HallsLevel';
+import { Generator } from '@logic/items/Generator';
+import { GameScene } from '@logic/GameScene';
+import { DungeonSetup } from '@logic/DungeonSetup';
 import { collectBosses } from '../bosses-characters/bosses';
 import { collectQuests } from '../bosses-characters/quests';
 import { cellAt } from '../core/measure';
@@ -54,6 +57,17 @@ function foodTurns(energy: number): number {
     throw new TypeError('读不到饥饿值的增长。');
   }
   return Math.floor((energy * (buff.cooldown() - before)) / grown);
+}
+
+/** 恶魔大厅普通层的层数。每层生成一支火把的就是这几层。 */
+function hallsFloors(): number[] {
+  return [21, 22, 23, 24, 25, 26].filter((depth) => {
+    openScene({ depth: depth - 1 });
+    // 画面开着时，放物品会去读当前层，生成期间还没有当前层。
+    GameScene.isOpen = false;
+    Generator.reset();
+    return withRandom(seededRandom(depth), () => DungeonSetup.newLevel()) instanceof HallsLevel;
+  });
 }
 
 /** 打法页的表里列的状态和气体。 */
@@ -130,6 +144,7 @@ export function collect() {
     foodHeals: Math.floor(turns / regen),
     hallsMin,
     hallsBoss,
+    torchFloors: hallsFloors(),
     purityTurns: GasesImmunity.DURATION,
     works,
     food,

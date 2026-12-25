@@ -2,6 +2,7 @@
 
 import { altarDraft } from './altar-draft';
 import { respawnDraft } from './respawn-draft';
+import { trapDraft } from './trap-draft';
 import type { Draft } from '../core/draft-format';
 
 export const draft = {
@@ -143,15 +144,7 @@ export const draft = {
       digest: 'e1c8d5c97a9e',
     },
   },
-  'trap.ToxicTrap': {
-    en: 'Releases toxic gas that spreads and hurts everyone in it who is not immune, each turn. Damage grows with maximum health and depth.',
-    'zh-Hans':
-      '放出毒气，扩散开来，每回合伤害气体里不免疫的所有角色。生命上限越高、层数越深，伤害越高。',
-    rules: {
-      files: ['logic/levels/traps/ToxicTrap.ts', 'logic/actors/blobs/ToxicGas.ts'],
-      digest: '75960f557569',
-    },
-  },
+  ...trapDraft,
   'trap.FireTrap': {
     en: 'Starts a fire. Anyone in it burns for up to {turns} turns.',
     'zh-Hans': '点起火。站在火里的角色燃烧最多 {turns} 回合。',

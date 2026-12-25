@@ -6,6 +6,8 @@ The table compares only paralysis, terror, lullaby, poison, fire and toxic gas; 
 
 {table.works}
 
+Terror keeps {actors.mobs.Goo}, {actors.mobs.Tengu} and {actors.mobs.King} from attacking for a while: a chance to drink a potion. Lullaby helps little: next to you they soon wake.
+
 ## {actors.mobs.Goo} {#goo}
 
 <!-- rules: logic/actors/mobs/Goo.ts logic/levels/SewerBossLevel.ts logic/actors/buffs/Ooze.ts logic/actors/buffs/Burning.ts logic/actors/mobs/Mob.ts logic/actors/mobs/AiState.ts | digest: f9640fff3078 -->
@@ -18,7 +20,7 @@ The table compares only paralysis, terror, lullaby, poison, fire and toxic gas; 
 
 **[Advice]**
 
-- While it sleeps, throw first from a distance: [it cannot dodge before it notices you](page:mechanics/combat#surprise). Without {items.rings.RingOfShadows} and while not levitating, walking up always wakes it.
+- While it sleeps, throw first from a distance: [it cannot dodge before it notices you](page:mechanics/combat#surprise). Without a {items.rings.RingOfShadows} and while not levitating, walking up always wakes it.
 - On "!!!", get at least {goo.away} cells away: [the moment it has to step, the charge is lost](entry:actors.mobs.Goo). If you cannot get that far, stay and keep hitting.
 - Lure it onto dry ground: [water heals it](entry:actors.mobs.Goo).
 - Ooze does not wear off: step into water to [wash it off](entry:actors.buffs.Ooze), then draw it away again.
@@ -31,7 +33,7 @@ The table compares only paralysis, terror, lullaby, poison, fire and toxic gas; 
 **[Rules]**
 
 - It hits from any distance along a clear straight line; when it sees you but cannot hit, it teleports.
-- Phase: from attack {tengu.attacks} on, if adjacent it jumps away instead, and may turn floor in the arena into visible poison dart traps. The ring along the walls never changes.
+- Phase: from its attack number {tengu.attacks} on, if adjacent it jumps away instead, and may turn floor in the arena into visible poison dart traps. The ring along the walls never changes.
 - The arena door is locked; the {items.keys.IronKey} is in a chest in the room outside.
 
 **[Advice]**
@@ -55,6 +57,7 @@ The table compares only paralysis, terror, lullaby, poison, fire and toxic gas; 
 - Stay next to it and do not back off: [adjacent it does not walk](entry:actors.mobs.DM300); step away and it follows, dropping rocks and repairing.
 - Bring healing and drink it on the spot rather than walking off to recover: [the gas keeps rising](entry:actors.mobs.DM300).
 - Use ranged attacks while it walks up, then fight in melee. [Paralysis works](page:tactics/bosses#what-works): throw {items.potions.PotionOfParalyticGas} from afar, hit it while it is held, and stay out of the gas.
+- Do not use terror on it: it walks off, and on an inactive trap it [repairs itself](entry:actors.mobs.DM300).
 - Drinking {items.potions.PotionOfPurity} [protects you from toxic gas and paralysis](entry:actors.buffs.GasesImmunity) for {purity.turns} turns, good for a close finish.
 
 ## {actors.mobs.King} {#king}
@@ -88,7 +91,7 @@ The table compares only paralysis, terror, lullaby, poison, fire and toxic gas; 
 **[Advice]**
 
 - Kill the fists before the body: [hitting the body while they live is mostly wasted](entry:actors.mobs.Yog).
-- Use wands on the body: [only an attack that lands spawns larvae](entry:actors.mobs.Yog.Larva).
+- Use wands on the body: [only melee and thrown hits spawn larvae](entry:actors.mobs.Yog.Larva).
 - Draw {actors.mobs.Yog.RottingFist} onto dry ground: [water heals it](entry:actors.mobs.Yog.RottingFist).
 - With a wand or throws, fight {actors.mobs.Yog.BurningFist} from a distance: [its ranged attack takes twice as long](entry:actors.mobs.Yog.BurningFist). Closing in pays off only in very heavy armor.
 - Water does not help while you stand by it, since it relights the floor every turn: move away, then [step into water](entry:actors.buffs.Burning).

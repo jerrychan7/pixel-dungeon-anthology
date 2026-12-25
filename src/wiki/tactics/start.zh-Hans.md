@@ -9,7 +9,7 @@
 
 **【建议】**
 
-- 怪物追过来时，紧挨着关上的门等它：它开门进来的那一下还没看见你，你这一击[一定命中](page:mechanics/combat#surprise)。
+- 怪物追过来时，紧挨着关上的门等它：它开门进来的那一下还没看见你，你这一击[一定命中](page:mechanics/combat#surprise)；跑得快的（{actors.mobs.Crab}、{actors.mobs.Bat}）可能先看见你。
 - 看到睡着的怪物，先从远处投掷：[没发现你的怪物不会闪避](page:mechanics/combat#surprise)。不戴{items.rings.RingOfShadows}、也没在飘浮时，走到身边它一定会醒；醒来花它一回合，第一下仍是你先打，只是它能闪避。
 
 ## 搜索 {#searching}
@@ -47,7 +47,7 @@
 **【规则】**
 
 - {items.food.Food}减 {food.energy} 点饥饿值，饥饿值到 {hungry} 进入“饥饿”，到 {starving} 开始挨饿掉血（[各阶段](page:mechanics/hunger#stages)）。
-- 多数普通层各生成一份食物；首领层、最后一家商店那层和最底层没有（[食物从哪里来](page:mechanics/hunger#food-sources)）。
+- 首领层、最后一家商店那层和最底层没有食物，其余每层各有一份（[食物从哪里来](page:mechanics/hunger#food-sources)）。
 
 **【建议】**
 
@@ -57,7 +57,7 @@
 
 ## 试不认识的药剂 {#testing-potions}
 
-<!-- rules: logic/items/potions/Potion.ts logic/actors/blobs/ToxicGas.ts logic/actors/buffs/Burning.ts logic/actors/mobs/npcs/Shopkeeper.ts logic/actors/blobs/Blob.ts | digest: 01797220db29 -->
+<!-- rules: logic/items/potions/Potion.ts logic/actors/blobs/ToxicGas.ts logic/actors/buffs/Burning.ts logic/actors/mobs/npcs/Shopkeeper.ts logic/actors/blobs/Blob.ts logic/levels/Terrain.ts logic/items/potions/PotionOfStrength.ts | digest: b55a9d887b1c -->
 
 **【规则】**
 
@@ -68,8 +68,9 @@
 **【建议】**
 
 - 有卷轴要读的先读，再试药：喝到{items.potions.PotionOfLiquidFlame}，[背包里的卷轴可能被烧掉](entry:actors.buffs.Burning)。
-- 喝之前周围不要有怪物，紧挨着一扇门喝：出毒气就出门走开，关上的门[挡住毒气](page:floors)。
-- 旁边备着水：[着火进水就灭](entry:actors.buffs.Burning)。麻痹时动不了，[闪避也会降低](page:mechanics/combat#accuracy-evasion)。
+- 喝之前周围不要有怪物，站在水里或紧挨着水喝：[着火进水就灭](entry:actors.buffs.Burning)。
+- 旁边又有门更好：出毒气就出门走开，关着的门[挡住气体](page:floors)。两样不能兼得时选水。
+- 麻痹时动不了，[闪避也会降低](page:mechanics/combat#accuracy-evasion)。
 - 别在{actors.mobs.npcs.Shopkeeper}面前试药和卷轴：[他会带着货离开](entry:actors.mobs.npcs.Shopkeeper)。
 - 认出{items.potions.PotionOfStrength}就喝掉：[力量永久提高](entry:items.potions.PotionOfStrength)。
 - 想试就趁层数浅的时候试：[毒气越深越痛](page:floors)。
@@ -134,7 +135,7 @@
 - 卷轴集中给打算长期用的高阶装备：[高阶装备每升一级加得多](page:mechanics/levelling#upgrading)。代价是[等级越高坏得越快](page:mechanics/levelling#durability)。
 - 力量不够拿的装备，升级也能解决一部分：[每升一级力量需求降低](page:mechanics/levelling#upgrading)。
 - 留一张时要在装备坏掉之前用：[升级能补耐久](page:mechanics/levelling#durability)，已经坏了的只修好、[不加等级](entry:items.scrolls.ScrollOfUpgrade)。
-- 别的办法：{items.weapon.melee.ShortSword}重铸、合并[法杖](page:wands)、{actors.mobs.npcs.Blacksmith}[重铸](entry:actors.mobs.npcs.Blacksmith)（留两件同种装备）。
+- 别的办法：强化过的{items.weapon.melee.ShortSword}重铸、合并[法杖](page:wands)、{actors.mobs.npcs.Blacksmith}[重铸](entry:actors.mobs.npcs.Blacksmith)（留两件同种装备）。
 
 ## 墓、遗骸、箱子和雕像 {#dangers}
 
@@ -146,13 +147,13 @@
 
 **【建议】**
 
-- 开{rooms.CRYPT}的墓时站在身边空格少的位置，用法杖打：[法杖不掷命中](page:mechanics/combat#attack-order)。
-- 不要站在遗骸上打开：里面有诅咒物品时[会扣掉一半生命](page:mechanics/identification#cursed)。
+- {rooms.CRYPT}的墓先留着，法杖的充能够一只{actors.mobs.Wraith}一发时再开，站在身边空格少的位置：[法杖不掷命中](page:mechanics/combat#attack-order)，近战很难打中它们。
+- 翻遗骸前看好最近的门：里面有诅咒物品时[会冒出一只{actors.mobs.Wraith}](page:mechanics/identification#cursed)，退到门外紧挨着门等它，它进门时[必中](page:mechanics/combat#surprise)。
 - 血少时别开箱子：[可能是宝箱怪](entry:actors.mobs.Mimic)。
 - 没准备好别打{actors.mobs.Statue}：[不打它就不动](entry:actors.mobs.Statue)。
 - 血少时别碰{rooms.ALTAR}的火：[它会引来怪物](entry:rooms.ALTAR)。
 
-## 露水瓶和上楼 {#dew-vial}
+## 露珠瓶和上楼 {#dew-vial}
 
 <!-- rules: logic/items/DewVial.ts logic/items/Dewdrop.ts logic/actors/hero/Hero.ts | digest: 969cc1d6d776 -->
 
@@ -164,5 +165,5 @@
 
 **【建议】**
 
-- 满血时顺路收露水，快满了就留着：[满瓶才能救命](entry:items.DewVial)。
+- 满血时顺路收露珠，快满了就留着：[满瓶才能救命](entry:items.DewVial)。
 - 带不走或暂时不用的东西放原地，需要时再上楼拿：[楼层会保存](page:floors)，只是走楼梯[要花饥饿值](page:mechanics/hunger#other-changes)。

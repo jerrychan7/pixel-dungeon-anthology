@@ -93,7 +93,7 @@
 
 **【规则】**
 
-- 视野在普通层越往下越短，最少只有 {halls.min} 格，首领层是 {halls.boss} 格。商店层和首领层以外每层生成一支{items.Torch}。
+- 视野在普通层越往下越短，最少只有 {halls.min} 格，首领层是 {halls.boss} 格。第 {halls.torchFloors} 层每层生成一支{items.Torch}。
 - {actors.mobs.Succubus}会[魅惑](entry:actors.buffs.Charm)你。
 - {actors.mobs.Eye}的射线无视护甲。
 - {actors.mobs.Scorpio}只在不相邻时攻击。

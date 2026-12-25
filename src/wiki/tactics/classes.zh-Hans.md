@@ -37,7 +37,7 @@
 
 **【建议】**
 
-- 用门挡视线接近怪物：戴着潜行戒指[更难被发现](entry:items.rings.RingOfShadows)，有机会趁[它没发现你](page:mechanics/combat#surprise)打中；走到身边仍可能惊醒它。
+- 用门挡视线接近怪物：戴着{items.rings.RingOfShadows}[更难被发现](entry:items.rings.RingOfShadows)，有机会趁[它没发现你](page:mechanics/combat#surprise)打中；走到身边仍可能惊醒它。
 - 护甲别换得超过力量：[力量富余才有闪避加成](page:mechanics/combat#accuracy-evasion)。
 - 专精选[{sub.ASSASSIN}](page:heroes#assassin)：喜欢偷袭时，[偷袭额外加伤害](page:mechanics/combat#surprise)；对部分怪物无效。
 - 专精选[{sub.FREERUNNER}](page:heroes#freerunner)：喜欢边走边打、随时撤时，[走动中闪避和速度提高](page:heroes#freerunner)，挨饿时失效。
@@ -55,4 +55,4 @@
 - 先扔{items.weapon.missiles.Boomerang}再近战：[回旋镖会飞回来，还能升级](entry:items.weapon.missiles.Boomerang)。
 - 别让怪物贴上来才扔：[对相邻的目标投掷命中减半](page:mechanics/combat#hit-chance)。
 - 专精选[{sub.SNIPER}](page:heroes#sniper)：以投掷为主时，[远程无视护甲](page:mechanics/combat#armor)。
-- 专精选[{sub.WARDEN}](page:heroes#warden)：喜欢利用高草时，[踩草得树皮护甲，植物更有用](page:heroes#warden)；开了禁用草药的挑战时收益变少。
+- 专精选[{sub.WARDEN}](page:heroes#warden)：喜欢利用高草时，[踩草得树肤，植物更有用](page:heroes#warden)；开了禁用草药的挑战时收益变少。

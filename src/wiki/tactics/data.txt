@@ -4,6 +4,11 @@
   "foodHeals": 26,
   "hallsMin": 1,
   "hallsBoss": 3,
+  "torchFloors": [
+    22,
+    23,
+    24
+  ],
   "purityTurns": 5,
   "works": [
     {

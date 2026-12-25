@@ -72,6 +72,7 @@ function values(text: string, data: Tactics, ctx: RenderContext): Values {
     'food.heal': data.foodHeals,
     'halls.min': data.hallsMin,
     'halls.boss': data.hallsBoss,
+    'halls.torchFloors': range(data.torchFloors[0] ?? 0, data.torchFloors.at(-1) ?? 0),
     'purity.turns': data.purityTurns,
     'caves.view': data.cavesView,
     'goo.heal': data.goo.healing,

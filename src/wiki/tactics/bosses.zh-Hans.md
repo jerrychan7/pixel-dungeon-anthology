@@ -6,6 +6,8 @@
 
 {table.works}
 
+恐惧能让{actors.mobs.Goo}、{actors.mobs.Tengu}和{actors.mobs.King}一阵子不出手，可以趁机喝药。催眠用处不大：你在旁边它很快又醒。
+
 ## {actors.mobs.Goo} {#goo}
 
 <!-- rules: logic/actors/mobs/Goo.ts logic/levels/SewerBossLevel.ts logic/actors/buffs/Ooze.ts logic/actors/buffs/Burning.ts logic/actors/mobs/Mob.ts logic/actors/mobs/AiState.ts | digest: f9640fff3078 -->
@@ -54,7 +56,8 @@
 
 - 贴住它打，别走开：[相邻时它不走动](entry:actors.mobs.DM300)，退开它就跟上来，落石、修理。
 - 开打前备好治疗手段，生命不够就当场喝药，不要走开回血：[毒气一直在冒](entry:actors.mobs.DM300)。
-- 它走过来的几步用远程打，挨上以后就近战。[麻痹对它有效](page:tactics/bosses#what-works)：隔远扔{items.potions.PotionOfParalyticGas}，趁它不动打，自己别进气体。
+- 它走过来的几步用远程打，挨上以后就近战。[麻痹对它有效](page:tactics/bosses#what-works)：隔远扔{items.potions.PotionOfParalyticGas}，趁它不动用远程打，自己别进气体。
+- 别对它用恐惧：它会走动，踩到失效陷阱就[修复自己](entry:actors.mobs.DM300)。
 - {items.potions.PotionOfPurity}喝下后 {purity.turns} 回合[不怕毒气和麻痹](entry:actors.buffs.GasesImmunity)，适合贴身硬拼的时候。
 
 ## {actors.mobs.King} {#king}
@@ -88,7 +91,7 @@
 **【建议】**
 
 - 先打拳头再打本体：[拳头在时打本体很亏](entry:actors.mobs.Yog)。
-- 打本体用法杖：[只有挨到攻击才生幼虫](entry:actors.mobs.Yog.Larva)。
+- 打本体用法杖：[只有近战和投掷打中才生幼虫](entry:actors.mobs.Yog.Larva)。
 - 把{actors.mobs.Yog.RottingFist}引到干地上：[它在水里回血](entry:actors.mobs.Yog.RottingFist)。
 - 有法杖或投掷就隔开打{actors.mobs.Yog.BurningFist}：[它远程一次花两倍时间](entry:actors.mobs.Yog.BurningFist)。护甲很厚时贴身才划算。
 - 贴着它时踩水没有用，它每回合重新点火：离开以后再[踩水](entry:actors.buffs.Burning)。

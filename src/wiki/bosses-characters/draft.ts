@@ -164,8 +164,8 @@ export const draft = {
     rules: { files: ['logic/actors/mobs/Tengu.ts'], digest: '6ec75ea29a56' },
   },
   tenguTraps: {
-    en: 'Each teleport can turn a few dormant traps into poison dart traps. The ring along the walls never changes.',
-    'zh-Hans': '每次瞬移可能把几个失效的陷阱变成毒镖陷阱。靠墙一圈不会变。',
+    en: 'Each teleport can turn a few dormant traps into visible poison dart traps. The ring along the walls never changes.',
+    'zh-Hans': '每次瞬移可能把几个失效的陷阱变成看得见的毒镖陷阱。靠墙一圈不会变。',
     rules: {
       files: ['logic/actors/mobs/Tengu.ts', 'logic/levels/PrisonBossLevel.ts'],
       digest: '7aa75930ee88',

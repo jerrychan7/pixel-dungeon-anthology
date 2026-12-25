@@ -9,8 +9,8 @@
 
 **[Advice]**
 
-- When a monster follows you, wait right beside the closed door: as it walks through it has not seen you yet, so your blow [cannot miss](page:mechanics/combat#surprise).
-- Throw something at a sleeping monster from a distance: [an unaware monster does not dodge](page:mechanics/combat#surprise). Without {items.rings.RingOfShadows} and while not levitating, walking up to it wakes it for certain; waking costs it a turn, so you still strike first, but it can dodge.
+- When a monster follows you, wait right beside the closed door: as it walks through it has not seen you yet, so your blow [cannot miss](page:mechanics/combat#surprise). Fast ones ({actors.mobs.Crab}, {actors.mobs.Bat}) may see you first.
+- Throw something at a sleeping monster from a distance: [an unaware monster does not dodge](page:mechanics/combat#surprise). Without a {items.rings.RingOfShadows} and while not levitating, walking up to it wakes it for certain; waking costs it a turn, so you still strike first, but it can dodge.
 
 ## Searching {#searching}
 
@@ -47,7 +47,7 @@
 **[Rules]**
 
 - {items.food.Food} takes off {food.energy} hunger. At {hungry} you are hungry; at {starving} you starve and lose health ([stages](page:mechanics/hunger#stages)).
-- Most ordinary floors get one food item; boss floors, the floor of the last shop and the bottom floor do not ([where food comes from](page:mechanics/hunger#food-sources)).
+- Boss floors, the floor of the last shop and the bottom floor get no food; every other floor gets one ([where food comes from](page:mechanics/hunger#food-sources)).
 
 **[Advice]**
 
@@ -57,7 +57,7 @@
 
 ## Trying an unknown potion {#testing-potions}
 
-<!-- rules: logic/items/potions/Potion.ts logic/actors/blobs/ToxicGas.ts logic/actors/buffs/Burning.ts logic/actors/mobs/npcs/Shopkeeper.ts logic/actors/blobs/Blob.ts | digest: 01797220db29 -->
+<!-- rules: logic/items/potions/Potion.ts logic/actors/blobs/ToxicGas.ts logic/actors/buffs/Burning.ts logic/actors/mobs/npcs/Shopkeeper.ts logic/actors/blobs/Blob.ts logic/levels/Terrain.ts logic/items/potions/PotionOfStrength.ts | digest: b55a9d887b1c -->
 
 **[Rules]**
 
@@ -68,8 +68,9 @@
 **[Advice]**
 
 - Read the scrolls you mean to read before trying potions: {items.potions.PotionOfLiquidFlame} [may burn scrolls in your backpack](entry:actors.buffs.Burning).
-- Drink with no monster around and right beside a door: if it is toxic gas, step out; the closed door [holds the gas back](page:floors).
-- Have water at hand: [it puts out fire](entry:actors.buffs.Burning). While paralysed you cannot move and [dodge worse](page:mechanics/combat#accuracy-evasion).
+- Drink with no monster around, standing in water or right beside it: [water puts out fire](entry:actors.buffs.Burning).
+- A door nearby helps too: if it is toxic gas, step out; a closed door [holds gas back](page:floors). If you cannot have both, choose the water.
+- While paralysed you cannot move and [dodge worse](page:mechanics/combat#accuracy-evasion).
 - Do not test potions or scrolls in front of {actors.mobs.npcs.Shopkeeper}: [he leaves with his goods](entry:actors.mobs.npcs.Shopkeeper).
 - Drink {items.potions.PotionOfStrength} as soon as you know it: [the strength is permanent](entry:items.potions.PotionOfStrength).
 - Try potions early: [toxic gas hurts more deeper down](page:floors).
@@ -134,7 +135,7 @@
 - Put scrolls into the high-tier gear you mean to keep: [each level gives it more](page:mechanics/levelling#upgrading). The price: [the higher the level, the faster it wears](page:mechanics/levelling#durability).
 - Gear you are not strong enough for can be helped by upgrades: [each level lowers the requirement](page:mechanics/levelling#upgrading).
 - If you keep one back, use it before the gear breaks: [an upgrade restores durability](page:mechanics/levelling#durability), but on broken gear it only repairs and [adds no level](entry:items.scrolls.ScrollOfUpgrade).
-- Other ways: reforging with the {items.weapon.melee.ShortSword}, merging [wands](page:wands), and the [reforge](entry:actors.mobs.npcs.Blacksmith) of {actors.mobs.npcs.Blacksmith} (keep two of a kind).
+- Other ways: reforging with an upgraded {items.weapon.melee.ShortSword}, merging [wands](page:wands), and the [reforge](entry:actors.mobs.npcs.Blacksmith) of {actors.mobs.npcs.Blacksmith} (keep two of a kind).
 
 ## Tombs, remains, chests and statues {#dangers}
 
@@ -146,8 +147,8 @@
 
 **[Advice]**
 
-- Open tombs in a {rooms.CRYPT} where few cells around you are free, and use a wand: [wands never miss](page:mechanics/combat#attack-order).
-- Do not open remains while standing on them: a cursed item inside then [takes half your health](page:mechanics/identification#cursed).
+- Leave the tombs of a {rooms.CRYPT} until a wand has a charge for each {actors.mobs.Wraith}, and open them where few cells around you are free: [wands never miss](page:mechanics/combat#attack-order), melee rarely hits them.
+- Before searching remains, note the nearest door: a cursed item inside [calls up a {actors.mobs.Wraith}](page:mechanics/identification#cursed). Step out, wait right beside the door, and your strike as it comes in [cannot miss](page:mechanics/combat#surprise).
 - When hurt, leave chests shut: [one may be a mimic](entry:actors.mobs.Mimic).
 - Leave {actors.mobs.Statue} until you are ready: [it does not move unless hit](entry:actors.mobs.Statue).
 - When hurt, stay off the fire of the {rooms.ALTAR}: [it draws monsters](entry:rooms.ALTAR).

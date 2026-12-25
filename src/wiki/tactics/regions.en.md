@@ -60,7 +60,7 @@
 
 **Quest: {actors.mobs.npcs.Blacksmith}** (one of floors {blacksmith.floors})
 
-- If asked for {blacksmith.gold} of {items.quest.DarkGold}: [mining costs hunger](entry:actors.mobs.npcs.Blacksmith), so take food.
+- If asked for {blacksmith.gold} pieces of {items.quest.DarkGold}: [mining costs hunger](entry:actors.mobs.npcs.Blacksmith), so take food.
 - If asked for bat blood: land the [killing blow](entry:actors.mobs.npcs.Blacksmith) on {actors.mobs.Bat} with the {items.quest.Pickaxe} in hand.
 - The reward is one [reforge](entry:actors.mobs.npcs.Blacksmith).
 
@@ -85,7 +85,7 @@
 
 **Quest: {actors.mobs.npcs.Imp}** (one of floors {imp.floors})
 
-- Killing golems takes {imp.golem} of {items.quest.DwarfToken}, killing monks {imp.monk}. The reward is an identified [upgraded but cursed ring](entry:actors.mobs.npcs.Imp): to be able to take it off, read {items.scrolls.ScrollOfRemoveCurse} while it is still in the backpack.
+- He asks for {imp.golem} tokens ({items.quest.DwarfToken}) from golems or {imp.monk} from monks. The reward is an identified [upgraded but cursed ring](entry:actors.mobs.npcs.Imp): to be able to take it off, read {items.scrolls.ScrollOfRemoveCurse} while it is still in the backpack.
 
 ## {region.26} {#halls}
 
@@ -93,8 +93,8 @@
 
 **[Rules]**
 
-- On ordinary floors sight shortens with depth, down to {halls.min} cells; the boss floor has {halls.boss}. Every floor but the shop and boss floors gets one {items.Torch}.
-- {actors.mobs.Succubus} can give you [charm](entry:actors.buffs.Charm).
+- On ordinary floors sight shortens with depth, as short as {halls.min}; the boss floor has {halls.boss}. Each of floors {halls.torchFloors} gets one {items.Torch}.
+- {actors.mobs.Succubus} [can charm you](entry:actors.buffs.Charm).
 - The beam of {actors.mobs.Eye} ignores armor.
 - {actors.mobs.Scorpio} attacks only when not adjacent.
 
