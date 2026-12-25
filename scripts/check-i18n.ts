@@ -1,7 +1,8 @@
 // 检查多语言：没经过 t 的英文只许减少，每个键都要有人用，加载和构造时不取词。实现在 scripts/lib/i18n/。
 // 每个文件还剩几处英文记在 scripts/lib/i18n/remaining.json。迁完一批以后用 --update 把记录改小（不会改大）。
 // 加 --all 列出每一处英文。退出码：0 没有问题；1 有问题。
-// --wiki <语言代码> 只查这一种语言的 wiki 词条，缺一条也算问题，见 docs/operations/writing-wiki.md。
+// --wiki <语言代码> 只查这一种语言的 wiki 词条和正文，缺一条、缺一篇也算问题，见
+// docs/operations/writing-wiki.md。
 
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -39,6 +40,7 @@ import { glossaryOf } from './lib/i18n/glossary.ts';
 import { compareBaseline, readBaseline, translatedLines } from './lib/i18n/glossary-lines.ts';
 import { hantProblems, punctuationProblems } from './lib/i18n/punctuation.ts';
 import { checkWiki, wikiDirs, wikiUnused } from './lib/i18n/wiki.ts';
+import { checkBodies } from './lib/i18n/wiki-body.ts';
 import { LANGUAGE_CODES, type LanguageCode, languageInfo } from '../src/shared/languages.ts';
 
 const root = process.cwd();
@@ -52,13 +54,20 @@ if (wikiAt >= 0) {
     process.exit(1);
   }
   const { missing, problems, notes, total } = await checkWiki(root, code);
+  const bodies = checkBodies(root, code, true);
   for (const [dir, lacking] of missing) {
     console.log(`${dir}/${code}.ts 缺 ${lacking.length} 条：${lacking.join(' ')}`);
   }
-  console.log([...notes, ...problems].join('\n'));
+  for (const file of bodies.missing) {
+    console.log(`缺正文 ${file}`);
+  }
+  console.log([...notes, ...bodies.notes, ...problems, ...bodies.problems].join('\n'));
   const lacking = [...missing.values()].flat().length;
-  console.log(`wiki ${code}：共 ${total} 条，缺 ${lacking} 条，${problems.length} 处问题。`);
-  process.exit(lacking === 0 && problems.length === 0 ? 0 : 1);
+  const wrong = problems.length + bodies.problems.length;
+  console.log(
+    `wiki ${code}：共 ${total} 条，缺 ${lacking} 条，缺 ${bodies.missing.length} 篇正文，${wrong} 处问题。`,
+  );
+  process.exit(lacking === 0 && bodies.missing.length === 0 && wrong === 0 ? 0 : 1);
 }
 
 const files = ['content', 'logic', 'platform', 'render', 'shared', 'ui']
@@ -215,6 +224,15 @@ for (const code of wikiStarted) {
     failed += code === 'zh-Hans' ? 1 : 0;
   }
   for (const problem of problems) {
+    console.log(problem);
+    failed += 1;
+  }
+}
+
+// 机制说明和打法页的正文。没译的语言没有文件，不算问题；该有这几页的语言缺了算。
+for (const code of LANGUAGE_CODES.filter((one) => one !== 'en')) {
+  const { missing: lacking, problems } = checkBodies(root, code, false);
+  for (const problem of [...lacking.map((file) => `缺正文 ${file}`), ...problems]) {
     console.log(problem);
     failed += 1;
   }

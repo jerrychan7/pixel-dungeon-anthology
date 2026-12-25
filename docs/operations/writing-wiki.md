@@ -98,7 +98,7 @@
 
 页首目录和按名字搜索里，除了条目，还有带锚点的小标题。要让一节能搜到，给它锚点：`<Heading anchor="锚点">标题</Heading>`，机制说明的标题本来就有。名字取渲染出的标题，中英文各取各的，不用另外登记。锚点发布以后不改。
 
-链到别的页的某一节用 `<PageLink page="页面" anchor="锚点">文字</PageLink>`，机制说明里写 `page:页面名#锚点`；那一页没有这个锚点时生成失败。
+链到别的页的某一节用 `<PageLink page="页面" anchor="锚点">文字</PageLink>`，机制说明里写 `page:页面名#锚点`；那一页没有这个锚点时生成失败。链接的文字是机制说明或打法页里那一节的标题时，用 `core/markdown.ts` 的 `sectionTitle(页面, 锚点, 语言)` 从正文里取，引号写在词条里（`heroes` 的 `sectionName`），不把标题另抄进词条。
 
 读者会用的别的词（陷阱、诅咒、解毒、旧译名）登记在 `src/wiki/core/aliases.ts`。
 
@@ -115,7 +115,7 @@
 新写的文字按分类放在各自目录的 `i18n/` 里，共用标签在 `src/wiki/core/i18n/`，页面标题和描述在 `src/wiki/layout/seo/i18n/`：`en.ts` 定有哪些键，`zh-Hans.ts` 是简体中文，两个都要写全；`sources.ts`、`zh-Hans.sources.ts` 用 `ownSources` 写出处，不用逐条添。键里的点号在文件里写成嵌套的对象。分类的 `draft.ts` 用 `wikiTexts` 把它们合成条目，代码里用带点号的完整键取。
 讲规则的句子在本目录的 `text-rules.ts` 里写依据哪些文件（从 `src/` 起）和摘要，依据相同的键列在一项里，摘要用 `pnpm run wiki digest <文件…>` 算。随数量变的英文写成 `{ one, other }`，按占位符 `{n}` 或 `{count}` 的数选。给别的分类显示的句子用 `TextRef`，占位符的值写在它的 `params` 里（数、范围，或 `{ entry: 编号 }`）。句子里不写数字，数字用 `{名字}` 占位，从取数结果填。多个分类都要的标签用 `ctx.common(键)`。没人用的键 `pnpm run i18n` 会报。
 
-机制说明（K、L）的正文是目录里的 `en.md` 和 `zh-Hans.md`，用 `readMarkdown(import.meta.url, ctx.language)` 读进来交给 `<Markdown source={正文} values={占位符的值} />`，单独占一行的 `{table.名字}` 换成 `tables` 里的表，支持的写法见 `core/markdown.ts` 开头。每个标题末尾写 `{#锚点}`，两种语言相同。有文字的每一节，在标题下面（或者上一级标题下面、文件开头）写一行 `<!-- rules: logic/a.ts logic/b.ts | digest: 摘要 -->`；用 `markdownProblems` 查占位符和直接写的数字。每条公式配一个测试，和规则代码用固定种子跑很多次的结果比。
+机制说明（K、L）的正文是目录里的 `en.md` 和 `zh-Hans.md`（别的语言的译文见[翻译机制说明和打法的正文](#翻译机制说明和打法的正文)），用 `readMarkdown(import.meta.url, ctx.language)` 读进来交给 `<Markdown source={正文} values={占位符的值} />`，单独占一行的 `{table.名字}` 换成 `tables` 里的表，支持的写法见 `core/markdown.ts` 开头。每个标题末尾写 `{#锚点}`，两种语言相同。有文字的每一节，在标题下面（或者上一级标题下面、文件开头）写一行 `<!-- rules: logic/a.ts logic/b.ts | digest: 摘要 -->`；用 `markdownProblems` 查占位符和直接写的数字。每条公式配一个测试，和规则代码用固定种子跑很多次的结果比。
 
 ## 用组件写页面
 
@@ -160,7 +160,7 @@ function Luck(props: { rows: Data['luck'] }) {
 | 列表 | `<List items={[…]} />` |
 | 别处的图 | `<ItemSprite id="条目编号" name="名字" />`、`<MobSprite …>`，别的图用 `<Sprite of={图块} name="名字" />`。旁边已经写着名字时不给 `name` |
 | 页首总表 | `<Overview tables={[…]} />`，每行给条目编号、图和各格 |
-| 机制说明、打法 | `<Markdown source={…} values={…} tables={{ 名字: 表 }} />`。正文分栏写规则和建议时加 `asides`，见[打法页](../architecture/wiki.md#打法页) |
+| 机制说明、打法 | `<Markdown source={…} values={…} tables={{ 名字: 表 }} />`。正文分栏写规则和建议时加 `asides`（两种栏显示的名字），见[打法页](../architecture/wiki.md#打法页) |
 | 数值 | 函数 `ltr`、`range`、`span`、`signed`、`times`（×1.5）、`percent`；抽样得到的概率用 `wholePercent`，两个概率写成一段用 `percentRange`；“3 回合”用 `<Turns n={3} />` |
 | 连着的层数写成 1–3、6 | `core/floor-spans.ts` 的 `floorSpans(层数)` |
 | 物品由谁掉落 | `<DroppedBy id="条目编号" />` |
@@ -260,7 +260,7 @@ spoiler: { en: 'This page shows …', 'zh-Hans': '这一页写明了……' },
 
    `src/wiki` 里有没提交的改动时不给存，免得拿改了一半的页面当参照。main 上的页面本身改过以后，参照就过时了，要重新存。
 
-2. 边改边比，只比改到的页面，几秒钟一次，不用排队。首页写成 `home`。机制说明和打法只有 `en`、`zh-Hans`：
+2. 边改边比，只比改到的页面，几秒钟一次，不用排队。首页写成 `home`。机制说明和打法只在 `core/pages.ts` 的 `MECHANICS_LANGUAGES` 列出的语言里生成：
 
    ```bash
    pnpm run wiki:compare --page monsters --lang en,zh-Hans,zh-Hant,ar
@@ -296,7 +296,7 @@ import ru from './ru';
 export default ownSources(ru, '自译，未经母语者审校');
 ```
 
-引用路径里 `core/` 前面的 `../` 个数随目录深度变，照同目录的 `zh-Hans.ts` 写。不改 `en.ts`、`zh-Hans.ts`、`text-rules.ts` 和页面代码；发现英文写错或和中文说的不一样时报给派任务的代理。机制说明和打法的 `.md` 只有英文和简体中文，不译。繁体中文是单独一种语言，要自己译。
+引用路径里 `core/` 前面的 `../` 个数随目录深度变，照同目录的 `zh-Hans.ts` 写。不改 `en.ts`、`zh-Hans.ts`、`text-rules.ts` 和页面代码；发现英文写错或和中文说的不一样时报给派任务的代理。机制说明和打法的 `.md` 正文另有写法，见[翻译机制说明和打法的正文](#翻译机制说明和打法的正文)。繁体中文是单独一种语言，要自己译。
 
 **占位符。** `{wand}`、`{n}`、`{depth}` 这类原样保留，个数和名字要和英文一致，可以换位置。名字（物品、怪物、状态、房间等）由程序填游戏自己的译名，或者填 wiki 别的词条，不要自己写在句子里。填进去的名字是词典里的原形，不按格变化。不知道一个占位符填什么时，对照同一个键的中文，或者在本分类的 `.tsx` 里搜这个键。句子里不直接写数字。从右往左的语言里，紧挨占位符的 `+ - : / %` 和它一起写在 U+2066、U+2069 中间。
 
@@ -315,6 +315,34 @@ pnpm run i18n --wiki ru
 缺一条或有一处问题时退出码是 1。“和英文相同”只是请确认不是漏译。俄语这类有词形变化的语言，术语表的不一致只列出来，请逐条看。文件的类型另用 `pnpm run typecheck` 查。
 
 **看页面：** `pnpm run wiki --lang en,ru` 生成到 `wiki.ignore/`，标题字体缺字时它会报错；再运行它打印出的 `python3 -m http.server` 命令。没译的句子显示英文。这条命令重新取数，占内存多，几个代理不要同时运行。
+
+### 翻译机制说明和打法的正文
+
+一共八篇：`src/wiki/mechanics/题目/en.md` 四篇和 `src/wiki/tactics/页名.en.md` 四篇。译文放在同一个目录，文件名里的 `en` 换成语言代码。`zh-Hans` 的八篇和英文一起写，下面关于第一行和 `rules` 注释行的两条对它不适用。
+
+**要和英文一样的：**
+
+- 节：每个标题的 `#` 个数和末尾的 `{#锚点}`，各节的次序。
+- 每一节里段落、列表项、表、表的行和列的个数。
+- 占位符和链接地址，各自的个数。占位符可以换位置。
+- 单独占一行的 `{table.名字}`、`{rules}`、`{advice}`，以及它们的次序。后两个是打法页的栏标记，页面上显示的栏名取自 `src/wiki/tactics/i18n/` 的 `rules` 和 `advice`。
+- 数字只能由占位符带来；英文里直接写着的数（公式里的）照抄。
+
+**不抄英文的 `<!-- rules: … -->` 行。** 第一行写 `<!-- en: 摘要 -->`。摘要按英文文件算，算的时候去掉 `rules` 注释行，换行写法和行末空白不影响结果。英文改了以后摘要对不上，检查列出过期的译文。
+
+```bash
+pnpm run wiki digest --lang ru            # 列出这种语言已有的译文第一行应写什么
+pnpm run wiki digest --lang ru --write    # 写进去
+pnpm run wiki digest src/wiki/tactics/start.ru.md --write    # 只写一篇
+```
+
+**写进摘要就是在说这篇译文已经对照现在的英文看过、改好了。** 只为让检查通过而写，读者看到的就是和英文对不上的页面。
+
+**检查。** `pnpm run i18n --wiki ru` 连同词条一起查这种语言的八篇，缺一篇也算问题；不需要先生成页面。上面各条之外还查：标点和用字（和词条一样的几项）、从右往左的语言里会错位的符号，以及术语。术语按同一节里同一个位置的英文段落对照术语表；简体中文、繁体中文、日语的不一致算问题，别的语言只列出来。确实该用别的说法时，在 `scripts/lib/i18n/glossary.json` 那个术语的 `except` 里登记问题行给出的名字（例如 `wiki/mechanics/combat#armor:item1`，可以以 `*` 结尾）。和英文一字不差的段落只提示。
+
+不带 `--wiki` 的 `pnpm run i18n` 查已有的全部正文；缺的文件只在这种语言列在 `MECHANICS_LANGUAGES` 里时算问题。简体中文不比各节里的个数、占位符、链接和数字（它有两处分段和占位符个数与英文不同），术语的不一致只算提示。实现在 `scripts/lib/i18n/wiki-body.ts`。
+
+**让页面生成出来。** `src/wiki/core/pages.ts` 的 `MECHANICS_LANGUAGES` 列出有这八页的语言。一种语言的八篇都通过检查以后把它加进去；没列的语言链到英文版，繁体中文链到简体版。
 
 ## 运行和检查
 

@@ -3,7 +3,9 @@ import type { en } from './en';
 
 export default {
   intro:
-    "“Rules” oyun kurallarının yaptıklarını sıralar. “Advice” ise bu Wiki'nin o kurallardan çıkardığı kendi önerisidir; her tavsiye, dayandığı bilginin yazılı olduğu yere bağlantı vererek gerekçesini belirtir.",
+    "“{rules}” oyun kurallarının yaptıklarını sıralar. “{advice}” ise bu Wiki'nin o kurallardan çıkardığı kendi önerisidir; her tavsiye, dayandığı bilginin yazılı olduğu yere bağlantı vererek gerekçesini belirtir.",
+  rules: 'Kurallar',
+  advice: 'Tavsiyeler',
   newcomer: 'Ekranı henüz tanımıyor musun? Önce şunları oku: {screen}, {controls}.',
   spoilerBosses:
     'Bu sayfa her baş düşmanın nasıl davrandığını ve onunla nasıl dövüşüleceğini gösterir.',

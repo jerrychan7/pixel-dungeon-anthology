@@ -47,7 +47,7 @@ wiki 页面的 `<head>` 由外壳里的 `Head` 组件写出，分类和页面都
 
 **哪些页面该收录**也由程序算，不靠记：
 
-- 这种语言的 wiki 文字全部译好，才收录：按 [translations.ts](../../src/wiki/core/translations.ts) 的 `wikiComplete` 算，词条一条不缺。机制说明和打法的 Markdown 本来只有英文和简体中文，不算在内。
+- 这种语言的 wiki 文字全部译好，才收录：按 [translations.ts](../../src/wiki/core/translations.ts) 的 `wikiComplete` 算，词条一条不缺。机制说明和打法的 Markdown 不算在内：`MECHANICS_LANGUAGES` 里没有的语言不生成这八页，列进去的语言由 `pnpm run i18n` 查缺文件。
 - 版本库里另有一张[收录语言表](../../scripts/seo/indexed-languages.ts)，和算出来的结果两边对照，不一样就打包失败。这样某种语言因为漏了一条词条而整个退出收录，或者新译全的语言没人看过就开始收录，都会被发现。新语言的译文看过以后把它加进表里。
 - 只有一个 wiki 的时候，`/wiki/` 那几页不收录：它只有一个标题和一个链接，也没有别的页面链到它。有了第二个 wiki 自动改成收录。
 - `404.html` 不收录。

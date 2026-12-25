@@ -97,8 +97,6 @@ export default {
   comboLink: 'コンボ表',
   armorShared: '職業の能力の共通ルール',
   armorKit: '職業専用の鎧は、{king}（{depth}階）が落とす{kit}で作る。',
-  upgradingSection: '「Upgrading items」',
-  noticingSection: '「Noticing hidden things」',
-  levelsSection: '「Experience and hero levels」',
+  sectionName: '「{title}」',
   wandsLink: '杖のページ',
 } satisfies WikiTranslation<typeof en>;

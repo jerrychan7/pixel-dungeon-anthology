@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { headingTexts } from './body';
+import { MECHANICS_LANGUAGES } from './pages';
 import { generateSite, type SiteOptions, styleProblems } from './site';
 import { storedCollect, TEST_ATLAS } from './testing';
 
@@ -25,7 +26,10 @@ describe('generateSite', () => {
     expect(paths).toContain('wiki/ja/index.html');
     expect(paths).toContain('wiki/original/ja/monsters/index.html');
     expect(paths).toContain('wiki/original/mechanics/hunger/index.html');
-    expect(paths).not.toContain('wiki/original/ja/mechanics/hunger/index.html');
+    // 机制说明和打法只在有这种语言的正文时生成。
+    expect(paths.includes('wiki/original/ja/mechanics/hunger/index.html')).toBe(
+      MECHANICS_LANGUAGES.includes('ja'),
+    );
     expect(paths.filter((path) => path.includes('example'))).toEqual([]);
     expect(site.problems).toEqual([]);
   });

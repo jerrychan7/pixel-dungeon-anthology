@@ -111,20 +111,22 @@ function Block(props: { lines: readonly string[]; values: TextValues; top: numbe
 /** 正文里的一栏是哪一种：规则，或者按规则推出的建议。 */
 export type AsideKind = 'fact' | 'advice';
 
-/** 单独占一行的 **【名字】** 或 **[名字]** 开一栏，到下一栏或下一个标题为止。 */
-const ASIDE = /^\*\*[【[]([^\]】]+)[\]】]\*\*$/;
+/** 单独占一行的 {rules} 或 {advice} 开一栏，到下一栏或下一个标题为止。各语言的正文都这样写。 */
+const ASIDE = /^\{(rules|advice)\}$/;
+const KINDS = { rules: 'fact', advice: 'advice' } as const;
 
 interface Part {
   /** null 是不在栏里的内容。 */
   readonly kind: AsideKind | null;
-  readonly label: string;
+  readonly label: JSX.Element;
   readonly blocks: string[];
 }
 
-type Asides = Readonly<Record<string, AsideKind>>;
+/** 两种栏在页面上显示的名字。 */
+export type AsideLabels = Readonly<Record<AsideKind, JSX.Element>>;
 
 // 按栏分开。标题结束一栏。
-function partsOf(blocks: readonly string[], asides: Asides): Part[] {
+function partsOf(blocks: readonly string[], asides: AsideLabels | undefined): Part[] {
   let open: Part = { kind: null, label: '', blocks: [] };
   const parts = [open];
   const start = (part: Part): void => {
@@ -132,13 +134,13 @@ function partsOf(blocks: readonly string[], asides: Asides): Part[] {
     parts.push(part);
   };
   for (const block of blocks) {
-    const label = ASIDE.exec(block)?.[1];
-    if (label !== undefined) {
-      const kind = asides[label];
-      if (kind === undefined) {
-        throw new Error(`没有登记叫「${label}」的一栏。`);
+    const marker = ASIDE.exec(block)?.[1];
+    if (marker === 'rules' || marker === 'advice') {
+      if (asides === undefined) {
+        throw new Error(`这一页的正文不分栏，不能写 {${marker}}。`);
       }
-      start({ kind, label, blocks: [] });
+      const kind = KINDS[marker];
+      start({ kind, label: asides[kind], blocks: [] });
       continue;
     }
     if (headingOf(block) !== null && open.kind !== null) {
@@ -167,11 +169,11 @@ function grouped(parts: readonly Part[]): Part[][] {
 const SIGN = tileSprite(29);
 
 // 不含表格的一段。
-function Text(props: { source: string; values: TextValues; asides: Asides }) {
+function Text(props: { source: string; values: TextValues; asides: AsideLabels | undefined }) {
   const blocks = props.source
     .replaceAll('\r\n', '\n')
     .replaceAll(/^ *<!--.*--> *$/gm, '')
-    .replaceAll(/^(#{1,4} .*)$/gm, '\n$1\n')
+    .replaceAll(/^(#{1,4} .*|\{(?:rules|advice)\} *)$/gm, '\n$1\n')
     .split(/\n\s*\n/)
     .map((part) => part.trim())
     .filter((part) => part !== '');
@@ -200,17 +202,17 @@ function Text(props: { source: string; values: TextValues; asides: Asides }) {
 
 /**
  * 一篇机制说明。占位符 {名字} 从 values 填，值是数时套上从左往右的标记；单独占一行的 {table.名字} 换成
- * tables 里的那张表。正文分栏写规则和建议时（打法页），asides 说明各栏名是哪一种。
+ * tables 里的那张表。正文分栏写规则和建议时（打法页），asides 给出两种栏显示的名字。
  */
 export function Markdown(props: {
   source: string;
   values: TextValues;
   tables?: Readonly<Record<string, JSX.Element>>;
-  asides?: Asides;
+  asides?: AsideLabels;
 }) {
   return props.source.split(/^\{table\.(\w+)\}$/m).map((part, i) => {
     if (i % 2 === 0) {
-      return <Text source={part} values={props.values} asides={props.asides ?? {}} />;
+      return <Text source={part} values={props.values} asides={props.asides} />;
     }
     const table = props.tables?.[part];
     if (table === undefined) {

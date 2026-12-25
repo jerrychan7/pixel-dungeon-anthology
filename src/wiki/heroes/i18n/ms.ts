@@ -103,8 +103,6 @@ export default {
   comboLink: 'jadual kombo',
   armorShared: 'Sama bagi semua keupayaan zirah kelas',
   armorKit: 'Zirah kelas dibuat dengan {kit} yang dijatuhkan oleh {king} di aras {depth}.',
-  upgradingSection: '“Upgrading items”',
-  noticingSection: '“Noticing hidden things”',
-  levelsSection: '“Experience and hero levels”',
+  sectionName: '“{title}”',
   wandsLink: 'halaman tongkat sakti',
 } satisfies WikiTranslation<typeof en>;

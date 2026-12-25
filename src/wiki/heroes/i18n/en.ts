@@ -97,8 +97,6 @@ export const en = {
   comboLink: 'the combo table',
   armorShared: 'All class armor abilities',
   armorKit: 'Class armor is made with the {kit} that the {king} drops on floor {depth}.',
-  upgradingSection: '“Upgrading items”',
-  noticingSection: '“Noticing hidden things”',
-  levelsSection: '“Experience and hero levels”',
+  sectionName: '“{title}”',
   wandsLink: 'the wands page',
 } as const;

@@ -9,6 +9,7 @@ import { EntryLinks, List } from '../components/List';
 import { percent } from '../components/numbers';
 import { Heading, Section } from '../components/sections';
 import { Table } from '../components/Table';
+import { sectionTitle } from '../core/markdown';
 import { must } from '../core/must';
 import { type PageInfo, usePage } from '../core/page-context';
 import { heroSprite } from '../core/png';
@@ -32,20 +33,25 @@ function WayLink(props: { way: Way }) {
   );
 }
 
+/** 指到机制说明里一节的链接，文字是那一节的标题加引号。 */
+export function sectionLink(
+  ctx: PageInfo,
+  page: 'mechanics/levelling',
+  anchor: string,
+): JSX.Element {
+  return (
+    <PageLink page={page} anchor={anchor}>
+      {ctx.text('sectionName', { title: sectionTitle(page, anchor, ctx.language) })}
+    </PageLink>
+  );
+}
+
 // 每个职业的特性：游戏列出的每一条下面写代码里实际的效果，次序和游戏一样。
 function traits(data: Data, ctx: PageInfo, cl: HeroClass): JSX.Element[] {
   const start = must(data.classes.find(({ heroClass }) => heroClass === cl));
   const base = must(data.classes.find(({ heroClass }) => heroClass === HeroClass.MAGE));
-  const upgrading = (
-    <PageLink page="mechanics/levelling" anchor="upgrading">
-      {ctx.text('upgradingSection')}
-    </PageLink>
-  );
-  const noticing = (
-    <PageLink page="mechanics/levelling" anchor="noticing">
-      {ctx.text('noticingSection')}
-    </PageLink>
-  );
+  const upgrading = sectionLink(ctx, 'mechanics/levelling', 'upgrading');
+  const noticing = sectionLink(ctx, 'mechanics/levelling', 'noticing');
   const hunger = <PageLink page="mechanics/hunger" anchor="growth" />;
   const { awareness, dew, missile, eating } = data;
   const exact: Readonly<Record<HeroClass, () => JSX.Element[]>> = {

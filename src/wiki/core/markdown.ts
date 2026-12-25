@@ -6,12 +6,33 @@
 // 这里是认标题的办法和各项检查，变成页面在 components/Markdown.tsx。
 
 import { readFileSync } from 'node:fs';
+import type { LanguageCode } from '@shared/languages';
+import { type PageId, pageLanguage } from './pages';
 import { digestOf } from './draft-format';
 import { placeholders } from './fill';
 
 /** 读一个分类目录里的正文。here 写 import.meta.url，name 是不带 .md 的文件名。 */
 export function readMarkdown(here: string, name: string): string {
   return readFileSync(new URL(`./${name}.md`, here), 'utf8');
+}
+
+/** 机制说明或打法页的正文在 src/wiki/ 下的哪个文件。 */
+function markdownFile(page: PageId, language: LanguageCode): string {
+  return page.startsWith('tactics/') ? `${page}.${language}.md` : `${page}/${language}.md`;
+}
+
+/**
+ * 机制说明或打法页上锚点是 anchor 的那一节的标题，取读者点开链接以后看到的那种语言的正文。别的页面
+ * 指到某一节、要写出它的标题时用它，不在词条里另抄一份。带占位符的标题取不了。
+ */
+export function sectionTitle(page: PageId, anchor: string, language: LanguageCode): string {
+  const file = markdownFile(page, pageLanguage(page, language));
+  const source = readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
+  const found = headings(source).find((one) => one.anchor === anchor);
+  if (found === undefined || found.text.includes('{')) {
+    throw new Error(`${file} 里没有锚点是 ${anchor}、不带占位符的标题。`);
+  }
+  return found.text;
 }
 
 const HEADING = /^(#{1,4}) +(.*)$/;

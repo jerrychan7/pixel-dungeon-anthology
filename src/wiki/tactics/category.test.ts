@@ -6,8 +6,6 @@ import { tactics } from '.';
 
 testCategory(tactics);
 
-const LABELS = { en: ['[Rules]', '[Advice]'], 'zh-Hans': ['【规则】', '【建议】'] } as const;
-
 describe('打法页', () => {
   describe.each(tactics.pages)('%s', (page) => {
     const texts = { en: source(page, 'en'), 'zh-Hans': source(page, 'zh-Hans') };
@@ -17,14 +15,13 @@ describe('打法页', () => {
     });
 
     it.each(['en', 'zh-Hans'] as const)('%s 的每条建议带一个指向依据的链接', (language) => {
-      const [rules, advice] = LABELS[language];
       let inAdvice = false;
       const without: string[] = [];
       let count = 0;
       for (const line of texts[language].split('\n')) {
-        if (line.startsWith('#') || line.includes(rules)) {
+        if (line.startsWith('#') || line === '{rules}') {
           inAdvice = false;
-        } else if (line.includes(advice)) {
+        } else if (line === '{advice}') {
           inAdvice = true;
         } else if (inAdvice && line.startsWith('- ')) {
           count += 1;

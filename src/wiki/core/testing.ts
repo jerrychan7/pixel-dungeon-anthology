@@ -58,12 +58,13 @@ export function storedCollect(category: Category): Collected {
   return category.restore(JSON.parse(readFileSync(dataFile(category), 'utf8')));
 }
 
-// 分类目录里的机制说明，文件名 → 内容。
+// 分类目录里英文和简体中文的机制说明，文件名 → 内容。别的语言的译文不写依据文件，由
+// pnpm run i18n 对着英文查。
 function markdownOf(category: Category): Record<string, string> {
   const dir = fileURLToPath(new URL(`../${category.name}/`, import.meta.url));
   return Object.fromEntries(
     readdirSync(dir)
-      .filter((file) => file.endsWith('.md'))
+      .filter((file) => /(^|\.)(en|zh-Hans)\.md$/.test(file))
       .map((file) => [file, readFileSync(dir + file, 'utf8')]),
   );
 }

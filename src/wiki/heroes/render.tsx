@@ -11,7 +11,7 @@ import { itemOf } from '../core/game';
 import { must } from '../core/must';
 import { usePage } from '../core/page-context';
 import type { EntryId } from '../core/types';
-import { ClassSection } from './ClassSection';
+import { ClassSection, sectionLink } from './ClassSection';
 import type { DraftKey } from './draft';
 import { anchorOfName, classTitle, classWord, type Data } from './parts';
 
@@ -177,11 +177,7 @@ function AllHeroes(props: { data: Data }) {
       <List
         items={[
           ctx.text('growth', {
-            levels: (
-              <PageLink page="mechanics/levelling" anchor="hero-levels">
-                {ctx.text('levelsSection')}
-              </PageLink>
-            ),
+            levels: sectionLink(ctx, 'mechanics/levelling', 'hero-levels'),
           }),
           ctx.text('cap', {
             limit: data.expLimit,
@@ -199,11 +195,7 @@ function AllHeroes(props: { data: Data }) {
             rogueLow: percent(searching.rogue.low),
             rogueHigh: percent(searching.rogue.high),
             ring: <EntryLink id="items.rings.RingOfDetection" />,
-            noticing: (
-              <PageLink page="mechanics/levelling" anchor="noticing">
-                {ctx.text('noticingSection')}
-              </PageLink>
-            ),
+            noticing: sectionLink(ctx, 'mechanics/levelling', 'noticing'),
           }),
           ctx.text('regeneration', {
             ...regeneration,

@@ -22,7 +22,13 @@ describe('哪些部分能互相 import', () => {
   it('src/wiki/ 以外的代码不 import 它', () => {
     const bad = [...sources('src'), ...sources('scripts')]
       // scripts/seo/ 在打包时查生成出的 wiki 页面，页面清单要从生成器取。
-      .filter(({ file }) => !/^(src\/wiki\/|scripts\/wiki|scripts\/seo\/)/.test(file))
+      // wiki-body.ts 查各语言的正文，要知道哪些语言有这几页。
+      .filter(
+        ({ file }) =>
+          !/^(src\/wiki\/|scripts\/wiki|scripts\/seo\/|scripts\/lib\/i18n\/wiki-body\.ts$)/.test(
+            file,
+          ),
+      )
       // 相对路径按引用它的文件换算，scripts/wiki/ 是生成 wiki 的脚本，别的检查脚本可以引用。
       .filter(({ file, imports }) =>
         imports.some((from) =>

@@ -89,8 +89,6 @@ export default {
   comboLink: '连击表',
   armorShared: '四种职业护甲技能都一样',
   armorKit: '职业护甲用{king}（第 {depth} 层）掉落的{kit}做成。',
-  upgradingSection: '「物品升级」',
-  noticingSection: '「发现隐藏的东西」',
-  levelsSection: '「经验和英雄等级」',
+  sectionName: '「{title}」',
   wandsLink: '法杖页',
 } satisfies WikiTranslation<typeof en>;

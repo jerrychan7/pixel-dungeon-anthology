@@ -2,11 +2,11 @@
 
 <!-- rules: logic/actors/hero/init-hero.ts logic/items/food/Food.ts logic/actors/hero/Hero.ts logic/actors/buffs/Combo.ts logic/actors/buffs/Fury.ts | digest: 6f817a007e40 -->
 
-**【规则】**
+{rules}
 
 - 开局力量多一点，带{items.weapon.melee.ShortSword}和飞镖，认得{items.potions.PotionOfStrength}。吃东西时回血。（[开局和特性](page:heroes#warrior)）
 
-**【建议】**
+{advice}
 
 - 受伤又饿了的时候再吃：[吃东西能回血](page:mechanics/hunger#food)。
 - 专精选[{sub.GLADIATOR}](page:heroes#gladiator)：适合一直拿近战武器连续砍的打法，[连续命中叠伤害](page:mechanics/combat#combo)，投掷不算。
@@ -16,11 +16,11 @@
 
 <!-- rules: logic/actors/hero/init-hero.ts logic/items/food/Food.ts logic/items/wands/Wand.ts logic/actors/hero/Hero.ts logic/actors/hero/Belongings.ts | digest: 468564625a88 -->
 
-**【规则】**
+{rules}
 
 - 开局带{items.weapon.melee.Knuckles}和{items.wands.WandOfMagicMissile}，认得{items.scrolls.ScrollOfIdentify}。只有法师能把法杖装备成近战武器，吃东西给法杖充能。（[开局和特性](page:heroes#mage)）
 
-**【建议】**
+{advice}
 
 - 平时用法杖远程削血，法杖空了再近战：[法杖会慢慢回充能](page:wands)。
 - 等到“饥饿”再吃，挑法杖没满的时候：[每根法杖回一点充能](page:mechanics/hunger#food)。
@@ -31,11 +31,11 @@
 
 <!-- rules: logic/actors/hero/init-hero.ts logic/actors/hero/Hero.ts logic/actors/buffs/Hunger.ts logic/actors/hero/HeroSearch.ts logic/actors/mobs/Mob.ts logic/actors/mobs/AiState.ts | digest: dac6feee90e8 -->
 
-**【规则】**
+{rules}
 
 - 开局带{items.weapon.melee.Dagger}、{items.rings.RingOfShadows}和飞镖，认得{items.scrolls.ScrollOfMagicMapping}。更容易发现隐藏的东西，饥饿增长更慢。（[开局和特性](page:heroes#rogue)）
 
-**【建议】**
+{advice}
 
 - 用门挡视线接近怪物：戴着{items.rings.RingOfShadows}[更难被发现](entry:items.rings.RingOfShadows)，有机会趁[它没发现你](page:mechanics/combat#surprise)打中；走到身边仍可能惊醒它。
 - 护甲别换得超过力量：[力量富余才有闪避加成](page:mechanics/combat#accuracy-evasion)。
@@ -46,11 +46,11 @@
 
 <!-- rules: logic/actors/hero/init-hero.ts logic/actors/hero/Hero.ts logic/items/weapon/missiles/Boomerang.ts logic/actors/buffs/SnipersMark.ts logic/levels/features/HighGrass.ts | digest: 6d19127d043d -->
 
-**【规则】**
+{rules}
 
 - 开局生命上限低一些，带{items.weapon.melee.Dagger}和{items.weapon.missiles.Boomerang}，能感知近处的怪物。力量富余加在投掷伤害上。（[开局和特性](page:heroes#huntress)）
 
-**【建议】**
+{advice}
 
 - 先扔{items.weapon.missiles.Boomerang}再近战：[回旋镖会飞回来，还能升级](entry:items.weapon.missiles.Boomerang)。
 - 别让怪物贴上来才扔：[对相邻的目标投掷命中减半](page:mechanics/combat#hit-chance)。

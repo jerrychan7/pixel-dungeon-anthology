@@ -144,7 +144,7 @@ pnpm run glossary merge --lang=de <目录>/de/terms.json          # 核对并写
 
 ## 译 wiki
 
-wiki 的词条在 `src/wiki/` 各目录的 `i18n/` 里，文件、占位符、复数、标题长度和检查命令见 [writing-wiki.md](writing-wiki.md) 的「翻译 wiki」一节。这里写一种语言从头到尾怎样做，24 种语言可以同时做。
+wiki 的词条在 `src/wiki/` 各目录的 `i18n/` 里，文件、占位符、复数、标题长度和检查命令见 [writing-wiki.md](writing-wiki.md) 的「翻译 wiki」一节。机制说明和打法页的八篇 Markdown 正文怎样译、怎样检查，见同一节的「翻译机制说明和打法的正文」。这里写一种语言的词条从头到尾怎样做，24 种语言可以同时做。
 
 | 次序 | 谁 | 交什么 |
 |---|---|---|

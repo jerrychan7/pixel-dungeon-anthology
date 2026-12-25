@@ -98,8 +98,6 @@ export default {
   comboLink: 'bảng chuỗi tấn công',
   armorShared: 'Chung cho mọi kỹ năng áo giáp',
   armorKit: 'Giáp riêng của lớp được làm bằng {kit} mà {king} làm rơi ra ở tầng {depth}.',
-  upgradingSection: '“Upgrading items”',
-  noticingSection: '“Noticing hidden things”',
-  levelsSection: '“Experience and hero levels”',
+  sectionName: '“{title}”',
   wandsLink: 'trang đũa phép',
 } satisfies WikiTranslation<typeof en>;

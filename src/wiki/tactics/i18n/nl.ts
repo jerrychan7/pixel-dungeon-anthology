@@ -3,7 +3,9 @@ import type { en } from './en';
 
 export default {
   intro:
-    '“Rules” geeft wat de spelregels doen. “Advice” is het eigen voorstel van deze wiki, afgeleid uit die regels; bij elk advies staat de reden, met een link naar de plek waar het feit beschreven is.',
+    '“{rules}” geeft wat de spelregels doen. “{advice}” is het eigen voorstel van deze wiki, afgeleid uit die regels; bij elk advies staat de reden, met een link naar de plek waar het feit beschreven is.',
+  rules: 'Regels',
+  advice: 'Advies',
   newcomer: 'Is het scherm nieuw voor je? Lees eerst {screen} en {controls}.',
   spoilerBosses: 'Deze pagina laat zien hoe elke eindbaas zich gedraagt en hoe je ertegen vecht.',
   spoilerRegions: 'Deze pagina laat de gevaren, opdrachten en eindbazen van elke regio zien.',

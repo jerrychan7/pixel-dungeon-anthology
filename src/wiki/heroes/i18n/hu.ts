@@ -101,8 +101,6 @@ export default {
   armorShared: 'Minden kasztpáncél-képességre érvényes',
   armorKit:
     'A kasztpáncél ezzel készül: {kit}. Ezt a {depth}. emelet főellensége hagyja hátra: {king}.',
-  upgradingSection: '„Upgrading items”',
-  noticingSection: '„Noticing hidden things”',
-  levelsSection: '„Experience and hero levels”',
+  sectionName: '„{title}”',
   wandsLink: 'a pálcák oldala',
 } satisfies WikiTranslation<typeof en>;

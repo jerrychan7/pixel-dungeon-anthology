@@ -27,7 +27,7 @@ import { markdownProblems, rulesProblems } from './markdown';
 import { markupOf, plainText, scriptCode, scriptData } from './markup';
 import { markupIn } from './page-context';
 import { createPageInfo, type PageOptions } from './page-info';
-import { pageLanguage, pagePath, relativeUrl } from './pages';
+import { MECHANICS_LANGUAGES, pageLanguage, pagePath, relativeUrl } from './pages';
 import { sharedProblems } from './shared-check';
 import { openScene } from './scene';
 import { NO_SHARED, TEST_ATLAS } from './testing';
@@ -236,16 +236,24 @@ describe('地址', () => {
   });
 
   it('没有某种语言的机制说明时繁体退到简体，别的退到英文', () => {
-    expect(pageLanguage('mechanics/hunger', 'zh-Hant')).toBe('zh-Hans');
-    expect(pageLanguage('mechanics/hunger', 'ja')).toBe('en');
+    const own = (code: 'zh-Hant' | 'ja') => MECHANICS_LANGUAGES.includes(code);
+    expect(pageLanguage('mechanics/hunger', 'zh-Hant')).toBe(
+      own('zh-Hant') ? 'zh-Hant' : 'zh-Hans',
+    );
+    expect(pageLanguage('mechanics/hunger', 'ja')).toBe(own('ja') ? 'ja' : 'en');
     expect(pageLanguage('potions', 'ja')).toBe('ja');
   });
 
   it('链到退回语言的页面时注明语言', () => {
     const page = createPageInfo(options('zh-Hant'));
-    expect(markupIn(page, () => <PageLink page="mechanics/hunger" />)).toMatch(
-      /^<a href="..\/..\/zh-Hans\/mechanics\/hunger\/">[^<]+<\/a> \(<span lang="zh-Hans">简体中文<\/span>\)$/,
-    );
+    const link = markupIn(page, () => <PageLink page="mechanics/hunger" />);
+    if (MECHANICS_LANGUAGES.includes('zh-Hant')) {
+      expect(link).toMatch(/^<a href="..\/mechanics\/hunger\/">[^<]+<\/a>$/);
+    } else {
+      expect(link).toMatch(
+        /^<a href="..\/..\/zh-Hans\/mechanics\/hunger\/">[^<]+<\/a> \(<span lang="zh-Hans">简体中文<\/span>\)$/,
+      );
+    }
   });
 
   it('同一页的链接只写锚点，指到没有条目的编号时抛错', () => {
@@ -449,10 +457,10 @@ describe('机制说明', () => {
 
   it('正文分栏写规则和建议：到下一栏或下一个标题为止，规则后面跟着建议时包在一起', () => {
     const text = [
-      '前面\n\n**【规则】**\n\n- 甲\n\n**【建议】**\n\n- 乙\n\n丙',
-      '## 标题 {#b}\n\n中间\n\n**【建议】**\n\n丁',
+      '前面\n\n{rules}\n\n- 甲\n\n{advice}\n- 乙\n\n丙',
+      '## 标题 {#b}\n\n中间\n\n{advice}\n\n丁',
     ].join('\n\n');
-    const asides = { 规则: 'fact', 建议: 'advice' } as const;
+    const asides = { fact: '规则', advice: '建议' };
     const out = english(() => <Markdown source={text} values={{}} asides={asides} />);
     // 建议前面的木牌是装饰。
     expect(out.replaceAll(/<span class="sprite"[^>]*><\/span>/g, '#')).toBe(
@@ -462,7 +470,8 @@ describe('机制说明', () => {
         '<h2 id="b">标题</h2><p>中间</p>' +
         '<div class="advice"><p class="kind">#建议</p><p>丁</p></div>',
     );
-    expect(() => english(() => <Markdown source="**【别的】**" values={{}} />)).toThrow('别的');
+    // 不分栏的页面写了栏标记时抛错。
+    expect(() => english(() => <Markdown source="{rules}" values={{}} />)).toThrow('rules');
   });
 
   it('两种语言的占位符不同、正文直接写数字时报', () => {

@@ -102,8 +102,6 @@ export default {
   comboLink: 'die Kombi-Tabelle',
   armorShared: 'Für alle Rüstungsfähigkeiten',
   armorKit: 'Klassenrüstung entsteht mit dem {kit}, das der {king} auf Ebene {depth} hinterlässt.',
-  upgradingSection: '„Upgrading items“',
-  noticingSection: '„Noticing hidden things“',
-  levelsSection: '„Experience and hero levels“',
+  sectionName: '„{title}“',
   wandsLink: 'die Seite zu den Zauberstäben',
 } satisfies WikiTranslation<typeof en>;

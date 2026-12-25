@@ -14,13 +14,13 @@
 
 {table.goo}
 
-**【规则】**
+{rules}
 
 - 它一动，上楼的楼梯就被淹，打死才能离开。在水里每回合回 {goo.heal} 点生命。
 - 阶段：出手前有可能先蓄力 {goo.pumpTurns} 回合（出现“!!!”），蓄力攻击能打到 {goo.reach} 格远。
 - 打中你可能让你沾上[腐蚀淤泥](entry:actors.buffs.Ooze)。
 
-**【建议】**
+{advice}
 
 - 它睡着时从远处先投掷：[没发现你就不会闪避](page:mechanics/combat#surprise)。不戴{items.rings.RingOfShadows}、也没在飘浮时，走到身边一定惊醒它。
 - 看到“!!!”就退到离它至少 {goo.away} 格：[它一挪步蓄力就取消](entry:actors.mobs.Goo)。退不到这么远就留下继续打。
@@ -34,13 +34,13 @@
 
 {table.tengu}
 
-**【规则】**
+{rules}
 
 - 只要和你之间直线无阻，任何距离都能打你；看得见你却打不到时瞬移。
 - 阶段：从第 {tengu.attacks} 次出手起，挨着你时改为跳走，同时可能把场地里的地面变成看得见的毒镖陷阱。靠墙一圈不会变。
 - 进竞技场的门是锁的，{items.keys.IronKey}在门外房间的宝箱里。
 
-**【建议】**
+{advice}
 
 - 进门前先拿钥匙：[钥匙箱在门外的房间](entry:items.keys.IronKey)。
 - 不用为躲陷阱绕路：[新陷阱看得见](entry:actors.mobs.Tengu)，点远处会自动绕开；每多走一步它就多打你一次。
@@ -52,13 +52,13 @@
 
 {table.dm300}
 
-**【规则】**
+{rules}
 
 - 每回合在脚下放毒气。
 - 阶段：只有它走动时才会落石（有可能麻痹旁边的人），走到失效的陷阱上还会修复自己。
 - 进场后入口封住，打死才能离开。
 
-**【建议】**
+{advice}
 
 - 贴住它打，别走开：[相邻时它不走动](entry:actors.mobs.DM300)，退开它就跟上来，落石、修理。
 - 开打前备好治疗手段，生命不够就当场喝药，不要走开回血：[毒气一直在冒](entry:actors.mobs.DM300)。
@@ -72,12 +72,12 @@
 
 {table.king}
 
-**【规则】**
+{rules}
 
 - 他护甲很厚。手下不够数时走到基座上召唤{actors.mobs.King.Undead}，而不是打你；两个基座轮换。
 - 阶段：生命越低，能同时存在的手下越多（[数量表](entry:actors.mobs.King)）。
 
-**【建议】**
+{advice}
 
 - 他走向基座时不打你，趁这时追着打：[手下不够时他只顾去召唤](entry:actors.mobs.King)。
 - 不要先去清手下：[少了他又会召唤](entry:actors.mobs.King)。
@@ -91,14 +91,14 @@
 
 {table.yog}
 
-**【规则】**
+{rules}
 
 - 离开楼梯后它和两只拳头出现，楼梯消失。它本身不动不打。
 - 阶段：拳头活着时它受的伤害大减（[比例](entry:actors.mobs.Yog)）。打死它，拳头跟着死。
 - 被近身或投掷武器打中时，身边生出{actors.mobs.Yog.Larva}。
 - {actors.mobs.Yog.RottingFist}在水里回血；{actors.mobs.Yog.BurningFist}能隔着距离打，并点着周围。
 
-**【建议】**
+{advice}
 
 - 先打拳头再打本体：[拳头在时打本体很亏](entry:actors.mobs.Yog)。
 - 打本体用法杖：[只有近战和投掷打中才生幼虫](entry:actors.mobs.Yog.Larva)。

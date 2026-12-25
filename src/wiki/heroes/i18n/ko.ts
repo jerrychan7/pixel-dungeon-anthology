@@ -98,8 +98,6 @@ export default {
   comboLink: '연속 타격 표',
   armorShared: '직업 갑옷 능력 공통',
   armorKit: '직업 갑옷은 {depth}층에서 {king}이 떨어뜨리는 {kit}로 만듭니다.',
-  upgradingSection: '“Upgrading items”',
-  noticingSection: '“Noticing hidden things”',
-  levelsSection: '“Experience and hero levels”',
+  sectionName: '“{title}”',
   wandsLink: '마법 막대 페이지',
 } satisfies WikiTranslation<typeof en>;

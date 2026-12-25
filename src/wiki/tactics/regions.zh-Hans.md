@@ -4,12 +4,12 @@
 
 {table.sewers}
 
-**【规则】**
+{rules}
 
 - {actors.mobs.Crab}移动得比你快。
 - {actors.mobs.Albino}咬人会造成[流血](entry:actors.buffs.Bleeding)。
 
-**【建议】**
+{advice}
 
 - 别指望甩掉{actors.mobs.Crab}：[它跑得快](entry:actors.mobs.Crab)，生命不多时先别惊动它。
 - 打首领前把生命回满，带上治疗手段：{actors.mobs.Goo}[动起来以后楼梯就被淹了](entry:actors.mobs.Goo)，退不回去。打法见[首领](page:tactics/bosses#goo)。
@@ -26,14 +26,14 @@
 
 {table.prison}
 
-**【规则】**
+{rules}
 
 - {actors.mobs.Skeleton}死时爆炸，伤到周围一圈。
 - {actors.mobs.Swarm}挨打时会分裂到身边的空格。
 - {actors.mobs.Thief}偷走背包里的东西后逃跑，打死它才拿得回来。
 - {actors.mobs.Shaman}隔着距离放电，站在水里的目标受伤更重。
 
-**【建议】**
+{advice}
 
 - 在走廊或门口打{actors.mobs.Swarm}：[旁边空格少，分裂的地方就少](entry:actors.mobs.Swarm)。
 - {actors.mobs.Skeleton}血少时，能隔开距离用远程收尾就隔开：[爆炸只伤贴着的](entry:actors.mobs.Skeleton)。
@@ -51,14 +51,14 @@
 
 {table.caves}
 
-**【规则】**
+{rules}
 
 - 这一区视野比前面短，只看得 {caves.view} 格。
 - {actors.mobs.Bat}移动快，打中你能回血。
 - {actors.mobs.Brute}生命很低时发怒，伤害大增。
 - {actors.mobs.Spinner}让你[中毒](entry:actors.buffs.Poison)后逃开，沿路留下蛛网。
 
-**【建议】**
+{advice}
 
 - {actors.mobs.Brute}快发怒时集中打死它：[发怒以后打人更痛](entry:actors.mobs.Brute)。
 - 别急着追{actors.mobs.Spinner}：[它后退时一路结网](entry:actors.mobs.Spinner)。
@@ -76,14 +76,14 @@
 
 {table.city}
 
-**【规则】**
+{rules}
 
 - {actors.mobs.Elemental}会点着人，不怕火，冰冻伤它。
 - {actors.mobs.Warlock}隔着距离放暗影箭。
 - {actors.mobs.Monk}能打掉你手上的武器。
 - {actors.mobs.Golem}护甲厚，出手慢。
 
-**【建议】**
+{advice}
 
 - 不要用火对付{actors.mobs.Elemental}：[它免疫](entry:actors.mobs.Elemental)。
 - 尽快贴到{actors.mobs.Warlock}身边：[紧挨着时它只用近战](entry:actors.mobs.Warlock)，护甲能减伤。
@@ -101,14 +101,14 @@
 
 {table.halls}
 
-**【规则】**
+{rules}
 
 - 视野在普通层越往下越短，最少只有 {halls.min} 格，首领层是 {halls.boss} 格。第 {halls.torchFloors} 层每层生成一支{items.Torch}。
 - {actors.mobs.Succubus}会[魅惑](entry:actors.buffs.Charm)你。
 - {actors.mobs.Eye}的射线无视护甲。
 - {actors.mobs.Scorpio}只在不相邻时攻击。
 
-**【建议】**
+{advice}
 
 - 点上{items.Torch}再探路：[视野会扩大](entry:items.Torch)，能先发现敌人。
 - 贴到{actors.mobs.Scorpio}身边打，最好堵在死路或门口：[相邻时它不能攻击](entry:actors.mobs.Scorpio)，只会想拉开。

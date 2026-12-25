@@ -2,6 +2,7 @@
 
 import { capitalizeShown } from '@shared/i18n';
 import type { LanguageCode } from '@shared/languages';
+import { Challenges } from '@content/Challenges';
 import { HeroClass } from '@logic/actors/hero/HeroClass';
 import { HeroSubClass } from '@logic/actors/hero/HeroSubClass';
 import { readMarkdown } from '../core/markdown';
@@ -30,8 +31,6 @@ const SUBCLASSES = [
   'SNIPER',
   'WARDEN',
 ] as const;
-// 正文里两种栏的名字，两种语言的都列。
-const ASIDES = { 规则: 'fact', 建议: 'advice', Rules: 'fact', Advice: 'advice' } as const;
 // 占位符写条目编号时换成指到那个条目的链接。
 const ENTRY = /\{((?:actors|items|plants|rooms)\.[\w.]+)\}/g;
 
@@ -78,6 +77,7 @@ function values(text: string, data: Tactics, language: LanguageCode): TextValues
         draftText(levels[`region.${end}`], language),
       ]),
     ),
+    noHerbalism: must(Challenges.NAMES[Challenges.MASKS.indexOf(Challenges.NO_HERBALISM)]),
     regen: data.regen,
     'food.energy': data.food,
     hungry: data.hungry,
@@ -109,9 +109,12 @@ function values(text: string, data: Tactics, language: LanguageCode): TextValues
 export function TacticsPage(props: { page: PageId; data: Tactics }) {
   const ctx = usePage();
   const text = source(props.page, ctx.language);
+  // 页首说明里提到的栏名和正文里显示的是同一个词条。
+  const rules = ctx.text('rules');
+  const advice = ctx.text('advice');
   return (
     <>
-      <p>{ctx.text('intro')}</p>
+      <p>{ctx.text('intro', { rules, advice })}</p>
       {props.page === 'tactics/start' && (
         <p>
           {ctx.text('newcomer', {
@@ -129,7 +132,7 @@ export function TacticsPage(props: { page: PageId; data: Tactics }) {
             Object.entries(VIEWS).map(([name, view]) => [name, <Vista view={view} />] as const),
           ),
         }}
-        asides={ASIDES}
+        asides={{ fact: rules, advice }}
       />
     </>
   );

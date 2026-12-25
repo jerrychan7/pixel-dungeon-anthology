@@ -103,8 +103,6 @@ export default {
   armorShared: 'Όλες οι ικανότητες πανοπλίας',
   armorKit:
     'Η πανοπλία κλάσης φτιάχνεται με το αντικείμενο {kit} που αφήνει ο {king} στον όροφο {depth}.',
-  upgradingSection: '«Upgrading items»',
-  noticingSection: '«Noticing hidden things»',
-  levelsSection: '«Experience and hero levels»',
+  sectionName: '«{title}»',
   wandsLink: 'τη σελίδα των ραβδιών',
 } satisfies WikiTranslation<typeof en>;

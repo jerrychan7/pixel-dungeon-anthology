@@ -5,12 +5,23 @@
 //   pnpm run wiki --lang all           全部语言（--lang ja,de 指定几种）
 //   pnpm run wiki --out 目录 --site-url 网址
 //   pnpm run wiki digest <规则文件…>   打印词条条目要写的内容摘要，路径从 src/ 起
+//   pnpm run wiki digest <译文.md…>    机制说明或打法页的译文第一行应写什么：它记着对照的是哪一版英文
+//   pnpm run wiki digest --lang ru     一种语言已有的全部译文
+//   加 --write 把这一行写进文件。写进去就是在说：这篇译文已经对照现在的英文看过、改好了。只为让检查
+//   通过而写，读者看到的就是和英文对不上的页面。
 
-import { copyFileSync, mkdirSync, writeFileSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { build } from 'vite';
+import {
+  bodyFile,
+  digestLine,
+  englishBodies,
+  WITHOUT_DIGEST,
+  withDigest,
+} from '../../../scripts/lib/i18n/wiki-body.ts';
 import { spriteAtlas } from '../../../scripts/wiki/atlas.ts';
 import { buildHeadingFont } from '../../../scripts/wiki/fonts.ts';
 import { loadSite, wikiLanguages } from '../../../scripts/wiki/load.ts';
@@ -21,20 +32,55 @@ const root = fileURLToPath(new URL('../../../', import.meta.url));
 const { values, positionals } = parseArgs({
   allowPositionals: true,
   options: {
-    lang: { type: 'string', default: 'en,zh-Hans' },
+    lang: { type: 'string' },
+    write: { type: 'boolean', default: false },
     out: { type: 'string', default: `${root}wiki.ignore` },
     'site-url': { type: 'string', default: 'http://localhost:8000/' },
   },
 });
 
-const module = await loadSite(root.replace(/\/$/, ''));
-
 const [first, ...rest] = positionals;
 
-if (first === 'digest') {
-  console.log(module.digestOf(rest));
-} else {
+if (first !== 'digest') {
   await generate();
+} else if (values.lang !== undefined || rest.some((file) => file.endsWith('.md'))) {
+  translationDigests(rest);
+} else {
+  console.log((await loadSite(root.replace(/\/$/, ''))).digestOf(rest));
+}
+
+// 译文第一行的英文摘要：打印应写的一行，--write 时写进去。
+function translationDigests(files: readonly string[]): void {
+  const bodies = englishBodies(root);
+  const wanted = files.map((file) => relative(root, resolve(root, file)));
+  if (values.lang !== undefined) {
+    const code = values.lang;
+    if (!isLanguage(code)) {
+      throw new Error(`没有 ${code} 这种语言。`);
+    }
+    wanted.push(
+      ...bodies.map((english) => bodyFile(english, code)).filter((file) => existsSync(root + file)),
+    );
+  }
+  for (const file of wanted) {
+    const code = /([\w-]+)\.md$/.exec(file)?.[1] ?? '';
+    const english = bodies.find((one) => isLanguage(code) && bodyFile(one, code) === file);
+    if (english === undefined || !isLanguage(code) || WITHOUT_DIGEST.includes(code)) {
+      throw new Error(`${file} 不是机制说明或打法页的译文（英文和简体中文不记摘要）。`);
+    }
+    const source = readFileSync(root + english, 'utf8');
+    const translation = readFileSync(root + file, 'utf8');
+    const line = digestLine(source);
+    const same = translation.split('\n')[0]?.trimEnd() === line;
+    if (values.write && !same) {
+      writeFileSync(root + file, withDigest(translation, source));
+    }
+    const state = same ? '已经是这一行' : values.write ? '已写入' : '文件里还不是这一行';
+    console.log(`${file}：${line}（${state}）`);
+  }
+  if (values.write) {
+    console.log('写进摘要表示这些译文已经对照现在的英文看过、改好。');
+  }
 }
 
 function isLanguage(code: string): code is LanguageCode {
@@ -58,7 +104,9 @@ async function buildClient(entry: string): Promise<string> {
 }
 
 async function generate(): Promise<void> {
-  const wanted = values.lang === 'all' ? [...LANGUAGE_CODES] : values.lang.split(',');
+  const lang = values.lang ?? 'en,zh-Hans';
+  const wanted = lang === 'all' ? [...LANGUAGE_CODES] : lang.split(',');
+  const module = await loadSite(root.replace(/\/$/, ''));
   const languages = await wikiLanguages(
     root.replace(/\/$/, ''),
     wanted.map((code) => {

@@ -92,8 +92,6 @@ export default {
   comboLink: '連擊表',
   armorShared: '所有職業護甲技能的共同規則',
   armorKit: '職業護甲用{king}（第 {depth} 層）掉落的{kit}製成。',
-  upgradingSection: '「升級物品」',
-  noticingSection: '「發現隱藏的東西」',
-  levelsSection: '「經驗和英雄等級」',
+  sectionName: '「{title}」',
   wandsLink: '法杖頁',
 } satisfies WikiTranslation<typeof en>;

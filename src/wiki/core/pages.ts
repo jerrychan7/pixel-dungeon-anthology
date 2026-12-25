@@ -47,7 +47,10 @@ export const PAGES = {
 
 export type PageId = keyof typeof PAGES;
 
-/** 只有部分语言有的页面：机制说明和打法。没有的语言链到 fallback 指的那一种。 */
+/**
+ * 有机制说明和打法页正文的语言；没有的语言链到 pageLanguage 指的那一种。scripts/lib/i18n/wiki-body.ts
+ * 用 node 直接读这个文件，这里要引值时写相对路径（'../../shared/languages.ts'），不写 @shared。
+ */
 export const MECHANICS_LANGUAGES: readonly LanguageCode[] = ['en', 'zh-Hans'];
 
 /** 这一页在这种语言里实际用哪种语言的版本。 */

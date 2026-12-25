@@ -14,13 +14,13 @@ Terror keeps {actors.mobs.Goo}, {actors.mobs.Tengu} and {actors.mobs.King} from 
 
 {table.goo}
 
-**[Rules]**
+{rules}
 
 - Once it moves, the stairs up are flooded until it dies. In water it regains {goo.heal} health per turn.
 - Phase: before attacking it may charge for {goo.pumpTurns} turns ("!!!"); the charged attack reaches {goo.reach} tiles.
 - Its hits may cover you in [ooze](entry:actors.buffs.Ooze).
 
-**[Advice]**
+{advice}
 
 - While it sleeps, throw first from a distance: [it cannot dodge before it notices you](page:mechanics/combat#surprise). Without a {items.rings.RingOfShadows} and while not levitating, walking up always wakes it.
 - On "!!!", get at least {goo.away} tiles away: [the moment it has to step, the charge is lost](entry:actors.mobs.Goo). If you cannot get that far, stay and keep hitting.
@@ -34,13 +34,13 @@ Terror keeps {actors.mobs.Goo}, {actors.mobs.Tengu} and {actors.mobs.King} from 
 
 {table.tengu}
 
-**[Rules]**
+{rules}
 
 - It hits from any distance along a clear straight line; when it sees you but cannot hit, it teleports.
 - Phase: from its attack number {tengu.attacks} on, if adjacent it jumps away instead, and may turn floor in the arena into visible poison dart traps. The ring along the walls never changes.
 - The arena door is locked; the {items.keys.IronKey} is in a chest in the room outside.
 
-**[Advice]**
+{advice}
 
 - Get the key first: [its chest is in the room outside](entry:items.keys.IronKey).
 - Do not detour around traps: [new ones are visible](entry:actors.mobs.Tengu) and walking avoids them; every extra step is another hit on you.
@@ -52,13 +52,13 @@ Terror keeps {actors.mobs.Goo}, {actors.mobs.Tengu} and {actors.mobs.King} from 
 
 {table.dm300}
 
-**[Rules]**
+{rules}
 
 - It releases toxic gas where it stands every turn.
 - Phase: only when it walks do rocks fall (they may paralyse whoever is beside it), and stepping on an inactive trap repairs it.
 - The entrance closes behind you until it dies.
 
-**[Advice]**
+{advice}
 
 - Stay next to it and do not back off: [adjacent it does not walk](entry:actors.mobs.DM300); step away and it follows, dropping rocks and repairing.
 - Bring healing and drink it on the spot rather than walking off to recover: [the gas keeps rising](entry:actors.mobs.DM300).
@@ -72,12 +72,12 @@ Terror keeps {actors.mobs.Goo}, {actors.mobs.Tengu} and {actors.mobs.King} from 
 
 {table.king}
 
-**[Rules]**
+{rules}
 
 - His armor is heavy. While short of minions he walks to a pedestal to summon {actors.mobs.King.Undead} instead of attacking; the two pedestals alternate.
 - Phase: the lower his health, the more minions can exist at once ([table](entry:actors.mobs.King)).
 
-**[Advice]**
+{advice}
 
 - While he walks to a pedestal he does not attack, so follow and hit him: [short of minions he goes to summon](entry:actors.mobs.King).
 - Do not clear the minions first: [he only summons more](entry:actors.mobs.King).
@@ -91,14 +91,14 @@ Terror keeps {actors.mobs.Goo}, {actors.mobs.Tengu} and {actors.mobs.King} from 
 
 {table.yog}
 
-**[Rules]**
+{rules}
 
 - When you leave the stairs, it appears with two fists and the stairs vanish. It neither moves nor attacks.
 - Phase: while the fists live it takes far less damage ([shares](entry:actors.mobs.Yog)). Killing it kills the fists.
 - A melee or thrown-weapon hit on it spawns {actors.mobs.Yog.Larva} beside it.
 - {actors.mobs.Yog.RottingFist} heals in water; {actors.mobs.Yog.BurningFist} attacks from a distance and sets its surroundings on fire.
 
-**[Advice]**
+{advice}
 
 - Kill the fists before the body: [hitting the body while they live is mostly wasted](entry:actors.mobs.Yog).
 - Use wands on the body: [only melee and thrown hits spawn larvae](entry:actors.mobs.Yog.Larva).

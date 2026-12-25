@@ -4,12 +4,12 @@
 
 {table.sewers}
 
-**[Rules]**
+{rules}
 
 - {actors.mobs.Crab} moves faster than you.
 - {actors.mobs.Albino} bites cause [bleeding](entry:actors.buffs.Bleeding).
 
-**[Advice]**
+{advice}
 
 - Do not count on outrunning {actors.mobs.Crab}: [it is fast](entry:actors.mobs.Crab), so leave it alone while hurt.
 - Heal up and bring healing to the boss: once {actors.mobs.Goo} moves, [the stairs are flooded](entry:actors.mobs.Goo) and there is no way back. See [bosses](page:tactics/bosses#goo).
@@ -26,14 +26,14 @@
 
 {table.prison}
 
-**[Rules]**
+{rules}
 
 - {actors.mobs.Skeleton} explodes on death, hurting everything around it.
 - {actors.mobs.Swarm} splits into a free neighbouring tile when hit.
 - {actors.mobs.Thief} steals from your backpack and runs; you get it back by killing it.
 - {actors.mobs.Shaman} zaps from a distance, harder if the target stands in water.
 
-**[Advice]**
+{advice}
 
 - Fight {actors.mobs.Swarm} in a corridor or doorway: [fewer free tiles, fewer places to split into](entry:actors.mobs.Swarm).
 - When {actors.mobs.Skeleton} is low, finish it from a distance if you can: [the blast only reaches adjacent tiles](entry:actors.mobs.Skeleton).
@@ -51,14 +51,14 @@
 
 {table.caves}
 
-**[Rules]**
+{rules}
 
 - You see less far here: {caves.view} tiles.
 - {actors.mobs.Bat} is fast and heals when it hits you.
 - {actors.mobs.Brute} becomes enraged at low health and hits much harder.
 - {actors.mobs.Spinner} gives you [poison](entry:actors.buffs.Poison), flees and leaves webs.
 
-**[Advice]**
+{advice}
 
 - When {actors.mobs.Brute} is close to enraging, finish it: [enraged it hits harder](entry:actors.mobs.Brute).
 - Do not rush after {actors.mobs.Spinner}: [it leaves webs as it backs away](entry:actors.mobs.Spinner).
@@ -76,14 +76,14 @@
 
 {table.city}
 
-**[Rules]**
+{rules}
 
 - {actors.mobs.Elemental} sets you alight, is immune to fire and is hurt by frost.
 - {actors.mobs.Warlock} shoots shadow bolts from a distance.
 - {actors.mobs.Monk} can knock the weapon out of your hand.
 - {actors.mobs.Golem} has heavy armor and attacks slowly.
 
-**[Advice]**
+{advice}
 
 - Do not use fire on {actors.mobs.Elemental}: [it is immune](entry:actors.mobs.Elemental).
 - Get next to {actors.mobs.Warlock} quickly: [adjacent it only strikes](entry:actors.mobs.Warlock), which armor reduces.
@@ -101,14 +101,14 @@
 
 {table.halls}
 
-**[Rules]**
+{rules}
 
 - On ordinary floors sight shortens with depth, as short as {halls.min}; the boss floor has {halls.boss}. Each of floors {halls.torchFloors} gets one {items.Torch}.
 - {actors.mobs.Succubus} [can charm you](entry:actors.buffs.Charm).
 - The beam of {actors.mobs.Eye} ignores armor.
 - {actors.mobs.Scorpio} attacks only when not adjacent.
 
-**[Advice]**
+{advice}
 
 - Light a {items.Torch} before exploring: [you see farther](entry:items.Torch) and spot enemies first.
 - Get next to {actors.mobs.Scorpio}, ideally in a dead end or doorway: [adjacent it cannot attack](entry:actors.mobs.Scorpio), it only tries to back off.

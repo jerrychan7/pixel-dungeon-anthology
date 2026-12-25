@@ -3,7 +3,9 @@ import type { en } from './en';
 
 export default {
   intro:
-    'A „Rules” azt sorolja fel, mit csinálnak a játék szabályai. Az „Advice” a wiki saját javaslatai, ezekből a szabályokból levezetve; mindegyik megadja az indokát, és hivatkozik arra a helyre, ahol a tény le van írva.',
+    'A „{rules}” azt sorolja fel, mit csinálnak a játék szabályai. Az „{advice}” a wiki saját javaslatai, ezekből a szabályokból levezetve; mindegyik megadja az indokát, és hivatkozik arra a helyre, ahol a tény le van írva.',
+  rules: 'Szabályok',
+  advice: 'Tanácsok',
   newcomer:
     'Most látod először a képernyőt? Előbb olvasd el ezeket az oldalakat: {screen}, {controls}.',
   spoilerBosses:

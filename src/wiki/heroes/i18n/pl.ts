@@ -101,8 +101,6 @@ export default {
   armorShared: 'Wszystkie zdolności zbroi klasowej',
   armorKit:
     'Zbroja klasowa powstaje z użyciem przedmiotu {kit}, który upuszcza {king} na piętrze {depth}.',
-  upgradingSection: '„Upgrading items”',
-  noticingSection: '„Noticing hidden things”',
-  levelsSection: '„Experience and hero levels”',
+  sectionName: '„{title}”',
   wandsLink: 'strona o różdżkach',
 } satisfies WikiTranslation<typeof en>;
