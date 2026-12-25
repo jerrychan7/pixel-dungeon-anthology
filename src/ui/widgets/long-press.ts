@@ -3,8 +3,11 @@
 // 原版处理了长按时震动 50 毫秒。这里只在定时器到时且处理了长按时震动，浏览器没有
 // navigator.vibrate 时不震动；鼠标右键和键盘的长按（longPress()）不震动。
 // 对应 [Game.java](/pd.ignore/original/PD-classes/com/watabou/noosa/Game.java#vibrate)。
+// 按多久算长按见 content/interface-values.ts。
 
-export const LONG_PRESS_MS = 1000;
+import { LONG_PRESS_MS } from '@content/interface-values';
+
+export { LONG_PRESS_MS };
 const VIBRATE_MS = 50;
 
 export interface LongPressOptions {

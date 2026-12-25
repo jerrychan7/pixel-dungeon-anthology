@@ -10,6 +10,7 @@
 // 1.9.2a 的改动见 [ScrollOfMirrorImage.java](/pd.ignore/pixel-dungeon-gdx/core/src/com/watabou/pixeldungeon/items/scrolls/ScrollOfMirrorImage.java#Effect,update)。
 
 import { Assets } from '@content/Assets';
+import { STATUS_COLORS } from '@content/interface-values';
 import type { CharState, Tone, WaitId } from '@logic/GameEvent';
 import { LevelGrid } from '@logic/levels/LevelGrid';
 import { Game } from '@platform/Game';
@@ -46,11 +47,11 @@ export interface ViewChar {
 }
 
 export class CharSprite extends MovieClip implements TweenerListener, AnimationListener {
-  static readonly DEFAULT = 0xffffff;
-  static readonly POSITIVE = 0x00ff00;
-  static readonly NEGATIVE = 0xff0000;
-  static readonly WARNING = 0xff8800;
-  static readonly NEUTRAL = 0xffff00;
+  static readonly DEFAULT = STATUS_COLORS.default;
+  static readonly POSITIVE = STATUS_COLORS.positive;
+  static readonly NEGATIVE = STATUS_COLORS.negative;
+  static readonly WARNING = STATUS_COLORS.warning;
+  static readonly NEUTRAL = STATUS_COLORS.neutral;
 
   private static readonly MOVE_INTERVAL = 0.1;
   private static readonly FLASH_INTERVAL = 0.05;

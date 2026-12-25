@@ -10,7 +10,7 @@ Each level gives +{gain.health} maximum health (and heals that much), +{gain.att
 Starting health depends on the class: see [heroes](page:heroes#compare).
 
 ## Noticing hidden things {#noticing}
-<!-- rules: logic/actors/hero/Hero.ts logic/actors/hero/HeroSearch.ts | digest: cb13d13b6ea0 -->
+<!-- rules: logic/actors/hero/Hero.ts logic/actors/hero/HeroSearch.ts | digest: 05ee241a3281 -->
 
 While walking, the hero may notice a hidden door or trap nearby. The chance for each hidden tile rises up to level {awareness.last} and then stays. Searching on purpose always finds what is hidden next to you.
 

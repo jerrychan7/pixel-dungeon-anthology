@@ -3,7 +3,8 @@
 import { queueKey, queueTouch } from './input-queue';
 import { Key, type KeyCode, Keys } from './Keys';
 
-const KEY_CODES: ReadonlyMap<string, KeyCode> = new Map([
+/** 浏览器的按键名对应原版的哪个按键。没有列出的键游戏不接。 */
+export const KEY_CODES: ReadonlyMap<string, KeyCode> = new Map([
   ['Escape', Keys.BACK],
   ['ContextMenu', Keys.MENU],
 ]);

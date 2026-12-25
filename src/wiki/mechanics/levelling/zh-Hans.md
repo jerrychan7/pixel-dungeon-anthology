@@ -10,7 +10,7 @@
 开局生命随职业不同，见[英雄](page:heroes#compare)。
 
 ## 发现隐藏的东西 {#noticing}
-<!-- rules: logic/actors/hero/Hero.ts logic/actors/hero/HeroSearch.ts | digest: cb13d13b6ea0 -->
+<!-- rules: logic/actors/hero/Hero.ts logic/actors/hero/HeroSearch.ts | digest: 05ee241a3281 -->
 
 走路时英雄可能发现附近的暗门或陷阱。每个隐藏格子的发现概率随等级上升，到 {awareness.last} 级以后不再增加。主动搜索一定能找到身边隐藏的东西。
 

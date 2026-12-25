@@ -121,7 +121,7 @@
 | 走路、攻击、捡东西、开门 | 点那一格 | 左键点那一格 | 不能。只能用工具栏和右边的按钮 | [CellSelector.ts](/src/render/scenes/CellSelector.ts#CellSelector) |
 | 移动画面 | 一根手指拖 | 按住左键拖 | 不能 | 同上 |
 | 缩放地图 | 两根手指 | 在游戏里的设置点加减 | 同左 | 同上、[WndSettings.tsx](/src/ui/windows/WndSettings.tsx#WndSettings) |
-| 长按按钮 | 按住一秒 | 按住一秒，或者右键点 | 焦点在按钮上时 Shift 加 Enter | [long-press.ts](/src/ui/widgets/long-press.ts#LONG_PRESS_MS)、[key-action.ts](/src/ui/widgets/key-action.ts#keyAction) |
+| 长按按钮 | 按住一秒 | 按住一秒，或者右键点 | 焦点在按钮上时 Shift 加 Enter | [interface-values.ts](/src/content/interface-values.ts#LONG_PRESS_MS)、[key-action.ts](/src/ui/widgets/key-action.ts#keyAction) |
 | 停下正在做的事 | 点地图任何地方 | 同左 | Esc | [cell-selection.ts](/src/ui/cell-selection.ts#createCellSelection) |
 | 关窗口 | 点窗口外面 | 同左 | Esc | [window-stack.ts](/src/ui/windows/window-stack.ts#WindowStack) |
 | 打开菜单 | 菜单按钮 | 同左 | 没有事可取消时按 Esc | [game-session.ts](/src/ui/game-session.ts#createSession) |

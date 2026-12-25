@@ -129,12 +129,13 @@ flowchart LR
 | `src/platform/` | 平台服务 | PixelDungeon、Preferences 里用安卓接口的部分；引擎的 input、noosa.audio、Game 和 utils 里的几个类 | 只 `src/shared/` |
 | `src/content/` | 内容数据 | assets 目录，和上面点名的几张表与文本 | 只 `src/shared/` |
 | `src/shared/` | 公共小工具，不算一部分 | 引擎和游戏两个 utils 包里的小工具 | 谁也不 import |
-| `src/wiki/` | 打包时生成 wiki 页面的代码，和浏览器里做搜索的脚本，不算一部分 | 没有对应 | `src/logic/`、`src/content/`、`src/shared/`、`src/platform/`，`src/render/` 里只有 `sprites/mob-specs.ts` |
+| `src/wiki/` | 打包时生成 wiki 页面的代码，和浏览器里做搜索的脚本，不算一部分 | 没有对应 | `src/logic/`、`src/content/`、`src/shared/`、`src/platform/`，`src/render/` 里只有 `sprites/mob-specs.ts`，`src/ui/` 里只有各目录的 `i18n/` |
 
 - 测试文件挨着被测的代码放，文件名以 `.test.ts` 结尾，和现在的做法一样。
 - 逻辑的测试文件和 `src/logic/testing/` 还可以 import `src/platform/`。`src/logic/testing/` 放测试共用的代码，只有测试文件和它自己可以 import 它。
 - `scripts/` 放检查工具和打包插件。
 - `src/wiki/` 只有 `scripts/` 里生成 wiki 和 wiki 链接表的代码（`scripts/wiki.plugin.ts`、`scripts/wiki-links.plugin.ts` 和 `scripts/wiki/`）可以 import，别的部分不 import 它。它的浏览器脚本（`src/wiki/layout/client.ts`）打进产物时不许带 `src/logic/`、`src/render/`、`src/content/` 下的模块，打包会检查。见[内置 wiki](wiki.md)。
+- `src/ui/` 各目录的 `i18n/` 里只有文字，讲界面的几页要和游戏用同一套按钮和窗口的名字，所以可以 import。样式表当文本读，只取有名字的变量，不算 import。
 - 启动入口（原来的 `src/app/`）并进 `src/ui/`：把界面挂到网页上的代码算界面的一部分。
 
 ## 本文不写的事

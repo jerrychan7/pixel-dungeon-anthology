@@ -3,7 +3,7 @@
 // 能用的物品点了使用；空的、用完的点了选物品；长按总是选物品。
 
 import { t } from '@ui/hud/i18n';
-import { Assets } from '@content/Assets';
+import { TOOLBAR_SPRITES } from '@content/interface-values';
 import { Icons } from '@content/Icons';
 import type { QuickslotView } from '@logic/queries/hud';
 import { Show } from 'solid-js';
@@ -23,15 +23,7 @@ export function QuickSlot(props: {
   return (
     // 不把 disabled 传给格子：变得不能点时，键盘焦点要留在上面。
     <span class="pd-quickslot" role="group" aria-disabled={props.disabled ? 'true' : undefined}>
-      <HudSprite
-        class="pd-quickslot-base"
-        sheet={Assets.TOOLBAR}
-        size={[128, 32]}
-        x={83}
-        y={7}
-        width={22}
-        height={25}
-      />
+      <HudSprite class="pd-quickslot-base" {...TOOLBAR_SPRITES.quickslot} size={[128, 32]} />
       <ItemSlot
         item={props.view.item}
         label={t('QuickSlot.empty')}

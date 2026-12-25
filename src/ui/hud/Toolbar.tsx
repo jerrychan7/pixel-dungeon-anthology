@@ -2,7 +2,8 @@
 // 对应 [Toolbar.java](/pd.ignore/original/pixel-dungeon/src/com/watabou/pixeldungeon/ui/Toolbar.java#onTouchDown,onTouchUp)。
 
 import { t } from '@ui/hud/i18n';
-import { Assets } from '@content/Assets';
+import { TOOLBAR_SPRITES } from '@content/interface-values';
+import type { SheetRect } from '@content/sheets';
 import type { JSX } from '@solidjs/web';
 import { pressHandlers } from '../widgets/press-handlers';
 import { longPressUnlessDisabled, toolsEnabled } from './hud-data';
@@ -10,8 +11,7 @@ import { HudSprite } from './hud-sprite';
 import './hud.css';
 
 function Tool(props: {
-  x: number;
-  width: number;
+  sprite: SheetRect;
   label: string;
   disabled: boolean;
   onClick: () => void;
@@ -40,14 +40,7 @@ function Tool(props: {
       aria-disabled={props.disabled ? 'true' : undefined}
       {...handlers}
     >
-      <HudSprite
-        sheet={Assets.TOOLBAR}
-        size={[128, 32]}
-        x={props.x}
-        y={7}
-        width={props.width}
-        height={25}
-      />
+      <HudSprite {...props.sprite} size={[128, 32]} />
       {props.children}
     </button>
   );
@@ -81,23 +74,20 @@ export function Toolbar(props: {
         </filter>
       </svg>
       <Tool
-        x={0}
-        width={20}
+        sprite={TOOLBAR_SPRITES.wait}
         label={t('Toolbar.wait')}
         disabled={!enabled().actions}
         onClick={props.onWait}
         onLongPress={props.onRest}
       />
       <Tool
-        x={20}
-        width={20}
+        sprite={TOOLBAR_SPRITES.search}
         label={t('Toolbar.search')}
         disabled={!enabled().actions}
         onClick={props.onSearch}
       />
       <Tool
-        x={40}
-        width={21}
+        sprite={TOOLBAR_SPRITES.examine}
         label={t('Toolbar.examine')}
         disabled={!enabled().actions}
         onClick={props.onInfo}
@@ -105,8 +95,7 @@ export function Toolbar(props: {
       <span class="pd-toolbar-gap" />
       <span class="pd-inventory">
         <Tool
-          x={60}
-          width={23}
+          sprite={TOOLBAR_SPRITES.inventory}
           label={t('Toolbar.inventory')}
           disabled={!enabled().inventory}
           onClick={props.onInventory}

@@ -12,9 +12,8 @@ import { LevelGrid } from '@logic/levels/LevelGrid';
 import { Terrain } from '@logic/levels/Terrain';
 import { notify, Random } from '@logic/outside';
 import { Assets } from '@content/Assets';
+import { TIME_TO_SEARCH } from '@content/interface-values';
 import { at } from '@shared/at';
-
-const TIME_TO_SEARCH = 2;
 
 // intentional 是真表示玩家主动搜索，是假表示走路和戴上探测戒指时顺便搜索。返回有没有找到东西。
 export function search(hero: Hero, intentional: boolean): boolean {

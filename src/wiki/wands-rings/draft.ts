@@ -312,7 +312,7 @@ export const draft = {
   detection: {
     en: 'Putting it on searches once. With two rings only the higher positive level counts, and negative levels add up.',
     'zh-Hans': '戴上时会顺便搜索一次。两枚正等级只取较高的一枚，负等级相加。',
-    rules: { files: ['logic/actors/hero/HeroSearch.ts'], digest: '1c3a2469df42' },
+    rules: { files: ['logic/actors/hero/HeroSearch.ts'], digest: '0ab999cbf7e3' },
   },
   haggler: {
     en: 'Shop prices are multiplied by {factor}; what you get for selling is unchanged. It cannot be upgraded and never breaks.',

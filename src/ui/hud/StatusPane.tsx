@@ -4,6 +4,7 @@
 
 import { t } from '@ui/hud/i18n';
 import { Assets } from '@content/Assets';
+import { MENU_SPRITE } from '@content/interface-values';
 import type { HudView } from '@logic/queries/hud';
 import type { JSX } from '@solidjs/web';
 import { For, Show } from 'solid-js';
@@ -14,9 +15,6 @@ import { avatarFrame, portrait, ratio } from './hud-data';
 import { HudSprite } from './hud-sprite';
 import { Blood, LevelStars } from './status-particles';
 import './hud.css';
-
-// 状态栏的底图里这一块已经画着菜单按钮，按钮上再盖同一块，按下时只让这一块变亮。
-const MENU_IMAGE = { sheet: Assets.STATUS, x: 114, y: 3, width: 12, height: 11 };
 
 export function StatusPane(props: {
   view: HudView;
@@ -99,7 +97,8 @@ export function StatusPane(props: {
           props.onMenu();
         })}
       >
-        <Icon rect={MENU_IMAGE} />
+        {/* 状态栏的底图里这一块已经画着菜单按钮，按钮上再盖同一块，按下时只让这一块变亮。 */}
+        <Icon rect={MENU_SPRITE} />
       </button>
     </header>
   );

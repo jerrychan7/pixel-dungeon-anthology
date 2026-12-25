@@ -33,12 +33,12 @@ describe('哪些部分能互相 import', () => {
     expect(bad.map(({ file }) => file)).toEqual([]);
   });
 
-  it('src/wiki/ 不用界面，画面只用怪物图的数据，测试以外不用测试工具', () => {
+  it('src/wiki/ 从界面只用词条，画面只用怪物图的数据，测试以外不用测试工具', () => {
     const bad = sources('src/wiki').flatMap(({ file, imports }) =>
       imports
         .filter(
           (from) =>
-            from.startsWith('@ui') ||
+            (from.startsWith('@ui') && !/^@ui\/([a-z-]+\/)?i18n$/.test(from)) ||
             (from.startsWith('@render') && from !== '@render/sprites/mob-specs') ||
             (!file.endsWith('.test.ts') && /(^|\/)testing(\/|-)|\/testing\//.test(from)),
         )
