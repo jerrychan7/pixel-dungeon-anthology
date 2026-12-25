@@ -2,6 +2,7 @@
 
 import { LANGUAGES } from '@shared/languages';
 import { Assets } from '@content/Assets';
+import { BuffIcon } from '@content/BuffIcon';
 import { Icons } from '@content/Icons';
 import { MENU_SPRITE, STATUS_GLYPHS } from '@content/interface-values';
 import { gridRect } from '@content/sheets';
@@ -46,7 +47,7 @@ interface Item {
 
 // 编号列表的每一条和后面「有时才出现的」几条。
 function listItem(ctx: RenderContext, item: Item): Html {
-  return html`<li id="${item.id}">
+  return html`<li id="${item.id}" data-find>
     ${item.icon !== undefined && icon(ctx, item.icon, item.icon.height > 16 ? 1 : 2)}<strong
       ><bdi>${item.name}</bdi></strong
     >: ${item.text}
@@ -66,12 +67,7 @@ function parts(data: InterfaceData): Readonly<Record<PartId, (ctx: RenderContext
   const own = (label: () => string) => (): HtmlValue => label();
   const said = named;
   return {
-    hero: part(
-      'hero',
-      own(() => hud('StatusPane.hero')),
-      said('part.hero'),
-      avatar,
-    ),
+    hero: part('hero', named('name.hero'), said('part.hero'), avatar),
     compass: part('compass', named('name.compass'), said('part.compass'), Icons.COMPASS),
     level: part('level', named('name.level'), said('part.level')),
     experience: part('experience', named('name.experience'), said('part.experience')),
@@ -84,7 +80,7 @@ function parts(data: InterfaceData): Readonly<Record<PartId, (ctx: RenderContext
       'status-icons',
       named('name.statusIcons'),
       (ctx) => ctx.text('part.statusIcons', { tab: windows('WndHero.buffs') }),
-      data.buffSprites[String(data.buffs[0]?.icon)],
+      data.buffSprites[String(BuffIcon.HUNGER)],
     ),
     depth: part('depth', named('name.depth'), said('part.depth'), STATUS_GLYPHS.depth),
     keys: part('keys', named('name.keys'), said('part.keys'), STATUS_GLYPHS.keys),
@@ -215,7 +211,7 @@ const STARVING = 6;
 function marks(data: InterfaceData, ctx: RenderContext): Html {
   const mark = (id: string, name: string, text: string, shown?: SpriteRef | Html): Html => {
     const image = shown === undefined ? false : 'sheet' in shown ? icon(ctx, shown) : shown;
-    return html`<li id="${id}">
+    return html`<li id="${id}" data-find>
       ${image}<strong><bdi>${ctx.text(name)}</bdi></strong
       >: ${ctx.text(text)}
     </li>`;

@@ -10,13 +10,13 @@ export const windowsDraft = {
   },
   'head.bag': { en: 'Backpack', 'zh-Hans': '背包' },
   'bag.text': {
-    en: 'The first four places are weapon, armour and two rings; empty ones show their shape. The last place is your gold. Pouches, holders and key rings you own add tabs.',
+    en: 'The first four places are weapon, armor and two rings; empty ones show their shape. The last place is your gold. Pouches, holders and key rings you own add tabs.',
     'zh-Hans':
       '前四格是武器、护甲和两枚戒指，空着时画着样子。最后一格是金币。身上有种子包、卷轴筒、法杖套、钥匙环时，多出对应的标签。',
     rules: { files: ['ui/windows/bag-layout.ts', 'ui/windows/WndBag.tsx'], digest: 'ea3c035ea0fc' },
   },
   'bag.hold': {
-    en: 'Hold an item that can go in the quickslot to put it in the first slot.',
+    en: 'Hold an item that can go in the quickslot to put it in the first slot; the backpack closes.',
     'zh-Hans': '按住能放进快捷栏的物品，它放进第一格快捷栏，背包关掉。',
     rules: { files: ['ui/game-session.ts', 'logic/items/bag-mode.ts'], digest: 'c63f1c29ccda' },
   },
@@ -39,14 +39,14 @@ export const windowsDraft = {
     },
   },
   'slot.strength': {
-    en: 'Strength needed by a weapon or armour. After a colon it is exact, and red when you are too weak; in orange with a question mark it is only usual for that kind.',
+    en: 'Strength needed by a weapon or armor. After a colon it is exact, and red when you are too weak; in orange with a question mark it is only usual for that kind.',
     'zh-Hans':
       '武器和护甲要的力量。冒号加数字是准确的，力量不够时变红；橙色的数字加问号是还没鉴定，只是这一种通常要的值。',
     rules: { files: ['logic/queries/item-view.ts'], digest: 'fb67d3760438' },
   },
   'slot.level': {
-    en: 'Upgrade level: green above zero, red below, orange when broken. Nothing at zero.',
-    'zh-Hans': '强化等级。正的绿色，负的红色，坏了的橙色，是零时不写。',
+    en: 'Upgrade level: green above zero, red below, orange when broken. Nothing at zero, unless it is known to be cursed.',
+    'zh-Hans': '强化等级。正的绿色，负的红色，坏了的橙色，是零时不写，已知有诅咒的除外。',
     rules: { files: ['logic/queries/item-view.ts'], digest: 'fb67d3760438' },
   },
   'slot.durability': {
@@ -79,8 +79,8 @@ export const windowsDraft = {
     },
   },
   'slot.faded': {
-    en: 'Faded: it cannot be chosen now.',
-    'zh-Hans': '整格变淡：现在不能选它。',
+    en: 'Faded icon and numbers: it cannot be chosen now.',
+    'zh-Hans': '图标和数字变淡：现在不能选它。',
     rules: { files: ['ui/widgets/widgets.css', 'ui/windows/WndBag.tsx'], digest: '7678da725044' },
   },
   'head.item': { en: 'Item window', 'zh-Hans': '物品窗口' },
@@ -100,9 +100,9 @@ export const windowsDraft = {
     },
   },
   'catalogue.text': {
-    en: 'All potions and scrolls. Known ones show their look and open when tapped; ones you carry show the quantity and can be used from here. Unknown ones show a question mark.',
+    en: 'All potions and scrolls. Known ones show their look and open when tapped; ones you carry show the quantity and can be used from here. Unknown ones show a question mark with their name and cannot be opened.',
     'zh-Hans':
-      '全部药剂和卷轴。认识的画着样子，点了能看；身上有的写着数量，点开能直接用。不认识的画着问号。',
+      '全部药剂和卷轴。认识的画着样子，点了能看；身上有的写着数量，点开能直接用。不认识的图标是问号，也写着名字，点不开。',
     rules: {
       files: ['ui/windows/WndCatalogus.tsx', 'logic/queries/windows.ts'],
       digest: '0bf78762fad7',
@@ -114,9 +114,9 @@ export const windowsDraft = {
     rules: { files: ['ui/info-windows.ts'], digest: 'b1b0575d6004' },
   },
   'journal.text': {
-    en: 'Which floor the wells, alchemy pots, gardens, statues, sacrificial fires and quest givers you have found are on; the current floor is highlighted. Shops are not listed.',
+    en: 'Which floor the wells, alchemy pots, gardens, statues, sacrificial fires and quest givers you have found are on; the current floor is highlighted. An entry goes away once it is used up or finished. Shops are not listed.',
     'zh-Hans':
-      '找到过的井、炼金锅、花园、雕像、献祭之火和任务角色在第几层，现在这一层的标成黄色。商店不记。',
+      '找到过的井、炼金锅、花园、雕像、献祭之火和任务角色在第几层，现在这一层的标成黄色。用掉或办完以后，那一条就没有了。商店不记。',
     rules: { files: ['ui/windows/WndJournal.tsx', 'logic/Journal.ts'], digest: 'e850f751a492' },
   },
   'examine.text': {
@@ -139,9 +139,9 @@ export const windowsDraft = {
     },
   },
   'wikiLink.unknown': {
-    en: 'For a potion, scroll, wand or ring you have not identified, it only opens the page for that kind. Chests, graves, remains traps or doors you have not found, and the shop’s buy and sell windows have no button.',
+    en: 'For a potion, scroll, wand or ring you have not identified, it only opens the page for that kind. Chests, graves, remains, and traps or doors you have not found have no button. The shop’s buy and sell windows have none either; examining goods on sale does show one.',
     'zh-Hans':
-      '没认出种类的药剂、卷轴、法杖、戒指，只打开这一类的那一页。箱子、坟墓、遗骨，还没发现的陷阱和门，以及商店买卖的窗口，没有这个按钮。',
+      '没认出种类的药剂、卷轴、法杖、戒指，只打开这一类的那一页。箱子、坟墓、遗骨、还没发现的陷阱和门没有这个按钮。商店买卖的窗口也没有；用检视看货物时有。',
     rules: {
       files: ['logic/queries/subject.ts', 'logic/queries/describe-cell.ts'],
       digest: '6d7a181c6f2a',
@@ -255,11 +255,11 @@ export const windowsDraft = {
   },
   'head.rankings': { en: 'Rankings', 'zh-Hans': '排行榜' },
   'rankings.text': {
-    en: 'One line for each finished game, with a glow behind the latest. Tap a line for its numbers, equipment and the badges earned in it.',
-    'zh-Hans': '每局一行，最近一局后面有光芒。点开看那一局的数据、装备和得到的徽章。',
+    en: 'The best games by score, one line each, with a glow behind the latest. Tap a line for its numbers, equipment and the badges earned in it.',
+    'zh-Hans': '按得分列出最好的几局，最近一局后面有光芒。点开看那一局的数据、装备和得到的徽章。',
     rules: {
-      files: ['ui/pages/RankingsScene.tsx', 'ui/windows/WndRanking.tsx'],
-      digest: '9b0d77e95872',
+      files: ['ui/pages/RankingsScene.tsx', 'ui/windows/WndRanking.tsx', 'logic/Rankings.ts'],
+      digest: 'be92f9febf13',
     },
   },
   'head.badges': { en: 'Badges', 'zh-Hans': '徽章' },
@@ -276,5 +276,6 @@ export const windowsDraft = {
       digest: 'ba0f6d9d5787',
     },
   },
+  'button.symbol': { en: '{symbol} ({name})', 'zh-Hans': '{symbol}（{name}）' },
   see: { en: 'More: {page}', 'zh-Hans': '另见：{page}' },
 } satisfies Draft;

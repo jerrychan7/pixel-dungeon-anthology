@@ -28,10 +28,21 @@ export interface PictureData {
 
 /** 这些文件改了，图就可能和游戏不一样。路径从项目根起。 */
 export const PICTURE_INPUTS: readonly string[] = [
-  'assets/original/pixel-dungeon/chrome.png',
-  'assets/original/pixel-dungeon/icons.png',
-  'assets/original/pixel-dungeon/status_pane.png',
-  'assets/original/pixel-dungeon/toolbar.png',
+  // 图里画出来的原版图片：界面的几张，快捷栏和地上的物品，英雄、怪物和地图。
+  ...[
+    'buffs',
+    'chrome',
+    'exp_bar',
+    'gnoll',
+    'hp_bar',
+    'icons',
+    'items',
+    'rat',
+    'status_pane',
+    'tiles0',
+    'toolbar',
+    'warrior',
+  ].map((name) => `assets/original/pixel-dungeon/${name}.png`),
   'src/content/interface-values.ts',
   'src/ui/hud/AttackIndicator.tsx',
   'src/ui/hud/BuffIndicator.tsx',
@@ -47,6 +58,11 @@ export const PICTURE_INPUTS: readonly string[] = [
   'src/ui/hud/hud-sprite.tsx',
   'src/ui/hud/hud.css',
   'src/ui/testing/interface-scene.ts',
+  'src/ui/text.css',
+  'src/ui/widgets/ItemIcon.tsx',
+  'src/ui/widgets/ItemSlot.tsx',
+  'src/ui/widgets/widgets.css',
+  'src/ui/hud/MobPortrait.tsx',
 ];
 
 const ROOT = fileURLToPath(new URL('../../../', import.meta.url));

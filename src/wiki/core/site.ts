@@ -10,6 +10,7 @@ import type { Category, Collected } from './category';
 import {
   type ContentsItem,
   contentsOf,
+  listedOf,
   createContext,
   type SpriteAtlas,
   picturePath,
@@ -97,8 +98,8 @@ interface Build {
   readonly shared: SharedData;
   readonly drafts: ReadonlyMap<CategoryName, Draft>;
   readonly pictures: Set<string>;
-  /** 各页各语言的目录，键是“语言 页面”。 */
-  readonly contents: Map<string, readonly ContentsItem[]>;
+  /** 各页各语言能搜到的小标题和列表项，键是“语言 页面”。 */
+  readonly findable: Map<string, readonly ContentsItem[]>;
 }
 
 const SPOILER_PAGES: ReadonlySet<PageId> = new Set(
@@ -145,15 +146,16 @@ function renderBody(build: Build, category: Category, page: PageId, language: La
     build.pictures.add(picture);
   }
   const contents = contentsOf(body);
-  build.contents.set(`${language} ${page}`, contents);
-  return { body, contents };
+  const findable = [...contents, ...listedOf(body)];
+  build.findable.set(`${language} ${page}`, findable);
+  return { body, contents, findable };
 }
 
-// 搜索数据要的目录：这一页这种语言已经渲染过就用存下的。
-function contentsFor(build: Build, category: Category, page: PageId, language: LanguageCode) {
+// 搜索数据要的小标题和列表项：这一页这种语言已经渲染过就用存下的。
+function findableFor(build: Build, category: Category, page: PageId, language: LanguageCode) {
   return (
-    build.contents.get(`${language} ${page}`) ??
-    renderBody(build, category, page, language).contents
+    build.findable.get(`${language} ${page}`) ??
+    renderBody(build, category, page, language).findable
   );
 }
 
@@ -173,7 +175,7 @@ function searchOf(build: Build, code: LanguageCode): string {
     language: code,
     messages: build.options.languages.find((one) => one.code === code)?.messages,
     selected: build.selected,
-    contentsOf: (category, page, language) => contentsFor(build, category, page, language),
+    contentsOf: (category, page, language) => findableFor(build, category, page, language),
   });
 }
 
@@ -330,7 +332,7 @@ export function createSite(options: SiteOptions): SiteBuilder {
     shared: mergeShared([...collected.values()].map(({ shared }) => shared)),
     drafts: new Map(CATEGORIES.map((one) => [one.name, one.draft])),
     pictures: new Set(),
-    contents: new Map(),
+    findable: new Map(),
   };
 
   return {

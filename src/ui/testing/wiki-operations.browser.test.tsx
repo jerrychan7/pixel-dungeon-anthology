@@ -1,16 +1,19 @@
 // wiki 讲操作的那一页写了触摸、鼠标、键盘各怎样做。这里打开整个应用开一局，表里的每一行
 // 按它写的做法真的做一次，看结果。应用整个页面只能打开一次，用例接着上一个往下走。新写的。
+//
+// 开局后把第一层改成手写的空房间：随机生成的层里，头几步可能踩上告示牌、陷阱或高草。
 
 import { cdp, commands, userEvent } from 'vitest/browser';
 import { afterAll, beforeAll, expect, test, vi } from 'vitest';
 import { Actor } from '@logic/actors/Actor';
 import { Dungeon } from '@logic/Dungeon';
+import { Terrain } from '@logic/levels/Terrain';
 import { GameInput } from '@logic/GameInput';
 import { LevelGrid } from '@logic/levels/LevelGrid';
 import { Camera } from '@render/noosa/Camera';
 import { t as hud } from '@ui/hud/i18n';
 import { t } from '@ui/windows/i18n';
-import { at } from '@shared/at';
+import { at, present } from '@shared/at';
 import { setViewport } from './set-viewport';
 
 const WAIT = { timeout: 20_000, interval: 50 };
@@ -78,9 +81,14 @@ async function touches(type: 'touchStart' | 'touchMove' | 'touchEnd', points: re
     touchPoints: points.map((point, id) => ({ ...outside(point.x, point.y), id })),
   });
 }
-async function tap(point: Point, held = 80) {
+/**
+ * 按住 held 毫秒再松开。轻点时不等待：机器忙时等出来的时间可能超过长按的时长。
+ */
+async function tap(point: Point, held = 0) {
   await touches('touchStart', [point]);
-  await wait(held);
+  if (held > 0) {
+    await wait(held);
+  }
   await touches('touchEnd', []);
 }
 async function mouse(
@@ -96,10 +104,12 @@ async function mouse(
     clickCount: 1,
   });
 }
-async function clickAt(point: Point, held = 80, which: 'left' | 'right' = 'left') {
+async function clickAt(point: Point, held = 0, which: 'left' | 'right' = 'left') {
   await mouse('mouseMoved', point, which);
   await mouse('mousePressed', point, which);
-  await wait(held);
+  if (held > 0) {
+    await wait(held);
+  }
   await mouse('mouseReleased', point, which);
 }
 /** 按下、分几步移过去、抬起。 */
@@ -127,6 +137,60 @@ async function drag(kind: 'touch' | 'mouse', from: Point, by: Point) {
   }
 }
 
+const cellAt = (x: number, y: number): number => x + y * LevelGrid.WIDTH;
+/** 房间从第 1 格到这一格，英雄从靠一角的地方起步，走到对角有二十几步。 */
+const LAST = 30;
+const START = cellAt(6, 6);
+
+/** 把这一层改成空房间：四周是墙，里面只有地板，没有告示牌、陷阱、门、高草、物品和怪物。 */
+function emptyRoom(): void {
+  const { level, hero } = Dungeon;
+  for (let cell = 0; cell < level.map.length; cell += 1) {
+    const x = cell % LevelGrid.WIDTH;
+    const y = Math.floor(cell / LevelGrid.WIDTH);
+    const inside = x >= 1 && x <= LAST && y >= 1 && y <= LAST;
+    level.set(cell, inside ? Terrain.EMPTY : Terrain.WALL);
+  }
+  level.entrance = cellAt(0, 0);
+  level.exit = cellAt(0, 0);
+  level.heaps.clear();
+  level.plants.clear();
+  level.blobs.clear();
+  level.visited.fill(true);
+  level.mapped.fill(true);
+  hero.pos = START;
+  hero.sprite.place(START);
+  removeMobs();
+  Dungeon.observe();
+}
+
+/** 怪物走过来会打断英雄，挡住要走的格子；过一阵还会刷出新的。 */
+function removeMobs(): void {
+  for (const mob of Dungeon.level.mobs) {
+    Dungeon.level.mobs.delete(mob);
+    Actor.remove(mob);
+  }
+}
+
+/** 每个用例开头：没有窗口，整个网页没被放大，英雄闲着。上一个用例留下的问题在这里报出来。 */
+async function fresh(): Promise<void> {
+  expect(dialogs(), '前提：没有开着的窗口').toBe(0);
+  expect(window.visualViewport?.scale, '前提：页面没被放大').toBe(1);
+  expect(window.top?.visualViewport?.scale, '前提：页面没被放大').toBe(1);
+  await idle();
+  removeMobs();
+}
+
+/** 等画面重新跟着英雄、停在他身上：差不到半格。 */
+const followed = () =>
+  vi.waitFor(() => {
+    const camera = Camera.orMain(null);
+    const target = present(camera.target, '镜头跟着的英雄');
+    const dx = camera.scroll.x + camera.width / 2 - (target.x + target.width / 2);
+    const dy = camera.scroll.y + camera.height / 2 - (target.y + target.height / 2);
+    expect(Math.hypot(dx, dy)).toBeLessThan(8);
+  }, WAIT);
+
 /** 地图中间。镜头跟着英雄时他在这里。 */
 const centre = (): Point => ({ x: window.innerWidth / 2, y: window.innerHeight / 2 });
 /** 窗口外面的一处。窄屏上窗口和屏幕一样宽，要取在它上边以上。 */
@@ -147,7 +211,7 @@ function neighbour(): { cell: number; point: Point } {
     [0, -1],
   ] as const) {
     const cell = pos + dx + dy * LevelGrid.WIDTH;
-    if (at(LevelGrid.passable, cell) && cell !== Dungeon.level.entrance) {
+    if (at(LevelGrid.passable, cell)) {
       // 一格在屏幕上的边长。窗口的密度是一。
       const size = zoom() * 16;
       return { cell, point: { x: centre().x + dx * size, y: centre().y + dy * size } };
@@ -158,7 +222,6 @@ function neighbour(): { cell: number; point: Point } {
 
 /** 让英雄开始走远路：离他最远的走得到的一格。 */
 function walkFar(): number {
-  Dungeon.level.mapped.fill(true);
   const seen = new Set([Dungeon.hero.pos]);
   const open = (cell: number) => at(LevelGrid.passable, cell) && !seen.has(cell);
   let edge = [Dungeon.hero.pos];
@@ -178,12 +241,18 @@ function walkFar(): number {
   return far;
 }
 
+/** 走远路时做 act，英雄停在半路。 */
 async function stops(act: () => Promise<unknown>) {
   await idle();
+  Dungeon.hero.lastAction = null;
   const target = walkFar();
   await act();
   await idle();
-  expect(Dungeon.hero.pos).not.toBe(target);
+  expect(Dungeon.hero.pos, '没走到终点').not.toBe(target);
+  expect(Dungeon.hero.curAction).toBeNull();
+  // 被游戏打断时才记下没做完的事。
+  expect(Dungeon.hero.lastAction).toBeNull();
+  await followed();
 }
 
 /** 打开菜单里的设置，按放大。 */
@@ -241,11 +310,10 @@ async function pans(kind: 'touch' | 'mouse') {
   }, WAIT);
   expect(Dungeon.hero.pos).toBe(pos);
   // 走一步画面就跟回来，后面的用例按英雄在中间算。
-  GameInput.tapCell(neighbourCell());
+  GameInput.tapCell(neighbour().cell);
   await idle();
-  await wait(500);
+  await followed();
 }
-const neighbourCell = () => neighbour().cell;
 
 /** 做完以后打开的窗口里有 shown 找的东西。 */
 async function opens(act: () => Promise<unknown>, shown: () => void) {
@@ -266,12 +334,25 @@ const bagTitle = () => {
   get('dialog[open] .pd-bag');
 };
 
+/** 等窗口的位置不再变。 */
+async function steady(): Promise<void> {
+  let last = '';
+  await vi.waitFor(
+    () => {
+      const now = JSON.stringify(get('dialog[open] > *').getBoundingClientRect());
+      const before = last;
+      last = now;
+      expect(now).toBe(before);
+    },
+    { timeout: WAIT.timeout, interval: 100 },
+  );
+}
+
 async function closes(act: () => Promise<unknown>) {
   await idle();
   await userEvent.click(menuButton());
   await opened();
-  // 窗口淡入以后才接受点击。
-  await wait(600);
+  await steady();
   await act();
   await closed();
 }
@@ -312,7 +393,7 @@ const CASES: Readonly<Record<string, () => Promise<void>>> = {
     ),
   'mouse-hold': async () => {
     await opens(() => clickAt(middle(bagButton()), 1300), catalogueTitle);
-    await opens(() => clickAt(middle(bagButton()), 80, 'right'), catalogueTitle);
+    await opens(() => clickAt(middle(bagButton()), 0, 'right'), catalogueTitle);
   },
   'mouse-stop': () => stops(() => clickAt(centre())),
   'mouse-close': () => closes(() => clickAt(corner)),
@@ -347,7 +428,7 @@ const CASES: Readonly<Record<string, () => Promise<void>>> = {
     await idle();
     await userEvent.keyboard('{ContextMenu}');
     await opened();
-    await wait(300);
+    await steady();
     await userEvent.keyboard('{ContextMenu}');
     await closed();
   },
@@ -398,20 +479,13 @@ beforeAll(async () => {
     get('.pd-hud');
     expect(document.querySelector('.pd-interlevel')).toBeNull();
   }, WAIT);
-  // 新开局的故事窗口。
-  for (let n = 0; n < 5; n += 1) {
-    await wait(800);
-    if (dialogs() === 0) {
-      break;
-    }
-    await userEvent.keyboard('{Escape}');
-  }
+  // 第一层还有一段本章的故事，可能晚一点才出现。
+  await opened();
+  await userEvent.keyboard('{Escape}');
   await closed();
-  // 怪物走过来会打断英雄，挡住要走的格子。
-  for (const mob of Dungeon.level.mobs) {
-    Dungeon.level.mobs.delete(mob);
-    Actor.remove(mob);
-  }
+  await idle();
+  emptyRoom();
+  await followed();
 }, 180_000);
 
 afterAll(() => {
@@ -426,6 +500,7 @@ test('表里的每一行都有用例', () => {
 test.each(stored.operations)(
   '%s',
   async (id) => {
+    await fresh();
     await CASES[id]?.();
   },
   60_000,

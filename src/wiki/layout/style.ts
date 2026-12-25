@@ -94,6 +94,11 @@ table {
   word-break: keep-all;
   font-variant-numeric: tabular-nums;
 }
+/* 操作表是整句话，照常断行，窄屏上不用横着滑。 */
+.operations th,
+.operations td {
+  word-break: normal;
+}
 th, td {
   text-align: start;
   vertical-align: top;

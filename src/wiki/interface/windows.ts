@@ -5,9 +5,9 @@ import { t as pages } from '@ui/pages/i18n';
 import { t } from '@ui/windows/i18n';
 import type { RenderContext } from '../core/category';
 import type { PageId } from '../core/pages';
-import { html, type Html } from '../core/html';
+import { html, type Html, type HtmlValue } from '../core/html';
 import { type InterfaceData, SLOT_MARKS } from './collect';
-import { GAME_MENU, type Option, SETTINGS_IN_GAME, SETTINGS_TITLE } from './menus';
+import { GAME_MENU, type Option, SETTINGS_IN_GAME, SETTINGS_TITLE, ZOOM_SYMBOLS } from './menus';
 
 /** 放大的物品格例子和四处编号；编号的意思在下面的列表里。 */
 function itemSlot(data: InterfaceData, ctx: RenderContext): Html {
@@ -41,11 +41,19 @@ export function renderWindows(data: InterfaceData, ctx: RenderContext): Html {
     html`<section>${ctx.heading(head, anchor)} ${body}</section>`;
   const p = (content: Html): Html => html`<p>${content}</p>`;
   const see = (page: PageId): Html => p(ctx.text('see', { page: ctx.pageLink(page) }));
+  // 缩放的两个按钮上写的是符号，名字只念给读屏软件听。
+  const label = (key: Option[0]): HtmlValue => {
+    if (key === WIKI_LABEL) {
+      return key;
+    }
+    const symbol = ZOOM_SYMBOLS[key];
+    return symbol === undefined ? t(key) : ctx.text('button.symbol', { symbol, name: t(key) });
+  };
   const options = (list: readonly Option[]): Html =>
     html`<dl>
       ${list.map(
         ([key, text]) =>
-          html`<dt>${key === WIKI_LABEL ? key : t(key)}</dt>
+          html`<dt>${label(key)}</dt>
             <dd>${ctx.text(text)}</dd>`,
       )}
     </dl>`;

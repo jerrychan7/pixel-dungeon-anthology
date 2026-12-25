@@ -15,7 +15,7 @@
 
 规则是原版 1.9.2a 的。和 1.9.1 的差别见[改动清单](../research/version-1-9-2a.md)。
 
-使用者后来要求加上讲游戏界面的几页，方案见 [wiki 里讲游戏界面的几页怎么做](wiki-interface-guide.md)，还没有实现，下面的页面清单和分工不含它。
+使用者后来要求加上讲游戏界面的几页，方案见 [wiki 里讲游戏界面的几页怎么做](wiki-interface-guide.md)，已经实现；下面的分工不含它。
 
 ## 有哪些页面
 
@@ -197,7 +197,7 @@
 3. 渲染：普通的 TypeScript 函数拼字符串，用默认转义的模板标签。不用 Solid，页面里不带框架。
 4. Vite 插件 [wiki.plugin.ts](../../scripts/wiki.plugin.ts) 在打包最后、生成 `sw.js` 之前把页面和它们的文件写出（`emitFile`）。浏览器脚本是一个单独的打包入口；样式表和搜索数据放在 `assets/` 下，文件名以 `wiki-` 开头并带内容哈希；字体放在 `fonts/wiki-…`。wiki 不另写出原版图片，页面里的图用游戏的那张[大图](tech-stack.md#图片拼成的大图)，见[页面里的图](#页面里的图)。页面和样式表里的地址跟着改成带哈希的。死链接和缺字让打包失败。
 
-开发服务器按请求现场生成一页，地址和打包出来的一样，只是文件名里没有哈希。第一次请求时取数，之后 `src/wiki/`、`src/logic/`、`src/content/`、`src/shared/`、`src/render/` 或原版图片里有文件改了就扔掉重取，打开着的页面自动刷新。
+开发服务器按请求现场生成一页，地址和打包出来的一样，只是文件名里没有哈希。第一次请求时取数，之后 `src/wiki/`、`src/logic/`、`src/content/`、`src/shared/`、`src/render/`、`src/ui/` 或原版图片里有文件改了就扔掉重取，打开着的页面自动刷新。
 
 代码放在新目录 `src/wiki/`。它可以 import `logic`、`content`、`shared`、`platform`，以及 `render` 里只含数据的 `mob-specs.ts`；别的部分不 import 它。浏览器里运行的那部分脚本只做搜索，不引入 `src/logic/`、`src/render/`。实现时把这几条补进[架构骨架](boundaries.md#哪部分可以-import-哪部分)。
 

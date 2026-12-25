@@ -64,7 +64,7 @@ export const screenDraft = {
   'name.starving': { en: 'Starving', 'zh-Hans': '饿坏了' },
   // 编号列表
   'part.hero': {
-    en: 'Your hero as they look now; it changes with armour. It turns red and drips when health is very low. Tap it to open the hero window.',
+    en: 'Your hero as they look now; it changes with armor. It turns red and drips when health is very low. Tap it to open the hero window.',
     'zh-Hans': '英雄现在的样子，随护甲变化。生命很低时变红、滴血。点它打开英雄窗口。',
     rules: { files: ['ui/hud/StatusPane.tsx', 'ui/hud/hud-data.ts'], digest: '49290859008c' },
   },
@@ -141,16 +141,17 @@ export const screenDraft = {
     },
   },
   'part.attack': {
-    en: 'Attacks the monster shown, which is next to your hero. With several next to you one is picked at random, and it stays picked once you hit it.',
-    'zh-Hans': '攻击画着的怪物，它就在英雄旁边。旁边有几个时随机挑一个，打过谁就认准谁。',
+    en: 'Attacks the monster shown, which is next to your hero. With several next to you one is picked at random; it stays until it leaves your side or you hit another.',
+    'zh-Hans':
+      '攻击画着的怪物，它就在英雄旁边。旁边有几个时随机挑一个，之后一直是它，直到它离开身边或者你打了别的。',
     rules: {
       files: ['ui/hud/AttackIndicator.tsx', 'ui/hud/hud-data.ts', 'ui/hud/hud-state.ts'],
       digest: '1c4b67c652c4',
     },
   },
   'part.messages': {
-    en: 'What just happened. New lines push old ones out, and you cannot scroll back.',
-    'zh-Hans': '刚发生的事。新的几行把旧的顶掉，不能往回翻。',
+    en: 'What just happened. New lines push old ones out, and you cannot scroll back. The picture shows no message.',
+    'zh-Hans': '刚发生的事。新的几行把旧的顶掉，不能往回翻。图里没有画出消息。',
     rules: { files: ['ui/hud/GameLog.tsx', 'ui/hud/log-lines.ts'], digest: 'd87cc1356b2f' },
   },
   'part.wait': {
@@ -198,7 +199,7 @@ export const screenDraft = {
     },
   },
   'part.busy': {
-    en: 'Turning dots under the portrait mean your hero is busy, and most of the toolbar is dimmed.',
+    en: 'Turning dots under the portrait mean your hero is busy; the toolbar is dimmed and does not respond.',
     'zh-Hans': '头像下面转动的圆点表示英雄正在做事，这时工具栏变暗，点了没有用。',
     rules: { files: ['ui/hud/BusyIndicator.tsx', 'ui/hud/hud-data.ts'], digest: 'e58f71b9857d' },
   },
@@ -216,12 +217,17 @@ export const screenDraft = {
     },
   },
   'part.banners': {
-    en: 'Large banners mark a defeated boss and the end of the game, and a button under the last one starts again. A failed save is reported under the status bar.',
+    en: 'Large banners mark a defeated boss and the end of the game, and a button under the last one starts again. A banner also appears when you earn a badge. A failed save is reported under the status bar.',
     'zh-Hans':
-      '打败首领和游戏结束时有大横幅，游戏结束时下面还有重新开局的按钮。存档没有写成时，状态栏下面会提示。',
+      '打败首领和游戏结束时有大横幅，游戏结束时下面还有重新开局的按钮。得到徽章时也有横幅。存档没有写成时，状态栏下面会提示。',
     rules: {
-      files: ['ui/hud/Banner.tsx', 'ui/hud/Hud.tsx', 'ui/BottomNotices.tsx'],
-      digest: '6c743b5d7269',
+      files: [
+        'ui/hud/Banner.tsx',
+        'ui/hud/BadgeBanner.tsx',
+        'ui/hud/Hud.tsx',
+        'ui/BottomNotices.tsx',
+      ],
+      digest: '490ee5e0dd14',
     },
   },
   // 地图上的标记

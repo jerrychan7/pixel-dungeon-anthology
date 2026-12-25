@@ -76,4 +76,7 @@ test.each([
   const root = show(() => <WndSettings game={shown} />);
   await settle();
   expect(names(root)).toEqual(await listed(menu));
+  // 页面上写明缩放的两个按钮上是 - 和 +。
+  const zoom = [...root.querySelectorAll('.pd-zoom button[aria-label]')];
+  expect(zoom.map((one) => one.textContent)).toEqual(menu === 'inGame' ? ['-', '+'] : []);
 });

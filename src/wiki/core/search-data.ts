@@ -1,11 +1,13 @@
-// 一种语言的搜索数据：页面上带锚点的小标题（讲一类事情的那一节，排在前面，同样像时先出现）和
-// 全部条目。每项是名字、英文名、相对于该语言首页的地址，有别的叫法时再加一个数组。
+// 一种语言的搜索数据：各页的名字（排在最前，搜“徽章”先到徽章页）、页面上带锚点的小标题和列表项
+// （讲一类事情的那一节，同样像时比条目先出现）和全部条目。每项是名字、英文名、相对于该语言首页的地址，有别的叫法时再加一个数组。
 
 import { type Messages, setLanguage } from '@shared/i18n';
 import type { LanguageCode } from '@shared/languages';
 import { aliasesOf, GAME_WORDS } from './aliases';
 import { ANCHORS } from './anchors';
 import type { Category } from './category';
+import { common } from './draft';
+import { draftText } from './draft-format';
 import { anchorOf, type ContentsItem } from './context';
 import { titleOf } from './game';
 import { type PageId, pageLanguage, pagePath, relativeUrl } from './pages';
@@ -24,6 +26,23 @@ interface Found {
   readonly anchor: string;
   readonly name: string;
   readonly english: string;
+}
+
+// 页面自己的名字。地址不带锚点。
+function pageNames(input: SearchInput): Found[] {
+  return input.selected
+    .filter((category) => category.implemented)
+    .flatMap((category) => category.pages)
+    .filter((page) => page !== '')
+    .map((page) => {
+      const key = common[`page.${page}`];
+      return {
+        page,
+        anchor: '',
+        name: draftText(key, pageLanguage(page, input.language)),
+        english: draftText(key, 'en'),
+      };
+    });
 }
 
 function sectionsOf(input: SearchInput): Found[] {
@@ -85,11 +104,11 @@ function gameWords(input: SearchInput): Map<string, string[]> {
 export function searchData(input: SearchInput): string {
   const { language } = input;
   const home = pagePath('', language);
-  const found = [...sectionsOf(input), ...entriesOf(input)];
+  const found = [...pageNames(input), ...sectionsOf(input), ...entriesOf(input)];
   const words = gameWords(input);
   return JSON.stringify(
     found.map(({ page, anchor, name, english }) => {
-      const url = `${relativeUrl(home, pagePath(page, pageLanguage(page, language)))}#${anchor}`;
+      const url = `${relativeUrl(home, pagePath(page, pageLanguage(page, language)))}${anchor === '' ? '' : `#${anchor}`}`;
       const target = `${page}#${anchor}`;
       const aliases = aliasesOf(target, name, english, language, words.get(target) ?? []);
       return aliases.length === 0 ? [name, english, url] : [name, english, url, aliases];

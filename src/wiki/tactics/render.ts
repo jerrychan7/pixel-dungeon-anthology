@@ -96,6 +96,15 @@ export function render(page: PageId, data: Tactics, ctx: RenderContext): Html {
   const filled = values(text, data, ctx);
   // 单独占一行的 {table.works} 换成首领对状态和气体的免疫、抵抗表。
   const parts = text.split(/^\{table\.works\}$/m);
+  const newcomer =
+    page === 'tactics/start' &&
+    html`<p>
+      ${ctx.text('newcomer', {
+        screen: ctx.pageLink('interface/screen'),
+        controls: ctx.pageLink('interface/controls'),
+      })}
+    </p>`;
   return html`<p>${ctx.text('intro')}</p>
+    ${newcomer}
     ${parts.map((part, i) => [i > 0 && works(data, ctx), renderMarkdown(part, filled, ctx)])}`;
 }

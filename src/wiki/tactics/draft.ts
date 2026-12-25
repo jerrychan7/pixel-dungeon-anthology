@@ -8,6 +8,10 @@ export const draft = {
     'zh-Hans':
       '【规则】下面是游戏规则本身的做法；【建议】是本 wiki 按这些规则推出的打法，每条都写着理由，理由链到记着这条事实的地方。',
   },
+  newcomer: {
+    en: 'New to the screen? Read {screen} and {controls} first.',
+    'zh-Hans': '不熟悉界面，先看{screen}和{controls}。',
+  },
   spoilerBosses: {
     en: 'This page shows how each boss behaves and how to fight it.',
     'zh-Hans': '这一页写明了各个首领的行动和打法。',

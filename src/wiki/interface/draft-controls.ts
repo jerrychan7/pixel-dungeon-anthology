@@ -15,8 +15,8 @@ export const controlsDraft = {
     rules: { files: ['logic/actors/hero/HeroActions.ts'], digest: 'c796bcedcde5' },
   },
   'tap.pot': {
-    en: 'An alchemy pot: walk to it and cook a seed.',
-    'zh-Hans': '炼金锅：走过去煮种子。',
+    en: 'An alchemy pot: choose a seed to cook as soon as you can see it; otherwise walk towards it first.',
+    'zh-Hans': '炼金锅：看得见就直接选种子来煮，不用走到旁边；看不见时先走过去。',
     rules: { files: ['logic/actors/hero/HeroActions.ts'], digest: 'c796bcedcde5' },
   },
   'tap.char': {
@@ -35,14 +35,17 @@ export const controlsDraft = {
     rules: { files: ['logic/actors/hero/HeroActions.ts'], digest: 'c796bcedcde5' },
   },
   'tap.stairs': {
-    en: 'Stairs: walk there and go up or down, with no further question.',
-    'zh-Hans': '楼梯：走过去上楼或下楼，不再问。',
+    en: 'Stairs: walk there and go up or down, with no further question. The way up on the first floor only lets you out when you carry the amulet.',
+    'zh-Hans': '楼梯：走过去上楼或下楼，不再问。地牢第一层的上楼口要带着护符才能出去。',
     rules: { files: ['logic/actors/hero/HeroActions.ts'], digest: 'c796bcedcde5' },
   },
   'tap.else': {
-    en: 'Anything else: walk there.',
-    'zh-Hans': '别的地方：走过去。',
-    rules: { files: ['logic/actors/hero/HeroActions.ts'], digest: 'c796bcedcde5' },
+    en: 'Anything else: walk there. Black, unknown cells cannot be reached. A chasm next to you first asks whether you want to jump.',
+    'zh-Hans': '别的地方：走过去。还不知道的黑格子走不到，点了不动。身边的深渊会先问要不要跳。',
+    rules: {
+      files: ['logic/actors/hero/HeroActions.ts', 'logic/actors/hero/Hero.ts'],
+      digest: '5ee5fcf803cd',
+    },
   },
   'tap.busy': {
     en: 'While your hero is already doing something, a tap anywhere only stops them.',
@@ -76,7 +79,7 @@ export const controlsDraft = {
   'how.noKeys': {
     en: 'Not possible; only the toolbar and side buttons work',
     'zh-Hans': '不能，只能用工具栏和画面边上的按钮',
-    rules: { files: ['ui/game-session.ts', 'platform/browser-input.ts'], digest: '208c292b7634' },
+    rules: { files: ['ui/game-session.ts', 'platform/browser-input.ts'], digest: 'de919ddc7d69' },
   },
   'how.dragFinger': {
     en: 'Drag with one finger',
@@ -135,7 +138,7 @@ export const controlsDraft = {
   'how.esc': {
     en: 'Press Esc',
     'zh-Hans': '按 Esc',
-    rules: { files: ['platform/browser-input.ts', 'ui/game-session.ts'], digest: '208c292b7634' },
+    rules: { files: ['platform/browser-input.ts', 'ui/game-session.ts'], digest: 'de919ddc7d69' },
   },
   'how.tapOutside': {
     en: 'Tap outside it',
@@ -175,7 +178,7 @@ export const controlsDraft = {
   'how.menuKey': {
     en: 'Press the context menu key; it opens the bag you looked at last, and pressing it again closes it',
     'zh-Hans': '按键盘上的菜单键，打开上次看的那个包，再按一次关掉',
-    rules: { files: ['platform/browser-input.ts', 'ui/game-session.ts'], digest: '208c292b7634' },
+    rules: { files: ['platform/browser-input.ts', 'ui/game-session.ts'], digest: 'de919ddc7d69' },
   },
   'how.tab': {
     en: 'Tab and Shift with Tab; Enter or Space presses. In tabs, use the arrow keys, Home and End',
@@ -185,7 +188,15 @@ export const controlsDraft = {
   android: {
     en: 'The Android back gesture or button works like Esc where the browser supports it. On an iPhone, swiping back leaves the page.',
     'zh-Hans': '浏览器支持时，安卓的返回手势和返回键等于 Esc。iPhone 上滑动返回会离开网页。',
-    rules: { files: ['platform/browser-input.ts'], digest: '9c8e6c2e05b0' },
+    rules: { files: ['platform/browser-input.ts', 'ui/back-gesture.ts'], digest: 'f9fafd27f134' },
+  },
+  closableWhere: {
+    en: 'A few questions need an answer: tapping outside or pressing Esc does not close them.',
+    'zh-Hans': '少数问话的窗口必须选一个答案，点外面和按 Esc 关不掉。',
+    rules: {
+      files: ['logic/actors/hero/HeroDeath.ts', 'logic/items/scrolls/InventoryScroll.ts'],
+      digest: '2989fd402c5c',
+    },
   },
   longPressWhere: {
     en: 'Only the wait, backpack and quickslot buttons and items in the backpack have a long press.',
@@ -222,9 +233,9 @@ export const controlsDraft = {
   },
   'head.stopping': { en: 'Stopping, resting and carrying on', 'zh-Hans': '停下、休息、接着走' },
   'stopping.text': {
-    en: 'Your hero stops on their own when a new enemy comes into view; the resume button then carries on. A tap or Esc stops them too.',
+    en: 'Your hero stops on their own when a new enemy comes into view; the {button} button then carries on. A tap or Esc stops them too.',
     'zh-Hans':
-      '看见新的敌人时英雄会自己停下，这时用继续按钮接着走。点地图或按 Esc 也能让英雄停下。',
+      '看见新的敌人时英雄会自己停下，这时点“{button}”接着走。点地图或按 Esc 也能让英雄停下。',
     rules: { files: ['logic/actors/hero/Hero.ts', 'logic/GameInput.ts'], digest: '2331417fc6d6' },
   },
   'stopping.rest': {
@@ -243,9 +254,9 @@ export const controlsDraft = {
   },
   'head.camera': { en: 'Moving and zooming the view', 'zh-Hans': '拖动和缩放' },
   'camera.text': {
-    en: 'After you drag or zoom, the view stops following your hero; one step makes it follow again. The map can be zoomed with two fingers or with the buttons in the settings.',
+    en: 'After you drag, or zoom with two fingers, the view stops following your hero; one step makes it follow again. The map can be zoomed with two fingers or with the buttons in the settings.',
     'zh-Hans':
-      '拖动或缩放以后画面不再跟着英雄，走一步就跟回来。缩放用两根手指，或者在设置里点按钮。',
+      '拖动或用手指缩放以后画面不再跟着英雄，走一步就跟回来。缩放用两根手指，或者在设置里点按钮。',
     rules: {
       files: ['render/scenes/CellSelector.ts', 'ui/windows/WndSettings.tsx'],
       digest: '12d1f8c448f7',
@@ -270,7 +281,7 @@ export const controlsDraft = {
   'no.keys': {
     en: 'The keyboard cannot walk your hero, and no letter keys are bound to search or wait. The mouse wheel does not zoom. Gamepads are not supported.',
     'zh-Hans': '键盘不能让英雄走路，搜索、等待这些按钮没有配字母键。滚轮不能缩放地图。不支持手柄。',
-    rules: { files: ['platform/browser-input.ts', 'ui/game-session.ts'], digest: '208c292b7634' },
+    rules: { files: ['platform/browser-input.ts', 'ui/game-session.ts'], digest: 'de919ddc7d69' },
   },
   'no.tooltips': {
     en: 'Hovering over a button shows no tooltip.',

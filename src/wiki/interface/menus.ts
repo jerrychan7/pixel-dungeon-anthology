@@ -14,6 +14,12 @@ export const GAME_MENU = [
   ['WndGame.return', 'menu.return'],
 ] as const;
 
+/** 这两个按钮上写的字。 */
+export const ZOOM_SYMBOLS: Readonly<Partial<Record<string, string>>> = {
+  'WndSettings.zoomOut': '-',
+  'WndSettings.zoomIn': '+',
+};
+
 const SOUND = [
   ['WndSettings.music', 'set.music'],
   ['WndSettings.sound', 'set.sound'],

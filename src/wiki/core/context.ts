@@ -122,6 +122,20 @@ export function contentsOf(body: Html): ContentsItem[] {
   });
 }
 
+/**
+ * 编号列表和标记列表里能搜到的几条：写了 data-find 的 <li>，名字取里面第一个 <bdi>。
+ * 它们不是小标题，不进页首目录。
+ */
+export function listedOf(body: Html): ContentsItem[] {
+  return [
+    ...String(body).matchAll(/<li id="([^"]+)" data-find>[\s\S]*?<bdi>([\s\S]*?)<\/bdi>/g),
+  ].map(([, anchor = '', title = '']) => ({
+    anchor,
+    title: plainText(trustedHtml(title)),
+    level: 2,
+  }));
+}
+
 // 小标题先按在条目外的级别写，放进条目时降一级。
 function demoted(body: Html): Html {
   return trustedHtml(

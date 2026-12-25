@@ -34,7 +34,24 @@ export const TOPIC_WORDS: Readonly<Record<string, Words>> = {
   'interface/controls#keyboard': { en: ['shortcut', 'hotkey'], 'zh-Hans': ['快捷键'] },
   'interface/controls#aiming': { en: ['aim', 'throw'], 'zh-Hans': ['瞄准'] },
   'interface/controls#camera': { en: ['zoom'], 'zh-Hans': ['放大', '缩放'] },
-  'interface/controls#not-available': { en: ['minimap'], 'zh-Hans': ['小地图'] },
+  'interface/controls#not-available': {
+    en: ['minimap', 'mouse wheel', 'arrow keys', 'walk'],
+    'zh-Hans': ['小地图', '滚轮', '方向键', '走路'],
+  },
+  'interface/screen#compass': { en: ['small arrow', 'arrow'], 'zh-Hans': ['小箭头', '箭头'] },
+  'interface/screen#examine': { en: ['question mark'], 'zh-Hans': ['问号'] },
+  'interface/screen#search': { en: ['magnifying glass'], 'zh-Hans': ['放大镜'] },
+  'interface/screen#wait': { en: ['clock', 'rest'], 'zh-Hans': ['时钟', '休息'] },
+  'interface/screen#enemies': { en: ['skull', 'enemy'], 'zh-Hans': ['骷髅', '敌人'] },
+  'interface/screen#pickup': { en: ['blue button'], 'zh-Hans': ['蓝色按钮', '捡起'] },
+  'interface/screen#banners': { en: ['restart', 'start again'], 'zh-Hans': ['重开', '重新开局'] },
+  'interface/windows#settings': {
+    en: ['brightness', 'music', 'sound', 'language', 'fullscreen', 'full screen'],
+    'zh-Hans': ['亮度', '音乐', '音效', '语言', '全屏'],
+  },
+  'interface/windows#game-menu': { en: ['save', 'saving'], 'zh-Hans': ['存档'] },
+  'interface/windows#item-slot': { en: ['purple', 'unidentified'], 'zh-Hans': ['紫色', '没鉴定'] },
+  'interface/controls#tap': { en: ['how to play', 'walk'], 'zh-Hans': ['怎么玩', '走路'] },
   'mechanics/identification#cursed': {
     en: ['curse', 'cursed', 'cannot unequip', ...(REMOVE_CURSE.en ?? []), ...(REMAINS.en ?? [])],
     'zh-Hans': [

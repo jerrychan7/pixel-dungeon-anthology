@@ -299,6 +299,43 @@ describe('生成出的整站', () => {
       expect(searcher(entries('zh-Hans'))('陷阱')[0]?.[2]).toMatch(/floors\/#traps$/);
     });
 
+    it.each([
+      ['指南针', 'interface/screen/#compass'],
+      ['继续', 'interface/screen/#resume'],
+      ['等待', 'interface/screen/#wait'],
+      ['头像', 'interface/screen/#hero'],
+      ['层数', 'interface/screen/#depth'],
+      ['经验条', 'interface/screen/#experience'],
+      ['捡东西', 'interface/screen/#pickup'],
+      ['敌人', 'interface/screen/#enemies'],
+      ['问号', 'interface/screen/#examine'],
+      ['放大镜', 'interface/screen/#search'],
+      ['时钟', 'interface/screen/#wait'],
+      ['睡着', 'interface/screen/#asleep'],
+      ['骷髅', 'interface/screen/#enemies'],
+      ['搜索', 'interface/screen/#search'],
+      ['小箭头', 'interface/screen/#compass'],
+      ['蓝色按钮', 'interface/screen/#pickup'],
+      ['重开', 'interface/screen/#banners'],
+      ['亮度', 'interface/windows/#settings'],
+      ['语言', 'interface/windows/#settings'],
+      ['存档', 'interface/windows/#game-menu'],
+      ['滚轮', 'interface/controls/#not-available'],
+      ['走路', 'interface/controls/#tap'],
+      ['没鉴定', 'interface/windows/#item-slot'],
+      ['怎么玩', 'interface/controls/#tap'],
+    ])('界面的东西：搜“%s”找得到 %s', (query, target) => {
+      const urls = searcher(entries('zh-Hans'))(query).map((entry) => entry[2]);
+      expect(urls.some((url) => url.endsWith(target))).toBe(true);
+    });
+
+    it.each([
+      ['英雄', 'heroes/'],
+      ['徽章', 'badges/'],
+    ])('搜“%s”时同名的页面排最前', (query, target) => {
+      expect(searcher(entries('zh-Hans'))(query)[0]?.[2]).toBe(target);
+    });
+
     // 审核时提的十个问题，各用读者会打的词找，前几条里要有讲它的地方。
     it.each([
       ['萨满', 'monsters/#shaman'],

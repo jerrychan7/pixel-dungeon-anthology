@@ -13,13 +13,15 @@ export function renderControls(data: InterfaceData, ctx: RenderContext): Html {
   const operations = (name: keyof typeof OPERATIONS): Html =>
     html`<section>
       ${ctx.heading(ctx.text(`head.${name}`), name)}
-      ${table(
-        [ctx.text('col.want'), ctx.text('col.how')],
-        OPERATIONS[name].map(([, want, how]) => [
-          ctx.text(want),
-          ctx.text(how, { n: data.longPressSeconds }),
-        ]),
-      )}
+      <div class="operations">
+        ${table(
+          [ctx.text('col.want'), ctx.text('col.how')],
+          OPERATIONS[name].map(([, want, how]) => [
+            ctx.text(want),
+            ctx.text(how, { n: data.longPressSeconds }),
+          ]),
+        )}
+      </div>
     </section>`;
   const paragraphs = (name: string, anchor: string, keys: readonly Html[]): Html =>
     html`<section>
@@ -35,6 +37,7 @@ export function renderControls(data: InterfaceData, ctx: RenderContext): Html {
       <p>${ctx.text('tap.busy')}</p>
     </section>
     ${operations('gestures')} ${operations('mouse')} ${operations('keyboard')}
+    <p>${ctx.text('closableWhere')}</p>
     <p>${ctx.text('longPressWhere')}</p>
     <p>${ctx.text('android')}</p>
     ${paragraphs('head.aiming', 'aiming', [
@@ -44,7 +47,7 @@ export function renderControls(data: InterfaceData, ctx: RenderContext): Html {
       ctx.text('aiming.cancel'),
     ])}
     ${paragraphs('head.stopping', 'stopping', [
-      ctx.text('stopping.text'),
+      ctx.text('stopping.text', { button: hud('ResumeButton.resume') }),
       ctx.text('stopping.rest', { button: hud('Toolbar.wait') }),
       ctx.text('stopping.windows'),
     ])}
