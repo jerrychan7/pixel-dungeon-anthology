@@ -15,7 +15,9 @@ import { ASSUMED_STRENGTH_POTIONS } from './drops';
 
 const span = ({ min, max }: Range): Html => range(min, max);
 const chances = ({ min, max }: Range): Html =>
-  min === max ? percent(min) : html`${percent(min)}–${percent(max)}`;
+  min === max
+    ? percent(min)
+    : html`<bdi dir="ltr" class="wraps">${percent(min)}–${percent(max)}</bdi>`;
 
 /** 游戏里的说明。雕像的说明要填手里武器的名字，这里填「武器」；两边的下划线是游戏里的高亮记号。 */
 function description(id: string, ctx: RenderContext): string {
@@ -592,47 +594,90 @@ function overviewGroups(data: Data): MonsterRow[][] {
   ];
 }
 
-// 一种怪在各层的最小和最大。没有按层数值的只有它自己这一份。
-function extremes(monster: MonsterRow) {
-  const rows = monster.byDepth ?? [];
-  const spread = (values: readonly number[]): Range => ({
-    min: Math.min(...values),
-    max: Math.max(...values),
-  });
-  const damages =
-    monster.weapons?.map(({ damage }) => damage) ??
-    (monster.byDepth === undefined ? [monster.damage] : rows.map(({ damage }) => damage)).filter(
-      (damage) => damage !== null,
-    );
-  const byDepth = monster.byDepth !== undefined;
-  return {
-    health: spread(byDepth ? rows.map((row) => row.health) : [monster.health]),
-    armor: Math.max(...(byDepth ? rows.map((row) => row.armor) : [monster.armor])),
-    damage:
-      damages.length === 0
-        ? null
-        : {
-            min: Math.min(...damages.map(({ min }) => min)),
-            max: Math.max(...damages.map(({ max }) => max)),
-          },
-    youHit: spread(byDepth ? rows.map((row) => row.youHit) : [monster.youHit ?? 0]),
-    hitsYou: spread(
-      byDepth ? rows.flatMap((row) => [row.hitsYou.min, row.hitsYou.max]) : [monster.hitsYou ?? 0],
-    ),
-  };
+// 只从远处打的怪，它的伤害和打中你的概率都标「远程」。
+function onlyRanged(monster: MonsterRow): boolean {
+  return PLAIN[monster.id.replace('actors.mobs.', '')]?.includes('keepAway') ?? false;
+}
+
+// 总表里一个怪在某一层的数。
+interface Figures {
+  readonly health: number;
+  readonly damage: Range | null;
+  readonly armor: number;
+  readonly youHit: number;
+  readonly hitsYou: Range;
+}
+
+const single = (value: number): Range => ({ min: value, max: value });
+
+// 数值固定的怪只有一份；随层数变的给第一层和最后一层两份。
+function figures(monster: MonsterRow): readonly Figures[] {
+  const rows = monster.byDepth;
+  if (rows === undefined) {
+    const { health, damage, armor, youHit = 0, hitsYou = 0 } = monster;
+    return [{ health, damage, armor, youHit, hitsYou: single(hitsYou) }];
+  }
+  return [rows.at(0), rows.at(-1)].flatMap((row) => (row === undefined ? [] : [row]));
+}
+
+// 第一层和最后一层的数分两行；两行一样时只写一行。
+function twoFloors(ends: readonly Figures[], cell: (one: Figures) => Html): HtmlValue {
+  const [first = html``, last = first] = ends.map(cell);
+  return String(first) === String(last)
+    ? first
+    : [first, html`<br /><bdi dir="ltr" class="wraps">→ ${last}</bdi>`];
+}
+
+function rangedLine(value: Html, ctx: RenderContext): Html {
+  return html`<small>${ctx.text('rangedTag')}<br />${value}</small>`;
+}
+
+function damageCell(monster: MonsterRow, ctx: RenderContext): HtmlValue {
+  // 活化石像的伤害随手里的武器变，写在条目的表里。
+  if (monster.weapons !== undefined) {
+    return ctx.link(monster.id, ctx.text('byWeapon'));
+  }
+  const value = twoFloors(figures(monster), ({ damage }) =>
+    damage === null ? html`` : span(damage),
+  );
+  if (onlyRanged(monster)) {
+    return html`<small>${ctx.text('rangedTag')}</small>${value}`;
+  }
+  return [value, monster.zap !== undefined && rangedLine(span(monster.zap.damage), ctx)];
+}
+
+function hitsYouCell(monster: MonsterRow, ctx: RenderContext): HtmlValue {
+  const value = twoFloors(figures(monster), ({ hitsYou }) => chances(hitsYou));
+  // 邪眼没有近战，取到的命中率就是光束的。
+  if (onlyRanged(monster) || (monster.damage === null && monster.zap !== undefined)) {
+    return html`<small>${ctx.text('rangedTag')}</small>${value}`;
+  }
+  return [value, monster.zap !== undefined && rangedLine(percent(monster.zap.hitsYou), ctx)];
+}
+
+// 名字下面的小字：稀有变种，或者分两行的数各是哪一层。
+function nameTag(monster: MonsterRow, ctx: RenderContext): Html | false {
+  if (monster.variantOf !== null) {
+    return ctx.text('variantTag');
+  }
+  const first = monster.byDepth?.at(0);
+  const last = monster.byDepth?.at(-1);
+  return (
+    first !== undefined &&
+    last !== undefined &&
+    html`${ctx.common('floor', { depth: ltr(first.depth) })} →
+    ${ctx.common('floor', { depth: ltr(last.depth) })}`
+  );
 }
 
 function overviewRow(monster: MonsterRow, ctx: RenderContext): OverviewRow {
-  const values = extremes(monster);
-  const { id, zap } = monster;
+  const ends = figures(monster);
+  const { id } = monster;
   const mob = objectOf(id);
   if (!(mob instanceof Mob) || mob.spriteId === null) {
     throw new TypeError(`${id} 没有图。`);
   }
-  const tag =
-    monster.variantOf !== null
-      ? ctx.text('variantTag')
-      : monster.byDepth !== undefined && ctx.text('byDepth');
+  const tag = nameTag(monster, ctx);
   const name = ctx.link(
     id,
     html`${ctx.sprite(mobSprite(mob.spriteId))}<span
@@ -647,14 +692,11 @@ function overviewRow(monster: MonsterRow, ctx: RenderContext): OverviewRow {
     name,
     cells: [
       floorRuns(depths, ctx),
-      span(values.health),
-      [
-        values.damage !== null && span(values.damage),
-        zap !== undefined && html`<small>${ctx.text('rangedTag')}<br />${span(zap.damage)}</small>`,
-      ],
-      chances(values.youHit),
-      chances(values.hitsYou),
-      range(0, values.armor),
+      twoFloors(ends, ({ health }) => ltr(health)),
+      damageCell(monster, ctx),
+      twoFloors(ends, ({ youHit }) => percent(youHit)),
+      hitsYouCell(monster, ctx),
+      twoFloors(ends, ({ armor }) => range(0, armor)),
     ],
   };
 }
@@ -672,7 +714,11 @@ function monsterOverview(data: Data, ctx: RenderContext): Html {
         { label: ctx.common('hitsYou'), wide: true },
         { label: ctx.common('armor'), wide: true },
       ],
-      groups: overviewGroups(data).map((group) => group.map((one) => overviewRow(one, ctx))),
+      note: ctx.text('hitAgainst'),
+      groups: overviewGroups(data).map((group, i) => ({
+        ...(i > 0 && { heading: ctx.text('notSpawned') }),
+        rows: group.map((one) => overviewRow(one, ctx)),
+      })),
     },
   ]);
 }

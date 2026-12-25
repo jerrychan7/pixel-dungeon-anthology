@@ -28,6 +28,8 @@ body {
 a { color: var(--link); text-underline-offset: 0.15em; }
 :focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 bdi { white-space: nowrap; }
+/* 两个百分数连成的范围整个从左往右排，放不下时可以在中间换行。 */
+bdi.wraps { white-space: normal; }
 ul, ol { padding-inline-start: 1.25rem; }
 img { max-width: 100%; }
 
@@ -123,6 +125,11 @@ main:has(.overview) > .contents { display: none; }
 .overview tbody th a { display: flex; flex-direction: column; align-items: flex-start; }
 .overview small { display: block; color: var(--muted); font-size: 0.75rem; }
 .overview tbody + tbody tr:first-child > * { border-block-start: 2px solid var(--light); }
+.overview th[scope='rowgroup'] { min-width: 0; color: var(--muted); }
+/* 回到顶部的按钮固定在角上，会盖住最后一列。360 像素宽起让出一点位置；更窄时放不下。 */
+@media (min-width: 22.5rem) and (max-width: 39.99rem) {
+  .overview tr > :nth-child(5) { padding-inline-end: 22px; }
+}
 .overview .wide { display: none; }
 @media (min-width: 40rem) {
   .overview .wide { display: table-cell; }

@@ -1,6 +1,6 @@
 // 一页开头的总表：每个条目一行，名字链到条目。有总表的页面不再列页首目录（样式表里藏起来）。
 
-import { html, type Html, type HtmlValue, ltr } from '../core/html';
+import { html, type Html, type HtmlValue, ltr, plainText } from '../core/html';
 
 export interface OverviewColumn {
   readonly label: HtmlValue;
@@ -19,16 +19,34 @@ export interface OverviewTable {
   readonly caption: HtmlValue;
   /** 第一列是名字，它的表头也在这里。 */
   readonly columns: readonly OverviewColumn[];
+  /** 读表要知道的话，写在表标题下面。 */
+  readonly note?: HtmlValue;
   /** 一组行一个 tbody。 */
-  readonly groups: readonly (readonly OverviewRow[])[];
+  readonly groups: readonly OverviewGroup[];
 }
 
-function tableOf({ caption, columns, groups }: OverviewTable): Html {
+export interface OverviewGroup {
+  /** 这组开头横跨整张表的一行说明。 */
+  readonly heading?: HtmlValue;
+  readonly rows: readonly OverviewRow[];
+}
+
+// 窄屏藏起的列单独用一个空格补上，说明这一格的跨度才和看得见的列数一致。
+function groupHeading(heading: HtmlValue, columns: readonly OverviewColumn[]): Html {
+  const hidden = columns.filter(({ wide }) => wide === true).length;
+  return html`<tr>
+    <th scope="rowgroup" colspan="${columns.length - hidden}">${heading}</th>
+    ${hidden > 0 && html`<td class="wide" colspan="${hidden}"></td>`}
+  </tr>`;
+}
+
+function tableOf({ caption, columns, note, groups }: OverviewTable): Html {
   const wide = (i: number): Html | false => columns[i]?.wide === true && html` class="wide"`;
   return html`<div class="scroll">
     <table>
       <caption>
         <span dir="auto">${caption}</span>
+        ${note !== undefined && html`<small dir="auto">${note}</small>`}
       </caption>
       <thead>
         <tr>
@@ -36,8 +54,9 @@ function tableOf({ caption, columns, groups }: OverviewTable): Html {
         </tr>
       </thead>
       ${groups.map(
-        (rows) =>
+        ({ heading, rows }) =>
           html`<tbody>
+            ${heading !== undefined && groupHeading(heading, columns)}
             ${rows.map(
               ({ name, cells }) =>
                 html`<tr>
@@ -54,11 +73,13 @@ function tableOf({ caption, columns, groups }: OverviewTable): Html {
 /** 代替页首目录的一栏，默认展开，可以收起。label 用页首目录的标题。 */
 export function overview(label: HtmlValue, tables: readonly OverviewTable[]): Html {
   const count = tables.reduce(
-    (sum, { groups }) => sum + groups.reduce((n, rows) => n + rows.length, 0),
+    (sum, { groups }) => sum + groups.reduce((n, { rows }) => n + rows.length, 0),
     0,
   );
-  return html`<details class="overview" open>
-    <summary><span dir="auto">${label}</span> (${ltr(count)})</summary>
-    ${tables.map(tableOf)}
-  </details>`;
+  return html`<nav aria-label="${plainText(label)}">
+    <details class="overview" open>
+      <summary><span dir="auto">${label}</span> (${ltr(count)})</summary>
+      ${tables.map(tableOf)}
+    </details>
+  </nav>`;
 }

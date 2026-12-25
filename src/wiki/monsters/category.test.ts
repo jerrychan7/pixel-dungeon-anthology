@@ -5,7 +5,7 @@ import { Char } from '@logic/actors/Char';
 import { idOfClass } from '@logic/class-ids';
 import { Dungeon } from '@logic/Dungeon';
 import { setLanguage } from '@shared/i18n';
-import { anchorOf, createContext } from '../core/context';
+import { anchorOf, contentsOf, createContext } from '../core/context';
 import { plainText, trustedHtml } from '../core/html';
 import { Generator } from '@logic/items/Generator';
 import { seededRandom, withRandom } from '../core/random';
@@ -183,7 +183,10 @@ describe('怪物页的总表', () => {
     const from = html.indexOf(`<section id="${anchor(one)}">`);
     return rowsOf(html.slice(from, html.indexOf('</section>', from))).map(cellsOf);
   };
-  const order = [...top.matchAll(/href="#([^"]+)"/g)].map((match) => match[1]);
+  // 只取名字那一格的链接；活化石像的伤害格里还有一个。
+  const order = [...top.matchAll(/<th scope="row">\s*<a href="#([^"]+)"/g)].map(
+    (match) => match[1],
+  );
 
   it('每种怪一行，稀有变种紧跟常见种', () => {
     expect(order).toHaveLength(data.monsters.length);
@@ -206,25 +209,83 @@ describe('怪物页的总表', () => {
   });
 
   // 条目里的数值是两列的表：标签、数值。
-  it('数值固定的怪，生命和近战伤害和条目里的一样', () => {
-    // 变种条目里省掉了和常见种相同的行，只比常见种。
-    for (const one of data.monsters.filter(
-      (m) => m.byDepth === undefined && m.variantOf === null,
-    )) {
+  const factOf = (one: MonsterRow, label: string): string | undefined =>
+    entry(one).find(([first]) => first === label)?.[1];
+  // 不去掉小字的格子，远程的数在里面。换行按空格算。
+  const rawCells = (one: MonsterRow): string[] =>
+    [
+      ...(rowsOf(top).find((line) => line.includes(`href="#${anchor(one)}"`)) ?? '').matchAll(
+        /<td\b[^>]*>([\s\S]*?)<\/td>/g,
+      ),
+    ].map((cell) =>
+      plainText(trustedHtml((cell[1] ?? '').replaceAll('<br />', ' ').replaceAll(/\s+/g, ' '))),
+    );
+  const fixed = data.monsters.filter((one) => one.byDepth === undefined);
+  const ofBase = (one: MonsterRow): MonsterRow =>
+    data.monsters.find((other) => other.id === one.variantOf) ?? one;
+  const spanText = ({ min, max }: { min: number; max: number }): string =>
+    min === max ? `${min}` : `${min}–${max}`;
+  const percentText = (p: number): string => `${Number((p * 100).toFixed(1))}%`;
+
+  it('数值固定的怪，生命、伤害和命中率和条目里的一样', () => {
+    for (const one of fixed) {
+      // 变种条目里省掉了和常见种相同的行，那些行看常见种的条目。
       const fact = (label: string): string | undefined =>
-        entry(one).find(([first]) => first === label)?.[1];
-      const [, , health, damage] = row(one);
+        factOf(one, label) ?? factOf(ofBase(one), label);
+      const [, health, damage = '', youHit = '', hitsYou = ''] = rawCells(one);
       expect(health).toBe(fact('Health'));
-      expect(damage).toBe(fact('Melee damage') ?? fact('Damage') ?? '');
+      const listed = fact('Melee damage') ?? fact('Damage');
+      if (listed !== undefined) {
+        expect(damage.replace(/^Ranged ?/, '').startsWith(listed)).toBe(true);
+      }
+      const hits = fact('Hit chances');
+      expect(hits).toContain(youHit);
+      expect(hits).toContain(
+        hitsYou
+          .replace(/^Ranged ?/, '')
+          .split('Ranged')[0]
+          ?.trim(),
+      );
     }
   });
 
-  it('随层数变的怪，生命是各层数值表里的最小到最大', () => {
-    for (const one of data.monsters.filter((m) => m.byDepth !== undefined)) {
-      const healths = one.byDepth?.map(({ health }) => health) ?? [];
-      const [low, high] = [Math.min(...healths), Math.max(...healths)];
-      expect(row(one)[2]).toBe(low === high ? `${low}` : `${low}–${high}`);
+  it('远程伤害和远程命中率写在格子里', () => {
+    const squeezed = (name: string): string[] =>
+      rawCells(monster(name)).map((cell) => cell.replaceAll(' ', ''));
+    const zap = monster('Shaman').zap;
+    const shaman = squeezed('Shaman');
+    expect(shaman[2]).toBe(`2–6Ranged${spanText(zap?.damage ?? { min: 0, max: 0 })}`);
+    expect(shaman[4]).toBe(`50%Ranged${percentText(zap?.hitsYou ?? 0)}`);
+    expect(squeezed('Scorpio')[2]).toBe('Ranged20–32');
+    expect(squeezed('Acidic')[4]).toMatch(/^Ranged/);
+    expect(squeezed('Eye')[2]).toBe('Ranged14–20');
+  });
+
+  it('护甲是 0 到条目里的上限', () => {
+    for (const one of fixed) {
+      expect(rawCells(one)[5]).toBe(one.armor === 0 ? '0' : `0–${one.armor}`);
     }
+  });
+
+  it('随层数变的怪分两行写第一层和最后一层，和各层数值表一致', () => {
+    const both = ([a = '', b = a]: readonly string[]): string => (a === b ? a : `${a} → ${b}`);
+    for (const one of data.monsters.filter((m) => m.byDepth !== undefined)) {
+      const all = one.byDepth ?? [];
+      const ends = [...all.slice(0, 1), ...all.slice(-1)];
+      const cells = rawCells(one);
+      expect(cells[1]).toBe(both(ends.map((end) => `${end.health}`)));
+      const damages = ends.flatMap(({ damage }) => (damage === null ? [] : [spanText(damage)]));
+      expect(cells[2]).toBe(one.weapons === undefined ? both(damages) : 'By weapon');
+      expect(cells[3]).toBe(both(ends.map(({ youHit }) => percentText(youHit))));
+      // 条目的各层数值表里有这两层。
+      const depths = entry(one).map(([depth]) => depth);
+      expect(depths).toEqual(expect.arrayContaining(ends.map(({ depth }) => `${depth}`)));
+    }
+  });
+
+  it('页首目录里的每个锚点总表里都有，藏起目录不丢跳转', () => {
+    const anchors = contentsOf(trustedHtml(html)).map((item) => item.anchor);
+    expect(anchors.filter((name) => !order.includes(name))).toEqual([]);
   });
 
   it('层数写成段，只隔着首领层时连着', () => {

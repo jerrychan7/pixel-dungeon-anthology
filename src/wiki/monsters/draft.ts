@@ -29,6 +29,16 @@ export const draft = {
   monster: { en: 'Monster', 'zh-Hans': '怪物' },
   variantTag: { en: 'Rare variant', 'zh-Hans': '稀有变种' },
   rangedTag: { en: 'Ranged', 'zh-Hans': '远程' },
+  byWeapon: { en: 'By weapon', 'zh-Hans': '随武器' },
+  notSpawned: {
+    en: 'Not among the ordinary spawns of a floor. Each entry says how to meet them.',
+    'zh-Hans': '下面这些不在各层的普通出怪里，怎样遇到见条目。',
+  },
+  hitAgainst: {
+    en: 'Hit chances are against a warrior with no equipment, levelled to the floor where the monster starts to be common. Each entry names the floor.',
+    'zh-Hans': '命中率对照不带装备的战士，等级等于这种怪开始常见的那一层；具体层数见条目。',
+    rules: { files: ['logic/actors/Char.ts', 'logic/actors/mobs/Mob.ts'], digest: '73b63446c121' },
+  },
   meleeDamage: {
     en: 'Melee damage',
     'zh-Hans': '近战伤害',

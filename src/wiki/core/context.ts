@@ -224,7 +224,9 @@ export function createContext(options: ContextOptions): PageContext {
         `background-position:-${ref.x * scale}px -${ref.y * scale}px`,
         `background-size:${size.width * scale}px ${size.height * scale}px`,
       ].join(';');
-      return html`<span class="sprite" role="img" aria-label="${alt}" style="${style}"></span>`;
+      // 没有名字的图只是装饰，读屏器跳过。
+      const named = alt === '' ? html`aria-hidden="true"` : html`role="img" aria-label="${alt}"`;
+      return html`<span class="sprite" ${named} style="${style}"></span>`;
     },
   };
 }

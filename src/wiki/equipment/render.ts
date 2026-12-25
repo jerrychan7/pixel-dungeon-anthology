@@ -514,7 +514,6 @@ function weaponOverview(
   melee: readonly EntryId[],
   missiles: readonly EntryId[],
 ): Html {
-  const caption = (title: Html): Html => html`${title} · ${ctx.common('level')} ${signed(0)}`;
   const columns = (...labels: Html[]) =>
     [ctx.text('weapon'), ctx.text('strengthNeed'), ctx.common('damage'), ...labels].map(
       (label) => ({ label }),
@@ -541,14 +540,14 @@ function weaponOverview(
   });
   return overview(ctx.common('contents'), [
     {
-      caption: caption(ctx.text('meleeTitle')),
+      caption: html`${ctx.text('meleeTitle')} · ${ctx.common('level')} ${signed(0)}`,
       columns: columns(ctx.text('attackTime'), ctx.text('accuracy')),
-      groups: [meleeRows],
+      groups: [{ rows: meleeRows }],
     },
     {
-      caption: caption(ctx.text('thrownTitle')),
+      caption: ctx.text('thrownTitle'),
       columns: columns(ctx.text('throwTime'), ctx.text('onHit')),
-      groups: [missileRows],
+      groups: [{ rows: missileRows }],
     },
   ]);
 }

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { setLanguage } from '@shared/i18n';
-import { anchorOf, createContext } from '../core/context';
+import { anchorOf, contentsOf, createContext } from '../core/context';
 import { plainText, trustedHtml } from '../core/html';
 import { openScene } from '../core/scene';
 import { testCategory } from '../core/testing';
@@ -101,6 +101,19 @@ describe('武器页的总表', () => {
       damage,
       fact(id, 'Turns per throw'),
     ]);
+    // 条目「命中时」一行里指到的状态，和总表这一格的相同。
+    const statuses = (source: string): string[] =>
+      [...source.matchAll(/href="([^"]*effects[^"]*)"/g)].map((match) => match[1] ?? '');
+    const from = html.indexOf(`<section id="${anchorOf(id).anchor}">`);
+    const section = html.slice(from, html.indexOf('</section>', from));
+    const hit = rowsOf(section).find((one) => cellsOf(one)[0] === 'On a hit') ?? '';
+    const cell = rowsOf(top).find((one) => one.includes(`href="#${anchorOf(id).anchor}"`)) ?? '';
+    expect(statuses(cell)).toEqual(statuses(hit));
+  });
+
+  it('页首目录里的每个锚点总表里都有，藏起目录不丢跳转', () => {
+    const anchors = contentsOf(trustedHtml(html)).map((item) => item.anchor);
+    expect(anchors.filter((name) => !order.includes(name))).toEqual([]);
   });
 
   it('各组按力量要求从低到高', () => {
