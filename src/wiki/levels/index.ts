@@ -1,7 +1,8 @@
 import { defineCategory } from '../core/category';
 import { collectLevels } from './collect';
 import { draft } from './draft';
-import { renderLevels } from './render';
+import { Floors } from './Floors';
+import { Rooms } from './Rooms';
 import { sites } from './sites';
 import { storedStatistics } from './statistics';
 
@@ -21,5 +22,5 @@ export const levels = defineCategory({
     });
     return { found, foundRuns: runs, buffSources };
   },
-  render: (page, data, ctx) => renderLevels(page, data, ctx),
+  render: (page, data) => (page === 'floors' ? Floors({ data }) : Rooms({ data })),
 });
