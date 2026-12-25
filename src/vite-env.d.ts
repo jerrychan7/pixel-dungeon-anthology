@@ -6,6 +6,9 @@ interface ImportMetaEnv {
   readonly VITE_SOURCE_REF?: string;
 }
 
+/** 本项目的版本号，打包时写进来，见 scripts/lib/project-version.ts。 */
+declare const PROJECT_VERSION: string;
+
 // 有译文的语言清单，由 scripts/languages.ts 生成。
 declare module 'virtual:languages' {
   const list: readonly {

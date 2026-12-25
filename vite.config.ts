@@ -21,6 +21,7 @@ import { nameFontGenerators } from './scripts/lib/pixel-font/names.ts';
 import { hubPage } from './scripts/hub-page.plugin.ts';
 import { wiki } from './scripts/wiki.plugin.ts';
 import { wikiLinks } from './scripts/wiki-links.plugin.ts';
+import { projectVersion } from './scripts/lib/project-version.ts';
 import { testProjects } from './scripts/lib/test-projects.ts';
 import { testMaxWorkers } from './scripts/lib/test-workers.ts';
 import { unwatchedPaths } from './scripts/unwatched-paths.ts';
@@ -32,6 +33,10 @@ export default defineConfig({
   // 开发服务器和本地预览仍在根路径。页面有几个，列在 scripts/pages.plugin.ts 里：首页在根目录，游戏在 original/。
   // base 为 './' 时，子目录页面里由 Vite 处理的地址按深度改成 ../。代码里要按部署根取文件时用 src/ui/site-root.ts。
   base: './',
+  // 界面代码里的版本号，见 scripts/lib/project-version.ts。
+  define: {
+    PROJECT_VERSION: JSON.stringify(projectVersion(fileURLToPath(new URL('.', import.meta.url)))),
+  },
   // 多页面：不存在的路径返回 404。默认值会对它返回首页，缺页面时看不出来。
   appType: 'mpa',
   // 界面用 Solid 2 写，代码里嵌的页面结构由这个插件在构建时转换。

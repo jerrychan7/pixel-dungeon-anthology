@@ -7,7 +7,6 @@ import { registerAll, storedClasses } from '@logic/register-all';
 import { Bundle } from '@platform/Bundle';
 import { Random } from '@platform/Random';
 import type { SaveStorage } from '@platform/SaveStorage';
-import { version } from '../../package.json';
 import { gameOutput } from './game-output';
 
 // 和 Badges.ts 里的文件名一致。
@@ -43,6 +42,6 @@ export function prepareLogic(saves: SaveStorage): void {
     files: saves,
     output: gameOutput,
   });
-  DungeonSaves.version = version;
+  DungeonSaves.version = PROJECT_VERSION;
   loadBadges(saves);
 }

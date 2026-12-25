@@ -3,7 +3,6 @@
 import { present } from '@shared/at';
 import { t } from '@ui/pages/i18n';
 import { expect, test, vi } from 'vitest';
-import { version } from '../../../package.json';
 import lock from '../../../upstream.lock.json';
 import { settle, setUp, show } from '../testing/env';
 import { loadImages } from '../testing/browser';
@@ -46,7 +45,7 @@ test.each(['en', 'ar', 'he'] as const)(
     show(() => <TitleScene images={images} onOpen={none} />);
     await settle();
     const corner = present(document.querySelector('.pd-version bdi')?.firstChild, '角上的版本号');
-    expect(shownOrder(corner)).toBe(`v ${version} (PD ${ORIGINAL})`);
+    expect(shownOrder(corner)).toBe(`v ${PROJECT_VERSION} (PD ${ORIGINAL})`);
 
     const about = show(() => <AboutScene onBack={none} />);
     await settle();

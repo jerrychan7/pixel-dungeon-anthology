@@ -36,7 +36,7 @@
 3. 翻译 wiki。脚本是 `plans.ignore/wiki-translate/workflow.js`，只空跑过。每种语言先定写法和术语，再分 9 组翻译，最后交叉检查：查的代理只改自己那组，对照相邻一组，定不了的分歧上报。不另设统稿步骤。开跑前从合入后的 `main` 建检出 `wiki-translate`，按脚本开头写的参数启动，24 种语言分成 4 个 workflow。脚本的分组里有机制说明和打法的 `i18n/`，这两类页面现在只出中英文，启动前核对要不要译。做法见 [translating.md](docs/operations/translating.md) 和 [writing-wiki.md](docs/operations/writing-wiki.md)。
 4. 审核、合入 `seo` 分支。合入以后打包会查每个页面：译文的标题和描述超出长度时打包失败。
 5. 跑整套 `pnpm test`，通过后推送，看 CI。
-6. 发布 `v0.1.0`（带音乐）。**使用者撤回过发布授权，必须等他们重新明确同意，之前不改版本号、不打标签。** 步骤见 [releasing.md](docs/operations/releasing.md)。用不用自己的域名最好在这之前定。
+6. 发布 `v0.1.0`（带音乐）。**使用者撤回过发布授权，必须等他们重新明确同意，之前不打标签。** 版本号在打包时从标签得出，不用改文件。 步骤见 [releasing.md](docs/operations/releasing.md)。用不用自己的域名最好在这之前定。
 
 ## 使用者定过的事
 

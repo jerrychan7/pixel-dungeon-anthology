@@ -20,6 +20,7 @@ import { check, type Deployment, listen, PREFIX, TIMEOUT } from './lib/subpath-s
 import { wantsBundled } from './lib/test-browser.ts';
 import { wikiProblems } from './wiki/built.ts';
 import { checkWiki } from './wiki/subpath.ts';
+import { projectVersion } from './lib/project-version.ts';
 
 const root = join(import.meta.dirname, '..');
 const dist = join(root, 'dist');
@@ -93,16 +94,11 @@ async function icons(page: Page, base: string): Promise<void> {
 }
 
 async function walk(page: Page, base: string, requested: readonly string[]): Promise<void> {
-  const manifest: unknown = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
-  check(
-    typeof manifest === 'object' && manifest !== null && 'version' in manifest,
-    'package.json 里没有版本号。',
-  );
   const lock: unknown = JSON.parse(readFileSync(join(root, 'upstream.lock.json'), 'utf8'));
   const original: unknown = isRecord(lock) ? lock['original/pixel-dungeon'] : null;
   check(isRecord(original), 'upstream.lock.json 里没有原版仓库。');
   // 括号里的简称在 src/content/game-info.ts，这里只核对两个版本号。
-  const version = `v ${String(manifest.version)} (`;
+  const version = `v ${projectVersion(root)} (`;
   const ported = ` ${String(original['ported'])})`;
 
   const game = `${base}original/`;

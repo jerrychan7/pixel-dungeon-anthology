@@ -3,7 +3,6 @@ import { Badges } from '@logic/Badges';
 import { DungeonSaves } from '@logic/DungeonSaves';
 import { files, Random } from '@logic/outside';
 import { SaveStorage } from '@platform/SaveStorage';
-import { version } from '../../package.json';
 import { prepareLogic } from './prepare-logic';
 
 // 登记整个页面只能做一次，所以这个文件只有一个用例。
@@ -26,7 +25,7 @@ test('接好外部能力、写版本号；坏掉的徽章文件另存一份再�
 
   expect(files).toBe(saves);
   expect(Random.Int(1)).toBe(0);
-  expect(DungeonSaves.version).toBe(version);
+  expect(DungeonSaves.version).toBe(PROJECT_VERSION);
   expect(logged).toHaveBeenCalledOnce();
   expect(saves.read('badges.dat')).toBeNull();
   await saves.flush();

@@ -16,7 +16,6 @@ import { gridRect } from '@content/sheets';
 import type { ImageStore } from '@render/textures/ImageStore';
 import type { JSX } from '@solidjs/web';
 import { For, onSettled } from 'solid-js';
-import { version } from '../../../package.json';
 import { playSceneMusic } from '../audio';
 import { useSaid } from '../language-said';
 import { wikiUrl } from '../wiki-href';
@@ -36,7 +35,7 @@ import '../widgets/widgets.css';
 import './pages.css';
 
 // 本项目的版本号，括号里是这款游戏移植自原版的哪一版。原版字体只有 ASCII，没有「·」一类的分隔号。
-const VERSION = `v ${version} (${GAME_INFO.shortName} ${GAME_INFO.originalVersion})`;
+const VERSION = `v ${PROJECT_VERSION} (${GAME_INFO.shortName} ${GAME_INFO.originalVersion})`;
 
 export type TitleTarget = 'start' | 'rankings' | 'badges' | 'about';
 

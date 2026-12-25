@@ -38,9 +38,9 @@ jobs:
           persist-credentials: false
       - id: verify
         run: |
-          version="$(node -p 'require("./package.json").version')"
-          if [ "$TAG" != "v$version" ]; then
-            echo "标签 $TAG 和 package.json 里的版本号 $version 对不上。"
+          # 页面上的版本号从标签来，见 scripts/lib/project-version.ts。
+          if ! [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "标签 $TAG 要写成 v数字.数字.数字，例如 v0.1.0。"
             exit 1
           fi
           if ! git merge-base --is-ancestor HEAD origin/main; then
