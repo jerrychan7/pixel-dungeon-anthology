@@ -10,7 +10,7 @@ export default {
     alt: 'Adiwira, raksasa dan item daripada Pixel Dungeon',
   },
   directory: {
-    title: 'Senarai Wiki',
+    title: 'Wiki: senarai',
     description:
       'Wiki untuk permainan dalam Pixel Dungeon Anthology, setiap satu merangkumi item, raksasa, aras dan peraturan sesebuah permainan.',
   },

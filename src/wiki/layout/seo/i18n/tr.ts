@@ -30,7 +30,7 @@ export default {
       'Pixel Dungeon tarayıcıda dokunmatik, fare veya klavyeyle nasıl oynanır: dokunmanın ne yaptığı, dinlenme, fırlatma, ateşleme, kaydırma ve yakınlaştırma.',
   },
   'interface/windows': {
-    title: 'Pencereler, menüler ve sırt çantası',
+    title: 'Pencereler ve menüler: sırt çantası',
     description:
       "Pixel Dungeon'da sırt çantasındaki sayıların ve renklerin anlamı ile eşya, kahraman, Katalog, Günlük ve Ayarlar pencerelerinde neler olduğu.",
   },
@@ -70,7 +70,7 @@ export default {
       "Pixel Dungeon'daki {n} yüzüğün her yükseltme seviyesinde ne verdiği, aynı iki yüzüğün etkisinin toplanıp toplanmadığı ve nerede bulunduğu.",
   },
   food: {
-    title: 'Yiyecek ve tohumlar: açlık, şifa, bitkiler',
+    title: 'Yiyecekler ve tohumlar: açlık, şifa, bitkiler',
     description:
       "Pixel Dungeon'daki her yiyecek ne kadar doyurur, yan etkileri neler, {n} tohumdan çıkan bitkiler ne yapar ve nerede bulunurlar.",
   },

@@ -10,7 +10,7 @@ export default {
     alt: 'Pahlawan, monster, dan barang dari Pixel Dungeon',
   },
   directory: {
-    title: 'Daftar Wiki',
+    title: 'Wiki: daftar',
     description:
       'Wiki untuk game di Pixel Dungeon Anthology, masing-masing membahas barang, monster, lantai, dan aturan satu game.',
   },

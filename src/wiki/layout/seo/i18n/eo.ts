@@ -20,7 +20,7 @@ export default {
       'Gvidilo pri la originala Pixel Dungeon {version}: aĵoj, monstroj, keletaĝoj, efikoj kaj taktiko, kun nombroj prenitaj el la kodo de la ludo.',
   },
   'interface/screen': {
-    title: 'Ekrano de la labirinto: piktogramoj, butonoj',
+    title: 'La ekrano de la labirinto: ĉiu butono',
     description:
       'Kion signifas ĉiu strio, piktogramo, marko sur la mapo kaj ŝvebanta nombro sur la ekrano de Pixel Dungeon, kaj kion faras tuŝo, kun markita bildo.',
   },

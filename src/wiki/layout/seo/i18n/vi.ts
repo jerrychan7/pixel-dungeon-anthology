@@ -10,7 +10,7 @@ export default {
     alt: 'Nhân vật, quái vật và vật phẩm trong Pixel Dungeon',
   },
   directory: {
-    title: 'Danh sách Wiki',
+    title: 'Wiki: danh sách',
     description:
       'Wiki của các trò chơi trong Pixel Dungeon Anthology, mỗi Wiki nói về vật phẩm, quái vật, tầng và quy tắc của một trò chơi.',
   },
@@ -80,7 +80,7 @@ export default {
       'Chìa khóa, túi, đồ nhiệm vụ, bom, giọt sương và đuốc trong Pixel Dungeon dùng làm gì, món nào còn sau Ankh, không bán được, từ đâu ra.',
   },
   monsters: {
-    title: 'Quái: máu, sát thương, xác suất trúng, đồ rơi ra',
+    title: 'Quái vật: máu, sát thương, tỉ lệ trúng, đồ rơi',
     description:
       'Máu, sát thương, xác suất trúng, giáp và tầng của cả {n} quái thường trong Pixel Dungeon, kèm đồ rơi ra, khả năng kháng và đòn riêng.',
   },

@@ -20,7 +20,7 @@ export default {
       'Guida a Pixel Dungeon {version} originale: oggetti, mostri, piani, stati e tattiche, con numeri presi dal codice del gioco.',
   },
   'interface/screen': {
-    title: 'La schermata: ogni icona e pulsante',
+    title: 'La schermata del dungeon: icone e pulsanti',
     description:
       "Che cosa significano barre, icone, segni sulla mappa e numeri fluttuanti di Pixel Dungeon e che cosa fa un tocco, con un'immagine numerata.",
   },

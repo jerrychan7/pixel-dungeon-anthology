@@ -10,7 +10,7 @@ export default {
     alt: 'أبطال ووحوش وأغراض من Pixel Dungeon',
   },
   directory: {
-    title: 'صفحات الويكي',
+    title: 'ويكي: قائمة الصفحات',
     description:
       'صفحات ويكي لألعاب Pixel Dungeon Anthology، يغطي كل منها أغراض لعبة واحدة ووحوشها وطوابقها وقواعدها.',
   },

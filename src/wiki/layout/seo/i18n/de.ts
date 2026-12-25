@@ -20,7 +20,7 @@ export default {
       'Ratgeber zum originalen Pixel Dungeon {version}: Gegenstände, Monster, Ebenen, Statuseffekte und Taktik, mit Zahlen aus dem Spielcode.',
   },
   'interface/screen': {
-    title: 'Dungeon-Bildschirm: Symbole und Schaltflächen',
+    title: 'Der Dungeon-Bildschirm: Symbole und Schaltflächen',
     description:
       'Was jeder Balken, jedes Symbol, jede Kartenmarke und jede schwebende Zahl bedeutet und was ein Antippen bewirkt, mit beschriftetem Bild.',
   },

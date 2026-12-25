@@ -10,7 +10,7 @@ export default {
     alt: 'גיבורים, מפלצות ופריטים מתוך Pixel Dungeon',
   },
   directory: {
-    title: 'אתרי ויקי',
+    title: 'ויקי: רשימת האתרים',
     description:
       'אתרי ויקי למשחקים של Pixel Dungeon Anthology. כל אחד מהם מתאר את הפריטים, המפלצות, הקומות והחוקים של משחק אחד.',
   },
