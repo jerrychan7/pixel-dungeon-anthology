@@ -233,7 +233,7 @@ wiki 改用 SolidJS 写是使用者 2026-12-25 定的：和游戏界面同一种
 **新旧写法并存。** 还没改的分类用 `html` 模板标签和收到的 `ctx`，集中在 [html.ts](../../src/wiki/core/html.ts) 和 [context.tsx](../../src/wiki/core/context.tsx) 两个文件里：
 
 - `html` 模板的结果带着 Solid 给渲染好的一段加的记号，写进组件里原样接上；组件填进 `html` 模板时取出它的 HTML。
-- `ctx.entry`、`ctx.link` 这些方法都交给组件去做，只把结果换成旧写法用的 `Html`，所以同一样东西没有两份实现。
+- `ctx.entry`、`ctx.link` 这些方法都交给组件去做，只把结果换成旧写法用的 `Html`，所以改 `Entry` 这类组件时两种写法一起变。旧写法的条目正文在进条目以前就拼好了，小标题的级别由 `context.tsx` 另外降一级。
 - 一个分类改完，别的分类和共用部分都不用动。
 
 全部分类改完以后：

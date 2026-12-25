@@ -153,17 +153,39 @@ function Luck(props: { rows: Data['luck'] }) {
 | 小标题 | `<Heading anchor="锚点" depth={1}>`，两个参数都可以不写。条目里是 h3，条目外是 h2，`depth` 每加一再低一级 |
 | 页首收起的通用规则 | `<Rules title={标题}>正文</Rules>` |
 | 指到条目、指到一页的链接 | `<EntryLink id="条目编号" />`、`<PageLink page="页面名" anchor="锚点" />`，不写内容时用名字 |
-| 图 | `<ItemSprite id="条目编号" named />`，别的图用 `<Sprite of={图块} name="名字" />`。旁边已经写着名字时不给 `named` 和 `name` |
-| 表格、列表 | `<Table head={[…]} rows={[[…]]} />`，没有表头时不写 `head`；`<List items={[…]} />` |
+| 条目开头的图和游戏里的说明 | `<ItemIntro id="条目编号" />`、`<MobIntro id="条目编号" />`。说明不是 `desc()`、`description()` 时写在内容里：`<ItemIntro id={id}>{item.info()}</ItemIntro>`。图或名字特别时用 `<Intro picture={图}>说明</Intro>`；只有说明时用 `<Description>` |
+| 条目的几项数值，左边名称、右边值，没有表头 | `<Facts rows={[[名称, 值], …]} />` |
+| 有表头的表格 | `<Table head={[…]} rows={[[…], …]} />` |
+| 列表 | `<List items={[…]} />` |
+| 别处的图 | `<ItemSprite id="条目编号" name="名字" />`、`<MobSprite …>`，别的图用 `<Sprite of={图块} name="名字" />`。旁边已经写着名字时不给 `name` |
 | 页首总表、机制说明 | `<Overview tables={[…]} />`、`<Markdown source={…} values={…} />` |
-| 数值 | 函数 `ltr`、`range`、`span`、`signed`、`percent` |
-| 几样东西连成一行 | 函数 `joined(东西, ' · ')` |
+| 数值 | 函数 `ltr`、`range`、`span`、`signed`、`percent`；“3 回合”用 `<Turns n={3} />` |
+| 指到状态的链接 | `<StatusLink name="Burning" />` |
+| 几个名字、几个条目链接连成一行 | `<Names items={[…]} />`、`<EntryLinks ids={[…]} />`；用别的符号隔开时用函数 `joined(东西, ' · ')` |
+| 冒号、分号、括号 | `marksOf(ctx.language)` 的 `colon`、`semicolon`、`brackets` |
+| 按编号取一项，取不到就抛错 | `core/must.ts` 的 `must(值)` |
+
+一个条目由名字、说明、图和数值、其余几块组成，换外观时这四块要分开排。所以游戏里的说明、条目的图和没有表头的数值只用上面的 `ItemIntro` 这类组件和 `Facts` 写，不直接写 `<p>` 和 `<Sprite>`；wiki 自己写的话才用 `<p>`。
+
+有几个小函数以前每个分类各写一份，写法还不全一样。改写时用现成的，照下表选，输出才不变：
+
+| 用什么 | 哪些分类 |
+|---|---|
+| `<Names>`、`<EntryLinks>`、`marksOf(ctx.language)`：只有简体中文用中文标点 | `badges`（连名字）、`bosses-characters`、`enchantments`、`heroes`、`levels`、`mechanics/*`、`monsters`、`potions-scrolls`、`tactics`、`wands-rings`。`badges`、`enchantments` 草稿里的 `comma` 结果相同，可以换成它 |
+| 加 `traditional`（`marksOf(ctx.language, true)`）：繁体中文也用中文标点 | `effects`、`misc-items`，和 `badges` 的括号 |
+| `<Turns n={数} />` | `enchantments`、`misc-items`、`wands-rings`（`oneTurn` 不用再单独判断） |
+| `<Turns n={ltr(数)} />`，范围直接给 `{ min, max }` | `effects` |
+| `signed(数)`，负号是连字符 | `mechanics/hunger`、`wands-rings` |
+| `signed(数, '\u2212')`，负号是 −（U+2212） | `mechanics/identification`、`mechanics/levelling` |
+| `<StatusLink>` | `heroes`、`potions-scrolls` |
+| `must` | `heroes` |
+| `<Facts>` | `bosses-characters`、`enchantments`、`monsters` |
 
 规则：
 
 - **名字。** 组件写成大写开头的名词，说清它显示什么，例如 `Sources`、`LevelTable`。只在一个分类里用的组件放在那个分类的目录里；三个分类以上写法相同时才放进 `components/`，由派任务的代理安排。
-- **参数。** 写成 `props.rows`，不在参数列表里解构，和游戏里一样。`children` 尤其不能提前取出来：条目里的小标题要在条目里面才算，级别才对。
-- **小标题直接写在 `<Entry>` 里面**，或者写在 `<Entry>` 里用到的组件里。先存进变量再放进去，级别会错，生成时抛错并指出是哪个标题。链接、图、表格可以先存进变量。
+- **参数。** 写成 `props.rows`，不在参数列表里解构，和游戏里一样。`children` 只能读一次，读一次就算一遍里面的组件：写 `props.children !== undefined && <div>{props.children}</div>` 会算两遍，里面有带锚点的小标题时报“锚点用了两次”。要判断有没有内容时，先 `const text = props.children`，再用 `text`；里面可能有小标题的不能这样提前取，改成由调用的地方决定写不写。
+- **小标题直接写在 `<Entry>` 里面**，或者写在 `<Entry>` 里用到的组件里。先存进变量再放进去，变量在进入条目以前就算好了，级别会高一级。没写 `depth` 的会抛错并指出是哪个标题；写了 `depth` 的查不出来，页面上静静地错一级，改写时靠比较工具发现，新写的页面要自己看。链接、图、表格可以先存进变量。
 - **列表用 `.map()`，有条件的部分用 `&&` 或者 `? :`。** 不用 `<For>` 和 `<Show>`，它们是给会变化的列表和条件用的。条件要是真假值，`{count > 0 && …}`，不写 `{count && …}`。一整块可能没有内容时，组件返回 `条件 && (…)`。
 - **名字填进句子里。** 句子在草稿里，链接作占位符的值：`ctx.text('smith', { smith: <EntryLink id="…" /> })`。不要把一句话拆成几段拼起来，各语言的词序不同。
 - **行内元素之间的空格。** 换行和缩进在组件里不算空格，这和 HTML 不同。两个行内元素（链接、数、加粗、图标）之间要有空格时，写在同一行，或者在行尾写 `{' '}`；`pnpm run fmt` 折行时会自动补上。段落、表格、列表之间不用管。
@@ -171,6 +193,8 @@ function Luck(props: { rows: Data['luck'] }) {
 - **只能放文字的地方**（`aria-label` 这类）用 `plainText(组件)` 取显示出来的字。
 - **转义。** 花括号里的文字和属性自动转义。不用 `innerHTML`。写进 `<script>` 的内容 Solid 不转义，数据用 `scriptData`，见 `core/markup.ts`。
 - **花括号里只放文字、数、组件和它们的数组。** 把取数结果里的对象（例如 `{ min, max }`）放进去，类型检查不一定报；生成页面和 `wiki:compare` 时抛错，测试里不抛。范围用 `span(…)`。
+- **模块最外层只能写普通标签**，例如 `const SHAPE = <span aria-hidden="true">◆</span>`。`<EntryLink>` 这类要用 `usePage()` 的组件写在最外层，载入时就抛错，要写成函数。
+- **比较组件。** 组件转成字符串都是 `[object Object]`，`String(x)`、`x.toString()` 相等不说明什么，也不能当 `Map`、`Set` 的键，而且不报错。比较造出它们的数据；做不到时比较 `markupOf(() => x)`。
 - **片段 `<>…</>` 只在一次要返回几个并排的元素时用。** 直接写在标签里会编译失败，也没有必要。
 
 测试：
@@ -203,11 +227,7 @@ spoiler: { en: 'This page shows …', 'zh-Hans': '这一页写明了……' },
 
 把还用 `html` 模板的分类改成组件，输出不许变。一个分类一个代理，只改自己的目录，互不等待。
 
-1. 在动手以前存一份改以前的页面。目录要在仓库外面，几个代理各用各的：
-
-   ```bash
-   pnpm run wiki:compare save /tmp/wiki-before-monsters
-   ```
+1. 先运行一次 `pnpm run wiki:compare --page 自己的页面`，确认改以前就“全部相同”。参照是派任务的代理从改写以前的提交存好的，这台机器上的检出共用一份，在家目录的 `.cache/pixel-dungeon-anthology/wiki-reference`；比较时会打印它来自哪个提交。改写的代理只比较，不运行 `save`。
 
 2. 把 `render.ts` 改名成 `.tsx`（`git mv`，留住历史）。先原样逐个函数改，再拆组件；一个文件超过 400 行时按内容拆开，例如按页面、按“来路”这样的一块。取数、草稿、测试数据不动。
 
@@ -216,26 +236,47 @@ spoiler: { en: 'This page shows …', 'zh-Hans': '这一页写明了……' },
    | 收到 `ctx`、返回 `Html` 的函数 | 返回一块的写成组件，用 `usePage()`；返回一格、一个词的仍写成函数，类型写 `JSX.Element`，要用 `ctx` 时收 `PageInfo` |
    | `` html`<p>${x}</p>` `` | `<p>{x}</p>` |
    | `ctx.entry(id, …)`、`ctx.heading(…)`、`ctx.rules(…)` | `<Entry>`、`<Heading>`、`<Rules>` |
-   | `ctx.link(id)`、`ctx.pageLink(page, 文字, 锚点)`、`ctx.sprite(图块, 名字, 倍数)` | `<EntryLink>`、`<PageLink>`、`<Sprite>` |
-   | `table([], rows)`、`table(head, rows)` | `<Table rows>`、`<Table head rows>` |
+   | `ctx.link(id)`、`ctx.link(id, 文字)` | `<EntryLink id={id} />`、`<EntryLink id={id}>文字</EntryLink>` |
+   | `ctx.pageLink(page, 文字, 锚点)` | `<PageLink page="…" anchor="…">文字</PageLink>` |
+   | 条目开头的 `ctx.sprite(…)` 和 `` html`<p>${item.desc()}</p>` `` | `<ItemIntro>`、`<MobIntro>`、`<Intro>`，见[用组件写页面](#用组件写页面) |
+   | 别处的 `ctx.sprite(图块, 名字, 倍数)` | `<ItemSprite>`、`<MobSprite>`、`<Sprite>` |
+   | `table([], rows)`、`table(head, rows)` | `<Facts rows>`、`<Table head rows>` |
+   | 按编号查函数的表，例如 `effects` 的 `DETAILS`、`potions-scrolls` 的 `POTIONS`、`wands-rings` 的 `RING_EFFECTS` | 保留成函数，不改成组件，收 `(data, ctx: PageInfo)`，返回 `JSX.Element`。在 `<Entry>` 里面调用：`{DETAILS[id]?.(data, ctx)}` |
    | `renderMarkdown(正文, 值, ctx)`、`overview(ctx, 表)` | `<Markdown>`、`<Overview>` |
    | `core/html` 的 `ltr`、`range`、`percent` | `components/numbers` 的同名函数 |
    | `HtmlValue`、`Html` | `JSX.Element` |
-   | 用 `String(x)` 比较两段是不是一样 | 比较造出它的数据；做不到时用 `markupOf(() => x)` |
+   | 用 `String(x)`、`x.toString()` 比较，或者拿它当 `Map`、`Set` 的键 | 用造出它的数据；做不到时用 `markupOf(() => x)`。这里最容易错：改漏了会当成全部相等，也不报错 |
 
    `ctx.text`、`ctx.textFrom`、`ctx.common` 的参数照抄，看起来多余的也不要删：传进去的数和默认填的数，标记不一样。
 
-3. 边改边比，只比自己的页面，几秒钟一次。首页写成 `home`：
+3. 边改边比，只比自己的页面，几秒钟一次，不用排队。首页写成 `home`。机制说明和打法只有 `en`、`zh-Hans`：
 
    ```bash
-   pnpm run wiki:compare /tmp/wiki-before-monsters --page monsters --lang en,zh-Hans,ar
+   pnpm run wiki:compare --page monsters --lang en,zh-Hans,zh-Hant,ar
    ```
 
    报“改以前 `…</a> <bdi>…`、现在 `…</a><bdi>…`”的是少了空格，加 `{' '}`。
 
-4. 全部改完，不带参数再跑一次（约半分钟，全部语言、全部页面），要写“全部相同”。再跑本分类的测试、`typecheck`、`lint`。确认目录里没有再引用 `core/html` 和 `core/context`（测试里的 `createContext` 除外）。
+4. 改完以后去掉 `--lang` 比自己页面的全部语言，要写“全部相同”。再跑本分类的测试、`typecheck`、`lint`。确认目录里没有再引用 `core/html` 和 `core/context`（测试里的 `createContext` 除外）。比全部页面的 `pnpm run wiki:compare`（不带 `--page`）占内存多，会排队，由派任务的代理合到一起以后跑一次。
 
-比较的办法：两边都拆成标签和文字逐段比。属性的次序、转义的写法、块的边上和 flex、grid 里的空白这些看不出来的差别不算，其余都报，包括行内元素之间的空格、注释和小标题的级别。规则写在 `scripts/wiki/page-diff.ts` 开头。合并了 main、页面本身有改动时，存下的那份就过时了，要在合并后、自己的改动以前的那个提交上重新存。
+各分类里要留意的地方：
+
+| 分类 | 留意什么 |
+|---|---|
+| `effects` | `sources` 用 `String` 比较各行的说明是否一样；`DETAILS` 是按编号查函数的表；条目的图是状态图标，用 `<Intro picture={…} />` |
+| `levels` | `pickupSection`、`chanceRange` 用 `String` 比较两个概率；`shopPointer` 等处的链接带文字 |
+| `monsters` | `statRows` 用 `toString` 认“经验”“护甲”两行；`statTable` 拿整行的 HTML 当 `Set` 的键；`depthColumns`、`twoFloors` 用它判断两层的数是否一样。图的名字是 `mob.name`，不是条目名，说明要去掉下划线，所以用 `<Intro>`。`category.test.ts` 直接调用 `render` 再 `String()`，换成 `monsters.restore(data).render('monsters', ctx)` |
+| `misc-items` | `dropLine` 拿概率和条件的 HTML 当 `Map` 的键；金币要先 `setQuantity(0)` 再取说明，用 `<ItemIntro id={id}>{item.info()}</ItemIntro>` |
+| `bosses-characters` | 镜像没有怪物的图，尤格的部件不写说明，用 `<Intro>`；楼层链接的文字是数 |
+| `wands-rings` | 只有 `WandOfMagicMissile` 有图，名字是 `wand.name()`；`category.test.ts` 从 `./render` 引入 `RESISTED`、`SHORTENED`、`THROUGH` |
+| `potions-scrolls` | 只有 `ScrollOfWipeOut` 有图，名字是 `item.name()`；`POTIONS`、`SCROLLS` 是按编号查函数的表 |
+| `enchantments` | `glyphBodies` 里有几张没有表头的表 |
+| `heroes`、`tactics`、`mechanics/combat`、`mechanics/hunger` | 测试从 `./render` 引入 `WAYS`、`source`。`render.ts` 改名成 `render.tsx` 不影响，把它们挪到别的文件时要跟着改 |
+| `interface` | 能搜到的列表项要写成 `<li id="…" data-find>`，`id` 在前，里面第一个 `<bdi>` 是名字：`core/body.ts` 的 `listedOf` 按这个样子找 |
+
+比较的办法：两边都拆成标签和文字逐段比。属性的次序、转义的写法、块的边上和 flex、grid 里的空白这些看不出来的差别不算，其余都报，包括行内元素之间的空格、注释和小标题的级别。规则写在 `scripts/wiki/page-diff.ts` 开头。有几种差别它报不出来，也写在那里。
+
+参照由派任务的代理管：main 上的页面本身有改动时，参照就过时了，要从那个还没改写的提交上运行 `pnpm run wiki:compare save --replace` 重新存。`src/wiki` 里有没提交的改动时不给存，免得拿改了一半的页面当参照。
 
 ## 运行和检查
 
@@ -244,7 +285,7 @@ source ~/.nvm/nvm.sh && nvm use 26
 pnpm run wiki                          # 全部页面（英文、简体中文）写到 wiki.ignore/
 pnpm run wiki monsters --lang zh-Hans  # 只生成一个分类；参数是分类名，不是页面名
 pnpm run wiki example                  # 看示例
-pnpm run wiki:compare save <目录>      # 改写法以前存一份全部页面，再用 wiki:compare <目录> 比较
+pnpm run wiki:compare --page monsters  # 和改写以前的页面比，见「改写一个分类」
 pnpm exec vitest run --project node src/wiki/monsters
 pnpm run typecheck && pnpm run lint && pnpm run fmt:check
 ```
