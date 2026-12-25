@@ -160,17 +160,26 @@ describe('遗骸', () => {
 
   it('遗骸里可能有戴过的还价戒指和荆棘戒指，仍是固定等级，带诅咒', () => {
     for (const Special of [RingOfHaggler, RingOfThorns]) {
-      const { hero } = openScene({ depth: 11 });
-      const ring = new Special().random();
-      ring.identify();
-      hero.belongings.weapon = ring;
-      hero.belongings.armor = ring;
-      hero.belongings.ring1 = ring;
-      hero.belongings.ring2 = ring;
-      Bones.leave();
-      const found = Bones.get();
-      expect(found).toBeInstanceOf(Special);
-      expect([found?.cursed, found?.level()]).toEqual([true, data.fixedRing]);
+      let checked = 0;
+      // 从四个装备栏里随机取一个，取到空的就不留遗骸，所以多试几个种子。
+      for (let seed = 1; seed <= 20; seed += 1) {
+        const { hero } = openScene({ depth: 11 });
+        const ring = new Special().random();
+        ring.identify();
+        hero.belongings.weapon = null;
+        hero.belongings.armor = null;
+        hero.belongings.ring1 = ring;
+        hero.belongings.ring2 = ring;
+        withRandom(seededRandom(seed), () => {
+          Bones.leave();
+        });
+        const found = Bones.get();
+        if (found instanceof Special) {
+          checked += 1;
+          expect([found.cursed, found.level()]).toEqual([true, data.fixedRing]);
+        }
+      }
+      expect(checked).toBeGreaterThan(0);
     }
   });
 
