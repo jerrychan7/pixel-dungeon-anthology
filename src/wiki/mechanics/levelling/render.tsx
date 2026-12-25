@@ -1,101 +1,128 @@
 import { readFileSync } from 'node:fs';
 import { JournalFeature } from '@logic/Journal';
-import type { RenderContext } from '../../core/category';
-import { type Html, type HtmlValue, ltr, percent, table, toHtml } from '../../core/html';
-import { renderMarkdown, type Values } from '../../core/context';
+import type { JSX } from '@solidjs/web';
+import { EntryLink } from '../../components/links';
+import { Markdown } from '../../components/Markdown';
+import { type PageInfo, type TextValues, usePage } from '../../core/page-context';
+import { ltr, percent, signed } from '../../components/numbers';
+import { Table } from '../../components/Table';
+import { EntryLinks } from '../../components/List';
 import { type Levelling } from './collect';
-
-const signed = (value: number): Html =>
-  ltr(value > 0 ? `+${value}` : String(value).replace('-', '−'));
-const separator = (ctx: RenderContext): string => (ctx.language === 'zh-Hans' ? '、' : ', ');
 
 function source(language: string): string {
   return readFileSync(new URL(`./${language}.md`, import.meta.url), 'utf8');
 }
 
-function tables(data: Levelling, ctx: RenderContext): Readonly<Record<string, Html>> {
-  const t = (key: string, params?: Readonly<Record<string, HtmlValue>>): Html =>
+function tables(data: Levelling, ctx: PageInfo): Readonly<Record<string, JSX.Element>> {
+  const t = (key: string, params?: Readonly<Record<string, JSX.Element>>): JSX.Element =>
     ctx.text(key, params);
-  const uses = (value: number | null): HtmlValue => (value === null ? t('never') : ltr(value));
+  const uses = (value: number | null): JSX.Element => (value === null ? t('never') : ltr(value));
   const { hero, mobs, upgrade } = data;
   return {
-    xp: table(
-      [t('level'), t('need'), t('total')],
-      hero.levels
-        .filter(({ level }) => level <= 10 || level % 5 === 0)
-        .map(({ level, need, total }) => [ltr(level), ltr(need), ltr(total)]),
+    xp: (
+      <Table
+        head={[t('level'), t('need'), t('total')]}
+        rows={hero.levels
+          .filter(({ level }) => level <= 10 || level % 5 === 0)
+          .map(({ level, need, total }) => [ltr(level), ltr(need), ltr(total)])}
+      />
     ),
-    awareness: table(
-      [t('level'), t('awarenessRogue'), t('awarenessOther')],
-      hero.awareness.map(({ level, rogue, other }) => [ltr(level), percent(rogue), percent(other)]),
+    awareness: (
+      <Table
+        head={[t('level'), t('awarenessRogue'), t('awarenessOther')]}
+        rows={hero.awareness.map(({ level, rogue, other }) => [
+          ltr(level),
+          percent(rogue),
+          percent(other),
+        ])}
+      />
     ),
-    mobs: table(
-      [t('monster'), t('xp'), t('lastLevel')],
-      mobs.gives.map(({ id, experience, lastLevel }) => [
-        ctx.link(id),
-        ltr(experience),
-        ltr(lastLevel),
-      ]),
+    mobs: (
+      <Table
+        head={[t('monster'), t('xp'), t('lastLevel')]}
+        rows={mobs.gives.map(({ id, experience, lastLevel }) => [
+          <EntryLink id={id} />,
+          ltr(experience),
+          ltr(lastLevel),
+        ])}
+      />
     ),
-    mimic: table(
-      [ctx.common('depth'), t('xp'), t('lastLevel')],
-      mobs.mimic.map(({ depth, experience, lastLevel }) => [
-        ltr(depth),
-        ltr(experience),
-        ltr(lastLevel),
-      ]),
+    mimic: (
+      <Table
+        head={[ctx.common('depth'), t('xp'), t('lastLevel')]}
+        rows={mobs.mimic.map(({ depth, experience, lastLevel }) => [
+          ltr(depth),
+          ltr(experience),
+          ltr(lastLevel),
+        ])}
+      />
     ),
-    upgrade: table(
-      [t('item'), t('gain')],
-      [
-        ...upgrade.melee.map(({ tier, min, max, strength }) => [
-          t('melee', { tier: ltr(tier) }),
-          t('meleeGain', { min: ltr(min), max: ltr(max), strength: signed(strength) }),
-        ]),
-        [
-          ctx.link('items.weapon.missiles.Boomerang'),
-          t('boomerangGain', { min: ltr(upgrade.boomerang.min), max: ltr(upgrade.boomerang.max) }),
-        ],
-        ...upgrade.armor.map(({ tier, block, strength }) => [
-          t('armor', { tier: ltr(tier) }),
-          t('armorGain', { block: ltr(block), strength: signed(strength) }),
-        ]),
-        [
-          t('wand'),
-          t('wandGain', {
-            charges: ltr(upgrade.wand.charges),
-            most: ltr(upgrade.wand.mostCharges),
-          }),
-        ],
-        [t('ring'), t('ringGain', { level: ltr(upgrade.ring.level) })],
-      ],
+    upgrade: (
+      <Table
+        head={[t('item'), t('gain')]}
+        rows={[
+          ...upgrade.melee.map(({ tier, min, max, strength }) => [
+            t('melee', { tier: ltr(tier) }),
+            t('meleeGain', { min: ltr(min), max: ltr(max), strength: signed(strength, '\u2212') }),
+          ]),
+          [
+            <EntryLink id="items.weapon.missiles.Boomerang" />,
+            t('boomerangGain', {
+              min: ltr(upgrade.boomerang.min),
+              max: ltr(upgrade.boomerang.max),
+            }),
+          ],
+          ...upgrade.armor.map(({ tier, block, strength }) => [
+            t('armor', { tier: ltr(tier) }),
+            t('armorGain', { block: ltr(block), strength: signed(strength, '\u2212') }),
+          ]),
+          [
+            t('wand'),
+            t('wandGain', {
+              charges: ltr(upgrade.wand.charges),
+              most: ltr(upgrade.wand.mostCharges),
+            }),
+          ],
+          [t('ring'), t('ringGain', { level: ltr(upgrade.ring.level) })],
+        ]}
+      />
     ),
-    durability: table(
-      [
-        t('upgradeLevel'),
-        t('weapons'),
-        ctx.link('items.weapon.missiles.Boomerang'),
-        t('armors'),
-        t('wands'),
-        t('rings'),
-      ],
-      data.durability.map(({ level, weapon, boomerang, armor, wand, ring }) => [
-        level === data.durabilityFloor ? t('atLeast', { level: ltr(level) }) : signed(level),
-        uses(weapon),
-        uses(boomerang),
-        uses(armor),
-        uses(wand),
-        uses(ring),
-      ]),
+    durability: (
+      <Table
+        head={[
+          t('upgradeLevel'),
+          t('weapons'),
+          <EntryLink id="items.weapon.missiles.Boomerang" />,
+          t('armors'),
+          t('wands'),
+          t('rings'),
+        ]}
+        rows={data.durability.map(({ level, weapon, boomerang, armor, wand, ring }) => [
+          level === data.durabilityFloor
+            ? t('atLeast', { level: ltr(level) })
+            : signed(level, '\u2212'),
+          uses(weapon),
+          uses(boomerang),
+          uses(armor),
+          uses(wand),
+          uses(ring),
+        ])}
+      />
     ),
-    loss: table(
-      [t('before'), t('lossWeapon'), t('lossArmor')],
-      data.loss.map(({ level, weapon, armor }) => [signed(level), percent(weapon), percent(armor)]),
+    loss: (
+      <Table
+        head={[t('before'), t('lossWeapon'), t('lossArmor')]}
+        rows={data.loss.map(({ level, weapon, armor }) => [
+          signed(level, '\u2212'),
+          percent(weapon),
+          percent(armor),
+        ])}
+      />
     ),
   };
 }
 
-function values(data: Levelling, ctx: RenderContext): Values {
+function values(data: Levelling): TextValues {
   const { hero, tome, lootMargin } = data;
   const [first, second] = hero.levels;
   const need = first?.need ?? 0;
@@ -115,47 +142,44 @@ function values(data: Levelling, ctx: RenderContext): Values {
     'reforge.turns': data.turns.reforge,
     'merge.turns': data.turns.merge,
     'disenchant.turns': data.turns.disenchant,
-    ankh: ctx.link('items.Ankh'),
+    ankh: <EntryLink id="items.Ankh" />,
     wellOfHealth: JournalFeature.desc('WELL_OF_HEALTH'),
-    shortSword: ctx.link('items.weapon.melee.ShortSword'),
-    boomerang: ctx.link('items.weapon.missiles.Boomerang'),
-    magicMissile: ctx.link('items.wands.WandOfMagicMissile'),
+    shortSword: <EntryLink id="items.weapon.melee.ShortSword" />,
+    boomerang: <EntryLink id="items.weapon.missiles.Boomerang" />,
+    magicMissile: <EntryLink id="items.wands.WandOfMagicMissile" />,
     'loot.margin': lootMargin,
     // 丢附魔的公式里减掉的那个数：这一级起丢失的概率是零。
     'loss.one': data.loss.findLast(({ weapon }) => weapon === 0)?.level ?? 0,
-    none: toHtml(data.mobs.none.flatMap((id, i) => [i === 0 ? '' : separator(ctx), ctx.link(id)])),
+    none: <EntryLinks ids={data.mobs.none} />,
     'tome.turns': tome.turns,
     'tome.depth': tome.depth,
-    tengu: ctx.link('actors.mobs.Tengu'),
-    tomeItem: ctx.link('items.TomeOfMastery'),
-    blacksmith: ctx.link('actors.mobs.npcs.Blacksmith'),
-    notUpgradable: toHtml(
-      data.upgrade.not.flatMap((id, i) => [i === 0 ? '' : separator(ctx), ctx.link(id)]),
-    ),
-    upgradeScroll: ctx.link('items.scrolls.ScrollOfUpgrade'),
-    enchantScroll: ctx.link('items.scrolls.ScrollOfEnchantment'),
-    removeCurse: ctx.link('items.scrolls.ScrollOfRemoveCurse'),
-    experiencePotion: ctx.link('items.potions.PotionOfExperience'),
-    mimic: ctx.link('actors.mobs.Mimic'),
-    weightstone: ctx.link('items.Weightstone'),
+    tengu: <EntryLink id="actors.mobs.Tengu" />,
+    tomeItem: <EntryLink id="items.TomeOfMastery" />,
+    blacksmith: <EntryLink id="actors.mobs.npcs.Blacksmith" />,
+    notUpgradable: <EntryLinks ids={data.upgrade.not} />,
+    upgradeScroll: <EntryLink id="items.scrolls.ScrollOfUpgrade" />,
+    enchantScroll: <EntryLink id="items.scrolls.ScrollOfEnchantment" />,
+    removeCurse: <EntryLink id="items.scrolls.ScrollOfRemoveCurse" />,
+    experiencePotion: <EntryLink id="items.potions.PotionOfExperience" />,
+    mimic: <EntryLink id="actors.mobs.Mimic" />,
+    weightstone: <EntryLink id="items.Weightstone" />,
   };
 }
 
 /** 单独占一行的 {table.名字} 换成生成的表，别的文字照机制说明的 Markdown 渲染。 */
-export function render(data: Levelling, ctx: RenderContext): Html {
-  const made = tables(data, ctx);
-  const filled = values(data, ctx);
+export function LevellingPage(props: { data: Levelling }) {
+  const ctx = usePage();
+  const made = tables(props.data, ctx);
+  const filled = values(props.data);
   const parts = source(ctx.language).split(/^\{table\.(\w+)\}$/m);
-  return toHtml(
-    parts.map((part, i) => {
-      if (i % 2 === 0) {
-        return renderMarkdown(part, filled, ctx);
-      }
-      const found = made[part];
-      if (found === undefined) {
-        throw new Error(`没有叫 ${part} 的表。`);
-      }
-      return found;
-    }),
-  );
+  return parts.map((part, i) => {
+    if (i % 2 === 0) {
+      return <Markdown source={part} values={filled} />;
+    }
+    const found = made[part];
+    if (found === undefined) {
+      throw new Error(`没有叫 ${part} 的表。`);
+    }
+    return found;
+  });
 }
