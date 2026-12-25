@@ -1,9 +1,9 @@
-// 武器附魔和护甲刻印。取数在 collect.ts，页面在 render.ts。
+// 武器附魔和护甲刻印。取数在 collect.ts，页面在 Enchantments.tsx。
 
 import { defineCategory } from '../core/category';
 import { collect } from './collect';
 import { draft } from './draft';
-import { render } from './render';
+import { Enchantments } from './Enchantments';
 import { sites } from './sites';
 
 export const enchantments = defineCategory({
@@ -14,5 +14,5 @@ export const enchantments = defineCategory({
   sites,
   collect,
   shared: ({ buffSources }) => ({ buffSources }),
-  render: (_page, data, ctx) => render(data, ctx),
+  render: (_page, data) => Enchantments({ data }),
 });
