@@ -6,12 +6,13 @@
 //   pnpm run wiki --out 目录 --site-url 网址
 //   pnpm run wiki digest <规则文件…>   打印草稿条目要写的内容摘要，路径从 src/ 起
 
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { build } from 'vite';
 import { spriteAtlas } from '../../../scripts/wiki/atlas.ts';
+import { buildHeadingFont } from '../../../scripts/wiki/fonts.ts';
 import { loadSite, wikiLanguages } from '../../../scripts/wiki/load.ts';
 import { LANGUAGE_CODES, type LanguageCode } from '../../shared/languages.ts';
 
@@ -90,6 +91,17 @@ async function generate(): Promise<void> {
   }
   writeFileSync(put(module.CLIENT_SCRIPT), script);
   writeFileSync(put(atlas.path), image);
+  for (const picture of site.pictures) {
+    copyFileSync(`${root}src/wiki/interface/${picture}`, put(module.picturePath(picture)));
+  }
+  for (const { code } of languages) {
+    const font = module.headingFont(code);
+    const headings = site.pages
+      .filter(({ language }) => language === code)
+      .flatMap((page) => page.headings);
+    const file = await buildHeadingFont(root.replace(/\/$/, ''), font, headings);
+    writeFileSync(put(`fonts/${font.name}.woff2`), file);
+  }
   console.log(`写了 ${site.pages.length} 页到 ${out}`);
   console.log(`看页面：python3 -m http.server -d ${out}，再打开 http://localhost:8000/wiki/`);
   for (const problem of site.problems) {
