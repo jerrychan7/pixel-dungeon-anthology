@@ -212,8 +212,17 @@ export function Header(props: { page: ShellInput }) {
         <Search language={language} dataUrl={page.searchUrl} homeUrl={page.homeUrl} />
         <button type="button" class="tool look-button" popovertarget={LOOK_LIST}>
           <Icon>
-            <path d="M2 2h14v14H2z" stroke-width="2" />
-            <path d="M9 2h7v14H9z" fill="currentColor" />
+            {/* 调色板 */}
+            <path
+              d="M9 1.75a7.25 7.25 0 1 0 0 14.5c1.1 0 1.75-.8 1.75-1.7 0-1-.75-1.35-.75-2.2 0-.85.7-1.4 1.6-1.4h1.9c1.6 0 2.75-1.15 2.75-2.75C16.25 4.6 13 1.75 9 1.75z"
+              stroke-width="1.5"
+            />
+            <g fill="currentColor" stroke="none">
+              <circle cx="4.9" cy="8.9" r="1.2" />
+              <circle cx="6.9" cy="5.3" r="1.2" />
+              <circle cx="11" cy="5.2" r="1.2" />
+              <circle cx="13.4" cy="8.2" r="1.2" />
+            </g>
           </Icon>
           <span class="label">{draftText(draft.look, language)}</span>
         </button>
