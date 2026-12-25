@@ -81,6 +81,7 @@ export const common = {
   armorWord: { en: 'armor', 'zh-Hans': '护甲' },
   damageWord: { en: 'damage', 'zh-Hans': '伤害' },
   'page.home': { en: 'Pixel Dungeon Wiki', 'zh-Hans': '像素地牢 Wiki' },
+  'page.heroes': { en: 'Heroes', 'zh-Hans': '英雄' },
   'page.weapons': { en: 'Weapons', 'zh-Hans': '武器' },
   'page.armor': { en: 'Armor', 'zh-Hans': '护甲' },
   'page.potions': { en: 'Potions', 'zh-Hans': '药剂' },

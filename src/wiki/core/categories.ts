@@ -6,6 +6,7 @@ import { effects } from '../effects';
 import { enchantments } from '../enchantments';
 import { equipment } from '../equipment';
 import { example } from '../example';
+import { heroes } from '../heroes';
 import { layout } from '../layout';
 import { levels } from '../levels';
 import { combat } from '../mechanics/combat';
@@ -20,6 +21,7 @@ import type { Category } from './category';
 
 export const CATEGORIES: readonly Category[] = [
   layout,
+  heroes,
   equipment,
   potionsScrolls,
   wandsRings,

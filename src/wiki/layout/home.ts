@@ -6,7 +6,7 @@ import type { RenderContext } from '../core/category';
 import { itemOf, objectOf } from '../core/game';
 import { html, type Html } from '../core/html';
 import type { PageId } from '../core/pages';
-import { badgeSprite, itemSprite, mobSprite } from '../core/png';
+import { badgeSprite, heroSprite, itemSprite, mobSprite } from '../core/png';
 import type { SpriteRef } from '../core/types';
 import { Badge } from '@content/Badge';
 import { Char } from '@logic/actors/Char';
@@ -17,7 +17,7 @@ const GROUPS: readonly (readonly [keyof typeof draft, readonly PageId[]])[] = [
     'groupItems',
     ['weapons', 'armor', 'potions', 'scrolls', 'wands', 'rings', 'food', 'other-items'],
   ],
-  ['groupCreatures', ['monsters', 'bosses', 'characters', 'effects', 'enchantments']],
+  ['groupCreatures', ['heroes', 'monsters', 'bosses', 'characters', 'effects', 'enchantments']],
   ['groupDungeon', ['floors', 'rooms']],
   ['groupRecords', ['badges', 'challenges']],
   [
@@ -47,6 +47,7 @@ const tile = (sheet: string, column: number, size: number): SpriteRef => ({
 
 export function collect(): Partial<Record<PageId, SpriteRef>> {
   return {
+    heroes: heroSprite('WARRIOR'),
     weapons: item('items.weapon.melee.Sword'),
     armor: item('items.armor.PlateArmor'),
     potions: item('items.potions.PotionOfHealing'),

@@ -2,6 +2,7 @@
 
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { HeroClass } from '@logic/actors/hero/HeroClass';
 import { parseFrames, SPRITE_SPECS } from '@render/sprites/mob-specs';
 import type { SpriteRef } from './types';
 
@@ -51,5 +52,21 @@ export function mobSprite(spriteId: string): SpriteRef {
     y: Math.floor(frame / columns) * height,
     width: found.width,
     height,
+  };
+}
+
+// 头像的大小和次序照开局界面（src/ui/pages/StartScene.tsx 的 AVATAR_WIDTH、AVATAR_HEIGHT，那里没有
+// 导出）：avatars.png 里横排，次序是 HeroClass.values。
+const AVATAR_WIDTH = 24;
+const AVATAR_HEIGHT = 28;
+
+/** 职业的头像，和开局界面上的一样。 */
+export function heroSprite(heroClass: HeroClass): SpriteRef {
+  return {
+    sheet: 'avatars.png',
+    x: HeroClass.values.indexOf(heroClass) * AVATAR_WIDTH,
+    y: 0,
+    width: AVATAR_WIDTH,
+    height: AVATAR_HEIGHT,
   };
 }

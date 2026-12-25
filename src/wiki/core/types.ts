@@ -12,6 +12,7 @@ export type EntryId = string;
 
 /** 分类的名字，也是 src/wiki/ 下它的目录。 */
 export type CategoryName =
+  | 'heroes'
   | 'equipment'
   | 'potions-scrolls'
   | 'wands-rings'
