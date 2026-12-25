@@ -545,10 +545,21 @@
   user-select: none;
 }
 
+.pd-wiki-icon {
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.pd-wiki-icon:active {
+  filter: brightness(1.5);
+}
+
 .pd-wiki:active {
   filter: brightness(1.2);
 }
 
+.pd-wiki-icon:focus-visible,
 .pd-wiki:focus-visible {
   outline: var(--px) solid var(--color-title);
   outline-offset: calc(var(--px) * -1);

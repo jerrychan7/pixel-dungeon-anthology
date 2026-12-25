@@ -12,7 +12,7 @@ import { Assets } from '@content/Assets';
 import { BannerSprites } from '@content/BannerSprites';
 import { GAME_INFO } from '@content/game-info';
 import { Icons } from '@content/Icons';
-import { gridRect } from '@content/sheets';
+import { gridRect, type SheetRect } from '@content/sheets';
 import type { ImageStore } from '@render/textures/ImageStore';
 import type { JSX } from '@solidjs/web';
 import { For, onSettled } from 'solid-js';
@@ -35,6 +35,9 @@ import '../widgets/widgets.css';
 import './pages.css';
 
 // 本项目的版本号，括号里是这款游戏移植自原版的哪一版。原版字体只有 ASCII，没有「·」一类的分隔号。
+// 原版的图标图里有这本书，原版自己没有用到。
+const BOOK: SheetRect = { ...Icons.PREFS, x: 16, y: 14, width: 14, height: 14 };
+
 const VERSION = `v ${PROJECT_VERSION} (${GAME_INFO.shortName} ${GAME_INFO.originalVersion})`;
 
 export type TitleTarget = 'start' | 'rankings' | 'badges' | 'about';
@@ -121,7 +124,7 @@ export function TitleScene(props: {
           });
         }}
       />
-      <WikiLink href={said(() => wikiUrl() ?? '')} class="pd-title-wiki" />
+      <WikiLink href={said(() => wikiUrl() ?? '')} icon={BOOK} class="pd-title-wiki" />
       <TitleExit stack={stack} />
       <p class="pd-version">
         <bdi dir="ltr">{VERSION}</bdi>
