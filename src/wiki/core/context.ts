@@ -48,6 +48,8 @@ export interface ContextOptions {
   readonly shared: SharedData;
   readonly category: CategoryName;
   readonly drafts: ReadonlyMap<CategoryName, Draft>;
+  /** 含剧透的页面。 */
+  readonly spoilers?: ReadonlySet<PageId>;
 }
 
 // 选单复数用的数量：占位符 n 或 count 给的是一个数（或两端相同的范围）时用它。
@@ -165,6 +167,7 @@ export function createContext(options: ContextOptions): PageContext {
     headings,
     sheets,
     title,
+    spoils: (target) => options.spoilers?.has(target) === true,
     textFrom,
     text: (key, params) => textFrom({ draft: category, key }, params),
     common: (key, params = {}) =>

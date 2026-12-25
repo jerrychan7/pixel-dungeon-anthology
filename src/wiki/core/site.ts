@@ -92,6 +92,23 @@ interface Build {
   readonly contents: Map<string, readonly ContentsItem[]>;
 }
 
+const SPOILER_PAGES: ReadonlySet<PageId> = new Set(
+  CATEGORIES.flatMap((one) => Object.keys(one.spoilers).filter(isPage)),
+);
+
+// 含剧透的页面上提示读者会透露什么的那句话。
+function spoilerOf(category: Category, page: PageId, language: LanguageCode) {
+  const key = category.spoilers[page];
+  if (key === undefined) {
+    return undefined;
+  }
+  const entry = category.draft[key];
+  if (entry === undefined) {
+    throw new Error(`${category.name} 的草稿里没有 ${key}。`);
+  }
+  return { page, kind: draftText(entry, language) };
+}
+
 function pageTitle(page: PageId, language: LanguageCode): string {
   return draftText(common[`page.${page === '' ? 'home' : page}`], language);
 }
@@ -101,7 +118,14 @@ function renderBody(build: Build, category: Category, page: PageId, language: La
   openScene();
   const messages = options.languages.find((one) => one.code === language)?.messages;
   setLanguage(language, messages);
-  const ctx = createContext({ language, page, shared, category: category.name, drafts });
+  const ctx = createContext({
+    language,
+    page,
+    shared,
+    category: category.name,
+    drafts,
+    spoilers: SPOILER_PAGES,
+  });
   const body = build.collected.get(category.name)?.render(page, ctx);
   if (body === undefined) {
     throw new Error(`${category.name} 没有取数。`);
@@ -158,6 +182,7 @@ function buildPage(build: Build, category: Category, page: PageId, language: Lan
       title: pageTitle(one, pageLanguage(one, language)),
       url: relativeUrl(path, pagePath(one, pageLanguage(one, language))),
       current: one === page,
+      spoiler: SPOILER_PAGES.has(one),
     }));
   const html = renderPage({
     language,
@@ -180,6 +205,7 @@ function buildPage(build: Build, category: Category, page: PageId, language: Lan
       current: code === language,
     })),
     contents,
+    spoiler: spoilerOf(category, page, language),
     body: language === 'en' ? englishGrammar(emphasize(body)) : emphasize(body),
   });
   return { path: `${path}index.html`, language, html, headings: headingTexts(html) };

@@ -8,6 +8,7 @@ export const bossesCharacters = defineCategory({
   name: 'bosses-characters',
   pages: ['bosses', 'characters'],
   implemented: true,
+  spoilers: { bosses: 'spoiler' },
   draft,
   sites,
   collect,

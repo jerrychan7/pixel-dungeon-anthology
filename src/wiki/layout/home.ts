@@ -85,7 +85,17 @@ export function render(icons: ReturnType<typeof collect>, ctx: RenderContext): H
       <span class="icon" aria-hidden="true">
         ${icon !== undefined && ctx.sprite(icon, '', icon.width < 10 ? 4 : 2)}
       </span>
-      <span>${ctx.pageLink(page)}</span>
+      <span>
+        ${
+          ctx.spoils(page)
+            ? ctx.pageLink(
+                page,
+                html`${ctx.common(`page.${page === '' ? 'home' : page}`)}
+                  <small class="spoiler-tag">${ctx.text('spoilerTag')}</small>`,
+              )
+            : ctx.pageLink(page)
+        }
+      </span>
       ${count !== undefined && html`<small><bdi>${count}</bdi></small>`}
     </li>`;
   };

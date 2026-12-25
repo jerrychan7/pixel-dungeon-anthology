@@ -29,7 +29,11 @@ export interface ShellInput {
     readonly title: string;
     readonly url: string;
     readonly current: boolean;
+    /** 这一页含剧透，链接后面要写明。 */
+    readonly spoiler: boolean;
   }[];
+  /** 本页含剧透时给出：读者选“显示内容”以前不显示目录和正文。 */
+  readonly spoiler?: { readonly page: PageId; readonly kind: string } | undefined;
   /** 语言切换：同一页的其他语言版本，相对地址。 */
   readonly languages: readonly {
     readonly language: LanguageCode;

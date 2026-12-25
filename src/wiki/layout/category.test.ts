@@ -154,6 +154,45 @@ describe('生成出的整站', () => {
     });
   });
 
+  // 在浏览器里能不能看到内容由 scripts/wiki/spoiler.test.ts 查，这里只查生成出的 HTML。
+  describe('含剧透的页面', () => {
+    const page = (path: string): string =>
+      site().pages.find((one) => one.path === `wiki/original/${path}index.html`)?.html ?? '';
+
+    it('提示、脚本、内容按这个次序写，目录和正文都在内容里，标题在外面', () => {
+      const html = page('zh-Hans/bosses/');
+      const order = [
+        '<h1>首领</h1>',
+        'class="spoiler-notice',
+        '<script>',
+        'class="spoiler-content" data-nosnippet',
+        'class="contents frame"',
+        '<section id="goo">',
+      ].map((part) => html.indexOf(part));
+      expect(order).not.toContain(-1);
+      expect(order).toEqual(order.toSorted((a, b) => a - b));
+      expect(html).toContain('.spoiler-content { display: none; }');
+      expect(html).toContain('<meta name="description" content="里面写明了');
+    });
+
+    it('各语言记在同一个名字下，别的页面没有提示', () => {
+      const key = 'data-key="pixel-dungeon-anthology:original:wiki-spoiler:bosses"';
+      for (const path of ['bosses/', 'zh-Hans/bosses/', 'ar/bosses/']) {
+        expect(page(path)).toContain(key);
+      }
+      expect(page('characters/')).not.toContain('spoiler-content');
+    });
+
+    it('导航和 wiki 首页的链接上写明剧透', () => {
+      const link =
+        /href="[^"]*bosses\/"[^>]*>[^<]*(<[^/a][^>]*>)?\s*<small class="spoiler-tag">剧透</g;
+      // 首页有两处导航列表和一个图标格子，别的页有两处导航列表。
+      expect(page('zh-Hans/').match(link)).toHaveLength(3);
+      expect(page('zh-Hans/potions/').match(link)).toHaveLength(2);
+      expect(page('zh-Hans/').match(/class="spoiler-tag"/g)).toHaveLength(3);
+    });
+  });
+
   describe('整站搜索', () => {
     const entries = (language: 'en' | 'zh-Hans'): SearchEntry[] => {
       const text = site().files.get(`assets/wiki-search-${language}.json`) ?? '[]';

@@ -9,6 +9,7 @@ import { pageLanguage } from '../core/pages';
 import type { ShellInput } from '../core/shell';
 import { draft } from './draft';
 import { headingFontCss } from './fonts';
+import { spoilerBlock, spoilerHead } from './spoiler';
 import { BASE_CSS } from './style';
 
 /**
@@ -67,13 +68,14 @@ function languageLinks(languages: ShellInput['languages']): Html {
 }
 
 function pageList(input: ShellInput): Html {
+  const tag = draftText(draft.spoilerTag, input.language);
   return html`<ul>
     ${input.pages.map((one) => {
       // 这一页没有当前语言时，标题是退回的那种语言。
       const shown = pageLanguage(one.page, input.language);
       return html`<li>
         <a href="${one.url}" lang="${shown}" aria-current="${one.current ? 'page' : 'false'}"
-          >${one.title}</a
+          >${one.title}${one.spoiler && html` <small class="spoiler-tag">${tag}</small>`}</a
         >
       </li>`;
     })}
@@ -161,13 +163,17 @@ export function renderPage(input: ShellInput): string {
   const label = (key: CommonKey): string => draftText(common[key], language);
   const own = (key: keyof typeof draft): string => draftText(draft[key], language);
   const siteName = label('page.home');
+  const { spoiler } = input;
+  const content = html`${contents(input, label('contents'))}
+    <div class="body">${trustedHtml(frameLooseText(String(keepUnits(input.body))))}</div>`;
   return document(
     language,
     html`<title>${input.title === siteName ? siteName : `${input.title} · ${siteName}`}</title>
       <link rel="canonical" href="${input.canonical}" />
       ${alternateLinks(input.alternates)} ${icon(input.siteHomeUrl)}
       <link rel="stylesheet" href="${input.stylesheet}" />
-      <script type="module" src="${input.script}"></script>`,
+      <script type="module" src="${input.script}"></script>
+      ${spoiler !== undefined && spoilerHead(spoiler.kind)}`,
     html`<a class="skip" href="#main">${own('skip')}</a>
       <div class="layout">
         <header class="frame" id="top">
@@ -213,8 +219,17 @@ export function renderPage(input: ShellInput): string {
         <nav class="side frame" aria-label="${own('allPages')}">${pageList(input)}</nav>
         <main id="main">
           <h1>${input.title}</h1>
-          ${contents(input, label('contents'))}
-          <div class="body">${trustedHtml(frameLooseText(String(keepUnits(input.body))))}</div>
+          ${
+            spoiler === undefined
+              ? content
+              : spoilerBlock({
+                  language,
+                  page: spoiler.page,
+                  kind: spoiler.kind,
+                  homeUrl: input.homeUrl,
+                  content,
+                })
+          }
         </main>
         <footer>
           <p>${label('unofficial')}</p>

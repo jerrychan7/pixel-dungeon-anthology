@@ -20,6 +20,8 @@ export interface RenderContext {
   textFrom(ref: TextRef, params?: Readonly<Record<string, HtmlValue>>): Html;
   /** 各分类共用的标签。 */
   common(key: CommonKey, params?: Readonly<Record<string, HtmlValue>>): Html;
+  /** 这一页是否含剧透。 */
+  spoils(page: PageId): boolean;
   /** 条目的名字。 */
   title(id: EntryId): string;
   /** 指到一个条目的链接，不写 label 时用它的名字。编号不在锚点表里时抛错。 */
@@ -48,6 +50,11 @@ export interface CategorySpec<Data> {
   readonly implemented: boolean;
   readonly draft: Draft;
   readonly sites: SiteTable;
+  /**
+   * 哪些页含剧透。键是页面名，值是本分类草稿里的一个键，那句话说明这一页会透露哪一类内容。列在
+   * 这里的页面，读者选“显示内容”以前只看到标题和提示，导航和 wiki 首页的链接上写“剧透”。
+   */
+  readonly spoilers?: Readonly<Partial<Record<PageId, string>>>;
   /** 只在本地预览里生成。 */
   readonly previewOnly?: boolean;
   /** 取数。结果和语言无关，能写成 JSON，同一份代码两次结果相同。 */
@@ -71,6 +78,7 @@ export interface Category {
   readonly implemented: boolean;
   readonly draft: Draft;
   readonly sites: SiteTable;
+  readonly spoilers: Readonly<Partial<Record<PageId, string>>>;
   readonly previewOnly: boolean;
   collect(): Collected;
   /** 用存下的取数结果（data.txt 的内容）代替重新取数。 */
@@ -79,6 +87,7 @@ export interface Category {
 
 export function defineCategory<Data>(spec: CategorySpec<Data>): Category {
   const { name, pages, implemented, draft, sites, previewOnly = false } = spec;
+  const { spoilers = {} } = spec;
   const of = (data: Data): Collected => ({
     data,
     shared: spec.shared?.(data) ?? {},
@@ -90,6 +99,7 @@ export function defineCategory<Data>(spec: CategorySpec<Data>): Category {
     implemented,
     draft,
     sites,
+    spoilers,
     previewOnly,
     collect() {
       // 从全新的状态取数，前一个分类留下的东西带不进来。
