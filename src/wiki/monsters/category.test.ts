@@ -18,7 +18,6 @@ import { collect, type MonsterRow } from './collect';
 import { ASSUMED_STRENGTH_POTIONS } from './drops';
 import { newMob, placed } from './probe';
 import { draft } from './draft';
-import { render } from './render';
 import { monsters } from '.';
 
 testCategory(monsters);
@@ -169,7 +168,7 @@ describe('怪物页的总表', () => {
     drafts: new Map([['monsters', draft]]),
     atlas: TEST_ATLAS,
   });
-  const html = String(render(data, ctx));
+  const html = monsters.restore(data).render('monsters', ctx);
   const [top = ''] = /<details class="overview"[\s\S]*?<\/details>/.exec(html) ?? [];
   const text = (source: string): string =>
     textOfMarkup(source.replaceAll(/<small>[\s\S]*?<\/small>/g, '').replaceAll(/\s+/g, ' '));
@@ -218,9 +217,7 @@ describe('怪物页的总表', () => {
       ...(rowsOf(top).find((line) => line.includes(`href="#${anchor(one)}"`)) ?? '').matchAll(
         /<td\b[^>]*>([\s\S]*?)<\/td>/g,
       ),
-    ].map((cell) =>
-      textOfMarkup((cell[1] ?? '').replaceAll('<br />', ' ').replaceAll(/\s+/g, ' ')),
-    );
+    ].map((cell) => textOfMarkup((cell[1] ?? '').replaceAll('<br>', ' ').replaceAll(/\s+/g, ' ')));
   const fixed = data.monsters.filter((one) => one.byDepth === undefined);
   const ofBase = (one: MonsterRow): MonsterRow =>
     data.monsters.find((other) => other.id === one.variantOf) ?? one;
