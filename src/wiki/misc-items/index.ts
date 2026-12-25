@@ -1,7 +1,7 @@
 import { defineCategory } from '../core/category';
 import { collect } from './collect';
 import { draft } from './draft';
-import { render } from './render';
+import { ItemsPage } from './render';
 import { sites } from './sites';
 
 export const miscItems = defineCategory({
@@ -12,5 +12,5 @@ export const miscItems = defineCategory({
   sites,
   collect,
   shared: ({ buffSources }) => ({ buffSources }),
-  render: (page, data, ctx) => render(page, data, ctx, Object.keys(draft)),
+  render: (page, data) => ItemsPage({ page, data, keys: Object.keys(draft) }),
 });

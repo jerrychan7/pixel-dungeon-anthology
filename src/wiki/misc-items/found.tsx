@@ -1,8 +1,10 @@
 // 条目里“每层捡到的概率”那一行：把各层的数归成一两句话。
 
-import { type Html, type HtmlValue, html, percent } from '../core/html';
-import type { RenderContext } from '../core/category';
+import type { JSX } from '@solidjs/web';
+import { joined, marksOf } from '../components/List';
+import { percent } from '../components/numbers';
 import { pickupChance } from '../core/found';
+import { type PageInfo, usePage } from '../core/page-context';
 import type { FoundOnFloor } from '../core/types';
 
 interface Floor {
@@ -14,13 +16,6 @@ interface Floor {
 const NORMAL_FLOORS = [1, 2, 3, 4, 6, 7, 8, 9, 11, 12, 13, 14, 16, 17, 18, 19, 22, 23, 24];
 // 实验室固定出现在这些层（RegularLevel 按层数排房间），铁钥匙和金钥匙的概率跟着不同。
 const isLabFloor = (depth: number): boolean => depth % 5 === 2;
-
-/** 中文用全角标点和顿号。 */
-export function marks(ctx: RenderContext): { list: string; colon: string; semicolon: string } {
-  return ctx.language.startsWith('zh')
-    ? { list: '、', colon: '：', semicolon: '；' }
-    : { list: ', ', colon: ': ', semicolon: '; ' };
-}
 
 // 连续的层数写成一段。
 function spans(depths: readonly number[]): string[] {
@@ -36,22 +31,22 @@ function spans(depths: readonly number[]): string[] {
   return out.map(([a, b]) => (a === b ? `${a}` : `${a}–${b}`));
 }
 
-function where(ctx: RenderContext, floors: readonly Floor[]): Html {
+function where(ctx: PageInfo, floors: readonly Floor[]): JSX.Element {
   const depths = floors.map((floor) => floor.depth);
   if (depths.join() === NORMAL_FLOORS.join()) {
     return ctx.text('found.normal');
   }
   const key = depths.length === 1 ? 'found.depth' : 'found.depths';
-  return ctx.text(key, { list: spans(depths).join(marks(ctx).list) });
+  return ctx.text(key, { list: spans(depths).join(marksOf(ctx.language, true).comma) });
 }
 
 const mean = (floors: readonly Floor[]): number =>
   floors.reduce((sum, floor) => sum + floor.p, 0) / floors.length;
 
 // 抽样值只写整数百分比。
-const rounded = (p: number): HtmlValue => percent(Math.round(p * 100) / 100);
+const rounded = (p: number): JSX.Element => percent(Math.round(p * 100) / 100);
 
-function clauses(ctx: RenderContext, floors: readonly Floor[]): Html[] {
+function clauses(ctx: PageInfo, floors: readonly Floor[]): JSX.Element[] {
   if (floors.length === 0) {
     return [];
   }
@@ -80,8 +75,10 @@ export function pickupFloors(rows: readonly FoundOnFloor[]): Floor[] {
     .toSorted((a, b) => a.depth - b.depth);
 }
 
-export function pickupLine(ctx: RenderContext, rows: readonly FoundOnFloor[]): Html | false {
-  const floors = pickupFloors(rows);
+/** 条目里的那一行。一层都捡不到时什么都不写。 */
+export function PickupLine(props: { rows: readonly FoundOnFloor[] }) {
+  const ctx = usePage();
+  const floors = pickupFloors(props.rows);
   if (floors.length === 0) {
     return false;
   }
@@ -93,8 +90,12 @@ export function pickupLine(ctx: RenderContext, rows: readonly FoundOnFloor[]): H
       floors.filter((floor) => floor.p < 1),
     ),
   ];
-  const { colon, semicolon } = marks(ctx);
-  return html`<p>
-    ${ctx.common('pickupTitle')}${colon}${parts.map((part, i) => html`${i > 0 && semicolon}${part}`)}
-  </p>`;
+  const { colon, semicolon } = marksOf(ctx.language, true);
+  return (
+    <p>
+      {ctx.common('pickupTitle')}
+      {colon}
+      {joined(parts, semicolon)}
+    </p>
+  );
 }

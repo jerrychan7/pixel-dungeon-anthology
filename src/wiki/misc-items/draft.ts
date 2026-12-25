@@ -1,4 +1,4 @@
-// 本分类新写的句子。占位符的值在 render.ts 里从取数结果填。键是「条目名.序号」时写在那个条目里。
+// 本分类新写的句子。占位符的值在 ItemEntry.tsx 和 render.tsx 里从取数结果填。键是「条目名.序号」时写在那个条目里。
 
 import type { Draft } from '../core/draft-format';
 
