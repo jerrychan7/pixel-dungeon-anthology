@@ -5,10 +5,11 @@ import type { JSX } from '@solidjs/web';
 import { Description, Intro } from '../components/Intro';
 import { EntryLink, PageLink, StatusLink } from '../components/links';
 import { EntryLinks } from '../components/List';
-import { percent, range } from '../components/numbers';
+import { percent, range, span } from '../components/numbers';
 import { Entry, Heading, Rules } from '../components/sections';
 import { Sprite } from '../components/Sprite';
 import { Table } from '../components/Table';
+import { must } from '../core/must';
 import { itemOf } from '../core/game';
 import { type PageInfo, usePage } from '../core/page-context';
 import { itemSprite } from '../core/png';
@@ -28,8 +29,8 @@ function psionic(ctx: PageInfo, scroll: ScrollData): JSX.Element {
     <p>
       {ctx.text('psionicRead', {
         effect: <StatusLink name="Blindness" />,
-        target: range(blindTarget?.min ?? 0, blindTarget?.max ?? 0),
-        hero: range(blindHero?.min ?? 0, blindHero?.max ?? 0),
+        target: span(must(blindTarget)),
+        hero: span(must(blindHero)),
       })}
     </p>,
     <p>{ctx.text('psionicDamage')}</p>,
@@ -69,7 +70,7 @@ const SCROLLS: Readonly<Record<string, ScrollWriter>> = {
     <p>{ctx.text('deaf', { list: <EntryLinks ids={deaf} /> })}</p>,
   ],
   Terror: (ctx, { turns }) => (
-    <p>{ctx.text('terrorRead', { effect: <StatusLink name="Terror" />, turns: turns ?? 0 })}</p>
+    <p>{ctx.text('terrorRead', { effect: <StatusLink name="Terror" />, turns: must(turns) })}</p>
   ),
   Lullaby: (ctx) => <p>{ctx.text('lullabyRead')}</p>,
   PsionicBlast: psionic,

@@ -3,6 +3,7 @@ import { JournalFeature } from '@logic/Journal';
 import type { JSX } from '@solidjs/web';
 import { EntryLink } from '../../components/links';
 import { Markdown } from '../../components/Markdown';
+import { must } from '../../core/must';
 import { type PageInfo, type TextValues, usePage } from '../../core/page-context';
 import { ltr, percent, signed } from '../../components/numbers';
 import { Table } from '../../components/Table';
@@ -125,8 +126,8 @@ function tables(data: Levelling, ctx: PageInfo): Readonly<Record<string, JSX.Ele
 function values(data: Levelling): TextValues {
   const { hero, tome, lootMargin } = data;
   const [first, second] = hero.levels;
-  const need = first?.need ?? 0;
-  const step = (second?.need ?? 0) - need;
+  const need = must(first).need;
+  const step = must(second).need - need;
   return {
     'xp.base': need - step,
     'xp.step': step,
@@ -136,8 +137,8 @@ function values(data: Levelling): TextValues {
     'gain.defense': hero.gain.defense,
     'start.attack': hero.start.attack,
     'start.defense': hero.start.defense,
-    'awareness.first': hero.awareness[0]?.level ?? 0,
-    'awareness.last': hero.awareness.at(-1)?.level ?? 0,
+    'awareness.first': must(hero.awareness[0]).level,
+    'awareness.last': must(hero.awareness.at(-1)).level,
     'durability.floor': data.durabilityFloor,
     'reforge.turns': data.turns.reforge,
     'merge.turns': data.turns.merge,
@@ -149,7 +150,7 @@ function values(data: Levelling): TextValues {
     magicMissile: <EntryLink id="items.wands.WandOfMagicMissile" />,
     'loot.margin': lootMargin,
     // 丢附魔的公式里减掉的那个数：这一级起丢失的概率是零。
-    'loss.one': data.loss.findLast(({ weapon }) => weapon === 0)?.level ?? 0,
+    'loss.one': must(data.loss.findLast(({ weapon }) => weapon === 0)).level,
     none: <EntryLinks ids={data.mobs.none} />,
     'tome.turns': tome.turns,
     'tome.depth': tome.depth,

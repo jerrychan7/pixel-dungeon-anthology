@@ -6,6 +6,7 @@ import { EntryLinks, marksOf, Names } from '../components/List';
 import { ltr, percent, range, span } from '../components/numbers';
 import { Entry, Heading, Rules } from '../components/sections';
 import { Table } from '../components/Table';
+import { must } from '../core/must';
 import { ANCHORS } from '../core/anchors';
 import { pickupChance } from '../core/found';
 import { markupOf } from '../core/markup';
@@ -300,7 +301,7 @@ function FloorRules(props: { data: Data }) {
       <p>{ctx.text('variant', { chance: percent(data.variantChance) })}</p>
       <p>
         {ctx.text('feelings', {
-          chance: percent(feelings[0]?.chance ?? 0),
+          chance: percent(must(feelings[0]).chance),
           depth: 21,
         })}{' '}
         <Names items={feelings.map((one) => ctx.text(`feeling.${one.feeling}`))} />

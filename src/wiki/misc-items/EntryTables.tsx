@@ -8,6 +8,7 @@ import { EntryLink, PageLink } from '../components/links';
 import { EntryLinks, joined, marksOf } from '../components/List';
 import { percent, range, Turns } from '../components/numbers';
 import { Table } from '../components/Table';
+import { must } from '../core/must';
 import { anchorOf } from '../core/anchors';
 import { type PageInfo, usePage } from '../core/page-context';
 import type { PageId } from '../core/pages';
@@ -18,16 +19,16 @@ function effectText(ctx: PageInfo, effect: Effect): JSX.Element {
     return ctx.text('effect.nothing');
   }
   if (effect.kind === 'heal') {
-    return ctx.text('effect.heal', { percent: percent((effect.heal ?? 0) / 100) });
+    return ctx.text('effect.heal', { percent: percent(must(effect.heal) / 100) });
   }
   if (effect.kind === 'cure') {
     return ctx.text('effect.cure', { list: <EntryLinks ids={effect.cured} traditional /> });
   }
-  const buff = <EntryLink id={effect.buff ?? ''} />;
+  const buff = <EntryLink id={must(effect.buff)} />;
   if (effect.buff === 'actors.buffs.Barkskin') {
     return (
       <>
-        {buff} {ctx.text('effect.barkskin', { percent: percent((effect.strength ?? 0) / 100) })}
+        {buff} {ctx.text('effect.barkskin', { percent: percent(must(effect.strength) / 100) })}
       </>
     );
   }
@@ -36,11 +37,11 @@ function effectText(ctx: PageInfo, effect: Effect): JSX.Element {
   }
   // 燃烧每回合都可能提前熄灭。
   if (effect.buff === 'actors.buffs.Burning') {
-    return ctx.text('effect.upTo', { buff, turns: <Turns n={effect.turns ?? 0} /> });
+    return ctx.text('effect.upTo', { buff, turns: <Turns n={must(effect.turns)} /> });
   }
   return (
     <>
-      {buff} <Turns n={effect.turns ?? 0} />
+      {buff} <Turns n={must(effect.turns)} />
     </>
   );
 }
@@ -162,7 +163,7 @@ export function Holds(props: { entry: Entry }) {
   return (
     <p>
       {ctx.text('holds', {
-        size: entry.size ?? 0,
+        size: must(entry.size),
         list: joined(parts, marksOf(ctx.language, true).comma),
       })}
     </p>

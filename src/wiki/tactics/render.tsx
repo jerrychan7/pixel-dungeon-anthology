@@ -10,6 +10,7 @@ import { Markdown } from '../components/Markdown';
 import { Names } from '../components/List';
 import { range, span } from '../components/numbers';
 import { Table } from '../components/Table';
+import { must } from '../core/must';
 import { draftText } from '../core/draft-format';
 import { type TextValues, usePage } from '../core/page-context';
 import type { PageId } from '../core/pages';
@@ -82,7 +83,7 @@ function values(text: string, data: Tactics, language: LanguageCode): TextValues
     'food.heal': data.foodHeals,
     'halls.min': data.hallsMin,
     'halls.boss': data.hallsBoss,
-    'halls.torchFloors': range(data.torchFloors[0] ?? 0, data.torchFloors.at(-1) ?? 0),
+    'halls.torchFloors': range(must(data.torchFloors[0]), must(data.torchFloors.at(-1))),
     'purity.turns': data.purityTurns,
     'caves.view': data.cavesView,
     'goo.heal': data.goo.healing,

@@ -9,6 +9,7 @@ import { ltr, percent, span } from '../components/numbers';
 import { Entry, Rules } from '../components/sections';
 import { MobSprite, mobOf } from '../components/Sprite';
 import { Table } from '../components/Table';
+import { must } from '../core/must';
 import { usePage } from '../core/page-context';
 import type { EntryId } from '../core/types';
 import type { Data, MonsterRow } from './collect';
@@ -110,7 +111,7 @@ function Monster(props: { monster: MonsterRow; data: Data }) {
         <p>
           {ctx.text('variant', {
             base: <EntryLink id={monster.variantOf} />,
-            chance: percent(monster.variantChance ?? 0),
+            chance: percent(must(monster.variantChance)),
           })}{' '}
           {ctx.text('sameAsBase', { base: <EntryLink id={monster.variantOf} /> })}
         </p>

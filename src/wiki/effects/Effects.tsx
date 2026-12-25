@@ -8,6 +8,7 @@ import { percent } from '../components/numbers';
 import { Entry, Heading, Rules } from '../components/sections';
 import { Sprite } from '../components/Sprite';
 import { Table } from '../components/Table';
+import { must } from '../core/must';
 import { usePage } from '../core/page-context';
 import type { EntryId } from '../core/types';
 import { EndsEarly, Sources } from './causes';
@@ -76,7 +77,7 @@ function Status(props: { data: Data; id: EntryId; sites: readonly AttachSite[] }
   const immune = data.buffs[id]?.immune ?? [];
   return (
     <Entry id={id}>
-      <Intro picture={<StatusIcon icon={data.iconOf[id] ?? 0} name={ctx.title(id)} />} />
+      <Intro picture={<StatusIcon icon={must(data.iconOf[id])} name={ctx.title(id)} />} />
       {!DETAILS_SAY_IT.has(id) && <p>{ctx.text(aboutKey(id))}</p>}
       {DETAILS[id]?.(data, ctx)}
       <EndsEarly id={id} data={data} />

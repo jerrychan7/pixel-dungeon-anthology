@@ -181,7 +181,7 @@ const RING_EFFECTS: Readonly<Record<string, (of: RingEffect) => JSX.Element>> = 
       <>
         {columns([[ctx.text('hungerRate'), (row) => percent(num(row, 'rate'))]])}
         {stack('stackSatiety', percent(value('pair')))}
-        <p>{stop !== undefined && ctx.text('satiety', { stop: num(stop, 'level') })}</p>
+        {stop !== undefined && <p>{ctx.text('satiety', { stop: num(stop, 'level') })}</p>}
       </>
     );
   },

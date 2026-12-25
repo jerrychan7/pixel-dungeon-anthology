@@ -6,6 +6,7 @@ import { EntryLink } from '../components/links';
 import { EntryLinks } from '../components/List';
 import { percent } from '../components/numbers';
 import { Heading, Rules } from '../components/sections';
+import { must } from '../core/must';
 import { anchorOf } from '../core/anchors';
 import { usePage } from '../core/page-context';
 import type { PageId } from '../core/pages';
@@ -62,8 +63,8 @@ function SeedRules(props: { data: Data }) {
       <p>{ctx.text('seeds.grass', { ...params(), chance: percent(grass.seed) })}</p>
       <p>
         {ctx.text('seeds.common', {
-          price: first?.price ?? 0,
-          chance: percent(first?.amongSeeds ?? 0),
+          price: must(first).price,
+          chance: percent(must(must(first).amongSeeds)),
           found: percent(Math.round(found * 100) / 100),
           rotberry: <EntryLink id="plants.Rotberry.Seed" />,
         })}
@@ -98,8 +99,8 @@ function FoodRules(props: { data: Data }) {
           damage: hunger.full.damage,
         })}
       </p>
-      <p>{ctx.text('eating', { eat: food?.eatTurns ?? 0 })}</p>
-      <p>{ctx.text('warriorMage', { ...names(), heal: food?.warriorHeal ?? 0 })}</p>
+      <p>{ctx.text('eating', { eat: must(must(food).eatTurns) })}</p>
+      <p>{ctx.text('warriorMage', { ...names(), heal: must(must(food).warriorHeal) })}</p>
     </>
   );
 }

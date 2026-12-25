@@ -6,6 +6,7 @@ import { EntryLinks } from '../components/List';
 import { ltr, percent } from '../components/numbers';
 import { Entry, Heading, Rules } from '../components/sections';
 import { Table } from '../components/Table';
+import { must } from '../core/must';
 import type { CommonKey } from '../core/draft';
 import { type PageInfo, usePage } from '../core/page-context';
 import type { BuffSource, EntryId } from '../core/types';
@@ -126,7 +127,7 @@ function Summary(props: { data: Data }) {
   const ctx = usePage();
   const { data } = props;
   const head = (kind: CommonKey): JSX.Element[] => [ctx.common(kind), ctx.text('glow')];
-  const glyphShare = Object.values(data.glyphs)[0]?.share ?? 0;
+  const glyphShare = must(Object.values(data.glyphs)[0]).share;
   return (
     <>
       <Heading>{ctx.text('weaponList')}</Heading>

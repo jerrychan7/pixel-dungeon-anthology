@@ -6,6 +6,7 @@ import { EntryLink, PageLink } from '../components/links';
 import { EntryLinks } from '../components/List';
 import { ltr, percent, range, span, Turns } from '../components/numbers';
 import { Table } from '../components/Table';
+import { must } from '../core/must';
 import type { PageInfo, TextValues } from '../core/page-context';
 import type { EntryId, Range } from '../core/types';
 import type { collect } from './collect';
@@ -55,7 +56,7 @@ export const DETAILS: Readonly<Record<string, Detail>> = {
     />,
   ],
   'actors.buffs.Burning': (data, ctx) => {
-    const { damage } = data.burning.atHealth[0] ?? { damage: { min: 0, max: 0 } };
+    const { damage } = must(data.burning.atHealth[0]);
     return [
       t(ctx, 'does.burning', {
         damage: range(damage.min, damage.max),
