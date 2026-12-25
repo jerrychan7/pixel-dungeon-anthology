@@ -42,6 +42,7 @@ pnpm run refs     # 核对文档与源码注释里的引用
 pnpm run refs -- coverage <仓库>     # 列出某仓库里还没被调研文档引用的 Java 文件，和被引用的文件里还没被指到的成员
 pnpm run md-graph # 按小节查询文档（md-graph 子命令）
 pnpm run build    # 类型检查加打包，产物在 dist/
+pnpm run preview  # 先打包，再打开产物看：http://127.0.0.1:4173 。站点地图、离线缓存这些只有打包后才有；不想重新打包时用 pnpm exec vite preview
 pnpm run check:subpath # 打包以后，查产物放在子目录下能不能用
 pnpm run fonts    # 报告打包时会切出哪些像素字体、有没有缺字
 ```
